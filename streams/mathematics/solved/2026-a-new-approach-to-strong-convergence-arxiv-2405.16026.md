@@ -12,134 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 185405655949502abb3b18de946b80fa8828927831b36db057cac2df75979004
-one_sentence_insight: Strong convergence of random matrices to limiting operators can be proved by exploiting
-  rational-function structure of expected traces in 1/N with classical polynomial inequalities, bypassing
-  delicate problem-specific combinatorics.
-the_trick: The method uses the Markov inequality for univariate polynomials and elementary Fourier analysis
-  to upgrade an asymptotic expansion of expected traces from polynomials to smooth test functions, then
-  bounds the support of a correction distribution via exponential growth rates of its moments. Crucially,
-  tangles—which form a fundamental obstruction to the moment method—are completely ignored because their
-  effect on individual moments cancels out when combined into bounded test functions, a cancellation the
-  polynomial method captures automatically.
-counterfactual: Without this polynomial method, proofs of strong convergence would remain trapped in problem-specific
-  resolvent equations, interpolation, or moment methods requiring delicate computations that do not readily
-  carry over to new situations. The moment method would continue to fail for rapidly growing moment orders
-  due to combinatorial blowup and tangle obstructions.
+one_sentence_insight: Strong convergence of random matrices to limiting operators
+  can be proved by exploiting rational-function structure of expected traces in 1/N
+  with classical polynomial inequalities, bypassing delicate problem-specific combinatorics.
+the_trick: The method uses the Markov inequality for univariate polynomials and elementary
+  Fourier analysis to upgrade an asymptotic expansion of expected traces from polynomials
+  to smooth test functions, then bounds the support of a correction distribution via
+  exponential growth rates of its moments. Crucially, tangles—which form a fundamental
+  obstruction to the moment method—are completely ignored because their effect on
+  individual moments cancels out when combined into bounded test functions, a cancellation
+  the polynomial method captures automatically.
+counterfactual: Without this polynomial method, proofs of strong convergence would
+  remain trapped in problem-specific resolvent equations, interpolation, or moment
+  methods requiring delicate computations that do not readily carry over to new situations.
+  The moment method would continue to fail for rapidly growing moment orders due to
+  combinatorial blowup and tangle obstructions.
 enabling_conditions:
-- Expected traces of polynomials in the random matrices are rational functions of 1/N with polynomial
-  numerator and denominator of controlled degree
-- The denominator polynomial does not vanish near zero, allowing stable evaluation on the discrete set
-  {1/N}
-- Lowest-order asymptotics of the rational function are accessible from a combinatorial expression (e.g.,
-  Weingarten calculus or genus expansions)
+- Expected traces of polynomials in the random matrices are rational functions of
+  1/N with polynomial numerator and denominator of controlled degree
+- The denominator polynomial does not vanish near zero, allowing stable evaluation
+  on the discrete set {1/N}
+- Lowest-order asymptotics of the rational function are accessible from a combinatorial
+  expression (e.g., Weingarten calculus or genus expansions)
 problem_structure:
-  objects: A family of random matrices X^N = (X_1^N, ..., X_d^N) of growing size N, their noncommutative
-    polynomials P(X^N, X^{N*}), the limiting bounded operators x = (x_1, ..., x_d), spectral distributions
-    nu_0 and nu_1, and smooth test functions on the real line.
-  unknown: The operator norm bound ||X^N|| <= ||X_F|| + o(1) as N approaches infinity, ensuring no spectral
-    outliers exist beyond the limiting support.
-  constraints: Expected traces must be rational in 1/N; moment bounds must hold uniformly; the method
-    requires upper bounds on degrees of numerator and denominator polynomials and non-vanishing of the
-    denominator near zero.
-  objective: Prove that the operator norm of the random matrix converges to the norm of the limiting operator
-    in probability, i.e., strong convergence in the sense that ||P(X^N, X^{N*})|| converges to ||P(x,
-    x*)|| for every noncommutative polynomial P.
-  regime: Large-N asymptotic regime where matrix dimension N approaches infinity; the method first takes
-    N to infinity then p to infinity, unlike the moment method which requires simultaneous control of
-    high-degree moments at finite N.
-  invariants: The rational-function structure of expected traces in 1/N is preserved across models; the
-    exponential growth rate of moments of the correction distribution determines its support; the spectral
-    bulk (fraction 1-o(1) of eigenvalues) converges to the limiting distribution's support.
+  objects: A family of random matrices X^N = (X_1^N, ..., X_d^N) of growing size N,
+    their noncommutative polynomials P(X^N, X^{N*}), the limiting bounded operators
+    x = (x_1, ..., x_d), spectral distributions nu_0 and nu_1, and smooth test functions
+    on the real line.
+  unknown: The operator norm bound ||X^N|| <= ||X_F|| + o(1) as N approaches infinity,
+    ensuring no spectral outliers exist beyond the limiting support.
+  constraints: Expected traces must be rational in 1/N; moment bounds must hold uniformly;
+    the method requires upper bounds on degrees of numerator and denominator polynomials
+    and non-vanishing of the denominator near zero.
+  objective: Prove that the operator norm of the random matrix converges to the norm
+    of the limiting operator in probability, i.e., strong convergence in the sense
+    that ||P(X^N, X^{N*})|| converges to ||P(x, x*)|| for every noncommutative polynomial
+    P.
+  regime: Large-N asymptotic regime where matrix dimension N approaches infinity;
+    the method first takes N to infinity then p to infinity, unlike the moment method
+    which requires simultaneous control of high-degree moments at finite N.
+  invariants: The rational-function structure of expected traces in 1/N is preserved
+    across models; the exponential growth rate of moments of the correction distribution
+    determines its support; the spectral bulk (fraction 1-o(1) of eigenvalues) converges
+    to the limiting distribution's support.
 failed_attempts:
 - approach: Resolvent equations method
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Resolvent equations rely on analytic tools like integration by parts formulae or free
-    stochastic calculus that are only available for special models and do not readily carry over to new
-    situations.
+  why_it_failed: Resolvent equations rely on analytic tools like integration by parts
+    formulae or free stochastic calculus that are only available for special models
+    and do not readily carry over to new situations.
   span: s:021
 - approach: Interpolation method
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Interpolation approaches require problem-specific analytic machinery that is model-dependent
-    and cannot be generalized to establish strong convergence in new settings.
+  why_it_failed: Interpolation approaches require problem-specific analytic machinery
+    that is model-dependent and cannot be generalized to establish strong convergence
+    in new settings.
   span: s:021
 - approach: Moment method
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The moment method requires showing that moment bounds remain valid for p = p(N) growing
-    much faster than log N, but moment asymptotics for rapidly growing p are often difficult combinatorial
-    problems requiring delicate computations that do not readily carry over to new situations.
+  why_it_failed: The moment method requires showing that moment bounds remain valid
+    for p = p(N) growing much faster than log N, but moment asymptotics for rapidly
+    growing p are often difficult combinatorial problems requiring delicate computations
+    that do not readily carry over to new situations.
   span: s:023
 - approach: Moment method (tangle obstruction)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The inequality forming the foundation of the moment method may fail altogether for p
-    >> log N due to the presence of dense subgraphs called tangles occurring with probability N^{-c},
-    which the method cannot control at high moment orders.
+  why_it_failed: The inequality forming the foundation of the moment method may fail
+    altogether for p >> log N due to the presence of dense subgraphs called tangles
+    occurring with probability N^{-c}, which the method cannot control at high moment
+    orders.
   span: s:024
 operator_interface:
   requires:
-  - Expected trace of test-function evaluations admits a rational-function representation in 1/N with
-    polynomial numerator and denominator of controlled degree
-  - Denominator polynomial does not vanish in a neighborhood of the origin (1/N → 0 limit)
+  - Expected trace of test-function evaluations admits a rational-function representation
+    in 1/N with polynomial numerator and denominator of controlled degree
+  - Denominator polynomial does not vanish in a neighborhood of the origin (1/N →
+    0 limit)
   - Limiting spectral norm is known or computable independently
   produces:
-  - Strong operator-norm convergence ‖X^N‖ → ‖X_F‖ in probability, ruling out spectral outliers
+  - Strong operator-norm convergence ‖X^N‖ → ‖X_F‖ in probability, ruling out spectral
+    outliers
   - Uniform spectral-gap bounds valid for all polynomial test functions simultaneously
   conflicts_with:
-  - Models where expected traces are not rational in 1/N (e.g., no genus expansion or Weingarten calculus
-    available)
-  - Situations where the denominator polynomial has zeros arbitrarily close to the origin
+  - Models where expected traces are not rational in 1/N (e.g., no genus expansion
+    or Weingarten calculus available)
+  - Situations where the denominator polynomial has zeros arbitrarily close to the
+    origin
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: polynomial_interpolation_spectral_upgrade
-  abstract_form: 'Upgrade a discrete asymptotic expansion of expected traces from polynomial test functions
-    to smooth test functions via classical polynomial inequalities (Markov inequality for derivatives)
-    and Fourier/Chebyshev analysis, then bound the support of a correction distribution by exponential
-    moment growth rates to establish uniform norm convergence without problem-specific combinatorics.
+  abstract_form: 'Upgrade a discrete asymptotic expansion of expected traces from
+    polynomial test functions to smooth test functions via classical polynomial inequalities
+    (Markov inequality for derivatives) and Fourier/Chebyshev analysis, then bound
+    the support of a correction distribution by exponential moment growth rates to
+    establish uniform norm convergence without problem-specific combinatorics.
 
     '
-  before_state: 'A sequence of random matrix models whose expected traces converge asymptotically as rational
-    functions of a small parameter (1/N), with known leading-order behavior but no control over spectral
-    outliers beyond weak (moment) convergence.
+  before_state: 'A sequence of random matrix models whose expected traces converge
+    asymptotically as rational functions of a small parameter (1/N), with known leading-order
+    behavior but no control over spectral outliers beyond weak (moment) convergence.
 
     '
-  obstacle: 'The moment method requires controlling moments of order p(N) ≫ log N, which demands delicate
-    problem-specific combinatorics that do not generalize, and may fail entirely due to rare dense substructures
-    (tangles) occurring with probability N^{-c} that individually blow up high-degree moment bounds.
+  obstacle: 'The moment method requires controlling moments of order p(N) ≫ log N,
+    which demands delicate problem-specific combinatorics that do not generalize,
+    and may fail entirely due to rare dense substructures (tangles) occurring with
+    probability N^{-c} that individually blow up high-degree moment bounds.
 
     '
-  transformation: '(1) Express expected traces as rational functions Φ_h(1/N) = f_h(1/N)/g_q(1/N) with
-    degree-controlled polynomials. (2) Apply the Markov inequality ‖f''‖ ≤ q²‖f‖ to bound the rational
-    function''s derivative by its values on the discrete set {1/N}. (3) Extend from polynomials to C^9-smooth
-    functions via Chebyshev expansion, replacing degree-q polynomial bounds by a Sobolev-type norm. (4)
-    Bound the support of the correction distribution ν₁ by the exponential growth rate of its moments.
-    (5) Construct a smooth cutoff χ separating the limiting spectral norm from its complement to conclude
-    ‖X^N‖ ≤ ‖X_F‖ + o(1).
+  transformation: '(1) Express expected traces as rational functions Φ_h(1/N) = f_h(1/N)/g_q(1/N)
+    with degree-controlled polynomials. (2) Apply the Markov inequality ‖f''‖ ≤ q²‖f‖
+    to bound the rational function''s derivative by its values on the discrete set
+    {1/N}. (3) Extend from polynomials to C^9-smooth functions via Chebyshev expansion,
+    replacing degree-q polynomial bounds by a Sobolev-type norm. (4) Bound the support
+    of the correction distribution ν₁ by the exponential growth rate of its moments.
+    (5) Construct a smooth cutoff χ separating the limiting spectral norm from its
+    complement to conclude ‖X^N‖ ≤ ‖X_F‖ + o(1).
 
     '
-  invariant_exploited: 'The rational-function structure of expected traces in 1/N (arising from genus
-    expansions or Weingarten calculus) combined with the Markov inequality for univariate polynomials
-    — a classical result that converts discrete-point control into uniform smooth control, automatically
-    canceling tangle contributions that individually blow up high-degree moments.
+  invariant_exploited: 'The rational-function structure of expected traces in 1/N
+    (arising from genus expansions or Weingarten calculus) combined with the Markov
+    inequality for univariate polynomials — a classical result that converts discrete-point
+    control into uniform smooth control, automatically canceling tangle contributions
+    that individually blow up high-degree moments.
 
     '
-  cost_paid: 'Requires C^9 regularity of test functions (Chebyshev truncation at order q with j^8 weight),
-    degree bounds on numerator and denominator polynomials, and non-vanishing of the denominator near
-    the origin; the smoothness cost replaces the combinatorial cost of the moment method.
+  cost_paid: 'Requires C^9 regularity of test functions (Chebyshev truncation at order
+    q with j^8 weight), degree bounds on numerator and denominator polynomials, and
+    non-vanishing of the denominator near the origin; the smoothness cost replaces
+    the combinatorial cost of the moment method.
 
     '
   preconditions:
-  - Expected trace E[tr_N h(X^N)] is a rational function of 1/N with numerator and denominator of degree
-    proportional to the test-function complexity parameter q
-  - The denominator polynomial g_q(1/N) does not vanish for 1/N in a neighborhood of 0
+  - Expected trace E[tr_N h(X^N)] is a rational function of 1/N with numerator and
+    denominator of degree proportional to the test-function complexity parameter q
+  - The denominator polynomial g_q(1/N) does not vanish for 1/N in a neighborhood
+    of 0
   - The limiting spectral norm ‖X_F‖ is known or independently computable
   failure_modes:
-  - Models where expected traces are not rational in 1/N (no genus expansion or Weingarten calculus available)
-  - Denominator polynomial with zeros accumulating near the origin, destroying the rational-function bound
-  - Test functions lacking sufficient smoothness (below C^9) for the Chebyshev extension step
-  - Degree bounds on f_h and g_q growing too rapidly with q, making the Markov inequality bound vacuous
+  - Models where expected traces are not rational in 1/N (no genus expansion or Weingarten
+    calculus available)
+  - Denominator polynomial with zeros accumulating near the origin, destroying the
+    rational-function bound
+  - Test functions lacking sufficient smoothness (below C^9) for the Chebyshev extension
+    step
+  - Degree bounds on f_h and g_q growing too rapidly with q, making the Markov inequality
+    bound vacuous
 sources:
 - id: ARXIV-2405.16026
   title: A new approach to strong convergence
@@ -187,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

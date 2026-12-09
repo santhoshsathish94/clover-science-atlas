@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W1879687480
 kind: solved_problem
-title: Trade Induced Technical Change? The Impact of Chinese Imports on Innovation, IT and Productivity
+title: Trade Induced Technical Change? The Impact of Chinese Imports on Innovation,
+  IT and Productivity
 year: 2015
 streams:
 - economics
@@ -12,146 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 661b0aa495ca61c3d44811473ea6e20c43011b41edf8949e4d9c19c3e5cb848a
-one_sentence_insight: Chinese import competition increased the absolute volume of innovation within affected
-  European firms, with within-firm upgrading roughly equal to between-firm reallocation toward more advanced
-  firms.
-the_trick: The authors instrumented Chinese import exposure using initial (year 2000) textile and apparel
-  quota coverage across four-digit industries, which varied quasi-randomly because quota coverage reflected
-  decades-old Multi-Fiber Agreement negotiations unrelated to current technology shocks. When China joined
-  the WTO in 2001, these quotas were eliminated, generating a 240% average import surge in quota-heavy
-  industries, isolating causal effects of trade on innovation from confounding demand or technology shocks.
-counterfactual: Without the quota instrument, unobserved technology shocks correlated with import growth
-  would bias OLS estimates in either direction, making it impossible to distinguish genuine trade-induced
-  technical change from pre-existing sectoral innovation trends.
+one_sentence_insight: Chinese import competition increased the absolute volume of
+  innovation within affected European firms, with within-firm upgrading roughly equal
+  to between-firm reallocation toward more advanced firms.
+the_trick: The authors instrumented Chinese import exposure using initial (year 2000)
+  textile and apparel quota coverage across four-digit industries, which varied quasi-randomly
+  because quota coverage reflected decades-old Multi-Fiber Agreement negotiations
+  unrelated to current technology shocks. When China joined the WTO in 2001, these
+  quotas were eliminated, generating a 240% average import surge in quota-heavy industries,
+  isolating causal effects of trade on innovation from confounding demand or technology
+  shocks.
+counterfactual: Without the quota instrument, unobserved technology shocks correlated
+  with import growth would bias OLS estimates in either direction, making it impossible
+  to distinguish genuine trade-induced technical change from pre-existing sectoral
+  innovation trends.
 enabling_conditions:
-- Initial quota coverage varied quasi-randomly across industries due to historical negotiation paths from
-  the 1950s Multi-Fiber Agreement, satisfying the exclusion restriction.
-- China's WTO accession in December 2001 triggered a discrete, exogenous elimination of quotas in two
-  waves (2002 and 2005), creating sharp variation in import exposure.
-- Firm-level panel data from Amadeus covering close to the population of firms in 12 European countries,
-  combined with EPO patent records and UN Comtrade import data, enabled within-firm and between-firm decomposition.
-- Five-year differencing with firm fixed effects and country-time dummies swept out time-invariant firm
-  heterogeneity and macro shocks.
+- Initial quota coverage varied quasi-randomly across industries due to historical
+  negotiation paths from the 1950s Multi-Fiber Agreement, satisfying the exclusion
+  restriction.
+- China's WTO accession in December 2001 triggered a discrete, exogenous elimination
+  of quotas in two waves (2002 and 2005), creating sharp variation in import exposure.
+- Firm-level panel data from Amadeus covering close to the population of firms in
+  12 European countries, combined with EPO patent records and UN Comtrade import data,
+  enabled within-firm and between-firm decomposition.
+- Five-year differencing with firm fixed effects and country-time dummies swept out
+  time-invariant firm heterogeneity and macro shocks.
 problem_structure:
-  objects: Firm-level panel observations of technology outcomes (patent counts, IT intensity, total factor
-    productivity) and Chinese import shares at the country-by-four-digit-industry level, linked to initial
-    quota coverage proportions.
-  unknown: The causal effect of Chinese import exposure on within-firm technical change (innovation, IT
-    adoption, productivity) and the decomposition of aggregate industry upgrading into within-firm and
-    between-firm reallocation components.
-  constraints: Endogeneity of import shares with unobserved technology or demand shocks; exclusion restriction
-    requires quota coverage to be uncorrelated with current-period technology shocks; sample restricted
-    to firms with over 100 employees; import values may overstate value-added due to processing trade.
-  objective: Identify and estimate the causal (not merely correlational) effect of Chinese import competition
-    on firm-level innovation and productivity, and decompose aggregate technology upgrading into within
-    and between components.
-  regime: Cross-country European manufacturing panel over 2000–2007, four-digit industry granularity,
-    five-year differencing regime with firm fixed effects.
-  invariants: Initial quota coverage levels are fixed and historically determined; firm fixed effects
-    are constant over the differencing window; country-time dummies absorb aggregate macroeconomic shocks
-    common to all firms in a country-year.
+  objects: Firm-level panel observations of technology outcomes (patent counts, IT
+    intensity, total factor productivity) and Chinese import shares at the country-by-four-digit-industry
+    level, linked to initial quota coverage proportions.
+  unknown: The causal effect of Chinese import exposure on within-firm technical change
+    (innovation, IT adoption, productivity) and the decomposition of aggregate industry
+    upgrading into within-firm and between-firm reallocation components.
+  constraints: Endogeneity of import shares with unobserved technology or demand shocks;
+    exclusion restriction requires quota coverage to be uncorrelated with current-period
+    technology shocks; sample restricted to firms with over 100 employees; import
+    values may overstate value-added due to processing trade.
+  objective: Identify and estimate the causal (not merely correlational) effect of
+    Chinese import competition on firm-level innovation and productivity, and decompose
+    aggregate technology upgrading into within and between components.
+  regime: Cross-country European manufacturing panel over 2000–2007, four-digit industry
+    granularity, five-year differencing regime with firm fixed effects.
+  invariants: Initial quota coverage levels are fixed and historically determined;
+    firm fixed effects are constant over the differencing window; country-time dummies
+    absorb aggregate macroeconomic shocks common to all firms in a country-year.
 failed_attempts:
-- approach: Direct OLS regression of innovation outcomes on Chinese import shares without an instrumental
-    variable.
+- approach: Direct OLS regression of innovation outcomes on Chinese import shares
+    without an instrumental variable.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Rapid growth in Chinese import shares could reflect unobserved demand or technology shocks
-    that also drive innovation, making OLS estimates unreliable because the causal direction remains unidentified.
+  why_it_failed: Rapid growth in Chinese import shares could reflect unobserved demand
+    or technology shocks that also drive innovation, making OLS estimates unreliable
+    because the causal direction remains unidentified.
   span: s:008
-- approach: Pure composition (between-firm reallocation) models that held the product menu fixed.
+- approach: Pure composition (between-firm reallocation) models that held the product
+    menu fixed.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Most observed changes occurred within firms rather than between them, so pure composition
-    effects could not explain the data, leaving within-firm technical change unaccounted for.
+  why_it_failed: Most observed changes occurred within firms rather than between them,
+    so pure composition effects could not explain the data, leaving within-firm technical
+    change unaccounted for.
   span: s:013
-- approach: Prior studies of Southern trade on Northern innovation (e.g., Lelarge and Nefussi 2008) without
-    an external instrument.
+- approach: Prior studies of Southern trade on Northern innovation (e.g., Lelarge
+    and Nefussi 2008) without an external instrument.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These studies lacked a credible external instrument to separate causation from correlation,
-    leaving endogeneity between trade exposure and innovation unaddressed.
+  why_it_failed: These studies lacked a credible external instrument to separate causation
+    from correlation, leaving endogeneity between trade exposure and innovation unaddressed.
   span: s:012
-- approach: Case studies of individual firms responding to import competition (e.g., Bartel, Ichinowski
-    and Shaw 2007 on American valve-makers).
+- approach: Case studies of individual firms responding to import competition (e.g.,
+    Bartel, Ichinowski and Shaw 2007 on American valve-makers).
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Case studies lacked representative samples of firms and plants, so findings could not
-    be generalized to confirm whether the observed innovation responses held across the broader population.
+  why_it_failed: Case studies lacked representative samples of firms and plants, so
+    findings could not be generalized to confirm whether the observed innovation responses
+    held across the broader population.
   span: s:006
 operator_interface:
   requires:
   - A panel dataset with observable treatment intensity varying across units and time
-  - A candidate instrument whose historical accumulation is plausibly orthogonal to contemporaneous unobserved
-    shocks
+  - A candidate instrument whose historical accumulation is plausibly orthogonal to
+    contemporaneous unobserved shocks
   - Fixed-effects structure (unit-level) absorbable by differencing or demeaning
   - Exclusion restriction arguable from institutional or historical reasoning
   produces:
-  - Consistent causal estimate of treatment effect on outcome, free of unit-level confounders
+  - Consistent causal estimate of treatment effect on outcome, free of unit-level
+    confounders
   - Decomposition of aggregate effect into within-unit and between-unit components
   conflicts_with:
-  - When the instrument is re-introduced or modified endogenously during the treatment window
+  - When the instrument is re-introduced or modified endogenously during the treatment
+    window
   - When anticipation effects before treatment onset contaminate the first stage
-  - When the instrument has weak predictive power for treatment intensity (weak-IV regime)
+  - When the instrument has weak predictive power for treatment intensity (weak-IV
+    regime)
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Identify a causal treatment effect by constructing an instrument from a historical policy
-    variable whose quasi-random cross-unit variation is orthogonal to contemporaneous unobserved shocks,
-    then isolate within-unit change via long-difference estimation with unit fixed effects, and decompose
-    aggregate change into within-unit and between-unit components.
+  abstract_form: 'Identify a causal treatment effect by constructing an instrument
+    from a historical policy variable whose quasi-random cross-unit variation is orthogonal
+    to contemporaneous unobserved shocks, then isolate within-unit change via long-difference
+    estimation with unit fixed effects, and decompose aggregate change into within-unit
+    and between-unit components.
 
     '
-  before_state: 'A panel of units observed over time, each with a treatment intensity and an outcome,
-    where the treatment is endogenously correlated with unobserved unit-level or sector-level shocks that
-    also drive the outcome, making OLS or simple regression estimates biased in unknown directions.
+  before_state: 'A panel of units observed over time, each with a treatment intensity
+    and an outcome, where the treatment is endogenously correlated with unobserved
+    unit-level or sector-level shocks that also drive the outcome, making OLS or simple
+    regression estimates biased in unknown directions.
 
     '
-  obstacle: 'Unobserved technology or demand shocks are simultaneously correlated with both the treatment
-    intensity and the outcome, creating an endogeneity problem that prevents any direct regression from
-    recovering a causal coefficient; compositional (between-unit) explanations alone cannot account for
-    observed within-unit changes.
+  obstacle: 'Unobserved technology or demand shocks are simultaneously correlated
+    with both the treatment intensity and the outcome, creating an endogeneity problem
+    that prevents any direct regression from recovering a causal coefficient; compositional
+    (between-unit) explanations alone cannot account for observed within-unit changes.
 
     '
-  transformation: '(1) Construct an instrument from a pre-existing, historically accumulated policy variable
-    (e.g., quota coverage) whose cross-unit variation is quasi-random and whose post-treatment removal
-    is exogenous to contemporaneous shocks. (2) Run a first-stage regression of treatment change on the
-    instrument with unit and time fixed effects. (3) Run a second-stage long-difference regression of
-    outcome change on instrumented treatment change, sweeping unit fixed effects by differencing. (4)
-    Decompose aggregate outcome change into within-unit and between-unit (reallocation) components by
-    interacting treatment exposure with lagged unit characteristics.
+  transformation: '(1) Construct an instrument from a pre-existing, historically accumulated
+    policy variable (e.g., quota coverage) whose cross-unit variation is quasi-random
+    and whose post-treatment removal is exogenous to contemporaneous shocks. (2) Run
+    a first-stage regression of treatment change on the instrument with unit and time
+    fixed effects. (3) Run a second-stage long-difference regression of outcome change
+    on instrumented treatment change, sweeping unit fixed effects by differencing.
+    (4) Decompose aggregate outcome change into within-unit and between-unit (reallocation)
+    components by interacting treatment exposure with lagged unit characteristics.
 
     '
-  invariant_exploited: 'The instrument''s historical accumulation path is invariant to contemporaneous
-    technology or demand shocks — the exclusion restriction holds because the policy variable was built
-    up over decades under institutional conditions unrelated to the outcome''s contemporaneous determinants.
+  invariant_exploited: 'The instrument''s historical accumulation path is invariant
+    to contemporaneous technology or demand shocks — the exclusion restriction holds
+    because the policy variable was built up over decades under institutional conditions
+    unrelated to the outcome''s contemporaneous determinants.
 
     '
-  cost_paid: 'Loss of statistical power from instrumenting (variance inflation proportional to 1/R²_first-stage);
-    restriction to units with sufficient panel length for five-year differencing; reliance on a single
-    historical policy event that limits external validity to other treatment shocks; potential overestimate
-    of value-added effects when import values include foreign-owned IP.
+  cost_paid: 'Loss of statistical power from instrumenting (variance inflation proportional
+    to 1/R²_first-stage); restriction to units with sufficient panel length for five-year
+    differencing; reliance on a single historical policy event that limits external
+    validity to other treatment shocks; potential overestimate of value-added effects
+    when import values include foreign-owned IP.
 
     '
   preconditions:
-  - A candidate instrument with documented quasi-random cross-unit variation in its pre-treatment level
-  - Institutional or historical argument that the instrument is uncorrelated with contemporaneous outcome
-    shocks (exclusion restriction)
+  - A candidate instrument with documented quasi-random cross-unit variation in its
+    pre-treatment level
+  - Institutional or historical argument that the instrument is uncorrelated with
+    contemporaneous outcome shocks (exclusion restriction)
   - Panel data with enough time periods to form non-overlapping long differences
   - Treatment intensity varies meaningfully across units after the policy shock
-  - No endogenous re-introduction or modification of the instrument during the treatment window
+  - No endogenous re-introduction or modification of the instrument during the treatment
+    window
   failure_modes:
-  - Weak instrument — if the historical policy variable has low predictive power for treatment change,
-    IV estimates become biased toward OLS and inference is invalid
-  - Anticipation effects — if units adjust behavior before the policy shock based on expected removal,
-    the first stage is contaminated
-  - Exclusion restriction violation — if the historical policy variable is correlated with unobserved
-    sector-level trends that also drive the outcome, the causal estimate is biased
-  - Sample selection — restricting to large units may miss reallocation effects among small units, biasing
-    the between-component
-  - Measurement error in treatment intensity (e.g., gross trade values overestimating value-added) attenuates
-    or inflates the second-stage coefficient
+  - Weak instrument — if the historical policy variable has low predictive power for
+    treatment change, IV estimates become biased toward OLS and inference is invalid
+  - Anticipation effects — if units adjust behavior before the policy shock based
+    on expected removal, the first stage is contaminated
+  - Exclusion restriction violation — if the historical policy variable is correlated
+    with unobserved sector-level trends that also drive the outcome, the causal estimate
+    is biased
+  - Sample selection — restricting to large units may miss reallocation effects among
+    small units, biasing the between-component
+  - Measurement error in treatment intensity (e.g., gross trade values overestimating
+    value-added) attenuates or inflates the second-stage coefficient
 sources:
 - id: W1879687480
-  title: Trade Induced Technical Change? The Impact of Chinese Imports on Innovation, IT and Productivity
+  title: Trade Induced Technical Change? The Impact of Chinese Imports on Innovation,
+    IT and Productivity
   url: https://doi.org/10.1093/restud/rdv039
 solves:
 - P-trade-induced-technical-change-the-impact-of-chinese-imp
@@ -194,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

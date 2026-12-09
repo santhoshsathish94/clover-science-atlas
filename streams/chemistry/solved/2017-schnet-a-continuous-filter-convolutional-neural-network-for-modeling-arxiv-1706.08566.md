@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1706.08566
 kind: solved_problem
-title: 'SchNet: A continuous-filter convolutional neural network for modeling quantum interactions'
+title: 'SchNet: A continuous-filter convolutional neural network for modeling quantum
+  interactions'
 year: 2017
 streams:
 - chemistry
@@ -12,129 +13,150 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: c8a144a41500446ce2c4762423b9520d37637987b3f6525198f58a02cc0ca07e
-one_sentence_insight: SchNet replaces fixed convolutional filters with a neural network that generates
-  filter weights from continuous interatomic distances, yielding smooth, rotationally invariant, energy-conserving
-  predictions for arbitrary molecular geometries.
-the_trick: A small neural network maps each interatomic distance vector to a continuous filter weight,
-  so the convolution output adapts to any atomic geometry without discretization or grid binning. Forces
-  are obtained by automatic differentiation of the predicted energy, guaranteeing energy conservation
-  by construction. Shifted softplus activations throughout ensure infinite differentiability of the potential
-  energy surface.
-counterfactual: Without continuous filters, discrete binning or one-hot bond encodings introduce discontinuities
-  in the potential energy surface, making the model completely unusable for molecular dynamics trajectories.
-  The predicted force field would no longer be curl-free, breaking energy conservation.
+one_sentence_insight: SchNet replaces fixed convolutional filters with a neural network
+  that generates filter weights from continuous interatomic distances, yielding smooth,
+  rotationally invariant, energy-conserving predictions for arbitrary molecular geometries.
+the_trick: A small neural network maps each interatomic distance vector to a continuous
+  filter weight, so the convolution output adapts to any atomic geometry without discretization
+  or grid binning. Forces are obtained by automatic differentiation of the predicted
+  energy, guaranteeing energy conservation by construction. Shifted softplus activations
+  throughout ensure infinite differentiability of the potential energy surface.
+counterfactual: Without continuous filters, discrete binning or one-hot bond encodings
+  introduce discontinuities in the potential energy surface, making the model completely
+  unusable for molecular dynamics trajectories. The predicted force field would no
+  longer be curl-free, breaking energy conservation.
 enabling_conditions:
-- Continuous interatomic distance vectors available as exact real-valued inputs (not discretized onto
-  grids)
-- Automatic differentiation framework capable of computing analytic forces as gradients of predicted energy
-- Shifted softplus activation providing infinite differentiability for smooth potential energy surfaces
-- Combined energy-force training loss coupling both quantities with tunable weight rho
+- Continuous interatomic distance vectors available as exact real-valued inputs (not
+  discretized onto grids)
+- Automatic differentiation framework capable of computing analytic forces as gradients
+  of predicted energy
+- Shifted softplus activation providing infinite differentiability for smooth potential
+  energy surfaces
+- Combined energy-force training loss coupling both quantities with tunable weight
+  rho
 problem_structure:
-  objects: Molecules represented as sets of atoms with continuous 3D positions r_1, ..., r_n and nuclear
-    charges Z_i; each atom carries a learned feature embedding in R^F processed through interaction blocks.
-  unknown: The map from atomic positions and nuclear charges to total potential energy E(r_1, ..., r_n)
-    and derived forces F_i = -dE/dr_i, valid across arbitrary (non-equilibrium) geometries.
-  constraints: The model must be permutation-invariant over atom indices, translation-invariant with respect
-    to absolute coordinates, rotationally invariant, and energy-conserving (forces must be exact gradients
-    of the predicted energy, i.e., curl-free).
-  objective: Minimize a combined loss of energy prediction error and force prediction error (weighted
-    by rho = 0.01) over quantum-chemical reference data, achieving chemical accuracy (~1 kcal/mol).
-  regime: Finite molecules of up to ~30 heavy atoms in 3D; training sets of 10k–110k equilibrium or non-equilibrium
-    conformations; evaluation spans equilibrium (QM9), molecular dynamics trajectories (MD17), and known/unknown
-    molecule splits (ISO17).
-  invariants: Total energy is a scalar invariant under rotation and translation of the entire molecule;
-    forces transform as vectors under rotation; the energy-conservation constraint (forces = -gradient
-    of energy) holds by construction via automatic differentiation.
+  objects: Molecules represented as sets of atoms with continuous 3D positions r_1,
+    ..., r_n and nuclear charges Z_i; each atom carries a learned feature embedding
+    in R^F processed through interaction blocks.
+  unknown: The map from atomic positions and nuclear charges to total potential energy
+    E(r_1, ..., r_n) and derived forces F_i = -dE/dr_i, valid across arbitrary (non-equilibrium)
+    geometries.
+  constraints: The model must be permutation-invariant over atom indices, translation-invariant
+    with respect to absolute coordinates, rotationally invariant, and energy-conserving
+    (forces must be exact gradients of the predicted energy, i.e., curl-free).
+  objective: Minimize a combined loss of energy prediction error and force prediction
+    error (weighted by rho = 0.01) over quantum-chemical reference data, achieving
+    chemical accuracy (~1 kcal/mol).
+  regime: Finite molecules of up to ~30 heavy atoms in 3D; training sets of 10k–110k
+    equilibrium or non-equilibrium conformations; evaluation spans equilibrium (QM9),
+    molecular dynamics trajectories (MD17), and known/unknown molecule splits (ISO17).
+  invariants: Total energy is a scalar invariant under rotation and translation of
+    the entire molecule; forces transform as vectors under rotation; the energy-conservation
+    constraint (forces = -gradient of energy) holds by construction via automatic
+    differentiation.
 failed_attempts:
 - approach: GDML (Gradient-Domain Machine Learning)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: GDML's kernel matrix grows quadratically with the number of atoms and training examples,
-    making it computationally infeasible to scale to 50,000 examples or to handle different compositions
-    of atom types.
+  why_it_failed: GDML's kernel matrix grows quadratically with the number of atoms
+    and training examples, making it computationally infeasible to scale to 50,000
+    examples or to handle different compositions of atom types.
   span: s:008
 - approach: DTNN (Deep Tensor Neural Network)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: DTNN shares SchNet's invariances but its interaction layers lack the continuous-filter
-    convolution interpretation, causing it to fall behind in accuracy on quantum-chemical benchmarks.
+  why_it_failed: DTNN shares SchNet's invariances but its interaction layers lack
+    the continuous-filter convolution interpretation, causing it to fall behind in
+    accuracy on quantum-chemical benchmarks.
   span: s:009
 - approach: enn-s2s (elementary node symmetric to scalar)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: enn-s2s uses one-hot encoded bond-type features that are discrete, creating discontinuities
-    in the potential energy surface and rendering the model completely unusable for molecular dynamics
-    prediction on non-equilibrium trajectories.
+  why_it_failed: enn-s2s uses one-hot encoded bond-type features that are discrete,
+    creating discontinuities in the potential energy surface and rendering the model
+    completely unusable for molecular dynamics prediction on non-equilibrium trajectories.
   span: s:010
 operator_interface:
   requires:
-  - Input entities represented as point-set with continuous scalar pairwise distances (no fixed grid or
-    lattice)
-  - A learned per-entity-type embedding that is invariant to entity ordering and global translation
+  - Input entities represented as point-set with continuous scalar pairwise distances
+    (no fixed grid or lattice)
+  - A learned per-entity-type embedding that is invariant to entity ordering and global
+    translation
   - A smooth (infinitely differentiable) activation function throughout the pipeline
   - Differentiable energy readout so that gradients w.r.t. input coordinates are well-defined
   produces:
-  - A smooth, rotationally and translationally invariant scalar energy surface over arbitrary continuous
-    configurations
-  - Conserved force field obtained by automatic differentiation of the scalar output w.r.t. input coordinates
+  - A smooth, rotationally and translationally invariant scalar energy surface over
+    arbitrary continuous configurations
+  - Conserved force field obtained by automatic differentiation of the scalar output
+    w.r.t. input coordinates
   - Permutation-invariant, size-extensible representation independent of entity count
   conflicts_with:
-  - Tasks requiring explicit angular or many-body topological information beyond pairwise radial distances
-  - Regimes requiring exact generalization to entirely unseen entity-type compositions or structural motifs
-  - Settings where quadratic pairwise-distance computation is prohibitive (very large entity counts without
-    cutoff)
+  - Tasks requiring explicit angular or many-body topological information beyond pairwise
+    radial distances
+  - Regimes requiring exact generalization to entirely unseen entity-type compositions
+    or structural motifs
+  - Settings where quadratic pairwise-distance computation is prohibitive (very large
+    entity counts without cutoff)
 operator_card:
   operator_class: invariant_radial_kernel
-  abstract_form: 'Replace fixed discrete convolution kernels with a learned continuous function of pairwise
-    scalar distances, producing a smooth, symmetry-invariant aggregation operator whose output is infinitely
-    differentiable with respect to input coordinates.
+  abstract_form: 'Replace fixed discrete convolution kernels with a learned continuous
+    function of pairwise scalar distances, producing a smooth, symmetry-invariant
+    aggregation operator whose output is infinitely differentiable with respect to
+    input coordinates.
 
     '
-  before_state: 'A set of entities at arbitrary continuous positions with learned feature embeddings,
-    where the desired aggregation operator must respect translation, rotation, and permutation symmetries
-    while producing a smooth scalar output whose gradients yield consistent secondary quantities.
+  before_state: 'A set of entities at arbitrary continuous positions with learned
+    feature embeddings, where the desired aggregation operator must respect translation,
+    rotation, and permutation symmetries while producing a smooth scalar output whose
+    gradients yield consistent secondary quantities.
 
     '
-  obstacle: 'Discrete or binned representations of inter-entity distances introduce discontinuities in
-    the learned mapping, destroying the smoothness required for gradient-based optimization or trajectory
-    simulation; fixed-grid convolutions cannot handle irregular, continuous input geometry; kernel methods
-    scale quadratically and cannot generalize across varying entity compositions.
+  obstacle: 'Discrete or binned representations of inter-entity distances introduce
+    discontinuities in the learned mapping, destroying the smoothness required for
+    gradient-based optimization or trajectory simulation; fixed-grid convolutions
+    cannot handle irregular, continuous input geometry; kernel methods scale quadratically
+    and cannot generalize across varying entity compositions.
 
     '
-  transformation: 'A filter-generating network maps each pairwise distance vector through a radial basis
-    expansion into a continuous scalar weight; the aggregation at each entity is a weighted sum of neighbor
-    features using these continuously generated weights, composed through residual interaction blocks
-    with smooth activations, yielding a differentiable scalar readout.
+  transformation: 'A filter-generating network maps each pairwise distance vector
+    through a radial basis expansion into a continuous scalar weight; the aggregation
+    at each entity is a weighted sum of neighbor features using these continuously
+    generated weights, composed through residual interaction blocks with smooth activations,
+    yielding a differentiable scalar readout.
 
     '
-  invariant_exploited: 'Translation invariance (only relative distances enter the filter), rotational
-    invariance (only scalar distances, not directional components, are used), and permutation invariance
-    (the sum over neighbors is order-independent) are exploited simultaneously; smoothness of the activation
-    ensures the gradient field is curl-free by construction.
+  invariant_exploited: 'Translation invariance (only relative distances enter the
+    filter), rotational invariance (only scalar distances, not directional components,
+    are used), and permutation invariance (the sum over neighbors is order-independent)
+    are exploited simultaneously; smoothness of the activation ensures the gradient
+    field is curl-free by construction.
 
     '
-  cost_paid: 'Pairwise distance computation scales quadratically with entity count (mitigated by a cutoff
-    radius); training with gradient supervision doubles the computational cost per step; the radial-only
-    filter discards angular and many-body topological information, limiting expressiveness for complex
-    interactions.
+  cost_paid: 'Pairwise distance computation scales quadratically with entity count
+    (mitigated by a cutoff radius); training with gradient supervision doubles the
+    computational cost per step; the radial-only filter discards angular and many-body
+    topological information, limiting expressiveness for complex interactions.
 
     '
   preconditions:
-  - Entities are embedded in a metric space where scalar pairwise distances are meaningful and continuous
+  - Entities are embedded in a metric space where scalar pairwise distances are meaningful
+    and continuous
   - Entity types are discrete and finite, admitting a learned embedding table
   - The target scalar function is smooth with respect to continuous entity coordinates
-  - A cutoff radius can be chosen to truncate long-range interactions without significant information
-    loss
+  - A cutoff radius can be chosen to truncate long-range interactions without significant
+    information loss
   failure_modes:
-  - Generalization to entirely unseen entity-type compositions or structural motifs degrades sharply beyond
-    the training distribution
-  - Purely radial distance encoding cannot capture angular dependencies or many-body effects, limiting
-    accuracy for systems where directionality matters
-  - Without sufficient smoothness in the learned filter (e.g., if the radial basis is too coarse), the
-    potential energy surface develops spurious roughness that destabilizes gradient-based downstream use
+  - Generalization to entirely unseen entity-type compositions or structural motifs
+    degrades sharply beyond the training distribution
+  - Purely radial distance encoding cannot capture angular dependencies or many-body
+    effects, limiting accuracy for systems where directionality matters
+  - Without sufficient smoothness in the learned filter (e.g., if the radial basis
+    is too coarse), the potential energy surface develops spurious roughness that
+    destabilizes gradient-based downstream use
 sources:
 - id: ARXIV-1706.08566
-  title: 'SchNet: A continuous-filter convolutional neural network for modeling quantum interactions'
+  title: 'SchNet: A continuous-filter convolutional neural network for modeling quantum
+    interactions'
   url: https://arxiv.org/abs/1706.08566
 solves:
 - P-schnet-a-continuous-filter-convolutional-neural-network-
@@ -178,6 +200,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

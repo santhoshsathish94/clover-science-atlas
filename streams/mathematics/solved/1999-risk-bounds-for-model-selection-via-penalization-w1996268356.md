@@ -12,135 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: dd248c3744fc3186a3b118f404ca0ed8b893011dfcb2434c77737a58868d0b52
-one_sentence_insight: A penalized empirical contrast with complexity-proportional penalty achieves non-asymptotic
-  risk bounds for model selection without requiring the true function to belong to any candidate model.
-the_trick: Add a penalty term proportional to model dimension divided by sample size, weighted by coefficients
-  that account for the total size of the model collection via an exponential summability condition. This
-  penalty structure, combined with concentration inequalities for empirical processes, yields risk bounds
-  that automatically adapt to unknown smoothness without prior knowledge of which model contains the truth.
-counterfactual: Without this penalty structure, classical criteria like AIC or BIC fail to provide non-asymptotic
-  risk bounds for rich, non-nested model families with unknown complexity. Pure L2 assumptions cannot
-  control fluctuations of centered empirical contrasts, requiring exponential bounds connected to Bernstein's
-  inequality instead.
+one_sentence_insight: A penalized empirical contrast with complexity-proportional
+  penalty achieves non-asymptotic risk bounds for model selection without requiring
+  the true function to belong to any candidate model.
+the_trick: Add a penalty term proportional to model dimension divided by sample size,
+  weighted by coefficients that account for the total size of the model collection
+  via an exponential summability condition. This penalty structure, combined with
+  concentration inequalities for empirical processes, yields risk bounds that automatically
+  adapt to unknown smoothness without prior knowledge of which model contains the
+  truth.
+counterfactual: Without this penalty structure, classical criteria like AIC or BIC
+  fail to provide non-asymptotic risk bounds for rich, non-nested model families with
+  unknown complexity. Pure L2 assumptions cannot control fluctuations of centered
+  empirical contrasts, requiring exponential bounds connected to Bernstein's inequality
+  instead.
 enabling_conditions:
-- Models must satisfy L-infinity-type boundedness conditions on basis functions to control empirical contrast
-  fluctuations
-- Model collection weights must satisfy exponential summability condition sum_m exp[-L_m D_m] <= Sigma
-- Concentration inequalities (Cirel'son, Ibragimov, Sudakov or Talagrand) must apply to the empirical
-  process
+- Models must satisfy L-infinity-type boundedness conditions on basis functions to
+  control empirical contrast fluctuations
+- Model collection weights must satisfy exponential summability condition sum_m exp[-L_m
+  D_m] <= Sigma
+- Concentration inequalities (Cirel'son, Ibragimov, Sudakov or Talagrand) must apply
+  to the empirical process
 problem_structure:
-  objects: Countable family of candidate models S_m with dimensions D_m, empirical contrast functionals
-    gamma_n, and concentration inequalities for suprema of centered empirical processes.
-  unknown: Risk bound E_s[d^2(s, s_hat_mhat)] for the selected estimator, where s is the unknown target
-    function not necessarily in any candidate model.
-  constraints: Models need not be nested, true function need not belong to any model, and empirical contrasts
-    must satisfy L-infinity boundedness rather than pure L2 conditions.
-  objective: Minimize penalized empirical contrast gamma_n(s_hat_m) + pen(m) over all models m to achieve
-    oracle-like risk bounds without prior smoothness assumptions.
-  regime: Non-asymptotic finite-sample regime with arbitrary sample size n, handling rich non-nested model
-    collections of potentially infinite cardinality.
-  invariants: Exponential summability of model weights, variance bounds via orthonormal basis expansion,
-    and tail probability bounds that integrate to yield expectation bounds.
+  objects: Countable family of candidate models S_m with dimensions D_m, empirical
+    contrast functionals gamma_n, and concentration inequalities for suprema of centered
+    empirical processes.
+  unknown: Risk bound E_s[d^2(s, s_hat_mhat)] for the selected estimator, where s
+    is the unknown target function not necessarily in any candidate model.
+  constraints: Models need not be nested, true function need not belong to any model,
+    and empirical contrasts must satisfy L-infinity boundedness rather than pure L2
+    conditions.
+  objective: Minimize penalized empirical contrast gamma_n(s_hat_m) + pen(m) over
+    all models m to achieve oracle-like risk bounds without prior smoothness assumptions.
+  regime: Non-asymptotic finite-sample regime with arbitrary sample size n, handling
+    rich non-nested model collections of potentially infinite cardinality.
+  invariants: Exponential summability of model weights, variance bounds via orthonormal
+    basis expansion, and tail probability bounds that integrate to yield expectation
+    bounds.
 failed_attempts:
 - approach: Mallows' Cp, AIC, and BIC criteria
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These methods rely on asymptotic arguments or Bayesian considerations that fail for non-nested,
-    rich model collections and do not provide non-asymptotic risk bounds.
+  why_it_failed: These methods rely on asymptotic arguments or Bayesian considerations
+    that fail for non-nested, rich model collections and do not provide non-asymptotic
+    risk bounds.
   span: s:007
 - approach: Shibata (1981) and Li (1987) asymptotic equivalence results
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These proved asymptotic equivalence only when models are nested and the true function
-    does not belong to any candidate model, limiting applicability to finite samples.
+  why_it_failed: These proved asymptotic equivalence only when models are nested and
+    the true function does not belong to any candidate model, limiting applicability
+    to finite samples.
   span: s:007
 - approach: Sieve methods requiring prior smoothness assumptions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Sieve methods required prior assumptions about the true function's smoothness class,
-    preventing adaptation to unknown complexity without oracle knowledge.
+  why_it_failed: Sieve methods required prior assumptions about the true function's
+    smoothness class, preventing adaptation to unknown complexity without oracle knowledge.
   span: s:009
 - approach: Pure L2 assumptions for empirical contrast control
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Pure L2 assumptions cannot control fluctuations of centered empirical contrasts; exponential
-    bounds connected to Bernstein's inequality are needed instead of sub-Gaussian inequalities.
+  why_it_failed: Pure L2 assumptions cannot control fluctuations of centered empirical
+    contrasts; exponential bounds connected to Bernstein's inequality are needed instead
+    of sub-Gaussian inequalities.
   span: s:017
 - approach: Existing penalties ignoring model collection complexity
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Existing penalties did not account for the complexity of the model family itself, leading
-    to inadequate control when selecting from rich collections.
+  why_it_failed: Existing penalties did not account for the complexity of the model
+    family itself, leading to inadequate control when selecting from rich collections.
   span: s:008
 operator_interface:
   requires:
   - A countable family of candidate subspaces with known or bounded dimensions D_m
   - An empirical contrast functional whose expectation is minimized at the true target
-  - A weight sequence L_m satisfying the exponential-summability condition sum_m exp(-L_m D_m) <= Sigma
-  - Bounded-basis (L-infinity-type) control on each candidate subspace to enable concentration inequalities
+  - A weight sequence L_m satisfying the exponential-summability condition sum_m exp(-L_m
+    D_m) <= Sigma
+  - Bounded-basis (L-infinity-type) control on each candidate subspace to enable concentration
+    inequalities
   produces:
-  - A data-driven model selector achieving oracle-like risk bounds without prior knowledge of smoothness
-    or model membership
-  - Non-asymptotic risk guarantee decomposing into best approximation error plus complexity penalty
+  - A data-driven model selector achieving oracle-like risk bounds without prior knowledge
+    of smoothness or model membership
+  - Non-asymptotic risk guarantee decomposing into best approximation error plus complexity
+    penalty
   conflicts_with:
   - Models whose basis functions lack bounded sup-norm (L-infinity control fails)
-  - Settings where only L-2 structure is available and exponential concentration inequalities cannot be
-    applied
-  - Model families whose complexity grows super-exponentially, violating the exponential-summability condition
-    on weights
+  - Settings where only L-2 structure is available and exponential concentration inequalities
+    cannot be applied
+  - Model families whose complexity grows super-exponentially, violating the exponential-summability
+    condition on weights
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Select among a countable family of approximating subspaces by minimizing an empirical
-    loss plus a penalty proportional to subspace complexity divided by sample size, where complexity weights
-    satisfy an exponential-summability condition, yielding a non-asymptotic risk bound that decomposes
-    into best approximation error plus a complexity-over-sample-size term.
+  abstract_form: 'Select among a countable family of approximating subspaces by minimizing
+    an empirical loss plus a penalty proportional to subspace complexity divided by
+    sample size, where complexity weights satisfy an exponential-summability condition,
+    yielding a non-asymptotic risk bound that decomposes into best approximation error
+    plus a complexity-over-sample-size term.
 
     '
-  before_state: 'A target element in a normed space, a countable collection of candidate subspaces of
-    varying (possibly unknown) dimensions, and n noisy observations whose distribution is indexed by the
-    unknown target.
+  before_state: 'A target element in a normed space, a countable collection of candidate
+    subspaces of varying (possibly unknown) dimensions, and n noisy observations whose
+    distribution is indexed by the unknown target.
 
     '
-  obstacle: 'Classical model selection criteria (AIC, BIC, Mallows'' C_p) require nested model structures,
-    asymptotic regimes, or prior knowledge of the target''s smoothness class; they fail to provide finite-sample
-    risk guarantees when the target lies outside all candidate subspaces and the collection is rich and
-    non-nested.
+  obstacle: 'Classical model selection criteria (AIC, BIC, Mallows'' C_p) require
+    nested model structures, asymptotic regimes, or prior knowledge of the target''s
+    smoothness class; they fail to provide finite-sample risk guarantees when the
+    target lies outside all candidate subspaces and the collection is rich and non-nested.
 
     '
-  transformation: 'Assign each candidate subspace m a penalty pen(m) = kappa * L_m * D_m / n, where D_m
-    is its dimension and L_m >= 1 are weights satisfying sum_m exp(-L_m D_m) <= Sigma. Select the subspace
-    minimizing empirical contrast plus penalty. Bound the resulting excess risk via concentration inequalities
-    (Bernstein/Cirel''son-type) applied to the supremum of centered empirical processes over each subspace,
-    then integrate the tail bound weighted by the exponential-summability condition.
+  transformation: 'Assign each candidate subspace m a penalty pen(m) = kappa * L_m
+    * D_m / n, where D_m is its dimension and L_m >= 1 are weights satisfying sum_m
+    exp(-L_m D_m) <= Sigma. Select the subspace minimizing empirical contrast plus
+    penalty. Bound the resulting excess risk via concentration inequalities (Bernstein/Cirel''son-type)
+    applied to the supremum of centered empirical processes over each subspace, then
+    integrate the tail bound weighted by the exponential-summability condition.
 
     '
-  invariant_exploited: 'The exponential-summability condition sum_m exp(-L_m D_m) <= Sigma acts as a counting-measure
-    bound on model collection complexity, enabling union-bound-style integration of tail probabilities
-    across all candidate subspaces without requiring independence or nesting. The concentration inequality
-    for suprema of empirical processes over finite-dimensional subspaces provides the per-model fluctuation
-    control.
+  invariant_exploited: 'The exponential-summability condition sum_m exp(-L_m D_m)
+    <= Sigma acts as a counting-measure bound on model collection complexity, enabling
+    union-bound-style integration of tail probabilities across all candidate subspaces
+    without requiring independence or nesting. The concentration inequality for suprema
+    of empirical processes over finite-dimensional subspaces provides the per-model
+    fluctuation control.
 
     '
-  cost_paid: 'A multiplicative constant kappa (24 in the original proof, reducible to 2 with longer arguments)
-    inflates the penalty term; the exponential-summability condition restricts the richness of the model
-    collection (e.g., polynomially many models of each dimension); L-infinity boundedness of basis functions
-    is required for concentration, excluding heavy-tailed or unbounded bases; the resulting risk bound
-    carries a residual Sigma/n term from integrating tail probabilities.
+  cost_paid: 'A multiplicative constant kappa (24 in the original proof, reducible
+    to 2 with longer arguments) inflates the penalty term; the exponential-summability
+    condition restricts the richness of the model collection (e.g., polynomially many
+    models of each dimension); L-infinity boundedness of basis functions is required
+    for concentration, excluding heavy-tailed or unbounded bases; the resulting risk
+    bound carries a residual Sigma/n term from integrating tail probabilities.
 
     '
   preconditions:
   - Each candidate subspace is finite-dimensional with known dimension D_m
   - Basis functions of each subspace are uniformly bounded (L-infinity control)
-  - The empirical contrast has sub-exponential tails controlled by a variance proxy tied to subspace geometry
-  - The model collection satisfies the exponential-summability condition on complexity weights
+  - The empirical contrast has sub-exponential tails controlled by a variance proxy
+    tied to subspace geometry
+  - The model collection satisfies the exponential-summability condition on complexity
+    weights
   failure_modes:
-  - Basis functions with unbounded sup-norm cause concentration inequalities to fail (variance proxy diverges)
-  - Model collections too rich to satisfy exponential-summability (e.g., all subsets without combinatorial
-    penalty) yield vacuous bounds
-  - Purely L-2 structural assumptions are insufficient; without L-infinity or Bernstein-type moment control,
-    the supremum of the empirical process cannot be bounded
-  - The constant kappa is suboptimal in finite samples, leading to over-penalization and underfitting
-    in practice
+  - Basis functions with unbounded sup-norm cause concentration inequalities to fail
+    (variance proxy diverges)
+  - Model collections too rich to satisfy exponential-summability (e.g., all subsets
+    without combinatorial penalty) yield vacuous bounds
+  - Purely L-2 structural assumptions are insufficient; without L-infinity or Bernstein-type
+    moment control, the supremum of the empirical process cannot be bounded
+  - The constant kappa is suboptimal in finite samples, leading to over-penalization
+    and underfitting in practice
 sources:
 - id: W1996268356
   title: Risk bounds for model selection via penalization
@@ -184,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

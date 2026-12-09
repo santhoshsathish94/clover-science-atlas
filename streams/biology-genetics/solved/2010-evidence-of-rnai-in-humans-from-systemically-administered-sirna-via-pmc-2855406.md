@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-2855406
 kind: solved_problem
-title: Evidence of RNAi in humans from systemically administered siRNA via targeted nanoparticles
+title: Evidence of RNAi in humans from systemically administered siRNA via targeted
+  nanoparticles
 year: 2010
 streams:
 - biology-genetics
@@ -12,147 +13,169 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 92bd71a94a56ad8898704adda538b6815d55bcda5eb04785498bb09602c30b41
-one_sentence_insight: Targeted cyclodextrin nanoparticles carrying siRNA against RRM2 delivered systemically
-  to melanoma patients, with direct proof of RNAi engagement via mRNA cleavage product detection in tumor
-  biopsies.
-the_trick: A cyclodextrin-based polymer nanoparticle (~70 nm) decorated with human transferrin on its
-  surface selectively delivers siRNA into cancer cells overexpressing transferrin receptors, protecting
-  the siRNA in circulation and enabling intracellular release. A modified 5'-RLM-RACE PCR technique then
-  detects the exact mRNA cleavage fragment predicted by the RNAi mechanism, providing direct mechanistic
-  proof—not mere correlation—that the delivered siRNA engaged the RNA-induced silencing complex in human
-  tissue.
-counterfactual: Without the targeted nanoparticle, naked siRNA cannot cross cell membranes or survive
-  systemic circulation, making intracellular delivery to solid tumors impossible in a clinically compatible
-  manner. Without the 5'-RLM-RACE cleavage product assay, one could only observe mRNA reduction as a correlation,
-  never proving that the RNAi catalytic mechanism itself was engaged.
+one_sentence_insight: Targeted cyclodextrin nanoparticles carrying siRNA against RRM2
+  delivered systemically to melanoma patients, with direct proof of RNAi engagement
+  via mRNA cleavage product detection in tumor biopsies.
+the_trick: A cyclodextrin-based polymer nanoparticle (~70 nm) decorated with human
+  transferrin on its surface selectively delivers siRNA into cancer cells overexpressing
+  transferrin receptors, protecting the siRNA in circulation and enabling intracellular
+  release. A modified 5'-RLM-RACE PCR technique then detects the exact mRNA cleavage
+  fragment predicted by the RNAi mechanism, providing direct mechanistic proof—not
+  mere correlation—that the delivered siRNA engaged the RNA-induced silencing complex
+  in human tissue.
+counterfactual: Without the targeted nanoparticle, naked siRNA cannot cross cell membranes
+  or survive systemic circulation, making intracellular delivery to solid tumors impossible
+  in a clinically compatible manner. Without the 5'-RLM-RACE cleavage product assay,
+  one could only observe mRNA reduction as a correlation, never proving that the RNAi
+  catalytic mechanism itself was engaged.
 enabling_conditions:
-- Transferrin receptor upregulation on malignant melanoma cells provides a selective targeting handle
-  for the hTf-decorated nanoparticles.
-- Cyclodextrin-based polymer chemistry allows multivalent surface display of targeting ligands and PEG
-  for colloidal stability.
-- RRM2 is a single-copy essential gene whose knockdown is detectable at both mRNA and protein levels in
-  tumor biopsies.
-- The RNAi cleavage site is predictable from the siRNA antisense strand sequence, enabling a specific
-  PCR primer design for 5'-RLM-RACE detection.
-- Paired pre-treatment and post-treatment biopsies from the same patient allow within-subject normalization
-  against archived baseline tissue.
+- Transferrin receptor upregulation on malignant melanoma cells provides a selective
+  targeting handle for the hTf-decorated nanoparticles.
+- Cyclodextrin-based polymer chemistry allows multivalent surface display of targeting
+  ligands and PEG for colloidal stability.
+- RRM2 is a single-copy essential gene whose knockdown is detectable at both mRNA
+  and protein levels in tumor biopsies.
+- The RNAi cleavage site is predictable from the siRNA antisense strand sequence,
+  enabling a specific PCR primer design for 5'-RLM-RACE detection.
+- Paired pre-treatment and post-treatment biopsies from the same patient allow within-subject
+  normalization against archived baseline tissue.
 problem_structure:
-  objects: Double-stranded siRNA molecules (~21 bp), cyclodextrin-based polymer nanoparticles (~70 nm)
-    with surface-displayed human transferrin and PEG, target mRNA (RRM2), housekeeping reference mRNA
-    (TBP), and the RNA-induced silencing complex (RISC) in human tumor tissue.
-  unknown: Whether systemically administered siRNA, delivered via targeted nanoparticles, reaches the
-    cytoplasm of human tumor cells and engages the RNAi cleavage mechanism to produce the predicted mRNA
-    fragment—and by how much the target mRNA and protein are reduced.
-  constraints: siRNA is large and highly charged, cannot cross cell membranes unaided, and is degraded
-    by nucleases in serum. Nanoparticles must accumulate in tumor tissue at sufficient concentration,
-    release functional siRNA intracellularly, and avoid triggering an interferon response. Biopsy samples
-    are extremely limited in quantity and availability due to regulatory and ethical constraints.
-  objective: Demonstrate mechanistic proof of RNAi engagement in a human patient from systemically delivered
-    siRNA, confirmed by detecting the specific predicted mRNA cleavage product, alongside dose-dependent
-    mRNA and protein knockdown of RRM2.
-  regime: First-in-human Phase I dose-escalation setting (18–30 mg-siRNA/m²) in patients with refractory
-    solid tumors; limited to three patients with available paired biopsies; no prior human systemic RNAi
-    mechanistic data existed.
-  invariants: The predicted mRNA cleavage site is fixed at 10 base pairs from the 5' end of the siRNA
-    antisense strand, determined by RISC catalytic geometry. TBP expression remains stable across pre-
-    and post-treatment samples, serving as an invariant normalization reference. The siRNA sequence (siR2B+5)
-    and its target site on RRM2 mRNA do not change across doses or patients.
+  objects: Double-stranded siRNA molecules (~21 bp), cyclodextrin-based polymer nanoparticles
+    (~70 nm) with surface-displayed human transferrin and PEG, target mRNA (RRM2),
+    housekeeping reference mRNA (TBP), and the RNA-induced silencing complex (RISC)
+    in human tumor tissue.
+  unknown: Whether systemically administered siRNA, delivered via targeted nanoparticles,
+    reaches the cytoplasm of human tumor cells and engages the RNAi cleavage mechanism
+    to produce the predicted mRNA fragment—and by how much the target mRNA and protein
+    are reduced.
+  constraints: siRNA is large and highly charged, cannot cross cell membranes unaided,
+    and is degraded by nucleases in serum. Nanoparticles must accumulate in tumor
+    tissue at sufficient concentration, release functional siRNA intracellularly,
+    and avoid triggering an interferon response. Biopsy samples are extremely limited
+    in quantity and availability due to regulatory and ethical constraints.
+  objective: Demonstrate mechanistic proof of RNAi engagement in a human patient from
+    systemically delivered siRNA, confirmed by detecting the specific predicted mRNA
+    cleavage product, alongside dose-dependent mRNA and protein knockdown of RRM2.
+  regime: First-in-human Phase I dose-escalation setting (18–30 mg-siRNA/m²) in patients
+    with refractory solid tumors; limited to three patients with available paired
+    biopsies; no prior human systemic RNAi mechanistic data existed.
+  invariants: The predicted mRNA cleavage site is fixed at 10 base pairs from the
+    5' end of the siRNA antisense strand, determined by RISC catalytic geometry. TBP
+    expression remains stable across pre- and post-treatment samples, serving as an
+    invariant normalization reference. The siRNA sequence (siR2B+5) and its target
+    site on RRM2 mRNA do not change across doses or patients.
 failed_attempts:
 - approach: Naked siRNA administered systemically to mammals
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Naked siRNA is a large, highly charged molecule that cannot cross cell membranes on its
-    own, and the administration methods used (e.g., direct intraocular injection) were incompatible with
-    systemic clinical application, so no observable RNAi mechanism of action could be demonstrated in
-    solid tumor tissue.
+  why_it_failed: Naked siRNA is a large, highly charged molecule that cannot cross
+    cell membranes on its own, and the administration methods used (e.g., direct intraocular
+    injection) were incompatible with systemic clinical application, so no observable
+    RNAi mechanism of action could be demonstrated in solid tumor tissue.
   span: s:003
 - approach: Direct intraocular siRNA injection in human clinical trials (2004 onward)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: While human clinical trials with synthetic siRNAs began in 2004, they used direct intraocular
-    injections for blinding choroidal neovascularization, which cannot demonstrate whether systemic delivery
-    to distant solid tumors could engage RNAi—the key unknown for broad therapeutic applicability.
+  why_it_failed: While human clinical trials with synthetic siRNAs began in 2004,
+    they used direct intraocular injections for blinding choroidal neovascularization,
+    which cannot demonstrate whether systemic delivery to distant solid tumors could
+    engage RNAi—the key unknown for broad therapeutic applicability.
   span: s:003
 - approach: siRNA delivery vehicles validated only in animal models
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Animal studies with various delivery vehicles showed gene silencing but could not confirm
-    whether the RNAi mechanism of action actually occurred in humans from administered siRNA, because
-    species differences in delivery, biodistribution, and immune response confound direct translation
-    of the mechanistic proof.
+  why_it_failed: Animal studies with various delivery vehicles showed gene silencing
+    but could not confirm whether the RNAi mechanism of action actually occurred in
+    humans from administered siRNA, because species differences in delivery, biodistribution,
+    and immune response confound direct translation of the mechanistic proof.
   span: s:003
 operator_interface:
   requires:
-  - A target cell population overexpressing a specific surface receptor relative to healthy tissue
-  - A molecular cargo that is membrane-impermeable and requires intracellular access to act
-  - A mechanism-specific cleavage or reaction product whose detection proves pathway engagement (not mere
-    correlation)
+  - A target cell population overexpressing a specific surface receptor relative to
+    healthy tissue
+  - A molecular cargo that is membrane-impermeable and requires intracellular access
+    to act
+  - A mechanism-specific cleavage or reaction product whose detection proves pathway
+    engagement (not mere correlation)
   - A stable reference signal enabling normalization of target readout across samples
   produces:
-  - Selective intracellular accumulation of functional cargo in receptor-overexpressing cells with dose-dependent
-    targeting
-  - Direct mechanistic proof of pathway engagement via detection of the predicted molecular cleavage product
-  - Quantitative target knockdown measured as normalized ratio relative to pre-treatment baseline
+  - Selective intracellular accumulation of functional cargo in receptor-overexpressing
+    cells with dose-dependent targeting
+  - Direct mechanistic proof of pathway engagement via detection of the predicted
+    molecular cleavage product
+  - Quantitative target knockdown measured as normalized ratio relative to pre-treatment
+    baseline
   conflicts_with:
-  - Target receptor not differentially expressed on the intended cell population (no selective accumulation)
+  - Target receptor not differentially expressed on the intended cell population (no
+    selective accumulation)
   - Cargo degradation in circulation overwhelms receptor-mediated uptake kinetics
-  - Target molecule expression restricted to a narrow cell-cycle window, confounding bulk tissue readout
+  - Target molecule expression restricted to a narrow cell-cycle window, confounding
+    bulk tissue readout
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A receptor-ligand-decorated protective carrier delivers a membrane-impermeable functional
-    cargo selectively to cells overexpressing a specific surface receptor, and a mechanism-specific cleavage
-    product is detected to prove causal pathway engagement rather than mere abundance reduction.
+  abstract_form: 'A receptor-ligand-decorated protective carrier delivers a membrane-impermeable
+    functional cargo selectively to cells overexpressing a specific surface receptor,
+    and a mechanism-specific cleavage product is detected to prove causal pathway
+    engagement rather than mere abundance reduction.
 
     '
-  before_state: 'A functional molecular cargo exists that can act inside cells but cannot cross lipid
-    bilayers; target cells overexpress a surface receptor absent or low on non-target cells; no delivery
-    vehicle exists to bridge the membrane barrier systemically.
+  before_state: 'A functional molecular cargo exists that can act inside cells but
+    cannot cross lipid bilayers; target cells overexpress a surface receptor absent
+    or low on non-target cells; no delivery vehicle exists to bridge the membrane
+    barrier systemically.
 
     '
-  obstacle: 'The cargo is large and charged, preventing passive membrane crossing; systemic administration
-    without a carrier leads to rapid clearance and non-specific distribution; animal-model efficacy does
-    not confirm that the intended molecular pathway is actually engaged in the target organism.
+  obstacle: 'The cargo is large and charged, preventing passive membrane crossing;
+    systemic administration without a carrier leads to rapid clearance and non-specific
+    distribution; animal-model efficacy does not confirm that the intended molecular
+    pathway is actually engaged in the target organism.
 
     '
-  transformation: 'Encapsulate the cargo in a biocompatible nanoparticle whose exterior displays a ligand
-    with high affinity for the overexpressed receptor; administer systemically; the ligand-receptor binding
-    mediates selective cellular uptake; intracellular release engages the cargo''s native molecular mechanism;
-    detect the predicted sequence-specific cleavage product to confirm mechanism activation.
+  transformation: 'Encapsulate the cargo in a biocompatible nanoparticle whose exterior
+    displays a ligand with high affinity for the overexpressed receptor; administer
+    systemically; the ligand-receptor binding mediates selective cellular uptake;
+    intracellular release engages the cargo''s native molecular mechanism; detect
+    the predicted sequence-specific cleavage product to confirm mechanism activation.
 
     '
-  invariant_exploited: 'Differential receptor expression on target vs. non-target cells provides a selective
-    binding channel; the molecular mechanism produces a unique, position-specific cleavage product that
-    serves as an invariant fingerprint of pathway engagement, distinguishing true mechanism activation
-    from non-specific abundance reduction.
+  invariant_exploited: 'Differential receptor expression on target vs. non-target
+    cells provides a selective binding channel; the molecular mechanism produces a
+    unique, position-specific cleavage product that serves as an invariant fingerprint
+    of pathway engagement, distinguishing true mechanism activation from non-specific
+    abundance reduction.
 
     '
-  cost_paid: 'Multi-component nanoparticle synthesis complexity; dose-dependent nanoparticle accumulation
-    is finite and may saturate receptor availability; clinical trial limited to small sample size due
-    to regulatory constraints on biopsy collection; cleavage-product detection is qualitative (band presence/absence)
-    not quantitative; variable patient-to-patient delivery efficiency.
+  cost_paid: 'Multi-component nanoparticle synthesis complexity; dose-dependent nanoparticle
+    accumulation is finite and may saturate receptor availability; clinical trial
+    limited to small sample size due to regulatory constraints on biopsy collection;
+    cleavage-product detection is qualitative (band presence/absence) not quantitative;
+    variable patient-to-patient delivery efficiency.
 
     '
   preconditions:
-  - Target cell population must overexpress the cognate surface receptor at significantly higher levels
-    than healthy tissue
-  - Cargo must remain functional (structurally intact) during systemic circulation within the carrier
-  - The molecular mechanism must produce a unique, predictable cleavage or reaction product detectable
-    by a specific assay
-  - A stable reference signal must exist for normalization of target measurements across pre- and post-treatment
-    samples
+  - Target cell population must overexpress the cognate surface receptor at significantly
+    higher levels than healthy tissue
+  - Cargo must remain functional (structurally intact) during systemic circulation
+    within the carrier
+  - The molecular mechanism must produce a unique, predictable cleavage or reaction
+    product detectable by a specific assay
+  - A stable reference signal must exist for normalization of target measurements
+    across pre- and post-treatment samples
   failure_modes:
-  - Receptor expression is not differential, leading to non-selective distribution and loss of targeting
-    specificity
-  - Cargo is degraded or released prematurely in circulation before reaching target cells
-  - Cleavage product is below detection threshold in some patients, yielding false-negative mechanistic
-    proof
-  - Target molecule expression is cell-cycle-restricted, causing bulk tissue measurements to underestimate
-    or confound knockdown magnitude
+  - Receptor expression is not differential, leading to non-selective distribution
+    and loss of targeting specificity
+  - Cargo is degraded or released prematurely in circulation before reaching target
+    cells
+  - Cleavage product is below detection threshold in some patients, yielding false-negative
+    mechanistic proof
+  - Target molecule expression is cell-cycle-restricted, causing bulk tissue measurements
+    to underestimate or confound knockdown magnitude
   - Pre-treatment baseline samples are collected too far in advance, confounding treatment-attributable
     change with natural variation
 sources:
 - id: PMC-2855406
-  title: Evidence of RNAi in humans from systemically administered siRNA via targeted nanoparticles
+  title: Evidence of RNAi in humans from systemically administered siRNA via targeted
+    nanoparticles
   url: https://doi.org/10.1038/nature08956
 solves:
 - P-evidence-of-rnai-in-humans-from-systemically-administere
@@ -193,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

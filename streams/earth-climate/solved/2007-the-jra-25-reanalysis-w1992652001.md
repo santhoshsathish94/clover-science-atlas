@@ -12,152 +12,175 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c1b9934a04a6717a8e292e6cfe4093c56958a7006ccac1d232f23621a32de9c8
-one_sentence_insight: JRA-25 achieved a consistent 26-year global reanalysis by conservatively selecting
-  satellite channels, applying cycle-updated bias correction, and extending assimilation windows for stratospheric
-  data.
-the_trick: Rather than assimilating all available satellite channels, JRA-25 selectively used only tropospheric
-  TOVS channels requiring simple quality control, applied a 1D-Var bias correction that automatically
-  refreshed mean departures each assimilation cycle to remove instrument drift, and extended the assimilation
-  window to 12 hours for stratospheric channels to prevent unstable analyses in data-sparse regions.
-counterfactual: Without these conservative choices—particularly the careful SSM/I precipitable water adjustment
-  and selective TOVS channel use—satellite data gaps and inter-satellite shifts would have introduced
-  severe discontinuities in stratospheric and tropical temperatures, degrading the reanalysis's climate
-  utility.
+one_sentence_insight: JRA-25 achieved a consistent 26-year global reanalysis by conservatively
+  selecting satellite channels, applying cycle-updated bias correction, and extending
+  assimilation windows for stratospheric data.
+the_trick: Rather than assimilating all available satellite channels, JRA-25 selectively
+  used only tropospheric TOVS channels requiring simple quality control, applied a
+  1D-Var bias correction that automatically refreshed mean departures each assimilation
+  cycle to remove instrument drift, and extended the assimilation window to 12 hours
+  for stratospheric channels to prevent unstable analyses in data-sparse regions.
+counterfactual: Without these conservative choices—particularly the careful SSM/I
+  precipitable water adjustment and selective TOVS channel use—satellite data gaps
+  and inter-satellite shifts would have introduced severe discontinuities in stratospheric
+  and tropical temperatures, degrading the reanalysis's climate utility.
 enabling_conditions:
-- A single fixed 3D-Var data assimilation system with T106L40 spectral model running unaltered for 26
-  years
-- JMA's independent development of TOVS brightness temperature assimilation and quality control capability
-- Availability of enhanced conventional observations including Chinese snow depth, GAME, and Indonesian
-  upper-air data
-- Cycle-updated 1D-Var bias correction framework capable of automatically tracking instrument drift
+- A single fixed 3D-Var data assimilation system with T106L40 spectral model running
+  unaltered for 26 years
+- JMA's independent development of TOVS brightness temperature assimilation and quality
+  control capability
+- Availability of enhanced conventional observations including Chinese snow depth,
+  GAME, and Indonesian upper-air data
+- Cycle-updated 1D-Var bias correction framework capable of automatically tracking
+  instrument drift
 problem_structure:
-  objects: A fixed numerical weather prediction model (T106L40 GSM), a 3D-Var data assimilation system,
-    heterogeneous satellite radiance observations (TOVS/HIRS/SSU/SSM/I), radiosonde profiles with solar-elevation-dependent
-    biases, and conventional surface/upper-air observations spanning 1979–2004.
-  unknown: A temporally consistent, high-quality analysis of atmospheric state variables (temperature,
-    wind, humidity, precipitation) across the full 26-year period at 6-hourly intervals.
-  constraints: The assimilation system, model, and supercomputer must remain fixed and unaltered throughout
-    the entire period; satellite observation systems changed over time introducing discontinuities; stratospheric
-    observations are extremely sparse with 12-hour satellite revisit times; radiosonde temperature biases
-    vary by country, region, and solar elevation.
-  objective: Minimize analysis error while maintaining temporal homogeneity across decades, ensuring that
-    changes in the observing system do not introduce spurious jumps in the reanalysis fields.
-  regime: Multi-decadal reanalysis regime with evolving satellite observing systems, data-sparse upper
-    stratosphere, and heterogeneous conventional observation networks concentrated in the Northern Hemisphere.
-  invariants: The background error covariance uses multivariate coupling based on linear geostrophic balance
-    between mass and wind error fields; the 3D-Var cost function structure and T106L40 model physics remain
-    fixed throughout the 26-year period.
+  objects: A fixed numerical weather prediction model (T106L40 GSM), a 3D-Var data
+    assimilation system, heterogeneous satellite radiance observations (TOVS/HIRS/SSU/SSM/I),
+    radiosonde profiles with solar-elevation-dependent biases, and conventional surface/upper-air
+    observations spanning 1979–2004.
+  unknown: A temporally consistent, high-quality analysis of atmospheric state variables
+    (temperature, wind, humidity, precipitation) across the full 26-year period at
+    6-hourly intervals.
+  constraints: The assimilation system, model, and supercomputer must remain fixed
+    and unaltered throughout the entire period; satellite observation systems changed
+    over time introducing discontinuities; stratospheric observations are extremely
+    sparse with 12-hour satellite revisit times; radiosonde temperature biases vary
+    by country, region, and solar elevation.
+  objective: Minimize analysis error while maintaining temporal homogeneity across
+    decades, ensuring that changes in the observing system do not introduce spurious
+    jumps in the reanalysis fields.
+  regime: Multi-decadal reanalysis regime with evolving satellite observing systems,
+    data-sparse upper stratosphere, and heterogeneous conventional observation networks
+    concentrated in the Northern Hemisphere.
+  invariants: The background error covariance uses multivariate coupling based on
+    linear geostrophic balance between mass and wind error fields; the 3D-Var cost
+    function structure and T106L40 model physics remain fixed throughout the 26-year
+    period.
 failed_attempts:
-- approach: Direct assimilation of all available TOVS satellite channels without selective filtering
+- approach: Direct assimilation of all available TOVS satellite channels without selective
+    filtering
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: JMA had no previous experience assimilating TOVS brightness temperatures, and unfiltered
-    assimilation of satellite data gaps and inter-satellite shifts introduced spurious discontinuities
-    in stratospheric and upper tropospheric temperatures whenever changes in the observation system took
-    place.
+  why_it_failed: JMA had no previous experience assimilating TOVS brightness temperatures,
+    and unfiltered assimilation of satellite data gaps and inter-satellite shifts
+    introduced spurious discontinuities in stratospheric and upper tropospheric temperatures
+    whenever changes in the observation system took place.
   span: s:008
-- approach: Standard 6-hourly assimilation window applied uniformly to all satellite channels including
-    stratospheric sensors
+- approach: Standard 6-hourly assimilation window applied uniformly to all satellite
+    channels including stratospheric sensors
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: In the upper stratosphere very few observations existed other than TOVS, and since a
-    NOAA satellite takes about 12 hours to cover the whole globe, unobserved regions were extensive during
-    a 6-hourly assimilation window, leading to unstable analyses in data-sparse regions.
+  why_it_failed: In the upper stratosphere very few observations existed other than
+    TOVS, and since a NOAA satellite takes about 12 hours to cover the whole globe,
+    unobserved regions were extensive during a 6-hourly assimilation window, leading
+    to unstable analyses in data-sparse regions.
   span: s:009
-- approach: Uncorrected radiosonde temperature assimilation without accounting for solar radiative heating
-    biases
+- approach: Uncorrected radiosonde temperature assimilation without accounting for
+    solar radiative heating biases
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Radiosonde temperature biases driven by solar radiative heating combined with emitted
-    longwave radiation from the sensor varied by country, region, and solar elevation, making uncorrected
-    assimilation unreliable and confounding true atmospheric signals with instrument artifacts.
+  why_it_failed: Radiosonde temperature biases driven by solar radiative heating combined
+    with emitted longwave radiation from the sensor varied by country, region, and
+    solar elevation, making uncorrected assimilation unreliable and confounding true
+    atmospheric signals with instrument artifacts.
   span: s:011
 operator_interface:
   requires:
-  - A fixed variational analysis operator (cost function with background + observation terms) held constant
-    over the entire assimilation period
-  - Multiple heterogeneous observation streams with known or estimable systematic biases per instrument/epoch
-  - A background (first-guess) forecast state available at each assimilation cycle to compute departures
-  - Sufficient observation density within each assimilation window to estimate mean departure as a bias
-    proxy
+  - A fixed variational analysis operator (cost function with background + observation
+    terms) held constant over the entire assimilation period
+  - Multiple heterogeneous observation streams with known or estimable systematic
+    biases per instrument/epoch
+  - A background (first-guess) forecast state available at each assimilation cycle
+    to compute departures
+  - Sufficient observation density within each assimilation window to estimate mean
+    departure as a bias proxy
   produces:
-  - A temporally consistent multi-decade analysis record free of instrument-switch discontinuities (to
-    the extent bias correction converges)
+  - A temporally consistent multi-decade analysis record free of instrument-switch
+    discontinuities (to the extent bias correction converges)
   - Bias-corrected observation departures with zero cycle-mean by construction
-  - Conservative subset of assimilated channels that avoids propagating inter-instrument shifts into the
-    analysis
+  - Conservative subset of assimilated channels that avoids propagating inter-instrument
+    shifts into the analysis
   conflicts_with:
-  - When observation-system changes are so abrupt that cycle-updated bias correction cannot converge within
-    one assimilation cycle
-  - When the background forecast equilibrium state is itself biased, causing the mean-departure bias estimate
-    to absorb model error rather than instrument error
-  - When extending the assimilation window to cover sparse regions introduces excessive temporal smoothing
-    that degrades time-resolved signals
+  - When observation-system changes are so abrupt that cycle-updated bias correction
+    cannot converge within one assimilation cycle
+  - When the background forecast equilibrium state is itself biased, causing the mean-departure
+    bias estimate to absorb model error rather than instrument error
+  - When extending the assimilation window to cover sparse regions introduces excessive
+    temporal smoothing that degrades time-resolved signals
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'A fixed variational (cost-function-minimizing) analysis operator is held invariant over
-    a long time series while heterogeneous observation streams are selectively filtered, cycle-updated
-    bias-corrected via mean-departure estimation, and temporally window-extended for sparse-coverage regions,
-    yielding a temporally consistent reanalysis record.
+  abstract_form: 'A fixed variational (cost-function-minimizing) analysis operator
+    is held invariant over a long time series while heterogeneous observation streams
+    are selectively filtered, cycle-updated bias-corrected via mean-departure estimation,
+    and temporally window-extended for sparse-coverage regions, yielding a temporally
+    consistent reanalysis record.
 
     '
-  before_state: 'A heterogeneous stream of observations from multiple instruments spanning decades, each
-    with unknown or drifting systematic biases, sparse coverage in certain regions/layers, and abrupt
-    discontinuities at instrument transitions, fed into a fixed variational analysis system whose background
-    state may itself be biased.
+  before_state: 'A heterogeneous stream of observations from multiple instruments
+    spanning decades, each with unknown or drifting systematic biases, sparse coverage
+    in certain regions/layers, and abrupt discontinuities at instrument transitions,
+    fed into a fixed variational analysis system whose background state may itself
+    be biased.
 
     '
-  obstacle: 'Instrument heterogeneity and drift over decades introduce spurious discontinuities in the
-    analysis; sparse observational coverage in certain regions/layers means a short assimilation window
-    leaves large unobserved areas, and uncorrected systematic biases (e.g., sensor radiative heating)
-    corrupt the cost-function minimum, propagating errors into the analysis.
+  obstacle: 'Instrument heterogeneity and drift over decades introduce spurious discontinuities
+    in the analysis; sparse observational coverage in certain regions/layers means
+    a short assimilation window leaves large unobserved areas, and uncorrected systematic
+    biases (e.g., sensor radiative heating) corrupt the cost-function minimum, propagating
+    errors into the analysis.
 
     '
-  transformation: '(1) Select a conservative subset of observation channels (those requiring only simple
-    QC) to minimize propagation of inter-instrument shifts. (2) At each assimilation cycle, compute the
-    mean departure (observation minus background) over the selected channels and subtract it as a bias
-    correction, updating every cycle (cycle-updated 1D-Var). (3) For sparse-coverage regions, extend the
-    assimilation temporal window (e.g., doubling from 6h to 12h) and double the spatial thinning to reduce
-    the large spatial impact of isolated observations. (4) Apply stratified bias correction (by sub-region
-    and covariate class) to conventional observations with known physical bias drivers. (5) Carefully
-    adjust retrieved geophysical quantities to better fit the first guess, preventing spin-up degradation
+  transformation: '(1) Select a conservative subset of observation channels (those
+    requiring only simple QC) to minimize propagation of inter-instrument shifts.
+    (2) At each assimilation cycle, compute the mean departure (observation minus
+    background) over the selected channels and subtract it as a bias correction, updating
+    every cycle (cycle-updated 1D-Var). (3) For sparse-coverage regions, extend the
+    assimilation temporal window (e.g., doubling from 6h to 12h) and double the spatial
+    thinning to reduce the large spatial impact of isolated observations. (4) Apply
+    stratified bias correction (by sub-region and covariate class) to conventional
+    observations with known physical bias drivers. (5) Carefully adjust retrieved
+    geophysical quantities to better fit the first guess, preventing spin-up degradation
     at instrument introduction.
 
     '
-  invariant_exploited: 'The variational cost function''s background–observation balance is preserved under
-    cycle-updated bias correction: by construction the mean corrected departure is zero, so the bias estimate
-    does not shift the analysis mean but only removes the systematic offset. The fixed analysis operator
-    (same cost function, same model, same resolution) guarantees temporal consistency of the variational
-    mapping, so any change in the analysis is attributable solely to changes in observations, not to changes
-    in the assimilation machinery.
+  invariant_exploited: 'The variational cost function''s background–observation balance
+    is preserved under cycle-updated bias correction: by construction the mean corrected
+    departure is zero, so the bias estimate does not shift the analysis mean but only
+    removes the systematic offset. The fixed analysis operator (same cost function,
+    same model, same resolution) guarantees temporal consistency of the variational
+    mapping, so any change in the analysis is attributable solely to changes in observations,
+    not to changes in the assimilation machinery.
 
     '
-  cost_paid: 'Conservative channel selection discards potentially useful information from excluded channels,
-    reducing analysis information content. Cycle-updated bias correction assumes the mean departure is
-    dominated by instrument bias rather than model error, conflating the two when the background is systematically
-    biased. Extended assimilation windows smooth temporal variability, degrading time-resolved signals
-    in sparse regions. Stratified bias correction requires external metadata (country, solar elevation
-    class) and empirical calibration, adding complexity and potential overfitting.
+  cost_paid: 'Conservative channel selection discards potentially useful information
+    from excluded channels, reducing analysis information content. Cycle-updated bias
+    correction assumes the mean departure is dominated by instrument bias rather than
+    model error, conflating the two when the background is systematically biased.
+    Extended assimilation windows smooth temporal variability, degrading time-resolved
+    signals in sparse regions. Stratified bias correction requires external metadata
+    (country, solar elevation class) and empirical calibration, adding complexity
+    and potential overfitting.
 
     '
   preconditions:
-  - A single fixed variational analysis system (model, resolution, cost function) must be held constant
-    over the entire multi-decade period
-  - Observation biases must be estimable as a systematic mean departure from the background, separable
-    from random noise
-  - Sufficient observation density within each (possibly extended) assimilation window to compute a stable
-    mean departure
-  - Conventional observations with physical bias drivers must be stratifiable by known covariates (e.g.,
-    sub-region, solar elevation)
+  - A single fixed variational analysis system (model, resolution, cost function)
+    must be held constant over the entire multi-decade period
+  - Observation biases must be estimable as a systematic mean departure from the background,
+    separable from random noise
+  - Sufficient observation density within each (possibly extended) assimilation window
+    to compute a stable mean departure
+  - Conventional observations with physical bias drivers must be stratifiable by known
+    covariates (e.g., sub-region, solar elevation)
   failure_modes:
-  - When instrument changes are so abrupt that the cycle-updated bias correction cannot converge within
-    one cycle, residual discontinuities persist in the analysis
-  - When the background forecast itself carries a systematic bias, the mean-departure estimate absorbs
-    model error, corrupting both the bias correction and the analysis
-  - When extended temporal windows are applied to regions with genuinely high temporal variability, the
-    smoothing destroys real signals
-  - When the conservative channel selection is too aggressive, the analysis loses sensitivity to important
-    atmospheric variables, degrading quality in data-sparse regions
+  - When instrument changes are so abrupt that the cycle-updated bias correction cannot
+    converge within one cycle, residual discontinuities persist in the analysis
+  - When the background forecast itself carries a systematic bias, the mean-departure
+    estimate absorbs model error, corrupting both the bias correction and the analysis
+  - When extended temporal windows are applied to regions with genuinely high temporal
+    variability, the smoothing destroys real signals
+  - When the conservative channel selection is too aggressive, the analysis loses
+    sensitivity to important atmospheric variables, degrading quality in data-sparse
+    regions
 sources:
 - id: W1992652001
   title: The JRA-25 Reanalysis
@@ -205,6 +228,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

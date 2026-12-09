@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1001.3915
 kind: solved_problem
-title: Graphene Field-Effect Transistors with High On/Off Current Ratio and Large Transport Band Gap at
-  Room Temperature
+title: Graphene Field-Effect Transistors with High On/Off Current Ratio and Large
+  Transport Band Gap at Room Temperature
 year: 2010
 streams:
 - materials
@@ -13,145 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 59b9e5d2a3f7d60ca4fde0389cf2a7b9f77742846259d1863274e774328c5005
-one_sentence_insight: A thin organic seed layer between graphene and ALD-deposited HfO₂ preserves bi-layer
-  graphene quality while enabling a >130 meV transport bandgap and on/off ratio of ~100 at room temperature.
-the_trick: Spin-coating a ~9 nm polyhydroxystyrene-derivative (NFC 1400-3CP) onto bi-layer graphene before
-  ALD HfO₂ deposition provides both nucleation sites (via methyl and hydroxyl groups) for uniform high-k
-  growth on the inert graphene surface and a chemical buffer that shields the channel from ALD process
-  damage. This dual-gate architecture then allows independent tuning of carrier doping (back gate) and
-  perpendicular displacement field (top gate), breaking A1/B2 sublattice symmetry to open a large, tunable
-  transport bandgap without degrading mobility.
-counterfactual: Without the organic seed layer, direct ALD HfO₂ deposition damages or contaminates the
-  bi-layer graphene channel, leaving only a few-meV transport bandgap and an on/off ratio comparable to
-  single-layer graphene FETs (~4–5). The theoretical inversion-symmetry-breaking mechanism remains intact,
-  but the device cannot realize it because the channel quality is destroyed during fabrication.
+one_sentence_insight: A thin organic seed layer between graphene and ALD-deposited
+  HfO₂ preserves bi-layer graphene quality while enabling a >130 meV transport bandgap
+  and on/off ratio of ~100 at room temperature.
+the_trick: Spin-coating a ~9 nm polyhydroxystyrene-derivative (NFC 1400-3CP) onto
+  bi-layer graphene before ALD HfO₂ deposition provides both nucleation sites (via
+  methyl and hydroxyl groups) for uniform high-k growth on the inert graphene surface
+  and a chemical buffer that shields the channel from ALD process damage. This dual-gate
+  architecture then allows independent tuning of carrier doping (back gate) and perpendicular
+  displacement field (top gate), breaking A1/B2 sublattice symmetry to open a large,
+  tunable transport bandgap without degrading mobility.
+counterfactual: Without the organic seed layer, direct ALD HfO₂ deposition damages
+  or contaminates the bi-layer graphene channel, leaving only a few-meV transport
+  bandgap and an on/off ratio comparable to single-layer graphene FETs (~4–5). The
+  theoretical inversion-symmetry-breaking mechanism remains intact, but the device
+  cannot realize it because the channel quality is destroyed during fabrication.
 enabling_conditions:
-- Bernal-stacked bi-layer graphene of sufficient quality (identified by optical contrast and Raman spectroscopy)
-- Organic seed layer (NFC 1400-3CP, ~9 nm) providing ALD nucleation sites and chemical buffering on inert
-  graphene
+- Bernal-stacked bi-layer graphene of sufficient quality (identified by optical contrast
+  and Raman spectroscopy)
+- Organic seed layer (NFC 1400-3CP, ~9 nm) providing ALD nucleation sites and chemical
+  buffering on inert graphene
 - Low-temperature ALD (T < 200 °C) for HfO₂ deposition to avoid thermal damage
 - Dual-gate architecture enabling independent control of doping and displacement field
-- 300 nm SiO₂/Si back gate providing global doping control and sufficient optical/Raman contrast for flake
-  identification
+- 300 nm SiO₂/Si back gate providing global doping control and sufficient optical/Raman
+  contrast for flake identification
 problem_structure:
-  objects: Bernal-stacked bi-layer graphene channel (two coupled honeycomb lattices with A1/B2 sublattice
-    sites), dual-gate dielectric stack (SiO₂ back gate, organic seed + HfO₂ top gate), metal-semiconductor
-    contacts (Ti/Pd/Au), and the perpendicular displacement field D_avg applied across the bi-layer.
-  unknown: The magnitude of the electrical transport bandgap (in meV) and the corresponding on/off current
-    ratio achievable at room temperature as a function of displacement field D_avg.
-  constraints: Inversion symmetry between A1 and B2 sublattices must be broken by a perpendicular electric
-    field; the bi-layer graphene channel must remain undamaged during high-k dielectric deposition; the
-    Schottky barrier at metal-graphene contacts couples to the measured off-current; extracted barrier
-    height is a lower bound when comparable to kT due to contact and channel resistance contributions.
-  objective: Maximize the room-temperature on/off current ratio and transport bandgap by tuning the perpendicular
-    displacement field while preserving graphene channel integrity through the fabrication process.
-  regime: Room-temperature (300 K) and cryogenic (20 K) transport in a mesoscopic bi-layer graphene FET
-    (channel ~1.6 µm × 3 µm) with displacement fields up to ~2.2 V/nm; thermionic-emission regime where
-    off-current is governed by Schottky barrier height relative to kT.
-  invariants: Bernal stacking order of bi-layer graphene; total carrier density controlled by back gate;
-    displacement field controlled by top gate; metal-semiconductor contact geometry; dielectric constants
-    and thicknesses of the gate stack layers.
+  objects: Bernal-stacked bi-layer graphene channel (two coupled honeycomb lattices
+    with A1/B2 sublattice sites), dual-gate dielectric stack (SiO₂ back gate, organic
+    seed + HfO₂ top gate), metal-semiconductor contacts (Ti/Pd/Au), and the perpendicular
+    displacement field D_avg applied across the bi-layer.
+  unknown: The magnitude of the electrical transport bandgap (in meV) and the corresponding
+    on/off current ratio achievable at room temperature as a function of displacement
+    field D_avg.
+  constraints: Inversion symmetry between A1 and B2 sublattices must be broken by
+    a perpendicular electric field; the bi-layer graphene channel must remain undamaged
+    during high-k dielectric deposition; the Schottky barrier at metal-graphene contacts
+    couples to the measured off-current; extracted barrier height is a lower bound
+    when comparable to kT due to contact and channel resistance contributions.
+  objective: Maximize the room-temperature on/off current ratio and transport bandgap
+    by tuning the perpendicular displacement field while preserving graphene channel
+    integrity through the fabrication process.
+  regime: Room-temperature (300 K) and cryogenic (20 K) transport in a mesoscopic
+    bi-layer graphene FET (channel ~1.6 µm × 3 µm) with displacement fields up to
+    ~2.2 V/nm; thermionic-emission regime where off-current is governed by Schottky
+    barrier height relative to kT.
+  invariants: Bernal stacking order of bi-layer graphene; total carrier density controlled
+    by back gate; displacement field controlled by top gate; metal-semiconductor contact
+    geometry; dielectric constants and thicknesses of the gate stack layers.
 failed_attempts:
 - approach: Uniaxial strain applied to single-layer graphene
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Uniaxial strain produced only limited and uncontrolled bandgap effects in graphene, insufficient
-    for reproducible device-grade switching.
+  why_it_failed: Uniaxial strain produced only limited and uncontrolled bandgap effects
+    in graphene, insufficient for reproducible device-grade switching.
   span: s:003
 - approach: Substrate interaction to induce a bandgap in graphene
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Substrate-induced bandgaps were uncontrolled and confounded by substrate disorder, preventing
-    reliable or large transport gaps.
+  why_it_failed: Substrate-induced bandgaps were uncontrolled and confounded by substrate
+    disorder, preventing reliable or large transport gaps.
   span: s:003
 - approach: Lateral confinement (graphene nanoribbons)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Graphene nanoribbons exhibited bandgaps up to a few hundred meV, but there was no reliable
-    method to produce nanoribbons with desirable nanometer-scale width, and carrier mobility in ultranarrow
-    ribbons was typically lower than in large-area graphene.
+  why_it_failed: Graphene nanoribbons exhibited bandgaps up to a few hundred meV,
+    but there was no reliable method to produce nanoribbons with desirable nanometer-scale
+    width, and carrier mobility in ultranarrow ribbons was typically lower than in
+    large-area graphene.
   span: s:003
 - approach: Conventional high-k dielectric deposition directly onto bi-layer graphene
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Conventional high-k ALD deposition degraded or contaminated the bi-layer graphene channel,
-    destroying the inversion-symmetry breaking needed to open a transport gap and yielding only a few-meV
-    electrical bandgap despite theoretical predictions of up to 300 meV.
+  why_it_failed: Conventional high-k ALD deposition degraded or contaminated the bi-layer
+    graphene channel, destroying the inversion-symmetry breaking needed to open a
+    transport gap and yielding only a few-meV electrical bandgap despite theoretical
+    predictions of up to 300 meV.
   span: s:005
 operator_interface:
   requires:
-  - A two-dimensional channel material possessing a hidden or latent bandgap accessible only under broken
-    inversion symmetry (e.g., biased bi-layer stacking)
-  - An inert or chemically passive channel surface that cannot directly nucleate high-permittivity dielectric
-    growth
-  - A dual-gate architecture permitting independent control of carrier density and perpendicular displacement
-    field
+  - A two-dimensional channel material possessing a hidden or latent bandgap accessible
+    only under broken inversion symmetry (e.g., biased bi-layer stacking)
+  - An inert or chemically passive channel surface that cannot directly nucleate high-permittivity
+    dielectric growth
+  - A dual-gate architecture permitting independent control of carrier density and
+    perpendicular displacement field
   produces:
-  - A tunable transport bandgap in a nominally zero-gap channel, verified by thermionic-emission off-current
-    scaling
-  - Room-temperature on/off current ratio exceeding 10× that of the ungapped baseline device
+  - A tunable transport bandgap in a nominally zero-gap channel, verified by thermionic-emission
+    off-current scaling
+  - Room-temperature on/off current ratio exceeding 10× that of the ungapped baseline
+    device
   conflicts_with:
-  - Channel materials whose bandgap is intrinsic and not field-tunable (operator adds unnecessary complexity)
-  - Single-layer geometries where inversion symmetry cannot be broken by a perpendicular field regardless
-    of gate stack quality
+  - Channel materials whose bandgap is intrinsic and not field-tunable (operator adds
+    unnecessary complexity)
+  - Single-layer geometries where inversion symmetry cannot be broken by a perpendicular
+    field regardless of gate stack quality
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Apply a symmetry-breaking external field across a two-dimensional quantum-confined system
-    whose latent bandgap is hidden by an intrinsic symmetry, using an interfacial buffer layer to enable
-    the field-applying structure without degrading the confined system, thereby converting a gapless conductor
-    into a switchable semiconductor.
+  abstract_form: 'Apply a symmetry-breaking external field across a two-dimensional
+    quantum-confined system whose latent bandgap is hidden by an intrinsic symmetry,
+    using an interfacial buffer layer to enable the field-applying structure without
+    degrading the confined system, thereby converting a gapless conductor into a switchable
+    semiconductor.
 
     '
-  before_state: 'A two-dimensional confined system with a latent bandgap that is optically accessible
-    but electrically closed due to an unbroken spatial inversion symmetry between sublattice sites; the
-    system surface is chemically inert, preventing direct deposition of a high-permittivity gating structure.
+  before_state: 'A two-dimensional confined system with a latent bandgap that is optically
+    accessible but electrically closed due to an unbroken spatial inversion symmetry
+    between sublattice sites; the system surface is chemically inert, preventing direct
+    deposition of a high-permittivity gating structure.
 
     '
-  obstacle: 'The symmetry that protects the gapless electronic state cannot be broken without applying
-    a strong perpendicular electric field, but the conventional deposition process for high-permittivity
-    dielectrics degrades or contaminates the inert confined surface, destroying the very coherence needed
-    to realize the field-induced gap in transport.
+  obstacle: 'The symmetry that protects the gapless electronic state cannot be broken
+    without applying a strong perpendicular electric field, but the conventional deposition
+    process for high-permittivity dielectrics degrades or contaminates the inert confined
+    surface, destroying the very coherence needed to realize the field-induced gap
+    in transport.
 
     '
-  transformation: 'Introduce a thin organic seed layer that simultaneously (a) provides chemical nucleation
-    sites for high-permittivity dielectric growth on the inert surface and (b) buffers the confined system
-    from deposition damage, then apply a dual-gate bias architecture that independently controls global
-    carrier doping (back gate) and perpendicular displacement field (top gate), maximizing the symmetry-breaking
+  transformation: 'Introduce a thin organic seed layer that simultaneously (a) provides
+    chemical nucleation sites for high-permittivity dielectric growth on the inert
+    surface and (b) buffers the confined system from deposition damage, then apply
+    a dual-gate bias architecture that independently controls global carrier doping
+    (back gate) and perpendicular displacement field (top gate), maximizing the symmetry-breaking
     field without channel degradation.
 
     '
-  invariant_exploited: 'The inversion symmetry of the bi-layer stacking is exact in equilibrium but is
-    a discrete symmetry that can be explicitly broken by a perpendicular electric field; the resulting
-    sublattice potential difference scales linearly with the displacement field, opening a bandgap proportional
-    to the applied field strength.
+  invariant_exploited: 'The inversion symmetry of the bi-layer stacking is exact in
+    equilibrium but is a discrete symmetry that can be explicitly broken by a perpendicular
+    electric field; the resulting sublattice potential difference scales linearly
+    with the displacement field, opening a bandgap proportional to the applied field
+    strength.
 
     '
-  cost_paid: 'Added fabrication complexity (three e-beam lithography steps, organic seed layer spin-coating,
-    low-temperature ALD); parasitic capacitance from the conducting back gate limits device speed; the
-    extracted Schottky barrier height represents only a lower bound because contact and channel resistances
-    contribute to off-current when the barrier is comparable to thermal energy.
+  cost_paid: 'Added fabrication complexity (three e-beam lithography steps, organic
+    seed layer spin-coating, low-temperature ALD); parasitic capacitance from the
+    conducting back gate limits device speed; the extracted Schottky barrier height
+    represents only a lower bound because contact and channel resistances contribute
+    to off-current when the barrier is comparable to thermal energy.
 
     '
   preconditions:
-  - The confined system must possess a latent bandgap accessible by breaking a discrete spatial symmetry
-    (not a topologically protected gapless state)
-  - The channel surface must be inert enough to require a nucleation-promoting interfacial buffer for
-    dielectric deposition
-  - A dual-gate architecture must be feasible (independent top and bottom gates with sufficient dielectric
-    quality)
+  - The confined system must possess a latent bandgap accessible by breaking a discrete
+    spatial symmetry (not a topologically protected gapless state)
+  - The channel surface must be inert enough to require a nucleation-promoting interfacial
+    buffer for dielectric deposition
+  - A dual-gate architecture must be feasible (independent top and bottom gates with
+    sufficient dielectric quality)
   failure_modes:
-  - Omission of the interfacial seed layer causes deposition damage that suppresses or eliminates the
-    transport gap
-  - Contamination or disorder in the confined channel degrades carrier mobility and masks the field-induced
-    gap
-  - If the symmetry-breaking field is too weak relative to disorder broadening, the induced gap remains
-    below the thermal energy scale and the device remains effectively gapless
-  - Contact resistance dominates when the induced Schottky barrier is comparable to kT, making the extracted
-    gap a lower bound rather than the true gap
+  - Omission of the interfacial seed layer causes deposition damage that suppresses
+    or eliminates the transport gap
+  - Contamination or disorder in the confined channel degrades carrier mobility and
+    masks the field-induced gap
+  - If the symmetry-breaking field is too weak relative to disorder broadening, the
+    induced gap remains below the thermal energy scale and the device remains effectively
+    gapless
+  - Contact resistance dominates when the induced Schottky barrier is comparable to
+    kT, making the extracted gap a lower bound rather than the true gap
 sources:
 - id: ARXIV-1001.3915
-  title: Graphene Field-Effect Transistors with High On/Off Current Ratio and Large Transport Band Gap
-    at Room Temperature
+  title: Graphene Field-Effect Transistors with High On/Off Current Ratio and Large
+    Transport Band Gap at Room Temperature
   url: https://doi.org/10.1021/nl9039636
 solves:
 - P-graphene-field-effect-transistors-with-high-on-off-curre
@@ -165,9 +185,9 @@ breaks_obstacle:
 depends_on:
 - id: W2061557594
   span: s:003
-  reason: Span s:003 explicitly cites graphene nanoribbon confinement as a prior gap-opening strategy
-    with limited controllability, which this paper's dual-gate bi-layer approach directly addresses and
-    improves upon.
+  reason: Span s:003 explicitly cites graphene nanoribbon confinement as a prior gap-opening
+    strategy with limited controllability, which this paper's dual-gate bi-layer approach
+    directly addresses and improves upon.
 combines_with:
 - ARXIV-1401.4133
 - ARXIV-1808.07865
@@ -200,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,127 +12,145 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2940aedd4aef178b3b58199a343ed5356ab464469a526506834a0eb8edd5af1f
-one_sentence_insight: When both wages and prices are set under staggered nominal contracts, monetary policy
-  faces a three-way variance tradeoff among output, prices, and wages, and cannot reach the Pareto optimum.
-the_trick: Express the unconditional expectation of average household utility as a quadratic function
-  of three variances—output gap, price inflation, and wage inflation—then optimize a policy rule over
-  this three-dimensional welfare surface. The key mechanism is showing that constant price inflation and
-  constant wage inflation require mutually incompatible conditions when both contracts are staggered,
-  which forces a genuine tradeoff.
-counterfactual: If either wages or prices were completely flexible, strict targeting of the flexible-price
-  inflation rate would achieve the Pareto optimum, collapsing the three-way tradeoff to a two-way one.
-  Without modeling staggered wage contracts, the analysis misses a critical source of nominal rigidity
-  that fundamentally changes the policy tradeoff structure.
+one_sentence_insight: When both wages and prices are set under staggered nominal contracts,
+  monetary policy faces a three-way variance tradeoff among output, prices, and wages,
+  and cannot reach the Pareto optimum.
+the_trick: Express the unconditional expectation of average household utility as a
+  quadratic function of three variances—output gap, price inflation, and wage inflation—then
+  optimize a policy rule over this three-dimensional welfare surface. The key mechanism
+  is showing that constant price inflation and constant wage inflation require mutually
+  incompatible conditions when both contracts are staggered, which forces a genuine
+  tradeoff.
+counterfactual: If either wages or prices were completely flexible, strict targeting
+  of the flexible-price inflation rate would achieve the Pareto optimum, collapsing
+  the three-way tradeoff to a two-way one. Without modeling staggered wage contracts,
+  the analysis misses a critical source of nominal rigidity that fundamentally changes
+  the policy tradeoff structure.
 enabling_conditions:
-- Both labor and product markets exhibit monopolistic competition with Calvo-style staggered nominal contracts
-  for wages and prices
-- Welfare can be approximated as a quadratic loss function in variances of output gap, price inflation,
-  and wage inflation for small deviations from steady state
-- Contract reset probabilities (θ_w, θ_p) are structural parameters that determine the coefficients of
-  the quadratic welfare function
+- Both labor and product markets exhibit monopolistic competition with Calvo-style
+  staggered nominal contracts for wages and prices
+- Welfare can be approximated as a quadratic loss function in variances of output
+  gap, price inflation, and wage inflation for small deviations from steady state
+- Contract reset probabilities (θ_w, θ_p) are structural parameters that determine
+  the coefficients of the quadratic welfare function
 problem_structure:
-  objects: Two staggered nominal contract layers (wage-setting by households, price-setting by firms)
-    in a dynamic general equilibrium model with monopolistic competition, generating three macro variables—output
-    gap, price inflation, and wage inflation—whose unconditional variances define the welfare surface.
-  unknown: The optimal monetary policy rule (weights on output gap, price inflation, and wage inflation)
-    that minimizes the quadratic welfare loss, and the geometry of the three-dimensional policy frontier.
-  constraints: Constant price inflation requires all firms to be on their labor demand schedules; constant
-    wage inflation requires all households to be on their labor supply schedules; these two conditions
-    cannot hold simultaneously when both contracts are staggered, creating an irreducible three-way tradeoff.
-  objective: Minimize the unconditional expectation of average household utility, expressed as a quadratic
-    loss in the variances of output gap, price inflation, and wage inflation, over the set of feasible
-    policy rules.
-  regime: Small deviations from steady state in a calibrated dynamic general equilibrium model with Calvo
-    contract durations of approximately four quarters (θ_w = θ_p = 0.75), near-log utility, and standard
-    markup parameters.
-  invariants: The quadratic scaling of welfare cost with each variance component; the identity that welfare
-    cost of an output gap equals the shaded deadweight area between labor demand and supply schedules,
-    proportional to (θ/(1−θ)) × gap² / elasticity.
+  objects: Two staggered nominal contract layers (wage-setting by households, price-setting
+    by firms) in a dynamic general equilibrium model with monopolistic competition,
+    generating three macro variables—output gap, price inflation, and wage inflation—whose
+    unconditional variances define the welfare surface.
+  unknown: The optimal monetary policy rule (weights on output gap, price inflation,
+    and wage inflation) that minimizes the quadratic welfare loss, and the geometry
+    of the three-dimensional policy frontier.
+  constraints: Constant price inflation requires all firms to be on their labor demand
+    schedules; constant wage inflation requires all households to be on their labor
+    supply schedules; these two conditions cannot hold simultaneously when both contracts
+    are staggered, creating an irreducible three-way tradeoff.
+  objective: Minimize the unconditional expectation of average household utility,
+    expressed as a quadratic loss in the variances of output gap, price inflation,
+    and wage inflation, over the set of feasible policy rules.
+  regime: Small deviations from steady state in a calibrated dynamic general equilibrium
+    model with Calvo contract durations of approximately four quarters (θ_w = θ_p
+    = 0.75), near-log utility, and standard markup parameters.
+  invariants: The quadratic scaling of welfare cost with each variance component;
+    the identity that welfare cost of an output gap equals the shaded deadweight area
+    between labor demand and supply schedules, proportional to (θ/(1−θ)) × gap² /
+    elasticity.
 failed_attempts:
-- approach: Dynamic general equilibrium models with staggered price setting but completely flexible wages
+- approach: Dynamic general equilibrium models with staggered price setting but completely
+    flexible wages
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These models assumed staggered price setting but completely flexible wages, meaning any
-    real-wage distortion could be eliminated instantaneously through wage flexibility, which made strict
-    price inflation targeting appear always optimal and eliminated any genuine policy tradeoff.
+  why_it_failed: These models assumed staggered price setting but completely flexible
+    wages, meaning any real-wage distortion could be eliminated instantaneously through
+    wage flexibility, which made strict price inflation targeting appear always optimal
+    and eliminated any genuine policy tradeoff.
   span: s:003
-- approach: Models concluding that constant inflation minimizes output gap variability with no tradeoff
+- approach: Models concluding that constant inflation minimizes output gap variability
+    with no tradeoff
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These models omitted staggered wage contracts entirely, leaving open whether the apparent
-    absence of a tradeoff was an artifact of assuming fully flexible wages, and thus could not capture
-    the real-world institutional feature that wages are also set in staggered nominal contracts.
+  why_it_failed: These models omitted staggered wage contracts entirely, leaving open
+    whether the apparent absence of a tradeoff was an artifact of assuming fully flexible
+    wages, and thus could not capture the real-world institutional feature that wages
+    are also set in staggered nominal contracts.
   span: s:004
 operator_interface:
   requires:
-  - At least two distinct adjustment channels, each governed by an independent stochastic contract or
-    delay mechanism
-  - A quadratic (or locally quadratic) welfare or loss functional expressible in the variances of the
-    channel-specific deviations
+  - At least two distinct adjustment channels, each governed by an independent stochastic
+    contract or delay mechanism
+  - A quadratic (or locally quadratic) welfare or loss functional expressible in the
+    variances of the channel-specific deviations
   - Steady-state calibration of contract-duration parameters for each channel
   produces:
-  - A multi-dimensional variance tradeoff surface with a characterized optimal policy locus (tangency
-    of policy frontier to indifference surfaces)
-  - Proof that strict targeting of any single channel is suboptimal when all channels are simultaneously
-    rigid
+  - A multi-dimensional variance tradeoff surface with a characterized optimal policy
+    locus (tangency of policy frontier to indifference surfaces)
+  - Proof that strict targeting of any single channel is suboptimal when all channels
+    are simultaneously rigid
   conflicts_with:
-  - Systems where one adjustment channel is perfectly flexible (tradeoff collapses to lower dimension
-    and single-channel targeting becomes optimal)
+  - Systems where one adjustment channel is perfectly flexible (tradeoff collapses
+    to lower dimension and single-channel targeting becomes optimal)
   - Large deviations from steady state where quadratic loss approximation breaks down
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Construct a quadratic loss functional over the variances of multiple simultaneously
-    rigid adjustment channels, then find the policy locus where the feasible frontier is tangent to the
-    indifference surface in variance space, proving that strict targeting of any single channel is suboptimal
-    when all channels are rigid.
+  abstract_form: 'Construct a quadratic loss functional over the variances of multiple
+    simultaneously rigid adjustment channels, then find the policy locus where the
+    feasible frontier is tangent to the indifference surface in variance space, proving
+    that strict targeting of any single channel is suboptimal when all channels are
+    rigid.
 
     '
-  before_state: 'A system with multiple adjustment channels, each subject to an independent stochastic
-    contract or delay mechanism, where prior analysis assumed at least one channel was perfectly flexible,
-    yielding a degenerate result that strict targeting of the remaining rigid channel achieves the Pareto
-    optimum.
+  before_state: 'A system with multiple adjustment channels, each subject to an independent
+    stochastic contract or delay mechanism, where prior analysis assumed at least
+    one channel was perfectly flexible, yielding a degenerate result that strict targeting
+    of the remaining rigid channel achieves the Pareto optimum.
 
     '
-  obstacle: 'When only one channel is modeled as rigid, the perfectly flexible channel instantaneously
-    absorbs all real distortions, collapsing the tradeoff to a single dimension and making strict targeting
-    of the rigid channel appear optimal; this degeneracy is an artifact of the single-rigidity assumption,
-    not a structural truth.
+  obstacle: 'When only one channel is modeled as rigid, the perfectly flexible channel
+    instantaneously absorbs all real distortions, collapsing the tradeoff to a single
+    dimension and making strict targeting of the rigid channel appear optimal; this
+    degeneracy is an artifact of the single-rigidity assumption, not a structural
+    truth.
 
     '
-  transformation: '(1) Model each channel with its own stochastic contract-duration parameter governing
-    the probability of reset. (2) Derive coupled behavioral equations linking each channel''s inflation
-    to expected future inflation and the gap between its agents'' reservation and actual targets. (3)
-    Express unconditional welfare as a quadratic form in the variances of all channel-specific deviations
-    and the aggregate output gap. (4) Prove a multi-way tradeoff: constancy in one channel requires all
-    agents in that channel to be on their target schedules, which cannot hold simultaneously across channels.
-    (5) Locate the optimal policy at the tangency of the feasible variance frontier to the welfare indifference
-    surface in multi-dimensional variance space.
+  transformation: '(1) Model each channel with its own stochastic contract-duration
+    parameter governing the probability of reset. (2) Derive coupled behavioral equations
+    linking each channel''s inflation to expected future inflation and the gap between
+    its agents'' reservation and actual targets. (3) Express unconditional welfare
+    as a quadratic form in the variances of all channel-specific deviations and the
+    aggregate output gap. (4) Prove a multi-way tradeoff: constancy in one channel
+    requires all agents in that channel to be on their target schedules, which cannot
+    hold simultaneously across channels. (5) Locate the optimal policy at the tangency
+    of the feasible variance frontier to the welfare indifference surface in multi-dimensional
+    variance space.
 
     '
-  invariant_exploited: 'The quadratic structure of the welfare loss around steady state, combined with
-    the geometric fact that in a multi-dimensional variance space the feasible policy frontier (a surface)
-    is generically tangent to an indifference locus at a unique interior point, which is strictly suboptimal
-    for any single-channel targeting rule.
+  invariant_exploited: 'The quadratic structure of the welfare loss around steady
+    state, combined with the geometric fact that in a multi-dimensional variance space
+    the feasible policy frontier (a surface) is generically tangent to an indifference
+    locus at a unique interior point, which is strictly suboptimal for any single-channel
+    targeting rule.
 
     '
-  cost_paid: 'Quadratic approximation restricts validity to small deviations from steady state; calibration
-    requires contract-duration parameters for every channel; the multi-dimensional optimization is analytically
-    tractable only for low-dimensional (2–3 channel) systems.
+  cost_paid: 'Quadratic approximation restricts validity to small deviations from
+    steady state; calibration requires contract-duration parameters for every channel;
+    the multi-dimensional optimization is analytically tractable only for low-dimensional
+    (2–3 channel) systems.
 
     '
   preconditions:
-  - At least two adjustment channels each governed by an independent stochastic contract or delay mechanism
-    with known reset probability
+  - At least two adjustment channels each governed by an independent stochastic contract
+    or delay mechanism with known reset probability
   - Welfare loss is locally quadratic in channel-specific deviations from steady state
-  - Steady-state structural parameters (elasticities, markup rates, contract durations) are calibrated
-    or identified
+  - Steady-state structural parameters (elasticities, markup rates, contract durations)
+    are calibrated or identified
   failure_modes:
-  - If any single channel becomes perfectly flexible, the multi-way tradeoff collapses and strict targeting
-    of the remaining rigid channel becomes optimal, invalidating the multi-dimensional analysis
-  - Large deviations from steady state break the quadratic loss approximation, making the tangency characterization
-    inexact
-  - Adding more than three rigid channels makes the variance-space geometry intractable without numerical
-    methods
+  - If any single channel becomes perfectly flexible, the multi-way tradeoff collapses
+    and strict targeting of the remaining rigid channel becomes optimal, invalidating
+    the multi-dimensional analysis
+  - Large deviations from steady state break the quadratic loss approximation, making
+    the tangency characterization inexact
+  - Adding more than three rigid channels makes the variance-space geometry intractable
+    without numerical methods
 sources:
 - id: W1976140283
   title: Optimal monetary policy with staggered wage and price contracts
@@ -176,6 +194,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

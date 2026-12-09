@@ -12,136 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 403b9a7cf8b884ef8914084ef5c81fb814dfeb451483d92b97273fd9a9bb4fa2
-one_sentence_insight: Coexisting MA and PEA cations in n=2 perovskites drive MA–Pb atom exchange that
-  creates donor–acceptor pair states producing ultra-narrow, long-lived optical emission lines.
-the_trick: 'The two distinct organic cations play complementary roles: MA⁺ promotes metallic Pb⁰ segregation
-  while PEA₂ promotes PbI₂-like decomposition, and together they drive displacement and exchange of MA
-  and Pb atoms between their normal crystallographic sites. This exchange creates MA_Pb acceptor states
-  and Pb_MA donor states whose Coulomb-corrected recombination energy E_SP(r) = E_FE − E_A⁻ − E_D⁺ + e²/(εr)
-  yields a low-density, large-separation DAP manifold with sub-meV linewidths.'
-counterfactual: Without the n=2 mixed-cation architecture—e.g., in n=1 samples containing only PEA₂ cations—only
-  PbI₂-like species form and no metallic Pb⁰ is detected, so the complementary defect chemistry needed
-  for DAP transitions does not arise. The narrow DAP emission is therefore completely absent in single-cation
-  systems.
+one_sentence_insight: Coexisting MA and PEA cations in n=2 perovskites drive MA–Pb
+  atom exchange that creates donor–acceptor pair states producing ultra-narrow, long-lived
+  optical emission lines.
+the_trick: 'The two distinct organic cations play complementary roles: MA⁺ promotes
+  metallic Pb⁰ segregation while PEA₂ promotes PbI₂-like decomposition, and together
+  they drive displacement and exchange of MA and Pb atoms between their normal crystallographic
+  sites. This exchange creates MA_Pb acceptor states and Pb_MA donor states whose
+  Coulomb-corrected recombination energy E_SP(r) = E_FE − E_A⁻ − E_D⁺ + e²/(εr) yields
+  a low-density, large-separation DAP manifold with sub-meV linewidths.'
+counterfactual: Without the n=2 mixed-cation architecture—e.g., in n=1 samples containing
+  only PEA₂ cations—only PbI₂-like species form and no metallic Pb⁰ is detected, so
+  the complementary defect chemistry needed for DAP transitions does not arise. The
+  narrow DAP emission is therefore completely absent in single-cation systems.
 enabling_conditions:
-- n=2 Ruddlesden–Popper structure with both MA⁺ and PEA₂ cations coexisting in similar proportions
-- Low-temperature measurement (4 K) to resolve sub-meV linewidths and long-lived DAP emission
-- High-resolution XPS confirmation of simultaneous Pb⁰ and PbI₂-like species plus MA_Pb defects
-- Mechanical exfoliation to thin flakes enabling micro-photoluminescence with single-crystal quality
+- n=2 Ruddlesden–Popper structure with both MA⁺ and PEA₂ cations coexisting in similar
+  proportions
+- Low-temperature measurement (4 K) to resolve sub-meV linewidths and long-lived DAP
+  emission
+- High-resolution XPS confirmation of simultaneous Pb⁰ and PbI₂-like species plus
+  MA_Pb defects
+- Mechanical exfoliation to thin flakes enabling micro-photoluminescence with single-crystal
+  quality
 problem_structure:
-  objects: Two-dimensional halide perovskite crystals with Ruddlesden–Popper layer structure (n=1 vs n=2),
-    organic cations (MA⁺, PEA₂), inorganic PbI₆ octahedral sheets, point defect states (MA_Pb acceptors,
-    Pb_MA donors), and excitonic quasiparticles (free excitons, self-trapped excitons, donor–acceptor
-    pairs).
-  unknown: The microscopic defect chemistry responsible for a discrete third optical transition (DAP emission)
-    observed between the free-exciton and self-trapped-exciton peaks, and the density-of-states distribution
-    governing its linewidth and decay-time statistics.
-  constraints: Only n=2 samples with dual cations exhibit both Pb⁰ and PbI₂-like species simultaneously;
-    defect depths are approximately 0.15 eV below/above band edges on a 2D square lattice; measurements
-    are at 4 K; the DAP recombination energy follows a Coulomb-corrected pair model with a single free
-    parameter (donor–acceptor separation r).
-  objective: Identify and characterize discrete DAP optical transitions in PEA-based 2D perovskites with
-    n=2, determine the defect chemistry enabling their creation, and verify that the Coulomb-corrected
-    DAP density-of-states model predicts the observed sub-meV linewidths and nanosecond decay times.
-  regime: Low-temperature (4 K), thin quantum-well 2D perovskite regime (n=2), where strong excitonic
-    effects dominate and defect-mediated radiative recombination is spectrally resolvable due to minimal
-    thermal broadening.
-  invariants: The Ruddlesden–Popper layer structure (alternating organic/inorganic sheets) is preserved;
-    the total number of organic cation species (MA⁺ and PEA₂) in n=2 is fixed; the Coulomb interaction
-    form e²/(εr) governs all DAP pair energies; the FE and TE peak positions serve as fixed reference
-    energies for DAP binding-energy extraction.
+  objects: Two-dimensional halide perovskite crystals with Ruddlesden–Popper layer
+    structure (n=1 vs n=2), organic cations (MA⁺, PEA₂), inorganic PbI₆ octahedral
+    sheets, point defect states (MA_Pb acceptors, Pb_MA donors), and excitonic quasiparticles
+    (free excitons, self-trapped excitons, donor–acceptor pairs).
+  unknown: The microscopic defect chemistry responsible for a discrete third optical
+    transition (DAP emission) observed between the free-exciton and self-trapped-exciton
+    peaks, and the density-of-states distribution governing its linewidth and decay-time
+    statistics.
+  constraints: Only n=2 samples with dual cations exhibit both Pb⁰ and PbI₂-like species
+    simultaneously; defect depths are approximately 0.15 eV below/above band edges
+    on a 2D square lattice; measurements are at 4 K; the DAP recombination energy
+    follows a Coulomb-corrected pair model with a single free parameter (donor–acceptor
+    separation r).
+  objective: Identify and characterize discrete DAP optical transitions in PEA-based
+    2D perovskites with n=2, determine the defect chemistry enabling their creation,
+    and verify that the Coulomb-corrected DAP density-of-states model predicts the
+    observed sub-meV linewidths and nanosecond decay times.
+  regime: Low-temperature (4 K), thin quantum-well 2D perovskite regime (n=2), where
+    strong excitonic effects dominate and defect-mediated radiative recombination
+    is spectrally resolvable due to minimal thermal broadening.
+  invariants: The Ruddlesden–Popper layer structure (alternating organic/inorganic
+    sheets) is preserved; the total number of organic cation species (MA⁺ and PEA₂)
+    in n=2 is fixed; the Coulomb interaction form e²/(εr) governs all DAP pair energies;
+    the FE and TE peak positions serve as fixed reference energies for DAP binding-energy
+    extraction.
 failed_attempts:
 - approach: Single-cation n=1 PEA₂ perovskites only
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: In n=1 2D perovskites with only PEA₂ cations, the system favors decomposition into PbI₂-like
-    species but does not promote metallic Pb⁰ segregation, so the complementary donor and acceptor defect
-    states cannot form simultaneously and DAP transitions are entirely absent.
+  why_it_failed: In n=1 2D perovskites with only PEA₂ cations, the system favors decomposition
+    into PbI₂-like species but does not promote metallic Pb⁰ segregation, so the complementary
+    donor and acceptor defect states cannot form simultaneously and DAP transitions
+    are entirely absent.
   span: s:017
 - approach: Larger n values (n=3) to reduce exciton binding energy for carrier dissociation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Resorting to larger n values sacrifices the advantages of thin quantum wells and does
-    not address the fundamental need to exploit DAP dissociation of excitons in small-n 2D perovskites
-    for new device designs; the effect had never been observed at larger n values with PEA cations.
+  why_it_failed: Resorting to larger n values sacrifices the advantages of thin quantum
+    wells and does not address the fundamental need to exploit DAP dissociation of
+    excitons in small-n 2D perovskites for new device designs; the effect had never
+    been observed at larger n values with PEA cations.
   span: s:004
-- approach: Charge transfer between excitons and DAP in n=1 samples with small organic cations
+- approach: Charge transfer between excitons and DAP in n=1 samples with small organic
+    cations
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior work demonstrated charge transfer only in n=1 samples with small organic cations,
-    but the larger PEA cations used as layer spacers in this system create a different defect chemistry
-    landscape, and the coexistence of MA⁺ and PEA₂ in n=2 introduced linewidth dispersion that had previously
-    obscured identification of a distinct third optical transition.
+  why_it_failed: Prior work demonstrated charge transfer only in n=1 samples with
+    small organic cations, but the larger PEA cations used as layer spacers in this
+    system create a different defect chemistry landscape, and the coexistence of MA⁺
+    and PEA₂ in n=2 introduced linewidth dispersion that had previously obscured identification
+    of a distinct third optical transition.
   span: s:004
 operator_interface:
   requires:
-  - A host lattice supporting at least two distinct substituent species that can occupy each other's crystallographic
-    sites
-  - A confined or layered geometry that stabilizes both species in comparable local concentrations
-  - Low-temperature regime where defect exchange is kinetically frozen and radiative recombination is
-    resolvable
+  - A host lattice supporting at least two distinct substituent species that can occupy
+    each other's crystallographic sites
+  - A confined or layered geometry that stabilizes both species in comparable local
+    concentrations
+  - Low-temperature regime where defect exchange is kinetically frozen and radiative
+    recombination is resolvable
   produces:
-  - A discrete manifold of sub-meV-linewidth optical emission lines between known primary transitions,
-    arising from Coulomb-corrected donor-acceptor pair recombination
-  - Spectroscopic signatures (linewidth, decay time, binding energy distributions) that map onto a tunable
-    pair-separation density of states
+  - A discrete manifold of sub-meV-linewidth optical emission lines between known
+    primary transitions, arising from Coulomb-corrected donor-acceptor pair recombination
+  - Spectroscopic signatures (linewidth, decay time, binding energy distributions)
+    that map onto a tunable pair-separation density of states
   conflicts_with:
-  - Host lattices where only one substituent species is present, preventing complementary donor and acceptor
-    defect formation
-  - High-temperature regimes where defect dynamics broaden or quench the narrow pair-recombination lines
+  - Host lattices where only one substituent species is present, preventing complementary
+    donor and acceptor defect formation
+  - High-temperature regimes where defect dynamics broaden or quench the narrow pair-recombination
+    lines
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Introduce two complementary substituent species into a shared lattice so that each species
-    selectively promotes a distinct defect type at the other''s crystallographic site, creating a donor-acceptor
-    pair manifold whose Coulomb-corrected recombination energies produce resolvable discrete spectral
-    features below the primary transition energy.
+  abstract_form: 'Introduce two complementary substituent species into a shared lattice
+    so that each species selectively promotes a distinct defect type at the other''s
+    crystallographic site, creating a donor-acceptor pair manifold whose Coulomb-corrected
+    recombination energies produce resolvable discrete spectral features below the
+    primary transition energy.
 
     '
-  before_state: 'A single-species-defect lattice where only one type of point defect (either donor-like
-    or acceptor-like) can form, yielding broad or absent sub-gap optical features and no resolvable discrete
-    transitions between known primary peaks.
+  before_state: 'A single-species-defect lattice where only one type of point defect
+    (either donor-like or acceptor-like) can form, yielding broad or absent sub-gap
+    optical features and no resolvable discrete transitions between known primary
+    peaks.
 
     '
-  obstacle: 'A single substituent species cannot simultaneously generate both donor and acceptor defect
-    states at complementary lattice sites; the resulting defect chemistry is one-sided, so no Coulomb-bound
-    pair recombination channel opens and any sub-gap features remain spectrally unresolved within the
-    broad primary emission envelope.
+  obstacle: 'A single substituent species cannot simultaneously generate both donor
+    and acceptor defect states at complementary lattice sites; the resulting defect
+    chemistry is one-sided, so no Coulomb-bound pair recombination channel opens and
+    any sub-gap features remain spectrally unresolved within the broad primary emission
+    envelope.
 
     '
-  transformation: 'Co-introduce two distinct substituent species into the host lattice, each of which
-    selectively destabilizes the lattice at the other species'' crystallographic site, driving site-exchange
-    that creates donor states (species A at site B) and acceptor states (species B at site A). The resulting
-    donor-acceptor pairs recombine via E_SP(r) = E_FE - E_A - E_D + e²/(εr), producing a discrete manifold
-    of transitions whose density of states is low near E_FE, yielding ultra-narrow spectral lines.
+  transformation: 'Co-introduce two distinct substituent species into the host lattice,
+    each of which selectively destabilizes the lattice at the other species'' crystallographic
+    site, driving site-exchange that creates donor states (species A at site B) and
+    acceptor states (species B at site A). The resulting donor-acceptor pairs recombine
+    via E_SP(r) = E_FE - E_A - E_D + e²/(εr), producing a discrete manifold of transitions
+    whose density of states is low near E_FE, yielding ultra-narrow spectral lines.
 
     '
-  invariant_exploited: 'The Coulomb pair-interaction energy e²/(εr) is a monotonically decreasing function
-    of separation r, so the density of pair-recombination states near the free-exciton energy (large r)
-    is intrinsically sparse, guaranteeing sub-meV linewidths regardless of total defect concentration.
+  invariant_exploited: 'The Coulomb pair-interaction energy e²/(εr) is a monotonically
+    decreasing function of separation r, so the density of pair-recombination states
+    near the free-exciton energy (large r) is intrinsically sparse, guaranteeing sub-meV
+    linewidths regardless of total defect concentration.
 
     '
-  cost_paid: 'Requires coexistence of two chemically distinct species in comparable concentrations within
-    the same lattice region; requires low-temperature operation to freeze defect exchange dynamics; the
-    simple square-lattice model with uniform defect depths (~0.15 eV) is an approximation that neglects
-    local disorder and may not capture all spectral broadening mechanisms.
+  cost_paid: 'Requires coexistence of two chemically distinct species in comparable
+    concentrations within the same lattice region; requires low-temperature operation
+    to freeze defect exchange dynamics; the simple square-lattice model with uniform
+    defect depths (~0.15 eV) is an approximation that neglects local disorder and
+    may not capture all spectral broadening mechanisms.
 
     '
   preconditions:
-  - Host lattice must accommodate at least two distinct substituent species that can mutually occupy each
-    other's crystallographic sites
-  - Both species must be present in sufficient and comparable concentrations to enable complementary defect
-    formation
-  - Operating temperature must be low enough that defect configurations are kinetically stable and radiative
-    recombination linewidths remain resolvable
+  - Host lattice must accommodate at least two distinct substituent species that can
+    mutually occupy each other's crystallographic sites
+  - Both species must be present in sufficient and comparable concentrations to enable
+    complementary defect formation
+  - Operating temperature must be low enough that defect configurations are kinetically
+    stable and radiative recombination linewidths remain resolvable
   failure_modes:
-  - If only one substituent species is present, complementary donor and acceptor defects cannot form simultaneously
-    and no DAP transitions appear
-  - At elevated temperatures, defect diffusion and exchange dynamics broaden or quench the narrow pair-recombination
-    lines
-  - If defect concentrations are too high, wavefunction overlap at short separations dominates and the
-    low-DOS advantage near E_FE is lost, broadening the spectrum
-  - The uniform-defect-depth approximation breaks down in highly disordered lattices, introducing unmodeled
-    spectral features
+  - If only one substituent species is present, complementary donor and acceptor defects
+    cannot form simultaneously and no DAP transitions appear
+  - At elevated temperatures, defect diffusion and exchange dynamics broaden or quench
+    the narrow pair-recombination lines
+  - If defect concentrations are too high, wavefunction overlap at short separations
+    dominates and the low-DOS advantage near E_FE is lost, broadening the spectrum
+  - The uniform-defect-depth approximation breaks down in highly disordered lattices,
+    introducing unmodeled spectral features
 sources:
 - id: ARXIV-2204.06400
   title: Donor-acceptor discrete optical emission in 2D perovskites
@@ -187,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,141 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 47d66b0596d4838406e20eb46fab56c7668fbc8691804fc156898afad42a743f
-one_sentence_insight: Ferromagnetism in dilute magnetic semiconductors is mediated by itinerant holes
-  whose coupling to Mn spins is correctly captured only through the full six-band valence Hamiltonian
-  with spin-orbit mixing.
-the_trick: Diagonalize the complete 6×6 Luttinger-Kohn valence band Hamiltonian—including heavy-hole,
-  light-hole, and split-off band mixing—augmented by the p-d exchange term and Bir-Pikus strain Hamiltonian,
-  rather than collapsing to a simplified parabolic band. This preserves the anisotropic, nonparabolic,
-  and mutually crossing dispersion relations that fundamentally reshape the hole density-of-states and
-  spin susceptibility driving ferromagnetic order.
-counterfactual: Without the full six-band treatment, neglecting spin-orbit warping or assuming a large
-  spin-orbit splitting yields qualitatively wrong predictions for the Curie temperature versus hole concentration
-  curve and misses the correct magnetic anisotropy behavior entirely.
+one_sentence_insight: Ferromagnetism in dilute magnetic semiconductors is mediated
+  by itinerant holes whose coupling to Mn spins is correctly captured only through
+  the full six-band valence Hamiltonian with spin-orbit mixing.
+the_trick: Diagonalize the complete 6×6 Luttinger-Kohn valence band Hamiltonian—including
+  heavy-hole, light-hole, and split-off band mixing—augmented by the p-d exchange
+  term and Bir-Pikus strain Hamiltonian, rather than collapsing to a simplified parabolic
+  band. This preserves the anisotropic, nonparabolic, and mutually crossing dispersion
+  relations that fundamentally reshape the hole density-of-states and spin susceptibility
+  driving ferromagnetic order.
+counterfactual: Without the full six-band treatment, neglecting spin-orbit warping
+  or assuming a large spin-orbit splitting yields qualitatively wrong predictions
+  for the Curie temperature versus hole concentration curve and misses the correct
+  magnetic anisotropy behavior entirely.
 enabling_conditions:
-- Delocalized or weakly localized holes in the valence band provide the mediating carrier for ferromagnetic
-  coupling between Mn moments.
-- Strong spin-orbit coupling and k·p valence band mixing are non-negligible and must be retained in the
-  Hamiltonian.
-- Mean-field Zener approximation is valid away from the immediate vicinity of the Curie temperature where
-  fluctuations are small.
-- Compensation of deep antisite donors by Mn acceptors yields sufficient p-type metallic conduction (x
-  ≈ 0.04–0.06).
+- Delocalized or weakly localized holes in the valence band provide the mediating
+  carrier for ferromagnetic coupling between Mn moments.
+- Strong spin-orbit coupling and k·p valence band mixing are non-negligible and must
+  be retained in the Hamiltonian.
+- Mean-field Zener approximation is valid away from the immediate vicinity of the
+  Curie temperature where fluctuations are small.
+- Compensation of deep antisite donors by Mn acceptors yields sufficient p-type metallic
+  conduction (x ≈ 0.04–0.06).
 problem_structure:
-  objects: A 6×6 Luttinger-Kohn Hamiltonian matrix in the J=3/2 and J=1/2 basis, augmented by a p-d exchange
-    term coupling localized Mn spins (S=5/2) to itinerant hole subbands, and a Bir-Pikus strain Hamiltonian
-    encoding biaxial lattice distortion.
-  unknown: The equilibrium magnetization M(T), Curie temperature T_C, magnetic anisotropies, and magneto-optical
-    response as functions of hole concentration p and material parameters (γ_i, Δ_o, βN₀).
-  constraints: Tetrahedrally coordinated zinc-blende or wurzite crystal symmetry; random Mn distribution
-    over cation sites; strong spin-orbit splitting Δ_o comparable to bandwidth; heavy-hole spin polarized
-    along k so exchange splitting vanishes for k ⊥ M; short-range antiferromagnetic superexchange competes
-    with ferromagnetic double exchange.
-  objective: Minimize the Ginzburg-Landau free energy F_c(p, M) with respect to M to obtain the equilibrium
-    magnetization and predict T_C, magnetization curves, anisotropy switching, and magneto-optical spectra
-    in quantitative agreement with experiment.
-  regime: Dilute magnetic semiconductor regime (x ≈ 0.04–0.06 Mn in GaAs), metallic conduction near the
-    metal-to-insulator transition, temperatures below but approaching T_C, three-dimensional bulk tetrahedrally
-    coordinated lattices.
-  invariants: Total hole concentration p is conserved; the underlying crystal symmetry (zinc-blende or
-    wurzite) and Luttinger parameters γ₁, γ₂, γ₃ are fixed material constants; the p-d exchange integral
-    βN₀ is a single material-specific coupling constant.
+  objects: A 6×6 Luttinger-Kohn Hamiltonian matrix in the J=3/2 and J=1/2 basis, augmented
+    by a p-d exchange term coupling localized Mn spins (S=5/2) to itinerant hole subbands,
+    and a Bir-Pikus strain Hamiltonian encoding biaxial lattice distortion.
+  unknown: The equilibrium magnetization M(T), Curie temperature T_C, magnetic anisotropies,
+    and magneto-optical response as functions of hole concentration p and material
+    parameters (γ_i, Δ_o, βN₀).
+  constraints: Tetrahedrally coordinated zinc-blende or wurzite crystal symmetry;
+    random Mn distribution over cation sites; strong spin-orbit splitting Δ_o comparable
+    to bandwidth; heavy-hole spin polarized along k so exchange splitting vanishes
+    for k ⊥ M; short-range antiferromagnetic superexchange competes with ferromagnetic
+    double exchange.
+  objective: Minimize the Ginzburg-Landau free energy F_c(p, M) with respect to M
+    to obtain the equilibrium magnetization and predict T_C, magnetization curves,
+    anisotropy switching, and magneto-optical spectra in quantitative agreement with
+    experiment.
+  regime: Dilute magnetic semiconductor regime (x ≈ 0.04–0.06 Mn in GaAs), metallic
+    conduction near the metal-to-insulator transition, temperatures below but approaching
+    T_C, three-dimensional bulk tetrahedrally coordinated lattices.
+  invariants: Total hole concentration p is conserved; the underlying crystal symmetry
+    (zinc-blende or wurzite) and Luttinger parameters γ₁, γ₂, γ₃ are fixed material
+    constants; the p-d exchange integral βN₀ is a single material-specific coupling
+    constant.
 failed_attempts:
 - approach: Simplified parabolic band model ignoring full valence band structure
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The valence band originates from anion p and cation d wave functions, making the exchange
-    interaction strongly affected by anisotropy of hole dynamics and spin-orbit coupling; a parabolic
-    band cannot capture the nonparabolic, anisotropic, and mutually crossing dispersion relations that
-    determine the density-of-states and spin susceptibility.
+  why_it_failed: The valence band originates from anion p and cation d wave functions,
+    making the exchange interaction strongly affected by anisotropy of hole dynamics
+    and spin-orbit coupling; a parabolic band cannot capture the nonparabolic, anisotropic,
+    and mutually crossing dispersion relations that determine the density-of-states
+    and spin susceptibility.
   span: s:003
-- approach: Models assuming large spin-orbit splitting Δ_o or neglecting spin-orbit warping (γ₂ = γ₃)
+- approach: Models assuming large spin-orbit splitting Δ_o or neglecting spin-orbit
+    warping (γ₂ = γ₃)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior models that assumed simple parabolic bands or large spin-orbit splitting Δ_o could
-    not capture the correct density-of-states or spin susceptibility needed for quantitative agreement
-    with experimental Curie temperatures and magnetic anisotropies.
+  why_it_failed: Prior models that assumed simple parabolic bands or large spin-orbit
+    splitting Δ_o could not capture the correct density-of-states or spin susceptibility
+    needed for quantitative agreement with experimental Curie temperatures and magnetic
+    anisotropies.
   span: s:006
-- approach: Ignoring competition between antiferromagnetic superexchange and ferromagnetic double exchange
+- approach: Ignoring competition between antiferromagnetic superexchange and ferromagnetic
+    double exchange
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Short-range antiferromagnetic superexchange between Mn ions competes with ferromagnetic
-    double exchange, and ignoring this competition leads to incorrect predictions of T_C because the net
-    exchange coupling is a balance of two opposing mechanisms.
+  why_it_failed: Short-range antiferromagnetic superexchange between Mn ions competes
+    with ferromagnetic double exchange, and ignoring this competition leads to incorrect
+    predictions of T_C because the net exchange coupling is a balance of two opposing
+    mechanisms.
   span: s:008
 operator_interface:
   requires:
-  - A multi-band Hamiltonian with degenerate or near-degenerate subbands coupled by spin-orbit or external-field
-    terms, where a single-band or parabolic approximation is invalid.
-  - A mean-field order parameter (magnetization or analogous collective variable) whose self-consistent
-    minimization yields a phase-transition temperature.
-  - A known exchange-coupling parameter between localized moments and itinerant carriers to seed the mean-field
-    splitting.
+  - A multi-band Hamiltonian with degenerate or near-degenerate subbands coupled by
+    spin-orbit or external-field terms, where a single-band or parabolic approximation
+    is invalid.
+  - A mean-field order parameter (magnetization or analogous collective variable)
+    whose self-consistent minimization yields a phase-transition temperature.
+  - A known exchange-coupling parameter between localized moments and itinerant carriers
+    to seed the mean-field splitting.
   produces:
-  - A Ginzburg-Landau free energy functional F(M) whose minimum gives the equilibrium order parameter
-    and critical temperature T_C.
-  - Quantitative predictions of anisotropy energy, magnetization curves, and magneto-optical response
-    as functions of carrier density and material parameters.
+  - A Ginzburg-Landau free energy functional F(M) whose minimum gives the equilibrium
+    order parameter and critical temperature T_C.
+  - Quantitative predictions of anisotropy energy, magnetization curves, and magneto-optical
+    response as functions of carrier density and material parameters.
   conflicts_with:
-  - Systems where fluctuations beyond mean-field dominate (e.g., low-dimensional magnets where Mermin-Wagner
-    applies), causing mean-field T_C to be qualitatively wrong.
-  - Systems where antiferromagnetic superexchange or competing interactions are comparable in magnitude
-    to the ferromagnetic coupling, inverting the predicted ground state.
+  - Systems where fluctuations beyond mean-field dominate (e.g., low-dimensional magnets
+    where Mermin-Wagner applies), causing mean-field T_C to be qualitatively wrong.
+  - Systems where antiferromagnetic superexchange or competing interactions are comparable
+    in magnitude to the ferromagnetic coupling, inverting the predicted ground state.
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Construct a multi-band Hamiltonian coupling localized moments to itinerant carriers
-    via an exchange term, diagonalize at each wavevector to obtain subband-resolved density of states,
-    integrate to form a mean-field free energy functional of the order parameter, and minimize with respect
-    to that order parameter to determine the equilibrium state and critical transition temperature.
+  abstract_form: 'Construct a multi-band Hamiltonian coupling localized moments to
+    itinerant carriers via an exchange term, diagonalize at each wavevector to obtain
+    subband-resolved density of states, integrate to form a mean-field free energy
+    functional of the order parameter, and minimize with respect to that order parameter
+    to determine the equilibrium state and critical transition temperature.
 
     '
-  before_state: 'A system of localized magnetic moments embedded in a host with a degenerate multi-band
-    electronic structure (spin-orbit-coupled valence or conduction bands), where the exchange coupling
-    between localized spins and itinerant carriers is known but the full band structure is non-parabolic,
-    anisotropic, and directionally coupled to the magnetization orientation.
+  before_state: 'A system of localized magnetic moments embedded in a host with a
+    degenerate multi-band electronic structure (spin-orbit-coupled valence or conduction
+    bands), where the exchange coupling between localized spins and itinerant carriers
+    is known but the full band structure is non-parabolic, anisotropic, and directionally
+    coupled to the magnetization orientation.
 
     '
-  obstacle: 'Simplified single-band or parabolic-band approximations cannot capture the subband mixing,
-    warping, and anisotropic density of states that arise when spin-orbit coupling and exchange splitting
-    are comparable to the band separation, leading to qualitatively wrong predictions of the ordering
-    temperature and anisotropy.
+  obstacle: 'Simplified single-band or parabolic-band approximations cannot capture
+    the subband mixing, warping, and anisotropic density of states that arise when
+    spin-orbit coupling and exchange splitting are comparable to the band separation,
+    leading to qualitatively wrong predictions of the ordering temperature and anisotropy.
 
     '
-  transformation: '(1) Assemble the full multi-band Hamiltonian in the coupled basis (including spin-orbit
-    and k·p terms). (2) Add the mean-field exchange coupling proportional to the order parameter M. (3)
-    Diagonalize at each k-point to obtain all subband energies. (4) Sum over subbands, wavevectors, and
-    quantum numbers to compute the thermodynamic free energy F(M, T). (5) Minimize F with respect to M
-    to find the equilibrium magnetization and T_C from the Ginzburg-Landau expansion.
+  transformation: '(1) Assemble the full multi-band Hamiltonian in the coupled basis
+    (including spin-orbit and k·p terms). (2) Add the mean-field exchange coupling
+    proportional to the order parameter M. (3) Diagonalize at each k-point to obtain
+    all subband energies. (4) Sum over subbands, wavevectors, and quantum numbers
+    to compute the thermodynamic free energy F(M, T). (5) Minimize F with respect
+    to M to find the equilibrium magnetization and T_C from the Ginzburg-Landau expansion.
 
     '
-  invariant_exploited: 'The total carrier number (or chemical potential) is conserved under the mean-field
-    self-consistency loop; the free energy is a thermodynamic potential whose minimum simultaneously satisfies
-    Fermi-occupation consistency and magnetization self-consistency, guaranteeing a unique equilibrium
-    state at each temperature below T_C.
+  invariant_exploited: 'The total carrier number (or chemical potential) is conserved
+    under the mean-field self-consistency loop; the free energy is a thermodynamic
+    potential whose minimum simultaneously satisfies Fermi-occupation consistency
+    and magnetization self-consistency, guaranteeing a unique equilibrium state at
+    each temperature below T_C.
 
     '
-  cost_paid: 'Full diagonalization of a 6×6 (or larger) matrix at every k-point in the Brillouin zone,
-    repeated at each temperature step during the self-consistent loop; mean-field approximation neglects
-    critical fluctuations, overestimating the order parameter and T_C near the transition; requires material-specific
-    parameters (Luttinger constants, exchange integrals, deformation potentials) that must be independently
-    determined.
+  cost_paid: 'Full diagonalization of a 6×6 (or larger) matrix at every k-point in
+    the Brillouin zone, repeated at each temperature step during the self-consistent
+    loop; mean-field approximation neglects critical fluctuations, overestimating
+    the order parameter and T_C near the transition; requires material-specific parameters
+    (Luttinger constants, exchange integrals, deformation potentials) that must be
+    independently determined.
 
     '
   preconditions:
-  - The itinerant carrier density is sufficiently high that a metallic or weakly localized regime applies
-    (mean-field is valid away from the Anderson transition).
-  - The exchange coupling between localized moments and itinerant carriers is ferromagnetic and dominant
-    over competing antiferromagnetic superexchange.
-  - The multi-band Hamiltonian parameters (spin-orbit splitting, Luttinger-like constants, exchange integral)
-    are known or independently measurable for the host material.
+  - The itinerant carrier density is sufficiently high that a metallic or weakly localized
+    regime applies (mean-field is valid away from the Anderson transition).
+  - The exchange coupling between localized moments and itinerant carriers is ferromagnetic
+    and dominant over competing antiferromagnetic superexchange.
+  - The multi-band Hamiltonian parameters (spin-orbit splitting, Luttinger-like constants,
+    exchange integral) are known or independently measurable for the host material.
   failure_modes:
-  - Mean-field approximation breaks down near T_C where thermal fluctuations of the order parameter are
-    large, overestimating both M(T) and T_C.
-  - When antiferromagnetic superexchange between localized moments is comparable to ferromagnetic double-exchange
-    (e.g., electrically inactive dopants), the predicted ground state is qualitatively wrong.
-  - If the carrier density is too low to sustain metallic conduction, the mean-field Zener picture of
-    carrier-mediated ferromagnetism ceases to apply and bound magnetic polaron or percolation mechanisms
-    dominate.
+  - Mean-field approximation breaks down near T_C where thermal fluctuations of the
+    order parameter are large, overestimating both M(T) and T_C.
+  - When antiferromagnetic superexchange between localized moments is comparable to
+    ferromagnetic double-exchange (e.g., electrically inactive dopants), the predicted
+    ground state is qualitatively wrong.
+  - If the carrier density is too low to sustain metallic conduction, the mean-field
+    Zener picture of carrier-mediated ferromagnetism ceases to apply and bound magnetic
+    polaron or percolation mechanisms dominate.
 sources:
 - id: W2040757216
   title: Hole-mediated ferromagnetism in tetrahedrally coordinated semiconductors
@@ -192,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

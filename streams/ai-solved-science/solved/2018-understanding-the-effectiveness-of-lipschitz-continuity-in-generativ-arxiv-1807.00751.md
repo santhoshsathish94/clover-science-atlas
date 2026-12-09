@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1807.00751
 kind: solved_problem
-title: Understanding the Effectiveness of Lipschitz-Continuity in Generative Adversarial Nets
+title: Understanding the Effectiveness of Lipschitz-Continuity in Generative Adversarial
+  Nets
 year: 2018
 streams:
 - ai-solved-science
@@ -12,18 +13,22 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 033c966eb375016d534b1cf0fcefde7d23a1c24f6dfba2d52f01d7ad0cd6b1be
-one_sentence_insight: GAN training fails because the discriminator gradient at a fake sample carries zero
-  information about the real distribution when their supports are disjoint, and Lipschitz-continuity fixes
-  this by forcing every gradient to point toward.
-the_trick: Constrain the discriminator function class so that f is k-Lipschitz continuous, which couples
-  every point on the generated distribution to a point on the real distribution through the bound |f(y)
-  − f(x)| = k(f)·‖x − y‖. This global coupling guarantees that the gradient ∇ₓf(x) at each generated sample
-  always points toward some real sample, ensuring the generator moves toward the real distribution at
-  every step. The result holds for a broad family of (φ, φ) objective pairs, not just Wasserstein distance.
-counterfactual: Without the Lipschitz constraint, f(x) is defined independently at each point, so when
-  P_g and P_r have disjoint supports the gradient ∇ₓf(x) on P_g carries zero information about where P_r
-  is, leaving the generator with no directional signal. Even a well-defined distance metric like Wasserstein
-  in compact dual form fails for the same reason — a valid metric does not guarantee that following its
+one_sentence_insight: GAN training fails because the discriminator gradient at a fake
+  sample carries zero information about the real distribution when their supports
+  are disjoint, and Lipschitz-continuity fixes this by forcing every gradient to point
+  toward.
+the_trick: Constrain the discriminator function class so that f is k-Lipschitz continuous,
+  which couples every point on the generated distribution to a point on the real distribution
+  through the bound |f(y) − f(x)| = k(f)·‖x − y‖. This global coupling guarantees
+  that the gradient ∇ₓf(x) at each generated sample always points toward some real
+  sample, ensuring the generator moves toward the real distribution at every step.
+  The result holds for a broad family of (φ, φ) objective pairs, not just Wasserstein
+  distance.
+counterfactual: Without the Lipschitz constraint, f(x) is defined independently at
+  each point, so when P_g and P_r have disjoint supports the gradient ∇ₓf(x) on P_g
+  carries zero information about where P_r is, leaving the generator with no directional
+  signal. Even a well-defined distance metric like Wasserstein in compact dual form
+  fails for the same reason — a valid metric does not guarantee that following its
   gradient decreases the distance.
 enabling_conditions:
 - φ'(x) > 0 and φ''(x) ≥ 0 (monotone increasing convex component)
@@ -31,121 +36,135 @@ enabling_conditions:
 - ∃ a such that φ'(a) + φ'(a) = 0 (balanced equilibrium point)
 - Lipschitz constant k(f) is finite and penalized via λ·k(f)² in the objective
 problem_structure:
-  objects: Two probability distributions P_r (real) and P_g (generated) over a shared space, a discriminative
-    function f mapping points to scalar scores, and a generator that updates samples via the gradient
-    ∇ₓf(x).
-  unknown: The optimal discriminator function f* whose gradient field ∇ₓf(x) guides P_g toward P_r, and
-    the conditions under which P_g = P_r is the unique Nash equilibrium.
-  constraints: The supports of P_g and P_r may be disjoint (the hard regime). The discriminator function
-    f must satisfy prescribed monotonicity and convexity conditions on its component functions φ and φ.
-    The Lipschitz penalty λ·k(f)² must be finite.
-  objective: Prove that under Lipschitz-continuity, the optimal f satisfies |f(y) − f(x)| = k(f)·‖x −
-    y‖ for disjoint-support points, guaranteeing ∇ₓf(x) points toward P_r, and that P_g = P_r with k(f)
-    = 0 is the unique Nash equilibrium.
-  regime: General finite-dimensional setting with potentially disjoint supports between P_g and P_r; the
-    critical regime is when supports do not overlap, which is the typical situation during early GAN training.
-  invariants: The Lipschitz bound |f(y) − f(x)| ≤ k(f)·‖x − y‖ is maintained for all pairs of points.
-    At equilibrium, k(f) = 0 and P_g = P_r. The monotonicity and convexity conditions on (φ, φ) are preserved
-    across the broad family of valid objectives.
+  objects: Two probability distributions P_r (real) and P_g (generated) over a shared
+    space, a discriminative function f mapping points to scalar scores, and a generator
+    that updates samples via the gradient ∇ₓf(x).
+  unknown: The optimal discriminator function f* whose gradient field ∇ₓf(x) guides
+    P_g toward P_r, and the conditions under which P_g = P_r is the unique Nash equilibrium.
+  constraints: The supports of P_g and P_r may be disjoint (the hard regime). The
+    discriminator function f must satisfy prescribed monotonicity and convexity conditions
+    on its component functions φ and φ. The Lipschitz penalty λ·k(f)² must be finite.
+  objective: Prove that under Lipschitz-continuity, the optimal f satisfies |f(y)
+    − f(x)| = k(f)·‖x − y‖ for disjoint-support points, guaranteeing ∇ₓf(x) points
+    toward P_r, and that P_g = P_r with k(f) = 0 is the unique Nash equilibrium.
+  regime: General finite-dimensional setting with potentially disjoint supports between
+    P_g and P_r; the critical regime is when supports do not overlap, which is the
+    typical situation during early GAN training.
+  invariants: The Lipschitz bound |f(y) − f(x)| ≤ k(f)·‖x − y‖ is maintained for all
+    pairs of points. At equilibrium, k(f) = 0 and P_g = P_r. The monotonicity and
+    convexity conditions on (φ, φ) are preserved across the broad family of valid
+    objectives.
 failed_attempts:
 - approach: Original GAN (standard adversarial loss with unconstrained discriminator)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: There is no restriction on the discriminator function class F, so f(x) at each point
-    is defined independently of other points; when supports of P_g and P_r are disjoint, f(x) for x on
-    P_g is determined solely by P_g and is irrelevant to P_r, meaning ∇ₓf(x) tells the generator nothing
-    about where to move.
+  why_it_failed: There is no restriction on the discriminator function class F, so
+    f(x) at each point is defined independently of other points; when supports of
+    P_g and P_r are disjoint, f(x) for x on P_g is determined solely by P_g and is
+    irrelevant to P_r, meaning ∇ₓf(x) tells the generator nothing about where to move.
   span: s:018
 - approach: Least-Squares GAN (unconstrained variant)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Like the original GAN, there is no restriction on F, so f(x) for each point x is independent
-    of other points; the locality of f(x) means the gradient carries zero information about the location
-    of P_r when supports are disjoint.
+  why_it_failed: Like the original GAN, there is no restriction on F, so f(x) for
+    each point x is independent of other points; the locality of f(x) means the gradient
+    carries zero information about the location of P_r when supports are disjoint.
   span: s:018
 - approach: Original GAN's fix for gradient vanishing (changing scalar φ'(f(x)))
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The original GAN addressed gradient vanishing by modifying the scalar multiplier φ'(f(x)),
-    but the directional problem in ∇ₓf(x) persisted — the gradient still pointed in an arbitrary direction
-    uncorrelated with P_r's location.
+  why_it_failed: The original GAN addressed gradient vanishing by modifying the scalar
+    multiplier φ'(f(x)), but the directional problem in ∇ₓf(x) persisted — the gradient
+    still pointed in an arbitrary direction uncorrelated with P_r's location.
   span: s:021
 - approach: Wasserstein distance in compact dual form (WGAN)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Even though Wasserstein distance is a well-defined metric for disjoint distributions,
-    in its compact dual form f(x) is still defined only on the supports of P_g and P_r independently,
-    so ∇ₓf(x) on P_g contains no useful information about the location of P_r; a well-defined distance
-    metric does not guarantee that following its gradient decreases the distance.
+  why_it_failed: Even though Wasserstein distance is a well-defined metric for disjoint
+    distributions, in its compact dual form f(x) is still defined only on the supports
+    of P_g and P_r independently, so ∇ₓf(x) on P_g contains no useful information
+    about the location of P_r; a well-defined distance metric does not guarantee that
+    following its gradient decreases the distance.
   span: s:027
 operator_interface:
   requires:
-  - A function class F parameterized over a metric space with two distributions whose supports may be
-    disjoint
-  - A convex-monotone pair satisfying phi-prime-positive, phi-double-prime-nonneg, psi-prime-negative,
-    psi-double-prime-nonneg, and existence of a point where phi-prime plus psi-prime equals zero
+  - A function class F parameterized over a metric space with two distributions whose
+    supports may be disjoint
+  - A convex-monotone pair satisfying phi-prime-positive, phi-double-prime-nonneg,
+    psi-prime-negative, psi-double-prime-nonneg, and existence of a point where phi-prime
+    plus psi-prime equals zero
   - A finite Lipschitz constant enforceable via penalty lambda times k-squared
   produces:
-  - A globally coupled discriminator such that the gradient at any source-support point points toward
-    some target-support point via tight Lipschitz bound
+  - A globally coupled discriminator such that the gradient at any source-support
+    point points toward some target-support point via tight Lipschitz bound
   - Unique Nash equilibrium at distributional equality with zero Lipschitz constant
-  - A broad family of valid objectives generalizing Wasserstein distance to any convex-monotone composition
-    pair
+  - A broad family of valid objectives generalizing Wasserstein distance to any convex-monotone
+    composition pair
   conflicts_with:
-  - Discriminator function class too expressive to enforce finite Lipschitz constant in practice
+  - Discriminator function class too expressive to enforce finite Lipschitz constant
+    in practice
   - Composition functions violating the stated monotonicity or convexity conditions
-  - Extremely high-dimensional spaces where the Lipschitz bound becomes vacuously loose
+  - Extremely high-dimensional spaces where the Lipschitz bound becomes vacuously
+    loose
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Constrain a pointwise-defined objective function to satisfy a global bounded-rate-of-change
-    condition (Lipschitz continuity), thereby converting a locally blind optimization landscape into one
-    where every point''s gradient carries directional information about a distant target set.
+  abstract_form: 'Constrain a pointwise-defined objective function to satisfy a global
+    bounded-rate-of-change condition (Lipschitz continuity), thereby converting a
+    locally blind optimization landscape into one where every point''s gradient carries
+    directional information about a distant target set.
 
     '
-  before_state: 'A function f defined pointwise over a metric space, where f(x) at any point x is determined
-    solely by local density information and is independent of values at other points; two target distributions
-    have disjoint supports, so the gradient of f at a sample from one distribution carries zero information
-    about the location of the other.
+  before_state: 'A function f defined pointwise over a metric space, where f(x) at
+    any point x is determined solely by local density information and is independent
+    of values at other points; two target distributions have disjoint supports, so
+    the gradient of f at a sample from one distribution carries zero information about
+    the location of the other.
 
     '
-  obstacle: 'Pointwise locality — f(x) is evaluated independently at each x, so when the supports of the
-    source and target distributions are disjoint, the gradient of f at a source point is uncorrelated
-    with the direction toward the target, providing no useful gradient signal for convergence.
+  obstacle: 'Pointwise locality — f(x) is evaluated independently at each x, so when
+    the supports of the source and target distributions are disjoint, the gradient
+    of f at a source point is uncorrelated with the direction toward the target, providing
+    no useful gradient signal for convergence.
 
     '
-  transformation: 'Add a penalty lambda times k(f)-squared to the variational objective, where k(f) is
-    the smallest Lipschitz constant of f, subjecting f to the constraint that the absolute difference
-    in function values is bounded by k(f) times the distance between arguments for all pairs. This creates
-    a global coupling where the optimal f under the penalized objective achieves tight equality for cross-support
-    pairs, forcing the gradient to point toward the target support.
+  transformation: 'Add a penalty lambda times k(f)-squared to the variational objective,
+    where k(f) is the smallest Lipschitz constant of f, subjecting f to the constraint
+    that the absolute difference in function values is bounded by k(f) times the distance
+    between arguments for all pairs. This creates a global coupling where the optimal
+    f under the penalized objective achieves tight equality for cross-support pairs,
+    forcing the gradient to point toward the target support.
 
     '
-  invariant_exploited: 'The triangle-inequality saturation property of Lipschitz functions — at optimality
-    under the penalty, the bound is tight (equality holds) for cross-support pairs, which is an extremal
-    case of the bounded-rate constraint that uniquely determines the gradient direction.
+  invariant_exploited: 'The triangle-inequality saturation property of Lipschitz functions
+    — at optimality under the penalty, the bound is tight (equality holds) for cross-support
+    pairs, which is an extremal case of the bounded-rate constraint that uniquely
+    determines the gradient direction.
 
     '
-  cost_paid: 'The Lipschitz constant must be finite and penalized; in practice this restricts the discriminator
-    expressiveness (requiring spectral normalization or gradient penalty), and in high dimensions the
-    bound may become loose, weakening the coupling signal.
+  cost_paid: 'The Lipschitz constant must be finite and penalized; in practice this
+    restricts the discriminator expressiveness (requiring spectral normalization or
+    gradient penalty), and in high dimensions the bound may become loose, weakening
+    the coupling signal.
 
     '
   preconditions:
-  - The composition functions must satisfy strict monotonicity and convexity conditions ensuring the optimal
-    discriminator under the penalty has the tight-bound property
-  - The function class must be rich enough to contain a Lipschitz-constrained optimizer but restricted
-    enough that the Lipschitz constant remains finite and enforceable
-  - The metric space must be such that disjoint supports are meaningful and distances are informative
+  - The composition functions must satisfy strict monotonicity and convexity conditions
+    ensuring the optimal discriminator under the penalty has the tight-bound property
+  - The function class must be rich enough to contain a Lipschitz-constrained optimizer
+    but restricted enough that the Lipschitz constant remains finite and enforceable
+  - The metric space must be such that disjoint supports are meaningful and distances
+    are informative
   failure_modes:
-  - If the convexity-monotonicity conditions on the composition functions are violated, the tight-bound
-    equality no longer holds and gradient directionality is lost
-  - If the Lipschitz constant is unbounded or unenforced in practice, the discriminator reverts to pointwise
-    locality and the gradient blindness returns
-  - In very high dimensions, the Lipschitz bound becomes vacuously satisfied by nearly constant functions,
-    collapsing the directional signal to near-zero
+  - If the convexity-monotonicity conditions on the composition functions are violated,
+    the tight-bound equality no longer holds and gradient directionality is lost
+  - If the Lipschitz constant is unbounded or unenforced in practice, the discriminator
+    reverts to pointwise locality and the gradient blindness returns
+  - In very high dimensions, the Lipschitz bound becomes vacuously satisfied by nearly
+    constant functions, collapsing the directional signal to near-zero
 sources:
 - id: ARXIV-1807.00751
-  title: Understanding the Effectiveness of Lipschitz-Continuity in Generative Adversarial Nets
+  title: Understanding the Effectiveness of Lipschitz-Continuity in Generative Adversarial
+    Nets
   url: https://arxiv.org/abs/1807.00751
 solves:
 - P-understanding-the-effectiveness-of-lipschitz-continuity-
@@ -189,6 +208,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

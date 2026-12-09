@@ -12,77 +12,91 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 96cfa858c7fdc339ec0483ca68d747e0cb90a2035eb920c5b201079c0d1f45fd
-one_sentence_insight: Privacy-preserving secure multiparty computation for machine learning is achievable
-  using only standard IEEE double-precision floating-point arithmetic with carefully controlled information
-  leakage.
-the_trick: Secret data is masked by adding large uniformly random noise matrices whose magnitude γ is
-  tuned so that the information leakage (bounded by β/γ bits per Theorem 1) stays strictly below the precision
-  floor imposed by floating-point roundoff error (roughly 10⁻⁵). This reframes leakage from a failure
-  mode into a controllable parameter that can be balanced against numerical precision, enabling all arithmetic
-  to run on commodity CPUs and GPUs without specialized integer-modular hardware.
-counterfactual: Without the controlled-leakage design, alternative methods based on integer modular arithmetic
-  would require difficult specialized optimizations to attain comparable performance on commodity CPUs
-  and GPUs. Perfect zero-leakage cryptography would also demand impractical overhead, since any practical
-  floating-point computation inevitably leaks some information through numerical precision.
+one_sentence_insight: Privacy-preserving secure multiparty computation for machine
+  learning is achievable using only standard IEEE double-precision floating-point
+  arithmetic with carefully controlled information leakage.
+the_trick: Secret data is masked by adding large uniformly random noise matrices whose
+  magnitude γ is tuned so that the information leakage (bounded by β/γ bits per Theorem
+  1) stays strictly below the precision floor imposed by floating-point roundoff error
+  (roughly 10⁻⁵). This reframes leakage from a failure mode into a controllable parameter
+  that can be balanced against numerical precision, enabling all arithmetic to run
+  on commodity CPUs and GPUs without specialized integer-modular hardware.
+counterfactual: Without the controlled-leakage design, alternative methods based on
+  integer modular arithmetic would require difficult specialized optimizations to
+  attain comparable performance on commodity CPUs and GPUs. Perfect zero-leakage cryptography
+  would also demand impractical overhead, since any practical floating-point computation
+  inevitably leaks some information through numerical precision.
 enabling_conditions:
-- Additive secret sharing with uniformly random masks whose scale γ is a tunable privacy-precision dial
-- Beaver's multiplication protocol using precomputed random masks stored on disk, requiring only two all-reduce
-  rounds
-- Rigorous information-theoretic leakage bounds (Theorems 1–3) proving leakage stays below the roundoff
-  floor
-- Data-processing inequality guaranteeing deterministic post-processing adds no extra leakage
-- Chebyshev series and Newton iterations to approximate nonlinear functions using only additions and multiplications
-- Honest-but-curious threat model where parties follow the protocol but may observe intermediate values
+- Additive secret sharing with uniformly random masks whose scale γ is a tunable privacy-precision
+  dial
+- Beaver's multiplication protocol using precomputed random masks stored on disk,
+  requiring only two all-reduce rounds
+- Rigorous information-theoretic leakage bounds (Theorems 1–3) proving leakage stays
+  below the roundoff floor
+- Data-processing inequality guaranteeing deterministic post-processing adds no extra
+  leakage
+- Chebyshev series and Newton iterations to approximate nonlinear functions using
+  only additions and multiplications
+- Honest-but-curious threat model where parties follow the protocol but may observe
+  intermediate values
 problem_structure:
-  objects: Secret data matrices X shared additively among n parties as masked shares; uniformly random
-    noise matrices Y, P, Q, T of scale γ; precomputed masked products PR − T stored on disk; polynomial
-    and Chebyshev approximations of nonlinear functions.
-  unknown: The maximum information leakage (in bits) about a secret X observable by any subset of parties
-    during a secure computation protocol, and the optimal noise scale γ that keeps leakage below the floating-point
-    roundoff floor.
-  constraints: '[''All arithmetic must use standard IEEE double-precision floating-point operations (addition,
-    multiplication only)'', ''Parties are honest-but-curious—they follow the protocol but may try to infer
-    secrets from observations'', ''No collusion among all parties; any proper subset must remain unable
-    to reconstruct the secret'', ''Leakage must be bounded information-theoretically, not just computationally'',
-    ''Nonlinear functions must be expressible via additions and multiplications (polynomial/rational approximation)'']'
-  objective: Prove that information leakage per operation is at most β/γ bits (Theorem 1), composes subadditively
-    (Theorem 2), and totals at most 5/γ + 1/γ² for the full Beaver squaring protocol (Theorem 3), while
-    keeping roundoff error below the leakage threshold.
-  regime: Finite-precision floating-point regime with IEEE double precision (ε ≈ 10⁻¹⁶); noise scale γ
-    chosen around 10⁵ so that leakage ≈ 10⁻⁵ bits sits just above the roundoff floor; two-party and multi-party
-    honest-but-curious settings with matrix-valued secrets.
-  invariants: The sum of all additive shares always reconstructs the original secret; the noise scale
-    γ is fixed across all operations in a protocol run; deterministic post-processing cannot increase
-    mutual information about the secret (data-processing inequality); leakage bounds are subadditive across
-    sequential masking operations.
+  objects: Secret data matrices X shared additively among n parties as masked shares;
+    uniformly random noise matrices Y, P, Q, T of scale γ; precomputed masked products
+    PR − T stored on disk; polynomial and Chebyshev approximations of nonlinear functions.
+  unknown: The maximum information leakage (in bits) about a secret X observable by
+    any subset of parties during a secure computation protocol, and the optimal noise
+    scale γ that keeps leakage below the floating-point roundoff floor.
+  constraints: '[''All arithmetic must use standard IEEE double-precision floating-point
+    operations (addition, multiplication only)'', ''Parties are honest-but-curious—they
+    follow the protocol but may try to infer secrets from observations'', ''No collusion
+    among all parties; any proper subset must remain unable to reconstruct the secret'',
+    ''Leakage must be bounded information-theoretically, not just computationally'',
+    ''Nonlinear functions must be expressible via additions and multiplications (polynomial/rational
+    approximation)'']'
+  objective: Prove that information leakage per operation is at most β/γ bits (Theorem
+    1), composes subadditively (Theorem 2), and totals at most 5/γ + 1/γ² for the
+    full Beaver squaring protocol (Theorem 3), while keeping roundoff error below
+    the leakage threshold.
+  regime: Finite-precision floating-point regime with IEEE double precision (ε ≈ 10⁻¹⁶);
+    noise scale γ chosen around 10⁵ so that leakage ≈ 10⁻⁵ bits sits just above the
+    roundoff floor; two-party and multi-party honest-but-curious settings with matrix-valued
+    secrets.
+  invariants: The sum of all additive shares always reconstructs the original secret;
+    the noise scale γ is fixed across all operations in a protocol run; deterministic
+    post-processing cannot increase mutual information about the secret (data-processing
+    inequality); leakage bounds are subadditive across sequential masking operations.
 failed_attempts:
 - approach: Integer modular arithmetic-based secure multiparty computation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior schemes built on integer modular arithmetic cannot leverage the highly optimized
-    floating-point units in modern CPUs and GPUs, requiring difficult specialized optimizations to attain
-    performance on par with standard floating-point arithmetic on commodity hardware.
+  why_it_failed: Prior schemes built on integer modular arithmetic cannot leverage
+    the highly optimized floating-point units in modern CPUs and GPUs, requiring difficult
+    specialized optimizations to attain performance on par with standard floating-point
+    arithmetic on commodity hardware.
   span: s:003
 - approach: Perfect zero-leakage cryptographic privacy as a hard constraint
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior approaches treated any information leakage as a failure mode rather than a controllable
-    parameter, demanding perfect privacy with zero leakage, which is incompatible with any practical computation
-    that inevitably leaks information through numerical precision.
+  why_it_failed: Prior approaches treated any information leakage as a failure mode
+    rather than a controllable parameter, demanding perfect privacy with zero leakage,
+    which is incompatible with any practical computation that inevitably leaks information
+    through numerical precision.
   span: s:002
 operator_interface:
   requires:
-  - Secret values bounded in magnitude (|X| <= beta) so that uniform masking noise scale gamma can be
-    calibrated
-  - Arithmetic domain closed under IEEE double-precision floating-point (addition, multiplication, and
-    polynomial-approximable nonlinearities)
-  - Honest-but-curious adversary model (parties follow protocol but observe intermediate values)
-  - Precomputed random multiplication triples available on disk or in memory for Beaver protocol
+  - Secret values bounded in magnitude (|X| <= beta) so that uniform masking noise
+    scale gamma can be calibrated
+  - Arithmetic domain closed under IEEE double-precision floating-point (addition,
+    multiplication, and polynomial-approximable nonlinearities)
+  - Honest-but-curious adversary model (parties follow protocol but observe intermediate
+    values)
+  - Precomputed random multiplication triples available on disk or in memory for Beaver
+    protocol
   produces:
-  - Correct arithmetic results (addition, multiplication, polynomial-approximated nonlinear functions)
-    on masked shares
-  - Provable information-leakage bound of O(beta/gamma) bits per masked observation, with subadditivity
-    across compositions
+  - Correct arithmetic results (addition, multiplication, polynomial-approximated
+    nonlinear functions) on masked shares
+  - Provable information-leakage bound of O(beta/gamma) bits per masked observation,
+    with subadditivity across compositions
   - Perfect privacy at a specified finite precision (leakage below roundoff floor)
   conflicts_with:
   - Malicious adversaries who deviate from the protocol (no robustness guarantee)
@@ -90,46 +104,52 @@ operator_interface:
   - Requirements for exact arithmetic beyond double-precision roundoff tolerance
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Replace exact secret values with uniformly randomized additive shares in a standard
-    floating-point arithmetic domain, calibrating the noise magnitude so that information leakage provably
-    stays below the precision floor imposed by roundoff error, thereby converting a zero-leakage impossibility
-    into a controllable privacy-accuracy tradeoff.
+  abstract_form: 'Replace exact secret values with uniformly randomized additive shares
+    in a standard floating-point arithmetic domain, calibrating the noise magnitude
+    so that information leakage provably stays below the precision floor imposed by
+    roundoff error, thereby converting a zero-leakage impossibility into a controllable
+    privacy-accuracy tradeoff.
 
     '
-  before_state: 'A secret value X that must be processed collaboratively by multiple parties, each holding
-    only a masked share, with a requirement that no individual party learns X beyond a specified bound,
-    while computations must run on commodity floating-point hardware.
+  before_state: 'A secret value X that must be processed collaboratively by multiple
+    parties, each holding only a masked share, with a requirement that no individual
+    party learns X beyond a specified bound, while computations must run on commodity
+    floating-point hardware.
 
     '
-  obstacle: 'Perfect cryptographic privacy (zero information leakage) is unattainable in any practical
-    finite-precision computation; prior approaches using integer modular arithmetic cannot exploit highly
-    optimized floating-point hardware, and prior approaches treating leakage as a failure mode rather
-    than a tunable parameter cannot achieve efficient performance.
+  obstacle: 'Perfect cryptographic privacy (zero information leakage) is unattainable
+    in any practical finite-precision computation; prior approaches using integer
+    modular arithmetic cannot exploit highly optimized floating-point hardware, and
+    prior approaches treating leakage as a failure mode rather than a tunable parameter
+    cannot achieve efficient performance.
 
     '
-  transformation: '(1) Mask each secret X by adding a large uniform random noise Y ~ Uniform[-gamma, gamma],
-    distributing additive shares so no single party holds X. (2) Perform all arithmetic (addition, multiplication
-    via precomputed random triples, nonlinear functions via polynomial/Newton approximations) entirely
-    in IEEE double-precision floating-point on the masked shares. (3) Calibrate gamma so that the proven
-    leakage bound beta/gamma bits falls below the roundoff-error floor (~10^{-5}), achieving "perfect
-    privacy at a given precision."
+  transformation: '(1) Mask each secret X by adding a large uniform random noise Y
+    ~ Uniform[-gamma, gamma], distributing additive shares so no single party holds
+    X. (2) Perform all arithmetic (addition, multiplication via precomputed random
+    triples, nonlinear functions via polynomial/Newton approximations) entirely in
+    IEEE double-precision floating-point on the masked shares. (3) Calibrate gamma
+    so that the proven leakage bound beta/gamma bits falls below the roundoff-error
+    floor (~10^{-5}), achieving "perfect privacy at a given precision."
 
     '
-  invariant_exploited: 'The data-processing inequality: deterministic post-processing (polynomial iterations,
-    gradient computations) of masked values leaks no additional information beyond the individual masking
-    steps, so leakage bounds compose subadditively across arbitrary computation depth.
+  invariant_exploited: 'The data-processing inequality: deterministic post-processing
+    (polynomial iterations, gradient computations) of masked values leaks no additional
+    information beyond the individual masking steps, so leakage bounds compose subadditively
+    across arbitrary computation depth.
 
     '
-  cost_paid: 'Increased roundoff error proportional to ~6*gamma^2*epsilon for squaring operations; precomputed
-    random multiplication triples must be stored on disk; nonlinear functions require polynomial approximation
-    (Chebyshev series, Newton iterations) rather than exact evaluation; the privacy-accuracy tradeoff
-    means gamma cannot be arbitrarily large without degrading output precision.
+  cost_paid: 'Increased roundoff error proportional to ~6*gamma^2*epsilon for squaring
+    operations; precomputed random multiplication triples must be stored on disk;
+    nonlinear functions require polynomial approximation (Chebyshev series, Newton
+    iterations) rather than exact evaluation; the privacy-accuracy tradeoff means
+    gamma cannot be arbitrarily large without degrading output precision.
 
     '
   preconditions:
   - Secret magnitudes are bounded (|X| <= beta) to enable gamma calibration
-  - Arithmetic operations are expressible as compositions of addition, multiplication, and polynomial-approximable
-    nonlinearities
+  - Arithmetic operations are expressible as compositions of addition, multiplication,
+    and polynomial-approximable nonlinearities
   - Adversary model is honest-but-curious (protocol followed, observations passive)
   - Commodity hardware with IEEE double-precision floating-point units is available
   failure_modes:
@@ -137,7 +157,8 @@ operator_card:
   - A party deviates from the protocol (no malicious-security guarantee)
   - gamma set too large causes roundoff error to exceed acceptable accuracy bounds
   - Secret magnitudes unbounded or unknown prevent proper gamma calibration
-  - Nonlinear functions outside the polynomial-approximable class cannot be securely evaluated
+  - Nonlinear functions outside the polynomial-approximable class cannot be securely
+    evaluated
 sources:
 - id: ARXIV-2001.03192
   title: Secure multiparty computations in floating-point arithmetic
@@ -185,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

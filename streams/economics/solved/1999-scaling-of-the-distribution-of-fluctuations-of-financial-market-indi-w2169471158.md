@@ -12,118 +12,138 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 84ff292fe3558d506c6c31ba8bb42c688c9a642be48ff4f3a5ffcb3af74a0382
-one_sentence_insight: S&P 500 return distributions at short time scales follow a power-law with exponent
-  α ≈ 3, ruling out Lévy stable models and pointing to long-range volatility correlations as the true
-  mechanism.
-the_trick: The authors compute return distributions separately for each time scale Δt spanning four orders
-  of magnitude (1 minute to 1 month) across three databases, then test whether the functional form is
-  preserved under summation and whether shuffling the series destroys the scaling. This two-pronged test—scaling
-  stability plus shuffle falsification—isolates long-range volatility correlations as the driver, rather
+one_sentence_insight: S&P 500 return distributions at short time scales follow a power-law
+  with exponent α ≈ 3, ruling out Lévy stable models and pointing to long-range volatility
+  correlations as the true mechanism.
+the_trick: The authors compute return distributions separately for each time scale
+  Δt spanning four orders of magnitude (1 minute to 1 month) across three databases,
+  then test whether the functional form is preserved under summation and whether shuffling
+  the series destroys the scaling. This two-pronged test—scaling stability plus shuffle
+  falsification—isolates long-range volatility correlations as the driver, rather
   than i.i.d. heavy tails.
-counterfactual: Without multi-scale, multi-database coverage, one cannot detect the crossover from power-law
-  tails to Gaussian convergence, leaving the Lévy stable hypothesis untestable. Without the shuffling
-  test, one cannot distinguish genuine long-range correlations from trivial i.i.d. heavy-tailed noise.
+counterfactual: Without multi-scale, multi-database coverage, one cannot detect the
+  crossover from power-law tails to Gaussian convergence, leaving the Lévy stable
+  hypothesis untestable. Without the shuffling test, one cannot distinguish genuine
+  long-range correlations from trivial i.i.d. heavy-tailed noise.
 enabling_conditions:
-- High-frequency 1-minute database (~1 million records, 1984–1996) enabling fine-grained Δt resolution
-- 71-year monthly record (1926–1996) providing long-time-scale Gaussian convergence evidence
+- High-frequency 1-minute database (~1 million records, 1984–1996) enabling fine-grained
+  Δt resolution
+- 71-year monthly record (1926–1996) providing long-time-scale Gaussian convergence
+  evidence
 - Cross-market data (NIKKEI, Hang-Seng) for universality verification
 - Hill estimator and power-law regression as complementary tail-exponent estimators
 problem_structure:
-  objects: Probability distributions of normalized returns of financial market indices (S&P 500, NIKKEI,
-    Hang-Seng) at multiple time scales Δt, computed from high-frequency and low-frequency price databases.
-  unknown: The tail exponent α of the return distribution as a function of Δt, and whether the distribution
-    belongs to the Lévy stable domain of attraction or some other scaling class.
-  constraints: Lévy stable distributions with α < 2 have infinite variance by construction; the distribution
-    shape must be exactly preserved under summation of i.i.d. variables for true stability. Returns are
-    observed across roughly four orders of magnitude in Δt (1 min to 1 month).
-  objective: Identify whether return distributions are Lévy stable (α < 2) or follow a different scaling
-    law, and determine the mechanism producing the observed tail behavior.
-  regime: Short time scales Δt ≤ 4 days (power-law regime) and long time scales Δt ≥ 4 days (crossover
-    to Gaussian convergence), spanning 1926–1996 across three databases.
-  invariants: The tail exponent α ≈ 3 is invariant across markets (S&P 500, NIKKEI, Hang-Seng) and across
-    short time scales from 1 minute to 4 days, but is not invariant across all time scales—beyond ~4 days
-    the distribution converges toward Gaussian.
+  objects: Probability distributions of normalized returns of financial market indices
+    (S&P 500, NIKKEI, Hang-Seng) at multiple time scales Δt, computed from high-frequency
+    and low-frequency price databases.
+  unknown: The tail exponent α of the return distribution as a function of Δt, and
+    whether the distribution belongs to the Lévy stable domain of attraction or some
+    other scaling class.
+  constraints: Lévy stable distributions with α < 2 have infinite variance by construction;
+    the distribution shape must be exactly preserved under summation of i.i.d. variables
+    for true stability. Returns are observed across roughly four orders of magnitude
+    in Δt (1 min to 1 month).
+  objective: Identify whether return distributions are Lévy stable (α < 2) or follow
+    a different scaling law, and determine the mechanism producing the observed tail
+    behavior.
+  regime: Short time scales Δt ≤ 4 days (power-law regime) and long time scales Δt
+    ≥ 4 days (crossover to Gaussian convergence), spanning 1926–1996 across three
+    databases.
+  invariants: The tail exponent α ≈ 3 is invariant across markets (S&P 500, NIKKEI,
+    Hang-Seng) and across short time scales from 1 minute to 4 days, but is not invariant
+    across all time scales—beyond ~4 days the distribution converges toward Gaussian.
 failed_attempts:
 - approach: Mandelbrot's Lévy stable distribution model for financial returns
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The Lévy stable model requires α < 2 (infinite variance) and exact distributional stability
-    under summation, but the observed α ≈ 3 lies outside this regime, and the distributions converge to
-    Gaussian at large Δt—behavior incompatible with true Lévy stability. Prior work lacked sufficient
-    multi-scale data to detect this crossover.
+  why_it_failed: The Lévy stable model requires α < 2 (infinite variance) and exact
+    distributional stability under summation, but the observed α ≈ 3 lies outside
+    this regime, and the distributions converge to Gaussian at large Δt—behavior incompatible
+    with true Lévy stability. Prior work lacked sufficient multi-scale data to detect
+    this crossover.
   span: s:002
 operator_interface:
   requires:
-  - A single stochastic process sampled at multiple temporal (or spatial) resolutions spanning at least
-    one order of magnitude in aggregation scale
-  - Sufficient tail sample size at each scale to fit a power-law exponent with two independent estimators
-    (regression + Hill)
-  - Ability to destroy temporal ordering (shuffle) while preserving marginal distributions, to run a falsification
-    test
+  - A single stochastic process sampled at multiple temporal (or spatial) resolutions
+    spanning at least one order of magnitude in aggregation scale
+  - Sufficient tail sample size at each scale to fit a power-law exponent with two
+    independent estimators (regression + Hill)
+  - Ability to destroy temporal ordering (shuffle) while preserving marginal distributions,
+    to run a falsification test
   produces:
-  - A scale-resolved tail exponent α(Δt) with confidence intervals at each aggregation level
-  - A binary verdict on whether the process belongs to the i.i.d. heavy-tail (Lévy) class or is driven
-    by long-range correlations
-  - Identification of the crossover scale Δt* where power-law tails give way to Gaussian convergence
+  - A scale-resolved tail exponent α(Δt) with confidence intervals at each aggregation
+    level
+  - A binary verdict on whether the process belongs to the i.i.d. heavy-tail (Lévy)
+    class or is driven by long-range correlations
+  - Identification of the crossover scale Δt* where power-law tails give way to Gaussian
+    convergence
   conflicts_with:
-  - Processes whose tail exponent is scale-invariant across all Δt (true Lévy stable with α < 2) — the
-    crossover diagnostic is undefined
-  - Data regimes where the tail sample is too thin at coarse scales to distinguish α ≈ 3 from α ≈ 2 with
-    confidence
+  - Processes whose tail exponent is scale-invariant across all Δt (true Lévy stable
+    with α < 2) — the crossover diagnostic is undefined
+  - Data regimes where the tail sample is too thin at coarse scales to distinguish
+    α ≈ 3 from α ≈ 2 with confidence
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a stochastic process into scale-resolved sub-distributions, estimate a tail
-    exponent at each scale independently, then compare across scales and apply a shuffle-based falsification
-    test to determine whether the observed scaling arises from i.i.d. heavy tails or from long-range correlations.
+  abstract_form: 'Partition a stochastic process into scale-resolved sub-distributions,
+    estimate a tail exponent at each scale independently, then compare across scales
+    and apply a shuffle-based falsification test to determine whether the observed
+    scaling arises from i.i.d. heavy tails or from long-range correlations.
 
     '
-  before_state: 'A single stochastic process observed at one (or few) temporal resolutions, with a candidate
-    heavy-tail model (e.g., Lévy stable) proposed as the global explanation for the return distribution,
-    but no scale-resolved evidence to discriminate between competing generative mechanisms.
+  before_state: 'A single stochastic process observed at one (or few) temporal resolutions,
+    with a candidate heavy-tail model (e.g., Lévy stable) proposed as the global explanation
+    for the return distribution, but no scale-resolved evidence to discriminate between
+    competing generative mechanisms.
 
     '
-  obstacle: 'A single-scale distribution fit cannot distinguish between an i.i.d. heavy-tail process (which
-    preserves shape exactly under summation) and a correlated process whose apparent tails are an artifact
-    of long-range volatility clustering; the two mechanisms produce similar marginal distributions at
-    any one scale but diverge under aggregation and temporal shuffling.
+  obstacle: 'A single-scale distribution fit cannot distinguish between an i.i.d.
+    heavy-tail process (which preserves shape exactly under summation) and a correlated
+    process whose apparent tails are an artifact of long-range volatility clustering;
+    the two mechanisms produce similar marginal distributions at any one scale but
+    diverge under aggregation and temporal shuffling.
 
     '
-  transformation: '(1) Bin the process into sub-samples at each of K aggregation scales Δt_1 < Δt_2 <
-    … < Δt_K spanning ≥ 1 order of magnitude. (2) At each scale, normalize by the local volatility and
-    estimate the tail exponent α(Δt_k) via two independent estimators (power-law regression on the cumulative
-    distribution and the Hill estimator on the top-K order statistics). (3) Test whether α(Δt) is constant
-    (Lévy stable prediction) or varies with Δt (crossover to Gaussian). (4) Shuffle the fine-grained series
-    to destroy temporal ordering, re-aggregate, and re-estimate α; compare the shuffled scaling to the
-    original.
+  transformation: '(1) Bin the process into sub-samples at each of K aggregation scales
+    Δt_1 < Δt_2 < … < Δt_K spanning ≥ 1 order of magnitude. (2) At each scale, normalize
+    by the local volatility and estimate the tail exponent α(Δt_k) via two independent
+    estimators (power-law regression on the cumulative distribution and the Hill estimator
+    on the top-K order statistics). (3) Test whether α(Δt) is constant (Lévy stable
+    prediction) or varies with Δt (crossover to Gaussian). (4) Shuffle the fine-grained
+    series to destroy temporal ordering, re-aggregate, and re-estimate α; compare
+    the shuffled scaling to the original.
 
     '
-  invariant_exploited: 'The defining property of a Lévy stable distribution—shape invariance under summation
-    of i.i.d. variables—is used as the null hypothesis. Any deviation of α(Δt) from constancy, or any
-    change in α upon shuffling, falsifies the i.i.d. stable hypothesis and implicates long-range correlations
-    as the generative mechanism.
+  invariant_exploited: 'The defining property of a Lévy stable distribution—shape
+    invariance under summation of i.i.d. variables—is used as the null hypothesis.
+    Any deviation of α(Δt) from constancy, or any change in α upon shuffling, falsifies
+    the i.i.d. stable hypothesis and implicates long-range correlations as the generative
+    mechanism.
 
     '
-  cost_paid: 'Requires data at the finest resolution to be aggregated coarsely, losing statistical independence
-    at large Δt; tail exponent estimation at coarse scales suffers from few effective samples; the shuffle
-    test destroys all temporal structure, so it cannot distinguish among different correlation structures—only
-    that correlations exist.
+  cost_paid: 'Requires data at the finest resolution to be aggregated coarsely, losing
+    statistical independence at large Δt; tail exponent estimation at coarse scales
+    suffers from few effective samples; the shuffle test destroys all temporal structure,
+    so it cannot distinguish among different correlation structures—only that correlations
+    exist.
 
     '
   preconditions:
-  - The process must be observable at a fine enough resolution to aggregate to the coarsest scale of interest
-    (minimum ~10× ratio between finest and coarsest Δt).
-  - The tail must have enough observations at each scale to fit α with two independent estimators (regression
-    and Hill) that agree within confidence intervals.
-  - The marginal distribution at each scale must be estimable (i.e., the process is stationary or can
-    be locally normalized to stationarity).
+  - The process must be observable at a fine enough resolution to aggregate to the
+    coarsest scale of interest (minimum ~10× ratio between finest and coarsest Δt).
+  - The tail must have enough observations at each scale to fit α with two independent
+    estimators (regression and Hill) that agree within confidence intervals.
+  - The marginal distribution at each scale must be estimable (i.e., the process is
+    stationary or can be locally normalized to stationarity).
   failure_modes:
-  - If the true α < 2 (Lévy stable regime), the crossover diagnostic is undefined because α(Δt) is constant
-    by construction and shuffling preserves the distribution—both tests return the null, providing no
-    further discrimination.
-  - If long-range correlations are short-ranged (decay faster than the coarsest Δt), the shuffle test
-    may not detect them, leading to a false acceptance of the i.i.d. hypothesis.
-  - At very coarse scales where the central limit theorem has already driven the distribution to Gaussian,
-    the tail exponent estimate becomes unstable and the power-law fit is meaningless.
+  - If the true α < 2 (Lévy stable regime), the crossover diagnostic is undefined
+    because α(Δt) is constant by construction and shuffling preserves the distribution—both
+    tests return the null, providing no further discrimination.
+  - If long-range correlations are short-ranged (decay faster than the coarsest Δt),
+    the shuffle test may not detect them, leading to a false acceptance of the i.i.d.
+    hypothesis.
+  - At very coarse scales where the central limit theorem has already driven the distribution
+    to Gaussian, the tail exponent estimate becomes unstable and the power-law fit
+    is meaningless.
 sources:
 - id: W2169471158
   title: Scaling of the distribution of fluctuations of financial market indices
@@ -169,6 +189,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

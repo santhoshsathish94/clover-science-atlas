@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4493418
 kind: solved_problem
-title: A dural lymphatic vascular system that drains brain interstitial fluid and macromolecules
+title: A dural lymphatic vascular system that drains brain interstitial fluid and
+  macromolecules
 year: 2015
 streams:
 - medicine
@@ -12,147 +13,169 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: 2309c652f1f8f772669147fdd31e97cb2ac4f5ab87f274a34b281e32d3333915
-one_sentence_insight: The dura mater harbors a dense, previously undiscovered network of lymphatic vessels
-  that drains cerebrospinal fluid and brain interstitial fluid, carrying macromolecules to deep cervical
-  lymph nodes.
-the_trick: By expressing fluorescent reporters (PROX1-GFP, VEGFR3-LacZ) specifically in lymphatic endothelial
-  cells, the researchers made invisible meningeal lymphatic vessels glow under a microscope, revealing
-  a dense network running along the major dural sinuses and exiting the skull. A second genetic trick—using
-  K14-VEGFR3-Ig mice that trap VEGF-C/D and fail to grow dural lymphatics—allowed direct comparison of
-  macromolecule clearance with and without the system, proving functional necessity rather than mere anatomical
-  presence.
-counterfactual: Without lymphatic-specific molecular reporters, the dural vessels remain indistinguishable
-  from blood vessels and nerve sheaths under standard histology, leaving the drainage pathway invisible.
-  Without the genetic ablation model, one could observe the vessels but never prove they actively clear
-  macromolecules from the brain, leaving the hypothesis unverifiable.
+one_sentence_insight: The dura mater harbors a dense, previously undiscovered network
+  of lymphatic vessels that drains cerebrospinal fluid and brain interstitial fluid,
+  carrying macromolecules to deep cervical lymph nodes.
+the_trick: By expressing fluorescent reporters (PROX1-GFP, VEGFR3-LacZ) specifically
+  in lymphatic endothelial cells, the researchers made invisible meningeal lymphatic
+  vessels glow under a microscope, revealing a dense network running along the major
+  dural sinuses and exiting the skull. A second genetic trick—using K14-VEGFR3-Ig
+  mice that trap VEGF-C/D and fail to grow dural lymphatics—allowed direct comparison
+  of macromolecule clearance with and without the system, proving functional necessity
+  rather than mere anatomical presence.
+counterfactual: Without lymphatic-specific molecular reporters, the dural vessels
+  remain indistinguishable from blood vessels and nerve sheaths under standard histology,
+  leaving the drainage pathway invisible. Without the genetic ablation model, one
+  could observe the vessels but never prove they actively clear macromolecules from
+  the brain, leaving the hypothesis unverifiable.
 enabling_conditions:
-- Availability of lymphatic endothelial-specific reporter mouse lines (Prox1-GFP, Vegfr3-LacZ) that selectively
-  label lymphatic vessels against all other tissue structures.
-- Generation of a transgenic VEGF-C/D trap (K14-VEGFR3-Ig) that produces complete aplasia of dural lymphatic
-  vessels, enabling loss-of-function clearance assays.
-- Fluorescent tracers of tunable molecular weight (20-kDa and 45-kDa) that can track fluid movement from
-  brain parenchyma through meningeal routes to cervical lymph nodes.
-- High-resolution immunofluorescence capable of resolving thin-walled, valve-bearing vessels within the
-  thin dural membrane separating brain from skull.
+- Availability of lymphatic endothelial-specific reporter mouse lines (Prox1-GFP,
+  Vegfr3-LacZ) that selectively label lymphatic vessels against all other tissue structures.
+- Generation of a transgenic VEGF-C/D trap (K14-VEGFR3-Ig) that produces complete
+  aplasia of dural lymphatic vessels, enabling loss-of-function clearance assays.
+- Fluorescent tracers of tunable molecular weight (20-kDa and 45-kDa) that can track
+  fluid movement from brain parenchyma through meningeal routes to cervical lymph
+  nodes.
+- High-resolution immunofluorescence capable of resolving thin-walled, valve-bearing
+  vessels within the thin dural membrane separating brain from skull.
 problem_structure:
-  objects: Brain interstitial fluid (ISF), cerebrospinal fluid (CSF), macromolecular solutes (e.g., 20-kDa
-    and 45-kDa tracers), dural lymphatic endothelial cells, deep cervical lymph nodes, and the blood-brain
-    barrier that restricts transvascular clearance.
-  unknown: The anatomical route and functional capacity by which macromolecules drain from the brain interstitium
-    into the peripheral lymphatic system, and whether this route is necessary for clearance.
-  constraints: The blood-brain barrier blocks paracellular transvascular exit of macromolecules. Dural
-    lymphatic vessels are embedded within a thin, avascular membrane (dura mater) and lack standard anatomical
-    visibility. Vessel identity must be confirmed molecularly, not morphologically. Fluid bulk-flow homeostasis
-    (water content, pressure) is mechanistically separable from macromolecule clearance.
-  objective: Identify, visualize, and functionally validate a previously unknown lymphatic drainage pathway
-    connecting brain ISF/CSF to deep cervical lymph nodes, and quantify its contribution to macromolecule
+  objects: Brain interstitial fluid (ISF), cerebrospinal fluid (CSF), macromolecular
+    solutes (e.g., 20-kDa and 45-kDa tracers), dural lymphatic endothelial cells,
+    deep cervical lymph nodes, and the blood-brain barrier that restricts transvascular
     clearance.
-  regime: Mammalian central nervous system in vivo; macromolecular solutes in the 20–45 kDa range; steady-state
-    interstitial fluid dynamics within intact skull and meninges.
-  invariants: Brain water content and interstitial fluid pressure remain constant regardless of dural
-    lymphatic presence or absence, indicating that fluid-volume homeostasis is governed by mechanisms
-    independent of the lymphatic drainage pathway.
+  unknown: The anatomical route and functional capacity by which macromolecules drain
+    from the brain interstitium into the peripheral lymphatic system, and whether
+    this route is necessary for clearance.
+  constraints: The blood-brain barrier blocks paracellular transvascular exit of macromolecules.
+    Dural lymphatic vessels are embedded within a thin, avascular membrane (dura mater)
+    and lack standard anatomical visibility. Vessel identity must be confirmed molecularly,
+    not morphologically. Fluid bulk-flow homeostasis (water content, pressure) is
+    mechanistically separable from macromolecule clearance.
+  objective: Identify, visualize, and functionally validate a previously unknown lymphatic
+    drainage pathway connecting brain ISF/CSF to deep cervical lymph nodes, and quantify
+    its contribution to macromolecule clearance.
+  regime: Mammalian central nervous system in vivo; macromolecular solutes in the
+    20–45 kDa range; steady-state interstitial fluid dynamics within intact skull
+    and meninges.
+  invariants: Brain water content and interstitial fluid pressure remain constant
+    regardless of dural lymphatic presence or absence, indicating that fluid-volume
+    homeostasis is governed by mechanisms independent of the lymphatic drainage pathway.
 failed_attempts:
-- approach: Classical textbook model of CSF absorption exclusively via arachnoid granulations into dural
-    venous sinuses.
+- approach: Classical textbook model of CSF absorption exclusively via arachnoid granulations
+    into dural venous sinuses.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The classical model assumed CSF entered the venous bloodstream through arachnoid granulations,
-    leaving no mechanism for direct macromolecular drainage to peripheral lymphoid tissue, and it provided
-    no explanation for tracer accumulation observed in cervical lymph nodes.
+  why_it_failed: The classical model assumed CSF entered the venous bloodstream through
+    arachnoid granulations, leaving no mechanism for direct macromolecular drainage
+    to peripheral lymphoid tissue, and it provided no explanation for tracer accumulation
+    observed in cervical lymph nodes.
   span: s:021
-- approach: Standard anatomical dissection and histological examination of the meninges for lymphatic
-    vessels.
+- approach: Standard anatomical dissection and histological examination of the meninges
+    for lymphatic vessels.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Dural lymphatic vessels are extremely thin-walled and embedded within dense connective
-    tissue, making them indistinguishable from blood capillaries and nerve sheaths under conventional
-    staining, so dissection-based searches yielded no identifiable lymphatic structures.
+  why_it_failed: Dural lymphatic vessels are extremely thin-walled and embedded within
+    dense connective tissue, making them indistinguishable from blood capillaries
+    and nerve sheaths under conventional staining, so dissection-based searches yielded
+    no identifiable lymphatic structures.
   span: s:005
-- approach: Reliance on Paolo Mascagni's late-eighteenth-century observations of putative meningeal lymphatic-like
-    vessels.
+- approach: Reliance on Paolo Mascagni's late-eighteenth-century observations of putative
+    meningeal lymphatic-like vessels.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Mascagni's historical findings were dismissed because the prevailing dogma held that
-    the CNS was entirely devoid of lymphatic vasculature, and no molecular or genetic tools existed at
-    the time to confirm or refute the observations.
+  why_it_failed: Mascagni's historical findings were dismissed because the prevailing
+    dogma held that the CNS was entirely devoid of lymphatic vasculature, and no molecular
+    or genetic tools existed at the time to confirm or refute the observations.
   span: s:020
-- approach: Hypothesis that CSF drains solely through olfactory nerve sheaths into nasal lymphatic vessels
-    based on tracer accumulation near the cribriform plate.
+- approach: Hypothesis that CSF drains solely through olfactory nerve sheaths into
+    nasal lymphatic vessels based on tracer accumulation near the cribriform plate.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: While tracers were observed in nasal lymphatics, this route alone could not account for
-    the full extent of CSF and ISF drainage to deep cervical lymph nodes, and the dominant dural pathway
-    exiting the skull at multiple foramina remained uncharacterized.
+  why_it_failed: While tracers were observed in nasal lymphatics, this route alone
+    could not account for the full extent of CSF and ISF drainage to deep cervical
+    lymph nodes, and the dominant dural pathway exiting the skull at multiple foramina
+    remained uncharacterized.
   span: s:021
 operator_interface:
   requires:
   - A target structure whose existence is denied by prevailing structural dogma
-  - A lineage-specific molecular marker set that distinguishes the target from adjacent structures
-  - A genetic tool capable of conditionally ablating the target structure in a living model
+  - A lineage-specific molecular marker set that distinguishes the target from adjacent
+    structures
+  - A genetic tool capable of conditionally ablating the target structure in a living
+    model
   produces:
   - Confirmed anatomical existence of a previously invisible structural network
   - Functional clearance assay demonstrating the network's physiological role
-  - Quantitative separation of the network's contribution from parallel clearance pathways
+  - Quantitative separation of the network's contribution from parallel clearance
+    pathways
   conflicts_with:
-  - When the target structure is functionally redundant with parallel pathways, ablation yields no measurable
-    deficit and the operator cannot confirm necessity
+  - When the target structure is functionally redundant with parallel pathways, ablation
+    yields no measurable deficit and the operator cannot confirm necessity
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A lineage-specific molecular marker is used to selectively visualize a hidden structural
-    component, then a targeted genetic ablation of that component is performed to causally attribute a
-    specific functional output to the newly discovered structure while leaving parallel pathways intact.
+  abstract_form: 'A lineage-specific molecular marker is used to selectively visualize
+    a hidden structural component, then a targeted genetic ablation of that component
+    is performed to causally attribute a specific functional output to the newly discovered
+    structure while leaving parallel pathways intact.
 
     '
-  before_state: 'A structural component is hypothesized to exist within a complex system but is invisible
-    to standard resolution methods; the system''s functional output is attributed entirely to known parallel
-    pathways, leaving a clearance or transport deficit unexplained.
+  before_state: 'A structural component is hypothesized to exist within a complex
+    system but is invisible to standard resolution methods; the system''s functional
+    output is attributed entirely to known parallel pathways, leaving a clearance
+    or transport deficit unexplained.
 
     '
-  obstacle: 'The prevailing structural model asserts the component does not exist, and standard observation
-    methods lack the resolution or specificity to detect it, creating a circular blockage: no evidence
-    of existence means no hypothesis of function, and no hypothesis of function means no targeted search.
+  obstacle: 'The prevailing structural model asserts the component does not exist,
+    and standard observation methods lack the resolution or specificity to detect
+    it, creating a circular blockage: no evidence of existence means no hypothesis
+    of function, and no hypothesis of function means no targeted search.
 
     '
-  transformation: '(1) Apply a lineage-specific molecular reporter to selectively label and visualize
-    the hidden component within its native structural context. (2) Generate a genetic perturbation (e.g.,
-    receptor-ligand trap) that conditionally ablates only the labeled component, leaving parallel pathways
-    structurally and functionally intact. (3) Measure the specific functional output under ablation versus
-    control to causally attribute function to the component.
+  transformation: '(1) Apply a lineage-specific molecular reporter to selectively
+    label and visualize the hidden component within its native structural context.
+    (2) Generate a genetic perturbation (e.g., receptor-ligand trap) that conditionally
+    ablates only the labeled component, leaving parallel pathways structurally and
+    functionally intact. (3) Measure the specific functional output under ablation
+    versus control to causally attribute function to the component.
 
     '
-  invariant_exploited: 'Molecular specificity of lineage-restricted markers: the marker set is expressed
-    exclusively by the target component and not by adjacent structures, enabling selective labeling and
-    selective ablation without collateral disruption of parallel pathways.
+  invariant_exploited: 'Molecular specificity of lineage-restricted markers: the marker
+    set is expressed exclusively by the target component and not by adjacent structures,
+    enabling selective labeling and selective ablation without collateral disruption
+    of parallel pathways.
 
     '
-  cost_paid: 'Requires generation and validation of a transgenic ablation model; ablation is constitutive
-    (developmental) rather than inducible, so compensatory developmental adaptations cannot be ruled out;
-    the perturbation is binary (present/absent) and cannot resolve dose-response or partial-loss-of-function
-    dynamics.
+  cost_paid: 'Requires generation and validation of a transgenic ablation model; ablation
+    is constitutive (developmental) rather than inducible, so compensatory developmental
+    adaptations cannot be ruled out; the perturbation is binary (present/absent) and
+    cannot resolve dose-response or partial-loss-of-function dynamics.
 
     '
   preconditions:
-  - A lineage-specific molecular marker exists that uniquely identifies the target component among all
-    adjacent structures
-  - The target component is dispensable for viability, allowing study in the ablated state
-  - A parallel clearance or transport pathway exists that remains functional after ablation, enabling
-    isolation of the target's specific contribution
-  - A quantifiable functional output exists that can be measured as a function of the target component's
-    presence or absence
+  - A lineage-specific molecular marker exists that uniquely identifies the target
+    component among all adjacent structures
+  - The target component is dispensable for viability, allowing study in the ablated
+    state
+  - A parallel clearance or transport pathway exists that remains functional after
+    ablation, enabling isolation of the target's specific contribution
+  - A quantifiable functional output exists that can be measured as a function of
+    the target component's presence or absence
   failure_modes:
-  - If the target component is fully redundant with parallel pathways, ablation produces no measurable
-    functional deficit and the operator cannot distinguish necessity from sufficiency
-  - If the molecular marker is not exclusively expressed by the target, ablation removes non-target structures
-    and confounds causal attribution
-  - If the system exhibits developmental compensation due to constitutive (rather than inducible) ablation,
-    the measured deficit underestimates the component's acute functional contribution
-  - If the functional output is regulated by bulk physical parameters (e.g., pressure, volume) rather
-    than by the specific transport mechanism, ablation may leave the output unchanged despite removing
-    the pathway
+  - If the target component is fully redundant with parallel pathways, ablation produces
+    no measurable functional deficit and the operator cannot distinguish necessity
+    from sufficiency
+  - If the molecular marker is not exclusively expressed by the target, ablation removes
+    non-target structures and confounds causal attribution
+  - If the system exhibits developmental compensation due to constitutive (rather
+    than inducible) ablation, the measured deficit underestimates the component's
+    acute functional contribution
+  - If the functional output is regulated by bulk physical parameters (e.g., pressure,
+    volume) rather than by the specific transport mechanism, ablation may leave the
+    output unchanged despite removing the pathway
 sources:
 - id: PMC-4493418
-  title: A dural lymphatic vascular system that drains brain interstitial fluid and macromolecules
+  title: A dural lymphatic vascular system that drains brain interstitial fluid and
+    macromolecules
   url: https://doi.org/10.1084/jem.20142290
 solves:
 - P-a-dural-lymphatic-vascular-system-that-drains-brain-inte
@@ -194,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

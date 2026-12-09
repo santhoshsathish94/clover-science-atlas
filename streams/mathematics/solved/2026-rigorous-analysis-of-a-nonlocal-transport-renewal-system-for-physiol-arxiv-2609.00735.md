@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2609.00735
 kind: solved_problem
-title: Rigorous Analysis of A Nonlocal Transport–Renewal System for Physiologically Structured Populations
+title: Rigorous Analysis of A Nonlocal Transport–Renewal System for Physiologically
+  Structured Populations
 year: 2026
 streams:
 - mathematics
@@ -12,135 +13,157 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: dfe8ac9fa714c53ca191a844cd3eec75d2a38828d6393222ecb07f7c3311c33c
-one_sentence_insight: Freezing coefficients, solving a linear transport problem, and running a contraction
-  in a weaker L1-based norm recovers full nonlinear well-posedness for a coupled PDE–ODE renewal system.
-the_trick: The authors freeze the nonlinear coefficients at a candidate pair, solve the resulting linear
-  transport problem exactly, then show the solution map is a strict contraction in an L1-based norm whose
-  factor scales as C'·√τ_M, which drops below 1 for sufficiently small time horizon τ_M. A priori L1 and
-  L∞ estimates then rule out finite-time blowup, extending the local solution to the full interval.
-counterfactual: Without the separation into frozen-linear then contraction-in-weaker-norm, the renewal
-  boundary condition injects an instantaneous L∞ contribution proportional to ‖B_s‖/g_min that does not
-  vanish as the time interval shrinks, making the fixed-point map non-contractive in L∞ and blocking any
-  well-posedness argument.
+one_sentence_insight: Freezing coefficients, solving a linear transport problem, and
+  running a contraction in a weaker L1-based norm recovers full nonlinear well-posedness
+  for a coupled PDE–ODE renewal system.
+the_trick: The authors freeze the nonlinear coefficients at a candidate pair, solve
+  the resulting linear transport problem exactly, then show the solution map is a
+  strict contraction in an L1-based norm whose factor scales as C'·√τ_M, which drops
+  below 1 for sufficiently small time horizon τ_M. A priori L1 and L∞ estimates then
+  rule out finite-time blowup, extending the local solution to the full interval.
+counterfactual: Without the separation into frozen-linear then contraction-in-weaker-norm,
+  the renewal boundary condition injects an instantaneous L∞ contribution proportional
+  to ‖B_s‖/g_min that does not vanish as the time interval shrinks, making the fixed-point
+  map non-contractive in L∞ and blocking any well-posedness argument.
 enabling_conditions:
-- Strict positivity of growth rate g_s ≥ g_min > 0 ensuring unique inflow boundary at l = l0 and finite
-  maximal residence time
-- Separation of full nonautonomous nonlinear analysis from reduced autonomous spectral theory into distinct
-  levels
-- Availability of a priori L1 and L∞ bounds depending only on structural data and elapsed time to rule
-  out blowup
-- Assumption 2.4 guaranteeing nonpositive c-boundary contribution to the integrated transport equation
+- Strict positivity of growth rate g_s ≥ g_min > 0 ensuring unique inflow boundary
+  at l = l0 and finite maximal residence time
+- Separation of full nonautonomous nonlinear analysis from reduced autonomous spectral
+  theory into distinct levels
+- Availability of a priori L1 and L∞ bounds depending only on structural data and
+  elapsed time to rule out blowup
+- Assumption 2.4 guaranteeing nonpositive c-boundary contribution to the integrated
+  transport equation
 problem_structure:
-  objects: Zone-indexed population densities x_s(t, l, c) on structural size l ∈ [l0, lm] and physiological
-    condition c, coupled to dynamic resource variables R(t) and environmental path Y(t), with fecundity
-    kernel β_s and recruit-condition distribution Π_s at the renewal boundary.
-  unknown: Existence, uniqueness, and continuous dependence of a nonnegative weak solution to the coupled
-    nonlinear PDE–ODE system over a finite time horizon, plus a reduced next-generation operator K whose
-    spectral radius defines R0.
-  constraints: Transport in l with speed g_s(l,c) > 0, nonlocal ecological feedback through resources,
-    renewal-type boundary condition at l = l0 generated endogenously by the current population state,
-    and selective harvesting effort q entering as a control.
-  objective: Prove finite-horizon well-posedness (existence, uniqueness, continuous dependence) for the
-    full system, then establish a threshold R0 criterion and stationary existence under supercriticality.
-  regime: Finite time horizon T on bounded domain Q_T = [0,T] × Ω_l × Ω_c; multi-zone with S zones; nonautonomous
-    with time-varying environment; nonlinear through resource coupling and renewal boundary.
-  invariants: Nonnegativity of population densities is preserved; total L1 mass satisfies a Grönwall-type
-    bound controlled by structural data; the maximal residence time τ_max = (lm − l0)/g_min is finite
-    and fixed by the growth-rate lower bound.
+  objects: Zone-indexed population densities x_s(t, l, c) on structural size l ∈ [l0,
+    lm] and physiological condition c, coupled to dynamic resource variables R(t)
+    and environmental path Y(t), with fecundity kernel β_s and recruit-condition distribution
+    Π_s at the renewal boundary.
+  unknown: Existence, uniqueness, and continuous dependence of a nonnegative weak
+    solution to the coupled nonlinear PDE–ODE system over a finite time horizon, plus
+    a reduced next-generation operator K whose spectral radius defines R0.
+  constraints: Transport in l with speed g_s(l,c) > 0, nonlocal ecological feedback
+    through resources, renewal-type boundary condition at l = l0 generated endogenously
+    by the current population state, and selective harvesting effort q entering as
+    a control.
+  objective: Prove finite-horizon well-posedness (existence, uniqueness, continuous
+    dependence) for the full system, then establish a threshold R0 criterion and stationary
+    existence under supercriticality.
+  regime: Finite time horizon T on bounded domain Q_T = [0,T] × Ω_l × Ω_c; multi-zone
+    with S zones; nonautonomous with time-varying environment; nonlinear through resource
+    coupling and renewal boundary.
+  invariants: Nonnegativity of population densities is preserved; total L1 mass satisfies
+    a Grönwall-type bound controlled by structural data; the maximal residence time
+    τ_max = (lm − l0)/g_min is finite and fixed by the growth-rate lower bound.
 failed_attempts:
 - approach: Direct fixed-point contraction in L∞ norm on the full nonlinear system
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The renewal boundary condition creates an instantaneous L∞ contribution proportional
-    to ‖B_s‖_{L∞(Ω_c)}/g_min that does not vanish as the time interval shrinks, so the solution map cannot
-    be shown to be a contraction in L∞.
+  why_it_failed: The renewal boundary condition creates an instantaneous L∞ contribution
+    proportional to ‖B_s‖_{L∞(Ω_c)}/g_min that does not vanish as the time interval
+    shrinks, so the solution map cannot be shown to be a contraction in L∞.
   span: s:024
-- approach: Attempting to prove global extinction–persistence dichotomy, multi-zone R0 threshold theorem,
-    complete stationary bifurcation theory, and rigorous Pontryagin conditions simultaneously at the full-system
-    level
+- approach: Attempting to prove global extinction–persistence dichotomy, multi-zone
+    R0 threshold theorem, complete stationary bifurcation theory, and rigorous Pontryagin
+    conditions simultaneously at the full-system level
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Transport, nonlocal dependence, and boundary renewal interact at the same level without
-    a clean separation, making it impossible to handle all these objectives simultaneously at the full-system
-    level.
+  why_it_failed: Transport, nonlocal dependence, and boundary renewal interact at
+    the same level without a clean separation, making it impossible to handle all
+    these objectives simultaneously at the full-system level.
   span: s:006
 operator_interface:
   requires:
-  - A coupled nonlinear transport–renewal system whose boundary inflow depends endogenously on the current
-    state via a nonlocal kernel
-  - Strictly positive transport speed bounded away from zero (g ≥ g_min > 0) ensuring a unique inflow
-    boundary and finite maximal residence time
-  - A frozen-coefficient linear sub-problem admitting a unique weak solution in C([0,T]; L¹) ∩ L^∞
-  - A priori L¹ and L^∞ bounds depending only on structural data and elapsed time (not on the solution
-    itself)
+  - A coupled nonlinear transport–renewal system whose boundary inflow depends endogenously
+    on the current state via a nonlocal kernel
+  - Strictly positive transport speed bounded away from zero (g ≥ g_min > 0) ensuring
+    a unique inflow boundary and finite maximal residence time
+  - A frozen-coefficient linear sub-problem admitting a unique weak solution in C([0,T];
+    L¹) ∩ L^∞
+  - A priori L¹ and L^∞ bounds depending only on structural data and elapsed time
+    (not on the solution itself)
   produces:
-  - Unique nonnegative weak solution with continuous dependence on initial data over a finite time horizon
-  - A positive compact next-generation operator whose spectral radius defines a sharp threshold parameter
-  - Existence of at least one nontrivial stationary state under supercriticality of the threshold parameter
+  - Unique nonnegative weak solution with continuous dependence on initial data over
+    a finite time horizon
+  - A positive compact next-generation operator whose spectral radius defines a sharp
+    threshold parameter
+  - Existence of at least one nontrivial stationary state under supercriticality of
+    the threshold parameter
   conflicts_with:
-  - Transport speed vanishing or changing sign (destroys unique inflow boundary and finite residence time)
-  - Boundary renewal kernel lacking integrability or positivity (breaks Grönwall bound and contraction)
-  - Attempting contraction in L^∞ norm instead of L¹-based norm (renewal boundary produces non-vanishing
-    instantaneous contribution)
+  - Transport speed vanishing or changing sign (destroys unique inflow boundary and
+    finite residence time)
+  - Boundary renewal kernel lacking integrability or positivity (breaks Grönwall bound
+    and contraction)
+  - Attempting contraction in L^∞ norm instead of L¹-based norm (renewal boundary
+    produces non-vanishing instantaneous contribution)
 operator_card:
   operator_class: fixed_point_or_contraction
-  abstract_form: 'Freeze nonlinear coefficients to obtain a linear transport problem, solve it uniquely,
-    then apply a contraction mapping argument in a weaker L¹-based norm to recover a unique solution to
-    the full nonlinear coupled system, and finally lift regularity via a priori estimates.
+  abstract_form: 'Freeze nonlinear coefficients to obtain a linear transport problem,
+    solve it uniquely, then apply a contraction mapping argument in a weaker L¹-based
+    norm to recover a unique solution to the full nonlinear coupled system, and finally
+    lift regularity via a priori estimates.
 
     '
-  before_state: 'A coupled nonlinear PDE–ODE system with endogenous boundary renewal, where the boundary
-    inflow at the recruitment edge is generated by the current population state through a nonlocal fecundity
-    kernel, creating a self-consistency loop between transport, boundary, and nonlinear feedback.
+  before_state: 'A coupled nonlinear PDE–ODE system with endogenous boundary renewal,
+    where the boundary inflow at the recruitment edge is generated by the current
+    population state through a nonlocal fecundity kernel, creating a self-consistency
+    loop between transport, boundary, and nonlinear feedback.
 
     '
-  obstacle: 'The renewal boundary condition produces an instantaneous L^∞ contribution proportional to
-    ‖B‖_{L^∞}/g_min that does not vanish as the time interval shrinks, making it impossible to establish
-    a contraction in the L^∞ norm; simultaneously, transport, nonlocal dependence, and boundary renewal
-    interact at the same level, preventing direct application of standard semigroup or fixed-point theory.
+  obstacle: 'The renewal boundary condition produces an instantaneous L^∞ contribution
+    proportional to ‖B‖_{L^∞}/g_min that does not vanish as the time interval shrinks,
+    making it impossible to establish a contraction in the L^∞ norm; simultaneously,
+    transport, nonlocal dependence, and boundary renewal interact at the same level,
+    preventing direct application of standard semigroup or fixed-point theory.
 
     '
-  transformation: '(1) Freeze the nonlinear coefficients at a trial pair to define a linear transport
-    problem with known unique weak solution. (2) Define the solution map Γ sending trial pairs to solved
-    pairs. (3) Prove Γ is a strict contraction in an L¹-based norm ‖·‖_{F_τ} for sufficiently small time
-    horizon τ, using the estimate C''(M)√τ < 1. (4) Extend to the full time horizon via a priori L¹ and
-    L^∞ bounds that rule out finite-time blowup. (5) Establish uniqueness via a duality/Grönwall argument
-    on the difference of two solutions.
+  transformation: '(1) Freeze the nonlinear coefficients at a trial pair to define
+    a linear transport problem with known unique weak solution. (2) Define the solution
+    map Γ sending trial pairs to solved pairs. (3) Prove Γ is a strict contraction
+    in an L¹-based norm ‖·‖_{F_τ} for sufficiently small time horizon τ, using the
+    estimate C''(M)√τ < 1. (4) Extend to the full time horizon via a priori L¹ and
+    L^∞ bounds that rule out finite-time blowup. (5) Establish uniqueness via a duality/Grönwall
+    argument on the difference of two solutions.
 
     '
-  invariant_exploited: 'The exponential Grönwall inequality applied to the integrated L¹ norm: integrating
-    the transport equation over the full state domain causes the outflow boundary to contribute nonpositively
-    and the divergence term to be bounded by a constant, yielding a closed exponential bound that is independent
+  invariant_exploited: 'The exponential Grönwall inequality applied to the integrated
+    L¹ norm: integrating the transport equation over the full state domain causes
+    the outflow boundary to contribute nonpositively and the divergence term to be
+    bounded by a constant, yielding a closed exponential bound that is independent
     of the solution''s L^∞ norm.
 
     '
-  cost_paid: 'The contraction is established only in a weaker L¹-based norm rather than L^∞, requiring
-    a separate a priori L^∞ estimate (via the frozen linear problem''s regularity) to recover strong bounds;
-    the time horizon must initially be restricted to τ_M small enough that C''(M)√τ_M < 1, then extended
-    by continuation; the reduced threshold operator and stationary existence results are proved only for
-    the autonomous single-zone reduction, not for the full nonautonomous multi-zone system.
+  cost_paid: 'The contraction is established only in a weaker L¹-based norm rather
+    than L^∞, requiring a separate a priori L^∞ estimate (via the frozen linear problem''s
+    regularity) to recover strong bounds; the time horizon must initially be restricted
+    to τ_M small enough that C''(M)√τ_M < 1, then extended by continuation; the reduced
+    threshold operator and stationary existence results are proved only for the autonomous
+    single-zone reduction, not for the full nonautonomous multi-zone system.
 
     '
   preconditions:
-  - Transport speed g_s ≥ g_min > 0 uniformly (strictly positive, bounded away from zero)
-  - Fecundity kernel β_s and recruit-condition distribution Π_s are integrable and nonneg
+  - Transport speed g_s ≥ g_min > 0 uniformly (strictly positive, bounded away from
+    zero)
+  - Fecundity kernel β_s and recruit-condition distribution Π_s are integrable and
+    nonneg
   - The c-boundary flux is nonpositive (Assumption 2.4)
   - Initial data are nonneg and in L¹ ∩ L^∞
   - Environmental path and effort control are admissible (measurable, bounded)
   failure_modes:
-  - If g_min → 0 (transport speed vanishes), the maximal residence time diverges and the contraction argument
-    breaks down
-  - If the renewal kernel is not integrable, the boundary inflow is unbounded in L¹ and the Grönwall bound
-    fails
-  - If the nonlinear feedback is too strong (large Lipschitz constant), the contraction factor C'(M)√τ
-    may exceed 1 for all τ > 0, preventing local well-posedness
-  - The L^∞ continuous dependence requires initial data to converge in L^∞, not merely in L¹, which is
-    a strictly stronger requirement
-  - The threshold operator and stationary existence results do not extend to the full climate-explicit
-    multi-zone nonautonomous system without additional hypotheses
+  - If g_min → 0 (transport speed vanishes), the maximal residence time diverges and
+    the contraction argument breaks down
+  - If the renewal kernel is not integrable, the boundary inflow is unbounded in L¹
+    and the Grönwall bound fails
+  - If the nonlinear feedback is too strong (large Lipschitz constant), the contraction
+    factor C'(M)√τ may exceed 1 for all τ > 0, preventing local well-posedness
+  - The L^∞ continuous dependence requires initial data to converge in L^∞, not merely
+    in L¹, which is a strictly stronger requirement
+  - The threshold operator and stationary existence results do not extend to the full
+    climate-explicit multi-zone nonautonomous system without additional hypotheses
 sources:
 - id: ARXIV-2609.00735
-  title: Rigorous Analysis of A Nonlocal Transport–Renewal System for Physiologically Structured Populations
+  title: Rigorous Analysis of A Nonlocal Transport–Renewal System for Physiologically
+    Structured Populations
   url: https://doi.org/10.1002/mma.70812
 solves:
 - P-rigorous-analysis-of-a-nonlocal-transport-renewal-system
@@ -183,6 +206,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

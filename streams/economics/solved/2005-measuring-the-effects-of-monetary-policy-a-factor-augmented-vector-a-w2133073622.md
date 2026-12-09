@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2133073622
 kind: solved_problem
-title: 'Measuring the Effects of Monetary Policy: A Factor-Augmented Vector Autoregressive (FAVAR) Approach'
+title: 'Measuring the Effects of Monetary Policy: A Factor-Augmented Vector Autoregressive
+  (FAVAR) Approach'
 year: 2005
 streams:
 - economics
@@ -12,69 +13,81 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 22b9453805bfb203d8972c157ca909c4117872379f8f346d65c943bc7732e9a8
-one_sentence_insight: Augmenting a small VAR with latent factors extracted from a large panel of 120 macroeconomic
-  series simultaneously removes omitted-variable bias in policy shocks and expands impulse-response coverage.
-the_trick: Extract a small number of principal components from a large panel of 120 monthly series to
-  form estimated latent factors, then estimate a compact VAR in those factors plus a few key observables
-  like the federal funds rate. This two-step procedure compresses hundreds of noisy series into a low-dimensional
-  state that preserves the information central banks actually use, without exhausting degrees of freedom.
-counterfactual: Without factor augmentation, the standard VAR exhibits a strong price puzzle and implausibly
-  persistent industrial production responses, because omitted variables that drive central bank decisions
-  contaminate the measured policy shock. Impulse responses are also restricted to the handful of variables
-  actually included, leaving effects on broader constructs like total factor productivity or real wages
+one_sentence_insight: Augmenting a small VAR with latent factors extracted from a
+  large panel of 120 macroeconomic series simultaneously removes omitted-variable
+  bias in policy shocks and expands impulse-response coverage.
+the_trick: Extract a small number of principal components from a large panel of 120
+  monthly series to form estimated latent factors, then estimate a compact VAR in
+  those factors plus a few key observables like the federal funds rate. This two-step
+  procedure compresses hundreds of noisy series into a low-dimensional state that
+  preserves the information central banks actually use, without exhausting degrees
+  of freedom.
+counterfactual: Without factor augmentation, the standard VAR exhibits a strong price
+  puzzle and implausibly persistent industrial production responses, because omitted
+  variables that drive central bank decisions contaminate the measured policy shock.
+  Impulse responses are also restricted to the handful of variables actually included,
+  leaving effects on broader constructs like total factor productivity or real wages
   unmeasurable.
 enabling_conditions:
-- A large panel of macroeconomic time series (N may exceed T) whose common variation is captured by a
-  small number of latent factors.
-- Principal components extraction recovers the space spanned by factors and observables consistently even
-  when N > T.
-- Recursive (Cholesky) identification is valid because latent factors do not respond within the same month
-  to federal funds rate innovations.
-- The true data-generating process is approximately a FAVAR, so omitting factors from a standard VAR produces
-  systematically biased coefficients.
+- A large panel of macroeconomic time series (N may exceed T) whose common variation
+  is captured by a small number of latent factors.
+- Principal components extraction recovers the space spanned by factors and observables
+  consistently even when N > T.
+- Recursive (Cholesky) identification is valid because latent factors do not respond
+  within the same month to federal funds rate innovations.
+- The true data-generating process is approximately a FAVAR, so omitting factors from
+  a standard VAR produces systematically biased coefficients.
 problem_structure:
-  objects: A large panel of N monthly macroeconomic time series (N ≈ 120), a small set of observable policy
-    variables (federal funds rate), latent factor vectors, and a lag polynomial governing VAR dynamics.
-  unknown: Impulse response functions of a broad set of economic variables to a monetary policy shock,
-    and unbiased estimates of the VAR coefficient matrix linking policy innovations to macro outcomes.
-  constraints: Degrees of freedom limit VAR dimensionality relative to sample size T; the number of factors
-    K in the VAR is not resolved by existing factor-counting criteria; recursive identification assumes
-    no within-month feedback from factors to the policy rate.
-  objective: Recover impulse responses of correct sign and magnitude across a wide set of variables, eliminating
-    the price puzzle and producing responses consistent with long-run money neutrality.
-  regime: Finite-sample regime where N (number of series) can exceed T (number of time periods), requiring
-    dimension-reduction via factor extraction before VAR estimation.
-  invariants: The standard VAR is a restricted special case of the FAVAR (obtained by zeroing factor-to-observable
-    lag coefficients); the space spanned by factors and observables is preserved by principal components
-    extraction regardless of rotation.
+  objects: A large panel of N monthly macroeconomic time series (N ≈ 120), a small
+    set of observable policy variables (federal funds rate), latent factor vectors,
+    and a lag polynomial governing VAR dynamics.
+  unknown: Impulse response functions of a broad set of economic variables to a monetary
+    policy shock, and unbiased estimates of the VAR coefficient matrix linking policy
+    innovations to macro outcomes.
+  constraints: Degrees of freedom limit VAR dimensionality relative to sample size
+    T; the number of factors K in the VAR is not resolved by existing factor-counting
+    criteria; recursive identification assumes no within-month feedback from factors
+    to the policy rate.
+  objective: Recover impulse responses of correct sign and magnitude across a wide
+    set of variables, eliminating the price puzzle and producing responses consistent
+    with long-run money neutrality.
+  regime: Finite-sample regime where N (number of series) can exceed T (number of
+    time periods), requiring dimension-reduction via factor extraction before VAR
+    estimation.
+  invariants: The standard VAR is a restricted special case of the FAVAR (obtained
+    by zeroing factor-to-observable lag coefficients); the space spanned by factors
+    and observables is preserved by principal components extraction regardless of
+    rotation.
 failed_attempts:
 - approach: Standard structural VAR with six to eight variables
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Because central banks react to hundreds of variables absent from the small VAR, the measured
-    policy shock is contaminated by omitted information, producing a notorious price puzzle where prices
-    rise after a contractionary shock.
+  why_it_failed: Because central banks react to hundreds of variables absent from
+    the small VAR, the measured policy shock is contaminated by omitted information,
+    producing a notorious price puzzle where prices rise after a contractionary shock.
   span: s:005
 - approach: Bayesian VAR with priors allowing up to twenty variables
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Even Bayesian approaches that impose priors to accommodate more variables reach at most
-    twenty variables, still far short of the hundreds of series central banks actually monitor, leaving
-    substantial omitted-variable bias unresolved.
+  why_it_failed: Even Bayesian approaches that impose priors to accommodate more variables
+    reach at most twenty variables, still far short of the hundreds of series central
+    banks actually monitor, leaving substantial omitted-variable bias unresolved.
   span: s:006
 - approach: Assuming no feedback from variables outside the basic VAR
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The assumption that monetary policy does not respond to variables outside the basic VAR
-    is empirically dubious because central banks clearly react to a broad set of indicators, making the
-    exclusion restriction invalid.
+  why_it_failed: The assumption that monetary policy does not respond to variables
+    outside the basic VAR is empirically dubious because central banks clearly react
+    to a broad set of indicators, making the exclusion restriction invalid.
   span: s:029
-- approach: Choosing a single observable proxy for broad constructs like economic activity
+- approach: Choosing a single observable proxy for broad constructs like economic
+    activity
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No single observable series perfectly represents constructs like total factor productivity
-    or broad economic activity, so selecting industrial production or real GDP as a proxy introduces arbitrary
-    measurement choices that can drive results.
+  why_it_failed: No single observable series perfectly represents constructs like
+    total factor productivity or broad economic activity, so selecting industrial
+    production or real GDP as a proxy introduces arbitrary measurement choices that
+    can drive results.
   span: s:007
 operator_interface:
   requires:
@@ -83,74 +96,84 @@ operator_interface:
   - Stationarity induced in all panel series prior to extraction
   - A recursive or structural identification scheme for the policy/treatment shock
   produces:
-  - A compact VAR in estimated factors plus observables, free of omitted-variable bias from excluded panel
-    series
-  - Impulse response functions for any linear combination of the original N series via factor loadings
+  - A compact VAR in estimated factors plus observables, free of omitted-variable
+    bias from excluded panel series
+  - Impulse response functions for any linear combination of the original N series
+    via factor loadings
   - Elimination of sign anomalies (e.g., price puzzle) caused by omitted information
   conflicts_with:
-  - When the number of factors in the VAR is misspecified (too few factors reintroduce omitted-variable
-    bias; too many absorb genuine signal into noise)
-  - When the recursive identification assumption fails because latent factor components respond contemporaneously
-    to the treatment shock
-  - When the factor model assumption (common factors + idiosyncratic noise) is violated by structural
-    breaks or non-factored heterogeneity
+  - When the number of factors in the VAR is misspecified (too few factors reintroduce
+    omitted-variable bias; too many absorb genuine signal into noise)
+  - When the recursive identification assumption fails because latent factor components
+    respond contemporaneously to the treatment shock
+  - When the factor model assumption (common factors + idiosyncratic noise) is violated
+    by structural breaks or non-factored heterogeneity
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Project a high-dimensional observed panel onto a low-rank factor subspace via principal
-    components, then estimate a compact dynamic model in the reduced coordinates plus a small set of retained
-    observables, recovering unbiased dynamic responses for all original series through their loadings.
+  abstract_form: 'Project a high-dimensional observed panel onto a low-rank factor
+    subspace via principal components, then estimate a compact dynamic model in the
+    reduced coordinates plus a small set of retained observables, recovering unbiased
+    dynamic responses for all original series through their loadings.
 
     '
-  before_state: 'A high-dimensional panel of N time series (N >> T) with a small VAR (k << N variables)
-    that suffers from omitted-variable bias because the central decision-maker reacts to information absent
-    from the estimated model.
+  before_state: 'A high-dimensional panel of N time series (N >> T) with a small VAR
+    (k << N variables) that suffers from omitted-variable bias because the central
+    decision-maker reacts to information absent from the estimated model.
 
     '
-  obstacle: 'The degrees-of-freedom wall: estimation quality of a joint dynamic model degrades rapidly
-    as dimensionality approaches sample size, making it infeasible to include all N series directly in
-    a single VAR while preserving statistical precision.
+  obstacle: 'The degrees-of-freedom wall: estimation quality of a joint dynamic model
+    degrades rapidly as dimensionality approaches sample size, making it infeasible
+    to include all N series directly in a single VAR while preserving statistical
+    precision.
 
     '
-  transformation: '(1) Extract the top-K principal components of the N-series panel to recover the space
-    spanned by latent factors and observables. (2) Orthogonalize the factor estimates against the retained
-    observables to isolate K pure factor coordinates. (3) Estimate a compact VAR in the K factors plus
-    M observables (total K+M << N). (4) Map impulse responses back to all N original series via their
-    estimated loadings on the factors.
+  transformation: '(1) Extract the top-K principal components of the N-series panel
+    to recover the space spanned by latent factors and observables. (2) Orthogonalize
+    the factor estimates against the retained observables to isolate K pure factor
+    coordinates. (3) Estimate a compact VAR in the K factors plus M observables (total
+    K+M << N). (4) Map impulse responses back to all N original series via their estimated
+    loadings on the factors.
 
     '
-  invariant_exploited: 'The factor model structure: if the true DGP is a factor-augmented VAR, then omitting
-    the common factors from a standard VAR produces biased coefficient estimates and impulse responses;
-    including them (even as estimated quantities) restores consistency. The low-rank structure of the
-    loading matrix ensures that a small number of factors captures the dominant co-movement, so the projection
+  invariant_exploited: 'The factor model structure: if the true DGP is a factor-augmented
+    VAR, then omitting the common factors from a standard VAR produces biased coefficient
+    estimates and impulse responses; including them (even as estimated quantities)
+    restores consistency. The low-rank structure of the loading matrix ensures that
+    a small number of factors captures the dominant co-movement, so the projection
     loses only idiosyncratic noise.
 
     '
-  cost_paid: '(1) Approximation error from using estimated rather than true factors (principal components
-    are consistent but finite-sample noisy). (2) The choice of K (number of factors in the VAR) is not
-    resolved by existing criteria for the number of factors in the data, requiring ad hoc selection. (3)
-    The recursive identification of the treatment shock assumes factors do not respond within the same
-    period, which may fail if some factor components are contemporaneously reactive. (4) The likelihood-based
-    alternative imposes additional distributional structure and incurs higher computational cost.
+  cost_paid: '(1) Approximation error from using estimated rather than true factors
+    (principal components are consistent but finite-sample noisy). (2) The choice
+    of K (number of factors in the VAR) is not resolved by existing criteria for the
+    number of factors in the data, requiring ad hoc selection. (3) The recursive identification
+    of the treatment shock assumes factors do not respond within the same period,
+    which may fail if some factor components are contemporaneously reactive. (4) The
+    likelihood-based alternative imposes additional distributional structure and incurs
+    higher computational cost.
 
     '
   preconditions:
-  - The N observed series share a common low-rank factor structure (N series load on K << N latent drivers
-    plus idiosyncratic noise)
+  - The N observed series share a common low-rank factor structure (N series load
+    on K << N latent drivers plus idiosyncratic noise)
   - All series are rendered stationary before extraction
-  - The retained observables are exogenous to the factor extraction step (or their influence is partialled
-    out)
-  - The number of time periods T is sufficiently large relative to K+M for reliable VAR estimation
+  - The retained observables are exogenous to the factor extraction step (or their
+    influence is partialled out)
+  - The number of time periods T is sufficiently large relative to K+M for reliable
+    VAR estimation
   failure_modes:
-  - Misspecification of K (too few factors reintroduce omitted-variable bias; too many absorb genuine
-    dynamics into noise dimensions)
-  - Contemporaneous feedback from the treatment shock into latent factors invalidates the recursive identification
-  - Structural breaks or regime shifts violate the stable loading assumption underlying principal components
-    extraction
-  - When the true DGP is not well-approximated by a factor model, the extracted factors mix signal and
-    noise in ways that bias impulse responses unpredictably
+  - Misspecification of K (too few factors reintroduce omitted-variable bias; too
+    many absorb genuine dynamics into noise dimensions)
+  - Contemporaneous feedback from the treatment shock into latent factors invalidates
+    the recursive identification
+  - Structural breaks or regime shifts violate the stable loading assumption underlying
+    principal components extraction
+  - When the true DGP is not well-approximated by a factor model, the extracted factors
+    mix signal and noise in ways that bias impulse responses unpredictably
 sources:
 - id: W2133073622
-  title: 'Measuring the Effects of Monetary Policy: A Factor-Augmented Vector Autoregressive (FAVAR) Approach'
+  title: 'Measuring the Effects of Monetary Policy: A Factor-Augmented Vector Autoregressive
+    (FAVAR) Approach'
   url: https://doi.org/10.1162/qjec.2005.120.1.387
 solves:
 - P-measuring-the-effects-of-monetary-policy-a-factor-augmen
@@ -191,6 +214,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1906.00822
 kind: solved_problem
-title: Functional extrapolations to tame unbound anions in density-functional theory calculations
+title: Functional extrapolations to tame unbound anions in density-functional theory
+  calculations
 year: 2019
 streams:
 - chemistry
@@ -12,136 +13,159 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: bb26907c229f110de7087e268f44cfc2020881560c0935970317df3e2b0a33aa
-one_sentence_insight: Standard DFT's self-interaction error makes anions appear unbound; embedding the
-  anion in a tunable stabilizing environment and extrapolating back to vacuum recovers the true energy.
-the_trick: Place the anion inside a dielectric continuum or a confining potential that preferentially
-  stabilizes localized (bound) electron states over delocalized ones, forcing the extra electron to remain
-  bound within a standard self-consistent DFT calculation. Then compute total energies at multiple embedding
-  strengths and polynomially extrapolate those energies to the vacuum limit (ε₀ → 1 or κ → 0), recovering
-  the physically correct vacuum total-energy difference without ever needing to patch the functional or
-  truncate the basis set.
-counterfactual: Without the embedding-extrapolation trick, one is stuck with either artificially truncated
-  basis sets that confine the HOMO by brute force (yielding MAEs of 100–200 meV with no principled path
-  to the complete-basis-set limit) or Hartree-Fock densities fed into PBE, which can themselves be inaccurate
-  and are computationally prohibitive for periodic metallic systems.
+one_sentence_insight: Standard DFT's self-interaction error makes anions appear unbound;
+  embedding the anion in a tunable stabilizing environment and extrapolating back
+  to vacuum recovers the true energy.
+the_trick: Place the anion inside a dielectric continuum or a confining potential
+  that preferentially stabilizes localized (bound) electron states over delocalized
+  ones, forcing the extra electron to remain bound within a standard self-consistent
+  DFT calculation. Then compute total energies at multiple embedding strengths and
+  polynomially extrapolate those energies to the vacuum limit (ε₀ → 1 or κ → 0), recovering
+  the physically correct vacuum total-energy difference without ever needing to patch
+  the functional or truncate the basis set.
+counterfactual: Without the embedding-extrapolation trick, one is stuck with either
+  artificially truncated basis sets that confine the HOMO by brute force (yielding
+  MAEs of 100–200 meV with no principled path to the complete-basis-set limit) or
+  Hartree-Fock densities fed into PBE, which can themselves be inaccurate and are
+  computationally prohibitive for periodic metallic systems.
 enabling_conditions:
-- The embedding response ΔE'(ε₀) or ΔE'(κ) must vary smoothly with embedding strength so that low-order
-  polynomial extrapolation is stable and accurate.
-- The embedding mechanism must preferentially stabilize localized (bound) states over delocalized (continuum)
-  states, ensuring the anion electron remains bound during the self-consistent calculation.
-- The underlying density functional (e.g., PBE) must be adequate for the neutral species so that the extrapolation
-  isolates the SIE-induced anion error rather than compounding other functional errors.
+- The embedding response ΔE'(ε₀) or ΔE'(κ) must vary smoothly with embedding strength
+  so that low-order polynomial extrapolation is stable and accurate.
+- The embedding mechanism must preferentially stabilize localized (bound) states over
+  delocalized (continuum) states, ensuring the anion electron remains bound during
+  the self-consistent calculation.
+- The underlying density functional (e.g., PBE) must be adequate for the neutral species
+  so that the extrapolation isolates the SIE-induced anion error rather than compounding
+  other functional errors.
 problem_structure:
-  objects: Total-energy differences ΔE between neutral and anionic states of a molecule or adsorbate-surface
-    system, computed within Kohn-Sham DFT using a semilocal exchange-correlation functional (PBE), parameterized
-    by an embedding strength (dielectric constant ε₀ or confining-potential magnitude κ).
-  unknown: The vacuum-limit total-energy difference ΔE_vac between the neutral and anion, from which the
-    adiabatic electron affinity is derived.
-  constraints: The extra electron must be bound (negative HOMO) during the self-consistent calculation;
-    the embedding must not alter the intrinsic chemistry of the quantum region; the extrapolation must
-    converge to the vacuum limit without introducing spurious discontinuities in the energy-vs-embedding-strength
-    curve.
-  objective: Recover the vacuum electron affinity (or adsorption energy) of an anionic species to within
-    chemical accuracy (~0.1 eV MAE) using only standard self-consistent DFT, without basis-set truncation
-    or two-level HF-PBE schemes.
-  regime: Finite molecular and periodic (slab) systems where standard PBE-DFT predicts a positive HOMO
-    for the anion (unbound electron) in a complete basis set; the embedding strength is a continuous tuning
-    parameter from vacuum (ε₀ = 1, κ = 0) to strong confinement.
-  invariants: The total number of electrons in the quantum region is fixed; the cavity boundary (defined
-    by a density-based or atom-centered soft-sphere function) is held constant across embedding strengths;
-    the exchange-correlation functional and basis-set quality are held constant, so all variation in ΔE'
-    comes solely from the embedding parameter.
+  objects: Total-energy differences ΔE between neutral and anionic states of a molecule
+    or adsorbate-surface system, computed within Kohn-Sham DFT using a semilocal exchange-correlation
+    functional (PBE), parameterized by an embedding strength (dielectric constant
+    ε₀ or confining-potential magnitude κ).
+  unknown: The vacuum-limit total-energy difference ΔE_vac between the neutral and
+    anion, from which the adiabatic electron affinity is derived.
+  constraints: The extra electron must be bound (negative HOMO) during the self-consistent
+    calculation; the embedding must not alter the intrinsic chemistry of the quantum
+    region; the extrapolation must converge to the vacuum limit without introducing
+    spurious discontinuities in the energy-vs-embedding-strength curve.
+  objective: Recover the vacuum electron affinity (or adsorption energy) of an anionic
+    species to within chemical accuracy (~0.1 eV MAE) using only standard self-consistent
+    DFT, without basis-set truncation or two-level HF-PBE schemes.
+  regime: Finite molecular and periodic (slab) systems where standard PBE-DFT predicts
+    a positive HOMO for the anion (unbound electron) in a complete basis set; the
+    embedding strength is a continuous tuning parameter from vacuum (ε₀ = 1, κ = 0)
+    to strong confinement.
+  invariants: The total number of electrons in the quantum region is fixed; the cavity
+    boundary (defined by a density-based or atom-centered soft-sphere function) is
+    held constant across embedding strengths; the exchange-correlation functional
+    and basis-set quality are held constant, so all variation in ΔE' comes solely
+    from the embedding parameter.
 failed_attempts:
 - approach: Moderate-basis-set (MBS) truncation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The MBS trick artificially confines the HOMO by limiting variational flexibility of the
-    basis set, yielding electron affinities with MAEs of 100–200 meV but offering no principled path to
-    the complete-basis-set limit, making results basis-set-dependent and uncontrolled.
+  why_it_failed: The MBS trick artificially confines the HOMO by limiting variational
+    flexibility of the basis set, yielding electron affinities with MAEs of 100–200
+    meV but offering no principled path to the complete-basis-set limit, making results
+    basis-set-dependent and uncontrolled.
   span: s:003
 - approach: Hartree-Fock density fed into PBE (HF-PBE)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The HF-PBE approach exploits Hartree-Fock's one-electron self-interaction freedom to
-    get negative HOMO energies, but HF densities can themselves be inaccurate, and the HF exchange integral
-    scales prohibitively for extended metallic or periodic systems, making the method computationally
-    infeasible for surface-adsorption problems.
+  why_it_failed: The HF-PBE approach exploits Hartree-Fock's one-electron self-interaction
+    freedom to get negative HOMO energies, but HF densities can themselves be inaccurate,
+    and the HF exchange integral scales prohibitively for extended metallic or periodic
+    systems, making the method computationally infeasible for surface-adsorption problems.
   span: s:005
 operator_interface:
   requires:
-  - A variational energy functional whose spurious self-repulsion term artificially raises the highest
-    occupied state above the escape threshold
-  - A tunable embedding parameter (dielectric constant or confinement strength) that can be smoothly varied
-    from a binding regime to the vacuum limit
-  - A smooth cavity or interface function that distinguishes localized from delocalized states
-  - A polynomial or analytic model for the embedding-strength dependence of the extracted energy
+  - A variational energy functional whose spurious self-repulsion term artificially
+    raises the highest occupied state above the escape threshold
+  - A tunable embedding parameter (dielectric constant or confinement strength) that
+    can be smoothly varied from a binding regime to the vacuum limit
+  - A smooth cavity or interface function that distinguishes localized from delocalized
+    states
+  - A polynomial or analytic model for the embedding-strength dependence of the extracted
+    energy
   produces:
-  - A vacuum-limit energy difference recovered by polynomial extrapolation of embedding-dependent energies
-    to zero embedding strength
-  - A self-consistent bound state at every embedding strength, avoiding the unbound-electron failure mode
+  - A vacuum-limit energy difference recovered by polynomial extrapolation of embedding-dependent
+    energies to zero embedding strength
+  - A self-consistent bound state at every embedding strength, avoiding the unbound-electron
+    failure mode
   conflicts_with:
-  - Systems where the embedding threshold must become very large to bind the target state (e.g., large
-    simulation cells), causing slow or unstable convergence
-  - Systems where the underlying energy functional itself (not just the self-interaction artifact) is
-    inaccurate, since the method inherits the functional's intrinsic error
-  - Cases where the embedding response is non-smooth or non-monotonic in the embedding parameter, invalidating
-    polynomial extrapolation
+  - Systems where the embedding threshold must become very large to bind the target
+    state (e.g., large simulation cells), causing slow or unstable convergence
+  - Systems where the underlying energy functional itself (not just the self-interaction
+    artifact) is inaccurate, since the method inherits the functional's intrinsic
+    error
+  - Cases where the embedding response is non-smooth or non-monotonic in the embedding
+    parameter, invalidating polynomial extrapolation
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Embed a system into a tunable confining or polarizable environment that binds otherwise-unbound
-    states, compute energies self-consistently at multiple embedding strengths, then polynomially extrapolate
-    to the zero-embedding (vacuum) limit to recover the unconfined energy.
+  abstract_form: 'Embed a system into a tunable confining or polarizable environment
+    that binds otherwise-unbound states, compute energies self-consistently at multiple
+    embedding strengths, then polynomially extrapolate to the zero-embedding (vacuum)
+    limit to recover the unconfined energy.
 
     '
-  before_state: 'A variational system whose spurious self-repulsion term artificially raises the highest-energy
-    state above the escape threshold, causing the extra degree of freedom to be lost to the continuum
-    in a fully converged calculation.
+  before_state: 'A variational system whose spurious self-repulsion term artificially
+    raises the highest-energy state above the escape threshold, causing the extra
+    degree of freedom to be lost to the continuum in a fully converged calculation.
 
     '
-  obstacle: 'The variational principle, combined with a spurious self-interaction term, drives the highest
-    occupied state to a positive energy, making the target state formally unbound; direct computation
-    in the unconfined domain yields a qualitatively wrong (unbound) solution.
+  obstacle: 'The variational principle, combined with a spurious self-interaction
+    term, drives the highest occupied state to a positive energy, making the target
+    state formally unbound; direct computation in the unconfined domain yields a qualitatively
+    wrong (unbound) solution.
 
     '
-  transformation: '(1) Introduce a spatially structured embedding—either a position-dependent dielectric
-    that preferentially stabilizes localized states or a confining potential that penalizes density outside
-    a cavity—parameterized by a continuous strength variable. (2) Solve the variational problem self-consistently
-    at several embedding strengths, each yielding a bound state. (3) Extract the system-only energy by
-    subtracting the embedding polarization contribution. (4) Fit a low-order polynomial to the extracted
-    energy as a function of embedding strength and evaluate at the vacuum limit (zero embedding).
+  transformation: '(1) Introduce a spatially structured embedding—either a position-dependent
+    dielectric that preferentially stabilizes localized states or a confining potential
+    that penalizes density outside a cavity—parameterized by a continuous strength
+    variable. (2) Solve the variational problem self-consistently at several embedding
+    strengths, each yielding a bound state. (3) Extract the system-only energy by
+    subtracting the embedding polarization contribution. (4) Fit a low-order polynomial
+    to the extracted energy as a function of embedding strength and evaluate at the
+    vacuum limit (zero embedding).
 
     '
-  invariant_exploited: 'The embedding response of the extracted energy is a smooth, low-order polynomial
-    function of the embedding strength, because the embedding perturbation enters the Hamiltonian as a
-    bounded, spatially structured potential whose effect on the total energy varies continuously and analytically
-    with its amplitude.
+  invariant_exploited: 'The embedding response of the extracted energy is a smooth,
+    low-order polynomial function of the embedding strength, because the embedding
+    perturbation enters the Hamiltonian as a bounded, spatially structured potential
+    whose effect on the total energy varies continuously and analytically with its
+    amplitude.
 
     '
-  cost_paid: 'Multiple self-consistent solves at different embedding strengths (typically 3–6 evaluations);
-    a polynomial fit whose order must be chosen carefully; residual accuracy limited by the underlying
-    variational functional''s intrinsic error rather than by the embedding procedure; cavity-definition
-    sensitivity for confinement-based variants.
+  cost_paid: 'Multiple self-consistent solves at different embedding strengths (typically
+    3–6 evaluations); a polynomial fit whose order must be chosen carefully; residual
+    accuracy limited by the underlying variational functional''s intrinsic error rather
+    than by the embedding procedure; cavity-definition sensitivity for confinement-based
+    variants.
 
     '
   preconditions:
-  - The spurious error must be a self-interaction artifact that the embedding can suppress by preferentially
-    stabilizing localized states, not a fundamental failure of the functional's description of the physics
-  - The embedding-strength dependence of the extracted energy must be smooth and well-approximated by
-    a low-order polynomial over the sampled range
-  - A cavity or interface function must be definable that cleanly separates the region of interest from
-    the embedding region
+  - The spurious error must be a self-interaction artifact that the embedding can
+    suppress by preferentially stabilizing localized states, not a fundamental failure
+    of the functional's description of the physics
+  - The embedding-strength dependence of the extracted energy must be smooth and well-approximated
+    by a low-order polynomial over the sampled range
+  - A cavity or interface function must be definable that cleanly separates the region
+    of interest from the embedding region
   failure_modes:
-  - If the embedding strength required to bind the state grows without bound (e.g., as system size or
-    cell volume increases), the extrapolation window shifts and convergence degrades
-  - If the underlying variational functional has intrinsic errors beyond self-interaction, the extrapolated
-    result inherits those errors and cannot correct them
-  - If the embedding response is non-smooth (e.g., a level crossing or symmetry-breaking transition occurs
-    within the sampled range), the polynomial fit becomes unstable and the extrapolation is unreliable
-  - Cavity-size extrapolation converges more slowly than zero-potential-limit extrapolation, introducing
-    larger systematic errors when the cavity boundary is poorly chosen
+  - If the embedding strength required to bind the state grows without bound (e.g.,
+    as system size or cell volume increases), the extrapolation window shifts and
+    convergence degrades
+  - If the underlying variational functional has intrinsic errors beyond self-interaction,
+    the extrapolated result inherits those errors and cannot correct them
+  - If the embedding response is non-smooth (e.g., a level crossing or symmetry-breaking
+    transition occurs within the sampled range), the polynomial fit becomes unstable
+    and the extrapolation is unreliable
+  - Cavity-size extrapolation converges more slowly than zero-potential-limit extrapolation,
+    introducing larger systematic errors when the cavity boundary is poorly chosen
 sources:
 - id: ARXIV-1906.00822
-  title: Functional extrapolations to tame unbound anions in density-functional theory calculations
+  title: Functional extrapolations to tame unbound anions in density-functional theory
+    calculations
   url: https://arxiv.org/abs/1906.00822
 solves:
 - P-functional-extrapolations-to-tame-unbound-anions-in-dens
@@ -183,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

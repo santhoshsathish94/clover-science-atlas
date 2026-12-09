@@ -12,126 +12,147 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 6e396f8cea226f0f5bf5d07d2cc634b8ba34fa4455aa35f50d579f5f4da3bf51
-one_sentence_insight: Generalized uniformity testing needs Θ(1/(ε^{4/3}‖p‖₃) + 1/(ε²‖p‖₂)) samples, split
-  across two regimes by a refined moment-gap lemma.
-the_trick: 'The algorithm splits into two regimes based on ε relative to n^{-1/4}: for large ε it uses
-  refined moment estimators (F₂, F₃, F₄, F₅) to detect deviations from the identity F₃(p) = F₂²(p) that
-  holds for uniform distributions, while for small ε it samples a subset S, then tests uniformity of the
-  conditional distribution on S via rejection sampling. The key unlock is a tight structural lemma showing
-  F₃(p) − F₂²(p) > ε²F₂²(p)/64 when p is ε-far from uniform, which dramatically reduces the estimation
-  precision needed.'
-counterfactual: Without the refined structural lemma bounding the moment gap from below, the moment-based
-  tester would require much higher precision in estimating F₂ and F₃, inflating sample complexity well
-  beyond the tight bound. The small-ε regime would also lack an efficient reduction to standard uniformity
-  testing on a discovered subset while preserving TV-distance guarantees.
+one_sentence_insight: Generalized uniformity testing needs Θ(1/(ε^{4/3}‖p‖₃) + 1/(ε²‖p‖₂))
+  samples, split across two regimes by a refined moment-gap lemma.
+the_trick: 'The algorithm splits into two regimes based on ε relative to n^{-1/4}:
+  for large ε it uses refined moment estimators (F₂, F₃, F₄, F₅) to detect deviations
+  from the identity F₃(p) = F₂²(p) that holds for uniform distributions, while for
+  small ε it samples a subset S, then tests uniformity of the conditional distribution
+  on S via rejection sampling. The key unlock is a tight structural lemma showing
+  F₃(p) − F₂²(p) > ε²F₂²(p)/64 when p is ε-far from uniform, which dramatically reduces
+  the estimation precision needed.'
+counterfactual: Without the refined structural lemma bounding the moment gap from
+  below, the moment-based tester would require much higher precision in estimating
+  F₂ and F₃, inflating sample complexity well beyond the tight bound. The small-ε
+  regime would also lack an efficient reduction to standard uniformity testing on
+  a discovered subset while preserving TV-distance guarantees.
 enabling_conditions:
-- Access to Poisson sampling and unbiased collision/moment estimators for F₂, F₃, F₄, F₅
+- Access to Poisson sampling and unbiased collision/moment estimators for F₂, F₃,
+  F₄, F₅
 - Structural lemma guaranteeing F₃(p) − F₂²(p) > ε²F₂²(p)/64 for ε-far distributions
 - Two-regime split at ε = n^{-1/4} allowing different estimation strategies per regime
-- Rejection sampling to reduce conditional uniformity testing on discovered subset S
+- Rejection sampling to reduce conditional uniformity testing on discovered subset
+  S
 problem_structure:
-  objects: Unknown discrete probability distribution p over an unknown domain Dom; moment functionals
-    F₂(p) = Σ pᵢ², F₃(p) = Σ pᵢ³, F₄(p), F₅(p); collision estimators; subset S ⊆ Dom; total variation
-    distance between p and uniform distributions on subsets.
-  unknown: The exact sample complexity Θ(1/(ε^{4/3}‖p‖₃) + 1/(ε²‖p‖₂)) needed to distinguish uniform-on-subset
-    from ε-far distributions, along with a matching algorithm achieving it.
-  constraints: Support size is unknown and must be inferred from samples; the tester must succeed with
-    probability ≥ 2/3; Poisson sampling model assumed; moment estimators must be unbiased; the structural
-    gap F₃ − F₂² must be bounded below for non-uniform distributions.
-  objective: Characterize the tight sample complexity (matching upper and lower bounds) for generalized
-    uniformity testing as a function of ε, ‖p‖₂, and ‖p‖₃.
-  regime: Finite-sample distribution testing regime where ε ranges from very small (ε < n^{-1/4}) to moderate
-    (ε ≥ n^{-1/4}), with domain size n unknown and distribution norms ‖p‖₂, ‖p‖₃ varying with support
-    structure.
-  invariants: For any uniform distribution on a subset, F₃(p) = F₂²(p) holds exactly; the algebraic identity
-    F₃(p) − F₂²(p) = Σᵢ pᵢ(pᵢ − F₂(p))² is always non-negative and equals zero if and only if p is uniform
-    on its support.
+  objects: Unknown discrete probability distribution p over an unknown domain Dom;
+    moment functionals F₂(p) = Σ pᵢ², F₃(p) = Σ pᵢ³, F₄(p), F₅(p); collision estimators;
+    subset S ⊆ Dom; total variation distance between p and uniform distributions on
+    subsets.
+  unknown: The exact sample complexity Θ(1/(ε^{4/3}‖p‖₃) + 1/(ε²‖p‖₂)) needed to distinguish
+    uniform-on-subset from ε-far distributions, along with a matching algorithm achieving
+    it.
+  constraints: Support size is unknown and must be inferred from samples; the tester
+    must succeed with probability ≥ 2/3; Poisson sampling model assumed; moment estimators
+    must be unbiased; the structural gap F₃ − F₂² must be bounded below for non-uniform
+    distributions.
+  objective: Characterize the tight sample complexity (matching upper and lower bounds)
+    for generalized uniformity testing as a function of ε, ‖p‖₂, and ‖p‖₃.
+  regime: Finite-sample distribution testing regime where ε ranges from very small
+    (ε < n^{-1/4}) to moderate (ε ≥ n^{-1/4}), with domain size n unknown and distribution
+    norms ‖p‖₂, ‖p‖₃ varying with support structure.
+  invariants: For any uniform distribution on a subset, F₃(p) = F₂²(p) holds exactly;
+    the algebraic identity F₃(p) − F₂²(p) = Σᵢ pᵢ(pᵢ − F₂(p))² is always non-negative
+    and equals zero if and only if p is uniform on its support.
 failed_attempts:
 - approach: Generic collision estimators for F₂ and F₃ with worst-case variance bounds
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The prior tester used generic collision estimators whose variance depends on higher moments
-    (F₄, F₅), yielding overly pessimistic worst-case bounds that were unnecessarily loose for uniformity
-    testing, since uniform distributions minimize higher moments.
+  why_it_failed: The prior tester used generic collision estimators whose variance
+    depends on higher moments (F₄, F₅), yielding overly pessimistic worst-case bounds
+    that were unnecessarily loose for uniformity testing, since uniform distributions
+    minimize higher moments.
   span: s:012
-- approach: Untight structural gap analysis between F₃(p) − F₂²(p) for uniform vs non-uniform
+- approach: Untight structural gap analysis between F₃(p) − F₂²(p) for uniform vs
+    non-uniform
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The structural gap between F₃(p) − F₂²(p) for uniform versus non-uniform distributions
-    was not tightly bounded, forcing higher estimation accuracy and thus more samples than necessary to
-    distinguish the two cases.
+  why_it_failed: The structural gap between F₃(p) − F₂²(p) for uniform versus non-uniform
+    distributions was not tightly bounded, forcing higher estimation accuracy and
+    thus more samples than necessary to distinguish the two cases.
   span: s:012
-- approach: No efficient small-ε reduction to standard uniformity testing on a discovered subset
+- approach: No efficient small-ε reduction to standard uniformity testing on a discovered
+    subset
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: For small ε, no efficient method existed to reduce the problem to standard uniformity
-    testing on a discovered subset while preserving total variation distance guarantees, leaving the small-ε
-    regime unaddressed.
+  why_it_failed: For small ε, no efficient method existed to reduce the problem to
+    standard uniformity testing on a discovered subset while preserving total variation
+    distance guarantees, leaving the small-ε regime unaddressed.
   span: s:013
 operator_interface:
   requires:
-  - Access to i.i.d. or Poisson samples from an unknown discrete distribution over an unknown domain
+  - Access to i.i.d. or Poisson samples from an unknown discrete distribution over
+    an unknown domain
   - Ability to compute unbiased collision-based moment estimators F_k for k in {2,3,4,5}
-  - A known or estimable relationship between domain size n and distribution norms ||p||_2, ||p||_3
+  - A known or estimable relationship between domain size n and distribution norms
+    ||p||_2, ||p||_3
   produces:
-  - A tight sample-complexity characterization Theta(1/(eps^{4/3}||p||_3) + 1/(eps^2||p||_2)) for generalized
-    uniformity testing
-  - A binary accept/reject decision distinguishing uniform-on-subset from eps-far distributions with probability
-    >= 2/3
+  - A tight sample-complexity characterization Theta(1/(eps^{4/3}||p||_3) + 1/(eps^2||p||_2))
+    for generalized uniformity testing
+  - A binary accept/reject decision distinguishing uniform-on-subset from eps-far
+    distributions with probability >= 2/3
   - A discovered subset S covering most probability mass in the small-eps regime
   conflicts_with:
-  - When eps is so small that subset discovery requires more than O(n log n) samples, the two-regime split
-    breaks down
-  - When the distribution has heavy-tailed or unbounded support, collision estimators for F_4 and F_5
-    may have unbounded variance
+  - When eps is so small that subset discovery requires more than O(n log n) samples,
+    the two-regime split breaks down
+  - When the distribution has heavy-tailed or unbounded support, collision estimators
+    for F_4 and F_5 may have unbounded variance
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'A two-regime hypothesis tester that distinguishes structured from unstructured distributions
-    by exploiting a tight algebraic gap in moment identities, using higher-order moment estimators to
-    control variance and a subset-discovery phase to reduce to a known-support sub-problem.
+  abstract_form: 'A two-regime hypothesis tester that distinguishes structured from
+    unstructured distributions by exploiting a tight algebraic gap in moment identities,
+    using higher-order moment estimators to control variance and a subset-discovery
+    phase to reduce to a known-support sub-problem.
 
     '
-  before_state: 'An unknown discrete distribution p over an unknown domain, with access only to random
-    samples; the task is to decide whether p is uniform on some unknown subset or is far in total variation
-    from every such uniform distribution.
+  before_state: 'An unknown discrete distribution p over an unknown domain, with access
+    only to random samples; the task is to decide whether p is uniform on some unknown
+    subset or is far in total variation from every such uniform distribution.
 
     '
-  obstacle: 'Generic collision estimators for F_2 and F_3 have variance governed by higher moments (F_4,
-    F_5), which are worst-case bounded and overly pessimistic under the uniform hypothesis; additionally,
-    the algebraic gap F_3(p) - F_2^2(p) between uniform and non-uniform distributions was not tightly
-    characterized, forcing excessive estimation precision and inflating sample complexity.
+  obstacle: 'Generic collision estimators for F_2 and F_3 have variance governed by
+    higher moments (F_4, F_5), which are worst-case bounded and overly pessimistic
+    under the uniform hypothesis; additionally, the algebraic gap F_3(p) - F_2^2(p)
+    between uniform and non-uniform distributions was not tightly characterized, forcing
+    excessive estimation precision and inflating sample complexity.
 
     '
-  transformation: '(1) Prove a tight structural lemma: if p is eps-far from uniform, then F_3(p) - F_2^2(p)
-    > eps^2 F_2^2(p)/64, via partitioning the domain into low-mass and high-mass elements and bounding
-    the sum of min{p_i, |x - p_i|}. (2) Split the algorithm into two regimes based on eps relative to
-    n^{-1/4}: for large eps, use F_4 and F_5 estimators as variance-control filters before precisely estimating
-    F_2 and F_3; for small eps, discover a high-mass subset S via O(n log n) samples, then apply rejection
-    sampling and standard uniformity testing on S.
+  transformation: '(1) Prove a tight structural lemma: if p is eps-far from uniform,
+    then F_3(p) - F_2^2(p) > eps^2 F_2^2(p)/64, via partitioning the domain into low-mass
+    and high-mass elements and bounding the sum of min{p_i, |x - p_i|}. (2) Split
+    the algorithm into two regimes based on eps relative to n^{-1/4}: for large eps,
+    use F_4 and F_5 estimators as variance-control filters before precisely estimating
+    F_2 and F_3; for small eps, discover a high-mass subset S via O(n log n) samples,
+    then apply rejection sampling and standard uniformity testing on S.
 
     '
-  invariant_exploited: 'The algebraic identity F_3(p) - F_2^2(p) = sum_i p_i (p_i - F_2(p))^2, which equals
-    zero if and only if p is uniform on its support, combined with the fact that uniform distributions
-    minimize all higher moments F_k for k >= 2, enabling variance control via moment thresholding.
+  invariant_exploited: 'The algebraic identity F_3(p) - F_2^2(p) = sum_i p_i (p_i
+    - F_2(p))^2, which equals zero if and only if p is uniform on its support, combined
+    with the fact that uniform distributions minimize all higher moments F_k for k
+    >= 2, enabling variance control via moment thresholding.
 
     '
-  cost_paid: 'O(1/(eps^{4/3}||p||_3) + 1/(eps^2||p||_2)) samples in the large-eps regime; O(n log n) samples
-    for subset discovery in the small-eps regime; requires estimation of five moment orders (F_2 through
-    F_5) with Poisson sampling to decouple sample-count randomness.
+  cost_paid: 'O(1/(eps^{4/3}||p||_3) + 1/(eps^2||p||_2)) samples in the large-eps
+    regime; O(n log n) samples for subset discovery in the small-eps regime; requires
+    estimation of five moment orders (F_2 through F_5) with Poisson sampling to decouple
+    sample-count randomness.
 
     '
   preconditions:
   - Samples are drawn i.i.d. or via Poisson sampling from the target distribution
-  - The domain is discrete (finite or countable) with a well-defined notion of total variation distance
-  - The distribution has finite support or rapidly decaying tails so that F_4 and F_5 are bounded
-  - A rough estimate of domain size n (or of ||p||_2) is available to set the regime threshold
+  - The domain is discrete (finite or countable) with a well-defined notion of total
+    variation distance
+  - The distribution has finite support or rapidly decaying tails so that F_4 and
+    F_5 are bounded
+  - A rough estimate of domain size n (or of ||p||_2) is available to set the regime
+    threshold
   failure_modes:
-  - If eps is below the subset-discovery threshold, the algorithm cannot reliably identify a support subset
-    S with p(S) >= 1 - eps/10
-  - If the distribution has extremely heavy tails (e.g., infinite F_5), the variance-control filters become
-    ineffective and the moment estimators require unbounded samples
-  - The tight structural lemma relies on total variation distance; for other distance measures (e.g.,
-    chi-squared, KL), the algebraic gap characterization does not directly apply
+  - If eps is below the subset-discovery threshold, the algorithm cannot reliably
+    identify a support subset S with p(S) >= 1 - eps/10
+  - If the distribution has extremely heavy tails (e.g., infinite F_5), the variance-control
+    filters become ineffective and the moment estimators require unbounded samples
+  - The tight structural lemma relies on total variation distance; for other distance
+    measures (e.g., chi-squared, KL), the algebraic gap characterization does not
+    directly apply
 sources:
 - id: ARXIV-1709.02087
   title: Sharp Bounds for Generalized Uniformity Testing
@@ -179,6 +200,7 @@ provenance:
     exec_on: eng-19
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

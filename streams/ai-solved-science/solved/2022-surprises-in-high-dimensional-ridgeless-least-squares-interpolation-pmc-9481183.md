@@ -12,60 +12,73 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 59f093e20a87432c06fec10b3c25d6f39bc5a12603de1268bf8d291cab66e53e
-one_sentence_insight: In high-dimensional least squares where parameters rival samples, minimum-norm interpolation
-  risk peaks at the threshold then drops again as overparametrization increases.
-the_trick: The authors derive precise deterministic approximations for prediction risk by analyzing the
-  geometry of the covariance matrix and the alignment of the true coefficient vector with its eigenvectors,
-  working in the proportional regime where p and n grow together. They show that variance decreases as
-  p increases beyond n because the minimum-norm solution spreads weight across more columns, reducing
+one_sentence_insight: In high-dimensional least squares where parameters rival samples,
+  minimum-norm interpolation risk peaks at the threshold then drops again as overparametrization
+  increases.
+the_trick: The authors derive precise deterministic approximations for prediction
+  risk by analyzing the geometry of the covariance matrix and the alignment of the
+  true coefficient vector with its eigenvectors, working in the proportional regime
+  where p and n grow together. They show that variance decreases as p increases beyond
+  n because the minimum-norm solution spreads weight across more columns, reducing
   the estimator norm and thus prediction error.
-counterfactual: Without the geometric alignment analysis, one would incorrectly assume overparametrization
-  always harms generalization or that risk follows a simple U-shape, missing the regime where the global
-  risk minimum is achieved with p > n.
+counterfactual: Without the geometric alignment analysis, one would incorrectly assume
+  overparametrization always harms generalization or that risk follows a simple U-shape,
+  missing the regime where the global risk minimum is achieved with p > n.
 enabling_conditions:
 - Proportional asymptotic regime where p/n converges to a fixed constant in (0, infinity)
-- Covariance matrix Sigma has known spectral structure (isotropic, latent-space, or nonlinear)
+- Covariance matrix Sigma has known spectral structure (isotropic, latent-space, or
+  nonlinear)
 - True coefficient vector beta has fixed alignment properties relative to Sigma eigenvectors
 - Minimum L2 norm interpolation is the chosen estimator (ridgeless limit)
 problem_structure:
-  objects: Design matrix X in R^{n x p} with rows drawn from a distribution governed by covariance Sigma;
-    true coefficient vector beta in R^p; observed response y = X beta + noise; minimum L2 norm interpolating
-    estimator beta_hat.
-  unknown: The precise deterministic limit of the prediction risk E[(x^T beta_hat - x^T beta)^2] as a
-    function of the overparametrization ratio gamma = p/n and the spectral properties of Sigma.
-  constraints: The estimator must satisfy X beta_hat = y exactly (interpolation). The covariance Sigma
-    is fixed and known in structure. The ratio gamma = p/n is held constant as n, p both diverge.
-  objective: Characterize the shape of the risk curve as gamma varies from 0 to infinity, identifying
-    where it diverges, where it is minimized, and how alignment between beta and Sigma affects the curve.
-  regime: 'Proportional high-dimensional asymptotics: n, p both approach infinity with p/n approaching
-    a fixed positive constant gamma in (0, infinity).'
-  invariants: The interpolation constraint X beta_hat = y holds exactly for all p >= n. The norm of beta_hat
-    scales as 1/sqrt(n) for fixed signal strength, governing variance decay.
+  objects: Design matrix X in R^{n x p} with rows drawn from a distribution governed
+    by covariance Sigma; true coefficient vector beta in R^p; observed response y
+    = X beta + noise; minimum L2 norm interpolating estimator beta_hat.
+  unknown: The precise deterministic limit of the prediction risk E[(x^T beta_hat
+    - x^T beta)^2] as a function of the overparametrization ratio gamma = p/n and
+    the spectral properties of Sigma.
+  constraints: The estimator must satisfy X beta_hat = y exactly (interpolation).
+    The covariance Sigma is fixed and known in structure. The ratio gamma = p/n is
+    held constant as n, p both diverge.
+  objective: Characterize the shape of the risk curve as gamma varies from 0 to infinity,
+    identifying where it diverges, where it is minimized, and how alignment between
+    beta and Sigma affects the curve.
+  regime: 'Proportional high-dimensional asymptotics: n, p both approach infinity
+    with p/n approaching a fixed positive constant gamma in (0, infinity).'
+  invariants: The interpolation constraint X beta_hat = y holds exactly for all p
+    >= n. The norm of beta_hat scales as 1/sqrt(n) for fixed signal strength, governing
+    variance decay.
 failed_attempts:
-- approach: Isotropic Gaussian covariate analysis (Dicker, Dobriban and Wager) assuming x_i ~ N(0, I_p)
+- approach: Isotropic Gaussian covariate analysis (Dicker, Dobriban and Wager) assuming
+    x_i ~ N(0, I_p)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These analyses assumed isotropic covariance or lacked precise non-asymptotic error bounds
-    for the risk in the proportional regime, failing to capture the double descent behavior and the role
-    of alignment between beta and Sigma.
+  why_it_failed: These analyses assumed isotropic covariance or lacked precise non-asymptotic
+    error bounds for the risk in the proportional regime, failing to capture the double
+    descent behavior and the role of alignment between beta and Sigma.
   span: s:040
-- approach: Generalized covariance analysis x_i = Sigma^{1/2} z_i without alignment tracking
+- approach: Generalized covariance analysis x_i = Sigma^{1/2} z_i without alignment
+    tracking
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Existing analyses could not distinguish risk behavior driven by spectral alignment of
-    beta with Sigma from risk driven purely by dimensionality, leaving the double descent mechanism unexplained.
+  why_it_failed: Existing analyses could not distinguish risk behavior driven by spectral
+    alignment of beta with Sigma from risk driven purely by dimensionality, leaving
+    the double descent mechanism unexplained.
   span: s:041
-- approach: Attributing double descent to nonlinearities in complex neural network models
+- approach: Attributing double descent to nonlinearities in complex neural network
+    models
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The connection between simple linear models and complex neural network behavior was not
-    rigorously established, leaving it unclear whether observed phenomena were artifacts of nonlinearities
-    or fundamental properties of high-dimensional interpolation.
+  why_it_failed: The connection between simple linear models and complex neural network
+    behavior was not rigorously established, leaving it unclear whether observed phenomena
+    were artifacts of nonlinearities or fundamental properties of high-dimensional
+    interpolation.
   span: s:012
 operator_interface:
   requires:
   - Proportional regime p ≍ n with p/n → γ ∈ (0, ∞)
-  - Design matrix entries with independent coordinates and well-behaved covariance spectrum
+  - Design matrix entries with independent coordinates and well-behaved covariance
+    spectrum
   - Linear or "purely nonlinear" feature map connecting to latent-variable model
   produces:
   - Deterministic risk approximation in the proportional asymptotic regime
@@ -73,57 +86,64 @@ operator_interface:
   - Geometric alignment criterion determining whether min-norm or ridge is optimal
   conflicts_with:
   - Classical regime p ≪ n where min-norm coincides with OLS and risk behaves differently
-  - Feature-learning (non-lazy) neural network regimes where linear approximation fails
+  - Feature-learning (non-lazy) neural network regimes where linear approximation
+    fails
   - Low-dimensional latent inputs or activation functions violating universality assumptions
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'In a proportional-dimensional regime (p ≍ n), the minimum-ℓ₂-norm interpolant''s prediction
-    risk concentrates around a deterministic limit governed by the spectral geometry of the covariance
-    and the alignment of the true signal with its eigenvectors, yielding a non-monotone (double-descent)
-    risk curve whose second branch descends because variance shrinks as p grows.
+  abstract_form: 'In a proportional-dimensional regime (p ≍ n), the minimum-ℓ₂-norm
+    interpolant''s prediction risk concentrates around a deterministic limit governed
+    by the spectral geometry of the covariance and the alignment of the true signal
+    with its eigenvectors, yielding a non-monotone (double-descent) risk curve whose
+    second branch descends because variance shrinks as p grows.
 
     '
-  before_state: 'A linear estimation problem with n observations in p dimensions where p ≍ n, a design
-    matrix whose covariance Σ has a general spectral profile, and a true coefficient vector β whose alignment
-    with Σ''s eigensystem is unknown.
+  before_state: 'A linear estimation problem with n observations in p dimensions where
+    p ≍ n, a design matrix whose covariance Σ has a general spectral profile, and
+    a true coefficient vector β whose alignment with Σ''s eigensystem is unknown.
 
     '
-  obstacle: 'At the interpolation threshold p = n the minimum-norm estimator''s risk diverges, and classical
-    statistical theory predicts a U-shaped risk curve (bias-variance tradeoff), making it impossible to
-    explain why increasing p beyond n can improve generalization.
+  obstacle: 'At the interpolation threshold p = n the minimum-norm estimator''s risk
+    diverges, and classical statistical theory predicts a U-shaped risk curve (bias-variance
+    tradeoff), making it impossible to explain why increasing p beyond n can improve
+    generalization.
 
     '
-  transformation: 'Derive exact deterministic equivalents for the prediction risk by decomposing it into
-    bias and variance components in the proportional asymptotic regime, then show that (a) variance decays
-    as p increases past n because the min-norm solution spreads weight across more columns, and (b) the
-    rate of decay is governed by the alignment of β with the top eigenvectors of Σ.
+  transformation: 'Derive exact deterministic equivalents for the prediction risk
+    by decomposing it into bias and variance components in the proportional asymptotic
+    regime, then show that (a) variance decays as p increases past n because the min-norm
+    solution spreads weight across more columns, and (b) the rate of decay is governed
+    by the alignment of β with the top eigenvectors of Σ.
 
     '
-  invariant_exploited: 'Concentration of quadratic forms and Stieltjes transforms of large random matrices
-    in the proportional regime; the minimum-norm constraint ‖β̂‖₂ = min over interpolants acts as an implicit
-    regularizer whose effective degrees of freedom scale as n/p, yielding variance ∝ n/p.
+  invariant_exploited: 'Concentration of quadratic forms and Stieltjes transforms
+    of large random matrices in the proportional regime; the minimum-norm constraint
+    ‖β̂‖₂ = min over interpolants acts as an implicit regularizer whose effective
+    degrees of freedom scale as n/p, yielding variance ∝ n/p.
 
     '
-  cost_paid: 'Requires proportional asymptotics (p ≍ n → ∞) rather than finite-sample guarantees; universality
-    holds only for feature maps satisfying specific linearity or "purely nonlinear" conditions; does not
-    extend to feature-learning regimes where weights deviate substantially from initialization.
+  cost_paid: 'Requires proportional asymptotics (p ≍ n → ∞) rather than finite-sample
+    guarantees; universality holds only for feature maps satisfying specific linearity
+    or "purely nonlinear" conditions; does not extend to feature-learning regimes
+    where weights deviate substantially from initialization.
 
     '
   preconditions:
   - Proportional regime p/n → γ ∈ (0, ∞) as n, p → ∞
-  - Design matrix has independent, mean-zero coordinates with a well-defined limiting spectral distribution
+  - Design matrix has independent, mean-zero coordinates with a well-defined limiting
+    spectral distribution
   - True signal β is fixed (not growing with n) and has finite norm
-  - For nonlinear universality, the feature map φ must be either linear or "purely nonlinear" (no linear
-    component in the Hermite expansion)
+  - For nonlinear universality, the feature map φ must be either linear or "purely
+    nonlinear" (no linear component in the Hermite expansion)
   failure_modes:
-  - In the classical regime p ≪ n the min-norm estimator reduces to OLS and the double-descent second
-    branch does not appear
-  - If the activation function φ has a significant linear component in its Hermite expansion, universality
-    breaks and risk differs from the linear prediction
-  - In feature-learning (non-lazy) neural network regimes where parameters move substantially from initialization,
-    the linearized analysis is invalid
-  - If β is adversarially aligned with near-null eigenvectors of Σ, risk can remain high even for large
-    p
+  - In the classical regime p ≪ n the min-norm estimator reduces to OLS and the double-descent
+    second branch does not appear
+  - If the activation function φ has a significant linear component in its Hermite
+    expansion, universality breaks and risk differs from the linear prediction
+  - In feature-learning (non-lazy) neural network regimes where parameters move substantially
+    from initialization, the linearized analysis is invalid
+  - If β is adversarially aligned with near-null eigenvectors of Σ, risk can remain
+    high even for large p
 sources:
 - id: PMC-9481183
   title: Surprises in high-dimensional ridgeless least squares interpolation
@@ -169,6 +189,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

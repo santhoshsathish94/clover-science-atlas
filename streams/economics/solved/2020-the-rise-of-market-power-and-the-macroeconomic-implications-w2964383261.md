@@ -12,132 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: fee797f894d8e211a74d430f95f7c0b5f6ea0ba7e69fc1b67f03c1273e7f2409
-one_sentence_insight: US average markups rose from 21% to 61% above marginal cost between 1980 and 2016,
-  driven entirely by the upper tail while the median stayed flat.
-the_trick: Instead of estimating demand curves or assuming a model of firm conduct, the authors derive
-  markups directly from the first-order condition of a profit-maximizing firm's production problem, where
-  the Lagrange multiplier λ equals marginal cost and the markup is simply µ = P/λ. This yields a formula
-  µ_it = θ_v_it · (P_it · Q_it) / (P_v_it · V_it) that requires only observable revenue, input cost shares,
-  and production-function elasticities—no demand-side data or competitive-conduct assumptions needed.
-counterfactual: Without the production-function first-order-condition trick, one must impose a specific
-  demand system and model of firm conduct (Bertrand, Cournot, etc.), which restricts measurement to individual
-  markets and makes economy-wide longitudinal tracking impossible. The accounting shortcut of equating
-  average to marginal cost imposes constant returns to scale and zero fixed costs, which are empirically
-  false and bias the markup measure.
+one_sentence_insight: US average markups rose from 21% to 61% above marginal cost
+  between 1980 and 2016, driven entirely by the upper tail while the median stayed
+  flat.
+the_trick: Instead of estimating demand curves or assuming a model of firm conduct,
+  the authors derive markups directly from the first-order condition of a profit-maximizing
+  firm's production problem, where the Lagrange multiplier λ equals marginal cost
+  and the markup is simply µ = P/λ. This yields a formula µ_it = θ_v_it · (P_it ·
+  Q_it) / (P_v_it · V_it) that requires only observable revenue, input cost shares,
+  and production-function elasticities—no demand-side data or competitive-conduct
+  assumptions needed.
+counterfactual: Without the production-function first-order-condition trick, one must
+  impose a specific demand system and model of firm conduct (Bertrand, Cournot, etc.),
+  which restricts measurement to individual markets and makes economy-wide longitudinal
+  tracking impossible. The accounting shortcut of equating average to marginal cost
+  imposes constant returns to scale and zero fixed costs, which are empirically false
+  and bias the markup measure.
 enabling_conditions:
-- Firm-level administrative data (Compustat) covering publicly traded firms from 1950 to 2016 with observed
-  inputs, output, and prices
-- Ability to estimate production-function output elasticities θ_v from cost shares without specifying
-  consumer demand or conduct
-- Revenue-weighted aggregation that captures reallocation of revenues toward high-markup firms
-- Separate measurement of overhead costs to distinguish genuine market power from cost recovery
+- Firm-level administrative data (Compustat) covering publicly traded firms from 1950
+  to 2016 with observed inputs, output, and prices
+- Ability to estimate production-function output elasticities θ_v from cost shares
+  without specifying consumer demand or conduct
+- Revenue-weighted aggregation that captures reallocation of revenues toward high-markup
+  firms
+- Separate measurement of overhead costs to distinguish genuine market power from
+  cost recovery
 problem_structure:
-  objects: Firm-level production functions Q(K, L, M) mapping observable inputs (capital, labor, materials)
-    to output; price P, quantity Q, input prices P_v, input quantities V; Lagrange multiplier λ from the
-    constrained profit-maximization problem.
-  unknown: The markup µ_it = P_it / MC_it for each firm i at time t, and its aggregate distribution and
-    time evolution across the US economy.
-  constraints: Marginal cost is fundamentally unobserved; must be recovered from production-side first-order
-    conditions. Constant returns to scale and absence of fixed costs are not assumed in the solution but
-    are required by the simpler accounting alternative. Output elasticities θ_v must be estimated from
-    production functions, not imposed.
-  objective: Identify and track the economy-wide distribution of markups over time using only supply-side
-    observable data, without imposing demand structure or competitive-conduct assumptions.
-  regime: Large-N panel of publicly traded US firms spanning 1950–2016, with sector-level heterogeneity
-    and time-varying elasticities; aggregate results are revenue-weighted to capture reallocation effects.
-  invariants: The identity µ_it = θ_v_it · (P_it · Q_it) / (P_v_it · V_it) holds exactly by construction
-    from the first-order condition. Revenue shares sum to one. The production function's output elasticity
-    θ_v equals the ratio of input cost share to the price-to-marginal-cost ratio.
+  objects: Firm-level production functions Q(K, L, M) mapping observable inputs (capital,
+    labor, materials) to output; price P, quantity Q, input prices P_v, input quantities
+    V; Lagrange multiplier λ from the constrained profit-maximization problem.
+  unknown: The markup µ_it = P_it / MC_it for each firm i at time t, and its aggregate
+    distribution and time evolution across the US economy.
+  constraints: Marginal cost is fundamentally unobserved; must be recovered from production-side
+    first-order conditions. Constant returns to scale and absence of fixed costs are
+    not assumed in the solution but are required by the simpler accounting alternative.
+    Output elasticities θ_v must be estimated from production functions, not imposed.
+  objective: Identify and track the economy-wide distribution of markups over time
+    using only supply-side observable data, without imposing demand structure or competitive-conduct
+    assumptions.
+  regime: Large-N panel of publicly traded US firms spanning 1950–2016, with sector-level
+    heterogeneity and time-varying elasticities; aggregate results are revenue-weighted
+    to capture reallocation effects.
+  invariants: The identity µ_it = θ_v_it · (P_it · Q_it) / (P_v_it · V_it) holds exactly
+    by construction from the first-order condition. Revenue shares sum to one. The
+    production function's output elasticity θ_v equals the ratio of input cost share
+    to the price-to-marginal-cost ratio.
 failed_attempts:
-- approach: Demand-based structural estimation (Bresnahan 1989; Berry, Levinsohn, Pakes 1995)
+- approach: Demand-based structural estimation (Bresnahan 1989; Berry, Levinsohn,
+    Pakes 1995)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: This approach required estimation of markups through assumptions on consumer behavior
-    coupled with profit maximization and an imposed model of competition, needing data on consumer demand
-    containing prices, quantities, characteristics, consumer attributes, and a specified model of conduct,
-    which limited its applicability to particular markets and prohibited macroeconomic-scale questions.
+  why_it_failed: This approach required estimation of markups through assumptions
+    on consumer behavior coupled with profit maximization and an imposed model of
+    competition, needing data on consumer demand containing prices, quantities, characteristics,
+    consumer attributes, and a specified model of conduct, which limited its applicability
+    to particular markets and prohibited macroeconomic-scale questions.
   span: s:003
 - approach: Accounting approach equating average cost to marginal cost
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Equating average to marginal costs imposes strong and unrealistic restrictions on firm-level
-    cost structures, requiring constant returns to scale, absence of fixed costs, and that all relevant
-    factors of production are perfect substitutes—conditions that are empirically false and make the measure
-    unreliable at scale.
+  why_it_failed: Equating average to marginal costs imposes strong and unrealistic
+    restrictions on firm-level cost structures, requiring constant returns to scale,
+    absence of fixed costs, and that all relevant factors of production are perfect
+    substitutes—conditions that are empirically false and make the measure unreliable
+    at scale.
   span: s:006
 - approach: Accounting approach using gross or net margins as markup proxies
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The accounting approach relies on directly observable gross or net margins but suffers
-    from the inability to directly measure marginal cost of production, which is the fundamental quantity
-    needed to compute true markups.
+  why_it_failed: The accounting approach relies on directly observable gross or net
+    margins but suffers from the inability to directly measure marginal cost of production,
+    which is the fundamental quantity needed to compute true markups.
   span: s:006
 operator_interface:
   requires:
   - A profit-maximizing agent with an interior optimum on at least one variable input
   - Observed revenue and input cost shares at the unit level
-  - A production function estimable from observed inputs and output (yielding output elasticities)
-  - Constant returns to scale (or overhead costs separately identified and controlled for)
+  - A production function estimable from observed inputs and output (yielding output
+    elasticities)
+  - Constant returns to scale (or overhead costs separately identified and controlled
+    for)
   produces:
-  - A unit-level markup ratio µ = θ_v · (P·Q)/(P_v·V) computable from observable quantities alone
-  - Revenue-weighted aggregate markup decomposable into within-unit, between-unit, and entry/exit components
+  - A unit-level markup ratio µ = θ_v · (P·Q)/(P_v·V) computable from observable quantities
+    alone
+  - Revenue-weighted aggregate markup decomposable into within-unit, between-unit,
+    and entry/exit components
   conflicts_with:
-  - When fixed costs or overhead are large and not separately identified, marginal cost ≠ average variable
-    cost and the identity breaks
-  - When the production function is not estimable (e.g., inputs are endogenous and no valid instrument
-    exists)
-  - When aggregating across heterogeneous units without weighting, Jensen's inequality causes systematic
-    understatement of distributional skew
+  - When fixed costs or overhead are large and not separately identified, marginal
+    cost ≠ average variable cost and the identity breaks
+  - When the production function is not estimable (e.g., inputs are endogenous and
+    no valid instrument exists)
+  - When aggregating across heterogeneous units without weighting, Jensen's inequality
+    causes systematic understatement of distributional skew
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'Extract a dual multiplier from a constrained optimization first-order condition to recover
-    an unobservable primal quantity (marginal cost) as the Lagrange multiplier on a production constraint,
-    then express a target ratio as the product of an estimable elasticity and an observable cost share.
+  abstract_form: 'Extract a dual multiplier from a constrained optimization first-order
+    condition to recover an unobservable primal quantity (marginal cost) as the Lagrange
+    multiplier on a production constraint, then express a target ratio as the product
+    of an estimable elasticity and an observable cost share.
 
     '
-  before_state: 'A set of units each producing output from observable inputs, where the marginal cost
-    of production is unobserved and no demand-side or conduct-model data is available to infer it.
+  before_state: 'A set of units each producing output from observable inputs, where
+    the marginal cost of production is unobserved and no demand-side or conduct-model
+    data is available to infer it.
 
     '
-  obstacle: 'The target quantity (price-to-marginal-cost ratio) depends on an unobservable (marginal cost),
-    and prior methods require either a fully specified demand system with consumer-level data or an imposed
-    model of strategic conduct, neither of which scales to aggregate panel data.
+  obstacle: 'The target quantity (price-to-marginal-cost ratio) depends on an unobservable
+    (marginal cost), and prior methods require either a fully specified demand system
+    with consumer-level data or an imposed model of strategic conduct, neither of
+    which scales to aggregate panel data.
 
     '
-  transformation: 'Form the Lagrangian of the unit''s profit-maximization problem subject to a production
-    constraint; identify the Lagrange multiplier λ as marginal cost; divide price by λ to obtain the markup;
-    express λ⁻¹ via the first-order condition as (output elasticity θ_v) / (input cost share), yielding
-    µ = θ_v · (revenue / input cost) — a formula involving only observables and an estimable elasticity.
+  transformation: 'Form the Lagrangian of the unit''s profit-maximization problem
+    subject to a production constraint; identify the Lagrange multiplier λ as marginal
+    cost; divide price by λ to obtain the markup; express λ⁻¹ via the first-order
+    condition as (output elasticity θ_v) / (input cost share), yielding µ = θ_v ·
+    (revenue / input cost) — a formula involving only observables and an estimable
+    elasticity.
 
     '
-  invariant_exploited: 'The first-order condition of a smooth constrained optimization problem: at an
-    interior optimum, the ratio of the marginal product of any input to the shadow price of the constraint
-    equals the ratio of that input''s expenditure to total revenue, making the Lagrange multiplier recoverable
-    from cost shares without observing it directly.
+  invariant_exploited: 'The first-order condition of a smooth constrained optimization
+    problem: at an interior optimum, the ratio of the marginal product of any input
+    to the shadow price of the constraint equals the ratio of that input''s expenditure
+    to total revenue, making the Lagrange multiplier recoverable from cost shares
+    without observing it directly.
 
     '
-  cost_paid: 'Requires estimation of a production function (introducing estimation error in θ_v); assumes
-    constant returns to scale so that average variable cost equals marginal cost; overhead/fixed costs
-    must be separately identified or the markup is biased upward; aggregation across heterogeneous units
-    introduces Jensen-inequality bias unless revenue-weighted.
+  cost_paid: 'Requires estimation of a production function (introducing estimation
+    error in θ_v); assumes constant returns to scale so that average variable cost
+    equals marginal cost; overhead/fixed costs must be separately identified or the
+    markup is biased upward; aggregation across heterogeneous units introduces Jensen-inequality
+    bias unless revenue-weighted.
 
     '
   preconditions:
   - Each unit solves a well-defined profit-maximization problem with an interior solution
-  - At least one variable input has a cost share that varies sufficiently over time or across units to
-    identify the production function
-  - The production function is estimable (e.g., via panel data methods controlling for productivity)
-  - Overhead costs are either negligible or separately measurable so that marginal cost ≈ average variable
-    cost
+  - At least one variable input has a cost share that varies sufficiently over time
+    or across units to identify the production function
+  - The production function is estimable (e.g., via panel data methods controlling
+    for productivity)
+  - Overhead costs are either negligible or separately measurable so that marginal
+    cost ≈ average variable cost
   failure_modes:
-  - Large fixed/overhead costs not separated from variable costs cause marginal cost to be overestimated
-    and markup to be biased upward
-  - If the production function is misspecified (e.g., omitted inputs, incorrect functional form), the
-    output elasticity θ_v is biased and the markup identity fails
-  - Simple (unweighted) aggregation across heterogeneous units systematically understates the upper tail
-    of the markup distribution due to Jensen's inequality on a non-linear function
-  - In markets with strategic interaction where firms do not take price as given, the first-order condition
-    still holds but the interpretation as a competitive markup loses its structural meaning
+  - Large fixed/overhead costs not separated from variable costs cause marginal cost
+    to be overestimated and markup to be biased upward
+  - If the production function is misspecified (e.g., omitted inputs, incorrect functional
+    form), the output elasticity θ_v is biased and the markup identity fails
+  - Simple (unweighted) aggregation across heterogeneous units systematically understates
+    the upper tail of the markup distribution due to Jensen's inequality on a non-linear
+    function
+  - In markets with strategic interaction where firms do not take price as given,
+    the first-order condition still holds but the interpretation as a competitive
+    markup loses its structural meaning
 sources:
 - id: W2964383261
   title: The Rise of Market Power and the Macroeconomic Implications*
@@ -184,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

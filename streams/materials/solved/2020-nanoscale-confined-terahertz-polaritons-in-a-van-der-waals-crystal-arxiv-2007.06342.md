@@ -12,143 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 5b326e92763900c47ff3f87d66e54bfe7a931133205d93b6a661e5bb2d2ed65b
-one_sentence_insight: α-MoO₃ supports hyperbolic phonon polaritons in previously unexplored THz reststrahlen
-  bands, confining radiation to 53 nm wavelengths with low loss.
-the_trick: The intrinsic biaxial anisotropic dielectric tensor of α-MoO₃ naturally produces negative permittivity
-  components along distinct crystal axes in three THz reststrahlen bands, creating open hyperbolic isofrequency
-  curves that launch highly directional, low-loss phonon polaritons. Coupling a free-electron laser to
-  scattering-type scanning near-field optical microscopy provided the extreme THz spectral brightness
+one_sentence_insight: α-MoO₃ supports hyperbolic phonon polaritons in previously unexplored
+  THz reststrahlen bands, confining radiation to 53 nm wavelengths with low loss.
+the_trick: The intrinsic biaxial anisotropic dielectric tensor of α-MoO₃ naturally
+  produces negative permittivity components along distinct crystal axes in three THz
+  reststrahlen bands, creating open hyperbolic isofrequency curves that launch highly
+  directional, low-loss phonon polaritons. Coupling a free-electron laser to scattering-type
+  scanning near-field optical microscopy provided the extreme THz spectral brightness
   needed to resolve weak tip-scattered polariton interferometry fringes in real space.
-counterfactual: Without the FEL's narrow-bandwidth, high-brightness THz pulses, the weak near-field signals
-  scattered from the s-SNOM tip would fall below detection limits, making polariton imaging impossible.
-  Without α-MoO₃'s naturally hyperbolic THz permittivity tensor, no low-loss phonon polariton confinement
-  would exist at these frequencies, leaving only large-footprint metallic antennas as an option.
+counterfactual: Without the FEL's narrow-bandwidth, high-brightness THz pulses, the
+  weak near-field signals scattered from the s-SNOM tip would fall below detection
+  limits, making polariton imaging impossible. Without α-MoO₃'s naturally hyperbolic
+  THz permittivity tensor, no low-loss phonon polariton confinement would exist at
+  these frequencies, leaving only large-footprint metallic antennas as an option.
 enabling_conditions:
-- α-MoO₃ possesses a biaxial dielectric tensor with negative principal permittivity components in distinct
-  THz reststrahlen bands (RB1–RB3 below 12 THz)
-- Free-electron laser provides narrow-bandwidth (~0.5–2.5% FWHM), high-brightness THz radiation suitable
-  for s-SNOM
-- Thin van der Waals flakes of α-MoO₃ with well-defined crystalline axes and sharp edges for polariton
-  reflection and interferometry
-- Ab-initio calculations available to predict and correlate with the previously unknown THz permittivity
-  tensor
+- α-MoO₃ possesses a biaxial dielectric tensor with negative principal permittivity
+  components in distinct THz reststrahlen bands (RB1–RB3 below 12 THz)
+- Free-electron laser provides narrow-bandwidth (~0.5–2.5% FWHM), high-brightness
+  THz radiation suitable for s-SNOM
+- Thin van der Waals flakes of α-MoO₃ with well-defined crystalline axes and sharp
+  edges for polariton reflection and interferometry
+- Ab-initio calculations available to predict and correlate with the previously unknown
+  THz permittivity tensor
 problem_structure:
-  objects: Biaxial van der Waals crystal (α-MoO₃) with frequency-dependent permittivity tensor; phonon
-    polaritons as coupled photon-phonon quasiparticles; s-SNOM tip as near-field launcher and detector;
-    thin flake geometry with defined crystallographic edges.
-  unknown: The full THz dielectric permittivity tensor of α-MoO₃, the existence and dispersion relations
-    of hyperbolic phonon polariton bands below 12 THz, and achievable confinement factors at THz frequencies.
-  constraints: Hyperbolic propagation requires at least one principal permittivity component to be negative
-    while another is positive (ε_z · ε_x < 0). Reststrahlen bands are spectrally narrow and inherently
-    lossy. Polariton wavelengths must remain deeply subwavelength relative to free-space THz wavelengths
-    (~30–300 μm).
-  objective: Demonstrate and characterize low-loss, deeply subwavelength-confined phonon polaritons at
-    THz frequencies, extracting dispersion relations and confinement factors across multiple flake thicknesses
-    and frequencies.
-  regime: Terahertz frequencies (below 12 THz), nanoscale confinement (λ down to 53 nm), thin-film slab
-    geometry (tens to hundreds of nanometers), biaxial uniaxial crystal optics with in-plane anisotropy.
-  invariants: Crystal symmetry axes ([100], [001], [001*]) of α-MoO₃ remain fixed; reststrahlen band positions
-    are set by lattice vibrational modes (bending modes below 12 THz); polariton propagation direction
-    is locked to crystallographic axes by the anisotropic permittivity tensor.
+  objects: Biaxial van der Waals crystal (α-MoO₃) with frequency-dependent permittivity
+    tensor; phonon polaritons as coupled photon-phonon quasiparticles; s-SNOM tip
+    as near-field launcher and detector; thin flake geometry with defined crystallographic
+    edges.
+  unknown: The full THz dielectric permittivity tensor of α-MoO₃, the existence and
+    dispersion relations of hyperbolic phonon polariton bands below 12 THz, and achievable
+    confinement factors at THz frequencies.
+  constraints: Hyperbolic propagation requires at least one principal permittivity
+    component to be negative while another is positive (ε_z · ε_x < 0). Reststrahlen
+    bands are spectrally narrow and inherently lossy. Polariton wavelengths must remain
+    deeply subwavelength relative to free-space THz wavelengths (~30–300 μm).
+  objective: Demonstrate and characterize low-loss, deeply subwavelength-confined
+    phonon polaritons at THz frequencies, extracting dispersion relations and confinement
+    factors across multiple flake thicknesses and frequencies.
+  regime: Terahertz frequencies (below 12 THz), nanoscale confinement (λ down to 53
+    nm), thin-film slab geometry (tens to hundreds of nanometers), biaxial uniaxial
+    crystal optics with in-plane anisotropy.
+  invariants: Crystal symmetry axes ([100], [001], [001*]) of α-MoO₃ remain fixed;
+    reststrahlen band positions are set by lattice vibrational modes (bending modes
+    below 12 THz); polariton propagation direction is locked to crystallographic axes
+    by the anisotropic permittivity tensor.
 failed_attempts:
 - approach: Conventional metallic antennas and nanoslits for THz field confinement
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Metallic structures require large footprints because of the long THz wavelengths, making
-    deep-subwavelength confinement impractical at these frequencies.
+  why_it_failed: Metallic structures require large footprints because of the long
+    THz wavelengths, making deep-subwavelength confinement impractical at these frequencies.
   span: s:002
-- approach: Prior observations of low-loss hyperbolic phonon polaritons in other van der Waals crystals
+- approach: Prior observations of low-loss hyperbolic phonon polaritons in other van
+    der Waals crystals
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior observations were restricted to a few mid-infrared reststrahlen bands arising from
-    interatomic stretching modes above 12 THz; the THz range governed by bending modes below 12 THz was
-    essentially unexplored polaritonically.
+  why_it_failed: Prior observations were restricted to a few mid-infrared reststrahlen
+    bands arising from interatomic stretching modes above 12 THz; the THz range governed
+    by bending modes below 12 THz was essentially unexplored polaritonically.
   span: s:004
 - approach: Synchrotron-based s-SNOM for THz near-field imaging
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Synchrotron-based s-SNOM was limited to frequencies above 9.6 THz due to restrictions
-    in detecting weak tip-scattered signals, leaving the critical lower THz band inaccessible.
+  why_it_failed: Synchrotron-based s-SNOM was limited to frequencies above 9.6 THz
+    due to restrictions in detecting weak tip-scattered signals, leaving the critical
+    lower THz band inaccessible.
   span: s:029
-- approach: Direct measurement of THz dielectric permittivity tensor of α-MoO₃ without ab-initio guidance
+- approach: Direct measurement of THz dielectric permittivity tensor of α-MoO₃ without
+    ab-initio guidance
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The THz dielectric permittivity tensor of α-MoO₃ had never been characterized, making
-    it impossible to predict whether reststrahlen bands with negative permittivity components — a prerequisite
-    for hyperbolic phonon polaritons — existed below 12 THz.
+  why_it_failed: The THz dielectric permittivity tensor of α-MoO₃ had never been characterized,
+    making it impossible to predict whether reststrahlen bands with negative permittivity
+    components — a prerequisite for hyperbolic phonon polaritons — existed below 12
+    THz.
   span: s:007
 operator_interface:
   requires:
-  - A crystalline medium with a biaxial or anisotropic dielectric tensor possessing at least one reststrahlen
-    band (opposite-sign principal permittivity components) in the target frequency range
-  - A high-brightness, narrow-bandwidth tunable source capable of resolving weak near-field signals at
-    the target frequency
-  - Ability to fabricate or select thin crystalline slabs with controlled thickness for dispersion mapping
+  - A crystalline medium with a biaxial or anisotropic dielectric tensor possessing
+    at least one reststrahlen band (opposite-sign principal permittivity components)
+    in the target frequency range
+  - A high-brightness, narrow-bandwidth tunable source capable of resolving weak near-field
+    signals at the target frequency
+  - Ability to fabricate or select thin crystalline slabs with controlled thickness
+    for dispersion mapping
   produces:
-  - Deep-subwavelength confined propagating modes with confinement factors β > 75 and wavelengths down
-    to ~λ₀/600 in the target band
-  - Full dispersion relations (wavelength vs. thickness vs. frequency) extracted via real-space interferometry
-  - Directional, highly anisotropic propagation channels aligned to specific crystal axes
+  - Deep-subwavelength confined propagating modes with confinement factors β > 75
+    and wavelengths down to ~λ₀/600 in the target band
+  - Full dispersion relations (wavelength vs. thickness vs. frequency) extracted via
+    real-space interferometry
+  - Directional, highly anisotropic propagation channels aligned to specific crystal
+    axes
   conflicts_with:
-  - When the target frequency falls outside any reststrahlen band (no negative permittivity component
-    exists, so the isofrequency curve is closed/elliptic and no hyperbolic channel opens)
-  - When the source bandwidth is too broad relative to the narrow reststrahlen band width, causing finite-bandwidth
-    self-interference that obscures dispersion extraction
-  - When slab thickness is too small to support multiple interference fringes, making dispersion extraction
-    unreliable
+  - When the target frequency falls outside any reststrahlen band (no negative permittivity
+    component exists, so the isofrequency curve is closed/elliptic and no hyperbolic
+    channel opens)
+  - When the source bandwidth is too broad relative to the narrow reststrahlen band
+    width, causing finite-bandwidth self-interference that obscures dispersion extraction
+  - When slab thickness is too small to support multiple interference fringes, making
+    dispersion extraction unreliable
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Exploiting a naturally anisotropic medium whose principal permittivity components have
-    opposite signs in a given spectral band to create open hyperbolic isofrequency surfaces, thereby converting
-    freely propagating long-wavelength radiation into deeply subwavelength confined modes with directionally
-    selective propagation channels.
+  abstract_form: 'Exploiting a naturally anisotropic medium whose principal permittivity
+    components have opposite signs in a given spectral band to create open hyperbolic
+    isofrequency surfaces, thereby converting freely propagating long-wavelength radiation
+    into deeply subwavelength confined modes with directionally selective propagation
+    channels.
 
     '
-  before_state: 'A long-wavelength electromagnetic field in free space (or a conventional metallic structure)
-    with no mechanism to confine energy below the diffraction limit at the target frequency; the medium''s
-    dielectric response is either isotropic or its anisotropic bands lie outside the target spectral window.
+  before_state: 'A long-wavelength electromagnetic field in free space (or a conventional
+    metallic structure) with no mechanism to confine energy below the diffraction
+    limit at the target frequency; the medium''s dielectric response is either isotropic
+    or its anisotropic bands lie outside the target spectral window.
 
     '
-  obstacle: 'The target frequency band lacks any known medium with a reststrahlen band (opposite-sign
-    principal permittivities) supporting open hyperbolic isofrequency curves, and available sources lack
-    the spectral brightness to resolve weak near-field signals at these frequencies, leaving the subwavelength
-    confinement regime experimentally inaccessible.
+  obstacle: 'The target frequency band lacks any known medium with a reststrahlen
+    band (opposite-sign principal permittivities) supporting open hyperbolic isofrequency
+    curves, and available sources lack the spectral brightness to resolve weak near-field
+    signals at these frequencies, leaving the subwavelength confinement regime experimentally
+    inaccessible.
 
     '
-  transformation: 'Identify or engineer a crystalline medium whose anisotropic dielectric tensor exhibits
-    a reststrahlen band in the target frequency range (at least one principal component negative, at least
-    one positive), then launch and image confined modes via near-field interferometry to extract dispersion
-    and confinement factors in real space.
+  transformation: 'Identify or engineer a crystalline medium whose anisotropic dielectric
+    tensor exhibits a reststrahlen band in the target frequency range (at least one
+    principal component negative, at least one positive), then launch and image confined
+    modes via near-field interferometry to extract dispersion and confinement factors
+    in real space.
 
     '
-  invariant_exploited: 'The sign structure of the principal permittivity tensor components: when ε_i >
-    0 and ε_j < 0 for orthogonal in-plane axes, the isofrequency curve k_x²/ε_j + k_z²/ε_i = ω²/c² becomes
-    an open hyperbola, permitting arbitrarily large wavevectors (and thus arbitrarily deep subwavelength
-    confinement) for a fixed frequency — a direct consequence of the indefinite metric induced by the
+  invariant_exploited: 'The sign structure of the principal permittivity tensor components:
+    when ε_i > 0 and ε_j < 0 for orthogonal in-plane axes, the isofrequency curve
+    k_x²/ε_j + k_z²/ε_i = ω²/c² becomes an open hyperbola, permitting arbitrarily
+    large wavevectors (and thus arbitrarily deep subwavelength confinement) for a
+    fixed frequency — a direct consequence of the indefinite metric induced by the
     mixed-sign dielectric tensor.
 
     '
-  cost_paid: 'Confinement is restricted to narrow spectral bands (reststrahlen bands are spectrally narrow
-    and inherently lossy); extraction of dispersion requires multiple flake thicknesses and a high-brightness
-    tunable source (e.g., free-electron laser); group velocities drop near band edges, limiting the number
-    of observable interference fringes for thin slabs.
+  cost_paid: 'Confinement is restricted to narrow spectral bands (reststrahlen bands
+    are spectrally narrow and inherently lossy); extraction of dispersion requires
+    multiple flake thicknesses and a high-brightness tunable source (e.g., free-electron
+    laser); group velocities drop near band edges, limiting the number of observable
+    interference fringes for thin slabs.
 
     '
   preconditions:
-  - The medium must possess a biaxial or uniaxial dielectric tensor with at least one reststrahlen band
-    (opposite-sign principal permittivities) overlapping the target frequency range
-  - A source with sufficient spectral brightness and narrow enough bandwidth to resolve near-field interferometric
-    fringes at the target frequency must be available
-  - The crystalline medium must be fabricable into thin slabs (thickness comparable to or below the polariton
-    wavelength) with well-defined crystallographic orientation
+  - The medium must possess a biaxial or uniaxial dielectric tensor with at least
+    one reststrahlen band (opposite-sign principal permittivities) overlapping the
+    target frequency range
+  - A source with sufficient spectral brightness and narrow enough bandwidth to resolve
+    near-field interferometric fringes at the target frequency must be available
+  - The crystalline medium must be fabricable into thin slabs (thickness comparable
+    to or below the polariton wavelength) with well-defined crystallographic orientation
   failure_modes:
-  - If the target frequency lies outside all reststrahlen bands, all principal permittivities share the
-    same sign, the isofrequency curve is elliptic (closed), and no hyperbolic channel exists — confinement
-    reverts to the diffraction limit
-  - If the source bandwidth is comparable to or wider than the reststrahlen band width, finite-bandwidth
-    averaging washes out interference fringes, making dispersion extraction unreliable or impossible
-  - If the slab is too thin relative to the polariton wavelength, fewer than two interference fringes
-    are observable, preventing reliable extraction of propagation length and dispersion slope
+  - If the target frequency lies outside all reststrahlen bands, all principal permittivities
+    share the same sign, the isofrequency curve is elliptic (closed), and no hyperbolic
+    channel exists — confinement reverts to the diffraction limit
+  - If the source bandwidth is comparable to or wider than the reststrahlen band width,
+    finite-bandwidth averaging washes out interference fringes, making dispersion
+    extraction unreliable or impossible
+  - If the slab is too thin relative to the polariton wavelength, fewer than two interference
+    fringes are observable, preventing reliable extraction of propagation length and
+    dispersion slope
 sources:
 - id: ARXIV-2007.06342
   title: Nanoscale-confined Terahertz Polaritons in a van der Waals Crystal
@@ -195,6 +219,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,129 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 00d60b0c1e7c4bf98f08f59e9eb07739e9b953dcdf963a41d4c028aa52e46969
-one_sentence_insight: Hydrostatic pressure compresses interlayer spacing in twisted bilayer graphene,
-  narrowing the flat-band width independently of twist angle and inducing superconductivity at non-magic
-  angles.
-the_trick: Apply hydrostatic pressure to reduce interlayer separation, which increases interlayer hybridization
-  strength and narrows the flat-band bandwidth without changing the twist angle. This decouples bandwidth
-  control from the single geometric knob of twist angle, allowing a device fabricated at 1.27° to recover
-  flat-band correlated physics at ~1.33 GPa.
-counterfactual: Without pressure tuning, correlated phases remain confined to a narrow twist-angle window
-  near 1.1°, making it impossible to independently vary interlayer coupling or systematically improve
-  device homogeneity by choosing larger moiré periods.
+one_sentence_insight: Hydrostatic pressure compresses interlayer spacing in twisted
+  bilayer graphene, narrowing the flat-band width independently of twist angle and
+  inducing superconductivity at non-magic angles.
+the_trick: Apply hydrostatic pressure to reduce interlayer separation, which increases
+  interlayer hybridization strength and narrows the flat-band bandwidth without changing
+  the twist angle. This decouples bandwidth control from the single geometric knob
+  of twist angle, allowing a device fabricated at 1.27° to recover flat-band correlated
+  physics at ~1.33 GPa.
+counterfactual: Without pressure tuning, correlated phases remain confined to a narrow
+  twist-angle window near 1.1°, making it impossible to independently vary interlayer
+  coupling or systematically improve device homogeneity by choosing larger moiré periods.
 enabling_conditions:
-- BN-encapsulated dual-gate device fabricated via tear-and-stack below 180°C to prevent Bernal relaxation
+- BN-encapsulated dual-gate device fabricated via tear-and-stack below 180°C to prevent
+  Bernal relaxation
 - Hydrostatic pressure cell capable of reaching 2.21 GPa uniformly on the device
 - Base temperature of 300 mK to resolve superconducting transitions
-- Theoretical bandwidth-minimum predictions for 1.27° tBLG providing a target pressure window (1.3–1.5
-  GPa)
+- Theoretical bandwidth-minimum predictions for 1.27° tBLG providing a target pressure
+  window (1.3–1.5 GPa)
 problem_structure:
-  objects: 'Twisted bilayer graphene moiré superlattice with two independent bandwidth-tuning parameters:
-    twist angle (momentum-space Dirac-cone mismatch) and interlayer spacing (hybridization strength).'
-  unknown: The pressure-dependent bandwidth map W(θ, d) and the resulting correlated phase diagram as
-    a function of carrier density, displacement field, and hydrostatic pressure.
-  constraints: Twist angle is fixed post-fabrication; interlayer spacing is tunable only via external
-    pressure; charge inhomogeneity and moiré-period spatial variations impose percolation artifacts; displacement
-    field has negligible effect due to strong interlayer hybridization.
-  objective: Identify the pressure at which flat-band width is minimized for a given twist angle, and
-    determine whether superconductivity and correlated insulating states emerge as functions of doping
-    and pressure.
-  regime: Moiré mini-band regime near charge neutrality in encapsulated dual-gated devices at millikelvin
-    temperatures and pressures up to ~2.2 GPa.
-  invariants: Moiré superlattice periodicity scales inversely with twist angle; carrier density per moiré
-    cell (n_s) is fixed by the superlattice unit-cell area; flux quantization in superconducting regions
-    follows Φ₀ = h/2e.
+  objects: 'Twisted bilayer graphene moiré superlattice with two independent bandwidth-tuning
+    parameters: twist angle (momentum-space Dirac-cone mismatch) and interlayer spacing
+    (hybridization strength).'
+  unknown: The pressure-dependent bandwidth map W(θ, d) and the resulting correlated
+    phase diagram as a function of carrier density, displacement field, and hydrostatic
+    pressure.
+  constraints: Twist angle is fixed post-fabrication; interlayer spacing is tunable
+    only via external pressure; charge inhomogeneity and moiré-period spatial variations
+    impose percolation artifacts; displacement field has negligible effect due to
+    strong interlayer hybridization.
+  objective: Identify the pressure at which flat-band width is minimized for a given
+    twist angle, and determine whether superconductivity and correlated insulating
+    states emerge as functions of doping and pressure.
+  regime: Moiré mini-band regime near charge neutrality in encapsulated dual-gated
+    devices at millikelvin temperatures and pressures up to ~2.2 GPa.
+  invariants: Moiré superlattice periodicity scales inversely with twist angle; carrier
+    density per moiré cell (n_s) is fixed by the superlattice unit-cell area; flux
+    quantization in superconducting regions follows Φ₀ = h/2e.
 failed_attempts:
-- approach: Fabricating devices at twist angles away from 1.1° to explore bandwidth dependence
+- approach: Fabricating devices at twist angles away from 1.1° to explore bandwidth
+    dependence
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Devices at non-magic twist angles showed only weakly insulating states at commensurate
-    fillings and no superconductivity because the flat band was too wide for electron correlations to
-    dominate.
+  why_it_failed: Devices at non-magic twist angles showed only weakly insulating states
+    at commensurate fillings and no superconductivity because the flat band was too
+    wide for electron correlations to dominate.
   span: s:019
 - approach: Using displacement field to tune interlayer coupling and superconductivity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The displacement field had little effect on superconductivity due to strong interlayer
-    hybridization, removing it as a viable tuning knob for bandwidth or coupling strength.
+  why_it_failed: The displacement field had little effect on superconductivity due
+    to strong interlayer hybridization, removing it as a viable tuning knob for bandwidth
+    or coupling strength.
   span: s:012
 - approach: Relying on twist angle alone as the bandwidth knob at the magic angle
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Significant charge inhomogeneity and spatial moiré-period variations at 1.1° produced
-    percolating superconducting networks with quantum interference artifacts that masked the intrinsic
-    phase diagram, making it impossible to disentangle disorder effects from intrinsic physics.
+  why_it_failed: Significant charge inhomogeneity and spatial moiré-period variations
+    at 1.1° produced percolating superconducting networks with quantum interference
+    artifacts that masked the intrinsic phase diagram, making it impossible to disentangle
+    disorder effects from intrinsic physics.
   span: s:013
 operator_interface:
   requires:
-  - A bilayer or multilayer system whose interlayer coupling strength depends on interlayer separation
-    distance
-  - A tunable external compression parameter (pressure, strain) that varies interlayer spacing continuously
-    and independently of the intrinsic geometric mismatch (twist angle, lattice mismatch)
-  - A correlated electronic phase whose existence is gated by a bandwidth-to-interaction ratio crossing
-    a threshold
+  - A bilayer or multilayer system whose interlayer coupling strength depends on interlayer
+    separation distance
+  - A tunable external compression parameter (pressure, strain) that varies interlayer
+    spacing continuously and independently of the intrinsic geometric mismatch (twist
+    angle, lattice mismatch)
+  - A correlated electronic phase whose existence is gated by a bandwidth-to-interaction
+    ratio crossing a threshold
   produces:
-  - Continuously tunable bandwidth narrowing at fixed geometric mismatch, enabling access to correlation-driven
-    phases outside the intrinsic parameter window
-  - Improved spatial homogeneity when the compression shifts the system to a larger moiré period, reducing
-    mesoscopic fluctuations
+  - Continuously tunable bandwidth narrowing at fixed geometric mismatch, enabling
+    access to correlation-driven phases outside the intrinsic parameter window
+  - Improved spatial homogeneity when the compression shifts the system to a larger
+    moiré period, reducing mesoscopic fluctuations
   conflicts_with:
-  - Compression beyond the optimal bandwidth window degrades the correlated phase (T_c diminishes past
-    the bandwidth minimum)
-  - Systems where interlayer coupling is dominated by rigid covalent bonding insensitive to sub-Ångström
-    spacing changes
+  - Compression beyond the optimal bandwidth window degrades the correlated phase
+    (T_c diminishes past the bandwidth minimum)
+  - Systems where interlayer coupling is dominated by rigid covalent bonding insensitive
+    to sub-Ångström spacing changes
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Apply isotropic external compression to reduce the separation between two coupled subsystems,
-    thereby increasing their inter-subsystem hybridization strength and narrowing the bandwidth of the
-    resulting flat band, decoupling bandwidth control from the intrinsic geometric mismatch parameter.
+  abstract_form: 'Apply isotropic external compression to reduce the separation between
+    two coupled subsystems, thereby increasing their inter-subsystem hybridization
+    strength and narrowing the bandwidth of the resulting flat band, decoupling bandwidth
+    control from the intrinsic geometric mismatch parameter.
 
     '
-  before_state: 'Two coupled subsystems with a fixed geometric mismatch (angular or lattice) that places
-    the hybridized band width above the correlation threshold, preventing emergent ordered phases; bandwidth
-    is controllable only through the geometric mismatch parameter, which is fixed post-fabrication.
+  before_state: 'Two coupled subsystems with a fixed geometric mismatch (angular or
+    lattice) that places the hybridized band width above the correlation threshold,
+    preventing emergent ordered phases; bandwidth is controllable only through the
+    geometric mismatch parameter, which is fixed post-fabrication.
 
     '
-  obstacle: 'The bandwidth of the hybridized flat band depends on two independent parameters — geometric
-    mismatch and interlayer coupling strength — but only the geometric mismatch was experimentally accessible
-    post-fabrication, confining correlated phases to a narrow window of mismatch values and preventing
-    systematic bandwidth exploration or homogeneity improvement.
+  obstacle: 'The bandwidth of the hybridized flat band depends on two independent
+    parameters — geometric mismatch and interlayer coupling strength — but only the
+    geometric mismatch was experimentally accessible post-fabrication, confining correlated
+    phases to a narrow window of mismatch values and preventing systematic bandwidth
+    exploration or homogeneity improvement.
 
     '
-  transformation: 'Apply hydrostatic pressure to uniformly compress the interlayer separation, increasing
-    interlayer hopping amplitudes and thereby narrowing the flat-band bandwidth at fixed twist angle,
-    until the bandwidth-to-interaction ratio crosses the threshold for correlated insulating and superconducting
-    phases.
+  transformation: 'Apply hydrostatic pressure to uniformly compress the interlayer
+    separation, increasing interlayer hopping amplitudes and thereby narrowing the
+    flat-band bandwidth at fixed twist angle, until the bandwidth-to-interaction ratio
+    crosses the threshold for correlated insulating and superconducting phases.
 
     '
-  invariant_exploited: 'The interlayer hybridization strength scales inversely with interlayer distance
-    (exponentially for tunneling through a barrier), providing a continuous, independently tunable knob
-    on bandwidth that is orthogonal to the geometric mismatch parameter; the two-parameter bandwidth landscape
-    has a minimum along the pressure axis at each fixed twist angle.
+  invariant_exploited: 'The interlayer hybridization strength scales inversely with
+    interlayer distance (exponentially for tunneling through a barrier), providing
+    a continuous, independently tunable knob on bandwidth that is orthogonal to the
+    geometric mismatch parameter; the two-parameter bandwidth landscape has a minimum
+    along the pressure axis at each fixed twist angle.
 
     '
-  cost_paid: 'Requires a pressure cell compatible with electrical transport measurements; T_c is non-monotonic
-    in pressure with a narrow optimal window (~1.3–1.5 GPa for 1.27°); electron-doped superconducting
-    pocket has much lower T_c, limiting exploration; pressure medium may introduce non-hydrostatic strain
-    and disorder.
+  cost_paid: 'Requires a pressure cell compatible with electrical transport measurements;
+    T_c is non-monotonic in pressure with a narrow optimal window (~1.3–1.5 GPa for
+    1.27°); electron-doped superconducting pocket has much lower T_c, limiting exploration;
+    pressure medium may introduce non-hydrostatic strain and disorder.
 
     '
   preconditions:
-  - Interlayer coupling must be sensitive to sub-Ångström changes in interlayer separation (van der Waals
-    or weakly bonded interfaces)
-  - The system must possess a geometric mismatch parameter that sets a moiré or superlattice period, producing
-    flat bands via zone folding
-  - Device fabrication must tolerate pressures up to ~2 GPa without structural relaxation or delamination
-  - Base temperature must be low enough to resolve the emergent T_c (typically < 5 K)
+  - Interlayer coupling must be sensitive to sub-Ångström changes in interlayer separation
+    (van der Waals or weakly bonded interfaces)
+  - The system must possess a geometric mismatch parameter that sets a moiré or superlattice
+    period, producing flat bands via zone folding
+  - Device fabrication must tolerate pressures up to ~2 GPa without structural relaxation
+    or delamination
+  - Base temperature must be low enough to resolve the emergent T_c (typically < 5
+    K)
   failure_modes:
-  - Over-compression beyond the bandwidth minimum widens the band again or induces structural transitions,
-    destroying the correlated phase
-  - Non-hydrostatic strain components break rotational symmetry of the moiré pattern, introducing anisotropic
-    disorder that masks intrinsic physics
-  - If the geometric mismatch is already at the intrinsic optimum, pressure provides no additional bandwidth
-    reduction and may only add strain disorder
-  - At very large twist angles, the moiré Brillouin zone becomes too large for the flat band to remain
-    isolated from remote bands even under compression
+  - Over-compression beyond the bandwidth minimum widens the band again or induces
+    structural transitions, destroying the correlated phase
+  - Non-hydrostatic strain components break rotational symmetry of the moiré pattern,
+    introducing anisotropic disorder that masks intrinsic physics
+  - If the geometric mismatch is already at the intrinsic optimum, pressure provides
+    no additional bandwidth reduction and may only add strain disorder
+  - At very large twist angles, the moiré Brillouin zone becomes too large for the
+    flat band to remain isolated from remote bands even under compression
 sources:
 - id: ARXIV-1808.07865
   title: Tuning superconductivity in twisted bilayer graphene
@@ -181,6 +196,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

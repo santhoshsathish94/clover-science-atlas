@@ -12,155 +12,181 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c623e490e0c5db9c68239484f9346df5898ad0fe45b3f527759978c8ea8af0ee
-one_sentence_insight: A chelating directing group tethers a rhodium catalyst to a specific nearby C–H
-  bond, converting inherently unselective bond activation into a regioselective, high-yielding transformation.
-the_trick: A heteroatom directing group (e.g., an imine nitrogen) coordinates to the rhodium center, forming
-  a metallacyclic intermediate that locks the metal adjacent to the target C–H bond. This chelation both
-  positions the metal for selective C–H cleavage and thermodynamically stabilizes the rate-limiting reductive
-  elimination step, lowering its activation barrier by roughly 5 kcal/mol and yielding a ~5000× rate enhancement
-  at room temperature. Electron-donating phosphine ligands and electron-withdrawing substrate substituents
-  further tune the metal's electron density to accelerate reductive elimination.
-counterfactual: Without chelation control, C–H activation is governed solely by inherent substrate stereoelectronics,
-  producing poor regioselectivity and restricting productive couplings to linear, α-olefin partners only.
-  The reductive elimination step from an unstabilized rhodium intermediate becomes prohibitively slow,
-  stalling the catalytic cycle before any new C–C bond forms.
+one_sentence_insight: A chelating directing group tethers a rhodium catalyst to a
+  specific nearby C–H bond, converting inherently unselective bond activation into
+  a regioselective, high-yielding transformation.
+the_trick: A heteroatom directing group (e.g., an imine nitrogen) coordinates to the
+  rhodium center, forming a metallacyclic intermediate that locks the metal adjacent
+  to the target C–H bond. This chelation both positions the metal for selective C–H
+  cleavage and thermodynamically stabilizes the rate-limiting reductive elimination
+  step, lowering its activation barrier by roughly 5 kcal/mol and yielding a ~5000×
+  rate enhancement at room temperature. Electron-donating phosphine ligands and electron-withdrawing
+  substrate substituents further tune the metal's electron density to accelerate reductive
+  elimination.
+counterfactual: Without chelation control, C–H activation is governed solely by inherent
+  substrate stereoelectronics, producing poor regioselectivity and restricting productive
+  couplings to linear, α-olefin partners only. The reductive elimination step from
+  an unstabilized rhodium intermediate becomes prohibitively slow, stalling the catalytic
+  cycle before any new C–C bond forms.
 enabling_conditions:
-- A heteroatom directing group (imine, carbonyl, or similar) positioned to form a 5- or 6-membered metallacycle
-  with rhodium
-- Rh catalyst in either Rh(I) or Rh(III) oxidation state with appropriate ancillary ligands (electron-donating
-  phosphines for Rh(I); Cp* with AgSbF6 for Rh(III))
-- Coupling partner (olefin, alkyne, imine, or isocyanate) capable of coordinating and inserting into the
-  Rh–C or Rh–H bond
-- Substrate electronic tuning (e.g., electron-withdrawing CF3 groups) to lower the reductive elimination
-  barrier when needed
+- A heteroatom directing group (imine, carbonyl, or similar) positioned to form a
+  5- or 6-membered metallacycle with rhodium
+- Rh catalyst in either Rh(I) or Rh(III) oxidation state with appropriate ancillary
+  ligands (electron-donating phosphines for Rh(I); Cp* with AgSbF6 for Rh(III))
+- Coupling partner (olefin, alkyne, imine, or isocyanate) capable of coordinating
+  and inserting into the Rh–C or Rh–H bond
+- Substrate electronic tuning (e.g., electron-withdrawing CF3 groups) to lower the
+  reductive elimination barrier when needed
 problem_structure:
-  objects: A substrate molecule containing multiple C–H bonds and a heteroatom-bearing directing group,
-    a rhodium catalyst center with ancillary ligands, and an unsaturated coupling partner (olefin, alkyne,
-    or polarized π-bond).
-  unknown: Which specific C–H bond is activated and functionalized, and the regio- and stereochemical
-    outcome of the resulting C–C bond formation.
-  constraints: The directing group must form a metallacyclic intermediate of feasible ring size (typically
-    5- or 6-membered). The C–H activation step is reversible. Reductive elimination from the Rh intermediate
-    is rate-limiting and requires thermodynamic stabilization by chelation. Steric bulk at the coupling
-    partner can block migratory insertion.
-  objective: Maximize regioselective C–H functionalization yield and scope across diverse substrates while
-    maintaining functional group tolerance and, where possible, enantioselectivity.
-  regime: Condensed-phase organometallic catalysis at moderate temperatures (typically 25–140 °C) with
-    stoichiometric or catalytic coupling partners; operates under kinetic control for C–H activation and
-    thermodynamic control for reversible metallacycle formation.
-  invariants: The directing group remains covalently bound to the substrate throughout the catalytic cycle.
-    The rhodium oxidation state cycles between I/III (or remains constant within a given pathway). The
-    metallacyclic intermediate geometry is dictated by the tether length between the directing group and
-    the target C–H bond.
+  objects: A substrate molecule containing multiple C–H bonds and a heteroatom-bearing
+    directing group, a rhodium catalyst center with ancillary ligands, and an unsaturated
+    coupling partner (olefin, alkyne, or polarized π-bond).
+  unknown: Which specific C–H bond is activated and functionalized, and the regio-
+    and stereochemical outcome of the resulting C–C bond formation.
+  constraints: The directing group must form a metallacyclic intermediate of feasible
+    ring size (typically 5- or 6-membered). The C–H activation step is reversible.
+    Reductive elimination from the Rh intermediate is rate-limiting and requires thermodynamic
+    stabilization by chelation. Steric bulk at the coupling partner can block migratory
+    insertion.
+  objective: Maximize regioselective C–H functionalization yield and scope across
+    diverse substrates while maintaining functional group tolerance and, where possible,
+    enantioselectivity.
+  regime: Condensed-phase organometallic catalysis at moderate temperatures (typically
+    25–140 °C) with stoichiometric or catalytic coupling partners; operates under
+    kinetic control for C–H activation and thermodynamic control for reversible metallacycle
+    formation.
+  invariants: The directing group remains covalently bound to the substrate throughout
+    the catalytic cycle. The rhodium oxidation state cycles between I/III (or remains
+    constant within a given pathway). The metallacyclic intermediate geometry is dictated
+    by the tether length between the directing group and the target C–H bond.
 failed_attempts:
-- approach: Wilkinson's catalyst with imine directing groups for C–H alkylations using only monosubstituted
-    terminal olefins
+- approach: Wilkinson's catalyst with imine directing groups for C–H alkylations using
+    only monosubstituted terminal olefins
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Wilkinson's catalyst was restricted to monosubstituted terminal olefins as coupling partners,
-    severely limiting substrate scope; more substituted olefins failed to react, making the method inapplicable
-    to complex or branched substrates.
+  why_it_failed: Wilkinson's catalyst was restricted to monosubstituted terminal olefins
+    as coupling partners, severely limiting substrate scope; more substituted olefins
+    failed to react, making the method inapplicable to complex or branched substrates.
   span: s:008
-- approach: Enantioselective Rh-catalyzed C–H alkylation relying on linear α-olefins for stereocontrol
+- approach: Enantioselective Rh-catalyzed C–H alkylation relying on linear α-olefins
+    for stereocontrol
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Efficient reactivity was observed only with linear, α-olefins, making stereocontrol nearly
-    impossible with more complex or substituted substrates and leaving enantioselective C–H functionalization
-    largely unexplored.
+  why_it_failed: Efficient reactivity was observed only with linear, α-olefins, making
+    stereocontrol nearly impossible with more complex or substituted substrates and
+    leaving enantioselective C–H functionalization largely unexplored.
   span: s:011
-- approach: Rh(I)-catalyzed coupling with polarized π-bonds such as imines via Rh–H insertion
+- approach: Rh(I)-catalyzed coupling with polarized π-bonds such as imines via Rh–H
+    insertion
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Insertion of an imine into the Rh–H bond occurred with the wrong regiochemical orientation,
-    preventing formation of the desired C–C bond and producing an unproductive or reversed insertion product.
+  why_it_failed: Insertion of an imine into the Rh–H bond occurred with the wrong
+    regiochemical orientation, preventing formation of the desired C–C bond and producing
+    an unproductive or reversed insertion product.
   span: s:036
-- approach: Olefin C–H functionalization using leading chelating moieties (imines, carbonyls) as directing
-    groups
+- approach: Olefin C–H functionalization using leading chelating moieties (imines,
+    carbonyls) as directing groups
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Leading chelating moieties activated pendant olefins toward unwanted side reactions such
-    as conjugate addition and polymerization, making olefin C–H functionalization underexplored and practically
-    inaccessible under these conditions.
+  why_it_failed: Leading chelating moieties activated pendant olefins toward unwanted
+    side reactions such as conjugate addition and polymerization, making olefin C–H
+    functionalization underexplored and practically inaccessible under these conditions.
   span: s:019
-- approach: Rh-catalyzed C–H alkylation without stabilization of the rate-limiting reductive elimination
-    intermediate
+- approach: Rh-catalyzed C–H alkylation without stabilization of the rate-limiting
+    reductive elimination intermediate
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The rate-limiting reductive elimination step from the rhodium intermediate stalled without
-    chelation-based stabilization, leaving the catalytic cycle incomplete and conversions low.
+  why_it_failed: The rate-limiting reductive elimination step from the rhodium intermediate
+    stalled without chelation-based stabilization, leaving the catalytic cycle incomplete
+    and conversions low.
   span: s:007
 operator_interface:
   requires:
-  - A substrate bearing a heteroatom-capable site at a fixed geometric distance from the target bond
+  - A substrate bearing a heteroatom-capable site at a fixed geometric distance from
+    the target bond
   - A catalytic center capable of reversible coordination to that heteroatom
-  - An unsaturated coupling partner (or electrophilic trap) accessible after metallacycle formation
+  - An unsaturated coupling partner (or electrophilic trap) accessible after metallacycle
+    formation
   produces:
-  - Regioselective transformation at exactly one target bond, with predictable site identity
+  - Regioselective transformation at exactly one target bond, with predictable site
+    identity
   - A stabilized intermediate whose rate-limiting step barrier is lowered by chelation
   conflicts_with:
-  - Substrates lacking any heteroatom within metallacycle-forming distance of the target bond
-  - Coupling partners whose steric bulk blocks migratory insertion into the metallacyclic intermediate
-  - Substrates where the chelation-stabilized intermediate is thermodynamically trapped (reversible equilibrium
-    stalls turnover)
+  - Substrates lacking any heteroatom within metallacycle-forming distance of the
+    target bond
+  - Coupling partners whose steric bulk blocks migratory insertion into the metallacyclic
+    intermediate
+  - Substrates where the chelation-stabilized intermediate is thermodynamically trapped
+    (reversible equilibrium stalls turnover)
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A tethered auxiliary coordinates a reactive center to a specific adjacent site, converting
-    an inherently unselective multi-site transformation into a single-site selective one by geometrically
-    constraining the reactive intermediate to a fixed ring topology.
+  abstract_form: 'A tethered auxiliary coordinates a reactive center to a specific
+    adjacent site, converting an inherently unselective multi-site transformation
+    into a single-site selective one by geometrically constraining the reactive intermediate
+    to a fixed ring topology.
 
     '
-  before_state: 'A molecular substrate with many chemically similar reactive bonds distributed across
-    its structure, and a catalytic center that can interact with any of them with comparable probability,
-    yielding a broad, unselective mixture of products.
+  before_state: 'A molecular substrate with many chemically similar reactive bonds
+    distributed across its structure, and a catalytic center that can interact with
+    any of them with comparable probability, yielding a broad, unselective mixture
+    of products.
 
     '
-  obstacle: 'The reactive center cannot intrinsically distinguish among many similar bonds; without geometric
-    constraint, the activation barrier differences between competing sites are negligible, and the rate-limiting
-    step of the productive pathway has a prohibitively high intrinsic barrier.
+  obstacle: 'The reactive center cannot intrinsically distinguish among many similar
+    bonds; without geometric constraint, the activation barrier differences between
+    competing sites are negligible, and the rate-limiting step of the productive pathway
+    has a prohibitively high intrinsic barrier.
 
     '
-  transformation: 'Introduce a heteroatom-bearing directing group at a fixed topological distance from
-    the target bond. The directing group coordinates the reactive center, enforcing formation of a metallacyclic
-    (or analogous cyclic) intermediate that geometrically isolates one bond for activation. The ring constraint
-    simultaneously lowers the barrier of the rate-limiting step (reductive elimination or equivalent)
-    by stabilizing the transition state through chelation, and orients any subsequent insertion step to
-    enforce correct regiochemistry.
+  transformation: 'Introduce a heteroatom-bearing directing group at a fixed topological
+    distance from the target bond. The directing group coordinates the reactive center,
+    enforcing formation of a metallacyclic (or analogous cyclic) intermediate that
+    geometrically isolates one bond for activation. The ring constraint simultaneously
+    lowers the barrier of the rate-limiting step (reductive elimination or equivalent)
+    by stabilizing the transition state through chelation, and orients any subsequent
+    insertion step to enforce correct regiochemistry.
 
     '
-  invariant_exploited: 'Geometric proximity enforced by covalent tethering: the ring size of the metallacyclic
-    intermediate (typically 5-membered) fixes which bond is adjacent to the reactive center, making site-selectivity
-    a consequence of molecular topology rather than electronic discrimination. The chelate effect provides
-    thermodynamic stabilization of the cyclic intermediate, lowering the activation barrier for the rate-limiting
-    step by an amount that scales exponentially with the stabilization energy.
+  invariant_exploited: 'Geometric proximity enforced by covalent tethering: the ring
+    size of the metallacyclic intermediate (typically 5-membered) fixes which bond
+    is adjacent to the reactive center, making site-selectivity a consequence of molecular
+    topology rather than electronic discrimination. The chelate effect provides thermodynamic
+    stabilization of the cyclic intermediate, lowering the activation barrier for
+    the rate-limiting step by an amount that scales exponentially with the stabilization
+    energy.
 
     '
-  cost_paid: 'A directing group must be pre-installed on (or reversibly attached to) the substrate, adding
-    synthetic steps; the ring-size constraint limits which bonds are accessible (only those at the correct
-    topological distance); highly substituted coupling partners may be sterically excluded from the constrained
-    geometry; the chelation stabilization can be reversible, allowing product re-equilibration and reduced
-    yields under thermodynamic control.
+  cost_paid: 'A directing group must be pre-installed on (or reversibly attached to)
+    the substrate, adding synthetic steps; the ring-size constraint limits which bonds
+    are accessible (only those at the correct topological distance); highly substituted
+    coupling partners may be sterically excluded from the constrained geometry; the
+    chelation stabilization can be reversible, allowing product re-equilibration and
+    reduced yields under thermodynamic control.
 
     '
   preconditions:
-  - A heteroatom-capable directing group must be positionable at a fixed distance (typically 2–3 bonds)
-    from the target reactive site
-  - The reactive center must be able to reversibly coordinate to the directing group without irreversible
-    deactivation
-  - The coupling partner must be small enough to access the coordination sphere of the metallacyclic intermediate
-  - The rate-limiting step must benefit from chelation-based transition-state stabilization (i.e., the
-    barrier must be sensitive to electronic or geometric perturbation at the metal center)
+  - A heteroatom-capable directing group must be positionable at a fixed distance
+    (typically 2–3 bonds) from the target reactive site
+  - The reactive center must be able to reversibly coordinate to the directing group
+    without irreversible deactivation
+  - The coupling partner must be small enough to access the coordination sphere of
+    the metallacyclic intermediate
+  - The rate-limiting step must benefit from chelation-based transition-state stabilization
+    (i.e., the barrier must be sensitive to electronic or geometric perturbation at
+    the metal center)
   failure_modes:
-  - No heteroatom exists within the geometric window required for metallacycle formation, leaving the
-    reactive center unconstrained and unselective
-  - Steric bulk on the coupling partner prevents migratory insertion into the metallacyclic intermediate,
-    stalling the cycle
-  - Electron-rich substituents on the substrate raise the reductive-elimination barrier, negating the
-    chelation-based stabilization and shutting down turnover
-  - The chelation-stabilized intermediate is too thermodynamically stable (or the product-forming step
-    is reversible), causing the system to equilibrate back to starting material rather than proceeding
-    to product
-  - Ring-strain constraints in the cyclic intermediate prevent downstream cascade steps (e.g., electrocyclization)
-    from proceeding, leading to decomposition of the trapped intermediate
+  - No heteroatom exists within the geometric window required for metallacycle formation,
+    leaving the reactive center unconstrained and unselective
+  - Steric bulk on the coupling partner prevents migratory insertion into the metallacyclic
+    intermediate, stalling the cycle
+  - Electron-rich substituents on the substrate raise the reductive-elimination barrier,
+    negating the chelation-based stabilization and shutting down turnover
+  - The chelation-stabilized intermediate is too thermodynamically stable (or the
+    product-forming step is reversible), causing the system to equilibrate back to
+    starting material rather than proceeding to product
+  - Ring-strain constraints in the cyclic intermediate prevent downstream cascade
+    steps (e.g., electrocyclization) from proceeding, leading to decomposition of
+    the trapped intermediate
 sources:
 - id: PMC-3307943
   title: Rhodium Catalyzed Chelation-Assisted C–H Bond Functionalization Reactions
@@ -208,6 +234,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

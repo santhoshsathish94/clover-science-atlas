@@ -12,142 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b525e205a43c091188d9d3a1aa509cf27b2ea19fd817188ca7395a60c7c408a8
-one_sentence_insight: PropBank replaces universal thematic roles with verb-specific numbered argument
-  slots layered onto existing syntactic trees, enabling scalable, theory-neutral semantic role annotation.
-the_trick: Instead of committing to a single linguistic theory of theta-roles (Agent, Patient, Theme,
-  etc.), PropBank assigns each verb's arguments numbered slots (Arg0, Arg1, …) whose mapping to any theoretical
-  framework is deferred post hoc. Annotators only need to decide which syntactic node fills which numbered
-  slot for each verb's frameset, sidestepping the interannotator disagreement that fine-grained theoretical
+one_sentence_insight: PropBank replaces universal thematic roles with verb-specific
+  numbered argument slots layered onto existing syntactic trees, enabling scalable,
+  theory-neutral semantic role annotation.
+the_trick: Instead of committing to a single linguistic theory of theta-roles (Agent,
+  Patient, Theme, etc.), PropBank assigns each verb's arguments numbered slots (Arg0,
+  Arg1, …) whose mapping to any theoretical framework is deferred post hoc. Annotators
+  only need to decide which syntactic node fills which numbered slot for each verb's
+  frameset, sidestepping the interannotator disagreement that fine-grained theoretical
   distinctions would cause.
-counterfactual: Without theory-neutral numbering, annotators would have to agree on a universal set of
-  semantic or thematic roles covering all predicate types—a task the paper explicitly calls out as too
-  difficult, which is precisely why PropBank defines roles on a verb-by-verb basis.
+counterfactual: Without theory-neutral numbering, annotators would have to agree on
+  a universal set of semantic or thematic roles covering all predicate types—a task
+  the paper explicitly calls out as too difficult, which is precisely why PropBank
+  defines roles on a verb-by-verb basis.
 enabling_conditions:
-- Existing Penn Treebank syntactic parses provide the structural substrate onto which semantic roles are
-  layered, eliminating the need for new parsing.
-- Verb-specific framesets with numbered slots reduce the annotation decision to a local, per-verb judgment
-  rather than a global theoretical commitment.
-- Polysemous verbs receive multiple framesets (averaging 1.36 per verb), allowing genuinely different
-  meanings to be distinguished without forcing a single role taxonomy.
-- Interannotator agreement is measured by splitting role identification from role classification, yielding
-  honest reliability estimates (94% on frameset assignment).
+- Existing Penn Treebank syntactic parses provide the structural substrate onto which
+  semantic roles are layered, eliminating the need for new parsing.
+- Verb-specific framesets with numbered slots reduce the annotation decision to a
+  local, per-verb judgment rather than a global theoretical commitment.
+- Polysemous verbs receive multiple framesets (averaging 1.36 per verb), allowing
+  genuinely different meanings to be distinguished without forcing a single role taxonomy.
+- Interannotator agreement is measured by splitting role identification from role
+  classification, yielding honest reliability estimates (94% on frameset assignment).
 problem_structure:
-  objects: Syntactic parse trees from the Penn Treebank, each containing a predicate (verb) and its surrounding
-    constituents (noun phrases, prepositional phrases, adverbials) as labeled nodes in a hierarchical
-    structure.
-  unknown: A mapping from each syntactic node in a sentence to a numbered semantic role slot (Arg0, Arg1,
-    …, ArgM-*) for the governing predicate, plus a frameset identifier for polysemous verbs.
-  constraints: Roles are defined per verb frameset, not globally; causative/inchoative alternations share
-    a single frameset; the annotation is shallow (no coreference, quantification, or discourse-level phenomena);
-    every verb instance in the corpus must receive a label.
-  objective: Maximize interannotator agreement on role assignment while achieving broad coverage of all
-    verb instances, enabling downstream statistical parsers and information extraction systems to learn
-    predicate-argument structure from data.
-  regime: 'Corpus-scale annotation regime: over 3,300 distinct verbs and roughly 4,500 framesets across
-    a fixed treebank of English sentences, with annotation quality measured by Cohen''s kappa on held-out
-    pairs.'
-  invariants: Arg0 tends to correspond to a prototypical Agent and Arg1 to a prototypical Patient/Theme
-    across verbs, but higher-numbered arguments have no consistent cross-verb generalization; the numbered-slot
-    scheme itself is invariant to any particular theoretical framework.
+  objects: Syntactic parse trees from the Penn Treebank, each containing a predicate
+    (verb) and its surrounding constituents (noun phrases, prepositional phrases,
+    adverbials) as labeled nodes in a hierarchical structure.
+  unknown: A mapping from each syntactic node in a sentence to a numbered semantic
+    role slot (Arg0, Arg1, …, ArgM-*) for the governing predicate, plus a frameset
+    identifier for polysemous verbs.
+  constraints: Roles are defined per verb frameset, not globally; causative/inchoative
+    alternations share a single frameset; the annotation is shallow (no coreference,
+    quantification, or discourse-level phenomena); every verb instance in the corpus
+    must receive a label.
+  objective: Maximize interannotator agreement on role assignment while achieving
+    broad coverage of all verb instances, enabling downstream statistical parsers
+    and information extraction systems to learn predicate-argument structure from
+    data.
+  regime: 'Corpus-scale annotation regime: over 3,300 distinct verbs and roughly 4,500
+    framesets across a fixed treebank of English sentences, with annotation quality
+    measured by Cohen''s kappa on held-out pairs.'
+  invariants: Arg0 tends to correspond to a prototypical Agent and Arg1 to a prototypical
+    Patient/Theme across verbs, but higher-numbered arguments have no consistent cross-verb
+    generalization; the numbered-slot scheme itself is invariant to any particular
+    theoretical framework.
 failed_attempts:
-- approach: Universal thematic role schemes (Levin verb classes, VerbNet) requiring annotators to assign
-    fine-grained theoretical labels like Agent, Patient, Theme, Experiencer.
+- approach: Universal thematic role schemes (Levin verb classes, VerbNet) requiring
+    annotators to assign fine-grained theoretical labels like Agent, Patient, Theme,
+    Experiencer.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These frameworks were designed for linguistic theory, not scalable corpus annotation;
-    any scheme requiring annotators to commit to fine-grained theoretical distinctions would suffer from
-    low interannotator agreement and would not scale to cover every verb in a large corpus.
+  why_it_failed: These frameworks were designed for linguistic theory, not scalable
+    corpus annotation; any scheme requiring annotators to commit to fine-grained theoretical
+    distinctions would suffer from low interannotator agreement and would not scale
+    to cover every verb in a large corpus.
   span: s:005
-- approach: FrameNet's frame-by-frame methodology, choosing a semantic frame, defining its elements, listing
-    lexical predicates, and annotating example sentences from the British National Corpus.
+- approach: FrameNet's frame-by-frame methodology, choosing a semantic frame, defining
+    its elements, listing lexical predicates, and annotating example sentences from
+    the British National Corpus.
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: FrameNet was not tied to existing syntactic treebanks and covered nouns and adjectives
-    alongside verbs, making it a much larger undertaking that could not leverage the already-annotated
-    Penn Treebank structures.
+  why_it_failed: FrameNet was not tied to existing syntactic treebanks and covered
+    nouns and adjectives alongside verbs, making it a much larger undertaking that
+    could not leverage the already-annotated Penn Treebank structures.
   span: s:018
-- approach: Domain-specific information extraction systems trained on narrow corpora (e.g., corporate
-    acquisitions or terrorist events) without a domain-independent semantic resource.
+- approach: Domain-specific information extraction systems trained on narrow corpora
+    (e.g., corporate acquisitions or terrorist events) without a domain-independent
+    semantic resource.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These systems lacked a broad, domain-independent semantic resource for predicate-argument
-    structure, making it impossible to compute representative statistics about how semantic roles map
-    to syntactic positions across the language.
+  why_it_failed: These systems lacked a broad, domain-independent semantic resource
+    for predicate-argument structure, making it impossible to compute representative
+    statistics about how semantic roles map to syntactic positions across the language.
   span: s:003
 operator_interface:
   requires:
-  - A corpus with existing syntactic or structural annotations (parse trees or equivalent) onto which
-    semantic roles can be layered
-  - A finite enumerable set of predicate types (e.g., verbs) each admitting a manageable number of distinct
-    senses
-  - Annotators who can judge which structural nodes fill which numbered slots without committing to a
-    single theoretical framework
+  - A corpus with existing syntactic or structural annotations (parse trees or equivalent)
+    onto which semantic roles can be layered
+  - A finite enumerable set of predicate types (e.g., verbs) each admitting a manageable
+    number of distinct senses
+  - Annotators who can judge which structural nodes fill which numbered slots without
+    committing to a single theoretical framework
   produces:
-  - A broad-coverage, shallow semantic role annotation for every predicate instance in the corpus, with
-    verb-specific numbered argument slots and frameset assignments
-  - Theory-neutral role labels that can be post-hoc mapped onto any theoretical framework without re-annotation
+  - A broad-coverage, shallow semantic role annotation for every predicate instance
+    in the corpus, with verb-specific numbered argument slots and frameset assignments
+  - Theory-neutral role labels that can be post-hoc mapped onto any theoretical framework
+    without re-annotation
   - Measurable interannotator agreement via split identification/classification kappa
   conflicts_with:
-  - Tasks requiring deep discourse-level or cross-clause semantic structure (coreference, quantifier scope)
-    beyond the shallow single-predicate scope
-  - Domains where predicates are non-verbal (nouns, adjectives) and the verb-only frameset scheme does
-    not extend
-  - Settings requiring a single universal semantic role inventory rather than per-predicate-type role
-    definitions
+  - Tasks requiring deep discourse-level or cross-clause semantic structure (coreference,
+    quantifier scope) beyond the shallow single-predicate scope
+  - Domains where predicates are non-verbal (nouns, adjectives) and the verb-only
+    frameset scheme does not extend
+  - Settings requiring a single universal semantic role inventory rather than per-predicate-type
+    role definitions
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a single universal labeling scheme over a heterogeneous predicate space with
-    a family of per-predicate-type numbered slot schemes, each defined independently and layered onto
-    an existing structural annotation, thereby reducing the annotation problem from "agree on a universal
-    semantic ontology" to "independently label each type''s slots."
+  abstract_form: 'Replace a single universal labeling scheme over a heterogeneous
+    predicate space with a family of per-predicate-type numbered slot schemes, each
+    defined independently and layered onto an existing structural annotation, thereby
+    reducing the annotation problem from "agree on a universal semantic ontology"
+    to "independently label each type''s slots."
 
     '
-  before_state: 'A corpus with structural (syntactic) annotations but no semantic role information; a
-    heterogeneous set of predicate types whose arguments play fundamentally different semantic functions;
-    no agreed-upon universal set of semantic role labels that annotators can reliably apply across all
-    predicate types.
+  before_state: 'A corpus with structural (syntactic) annotations but no semantic
+    role information; a heterogeneous set of predicate types whose arguments play
+    fundamentally different semantic functions; no agreed-upon universal set of semantic
+    role labels that annotators can reliably apply across all predicate types.
 
     '
-  obstacle: 'Defining a single universal inventory of semantic roles covering all predicate types is intractable—any
-    fine-grained theoretical distinction (e.g., Agent vs. Experiencer) yields low interannotator agreement
-    and cannot scale to broad corpus coverage, while coarse universal labels lose the distinctions needed
+  obstacle: 'Defining a single universal inventory of semantic roles covering all
+    predicate types is intractable—any fine-grained theoretical distinction (e.g.,
+    Agent vs. Experiencer) yields low interannotator agreement and cannot scale to
+    broad corpus coverage, while coarse universal labels lose the distinctions needed
     for downstream tasks.
 
     '
-  transformation: 'Decompose the universal labeling problem into per-predicate-type framesets, each with
-    numbered argument slots (Arg0, Arg1, …) whose mapping to any theoretical framework is left open; annotate
-    each predicate instance by selecting which structural nodes fill which numbered slots within its frameset;
-    measure agreement by splitting role identification from role classification.
+  transformation: 'Decompose the universal labeling problem into per-predicate-type
+    framesets, each with numbered argument slots (Arg0, Arg1, …) whose mapping to
+    any theoretical framework is left open; annotate each predicate instance by selecting
+    which structural nodes fill which numbered slots within its frameset; measure
+    agreement by splitting role identification from role classification.
 
     '
-  invariant_exploited: 'The observation that while semantic roles are not generalizable across predicate
-    types, they ARE generalizable within a single predicate type''s frameset—so the invariant is per-type
-    argument structure, not cross-type role identity. Numbered slots are theory-neutral, so the same annotation
-    supports mapping to multiple theoretical frameworks post hoc.
+  invariant_exploited: 'The observation that while semantic roles are not generalizable
+    across predicate types, they ARE generalizable within a single predicate type''s
+    frameset—so the invariant is per-type argument structure, not cross-type role
+    identity. Numbered slots are theory-neutral, so the same annotation supports mapping
+    to multiple theoretical frameworks post hoc.
 
     '
-  cost_paid: 'Loss of cross-predicate-type comparability (Arg0 for one verb is not semantically equivalent
-    to Arg0 for another); shallow scope excludes coreference, quantification, and discourse-level phenomena;
-    coverage limited to the predicate types chosen for annotation (verbs only); polysemy requires multiple
-    framesets per predicate type, increasing annotation complexity.
+  cost_paid: 'Loss of cross-predicate-type comparability (Arg0 for one verb is not
+    semantically equivalent to Arg0 for another); shallow scope excludes coreference,
+    quantification, and discourse-level phenomena; coverage limited to the predicate
+    types chosen for annotation (verbs only); polysemy requires multiple framesets
+    per predicate type, increasing annotation complexity.
 
     '
   preconditions:
-  - An existing structural annotation (parse tree or equivalent) on the corpus to layer semantic roles
-    onto
-  - A finite, enumerable set of predicate types, each with a manageable number of distinct senses
-  - Annotators capable of judging slot-filling for each predicate type without requiring agreement on
-    a universal semantic ontology
+  - An existing structural annotation (parse tree or equivalent) on the corpus to
+    layer semantic roles onto
+  - A finite, enumerable set of predicate types, each with a manageable number of
+    distinct senses
+  - Annotators capable of judging slot-filling for each predicate type without requiring
+    agreement on a universal semantic ontology
   failure_modes:
-  - When downstream tasks require cross-predicate-type semantic role comparability (e.g., finding all
-    Agents across all verbs), the numbered-slot scheme does not directly provide it without an additional
-    mapping layer
-  - When the predicate space is open-ended or includes non-enumerable types (e.g., nouns, adjectives,
-    multi-word predicates), the per-type frameset decomposition does not scale
-  - When deep semantic phenomena (coreference, scope, discourse structure) interact with role assignment,
-    the shallow single-predicate scope is insufficient
-  - When polysemy is extreme (very many framesets per predicate type), frameset assignment itself becomes
-    a bottleneck and interannotator agreement degrades
+  - When downstream tasks require cross-predicate-type semantic role comparability
+    (e.g., finding all Agents across all verbs), the numbered-slot scheme does not
+    directly provide it without an additional mapping layer
+  - When the predicate space is open-ended or includes non-enumerable types (e.g.,
+    nouns, adjectives, multi-word predicates), the per-type frameset decomposition
+    does not scale
+  - When deep semantic phenomena (coreference, scope, discourse structure) interact
+    with role assignment, the shallow single-predicate scope is insufficient
+  - When polysemy is extreme (very many framesets per predicate type), frameset assignment
+    itself becomes a bottleneck and interannotator agreement degrades
 sources:
 - id: W2158847908
   title: 'The Proposition Bank: An Annotated Corpus of Semantic Roles'
@@ -195,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

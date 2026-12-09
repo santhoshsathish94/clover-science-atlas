@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4215190
 kind: solved_problem
-title: The arcuate nucleus mediates GLP-1 receptor agonist liraglutide-dependent weight loss
+title: The arcuate nucleus mediates GLP-1 receptor agonist liraglutide-dependent weight
+  loss
 year: 2014
 streams:
 - neuroscience
@@ -12,140 +13,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 692d1493e443826c8cc0e4279779733282c0b4ff119140514f1cd68145701430
-one_sentence_insight: Liraglutide reaches the arcuate nucleus of the hypothalamus and suppresses hunger-promoting
-  NPY/AgRP neurons while activating satiety-promoting POMC/CART neurons, mediating sustained weight loss.
-the_trick: The authors combined fluorescent and radiolabeled liraglutide tracking to prove the drug physically
-  reaches the ARC, then used selective surgical lesions (vagus, area postrema, PVN) and ICV antagonist
-  infusion to isolate the ARC as the necessary site of action. Double in situ hybridization and electrophysiology
-  revealed that GLP-1 receptors sit on virtually all POMC/CART neurons, and agonist activation there indirectly
-  silences NPY/AgRP orexigenic cells.
-counterfactual: Without ARC-targeted GLP-1R activation, chronic liraglutide dosing would fail to suppress
-  NPY/AgRP expression and produce sustained body weight reduction, even though acute vagal-mediated satiation
-  pathways might still transiently reduce food intake.
+one_sentence_insight: Liraglutide reaches the arcuate nucleus of the hypothalamus
+  and suppresses hunger-promoting NPY/AgRP neurons while activating satiety-promoting
+  POMC/CART neurons, mediating sustained weight loss.
+the_trick: The authors combined fluorescent and radiolabeled liraglutide tracking
+  to prove the drug physically reaches the ARC, then used selective surgical lesions
+  (vagus, area postrema, PVN) and ICV antagonist infusion to isolate the ARC as the
+  necessary site of action. Double in situ hybridization and electrophysiology revealed
+  that GLP-1 receptors sit on virtually all POMC/CART neurons, and agonist activation
+  there indirectly silences NPY/AgRP orexigenic cells.
+counterfactual: Without ARC-targeted GLP-1R activation, chronic liraglutide dosing
+  would fail to suppress NPY/AgRP expression and produce sustained body weight reduction,
+  even though acute vagal-mediated satiation pathways might still transiently reduce
+  food intake.
 enabling_conditions:
-- Fluorescent and tritiated liraglutide labeling sensitive enough to detect low-picomolar drug access
-  in fixed brain sections by scanning microscopy
-- Selective surgical lesion tools (subdiaphragmatic vagotomy, area postrema ablation, PVN lesion) that
-  spare neighboring structures
-- ICV infusion of GLP-1R antagonist exendin(9-39) to block central receptor signaling while peripheral
-  drug remains active
-- Double in situ hybridization combined with immunohistochemistry to co-map GLP-1R expression onto POMC/CART
-  neuron identities
-- Ex vivo slice electrophysiology on identified NPY neurons to confirm functional GLP-1 agonist responses
+- Fluorescent and tritiated liraglutide labeling sensitive enough to detect low-picomolar
+  drug access in fixed brain sections by scanning microscopy
+- Selective surgical lesion tools (subdiaphragmatic vagotomy, area postrema ablation,
+  PVN lesion) that spare neighboring structures
+- ICV infusion of GLP-1R antagonist exendin(9-39) to block central receptor signaling
+  while peripheral drug remains active
+- Double in situ hybridization combined with immunohistochemistry to co-map GLP-1R
+  expression onto POMC/CART neuron identities
+- Ex vivo slice electrophysiology on identified NPY neurons to confirm functional
+  GLP-1 agonist responses
 problem_structure:
-  objects: A peripherally administered peptide agonist (liraglutide), a widely distributed receptor (GLP-1R)
-    across brain and periphery, two opposing hypothalamic neuron populations (CART/POMC anorexigenic vs
-    NPY/AgRP orexigenic), and relay circuits (vagus, area postrema, PVN) connecting periphery to brain.
-  unknown: Which specific brain nucleus is necessary and sufficient for the chronic weight-loss effect
-    of peripherally administered liraglutide, and which cell type within that nucleus expresses the receptor
-    mediating the effect.
-  constraints: GLP-1R is expressed broadly across many brain regions and peripheral organs, making distribution
-    alone non-identifiable. The drug is a large peptide with high plasma protein binding and limited BBB
-    penetration. Prior lesion tools (MSG) were non-selective and produced contradictory results.
-  objective: Identify the minimal brain region whose GLP-1R activation is necessary for sustained liraglutide-induced
-    body weight reduction, and determine the cellular mechanism within that region.
-  regime: Chronic (14-day) peripheral dosing regime in rodent models, where acute satiation effects have
-    waned and sustained metabolic remodeling is measured.
-  invariants: The opposing roles of NPY/AgRP (hunger-promoting) and POMC/CART (satiety-promoting) neurons
-    in energy balance regulation are conserved. GLP-1R expression on POMC/CART neurons is invariant across
-    the ARC.
+  objects: A peripherally administered peptide agonist (liraglutide), a widely distributed
+    receptor (GLP-1R) across brain and periphery, two opposing hypothalamic neuron
+    populations (CART/POMC anorexigenic vs NPY/AgRP orexigenic), and relay circuits
+    (vagus, area postrema, PVN) connecting periphery to brain.
+  unknown: Which specific brain nucleus is necessary and sufficient for the chronic
+    weight-loss effect of peripherally administered liraglutide, and which cell type
+    within that nucleus expresses the receptor mediating the effect.
+  constraints: GLP-1R is expressed broadly across many brain regions and peripheral
+    organs, making distribution alone non-identifiable. The drug is a large peptide
+    with high plasma protein binding and limited BBB penetration. Prior lesion tools
+    (MSG) were non-selective and produced contradictory results.
+  objective: Identify the minimal brain region whose GLP-1R activation is necessary
+    for sustained liraglutide-induced body weight reduction, and determine the cellular
+    mechanism within that region.
+  regime: Chronic (14-day) peripheral dosing regime in rodent models, where acute
+    satiation effects have waned and sustained metabolic remodeling is measured.
+  invariants: The opposing roles of NPY/AgRP (hunger-promoting) and POMC/CART (satiety-promoting)
+    neurons in energy balance regulation are conserved. GLP-1R expression on POMC/CART
+    neurons is invariant across the ARC.
 failed_attempts:
 - approach: GLP-1R distribution mapping alone to assign function
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The GLP-1R is widely distributed across brain and periphery, making it impossible to
-    assign a specific behavioral or metabolic function to any single receptor population based on distribution
-    alone.
+  why_it_failed: The GLP-1R is widely distributed across brain and periphery, making
+    it impossible to assign a specific behavioral or metabolic function to any single
+    receptor population based on distribution alone.
   span: s:007
 - approach: Vagal pathway as sole mediator of chronic weight loss
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Vagotomized rats still lost weight with liraglutide, demonstrating that vagal GLP-1Rs
-    mediate acute satiation but are not necessary for chronic weight loss.
+  why_it_failed: Vagotomized rats still lost weight with liraglutide, demonstrating
+    that vagal GLP-1Rs mediate acute satiation but are not necessary for chronic weight
+    loss.
   span: s:009
 - approach: Area postrema as primary site of drug access and action
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: AP-lesioned rats showed identical liraglutide-induced weight loss to sham controls, ruling
-    out the AP as a necessary mediator of the chronic effect.
+  why_it_failed: AP-lesioned rats showed identical liraglutide-induced weight loss
+    to sham controls, ruling out the AP as a necessary mediator of the chronic effect.
   span: s:003
 - approach: MSG lesion of ARC to test necessity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: MSG damages multiple peripheral-accessible brain regions during development and does
-    not completely eradicate arcuate POMC neurons, producing contradictory results where MSG-treated rats
-    still responded to liraglutide.
+  why_it_failed: MSG damages multiple peripheral-accessible brain regions during development
+    and does not completely eradicate arcuate POMC neurons, producing contradictory
+    results where MSG-treated rats still responded to liraglutide.
   span: s:010
 operator_interface:
   requires:
-  - A target system with a widely distributed receptor or mediator whose functional locus is unknown
-  - At least two independent ablation or blockade modalities targeting distinct candidate relay nodes
-  - A tracking or imaging method to confirm physical access of the agent to candidate sites
-  - A measurable downstream output (behavioral, electrophysiological, or molecular) sensitive to the perturbation
+  - A target system with a widely distributed receptor or mediator whose functional
+    locus is unknown
+  - At least two independent ablation or blockade modalities targeting distinct candidate
+    relay nodes
+  - A tracking or imaging method to confirm physical access of the agent to candidate
+    sites
+  - A measurable downstream output (behavioral, electrophysiological, or molecular)
+    sensitive to the perturbation
   produces:
-  - A necessary-site identification (one candidate node whose selective ablation abolishes the output)
-  - A ranked necessity ordering of candidate relay nodes (necessary vs. dispensable vs. downstream)
-  - Cell-type resolution of receptor expression mapped onto the identified necessary node
+  - A necessary-site identification (one candidate node whose selective ablation abolishes
+    the output)
+  - A ranked necessity ordering of candidate relay nodes (necessary vs. dispensable
+    vs. downstream)
+  - Cell-type resolution of receptor expression mapped onto the identified necessary
+    node
   conflicts_with:
-  - When all candidate relay nodes are redundant (parallel pathways), selective ablation of any single
-    node fails to abolish output
-  - When the ablating agent is non-selective and damages multiple candidate nodes simultaneously, yielding
-    contradictory or uninterpretable results
-  - When the agent's access to the candidate site is below the detection threshold of the tracking method,
-    leaving access unconfirmed
+  - When all candidate relay nodes are redundant (parallel pathways), selective ablation
+    of any single node fails to abolish output
+  - When the ablating agent is non-selective and damages multiple candidate nodes
+    simultaneously, yielding contradictory or uninterpretable results
+  - When the agent's access to the candidate site is below the detection threshold
+    of the tracking method, leaving access unconfirmed
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Systematically eliminate or block each candidate node in a distributed network using
-    selective ablation or antagonist infusion, combined with direct agent-access tracking, to isolate
-    the single node whose removal abolishes a downstream output.
+  abstract_form: 'Systematically eliminate or block each candidate node in a distributed
+    network using selective ablation or antagonist infusion, combined with direct
+    agent-access tracking, to isolate the single node whose removal abolishes a downstream
+    output.
 
     '
-  before_state: 'A distributed network of candidate nodes, each potentially mediating the same downstream
-    output; the agent is known to reach some subset of nodes but the functional locus is unassigned.
+  before_state: 'A distributed network of candidate nodes, each potentially mediating
+    the same downstream output; the agent is known to reach some subset of nodes but
+    the functional locus is unassigned.
 
     '
-  obstacle: 'The mediator or signal is distributed across many candidate nodes, and prior non-selective
-    ablation tools damaged multiple nodes simultaneously, producing contradictory results that cannot
-    isolate a single necessary node.
+  obstacle: 'The mediator or signal is distributed across many candidate nodes, and
+    prior non-selective ablation tools damaged multiple nodes simultaneously, producing
+    contradictory results that cannot isolate a single necessary node.
 
     '
-  transformation: 'Apply (1) selective ablation or blockade to each candidate node independently, (2)
-    direct fluorescent or radiolabeled tracking to confirm physical agent access to each node, and (3)
-    cell-type-resolved molecular mapping within the surviving candidate to identify which subpopulation
-    mediates the output.
+  transformation: 'Apply (1) selective ablation or blockade to each candidate node
+    independently, (2) direct fluorescent or radiolabeled tracking to confirm physical
+    agent access to each node, and (3) cell-type-resolved molecular mapping within
+    the surviving candidate to identify which subpopulation mediates the output.
 
     '
-  invariant_exploited: 'Necessity is established by selective loss-of-function: if removing exactly one
-    node abolishes the output while removing all others does not, that node is necessary; this exploits
-    the logical asymmetry between sufficiency (hard to establish in distributed systems) and necessity
-    (establishable by clean single-node ablation).
+  invariant_exploited: 'Necessity is established by selective loss-of-function: if
+    removing exactly one node abolishes the output while removing all others does
+    not, that node is necessary; this exploits the logical asymmetry between sufficiency
+    (hard to establish in distributed systems) and necessity (establishable by clean
+    single-node ablation).
 
     '
-  cost_paid: 'Each ablation modality carries off-target damage risk (non-selective lesions affect neighboring
-    structures); antagonist infusion may be incomplete over large or anatomically diffuse targets; tracking
-    methods have sensitivity floors that may miss low-concentration access; the full experimental battery
-    requires multiple independent animal cohorts and specialized surgical or infusion techniques.
+  cost_paid: 'Each ablation modality carries off-target damage risk (non-selective
+    lesions affect neighboring structures); antagonist infusion may be incomplete
+    over large or anatomically diffuse targets; tracking methods have sensitivity
+    floors that may miss low-concentration access; the full experimental battery requires
+    multiple independent animal cohorts and specialized surgical or infusion techniques.
 
     '
   preconditions:
-  - Candidate nodes are anatomically discrete enough to be selectively targeted without collateral damage
-    to other candidates
+  - Candidate nodes are anatomically discrete enough to be selectively targeted without
+    collateral damage to other candidates
   - A selective ablation or blockade tool exists for each candidate node
-  - The downstream output is quantitatively measurable and sensitive to perturbation of the critical node
-  - The agent's access to candidate sites can be confirmed by an independent tracking method with adequate
-    sensitivity
+  - The downstream output is quantitatively measurable and sensitive to perturbation
+    of the critical node
+  - The agent's access to candidate sites can be confirmed by an independent tracking
+    method with adequate sensitivity
   failure_modes:
-  - Redundant parallel pathways exist, so ablation of any single node does not abolish the output (false
-    negative for necessity)
-  - The ablation tool is non-selective and damages multiple nodes, producing contradictory results that
-    cannot be attributed to any single node
-  - The agent reaches a candidate site at concentrations below the tracking method's detection limit,
-    leaving access unconfirmed and the necessity claim speculative
-  - The downstream output has multiple independent drivers, so partial blockade of one node produces only
-    partial attenuation that is ambiguous to interpret
+  - Redundant parallel pathways exist, so ablation of any single node does not abolish
+    the output (false negative for necessity)
+  - The ablation tool is non-selective and damages multiple nodes, producing contradictory
+    results that cannot be attributed to any single node
+  - The agent reaches a candidate site at concentrations below the tracking method's
+    detection limit, leaving access unconfirmed and the necessity claim speculative
+  - The downstream output has multiple independent drivers, so partial blockade of
+    one node produces only partial attenuation that is ambiguous to interpret
 sources:
 - id: PMC-4215190
-  title: The arcuate nucleus mediates GLP-1 receptor agonist liraglutide-dependent weight loss
+  title: The arcuate nucleus mediates GLP-1 receptor agonist liraglutide-dependent
+    weight loss
   url: https://doi.org/10.1172/jci75276
 solves:
 - P-the-arcuate-nucleus-mediates-glp-1-receptor-agonist-lira
@@ -188,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

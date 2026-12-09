@@ -12,136 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 16d127af908bf8ca75d88bdf3ab7bc770c543b7c23322f9fa60331f94e735c83
-one_sentence_insight: A monotone-decrease neighborhood for a Lyapunov function is not automatically a
-  basin of attraction because solution paths can escape it, but a smaller forward-invariant neighborhood
-  can always be constructed inside it.
-the_trick: 'Define a distance-based cutoff set X''_0 at half the boundary distance d̄/2 from the equilibrium,
-  then compute the minimum Lyapunov value w̄ on that set. Carve out a sublevel set X'''' = W⁻¹([0, w̄/2))
-  ∩ X'' that is provably forward invariant by contradiction: any escaping path must cross a boundary where
-  W ≥ w̄, contradicting the monotone-decrease bound W < w̄/2.'
-counterfactual: Without this construction, proving local stability requires tracking each solution path
-  individually to confirm it never leaves the monotone-decrease neighborhood, defeating the purpose of
-  using a Lyapunov function as an intuitive shortcut. For transitivity, intermediate sets lack verifiable
-  invariance, making chained convergence arguments unsound.
+one_sentence_insight: A monotone-decrease neighborhood for a Lyapunov function is
+  not automatically a basin of attraction because solution paths can escape it, but
+  a smaller forward-invariant neighborhood can always be constructed inside it.
+the_trick: 'Define a distance-based cutoff set X''_0 at half the boundary distance
+  d̄/2 from the equilibrium, then compute the minimum Lyapunov value w̄ on that set.
+  Carve out a sublevel set X'''' = W⁻¹([0, w̄/2)) ∩ X'' that is provably forward invariant
+  by contradiction: any escaping path must cross a boundary where W ≥ w̄, contradicting
+  the monotone-decrease bound W < w̄/2.'
+counterfactual: Without this construction, proving local stability requires tracking
+  each solution path individually to confirm it never leaves the monotone-decrease
+  neighborhood, defeating the purpose of using a Lyapunov function as an intuitive
+  shortcut. For transitivity, intermediate sets lack verifiable invariance, making
+  chained convergence arguments unsound.
 enabling_conditions:
-- X' must be open and X (the state space) must be compact, ensuring d̄ > 0 exists by the maximum theorem
-- Lyapunov function W must be Lipschitz continuous on X' and rate function W̃ must be lower semicontinuous
-  to guarantee minimum w̄ exists on compact X'_0
-- Carathéodory solutions must be continuous in t, enabling the intermediate value argument on d_*(x_t)
-- For transitivity, composite condition W̃₁ + W̃₂ ≤ 0 must hold throughout X₁ (not just X₂)
+- X' must be open and X (the state space) must be compact, ensuring d̄ > 0 exists
+  by the maximum theorem
+- Lyapunov function W must be Lipschitz continuous on X' and rate function W̃ must
+  be lower semicontinuous to guarantee minimum w̄ exists on compact X'_0
+- Carathéodory solutions must be continuous in t, enabling the intermediate value
+  argument on d_*(x_t)
+- For transitivity, composite condition W̃₁ + W̃₂ ≤ 0 must hold throughout X₁ (not
+  just X₂)
 problem_structure:
-  objects: 'A dynamical system on a compact state space X with equilibrium set X*, a Lyapunov function
-    W: X'' → ℝ≥0 defined on an open neighborhood X'' of X*, a rate function W̃ bounding the time derivative
-    DW·ẋ, and the distance function d_*(x) measuring proximity to X*.'
-  unknown: A forward-invariant open neighborhood X'' ⊂ X' of X* such that every solution starting in X''
-    remains in X'' for all future time, constructed purely from W, W̃, and geometric data without tracking
-    individual trajectories.
-  constraints: W must decrease monotonically along all Carathéodory solutions within X' (DW(x)·f(x) ≤
-    W̃(x) for all x ∈ X'). The state space X is compact. W is Lipschitz continuous; W̃ is lower semicontinuous.
-    X' is open.
-  objective: Construct X'' explicitly from W, W̃, and the geometry of X' so that forward invariance is
-    proved by contradiction using the integral bound on W, eliminating the need for direct trajectory
-    analysis.
-  regime: Local stability analysis in continuous-time dynamical systems (including evolutionary game theory
-    and economics), where equilibria are interior points of a compact state space and Lyapunov functions
-    are constructed locally.
-  invariants: The Lyapunov function W is non-increasing along any solution within X'. The distance d_*(x_t)
-    to the equilibrium set is continuous in t. The minimum w̄ on the cutoff set X'_0 is a fixed positive
-    constant determined solely by W and the geometry of X'.
+  objects: 'A dynamical system on a compact state space X with equilibrium set X*,
+    a Lyapunov function W: X'' → ℝ≥0 defined on an open neighborhood X'' of X*, a
+    rate function W̃ bounding the time derivative DW·ẋ, and the distance function
+    d_*(x) measuring proximity to X*.'
+  unknown: A forward-invariant open neighborhood X'' ⊂ X' of X* such that every solution
+    starting in X'' remains in X'' for all future time, constructed purely from W,
+    W̃, and geometric data without tracking individual trajectories.
+  constraints: W must decrease monotonically along all Carathéodory solutions within
+    X' (DW(x)·f(x) ≤ W̃(x) for all x ∈ X'). The state space X is compact. W is Lipschitz
+    continuous; W̃ is lower semicontinuous. X' is open.
+  objective: Construct X'' explicitly from W, W̃, and the geometry of X' so that forward
+    invariance is proved by contradiction using the integral bound on W, eliminating
+    the need for direct trajectory analysis.
+  regime: Local stability analysis in continuous-time dynamical systems (including
+    evolutionary game theory and economics), where equilibria are interior points
+    of a compact state space and Lyapunov functions are constructed locally.
+  invariants: The Lyapunov function W is non-increasing along any solution within
+    X'. The distance d_*(x_t) to the equilibrium set is continuous in t. The minimum
+    w̄ on the cutoff set X'_0 is a fixed positive constant determined solely by W
+    and the geometry of X'.
 failed_attempts:
-- approach: Direct application of Lyapunov's direct method assuming the monotone-decrease neighborhood
-    is itself a basin of attraction
+- approach: Direct application of Lyapunov's direct method assuming the monotone-decrease
+    neighborhood is itself a basin of attraction
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Even if W decreases within X', a solution path may escape X' entirely, after which the
-    decrease condition no longer applies, so the neighborhood is not guaranteed to be forward invariant
-    or a true basin of attraction.
+  why_it_failed: Even if W decreases within X', a solution path may escape X' entirely,
+    after which the decrease condition no longer applies, so the neighborhood is not
+    guaranteed to be forward invariant or a true basin of attraction.
   span: s:004
-- approach: Prior Lyapunov theorems (e.g., Theorem 7 in Zusai 2020) requiring every Carathéodory solution
-    to satisfy Ẇ(x_t) ≤ W̃(x_t) for almost all t ∈ [0,∞)
+- approach: Prior Lyapunov theorems (e.g., Theorem 7 in Zusai 2020) requiring every
+    Carathéodory solution to satisfy Ẇ(x_t) ≤ W̃(x_t) for almost all t ∈ [0,∞)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The pointwise condition DW(x)·f(x) ≤ W̃(x) only implies the trajectory-level integral
-    bound if X' is already forward invariant, creating a circular dependency that reintroduces the path-tracking
-    burden Lyapunov's method was meant to avoid.
+  why_it_failed: The pointwise condition DW(x)·f(x) ≤ W̃(x) only implies the trajectory-level
+    integral bound if X' is already forward invariant, creating a circular dependency
+    that reintroduces the path-tracking burden Lyapunov's method was meant to avoid.
   span: s:014
-- approach: Transitivity theorems requiring X₁ to be forward invariant and X₂ to be forward and strongly
-    negative invariant
+- approach: Transitivity theorems requiring X₁ to be forward invariant and X₂ to be
+    forward and strongly negative invariant
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The invariance conditions on intermediate sets X₁ and X₂ are difficult to verify in practice
-    and may not hold for basins found via Lyapunov functions, making the chained convergence argument
-    unsound without additional assumptions.
+  why_it_failed: The invariance conditions on intermediate sets X₁ and X₂ are difficult
+    to verify in practice and may not hold for basins found via Lyapunov functions,
+    making the chained convergence argument unsound without additional assumptions.
   span: s:018
 operator_interface:
   requires:
-  - A continuously differentiable Lyapunov function W with strictly negative derivative rate W-tilde on
-    an open neighborhood X' of the target set X*
-  - Compactness of the ambient state space X to guarantee positive minimum distance bar_d from X\\X' to
-    X*
-  - For transitivity, a cross-condition W-tilde_1 + W-tilde_2 <= 0 on the full domain X_1 (not just on
-    the intermediate set X_2)
+  - A continuously differentiable Lyapunov function W with strictly negative derivative
+    rate W-tilde on an open neighborhood X' of the target set X*
+  - Compactness of the ambient state space X to guarantee positive minimum distance
+    bar_d from X\\X' to X*
+  - For transitivity, a cross-condition W-tilde_1 + W-tilde_2 <= 0 on the full domain
+    X_1 (not just on the intermediate set X_2)
   produces:
-  - A provably forward-invariant open sublevel set X'' = W^{-1}([0, bar_w/2)) ∩ X' contained in X'
-  - A composite Lyapunov function W = 2W_1 + W_2 certifying transitive stability without invariance conditions
-    on intermediate sets
+  - A provably forward-invariant open sublevel set X'' = W^{-1}([0, bar_w/2)) ∩ X'
+    contained in X'
+  - A composite Lyapunov function W = 2W_1 + W_2 certifying transitive stability without
+    invariance conditions on intermediate sets
   conflicts_with:
   - Non-compact ambient space X where bar_d may be zero or undefined
   - Non-open neighborhood X' where the sublevel-set intersection fails to be open
-  - Discontinuous or non-Carathéodory solution paths where the intermediate value argument on d_*(x_t)
-    breaks
+  - Discontinuous or non-Carathéodory solution paths where the intermediate value
+    argument on d_*(x_t) breaks
 operator_card:
   operator_class: fixed_point_or_contraction
-  abstract_form: 'Given a monotonically decreasing scalar function on a neighborhood of a fixed-point
-    set, construct a strictly smaller sublevel-set intersection with a distance-based cutoff that is provably
-    forward invariant under the system dynamics, thereby converting a local decrease certificate into
-    a basin-of-attraction certificate.
+  abstract_form: 'Given a monotonically decreasing scalar function on a neighborhood
+    of a fixed-point set, construct a strictly smaller sublevel-set intersection with
+    a distance-based cutoff that is provably forward invariant under the system dynamics,
+    thereby converting a local decrease certificate into a basin-of-attraction certificate.
 
     '
-  before_state: 'An open neighborhood X'' of a fixed-point set X* in a compact space, equipped with a
-    Lyapunov-type function W that decreases along all solution paths within X'', but where X'' itself
-    may not be forward invariant (paths can escape).
+  before_state: 'An open neighborhood X'' of a fixed-point set X* in a compact space,
+    equipped with a Lyapunov-type function W that decreases along all solution paths
+    within X'', but where X'' itself may not be forward invariant (paths can escape).
 
     '
-  obstacle: 'Monotone decrease of W within X'' does not guarantee that solution paths remain in X'' forever;
-    without forward invariance, the decrease condition ceases to apply after escape, so X'' cannot be
-    certified as a basin of attraction. For transitivity, intermediate sets lack verifiable invariance
-    conditions.
+  obstacle: 'Monotone decrease of W within X'' does not guarantee that solution paths
+    remain in X'' forever; without forward invariance, the decrease condition ceases
+    to apply after escape, so X'' cannot be certified as a basin of attraction. For
+    transitivity, intermediate sets lack verifiable invariance conditions.
 
     '
-  transformation: '(1) Compute bar_d = min distance from X\\X'' to X* (positive by compactness). (2) Define
-    X''_0 as the compact set of points in the closure of X'' at distance >= bar_d/2 from X*. (3) Compute
-    bar_w = min of W on X''_0 (positive since X''_0 excludes X*). (4) Define X'''' = W^{-1}([0, bar_w/2))
-    ∩ X''. (5) Prove forward invariance by contradiction: any escaping path must cross distance bar_d,
-    where W >= bar_w, contradicting the integral bound W < bar_w/2. For transitivity, form composite W
-    = 2W_1 + W_2 with cross-condition W-tilde_1 + W-tilde_2 <= 0 on the full domain.
+  transformation: '(1) Compute bar_d = min distance from X\\X'' to X* (positive by
+    compactness). (2) Define X''_0 as the compact set of points in the closure of
+    X'' at distance >= bar_d/2 from X*. (3) Compute bar_w = min of W on X''_0 (positive
+    since X''_0 excludes X*). (4) Define X'''' = W^{-1}([0, bar_w/2)) ∩ X''. (5) Prove
+    forward invariance by contradiction: any escaping path must cross distance bar_d,
+    where W >= bar_w, contradicting the integral bound W < bar_w/2. For transitivity,
+    form composite W = 2W_1 + W_2 with cross-condition W-tilde_1 + W-tilde_2 <= 0
+    on the full domain.
 
     '
-  invariant_exploited: 'Continuity of Carathéodory solutions in time enables an intermediate-value argument
-    on the distance function d_*(x_t); the strict positivity of W off X* combined with monotone decrease
-    creates a contradiction at any hypothetical boundary-crossing time.
+  invariant_exploited: 'Continuity of Carathéodory solutions in time enables an intermediate-value
+    argument on the distance function d_*(x_t); the strict positivity of W off X*
+    combined with monotone decrease creates a contradiction at any hypothetical boundary-crossing
+    time.
 
     '
-  cost_paid: 'The constructed forward-invariant set X'''' is strictly smaller than X'' (shrunk by a factor
-    of 1/2 in the Lyapunov sublevel threshold), yielding a conservative basin estimate; requires compactness
-    of the ambient space and openness of X''; for transitivity, requires the stronger cross-condition
-    on the full domain rather than just the intermediate set.
+  cost_paid: 'The constructed forward-invariant set X'''' is strictly smaller than
+    X'' (shrunk by a factor of 1/2 in the Lyapunov sublevel threshold), yielding a
+    conservative basin estimate; requires compactness of the ambient space and openness
+    of X''; for transitivity, requires the stronger cross-condition on the full domain
+    rather than just the intermediate set.
 
     '
   preconditions:
   - Ambient state space X is compact
   - Neighborhood X' is open
   - Lyapunov function W is continuous and positive definite on X' with W = 0 on X*
-  - Derivative rate W-tilde is lower semicontinuous (ensuring minimum bar_w exists on compact X'_0)
+  - Derivative rate W-tilde is lower semicontinuous (ensuring minimum bar_w exists
+    on compact X'_0)
   - Solutions are Carathéodory (absolutely continuous, satisfying the ODE almost everywhere)
   failure_modes:
-  - Non-compact ambient space where bar_d = inf distance may be zero, making X'_0 empty or X'' trivial
-  - Non-open X' where the intersection W^{-1}([0, bar_w/2)) ∩ X' is not open, breaking the neighborhood
-    requirement
-  - Discontinuous solution paths where the intermediate value theorem on d_*(x_t) does not apply, invalidating
-    the contradiction argument
-  - For transitivity, failure of the cross-condition W-tilde_1 + W-tilde_2 <= 0 on all of X_1, allowing
-    the composite function to increase outside the intermediate set
+  - Non-compact ambient space where bar_d = inf distance may be zero, making X'_0
+    empty or X'' trivial
+  - Non-open X' where the intersection W^{-1}([0, bar_w/2)) ∩ X' is not open, breaking
+    the neighborhood requirement
+  - Discontinuous solution paths where the intermediate value theorem on d_*(x_t)
+    does not apply, invalidating the contradiction argument
+  - For transitivity, failure of the cross-condition W-tilde_1 + W-tilde_2 <= 0 on
+    all of X_1, allowing the composite function to increase outside the intermediate
+    set
 sources:
 - id: ARXIV-2006.04280
   title: On forward invariance in Lyapunov stability theorem for local stability
@@ -187,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,111 +12,132 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 7aa8ae933bfec3e96fe15523a9243df20f28bd5ab61d9a4315d2aa0a77f9c7e5
-one_sentence_insight: A temperature gradient across a size-asymmetric dumbbell exerts unequal thermophoretic
-  forces on its two ends, producing a net torque whose orientation scales with molecular volume cubed
-  and size asymmetry.
-the_trick: Model each sphere of the dumbbell's solvation free energy using a local-equilibrium expression
-  proportional to its exposed surface area times its own local temperature, then Boltzmann-average the
-  resulting orientation over all angles. This converts a macroscopic transport problem into a tractable
-  statistical-mechanical calculation whose closed-form answer links orientation directly to molecular
-  volume, size asymmetry, and the thermal gradient.
-counterfactual: Without shape anisotropy—i.e., treating the molecule as a single hard sphere—the thermophoretic
-  forces on both halves are identical and cancel, so no net torque arises and thermomolecular orientation
-  vanishes entirely. The size asymmetry is the indispensable ingredient.
+one_sentence_insight: A temperature gradient across a size-asymmetric dumbbell exerts
+  unequal thermophoretic forces on its two ends, producing a net torque whose orientation
+  scales with molecular volume cubed and size asymmetry.
+the_trick: Model each sphere of the dumbbell's solvation free energy using a local-equilibrium
+  expression proportional to its exposed surface area times its own local temperature,
+  then Boltzmann-average the resulting orientation over all angles. This converts
+  a macroscopic transport problem into a tractable statistical-mechanical calculation
+  whose closed-form answer links orientation directly to molecular volume, size asymmetry,
+  and the thermal gradient.
+counterfactual: Without shape anisotropy—i.e., treating the molecule as a single hard
+  sphere—the thermophoretic forces on both halves are identical and cancel, so no
+  net torque arises and thermomolecular orientation vanishes entirely. The size asymmetry
+  is the indispensable ingredient.
 enabling_conditions:
-- Local-equilibrium approximation holds, meaning each sphere samples a well-defined local temperature
-  despite the gradient.
-- Molecule is modeled as a rigid dumbbell of two spheres with distinct diameters, providing the necessary
-  shape anisotropy.
-- Solvation energy is proportional to exposed surface area times local temperature, a form validated by
-  simulation agreement.
-- For dipolar extension, a mean-field self-consistency closure links individual orientation to the collective
-  electric field.
+- Local-equilibrium approximation holds, meaning each sphere samples a well-defined
+  local temperature despite the gradient.
+- Molecule is modeled as a rigid dumbbell of two spheres with distinct diameters,
+  providing the necessary shape anisotropy.
+- Solvation energy is proportional to exposed surface area times local temperature,
+  a form validated by simulation agreement.
+- For dipolar extension, a mean-field self-consistency closure links individual orientation
+  to the collective electric field.
 problem_structure:
-  objects: Size-asymmetric rigid dumbbell molecules (two fused spheres of diameters sigma_1 and sigma_2)
-    immersed in a solvent with a steady temperature gradient; optionally carrying a permanent dipole moment.
-  unknown: The Boltzmann-averaged orientation <cos(theta_x)> as a function of molecular geometry (volume
-    l^3, asymmetry ratio chi) and thermodynamic state (gradient, temperature), and the self-consistent
-    induced electric field E(mu) for dipolar cases.
-  constraints: Linear-response regime (gradient small relative to temperature). Local equilibrium must
-    hold at each sphere. For dipolar closure, mean-field self-consistency epsilon_0 E = -rho mu <cos(theta_x)>
-    must be satisfied simultaneously with the orientation average.
-  objective: Derive a closed-form microscopic expression connecting molecular-level design parameters
-    (size, asymmetry, dipole moment) to the macroscopic orientation and induced field, replacing purely
-    phenomenological Onsager coefficients.
-  regime: Steady-state, weak-gradient, local-equilibrium regime for dilute or moderately dense suspensions
-    of anisotropic molecules; validated against non-equilibrium molecular dynamics of Lennard-Jones dumbbells
-    near the critical temperature.
-  invariants: Total molecular number density rho is conserved. The dumbbell is rigid (fixed l, fixed chi).
-    Orientation is averaged over a Boltzmann distribution at each local temperature, preserving detailed
-    balance in the local-equilibrium sense.
+  objects: Size-asymmetric rigid dumbbell molecules (two fused spheres of diameters
+    sigma_1 and sigma_2) immersed in a solvent with a steady temperature gradient;
+    optionally carrying a permanent dipole moment.
+  unknown: The Boltzmann-averaged orientation <cos(theta_x)> as a function of molecular
+    geometry (volume l^3, asymmetry ratio chi) and thermodynamic state (gradient,
+    temperature), and the self-consistent induced electric field E(mu) for dipolar
+    cases.
+  constraints: Linear-response regime (gradient small relative to temperature). Local
+    equilibrium must hold at each sphere. For dipolar closure, mean-field self-consistency
+    epsilon_0 E = -rho mu <cos(theta_x)> must be satisfied simultaneously with the
+    orientation average.
+  objective: Derive a closed-form microscopic expression connecting molecular-level
+    design parameters (size, asymmetry, dipole moment) to the macroscopic orientation
+    and induced field, replacing purely phenomenological Onsager coefficients.
+  regime: Steady-state, weak-gradient, local-equilibrium regime for dilute or moderately
+    dense suspensions of anisotropic molecules; validated against non-equilibrium
+    molecular dynamics of Lennard-Jones dumbbells near the critical temperature.
+  invariants: Total molecular number density rho is conserved. The dumbbell is rigid
+    (fixed l, fixed chi). Orientation is averaged over a Boltzmann distribution at
+    each local temperature, preserving detailed balance in the local-equilibrium sense.
 failed_attempts:
-- approach: Macroscopic non-equilibrium thermodynamic theory with posited Onsager flux-force relations
+- approach: Macroscopic non-equilibrium thermodynamic theory with posited Onsager
+    flux-force relations
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The Onsager framework correctly identified that orientation scales with the thermal gradient
-    and inversely with temperature, but its phenomenological coefficients could not be decomposed into
-    molecular-level contributions, so it offered no way to predict or explain how specific molecular shapes,
-    sizes, or dipole moments determine the magnitude of thermomolecular orientation.
+  why_it_failed: The Onsager framework correctly identified that orientation scales
+    with the thermal gradient and inversely with temperature, but its phenomenological
+    coefficients could not be decomposed into molecular-level contributions, so it
+    offered no way to predict or explain how specific molecular shapes, sizes, or
+    dipole moments determine the magnitude of thermomolecular orientation.
   span: s:005
 operator_interface:
   requires:
-  - A composite body decomposable into sub-units experiencing different values of an external field parameter
-  - A local-equilibrium constitutive law assigning energy to each sub-unit based on its local field value
+  - A composite body decomposable into sub-units experiencing different values of
+    an external field parameter
+  - A local-equilibrium constitutive law assigning energy to each sub-unit based on
+    its local field value
   - A Boltzmann-distributed orientational ensemble at thermal equilibrium
   produces:
-  - Closed-form orientational order parameter as a product of geometric volume, asymmetry ratio, and field-gradient-to-temperature
-  - Self-consistent mean-field magnitude of an emergent macroscopic field from microscopic dipole alignment
+  - Closed-form orientational order parameter as a product of geometric volume, asymmetry
+    ratio, and field-gradient-to-temperature
+  - Self-consistent mean-field magnitude of an emergent macroscopic field from microscopic
+    dipole alignment
   conflicts_with:
-  - Systems where higher-order multipole or beyond-dipolar contributions dominate the orientational response
-  - Systems where the separation of length scales between sub-units and the surrounding medium is violated
+  - Systems where higher-order multipole or beyond-dipolar contributions dominate
+    the orientational response
+  - Systems where the separation of length scales between sub-units and the surrounding
+    medium is violated
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Assign a local field-dependent energy to each sub-unit of an asymmetric composite body,
-    sum to a total energy, and Boltzmann-average over orientations to obtain a closed-form order parameter
-    proportional to volume, asymmetry, and field-gradient-to-temperature ratio.
+  abstract_form: 'Assign a local field-dependent energy to each sub-unit of an asymmetric
+    composite body, sum to a total energy, and Boltzmann-average over orientations
+    to obtain a closed-form order parameter proportional to volume, asymmetry, and
+    field-gradient-to-temperature ratio.
 
     '
-  before_state: 'An asymmetric composite body (two sub-units of different sizes) in a spatially varying
-    external field, with no microscopic model linking sub-unit geometry to the resulting orientational
-    distribution.
+  before_state: 'An asymmetric composite body (two sub-units of different sizes) in
+    a spatially varying external field, with no microscopic model linking sub-unit
+    geometry to the resulting orientational distribution.
 
     '
-  obstacle: 'Macroscopic non-equilibrium thermodynamics provides scaling laws for the orientational response
-    but cannot connect molecular-level geometric parameters (size asymmetry, volume) to the magnitude
-    of orientation; no microscopic bridge exists between shape and response.
+  obstacle: 'Macroscopic non-equilibrium thermodynamics provides scaling laws for
+    the orientational response but cannot connect molecular-level geometric parameters
+    (size asymmetry, volume) to the magnitude of orientation; no microscopic bridge
+    exists between shape and response.
 
     '
-  transformation: '(1) Assign each sub-unit a local field value based on its position relative to the
-    gradient. (2) Write a local constitutive energy for each sub-unit proportional to its size squared
-    times its local field value. (3) Sum to a total energy that is quadratic in the orientation angle.
-    (4) Boltzmann-average the orientation cosine over all angles, yielding a closed-form expression scaling
-    as volume cubed times an asymmetry factor times gradient-over-temperature. (5) For coupled dipolar
-    systems, close self-consistently via a mean-field relation between the emergent field and the average
-    orientation.
+  transformation: '(1) Assign each sub-unit a local field value based on its position
+    relative to the gradient. (2) Write a local constitutive energy for each sub-unit
+    proportional to its size squared times its local field value. (3) Sum to a total
+    energy that is quadratic in the orientation angle. (4) Boltzmann-average the orientation
+    cosine over all angles, yielding a closed-form expression scaling as volume cubed
+    times an asymmetry factor times gradient-over-temperature. (5) For coupled dipolar
+    systems, close self-consistently via a mean-field relation between the emergent
+    field and the average orientation.
 
     '
-  invariant_exploited: 'The linear-in-cos(theta) expansion of the total energy under a small field gradient,
-    combined with the orthogonality of cos(theta) against the uniform measure on [0, pi], isolates the
-    first-order orientational response as a simple product of geometric and thermodynamic factors.
+  invariant_exploited: 'The linear-in-cos(theta) expansion of the total energy under
+    a small field gradient, combined with the orthogonality of cos(theta) against
+    the uniform measure on [0, pi], isolates the first-order orientational response
+    as a simple product of geometric and thermodynamic factors.
 
     '
-  cost_paid: 'The local-equilibrium solvation-energy model assumes a separation of length scales between
-    sub-units and the surrounding medium, which is an approximation validated by simulation agreement
-    rather than exact derivation; the dipolar approximation neglects higher-order multipole contributions.
+  cost_paid: 'The local-equilibrium solvation-energy model assumes a separation of
+    length scales between sub-units and the surrounding medium, which is an approximation
+    validated by simulation agreement rather than exact derivation; the dipolar approximation
+    neglects higher-order multipole contributions.
 
     '
   preconditions:
-  - The composite body must be geometrically asymmetric (sub-units of different sizes or energies)
-  - The external field gradient must be small enough that a linear-in-angle expansion of the energy is
-    valid
-  - The system must be near local thermal equilibrium so that Boltzmann weighting applies
+  - The composite body must be geometrically asymmetric (sub-units of different sizes
+    or energies)
+  - The external field gradient must be small enough that a linear-in-angle expansion
+    of the energy is valid
+  - The system must be near local thermal equilibrium so that Boltzmann weighting
+    applies
   failure_modes:
-  - Higher-order multipole or beyond-dipolar contributions dominate, invalidating the dipolar mean-field
-    closure
-  - The length-scale separation between sub-units and the medium breaks down, invalidating the local constitutive
-    law
-  - The field gradient is too large for the linear-in-cos(theta) energy expansion to hold
+  - Higher-order multipole or beyond-dipolar contributions dominate, invalidating
+    the dipolar mean-field closure
+  - The length-scale separation between sub-units and the medium breaks down, invalidating
+    the local constitutive law
+  - The field gradient is too large for the linear-in-cos(theta) energy expansion
+    to hold
 sources:
 - id: ARXIV-1510.06354
   title: Microscopic mechanism of thermomolecular orientation and polarization
@@ -162,6 +183,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

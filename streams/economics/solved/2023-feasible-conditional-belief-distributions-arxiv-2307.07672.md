@@ -12,128 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 23caa824deb2ef4d916c4fc466208bffaeb591bae92ff05fc565f989dcc78b2f
-one_sentence_insight: Conditioning on the realized state decomposes multi-receiver belief feasibility
-  into independent single-receiver checks with no joint constraints within a state.
-the_trick: Replace the intractable unconditional joint belief distribution with the conditional distribution
-  given the state, where the "agreeing to disagree" constraint vanishes entirely. Each receiver's marginal
-  can then be correlated arbitrarily within a state, reducing a continuum of hard constraints to simple
-  per-agent martingale feasibility. The proof constructs signals equal to induced beliefs via the revelation
+one_sentence_insight: Conditioning on the realized state decomposes multi-receiver
+  belief feasibility into independent single-receiver checks with no joint constraints
+  within a state.
+the_trick: Replace the intractable unconditional joint belief distribution with the
+  conditional distribution given the state, where the "agreeing to disagree" constraint
+  vanishes entirely. Each receiver's marginal can then be correlated arbitrarily within
+  a state, reducing a continuum of hard constraints to simple per-agent martingale
+  feasibility. The proof constructs signals equal to induced beliefs via the revelation
   principle and sets the joint signal distribution conditional on each state directly.
-counterfactual: Without conditioning on the state, feasibility requires satisfying a continuum of hard-to-work-with
-  disagreement constraints that force near-perfect correlation as signal precision increases, making multi-receiver
-  persuasion effectively intractable even for two receivers and a binary state.
+counterfactual: Without conditioning on the state, feasibility requires satisfying
+  a continuum of hard-to-work-with disagreement constraints that force near-perfect
+  correlation as signal precision increases, making multi-receiver persuasion effectively
+  intractable even for two receivers and a binary state.
 enabling_conditions:
 - Finite state space with full-support prior
-- First-order persuasion where receivers' actions depend only on their own posterior beliefs, not higher-order
-  beliefs
+- First-order persuasion where receivers' actions depend only on their own posterior
+  beliefs, not higher-order beliefs
 - Revelation principle applicable so signal sets can be taken as the belief simplex
 - Conditional distributions parametrized by martingale measures on the belief simplex
 problem_structure:
-  objects: Joint belief distributions over a finite state space for n receivers, each receiving private
-    signals; conditional distributions mu^omega mapping states to joint belief profiles; marginal distributions
-    mu_i^omega per receiver; signal structures with conditional signal distributions per state.
-  unknown: The set of feasible joint belief distributions (conditional on the state) and the sender's
-    optimal persuasion value via primal and dual linear programs.
-  constraints: Each receiver's conditional marginal must satisfy the single-receiver martingale feasibility
-    condition independently; unconditional joint distributions must additionally satisfy an "agreeing
-    to disagree" constraint that caps disagreement weight at 1-r for signal precision r.
-  objective: Characterize the feasible set of conditional joint belief distributions and compute the sender's
-    optimal value as a decomposed problem of per-receiver marginal selection plus optimal transport correlation.
-  regime: Finite state spaces, finite number of receivers n >= 2, full-support prior; first-order persuasion
-    problems where the sender's objective depends only on receivers' first-order beliefs and the state.
-  invariants: Martingale property of each receiver's conditional belief distribution; Bayes-consistency
-    of posteriors given signal structure; the unconditional feasibility constraint emerges as an averaging
-    artifact of concentrated conditional distributions rather than a primitive constraint.
+  objects: Joint belief distributions over a finite state space for n receivers, each
+    receiving private signals; conditional distributions mu^omega mapping states to
+    joint belief profiles; marginal distributions mu_i^omega per receiver; signal
+    structures with conditional signal distributions per state.
+  unknown: The set of feasible joint belief distributions (conditional on the state)
+    and the sender's optimal persuasion value via primal and dual linear programs.
+  constraints: Each receiver's conditional marginal must satisfy the single-receiver
+    martingale feasibility condition independently; unconditional joint distributions
+    must additionally satisfy an "agreeing to disagree" constraint that caps disagreement
+    weight at 1-r for signal precision r.
+  objective: Characterize the feasible set of conditional joint belief distributions
+    and compute the sender's optimal value as a decomposed problem of per-receiver
+    marginal selection plus optimal transport correlation.
+  regime: Finite state spaces, finite number of receivers n >= 2, full-support prior;
+    first-order persuasion problems where the sender's objective depends only on receivers'
+    first-order beliefs and the state.
+  invariants: Martingale property of each receiver's conditional belief distribution;
+    Bayes-consistency of posteriors given signal structure; the unconditional feasibility
+    constraint emerges as an averaging artifact of concentrated conditional distributions
+    rather than a primitive constraint.
 failed_attempts:
-- approach: Direct characterization of unconditional joint belief distributions for multiple receivers
+- approach: Direct characterization of unconditional joint belief distributions for
+    multiple receivers
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: For n >= 2 receivers, unconditional feasible distributions do not admit a simple characterization
-    even for two receivers and a binary state, because a continuum of hard-to-work-with disagreement constraints
-    arises from the impossibility of Bayesian-rational agents agreeing to disagree, capping the weight
-    on disagreement outcomes at 1-r.
+  why_it_failed: For n >= 2 receivers, unconditional feasible distributions do not
+    admit a simple characterization even for two receivers and a binary state, because
+    a continuum of hard-to-work-with disagreement constraints arises from the impossibility
+    of Bayesian-rational agents agreeing to disagree, capping the weight on disagreement
+    outcomes at 1-r.
   span: s:028
-- approach: Bespoke solutions for specific objective classes (quadratic, threshold, binary actions)
+- approach: Bespoke solutions for specific objective classes (quadratic, threshold,
+    binary actions)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior to this work, explicit solutions existed only for specific settings like quadratic
-    objectives, threshold objectives, or binary actions, each requiring a bespoke approach that did not
-    generalize to arbitrary first-order persuasion problems.
+  why_it_failed: Prior to this work, explicit solutions existed only for specific
+    settings like quadratic objectives, threshold objectives, or binary actions, each
+    requiring a bespoke approach that did not generalize to arbitrary first-order
+    persuasion problems.
   span: s:013
 - approach: Averaging conditional distributions to recover unconditional joint beliefs
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Averaging conditional distributions concentrates mass on diagonal points, creating artificial
-    correlation bounds that make the unconditional constraint appear binding even when conditional feasibility
-    holds freely within each state.
+  why_it_failed: Averaging conditional distributions concentrates mass on diagonal
+    points, creating artificial correlation bounds that make the unconditional constraint
+    appear binding even when conditional feasibility holds freely within each state.
   span: s:042
 operator_interface:
   requires:
   - Finite state space Omega with full-support prior
   - Finite number of receivers n >= 2
-  - First-order persuasion objective (actions depend only on first-order beliefs and state, not higher-order
-    beliefs)
-  - Per-receiver single-receiver feasible marginal distributions already characterized (martingale condition)
+  - First-order persuasion objective (actions depend only on first-order beliefs and
+    state, not higher-order beliefs)
+  - Per-receiver single-receiver feasible marginal distributions already characterized
+    (martingale condition)
   produces:
-  - Decomposed feasibility — joint conditional feasibility iff each receiver marginal is individually
-    feasible
-  - Primal LP separating marginal selection from optimal within-state correlation via Monge-Kantorovich
-    transport
+  - Decomposed feasibility — joint conditional feasibility iff each receiver marginal
+    is individually feasible
+  - Primal LP separating marginal selection from optimal within-state correlation
+    via Monge-Kantorovich transport
   - Dual LP as multi-receiver concavification envelope
   conflicts_with:
-  - Higher-order persuasion where receivers' actions depend on beliefs about other receivers' beliefs
-  - Infinite or continuous state spaces where the decomposition argument does not extend
-  - Unconditional joint feasibility characterization (remains intractable even after this decomposition)
+  - Higher-order persuasion where receivers' actions depend on beliefs about other
+    receivers' beliefs
+  - Infinite or continuous state spaces where the decomposition argument does not
+    extend
+  - Unconditional joint feasibility characterization (remains intractable even after
+    this decomposition)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Condition a joint feasibility constraint on a latent variable to decompose an intractable
-    multi-agent constraint into independent single-agent sub-problems per state, then recombine via optimal
-    transport.
+  abstract_form: 'Condition a joint feasibility constraint on a latent variable to
+    decompose an intractable multi-agent constraint into independent single-agent
+    sub-problems per state, then recombine via optimal transport.
 
     '
-  before_state: 'A joint distribution over n agents'' beliefs must satisfy a continuum of cross-agent
-    consistency constraints (no-agreeing-to-disagree) that couple all agents unconditionally, making the
-    feasible set intractably complex even for two agents.
+  before_state: 'A joint distribution over n agents'' beliefs must satisfy a continuum
+    of cross-agent consistency constraints (no-agreeing-to-disagree) that couple all
+    agents unconditionally, making the feasible set intractably complex even for two
+    agents.
 
     '
-  obstacle: 'Unconditional joint feasibility imposes a continuum of hard-to-characterize disagreement
-    constraints across agents; averaging concentrated conditional distributions creates artificial correlation
-    bounds that tighten as signal precision increases, blocking any simple decomposition.
+  obstacle: 'Unconditional joint feasibility imposes a continuum of hard-to-characterize
+    disagreement constraints across agents; averaging concentrated conditional distributions
+    creates artificial correlation bounds that tighten as signal precision increases,
+    blocking any simple decomposition.
 
     '
-  transformation: 'Shift from unconditional joint belief distributions to conditional distributions given
-    the latent state. Within each state, the disagreeing-to-disagree constraint vanishes, so feasibility
-    reduces to independent per-agent martingale checks. Reconstruct the signal structure by setting the
-    conditional signal distribution equal to the desired conditional joint distribution directly (revelation
-    principle). Solve the resulting problem as a two-stage program: (1) select feasible marginals per
-    agent, (2) correlate them optimally via Monge-Kantorovich transport within each state.
+  transformation: 'Shift from unconditional joint belief distributions to conditional
+    distributions given the latent state. Within each state, the disagreeing-to-disagree
+    constraint vanishes, so feasibility reduces to independent per-agent martingale
+    checks. Reconstruct the signal structure by setting the conditional signal distribution
+    equal to the desired conditional joint distribution directly (revelation principle).
+    Solve the resulting problem as a two-stage program: (1) select feasible marginals
+    per agent, (2) correlate them optimally via Monge-Kantorovich transport within
+    each state.
 
     '
-  invariant_exploited: 'The martingale property is preserved under conditioning on the state — each agent''s
-    conditional belief distribution must still satisfy the single-agent martingale constraint, but no
-    cross-agent constraint survives conditioning. This is because the disagreeing-to-disagree constraint
-    is an unconditional averaging artifact that disappears when distributions are not averaged across
-    states.
+  invariant_exploited: 'The martingale property is preserved under conditioning on
+    the state — each agent''s conditional belief distribution must still satisfy the
+    single-agent martingale constraint, but no cross-agent constraint survives conditioning.
+    This is because the disagreeing-to-disagree constraint is an unconditional averaging
+    artifact that disappears when distributions are not averaged across states.
 
     '
-  cost_paid: 'The optimal within-state correlation step requires solving a Monge-Kantorovich optimal transport
-    problem, which scales with the number of agents and belief states. The dual formulation requires identifying
-    the correct envelope of utility functions (guess-and-verify). The decomposition does not extend to
-    higher-order beliefs or infinite state spaces.
+  cost_paid: 'The optimal within-state correlation step requires solving a Monge-Kantorovich
+    optimal transport problem, which scales with the number of agents and belief states.
+    The dual formulation requires identifying the correct envelope of utility functions
+    (guess-and-verify). The decomposition does not extend to higher-order beliefs
+    or infinite state spaces.
 
     '
   preconditions:
   - Finite state space with full-support prior
   - Finite number of agents
   - Objective depends only on first-order beliefs and the state (no higher-order beliefs)
-  - Single-agent feasible marginals are already characterized (martingale condition available)
+  - Single-agent feasible marginals are already characterized (martingale condition
+    available)
   failure_modes:
-  - Higher-order persuasion where agents' actions depend on beliefs about other agents' beliefs
-  - Infinite or continuous state spaces where the conditional decomposition argument breaks down
-  - Computational intractability of the optimal transport step for large numbers of agents or fine belief
-    grids
-  - Unconditional joint feasibility remains intractable — the decomposition only resolves conditional
-    feasibility
+  - Higher-order persuasion where agents' actions depend on beliefs about other agents'
+    beliefs
+  - Infinite or continuous state spaces where the conditional decomposition argument
+    breaks down
+  - Computational intractability of the optimal transport step for large numbers of
+    agents or fine belief grids
+  - Unconditional joint feasibility remains intractable — the decomposition only resolves
+    conditional feasibility
 sources:
 - id: ARXIV-2307.07672
   title: Feasible Conditional Belief Distributions
@@ -181,6 +205,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

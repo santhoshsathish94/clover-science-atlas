@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1502.06922
 kind: solved_problem
-title: 'Deep Sentence Embedding Using Long Short-Term Memory Networks: Analysis and Application to Information
-  Retrieval'
+title: 'Deep Sentence Embedding Using Long Short-Term Memory Networks: Analysis and
+  Application to Information Retrieval'
 year: 2016
 streams:
 - ai-solved-science
@@ -13,155 +13,174 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ec14fce0d8dae722193408c3785253c3e716e04791c7844ca3973b12bccc1f9b
-one_sentence_insight: An LSTM network reads a sentence word by word, accumulating meaning into its gated
-  hidden state so the final vector becomes a rich semantic embedding trainable from search-engine click
-  logs.
-the_trick: Train the LSTM-RNN with a pairwise logistic loss on query–clicked-document pairs harvested
-  from commercial search engine logs, maximizing cosine similarity between the clicked document's embedding
-  and the query's embedding while pushing unclicked documents apart. This weakly supervised signal lets
-  the model learn semantic relevance without any manually labelled sentence-pair data. The LSTM's input
-  and output gates selectively absorb important words and forget noise, so the final hidden vector encodes
-  full-sentence semantics.
-counterfactual: Without the LSTM cell's gated memory, a vanilla RNN suffers from vanishing gradients and
-  cannot capture long-term dependencies across a sentence, degrading embedding quality for longer documents
-  where word dependencies span distant positions.
+one_sentence_insight: An LSTM network reads a sentence word by word, accumulating
+  meaning into its gated hidden state so the final vector becomes a rich semantic
+  embedding trainable from search-engine click logs.
+the_trick: Train the LSTM-RNN with a pairwise logistic loss on query–clicked-document
+  pairs harvested from commercial search engine logs, maximizing cosine similarity
+  between the clicked document's embedding and the query's embedding while pushing
+  unclicked documents apart. This weakly supervised signal lets the model learn semantic
+  relevance without any manually labelled sentence-pair data. The LSTM's input and
+  output gates selectively absorb important words and forget noise, so the final hidden
+  vector encodes full-sentence semantics.
+counterfactual: Without the LSTM cell's gated memory, a vanilla RNN suffers from vanishing
+  gradients and cannot capture long-term dependencies across a sentence, degrading
+  embedding quality for longer documents where word dependencies span distant positions.
 enabling_conditions:
-- Access to large-scale weakly supervised click-through data from a commercial search engine
-- LSTM gated memory cells (input gate, output gate, cell state) that selectively retain or discard word
-  information
-- Pairwise logistic loss upper-bounding 0-1 pairwise accuracy with a scaling factor gamma to widen the
-  cosine similarity margin
-- Gradient re-normalization and Nesterov momentum scheduling to prevent gradient explosion during BPTT
-- Fixed letter tri-gram hashing operator to reduce word-vector dimensionality before LSTM input
+- Access to large-scale weakly supervised click-through data from a commercial search
+  engine
+- LSTM gated memory cells (input gate, output gate, cell state) that selectively retain
+  or discard word information
+- Pairwise logistic loss upper-bounding 0-1 pairwise accuracy with a scaling factor
+  gamma to widen the cosine similarity margin
+- Gradient re-normalization and Nesterov momentum scheduling to prevent gradient explosion
+  during BPTT
+- Fixed letter tri-gram hashing operator to reduce word-vector dimensionality before
+  LSTM input
 problem_structure:
-  objects: Sentences (queries and documents) represented as sequences of words; each word mapped to a
-    letter tri-gram vector via a fixed hashing operator; dense embedding vectors in a shared semantic
-    space; pairwise query-document relevance scores.
-  unknown: A mapping from variable-length text sequences to fixed-dimensional dense embedding vectors
-    such that cosine similarity between embeddings reflects semantic relevance.
-  constraints: No manually labelled sentence-pair data available; training signal comes from noisy click-through
-    logs with inherent biases (position bias, popularity bias); sequence lengths vary; word order matters
-    and must be preserved; embedding dimensionality is fixed regardless of input length.
-  objective: Maximize cosine similarity between query and clicked-document embeddings while minimizing
-    similarity with unclicked documents, measured by NDCG on human-rated web document ranking benchmarks.
-  regime: Large-scale web search with millions of query-document pairs; word sequences of moderate length
-    (tens to hundreds of tokens); high-dimensional sparse word representations compressed via tri-gram
-    hashing.
-  invariants: Cosine similarity is bounded in [-1, 1]; pairwise margin Delta lies in [-2, 2]; cell states
-    reset to zero at the beginning of each new sequence; the same parameter count (14.4M) is maintained
-    across compared architectures.
+  objects: Sentences (queries and documents) represented as sequences of words; each
+    word mapped to a letter tri-gram vector via a fixed hashing operator; dense embedding
+    vectors in a shared semantic space; pairwise query-document relevance scores.
+  unknown: A mapping from variable-length text sequences to fixed-dimensional dense
+    embedding vectors such that cosine similarity between embeddings reflects semantic
+    relevance.
+  constraints: No manually labelled sentence-pair data available; training signal
+    comes from noisy click-through logs with inherent biases (position bias, popularity
+    bias); sequence lengths vary; word order matters and must be preserved; embedding
+    dimensionality is fixed regardless of input length.
+  objective: Maximize cosine similarity between query and clicked-document embeddings
+    while minimizing similarity with unclicked documents, measured by NDCG on human-rated
+    web document ranking benchmarks.
+  regime: Large-scale web search with millions of query-document pairs; word sequences
+    of moderate length (tens to hundreds of tokens); high-dimensional sparse word
+    representations compressed via tri-gram hashing.
+  invariants: Cosine similarity is bounded in [-1, 1]; pairwise margin Delta lies
+    in [-2, 2]; cell states reset to zero at the beginning of each new sequence; the
+    same parameter count (14.4M) is maintained across compared architectures.
 failed_attempts:
 - approach: Paragraph Vector (doc2vec)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Doc2vec learned distributed representations of sentences and documents but was not designed
-    to capture fine-grained sentence structure or word-order dependencies within a sentence.
+  why_it_failed: Doc2vec learned distributed representations of sentences and documents
+    but was not designed to capture fine-grained sentence structure or word-order
+    dependencies within a sentence.
   span: s:006
 - approach: Unsupervised encoder-decoder with GRU-based RNNs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The unsupervised encoder-decoder method worked well on contiguous text corpora like BookCorpus
-    but was not designed for document retrieval tasks with supervision among queries and clicked/unclicked
-    documents.
+  why_it_failed: The unsupervised encoder-decoder method worked well on contiguous
+    text corpora like BookCorpus but was not designed for document retrieval tasks
+    with supervision among queries and clicked/unclicked documents.
   span: s:006
 - approach: DSSM (Deep Structured Semantic Model)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: DSSM treated input sentences as bags-of-words and did not model word dependencies explicitly,
-    losing all sequential structure within a sentence.
+  why_it_failed: DSSM treated input sentences as bags-of-words and did not model word
+    dependencies explicitly, losing all sequential structure within a sentence.
   span: s:007
 - approach: CLSM (Convolutional Latent Semantic Model)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: CLSM treated sentences as bags of n-grams with a fixed window size, capturing only local
-    word dependencies and imposing a serious limitation on window size via max-pooling to form a global
-    feature vector.
+  why_it_failed: CLSM treated sentences as bags of n-grams with a fixed window size,
+    capturing only local word dependencies and imposing a serious limitation on window
+    size via max-pooling to form a global feature vector.
   span: s:007
 - approach: DCNN (Dynamic Convolutional Neural Network)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: DCNN used dynamic k-max-pooling but by design could not capture long-distance dependencies
-    among words belonging to non-overlapping n-grams.
+  why_it_failed: DCNN used dynamic k-max-pooling but by design could not capture long-distance
+    dependencies among words belonging to non-overlapping n-grams.
   span: s:007
 - approach: Vanilla RNN
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The vanilla RNN, while principled for sequential processing, suffered from the vanishing
-    gradient problem, making it difficult to learn long-term dependencies within a sentence.
+  why_it_failed: The vanilla RNN, while principled for sequential processing, suffered
+    from the vanishing gradient problem, making it difficult to learn long-term dependencies
+    within a sentence.
   span: s:014
 operator_interface:
   requires:
   - Input is a sequential token sequence of bounded or known length
-  - Each token is representable as a fixed-dimension vector (via hashing or learned embedding)
-  - Weakly supervised pairwise relevance signal (positive/negative pairs) is available for training
+  - Each token is representable as a fixed-dimension vector (via hashing or learned
+    embedding)
+  - Weakly supervised pairwise relevance signal (positive/negative pairs) is available
+    for training
   - Cell state is reset to zero at the start of each new sequence
   produces:
   - A single fixed-dimension dense vector encoding the full sequence semantics
   - A cosine-similarity metric on the output space suitable for nearest-neighbor ranking
   conflicts_with:
-  - Sequences whose semantic content is order-invariant (gated sequential processing adds unnecessary
-    overhead)
-  - Tasks requiring exact positional indexing of individual tokens in the output (information is compressed
-    into a single vector)
+  - Sequences whose semantic content is order-invariant (gated sequential processing
+    adds unnecessary overhead)
+  - Tasks requiring exact positional indexing of individual tokens in the output (information
+    is compressed into a single vector)
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'A gated recurrent network sequentially absorbs a variable-length token sequence into
-    a fixed-dimensional hidden state via learnable input/output gates and a persistent cell state, then
-    a pairwise logistic loss trained on weakly supervised click-through pairs maps the final hidden state
-    into a cosine-similarity metric space where semantically relevant pairs are close and irrelevant pairs
+  abstract_form: 'A gated recurrent network sequentially absorbs a variable-length
+    token sequence into a fixed-dimensional hidden state via learnable input/output
+    gates and a persistent cell state, then a pairwise logistic loss trained on weakly
+    supervised click-through pairs maps the final hidden state into a cosine-similarity
+    metric space where semantically relevant pairs are close and irrelevant pairs
     are far apart.
 
     '
-  before_state: 'A variable-length ordered token sequence with no shared semantic embedding space; relevance
-    between two sequences must be computed by explicit token-overlap or fixed-window n-gram matching,
-    which cannot capture long-range or order-sensitive dependencies.
+  before_state: 'A variable-length ordered token sequence with no shared semantic
+    embedding space; relevance between two sequences must be computed by explicit
+    token-overlap or fixed-window n-gram matching, which cannot capture long-range
+    or order-sensitive dependencies.
 
     '
-  obstacle: '(1) Vanilla recurrent networks suffer vanishing gradients over long sequences, preventing
-    accumulation of context from distant positions. (2) Bag-of-words and fixed-window n-gram models discard
-    word order and cannot model dependencies spanning non-overlapping spans. (3) Manually labelled sentence-pair
-    data is scarce, yet abundant weakly supervised relevance signals (e.g., click-through logs) exist
+  obstacle: '(1) Vanilla recurrent networks suffer vanishing gradients over long sequences,
+    preventing accumulation of context from distant positions. (2) Bag-of-words and
+    fixed-window n-gram models discard word order and cannot model dependencies spanning
+    non-overlapping spans. (3) Manually labelled sentence-pair data is scarce, yet
+    abundant weakly supervised relevance signals (e.g., click-through logs) exist
     but carry inherent biases.
 
     '
-  transformation: 'Each token is hashed into a fixed-dimension vector via a static letter n-gram operator,
-    then fed sequentially into a gated recurrent unit with input gate, output gate, and cell state. The
-    input gate selectively absorbs or attenuates each token''s contribution to the cell state; the output
-    gate produces the hidden activation. The final hidden state at the last time step is taken as the
-    sequence embedding. Training minimizes a pairwise logistic loss (scaled cosine margin) on weakly supervised
-    positive/negative pairs, using BPTT with Nesterov momentum scheduling and gradient re-normalization.
+  transformation: 'Each token is hashed into a fixed-dimension vector via a static
+    letter n-gram operator, then fed sequentially into a gated recurrent unit with
+    input gate, output gate, and cell state. The input gate selectively absorbs or
+    attenuates each token''s contribution to the cell state; the output gate produces
+    the hidden activation. The final hidden state at the last time step is taken as
+    the sequence embedding. Training minimizes a pairwise logistic loss (scaled cosine
+    margin) on weakly supervised positive/negative pairs, using BPTT with Nesterov
+    momentum scheduling and gradient re-normalization.
 
     '
-  invariant_exploited: 'The gated cell-state mechanism provides a multiplicative interaction (element-wise
-    gate × state) that creates gradient paths with near-unit magnitude, approximately preserving gradient
-    flow over long sequences and enabling selective memory retention — an amortized approximation of the
-    associative memory property without requiring exact algebraic orthogonality.
+  invariant_exploited: 'The gated cell-state mechanism provides a multiplicative interaction
+    (element-wise gate × state) that creates gradient paths with near-unit magnitude,
+    approximately preserving gradient flow over long sequences and enabling selective
+    memory retention — an amortized approximation of the associative memory property
+    without requiring exact algebraic orthogonality.
 
     '
-  cost_paid: 'Sequential processing prevents parallelization across time steps; BPTT memory scales linearly
-    with sequence length; training requires careful gradient re-normalization and momentum scheduling
-    to avoid explosion; the learned embedding is biased by the weakly supervised training signal (e.g.,
-    position bias, popularity bias in click-through logs); the fixed-dimension output compresses all sequence
+  cost_paid: 'Sequential processing prevents parallelization across time steps; BPTT
+    memory scales linearly with sequence length; training requires careful gradient
+    re-normalization and momentum scheduling to avoid explosion; the learned embedding
+    is biased by the weakly supervised training signal (e.g., position bias, popularity
+    bias in click-through logs); the fixed-dimension output compresses all sequence
     information into a single vector, losing fine-grained positional detail.
 
     '
   preconditions:
   - Tokens must arrive in a fixed sequential order with known or bounded maximum length
-  - A weakly supervised pairwise relevance signal (positive vs. negative) must be available for training
+  - A weakly supervised pairwise relevance signal (positive vs. negative) must be
+    available for training
   - Cell state must be explicitly reset between independent sequences
   - Token-to-vector mapping (hashing or learned) must produce fixed-dimension inputs
   failure_modes:
-  - For very long sequences, even gated memory may fail to retain early-token information by the final
-    time step (residual long-range degradation)
-  - Training signal bias (e.g., click position bias) propagates into the learned embedding space, distorting
-    relevance rankings
+  - For very long sequences, even gated memory may fail to retain early-token information
+    by the final time step (residual long-range degradation)
+  - Training signal bias (e.g., click position bias) propagates into the learned embedding
+    space, distorting relevance rankings
   - Gradient explosion during BPTT if re-normalization or momentum scheduling is omitted
-  - The single-vector bottleneck compresses all semantic content, making it unsuitable for tasks requiring
-    explicit token-level alignment or multi-granularity retrieval
+  - The single-vector bottleneck compresses all semantic content, making it unsuitable
+    for tasks requiring explicit token-level alignment or multi-granularity retrieval
 sources:
 - id: ARXIV-1502.06922
-  title: 'Deep Sentence Embedding Using Long Short-Term Memory Networks: Analysis and Application to Information
-    Retrieval'
+  title: 'Deep Sentence Embedding Using Long Short-Term Memory Networks: Analysis
+    and Application to Information Retrieval'
   url: https://doi.org/10.1109/taslp.2016.2520371
 solves:
 - P-deep-sentence-embedding-using-long-short-term-memory-net
@@ -207,6 +226,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

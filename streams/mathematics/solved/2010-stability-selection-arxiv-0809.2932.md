@@ -12,130 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7aff8205ef3f229b12d64c022af589c9f9eb33ef9612ae03f606eb2b710b0152
-one_sentence_insight: Repeatedly subsampling data and recording variable selection frequencies yields
-  finite-sample false-discovery control without needing to know the noise level.
-the_trick: Instead of trusting a single model fit at one regularisation parameter λ, stability selection
-  draws many random half-size subsamples, runs the base selection algorithm on each, and records how often
-  every variable is selected — producing a "stability path" of selection probabilities. Variables whose
-  selection probability exceeds a threshold π_thr (typically 0.6–0.9) are retained, and the expected number
-  of false selections is bounded by a closed-form expression involving only the average model size and
-  π_thr, with no dependence on the unknown noise level.
-counterfactual: Without subsampling-based stability selection, choosing the right λ for consistent variable
-  selection requires knowing the noise level, which is extremely difficult to estimate in high-dimensional
-  settings; cross-validated λ choices typically include far too many noise variables, as demonstrated
-  when 14 permuted noise genes were selected by cross-validation on the vitamin gene-expression dataset.
+one_sentence_insight: Repeatedly subsampling data and recording variable selection
+  frequencies yields finite-sample false-discovery control without needing to know
+  the noise level.
+the_trick: Instead of trusting a single model fit at one regularisation parameter
+  λ, stability selection draws many random half-size subsamples, runs the base selection
+  algorithm on each, and records how often every variable is selected — producing
+  a "stability path" of selection probabilities. Variables whose selection probability
+  exceeds a threshold π_thr (typically 0.6–0.9) are retained, and the expected number
+  of false selections is bounded by a closed-form expression involving only the average
+  model size and π_thr, with no dependence on the unknown noise level.
+counterfactual: Without subsampling-based stability selection, choosing the right
+  λ for consistent variable selection requires knowing the noise level, which is extremely
+  difficult to estimate in high-dimensional settings; cross-validated λ choices typically
+  include far too many noise variables, as demonstrated when 14 permuted noise genes
+  were selected by cross-validation on the vitamin gene-expression dataset.
 enabling_conditions:
 - Noise variables are exchangeable (or independent) under the design matrix
 - The base selection procedure performs no worse than random guessing for noise variables
-- Subsamples of size ⌊n/2⌋ are drawn without replacement, providing sufficient randomness for probability
-  estimation
-- The regularisation region Λ is chosen so that the average number of selected variables q_Λ is controlled
+- Subsamples of size ⌊n/2⌋ are drawn without replacement, providing sufficient randomness
+  for probability estimation
+- The regularisation region Λ is chosen so that the average number of selected variables
+  q_Λ is controlled
 problem_structure:
-  objects: A p-dimensional sparse coefficient vector β with ‖β‖₀ = s ≪ p, a design matrix of n observations,
-    and a base selection procedure parameterised by λ ∈ Λ that outputs a selected set Ŝ^λ ⊆ {1, …, p}.
-  unknown: 'The true set S = {k : βₖ ≠ 0} of relevant variables, and a finite-sample upper bound on the
-    expected number of falsely selected variables E(V).'
-  constraints: The p ≫ n regime (more variables than observations), noise level is unknown and hard to
-    estimate, design matrix may violate restrictive conditions needed for classical consistency, and noise
-    variables must satisfy exchangeability for the error bound to hold.
-  objective: Control the expected number of falsely selected variables E(V) ≤ q_Λ² / [(2π_thr − 1) · p]
-    while achieving variable selection consistency under weaker assumptions than the original Lasso requires.
-  regime: High-dimensional p ≫ n regime where the number of candidate variables far exceeds the number
-    of observations, typical of genomics and graphical modelling applications.
-  invariants: The selection probability Π̂ₖ^λ for truly relevant variables remains high across subsamples
-    while noise variables have low selection probabilities; the error bound depends only on q_Λ and π_thr,
-    not on the unknown noise level.
+  objects: A p-dimensional sparse coefficient vector β with ‖β‖₀ = s ≪ p, a design
+    matrix of n observations, and a base selection procedure parameterised by λ ∈
+    Λ that outputs a selected set Ŝ^λ ⊆ {1, …, p}.
+  unknown: 'The true set S = {k : βₖ ≠ 0} of relevant variables, and a finite-sample
+    upper bound on the expected number of falsely selected variables E(V).'
+  constraints: The p ≫ n regime (more variables than observations), noise level is
+    unknown and hard to estimate, design matrix may violate restrictive conditions
+    needed for classical consistency, and noise variables must satisfy exchangeability
+    for the error bound to hold.
+  objective: Control the expected number of falsely selected variables E(V) ≤ q_Λ²
+    / [(2π_thr − 1) · p] while achieving variable selection consistency under weaker
+    assumptions than the original Lasso requires.
+  regime: High-dimensional p ≫ n regime where the number of candidate variables far
+    exceeds the number of observations, typical of genomics and graphical modelling
+    applications.
+  invariants: The selection probability Π̂ₖ^λ for truly relevant variables remains
+    high across subsamples while noise variables have low selection probabilities;
+    the error bound depends only on q_Λ and π_thr, not on the unknown noise level.
 failed_attempts:
 - approach: Cross-validated Lasso path selection
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prediction-optimal and cross-validated choices of λ include too many variables, making
-    them unsuitable for consistent variable selection; on the vitamin gene-expression dataset, 14 permuted
-    noise genes were included in the cross-validated model.
+  why_it_failed: Prediction-optimal and cross-validated choices of λ include too many
+    variables, making them unsuitable for consistent variable selection; on the vitamin
+    gene-expression dataset, 14 permuted noise genes were included in the cross-validated
+    model.
   span: s:024
 - approach: Single-λ Lasso with theoretically motivated λ
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The regularisation parameter λ must depend on the unknown noise level of the observations,
-    which is very hard to estimate in p ≫ n settings, and asymptotic consistency results require restrictive
-    design conditions on the design matrix that are often violated in practice.
+  why_it_failed: The regularisation parameter λ must depend on the unknown noise level
+    of the observations, which is very hard to estimate in p ≫ n settings, and asymptotic
+    consistency results require restrictive design conditions on the design matrix
+    that are often violated in practice.
   span: s:036
 - approach: ℓ₀-penalised maximum likelihood (exhaustive subset selection)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The ℓ₀-norm penalty directly targets the correct sparsity structure but the resulting
-    optimisation becomes computationally infeasible as p grows large, requiring exhaustive search over
-    exponentially many subsets.
+  why_it_failed: The ℓ₀-norm penalty directly targets the correct sparsity structure
+    but the resulting optimisation becomes computationally infeasible as p grows large,
+    requiring exhaustive search over exponentially many subsets.
   span: s:007
 operator_interface:
   requires:
-  - A base selection procedure parameterized by a tuning parameter λ ∈ Λ that outputs a discrete selected
-    set Ŝ^λ ⊆ {1,…,p}
+  - A base selection procedure parameterized by a tuning parameter λ ∈ Λ that outputs
+    a discrete selected set Ŝ^λ ⊆ {1,…,p}
   - A sample of size n with p variables (p may exceed n)
   - Noise variables that are exchangeable or approximately independent under the design
   - Base procedure performs at least as well as random guessing on noise variables
   produces:
-  - A filtered variable set with finite-sample upper bound E(V) ≤ q_Λ² / [(2π_thr − 1) · p] on expected
-    false selections
-  - Selection consistency under weaker design conditions than the base procedure alone requires
+  - A filtered variable set with finite-sample upper bound E(V) ≤ q_Λ² / [(2π_thr
+    − 1) · p] on expected false selections
+  - Selection consistency under weaker design conditions than the base procedure alone
+    requires
   - Stability paths Π̂ₖ^λ quantifying per-variable selection probability across subsamples
   conflicts_with:
-  - Noise variables strongly correlated in a non-exchangeable structure (exchangeability assumption violated)
+  - Noise variables strongly correlated in a non-exchangeable structure (exchangeability
+    assumption violated)
   - Base procedure systematically worse than random guessing on noise variables
   - Settings where subsampling destroys critical dependency structure in the data
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Repeated subsampling of a finite dataset combined with thresholding of per-element selection
-    frequencies yields a filtered subset whose expected false-positive count is deterministically bounded,
-    without requiring knowledge of the noise level.
+  abstract_form: 'Repeated subsampling of a finite dataset combined with thresholding
+    of per-element selection frequencies yields a filtered subset whose expected false-positive
+    count is deterministically bounded, without requiring knowledge of the noise level.
 
     '
-  before_state: 'A base selection procedure with a tuning parameter λ produces a selected set Ŝ^λ whose
-    size and composition are highly sensitive to λ; no principled criterion exists to choose λ for consistent
-    recovery of the true set S when p ≫ n and the noise level is unknown.
+  before_state: 'A base selection procedure with a tuning parameter λ produces a selected
+    set Ŝ^λ whose size and composition are highly sensitive to λ; no principled criterion
+    exists to choose λ for consistent recovery of the true set S when p ≫ n and the
+    noise level is unknown.
 
     '
-  obstacle: 'The optimal λ for consistent variable selection depends on the unknown noise level, which
-    is infeasible to estimate in high-dimensional regimes; cross-validated or prediction-optimal λ values
-    systematically over-select noise variables, and asymptotic consistency of the base procedure requires
-    restrictive design conditions that are often violated.
+  obstacle: 'The optimal λ for consistent variable selection depends on the unknown
+    noise level, which is infeasible to estimate in high-dimensional regimes; cross-validated
+    or prediction-optimal λ values systematically over-select noise variables, and
+    asymptotic consistency of the base procedure requires restrictive design conditions
+    that are often violated.
 
     '
-  transformation: 'Draw B random subsamples of size ⌊n/2⌋ without replacement; for each subsample and
-    each λ ∈ Λ, run the base procedure to obtain Ŝ^λ(I); compute the empirical selection probability Π̂ₖ^λ
-    for each element k; retain only those k with max_λ Π̂ₖ^λ ≥ π_thr. The resulting set satisfies E(V)
-    ≤ q_Λ² / [(2π_thr − 1) · p] under exchangeability of noise elements and the condition that the base
+  transformation: 'Draw B random subsamples of size ⌊n/2⌋ without replacement; for
+    each subsample and each λ ∈ Λ, run the base procedure to obtain Ŝ^λ(I); compute
+    the empirical selection probability Π̂ₖ^λ for each element k; retain only those
+    k with max_λ Π̂ₖ^λ ≥ π_thr. The resulting set satisfies E(V) ≤ q_Λ² / [(2π_thr
+    − 1) · p] under exchangeability of noise elements and the condition that the base
     procedure is not worse than random guessing.
 
     '
-  invariant_exploited: 'Exchangeability of noise variables ensures that each noise element is equally
-    likely to be selected in any subsample, so its selection probability concentrates near a low value;
-    the gap between signal-element selection probabilities (high) and noise-element probabilities (low)
-    is amplified by subsampling, enabling a deterministic finite-sample bound on false selections via
-    a counting argument over the Λ region.
+  invariant_exploited: 'Exchangeability of noise variables ensures that each noise
+    element is equally likely to be selected in any subsample, so its selection probability
+    concentrates near a low value; the gap between signal-element selection probabilities
+    (high) and noise-element probabilities (low) is amplified by subsampling, enabling
+    a deterministic finite-sample bound on false selections via a counting argument
+    over the Λ region.
 
     '
-  cost_paid: 'B × |Λ| base-procedure fits (roughly 25× a single full-data fit for B=100 subsamples of
-    size n/2); the exchangeability assumption on noise variables; the requirement that the base procedure
-    beats random guessing; conservative constant in the bound (e.g., E(V) ≤ 4.0 in the toy example even
-    when actual false positives are zero).
+  cost_paid: 'B × |Λ| base-procedure fits (roughly 25× a single full-data fit for
+    B=100 subsamples of size n/2); the exchangeability assumption on noise variables;
+    the requirement that the base procedure beats random guessing; conservative constant
+    in the bound (e.g., E(V) ≤ 4.0 in the toy example even when actual false positives
+    are zero).
 
     '
   preconditions:
-  - A base selection procedure that outputs a discrete set and is parameterized by a tuning parameter
-  - Noise variables are exchangeable or approximately independent under the design matrix
-  - The base procedure selects each noise variable with probability no greater than that of a signal variable
-    (not worse than random guessing)
-  - Subsampling does not destroy structural dependencies critical to the base procedure's validity
+  - A base selection procedure that outputs a discrete set and is parameterized by
+    a tuning parameter
+  - Noise variables are exchangeable or approximately independent under the design
+    matrix
+  - The base procedure selects each noise variable with probability no greater than
+    that of a signal variable (not worse than random guessing)
+  - Subsampling does not destroy structural dependencies critical to the base procedure's
+    validity
   failure_modes:
-  - Noise variables are strongly correlated in a non-exchangeable pattern, violating the exchangeability
-    assumption and weakening the error bound
-  - The base procedure is systematically worse than random guessing on noise variables, invalidating the
-    counting bound
-  - Subsampling of size ⌊n/2⌋ destroys critical dependency or temporal structure in the data, degrading
-    the base procedure's signal detection
-  - The tuning region Λ is chosen too broadly, inflating q_Λ and loosening the bound beyond practical
-    usefulness
+  - Noise variables are strongly correlated in a non-exchangeable pattern, violating
+    the exchangeability assumption and weakening the error bound
+  - The base procedure is systematically worse than random guessing on noise variables,
+    invalidating the counting bound
+  - Subsampling of size ⌊n/2⌋ destroys critical dependency or temporal structure in
+    the data, degrading the base procedure's signal detection
+  - The tuning region Λ is chosen too broadly, inflating q_Λ and loosening the bound
+    beyond practical usefulness
 sources:
 - id: ARXIV-0809.2932
   title: Stability Selection
@@ -181,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4019210
 kind: solved_problem
-title: 'Automatic denoising of functional MRI data: Combining independent component analysis and hierarchical
-  fusion of classifiers'
+title: 'Automatic denoising of functional MRI data: Combining independent component
+  analysis and hierarchical fusion of classifiers'
 year: 2014
 streams:
 - neuroscience
@@ -13,143 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a68e6c6f13bef48558fcc5a8068b8c202b38d6ea96127f8d43d67ea0b772b317
-one_sentence_insight: ICA cleanly separates noise from signal in fMRI, but the real bottleneck is automatic
-  classification of which components to remove, which FIX solves with a rich multi-feature supervised
-  classifier.
-the_trick: FIX engineers over 180 spatial and temporal features per ICA component — covering AR-model
-  smoothness, FFT power-spectrum shape, tissue-type correlation, brain-edge overlap, vein-mask overlap,
-  and spatial cluster statistics — then feeds the full feature vector into a hierarchical classifier trained
-  on hand-labelled components. This multi-domain feature representation makes the classification step
-  fully automatic after a one-time training effort, eliminating the need for expert manual inspection
-  on every new dataset.
-counterfactual: Without FIX's rich feature set and classifier, manual classification of ICA components
-  remains labour-intensive and requires deep expertise in all possible signal and noise fluctuation characteristics,
-  making it impractical for large datasets or resting-state studies where spatially extended artefacts
-  are easily mistaken for functional connectivity.
+one_sentence_insight: ICA cleanly separates noise from signal in fMRI, but the real
+  bottleneck is automatic classification of which components to remove, which FIX
+  solves with a rich multi-feature supervised classifier.
+the_trick: FIX engineers over 180 spatial and temporal features per ICA component
+  — covering AR-model smoothness, FFT power-spectrum shape, tissue-type correlation,
+  brain-edge overlap, vein-mask overlap, and spatial cluster statistics — then feeds
+  the full feature vector into a hierarchical classifier trained on hand-labelled
+  components. This multi-domain feature representation makes the classification step
+  fully automatic after a one-time training effort, eliminating the need for expert
+  manual inspection on every new dataset.
+counterfactual: Without FIX's rich feature set and classifier, manual classification
+  of ICA components remains labour-intensive and requires deep expertise in all possible
+  signal and noise fluctuation characteristics, making it impractical for large datasets
+  or resting-state studies where spatially extended artefacts are easily mistaken
+  for functional connectivity.
 enabling_conditions:
-- Spatial ICA (MELODIC/FastICA) reliably decomposes fMRI data into spatially independent components with
-  separable spatial maps and time courses
-- A training set of hand-labelled components (good, bad, unknown) covering the artefact types present
-  in the target dataset is available
-- Sufficient spatial and temporal resolution exists for the 180+ engineered features to discriminate signal
-  from noise
-- Preprocessing (motion correction, temporal filtering) has already been applied so FIX targets only structured
-  noise that survives those steps
+- Spatial ICA (MELODIC/FastICA) reliably decomposes fMRI data into spatially independent
+  components with separable spatial maps and time courses
+- A training set of hand-labelled components (good, bad, unknown) covering the artefact
+  types present in the target dataset is available
+- Sufficient spatial and temporal resolution exists for the 180+ engineered features
+  to discriminate signal from noise
+- Preprocessing (motion correction, temporal filtering) has already been applied so
+  FIX targets only structured noise that survives those steps
 problem_structure:
-  objects: fMRI data tensor Y (time × voxels), decomposed via spatial ICA into K components each with
-    a spatial Z-statistic map and a temporal time course, plus a feature vector of 180+ spatial and temporal
-    descriptors per component.
-  unknown: A binary label (signal vs. noise) for each of the K ICA components, determining which time
-    courses to regress out or which spatial maps to subtract from the data.
-  constraints: Components must be classified conservatively — unknown defaults to signal to avoid removing
-    valid neural data; feature extraction operates on thresholded Z-stat maps (τ = 2.5); spatial smoothing
-    before ICA can reduce sensitivity to certain artefact types; the classifier is fixed after training
-    and cannot adapt to novel artefact types absent from training data.
-  objective: Maximize agreement between automatic component classification and expert manual classification,
-    achieving good-to-excellent performance across diverse resting-state and task fMRI datasets.
-  regime: Typical resting-state or task fMRI with hundreds of time points and tens of thousands of voxels;
-    spatial ICA is preferred because voxel count far exceeds time-point count and neural processes are
-    more non-Gaussian in space than in time.
-  invariants: The linear mixture model Y = A·M + E holds; spatial independence of components is preserved;
-    the feature set is deterministic given the component maps and time courses; conservatism bias (unknown
-    → signal) is maintained across all classifications.
+  objects: fMRI data tensor Y (time × voxels), decomposed via spatial ICA into K components
+    each with a spatial Z-statistic map and a temporal time course, plus a feature
+    vector of 180+ spatial and temporal descriptors per component.
+  unknown: A binary label (signal vs. noise) for each of the K ICA components, determining
+    which time courses to regress out or which spatial maps to subtract from the data.
+  constraints: Components must be classified conservatively — unknown defaults to
+    signal to avoid removing valid neural data; feature extraction operates on thresholded
+    Z-stat maps (τ = 2.5); spatial smoothing before ICA can reduce sensitivity to
+    certain artefact types; the classifier is fixed after training and cannot adapt
+    to novel artefact types absent from training data.
+  objective: Maximize agreement between automatic component classification and expert
+    manual classification, achieving good-to-excellent performance across diverse
+    resting-state and task fMRI datasets.
+  regime: Typical resting-state or task fMRI with hundreds of time points and tens
+    of thousands of voxels; spatial ICA is preferred because voxel count far exceeds
+    time-point count and neural processes are more non-Gaussian in space than in time.
+  invariants: The linear mixture model Y = A·M + E holds; spatial independence of
+    components is preserved; the feature set is deterministic given the component
+    maps and time courses; conservatism bias (unknown → signal) is maintained across
+    all classifications.
 failed_attempts:
-- approach: Model-based approaches like RETROICOR that measure cardiac and respiratory phases externally
-    and remove Fourier terms synchronised with those measurements
+- approach: Model-based approaches like RETROICOR that measure cardiac and respiratory
+    phases externally and remove Fourier terms synchronised with those measurements
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These approaches depend heavily on the availability and quality of external physiological
-    recordings and cannot address artefacts like scanner issues or head motion that have no corresponding
-    external monitor signal.
+  why_it_failed: These approaches depend heavily on the availability and quality of
+    external physiological recordings and cannot address artefacts like scanner issues
+    or head motion that have no corresponding external monitor signal.
   span: s:004
-- approach: Early automatic classification attempts characterising components by task-related changes
-    in signal intensity and variance
+- approach: Early automatic classification attempts characterising components by task-related
+    changes in signal intensity and variance
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods worked for task fMRI but did not naturally extend to resting-state data,
-    where no task regressor exists to anchor the classification, leaving a gap in automatic noise identification
-    for resting-state studies.
+  why_it_failed: These methods worked for task fMRI but did not naturally extend to
+    resting-state data, where no task regressor exists to anchor the classification,
+    leaving a gap in automatic noise identification for resting-state studies.
   span: s:007
-- approach: Single-feature or narrow-statistic approaches that characterised only voxel activity without
-    breadth across artefact types
+- approach: Single-feature or narrow-statistic approaches that characterised only
+    voxel activity without breadth across artefact types
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: No single feature or simple statistic could reliably separate signal from noise across
-    the full diversity of artefact types — motion, white matter, susceptibility artefacts, cardiac pulsation,
-    large veins, and scanner reconstruction issues — requiring a rich multi-dimensional feature representation
-    instead.
+  why_it_failed: No single feature or simple statistic could reliably separate signal
+    from noise across the full diversity of artefact types — motion, white matter,
+    susceptibility artefacts, cardiac pulsation, large veins, and scanner reconstruction
+    issues — requiring a rich multi-dimensional feature representation instead.
   span: s:015
 operator_interface:
   requires:
-  - A linear mixture decomposition yielding K components, each with a spatial map and a time course
-  - A labelled training set of components covering all artefact types present in the target domain
-  - A fixed, pre-computed feature-extraction pipeline spanning temporal and spatial domains
+  - A linear mixture decomposition yielding K components, each with a spatial map
+    and a time course
+  - A labelled training set of components covering all artefact types present in the
+    target domain
+  - A fixed, pre-computed feature-extraction pipeline spanning temporal and spatial
+    domains
   produces:
-  - A binary (or ternary) classification of each component as signal or artefact, enabling targeted removal
+  - A binary (or ternary) classification of each component as signal or artefact,
+    enabling targeted removal
   - A cleaned dataset with artefact components regressed out or subtracted
   conflicts_with:
-  - Novel artefact types absent from the training set and not captured by the existing feature set
-  - Domains where the decomposition does not yield separable components with distinct spatiotemporal signatures
+  - Novel artefact types absent from the training set and not captured by the existing
+    feature set
+  - Domains where the decomposition does not yield separable components with distinct
+    spatiotemporal signatures
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Decompose a mixed signal into independent components, extract a rich multi-domain feature
-    vector per component, train a supervised classifier on hand-labelled examples, then regress out or
-    subtract components classified as nuisance to recover the clean signal subspace.
+  abstract_form: 'Decompose a mixed signal into independent components, extract a
+    rich multi-domain feature vector per component, train a supervised classifier
+    on hand-labelled examples, then regress out or subtract components classified
+    as nuisance to recover the clean signal subspace.
 
     '
-  before_state: 'A high-dimensional observed signal expressed as a linear mixture of K latent sources,
-    where some sources carry the target signal and others carry structured nuisance, but no single scalar
-    statistic reliably separates the two classes.
+  before_state: 'A high-dimensional observed signal expressed as a linear mixture
+    of K latent sources, where some sources carry the target signal and others carry
+    structured nuisance, but no single scalar statistic reliably separates the two
+    classes.
 
     '
-  obstacle: 'The decomposition step (ICA) cleanly separates sources, but the classification step — deciding
-    which components are nuisance — cannot be solved by any single feature or simple heuristic because
-    nuisance types are heterogeneous and their spatiotemporal signatures overlap with signal in individual
-    feature dimensions.
+  obstacle: 'The decomposition step (ICA) cleanly separates sources, but the classification
+    step — deciding which components are nuisance — cannot be solved by any single
+    feature or simple heuristic because nuisance types are heterogeneous and their
+    spatiotemporal signatures overlap with signal in individual feature dimensions.
 
     '
-  transformation: '(1) Linear mixture decomposition into K independent components. (2) Extraction of a
-    high-dimensional (>180) feature vector per component spanning temporal statistics (AR parameters,
-    spectral power ratios, distributional shape, motion correlations) and spatial statistics (cluster
-    morphology, tissue-type overlap, edge/vein-mask overlap, smoothness). (3) Supervised hierarchical
-    classification on the full feature vector using hand-labelled training data. (4) Regression-out or
-    subtraction of components flagged as nuisance from the original data.
+  transformation: '(1) Linear mixture decomposition into K independent components.
+    (2) Extraction of a high-dimensional (>180) feature vector per component spanning
+    temporal statistics (AR parameters, spectral power ratios, distributional shape,
+    motion correlations) and spatial statistics (cluster morphology, tissue-type overlap,
+    edge/vein-mask overlap, smoothness). (3) Supervised hierarchical classification
+    on the full feature vector using hand-labelled training data. (4) Regression-out
+    or subtraction of components flagged as nuisance from the original data.
 
     '
-  invariant_exploited: 'Statistical independence of the latent sources (ICA assumption) ensures that each
-    component''s spatiotemporal signature is characteristic of a single generative process, making multi-feature
-    discrimination feasible; additionally, nuisance components tend to occupy lower-variance or non-neural
-    subspaces that are distinguishable in aggregate feature space even when no single feature is decisive.
+  invariant_exploited: 'Statistical independence of the latent sources (ICA assumption)
+    ensures that each component''s spatiotemporal signature is characteristic of a
+    single generative process, making multi-feature discrimination feasible; additionally,
+    nuisance components tend to occupy lower-variance or non-neural subspaces that
+    are distinguishable in aggregate feature space even when no single feature is
+    decisive.
 
     '
-  cost_paid: 'Requires a non-trivial hand-labelled training set covering all artefact types; the feature
-    set is fixed and hand-engineered, so novel artefact types outside the training distribution are undetected;
-    spatial smoothing applied before decomposition may reduce sensitivity to certain artefact and signal
-    types; the classifier is only as good as the feature representation, which may miss artefacts whose
-    signatures are not captured by the chosen 180+ statistics.
+  cost_paid: 'Requires a non-trivial hand-labelled training set covering all artefact
+    types; the feature set is fixed and hand-engineered, so novel artefact types outside
+    the training distribution are undetected; spatial smoothing applied before decomposition
+    may reduce sensitivity to certain artefact and signal types; the classifier is
+    only as good as the feature representation, which may miss artefacts whose signatures
+    are not captured by the chosen 180+ statistics.
 
     '
   preconditions:
-  - The observed signal must be expressible as a linear mixture of statistically independent components
-    (ICA applicability).
-  - The number of components K must be chosen or estimated such that signal and nuisance sources are not
-    merged.
-  - A labelled training set must exist that covers the artefact types present in the target domain.
-  - The feature-extraction pipeline must be applicable to the component representations (both temporal
-    and spatial features must be computable).
+  - The observed signal must be expressible as a linear mixture of statistically independent
+    components (ICA applicability).
+  - The number of components K must be chosen or estimated such that signal and nuisance
+    sources are not merged.
+  - A labelled training set must exist that covers the artefact types present in the
+    target domain.
+  - The feature-extraction pipeline must be applicable to the component representations
+    (both temporal and spatial features must be computable).
   failure_modes:
-  - Novel artefact types not represented in the training set and not captured by the existing feature
-    set will be misclassified as signal.
-  - If spatial smoothing before decomposition merges a nuisance source with a signal source, the component
-    is no longer separable and classification fails.
-  - Nuisance components whose temporal characteristics closely mimic signal (e.g., periodic physiological
-    artefacts) may evade detection if the relevant spectral features are not in the fixed feature set.
-  - The conservatism bias (unknown defaults to signal) means residual nuisance may persist in the cleaned
-    output, reducing denoising completeness.
+  - Novel artefact types not represented in the training set and not captured by the
+    existing feature set will be misclassified as signal.
+  - If spatial smoothing before decomposition merges a nuisance source with a signal
+    source, the component is no longer separable and classification fails.
+  - Nuisance components whose temporal characteristics closely mimic signal (e.g.,
+    periodic physiological artefacts) may evade detection if the relevant spectral
+    features are not in the fixed feature set.
+  - The conservatism bias (unknown defaults to signal) means residual nuisance may
+    persist in the cleaned output, reducing denoising completeness.
 sources:
 - id: PMC-4019210
-  title: 'Automatic denoising of functional MRI data: Combining independent component analysis and hierarchical
-    fusion of classifiers'
+  title: 'Automatic denoising of functional MRI data: Combining independent component
+    analysis and hierarchical fusion of classifiers'
   url: https://doi.org/10.1016/j.neuroimage.2013.11.046
 solves:
 - P-automatic-denoising-of-functional-mri-data-combining-ind
@@ -192,6 +211,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

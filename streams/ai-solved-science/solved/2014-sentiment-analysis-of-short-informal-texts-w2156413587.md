@@ -12,134 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 32bb948d3f3f3a1653eb93d8a7d6026a4028d18380b0f1cbfee31512f0f142a9
-one_sentence_insight: Automatically built tweet-specific sentiment lexicons with separate affirmative
-  and negated context scores dramatically outperform small manually curated lexicons for short informal
-  text.
-the_trick: Instead of flipping polarity for negated words, the authors build a dedicated Negated Context
-  Lexicon where every term receives its own empirically measured sentiment score under negation via PMI,
-  capturing the fact that negation shifts intensity differently per word rather than uniformly reversing
-  sign. Combined with hashtag-seeded and emoticon-seeded corpora that automatically generate tens of thousands
-  of lexicon entries covering informal Twitter vocabulary, the system achieves both breadth and negation-aware
-  nuance.
-counterfactual: Without automatic lexicons, the system would lack coverage for informal Twitter vocabulary
-  (elongated words, hashtags, creative spellings), missing roughly 64% of tokens absent from manual lexicons.
-  Without the separate NegLex, negation would be handled by blanket polarity reversal, which is wrong
-  for 82% of negated negative terms that merely shift intensity rather than flipping sign.
+one_sentence_insight: Automatically built tweet-specific sentiment lexicons with separate
+  affirmative and negated context scores dramatically outperform small manually curated
+  lexicons for short informal text.
+the_trick: Instead of flipping polarity for negated words, the authors build a dedicated
+  Negated Context Lexicon where every term receives its own empirically measured sentiment
+  score under negation via PMI, capturing the fact that negation shifts intensity
+  differently per word rather than uniformly reversing sign. Combined with hashtag-seeded
+  and emoticon-seeded corpora that automatically generate tens of thousands of lexicon
+  entries covering informal Twitter vocabulary, the system achieves both breadth and
+  negation-aware nuance.
+counterfactual: Without automatic lexicons, the system would lack coverage for informal
+  Twitter vocabulary (elongated words, hashtags, creative spellings), missing roughly
+  64% of tokens absent from manual lexicons. Without the separate NegLex, negation
+  would be handled by blanket polarity reversal, which is wrong for 82% of negated
+  negative terms that merely shift intensity rather than flipping sign.
 enabling_conditions:
-- Large hashtag-seeded Twitter corpus (~2 million tweets) collected via API polling with seed words from
-  Roget's Thesaurus
-- PMI-based scoring that assigns continuous sentiment scores rather than binary polarity labels
-- Negation scope defined as the span from a negation word to the next punctuation mark, enabling clean
-  corpus splitting
-- Supervised linear-kernel SVM that can consume heterogeneous feature sets (multiple lexicons, n-grams,
-  character n-grams, POS features) simultaneously
-- Availability of SemEval-2013 labeled training data for tweets to train and tune the classifier
+- Large hashtag-seeded Twitter corpus (~2 million tweets) collected via API polling
+  with seed words from Roget's Thesaurus
+- PMI-based scoring that assigns continuous sentiment scores rather than binary polarity
+  labels
+- Negation scope defined as the span from a negation word to the next punctuation
+  mark, enabling clean corpus splitting
+- Supervised linear-kernel SVM that can consume heterogeneous feature sets (multiple
+  lexicons, n-grams, character n-grams, POS features) simultaneously
+- Availability of SemEval-2013 labeled training data for tweets to train and tune
+  the classifier
 problem_structure:
-  objects: Short informal text messages (tweets, SMS) tokenized into unigrams and bigrams; sentiment lexicons
-    mapping terms to continuous polarity scores; separate affirmative and negated context lexicon entries
-    per term.
-  unknown: A mapping from each short text (or individual term within text) to a sentiment label (positive,
-    negative, neutral) or continuous sentiment score.
-  constraints: Text is extremely short (typically under 160 characters); a large fraction of tokens are
-    out-of-dictionary (31.84% named entities, 21.23% user mentions in tweets); negation does not uniformly
-    reverse polarity (only 18% of positive terms flip sign under negation); cross-domain generalization
-    from tweets to SMS is required.
-  objective: Maximize classification accuracy (message-level 3-class and term-level binary) on SemEval-2013
-    tweet and SMS test sets.
-  regime: Short-text regime with heavy informal vocabulary, sparse per-term statistics, and domain shift
-    between training (tweets) and test (tweets + SMS).
-  invariants: PMI scores are invariant to corpus size scaling (they measure association strength, not
-    frequency); negation scope boundaries are determined by punctuation, providing a consistent structural
-    delimiter across messages.
+  objects: Short informal text messages (tweets, SMS) tokenized into unigrams and
+    bigrams; sentiment lexicons mapping terms to continuous polarity scores; separate
+    affirmative and negated context lexicon entries per term.
+  unknown: A mapping from each short text (or individual term within text) to a sentiment
+    label (positive, negative, neutral) or continuous sentiment score.
+  constraints: Text is extremely short (typically under 160 characters); a large fraction
+    of tokens are out-of-dictionary (31.84% named entities, 21.23% user mentions in
+    tweets); negation does not uniformly reverse polarity (only 18% of positive terms
+    flip sign under negation); cross-domain generalization from tweets to SMS is required.
+  objective: Maximize classification accuracy (message-level 3-class and term-level
+    binary) on SemEval-2013 tweet and SMS test sets.
+  regime: Short-text regime with heavy informal vocabulary, sparse per-term statistics,
+    and domain shift between training (tweets) and test (tweets + SMS).
+  invariants: PMI scores are invariant to corpus size scaling (they measure association
+    strength, not frequency); negation scope boundaries are determined by punctuation,
+    providing a consistent structural delimiter across messages.
 failed_attempts:
 - approach: Manually curated sentiment lexicons (MPQA, NRC, Bing Liu)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Manual lexicons covered only a few thousand to ~14,000 words, leaving roughly 64% of
-    tokens in tweet test sets with no sentiment coverage, and entirely missing informal Twitter vocabulary
-    such as hashtags, elongated words, and creative spellings.
+  why_it_failed: Manual lexicons covered only a few thousand to ~14,000 words, leaving
+    roughly 64% of tokens in tweet test sets with no sentiment coverage, and entirely
+    missing informal Twitter vocabulary such as hashtags, elongated words, and creative
+    spellings.
   span: s:005
 - approach: Polarity-reversal strategy for negation handling
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Polarity reversal assumes negation uniformly flips sentiment sign, but empirically only
-    18% of positive terms reverse polarity under negation while 82% of negative terms retain their polarity
-    and merely shift intensity, making blanket reversal incorrect for the majority of negated terms.
+  why_it_failed: Polarity reversal assumes negation uniformly flips sentiment sign,
+    but empirically only 18% of positive terms reverse polarity under negation while
+    82% of negative terms retain their polarity and merely shift intensity, making
+    blanket reversal incorrect for the majority of negated terms.
   span: s:013
 operator_interface:
   requires:
-  - A large unlabeled or weakly-labeled corpus from the target domain with at least one weak supervision
-    signal (e.g., hashtag markers, emoticon labels, or seed-word queries)
-  - A binary or small discrete set of target categories for which co-occurrence statistics can be computed
-  - A tokenization pipeline that preserves domain-specific tokens (hashtags, elongated forms, emoticons)
-    rather than discarding them
+  - A large unlabeled or weakly-labeled corpus from the target domain with at least
+    one weak supervision signal (e.g., hashtag markers, emoticon labels, or seed-word
+    queries)
+  - A binary or small discrete set of target categories for which co-occurrence statistics
+    can be computed
+  - A tokenization pipeline that preserves domain-specific tokens (hashtags, elongated
+    forms, emoticons) rather than discarding them
   produces:
-  - A high-coverage category-scored term dictionary with separate affirmative and negated-context scores
-    per term
-  - Per-message aggregate features (sum/max/min/mean/last-token) derivable from the dictionary for downstream
-    supervised classifiers
+  - A high-coverage category-scored term dictionary with separate affirmative and
+    negated-context scores per term
+  - Per-message aggregate features (sum/max/min/mean/last-token) derivable from the
+    dictionary for downstream supervised classifiers
   conflicts_with:
   - Domains where no weak supervision signal exists to seed corpus collection
-  - Tasks requiring compositional or syntactic-scope-aware negation handling beyond a fixed punctuation-delimited
-    window
+  - Tasks requiring compositional or syntactic-scope-aware negation handling beyond
+    a fixed punctuation-delimited window
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: seed_bootstrapped_context_split_lexicon_induction
-  abstract_form: 'Automatically induce a high-coverage, category-scored term dictionary from a weakly-labeled
-    corpus via co-occurrence statistics (PMI), then partition the corpus by a binary contextual modifier
-    (e.g., negation scope) to assign each term a distinct score per context, replacing a single global
-    score with a context-conditioned score vector.
+  abstract_form: 'Automatically induce a high-coverage, category-scored term dictionary
+    from a weakly-labeled corpus via co-occurrence statistics (PMI), then partition
+    the corpus by a binary contextual modifier (e.g., negation scope) to assign each
+    term a distinct score per context, replacing a single global score with a context-conditioned
+    score vector.
 
     '
-  before_state: 'A small, manually curated dictionary mapping terms to single scalar polarity scores,
-    with low coverage of domain-specific or informal vocabulary, and a naive negation handler that uniformly
-    flips the sign of scores within negation scope.
+  before_state: 'A small, manually curated dictionary mapping terms to single scalar
+    polarity scores, with low coverage of domain-specific or informal vocabulary,
+    and a naive negation handler that uniformly flips the sign of scores within negation
+    scope.
 
     '
-  obstacle: '(1) The manually curated dictionary covers only a small fraction of the vocabulary actually
-    encountered in the target domain, leaving most domain tokens unscored. (2) The naive polarity-reversal
-    negation model is empirically wrong for the majority of terms: negation shifts intensity non-uniformly
-    rather than flipping sign, so a single global score per term cannot represent context-dependent sentiment.
+  obstacle: '(1) The manually curated dictionary covers only a small fraction of the
+    vocabulary actually encountered in the target domain, leaving most domain tokens
+    unscored. (2) The naive polarity-reversal negation model is empirically wrong
+    for the majority of terms: negation shifts intensity non-uniformly rather than
+    flipping sign, so a single global score per term cannot represent context-dependent
+    sentiment.
 
     '
-  transformation: 'Step 1 — Seed corpus collection: query a large corpus using a small set of seed terms
-    for each category to harvest weakly-labeled instances. Step 2 — PMI scoring: compute log(P(w,c)/(P(w)·P(c)))
-    for each term w and category c to produce a real-valued score vector. Step 3 — Context splitting:
-    partition the corpus by a binary contextual modifier (e.g., negation scope delimited by punctuation),
-    then re-run PMI independently within each partition to produce separate affirmative and negated score
-    vectors per term. Step 4 — Feature aggregation: for each input instance, compute summary statistics
-    (sum, max, min, mean, last-token) from each score vector as features for a downstream supervised classifier.
+  transformation: 'Step 1 — Seed corpus collection: query a large corpus using a small
+    set of seed terms for each category to harvest weakly-labeled instances. Step
+    2 — PMI scoring: compute log(P(w,c)/(P(w)·P(c))) for each term w and category
+    c to produce a real-valued score vector. Step 3 — Context splitting: partition
+    the corpus by a binary contextual modifier (e.g., negation scope delimited by
+    punctuation), then re-run PMI independently within each partition to produce separate
+    affirmative and negated score vectors per term. Step 4 — Feature aggregation:
+    for each input instance, compute summary statistics (sum, max, min, mean, last-token)
+    from each score vector as features for a downstream supervised classifier.
 
     '
-  invariant_exploited: 'Co-occurrence frequency asymmetry: a term''s conditional probability of appearing
-    with a given category label deviates significantly from the product of marginals (non-zero PMI), and
-    this deviation is stable enough across a large corpus to serve as a reliable score. Additionally,
-    the empirical asymmetry of negation effects (negation shifts intensity differently per term rather
-    than uniformly flipping sign) is exploited by treating affirmative and negated contexts as separate
+  invariant_exploited: 'Co-occurrence frequency asymmetry: a term''s conditional probability
+    of appearing with a given category label deviates significantly from the product
+    of marginals (non-zero PMI), and this deviation is stable enough across a large
+    corpus to serve as a reliable score. Additionally, the empirical asymmetry of
+    negation effects (negation shifts intensity differently per term rather than uniformly
+    flipping sign) is exploited by treating affirmative and negated contexts as separate
     scoring regimes.
 
     '
-  cost_paid: 'Requires a large weakly-labeled corpus (millions of instances) collected via API polling
-    or equivalent; PMI scores are noisy for low-frequency terms and may need smoothing or minimum-count
-    thresholds; the punctuation-delimited negation scope is a coarse approximation that misses multi-clause
-    or cross-sentence negation; the approach is domain-dependent — a new domain requires re-collecting
-    a seed corpus.
+  cost_paid: 'Requires a large weakly-labeled corpus (millions of instances) collected
+    via API polling or equivalent; PMI scores are noisy for low-frequency terms and
+    may need smoothing or minimum-count thresholds; the punctuation-delimited negation
+    scope is a coarse approximation that misses multi-clause or cross-sentence negation;
+    the approach is domain-dependent — a new domain requires re-collecting a seed
+    corpus.
 
     '
   preconditions:
-  - A large corpus (≥10^5 instances) from the target domain is accessible or collectable via a weak supervision
-    signal (seed words, hashtags, labels)
-  - The contextual modifier (e.g., negation) has a detectable surface form (e.g., a closed-class word
-    list) and a tractable scope boundary (e.g., punctuation)
-  - The downstream task can consume aggregate scalar features (sum/max/min/mean) rather than requiring
-    full compositional syntax
+  - A large corpus (≥10^5 instances) from the target domain is accessible or collectable
+    via a weak supervision signal (seed words, hashtags, labels)
+  - The contextual modifier (e.g., negation) has a detectable surface form (e.g.,
+    a closed-class word list) and a tractable scope boundary (e.g., punctuation)
+  - The downstream task can consume aggregate scalar features (sum/max/min/mean) rather
+    than requiring full compositional syntax
   failure_modes:
-  - Seed corpus bias — terms commonly co-occurring with the seed signal but semantically unrelated receive
-    inflated scores (e.g., terms used in meta-discussion about hashtags)
-  - Low-frequency terms produce unstable PMI estimates without sufficient corpus size or smoothing
-  - Complex or multi-clause negation structures are missed when scope is delimited only by punctuation
-    boundaries
-  - Domain transfer fails when the target domain lacks any weak supervision signal for seed corpus collection
+  - Seed corpus bias — terms commonly co-occurring with the seed signal but semantically
+    unrelated receive inflated scores (e.g., terms used in meta-discussion about hashtags)
+  - Low-frequency terms produce unstable PMI estimates without sufficient corpus size
+    or smoothing
+  - Complex or multi-clause negation structures are missed when scope is delimited
+    only by punctuation boundaries
+  - Domain transfer fails when the target domain lacks any weak supervision signal
+    for seed corpus collection
 sources:
 - id: W2156413587
   title: Sentiment Analysis of Short Informal Texts
@@ -186,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

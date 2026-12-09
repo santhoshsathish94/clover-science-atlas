@@ -12,156 +12,180 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: b72d0d26a64a61b419e8ae2e8f40597f72496cb598a610b7f035cbfab1101811
-one_sentence_insight: The Great Pacific Garbage Patch holds at least 79,000 tonnes of plastic — four to
-  sixteen times higher than prior estimates — because small trawl nets systematically miss the large debris
-  carrying most of.
-the_trick: Pair multi-vessel surface trawl surveys (for microplastic spatial coverage) with aerial imagery
-  from a C-130 Hercules (for rare megaplastic quantification), then calibrate a Lagrangian particle transport
-  model against both datasets to extrapolate concentrations across the full 1.6 million km² patch. The
-  model's forcing scenario is selected by matching predicted non-dimensional concentration fields to measured
-  microplastic mass, with the best fit at 0% windage and multi-year averaging to account for climate-driven
-  boundary shifts.
-counterfactual: Without aerial imagery, the dominant mass fraction — megaplastics contributing 42,000
-  tonnes, 86% of which is fishing nets — would remain invisible, and the total mass estimate would collapse
-  toward the microplastic-only figure, reproducing the historical four-to-sixteen-fold undercount. Without
-  the Lagrangian model calibrated to trawl data, there is no principled way to extrapolate sparse point
-  measurements across the patch's full, shifting extent.
+one_sentence_insight: The Great Pacific Garbage Patch holds at least 79,000 tonnes
+  of plastic — four to sixteen times higher than prior estimates — because small trawl
+  nets systematically miss the large debris carrying most of.
+the_trick: Pair multi-vessel surface trawl surveys (for microplastic spatial coverage)
+  with aerial imagery from a C-130 Hercules (for rare megaplastic quantification),
+  then calibrate a Lagrangian particle transport model against both datasets to extrapolate
+  concentrations across the full 1.6 million km² patch. The model's forcing scenario
+  is selected by matching predicted non-dimensional concentration fields to measured
+  microplastic mass, with the best fit at 0% windage and multi-year averaging to account
+  for climate-driven boundary shifts.
+counterfactual: Without aerial imagery, the dominant mass fraction — megaplastics
+  contributing 42,000 tonnes, 86% of which is fishing nets — would remain invisible,
+  and the total mass estimate would collapse toward the microplastic-only figure,
+  reproducing the historical four-to-sixteen-fold undercount. Without the Lagrangian
+  model calibrated to trawl data, there is no principled way to extrapolate sparse
+  point measurements across the patch's full, shifting extent.
 enabling_conditions:
-- Multi-vessel trawl fleet (18 vessels, 652 tows) providing spatial coverage of microplastic concentrations
-  across 25°N–41°N, 129–156°W
-- Aerial C-130 Hercules imagery at ~400 m altitude covering 311 km² to detect rare megaplastic debris
-  >50 cm invisible to nets
-- HYCOM 1/12° ocean reanalysis providing sea surface current fields for Lagrangian particle advection
-- Depth-integrated concentration correction using terminal rising velocities and observed sea state to
-  convert surface to column concentrations
-- Multi-year averaging (2002 + 2004 July–September) to account for ENSO/PDO-driven shifts in GPGP boundary
-  position
-- Sieve-tower sorting into five size classes enabling per-class mass concentration measurement
+- Multi-vessel trawl fleet (18 vessels, 652 tows) providing spatial coverage of microplastic
+  concentrations across 25°N–41°N, 129–156°W
+- Aerial C-130 Hercules imagery at ~400 m altitude covering 311 km² to detect rare
+  megaplastic debris >50 cm invisible to nets
+- HYCOM 1/12° ocean reanalysis providing sea surface current fields for Lagrangian
+  particle advection
+- Depth-integrated concentration correction using terminal rising velocities and observed
+  sea state to convert surface to column concentrations
+- Multi-year averaging (2002 + 2004 July–September) to account for ENSO/PDO-driven
+  shifts in GPGP boundary position
+- Sieve-tower sorting into five size classes enabling per-class mass concentration
+  measurement
 problem_structure:
-  objects: A spatially distributed marine debris field decomposed into five size classes (micro, meso,
-    macro, mega, and a sub-class for fishing nets), each characterized by mass concentration (kg km⁻²)
-    and piece count over a defined oceanic region. A Lagrangian particle ensemble advected by ocean currents,
-    Stokes drift, and wind forcing provides a non-dimensional concentration field δ_i on a 0.2° grid.
-  unknown: Total mass (in tonnes) and piece count (in trillions) of plastic debris within the GPGP boundary,
-    broken down by size class, plus the spatial concentration map and the boundary contour itself.
-  constraints: Surface trawls cannot capture objects larger than ~90 cm mouth width; aerial imagery detects
-    only features >50 cm with high observer confidence; ocean reanalysis data ends at 2012; GPGP boundary
-    shifts with ENSO and PDO phases; vertical mixing corrections depend on uncertain terminal rising velocities;
-    sampling is spatially and temporally sparse relative to the 1.6 million km² domain.
-  objective: Produce a best-estimate total mass and piece count with confidence intervals, define a physically
-    meaningful boundary contour (1 kg km⁻² microplastic threshold), and demonstrate that the estimate
-    is robustly higher than prior work.
-  regime: Basin-scale ocean gyre (10⁶ km²) with debris spanning five orders of magnitude in size (sub-mm
-    microplastics to multi-metre fishing nets); sparse in-situ sampling (652 tows + 311 km² aerial) over
-    a multi-decadal accumulation period (1993–2012 source release).
-  invariants: Buoyant plastic fraction (~60% of produced plastic is less dense than seawater) remains
-    positively buoyant; ocean gyre circulation pattern persists over decadal timescales; size-class mass
-    concentration ratios measured in-situ are assumed spatially stationary within the patch; particle
-    advection is conservative (no sinks or degradation in the model).
+  objects: A spatially distributed marine debris field decomposed into five size classes
+    (micro, meso, macro, mega, and a sub-class for fishing nets), each characterized
+    by mass concentration (kg km⁻²) and piece count over a defined oceanic region.
+    A Lagrangian particle ensemble advected by ocean currents, Stokes drift, and wind
+    forcing provides a non-dimensional concentration field δ_i on a 0.2° grid.
+  unknown: Total mass (in tonnes) and piece count (in trillions) of plastic debris
+    within the GPGP boundary, broken down by size class, plus the spatial concentration
+    map and the boundary contour itself.
+  constraints: Surface trawls cannot capture objects larger than ~90 cm mouth width;
+    aerial imagery detects only features >50 cm with high observer confidence; ocean
+    reanalysis data ends at 2012; GPGP boundary shifts with ENSO and PDO phases; vertical
+    mixing corrections depend on uncertain terminal rising velocities; sampling is
+    spatially and temporally sparse relative to the 1.6 million km² domain.
+  objective: Produce a best-estimate total mass and piece count with confidence intervals,
+    define a physically meaningful boundary contour (1 kg km⁻² microplastic threshold),
+    and demonstrate that the estimate is robustly higher than prior work.
+  regime: Basin-scale ocean gyre (10⁶ km²) with debris spanning five orders of magnitude
+    in size (sub-mm microplastics to multi-metre fishing nets); sparse in-situ sampling
+    (652 tows + 311 km² aerial) over a multi-decadal accumulation period (1993–2012
+    source release).
+  invariants: Buoyant plastic fraction (~60% of produced plastic is less dense than
+    seawater) remains positively buoyant; ocean gyre circulation pattern persists
+    over decadal timescales; size-class mass concentration ratios measured in-situ
+    are assumed spatially stationary within the patch; particle advection is conservative
+    (no sinks or degradation in the model).
 failed_attempts:
-- approach: Small-aperture plankton trawl nets (0.5–1 m width, 0.15–1 m depth) originally designed for
-    neustonic plankton sampling
+- approach: Small-aperture plankton trawl nets (0.5–1 m width, 0.15–1 m depth) originally
+    designed for neustonic plankton sampling
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These nets could not capture rarer, larger objects such as bottles, buoys, and fishing
-    nets, leading to massive underestimation of total mass because the dominant mass fraction (megaplastics
-    at 46.3 kg km⁻²) was entirely outside the observable size range.
+  why_it_failed: These nets could not capture rarer, larger objects such as bottles,
+    buoys, and fishing nets, leading to massive underestimation of total mass because
+    the dominant mass fraction (megaplastics at 46.3 kg km⁻²) was entirely outside
+    the observable size range.
   span: s:005
-- approach: Vessel-based visual sighting surveys with inconsistent protocols across research groups
+- approach: Vessel-based visual sighting surveys with inconsistent protocols across
+    research groups
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Visual sighting suffered from high uncertainties due to inconsistent protocols across
-    research groups and difficulty estimating mass of sighted objects, making it impossible to produce
-    a reliable quantitative mass estimate.
+  why_it_failed: Visual sighting suffered from high uncertainties due to inconsistent
+    protocols across research groups and difficulty estimating mass of sighted objects,
+    making it impossible to produce a reliable quantitative mass estimate.
   span: s:005
 - approach: Static sampling grids applied to a fixed GPGP boundary assumption
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The GPGP boundary itself shifted with seasonal and inter-annual climate variability (ENSO,
-    PDO), so static sampling grids could not reliably capture the patch's true extent, and historical
-    datasets were too sparse in both space and time to define the boundary or track its evolution.
+  why_it_failed: The GPGP boundary itself shifted with seasonal and inter-annual climate
+    variability (ENSO, PDO), so static sampling grids could not reliably capture the
+    patch's true extent, and historical datasets were too sparse in both space and
+    time to define the boundary or track its evolution.
   span: s:018
 operator_interface:
   requires:
-  - A heterogeneous population spanning multiple orders of magnitude in object size, where no single observation
-    aperture captures the full size distribution
-  - A spatially distributed physical process (transport, accumulation, or deposition) whose concentration
-    field can be modelled by a Lagrangian or Eulerian advection scheme
-  - At least two independent observation modalities with complementary size-detection windows (one dense
-    but small-aperture, one sparse but large-aperture)
-  - A time-varying domain boundary driven by external forcing (e.g., climate oscillations), requiring
-    temporal averaging or dynamic thresholding rather than a static grid
+  - A heterogeneous population spanning multiple orders of magnitude in object size,
+    where no single observation aperture captures the full size distribution
+  - A spatially distributed physical process (transport, accumulation, or deposition)
+    whose concentration field can be modelled by a Lagrangian or Eulerian advection
+    scheme
+  - At least two independent observation modalities with complementary size-detection
+    windows (one dense but small-aperture, one sparse but large-aperture)
+  - A time-varying domain boundary driven by external forcing (e.g., climate oscillations),
+    requiring temporal averaging or dynamic thresholding rather than a static grid
   produces:
-  - A calibrated absolute-mass estimate for each size class, extrapolated from sparse multi-modal observations
-    to a contiguous domain boundary defined by a concentration contour threshold
-  - A validated spatial concentration field (model vs. measurement agreement) with quantified uncertainty
-    bounds
-  - A temporal accumulation trend (e.g., exponential growth rate) derived from repeated or historical
-    observations within the defined boundary
+  - A calibrated absolute-mass estimate for each size class, extrapolated from sparse
+    multi-modal observations to a contiguous domain boundary defined by a concentration
+    contour threshold
+  - A validated spatial concentration field (model vs. measurement agreement) with
+    quantified uncertainty bounds
+  - A temporal accumulation trend (e.g., exponential growth rate) derived from repeated
+    or historical observations within the defined boundary
   conflicts_with:
-  - When the dominant mass fraction is concentrated in a single rare size class that cannot be captured
-    by either observation modality (both apertures miss it)
-  - When the physical transport model's forcing fields are unavailable or unreliable for the period of
-    interest, making calibration impossible
-  - When the domain boundary is truly static and well-defined, in which case the temporal-averaging and
-    dynamic-threshold machinery adds unnecessary complexity without improving accuracy
+  - When the dominant mass fraction is concentrated in a single rare size class that
+    cannot be captured by either observation modality (both apertures miss it)
+  - When the physical transport model's forcing fields are unavailable or unreliable
+    for the period of interest, making calibration impossible
+  - When the domain boundary is truly static and well-defined, in which case the temporal-averaging
+    and dynamic-threshold machinery adds unnecessary complexity without improving
+    accuracy
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a heterogeneous population into size-stratified subpopulations, observe each
-    subpopulation with a dedicated aperture matched to its scale, calibrate a transport model against
-    the densest subpopulation''s measurements, then extrapolate the calibrated spatial field to all subpopulations
-    via measured inter-class concentration ratios and a threshold-defined domain boundary.
+  abstract_form: 'Decompose a heterogeneous population into size-stratified subpopulations,
+    observe each subpopulation with a dedicated aperture matched to its scale, calibrate
+    a transport model against the densest subpopulation''s measurements, then extrapolate
+    the calibrated spatial field to all subpopulations via measured inter-class concentration
+    ratios and a threshold-defined domain boundary.
 
     '
-  before_state: 'A heterogeneous population spanning multiple orders of magnitude in object size is distributed
-    across a spatial domain whose boundary shifts with external forcing. Only small-aperture observations
-    exist, systematically missing the large-size subpopulation that carries the dominant mass fraction.
-    Total mass is unknown and prior estimates are orders of magnitude too low.
+  before_state: 'A heterogeneous population spanning multiple orders of magnitude
+    in object size is distributed across a spatial domain whose boundary shifts with
+    external forcing. Only small-aperture observations exist, systematically missing
+    the large-size subpopulation that carries the dominant mass fraction. Total mass
+    is unknown and prior estimates are orders of magnitude too low.
 
     '
-  obstacle: 'No single observation aperture can capture the full size distribution: small apertures miss
-    rare large objects (undercounting mass by 4–16×), while large-aperture or aerial methods are too sparse
-    for statistical coverage of small objects. Additionally, the domain boundary is non-stationary, driven
-    by external oscillatory forcing, so static sampling grids cannot reliably define the measurement region.
+  obstacle: 'No single observation aperture can capture the full size distribution:
+    small apertures miss rare large objects (undercounting mass by 4–16×), while large-aperture
+    or aerial methods are too sparse for statistical coverage of small objects. Additionally,
+    the domain boundary is non-stationary, driven by external oscillatory forcing,
+    so static sampling grids cannot reliably define the measurement region.
 
     '
-  transformation: '(1) Stratify the population by size class. (2) Deploy complementary observation modalities
-    — dense small-aperture sampling for fine-scale spatial coverage and sparse large-aperture sampling
-    for rare coarse-scale objects. (3) Build a transport model driven by external forcing fields, calibrated
-    against the densest subpopulation''s depth-integrated concentrations. (4) Define the domain boundary
-    as a concentration contour threshold, averaged over multiple temporal windows to account for boundary
-    drift. (5) Scale the calibrated model field to absolute mass for all size classes using measured inter-class
-    concentration ratios.
+  transformation: '(1) Stratify the population by size class. (2) Deploy complementary
+    observation modalities — dense small-aperture sampling for fine-scale spatial
+    coverage and sparse large-aperture sampling for rare coarse-scale objects. (3)
+    Build a transport model driven by external forcing fields, calibrated against
+    the densest subpopulation''s depth-integrated concentrations. (4) Define the domain
+    boundary as a concentration contour threshold, averaged over multiple temporal
+    windows to account for boundary drift. (5) Scale the calibrated model field to
+    absolute mass for all size classes using measured inter-class concentration ratios.
 
     '
-  invariant_exploited: 'The spatial concentration pattern of the most abundantly sampled subpopulation
-    is assumed to be a valid proxy for the spatial distribution of all other subpopulations (spatial-distribution
-    invariance across size classes). The concentration contour threshold provides a physically meaningful,
-    reproducible boundary definition invariant to arbitrary grid choices.
+  invariant_exploited: 'The spatial concentration pattern of the most abundantly sampled
+    subpopulation is assumed to be a valid proxy for the spatial distribution of all
+    other subpopulations (spatial-distribution invariance across size classes). The
+    concentration contour threshold provides a physically meaningful, reproducible
+    boundary definition invariant to arbitrary grid choices.
 
     '
-  cost_paid: 'Requires two independent observation platforms (vessel fleet + aerial survey), a calibrated
-    transport model with external forcing reanalysis data, and temporal averaging over multiple years
-    to handle boundary drift. The model calibration achieves only moderate fit (R² ≈ 0.58), and the boundary
-    is sensitive to climate oscillation phase. Aerial detection is conservative by design, making the
-    large-size-class estimate a lower bound.
+  cost_paid: 'Requires two independent observation platforms (vessel fleet + aerial
+    survey), a calibrated transport model with external forcing reanalysis data, and
+    temporal averaging over multiple years to handle boundary drift. The model calibration
+    achieves only moderate fit (R² ≈ 0.58), and the boundary is sensitive to climate
+    oscillation phase. Aerial detection is conservative by design, making the large-size-class
+    estimate a lower bound.
 
     '
   preconditions:
   - The population is stratifiable into discrete size classes with distinct mass contributions
   - At least two observation modalities with complementary detection windows are available
-  - A transport model with known forcing fields (currents, drift, wind) can be constructed for the domain
-  - The most abundant size class can be reliably measured to serve as the calibration anchor
-  - External forcing causing boundary drift is identifiable and can be accounted for via temporal averaging
+  - A transport model with known forcing fields (currents, drift, wind) can be constructed
+    for the domain
+  - The most abundant size class can be reliably measured to serve as the calibration
+    anchor
+  - External forcing causing boundary drift is identifiable and can be accounted for
+    via temporal averaging
   failure_modes:
-  - If the dominant mass fraction belongs to a size class missed by both observation modalities, the extrapolation
-    collapses toward the smaller observed classes
-  - If transport model forcing fields are unavailable or inaccurate for the calibration period, the calibrated
-    spatial field will be biased
-  - If the domain boundary shifts faster than the temporal averaging window can capture, the contour threshold
-    will misclassify measurement stations
-  - If the exponential accumulation assumption breaks (e.g., source inputs plateau), extrapolated trends
-    will overestimate future mass
+  - If the dominant mass fraction belongs to a size class missed by both observation
+    modalities, the extrapolation collapses toward the smaller observed classes
+  - If transport model forcing fields are unavailable or inaccurate for the calibration
+    period, the calibrated spatial field will be biased
+  - If the domain boundary shifts faster than the temporal averaging window can capture,
+    the contour threshold will misclassify measurement stations
+  - If the exponential accumulation assumption breaks (e.g., source inputs plateau),
+    extrapolated trends will overestimate future mass
 sources:
 - id: PMC-5864935
   title: Evidence that the Great Pacific Garbage Patch is rapidly accumulating plastic
@@ -208,6 +232,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

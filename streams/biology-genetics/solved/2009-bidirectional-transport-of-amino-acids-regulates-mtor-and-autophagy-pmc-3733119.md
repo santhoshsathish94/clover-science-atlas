@@ -12,77 +12,87 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 274dc49c79d7d5bf0a1d68e59fed4ca0fccdc09dde3468a85585a93e6f59dc33
-one_sentence_insight: L-glutamine uptake via SLC1A5 gates EAA-driven mTORC1 activation because SLC7A5/SLC3A2
-  requires intracellular L-glutamine as its obligate efflux substrate to import leucine.
-the_trick: Preload cells with L-glutamine, wash it away, then add EAA — S6K1 activates within minutes
-  instead of the usual 30–60 min lag, proving that intracellular L-glutamine (not EAA itself) is the upstream
-  trigger. The two-step relay works because SLC1A5 imports glutamine, and SLC7A5/SLC3A2 then exchanges
-  that glutamine outward to pull EAA inward, coupling transport to signaling.
-counterfactual: Without SLC1A5-mediated L-glutamine import, SLC7A5/SLC3A2 has no efflux substrate, EAA
-  cannot enter the cell, mTORC1 stays silent, and autophagy is de-repressed even in amino-acid-replete
-  medium.
+one_sentence_insight: L-glutamine uptake via SLC1A5 gates EAA-driven mTORC1 activation
+  because SLC7A5/SLC3A2 requires intracellular L-glutamine as its obligate efflux
+  substrate to import leucine.
+the_trick: Preload cells with L-glutamine, wash it away, then add EAA — S6K1 activates
+  within minutes instead of the usual 30–60 min lag, proving that intracellular L-glutamine
+  (not EAA itself) is the upstream trigger. The two-step relay works because SLC1A5
+  imports glutamine, and SLC7A5/SLC3A2 then exchanges that glutamine outward to pull
+  EAA inward, coupling transport to signaling.
+counterfactual: Without SLC1A5-mediated L-glutamine import, SLC7A5/SLC3A2 has no efflux
+  substrate, EAA cannot enter the cell, mTORC1 stays silent, and autophagy is de-repressed
+  even in amino-acid-replete medium.
 enabling_conditions:
-- Cells must depend on exogenous L-glutamine (not de novo synthesis) for SLC1A5 import to be rate-limiting
-- SLC7A5/SLC3A2 must function as an obligate bidirectional antiporter with L-glutamine as preferred efflux
-  substrate
-- Temporal resolution sufficient to resolve glutamine efflux preceding EAA uptake by minutes (LC/MS/MS
-  flux quantification)
-- Pharmacological inhibitors (GPNA for SLC1A5, BCH/D-phenylalanine for SLC7A5/SLC3A2) available to dissect
-  each transport step independently
+- Cells must depend on exogenous L-glutamine (not de novo synthesis) for SLC1A5 import
+  to be rate-limiting
+- SLC7A5/SLC3A2 must function as an obligate bidirectional antiporter with L-glutamine
+  as preferred efflux substrate
+- Temporal resolution sufficient to resolve glutamine efflux preceding EAA uptake
+  by minutes (LC/MS/MS flux quantification)
+- Pharmacological inhibitors (GPNA for SLC1A5, BCH/D-phenylalanine for SLC7A5/SLC3A2)
+  available to dissect each transport step independently
 problem_structure:
-  objects: Two membrane transporters (SLC1A5, SLC7A5/SLC3A2), intracellular and extracellular amino-acid
-    pools (L-glutamine, L-leucine), mTORC1 signaling cascade (TSC1/TSC2 → Rheb → S6K1/S6/4EBP1), autophagy
-    flux reporter (mCherry-eGFP-LC3).
-  unknown: The molecular identity of the missing component in EAA-only medium that gates mTORC1 reactivation,
-    and the transporter-level mechanism coupling extracellular amino-acid availability to intracellular
-    signal transduction upstream of Rheb.
-  constraints: SLC7A5/SLC3A2 is an obligate exchanger — it cannot import EAA without simultaneously exporting
-    a cytoplasmic amino acid. SLC1A5 is Na⁺-dependent and high-affinity for L-glutamine specifically.
-    Glutaminolysis products (L-glutamic acid, α-ketoglutarate) cannot substitute for L-glutamine, ruling
-    out metabolic flux as the mechanism.
-  objective: Identify the rate-limiting transport step for EAA-driven mTORC1 activation and demonstrate
-    that it is a two-step obligate relay (import glutamine → exchange glutamine for EAA) rather than direct
-    EAA sensing.
-  regime: Mammalian cell culture (HeLa, MCF7, RT112) under amino-acid starvation followed by repletion;
-    steady-state and transient flux measured over minutes timescales.
-  invariants: SLC7A5/SLC3A2 obligate exchange stoichiometry (one intracellular amino acid out per one
-    extracellular EAA in). mTORC1 output scales with the minimum of glutamine import capacity and exchanger
-    turnover rate. AKT phosphorylation is unaffected by SLC7A5/SLC3A2 blockade, confirming pathway specificity.
+  objects: Two membrane transporters (SLC1A5, SLC7A5/SLC3A2), intracellular and extracellular
+    amino-acid pools (L-glutamine, L-leucine), mTORC1 signaling cascade (TSC1/TSC2
+    → Rheb → S6K1/S6/4EBP1), autophagy flux reporter (mCherry-eGFP-LC3).
+  unknown: The molecular identity of the missing component in EAA-only medium that
+    gates mTORC1 reactivation, and the transporter-level mechanism coupling extracellular
+    amino-acid availability to intracellular signal transduction upstream of Rheb.
+  constraints: SLC7A5/SLC3A2 is an obligate exchanger — it cannot import EAA without
+    simultaneously exporting a cytoplasmic amino acid. SLC1A5 is Na⁺-dependent and
+    high-affinity for L-glutamine specifically. Glutaminolysis products (L-glutamic
+    acid, α-ketoglutarate) cannot substitute for L-glutamine, ruling out metabolic
+    flux as the mechanism.
+  objective: Identify the rate-limiting transport step for EAA-driven mTORC1 activation
+    and demonstrate that it is a two-step obligate relay (import glutamine → exchange
+    glutamine for EAA) rather than direct EAA sensing.
+  regime: Mammalian cell culture (HeLa, MCF7, RT112) under amino-acid starvation followed
+    by repletion; steady-state and transient flux measured over minutes timescales.
+  invariants: SLC7A5/SLC3A2 obligate exchange stoichiometry (one intracellular amino
+    acid out per one extracellular EAA in). mTORC1 output scales with the minimum
+    of glutamine import capacity and exchanger turnover rate. AKT phosphorylation
+    is unaffected by SLC7A5/SLC3A2 blockade, confirming pathway specificity.
 failed_attempts:
 - approach: Adding EAA alone to starved cells to reactivate mTORC1/S6K1 signaling
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Adding EAA alone to starved cells failed to reactivate S6K1 phosphorylation; a component
-    present in complete DMEM but absent from EAA-only medium was required, and its identity was unknown.
+  why_it_failed: Adding EAA alone to starved cells failed to reactivate S6K1 phosphorylation;
+    a component present in complete DMEM but absent from EAA-only medium was required,
+    and its identity was unknown.
   span: s:006
-- approach: Treating amino-acid sensing as a direct input to mTORC1 without identifying the transporter-level
-    coupling mechanism
+- approach: Treating amino-acid sensing as a direct input to mTORC1 without identifying
+    the transporter-level coupling mechanism
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior models treated amino-acid sensing as a direct input to mTORC1 without identifying
-    the transporter-level mechanism that couples extracellular amino-acid availability to intracellular
-    signal transduction upstream of Rheb, leaving the causal chain unresolvable.
+  why_it_failed: Prior models treated amino-acid sensing as a direct input to mTORC1
+    without identifying the transporter-level mechanism that couples extracellular
+    amino-acid availability to intracellular signal transduction upstream of Rheb,
+    leaving the causal chain unresolvable.
   span: s:004
-- approach: Biochemical characterization of SLC1A5 and SLC7A5/SLC3A2 in isolation without linking to mTORC1
-    signaling
+- approach: Biochemical characterization of SLC1A5 and SLC7A5/SLC3A2 in isolation
+    without linking to mTORC1 signaling
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Amino-acid transporters had been characterized biochemically but never linked to mTORC1
-    signaling in mammalian cells; no study demonstrated that SLC1A5 and SLC7A5/SLC3A2 function as an obligate
-    two-step relay controlling mTORC1.
+  why_it_failed: Amino-acid transporters had been characterized biochemically but
+    never linked to mTORC1 signaling in mammalian cells; no study demonstrated that
+    SLC1A5 and SLC7A5/SLC3A2 function as an obligate two-step relay controlling mTORC1.
   span: s:017
-- approach: Attempting to observe the bidirectional exchange mechanism without preloading protocols and
-    real-time flux quantification
+- approach: Attempting to observe the bidirectional exchange mechanism without preloading
+    protocols and real-time flux quantification
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The 30–60 min lag in S6K1 activation by EAA obscured the fact that L-glutamine efflux
-    preceded EAA uptake by minutes; without preloading protocols and LC/MS/MS quantification of real-time
-    amino-acid flux, the bidirectional exchange mechanism was temporally invisible.
+  why_it_failed: The 30–60 min lag in S6K1 activation by EAA obscured the fact that
+    L-glutamine efflux preceded EAA uptake by minutes; without preloading protocols
+    and LC/MS/MS quantification of real-time amino-acid flux, the bidirectional exchange
+    mechanism was temporally invisible.
   span: s:021
 operator_interface:
   requires:
-  - A two-step obligate relay where step-1 product is the mandatory efflux substrate for step-2
-  - A measurable temporal lag in the downstream output that obscures the upstream trigger
+  - A two-step obligate relay where step-1 product is the mandatory efflux substrate
+    for step-2
+  - A measurable temporal lag in the downstream output that obscures the upstream
+    trigger
   - Ability to independently perturb each relay step (pharmacological or genetic)
   - A readout sensitive to the final intracellular accumulation of the signaling effector
   produces:
@@ -90,54 +100,62 @@ operator_interface:
   - Temporal precedence ordering of relay steps via preload-washout kinetics
   - Quantitative min(v_in, v_ex) bottleneck model for output scaling
   conflicts_with:
-  - Systems with endogenous self-replenishment of the step-1 substrate (gate is no longer rate-limiting)
-  - Systems where the exchanger subunit can heterodimerize with alternative partners, confounding single-step
-    attribution
+  - Systems with endogenous self-replenishment of the step-1 substrate (gate is no
+    longer rate-limiting)
+  - Systems where the exchanger subunit can heterodimerize with alternative partners,
+    confounding single-step attribution
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A serial two-step obligate exchange is identified as the hidden mechanism coupling an
-    external signal to an internal output, by showing that step-1 produces the mandatory efflux substrate
-    for step-2, and that blocking either step collapses the output — reducing a previously unexplained
-    signaling gap to a single rate-limiting transport bottleneck.
+  abstract_form: 'A serial two-step obligate exchange is identified as the hidden
+    mechanism coupling an external signal to an internal output, by showing that step-1
+    produces the mandatory efflux substrate for step-2, and that blocking either step
+    collapses the output — reducing a previously unexplained signaling gap to a single
+    rate-limiting transport bottleneck.
 
     '
-  before_state: 'An output signal (e.g., downstream activation) is observed to require an external input,
-    but reconstitution with that input alone fails; a missing component and its mechanistic role are unknown.
+  before_state: 'An output signal (e.g., downstream activation) is observed to require
+    an external input, but reconstitution with that input alone fails; a missing component
+    and its mechanistic role are unknown.
 
     '
-  obstacle: 'The causal chain between external input and internal output is mediated by a hidden intermediate
-    whose efflux precedes the downstream signal by minutes, making the relay invisible to endpoint-only
-    measurements.
+  obstacle: 'The causal chain between external input and internal output is mediated
+    by a hidden intermediate whose efflux precedes the downstream signal by minutes,
+    making the relay invisible to endpoint-only measurements.
 
     '
-  transformation: '(1) Preload the system with the suspected intermediate, wash it away, then add the
-    external input — if the output activates faster, the intermediate is upstream. (2) Independently block
-    each candidate relay step with orthogonal perturbations — if both blocks collapse the output, the
-    two-step obligate relay is confirmed. (3) Quantify real-time flux to establish temporal precedence
-    and rate-limiting identity.
+  transformation: '(1) Preload the system with the suspected intermediate, wash it
+    away, then add the external input — if the output activates faster, the intermediate
+    is upstream. (2) Independently block each candidate relay step with orthogonal
+    perturbations — if both blocks collapse the output, the two-step obligate relay
+    is confirmed. (3) Quantify real-time flux to establish temporal precedence and
+    rate-limiting identity.
 
     '
-  invariant_exploited: 'Obligate stoichiometric coupling: the exchanger cannot operate without its efflux
-    substrate, so output is bounded by min(import_rate, exchange_rate) — a hard serial bottleneck invariant.
+  invariant_exploited: 'Obligate stoichiometric coupling: the exchanger cannot operate
+    without its efflux substrate, so output is bounded by min(import_rate, exchange_rate)
+    — a hard serial bottleneck invariant.
 
     '
-  cost_paid: 'Requires preloading/washout protocols that alter physiological steady state; pharmacological
-    inhibitors may have off-target effects; the downstream signaling bridge from the final effector to
-    the output remains inferred rather than mechanistically mapped.
+  cost_paid: 'Requires preloading/washout protocols that alter physiological steady
+    state; pharmacological inhibitors may have off-target effects; the downstream
+    signaling bridge from the final effector to the output remains inferred rather
+    than mechanistically mapped.
 
     '
   preconditions:
-  - The system contains a serial relay where one transporter's efflux substrate is produced by another
-    transporter's import
+  - The system contains a serial relay where one transporter's efflux substrate is
+    produced by another transporter's import
   - The downstream output has a measurable temporal lag that can be shortened by preloading
   - Orthogonal perturbations (pharmacological and genetic) exist for each relay step
-  - The final effector can be quantified (e.g., by mass spectrometry or fluorescent reporter)
+  - The final effector can be quantified (e.g., by mass spectrometry or fluorescent
+    reporter)
   failure_modes:
-  - If the system can synthesize the step-1 substrate endogenously, the import gate is not rate-limiting
-    and the relay collapses to a single step
-  - If the exchanger subunit heterodimerizes with alternative partners, single-step attribution is confounded
-  - If the downstream signaling bridge is not mapped, the mechanism remains a correlational bottleneck
-    model rather than a complete causal chain
+  - If the system can synthesize the step-1 substrate endogenously, the import gate
+    is not rate-limiting and the relay collapses to a single step
+  - If the exchanger subunit heterodimerizes with alternative partners, single-step
+    attribution is confounded
+  - If the downstream signaling bridge is not mapped, the mechanism remains a correlational
+    bottleneck model rather than a complete causal chain
 sources:
 - id: PMC-3733119
   title: Bidirectional Transport of Amino Acids Regulates mTOR and Autophagy
@@ -183,6 +201,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

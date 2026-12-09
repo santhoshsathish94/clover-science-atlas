@@ -12,114 +12,130 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 05e7fc08ffd5da67c65b6a5a45b5e451864f8f8f93fa5dc4be3936a3309d0dc5
-one_sentence_insight: Bright-dark exciton splitting in semiconductors requires both longitudinal Coulomb
-  and transverse virtual-photon quantum fluctuations, which together produce an isotropic energy shift.
-the_trick: The authors recognized that the Coulomb-only "exchange" picture produces a splitting that vanishes
-  for certain wave-vector directions—an unphysical result—and identified virtual photon emission and reabsorption
-  (transverse electromagnetic field) as the missing contribution. Adding the transverse photon processes
-  exactly compensates the directional dependence of the Coulomb term via a completeness relation, yielding
-  a direction-independent isotropic shift proportional to |Ω_ph-X|²/E_gap.
-counterfactual: Without virtual photon processes, the bright-dark splitting would vanish for excitons
-  whose center-of-mass wave vector K is orthogonal to a crystal axis, contradicting experimental observations
-  of a finite, direction-independent splitting.
+one_sentence_insight: Bright-dark exciton splitting in semiconductors requires both
+  longitudinal Coulomb and transverse virtual-photon quantum fluctuations, which together
+  produce an isotropic energy shift.
+the_trick: The authors recognized that the Coulomb-only "exchange" picture produces
+  a splitting that vanishes for certain wave-vector directions—an unphysical result—and
+  identified virtual photon emission and reabsorption (transverse electromagnetic
+  field) as the missing contribution. Adding the transverse photon processes exactly
+  compensates the directional dependence of the Coulomb term via a completeness relation,
+  yielding a direction-independent isotropic shift proportional to |Ω_ph-X|²/E_gap.
+counterfactual: Without virtual photon processes, the bright-dark splitting would
+  vanish for excitons whose center-of-mass wave vector K is orthogonal to a crystal
+  axis, contradicting experimental observations of a finite, direction-independent
+  splitting.
 enabling_conditions:
-- Cubic crystal symmetry so that the interband momentum matrix element P_cv is independent of band index
-  mu
-- Weak-coupling exciton regime where exciton-photon interaction can be treated perturbatively (not polariton
-  strong-coupling)
-- Full electromagnetic field treated in both longitudinal and transverse components, not Coulomb-only
-  approximation
-- Spin-singlet selection rule enforced so that dark (triplet) excitons decouple from both Coulomb and
-  photon interband processes
+- Cubic crystal symmetry so that the interband momentum matrix element P_cv is independent
+  of band index mu
+- Weak-coupling exciton regime where exciton-photon interaction can be treated perturbatively
+  (not polariton strong-coupling)
+- Full electromagnetic field treated in both longitudinal and transverse components,
+  not Coulomb-only approximation
+- Spin-singlet selection rule enforced so that dark (triplet) excitons decouple from
+  both Coulomb and photon interband processes
 problem_structure:
-  objects: Bright (spin-singlet) and dark (spin-triplet) excitons in a cubic semiconductor, characterized
-    by center-of-mass wave vector K and band index mu; longitudinal and transverse electromagnetic field
-    modes; interband momentum matrix element P_cv.
-  unknown: The complete microscopic expression for the bright-dark exciton energy splitting Δ_BD as a
-    function of material parameters (E_gap, E_Kane, exciton radius a_X) and its directional dependence
-    (or lack thereof) on K.
-  constraints: Spin conservation in Coulomb and photon vertices restricts interband processes to spin-singlet
-    pairs only; cubic symmetry enforces mu-independence of P_cv; completeness of the orthonormal basis
-    (longitudinal + two transverse polarizations) must hold for any K direction.
-  objective: Derive a closed-form isotropic expression for Δ_BD that is nonzero for all K directions and
-    consistent with experimental magnitudes in bulk and quantum-well GaAs.
-  regime: Bulk or quantum-well cubic semiconductors (e.g., GaAs) in the weak-coupling exciton regime,
-    with E_gap << E_Kane, at temperatures well below the exciton binding energy.
-  invariants: The total interband energy shift summed over longitudinal and transverse projections equals
-    the completeness sum δ_{μ',μ}, independent of K direction; the exciton-photon Rabi coupling Ω_ph-X
-    ∝ Λ/√E_gap sets the overall energy scale.
+  objects: Bright (spin-singlet) and dark (spin-triplet) excitons in a cubic semiconductor,
+    characterized by center-of-mass wave vector K and band index mu; longitudinal
+    and transverse electromagnetic field modes; interband momentum matrix element
+    P_cv.
+  unknown: The complete microscopic expression for the bright-dark exciton energy
+    splitting Δ_BD as a function of material parameters (E_gap, E_Kane, exciton radius
+    a_X) and its directional dependence (or lack thereof) on K.
+  constraints: Spin conservation in Coulomb and photon vertices restricts interband
+    processes to spin-singlet pairs only; cubic symmetry enforces mu-independence
+    of P_cv; completeness of the orthonormal basis (longitudinal + two transverse
+    polarizations) must hold for any K direction.
+  objective: Derive a closed-form isotropic expression for Δ_BD that is nonzero for
+    all K directions and consistent with experimental magnitudes in bulk and quantum-well
+    GaAs.
+  regime: Bulk or quantum-well cubic semiconductors (e.g., GaAs) in the weak-coupling
+    exciton regime, with E_gap << E_Kane, at temperatures well below the exciton binding
+    energy.
+  invariants: The total interband energy shift summed over longitudinal and transverse
+    projections equals the completeness sum δ_{μ',μ}, independent of K direction;
+    the exciton-photon Rabi coupling Ω_ph-X ∝ Λ/√E_gap sets the overall energy scale.
 failed_attempts:
-- approach: Coulomb-only electron-hole exchange picture attributing bright-dark splitting entirely to
-    short-range and long-range interband Coulomb processes
+- approach: Coulomb-only electron-hole exchange picture attributing bright-dark splitting
+    entirely to short-range and long-range interband Coulomb processes
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The Coulomb-only interband matrix element Δ_Coul depends on (K̂ · e_μ)², which vanishes
-    identically when K is orthogonal to a crystal axis, producing a physically unreasonable directional
-    cancellation of the bright-dark splitting that contradicts experimental observations of a finite,
-    isotropic shift.
+  why_it_failed: The Coulomb-only interband matrix element Δ_Coul depends on (K̂ ·
+    e_μ)², which vanishes identically when K is orthogonal to a crystal axis, producing
+    a physically unreasonable directional cancellation of the bright-dark splitting
+    that contradicts experimental observations of a finite, isotropic shift.
   span: s:005
 operator_interface:
   requires:
-  - A system with at least two distinct interaction channels (longitudinal and transverse) whose directional
-    projections onto a shared basis are individually incomplete but jointly complete
-  - A conserved quantum number (e.g., spin) that selectively permits one channel for a subset of states
-    while forbidding it for the complement
-  - A perturbative regime where second-order energy shifts are well-defined (weak coupling)
+  - A system with at least two distinct interaction channels (longitudinal and transverse)
+    whose directional projections onto a shared basis are individually incomplete
+    but jointly complete
+  - A conserved quantum number (e.g., spin) that selectively permits one channel for
+    a subset of states while forbidding it for the complement
+  - A perturbative regime where second-order energy shifts are well-defined (weak
+    coupling)
   produces:
-  - An isotropic energy shift obtained by summing directionally anisotropic contributions from complementary
-    channels via a completeness (orthonormality) identity
-  - A scaling law for the isotropic shift in terms of a single effective coupling constant and an energy
-    denominator
+  - An isotropic energy shift obtained by summing directionally anisotropic contributions
+    from complementary channels via a completeness (orthonormality) identity
+  - A scaling law for the isotropic shift in terms of a single effective coupling
+    constant and an energy denominator
   conflicts_with:
-  - Strong-coupling regime where perturbative second-order treatment of the transverse channel diverges
-  - Non-cubic crystal symmetry where the interband matrix element becomes channel-index-dependent, breaking
-    the uniform completeness sum
+  - Strong-coupling regime where perturbative second-order treatment of the transverse
+    channel diverges
+  - Non-cubic crystal symmetry where the interband matrix element becomes channel-index-dependent,
+    breaking the uniform completeness sum
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Two individually anisotropic second-order energy corrections, each projecting onto a
-    complementary subspace of a complete orthonormal decomposition, sum via the completeness relation
-    to yield a direction-independent total shift, while a symmetry-forbidden subset of states receives
-    neither correction and remains unshifted.
+  abstract_form: 'Two individually anisotropic second-order energy corrections, each
+    projecting onto a complementary subspace of a complete orthonormal decomposition,
+    sum via the completeness relation to yield a direction-independent total shift,
+    while a symmetry-forbidden subset of states receives neither correction and remains
+    unshifted.
 
     '
-  before_state: 'A set of states partitioned by a conserved quantum number into a coupled subset (sensitive
-    to both interaction channels) and a decoupled subset (insensitive to both). The coupled subset''s
-    energy shift, computed from only one channel, exhibits directional cancellation—vanishing for certain
-    orientations of the state''s wave vector.
+  before_state: 'A set of states partitioned by a conserved quantum number into a
+    coupled subset (sensitive to both interaction channels) and a decoupled subset
+    (insensitive to both). The coupled subset''s energy shift, computed from only
+    one channel, exhibits directional cancellation—vanishing for certain orientations
+    of the state''s wave vector.
 
     '
-  obstacle: 'A single interaction channel projects onto only one subspace of the orthonormal decomposition,
-    producing a shift that cancels identically when the wave vector is orthogonal to a symmetry axis,
-    yielding an unphysical directional dependence.
+  obstacle: 'A single interaction channel projects onto only one subspace of the orthonormal
+    decomposition, producing a shift that cancels identically when the wave vector
+    is orthogonal to a symmetry axis, yielding an unphysical directional dependence.
 
     '
-  transformation: 'Introduce a second interaction channel that projects onto the complementary (transverse)
-    subspace of the same orthonormal decomposition. Sum the two second-order shifts; by the completeness
-    relation of the orthonormal basis, the directional projections add to a constant, producing an isotropic
-    total shift.
+  transformation: 'Introduce a second interaction channel that projects onto the complementary
+    (transverse) subspace of the same orthonormal decomposition. Sum the two second-order
+    shifts; by the completeness relation of the orthonormal basis, the directional
+    projections add to a constant, producing an isotropic total shift.
 
     '
-  invariant_exploited: 'Completeness of the orthonormal basis: the sum of squared projections onto longitudinal
-    and transverse subspaces equals unity for every wave-vector direction, guaranteeing isotropy of the
-    total shift regardless of orientation.
+  invariant_exploited: 'Completeness of the orthonormal basis: the sum of squared
+    projections onto longitudinal and transverse subspaces equals unity for every
+    wave-vector direction, guaranteeing isotropy of the total shift regardless of
+    orientation.
 
     '
-  cost_paid: 'Second-order perturbation theory in two coupling constants; validity restricted to weak-coupling
-    regime; requires cubic symmetry for the interband matrix element to be channel-index-independent;
-    numerical prefactor may be modified by additional interactions (e.g., spin-orbit coupling).
+  cost_paid: 'Second-order perturbation theory in two coupling constants; validity
+    restricted to weak-coupling regime; requires cubic symmetry for the interband
+    matrix element to be channel-index-independent; numerical prefactor may be modified
+    by additional interactions (e.g., spin-orbit coupling).
 
     '
   preconditions:
-  - Existence of a conserved quantum number that selectively gates one or both interaction channels
-  - At least two interaction channels whose directional projections span complementary, jointly complete
-    subspaces
+  - Existence of a conserved quantum number that selectively gates one or both interaction
+    channels
+  - At least two interaction channels whose directional projections span complementary,
+    jointly complete subspaces
   - Perturbative (weak-coupling) regime so that second-order energy shifts converge
   failure_modes:
-  - Strong coupling between the two channels invalidates the perturbative second-order treatment
-  - Non-cubic crystal symmetry makes the interband matrix element channel-index-dependent, breaking the
-    uniform completeness sum
-  - Additional symmetry-breaking interactions modify the numerical prefactor without changing the isotropy
-    guarantee, requiring recalibration
+  - Strong coupling between the two channels invalidates the perturbative second-order
+    treatment
+  - Non-cubic crystal symmetry makes the interband matrix element channel-index-dependent,
+    breaking the uniform completeness sum
+  - Additional symmetry-breaking interactions modify the numerical prefactor without
+    changing the isotropy guarantee, requiring recalibration
 sources:
 - id: ARXIV-2202.10652
   title: Signature of electromagnetic quantum fluctuations in exciton physics
@@ -165,6 +181,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

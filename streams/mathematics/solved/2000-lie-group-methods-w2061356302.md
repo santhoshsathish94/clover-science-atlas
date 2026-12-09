@@ -12,120 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: dfcb410bb61561e5f642342e05ab6bd8e42c6abcf8910fd1ba011e8088743619
-one_sentence_insight: Many differential equations evolve on curved manifolds, and numerical integrators
-  must respect the underlying Lie-group structure to preserve eigenvalues and qualitative dynamics.
-the_trick: Replace the standard additive time-stepping update (which adds a vector in flat space and drifts
-  off the manifold) with a group-action update where the step is computed via the matrix exponential on
-  the Lie algebra, guaranteeing the numerical solution stays on the manifold by construction. For isospectral
-  flows this means applying an orthogonal similarity transformation instead of adding a commutator increment,
-  so eigenvalues are preserved to machine accuracy at essentially no extra cost.
-counterfactual: Without the group-action update, Forward Euler applied to an isospectral flow converges
-  to the correct matrix shape but eigenvalues drift by an amount determined entirely by the step size,
-  destroying the spectral invariant that the entire computation depends on. The qualitative feature of
-  the problem—fixed eigenvalues—is lost regardless of how small the step is made.
+one_sentence_insight: Many differential equations evolve on curved manifolds, and
+  numerical integrators must respect the underlying Lie-group structure to preserve
+  eigenvalues and qualitative dynamics.
+the_trick: Replace the standard additive time-stepping update (which adds a vector
+  in flat space and drifts off the manifold) with a group-action update where the
+  step is computed via the matrix exponential on the Lie algebra, guaranteeing the
+  numerical solution stays on the manifold by construction. For isospectral flows
+  this means applying an orthogonal similarity transformation instead of adding a
+  commutator increment, so eigenvalues are preserved to machine accuracy at essentially
+  no extra cost.
+counterfactual: Without the group-action update, Forward Euler applied to an isospectral
+  flow converges to the correct matrix shape but eigenvalues drift by an amount determined
+  entirely by the step size, destroying the spectral invariant that the entire computation
+  depends on. The qualitative feature of the problem—fixed eigenvalues—is lost regardless
+  of how small the step is made.
 enabling_conditions:
-- The solution manifold admits a transitive Lie-group action expressible as a smooth map Λ from the group
-  times the manifold to the manifold.
-- The Lie algebra element can be computed explicitly at each time step from the ODE right-hand side.
-- The matrix exponential (or Cayley transform) can be evaluated accurately for the relevant algebra element
-  size.
+- The solution manifold admits a transitive Lie-group action expressible as a smooth
+  map Λ from the group times the manifold to the manifold.
+- The Lie algebra element can be computed explicitly at each time step from the ODE
+  right-hand side.
+- The matrix exponential (or Cayley transform) can be evaluated accurately for the
+  relevant algebra element size.
 problem_structure:
-  objects: Symmetric matrices evolving under isospectral ODE flows, elements of Lie groups acting on manifolds,
-    skew-symmetric Lie algebra elements, and the matrix exponential map connecting algebra to group.
-  unknown: The time-evolved matrix Y(t) (or state y(t) on the manifold) at each discrete time step, subject
-    to staying on the correct manifold.
-  constraints: The solution must remain on a Lie group or homogeneous manifold for all time; eigenvalues
-    of Y are fixed invariants; symmetry of Y is preserved; the group action Λ must satisfy identity and
-    composition axioms.
-  objective: Construct a numerical integrator whose discrete trajectory stays on the manifold by design,
-    preserves structural invariants (eigenvalues, orthogonality, symmetry) to machine precision, and achieves
-    the same order of accuracy as classical methods.
-  regime: Finite-dimensional matrix ODEs and ODEs on finite-dimensional manifolds with Lie-group symmetry;
-    extends conceptually to infinite-dimensional settings via Magnus and Fer expansions.
-  invariants: Eigenvalues of the isospectral flow Y' = [B(Y), Y] are conserved for all t; symmetry of
-    Y is preserved; the orthogonal similarity transformation Q_n Y_n Q_n^T maintains the spectral decomposition
-    exactly.
+  objects: Symmetric matrices evolving under isospectral ODE flows, elements of Lie
+    groups acting on manifolds, skew-symmetric Lie algebra elements, and the matrix
+    exponential map connecting algebra to group.
+  unknown: The time-evolved matrix Y(t) (or state y(t) on the manifold) at each discrete
+    time step, subject to staying on the correct manifold.
+  constraints: The solution must remain on a Lie group or homogeneous manifold for
+    all time; eigenvalues of Y are fixed invariants; symmetry of Y is preserved; the
+    group action Λ must satisfy identity and composition axioms.
+  objective: Construct a numerical integrator whose discrete trajectory stays on the
+    manifold by design, preserves structural invariants (eigenvalues, orthogonality,
+    symmetry) to machine precision, and achieves the same order of accuracy as classical
+    methods.
+  regime: Finite-dimensional matrix ODEs and ODEs on finite-dimensional manifolds
+    with Lie-group symmetry; extends conceptually to infinite-dimensional settings
+    via Magnus and Fer expansions.
+  invariants: Eigenvalues of the isospectral flow Y' = [B(Y), Y] are conserved for
+    all t; symmetry of Y is preserved; the orthogonal similarity transformation Q_n
+    Y_n Q_n^T maintains the spectral decomposition exactly.
 failed_attempts:
 - approach: Forward Euler (FE) additive update Y_{n+1} = Y_n + h[B(Y_n), Y_n]
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The additive update in flat R^{N×N} does not produce an orthogonal similarity transformation,
-    so eigenvalues drift by an amount set by the step size; even though FE converges to the correct Toeplitz
-    matrix shape, the eigenvalue error never vanishes, destroying the spectral invariant that defines
-    the problem.
+  why_it_failed: The additive update in flat R^{N×N} does not produce an orthogonal
+    similarity transformation, so eigenvalues drift by an amount set by the step size;
+    even though FE converges to the correct Toeplitz matrix shape, the eigenvalue
+    error never vanishes, destroying the spectral invariant that defines the problem.
   span: s:007
 - approach: Classical vector-addition integrators applied to manifold-valued ODEs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Standard integrators advance by adding vectors in R^N, which cannot intrinsically respect
-    nonlinear manifold constraints; the additive structure has no mechanism to enforce staying on a curved
-    space, so structural invariants are violated at every step.
+  why_it_failed: Standard integrators advance by adding vectors in R^N, which cannot
+    intrinsically respect nonlinear manifold constraints; the additive structure has
+    no mechanism to enforce staying on a curved space, so structural invariants are
+    violated at every step.
   span: s:010
 operator_interface:
   requires:
-  - State space is a smooth manifold acted upon by a Lie group G with known Lie algebra g
+  - State space is a smooth manifold acted upon by a Lie group G with known Lie algebra
+    g
   - Vector field of the ODE can be lifted to a Lie algebra element at each step
-  - Matrix exponential (or equivalent group-exponential map) is computable to desired accuracy
+  - Matrix exponential (or equivalent group-exponential map) is computable to desired
+    accuracy
   produces:
   - Numerical trajectory that remains on the manifold by construction at every step
-  - Exact preservation of the structural invariant (eigenvalues, orthogonality, symplecticity, etc.) to
-    machine precision
+  - Exact preservation of the structural invariant (eigenvalues, orthogonality, symplecticity,
+    etc.) to machine precision
   conflicts_with:
-  - When the relevant group is infinite-dimensional and the exponential map lacks a closed form, requiring
-    Magnus/Fer truncation that reintroduces structural drift
-  - When the Lie algebra element is large, scaling-and-squaring for the matrix exponential may lose accuracy
-    or become prohibitively expensive
+  - When the relevant group is infinite-dimensional and the exponential map lacks
+    a closed form, requiring Magnus/Fer truncation that reintroduces structural drift
+  - When the Lie algebra element is large, scaling-and-squaring for the matrix exponential
+    may lose accuracy or become prohibitively expensive
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'Replace additive Euclidean time-stepping on a manifold-valued ODE with a group-action
-    update via the exponential map, so that each discrete step is an element of the structure group acting
-    on the state, guaranteeing manifold membership by construction.
+  abstract_form: 'Replace additive Euclidean time-stepping on a manifold-valued ODE
+    with a group-action update via the exponential map, so that each discrete step
+    is an element of the structure group acting on the state, guaranteeing manifold
+    membership by construction.
 
     '
-  before_state: 'A sequence of states evolving on a nonlinear manifold (e.g., isospectral matrices, orthogonal
-    frames, symplectic configurations) advanced by additive vector increments in the ambient Euclidean
-    space, causing progressive drift off the manifold and destruction of the defining structural invariant.
+  before_state: 'A sequence of states evolving on a nonlinear manifold (e.g., isospectral
+    matrices, orthogonal frames, symplectic configurations) advanced by additive vector
+    increments in the ambient Euclidean space, causing progressive drift off the manifold
+    and destruction of the defining structural invariant.
 
     '
-  obstacle: 'Additive updates y_{n+1} = y_n + h·a_n live in the ambient flat space R^N and cannot intrinsically
-    respect nonlinear manifold constraints; the structural invariant (eigenvalues, orthogonality, symplectic
-    form) drifts at every step regardless of step-size refinement, because the increment does not belong
-    to the tangent-space group action.
+  obstacle: 'Additive updates y_{n+1} = y_n + h·a_n live in the ambient flat space
+    R^N and cannot intrinsically respect nonlinear manifold constraints; the structural
+    invariant (eigenvalues, orthogonality, symplectic form) drifts at every step regardless
+    of step-size refinement, because the increment does not belong to the tangent-space
+    group action.
 
     '
-  transformation: '(1) Identify the Lie group G acting on the solution manifold M via Λ: G × M → M. (2)
-    Lift the ODE vector field to a Lie algebra element A_n ∈ g at each step. (3) Compute the group element
-    S_n = exp_m(h·A_n) via the matrix exponential. (4) Update y_{n+1} = Λ(S_n, y_n), which is a group-action
-    step rather than a vector addition, so the output is on the manifold by construction.
+  transformation: '(1) Identify the Lie group G acting on the solution manifold M
+    via Λ: G × M → M. (2) Lift the ODE vector field to a Lie algebra element A_n ∈
+    g at each step. (3) Compute the group element S_n = exp_m(h·A_n) via the matrix
+    exponential. (4) Update y_{n+1} = Λ(S_n, y_n), which is a group-action step rather
+    than a vector addition, so the output is on the manifold by construction.
 
     '
-  invariant_exploited: 'The exponential map exp_m: g → G guarantees that every output lies in the Lie
-    group; the group action Λ then maps the manifold to itself, so the structural invariant (eigenvalue
-    spectrum, orthogonality, symplecticity) is preserved exactly at each step, not merely to O(h^p).
+  invariant_exploited: 'The exponential map exp_m: g → G guarantees that every output
+    lies in the Lie group; the group action Λ then maps the manifold to itself, so
+    the structural invariant (eigenvalue spectrum, orthogonality, symplecticity) is
+    preserved exactly at each step, not merely to O(h^p).
 
     '
-  cost_paid: 'Computing the matrix exponential at each step (O(N^3) for N×N matrices via eigendecomposition
-    or Padé/scaling-and-squaring), which is slightly more expensive per step than a simple vector addition
-    but yields exact structural preservation; for large or infinite-dimensional algebras, truncated Magnus/Fer
-    expansions reintroduce approximation error in the group element.
+  cost_paid: 'Computing the matrix exponential at each step (O(N^3) for N×N matrices
+    via eigendecomposition or Padé/scaling-and-squaring), which is slightly more expensive
+    per step than a simple vector addition but yields exact structural preservation;
+    for large or infinite-dimensional algebras, truncated Magnus/Fer expansions reintroduce
+    approximation error in the group element.
 
     '
   preconditions:
-  - The solution manifold M admits a transitive or locally transitive Lie group action Λ: G × M → M
-  - The ODE vector field can be expressed as (or lifted to) a Lie algebra element at each evaluation point
-  - The matrix exponential (or equivalent group exponential) is computable to sufficient accuracy for
-    the problem scale
+  - The solution manifold M admits a transitive or locally transitive Lie group action Λ: G
+      × M → M
+  - The ODE vector field can be expressed as (or lifted to) a Lie algebra element
+    at each evaluation point
+  - The matrix exponential (or equivalent group exponential) is computable to sufficient
+    accuracy for the problem scale
   failure_modes:
-  - When the Lie algebra element A is large in norm, the matrix exponential requires scaling-and-squaring
-    or Padé approximation whose truncation error can degrade structural preservation below machine precision
-  - For infinite-dimensional Lie groups (e.g., differential-operator-valued algebras in PDEs), the exponential
-    map may lack a closed form and truncated Magnus/Fer expansions reintroduce structural drift
-  - When the manifold is not homogeneous under a Lie group action (no global transitive group), the group-action
-    update cannot be constructed and the method does not apply
-  - Convergence of certain downstream algorithms (e.g., Toeplitz annihilator iteration) remains an open
-    problem even when the integrator preserves structure exactly
+  - When the Lie algebra element A is large in norm, the matrix exponential requires
+    scaling-and-squaring or Padé approximation whose truncation error can degrade
+    structural preservation below machine precision
+  - For infinite-dimensional Lie groups (e.g., differential-operator-valued algebras
+    in PDEs), the exponential map may lack a closed form and truncated Magnus/Fer
+    expansions reintroduce structural drift
+  - When the manifold is not homogeneous under a Lie group action (no global transitive
+    group), the group-action update cannot be constructed and the method does not
+    apply
+  - Convergence of certain downstream algorithms (e.g., Toeplitz annihilator iteration)
+    remains an open problem even when the integrator preserves structure exactly
 sources:
 - id: W2061356302
   title: Lie-group methods
@@ -171,6 +193,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

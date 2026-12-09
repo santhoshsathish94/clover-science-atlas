@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2608.01515
 kind: solved_problem
-title: The Set of Correlated Equilibrium Payoffs for a Fixed Information Structure Need Not Be Closed
+title: The Set of Correlated Equilibrium Payoffs for a Fixed Information Structure
+  Need Not Be Closed
 year: 2026
 streams:
 - economics
@@ -12,133 +13,150 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 7adaac485e7361b7e43d44641beff8a4660cd794b70c96cc64aefc8c49341836
-one_sentence_insight: In a fixed information structure, achievable correlated-equilibrium payoffs can
-  approach a boundary that no strategy attains, so the set is not closed.
-the_trick: Build a correlated-sign source whose pairwise correlations climb toward a ceiling strictly
-  below one, so every correlation below the ceiling is achievable but the ceiling itself is unreachable
-  by any square-integrable strategy on the full sequence. Then design payoff tables that expose this correlation
-  gap as a payoff direction, forcing the payoff set to be an open interval or open face whose supremum
+one_sentence_insight: In a fixed information structure, achievable correlated-equilibrium
+  payoffs can approach a boundary that no strategy attains, so the set is not closed.
+the_trick: Build a correlated-sign source whose pairwise correlations climb toward
+  a ceiling strictly below one, so every correlation below the ceiling is achievable
+  but the ceiling itself is unreachable by any square-integrable strategy on the full
+  sequence. Then design payoff tables that expose this correlation gap as a payoff
+  direction, forcing the payoff set to be an open interval or open face whose supremum
   is never a maximum.
-counterfactual: If the canonical mediator formulation were used instead, the limiting joint distribution
-  would be available by construction as a primitive choice variable, making the nonclosedness phenomenon
-  invisible because the fixed-information restriction that creates the gap is removed.
+counterfactual: If the canonical mediator formulation were used instead, the limiting
+  joint distribution would be available by construction as a primitive choice variable,
+  making the nonclosedness phenomenon invisible because the fixed-information restriction
+  that creates the gap is removed.
 enabling_conditions:
-- Information structure is fixed and non-partitional, so the set of achievable joint distributions is
-  not a polytope but depends on which measurable strategies exist on the given sigma-fields.
-- Payoff tables are designed so that equilibrium incentives force most coordinates to fixed values, exposing
-  the inter-player correlation as the sole free payoff direction.
-- The correlated-sign source has correlations approaching but never attaining a ceiling, creating a strict
-  inequality that survives all measurable strategies.
+- Information structure is fixed and non-partitional, so the set of achievable joint
+  distributions is not a polytope but depends on which measurable strategies exist
+  on the given sigma-fields.
+- Payoff tables are designed so that equilibrium incentives force most coordinates
+  to fixed values, exposing the inter-player correlation as the sole free payoff direction.
+- The correlated-sign source has correlations approaching but never attaining a ceiling,
+  creating a strict inequality that survives all measurable strategies.
 problem_structure:
-  objects: A fixed information structure (sigma-fields on a probability space), a finite game with payoff
-    functions, and a correlated-sign source whose coordinate-wise correlations form an increasing sequence
-    bounded by a ceiling strictly below one.
-  unknown: Whether the set of feasible or equilibrium payoff vectors, obtained by ranging over all measurable
-    strategy profiles on the fixed information structure, is closed (contains all its limit points).
-  constraints: Strategies must be measurable with respect to the prescribed sigma-fields; the information
-    structure is fixed and cannot be enlarged; the joint distribution of actions is determined by the
-    structure and game, not freely chosen; strategies must be square-integrable.
-  objective: Construct an explicit counterexample showing the equilibrium-payoff set (or feasible-payoff
-    set) is not closed, by exhibiting a sequence of strategies whose payoffs converge to a boundary point
-    that no strategy on the same structure can attain.
-  regime: Finite games with general (possibly non-partitional, non-atomic) information structures; the
-    phenomenon is specific to the fixed-information formulation and does not arise in the canonical mediator
-    formulation or in partitional structures.
-  invariants: The strict correlation bound |E[XY]| < rho holds for every square-integrable strategy pair
-    on the full infinite sequence, even though rho_k approaches rho; equilibrium obedience constraints
-    force specific coordinates to fixed values, leaving only the correlation-driven coordinate free.
+  objects: A fixed information structure (sigma-fields on a probability space), a
+    finite game with payoff functions, and a correlated-sign source whose coordinate-wise
+    correlations form an increasing sequence bounded by a ceiling strictly below one.
+  unknown: Whether the set of feasible or equilibrium payoff vectors, obtained by
+    ranging over all measurable strategy profiles on the fixed information structure,
+    is closed (contains all its limit points).
+  constraints: Strategies must be measurable with respect to the prescribed sigma-fields;
+    the information structure is fixed and cannot be enlarged; the joint distribution
+    of actions is determined by the structure and game, not freely chosen; strategies
+    must be square-integrable.
+  objective: Construct an explicit counterexample showing the equilibrium-payoff set
+    (or feasible-payoff set) is not closed, by exhibiting a sequence of strategies
+    whose payoffs converge to a boundary point that no strategy on the same structure
+    can attain.
+  regime: Finite games with general (possibly non-partitional, non-atomic) information
+    structures; the phenomenon is specific to the fixed-information formulation and
+    does not arise in the canonical mediator formulation or in partitional structures.
+  invariants: The strict correlation bound |E[XY]| < rho holds for every square-integrable
+    strategy pair on the full infinite sequence, even though rho_k approaches rho;
+    equilibrium obedience constraints force specific coordinates to fixed values,
+    leaving only the correlation-driven coordinate free.
 failed_attempts:
-- approach: Aumann's standard randomizing structures where correlation comes from a product of independent
-    devices assigned to coalitions
+- approach: Aumann's standard randomizing structures where correlation comes from
+    a product of independent devices assigned to coalitions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior positive closedness results cover only structures where correlation is generated
-    by a product of independent devices assigned to coalitions, which is a strictly narrower class than
-    structures where players observe separate correlated sources; the construction requires separate correlated
-    sources to create the informational gap.
+  why_it_failed: Prior positive closedness results cover only structures where correlation
+    is generated by a product of independent devices assigned to coalitions, which
+    is a strictly narrower class than structures where players observe separate correlated
+    sources; the construction requires separate correlated sources to create the informational
+    gap.
   span: s:040
-- approach: Brandenburger, Dekel, and Geanakoplos (1992) convexity result via non-partitional information
-    structures
+- approach: Brandenburger, Dekel, and Geanakoplos (1992) convexity result via non-partitional
+    information structures
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Their result obtains a convex but nonclosed action-distribution set by ranging over all
-    non-partitional information structures, but their partitional analogue is closed, so their result
-    does not address closedness within one fixed information structure.
+  why_it_failed: Their result obtains a convex but nonclosed action-distribution set
+    by ranging over all non-partitional information structures, but their partitional
+    analogue is closed, so their result does not address closedness within one fixed
+    information structure.
   span: s:042
 - approach: Levy (2024) existence of Bayesian equilibrium
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Levy's work transfers existence results for Bayesian equilibrium but says nothing about
-    the topological properties (closedness or convexity) of the equilibrium-payoff set, leaving the question
-    entirely open.
+  why_it_failed: Levy's work transfers existence results for Bayesian equilibrium
+    but says nothing about the topological properties (closedness or convexity) of
+    the equilibrium-payoff set, leaving the question entirely open.
   span: s:042
 operator_interface:
   requires:
-  - A fixed information structure (sigma-fields) on players that is non-partitional and supports separate
-    correlated signal sequences
-  - A target correlation ceiling rho < 1 approached by a sequence of achievable correlations rho_k
-  - Payoff functions designed to expose inter-player correlation as a payoff direction while forcing other
-    coordinates to fixed values or strict best replies
+  - A fixed information structure (sigma-fields) on players that is non-partitional
+    and supports separate correlated signal sequences
+  - A target correlation ceiling rho < 1 approached by a sequence of achievable correlations
+    rho_k
+  - Payoff functions designed to expose inter-player correlation as a payoff direction
+    while forcing other coordinates to fixed values or strict best replies
   produces:
-  - An explicit equilibrium or feasible payoff set that is convex and nonclosed (open at boundary), certifying
-    a strict gap between supremum and maximum
-  - A strict correlation bound showing that no measurable strategy on the full signal sequence attains
-    the ceiling correlation
+  - An explicit equilibrium or feasible payoff set that is convex and nonclosed (open
+    at boundary), certifying a strict gap between supremum and maximum
+  - A strict correlation bound showing that no measurable strategy on the full signal
+    sequence attains the ceiling correlation
   conflicts_with:
-  - Information structures that are partitional or where correlation comes from a product of independent
-    devices assigned to coalitions (Aumann's standard class where closedness holds)
+  - Information structures that are partitional or where correlation comes from a
+    product of independent devices assigned to coalitions (Aumann's standard class
+    where closedness holds)
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Construct a sequence of achievable configurations whose parameters approach a limit
-    strictly below a ceiling, then design a payoff or objective landscape that exposes the gap between
-    the supremum and any attainable value, proving the feasible set is nonclosed.
+  abstract_form: 'Construct a sequence of achievable configurations whose parameters
+    approach a limit strictly below a ceiling, then design a payoff or objective landscape
+    that exposes the gap between the supremum and any attainable value, proving the
+    feasible set is nonclosed.
 
     '
-  before_state: 'A fixed information structure (sigma-fields) constraining which strategies are measurable,
-    with a sequence of achievable correlations or parameters rho_k approaching a ceiling rho < 1 but never
-    attaining it.
+  before_state: 'A fixed information structure (sigma-fields) constraining which strategies
+    are measurable, with a sequence of achievable correlations or parameters rho_k
+    approaching a ceiling rho < 1 but never attaining it.
 
     '
-  obstacle: 'The set of achievable joint distributions under a fixed information structure is not a polytope;
-    a sequence of strategies may generate payoffs converging to a boundary point, but the limiting strategy
-    may fail to exist because the required correlation cannot be extracted from the given sigma-fields.
+  obstacle: 'The set of achievable joint distributions under a fixed information structure
+    is not a polytope; a sequence of strategies may generate payoffs converging to
+    a boundary point, but the limiting strategy may fail to exist because the required
+    correlation cannot be extracted from the given sigma-fields.
 
     '
-  transformation: 'Build a correlated signal source whose pairwise correlations climb toward a ceiling
-    strictly below one, then design payoff tables that (a) force incentive-compatible coordinates to fixed
-    values or strict best replies, (b) expose the inter-player correlation as the sole free payoff direction,
-    and (c) ensure the strict correlation bound excludes the ceiling point from the equilibrium set while
-    every interior point is attained by a finite truncation.
+  transformation: 'Build a correlated signal source whose pairwise correlations climb
+    toward a ceiling strictly below one, then design payoff tables that (a) force
+    incentive-compatible coordinates to fixed values or strict best replies, (b) expose
+    the inter-player correlation as the sole free payoff direction, and (c) ensure
+    the strict correlation bound excludes the ceiling point from the equilibrium set
+    while every interior point is attained by a finite truncation.
 
     '
-  invariant_exploited: 'The strict inequality |E[XY]| < rho for any square-integrable strategy on the
-    full infinite sequence, despite rho_k -> rho, combined with the measurability constraint that prevents
-    any single strategy from extracting the limiting correlation.
+  invariant_exploited: 'The strict inequality |E[XY]| < rho for any square-integrable
+    strategy on the full infinite sequence, despite rho_k -> rho, combined with the
+    measurability constraint that prevents any single strategy from extracting the
+    limiting correlation.
 
     '
-  cost_paid: 'The construction requires a carefully tailored payoff table for each player count and device
-    configuration (public vs. private), and the nonclosedness result is specific to non-partitional information
-    structures—it does not generalize to Aumann''s standard product-of-independent-devices class where
-    closedness holds.
+  cost_paid: 'The construction requires a carefully tailored payoff table for each
+    player count and device configuration (public vs. private), and the nonclosedness
+    result is specific to non-partitional information structures—it does not generalize
+    to Aumann''s standard product-of-independent-devices class where closedness holds.
 
     '
   preconditions:
-  - The information structure must be non-partitional (players observe separate correlated signal sequences,
-    not a shared partition)
-  - The correlation sequence rho_k must approach a ceiling rho < 1 strictly, with each rho_k achievable
-    by a finite truncation
-  - Payoff functions must be designed so that equilibrium or feasibility conditions isolate the correlation
-    gap as the sole binding constraint
+  - The information structure must be non-partitional (players observe separate correlated
+    signal sequences, not a shared partition)
+  - The correlation sequence rho_k must approach a ceiling rho < 1 strictly, with
+    each rho_k achievable by a finite truncation
+  - Payoff functions must be designed so that equilibrium or feasibility conditions
+    isolate the correlation gap as the sole binding constraint
   failure_modes:
-  - If the information structure is partitional, the achievable distribution set is closed and the construction
-    fails
-  - If correlation comes from a product of independent devices assigned to coalitions (Aumann's standard
-    class), closedness holds and the gap cannot be opened
-  - If payoffs do not force other coordinates to fixed values, the exposed correlation direction is contaminated
-    by other degrees of freedom and the strict bound no longer excludes the ceiling
+  - If the information structure is partitional, the achievable distribution set is
+    closed and the construction fails
+  - If correlation comes from a product of independent devices assigned to coalitions
+    (Aumann's standard class), closedness holds and the gap cannot be opened
+  - If payoffs do not force other coordinates to fixed values, the exposed correlation
+    direction is contaminated by other degrees of freedom and the strict bound no
+    longer excludes the ceiling
 sources:
 - id: ARXIV-2608.01515
-  title: The Set of Correlated Equilibrium Payoffs for a Fixed Information Structure Need Not Be Closed
+  title: The Set of Correlated Equilibrium Payoffs for a Fixed Information Structure
+    Need Not Be Closed
   url: https://arxiv.org/abs/2608.01515
 solves:
 - P-the-set-of-correlated-equilibrium-payoffs-for-a-fixed-in
@@ -181,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-2947358
 kind: solved_problem
-title: Dopamine D2 receptors in addiction-like reward dysfunction and compulsive eating in obese rats
+title: Dopamine D2 receptors in addiction-like reward dysfunction and compulsive eating
+  in obese rats
 year: 2010
 streams:
 - neuroscience
@@ -12,154 +13,176 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c1556aa198872e2c98c3154c754682f4c459d6a02c3a35131ae9f1a7039ffe30
-one_sentence_insight: Overeating palatable food causes progressive brain reward deficit and striatal D2
-  receptor loss that drives compulsive eating, and knocking down D2 receptors alone accelerates both.
-the_trick: The authors used intracranial self-stimulation (BSR) thresholds as a stable, quantitative readout
-  of brain reward sensitivity, then causally linked D2R downregulation to reward dysfunction and compulsive
-  eating by delivering a lentivirus-expressed shRNA targeting striatal D2R. D2R knockdown alone—without
-  changing caloric intake—rapidly triggered reward threshold elevation and resistance to punishment-paired
-  food seeking, dissociating the molecular cause from mere body-weight gain.
-counterfactual: Without the BSR threshold assay, reward hyposensitivity would have remained a correlational
-  observation with no continuous within-subject measure. Without the lentiviral D2R knockdown, the causal
-  role of striatal D2R downregulation in driving compulsive-like eating could not have been separated
-  from the confound of overeating itself.
+one_sentence_insight: Overeating palatable food causes progressive brain reward deficit
+  and striatal D2 receptor loss that drives compulsive eating, and knocking down D2
+  receptors alone accelerates both.
+the_trick: The authors used intracranial self-stimulation (BSR) thresholds as a stable,
+  quantitative readout of brain reward sensitivity, then causally linked D2R downregulation
+  to reward dysfunction and compulsive eating by delivering a lentivirus-expressed
+  shRNA targeting striatal D2R. D2R knockdown alone—without changing caloric intake—rapidly
+  triggered reward threshold elevation and resistance to punishment-paired food seeking,
+  dissociating the molecular cause from mere body-weight gain.
+counterfactual: Without the BSR threshold assay, reward hyposensitivity would have
+  remained a correlational observation with no continuous within-subject measure.
+  Without the lentiviral D2R knockdown, the causal role of striatal D2R downregulation
+  in driving compulsive-like eating could not have been separated from the confound
+  of overeating itself.
 enabling_conditions:
-- Stable discrete-trial current-threshold BSR procedure with ≤10% baseline variation providing a quantitative
-  reward-function readout
-- Differential diet-access design (chow-only, restricted, extended) enabling within-subject tracking of
-  reward threshold divergence
-- Lentiviral shRNA vector (Lenti-D2Rsh) for targeted bilateral dorsolateral striatal D2R knockdown with
-  validated protein reduction
-- Matched caloric intake and weight gain between knockdown and control groups ruling out consumption confound
-- Punishment-resistance paradigm with conditioned aversive stimulus to operationally define compulsive-like
-  eating
+- Stable discrete-trial current-threshold BSR procedure with ≤10% baseline variation
+  providing a quantitative reward-function readout
+- Differential diet-access design (chow-only, restricted, extended) enabling within-subject
+  tracking of reward threshold divergence
+- Lentiviral shRNA vector (Lenti-D2Rsh) for targeted bilateral dorsolateral striatal
+  D2R knockdown with validated protein reduction
+- Matched caloric intake and weight gain between knockdown and control groups ruling
+  out consumption confound
+- Punishment-resistance paradigm with conditioned aversive stimulus to operationally
+  define compulsive-like eating
 problem_structure:
-  objects: Brain reward function (quantified as BSR current thresholds), striatal D2 receptor protein
-    density (70 kDa membrane-bound isoform), body weight trajectory, caloric intake rate, and behavioral
-    response to punishment-paired conditioned stimuli during food access.
-  unknown: The causal map from striatal D2R downregulation to reward threshold elevation and compulsive-like
-    eating behavior, and whether this cascade is a consequence of palatable-food overconsumption rather
-    than a pre-existing predisposition.
-  constraints: D2R knockdown must be localized to dorsolateral striatum without glial invasion; caloric
-    intake must be matched between experimental and control groups to isolate the molecular mechanism
-    from the behavioral confound; BSR thresholds must be stable within-subject before intervention.
-  objective: Demonstrate that progressive D2R downregulation is a sufficient causal driver of reward hyposensitivity
-    and the transition from casual to compulsive eating, not merely a correlate of obesity.
-  regime: In vivo rodent model over a 14–40 day extended-access window with progressive dietary overconsumption;
-    subcellular protein-level resolution for D2R isoform changes; behavioral-level resolution for reward
-    thresholds and punishment resistance.
-  invariants: Baseline BSR thresholds are stable within individual rats (≤10% variation); initial body
-    weights and reward thresholds are equivalent across diet-access groups before intervention; the 70
-    kDa membrane-bound D2R isoform is the specific molecular species that tracks inversely with body weight.
+  objects: Brain reward function (quantified as BSR current thresholds), striatal
+    D2 receptor protein density (70 kDa membrane-bound isoform), body weight trajectory,
+    caloric intake rate, and behavioral response to punishment-paired conditioned
+    stimuli during food access.
+  unknown: The causal map from striatal D2R downregulation to reward threshold elevation
+    and compulsive-like eating behavior, and whether this cascade is a consequence
+    of palatable-food overconsumption rather than a pre-existing predisposition.
+  constraints: D2R knockdown must be localized to dorsolateral striatum without glial
+    invasion; caloric intake must be matched between experimental and control groups
+    to isolate the molecular mechanism from the behavioral confound; BSR thresholds
+    must be stable within-subject before intervention.
+  objective: Demonstrate that progressive D2R downregulation is a sufficient causal
+    driver of reward hyposensitivity and the transition from casual to compulsive
+    eating, not merely a correlate of obesity.
+  regime: In vivo rodent model over a 14–40 day extended-access window with progressive
+    dietary overconsumption; subcellular protein-level resolution for D2R isoform
+    changes; behavioral-level resolution for reward thresholds and punishment resistance.
+  invariants: Baseline BSR thresholds are stable within individual rats (≤10% variation);
+    initial body weights and reward thresholds are equivalent across diet-access groups
+    before intervention; the 70 kDa membrane-bound D2R isoform is the specific molecular
+    species that tracks inversely with body weight.
 failed_attempts:
-- approach: Correlational observation of reduced striatal D2R density in overweight humans and rodents,
-    and blunted striatal food responses in obese individuals via brain imaging.
+- approach: Correlational observation of reduced striatal D2R density in overweight
+    humans and rodents, and blunted striatal food responses in obese individuals via
+    brain imaging.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These studies established that low D2R correlates with obesity and addiction vulnerability
-    (e.g., TaqIA A1 allele), but could not determine whether reward hyposensitivity was a pre-existing
-    genetic predisposition or a consequence of overeating itself, leaving the causal direction unresolvable.
+  why_it_failed: These studies established that low D2R correlates with obesity and
+    addiction vulnerability (e.g., TaqIA A1 allele), but could not determine whether
+    reward hyposensitivity was a pre-existing genetic predisposition or a consequence
+    of overeating itself, leaving the causal direction unresolvable.
   span: s:003
-- approach: Acute overfeeding or force-feeding via gastric tube to decrease responding for lateral hypothalamic
-    BSR (Hoebel and colleagues).
+- approach: Acute overfeeding or force-feeding via gastric tube to decrease responding
+    for lateral hypothalamic BSR (Hoebel and colleagues).
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Acute force-feeding demonstrated a transient reward deficit but could not capture the
-    progressive transition from casual to compulsive eating that develops over weeks of self-directed
-    palatable-food overconsumption, missing the temporal dynamics of the addiction-like cascade.
+  why_it_failed: Acute force-feeding demonstrated a transient reward deficit but could
+    not capture the progressive transition from casual to compulsive eating that develops
+    over weeks of self-directed palatable-food overconsumption, missing the temporal
+    dynamics of the addiction-like cascade.
   span: s:016
-- approach: Observational tracking of D2R changes and body weight without a causal intervention on D2R
-    expression.
+- approach: Observational tracking of D2R changes and body weight without a causal
+    intervention on D2R expression.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without a targeted molecular manipulation (D2R knockdown), the behavioral transition
-    to compulsive eating could not be causally attributed to D2R downregulation rather than to other parallel
-    neuroadaptations triggered by chronic overeating.
+  why_it_failed: Without a targeted molecular manipulation (D2R knockdown), the behavioral
+    transition to compulsive eating could not be causally attributed to D2R downregulation
+    rather than to other parallel neuroadaptations triggered by chronic overeating.
   span: s:019
 operator_interface:
   requires:
-  - A stable within-subject quantitative baseline of the target system function (e.g., a reproducible
-    assay with demonstrated low within-session variance)
-  - A molecular target whose downregulation can be spatially localized to a specific subregion via viral
-    vector delivery
-  - A differential-access or differential-condition design that separates the molecular perturbation from
-    secondary behavioral or metabolic confounds
-  - An orthogonal behavioral assay sensitive to the transition from voluntary to compulsive engagement
-    with the same class of stimulus
+  - A stable within-subject quantitative baseline of the target system function (e.g.,
+    a reproducible assay with demonstrated low within-session variance)
+  - A molecular target whose downregulation can be spatially localized to a specific
+    subregion via viral vector delivery
+  - A differential-access or differential-condition design that separates the molecular
+    perturbation from secondary behavioral or metabolic confounds
+  - An orthogonal behavioral assay sensitive to the transition from voluntary to compulsive
+    engagement with the same class of stimulus
   produces:
-  - Causal attribution of a specific molecular change to a functional deficit in the target system, dissociated
-    from secondary confounds
-  - A quantitative interaction effect (perturbation × time) demonstrating accelerated onset of dysfunction
-    relative to control
-  - Evidence that the molecular perturbation is sufficient (not merely necessary) to drive the behavioral
-    transition under test
+  - Causal attribution of a specific molecular change to a functional deficit in the
+    target system, dissociated from secondary confounds
+  - A quantitative interaction effect (perturbation × time) demonstrating accelerated
+    onset of dysfunction relative to control
+  - Evidence that the molecular perturbation is sufficient (not merely necessary)
+    to drive the behavioral transition under test
   conflicts_with:
-  - When the molecular perturbation simultaneously alters the primary behavioral driver (e.g., caloric
-    intake), the causal link to the secondary behavioral outcome is confounded
-  - When the knockdown is constitutive and bilateral, dose-response and temporal dynamics of molecular
-    loss versus functional deficit cannot be resolved
-  - When the target molecule is expressed across multiple subregions with opposing functional roles, spatially
-    restricted knockdown may produce net effects that mask subregion-specific contributions
+  - When the molecular perturbation simultaneously alters the primary behavioral driver
+    (e.g., caloric intake), the causal link to the secondary behavioral outcome is
+    confounded
+  - When the knockdown is constitutive and bilateral, dose-response and temporal dynamics
+    of molecular loss versus functional deficit cannot be resolved
+  - When the target molecule is expressed across multiple subregions with opposing
+    functional roles, spatially restricted knockdown may produce net effects that
+    mask subregion-specific contributions
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively reduce the expression of a single molecular component in a localized subregion
-    of a multi-component adaptive system, then measure whether the resulting functional deficit in a stable
-    quantitative assay accelerates a behavioral transition that normally requires prolonged exposure,
-    while holding secondary drivers constant.
+  abstract_form: 'Selectively reduce the expression of a single molecular component
+    in a localized subregion of a multi-component adaptive system, then measure whether
+    the resulting functional deficit in a stable quantitative assay accelerates a
+    behavioral transition that normally requires prolonged exposure, while holding
+    secondary drivers constant.
 
     '
-  before_state: 'A multi-component adaptive system (neural, behavioral, or otherwise) in which a specific
-    molecular component''s abundance correlates with system-level functional sensitivity, but the direction
-    of causation (molecular change → functional deficit vs. functional deficit → molecular change) is
-    unresolved.
+  before_state: 'A multi-component adaptive system (neural, behavioral, or otherwise)
+    in which a specific molecular component''s abundance correlates with system-level
+    functional sensitivity, but the direction of causation (molecular change → functional
+    deficit vs. functional deficit → molecular change) is unresolved.
 
     '
-  obstacle: 'The molecular component''s downregulation co-occurs with a secondary behavioral or metabolic
-    change (e.g., increased consumption, weight gain) that independently alters the same functional readout,
-    making it impossible to determine whether the molecular perturbation drives the transition or merely
-    accompanies it.
+  obstacle: 'The molecular component''s downregulation co-occurs with a secondary
+    behavioral or metabolic change (e.g., increased consumption, weight gain) that
+    independently alters the same functional readout, making it impossible to determine
+    whether the molecular perturbation drives the transition or merely accompanies
+    it.
 
     '
-  transformation: 'Deliver a spatially localized, constitutive knockdown of the target molecular component
-    via a viral vector expressing short-hairpin RNA, then compare the trajectory of a stable within-subject
-    functional assay between the knockdown group and a control-vector group under identical exposure conditions,
-    and additionally test whether the knockdown group resists an aversive consequence paired with the
+  transformation: 'Deliver a spatially localized, constitutive knockdown of the target
+    molecular component via a viral vector expressing short-hairpin RNA, then compare
+    the trajectory of a stable within-subject functional assay between the knockdown
+    group and a control-vector group under identical exposure conditions, and additionally
+    test whether the knockdown group resists an aversive consequence paired with the
     same stimulus class.
 
     '
-  invariant_exploited: 'The additive decomposition of the functional assay trajectory into a baseline
-    drift (shared by both groups) and a perturbation-specific acceleration (interaction term): if the
-    knockdown group''s trajectory diverges from the control group''s over time while secondary drivers
-    (e.g., caloric intake) are matched, the divergence is attributable to the molecular perturbation alone.
+  invariant_exploited: 'The additive decomposition of the functional assay trajectory
+    into a baseline drift (shared by both groups) and a perturbation-specific acceleration
+    (interaction term): if the knockdown group''s trajectory diverges from the control
+    group''s over time while secondary drivers (e.g., caloric intake) are matched,
+    the divergence is attributable to the molecular perturbation alone.
 
     '
-  cost_paid: 'Constitutive, bilateral knockdown precludes resolution of dose-response relationships or
-    temporal ordering of molecular loss versus functional onset; the perturbation is restricted to a single
-    subregion, leaving extra-regional contributions of the same molecule untested; the knockdown accelerates
-    but does not fully substitute for the natural time course of the transition.
+  cost_paid: 'Constitutive, bilateral knockdown precludes resolution of dose-response
+    relationships or temporal ordering of molecular loss versus functional onset;
+    the perturbation is restricted to a single subregion, leaving extra-regional contributions
+    of the same molecule untested; the knockdown accelerates but does not fully substitute
+    for the natural time course of the transition.
 
     '
   preconditions:
-  - A stable, within-subject quantitative assay of the target system function with demonstrated low baseline
-    variance (≤10% across sessions)
-  - A viral vector system capable of spatially restricted, cell-type-appropriate delivery of the knockdown
-    construct to the target subregion
-  - An orthogonal behavioral or functional assay that distinguishes voluntary from compulsive engagement
-    with the same stimulus class
-  - A control-vector group matched on all secondary drivers (e.g., caloric intake, body weight) to isolate
-    the molecular perturbation's contribution
+  - A stable, within-subject quantitative assay of the target system function with
+    demonstrated low baseline variance (≤10% across sessions)
+  - A viral vector system capable of spatially restricted, cell-type-appropriate delivery
+    of the knockdown construct to the target subregion
+  - An orthogonal behavioral or functional assay that distinguishes voluntary from
+    compulsive engagement with the same stimulus class
+  - A control-vector group matched on all secondary drivers (e.g., caloric intake,
+    body weight) to isolate the molecular perturbation's contribution
   failure_modes:
-  - If the knockdown simultaneously alters the primary driver of the behavior (e.g., increases food intake),
-    the causal attribution to the secondary behavioral outcome is confounded
-  - If the target molecule is expressed across subregions with opposing functional roles, a spatially
-    restricted knockdown may produce a net effect that masks subregion-specific mechanisms
-  - If the observation window is too short relative to the natural transition time course, the knockdown
-    may appear to accelerate the transition without demonstrating the full compulsive phenotype
-  - If the knockdown is constitutive rather than inducible, the temporal dynamics of molecular loss versus
-    functional deficit cannot be temporally ordered
+  - If the knockdown simultaneously alters the primary driver of the behavior (e.g.,
+    increases food intake), the causal attribution to the secondary behavioral outcome
+    is confounded
+  - If the target molecule is expressed across subregions with opposing functional
+    roles, a spatially restricted knockdown may produce a net effect that masks subregion-specific
+    mechanisms
+  - If the observation window is too short relative to the natural transition time
+    course, the knockdown may appear to accelerate the transition without demonstrating
+    the full compulsive phenotype
+  - If the knockdown is constitutive rather than inducible, the temporal dynamics
+    of molecular loss versus functional deficit cannot be temporally ordered
 sources:
 - id: PMC-2947358
-  title: Dopamine D2 receptors in addiction-like reward dysfunction and compulsive eating in obese rats
+  title: Dopamine D2 receptors in addiction-like reward dysfunction and compulsive
+    eating in obese rats
   url: https://doi.org/10.1038/nn.2519
 solves:
 - P-dopamine-d2-receptors-in-addiction-like-reward-dysfuncti
@@ -204,6 +227,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

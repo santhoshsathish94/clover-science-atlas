@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-6095740
 kind: solved_problem
-title: Exosomal PD-L1 contributes to immunosuppression and is associated with anti-PD-1 response
+title: Exosomal PD-L1 contributes to immunosuppression and is associated with anti-PD-1
+  response
 year: 2018
 streams:
 - medicine
@@ -12,171 +13,208 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: dc6f1091062e225469547d04ba1d96ce78fc4b341346ab4dee97379895222a6a
-one_sentence_insight: Melanoma cells package PD-L1 onto secreted exosomes that suppress T cells at a distance,
-  and the early fold change in circulating exosomal PD-L1 predicts anti-PD-1 therapy response.
-the_trick: The authors showed that PD-L1 is actively sorted onto exosomes via the ESCRT machinery and
-  secreted into circulation, where it retains the same membrane topology as cell-surface PD-L1 and binds
-  PD-1 on CD8 T cells systemically. This reframed PD-L1 from a static surface anchor into a mobile immunosuppressant
-  whose circulating concentration dynamics—specifically a fold change threshold of 2.43 at Week 3–6—stratify
-  clinical responders from non-responders to pembrolizumab.
-counterfactual: Without exosomal PD-L1 secretion (e.g., via HRS or RAB27A knockdown), injecting parental
-  B16-F10 exosomes into PD-L1-knockdown tumor-bearing mice no longer promotes tumor growth, and pre-treatment
-  with anti-PD-L1 blocking antibodies abolishes the growth-promoting effect, proving the exosomal PD-L1
-  itself is the functional immunosuppressant.
+one_sentence_insight: Melanoma cells package PD-L1 onto secreted exosomes that suppress
+  T cells at a distance, and the early fold change in circulating exosomal PD-L1 predicts
+  anti-PD-1 therapy response.
+the_trick: The authors showed that PD-L1 is actively sorted onto exosomes via the
+  ESCRT machinery and secreted into circulation, where it retains the same membrane
+  topology as cell-surface PD-L1 and binds PD-1 on CD8 T cells systemically. This
+  reframed PD-L1 from a static surface anchor into a mobile immunosuppressant whose
+  circulating concentration dynamics—specifically a fold change threshold of 2.43
+  at Week 3–6—stratify clinical responders from non-responders to pembrolizumab.
+counterfactual: Without exosomal PD-L1 secretion (e.g., via HRS or RAB27A knockdown),
+  injecting parental B16-F10 exosomes into PD-L1-knockdown tumor-bearing mice no longer
+  promotes tumor growth, and pre-treatment with anti-PD-L1 blocking antibodies abolishes
+  the growth-promoting effect, proving the exosomal PD-L1 itself is the functional
+  immunosuppressant.
 enabling_conditions:
-- Exosomal PD-L1 retains the same membrane topology as cell-surface PD-L1, exposing its extracellular
-  domain for PD-1 binding.
-- ESCRT-dependent sorting (HRS, CD63) and RAB27A-mediated secretion route PD-L1 onto exosomes in a defined
-  intracellular trafficking pathway.
-- IFN-γ released by re-invigorated T cells up-regulates exosomal PD-L1, creating a measurable dynamic
-  feedback loop.
-- Differential centrifugation and nanoparticle tracking enable purification and quantification of circulating
-  exosomes from patient plasma.
+- Exosomal PD-L1 retains the same membrane topology as cell-surface PD-L1, exposing
+  its extracellular domain for PD-1 binding.
+- ESCRT-dependent sorting (HRS, CD63) and RAB27A-mediated secretion route PD-L1 onto
+  exosomes in a defined intracellular trafficking pathway.
+- IFN-γ released by re-invigorated T cells up-regulates exosomal PD-L1, creating a
+  measurable dynamic feedback loop.
+- Differential centrifugation and nanoparticle tracking enable purification and quantification
+  of circulating exosomes from patient plasma.
 problem_structure:
-  objects: Extracellular vesicles (exosomes) carrying surface PD-L1, CD8 T cells expressing PD-1, tumor
-    cells expressing PD-L1 on both surface and exosomal membranes, and anti-PD-1/PD-L1 blocking antibodies.
-  unknown: Whether circulating exosomal PD-L1 is functionally immunosuppressive (causal mechanism, not
-    mere association) and whether its on-treatment dynamics can serve as a predictive biomarker for anti-PD-1
-    therapy response.
-  constraints: PD-L1 must maintain correct membrane topology on exosomes for PD-1 engagement; ESCRT machinery
-    governs sorting; IFN-γ signaling creates a feedback loop that confounds static biomarker readings;
-    tumor heterogeneity and temporal instability of PD-L1 expression limit biopsy-based measurement.
-  objective: Establish a causal mechanistic link between exosomal PD-L1 secretion and systemic T cell
-    suppression, and derive a clinically actionable fold-change threshold for stratifying responders to
-    pembrolizumab.
-  regime: Clinical metastatic melanoma treated with anti-PD-1 therapy; in vivo mouse syngeneic and xenograft
-    models; in vitro T cell suppression assays with purified exosomes.
-  invariants: Exosomal PD-L1 membrane orientation is conserved relative to cell-surface PD-L1; ESCRT-dependent
-    sorting is a fixed intracellular route; PD-1 binding by exosomal PD-L1 is concentration-dependent
-    and disruptable by blocking antibodies.
+  objects: Extracellular vesicles (exosomes) carrying surface PD-L1, CD8 T cells expressing
+    PD-1, tumor cells expressing PD-L1 on both surface and exosomal membranes, and
+    anti-PD-1/PD-L1 blocking antibodies.
+  unknown: Whether circulating exosomal PD-L1 is functionally immunosuppressive (causal
+    mechanism, not mere association) and whether its on-treatment dynamics can serve
+    as a predictive biomarker for anti-PD-1 therapy response.
+  constraints: PD-L1 must maintain correct membrane topology on exosomes for PD-1
+    engagement; ESCRT machinery governs sorting; IFN-γ signaling creates a feedback
+    loop that confounds static biomarker readings; tumor heterogeneity and temporal
+    instability of PD-L1 expression limit biopsy-based measurement.
+  objective: Establish a causal mechanistic link between exosomal PD-L1 secretion
+    and systemic T cell suppression, and derive a clinically actionable fold-change
+    threshold for stratifying responders to pembrolizumab.
+  regime: Clinical metastatic melanoma treated with anti-PD-1 therapy; in vivo mouse
+    syngeneic and xenograft models; in vitro T cell suppression assays with purified
+    exosomes.
+  invariants: Exosomal PD-L1 membrane orientation is conserved relative to cell-surface
+    PD-L1; ESCRT-dependent sorting is a fixed intracellular route; PD-1 binding by
+    exosomal PD-L1 is concentration-dependent and disruptable by blocking antibodies.
 failed_attempts:
-- approach: Surface-only PD-L1 paradigm treating PD-L1 as a static cell-surface checkpoint molecule
+- approach: Surface-only PD-L1 paradigm treating PD-L1 as a static cell-surface checkpoint
+    molecule
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The prevailing model assumed PD-L1-mediated immunosuppression occurred exclusively through
-    direct cell-to-cell contact, leaving the systemic, secreted mode of PD-L1 action entirely unobserved
-    and unmeasured.
+  why_it_failed: The prevailing model assumed PD-L1-mediated immunosuppression occurred
+    exclusively through direct cell-to-cell contact, leaving the systemic, secreted
+    mode of PD-L1 action entirely unobserved and unmeasured.
   span: s:008
-- approach: Tumor biopsy-based PD-L1 biomarker measurement for predicting anti-PD-1 response
+- approach: Tumor biopsy-based PD-L1 biomarker measurement for predicting anti-PD-1
+    response
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: PD-L1 expression in tumors is spatially heterogeneous and dynamically changes over the
-    course of treatment, making biopsy-based biomarkers unreliable and confounded by temporal instability.
+  why_it_failed: PD-L1 expression in tumors is spatially heterogeneous and dynamically
+    changes over the course of treatment, making biopsy-based biomarkers unreliable
+    and confounded by temporal instability.
   span: s:014
-- approach: Prior detection of PD-L1 in blood-derived extracellular vesicles without functional characterization
+- approach: Prior detection of PD-L1 in blood-derived extracellular vesicles without
+    functional characterization
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Researchers had detected PD-L1 in blood-derived extracellular vesicles but had not established
-    that exosomal PD-L1 was functionally immunosuppressive or mechanistically distinct from surface PD-L1,
-    leaving the observation as mere association rather than causal mechanism.
+  why_it_failed: Researchers had detected PD-L1 in blood-derived extracellular vesicles
+    but had not established that exosomal PD-L1 was functionally immunosuppressive
+    or mechanistically distinct from surface PD-L1, leaving the observation as mere
+    association rather than causal mechanism.
   span: s:007
-- approach: Static biomarker interpretation of therapy-induced PD-L1 changes without mapping IFN-γ feedback
-    dynamics
+- approach: Static biomarker interpretation of therapy-induced PD-L1 changes without
+    mapping IFN-γ feedback dynamics
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The dynamic interplay between IFN-γ-driven T cell re-invigoration and the tumor's adaptive
-    up-regulation of exosomal PD-L1 was entirely unmapped, leaving clinicians unable to distinguish between
-    therapy failure due to resistance and therapy success triggering a futile compensatory response.
+  why_it_failed: The dynamic interplay between IFN-γ-driven T cell re-invigoration
+    and the tumor's adaptive up-regulation of exosomal PD-L1 was entirely unmapped,
+    leaving clinicians unable to distinguish between therapy failure due to resistance
+    and therapy success triggering a futile compensatory response.
   span: s:013
 operator_interface:
   requires:
-  - A mobile secreted mediator carrying a functional receptor-ligand pair with preserved membrane topology
-  - A measurable dynamic fold-change in circulating mediator concentration over a defined treatment window
-  - An existing static biomarker whose spatial or temporal heterogeneity limits predictive power
+  - A mobile secreted mediator carrying a functional receptor-ligand pair with preserved
+    membrane topology
+  - A measurable dynamic fold-change in circulating mediator concentration over a
+    defined treatment window
+  - An existing static biomarker whose spatial or temporal heterogeneity limits predictive
+    power
   produces:
-  - A dynamic fold-change biomarker stratifying responders from non-responders with a validated threshold
+  - A dynamic fold-change biomarker stratifying responders from non-responders with
+    a validated threshold
   - Causal evidence that a static surface molecule operates as a mobile systemic immunosuppressant
   conflicts_with:
-  - When the secreted mediator is not functionally active (misfolded or non-binding), the fold-change
-    biomarker loses discriminative power
-  - When multiple parallel immunosuppressive pathways operate simultaneously, single-mediator fold-change
-    underestimates total suppression
+  - When the secreted mediator is not functionally active (misfolded or non-binding),
+    the fold-change biomarker loses discriminative power
+  - When multiple parallel immunosuppressive pathways operate simultaneously, single-mediator
+    fold-change underestimates total suppression
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A molecule assumed to act only in a fixed local context is shown to be actively transported
+  abstract_form: 'A molecule assumed to act only in a fixed local context is shown
+    to be actively transported
 
-    via a dedicated intracellular sorting machinery into mobile carriers that deliver it to
+    via a dedicated intracellular sorting machinery into mobile carriers that deliver
+    it to
 
     distant target sites, converting a static local interaction into a dynamic systemic
 
     feedback loop whose concentration trajectory serves as a real-time biomarker.
 
     '
-  before_state: 'A functional molecule is observed exclusively at a fixed spatial location (e.g., cell
-    surface),
+  before_state: 'A functional molecule is observed exclusively at a fixed spatial
+    location (e.g., cell surface),
 
-    and its local concentration is treated as a static property of that location. Therapeutic
+    and its local concentration is treated as a static property of that location.
+    Therapeutic
 
-    response prediction relies on measuring this static local concentration, which is spatially
+    response prediction relies on measuring this static local concentration, which
+    is spatially
 
     heterogeneous and temporally unstable.
 
     '
-  obstacle: 'The molecule''s functional range is assumed to be limited to its site of origin, so systemic
+  obstacle: 'The molecule''s functional range is assumed to be limited to its site
+    of origin, so systemic
 
     or distal effects mediated by the same molecule are invisible to local measurements.
 
-    Spatial heterogeneity and temporal dynamics of the local measurement confound response
+    Spatial heterogeneity and temporal dynamics of the local measurement confound
+    response
 
     prediction, and the mobile fraction of the molecule is mechanistically unmapped.
 
     '
-  transformation: '(1) Identify that the molecule is sorted by a specific intracellular trafficking pathway
+  transformation: '(1) Identify that the molecule is sorted by a specific intracellular
+    trafficking pathway
 
-    into secreted mobile carriers with preserved functional topology. (2) Demonstrate that
+    into secreted mobile carriers with preserved functional topology. (2) Demonstrate
+    that
 
-    these carriers engage the same molecular target at a distance, establishing a mobile
+    these carriers engage the same molecular target at a distance, establishing a
+    mobile
 
     immunosuppressive (or regulatory) channel. (3) Perturb the sorting machinery (knockdown
 
-    of trafficking subunits) to causally separate the mobile from the static pool. (4) Track
+    of trafficking subunits) to causally separate the mobile from the static pool.
+    (4) Track
 
-    the dynamic fold-change in circulating carrier concentration over a treatment window to
+    the dynamic fold-change in circulating carrier concentration over a treatment
+    window to
 
     derive a threshold-based response classifier.
 
     '
-  invariant_exploited: 'The membrane topology (orientation of the functional domain) is conserved between
-    the
+  invariant_exploited: 'The membrane topology (orientation of the functional domain)
+    is conserved between the
 
     fixed-site presentation and the mobile-carrier presentation, so the same receptor-ligand
 
     binding interaction operates identically in both contexts. This topological invariance
 
-    allows the mobile pool to be functionally equivalent to the static pool despite spatial
+    allows the mobile pool to be functionally equivalent to the static pool despite
+    spatial
 
     relocation.
 
     '
-  cost_paid: 'Requires multi-modal experimental validation (electron microscopy for topology, genetic
+  cost_paid: 'Requires multi-modal experimental validation (electron microscopy for
+    topology, genetic
 
-    knockdown for sorting pathway, in vivo models for systemic effect, clinical cohorts for
+    knockdown for sorting pathway, in vivo models for systemic effect, clinical cohorts
+    for
 
-    biomarker threshold). The fold-change threshold is cohort-derived and may not generalize
+    biomarker threshold). The fold-change threshold is cohort-derived and may not
+    generalize
 
-    without external validation. The dynamic biomarker captures only the measured mediator,
+    without external validation. The dynamic biomarker captures only the measured
+    mediator,
 
     potentially missing parallel suppressive pathways.
 
     '
   preconditions:
-  - The molecule must be actively sorted into mobile carriers by a defined intracellular pathway (not
-    merely shed passively)
-  - The mobile carrier must preserve the functional conformation or topology of the molecule
-  - A measurable concentration dynamic (fold-change over time) must exist in the relevant biological compartment
-  - The target receptor must be expressed at distant sites accessible to the mobile carrier
+  - The molecule must be actively sorted into mobile carriers by a defined intracellular
+    pathway (not merely shed passively)
+  - The mobile carrier must preserve the functional conformation or topology of the
+    molecule
+  - A measurable concentration dynamic (fold-change over time) must exist in the relevant
+    biological compartment
+  - The target receptor must be expressed at distant sites accessible to the mobile
+    carrier
   failure_modes:
-  - If the sorting machinery is non-functional or bypassed, the molecule remains static and the dynamic
-    biomarker is uninformative
-  - If the mobile carrier loses functional topology during secretion, the carrier is inert and the fold-change
-    reflects secretion rate rather than immunosuppressive capacity
-  - If parallel suppressive mechanisms operate independently, single-mediator fold-change underestimates
-    total suppression and misclassifies patients
-  - The fold-change threshold derived from a single cohort may not transfer to populations with different
-    baseline mediator levels or disease stages
+  - If the sorting machinery is non-functional or bypassed, the molecule remains static
+    and the dynamic biomarker is uninformative
+  - If the mobile carrier loses functional topology during secretion, the carrier
+    is inert and the fold-change reflects secretion rate rather than immunosuppressive
+    capacity
+  - If parallel suppressive mechanisms operate independently, single-mediator fold-change
+    underestimates total suppression and misclassifies patients
+  - The fold-change threshold derived from a single cohort may not transfer to populations
+    with different baseline mediator levels or disease stages
 sources:
 - id: PMC-6095740
-  title: Exosomal PD-L1 contributes to immunosuppression and is associated with anti-PD-1 response
+  title: Exosomal PD-L1 contributes to immunosuppression and is associated with anti-PD-1
+    response
   url: https://doi.org/10.1038/s41586-018-0392-8
 solves:
 - P-exosomal-pd-l1-contributes-to-immunosuppression-and-is-a
@@ -219,6 +257,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

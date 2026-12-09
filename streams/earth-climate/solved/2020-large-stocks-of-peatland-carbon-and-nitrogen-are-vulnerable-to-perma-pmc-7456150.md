@@ -12,143 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 71bce9cde8a943135adf1242389373c8793d2c97c88a8627ea074bf2ad5fc392
-one_sentence_insight: Northern peatlands hold 415 Pg C across 3.7 million km², and permafrost thaw under
-  warming will flip them from a small carbon sink into a net carbon source.
-the_trick: The authors compiled 7,111 geolocated peat cores and trained a random forest model on 12 environmental
-  predictors to produce spatially explicit peat depth maps, then upscaled depth to carbon and nitrogen
-  stocks via linear relationships from 782 and 105 cores respectively. They coupled these observation-constrained
-  maps to a staged thermokarst thaw model driven by mean annual air temperature thresholds, projecting
-  carbon and nitrogen fluxes under warming scenarios from 1.5 to 6 °C.
-counterfactual: Without peat-core-constrained depth maps, Earth system models would continue carrying
-  systematic errors in peatland carbon stocks and would miss the abrupt thermokarst thaw pathway entirely,
-  since existing DGVMs lack both high-quality validation data and thermokarst process representation.
+one_sentence_insight: Northern peatlands hold 415 Pg C across 3.7 million km², and
+  permafrost thaw under warming will flip them from a small carbon sink into a net
+  carbon source.
+the_trick: The authors compiled 7,111 geolocated peat cores and trained a random forest
+  model on 12 environmental predictors to produce spatially explicit peat depth maps,
+  then upscaled depth to carbon and nitrogen stocks via linear relationships from
+  782 and 105 cores respectively. They coupled these observation-constrained maps
+  to a staged thermokarst thaw model driven by mean annual air temperature thresholds,
+  projecting carbon and nitrogen fluxes under warming scenarios from 1.5 to 6 °C.
+counterfactual: Without peat-core-constrained depth maps, Earth system models would
+  continue carrying systematic errors in peatland carbon stocks and would miss the
+  abrupt thermokarst thaw pathway entirely, since existing DGVMs lack both high-quality
+  validation data and thermokarst process representation.
 enabling_conditions:
-- Large compilation of 7,111 geolocated peat cores with depth measurements spanning northern peatland
-  regions
-- Twelve global environmental predictor datasets (soil texture, radiation, temperature, peatland extent)
-  suitable for random forest training
-- Meta-analyses of field GHG flux measurements and paleo-reconstructions to parameterize baseline and
-  post-thaw carbon balances
-- Complementary error function relationship between permafrost fractional coverage and mean annual air
-  temperature enabling scenario-based thaw projection
+- Large compilation of 7,111 geolocated peat cores with depth measurements spanning
+  northern peatland regions
+- Twelve global environmental predictor datasets (soil texture, radiation, temperature,
+  peatland extent) suitable for random forest training
+- Meta-analyses of field GHG flux measurements and paleo-reconstructions to parameterize
+  baseline and post-thaw carbon balances
+- Complementary error function relationship between permafrost fractional coverage
+  and mean annual air temperature enabling scenario-based thaw projection
 problem_structure:
-  objects: Spatially distributed peatland extent maps, peat depth fields, carbon and nitrogen stock densities
-    (kg C·m⁻²), permafrost fractional coverage, and staged thermokarst state variables (intact, active-layer
-    deepening, young thermokarst, mature thermokarst).
-  unknown: Spatially explicit maps of northern peatland extent, peat depth, total carbon and nitrogen
-    stocks, and the sign and magnitude of the peatland greenhouse gas balance under warming stabilization
-    scenarios from 1.5 to 6 °C.
-  constraints: Peat depth must be predicted from sparse core observations (7,111 cores, only 782 with
-    carbon content, 105 with nitrogen). Permafrost coverage is a deterministic function of mean annual
-    air temperature via a complementary error function. Thaw stages follow a strict temporal ordering.
-    Total carbon stocks must remain consistent with marine and ice-core paleo constraints on atmospheric
-    CO₂.
-  objective: Produce observation-constrained, spatially explicit estimates of northern peatland carbon
-    and nitrogen stocks and project the transition from net carbon sink to net carbon source under prescribed
-    warming scenarios.
-  regime: Sub-arctic to arctic circumpolar peatlands north of 23°N latitude, spanning 3.7 ± 0.5 million
-    km², with 1.7 ± 0.5 million km² underlain by permafrost, evaluated under equilibrium warming scenarios
-    from 1.5 to 6 °C above preindustrial.
-  invariants: Total northern peatland area is bounded by independent soil map harmonization. Mean peat
-    carbon storage of 106 ± 66 kg C·m⁻² is constrained by core-derived linear depth-to-carbon relationships.
-    The power-law relationship between prethaw carbon stock and fraction lost within 100 years (y = 1.1451·x^(−0.0771))
-    is monotonic and fitted from chronosequence data.
+  objects: Spatially distributed peatland extent maps, peat depth fields, carbon and
+    nitrogen stock densities (kg C·m⁻²), permafrost fractional coverage, and staged
+    thermokarst state variables (intact, active-layer deepening, young thermokarst,
+    mature thermokarst).
+  unknown: Spatially explicit maps of northern peatland extent, peat depth, total
+    carbon and nitrogen stocks, and the sign and magnitude of the peatland greenhouse
+    gas balance under warming stabilization scenarios from 1.5 to 6 °C.
+  constraints: Peat depth must be predicted from sparse core observations (7,111 cores,
+    only 782 with carbon content, 105 with nitrogen). Permafrost coverage is a deterministic
+    function of mean annual air temperature via a complementary error function. Thaw
+    stages follow a strict temporal ordering. Total carbon stocks must remain consistent
+    with marine and ice-core paleo constraints on atmospheric CO₂.
+  objective: Produce observation-constrained, spatially explicit estimates of northern
+    peatland carbon and nitrogen stocks and project the transition from net carbon
+    sink to net carbon source under prescribed warming scenarios.
+  regime: Sub-arctic to arctic circumpolar peatlands north of 23°N latitude, spanning
+    3.7 ± 0.5 million km², with 1.7 ± 0.5 million km² underlain by permafrost, evaluated
+    under equilibrium warming scenarios from 1.5 to 6 °C above preindustrial.
+  invariants: Total northern peatland area is bounded by independent soil map harmonization.
+    Mean peat carbon storage of 106 ± 66 kg C·m⁻² is constrained by core-derived linear
+    depth-to-carbon relationships. The power-law relationship between prethaw carbon
+    stock and fraction lost within 100 years (y = 1.1451·x^(−0.0771)) is monotonic
+    and fitted from chronosequence data.
 failed_attempts:
-- approach: Global soil maps (WISE30sec and PEATMAP) for peatland extent and carbon estimation
+- approach: Global soil maps (WISE30sec and PEATMAP) for peatland extent and carbon
+    estimation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These maps underestimated northern peatland extent by approximately 1 million km² and
-    lacked any explicit information on peat depth, making them unable to separate peat layers from underlying
-    mineral subsoil.
+  why_it_failed: These maps underestimated northern peatland extent by approximately
+    1 million km² and lacked any explicit information on peat depth, making them unable
+    to separate peat layers from underlying mineral subsoil.
   span: s:009
-- approach: Dynamic global vegetation models (DGVMs) with peatland and permafrost modules
+- approach: Dynamic global vegetation models (DGVMs) with peatland and permafrost
+    modules
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: DGVMs that included peatlands and permafrost but not abrupt thaw and thermokarst processes
-    projected an increased carbon sink in permafrost peatlands under warming, contradicting inventory-based
-    evidence that abrupt thaw would trigger large carbon losses.
+  why_it_failed: DGVMs that included peatlands and permafrost but not abrupt thaw
+    and thermokarst processes projected an increased carbon sink in permafrost peatlands
+    under warming, contradicting inventory-based evidence that abrupt thaw would trigger
+    large carbon losses.
   span: s:006
-- approach: High-end estimate of over 1,000 Pg C in northern peatlands requiring mean depths of 5–6 m
+- approach: High-end estimate of over 1,000 Pg C in northern peatlands requiring mean
+    depths of 5–6 m
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: This estimate required mean peatland depths approximately twice as deep as supported
-    by field data and could not be reconciled with marine and ice-core paleo records of atmospheric CO₂
-    concentration and isotopic composition.
+  why_it_failed: This estimate required mean peatland depths approximately twice as
+    deep as supported by field data and could not be reconciled with marine and ice-core
+    paleo records of atmospheric CO₂ concentration and isotopic composition.
   span: s:014
 operator_interface:
   requires:
-  - A spatially distributed target quantity (stock or depth) that correlates with a set of measurable
-    environmental covariates
+  - A spatially distributed target quantity (stock or depth) that correlates with
+    a set of measurable environmental covariates
   - A sparse set of geolocated in-situ observations spanning the covariate space
-  - A discrete staging variable (e.g., temperature threshold) that partitions the domain into qualitatively
-    distinct regimes
+  - A discrete staging variable (e.g., temperature threshold) that partitions the
+    domain into qualitatively distinct regimes
   produces:
   - Spatially explicit stock maps with quantified uncertainty bounds
   - Regime-specific flux projections parameterized from observational meta-analyses
   - A power-law scaling law relating initial stock magnitude to fractional loss rate
   conflicts_with:
-  - When the target quantity has no measurable correlation with available covariates (random-forest predictor
-    importance collapses)
+  - When the target quantity has no measurable correlation with available covariates
+    (random-forest predictor importance collapses)
   - When the staging variable is non-monotonic or transient rather than equilibrium-based
-  - When the observation set is too sparse or spatially clustered to train a generalizable spatial model
+  - When the observation set is too sparse or spatially clustered to train a generalizable
+    spatial model
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A sparse observational dataset is upscaled to a continuous spatial field via ensemble
-    tree-based interpolation over environmental covariates, then partitioned into discrete regime-specific
-    sub-problems each governed by a locally parameterized process model, and finally re-aggregated into
-    a global projection.
+  abstract_form: 'A sparse observational dataset is upscaled to a continuous spatial
+    field via ensemble tree-based interpolation over environmental covariates, then
+    partitioned into discrete regime-specific sub-problems each governed by a locally
+    parameterized process model, and finally re-aggregated into a global projection.
 
     '
-  before_state: 'A large-scale distributed quantity whose spatial distribution is unknown, with only sparse
-    point observations available and no validated process model capable of representing regime transitions.
+  before_state: 'A large-scale distributed quantity whose spatial distribution is
+    unknown, with only sparse point observations available and no validated process
+    model capable of representing regime transitions.
 
     '
-  obstacle: 'The target quantity cannot be directly observed at scale, and existing process models lack
-    the structural capacity to represent the regime transition that dominates the system''s behavior,
-    leaving both the static distribution and the dynamic response unconstrained.
+  obstacle: 'The target quantity cannot be directly observed at scale, and existing
+    process models lack the structural capacity to represent the regime transition
+    that dominates the system''s behavior, leaving both the static distribution and
+    the dynamic response unconstrained.
 
     '
-  transformation: '(1) Train an ensemble of decision trees on sparse point observations against a covariate
-    vector to produce a continuous spatial prediction field. (2) Partition the spatial domain into discrete
-    regimes via a threshold on a driving variable. (3) Assign a locally parameterized process model (fitted
-    to regime-specific observational meta-analyses) to each regime. (4) Apply a power-law scaling law
-    to convert regime membership and stock magnitude into fractional loss rates. (5) Aggregate regime-specific
-    fluxes into a global projection.
+  transformation: '(1) Train an ensemble of decision trees on sparse point observations
+    against a covariate vector to produce a continuous spatial prediction field. (2)
+    Partition the spatial domain into discrete regimes via a threshold on a driving
+    variable. (3) Assign a locally parameterized process model (fitted to regime-specific
+    observational meta-analyses) to each regime. (4) Apply a power-law scaling law
+    to convert regime membership and stock magnitude into fractional loss rates. (5)
+    Aggregate regime-specific fluxes into a global projection.
 
     '
-  invariant_exploited: 'The power-law relationship between initial stock magnitude and fractional loss
-    rate (y = a·x^b with b < 0) encodes a scale-invariant sub-linear decay: higher stocks lose a smaller
-    fraction, consistent across orders of magnitude of stock density, enabling a single parametric law
-    to govern heterogeneous spatial units.
+  invariant_exploited: 'The power-law relationship between initial stock magnitude
+    and fractional loss rate (y = a·x^b with b < 0) encodes a scale-invariant sub-linear
+    decay: higher stocks lose a smaller fraction, consistent across orders of magnitude
+    of stock density, enabling a single parametric law to govern heterogeneous spatial
+    units.
 
     '
-  cost_paid: '(1) The ensemble interpolation inherits the spatial sampling bias of the observation set—regions
-    with sparse cores receive extrapolated predictions with unquantified structural uncertainty. (2) The
-    equilibrium staging assumption discards transient dynamics, so the model cannot project timescales
-    of regime transition, only endpoint states. (3) The power-law loss scaling is fitted to a limited
-    number of chronosequence sites, introducing extrapolation risk outside the observed stock range.
+  cost_paid: '(1) The ensemble interpolation inherits the spatial sampling bias of
+    the observation set—regions with sparse cores receive extrapolated predictions
+    with unquantified structural uncertainty. (2) The equilibrium staging assumption
+    discards transient dynamics, so the model cannot project timescales of regime
+    transition, only endpoint states. (3) The power-law loss scaling is fitted to
+    a limited number of chronosequence sites, introducing extrapolation risk outside
+    the observed stock range.
 
     '
   preconditions:
-  - A set of environmental covariates that collectively explain spatial variance in the target quantity
-    (feature importance must be non-degenerate)
-  - A monotonic or threshold-driven regime variable that partitions the domain into qualitatively distinct
-    behavioral modes
-  - Regime-specific flux or rate observations sufficient to parameterize each sub-model independently
-  - The target quantity must be approximately additive across spatial units for aggregation to be meaningful
+  - A set of environmental covariates that collectively explain spatial variance in
+    the target quantity (feature importance must be non-degenerate)
+  - A monotonic or threshold-driven regime variable that partitions the domain into
+    qualitatively distinct behavioral modes
+  - Regime-specific flux or rate observations sufficient to parameterize each sub-model
+    independently
+  - The target quantity must be approximately additive across spatial units for aggregation
+    to be meaningful
   failure_modes:
-  - If the covariate–target relationship is non-stationary across the domain, the ensemble interpolator
-    produces spatially biased predictions that cannot be corrected by global bias adjustment alone
-  - If regime boundaries are diffuse or overlapping rather than sharply defined by a threshold, the discrete
-    staging introduces step-function artifacts in projected fluxes
-  - If the power-law exponent is not robust across independent datasets, the fractional-loss projection
-    becomes regime-dependent and the single scaling law breaks down
-  - If the driving variable (e.g., temperature) is itself coupled to the flux output (feedback loop),
-    the equilibrium staging assumption becomes self-inconsistent and requires iterative coupling rather
-    than one-pass projection
+  - If the covariate–target relationship is non-stationary across the domain, the
+    ensemble interpolator produces spatially biased predictions that cannot be corrected
+    by global bias adjustment alone
+  - If regime boundaries are diffuse or overlapping rather than sharply defined by
+    a threshold, the discrete staging introduces step-function artifacts in projected
+    fluxes
+  - If the power-law exponent is not robust across independent datasets, the fractional-loss
+    projection becomes regime-dependent and the single scaling law breaks down
+  - If the driving variable (e.g., temperature) is itself coupled to the flux output
+    (feedback loop), the equilibrium staging assumption becomes self-inconsistent
+    and requires iterative coupling rather than one-pass projection
 sources:
 - id: PMC-7456150
-  title: Large stocks of peatland carbon and nitrogen are vulnerable to permafrost thaw
+  title: Large stocks of peatland carbon and nitrogen are vulnerable to permafrost
+    thaw
   url: https://doi.org/10.1073/pnas.1916387117
 solves:
 - P-large-stocks-of-peatland-carbon-and-nitrogen-are-vulnera
@@ -191,6 +212,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

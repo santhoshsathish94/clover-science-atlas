@@ -12,149 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 2e510e695447685d513cc0f5329510f58479772a109a56f0a2765d36a0f175ff
-one_sentence_insight: Flow matching converts deterministic protein structure predictors into generative
-  models of conformational ensembles by adding a noisy-structure input and training on a linear interpolation
-  path.
-the_trick: Prepend a noisy-structure embedding module (analogous to AlphaFold's template embedding stack)
-  to the existing folding trunk, then train the model under a flow-matching objective that linearly interpolates
-  between a harmonic polymer prior and the true structure in RMSD-aligned space. The network reuses the
-  original FAPE loss, so the SE(3)-invariant architecture requires no structural changes—only the training
-  signal shifts from regression to conditional generation.
-counterfactual: Without flow matching, building a distributional sequence-to-structure generative model
-  from scratch would require an entirely new architecture and training paradigm, which "would appear to
-  pose a considerable challenge" given the enormous engineering effort behind AlphaFold's deterministic
-  predictor. MSA subsampling alone cannot generalize to PLM-based predictors or learn from molecular dynamics
-  ensembles.
+one_sentence_insight: Flow matching converts deterministic protein structure predictors
+  into generative models of conformational ensembles by adding a noisy-structure input
+  and training on a linear interpolation path.
+the_trick: Prepend a noisy-structure embedding module (analogous to AlphaFold's template
+  embedding stack) to the existing folding trunk, then train the model under a flow-matching
+  objective that linearly interpolates between a harmonic polymer prior and the true
+  structure in RMSD-aligned space. The network reuses the original FAPE loss, so the
+  SE(3)-invariant architecture requires no structural changes—only the training signal
+  shifts from regression to conditional generation.
+counterfactual: Without flow matching, building a distributional sequence-to-structure
+  generative model from scratch would require an entirely new architecture and training
+  paradigm, which "would appear to pose a considerable challenge" given the enormous
+  engineering effort behind AlphaFold's deterministic predictor. MSA subsampling alone
+  cannot generalize to PLM-based predictors or learn from molecular dynamics ensembles.
 enabling_conditions:
-- AlphaFold and ESMFold architectures are SE(3)-invariant and trained with FAPE loss, making them compatible
-  with interpolation in RMSD-aligned quotient space
-- A harmonic spring prior on consecutive-residue distances keeps all intermediate flow-matching structures
-  polymer-like and physically plausible
-- Flow matching imposes the prior as a boundary condition at t=0 for all dimensionalities, avoiding the
-  infinite-time convergence issue of harmonic diffusion
-- Missing residues are handled naturally by omitting them from the interpolation, sidestepping the dependency
-  problem that plagues harmonic diffusion
+- AlphaFold and ESMFold architectures are SE(3)-invariant and trained with FAPE loss,
+  making them compatible with interpolation in RMSD-aligned quotient space
+- A harmonic spring prior on consecutive-residue distances keeps all intermediate
+  flow-matching structures polymer-like and physically plausible
+- Flow matching imposes the prior as a boundary condition at t=0 for all dimensionalities,
+  avoiding the infinite-time convergence issue of harmonic diffusion
+- Missing residues are handled naturally by omitting them from the interpolation,
+  sidestepping the dependency problem that plagues harmonic diffusion
 problem_structure:
-  objects: Protein backbone coordinates (β-carbon or all-atom) in ℝ^(3×N) modulo SE(3), amino-acid sequences,
-    multiple sequence alignments or PLM embeddings, and a scalar flow-matching time t ∈ [0,1].
-  unknown: A conditional probability path mapping a harmonic prior distribution over noisy structures
-    to the data distribution of true protein conformations, parameterized by a learned marginal vector
-    field v(x, t).
-  constraints: The network input and loss must respect SE(3) invariance (rotation, translation, reflection
-    of the entire structure). Interpolation is performed in RMSD-aligned ℝ^(3×N)/SE(3). The harmonic prior
-    enforces polymer-like bond-length plausibility at every flow time.
-  objective: Minimize the FAPE loss between the network's predicted clean structure and the ground-truth
-    structure, which under flow matching approximates the marginal vector field and enables sampling from
-    the learned conditional distribution.
-  regime: Finite protein sizes (tens to thousands of residues) with 10^5–10^6 PDB training examples; MD
-    fine-tuning operates on ~10^3 ensembles. Inference uses a finite number of Euler steps (up to ~10),
-    not the infinite-time limit.
-  invariants: SE(3) symmetry of the structure predictor is preserved throughout. The harmonic prior ensures
-    all intermediate structures remain physically plausible polymers. The conditional path is linear,
-    so a single Euler step from any t reaches the target exactly.
+  objects: Protein backbone coordinates (β-carbon or all-atom) in ℝ^(3×N) modulo SE(3),
+    amino-acid sequences, multiple sequence alignments or PLM embeddings, and a scalar
+    flow-matching time t ∈ [0,1].
+  unknown: A conditional probability path mapping a harmonic prior distribution over
+    noisy structures to the data distribution of true protein conformations, parameterized
+    by a learned marginal vector field v(x, t).
+  constraints: The network input and loss must respect SE(3) invariance (rotation,
+    translation, reflection of the entire structure). Interpolation is performed in
+    RMSD-aligned ℝ^(3×N)/SE(3). The harmonic prior enforces polymer-like bond-length
+    plausibility at every flow time.
+  objective: Minimize the FAPE loss between the network's predicted clean structure
+    and the ground-truth structure, which under flow matching approximates the marginal
+    vector field and enables sampling from the learned conditional distribution.
+  regime: Finite protein sizes (tens to thousands of residues) with 10^5–10^6 PDB
+    training examples; MD fine-tuning operates on ~10^3 ensembles. Inference uses
+    a finite number of Euler steps (up to ~10), not the infinite-time limit.
+  invariants: SE(3) symmetry of the structure predictor is preserved throughout. The
+    harmonic prior ensures all intermediate structures remain physically plausible
+    polymers. The conditional path is linear, so a single Euler step from any t reaches
+    the target exactly.
 failed_attempts:
 - approach: MSA subsampling of AlphaFold (Del Alamo et al.)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: MSA subsampling operates exclusively on the MSA input, making it fundamentally incompatible
-    with PLM-based predictors like ESMFold and OmegaFold that have no MSA input at all, and it cannot
-    be trained on ensembles from molecular dynamics or other sources beyond the PDB.
+  why_it_failed: MSA subsampling operates exclusively on the MSA input, making it
+    fundamentally incompatible with PLM-based predictors like ESMFold and OmegaFold
+    that have no MSA input at all, and it cannot be trained on ensembles from molecular
+    dynamics or other sources beyond the PDB.
   span: s:003
 - approach: Harmonic diffusion (EigenFold)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Harmonic diffusion converges to its prior distribution only in the infinite-time limit
-    at a rate that depends on protein size, causing inference-time distributional shifts when training
-    on crops of relatively small size, and it induces dependencies across atomic positions that complicate
-    handling of missing residues.
+  why_it_failed: Harmonic diffusion converges to its prior distribution only in the
+    infinite-time limit at a rate that depends on protein size, causing inference-time
+    distributional shifts when training on crops of relatively small size, and it
+    induces dependencies across atomic positions that complicate handling of missing
+    residues.
   span: s:021
 - approach: Normalizing flows for Boltzmann distributions
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Normalizing flow approaches for Boltzmann distributions proved difficult to scale beyond
-    small molecules and toy systems, limiting their applicability to real protein-sized conformational
-    ensembles.
+  why_it_failed: Normalizing flow approaches for Boltzmann distributions proved difficult
+    to scale beyond small molecules and toy systems, limiting their applicability
+    to real protein-sized conformational ensembles.
   span: s:010
 - approach: SE(3) diffusion (Distributional Graphormer)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Emerging direct generative models like Distributional Graphormer had yet to show convincing
-    validations or comparisons with MSA subsampling methods on PDB test sets, leaving their practical
-    advantage unestablished.
+  why_it_failed: Emerging direct generative models like Distributional Graphormer
+    had yet to show convincing validations or comparisons with MSA subsampling methods
+    on PDB test sets, leaving their practical advantage unestablished.
   span: s:009
 operator_interface:
   requires:
-  - A deterministic regression predictor that maps a sequence/condition to a structured output in a symmetry-quotient
-    space
-  - A physically plausible prior distribution over outputs that keeps intermediate interpolations valid
-    (e.g., polymer-like spring prior)
-  - An existing frame-invariant loss function compatible with the quotient geometry (e.g., FAPE)
+  - A deterministic regression predictor that maps a sequence/condition to a structured
+    output in a symmetry-quotient space
+  - A physically plausible prior distribution over outputs that keeps intermediate
+    interpolations valid (e.g., polymer-like spring prior)
+  - An existing frame-invariant loss function compatible with the quotient geometry
+    (e.g., FAPE)
   - Access to paired (condition, target-structure) examples or ensemble data for fine-tuning
   produces:
-  - A conditional generative model that samples from the conformational distribution given a sequence/condition
-  - Structured outputs that remain physically plausible along the entire interpolation path
-  - A distilled single-pass variant approximating the iterative generative process at reduced fidelity
+  - A conditional generative model that samples from the conformational distribution
+    given a sequence/condition
+  - Structured outputs that remain physically plausible along the entire interpolation
+    path
+  - A distilled single-pass variant approximating the iterative generative process
+    at reduced fidelity
   conflicts_with:
-  - Predictors whose output space lacks a natural symmetry-quotient structure or invariant loss
-  - Tasks requiring exact recall of all modes in a highly multimodal distribution (aggregate recall does
-    not improve)
-  - Regimes where the harmonic prior is too restrictive for the target distribution's geometry
+  - Predictors whose output space lacks a natural symmetry-quotient structure or invariant
+    loss
+  - Tasks requiring exact recall of all modes in a highly multimodal distribution
+    (aggregate recall does not improve)
+  - Regimes where the harmonic prior is too restrictive for the target distribution's
+    geometry
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A deterministic regression model is converted into a conditional generative sampler
-    by prepending a noisy-input embedding module, defining a linear interpolation path from a structured
-    prior to data in a symmetry-quotient space, and training with the model''s original invariant loss
-    under a flow-matching objective.
+  abstract_form: 'A deterministic regression model is converted into a conditional
+    generative sampler by prepending a noisy-input embedding module, defining a linear
+    interpolation path from a structured prior to data in a symmetry-quotient space,
+    and training with the model''s original invariant loss under a flow-matching objective.
 
     '
-  before_state: 'A deterministic function f(condition) → output that maps each input to a single point
-    estimate in a symmetry-quotient space, with no mechanism to produce diverse samples from the conditional
-    distribution.
+  before_state: 'A deterministic function f(condition) → output that maps each input
+    to a single point estimate in a symmetry-quotient space, with no mechanism to
+    produce diverse samples from the conditional distribution.
 
     '
-  obstacle: 'The regression architecture and its training objective are tightly coupled to point-estimate
-    prediction; the output space is a quotient under a symmetry group, and the prior distribution must
-    respect both the quotient geometry and physical plausibility constraints, making naive noise injection
-    or standard diffusion inapplicable without re-deriving the entire framework.
+  obstacle: 'The regression architecture and its training objective are tightly coupled
+    to point-estimate prediction; the output space is a quotient under a symmetry
+    group, and the prior distribution must respect both the quotient geometry and
+    physical plausibility constraints, making naive noise injection or standard diffusion
+    inapplicable without re-deriving the entire framework.
 
     '
-  transformation: '(1) Prepend a noisy-structure embedding module to the existing trunk, treating the
-    noisy input as an additional conditioning signal analogous to existing auxiliary inputs. (2) Define
-    a conditional probability path as linear interpolation x_t = (1−t)·x₀ + t·x₁ in the quotient space
-    after alignment, where x₀ is drawn from a structured prior that enforces physical plausibility at
-    all t. (3) Retrain using the model''s original invariant loss (predicting the clean target from the
-    noisy input and time t), reducing the generative modeling problem to the same regression task the
-    model was already designed to solve.
+  transformation: '(1) Prepend a noisy-structure embedding module to the existing
+    trunk, treating the noisy input as an additional conditioning signal analogous
+    to existing auxiliary inputs. (2) Define a conditional probability path as linear
+    interpolation x_t = (1−t)·x₀ + t·x₁ in the quotient space after alignment, where
+    x₀ is drawn from a structured prior that enforces physical plausibility at all
+    t. (3) Retrain using the model''s original invariant loss (predicting the clean
+    target from the noisy input and time t), reducing the generative modeling problem
+    to the same regression task the model was already designed to solve.
 
     '
-  invariant_exploited: 'The SE(3) (or relevant symmetry group) invariance of the architecture and the
-    frame-invariant loss function allow the interpolation to be performed in a canonical aligned coordinate
-    system within the quotient space ℝ^(3×N)/SE(3), decoupling the flow-matching framework from the symmetry
-    constraints that would otherwise complicate noise injection and denoising.
+  invariant_exploited: 'The SE(3) (or relevant symmetry group) invariance of the architecture
+    and the frame-invariant loss function allow the interpolation to be performed
+    in a canonical aligned coordinate system within the quotient space ℝ^(3×N)/SE(3),
+    decoupling the flow-matching framework from the symmetry constraints that would
+    otherwise complicate noise injection and denoising.
 
     '
-  cost_paid: 'Multiple forward passes at inference (up to ~10 Euler steps) replace a single pass; fine-tuning
-    of all model weights on ensemble data is required; distilled single-pass variants sacrifice accuracy
-    (e.g., pairwise RMSD degrades from 2.89 to 1.94); the harmonic prior restricts the prior geometry
-    and may not capture all target distributions.
+  cost_paid: 'Multiple forward passes at inference (up to ~10 Euler steps) replace
+    a single pass; fine-tuning of all model weights on ensemble data is required;
+    distilled single-pass variants sacrifice accuracy (e.g., pairwise RMSD degrades
+    from 2.89 to 1.94); the harmonic prior restricts the prior geometry and may not
+    capture all target distributions.
 
     '
   preconditions:
-  - The predictor must operate in a symmetry-quotient output space with a compatible invariant loss function
-  - A structured prior distribution must exist that keeps interpolated structures physically plausible
-    at all interpolation times
-  - Training data must include diverse conformations (ensembles) rather than single ground-truth structures
-  - The model architecture must accept an additional auxiliary input channel (noisy structure embedding)
-    without fundamental redesign
+  - The predictor must operate in a symmetry-quotient output space with a compatible
+    invariant loss function
+  - A structured prior distribution must exist that keeps interpolated structures
+    physically plausible at all interpolation times
+  - Training data must include diverse conformations (ensembles) rather than single
+    ground-truth structures
+  - The model architecture must accept an additional auxiliary input channel (noisy
+    structure embedding) without fundamental redesign
   failure_modes:
-  - Aggregate recall does not improve over the deterministic baseline, meaning the generative model may
-    fail to cover all modes of the true distribution
-  - The harmonic prior may be too restrictive for target distributions with geometries far from polymer-like
-    spring statistics
-  - Distillation to a single forward pass degrades sample quality, limiting applicability where full iterative
-    sampling is infeasible
-  - Evaluation is bounded by the timescales and resolution of available ensemble data, potentially missing
-    relevant conformational phenomena
+  - Aggregate recall does not improve over the deterministic baseline, meaning the
+    generative model may fail to cover all modes of the true distribution
+  - The harmonic prior may be too restrictive for target distributions with geometries
+    far from polymer-like spring statistics
+  - Distillation to a single forward pass degrades sample quality, limiting applicability
+    where full iterative sampling is infeasible
+  - Evaluation is bounded by the timescales and resolution of available ensemble data,
+    potentially missing relevant conformational phenomena
 sources:
 - id: ARXIV-2402.04845
   title: AlphaFold Meets Flow Matching for Generating Protein Ensembles
@@ -203,6 +221,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

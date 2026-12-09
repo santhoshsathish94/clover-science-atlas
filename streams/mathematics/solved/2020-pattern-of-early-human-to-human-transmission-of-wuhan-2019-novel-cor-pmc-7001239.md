@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-7001239
 kind: solved_problem
-title: Pattern of early human-to-human transmission of Wuhan 2019 novel coronavirus (2019-nCoV), December
-  2019 to January 2020
+title: Pattern of early human-to-human transmission of Wuhan 2019 novel coronavirus
+  (2019-nCoV), December 2019 to January 2020
 year: 2020
 streams:
 - mathematics
@@ -13,137 +13,155 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 5a1e220584c20227d0ea884271635e9bf1ab2c3d4c1dbd7f862485b6e882144d
-one_sentence_insight: Early human-to-human transmission of 2019-nCoV had a basic reproduction number around
-  2.2, comparable to SARS-CoV and pandemic influenza, indicating sustained pandemic potential.
-the_trick: The authors ran 3.52 million stochastic simulations across a wide grid of transmission parameters
-  (R₀, dispersion k, generation time, initial case count) and then used approximate Bayesian computation
-  to identify which parameter combinations were compatible with the observed epidemic size of 1,000–9,700
-  cases by 18 January 2020. By aggregating multiple independent one-index-case epidemics with randomised
-  zoonotic onset dates, they propagated uncertainty about the initial event into final transmission estimates
-  without relying on unreliable local case counts.
-counterfactual: Without the large-scale simulation approach, the scarcity of reliable case-count data
-  and unstable reporting rates would have made it impossible to propagate multi-dimensional uncertainty
-  about the zoonotic event size, its timing, and generation time into final R₀ and k estimates. Traditional
-  point-estimate methods fitting to observed case curves would have produced biased or unidentifiable
-  results.
+one_sentence_insight: Early human-to-human transmission of 2019-nCoV had a basic reproduction
+  number around 2.2, comparable to SARS-CoV and pandemic influenza, indicating sustained
+  pandemic potential.
+the_trick: The authors ran 3.52 million stochastic simulations across a wide grid
+  of transmission parameters (R₀, dispersion k, generation time, initial case count)
+  and then used approximate Bayesian computation to identify which parameter combinations
+  were compatible with the observed epidemic size of 1,000–9,700 cases by 18 January
+  2020. By aggregating multiple independent one-index-case epidemics with randomised
+  zoonotic onset dates, they propagated uncertainty about the initial event into final
+  transmission estimates without relying on unreliable local case counts.
+counterfactual: Without the large-scale simulation approach, the scarcity of reliable
+  case-count data and unstable reporting rates would have made it impossible to propagate
+  multi-dimensional uncertainty about the zoonotic event size, its timing, and generation
+  time into final R₀ and k estimates. Traditional point-estimate methods fitting to
+  observed case curves would have produced biased or unidentifiable results.
 enabling_conditions:
-- An indirect estimate of total epidemic size derived from cases exported to foreign countries before
-  travel restrictions, bypassing unreliable local reporting rates.
-- A negative-binomial offspring distribution parameterised by mean R₀ and dispersion k, which captures
-  superspreading heterogeneity in a single compact model.
-- Approximate Bayesian computation that replaces intractable likelihood evaluation with simulation-based
-  rejection, enabling inference despite noisy and incomplete data.
-- A wide parameter grid (R₀ from 0.8–5.0, k from 0.01–10, 8 generation-time values, 6 initial-case-count
-  values) ensuring the true parameter region is not missed.
+- An indirect estimate of total epidemic size derived from cases exported to foreign
+  countries before travel restrictions, bypassing unreliable local reporting rates.
+- A negative-binomial offspring distribution parameterised by mean R₀ and dispersion
+  k, which captures superspreading heterogeneity in a single compact model.
+- Approximate Bayesian computation that replaces intractable likelihood evaluation
+  with simulation-based rejection, enabling inference despite noisy and incomplete
+  data.
+- A wide parameter grid (R₀ from 0.8–5.0, k from 0.01–10, 8 generation-time values,
+  6 initial-case-count values) ensuring the true parameter region is not missed.
 problem_structure:
-  objects: Stochastic branching-process epidemics modelled as negative-binomial offspring distributions
-    with gamma-distributed generation times; each simulation is a realisation of a transmission tree rooted
-    at one or more index cases.
-  unknown: The joint posterior distribution over four parameters — basic reproduction number R₀, dispersion
-    parameter k, generation time interval D, and number of initial zoonotic cases n — given an observed
-    range of cumulative epidemic size.
-  constraints: Case-count data are unreliable due to unstable reporting rates, lack of diagnostic tools,
-    and hospital overcrowding; the true epidemic size is only bounded (1,000–9,700 by 18 January 2020);
-    the zoonotic onset date is uncertain within a two-week window around late November 2019.
-  objective: Identify the set of parameter combinations (R₀, k, D, n) whose simulated epidemic trajectories
-    are compatible with the observed indirect estimate of cumulative case count, and extract posterior
-    summaries (median, 90% HDI) for R₀ and k.
-  regime: Early exponential-growth phase of an emerging epidemic with very few observed cases, sparse
-    and noisy surveillance data, and no contact-tracing information — a regime where classical likelihood-based
-    inference is infeasible.
-  invariants: The mean of the negative-binomial offspring distribution equals R₀ by construction; the
-    variance always exceeds the mean (overdispersion); the total number of simulations (3.52 million one-index-case
-    runs, 2.112 million full epidemics) is fixed by the grid resolution and Monte Carlo replication count.
+  objects: Stochastic branching-process epidemics modelled as negative-binomial offspring
+    distributions with gamma-distributed generation times; each simulation is a realisation
+    of a transmission tree rooted at one or more index cases.
+  unknown: The joint posterior distribution over four parameters — basic reproduction
+    number R₀, dispersion parameter k, generation time interval D, and number of initial
+    zoonotic cases n — given an observed range of cumulative epidemic size.
+  constraints: Case-count data are unreliable due to unstable reporting rates, lack
+    of diagnostic tools, and hospital overcrowding; the true epidemic size is only
+    bounded (1,000–9,700 by 18 January 2020); the zoonotic onset date is uncertain
+    within a two-week window around late November 2019.
+  objective: Identify the set of parameter combinations (R₀, k, D, n) whose simulated
+    epidemic trajectories are compatible with the observed indirect estimate of cumulative
+    case count, and extract posterior summaries (median, 90% HDI) for R₀ and k.
+  regime: Early exponential-growth phase of an emerging epidemic with very few observed
+    cases, sparse and noisy surveillance data, and no contact-tracing information
+    — a regime where classical likelihood-based inference is infeasible.
+  invariants: The mean of the negative-binomial offspring distribution equals R₀ by
+    construction; the variance always exceeds the mean (overdispersion); the total
+    number of simulations (3.52 million one-index-case runs, 2.112 million full epidemics)
+    is fixed by the grid resolution and Monte Carlo replication count.
 failed_attempts:
-- approach: Direct fitting of deterministic epidemic curves to observed case-count data from local authorities
+- approach: Direct fitting of deterministic epidemic curves to observed case-count
+    data from local authorities
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Reporting rates varied over time due to initial lack of proper diagnostic tools, focus
-    on severe cases, and overcrowded hospitals, making the observed case curve an unreliable observable
-    for direct curve-fitting.
+  why_it_failed: Reporting rates varied over time due to initial lack of proper diagnostic
+    tools, focus on severe cases, and overcrowded hospitals, making the observed case
+    curve an unreliable observable for direct curve-fitting.
   span: s:014
 - approach: Traditional point-estimate methods for transmission parameters
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Critical parameters — the number of initial index cases, the date of zoonotic transmission,
-    and the generation time interval — were all uncertain, and point-estimate methods cannot propagate
-    this multi-dimensional uncertainty into final R₀ and k estimates.
+  why_it_failed: Critical parameters — the number of initial index cases, the date
+    of zoonotic transmission, and the generation time interval — were all uncertain,
+    and point-estimate methods cannot propagate this multi-dimensional uncertainty
+    into final R₀ and k estimates.
   span: s:015
 operator_interface:
   requires:
-  - A scalar observable (e.g., cumulative case count) whose distribution under the generative model can
-    be compared to a noisy empirical target
-  - A parametric generative model with a tractable forward-simulation procedure (even if analytically
-    intractable)
+  - A scalar observable (e.g., cumulative case count) whose distribution under the
+    generative model can be compared to a noisy empirical target
+  - A parametric generative model with a tractable forward-simulation procedure (even
+    if analytically intractable)
   - A wide enough prior grid to cover the true parameter region without boundary truncation
   produces:
-  - A posterior-compatible parameter region (not a point estimate) with quantified uncertainty under multi-dimensional
-    nuisance parameters
-  - A rejection-filtered ensemble of stochastic trajectories consistent with the observed scalar target
+  - A posterior-compatible parameter region (not a point estimate) with quantified
+    uncertainty under multi-dimensional nuisance parameters
+  - A rejection-filtered ensemble of stochastic trajectories consistent with the observed
+    scalar target
   conflicts_with:
-  - When the observation model is systematically biased (e.g., undercounting) and the bias is not modelled,
-    the compatible region shifts but the method cannot detect the shift
-  - When the generative model is structurally misspecified (e.g., wrong offspring distribution family),
-    the rejection filter converges to the wrong region with false confidence
+  - When the observation model is systematically biased (e.g., undercounting) and
+    the bias is not modelled, the compatible region shifts but the method cannot detect
+    the shift
+  - When the generative model is structurally misspecified (e.g., wrong offspring
+    distribution family), the rejection filter converges to the wrong region with
+    false confidence
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Replace an intractable likelihood evaluation with a massive Monte Carlo forward-simulation
-    over a dense parameter grid, then apply a rejection filter (ABC-style) against a noisy scalar summary
-    statistic to identify a compatible parameter region while marginalising over nuisance parameters.
+  abstract_form: 'Replace an intractable likelihood evaluation with a massive Monte
+    Carlo forward-simulation over a dense parameter grid, then apply a rejection filter
+    (ABC-style) against a noisy scalar summary statistic to identify a compatible
+    parameter region while marginalising over nuisance parameters.
 
     '
-  before_state: 'A generative stochastic process parameterised by a multi-dimensional vector θ = (θ₁,
-    …, θ_d) with uncertain nuisance components, and a single noisy scalar observation S_obs whose likelihood
-    under the model is analytically intractable or unreliable due to unstable observation conditions.
+  before_state: 'A generative stochastic process parameterised by a multi-dimensional
+    vector θ = (θ₁, …, θ_d) with uncertain nuisance components, and a single noisy
+    scalar observation S_obs whose likelihood under the model is analytically intractable
+    or unreliable due to unstable observation conditions.
 
     '
-  obstacle: 'Direct likelihood-based inference is blocked because (a) the observation model is non-stationary
-    and biased, (b) the parameter space is high-dimensional with correlated nuisance parameters, and (c)
-    the forward process is a branching stochastic process with no closed-form distribution for the summary
-    statistic.
+  obstacle: 'Direct likelihood-based inference is blocked because (a) the observation
+    model is non-stationary and biased, (b) the parameter space is high-dimensional
+    with correlated nuisance parameters, and (c) the forward process is a branching
+    stochastic process with no closed-form distribution for the summary statistic.
 
     '
-  transformation: '(1) Enumerate a dense grid over the joint parameter space. (2) For each grid point,
-    run N independent stochastic forward simulations of the branching process. (3) Aggregate simulations
-    across nuisance-parameter draws (e.g., random initial-condition sampling). (4) Compute the empirical
-    proportion of simulations whose scalar summary falls within the acceptance window around S_obs. (5)
-    Retain grid points whose acceptance proportion exceeds a threshold, yielding a compatible parameter
-    region with implicit uncertainty quantification.
+  transformation: '(1) Enumerate a dense grid over the joint parameter space. (2)
+    For each grid point, run N independent stochastic forward simulations of the branching
+    process. (3) Aggregate simulations across nuisance-parameter draws (e.g., random
+    initial-condition sampling). (4) Compute the empirical proportion of simulations
+    whose scalar summary falls within the acceptance window around S_obs. (5) Retain
+    grid points whose acceptance proportion exceeds a threshold, yielding a compatible
+    parameter region with implicit uncertainty quantification.
 
     '
-  invariant_exploited: 'The law of large numbers guarantees that with sufficient simulations per grid
-    point, the empirical acceptance proportion converges to the true probability P(S ∈ window | θ), enabling
-    consistent identification of the compatible region regardless of the branching process''s analytical
-    intractability.
+  invariant_exploited: 'The law of large numbers guarantees that with sufficient simulations
+    per grid point, the empirical acceptance proportion converges to the true probability
+    P(S ∈ window | θ), enabling consistent identification of the compatible region
+    regardless of the branching process''s analytical intractability.
 
     '
-  cost_paid: 'Computational cost scales as O(|grid| × N × T_sim) where T_sim is the cost of one forward
-    trajectory; here 3.52 million one-index-case runs plus 2.11 million full-epidemic aggregations. The
-    rejection filter also discards >99% of simulations, so effective sample size per grid point is low,
-    and the compatible region is a set (not a point), requiring downstream summarisation.
+  cost_paid: 'Computational cost scales as O(|grid| × N × T_sim) where T_sim is the
+    cost of one forward trajectory; here 3.52 million one-index-case runs plus 2.11
+    million full-epidemic aggregations. The rejection filter also discards >99% of
+    simulations, so effective sample size per grid point is low, and the compatible
+    region is a set (not a point), requiring downstream summarisation.
 
     '
   preconditions:
-  - A scalar summary statistic S that is monotone in the key parameter(s) of interest within the relevant
-    regime
-  - A forward simulation procedure that is computationally feasible per trajectory (even if the full ensemble
-    is expensive)
-  - A prior grid wide enough to contain the true parameter values without boundary artefacts
-  - An acceptance window that reflects genuine uncertainty in the observation (not an artificially narrow
-    target)
+  - A scalar summary statistic S that is monotone in the key parameter(s) of interest
+    within the relevant regime
+  - A forward simulation procedure that is computationally feasible per trajectory
+    (even if the full ensemble is expensive)
+  - A prior grid wide enough to contain the true parameter values without boundary
+    artefacts
+  - An acceptance window that reflects genuine uncertainty in the observation (not
+    an artificially narrow target)
   failure_modes:
-  - If the observation S_obs is systematically biased (e.g., undercounting due to undetected cases), the
-    compatible region is shifted but the method provides no diagnostic for this bias
-  - If the branching-process structure is misspecified (e.g., wrong offspring distribution family), the
-    rejection filter concentrates probability mass on incorrect parameters with high confidence
-  - If the parameter grid is too coarse relative to the posterior width, the compatible region is artificially
-    discretised and may miss the true mode
-  - If the nuisance-parameter sampling (e.g., initial-condition date range) is too narrow, the aggregated
-    trajectories under-represent the true uncertainty and the compatible region is spuriously tight
+  - If the observation S_obs is systematically biased (e.g., undercounting due to
+    undetected cases), the compatible region is shifted but the method provides no
+    diagnostic for this bias
+  - If the branching-process structure is misspecified (e.g., wrong offspring distribution
+    family), the rejection filter concentrates probability mass on incorrect parameters
+    with high confidence
+  - If the parameter grid is too coarse relative to the posterior width, the compatible
+    region is artificially discretised and may miss the true mode
+  - If the nuisance-parameter sampling (e.g., initial-condition date range) is too
+    narrow, the aggregated trajectories under-represent the true uncertainty and the
+    compatible region is spuriously tight
 sources:
 - id: PMC-7001239
-  title: Pattern of early human-to-human transmission of Wuhan 2019 novel coronavirus (2019-nCoV), December
-    2019 to January 2020
+  title: Pattern of early human-to-human transmission of Wuhan 2019 novel coronavirus
+    (2019-nCoV), December 2019 to January 2020
   url: https://doi.org/10.2807/1560-7917.es.2020.25.4.2000058
 solves:
 - P-pattern-of-early-human-to-human-transmission-of-wuhan-20
@@ -186,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

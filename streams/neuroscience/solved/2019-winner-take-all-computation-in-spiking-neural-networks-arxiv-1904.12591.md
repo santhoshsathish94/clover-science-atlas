@@ -12,136 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 3b47235b9e3d5275fa5b69c29dd7bf779120a754b65b4863e8d3c9f80e1d9c37
-one_sentence_insight: Two auxiliary inhibitory neurons solve winner-take-all in O(log n) expected steps
-  by exploiting stochastic competition among equally-firing outputs to break symmetry.
-the_trick: When multiple outputs fire simultaneously, both inhibitors are excited, producing overwhelming
-  inhibition that knocks most outputs out stochastically; this is the convergence-driving mechanism. When
-  exactly one output fires, only the stability inhibitor activates, and its positive-feedback self-loop
-  keeps it firing, permanently suppressing all other outputs and locking in the winner. The asymmetry
-  between "both inhibitors active" (mass dropout) and "one inhibitor active" (stability lock) is what
-  separates convergence from maintenance.
-counterfactual: A single auxiliary neuron cannot simultaneously drive fast convergence and maintain stability
-  once a valid WTA configuration is reached, because these are dual roles requiring separate mechanisms.
-  Without the second inhibitor, the network either converges too slowly or cannot hold a valid winner
-  state.
+one_sentence_insight: Two auxiliary inhibitory neurons solve winner-take-all in O(log
+  n) expected steps by exploiting stochastic competition among equally-firing outputs
+  to break symmetry.
+the_trick: When multiple outputs fire simultaneously, both inhibitors are excited,
+  producing overwhelming inhibition that knocks most outputs out stochastically; this
+  is the convergence-driving mechanism. When exactly one output fires, only the stability
+  inhibitor activates, and its positive-feedback self-loop keeps it firing, permanently
+  suppressing all other outputs and locking in the winner. The asymmetry between "both
+  inhibitors active" (mass dropout) and "one inhibitor active" (stability lock) is
+  what separates convergence from maintenance.
+counterfactual: A single auxiliary neuron cannot simultaneously drive fast convergence
+  and maintain stability once a valid WTA configuration is reached, because these
+  are dual roles requiring separate mechanisms. Without the second inhibitor, the
+  network either converges too slowly or cannot hold a valid winner state.
 enabling_conditions:
-- Stochastic (probabilistic) spiking dynamics with sigmoid firing-rate function, enabling symmetry-breaking
-  via random competition
-- Markov property of the firing dynamics so future execution depends only on current configuration, enabling
-  coupling-based probabilistic analysis
-- Dale's principle enforced partition into strictly excitatory and strictly inhibitory neurons
-- Self-stabilization requirement satisfied from arbitrary initial configurations of auxiliary neurons
+- Stochastic (probabilistic) spiking dynamics with sigmoid firing-rate function, enabling
+  symmetry-breaking via random competition
+- Markov property of the firing dynamics so future execution depends only on current
+  configuration, enabling coupling-based probabilistic analysis
+- Dale's principle enforced partition into strictly excitatory and strictly inhibitory
+  neurons
+- Self-stabilization requirement satisfied from arbitrary initial configurations of
+  auxiliary neurons
 - Fixed edge weights with no incoming connections to input neurons, preserving composability
 problem_structure:
-  objects: A network of n input neurons, m output neurons, and k auxiliary inhibitory neurons in a discrete-time
-    stochastic spiking neural network, where each neuron fires probabilistically based on membrane potential
-    driven by weighted synaptic inputs.
-  unknown: The minimum number of auxiliary inhibitory neurons k and the corresponding expected number
-    of time steps to converge to a valid winner-take-all state (exactly one output firing), as a function
-    of n.
-  constraints: Neurons fire stochastically via a sigmoid spike-probability function of membrane potential;
-    Dale's principle partitions neurons into strictly excitatory or inhibitory; edge weights are fixed;
-    the network must be self-stabilizing (converge from any arbitrary initial configuration); no incoming
-    connections to input neurons.
-  objective: Characterize the tradeoff between network complexity (number of auxiliary neurons) and convergence
-    time (expected and high-probability steps) to reach a valid WTA configuration, and prove matching
-    upper and lower bounds.
-  regime: Asymptotic regime in n (number of inputs), with high-probability bounds parameterized by failure
-    probability delta; two-inhibitor construction achieves O(log n) expected steps, O(log n)-inhibitor
-    construction achieves O(1) expected steps.
-  invariants: The Markov property of the stochastic firing dynamics is preserved at every step; the excitatory/inhibitory
-    partition (Dale's principle) is maintained; once the stability inhibitor's self-loop is active, it
-    remains active, providing a monotone absorption property toward valid WTA states.
+  objects: A network of n input neurons, m output neurons, and k auxiliary inhibitory
+    neurons in a discrete-time stochastic spiking neural network, where each neuron
+    fires probabilistically based on membrane potential driven by weighted synaptic
+    inputs.
+  unknown: The minimum number of auxiliary inhibitory neurons k and the corresponding
+    expected number of time steps to converge to a valid winner-take-all state (exactly
+    one output firing), as a function of n.
+  constraints: Neurons fire stochastically via a sigmoid spike-probability function
+    of membrane potential; Dale's principle partitions neurons into strictly excitatory
+    or inhibitory; edge weights are fixed; the network must be self-stabilizing (converge
+    from any arbitrary initial configuration); no incoming connections to input neurons.
+  objective: Characterize the tradeoff between network complexity (number of auxiliary
+    neurons) and convergence time (expected and high-probability steps) to reach a
+    valid WTA configuration, and prove matching upper and lower bounds.
+  regime: Asymptotic regime in n (number of inputs), with high-probability bounds
+    parameterized by failure probability delta; two-inhibitor construction achieves
+    O(log n) expected steps, O(log n)-inhibitor construction achieves O(1) expected
+    steps.
+  invariants: The Markov property of the stochastic firing dynamics is preserved at
+    every step; the excitatory/inhibitory partition (Dale's principle) is maintained;
+    once the stability inhibitor's self-loop is active, it remains active, providing
+    a monotone absorption property toward valid WTA states.
 failed_attempts:
 - approach: Deterministic WTA circuits requiring Omega(n) auxiliary neurons
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Existing deterministic circuits required a number of auxiliary neurons scaling linearly
-    with input size n, offering no sublinear-complexity solutions and making them biologically implausible
-    for large-scale neural computation.
+  why_it_failed: Existing deterministic circuits required a number of auxiliary neurons
+    scaling linearly with input size n, offering no sublinear-complexity solutions
+    and making them biologically implausible for large-scale neural computation.
   span: s:009
 - approach: Prior convergence analyses requiring specific initial network states
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Previous convergence analyses assumed a specific initial network state and did not demonstrate
-    self-stabilization, meaning they could not guarantee convergence from an arbitrary starting configuration
-    as a biological system must.
+  why_it_failed: Previous convergence analyses assumed a specific initial network
+    state and did not demonstrate self-stabilization, meaning they could not guarantee
+    convergence from an arbitrary starting configuration as a biological system must.
   span: s:009
 - approach: Single auxiliary neuron designs for WTA
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A single auxiliary neuron cannot simultaneously drive fast convergence and maintain stability
-    of a valid WTA configuration, because these are dual roles requiring separate mechanisms, making one
-    inhibitor a provable minimum violation for efficient WTA.
+  why_it_failed: A single auxiliary neuron cannot simultaneously drive fast convergence
+    and maintain stability of a valid WTA configuration, because these are dual roles
+    requiring separate mechanisms, making one inhibitor a provable minimum violation
+    for efficient WTA.
   span: s:015
 operator_interface:
   requires:
-  - A set of n stochastically-firing candidate units whose firing probability is a monotone sigmoid of
-    membrane potential driven by neighbor activity
-  - A discrete-time Markov dynamics where each step's firing depends only on the previous step's configuration
-  - An excitatory/inhibitory partition respecting Dale's principle (no mixed-sign neurons)
-  - Fixed edge weights and biases satisfying the threshold conditions for inhibitor activation
+  - A set of n stochastically-firing candidate units whose firing probability is a
+    monotone sigmoid of membrane potential driven by neighbor activity
+  - A discrete-time Markov dynamics where each step's firing depends only on the previous
+    step's configuration
+  - An excitatory/inhibitory partition respecting Dale's principle (no mixed-sign
+    neurons)
+  - Fixed edge weights and biases satisfying the threshold conditions for inhibitor
+    activation
   produces:
-  - A single distinguished winning unit selected from n candidates in O(log n) expected steps with probability
-    >= 1-delta in O(log n * log(1/delta)) steps
+  - A single distinguished winning unit selected from n candidates in O(log n) expected
+    steps with probability >= 1-delta in O(log n * log(1/delta)) steps
   - Self-stabilization guarantee from any arbitrary initial configuration
-  - Near-optimality certificate that no two-inhibitor network achieves o(log n / log log n) steps
+  - Near-optimality certificate that no two-inhibitor network achieves o(log n / log
+    log n) steps
   conflicts_with:
   - Spike probability function f that does not satisfy sigmoid monotonicity and boundedness
   - Network topologies violating the strict excitatory/inhibitory partition
-  - Regimes requiring O(1) convergence without extending the model to allow history-dependent membrane
-    potentials
+  - Regimes requiring O(1) convergence without extending the model to allow history-dependent
+    membrane potentials
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'A stochastic competition among n equally-activated candidates, mediated by two specialized
-    inhibitory agents (one for convergence, one for stability), selects a single winner in O(log n) expected
-    steps via random dropout and positive-feedback lock-in.
+  abstract_form: 'A stochastic competition among n equally-activated candidates, mediated
+    by two specialized inhibitory agents (one for convergence, one for stability),
+    selects a single winner in O(log n) expected steps via random dropout and positive-feedback
+    lock-in.
 
     '
-  before_state: 'n candidate units, each firing stochastically with equal probability, in an arbitrary
-    initial configuration with no distinguished winner.
+  before_state: 'n candidate units, each firing stochastically with equal probability,
+    in an arbitrary initial configuration with no distinguished winner.
 
     '
-  obstacle: 'A single auxiliary agent cannot simultaneously drive fast convergence (by suppressing multi-candidate
-    competition) and maintain stability (by locking in a winner via self-loop), creating a dual-role conflict
-    that prevents efficient selection.
+  obstacle: 'A single auxiliary agent cannot simultaneously drive fast convergence
+    (by suppressing multi-candidate competition) and maintain stability (by locking
+    in a winner via self-loop), creating a dual-role conflict that prevents efficient
+    selection.
 
     '
-  transformation: 'Deploy two specialized inhibitory agents: (1) a convergence inhibitor that activates
-    only when multiple candidates fire simultaneously, causing stochastic mass dropout proportional to
-    the number of competitors; (2) a stability inhibitor with a positive-feedback self-loop that activates
-    when exactly one candidate fires, permanently suppressing all others. The stochastic dynamics are
-    analyzed via coupling lemmas that compare correlated firing to independent coin flips, yielding concentration
+  transformation: 'Deploy two specialized inhibitory agents: (1) a convergence inhibitor
+    that activates only when multiple candidates fire simultaneously, causing stochastic
+    mass dropout proportional to the number of competitors; (2) a stability inhibitor
+    with a positive-feedback self-loop that activates when exactly one candidate fires,
+    permanently suppressing all others. The stochastic dynamics are analyzed via coupling
+    lemmas that compare correlated firing to independent coin flips, yielding concentration
     of surviving candidates.
 
     '
-  invariant_exploited: 'The Markov property of the firing dynamics (future depends only on current configuration)
-    combined with the monotone threshold structure of the sigmoid activation function, which ensures that
-    more simultaneous firings produce superlinearly higher inhibition probability, creating a natural
-    concentration pressure toward single-candidate states.
+  invariant_exploited: 'The Markov property of the firing dynamics (future depends
+    only on current configuration) combined with the monotone threshold structure
+    of the sigmoid activation function, which ensures that more simultaneous firings
+    produce superlinearly higher inhibition probability, creating a natural concentration
+    pressure toward single-candidate states.
 
     '
-  cost_paid: 'Two auxiliary inhibitory neurons (minimal overhead); O(log n) expected steps (near-optimal,
-    matching a lower bound of Ω(log n / log log n)); reliance on stochastic dynamics rather than deterministic
-    guarantees, requiring high-probability bounds rather than worst-case bounds.
+  cost_paid: 'Two auxiliary inhibitory neurons (minimal overhead); O(log n) expected
+    steps (near-optimal, matching a lower bound of Ω(log n / log log n)); reliance
+    on stochastic dynamics rather than deterministic guarantees, requiring high-probability
+    bounds rather than worst-case bounds.
 
     '
   preconditions:
-  - Each candidate fires stochastically with probability given by a monotone sigmoid of a weighted sum
-    of neighbor firings minus a bias
+  - Each candidate fires stochastically with probability given by a monotone sigmoid
+    of a weighted sum of neighbor firings minus a bias
   - The dynamics are Markovian (next state depends only on current state)
   - Neurons strictly partition into excitatory and inhibitory types (Dale's principle)
-  - Edge weights and biases are fixed and satisfy threshold conditions ensuring inhibitor activation at
-    the correct firing-count boundaries
+  - Edge weights and biases are fixed and satisfy threshold conditions ensuring inhibitor
+    activation at the correct firing-count boundaries
   failure_modes:
-  - If the spike probability function is not a monotone sigmoid, the concentration argument via coupling
-    breaks down
-  - If the excitatory/inhibitory partition is violated, the dual-role separation between convergence and
-    stability inhibitors collapses
-  - A single auxiliary neuron provably cannot achieve efficient WTA because it cannot both drive convergence
-    and maintain stability
-  - Achieving O(1) expected steps requires generalizing beyond the basic Markov model to allow history-dependent
-    membrane potentials, which is a strictly stronger model assumption
+  - If the spike probability function is not a monotone sigmoid, the concentration
+    argument via coupling breaks down
+  - If the excitatory/inhibitory partition is violated, the dual-role separation between
+    convergence and stability inhibitors collapses
+  - A single auxiliary neuron provably cannot achieve efficient WTA because it cannot
+    both drive convergence and maintain stability
+  - Achieving O(1) expected steps requires generalizing beyond the basic Markov model
+    to allow history-dependent membrane potentials, which is a strictly stronger model
+    assumption
 sources:
 - id: ARXIV-1904.12591
   title: Winner-Take-All Computation in Spiking Neural Networks
@@ -187,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2301.06878
 kind: solved_problem
-title: Phenomenological analysis of simple ion channel block in large populations of uncoupled cardiomyocytes
+title: Phenomenological analysis of simple ion channel block in large populations
+  of uncoupled cardiomyocytes
 year: 2023
 streams:
 - medicine
@@ -12,160 +13,178 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 723a1a7d3defd2b64b1668fa448435ba6851927e3d6b5bc6cd22e14c775bba6b
-one_sentence_insight: Action potential duration alone cannot predict how an individual cardiomyocyte will
-  respond to an ion-channel blocking drug, because cells with near-identical baseline APD produce a wide
-  range of different drug-induced APD changes.
-the_trick: A three-parameter phenomenological model (McKean equations) admits a closed-form asymptotic
-  expression for APD that can be analytically inverted, so that each cell's two model parameters (α, γ)
-  are uniquely determined from just two measured quantities — baseline APD and drug-induced ΔAPD. Drug
-  action is represented as a simple multiplicative scaling of one conductance parameter, reducing the
-  entire drug-response characterisation to solving a decoupled pair of nonlinear algebraic equations per
-  cell.
-counterfactual: Without this inversion, one would need prohibitively complex ionic models (45 ODEs, 177
-  parameters) or infeasible high-throughput patch-clamping of hundreds of cells to characterise individual
-  cell electrophysiology. Purely data-driven approaches fail because biomarkers like APD₅₀, APD₃₀, and
-  triangulation index are strongly correlated and measurements carry significant uncertainty.
+one_sentence_insight: Action potential duration alone cannot predict how an individual
+  cardiomyocyte will respond to an ion-channel blocking drug, because cells with near-identical
+  baseline APD produce a wide range of different drug-induced APD changes.
+the_trick: A three-parameter phenomenological model (McKean equations) admits a closed-form
+  asymptotic expression for APD that can be analytically inverted, so that each cell's
+  two model parameters (α, γ) are uniquely determined from just two measured quantities
+  — baseline APD and drug-induced ΔAPD. Drug action is represented as a simple multiplicative
+  scaling of one conductance parameter, reducing the entire drug-response characterisation
+  to solving a decoupled pair of nonlinear algebraic equations per cell.
+counterfactual: Without this inversion, one would need prohibitively complex ionic
+  models (45 ODEs, 177 parameters) or infeasible high-throughput patch-clamping of
+  hundreds of cells to characterise individual cell electrophysiology. Purely data-driven
+  approaches fail because biomarkers like APD₅₀, APD₃₀, and triangulation index are
+  strongly correlated and measurements carry significant uncertainty.
 enabling_conditions:
-- The McKean model is the simplest phenomenological model admitting exact closed-form APD solutions via
-  piecewise-linear kinetics.
-- Singular perturbation asymptotics (ε → 0⁺) decompose the system into fast and slow subsystems yielding
-  an analytically invertible APD formula.
-- Drug action on I_Ca(L) by nifedipine is well-approximated as a linear multiplicative conductance scaling
-  at small concentrations.
-- The Jacobian determinant of the inversion map is strictly positive over the restricted excitability
-  domain, guaranteeing unique parameter recovery.
-- Two measured quantities per cell (baseline APD and ΔAPD) suffice to determine two unknowns (α, γ).
+- The McKean model is the simplest phenomenological model admitting exact closed-form
+  APD solutions via piecewise-linear kinetics.
+- Singular perturbation asymptotics (ε → 0⁺) decompose the system into fast and slow
+  subsystems yielding an analytically invertible APD formula.
+- Drug action on I_Ca(L) by nifedipine is well-approximated as a linear multiplicative
+  conductance scaling at small concentrations.
+- The Jacobian determinant of the inversion map is strictly positive over the restricted
+  excitability domain, guaranteeing unique parameter recovery.
+- Two measured quantities per cell (baseline APD and ΔAPD) suffice to determine two
+  unknowns (α, γ).
 problem_structure:
-  objects: A population of N uncoupled cardiomyocytes, each characterised by a planar fast-slow dynamical
-    system (McKean model) with parameters (α, γ) and driven by periodic stimulation at basic cycle length
-    B. Drug action is a multiplicative conductance scaling factor β applied to α.
-  unknown: 'The per-cell parameter pair (α_i, γ_i) for each of N cells, uniquely determined from two experimentally
-    measured scalars: baseline APD and drug-induced ΔAPD.'
-  constraints: 'Parameters must lie in the excitability domain Ω_ex = {(α,γ) : γ > −1, γ < α/(1−α), 0
-    < α < 1}. Post-drug excitability requires α < 1/β. The multiplicative drug model is valid only at
-    small drug concentrations. The Jacobian of the inversion must remain strictly positive.'
-  objective: Unique and invertible mapping from two measured APD observables (baseline and post-drug)
-    to two mechanistic model parameters per cell, enabling population-level drug-response characterisation
-    without full ionic models.
-  regime: Singular perturbation regime (ε → 0⁺) of a planar piecewise-linear fast-slow system under periodic
-    stimulation, with small-concentration linearised drug block.
-  invariants: The closed-form APD expression A(α, γ, B) is invariant under the fast-slow decomposition.
-    The excitability domain Ω_ex is preserved under parameter variation. The Jacobian determinant sign
-    is invariant over the admissible subdomain, ensuring bijectivity of the inversion map.
+  objects: A population of N uncoupled cardiomyocytes, each characterised by a planar
+    fast-slow dynamical system (McKean model) with parameters (α, γ) and driven by
+    periodic stimulation at basic cycle length B. Drug action is a multiplicative
+    conductance scaling factor β applied to α.
+  unknown: 'The per-cell parameter pair (α_i, γ_i) for each of N cells, uniquely determined
+    from two experimentally measured scalars: baseline APD and drug-induced ΔAPD.'
+  constraints: 'Parameters must lie in the excitability domain Ω_ex = {(α,γ) : γ >
+    −1, γ < α/(1−α), 0 < α < 1}. Post-drug excitability requires α < 1/β. The multiplicative
+    drug model is valid only at small drug concentrations. The Jacobian of the inversion
+    must remain strictly positive.'
+  objective: Unique and invertible mapping from two measured APD observables (baseline
+    and post-drug) to two mechanistic model parameters per cell, enabling population-level
+    drug-response characterisation without full ionic models.
+  regime: Singular perturbation regime (ε → 0⁺) of a planar piecewise-linear fast-slow
+    system under periodic stimulation, with small-concentration linearised drug block.
+  invariants: The closed-form APD expression A(α, γ, B) is invariant under the fast-slow
+    decomposition. The excitability domain Ω_ex is preserved under parameter variation.
+    The Jacobian determinant sign is invariant over the admissible subdomain, ensuring
+    bijectivity of the inversion map.
 failed_attempts:
-- approach: Detailed ionic current models (e.g., Shannon 2004 rabbit ventricular model with 45 ODEs and
-    177 parameters)
+- approach: Detailed ionic current models (e.g., Shannon 2004 rabbit ventricular model
+    with 45 ODEs and 177 parameters)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These models contain 177 parameters, many poorly constrained or redundant because they
-    were inherited from studies across at least 9 different species and 6 different temperatures, making
-    them prohibitively complicated for parameterising hundreds of individual cells.
+  why_it_failed: These models contain 177 parameters, many poorly constrained or redundant
+    because they were inherited from studies across at least 9 different species and
+    6 different temperatures, making them prohibitively complicated for parameterising
+    hundreds of individual cells.
   span: s:014
 - approach: High-throughput patch-clamping of ionic currents in large cell populations
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Patch-clamping more than 100 cells is currently not feasible, and clamping myocytes already
-    loaded with voltage-fluorescent dyes is an even bigger technical challenge, leaving the needed per-cell
-    ionic current data unobservable.
+  why_it_failed: Patch-clamping more than 100 cells is currently not feasible, and
+    clamping myocytes already loaded with voltage-fluorescent dyes is an even bigger
+    technical challenge, leaving the needed per-cell ionic current data unobservable.
   span: s:013
 - approach: Rejection sampling using detailed ionic models
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Rejection sampling remains computationally expensive and does not yield invertible, interpretable
-    parameter-to-APD relationships, so it cannot provide the unique per-cell parameter recovery needed
-    for population-level drug-response prediction.
+  why_it_failed: Rejection sampling remains computationally expensive and does not
+    yield invertible, interpretable parameter-to-APD relationships, so it cannot provide
+    the unique per-cell parameter recovery needed for population-level drug-response
+    prediction.
   span: s:013
 - approach: Purely data-driven approaches (regression, neural networks) on APD biomarkers
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Biomarkers like APD₅₀, APD₃₀, and triangulation index are strongly correlated with each
-    other, and measurements of rise time carry significant uncertainty, making it impossible to disentangle
-    the independent electrophysiological properties that drive drug response.
+  why_it_failed: Biomarkers like APD₅₀, APD₃₀, and triangulation index are strongly
+    correlated with each other, and measurements of rise time carry significant uncertainty,
+    making it impossible to disentangle the independent electrophysiological properties
+    that drive drug response.
   span: s:016
 operator_interface:
   requires:
-  - A low-dimensional (≤3 parameter) phenomenological model admitting a closed-form asymptotic expression
-    for the measured observable
-  - At least two independent measurements of the same observable under distinct parameter perturbations
-    (e.g., baseline and perturbed state) per unit
-  - A singular-perturbation limit (fast/slow separation) in which the model's observable admits an explicit
-    analytic formula
-  - The perturbation must act as a single-parameter multiplicative scaling on one model coefficient, keeping
-    the system in the same excitability regime
+  - A low-dimensional (≤3 parameter) phenomenological model admitting a closed-form
+    asymptotic expression for the measured observable
+  - At least two independent measurements of the same observable under distinct parameter
+    perturbations (e.g., baseline and perturbed state) per unit
+  - A singular-perturbation limit (fast/slow separation) in which the model's observable
+    admits an explicit analytic formula
+  - The perturbation must act as a single-parameter multiplicative scaling on one
+    model coefficient, keeping the system in the same excitability regime
   produces:
-  - Unique per-unit parameter pairs (α_i, γ_i) recovered by solving decoupled 2×2 nonlinear systems, guaranteed
-    by a strictly positive Jacobian over the admissible domain
-  - A calibrated population-level parameter distribution from which dose-response curves and excitability
-    margins can be predicted without further per-unit measurement
+  - Unique per-unit parameter pairs (α_i, γ_i) recovered by solving decoupled 2×2
+    nonlinear systems, guaranteed by a strictly positive Jacobian over the admissible
+    domain
+  - A calibrated population-level parameter distribution from which dose-response
+    curves and excitability margins can be predicted without further per-unit measurement
   conflicts_with:
-  - Perturbations that act on multiple independent conductance parameters simultaneously (e.g., bidirectional
-    effects requiring two distinct scaling factors)
-  - Drug concentrations high enough that the multiplicative linearisation of conductance scaling is no
-    longer valid
-  - Units whose baseline parameters place them outside the excitability domain after perturbation (α ≥
-    1/β), making the post-perturbation state non-excitable and the inversion undefined
+  - Perturbations that act on multiple independent conductance parameters simultaneously
+    (e.g., bidirectional effects requiring two distinct scaling factors)
+  - Drug concentrations high enough that the multiplicative linearisation of conductance
+    scaling is no longer valid
+  - Units whose baseline parameters place them outside the excitability domain after
+    perturbation (α ≥ 1/β), making the post-perturbation state non-excitable and the
+    inversion undefined
 operator_card:
   operator_class: change_of_representation
-  abstract_form: 'A high-dimensional forward model is replaced by a low-dimensional phenomenological surrogate
-    admitting a closed-form asymptotic observable; the observable is then analytically inverted with respect
-    to the surrogate parameters using multiple measurements under distinct perturbations, yielding a bijective
+  abstract_form: 'A high-dimensional forward model is replaced by a low-dimensional
+    phenomenological surrogate admitting a closed-form asymptotic observable; the
+    observable is then analytically inverted with respect to the surrogate parameters
+    using multiple measurements under distinct perturbations, yielding a bijective
     change of representation from (observable-space) to (parameter-space).
 
     '
-  before_state: 'A population of N units, each governed by a high-dimensional dynamical system (O(10²)
-    parameters), for which only a single scalar observable is measured per unit, making the parameter-to-observable
-    map non-invertible and the parameter space intractably large.
+  before_state: 'A population of N units, each governed by a high-dimensional dynamical
+    system (O(10²) parameters), for which only a single scalar observable is measured
+    per unit, making the parameter-to-observable map non-invertible and the parameter
+    space intractably large.
 
     '
-  obstacle: 'The observable (a scalar summary statistic) is a many-to-one function of the full parameter
-    vector, so no unique parameter recovery is possible from one measurement; meanwhile, direct exploration
-    of the high-dimensional parameter space is computationally infeasible and no analytic inverse exists.
+  obstacle: 'The observable (a scalar summary statistic) is a many-to-one function
+    of the full parameter vector, so no unique parameter recovery is possible from
+    one measurement; meanwhile, direct exploration of the high-dimensional parameter
+    space is computationally infeasible and no analytic inverse exists.
 
     '
-  transformation: '(1) Replace the high-dimensional system with a minimal surrogate whose asymptotic observable
-    admits a closed-form expression in a small number of parameters. (2) Apply a controlled perturbation
-    that scales exactly one surrogate parameter multiplicatively. (3) Measure the observable before and
-    after perturbation, yielding two scalar equations in two unknowns per unit. (4) Invert the closed-form
-    expression to recover the two surrogate parameters uniquely per unit, reducing the problem to N independent
-    2×2 nonlinear solves.
+  transformation: '(1) Replace the high-dimensional system with a minimal surrogate
+    whose asymptotic observable admits a closed-form expression in a small number
+    of parameters. (2) Apply a controlled perturbation that scales exactly one surrogate
+    parameter multiplicatively. (3) Measure the observable before and after perturbation,
+    yielding two scalar equations in two unknowns per unit. (4) Invert the closed-form
+    expression to recover the two surrogate parameters uniquely per unit, reducing
+    the problem to N independent 2×2 nonlinear solves.
 
     '
-  invariant_exploited: 'The singular-perturbation (fast-slow) limit factorises the dynamics into decoupled
-    fast and slow subsystems, collapsing the full phase-space trajectory into a single scalar transcendental
-    equation for the observable; this equation is monotone in each parameter within the admissible domain,
-    guaranteeing a strictly positive Jacobian determinant and hence unique invertibility.
+  invariant_exploited: 'The singular-perturbation (fast-slow) limit factorises the
+    dynamics into decoupled fast and slow subsystems, collapsing the full phase-space
+    trajectory into a single scalar transcendental equation for the observable; this
+    equation is monotone in each parameter within the admissible domain, guaranteeing
+    a strictly positive Jacobian determinant and hence unique invertibility.
 
     '
-  cost_paid: 'The surrogate model sacrifices mechanistic detail (ion-channel specificity, multi-current
-    interactions) for analytic tractability; the multiplicative perturbation model is a linearisation
-    valid only at small perturbation amplitude; two global protocol parameters must be calibrated from
-    population-level statistics rather than derived from first principles; units near the excitability
-    boundary after perturbation fall outside the invertible domain.
+  cost_paid: 'The surrogate model sacrifices mechanistic detail (ion-channel specificity,
+    multi-current interactions) for analytic tractability; the multiplicative perturbation
+    model is a linearisation valid only at small perturbation amplitude; two global
+    protocol parameters must be calibrated from population-level statistics rather
+    than derived from first principles; units near the excitability boundary after
+    perturbation fall outside the invertible domain.
 
     '
   preconditions:
-  - The system must possess a clear timescale separation enabling a singular-perturbation reduction to
-    a planar fast-slow system
-  - The perturbation must be representable as a single-parameter multiplicative scaling that preserves
-    the system's qualitative regime (e.g., excitability)
-  - At least two independent scalar measurements of the observable per unit under distinct parameter settings
-    must be available
-  - The closed-form asymptotic observable must be monotone (or at least injective) in each surrogate parameter
-    over the admissible domain
+  - The system must possess a clear timescale separation enabling a singular-perturbation
+    reduction to a planar fast-slow system
+  - The perturbation must be representable as a single-parameter multiplicative scaling
+    that preserves the system's qualitative regime (e.g., excitability)
+  - At least two independent scalar measurements of the observable per unit under
+    distinct parameter settings must be available
+  - The closed-form asymptotic observable must be monotone (or at least injective)
+    in each surrogate parameter over the admissible domain
   failure_modes:
-  - If the perturbation acts on multiple independent parameters simultaneously, the two-equation system
-    is underdetermined and unique inversion fails
-  - If the perturbation is too large, the multiplicative linearisation of the parameter scaling breaks
-    down and the forward model becomes inaccurate
-  - If a unit's parameters lie outside the admissible domain after perturbation (e.g., the system becomes
-    non-excitable), the post-perturbation observable is undefined and inversion cannot proceed
-  - If the timescale separation is insufficient, the asymptotic closed-form expression loses accuracy
-    and the recovered parameters become biased
+  - If the perturbation acts on multiple independent parameters simultaneously, the
+    two-equation system is underdetermined and unique inversion fails
+  - If the perturbation is too large, the multiplicative linearisation of the parameter
+    scaling breaks down and the forward model becomes inaccurate
+  - If a unit's parameters lie outside the admissible domain after perturbation (e.g.,
+    the system becomes non-excitable), the post-perturbation observable is undefined
+    and inversion cannot proceed
+  - If the timescale separation is insufficient, the asymptotic closed-form expression
+    loses accuracy and the recovered parameters become biased
   dimension_preserving: true
   bijective: true
 sources:
 - id: ARXIV-2301.06878
-  title: Phenomenological analysis of simple ion channel block in large populations of uncoupled cardiomyocytes
+  title: Phenomenological analysis of simple ion channel block in large populations
+    of uncoupled cardiomyocytes
   url: https://arxiv.org/abs/2301.06878
 solves:
 - P-phenomenological-analysis-of-simple-ion-channel-block-in
@@ -208,6 +227,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

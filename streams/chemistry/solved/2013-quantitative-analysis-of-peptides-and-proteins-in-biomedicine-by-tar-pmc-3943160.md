@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3943160
 kind: solved_problem
-title: Quantitative analysis of peptides and proteins in biomedicine by targeted mass spectrometry
+title: Quantitative analysis of peptides and proteins in biomedicine by targeted mass
+  spectrometry
 year: 2013
 streams:
 - chemistry
@@ -12,151 +13,174 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 1ffc2d8be7b56a4fec1aba42e92ed98349238ca6b2b953fefad00a43ae63b37d
-one_sentence_insight: Targeted mass spectrometry with stable isotope dilution overcomes stochastic sampling
-  and interference in complex proteomes by focusing instrument resources on predefined analytes and quantifying
-  them against co-eluting labeled internal standards.
-the_trick: 'The core trick is combining multiple reaction monitoring (MRM) on a triple quadrupole with
-  stable isotope dilution (SID): synthetic isotope-labeled peptide internal standards are added before
-  analysis, co-elute chromatographically, and fragment identically to their native counterparts but are
-  distinguished by mass in the spectrometer. This yields precise concentration ratios because both endogenous
-  and labeled analyte experience identical ionization efficiency and fragmentation behavior, canceling
-  out sample-preparation losses and instrument variability.'
-counterfactual: Without SID-MRM, measurement precision and confidence in identification both suffer severely,
-  especially in complex plasma and tissue matrices where hundreds of thousands of co-eluting peptides
-  create unpredictable ion suppression and transition interference. Transferability of assays across laboratories
-  becomes impossible without labeled internal reference standards.
+one_sentence_insight: Targeted mass spectrometry with stable isotope dilution overcomes
+  stochastic sampling and interference in complex proteomes by focusing instrument
+  resources on predefined analytes and quantifying them against co-eluting labeled
+  internal standards.
+the_trick: 'The core trick is combining multiple reaction monitoring (MRM) on a triple
+  quadrupole with stable isotope dilution (SID): synthetic isotope-labeled peptide
+  internal standards are added before analysis, co-elute chromatographically, and
+  fragment identically to their native counterparts but are distinguished by mass
+  in the spectrometer. This yields precise concentration ratios because both endogenous
+  and labeled analyte experience identical ionization efficiency and fragmentation
+  behavior, canceling out sample-preparation losses and instrument variability.'
+counterfactual: Without SID-MRM, measurement precision and confidence in identification
+  both suffer severely, especially in complex plasma and tissue matrices where hundreds
+  of thousands of co-eluting peptides create unpredictable ion suppression and transition
+  interference. Transferability of assays across laboratories becomes impossible without
+  labeled internal reference standards.
 enabling_conditions:
-- Triple quadrupole mass analyzer capable of recording more than 100 precursor-product ion transitions
-  per second
-- Availability or synthesis of stable isotope-labeled proteotypic peptides as internal standards for each
-  target analyte
-- Immunoaffinity depletion of the 12–70 most abundant plasma proteins or immunoaffinity enrichment to
-  reduce matrix complexity
-- Multidimensional chromatographic separation to resolve co-eluting interferences before mass analysis
-- Predefined proteotypic peptides uniquely representing each target protein with informative fragment
-  ions selected
+- Triple quadrupole mass analyzer capable of recording more than 100 precursor-product
+  ion transitions per second
+- Availability or synthesis of stable isotope-labeled proteotypic peptides as internal
+  standards for each target analyte
+- Immunoaffinity depletion of the 12–70 most abundant plasma proteins or immunoaffinity
+  enrichment to reduce matrix complexity
+- Multidimensional chromatographic separation to resolve co-eluting interferences
+  before mass analysis
+- Predefined proteotypic peptides uniquely representing each target protein with informative
+  fragment ions selected
 problem_structure:
-  objects: Proteins in complex biological matrices (plasma, tissue) digested into peptides; each protein
-    is represented by a unique proteotypic peptide; stable isotope-labeled synthetic versions of those
-    peptides serve as internal standards; MRM transitions (precursor-to-fragment ion pairs) are the measured
-    observables.
-  unknown: Concentration or relative abundance of each target protein (via its proteotypic peptide) across
-    multiple biological samples, and whether differential expression between disease and control groups
-    is statistically significant.
-  constraints: Plasma contains 10,000+ proteins yielding hundreds of thousands to millions of peptides;
-    dynamic range of protein abundance spans many orders of magnitude; ion suppression is unpredictable
-    and nonreproducible; co-eluting peptides can share identical precursor and fragment masses causing
-    transition interference; labeled standards do not undergo all sample-preparation steps (e.g., incomplete
+  objects: Proteins in complex biological matrices (plasma, tissue) digested into
+    peptides; each protein is represented by a unique proteotypic peptide; stable
+    isotope-labeled synthetic versions of those peptides serve as internal standards;
+    MRM transitions (precursor-to-fragment ion pairs) are the measured observables.
+  unknown: Concentration or relative abundance of each target protein (via its proteotypic
+    peptide) across multiple biological samples, and whether differential expression
+    between disease and control groups is statistically significant.
+  constraints: Plasma contains 10,000+ proteins yielding hundreds of thousands to
+    millions of peptides; dynamic range of protein abundance spans many orders of
+    magnitude; ion suppression is unpredictable and nonreproducible; co-eluting peptides
+    can share identical precursor and fragment masses causing transition interference;
+    labeled standards do not undergo all sample-preparation steps (e.g., incomplete
     proteolysis) that endogenous analytes experience.
-  objective: Maximize sensitivity, precision, and specificity of quantitative protein measurement in complex
-    matrices while enabling high-throughput multiplexed assays that are transferable across laboratories.
-  regime: Complex biological matrices (plasma, urine, tissue lysates) with high sample complexity, wide
-    dynamic range of protein abundance, and target analytes present at high picogram to low nanogram per
-    milliliter concentrations.
-  invariants: The labeled internal standard and endogenous analyte co-elute chromatographically and fragment
-    identically (same fragment ion ratios), differing only in mass; the peak area ratio between endogenous
-    and labeled peptide is invariant to ionization efficiency fluctuations and sample-handling losses.
+  objective: Maximize sensitivity, precision, and specificity of quantitative protein
+    measurement in complex matrices while enabling high-throughput multiplexed assays
+    that are transferable across laboratories.
+  regime: Complex biological matrices (plasma, urine, tissue lysates) with high sample
+    complexity, wide dynamic range of protein abundance, and target analytes present
+    at high picogram to low nanogram per milliliter concentrations.
+  invariants: The labeled internal standard and endogenous analyte co-elute chromatographically
+    and fragment identically (same fragment ion ratios), differing only in mass; the
+    peak area ratio between endogenous and labeled peptide is invariant to ionization
+    efficiency fluctuations and sample-handling losses.
 failed_attempts:
 - approach: Conventional data-dependent acquisition (DDA) for discovery-mode proteomics
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: DDA selects ions for MS/MS based on signal intensity in the preceding full-scan spectrum,
-    leading to stochastic sampling where proteins are inconsistently observed across samples, and broad
-    coverage comes at the cost of reduced sensitivity needed for verification-stage quantification.
+  why_it_failed: DDA selects ions for MS/MS based on signal intensity in the preceding
+    full-scan spectrum, leading to stochastic sampling where proteins are inconsistently
+    observed across samples, and broad coverage comes at the cost of reduced sensitivity
+    needed for verification-stage quantification.
   span: s:004
 - approach: Antibody-based verification methods (ELISAs)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Qualified antibodies are generally unavailable especially for new biomarker candidates
-    and are prohibitively slow and costly to develop, leaving the vast majority of potential protein markers
-    without a straightforward means for verification.
+  why_it_failed: Qualified antibodies are generally unavailable especially for new
+    biomarker candidates and are prohibitively slow and costly to develop, leaving
+    the vast majority of potential protein markers without a straightforward means
+    for verification.
   span: s:017
 - approach: Unassisted MRM-MS in complex matrices without depletion or enrichment
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Interference from co-eluting peptides and small molecules in the sample matrix causes
-    ion suppression (unpredictable, nonreproducible decrease in analyte ion current) and transition interference
-    (co-eluting species with identical precursor and fragment masses), making it impossible to distinguish
-    the true analyte signal from background in an ocean of hundreds of thousands of peptides.
+  why_it_failed: Interference from co-eluting peptides and small molecules in the
+    sample matrix causes ion suppression (unpredictable, nonreproducible decrease
+    in analyte ion current) and transition interference (co-eluting species with identical
+    precursor and fragment masses), making it impossible to distinguish the true analyte
+    signal from background in an ocean of hundreds of thousands of peptides.
   span: s:010
 operator_interface:
   requires:
-  - A predefined finite set of analytes with uniquely identifying spectral signatures (proteotypic peptides)
-  - A synthetic reference standard that is chemically identical to each analyte except for a mass-distinguishing
-    isotopic label
-  - A sample matrix whose complexity exceeds the instrument's unassisted resolving power
+  - A predefined finite set of analytes with uniquely identifying spectral signatures
+    (proteotypic peptides)
+  - A synthetic reference standard that is chemically identical to each analyte except
+    for a mass-distinguishing isotopic label
+  - A sample matrix whose complexity exceeds the instrument's unassisted resolving
+    power
   produces:
-  - Precise relative concentrations of each targeted analyte via peak-area ratios against the co-eluting
-    labeled standard
-  - Multiplexed quantitative readout of tens to hundreds of analytes in a single measurement run
+  - Precise relative concentrations of each targeted analyte via peak-area ratios
+    against the co-eluting labeled standard
+  - Multiplexed quantitative readout of tens to hundreds of analytes in a single measurement
+    run
   conflicts_with:
   - When no uniquely identifying spectral signature exists for a target analyte
-  - When co-eluting matrix constituents share identical precursor and fragment masses with the target
-    transition
+  - When co-eluting matrix constituents share identical precursor and fragment masses
+    with the target transition
   - When target analyte abundance falls below the detection limit even after enrichment
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Restrict a broad, stochastic search over a high-dimensional signal space to a predefined
-    subset of analytes, and quantify each by ratio against a co-eluting isotopically labeled internal
-    reference that is chemically identical except for a mass-distinguishing label, thereby converting
-    an untargeted detection problem into a set of precise, interference-resistant ratio measurements.
+  abstract_form: 'Restrict a broad, stochastic search over a high-dimensional signal
+    space to a predefined subset of analytes, and quantify each by ratio against a
+    co-eluting isotopically labeled internal reference that is chemically identical
+    except for a mass-distinguishing label, thereby converting an untargeted detection
+    problem into a set of precise, interference-resistant ratio measurements.
 
     '
-  before_state: 'A complex mixture containing a very large number of molecular species spanning a wide
-    dynamic range of abundances, where the analytes of interest are present at low concentration and are
-    obscured by stochastic sampling and unpredictable ion-suppression effects from co-present species.
+  before_state: 'A complex mixture containing a very large number of molecular species
+    spanning a wide dynamic range of abundances, where the analytes of interest are
+    present at low concentration and are obscured by stochastic sampling and unpredictable
+    ion-suppression effects from co-present species.
 
     '
-  obstacle: 'The measurement instrument''s resources (dwell time, dynamic range) are finite and must be
-    allocated; stochastic broad-spectrum scanning distributes them uniformly across all species, yielding
-    inconsistent observation of any given low-abundance target, while co-eluting species with overlapping
-    spectral signatures create irreducible interference that degrades both sensitivity and reproducibility.
+  obstacle: 'The measurement instrument''s resources (dwell time, dynamic range) are
+    finite and must be allocated; stochastic broad-spectrum scanning distributes them
+    uniformly across all species, yielding inconsistent observation of any given low-abundance
+    target, while co-eluting species with overlapping spectral signatures create irreducible
+    interference that degrades both sensitivity and reproducibility.
 
     '
-  transformation: '(1) Predefine a finite set of analyte-specific spectral transitions (precursor → fragment
-    ion pairs). (2) Add a known quantity of isotopically labeled synthetic reference for each analyte
-    before any processing, so that each reference co-elutes and fragments identically to its native counterpart
-    but is mass-resolved. (3) Restrict instrument monitoring to only the predefined transitions (targeted
-    mode), recording each for sufficient dwell time to yield interpretable spectra. (4) Quantify each
-    analyte as C_endo = C_std × (A_endo / A_std), exploiting the fact that the labeled and native species
-    experience identical ionization and fragmentation efficiency.
+  transformation: '(1) Predefine a finite set of analyte-specific spectral transitions
+    (precursor → fragment ion pairs). (2) Add a known quantity of isotopically labeled
+    synthetic reference for each analyte before any processing, so that each reference
+    co-elutes and fragments identically to its native counterpart but is mass-resolved.
+    (3) Restrict instrument monitoring to only the predefined transitions (targeted
+    mode), recording each for sufficient dwell time to yield interpretable spectra.
+    (4) Quantify each analyte as C_endo = C_std × (A_endo / A_std), exploiting the
+    fact that the labeled and native species experience identical ionization and fragmentation
+    efficiency.
 
     '
-  invariant_exploited: 'Chemical identity under isotopic substitution: the labeled reference and the native
-    analyte share identical chromatographic retention, ionization efficiency, and fragmentation ratios,
-    differing only in mass; therefore their peak-area ratio is invariant to sample loss, ion suppression,
-    and matrix effects, yielding a self-calibrating measurement.
+  invariant_exploited: 'Chemical identity under isotopic substitution: the labeled
+    reference and the native analyte share identical chromatographic retention, ionization
+    efficiency, and fragmentation ratios, differing only in mass; therefore their
+    peak-area ratio is invariant to sample loss, ion suppression, and matrix effects,
+    yielding a self-calibrating measurement.
 
     '
-  cost_paid: '(a) Loss of discovery capability — only predefined analytes are measured; novel species
-    outside the predefined set are invisible. (b) Synthetic labeled standards must be produced for each
-    analyte, imposing a synthesis cost per target. (c) Accuracy (as opposed to precision) is limited because
-    labeled standards bypass sample-preparation steps (e.g., incomplete proteolysis) that endogenous analytes
-    undergo, so absolute concentrations may be biased even though relative changes are precise. (d) For
-    extremely complex matrices, additional depletion or enrichment steps are required, adding sample-processing
-    overhead.
+  cost_paid: '(a) Loss of discovery capability — only predefined analytes are measured;
+    novel species outside the predefined set are invisible. (b) Synthetic labeled
+    standards must be produced for each analyte, imposing a synthesis cost per target.
+    (c) Accuracy (as opposed to precision) is limited because labeled standards bypass
+    sample-preparation steps (e.g., incomplete proteolysis) that endogenous analytes
+    undergo, so absolute concentrations may be biased even though relative changes
+    are precise. (d) For extremely complex matrices, additional depletion or enrichment
+    steps are required, adding sample-processing overhead.
 
     '
   preconditions:
-  - A finite, predefined set of analytes with uniquely identifying spectral transitions must be selectable
-    a priori
-  - A chemically identical isotopically labeled reference must be synthesizable for each target analyte
-  - The instrument must be capable of resolving the labeled reference from the native analyte by mass
-    while both co-elute chromatographically
-  - The target analyte abundance must be above the detection limit achievable after any necessary enrichment
-    or depletion
+  - A finite, predefined set of analytes with uniquely identifying spectral transitions
+    must be selectable a priori
+  - A chemically identical isotopically labeled reference must be synthesizable for
+    each target analyte
+  - The instrument must be capable of resolving the labeled reference from the native
+    analyte by mass while both co-elute chromatographically
+  - The target analyte abundance must be above the detection limit achievable after
+    any necessary enrichment or depletion
   failure_modes:
-  - No unique spectral transition exists for a target analyte (all candidate transitions are shared with
-    co-eluting species), making interference unresolvable
-  - Target analyte concentration is below the limit of detection even after matrix depletion or affinity
-    enrichment
-  - Labeled standard is unavailable or cannot be synthesized for a given analyte, removing the self-calibrating
-    ratio and reverting to less precise external calibration
-  - Incomplete or variable release of analyte from a macromolecular context (e.g., incomplete proteolysis)
-    biases absolute quantification because the labeled standard does not undergo the same release step
+  - No unique spectral transition exists for a target analyte (all candidate transitions
+    are shared with co-eluting species), making interference unresolvable
+  - Target analyte concentration is below the limit of detection even after matrix
+    depletion or affinity enrichment
+  - Labeled standard is unavailable or cannot be synthesized for a given analyte,
+    removing the self-calibrating ratio and reverting to less precise external calibration
+  - Incomplete or variable release of analyte from a macromolecular context (e.g.,
+    incomplete proteolysis) biases absolute quantification because the labeled standard
+    does not undergo the same release step
 sources:
 - id: PMC-3943160
-  title: Quantitative analysis of peptides and proteins in biomedicine by targeted mass spectrometry
+  title: Quantitative analysis of peptides and proteins in biomedicine by targeted
+    mass spectrometry
   url: https://doi.org/10.1038/nmeth.2309
 solves:
 - P-quantitative-analysis-of-peptides-and-proteins-in-biomed
@@ -199,6 +223,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

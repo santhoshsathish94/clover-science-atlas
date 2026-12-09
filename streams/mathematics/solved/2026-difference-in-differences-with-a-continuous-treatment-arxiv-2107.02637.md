@@ -12,145 +12,170 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c21d38ed933da16688e7cb40c6924645953973870e160e12124d993af66f1ebe
-one_sentence_insight: The standard TWFE regression coefficient in continuous-treatment difference-in-differences
-  designs decomposes into multiple incompatible causal building blocks, none of which carries a clear
-  causal or policy-relevant interpretation under heterogeneous treatment effects.
-the_trick: Decompose β^twfe into weighted integrals of interpretable causal parameters—average level treatment
-  effects ATT(d|d′) and average causal response parameters ACRT(d|d′)—to expose that the implicit weights
-  can integrate to zero, carry negative signs, or include selection bias terms. Then replace β^twfe with
-  "forward-engineered" estimators that directly target these well-defined causal parameters by comparing
-  average outcome changes for treated dose groups against untreated units, analogous to binary DiD.
-counterfactual: Without the decomposition framework, researchers would continue misinterpreting β^twfe
-  as a single causal parameter, missing that it can carry negative weights on below-average dose units,
-  include selection bias, and shrink by 78% when dropping the untreated group even though the underlying
-  average causal responses remain unchanged.
+one_sentence_insight: The standard TWFE regression coefficient in continuous-treatment
+  difference-in-differences designs decomposes into multiple incompatible causal building
+  blocks, none of which carries a clear causal or policy-relevant interpretation under
+  heterogeneous treatment effects.
+the_trick: Decompose β^twfe into weighted integrals of interpretable causal parameters—average
+  level treatment effects ATT(d|d′) and average causal response parameters ACRT(d|d′)—to
+  expose that the implicit weights can integrate to zero, carry negative signs, or
+  include selection bias terms. Then replace β^twfe with "forward-engineered" estimators
+  that directly target these well-defined causal parameters by comparing average outcome
+  changes for treated dose groups against untreated units, analogous to binary DiD.
+counterfactual: Without the decomposition framework, researchers would continue misinterpreting
+  β^twfe as a single causal parameter, missing that it can carry negative weights
+  on below-average dose units, include selection bias, and shrink by 78% when dropping
+  the untreated group even though the underlying average causal responses remain unchanged.
 enabling_conditions:
-- A mass of untreated units exists (P(D=0) > 0) to serve as the comparison group for parallel trends identification
-- Parallel trends holds for ATT identification (average evolution of untreated potential outcomes for
-  dose group d matches that of the untreated group)
-- Strong parallel trends holds for ACRT identification (average evolution of outcomes for all dose groups
-  would have been the same without treatment)
-- Treatment dose is observed as a continuous or finely discretized variable enabling dose-group-specific
-  comparisons
+- A mass of untreated units exists (P(D=0) > 0) to serve as the comparison group for
+  parallel trends identification
+- Parallel trends holds for ATT identification (average evolution of untreated potential
+  outcomes for dose group d matches that of the untreated group)
+- Strong parallel trends holds for ACRT identification (average evolution of outcomes
+  for all dose groups would have been the same without treatment)
+- Treatment dose is observed as a continuous or finely discretized variable enabling
+  dose-group-specific comparisons
 problem_structure:
-  objects: Continuous treatment dose variable D ∈ ℝ₊, potential outcomes Y_t(d) indexed by time period
-    t and dose d, untreated potential outcomes Y_t(0), and the TWFE regression coefficient β^twfe defined
-    as the interaction coefficient between a post-treatment dummy and the continuous dose in a two-way
-    fixed effects specification with unit and time fixed effects.
-  unknown: The causal parameters ATT(d|d′) = E[Y_t(d) − Y_t(0) | D = d′] (average level treatment effects)
-    and ACRT(d|d′) = ∂/∂d′ E[Y_t(d) | D = d′] (average causal response parameters), and whether β^twfe
-    targets either of them.
-  constraints: Parallel trends on untreated potential outcomes (Assumption PT) is required for ATT identification;
-    strong parallel trends is additionally required for ACRT identification because adjacent-dose comparisons
-    introduce a selection bias term involving different treatment effects of the same dose across dose
-    groups. Treatment effects may vary arbitrarily across doses and groups (full heterogeneity allowed).
-  objective: Identify and estimate interpretable causal parameters (ATT and ACRT) under stated assumptions,
-    and demonstrate that β^twfe does not cleanly target any single interpretable causal quantity under
-    heterogeneous effects.
-  regime: Finite-sample panel setting with two time periods (pre and post) and continuous or discretized
-    treatment doses; the problem is structural (identification and interpretation) rather than asymptotic,
-    though estimation methods range from parametric to nonparametric sieve regression.
-  invariants: The underlying average causal responses ACRT(d|d) are invariant to the size or composition
-    of the untreated group, but β^twfe's weights and value change dramatically when the untreated group
-    is dropped—demonstrating that β^twfe is not tracking the causal responses it is often assumed to estimate.
+  objects: Continuous treatment dose variable D ∈ ℝ₊, potential outcomes Y_t(d) indexed
+    by time period t and dose d, untreated potential outcomes Y_t(0), and the TWFE
+    regression coefficient β^twfe defined as the interaction coefficient between a
+    post-treatment dummy and the continuous dose in a two-way fixed effects specification
+    with unit and time fixed effects.
+  unknown: The causal parameters ATT(d|d′) = E[Y_t(d) − Y_t(0) | D = d′] (average
+    level treatment effects) and ACRT(d|d′) = ∂/∂d′ E[Y_t(d) | D = d′] (average causal
+    response parameters), and whether β^twfe targets either of them.
+  constraints: Parallel trends on untreated potential outcomes (Assumption PT) is
+    required for ATT identification; strong parallel trends is additionally required
+    for ACRT identification because adjacent-dose comparisons introduce a selection
+    bias term involving different treatment effects of the same dose across dose groups.
+    Treatment effects may vary arbitrarily across doses and groups (full heterogeneity
+    allowed).
+  objective: Identify and estimate interpretable causal parameters (ATT and ACRT)
+    under stated assumptions, and demonstrate that β^twfe does not cleanly target
+    any single interpretable causal quantity under heterogeneous effects.
+  regime: Finite-sample panel setting with two time periods (pre and post) and continuous
+    or discretized treatment doses; the problem is structural (identification and
+    interpretation) rather than asymptotic, though estimation methods range from parametric
+    to nonparametric sieve regression.
+  invariants: The underlying average causal responses ACRT(d|d) are invariant to the
+    size or composition of the untreated group, but β^twfe's weights and value change
+    dramatically when the untreated group is dropped—demonstrating that β^twfe is
+    not tracking the causal responses it is often assumed to estimate.
 failed_attempts:
-- approach: Standard TWFE regression with unit and time fixed effects and a post-dose interaction term
+- approach: Standard TWFE regression with unit and time fixed effects and a post-dose
+    interaction term
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The TWFE coefficient β^twfe admits multiple decompositions—into level effects with weights
-    integrating to zero, or into causal response parameters with a selection bias term and weights that
-    differ from the treated dose distribution—none of which provides a clear causal or policy-relevant
-    interpretation when treatment effects are heterogeneous across doses and groups.
+  why_it_failed: The TWFE coefficient β^twfe admits multiple decompositions—into level
+    effects with weights integrating to zero, or into causal response parameters with
+    a selection bias term and weights that differ from the treated dose distribution—none
+    of which provides a clear causal or policy-relevant interpretation when treatment
+    effects are heterogeneous across doses and groups.
   span: s:010
 - approach: Interpreting β^twfe as an average treatment effect via level-effect decomposition
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: When decomposed in terms of average level treatment effects, the weights on ATT parameters
-    integrate to zero, meaning β^twfe should not be interpreted as an average treatment effect at all—it
-    is a weighted average with zero-sum weights that can assign negative weight to positive effects.
+  why_it_failed: When decomposed in terms of average level treatment effects, the
+    weights on ATT parameters integrate to zero, meaning β^twfe should not be interpreted
+    as an average treatment effect at all—it is a weighted average with zero-sum weights
+    that can assign negative weight to positive effects.
   span: s:011
 - approach: Interpreting β^twfe as an average causal response via ACRT decomposition
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: When decomposed in terms of average causal response parameters, the decomposition includes
-    a selection bias term stemming from effect heterogeneity across doses, and the weights differ from
-    the dose distribution among the treated; dropping the untreated group changes β^twfe by 78% without
-    changing the underlying causal responses.
+  why_it_failed: When decomposed in terms of average causal response parameters, the
+    decomposition includes a selection bias term stemming from effect heterogeneity
+    across doses, and the weights differ from the dose distribution among the treated;
+    dropping the untreated group changes β^twfe by 78% without changing the underlying
+    causal responses.
   span: s:012
-- approach: Using standard parallel trends alone to identify causal response parameters ACRT
+- approach: Using standard parallel trends alone to identify causal response parameters
+    ACRT
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Comparisons between adjacent dose groups identify average causal response parameters
-    only under strong parallel trends, because standard parallel trends does not rule out a selection
-    bias term involving possibly different treatment effects of the same dose for different dose groups.
+  why_it_failed: Comparisons between adjacent dose groups identify average causal
+    response parameters only under strong parallel trends, because standard parallel
+    trends does not rule out a selection bias term involving possibly different treatment
+    effects of the same dose for different dose groups.
   span: s:008
 operator_interface:
   requires:
-  - A continuous or discretely-binned treatment variable with a mass of untreated units (P(D=0) > 0)
-  - Parallel trends assumption on untreated potential outcomes (testable only via placebo, not from data)
+  - A continuous or discretely-binned treatment variable with a mass of untreated
+    units (P(D=0) > 0)
+  - Parallel trends assumption on untreated potential outcomes (testable only via
+    placebo, not from data)
   - Two or more time periods with a discrete treatment-onset indicator
   produces:
   - Identified dose-specific ATT(d|d') parameters free of TWFE weighting artifacts
   - Identified ACRT(d|d') parameters under the stronger strong-parallel-trends assumption
-  - Forward-engineered estimators targeting interpretable causal building blocks rather than a single
-    opaque coefficient
+  - Forward-engineered estimators targeting interpretable causal building blocks rather
+    than a single opaque coefficient
   conflicts_with:
   - Settings with no untreated units (P(D=0) = 0) where ATT identification fails
-  - Settings where strong parallel trends fails, blocking ACRT identification even if standard PT holds
+  - Settings where strong parallel trends fails, blocking ACRT identification even
+    if standard PT holds
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Decompose a single aggregate regression coefficient into weighted integrals of interpretable
-    causal building blocks (level effects and marginal response functions), expose that the aggregate
-    admits no clean causal interpretation under heterogeneity, then replace it with direct estimators
-    targeting each building block separately under a strengthened parallel-trends condition.
+  abstract_form: 'Decompose a single aggregate regression coefficient into weighted
+    integrals of interpretable causal building blocks (level effects and marginal
+    response functions), expose that the aggregate admits no clean causal interpretation
+    under heterogeneity, then replace it with direct estimators targeting each building
+    block separately under a strengthened parallel-trends condition.
 
     '
-  before_state: 'A single scalar coefficient from a standard fixed-effects regression on a continuous
-    treatment variable, implicitly assumed to represent one causal parameter, but actually a weighted
-    mixture of dose-specific level and response effects with potentially negative or zero-integrating
-    weights.
+  before_state: 'A single scalar coefficient from a standard fixed-effects regression
+    on a continuous treatment variable, implicitly assumed to represent one causal
+    parameter, but actually a weighted mixture of dose-specific level and response
+    effects with potentially negative or zero-integrating weights.
 
     '
-  obstacle: 'The aggregate coefficient admits multiple decompositions (into level effects, scaled level
-    effects, causal responses, scaled 2×2 effects), none of which yields a clear causal or policy-relevant
-    interpretation when effects are heterogeneous across doses and groups; weights are undesirably sensitive
-    to the untreated-group composition, and standard parallel trends is insufficient to identify marginal
-    response parameters without a selection-bias correction.
+  obstacle: 'The aggregate coefficient admits multiple decompositions (into level
+    effects, scaled level effects, causal responses, scaled 2×2 effects), none of
+    which yields a clear causal or policy-relevant interpretation when effects are
+    heterogeneous across doses and groups; weights are undesirably sensitive to the
+    untreated-group composition, and standard parallel trends is insufficient to identify
+    marginal response parameters without a selection-bias correction.
 
     '
-  transformation: '(1) Express the aggregate coefficient as a weighted integral of interpretable causal
-    parameters (ATT and ACRT) to diagnose its weighting pathologies. (2) Establish identification of ATT(d|d'')
-    under standard parallel trends and ACRT(d|d'') under a strengthened "strong parallel trends" assumption
-    that eliminates selection bias from cross-dose effect heterogeneity. (3) Replace the aggregate estimator
-    with forward-engineered estimators—discrete-indicator regressions or sieve-based nonparametric regressions—that
-    directly target each interpretable parameter.
+  transformation: '(1) Express the aggregate coefficient as a weighted integral of
+    interpretable causal parameters (ATT and ACRT) to diagnose its weighting pathologies.
+    (2) Establish identification of ATT(d|d'') under standard parallel trends and
+    ACRT(d|d'') under a strengthened "strong parallel trends" assumption that eliminates
+    selection bias from cross-dose effect heterogeneity. (3) Replace the aggregate
+    estimator with forward-engineered estimators—discrete-indicator regressions or
+    sieve-based nonparametric regressions—that directly target each interpretable
+    parameter.
 
     '
-  invariant_exploited: 'Parallel trends on untreated potential outcomes: the average counterfactual outcome
-    evolution for any dose group equals that of the untreated group in the absence of treatment, enabling
-    differencing-out of time trends; strong parallel trends extends this invariance to adjacent-dose comparisons,
-    annihilating the selection-bias term that standard parallel trends leaves intact.
+  invariant_exploited: 'Parallel trends on untreated potential outcomes: the average
+    counterfactual outcome evolution for any dose group equals that of the untreated
+    group in the absence of treatment, enabling differencing-out of time trends; strong
+    parallel trends extends this invariance to adjacent-dose comparisons, annihilating
+    the selection-bias term that standard parallel trends leaves intact.
 
     '
   cost_paid: 'Identification of ACRT parameters requires the strictly stronger strong-parallel-trends
-    assumption (not implied by standard parallel trends), which is untestable from data; a positive mass
-    of untreated units is required; forward-engineered estimators require choice of regression model (parametric,
-    semiparametric, or nonparametric sieve) introducing bandwidth/smoothing decisions absent in the naive
-    aggregate estimator.
+    assumption (not implied by standard parallel trends), which is untestable from
+    data; a positive mass of untreated units is required; forward-engineered estimators
+    require choice of regression model (parametric, semiparametric, or nonparametric
+    sieve) introducing bandwidth/smoothing decisions absent in the naive aggregate
+    estimator.
 
     '
   preconditions:
-  - Continuous or finely-binned treatment variable with a positive mass of untreated units (P(D=0) > 0)
+  - Continuous or finely-binned treatment variable with a positive mass of untreated
+    units (P(D=0) > 0)
   - Parallel trends assumption on untreated potential outcomes (for ATT identification)
   - Strong parallel trends assumption (for ACRT identification)
   - At least two pre/post time periods with a discrete treatment-onset indicator
   failure_modes:
   - No untreated units (P(D=0) = 0) — ATT identification fails entirely
-  - Strong parallel trends violated — ACRT parameters are not identified even if standard parallel trends
-    holds
-  - Parallel trends violated — all causal parameters are unidentified; no placebo test can confirm from
-    data alone
-  - Coarse dose binning — discretization error in ACRT estimation when dose distribution is highly skewed
+  - Strong parallel trends violated — ACRT parameters are not identified even if standard
+    parallel trends holds
+  - Parallel trends violated — all causal parameters are unidentified; no placebo
+    test can confirm from data alone
+  - Coarse dose binning — discretization error in ACRT estimation when dose distribution
+    is highly skewed
 sources:
 - id: ARXIV-2107.02637
   title: Difference-in-Differences with a Continuous Treatment
@@ -165,12 +190,12 @@ breaks_obstacle:
 depends_on:
 - id: ARXIV-1803.09015
   span: s:013
-  reason: Discrete-treatment forward-engineered estimator mirrors staggered DiD group-time ATT decomposition;
-    continuous case extends to dose-group indicators.
+  reason: Discrete-treatment forward-engineered estimator mirrors staggered DiD group-time
+    ATT decomposition; continuous case extends to dose-group indicators.
 - id: ARXIV-1804.05785
   span: s:010
-  reason: Heterogeneous treatment effects silently mixed by standard TWFE coefficient; continuous-treatment
-    decomposition exposes analogous weighting pathology.
+  reason: Heterogeneous treatment effects silently mixed by standard TWFE coefficient;
+    continuous-treatment decomposition exposes analogous weighting pathology.
 combines_with:
 - W2116151775
 provenance:
@@ -203,6 +228,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

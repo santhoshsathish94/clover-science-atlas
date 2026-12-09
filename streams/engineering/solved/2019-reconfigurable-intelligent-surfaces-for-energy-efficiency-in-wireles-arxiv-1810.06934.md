@@ -12,143 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 887d79b012d104fbceda62bb73b1c1fb54d1ee7c4afdbe21ab77ed0aaf463678
-one_sentence_insight: A passive reconfigurable intelligent surface with unit-modulus phase shifts can
-  replace an active relay for downlink multi-user MISO links, consuming milliwatt-level power per element
-  while achieving higher energy efficiency when phases and transmit powers.
-the_trick: 'The non-convex energy-efficiency maximization is decomposed into two tractable sub-problems
-  solved by alternating maximization: one sub-problem optimizes the RIS phase-shift vector via conjugate
-  gradient descent or sequential fractional programming with a closed-form phase-alignment update, and
-  the other optimizes transmit powers via fractional programming. Each sub-step provably improves the
-  objective, and because the objective is upper-bounded on the feasible set, the alternating loop converges
+one_sentence_insight: A passive reconfigurable intelligent surface with unit-modulus
+  phase shifts can replace an active relay for downlink multi-user MISO links, consuming
+  milliwatt-level power per element while achieving higher energy efficiency when
+  phases and transmit powers.
+the_trick: 'The non-convex energy-efficiency maximization is decomposed into two tractable
+  sub-problems solved by alternating maximization: one sub-problem optimizes the RIS
+  phase-shift vector via conjugate gradient descent or sequential fractional programming
+  with a closed-form phase-alignment update, and the other optimizes transmit powers
+  via fractional programming. Each sub-step provably improves the objective, and because
+  the objective is upper-bounded on the feasible set, the alternating loop converges
   to a stationary point.'
-counterfactual: Without the alternating decomposition and the sequential fractional programming surrogate,
-  the joint optimization over unit-modulus phases and transmit powers remains a non-convex problem with
-  no known polynomial-time global solver, leaving the energy-efficiency gains of RIS unexploitable in
-  practice.
+counterfactual: Without the alternating decomposition and the sequential fractional
+  programming surrogate, the joint optimization over unit-modulus phases and transmit
+  powers remains a non-convex problem with no known polynomial-time global solver,
+  leaving the energy-efficiency gains of RIS unexploitable in practice.
 enabling_conditions:
-- Direct BS-to-user link is assumed blocked so all communication passes through the RIS, making phase-shift
-  design the sole lever for link quality.
-- Perfect channel state information is available at the BS for both BS-to-RIS and RIS-to-user links.
+- Direct BS-to-user link is assumed blocked so all communication passes through the
+  RIS, making phase-shift design the sole lever for link quality.
+- Perfect channel state information is available at the BS for both BS-to-RIS and
+  RIS-to-user links.
 - Zero-forcing precoding is used at the BS, which is optimal in the high-SINR regime.
-- RIS phase-shifter bit resolution is fixed, so per-element static power is a known constant.
+- RIS phase-shifter bit resolution is fixed, so per-element static power is a known
+  constant.
 problem_structure:
-  objects: A diagonal RIS phase-shift matrix Φ of N unit-modulus complex entries, a BS transmit power
-    vector P over M antennas, K single-antenna users, and the cascaded channel H₂ΦH₁ where H₁ and H₂ are
-    the BS-to-RIS and RIS-to-user channel matrices.
-  unknown: The optimal RIS phase-shift vector θ ∈ ℂᴺ (equivalently the diagonal of Φ) and the optimal
-    BS transmit power allocation P, jointly chosen to maximize energy efficiency.
-  constraints: Each RIS phase shift must satisfy |φₙ| = 1 (unit modulus, no amplification). BS total transmit
-    power is capped by a maximum budget. Each user has a minimum quality-of-service (SINR) guarantee.
-    The direct BS-to-user link is blocked.
-  objective: Maximize energy efficiency η_EE = B · Σₖ log₂(1 + SINRₖ) / P_total, where B is bandwidth,
-    SINRₖ is user k's signal-to-interference-plus-noise ratio, and P_total includes BS transmit power
-    (scaled by amplifier drain efficiency ξ), static circuit power, and RIS static power N·P_n(b).
-  regime: Finite-dimensional downlink multi-user MISO system with a single RIS relay, outdoor propagation
-    scenario, high-SINR regime where zero-forcing precoding is near-optimal, and fixed RIS quantization
-    bit resolution.
-  invariants: The energy-efficiency objective is upper-bounded on the feasible set. Each alternating sub-step
-    is non-decreasing in EE. The unit-modulus constraint on each RIS element is preserved throughout all
-    updates.
+  objects: A diagonal RIS phase-shift matrix Φ of N unit-modulus complex entries,
+    a BS transmit power vector P over M antennas, K single-antenna users, and the
+    cascaded channel H₂ΦH₁ where H₁ and H₂ are the BS-to-RIS and RIS-to-user channel
+    matrices.
+  unknown: The optimal RIS phase-shift vector θ ∈ ℂᴺ (equivalently the diagonal of
+    Φ) and the optimal BS transmit power allocation P, jointly chosen to maximize
+    energy efficiency.
+  constraints: Each RIS phase shift must satisfy |φₙ| = 1 (unit modulus, no amplification).
+    BS total transmit power is capped by a maximum budget. Each user has a minimum
+    quality-of-service (SINR) guarantee. The direct BS-to-user link is blocked.
+  objective: Maximize energy efficiency η_EE = B · Σₖ log₂(1 + SINRₖ) / P_total, where
+    B is bandwidth, SINRₖ is user k's signal-to-interference-plus-noise ratio, and
+    P_total includes BS transmit power (scaled by amplifier drain efficiency ξ), static
+    circuit power, and RIS static power N·P_n(b).
+  regime: Finite-dimensional downlink multi-user MISO system with a single RIS relay,
+    outdoor propagation scenario, high-SINR regime where zero-forcing precoding is
+    near-optimal, and fixed RIS quantization bit resolution.
+  invariants: The energy-efficiency objective is upper-bounded on the feasible set.
+    Each alternating sub-step is non-decreasing in EE. The unit-modulus constraint
+    on each RIS element is preserved throughout all updates.
 failed_attempts:
-- approach: Classical convex relay optimization techniques applied to RIS phase-shift design
+- approach: Classical convex relay optimization techniques applied to RIS phase-shift
+    design
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Traditional relay systems allow the relay to freely scale its amplification factor, so
-    convex optimization techniques apply directly; RIS elements are constrained to unit modulus with no
-    amplification capability, making the feasible set a non-convex manifold (the complex circle) where
-    classical convex methods do not apply.
+  why_it_failed: Traditional relay systems allow the relay to freely scale its amplification
+    factor, so convex optimization techniques apply directly; RIS elements are constrained
+    to unit modulus with no amplification capability, making the feasible set a non-convex
+    manifold (the complex circle) where classical convex methods do not apply.
   span: s:008
-- approach: Direct joint optimization of phase shifts and transmit powers as a single non-convex problem
+- approach: Direct joint optimization of phase shifts and transmit powers as a single
+    non-convex problem
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The energy-efficiency objective layers a fractional-programming structure (ratio of sum-rate
-    to total power) on top of the non-convex unit-modulus constraint on Φ, creating a composite non-convex
-    problem with no known polynomial-time global solver.
+  why_it_failed: The energy-efficiency objective layers a fractional-programming structure
+    (ratio of sum-rate to total power) on top of the non-convex unit-modulus constraint
+    on Φ, creating a composite non-convex problem with no known polynomial-time global
+    solver.
   span: s:025
-- approach: Prior RIS demonstrations focused on rate performance in indoor environments with small planar
-    meta-surfaces
+- approach: Prior RIS demonstrations focused on rate performance in indoor environments
+    with small planar meta-surfaces
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior work demonstrated RIS on small surfaces (e.g., 0.4 m² with 102 unit cells at 2.47
-    GHz) and optimized only for rate, not energy efficiency, leaving the joint power-and-phase optimization
-    for EE unexplored in realistic outdoor multi-user scenarios.
+  why_it_failed: Prior work demonstrated RIS on small surfaces (e.g., 0.4 m² with
+    102 unit cells at 2.47 GHz) and optimized only for rate, not energy efficiency,
+    leaving the joint power-and-phase optimization for EE unexplored in realistic
+    outdoor multi-user scenarios.
   span: s:006
 operator_interface:
   requires:
-  - A fractional objective (ratio of concave numerator to convex denominator) over a feasible set with
-    at least one block of variables subject to unit-modulus or manifold constraints
-  - The feasible set must be compact (or the objective upper-bounded on it) to guarantee convergence of
-    the alternating loop
-  - Perfect or sufficiently accurate knowledge of the coupling matrix A that encodes cross-variable interactions
-    in the quadratic surrogate form
+  - A fractional objective (ratio of concave numerator to convex denominator) over
+    a feasible set with at least one block of variables subject to unit-modulus or
+    manifold constraints
+  - The feasible set must be compact (or the objective upper-bounded on it) to guarantee
+    convergence of the alternating loop
+  - Perfect or sufficiently accurate knowledge of the coupling matrix A that encodes
+    cross-variable interactions in the quadratic surrogate form
   produces:
-  - A stationary point of the fractional objective satisfying all unit-modulus and power constraints,
-    with monotonic non-decreasing objective values at each sub-step
-  - A closed-form phase-alignment update rule (SFP) or a conjugate-gradient descent direction with approximate
-    step size, both computable in polynomial time per iteration
+  - A stationary point of the fractional objective satisfying all unit-modulus and
+    power constraints, with monotonic non-decreasing objective values at each sub-step
+  - A closed-form phase-alignment update rule (SFP) or a conjugate-gradient descent
+    direction with approximate step size, both computable in polynomial time per iteration
   conflicts_with:
-  - When the surrogate upper bound fails to satisfy tightness or gradient-matching conditions, monotonic
-    convergence of SFP is lost
-  - When the conjugate-gradient step-size approximation yields z₁ < 0 or z₂ ≤ 0, the closed-form step
-    is invalid and line search is required, breaking the low-complexity guarantee
-  - When the coupling matrix A is not Hermitian or the quadratic form yᴴAy does not capture the true objective
-    structure, the surrogate bound is not an upper bound and the method diverges
+  - When the surrogate upper bound fails to satisfy tightness or gradient-matching
+    conditions, monotonic convergence of SFP is lost
+  - When the conjugate-gradient step-size approximation yields z₁ < 0 or z₂ ≤ 0, the
+    closed-form step is invalid and line search is required, breaking the low-complexity
+    guarantee
+  - When the coupling matrix A is not Hermitian or the quadratic form yᴴAy does not
+    capture the true objective structure, the surrogate bound is not an upper bound
+    and the method diverges
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Alternating minimization of a fractional objective over two variable blocks—one constrained
-    to a unit-modulus manifold and one constrained to a simplex-like feasible set—where each sub-step
-    is solved via a majorization-minimization surrogate or conjugate-gradient descent, guaranteeing monotonic
-    convergence to a stationary point.
+  abstract_form: 'Alternating minimization of a fractional objective over two variable
+    blocks—one constrained to a unit-modulus manifold and one constrained to a simplex-like
+    feasible set—where each sub-step is solved via a majorization-minimization surrogate
+    or conjugate-gradient descent, guaranteeing monotonic convergence to a stationary
+    point.
 
     '
-  before_state: 'A vector y of complex variables on the unit-modulus manifold (each entry has modulus
-    1) coupled through a Hermitian quadratic form yᴴAy, and a power-allocation vector constrained by a
-    maximum-power budget and minimum-QoS lower bounds, with a fractional objective whose numerator depends
-    on y and whose denominator depends on both y and the power vector.
+  before_state: 'A vector y of complex variables on the unit-modulus manifold (each
+    entry has modulus 1) coupled through a Hermitian quadratic form yᴴAy, and a power-allocation
+    vector constrained by a maximum-power budget and minimum-QoS lower bounds, with
+    a fractional objective whose numerator depends on y and whose denominator depends
+    on both y and the power vector.
 
     '
-  obstacle: 'The joint optimization over unit-modulus-constrained variables and power variables is non-convex:
-    the unit-modulus constraint defines a non-convex manifold (the complex circle raised to N dimensions),
-    and the fractional objective layers a ratio structure on top, so no known polynomial-time global solver
-    exists for the combined problem.
+  obstacle: 'The joint optimization over unit-modulus-constrained variables and power
+    variables is non-convex: the unit-modulus constraint defines a non-convex manifold
+    (the complex circle raised to N dimensions), and the fractional objective layers
+    a ratio structure on top, so no known polynomial-time global solver exists for
+    the combined problem.
 
     '
-  transformation: 'Decompose the joint problem into two sub-problems via alternating optimization. For
-    the unit-modulus block, construct a surrogate upper bound using λ_max of the coupling matrix (SFP/majorization-minimization)
-    yielding a closed-form phase-alignment update, or apply Polak-Ribière-Polyak conjugate gradient with
-    a second-order Taylor step-size approximation. For the power block, apply fractional programming.
-    Iterate until the objective change falls below a threshold.
+  transformation: 'Decompose the joint problem into two sub-problems via alternating
+    optimization. For the unit-modulus block, construct a surrogate upper bound using
+    λ_max of the coupling matrix (SFP/majorization-minimization) yielding a closed-form
+    phase-alignment update, or apply Polak-Ribière-Polyak conjugate gradient with
+    a second-order Taylor step-size approximation. For the power block, apply fractional
+    programming. Iterate until the objective change falls below a threshold.
 
     '
-  invariant_exploited: 'The fractional objective is upper-bounded on the compact feasible set, and each
-    alternating sub-step is provably non-decreasing (the surrogate upper-bounds the true objective, is
-    tight at the current iterate, and matches its gradient), so the monotone convergence theorem guarantees
-    convergence to a stationary point without requiring convexity of the feasible set.
+  invariant_exploited: 'The fractional objective is upper-bounded on the compact feasible
+    set, and each alternating sub-step is provably non-decreasing (the surrogate upper-bounds
+    the true objective, is tight at the current iterate, and matches its gradient),
+    so the monotone convergence theorem guarantees convergence to a stationary point
+    without requiring convexity of the feasible set.
 
     '
-  cost_paid: 'Each SFP sub-step requires computing λ_max of an N²×N² Hermitian matrix (O(N⁶) worst-case
-    eigenvalue computation, or O(N⁴) via power iteration); each conjugate-gradient sub-step requires O(N²)
-    per iteration for the matrix-vector product. The alternating loop adds an outer iteration count. Perfect
-    channel-state information is assumed, which carries estimation overhead. The method converges only
-    to a stationary point, not a global optimum.
+  cost_paid: 'Each SFP sub-step requires computing λ_max of an N²×N² Hermitian matrix
+    (O(N⁶) worst-case eigenvalue computation, or O(N⁴) via power iteration); each
+    conjugate-gradient sub-step requires O(N²) per iteration for the matrix-vector
+    product. The alternating loop adds an outer iteration count. Perfect channel-state
+    information is assumed, which carries estimation overhead. The method converges
+    only to a stationary point, not a global optimum.
 
     '
   preconditions:
-  - The coupling matrix A must be Hermitian so that λ_max is real and the surrogate bound yᴴAy ≤ 2Re(yᴴAx)
-    − xᴴMx is valid
-  - The feasible set must be non-empty and compact (unit-modulus constraint is compact; power constraint
-    defines a bounded set)
-  - The fractional objective must be expressible as a ratio where the numerator is a quadratic form in
-    the unit-modulus variables and the denominator is affine in the power variables
+  - The coupling matrix A must be Hermitian so that λ_max is real and the surrogate
+    bound yᴴAy ≤ 2Re(yᴴAx) − xᴴMx is valid
+  - The feasible set must be non-empty and compact (unit-modulus constraint is compact;
+    power constraint defines a bounded set)
+  - The fractional objective must be expressible as a ratio where the numerator is
+    a quadratic form in the unit-modulus variables and the denominator is affine in
+    the power variables
   failure_modes:
-  - If the surrogate function violates the upper-bounding, tightness, or gradient-matching conditions,
-    SFP loses monotonicity and may diverge or stall at a non-stationary point
-  - If z₁ < 0 or z₂ ≤ 0 in the conjugate-gradient step-size formula, the closed-form step is not a descent
-    direction, requiring fallback to line search and losing the O(1) step-size computation advantage
-  - If the direct path between source and destination is not negligible, the quadratic-form signal model
-    is misspecified and the entire optimization framework requires reformulation
-  - The method finds only a local stationary point; multiple restarts or global optimization techniques
-    are needed to approach the global optimum, with no guarantee of finding it
+  - If the surrogate function violates the upper-bounding, tightness, or gradient-matching
+    conditions, SFP loses monotonicity and may diverge or stall at a non-stationary
+    point
+  - If z₁ < 0 or z₂ ≤ 0 in the conjugate-gradient step-size formula, the closed-form
+    step is not a descent direction, requiring fallback to line search and losing
+    the O(1) step-size computation advantage
+  - If the direct path between source and destination is not negligible, the quadratic-form
+    signal model is misspecified and the entire optimization framework requires reformulation
+  - The method finds only a local stationary point; multiple restarts or global optimization
+    techniques are needed to approach the global optimum, with no guarantee of finding
+    it
 sources:
 - id: ARXIV-1810.06934
   title: Reconfigurable Intelligent Surfaces for Energy Efficiency in Wireless Communication
@@ -193,6 +217,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

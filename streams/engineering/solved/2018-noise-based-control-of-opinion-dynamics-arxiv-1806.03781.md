@@ -12,130 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 173ce9c41335bb9565332a9cda6ee70261d52fe3f50ecd7e3c548cca9aad64da
-one_sentence_insight: Injecting bounded noise into just a fraction of agents in a bounded-confidence opinion
-  system guarantees almost-sure quasi-consensus in finite time when noise amplitude stays below a critical
-  threshold tied to the confidence bound.
-the_trick: The noise amplitude is kept strictly bounded—δ ≤ ε for a single controlled agent or δ ≤ ε/2
-  for multiple controlled agents—so noise can nudge disconnected opinion clusters toward each other without
-  ever pushing them past the confidence boundary and shattering an already-formed consensus. A constructive
-  noise protocol (positive push on one cluster, negative on the other) monotonically shrinks inter-cluster
-  distances, and induction on group size plus a Borel-Cantelli argument proves that the probability of
-  never reaching consensus is zero.
-counterfactual: Without the bounded-noise constraint, if noise has a positive probability of exceeding
-  ε/2 (for multiple controlled agents), large kicks permanently shatter any emerging agreement and quasi-consensus
-  is almost surely impossible. The cluster-merging argument also fails if the noise distribution lacks
-  mass on either the positive or negative side, because one cluster cannot be pushed toward the other.
+one_sentence_insight: Injecting bounded noise into just a fraction of agents in a
+  bounded-confidence opinion system guarantees almost-sure quasi-consensus in finite
+  time when noise amplitude stays below a critical threshold tied to the confidence
+  bound.
+the_trick: The noise amplitude is kept strictly bounded—δ ≤ ε for a single controlled
+  agent or δ ≤ ε/2 for multiple controlled agents—so noise can nudge disconnected
+  opinion clusters toward each other without ever pushing them past the confidence
+  boundary and shattering an already-formed consensus. A constructive noise protocol
+  (positive push on one cluster, negative on the other) monotonically shrinks inter-cluster
+  distances, and induction on group size plus a Borel-Cantelli argument proves that
+  the probability of never reaching consensus is zero.
+counterfactual: Without the bounded-noise constraint, if noise has a positive probability
+  of exceeding ε/2 (for multiple controlled agents), large kicks permanently shatter
+  any emerging agreement and quasi-consensus is almost surely impossible. The cluster-merging
+  argument also fails if the noise distribution lacks mass on either the positive
+  or negative side, because one cluster cannot be pushed toward the other.
 enabling_conditions:
 - Noise amplitude must be bounded by δ ≤ ε (single agent) or δ ≤ ε/2 (multiple agents)
-- Noise must have a minimum positive probability of draws in both positive and negative directions
+- Noise must have a minimum positive probability of draws in both positive and negative
+  directions
 - Only a subset of agents needs to be controlled; full state knowledge is not required
 - Opinions are clipped to a bounded domain [0,1]
 problem_structure:
-  objects: A population of n agents with scalar opinions in [0,1], a bounded-confidence (Hegselmann-Krause)
-    update rule with threshold ε, and a designated subset S of agents receiving bounded i.i.d. or independent
-    additive noise ξ_i(t).
-  unknown: The critical noise amplitude threshold (δ ≤ ε for one agent, δ ≤ ε/2 for multiple) that is
-    both sufficient and necessary for almost-sure finite-time quasi-consensus from any initial opinion
-    configuration.
-  constraints: Noise amplitude must remain bounded (δ ≤ ε or δ ≤ ε/2); noise must have positive probability
-    mass in both directions; only a subset of agents is controlled; opinions are clipped to [0,1]; confidence
-    threshold ε is fixed and known.
-  objective: Prove that quasi-consensus (maximum pairwise opinion distance ≤ ε forever) is achieved almost
-    surely in finite time, and identify the tight critical noise threshold separating guaranteed consensus
-    from impossibility.
-  regime: Finite agent populations of arbitrary size n, arbitrary initial opinion configurations, with
-    noise injected at every time step into a fixed subset of agents; the regime is non-asymptotic (finite-time,
-    almost-sure convergence).
-  invariants: Once the maximum pairwise spread d_V(t) ≤ ε at some finite time T, all agents share the
-    same neighbor set, and the next-step spread is bounded by 2δ ≤ ε, preserving quasi-consensus for all
-    future time. Inter-cluster distances shrink monotonically under the constructive noise protocol by
-    at least a/n per step.
+  objects: A population of n agents with scalar opinions in [0,1], a bounded-confidence
+    (Hegselmann-Krause) update rule with threshold ε, and a designated subset S of
+    agents receiving bounded i.i.d. or independent additive noise ξ_i(t).
+  unknown: The critical noise amplitude threshold (δ ≤ ε for one agent, δ ≤ ε/2 for
+    multiple) that is both sufficient and necessary for almost-sure finite-time quasi-consensus
+    from any initial opinion configuration.
+  constraints: Noise amplitude must remain bounded (δ ≤ ε or δ ≤ ε/2); noise must
+    have positive probability mass in both directions; only a subset of agents is
+    controlled; opinions are clipped to [0,1]; confidence threshold ε is fixed and
+    known.
+  objective: Prove that quasi-consensus (maximum pairwise opinion distance ≤ ε forever)
+    is achieved almost surely in finite time, and identify the tight critical noise
+    threshold separating guaranteed consensus from impossibility.
+  regime: Finite agent populations of arbitrary size n, arbitrary initial opinion
+    configurations, with noise injected at every time step into a fixed subset of
+    agents; the regime is non-asymptotic (finite-time, almost-sure convergence).
+  invariants: Once the maximum pairwise spread d_V(t) ≤ ε at some finite time T, all
+    agents share the same neighbor set, and the next-step spread is bounded by 2δ
+    ≤ ε, preserving quasi-consensus for all future time. Inter-cluster distances shrink
+    monotonically under the constructive noise protocol by at least a/n per step.
 failed_attempts:
 - approach: Su et al. single-agent noise scheme
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The scheme was limited to a single controlled agent and required the initial opinion
-    state to be assumed a priori; the effective noise strength depended on group size and became vanishingly
-    small as the group grew, making it impractical for large systems.
+  why_it_failed: The scheme was limited to a single controlled agent and required
+    the initial opinion state to be assumed a priori; the effective noise strength
+    depended on group size and became vanishingly small as the group grew, making
+    it impractical for large systems.
   span: s:006
 - approach: Universal noise injection on all agents
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Most prior noisy opinion models added noise to all agents, which is unrealistic for controlling
-    large-scale social systems where exerting control over every individual is infeasible at scale.
+  why_it_failed: Most prior noisy opinion models added noise to all agents, which
+    is unrealistic for controlling large-scale social systems where exerting control
+    over every individual is infeasible at scale.
   span: s:006
 - approach: Single-agent mathematical analysis framework
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The mathematical approach used in the single-agent analysis was inadequate for generalizing
-    to multiple controlled agents or arbitrary initial conditions, lacking a proof framework that works
-    for any fraction of controlled agents and yields explicit critical noise thresholds.
+  why_it_failed: The mathematical approach used in the single-agent analysis was inadequate
+    for generalizing to multiple controlled agents or arbitrary initial conditions,
+    lacking a proof framework that works for any fraction of controlled agents and
+    yields explicit critical noise thresholds.
   span: s:006
 operator_interface:
   requires:
-  - A bounded-confidence interaction topology where agents average only neighbors within a fixed threshold
-    ε
-  - A controllable subset S of agents that can receive bounded i.i.d. or independent noise
+  - A bounded-confidence interaction topology where agents average only neighbors
+    within a fixed threshold ε
+  - A controllable subset S of agents that can receive bounded i.i.d. or independent
+    noise
   - Noise amplitude δ strictly bounded by ε (single agent) or ε/2 (multiple agents)
-  - Noise distribution with positive mass on both positive and negative directions (minimum probability
-    p > 0)
+  - Noise distribution with positive mass on both positive and negative directions
+    (minimum probability p > 0)
   produces:
-  - Almost-sure finite-time quasi-consensus (max pairwise distance ≤ ε) from any initial configuration
-  - Tight critical noise thresholds δ ≤ ε or δ ≤ ε/2 separating guaranteed convergence from impossibility
+  - Almost-sure finite-time quasi-consensus (max pairwise distance ≤ ε) from any initial
+    configuration
+  - Tight critical noise thresholds δ ≤ ε or δ ≤ ε/2 separating guaranteed convergence
+    from impossibility
   conflicts_with:
-  - Noise amplitude exceeding ε/2 with probability bounded below by a positive constant (shatters consensus)
-  - Noise distribution lacking mass on either the positive or negative side (cluster-merging argument
-    fails)
-  - Systems where the confidence threshold ε is unbounded or state-dependent without a known upper bound
+  - Noise amplitude exceeding ε/2 with probability bounded below by a positive constant
+    (shatters consensus)
+  - Noise distribution lacking mass on either the positive or negative side (cluster-merging
+    argument fails)
+  - Systems where the confidence threshold ε is unbounded or state-dependent without
+    a known upper bound
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Injecting bounded-amplitude stochastic perturbations into a controllable subset of a
-    bounded-confidence interacting-agent system drives almost-sure finite-time quasi-consensus, provided
-    the noise amplitude stays below a critical threshold tied to the interaction radius.
+  abstract_form: 'Injecting bounded-amplitude stochastic perturbations into a controllable
+    subset of a bounded-confidence interacting-agent system drives almost-sure finite-time
+    quasi-consensus, provided the noise amplitude stays below a critical threshold
+    tied to the interaction radius.
 
     '
-  before_state: 'A population of interacting agents whose opinions are partitioned into disconnected clusters,
-    each cluster internally coherent but separated by gaps exceeding the confidence threshold ε, with
-    no mechanism to bridge the gaps.
+  before_state: 'A population of interacting agents whose opinions are partitioned
+    into disconnected clusters, each cluster internally coherent but separated by
+    gaps exceeding the confidence threshold ε, with no mechanism to bridge the gaps.
 
     '
-  obstacle: 'Disconnected clusters cannot interact because inter-cluster distances exceed the confidence
-    bound ε; deterministic control requires full state knowledge of every agent, which is infeasible at
-    scale; prior noise-based approaches were limited to a single controlled agent with vanishing noise
-    strength as system size grew.
+  obstacle: 'Disconnected clusters cannot interact because inter-cluster distances
+    exceed the confidence bound ε; deterministic control requires full state knowledge
+    of every agent, which is infeasible at scale; prior noise-based approaches were
+    limited to a single controlled agent with vanishing noise strength as system size
+    grew.
 
     '
-  transformation: 'Apply bounded i.i.d. (amplitude δ ≤ ε for one agent, δ ≤ ε/2 for multiple) or independent
-    (amplitude δ with minimum bidirectional probability p) noise to a subset S of agents. Use a constructive
-    protocol that monotonically shrinks inter-cluster distances by at least a fixed amount per step, then
-    invoke induction on subgroup size and a Borel-Cantelli argument to prove that the probability of never
-    reaching consensus is zero.
+  transformation: 'Apply bounded i.i.d. (amplitude δ ≤ ε for one agent, δ ≤ ε/2 for
+    multiple) or independent (amplitude δ with minimum bidirectional probability p)
+    noise to a subset S of agents. Use a constructive protocol that monotonically
+    shrinks inter-cluster distances by at least a fixed amount per step, then invoke
+    induction on subgroup size and a Borel-Cantelli argument to prove that the probability
+    of never reaching consensus is zero.
 
     '
-  invariant_exploited: 'Once the maximum pairwise distance drops to ≤ ε, all agents share the same neighbor
-    set, and the next-step spread is bounded by 2δ ≤ ε, making quasi-consensus a self-preserving absorbing
-    condition—noise small enough to bridge gaps is also small enough to never break an existing consensus.
+  invariant_exploited: 'Once the maximum pairwise distance drops to ≤ ε, all agents
+    share the same neighbor set, and the next-step spread is bounded by 2δ ≤ ε, making
+    quasi-consensus a self-preserving absorbing condition—noise small enough to bridge
+    gaps is also small enough to never break an existing consensus.
 
     '
-  cost_paid: 'Only a fraction of agents need to be controlled (as few as one), but the noise amplitude
-    is capped at ε or ε/2, limiting the rate of cluster merging to O(a/n) per step; the proof requires
-    induction on group size and does not yield tight convergence-time bounds.
+  cost_paid: 'Only a fraction of agents need to be controlled (as few as one), but
+    the noise amplitude is capped at ε or ε/2, limiting the rate of cluster merging
+    to O(a/n) per step; the proof requires induction on group size and does not yield
+    tight convergence-time bounds.
 
     '
   preconditions:
   - Bounded-confidence interaction rule with a fixed, known confidence threshold ε
   - Noise amplitude strictly bounded (δ ≤ ε single-agent, δ ≤ ε/2 multi-agent)
-  - Noise distribution has positive probability mass in both positive and negative directions
+  - Noise distribution has positive probability mass in both positive and negative
+    directions
   - Opinions are clipped to a bounded domain (e.g., [0,1])
   failure_modes:
-  - Noise amplitude exceeds ε/2 with probability bounded below by q > 0, making quasi-consensus almost
-    surely impossible
-  - Noise distribution lacks mass on one side (e.g., only positive), preventing bidirectional cluster
-    merging
-  - Confidence threshold ε is unbounded or time-varying without a known upper bound, invalidating the
-    absorbing-condition argument
-  - Non-Gaussian or heavy-tailed noise sources may produce reentrance effects where consensus forms then
-    dissolves
+  - Noise amplitude exceeds ε/2 with probability bounded below by q > 0, making quasi-consensus
+    almost surely impossible
+  - Noise distribution lacks mass on one side (e.g., only positive), preventing bidirectional
+    cluster merging
+  - Confidence threshold ε is unbounded or time-varying without a known upper bound,
+    invalidating the absorbing-condition argument
+  - Non-Gaussian or heavy-tailed noise sources may produce reentrance effects where
+    consensus forms then dissolves
 sources:
 - id: ARXIV-1806.03781
   title: Noise-based control of opinion dynamics
@@ -184,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

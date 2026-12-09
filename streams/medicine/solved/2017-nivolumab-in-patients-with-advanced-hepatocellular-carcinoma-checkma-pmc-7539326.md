@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-7539326
 kind: solved_problem
-title: 'Nivolumab in patients with advanced hepatocellular carcinoma (CheckMate 040): an open-label, non-comparative,
-  phase 1/2 dose escalation and expansion trial'
+title: 'Nivolumab in patients with advanced hepatocellular carcinoma (CheckMate 040):
+  an open-label, non-comparative, phase 1/2 dose escalation and expansion trial'
 year: 2017
 streams:
 - medicine
@@ -13,143 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: be4418bf1d2e8d25bf0a012b22be0abebdeeaf4af83fbed6f36556d9c5b15b8d
-one_sentence_insight: Nivolumab, a PD-1 checkpoint-blocking antibody, restored suppressed T-cell antitumour
-  activity and achieved a 20% objective response rate in heavily pretreated advanced hepatocellular carcinoma
-  patients.
-the_trick: Rather than attacking the tumour directly with a kinase inhibitor, nivolumab removes the PD-1/PD-L1
-  immune checkpoint brake on effector T cells already infiltrating the tumour microenvironment. This exploits
-  the biological observation that tumour-infiltrating lymphocytes expressing PD-1 are present in hepatocellular
-  carcinoma lesions and correlate with outcome, providing a ready-made substrate for immune reactivation.
-counterfactual: Without checkpoint blockade, patients who progressed on sorafenib had only regorafenib
-  as a second-line option, yielding a median overall survival of 10.6 months versus 7.8 months for placebo
-  — a modest gain that left most therapeutic potential unrealised. The immunosuppressive tumour microenvironment
-  would remain unaddressed by any kinase-targeted strategy alone.
+one_sentence_insight: Nivolumab, a PD-1 checkpoint-blocking antibody, restored suppressed
+  T-cell antitumour activity and achieved a 20% objective response rate in heavily
+  pretreated advanced hepatocellular carcinoma patients.
+the_trick: Rather than attacking the tumour directly with a kinase inhibitor, nivolumab
+  removes the PD-1/PD-L1 immune checkpoint brake on effector T cells already infiltrating
+  the tumour microenvironment. This exploits the biological observation that tumour-infiltrating
+  lymphocytes expressing PD-1 are present in hepatocellular carcinoma lesions and
+  correlate with outcome, providing a ready-made substrate for immune reactivation.
+counterfactual: Without checkpoint blockade, patients who progressed on sorafenib
+  had only regorafenib as a second-line option, yielding a median overall survival
+  of 10.6 months versus 7.8 months for placebo — a modest gain that left most therapeutic
+  potential unrealised. The immunosuppressive tumour microenvironment would remain
+  unaddressed by any kinase-targeted strategy alone.
 enabling_conditions:
-- Tumour-infiltrating lymphocytes expressing PD-1 are present in hepatocellular carcinoma lesions and
-  correlate with clinical outcome
-- No maximum tolerated dose was reached in dose escalation (0.1–10 mg/kg), establishing a wide safety
-  margin for checkpoint blockade
-- Patients with chronic viral hepatitis (HCV, HBV) could be safely enrolled, closing a critical knowledge
-  gap left by prior PD-1 inhibitor trials
-- Efficacy was demonstrated across all aetiological subgroups (uninfected, HCV, HBV) and regardless of
-  prior sorafenib exposure
+- Tumour-infiltrating lymphocytes expressing PD-1 are present in hepatocellular carcinoma
+  lesions and correlate with clinical outcome
+- No maximum tolerated dose was reached in dose escalation (0.1–10 mg/kg), establishing
+  a wide safety margin for checkpoint blockade
+- Patients with chronic viral hepatitis (HCV, HBV) could be safely enrolled, closing
+  a critical knowledge gap left by prior PD-1 inhibitor trials
+- Efficacy was demonstrated across all aetiological subgroups (uninfected, HCV, HBV)
+  and regardless of prior sorafenib exposure
 problem_structure:
-  objects: Effector T cells bearing PD-1 receptors, hepatocellular carcinoma cells expressing PD-L1, and
-    the PD-1/PD-L1 checkpoint interaction that suppresses antitumour immunity in the tumour microenvironment.
-  unknown: The objective response rate (tumour shrinkage proportion) and safety profile of PD-1 checkpoint
-    blockade in a heavily pretreated, virally infected, advanced hepatocellular carcinoma population.
-  constraints: Patients must have Child-Pugh A (or A/B7 in escalation) liver function and ECOG performance
-    status 0 or 1; chronic viral hepatitis patients had been excluded from all prior PD-1 inhibitor studies;
-    no randomised comparator arm exists in this phase 1/2 design.
-  objective: Establish a safe dose and demonstrate a clinically meaningful objective response rate for
-    nivolumab monotherapy in advanced hepatocellular carcinoma after failure of standard kinase-inhibitor
-    therapy.
-  regime: Phase 1/2 dose-escalation and expansion in heavily pretreated advanced hepatocellular carcinoma
-    (77% prior sorafenib, 71% extrahepatic metastases, 40% vascular invasion), a population with very
-    poor prognosis under existing therapies.
-  invariants: The PD-1/PD-L1 checkpoint interaction is conserved across aetiological subgroups (viral
-    and non-viral); T-cell infiltration into hepatocellular carcinoma lesions is a persistent biological
-    feature independent of prior sorafenib treatment; the manageable safety profile of checkpoint blockade
-    is consistent across dose levels and patient subgroups.
+  objects: Effector T cells bearing PD-1 receptors, hepatocellular carcinoma cells
+    expressing PD-L1, and the PD-1/PD-L1 checkpoint interaction that suppresses antitumour
+    immunity in the tumour microenvironment.
+  unknown: The objective response rate (tumour shrinkage proportion) and safety profile
+    of PD-1 checkpoint blockade in a heavily pretreated, virally infected, advanced
+    hepatocellular carcinoma population.
+  constraints: Patients must have Child-Pugh A (or A/B7 in escalation) liver function
+    and ECOG performance status 0 or 1; chronic viral hepatitis patients had been
+    excluded from all prior PD-1 inhibitor studies; no randomised comparator arm exists
+    in this phase 1/2 design.
+  objective: Establish a safe dose and demonstrate a clinically meaningful objective
+    response rate for nivolumab monotherapy in advanced hepatocellular carcinoma after
+    failure of standard kinase-inhibitor therapy.
+  regime: Phase 1/2 dose-escalation and expansion in heavily pretreated advanced hepatocellular
+    carcinoma (77% prior sorafenib, 71% extrahepatic metastases, 40% vascular invasion),
+    a population with very poor prognosis under existing therapies.
+  invariants: The PD-1/PD-L1 checkpoint interaction is conserved across aetiological
+    subgroups (viral and non-viral); T-cell infiltration into hepatocellular carcinoma
+    lesions is a persistent biological feature independent of prior sorafenib treatment;
+    the manageable safety profile of checkpoint blockade is consistent across dose
+    levels and patient subgroups.
 failed_attempts:
 - approach: Sorafenib (multikinase inhibitor, first-line)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Sorafenib targeted tumour-intrinsic kinase signalling pathways but did not address the
-    immunosuppressive tumour microenvironment, yielding only a 2–3% objective response rate and a median
-    overall survival benefit of less than 3 months over placebo (HR 0.69, 95% CI 0.55–0.87).
+  why_it_failed: Sorafenib targeted tumour-intrinsic kinase signalling pathways but
+    did not address the immunosuppressive tumour microenvironment, yielding only a
+    2–3% objective response rate and a median overall survival benefit of less than
+    3 months over placebo (HR 0.69, 95% CI 0.55–0.87).
   span: s:005
 - approach: Regorafenib (multikinase inhibitor, second-line after sorafenib)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Regorafenib, like sorafenib, was a multikinase inhibitor that failed to engage the immune
-    system, producing only a 7% objective response rate and a median overall survival of 10.6 months versus
-    7.8 months for placebo — a modest gain that left most therapeutic potential unrealised.
+  why_it_failed: Regorafenib, like sorafenib, was a multikinase inhibitor that failed
+    to engage the immune system, producing only a 7% objective response rate and a
+    median overall survival of 10.6 months versus 7.8 months for placebo — a modest
+    gain that left most therapeutic potential unrealised.
   span: s:005
 - approach: Prior PD-1 inhibitor studies (CTLA-4 and PD-1 axis)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: All previous studies of PD-1 inhibitors had excluded patients with chronic viral hepatitis,
-    leaving a critical knowledge gap about safety and efficacy in the large population of virus-associated
-    hepatocellular carcinoma patients, and hepatic safety events with CTLA-4 inhibitors in virally infected
-    patients had already been reported.
+  why_it_failed: All previous studies of PD-1 inhibitors had excluded patients with
+    chronic viral hepatitis, leaving a critical knowledge gap about safety and efficacy
+    in the large population of virus-associated hepatocellular carcinoma patients,
+    and hepatic safety events with CTLA-4 inhibitors in virally infected patients
+    had already been reported.
   span: s:032
 operator_interface:
   requires:
-  - A pre-existing suppressed-but-present effector population within the target system (i.e., the substrate
-    for reactivation must already be in situ)
-  - A specific molecular brake identifiable and targetable by a high-affinity binder on the effector surface
-  - A dose-escalation safety envelope established before expansion to a therapeutic dose
-  - Target-system functional capacity within acceptable bounds (e.g., organ-function score restriction)
+  - A pre-existing suppressed-but-present effector population within the target system
+    (i.e., the substrate for reactivation must already be in situ)
+  - A specific molecular brake identifiable and targetable by a high-affinity binder
+    on the effector surface
+  - A dose-escalation safety envelope established before expansion to a therapeutic
+    dose
+  - Target-system functional capacity within acceptable bounds (e.g., organ-function
+    score restriction)
   produces:
-  - Restored effector activity with durable response kinetics (median duration of response ≫ treatment
-    cycle length)
-  - Response rates substantially exceeding the prior best targeted-agent ceiling (≈7–10× improvement)
+  - Restored effector activity with durable response kinetics (median duration of
+    response ≫ treatment cycle length)
+  - Response rates substantially exceeding the prior best targeted-agent ceiling (≈7–10×
+    improvement)
   - Efficacy robust across identified aetiological subgroups and prior-treatment strata
   - Manageable safety profile with preserved quality-of-life metrics
   conflicts_with:
-  - Systems where the effector population is absent or negligible (no substrate to reactivate)
-  - Systems where the brake is not the dominant suppressive mechanism (redundant or parallel suppression
-    pathways)
-  - Target-system functional capacity below the inclusion threshold (e.g., severe organ dysfunction)
-  - Biomarker-based patient selection using the wrong compartment's expression level (e.g., tumour-cell
-    rather than effector-cell marker)
+  - Systems where the effector population is absent or negligible (no substrate to
+    reactivate)
+  - Systems where the brake is not the dominant suppressive mechanism (redundant or
+    parallel suppression pathways)
+  - Target-system functional capacity below the inclusion threshold (e.g., severe
+    organ dysfunction)
+  - Biomarker-based patient selection using the wrong compartment's expression level
+    (e.g., tumour-cell rather than effector-cell marker)
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively remove a specific inhibitory interaction on an already-present but suppressed
-    effector population, thereby restoring its intrinsic activity without directly targeting the obstacle
-    system itself.
+  abstract_form: 'Selectively remove a specific inhibitory interaction on an already-present
+    but suppressed effector population, thereby restoring its intrinsic activity without
+    directly targeting the obstacle system itself.
 
     '
-  before_state: 'An obstacle system (e.g., a proliferating or adversarial structure) maintains control
-    over a domain by engaging a specific inhibitory receptor–ligand pair that suppresses an already-infiltrated
-    effector population, rendering it functionally inert despite physical presence.
+  before_state: 'An obstacle system (e.g., a proliferating or adversarial structure)
+    maintains control over a domain by engaging a specific inhibitory receptor–ligand
+    pair that suppresses an already-infiltrated effector population, rendering it
+    functionally inert despite physical presence.
 
     '
-  obstacle: 'The effector population is present within the target domain but held in a suppressed state
-    by a single dominant inhibitory checkpoint interaction; prior strategies that attacked the obstacle
-    system directly (e.g., via kinase inhibition) achieved only marginal disruption (2–3% structural response)
-    because they did not address the immunosuppressive microenvironment maintaining effector quiescence.
+  obstacle: 'The effector population is present within the target domain but held
+    in a suppressed state by a single dominant inhibitory checkpoint interaction;
+    prior strategies that attacked the obstacle system directly (e.g., via kinase
+    inhibition) achieved only marginal disruption (2–3% structural response) because
+    they did not address the immunosuppressive microenvironment maintaining effector
+    quiescence.
 
     '
-  transformation: 'Apply a high-affinity binder (monoclonal antibody) that selectively occupies the inhibitory
-    receptor on the effector surface, sterically blocking its engagement with the cognate ligand on the
-    obstacle system, thereby releasing the effector from its suppressed state and restoring intrinsic
-    activity.
+  transformation: 'Apply a high-affinity binder (monoclonal antibody) that selectively
+    occupies the inhibitory receptor on the effector surface, sterically blocking
+    its engagement with the cognate ligand on the obstacle system, thereby releasing
+    the effector from its suppressed state and restoring intrinsic activity.
 
     '
-  invariant_exploited: 'The effector population is already physically present within the target domain
-    but functionally silenced by a single, identifiable, and targetable inhibitory interaction — the substrate
-    for reactivation pre-exists; only the brake must be removed, not the effector manufactured de novo.
+  invariant_exploited: 'The effector population is already physically present within
+    the target domain but functionally silenced by a single, identifiable, and targetable
+    inhibitory interaction — the substrate for reactivation pre-exists; only the brake
+    must be removed, not the effector manufactured de novo.
 
     '
-  cost_paid: 'Loss of the inhibitory checkpoint''s physiological homeostatic function (e.g., peripheral
-    tolerance), leading to immune-related adverse events in approximately 19% of patients at grade 3/4
-    severity; requirement for dose-escalation phase to establish a safe therapeutic window before expansion;
-    restriction to patients with adequate organ function (e.g., Child-Pugh A) and good performance status
+  cost_paid: 'Loss of the inhibitory checkpoint''s physiological homeostatic function
+    (e.g., peripheral tolerance), leading to immune-related adverse events in approximately
+    19% of patients at grade 3/4 severity; requirement for dose-escalation phase to
+    establish a safe therapeutic window before expansion; restriction to patients
+    with adequate organ function (e.g., Child-Pugh A) and good performance status
     (ECOG 0–1), limiting generalisability.
 
     '
   preconditions:
-  - Effector population is already present within the target domain (infiltration confirmed)
-  - The dominant inhibitory mechanism is a single identifiable receptor–ligand pair targetable by a specific
-    binder
-  - Target-system functional capacity is within acceptable bounds to tolerate restored effector activity
-  - Prior direct-attack strategies have demonstrated a low response ceiling, indicating the bottleneck
-    is suppression rather than absence of effectors
+  - Effector population is already present within the target domain (infiltration
+    confirmed)
+  - The dominant inhibitory mechanism is a single identifiable receptor–ligand pair
+    targetable by a specific binder
+  - Target-system functional capacity is within acceptable bounds to tolerate restored
+    effector activity
+  - Prior direct-attack strategies have demonstrated a low response ceiling, indicating
+    the bottleneck is suppression rather than absence of effectors
   failure_modes:
-  - Effector population is absent or negligible within the target domain (no substrate to reactivate)
-  - Suppression is maintained by redundant or parallel inhibitory pathways, so removing one checkpoint
-    is insufficient
-  - Target-system functional capacity is too degraded to tolerate restored effector activity (e.g., severe
-    organ dysfunction)
-  - The wrong compartment's biomarker is used for patient selection (e.g., obstacle-cell rather than effector-cell
-    marker expression does not predict response)
-  - The inhibitory interaction is not the rate-limiting suppressive mechanism in a given context
+  - Effector population is absent or negligible within the target domain (no substrate
+    to reactivate)
+  - Suppression is maintained by redundant or parallel inhibitory pathways, so removing
+    one checkpoint is insufficient
+  - Target-system functional capacity is too degraded to tolerate restored effector
+    activity (e.g., severe organ dysfunction)
+  - The wrong compartment's biomarker is used for patient selection (e.g., obstacle-cell
+    rather than effector-cell marker expression does not predict response)
+  - The inhibitory interaction is not the rate-limiting suppressive mechanism in a
+    given context
 sources:
 - id: PMC-7539326
-  title: 'Nivolumab in patients with advanced hepatocellular carcinoma (CheckMate 040): an open-label,
-    non-comparative, phase 1/2 dose escalation and expansion trial'
+  title: 'Nivolumab in patients with advanced hepatocellular carcinoma (CheckMate
+    040): an open-label, non-comparative, phase 1/2 dose escalation and expansion
+    trial'
   url: https://doi.org/10.1016/s0140-6736(17)31046-2
 solves:
 - P-nivolumab-in-patients-with-advanced-hepatocellular-carci
@@ -191,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,137 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 63225eb56400ce7ec01a333c56287e3854e5476413cbdd76377aa8edac1bc92e
-one_sentence_insight: Fine-tuning a structure prediction network on a frame-based denoising diffusion
-  process yields a generative model that designs diverse, high-quality proteins across many tasks.
-the_trick: The authors adapt the RoseTTAFold architecture into a diffusion model by representing each
-  residue as a rigid frame (Cα coordinate plus N-Cα-C orientation) and training the network to reverse
-  a gradual noising process via mean-squared error loss between predicted and true frames. Crucially,
-  this MSE loss is sensitive to the global coordinate frame, which is essential when starting generation
-  from purely random frames, unlike the frame-aligned equivariant loss used in structure prediction.
-counterfactual: Without the frame-sensitive MSE loss, substituting the FAPE loss (which is invariant to
-  global coordinate frame) causes the model to fail at unconditional generation because it cannot learn
-  to place residues in absolute 3D space when starting from random frames.
+one_sentence_insight: Fine-tuning a structure prediction network on a frame-based
+  denoising diffusion process yields a generative model that designs diverse, high-quality
+  proteins across many tasks.
+the_trick: The authors adapt the RoseTTAFold architecture into a diffusion model by
+  representing each residue as a rigid frame (Cα coordinate plus N-Cα-C orientation)
+  and training the network to reverse a gradual noising process via mean-squared error
+  loss between predicted and true frames. Crucially, this MSE loss is sensitive to
+  the global coordinate frame, which is essential when starting generation from purely
+  random frames, unlike the frame-aligned equivariant loss used in structure prediction.
+counterfactual: Without the frame-sensitive MSE loss, substituting the FAPE loss (which
+  is invariant to global coordinate frame) causes the model to fail at unconditional
+  generation because it cannot learn to place residues in absolute 3D space when starting
+  from random frames.
 enabling_conditions:
-- Pretrained RoseTTAFold weights provide a strong structural prior; fine-tuning from these far outperforms
-  training from scratch.
-- Self-conditioning (feeding the model its own previous denoising predictions as additional input) stabilizes
-  the reverse process and improves benchmark performance.
-- The noising process uses 3D Gaussian noise on Cα positions and Brownian motion on the rotation manifold
-  for orientations, preserving the geometric structure of the protein manifold.
-- The model's equivariance to rotation and chain relabeling naturally supports symmetric oligomer generation
-  without explicit symmetry constraints.
+- Pretrained RoseTTAFold weights provide a strong structural prior; fine-tuning from
+  these far outperforms training from scratch.
+- Self-conditioning (feeding the model its own previous denoising predictions as additional
+  input) stabilizes the reverse process and improves benchmark performance.
+- The noising process uses 3D Gaussian noise on Cα positions and Brownian motion on
+  the rotation manifold for orientations, preserving the geometric structure of the
+  protein manifold.
+- The model's equivariance to rotation and chain relabeling naturally supports symmetric
+  oligomer generation without explicit symmetry constraints.
 problem_structure:
-  objects: Protein backbone structures represented as sequences of rigid residue frames, where each frame
-    consists of a Cα coordinate in 3D space and an N-Cα-C bond orientation (a rotation matrix).
-  unknown: A mapping from random noise frames (or partial conditioning information such as motifs, symmetry
-    specifications, or interface hotspots) to a complete, physically plausible protein backbone structure.
-  constraints: Generated structures must be physically realistic (valid bond lengths, angles, packing).
-    Symmetric oligomers must respect specified point-group symmetry. Motif scaffolding must hold fixed
-    functional-site coordinates in place. The denoising process must match the forward noising distribution.
-  objective: Minimize mean-squared error between predicted residue frames and true protein structures
-    at each denoising step, so that the reverse process generates samples from the distribution of real
-    protein structures.
-  regime: Finite-length protein chains (tens to hundreds of residues) in 3D Euclidean space, operating
-    in a regime where the training distribution is drawn from the Protein Data Bank and inference starts
-    from high-noise random frames.
-  invariants: Rotation and relabeling equivariance of the network architecture. The local rigid-frame
-    geometry of each residue (Cα position and backbone orientation) is preserved throughout the denoising
-    trajectory.
+  objects: Protein backbone structures represented as sequences of rigid residue frames,
+    where each frame consists of a Cα coordinate in 3D space and an N-Cα-C bond orientation
+    (a rotation matrix).
+  unknown: A mapping from random noise frames (or partial conditioning information
+    such as motifs, symmetry specifications, or interface hotspots) to a complete,
+    physically plausible protein backbone structure.
+  constraints: Generated structures must be physically realistic (valid bond lengths,
+    angles, packing). Symmetric oligomers must respect specified point-group symmetry.
+    Motif scaffolding must hold fixed functional-site coordinates in place. The denoising
+    process must match the forward noising distribution.
+  objective: Minimize mean-squared error between predicted residue frames and true
+    protein structures at each denoising step, so that the reverse process generates
+    samples from the distribution of real protein structures.
+  regime: Finite-length protein chains (tens to hundreds of residues) in 3D Euclidean
+    space, operating in a regime where the training distribution is drawn from the
+    Protein Data Bank and inference starts from high-noise random frames.
+  invariants: Rotation and relabeling equivariance of the network architecture. The
+    local rigid-frame geometry of each residue (Cα position and backbone orientation)
+    is preserved throughout the denoising trajectory.
 failed_attempts:
-- approach: RF joint Inpainting (single-step fine-tuning of RoseTTAFold to complete backbones around input
-    functional motifs)
+- approach: RF joint Inpainting (single-step fine-tuning of RoseTTAFold to complete
+    backbones around input functional motifs)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The deterministic single-step inpainting approach fails on minimalist site descriptions
-    that do not sufficiently constrain the overall fold, and because it is deterministic it can produce
-    only a limited diversity of designs.
+  why_it_failed: The deterministic single-step inpainting approach fails on minimalist
+    site descriptions that do not sufficiently constrain the overall fold, and because
+    it is deterministic it can produce only a limited diversity of designs.
   span: s:004
-- approach: Hallucination methods (gradient-based optimization through a differentiable structure predictor)
+- approach: Hallucination methods (gradient-based optimization through a differentiable
+    structure predictor)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Hallucination methods are slow for large systems and have so far been limited to cyclic
-    symmetries, making them impractical for diverse or large-scale design tasks.
+  why_it_failed: Hallucination methods are slow for large systems and have so far
+    been limited to cyclic symmetries, making them impractical for diverse or large-scale
+    design tasks.
   span: s:030
 - approach: Previous diffusion methods for protein structure
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Earlier diffusion approaches for proteins had low accuracy, failing to generate designs
-    with atomic-level precision across a wide range of design challenges.
+  why_it_failed: Earlier diffusion approaches for proteins had low accuracy, failing
+    to generate designs with atomic-level precision across a wide range of design
+    challenges.
   span: s:030
 - approach: Rosetta-based binder design from target structural information alone
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Previous Rosetta-based binder design required testing tens of thousands of candidate
-    sequences to find successful binders, reflecting a combinatorial explosion in sequence space without
-    structural guidance.
+  why_it_failed: Previous Rosetta-based binder design required testing tens of thousands
+    of candidate sequences to find successful binders, reflecting a combinatorial
+    explosion in sequence space without structural guidance.
   span: s:031
 operator_interface:
   requires:
-  - A pretrained equivariant neural network trunk operating on frame-based representations (position +
-    orientation per element)
-  - A forward noising process defined on the target manifold (e.g., rotation group) with known reverse-step
-    schedule
-  - A frame-dependent (non-invariant) loss function sensitive to global coordinate placement
+  - A pretrained equivariant neural network trunk operating on frame-based representations
+    (position + orientation per element)
+  - A forward noising process defined on the target manifold (e.g., rotation group)
+    with known reverse-step schedule
+  - A frame-dependent (non-invariant) loss function sensitive to global coordinate
+    placement
   produces:
-  - Diverse samples from the learned distribution of valid structured objects, conditioned on optional
-    auxiliary constraints (partial coordinates, symmetry group, interface hotspots)
-  - Atomic-accuracy structural predictions with equivariance to global rotation and chain relabeling
+  - Diverse samples from the learned distribution of valid structured objects, conditioned
+    on optional auxiliary constraints (partial coordinates, symmetry group, interface
+    hotspots)
+  - Atomic-accuracy structural predictions with equivariance to global rotation and
+    chain relabeling
   conflicts_with:
-  - Tasks requiring a frame-invariant loss (e.g., FAPE) because invariance to global coordinate frame
-    prevents learning from purely random initial frames
-  - Design tasks needing task-specific fine-tuning when zero-shot generalization is insufficient (e.g.,
-    catalytic-site scaffolding, binder-targeting)
+  - Tasks requiring a frame-invariant loss (e.g., FAPE) because invariance to global
+    coordinate frame prevents learning from purely random initial frames
+  - Design tasks needing task-specific fine-tuning when zero-shot generalization is
+    insufficient (e.g., catalytic-site scaffolding, binder-targeting)
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'A pretrained equivariant denoising network is fine-tuned to iteratively reverse a manifold-valued
-    noising process, amortizing expensive search over a structured output space into a single learned
-    generative trajectory that produces diverse, constraint-conditioned samples.
+  abstract_form: 'A pretrained equivariant denoising network is fine-tuned to iteratively
+    reverse a manifold-valued noising process, amortizing expensive search over a
+    structured output space into a single learned generative trajectory that produces
+    diverse, constraint-conditioned samples.
 
     '
-  before_state: 'A set of N elements each represented by a position and orientation frame, initialized
-    from a random or partially specified configuration on a product manifold (Euclidean space × rotation
-    group).
+  before_state: 'A set of N elements each represented by a position and orientation
+    frame, initialized from a random or partially specified configuration on a product
+    manifold (Euclidean space × rotation group).
 
     '
-  obstacle: 'The space of valid structured outputs is astronomically large and highly constrained; deterministic
-    single-step prediction from minimal constraints yields low diversity and poor coverage, while brute-force
-    search is computationally intractable at scale.
+  obstacle: 'The space of valid structured outputs is astronomically large and highly
+    constrained; deterministic single-step prediction from minimal constraints yields
+    low diversity and poor coverage, while brute-force search is computationally intractable
+    at scale.
 
     '
-  transformation: 'Fine-tune a pretrained equivariant trunk on a denoising objective: at each timestep,
-    perturb frames via manifold-appropriate noise (Gaussian for positions, Brownian motion on SO(3) for
-    orientations), then train the network to predict the clean frames by minimizing frame-dependent MSE
-    loss; at inference, start from pure noise and iteratively denoise over many steps, optionally conditioning
+  transformation: 'Fine-tune a pretrained equivariant trunk on a denoising objective:
+    at each timestep, perturb frames via manifold-appropriate noise (Gaussian for
+    positions, Brownian motion on SO(3) for orientations), then train the network
+    to predict the clean frames by minimizing frame-dependent MSE loss; at inference,
+    start from pure noise and iteratively denoise over many steps, optionally conditioning
     on fixed sub-regions, symmetry constraints, or interface features.
 
     '
-  invariant_exploited: 'SE(3) equivariance of the trunk ensures that generated structures respect global
-    rotation/translation symmetry and chain-permutation symmetry, so symmetry constraints imposed at initialization
-    are largely preserved throughout denoising without explicit enforcement.
+  invariant_exploited: 'SE(3) equivariance of the trunk ensures that generated structures
+    respect global rotation/translation symmetry and chain-permutation symmetry, so
+    symmetry constraints imposed at initialization are largely preserved throughout
+    denoising without explicit enforcement.
 
     '
-  cost_paid: 'Many sequential denoising steps at inference (hundreds of forward passes per sample); task-specific
-    fine-tuning required for specialized sub-tasks (binder design, catalytic scaffolding); reliance on
-    a separate sequence-design network for final amino-acid assignment; MSE loss is frame-dependent so
-    the model cannot exploit global-frame invariance that would simplify learning in prediction-only settings.
+  cost_paid: 'Many sequential denoising steps at inference (hundreds of forward passes
+    per sample); task-specific fine-tuning required for specialized sub-tasks (binder
+    design, catalytic scaffolding); reliance on a separate sequence-design network
+    for final amino-acid assignment; MSE loss is frame-dependent so the model cannot
+    exploit global-frame invariance that would simplify learning in prediction-only
+    settings.
 
     '
   preconditions:
-  - A pretrained equivariant network with frame-based representation exists and its weights transfer to
-    the denoising task
-  - A forward noising process on the target manifold is defined with a tractable reverse-step schedule
-  - The loss function is sensitive to global coordinate frame (not invariant to global rotation/translation)
-  - Training data sampled from the target distribution (e.g., known structures) is available for the noising
-    process
+  - A pretrained equivariant network with frame-based representation exists and its
+    weights transfer to the denoising task
+  - A forward noising process on the target manifold is defined with a tractable reverse-step
+    schedule
+  - The loss function is sensitive to global coordinate frame (not invariant to global
+    rotation/translation)
+  - Training data sampled from the target distribution (e.g., known structures) is
+    available for the noising process
   failure_modes:
-  - Using a frame-invariant loss (e.g., FAPE) causes failure in unconditional generation because the model
-    cannot learn to place structures in absolute coordinates from random initial frames
-  - Minimalist or underdetermined constraints without sufficient fine-tuning yield low-diversity or structurally
-    invalid outputs
-  - Tasks outside the training distribution (e.g., novel symmetry groups, non-canonical geometries) degrade
-    sample quality without task-specific fine-tuning
-  - Self-conditioning improves benchmark performance but adds sequential dependency that cannot be trivially
-    parallelized across timesteps
+  - Using a frame-invariant loss (e.g., FAPE) causes failure in unconditional generation
+    because the model cannot learn to place structures in absolute coordinates from
+    random initial frames
+  - Minimalist or underdetermined constraints without sufficient fine-tuning yield
+    low-diversity or structurally invalid outputs
+  - Tasks outside the training distribution (e.g., novel symmetry groups, non-canonical
+    geometries) degrade sample quality without task-specific fine-tuning
+  - Self-conditioning improves benchmark performance but adds sequential dependency
+    that cannot be trivially parallelized across timesteps
 sources:
 - id: PMC-10468394
   title: De novo design of protein structure and function with RFdiffusion
@@ -160,9 +182,9 @@ breaks_obstacle:
 depends_on:
 - id: W3177828909
   span: s:002
-  reason: RFdiffusion fine-tunes the RoseTTAFold structure prediction network (AlphaFold-class equivariant
-    trunk) on denoising tasks; the pretrained equivariant weights are the essential initialization that
-    makes fine-tuning succeed [s:008].
+  reason: RFdiffusion fine-tunes the RoseTTAFold structure prediction network (AlphaFold-class
+    equivariant trunk) on denoising tasks; the pretrained equivariant weights are
+    the essential initialization that makes fine-tuning succeed [s:008].
 combines_with:
 - PMC-5552202
 provenance:
@@ -194,6 +216,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

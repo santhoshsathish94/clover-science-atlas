@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-13077791
 kind: solved_problem
-title: Validation of ATR FT-IR to identify polymers of plastic marine debris, including those ingested
-  by marine organisms
+title: Validation of ATR FT-IR to identify polymers of plastic marine debris, including
+  those ingested by marine organisms
 year: 2018
 streams:
 - earth-climate
@@ -13,145 +13,169 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0d3677e026c1729cb77de1e179f6409b75ff14c23d4aea6320c1f4658a18ec45
-one_sentence_insight: ATR FT-IR spectroscopy with a seven-bin decision tree anchored on the 1377 cm⁻¹
-  methyl band and density float/sink validation reliably identifies polymer type of ingested marine plastic
-  debris without commercial spectral databases.
-the_trick: The relative intensity of a small absorption band at 1377 cm⁻¹—representing the more abundant
-  methyl group in highly branched LDPE compared to linear HDPE—serves as a diagnostic discriminator between
-  the two structural isomers that otherwise share identical major spectral features. Samples are sorted
-  into seven bins by this band's visibility, with bins 1–2 assigned HDPE and bins 6–7 assigned LDPE, while
-  ambiguous middle bins are resolved by a float/sink density test in ethanol solutions at 0.935 and 0.941
-  g/mL.
-counterfactual: Without the binning protocol and density validation, 22.3% of polyethylene samples from
-  ingested debris would remain unresolvable between HDPE and LDPE, leaving a critical gap in understanding
-  polymer-specific transport and fate in marine environments. PCA alone showed no separation between HDPE
-  and LDPE spectra, so no alternative unsupervised method could fill the gap.
+one_sentence_insight: ATR FT-IR spectroscopy with a seven-bin decision tree anchored
+  on the 1377 cm⁻¹ methyl band and density float/sink validation reliably identifies
+  polymer type of ingested marine plastic debris without commercial spectral databases.
+the_trick: The relative intensity of a small absorption band at 1377 cm⁻¹—representing
+  the more abundant methyl group in highly branched LDPE compared to linear HDPE—serves
+  as a diagnostic discriminator between the two structural isomers that otherwise
+  share identical major spectral features. Samples are sorted into seven bins by this
+  band's visibility, with bins 1–2 assigned HDPE and bins 6–7 assigned LDPE, while
+  ambiguous middle bins are resolved by a float/sink density test in ethanol solutions
+  at 0.935 and 0.941 g/mL.
+counterfactual: Without the binning protocol and density validation, 22.3% of polyethylene
+  samples from ingested debris would remain unresolvable between HDPE and LDPE, leaving
+  a critical gap in understanding polymer-specific transport and fate in marine environments.
+  PCA alone showed no separation between HDPE and LDPE spectra, so no alternative
+  unsupervised method could fill the gap.
 enabling_conditions:
-- In-house spectral library built from consumer goods with stamped resin codes and validated against NIST
-  Standard Reference Materials
-- ATR FT-IR with diamond crystal compression at ≥80 N force collecting spectra from 4000 to 450 cm⁻¹ at
-  4 cm⁻¹ resolution
-- Minimum of four matching absorption bands required for polymer identification against library and literature
-- Sample cleaning with water and cleanroom wiper before analysis, raising identifiability from 58% ± 29%
-  to 100%
-- Float/sink density test in ethanol solutions targeting 0.935 and 0.941 g/mL for ambiguous bin samples
+- In-house spectral library built from consumer goods with stamped resin codes and
+  validated against NIST Standard Reference Materials
+- ATR FT-IR with diamond crystal compression at ≥80 N force collecting spectra from
+  4000 to 450 cm⁻¹ at 4 cm⁻¹ resolution
+- Minimum of four matching absorption bands required for polymer identification against
+  library and literature
+- Sample cleaning with water and cleanroom wiper before analysis, raising identifiability
+  from 58% ± 29% to 100%
+- Float/sink density test in ethanol solutions targeting 0.935 and 0.941 g/mL for
+  ambiguous bin samples
 problem_structure:
-  objects: Polymer samples recovered from marine debris and marine organism gastrointestinal tracts, each
-    characterized by an ATR FT-IR absorption spectrum spanning 4000–450 cm⁻¹ and a bulk density value.
-  unknown: The polymer type (specifically HDPE vs. LDPE vs. LLDPE vs. PP vs. PS vs. other) for each individual
-    debris fragment, including those that have passed through digestive tracts.
-  constraints: HDPE and LDPE are structural isomers sharing the same repeating unit, functional groups,
-    and most spectral bands; they differ only in branching density, which manifests as a subtle intensity
-    difference at 1377 cm⁻¹ vs. 1368 cm⁻¹. Digestive processes may degrade or coat surfaces, reducing
-    spectral quality. Thin sheet bags consistently produce ambiguous spectra regardless of method.
-  objective: Maximize the fraction of ingested marine plastic fragments correctly assigned to their polymer
-    type using only in-house spectral libraries and simple density tests, without requiring commercial
-    spectral databases or destructive chemical analysis.
-  regime: Real-world marine debris samples of heterogeneous composition, weathering state, and biological
-    fouling, analyzed at ambient conditions with ATR contact spectroscopy on fragments ranging from microscopic
-    to macroscopic scale.
-  invariants: The methyl group branching ratio in polyethylene is an intrinsic molecular property that
-    does not change with environmental weathering or digestive processing; the density difference between
-    HDPE (~0.94 g/mL) and LDPE (~0.92 g/mL) is likewise invariant and independent of sample size or surface
-    condition.
+  objects: Polymer samples recovered from marine debris and marine organism gastrointestinal
+    tracts, each characterized by an ATR FT-IR absorption spectrum spanning 4000–450
+    cm⁻¹ and a bulk density value.
+  unknown: The polymer type (specifically HDPE vs. LDPE vs. LLDPE vs. PP vs. PS vs.
+    other) for each individual debris fragment, including those that have passed through
+    digestive tracts.
+  constraints: HDPE and LDPE are structural isomers sharing the same repeating unit,
+    functional groups, and most spectral bands; they differ only in branching density,
+    which manifests as a subtle intensity difference at 1377 cm⁻¹ vs. 1368 cm⁻¹. Digestive
+    processes may degrade or coat surfaces, reducing spectral quality. Thin sheet
+    bags consistently produce ambiguous spectra regardless of method.
+  objective: Maximize the fraction of ingested marine plastic fragments correctly
+    assigned to their polymer type using only in-house spectral libraries and simple
+    density tests, without requiring commercial spectral databases or destructive
+    chemical analysis.
+  regime: Real-world marine debris samples of heterogeneous composition, weathering
+    state, and biological fouling, analyzed at ambient conditions with ATR contact
+    spectroscopy on fragments ranging from microscopic to macroscopic scale.
+  invariants: The methyl group branching ratio in polyethylene is an intrinsic molecular
+    property that does not change with environmental weathering or digestive processing;
+    the density difference between HDPE (~0.94 g/mL) and LDPE (~0.92 g/mL) is likewise
+    invariant and independent of sample size or surface condition.
 failed_attempts:
 - approach: Thermogravimetric analysis coupled with GC/MS and pyrolysis-GC/MS
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These methods are limited to only volatile or ionizable compounds such as small oligomeric
-    fragments or additives within the bulk material, and therefore cannot probe the intact polymer backbone
-    structure needed to distinguish isomeric polyethylenes.
+  why_it_failed: These methods are limited to only volatile or ionizable compounds
+    such as small oligomeric fragments or additives within the bulk material, and
+    therefore cannot probe the intact polymer backbone structure needed to distinguish
+    isomeric polyethylenes.
   span: s:005
 - approach: Principal Component Analysis (PCA) of consumer goods FT-IR spectra
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: PCA of consumer goods spectra showed no separation between HDPE and LDPE, with the first
-    two principal components explaining 78.3% of variance but revealing no novel bands that could distinguish
-    them, because the two isomers share identical major structural units and functional groups.
+  why_it_failed: PCA of consumer goods spectra showed no separation between HDPE and
+    LDPE, with the first two principal components explaining 78.3% of variance but
+    revealing no novel bands that could distinguish them, because the two isomers
+    share identical major structural units and functional groups.
   span: s:023
 - approach: Uncleaned ATR FT-IR analysis of ingested debris fragments
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Without cleaning with water and a cleanroom wiper before analysis, only 58% ± 29% of
-    ingested fragments produced identifiable spectra, as biological residues and surface contaminants
-    obscured the diagnostic absorption bands.
+  why_it_failed: Without cleaning with water and a cleanroom wiper before analysis,
+    only 58% ± 29% of ingested fragments produced identifiable spectra, as biological
+    residues and surface contaminants obscured the diagnostic absorption bands.
   span: s:031
 operator_interface:
   requires:
-  - A reference library of known-class spectral signatures with at least four diagnostic bands per class
-  - A scalar physical property (e.g., density) measurable on the sample with known class-specific thresholds
-  - A cleaning/preparation step that removes surface contaminants obscuring diagnostic bands
-  - A spectral acquisition range wide enough to capture both shared and discriminating bands
+  - A reference library of known-class spectral signatures with at least four diagnostic
+    bands per class
+  - A scalar physical property (e.g., density) measurable on the sample with known
+    class-specific thresholds
+  - A cleaning/preparation step that removes surface contaminants obscuring diagnostic
+    bands
+  - A spectral acquisition range wide enough to capture both shared and discriminating
+    bands
   produces:
-  - A discrete class label for each sample, with an explicit ambiguous zone for samples that cannot be
-    resolved by spectral binning alone
-  - A binned spectral feature ranking that orders samples along a continuous structural-variation axis
+  - A discrete class label for each sample, with an explicit ambiguous zone for samples
+    that cannot be resolved by spectral binning alone
+  - A binned spectral feature ranking that orders samples along a continuous structural-variation
+    axis
   conflicts_with:
-  - Samples whose surface morphology or thin geometry prevents adequate spectral contact or penetration
-    depth
-  - Class pairs whose discriminating band is absent or below detection limit in the acquired spectral
-    range
-  - Samples with intermediate physical-property values falling in the ambiguous density zone between class
-    thresholds
+  - Samples whose surface morphology or thin geometry prevents adequate spectral contact
+    or penetration depth
+  - Class pairs whose discriminating band is absent or below detection limit in the
+    acquired spectral range
+  - Samples with intermediate physical-property values falling in the ambiguous density
+    zone between class thresholds
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A hierarchical decision procedure partitions a set of structurally similar items by
-    first matching broad spectral fingerprints against a reference library, then applying a targeted fine-grained
-    band-intensity binning to resolve near-degenerate subtypes, and finally invoking an orthogonal physical-property
+  abstract_form: 'A hierarchical decision procedure partitions a set of structurally
+    similar items by first matching broad spectral fingerprints against a reference
+    library, then applying a targeted fine-grained band-intensity binning to resolve
+    near-degenerate subtypes, and finally invoking an orthogonal physical-property
     measurement only for items remaining in ambiguous bins.
 
     '
-  before_state: 'A collection of items whose vibrational spectra share most diagnostic bands because the
-    items are structural isomers or close analogues, making direct one-shot classification impossible;
-    additionally, surface contamination degrades spectral quality for some items.
+  before_state: 'A collection of items whose vibrational spectra share most diagnostic
+    bands because the items are structural isomers or close analogues, making direct
+    one-shot classification impossible; additionally, surface contamination degrades
+    spectral quality for some items.
 
     '
-  obstacle: 'Two or more classes share identical dominant spectral features (same functional groups, same
-    major bonds), so global spectral similarity metrics (e.g., PCA on full spectra) yield no separation;
-    only a single weak band at a specific wavenumber carries discriminating information, and even that
-    band is ambiguous for intermediate cases.
+  obstacle: 'Two or more classes share identical dominant spectral features (same
+    functional groups, same major bonds), so global spectral similarity metrics (e.g.,
+    PCA on full spectra) yield no separation; only a single weak band at a specific
+    wavenumber carries discriminating information, and even that band is ambiguous
+    for intermediate cases.
 
     '
-  transformation: '(1) Coarse stage: match each item''s full spectrum against a curated reference library
-    requiring a minimum number of concordant bands to assign a broad class. (2) Fine stage: for items
-    in the broad class containing near-degenerate subtypes, isolate a narrow spectral window and bin samples
-    into ordered categories by the relative intensity of a single diagnostic band. (3) Tertiary stage:
-    for items in ambiguous bins, apply an independent scalar physical-property threshold test (float/sink
-    density separation) to force a binary resolution.
+  transformation: '(1) Coarse stage: match each item''s full spectrum against a curated
+    reference library requiring a minimum number of concordant bands to assign a broad
+    class. (2) Fine stage: for items in the broad class containing near-degenerate
+    subtypes, isolate a narrow spectral window and bin samples into ordered categories
+    by the relative intensity of a single diagnostic band. (3) Tertiary stage: for
+    items in ambiguous bins, apply an independent scalar physical-property threshold
+    test (float/sink density separation) to force a binary resolution.
 
     '
-  invariant_exploited: 'A single structural sub-unit (e.g., a specific side-chain or branching motif)
-    produces a weak but class-discriminating absorption whose intensity scales monotonically with the
-    relative abundance of that sub-unit across the isomeric series, enabling ordinal binning even when
-    full-spectrum variance is dominated by shared features.
+  invariant_exploited: 'A single structural sub-unit (e.g., a specific side-chain
+    or branching motif) produces a weak but class-discriminating absorption whose
+    intensity scales monotonically with the relative abundance of that sub-unit across
+    the isomeric series, enabling ordinal binning even when full-spectrum variance
+    is dominated by shared features.
 
     '
-  cost_paid: 'Requires construction and maintenance of an in-house reference library validated against
-    standards; introduces a residual ambiguous zone (bins 3–5) where ~22% of target-class samples cannot
-    be resolved by spectral binning alone and require a secondary physical measurement; the fine-grained
-    band is weak and sensitive to surface preparation quality, so cleaning overhead is non-trivial.
+  cost_paid: 'Requires construction and maintenance of an in-house reference library
+    validated against standards; introduces a residual ambiguous zone (bins 3–5) where
+    ~22% of target-class samples cannot be resolved by spectral binning alone and
+    require a secondary physical measurement; the fine-grained band is weak and sensitive
+    to surface preparation quality, so cleaning overhead is non-trivial.
 
     '
   preconditions:
-  - A reference library of known-class spectra exists or can be built from ground-truth-labelled exemplars
-  - At least one spectral band exists whose intensity correlates monotonically with the structural variable
-    distinguishing the subtypes
-  - An independent scalar physical property with known class-specific thresholds is measurable on the
-    sample without destruction
-  - Surface contamination can be removed without altering the diagnostic spectral features
+  - A reference library of known-class spectra exists or can be built from ground-truth-labelled
+    exemplars
+  - At least one spectral band exists whose intensity correlates monotonically with
+    the structural variable distinguishing the subtypes
+  - An independent scalar physical property with known class-specific thresholds is
+    measurable on the sample without destruction
+  - Surface contamination can be removed without altering the diagnostic spectral
+    features
   failure_modes:
-  - Items with thin or curved geometry prevent adequate spectral contact, producing ambiguous or unresolvable
-    spectra regardless of binning
-  - Subtype pairs whose discriminating band falls outside the instrument's spectral range or below its
-    detection limit
-  - Samples with intermediate physical-property values that fall in the ambiguous zone between class thresholds,
-    leaving them unresolvable even after the tertiary stage
-  - Reference library lacks exemplars for a given subtype, causing coarse-stage misclassification that
-    propagates through all subsequent stages
+  - Items with thin or curved geometry prevent adequate spectral contact, producing
+    ambiguous or unresolvable spectra regardless of binning
+  - Subtype pairs whose discriminating band falls outside the instrument's spectral
+    range or below its detection limit
+  - Samples with intermediate physical-property values that fall in the ambiguous
+    zone between class thresholds, leaving them unresolvable even after the tertiary
+    stage
+  - Reference library lacks exemplars for a given subtype, causing coarse-stage misclassification
+    that propagates through all subsequent stages
 sources:
 - id: PMC-13077791
-  title: Validation of ATR FT-IR to identify polymers of plastic marine debris, including those ingested
-    by marine organisms
+  title: Validation of ATR FT-IR to identify polymers of plastic marine debris, including
+    those ingested by marine organisms
   url: https://doi.org/10.1016/j.marpolbul.2017.12.061
 solves:
 - P-validation-of-atr-ft-ir-to-identify-polymers-of-plastic-
@@ -193,6 +217,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

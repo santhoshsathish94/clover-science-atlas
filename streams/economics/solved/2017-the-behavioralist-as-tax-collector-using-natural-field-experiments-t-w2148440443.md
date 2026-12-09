@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2148440443
 kind: solved_problem
-title: 'The behavioralist as tax collector: Using natural field experiments to enhance tax compliance'
+title: 'The behavioralist as tax collector: Using natural field experiments to enhance
+  tax compliance'
 year: 2017
 streams:
 - economics
@@ -12,153 +13,175 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 87297c5f8864ed931e94bd644d3a2bb943eb9705cadc88c74a443c4cabacb2d2
-one_sentence_insight: Adding a single social-norm sentence to a routine tax reminder letter accelerated
-  overdue payments among 200,000+ UK taxpayers by 5.1 percentage points.
-the_trick: Embed one persuasive phrase—telling taxpayers that nine out of ten people pay on time but they
-  are in the minority who have not—into an otherwise standard HMRC debt-collection letter, then randomize
-  the wording across hundreds of thousands of real taxpayers via HMRC's own pipeline. Measure actual payment
-  behavior from official tax records rather than survey responses, isolating the behavioral nudge from
-  the reminder-letter effect itself.
-counterfactual: Without the norm message, the standard reminder letter alone still accelerated payments
-  by roughly 6.7 percentage points, but the minority-norm letter added a further 5.1 percentage points
-  on top, accelerating £4.9 million in additional revenue during the 23-day window. Removing the trick
-  leaves a substantial but incomplete improvement, forfeiting the largest single behavioral gain available
-  at near-zero marginal cost.
+one_sentence_insight: Adding a single social-norm sentence to a routine tax reminder
+  letter accelerated overdue payments among 200,000+ UK taxpayers by 5.1 percentage
+  points.
+the_trick: Embed one persuasive phrase—telling taxpayers that nine out of ten people
+  pay on time but they are in the minority who have not—into an otherwise standard
+  HMRC debt-collection letter, then randomize the wording across hundreds of thousands
+  of real taxpayers via HMRC's own pipeline. Measure actual payment behavior from
+  official tax records rather than survey responses, isolating the behavioral nudge
+  from the reminder-letter effect itself.
+counterfactual: Without the norm message, the standard reminder letter alone still
+  accelerated payments by roughly 6.7 percentage points, but the minority-norm letter
+  added a further 5.1 percentage points on top, accelerating £4.9 million in additional
+  revenue during the 23-day window. Removing the trick leaves a substantial but incomplete
+  improvement, forfeiting the largest single behavioral gain available at near-zero
+  marginal cost.
 enabling_conditions:
-- HMRC's existing debt-collection pipeline provided a natural randomization infrastructure for over 100,000
-  taxpayers with no additional operational overhead.
-- Official tax records allowed measurement of actual payment behavior rather than self-reported intent,
-  eliminating survey bias.
-- Staggered letter delivery over five days enabled identification of the baseline reminder-letter effect
-  separate from the norm-message effect.
-- The target population had already declared income, isolating the payment-timing decision from the detection-and-declaration
-  decision.
+- HMRC's existing debt-collection pipeline provided a natural randomization infrastructure
+  for over 100,000 taxpayers with no additional operational overhead.
+- Official tax records allowed measurement of actual payment behavior rather than
+  self-reported intent, eliminating survey bias.
+- Staggered letter delivery over five days enabled identification of the baseline
+  reminder-letter effect separate from the norm-message effect.
+- The target population had already declared income, isolating the payment-timing
+  decision from the detection-and-declaration decision.
 problem_structure:
-  objects: Individual taxpayers with declared but unpaid Self Assessment liabilities, randomized message
-    variants embedded in administrative reminder letters, and binary payment outcomes tracked via official
-    tax records.
-  unknown: The causal marginal effect of each message variant on the probability and speed of timely payment,
-    relative to a no-message control, measured in percentage-point changes in payment rates over a fixed
-    observation window.
-  constraints: Randomization was constrained by HMRC's technical inability to block on covariates, producing
-    minor imbalances in debt size and gender across groups. Letter length was capped near 133 words. The
-    population was pre-selected as non-compliant (debts between £351 and £100,000), limiting generalizability
-    to compliant taxpayers.
-  objective: Maximize the proportion of overdue taxpayers who pay within a short window (23–70 days) by
-    identifying the most effective low-cost behavioral message, quantified as the marginal payment-rate
-    increase over control.
-  regime: Large-sample natural field experiment regime (N > 100,000 per experiment) with binary outcomes,
-    moderate baseline payment rates (~40%), and short observation windows (23–70 days) where treatment
-    effects are detectable but may decay over longer horizons.
-  invariants: The standard reminder letter's baseline acceleration effect (~6.7 pp) remained stable across
-    both experiments. The minority-norm effect exceeded the basic descriptive norm effect in both replications
-    (p < 0.001). Treatment coefficients were robust to adding age, gender, and debt-size covariates.
+  objects: Individual taxpayers with declared but unpaid Self Assessment liabilities,
+    randomized message variants embedded in administrative reminder letters, and binary
+    payment outcomes tracked via official tax records.
+  unknown: The causal marginal effect of each message variant on the probability and
+    speed of timely payment, relative to a no-message control, measured in percentage-point
+    changes in payment rates over a fixed observation window.
+  constraints: Randomization was constrained by HMRC's technical inability to block
+    on covariates, producing minor imbalances in debt size and gender across groups.
+    Letter length was capped near 133 words. The population was pre-selected as non-compliant
+    (debts between £351 and £100,000), limiting generalizability to compliant taxpayers.
+  objective: Maximize the proportion of overdue taxpayers who pay within a short window
+    (23–70 days) by identifying the most effective low-cost behavioral message, quantified
+    as the marginal payment-rate increase over control.
+  regime: Large-sample natural field experiment regime (N > 100,000 per experiment)
+    with binary outcomes, moderate baseline payment rates (~40%), and short observation
+    windows (23–70 days) where treatment effects are detectable but may decay over
+    longer horizons.
+  invariants: The standard reminder letter's baseline acceleration effect (~6.7 pp)
+    remained stable across both experiments. The minority-norm effect exceeded the
+    basic descriptive norm effect in both replications (p < 0.001). Treatment coefficients
+    were robust to adding age, gender, and debt-size covariates.
 failed_attempts:
-- approach: Classic Allingham–Sandmo deterrence model focusing on detection probability and punishment
-    severity as the sole levers for compliance.
+- approach: Classic Allingham–Sandmo deterrence model focusing on detection probability
+    and punishment severity as the sole levers for compliance.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The model addressed only the first-stage decision of whether to declare or evade income,
-    leaving the second-stage behavioral gap—declaring income but failing to pay on time—entirely unmodeled
-    and unaddressed.
+  why_it_failed: The model addressed only the first-stage decision of whether to declare
+    or evade income, leaving the second-stage behavioral gap—declaring income but
+    failing to pay on time—entirely unmodeled and unaddressed.
   span: s:007
-- approach: Prior field experiments on tax compliance (Blumenthal et al. 2001, Kleven et al. 2011, Ariel
-    2012) testing social-norm and moral-cost messages.
+- approach: Prior field experiments on tax compliance (Blumenthal et al. 2001, Kleven
+    et al. 2011, Ariel 2012) testing social-norm and moral-cost messages.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These experiments focused on the initial declare-or-evade decision rather than post-declaration
-    payment timing, and concluded that message framing did not shift compliance behavior, likely because
-    the behavioral lever they tested was misaligned with the actual decision point.
+  why_it_failed: These experiments focused on the initial declare-or-evade decision
+    rather than post-declaration payment timing, and concluded that message framing
+    did not shift compliance behavior, likely because the behavioral lever they tested
+    was misaligned with the actual decision point.
   span: s:011
-- approach: Standard economic model predicting evasion rates fall only as detection probability and punishment
-    increase, offering no mechanism for improving timely payment through communication alone.
+- approach: Standard economic model predicting evasion rates fall only as detection
+    probability and punishment increase, offering no mechanism for improving timely
+    payment through communication alone.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The model contained no observable or parameter corresponding to behavioral or psychological
-    costs of non-compliance, making it structurally incapable of predicting that a low-cost social-norm
-    message could shift payment behavior.
+  why_it_failed: The model contained no observable or parameter corresponding to behavioral
+    or psychological costs of non-compliance, making it structurally incapable of
+    predicting that a low-cost social-norm message could shift payment behavior.
   span: s:012
 operator_interface:
   requires:
-  - A pre-existing administrative communication channel already reaching the target population
-  - A binary or time-to-event behavioral outcome observable in official records without self-report
-  - Ability to randomly assign message variants to a large population via an existing identifier
+  - A pre-existing administrative communication channel already reaching the target
+    population
+  - A binary or time-to-event behavioral outcome observable in official records without
+    self-report
+  - Ability to randomly assign message variants to a large population via an existing
+    identifier
   - Baseline behavior measurable from the standard (untreated) communication alone
   produces:
-  - A statistically identified marginal treatment effect of a minimal textual perturbation on real behavioral
-    outcomes
-  - A persistent (≥70-day) acceleration in target behavior attributable to a single-sentence normative
-    cue
+  - A statistically identified marginal treatment effect of a minimal textual perturbation
+    on real behavioral outcomes
+  - A persistent (≥70-day) acceleration in target behavior attributable to a single-sentence
+    normative cue
   - A quantified revenue or resource acceleration from a near-zero-cost intervention
   conflicts_with:
-  - Populations that have never engaged with the administrative channel (no baseline letter exists)
-  - Contexts where the descriptive norm is false or contradicted by local behavior (norm backfire)
-  - Settings where the communication channel cannot be modified (no insertion point for the message)
-  - Populations already exhibiting high compliance rates (ceiling effect eliminates measurable gain)
+  - Populations that have never engaged with the administrative channel (no baseline
+    letter exists)
+  - Contexts where the descriptive norm is false or contradicted by local behavior
+    (norm backfire)
+  - Settings where the communication channel cannot be modified (no insertion point
+    for the message)
+  - Populations already exhibiting high compliance rates (ceiling effect eliminates
+    measurable gain)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: normative_cue_randomized_embedding
-  abstract_form: 'Embed a single statistically validated normative signal into an existing routine communication
-    channel, randomize its presence across a large population via an administrative identifier, and measure
-    the induced behavioral shift against a no-signal control using official outcome records.
+  abstract_form: 'Embed a single statistically validated normative signal into an
+    existing routine communication channel, randomize its presence across a large
+    population via an administrative identifier, and measure the induced behavioral
+    shift against a no-signal control using official outcome records.
 
     '
-  before_state: 'A large population of agents has already committed to a declared obligation but exhibits
-    a measurable gap between declaration and timely execution; a standard administrative reminder exists
-    but produces only a baseline behavioral shift; no mechanism connects social-norm information to the
-    execution decision.
+  before_state: 'A large population of agents has already committed to a declared
+    obligation but exhibits a measurable gap between declaration and timely execution;
+    a standard administrative reminder exists but produces only a baseline behavioral
+    shift; no mechanism connects social-norm information to the execution decision.
 
     '
-  obstacle: 'The dominant theoretical model frames compliance as a rational calculation of detection probability
-    and punishment severity, leaving no mechanism by which a low-cost informational cue (a single sentence
-    about what others do) can shift behavior; prior field experiments in the same domain found norm-based
-    messages ineffective, creating a prior belief that only sanction-based incentives matter.
+  obstacle: 'The dominant theoretical model frames compliance as a rational calculation
+    of detection probability and punishment severity, leaving no mechanism by which
+    a low-cost informational cue (a single sentence about what others do) can shift
+    behavior; prior field experiments in the same domain found norm-based messages
+    ineffective, creating a prior belief that only sanction-based incentives matter.
 
     '
-  transformation: '(1) Identify the sub-population that has declared but not executed. (2) Randomize a
-    short descriptive-norm phrase—specifically a majority-behavior statement combined with a minority-position
-    cue—into the first sentence of an already-scheduled administrative letter. (3) Measure the binary
-    payment outcome from official records over a fixed window. (4) Estimate marginal effects via logit
-    regression with robustness to covariates. (5) Extend the observation window to verify persistence
-    and rule out novelty decay.
+  transformation: '(1) Identify the sub-population that has declared but not executed.
+    (2) Randomize a short descriptive-norm phrase—specifically a majority-behavior
+    statement combined with a minority-position cue—into the first sentence of an
+    already-scheduled administrative letter. (3) Measure the binary payment outcome
+    from official records over a fixed window. (4) Estimate marginal effects via logit
+    regression with robustness to covariates. (5) Extend the observation window to
+    verify persistence and rule out novelty decay.
 
     '
-  invariant_exploited: 'The asymmetry between descriptive norms (what most others do) and the recipient''s
-    self-perceived minority status creates a social-cost signal that is orthogonal to the rational detection-punishment
-    calculus; the invariant is that the majority-behavior fact is true and verifiable, so the norm message
-    cannot be dismissed as false information, and the minority-position framing activates a self-relevant
-    deviation signal without altering any material incentive.
+  invariant_exploited: 'The asymmetry between descriptive norms (what most others
+    do) and the recipient''s self-perceived minority status creates a social-cost
+    signal that is orthogonal to the rational detection-punishment calculus; the invariant
+    is that the majority-behavior fact is true and verifiable, so the norm message
+    cannot be dismissed as false information, and the minority-position framing activates
+    a self-relevant deviation signal without altering any material incentive.
 
     '
-  cost_paid: 'Near-zero marginal cost (one additional sentence in an already-sent letter, ~29 extra words);
-    however, the intervention cannot detect effects beyond ~48 days in isolation, the sample is restricted
-    to already-non-compliant agents (ceiling on generalizability), and technical inability to block randomization
+  cost_paid: 'Near-zero marginal cost (one additional sentence in an already-sent
+    letter, ~29 extra words); however, the intervention cannot detect effects beyond
+    ~48 days in isolation, the sample is restricted to already-non-compliant agents
+    (ceiling on generalizability), and technical inability to block randomization
     introduces minor covariate imbalances across treatment arms.
 
     '
   preconditions:
-  - A pre-existing administrative communication channel that reaches the target population on a fixed
-    schedule
-  - A large enough population (≥100,000) to detect small marginal effects (≥1 pp) at conventional significance
-    levels
-  - The descriptive norm stated in the message must be factually accurate and verifiable by the recipient
-  - The behavioral outcome must be recorded in an official administrative database enabling objective
-    measurement
-  - The target population must have already passed the declaration stage (the gap is between declaration
-    and execution, not between non-declaration and declaration)
+  - A pre-existing administrative communication channel that reaches the target population
+    on a fixed schedule
+  - A large enough population (≥100,000) to detect small marginal effects (≥1 pp)
+    at conventional significance levels
+  - The descriptive norm stated in the message must be factually accurate and verifiable
+    by the recipient
+  - The behavioral outcome must be recorded in an official administrative database
+    enabling objective measurement
+  - The target population must have already passed the declaration stage (the gap
+    is between declaration and execution, not between non-declaration and declaration)
   failure_modes:
-  - If the stated descriptive norm is false or contradicted by the recipient's lived experience, the message
-    may backfire and reduce compliance
-  - If the population already exhibits near-universal compliance, the minority-position cue has no referent
-    and the effect vanishes
-  - If the observation window extends far beyond ~70 days, the effect may decay to undetectable levels
-  - If the administrative channel cannot be modified (e.g., fully automated or legally fixed text), there
-    is no insertion point for the normative cue
-  - If the population is too small or too heterogeneous, the marginal effect of a single sentence may
-    be swamped by noise and become statistically undetectable
+  - If the stated descriptive norm is false or contradicted by the recipient's lived
+    experience, the message may backfire and reduce compliance
+  - If the population already exhibits near-universal compliance, the minority-position
+    cue has no referent and the effect vanishes
+  - If the observation window extends far beyond ~70 days, the effect may decay to
+    undetectable levels
+  - If the administrative channel cannot be modified (e.g., fully automated or legally
+    fixed text), there is no insertion point for the normative cue
+  - If the population is too small or too heterogeneous, the marginal effect of a
+    single sentence may be swamped by noise and become statistically undetectable
 sources:
 - id: W2148440443
-  title: 'The behavioralist as tax collector: Using natural field experiments to enhance tax compliance'
+  title: 'The behavioralist as tax collector: Using natural field experiments to enhance
+    tax compliance'
   url: https://doi.org/10.1016/j.jpubeco.2017.02.003
 solves:
 - P-the-behavioralist-as-tax-collector-using-natural-field-e
@@ -201,6 +224,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

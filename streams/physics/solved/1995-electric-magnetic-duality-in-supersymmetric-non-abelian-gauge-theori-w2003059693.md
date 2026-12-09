@@ -12,136 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8ebf9eb91d09189dc4fed086c62ed4198bf64afeb84e12674057cabcab876b2d
-one_sentence_insight: Two seemingly different gauge theories — with different gauge groups and matter
-  content — can describe identical long-distance physics, with solitons of one appearing as elementary
-  particles of the other.
-the_trick: Replace the strongly coupled SU(N_c) electric theory with a weakly coupled dual SU(N_f − N_c)
-  magnetic theory whose elementary quarks and gluons are actually non-Abelian magnetic monopoles of the
-  original electric variables. The two descriptions are glued together by a gauge-singlet meson superfield
-  M and a superpotential W = M q q̃, and verified by exact 't Hooft anomaly matching and a double-duality
-  involution that returns the original theory.
-counterfactual: Without this electric-magnetic duality, the strongly interacting conformal window (3N_c/2
-  < N_f < 3N_c) would remain analytically inaccessible in electric variables, and the relationship between
-  confinement and the Higgs mechanism would stay opaque with no unifying framework.
+one_sentence_insight: Two seemingly different gauge theories — with different gauge
+  groups and matter content — can describe identical long-distance physics, with solitons
+  of one appearing as elementary particles of the other.
+the_trick: Replace the strongly coupled SU(N_c) electric theory with a weakly coupled
+  dual SU(N_f − N_c) magnetic theory whose elementary quarks and gluons are actually
+  non-Abelian magnetic monopoles of the original electric variables. The two descriptions
+  are glued together by a gauge-singlet meson superfield M and a superpotential W
+  = M q q̃, and verified by exact 't Hooft anomaly matching and a double-duality involution
+  that returns the original theory.
+counterfactual: Without this electric-magnetic duality, the strongly interacting conformal
+  window (3N_c/2 < N_f < 3N_c) would remain analytically inaccessible in electric
+  variables, and the relationship between confinement and the Higgs mechanism would
+  stay opaque with no unifying framework.
 enabling_conditions:
-- Supersymmetry (N=1) protects holomorphic quantities and the quantum moduli space from uncontrolled corrections.
-- The conformal window 3N_c/2 < N_f < 3N_c ensures an interacting IR fixed point where scaling dimensions
-  are well-defined.
-- '''t Hooft anomaly matching provides a rigid, calculable consistency check that any candidate dual must
-  satisfy.'
-- The meson superfield M is retained as a gauge-singlet composite field, allowing the dual theory to couple
-  back to electric-sector gauge-invariant operators.
-- Double-duality (dualizing twice returns the original theory) provides an internal involution consistency
-  check.
+- Supersymmetry (N=1) protects holomorphic quantities and the quantum moduli space
+  from uncontrolled corrections.
+- The conformal window 3N_c/2 < N_f < 3N_c ensures an interacting IR fixed point where
+  scaling dimensions are well-defined.
+- '''t Hooft anomaly matching provides a rigid, calculable consistency check that
+  any candidate dual must satisfy.'
+- The meson superfield M is retained as a gauge-singlet composite field, allowing
+  the dual theory to couple back to electric-sector gauge-invariant operators.
+- Double-duality (dualizing twice returns the original theory) provides an internal
+  involution consistency check.
 problem_structure:
-  objects: Four-dimensional N=1 supersymmetric SU(N_c) gauge theory with N_f flavors of electric quarks
-    Q, Q̃, gauge-invariant mesons M ~ QQ̃, baryons B and B̃, and their dual magnetic counterparts in SU(N_f
-    − N_c) with dual quarks q, q̃.
-  unknown: The exact infrared-equivalent weakly coupled description of the strongly coupled electric theory,
-    including the identification of the dual gauge group, matter content, superpotential, and operator
-    map between electric and magnetic variables.
-  constraints: '''t Hooft anomaly matching for SU(N_f)³ × SU(N_f)² U(1)_R × SU(N_f)² U(1)_B × U(1)_R³
-    must hold identically in both descriptions; the conformal window 3N_c/2 < N_f < 3N_c must be satisfied;
-    the duality must be an involution (dualizing twice returns the original theory).'
-  objective: Construct and verify a dual gauge theory whose low-energy spectrum, symmetries, and phase
-    structure exactly reproduce those of the strongly coupled electric theory.
-  regime: Intermediate to strong coupling in the electric SU(N_c) theory within the conformal window 3N_c/2
-    < N_f < 3N_c, where perturbation theory in electric variables breaks down entirely.
-  invariants: '''t Hooft anomaly coefficients, global symmetry representation content, scaling dimensions
-    of gauge-invariant operators (meson D(M) = 2(N_f − N_c)/N_f, baryon D(B) = 3N_c(N_f − N_c)/(2N_f)),
-    and the topology of the quantum moduli space.'
+  objects: Four-dimensional N=1 supersymmetric SU(N_c) gauge theory with N_f flavors
+    of electric quarks Q, Q̃, gauge-invariant mesons M ~ QQ̃, baryons B and B̃, and
+    their dual magnetic counterparts in SU(N_f − N_c) with dual quarks q, q̃.
+  unknown: The exact infrared-equivalent weakly coupled description of the strongly
+    coupled electric theory, including the identification of the dual gauge group,
+    matter content, superpotential, and operator map between electric and magnetic
+    variables.
+  constraints: '''t Hooft anomaly matching for SU(N_f)³ × SU(N_f)² U(1)_R × SU(N_f)²
+    U(1)_B × U(1)_R³ must hold identically in both descriptions; the conformal window
+    3N_c/2 < N_f < 3N_c must be satisfied; the duality must be an involution (dualizing
+    twice returns the original theory).'
+  objective: Construct and verify a dual gauge theory whose low-energy spectrum, symmetries,
+    and phase structure exactly reproduce those of the strongly coupled electric theory.
+  regime: Intermediate to strong coupling in the electric SU(N_c) theory within the
+    conformal window 3N_c/2 < N_f < 3N_c, where perturbation theory in electric variables
+    breaks down entirely.
+  invariants: '''t Hooft anomaly coefficients, global symmetry representation content,
+    scaling dimensions of gauge-invariant operators (meson D(M) = 2(N_f − N_c)/N_f,
+    baryon D(B) = 3N_c(N_f − N_c)/(2N_f)), and the topology of the quantum moduli
+    space.'
 failed_attempts:
-- approach: Direct perturbative analysis of the strongly coupled SU(N_c) theory in electric variables
+- approach: Direct perturbative analysis of the strongly coupled SU(N_c) theory in
+    electric variables
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: As N_f decreases with fixed N_c toward the conformal window boundary, the interactions
-    in the electric theory become so strongly coupled that it is meaningless to describe a spectrum of
-    massless particles in terms of the original electric degrees of freedom.
+  why_it_failed: As N_f decreases with fixed N_c toward the conformal window boundary,
+    the interactions in the electric theory become so strongly coupled that it is
+    meaningless to describe a spectrum of massless particles in terms of the original
+    electric degrees of freedom.
   span: s:007
-- approach: Exact computation of holomorphic objects and quantum moduli space without a dual description
+- approach: Exact computation of holomorphic objects and quantum moduli space without
+    a dual description
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior work established exact results for holomorphic objects and the topology of the
-    quantum moduli space of N=1 SQCD, but the interacting non-Abelian Coulomb phase for 3N_c/2 < N_f <
-    3N_c resisted any description in electric degrees of freedom, leaving confinement and chiral symmetry
-    breaking mechanisms opaque.
+  why_it_failed: Prior work established exact results for holomorphic objects and
+    the topology of the quantum moduli space of N=1 SQCD, but the interacting non-Abelian
+    Coulomb phase for 3N_c/2 < N_f < 3N_c resisted any description in electric degrees
+    of freedom, leaving confinement and chiral symmetry breaking mechanisms opaque.
   span: s:003
-- approach: Extending known N=4 and N=2 electric-magnetic duality to asymptotically free N=1 theories
+- approach: Extending known N=4 and N=2 electric-magnetic duality to asymptotically
+    free N=1 theories
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: In N=4 and certain N=2 supersymmetric theories the duality is an exact symmetry because
-    the coupling does not run, but extending it to asymptotically free N=1 theories where the coupling
-    runs with scale remained unresolved because the running coupling introduces a new dynamical scale
-    that breaks the simple symmetry structure.
+  why_it_failed: In N=4 and certain N=2 supersymmetric theories the duality is an
+    exact symmetry because the coupling does not run, but extending it to asymptotically
+    free N=1 theories where the coupling runs with scale remained unresolved because
+    the running coupling introduces a new dynamical scale that breaks the simple symmetry
+    structure.
   span: s:002
 operator_interface:
   requires:
-  - A strongly coupled theory whose global anomaly coefficients (cubic, mixed, gravitational) are computable
-    in the electric variables
-  - A candidate dual gauge group and matter content whose anomaly coefficients can be independently evaluated
-  - A conserved R-symmetry or holomorphic structure constraining the superpotential couplings between
-    dual sectors
+  - A strongly coupled theory whose global anomaly coefficients (cubic, mixed, gravitational)
+    are computable in the electric variables
+  - A candidate dual gauge group and matter content whose anomaly coefficients can
+    be independently evaluated
+  - A conserved R-symmetry or holomorphic structure constraining the superpotential
+    couplings between dual sectors
   produces:
-  - A weakly coupled dual description valid in the complementary coupling regime, with elementary particles
-    in one frame mapped to solitons in the other
-  - Exact operator dictionary (mesons ↔ mesons, baryons ↔ monopoles) preserving scaling dimensions at
-    the IR fixed point
-  - '{''Phase-structure equivalence'': ''confined phase of one frame maps to Higgsed phase of the other''}'
+  - A weakly coupled dual description valid in the complementary coupling regime,
+    with elementary particles in one frame mapped to solitons in the other
+  - Exact operator dictionary (mesons ↔ mesons, baryons ↔ monopoles) preserving scaling
+    dimensions at the IR fixed point
+  - '{''Phase-structure equivalence'': ''confined phase of one frame maps to Higgsed
+    phase of the other''}'
   conflicts_with:
-  - Matter content outside the conformal window (N_f < 3N_c/2) where the IR fixed point ceases to exist
-    and the dual description loses its weakly coupled anchor
-  - Cases where instanton contributions in the completely broken gauge group are not accounted for (e.g.,
-    N_f = N_c + 2 with mass deformations)
+  - Matter content outside the conformal window (N_f < 3N_c/2) where the IR fixed
+    point ceases to exist and the dual description loses its weakly coupled anchor
+  - Cases where instanton contributions in the completely broken gauge group are not
+    accounted for (e.g., N_f = N_c + 2 with mass deformations)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A strongly coupled theory with symmetry group G and matter content A is shown to be
-    exactly equivalent to a weakly coupled theory with a different symmetry group G'' and matter content
-    B, where elementary excitations of one description are solitonic excitations of the other, connected
-    by a shared set of gauge-singlet fields and a coupling superpotential.
+  abstract_form: 'A strongly coupled theory with symmetry group G and matter content
+    A is shown to be exactly equivalent to a weakly coupled theory with a different
+    symmetry group G'' and matter content B, where elementary excitations of one description
+    are solitonic excitations of the other, connected by a shared set of gauge-singlet
+    fields and a coupling superpotential.
 
     '
-  before_state: 'A strongly interacting system at a fixed point where the coupling is large, making perturbative
-    expansion in the original variables meaningless; the spectrum of massless excitations and the phase
-    structure (confinement vs. symmetry breaking) cannot be characterized in the original degrees of freedom.
+  before_state: 'A strongly interacting system at a fixed point where the coupling
+    is large, making perturbative expansion in the original variables meaningless;
+    the spectrum of massless excitations and the phase structure (confinement vs.
+    symmetry breaking) cannot be characterized in the original degrees of freedom.
 
     '
-  obstacle: 'The strong-coupling regime of the original description is analytically inaccessible: interactions
-    are too large for perturbation theory, and the relationship between confined and Higgsed phases lacks
-    a unifying framework in the original variables.
+  obstacle: 'The strong-coupling regime of the original description is analytically
+    inaccessible: interactions are too large for perturbation theory, and the relationship
+    between confined and Higgsed phases lacks a unifying framework in the original
+    variables.
 
     '
-  transformation: 'Construct a second theory with a different gauge group (rank determined by the matter
-    content of the first), introduce dual matter fields in the fundamental of the new group, retain the
-    gauge-singlet composite operators of the original theory as fundamental fields in the dual, and couple
-    them via a superpotential. Verify equivalence by matching all global anomaly coefficients and operator
-    scaling dimensions between the two descriptions.
+  transformation: 'Construct a second theory with a different gauge group (rank determined
+    by the matter content of the first), introduce dual matter fields in the fundamental
+    of the new group, retain the gauge-singlet composite operators of the original
+    theory as fundamental fields in the dual, and couple them via a superpotential.
+    Verify equivalence by matching all global anomaly coefficients and operator scaling
+    dimensions between the two descriptions.
 
     '
-  invariant_exploited: '''t Hooft anomaly matching: the anomaly coefficients of all global symmetries
-    (cubic, mixed with R-symmetry and baryon number, and gravitational) are identical in both descriptions,
-    guaranteeing that the IR degrees of freedom carry the same quantum numbers regardless of which variables
-    are called elementary.
+  invariant_exploited: '''t Hooft anomaly matching: the anomaly coefficients of all
+    global symmetries (cubic, mixed with R-symmetry and baryon number, and gravitational)
+    are identical in both descriptions, guaranteeing that the IR degrees of freedom
+    carry the same quantum numbers regardless of which variables are called elementary.
 
     '
-  cost_paid: 'The dual description introduces new fundamental fields (dual quarks) and a superpotential
-    coupling that must be consistently tracked under renormalization; the duality is exact only at the
-    level of the IR fixed point and requires careful accounting of instanton contributions and quantum-deformed
-    moduli spaces at boundary values of the matter content.
+  cost_paid: 'The dual description introduces new fundamental fields (dual quarks)
+    and a superpotential coupling that must be consistently tracked under renormalization;
+    the duality is exact only at the level of the IR fixed point and requires careful
+    accounting of instanton contributions and quantum-deformed moduli spaces at boundary
+    values of the matter content.
 
     '
   preconditions:
-  - The original theory must possess a non-trivial IR fixed point (conformal window condition on matter
-    content relative to gauge group rank)
-  - All global symmetry anomaly coefficients must be computable in both the electric and magnetic variables
-  - A gauge-singlet composite operator (meson) must exist that can serve as a coupling field between electric
-    and magnetic sectors
+  - The original theory must possess a non-trivial IR fixed point (conformal window
+    condition on matter content relative to gauge group rank)
+  - All global symmetry anomaly coefficients must be computable in both the electric
+    and magnetic variables
+  - A gauge-singlet composite operator (meson) must exist that can serve as a coupling
+    field between electric and magnetic sectors
   failure_modes:
-  - Outside the conformal window (matter content too small relative to gauge group rank), no IR fixed
-    point exists and the dual weakly coupled description is invalid
-  - At specific boundary values of matter content, instanton effects in the completely broken gauge group
-    modify the quantum moduli space and must be included for consistency
-  - For certain gauge groups (e.g., orthogonal series), the dual theory structure changes qualitatively
-    at specific matter-content boundaries, requiring case-by-case reconstruction
+  - Outside the conformal window (matter content too small relative to gauge group
+    rank), no IR fixed point exists and the dual weakly coupled description is invalid
+  - At specific boundary values of matter content, instanton effects in the completely
+    broken gauge group modify the quantum moduli space and must be included for consistency
+  - For certain gauge groups (e.g., orthogonal series), the dual theory structure
+    changes qualitatively at specific matter-content boundaries, requiring case-by-case
+    reconstruction
 sources:
 - id: W2003059693
   title: Electric-magnetic duality in supersymmetric non-Abelian gauge theories
@@ -186,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

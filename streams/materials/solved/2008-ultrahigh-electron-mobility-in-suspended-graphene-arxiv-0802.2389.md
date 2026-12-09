@@ -12,140 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 87561f8c6c59358729752138ad54390e59ecf3b9fe345f488e1d99d23aa25640
-one_sentence_insight: Suspending a single graphene layer over an etched trench and cleaning it with current-induced
-  heating removes substrate scattering, yielding mobilities exceeding 200,000 cm² V⁻¹ s⁻¹.
-the_trick: The entire device is dipped in 1:6 buffered oxide etch for 90 seconds to uniformly undercut
-  the SiO₂ beneath the graphene flake, suspending it ~150 nm above the gate electrode so that both faces
-  of the sheet are exposed. A large current is then ramped through the free-standing membrane to heat
-  it locally, desorbing impurities from both sides simultaneously—something physically impossible when
-  the bottom face is pinned against a substrate.
-counterfactual: Without suspension, impurities permanently trapped at the graphene–substrate interface
-  cannot desorb even with aggressive current annealing, which is why current annealing alone did not lead
-  to significant mobility enhancement in unsuspended devices. The substrate itself remains the dominant
-  scattering source, capping mobility near 25,000 cm² V⁻¹ s⁻¹.
+one_sentence_insight: Suspending a single graphene layer over an etched trench and
+  cleaning it with current-induced heating removes substrate scattering, yielding
+  mobilities exceeding 200,000 cm² V⁻¹ s⁻¹.
+the_trick: The entire device is dipped in 1:6 buffered oxide etch for 90 seconds to
+  uniformly undercut the SiO₂ beneath the graphene flake, suspending it ~150 nm above
+  the gate electrode so that both faces of the sheet are exposed. A large current
+  is then ramped through the free-standing membrane to heat it locally, desorbing
+  impurities from both sides simultaneously—something physically impossible when the
+  bottom face is pinned against a substrate.
+counterfactual: Without suspension, impurities permanently trapped at the graphene–substrate
+  interface cannot desorb even with aggressive current annealing, which is why current
+  annealing alone did not lead to significant mobility enhancement in unsuspended
+  devices. The substrate itself remains the dominant scattering source, capping mobility
+  near 25,000 cm² V⁻¹ s⁻¹.
 enabling_conditions:
-- Single-layer mechanically exfoliated graphene flake identified by optical contrast on 300 nm SiO₂/Si
-- Cr/Au contacts patterned by electron beam lithography without oxygen plasma etching to avoid introducing
-  defects
-- Uniform undercut of SiO₂ via 1:6 buffered oxide etch for 90 seconds to achieve full suspension
-- In-situ current annealing with large current ramp to desorb impurities from both exposed faces
+- Single-layer mechanically exfoliated graphene flake identified by optical contrast
+  on 300 nm SiO₂/Si
+- Cr/Au contacts patterned by electron beam lithography without oxygen plasma etching
+  to avoid introducing defects
+- Uniform undercut of SiO₂ via 1:6 buffered oxide etch for 90 seconds to achieve full
+  suspension
+- In-situ current annealing with large current ramp to desorb impurities from both
+  exposed faces
 - Vacuum environment (< 5 × 10⁻⁵ mtorr) at ~5 K for transport measurements
-- Gate voltage limited to ±5 V to prevent electrostatic collapse of the suspended membrane
+- Gate voltage limited to ±5 V to prevent electrostatic collapse of the suspended
+  membrane
 problem_structure:
-  objects: A single-atom-thick crystalline carbon sheet (graphene) with massless Dirac fermion quasiparticles,
-    patterned metallic contacts (Cr/Au), a gate electrode, and a surrounding dielectric substrate (SiO₂/Si)
-    that introduces extrinsic scattering centers.
-  unknown: The carrier mobility μ (and equivalently the mean free path l) as a function of carrier density
-    n, and the identification of the dominant scattering mechanism limiting transport.
-  constraints: Graphene is a nearly perfect crystal free of structural defects; scattering is extrinsic
-    (substrate charge traps, interfacial phonons, substrate-stabilized ripples, fabrication residues).
-    The Dirac point conductance is quantized at minimum σ ~ 4e²/h. Gate capacitance must match the serial
-    capacitor model for a suspended membrane to confirm suspension.
-  objective: Maximize carrier mobility by eliminating extrinsic scattering sources, thereby revealing
-    the intrinsic transport properties of Dirac fermions in graphene (observable Shubnikov–de Haas oscillations,
-    narrow Dirac peak, long mean free path).
-  regime: Low-temperature (~5 K), low-to-moderate carrier density (n ~ 10¹¹–10¹² cm⁻²), two-dimensional
-    massless Dirac fermion regime in vacuum. The mean free path approaches device dimensions (~1.2 μm),
-    entering a regime where edges and contacts become limiting.
-  invariants: Graphene lattice is defect-free (confirmed by prior structural evidence). The Dirac point
-    conductance quantum σ_min ~ 4e²/h is preserved. The serial capacitance model for a suspended membrane
-    provides a fixed reference for verifying suspension geometry.
+  objects: A single-atom-thick crystalline carbon sheet (graphene) with massless Dirac
+    fermion quasiparticles, patterned metallic contacts (Cr/Au), a gate electrode,
+    and a surrounding dielectric substrate (SiO₂/Si) that introduces extrinsic scattering
+    centers.
+  unknown: The carrier mobility μ (and equivalently the mean free path l) as a function
+    of carrier density n, and the identification of the dominant scattering mechanism
+    limiting transport.
+  constraints: Graphene is a nearly perfect crystal free of structural defects; scattering
+    is extrinsic (substrate charge traps, interfacial phonons, substrate-stabilized
+    ripples, fabrication residues). The Dirac point conductance is quantized at minimum
+    σ ~ 4e²/h. Gate capacitance must match the serial capacitor model for a suspended
+    membrane to confirm suspension.
+  objective: Maximize carrier mobility by eliminating extrinsic scattering sources,
+    thereby revealing the intrinsic transport properties of Dirac fermions in graphene
+    (observable Shubnikov–de Haas oscillations, narrow Dirac peak, long mean free
+    path).
+  regime: Low-temperature (~5 K), low-to-moderate carrier density (n ~ 10¹¹–10¹² cm⁻²),
+    two-dimensional massless Dirac fermion regime in vacuum. The mean free path approaches
+    device dimensions (~1.2 μm), entering a regime where edges and contacts become
+    limiting.
+  invariants: Graphene lattice is defect-free (confirmed by prior structural evidence).
+    The Dirac point conductance quantum σ_min ~ 4e²/h is preserved. The serial capacitance
+    model for a suspended membrane provides a fixed reference for verifying suspension
+    geometry.
 failed_attempts:
 - approach: Current annealing on substrate-supported (unsuspended) graphene devices
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Current annealing heated the graphene to ~600 °C and desorbed surface residues from the
-    top face, but impurities permanently trapped at the graphene–substrate interface on the bottom face
-    could not desorb because they were physically inaccessible, leaving the dominant scattering source
-    untouched.
+  why_it_failed: Current annealing heated the graphene to ~600 °C and desorbed surface
+    residues from the top face, but impurities permanently trapped at the graphene–substrate
+    interface on the bottom face could not desorb because they were physically inaccessible,
+    leaving the dominant scattering source untouched.
   span: s:011
-- approach: Prior attempts at suspending devices over trenches without multiple electrical contacts
+- approach: Prior attempts at suspending devices over trenches without multiple electrical
+    contacts
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Earlier suspended-device demonstrations lacked multiple electrical contacts on the graphene
-    channel, which precluded any transport measurement entirely—mobility could not be quantified.
+  why_it_failed: Earlier suspended-device demonstrations lacked multiple electrical
+    contacts on the graphene channel, which precluded any transport measurement entirely—mobility
+    could not be quantified.
   span: s:003
-- approach: Relying on graphene's intrinsic crystal perfection to achieve high mobility without addressing
-    the substrate
+- approach: Relying on graphene's intrinsic crystal perfection to achieve high mobility
+    without addressing the substrate
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Although graphene itself is a nearly perfect crystal free of structural defects, the
-    substrate introduced multiple confounding scattering mechanisms (charge traps, phonons, ripples, residues)
-    that were indistinguishable from intrinsic effects, capping mobility at ~25,000 cm² V⁻¹ s⁻¹ and broadening
-    the Dirac peak due to electron-hole puddle formation.
+  why_it_failed: Although graphene itself is a nearly perfect crystal free of structural
+    defects, the substrate introduced multiple confounding scattering mechanisms (charge
+    traps, phonons, ripples, residues) that were indistinguishable from intrinsic
+    effects, capping mobility at ~25,000 cm² V⁻¹ s⁻¹ and broadening the Dirac peak
+    due to electron-hole puddle formation.
   span: s:002
 operator_interface:
   requires:
-  - A thin-film material system whose intrinsic crystal quality is high but whose transport is limited
-    by extrinsic interface coupling to a supporting substrate
-  - A sacrificial substrate layer that can be selectively etched away beneath the active region without
-    damaging the film or its electrical contacts
-  - The ability to pass a large current through the film to induce localized Joule heating for desorption
+  - A thin-film material system whose intrinsic crystal quality is high but whose
+    transport is limited by extrinsic interface coupling to a supporting substrate
+  - A sacrificial substrate layer that can be selectively etched away beneath the
+    active region without damaging the film or its electrical contacts
+  - The ability to pass a large current through the film to induce localized Joule
+    heating for desorption
   produces:
-  - A free-standing membrane with both surfaces accessible to desorption, yielding near-intrinsic transport
-    with mobility enhanced by at least one order of magnitude
-  - Narrowed charge inhomogeneity broadening (Dirac peak width reduced by >10×) and emergence of quantum
-    oscillations at low magnetic fields
+  - A free-standing membrane with both surfaces accessible to desorption, yielding
+    near-intrinsic transport with mobility enhanced by at least one order of magnitude
+  - Narrowed charge inhomogeneity broadening (Dirac peak width reduced by >10×) and
+    emergence of quantum oscillations at low magnetic fields
   conflicts_with:
-  - Device geometries where the suspended span exceeds the electrostatic pull-in limit, causing membrane
-    collapse
-  - Systems where the film cannot sustain the current density needed for annealing without structural
-    failure
-  - Configurations where edge or contact scattering dominates once bulk scattering is eliminated, capping
-    further improvement
+  - Device geometries where the suspended span exceeds the electrostatic pull-in limit,
+    causing membrane collapse
+  - Systems where the film cannot sustain the current density needed for annealing
+    without structural failure
+  - Configurations where edge or contact scattering dominates once bulk scattering
+    is eliminated, capping further improvement
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Remove the dominant extrinsic coupling channel by physically isolating a thin conducting
-    layer from its supporting medium, then apply a bidirectional cleaning protocol that is only effective
-    once both interfaces are exposed, thereby recovering near-intrinsic transport.
+  abstract_form: 'Remove the dominant extrinsic coupling channel by physically isolating
+    a thin conducting layer from its supporting medium, then apply a bidirectional
+    cleaning protocol that is only effective once both interfaces are exposed, thereby
+    recovering near-intrinsic transport.
 
     '
-  before_state: 'A high-quality thin conducting layer is in intimate contact with a supporting substrate.
-    Multiple extrinsic scattering channels (charge traps, interfacial phonons, ripples, residues) are
-    active on both the top and bottom interfaces. The bottom interface is inaccessible to desorption or
-    cleaning, creating a hard mobility ceiling.
+  before_state: 'A high-quality thin conducting layer is in intimate contact with
+    a supporting substrate. Multiple extrinsic scattering channels (charge traps,
+    interfacial phonons, ripples, residues) are active on both the top and bottom
+    interfaces. The bottom interface is inaccessible to desorption or cleaning, creating
+    a hard mobility ceiling.
 
     '
-  obstacle: 'The dominant scattering source is the substrate interface itself, not intrinsic crystal defects.
-    Impurities permanently trapped at the buried interface cannot be removed by any surface-only cleaning
-    protocol, because the bottom surface is physically sealed against the substrate. This creates a mobility
-    ceiling that no amount of top-side annealing can overcome.
+  obstacle: 'The dominant scattering source is the substrate interface itself, not
+    intrinsic crystal defects. Impurities permanently trapped at the buried interface
+    cannot be removed by any surface-only cleaning protocol, because the bottom surface
+    is physically sealed against the substrate. This creates a mobility ceiling that
+    no amount of top-side annealing can overcome.
 
     '
-  transformation: 'Selectively etch away the sacrificial substrate layer beneath the active region to
-    create a free-standing membrane, exposing both surfaces. Then apply a current-driven heating protocol
-    that desorbs contaminants from both sides simultaneously—a step that is structurally impossible when
-    one side remains substrate-bonded.
+  transformation: 'Selectively etch away the sacrificial substrate layer beneath the
+    active region to create a free-standing membrane, exposing both surfaces. Then
+    apply a current-driven heating protocol that desorbs contaminants from both sides
+    simultaneously—a step that is structurally impossible when one side remains substrate-bonded.
 
     '
-  invariant_exploited: 'The conducting layer''s intrinsic crystalline perfection is preserved independently
-    of its environment; the scattering is entirely extrinsic and additive across the two interfaces. By
-    removing one interface entirely and making the other accessible, the total scattering rate drops multiplicatively
+  invariant_exploited: 'The conducting layer''s intrinsic crystalline perfection is
+    preserved independently of its environment; the scattering is entirely extrinsic
+    and additive across the two interfaces. By removing one interface entirely and
+    making the other accessible, the total scattering rate drops multiplicatively
     rather than requiring each channel to be individually suppressed.
 
     '
-  cost_paid: 'Mechanical fragility of the free-standing membrane limits the accessible gate voltage range
-    (±5 V), restricting the tunable parameter space. The fabrication requires a selective undercut etch
-    that must not damage pre-patterned contacts. Once bulk scattering is eliminated, edge and contact
-    scattering become the new limiting channels, capping further improvement in small devices.
+  cost_paid: 'Mechanical fragility of the free-standing membrane limits the accessible
+    gate voltage range (±5 V), restricting the tunable parameter space. The fabrication
+    requires a selective undercut etch that must not damage pre-patterned contacts.
+    Once bulk scattering is eliminated, edge and contact scattering become the new
+    limiting channels, capping further improvement in small devices.
 
     '
   preconditions:
-  - The thin layer must be mechanically self-supporting over the trench span (sufficient intrinsic stiffness-to-mass
-    ratio)
-  - A sacrificial substrate layer must exist that can be selectively removed without attacking the conducting
-    layer or its contacts
-  - The conducting layer must tolerate high current densities for Joule heating without structural degradation
-  - Electrical contacts must be patterned before the undercut step to avoid losing the contact geometry
+  - The thin layer must be mechanically self-supporting over the trench span (sufficient
+    intrinsic stiffness-to-mass ratio)
+  - A sacrificial substrate layer must exist that can be selectively removed without
+    attacking the conducting layer or its contacts
+  - The conducting layer must tolerate high current densities for Joule heating without
+    structural degradation
+  - Electrical contacts must be patterned before the undercut step to avoid losing
+    the contact geometry
   failure_modes:
-  - Electrostatic collapse of the suspended membrane when gate voltage exceeds the pull-in limit, destroying
-    the device
-  - Edge or contact scattering dominates in small devices, preventing further mobility gains even after
-    substrate removal
-  - The conducting layer lacks sufficient mechanical stiffness to span the trench without rupture during
-    or after etching
-  - Residual contamination re-adsorbs on the exposed surfaces if the device is not maintained under vacuum
-    after annealing
+  - Electrostatic collapse of the suspended membrane when gate voltage exceeds the
+    pull-in limit, destroying the device
+  - Edge or contact scattering dominates in small devices, preventing further mobility
+    gains even after substrate removal
+  - The conducting layer lacks sufficient mechanical stiffness to span the trench
+    without rupture during or after etching
+  - Residual contamination re-adsorbs on the exposed surfaces if the device is not
+    maintained under vacuum after annealing
 sources:
 - id: ARXIV-0802.2389
   title: Ultrahigh electron mobility in suspended graphene
@@ -191,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

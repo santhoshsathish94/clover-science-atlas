@@ -12,137 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 5672202c7205df756ca45110144e198cab79ac0ad34a1ca1acf63e2fef26d32c
-one_sentence_insight: Driving each cavity in a one-dimensional optomechanical array with two optical fields
-  produces a generalized SSH model with three complex hoppings, yielding three topological phases and
-  four edge-state types tunable by field phase.
-the_trick: By applying two laser tones at distinct frequencies to each cavity mode, the linearized optomechanical
-  Hamiltonian acquires a complex intracell hopping Je^{iφ} alongside two real intercell hoppings v and
-  z, mapping the array onto a generalized SSH model. The tunable phase φ shifts the center of the Bloch-vector
-  ellipse in momentum space, enabling continuous control of the winding number through three distinct
-  topological phases (W = 0, +1, −1) rather than the two phases available in the standard SSH model.
-counterfactual: Without the third complex hopping z ≠ 0, the model collapses to the standard SSH dimerized
-  chain with only two real hoppings, which supports at most one nontrivial topological phase and cannot
-  produce four distinct edge-state types or phase-controlled topological transitions.
+one_sentence_insight: Driving each cavity in a one-dimensional optomechanical array
+  with two optical fields produces a generalized SSH model with three complex hoppings,
+  yielding three topological phases and four edge-state types tunable by field phase.
+the_trick: By applying two laser tones at distinct frequencies to each cavity mode,
+  the linearized optomechanical Hamiltonian acquires a complex intracell hopping Je^{iφ}
+  alongside two real intercell hoppings v and z, mapping the array onto a generalized
+  SSH model. The tunable phase φ shifts the center of the Bloch-vector ellipse in
+  momentum space, enabling continuous control of the winding number through three
+  distinct topological phases (W = 0, +1, −1) rather than the two phases available
+  in the standard SSH model.
+counterfactual: Without the third complex hopping z ≠ 0, the model collapses to the
+  standard SSH dimerized chain with only two real hoppings, which supports at most
+  one nontrivial topological phase and cannot produce four distinct edge-state types
+  or phase-controlled topological transitions.
 enabling_conditions:
-- Each cavity mode must be driven by two optical fields at distinct frequencies with independently controllable
-  amplitudes and phases.
-- Linearization requires large classical steady-state amplitudes (|α_j| ≫ 1) with optomechanical couplings
-  small compared to mechanical frequencies.
-- No direct photon-photon or phonon-phonon hopping between same-type neighboring sites; only optomechanical
-  couplings link cavity and mechanical modes.
-- Adiabatic pumping protocols require modulation frequencies slow compared to the bulk band gap to avoid
-  Landau-Zener transitions.
+- Each cavity mode must be driven by two optical fields at distinct frequencies with
+  independently controllable amplitudes and phases.
+- Linearization requires large classical steady-state amplitudes (|α_j| ≫ 1) with
+  optomechanical couplings small compared to mechanical frequencies.
+- No direct photon-photon or phonon-phonon hopping between same-type neighboring sites;
+  only optomechanical couplings link cavity and mechanical modes.
+- Adiabatic pumping protocols require modulation frequencies slow compared to the
+  bulk band gap to avoid Landau-Zener transitions.
 problem_structure:
-  objects: A one-dimensional chain of N cavity (photon) modes a_j and N mechanical (phonon) modes b_j,
-    coupled pairwise by optomechanical interactions under external optical driving fields.
-  unknown: The topological phase diagram (winding number W as a function of hopping magnitudes J, v, z
-    and phase φ), the edge-state spectrum in an open chain, and adiabatic pumping protocols connecting
-    edge-state types.
-  constraints: Only optomechanical couplings between cavity and mechanical modes (no direct same-type
-    hopping). Linearization demands |α_j| ≫ 1 and weak optomechanical coupling relative to mechanical
-    frequencies. The effective Hamiltonian must preserve the bipartite SSH structure with three hoppings.
-  objective: Identify all topological phases characterized by integer winding numbers, classify edge-state
-    types in an open chain, and demonstrate adiabatic pumping between them by tuning driving-field parameters.
-  regime: One-dimensional tight-binding regime with N sites, linearized optomechanics around large classical
-    amplitudes, and zero-energy edge states well-separated from bulk bands when one hopping dominates.
-  invariants: The winding number W is a topological invariant that remains constant within each phase
-    and changes only at critical parameter values where the Bloch vector d(k) passes through the origin
-    (gap closing). The chiral symmetry of the bipartite SSH structure protects zero-energy edge states.
+  objects: A one-dimensional chain of N cavity (photon) modes a_j and N mechanical
+    (phonon) modes b_j, coupled pairwise by optomechanical interactions under external
+    optical driving fields.
+  unknown: The topological phase diagram (winding number W as a function of hopping
+    magnitudes J, v, z and phase φ), the edge-state spectrum in an open chain, and
+    adiabatic pumping protocols connecting edge-state types.
+  constraints: Only optomechanical couplings between cavity and mechanical modes (no
+    direct same-type hopping). Linearization demands |α_j| ≫ 1 and weak optomechanical
+    coupling relative to mechanical frequencies. The effective Hamiltonian must preserve
+    the bipartite SSH structure with three hoppings.
+  objective: Identify all topological phases characterized by integer winding numbers,
+    classify edge-state types in an open chain, and demonstrate adiabatic pumping
+    between them by tuning driving-field parameters.
+  regime: One-dimensional tight-binding regime with N sites, linearized optomechanics
+    around large classical amplitudes, and zero-energy edge states well-separated
+    from bulk bands when one hopping dominates.
+  invariants: The winding number W is a topological invariant that remains constant
+    within each phase and changes only at critical parameter values where the Bloch
+    vector d(k) passes through the origin (gap closing). The chiral symmetry of the
+    bipartite SSH structure protects zero-energy edge states.
 failed_attempts:
-- approach: Two-dimensional optomechanical crystals for Chern insulators and other topological phases
+- approach: Two-dimensional optomechanical crystals for Chern insulators and other
+    topological phases
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior optomechanical topological work relied on two-dimensional optomechanical crystals,
-    which are far more difficult to fabricate and tune than one-dimensional chains, limiting experimental
-    accessibility and parameter control.
+  why_it_failed: Prior optomechanical topological work relied on two-dimensional optomechanical
+    crystals, which are far more difficult to fabricate and tune than one-dimensional
+    chains, limiting experimental accessibility and parameter control.
   span: s:005
-- approach: One-dimensional optomechanical arrays mapped to the standard SSH model with two real hoppings
+- approach: One-dimensional optomechanical arrays mapped to the standard SSH model
+    with two real hoppings
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous one-dimensional optomechanical implementations mapped only to the standard SSH
-    model with two real hopping amplitudes, restricting the topological phase diagram to a single nontrivial
-    phase and precluding richer phase structure or phase-controlled transitions.
+  why_it_failed: Previous one-dimensional optomechanical implementations mapped only
+    to the standard SSH model with two real hopping amplitudes, restricting the topological
+    phase diagram to a single nontrivial phase and precluding richer phase structure
+    or phase-controlled transitions.
   span: s:006
 - approach: SSH model with three real hopping amplitudes (no complex phase)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without a complex phase-carrying hopping amplitude, there is no mechanism to imprint
-    a controllable phase on the effective photon-phonon coupling, so the winding number cannot be tuned
-    through a continuous phase parameter and the two distinct nontrivial phases remain inaccessible.
+  why_it_failed: Without a complex phase-carrying hopping amplitude, there is no mechanism
+    to imprint a controllable phase on the effective photon-phonon coupling, so the
+    winding number cannot be tuned through a continuous phase parameter and the two
+    distinct nontrivial phases remain inaccessible.
   span: s:007
 operator_interface:
   requires:
   - A bipartite lattice with at least two inequivalent sublattice sites per unit cell
-  - A linearization regime where classical steady-state amplitudes dominate quantum fluctuations
-  - Independent external control over at least three distinct hopping amplitudes (magnitudes and at least
-    one phase)
-  - Tunable external drive parameters (frequency, amplitude) that map continuously onto effective coupling
-    phases
+  - A linearization regime where classical steady-state amplitudes dominate quantum
+    fluctuations
+  - Independent external control over at least three distinct hopping amplitudes (magnitudes
+    and at least one phase)
+  - Tunable external drive parameters (frequency, amplitude) that map continuously
+    onto effective coupling phases
   produces:
-  - A generalized SSH Bloch Hamiltonian parameterized by three hopping amplitudes with a tunable complex
-    phase
-  - A winding-number-classified phase diagram with up to three distinct topological sectors (W = -1, 0,
-    +1)
-  - Multiple localized edge-state types in an open-boundary realization, distinguishable by sublattice
-    and boundary
-  - Adiabatic pumping protocols connecting all edge-state types via cyclic parameter modulation
+  - A generalized SSH Bloch Hamiltonian parameterized by three hopping amplitudes
+    with a tunable complex phase
+  - A winding-number-classified phase diagram with up to three distinct topological
+    sectors (W = -1, 0, +1)
+  - Multiple localized edge-state types in an open-boundary realization, distinguishable
+    by sublattice and boundary
+  - Adiabatic pumping protocols connecting all edge-state types via cyclic parameter
+    modulation
   conflicts_with:
-  - Linearization breaks down when classical amplitudes are not much larger than quantum fluctuations
-  - Adiabatic pumping fails when modulation frequency approaches the bulk band gap (Landau-Zener leakage)
-  - Edge-state spectral distinction degrades when intercell hopping asymmetry vanishes (z ≈ v)
+  - Linearization breaks down when classical amplitudes are not much larger than quantum
+    fluctuations
+  - Adiabatic pumping fails when modulation frequency approaches the bulk band gap
+    (Landau-Zener leakage)
+  - Edge-state spectral distinction degrades when intercell hopping asymmetry vanishes
+    (z ≈ v)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A multi-parameter-driven bipartite lattice system is reduced via linearization and external-field
-    phase imprinting to a generalized tight-binding model with three complex hopping amplitudes, whose
-    topological classification is captured by a winding number that depends on both coupling magnitudes
-    and a continuously tunable phase.
+  abstract_form: 'A multi-parameter-driven bipartite lattice system is reduced via
+    linearization and external-field phase imprinting to a generalized tight-binding
+    model with three complex hopping amplitudes, whose topological classification
+    is captured by a winding number that depends on both coupling magnitudes and a
+    continuously tunable phase.
 
     '
-  before_state: 'A bipartite lattice with only two real nearest-neighbor hopping amplitudes, supporting
-    at most one nontrivial topological phase (winding number ±1) and a single type of boundary-localized
-    state.
+  before_state: 'A bipartite lattice with only two real nearest-neighbor hopping amplitudes,
+    supporting at most one nontrivial topological phase (winding number ±1) and a
+    single type of boundary-localized state.
 
     '
-  obstacle: 'The two-real-hopping constraint limits the topological phase diagram to a single nontrivial
-    sector; no continuous phase parameter exists to drive transitions between distinct topological classes,
-    and only one edge-state type can appear at each boundary.
+  obstacle: 'The two-real-hopping constraint limits the topological phase diagram
+    to a single nontrivial sector; no continuous phase parameter exists to drive transitions
+    between distinct topological classes, and only one edge-state type can appear
+    at each boundary.
 
     '
-  transformation: 'Apply multiple external drives at distinct frequencies to each lattice site, linearize
-    around large classical steady-state amplitudes to generate a complex intracell hopping Je^{iφ} alongside
-    two real intercell hoppings v and z, then map to a Bloch Hamiltonian H''(k) = d(k)·σ whose winding
-    number W is computed from the trajectory of d(k) in the Brillouin zone.
+  transformation: 'Apply multiple external drives at distinct frequencies to each
+    lattice site, linearize around large classical steady-state amplitudes to generate
+    a complex intracell hopping Je^{iφ} alongside two real intercell hoppings v and
+    z, then map to a Bloch Hamiltonian H''(k) = d(k)·σ whose winding number W is computed
+    from the trajectory of d(k) in the Brillouin zone.
 
     '
-  invariant_exploited: 'The winding number W = (1/2π) ∫ d/dk arg[d_x + i d_y] dk is a topological invariant
-    of the map from the Brillouin-zone circle to the punctured plane, remaining quantized under continuous
-    deformations of (J, v, z, φ) that do not close the bulk gap.
+  invariant_exploited: 'The winding number W = (1/2π) ∫ d/dk arg[d_x + i d_y] dk is
+    a topological invariant of the map from the Brillouin-zone circle to the punctured
+    plane, remaining quantized under continuous deformations of (J, v, z, φ) that
+    do not close the bulk gap.
 
     '
-  cost_paid: 'Requires strong classical driving fields (|α| ≫ 1) to justify linearization; the effective
-    model is valid only in the weak-coupling fluctuation regime; adiabatic pumping protocols require modulation
-    slow compared to the bulk gap, limiting operational speed.
+  cost_paid: 'Requires strong classical driving fields (|α| ≫ 1) to justify linearization;
+    the effective model is valid only in the weak-coupling fluctuation regime; adiabatic
+    pumping protocols require modulation slow compared to the bulk gap, limiting operational
+    speed.
 
     '
   preconditions:
   - Bipartite lattice structure with two inequivalent sublattice sites per unit cell
-  - At least two independent external drive tones per site to generate a complex hopping phase
-  - Linearization regime satisfied (classical amplitudes ≫ quantum fluctuations, couplings ≪ characteristic
-    frequencies)
-  - Bulk band gap remains open throughout the parameter trajectory (no gap closing except at topological
-    transitions)
+  - At least two independent external drive tones per site to generate a complex hopping
+    phase
+  - Linearization regime satisfied (classical amplitudes ≫ quantum fluctuations, couplings
+    ≪ characteristic frequencies)
+  - Bulk band gap remains open throughout the parameter trajectory (no gap closing
+    except at topological transitions)
   failure_modes:
-  - Linearization invalid when classical steady-state amplitudes are not dominant, causing higher-order
-    terms to corrupt the effective SSH mapping
-  - Topological invariant becomes ill-defined at gap-closing critical points where d(k) passes through
-    the origin
-  - Adiabatic pumping fidelity degrades when modulation frequency approaches the bulk gap, inducing non-adiabatic
-    (Landau-Zener) transitions between edge and bulk states
-  - Edge-state spectral distinction collapses when the intercell hopping asymmetry vanishes, merging previously
-    distinct edge-state types
+  - Linearization invalid when classical steady-state amplitudes are not dominant,
+    causing higher-order terms to corrupt the effective SSH mapping
+  - Topological invariant becomes ill-defined at gap-closing critical points where
+    d(k) passes through the origin
+  - Adiabatic pumping fidelity degrades when modulation frequency approaches the bulk
+    gap, inducing non-adiabatic (Landau-Zener) transitions between edge and bulk states
+  - Edge-state spectral distinction collapses when the intercell hopping asymmetry
+    vanishes, merging previously distinct edge-state types
 sources:
 - id: ARXIV-1807.07880
-  title: Generalized Su-Schrieffer-Heeger model in one dimensional optomechanical arrays
+  title: Generalized Su-Schrieffer-Heeger model in one dimensional optomechanical
+    arrays
   url: https://arxiv.org/abs/1807.07880
 solves:
 - P-generalized-su-schrieffer-heeger-model-in-one-dimensiona
@@ -186,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

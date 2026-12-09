@@ -12,142 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 84a2528fb7dc195f34022cfa63ff12252a76d237e845872cf809d1adfcd05aef
-one_sentence_insight: A Bayesian hierarchical mixing model with a Dirichlet prior and explicit residual
-  error term converts stable-isotope source partitioning into a well-posed probabilistic inference yielding
-  full posterior distributions.
-the_trick: Add a residual error term ε_ij to absorb all inter-observation variance not explained by source
-  variation or trophic enrichment factors, and place a Dirichlet prior on the K proportions so they sum
-  to unity while remaining free parameters estimated via MCMC. This lets source variation, TEF variation,
-  and residual error propagate simultaneously through the likelihood, producing true posterior probability
+one_sentence_insight: A Bayesian hierarchical mixing model with a Dirichlet prior
+  and explicit residual error term converts stable-isotope source partitioning into
+  a well-posed probabilistic inference yielding full posterior distributions.
+the_trick: Add a residual error term ε_ij to absorb all inter-observation variance
+  not explained by source variation or trophic enrichment factors, and place a Dirichlet
+  prior on the K proportions so they sum to unity while remaining free parameters
+  estimated via MCMC. This lets source variation, TEF variation, and residual error
+  propagate simultaneously through the likelihood, producing true posterior probability
   densities rather than unranked feasible ranges.
-counterfactual: Without the residual error term (as in MixSIR) the model ignores real biological variability
-  and misattributes it to source proportions. Without Bayesian uncertainty propagation (as in IsoSource)
-  the output is a set of feasible solution ranges with no probabilistic ranking, making downstream uncertainty
-  analysis impossible.
+counterfactual: Without the residual error term (as in MixSIR) the model ignores real
+  biological variability and misattributes it to source proportions. Without Bayesian
+  uncertainty propagation (as in IsoSource) the output is a set of feasible solution
+  ranges with no probabilistic ranking, making downstream uncertainty analysis impossible.
 enabling_conditions:
-- Source isotope values and trophic enrichment factors are modeled as normally distributed random variables
-  with known or estimable means and variances
-- Proportions are constrained to sum to unity via a Dirichlet prior, reducing the effective parameter
-  space
+- Source isotope values and trophic enrichment factors are modeled as normally distributed
+  random variables with known or estimable means and variances
+- Proportions are constrained to sum to unity via a Dirichlet prior, reducing the
+  effective parameter space
 - MCMC sampling is computationally feasible for the hierarchical model dimensionality
-- The number of isotopes plus one is at least comparable to the number of sources, or the Dirichlet prior
-  provides sufficient regularization
+- The number of isotopes plus one is at least comparable to the number of sources,
+  or the Dirichlet prior provides sufficient regularization
 problem_structure:
-  objects: A set of K dietary sources each characterized by J isotope ratios (with means and variances),
-    trophic enrichment factors (TEFs) per isotope per source (with means and variances), and N consumer
-    tissue isotope measurements X_ij.
-  unknown: The K source proportions p_k (dietary contribution fractions) for each consumer, treated as
-    unknown parameters with full posterior distributions rather than point estimates.
-  constraints: Proportions must sum to unity (Dirichlet constraint). Source values and TEFs carry normally
-    distributed measurement and biological variability. Systems are often underdetermined (more sources
-    than isotopes plus one), so no unique algebraic solution exists.
-  objective: Compute the full posterior probability density for each source proportion p_k by maximizing
-    the joint likelihood of consumer isotope data given source values, TEFs, and residual error, integrated
-    over all parameter uncertainty via MCMC.
-  regime: Finite-sample ecological regime with typically 2–3 isotopes and 3–5 sources per consumer, where
-    measurement noise, biological variability, and underdetermination all coexist simultaneously.
-  invariants: Proportions sum to unity by construction (Dirichlet prior). Consumer mean is a proportion-weighted
-    sum of source means plus TEF corrections. Consumer variance combines proportion-weighted source and
-    TEF variances additively with residual variance.
+  objects: A set of K dietary sources each characterized by J isotope ratios (with
+    means and variances), trophic enrichment factors (TEFs) per isotope per source
+    (with means and variances), and N consumer tissue isotope measurements X_ij.
+  unknown: The K source proportions p_k (dietary contribution fractions) for each
+    consumer, treated as unknown parameters with full posterior distributions rather
+    than point estimates.
+  constraints: Proportions must sum to unity (Dirichlet constraint). Source values
+    and TEFs carry normally distributed measurement and biological variability. Systems
+    are often underdetermined (more sources than isotopes plus one), so no unique
+    algebraic solution exists.
+  objective: Compute the full posterior probability density for each source proportion
+    p_k by maximizing the joint likelihood of consumer isotope data given source values,
+    TEFs, and residual error, integrated over all parameter uncertainty via MCMC.
+  regime: Finite-sample ecological regime with typically 2–3 isotopes and 3–5 sources
+    per consumer, where measurement noise, biological variability, and underdetermination
+    all coexist simultaneously.
+  invariants: Proportions sum to unity by construction (Dirichlet prior). Consumer
+    mean is a proportion-weighted sum of source means plus TEF corrections. Consumer
+    variance combines proportion-weighted source and TEF variances additively with
+    residual variance.
 failed_attempts:
 - approach: Simple linear mixing models (zero-variability algebraic solution)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These models assumed zero variability within sources and produced unique solutions only
-    for mathematically determined systems, which is useless in natural ecology where every source carries
-    biological variation.
+  why_it_failed: These models assumed zero variability within sources and produced
+    unique solutions only for mathematically determined systems, which is useless
+    in natural ecology where every source carries biological variation.
   span: s:003
 - approach: IsoError (propagated variation through linear mixing)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: IsoError extended linear mixing by propagating variation to produce uncertainty in outputs,
-    but it remained constrained by the number of sources it could handle, making it inapplicable to realistic
-    multi-source ecological systems.
+  why_it_failed: IsoError extended linear mixing by propagating variation to produce
+    uncertainty in outputs, but it remained constrained by the number of sources it
+    could handle, making it inapplicable to realistic multi-source ecological systems.
   span: s:005
 - approach: IsoSource (iterative feasible-solution enumeration)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: IsoSource could handle many more sources than isotopes by finding feasible solutions,
-    but it could not incorporate uncertainty or variation in parameters, and its outputs were ranges bounded
-    by an arbitrary user-defined threshold with no probabilistic ranking of which solutions were most
-    likely.
+  why_it_failed: IsoSource could handle many more sources than isotopes by finding
+    feasible solutions, but it could not incorporate uncertainty or variation in parameters,
+    and its outputs were ranges bounded by an arbitrary user-defined threshold with
+    no probabilistic ranking of which solutions were most likely.
   span: s:005
 operator_interface:
   requires:
-  - A set of K mixture components each characterized by a measurable signal with known or estimable mean
-    and variance
-  - A set of J consumer-level observations that are linear mixtures of the K components plus additive
-    corrections
+  - A set of K mixture components each characterized by a measurable signal with known
+    or estimable mean and variance
+  - A set of J consumer-level observations that are linear mixtures of the K components
+    plus additive corrections
   - A sum-to-unity constraint on the K unknown proportions (simplex constraint)
-  - At least J >= 1 independent observation channels; underdetermined regime (K > J+1) is acceptable
+  - At least J >= 1 independent observation channels; underdetermined regime (K >
+    J+1) is acceptable
   produces:
-  - Full posterior probability distributions over each of the K proportions on the simplex, not merely
-    feasible ranges
-  - Simultaneous estimates of component-level and correction-level variances propagated through the likelihood
-  - Credible intervals with near-nominal coverage even under assumption violations (heavy-tailed errors,
-    correlated sources)
+  - Full posterior probability distributions over each of the K proportions on the
+    simplex, not merely feasible ranges
+  - Simultaneous estimates of component-level and correction-level variances propagated
+    through the likelihood
+  - Credible intervals with near-nominal coverage even under assumption violations
+    (heavy-tailed errors, correlated sources)
   conflicts_with:
-  - Systems where components violate the independence assumption (e.g., combined sources that are isotopically
-    indistinguishable)
-  - Systems where the simplex constraint does not hold (proportions need not sum to unity)
-  - Cases where the model is forced to fit despite observations lying outside the convex hull of component
-    signatures
+  - Systems where components violate the independence assumption (e.g., combined sources
+    that are isotopically indistinguishable)
+  - Systems where the simplex constraint does not hold (proportions need not sum to
+    unity)
+  - Cases where the model is forced to fit despite observations lying outside the
+    convex hull of component signatures
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'An underdetermined linear mixture problem with noisy component parameters is reduced
-    to a well-posed Bayesian inference task by embedding the simplex-constrained proportions in a Dirichlet
-    prior, absorbing all unexplained variance into an explicit residual-error term, and solving via MCMC
-    to yield full posterior distributions rather than feasible ranges.
+  abstract_form: 'An underdetermined linear mixture problem with noisy component parameters
+    is reduced to a well-posed Bayesian inference task by embedding the simplex-constrained
+    proportions in a Dirichlet prior, absorbing all unexplained variance into an explicit
+    residual-error term, and solving via MCMC to yield full posterior distributions
+    rather than feasible ranges.
 
     '
-  before_state: 'A system of J linear equations in K unknown proportions (K > J) with noisy, uncertain
-    component signatures and uncertain correction factors, yielding either no solution or a set of feasible
-    solutions with no way to rank them by likelihood.
+  before_state: 'A system of J linear equations in K unknown proportions (K > J) with
+    noisy, uncertain component signatures and uncertain correction factors, yielding
+    either no solution or a set of feasible solutions with no way to rank them by
+    likelihood.
 
     '
-  obstacle: 'The system is underdetermined (more unknowns than equations) and all parameters carry measurement
-    or biological variability, so deterministic algebraic solvers either fail or return unranked feasible
-    ranges; prior iterative solvers handled either many sources or uncertainty, but never both simultaneously,
-    and none incorporated correction-factor variability or residual error.
+  obstacle: 'The system is underdetermined (more unknowns than equations) and all
+    parameters carry measurement or biological variability, so deterministic algebraic
+    solvers either fail or return unranked feasible ranges; prior iterative solvers
+    handled either many sources or uncertainty, but never both simultaneously, and
+    none incorporated correction-factor variability or residual error.
 
     '
-  transformation: '(1) Reformulate the deterministic mixing equations as a hierarchical likelihood where
-    each observation is a proportion-weighted sum of normally distributed component means plus correction
-    terms plus a residual error ε. (2) Place a Dirichlet prior on the K proportions to enforce the sum-to-unity
-    constraint while allowing flexible prior information. (3) Estimate all unknowns—proportions, component
-    variances, correction variances, and residual variance—simultaneously via MCMC, producing full posterior
-    densities.
+  transformation: '(1) Reformulate the deterministic mixing equations as a hierarchical
+    likelihood where each observation is a proportion-weighted sum of normally distributed
+    component means plus correction terms plus a residual error ε. (2) Place a Dirichlet
+    prior on the K proportions to enforce the sum-to-unity constraint while allowing
+    flexible prior information. (3) Estimate all unknowns—proportions, component variances,
+    correction variances, and residual variance—simultaneously via MCMC, producing
+    full posterior densities.
 
     '
-  invariant_exploited: 'The sum-to-unity constraint on proportions defines a (K-1)-simplex, which is the
-    natural support of the Dirichlet distribution; this algebraic identity allows the constraint to be
-    encoded directly in the prior rather than imposed as a hard algebraic boundary, converting a constrained
-    optimization into unconstrained Bayesian inference.
+  invariant_exploited: 'The sum-to-unity constraint on proportions defines a (K-1)-simplex,
+    which is the natural support of the Dirichlet distribution; this algebraic identity
+    allows the constraint to be encoded directly in the prior rather than imposed
+    as a hard algebraic boundary, converting a constrained optimization into unconstrained
+    Bayesian inference.
 
     '
-  cost_paid: 'MCMC sampling is computationally expensive relative to closed-form or iterative feasible-range
-    solvers; the model assumes normality of component and correction variability (though the likelihood
-    can be recoded for non-normal errors); and the model will always return a fit even when the data lie
-    outside the feasible convex hull, requiring external diagnostic checks.
+  cost_paid: 'MCMC sampling is computationally expensive relative to closed-form or
+    iterative feasible-range solvers; the model assumes normality of component and
+    correction variability (though the likelihood can be recoded for non-normal errors);
+    and the model will always return a fit even when the data lie outside the feasible
+    convex hull, requiring external diagnostic checks.
 
     '
   preconditions:
-  - Each mixture component must have a measurable signature with estimable mean and variance per observation
-    channel
-  - The mixing process must be linear (proportions enter as additive weights on component signatures)
-  - A sum-to-unity constraint on proportions must be meaningful (i.e., components partition a conserved
-    quantity)
-  - Components must be isotopically (or more abstractly, spectrally) distinguishable from one another
-    relative to measurement noise
+  - Each mixture component must have a measurable signature with estimable mean and
+    variance per observation channel
+  - The mixing process must be linear (proportions enter as additive weights on component
+    signatures)
+  - A sum-to-unity constraint on proportions must be meaningful (i.e., components
+    partition a conserved quantity)
+  - Components must be isotopically (or more abstractly, spectrally) distinguishable
+    from one another relative to measurement noise
   failure_modes:
-  - When two or more components are nearly identical in signature space, the posterior becomes diffuse
-    and proportions are poorly identified regardless of the number of observation channels
-  - When the number of sources K grows large relative to observation channels J, posterior coverage degrades
-    even though the model still returns estimates
-  - When observations fall outside the convex hull of component signatures, the model still fits but produces
-    misleadingly precise estimates that should be rejected by external diagnostics
-  - When the normality assumption on component or correction variability is severely violated and the
-    likelihood is not recoded, credible intervals may have incorrect coverage
+  - When two or more components are nearly identical in signature space, the posterior
+    becomes diffuse and proportions are poorly identified regardless of the number
+    of observation channels
+  - When the number of sources K grows large relative to observation channels J, posterior
+    coverage degrades even though the model still returns estimates
+  - When observations fall outside the convex hull of component signatures, the model
+    still fits but produces misleadingly precise estimates that should be rejected
+    by external diagnostics
+  - When the normality assumption on component or correction variability is severely
+    violated and the likelihood is not recoded, credible intervals may have incorrect
+    coverage
 sources:
 - id: PMC-2837382
   title: 'Source Partitioning Using Stable Isotopes: Coping with Too Much Variation'
@@ -195,6 +213,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

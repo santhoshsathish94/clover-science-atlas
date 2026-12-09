@@ -12,137 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: d4295a0bfcf63f7c1e38f0e22c482b317695cfb9d302df42826e3e68bf110036
-one_sentence_insight: Deep-sea sediments are a major, previously unknown sink for microplastic fibres,
-  with concentrations up to four orders of magnitude higher than surface waters.
-the_trick: The authors sampled deep-sea sediment cores down to 3500 m and, critically, used density-separation
-  extraction combined with FT-IR spectroscopy that explicitly enumerated microfibres—previously ignored
-  by surface and shallow surveys. This dual correction of habitat (benthic vs. pelagic) and methodology
-  (fibre-inclusive counting) revealed the dominant missing fraction of manufactured plastic.
-counterfactual: Without deep-sea sampling and fibre-specific enumeration, the bulk of manufactured plastic
-  would remain unaccounted for, as surface-only surveys systematically miss the dominant fibre fraction
-  that sinks and accumulates on the ocean floor.
+one_sentence_insight: Deep-sea sediments are a major, previously unknown sink for
+  microplastic fibres, with concentrations up to four orders of magnitude higher than
+  surface waters.
+the_trick: The authors sampled deep-sea sediment cores down to 3500 m and, critically,
+  used density-separation extraction combined with FT-IR spectroscopy that explicitly
+  enumerated microfibres—previously ignored by surface and shallow surveys. This dual
+  correction of habitat (benthic vs. pelagic) and methodology (fibre-inclusive counting)
+  revealed the dominant missing fraction of manufactured plastic.
+counterfactual: Without deep-sea sampling and fibre-specific enumeration, the bulk
+  of manufactured plastic would remain unaccounted for, as surface-only surveys systematically
+  miss the dominant fibre fraction that sinks and accumulates on the ocean floor.
 enabling_conditions:
-- Density-separation extraction (NaCl at SG 1.2 or Ludox-TM 40 at SG 1.16) that isolates low-density fibres
-  from sediment grains
-- FT-IR spectroscopy with quality-index thresholds (≥0.7 accepted) to confirm polymer identity and eliminate
-  contamination false positives
-- Strict contamination controls including clean-lab processing, cotton clothing, and daily blank checks
-  via 32 μm sieve filtration
-- Multi-cruise, multi-basin sampling (seven cruises, 2001–2012) spanning subtropical to subpolar regions
-  and depths to 3500 m
+- Density-separation extraction (NaCl at SG 1.2 or Ludox-TM 40 at SG 1.16) that isolates
+  low-density fibres from sediment grains
+- FT-IR spectroscopy with quality-index thresholds (≥0.7 accepted) to confirm polymer
+  identity and eliminate contamination false positives
+- Strict contamination controls including clean-lab processing, cotton clothing, and
+  daily blank checks via 32 μm sieve filtration
+- Multi-cruise, multi-basin sampling (seven cruises, 2001–2012) spanning subtropical
+  to subpolar regions and depths to 3500 m
 problem_structure:
-  objects: Microplastic fibres (2–3 mm length, <0.1 mm diameter) suspended in or embedded within deep-sea
-    sediment matrices, alongside surface-water particulate loads and shallow-sediment reference samples.
-  unknown: The spatial distribution and concentration of microplastic debris across ocean depth strata,
-    specifically the total fraction of manufactured plastic unaccounted for by surface and shoreline surveys.
-  constraints: Polymer density determines buoyancy and sinking rate; biofouling and marine-snow aggregation
-    increase effective density over time; submarine canyons and dense shelf water cascading act as preferential
-    conduits to the benthic zone; contamination controls limit false-positive identification.
-  objective: Quantify microplastic abundance per unit volume in deep-sea sediments and compare against
-    surface-water baselines to identify the missing plastic sink.
-  regime: Global marine basin scale, depth range 0–3500 m, particle size range 32 μm to ~3 mm, spanning
-    subtropical to subpolar oceanographic regimes.
-  invariants: Total manufactured plastic production is conserved; negatively buoyant polymers sink irreversibly
-    once biofouled; fibre morphology is the dominant particle type in benthic habitats regardless of geographic
-    location.
+  objects: Microplastic fibres (2–3 mm length, <0.1 mm diameter) suspended in or embedded
+    within deep-sea sediment matrices, alongside surface-water particulate loads and
+    shallow-sediment reference samples.
+  unknown: The spatial distribution and concentration of microplastic debris across
+    ocean depth strata, specifically the total fraction of manufactured plastic unaccounted
+    for by surface and shoreline surveys.
+  constraints: Polymer density determines buoyancy and sinking rate; biofouling and
+    marine-snow aggregation increase effective density over time; submarine canyons
+    and dense shelf water cascading act as preferential conduits to the benthic zone;
+    contamination controls limit false-positive identification.
+  objective: Quantify microplastic abundance per unit volume in deep-sea sediments
+    and compare against surface-water baselines to identify the missing plastic sink.
+  regime: Global marine basin scale, depth range 0–3500 m, particle size range 32
+    μm to ~3 mm, spanning subtropical to subpolar oceanographic regimes.
+  invariants: Total manufactured plastic production is conserved; negatively buoyant
+    polymers sink irreversibly once biofouled; fibre morphology is the dominant particle
+    type in benthic habitats regardless of geographic location.
 failed_attempts:
 - approach: Surface-water and shoreline surveys that excluded microfibres from enumeration
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Surface-water sampling methods did not enumerate microplastic fibres, which are the most
-    numerous particle type in shallow-water habitats and some biota, causing the dominant fibre fraction
-    to be entirely absent from abundance estimates.
+  why_it_failed: Surface-water sampling methods did not enumerate microplastic fibres,
+    which are the most numerous particle type in shallow-water habitats and some biota,
+    causing the dominant fibre fraction to be entirely absent from abundance estimates.
   span: s:015
-- approach: Prior deep-sea study using different separation methods that did not count microfibres
+- approach: Prior deep-sea study using different separation methods that did not count
+    microfibres
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The earlier deep-sea study employed separation methods that critically did not count
-    microfibres, yielding very low abundance estimates that masked the true concentration of plastic debris
-    in benthic sediments.
+  why_it_failed: The earlier deep-sea study employed separation methods that critically
+    did not count microfibres, yielding very low abundance estimates that masked the
+    true concentration of plastic debris in benthic sediments.
   span: s:015
-- approach: Reliance on oceanic gyre accumulation and shallow-water sediment surveys as the primary sinks
+- approach: Reliance on oceanic gyre accumulation and shallow-water sediment surveys
+    as the primary sinks
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Even the discovery of widespread microplastic accumulation in oceanic gyres and shallow-water
-    sediments failed to explain the missing fraction of manufactured plastic, indicating that the dominant
-    sink lay in an unsampled habitat.
+  why_it_failed: Even the discovery of widespread microplastic accumulation in oceanic
+    gyres and shallow-water sediments failed to explain the missing fraction of manufactured
+    plastic, indicating that the dominant sink lay in an unsampled habitat.
   span: s:002
 operator_interface:
   requires:
-  - A target sub-domain (previously unsampled or under-sampled region of the search space) identified
-    as a plausible sink for the missing quantity
-  - A particle-type-aware or class-aware enumeration protocol that does not systematically exclude any
-    dominant sub-population
-  - A contamination-control protocol with blank checks to ensure detected signals are genuine and not
-    artefacts of the extraction process
+  - A target sub-domain (previously unsampled or under-sampled region of the search
+    space) identified as a plausible sink for the missing quantity
+  - A particle-type-aware or class-aware enumeration protocol that does not systematically
+    exclude any dominant sub-population
+  - A contamination-control protocol with blank checks to ensure detected signals
+    are genuine and not artefacts of the extraction process
   produces:
-  - Quantitative abundance measurements in the previously unmeasured sub-domain, enabling order-of-magnitude
-    comparison with prior measurements in the over-sampled sub-domain
-  - Identification of the dominant particle/class type in the newly sampled sub-domain, which may differ
-    from the dominant type in the over-sampled sub-domain
+  - Quantitative abundance measurements in the previously unmeasured sub-domain, enabling
+    order-of-magnitude comparison with prior measurements in the over-sampled sub-domain
+  - Identification of the dominant particle/class type in the newly sampled sub-domain,
+    which may differ from the dominant type in the over-sampled sub-domain
   conflicts_with:
-  - When the extraction or enumeration methodology differs between the newly sampled sub-domain and the
-    reference sub-domain, confounding true abundance differences with methodological artefacts
-  - When the newly sampled sub-domain is too small or geographically limited to support extrapolation
-    to the full domain
+  - When the extraction or enumeration methodology differs between the newly sampled
+    sub-domain and the reference sub-domain, confounding true abundance differences
+    with methodological artefacts
+  - When the newly sampled sub-domain is too small or geographically limited to support
+    extrapolation to the full domain
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: targeted_sink_discovery_via_habitat_and_methodology_expansion
-  abstract_form: 'Expand the sampling domain to an unsampled sub-region and simultaneously correct the
-    measurement protocol to capture the dominant sub-population, revealing a previously hidden concentration
-    of the target quantity that accounts for a large fraction of the unaccounted mass.
+  abstract_form: 'Expand the sampling domain to an unsampled sub-region and simultaneously
+    correct the measurement protocol to capture the dominant sub-population, revealing
+    a previously hidden concentration of the target quantity that accounts for a large
+    fraction of the unaccounted mass.
 
     '
-  before_state: 'A quantity is known to be produced at scale, but surveys restricted to a single sub-domain
-    (the most accessible or historically sampled region) using a protocol that systematically misses the
-    dominant sub-population yield abundances orders of magnitude below expected totals, leaving a large
-    fraction of the quantity unaccounted for.
+  before_state: 'A quantity is known to be produced at scale, but surveys restricted
+    to a single sub-domain (the most accessible or historically sampled region) using
+    a protocol that systematically misses the dominant sub-population yield abundances
+    orders of magnitude below expected totals, leaving a large fraction of the quantity
+    unaccounted for.
 
     '
-  obstacle: 'The dominant sub-population is both spatially segregated into an unsampled sub-domain and
-    morphologically or physically distinct from the sub-population targeted by the existing protocol,
-    creating a dual blind spot: wrong location and wrong detection criterion.
+  obstacle: 'The dominant sub-population is both spatially segregated into an unsampled
+    sub-domain and morphologically or physically distinct from the sub-population
+    targeted by the existing protocol, creating a dual blind spot: wrong location
+    and wrong detection criterion.
 
     '
-  transformation: 'Simultaneously (1) extend sampling to the previously unmeasured sub-domain where physical
-    or dynamical processes concentrate the target quantity, and (2) replace or augment the enumeration
-    protocol with a class-aware method that captures all dominant sub-populations, then apply a density-
-    or property-based separation to isolate the target from the matrix, followed by spectroscopic or identity-level
-    confirmation with quality-index thresholds to eliminate false positives.
+  transformation: 'Simultaneously (1) extend sampling to the previously unmeasured
+    sub-domain where physical or dynamical processes concentrate the target quantity,
+    and (2) replace or augment the enumeration protocol with a class-aware method
+    that captures all dominant sub-populations, then apply a density- or property-based
+    separation to isolate the target from the matrix, followed by spectroscopic or
+    identity-level confirmation with quality-index thresholds to eliminate false positives.
 
     '
-  invariant_exploited: 'Differential physical properties (e.g., buoyancy, density, biofouling-driven settling)
-    cause the target quantity to accumulate in a specific sub-domain over time, creating a concentration
-    gradient that is exploitable by targeted sampling; additionally, a measurable physical property difference
-    (e.g., density relative to a separation medium) allows selective isolation of the target from the
-    surrounding matrix.
+  invariant_exploited: 'Differential physical properties (e.g., buoyancy, density,
+    biofouling-driven settling) cause the target quantity to accumulate in a specific
+    sub-domain over time, creating a concentration gradient that is exploitable by
+    targeted sampling; additionally, a measurable physical property difference (e.g.,
+    density relative to a separation medium) allows selective isolation of the target
+    from the surrounding matrix.
 
     '
-  cost_paid: 'Extended sampling effort across multiple expeditions or campaigns to reach the previously
-    unsampled sub-domain; strict contamination-control overhead (clean facilities, blank checks); spectroscopic
-    confirmation cost per detected particle; inability to perform rigorous statistical comparison between
-    sub-domains due to small sample sizes and methodological heterogeneity between teams.
+  cost_paid: 'Extended sampling effort across multiple expeditions or campaigns to
+    reach the previously unsampled sub-domain; strict contamination-control overhead
+    (clean facilities, blank checks); spectroscopic confirmation cost per detected
+    particle; inability to perform rigorous statistical comparison between sub-domains
+    due to small sample sizes and methodological heterogeneity between teams.
 
     '
   preconditions:
-  - A physical or dynamical mechanism exists that transports and concentrates the target quantity into
-    a specific, identifiable sub-domain over time
-  - The dominant sub-population in the target sub-domain differs in a measurable physical property (e.g.,
-    density, size, morphology) from the surrounding matrix, enabling selective extraction
-  - A contamination-free baseline can be established through blank controls to distinguish genuine detections
-    from artefacts
-  - The enumeration protocol is capable of resolving the dominant sub-population (e.g., fine enough mesh
-    or detection threshold to capture fibres or small particles)
+  - A physical or dynamical mechanism exists that transports and concentrates the
+    target quantity into a specific, identifiable sub-domain over time
+  - The dominant sub-population in the target sub-domain differs in a measurable physical
+    property (e.g., density, size, morphology) from the surrounding matrix, enabling
+    selective extraction
+  - A contamination-free baseline can be established through blank controls to distinguish
+    genuine detections from artefacts
+  - The enumeration protocol is capable of resolving the dominant sub-population (e.g.,
+    fine enough mesh or detection threshold to capture fibres or small particles)
   failure_modes:
-  - If the extraction or enumeration methodology differs between the newly sampled sub-domain and the
-    reference sub-domain, observed abundance differences may reflect methodological artefacts rather than
-    true concentration differences
-  - If the newly sampled sub-domain covers too small a geographic or parameter-space extent, extrapolation
-    to global or full-domain inventories remains speculative
-  - If non-target entities in the same density or property fraction are abundant (e.g., structurally similar
-    but chemically distinct materials), they inflate abundance estimates and complicate classification
-  - If the physical concentration mechanism is weak or variable, the target sub-domain may not contain
-    a significantly elevated concentration, and the expanded sampling yields no new insight
+  - If the extraction or enumeration methodology differs between the newly sampled
+    sub-domain and the reference sub-domain, observed abundance differences may reflect
+    methodological artefacts rather than true concentration differences
+  - If the newly sampled sub-domain covers too small a geographic or parameter-space
+    extent, extrapolation to global or full-domain inventories remains speculative
+  - If non-target entities in the same density or property fraction are abundant (e.g.,
+    structurally similar but chemically distinct materials), they inflate abundance
+    estimates and complicate classification
+  - If the physical concentration mechanism is weak or variable, the target sub-domain
+    may not contain a significantly elevated concentration, and the expanded sampling
+    yields no new insight
 sources:
 - id: PMC-4448771
   title: The deep sea is a major sink for microplastic debris
@@ -187,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

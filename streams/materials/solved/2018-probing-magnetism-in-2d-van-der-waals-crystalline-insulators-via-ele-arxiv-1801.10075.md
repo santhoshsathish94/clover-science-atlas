@@ -12,141 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9e928323b3f7e679fb57104882c1f886364c349cb946fde989ba929efb4df998
-one_sentence_insight: Vertical electron tunneling through atomically thin CrI₃ insulating barriers acts
-  as a device-compatible electrical probe of magnetism via large spin-filter magnetoresistance effects.
-the_trick: Graphite contacts are stacked with CrI₃ barriers inside hexagonal boron nitride to form van
-  der Waals heterostructures where spin-up and spin-down electrons experience different tunneling barrier
-  heights depending on the magnetic order of adjacent layers. In zero field, antiferromagnetic inter-layer
-  coupling frustrates transport (low conductance), while a modest applied field aligns layers ferromagnetically,
-  switching to high conductance—a "double spin filter" effect yielding magnetoresistances up to 550%.
-counterfactual: Without the antiferromagnetic inter-layer coupling in zero field, the conductance would
-  not exhibit sharp metamagnetic steps above 0.85 T, and the large magnetoresistance ratios central to
-  the spin-filter readout would not manifest. Without graphite encapsulation in hBN, the atomically thin
-  CrI₃ barriers would degrade, destroying the tunneling regime required for spin-dependent conductance
-  discrimination.
+one_sentence_insight: Vertical electron tunneling through atomically thin CrI₃ insulating
+  barriers acts as a device-compatible electrical probe of magnetism via large spin-filter
+  magnetoresistance effects.
+the_trick: Graphite contacts are stacked with CrI₃ barriers inside hexagonal boron
+  nitride to form van der Waals heterostructures where spin-up and spin-down electrons
+  experience different tunneling barrier heights depending on the magnetic order of
+  adjacent layers. In zero field, antiferromagnetic inter-layer coupling frustrates
+  transport (low conductance), while a modest applied field aligns layers ferromagnetically,
+  switching to high conductance—a "double spin filter" effect yielding magnetoresistances
+  up to 550%.
+counterfactual: Without the antiferromagnetic inter-layer coupling in zero field,
+  the conductance would not exhibit sharp metamagnetic steps above 0.85 T, and the
+  large magnetoresistance ratios central to the spin-filter readout would not manifest.
+  Without graphite encapsulation in hBN, the atomically thin CrI₃ barriers would degrade,
+  destroying the tunneling regime required for spin-dependent conductance discrimination.
 enabling_conditions:
-- Atomically thin CrI₃ crystals maintain insulating tunneling-barrier quality while exhibiting layer-dependent
-  magnetic order (ferromagnetic monolayer, antiferromagnetic bilayer in zero field).
-- Graphite contacts preserve their electronic structure in van der Waals heterostructures, enabling spin-polarized
-  tunneling without chemical interdiffusion.
-- Hexagonal boron nitride encapsulation protects 2D materials and prevents contamination or degradation
-  of the tunneling junction.
-- Applied magnetic fields above ~0.85 T are sufficient to overcome antiferromagnetic inter-layer exchange
-  coupling and align spins ferromagnetically.
+- Atomically thin CrI₃ crystals maintain insulating tunneling-barrier quality while
+  exhibiting layer-dependent magnetic order (ferromagnetic monolayer, antiferromagnetic
+  bilayer in zero field).
+- Graphite contacts preserve their electronic structure in van der Waals heterostructures,
+  enabling spin-polarized tunneling without chemical interdiffusion.
+- Hexagonal boron nitride encapsulation protects 2D materials and prevents contamination
+  or degradation of the tunneling junction.
+- Applied magnetic fields above ~0.85 T are sufficient to overcome antiferromagnetic
+  inter-layer exchange coupling and align spins ferromagnetically.
 problem_structure:
-  objects: Atomically thin crystalline insulating barriers (CrI₃, Cr₂Ge₂Te₆) with layer-dependent magnetic
-    order, sandwiched between graphite electrodes in a vertical tunneling geometry, encapsulated in hBN.
-  unknown: The magnetic ground state (ferromagnetic vs. antiferromagnetic inter-layer coupling), inter-layer
-    exchange strength, and field-induced metamagnetic transition thresholds, read out electrically via
-    conductance ratios.
-  constraints: Tunneling regime requires barrier thickness sufficient to maintain exponential conductance-distance
-    dependence; magnetic order must persist (no photoexcitation or excessive thermal disruption); spin-up
-    and spin-down transmission probabilities T_P and T_AP must differ due to exchange splitting in the
-    barrier.
-  objective: Map applied magnetic field and layer number to a measurable conductance ratio G_HI/G_LO,
-    identifying magnetic phase transitions and extracting spin-filter transmission parameters from magnetoresistance
-    data.
-  regime: Few-layer (1–4 layers) two-dimensional van der Waals insulators at cryogenic temperatures, in
-    moderate magnetic fields (< 2 T), operating in the direct-tunneling regime where conductance depends
-    exponentially on barrier electronic structure.
-  invariants: The spin-filter transmission ratio T_P/T_AP is a material-intrinsic constant (best-fit 3.5)
-    independent of layer number; the metamagnetic transition field scales with inter-layer exchange coupling;
-    magnon excitation energies shift linearly with field at the Zeeman rate.
+  objects: Atomically thin crystalline insulating barriers (CrI₃, Cr₂Ge₂Te₆) with
+    layer-dependent magnetic order, sandwiched between graphite electrodes in a vertical
+    tunneling geometry, encapsulated in hBN.
+  unknown: The magnetic ground state (ferromagnetic vs. antiferromagnetic inter-layer
+    coupling), inter-layer exchange strength, and field-induced metamagnetic transition
+    thresholds, read out electrically via conductance ratios.
+  constraints: Tunneling regime requires barrier thickness sufficient to maintain
+    exponential conductance-distance dependence; magnetic order must persist (no photoexcitation
+    or excessive thermal disruption); spin-up and spin-down transmission probabilities
+    T_P and T_AP must differ due to exchange splitting in the barrier.
+  objective: Map applied magnetic field and layer number to a measurable conductance
+    ratio G_HI/G_LO, identifying magnetic phase transitions and extracting spin-filter
+    transmission parameters from magnetoresistance data.
+  regime: Few-layer (1–4 layers) two-dimensional van der Waals insulators at cryogenic
+    temperatures, in moderate magnetic fields (< 2 T), operating in the direct-tunneling
+    regime where conductance depends exponentially on barrier electronic structure.
+  invariants: The spin-filter transmission ratio T_P/T_AP is a material-intrinsic
+    constant (best-fit 3.5) independent of layer number; the metamagnetic transition
+    field scales with inter-layer exchange coupling; magnon excitation energies shift
+    linearly with field at the Zeeman rate.
 failed_attempts:
-- approach: Bulk tunneling junctions on magnetic insulators (e.g., Esaki/Moodera Ag/EuSe/Al diodes)
+- approach: Bulk tunneling junctions on magnetic insulators (e.g., Esaki/Moodera Ag/EuSe/Al
+    diodes)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Bulk tunneling experiments demonstrated the spin-filter effect but the exponential dependence
-    of tunneling current on barrier electronic structure provided limited insight into the specific magnetic
-    configuration in two-dimensional limits, making it impossible to distinguish inter-layer coupling
-    geometries.
+  why_it_failed: Bulk tunneling experiments demonstrated the spin-filter effect but
+    the exponential dependence of tunneling current on barrier electronic structure
+    provided limited insight into the specific magnetic configuration in two-dimensional
+    limits, making it impossible to distinguish inter-layer coupling geometries.
   span: s:004
 - approach: Magneto-optical Kerr effect (MOKE) and related optical probes for 2D magnetism
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Magneto-optical studies successfully identified ferromagnetic order but were not device-oriented
-    and could not integrate into electronic circuits, leaving no electrical readout mechanism for spintronic
-    or topological device applications.
+  why_it_failed: Magneto-optical studies successfully identified ferromagnetic order
+    but were not device-oriented and could not integrate into electronic circuits,
+    leaving no electrical readout mechanism for spintronic or topological device applications.
   span: s:003
 - approach: General characterization of layered metal halides without transport geometry
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The vast family of layered metal halides contains diverse spin orders from multiferroics
-    to spin liquids, but existing non-electrical probes could not simultaneously resolve magnetic ground
-    states and inter-layer coupling in a way compatible with nanoscale device integration.
+  why_it_failed: The vast family of layered metal halides contains diverse spin orders
+    from multiferroics to spin liquids, but existing non-electrical probes could not
+    simultaneously resolve magnetic ground states and inter-layer coupling in a way
+    compatible with nanoscale device integration.
   span: s:003
 operator_interface:
   requires:
-  - A layered insulating barrier whose electronic transmission is spin-asymmetric (spin-up and spin-down
-    electrons see different barrier heights)
-  - Atomically thin crystalline layers stackable into van der Waals heterostructures with non-destructive
-    contacts
-  - An external conjugate field (e.g., magnetic field) capable of switching the barrier between symmetry-broken
-    and symmetry-restored transport regimes
+  - A layered insulating barrier whose electronic transmission is spin-asymmetric
+    (spin-up and spin-down electrons see different barrier heights)
+  - Atomically thin crystalline layers stackable into van der Waals heterostructures
+    with non-destructive contacts
+  - An external conjugate field (e.g., magnetic field) capable of switching the barrier
+    between symmetry-broken and symmetry-restored transport regimes
   produces:
-  - Quantitative conductance ratio G_HI/G_LO encoding the discrete order parameter of the barrier (e.g.,
-    spin alignment state)
-  - Field-dependent metamagnetic transition thresholds readable as sharp conductance steps
-  - Inelastic tunneling spectra revealing excitation energies (e.g., magnon modes) with field-dependent
-    shifts
+  - Quantitative conductance ratio G_HI/G_LO encoding the discrete order parameter
+    of the barrier (e.g., spin alignment state)
+  - Field-dependent metamagnetic transition thresholds readable as sharp conductance
+    steps
+  - Inelastic tunneling spectra revealing excitation energies (e.g., magnon modes)
+    with field-dependent shifts
   conflicts_with:
-  - Barrier too thin or conductive, breaking the exponential tunneling dependence on barrier electronic
-    structure
-  - External perturbations (photoexcitation, excessive temperature) that destroy the ordered state required
-    for spin-asymmetric transmission
+  - Barrier too thin or conductive, breaking the exponential tunneling dependence
+    on barrier electronic structure
+  - External perturbations (photoexcitation, excessive temperature) that destroy the
+    ordered state required for spin-asymmetric transmission
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: spin_asymmetric_barrier_transduction
-  abstract_form: 'A spin-asymmetric tunneling barrier whose transmission probability differs for two internal
-    states of the charge carrier is placed between two reservoirs; an external conjugate field switches
-    the barrier between a configuration that blocks one spin channel and a configuration that passes both,
-    converting a hidden discrete order parameter into a measurable conductance ratio.
+  abstract_form: 'A spin-asymmetric tunneling barrier whose transmission probability
+    differs for two internal states of the charge carrier is placed between two reservoirs;
+    an external conjugate field switches the barrier between a configuration that
+    blocks one spin channel and a configuration that passes both, converting a hidden
+    discrete order parameter into a measurable conductance ratio.
 
     '
-  before_state: 'A layered insulating barrier with internal order (e.g., antiparallel alignment across
-    sublayers) that creates spin-dependent transmission asymmetry, but whose order state is inaccessible
-    to direct electrical readout because no device-compatible probe exists.
+  before_state: 'A layered insulating barrier with internal order (e.g., antiparallel
+    alignment across sublayers) that creates spin-dependent transmission asymmetry,
+    but whose order state is inaccessible to direct electrical readout because no
+    device-compatible probe exists.
 
     '
-  obstacle: 'The internal order parameter of the barrier is invisible to conventional transport because
-    in zero field the antiparallel configuration causes destructive spin-blocking (high barrier for both
-    spin channels in series), yielding a low conductance state that is indistinguishable from a trivially
-    insulating barrier without a reference high-conductance state.
+  obstacle: 'The internal order parameter of the barrier is invisible to conventional
+    transport because in zero field the antiparallel configuration causes destructive
+    spin-blocking (high barrier for both spin channels in series), yielding a low
+    conductance state that is indistinguishable from a trivially insulating barrier
+    without a reference high-conductance state.
 
     '
-  transformation: 'Apply an external conjugate field to switch the barrier from the blocked (antiparallel)
-    configuration to the aligned (parallel) configuration, where one spin channel passes freely; measure
-    the conductance ratio G_HI/G_LO as a function of field to extract the order parameter, transition
-    threshold, and excitation spectrum via inelastic tunneling spectroscopy.
+  transformation: 'Apply an external conjugate field to switch the barrier from the
+    blocked (antiparallel) configuration to the aligned (parallel) configuration,
+    where one spin channel passes freely; measure the conductance ratio G_HI/G_LO
+    as a function of field to extract the order parameter, transition threshold, and
+    excitation spectrum via inelastic tunneling spectroscopy.
 
     '
-  invariant_exploited: 'Spin-dependent transmission asymmetry: the barrier presents different effective
-    heights T_P and T_AP for spin-up and spin-down electrons, so the total conductance through N series
-    sublayers factorizes into products of T_P and T_AP, making G_HI/G_LO a monotone function of T_P/T_AP
-    that scales predictably with layer count.
+  invariant_exploited: 'Spin-dependent transmission asymmetry: the barrier presents
+    different effective heights T_P and T_AP for spin-up and spin-down electrons,
+    so the total conductance through N series sublayers factorizes into products of
+    T_P and T_AP, making G_HI/G_LO a monotone function of T_P/T_AP that scales predictably
+    with layer count.
 
     '
-  cost_paid: 'Requires atomically thin crystalline barriers with preserved van der Waals interfaces (no
-    dangling-bond contamination); requires graphite or equivalent non-destructive contacts; limited to
-    the tunneling regime where exponential barrier-height dependence holds; high-field conductance can
-    vanish due to spurious gap features in the contact electrodes.
+  cost_paid: 'Requires atomically thin crystalline barriers with preserved van der
+    Waals interfaces (no dangling-bond contamination); requires graphite or equivalent
+    non-destructive contacts; limited to the tunneling regime where exponential barrier-height
+    dependence holds; high-field conductance can vanish due to spurious gap features
+    in the contact electrodes.
 
     '
   preconditions:
-  - Barrier material must be a layered insulator with intrinsic spin-split electronic structure (nonzero
-    T_P/T_AP ratio)
-  - Sublayer coupling must be switchable by an external conjugate field (metamagnetic or analogous transition)
-  - Contacts must form clean van der Waals interfaces preserving the barrier electronic structure
+  - Barrier material must be a layered insulator with intrinsic spin-split electronic
+    structure (nonzero T_P/T_AP ratio)
+  - Sublayer coupling must be switchable by an external conjugate field (metamagnetic
+    or analogous transition)
+  - Contacts must form clean van der Waals interfaces preserving the barrier electronic
+    structure
   failure_modes:
-  - Barrier becomes too thin or conductive, exiting the tunneling regime and destroying exponential barrier-height
-    sensitivity
-  - External perturbations (photoexcitation, elevated temperature) destroy the ordered state, collapsing
-    T_P/T_AP toward unity and erasing the conductance contrast
-  - Spurious gap-like features in the contact electrodes at high field suppress conductance to zero, confounding
-    the metamagnetic signal
+  - Barrier becomes too thin or conductive, exiting the tunneling regime and destroying
+    exponential barrier-height sensitivity
+  - External perturbations (photoexcitation, elevated temperature) destroy the ordered
+    state, collapsing T_P/T_AP toward unity and erasing the conductance contrast
+  - Spurious gap-like features in the contact electrodes at high field suppress conductance
+    to zero, confounding the metamagnetic signal
 sources:
 - id: ARXIV-1801.10075
-  title: Probing magnetism in 2D van der Waals crystalline insulators via electron tunneling
+  title: Probing magnetism in 2D van der Waals crystalline insulators via electron
+    tunneling
   url: https://doi.org/10.1126/science.aar3617
 solves:
 - P-probing-magnetism-in-2d-van-der-waals-crystalline-insula
@@ -157,8 +175,8 @@ breaks_obstacle:
 depends_on:
 - id: ARXIV-1703.05892
   span: s:003
-  reason: Span explicitly cites the discovery of layer-dependent ferromagnetism in monolayer CrI₃ as the
-    motivating context for needing new electrical probing methods.
+  reason: Span explicitly cites the discovery of layer-dependent ferromagnetism in
+    monolayer CrI₃ as the motivating context for needing new electrical probing methods.
 combines_with: []
 provenance:
   memory_snapshot_sha: e71dd9a14667
@@ -190,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

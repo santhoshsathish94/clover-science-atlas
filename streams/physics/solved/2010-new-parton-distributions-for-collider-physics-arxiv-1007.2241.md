@@ -12,138 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3d97204b52f2e3754bde9de19258ab5362786b6a7a16cf66a9383e23a5f890f6
-one_sentence_insight: CT10 replaced arbitrary dataset weights with a bicameral penalty system that gives
-  every experiment a veto at 90% confidence level, preventing any single dataset from being sacrificed
-  in the global PDF fit.
-the_trick: The authors introduced a normalized per-experiment deviation variable S_n (chi-squared divided
-  by number of data points) and added a high-power penalty term P proportional to max(0, S_n)^16 to the
-  log-likelihood. This penalty is negligible in the bulk of the allowed region but explodes superlinearly
-  once any experiment drifts beyond its 90% CL boundary, effectively giving each experiment a Senate-style
+one_sentence_insight: CT10 replaced arbitrary dataset weights with a bicameral penalty
+  system that gives every experiment a veto at 90% confidence level, preventing any
+  single dataset from being sacrificed in the global PDF fit.
+the_trick: The authors introduced a normalized per-experiment deviation variable S_n
+  (chi-squared divided by number of data points) and added a high-power penalty term
+  P proportional to max(0, S_n)^16 to the log-likelihood. This penalty is negligible
+  in the bulk of the allowed region but explodes superlinearly once any experiment
+  drifts beyond its 90% CL boundary, effectively giving each experiment a Senate-style
   veto over the eigenvector excursions used to estimate PDF uncertainties.
-counterfactual: Without the bicameral penalty, the global chi-squared minimization would average away
-  or ignore smaller but critical datasets—such as the DØ Run-II lepton asymmetry data—to satisfy the bulk
-  of fixed-target DIS data, producing an unstable PDF set that fails to describe W boson physics accurately.
+counterfactual: Without the bicameral penalty, the global chi-squared minimization
+  would average away or ignore smaller but critical datasets—such as the DØ Run-II
+  lepton asymmetry data—to satisfy the bulk of fixed-target DIS data, producing an
+  unstable PDF set that fails to describe W boson physics accurately.
 enabling_conditions:
-- Normalization uncertainties treated algebraically so they can vary freely during eigenvector generation
-  without adding free parameters
-- Per-experiment chi-squared normalized by number of data points N_n so each dataset has equal voting
-  power regardless of size
-- High-power exponent k=16 chosen to create a sharp threshold that is negligible in the bulk but explosive
-  at the boundary
-- Algebraic normalization reduces free parameters by 30-40, making the eigenvector uncertainty exploration
-  tractable
+- Normalization uncertainties treated algebraically so they can vary freely during
+  eigenvector generation without adding free parameters
+- Per-experiment chi-squared normalized by number of data points N_n so each dataset
+  has equal voting power regardless of size
+- High-power exponent k=16 chosen to create a sharp threshold that is negligible in
+  the bulk but explosive at the boundary
+- Algebraic normalization reduces free parameters by 30-40, making the eigenvector
+  uncertainty exploration tractable
 problem_structure:
-  objects: Parton distribution functions (PDFs) parameterized at an initial scale mu_0 = 1.3 GeV, experimental
-    datasets from DIS, Drell-Yan, and collider asymmetry measurements, per-experiment normalization factors,
-    and eigenvector displacement directions in PDF parameter space.
-  unknown: The optimal PDF parameterization (central fit) and its uncertainty eigenvector set, such that
-    every included experiment is described within its 90% confidence level simultaneously.
-  constraints: Each experiment must satisfy its own 90% CL boundary independently; normalization factors
-    must be treated as nuisance parameters that float during uncertainty exploration; PDF functional forms
-    are fixed at the initial scale with specific parametric shapes for quarks, antiquarks, and gluons.
-  objective: Minimize a modified log-likelihood (global chi-squared plus bicameral penalty P) over PDF
-    parameters and algebraic normalization factors, then generate eigenvector sets that do not violate
-    any single experiment's confidence boundary.
-  regime: Global QCD analysis at next-to-leading order (NLO) in perturbative QCD, operating across a wide
-    kinematic range of Bjorken-x and momentum-transfer Q^2, with data from fixed-target DIS, HERA, and
-    Tevatron collider experiments spanning roughly 1970-2009.
-  invariants: The total momentum sum rule constrains the gluon and sea-quark distributions; the algebraic
-    normalization procedure preserves the chi-squared minimization condition for each experiment independently;
-    the penalty threshold at S_n approximately 1.3 corresponds to the 90% CL boundary for each dataset
-    regardless of its size.
+  objects: Parton distribution functions (PDFs) parameterized at an initial scale
+    mu_0 = 1.3 GeV, experimental datasets from DIS, Drell-Yan, and collider asymmetry
+    measurements, per-experiment normalization factors, and eigenvector displacement
+    directions in PDF parameter space.
+  unknown: The optimal PDF parameterization (central fit) and its uncertainty eigenvector
+    set, such that every included experiment is described within its 90% confidence
+    level simultaneously.
+  constraints: Each experiment must satisfy its own 90% CL boundary independently;
+    normalization factors must be treated as nuisance parameters that float during
+    uncertainty exploration; PDF functional forms are fixed at the initial scale with
+    specific parametric shapes for quarks, antiquarks, and gluons.
+  objective: Minimize a modified log-likelihood (global chi-squared plus bicameral
+    penalty P) over PDF parameters and algebraic normalization factors, then generate
+    eigenvector sets that do not violate any single experiment's confidence boundary.
+  regime: Global QCD analysis at next-to-leading order (NLO) in perturbative QCD,
+    operating across a wide kinematic range of Bjorken-x and momentum-transfer Q^2,
+    with data from fixed-target DIS, HERA, and Tevatron collider experiments spanning
+    roughly 1970-2009.
+  invariants: The total momentum sum rule constrains the gluon and sea-quark distributions;
+    the algebraic normalization procedure preserves the chi-squared minimization condition
+    for each experiment independently; the penalty threshold at S_n approximately
+    1.3 corresponds to the 90% CL boundary for each dataset regardless of its size.
 failed_attempts:
-- approach: 'Artificial weight inflation: assigning weights greater than 1 to specific datasets (e.g.,
-    DØ Run-II) to force agreement in prior CTEQ analyses like CTEQ6.6'
+- approach: 'Artificial weight inflation: assigning weights greater than 1 to specific
+    datasets (e.g., DØ Run-II) to force agreement in prior CTEQ analyses like CTEQ6.6'
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Assigning arbitrary weights greater than 1 to selected datasets was time-consuming and
-    varied depending on which experiments were included and what tensions were observed, giving some experiments
-    disproportionate influence and potentially distorting the global fit to satisfy a small subset of
-    data points.
+  why_it_failed: Assigning arbitrary weights greater than 1 to selected datasets was
+    time-consuming and varied depending on which experiments were included and what
+    tensions were observed, giving some experiments disproportionate influence and
+    potentially distorting the global fit to satisfy a small subset of data points.
   span: s:005
 - approach: Frozen normalization factors during eigenvector uncertainty exploration
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior methods froze experimental normalization factors during the uncertainty exploration,
-    which led to an underestimation of PDF uncertainties because the normalizations could not absorb systematic
-    shifts that should have been reflected in the eigenvector sets.
+  why_it_failed: Prior methods froze experimental normalization factors during the
+    uncertainty exploration, which led to an underestimation of PDF uncertainties
+    because the normalizations could not absorb systematic shifts that should have
+    been reflected in the eigenvector sets.
   span: s:012
 - approach: Pure global chi-squared minimization without per-experiment constraints
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Standard global chi-squared minimization risked averaging out or completely ignoring
-    specific potentially critical datasets—especially those with fewer data points—if doing so lowered
-    the total chi-squared significantly, with no mechanism to enforce individual experiment confidence
-    levels.
+  why_it_failed: Standard global chi-squared minimization risked averaging out or
+    completely ignoring specific potentially critical datasets—especially those with
+    fewer data points—if doing so lowered the total chi-squared significantly, with
+    no mechanism to enforce individual experiment confidence levels.
   span: s:022
 operator_interface:
   requires:
-  - A global objective decomposable into per-subset chi-squared (or log-likelihood) contributions
+  - A global objective decomposable into per-subset chi-squared (or log-likelihood)
+    contributions
   - Each subset has a known or estimable size N_n enabling per-subset normalization
-  - Nuisance parameters (e.g., normalization factors) enter additively or multiplicatively so they can
-    be profiled algebraically
+  - Nuisance parameters (e.g., normalization factors) enter additively or multiplicatively
+    so they can be profiled algebraically
   - A confidence-level threshold S_max is specified per subset (e.g., 90% CL boundary)
   produces:
   - A constrained optimum where no single subset deviates beyond its confidence threshold
   - Eigenvector uncertainty sets that respect per-subset confidence boundaries
   - A penalty landscape that is flat in the bulk and steep at boundaries (sharp veto)
   conflicts_with:
-  - When subsets are physically incompatible beyond stated error bars (no compromise exists)
+  - When subsets are physically incompatible beyond stated error bars (no compromise
+    exists)
   - When the parametrization of the model space is too rigid to accommodate any tension
-  - When the number of subsets is so large that the high-power penalty dominates the global chi-squared
-    and over-constrains the fit
+  - When the number of subsets is so large that the high-power penalty dominates the
+    global chi-squared and over-constrains the fit
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'A global minimization over a shared parameter space is augmented with a high-power penalty
-    term that activates independently for each data subset whose normalized deviation exceeds a confidence
-    threshold, effectively giving every subset a veto and preventing the global objective from sacrificing
-    any single subset.
+  abstract_form: 'A global minimization over a shared parameter space is augmented
+    with a high-power penalty term that activates independently for each data subset
+    whose normalized deviation exceeds a confidence threshold, effectively giving
+    every subset a veto and preventing the global objective from sacrificing any single
+    subset.
 
     '
-  before_state: 'A global objective (e.g., chi-squared) is minimized over a shared parameter space, but
-    subsets of varying size contribute unequally: small but critical subsets can be ignored if their exclusion
-    lowers the global objective, and manual re-weighting is arbitrary and unstable.
+  before_state: 'A global objective (e.g., chi-squared) is minimized over a shared
+    parameter space, but subsets of varying size contribute unequally: small but critical
+    subsets can be ignored if their exclusion lowers the global objective, and manual
+    re-weighting is arbitrary and unstable.
 
     '
-  obstacle: 'Global minimization of a summed objective allows large subsets to dominate, causing small
-    but physically critical subsets to be averaged out or violated; manual weight inflation to fix this
-    is arbitrary, non-reproducible, and distorts the fit.
+  obstacle: 'Global minimization of a summed objective allows large subsets to dominate,
+    causing small but physically critical subsets to be averaged out or violated;
+    manual weight inflation to fix this is arbitrary, non-reproducible, and distorts
+    the fit.
 
     '
-  transformation: '(1) Profile out per-subset nuisance parameters algebraically at each optimization step,
-    reducing free parameters and allowing nuisances to float during uncertainty exploration. (2) Define
-    a normalized deviation statistic S_n = f(chi2_n / N_n) for each subset n. (3) Add a penalty term P
-    = sum_n [max(0, S_n)]^k with high power k (e.g., k=16) to the global objective, creating a near-flat
-    landscape in the bulk that spikes sharply when any single subset exceeds its confidence boundary.
+  transformation: '(1) Profile out per-subset nuisance parameters algebraically at
+    each optimization step, reducing free parameters and allowing nuisances to float
+    during uncertainty exploration. (2) Define a normalized deviation statistic S_n
+    = f(chi2_n / N_n) for each subset n. (3) Add a penalty term P = sum_n [max(0,
+    S_n)]^k with high power k (e.g., k=16) to the global objective, creating a near-flat
+    landscape in the bulk that spikes sharply when any single subset exceeds its confidence
+    boundary.
 
     '
-  invariant_exploited: 'The per-subset normalized deviation S_n is invariant to subset size N_n, so each
-    subset''s "vote" carries equal structural weight regardless of data-point count; the high-power k
-    ensures the penalty is negligible in the bulk (S_n < threshold) and explosive at the boundary, creating
-    a hard-constraint-like veto without explicit Lagrange multipliers.
+  invariant_exploited: 'The per-subset normalized deviation S_n is invariant to subset
+    size N_n, so each subset''s "vote" carries equal structural weight regardless
+    of data-point count; the high-power k ensures the penalty is negligible in the
+    bulk (S_n < threshold) and explosive at the boundary, creating a hard-constraint-like
+    veto without explicit Lagrange multipliers.
 
     '
-  cost_paid: 'The high power k=16 creates a very steep but smooth penalty, which can slow gradient-based
-    convergence near the boundary; the threshold is set at a fixed confidence level (90% CL) rather than
-    being adaptively tuned, so it may be overly permissive or restrictive depending on the true tension
-    structure; algebraic profiling of nuisances assumes they enter in a form amenable to closed-form elimination.
+  cost_paid: 'The high power k=16 creates a very steep but smooth penalty, which can
+    slow gradient-based convergence near the boundary; the threshold is set at a fixed
+    confidence level (90% CL) rather than being adaptively tuned, so it may be overly
+    permissive or restrictive depending on the true tension structure; algebraic profiling
+    of nuisances assumes they enter in a form amenable to closed-form elimination.
 
     '
   preconditions:
-  - The global objective must decompose into per-subset contributions that can be individually normalized
-    by subset size
-  - Nuisance parameters must be algebraically eliminable (e.g., linear or multiplicative normalization
-    factors)
-  - A meaningful confidence-level threshold must be definable for each subset's deviation statistic
-  - The model parametrization must be flexible enough that a compromise solution exists within the parameter
-    space
+  - The global objective must decompose into per-subset contributions that can be
+    individually normalized by subset size
+  - Nuisance parameters must be algebraically eliminable (e.g., linear or multiplicative
+    normalization factors)
+  - A meaningful confidence-level threshold must be definable for each subset's deviation
+    statistic
+  - The model parametrization must be flexible enough that a compromise solution exists
+    within the parameter space
   failure_modes:
-  - If two subsets are physically incompatible beyond their error bars, no parameter point satisfies both
-    vetoes simultaneously, and the penalty landscape becomes infeasible
-  - If the model parametrization is too rigid (wrong functional form), the penalty forces the fit into
-    a corner of parameter space that is statistically acceptable but physically biased
-  - If the number of subsets is very large, the cumulative penalty from many near-threshold subsets can
-    dominate the global objective, effectively over-constraining the fit and inflating uncertainties
+  - If two subsets are physically incompatible beyond their error bars, no parameter
+    point satisfies both vetoes simultaneously, and the penalty landscape becomes
+    infeasible
+  - If the model parametrization is too rigid (wrong functional form), the penalty
+    forces the fit into a corner of parameter space that is statistically acceptable
+    but physically biased
+  - If the number of subsets is very large, the cumulative penalty from many near-threshold
+    subsets can dominate the global objective, effectively over-constraining the fit
+    and inflating uncertainties
 sources:
 - id: ARXIV-1007.2241
   title: New parton distributions for collider physics
@@ -190,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

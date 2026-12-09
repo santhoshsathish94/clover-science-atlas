@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2132260239
 kind: solved_problem
-title: Identification of a Novel Coronavirus in Patients with Severe Acute Respiratory Syndrome
+title: Identification of a Novel Coronavirus in Patients with Severe Acute Respiratory
+  Syndrome
 year: 2003
 streams:
 - medicine
@@ -12,165 +13,183 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 553d4bcd8e6cf32d455de7cf3abb5a25710c75195ea704e7ad89d8845bc269e7
-one_sentence_insight: Random low-stringency RT-PCR on cell-culture-passaged specimens combined with translated
-  BLAST searches identified a novel coronavirus at only 50–60% nucleotide identity to known strains, then
-  enabled specific diagnostic PCR assays.
-the_trick: Instead of matching clinical specimens against known viral genomes, the team grew the unknown
-  agent in Vero cells to concentrate it, then fired 15 degenerate-primer random RT-PCRs under low-stringency
-  touchdown cycling so that even distantly related sequences would amplify. Three resulting fragments
-  with no nucleotide-level database match were identified as coronavirus homologs by translating all six
-  reading frames and running translated BLAST, which detects protein-level homology even when nucleotide
+one_sentence_insight: Random low-stringency RT-PCR on cell-culture-passaged specimens
+  combined with translated BLAST searches identified a novel coronavirus at only 50–60%
+  nucleotide identity to known strains, then enabled specific diagnostic PCR assays.
+the_trick: Instead of matching clinical specimens against known viral genomes, the
+  team grew the unknown agent in Vero cells to concentrate it, then fired 15 degenerate-primer
+  random RT-PCRs under low-stringency touchdown cycling so that even distantly related
+  sequences would amplify. Three resulting fragments with no nucleotide-level database
+  match were identified as coronavirus homologs by translating all six reading frames
+  and running translated BLAST, which detects protein-level homology even when nucleotide
   identity drops to 50–60%.
-counterfactual: Without the random-amplification-plus-translated-BLAST strategy, the novel coronavirus
-  would have remained invisible to every standard PCR panel targeting known respiratory pathogens, all
-  of which returned negative results in these patients. The agent could have propagated undetected through
-  the epidemic.
+counterfactual: Without the random-amplification-plus-translated-BLAST strategy, the
+  novel coronavirus would have remained invisible to every standard PCR panel targeting
+  known respiratory pathogens, all of which returned negative results in these patients.
+  The agent could have propagated undetected through the epidemic.
 enabling_conditions:
-- Vero cell culture passage concentrated the unknown agent and produced a visible cytopathic effect by
-  day 7, enabling nucleic acid purification from supernatant.
-- Degenerate primer pairs with 3' thymidine residues tolerated incomplete nucleotide matches, allowing
-  amplification of sequences too divergent for conventional primers.
-- Low-stringency touchdown cycling (55°C down to 46°C over 10 cycles, then 40 cycles at 56°C) permitted
-  primer annealing despite high sequence divergence.
-- Translated BLAST in all six reading frames detected protein-level homology to known coronaviruses despite
-  only 50–60% nucleotide identity.
-- Long-range PCR spanning 3 kb confirmed that two independent sequence fragments derived from the same
-  contiguous RNA molecule.
+- Vero cell culture passage concentrated the unknown agent and produced a visible
+  cytopathic effect by day 7, enabling nucleic acid purification from supernatant.
+- Degenerate primer pairs with 3' thymidine residues tolerated incomplete nucleotide
+  matches, allowing amplification of sequences too divergent for conventional primers.
+- Low-stringency touchdown cycling (55°C down to 46°C over 10 cycles, then 40 cycles
+  at 56°C) permitted primer annealing despite high sequence divergence.
+- Translated BLAST in all six reading frames detected protein-level homology to known
+  coronaviruses despite only 50–60% nucleotide identity.
+- Long-range PCR spanning 3 kb confirmed that two independent sequence fragments derived
+  from the same contiguous RNA molecule.
 problem_structure:
-  objects: Clinical respiratory specimens (sputum, BAL fluid, nasal/throat swabs), Vero-cell culture supernatants,
-    purified RNA extracts, degenerate primer sets, nucleotide sequence databases, and phylogenetic trees
-    of known coronavirus genomes.
-  unknown: The identity of the causative pathogen—its genomic sequence, taxonomic family, and phylogenetic
-    position—plus a diagnostic assay capable of detecting it in clinical specimens with known sensitivity
-    and specificity.
-  constraints: The pathogen is, by definition, unknown, so no targeted primer can be designed a priori.
-    Known coronavirus primers (OC43, 229E) fail at 50–60% nucleotide identity. Standard PCR panels for
-    20+ respiratory pathogens all return negative. The agent must be distinguished from Vero-cell host
-    sequences (monkey chromosome matches) contaminating the culture.
-  objective: Identify the novel pathogen's genomic fragments, confirm they derive from a single contiguous
-    viral genome, establish phylogenetic placement, and convert the sequence into a specific diagnostic
-    PCR assay validated against clinical cases and healthy controls.
-  regime: 'Early-emerging novel pathogen regime: a single unknown agent in a small number of index cases,
-    with no prior sequence knowledge, requiring discovery-phase methods rather than confirmatory diagnostics.'
-  invariants: The viral genome is contiguous (confirmed by long-range PCR spanning 3 kb). The sequence
-    is genetically stable across geographic isolates (all 15 Hanoi amplicons 100% identical to the original
-    Frankfurt isolate). The agent is present in lower respiratory tract specimens (sputum) at higher concentration
-    than upper respiratory specimens (nasal/throat swabs).
+  objects: Clinical respiratory specimens (sputum, BAL fluid, nasal/throat swabs),
+    Vero-cell culture supernatants, purified RNA extracts, degenerate primer sets,
+    nucleotide sequence databases, and phylogenetic trees of known coronavirus genomes.
+  unknown: The identity of the causative pathogen—its genomic sequence, taxonomic
+    family, and phylogenetic position—plus a diagnostic assay capable of detecting
+    it in clinical specimens with known sensitivity and specificity.
+  constraints: The pathogen is, by definition, unknown, so no targeted primer can
+    be designed a priori. Known coronavirus primers (OC43, 229E) fail at 50–60% nucleotide
+    identity. Standard PCR panels for 20+ respiratory pathogens all return negative.
+    The agent must be distinguished from Vero-cell host sequences (monkey chromosome
+    matches) contaminating the culture.
+  objective: Identify the novel pathogen's genomic fragments, confirm they derive
+    from a single contiguous viral genome, establish phylogenetic placement, and convert
+    the sequence into a specific diagnostic PCR assay validated against clinical cases
+    and healthy controls.
+  regime: 'Early-emerging novel pathogen regime: a single unknown agent in a small
+    number of index cases, with no prior sequence knowledge, requiring discovery-phase
+    methods rather than confirmatory diagnostics.'
+  invariants: The viral genome is contiguous (confirmed by long-range PCR spanning
+    3 kb). The sequence is genetically stable across geographic isolates (all 15 Hanoi
+    amplicons 100% identical to the original Frankfurt isolate). The agent is present
+    in lower respiratory tract specimens (sputum) at higher concentration than upper
+    respiratory specimens (nasal/throat swabs).
 failed_attempts:
-- approach: Standard multiplex PCR panels targeting 20+ known respiratory pathogens (Mycoplasma pneumoniae,
-    Chlamydia pneumoniae, adenoviruses, RSV, influenza, human metapneumovirus, known human coronaviruses
-    OC43 and 229E)
+- approach: Standard multiplex PCR panels targeting 20+ known respiratory pathogens
+    (Mycoplasma pneumoniae, Chlamydia pneumoniae, adenoviruses, RSV, influenza, human
+    metapneumovirus, known human coronaviruses OC43 and 229E)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Every primer in the panel was designed to match a known target sequence, so a novel pathogen
-    with no database match was structurally invisible; all panels returned negative results in all three
-    Frankfurt patients.
+  why_it_failed: Every primer in the panel was designed to match a known target sequence,
+    so a novel pathogen with no database match was structurally invisible; all panels
+    returned negative results in all three Frankfurt patients.
   span: s:010
 - approach: Antigen ELISA for influenza and RSV
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Antigen-based detection requires pre-existing antibodies or antisera specific to the
-    target; an entirely novel virus has no corresponding antigen reagent, so the assay could not detect
-    it.
+  why_it_failed: Antigen-based detection requires pre-existing antibodies or antisera
+    specific to the target; an entirely novel virus has no corresponding antigen reagent,
+    so the assay could not detect it.
   span: s:010
-- approach: Broad-family PCR primers for Paramyxoviridae, herpesviruses, and other viral families
+- approach: Broad-family PCR primers for Paramyxoviridae, herpesviruses, and other
+    viral families
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Even family-level degenerate primers were designed around conserved motifs of known families;
-    the SARS agent was too divergent from any known family for these primers to anneal, and specific PCR
-    for Paramyxoviridae was negative despite electron microscopy showing scarce paramyxovirus-like particles.
+  why_it_failed: Even family-level degenerate primers were designed around conserved
+    motifs of known families; the SARS agent was too divergent from any known family
+    for these primers to anneal, and specific PCR for Paramyxoviridae was negative
+    despite electron microscopy showing scarce paramyxovirus-like particles.
   span: s:017
 - approach: Electron microscopy of index-patient specimens
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Electron microscopy revealed only scarce paramyxovirus-like particles, but these could
-    not be taxonomically assigned to a known family, and specific PCR for Paramyxoviridae was negative,
-    leaving the morphological observation unresolvable without genomic confirmation.
+  why_it_failed: Electron microscopy revealed only scarce paramyxovirus-like particles,
+    but these could not be taxonomically assigned to a known family, and specific
+    PCR for Paramyxoviridae was negative, leaving the morphological observation unresolvable
+    without genomic confirmation.
   span: s:017
-- approach: Cell culture in Vero, MDCK, and A549 cells under BSL-3/4 conditions without targeted detection
+- approach: Cell culture in Vero, MDCK, and A549 cells under BSL-3/4 conditions without
+    targeted detection
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Virus was grown in culture and a cytopathic effect appeared, but without any targeted
-    or random detection method applied to the culture supernatant, the growing agent could not be identified—the
-    culture alone provided no sequence information.
+  why_it_failed: Virus was grown in culture and a cytopathic effect appeared, but
+    without any targeted or random detection method applied to the culture supernatant,
+    the growing agent could not be identified—the culture alone provided no sequence
+    information.
   span: s:012
 operator_interface:
   requires:
-  - A sample enriched or concentrated via a non-specific biological amplification step (e.g., cell culture
-    passage) that increases target abundance relative to background
-  - A database of known homologs in a translated (amino-acid) representation, not only in the native (nucleotide)
-    representation
-  - Degenerate primer sets with relaxed binding specificity (low-stringency cycling) capable of tolerating
-    substantial sequence divergence
+  - A sample enriched or concentrated via a non-specific biological amplification
+    step (e.g., cell culture passage) that increases target abundance relative to
+    background
+  - A database of known homologs in a translated (amino-acid) representation, not
+    only in the native (nucleotide) representation
+  - Degenerate primer sets with relaxed binding specificity (low-stringency cycling)
+    capable of tolerating substantial sequence divergence
   produces:
-  - A set of specific nucleotide fragments identified as homologs of known agents despite <60% native-sequence
-    identity
-  - A calibrated, specific diagnostic assay (nested or real-time PCR) with quantified detection limit
-    and zero cross-reactivity to known relatives
+  - A set of specific nucleotide fragments identified as homologs of known agents
+    despite <60% native-sequence identity
+  - A calibrated, specific diagnostic assay (nested or real-time PCR) with quantified
+    detection limit and zero cross-reactivity to known relatives
   conflicts_with:
-  - Samples where the target is too dilute even after non-specific enrichment (below the stochastic sampling
-    threshold of the enrichment step)
-  - Targets with no detectable homology to any entry in the translated-search database (truly novel fold
-    or sequence family)
+  - Samples where the target is too dilute even after non-specific enrichment (below
+    the stochastic sampling threshold of the enrichment step)
+  - Targets with no detectable homology to any entry in the translated-search database
+    (truly novel fold or sequence family)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: coarse_quotient_representation_search
-  abstract_form: 'A target too divergent to be detected in its native representation is first amplified
-    under relaxed specificity conditions, then re-expressed in a coarser (translated) representation where
-    residual homology to known references becomes detectable, enabling reconstruction of a specific assay
-    in the original representation.
+  abstract_form: 'A target too divergent to be detected in its native representation
+    is first amplified under relaxed specificity conditions, then re-expressed in
+    a coarser (translated) representation where residual homology to known references
+    becomes detectable, enabling reconstruction of a specific assay in the original
+    representation.
 
     '
-  before_state: 'A sample containing a target whose sequence diverges sufficiently from all known references
-    that every targeted detection method (specific primers, probes, antibodies) returns negative; the
-    target is present but invisible in the native search space.
+  before_state: 'A sample containing a target whose sequence diverges sufficiently
+    from all known references that every targeted detection method (specific primers,
+    probes, antibodies) returns negative; the target is present but invisible in the
+    native search space.
 
     '
-  obstacle: 'Every conventional detection method requires a known target sequence to design a specific
-    probe; the target''s divergence from all known references exceeds the binding/matching specificity
-    threshold, creating a detection gap that is structural, not quantitative.
+  obstacle: 'Every conventional detection method requires a known target sequence
+    to design a specific probe; the target''s divergence from all known references
+    exceeds the binding/matching specificity threshold, creating a detection gap that
+    is structural, not quantitative.
 
     '
-  transformation: '(1) Non-specific enrichment: amplify the sample under deliberately relaxed binding
-    conditions (degenerate primers, low-stringency cycling) so that even distantly related sequences are
-    captured alongside background. (2) Representation change: translate amplified fragments into a coarser
-    (amino-acid / six-frame) representation where sequence identity is higher and residual homology to
-    known references becomes detectable. (3) Re-encoding: use the identified fragments to design high-specificity
-    assays in the original representation, converting a discovery-phase relaxed detector into a production-phase
-    precise detector.
+  transformation: '(1) Non-specific enrichment: amplify the sample under deliberately
+    relaxed binding conditions (degenerate primers, low-stringency cycling) so that
+    even distantly related sequences are captured alongside background. (2) Representation
+    change: translate amplified fragments into a coarser (amino-acid / six-frame)
+    representation where sequence identity is higher and residual homology to known
+    references becomes detectable. (3) Re-encoding: use the identified fragments to
+    design high-specificity assays in the original representation, converting a discovery-phase
+    relaxed detector into a production-phase precise detector.
 
     '
-  invariant_exploited: 'Functional (amino-acid-level) conservation persists at substantially higher rates
-    than nucleotide-level conservation under divergent evolution; the translated representation acts as
-    a coarser quotient that collapses silent mutations, recovering detectable signal where the native
-    representation has lost it.
+  invariant_exploited: 'Functional (amino-acid-level) conservation persists at substantially
+    higher rates than nucleotide-level conservation under divergent evolution; the
+    translated representation acts as a coarser quotient that collapses silent mutations,
+    recovering detectable signal where the native representation has lost it.
 
     '
-  cost_paid: 'The relaxed amplification step produces a large number of non-target fragments (host background
-    dominates), requiring computational filtering; the translated search is less specific and may produce
-    false-positive homology calls requiring downstream validation; the overall pipeline requires both
-    a biological enrichment step and a bioinformatic search, increasing turnaround time.
+  cost_paid: 'The relaxed amplification step produces a large number of non-target
+    fragments (host background dominates), requiring computational filtering; the
+    translated search is less specific and may produce false-positive homology calls
+    requiring downstream validation; the overall pipeline requires both a biological
+    enrichment step and a bioinformatic search, increasing turnaround time.
 
     '
   preconditions:
-  - The target must be present at sufficient abundance in the sample that relaxed-specificity amplification
-    can stochastically capture it
-  - At least one distantly related reference must exist in the translated (protein) database for the homology
-    search to succeed
-  - The target genome must be amplifiable by reverse transcription (or equivalent) into a form accessible
-    to the degenerate primer set
+  - The target must be present at sufficient abundance in the sample that relaxed-specificity
+    amplification can stochastically capture it
+  - At least one distantly related reference must exist in the translated (protein)
+    database for the homology search to succeed
+  - The target genome must be amplifiable by reverse transcription (or equivalent)
+    into a form accessible to the degenerate primer set
   failure_modes:
-  - If the target is entirely novel with no detectable homology in any known protein database, the translated
-    search returns no hits and the target remains unidentified
-  - If the target is too dilute, the non-specific enrichment step may fail to capture it above background
-    noise (stochastic dropout)
-  - If the relaxed amplification produces only host-derived fragments with no non-host sequences, there
-    is nothing to translate-search
-  - Cross-reactivity of the final specific assay may emerge if the chosen fragment region is conserved
-    among related agents, violating the zero-cross-reactivity guarantee
+  - If the target is entirely novel with no detectable homology in any known protein
+    database, the translated search returns no hits and the target remains unidentified
+  - If the target is too dilute, the non-specific enrichment step may fail to capture
+    it above background noise (stochastic dropout)
+  - If the relaxed amplification produces only host-derived fragments with no non-host
+    sequences, there is nothing to translate-search
+  - Cross-reactivity of the final specific assay may emerge if the chosen fragment
+    region is conserved among related agents, violating the zero-cross-reactivity
+    guarantee
 sources:
 - id: W2132260239
-  title: Identification of a Novel Coronavirus in Patients with Severe Acute Respiratory Syndrome
+  title: Identification of a Novel Coronavirus in Patients with Severe Acute Respiratory
+    Syndrome
   url: https://doi.org/10.1056/nejmoa030747
 solves:
 - P-identification-of-a-novel-coronavirus-in-patients-with-s
@@ -212,6 +231,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

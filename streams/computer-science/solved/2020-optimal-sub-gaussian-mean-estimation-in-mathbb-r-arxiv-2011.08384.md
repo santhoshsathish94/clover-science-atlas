@@ -12,69 +12,78 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: c4da56066b5ddadc44c2f698fe7f1b830c6e8b394a49ead569b5aeb9b4ff609e
-one_sentence_insight: A weighted-trimming estimator achieves sub-Gaussian mean estimation error on any
-  finite-variance distribution, matching the Gaussian-optimal rate without knowing variance or requiring
-  higher moments.
-the_trick: Reformulate the weighted-trimming estimator as a two-parameter ψ-estimator so that both the
-  mean estimate and the trimming parameter are implicitly defined as roots of equations that are each
-  sums of n independent per-sample terms. This recovers the independence structure destroyed by the trimming
-  operation, enabling Chernoff-style concentration analysis via convex-concave programming and LP duality
-  to collapse an infinite-dimensional max-min problem into a tractable finite-variable minimization.
-counterfactual: Without the ψ-estimator reformulation, the weighted-trimming estimator's output is not
-  a sum of independent terms, making standard Chernoff bound techniques inapplicable and preventing tight
-  sub-Gaussian analysis. Without the 1/3·log(1/δ) trim budget correction, a raw sample mean on skewed
-  distributions like Poisson would suffer a third-order skewness bias that shifts the confidence interval
-  at exactly the precision scale needed.
+one_sentence_insight: A weighted-trimming estimator achieves sub-Gaussian mean estimation
+  error on any finite-variance distribution, matching the Gaussian-optimal rate without
+  knowing variance or requiring higher moments.
+the_trick: Reformulate the weighted-trimming estimator as a two-parameter ψ-estimator
+  so that both the mean estimate and the trimming parameter are implicitly defined
+  as roots of equations that are each sums of n independent per-sample terms. This
+  recovers the independence structure destroyed by the trimming operation, enabling
+  Chernoff-style concentration analysis via convex-concave programming and LP duality
+  to collapse an infinite-dimensional max-min problem into a tractable finite-variable
+  minimization.
+counterfactual: Without the ψ-estimator reformulation, the weighted-trimming estimator's
+  output is not a sum of independent terms, making standard Chernoff bound techniques
+  inapplicable and preventing tight sub-Gaussian analysis. Without the 1/3·log(1/δ)
+  trim budget correction, a raw sample mean on skewed distributions like Poisson would
+  suffer a third-order skewness bias that shifts the confidence interval at exactly
+  the precision scale needed.
 enabling_conditions:
 - Finite variance of the underlying distribution (necessary and sufficient)
-- Affine-equivariance of the estimator, reducing analysis to mean-zero unit-variance case
-- Median-of-means initial guess κ with error O(σ√(log(1/δ)/n)) that is negligible relative to final precision
-- Single-δ estimator design (δ given as input), since multiple-δ estimators are provably impossible for
-  the full finite-variance class
+- Affine-equivariance of the estimator, reducing analysis to mean-zero unit-variance
+  case
+- Median-of-means initial guess κ with error O(σ√(log(1/δ)/n)) that is negligible
+  relative to final precision
+- Single-δ estimator design (δ given as input), since multiple-δ estimators are provably
+  impossible for the full finite-variance class
 problem_structure:
-  objects: n i.i.d. real-valued samples from an unknown distribution D with finite variance σ²; a trimming
-    parameter α; a median-of-means anchor κ; per-sample soft weights in [0,1] determined by squared deviations
-    from κ.
-  unknown: The population mean μ(D), estimated as μ̂ such that |μ̂ − μ| ≤ ε with probability at least
-    1 − δ, using minimal sample size n.
-  constraints: Only finite variance is assumed (no kurtosis, no bounded support, no known variance). The
-    estimator must be a single-δ estimator taking δ as input. The total weighted trim mass must equal
-    exactly (1/3)·log(1/δ). Each sample's trim weight is capped at 1.
-  objective: Minimize sample complexity n (or equivalently error ε or failure probability δ) to achieve
-    sub-Gaussian concentration σ·(1+o(1))·√(2·log(1/δ)/n), matching the Gaussian lower bound.
-  regime: Asymptotic regime where log(1/δ)/n → 0 and δ → 0, with n samples from any distribution with
-    finite variance; the o(1) correction vanishes in this regime.
-  invariants: Affine-equivariance of the estimator (shifts and rescales consistently). The total trim
-    budget (1/3)·log(1/δ) is exactly consumed. The Gaussian lower bound σ·√(2·log(1/δ)/n) is an unimprovable
-    floor for any estimator on any finite-variance distribution.
+  objects: n i.i.d. real-valued samples from an unknown distribution D with finite
+    variance σ²; a trimming parameter α; a median-of-means anchor κ; per-sample soft
+    weights in [0,1] determined by squared deviations from κ.
+  unknown: The population mean μ(D), estimated as μ̂ such that |μ̂ − μ| ≤ ε with probability
+    at least 1 − δ, using minimal sample size n.
+  constraints: Only finite variance is assumed (no kurtosis, no bounded support, no
+    known variance). The estimator must be a single-δ estimator taking δ as input.
+    The total weighted trim mass must equal exactly (1/3)·log(1/δ). Each sample's
+    trim weight is capped at 1.
+  objective: Minimize sample complexity n (or equivalently error ε or failure probability
+    δ) to achieve sub-Gaussian concentration σ·(1+o(1))·√(2·log(1/δ)/n), matching
+    the Gaussian lower bound.
+  regime: Asymptotic regime where log(1/δ)/n → 0 and δ → 0, with n samples from any
+    distribution with finite variance; the o(1) correction vanishes in this regime.
+  invariants: Affine-equivariance of the estimator (shifts and rescales consistently).
+    The total trim budget (1/3)·log(1/δ) is exactly consumed. The Gaussian lower bound
+    σ·√(2·log(1/δ)/n) is an unimprovable floor for any estimator on any finite-variance
+    distribution.
 failed_attempts:
 - approach: Median-of-means algorithms
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Median-of-means achieved big-O tight sample complexity but with sub-optimal multiplicative
-    constants, failing to match the Gaussian-optimal rate in the precise (1+o(1)) sense needed for the
-    tightest possible confidence intervals.
+  why_it_failed: Median-of-means achieved big-O tight sample complexity but with sub-optimal
+    multiplicative constants, failing to match the Gaussian-optimal rate in the precise
+    (1+o(1)) sense needed for the tightest possible confidence intervals.
   span: s:024
 - approach: Catoni's M-estimator
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Catoni's estimator improved to essentially optimal constants but required either known
-    variance or finite fourth moment (kurtosis), excluding heavy-tailed power-law distributions with exponents
-    in (3,5] where variance exists but kurtosis does not.
+  why_it_failed: Catoni's estimator improved to essentially optimal constants but
+    required either known variance or finite fourth moment (kurtosis), excluding heavy-tailed
+    power-law distributions with exponents in (3,5] where variance exists but kurtosis
+    does not.
   span: s:003
 - approach: Devroye et al. multiple-δ estimator
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Devroye et al. achieved a multiple-δ estimator under finite kurtosis, but strong lower
-    bounds proved that no multiple-δ estimator can exist for the full finite-variance class, making this
-    approach fundamentally limited in scope.
+  why_it_failed: Devroye et al. achieved a multiple-δ estimator under finite kurtosis,
+    but strong lower bounds proved that no multiple-δ estimator can exist for the
+    full finite-variance class, making this approach fundamentally limited in scope.
   span: s:026
 - approach: Direct Chernoff analysis of weighted-trimming estimator
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The natural weighted-trimming estimator construction is not a sum of independent terms
-    due to the data-dependent trimming weights, making standard Chernoff bound techniques inapplicable
-    for tight sub-Gaussian analysis.
+  why_it_failed: The natural weighted-trimming estimator construction is not a sum
+    of independent terms due to the data-dependent trimming weights, making standard
+    Chernoff bound techniques inapplicable for tight sub-Gaussian analysis.
   span: s:021
 operator_interface:
   requires:
@@ -87,47 +96,53 @@ operator_interface:
   - Linear-time computable estimator requiring no higher-moment assumptions
   conflicts_with:
   - Distributions with infinite variance (no estimator achieves sub-Gaussian rates)
-  - Multiple-δ simultaneous confidence requirements (impossible for full finite-variance class)
+  - Multiple-δ simultaneous confidence requirements (impossible for full finite-variance
+    class)
   - Dependent or non-i.i.d. samples without modification of the concentration analysis
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'Reformulate a non-decomposable weighted-trimming estimator as a 2-parameter ψ-estimator
-    whose components are each sums of i.i.d. per-sample terms, then apply convex-concave programming and
-    LP duality to collapse an infinite-dimensional moment-bound optimization into a finite-variable minimization,
-    yielding tight sub-Gaussian concentration.
+  abstract_form: 'Reformulate a non-decomposable weighted-trimming estimator as a
+    2-parameter ψ-estimator whose components are each sums of i.i.d. per-sample terms,
+    then apply convex-concave programming and LP duality to collapse an infinite-dimensional
+    moment-bound optimization into a finite-variable minimization, yielding tight
+    sub-Gaussian concentration.
 
     '
-  before_state: 'A collection of n i.i.d. scalar observations from a distribution with finite variance
-    but potentially heavy tails (no kurtosis guarantee), and a target failure probability δ. The natural
-    estimator (soft-trimmed mean with budget ⅓·log(1/δ)) is defined implicitly through a coupled system
-    and is not a sum of independent terms, so standard concentration inequalities cannot be applied.
+  before_state: 'A collection of n i.i.d. scalar observations from a distribution
+    with finite variance but potentially heavy tails (no kurtosis guarantee), and
+    a target failure probability δ. The natural estimator (soft-trimmed mean with
+    budget ⅓·log(1/δ)) is defined implicitly through a coupled system and is not a
+    sum of independent terms, so standard concentration inequalities cannot be applied.
 
     '
-  obstacle: 'The weighted-trimming estimator couples all samples through a shared trimming parameter α
-    solved from a global constraint, destroying the independence structure needed for Chernoff-type concentration.
-    Prior estimators either required known variance or finite fourth moment, excluding heavy-tailed distributions
-    with exponents in (3,5].
+  obstacle: 'The weighted-trimming estimator couples all samples through a shared
+    trimming parameter α solved from a global constraint, destroying the independence
+    structure needed for Chernoff-type concentration. Prior estimators either required
+    known variance or finite fourth moment, excluding heavy-tailed distributions with
+    exponents in (3,5].
 
     '
-  transformation: '(1) Compute a median-of-means initial guess κ to reduce to mean-zero, variance-one
-    via affine invariance. (2) Reformulate the trimmed mean and its trimming parameter as the joint root
-    of two ψ-equations, each a sum of n i.i.d. per-sample functions, restoring independence at the cost
-    of implicitness. (3) Bound the moment generating function via a max-min optimization over probability
-    measures with prescribed mean and variance; apply LP duality and convex-concave programming to reduce
-    this to a finite-variable minimization solvable in closed form.
+  transformation: '(1) Compute a median-of-means initial guess κ to reduce to mean-zero,
+    variance-one via affine invariance. (2) Reformulate the trimmed mean and its trimming
+    parameter as the joint root of two ψ-equations, each a sum of n i.i.d. per-sample
+    functions, restoring independence at the cost of implicitness. (3) Bound the moment
+    generating function via a max-min optimization over probability measures with
+    prescribed mean and variance; apply LP duality and convex-concave programming
+    to reduce this to a finite-variable minimization solvable in closed form.
 
     '
-  invariant_exploited: 'Affine equivariance of the estimator (invariance under shift and rescaling) reduces
-    the analysis to a canonical mean-zero, variance-one setting. The ψ-estimator reformulation exploits
-    the algebraic identity that a coupled system of two implicit equations can be decomposed into two
-    separate sums of i.i.d. terms, recovering the independence structure that concentration inequalities
-    require.
+  invariant_exploited: 'Affine equivariance of the estimator (invariance under shift
+    and rescaling) reduces the analysis to a canonical mean-zero, variance-one setting.
+    The ψ-estimator reformulation exploits the algebraic identity that a coupled system
+    of two implicit equations can be decomposed into two separate sums of i.i.d. terms,
+    recovering the independence structure that concentration inequalities require.
 
     '
-  cost_paid: 'One additional parameter α solved by binary search (logarithmic in precision). The analysis
-    requires solving a finite-variable optimization derived from LP duality, adding conceptual complexity
-    but no asymptotic computational overhead beyond linear time. The estimator is single-δ (cannot be
-    made multiple-δ for the full finite-variance class).
+  cost_paid: 'One additional parameter α solved by binary search (logarithmic in precision).
+    The analysis requires solving a finite-variable optimization derived from LP duality,
+    adding conceptual complexity but no asymptotic computational overhead beyond linear
+    time. The estimator is single-δ (cannot be made multiple-δ for the full finite-variance
+    class).
 
     '
   preconditions:
@@ -135,10 +150,14 @@ operator_card:
   - Target failure probability δ is known and provided as input
   - Estimator structure is affine-equivariant (shift/scale covariance)
   failure_modes:
-  - Variance is infinite — no estimator achieves sub-Gaussian rates regardless of method
-  - Multiple-δ simultaneous confidence is required — proven impossible for the full finite-variance class
-  - Samples are dependent or non-i.i.d. — the ψ-estimator concentration analysis breaks without modification
-  - Extreme δ or n regime where the o(1) term in (1+o(1)) does not vanish — constant factors degrade
+  - Variance is infinite — no estimator achieves sub-Gaussian rates regardless of
+    method
+  - Multiple-δ simultaneous confidence is required — proven impossible for the full
+    finite-variance class
+  - Samples are dependent or non-i.i.d. — the ψ-estimator concentration analysis breaks
+    without modification
+  - Extreme δ or n regime where the o(1) term in (1+o(1)) does not vanish — constant
+    factors degrade
 sources:
 - id: ARXIV-2011.08384
   title: Optimal Sub-Gaussian Mean Estimation in $\mathbb{R}$
@@ -187,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,130 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 194fe4a4a02522409bf459348414e2d0f967662680a8a436f813951d0c5112c4
-one_sentence_insight: Biodiversity across multiple trophic groups drives ecosystem services far more strongly
-  than any single group alone, meaning single-taxon studies have greatly underestimated nature's functional
-  importance.
-the_trick: The authors simultaneously measured richness and abundance of nine trophic groups (4,600 taxa)
-  alongside 14 ecosystem services across 150 real grasslands, then used multiple regression on environment-corrected
-  residuals to isolate each group's independent contribution. This revealed that richness of different
-  groups complemented each other's positive effects on multifunctionality, while abundances tended to
-  dampen each other—so only a multitrophic lens captures the full picture.
-counterfactual: Without multitrophic measurement, a single-group study would miss complementary positive
-  effects that arise when richness across groups combines, yielding contradictory or incomplete conclusions
-  about biodiversity's functional role. The study would also be unable to distinguish whether richness
-  or abundance drives service delivery, since these two dimensions behave differently across trophic levels.
+one_sentence_insight: Biodiversity across multiple trophic groups drives ecosystem
+  services far more strongly than any single group alone, meaning single-taxon studies
+  have greatly underestimated nature's functional importance.
+the_trick: The authors simultaneously measured richness and abundance of nine trophic
+  groups (4,600 taxa) alongside 14 ecosystem services across 150 real grasslands,
+  then used multiple regression on environment-corrected residuals to isolate each
+  group's independent contribution. This revealed that richness of different groups
+  complemented each other's positive effects on multifunctionality, while abundances
+  tended to dampen each other—so only a multitrophic lens captures the full picture.
+counterfactual: Without multitrophic measurement, a single-group study would miss
+  complementary positive effects that arise when richness across groups combines,
+  yielding contradictory or incomplete conclusions about biodiversity's functional
+  role. The study would also be unable to distinguish whether richness or abundance
+  drives service delivery, since these two dimensions behave differently across trophic
+  levels.
 enabling_conditions:
-- Simultaneous measurement of nine trophic groups (4,600 taxa) across 150 real grassland sites in three
-  German regions
-- Environment correction via residuals from linear models controlling for region, land-use intensity,
-  and co-varying factors
-- Multifunctionality metrics computed over all 501 possible combinations of 14 ecosystem services at four
-  thresholds
-- Multiple regression framework (Frisch–Waugh–Lovell) to isolate partial slopes for each trophic group
+- Simultaneous measurement of nine trophic groups (4,600 taxa) across 150 real grassland
+  sites in three German regions
+- Environment correction via residuals from linear models controlling for region,
+  land-use intensity, and co-varying factors
+- Multifunctionality metrics computed over all 501 possible combinations of 14 ecosystem
+  services at four thresholds
+- Multiple regression framework (Frisch–Waugh–Lovell) to isolate partial slopes for
+  each trophic group
 problem_structure:
-  objects: Nine trophic groups of biodiversity (richness and abundance vectors per site), 14 ecosystem
-    service measurements per site, and environmental covariates (region, land-use intensity, climate)
-    across 150 grassland plots.
-  unknown: The independent (partial) contribution of each trophic group's richness and abundance to multifunctionality,
-    after correcting for environmental confounders and other trophic groups.
-  constraints: Biodiversity effects must be disentangled from abiotic drivers (region, land-use intensity).
-    Different trophic groups may have complementary or opposing effects. Measurement heterogeneity exists
-    across groups (counts vs. cover vs. sequence reads). Abundance and richness of some groups are highly
-    correlated (Spearman ρ > 0.6), requiring exclusion.
-  objective: Identify which trophic groups' richness and abundance most strongly and independently predict
-    multifunctionality across all combinations of ecosystem services, and determine whether multitrophic
-    richness exceeds single-group effects.
-  regime: Landscape-scale real-world grassland ecosystems with realistic gradients of land-use intensity,
-    temperature (~3 °C range), and precipitation (~500 mm range) across 150 sites—neither simplified experimental
-    plots nor purely theoretical asymptotics.
-  invariants: The Frisch–Waugh–Lovell theorem guarantees that partial slopes from multiple regression
-    equal slopes from residualized simple regression, so the isolation of each group's effect is mathematically
-    exact regardless of which other groups are included as controls.
+  objects: Nine trophic groups of biodiversity (richness and abundance vectors per
+    site), 14 ecosystem service measurements per site, and environmental covariates
+    (region, land-use intensity, climate) across 150 grassland plots.
+  unknown: The independent (partial) contribution of each trophic group's richness
+    and abundance to multifunctionality, after correcting for environmental confounders
+    and other trophic groups.
+  constraints: Biodiversity effects must be disentangled from abiotic drivers (region,
+    land-use intensity). Different trophic groups may have complementary or opposing
+    effects. Measurement heterogeneity exists across groups (counts vs. cover vs.
+    sequence reads). Abundance and richness of some groups are highly correlated (Spearman
+    ρ > 0.6), requiring exclusion.
+  objective: Identify which trophic groups' richness and abundance most strongly and
+    independently predict multifunctionality across all combinations of ecosystem
+    services, and determine whether multitrophic richness exceeds single-group effects.
+  regime: Landscape-scale real-world grassland ecosystems with realistic gradients
+    of land-use intensity, temperature (~3 °C range), and precipitation (~500 mm range)
+    across 150 sites—neither simplified experimental plots nor purely theoretical
+    asymptotics.
+  invariants: The Frisch–Waugh–Lovell theorem guarantees that partial slopes from
+    multiple regression equal slopes from residualized simple regression, so the isolation
+    of each group's effect is mathematically exact regardless of which other groups
+    are included as controls.
 failed_attempts:
 - approach: Single-trophic-group studies focusing on one taxon in isolation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior studies focused on single trophic groups in isolation, which greatly underestimated
-    the functional importance of biodiversity because the effects of different groups may complement or
-    oppose each other, making single-group conclusions contradictory or incomplete [s:010][s:005].
+  why_it_failed: Prior studies focused on single trophic groups in isolation, which
+    greatly underestimated the functional importance of biodiversity because the effects
+    of different groups may complement or oppose each other, making single-group conclusions
+    contradictory or incomplete [s:010][s:005].
   span: s:010
 - approach: Simplified controlled experiments isolating one biodiversity dimension
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Experiments necessarily simplified the complexity of natural ecosystems and controlled
-    for environmental drivers, so they could not reveal how multitrophic diversity interacts in realistic
-    landscapes where biodiversity loss occurs across many taxa simultaneously [s:004].
+  why_it_failed: Experiments necessarily simplified the complexity of natural ecosystems
+    and controlled for environmental drivers, so they could not reveal how multitrophic
+    diversity interacts in realistic landscapes where biodiversity loss occurs across
+    many taxa simultaneously [s:004].
   span: s:004
 - approach: Single-taxon focus ignoring simultaneous biodiversity loss across taxa
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Biodiversity loss occurs across many taxa simultaneously, not just within one group,
-    so any single-taxon focus misses the full picture of how biodiversity drives ecosystem functioning
-    and cannot predict multifunctionality outcomes [s:004][s:005].
+  why_it_failed: Biodiversity loss occurs across many taxa simultaneously, not just
+    within one group, so any single-taxon focus misses the full picture of how biodiversity
+    drives ecosystem functioning and cannot predict multifunctionality outcomes [s:004][s:005].
   span: s:004
 operator_interface:
   requires:
-  - Multiple distinct predictor groups whose independent contributions must be isolated from shared confounders
-  - A measurable response variable that can be regressed on each predictor group after residualization
-  - Sufficient sample size relative to number of predictors to avoid overfitting in multiple regression
+  - Multiple distinct predictor groups whose independent contributions must be isolated
+    from shared confounders
+  - A measurable response variable that can be regressed on each predictor group after
+    residualization
+  - Sufficient sample size relative to number of predictors to avoid overfitting in
+    multiple regression
   produces:
   - Partial slopes for each predictor group corrected for all other groups and confounders
-  - Quantified complementarity or opposition between predictor groups' effects on the response
+  - Quantified complementarity or opposition between predictor groups' effects on
+    the response
   conflicts_with:
-  - When predictor groups are highly collinear (e.g., Spearman rho > 0.6), partialling-out inflates variance
-    via 1/sin^2(theta) Frisch-Waugh-Lovell factor and may exclude or destabilize estimates
-  - When the response is non-additive across predictor groups (strong interaction effects), additive multiple
-    regression on residuals misses cross-group synergy
+  - When predictor groups are highly collinear (e.g., Spearman rho > 0.6), partialling-out
+    inflates variance via 1/sin^2(theta) Frisch-Waugh-Lovell factor and may exclude
+    or destabilize estimates
+  - When the response is non-additive across predictor groups (strong interaction
+    effects), additive multiple regression on residuals misses cross-group synergy
 operator_card:
   operator_class: partialling_out
-  abstract_form: 'Estimate the independent contribution of each predictor group to a response by residualizing
-    both the response and each focal predictor on all other predictors and confounders, then computing
-    partial regression slopes (Frisch–Waugh–Lovell decomposition).
+  abstract_form: 'Estimate the independent contribution of each predictor group to
+    a response by residualizing both the response and each focal predictor on all
+    other predictors and confounders, then computing partial regression slopes (Frisch–Waugh–Lovell
+    decomposition).
 
     '
-  before_state: 'A multivariate system where multiple predictor groups and environmental confounders are
-    simultaneously correlated with a response, making it impossible to attribute effects to any single
-    group from marginal (unconditional) associations alone.
+  before_state: 'A multivariate system where multiple predictor groups and environmental
+    confounders are simultaneously correlated with a response, making it impossible
+    to attribute effects to any single group from marginal (unconditional) associations
+    alone.
 
     '
-  obstacle: 'Marginal correlations between each predictor group and the response are confounded by other
-    predictor groups and external covariates; single-group analyses yield contradictory or incomplete
-    conclusions because effects of different groups may complement or oppose each other.
+  obstacle: 'Marginal correlations between each predictor group and the response are
+    confounded by other predictor groups and external covariates; single-group analyses
+    yield contradictory or incomplete conclusions because effects of different groups
+    may complement or oppose each other.
 
     '
-  transformation: '(1) Regress the response and each predictor group on all confounders and other predictor
-    groups, retaining residuals. (2) Compute partial slopes by regressing residualized response on residualized
-    focal predictor. (3) Aggregate partial slopes across multiple response-combination thresholds to quantify
-    multitrophic complementarity.
+  transformation: '(1) Regress the response and each predictor group on all confounders
+    and other predictor groups, retaining residuals. (2) Compute partial slopes by
+    regressing residualized response on residualized focal predictor. (3) Aggregate
+    partial slopes across multiple response-combination thresholds to quantify multitrophic
+    complementarity.
 
     '
-  invariant_exploited: 'Frisch–Waugh–Lovell theorem: the partial slope from regressing residualized y
-    on residualized x_j equals the coefficient on x_j in the full multiple OLS, guaranteeing that residualization
-    isolates the unique linear contribution of each predictor group.
+  invariant_exploited: 'Frisch–Waugh–Lovell theorem: the partial slope from regressing
+    residualized y on residualized x_j equals the coefficient on x_j in the full multiple
+    OLS, guaranteeing that residualization isolates the unique linear contribution
+    of each predictor group.
 
     '
-  cost_paid: 'Variance inflation by 1/(1 - R^2_j) for each predictor j (Frisch–Waugh–Lovell / Frisch–Waugh
-    factor), where R^2_j is the R-squared of regressing predictor j on all others; when predictor groups
-    are highly collinear (e.g., rho > 0.6), this inflation can be severe and may force exclusion of some
-    predictors. Additionally, the additive linear model assumes no strong interaction effects between
-    predictor groups.
+  cost_paid: 'Variance inflation by 1/(1 - R^2_j) for each predictor j (Frisch–Waugh–Lovell
+    / Frisch–Waugh factor), where R^2_j is the R-squared of regressing predictor j
+    on all others; when predictor groups are highly collinear (e.g., rho > 0.6), this
+    inflation can be severe and may force exclusion of some predictors. Additionally,
+    the additive linear model assumes no strong interaction effects between predictor
+    groups.
 
     '
   preconditions:
-  - Multiple distinct predictor groups whose independent effects must be disentangled from shared variance
-  - A linear (or approximately linear) additive model structure between predictors and response after
-    residualization
-  - Sufficient sample size to estimate partial slopes without overfitting (n >> number of predictors +
-    confounders)
-  - Confounders are measurable and can be included as covariates in the residualization step
+  - Multiple distinct predictor groups whose independent effects must be disentangled
+    from shared variance
+  - A linear (or approximately linear) additive model structure between predictors
+    and response after residualization
+  - Sufficient sample size to estimate partial slopes without overfitting (n >> number
+    of predictors + confounders)
+  - Confounders are measurable and can be included as covariates in the residualization
+    step
   failure_modes:
-  - High collinearity among predictor groups (rho > 0.6) causes severe variance inflation and may require
-    dropping predictors, losing information
-  - Strong non-additive interaction effects between predictor groups are invisible to additive partial
-    regression
-  - Measurement heterogeneity across predictor groups (different scales, methods) can distort relative
-    importance of partial slopes
-  - Extrapolation beyond the observed range of predictor groups or environmental conditions is unreliable
+  - High collinearity among predictor groups (rho > 0.6) causes severe variance inflation
+    and may require dropping predictors, losing information
+  - Strong non-additive interaction effects between predictor groups are invisible
+    to additive partial regression
+  - Measurement heterogeneity across predictor groups (different scales, methods)
+    can distort relative importance of partial slopes
+  - Extrapolation beyond the observed range of predictor groups or environmental conditions
+    is unreliable
 sources:
 - id: W2510136745
   title: Biodiversity at multiple trophic levels is needed for ecosystem multifunctionality
@@ -182,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

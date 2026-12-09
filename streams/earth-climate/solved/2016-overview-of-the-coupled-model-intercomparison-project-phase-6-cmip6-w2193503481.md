@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2193503481
 kind: solved_problem
-title: Overview of the Coupled Model Intercomparison Project Phase 6 (CMIP6) experimental design and organization
+title: Overview of the Coupled Model Intercomparison Project Phase 6 (CMIP6) experimental
+  design and organization
 year: 2016
 streams:
 - earth-climate
@@ -12,139 +13,158 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 585770f95a8e5b59e78cca081d051ee2f05925ce4f931d16fca50c3fbe01721d
-one_sentence_insight: CMIP6 replaces ad-hoc intercomparison with a three-tier architecture—mandatory DECK
-  entry-card experiments, standardized historical forcings, and formally endorsed MIPs—so every model
-  is benchmarked on a common baseline before specialized science.
-the_trick: A universal set of five DECK experiments (amip, amip4xCO2, 1pctCO2, abrupt-4xCO2, piControl)
-  acts as a mandatory entry card that every model must complete, establishing a shared baseline of fundamental
-  climate response before any MIP-specific simulation begins. Seven explicit endorsement criteria—requiring
-  science-question alignment, DECK connectivity, non-overlap, roughly eight committed centres, and an
-  analysis plan—gate each MIP, preventing redundant or incomparable experiment proliferation.
-counterfactual: Without the DECK entry-card protocol, each MIP would define its own control experiments,
-  making cross-model comparison across science themes impossible and preventing attribution of inter-model
-  spread to a common baseline. Without formal endorsement criteria, individual MIPs could pursue narrow
-  goals in isolation, producing internally consistent but externally incomparable data.
+one_sentence_insight: CMIP6 replaces ad-hoc intercomparison with a three-tier architecture—mandatory
+  DECK entry-card experiments, standardized historical forcings, and formally endorsed
+  MIPs—so every model is benchmarked on a common baseline before specialized science.
+the_trick: A universal set of five DECK experiments (amip, amip4xCO2, 1pctCO2, abrupt-4xCO2,
+  piControl) acts as a mandatory entry card that every model must complete, establishing
+  a shared baseline of fundamental climate response before any MIP-specific simulation
+  begins. Seven explicit endorsement criteria—requiring science-question alignment,
+  DECK connectivity, non-overlap, roughly eight committed centres, and an analysis
+  plan—gate each MIP, preventing redundant or incomparable experiment proliferation.
+counterfactual: Without the DECK entry-card protocol, each MIP would define its own
+  control experiments, making cross-model comparison across science themes impossible
+  and preventing attribution of inter-model spread to a common baseline. Without formal
+  endorsement criteria, individual MIPs could pursue narrow goals in isolation, producing
+  internally consistent but externally incomparable data.
 enabling_conditions:
-- Standardized historical forcing datasets (1850–2014) covering GHG concentrations, aerosols, land use,
-  volcanic aerosols, and solar variability, distributed uniformly through the ESGF.
-- A piControl experiment long enough (≥500 years) to characterize and subtract residual climate drift
-  from any branched experiment.
-- ES-DOC controlled vocabularies and a unified data request enabling automated benchmarking and uniform
-  model documentation.
-- WCRP Working Group on Coupled Modelling governance to enforce endorsement criteria and coordinate modelling
-  centres worldwide.
+- Standardized historical forcing datasets (1850–2014) covering GHG concentrations,
+  aerosols, land use, volcanic aerosols, and solar variability, distributed uniformly
+  through the ESGF.
+- A piControl experiment long enough (≥500 years) to characterize and subtract residual
+  climate drift from any branched experiment.
+- ES-DOC controlled vocabularies and a unified data request enabling automated benchmarking
+  and uniform model documentation.
+- WCRP Working Group on Coupled Modelling governance to enforce endorsement criteria
+  and coordinate modelling centres worldwide.
 problem_structure:
-  objects: Global Earth system models (ESMs) with interactive components (carbon cycle, aerosol chemistry,
-    ice sheets, biogeochemistry); prescribed forcing datasets (GHG concentrations, aerosol emissions,
-    land use, solar and volcanic variability); experiment protocols specifying boundary conditions and
-    run lengths.
-  unknown: A coherent, non-redundant set of experiment protocols and forcing specifications that enables
-    systematic cross-model comparison of climate response, bias diagnosis, and future projection across
-    dozens of independent modelling centres.
-  constraints: Each MIP must address at least one of three core CMIP6 science questions, connect to DECK
-    experiments, avoid overlap with existing MIPs, secure roughly eight committed modelling centres for
-    Tier 1 experiments, and present a concrete analysis plan. Historical forcings must be identical across
-    all models. piControl must extend beyond any branching experiment to enable drift subtraction.
-  objective: Maximize scientific coverage of the three CMIP6 science questions while ensuring all model
-    output is comparable through a common experimental baseline and standardized data infrastructure (ESGF).
-  regime: Multi-centre, multi-model regime with dozens of independent ESMs running hundreds of coordinated
-    simulations over 1850–2100, archived and distributed through the Earth System Grid Federation.
-  invariants: The DECK experiment set and historical forcing datasets remain fixed across all models and
-    all MIPs, providing a conserved baseline against which every model's response is measured. The drift-subtraction
-    identity (branched experiment minus piControl recovers forced response) holds under the assumption
-    that drift is insensitive to experiment conditions.
+  objects: Global Earth system models (ESMs) with interactive components (carbon cycle,
+    aerosol chemistry, ice sheets, biogeochemistry); prescribed forcing datasets (GHG
+    concentrations, aerosol emissions, land use, solar and volcanic variability);
+    experiment protocols specifying boundary conditions and run lengths.
+  unknown: A coherent, non-redundant set of experiment protocols and forcing specifications
+    that enables systematic cross-model comparison of climate response, bias diagnosis,
+    and future projection across dozens of independent modelling centres.
+  constraints: Each MIP must address at least one of three core CMIP6 science questions,
+    connect to DECK experiments, avoid overlap with existing MIPs, secure roughly
+    eight committed modelling centres for Tier 1 experiments, and present a concrete
+    analysis plan. Historical forcings must be identical across all models. piControl
+    must extend beyond any branching experiment to enable drift subtraction.
+  objective: Maximize scientific coverage of the three CMIP6 science questions while
+    ensuring all model output is comparable through a common experimental baseline
+    and standardized data infrastructure (ESGF).
+  regime: Multi-centre, multi-model regime with dozens of independent ESMs running
+    hundreds of coordinated simulations over 1850–2100, archived and distributed through
+    the Earth System Grid Federation.
+  invariants: The DECK experiment set and historical forcing datasets remain fixed
+    across all models and all MIPs, providing a conserved baseline against which every
+    model's response is measured. The drift-subtraction identity (branched experiment
+    minus piControl recovers forced response) holds under the assumption that drift
+    is insensitive to experiment conditions.
 failed_attempts:
-- approach: Ad-hoc MIP organization without formal endorsement criteria in earlier CMIP phases
+- approach: Ad-hoc MIP organization without formal endorsement criteria in earlier
+    CMIP phases
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without formal endorsement criteria, proposed MIPs could overlap, duplicate effort, or
-    fail to connect to a common baseline, making it impossible to attribute inter-model differences to
-    specific experimental design choices rather than uncontrolled protocol variation.
+  why_it_failed: Without formal endorsement criteria, proposed MIPs could overlap,
+    duplicate effort, or fail to connect to a common baseline, making it impossible
+    to attribute inter-model differences to specific experimental design choices rather
+    than uncontrolled protocol variation.
   span: s:003
 - approach: Unstandardized historical forcing datasets across modelling centres
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior phases lacked uniform specification of forcings (emissions, GHG concentrations,
-    land use, aerosols, volcanic aerosols, solar variability for 1850–2014), so models were driven by
-    different boundary conditions, confounding the separation of forced response from model-specific bias.
+  why_it_failed: Prior phases lacked uniform specification of forcings (emissions,
+    GHG concentrations, land use, aerosols, volcanic aerosols, solar variability for
+    1850–2014), so models were driven by different boundary conditions, confounding
+    the separation of forced response from model-specific bias.
   span: s:005
-- approach: Monolithic intercomparison without separation of baseline characterization from science-question-specific
-    experiments
+- approach: Monolithic intercomparison without separation of baseline characterization
+    from science-question-specific experiments
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: As ESMs grew more complex with interactive carbon cycles, aerosol chemistry, ice sheets,
-    and biogeochemistry, the proliferation of specialized experiments with no common framework squandered
-    modelling resources on redundant or incomparable simulations that could not be systematically archived
-    or analyzed.
+  why_it_failed: As ESMs grew more complex with interactive carbon cycles, aerosol
+    chemistry, ice sheets, and biogeochemistry, the proliferation of specialized experiments
+    with no common framework squandered modelling resources on redundant or incomparable
+    simulations that could not be systematically archived or analyzed.
   span: s:012
 operator_interface:
   requires:
-  - A set of N heterogeneous agents (models) each capable of executing a prescribed protocol of experiments
-    under shared forcing boundary conditions
-  - A well-defined baseline experiment whose output can serve as a common reference for all agents
-  - A drift or nuisance signal that is approximately additive and insensitive to the perturbation regime
+  - A set of N heterogeneous agents (models) each capable of executing a prescribed
+    protocol of experiments under shared forcing boundary conditions
+  - A well-defined baseline experiment whose output can serve as a common reference
+    for all agents
+  - A drift or nuisance signal that is approximately additive and insensitive to the
+    perturbation regime
   produces:
-  - A common-baseline-normalized response signal for each agent, enabling direct cross-agent comparison
-    of forced response minus baseline
-  - A standardized metadata schema enabling automated benchmarking of any new agent output against the
-    ensemble
+  - A common-baseline-normalized response signal for each agent, enabling direct cross-agent
+    comparison of forced response minus baseline
+  - A standardized metadata schema enabling automated benchmarking of any new agent
+    output against the ensemble
   conflicts_with:
-  - When the baseline drift is nonlinear or regime-dependent, the subtraction identity breaks and the
-    normalized response is contaminated
-  - When agents cannot agree on a common forcing specification, the baseline loses its universality and
-    cross-agent comparison degrades
+  - When the baseline drift is nonlinear or regime-dependent, the subtraction identity
+    breaks and the normalized response is contaminated
+  - When agents cannot agree on a common forcing specification, the baseline loses
+    its universality and cross-agent comparison degrades
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous ensemble of N solvers is reduced to a directly comparable set by requiring
-    each to execute a shared entry-card protocol under identical prescribed inputs, then subtracting a
-    common baseline run to isolate the perturbation-specific response.
+  abstract_form: 'A heterogeneous ensemble of N solvers is reduced to a directly comparable
+    set by requiring each to execute a shared entry-card protocol under identical
+    prescribed inputs, then subtracting a common baseline run to isolate the perturbation-specific
+    response.
 
     '
-  before_state: 'N heterogeneous solvers, each producing internally consistent but mutually incomparable
-    outputs due to divergent experimental protocols, forcing specifications, and documentation standards.
+  before_state: 'N heterogeneous solvers, each producing internally consistent but
+    mutually incomparable outputs due to divergent experimental protocols, forcing
+    specifications, and documentation standards.
 
     '
-  obstacle: 'Without a mandatory shared baseline and standardized forcing inputs, cross-solver comparison
-    is impossible because each solver''s output is confounded by protocol-specific boundary conditions,
-    and any observed inter-solver spread cannot be attributed to solver quality versus experimental design
-    differences.
+  obstacle: 'Without a mandatory shared baseline and standardized forcing inputs,
+    cross-solver comparison is impossible because each solver''s output is confounded
+    by protocol-specific boundary conditions, and any observed inter-solver spread
+    cannot be attributed to solver quality versus experimental design differences.
 
     '
-  transformation: '(1) Define a universal entry-card experiment set with precisely specified forcings
-    and minimum run lengths that every solver must execute. (2) Enforce a controlled-vocabulary metadata
-    schema and unified data request so all outputs are structurally comparable. (3) For each solver, subtract
-    its baseline (control) run from its perturbed run to recover the forced response, exploiting the assumption
-    that baseline drift is additive and regime-insensitive.
+  transformation: '(1) Define a universal entry-card experiment set with precisely
+    specified forcings and minimum run lengths that every solver must execute. (2)
+    Enforce a controlled-vocabulary metadata schema and unified data request so all
+    outputs are structurally comparable. (3) For each solver, subtract its baseline
+    (control) run from its perturbed run to recover the forced response, exploiting
+    the assumption that baseline drift is additive and regime-insensitive.
 
     '
-  invariant_exploited: 'Additive decomposition: the observed signal in a perturbed run equals the forced
-    response plus a baseline drift that is invariant to the perturbation, so subtraction cleanly recovers
-    the forced response (the drift-subtraction identity).
+  invariant_exploited: 'Additive decomposition: the observed signal in a perturbed
+    run equals the forced response plus a baseline drift that is invariant to the
+    perturbation, so subtraction cleanly recovers the forced response (the drift-subtraction
+    identity).
 
     '
-  cost_paid: 'Every solver must redundantly execute the full entry-card protocol (including a ≥500-year
-    baseline run), consuming compute that would otherwise be spent on specialized experiments; additionally,
-    the requirement for ~8 committed solvers per specialized sub-task may exclude smaller participants.
+  cost_paid: 'Every solver must redundantly execute the full entry-card protocol (including
+    a ≥500-year baseline run), consuming compute that would otherwise be spent on
+    specialized experiments; additionally, the requirement for ~8 committed solvers
+    per specialized sub-task may exclude smaller participants.
 
     '
   preconditions:
-  - All solvers must be capable of executing the prescribed entry-card experiments under identical forcing
-    boundary conditions
-  - The baseline drift must be approximately linear or at least insensitive to the perturbation regime
-    (additive nuisance assumption)
-  - A centralized coordination mechanism must exist to enforce protocol compliance and metadata standardization
-    across all solvers
+  - All solvers must be capable of executing the prescribed entry-card experiments
+    under identical forcing boundary conditions
+  - The baseline drift must be approximately linear or at least insensitive to the
+    perturbation regime (additive nuisance assumption)
+  - A centralized coordination mechanism must exist to enforce protocol compliance
+    and metadata standardization across all solvers
   failure_modes:
-  - If the baseline drift is nonlinear or regime-dependent (e.g., the system is pushed far from equilibrium),
-    the subtraction identity breaks and the recovered forced response is contaminated by residual drift
-  - If solvers cannot agree on or correctly implement the standardized forcing specification, the common
-    baseline loses its universality and cross-solver comparison becomes invalid
-  - If a solver cannot complete the entry-card protocol (e.g., lacks required components), it is excluded
-    from the comparison, biasing the ensemble toward more capable solvers
+  - If the baseline drift is nonlinear or regime-dependent (e.g., the system is pushed
+    far from equilibrium), the subtraction identity breaks and the recovered forced
+    response is contaminated by residual drift
+  - If solvers cannot agree on or correctly implement the standardized forcing specification,
+    the common baseline loses its universality and cross-solver comparison becomes
+    invalid
+  - If a solver cannot complete the entry-card protocol (e.g., lacks required components),
+    it is excluded from the comparison, biasing the ensemble toward more capable solvers
 sources:
 - id: W2193503481
-  title: Overview of the Coupled Model Intercomparison Project Phase 6 (CMIP6) experimental design and
-    organization
+  title: Overview of the Coupled Model Intercomparison Project Phase 6 (CMIP6) experimental
+    design and organization
   url: https://doi.org/10.5194/gmd-9-1937-2016
 solves:
 - P-overview-of-the-coupled-model-intercomparison-project-ph
@@ -187,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

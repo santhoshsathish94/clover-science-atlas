@@ -12,138 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: d85b9c207ddffb4d4c8bfdd500f98e09266c7fb1f67eb74e8623c0d6af182ff4
-one_sentence_insight: CasADi unifies symbolic expression-graph construction, algorithmic differentiation,
-  and numerical optimization into a single framework that handles large-scale nonlinear and optimal control
-  problems.
-the_trick: All symbolic expressions are represented as directed acyclic graphs using a carefully chosen
-  set of atomic operations—most notably matrix multiply-accumulate—so that both forward and reverse mode
-  AD derivatives can be expressed with the same node types. Sparse compressed-column storage and in-place
-  evaluation keep overhead minimal, while ODE integrators and root-finders are encapsulated as differentiable
-  Function objects whose own AD rules are written in CasADi's MX constructs, enabling arbitrary-order
-  differentiation through embedded solvers.
-counterfactual: Without a unified DAG-based symbolic core with built-in AD, users would need to manually
-  derive and code derivatives for each problem, or rely on higher-level algebraic modeling languages that
-  cannot differentiate through embedded ODE/DAE solvers or support custom expression manipulation.
+one_sentence_insight: CasADi unifies symbolic expression-graph construction, algorithmic
+  differentiation, and numerical optimization into a single framework that handles
+  large-scale nonlinear and optimal control problems.
+the_trick: All symbolic expressions are represented as directed acyclic graphs using
+  a carefully chosen set of atomic operations—most notably matrix multiply-accumulate—so
+  that both forward and reverse mode AD derivatives can be expressed with the same
+  node types. Sparse compressed-column storage and in-place evaluation keep overhead
+  minimal, while ODE integrators and root-finders are encapsulated as differentiable
+  Function objects whose own AD rules are written in CasADi's MX constructs, enabling
+  arbitrary-order differentiation through embedded solvers.
+counterfactual: Without a unified DAG-based symbolic core with built-in AD, users
+  would need to manually derive and code derivatives for each problem, or rely on
+  higher-level algebraic modeling languages that cannot differentiate through embedded
+  ODE/DAE solvers or support custom expression manipulation.
 enabling_conditions:
-- Everything-is-a-matrix design where scalars are 1×1 matrices, making linear algebra overhead negligible
-- Atomic operation set chosen so forward and reverse AD rules share the same node types
-- Compressed sparse column storage for all matrices, avoiding dense overhead on large sparse problems
-- Plugin architecture for NLP, QP, conic, and linear solvers receiving structured derivative information
-  from a unified AD engine
-- Functional constructs (Switch for conditionals, Map for loops) that are themselves differentiable
-- Hierarchical multi-resolution bitvector sparsity propagation for efficient Jacobian graph coloring
+- Everything-is-a-matrix design where scalars are 1×1 matrices, making linear algebra
+  overhead negligible
+- Atomic operation set chosen so forward and reverse AD rules share the same node
+  types
+- Compressed sparse column storage for all matrices, avoiding dense overhead on large
+  sparse problems
+- Plugin architecture for NLP, QP, conic, and linear solvers receiving structured
+  derivative information from a unified AD engine
+- Functional constructs (Switch for conditionals, Map for loops) that are themselves
+  differentiable
+- Hierarchical multi-resolution bitvector sparsity propagation for efficient Jacobian
+  graph coloring
 problem_structure:
-  objects: Nonlinear optimization and optimal control problems defined by symbolic expression graphs,
-    decision variables, cost functions, inequality/equality constraints, and ODE/DAE constraints with
-    control bounds and state constraints.
-  unknown: The optimal decision variables (and control trajectories) that minimize a cost function subject
-    to nonlinear algebraic and differential equation constraints.
-  constraints: Hard nonlinear inequality and equality constraints; ODE/DAE dynamics constraints requiring
-    forward simulation and its sensitivities; control bounds; state constraints; sparsity structure of
-    Jacobians must be exploited for efficiency.
-  objective: Minimize a scalar or vector-valued nonlinear objective function, potentially involving integral
-    terms from ODE-constrained trajectories, subject to all constraints.
-  regime: Large-scale finite-dimensional NLPs arising from direct multiple shooting or collocation discretizations
-    of optimal control problems, where embedded ODE/DAE solvers must themselves be differentiated to arbitrary
-    order.
-  invariants: The DAG structure of expression graphs is preserved under AD transformations; sparsity patterns
-    of Jacobians are invariant under reparameterization; the chain-rule decomposition of atomic operations
-    guarantees derivative correctness regardless of expression depth.
+  objects: Nonlinear optimization and optimal control problems defined by symbolic
+    expression graphs, decision variables, cost functions, inequality/equality constraints,
+    and ODE/DAE constraints with control bounds and state constraints.
+  unknown: The optimal decision variables (and control trajectories) that minimize
+    a cost function subject to nonlinear algebraic and differential equation constraints.
+  constraints: Hard nonlinear inequality and equality constraints; ODE/DAE dynamics
+    constraints requiring forward simulation and its sensitivities; control bounds;
+    state constraints; sparsity structure of Jacobians must be exploited for efficiency.
+  objective: Minimize a scalar or vector-valued nonlinear objective function, potentially
+    involving integral terms from ODE-constrained trajectories, subject to all constraints.
+  regime: Large-scale finite-dimensional NLPs arising from direct multiple shooting
+    or collocation discretizations of optimal control problems, where embedded ODE/DAE
+    solvers must themselves be differentiated to arbitrary order.
+  invariants: The DAG structure of expression graphs is preserved under AD transformations;
+    sparsity patterns of Jacobians are invariant under reparameterization; the chain-rule
+    decomposition of atomic operations guarantees derivative correctness regardless
+    of expression depth.
 failed_attempts:
 - approach: Algebraic modeling languages (AMPL, GAMS, JuMP, Pyomo)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These tools operate at a higher abstraction level that limits flexibility for problems
-    requiring custom expression manipulation, embedded ODE/DAE solvers, or direct control over the computational
-    graph, making them unable to differentiate through embedded solvers to arbitrary order.
+  why_it_failed: These tools operate at a higher abstraction level that limits flexibility
+    for problems requiring custom expression manipulation, embedded ODE/DAE solvers,
+    or direct control over the computational graph, making them unable to differentiate
+    through embedded solvers to arbitrary order.
   span: s:002
 - approach: Dense symbolic storage (e.g., MATLAB Symbolic Math Toolbox)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Existing symbolic frameworks typically store expressions densely, creating unnecessary
-    memory and computation overhead for the large sparse matrices that are ubiquitous in optimization
-    problems.
+  why_it_failed: Existing symbolic frameworks typically store expressions densely,
+    creating unnecessary memory and computation overhead for the large sparse matrices
+    that are ubiquitous in optimization problems.
   span: s:005
 - approach: Manual derivation and coding of derivatives for each problem
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Without automatic differentiation integrated into the modeling framework, users must
-    hand-derive and implement derivatives for every problem, drastically increasing implementation effort
-    and error risk, especially for problems with embedded ODE/DAE solvers.
+  why_it_failed: Without automatic differentiation integrated into the modeling framework,
+    users must hand-derive and implement derivatives for every problem, drastically
+    increasing implementation effort and error risk, especially for problems with
+    embedded ODE/DAE solvers.
   span: s:003
 operator_interface:
   requires:
-  - Problem expressions expressible as a directed acyclic graph over a finite set of atomic operations
-    (constant, unary, binary, inner-product, transpose, multiply-accumulate, reshape, projection, submatrix,
-    linear-solve, concatenation, split, function-call)
-  - Sparse storage format (compressed sparse column) for matrix-valued expressions to avoid dense overhead
-  - Embedded solvers (ODE integrators, root-finders, linear solvers) encapsulated as differentiable Function
-    objects with known AD rules
+  - Problem expressions expressible as a directed acyclic graph over a finite set
+    of atomic operations (constant, unary, binary, inner-product, transpose, multiply-accumulate,
+    reshape, projection, submatrix, linear-solve, concatenation, split, function-call)
+  - Sparse storage format (compressed sparse column) for matrix-valued expressions
+    to avoid dense overhead
+  - Embedded solvers (ODE integrators, root-finders, linear solvers) encapsulated
+    as differentiable Function objects with known AD rules
   produces:
-  - Forward and reverse mode algorithmic derivatives of arbitrary order through the full expression graph
-    including embedded solvers
-  - Structured derivative information (Jacobians, Hessians) with hierarchical sparsity patterns delivered
-    to downstream NLP/QP/conic solvers via a unified plugin interface
-  - Differentiable control-flow constructs (Switch for conditionals, Map for repeated evaluation) that
-    propagate derivatives through branching and looping
+  - Forward and reverse mode algorithmic derivatives of arbitrary order through the
+    full expression graph including embedded solvers
+  - Structured derivative information (Jacobians, Hessians) with hierarchical sparsity
+    patterns delivered to downstream NLP/QP/conic solvers via a unified plugin interface
+  - Differentiable control-flow constructs (Switch for conditionals, Map for repeated
+    evaluation) that propagate derivatives through branching and looping
   conflicts_with:
-  - Expression graphs with randomly scattered nonzeros where hierarchical sparsity propagation degrades
-    to dense cost
-  - Problems requiring higher-level declarative algebraic modeling (AMPL/GAMS-style) where manual DAG
-    construction overhead outweighs flexibility benefits
-  - Reverse-mode AD on very large expression graphs without function encapsulation, where memory overhead
-    from stored intermediates becomes prohibitive
+  - Expression graphs with randomly scattered nonzeros where hierarchical sparsity
+    propagation degrades to dense cost
+  - Problems requiring higher-level declarative algebraic modeling (AMPL/GAMS-style)
+    where manual DAG construction overhead outweighs flexibility benefits
+  - Reverse-mode AD on very large expression graphs without function encapsulation,
+    where memory overhead from stored intermediates becomes prohibitive
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A unified symbolic-computational framework that reduces heterogeneous nonlinear optimization
-    and optimal control problems—regardless of whether they involve embedded differential-equation solvers,
-    custom algorithmic structures, or mixed continuous-discrete constraints—to a single directed acyclic
-    graph representation over a minimal set of atomic operations, from which both forward and reverse
-    algorithmic derivatives are automatically derived and delivered to a plugin-based solver ecosystem.
+  abstract_form: 'A unified symbolic-computational framework that reduces heterogeneous
+    nonlinear optimization and optimal control problems—regardless of whether they
+    involve embedded differential-equation solvers, custom algorithmic structures,
+    or mixed continuous-discrete constraints—to a single directed acyclic graph representation
+    over a minimal set of atomic operations, from which both forward and reverse algorithmic
+    derivatives are automatically derived and delivered to a plugin-based solver ecosystem.
 
     '
-  before_state: 'A heterogeneous collection of nonlinear optimization and optimal control problems, each
-    requiring bespoke derivative computation, custom solver integration, and separate handling of embedded
-    differential-equation constraints, with no shared representation or derivative pipeline.
+  before_state: 'A heterogeneous collection of nonlinear optimization and optimal
+    control problems, each requiring bespoke derivative computation, custom solver
+    integration, and separate handling of embedded differential-equation constraints,
+    with no shared representation or derivative pipeline.
 
     '
-  obstacle: 'High-level algebraic modeling languages abstract away the computational graph, preventing
-    differentiation through embedded solvers and custom algorithmic structures; existing AD tools store
-    expressions densely, incurring prohibitive overhead on the large sparse matrices typical of optimization;
-    and control-flow constructs (conditionals, loops) break naive chain-rule decomposition.
+  obstacle: 'High-level algebraic modeling languages abstract away the computational
+    graph, preventing differentiation through embedded solvers and custom algorithmic
+    structures; existing AD tools store expressions densely, incurring prohibitive
+    overhead on the large sparse matrices typical of optimization; and control-flow
+    constructs (conditionals, loops) break naive chain-rule decomposition.
 
     '
-  transformation: 'Map every problem into a DAG whose nodes are drawn from a carefully chosen atomic operation
-    set (including matrix multiply-accumulate) designed so that forward and reverse AD rules reuse the
-    same node types; encapsulate embedded solvers as differentiable Function objects with AD rules expressed
-    in the same atomic language; propagate Jacobian sparsity via a multi-resolution bitvector algorithm;
-    and expose a unified plugin interface through which NLP, QP, conic, linear, and integrator solvers
-    receive structured derivative information.
+  transformation: 'Map every problem into a DAG whose nodes are drawn from a carefully
+    chosen atomic operation set (including matrix multiply-accumulate) designed so
+    that forward and reverse AD rules reuse the same node types; encapsulate embedded
+    solvers as differentiable Function objects with AD rules expressed in the same
+    atomic language; propagate Jacobian sparsity via a multi-resolution bitvector
+    algorithm; and expose a unified plugin interface through which NLP, QP, conic,
+    linear, and integrator solvers receive structured derivative information.
 
     '
-  invariant_exploited: 'The chain rule decomposes exactly over the chosen atomic operation set: for matrix-matrix
-    multiplication Y = X₁X₂, forward mode gives Ŷ = X̂₁X₂ + X₁X̂₂ and reverse mode gives X̄₁ = ȲX₂ᵀ, X̄₂
-    = X₁ᵀȲ—so a single node type serves both AD directions without loss of algebraic structure.
+  invariant_exploited: 'The chain rule decomposes exactly over the chosen atomic operation
+    set: for matrix-matrix multiplication Y = X₁X₂, forward mode gives Ŷ = X̂₁X₂ +
+    X₁X̂₂ and reverse mode gives X̄₁ = ȲX₂ᵀ, X̄₂ = X₁ᵀȲ—so a single node type serves
+    both AD directions without loss of algebraic structure.
 
     '
-  cost_paid: 'Users must manually construct expression graphs (higher modeling effort than declarative
-    languages); reverse-mode AD requires memory proportional to the number of DAG nodes for intermediate
-    storage; hierarchical sparsity propagation is inefficient when nonzeros are randomly distributed rather
-    than structured.
+  cost_paid: 'Users must manually construct expression graphs (higher modeling effort
+    than declarative languages); reverse-mode AD requires memory proportional to the
+    number of DAG nodes for intermediate storage; hierarchical sparsity propagation
+    is inefficient when nonzeros are randomly distributed rather than structured.
 
     '
   preconditions:
-  - Problem expressions must be representable as a finite DAG over the atomic operation set
-  - Embedded solvers must have known AD rules expressible in the same atomic language (e.g., sensitivity-augmented
-    ODE integration, implicit-function-theorem-based root-finding)
-  - Sparse matrix structures should exhibit exploitable patterns (block, tridiagonal, banded) for efficient
-    Jacobian evaluation via graph coloring
+  - Problem expressions must be representable as a finite DAG over the atomic operation
+    set
+  - Embedded solvers must have known AD rules expressible in the same atomic language
+    (e.g., sensitivity-augmented ODE integration, implicit-function-theorem-based
+    root-finding)
+  - Sparse matrix structures should exhibit exploitable patterns (block, tridiagonal,
+    banded) for efficient Jacobian evaluation via graph coloring
   failure_modes:
-  - Randomly scattered nonzeros in Jacobians defeat hierarchical sparsity propagation, forcing dense evaluation
-  - Very deep expression graphs without function encapsulation cause reverse-mode memory blowup from stored
-    intermediates
-  - Problems requiring declarative, high-level algebraic modeling (e.g., large combinatorial formulations)
-    where manual DAG construction is impractical
+  - Randomly scattered nonzeros in Jacobians defeat hierarchical sparsity propagation,
+    forcing dense evaluation
+  - Very deep expression graphs without function encapsulation cause reverse-mode
+    memory blowup from stored intermediates
+  - Problems requiring declarative, high-level algebraic modeling (e.g., large combinatorial
+    formulations) where manual DAG construction is impractical
 sources:
 - id: W2842089854
   title: 'CasADi: a software framework for nonlinear optimization and optimal control'
@@ -193,6 +212,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,135 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: cce41881a284cd78b966af4331bfad7a20ed3e7ceabf84d0c992b9ebe60adfeb
-one_sentence_insight: Expansionary monetary shocks that lower real interest rates redistribute wealth
-  from creditors to debtors, amplifying aggregate demand beyond what standard substitution effects predict.
-the_trick: Decompose the total consumption response into a wealth effect proportional to each household's
-  unearned income exposure (URE) times the interest rate change, plus a standard substitution effect scaled
-  by the marginal propensity to save. This is achieved by applying the envelope theorem to a separable
-  consumer problem and isolating the revaluation of net nominal positions and net savings flows into a
+one_sentence_insight: Expansionary monetary shocks that lower real interest rates
+  redistribute wealth from creditors to debtors, amplifying aggregate demand beyond
+  what standard substitution effects predict.
+the_trick: Decompose the total consumption response into a wealth effect proportional
+  to each household's unearned income exposure (URE) times the interest rate change,
+  plus a standard substitution effect scaled by the marginal propensity to save. This
+  is achieved by applying the envelope theorem to a separable consumer problem and
+  isolating the revaluation of net nominal positions and net savings flows into a
   single closed-form equation.
-counterfactual: Without tracking URE and NNP separately, one would miss that households with negative
-  net worth gain from rate cuts while creditors lose, making the aggregate MPC far larger than the representative-agent
-  MPC. The redistribution channel remains invisible and aggregate consumption responses are systematically
-  underestimated.
+counterfactual: Without tracking URE and NNP separately, one would miss that households
+  with negative net worth gain from rate cuts while creditors lose, making the aggregate
+  MPC far larger than the representative-agent MPC. The redistribution channel remains
+  invisible and aggregate consumption responses are systematically underestimated.
 enabling_conditions:
 - Separable utility between consumption and labor supply
 - Purely transitory interest rate change (or summable persistent path)
 - Interior solution (borrowing constraint not binding)
 - Known household-level balance sheet distributions for aggregation
 problem_structure:
-  objects: Household budget constraints with maturing assets, maturing liabilities, wage income, and consumption;
-    intertemporal first-order conditions linking consumption and labor supply; indirect utility function;
-    nominal and real asset positions.
-  unknown: The change in aggregate consumption as a function of interest rate changes, decomposed into
-    wealth and substitution components parameterized by household-level URE and NNP exposures.
-  constraints: Separable utility between consumption and labor; envelope theorem applicability requires
-    interior optimum; Slutsky decomposition requires differentiability along indifference curves; aggregation
-    requires identical functional form across heterogeneous agents.
-  objective: Derive a closed-form decomposition of the consumption response to monetary policy shocks
-    that cleanly separates redistribution (wealth) effects from intertemporal substitution effects.
-  regime: Small transitory perturbations around a steady state in a representative or heterogeneous-agent
-    New Keynesian framework with separable preferences.
-  invariants: The Slutsky decomposition identity holds exactly; the envelope theorem eliminates second-order
-    terms; MPC and MPS sum to one by definition; the formula is linear in dR/R for small perturbations.
+  objects: Household budget constraints with maturing assets, maturing liabilities,
+    wage income, and consumption; intertemporal first-order conditions linking consumption
+    and labor supply; indirect utility function; nominal and real asset positions.
+  unknown: The change in aggregate consumption as a function of interest rate changes,
+    decomposed into wealth and substitution components parameterized by household-level
+    URE and NNP exposures.
+  constraints: Separable utility between consumption and labor; envelope theorem applicability
+    requires interior optimum; Slutsky decomposition requires differentiability along
+    indifference curves; aggregation requires identical functional form across heterogeneous
+    agents.
+  objective: Derive a closed-form decomposition of the consumption response to monetary
+    policy shocks that cleanly separates redistribution (wealth) effects from intertemporal
+    substitution effects.
+  regime: Small transitory perturbations around a steady state in a representative
+    or heterogeneous-agent New Keynesian framework with separable preferences.
+  invariants: The Slutsky decomposition identity holds exactly; the envelope theorem
+    eliminates second-order terms; MPC and MPS sum to one by definition; the formula
+    is linear in dR/R for small perturbations.
 failed_attempts:
-- approach: Representative-agent New Keynesian model with pure intertemporal substitution channel
+- approach: Representative-agent New Keynesian model with pure intertemporal substitution
+    channel
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Assuming a single representative agent hides all balance-sheet heterogeneity, so the
-    model cannot explain why rate cuts have different effects on debtors versus creditors, nor why the
-    aggregate response depends on the distribution of assets and liabilities across households.
+  why_it_failed: Assuming a single representative agent hides all balance-sheet heterogeneity,
+    so the model cannot explain why rate cuts have different effects on debtors versus
+    creditors, nor why the aggregate response depends on the distribution of assets
+    and liabilities across households.
   span: s:001
 - approach: Full heterogeneous-agent computation without analytical decomposition
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing heterogeneous-agent models required full numerical computation, losing analytical
-    tractability and making it impossible to cleanly separate substitution, income, and wealth revaluation
-    channels in a closed-form expression that preserves the role of marginal propensities to consume.
+  why_it_failed: Existing heterogeneous-agent models required full numerical computation,
+    losing analytical tractability and making it impossible to cleanly separate substitution,
+    income, and wealth revaluation channels in a closed-form expression that preserves
+    the role of marginal propensities to consume.
   span: s:018
 - approach: Ad hoc aggregation of household responses without Slutsky decomposition
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without applying the envelope theorem and Slutsky decomposition, the three simultaneous
-    channels—substitution, income, and wealth revaluation—could not be cleanly separated, leaving the
-    aggregate consumption response opaque and the redistribution channel confounded with standard effects.
+  why_it_failed: Without applying the envelope theorem and Slutsky decomposition,
+    the three simultaneous channels—substitution, income, and wealth revaluation—could
+    not be cleanly separated, leaving the aggregate consumption response opaque and
+    the redistribution channel confounded with standard effects.
   span: s:004
 operator_interface:
   requires:
-  - A separable utility function between the two choice dimensions (no cross-partial in the indirect utility)
-  - A well-defined first-order approximation around the baseline allocation (interior solution, no binding
-    inequality constraints at the margin)
-  - Per-agent balance-sheet positions (maturing assets, maturing liabilities, income flows) expressible
-    as present values at the prevailing discount rate
+  - A separable utility function between the two choice dimensions (no cross-partial
+    in the indirect utility)
+  - A well-defined first-order approximation around the baseline allocation (interior
+    solution, no binding inequality constraints at the margin)
+  - Per-agent balance-sheet positions (maturing assets, maturing liabilities, income
+    flows) expressible as present values at the prevailing discount rate
   produces:
-  - A closed-form additive decomposition of the first-order response into a wealth/redistribution term
-    and a substitution term, each proportional to a single interpretable elasticity
-  - A per-agent exposure scalar (URE) that linearly maps any interest-rate perturbation to a consumption
-    response, enabling exact aggregation across heterogeneous agents
+  - A closed-form additive decomposition of the first-order response into a wealth/redistribution
+    term and a substitution term, each proportional to a single interpretable elasticity
+  - A per-agent exposure scalar (URE) that linearly maps any interest-rate perturbation
+    to a consumption response, enabling exact aggregation across heterogeneous agents
   conflicts_with:
-  - Non-separable preferences where the interest rate directly shifts the marginal rate of substitution
-    between the two choice dimensions
-  - Binding inequality constraints at the margin (e.g., constrained agents whose effective MPC or MPS
-    is pinned at a boundary value)
-  - Persistent (non-transitory) perturbations where the clean single-period Slutsky separation no longer
-    holds without summing over all future periods
+  - Non-separable preferences where the interest rate directly shifts the marginal
+    rate of substitution between the two choice dimensions
+  - Binding inequality constraints at the margin (e.g., constrained agents whose effective
+    MPC or MPS is pinned at a boundary value)
+  - Persistent (non-transitory) perturbations where the clean single-period Slutsky
+    separation no longer holds without summing over all future periods
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A Slutsky-based decomposition that splits the total first-order response of a choice
-    variable to a price/discount-rate perturbation into an additive wealth term (proportional to each
-    agent''s net exposure to the perturbation) and a substitution term (proportional to the intertemporal
-    elasticity), reducing a heterogeneous-agent aggregate response to a sum of per-agent closed-form expressions.
+  abstract_form: 'A Slutsky-based decomposition that splits the total first-order
+    response of a choice variable to a price/discount-rate perturbation into an additive
+    wealth term (proportional to each agent''s net exposure to the perturbation) and
+    a substitution term (proportional to the intertemporal elasticity), reducing a
+    heterogeneous-agent aggregate response to a sum of per-agent closed-form expressions.
 
     '
-  before_state: 'A population of heterogeneous agents, each with a separable intertemporal optimization
-    problem over two choice dimensions, facing a common discount-rate perturbation. Each agent holds a
-    distinct portfolio of maturing assets and liabilities. The aggregate consumption response to the perturbation
-    is opaque because substitution, income, and wealth-revaluation channels are entangled in the first-order
-    conditions.
+  before_state: 'A population of heterogeneous agents, each with a separable intertemporal
+    optimization problem over two choice dimensions, facing a common discount-rate
+    perturbation. Each agent holds a distinct portfolio of maturing assets and liabilities.
+    The aggregate consumption response to the perturbation is opaque because substitution,
+    income, and wealth-revaluation channels are entangled in the first-order conditions.
 
     '
-  obstacle: 'A rate perturbation simultaneously shifts three channels—substitution (current vs. future
-    cost), income (earned and unearned flows), and wealth revaluation (existing nominal positions)—and
-    these channels interact through each agent''s heterogeneous balance sheet, making the aggregate response
-    inseparable without a clean algebraic decomposition.
+  obstacle: 'A rate perturbation simultaneously shifts three channels—substitution
+    (current vs. future cost), income (earned and unearned flows), and wealth revaluation
+    (existing nominal positions)—and these channels interact through each agent''s
+    heterogeneous balance sheet, making the aggregate response inseparable without
+    a clean algebraic decomposition.
 
     '
-  transformation: 'Apply the envelope theorem to the indirect utility to isolate the total welfare change
-    as a linear functional of (i) income shocks, (ii) a net-exposure scalar (URE) times the rate change,
-    and (iii) a net nominal position (NNP) times the price change. Then apply Slutsky decomposition to
-    split the consumption response into a Marshallian wealth term (MPC × exposure × rate change) and a
-    Hicksian substitution term (−σ × MPS × rate change), yielding a single additive formula per agent
-    that aggregates linearly.
+  transformation: 'Apply the envelope theorem to the indirect utility to isolate the
+    total welfare change as a linear functional of (i) income shocks, (ii) a net-exposure
+    scalar (URE) times the rate change, and (iii) a net nominal position (NNP) times
+    the price change. Then apply Slutsky decomposition to split the consumption response
+    into a Marshallian wealth term (MPC × exposure × rate change) and a Hicksian substitution
+    term (−σ × MPS × rate change), yielding a single additive formula per agent that
+    aggregates linearly.
 
     '
-  invariant_exploited: 'Separability of the utility function ensures the envelope theorem applies cleanly
-    (no cross-partial between the two choice dimensions), and the linearity of the Slutsky decomposition
-    in first-order approximations guarantees that the wealth and substitution effects are exactly additive
-    with no interaction residual.
+  invariant_exploited: 'Separability of the utility function ensures the envelope
+    theorem applies cleanly (no cross-partial between the two choice dimensions),
+    and the linearity of the Slutsky decomposition in first-order approximations guarantees
+    that the wealth and substitution effects are exactly additive with no interaction
+    residual.
 
     '
-  cost_paid: 'The decomposition is exact only to first order in the perturbation; persistent or large
-    perturbations require summing Hicksian elasticities across all future periods, which destroys the
-    clean two-term separation. The formula also assumes an interior solution; at a binding constraint
-    the effective MPC or MPS is pinned, collapsing one of the two terms and requiring a separate boundary
+  cost_paid: 'The decomposition is exact only to first order in the perturbation;
+    persistent or large perturbations require summing Hicksian elasticities across
+    all future periods, which destroys the clean two-term separation. The formula
+    also assumes an interior solution; at a binding constraint the effective MPC or
+    MPS is pinned, collapsing one of the two terms and requiring a separate boundary
     analysis.
 
     '
   preconditions:
-  - Separable utility between the two choice dimensions (zero cross-partial in indirect utility)
+  - Separable utility between the two choice dimensions (zero cross-partial in indirect
+    utility)
   - Interior (unconstrained) optimum at the baseline allocation
   - Transitory perturbation (or a known summable path for persistent perturbations)
-  - Per-agent balance-sheet positions (maturing assets, liabilities, income) computable as present values
-    at the prevailing rate
+  - Per-agent balance-sheet positions (maturing assets, liabilities, income) computable
+    as present values at the prevailing rate
   failure_modes:
-  - Non-separable preferences where the rate perturbation directly shifts the marginal rate of substitution
-    between choice dimensions, invalidating the envelope-theorem step
-  - Binding inequality constraints at the margin (e.g., borrowing-constrained agents with pinned MPC),
-    where the Slutsky separation degenerates
-  - Persistent rate changes requiring multi-period Hicksian summation, which entangles wealth and substitution
-    effects across periods and breaks the single-period additive form
-  - Durable-goods extension where the relative price of the durable shifts with the perturbation, requiring
-    an additional stock-flow correction to the effective exposure measure
+  - Non-separable preferences where the rate perturbation directly shifts the marginal
+    rate of substitution between choice dimensions, invalidating the envelope-theorem
+    step
+  - Binding inequality constraints at the margin (e.g., borrowing-constrained agents
+    with pinned MPC), where the Slutsky separation degenerates
+  - Persistent rate changes requiring multi-period Hicksian summation, which entangles
+    wealth and substitution effects across periods and breaks the single-period additive
+    form
+  - Durable-goods extension where the relative price of the durable shifts with the
+    perturbation, requiring an additional stock-flow correction to the effective exposure
+    measure
 sources:
 - id: W2185580901
   title: Monetary Policy and the Redistribution Channel
@@ -187,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-11723505
 kind: solved_problem
-title: Abiological catalysis by artificial haem proteins containing noble metals in place of iron
+title: Abiological catalysis by artificial haem proteins containing noble metals in
+  place of iron
 year: 2016
 streams:
 - chemistry
@@ -12,130 +13,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e1a296d37f3935fa42a8e3d71b1e79d98eed8d98040b4206ac61a9295fcdf451
-one_sentence_insight: Replacing native iron in haem proteins with noble metals (Ir, Rh, Ru) inside a genetically
-  expressible apo-porphyrin scaffold creates artificial metalloenzymes that catalyse abiological C–H insertion
-  and cyclopropanation reactions inaccessible to natural enzymes.
-the_trick: Express apo-PIX proteins directly in E. coli under iron-depleted, low-temperature minimal media
-  to yield correctly folded protein with less than 5% residual iron, then quantitatively reconstitute
-  by adding stoichiometric amounts of any desired [M]-PIX cofactor. This enables rapid combinatorial library
-  generation—8 protein variants paired with 9 metal cofactors yields 72 catalysts—amenable to directed
+one_sentence_insight: Replacing native iron in haem proteins with noble metals (Ir,
+  Rh, Ru) inside a genetically expressible apo-porphyrin scaffold creates artificial
+  metalloenzymes that catalyse abiological C–H insertion and cyclopropanation reactions
+  inaccessible to natural enzymes.
+the_trick: Express apo-PIX proteins directly in E. coli under iron-depleted, low-temperature
+  minimal media to yield correctly folded protein with less than 5% residual iron,
+  then quantitatively reconstitute by adding stoichiometric amounts of any desired
+  [M]-PIX cofactor. This enables rapid combinatorial library generation—8 protein
+  variants paired with 9 metal cofactors yields 72 catalysts—amenable to directed
   evolution without harsh denaturing steps.
-counterfactual: Without direct apo-expression, the only prior route was harsh acidic denaturing extraction
-  of iron followed by dialysis, which produced structurally heterogeneous proteins detrimental to selective
-  catalysis and was far too lengthy for directed evolution campaigns. Non-native metals had never been
-  successfully paired with a protein scaffold to unlock new reactivity, leaving the catalytic repertoire
+counterfactual: Without direct apo-expression, the only prior route was harsh acidic
+  denaturing extraction of iron followed by dialysis, which produced structurally
+  heterogeneous proteins detrimental to selective catalysis and was far too lengthy
+  for directed evolution campaigns. Non-native metals had never been successfully
+  paired with a protein scaffold to unlock new reactivity, leaving the catalytic repertoire
   bounded by iron's inherent limitations.
 enabling_conditions:
-- Iron-depleted minimal media with low-temperature growth to minimize hemin biosynthesis and apo-form
-  instability
+- Iron-depleted minimal media with low-temperature growth to minimize hemin biosynthesis
+  and apo-form instability
 - Quantitative cofactor reconstitution using stoichiometric [M]-PIX addition to apo-protein
 - Retention of native protein fold confirmed by circular dichroism despite metal substitution
 - Axial-ligand mutagenesis at H93 position to tune metal coordination environment
-- Combinatorial pairing of protein variants with diverse metal cofactors for library screening
+- Combinatorial pairing of protein variants with diverse metal cofactors for library
+  screening
 problem_structure:
-  objects: Porphyrin IX scaffold with replaceable metal centre (Fe, Ir, Rh, Ru, Co, Mn, Cu, Ag), protein
-    scaffold with axial-ligand mutations, diazoester carbene precursors, alkene substrates for cyclopropanation.
-  unknown: Optimal combination of protein variant and metal cofactor that enables specific abiological
-    transformations (C–H insertion, cyclopropanation) with high enantioselectivity and turnover.
-  constraints: Protein must retain native fold for selective catalysis; metal cofactor must incorporate
-    quantitatively into apo-site; reaction must proceed through carbene intermediate with defined stereochemical
-    outcome; directed evolution requires rapid catalyst generation.
-  objective: Identify protein-metal combinations that catalyse reactions completely inert to native Fe-PIX
-    enzymes, achieving high turnover numbers, enantioselectivity, and scalability.
-  regime: Catalytic regime with substrate-to-catalyst ratios up to 40,000:1, achieving turnover numbers
-    in the thousands; milligram-scale reactions with retained selectivity.
-  invariants: Porphyrin IX macrocycle structure conserved across metal substitutions; protein fold maintained
-    upon cofactor reconstitution; axial coordination geometry preserved through directed evolution.
+  objects: Porphyrin IX scaffold with replaceable metal centre (Fe, Ir, Rh, Ru, Co,
+    Mn, Cu, Ag), protein scaffold with axial-ligand mutations, diazoester carbene
+    precursors, alkene substrates for cyclopropanation.
+  unknown: Optimal combination of protein variant and metal cofactor that enables
+    specific abiological transformations (C–H insertion, cyclopropanation) with high
+    enantioselectivity and turnover.
+  constraints: Protein must retain native fold for selective catalysis; metal cofactor
+    must incorporate quantitatively into apo-site; reaction must proceed through carbene
+    intermediate with defined stereochemical outcome; directed evolution requires
+    rapid catalyst generation.
+  objective: Identify protein-metal combinations that catalyse reactions completely
+    inert to native Fe-PIX enzymes, achieving high turnover numbers, enantioselectivity,
+    and scalability.
+  regime: Catalytic regime with substrate-to-catalyst ratios up to 40,000:1, achieving
+    turnover numbers in the thousands; milligram-scale reactions with retained selectivity.
+  invariants: Porphyrin IX macrocycle structure conserved across metal substitutions;
+    protein fold maintained upon cofactor reconstitution; axial coordination geometry
+    preserved through directed evolution.
 failed_attempts:
-- approach: Acidic denaturing extraction of iron cofactor followed by extensive dialysis to refold apo-protein
+- approach: Acidic denaturing extraction of iron cofactor followed by extensive dialysis
+    to refold apo-protein
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The harsh acidic conditions yielded proteins heterogeneous in structure, which was detrimental
-    for selective catalysis, and the multistep process was too lengthy for directed evolution requiring
-    rapid iteration over many variants.
+  why_it_failed: The harsh acidic conditions yielded proteins heterogeneous in structure,
+    which was detrimental for selective catalysis, and the multistep process was too
+    lengthy for directed evolution requiring rapid iteration over many variants.
   span: s:006
 - approach: Direct expression of Ru-, Mn-, and Co-PIX proteins using existing methods
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These methods were not general, required a gross excess of metal cofactor, and demanded
-    time-consuming purification of each metal-protein combination individually, making them impractical
-    for systematic exploration of metal diversity.
+  why_it_failed: These methods were not general, required a gross excess of metal
+    cofactor, and demanded time-consuming purification of each metal-protein combination
+    individually, making them impractical for systematic exploration of metal diversity.
   span: s:006
-- approach: Artificial PIX proteins containing Mn, Cr, and Co cofactors to mimic native haem chemistry
+- approach: Artificial PIX proteins containing Mn, Cr, and Co cofactors to mimic native
+    haem chemistry
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These artificial proteins showed reactivities and selectivities lower than those achieved
-    by native Fe-PIX enzymes, failing to unlock new catalytic capabilities beyond what iron already provided.
+  why_it_failed: These artificial proteins showed reactivities and selectivities lower
+    than those achieved by native Fe-PIX enzymes, failing to unlock new catalytic
+    capabilities beyond what iron already provided.
   span: s:005
 operator_interface:
   requires:
-  - A stable apo-scaffold with a single defined metal-coordination site and <5% residual native cofactor
-  - A library of alternative cofactors sharing the same coordination geometry but differing in central
-    metal identity
-  - A directed-evolution or screening campaign capable of evaluating a Cartesian-product catalyst array
+  - A stable apo-scaffold with a single defined metal-coordination site and <5% residual
+    native cofactor
+  - A library of alternative cofactors sharing the same coordination geometry but
+    differing in central metal identity
+  - A directed-evolution or screening campaign capable of evaluating a Cartesian-product
+    catalyst array
   produces:
-  - A combinatorial library of N_scaffold_variants × N_metal_cofactors distinct catalysts spanning reactivity
-    spaces inaccessible to any single native cofactor
-  - Catalytic activity for transformations (e.g., unactivated C–H insertion, unactivated alkene cyclopropanation)
-    that are inert to the native cofactor
+  - A combinatorial library of N_scaffold_variants × N_metal_cofactors distinct catalysts
+    spanning reactivity spaces inaccessible to any single native cofactor
+  - Catalytic activity for transformations (e.g., unactivated C–H insertion, unactivated
+    alkene cyclopropanation) that are inert to the native cofactor
   conflicts_with:
-  - Substrates requiring per-substrate re-optimization when no shared evolutionary trajectory exists across
-    substrate classes
-  - Cofactor geometries incompatible with the apo-scaffold coordination site (non-porphyrin or non-isosteric
-    cofactors)
+  - Substrates requiring per-substrate re-optimization when no shared evolutionary
+    trajectory exists across substrate classes
+  - Cofactor geometries incompatible with the apo-scaffold coordination site (non-porphyrin
+    or non-isosteric cofactors)
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Replace a single native functional component within a conserved structural scaffold
-    with a library of alternative components, then apply directed evolutionary search over the Cartesian
-    product of scaffold variants and component variants to discover configurations exceeding the native
-    component''s performance envelope.
+  abstract_form: 'Replace a single native functional component within a conserved
+    structural scaffold with a library of alternative components, then apply directed
+    evolutionary search over the Cartesian product of scaffold variants and component
+    variants to discover configurations exceeding the native component''s performance
+    envelope.
 
     '
-  before_state: 'A structural scaffold with a single active-site component (native cofactor) whose reactivity
-    is bounded by the intrinsic electronic and geometric properties of that component; no alternative
-    component has been successfully integrated without destroying scaffold integrity.
+  before_state: 'A structural scaffold with a single active-site component (native
+    cofactor) whose reactivity is bounded by the intrinsic electronic and geometric
+    properties of that component; no alternative component has been successfully integrated
+    without destroying scaffold integrity.
 
     '
-  obstacle: '(1) Prior methods for removing the native component and inserting an alternative produce
-    structurally heterogeneous scaffolds that degrade selectivity and are too slow for iterative optimization.
-    (2) The native component''s reactivity ceiling blocks entire classes of transformations, and alternative
-    components previously tested in isolation showed inferior performance to the native component.
+  obstacle: '(1) Prior methods for removing the native component and inserting an
+    alternative produce structurally heterogeneous scaffolds that degrade selectivity
+    and are too slow for iterative optimization. (2) The native component''s reactivity
+    ceiling blocks entire classes of transformations, and alternative components previously
+    tested in isolation showed inferior performance to the native component.
 
     '
-  transformation: '(a) Express the apo-scaffold under conditions that quantitatively strip the native
-    cofactor while preserving the native fold (verified by spectroscopic fold-integrity check and elemental
-    analysis). (b) Reconstitute with stoichiometric amounts of any desired alternative cofactor to form
-    a Cartesian-product library of N_scaffold × N_cofactor catalysts. (c) Apply directed evolution over
-    both axial-ligand residues and binding-site residues to optimize each library member for a target
+  transformation: '(a) Express the apo-scaffold under conditions that quantitatively
+    strip the native cofactor while preserving the native fold (verified by spectroscopic
+    fold-integrity check and elemental analysis). (b) Reconstitute with stoichiometric
+    amounts of any desired alternative cofactor to form a Cartesian-product library
+    of N_scaffold × N_cofactor catalysts. (c) Apply directed evolution over both axial-ligand
+    residues and binding-site residues to optimize each library member for a target
     transformation.
 
     '
-  invariant_exploited: 'The apo-scaffold''s fold is thermodynamically stable in the absence of its native
-    cofactor and can reconstitute quantitatively with isosteric cofactors of different metal identity,
-    preserving the geometric constraint that enforces site isolation and enantioselectivity.
+  invariant_exploited: 'The apo-scaffold''s fold is thermodynamically stable in the
+    absence of its native cofactor and can reconstitute quantitatively with isosteric
+    cofactors of different metal identity, preserving the geometric constraint that
+    enforces site isolation and enantioselectivity.
 
     '
-  cost_paid: 'Low-temperature, iron-depleted expression reduces apo-yield (up to 70 mg/L); each new substrate
-    requires a fresh directed-evolution campaign (225+ mutants screened per substrate); cofactor library
-    is limited to isosteric geometries compatible with the scaffold''s coordination site.
+  cost_paid: 'Low-temperature, iron-depleted expression reduces apo-yield (up to 70
+    mg/L); each new substrate requires a fresh directed-evolution campaign (225+ mutants
+    screened per substrate); cofactor library is limited to isosteric geometries compatible
+    with the scaffold''s coordination site.
 
     '
   preconditions:
-  - A structural scaffold with a single, well-defined metal-coordination site that tolerates cofactor
-    exchange without denaturation
-  - A set of alternative cofactors isosteric with the native cofactor but differing in central-metal electronic
-    properties
-  - A screening or selection method that can evaluate large catalyst arrays against a target transformation
+  - A structural scaffold with a single, well-defined metal-coordination site that
+    tolerates cofactor exchange without denaturation
+  - A set of alternative cofactors isosteric with the native cofactor but differing
+    in central-metal electronic properties
+  - A screening or selection method that can evaluate large catalyst arrays against
+    a target transformation
   failure_modes:
-  - Cofactors whose geometry deviates significantly from the native cofactor fail to reconstitute or produce
-    inactive/misfolded complexes
-  - Substrates outside the evolutionary search space require de novo evolution campaigns with no guaranteed
-    transferability
-  - Side reactions consuming stoichiometric reagents (e.g., dimerization or competing insertion pathways)
-    reduce turnover below practical thresholds at low reagent equivalents
+  - Cofactors whose geometry deviates significantly from the native cofactor fail
+    to reconstitute or produce inactive/misfolded complexes
+  - Substrates outside the evolutionary search space require de novo evolution campaigns
+    with no guaranteed transferability
+  - Side reactions consuming stoichiometric reagents (e.g., dimerization or competing
+    insertion pathways) reduce turnover below practical thresholds at low reagent
+    equivalents
 sources:
 - id: PMC-11723505
-  title: Abiological catalysis by artificial haem proteins containing noble metals in place of iron
+  title: Abiological catalysis by artificial haem proteins containing noble metals
+    in place of iron
   url: https://doi.org/10.1038/nature17968
 solves:
 - P-abiological-catalysis-by-artificial-haem-proteins-contai
@@ -176,6 +200,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

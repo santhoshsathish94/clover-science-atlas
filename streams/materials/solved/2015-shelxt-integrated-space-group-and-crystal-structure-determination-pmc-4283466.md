@@ -12,132 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 09e30af6f76fe2137079ec4c9e6bd0332c2908d531f517b11ac129d1ff16c012
-one_sentence_insight: SHELXT solves crystal structures by first determining phases in space group P1,
-  then testing every candidate space group against those phases to simultaneously identify both structure
-  and symmetry.
-the_trick: Rather than committing to a space group before solving phases, SHELXT defers the space-group
-  decision by running a dual-space recycling algorithm entirely in P1 to obtain phases, then computes
-  a figure of merit α for each candidate space group and origin shift. The correct combination is the
-  one that makes the P1 phases most consistent with the proposed symmetry operations, effectively using
-  the solved phases as evidence for symmetry rather than requiring symmetry as a prerequisite for solving.
-counterfactual: Without this decoupling, ambiguous space groups (e.g., I222 vs. I212121, or two orientations
-  of Pmn21) would force the user to guess wrong, corrupting the phase solution and yielding an incorrect
-  or unsolvable structure. The rigid coupling between space-group assignment and phase solving means a
-  wrong early commitment cannot be undone.
+one_sentence_insight: SHELXT solves crystal structures by first determining phases
+  in space group P1, then testing every candidate space group against those phases
+  to simultaneously identify both structure and symmetry.
+the_trick: Rather than committing to a space group before solving phases, SHELXT defers
+  the space-group decision by running a dual-space recycling algorithm entirely in
+  P1 to obtain phases, then computes a figure of merit α for each candidate space
+  group and origin shift. The correct combination is the one that makes the P1 phases
+  most consistent with the proposed symmetry operations, effectively using the solved
+  phases as evidence for symmetry rather than requiring symmetry as a prerequisite
+  for solving.
+counterfactual: Without this decoupling, ambiguous space groups (e.g., I222 vs. I212121,
+  or two orientations of Pmn21) would force the user to guess wrong, corrupting the
+  phase solution and yielding an incorrect or unsolvable structure. The rigid coupling
+  between space-group assignment and phase solving means a wrong early commitment
+  cannot be undone.
 enabling_conditions:
-- Dual-space recycling algorithms (charge flipping) can produce usable phases even in P1 without symmetry
-  constraints
-- Patterson superposition minimum function provides a reliable starting electron density for dual-space
-  recycling
-- A figure of merit α can quantify phase consistency with any candidate space group and origin shift
-- The Laue group is determinable from diffraction intensities even when the full space group is ambiguous
+- Dual-space recycling algorithms (charge flipping) can produce usable phases even
+  in P1 without symmetry constraints
+- Patterson superposition minimum function provides a reliable starting electron density
+  for dual-space recycling
+- A figure of merit α can quantify phase consistency with any candidate space group
+  and origin shift
+- The Laue group is determinable from diffraction intensities even when the full space
+  group is ambiguous
 - Computational parallelism makes it feasible to test all candidate space groups simultaneously
 problem_structure:
-  objects: X-ray diffraction intensities (measured observables), electron density maps (real-space functions),
-    reciprocal-space structure factors (complex-valued amplitudes and phases), crystallographic space
-    groups (discrete symmetry operations), and origin shifts (continuous translations).
-  unknown: The crystallographic space group (discrete choice from candidates in the Laue group), the origin
-    shift (continuous parameter), and the atomic structure (electron density or equivalently all phases
-    of the structure factors).
-  constraints: Measured intensities constrain |F| but not phase; systematic absences and Laue symmetry
-    narrow but may not uniquely determine the space group; heavy atoms can distort intensity statistics;
-    pseudo-symmetry can make distinct space groups indistinguishable by conventional tests.
-  objective: Minimize the figure of merit α, which measures the F²-weighted inconsistency between P1 phases
-    and the phase relationships imposed by each candidate space group and origin shift, thereby jointly
-    identifying the correct symmetry and structure.
-  regime: Routine single-crystal X-ray diffraction at atomic resolution; applies to small-molecule and
-    macromolecular crystals where the phase problem is acute and space-group ambiguity is present.
-  invariants: The Laue group of the diffraction pattern is invariant under the choice of space group within
-    that Laue class; the total set of measured intensities is fixed regardless of space-group assignment;
-    the P1 phases obtained from dual-space recycling are independent of any symmetry hypothesis.
+  objects: X-ray diffraction intensities (measured observables), electron density
+    maps (real-space functions), reciprocal-space structure factors (complex-valued
+    amplitudes and phases), crystallographic space groups (discrete symmetry operations),
+    and origin shifts (continuous translations).
+  unknown: The crystallographic space group (discrete choice from candidates in the
+    Laue group), the origin shift (continuous parameter), and the atomic structure
+    (electron density or equivalently all phases of the structure factors).
+  constraints: Measured intensities constrain |F| but not phase; systematic absences
+    and Laue symmetry narrow but may not uniquely determine the space group; heavy
+    atoms can distort intensity statistics; pseudo-symmetry can make distinct space
+    groups indistinguishable by conventional tests.
+  objective: Minimize the figure of merit α, which measures the F²-weighted inconsistency
+    between P1 phases and the phase relationships imposed by each candidate space
+    group and origin shift, thereby jointly identifying the correct symmetry and structure.
+  regime: Routine single-crystal X-ray diffraction at atomic resolution; applies to
+    small-molecule and macromolecular crystals where the phase problem is acute and
+    space-group ambiguity is present.
+  invariants: The Laue group of the diffraction pattern is invariant under the choice
+    of space group within that Laue class; the total set of measured intensities is
+    fixed regardless of space-group assignment; the P1 phases obtained from dual-space
+    recycling are independent of any symmetry hypothesis.
 failed_attempts:
-- approach: Traditional workflow requiring space-group determination before phase solving begins, using
-    systematic absences, Laue symmetry, and statistical intensity tests.
+- approach: Traditional workflow requiring space-group determination before phase
+    solving begins, using systematic absences, Laue symmetry, and statistical intensity
+    tests.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: When systematic absences are ambiguous (e.g., I222 and I212121 share identical absences)
-    or heavy atoms distort intensity statistics, the wrong space group may be selected, and committing
-    early to incorrect symmetry constraints cannot be undone, derailing the entire structure solution.
+  why_it_failed: When systematic absences are ambiguous (e.g., I222 and I212121 share
+    identical absences) or heavy atoms distort intensity statistics, the wrong space
+    group may be selected, and committing early to incorrect symmetry constraints
+    cannot be undone, derailing the entire structure solution.
   span: s:004
-- approach: Prior dual-space methods such as charge flipping applied within a pre-assigned space group.
+- approach: Prior dual-space methods such as charge flipping applied within a pre-assigned
+    space group.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Charge flipping already performed well when data were expanded to P1, but these methods
-    did not systematically exploit the resulting P1 phases to determine the correct space group afterward,
-    leaving the space-group ambiguity unresolved.
+  why_it_failed: Charge flipping already performed well when data were expanded to
+    P1, but these methods did not systematically exploit the resulting P1 phases to
+    determine the correct space group afterward, leaving the space-group ambiguity
+    unresolved.
   span: s:005
 operator_interface:
   requires:
-  - Diffraction intensity data merged to Laue-group symmetry with measurable |F(h)|^2 for each reflection
-    h
-  - A finite set of candidate space groups within the specified Laue group, each with known symmetry operators
-    R_m and centring translations t_m
-  - Resolution-limited reciprocal-space data expandable to P1 (no pre-assigned higher symmetry constraints)
+  - Diffraction intensity data merged to Laue-group symmetry with measurable |F(h)|^2
+    for each reflection h
+  - A finite set of candidate space groups within the specified Laue group, each with
+    known symmetry operators R_m and centring translations t_m
+  - Resolution-limited reciprocal-space data expandable to P1 (no pre-assigned higher
+    symmetry constraints)
   produces:
-  - A ranked list of (space_group, origin_shift) pairs scored by figure of merit α, with the best pair
-    selected
-  - P1 electron-density phases refined under the selected symmetry, yielding atomic peak positions and
-    element assignments
+  - A ranked list of (space_group, origin_shift) pairs scored by figure of merit α,
+    with the best pair selected
+  - P1 electron-density phases refined under the selected symmetry, yielding atomic
+    peak positions and element assignments
   conflicts_with:
-  - When the true space group is a supergroup of all candidates in the Laue group (e.g., higher-symmetry
-    case missed by systematic absences), α cannot identify the correct group [s:027]
-  - When a dominant heavy-atom substructure is centrosymmetric but the full structure is non-centrosymmetric,
-    pseudo-centrosymmetry corrupts phase consistency and α ranking [s:029]
+  - When the true space group is a supergroup of all candidates in the Laue group
+    (e.g., higher-symmetry case missed by systematic absences), α cannot identify
+    the correct group [s:027]
+  - When a dominant heavy-atom substructure is centrosymmetric but the full structure
+    is non-centrosymmetric, pseudo-centrosymmetry corrupts phase consistency and α
+    ranking [s:029]
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Defer a discrete structural choice (symmetry assignment) by solving in the most general
-    unconstrained space, then score every candidate choice against the unconstrained solution via a consistency
-    figure of merit, selecting the candidate that maximizes agreement.
+  abstract_form: 'Defer a discrete structural choice (symmetry assignment) by solving
+    in the most general unconstrained space, then score every candidate choice against
+    the unconstrained solution via a consistency figure of merit, selecting the candidate
+    that maximizes agreement.
 
     '
-  before_state: 'A set of measured intensities |F(h)|^2 on a reciprocal lattice, with an unknown discrete
-    symmetry group G drawn from a finite candidate set {G_1, ..., G_k} within a known Laue class. The
-    correct G is ambiguous due to identical systematic absences or pseudo-symmetry.
+  before_state: 'A set of measured intensities |F(h)|^2 on a reciprocal lattice, with
+    an unknown discrete symmetry group G drawn from a finite candidate set {G_1, ...,
+    G_k} within a known Laue class. The correct G is ambiguous due to identical systematic
+    absences or pseudo-symmetry.
 
     '
-  obstacle: 'The conventional pipeline requires committing to a specific G before solving phases; a wrong
-    commitment imposes incorrect symmetry constraints on the phase solution, making it unsolvable or yielding
-    a wrong structure. The commitment is irreversible within the pipeline.
+  obstacle: 'The conventional pipeline requires committing to a specific G before
+    solving phases; a wrong commitment imposes incorrect symmetry constraints on the
+    phase solution, making it unsolvable or yielding a wrong structure. The commitment
+    is irreversible within the pipeline.
 
     '
-  transformation: '(1) Expand all data to the trivial (most general) space P1, removing all symmetry constraints.
-    (2) Solve phases in P1 via iterative dual-space recycling from a Patterson superposition minimum function.
-    (3) For each candidate G_m and origin shift, compute a figure of merit α measuring how well the P1
-    phases satisfy the symmetry relations imposed by G_m (phase consistency η across equivalent reflections).
-    (4) Select the (G_m, shift) minimizing α. (5) Re-run density modification under the selected symmetry
-    to refine the solution.
+  transformation: '(1) Expand all data to the trivial (most general) space P1, removing
+    all symmetry constraints. (2) Solve phases in P1 via iterative dual-space recycling
+    from a Patterson superposition minimum function. (3) For each candidate G_m and
+    origin shift, compute a figure of merit α measuring how well the P1 phases satisfy
+    the symmetry relations imposed by G_m (phase consistency η across equivalent reflections).
+    (4) Select the (G_m, shift) minimizing α. (5) Re-run density modification under
+    the selected symmetry to refine the solution.
 
     '
-  invariant_exploited: 'The correct space group''s symmetry operators R_m and centring translations t_m
-    impose exact phase relationships ψ(h_m) − ψ(h) = 2π(h · t_m) (mod 2π) on the true P1 phases. The figure
-    of merit α exploits this algebraic consistency: for the correct G, η → 0 across all equivalent pairs,
-    while for incorrect G, η remains random. This is a group-theoretic consistency check that is invariant
+  invariant_exploited: 'The correct space group''s symmetry operators R_m and centring
+    translations t_m impose exact phase relationships ψ(h_m) − ψ(h) = 2π(h · t_m)
+    (mod 2π) on the true P1 phases. The figure of merit α exploits this algebraic
+    consistency: for the correct G, η → 0 across all equivalent pairs, while for incorrect
+    G, η remains random. This is a group-theoretic consistency check that is invariant
     under the choice of origin shift when the shift is co-enumerated.
 
     '
-  cost_paid: '(1) Solving in P1 rather than the true (higher-symmetry) space group increases the number
-    of independent reflections by the multiplicity factor of the point group, raising computational cost.
-    (2) Testing all candidate space groups and origin shifts requires O(k) figure-of-merit evaluations,
-    where k is the number of candidates in the Laue group. (3) The dual-space recycling in P1 may require
+  cost_paid: '(1) Solving in P1 rather than the true (higher-symmetry) space group
+    increases the number of independent reflections by the multiplicity factor of
+    the point group, raising computational cost. (2) Testing all candidate space groups
+    and origin shifts requires O(k) figure-of-merit evaluations, where k is the number
+    of candidates in the Laue group. (3) The dual-space recycling in P1 may require
     more cycles to converge than in the correct space group.
 
     '
   preconditions:
-  - Measured diffraction intensities are available over a sufficient fraction of reciprocal space (typically
-    >50% of reflections to resolution limit) to support phase determination.
-  - The true space group is a subgroup of one of the candidates in the enumerated Laue group (i.e., the
-    candidate set is not missing the true group).
-  - The structure does not possess a dominant heavy-atom substructure whose symmetry exceeds that of the
-    true full structure (which would create pseudo-symmetry misleading the α ranking).
+  - Measured diffraction intensities are available over a sufficient fraction of reciprocal
+    space (typically >50% of reflections to resolution limit) to support phase determination.
+  - The true space group is a subgroup of one of the candidates in the enumerated
+    Laue group (i.e., the candidate set is not missing the true group).
+  - The structure does not possess a dominant heavy-atom substructure whose symmetry
+    exceeds that of the true full structure (which would create pseudo-symmetry misleading
+    the α ranking).
   failure_modes:
-  - The true space group is a supergroup of all enumerated candidates (e.g., higher symmetry not captured
-    by systematic absences), so no candidate achieves low α [s:027].
-  - Pseudo-centrosymmetry from a heavy-atom substructure causes α to favor a centrosymmetric candidate
-    over the true non-centrosymmetric group [s:029].
-  - Element assignment errors (e.g., C↔N confusion) propagate from incorrect electron-density peak heights,
-    though the space group itself may still be correct [s:029].
-  - Incomplete or low-quality diffraction data yield noisy P1 phases, degrading α discrimination between
-    candidates.
+  - The true space group is a supergroup of all enumerated candidates (e.g., higher
+    symmetry not captured by systematic absences), so no candidate achieves low α
+    [s:027].
+  - Pseudo-centrosymmetry from a heavy-atom substructure causes α to favor a centrosymmetric
+    candidate over the true non-centrosymmetric group [s:029].
+  - Element assignment errors (e.g., C↔N confusion) propagate from incorrect electron-density
+    peak heights, though the space group itself may still be correct [s:029].
+  - Incomplete or low-quality diffraction data yield noisy P1 phases, degrading α
+    discrimination between candidates.
 sources:
 - id: PMC-4283466
   title: SHELXT – Integrated space-group and crystal-structure determination
@@ -183,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

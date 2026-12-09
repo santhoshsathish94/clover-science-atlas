@@ -12,123 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 54c48da7aed3d8c7b228d184654c7ea1f81a05259ef22c74170de784ce315da6
-one_sentence_insight: Two-dimensional Euler flows are flexible within weak solutions having vorticity
-  in L^p for some p > 1, breaking the previous integrability barrier.
-the_trick: The authors replace standard periodic perturbations with non-periodic, spatially anisotropic
-  building blocks derived from the Lamb-Chaplygin dipole, which concentrates vorticity in a single small
-  moving core at any instant. Error cancellation is achieved through time averages of a source/sink term
-  rather than spatial oscillations, allowing the perturbation to be truly heterogeneous at every scale.
-counterfactual: Without the heterogeneous dipole-based design, standard periodic perturbations maintain
-  homogeneity at large scales, which acts as an inherent obstruction to achieving uniform L^1 integrability
-  of the vorticity. The construction would fail to reach any p > 1 in the L^p_t L^x class.
+one_sentence_insight: Two-dimensional Euler flows are flexible within weak solutions
+  having vorticity in L^p for some p > 1, breaking the previous integrability barrier.
+the_trick: The authors replace standard periodic perturbations with non-periodic,
+  spatially anisotropic building blocks derived from the Lamb-Chaplygin dipole, which
+  concentrates vorticity in a single small moving core at any instant. Error cancellation
+  is achieved through time averages of a source/sink term rather than spatial oscillations,
+  allowing the perturbation to be truly heterogeneous at every scale.
+counterfactual: Without the heterogeneous dipole-based design, standard periodic perturbations
+  maintain homogeneity at large scales, which acts as an inherent obstruction to achieving
+  uniform L^1 integrability of the vorticity. The construction would fail to reach
+  any p > 1 in the L^p_t L^x class.
 enabling_conditions:
-- Availability of the Lamb-Chaplygin dipole as an exact translating Euler solution with a circular vorticity-concentrating
-  core
-- Ability to decompose the Reynolds stress error into rank-one tensors with comparable coefficients
-- Time-periodic localization allowing the building block to move in only one of four directions per sub-interval
-- Variable support size proportional to a time average of the error coefficient, adapting to local error
-  magnitude
-- Auxiliary fixed-size building block to compensate for deviations from the ideal transport assumption
+- Availability of the Lamb-Chaplygin dipole as an exact translating Euler solution
+  with a circular vorticity-concentrating core
+- Ability to decompose the Reynolds stress error into rank-one tensors with comparable
+  coefficients
+- Time-periodic localization allowing the building block to move in only one of four
+  directions per sub-interval
+- Variable support size proportional to a time average of the error coefficient, adapting
+  to local error magnitude
+- Auxiliary fixed-size building block to compensate for deviations from the ideal
+  transport assumption
 problem_structure:
-  objects: Weak solutions to the 2D incompressible Euler equations, characterized by divergence-free velocity
-    fields and vorticity in L^infty_t L^p_x. The Reynolds stress error tensor R_q from each convex integration
-    step, decomposed into rank-one directional tensors.
-  unknown: Whether infinitely many non-conservative weak solutions exist in the class L^infty_t L^p_x
-    for some p > 1, connecting any two divergence-free velocity fields.
-  constraints: Vorticity must remain in L^infty_t L^p_x with p > 1. Solutions must satisfy the symmetrized
-    weak vorticity formulation. The construction must converge in C_t L^2_x for velocity.
-  objective: Prove flexibility (non-uniqueness) of weak solutions in the supercritical L^p class, constructing
-    infinitely many solutions via a convergent convex integration scheme.
-  regime: Two-dimensional incompressible Euler on R^2 or T^2, supercritical integrability regime p > 1,
-    large-wavelength perturbations with lambda >> 1.
-  invariants: Divergence-free condition on velocity. Energy is not conserved by the constructed solutions
-    (they are non-conservative). The constructed solutions are not vanishing-viscosity limits, distinguishing
-    them from Yudovich-class solutions.
+  objects: Weak solutions to the 2D incompressible Euler equations, characterized
+    by divergence-free velocity fields and vorticity in L^infty_t L^p_x. The Reynolds
+    stress error tensor R_q from each convex integration step, decomposed into rank-one
+    directional tensors.
+  unknown: Whether infinitely many non-conservative weak solutions exist in the class
+    L^infty_t L^p_x for some p > 1, connecting any two divergence-free velocity fields.
+  constraints: Vorticity must remain in L^infty_t L^p_x with p > 1. Solutions must
+    satisfy the symmetrized weak vorticity formulation. The construction must converge
+    in C_t L^2_x for velocity.
+  objective: Prove flexibility (non-uniqueness) of weak solutions in the supercritical
+    L^p class, constructing infinitely many solutions via a convergent convex integration
+    scheme.
+  regime: Two-dimensional incompressible Euler on R^2 or T^2, supercritical integrability
+    regime p > 1, large-wavelength perturbations with lambda >> 1.
+  invariants: Divergence-free condition on velocity. Energy is not conserved by the
+    constructed solutions (they are non-conservative). The constructed solutions are
+    not vanishing-viscosity limits, distinguishing them from Yudovich-class solutions.
 failed_attempts:
-- approach: Standard convex integration with periodic perturbations of large wavelength lambda
+- approach: Standard convex integration with periodic perturbations of large wavelength
+    lambda
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Periodic perturbations with wavelength lambda appear homogeneous at scales r >> 1/lambda,
-    maintaining an inherent obstruction to achieving uniform L^1 integrability of the vorticity, preventing
-    the construction from reaching any p > 1.
+  why_it_failed: Periodic perturbations with wavelength lambda appear homogeneous
+    at scales r >> 1/lambda, maintaining an inherent obstruction to achieving uniform
+    L^1 integrability of the vorticity, preventing the construction from reaching
+    any p > 1.
   span: s:026
-- approach: Intermittent schemes introducing heterogeneity at smaller scales 1/mu (Buckmaster-Vicol style)
+- approach: Intermittent schemes introducing heterogeneity at smaller scales 1/mu
+    (Buckmaster-Vicol style)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Even though intermittent schemes introduce heterogeneity at smaller scales, they still
-    retain the lambda-periodic structure at larger scales, so the homogeneous nature of perturbations
-    at large scales prevents solving the 2D Euler integrability problem.
+  why_it_failed: Even though intermittent schemes introduce heterogeneity at smaller
+    scales, they still retain the lambda-periodic structure at larger scales, so the
+    homogeneous nature of perturbations at large scales prevents solving the 2D Euler
+    integrability problem.
   span: s:027
 operator_interface:
   requires:
-  - A symmetric matrix-valued error field admitting rank-one tensor decomposition into finitely many directional
-    components
-  - An exact solution family (building block) with compact, spatially localized support and tunable size
-    parameter
-  - A temporal partitioning scheme allowing directional building blocks to activate in disjoint sub-intervals
+  - A symmetric matrix-valued error field admitting rank-one tensor decomposition
+    into finitely many directional components
+  - An exact solution family (building block) with compact, spatially localized support
+    and tunable size parameter
+  - A temporal partitioning scheme allowing directional building blocks to activate
+    in disjoint sub-intervals
   produces:
-  - A convergent sequence of approximate solutions whose residual error decreases at each iterative step
-  - Weak solutions with vorticity concentrated in localized cores achieving L^p integrability for p >
-    1
+  - A convergent sequence of approximate solutions whose residual error decreases
+    at each iterative step
+  - Weak solutions with vorticity concentrated in localized cores achieving L^p integrability
+    for p > 1
   - Non-uniqueness and flexibility results within the specified function class
   conflicts_with:
   - Critical endpoint p = 1 where L^p control of error terms is insufficient
   - Problems requiring distributional (not symmetrized weak) vorticity formulation
-  - Settings demanding vanishing-viscosity selection (constructed solutions are wild, not viscosity limits)
+  - Settings demanding vanishing-viscosity selection (constructed solutions are wild,
+    not viscosity limits)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: localized_building_block_convex_integration
-  abstract_form: 'An iterative approximation scheme replaces spatially periodic perturbations with spatially
-    localized, time-activated building blocks derived from an exact solution family, achieving error cancellation
-    through temporal averaging rather than spatial oscillation.
+  abstract_form: 'An iterative approximation scheme replaces spatially periodic perturbations
+    with spatially localized, time-activated building blocks derived from an exact
+    solution family, achieving error cancellation through temporal averaging rather
+    than spatial oscillation.
 
     '
-  before_state: 'A sequence of approximate solutions to a nonlinear PDE system, each carrying a residual
-    error field that must be reduced iteratively while maintaining prescribed integrability bounds on
-    derived quantities.
+  before_state: 'A sequence of approximate solutions to a nonlinear PDE system, each
+    carrying a residual error field that must be reduced iteratively while maintaining
+    prescribed integrability bounds on derived quantities.
 
     '
-  obstacle: 'Standard perturbations with large-wavelength periodicity appear homogeneous at all scales
-    larger than the wavelength, creating an inherent obstruction to achieving non-trivial integrability
-    (L^p for p > 1) of derived quantities; even intermittent schemes retain this large-scale periodic
-    structure.
+  obstacle: 'Standard perturbations with large-wavelength periodicity appear homogeneous
+    at all scales larger than the wavelength, creating an inherent obstruction to
+    achieving non-trivial integrability (L^p for p > 1) of derived quantities; even
+    intermittent schemes retain this large-scale periodic structure.
 
     '
-  transformation: 'Decompose the residual error into rank-one directional tensors; construct spatially
-    localized building blocks (non-periodic in space, periodic in time) from an exact solution family
-    with tunable support size proportional to the local error magnitude; activate blocks in disjoint temporal
-    sub-intervals along each tensor direction; cancel errors via temporal averaging with a source/sink
-    correction term rather than spatial oscillation; introduce auxiliary fixed-size blocks to compensate
-    for deviations from the idealized localization assumption.
+  transformation: 'Decompose the residual error into rank-one directional tensors;
+    construct spatially localized building blocks (non-periodic in space, periodic
+    in time) from an exact solution family with tunable support size proportional
+    to the local error magnitude; activate blocks in disjoint temporal sub-intervals
+    along each tensor direction; cancel errors via temporal averaging with a source/sink
+    correction term rather than spatial oscillation; introduce auxiliary fixed-size
+    blocks to compensate for deviations from the idealized localization assumption.
 
     '
-  invariant_exploited: 'The exact traveling-wave structure of the building block family (constant-velocity
-    translation preserving shape) allows temporal partitioning without spatial overlap, so that at any
-    instant the perturbation concentrates in a single small region, breaking the large-scale homogeneity
-    that obstructs integrability gains.
+  invariant_exploited: 'The exact traveling-wave structure of the building block family
+    (constant-velocity translation preserving shape) allows temporal partitioning
+    without spatial overlap, so that at any instant the perturbation concentrates
+    in a single small region, breaking the large-scale homogeneity that obstructs
+    integrability gains.
 
     '
-  cost_paid: 'Solutions are weak (not distributional in the vorticity formulation); integrability is limited
-    to L^p for p > 1 (not the critical p = 1 endpoint); the construction requires a variable support size
-    adapted to the error magnitude and an auxiliary correction block, increasing per-step complexity;
-    solutions are not selected by vanishing viscosity.
+  cost_paid: 'Solutions are weak (not distributional in the vorticity formulation);
+    integrability is limited to L^p for p > 1 (not the critical p = 1 endpoint); the
+    construction requires a variable support size adapted to the error magnitude and
+    an auxiliary correction block, increasing per-step complexity; solutions are not
+    selected by vanishing viscosity.
 
     '
   preconditions:
-  - Existence of an exact solution family with compact spatial support and a tunable size parameter
-  - The residual error admits decomposition into finitely many rank-one tensors with coefficients of comparable
-    magnitude
+  - Existence of an exact solution family with compact spatial support and a tunable
+    size parameter
+  - The residual error admits decomposition into finitely many rank-one tensors with
+    coefficients of comparable magnitude
   - The target integrability exponent satisfies p > 1 (strictly supercritical)
-  - Temporal partitioning into sub-intervals is feasible within one period of the building block
+  - Temporal partitioning into sub-intervals is feasible within one period of the
+    building block
   failure_modes:
-  - At the critical endpoint p = 1, the method cannot control error terms and the construction breaks
-    down
-  - If no exact solution family with localized support exists for the given PDE, the building block strategy
-    is unavailable
-  - If the error cannot be decomposed into rank-one tensors with controlled coefficients, the directional
-    activation scheme fails
-  - The constructed solutions do not satisfy the distributional vorticity formulation when p is insufficient
-    for the nonlinear term to pair with all test functions
+  - At the critical endpoint p = 1, the method cannot control error terms and the
+    construction breaks down
+  - If no exact solution family with localized support exists for the given PDE, the
+    building block strategy is unavailable
+  - If the error cannot be decomposed into rank-one tensors with controlled coefficients,
+    the directional activation scheme fails
+  - The constructed solutions do not satisfy the distributional vorticity formulation
+    when p is insufficient for the nonlinear term to pair with all test functions
 sources:
 - id: ARXIV-2408.07934
   title: Flexibility of two-dimensional Euler flows with integrable vorticity
@@ -174,6 +195,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

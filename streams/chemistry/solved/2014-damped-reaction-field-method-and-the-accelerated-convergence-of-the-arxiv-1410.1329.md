@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1410.1329
 kind: solved_problem
-title: Damped reaction field method and the accelerated convergence of the real space Ewald summation
+title: Damped reaction field method and the accelerated convergence of the real space
+  Ewald summation
 year: 2014
 streams:
 - chemistry
@@ -12,144 +13,164 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 30ce180a1e2680905fafbd1e3a454b14fe7f722f12f4a5d461bf0b23ee5f99ab
-one_sentence_insight: Adding a physically grounded surface-polarization correction to the damped Coulomb
-  potential yields faster real-space convergence than prior pairwise alternatives while keeping forces
-  continuous at the cutoff.
-the_trick: Replace the bare 1/r Coulomb kernel in the Ewald real-space sum with the screened potential
-  erfc(αr)/r, then apply a generalized reaction-field boundary correction at the cutoff radius Rc that
-  neutralizes both the net charge and the net polarization induced by truncation. The polarization term
-  produces an additional force proportional to the surface dipole, which prior methods like Wolf ignored,
-  and the ε = ∞ boundary condition ensures both potential and force remain continuous at Rc.
-counterfactual: Without the polarization correction, one recovers only the Wolf shifted-force method,
-  which shifts the potential but produces no additional force—missing the surface dipole contribution
-  entirely. The truncated sphere's non-uniform surface charge distribution exerts a finite force on the
-  central ion that Wolf cannot capture, leaving a systematic error in the force field.
+one_sentence_insight: Adding a physically grounded surface-polarization correction
+  to the damped Coulomb potential yields faster real-space convergence than prior
+  pairwise alternatives while keeping forces continuous at the cutoff.
+the_trick: Replace the bare 1/r Coulomb kernel in the Ewald real-space sum with the
+  screened potential erfc(αr)/r, then apply a generalized reaction-field boundary
+  correction at the cutoff radius Rc that neutralizes both the net charge and the
+  net polarization induced by truncation. The polarization term produces an additional
+  force proportional to the surface dipole, which prior methods like Wolf ignored,
+  and the ε = ∞ boundary condition ensures both potential and force remain continuous
+  at Rc.
+counterfactual: Without the polarization correction, one recovers only the Wolf shifted-force
+  method, which shifts the potential but produces no additional force—missing the
+  surface dipole contribution entirely. The truncated sphere's non-uniform surface
+  charge distribution exerts a finite force on the central ion that Wolf cannot capture,
+  leaving a systematic error in the force field.
 enabling_conditions:
-- Condensed-phase systems (molten salts, polar liquids) where high dielectric screening justifies ε =
-  ∞ boundary conditions
-- Moderate damping parameter α that places the method in the reaction-field regime where boundary corrections
-  capture most long-range physics
-- Cutoff radius Rc large enough that the Debye screening length is well-contained within the sphere
+- Condensed-phase systems (molten salts, polar liquids) where high dielectric screening
+  justifies ε = ∞ boundary conditions
+- Moderate damping parameter α that places the method in the reaction-field regime
+  where boundary corrections capture most long-range physics
+- Cutoff radius Rc large enough that the Debye screening length is well-contained
+  within the sphere
 problem_structure:
-  objects: Conditionally convergent lattice sums of Coulomb interactions among point charges in periodic
-    boundary conditions, decomposed into real-space (damped pairwise) and Fourier-space (reciprocal) parts
-    via Ewald splitting.
-  unknown: A pairwise-decomposable approximation to the full Ewald real-space energy and force that converges
-    rapidly enough to replace the expensive reciprocal-space sum.
-  constraints: The approximation must be pairwise decomposable (O(N) per particle), must maintain continuity
-    of both potential and force at the cutoff radius Rc, and must respect charge neutrality within each
-    cutoff sphere. The boundary conditions must be physically consistent with condensed-phase electrostatics.
-  objective: Minimize the real-space cutoff radius needed to achieve a target accuracy, or equivalently
-    maximize the convergence rate of the truncated pairwise sum, while keeping forces continuous and the
-    method pairwise decomposable.
-  regime: Condensed-phase molecular simulation of charged systems (molten salts, ionic liquids, polar
-    fluids) at moderate densities where Debye screening is effective within a finite cutoff sphere.
-  invariants: Total charge neutrality within each cutoff sphere; continuity of potential and force at
-    r = Rc; reduction to bare damped potential erfc(αr)/r as Rc → ∞; reduction to shifted Coulomb with
-    ε = ∞ boundary conditions as α → 0.
+  objects: Conditionally convergent lattice sums of Coulomb interactions among point
+    charges in periodic boundary conditions, decomposed into real-space (damped pairwise)
+    and Fourier-space (reciprocal) parts via Ewald splitting.
+  unknown: A pairwise-decomposable approximation to the full Ewald real-space energy
+    and force that converges rapidly enough to replace the expensive reciprocal-space
+    sum.
+  constraints: The approximation must be pairwise decomposable (O(N) per particle),
+    must maintain continuity of both potential and force at the cutoff radius Rc,
+    and must respect charge neutrality within each cutoff sphere. The boundary conditions
+    must be physically consistent with condensed-phase electrostatics.
+  objective: Minimize the real-space cutoff radius needed to achieve a target accuracy,
+    or equivalently maximize the convergence rate of the truncated pairwise sum, while
+    keeping forces continuous and the method pairwise decomposable.
+  regime: Condensed-phase molecular simulation of charged systems (molten salts, ionic
+    liquids, polar fluids) at moderate densities where Debye screening is effective
+    within a finite cutoff sphere.
+  invariants: Total charge neutrality within each cutoff sphere; continuity of potential
+    and force at r = Rc; reduction to bare damped potential erfc(αr)/r as Rc → ∞;
+    reduction to shifted Coulomb with ε = ∞ boundary conditions as α → 0.
 failed_attempts:
 - approach: Wolf method (shifted-force with fictitious uniform surface charge)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The Wolf method neutralizes the net charge inside a cutoff sphere by spreading a fictitious
-    uniform surface charge, which shifts the pair potential but produces no additional force, entirely
-    ignoring the non-uniform surface polarization that truncation creates and that exerts a finite force
-    on the central ion.
+  why_it_failed: The Wolf method neutralizes the net charge inside a cutoff sphere
+    by spreading a fictitious uniform surface charge, which shifts the pair potential
+    but produces no additional force, entirely ignoring the non-uniform surface polarization
+    that truncation creates and that exerts a finite force on the central ion.
   span: s:019
 - approach: Reaction Field Method (RFM) with finite dielectric constant ε
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The RFM includes a polarization correction via a dielectric constant ε, but for finite
-    ε the force is discontinuous at the cutoff radius, which hampers molecular dynamics applications where
-    smooth forces are essential for energy conservation and stable integration.
+  why_it_failed: The RFM includes a polarization correction via a dielectric constant
+    ε, but for finite ε the force is discontinuous at the cutoff radius, which hampers
+    molecular dynamics applications where smooth forces are essential for energy conservation
+    and stable integration.
   span: s:026
 - approach: Fukuda et al. heuristic electrostatic background method
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Fukuda et al. proposed a heuristic approach with a more elaborate electrostatic background,
-    but it lacked a clear theoretical derivation connecting it to established continuum electrostatics,
-    making its physical assumptions opaque and its relationship to the Ewald formalism unclear.
+  why_it_failed: Fukuda et al. proposed a heuristic approach with a more elaborate
+    electrostatic background, but it lacked a clear theoretical derivation connecting
+    it to established continuum electrostatics, making its physical assumptions opaque
+    and its relationship to the Ewald formalism unclear.
   span: s:008
 operator_interface:
   requires:
-  - A conditionally convergent pairwise interaction kernel (e.g., 1/r or erfc(αr)/r) evaluated over a
-    discrete set of point sources
+  - A conditionally convergent pairwise interaction kernel (e.g., 1/r or erfc(αr)/r)
+    evaluated over a discrete set of point sources
   - A finite cutoff radius R_c defining a truncation sphere around each source
   - A damping parameter α controlling the screening length (α ≥ 0)
   - Charge neutrality or local charge accounting within each cutoff sphere
   produces:
-  - A continuous, force-continuous pairwise potential truncated at R_c with boundary-corrected polarization
-    and charge-neutralization terms
-  - A self-energy correction term compensating for the truncated real-space lattice sum
-  - '{''Convergence guarantees parameterized by α'': ''faster than bare Ewald real-space for small α,
-    equivalent for large α''}'
+  - A continuous, force-continuous pairwise potential truncated at R_c with boundary-corrected
+    polarization and charge-neutralization terms
+  - A self-energy correction term compensating for the truncated real-space lattice
+    sum
+  - '{''Convergence guarantees parameterized by α'': ''faster than bare Ewald real-space
+    for small α, equivalent for large α''}'
   conflicts_with:
-  - Very low density systems where the Debye screening length far exceeds R_c and local charge neutralization
-    within the cutoff sphere is impossible
+  - Very low density systems where the Debye screening length far exceeds R_c and
+    local charge neutralization within the cutoff sphere is impossible
   - Dilute-gas or vacuum boundary conditions where ε = ∞ is physically inappropriate
-  - Regimes requiring the full Fourier-space (reciprocal-space) contribution that the self term alone
-    cannot capture
+  - Regimes requiring the full Fourier-space (reciprocal-space) contribution that
+    the self term alone cannot capture
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Replace a conditionally convergent long-range pairwise kernel with a screened (damped)
-    kernel truncated at a finite radius, then add a boundary-surface correction that simultaneously neutralizes
-    the net enclosed charge and cancels the spurious surface polarization induced by truncation, yielding
-    a continuous and force-continuous short-range effective pair interaction.
+  abstract_form: 'Replace a conditionally convergent long-range pairwise kernel with
+    a screened (damped) kernel truncated at a finite radius, then add a boundary-surface
+    correction that simultaneously neutralizes the net enclosed charge and cancels
+    the spurious surface polarization induced by truncation, yielding a continuous
+    and force-continuous short-range effective pair interaction.
 
     '
-  before_state: 'A set of point sources interacting via a conditionally convergent long-range kernel (e.g.,
-    1/r), where direct pairwise summation over all sources converges too slowly or is ill-defined without
-    splitting into real-space and reciprocal-space parts.
+  before_state: 'A set of point sources interacting via a conditionally convergent
+    long-range kernel (e.g., 1/r), where direct pairwise summation over all sources
+    converges too slowly or is ill-defined without splitting into real-space and reciprocal-space
+    parts.
 
     '
-  obstacle: 'Truncating the long-range kernel at a finite cutoff R_c introduces two errors: (1) a net
-    charge imbalance inside the cutoff sphere and (2) a non-uniform surface polarization on the boundary.
-    Prior methods (e.g., Wolf) correct only error (1) via a potential shift, leaving error (2) uncorrected;
-    methods that correct both via a finite-dielectric reaction field produce a force discontinuity at
-    R_c.
+  obstacle: 'Truncating the long-range kernel at a finite cutoff R_c introduces two
+    errors: (1) a net charge imbalance inside the cutoff sphere and (2) a non-uniform
+    surface polarization on the boundary. Prior methods (e.g., Wolf) correct only
+    error (1) via a potential shift, leaving error (2) uncorrected; methods that correct
+    both via a finite-dielectric reaction field produce a force discontinuity at R_c.
 
     '
-  transformation: '(1) Screen the bare kernel φ(r) into a damped kernel φ_mod(r) = erfc(αr)/r. (2) Truncate
-    at R_c. (3) Compute the net charge Δq and net dipole P from the truncated interior. (4) Place a compensating
-    surface charge distribution on the boundary sphere that neutralizes both Δq and P under ε = ∞ boundary
-    conditions. (5) Integrate the force from this surface charge to obtain a pairwise correction term
-    proportional to φ''(R_c)·R_c²·P. (6) Add a self-energy term from the limiting behavior of the potential
-    difference. The result is a pair potential continuous in value and force at R_c.
+  transformation: '(1) Screen the bare kernel φ(r) into a damped kernel φ_mod(r) =
+    erfc(αr)/r. (2) Truncate at R_c. (3) Compute the net charge Δq and net dipole
+    P from the truncated interior. (4) Place a compensating surface charge distribution
+    on the boundary sphere that neutralizes both Δq and P under ε = ∞ boundary conditions.
+    (5) Integrate the force from this surface charge to obtain a pairwise correction
+    term proportional to φ''(R_c)·R_c²·P. (6) Add a self-energy term from the limiting
+    behavior of the potential difference. The result is a pair potential continuous
+    in value and force at R_c.
 
     '
-  invariant_exploited: 'The superposition principle for electrostatic potentials and the multipole expansion
-    of the surface charge: the uniform (monopole) part of the compensating surface charge exerts zero
-    net force by spherical symmetry, while the dipole part yields a closed-form pairwise force. This decouples
-    the charge-neutralization and polarization corrections into independent, additive terms.
+  invariant_exploited: 'The superposition principle for electrostatic potentials and
+    the multipole expansion of the surface charge: the uniform (monopole) part of
+    the compensating surface charge exerts zero net force by spherical symmetry, while
+    the dipole part yields a closed-form pairwise force. This decouples the charge-neutralization
+    and polarization corrections into independent, additive terms.
 
     '
-  cost_paid: 'A fixed cutoff radius R_c must be chosen, introducing a truncation approximation; the damping
-    parameter α must be tuned to balance real-space convergence speed against correction accuracy; the
-    self-energy term accounts only for the real-space truncation and does not replace the full reciprocal-space
-    contribution; the method assumes ε = ∞ boundary conditions, restricting applicability to condensed
-    phases.
+  cost_paid: 'A fixed cutoff radius R_c must be chosen, introducing a truncation approximation;
+    the damping parameter α must be tuned to balance real-space convergence speed
+    against correction accuracy; the self-energy term accounts only for the real-space
+    truncation and does not replace the full reciprocal-space contribution; the method
+    assumes ε = ∞ boundary conditions, restricting applicability to condensed phases.
 
     '
   preconditions:
-  - The interaction kernel must be spherically symmetric and monotonically decaying so that erfc(αr)/r
-    is well-defined and the surface integral admits a multipole expansion.
-  - The system must be dense enough that local charge neutrality within a cutoff sphere is approximately
-    satisfied (condensed phase, molten salt, or high-dielectric solvent).
-  - The damping parameter α must be chosen in a regime where the screened kernel decays sufficiently fast
-    within R_c for the truncation error to be dominated by the boundary correction rather than by uncorrected
-    bulk truncation.
+  - The interaction kernel must be spherically symmetric and monotonically decaying
+    so that erfc(αr)/r is well-defined and the surface integral admits a multipole
+    expansion.
+  - The system must be dense enough that local charge neutrality within a cutoff sphere
+    is approximately satisfied (condensed phase, molten salt, or high-dielectric solvent).
+  - The damping parameter α must be chosen in a regime where the screened kernel decays
+    sufficiently fast within R_c for the truncation error to be dominated by the boundary
+    correction rather than by uncorrected bulk truncation.
   failure_modes:
-  - In very low density systems (large Debye length ≫ R_c), the net charge inside the cutoff sphere cannot
-    be neutralized by the surface correction, and the method diverges from the true long-range sum.
-  - At very large α (Ewald regime), the damped kernel already decays so rapidly that the DRF boundary
-    correction adds negligible benefit while still incurring computational overhead.
-  - If ε = ∞ boundary conditions are physically inappropriate (e.g., dilute gases, vacuum interfaces),
-    the polarization correction has the wrong sign or magnitude.
-  - The self-energy term alone cannot substitute for the full reciprocal-space sum; omitting the Fourier
-    contribution introduces a systematic error proportional to α.
+  - In very low density systems (large Debye length ≫ R_c), the net charge inside
+    the cutoff sphere cannot be neutralized by the surface correction, and the method
+    diverges from the true long-range sum.
+  - At very large α (Ewald regime), the damped kernel already decays so rapidly that
+    the DRF boundary correction adds negligible benefit while still incurring computational
+    overhead.
+  - If ε = ∞ boundary conditions are physically inappropriate (e.g., dilute gases,
+    vacuum interfaces), the polarization correction has the wrong sign or magnitude.
+  - The self-energy term alone cannot substitute for the full reciprocal-space sum;
+    omitting the Fourier contribution introduces a systematic error proportional to
+    α.
 sources:
 - id: ARXIV-1410.1329
-  title: Damped reaction field method and the accelerated convergence of the real space Ewald summation
+  title: Damped reaction field method and the accelerated convergence of the real
+    space Ewald summation
   url: https://arxiv.org/abs/1410.1329
 solves:
 - P-damped-reaction-field-method-and-the-accelerated-converg
@@ -193,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

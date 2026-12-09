@@ -12,151 +12,168 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: dc3eb2f7f01827bb3b137cce247da4896162e5ecd65c867f357c1b47e66730cf
-one_sentence_insight: Tailored dissipation alone can create topologically protected edge states in a lattice
-  whose uniform-hopping band structure is otherwise trivially gapless.
-the_trick: A 1D plasmonic waveguide lattice with uniform nearest-neighbor hopping and a 4-site unit cell
-  is engineered with a spatially alternating gain-loss pattern (ig₁, −ig₂, −ig₁, ig₂) encoded via Chromium
-  absorption stripes of variable width. When the dissipation strength g₂ exceeds zero, the non-Hermitian
-  skin effect and complex band geometry conspire to open an imaginary gap and produce midgap zero-energy
-  edge states at domain interfaces, even though the real-space hopping topology is trivial.
-counterfactual: Without the tailored dissipation pattern (g₂ = 0), the uniform-hopping lattice remains
-  a metal-like gapless system with delocalized bulk states and no topological edge protection whatsoever.
-  The entire topological phase transition is controlled exclusively by the imaginary part of the spectrum,
-  making dissipation—not coherent band structure—the sole source of topology.
+one_sentence_insight: Tailored dissipation alone can create topologically protected
+  edge states in a lattice whose uniform-hopping band structure is otherwise trivially
+  gapless.
+the_trick: A 1D plasmonic waveguide lattice with uniform nearest-neighbor hopping
+  and a 4-site unit cell is engineered with a spatially alternating gain-loss pattern
+  (ig₁, −ig₂, −ig₁, ig₂) encoded via Chromium absorption stripes of variable width.
+  When the dissipation strength g₂ exceeds zero, the non-Hermitian skin effect and
+  complex band geometry conspire to open an imaginary gap and produce midgap zero-energy
+  edge states at domain interfaces, even though the real-space hopping topology is
+  trivial.
+counterfactual: Without the tailored dissipation pattern (g₂ = 0), the uniform-hopping
+  lattice remains a metal-like gapless system with delocalized bulk states and no
+  topological edge protection whatsoever. The entire topological phase transition
+  is controlled exclusively by the imaginary part of the spectrum, making dissipation—not
+  coherent band structure—the sole source of topology.
 enabling_conditions:
-- Non-Hermitian lattice with uniform real hopping J but spatially alternating imaginary gain-loss on a
-  4-site unit cell
-- Independent tunability of dissipation strength (via Chromium stripe width w controlling Im β) and hopping
-  amplitude (via waveguide spacing d controlling J)
-- Leakage radiation microscopy enabling real-space imaging of surface plasmon polariton intensity to directly
-  observe edge-state localization
-- Domain-wall interface between trivial (g₂ < 0) and nontrivial (g₂ > 0) dissipation regions to nucleate
-  and resolve the topological edge state
+- Non-Hermitian lattice with uniform real hopping J but spatially alternating imaginary
+  gain-loss on a 4-site unit cell
+- Independent tunability of dissipation strength (via Chromium stripe width w controlling
+  Im β) and hopping amplitude (via waveguide spacing d controlling J)
+- Leakage radiation microscopy enabling real-space imaging of surface plasmon polariton
+  intensity to directly observe edge-state localization
+- Domain-wall interface between trivial (g₂ < 0) and nontrivial (g₂ > 0) dissipation
+  regions to nucleate and resolve the topological edge state
 problem_structure:
-  objects: A finite 1D chain of coupled dielectric-loaded surface plasmon polariton (DLSPPW) waveguides
-    with a 4-site unit cell, uniform nearest-neighbor hopping J, and site-dependent complex on-site potentials
-    encoding gain and loss. The system is described by a non-Hermitian Bloch Hamiltonian whose eigenvalues
-    are complex, with real parts giving propagation constants and imaginary parts giving amplification
+  objects: A finite 1D chain of coupled dielectric-loaded surface plasmon polariton
+    (DLSPPW) waveguides with a 4-site unit cell, uniform nearest-neighbor hopping
+    J, and site-dependent complex on-site potentials encoding gain and loss. The system
+    is described by a non-Hermitian Bloch Hamiltonian whose eigenvalues are complex,
+    with real parts giving propagation constants and imaginary parts giving amplification
     or attenuation.
-  unknown: Whether a nontrivial topological phase with robust midgap zero-energy edge states can be induced
-    solely by tuning the dissipation parameter g₂ = Im β / (2J), and at what critical values of J and
-    Im β the edge state emerges or is destroyed.
-  constraints: The lattice must maintain uniform real hopping (no Su-Schrieffer-Heeger dimerization).
-    The gain-loss pattern must satisfy g₁ = |g₂| to preserve the 4-site unit-cell symmetry. Global loss
-    g₀ > 0 is always present, so the system is never PT-symmetric (Im E ≠ 0 for all eigenstates). The
-    non-Hermitian skin effect localizes bulk states at boundaries, complicating the distinction between
-    topological edge states and skin-induced boundary accumulation.
-  objective: Demonstrate experimentally that dissipation alone drives a topological phase transition (from
-    trivial to nontrivial) and produces a spatially localized, robust interface state, then identify the
-    exceptional point at which topological protection is destroyed.
-  regime: Classical electromagnetic regime at 980 nm wavelength in a tightly confined plasmonic waveguide
-    array. The system operates at room temperature with micron-scale waveguide spacing (d ~ 10 μm) and
-    propagation lengths of hundreds of microns. The relevant dimensionless parameter is g₂ = Im β / (2J),
-    which tunes between trivial and nontrivial phases.
-  invariants: The uniform nearest-neighbor hopping J (real part of inter-site coupling) is conserved across
-    the lattice. The gain-loss pattern alternates with period 4 sites, preserving the unit-cell structure.
-    The total number of sites and the lattice geometry remain fixed; only the imaginary parts of on-site
-    energies are varied. The real part of the spectrum remains symmetric under the chiral-like symmetry
-    of the 4-site Hamiltonian.
+  unknown: Whether a nontrivial topological phase with robust midgap zero-energy edge
+    states can be induced solely by tuning the dissipation parameter g₂ = Im β / (2J),
+    and at what critical values of J and Im β the edge state emerges or is destroyed.
+  constraints: The lattice must maintain uniform real hopping (no Su-Schrieffer-Heeger
+    dimerization). The gain-loss pattern must satisfy g₁ = |g₂| to preserve the 4-site
+    unit-cell symmetry. Global loss g₀ > 0 is always present, so the system is never
+    PT-symmetric (Im E ≠ 0 for all eigenstates). The non-Hermitian skin effect localizes
+    bulk states at boundaries, complicating the distinction between topological edge
+    states and skin-induced boundary accumulation.
+  objective: Demonstrate experimentally that dissipation alone drives a topological
+    phase transition (from trivial to nontrivial) and produces a spatially localized,
+    robust interface state, then identify the exceptional point at which topological
+    protection is destroyed.
+  regime: Classical electromagnetic regime at 980 nm wavelength in a tightly confined
+    plasmonic waveguide array. The system operates at room temperature with micron-scale
+    waveguide spacing (d ~ 10 μm) and propagation lengths of hundreds of microns.
+    The relevant dimensionless parameter is g₂ = Im β / (2J), which tunes between
+    trivial and nontrivial phases.
+  invariants: The uniform nearest-neighbor hopping J (real part of inter-site coupling)
+    is conserved across the lattice. The gain-loss pattern alternates with period
+    4 sites, preserving the unit-cell structure. The total number of sites and the
+    lattice geometry remain fixed; only the imaginary parts of on-site energies are
+    varied. The real part of the spectrum remains symmetric under the chiral-like
+    symmetry of the 4-site Hamiltonian.
 failed_attempts:
-- approach: Topological states in closed Hermitian systems (quantum Hall effect, ultracold atoms, photonic
-    crystals)
+- approach: Topological states in closed Hermitian systems (quantum Hall effect, ultracold
+    atoms, photonic crystals)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: All prior experimental realizations of topological edge states relied on closed Hermitian
-    systems where robustness stems from global integer-valued invariants in energy-gapped band structures.
-    These approaches cannot access or demonstrate topology induced purely by dissipation because they
-    lack any non-Hermitian degree of freedom—the observable (complex spectrum with imaginary gaps) simply
+  why_it_failed: All prior experimental realizations of topological edge states relied
+    on closed Hermitian systems where robustness stems from global integer-valued
+    invariants in energy-gapped band structures. These approaches cannot access or
+    demonstrate topology induced purely by dissipation because they lack any non-Hermitian
+    degree of freedom—the observable (complex spectrum with imaginary gaps) simply
     does not exist in the Hermitian framework.
   span: s:003
-- approach: Non-Hermitian topological photonic crystals combining pre-existing topological band structure
-    with gain or loss
+- approach: Non-Hermitian topological photonic crystals combining pre-existing topological
+    band structure with gain or loss
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior experiments that introduced gain or loss into photonic systems required a pre-existing
-    topologically nontrivial photonic crystal band structure as a starting point. This made it impossible
-    to disentangle whether the observed robustness came from the underlying Hermitian topology or from
-    the non-Hermitian dissipation, leaving the question of dissipation-induced topology experimentally
+  why_it_failed: Prior experiments that introduced gain or loss into photonic systems
+    required a pre-existing topologically nontrivial photonic crystal band structure
+    as a starting point. This made it impossible to disentangle whether the observed
+    robustness came from the underlying Hermitian topology or from the non-Hermitian
+    dissipation, leaving the question of dissipation-induced topology experimentally
     unresolved.
   span: s:004
-- approach: Theoretical classification schemes for non-Hermitian topological phases without experimental
-    realization
+- approach: Theoretical classification schemes for non-Hermitian topological phases
+    without experimental realization
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Theoretical frameworks for non-Hermitian band theory, topological classification, and
-    skin-effect phenomena had been developed, but no experiment had demonstrated a non-Hermitian lattice
-    with uniform hopping and spatially tailored loss patterns that could generate a genuine topological
-    phase transition controlled solely by dissipation parameters. The missing observable was a physical
-    platform where Im β could be independently tuned while J remained fixed.
+  why_it_failed: Theoretical frameworks for non-Hermitian band theory, topological
+    classification, and skin-effect phenomena had been developed, but no experiment
+    had demonstrated a non-Hermitian lattice with uniform hopping and spatially tailored
+    loss patterns that could generate a genuine topological phase transition controlled
+    solely by dissipation parameters. The missing observable was a physical platform
+    where Im β could be independently tuned while J remained fixed.
   span: s:006
 operator_interface:
   requires:
-  - A lattice with uniform nearest-neighbor hopping and a multi-site unit cell admitting a tunable gain-loss
-    pattern
-  - Independent experimental control over dissipation strength and hopping amplitude as separate parameters
+  - A lattice with uniform nearest-neighbor hopping and a multi-site unit cell admitting
+    a tunable gain-loss pattern
+  - Independent experimental control over dissipation strength and hopping amplitude
+    as separate parameters
   - A domain interface between two regions with opposite sign of the dissipation parameter
   produces:
-  - Robust midgap zero-energy edge states localized at a domain interface, protected by dissipation-induced
-    topology rather than Hermitian band inversion
+  - Robust midgap zero-energy edge states localized at a domain interface, protected
+    by dissipation-induced topology rather than Hermitian band inversion
   - A tunable topological phase transition controlled solely by the dissipation parameter
   conflicts_with:
-  - When hopping amplitude is increased past a critical value, eigenvalues coalesce at an exceptional
-    point and the imaginary gap closes, destroying topological protection
-  - When the dissipation pattern is uniform (zero gradient), no topological gap opens and bulk states
-    remain delocalized
+  - When hopping amplitude is increased past a critical value, eigenvalues coalesce
+    at an exceptional point and the imaginary gap closes, destroying topological protection
+  - When the dissipation pattern is uniform (zero gradient), no topological gap opens
+    and bulk states remain delocalized
 operator_card:
   operator_class: amortized_neural_inference
   proposed_operator_class: dissipation_induced_topological_protection
-  abstract_form: 'A spatially tailored non-Hermitian gain-loss pattern applied to a lattice with uniform
-    hopping induces a nontrivial topological invariant from an otherwise trivial band structure, producing
-    robust boundary-localized midgap states whose existence and protection are controlled entirely by
-    the dissipation profile.
+  abstract_form: 'A spatially tailored non-Hermitian gain-loss pattern applied to
+    a lattice with uniform hopping induces a nontrivial topological invariant from
+    an otherwise trivial band structure, producing robust boundary-localized midgap
+    states whose existence and protection are controlled entirely by the dissipation
+    profile.
 
     '
-  before_state: 'A periodic lattice with uniform nearest-neighbor coupling and a multi-site unit cell
-    whose band structure is topologically trivial (gapless or gapped with no protected boundary modes),
-    existing in a closed or weakly open system without environmental coupling.
+  before_state: 'A periodic lattice with uniform nearest-neighbor coupling and a multi-site
+    unit cell whose band structure is topologically trivial (gapless or gapped with
+    no protected boundary modes), existing in a closed or weakly open system without
+    environmental coupling.
 
     '
-  obstacle: 'Topological protection of boundary states requires a nontrivial band invariant, which in
-    Hermitian systems demands band inversion or broken symmetry in the conservative Hamiltonian; dissipation
-    in open systems was assumed to destroy coherence and delocalize any boundary mode rather than create
-    topology.
+  obstacle: 'Topological protection of boundary states requires a nontrivial band
+    invariant, which in Hermitian systems demands band inversion or broken symmetry
+    in the conservative Hamiltonian; dissipation in open systems was assumed to destroy
+    coherence and delocalize any boundary mode rather than create topology.
 
     '
-  transformation: 'Engineer a spatially alternating gain-loss pattern across the unit cell sites such
-    that the imaginary part of the on-site potential has a periodic sign structure with period equal to
-    the unit cell, mapping the dissipation profile onto an effective non-Hermitian Bloch Hamiltonian whose
-    complex band structure acquires a topological invariant as a function of the dissipation strength
-    parameter.
+  transformation: 'Engineer a spatially alternating gain-loss pattern across the unit
+    cell sites such that the imaginary part of the on-site potential has a periodic
+    sign structure with period equal to the unit cell, mapping the dissipation profile
+    onto an effective non-Hermitian Bloch Hamiltonian whose complex band structure
+    acquires a topological invariant as a function of the dissipation strength parameter.
 
     '
-  invariant_exploited: 'The winding number (or equivalent bulk topological invariant) of the complex Bloch
-    Hamiltonian in the non-Hermitian Brillouin zone, which changes sign as the dissipation parameter crosses
-    zero, guaranteeing midgap boundary states by bulk-boundary correspondence even though the underlying
-    hopping lattice is trivial.
+  invariant_exploited: 'The winding number (or equivalent bulk topological invariant)
+    of the complex Bloch Hamiltonian in the non-Hermitian Brillouin zone, which changes
+    sign as the dissipation parameter crosses zero, guaranteeing midgap boundary states
+    by bulk-boundary correspondence even though the underlying hopping lattice is
+    trivial.
 
     '
-  cost_paid: 'Finite propagation length due to global loss (all eigenvalues have negative imaginary parts);
-    the system is not PT-symmetric, so all states decay; topological protection manifests as enhanced
-    (not infinite) propagation length and spatial localization, not perfect robustness.
+  cost_paid: 'Finite propagation length due to global loss (all eigenvalues have negative
+    imaginary parts); the system is not PT-symmetric, so all states decay; topological
+    protection manifests as enhanced (not infinite) propagation length and spatial
+    localization, not perfect robustness.
 
     '
   preconditions:
-  - The lattice must have a unit cell with at least four sites to support the alternating gain-loss pattern
-    (ig1, -ig2, -ig1, ig2)
+  - The lattice must have a unit cell with at least four sites to support the alternating
+    gain-loss pattern (ig1, -ig2, -ig1, ig2)
   - Dissipation must be independently tunable per site (spatially resolved loss control)
-  - Hopping amplitude must remain below the critical value where eigenvalues coalesce at an exceptional
-    point
-  - A domain interface between regions of opposite dissipation sign must be fabricated to host the edge
-    state
+  - Hopping amplitude must remain below the critical value where eigenvalues coalesce
+    at an exceptional point
+  - A domain interface between regions of opposite dissipation sign must be fabricated
+    to host the edge state
   failure_modes:
-  - Increasing hopping past a critical threshold closes the imaginary gap and drives eigenvalue coalescence
-    at an exceptional point, delocalizing the boundary mode
-  - If the dissipation pattern is uniform (no sign alternation), no topological gap opens and no edge
-    states form
-  - Excessive global loss overwhelms the localization length, making the edge state indistinguishable
-    from bulk decay
+  - Increasing hopping past a critical threshold closes the imaginary gap and drives
+    eigenvalue coalescence at an exceptional point, delocalizing the boundary mode
+  - If the dissipation pattern is uniform (no sign alternation), no topological gap
+    opens and no edge states form
+  - Excessive global loss overwhelms the localization length, making the edge state
+    indistinguishable from bulk decay
 sources:
 - id: ARXIV-2303.07346
   title: Observation of a topological edge state stabilized by dissipation
@@ -202,6 +219,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

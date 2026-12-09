@@ -12,138 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 2bc9267c78e586a880b6ebe3189abe08ff31084124f5b071631997aea7cbb1cf
-one_sentence_insight: Microwave irradiation volumetrically heats water-saturated olivine from within,
-  boosting hydrogen production roughly twelve-fold over conventional external heating.
-the_trick: Microwave energy at 2.45 GHz couples selectively into dielectric and iron-bearing mineral phases,
-  depositing heat volumetrically rather than conducting it inward from a surface. As magnetite reaction
-  products form, they increase dielectric loss, creating a positive feedback loop that concentrates energy
-  precisely at the reactive mineral-fluid interfaces where hydrogen generation occurs.
-counterfactual: Without volumetric microwave coupling, heat must conduct inward from the reactor wall,
-  producing thermal lag and non-uniform temperature profiles that leave reactive interfaces under-energized.
-  Serpentinization remains thermodynamically feasible but kinetically too slow for direct energy production.
+one_sentence_insight: Microwave irradiation volumetrically heats water-saturated olivine
+  from within, boosting hydrogen production roughly twelve-fold over conventional
+  external heating.
+the_trick: Microwave energy at 2.45 GHz couples selectively into dielectric and iron-bearing
+  mineral phases, depositing heat volumetrically rather than conducting it inward
+  from a surface. As magnetite reaction products form, they increase dielectric loss,
+  creating a positive feedback loop that concentrates energy precisely at the reactive
+  mineral-fluid interfaces where hydrogen generation occurs.
+counterfactual: Without volumetric microwave coupling, heat must conduct inward from
+  the reactor wall, producing thermal lag and non-uniform temperature profiles that
+  leave reactive interfaces under-energized. Serpentinization remains thermodynamically
+  feasible but kinetically too slow for direct energy production.
 enabling_conditions:
-- Water-saturated olivine sample (water is chemically necessary for the serpentinization reaction)
-- 2.45 GHz microwave source with tunable single-mode applicator capable of volumetric dielectric heating
+- Water-saturated olivine sample (water is chemically necessary for the serpentinization
+  reaction)
+- 2.45 GHz microwave source with tunable single-mode applicator capable of volumetric
+  dielectric heating
 - Iron-bearing mineral phases present to couple microwave energy selectively
 - Atmospheric pressure operation with headspace gas sampling for hydrogen detection
 problem_structure:
-  objects: Crushed olivine (iron-bearing silicate mineral), liquid water, and evolving secondary mineral
-    assemblage (serpentine, brucite, magnetite) forming a multiphase reactive system with spatially varying
-    dielectric properties.
-  unknown: The apparent hydrogen generation rate (ppb s⁻¹) as a function of stimulation method, and the
-    enhancement ratio between microwave and conventional heating under matched conditions.
-  constraints: Reaction kinetics are governed by temperature, pressure, pH, water activity, mineral composition,
-    and reaction time; hydrogen generation rate is non-monotonic in temperature (peaks then declines above
-    ~300 °C); water-rock reaction is stoichiometrically required; sensor output reflects concentration
-    trends not absolute moles.
-  objective: Maximize hydrogen generation rate per unit input energy while maintaining selectivity for
-    the water-rock serpentinization pathway over thermal or sensor artifacts.
-  regime: Atmospheric pressure laboratory scale with crushed mineral samples; geologic conditions operate
-    near 500 bar in subseafloor ultramafic formations; the kinetic regime is far from equilibrium with
-    long induction periods.
-  invariants: Total ferrous iron available for oxidation is conserved; water is consumed stoichiometrically
-    in serpentine, brucite, and magnetite formation; the mineral assemblage evolves monotonically toward
-    serpentinization products under sustained water-rock contact.
+  objects: Crushed olivine (iron-bearing silicate mineral), liquid water, and evolving
+    secondary mineral assemblage (serpentine, brucite, magnetite) forming a multiphase
+    reactive system with spatially varying dielectric properties.
+  unknown: The apparent hydrogen generation rate (ppb s⁻¹) as a function of stimulation
+    method, and the enhancement ratio between microwave and conventional heating under
+    matched conditions.
+  constraints: Reaction kinetics are governed by temperature, pressure, pH, water
+    activity, mineral composition, and reaction time; hydrogen generation rate is
+    non-monotonic in temperature (peaks then declines above ~300 °C); water-rock reaction
+    is stoichiometrically required; sensor output reflects concentration trends not
+    absolute moles.
+  objective: Maximize hydrogen generation rate per unit input energy while maintaining
+    selectivity for the water-rock serpentinization pathway over thermal or sensor
+    artifacts.
+  regime: Atmospheric pressure laboratory scale with crushed mineral samples; geologic
+    conditions operate near 500 bar in subseafloor ultramafic formations; the kinetic
+    regime is far from equilibrium with long induction periods.
+  invariants: Total ferrous iron available for oxidation is conserved; water is consumed
+    stoichiometrically in serpentine, brucite, and magnetite formation; the mineral
+    assemblage evolves monotonically toward serpentinization products under sustained
+    water-rock contact.
 failed_attempts:
 - approach: Conventional external hot-plate heating of the reactor vessel
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: External heating transfers thermal energy from the outside inward, creating significant
-    thermal lag and non-uniform temperature distributions that cannot selectively energize the reactive
-    mineral-fluid interfaces where hydrogen generation actually occurs, yielding only about 2 ppb s⁻¹
-    apparent rate.
+  why_it_failed: External heating transfers thermal energy from the outside inward,
+    creating significant thermal lag and non-uniform temperature distributions that
+    cannot selectively energize the reactive mineral-fluid interfaces where hydrogen
+    generation actually occurs, yielding only about 2 ppb s⁻¹ apparent rate.
   span: s:006
 - approach: Simply raising bulk temperature to accelerate kinetics
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Hydrogen generation rates increase over part of the 200–300 °C range but decrease at
-    higher temperatures, meaning the rate-versus-temperature relationship is non-monotonic and simply
-    raising bulk temperature is not a sufficient or even optimal acceleration strategy.
+  why_it_failed: Hydrogen generation rates increase over part of the 200–300 °C range
+    but decrease at higher temperatures, meaning the rate-versus-temperature relationship
+    is non-monotonic and simply raising bulk temperature is not a sufficient or even
+    optimal acceleration strategy.
   span: s:009
 - approach: Relying on natural thermodynamic driving force without active stimulation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Serpentinization is thermodynamically feasible under geologic conditions but kinetically
-    too slow for direct energy production; reaction kinetics, mineral texture, transport through secondary
-    phases, and solution chemistry all impose additional barriers that equilibrium thermodynamics alone
-    cannot overcome.
+  why_it_failed: Serpentinization is thermodynamically feasible under geologic conditions
+    but kinetically too slow for direct energy production; reaction kinetics, mineral
+    texture, transport through secondary phases, and solution chemistry all impose
+    additional barriers that equilibrium thermodynamics alone cannot overcome.
   span: s:005
 operator_interface:
   requires:
-  - A multiphase system where at least one reactive phase has significantly higher dielectric loss than
-    the bulk matrix
+  - A multiphase system where at least one reactive phase has significantly higher
+    dielectric loss than the bulk matrix
   - A liquid or mobile reactant phase present to sustain the interfacial reaction
-  - Electromagnetic field frequency within the absorption band of the target reactive phase(s)
-  - Spatially non-uniform field distribution capable of creating localized hot spots at reactive interfaces
+  - Electromagnetic field frequency within the absorption band of the target reactive
+    phase(s)
+  - Spatially non-uniform field distribution capable of creating localized hot spots
+    at reactive interfaces
   produces:
-  - Volumetric selective heating concentrated at reactive phase boundaries rather than uniform bulk heating
-  - Accelerated reaction kinetics driven by interfacial hot spots and reduced thermal lag
-  - Positive feedback loop where reaction products with higher dielectric loss improve further coupling
+  - Volumetric selective heating concentrated at reactive phase boundaries rather
+    than uniform bulk heating
+  - Accelerated reaction kinetics driven by interfacial hot spots and reduced thermal
+    lag
+  - Positive feedback loop where reaction products with higher dielectric loss improve
+    further coupling
   conflicts_with:
   - Systems where all phases have similar dielectric loss (no selective coupling possible)
-  - Reactions whose rate decreases monotonically above a threshold temperature (hot spots overshoot optimum)
-  - Absorbed power cannot be independently calibrated from input power (non-uniform field geometry)
+  - Reactions whose rate decreases monotonically above a threshold temperature (hot
+    spots overshoot optimum)
+  - Absorbed power cannot be independently calibrated from input power (non-uniform
+    field geometry)
   - Net energy cost of field generation exceeds value of accelerated product output
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'Replace uniform external energy input with spatially selective volumetric energy deposition
-    that preferentially couples to high-loss phases at reactive interfaces, exploiting the positive feedback
-    between reaction-product formation and increasing absorption to self-amplify the transformation rate.
+  abstract_form: 'Replace uniform external energy input with spatially selective volumetric
+    energy deposition that preferentially couples to high-loss phases at reactive
+    interfaces, exploiting the positive feedback between reaction-product formation
+    and increasing absorption to self-amplify the transformation rate.
 
     '
-  before_state: 'A multiphase reactive system where energy must be supplied externally and conducted inward,
-    creating thermal lag, non-uniform temperature profiles, and slow reaction kinetics limited by diffusion
-    through product layers at reactive interfaces.
+  before_state: 'A multiphase reactive system where energy must be supplied externally
+    and conducted inward, creating thermal lag, non-uniform temperature profiles,
+    and slow reaction kinetics limited by diffusion through product layers at reactive
+    interfaces.
 
     '
-  obstacle: 'The reaction interface—the locus of transformation—is buried inside a bulk matrix that cannot
-    be selectively heated by external sources; product layers impose a diffusion barrier; and bulk temperature
-    increase is neither sufficient nor optimal because the reaction rate may decrease above a threshold,
-    making uniform heating wasteful or counterproductive.
+  obstacle: 'The reaction interface—the locus of transformation—is buried inside a
+    bulk matrix that cannot be selectively heated by external sources; product layers
+    impose a diffusion barrier; and bulk temperature increase is neither sufficient
+    nor optimal because the reaction rate may decrease above a threshold, making uniform
+    heating wasteful or counterproductive.
 
     '
-  transformation: 'Apply an oscillating field whose frequency is tuned to the dielectric loss peak of
-    the reactive (or product) phase, so that energy is deposited volumetrically and preferentially at
-    the phase boundaries where transformation occurs. As the reaction proceeds and more high-loss product
-    forms, the effective absorption increases, creating a self-reinforcing feedback loop that concentrates
-    energy exactly where it is needed and sustains accelerated kinetics without raising the bulk temperature
+  transformation: 'Apply an oscillating field whose frequency is tuned to the dielectric
+    loss peak of the reactive (or product) phase, so that energy is deposited volumetrically
+    and preferentially at the phase boundaries where transformation occurs. As the
+    reaction proceeds and more high-loss product forms, the effective absorption increases,
+    creating a self-reinforcing feedback loop that concentrates energy exactly where
+    it is needed and sustains accelerated kinetics without raising the bulk temperature
     proportionally.
 
     '
-  invariant_exploited: 'The contrast in dielectric loss tangent between reactive/product phases and the
-    inert matrix is preserved (or amplified) as the reaction progresses, ensuring that the spatial selectivity
-    of energy deposition is maintained or strengthened over time rather than washed out by homogenization.
+  invariant_exploited: 'The contrast in dielectric loss tangent between reactive/product
+    phases and the inert matrix is preserved (or amplified) as the reaction progresses,
+    ensuring that the spatial selectivity of energy deposition is maintained or strengthened
+    over time rather than washed out by homogenization.
 
     '
-  cost_paid: 'Requires precise electromagnetic field engineering (tuning, mode control, power calibration);
-    absorbed power cannot be inferred from input power alone without independent calorimetry or field
-    mapping; the feedback loop is uncontrolled and may lead to thermal runaway if product-phase loss increases
-    without bound; net energy balance of field generation versus accelerated output must be independently
+  cost_paid: 'Requires precise electromagnetic field engineering (tuning, mode control,
+    power calibration); absorbed power cannot be inferred from input power alone without
+    independent calorimetry or field mapping; the feedback loop is uncontrolled and
+    may lead to thermal runaway if product-phase loss increases without bound; net
+    energy balance of field generation versus accelerated output must be independently
     verified.
 
     '
   preconditions:
-  - At least two phases in the system must exhibit a significant and persistent contrast in dielectric
-    loss at the applied frequency
-  - The reaction product must have equal or higher dielectric loss than the reactant to sustain or amplify
-    the feedback loop
-  - The reaction rate must increase (not decrease) with local temperature at the hot-spot scale, even
-    if bulk optimum is lower
-  - A mobile reactant phase (liquid or gas) must be present to reach the selectively heated interfaces
+  - At least two phases in the system must exhibit a significant and persistent contrast
+    in dielectric loss at the applied frequency
+  - The reaction product must have equal or higher dielectric loss than the reactant
+    to sustain or amplify the feedback loop
+  - The reaction rate must increase (not decrease) with local temperature at the hot-spot
+    scale, even if bulk optimum is lower
+  - A mobile reactant phase (liquid or gas) must be present to reach the selectively
+    heated interfaces
   failure_modes:
-  - If all phases have similar dielectric loss, selective coupling fails and the system behaves like uniform
-    heating with added field complexity
-  - If the reaction rate decreases above a critical local temperature, hot spots overshoot the kinetic
-    optimum and reduce net yield
-  - If product phases crack, spall, or detach from the reactive interface, the feedback loop is broken
-    and coupling efficiency drops
-  - In heterogeneous or large-scale geometries, field non-uniformity and skin-depth limitations prevent
-    reaching deeply buried reactive zones
-  - Uncontrolled positive feedback can drive thermal runaway, sintering, or phase changes that permanently
-    alter the dielectric landscape and halt the desired reaction
+  - If all phases have similar dielectric loss, selective coupling fails and the system
+    behaves like uniform heating with added field complexity
+  - If the reaction rate decreases above a critical local temperature, hot spots overshoot
+    the kinetic optimum and reduce net yield
+  - If product phases crack, spall, or detach from the reactive interface, the feedback
+    loop is broken and coupling efficiency drops
+  - In heterogeneous or large-scale geometries, field non-uniformity and skin-depth
+    limitations prevent reaching deeply buried reactive zones
+  - Uncontrolled positive feedback can drive thermal runaway, sintering, or phase
+    changes that permanently alter the dielectric landscape and halt the desired reaction
 sources:
 - id: ARXIV-2605.21790
-  title: Microwave-Stimulated Serpentinization of Olivine for Geological Hydrogen Production
+  title: Microwave-Stimulated Serpentinization of Olivine for Geological Hydrogen
+    Production
   url: https://arxiv.org/abs/2605.21790
 solves:
 - P-microwave-stimulated-serpentinization-of-olivine-for-geo
@@ -185,6 +210,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

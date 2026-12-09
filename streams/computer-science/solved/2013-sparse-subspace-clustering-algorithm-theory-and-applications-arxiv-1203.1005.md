@@ -12,166 +12,189 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b4dc4cee3cd47f993948ea789c15050652e3f7ccca6c61c1a1de3ed3204e1fb2
-one_sentence_insight: The sparsest linear representation of a data point from the full dataset naturally
-  selects only same-subspace points, converting clustering into a tractable sparse optimization problem.
-the_trick: Use the data matrix itself as a self-expressive dictionary so each point is represented as
-  a linear combination of the others via ℓ₁-minimization, which is the tightest convex relaxation of the
-  NP-hard ℓ₀ problem. The resulting sparse coefficient matrix is symmetrized into a block-diagonal similarity
-  graph, then spectral clustering recovers subspace assignments without knowing subspace bases, dimensions,
+one_sentence_insight: The sparsest linear representation of a data point from the
+  full dataset naturally selects only same-subspace points, converting clustering
+  into a tractable sparse optimization problem.
+the_trick: Use the data matrix itself as a self-expressive dictionary so each point
+  is represented as a linear combination of the others via ℓ₁-minimization, which
+  is the tightest convex relaxation of the NP-hard ℓ₀ problem. The resulting sparse
+  coefficient matrix is symmetrized into a block-diagonal similarity graph, then spectral
+  clustering recovers subspace assignments without knowing subspace bases, dimensions,
   or counts a priori.
-counterfactual: Without sparsity, a dense representation would mix points across subspaces, destroying
-  the block-diagonal structure that spectral clustering needs to separate clusters. Local neighborhood
-  methods fail near subspace intersections because they cannot distinguish cross-subspace neighbors from
-  same-subspace ones.
+counterfactual: Without sparsity, a dense representation would mix points across subspaces,
+  destroying the block-diagonal structure that spectral clustering needs to separate
+  clusters. Local neighborhood methods fail near subspace intersections because they
+  cannot distinguish cross-subspace neighbors from same-subspace ones.
 enabling_conditions:
-- Data points lie in a union of low-dimensional subspaces (or affine subspaces) within a high-dimensional
-  ambient space.
-- The number of data points in each subspace exceeds its dimension, creating a non-trivial nullspace and
-  infinitely many valid representations.
-- Subspaces are not too close in angle and data are drawn from continuous distributions within each subspace,
-  ensuring the ℓ₁ solution selects only same-subspace points.
-- The ℓ₁ relaxation is tight enough to recover sparse representations under mild conditions on subspace
-  arrangement.
+- Data points lie in a union of low-dimensional subspaces (or affine subspaces) within
+  a high-dimensional ambient space.
+- The number of data points in each subspace exceeds its dimension, creating a non-trivial
+  nullspace and infinitely many valid representations.
+- Subspaces are not too close in angle and data are drawn from continuous distributions
+  within each subspace, ensuring the ℓ₁ solution selects only same-subspace points.
+- The ℓ₁ relaxation is tight enough to recover sparse representations under mild conditions
+  on subspace arrangement.
 problem_structure:
-  objects: A data matrix Y ∈ R^{D×N} whose columns are high-dimensional data points lying in a union of
-    L low-dimensional subspaces S_1, …, S_L, each of dimension d_ℓ with N_ℓ points.
-  unknown: The subspace assignment (segmentation) of each data point, the number of subspaces L, their
-    dimensions d_ℓ, and a basis for each subspace—all recovered from Y alone.
-  constraints: Each point must satisfy the self-expressiveness constraint y_i = Y c_i with c_{ii} = 0
-    (no self-representation). Data within a subspace are distributed arbitrarily, not around a centroid.
-    Subspaces may have different dimensions and may intersect.
-  objective: Minimize ||c_i||₁ (or ||C||₁ jointly) subject to the self-expressiveness constraint, producing
-    a sparse coefficient matrix whose nonzero pattern reveals subspace membership, then minimize graph-cut
-    cost via spectral clustering on the resulting similarity graph.
-  regime: High-dimensional setting where ambient dimension D is large relative to subspace dimensions
-    d_ℓ, and the number of points per subspace N_ℓ typically exceeds d_ℓ, giving a non-trivial nullspace.
-    The regime is finite-sample (no asymptotic guarantee on N → ∞) but the theory extends sparse representation
-    results to the multi-subspace setting.
-  invariants: 'The block-diagonal structure of the ideal coefficient matrix C: entries connecting points
-    from different subspaces are zero. The self-expressiveness property holds for any point in a union
-    of subspaces regardless of subspace arrangement. The sparsity pattern of the ℓ₁ solution is invariant
-    to the scale of data within each subspace.'
+  objects: A data matrix Y ∈ R^{D×N} whose columns are high-dimensional data points
+    lying in a union of L low-dimensional subspaces S_1, …, S_L, each of dimension
+    d_ℓ with N_ℓ points.
+  unknown: The subspace assignment (segmentation) of each data point, the number of
+    subspaces L, their dimensions d_ℓ, and a basis for each subspace—all recovered
+    from Y alone.
+  constraints: Each point must satisfy the self-expressiveness constraint y_i = Y
+    c_i with c_{ii} = 0 (no self-representation). Data within a subspace are distributed
+    arbitrarily, not around a centroid. Subspaces may have different dimensions and
+    may intersect.
+  objective: Minimize ||c_i||₁ (or ||C||₁ jointly) subject to the self-expressiveness
+    constraint, producing a sparse coefficient matrix whose nonzero pattern reveals
+    subspace membership, then minimize graph-cut cost via spectral clustering on the
+    resulting similarity graph.
+  regime: High-dimensional setting where ambient dimension D is large relative to
+    subspace dimensions d_ℓ, and the number of points per subspace N_ℓ typically exceeds
+    d_ℓ, giving a non-trivial nullspace. The regime is finite-sample (no asymptotic
+    guarantee on N → ∞) but the theory extends sparse representation results to the
+    multi-subspace setting.
+  invariants: 'The block-diagonal structure of the ideal coefficient matrix C: entries
+    connecting points from different subspaces are zero. The self-expressiveness property
+    holds for any point in a union of subspaces regardless of subspace arrangement.
+    The sparsity pattern of the ℓ₁ solution is invariant to the scale of data within
+    each subspace.'
 failed_attempts:
 - approach: K-subspaces and median K-flats (iterative subspace refinement)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These iterative methods require knowing the number and dimensions of subspaces upfront
-    and are highly sensitive to initialization, making them unable to recover subspace structure in an
-    unsupervised manner.
+  why_it_failed: These iterative methods require knowing the number and dimensions
+    of subspaces upfront and are highly sensitive to initialization, making them unable
+    to recover subspace structure in an unsupervised manner.
   span: s:006
 - approach: Factorization-based algebraic methods
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Factorization methods are provably correct only when subspaces are independent, fail
-    when this assumption is violated, and are sensitive to noise and outliers.
+  why_it_failed: Factorization methods are provably correct only when subspaces are
+    independent, fail when this assumption is violated, and are sensitive to noise
+    and outliers.
   span: s:007
 - approach: Generalized Principal Component Analysis (GPCA)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: GPCA can handle subspaces of different dimensions but its computational complexity grows
-    exponentially with the number and dimensions of subspaces, making it intractable for realistic problem
-    sizes.
+  why_it_failed: GPCA can handle subspaces of different dimensions but its computational
+    complexity grows exponentially with the number and dimensions of subspaces, making
+    it intractable for realistic problem sizes.
   span: s:007
 - approach: Statistical methods (MPPCA, MSL)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These methods assume Gaussian distributions within each subspace and require knowing
-    subspace counts and dimensions, which are typically unknown in practice.
+  why_it_failed: These methods assume Gaussian distributions within each subspace
+    and require knowing subspace counts and dimensions, which are typically unknown
+    in practice.
   span: s:008
 - approach: RANSAC-based subspace recovery
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: RANSAC requires equal, known subspace dimensions and its complexity increases exponentially
-    in subspace dimension, limiting its applicability to heterogeneous or high-dimensional subspace arrangements.
+  why_it_failed: RANSAC requires equal, known subspace dimensions and its complexity
+    increases exponentially in subspace dimension, limiting its applicability to heterogeneous
+    or high-dimensional subspace arrangements.
   span: s:008
 - approach: Local spectral methods (LSA, LLMC, SLBF)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Local neighborhood methods struggle with points near subspace intersections because neighborhoods
-    can contain points from different subspaces, and they are highly sensitive to neighborhood size selection.
+  why_it_failed: Local neighborhood methods struggle with points near subspace intersections
+    because neighborhoods can contain points from different subspaces, and they are
+    highly sensitive to neighborhood size selection.
   span: s:009
 - approach: Global spectral clustering with known dimensions (SCC)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: SCC requires knowing subspace dimensions and assumes equal dimensions, with complexity
-    growing exponentially in the subspace dimension, making it impractical for general subspace arrangements.
+  why_it_failed: SCC requires knowing subspace dimensions and assumes equal dimensions,
+    with complexity growing exponentially in the subspace dimension, making it impractical
+    for general subspace arrangements.
   span: s:010
 operator_interface:
   requires:
-  - Data points lie in or near a union of low-dimensional subspaces (or affine subspaces) of a known ambient
-    space
-  - Each subspace contains at least as many points as its dimension (over-determined regime) so that non-trivial
-    self-expressiveness exists
-  - Subspaces are sufficiently separated (not too close in angle) so that sparse solutions do not mix
-    across subspaces
+  - Data points lie in or near a union of low-dimensional subspaces (or affine subspaces)
+    of a known ambient space
+  - Each subspace contains at least as many points as its dimension (over-determined
+    regime) so that non-trivial self-expressiveness exists
+  - Subspaces are sufficiently separated (not too close in angle) so that sparse solutions
+    do not mix across subspaces
   - A convex optimization solver capable of solving l1-minimization programs is available
   produces:
-  - A sparse coefficient matrix C whose non-zero pattern reveals subspace membership (block-diagonal structure)
-  - A similarity graph W suitable for spectral clustering to recover subspace assignments without knowing
-    subspace count or dimensions a priori
-  - Robustness to dense noise and sparse outliers when corruption terms are included in the joint program
+  - A sparse coefficient matrix C whose non-zero pattern reveals subspace membership
+    (block-diagonal structure)
+  - A similarity graph W suitable for spectral clustering to recover subspace assignments
+    without knowing subspace count or dimensions a priori
+  - Robustness to dense noise and sparse outliers when corruption terms are included
+    in the joint program
   conflicts_with:
-  - Subspaces that intersect significantly or are very close in angle, causing cross-subspace leakage
-    in sparse representations
-  - Regimes where each subspace has fewer points than its dimension (under-determined), destroying the
-    self-expressiveness constraint
-  - Settings requiring exact subspace dimension recovery without additional model selection, when cross-subspace
-    edges exist
+  - Subspaces that intersect significantly or are very close in angle, causing cross-subspace
+    leakage in sparse representations
+  - Regimes where each subspace has fewer points than its dimension (under-determined),
+    destroying the self-expressiveness constraint
+  - Settings requiring exact subspace dimension recovery without additional model
+    selection, when cross-subspace edges exist
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Use the data matrix itself as a self-expressive dictionary, solve an l1-minimization
-    program to find the sparsest linear representation of each element from the others, then exploit the
-    resulting sparse coefficient pattern to induce a block-diagonal affinity graph that spectral clustering
-    can partition.
+  abstract_form: 'Use the data matrix itself as a self-expressive dictionary, solve
+    an l1-minimization program to find the sparsest linear representation of each
+    element from the others, then exploit the resulting sparse coefficient pattern
+    to induce a block-diagonal affinity graph that spectral clustering can partition.
 
     '
-  before_state: 'A set of N points in R^D known to lie in a union of unknown low-dimensional subspaces,
-    with no knowledge of subspace count, dimensions, or bases; standard centroid-based clustering is inapplicable
-    because data within each subspace are distributed arbitrarily, not around a centroid.
+  before_state: 'A set of N points in R^D known to lie in a union of unknown low-dimensional
+    subspaces, with no knowledge of subspace count, dimensions, or bases; standard
+    centroid-based clustering is inapplicable because data within each subspace are
+    distributed arbitrarily, not around a centroid.
 
     '
-  obstacle: 'Each point admits infinitely many valid linear representations (since N_l > d_l yields a
-    non-trivial nullspace), and dense representations mix points across subspaces, destroying the block-diagonal
-    structure needed for separation; local neighborhood methods fail near subspace intersections because
-    neighborhoods can contain points from different subspaces.
+  obstacle: 'Each point admits infinitely many valid linear representations (since
+    N_l > d_l yields a non-trivial nullspace), and dense representations mix points
+    across subspaces, destroying the block-diagonal structure needed for separation;
+    local neighborhood methods fail near subspace intersections because neighborhoods
+    can contain points from different subspaces.
 
     '
-  transformation: 'For each data point y_i, solve min ||c_i||_1 subject to y_i = Y c_i and c_{ii} = 0
-    (the tightest convex relaxation of l0), producing a sparse coefficient vector whose non-zero entries
-    ideally select only same-subspace points; symmetrize the coefficient matrix into an affinity graph
-    W = |C| + |C|^T and apply spectral clustering on W to recover subspace assignments.
+  transformation: 'For each data point y_i, solve min ||c_i||_1 subject to y_i = Y
+    c_i and c_{ii} = 0 (the tightest convex relaxation of l0), producing a sparse
+    coefficient vector whose non-zero entries ideally select only same-subspace points;
+    symmetrize the coefficient matrix into an affinity graph W = |C| + |C|^T and apply
+    spectral clustering on W to recover subspace assignments.
 
     '
-  invariant_exploited: 'The self-expressiveness property of unions of subspaces: any point in a subspace
-    can be written as a linear combination of other points in the same subspace, and l1-minimization naturally
-    selects the sparsest such representation, which under mild geometric conditions selects only same-subspace
-    points—exploiting the algebraic fact that cross-subspace representations require strictly more non-zero
+  invariant_exploited: 'The self-expressiveness property of unions of subspaces: any
+    point in a subspace can be written as a linear combination of other points in
+    the same subspace, and l1-minimization naturally selects the sparsest such representation,
+    which under mild geometric conditions selects only same-subspace points—exploiting
+    the algebraic fact that cross-subspace representations require strictly more non-zero
     coefficients.
 
     '
-  cost_paid: 'N separate l1-minimization programs (one per data point), each operating on an (D x N) dictionary,
-    yielding O(N) convex programs; spectral clustering on the N x N affinity graph adds O(N^3) or O(N^2
-    k) depending on implementation; the l1 relaxation is a convex surrogate for the NP-hard l0 problem,
-    so the solution is not guaranteed to be the sparsest but is provably subspace-sparse under stated
+  cost_paid: 'N separate l1-minimization programs (one per data point), each operating
+    on an (D x N) dictionary, yielding O(N) convex programs; spectral clustering on
+    the N x N affinity graph adds O(N^3) or O(N^2 k) depending on implementation;
+    the l1 relaxation is a convex surrogate for the NP-hard l0 problem, so the solution
+    is not guaranteed to be the sparsest but is provably subspace-sparse under stated
     conditions.
 
     '
   preconditions:
-  - Data lie in or near a union of low-dimensional subspaces of a known ambient space R^D
-  - Each subspace contains at least as many points as its dimension (over-determined self-expressiveness
-    regime)
-  - Subspaces are sufficiently separated in angle so that l1 solutions do not mix across subspaces
-  - Data within each subspace are drawn from a distribution that is not concentrated at a single point
-    (continuous or sufficiently spread)
+  - Data lie in or near a union of low-dimensional subspaces of a known ambient space
+    R^D
+  - Each subspace contains at least as many points as its dimension (over-determined
+    self-expressiveness regime)
+  - Subspaces are sufficiently separated in angle so that l1 solutions do not mix
+    across subspaces
+  - Data within each subspace are drawn from a distribution that is not concentrated
+    at a single point (continuous or sufficiently spread)
   failure_modes:
-  - Subspaces intersecting significantly or nearly parallel, causing cross-subspace leakage in sparse
-    representations and incorrect clustering
-  - Under-determined regime where each subspace has fewer points than its dimension, making self-expressiveness
-    trivial or degenerate
-  - Without corruption terms in the joint program, dense noise or sparse outliers degrade the coefficient
-    matrix and corrupt the affinity graph
-  - When lambda_e is too large relative to the incoherence parameter, the optimal solution degenerates
-    by treating entire data points as outliers rather than representing them
+  - Subspaces intersecting significantly or nearly parallel, causing cross-subspace
+    leakage in sparse representations and incorrect clustering
+  - Under-determined regime where each subspace has fewer points than its dimension,
+    making self-expressiveness trivial or degenerate
+  - Without corruption terms in the joint program, dense noise or sparse outliers
+    degrade the coefficient matrix and corrupt the affinity graph
+  - When lambda_e is too large relative to the incoherence parameter, the optimal
+    solution degenerates by treating entire data points as outliers rather than representing
+    them
 sources:
 - id: ARXIV-1203.1005
   title: 'Sparse Subspace Clustering: Algorithm, Theory, and Applications'
@@ -218,6 +241,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

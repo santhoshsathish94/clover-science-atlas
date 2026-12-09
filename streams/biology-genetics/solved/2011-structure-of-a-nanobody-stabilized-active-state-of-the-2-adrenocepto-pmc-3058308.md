@@ -12,145 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 60987504e0d393088f8c18a92479891dc1f84ae2746fbff70bc8cd4ce8222b0c
-one_sentence_insight: A camelid nanobody (Nb80) mimics G protein behavior to lock the β2 adrenergic receptor
-  in its active conformation, enabling the first high-resolution crystal structure of an agonist-bound
-  active-state GPCR.
-the_trick: Nb80's CDR3 loop penetrates the cytoplasmic hydrophobic pocket normally occupied by G protein
-  C-terminal peptides, physically wedging TM6 into its outward active conformation without requiring a
-  full heterotrimeric G protein. This is combined with BI-167107, a full agonist whose dissociation half-life
-  of 150 hours (versus 5 seconds for isoproterenol) keeps the receptor locked in the agonist-bound state
+one_sentence_insight: A camelid nanobody (Nb80) mimics G protein behavior to lock
+  the β2 adrenergic receptor in its active conformation, enabling the first high-resolution
+  crystal structure of an agonist-bound active-state GPCR.
+the_trick: Nb80's CDR3 loop penetrates the cytoplasmic hydrophobic pocket normally
+  occupied by G protein C-terminal peptides, physically wedging TM6 into its outward
+  active conformation without requiring a full heterotrimeric G protein. This is combined
+  with BI-167107, a full agonist whose dissociation half-life of 150 hours (versus
+  5 seconds for isoproterenol) keeps the receptor locked in the agonist-bound state
   throughout crystallization.
-counterfactual: Without Nb80, agonist-bound β2AR remains thermodynamically unstable because full agonist
-  alone does not lock a single active conformation, and G protein coupling introduces prohibitive biochemical
-  complexity (90 kDa heterotrimers that are unstable outside native membranes). Without BI-167107's ultra-slow
-  off-rate, even a stabilized active state would lose its agonist during crystal growth, reverting to
-  inactive conformations.
+counterfactual: Without Nb80, agonist-bound β2AR remains thermodynamically unstable
+  because full agonist alone does not lock a single active conformation, and G protein
+  coupling introduces prohibitive biochemical complexity (90 kDa heterotrimers that
+  are unstable outside native membranes). Without BI-167107's ultra-slow off-rate,
+  even a stabilized active state would lose its agonist during crystal growth, reverting
+  to inactive conformations.
 enabling_conditions:
-- Immunization of llamas to elicit nanobodies that bind the cytoplasmic face of β2AR and stabilize an
-  active-like conformation (Nb80)
-- Discovery of BI-167107 as a full agonist with extremely slow off-rate (Kd = 84 pM, 150-hour dissociation)
-  among 50+ screened ligands
-- Functional validation that Nb80 increases agonist affinity 95-fold, nearly matching Gs-induced 100-fold
-  increase, confirming G protein mimicry
-- Lipidic cubic phase crystallization compatible with membrane protein native-like environment
-- T4 lysozyme fusion (β2AR-T4L) to provide crystallizable surface while preserving receptor conformation
+- Immunization of llamas to elicit nanobodies that bind the cytoplasmic face of β2AR
+  and stabilize an active-like conformation (Nb80)
+- Discovery of BI-167107 as a full agonist with extremely slow off-rate (Kd = 84 pM,
+  150-hour dissociation) among 50+ screened ligands
+- Functional validation that Nb80 increases agonist affinity 95-fold, nearly matching
+  Gs-induced 100-fold increase, confirming G protein mimicry
+- Lipidic cubic phase crystallization compatible with membrane protein native-like
+  environment
+- T4 lysozyme fusion (β2AR-T4L) to provide crystallizable surface while preserving
+  receptor conformation
 problem_structure:
-  objects: A seven-transmembrane G protein-coupled receptor (β2AR) that samples a conformational ensemble
-    between inactive and active states; diffusible agonist ligands; cytoplasmic G protein coupling partners;
-    crystallization conditions (lipidic cubic phase).
-  unknown: The three-dimensional atomic structure of the active conformation of β2AR bound to an agonist,
-    specifically the positions and orientations of all seven transmembrane helices in the active state.
-  constraints: The active state is thermodynamically unstable without G protein coupling; agonist binding
-    alone produces heterogeneous conformational sampling rather than a single stable active conformation;
-    G protein-GPCR complexes are biochemically intractable for crystallography (large, transient, membrane-dependent);
-    crystallography requires a homogeneous, stable conformational state.
-  objective: Obtain a high-resolution X-ray crystal structure of β2AR trapped in a well-defined active
-    conformation, validated as functionally equivalent to the G protein-coupled active state.
-  regime: Membrane protein crystallography at near-physiological temperature; equilibrium conformational
-    sampling regime where active and inactive states coexist with a small free-energy gap favoring inactive;
-    resolution target ≤4 Å for side-chain placement.
-  invariants: The seven-transmembrane helix bundle topology is conserved across all GPCR states; the orthosteric
-    ligand binding pocket within the helical bundle is maintained; the cytoplasmic face must open outward
-    (TM6 displacement) for G protein engagement in the active state; the ionic lock (Arg131–Asp130 salt
-    bridge) is a conserved inactive-state hallmark that must break upon activation.
+  objects: A seven-transmembrane G protein-coupled receptor (β2AR) that samples a
+    conformational ensemble between inactive and active states; diffusible agonist
+    ligands; cytoplasmic G protein coupling partners; crystallization conditions (lipidic
+    cubic phase).
+  unknown: The three-dimensional atomic structure of the active conformation of β2AR
+    bound to an agonist, specifically the positions and orientations of all seven
+    transmembrane helices in the active state.
+  constraints: The active state is thermodynamically unstable without G protein coupling;
+    agonist binding alone produces heterogeneous conformational sampling rather than
+    a single stable active conformation; G protein-GPCR complexes are biochemically
+    intractable for crystallography (large, transient, membrane-dependent); crystallography
+    requires a homogeneous, stable conformational state.
+  objective: Obtain a high-resolution X-ray crystal structure of β2AR trapped in a
+    well-defined active conformation, validated as functionally equivalent to the
+    G protein-coupled active state.
+  regime: Membrane protein crystallography at near-physiological temperature; equilibrium
+    conformational sampling regime where active and inactive states coexist with a
+    small free-energy gap favoring inactive; resolution target ≤4 Å for side-chain
+    placement.
+  invariants: The seven-transmembrane helix bundle topology is conserved across all
+    GPCR states; the orthosteric ligand binding pocket within the helical bundle is
+    maintained; the cytoplasmic face must open outward (TM6 displacement) for G protein
+    engagement in the active state; the ionic lock (Arg131–Asp130 salt bridge) is
+    a conserved inactive-state hallmark that must break upon activation.
 failed_attempts:
-- approach: Crystallization of β2AR bound to full agonist isoproterenol alone without G protein or nanobody
-    stabilization
+- approach: Crystallization of β2AR bound to full agonist isoproterenol alone without
+    G protein or nanobody stabilization
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Saturating concentrations of full agonist isoproterenol do not stabilize a single active
-    conformation; fluorescence lifetime studies confirmed heterogeneous conformational sampling, and the
-    active state is inherently unstable without G protein coupling, making crystals of the active state
-    unobtainable.
+  why_it_failed: Saturating concentrations of full agonist isoproterenol do not stabilize
+    a single active conformation; fluorescence lifetime studies confirmed heterogeneous
+    conformational sampling, and the active state is inherently unstable without G
+    protein coupling, making crystals of the active state unobtainable.
   span: s:005
 - approach: Formation of agonist-GPCR-G protein ternary complexes for crystallization
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: G proteins are large 90 kDa heterotrimers that are unstable outside their native membrane
-    environment, and their interaction with GPCRs is transient, making the complex biochemically intractable
-    for crystallization.
+  why_it_failed: G proteins are large 90 kDa heterotrimers that are unstable outside
+    their native membrane environment, and their interaction with GPCRs is transient,
+    making the complex biochemically intractable for crystallization.
   span: s:010
 - approach: Crystallization of β2AR-T4L or β2AR-Fab complexes with agonists
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Previous crystallization efforts using β2AR-Fab complexes or β2AR-T4L with agonists failed
-    to produce crystals of sufficient quality to resolve the active conformation, as these fusion partners
-    do not stabilize the cytoplasmic rearrangement.
+  why_it_failed: Previous crystallization efforts using β2AR-Fab complexes or β2AR-T4L
+    with agonists failed to produce crystals of sufficient quality to resolve the
+    active conformation, as these fusion partners do not stabilize the cytoplasmic
+    rearrangement.
   span: s:012
 operator_interface:
   requires:
-  - A target system whose active conformation is thermodynamically unstable and transiently sampled
-  - A surrogate binder or ligand that can occupy the same binding interface as the natural stabilizer
-  - A high-affinity agonist or activator with sufficiently slow off-rate to persist through observation
-    window
+  - A target system whose active conformation is thermodynamically unstable and transiently
+    sampled
+  - A surrogate binder or ligand that can occupy the same binding interface as the
+    natural stabilizer
+  - A high-affinity agonist or activator with sufficiently slow off-rate to persist
+    through observation window
   produces:
-  - A stabilized, observable snapshot of the target's active conformation at sufficient resolution for
-    structural characterization
-  - Functional equivalence metrics (affinity shift, conformational reporter signal) confirming the surrogate
-    recapitulates the natural activator
+  - A stabilized, observable snapshot of the target's active conformation at sufficient
+    resolution for structural characterization
+  - Functional equivalence metrics (affinity shift, conformational reporter signal)
+    confirming the surrogate recapitulates the natural activator
   conflicts_with:
-  - Target systems where the surrogate binder induces conformational changes distinct from the natural
-    activator, yielding a non-representative snapshot
-  - Observation windows shorter than the surrogate's dissociation timescale, leading to loss of stabilization
-    during measurement
+  - Target systems where the surrogate binder induces conformational changes distinct
+    from the natural activator, yielding a non-representative snapshot
+  - Observation windows shorter than the surrogate's dissociation timescale, leading
+    to loss of stabilization during measurement
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A minimal surrogate binder that occupies the same interface as a large, transient natural
-    stabilizer, thereby locking a conformationally unstable target into a stable active-state snapshot
-    by mimicking the natural stabilizer''s binding footprint and allosteric effect without the complexity
-    of the full complex.
+  abstract_form: 'A minimal surrogate binder that occupies the same interface as a
+    large, transient natural stabilizer, thereby locking a conformationally unstable
+    target into a stable active-state snapshot by mimicking the natural stabilizer''s
+    binding footprint and allosteric effect without the complexity of the full complex.
 
     '
-  before_state: 'A target system that samples both active and inactive conformations under thermal fluctuation,
-    where the active conformation is thermodynamically unstable, kinetically transient, and cannot be
-    captured by direct ligand binding alone because the activating ligand has rapid association/dissociation
-    kinetics and low affinity for the active state.
+  before_state: 'A target system that samples both active and inactive conformations
+    under thermal fluctuation, where the active conformation is thermodynamically
+    unstable, kinetically transient, and cannot be captured by direct ligand binding
+    alone because the activating ligand has rapid association/dissociation kinetics
+    and low affinity for the active state.
 
     '
-  obstacle: 'The active conformation is inherently unstable: the activating ligand alone cannot shift
-    the conformational equilibrium sufficiently to produce a dominant, crystallizable (or otherwise observable)
-    active-state population, and the natural stabilizer (a large, multi-subunit, transiently interacting
-    partner) introduces prohibitive biochemical complexity that prevents isolation of a stable complex.
+  obstacle: 'The active conformation is inherently unstable: the activating ligand
+    alone cannot shift the conformational equilibrium sufficiently to produce a dominant,
+    crystallizable (or otherwise observable) active-state population, and the natural
+    stabilizer (a large, multi-subunit, transiently interacting partner) introduces
+    prohibitive biochemical complexity that prevents isolation of a stable complex.
 
     '
-  transformation: 'Introduce a minimal surrogate binder that (1) structurally mimics the binding interface
-    of the natural stabilizer by penetrating the same recognition pocket, (2) induces the same allosteric
-    conformational shift (validated by functional equivalence metrics such as affinity enhancement factor
-    and conformational reporter signal), and (3) is paired with a high-affinity activating ligand whose
-    slow dissociation rate ensures persistent occupancy throughout the observation window, thereby jointly
+  transformation: 'Introduce a minimal surrogate binder that (1) structurally mimics
+    the binding interface of the natural stabilizer by penetrating the same recognition
+    pocket, (2) induces the same allosteric conformational shift (validated by functional
+    equivalence metrics such as affinity enhancement factor and conformational reporter
+    signal), and (3) is paired with a high-affinity activating ligand whose slow dissociation
+    rate ensures persistent occupancy throughout the observation window, thereby jointly
     trapping the target in a stable, observable active-state conformation.
 
     '
-  invariant_exploited: 'The allosteric coupling between the surrogate''s binding site and the target''s
-    active conformation is conserved with the natural stabilizer''s coupling: both engage the same cytoplasmic
-    pocket and trigger the same outward displacement of a key structural element, meaning the surrogate''s
-    smaller size and higher stability suffice to reproduce the essential conformational change without
-    requiring the full natural complex.
+  invariant_exploited: 'The allosteric coupling between the surrogate''s binding site
+    and the target''s active conformation is conserved with the natural stabilizer''s
+    coupling: both engage the same cytoplasmic pocket and trigger the same outward
+    displacement of a key structural element, meaning the surrogate''s smaller size
+    and higher stability suffice to reproduce the essential conformational change
+    without requiring the full natural complex.
 
     '
-  cost_paid: 'The surrogate binder may introduce interactions specific to itself rather than representing
-    the intrinsic active-state conformation of the unbound target; the resulting structure is one snapshot
-    of a dynamic ensemble, not the full conformational landscape; resolution may be insufficient to detect
-    fine structural details such as ordered water molecules in the activation network.
+  cost_paid: 'The surrogate binder may introduce interactions specific to itself rather
+    than representing the intrinsic active-state conformation of the unbound target;
+    the resulting structure is one snapshot of a dynamic ensemble, not the full conformational
+    landscape; resolution may be insufficient to detect fine structural details such
+    as ordered water molecules in the activation network.
 
     '
   preconditions:
-  - A structurally characterized binding pocket on the target's surface that is occupied by the natural
-    stabilizer in its active conformation
-  - A library or source of minimal surrogate binders capable of screening for interface mimicry
-  - A high-affinity activating ligand with a dissociation half-life long enough to survive the observation
-    or crystallization timescale
-  - Functional assays (e.g., conformational reporters, affinity shift measurements) to validate that the
-    surrogate reproduces the natural stabilizer's allosteric effect
+  - A structurally characterized binding pocket on the target's surface that is occupied
+    by the natural stabilizer in its active conformation
+  - A library or source of minimal surrogate binders capable of screening for interface
+    mimicry
+  - A high-affinity activating ligand with a dissociation half-life long enough to
+    survive the observation or crystallization timescale
+  - Functional assays (e.g., conformational reporters, affinity shift measurements)
+    to validate that the surrogate reproduces the natural stabilizer's allosteric
+    effect
   failure_modes:
-  - The surrogate binder induces a conformational change that differs from the natural stabilizer, producing
-    a misleading or non-representative active-state snapshot
-  - The surrogate's affinity or on-rate is insufficient to compete with the inactive-state conformational
-    equilibrium, failing to shift the population toward the active state
-  - The activating ligand's off-rate is too fast relative to the observation window, causing loss of agonist
-    occupancy and reversion to inactive-state sampling
-  - The target's activation mechanism differs fundamentally from the surrogate's structural template (e.g.,
-    covalent vs. diffusible ligand activation), making the surrogate's mimicry inapplicable
+  - The surrogate binder induces a conformational change that differs from the natural
+    stabilizer, producing a misleading or non-representative active-state snapshot
+  - The surrogate's affinity or on-rate is insufficient to compete with the inactive-state
+    conformational equilibrium, failing to shift the population toward the active
+    state
+  - The activating ligand's off-rate is too fast relative to the observation window,
+    causing loss of agonist occupancy and reversion to inactive-state sampling
+  - The target's activation mechanism differs fundamentally from the surrogate's structural
+    template (e.g., covalent vs. diffusible ligand activation), making the surrogate's
+    mimicry inapplicable
 sources:
 - id: PMC-3058308
   title: Structure of a nanobody-stabilized active state of the β2 adrenoceptor
@@ -194,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

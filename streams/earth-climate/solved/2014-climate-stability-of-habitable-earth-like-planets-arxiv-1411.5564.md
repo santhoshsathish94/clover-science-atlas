@@ -12,123 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: a7b412bf2bb8976910b876447ea25f4e1682d0fc2896563bc357719cb20bc2cc
-one_sentence_insight: When rock weathering on a lifeless planet depends on atmospheric pCO2, the carbon-silicate
-  thermostat breaks down at low insolation, forcing large-amplitude glacial cycles.
-the_trick: Couple a zero-dimensional energy-balance radiative equation to a time-evolving pCO2 weathering-equilibrium
-  equation, then search for simultaneous steady states where both are satisfied. When weathering depends
-  on pCO2 (exponent β > 0), the cooling curves bend because low-temperature weathering inefficiency demands
-  compensatingly high pCO2, and these bent curves can cease to intersect the heating curves entirely,
+one_sentence_insight: When rock weathering on a lifeless planet depends on atmospheric
+  pCO2, the carbon-silicate thermostat breaks down at low insolation, forcing large-amplitude
+  glacial cycles.
+the_trick: Couple a zero-dimensional energy-balance radiative equation to a time-evolving
+  pCO2 weathering-equilibrium equation, then search for simultaneous steady states
+  where both are satisfied. When weathering depends on pCO2 (exponent β > 0), the
+  cooling curves bend because low-temperature weathering inefficiency demands compensatingly
+  high pCO2, and these bent curves can cease to intersect the heating curves entirely,
   eliminating all steady-state solutions.
 counterfactual: If weathering were independent of pCO2 (β = 0), a unique stable climate-plus-weathering
-  solution would exist at almost arbitrarily low insolation levels, and no cycling would occur. The thermostat
-  never fails because pCO2 is only indirectly constrained by temperature.
+  solution would exist at almost arbitrarily low insolation levels, and no cycling
+  would occur. The thermostat never fails because pCO2 is only indirectly constrained
+  by temperature.
 enabling_conditions:
-- Weathering rate must have a positive power-law dependence on atmospheric pCO2 (β > 0), as expected on
-  lifeless planets lacking vascular plants
-- Volcanic outgassing rate V must be finite and fixed, providing a steady CO2 source that weathering must
-  balance
-- Radiative equilibrium must be computed via radiative-convective models that capture albedo and OLR dependence
-  on both temperature and pCO2
-- The coupled system must be solved for simultaneous steady states (radiative and weathering equilibrium
-  together), not independently
+- Weathering rate must have a positive power-law dependence on atmospheric pCO2 (β
+  > 0), as expected on lifeless planets lacking vascular plants
+- Volcanic outgassing rate V must be finite and fixed, providing a steady CO2 source
+  that weathering must balance
+- Radiative equilibrium must be computed via radiative-convective models that capture
+  albedo and OLR dependence on both temperature and pCO2
+- The coupled system must be solved for simultaneous steady states (radiative and
+  weathering equilibrium together), not independently
 problem_structure:
-  objects: A zero-dimensional energy-balance climate model (absorbed insolation vs. outgoing longwave
-    radiation), a time-evolving atmospheric pCO2 reservoir, and a weathering rate law parameterized by
-    a pCO2 power-law exponent β and temperature-dependent activation and runoff factors.
-  unknown: Whether simultaneous steady-state solutions exist for surface temperature and pCO2 at a given
-    stellar insolation, and if not, what dynamical behavior (cycling) replaces them.
-  constraints: 'Radiative equilibrium requires absorbed shortwave to equal outgoing longwave. Weathering
-    equilibrium requires volcanic outgassing V to equal weathering loss W(T_surf, pCO2). Both must hold
-    simultaneously. The weathering law has a hard floor: W cannot exceed what temperature and pCO2 jointly
-    permit.'
-  objective: Identify the critical insolation thresholds beyond which no steady-state climate exists and
-    the system is forced into large-amplitude glacial-interglacial cycling, and characterize the cycling
-    period and warm-state fraction.
-  regime: Earth-like terrestrial planets orbiting sun-like stars at distances from ~1.0 AU to beyond ~1.3
-    AU (outer habitable zone), with Earth-like volcanic outgassing rates and no land vascular plants.
-  invariants: Volcanic outgassing rate V is constant over geological time. Total planetary energy budget
-    closes (insolation in equals OLR out at equilibrium). The weathering law functional form (power-law
-    in pCO2 with temperature modulation) is fixed by geology, not free to adjust.
+  objects: A zero-dimensional energy-balance climate model (absorbed insolation vs.
+    outgoing longwave radiation), a time-evolving atmospheric pCO2 reservoir, and
+    a weathering rate law parameterized by a pCO2 power-law exponent β and temperature-dependent
+    activation and runoff factors.
+  unknown: Whether simultaneous steady-state solutions exist for surface temperature
+    and pCO2 at a given stellar insolation, and if not, what dynamical behavior (cycling)
+    replaces them.
+  constraints: 'Radiative equilibrium requires absorbed shortwave to equal outgoing
+    longwave. Weathering equilibrium requires volcanic outgassing V to equal weathering
+    loss W(T_surf, pCO2). Both must hold simultaneously. The weathering law has a
+    hard floor: W cannot exceed what temperature and pCO2 jointly permit.'
+  objective: Identify the critical insolation thresholds beyond which no steady-state
+    climate exists and the system is forced into large-amplitude glacial-interglacial
+    cycling, and characterize the cycling period and warm-state fraction.
+  regime: Earth-like terrestrial planets orbiting sun-like stars at distances from
+    ~1.0 AU to beyond ~1.3 AU (outer habitable zone), with Earth-like volcanic outgassing
+    rates and no land vascular plants.
+  invariants: Volcanic outgassing rate V is constant over geological time. Total planetary
+    energy budget closes (insolation in equals OLR out at equilibrium). The weathering
+    law functional form (power-law in pCO2 with temperature modulation) is fixed by
+    geology, not free to adjust.
 failed_attempts:
 - approach: Fixed-pCO2 steady-state climate models
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior models treated pCO2 as fixed at a present-day Earth value, which ignores the geological
-    carbon cycle entirely and cannot reveal whether the thermostat self-regulates or fails at different
-    insolation levels.
+  why_it_failed: Prior models treated pCO2 as fixed at a present-day Earth value,
+    which ignores the geological carbon cycle entirely and cannot reveal whether the
+    thermostat self-regulates or fails at different insolation levels.
   span: s:008
 - approach: Temperature-only weathering equilibrium (β = 0)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: With weathering depending only on temperature and not on pCO2, weathering equilibrium
-    enforces a unique surface temperature set by balancing volcanic outgassing, and pCO2 is only indirectly
-    constrained, missing the critical physics that pCO2-dependent weathering efficiency can fundamentally
-    alter whether steady-state solutions exist at all.
+  why_it_failed: With weathering depending only on temperature and not on pCO2, weathering
+    equilibrium enforces a unique surface temperature set by balancing volcanic outgassing,
+    and pCO2 is only indirectly constrained, missing the critical physics that pCO2-dependent
+    weathering efficiency can fundamentally alter whether steady-state solutions exist
+    at all.
   span: s:009
 operator_interface:
   requires:
-  - A slow-varying control variable (e.g., atmospheric composition) coupled to a fast-varying state variable
-    (e.g., temperature) through a nonlinear feedback law
-  - A power-law or monotone dependence parameter of the slow variable's removal rate on its own concentration
-    (exponent beta > 0)
-  - An external forcing parameter (e.g., insolation) that can be swept to locate bifurcation thresholds
+  - A slow-varying control variable (e.g., atmospheric composition) coupled to a fast-varying
+    state variable (e.g., temperature) through a nonlinear feedback law
+  - A power-law or monotone dependence parameter of the slow variable's removal rate
+    on its own concentration (exponent beta > 0)
+  - An external forcing parameter (e.g., insolation) that can be swept to locate bifurcation
+    thresholds
   produces:
-  - A critical threshold in the external forcing parameter beyond which no steady-state intersection exists
-  - A characterization of the resulting limit-cycle (phase sequence, relative dwell times, amplitude)
-  - A scaling law for how the required compensating magnitude of the slow variable grows as the feedback
-    exponent decreases
+  - A critical threshold in the external forcing parameter beyond which no steady-state
+    intersection exists
+  - A characterization of the resulting limit-cycle (phase sequence, relative dwell
+    times, amplitude)
+  - A scaling law for how the required compensating magnitude of the slow variable
+    grows as the feedback exponent decreases
   conflicts_with:
-  - When the feedback exponent beta equals zero (removal rate independent of concentration), the cooling
-    curves remain straight and a unique stable intersection persists at arbitrarily low forcing—no cycling
-    emerges
-  - When the external forcing is itself strongly time-varying on the same timescale as the slow variable,
-    the quasi-static curve-intersection analysis breaks down
+  - When the feedback exponent beta equals zero (removal rate independent of concentration),
+    the cooling curves remain straight and a unique stable intersection persists at
+    arbitrarily low forcing—no cycling emerges
+  - When the external forcing is itself strongly time-varying on the same timescale
+    as the slow variable, the quasi-static curve-intersection analysis breaks down
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'Couple a fast state variable to a slow control variable through a nonlinear feedback
-    law whose gain depends on a power-law exponent; when the exponent is positive, the feedback gain collapses
-    at low forcing, causing the homeostatic fixed point to vanish and the system to enter a relaxation
-    oscillation.
+  abstract_form: 'Couple a fast state variable to a slow control variable through
+    a nonlinear feedback law whose gain depends on a power-law exponent; when the
+    exponent is positive, the feedback gain collapses at low forcing, causing the
+    homeostatic fixed point to vanish and the system to enter a relaxation oscillation.
 
     '
-  before_state: 'A two-timescale dynamical system in which a fast variable (temperature-like) and a slow
-    variable (composition-like) are coupled, with the slow variable''s removal rate depending on both
-    the fast variable and a power of the slow variable itself (exponent beta).
+  before_state: 'A two-timescale dynamical system in which a fast variable (temperature-like)
+    and a slow variable (composition-like) are coupled, with the slow variable''s
+    removal rate depending on both the fast variable and a power of the slow variable
+    itself (exponent beta).
 
     '
-  obstacle: 'When beta > 0, the removal-rate curve bends in the (fast-variable, slow-variable) plane,
-    and at sufficiently low external forcing the bent cooling curve no longer intersects the heating curve,
-    eliminating all steady-state solutions and destroying the assumed homeostatic regulation.
+  obstacle: 'When beta > 0, the removal-rate curve bends in the (fast-variable, slow-variable)
+    plane, and at sufficiently low external forcing the bent cooling curve no longer
+    intersects the heating curve, eliminating all steady-state solutions and destroying
+    the assumed homeostatic regulation.
 
     '
-  transformation: 'Simultaneously solve the fast-variable equilibrium condition and the slow-variable
-    rate-balance condition as coupled algebraic equations; sweep the external forcing to locate the critical
-    value at which the two curves cease to intersect; integrate the full time-dependent system to confirm
-    the emergence of a four-phase limit cycle (rapid collapse, slow buildup, rapid recovery, slow decay).
+  transformation: 'Simultaneously solve the fast-variable equilibrium condition and
+    the slow-variable rate-balance condition as coupled algebraic equations; sweep
+    the external forcing to locate the critical value at which the two curves cease
+    to intersect; integrate the full time-dependent system to confirm the emergence
+    of a four-phase limit cycle (rapid collapse, slow buildup, rapid recovery, slow
+    decay).
 
     '
-  invariant_exploited: 'The timescale separation between the fast variable (relaxation time ~years) and
-    the slow variable (evolution time ~10^7 years) guarantees that the fast variable adiabatically follows
-    the slow variable''s quasi-static equilibrium, reducing the dynamics to a one-dimensional slow manifold
-    with a well-defined phase portrait.
+  invariant_exploited: 'The timescale separation between the fast variable (relaxation
+    time ~years) and the slow variable (evolution time ~10^7 years) guarantees that
+    the fast variable adiabatically follows the slow variable''s quasi-static equilibrium,
+    reducing the dynamics to a one-dimensional slow manifold with a well-defined phase
+    portrait.
 
     '
-  cost_paid: 'Requires radiative-transfer or equivalent forward-model computations to map the fast variable
-    to the external forcing; the power-law exponent beta must be empirically or theoretically constrained;
-    the analysis assumes Earth-like outgassing magnitude and does not self-consistently evolve the forcing.
+  cost_paid: 'Requires radiative-transfer or equivalent forward-model computations
+    to map the fast variable to the external forcing; the power-law exponent beta
+    must be empirically or theoretically constrained; the analysis assumes Earth-like
+    outgassing magnitude and does not self-consistently evolve the forcing.
 
     '
   preconditions:
-  - Two-timescale separation (fast variable adjusts quasi-statically relative to slow variable)
-  - Slow-variable removal rate has a positive power-law dependence on its own concentration (beta > 0)
-  - External forcing can be treated as a slowly varying or fixed parameter during fast-variable relaxation
+  - Two-timescale separation (fast variable adjusts quasi-statically relative to slow
+    variable)
+  - Slow-variable removal rate has a positive power-law dependence on its own concentration
+    (beta > 0)
+  - External forcing can be treated as a slowly varying or fixed parameter during
+    fast-variable relaxation
   failure_modes:
-  - If beta = 0 (removal rate independent of concentration), the cooling curve remains linear and a unique
-    stable fixed point exists at all forcing levels—no cycling
-  - If the external forcing varies on the same timescale as the slow variable, the quasi-static intersection
-    analysis is invalid
-  - If the fast-variable model includes a strong nonlinear albedo-composition coupling at high concentrations,
-    the heating curve geometry changes and the critical threshold shifts unpredictably
+  - If beta = 0 (removal rate independent of concentration), the cooling curve remains
+    linear and a unique stable fixed point exists at all forcing levels—no cycling
+  - If the external forcing varies on the same timescale as the slow variable, the
+    quasi-static intersection analysis is invalid
+  - If the fast-variable model includes a strong nonlinear albedo-composition coupling
+    at high concentrations, the heating curve geometry changes and the critical threshold
+    shifts unpredictably
 sources:
 - id: ARXIV-1411.5564
   title: Climate Stability of Habitable Earth-like Planets
@@ -174,6 +195,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

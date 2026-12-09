@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3836290
 kind: solved_problem
-title: Ingested plastic transfers hazardous chemicals to fish and induces hepatic stress
+title: Ingested plastic transfers hazardous chemicals to fish and induces hepatic
+  stress
 year: 2013
 streams:
 - earth-climate
@@ -12,152 +13,175 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 033d052c7bcbfafe94198ed68103c10c3a7140a85f7bf7c32fae42d9d6ae9cbd
-one_sentence_insight: Marine-deployed polyethylene pellets act as a confirmed vector transferring sorbed
-  PBTs into fish tissue and inducing measurable hepatic stress including glycogen depletion and neoplastic
-  lesions.
-the_trick: Deploy virgin polyethylene pellets in an urban bay for three months to load them with environmentally
-  sorbed PBTs, then feed the contaminated plastic at 10% by weight in fish diet over a chronic two-month
-  exposure, and measure both tissue contaminant concentrations and liver histopathology simultaneously.
-  This dual-endpoint design—chemistry plus pathology—establishes causation rather than mere correlation.
-counterfactual: Without the marine-deployment step, virgin plastic alone produced no statistically significant
-  differences in total PAHs, PCBs, or PBDEs relative to the negative control, leaving the bioaccumulation
-  signal undetectable. Without the histopathology endpoint, the study could confirm chemical transfer
-  but would miss the downstream hepatic damage entirely.
+one_sentence_insight: Marine-deployed polyethylene pellets act as a confirmed vector
+  transferring sorbed PBTs into fish tissue and inducing measurable hepatic stress
+  including glycogen depletion and neoplastic lesions.
+the_trick: Deploy virgin polyethylene pellets in an urban bay for three months to
+  load them with environmentally sorbed PBTs, then feed the contaminated plastic at
+  10% by weight in fish diet over a chronic two-month exposure, and measure both tissue
+  contaminant concentrations and liver histopathology simultaneously. This dual-endpoint
+  design—chemistry plus pathology—establishes causation rather than mere correlation.
+counterfactual: Without the marine-deployment step, virgin plastic alone produced
+  no statistically significant differences in total PAHs, PCBs, or PBDEs relative
+  to the negative control, leaving the bioaccumulation signal undetectable. Without
+  the histopathology endpoint, the study could confirm chemical transfer but would
+  miss the downstream hepatic damage entirely.
 enabling_conditions:
-- Polyethylene's high affinity for organic contaminants and its dominance at 29% of global plastic production
-  make it a realistic and representative vector material.
-- Chronic low-dose dietary exposure (10% plastic by weight at 2% body-weight per day) with surface dissociation
-  mimics natural floating-plastic ingestion.
-- Simultaneous measurement of tissue contaminant concentrations and liver histopathology links chemical
-  transfer to biological consequence.
-- Use of Japanese medaka as a standardized vertebrate model fish enables controlled, reproducible exposure
-  and histological assessment.
+- Polyethylene's high affinity for organic contaminants and its dominance at 29% of
+  global plastic production make it a realistic and representative vector material.
+- Chronic low-dose dietary exposure (10% plastic by weight at 2% body-weight per day)
+  with surface dissociation mimics natural floating-plastic ingestion.
+- Simultaneous measurement of tissue contaminant concentrations and liver histopathology
+  links chemical transfer to biological consequence.
+- Use of Japanese medaka as a standardized vertebrate model fish enables controlled,
+  reproducible exposure and histological assessment.
 problem_structure:
-  objects: Environmentally weathered low-density polyethylene pellets loaded with sorbed PBTs (PAHs, PCBs,
-    PBDEs), a vertebrate model fish (Japanese medaka), and liver tissue as the target organ for toxicological
-    endpoint measurement.
-  unknown: Whether ingested marine plastic transfers sorbed PBTs into fish tissue at quantifiable concentrations,
-    and whether the combined exposure induces specific hepatic pathological changes beyond background
-    levels.
-  constraints: Cod liver oil in all diets introduces background PAHs, PCBs, and PBDEs that confound virgin-plastic
-    versus control comparisons. Complex chemical mixtures with both AhR activators and inhibitors (e.g.,
-    fluoranthene) can produce compensatory transcriptional responses that mask CYP1A induction signals.
-  objective: Demonstrate statistically significant bioaccumulation of at least one PBT class in fish tissue
-    from plastic ingestion and identify specific hepatic stress markers attributable to combined plastic-plus-contaminant
-    exposure.
-  regime: Chronic sub-lethal dietary exposure over two months at environmentally relevant plastic concentrations
-    (~8 ng plastic per mL water equivalent), in a controlled laboratory setting with a vertebrate model
-    organism.
-  invariants: Polyethylene pellet mass and diameter remain constant during deployment and exposure. The
-    diet composition (other than plastic fraction) is held identical across all treatment groups. Fish
-    species, age, and rearing conditions are controlled to minimize biological variance.
+  objects: Environmentally weathered low-density polyethylene pellets loaded with
+    sorbed PBTs (PAHs, PCBs, PBDEs), a vertebrate model fish (Japanese medaka), and
+    liver tissue as the target organ for toxicological endpoint measurement.
+  unknown: Whether ingested marine plastic transfers sorbed PBTs into fish tissue
+    at quantifiable concentrations, and whether the combined exposure induces specific
+    hepatic pathological changes beyond background levels.
+  constraints: Cod liver oil in all diets introduces background PAHs, PCBs, and PBDEs
+    that confound virgin-plastic versus control comparisons. Complex chemical mixtures
+    with both AhR activators and inhibitors (e.g., fluoranthene) can produce compensatory
+    transcriptional responses that mask CYP1A induction signals.
+  objective: Demonstrate statistically significant bioaccumulation of at least one
+    PBT class in fish tissue from plastic ingestion and identify specific hepatic
+    stress markers attributable to combined plastic-plus-contaminant exposure.
+  regime: Chronic sub-lethal dietary exposure over two months at environmentally relevant
+    plastic concentrations (~8 ng plastic per mL water equivalent), in a controlled
+    laboratory setting with a vertebrate model organism.
+  invariants: Polyethylene pellet mass and diameter remain constant during deployment
+    and exposure. The diet composition (other than plastic fraction) is held identical
+    across all treatment groups. Fish species, age, and rearing conditions are controlled
+    to minimize biological variance.
 failed_attempts:
-- approach: Laboratory studies using pre-spiked plastics (PBDEs in polyurethane foam for crickets, PCBs
-    in polystyrene for lugworms)
+- approach: Laboratory studies using pre-spiked plastics (PBDEs in polyurethane foam
+    for crickets, PCBs in polystyrene for lugworms)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Pre-spiked plastics do not replicate the complex, mixed contaminant profiles found on
-    environmentally weathered debris, so results cannot establish whether real-world plastic acts as a
-    vector under natural conditions.
+  why_it_failed: Pre-spiked plastics do not replicate the complex, mixed contaminant
+    profiles found on environmentally weathered debris, so results cannot establish
+    whether real-world plastic acts as a vector under natural conditions.
   span: s:004
-- approach: Observational studies in birds correlating plastic ingestion with tissue contaminant concentrations
+- approach: Observational studies in birds correlating plastic ingestion with tissue
+    contaminant concentrations
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Correlation alone cannot establish causation or identify specific health consequences,
-    leaving the mechanistic link between plastic ingestion and adverse effects unresolved.
+  why_it_failed: Correlation alone cannot establish causation or identify specific
+    health consequences, leaving the mechanistic link between plastic ingestion and
+    adverse effects unresolved.
   span: s:004
-- approach: CYP1A transcriptional biomarker as a primary toxicological endpoint for plastic-associated
-    contaminant exposure
+- approach: CYP1A transcriptional biomarker as a primary toxicological endpoint for
+    plastic-associated contaminant exposure
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Complex mixtures containing both AhR activators and inhibitors like fluoranthene produce
-    compensatory or antagonistic transcriptional responses that cancel out expected CYP1A induction, rendering
-    the biomarker insensitive to the actual contaminant burden.
+  why_it_failed: Complex mixtures containing both AhR activators and inhibitors like
+    fluoranthene produce compensatory or antagonistic transcriptional responses that
+    cancel out expected CYP1A induction, rendering the biomarker insensitive to the
+    actual contaminant burden.
   span: s:019
 operator_interface:
   requires:
-  - A passive carrier material with high sorption affinity for the target analyte class from a contaminated
-    ambient environment
-  - A controlled-exposure vertebrate or organism model with established baseline histopathology and tissue-chemistry
-    assays
-  - A background-free or background-characterized control diet to isolate the carrier-derived contribution
-    from baseline dietary contamination
+  - A passive carrier material with high sorption affinity for the target analyte
+    class from a contaminated ambient environment
+  - A controlled-exposure vertebrate or organism model with established baseline histopathology
+    and tissue-chemistry assays
+  - A background-free or background-characterized control diet to isolate the carrier-derived
+    contribution from baseline dietary contamination
   produces:
-  - Quantified tissue-accumulation fold-enrichment ratios per contaminant class attributable to carrier
-    ingestion
-  - Dose-dependent histopathological lesion prevalence differentiating carrier-exposed from control populations
-  - Directional (though not always individually significant) evidence of chemical transfer for each contaminant
-    class tested
+  - Quantified tissue-accumulation fold-enrichment ratios per contaminant class attributable
+    to carrier ingestion
+  - Dose-dependent histopathological lesion prevalence differentiating carrier-exposed
+    from control populations
+  - Directional (though not always individually significant) evidence of chemical
+    transfer for each contaminant class tested
   conflicts_with:
-  - When the control diet itself contains significant background levels of the target analytes, the carrier-derived
-    signal is confounded and cannot be cleanly isolated
-  - When the contaminant mixture contains both activators and inhibitors of the same transcriptional pathway,
-    biomarker-based endpoints may show no net signal despite confirmed chemical transfer
-  - When the carrier material has low sorption affinity for the target analyte class, the environmental-loading
-    step yields negligible enrichment and the exposure gradient collapses
+  - When the control diet itself contains significant background levels of the target
+    analytes, the carrier-derived signal is confounded and cannot be cleanly isolated
+  - When the contaminant mixture contains both activators and inhibitors of the same
+    transcriptional pathway, biomarker-based endpoints may show no net signal despite
+    confirmed chemical transfer
+  - When the carrier material has low sorption affinity for the target analyte class,
+    the environmental-loading step yields negligible enrichment and the exposure gradient
+    collapses
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: environmental_vector_bioassay_gradient
-  abstract_form: 'A passive carrier is loaded with ambient analytes via environmental exposure, then administered
-    at controlled dose to a test organism; simultaneous measurement of tissue analyte accumulation and
-    downstream pathological endpoints establishes causal vector-transfer and health-effect linkage in
-    a single experimental pipeline.
+  abstract_form: 'A passive carrier is loaded with ambient analytes via environmental
+    exposure, then administered at controlled dose to a test organism; simultaneous
+    measurement of tissue analyte accumulation and downstream pathological endpoints
+    establishes causal vector-transfer and health-effect linkage in a single experimental
+    pipeline.
 
     '
-  before_state: 'A carrier material with known sorption affinity exists in a contaminated environment;
-    the causal question is whether ingested carrier actually transfers sorbed analytes into organism tissue
-    and whether the combined exposure produces measurable adverse physiological effects, but prior evidence
-    is limited to pre-spiked (non-environmental) exposures or correlational field observations.
+  before_state: 'A carrier material with known sorption affinity exists in a contaminated
+    environment; the causal question is whether ingested carrier actually transfers
+    sorbed analytes into organism tissue and whether the combined exposure produces
+    measurable adverse physiological effects, but prior evidence is limited to pre-spiked
+    (non-environmental) exposures or correlational field observations.
 
     '
-  obstacle: 'Two coupled obstructions block causal attribution: (1) background contamination in the control
-    diet introduces a confound that prevents clean isolation of the carrier-derived analyte contribution,
-    and (2) complex analyte mixtures with opposing modes of action can produce compensatory or antagonistic
-    transcriptional responses that mask expected biomarker signals, leaving only histopathological endpoints
+  obstacle: 'Two coupled obstructions block causal attribution: (1) background contamination
+    in the control diet introduces a confound that prevents clean isolation of the
+    carrier-derived analyte contribution, and (2) complex analyte mixtures with opposing
+    modes of action can produce compensatory or antagonistic transcriptional responses
+    that mask expected biomarker signals, leaving only histopathological endpoints
     as reliable indicators.
 
     '
-  transformation: '(a) Deploy virgin carrier material in the contaminated environment for a fixed period
-    to achieve environmentally realistic analyte loading (creating a natural exposure gradient between
-    virgin and environmental-exposed carrier). (b) Feed both carrier variants at a fixed dietary fraction
-    to test organisms over a chronic period. (c) Measure tissue analyte concentrations and histopathological
-    lesion prevalence simultaneously, using the virgin-carrier and zero-carrier groups as a two-tier control
-    to decompose background vs. carrier-derived contributions.
+  transformation: '(a) Deploy virgin carrier material in the contaminated environment
+    for a fixed period to achieve environmentally realistic analyte loading (creating
+    a natural exposure gradient between virgin and environmental-exposed carrier).
+    (b) Feed both carrier variants at a fixed dietary fraction to test organisms over
+    a chronic period. (c) Measure tissue analyte concentrations and histopathological
+    lesion prevalence simultaneously, using the virgin-carrier and zero-carrier groups
+    as a two-tier control to decompose background vs. carrier-derived contributions.
 
     '
-  invariant_exploited: 'Differential sorption affinity: the carrier material accumulates analytes from
-    the environment at rates proportional to ambient concentration and material-analyte affinity, creating
-    a reproducible and quantifiable concentration gradient between virgin and environmentally loaded carrier
-    that serves as the independent variable in the dose-response relationship.
+  invariant_exploited: 'Differential sorption affinity: the carrier material accumulates
+    analytes from the environment at rates proportional to ambient concentration and
+    material-analyte affinity, creating a reproducible and quantifiable concentration
+    gradient between virgin and environmentally loaded carrier that serves as the
+    independent variable in the dose-response relationship.
 
     '
-  cost_paid: '(1) A mandatory environmental deployment period (months) before the exposure experiment
-    can begin, introducing temporal and spatial variability in analyte loading. (2) Background contamination
-    from the standard diet matrix cannot be fully eliminated, reducing the effective dynamic range for
-    isolating virgin-carrier contributions. (3) Sample size reduction due to processing losses weakens
-    statistical power for low-prevalence histopathological endpoints. (4) Complex mixture interactions
+  cost_paid: '(1) A mandatory environmental deployment period (months) before the
+    exposure experiment can begin, introducing temporal and spatial variability in
+    analyte loading. (2) Background contamination from the standard diet matrix cannot
+    be fully eliminated, reducing the effective dynamic range for isolating virgin-carrier
+    contributions. (3) Sample size reduction due to processing losses weakens statistical
+    power for low-prevalence histopathological endpoints. (4) Complex mixture interactions
     can nullify individual biomarker signals even when chemical transfer is confirmed.
 
     '
   preconditions:
-  - The carrier material must have demonstrably higher sorption affinity for the target analyte class
-    than the surrounding medium
-  - The test organism must have established baseline tissue-chemistry and histopathology reference ranges
-  - The control diet must be characterized for background analyte content to enable subtraction or bounding
-    of confounding contributions
-  - The environmental deployment site must contain measurable concentrations of the target analyte class
+  - The carrier material must have demonstrably higher sorption affinity for the target
+    analyte class than the surrounding medium
+  - The test organism must have established baseline tissue-chemistry and histopathology
+    reference ranges
+  - The control diet must be characterized for background analyte content to enable
+    subtraction or bounding of confounding contributions
+  - The environmental deployment site must contain measurable concentrations of the
+    target analyte class
   failure_modes:
-  - If the control diet contains high background levels of the target analytes, the virgin-carrier vs.
-    control contrast becomes uninformative and only the environmental vs. virgin contrast remains usable
-  - If the analyte mixture contains both pathway activators and inhibitors (e.g., AhR agonists and antagonists),
-    transcriptional biomarkers may show no net induction despite confirmed tissue accumulation
-  - If the carrier material has low sorption affinity for a given analyte class, the environmental-loading
-    step produces negligible enrichment and the exposure gradient for that class collapses to noise
-  - If sample attrition during processing reduces the exposed-group size below the threshold needed to
-    detect low-prevalence lesions, histopathological endpoints lose statistical power
+  - If the control diet contains high background levels of the target analytes, the
+    virgin-carrier vs. control contrast becomes uninformative and only the environmental
+    vs. virgin contrast remains usable
+  - If the analyte mixture contains both pathway activators and inhibitors (e.g.,
+    AhR agonists and antagonists), transcriptional biomarkers may show no net induction
+    despite confirmed tissue accumulation
+  - If the carrier material has low sorption affinity for a given analyte class, the
+    environmental-loading step produces negligible enrichment and the exposure gradient
+    for that class collapses to noise
+  - If sample attrition during processing reduces the exposed-group size below the
+    threshold needed to detect low-prevalence lesions, histopathological endpoints
+    lose statistical power
 sources:
 - id: PMC-3836290
-  title: Ingested plastic transfers hazardous chemicals to fish and induces hepatic stress
+  title: Ingested plastic transfers hazardous chemicals to fish and induces hepatic
+    stress
   url: https://doi.org/10.1038/srep03263
 solves:
 - P-ingested-plastic-transfers-hazardous-chemicals-to-fish-a
@@ -200,6 +224,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

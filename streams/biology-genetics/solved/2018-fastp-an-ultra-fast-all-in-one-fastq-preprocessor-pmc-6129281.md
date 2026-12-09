@@ -12,154 +12,178 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 86690e38bdc1b74f83a54f77fe744cfbd494ae8dac7dbc305fb6484a7ff32fd0
-one_sentence_insight: fastp collapses quality control, adapter trimming, filtering, base correction, UMI
-  handling, and duplication evaluation into a single multi-threaded C++ pass, running 2–5× faster than
-  any predecessor despite doing far more work.
-the_trick: Instead of chaining separate tools that each re-read and re-parse the same FASTQ file, fastp
-  packs reads into batches of N = 1000, assigns each batch to a thread with its own local context for
-  statistics, and merges all contexts after processing — eliminating repeated I/O and enabling true parallelism.
-  Adapter detection uses a tree-based k-mer seed extension for single-end data and overlap analysis for
-  paired-end data, all within the same single pass.
-counterfactual: Without single-pass integration, preprocessing large clinical datasets (e.g., 9316 M bases
-  of paired-end ctDNA data) would require minutes of redundant disk reads per tool, compounding latency
-  and making cloud-scale parallel pipelines impractical. Each additional tool in the chain multiplies
-  I/O cost without adding parallelism.
+one_sentence_insight: fastp collapses quality control, adapter trimming, filtering,
+  base correction, UMI handling, and duplication evaluation into a single multi-threaded
+  C++ pass, running 2–5× faster than any predecessor despite doing far more work.
+the_trick: Instead of chaining separate tools that each re-read and re-parse the same
+  FASTQ file, fastp packs reads into batches of N = 1000, assigns each batch to a
+  thread with its own local context for statistics, and merges all contexts after
+  processing — eliminating repeated I/O and enabling true parallelism. Adapter detection
+  uses a tree-based k-mer seed extension for single-end data and overlap analysis
+  for paired-end data, all within the same single pass.
+counterfactual: Without single-pass integration, preprocessing large clinical datasets
+  (e.g., 9316 M bases of paired-end ctDNA data) would require minutes of redundant
+  disk reads per tool, compounding latency and making cloud-scale parallel pipelines
+  impractical. Each additional tool in the chain multiplies I/O cost without adding
+  parallelism.
 enabling_conditions:
 - Compiled C++ implementation with native multi-threading support
 - Batch-based parallelism with per-thread local contexts merged post-processing
-- Tree-based adapter detection requiring only k-mer seeds (k = 10) with frequency > 0.0001
-- Overlap-based paired-end adapter detection that works even with single-base adapter tails
+- Tree-based adapter detection requiring only k-mer seeds (k = 10) with frequency
+  > 0.0001
+- Overlap-based paired-end adapter detection that works even with single-base adapter
+  tails
 - Array-based (2²⁴) duplication lookup replacing hash tables for paired-end keys
 problem_structure:
-  objects: FASTQ read records (header, nucleotide sequence, quality scores) organized into batches of
-    N = 1000, with paired-end reads sharing positional correspondence across two files.
-  unknown: The set of adapter sequences to trim, per-read quality thresholds for filtering, base corrections
-    in overlapping PE regions, duplication rates, and overrepresented sequences — all determined simultaneously
-    from a single pass.
-  constraints: Adapter sequences exist only in read tails; only one adapter type is assumed per dataset;
-    dominant-child threshold for tree extension is > 90%; base correction requires quality imbalance (one
-    > Q30, other < Q15) with total mismatch threshold T = 5; polyG trimming is chemistry-specific (two-color
-    Illumina).
-  objective: Minimize wall-clock preprocessing time while maximizing accuracy of quality profiling, adapter
-    trimming, duplication estimation, and overrepresented sequence detection in a single integrated pass.
-  regime: Large-scale clinical sequencing datasets (billions of bases, e.g., 9316 M bases paired-end ctDNA)
-    where I/O bandwidth and single-threaded interpretation overhead dominate runtime.
-  invariants: Per-cycle quality profiles and base content statistics are additive across thread-local
-    contexts; k-mer frequency distributions are sampling-invariant; duplication keys (first 12 bp of read1,
-    first 32 bp of read2) are deterministic functions of read content.
+  objects: FASTQ read records (header, nucleotide sequence, quality scores) organized
+    into batches of N = 1000, with paired-end reads sharing positional correspondence
+    across two files.
+  unknown: The set of adapter sequences to trim, per-read quality thresholds for filtering,
+    base corrections in overlapping PE regions, duplication rates, and overrepresented
+    sequences — all determined simultaneously from a single pass.
+  constraints: Adapter sequences exist only in read tails; only one adapter type is
+    assumed per dataset; dominant-child threshold for tree extension is > 90%; base
+    correction requires quality imbalance (one > Q30, other < Q15) with total mismatch
+    threshold T = 5; polyG trimming is chemistry-specific (two-color Illumina).
+  objective: Minimize wall-clock preprocessing time while maximizing accuracy of quality
+    profiling, adapter trimming, duplication estimation, and overrepresented sequence
+    detection in a single integrated pass.
+  regime: Large-scale clinical sequencing datasets (billions of bases, e.g., 9316
+    M bases paired-end ctDNA) where I/O bandwidth and single-threaded interpretation
+    overhead dominate runtime.
+  invariants: Per-cycle quality profiles and base content statistics are additive
+    across thread-local contexts; k-mer frequency distributions are sampling-invariant;
+    duplication keys (first 12 bp of read1, first 32 bp of read2) are deterministic
+    functions of read content.
 failed_attempts:
-- approach: Chained pipeline of FASTQC → Cutadapt → Trimmomatic (separate tools per operation)
+- approach: Chained pipeline of FASTQC → Cutadapt → Trimmomatic (separate tools per
+    operation)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Each tool independently re-read and re-parsed the same FASTQ file, making preprocessing
-    slow and I/O inefficient; the redundant disk reads compounded latency linearly with the number of
-    tools in the chain.
+  why_it_failed: Each tool independently re-read and re-parsed the same FASTQ file,
+    making preprocessing slow and I/O inefficient; the redundant disk reads compounded
+    latency linearly with the number of tools in the chain.
   span: s:006
 - approach: AfterQC (Python-based all-in-one single-scan tool)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: AfterQC integrated all operations into one tool with a single scan, but because it was
-    developed in Python it was relatively slow and overly time-consuming when processing large FASTQ files,
-    unable to match compiled-language throughput.
+  why_it_failed: AfterQC integrated all operations into one tool with a single scan,
+    but because it was developed in Python it was relatively slow and overly time-consuming
+    when processing large FASTQ files, unable to match compiled-language throughput.
   span: s:006
 - approach: SOAPnuke (MapReduce on Hadoop for distributed preprocessing)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: SOAPnuke used MapReduce on Hadoop for parallelism but still could not match single-threaded
-    C++ performance, indicating that distributed overhead exceeded the gains from parallelization for
-    this workload.
+  why_it_failed: SOAPnuke used MapReduce on Hadoop for parallelism but still could
+    not match single-threaded C++ performance, indicating that distributed overhead
+    exceeded the gains from parallelization for this workload.
   span: s:005
 - approach: General high-level language tools (Python/Java) with limited multi-threading
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Most existing tools were built in high-level languages like Python and Java with limited
-    multi-threading support, making them inherently slow on large datasets regardless of algorithmic sophistication.
+  why_it_failed: Most existing tools were built in high-level languages like Python
+    and Java with limited multi-threading support, making them inherently slow on
+    large datasets regardless of algorithmic sophistication.
   span: s:001
 operator_interface:
   requires:
-  - Input records must be sequentially streamable in fixed-size batches (batch size N configurable)
-  - Each record must carry a per-element quality or confidence score enabling threshold-based decisions
-  - For paired-element mode, elements must be index-aligned so that overlap regions can be identified
-  - For tree-based extension, a dominant-child frequency threshold (e.g., >90%) must be specified a priori
+  - Input records must be sequentially streamable in fixed-size batches (batch size
+    N configurable)
+  - Each record must carry a per-element quality or confidence score enabling threshold-based
+    decisions
+  - For paired-element mode, elements must be index-aligned so that overlap regions
+    can be identified
+  - For tree-based extension, a dominant-child frequency threshold (e.g., >90%) must
+    be specified a priori
   produces:
-  - A single-pass cleaned output stream with quality profiles, adapter-trimmed reads, filtered reads,
-    and duplication estimates all computed in one traversal
-  - Per-cycle quality and base-content statistics merged from all thread-local contexts into a global
-    summary
-  - Paired-element duplication estimates using composite keys rather than per-element keys, reducing overestimation
+  - A single-pass cleaned output stream with quality profiles, adapter-trimmed reads,
+    filtered reads, and duplication estimates all computed in one traversal
+  - Per-cycle quality and base-content statistics merged from all thread-local contexts
+    into a global summary
+  - Paired-element duplication estimates using composite keys rather than per-element
+    keys, reducing overestimation
   conflicts_with:
-  - When multiple distinct adapter sequences coexist in the same dataset, the single-adapter tree assumption
-    fails
-  - When adapter sequences appear internally (not only at read tails), tail-only trimming logic misidentifies
-    or misses them
-  - When element quality scores are absent or uniformly high, the imbalanced-quality correction rule (one
-    >Q_high, one <Q_low) never triggers, disabling base correction
-  - When library depth is so extreme that the direct-address array (size 2^k) saturates, duplication counts
-    become unreliable
+  - When multiple distinct adapter sequences coexist in the same dataset, the single-adapter
+    tree assumption fails
+  - When adapter sequences appear internally (not only at read tails), tail-only trimming
+    logic misidentifies or misses them
+  - When element quality scores are absent or uniformly high, the imbalanced-quality
+    correction rule (one >Q_high, one <Q_low) never triggers, disabling base correction
+  - When library depth is so extreme that the direct-address array (size 2^k) saturates,
+    duplication counts become unreliable
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Multiple independent filtering, correction, and profiling operations on a sequential
-    data stream are collapsed into a single-pass operator that partitions the stream into batches, assigns
-    each batch to an isolated local context, executes all operations within that context, and merges contexts
-    after processing — eliminating repeated I/O and enabling embarrassingly parallel execution.
+  abstract_form: 'Multiple independent filtering, correction, and profiling operations
+    on a sequential data stream are collapsed into a single-pass operator that partitions
+    the stream into batches, assigns each batch to an isolated local context, executes
+    all operations within that context, and merges contexts after processing — eliminating
+    repeated I/O and enabling embarrassingly parallel execution.
 
     '
-  before_state: 'A sequential data stream requiring M distinct operations (quality profiling, adapter
-    removal, filtering, correction, duplication estimation), where each operation is implemented as a
-    separate tool that independently reads, parses, and writes the entire stream, and where each tool
-    runs in a high-level language with limited parallelism.
+  before_state: 'A sequential data stream requiring M distinct operations (quality
+    profiling, adapter removal, filtering, correction, duplication estimation), where
+    each operation is implemented as a separate tool that independently reads, parses,
+    and writes the entire stream, and where each tool runs in a high-level language
+    with limited parallelism.
 
     '
-  obstacle: 'The architectural bottleneck of repeated full-stream I/O across M chained tools, compounded
-    by single-threaded or limited-thread execution in high-level languages, makes total preprocessing
-    time scale as O(M × |stream|) in both I/O and wall-clock time, rendering large-scale or cloud-parallel
-    pipelines impractical.
+  obstacle: 'The architectural bottleneck of repeated full-stream I/O across M chained
+    tools, compounded by single-threaded or limited-thread execution in high-level
+    languages, makes total preprocessing time scale as O(M × |stream|) in both I/O
+    and wall-clock time, rendering large-scale or cloud-parallel pipelines impractical.
 
     '
-  transformation: '(1) Partition the input stream into fixed-size batches of N elements. (2) Assign each
-    batch to one thread with a thread-local context that accumulates all per-element statistics and intermediate
-    results. (3) Within each context, execute all M operations sequentially on the batch without re-reading
-    the stream. (4) After all batches are processed, merge all thread-local contexts into a single global
-    context via associative aggregation (summing counts, combining profiles). (5) For paired-element data,
-    use composite keys (prefix of element-1 + prefix of element-2) in a direct-address array of size 2^k
-    for duplication estimation, replacing hash-table-based per-element counting.
+  transformation: '(1) Partition the input stream into fixed-size batches of N elements.
+    (2) Assign each batch to one thread with a thread-local context that accumulates
+    all per-element statistics and intermediate results. (3) Within each context,
+    execute all M operations sequentially on the batch without re-reading the stream.
+    (4) After all batches are processed, merge all thread-local contexts into a single
+    global context via associative aggregation (summing counts, combining profiles).
+    (5) For paired-element data, use composite keys (prefix of element-1 + prefix
+    of element-2) in a direct-address array of size 2^k for duplication estimation,
+    replacing hash-table-based per-element counting.
 
     '
-  invariant_exploited: 'Associativity and commutativity of the per-element statistics aggregation: each
-    thread''s local context computes partial sums/counts that can be merged in any order, enabling embarrassingly
-    parallel decomposition without synchronization during the main pass. Additionally, the assumption
-    that adapter sequences occupy only terminal positions of reads allows a tree-based extension algorithm
-    with a dominant-child frequency threshold to identify adapters without exhaustive sequence matching.
+  invariant_exploited: 'Associativity and commutativity of the per-element statistics
+    aggregation: each thread''s local context computes partial sums/counts that can
+    be merged in any order, enabling embarrassingly parallel decomposition without
+    synchronization during the main pass. Additionally, the assumption that adapter
+    sequences occupy only terminal positions of reads allows a tree-based extension
+    algorithm with a dominant-child frequency threshold to identify adapters without
+    exhaustive sequence matching.
 
     '
-  cost_paid: '(1) Memory cost of maintaining per-thread contexts (quality profiles, base counts, k-mer
-    tables, adapter trees) for all active threads simultaneously. (2) A fixed direct-address array of
-    size 2^k (e.g., 2^24 entries) for duplication estimation, which may saturate for extremely deep libraries.
-    (3) The tree-based adapter detection assumes a single adapter type and tail-only placement, sacrificing
-    generality for speed. (4) The dominant-child threshold (e.g., 90%) is a heuristic cutoff that may
-    reject valid adapters with heterogeneous tails or accept spurious ones in low-complexity regions.
+  cost_paid: '(1) Memory cost of maintaining per-thread contexts (quality profiles,
+    base counts, k-mer tables, adapter trees) for all active threads simultaneously.
+    (2) A fixed direct-address array of size 2^k (e.g., 2^24 entries) for duplication
+    estimation, which may saturate for extremely deep libraries. (3) The tree-based
+    adapter detection assumes a single adapter type and tail-only placement, sacrificing
+    generality for speed. (4) The dominant-child threshold (e.g., 90%) is a heuristic
+    cutoff that may reject valid adapters with heterogeneous tails or accept spurious
+    ones in low-complexity regions.
 
     '
   preconditions:
-  - Input stream must be sequentially readable and partitionable into fixed-size batches without random
-    access
-  - All M operations must be composable within a single per-element processing function (no operation
-    requires global pre-scan of the full stream before per-element decisions)
-  - For paired-element correction, overlapping regions between paired elements must be identifiable from
-    element lengths and quality scores
-  - For direct-address duplication estimation, composite keys must be derivable from a bounded-length
-    prefix of each element pair
+  - Input stream must be sequentially readable and partitionable into fixed-size batches
+    without random access
+  - All M operations must be composable within a single per-element processing function
+    (no operation requires global pre-scan of the full stream before per-element decisions)
+  - For paired-element correction, overlapping regions between paired elements must
+    be identifiable from element lengths and quality scores
+  - For direct-address duplication estimation, composite keys must be derivable from
+    a bounded-length prefix of each element pair
   failure_modes:
-  - If multiple distinct adapter sequences coexist, the single-tree extension produces incorrect or incomplete
-    adapter models
-  - If adapter sequences appear internally within reads (not at tails), tail-only trimming logic fails
-    to detect or remove them
-  - If the direct-address array size 2^k is too small relative to library complexity, hash collisions
-    cause duplication overestimation
-  - If the dominant-child threshold is set too high, genuine adapters with noisy or variable tails are
-    rejected; if too low, spurious k-mer seeds are extended into false adapters
-  - If quality scores are uniformly high or absent, the imbalanced-quality correction rule never fires,
-    silently disabling base correction without warning
+  - If multiple distinct adapter sequences coexist, the single-tree extension produces
+    incorrect or incomplete adapter models
+  - If adapter sequences appear internally within reads (not at tails), tail-only
+    trimming logic fails to detect or remove them
+  - If the direct-address array size 2^k is too small relative to library complexity,
+    hash collisions cause duplication overestimation
+  - If the dominant-child threshold is set too high, genuine adapters with noisy or
+    variable tails are rejected; if too low, spurious k-mer seeds are extended into
+    false adapters
+  - If quality scores are uniformly high or absent, the imbalanced-quality correction
+    rule never fires, silently disabling base correction without warning
 sources:
 - id: PMC-6129281
   title: 'fastp: an ultra-fast all-in-one FASTQ preprocessor'
@@ -205,6 +229,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

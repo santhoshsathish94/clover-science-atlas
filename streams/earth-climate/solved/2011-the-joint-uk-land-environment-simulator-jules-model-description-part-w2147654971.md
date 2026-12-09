@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2147654971
 kind: solved_problem
-title: 'The Joint UK Land Environment Simulator (JULES), model description – Part 1: Energy and water
-  fluxes'
+title: 'The Joint UK Land Environment Simulator (JULES), model description – Part
+  1: Energy and water fluxes'
 year: 2011
 streams:
 - earth-climate
@@ -13,153 +13,173 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 4937193be812c469dbc012c8c4a1822bc42990297c29eed08563c671009b5519
-one_sentence_insight: JULES partitions each grid cell into up to nine independent surface tiles, each
-  running its own energy and water balance, then aggregates fluxes back to the atmosphere.
-the_trick: Each model grid cell is tiled into up to nine distinct surface types—five vegetated and four
-  non-vegetated—each carrying its own prognostic temperature, moisture, and snow state. Every tile solves
-  its surface energy balance and hydrology independently before fluxes are weighted by land fraction and
-  combined into a single grid-cell-mean output. This modular tile architecture lets heterogeneous surfaces
-  coexist within one grid cell without a single bulk temperature smearing them together.
-counterfactual: Without tiling, a single bulk surface temperature per grid cell would average away sub-grid
-  heterogeneity such as urban heat islands adjacent to forest canopies, degrading both weather forecast
-  skill and climate projections of land–atmosphere coupling.
+one_sentence_insight: JULES partitions each grid cell into up to nine independent
+  surface tiles, each running its own energy and water balance, then aggregates fluxes
+  back to the atmosphere.
+the_trick: Each model grid cell is tiled into up to nine distinct surface types—five
+  vegetated and four non-vegetated—each carrying its own prognostic temperature, moisture,
+  and snow state. Every tile solves its surface energy balance and hydrology independently
+  before fluxes are weighted by land fraction and combined into a single grid-cell-mean
+  output. This modular tile architecture lets heterogeneous surfaces coexist within
+  one grid cell without a single bulk temperature smearing them together.
+counterfactual: Without tiling, a single bulk surface temperature per grid cell would
+  average away sub-grid heterogeneity such as urban heat islands adjacent to forest
+  canopies, degrading both weather forecast skill and climate projections of land–atmosphere
+  coupling.
 enabling_conditions:
-- Modular physics framework with well-defined flux interfaces allowing independent tile computation
-- Selectable physics options for canopy radiation, albedo, urban morphology, snow layering, soil hydraulics,
-  and large-scale hydrology
-- Iterative surface energy balance solver closing sensible heat, latent heat, and ground heat fluxes simultaneously
-  per tile
-- Four-layer finite-difference soil column (0.1–2.0 m) shared across tiles for heat conduction and Richards
-  equation moisture transport
-- Ancillary soil and vegetation parameter tables (thermal conductivity, hydraulic conductivity, wilting
-  point, leaf area index) supplied per surface type
+- Modular physics framework with well-defined flux interfaces allowing independent
+  tile computation
+- Selectable physics options for canopy radiation, albedo, urban morphology, snow
+  layering, soil hydraulics, and large-scale hydrology
+- Iterative surface energy balance solver closing sensible heat, latent heat, and
+  ground heat fluxes simultaneously per tile
+- Four-layer finite-difference soil column (0.1–2.0 m) shared across tiles for heat
+  conduction and Richards equation moisture transport
+- Ancillary soil and vegetation parameter tables (thermal conductivity, hydraulic
+  conductivity, wilting point, leaf area index) supplied per surface type
 problem_structure:
-  objects: Up to nine surface tiles per grid cell, each with prognostic surface temperature, soil moisture
-    across four layers, canopy water interception, leaf area index, snow depth and grain size, and soil
-    carbon; ten meteorological forcing variables (downward shortwave and longwave radiation, rainfall,
-    snowfall, wind components, temperature, specific humidity, surface pressure).
-  unknown: Prognostic surface temperature T* per tile (solved iteratively), soil moisture and temperature
-    profiles across four layers, canopy water interception store, snow layer temperature and ice/liquid
-    water content, and resulting sensible heat, latent heat, and ground heat fluxes aggregated to the
-    grid-cell mean.
-  constraints: Surface energy balance must close simultaneously (H + E + G = net radiation); stomatal
-    conductance couples photosynthesis to latent heat flux; soil heat conduction uses apparent volumetric
-    heat capacity accounting for phase change; snow layers split at 20 cm and 30 cm depth thresholds;
-    soil hydraulics follow Brooks–Corey or van Genuchten parameterizations; urban physics uses MORUSES
-    resistance network for roof and canyon facets.
-  objective: Accurately partition incoming radiative and meteorological forcing into sensible heat, latent
-    heat, and ground heat fluxes at the land–atmosphere interface while maintaining physical consistency
-    across all tiles and soil layers, suitable for both operational weather prediction and long-term climate
-    simulation.
-  regime: Land-surface regime at the atmosphere–solid-Earth boundary, spanning from bare soil and short
-    grass to multi-layer snowpacks and urban canyons, driven by diurnal to multi-decadal meteorological
-    forcing at grid resolutions from ~1 km (convection-permitting NWP) to ~100 km (global climate models).
-  invariants: Surface energy balance closure (net radiation equals sum of sensible, latent, and ground
-    heat fluxes) per tile at every timestep; mass conservation of water across canopy interception, soil
-    layers, snow layers, and runoff; tile-level fluxes aggregate to grid-cell mean weighted by land fraction.
+  objects: Up to nine surface tiles per grid cell, each with prognostic surface temperature,
+    soil moisture across four layers, canopy water interception, leaf area index,
+    snow depth and grain size, and soil carbon; ten meteorological forcing variables
+    (downward shortwave and longwave radiation, rainfall, snowfall, wind components,
+    temperature, specific humidity, surface pressure).
+  unknown: Prognostic surface temperature T* per tile (solved iteratively), soil moisture
+    and temperature profiles across four layers, canopy water interception store,
+    snow layer temperature and ice/liquid water content, and resulting sensible heat,
+    latent heat, and ground heat fluxes aggregated to the grid-cell mean.
+  constraints: Surface energy balance must close simultaneously (H + E + G = net radiation);
+    stomatal conductance couples photosynthesis to latent heat flux; soil heat conduction
+    uses apparent volumetric heat capacity accounting for phase change; snow layers
+    split at 20 cm and 30 cm depth thresholds; soil hydraulics follow Brooks–Corey
+    or van Genuchten parameterizations; urban physics uses MORUSES resistance network
+    for roof and canyon facets.
+  objective: Accurately partition incoming radiative and meteorological forcing into
+    sensible heat, latent heat, and ground heat fluxes at the land–atmosphere interface
+    while maintaining physical consistency across all tiles and soil layers, suitable
+    for both operational weather prediction and long-term climate simulation.
+  regime: Land-surface regime at the atmosphere–solid-Earth boundary, spanning from
+    bare soil and short grass to multi-layer snowpacks and urban canyons, driven by
+    diurnal to multi-decadal meteorological forcing at grid resolutions from ~1 km
+    (convection-permitting NWP) to ~100 km (global climate models).
+  invariants: Surface energy balance closure (net radiation equals sum of sensible,
+    latent, and ground heat fluxes) per tile at every timestep; mass conservation
+    of water across canopy interception, soil layers, snow layers, and runoff; tile-level
+    fluxes aggregate to grid-cell mean weighted by land fraction.
 failed_attempts:
-- approach: Monolithic land surface schemes (predecessor MOSES and similar) without modular architecture
+- approach: Monolithic land surface schemes (predecessor MOSES and similar) without
+    modular architecture
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The predecessor MOSES model was not designed as a community model with extensible modular
-    architecture, so adding new physics such as multi-layer snow, spectral albedo, or urban canyon models
-    required entangling changes across the entire codebase, making it impossible to absorb the growing
-    diversity of land surface processes without prohibitive development cost.
+  why_it_failed: The predecessor MOSES model was not designed as a community model
+    with extensible modular architecture, so adding new physics such as multi-layer
+    snow, spectral albedo, or urban canyon models required entangling changes across
+    the entire codebase, making it impossible to absorb the growing diversity of land
+    surface processes without prohibitive development cost.
   span: s:017
 - approach: Single bulk surface temperature per grid cell (no tiling)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Representing sub-grid heterogeneity—different vegetation types, urban surfaces, and bare
-    soil within a single model grid cell—demanded a tile-based approach that could run multiple surface
-    energy balances in parallel, which a single bulk surface temperature could not provide without prohibitive
-    computational cost.
+  why_it_failed: Representing sub-grid heterogeneity—different vegetation types, urban
+    surfaces, and bare soil within a single model grid cell—demanded a tile-based
+    approach that could run multiple surface energy balances in parallel, which a
+    single bulk surface temperature could not provide without prohibitive computational
+    cost.
   span: s:009
 - approach: Nonlinear coupling of surface energy balance without modular separation
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The interplay between sensible heat flux, latent heat flux, and ground heat flux involves
-    nonlinear couplings between surface temperature, aerodynamic resistance, stomatal resistance, soil
-    thermal conductivity, and canopy radiative transfer that must close simultaneously, and without a
-    modular structure these couplings could not be isolated, tested, or calibrated independently.
+  why_it_failed: The interplay between sensible heat flux, latent heat flux, and ground
+    heat flux involves nonlinear couplings between surface temperature, aerodynamic
+    resistance, stomatal resistance, soil thermal conductivity, and canopy radiative
+    transfer that must close simultaneously, and without a modular structure these
+    couplings could not be isolated, tested, or calibrated independently.
   span: s:004
 operator_interface:
   requires:
-  - A heterogeneous domain decomposable into discrete sub-units, each with its own prognostic state variables
+  - A heterogeneous domain decomposable into discrete sub-units, each with its own
+    prognostic state variables
   - A set of external forcing inputs driving each sub-unit independently
-  - A well-defined aggregation rule (e.g., area-weighted averaging) to combine sub-unit outputs into a
-    single grid-level flux
-  - Coupled nonlinear subsystems (energy, moisture, momentum) that must close simultaneously at each sub-unit
+  - A well-defined aggregation rule (e.g., area-weighted averaging) to combine sub-unit
+    outputs into a single grid-level flux
+  - Coupled nonlinear subsystems (energy, moisture, momentum) that must close simultaneously
+    at each sub-unit
   produces:
-  - Grid-cell-mean fluxes (sensible heat, latent heat, radiative) obtained by weighted aggregation of
-    independently solved sub-unit balances
-  - Prognostic state variables per sub-unit (temperature, moisture, snow depth, etc.) evolved forward
-    in time
-  - A modular architecture where individual physics parameterizations can be swapped without entangling
-    others
+  - Grid-cell-mean fluxes (sensible heat, latent heat, radiative) obtained by weighted
+    aggregation of independently solved sub-unit balances
+  - Prognostic state variables per sub-unit (temperature, moisture, snow depth, etc.)
+    evolved forward in time
+  - A modular architecture where individual physics parameterizations can be swapped
+    without entangling others
   conflicts_with:
-  - Domains where sub-unit boundaries are ill-defined or continuously varying (tile decomposition breaks
-    down)
-  - Systems requiring full spatial continuity across sub-unit boundaries (tile independence assumption
-    violated)
-  - Regimes where the number of distinct sub-unit types is unbounded or dynamically emergent (fixed tile
-    count insufficient)
+  - Domains where sub-unit boundaries are ill-defined or continuously varying (tile
+    decomposition breaks down)
+  - Systems requiring full spatial continuity across sub-unit boundaries (tile independence
+    assumption violated)
+  - Regimes where the number of distinct sub-unit types is unbounded or dynamically
+    emergent (fixed tile count insufficient)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a heterogeneous domain into discrete sub-units, solve a coupled nonlinear
-    system independently on each sub-unit under shared external forcing, then aggregate sub-unit outputs
-    via weighted combination to produce a single effective output.
+  abstract_form: 'Partition a heterogeneous domain into discrete sub-units, solve
+    a coupled nonlinear system independently on each sub-unit under shared external
+    forcing, then aggregate sub-unit outputs via weighted combination to produce a
+    single effective output.
 
     '
-  before_state: 'A heterogeneous domain with sub-grid variability that must be represented as a single
-    effective state, forcing a monolithic coupled system where all physics options are entangled and sub-grid
-    heterogeneity is smeared into bulk averages.
+  before_state: 'A heterogeneous domain with sub-grid variability that must be represented
+    as a single effective state, forcing a monolithic coupled system where all physics
+    options are entangled and sub-grid heterogeneity is smeared into bulk averages.
 
     '
-  obstacle: 'The coupled nonlinear subsystems (energy balance, moisture transport, radiative transfer)
-    cannot be solved monolithically without either (a) smearing sub-grid heterogeneity into a single bulk
-    state, destroying resolution-critical variance, or (b) entangling all physics parameterizations into
-    a single codebase where adding or swapping one module requires rewriting the entire solver.
+  obstacle: 'The coupled nonlinear subsystems (energy balance, moisture transport,
+    radiative transfer) cannot be solved monolithically without either (a) smearing
+    sub-grid heterogeneity into a single bulk state, destroying resolution-critical
+    variance, or (b) entangling all physics parameterizations into a single codebase
+    where adding or swapping one module requires rewriting the entire solver.
 
     '
-  transformation: 'Decompose the domain into up to K discrete sub-units (tiles), each carrying its own
-    prognostic state vector. On each tile, solve the coupled nonlinear subsystem (e.g., iterative surface
-    temperature closure) independently under shared external forcing. Aggregate tile-level outputs via
-    area-weighted averaging to produce the grid-cell-mean flux. Each tile''s physics module is independently
+  transformation: 'Decompose the domain into up to K discrete sub-units (tiles), each
+    carrying its own prognostic state vector. On each tile, solve the coupled nonlinear
+    subsystem (e.g., iterative surface temperature closure) independently under shared
+    external forcing. Aggregate tile-level outputs via area-weighted averaging to
+    produce the grid-cell-mean flux. Each tile''s physics module is independently
     selectable from a menu of parameterizations.
 
     '
-  invariant_exploited: 'Additivity of fluxes over disjoint sub-domains: the grid-cell-mean flux equals
-    the area-weighted sum of tile-level fluxes, provided each tile conserves its own energy and moisture
-    budget locally. This additivity holds because the atmospheric forcing is shared and the sub-units
-    are spatially disjoint.
+  invariant_exploited: 'Additivity of fluxes over disjoint sub-domains: the grid-cell-mean
+    flux equals the area-weighted sum of tile-level fluxes, provided each tile conserves
+    its own energy and moisture budget locally. This additivity holds because the
+    atmospheric forcing is shared and the sub-units are spatially disjoint.
 
     '
-  cost_paid: 'Computational cost scales linearly with the number of tiles K per grid cell (each tile runs
-    its own iterative solver). The fixed tile count (K ≤ 9 in the default configuration) cannot represent
-    arbitrary sub-grid mosaics without adding new tile types. Sub-grid heterogeneity finer than the tile
-    resolution remains unresolved.
+  cost_paid: 'Computational cost scales linearly with the number of tiles K per grid
+    cell (each tile runs its own iterative solver). The fixed tile count (K ≤ 9 in
+    the default configuration) cannot represent arbitrary sub-grid mosaics without
+    adding new tile types. Sub-grid heterogeneity finer than the tile resolution remains
+    unresolved.
 
     '
   preconditions:
-  - The domain can be partitioned into a fixed, finite set of discrete sub-unit types with distinct physical
-    properties
-  - External forcing is uniform (or prescribed) across all sub-units within a grid cell
-  - Sub-units are spatially disjoint and exchange no direct momentum/mass with each other (only through
-    the shared atmosphere)
-  - A well-defined weighting (e.g., area fraction) exists for aggregating sub-unit outputs
+  - The domain can be partitioned into a fixed, finite set of discrete sub-unit types
+    with distinct physical properties
+  - External forcing is uniform (or prescribed) across all sub-units within a grid
+    cell
+  - Sub-units are spatially disjoint and exchange no direct momentum/mass with each
+    other (only through the shared atmosphere)
+  - A well-defined weighting (e.g., area fraction) exists for aggregating sub-unit
+    outputs
   failure_modes:
-  - Sub-grid heterogeneity at scales finer than the tile decomposition is lost (e.g., patchy land cover
-    within a single tile type)
-  - If sub-units are not truly independent (e.g., lateral subsurface flow between tiles), the independent-solve
-    assumption breaks and fluxes are misestimated
-  - Adding new sub-unit types requires extending the tile taxonomy, which may not scale to arbitrarily
-    complex landscapes
-  - Iterative closure on each tile may fail to converge under extreme forcing (e.g., very high or very
-    low surface temperatures), producing unphysical fluxes
+  - Sub-grid heterogeneity at scales finer than the tile decomposition is lost (e.g.,
+    patchy land cover within a single tile type)
+  - If sub-units are not truly independent (e.g., lateral subsurface flow between
+    tiles), the independent-solve assumption breaks and fluxes are misestimated
+  - Adding new sub-unit types requires extending the tile taxonomy, which may not
+    scale to arbitrarily complex landscapes
+  - Iterative closure on each tile may fail to converge under extreme forcing (e.g.,
+    very high or very low surface temperatures), producing unphysical fluxes
 sources:
 - id: W2147654971
-  title: 'The Joint UK Land Environment Simulator (JULES), model description – Part 1: Energy and water
-    fluxes'
+  title: 'The Joint UK Land Environment Simulator (JULES), model description – Part
+    1: Energy and water fluxes'
   url: https://doi.org/10.5194/gmd-4-677-2011
 solves:
 - P-the-joint-uk-land-environment-simulator-jules-model-desc
@@ -203,6 +223,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

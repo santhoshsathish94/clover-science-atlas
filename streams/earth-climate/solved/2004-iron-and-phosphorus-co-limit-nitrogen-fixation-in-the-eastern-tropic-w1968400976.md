@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W1968400976
 kind: solved_problem
-title: Iron and phosphorus co-limit nitrogen fixation in the eastern tropical North Atlantic
+title: Iron and phosphorus co-limit nitrogen fixation in the eastern tropical North
+  Atlantic
 year: 2004
 streams:
 - earth-climate
@@ -12,137 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: bb63443a6895b00780e0b4d0db747a95acfdd4a8ad010d78b6fcc563a0bf2a08
-one_sentence_insight: Nitrogen fixation in the eastern tropical North Atlantic is co-limited by both iron
-  and phosphorus, overturning the assumption that phosphorus alone is the ultimate limiting nutrient.
-the_trick: The authors ran trace-metal-clean addition bioassays with nutrients added individually and
-  in factorial combination—ammonium + nitrate, phosphate, FeCl₃, and Saharan dust—revealing that iron
-  addition was required to stimulate diazotrophy despite measured dissolved Fe concentrations (1.1–2.6
-  nmol L⁻¹) previously assumed sufficient. The key mechanism was that >99% of dissolved Fe in seawater
-  is complexed to ligands, making the bioavailable fraction far smaller than total concentration suggests,
-  so only direct bioassay could expose the true limitation.
-counterfactual: Without these controlled co-limitation bioassays, the geological-timescale hypothesis
-  that iron supply limits N₂ fixation—and therefore oceanic primary productivity—would have remained unconfirmed
-  by direct experimental evidence. Observational data alone had been interpreted both to confirm and refute
-  the iron-limitation hypothesis, leaving the question permanently unresolved.
+one_sentence_insight: Nitrogen fixation in the eastern tropical North Atlantic is
+  co-limited by both iron and phosphorus, overturning the assumption that phosphorus
+  alone is the ultimate limiting nutrient.
+the_trick: The authors ran trace-metal-clean addition bioassays with nutrients added
+  individually and in factorial combination—ammonium + nitrate, phosphate, FeCl₃,
+  and Saharan dust—revealing that iron addition was required to stimulate diazotrophy
+  despite measured dissolved Fe concentrations (1.1–2.6 nmol L⁻¹) previously assumed
+  sufficient. The key mechanism was that >99% of dissolved Fe in seawater is complexed
+  to ligands, making the bioavailable fraction far smaller than total concentration
+  suggests, so only direct bioassay could expose the true limitation.
+counterfactual: Without these controlled co-limitation bioassays, the geological-timescale
+  hypothesis that iron supply limits N₂ fixation—and therefore oceanic primary productivity—would
+  have remained unconfirmed by direct experimental evidence. Observational data alone
+  had been interpreted both to confirm and refute the iron-limitation hypothesis,
+  leaving the question permanently unresolved.
 enabling_conditions:
-- Strict trace-metal-clean protocol throughout collection, incubation, and analysis to prevent contamination
-  bias that would mask true Fe limitation.
-- Factorial addition design (nutrients alone and in combination) enabling isolation of individual and
-  synergistic nutrient effects on diazotroph activity.
-- Quantification of dust-derived P and Fe dissolution chemistry, revealing that more P than Fe is effectively
-  released as bioavailable nutrient from dust.
-- Multiple bioassay stations spanning 10°N to 4°N and 34°W to 18°W confirming spatial consistency of co-limitation
-  signal.
+- Strict trace-metal-clean protocol throughout collection, incubation, and analysis
+  to prevent contamination bias that would mask true Fe limitation.
+- Factorial addition design (nutrients alone and in combination) enabling isolation
+  of individual and synergistic nutrient effects on diazotroph activity.
+- Quantification of dust-derived P and Fe dissolution chemistry, revealing that more
+  P than Fe is effectively released as bioavailable nutrient from dust.
+- Multiple bioassay stations spanning 10°N to 4°N and 34°W to 18°W confirming spatial
+  consistency of co-limitation signal.
 problem_structure:
-  objects: Dissolved nutrient pools (NO₃⁻, PO₄³⁻, dissolved Fe) in surface seawater; diazotroph communities
-    (Trichodesmium, Katagnemene, Vibrio diazotrophicus); aeolian dust particles with measured P and Fe
-    content; organic ligand complexes binding >99% of dissolved Fe.
-  unknown: Which nutrient(s) limit the rate of N₂ fixation (diazotrophy) in the eastern tropical North
-    Atlantic, and what fraction of basin-scale N₂ fixation can be supported by dust-derived P and Fe.
-  constraints: Surface waters are severely depleted (NO₃ < 0.3 µmol L⁻¹, PO₄ < 0.03 µmol L⁻¹); >99% of
-    dissolved Fe is ligand-complexed and may not be immediately bioavailable; total dissolved Fe (1.1–2.6
-    nmol L⁻¹) was assumed sufficient but bioavailability is decoupled from total concentration.
-  objective: Identify the limiting nutrient(s) for N₂ fixation via controlled bioassay, then scale dust-derived
-    nutrient release to basin-scale N₂ fixation capacity using Redfield stoichiometry.
-  regime: Oligotrophic subtropical gyre surface ocean; nanomolar Fe and sub-micromolar P concentrations;
-    aeolian dust deposition regime with seasonal and spatial variability in dust load.
-  invariants: Redfield N:P ratio of 16:1 governs stoichiometric coupling of N₂ fixation to P supply; aeolian
-    Fe transport to the North Atlantic is approximately 6.2 Tg Fe yr⁻¹ (1.1 × 10¹¹ mol Fe yr⁻¹); atmospheric
-    P deposition is approximately 0.19 Tg P yr⁻¹ (6.1 × 10⁹ mol P yr⁻¹).
+  objects: Dissolved nutrient pools (NO₃⁻, PO₄³⁻, dissolved Fe) in surface seawater;
+    diazotroph communities (Trichodesmium, Katagnemene, Vibrio diazotrophicus); aeolian
+    dust particles with measured P and Fe content; organic ligand complexes binding
+    >99% of dissolved Fe.
+  unknown: Which nutrient(s) limit the rate of N₂ fixation (diazotrophy) in the eastern
+    tropical North Atlantic, and what fraction of basin-scale N₂ fixation can be supported
+    by dust-derived P and Fe.
+  constraints: Surface waters are severely depleted (NO₃ < 0.3 µmol L⁻¹, PO₄ < 0.03
+    µmol L⁻¹); >99% of dissolved Fe is ligand-complexed and may not be immediately
+    bioavailable; total dissolved Fe (1.1–2.6 nmol L⁻¹) was assumed sufficient but
+    bioavailability is decoupled from total concentration.
+  objective: Identify the limiting nutrient(s) for N₂ fixation via controlled bioassay,
+    then scale dust-derived nutrient release to basin-scale N₂ fixation capacity using
+    Redfield stoichiometry.
+  regime: Oligotrophic subtropical gyre surface ocean; nanomolar Fe and sub-micromolar
+    P concentrations; aeolian dust deposition regime with seasonal and spatial variability
+    in dust load.
+  invariants: Redfield N:P ratio of 16:1 governs stoichiometric coupling of N₂ fixation
+    to P supply; aeolian Fe transport to the North Atlantic is approximately 6.2 Tg
+    Fe yr⁻¹ (1.1 × 10¹¹ mol Fe yr⁻¹); atmospheric P deposition is approximately 0.19
+    Tg P yr⁻¹ (6.1 × 10⁹ mol P yr⁻¹).
 failed_attempts:
-- approach: Using total dissolved Fe concentration as a proxy for bioavailable Fe to assess whether Fe
-    limits diazotrophy.
+- approach: Using total dissolved Fe concentration as a proxy for bioavailable Fe
+    to assess whether Fe limits diazotrophy.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Total dissolved Fe concentration was assumed to be a poor index of bioavailability because
-    >99% of dissolved Fe is complexed to organic ligands, and complexed and colloidal Fe may not be immediately
-    available to phytoplankton, making the bioavailable fraction unmeasurable by bulk concentration alone.
+  why_it_failed: Total dissolved Fe concentration was assumed to be a poor index of
+    bioavailability because >99% of dissolved Fe is complexed to organic ligands,
+    and complexed and colloidal Fe may not be immediately available to phytoplankton,
+    making the bioavailable fraction unmeasurable by bulk concentration alone.
   span: s:003
-- approach: Relying on oceanographic observational correlations to confirm or refute the iron-limitation
-    hypothesis for N₂ fixation.
+- approach: Relying on oceanographic observational correlations to confirm or refute
+    the iron-limitation hypothesis for N₂ fixation.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Oceanographic observations were interpreted both to confirm and to refute the iron-limitation
-    hypothesis, meaning the observational data could not uniquely identify Fe limitation as the causal
-    factor due to confounding spatial and temporal variability in nutrient supply and community composition.
+  why_it_failed: Oceanographic observations were interpreted both to confirm and to
+    refute the iron-limitation hypothesis, meaning the observational data could not
+    uniquely identify Fe limitation as the causal factor due to confounding spatial
+    and temporal variability in nutrient supply and community composition.
   span: s:002
-- approach: Assuming that measured Fe concentrations (1.1–2.6 nmol L⁻¹) in the study area were in excess
-    of diazotroph iron requirements based on stoichiometric demand estimates.
+- approach: Assuming that measured Fe concentrations (1.1–2.6 nmol L⁻¹) in the study
+    area were in excess of diazotroph iron requirements based on stoichiometric demand
+    estimates.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: It was generally argued that Fe concentrations in the study area were in excess of diazotroph
-    requirements, but this reasoning conflated total dissolved Fe with bioavailable Fe, and temporal variation
-    in the chemical speciation of dissolved Fe meant that the biologically relevant fraction could be
-    vanishingly small even when total concentrations appeared adequate.
+  why_it_failed: It was generally argued that Fe concentrations in the study area
+    were in excess of diazotroph requirements, but this reasoning conflated total
+    dissolved Fe with bioavailable Fe, and temporal variation in the chemical speciation
+    of dissolved Fe meant that the biologically relevant fraction could be vanishingly
+    small even when total concentrations appeared adequate.
   span: s:003
 operator_interface:
   requires:
-  - A system with at least two candidate limiting factors whose individual pool concentrations appear
-    sufficient but whose bioavailable fractions are uncertain
-  - A controlled environment (or quasi-controlled setting) where exogenous factors can be added in factorial
-    combination while background contamination is eliminated
-  - A measurable output response (e.g., growth rate, fixation rate) that responds to the limiting factor(s)
+  - A system with at least two candidate limiting factors whose individual pool concentrations
+    appear sufficient but whose bioavailable fractions are uncertain
+  - A controlled environment (or quasi-controlled setting) where exogenous factors
+    can be added in factorial combination while background contamination is eliminated
+  - A measurable output response (e.g., growth rate, fixation rate) that responds
+    to the limiting factor(s)
   produces:
-  - Identification of which factors are truly limiting (i.e., whose addition alone or in combination produces
-    a response)
+  - Identification of which factors are truly limiting (i.e., whose addition alone
+    or in combination produces a response)
   - Quantitative stoichiometric scaling from local bioassay to basin-scale flux estimates
   conflicts_with:
-  - Systems where the limiting factor cannot be added exogenously without triggering uncontrolled secondary
-    responses
-  - Systems where contamination cannot be eliminated and the contaminant is itself a candidate limiting
-    factor
+  - Systems where the limiting factor cannot be added exogenously without triggering
+    uncontrolled secondary responses
+  - Systems where contamination cannot be eliminated and the contaminant is itself
+    a candidate limiting factor
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Systematically add candidate limiting factors individually and in factorial combination
-    to a controlled system while eliminating confounding contamination, thereby isolating which factors
-    are causally limiting from those that merely correlate.
+  abstract_form: 'Systematically add candidate limiting factors individually and in
+    factorial combination to a controlled system while eliminating confounding contamination,
+    thereby isolating which factors are causally limiting from those that merely correlate.
 
     '
-  before_state: 'A system exhibiting a putative limiting factor whose total measured pool concentration
-    appears sufficient, yet whose actual bioavailable fraction is unknown; observational data alone yield
-    contradictory evidence about whether the factor is truly limiting.
+  before_state: 'A system exhibiting a putative limiting factor whose total measured
+    pool concentration appears sufficient, yet whose actual bioavailable fraction
+    is unknown; observational data alone yield contradictory evidence about whether
+    the factor is truly limiting.
 
     '
-  obstacle: 'The total concentration of a candidate factor is a poor proxy for its bioavailable fraction
-    because >99% may be sequestered in non-bioavailable complexes; observational correlations cannot distinguish
-    true limitation from spurious co-variation, leading to contradictory conclusions.
+  obstacle: 'The total concentration of a candidate factor is a poor proxy for its
+    bioavailable fraction because >99% may be sequestered in non-bioavailable complexes;
+    observational correlations cannot distinguish true limitation from spurious co-variation,
+    leading to contradictory conclusions.
 
     '
-  transformation: 'Apply a strict contamination-elimination protocol to the experimental environment,
-    then add each candidate factor (and their combinations) at controlled concentrations in a factorial
-    design; measure the system response to each treatment to identify which factors, when added, produce
-    a significant response—thereby revealing true co-limitation structure.
+  transformation: 'Apply a strict contamination-elimination protocol to the experimental
+    environment, then add each candidate factor (and their combinations) at controlled
+    concentrations in a factorial design; measure the system response to each treatment
+    to identify which factors, when added, produce a significant response—thereby
+    revealing true co-limitation structure.
 
     '
-  invariant_exploited: 'The additivity (or non-additivity) of factor effects in a factorial design: if
-    two factors are independently limiting, their combined addition should produce a super-additive response
-    relative to either alone, revealing co-limitation that single-factor additions cannot detect.
+  invariant_exploited: 'The additivity (or non-additivity) of factor effects in a
+    factorial design: if two factors are independently limiting, their combined addition
+    should produce a super-additive response relative to either alone, revealing co-limitation
+    that single-factor additions cannot detect.
 
     '
-  cost_paid: 'Requires rigorous contamination control infrastructure (clean protocols, acid-washed vessels,
-    clean-air hoods); results are spatially and temporally localized to the sampling conditions; scaling
-    from local bioassay to basin-scale flux requires additional stoichiometric assumptions and deposition-rate
-    estimates with considerable uncertainty (1.5–3× range).
+  cost_paid: 'Requires rigorous contamination control infrastructure (clean protocols,
+    acid-washed vessels, clean-air hoods); results are spatially and temporally localized
+    to the sampling conditions; scaling from local bioassay to basin-scale flux requires
+    additional stoichiometric assumptions and deposition-rate estimates with considerable
+    uncertainty (1.5–3× range).
 
     '
   preconditions:
-  - Candidate limiting factors can be identified and added exogenously at controlled concentrations
-  - A contamination-elimination protocol can be implemented to prevent spurious factor introduction
-  - The system response is measurable and responds to the candidate factors within the experimental timeframe
-  - Background concentrations of all candidate factors are characterized to establish baseline depletion
-    state
+  - Candidate limiting factors can be identified and added exogenously at controlled
+    concentrations
+  - A contamination-elimination protocol can be implemented to prevent spurious factor
+    introduction
+  - The system response is measurable and responds to the candidate factors within
+    the experimental timeframe
+  - Background concentrations of all candidate factors are characterized to establish
+    baseline depletion state
   failure_modes:
-  - If the contamination-elimination protocol is incomplete, added factors may be confounded by uncontrolled
-    background levels, producing false negatives
-  - If the system has strong temporal variability in factor speciation (e.g., chemical complexation changes
-    over time), bioassay results may not generalize beyond the sampling window
-  - Factorial additivity assumption breaks if factors interact through unmeasured pathways (e.g., one
-    factor's limitation is relieved by a metabolic substitution for another)
-  - Basin-scale extrapolation fails if deposition rates, dust solubility, or stoichiometric ratios differ
-    substantially from local measurements
+  - If the contamination-elimination protocol is incomplete, added factors may be
+    confounded by uncontrolled background levels, producing false negatives
+  - If the system has strong temporal variability in factor speciation (e.g., chemical
+    complexation changes over time), bioassay results may not generalize beyond the
+    sampling window
+  - Factorial additivity assumption breaks if factors interact through unmeasured
+    pathways (e.g., one factor's limitation is relieved by a metabolic substitution
+    for another)
+  - Basin-scale extrapolation fails if deposition rates, dust solubility, or stoichiometric
+    ratios differ substantially from local measurements
 sources:
 - id: W1968400976
-  title: Iron and phosphorus co-limit nitrogen fixation in the eastern tropical North Atlantic
+  title: Iron and phosphorus co-limit nitrogen fixation in the eastern tropical North
+    Atlantic
   url: https://doi.org/10.1038/nature02550
 solves:
 - P-iron-and-phosphorus-co-limit-nitrogen-fixation-in-the-ea
@@ -185,6 +211,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

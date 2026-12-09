@@ -12,136 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 5611f484c065c15e4280168a001c7a4f75dfe7c4eccadd971e9b27ba80b090b7
-one_sentence_insight: The sandpile group of a random graph with its canonical duality pairing follows
-  a distribution inversely proportional to the group order times the automorphism group size, resolving
-  a 2015 conjecture.
-the_trick: The author shifts from working with pairings on the sandpile group itself to a category whose
-  objects carry symmetric pairings on the Pontryagin dual, because the transpose of a homomorphism naturally
-  pushes pairings forward on duals. This reformulation breaks the inherent dependency between the surjection
-  condition and the pairing-preservation condition, allowing the two constraint systems to be handled
+one_sentence_insight: The sandpile group of a random graph with its canonical duality
+  pairing follows a distribution inversely proportional to the group order times the
+  automorphism group size, resolving a 2015 conjecture.
+the_trick: The author shifts from working with pairings on the sandpile group itself
+  to a category whose objects carry symmetric pairings on the Pontryagin dual, because
+  the transpose of a homomorphism naturally pushes pairings forward on duals. This
+  reformulation breaks the inherent dependency between the surjection condition and
+  the pairing-preservation condition, allowing the two constraint systems to be handled
   independently via a lift to a larger group.
-counterfactual: Without working on duals, the pairing-preservation equations are not even well-defined
-  unless the surjection condition already holds, creating an inseparable dependency that blocks the linear-algebra
-  counting. Prior methods could handle the single surjection constraint but had no framework for the second,
-  far more entangled pairing constraint.
+counterfactual: Without working on duals, the pairing-preservation equations are not
+  even well-defined unless the surjection condition already holds, creating an inseparable
+  dependency that blocks the linear-algebra counting. Prior methods could handle the
+  single surjection constraint but had no framework for the second, far more entangled
+  pairing constraint.
 enabling_conditions:
-- The Pontryagin dual of a finite abelian group carries a canonical symmetric pairing induced by any symmetric
-  integral matrix, making dual-side pairings natural and functorial.
-- The transpose of a homomorphism pushes pairings forward, giving a clean categorical framework where
-  morphisms respect pairing structure.
-- The Sawin-Wood diamond-category uniqueness theorem handles moment sequences that grow too fast for classical
-  probabilistic uniqueness arguments.
-- Random graph Laplacians have entries with sufficient randomness modulo each prime, satisfying the non-concentration
-  condition needed for linear-algebra counting.
+- The Pontryagin dual of a finite abelian group carries a canonical symmetric pairing
+  induced by any symmetric integral matrix, making dual-side pairings natural and
+  functorial.
+- The transpose of a homomorphism pushes pairings forward, giving a clean categorical
+  framework where morphisms respect pairing structure.
+- The Sawin-Wood diamond-category uniqueness theorem handles moment sequences that
+  grow too fast for classical probabilistic uniqueness arguments.
+- Random graph Laplacians have entries with sufficient randomness modulo each prime,
+  satisfying the non-concentration condition needed for linear-algebra counting.
 problem_structure:
-  objects: Finite abelian groups equipped with perfect symmetric bilinear pairings, viewed as objects
-    in a category where morphisms are homomorphisms pushing pairings forward via transposition. The primary
-    instances are sandpile groups of connected graphs with their canonical duality pairings.
-  unknown: The probability distribution of the isomorphism class of the sandpile group together with its
-    pairing for an Erdős-Rényi random graph G(n,q) as n approaches infinity, specifically the limiting
-    probability that a given finite abelian p-group with pairing appears as the Sylow p-part.
-  constraints: The sandpile group is defined as Z^n modulo the column space of the reduced Laplacian,
-    which is a rigid algebraic object determined by the graph. The pairing must be perfect and symmetric.
-    The distribution must be independent of edge probability q (universality). Moments must satisfy the
-    growth conditions required by the diamond-category uniqueness theorem.
-  objective: Prove that the limiting probability of a finite abelian p-group G with pairing delta appearing
-    as the Sylow p-part equals (1 / (|G| * |Aut(G,delta)|)) times a normalization constant, matching a
-    Cohen-Lenstra-like but distinct distribution.
-  regime: Large-graph asymptotic regime where the number of vertices n approaches infinity with fixed
-    edge probability q, and the p-Sylow structure is analyzed prime by prime.
-  invariants: The order of the sandpile group equals the number of spanning trees. The duality pairing
-    on the sandpile group is canonical and perfect. The final distribution is independent of q. The symmetric
-    square and wedge square structures of the target group are determined by its type partition.
+  objects: Finite abelian groups equipped with perfect symmetric bilinear pairings,
+    viewed as objects in a category where morphisms are homomorphisms pushing pairings
+    forward via transposition. The primary instances are sandpile groups of connected
+    graphs with their canonical duality pairings.
+  unknown: The probability distribution of the isomorphism class of the sandpile group
+    together with its pairing for an Erdős-Rényi random graph G(n,q) as n approaches
+    infinity, specifically the limiting probability that a given finite abelian p-group
+    with pairing appears as the Sylow p-part.
+  constraints: The sandpile group is defined as Z^n modulo the column space of the
+    reduced Laplacian, which is a rigid algebraic object determined by the graph.
+    The pairing must be perfect and symmetric. The distribution must be independent
+    of edge probability q (universality). Moments must satisfy the growth conditions
+    required by the diamond-category uniqueness theorem.
+  objective: Prove that the limiting probability of a finite abelian p-group G with
+    pairing delta appearing as the Sylow p-part equals (1 / (|G| * |Aut(G,delta)|))
+    times a normalization constant, matching a Cohen-Lenstra-like but distinct distribution.
+  regime: Large-graph asymptotic regime where the number of vertices n approaches
+    infinity with fixed edge probability q, and the p-Sylow structure is analyzed
+    prime by prime.
+  invariants: The order of the sandpile group equals the number of spanning trees.
+    The duality pairing on the sandpile group is canonical and perfect. The final
+    distribution is independent of q. The symmetric square and wedge square structures
+    of the target group are determined by its type partition.
 failed_attempts:
 - approach: Wood's moment method extended to handle pairing data
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Wood's original method checked a single linear condition (FL = 0) to verify whether a
-    surjection descends to the sandpile group. Adding pairing data introduces a second condition (FLF^t
-    equals a fixed symmetric homomorphism) that is not even well-defined unless the first condition holds,
-    creating an inherent dependency between the two constraint systems that causes the equation count
-    to blow up combinatorially.
+  why_it_failed: Wood's original method checked a single linear condition (FL = 0)
+    to verify whether a surjection descends to the sandpile group. Adding pairing
+    data introduces a second condition (FLF^t equals a fixed symmetric homomorphism)
+    that is not even well-defined unless the first condition holds, creating an inherent
+    dependency between the two constraint systems that causes the equation count to
+    blow up combinatorially.
   span: s:022
 - approach: Classical probabilistic uniqueness arguments for moment convergence
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The moments computed for the paired sandpile group grow too quickly for classical probabilistic
-    uniqueness theorems to identify a unique limiting distribution, requiring the more powerful diamond-category
-    framework of Sawin and Wood to close the argument.
+  why_it_failed: The moments computed for the paired sandpile group grow too quickly
+    for classical probabilistic uniqueness theorems to identify a unique limiting
+    distribution, requiring the more powerful diamond-category framework of Sawin
+    and Wood to close the argument.
   span: s:005
 - approach: Working with pairings directly on the sandpile group rather than its dual
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: It was not immediately clear which category to work in or whether to place pairings on
-    the sandpile group or its dual; the natural functorial behavior of pairings under homomorphisms only
-    works cleanly on the Pontryagin dual side via transposition, making the group-side formulation a bottleneck
-    for categorical reasoning.
+  why_it_failed: It was not immediately clear which category to work in or whether
+    to place pairings on the sandpile group or its dual; the natural functorial behavior
+    of pairings under homomorphisms only works cleanly on the Pontryagin dual side
+    via transposition, making the group-side formulation a bottleneck for categorical
+    reasoning.
   span: s:006
 operator_interface:
   requires:
-  - A finite abelian group-valued invariant equipped with a symmetric bilinear pairing on its Pontryagin
-    dual
-  - A random matrix model whose entries are sufficiently non-concentrated modulo each prime (anti-concentration
-    parameter α bounded away from zero)
-  - A moment framework (diamond category) whose uniqueness theorem can accommodate the growth rate of
-    the computed moments
+  - A finite abelian group-valued invariant equipped with a symmetric bilinear pairing
+    on its Pontryagin dual
+  - A random matrix model whose entries are sufficiently non-concentrated modulo each
+    prime (anti-concentration parameter α bounded away from zero)
+  - A moment framework (diamond category) whose uniqueness theorem can accommodate
+    the growth rate of the computed moments
   produces:
-  - A limiting probability distribution on isomorphism classes of paired finite abelian groups, with frequency
-    inversely proportional to |G|·|Aut(G, pairing)| times a universal Euler-product correction
-  - Exponentially decaying error bounds on each moment computation, uniform in the random-model parameter
+  - A limiting probability distribution on isomorphism classes of paired finite abelian
+    groups, with frequency inversely proportional to |G|·|Aut(G, pairing)| times a
+    universal Euler-product correction
+  - Exponentially decaying error bounds on each moment computation, uniform in the
+    random-model parameter
   conflicts_with:
-  - Random models where matrix entries are too concentrated modulo a prime (α → 0), breaking the linear-algebra
-    counting arguments
-  - Settings where moment growth exceeds the bounds of the diamond-category uniqueness theorem, preventing
-    distributional identification
+  - Random models where matrix entries are too concentrated modulo a prime (α → 0),
+    breaking the linear-algebra counting arguments
+  - Settings where moment growth exceeds the bounds of the diamond-category uniqueness
+    theorem, preventing distributional identification
 operator_card:
   operator_class: dimensional_lifting
-  abstract_form: 'Lift a coupled system of algebraic constraints into a larger ambient group where the
-    constraints decouple, compute moments of the resulting independent system, and project back to recover
-    a universal distribution on paired algebraic invariants.
+  abstract_form: 'Lift a coupled system of algebraic constraints into a larger ambient
+    group where the constraints decouple, compute moments of the resulting independent
+    system, and project back to recover a universal distribution on paired algebraic
+    invariants.
 
     '
-  before_state: 'A random algebraic object (e.g., cokernel of a random matrix) carries a secondary structure
-    (a symmetric pairing on its dual), creating two interdependent constraint systems: one linear condition
-    and one bilinear condition that is only well-defined when the linear condition already holds.
+  before_state: 'A random algebraic object (e.g., cokernel of a random matrix) carries
+    a secondary structure (a symmetric pairing on its dual), creating two interdependent
+    constraint systems: one linear condition and one bilinear condition that is only
+    well-defined when the linear condition already holds.
 
     '
-  obstacle: 'The bilinear constraint cannot be evaluated independently of the linear constraint, making
-    direct moment computation intractable; additionally, the presence of the pairing changes the target
-    distribution from a known form to one requiring a new category-theoretic uniqueness argument.
+  obstacle: 'The bilinear constraint cannot be evaluated independently of the linear
+    constraint, making direct moment computation intractable; additionally, the presence
+    of the pairing changes the target distribution from a known form to one requiring
+    a new category-theoretic uniqueness argument.
 
     '
-  transformation: 'Embed the target group into a larger ambient group H, reformulate both the linear and
-    bilinear constraints entirely within H so they become independent polynomial conditions on matrix
-    entries, classify solutions into "special" pairs contributing the main term and "non-special" pairs
-    contributing exponentially small error, then apply a diamond-category moment uniqueness theorem to
-    identify the limiting distribution.
+  transformation: 'Embed the target group into a larger ambient group H, reformulate
+    both the linear and bilinear constraints entirely within H so they become independent
+    polynomial conditions on matrix entries, classify solutions into "special" pairs
+    contributing the main term and "non-special" pairs contributing exponentially
+    small error, then apply a diamond-category moment uniqueness theorem to identify
+    the limiting distribution.
 
     '
-  invariant_exploited: 'The functoriality of Pontryagin duality: a homomorphism between groups naturally
-    induces a transpose map on their duals that pushes symmetric pairings forward, allowing the pairing
-    condition to be expressed as a matrix equation (FLF^t = fixed form) amenable to linear-algebraic counting.
+  invariant_exploited: 'The functoriality of Pontryagin duality: a homomorphism between
+    groups naturally induces a transpose map on their duals that pushes symmetric
+    pairings forward, allowing the pairing condition to be expressed as a matrix equation
+    (FLF^t = fixed form) amenable to linear-algebraic counting.
 
     '
-  cost_paid: 'Introduction of an auxiliary ambient group H increases the dimensionality of the counting
-    problem; the diamond-category uniqueness theorem is required instead of simpler classical moment methods,
-    adding categorical machinery overhead; the argument must handle the dependency of diagonal matrix
-    entries on off-diagonal ones via a direct-sum augmentation trick.
+  cost_paid: 'Introduction of an auxiliary ambient group H increases the dimensionality
+    of the counting problem; the diamond-category uniqueness theorem is required instead
+    of simpler classical moment methods, adding categorical machinery overhead; the
+    argument must handle the dependency of diagonal matrix entries on off-diagonal
+    ones via a direct-sum augmentation trick.
 
     '
   preconditions:
-  - The algebraic invariant must carry a symmetric bilinear pairing on its Pontryagin dual (or equivalently,
-    arise as the cokernel of a symmetric integral matrix)
-  - The random matrix model must satisfy an anti-concentration condition modulo every prime (entry distributions
-    bounded away from uniformity)
-  - The moment sequence must have growth rate compatible with a diamond-category uniqueness theorem
+  - The algebraic invariant must carry a symmetric bilinear pairing on its Pontryagin
+    dual (or equivalently, arise as the cokernel of a symmetric integral matrix)
+  - The random matrix model must satisfy an anti-concentration condition modulo every
+    prime (entry distributions bounded away from uniformity)
+  - The moment sequence must have growth rate compatible with a diamond-category uniqueness
+    theorem
   failure_modes:
-  - If the random model lacks sufficient anti-concentration modulo some prime, the linear-algebra counting
-    over that residue class degenerates and the moment computation fails
-  - If the secondary structure (pairing) is absent or degenerate, the lifted constraint system collapses
-    and the method reduces to a simpler problem it does not improve upon
-  - If moment growth exceeds the diamond-category bounds, the computed moments do not uniquely determine
-    a limiting distribution, leaving the distributional question open
+  - If the random model lacks sufficient anti-concentration modulo some prime, the
+    linear-algebra counting over that residue class degenerates and the moment computation
+    fails
+  - If the secondary structure (pairing) is absent or degenerate, the lifted constraint
+    system collapses and the method reduces to a simpler problem it does not improve
+    upon
+  - If moment growth exceeds the diamond-category bounds, the computed moments do
+    not uniquely determine a limiting distribution, leaving the distributional question
+    open
 sources:
 - id: ARXIV-2311.07078
   title: The Distribution of Sandpile Groups of Random Graphs with their Pairings
@@ -186,6 +209,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

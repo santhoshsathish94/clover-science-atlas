@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1805.10849
 kind: solved_problem
-title: Energy transport due to pressure diffusion enhanced by helicity and system rotation in inhomogeneous
-  turbulence
+title: Energy transport due to pressure diffusion enhanced by helicity and system
+  rotation in inhomogeneous turbulence
 year: 2018
 streams:
 - earth-climate
@@ -13,152 +13,176 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: e3dfb210ef6486639c478bfd1a0309e2a453d7664e32902b935e38957bb0a574
-one_sentence_insight: In rotating turbulence, turbulent energy is rapidly transported along the rotation
-  axis through a pressure-diffusion flux proportional to helicity and rotation rate, a mechanism absent
-  from conventional gradient-diffusion models.
-the_trick: Split the pressure field into a non-rotational part and a rotational part driven by the Coriolis
-  force, then model the rotational pressure–velocity correlation as proportional to the turbulent helicity,
-  the turbulent kinetic energy cubed over dissipation squared, and the system rotation rate. This connects
-  the otherwise invisible Coriolis effect—mediated entirely through pressure—to a closed algebraic expression
+one_sentence_insight: In rotating turbulence, turbulent energy is rapidly transported
+  along the rotation axis through a pressure-diffusion flux proportional to helicity
+  and rotation rate, a mechanism absent from conventional gradient-diffusion models.
+the_trick: Split the pressure field into a non-rotational part and a rotational part
+  driven by the Coriolis force, then model the rotational pressure–velocity correlation
+  as proportional to the turbulent helicity, the turbulent kinetic energy cubed over
+  dissipation squared, and the system rotation rate. This connects the otherwise invisible
+  Coriolis effect—mediated entirely through pressure—to a closed algebraic expression
   that can be inserted into any RANS energy-transport equation.
-counterfactual: Without the helicity-based rotational pressure model, the conventional gradient-diffusion
-  closure with eddy viscosity cannot reproduce the observed linear growth of the turbulent region width
-  under rotation, predicting only the non-rotating diffusive scaling. No single eddy-viscosity constant
-  can capture both rotating and non-rotating energy transport simultaneously.
+counterfactual: Without the helicity-based rotational pressure model, the conventional
+  gradient-diffusion closure with eddy viscosity cannot reproduce the observed linear
+  growth of the turbulent region width under rotation, predicting only the non-rotating
+  diffusive scaling. No single eddy-viscosity constant can capture both rotating and
+  non-rotating energy transport simultaneously.
 enabling_conditions:
-- System rotation aligned with the inhomogeneity axis so that helicity segregation along the axis is well-defined
-- Low-to-moderate Rossby number regime where rotational effects dominate but the flow remains in a near-equilibrium
-  cascade state
-- Turbulent helicity is nonzero and spatially segregated (negative on one side, positive on the other)
-  relative to the rotation axis
-- Access to DNS data at sufficient resolution (512^3) to validate the closure against first-principles
-  simulations
+- System rotation aligned with the inhomogeneity axis so that helicity segregation
+  along the axis is well-defined
+- Low-to-moderate Rossby number regime where rotational effects dominate but the flow
+  remains in a near-equilibrium cascade state
+- Turbulent helicity is nonzero and spatially segregated (negative on one side, positive
+  on the other) relative to the rotation axis
+- Access to DNS data at sufficient resolution (512^3) to validate the closure against
+  first-principles simulations
 problem_structure:
-  objects: Turbulent velocity field u', vorticity ω', pressure p decomposed into non-rotational p^N and
-    rotational p^Ω parts, turbulent kinetic energy K, dissipation rate ε, turbulent helicity H = ⟨u'_i
-    ω'_i⟩, system rotation rate Ω^F, and mean absolute vorticity Ω^A.
-  unknown: The rotational pressure–velocity correlation ⟨u'_i p^Ω'⟩ as a closed algebraic function of
-    K, ε, H, and Ω^F, suitable for insertion into a RANS energy-transport equation.
-  constraints: The Coriolis force performs no work on the fluid and therefore never enters the turbulent
-    kinetic energy budget directly; its influence is mediated entirely through the pressure field. The
-    Poisson equation ∇²p^Ω = 2ω_i Ω^F_i governs the rotational pressure component. One-dimensional inhomogeneity
-    along z with rotation aligned along z.
-  objective: Construct a RANS-compatible closure for the rotational energy flux that reproduces the observed
-    linear growth d ~ t of the turbulent region width under rotation, validated against DNS at moderate
-    Rossby numbers.
-  regime: Freely decaying inhomogeneous turbulence at Re = 400 with Rossby numbers from infinity (non-rotating)
-    down to 0.176, where neither gradient diffusion nor linear inviscid theory is adequate.
-  invariants: Total turbulent kinetic energy decays monotonically; helicity segregates antisymmetrically
-    about z = 0 under rotation (negative for z > 0, positive for z < 0); the ratio K³/ε² provides the
-    turbulent length scale in equilibrium cascade conditions.
+  objects: Turbulent velocity field u', vorticity ω', pressure p decomposed into non-rotational
+    p^N and rotational p^Ω parts, turbulent kinetic energy K, dissipation rate ε,
+    turbulent helicity H = ⟨u'_i ω'_i⟩, system rotation rate Ω^F, and mean absolute
+    vorticity Ω^A.
+  unknown: The rotational pressure–velocity correlation ⟨u'_i p^Ω'⟩ as a closed algebraic
+    function of K, ε, H, and Ω^F, suitable for insertion into a RANS energy-transport
+    equation.
+  constraints: The Coriolis force performs no work on the fluid and therefore never
+    enters the turbulent kinetic energy budget directly; its influence is mediated
+    entirely through the pressure field. The Poisson equation ∇²p^Ω = 2ω_i Ω^F_i governs
+    the rotational pressure component. One-dimensional inhomogeneity along z with
+    rotation aligned along z.
+  objective: Construct a RANS-compatible closure for the rotational energy flux that
+    reproduces the observed linear growth d ~ t of the turbulent region width under
+    rotation, validated against DNS at moderate Rossby numbers.
+  regime: Freely decaying inhomogeneous turbulence at Re = 400 with Rossby numbers
+    from infinity (non-rotating) down to 0.176, where neither gradient diffusion nor
+    linear inviscid theory is adequate.
+  invariants: Total turbulent kinetic energy decays monotonically; helicity segregates
+    antisymmetrically about z = 0 under rotation (negative for z > 0, positive for
+    z < 0); the ratio K³/ε² provides the turbulent length scale in equilibrium cascade
+    conditions.
 failed_attempts:
-- approach: Conventional gradient-diffusion RANS closure with eddy viscosity for all turbulent energy
-    flux terms
+- approach: Conventional gradient-diffusion RANS closure with eddy viscosity for all
+    turbulent energy flux terms
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The gradient-diffusion approximation models all energy flux as proportional to the local
-    gradient of K, which works for non-rotating inhomogeneous turbulence but fundamentally fails under
-    rotation because the energy flux profile departs from a simple gradient-diffusion shape and no single
-    eddy-viscosity constant can capture both rotating and non-rotating transport.
+  why_it_failed: The gradient-diffusion approximation models all energy flux as proportional
+    to the local gradient of K, which works for non-rotating inhomogeneous turbulence
+    but fundamentally fails under rotation because the energy flux profile departs
+    from a simple gradient-diffusion shape and no single eddy-viscosity constant can
+    capture both rotating and non-rotating transport.
   span: s:015
-- approach: Prior RANS studies focusing on rotation effects in the Reynolds stress via nonlinear eddy-viscosity
-    models
+- approach: Prior RANS studies focusing on rotation effects in the Reynolds stress
+    via nonlinear eddy-viscosity models
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These studies modified the Reynolds stress transport equations but left the turbulent
-    energy transport equation untouched, missing the critical insight that the Coriolis force's effect
-    on energy transport is mediated entirely through the rotational pressure component, which no existing
-    model connected to turbulent helicity.
+  why_it_failed: These studies modified the Reynolds stress transport equations but
+    left the turbulent energy transport equation untouched, missing the critical insight
+    that the Coriolis force's effect on energy transport is mediated entirely through
+    the rotational pressure component, which no existing model connected to turbulent
+    helicity.
   span: s:004
-- approach: Standard eddy-viscosity model with tuned constant (C_ν/σ_K = 0.22) for rotating cases
+- approach: Standard eddy-viscosity model with tuned constant (C_ν/σ_K = 0.22) for
+    rotating cases
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Even with a tuned constant more than twice the standard value, the conventional gradient-diffusion
-    model fails for rotating cases because the underlying physics—helicity-driven directional energy transport
-    along the rotation axis—is qualitatively different from gradient diffusion, confirming that no single
-    eddy-viscosity closure can bridge both regimes.
+  why_it_failed: Even with a tuned constant more than twice the standard value, the
+    conventional gradient-diffusion model fails for rotating cases because the underlying
+    physics—helicity-driven directional energy transport along the rotation axis—is
+    qualitatively different from gradient diffusion, confirming that no single eddy-viscosity
+    closure can bridge both regimes.
   span: s:030
 operator_interface:
   requires:
-  - A decomposable field whose source term splits into a non-rotational part and a symmetry-driven part
-    via a linear (Poisson-type) equation
+  - A decomposable field whose source term splits into a non-rotational part and a
+    symmetry-driven part via a linear (Poisson-type) equation
   - A measurable scalar chirality/helicity invariant of the fluctuation field
-  - A characteristic timescale ratio (energy-to-dissipation) providing a turbulent length scale
-  - A symmetry axis (rotation or mean-vorticity direction) along which anomalous transport is sought
+  - A characteristic timescale ratio (energy-to-dissipation) providing a turbulent
+    length scale
+  - A symmetry axis (rotation or mean-vorticity direction) along which anomalous transport
+    is sought
   produces:
-  - A directional flux term proportional to the product of helicity and symmetry-axis vector, scaled by
-    the turbulent length-scale ratio
-  - A dimensionless diagnostic number (helical Rossby number) quantifying the relative importance of the
-    new flux versus conventional gradient diffusion
+  - A directional flux term proportional to the product of helicity and symmetry-axis
+    vector, scaled by the turbulent length-scale ratio
+  - A dimensionless diagnostic number (helical Rossby number) quantifying the relative
+    importance of the new flux versus conventional gradient diffusion
   conflicts_with:
-  - Systems where the fluctuation field has negligible helicity (H ≈ 0), reducing the new flux to zero
-    and leaving only conventional diffusion
-  - Non-equilibrium regimes where the dissipation rate deviates from the cascade rate, invalidating the
-    length-scale ratio K³/ε²
-  - Very strong rotation (very low Rossby number) where linear inviscid theory supersedes the turbulent-closure
-    approach
+  - Systems where the fluctuation field has negligible helicity (H ≈ 0), reducing
+    the new flux to zero and leaving only conventional diffusion
+  - Non-equilibrium regimes where the dissipation rate deviates from the cascade rate,
+    invalidating the length-scale ratio K³/ε²
+  - Very strong rotation (very low Rossby number) where linear inviscid theory supersedes
+    the turbulent-closure approach
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Decompose a coupled field into a symmetry-driven component and a residual component
-    via a linear source-splitting equation, then model the cross-correlation of fluctuations with the
-    symmetry-driven component as proportional to a chirality invariant of the fluctuations times the symmetry-axis
-    vector, scaled by a characteristic timescale ratio.
+  abstract_form: 'Decompose a coupled field into a symmetry-driven component and a
+    residual component via a linear source-splitting equation, then model the cross-correlation
+    of fluctuations with the symmetry-driven component as proportional to a chirality
+    invariant of the fluctuations times the symmetry-axis vector, scaled by a characteristic
+    timescale ratio.
 
     '
-  before_state: 'A fluctuating field in a system with a broken symmetry (e.g., rotation), where the energy
-    transport equation contains an unclosed flux term driven by the symmetry-induced component of a coupled
-    auxiliary field, and where conventional gradient-diffusion closure assumes flux is proportional to
-    the local gradient of energy density.
+  before_state: 'A fluctuating field in a system with a broken symmetry (e.g., rotation),
+    where the energy transport equation contains an unclosed flux term driven by the
+    symmetry-induced component of a coupled auxiliary field, and where conventional
+    gradient-diffusion closure assumes flux is proportional to the local gradient
+    of energy density.
 
     '
-  obstacle: 'The symmetry-breaking force performs no work on the system and therefore does not appear
-    in the energy budget equation; its entire effect is mediated through a coupled auxiliary field whose
-    source term is proportional to the symmetry parameter. Standard closure models that tie all fluxes
-    to gradients of the energy density cannot capture this indirect, chirality-dependent transport channel.
+  obstacle: 'The symmetry-breaking force performs no work on the system and therefore
+    does not appear in the energy budget equation; its entire effect is mediated through
+    a coupled auxiliary field whose source term is proportional to the symmetry parameter.
+    Standard closure models that tie all fluxes to gradients of the energy density
+    cannot capture this indirect, chirality-dependent transport channel.
 
     '
-  transformation: '(1) Split the auxiliary field''s source into a non-symmetry part and a symmetry-driven
-    part via linearity of the governing Poisson-type equation. (2) Compute the cross-correlation of fluctuations
-    with the symmetry-driven component using a closure proportional to C · (K³/ε²) · H · 2Ω, where K³/ε²
-    is the turbulent timescale ratio, H is the scalar helicity (chirality) of the fluctuation field, and
-    Ω is the symmetry-axis vector. (3) Replace the bare symmetry vector with the absolute vorticity to
-    achieve covariance under frame changes. (4) Define a dimensionless ratio (helical Rossby number) comparing
-    the new flux to conventional gradient diffusion.
+  transformation: '(1) Split the auxiliary field''s source into a non-symmetry part
+    and a symmetry-driven part via linearity of the governing Poisson-type equation.
+    (2) Compute the cross-correlation of fluctuations with the symmetry-driven component
+    using a closure proportional to C · (K³/ε²) · H · 2Ω, where K³/ε² is the turbulent
+    timescale ratio, H is the scalar helicity (chirality) of the fluctuation field,
+    and Ω is the symmetry-axis vector. (3) Replace the bare symmetry vector with the
+    absolute vorticity to achieve covariance under frame changes. (4) Define a dimensionless
+    ratio (helical Rossby number) comparing the new flux to conventional gradient
+    diffusion.
 
     '
-  invariant_exploited: 'The linear superposition of sources in the Poisson-type equation for the auxiliary
-    field allows clean separation of the symmetry-driven component; the helicity H = ⟨u·ω⟩ is a pseudoscalar
-    invariant of the fluctuation field that encodes the handedness of turbulent eddies and determines
-    the group velocity direction of symmetry-restoring waves, making it the correct coupling coefficient
-    for directional flux along the symmetry axis.
+  invariant_exploited: 'The linear superposition of sources in the Poisson-type equation
+    for the auxiliary field allows clean separation of the symmetry-driven component;
+    the helicity H = ⟨u·ω⟩ is a pseudoscalar invariant of the fluctuation field that
+    encodes the handedness of turbulent eddies and determines the group velocity direction
+    of symmetry-restoring waves, making it the correct coupling coefficient for directional
+    flux along the symmetry axis.
 
     '
-  cost_paid: 'Requires computation of the helicity field H (a third-order moment of the fluctuation field)
-    in addition to the standard second-order Reynolds stresses; the closure assumes statistical equilibrium
-    between energy cascade rate and dissipation rate, which breaks down in strongly non-equilibrium or
-    very-long-time regimes; the model constant C_Ω must be calibrated against high-fidelity simulations.
+  cost_paid: 'Requires computation of the helicity field H (a third-order moment of
+    the fluctuation field) in addition to the standard second-order Reynolds stresses;
+    the closure assumes statistical equilibrium between energy cascade rate and dissipation
+    rate, which breaks down in strongly non-equilibrium or very-long-time regimes;
+    the model constant C_Ω must be calibrated against high-fidelity simulations.
 
     '
   preconditions:
-  - The governing equation for the auxiliary field is linear (or approximately linear) in its source terms,
-    enabling additive decomposition
-  - The fluctuation field possesses non-zero helicity (broken mirror symmetry at the fluctuation level)
-  - The system is in a regime where the dissipation rate approximately equals the energy cascade rate
-    (moderate Rossby number, not too far from equilibrium)
+  - The governing equation for the auxiliary field is linear (or approximately linear)
+    in its source terms, enabling additive decomposition
+  - The fluctuation field possesses non-zero helicity (broken mirror symmetry at the
+    fluctuation level)
+  - The system is in a regime where the dissipation rate approximately equals the
+    energy cascade rate (moderate Rossby number, not too far from equilibrium)
   - A well-defined symmetry axis exists along which the anomalous flux is sought
   failure_modes:
-  - When helicity H → 0 (non-chiral fluctuations), the new flux vanishes and the model reverts to conventional
-    gradient diffusion, providing no improvement
-  - At very long times or very strong rotation, the dissipation rate ε deviates from the cascade rate,
-    corrupting the K³/ε² length-scale estimate and causing overprediction of the flux
-  - In regimes where the flow is dominated by linear inviscid wave dynamics (very low Rossby number),
-    the turbulent-closure framework itself is inapplicable and a wave-kinetic description is needed instead
-  - If the auxiliary field's governing equation becomes nonlinear (e.g., through strong mean-field feedback),
-    the additive source decomposition is no longer exact
+  - When helicity H → 0 (non-chiral fluctuations), the new flux vanishes and the model
+    reverts to conventional gradient diffusion, providing no improvement
+  - At very long times or very strong rotation, the dissipation rate ε deviates from
+    the cascade rate, corrupting the K³/ε² length-scale estimate and causing overprediction
+    of the flux
+  - In regimes where the flow is dominated by linear inviscid wave dynamics (very
+    low Rossby number), the turbulent-closure framework itself is inapplicable and
+    a wave-kinetic description is needed instead
+  - If the auxiliary field's governing equation becomes nonlinear (e.g., through strong
+    mean-field feedback), the additive source decomposition is no longer exact
 sources:
 - id: ARXIV-1805.10849
-  title: Energy transport due to pressure diffusion enhanced by helicity and system rotation in inhomogeneous
-    turbulence
+  title: Energy transport due to pressure diffusion enhanced by helicity and system
+    rotation in inhomogeneous turbulence
   url: https://arxiv.org/abs/1805.10849
 solves:
 - P-energy-transport-due-to-pressure-diffusion-enhanced-by-h
@@ -200,6 +224,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,148 +12,174 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: bdec07c6c2c255d69dd77543b42513066bb7fa0ea5d3baf92c08c784791c95d2
-one_sentence_insight: Randomizing 53,454 heavy smokers to low-dose CT instead of chest X-ray cut lung-cancer
-  deaths by 20% and all-cause deaths by 6.7%.
-the_trick: Replace a screening modality (chest radiography) that detects tumors only at late, incurable
-  stages with one (low-dose helical CT at ~1.5 mSv) that captures many tumors at early, surgically curable
-  stages, then prove the mortality benefit in a randomized controlled trial rather than relying on observational
-  stage-shift data. The key enabler was multidetector CT hardware that delivered diagnostic-quality volumetric
-  images at roughly one-fifth the radiation dose of standard CT, making repeated annual screening feasible.
-counterfactual: Without low-dose CT, the radiography arm's 309 lung-cancer deaths per 100,000 person-years
-  would have been the expected rate, yielding roughly 62 more lung-cancer deaths per 100,000 person-years
-  than the CT arm's 247. Without randomization, the stage-shift observed in observational studies could
-  not have been causally attributed to the imaging modality, leaving the mortality benefit unproven.
+one_sentence_insight: Randomizing 53,454 heavy smokers to low-dose CT instead of chest
+  X-ray cut lung-cancer deaths by 20% and all-cause deaths by 6.7%.
+the_trick: Replace a screening modality (chest radiography) that detects tumors only
+  at late, incurable stages with one (low-dose helical CT at ~1.5 mSv) that captures
+  many tumors at early, surgically curable stages, then prove the mortality benefit
+  in a randomized controlled trial rather than relying on observational stage-shift
+  data. The key enabler was multidetector CT hardware that delivered diagnostic-quality
+  volumetric images at roughly one-fifth the radiation dose of standard CT, making
+  repeated annual screening feasible.
+counterfactual: Without low-dose CT, the radiography arm's 309 lung-cancer deaths
+  per 100,000 person-years would have been the expected rate, yielding roughly 62
+  more lung-cancer deaths per 100,000 person-years than the CT arm's 247. Without
+  randomization, the stage-shift observed in observational studies could not have
+  been causally attributed to the imaging modality, leaving the mortality benefit
+  unproven.
 enabling_conditions:
-- Multidetector CT scanners capable of volumetric imaging at ~1.5 mSv effective dose (one-fifth of standard
-  diagnostic CT)
-- A well-defined high-risk population (age 55–74, ≥30 pack-years, quit within 15 years) with sufficient
-  baseline lung-cancer incidence to power a mortality endpoint
-- Randomized controlled trial design with mortality (not stage shift) as the primary endpoint
-- Standardized positive-result threshold (non-calcified nodule ≥4 mm on CT) enabling reproducible diagnostic
-  follow-up
-- High adherence (>90% across three rounds) and minimal contamination (4.3% annual out-of-trial CT in
-  radiography arm)
+- Multidetector CT scanners capable of volumetric imaging at ~1.5 mSv effective dose
+  (one-fifth of standard diagnostic CT)
+- A well-defined high-risk population (age 55–74, ≥30 pack-years, quit within 15 years)
+  with sufficient baseline lung-cancer incidence to power a mortality endpoint
+- Randomized controlled trial design with mortality (not stage shift) as the primary
+  endpoint
+- Standardized positive-result threshold (non-calcified nodule ≥4 mm on CT) enabling
+  reproducible diagnostic follow-up
+- High adherence (>90% across three rounds) and minimal contamination (4.3% annual
+  out-of-trial CT in radiography arm)
 problem_structure:
-  objects: A high-risk cohort of 53,454 heavy smokers, each characterized by age, pack-year history, and
-    quit-time; a binary screening modality assignment (low-dose CT vs. single-view chest radiography);
-    annual volumetric or planar thoracic images; detected nodules classified by size, calcification, and
-    stage at diagnosis; and time-to-event mortality outcomes (lung-cancer-specific and all-cause).
-  unknown: The causal relative risk reduction in lung-cancer mortality attributable to low-dose CT screening
-    versus chest radiography screening, and whether the observed stage shift translates into a statistically
-    significant mortality benefit rather than mere lead-time or overdiagnosis bias.
-  constraints: Radiation dose must remain low enough (~1.5 mSv) to permit repeated annual screening without
-    inducing net harm from the imaging itself. Participants must be randomized to eliminate confounding
-    by indication or healthy-volunteer selection. The comparator (chest radiography) is an active arm,
-    not a no-screening control, so the trial measures incremental benefit of CT over radiography, not
+  objects: A high-risk cohort of 53,454 heavy smokers, each characterized by age,
+    pack-year history, and quit-time; a binary screening modality assignment (low-dose
+    CT vs. single-view chest radiography); annual volumetric or planar thoracic images;
+    detected nodules classified by size, calcification, and stage at diagnosis; and
+    time-to-event mortality outcomes (lung-cancer-specific and all-cause).
+  unknown: The causal relative risk reduction in lung-cancer mortality attributable
+    to low-dose CT screening versus chest radiography screening, and whether the observed
+    stage shift translates into a statistically significant mortality benefit rather
+    than mere lead-time or overdiagnosis bias.
+  constraints: Radiation dose must remain low enough (~1.5 mSv) to permit repeated
+    annual screening without inducing net harm from the imaging itself. Participants
+    must be randomized to eliminate confounding by indication or healthy-volunteer
+    selection. The comparator (chest radiography) is an active arm, not a no-screening
+    control, so the trial measures incremental benefit of CT over radiography, not
     over usual care. Loss to follow-up must be minimal (<5%) to avoid censoring bias.
-  objective: Demonstrate a statistically significant reduction in lung-cancer mortality (primary endpoint)
-    and all-cause mortality (secondary endpoint) in the CT arm relative to the radiography arm, verified
-    against a prespecified O'Brien–Fleming efficacy boundary.
-  regime: 'Large-sample randomized trial regime: ~53,000 participants followed over ~6.5 years, yielding
-    ~144,000 person-years per arm, sufficient to detect a ~20% relative mortality reduction with high
-    power. The population sits in a high-incidence regime (heavy smokers aged 55–74) where lung-cancer
-    mortality rates are ~300 per 100,000 person-years.'
-  invariants: Randomization ensures baseline covariate balance between arms. The screening protocol (three
-    annual rounds, uniform positive-result threshold) is fixed across sites. Vital-status ascertainment
-    covers ≥96% of participants in both arms. The radiation dose per scan (~1.5 mSv) is held constant
-    by standardized acquisition variables across all multidetector scanners used.
+  objective: Demonstrate a statistically significant reduction in lung-cancer mortality
+    (primary endpoint) and all-cause mortality (secondary endpoint) in the CT arm
+    relative to the radiography arm, verified against a prespecified O'Brien–Fleming
+    efficacy boundary.
+  regime: 'Large-sample randomized trial regime: ~53,000 participants followed over
+    ~6.5 years, yielding ~144,000 person-years per arm, sufficient to detect a ~20%
+    relative mortality reduction with high power. The population sits in a high-incidence
+    regime (heavy smokers aged 55–74) where lung-cancer mortality rates are ~300 per
+    100,000 person-years.'
+  invariants: Randomization ensures baseline covariate balance between arms. The screening
+    protocol (three annual rounds, uniform positive-result threshold) is fixed across
+    sites. Vital-status ascertainment covers ≥96% of participants in both arms. The
+    radiation dose per scan (~1.5 mSv) is held constant by standardized acquisition
+    variables across all multidetector scanners used.
 failed_attempts:
-- approach: Chest radiography screening (with or without sputum cytology) in prior randomized trials
+- approach: Chest radiography screening (with or without sputum cytology) in prior
+    randomized trials
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Chest radiography could not reliably detect lung cancers at early, treatable stages,
-    and multiple randomized trials of radiography—with or without sputum cytology—showed no reduction
-    in lung-cancer mortality, making it an insufficiently expressive screening tool for this disease.
+  why_it_failed: Chest radiography could not reliably detect lung cancers at early,
+    treatable stages, and multiple randomized trials of radiography—with or without
+    sputum cytology—showed no reduction in lung-cancer mortality, making it an insufficiently
+    expressive screening tool for this disease.
   span: s:006
 - approach: Molecular markers in blood, sputum, and bronchial brushings
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Molecular markers were biologically promising but lacked sufficient sensitivity and specificity
-    for clinical application at the time, meaning the observable signal they were supposed to provide
-    was not reliably extractable from the available specimens.
+  why_it_failed: Molecular markers were biologically promising but lacked sufficient
+    sensitivity and specificity for clinical application at the time, meaning the
+    observable signal they were supposed to provide was not reliably extractable from
+    the available specimens.
   span: s:006
 - approach: Standard diagnostic chest CT (~8 mSv) for screening
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Standard diagnostic chest CT delivers approximately 8 mSv per scan, which is too high
-    for repeated annual screening; the radiation dose regime is incompatible with a population-level screening
-    program, requiring the development of low-dose protocols at ~1.5 mSv.
+  why_it_failed: Standard diagnostic chest CT delivers approximately 8 mSv per scan,
+    which is too high for repeated annual screening; the radiation dose regime is
+    incompatible with a population-level screening program, requiring the development
+    of low-dose protocols at ~1.5 mSv.
   span: s:012
 operator_interface:
   requires:
-  - A high-risk population with genuinely elevated baseline incidence of the target condition
-  - A superior-resolution sensing modality available at a dose/intensity level tolerable for repeated
-    application
-  - A uniform, protocol-driven positive-result threshold enabling reproducible downstream triage
+  - A high-risk population with genuinely elevated baseline incidence of the target
+    condition
+  - A superior-resolution sensing modality available at a dose/intensity level tolerable
+    for repeated application
+  - A uniform, protocol-driven positive-result threshold enabling reproducible downstream
+    triage
   - Sufficient adherence (>90%) to avoid dilution of the intervention effect
   produces:
-  - A randomized causal estimate of mortality (or outcome) reduction attributable to the improved detection
-    modality
-  - A quantified stage-distribution shift confirming that earlier detection translates to better outcomes,
-    not merely earlier labels
+  - A randomized causal estimate of mortality (or outcome) reduction attributable
+    to the improved detection modality
+  - A quantified stage-distribution shift confirming that earlier detection translates
+    to better outcomes, not merely earlier labels
   - A number-needed-to-screen metric for population-level cost-effectiveness planning
   conflicts_with:
-  - When the comparator arm receives unmeasured amounts of the intervention modality (contamination >10%),
-    causal attribution weakens
-  - When the target condition has a high rate of indolent disease, the stage shift may reflect overdiagnosis
-    rather than true mortality benefit
-  - When the sensing modality's resolution gain is insufficient to shift the stage distribution, the mortality
-    endpoint will not move despite correct trial design
+  - When the comparator arm receives unmeasured amounts of the intervention modality
+    (contamination >10%), causal attribution weakens
+  - When the target condition has a high rate of indolent disease, the stage shift
+    may reflect overdiagnosis rather than true mortality benefit
+  - When the sensing modality's resolution gain is insufficient to shift the stage
+    distribution, the mortality endpoint will not move despite correct trial design
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Randomize a high-risk population to a superior-resolution detection modality versus
-    an inferior one, then measure the downstream outcome rate to causally attribute mortality reduction
-    to the resolution gain rather than to confounding or stage-label artifacts.
+  abstract_form: 'Randomize a high-risk population to a superior-resolution detection
+    modality versus an inferior one, then measure the downstream outcome rate to causally
+    attribute mortality reduction to the resolution gain rather than to confounding
+    or stage-label artifacts.
 
     '
-  before_state: 'A population with elevated baseline risk of a lethal condition; an inferior detection
-    modality known to fail at early-stage capture; observational evidence suggesting a better modality
-    shifts stage distribution but no causal proof of mortality benefit.
+  before_state: 'A population with elevated baseline risk of a lethal condition; an
+    inferior detection modality known to fail at early-stage capture; observational
+    evidence suggesting a better modality shifts stage distribution but no causal
+    proof of mortality benefit.
 
     '
-  obstacle: 'The existing detection modality cannot resolve the condition at an early, treatable stage,
-    and observational stage-shift data cannot rule out lead-time bias, length-time bias, or healthy-volunteer
-    confounding—so the causal chain from better imaging to fewer deaths remains unproven.
+  obstacle: 'The existing detection modality cannot resolve the condition at an early,
+    treatable stage, and observational stage-shift data cannot rule out lead-time
+    bias, length-time bias, or healthy-volunteer confounding—so the causal chain from
+    better imaging to fewer deaths remains unproven.
 
     '
-  transformation: '(1) Enroll a high-risk cohort; (2) randomly assign to superior-resolution or inferior-resolution
-    detection arms; (3) apply a uniform detection threshold; (4) sustain high adherence across repeated
-    rounds; (5) measure the primary outcome (mortality) rate ratio between arms, yielding a causal relative
-    risk reduction.
+  transformation: '(1) Enroll a high-risk cohort; (2) randomly assign to superior-resolution
+    or inferior-resolution detection arms; (3) apply a uniform detection threshold;
+    (4) sustain high adherence across repeated rounds; (5) measure the primary outcome
+    (mortality) rate ratio between arms, yielding a causal relative risk reduction.
 
     '
-  invariant_exploited: 'Random assignment breaks the confounding path between participant characteristics
-    and outcome, so the only systematic difference between arms is the detection modality''s resolution—making
-    the observed outcome-rate ratio a valid causal effect estimate under the exclusion-restriction and
-    consistency assumptions of the randomized design.
+  invariant_exploited: 'Random assignment breaks the confounding path between participant
+    characteristics and outcome, so the only systematic difference between arms is
+    the detection modality''s resolution—making the observed outcome-rate ratio a
+    valid causal effect estimate under the exclusion-restriction and consistency assumptions
+    of the randomized design.
 
     '
-  cost_paid: 'Large sample size (tens of thousands) and multi-year follow-up to achieve adequate power
-    for a mortality endpoint; elevated false-positive rate from the more sensitive modality (≈96% of positive
-    screens are false positives); radiation exposure from repeated low-dose scans; high infrastructure
-    cost of screening infrastructure and downstream diagnostic workups.
+  cost_paid: 'Large sample size (tens of thousands) and multi-year follow-up to achieve
+    adequate power for a mortality endpoint; elevated false-positive rate from the
+    more sensitive modality (≈96% of positive screens are false positives); radiation
+    exposure from repeated low-dose scans; high infrastructure cost of screening infrastructure
+    and downstream diagnostic workups.
 
     '
   preconditions:
-  - The target condition must have a sufficiently high baseline incidence in the enrolled population to
-    yield adequate statistical power within a feasible sample size and follow-up duration
-  - The superior modality must achieve a meaningful stage-distribution shift (detecting a higher fraction
-    of early-stage, treatable cases) relative to the inferior modality
-  - The intervention dose/intensity must be tolerable for repeated administration without unacceptable
-    iatrogenic harm
-  - A uniform, reproducible positive-result threshold must be definable to trigger standardized downstream
-    follow-up
+  - The target condition must have a sufficiently high baseline incidence in the enrolled
+    population to yield adequate statistical power within a feasible sample size and
+    follow-up duration
+  - The superior modality must achieve a meaningful stage-distribution shift (detecting
+    a higher fraction of early-stage, treatable cases) relative to the inferior modality
+  - The intervention dose/intensity must be tolerable for repeated administration
+    without unacceptable iatrogenic harm
+  - A uniform, reproducible positive-result threshold must be definable to trigger
+    standardized downstream follow-up
   failure_modes:
-  - If the superior modality does not shift the stage distribution (detects the same stages as the inferior
-    one), the mortality endpoint will not improve despite correct randomization
-  - If contamination is high (participants in the control arm independently access the superior modality),
-    the causal contrast is diluted and the estimated effect is biased toward zero
-  - If the condition has a large reservoir of indolent disease that would never progress, the stage shift
-    may overcount benefit (overdiagnosis), inflating the apparent mortality reduction
-  - If adherence is low, the effective dose of screening is diluted and the trial loses power to detect
-    the true effect
-  - If the enrolled population's risk profile does not match the target deployment population (e.g., healthy-volunteer
-    effect), the effect size may not generalize
+  - If the superior modality does not shift the stage distribution (detects the same
+    stages as the inferior one), the mortality endpoint will not improve despite correct
+    randomization
+  - If contamination is high (participants in the control arm independently access
+    the superior modality), the causal contrast is diluted and the estimated effect
+    is biased toward zero
+  - If the condition has a large reservoir of indolent disease that would never progress,
+    the stage shift may overcount benefit (overdiagnosis), inflating the apparent
+    mortality reduction
+  - If adherence is low, the effective dose of screening is diluted and the trial
+    loses power to detect the true effect
+  - If the enrolled population's risk profile does not match the target deployment
+    population (e.g., healthy-volunteer effect), the effect size may not generalize
 sources:
 - id: PMC-4356534
   title: Reduced Lung-Cancer Mortality with Low-Dose Computed Tomographic Screening
@@ -198,6 +224,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

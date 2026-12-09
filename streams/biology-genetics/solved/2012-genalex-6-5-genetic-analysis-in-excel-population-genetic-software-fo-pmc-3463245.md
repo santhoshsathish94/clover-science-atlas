@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3463245
 kind: solved_problem
-title: 'GenAlEx 6.5: genetic analysis in Excel. Population genetic software for teaching and research—an
-  update'
+title: 'GenAlEx 6.5: genetic analysis in Excel. Population genetic software for teaching
+  and research—an update'
 year: 2012
 streams:
 - biology-genetics
@@ -13,92 +13,110 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 9c1ad8facdbd438a01ec5df7036227df8916dc026966342d5a5dccd6d6f61a42
-one_sentence_insight: GenAlEx 6.5 embeds a full suite of population genetic analyses—including new population
-  structure estimators, Shannon indices, and linkage disequilibrium tests—into a familiar Excel Add-in,
-  removing the programming barrier that previously gated these methods.
-the_trick: By implementing genetic algorithms as VBA macros inside Microsoft Excel, the software leverages
-  users' existing spreadsheet fluency and Excel's built-in graphical and data-manipulation capabilities,
-  eliminating the need for command-line or R-based programming. This same environment enables seamless
-  data import from and export to over 30 external formats (GENEPOP, STRUCTURE, R packages adegenet and
-  pegas), so the tool acts as both an accessible front-end and an interoperability hub.
-counterfactual: Without the Excel-embedded approach, population genetic analysis would remain gated behind
-  command-line or R-based tools, severely limiting adoption in graduate teaching contexts and among field
-  biologists without computational training. The lack of integrated graphical output within a familiar
-  environment would also make data exploration and interpretation cumbersome even for those who could
-  write scripts.
+one_sentence_insight: GenAlEx 6.5 embeds a full suite of population genetic analyses—including
+  new population structure estimators, Shannon indices, and linkage disequilibrium
+  tests—into a familiar Excel Add-in, removing the programming barrier that previously
+  gated these methods.
+the_trick: By implementing genetic algorithms as VBA macros inside Microsoft Excel,
+  the software leverages users' existing spreadsheet fluency and Excel's built-in
+  graphical and data-manipulation capabilities, eliminating the need for command-line
+  or R-based programming. This same environment enables seamless data import from
+  and export to over 30 external formats (GENEPOP, STRUCTURE, R packages adegenet
+  and pegas), so the tool acts as both an accessible front-end and an interoperability
+  hub.
+counterfactual: Without the Excel-embedded approach, population genetic analysis would
+  remain gated behind command-line or R-based tools, severely limiting adoption in
+  graduate teaching contexts and among field biologists without computational training.
+  The lack of integrated graphical output within a familiar environment would also
+  make data exploration and interpretation cumbersome even for those who could write
+  scripts.
 enabling_conditions:
-- Microsoft Excel's ubiquitous cross-platform availability (Windows and Mac) provides a shared, familiar
-  interface that requires no additional software installation or programming knowledge.
-- VBA macro capability within Excel allows arbitrary computational logic (allele frequency calculations,
-  permutation tests, jackknifing, bootstrapping) to execute inside the spreadsheet without external dependencies.
-- Standardized genetic data formats (GENEPOP, STRUCTURE, ARLEQUIN, R adegenet/pegas) exist as import/export
-  targets, enabling GenAlEx to serve as an interoperability bridge rather than an isolated silo.
-- Validated reference implementations in dedicated software (GenoDive v2.0b22 for population structure
-  estimators, GDA for linkage disequilibrium) provide ground-truth benchmarks confirming correctness of
-  the Excel-based calculations.
+- Microsoft Excel's ubiquitous cross-platform availability (Windows and Mac) provides
+  a shared, familiar interface that requires no additional software installation or
+  programming knowledge.
+- VBA macro capability within Excel allows arbitrary computational logic (allele frequency
+  calculations, permutation tests, jackknifing, bootstrapping) to execute inside the
+  spreadsheet without external dependencies.
+- Standardized genetic data formats (GENEPOP, STRUCTURE, ARLEQUIN, R adegenet/pegas)
+  exist as import/export targets, enabling GenAlEx to serve as an interoperability
+  bridge rather than an isolated silo.
+- Validated reference implementations in dedicated software (GenoDive v2.0b22 for
+  population structure estimators, GDA for linkage disequilibrium) provide ground-truth
+  benchmarks confirming correctness of the Excel-based calculations.
 problem_structure:
-  objects: Diploid codominant, haploid, haplotypic, and binary genotype matrices from microsatellites
-    (SSRs), SNPs, AFLPs, and DNA sequences, organized by population, locus, and individual, alongside
-    spatial coordinate data for autocorrelation analyses.
-  unknown: 'Population genetic summary statistics and structure measures: F-statistics (FST, G′ST, G″ST,
-    Dest, F′ST), heterozygosity (HO, HE), Shannon information indices (including SHUA), pairwise linkage
-    disequilibrium (D, D′, r, r²), AMOVA variance components, PCoA ordination axes, Mantel correlation
-    coefficients, and spatial autocorrelation functions.'
-  constraints: Analyses must handle multiple ploidy levels (diploid, haploid), multiple marker types (codominant,
-    dominant, binary), unknown allele phase in biallelic markers, and both frequency-based and distance-based
-    data representations. Statistical significance must be assessed by random permutation and variance
-    estimated by jackknifing or bootstrapping over loci.
-  objective: Compute a comprehensive, validated set of population genetic statistics from raw genotype
-    data within a single accessible environment, enabling both rigorous research-grade analysis and pedagogical
-    use without programming.
-  regime: Moderate-dimensional population genetic datasets typical of empirical studies—tens to hundreds
-    of populations, tens to thousands of loci, with sample sizes limited only by available memory in version
-    6.5.
-  invariants: Allele frequencies must sum to one per locus per population; Hardy–Weinberg expected heterozygosity
-    is fully determined by allele frequencies under equilibrium; F-statistics are bounded ratios of heterozygosity
-    measures; linkage disequilibrium measures are invariant to locus ordering.
+  objects: Diploid codominant, haploid, haplotypic, and binary genotype matrices from
+    microsatellites (SSRs), SNPs, AFLPs, and DNA sequences, organized by population,
+    locus, and individual, alongside spatial coordinate data for autocorrelation analyses.
+  unknown: 'Population genetic summary statistics and structure measures: F-statistics
+    (FST, G′ST, G″ST, Dest, F′ST), heterozygosity (HO, HE), Shannon information indices
+    (including SHUA), pairwise linkage disequilibrium (D, D′, r, r²), AMOVA variance
+    components, PCoA ordination axes, Mantel correlation coefficients, and spatial
+    autocorrelation functions.'
+  constraints: Analyses must handle multiple ploidy levels (diploid, haploid), multiple
+    marker types (codominant, dominant, binary), unknown allele phase in biallelic
+    markers, and both frequency-based and distance-based data representations. Statistical
+    significance must be assessed by random permutation and variance estimated by
+    jackknifing or bootstrapping over loci.
+  objective: Compute a comprehensive, validated set of population genetic statistics
+    from raw genotype data within a single accessible environment, enabling both rigorous
+    research-grade analysis and pedagogical use without programming.
+  regime: Moderate-dimensional population genetic datasets typical of empirical studies—tens
+    to hundreds of populations, tens to thousands of loci, with sample sizes limited
+    only by available memory in version 6.5.
+  invariants: Allele frequencies must sum to one per locus per population; Hardy–Weinberg
+    expected heterozygosity is fully determined by allele frequencies under equilibrium;
+    F-statistics are bounded ratios of heterozygosity measures; linkage disequilibrium
+    measures are invariant to locus ordering.
 failed_attempts:
-- approach: Fragmented command-line population genetic software packages requiring programming or command-line
-    fluency
+- approach: Fragmented command-line population genetic software packages requiring
+    programming or command-line fluency
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Population genetic methods existed in fragmented, hard-to-use software packages that
-    demanded programming knowledge or command-line fluency, which many biology students and researchers
-    lacked, creating an ergonomic bottleneck rather than an algorithmic one.
+  why_it_failed: Population genetic methods existed in fragmented, hard-to-use software
+    packages that demanded programming knowledge or command-line fluency, which many
+    biology students and researchers lacked, creating an ergonomic bottleneck rather
+    than an algorithmic one.
   span: s:004
 - approach: Lack of integrated graphical output within a familiar analytical environment
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Even when analyses were available, the lack of integrated graphical output within a familiar
-    environment meant that data exploration and interpretation were cumbersome, preventing non-specialist
-    biologists from effectively using the tools.
+  why_it_failed: Even when analyses were available, the lack of integrated graphical
+    output within a familiar environment meant that data exploration and interpretation
+    were cumbersome, preventing non-specialist biologists from effectively using the
+    tools.
   span: s:004
-- approach: No widely accessible implementation of new standardized population structure estimators (G′ST,
-    G″ST, Dest, F′ST)
+- approach: No widely accessible implementation of new standardized population structure
+    estimators (G′ST, G″ST, Dest, F′ST)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The debate over FST's validity as a population structure metric created confusion, and
-    the new standardized estimators (G′ST, G″ST, Dest, F′ST) had no widely accessible implementation,
-    leaving researchers unable to apply recommended alternatives.
+  why_it_failed: The debate over FST's validity as a population structure metric created
+    confusion, and the new standardized estimators (G′ST, G″ST, Dest, F′ST) had no
+    widely accessible implementation, leaving researchers unable to apply recommended
+    alternatives.
   span: s:007
-- approach: Shannon information indices for genetic diversity left unimplemented in accessible tools
+- approach: Shannon information indices for genetic diversity left unimplemented in
+    accessible tools
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Shannon information indices for genetic diversity, despite their ecological pedigree,
-    remained underused in genetics because no user-friendly tool provided the necessary calculations,
-    leaving a gap between ecological theory and genetic practice.
+  why_it_failed: Shannon information indices for genetic diversity, despite their
+    ecological pedigree, remained underused in genetics because no user-friendly tool
+    provided the necessary calculations, leaving a gap between ecological theory and
+    genetic practice.
   span: s:008
-- approach: No universal linkage disequilibrium test for biallelic markers with unknown phase
+- approach: No universal linkage disequilibrium test for biallelic markers with unknown
+    phase
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Linkage disequilibrium testing for biallelic markers like SNPs was another gap—no universal
-    test existed, and existing tools did not handle unknown phase gracefully, requiring maximum likelihood
-    estimation that was unavailable in accessible software.
+  why_it_failed: Linkage disequilibrium testing for biallelic markers like SNPs was
+    another gap—no universal test existed, and existing tools did not handle unknown
+    phase gracefully, requiring maximum likelihood estimation that was unavailable
+    in accessible software.
   span: s:011
 operator_interface:
   requires:
   - Discrete categorical or allelic observations indexed by sampling unit and locus
-  - A spreadsheet-compatible tabular input format with rows as units and columns as loci
+  - A spreadsheet-compatible tabular input format with rows as units and columns as
+    loci
   - Sufficient sample size per stratum for frequency-based estimators to converge
   - Biallelic marker assumption for linkage disequilibrium sub-module
   produces:
@@ -112,58 +130,66 @@ operator_interface:
   - Environments where the host spreadsheet application is unavailable or incompatible
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous suite of domain-specific statistical estimators is unified behind a
-    single accessible computational interface, reducing the barrier from multi-tool command-line pipelines
-    to one integrated environment while preserving each estimator''s mathematical validity through cross-validation
-    against dedicated reference implementations.
+  abstract_form: 'A heterogeneous suite of domain-specific statistical estimators
+    is unified behind a single accessible computational interface, reducing the barrier
+    from multi-tool command-line pipelines to one integrated environment while preserving
+    each estimator''s mathematical validity through cross-validation against dedicated
+    reference implementations.
 
     '
-  before_state: 'A set of related but methodologically distinct analytical tasks (frequency-based statistics,
-    distance-based statistics, diversity indices, linkage tests, spatial autocorrelation) each requiring
-    separate specialized software with incompatible input formats, steep learning curves, and no integrated
-    output or graphical environment.
+  before_state: 'A set of related but methodologically distinct analytical tasks (frequency-based
+    statistics, distance-based statistics, diversity indices, linkage tests, spatial
+    autocorrelation) each requiring separate specialized software with incompatible
+    input formats, steep learning curves, and no integrated output or graphical environment.
 
     '
-  obstacle: 'The analytical methods exist in principle but are structurally inaccessible to the target
-    user population due to fragmented tooling, incompatible data formats, and prerequisite programming
-    knowledge—creating an ergonomic bottleneck rather than an algorithmic one.
+  obstacle: 'The analytical methods exist in principle but are structurally inaccessible
+    to the target user population due to fragmented tooling, incompatible data formats,
+    and prerequisite programming knowledge—creating an ergonomic bottleneck rather
+    than an algorithmic one.
 
     '
-  transformation: 'Embed all estimators as sub-modules within a single host environment (spreadsheet add-in),
-    standardize input/output formats, add cross-validation against reference implementations, and provide
-    a unified export layer to 30+ downstream formats—thereby reducing N specialized tools to one interface
-    without sacrificing methodological rigor.
+  transformation: 'Embed all estimators as sub-modules within a single host environment
+    (spreadsheet add-in), standardize input/output formats, add cross-validation against
+    reference implementations, and provide a unified export layer to 30+ downstream
+    formats—thereby reducing N specialized tools to one interface without sacrificing
+    methodological rigor.
 
     '
-  invariant_exploited: 'The mathematical independence of each estimator''s computation from its delivery
-    environment: the statistical validity of F-statistics, information indices, LD measures, and autocorrelation
-    tests is invariant to whether they are computed in a command-line tool, a scripting language, or a
-    spreadsheet add-in, provided the underlying algorithm and data are identical.
+  invariant_exploited: 'The mathematical independence of each estimator''s computation
+    from its delivery environment: the statistical validity of F-statistics, information
+    indices, LD measures, and autocorrelation tests is invariant to whether they are
+    computed in a command-line tool, a scripting language, or a spreadsheet add-in,
+    provided the underlying algorithm and data are identical.
 
     '
-  cost_paid: 'Constrained by the host environment''s computational ceiling (memory-limited but otherwise
-    unbounded), restricted to biallelic markers for LD sub-module, dependent on continued availability
-    and compatibility of the host spreadsheet application, and unable to accommodate arbitrary specialized
-    methods beyond the implemented suite.
+  cost_paid: 'Constrained by the host environment''s computational ceiling (memory-limited
+    but otherwise unbounded), restricted to biallelic markers for LD sub-module, dependent
+    on continued availability and compatibility of the host spreadsheet application,
+    and unable to accommodate arbitrary specialized methods beyond the implemented
+    suite.
 
     '
   preconditions:
-  - At least one widely-adopted general-purpose host environment is available to the target user population
-  - Each estimator has a published, peer-reviewed algorithm that can be independently validated
+  - At least one widely-adopted general-purpose host environment is available to the
+    target user population
+  - Each estimator has a published, peer-reviewed algorithm that can be independently
+    validated
   - Input data conform to a tabular structure compatible with the host environment
   - Cross-validation reference implementations exist for each estimator
   failure_modes:
-  - Dataset scale or marker complexity exceeds the host environment's practical limits for specialized
-    sub-modules
-  - A required analytical method falls outside the implemented suite, forcing export to external tools
-    and negating the unified-interface advantage
-  - Host environment becomes unavailable, deprecated, or incompatible, breaking the entire delivery pipeline
-  - Users conflate accessibility with simplicity, applying estimators without understanding their assumptions
-    (e.g., using FST where G'ST is appropriate)
+  - Dataset scale or marker complexity exceeds the host environment's practical limits
+    for specialized sub-modules
+  - A required analytical method falls outside the implemented suite, forcing export
+    to external tools and negating the unified-interface advantage
+  - Host environment becomes unavailable, deprecated, or incompatible, breaking the
+    entire delivery pipeline
+  - Users conflate accessibility with simplicity, applying estimators without understanding
+    their assumptions (e.g., using FST where G'ST is appropriate)
 sources:
 - id: PMC-3463245
-  title: 'GenAlEx 6.5: genetic analysis in Excel. Population genetic software for teaching and research—an
-    update'
+  title: 'GenAlEx 6.5: genetic analysis in Excel. Population genetic software for
+    teaching and research—an update'
   url: https://doi.org/10.1093/bioinformatics/bts460
 solves:
 - P-genalex-6-5-genetic-analysis-in-excel-population-genetic
@@ -209,6 +235,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

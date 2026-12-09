@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1911.02784
 kind: solved_problem
-title: Comparison of AATR and WTEC indices in the studies of the level of ionospheric disturbance
+title: Comparison of AATR and WTEC indices in the studies of the level of ionospheric
+  disturbance
 year: 2019
 streams:
 - earth-climate
@@ -12,136 +13,153 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 74f1afb2b7a2f5976ba499ffb8128fd5d5c631de2358304acf34c7b6b3d3e16b
-one_sentence_insight: WTEC's moving-average high-pass filter removes the diurnal background TEC that inflates
-  AATR, making WTEC far more sensitive at quiet mid-latitudes.
-the_trick: The WTEC algorithm applies a moving-average high-pass filter to vertical TEC before measuring
-  disturbance amplitude, stripping out the slowly varying background ionospheric signal that contaminates
-  AATR's raw RMS computation. This filtering reveals a clean proportionality AATR = 1.5·WTEC at high disturbance
-  levels (WTEC > 0.1 TECU) while exposing AATR's background floor at mid-latitudes where genuine disturbances
-  are weak.
-counterfactual: Without the moving-average filter, WTEC would inherit the same diurnal background contamination
-  as AATR, and the proportionality AATR = 1.5·WTEC would hold uniformly at all disturbance levels, eliminating
-  WTEC's sensitivity advantage at quiet mid-latitudes.
+one_sentence_insight: WTEC's moving-average high-pass filter removes the diurnal background
+  TEC that inflates AATR, making WTEC far more sensitive at quiet mid-latitudes.
+the_trick: The WTEC algorithm applies a moving-average high-pass filter to vertical
+  TEC before measuring disturbance amplitude, stripping out the slowly varying background
+  ionospheric signal that contaminates AATR's raw RMS computation. This filtering
+  reveals a clean proportionality AATR = 1.5·WTEC at high disturbance levels (WTEC
+  > 0.1 TECU) while exposing AATR's background floor at mid-latitudes where genuine
+  disturbances are weak.
+counterfactual: Without the moving-average filter, WTEC would inherit the same diurnal
+  background contamination as AATR, and the proportionality AATR = 1.5·WTEC would
+  hold uniformly at all disturbance levels, eliminating WTEC's sensitivity advantage
+  at quiet mid-latitudes.
 enabling_conditions:
-- Identical cleaned GNSS STEC datasets fed to both index pipelines with shared cycle-slip detection and
-  gap-handling
-- Multi-year (2014–2017) co-located observations spanning high-latitude, mid-latitude, and equatorial
-  stations
-- Four-parameter least-squares regression (Kp, background VTEC, F10.7 solar flux, seismic dZ) to decompose
-  variance contributions
+- Identical cleaned GNSS STEC datasets fed to both index pipelines with shared cycle-slip
+  detection and gap-handling
+- Multi-year (2014–2017) co-located observations spanning high-latitude, mid-latitude,
+  and equatorial stations
+- Four-parameter least-squares regression (Kp, background VTEC, F10.7 solar flux,
+  seismic dZ) to decompose variance contributions
 - Publicly available WTEC computation software enabling independent reproduction
 problem_structure:
-  objects: Two scalar time-series indices (AATR in TECU/min, WTEC in TECU) computed from slant and vertical
-    total electron content (TEC) time series at GNSS receiver stations, plus covariates Kp, F10.7, background
-    VTEC, and seismic dZ.
-  unknown: The relative sensitivity and proportionality relationship between AATR and WTEC as a function
-    of latitude and disturbance amplitude, and the decomposition of each index's variance into geomagnetic,
-    solar, background-ionospheric, and seismic contributions.
-  constraints: Both indices are computed from the same cleaned STEC data with cycle-slip thresholds of
-    ~17–26 TECU/min²; AATR inherently includes smooth diurnal background TEC variation; WTEC applies a
-    moving-average high-pass filter with period cutoff T minutes; proportionality threshold at WTEC =
-    0.1 TECU.
-  objective: Determine which index is more sensitive for detecting mid-scale ionospheric disturbances
-    at mid-latitudes and under what conditions the two indices are equivalent.
-  regime: Mid-latitude ionosphere with typically small disturbance amplitudes (WTEC < 0.1 TECU), spanning
-    2014–2017 across 13 stations at high, mid, and equatorial latitudes.
-  invariants: The proportionality factor 1.5 min⁻¹ between AATR and WTEC at high disturbance levels is
-    invariant across all latitudes; the background VTEC contribution to AATR variance remains near 99.5%
-    at mid-latitudes regardless of disturbance level.
+  objects: Two scalar time-series indices (AATR in TECU/min, WTEC in TECU) computed
+    from slant and vertical total electron content (TEC) time series at GNSS receiver
+    stations, plus covariates Kp, F10.7, background VTEC, and seismic dZ.
+  unknown: The relative sensitivity and proportionality relationship between AATR
+    and WTEC as a function of latitude and disturbance amplitude, and the decomposition
+    of each index's variance into geomagnetic, solar, background-ionospheric, and
+    seismic contributions.
+  constraints: Both indices are computed from the same cleaned STEC data with cycle-slip
+    thresholds of ~17–26 TECU/min²; AATR inherently includes smooth diurnal background
+    TEC variation; WTEC applies a moving-average high-pass filter with period cutoff
+    T minutes; proportionality threshold at WTEC = 0.1 TECU.
+  objective: Determine which index is more sensitive for detecting mid-scale ionospheric
+    disturbances at mid-latitudes and under what conditions the two indices are equivalent.
+  regime: Mid-latitude ionosphere with typically small disturbance amplitudes (WTEC
+    < 0.1 TECU), spanning 2014–2017 across 13 stations at high, mid, and equatorial
+    latitudes.
+  invariants: The proportionality factor 1.5 min⁻¹ between AATR and WTEC at high disturbance
+    levels is invariant across all latitudes; the background VTEC contribution to
+    AATR variance remains near 99.5% at mid-latitudes regardless of disturbance level.
 failed_attempts:
-- approach: Direct use of AATR (raw RMS of slant-TEC rates) as a disturbance detector at mid-latitudes
-    without background filtering.
+- approach: Direct use of AATR (raw RMS of slant-TEC rates) as a disturbance detector
+    at mid-latitudes without background filtering.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: AATR computed as a raw RMS of slant-TEC rates inherently includes the smooth diurnal
-    variation of background vertical TEC, which dominates at mid-latitudes where genuine disturbance amplitudes
-    are small, inflating AATR values even during quiet conditions and masking weak disturbances.
+  why_it_failed: AATR computed as a raw RMS of slant-TEC rates inherently includes
+    the smooth diurnal variation of background vertical TEC, which dominates at mid-latitudes
+    where genuine disturbance amplitudes are small, inflating AATR values even during
+    quiet conditions and masking weak disturbances.
   span: s:023
-- approach: Reliance on AATR validation at high and equatorial latitudes as sufficient evidence for mid-latitude
-    applicability.
+- approach: Reliance on AATR validation at high and equatorial latitudes as sufficient
+    evidence for mid-latitude applicability.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: AATR had been validated extensively at high and equatorial latitudes where disturbances
-    are strong, but no systematic side-by-side comparison with WTEC existed at mid-latitudes where the
-    proportionality breaks down due to background contamination dominating over weak signals.
+  why_it_failed: AATR had been validated extensively at high and equatorial latitudes
+    where disturbances are strong, but no systematic side-by-side comparison with
+    WTEC existed at mid-latitudes where the proportionality breaks down due to background
+    contamination dominating over weak signals.
   span: s:012
-- approach: Uncorrected comparison of AATR and WTEC without controlled data pipelines or regression decomposition
-    of contributing factors.
+- approach: Uncorrected comparison of AATR and WTEC without controlled data pipelines
+    or regression decomposition of contributing factors.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without a controlled comparison using identical data, identical gap-handling, and a regression
-    decomposition separating geomagnetic, solar, background-ionosphere, and seismic contributions, the
-    community could not determine which index was more sensitive or why.
+  why_it_failed: Without a controlled comparison using identical data, identical gap-handling,
+    and a regression decomposition separating geomagnetic, solar, background-ionosphere,
+    and seismic contributions, the community could not determine which index was more
+    sensitive or why.
   span: s:017
 operator_interface:
   requires:
-  - A time-series signal composed of a slowly varying background plus superimposed faster disturbances
+  - A time-series signal composed of a slowly varying background plus superimposed
+    faster disturbances
   - A known or estimable cutoff period separating background from signal band
   - Sufficient temporal resolution to resolve the signal band above the cutoff
   produces:
-  - A disturbance-amplitude measure whose variance is dominated by genuine signal rather than background
-    drift
-  - A proportionality regime (above threshold) where the filtered measure scales linearly with an unfiltered
-    rate-based measure
+  - A disturbance-amplitude measure whose variance is dominated by genuine signal
+    rather than background drift
+  - A proportionality regime (above threshold) where the filtered measure scales linearly
+    with an unfiltered rate-based measure
   conflicts_with:
-  - When the signal band overlaps the background band (no clean spectral gap), the high-pass filter cannot
-    separate them
-  - When the background is non-stationary on timescales shorter than the moving-average window, residual
-    leakage persists
+  - When the signal band overlaps the background band (no clean spectral gap), the
+    high-pass filter cannot separate them
+  - When the background is non-stationary on timescales shorter than the moving-average
+    window, residual leakage persists
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Apply a moving-average high-pass filter to a composite time series to project out a
-    slowly varying nuisance component, then measure disturbance amplitude on the residual, yielding a
-    signal-dominated metric that is proportional to an unfiltered rate metric only above a threshold where
-    signal exceeds residual background leakage.
+  abstract_form: 'Apply a moving-average high-pass filter to a composite time series
+    to project out a slowly varying nuisance component, then measure disturbance amplitude
+    on the residual, yielding a signal-dominated metric that is proportional to an
+    unfiltered rate metric only above a threshold where signal exceeds residual background
+    leakage.
 
     '
-  before_state: 'A raw time series containing a large, slowly varying background component (e.g., diurnal
-    drift) superimposed with smaller, faster genuine-signal oscillations; an unfiltered rate-based metric
-    computed on this series inherits the background and cannot resolve weak signals.
+  before_state: 'A raw time series containing a large, slowly varying background component
+    (e.g., diurnal drift) superimposed with smaller, faster genuine-signal oscillations;
+    an unfiltered rate-based metric computed on this series inherits the background
+    and cannot resolve weak signals.
 
     '
-  obstacle: 'The background component dominates the variance of any unfiltered derivative or rate metric,
-    creating a floor below which genuine weak signals are indistinguishable from background variation;
-    this floor breaks proportionality between filtered and unfiltered metrics at low signal levels.
+  obstacle: 'The background component dominates the variance of any unfiltered derivative
+    or rate metric, creating a floor below which genuine weak signals are indistinguishable
+    from background variation; this floor breaks proportionality between filtered
+    and unfiltered metrics at low signal levels.
 
     '
-  transformation: '(1) Compute a moving average of the raw series over a window corresponding to the background
-    timescale. (2) Subtract this moving average from the raw series to obtain a high-pass residual containing
-    only periods shorter than the window. (3) Measure the amplitude (e.g., mean absolute deviation) of
-    the residual per source, then aggregate across sources. (4) Optionally, fit a multi-parameter linear
-    model to decompose variance into background, external-driver, and signal contributions, quantifying
-    the fraction of variance attributable to each.
+  transformation: '(1) Compute a moving average of the raw series over a window corresponding
+    to the background timescale. (2) Subtract this moving average from the raw series
+    to obtain a high-pass residual containing only periods shorter than the window.
+    (3) Measure the amplitude (e.g., mean absolute deviation) of the residual per
+    source, then aggregate across sources. (4) Optionally, fit a multi-parameter linear
+    model to decompose variance into background, external-driver, and signal contributions,
+    quantifying the fraction of variance attributable to each.
 
     '
-  invariant_exploited: 'Timescale separation: the background nuisance varies on a timescale much longer
-    than the signal of interest, so a moving-average filter with an intermediate cutoff window approximately
-    projects onto the orthogonal complement of the background subspace in the discrete-time signal space.
+  invariant_exploited: 'Timescale separation: the background nuisance varies on a
+    timescale much longer than the signal of interest, so a moving-average filter
+    with an intermediate cutoff window approximately projects onto the orthogonal
+    complement of the background subspace in the discrete-time signal space.
 
     '
-  cost_paid: 'A fixed temporal resolution cutoff (periods longer than the moving-average window are irrecoverably
-    removed); any genuine signal with timescale comparable to or longer than the cutoff is lost; the filter
-    introduces edge effects at series boundaries; the proportionality constant between filtered and unfiltered
-    metrics is regime-dependent (valid only above a threshold amplitude).
+  cost_paid: 'A fixed temporal resolution cutoff (periods longer than the moving-average
+    window are irrecoverably removed); any genuine signal with timescale comparable
+    to or longer than the cutoff is lost; the filter introduces edge effects at series
+    boundaries; the proportionality constant between filtered and unfiltered metrics
+    is regime-dependent (valid only above a threshold amplitude).
 
     '
   preconditions:
-  - The background nuisance must vary on a timescale clearly longer than the signal of interest (timescale
-    separation exists)
-  - The temporal sampling rate must be at least twice the highest signal frequency of interest (Nyquist
-    condition for the signal band)
-  - The background must be approximately stationary over the moving-average window (no abrupt jumps within
-    the window)
+  - The background nuisance must vary on a timescale clearly longer than the signal
+    of interest (timescale separation exists)
+  - The temporal sampling rate must be at least twice the highest signal frequency
+    of interest (Nyquist condition for the signal band)
+  - The background must be approximately stationary over the moving-average window
+    (no abrupt jumps within the window)
   failure_modes:
-  - If the signal band overlaps the background band (no spectral gap), the high-pass filter attenuates
-    part of the genuine signal, reducing sensitivity
-  - If the background is non-stationary on timescales shorter than the moving-average window (e.g., step
-    changes), residual leakage inflates the filtered metric, recreating the original contamination problem
-  - Below the threshold amplitude where signal is comparable to residual background leakage, proportionality
-    between filtered and unfiltered metrics breaks down and the filtered metric's noise floor limits detection
+  - If the signal band overlaps the background band (no spectral gap), the high-pass
+    filter attenuates part of the genuine signal, reducing sensitivity
+  - If the background is non-stationary on timescales shorter than the moving-average
+    window (e.g., step changes), residual leakage inflates the filtered metric, recreating
+    the original contamination problem
+  - Below the threshold amplitude where signal is comparable to residual background
+    leakage, proportionality between filtered and unfiltered metrics breaks down and
+    the filtered metric's noise floor limits detection
 sources:
 - id: ARXIV-1911.02784
-  title: Comparison of AATR and WTEC indices in the studies of the level of ionospheric disturbance
+  title: Comparison of AATR and WTEC indices in the studies of the level of ionospheric
+    disturbance
   url: https://arxiv.org/abs/1911.02784
 solves:
 - P-comparison-of-aatr-and-wtec-indices-in-the-studies-of-th
@@ -183,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

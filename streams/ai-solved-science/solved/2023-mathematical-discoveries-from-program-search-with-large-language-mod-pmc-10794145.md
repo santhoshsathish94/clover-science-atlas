@@ -12,136 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 6db7cf7bb0db9ea31da11a8855aa5d5d8914121d3930f2444bde1524b71fb9f9
-one_sentence_insight: FunSearch evolves short programs that generate solutions rather than searching for
-  solutions directly, pairing a frozen LLM with a systematic evaluator to filter confabulations.
-the_trick: Instead of asking an LLM to output a solution, FunSearch evolves a compact priority function
-  inside a fixed greedy skeleton using an island-based evolutionary loop with best-shot prompting. The
-  evaluator scores every candidate program deterministically, so the LLM only needs to supply diverse
-  syntactically valid code variants while the evaluator guarantees correctness.
-counterfactual: Without program-space search, an LLM alone tends to reproduce known results or confabulate
-  incorrect solutions, falling short of genuinely novel verifiable discoveries. Without the systematic
-  evaluator, there is no reliable filter to discard confabulated or incorrect programs.
+one_sentence_insight: FunSearch evolves short programs that generate solutions rather
+  than searching for solutions directly, pairing a frozen LLM with a systematic evaluator
+  to filter confabulations.
+the_trick: Instead of asking an LLM to output a solution, FunSearch evolves a compact
+  priority function inside a fixed greedy skeleton using an island-based evolutionary
+  loop with best-shot prompting. The evaluator scores every candidate program deterministically,
+  so the LLM only needs to supply diverse syntactically valid code variants while
+  the evaluator guarantees correctness.
+counterfactual: Without program-space search, an LLM alone tends to reproduce known
+  results or confabulate incorrect solutions, falling short of genuinely novel verifiable
+  discoveries. Without the systematic evaluator, there is no reliable filter to discard
+  confabulated or incorrect programs.
 enabling_conditions:
-- An efficient evaluate function exists that can score candidate solutions without solving the problem
-  itself
+- An efficient evaluate function exists that can score candidate solutions without
+  solving the problem itself
 - The problem admits a greedy skeleton where only a priority function needs evolution
-- The LLM is frozen (pretrained) and used purely as a diverse program generator, not as a reasoning engine
-- Island-based evolutionary model maintains population diversity and prevents premature convergence
-- Distributed architecture with parallel samplers and evaluators enables scaling to millions of LLM samples
+- The LLM is frozen (pretrained) and used purely as a diverse program generator, not
+  as a reasoning engine
+- Island-based evolutionary model maintains population diversity and prevents premature
+  convergence
+- Distributed architecture with parallel samplers and evaluators enables scaling to
+  millions of LLM samples
 problem_structure:
-  objects: Discrete combinatorial structures (e.g., sets of vectors in Z_3^n, item-to-bin assignments)
-    and short programs (priority functions) that generate them greedily.
-  unknown: The optimal or improved constructive solution—e.g., the largest cap set for a given n, the
-    cap set capacity lower bound, or a superior bin-packing heuristic.
-  constraints: Hard structural constraints such as no-three-collinear condition (no three distinct vectors
-    summing to zero mod 3) for cap sets, or fixed bin capacity for packing. Programs must produce correct
-    output within time and memory limits.
-  objective: Maximize the size or quality of the constructed solution as scored by the evaluator function
-    (cap set size, fraction of excess bins).
-  regime: Combinatorial explosion regime where brute-force search is infeasible (e.g., 3^1600 candidates
-    for n=8), far beyond exhaustive enumeration.
-  invariants: The evaluator function is deterministic and fixed; the skeleton boilerplate (greedy selection
-    logic) is fixed; only the priority function body evolves. Correctness of output is invariant—any program
-    producing invalid output is discarded.
+  objects: Discrete combinatorial structures (e.g., sets of vectors in Z_3^n, item-to-bin
+    assignments) and short programs (priority functions) that generate them greedily.
+  unknown: The optimal or improved constructive solution—e.g., the largest cap set
+    for a given n, the cap set capacity lower bound, or a superior bin-packing heuristic.
+  constraints: Hard structural constraints such as no-three-collinear condition (no
+    three distinct vectors summing to zero mod 3) for cap sets, or fixed bin capacity
+    for packing. Programs must produce correct output within time and memory limits.
+  objective: Maximize the size or quality of the constructed solution as scored by
+    the evaluator function (cap set size, fraction of excess bins).
+  regime: Combinatorial explosion regime where brute-force search is infeasible (e.g.,
+    3^1600 candidates for n=8), far beyond exhaustive enumeration.
+  invariants: The evaluator function is deterministic and fixed; the skeleton boilerplate
+    (greedy selection logic) is fixed; only the priority function body evolves. Correctness
+    of output is invariant—any program producing invalid output is discarded.
 failed_attempts:
 - approach: Direct LLM solution generation (asking the LLM to output a solution directly)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: LLMs suffer from confabulations—plausible but incorrect statements—and when asked to
-    directly solve open problems they reproduce known results from training data or generate incorrect
-    solutions, falling short of going beyond existing results.
+  why_it_failed: LLMs suffer from confabulations—plausible but incorrect statements—and
+    when asked to directly solve open problems they reproduce known results from training
+    data or generate incorrect solutions, falling short of going beyond existing results.
   span: s:004
 - approach: Brute-force combinatorial search over solution space
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Brute-force search is infeasible at scale because the number of candidates grows exponentially
-    (e.g., around 3^1600 for n=8 in the cap set problem), making exhaustive enumeration impossible.
+  why_it_failed: Brute-force search is infeasible at scale because the number of candidates
+    grows exponentially (e.g., around 3^1600 for n=8 in the cap set problem), making
+    exhaustive enumeration impossible.
   span: s:022
 - approach: Prior methods imposing restrictions on the search space
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous methods imposed potentially suboptimal restrictions on the search space, limiting
-    the quality of discoverable solutions and preventing improvement beyond known bounds.
+  why_it_failed: Previous methods imposed potentially suboptimal restrictions on the
+    search space, limiting the quality of discoverable solutions and preventing improvement
+    beyond known bounds.
   span: s:022
 - approach: Standard bin-packing heuristics (first fit, best fit)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Well-studied heuristics with strong worst-case performance guarantees often show poor
-    practical performance, and designing better heuristics is difficult in practice due to the complexity
-    of the heuristic design space.
+  why_it_failed: Well-studied heuristics with strong worst-case performance guarantees
+    often show poor practical performance, and designing better heuristics is difficult
+    in practice due to the complexity of the heuristic design space.
   span: s:033
 operator_interface:
   requires:
-  - A deterministic evaluator function that can score any candidate solution without domain-specific human
-    judgment
-  - A program skeleton that isolates the critical decision logic as a replaceable function while keeping
-    boilerplate fixed
-  - A sufficiently large but structured search space where candidate programs can be executed and scored
-    in bounded time
-  - A frozen pretrained generative model capable of producing syntactically valid program variants from
-    scored exemplars
+  - A deterministic evaluator function that can score any candidate solution without
+    domain-specific human judgment
+  - A program skeleton that isolates the critical decision logic as a replaceable
+    function while keeping boilerplate fixed
+  - A sufficiently large but structured search space where candidate programs can
+    be executed and scored in bounded time
+  - A frozen pretrained generative model capable of producing syntactically valid
+    program variants from scored exemplars
   produces:
-  - A population of evolved programs whose outputs are guaranteed correct by the evaluator, with progressively
-    higher scores over iterations
-  - A compact, human-inspectable program encoding a constructive strategy that generalizes beyond brute-force
-    enumeration
+  - A population of evolved programs whose outputs are guaranteed correct by the evaluator,
+    with progressively higher scores over iterations
+  - A compact, human-inspectable program encoding a constructive strategy that generalizes
+    beyond brute-force enumeration
   conflicts_with:
   - Problems where no efficient or reliable evaluator function exists
-  - Problems whose solution requires algorithmic structures fundamentally outside the chosen skeleton's
-    expressiveness
-  - Domains where the evaluator itself is noisy, approximate, or gameable by the search process
+  - Problems whose solution requires algorithmic structures fundamentally outside
+    the chosen skeleton's expressiveness
+  - Domains where the evaluator itself is noisy, approximate, or gameable by the search
+    process
 operator_card:
   operator_class: evolutionary_or_program_search
-  abstract_form: 'Evolve a population of short programs in a structured search space using a frozen generative
-    model for mutation and a deterministic evaluator for selection, maintaining diversity via island-based
-    subpopulations with periodic migration, to discover constructive strategies that outperform direct
-    solution search.
+  abstract_form: 'Evolve a population of short programs in a structured search space
+    using a frozen generative model for mutation and a deterministic evaluator for
+    selection, maintaining diversity via island-based subpopulations with periodic
+    migration, to discover constructive strategies that outperform direct solution
+    search.
 
     '
-  before_state: 'A search space of candidate solutions too large for exhaustive enumeration, with no reliable
-    generative mechanism to propose correct novel solutions directly; a generative model that can produce
-    plausible but unverified outputs.
+  before_state: 'A search space of candidate solutions too large for exhaustive enumeration,
+    with no reliable generative mechanism to propose correct novel solutions directly;
+    a generative model that can produce plausible but unverified outputs.
 
     '
-  obstacle: 'Direct search for solutions operates in an unstructured, combinatorially explosive space,
-    while ungrounded generative proposals cannot be trusted to be correct—there is no mechanism to simultaneously
-    ensure validity and drive improvement toward optimality.
+  obstacle: 'Direct search for solutions operates in an unstructured, combinatorially
+    explosive space, while ungrounded generative proposals cannot be trusted to be
+    correct—there is no mechanism to simultaneously ensure validity and drive improvement
+    toward optimality.
 
     '
-  transformation: 'Reframe the search from solution-space to program-space: represent each candidate solution
-    implicitly as a short program (a priority or scoring function within a fixed skeleton), then run an
-    island-based evolutionary loop where a frozen generative model proposes program variants via best-shot
-    prompting from a scored database, a deterministic evaluator scores each variant, and periodic island
-    migration enables cross-population information flow.
+  transformation: 'Reframe the search from solution-space to program-space: represent
+    each candidate solution implicitly as a short program (a priority or scoring function
+    within a fixed skeleton), then run an island-based evolutionary loop where a frozen
+    generative model proposes program variants via best-shot prompting from a scored
+    database, a deterministic evaluator scores each variant, and periodic island migration
+    enables cross-population information flow.
 
     '
-  invariant_exploited: 'The asymmetry between evaluation and generation: verifying whether a candidate
-    solution is valid and scoring its quality is computationally cheap and deterministic, while finding
-    the optimal solution is intractable—this gap allows the evaluator to act as a hard filter that converts
-    unreliable generative proposals into a reliable selection signal.
+  invariant_exploited: 'The asymmetry between evaluation and generation: verifying
+    whether a candidate solution is valid and scoring its quality is computationally
+    cheap and deterministic, while finding the optimal solution is intractable—this
+    gap allows the evaluator to act as a hard filter that converts unreliable generative
+    proposals into a reliable selection signal.
 
     '
-  cost_paid: 'Millions of generative model samples and parallel evaluator executions; the skeleton constrains
-    the space of discoverable solutions to those expressible within the chosen program structure; human
-    interpretation is required to extract generalizable insights from discovered programs.
+  cost_paid: 'Millions of generative model samples and parallel evaluator executions;
+    the skeleton constrains the space of discoverable solutions to those expressible
+    within the chosen program structure; human interpretation is required to extract
+    generalizable insights from discovered programs.
 
     '
   preconditions:
-  - A deterministic, efficiently computable evaluator function exists that scores candidate solutions
-    on a well-defined objective
-  - The solution can be implicitly represented as the output of a short program within a fixed algorithmic
-    skeleton
-  - A generative model is available that can produce syntactically valid program variants conditioned
-    on scored exemplar programs
-  - Sufficient compute budget exists to run millions of generate-evaluate cycles in a distributed fashion
+  - A deterministic, efficiently computable evaluator function exists that scores
+    candidate solutions on a well-defined objective
+  - The solution can be implicitly represented as the output of a short program within
+    a fixed algorithmic skeleton
+  - A generative model is available that can produce syntactically valid program variants
+    conditioned on scored exemplar programs
+  - Sufficient compute budget exists to run millions of generate-evaluate cycles in
+    a distributed fashion
   failure_modes:
   - No efficient evaluator exists, making the selection signal unavailable or unreliable
-  - The chosen skeleton cannot express the algorithmic structure needed for the optimal solution, capping
-    discoverable performance
-  - The evaluator is gameable or noisy, causing the evolutionary loop to converge on degenerate or incorrect
-    solutions
-  - The generative model lacks sufficient diversity in its program proposals, causing premature convergence
-    within islands
+  - The chosen skeleton cannot express the algorithmic structure needed for the optimal
+    solution, capping discoverable performance
+  - The evaluator is gameable or noisy, causing the evolutionary loop to converge
+    on degenerate or incorrect solutions
+  - The generative model lacks sufficient diversity in its program proposals, causing
+    premature convergence within islands
 sources:
 - id: PMC-10794145
   title: Mathematical discoveries from program search with large language models
@@ -188,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

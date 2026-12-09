@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2890811553
 kind: solved_problem
-title: 'How to Compete: The Impact of Workplace Practices and Information Technology on Productivity'
+title: 'How to Compete: The Impact of Workplace Practices and Information Technology
+  on Productivity'
 year: 2001
 streams:
 - economics
@@ -12,152 +13,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 29ac173edbd7c5859e2743bc0873d1af04880c89393b744af4ac379f26fcc95a
-one_sentence_insight: Productivity gains come not from adopting a workplace practice but from how deeply
-  it is implemented, especially through genuine employee participation in decision-making.
-the_trick: Interact a wide range of workplace practices with each other and with union status rather than
-  treating each practice as an isolated dummy or grouping them into arbitrary bundles. This reveals that
-  productivity depends on implementation quality — measured by the proportion of workers in regular decision-making
-  — and on the type of labor-management relations, reconciling a previously contradictory range of union
-  productivity estimates from −3% to +22%.
-counterfactual: Without interaction terms, a firm that adopts TQM but maintains top-down control would
-  appear identical to a firm that adopts TQM with genuine employee participation, masking the true source
-  of productivity gains. The wildly divergent union productivity estimates from prior literature would
-  remain irreconcilable.
+one_sentence_insight: Productivity gains come not from adopting a workplace practice
+  but from how deeply it is implemented, especially through genuine employee participation
+  in decision-making.
+the_trick: Interact a wide range of workplace practices with each other and with union
+  status rather than treating each practice as an isolated dummy or grouping them
+  into arbitrary bundles. This reveals that productivity depends on implementation
+  quality — measured by the proportion of workers in regular decision-making — and
+  on the type of labor-management relations, reconciling a previously contradictory
+  range of union productivity estimates from −3% to +22%.
+counterfactual: Without interaction terms, a firm that adopts TQM but maintains top-down
+  control would appear identical to a firm that adopts TQM with genuine employee participation,
+  masking the true source of productivity gains. The wildly divergent union productivity
+  estimates from prior literature would remain irreconcilable.
 enabling_conditions:
-- Nationally representative establishment-level survey (EQW-NES) with a 75 percent response rate and plant-manager
-  respondents
-- Matched longitudinal Census Longitudinal Research Database covering 1987–1993 for production function
+- Nationally representative establishment-level survey (EQW-NES) with a 75 percent
+  response rate and plant-manager respondents
+- Matched longitudinal Census Longitudinal Research Database covering 1987–1993 for
+  production function estimation
+- Balanced panel of 627 manufacturing establishments enabling within and GMM fixed-effects
   estimation
-- Balanced panel of 627 manufacturing establishments enabling within and GMM fixed-effects estimation
-- Ability to measure implementation quality (proportion of workers in regular decision-making) as a continuous
-  variable, not a binary adoption dummy
+- Ability to measure implementation quality (proportion of workers in regular decision-making)
+  as a continuous variable, not a binary adoption dummy
 problem_structure:
-  objects: Establishment-level production functions (augmented Cobb-Douglas) with inputs capital, materials,
-    production and non-production labor, plus a vector of workplace practice dummies, human capital measures,
-    and interaction terms among practices and union status.
-  unknown: The causal contribution of each workplace practice, human capital investment, and computer
-    usage on labor productivity, and how interactions between practices and labor-management relations
-    modify those contributions.
-  constraints: Only manufacturing establishments covered by the Census LRD; balanced panel restricts to
-    establishments present throughout 1987–1993; fixed-effects specification assumes time-invariant unobserved
-    establishment effects; survey nonresponse skews toward larger establishments.
-  objective: Identify which combinations and implementation qualities of workplace practices maximize
-    establishment-level labor productivity, and reconcile contradictory prior estimates of union effects
-    on productivity.
-  regime: Cross-section and short panel (1987–1993) of U.S. manufacturing establishments; moderate sample
-    size (627 establishments) with rich practice-level variation.
-  invariants: The Cobb-Douglas log-linear structure of the production function; the distinction between
-    production and non-production workers; the perpetual inventory method for capital stock construction
-    using industry-specific deflators.
+  objects: Establishment-level production functions (augmented Cobb-Douglas) with
+    inputs capital, materials, production and non-production labor, plus a vector
+    of workplace practice dummies, human capital measures, and interaction terms among
+    practices and union status.
+  unknown: The causal contribution of each workplace practice, human capital investment,
+    and computer usage on labor productivity, and how interactions between practices
+    and labor-management relations modify those contributions.
+  constraints: Only manufacturing establishments covered by the Census LRD; balanced
+    panel restricts to establishments present throughout 1987–1993; fixed-effects
+    specification assumes time-invariant unobserved establishment effects; survey
+    nonresponse skews toward larger establishments.
+  objective: Identify which combinations and implementation qualities of workplace
+    practices maximize establishment-level labor productivity, and reconcile contradictory
+    prior estimates of union effects on productivity.
+  regime: Cross-section and short panel (1987–1993) of U.S. manufacturing establishments;
+    moderate sample size (627 establishments) with rich practice-level variation.
+  invariants: The Cobb-Douglas log-linear structure of the production function; the
+    distinction between production and non-production workers; the perpetual inventory
+    method for capital stock construction using industry-specific deflators.
 failed_attempts:
-- approach: Case studies of individual auto plants, paper mills, and apparel plants (Krafcik 1988, Womack
-    et al. 1991, Ichniowski 1992, Berg et al. 1996)
+- approach: Case studies of individual auto plants, paper mills, and apparel plants
+    (Krafcik 1988, Womack et al. 1991, Ichniowski 1992, Berg et al. 1996)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Case studies provided rich qualitative detail about specific establishments but could
-    not be generalized to a broader spectrum of the economy, making it impossible to identify economy-wide
-    causal contributions of workplace practices.
+  why_it_failed: Case studies provided rich qualitative detail about specific establishments
+    but could not be generalized to a broader spectrum of the economy, making it impossible
+    to identify economy-wide causal contributions of workplace practices.
   span: s:009
-- approach: Cross-section and panel surveys with low response rates restricted to publicly held firms
-    (Ichniowski 1990, Huselid 1995)
+- approach: Cross-section and panel surveys with low response rates restricted to
+    publicly held firms (Ichniowski 1990, Huselid 1995)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Low survey response rates (28 percent cross-section, 20 percent panel), restriction to
-    publicly held firms with more than 100 employees, and respondents who were not necessarily the plant
-    manager implementing policies introduced severe selection and measurement bias.
+  why_it_failed: Low survey response rates (28 percent cross-section, 20 percent panel),
+    restriction to publicly held firms with more than 100 employees, and respondents
+    who were not necessarily the plant manager implementing policies introduced severe
+    selection and measurement bias.
   span: s:011
-- approach: Arbitrary bundle indices or factor-analysis grouping of workplace practices (Huselid, Ichniowski,
-    Delaney and Huselid)
+- approach: Arbitrary bundle indices or factor-analysis grouping of workplace practices
+    (Huselid, Ichniowski, Delaney and Huselid)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Evidence on synergies between bundled practices was mixed — some authors argued bundles
-    matter more than individual practices while others found no evidence of bundles — because arbitrary
-    grouping or factor analysis obscured which specific interactions drove productivity differences.
+  why_it_failed: Evidence on synergies between bundled practices was mixed — some
+    authors argued bundles matter more than individual practices while others found
+    no evidence of bundles — because arbitrary grouping or factor analysis obscured
+    which specific interactions drove productivity differences.
   span: s:012
-- approach: Standalone union dummy variables in production function regressions (Clark 1984, Brown and
-    Medoff 1978, Freeman and Medoff 1984)
+- approach: Standalone union dummy variables in production function regressions (Clark
+    1984, Brown and Medoff 1978, Freeman and Medoff 1984)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Union productivity estimates ranged from minus 3 percent to plus 22 percent to no effect
-    with no reconciliation mechanism, because a single union dummy conflated fundamentally different labor-management
-    regimes without interacting union status with workplace practices.
+  why_it_failed: Union productivity estimates ranged from minus 3 percent to plus
+    22 percent to no effect with no reconciliation mechanism, because a single union
+    dummy conflated fundamentally different labor-management regimes without interacting
+    union status with workplace practices.
   span: s:013
 operator_interface:
   requires:
-  - A set of binary or continuous treatment indicators whose individual effects are suspected to be conditional
-    on each other or on a third moderator variable
-  - A panel or repeated-cross-section structure enabling within-unit fixed-effects differencing to absorb
-    time-invariant unobserved heterogeneity
-  - A response or survey instrument with sufficiently high coverage to avoid selection bias in treatment
-    indicators
+  - A set of binary or continuous treatment indicators whose individual effects are
+    suspected to be conditional on each other or on a third moderator variable
+  - A panel or repeated-cross-section structure enabling within-unit fixed-effects
+    differencing to absorb time-invariant unobserved heterogeneity
+  - A response or survey instrument with sufficiently high coverage to avoid selection
+    bias in treatment indicators
   produces:
-  - Pairwise and higher-order interaction coefficients that isolate implementation-quality or context-dependent
-    effects from mere adoption effects
-  - Reconciliation of apparently contradictory main-effect estimates across heterogeneous subpopulations
-    defined by a moderator
+  - Pairwise and higher-order interaction coefficients that isolate implementation-quality
+    or context-dependent effects from mere adoption effects
+  - Reconciliation of apparently contradictory main-effect estimates across heterogeneous
+    subpopulations defined by a moderator
   conflicts_with:
-  - When treatment indicators are time-varying within the panel window, the fixed-effects specification
-    that absorbs time-invariant unit effects becomes misspecified
-  - When the number of pairwise interactions among treatment indicators approaches the number of observations,
-    degrees-of-freedom exhaustion and multicollinearity destabilize estimates
+  - When treatment indicators are time-varying within the panel window, the fixed-effects
+    specification that absorbs time-invariant unit effects becomes misspecified
+  - When the number of pairwise interactions among treatment indicators approaches
+    the number of observations, degrees-of-freedom exhaustion and multicollinearity
+    destabilize estimates
 operator_card:
   operator_class: partialling_out
-  abstract_form: 'Interact a set of treatment indicators with each other and with a moderator variable
-    inside a log-linear production model, then use within-unit fixed-effects differencing to partial out
-    time-invariant unobserved heterogeneity, so that each interaction coefficient isolates the conditional
-    (context-dependent) marginal contribution of a treatment beyond its own main effect.
+  abstract_form: 'Interact a set of treatment indicators with each other and with
+    a moderator variable inside a log-linear production model, then use within-unit
+    fixed-effects differencing to partial out time-invariant unobserved heterogeneity,
+    so that each interaction coefficient isolates the conditional (context-dependent)
+    marginal contribution of a treatment beyond its own main effect.
 
     '
-  before_state: 'A panel of units observed over time, each characterized by a vector of binary or continuous
-    treatment indicators and a moderator variable, with an outcome (log output) that is regressed on main
-    effects only; the residual variance is inflated by unobserved unit-level heterogeneity and by omitted
-    pairwise synergies among treatments.
+  before_state: 'A panel of units observed over time, each characterized by a vector
+    of binary or continuous treatment indicators and a moderator variable, with an
+    outcome (log output) that is regressed on main effects only; the residual variance
+    is inflated by unobserved unit-level heterogeneity and by omitted pairwise synergies
+    among treatments.
 
     '
-  obstacle: 'Main-effect-only specification conflates qualitatively different implementation modes of
-    the same treatment into a single average coefficient, masking the true source of outcome variation;
-    arbitrary bundle indices or factor-analysis groupings impose restrictive structure that may miss or
-    misattribute synergies; time-invariant unobserved unit effects bias OLS estimates of treatment coefficients.
+  obstacle: 'Main-effect-only specification conflates qualitatively different implementation
+    modes of the same treatment into a single average coefficient, masking the true
+    source of outcome variation; arbitrary bundle indices or factor-analysis groupings
+    impose restrictive structure that may miss or misattribute synergies; time-invariant
+    unobserved unit effects bias OLS estimates of treatment coefficients.
 
     '
-  transformation: '(1) Construct all pairwise interaction terms among treatment indicators and between
-    each treatment and the moderator variable. (2) Estimate the augmented log-linear model with these
-    interaction terms. (3) Apply within-unit (fixed-effects) differencing or GMM to partial out time-invariant
-    unobserved unit effects, yielding consistent estimates of interaction coefficients that capture conditional
-    treatment effects.
+  transformation: '(1) Construct all pairwise interaction terms among treatment indicators
+    and between each treatment and the moderator variable. (2) Estimate the augmented
+    log-linear model with these interaction terms. (3) Apply within-unit (fixed-effects)
+    differencing or GMM to partial out time-invariant unobserved unit effects, yielding
+    consistent estimates of interaction coefficients that capture conditional treatment
+    effects.
 
     '
-  invariant_exploited: 'The log-linear (Cobb-Douglas) identity ensures that interaction coefficients in
-    the augmented model are additive contributions to the log-outcome gap, so the productivity difference
-    between two units sharing the same main-effect treatments but differing in implementation quality
-    is fully attributable to the interaction terms — a Frisch–Waugh–Lovell-style partialling-out of the
-    main effects from the interaction terms.
+  invariant_exploited: 'The log-linear (Cobb-Douglas) identity ensures that interaction
+    coefficients in the augmented model are additive contributions to the log-outcome
+    gap, so the productivity difference between two units sharing the same main-effect
+    treatments but differing in implementation quality is fully attributable to the
+    interaction terms — a Frisch–Waugh–Lovell-style partialling-out of the main effects
+    from the interaction terms.
 
     '
-  cost_paid: 'Each additional pairwise interaction consumes one degree of freedom; with k treatment indicators
-    the number of pairwise interactions grows as k(k−1)/2, inflating variance and requiring a sufficiently
-    large panel (N × T) to maintain statistical power. The fixed-effects differencing itself removes all
-    between-unit variation, so any treatment that is time-invariant within the panel window is absorbed
-    and cannot be estimated.
+  cost_paid: 'Each additional pairwise interaction consumes one degree of freedom;
+    with k treatment indicators the number of pairwise interactions grows as k(k−1)/2,
+    inflating variance and requiring a sufficiently large panel (N × T) to maintain
+    statistical power. The fixed-effects differencing itself removes all between-unit
+    variation, so any treatment that is time-invariant within the panel window is
+    absorbed and cannot be estimated.
 
     '
   preconditions:
-  - Treatment indicators must be measured with sufficient reliability (high survey response rate, knowledgeable
-    respondents) to avoid attenuation bias in interaction terms
-  - The panel must span enough time periods to identify within-unit variation in at least the key treatment
-    variables
-  - The number of units and time periods must be large enough relative to the number of interaction terms
-    to avoid degrees-of-freedom exhaustion
+  - Treatment indicators must be measured with sufficient reliability (high survey
+    response rate, knowledgeable respondents) to avoid attenuation bias in interaction
+    terms
+  - The panel must span enough time periods to identify within-unit variation in at
+    least the key treatment variables
+  - The number of units and time periods must be large enough relative to the number
+    of interaction terms to avoid degrees-of-freedom exhaustion
   failure_modes:
-  - When treatments change rapidly within the observation window, the fixed-effects assumption that unobserved
-    unit effects are time-invariant is violated, reintroducing omitted-variable bias
-  - When the sample is restricted to a narrow sector (e.g., manufacturing only), interaction coefficients
-    may not generalize to other sectors without external validation
-  - When the moderator variable is itself endogenous to the outcome, interaction estimates are biased
-    and cannot be interpreted causally without an additional identification strategy
+  - When treatments change rapidly within the observation window, the fixed-effects
+    assumption that unobserved unit effects are time-invariant is violated, reintroducing
+    omitted-variable bias
+  - When the sample is restricted to a narrow sector (e.g., manufacturing only), interaction
+    coefficients may not generalize to other sectors without external validation
+  - When the moderator variable is itself endogenous to the outcome, interaction estimates
+    are biased and cannot be interpreted causally without an additional identification
+    strategy
 sources:
 - id: W2890811553
-  title: 'How to Compete: The Impact of Workplace Practices and Information Technology on Productivity'
+  title: 'How to Compete: The Impact of Workplace Practices and Information Technology
+    on Productivity'
   url: https://doi.org/10.1162/00346530152480081
 solves:
 - P-how-to-compete-the-impact-of-workplace-practices-and-inf
@@ -202,6 +222,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

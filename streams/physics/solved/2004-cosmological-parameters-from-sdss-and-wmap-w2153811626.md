@@ -12,129 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e6fad43ea598e1ed87bf676de9e4439a3838d0155a4dfcb2dc477cb7aa0c2cb3
-one_sentence_insight: Combining SDSS galaxy clustering with WMAP CMB data breaks the geometric degeneracy
-  that prevents either dataset alone from tightly constraining cosmological parameters.
-the_trick: The CMB acoustic peak locations are degenerate along a banana-shaped curve in the (Omega_m,
-  Omega_Lambda) plane, meaning curvature and dark energy can trade off freely without shifting peak positions.
-  Adding the SDSS matter power spectrum shape parameter h·Omega_m = 0.21 ± 0.03 cuts across this degeneracy
-  direction, providing an orthogonal constraint that pins down both parameters simultaneously.
-counterfactual: Without SDSS galaxy clustering data, WMAP alone constrains Omega_Lambda only to 0.674
-  (+0.086, −0.093) in the 6-parameter vanilla model, and the detection of dark energy is not robust at
-  high significance. The geometric degeneracy remains unbroken, leaving curvature and dark energy density
-  poorly determined.
+one_sentence_insight: Combining SDSS galaxy clustering with WMAP CMB data breaks the
+  geometric degeneracy that prevents either dataset alone from tightly constraining
+  cosmological parameters.
+the_trick: The CMB acoustic peak locations are degenerate along a banana-shaped curve
+  in the (Omega_m, Omega_Lambda) plane, meaning curvature and dark energy can trade
+  off freely without shifting peak positions. Adding the SDSS matter power spectrum
+  shape parameter h·Omega_m = 0.21 ± 0.03 cuts across this degeneracy direction, providing
+  an orthogonal constraint that pins down both parameters simultaneously.
+counterfactual: Without SDSS galaxy clustering data, WMAP alone constrains Omega_Lambda
+  only to 0.674 (+0.086, −0.093) in the 6-parameter vanilla model, and the detection
+  of dark energy is not robust at high significance. The geometric degeneracy remains
+  unbroken, leaving curvature and dark energy density poorly determined.
 enabling_conditions:
-- SDSS galaxy power spectrum measures P(k) for k ≤ 0.2 h/Mpc, providing matter distribution shape complementary
-  to CMB angular distances.
-- The degeneracy directions of CMB and SDSS constraints are nearly orthogonal in parameter space, enabling
-  multiplicative tightening of error bars.
-- CMBfast code accurately computes theoretical spectra from a 13-parameter model, enabling MCMC exploration
-  of the full parameter space.
+- SDSS galaxy power spectrum measures P(k) for k ≤ 0.2 h/Mpc, providing matter distribution
+  shape complementary to CMB angular distances.
+- The degeneracy directions of CMB and SDSS constraints are nearly orthogonal in parameter
+  space, enabling multiplicative tightening of error bars.
+- CMBfast code accurately computes theoretical spectra from a 13-parameter model,
+  enabling MCMC exploration of the full parameter space.
 - Uniform priors on MCMC parameters avoid theoretical bias from inflation-model assumptions.
 problem_structure:
-  objects: Thirteen cosmological parameters (tau, Omega_Lambda, omega_d, omega_b, f_nu, w, Omega_k, A_s,
-    n_s, alpha, r, n_t, b) parameterizing the concordance Lambda-CDM model; WMAP CMB temperature and polarization
-    power spectra; SDSS galaxy matter power spectrum P(k).
-  unknown: Posterior distributions and best-fit values for the six vanilla parameters (tau, Omega_Lambda,
-    omega_d, omega_b, A_s, n_s) and derived quantities including Omega_m, h, and curvature Omega_k.
-  constraints: CMB acoustic peak locations constrain angular diameter distances to last scattering but
-    are degenerate along a curve in (Omega_m, Omega_Lambda) space; SDSS P(k) shape constrains h·Omega_m
-    but is sensitive to nonlinear evolution at high k; flatness Omega_m + Omega_Lambda = 1 assumed in
-    vanilla model.
-  objective: Minimize the joint chi-squared between theoretical CMB and matter power spectra and observed
-    data via MCMC, identifying the posterior volume and degeneracy structure in the 13-parameter space.
-  regime: Linear perturbation regime for k ≤ 0.2 h/Mpc; CMB multipoles ell = 2 to 900; pre-Planck precision
-    era where percent-level parameter constraints are state of the art.
-  invariants: Angular diameter distance to last scattering surface; shape parameter h·Omega_m measured
-    by SDSS; acoustic peak ratio structure fixed by baryon-to-photon ratio omega_b/omega_d.
+  objects: Thirteen cosmological parameters (tau, Omega_Lambda, omega_d, omega_b,
+    f_nu, w, Omega_k, A_s, n_s, alpha, r, n_t, b) parameterizing the concordance Lambda-CDM
+    model; WMAP CMB temperature and polarization power spectra; SDSS galaxy matter
+    power spectrum P(k).
+  unknown: Posterior distributions and best-fit values for the six vanilla parameters
+    (tau, Omega_Lambda, omega_d, omega_b, A_s, n_s) and derived quantities including
+    Omega_m, h, and curvature Omega_k.
+  constraints: CMB acoustic peak locations constrain angular diameter distances to
+    last scattering but are degenerate along a curve in (Omega_m, Omega_Lambda) space;
+    SDSS P(k) shape constrains h·Omega_m but is sensitive to nonlinear evolution at
+    high k; flatness Omega_m + Omega_Lambda = 1 assumed in vanilla model.
+  objective: Minimize the joint chi-squared between theoretical CMB and matter power
+    spectra and observed data via MCMC, identifying the posterior volume and degeneracy
+    structure in the 13-parameter space.
+  regime: Linear perturbation regime for k ≤ 0.2 h/Mpc; CMB multipoles ell = 2 to
+    900; pre-Planck precision era where percent-level parameter constraints are state
+    of the art.
+  invariants: Angular diameter distance to last scattering surface; shape parameter
+    h·Omega_m measured by SDSS; acoustic peak ratio structure fixed by baryon-to-photon
+    ratio omega_b/omega_d.
 failed_attempts:
-- approach: WMAP-only analysis with theoretical priors fixing Omega_k = 0, r = 0, alpha = 0
+- approach: WMAP-only analysis with theoretical priors fixing Omega_k = 0, r = 0,
+    alpha = 0
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Fixing parameters to minimal values gave small error bars but relied on assumptions about
-    inflation models that could bias results, and the underlying geometric degeneracy between curvature
-    and dark energy remained unbroken without external data.
+  why_it_failed: Fixing parameters to minimal values gave small error bars but relied
+    on assumptions about inflation models that could bias results, and the underlying
+    geometric degeneracy between curvature and dark energy remained unbroken without
+    external data.
   span: s:002
-- approach: CMB fluctuations alone to simultaneously determine flatness and Hubble parameter
+- approach: CMB fluctuations alone to simultaneously determine flatness and Hubble
+    parameter
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: CMB data alone cannot distinguish between flat and curved universes because Omega_k,
-    h, and t_0 are strongly degenerate; multiple combinations of curvature and dark energy produce the
-    same angular diameter distances to the last-scattering surface, creating a long banana-shaped degeneracy
-    in the (Omega_m, Omega_Lambda) plane.
+  why_it_failed: CMB data alone cannot distinguish between flat and curved universes
+    because Omega_k, h, and t_0 are strongly degenerate; multiple combinations of
+    curvature and dark energy produce the same angular diameter distances to the last-scattering
+    surface, creating a long banana-shaped degeneracy in the (Omega_m, Omega_Lambda)
+    plane.
   span: s:011
 - approach: Pre-WMAP analyses with up to 11 free parameters from CMB data only
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Accurate constraints on most parameters were impossible without combining CMB with additional
-    data because of physically well-understood degeneracies that leave large volumes of parameter space
-    consistent with CMB observations alone.
+  why_it_failed: Accurate constraints on most parameters were impossible without combining
+    CMB with additional data because of physically well-understood degeneracies that
+    leave large volumes of parameter space consistent with CMB observations alone.
   span: s:002
 operator_interface:
   requires:
-  - At least two observation channels whose Fisher-information degeneracy directions are non-parallel
-    in parameter space
-  - A forward model mapping the full parameter vector to observable predictions for each channel
-  - Uniform or well-justified priors on all free parameters (no hidden theoretical priors baked in)
+  - At least two observation channels whose Fisher-information degeneracy directions
+    are non-parallel in parameter space
+  - A forward model mapping the full parameter vector to observable predictions for
+    each channel
+  - Uniform or well-justified priors on all free parameters (no hidden theoretical
+    priors baked in)
   produces:
-  - Posterior distributions on all free parameters with degeneracy directions broken by cross-channel
-    complementarity
+  - Posterior distributions on all free parameters with degeneracy directions broken
+    by cross-channel complementarity
   - A hierarchy of progressively constrained sub-models with goodness-of-fit comparisons
   conflicts_with:
   - When both channels share the same dominant degeneracy direction (no complementarity)
   - When one channel's systematic errors dominate and are not marginalized over
-  - When the parameter space is too high-dimensional for MCMC convergence within available compute
+  - When the parameter space is too high-dimensional for MCMC convergence within available
+    compute
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Combine two or more observation channels whose likelihood surfaces are degenerate along
-    distinct directions in a shared parameter space, so that their intersection uniquely identifies the
-    parameters that each channel alone cannot constrain.
+  abstract_form: 'Combine two or more observation channels whose likelihood surfaces
+    are degenerate along distinct directions in a shared parameter space, so that
+    their intersection uniquely identifies the parameters that each channel alone
+    cannot constrain.
 
     '
-  before_state: 'A parameter space of dimension N with a likelihood surface that is elongated along a
-    degenerate manifold (banana-shaped valley) because each observation channel constrains only a projection
-    of the full parameter vector, leaving a continuous family of parameter combinations equally consistent
-    with the data.
+  before_state: 'A parameter space of dimension N with a likelihood surface that is
+    elongated along a degenerate manifold (banana-shaped valley) because each observation
+    channel constrains only a projection of the full parameter vector, leaving a continuous
+    family of parameter combinations equally consistent with the data.
 
     '
-  obstacle: 'The geometric degeneracy: multiple distinct parameter combinations produce identical predictions
-    for one channel, so the posterior is a long thin ridge rather than a localized peak, and marginalizing
-    over nuisance parameters inflates uncertainties on the parameters of interest by factors of 2–3 or
-    more.
+  obstacle: 'The geometric degeneracy: multiple distinct parameter combinations produce
+    identical predictions for one channel, so the posterior is a long thin ridge rather
+    than a localized peak, and marginalizing over nuisance parameters inflates uncertainties
+    on the parameters of interest by factors of 2–3 or more.
 
     '
-  transformation: 'Joint likelihood construction: multiply (or equivalently, sum log-likelihoods of) two
-    or more independent observation channels whose degeneracy directions in parameter space are non-parallel,
-    then sample the joint posterior via MCMC over the full parameter vector with uniform priors, progressively
-    testing sub-models by fixing parameters to zero or to theoretical relations.
+  transformation: 'Joint likelihood construction: multiply (or equivalently, sum log-likelihoods
+    of) two or more independent observation channels whose degeneracy directions in
+    parameter space are non-parallel, then sample the joint posterior via MCMC over
+    the full parameter vector with uniform priors, progressively testing sub-models
+    by fixing parameters to zero or to theoretical relations.
 
     '
-  invariant_exploited: 'Complementarity of Fisher-information eigenvectors: the two channels'' degeneracy
-    ridges intersect transversally, so the joint likelihood localizes the posterior at their crossing
-    point even though each channel alone admits a continuous family of solutions.
+  invariant_exploited: 'Complementarity of Fisher-information eigenvectors: the two
+    channels'' degeneracy ridges intersect transversally, so the joint likelihood
+    localizes the posterior at their crossing point even though each channel alone
+    admits a continuous family of solutions.
 
     '
-  cost_paid: 'Computational cost of MCMC sampling in a 13-dimensional parameter space; reliance on a forward-model
-    code (CMBfast) to map parameters to observables; systematic errors from nonlinear structure formation
-    at small scales (k > 0.2 h/Mpc) must be controlled by a conservative scale cut, sacrificing some statistical
-    precision for robustness.
+  cost_paid: 'Computational cost of MCMC sampling in a 13-dimensional parameter space;
+    reliance on a forward-model code (CMBfast) to map parameters to observables; systematic
+    errors from nonlinear structure formation at small scales (k > 0.2 h/Mpc) must
+    be controlled by a conservative scale cut, sacrificing some statistical precision
+    for robustness.
 
     '
   preconditions:
-  - Two or more observation channels with independently measured, non-parallel degeneracy directions in
-    the shared parameter space
-  - A validated forward model that maps the full parameter vector to predicted observables for each channel
-  - Uniform priors on all free parameters (or explicitly justified theoretical priors) to avoid hidden
-    bias
-  - Scale cuts or systematic-error budgets that keep nonlinear or nuisance effects below statistical uncertainty
+  - Two or more observation channels with independently measured, non-parallel degeneracy
+    directions in the shared parameter space
+  - A validated forward model that maps the full parameter vector to predicted observables
+    for each channel
+  - Uniform priors on all free parameters (or explicitly justified theoretical priors)
+    to avoid hidden bias
+  - Scale cuts or systematic-error budgets that keep nonlinear or nuisance effects
+    below statistical uncertainty
   failure_modes:
-  - If both channels share the same dominant degeneracy direction, the joint posterior remains a long
-    ridge and no tightening occurs
-  - If one channel has unmodeled systematic errors larger than its statistical errors, the joint posterior
-    is biased toward the systematics
-  - If the parameter space is too high-dimensional or the forward model too expensive, MCMC convergence
-    fails or is intractable
-  - If the scale cut is too aggressive, statistical power is lost; if too lenient, nonlinear systematics
-    contaminate the likelihood
+  - If both channels share the same dominant degeneracy direction, the joint posterior
+    remains a long ridge and no tightening occurs
+  - If one channel has unmodeled systematic errors larger than its statistical errors,
+    the joint posterior is biased toward the systematics
+  - If the parameter space is too high-dimensional or the forward model too expensive,
+    MCMC convergence fails or is intractable
+  - If the scale cut is too aggressive, statistical power is lost; if too lenient,
+    nonlinear systematics contaminate the likelihood
 sources:
 - id: W2153811626
   title: Cosmological parameters from SDSS and WMAP
@@ -180,6 +200,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

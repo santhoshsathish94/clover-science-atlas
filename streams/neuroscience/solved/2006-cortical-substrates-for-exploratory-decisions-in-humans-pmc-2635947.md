@@ -12,147 +12,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6ce89893feaf66c2a29ff251bac16f6cf91df3508935477785ba89e1638e4a33
-one_sentence_insight: Human exploration is neurally dissociable from exploitation, governed by a dedicated
-  prefrontal control region rather than a unified reward-plus-information value signal.
-the_trick: The authors coupled a tight computational reinforcement-learning model comparison (softmax
-  vs. 1-greedy vs. softmax-with-uncertainty-bonus) to an fMRI four-armed bandit task with independently
-  drifting payoffs, then classified each trial as exploratory or exploitative according to the best-fitting
-  model and contrasted the two trial types neurally. This trial-level classification, derived from a model
-  that decisively beat alternatives, enabled a clean whole-brain-corrected neural contrast that isolated
-  anterior frontopolar cortex as an exploration-specific region.
-counterfactual: Had the uncertainty-bonus model fit better, the neural architecture would likely have
-  shown no discrete exploration-specific region, because a unified value metric that simultaneously prizes
-  information and reward would not predict anatomical separation of exploration and exploitation circuits.
-  Without the model-based trial classification, exploratory and exploitative responses remain seamlessly
-  mixed and no neuroimaging contrast can be constructed.
+one_sentence_insight: Human exploration is neurally dissociable from exploitation,
+  governed by a dedicated prefrontal control region rather than a unified reward-plus-information
+  value signal.
+the_trick: The authors coupled a tight computational reinforcement-learning model
+  comparison (softmax vs. 1-greedy vs. softmax-with-uncertainty-bonus) to an fMRI
+  four-armed bandit task with independently drifting payoffs, then classified each
+  trial as exploratory or exploitative according to the best-fitting model and contrasted
+  the two trial types neurally. This trial-level classification, derived from a model
+  that decisively beat alternatives, enabled a clean whole-brain-corrected neural
+  contrast that isolated anterior frontopolar cortex as an exploration-specific region.
+counterfactual: Had the uncertainty-bonus model fit better, the neural architecture
+  would likely have shown no discrete exploration-specific region, because a unified
+  value metric that simultaneously prizes information and reward would not predict
+  anatomical separation of exploration and exploitation circuits. Without the model-based
+  trial classification, exploratory and exploitative responses remain seamlessly mixed
+  and no neuroimaging contrast can be constructed.
 enabling_conditions:
-- Four-armed bandit task with independently drifting payoffs that forces subjects to alternate between
-  exploration and exploitation within a single session
-- Kalman-filter-based value learning shared across all three competing RL models, enabling fair likelihood
-  comparison
-- Decisive model comparison showing softmax beats 1-greedy and that the uncertainty-bonus parameter is
-  negligible, collapsing to the simpler softmax
-- Trial-level classification into exploratory vs. exploitative using the dominant machine under the best-fitting
-  model
-- Multiple regression analyses to rule out confounds such as option-switching and reaction time
+- Four-armed bandit task with independently drifting payoffs that forces subjects
+  to alternate between exploration and exploitation within a single session
+- Kalman-filter-based value learning shared across all three competing RL models,
+  enabling fair likelihood comparison
+- Decisive model comparison showing softmax beats 1-greedy and that the uncertainty-bonus
+  parameter is negligible, collapsing to the simpler softmax
+- Trial-level classification into exploratory vs. exploitative using the dominant
+  machine under the best-fitting model
+- Multiple regression analyses to rule out confounds such as option-switching and
+  reaction time
 problem_structure:
   objects: Four slot machines with noisy, independently drifting payoff means; Kalman-filter-estimated
-    action values Q(i); softmax choice probabilities parameterized by inverse temperature β; trial-level
-    labels (exploratory vs. exploitative) derived from model predictions; BOLD fMRI time series per voxel.
-  unknown: The neural substrates (brain regions) specifically associated with exploratory decision-making,
-    and whether exploration is governed by a dedicated control system or by a unified value signal integrating
-    reward and information.
-  constraints: Payoff means perform independent random diffusion so the only way to learn a slot's current
-    value is to sample it; exploratory and exploitative responses are seamlessly mixed in naturalistic
-    designs; fMRI acquired on a low-field (0.5 T) scanner limiting spatial and temporal resolution; only
-    14 healthy subjects.
-  objective: Identify brain regions whose activation is significantly greater during exploratory trials
-    than exploitative trials (whole-brain corrected, P < 0.05, FDR), and adjudicate between a dedicated-control
-    account and a unified-value account of exploration.
-  regime: Small-sample (N = 14) human fMRI regime with a four-armed bandit task; single-session learning
-    with non-stationary (drifting) reward environments; low-field scanner resolution.
-  invariants: Each slot machine's payoff mean follows an independent random diffusion process; the softmax
-    model's dominant option is determined by the highest Kalman-filter-estimated value; the greedy option
-    always has the highest softmax probability when β > 0; exploration and exploitation are defined relative
-    to the same model-generated value estimates within each trial.
+    action values Q(i); softmax choice probabilities parameterized by inverse temperature
+    β; trial-level labels (exploratory vs. exploitative) derived from model predictions;
+    BOLD fMRI time series per voxel.
+  unknown: The neural substrates (brain regions) specifically associated with exploratory
+    decision-making, and whether exploration is governed by a dedicated control system
+    or by a unified value signal integrating reward and information.
+  constraints: Payoff means perform independent random diffusion so the only way to
+    learn a slot's current value is to sample it; exploratory and exploitative responses
+    are seamlessly mixed in naturalistic designs; fMRI acquired on a low-field (0.5
+    T) scanner limiting spatial and temporal resolution; only 14 healthy subjects.
+  objective: Identify brain regions whose activation is significantly greater during
+    exploratory trials than exploitative trials (whole-brain corrected, P < 0.05,
+    FDR), and adjudicate between a dedicated-control account and a unified-value account
+    of exploration.
+  regime: Small-sample (N = 14) human fMRI regime with a four-armed bandit task; single-session
+    learning with non-stationary (drifting) reward environments; low-field scanner
+    resolution.
+  invariants: Each slot machine's payoff mean follows an independent random diffusion
+    process; the softmax model's dominant option is determined by the highest Kalman-filter-estimated
+    value; the greedy option always has the highest softmax probability when β > 0;
+    exploration and exploitation are defined relative to the same model-generated
+    value estimates within each trial.
 failed_attempts:
-- approach: Prior theoretical and ethological studies of exploration without neural substrates identified
+- approach: Prior theoretical and ethological studies of exploration without neural
+    substrates identified
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Exploration had been well studied from theoretical and ethological perspectives, but
-    its neural substrates were much less clear because no neuroimaging evidence had been brought to bear
-    on the question.
+  why_it_failed: Exploration had been well studied from theoretical and ethological
+    perspectives, but its neural substrates were much less clear because no neuroimaging
+    evidence had been brought to bear on the question.
   span: s:002
-- approach: Regular experimental designs that mix exploratory and exploitative responses seamlessly
+- approach: Regular experimental designs that mix exploratory and exploitative responses
+    seamlessly
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Exploratory and exploitative responses are apparently seamlessly mixed in regular experimental
-    designs, making it extremely hard to isolate the neural signature of exploration alone without a task
-    that cleanly separates the two modes on a trial-by-trial basis.
+  why_it_failed: Exploratory and exploitative responses are apparently seamlessly
+    mixed in regular experimental designs, making it extremely hard to isolate the
+    neural signature of exploration alone without a task that cleanly separates the
+    two modes on a trial-by-trial basis.
   span: s:013
-- approach: Unified value metric account positing a single architecture integrating primary reward and
-    informational value
+- approach: Unified value metric account positing a single architecture integrating
+    primary reward and informational value
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior work could not adjudicate between the dedicated-control account and the unified-value
-    account because it lacked the tight coupling of computational modelling, behavioural analysis, and
-    functional neuroimaging needed to resolve them.
+  why_it_failed: Prior work could not adjudicate between the dedicated-control account
+    and the unified-value account because it lacked the tight coupling of computational
+    modelling, behavioural analysis, and functional neuroimaging needed to resolve
+    them.
   span: s:013
 operator_interface:
   requires:
-  - A generative choice model whose parameters are fit to observed sequential decisions via likelihood
-    maximization
-  - A task environment with non-stationary payoff structure so that both competing modes (greedy vs. stochastic)
-    are exercised within a single session
-  - A trial-level classification rule derivable from the fitted model (e.g., dominant vs. dominated option
-    under the best-fit policy)
+  - A generative choice model whose parameters are fit to observed sequential decisions
+    via likelihood maximization
+  - A task environment with non-stationary payoff structure so that both competing
+    modes (greedy vs. stochastic) are exercised within a single session
+  - A trial-level classification rule derivable from the fitted model (e.g., dominant
+    vs. dominated option under the best-fit policy)
   produces:
-  - A trial-by-trial binary label (mode-A vs. mode-B) grounded in the best-fitting computational model,
-    enabling direct neural or behavioural contrast between the two modes
-  - A model-selection verdict (with or without bonus parameter) that adjudicates between a unified-value
-    architecture and a dissociable-control architecture
+  - A trial-by-trial binary label (mode-A vs. mode-B) grounded in the best-fitting
+    computational model, enabling direct neural or behavioural contrast between the
+    two modes
+  - A model-selection verdict (with or without bonus parameter) that adjudicates between
+    a unified-value architecture and a dissociable-control architecture
   conflicts_with:
-  - When the best-fitting model includes a bonus term that entangles informational and primary value into
-    a single scalar, the trial classification becomes ambiguous and the neural contrast loses interpretability
-  - When the task environment is stationary (no payoff drift), one mode dominates and the contrast lacks
-    statistical power
+  - When the best-fitting model includes a bonus term that entangles informational
+    and primary value into a single scalar, the trial classification becomes ambiguous
+    and the neural contrast loses interpretability
+  - When the task environment is stationary (no payoff drift), one mode dominates
+    and the contrast lacks statistical power
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Fit competing generative models to sequential choice data, select the best-fitting model
-    by likelihood, then use its internal decision variable to partition each trial into discrete behavioural
-    modes, reducing an otherwise inseparable mixed-behaviour problem to a clean binary contrast suitable
-    for downstream analysis.
+  abstract_form: 'Fit competing generative models to sequential choice data, select
+    the best-fitting model by likelihood, then use its internal decision variable
+    to partition each trial into discrete behavioural modes, reducing an otherwise
+    inseparable mixed-behaviour problem to a clean binary contrast suitable for downstream
+    analysis.
 
     '
-  before_state: 'A sequence of decisions drawn from a mixed strategy in a non-stationary environment,
-    where each decision blends two competing modes (greedy exploitation and stochastic exploration) in
-    a way that cannot be directly observed or separated from the raw choice stream.
+  before_state: 'A sequence of decisions drawn from a mixed strategy in a non-stationary
+    environment, where each decision blends two competing modes (greedy exploitation
+    and stochastic exploration) in a way that cannot be directly observed or separated
+    from the raw choice stream.
 
     '
-  obstacle: 'Two competing modes of behaviour are seamlessly interleaved in the same observable output,
-    and two competing theoretical accounts (unified-value vs. dissociable-control) predict different underlying
-    architectures but produce identical aggregate behaviour, making it impossible to construct a discriminating
-    empirical test without an intermediate classification step.
+  obstacle: 'Two competing modes of behaviour are seamlessly interleaved in the same
+    observable output, and two competing theoretical accounts (unified-value vs. dissociable-control)
+    predict different underlying architectures but produce identical aggregate behaviour,
+    making it impossible to construct a discriminating empirical test without an intermediate
+    classification step.
 
     '
-  transformation: '(1) Define a family of parametric generative models spanning the competing accounts
-    (from purely greedy to bonus-augmented stochastic). (2) Fit each model to the observed choice sequence
-    by maximizing cumulative likelihood. (3) Select the best-fitting model; if a bonus parameter collapses
-    to zero, the simpler model subsumes the richer one. (4) Use the selected model''s internal decision
-    variable (e.g., dominant-option identity under the fitted policy) to assign each trial a discrete
-    mode label. (5) Contrast the two labelled trial classes in the downstream measurement space.
+  transformation: '(1) Define a family of parametric generative models spanning the
+    competing accounts (from purely greedy to bonus-augmented stochastic). (2) Fit
+    each model to the observed choice sequence by maximizing cumulative likelihood.
+    (3) Select the best-fitting model; if a bonus parameter collapses to zero, the
+    simpler model subsumes the richer one. (4) Use the selected model''s internal
+    decision variable (e.g., dominant-option identity under the fitted policy) to
+    assign each trial a discrete mode label. (5) Contrast the two labelled trial classes
+    in the downstream measurement space.
 
     '
-  invariant_exploited: 'The softmax choice rule guarantees that the dominant (highest-value) option always
-    receives the highest selection probability, so the dominant-option identity is a well-defined, model-derived
-    partition of the choice space that is invariant to the specific parameter values and depends only
-    on the ordering of estimated values.
+  invariant_exploited: 'The softmax choice rule guarantees that the dominant (highest-value)
+    option always receives the highest selection probability, so the dominant-option
+    identity is a well-defined, model-derived partition of the choice space that is
+    invariant to the specific parameter values and depends only on the ordering of
+    estimated values.
 
     '
-  cost_paid: 'The trial classification is conditional on the selected generative model being the correct
-    one; if the true decision process follows a different strategy, the binary labels are systematically
-    wrong and the downstream contrast is misleading. Additionally, the model-comparison step requires
-    sufficient trials per subject to reliably distinguish nested models, and the bonus parameter may be
-    unidentifiable when exploration is rare.
+  cost_paid: 'The trial classification is conditional on the selected generative model
+    being the correct one; if the true decision process follows a different strategy,
+    the binary labels are systematically wrong and the downstream contrast is misleading.
+    Additionally, the model-comparison step requires sufficient trials per subject
+    to reliably distinguish nested models, and the bonus parameter may be unidentifiable
+    when exploration is rare.
 
     '
   preconditions:
-  - A non-stationary environment that forces both modes to be exercised frequently enough for model fitting
-    and contrast
-  - A parametric family of generative models that spans the competing theoretical accounts and is rich
-    enough to include the true strategy
-  - Sufficient trial count per subject to achieve reliable likelihood-based model selection
-  - A downstream measurement space (e.g., neuroimaging) with enough spatial or temporal resolution to
-    detect region- or time-locked differences between the two labelled classes
+  - A non-stationary environment that forces both modes to be exercised frequently
+    enough for model fitting and contrast
+  - A parametric family of generative models that spans the competing theoretical
+    accounts and is rich enough to include the true strategy
+  - Sufficient trial count per subject to achieve reliable likelihood-based model
+    selection
+  - A downstream measurement space (e.g., neuroimaging) with enough spatial or temporal
+    resolution to detect region- or time-locked differences between the two labelled
+    classes
   failure_modes:
-  - If the true generative strategy is outside the fitted model family, the dominant-option partition
-    is biased and the neural or behavioural contrast is confounded
-  - If the environment is stationary, one mode dominates and the contrast lacks power; the bonus parameter
-    becomes unidentifiable
-  - If the softmax temperature is very high (near-uniform choices), the dominant-option label becomes
-    nearly random and the contrast degenerates to noise
-  - If a bonus parameter is genuinely non-zero but poorly estimated due to low exploration rate, model
-    selection may incorrectly collapse to the simpler model, masking a unified-value architecture
+  - If the true generative strategy is outside the fitted model family, the dominant-option
+    partition is biased and the neural or behavioural contrast is confounded
+  - If the environment is stationary, one mode dominates and the contrast lacks power;
+    the bonus parameter becomes unidentifiable
+  - If the softmax temperature is very high (near-uniform choices), the dominant-option
+    label becomes nearly random and the contrast degenerates to noise
+  - If a bonus parameter is genuinely non-zero but poorly estimated due to low exploration
+    rate, model selection may incorrectly collapse to the simpler model, masking a
+    unified-value architecture
 sources:
 - id: PMC-2635947
   title: Cortical substrates for exploratory decisions in humans
@@ -197,6 +221,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

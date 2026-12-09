@@ -12,144 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6585e256cf7e804c87959b64e51a3ba762a2885ac21455bf0a4ae4565752ecc1
-one_sentence_insight: Replacing fully connected layers with whole-region convolutions turns any fixed-size
-  classifier into a fully convolutional network that maps arbitrary-sized inputs to dense pixel-level
-  outputs end-to-end.
-the_trick: Convert every fully connected layer in a proven classification architecture into a convolution
-  whose kernel spans the entire input region, producing a spatial heatmap instead of a single label; then
-  append learnable transposed-convolution (deconvolution) layers to upsample the coarse prediction grid
-  back to full pixel resolution. Finally, fuse predictions from multiple network depths via a skip DAG
-  so that coarse semantic information from deep layers is combined with fine-grained spatial detail from
-  shallow layers.
-counterfactual: Without this reinterpretation, dense prediction is forced into sliding-window patch classification
-  or superpixel-based post-processing pipelines that cannot be optimized end-to-end and are orders of
-  magnitude slower at inference. The representational power of large-scale classification pre-training
-  (ILSVRC) remains inaccessible to the segmentation task.
+one_sentence_insight: Replacing fully connected layers with whole-region convolutions
+  turns any fixed-size classifier into a fully convolutional network that maps arbitrary-sized
+  inputs to dense pixel-level outputs end-to-end.
+the_trick: Convert every fully connected layer in a proven classification architecture
+  into a convolution whose kernel spans the entire input region, producing a spatial
+  heatmap instead of a single label; then append learnable transposed-convolution
+  (deconvolution) layers to upsample the coarse prediction grid back to full pixel
+  resolution. Finally, fuse predictions from multiple network depths via a skip DAG
+  so that coarse semantic information from deep layers is combined with fine-grained
+  spatial detail from shallow layers.
+counterfactual: Without this reinterpretation, dense prediction is forced into sliding-window
+  patch classification or superpixel-based post-processing pipelines that cannot be
+  optimized end-to-end and are orders of magnitude slower at inference. The representational
+  power of large-scale classification pre-training (ILSVRC) remains inaccessible to
+  the segmentation task.
 enabling_conditions:
-- Availability of large-scale classification pre-training (ILSVRC) whose learned features transfer to
-  dense prediction via fine-tuning
-- Existence of deep classification architectures (AlexNet, VGG, GoogLeNet) whose fully connected layers
-  can be algebraically reinterpreted as convolutions
-- Access to whole-image pixel-level ground truth annotations for end-to-end dense loss computation
-- GPU memory and compute sufficient to process full-resolution images in a single forward pass with shared
-  convolutional computation
+- Availability of large-scale classification pre-training (ILSVRC) whose learned features
+  transfer to dense prediction via fine-tuning
+- Existence of deep classification architectures (AlexNet, VGG, GoogLeNet) whose fully
+  connected layers can be algebraically reinterpreted as convolutions
+- Access to whole-image pixel-level ground truth annotations for end-to-end dense
+  loss computation
+- GPU memory and compute sufficient to process full-resolution images in a single
+  forward pass with shared convolutional computation
 problem_structure:
-  objects: Deep convolutional neural networks mapping fixed-size input tensors to fixed-size label vectors;
-    dense pixel-label grids; spatial feature maps at multiple strides (8, 16, 32); transposed convolution
-    kernels for upsampling; skip-connection DAG topology fusing multi-scale predictions.
-  unknown: A per-pixel class label map (dense semantic segmentation) for an arbitrarily sized input image,
-    learned end-to-end from pixelwise supervision.
-  constraints: Output resolution must match input resolution (pixel-to-pixel correspondence). The network
-    must accept variable-size inputs. Classification pre-trained weights must remain usable after architectural
-    surgery. Receptive field must cover enough context for global semantics while preserving local boundary
-    detail.
-  objective: Minimize per-pixel multinomial logistic loss over the entire image, maximizing mean intersection-over-union
-    (IU) against ground-truth segmentation masks.
-  regime: High-resolution natural images (hundreds of pixels per side) with tens of semantic classes;
-    large-scale supervised training with dense annotations; inference on single images requiring real-time
-    or near-real-time throughput.
-  invariants: Translation equivariance of convolutional layers is preserved through the fully connected-to-convolution
-    conversion. The functional form of the network remains a composition of linear convolutions followed
-    by nonlinearities; the skip DAG preserves the additive decomposition of coarse and fine predictions.
+  objects: Deep convolutional neural networks mapping fixed-size input tensors to
+    fixed-size label vectors; dense pixel-label grids; spatial feature maps at multiple
+    strides (8, 16, 32); transposed convolution kernels for upsampling; skip-connection
+    DAG topology fusing multi-scale predictions.
+  unknown: A per-pixel class label map (dense semantic segmentation) for an arbitrarily
+    sized input image, learned end-to-end from pixelwise supervision.
+  constraints: Output resolution must match input resolution (pixel-to-pixel correspondence).
+    The network must accept variable-size inputs. Classification pre-trained weights
+    must remain usable after architectural surgery. Receptive field must cover enough
+    context for global semantics while preserving local boundary detail.
+  objective: Minimize per-pixel multinomial logistic loss over the entire image, maximizing
+    mean intersection-over-union (IU) against ground-truth segmentation masks.
+  regime: High-resolution natural images (hundreds of pixels per side) with tens of
+    semantic classes; large-scale supervised training with dense annotations; inference
+    on single images requiring real-time or near-real-time throughput.
+  invariants: Translation equivariance of convolutional layers is preserved through
+    the fully connected-to-convolution conversion. The functional form of the network
+    remains a composition of linear convolutions followed by nonlinearities; the skip
+    DAG preserves the additive decomposition of coarse and fine predictions.
 failed_attempts:
 - approach: Patchwise training with small convnets
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Each crop was treated as an independent training example, discarding the massive computational
-    amortization available when overlapping receptive fields share convolutional computation across a
-    whole image, making inference orders of magnitude slower than a single fully convolutional pass.
+  why_it_failed: Each crop was treated as an independent training example, discarding
+    the massive computational amortization available when overlapping receptive fields
+    share convolutional computation across a whole image, making inference orders
+    of magnitude slower than a single fully convolutional pass.
   span: s:018
 - approach: Hybrid proposal-classifier models (e.g., fine-tuned R-CNN for segmentation)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The proposal generation stage was disconnected from the classifier, preventing joint
-    end-to-end optimization; gradients could not flow through the proposal step, so the two components
-    could not be co-trained.
+  why_it_failed: The proposal generation stage was disconnected from the classifier,
+    preventing joint end-to-end optimization; gradients could not flow through the
+    proposal step, so the two components could not be co-trained.
   span: s:014
-- approach: Small convnets without supervised pre-training from large-scale classification datasets
+- approach: Small convnets without supervised pre-training from large-scale classification
+    datasets
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Using small architectures without ILSVRC pre-training forfeited the representational
-    power of models pretrained on large-scale classification, leaving the network unable to capture the
-    rich hierarchical features needed for accurate dense prediction.
+  why_it_failed: Using small architectures without ILSVRC pre-training forfeited the
+    representational power of models pretrained on large-scale classification, leaving
+    the network unable to capture the rich hierarchical features needed for accurate
+    dense prediction.
   span: s:013
 - approach: Shift-and-stitch trick for densifying outputs
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The shift-and-stitch workaround traded receptive field coverage for output resolution
-    without allowing filters to learn finer-scale information, capping the achievable segmentation quality
-    at coarser scales.
+  why_it_failed: The shift-and-stitch workaround traded receptive field coverage for
+    output resolution without allowing filters to learn finer-scale information, capping
+    the achievable segmentation quality at coarser scales.
   span: s:027
 operator_interface:
   requires:
-  - A hierarchical feature extractor with translation-equivariant layers producing multi-resolution feature
-    maps at distinct stride levels
-  - A pretrained classification backbone whose learned representations transfer to the dense prediction
-    task (or sufficient target-domain data for fine-tuning)
-  - Dense pixel-level ground-truth labels covering the entire input domain for per-pixel loss computation
+  - A hierarchical feature extractor with translation-equivariant layers producing
+    multi-resolution feature maps at distinct stride levels
+  - A pretrained classification backbone whose learned representations transfer to
+    the dense prediction task (or sufficient target-domain data for fine-tuning)
+  - Dense pixel-level ground-truth labels covering the entire input domain for per-pixel
+    loss computation
   produces:
-  - A spatial output map at full input resolution with per-position class scores, produced by a single
-    end-to-end forward pass with no post-processing or sliding-window inference
-  - Amortized computation where overlapping receptive fields share convolutional work across the entire
-    input, yielding superlinear speedup over patch-wise evaluation
+  - A spatial output map at full input resolution with per-position class scores,
+    produced by a single end-to-end forward pass with no post-processing or sliding-window
+    inference
+  - Amortized computation where overlapping receptive fields share convolutional work
+    across the entire input, yielding superlinear speedup over patch-wise evaluation
   conflicts_with:
-  - Tasks requiring strictly fixed-size input-output bijections (e.g., global pooling to a single vector)
-  - Domains where classification pre-training representations do not transfer and target-domain data is
-    insufficient for fine-tuning
+  - Tasks requiring strictly fixed-size input-output bijections (e.g., global pooling
+    to a single vector)
+  - Domains where classification pre-training representations do not transfer and
+    target-domain data is insufficient for fine-tuning
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reformulate a fixed-size classification operator into a fully convolutional operator
-    that accepts arbitrary-size inputs and produces correspondingly-sized dense output maps, then fuse
-    multi-resolution predictions via a skip DAG to recover fine-grained detail lost to repeated downsampling.
+  abstract_form: 'Reformulate a fixed-size classification operator into a fully convolutional
+    operator that accepts arbitrary-size inputs and produces correspondingly-sized
+    dense output maps, then fuse multi-resolution predictions via a skip DAG to recover
+    fine-grained detail lost to repeated downsampling.
 
     '
-  before_state: 'A hierarchical classifier that maps a fixed-size input to a single nonspatial output
-    vector, with fully connected layers at the top that destroy spatial resolution and impose a rigid
-    input-size constraint.
+  before_state: 'A hierarchical classifier that maps a fixed-size input to a single
+    nonspatial output vector, with fully connected layers at the top that destroy
+    spatial resolution and impose a rigid input-size constraint.
 
     '
-  obstacle: 'The fixed-size fully connected layers prevent the classifier from accepting variable-size
-    inputs or producing spatially dense outputs; naive patch-wise evaluation of the classifier on dense
-    tasks incurs quadratic computational overhead because overlapping receptive fields are recomputed
-    independently for each patch, and hybrid proposal-classifier pipelines cannot be optimized end-to-end.
+  obstacle: 'The fixed-size fully connected layers prevent the classifier from accepting
+    variable-size inputs or producing spatially dense outputs; naive patch-wise evaluation
+    of the classifier on dense tasks incurs quadratic computational overhead because
+    overlapping receptive fields are recomputed independently for each patch, and
+    hybrid proposal-classifier pipelines cannot be optimized end-to-end.
 
     '
-  transformation: '(1) Replace each fully connected layer with a convolution whose kernel spans the entire
-    preceding feature map, converting the fixed-size classifier into a fully convolutional network that
-    outputs a coarse spatial score map from any input size. (2) Append transposed convolution layers with
-    learnable parameters to upsample the coarse map to full resolution, enabling pixelwise loss. (3) Build
-    a skip DAG that sums upsampled predictions from multiple stride levels (e.g., stride 32, 16, 8), fusing
-    deep semantic features with shallow appearance features.
+  transformation: '(1) Replace each fully connected layer with a convolution whose
+    kernel spans the entire preceding feature map, converting the fixed-size classifier
+    into a fully convolutional network that outputs a coarse spatial score map from
+    any input size. (2) Append transposed convolution layers with learnable parameters
+    to upsample the coarse map to full resolution, enabling pixelwise loss. (3) Build
+    a skip DAG that sums upsampled predictions from multiple stride levels (e.g.,
+    stride 32, 16, 8), fusing deep semantic features with shallow appearance features.
 
     '
-  invariant_exploited: 'Translation equivariance of convolutional layers: a fully connected layer applied
-    to a spatial feature map is algebraically identical to a convolution with a kernel matching the input
-    extent, so the functional form is preserved under the replacement and the network remains equivariant
-    to input translations at every layer.
+  invariant_exploited: 'Translation equivariance of convolutional layers: a fully
+    connected layer applied to a spatial feature map is algebraically identical to
+    a convolution with a kernel matching the input extent, so the functional form
+    is preserved under the replacement and the network remains equivariant to input
+    translations at every layer.
 
     '
-  cost_paid: 'The coarsest prediction layer operates at stride 32 relative to the input, so fine boundary
-    detail is inherently limited and must be partially recovered by skip connections from shallower layers;
-    dense pixel-level ground-truth annotation is required for end-to-end training, which is substantially
-    more expensive than image-level labels; the skip DAG adds parameters and memory for intermediate predictions
+  cost_paid: 'The coarsest prediction layer operates at stride 32 relative to the
+    input, so fine boundary detail is inherently limited and must be partially recovered
+    by skip connections from shallower layers; dense pixel-level ground-truth annotation
+    is required for end-to-end training, which is substantially more expensive than
+    image-level labels; the skip DAG adds parameters and memory for intermediate predictions
     at multiple resolutions.
 
     '
   preconditions:
-  - The feature extractor must be composed of translation-equivariant operations (convolutions, pooling)
-    so that the fully connected-to-convolution equivalence holds
-  - A pretrained classification backbone must exist whose learned hierarchical features are relevant to
-    the dense prediction task, or sufficient target-domain data must be available for training from scratch
-  - The input must have spatial structure amenable to hierarchical downsampling (i.e., the task has meaningful
-    multi-scale organization)
+  - The feature extractor must be composed of translation-equivariant operations (convolutions,
+    pooling) so that the fully connected-to-convolution equivalence holds
+  - A pretrained classification backbone must exist whose learned hierarchical features
+    are relevant to the dense prediction task, or sufficient target-domain data must
+    be available for training from scratch
+  - The input must have spatial structure amenable to hierarchical downsampling (i.e.,
+    the task has meaningful multi-scale organization)
   failure_modes:
-  - If the target domain has drastically different visual or statistical properties from the pre-training
-    domain, fine-tuning may fail to recover adequate representations, degrading dense prediction below
-    patch-wise baselines
-  - If the skip connections are omitted, the output resolution is capped by the stride of the deepest
-    layer, producing coarse predictions that miss fine boundaries
-  - If dense ground-truth labels are unavailable or too expensive to obtain, the end-to-end pixelwise
-    loss cannot be computed, negating the primary advantage over proposal-based methods
+  - If the target domain has drastically different visual or statistical properties
+    from the pre-training domain, fine-tuning may fail to recover adequate representations,
+    degrading dense prediction below patch-wise baselines
+  - If the skip connections are omitted, the output resolution is capped by the stride
+    of the deepest layer, producing coarse predictions that miss fine boundaries
+  - If dense ground-truth labels are unavailable or too expensive to obtain, the end-to-end
+    pixelwise loss cannot be computed, negating the primary advantage over proposal-based
+    methods
 sources:
 - id: ARXIV-1411.4038
   title: Fully Convolutional Networks for Semantic Segmentation
@@ -197,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

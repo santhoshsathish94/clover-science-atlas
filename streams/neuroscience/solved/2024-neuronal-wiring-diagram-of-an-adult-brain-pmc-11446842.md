@@ -12,140 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 408fa1ccf250d7913f6fa0361d6332611f4a0138fb5d5a46c5a2a96fa0920abe
-one_sentence_insight: FlyWire reconstructed a complete adult fruit fly brain connectome—139,255 neurons
-  and 54.5 million synapses—by combining automated electron-microscopy segmentation with a distributed
-  global proofreading effort.
-the_trick: Rather than relying on a single lab, FlyWire assembled a global citizen-science and consortium
-  ecosystem where automated synapse detection, interactive proofreading tools (CAVE), and community-driven
-  cell typing were layered on top of a public-domain image stack, enabling parallelization of the enormous
-  manual proofreading workload of roughly 33 person-years. The key mechanism was treating proofreading
-  as a crowdsourced, versioned, and distributed task rather than a bottleneck confined to one team.
-counterfactual: Without the distributed proofreading model and the pre-existing hemibrain cell-type taxonomy,
-  the reconstruction would have remained confined to small subvolumes like the hemibrain's roughly 20,000
-  neurons, and brain-wide analyses of information flow across central brain, optic lobes, and suboesophageal
-  zone would have been impossible.
+one_sentence_insight: FlyWire reconstructed a complete adult fruit fly brain connectome—139,255
+  neurons and 54.5 million synapses—by combining automated electron-microscopy segmentation
+  with a distributed global proofreading effort.
+the_trick: Rather than relying on a single lab, FlyWire assembled a global citizen-science
+  and consortium ecosystem where automated synapse detection, interactive proofreading
+  tools (CAVE), and community-driven cell typing were layered on top of a public-domain
+  image stack, enabling parallelization of the enormous manual proofreading workload
+  of roughly 33 person-years. The key mechanism was treating proofreading as a crowdsourced,
+  versioned, and distributed task rather than a bottleneck confined to one team.
+counterfactual: Without the distributed proofreading model and the pre-existing hemibrain
+  cell-type taxonomy, the reconstruction would have remained confined to small subvolumes
+  like the hemibrain's roughly 20,000 neurons, and brain-wide analyses of information
+  flow across central brain, optic lobes, and suboesophageal zone would have been
+  impossible.
 enabling_conditions:
-- Public-domain serial-section TEM image stack of an entire adult female fly brain previously acquired
-  and released by Zheng et al.
-- Automated segmentation and realignment pipeline capable of processing the full volumetric dataset
-- Connectome Annotation Versioning Engine (CAVE) enabling interactive, versioned, collaborative proofreading
-  at scale
-- Pre-existing hemibrain cell-type taxonomy providing a classification framework for annotating neurons
-- Distributed community of Drosophila research groups, centralized teams, and citizen scientists willing
-  to contribute proofreading labor
+- Public-domain serial-section TEM image stack of an entire adult female fly brain
+  previously acquired and released by Zheng et al.
+- Automated segmentation and realignment pipeline capable of processing the full volumetric
+  dataset
+- Connectome Annotation Versioning Engine (CAVE) enabling interactive, versioned,
+  collaborative proofreading at scale
+- Pre-existing hemibrain cell-type taxonomy providing a classification framework for
+  annotating neurons
+- Distributed community of Drosophila research groups, centralized teams, and citizen
+  scientists willing to contribute proofreading labor
 problem_structure:
-  objects: A three-dimensional serial-section electron microscopy volume of a ~0.0175 mm³ neuropil, containing
-    ~139,255 neuron segments (membrane-bound processes) and ~130 million chemical synapses (presynaptic–postsynaptic
-    location pairs) embedded within it.
-  unknown: 'The complete wiring diagram: a map assigning every neuron a unique identity and cell type,
-    and every synapse a presynaptic neuron and postsynaptic neuron, across the entire brain including
-    central brain, optic lobes, and suboesophageal zone.'
-  constraints: Automated segmentation produces errors that require manual correction; proofreading throughput
-    is bounded by human attention; postsynapses frequently land on unproofread fine processes; only chemical
-    synapses are detectable at current EM resolution; the reconstruction captures a single female individual,
-    not a population average.
-  objective: Maximize reconstruction accuracy (F1 score by volume) and coverage (fraction of presynapses
-    attached to proofread segments) while scaling to whole-brain volume within feasible human labor budget.
-  regime: Whole-brain scale (~10⁵ neurons, ~10⁸ synapses) in a fixed ~0.0175 mm³ neuropil volume, far
-    beyond the ~20,000-neuron regime of prior partial reconstructions.
-  invariants: Total neuron count (139,255), total synapse count (~130 million), neuropil volume (0.0175
-    mm³), and the average presynapse density along neuronal path length (~0.82 per µm) are fixed physical
-    properties of the specimen.
+  objects: A three-dimensional serial-section electron microscopy volume of a ~0.0175
+    mm³ neuropil, containing ~139,255 neuron segments (membrane-bound processes) and
+    ~130 million chemical synapses (presynaptic–postsynaptic location pairs) embedded
+    within it.
+  unknown: 'The complete wiring diagram: a map assigning every neuron a unique identity
+    and cell type, and every synapse a presynaptic neuron and postsynaptic neuron,
+    across the entire brain including central brain, optic lobes, and suboesophageal
+    zone.'
+  constraints: Automated segmentation produces errors that require manual correction;
+    proofreading throughput is bounded by human attention; postsynapses frequently
+    land on unproofread fine processes; only chemical synapses are detectable at current
+    EM resolution; the reconstruction captures a single female individual, not a population
+    average.
+  objective: Maximize reconstruction accuracy (F1 score by volume) and coverage (fraction
+    of presynapses attached to proofread segments) while scaling to whole-brain volume
+    within feasible human labor budget.
+  regime: Whole-brain scale (~10⁵ neurons, ~10⁸ synapses) in a fixed ~0.0175 mm³ neuropil
+    volume, far beyond the ~20,000-neuron regime of prior partial reconstructions.
+  invariants: Total neuron count (139,255), total synapse count (~130 million), neuropil
+    volume (0.0175 mm³), and the average presynapse density along neuronal path length
+    (~0.82 per µm) are fixed physical properties of the specimen.
 failed_attempts:
-- approach: Partial-volume reconstruction (hemibrain) covering only ~20,000 uncropped neurons and 14 million
-    synapses in a single central-brain subvolume.
+- approach: Partial-volume reconstruction (hemibrain) covering only ~20,000 uncropped
+    neurons and 14 million synapses in a single central-brain subvolume.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The hemibrain covered only about 20,000 neurons out of 139,255 and excluded major brain
-    regions including the suboesophageal zone, entire optic lobes, and many descending neurons, making
-    whole-brain analyses of information flow from photoreceptor inputs through central brain to descending
-    motor outputs structurally impossible.
+  why_it_failed: The hemibrain covered only about 20,000 neurons out of 139,255 and
+    excluded major brain regions including the suboesophageal zone, entire optic lobes,
+    and many descending neurons, making whole-brain analyses of information flow from
+    photoreceptor inputs through central brain to descending motor outputs structurally
+    impossible.
   span: s:006
-- approach: Hypothetical or controversial wiring-diagram proposals without empirical reconstruction at
-    synaptic resolution.
+- approach: Hypothetical or controversial wiring-diagram proposals without empirical
+    reconstruction at synaptic resolution.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No technology existed to reconstruct a full brain at synaptic resolution, leaving wiring-diagram
-    claims largely hypothetical and controversial because the critical observable—the complete synaptic
-    connectivity map—had never been measured.
+  why_it_failed: No technology existed to reconstruct a full brain at synaptic resolution,
+    leaving wiring-diagram claims largely hypothetical and controversial because the
+    critical observable—the complete synaptic connectivity map—had never been measured.
   span: s:003
-- approach: Single-lab manual proofreading of automated segmentation at whole-brain scale.
+- approach: Single-lab manual proofreading of automated segmentation at whole-brain
+    scale.
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The sheer scale of manual proofreading required to correct automated segmentation errors
-    across the entire brain volume demanded approximately 33 person-years of work, a labor burden that
-    no single lab could absorb, making the bottleneck both algorithmic and organizational rather than
-    purely computational.
+  why_it_failed: The sheer scale of manual proofreading required to correct automated
+    segmentation errors across the entire brain volume demanded approximately 33 person-years
+    of work, a labor burden that no single lab could absorb, making the bottleneck
+    both algorithmic and organizational rather than purely computational.
   span: s:011
 operator_interface:
   requires:
-  - A high-resolution volumetric dataset of a complex structured system at near-complete spatial coverage
-  - An automated initial segmentation or detection pipeline producing noisy but structurally plausible
-    partitions
-  - A distributed annotation platform enabling parallel human correction of automated outputs
-  - A pre-existing taxonomy or classification schema for downstream annotation of segmented units
+  - A high-resolution volumetric dataset of a complex structured system at near-complete
+    spatial coverage
+  - An automated initial segmentation or detection pipeline producing noisy but structurally
+    plausible partitions
+  - A distributed annotation platform enabling parallel human correction of automated
+    outputs
+  - A pre-existing taxonomy or classification schema for downstream annotation of
+    segmented units
   produces:
-  - A complete, quality-validated graph of all units and their pairwise connections at full system scale
-  - Per-unit type annotations and aggregate functional predictions layered on the graph
-  - Quantified accuracy metrics (F1 by volume, attachment rates) for the reconstructed graph
+  - A complete, quality-validated graph of all units and their pairwise connections
+    at full system scale
+  - Per-unit type annotations and aggregate functional predictions layered on the
+    graph
+  - Quantified accuracy metrics (F1 by volume, attachment rates) for the reconstructed
+    graph
   conflicts_with:
-  - Systems where individual-unit variability is so high that a single template connectome cannot represent
-    the population
-  - Cases where automated segmentation error rates exceed the correction capacity of available human proofreading
-    effort
-  - Domains requiring sub-synaptic or non-chemical interaction resolution not captured by the detection
-    pipeline
+  - Systems where individual-unit variability is so high that a single template connectome
+    cannot represent the population
+  - Cases where automated segmentation error rates exceed the correction capacity
+    of available human proofreading effort
+  - Domains requiring sub-synaptic or non-chemical interaction resolution not captured
+    by the detection pipeline
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A large-scale structured system is decomposed into its constituent units via automated
-    segmentation, then each unit''s identity and inter-unit connections are corrected through a distributed
-    multi-round human-in-the-loop proofreading pipeline, yielding a complete and validated relational
-    graph at full system scale.
+  abstract_form: 'A large-scale structured system is decomposed into its constituent
+    units via automated segmentation, then each unit''s identity and inter-unit connections
+    are corrected through a distributed multi-round human-in-the-loop proofreading
+    pipeline, yielding a complete and validated relational graph at full system scale.
 
     '
-  before_state: 'A high-resolution volumetric dataset of a complex system exists but contains no unit-level
-    segmentation or inter-unit connection map; prior reconstructions cover only small subvolumes, leaving
-    global connectivity unknown.
+  before_state: 'A high-resolution volumetric dataset of a complex system exists but
+    contains no unit-level segmentation or inter-unit connection map; prior reconstructions
+    cover only small subvolumes, leaving global connectivity unknown.
 
     '
-  obstacle: 'The manual correction effort required to achieve high accuracy on automated segmentation
-    scales superlinearly with system size, creating a throughput ceiling that confines reconstruction
-    to small subvolumes and prevents any whole-system analysis.
+  obstacle: 'The manual correction effort required to achieve high accuracy on automated
+    segmentation scales superlinearly with system size, creating a throughput ceiling
+    that confines reconstruction to small subvolumes and prevents any whole-system
+    analysis.
 
     '
-  transformation: '(1) Automated segmentation partitions the volumetric data into candidate units; (2)
-    a distributed platform assigns correction tasks to many parallel human annotators, each working on
-    local subvolumes; (3) a versioning engine integrates corrected segments with automatically detected
-    inter-unit connections into a unified graph; (4) a second proofreading round and external validation
-    quantify accuracy; (5) a hierarchical annotation layer (types, functional predictions, regional assignments)
+  transformation: '(1) Automated segmentation partitions the volumetric data into
+    candidate units; (2) a distributed platform assigns correction tasks to many parallel
+    human annotators, each working on local subvolumes; (3) a versioning engine integrates
+    corrected segments with automatically detected inter-unit connections into a unified
+    graph; (4) a second proofreading round and external validation quantify accuracy;
+    (5) a hierarchical annotation layer (types, functional predictions, regional assignments)
     is added on top of the validated graph.
 
     '
-  invariant_exploited: 'The system''s constituent units are spatially localized and their inter-unit connections
-    are detectable from local volumetric features, so corrections on disjoint subvolumes are composable
-    without global coordination; additionally, a pre-existing type taxonomy provides a stable labeling
-    schema that remains valid as coverage expands.
+  invariant_exploited: 'The system''s constituent units are spatially localized and
+    their inter-unit connections are detectable from local volumetric features, so
+    corrections on disjoint subvolumes are composable without global coordination;
+    additionally, a pre-existing type taxonomy provides a stable labeling schema that
+    remains valid as coverage expands.
 
     '
-  cost_paid: 'Approximately 33 person-years of manual proofreading labor distributed across a global community;
-    postsynaptic attachment rate remains low (~44.7%) for uncorrected fine processes; the reconstruction
-    captures a single specimen and cannot represent individual variability; electrical or non-chemical
-    interactions are excluded.
+  cost_paid: 'Approximately 33 person-years of manual proofreading labor distributed
+    across a global community; postsynaptic attachment rate remains low (~44.7%) for
+    uncorrected fine processes; the reconstruction captures a single specimen and
+    cannot represent individual variability; electrical or non-chemical interactions
+    are excluded.
 
     '
   preconditions:
-  - A complete volumetric dataset covering the entire system at sufficient resolution to resolve individual
-    units and their connections
-  - An automated segmentation pipeline producing structurally plausible but imperfect unit partitions
+  - A complete volumetric dataset covering the entire system at sufficient resolution
+    to resolve individual units and their connections
+  - An automated segmentation pipeline producing structurally plausible but imperfect
+    unit partitions
   - A distributed annotation platform with versioning and task-assignment infrastructure
   - A pre-existing classification taxonomy for downstream unit typing
   failure_modes:
-  - If automated segmentation error density exceeds the rate at which distributed human correction can
-    proceed, the proofreading backlog grows without bound and the reconstruction stalls
-  - If individual-unit morphological variability is extremely high, a single-specimen connectome becomes
-    a poor template and population-level inference fails
-  - If the system contains interaction types not detectable by the automated pipeline (e.g., non-chemical
-    or sub-resolution interactions), those connections are systematically absent from the output graph
+  - If automated segmentation error density exceeds the rate at which distributed
+    human correction can proceed, the proofreading backlog grows without bound and
+    the reconstruction stalls
+  - If individual-unit morphological variability is extremely high, a single-specimen
+    connectome becomes a poor template and population-level inference fails
+  - If the system contains interaction types not detectable by the automated pipeline
+    (e.g., non-chemical or sub-resolution interactions), those connections are systematically
+    absent from the output graph
 sources:
 - id: PMC-11446842
   title: Neuronal wiring diagram of an adult brain
@@ -191,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

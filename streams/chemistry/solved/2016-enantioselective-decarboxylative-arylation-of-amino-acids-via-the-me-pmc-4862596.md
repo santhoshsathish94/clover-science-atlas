@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4862596
 kind: solved_problem
-title: Enantioselective Decarboxylative Arylation of α-Amino Acids via the Merger of Photoredox and Nickel
-  Catalysis
+title: Enantioselective Decarboxylative Arylation of α-Amino Acids via the Merger
+  of Photoredox and Nickel Catalysis
 year: 2016
 streams:
 - chemistry
@@ -13,146 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: df29672ba79a54f7cd6cfe0cb6784097ed552ce983067c132ed83a9e177970f8
-one_sentence_insight: Merging photoredox and nickel catalysis enables enantioconvergent decarboxylative
-  Csp3–Csp2 cross-coupling of α-amino acids into chiral benzylic amines with high enantiomeric excess.
-the_trick: A photocatalyst oxidizes and decarboxylates the α-amino acid to generate a prochiral α-amino
-  radical, which is intercepted by a chiral Ni(II)–aryl complex formed via oxidative addition of an aryl
-  halide. The resulting diorganonickel(III) adduct undergoes reductive elimination to forge the Csp3–Csp2
-  bond, with stereocontrol determined entirely by the configuration of a semicorrin-like bis(oxazoline)
-  chiral ligand bearing para-tert-butyl substituents.
-counterfactual: Without the semicorrin-like bis(oxazoline) ligand with para-tert-butyl substituents, the
-  reaction fails to achieve high enantioselectivity; conventional chiral 1,2-diamine and bis(oxazoline)
-  ligands that work in related nickel-catalyzed couplings are ineffective for this decarboxylative arylation.
-  Without the photocatalyst or light, the α-amino acid cannot be oxidized and decarboxylated to generate
-  the required α-amino radical intermediate.
+one_sentence_insight: Merging photoredox and nickel catalysis enables enantioconvergent
+  decarboxylative Csp3–Csp2 cross-coupling of α-amino acids into chiral benzylic amines
+  with high enantiomeric excess.
+the_trick: A photocatalyst oxidizes and decarboxylates the α-amino acid to generate
+  a prochiral α-amino radical, which is intercepted by a chiral Ni(II)–aryl complex
+  formed via oxidative addition of an aryl halide. The resulting diorganonickel(III)
+  adduct undergoes reductive elimination to forge the Csp3–Csp2 bond, with stereocontrol
+  determined entirely by the configuration of a semicorrin-like bis(oxazoline) chiral
+  ligand bearing para-tert-butyl substituents.
+counterfactual: Without the semicorrin-like bis(oxazoline) ligand with para-tert-butyl
+  substituents, the reaction fails to achieve high enantioselectivity; conventional
+  chiral 1,2-diamine and bis(oxazoline) ligands that work in related nickel-catalyzed
+  couplings are ineffective for this decarboxylative arylation. Without the photocatalyst
+  or light, the α-amino acid cannot be oxidized and decarboxylated to generate the
+  required α-amino radical intermediate.
 enabling_conditions:
-- Semicorrin-like bis(oxazoline) ligand (S,S)-6 with para-tert-butyl substituents (commercially available
-  and air-stable)
+- Semicorrin-like bis(oxazoline) ligand (S,S)-6 with para-tert-butyl substituents
+  (commercially available and air-stable)
 - Photocatalyst-mediated single-electron oxidation of carboxylate to trigger decarboxylation
 - N-Boc protection of α-amino acid substrates (N-Cbz protection reduces yield to 45%)
-- Aryl halide coupling partner with appropriate electronic properties (electron-neutral Ph–I gives modest
-  66% ee)
-- Synergistic dual catalysis requiring nickel complex, chiral ligand, photocatalyst, and light simultaneously
+- Aryl halide coupling partner with appropriate electronic properties (electron-neutral
+  Ph–I gives modest 66% ee)
+- Synergistic dual catalysis requiring nickel complex, chiral ligand, photocatalyst,
+  and light simultaneously
 problem_structure:
-  objects: α-Amino acids (N-Boc-protected, with diverse side chains), aryl halides, chiral bis(oxazoline)
-    ligands, nickel catalyst, and photocatalyst.
-  unknown: The three-dimensional stereochemical configuration (R or S) at the newly formed Csp3 stereocenter
-    of the benzylic amine product.
-  constraints: The prochiral α-amino radical intermediate is planar and achiral, so stereochemistry must
-    be set entirely during C–C bond formation at the nickel center. The chiral ligand environment around
-    nickel dictates which enantioface of the radical is captured.
-  objective: Maximize enantiomeric excess and yield of the benzylic amine product while maintaining functional-group
-    tolerance across diverse α-amino acid and aryl halide substrates.
-  regime: Catalytic cross-coupling regime involving radical intermediates generated photochemically and
-    intercepted by a transition-metal complex; operates at mild conditions compatible with sensitive functional
-    groups.
-  invariants: The configuration of the chiral ligand uniquely determines the absolute configuration of
-    the product; using (S,S)-6 versus (R,R)-6 yields opposite enantiomers from the same enantiopure starting
-    material.
+  objects: α-Amino acids (N-Boc-protected, with diverse side chains), aryl halides,
+    chiral bis(oxazoline) ligands, nickel catalyst, and photocatalyst.
+  unknown: The three-dimensional stereochemical configuration (R or S) at the newly
+    formed Csp3 stereocenter of the benzylic amine product.
+  constraints: The prochiral α-amino radical intermediate is planar and achiral, so
+    stereochemistry must be set entirely during C–C bond formation at the nickel center.
+    The chiral ligand environment around nickel dictates which enantioface of the
+    radical is captured.
+  objective: Maximize enantiomeric excess and yield of the benzylic amine product
+    while maintaining functional-group tolerance across diverse α-amino acid and aryl
+    halide substrates.
+  regime: Catalytic cross-coupling regime involving radical intermediates generated
+    photochemically and intercepted by a transition-metal complex; operates at mild
+    conditions compatible with sensitive functional groups.
+  invariants: The configuration of the chiral ligand uniquely determines the absolute
+    configuration of the product; using (S,S)-6 versus (R,R)-6 yields opposite enantiomers
+    from the same enantiopure starting material.
 failed_attempts:
-- approach: Chiral nickel-catalyzed asymmetric cross-coupling of racemic alkyl halides with pre-formed
-    organometallic nucleophiles (organozinc, -boron, -silicon, -magnesium, -zirconium)
+- approach: Chiral nickel-catalyzed asymmetric cross-coupling of racemic alkyl halides
+    with pre-formed organometallic nucleophiles (organozinc, -boron, -silicon, -magnesium,
+    -zirconium)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: This approach required pre-formed organometallic reagents and racemic Csp3–halide starting
-    materials rather than direct use of naturally abundant α-amino acids, making it impossible to leverage
-    the vast library of commercially available amino acids as coupling partners.
+  why_it_failed: This approach required pre-formed organometallic reagents and racemic
+    Csp3–halide starting materials rather than direct use of naturally abundant α-amino
+    acids, making it impossible to leverage the vast library of commercially available
+    amino acids as coupling partners.
   span: s:003
-- approach: Dual photoredox–nickel catalysis platform for decarboxylative arylation using carboxylic acids
-    as nucleophile surrogates
+- approach: Dual photoredox–nickel catalysis platform for decarboxylative arylation
+    using carboxylic acids as nucleophile surrogates
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: While this platform successfully enabled carboxylic acids to replace organometallic nucleophiles
-    in nickel-mediated fragment couplings, the metallaphotoredox-mediated decarboxylative arylation had
-    not been made enantioselective, leaving the stereochemical outcome uncontrolled.
+  why_it_failed: While this platform successfully enabled carboxylic acids to replace
+    organometallic nucleophiles in nickel-mediated fragment couplings, the metallaphotoredox-mediated
+    decarboxylative arylation had not been made enantioselective, leaving the stereochemical
+    outcome uncontrolled.
   span: s:004
-- approach: Chiral 1,2-diamine and bis(oxazoline) ligands previously used in related asymmetric nickel-catalyzed
-    cross-coupling reactions with organometallic nucleophiles
+- approach: Chiral 1,2-diamine and bis(oxazoline) ligands previously used in related
+    asymmetric nickel-catalyzed cross-coupling reactions with organometallic nucleophiles
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These ligand classes, despite extensive use in related asymmetric nickel-catalyzed cross-coupling
-    reactions employing organometallic nucleophiles, were found to be ineffective for the enantioselective
-    decarboxylative arylation, failing to provide adequate stereochemical control in the radical-intercept
-    regime.
+  why_it_failed: These ligand classes, despite extensive use in related asymmetric
+    nickel-catalyzed cross-coupling reactions employing organometallic nucleophiles,
+    were found to be ineffective for the enantioselective decarboxylative arylation,
+    failing to provide adequate stereochemical control in the radical-intercept regime.
   span: s:007
 operator_interface:
   requires:
-  - A prochiral radical intermediate that is planar (sp2-hybridized) at the stereocenter-forming carbon,
-    erasing prior stereochemical information
-  - A chiral metal center whose ligand environment can differentiate the two faces of the prochiral radical
-    during bond formation
-  - A photocatalyst whose redox potential is sufficient to oxidize the carboxylate precursor to trigger
-    radical generation
-  - A metal catalyst capable of both oxidative addition with an aryl electrophile and radical interception
-    to form a high-valent organometallic intermediate
+  - A prochiral radical intermediate that is planar (sp2-hybridized) at the stereocenter-forming
+    carbon, erasing prior stereochemical information
+  - A chiral metal center whose ligand environment can differentiate the two faces
+    of the prochiral radical during bond formation
+  - A photocatalyst whose redox potential is sufficient to oxidize the carboxylate
+    precursor to trigger radical generation
+  - A metal catalyst capable of both oxidative addition with an aryl electrophile
+    and radical interception to form a high-valent organometallic intermediate
   produces:
-  - A single stereoisomer of a coupled product with enantiomeric excess determined solely by the chiral
-    ligand configuration, independent of the starting material's stereochemistry
-  - Stereochemical inversion or retention controlled by switching between enantiomeric ligand configurations
+  - A single stereoisomer of a coupled product with enantiomeric excess determined
+    solely by the chiral ligand configuration, independent of the starting material's
+    stereochemistry
+  - Stereochemical inversion or retention controlled by switching between enantiomeric
+    ligand configurations
   conflicts_with:
-  - Substrates whose protecting groups alter coordination to the chiral metal center, degrading yield
-  - Coupling partners with electronic properties far from the optimized range, reducing enantioselectivity
-  - Radical intermediates that are not planar at the stereocenter-forming carbon (e.g., bridged or conformationally
-    locked radicals)
+  - Substrates whose protecting groups alter coordination to the chiral metal center,
+    degrading yield
+  - Coupling partners with electronic properties far from the optimized range, reducing
+    enantioselectivity
+  - Radical intermediates that are not planar at the stereocenter-forming carbon (e.g.,
+    bridged or conformationally locked radicals)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Two independent catalytic cycles—one oxidative and one reductive—are merged so that
-    a prochiral planar intermediate generated by the first cycle is intercepted by a chiral second cycle,
-    collapsing a stereochemistry-dependent problem into a stereochemistry-independent one whose outcome
-    is governed entirely by the chiral environment of the second catalyst.
+  abstract_form: 'Two independent catalytic cycles—one oxidative and one reductive—are
+    merged so that a prochiral planar intermediate generated by the first cycle is
+    intercepted by a chiral second cycle, collapsing a stereochemistry-dependent problem
+    into a stereochemistry-independent one whose outcome is governed entirely by the
+    chiral environment of the second catalyst.
 
     '
-  before_state: 'A racemic or enantiopure substrate bearing a stereocenter adjacent to a leaving group,
-    with no established method to couple it enantioselectively to a second reaction partner via a radical
-    intermediate.
+  before_state: 'A racemic or enantiopure substrate bearing a stereocenter adjacent
+    to a leaving group, with no established method to couple it enantioselectively
+    to a second reaction partner via a radical intermediate.
 
     '
-  obstacle: 'The radical intermediate at the stereocenter-forming carbon is planar and achiral, erasing
-    any prior stereochemical information; existing chiral ligand classes designed for two-electron organometallic
-    pathways fail to induce enantioselectivity when the intermediate is a freely diffusing radical.
+  obstacle: 'The radical intermediate at the stereocenter-forming carbon is planar
+    and achiral, erasing any prior stereochemical information; existing chiral ligand
+    classes designed for two-electron organometallic pathways fail to induce enantioselectivity
+    when the intermediate is a freely diffusing radical.
 
     '
-  transformation: '(1) An oxidative photocatalytic cycle generates a prochiral planar radical by single-electron
-    oxidation and loss of a small-molecule byproduct from the substrate. (2) A chiral metal catalyst independently
-    undergoes oxidative addition with an electrophilic partner. (3) The chiral metal intercepts the prochiral
-    radical to form a high-valent diorganometallic intermediate. (4) Reductive elimination forges the
-    new bond under facial selectivity imposed entirely by the chiral ligand, producing a single enantiomer
-    regardless of the substrate''s initial stereochemistry.
+  transformation: '(1) An oxidative photocatalytic cycle generates a prochiral planar
+    radical by single-electron oxidation and loss of a small-molecule byproduct from
+    the substrate. (2) A chiral metal catalyst independently undergoes oxidative addition
+    with an electrophilic partner. (3) The chiral metal intercepts the prochiral radical
+    to form a high-valent diorganometallic intermediate. (4) Reductive elimination
+    forges the new bond under facial selectivity imposed entirely by the chiral ligand,
+    producing a single enantiomer regardless of the substrate''s initial stereochemistry.
 
     '
-  invariant_exploited: 'The planar (sp2) geometry of the radical intermediate guarantees complete erasure
-    of substrate stereochemistry, making the product''s absolute configuration a deterministic function
-    of the chiral ligand''s facial bias rather than the substrate''s configuration—enabling enantiostereoconvergence.
+  invariant_exploited: 'The planar (sp2) geometry of the radical intermediate guarantees
+    complete erasure of substrate stereochemistry, making the product''s absolute
+    configuration a deterministic function of the chiral ligand''s facial bias rather
+    than the substrate''s configuration—enabling enantiostereoconvergence.
 
     '
-  cost_paid: 'Requires a photocatalyst with a precisely matched redox window (strong enough to oxidize
-    the carboxylate but not other functional groups), a carefully screened chiral ligand class (most standard
-    chiral ligands fail), and rigorous exclusion of oxygen and moisture; substrate scope is limited to
-    protecting groups compatible with the chiral metal coordination sphere.
+  cost_paid: 'Requires a photocatalyst with a precisely matched redox window (strong
+    enough to oxidize the carboxylate but not other functional groups), a carefully
+    screened chiral ligand class (most standard chiral ligands fail), and rigorous
+    exclusion of oxygen and moisture; substrate scope is limited to protecting groups
+    compatible with the chiral metal coordination sphere.
 
     '
   preconditions:
-  - The substrate must undergo irreversible loss of a small-molecule byproduct upon one-electron oxidation
-    to yield a planar prochiral radical at the stereocenter-forming carbon
-  - A chiral metal catalyst must be identified whose ligand creates sufficient steric and electronic differentiation
-    of the two radical faces during bond formation
-  - The photocatalyst redox potential must be thermodynamically matched to the substrate's oxidation potential
-    without over-oxidizing other components
-  - The electrophilic coupling partner must undergo oxidative addition to the metal catalyst at a rate
-    compatible with radical interception
+  - The substrate must undergo irreversible loss of a small-molecule byproduct upon
+    one-electron oxidation to yield a planar prochiral radical at the stereocenter-forming
+    carbon
+  - A chiral metal catalyst must be identified whose ligand creates sufficient steric
+    and electronic differentiation of the two radical faces during bond formation
+  - The photocatalyst redox potential must be thermodynamically matched to the substrate's
+    oxidation potential without over-oxidizing other components
+  - The electrophilic coupling partner must undergo oxidative addition to the metal
+    catalyst at a rate compatible with radical interception
   failure_modes:
-  - If the radical intermediate is not planar (e.g., conformationally biased or bridged), residual stereochemical
-    memory leaks through and enantioselectivity collapses
-  - If the chiral ligand cannot differentiate the two radical faces (as with standard 1,2-diamine or bis(oxazoline)
-    ligands in this context), racemic product is obtained
-  - If the protecting group on the substrate coordinates too strongly or too weakly to the chiral metal
-    center, yield and ee degrade
-  - If the coupling partner's electronics are mismatched to the optimized range, the reductive elimination
-    step becomes diastereoselectivity-blind, reducing ee
+  - If the radical intermediate is not planar (e.g., conformationally biased or bridged),
+    residual stereochemical memory leaks through and enantioselectivity collapses
+  - If the chiral ligand cannot differentiate the two radical faces (as with standard
+    1,2-diamine or bis(oxazoline) ligands in this context), racemic product is obtained
+  - If the protecting group on the substrate coordinates too strongly or too weakly
+    to the chiral metal center, yield and ee degrade
+  - If the coupling partner's electronics are mismatched to the optimized range, the
+    reductive elimination step becomes diastereoselectivity-blind, reducing ee
 sources:
 - id: PMC-4862596
-  title: Enantioselective Decarboxylative Arylation of α-Amino Acids via the Merger of Photoredox and
-    Nickel Catalysis
+  title: Enantioselective Decarboxylative Arylation of α-Amino Acids via the Merger
+    of Photoredox and Nickel Catalysis
   url: https://doi.org/10.1021/jacs.5b13211
 solves:
 - P-enantioselective-decarboxylative-arylation-of-amino-acid
@@ -165,9 +184,9 @@ breaks_obstacle:
 depends_on:
 - id: PMC-5664923
   span: s:004
-  reason: '[s:004] explicitly cites the dual photoredox–nickel catalysis platform enabling carboxylate
-    oxidation–CO₂ extrusion as a generic mechanism for nucleophile activation, which this work extends
-    to enantioselective Csp3–Csp2 coupling.'
+  reason: '[s:004] explicitly cites the dual photoredox–nickel catalysis platform
+    enabling carboxylate oxidation–CO₂ extrusion as a generic mechanism for nucleophile
+    activation, which this work extends to enantioselective Csp3–Csp2 coupling.'
 combines_with: []
 provenance:
   memory_snapshot_sha: b133765745c7
@@ -199,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

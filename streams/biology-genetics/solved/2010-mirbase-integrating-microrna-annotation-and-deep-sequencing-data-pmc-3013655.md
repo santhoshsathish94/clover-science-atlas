@@ -12,116 +12,136 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 20b683f88bcacab03a7c435019145aa975e3dae61bb2b46f43f6103c4da846e1
-one_sentence_insight: miRBase solved the microRNA annotation bottleneck by integrating deep-sequencing
-  read data directly into a curated repository, enabling evidence-based discrimination between true microRNAs
-  and spurious short-RNA fragments.
-the_trick: Map short-read deep-sequencing data to miRBase hairpin sequences using Bowtie (allowing at
-  most two mismatches), then visualize read patterns—particularly consistent 5′-end processing and presence
-  of both miR and miR* arms—to assign confidence tiers. This read-pattern analysis separates high-confidence
-  annotations from dubious ones by requiring multiple independent experiments, cross-arm evidence, and
-  non-overlap with other transcripts.
-counterfactual: Without integrated deep-sequencing visualization, each of the millions of short sequences
-  per experiment would generate unfiltered candidate annotations, swamping real microRNAs with fragments
-  of other transcripts and spurious transcription. The annotation pipeline would collapse under the combinatorial
-  volume of low-abundance noise reads indistinguishable from genuine microRNA products.
+one_sentence_insight: miRBase solved the microRNA annotation bottleneck by integrating
+  deep-sequencing read data directly into a curated repository, enabling evidence-based
+  discrimination between true microRNAs and spurious short-RNA fragments.
+the_trick: Map short-read deep-sequencing data to miRBase hairpin sequences using
+  Bowtie (allowing at most two mismatches), then visualize read patterns—particularly
+  consistent 5′-end processing and presence of both miR and miR* arms—to assign confidence
+  tiers. This read-pattern analysis separates high-confidence annotations from dubious
+  ones by requiring multiple independent experiments, cross-arm evidence, and non-overlap
+  with other transcripts.
+counterfactual: Without integrated deep-sequencing visualization, each of the millions
+  of short sequences per experiment would generate unfiltered candidate annotations,
+  swamping real microRNAs with fragments of other transcripts and spurious transcription.
+  The annotation pipeline would collapse under the combinatorial volume of low-abundance
+  noise reads indistinguishable from genuine microRNA products.
 enabling_conditions:
 - Availability of GEO short-read deep-sequencing data mapped to reference genomes
-- Bowtie aligner capable of mapping reads to hairpin sequences with controlled mismatch tolerance
-- Web-based visualization interface allowing filtering by mismatch count, read count, experiment, tissue,
-  and stage
+- Bowtie aligner capable of mapping reads to hairpin sequences with controlled mismatch
+  tolerance
+- Web-based visualization interface allowing filtering by mismatch count, read count,
+  experiment, tissue, and stage
 - Multi-experiment replication enabling cross-validation of candidate annotations
 - Established hairpin precursor structures providing anchor sequences for read mapping
 problem_structure:
-  objects: Short RNA sequences (millions per experiment), hairpin precursor structures, mature microRNA
-    sequences (~22 nt), deep-sequencing read counts, and multi-species genomic loci (15,000+ loci across
-    142+ species).
-  unknown: Which subset of millions of short RNA sequences are genuine microRNA products versus fragments
-    of mRNAs, other known RNA types, or spurious transcription noise.
-  constraints: Each candidate must show a flanking stem-loop hairpin structure (necessary but not sufficient);
-    reads must not overlap other annotated transcripts; consistent 5′-end processing is required; both
-    miR and miR* arms should ideally be observed with correct 3′-overhang; multiple independent experiments
-    must corroborate expression.
-  objective: Maximize annotation precision (minimize false-positive microRNA calls) while maintaining
-    recall across species, by tiering confidence based on read-pattern evidence rather than binary accept/reject.
-  regime: Post-2007 deep-sequencing regime where each experiment generates millions of short reads and
-    tens to hundreds of novel candidates, with almost all miRBase growth driven by high-throughput data
-    volumes far exceeding prior semi-automated annotation rates.
-  invariants: True microRNAs exhibit consistent 5′-end processing across experiments; both arms of the
-    hairpin produce reads with characteristic 3′-overhang; read counts scale with biological abundance
-    rather than noise; genuine annotations replicate across independent tissue/stage samples.
+  objects: Short RNA sequences (millions per experiment), hairpin precursor structures,
+    mature microRNA sequences (~22 nt), deep-sequencing read counts, and multi-species
+    genomic loci (15,000+ loci across 142+ species).
+  unknown: Which subset of millions of short RNA sequences are genuine microRNA products
+    versus fragments of mRNAs, other known RNA types, or spurious transcription noise.
+  constraints: Each candidate must show a flanking stem-loop hairpin structure (necessary
+    but not sufficient); reads must not overlap other annotated transcripts; consistent
+    5′-end processing is required; both miR and miR* arms should ideally be observed
+    with correct 3′-overhang; multiple independent experiments must corroborate expression.
+  objective: Maximize annotation precision (minimize false-positive microRNA calls)
+    while maintaining recall across species, by tiering confidence based on read-pattern
+    evidence rather than binary accept/reject.
+  regime: Post-2007 deep-sequencing regime where each experiment generates millions
+    of short reads and tens to hundreds of novel candidates, with almost all miRBase
+    growth driven by high-throughput data volumes far exceeding prior semi-automated
+    annotation rates.
+  invariants: True microRNAs exhibit consistent 5′-end processing across experiments;
+    both arms of the hairpin produce reads with characteristic 3′-overhang; read counts
+    scale with biological abundance rather than noise; genuine annotations replicate
+    across independent tissue/stage samples.
 failed_attempts:
-- approach: Semi-automated annotation from submitted data and publication supplements (pre-deep-sequencing
-    era)
+- approach: Semi-automated annotation from submitted data and publication supplements
+    (pre-deep-sequencing era)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The pre-deep-sequencing annotation pipeline relied on manual curation of submitted data
-    and publication supplements, which had been sufficient for historical rates of microRNA identification
-    but could not scale to the volumes generated by deep-sequencing experiments, each potentially discovering
-    tens or hundreds of novel microRNAs.
+  why_it_failed: The pre-deep-sequencing annotation pipeline relied on manual curation
+    of submitted data and publication supplements, which had been sufficient for historical
+    rates of microRNA identification but could not scale to the volumes generated
+    by deep-sequencing experiments, each potentially discovering tens or hundreds
+    of novel microRNAs.
   span: s:007
-- approach: 2003 annotation guidelines requiring ~22 nt expression evidence plus precursor structure
+- approach: 2003 annotation guidelines requiring ~22 nt expression evidence plus precursor
+    structure
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The 2003 annotation criteria were extremely powerful for traditional methods like cloning
-    and northern blot but lacked the read-pattern analysis needed to discriminate microRNAs from fragments
-    of mRNAs, other known RNA types, and spurious transcription in high-throughput deep-sequencing data.
+  why_it_failed: The 2003 annotation criteria were extremely powerful for traditional
+    methods like cloning and northern blot but lacked the read-pattern analysis needed
+    to discriminate microRNAs from fragments of mRNAs, other known RNA types, and
+    spurious transcription in high-throughput deep-sequencing data.
   span: s:012
 - approach: Homology-based validation of novel microRNA candidates across species
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Many novel sequences discovered by deep sequencing were not conserved between species,
-    making homology-based validation insufficient as a sole criterion for annotation, since tissue-specific
-    or stage-specific microRNAs would be incorrectly rejected.
+  why_it_failed: Many novel sequences discovered by deep sequencing were not conserved
+    between species, making homology-based validation insufficient as a sole criterion
+    for annotation, since tissue-specific or stage-specific microRNAs would be incorrectly
+    rejected.
   span: s:007
 operator_interface:
   requires:
-  - A high-throughput observation stream producing candidate signals at scale (millions of short reads
-    per experiment)
-  - A pre-existing reference catalogue of structural templates (hairpin sequences) to map observations
-    against
+  - A high-throughput observation stream producing candidate signals at scale (millions
+    of short reads per experiment)
+  - A pre-existing reference catalogue of structural templates (hairpin sequences)
+    to map observations against
   - Multiple independent experimental replicates available for cross-validation
-  - A mapping tolerance parameter (e.g., maximum allowed mismatches) calibrated to the noise floor
+  - A mapping tolerance parameter (e.g., maximum allowed mismatches) calibrated to
+    the noise floor
   produces:
-  - A tiered confidence ranking separating high-confidence annotations from low-confidence candidates
-  - A filtered default set of validated entries with supplementary sets for lower-confidence candidates
-  - Per-entry evidence scores aggregating read counts, positional consistency, and cross-experiment reproducibility
+  - A tiered confidence ranking separating high-confidence annotations from low-confidence
+    candidates
+  - A filtered default set of validated entries with supplementary sets for lower-confidence
+    candidates
+  - Per-entry evidence scores aggregating read counts, positional consistency, and
+    cross-experiment reproducibility
   conflicts_with:
   - Single-experiment-only data where cross-validation is impossible
   - Observations that map non-specifically to many genomic loci (multi-mapping reads)
-  - Candidate signals that overlap with other annotated transcript classes (confounding signal sources)
+  - Candidate signals that overlap with other annotated transcript classes (confounding
+    signal sources)
 operator_card:
   operator_class: density_increment
-  abstract_form: 'Accumulate independent noisy observations of candidate signals, apply multi-criteria
-    evidence filters (positional consistency, cross-replicate reproducibility, non-overlap with known
-    confounders), and assign tiered confidence levels that separate true signals from spurious detections
-    in a high-volume stream.
+  abstract_form: 'Accumulate independent noisy observations of candidate signals,
+    apply multi-criteria evidence filters (positional consistency, cross-replicate
+    reproducibility, non-overlap with known confounders), and assign tiered confidence
+    levels that separate true signals from spurious detections in a high-volume stream.
 
     '
-  before_state: 'A large, unfiltered pool of candidate signals extracted from high-throughput observations,
-    where true signals are indistinguishable from fragments, noise, and spurious detections; the ratio
-    of true to spurious candidates is low and grows worse with increased observation depth.
+  before_state: 'A large, unfiltered pool of candidate signals extracted from high-throughput
+    observations, where true signals are indistinguishable from fragments, noise,
+    and spurious detections; the ratio of true to spurious candidates is low and grows
+    worse with increased observation depth.
 
     '
-  obstacle: 'Exponential growth in candidate volume outpaces manual or single-criterion validation; structural
-    features (e.g., shape) are necessary but not sufficient for discrimination, and homology-based validation
-    fails for non-conserved candidates, leaving no scalable method to separate true signals from noise.
+  obstacle: 'Exponential growth in candidate volume outpaces manual or single-criterion
+    validation; structural features (e.g., shape) are necessary but not sufficient
+    for discrimination, and homology-based validation fails for non-conserved candidates,
+    leaving no scalable method to separate true signals from noise.
 
     '
-  transformation: 'Map each observation to a reference template with bounded tolerance, then apply a conjunction
-    of independent evidence criteria—positional-end consistency, multi-arm or multi-region support, cross-experiment
-    reproducibility, non-overlap with known confounders—and aggregate into a composite evidence score
-    that determines confidence tier assignment.
+  transformation: 'Map each observation to a reference template with bounded tolerance,
+    then apply a conjunction of independent evidence criteria—positional-end consistency,
+    multi-arm or multi-region support, cross-experiment reproducibility, non-overlap
+    with known confounders—and aggregate into a composite evidence score that determines
+    confidence tier assignment.
 
     '
-  invariant_exploited: 'True signals exhibit reproducible positional processing signatures (consistent
-    start/end positions) and co-occurrence of complementary sub-signals across independent experiments,
-    whereas spurious detections show stochastic positional distributions and lack cross-experiment reproducibility.
+  invariant_exploited: 'True signals exhibit reproducible positional processing signatures
+    (consistent start/end positions) and co-occurrence of complementary sub-signals
+    across independent experiments, whereas spurious detections show stochastic positional
+    distributions and lack cross-experiment reproducibility.
 
     '
-  cost_paid: 'Computationally expensive mapping of millions of observations against reference templates;
-    requires curated metadata (species, tissue, stage) for each experiment; threshold parameters (minimum
-    read count, mismatch tolerance) introduce boundary sensitivity; lower-confidence candidates are deferred
-    to supplementary sets rather than resolved.
+  cost_paid: 'Computationally expensive mapping of millions of observations against
+    reference templates; requires curated metadata (species, tissue, stage) for each
+    experiment; threshold parameters (minimum read count, mismatch tolerance) introduce
+    boundary sensitivity; lower-confidence candidates are deferred to supplementary
+    sets rather than resolved.
 
     '
   preconditions:
@@ -130,10 +150,13 @@ operator_card:
   - Observation-level metadata (source, conditions) is available for stratified filtering
   - A known set of confounding signal classes exists to exclude overlapping candidates
   failure_modes:
-  - Single-experiment data cannot provide cross-validation, making confidence tiers unreliable
+  - Single-experiment data cannot provide cross-validation, making confidence tiers
+    unreliable
   - Non-specific multi-mapping observations inflate evidence scores for spurious candidates
-  - Extreme positional variability in true signals may cause false rejection at strict consistency thresholds
-  - Novel signal classes with no structural template in the reference catalogue are invisible to the pipeline
+  - Extreme positional variability in true signals may cause false rejection at strict
+    consistency thresholds
+  - Novel signal classes with no structural template in the reference catalogue are
+    invisible to the pipeline
 sources:
 - id: PMC-3013655
   title: 'miRBase: integrating microRNA annotation and deep-sequencing data'
@@ -178,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

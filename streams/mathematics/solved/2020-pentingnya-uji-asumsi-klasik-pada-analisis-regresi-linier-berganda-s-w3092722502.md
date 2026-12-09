@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W3092722502
 kind: solved_problem
-title: PENTINGNYA UJI ASUMSI KLASIK PADA ANALISIS REGRESI LINIER BERGANDA (STUDI KASUS PENYUSUNAN PERSAMAAN
-  ALLOMETRIK KENARI MUDA [CANARIUM INDICUM L.])
+title: PENTINGNYA UJI ASUMSI KLASIK PADA ANALISIS REGRESI LINIER BERGANDA (STUDI KASUS
+  PENYUSUNAN PERSAMAAN ALLOMETRIK KENARI MUDA [CANARIUM INDICUM L.])
 year: 2020
 streams:
 - mathematics
@@ -13,126 +13,144 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 483bfdcea2b3a30b2868dc9bcee35a47dba2571fc5dff83288f4b547334739ef
-one_sentence_insight: A multiple linear regression allometric equation is only trustworthy when all four
-  classical assumption tests pass before significance testing, and even then a low R² can render it unusable.
-the_trick: The authors enforce a complete four-stage battery of classical assumption tests—Kolmogorov-Smirnov
-  for residual normality, VIF/Tolerance for multicollinearity, Glejser for heteroskedasticity, and Durbin-Watson
-  for autocorrelation—before interpreting any t or F test results. Only after all four Gauss-Markov conditions
-  are confirmed do they accept the OLS-fitted allometric equation, and they honestly report that R² =
-  0.318 is too low for operational use despite passing every assumption.
-counterfactual: Without the assumption battery, practitioners would report a "significant" regression
-  equation without knowing whether OLS conditions hold, leaving the parameter estimates potentially biased,
-  inconsistent, or unreliable. The significance tests themselves become meaningless when their underlying
-  assumptions are silently violated.
+one_sentence_insight: A multiple linear regression allometric equation is only trustworthy
+  when all four classical assumption tests pass before significance testing, and even
+  then a low R² can render it unusable.
+the_trick: The authors enforce a complete four-stage battery of classical assumption
+  tests—Kolmogorov-Smirnov for residual normality, VIF/Tolerance for multicollinearity,
+  Glejser for heteroskedasticity, and Durbin-Watson for autocorrelation—before interpreting
+  any t or F test results. Only after all four Gauss-Markov conditions are confirmed
+  do they accept the OLS-fitted allometric equation, and they honestly report that
+  R² = 0.318 is too low for operational use despite passing every assumption.
+counterfactual: Without the assumption battery, practitioners would report a "significant"
+  regression equation without knowing whether OLS conditions hold, leaving the parameter
+  estimates potentially biased, inconsistent, or unreliable. The significance tests
+  themselves become meaningless when their underlying assumptions are silently violated.
 enabling_conditions:
-- Destructive sampling of 32 young kenari trees with measured diameter, height, and oven-dried biomass
-  weights
-- Availability of standard diagnostic statistics (VIF, Durbin-Watson, Kolmogorov-Smirnov Z, Glejser significance)
-  in regression software
-- Sufficient sample size (n = 32) to run distributional and residual diagnostic tests with meaningful
-  power
+- Destructive sampling of 32 young kenari trees with measured diameter, height, and
+  oven-dried biomass weights
+- Availability of standard diagnostic statistics (VIF, Durbin-Watson, Kolmogorov-Smirnov
+  Z, Glejser significance) in regression software
+- Sufficient sample size (n = 32) to run distributional and residual diagnostic tests
+  with meaningful power
 problem_structure:
-  objects: Multiple linear regression model with two predictors (tree diameter X₁, tree height X₂) and
-    one response (total biomass Y₃), fitted via OLS on destructively sampled young Canarium indicum trees.
-  unknown: The allometric biomass equation Y = β₀ + β₁X₁ + β₂X₂ and whether its OLS estimates are valid
-    under Gauss-Markov conditions and operationally useful (R² sufficiently high).
-  constraints: Residuals must be normally distributed, predictors must not be multicollinear, error variance
-    must be homoskedastic, and residuals must not be autocorrelated—otherwise OLS estimates lose unbiasedness
-    and consistency.
-  objective: Produce a trustworthy allometric equation by verifying all classical assumptions before accepting
-    t-test and F-test significance, then assess whether R² is high enough for operational biomass estimation.
-  regime: Small-sample regime (n = 32) with narrow predictor range (diameter 3.4–4.9 cm, height 132–248
-    cm), limiting extrapolation to young seedling-stage trees only.
-  invariants: The Gauss-Markov conditions (linearity, normality, no multicollinearity, homoskedasticity,
-    no autocorrelation) are invariant prerequisites; if any is violated, OLS coefficient estimates and
-    their standard errors are no longer reliable regardless of sample size.
+  objects: Multiple linear regression model with two predictors (tree diameter X₁,
+    tree height X₂) and one response (total biomass Y₃), fitted via OLS on destructively
+    sampled young Canarium indicum trees.
+  unknown: The allometric biomass equation Y = β₀ + β₁X₁ + β₂X₂ and whether its OLS
+    estimates are valid under Gauss-Markov conditions and operationally useful (R²
+    sufficiently high).
+  constraints: Residuals must be normally distributed, predictors must not be multicollinear,
+    error variance must be homoskedastic, and residuals must not be autocorrelated—otherwise
+    OLS estimates lose unbiasedness and consistency.
+  objective: Produce a trustworthy allometric equation by verifying all classical
+    assumptions before accepting t-test and F-test significance, then assess whether
+    R² is high enough for operational biomass estimation.
+  regime: Small-sample regime (n = 32) with narrow predictor range (diameter 3.4–4.9
+    cm, height 132–248 cm), limiting extrapolation to young seedling-stage trees only.
+  invariants: The Gauss-Markov conditions (linearity, normality, no multicollinearity,
+    homoskedasticity, no autocorrelation) are invariant prerequisites; if any is violated,
+    OLS coefficient estimates and their standard errors are no longer reliable regardless
+    of sample size.
 failed_attempts:
-- approach: Skipping classical assumption tests and proceeding directly to t-test and F-test on OLS output
+- approach: Skipping classical assumption tests and proceeding directly to t-test
+    and F-test on OLS output
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Practitioners routinely construct allometric equations by running OLS and immediately
-    reporting t and F test results without checking whether the four Gauss-Markov assumptions hold, meaning
-    parameter estimates may be biased or inconsistent and significance tests become unreliable without
-    anyone noticing.
+  why_it_failed: Practitioners routinely construct allometric equations by running
+    OLS and immediately reporting t and F test results without checking whether the
+    four Gauss-Markov assumptions hold, meaning parameter estimates may be biased
+    or inconsistent and significance tests become unreliable without anyone noticing.
   span: s:003
-- approach: Accepting a regression equation as operational solely based on statistical significance without
-    checking explanatory power
+- approach: Accepting a regression equation as operational solely based on statistical
+    significance without checking explanatory power
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Even when all four classical assumptions pass and the F-test confirms joint significance,
-    a low R² of 0.318 means nearly 68% of biomass variation is unexplained, rendering the equation unusable
-    for operational biomass estimation.
+  why_it_failed: Even when all four classical assumptions pass and the F-test confirms
+    joint significance, a low R² of 0.318 means nearly 68% of biomass variation is
+    unexplained, rendering the equation unusable for operational biomass estimation.
   span: s:024
 operator_interface:
   requires:
   - A fitted OLS model with residual vector and predictor matrix available
-  - Sufficient sample size (n >= ~30) for asymptotic validity of normality and autocorrelation tests
+  - Sufficient sample size (n >= ~30) for asymptotic validity of normality and autocorrelation
+    tests
   - Predictors measured on a ratio scale with no structural collinearity by design
   produces:
-  - A validated OLS coefficient vector whose standard errors, t-statistics, and F-statistics are trustworthy
-    under Gauss-Markov conditions
-  - An explicit pass/fail verdict on each of four assumption axes (normality, multicollinearity, heteroskedasticity,
-    autocorrelation)
-  - A goodness-of-fit scalar (R²) enabling an operational-usability judgment independent of statistical
-    significance
+  - A validated OLS coefficient vector whose standard errors, t-statistics, and F-statistics
+    are trustworthy under Gauss-Markov conditions
+  - An explicit pass/fail verdict on each of four assumption axes (normality, multicollinearity,
+    heteroskedasticity, autocorrelation)
+  - A goodness-of-fit scalar (R²) enabling an operational-usability judgment independent
+    of statistical significance
   conflicts_with:
-  - Models requiring regularization (e.g., ridge, lasso) where multicollinearity is intentionally tolerated
-  - Time-series or panel data where autocorrelation is structural and Durbin-Watson is mis-specified
-  - Cases where the dependent variable is bounded or censored, violating residual normality by construction
+  - Models requiring regularization (e.g., ridge, lasso) where multicollinearity is
+    intentionally tolerated
+  - Time-series or panel data where autocorrelation is structural and Durbin-Watson
+    is mis-specified
+  - Cases where the dependent variable is bounded or censored, violating residual
+    normality by construction
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A fitted linear model is admitted to inference only after passing a conjunctive battery
-    of four independent diagnostic gates (residual normality, predictor orthogonality, error homoskedasticity,
-    residual independence); failure of any gate invalidates downstream significance tests, and even full
-    passage does not guarantee predictive adequacy if explanatory power is low.
+  abstract_form: 'A fitted linear model is admitted to inference only after passing
+    a conjunctive battery of four independent diagnostic gates (residual normality,
+    predictor orthogonality, error homoskedasticity, residual independence); failure
+    of any gate invalidates downstream significance tests, and even full passage does
+    not guarantee predictive adequacy if explanatory power is low.
 
     '
-  before_state: 'A raw OLS-fitted linear model with coefficient estimates, standard errors, and a dependent
-    variable, but with no verification that the four Gauss-Markov conditions (normality, no multicollinearity,
-    homoskedasticity, no autocorrelation) hold on the observed residuals and predictors.
+  before_state: 'A raw OLS-fitted linear model with coefficient estimates, standard
+    errors, and a dependent variable, but with no verification that the four Gauss-Markov
+    conditions (normality, no multicollinearity, homoskedasticity, no autocorrelation)
+    hold on the observed residuals and predictors.
 
     '
-  obstacle: 'Practitioners routinely skip assumption diagnostics and proceed directly to significance
-    testing, producing coefficient estimates and p-values that are uninterpretable because the OLS conditions
-    guaranteeing unbiasedness, consistency, and correct standard errors are never verified.
+  obstacle: 'Practitioners routinely skip assumption diagnostics and proceed directly
+    to significance testing, producing coefficient estimates and p-values that are
+    uninterpretable because the OLS conditions guaranteeing unbiasedness, consistency,
+    and correct standard errors are never verified.
 
     '
-  transformation: 'Apply four independent diagnostic tests in sequence—Kolmogorov-Smirnov (or equivalent)
-    on residuals for normality, Variance Inflation Factor / Tolerance on predictors for multicollinearity,
-    Glejser (or Breusch-Pagan) test for heteroskedasticity, and Durbin-Watson statistic for autocorrelation—then
-    accept or reject the OLS estimates based on a conjunctive pass/fail across all four gates, and additionally
+  transformation: 'Apply four independent diagnostic tests in sequence—Kolmogorov-Smirnov
+    (or equivalent) on residuals for normality, Variance Inflation Factor / Tolerance
+    on predictors for multicollinearity, Glejser (or Breusch-Pagan) test for heteroskedasticity,
+    and Durbin-Watson statistic for autocorrelation—then accept or reject the OLS
+    estimates based on a conjunctive pass/fail across all four gates, and additionally
     evaluate R² as a separate operational-usability criterion.
 
     '
-  invariant_exploited: 'The Gauss-Markov theorem guarantees that OLS estimators are BLUE (Best Linear
-    Unbiased Estimators) if and only if errors have zero conditional mean, are homoskedastic, and are
-    serially uncorrelated; normality of residuals is additionally required for exact t- and F-distribution
-    inference in finite samples.
+  invariant_exploited: 'The Gauss-Markov theorem guarantees that OLS estimators are
+    BLUE (Best Linear Unbiased Estimators) if and only if errors have zero conditional
+    mean, are homoskedastic, and are serially uncorrelated; normality of residuals
+    is additionally required for exact t- and F-distribution inference in finite samples.
 
     '
-  cost_paid: 'Four additional hypothesis tests must be computed and interpreted, increasing analytical
-    overhead; the conjunctive gate structure means a single assumption failure blocks the entire inference
-    pipeline, requiring model re-specification (e.g., robust standard errors, variable transformation,
-    or model replacement) rather than a simple patch.
+  cost_paid: 'Four additional hypothesis tests must be computed and interpreted, increasing
+    analytical overhead; the conjunctive gate structure means a single assumption
+    failure blocks the entire inference pipeline, requiring model re-specification
+    (e.g., robust standard errors, variable transformation, or model replacement)
+    rather than a simple patch.
 
     '
   preconditions:
   - A fitted OLS model with accessible residual vector and predictor matrix
   - Sample size sufficient for asymptotic test validity (typically n >= 30)
-  - Predictors are observed without measurement error that would confound multicollinearity diagnostics
+  - Predictors are observed without measurement error that would confound multicollinearity
+    diagnostics
   failure_modes:
-  - Low R² passes all four assumption gates but renders the model operationally useless for prediction
-    despite statistically valid coefficients
-  - Small sample size (n < 30) causes normality and autocorrelation tests to lack power, producing false
-    passes
-  - Structural autocorrelation in time-series or spatial data makes Durbin-Watson inapplicable, requiring
-    alternative diagnostics not covered by the four-gate battery
-  - Non-linear true relationships force linear model misspecification that manifests as apparent heteroskedasticity
-    or non-normality, leading to incorrect diagnostic conclusions
+  - Low R² passes all four assumption gates but renders the model operationally useless
+    for prediction despite statistically valid coefficients
+  - Small sample size (n < 30) causes normality and autocorrelation tests to lack
+    power, producing false passes
+  - Structural autocorrelation in time-series or spatial data makes Durbin-Watson
+    inapplicable, requiring alternative diagnostics not covered by the four-gate battery
+  - Non-linear true relationships force linear model misspecification that manifests
+    as apparent heteroskedasticity or non-normality, leading to incorrect diagnostic
+    conclusions
 sources:
 - id: W3092722502
-  title: PENTINGNYA UJI ASUMSI KLASIK PADA ANALISIS REGRESI LINIER BERGANDA (STUDI KASUS PENYUSUNAN PERSAMAAN
-    ALLOMETRIK KENARI MUDA [CANARIUM INDICUM L.])
+  title: PENTINGNYA UJI ASUMSI KLASIK PADA ANALISIS REGRESI LINIER BERGANDA (STUDI
+    KASUS PENYUSUNAN PERSAMAAN ALLOMETRIK KENARI MUDA [CANARIUM INDICUM L.])
   url: https://doi.org/10.30598/barekengvol14iss3pp333-342
 solves:
 - P-pentingnya-uji-asumsi-klasik-pada-analisis-regresi-linie
@@ -172,6 +190,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

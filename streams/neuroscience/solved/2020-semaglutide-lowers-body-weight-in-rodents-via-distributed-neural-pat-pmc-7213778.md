@@ -12,122 +12,138 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: bc3d59a9ea01e6aff44d24a31e1e89e6f4dfcba2b8a984bd3efaf20662bd8672
-one_sentence_insight: Semaglutide reaches appetite-control neurons in the brain by hitchhiking through
-  tanycyte shuttles at the blood-brain barrier, then activates a distributed circuit that selectively
-  promotes satiety.
-the_trick: Rather than needing to broadly penetrate the blood-brain barrier, semaglutide exploits tanycytes—specialized
-  BBB cells that take up the drug far more efficiently than standard endothelial cells—and releases it
-  locally to GLP-1R-expressing neurons in key appetite regions. This selective shuttling means the drug
-  reaches only the circuits that matter (ARH POMC/CART satiety neurons, AP glutamatergic relay to the
+one_sentence_insight: Semaglutide reaches appetite-control neurons in the brain by
+  hitchhiking through tanycyte shuttles at the blood-brain barrier, then activates
+  a distributed circuit that selectively promotes satiety.
+the_trick: Rather than needing to broadly penetrate the blood-brain barrier, semaglutide
+  exploits tanycytes—specialized BBB cells that take up the drug far more efficiently
+  than standard endothelial cells—and releases it locally to GLP-1R-expressing neurons
+  in key appetite regions. This selective shuttling means the drug reaches only the
+  circuits that matter (ARH POMC/CART satiety neurons, AP glutamatergic relay to the
   parabrachial nucleus) without flooding every GLP-1R-expressing region.
-counterfactual: Without tanycyte shuttling, semaglutide's limited brain access would confine its weight-lowering
-  effects to peripheral GLP-1R populations alone, failing to engage the central appetite-regulating circuits
-  that drive the observed 17–18% body-weight reduction. The selective POMC/CART depolarization and hindbrain-to-forebrain
+counterfactual: Without tanycyte shuttling, semaglutide's limited brain access would
+  confine its weight-lowering effects to peripheral GLP-1R populations alone, failing
+  to engage the central appetite-regulating circuits that drive the observed 17–18%
+  body-weight reduction. The selective POMC/CART depolarization and hindbrain-to-forebrain
   relay would never be activated.
 enabling_conditions:
-- Tanycytes at the BBB express GLP-1R and mediate receptor-dependent transcytosis of semaglutide into
-  the brain parenchyma
-- GLP-1R expression in ARH and AP is spatially restricted enough to map compound distribution to specific
-  functional circuits
-- Whole-brain VivoTag750 fluorescence imaging combined with light-sheet microscopy provides spatially
-  resolved compound tracking at sufficient resolution
-- Electrophysiology in ARH slices can distinguish POMC/CART from NPY/AgRP neuron responses to the drug
-- AIBS connectivity maps allow overlay of c-Fos activation patterns onto known anatomical projection routes
+- Tanycytes at the BBB express GLP-1R and mediate receptor-dependent transcytosis
+  of semaglutide into the brain parenchyma
+- GLP-1R expression in ARH and AP is spatially restricted enough to map compound distribution
+  to specific functional circuits
+- Whole-brain VivoTag750 fluorescence imaging combined with light-sheet microscopy
+  provides spatially resolved compound tracking at sufficient resolution
+- Electrophysiology in ARH slices can distinguish POMC/CART from NPY/AgRP neuron responses
+  to the drug
+- AIBS connectivity maps allow overlay of c-Fos activation patterns onto known anatomical
+  projection routes
 problem_structure:
-  objects: Peripheral dose of a GLP-1RA (semaglutide), GLP-1R-expressing neuronal populations across multiple
-    brain nuclei, BBB cell types (tanycytes vs. endothelial cells), and anatomical projection maps linking
-    hindbrain to forebrain appetite circuits.
-  unknown: The specific route of CNS entry (which BBB cell type), the identity of neuronal populations
-    reached after peripheral injection, and the functional circuit topology connecting hindbrain entry
-    sites to distributed appetite-regulating targets.
-  constraints: GLP-1R expression is too widespread across brain regions to infer mechanism from receptor
-    distribution alone; the BBB restricts passive diffusion; direct central administration cannot distinguish
-    which sites matter for peripherally dosed drugs; transcriptomic differences between GLP-1RAs reflect
-    differential compound distribution, not receptor pharmacology alone.
-  objective: Map the complete pathway from peripheral injection to distributed appetite-circuit engagement—identifying
-    which BBB cells transport the drug, which neurons it reaches, and how those neurons are wired into
-    a functional satiety network.
-  regime: Rodent (DIO mice and rats) whole-brain, post-peripheral-injection regime at steady-state dosing;
-    clinical extrapolation is limited because human energy-expenditure measurements occur during active
-    weight loss rather than at plateau.
-  invariants: GLP-1R expression pattern across brain nuclei is fixed; tanycyte-mediated uptake is receptor-dependent
-    (blockable by exendin 9-39); POMC/CART neurons are anorexigenic and NPY/AgRP neurons are orexigenic
-    by definition; the parabrachial nucleus receives glutamatergic input from AP and projects to CeA,
-    MTN/PVT, and BST.
+  objects: Peripheral dose of a GLP-1RA (semaglutide), GLP-1R-expressing neuronal
+    populations across multiple brain nuclei, BBB cell types (tanycytes vs. endothelial
+    cells), and anatomical projection maps linking hindbrain to forebrain appetite
+    circuits.
+  unknown: The specific route of CNS entry (which BBB cell type), the identity of
+    neuronal populations reached after peripheral injection, and the functional circuit
+    topology connecting hindbrain entry sites to distributed appetite-regulating targets.
+  constraints: GLP-1R expression is too widespread across brain regions to infer mechanism
+    from receptor distribution alone; the BBB restricts passive diffusion; direct
+    central administration cannot distinguish which sites matter for peripherally
+    dosed drugs; transcriptomic differences between GLP-1RAs reflect differential
+    compound distribution, not receptor pharmacology alone.
+  objective: Map the complete pathway from peripheral injection to distributed appetite-circuit
+    engagement—identifying which BBB cells transport the drug, which neurons it reaches,
+    and how those neurons are wired into a functional satiety network.
+  regime: Rodent (DIO mice and rats) whole-brain, post-peripheral-injection regime
+    at steady-state dosing; clinical extrapolation is limited because human energy-expenditure
+    measurements occur during active weight loss rather than at plateau.
+  invariants: GLP-1R expression pattern across brain nuclei is fixed; tanycyte-mediated
+    uptake is receptor-dependent (blockable by exendin 9-39); POMC/CART neurons are
+    anorexigenic and NPY/AgRP neurons are orexigenic by definition; the parabrachial
+    nucleus receives glutamatergic input from AP and projects to CeA, MTN/PVT, and
+    BST.
 failed_attempts:
 - approach: Inferring mechanism from GLP-1R expression maps alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: GLP-1R expression is too widespread across many brain regions—lateral septum, substantia
-    nigra, VTA, amygdala, nucleus accumbens, hippocampus, hypothalamus, and hindbrain—to determine which
-    specific populations mediate body-weight-lowering effects from receptor distribution alone.
+  why_it_failed: GLP-1R expression is too widespread across many brain regions—lateral
+    septum, substantia nigra, VTA, amygdala, nucleus accumbens, hippocampus, hypothalamus,
+    and hindbrain—to determine which specific populations mediate body-weight-lowering
+    effects from receptor distribution alone.
   span: s:002
 - approach: Direct central (intracerebroventricular) administration of GLP-1RAs
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Central administration bypasses the BBB entirely, making it impossible to distinguish
-    which brain sites are actually relevant for peripherally dosed drugs that must cross the barrier to
-    reach their targets.
+  why_it_failed: Central administration bypasses the BBB entirely, making it impossible
+    to distinguish which brain sites are actually relevant for peripherally dosed
+    drugs that must cross the barrier to reach their targets.
   span: s:002
 - approach: Assuming broad BBB penetration based on drug efficacy
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Liraglutide's limited brain penetration following peripheral injection meant earlier
-    studies could not determine whether central GLP-1R engagement was necessary for systemic weight loss,
-    and the field lacked spatially resolved compound tracking to identify which BBB cell types mediated
-    any entry.
+  why_it_failed: Liraglutide's limited brain penetration following peripheral injection
+    meant earlier studies could not determine whether central GLP-1R engagement was
+    necessary for systemic weight loss, and the field lacked spatially resolved compound
+    tracking to identify which BBB cell types mediated any entry.
   span: s:011
 - approach: Attributing differential central profiles to receptor pharmacology alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Transcriptomic differences between semaglutide and liraglutide were predominantly in
-    LS, PVH, and ARH—areas with differential compound distribution—showing that brain-access pharmacokinetics,
-    not receptor pharmacology alone, drives the distinct central profiles.
+  why_it_failed: Transcriptomic differences between semaglutide and liraglutide were
+    predominantly in LS, PVH, and ARH—areas with differential compound distribution—showing
+    that brain-access pharmacokinetics, not receptor pharmacology alone, drives the
+    distinct central profiles.
   span: s:009
 operator_interface:
   requires:
-  - A molecular agent with known high-affinity binding to a receptor expressed across multiple spatially
-    distributed sites
-  - A selective transport route (e.g., specialized barrier cells) that preferentially delivers the agent
-    to specific CNS compartments over others
-  - Spatially resolved imaging or recording capability at whole-tissue scale to resolve site-specific
-    engagement
-  - Functional readouts (electrophysiology, immediate-early gene expression) that distinguish activated
-    from non-activated cell populations within each site
+  - A molecular agent with known high-affinity binding to a receptor expressed across
+    multiple spatially distributed sites
+  - A selective transport route (e.g., specialized barrier cells) that preferentially
+    delivers the agent to specific CNS compartments over others
+  - Spatially resolved imaging or recording capability at whole-tissue scale to resolve
+    site-specific engagement
+  - Functional readouts (electrophysiology, immediate-early gene expression) that
+    distinguish activated from non-activated cell populations within each site
   produces:
-  - A spatially resolved map of which distributed sites are functionally engaged by peripheral administration
+  - A spatially resolved map of which distributed sites are functionally engaged by
+    peripheral administration
   - Identification of the selective transport mechanism through the barrier
-  - A directed circuit model linking primary engagement sites to secondary downstream targets via known
-    anatomical connectivity
+  - A directed circuit model linking primary engagement sites to secondary downstream
+    targets via known anatomical connectivity
   conflicts_with:
-  - When the agent lacks affinity for the receptor mediating barrier transcytosis, uptake becomes non-selective
-    and site mapping is confounded by passive diffusion
-  - When multiple administered agents share the same receptor but differ in pharmacokinetic brain-access
-    profiles, their central effects cannot be attributed to receptor pharmacology alone
+  - When the agent lacks affinity for the receptor mediating barrier transcytosis,
+    uptake becomes non-selective and site mapping is confounded by passive diffusion
+  - When multiple administered agents share the same receptor but differ in pharmacokinetic
+    brain-access profiles, their central effects cannot be attributed to receptor
+    pharmacology alone
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A selectively transported molecular agent enters a distributed multi-site system via
-    a
+  abstract_form: 'A selectively transported molecular agent enters a distributed multi-site
+    system via a
 
     preferential gateway route, then activates a functionally asymmetric subset of
 
-    heterogeneous cell populations at each site, producing a spatially structured output
+    heterogeneous cell populations at each site, producing a spatially structured
+    output
 
     that propagates through known anatomical connectivity to secondary targets.
 
     '
-  before_state: 'A molecular agent is administered at a boundary (periphery) of a distributed system
+  before_state: 'A molecular agent is administered at a boundary (periphery) of a
+    distributed system
 
-    whose receptor-bearing sites are spread across many spatially distinct nodes. The
+    whose receptor-bearing sites are spread across many spatially distinct nodes.
+    The
 
-    barrier between boundary and interior is opaque: it is unknown which nodes the agent
+    barrier between boundary and interior is opaque: it is unknown which nodes the
+    agent
 
     reaches, through which gateway cells it passes, and which of the many receptor-bearing
 
     populations are functionally engaged versus merely co-expressing the receptor.
 
     '
-  obstacle: 'Receptor expression is too widespread across the system to infer mechanism from
+  obstacle: 'Receptor expression is too widespread across the system to infer mechanism
+    from
 
     distribution alone; the barrier''s transport route is unknown; and direct central
 
@@ -136,7 +152,8 @@ operator_card:
     causally relevant ones for the observed system-level output.
 
     '
-  transformation: '(1) Track the agent spatially through the barrier using labeled-compound imaging to
+  transformation: '(1) Track the agent spatially through the barrier using labeled-compound
+    imaging to
 
     identify which gateway cell type mediates preferential uptake (receptor-mediated
 
@@ -153,10 +170,11 @@ operator_card:
     circuit model of the system-level output.
 
     '
-  invariant_exploited: 'Functional asymmetry within receptor-positive populations: at each site, only
-    a
+  invariant_exploited: 'Functional asymmetry within receptor-positive populations:
+    at each site, only a
 
-    specific subpopulation (e.g., satiety-promoting vs. hunger-promoting) responds to
+    specific subpopulation (e.g., satiety-promoting vs. hunger-promoting) responds
+    to
 
     the agent, so the net system output is determined by which subpopulations are
 
@@ -169,13 +187,15 @@ operator_card:
     nonspecific leakage.
 
     '
-  cost_paid: 'Requires whole-tissue spatial imaging at sufficient resolution to resolve individual
+  cost_paid: 'Requires whole-tissue spatial imaging at sufficient resolution to resolve
+    individual
 
     nuclei; requires ex-vivo slice electrophysiology or immediate-early gene quantification
 
     per site; requires independent anatomical connectivity databases for circuit tracing.
 
-    The agent''s pharmacokinetic brain-access profile becomes a confound: differences in
+    The agent''s pharmacokinetic brain-access profile becomes a confound: differences
+    in
 
     central effects between agents sharing the same receptor may reflect differential
 
@@ -183,22 +203,26 @@ operator_card:
 
     '
   preconditions:
-  - The agent must have measurable affinity for the receptor that mediates gateway transcytosis (confirmed
-    by competitive inhibition assay)
-  - Gateway cell type must be distinguishable from other barrier cell types in uptake assays
-  - At least one receptor-bearing site must contain functionally heterogeneous populations (activated
-    vs. non-activated subpopulations)
+  - The agent must have measurable affinity for the receptor that mediates gateway
+    transcytosis (confirmed by competitive inhibition assay)
+  - Gateway cell type must be distinguishable from other barrier cell types in uptake
+    assays
+  - At least one receptor-bearing site must contain functionally heterogeneous populations
+    (activated vs. non-activated subpopulations)
   - Anatomical connectivity maps must exist to trace primary to secondary activation
   failure_modes:
-  - If the agent crosses the barrier by passive diffusion rather than receptor-mediated transcytosis,
-    site engagement becomes non-selective and the circuit model is confounded by off-target activation
-  - If the agent's brain-access profile differs from a comparator agent sharing the same receptor, central
-    effect differences cannot be attributed to receptor pharmacology alone (pharmacokinetic confound)
-  - If the majority of receptor-bearing sites are innervated by endogenous ligand sources rather than
-    accessible to the exogenous agent, the mapped circuit underestimates the full receptor network's functional
-    role
-  - Results obtained at a single dose or time point may not generalize if gateway saturation or compensatory
-    homeostatic mechanisms alter the engaged circuit at different exposure levels
+  - If the agent crosses the barrier by passive diffusion rather than receptor-mediated
+    transcytosis, site engagement becomes non-selective and the circuit model is confounded
+    by off-target activation
+  - If the agent's brain-access profile differs from a comparator agent sharing the
+    same receptor, central effect differences cannot be attributed to receptor pharmacology
+    alone (pharmacokinetic confound)
+  - If the majority of receptor-bearing sites are innervated by endogenous ligand
+    sources rather than accessible to the exogenous agent, the mapped circuit underestimates
+    the full receptor network's functional role
+  - Results obtained at a single dose or time point may not generalize if gateway
+    saturation or compensatory homeostatic mechanisms alter the engaged circuit at
+    different exposure levels
 sources:
 - id: PMC-7213778
   title: Semaglutide lowers body weight in rodents via distributed neural pathways
@@ -246,6 +270,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

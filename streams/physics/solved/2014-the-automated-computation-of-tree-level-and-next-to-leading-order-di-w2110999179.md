@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2110999179
 kind: solved_problem
-title: The automated computation of tree-level and next-to-leading order differential cross sections,
-  and their matching to parton shower simulations
+title: The automated computation of tree-level and next-to-leading order differential
+  cross sections, and their matching to parton shower simulations
 year: 2014
 streams:
 - physics
@@ -13,145 +13,171 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 1177667b0ac8bf6e035ee38e7a1c9c2bc097bff56730ed8ffe4a9f61a26e4d3c
-one_sentence_insight: MadGraph5 aMC@NLO automates the entire pipeline from user-specified process to NLO
-  plus parton-shower differential cross sections, eliminating bespoke per-process coding.
-the_trick: Two universal theoretical ingredients—infrared-singularity cancellation via the FKS subtraction
-  formalism and algorithmic one-loop amplitude evaluation through unitarity-based reduction—are embedded
-  inside a single process-independent framework. This framework also handles tree-level generation, multi-jet
-  merging, and shower matching, so that adding a new process or BSM model requires only a model file,
-  not new hand-written physics code.
-counterfactual: Without this unified automation, every new LHC process would demand bespoke NLO coding,
-  making the enormous variety of multi-leg, multi-coupling measurements practically intractable. The staggering
-  diversity of existing codes with limited automation would persist, blocking rapid BSM parameter exploration.
+one_sentence_insight: MadGraph5 aMC@NLO automates the entire pipeline from user-specified
+  process to NLO plus parton-shower differential cross sections, eliminating bespoke
+  per-process coding.
+the_trick: Two universal theoretical ingredients—infrared-singularity cancellation
+  via the FKS subtraction formalism and algorithmic one-loop amplitude evaluation
+  through unitarity-based reduction—are embedded inside a single process-independent
+  framework. This framework also handles tree-level generation, multi-jet merging,
+  and shower matching, so that adding a new process or BSM model requires only a model
+  file, not new hand-written physics code.
+counterfactual: Without this unified automation, every new LHC process would demand
+  bespoke NLO coding, making the enormous variety of multi-leg, multi-coupling measurements
+  practically intractable. The staggering diversity of existing codes with limited
+  automation would persist, blocking rapid BSM parameter exploration.
 enabling_conditions:
-- A universal formalism for infrared-singularity cancellation (FKS subtraction) exists and can be made
-  process-independent
-- Algorithmic evaluation of renormalised one-loop amplitudes via unitarity-based reduction is available
-- FeynRules/UFO model files can supply tree-level matrix-element generation, though NLO-specific terms
-  (UV counterterms, R2 rules) still require manual input
-- The complex mass scheme preserves gauge invariance and unitarity for unstable particles at NLO
-- Colour decomposition reduces diagram complexity from quadratic to linear in the number of diagrams
+- A universal formalism for infrared-singularity cancellation (FKS subtraction) exists
+  and can be made process-independent
+- Algorithmic evaluation of renormalised one-loop amplitudes via unitarity-based reduction
+  is available
+- FeynRules/UFO model files can supply tree-level matrix-element generation, though
+  NLO-specific terms (UV counterterms, R2 rules) still require manual input
+- The complex mass scheme preserves gauge invariance and unitarity for unstable particles
+  at NLO
+- Colour decomposition reduces diagram complexity from quadratic to linear in the
+  number of diagrams
 problem_structure:
-  objects: Perturbative quantum field theory amplitudes (tree-level Feynman diagrams and one-loop corrections),
-    parton distribution functions, parton-shower histories, and gauge-invariant matrix elements for arbitrary
-    2→n scattering processes in the Standard Model or BSM extensions.
-  unknown: The differential cross section for a user-specified process at fixed order in the strong coupling
-    α_S, including NLO corrections and their matching to parton showers, expressed as a function of kinematic
-    observables.
-  constraints: Gauge invariance must be preserved exactly (especially with unstable-particle widths via
-    the complex mass scheme). Infrared singularities in real-emission and virtual contributions must cancel
-    to yield finite results. The framework must handle spins {0, 1/2, 1, 3/2, 2}, complex masses, and
-    non-positive-definite matrix elements for interference studies.
-  objective: Compute exact fixed-order perturbative predictions (LO and NLO) for any user-specified process,
-    match them to parton showers without double-counting, and enable rapid reweighting over BSM parameters.
-  regime: Perturbative QCD and electroweak physics at collider energies (LHC scale), where α_S is small
-    enough for fixed-order expansion but multi-leg final states require resummation via parton showers.
-    Diagram count grows factorially beyond five or six final-state partons.
-  invariants: Gauge invariance of the full amplitude, unitarity of the S-matrix (maintained via complex
-    mass scheme), and the total colour-decomposed structure of helicity amplitudes are invariant under
-    process specification and model choice.
+  objects: Perturbative quantum field theory amplitudes (tree-level Feynman diagrams
+    and one-loop corrections), parton distribution functions, parton-shower histories,
+    and gauge-invariant matrix elements for arbitrary 2→n scattering processes in
+    the Standard Model or BSM extensions.
+  unknown: The differential cross section for a user-specified process at fixed order
+    in the strong coupling α_S, including NLO corrections and their matching to parton
+    showers, expressed as a function of kinematic observables.
+  constraints: Gauge invariance must be preserved exactly (especially with unstable-particle
+    widths via the complex mass scheme). Infrared singularities in real-emission and
+    virtual contributions must cancel to yield finite results. The framework must
+    handle spins {0, 1/2, 1, 3/2, 2}, complex masses, and non-positive-definite matrix
+    elements for interference studies.
+  objective: Compute exact fixed-order perturbative predictions (LO and NLO) for any
+    user-specified process, match them to parton showers without double-counting,
+    and enable rapid reweighting over BSM parameters.
+  regime: Perturbative QCD and electroweak physics at collider energies (LHC scale),
+    where α_S is small enough for fixed-order expansion but multi-leg final states
+    require resummation via parton showers. Diagram count grows factorially beyond
+    five or six final-state partons.
+  invariants: Gauge invariance of the full amplitude, unitarity of the S-matrix (maintained
+    via complex mass scheme), and the total colour-decomposed structure of helicity
+    amplitudes are invariant under process specification and model choice.
 failed_attempts:
 - approach: Hand-crafted process-specific NLO codes
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Each new observable or process demanded bespoke, hand-crafted code, and the number of
-    such codes grew to a "truly staggering" collection with extremely diverse automation levels, making
-    comprehensive LHC phenomenology practically intractable.
+  why_it_failed: Each new observable or process demanded bespoke, hand-crafted code,
+    and the number of such codes grew to a "truly staggering" collection with extremely
+    diverse automation levels, making comprehensive LHC phenomenology practically
+    intractable.
   span: s:003
 - approach: Prior LO generators (e.g., original MadGraph) extended to NLO by hand
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior LO generators handled tree-level matrix elements but could not compute NLO corrections,
-    which require UV counterterms and one-loop reduction rules beyond what FeynRules supplies; NLO-specific
-    terms had to be supplied by hand, restricting NLO capability to QCD corrections to Standard Model
-    processes only.
+  why_it_failed: Prior LO generators handled tree-level matrix elements but could
+    not compute NLO corrections, which require UV counterterms and one-loop reduction
+    rules beyond what FeynRules supplies; NLO-specific terms had to be supplied by
+    hand, restricting NLO capability to QCD corrections to Standard Model processes
+    only.
   span: s:007
 - approach: Naive inclusion of unstable-particle widths at NLO
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Including widths of unstable particles naively violates gauge invariance, a problem that
-    becomes even more complicated at NLO, necessitating the complex mass scheme to preserve both gauge
-    invariance and unitarity.
+  why_it_failed: Including widths of unstable particles naively violates gauge invariance,
+    a problem that becomes even more complicated at NLO, necessitating the complex
+    mass scheme to preserve both gauge invariance and unitarity.
   span: s:009
 - approach: Pure Feynman-diagram expansion for processes with many final-state partons
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: For processes with many QCD partons beyond five or six, the Feynman-diagram approach
-    becomes unmanageable due to factorial growth in diagram count, requiring techniques beyond the diagram
-    expansion such as colour decomposition.
+  why_it_failed: For processes with many QCD partons beyond five or six, the Feynman-diagram
+    approach becomes unmanageable due to factorial growth in diagram count, requiring
+    techniques beyond the diagram expansion such as colour decomposition.
   span: s:012
 operator_interface:
   requires:
-  - A symbolic model definition encoding all particle species, couplings, and Feynman rules (UFO or equivalent)
+  - A symbolic model definition encoding all particle species, couplings, and Feynman
+    rules (UFO or equivalent)
   - A specified perturbative order and target observable (inclusive or exclusive)
-  - '{''For NLO'': ''UV counterterms and one-loop reduction rules supplied alongside the model''}'
-  - A renormalisable quantum field theory with a well-defined Lagrangian and gauge group
+  - '{''For NLO'': ''UV counterterms and one-loop reduction rules supplied alongside
+    the model''}'
+  - A renormalisable quantum field theory with a well-defined Lagrangian and gauge
+    group
   produces:
   - Finite NLO differential cross sections free of infrared and collinear singularities
   - Process-independent event samples matched to parton showers at LO or NLO accuracy
   - Gauge-invariant predictions even in the presence of unstable particle widths
   - Rapid parameter-scan reweighting of existing event samples without regeneration
   conflicts_with:
-  - Processes requiring more than ~6 final-state partons where diagram count grows factorially
-  - Theories where UV counterterms and one-loop reduction rules cannot be supplied algorithmically
-  - Observables requiring all-orders (small-x or threshold) resummation beyond NLO+PS matching
+  - Processes requiring more than ~6 final-state partons where diagram count grows
+    factorially
+  - Theories where UV counterterms and one-loop reduction rules cannot be supplied
+    algorithmically
+  - Observables requiring all-orders (small-x or threshold) resummation beyond NLO+PS
+    matching
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A collection of process-specific computational tasks in perturbative field theory is
-    reduced to a single automated pipeline by identifying two universal, process-independent sub-problems
-    (infrared-singularity cancellation and one-loop amplitude evaluation) whose solutions compose with
-    algorithmic tree-level generation, shower matching, and multi-jet merging into one coherent framework.
+  abstract_form: 'A collection of process-specific computational tasks in perturbative
+    field theory is reduced to a single automated pipeline by identifying two universal,
+    process-independent sub-problems (infrared-singularity cancellation and one-loop
+    amplitude evaluation) whose solutions compose with algorithmic tree-level generation,
+    shower matching, and multi-jet merging into one coherent framework.
 
     '
-  before_state: 'A landscape of bespoke, hand-crafted codes for each individual scattering process and
-    perturbative order, with no shared infrastructure for loop evaluation, singularity cancellation, or
-    shower matching; adding a new process or order requires writing new code from scratch.
+  before_state: 'A landscape of bespoke, hand-crafted codes for each individual scattering
+    process and perturbative order, with no shared infrastructure for loop evaluation,
+    singularity cancellation, or shower matching; adding a new process or order requires
+    writing new code from scratch.
 
     '
-  obstacle: 'Each new process or perturbative order demands process-specific code because the number of
-    contributing diagrams, colour structures, and ultraviolet/infrared structures varies combinatorially;
-    no universal algorithm existed to cancel infrared divergences or evaluate renormalised one-loop amplitudes
-    in a process-independent way, and naive inclusion of unstable-particle widths breaks gauge invariance.
+  obstacle: 'Each new process or perturbative order demands process-specific code
+    because the number of contributing diagrams, colour structures, and ultraviolet/infrared
+    structures varies combinatorially; no universal algorithm existed to cancel infrared
+    divergences or evaluate renormalised one-loop amplitudes in a process-independent
+    way, and naive inclusion of unstable-particle widths breaks gauge invariance.
 
     '
-  transformation: 'Decompose the full computation into (1) automatic generation of tree-level helicity
-    amplitudes with colour decomposition reducing diagram complexity from quadratic to linear, (2) algorithmic
-    one-loop amplitude evaluation via unitarity-based on-shell reduction, (3) universal infrared-singularity
-    cancellation via local subtraction (FKS), (4) analytic continuation of unstable-particle masses into
-    the complex plane to preserve gauge invariance, and (5) interface layers that match fixed-order results
-    to parton showers and merge multi-jet samples—all driven from a single symbolic model specification.
+  transformation: 'Decompose the full computation into (1) automatic generation of
+    tree-level helicity amplitudes with colour decomposition reducing diagram complexity
+    from quadratic to linear, (2) algorithmic one-loop amplitude evaluation via unitarity-based
+    on-shell reduction, (3) universal infrared-singularity cancellation via local
+    subtraction (FKS), (4) analytic continuation of unstable-particle masses into
+    the complex plane to preserve gauge invariance, and (5) interface layers that
+    match fixed-order results to parton showers and merge multi-jet samples—all driven
+    from a single symbolic model specification.
 
     '
-  invariant_exploited: 'Gauge invariance (preserved by the complex-mass scheme and colour decomposition)
-    and the universal factorisation structure of infrared singularities in gauge-theory amplitudes, which
-    allow a single subtraction counterterm to cancel divergences across all processes.
+  invariant_exploited: 'Gauge invariance (preserved by the complex-mass scheme and
+    colour decomposition) and the universal factorisation structure of infrared singularities
+    in gauge-theory amplitudes, which allow a single subtraction counterterm to cancel
+    divergences across all processes.
 
     '
-  cost_paid: 'One-loop amplitude evaluation via unitarity reduction still requires process-specific phase-space
-    integration; diagram generation scales factorially beyond ~5–6 final-state partons; UV counterterms
-    and one-loop reduction rules must still be supplied by hand for beyond-Standard-Model theories; the
-    framework does not extend to all-orders resummation.
+  cost_paid: 'One-loop amplitude evaluation via unitarity reduction still requires
+    process-specific phase-space integration; diagram generation scales factorially
+    beyond ~5–6 final-state partons; UV counterterms and one-loop reduction rules
+    must still be supplied by hand for beyond-Standard-Model theories; the framework
+    does not extend to all-orders resummation.
 
     '
   preconditions:
-  - A renormalisable quantum field theory with a well-defined Lagrangian, gauge group, and particle content
-    expressible in a symbolic model format
-  - Supply of UV counterterms and one-loop reduction rules (R2 rules) for NLO computations in theories
-    beyond those pre-implemented
-  - Perturbative regime where the coupling constant is small enough for fixed-order expansion to converge
+  - A renormalisable quantum field theory with a well-defined Lagrangian, gauge group,
+    and particle content expressible in a symbolic model format
+  - Supply of UV counterterms and one-loop reduction rules (R2 rules) for NLO computations
+    in theories beyond those pre-implemented
+  - Perturbative regime where the coupling constant is small enough for fixed-order
+    expansion to converge
   failure_modes:
-  - Diagram count grows factorially with the number of final-state partons, making the Feynman-diagram
-    approach unmanageable beyond ~6 legs
-  - Theories lacking a straightforward Lagrangian formulation or with non-perturbative dynamics cannot
-    be encoded in the symbolic model input
-  - NLO-specific model terms (UV counterterms, R2 rules) are not fully automated for arbitrary BSM theories
-    and must be supplied manually
-  - The framework provides only NLO accuracy; observables dominated by large logarithms at all orders
-    require separate resummation beyond the scope of this operator
+  - Diagram count grows factorially with the number of final-state partons, making
+    the Feynman-diagram approach unmanageable beyond ~6 legs
+  - Theories lacking a straightforward Lagrangian formulation or with non-perturbative
+    dynamics cannot be encoded in the symbolic model input
+  - NLO-specific model terms (UV counterterms, R2 rules) are not fully automated for
+    arbitrary BSM theories and must be supplied manually
+  - The framework provides only NLO accuracy; observables dominated by large logarithms
+    at all orders require separate resummation beyond the scope of this operator
 sources:
 - id: W2110999179
-  title: The automated computation of tree-level and next-to-leading order differential cross sections,
-    and their matching to parton shower simulations
+  title: The automated computation of tree-level and next-to-leading order differential
+    cross sections, and their matching to parton shower simulations
   url: https://doi.org/10.1007/jhep07(2014)079
 solves:
 - P-the-automated-computation-of-tree-level-and-next-to-lead
@@ -197,6 +223,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

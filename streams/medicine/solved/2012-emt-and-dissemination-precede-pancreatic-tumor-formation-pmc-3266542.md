@@ -12,132 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ec8108d21610717f52d41abd462650abf6d7396fa34ca8aa3dc65e706a3d93e8
-one_sentence_insight: Pancreatic epithelial cells undergo EMT, enter the bloodstream, and seed the liver
-  before frank carcinoma is histologically detectable, overturning the classical model that metastasis
-  is a late event.
-the_trick: A Cre-lox lineage-tracing system (Pdx1-Cre driving a RosaYFP reporter) permanently tags pancreatic
-  epithelial cells with YFP fluorescence, so that even after a cell undergoes EMT and loses all epithelial
-  surface markers, its pancreatic origin remains permanently visible under microscopy and flow cytometry.
-  This enables unambiguous detection of cells that have transitioned to a mesenchymal phenotype and would
-  otherwise be indistinguishable from stromal or circulating cells.
-counterfactual: Without permanent lineage tracing, detection methods relying solely on epithelial markers
-  like EpCAM would completely miss EpCAM-negative mesenchymal circulating cells, rendering the earliest
-  disseminated cells invisible to standard assays. Researchers would be unable to distinguish truly disseminated
-  pancreatic epithelial cells from normal circulating cells or stromal fibroblasts, leaving the timing
-  of EMT relative to tumor formation fundamentally unresolved.
+one_sentence_insight: Pancreatic epithelial cells undergo EMT, enter the bloodstream,
+  and seed the liver before frank carcinoma is histologically detectable, overturning
+  the classical model that metastasis is a late event.
+the_trick: A Cre-lox lineage-tracing system (Pdx1-Cre driving a RosaYFP reporter)
+  permanently tags pancreatic epithelial cells with YFP fluorescence, so that even
+  after a cell undergoes EMT and loses all epithelial surface markers, its pancreatic
+  origin remains permanently visible under microscopy and flow cytometry. This enables
+  unambiguous detection of cells that have transitioned to a mesenchymal phenotype
+  and would otherwise be indistinguishable from stromal or circulating cells.
+counterfactual: Without permanent lineage tracing, detection methods relying solely
+  on epithelial markers like EpCAM would completely miss EpCAM-negative mesenchymal
+  circulating cells, rendering the earliest disseminated cells invisible to standard
+  assays. Researchers would be unable to distinguish truly disseminated pancreatic
+  epithelial cells from normal circulating cells or stromal fibroblasts, leaving the
+  timing of EMT relative to tumor formation fundamentally unresolved.
 enabling_conditions:
-- Pdx1-Cre transgenic mice provide pancreas-specific recombination with >95% labeling efficiency of endoderm-derived
-  epithelial cells
-- RosaYFP reporter allele provides permanent, heritable fluorescent tag independent of cell phenotype
-  state
-- KrasG12D oncogenic allele and heterozygous p53 loss drive realistic premalignant-to-malignant progression
-  kinetics
-- Flow cytometry enables quantitative detection and sorting of rare YFP+ circulating cells from blood
-- Orthotopic transplantation assays validate tumorigenic potential of sorted EMT-status subpopulations
-- Two independent inflammation induction methods (cerulein and duct ligation) provide reproducible dissemination
-  triggers
+- Pdx1-Cre transgenic mice provide pancreas-specific recombination with >95% labeling
+  efficiency of endoderm-derived epithelial cells
+- RosaYFP reporter allele provides permanent, heritable fluorescent tag independent
+  of cell phenotype state
+- KrasG12D oncogenic allele and heterozygous p53 loss drive realistic premalignant-to-malignant
+  progression kinetics
+- Flow cytometry enables quantitative detection and sorting of rare YFP+ circulating
+  cells from blood
+- Orthotopic transplantation assays validate tumorigenic potential of sorted EMT-status
+  subpopulations
+- Two independent inflammation induction methods (cerulein and duct ligation) provide
+  reproducible dissemination triggers
 problem_structure:
-  objects: Pancreatic epithelial cells undergoing genetic transformation (KrasG12D activation, p53 loss),
-    their lineage-traced progeny (YFP+ cells), circulating pancreatic cells (CPCs) in blood, and distant
-    organ seeding sites (liver).
-  unknown: The temporal relationship between EMT acquisition, bloodstream entry, and histological malignancy
-    — specifically whether dissemination precedes, coincides with, or follows detectable carcinoma formation.
-  constraints: Each step in the metastatic cascade involves rare stochastic events; only a small fraction
-    of tumor cells enter circulation and less than 0.01% of those form metastases. Epithelial markers
-    are lost during EMT, making transitioning cells invisible to marker-based detection. The in vivo setting
-    introduces confounding from inflammation and immune surveillance.
-  objective: Determine when and how pancreatic epithelial cells acquire invasive properties, enter the
-    bloodstream, and seed distant organs during natural tumor progression, establishing whether metastatic
-    competence precedes histological malignancy.
-  regime: In vivo murine model of spontaneous pancreatic tumorigenesis spanning premalignant (PanIN) to
-    frank carcinoma stages, with rare-event detection requiring large sample sizes and sensitive single-cell
-    resolution methods.
-  invariants: The YFP lineage tag is permanently inherited by all progeny regardless of phenotypic state,
-    so YFP positivity is invariant under EMT. The KrasG12D mutation is retained in CPCs, confirming their
-    pancreatic epithelial origin. Labeled and unlabeled models develop tumors with identical kinetics,
-    confirming the reporter does not alter disease biology.
+  objects: Pancreatic epithelial cells undergoing genetic transformation (KrasG12D
+    activation, p53 loss), their lineage-traced progeny (YFP+ cells), circulating
+    pancreatic cells (CPCs) in blood, and distant organ seeding sites (liver).
+  unknown: The temporal relationship between EMT acquisition, bloodstream entry, and
+    histological malignancy — specifically whether dissemination precedes, coincides
+    with, or follows detectable carcinoma formation.
+  constraints: Each step in the metastatic cascade involves rare stochastic events;
+    only a small fraction of tumor cells enter circulation and less than 0.01% of
+    those form metastases. Epithelial markers are lost during EMT, making transitioning
+    cells invisible to marker-based detection. The in vivo setting introduces confounding
+    from inflammation and immune surveillance.
+  objective: Determine when and how pancreatic epithelial cells acquire invasive properties,
+    enter the bloodstream, and seed distant organs during natural tumor progression,
+    establishing whether metastatic competence precedes histological malignancy.
+  regime: In vivo murine model of spontaneous pancreatic tumorigenesis spanning premalignant
+    (PanIN) to frank carcinoma stages, with rare-event detection requiring large sample
+    sizes and sensitive single-cell resolution methods.
+  invariants: The YFP lineage tag is permanently inherited by all progeny regardless
+    of phenotypic state, so YFP positivity is invariant under EMT. The KrasG12D mutation
+    is retained in CPCs, confirming their pancreatic epithelial origin. Labeled and
+    unlabeled models develop tumors with identical kinetics, confirming the reporter
+    does not alter disease biology.
 failed_attempts:
-- approach: In vitro culture of cancer cell lines with subsequent re-introduction into animals
+- approach: In vitro culture of cancer cell lines with subsequent re-introduction
+    into animals
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Cultured cells manipulated in vitro and re-introduced into animals leave considerable
-    uncertainty about the factors influencing each stage of metastasis in vivo, because the artificial
-    culture environment does not recapitulate the tissue context, immune interactions, or inflammatory
-    signals that govern natural dissemination.
+  why_it_failed: Cultured cells manipulated in vitro and re-introduced into animals
+    leave considerable uncertainty about the factors influencing each stage of metastasis
+    in vivo, because the artificial culture environment does not recapitulate the
+    tissue context, immune interactions, or inflammatory signals that govern natural
+    dissemination.
   span: s:003
 - approach: Classical Darwinian model treating metastasis as a late event
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The classical model failed to explain metastatic lesions appearing years after resection
-    of small tumors with clear margins and metastases of unknown primary, which account for 4–5% of all
-    clinical metastases, because it assumed dissemination only occurs after a tumor reaches a certain
-    size or grade.
+  why_it_failed: The classical model failed to explain metastatic lesions appearing
+    years after resection of small tumors with clear margins and metastases of unknown
+    primary, which account for 4–5% of all clinical metastases, because it assumed
+    dissemination only occurs after a tumor reaches a certain size or grade.
   span: s:004
-- approach: Detection of circulating tumor cells using epithelial surface markers like EpCAM
+- approach: Detection of circulating tumor cells using epithelial surface markers
+    like EpCAM
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Cells undergoing EMT lose epithelial markers such as EpCAM, making them completely invisible
-    to standard marker-based detection assays, so the earliest disseminated cells — those in transition
-    — could never be identified by this approach.
+  why_it_failed: Cells undergoing EMT lose epithelial markers such as EpCAM, making
+    them completely invisible to standard marker-based detection assays, so the earliest
+    disseminated cells — those in transition — could never be identified by this approach.
   span: s:005
 operator_interface:
   requires:
-  - A heritable, irreversible molecular tag that can be written into a target population before the obstructing
-    transformation occurs
-  - A tissue-restricted driver element confining tag expression to the population of interest
-  - A downstream readout capable of detecting the tag independently of the markers lost during the obstructing
-    transformation
+  - A heritable, irreversible molecular tag that can be written into a target population
+    before the obstructing transformation occurs
+  - A tissue-restricted driver element confining tag expression to the population
+    of interest
+  - A downstream readout capable of detecting the tag independently of the markers
+    lost during the obstructing transformation
   produces:
-  - Permanent identity trace on every member of the target population, surviving any phenotypic state
-    change
+  - Permanent identity trace on every member of the target population, surviving any
+    phenotypic state change
   - Temporal ordering of state transitions relative to a downstream observable threshold
   conflicts_with:
   - Driver element expression overlaps with the population under study (leaky labeling)
-  - The obstructing transformation is reversible and the tag is also lost (bidirectional marker loss)
+  - The obstructing transformation is reversible and the tag is also lost (bidirectional
+    marker loss)
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A site-specific, irreversible molecular tag is written into a target population via
-    a restricted driver element before a phenotypic transformation occurs, so that every member of the
-    population remains identifiable by its origin even after it loses the surface markers normally used
-    to recognize it.
+  abstract_form: 'A site-specific, irreversible molecular tag is written into a target
+    population via a restricted driver element before a phenotypic transformation
+    occurs, so that every member of the population remains identifiable by its origin
+    even after it loses the surface markers normally used to recognize it.
 
     '
-  before_state: 'A heterogeneous population in which the sub-population of interest is identifiable only
-    by transient, state-dependent markers that are erased when the sub-population undergoes a phenotypic
-    transition; the sub-population becomes indistinguishable from background during and after the transition.
+  before_state: 'A heterogeneous population in which the sub-population of interest
+    is identifiable only by transient, state-dependent markers that are erased when
+    the sub-population undergoes a phenotypic transition; the sub-population becomes
+    indistinguishable from background during and after the transition.
 
     '
-  obstacle: 'The markers used to identify the sub-population are co-expressed with the very phenotype
-    that changes during the transition, so the sub-population becomes invisible precisely when it is most
-    informative — a marker-loss blindness that prevents temporal ordering of the transition relative to
-    downstream events.
+  obstacle: 'The markers used to identify the sub-population are co-expressed with
+    the very phenotype that changes during the transition, so the sub-population becomes
+    invisible precisely when it is most informative — a marker-loss blindness that
+    prevents temporal ordering of the transition relative to downstream events.
 
     '
-  transformation: 'A restricted driver element activates a site-specific recombinase exclusively in the
-    target population, which irreversibly writes a stable reporter allele into the genome of every target
-    cell. The reporter is constitutively expressed and independent of the phenotypic state, so it persists
-    through any downstream marker changes.
+  transformation: 'A restricted driver element activates a site-specific recombinase
+    exclusively in the target population, which irreversibly writes a stable reporter
+    allele into the genome of every target cell. The reporter is constitutively expressed
+    and independent of the phenotypic state, so it persists through any downstream
+    marker changes.
 
     '
-  invariant_exploited: 'Genomic permanence of the recombined reporter allele: once written, the tag is
-    inherited by all progeny regardless of phenotypic state, creating an invariant that is orthogonal
-    to the state-dependent markers that are lost during the transition.
+  invariant_exploited: 'Genomic permanence of the recombined reporter allele: once
+    written, the tag is inherited by all progeny regardless of phenotypic state, creating
+    an invariant that is orthogonal to the state-dependent markers that are lost during
+    the transition.
 
     '
-  cost_paid: 'Requires generation of a transgenic model with a sufficiently specific driver element (>95%
-    specificity); driver expression must not perturb the natural history of the system; reporter fluorescence
-    must remain detectable against autofluorescence in all relevant tissues and time points.
+  cost_paid: 'Requires generation of a transgenic model with a sufficiently specific
+    driver element (>95% specificity); driver expression must not perturb the natural
+    history of the system; reporter fluorescence must remain detectable against autofluorescence
+    in all relevant tissues and time points.
 
     '
   preconditions:
-  - A driver element exists whose expression domain is restricted to the population of interest
-  - The phenotypic transition of interest is irreversible at the genomic level (the tag is not erased)
-  - A downstream assay can detect the reporter independently of the state-dependent markers
+  - A driver element exists whose expression domain is restricted to the population
+    of interest
+  - The phenotypic transition of interest is irreversible at the genomic level (the
+    tag is not erased)
+  - A downstream assay can detect the reporter independently of the state-dependent
+    markers
   failure_modes:
-  - Driver element expression leaks into non-target populations, producing false-positive labels
-  - The reporter is silenced or diluted below detection threshold in the relevant tissue context
-  - The phenotypic transition is reversible and the reporter is co-regulated with the lost markers, reintroducing
-    the original blindness
+  - Driver element expression leaks into non-target populations, producing false-positive
+    labels
+  - The reporter is silenced or diluted below detection threshold in the relevant
+    tissue context
+  - The phenotypic transition is reversible and the reporter is co-regulated with
+    the lost markers, reintroducing the original blindness
 sources:
 - id: PMC-3266542
   title: EMT and Dissemination Precede Pancreatic Tumor Formation
@@ -180,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

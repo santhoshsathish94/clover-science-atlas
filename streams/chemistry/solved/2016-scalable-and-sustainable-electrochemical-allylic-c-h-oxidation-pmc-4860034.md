@@ -12,151 +12,177 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 68e2869ca75a8b7e0e4353f0aa807f83c7b3555f7aa7af47dc2c9d3b3e8ce0dd
-one_sentence_insight: A cheap carbon-electrode paired with a chlorine-activated N-hydroxyphthalimide mediator
-  and tBuOOH co-oxidant replaces toxic heavy metals to achieve scalable, high-yield allylic C–H oxidation.
-the_trick: 'Three modifications to the 1985 Masui electrochemical precedent unlock the transformation:
-  tetrachloro-N-hydroxyphthalimide (Cl₄NHPI) raises the N-oxyl radical oxidation potential from 0.78 V
-  to 0.87 V vs. Ag/AgCl, generating a more reactive hydrogen-atom abstractor; tBuOOH replaces flammable
-  O₂ as a safe, non-explosive co-oxidant; and reticulated vitreous carbon (RVC) electrodes provide high
-  surface area for efficient electron transfer. Together these push yields from 6–23% to 77% on a gram-scale-ready
-  platform.'
-counterfactual: Without Cl₄NHPI's electron-withdrawing chlorines raising the N-oxyl radical energy, hydrogen
-  atom abstraction remains too slow for clean conversion, leaving yields in the 6–23% range. Without tBuOOH
-  eliminating flammability concerns, the process stays trapped in the pharmaceutical industry's explicit
-  avoidance of oxygen-mediated reactions and never achieves industrial adoption.
+one_sentence_insight: A cheap carbon-electrode paired with a chlorine-activated N-hydroxyphthalimide
+  mediator and tBuOOH co-oxidant replaces toxic heavy metals to achieve scalable,
+  high-yield allylic C–H oxidation.
+the_trick: 'Three modifications to the 1985 Masui electrochemical precedent unlock
+  the transformation: tetrachloro-N-hydroxyphthalimide (Cl₄NHPI) raises the N-oxyl
+  radical oxidation potential from 0.78 V to 0.87 V vs. Ag/AgCl, generating a more
+  reactive hydrogen-atom abstractor; tBuOOH replaces flammable O₂ as a safe, non-explosive
+  co-oxidant; and reticulated vitreous carbon (RVC) electrodes provide high surface
+  area for efficient electron transfer. Together these push yields from 6–23% to 77%
+  on a gram-scale-ready platform.'
+counterfactual: Without Cl₄NHPI's electron-withdrawing chlorines raising the N-oxyl
+  radical energy, hydrogen atom abstraction remains too slow for clean conversion,
+  leaving yields in the 6–23% range. Without tBuOOH eliminating flammability concerns,
+  the process stays trapped in the pharmaceutical industry's explicit avoidance of
+  oxygen-mediated reactions and never achieves industrial adoption.
 enabling_conditions:
-- Cl₄NHPI mediator with oxidation potential 0.87 V vs. Ag/AgCl (higher than NHPI at 0.78 V)
+- Cl₄NHPI mediator with oxidation potential 0.87 V vs. Ag/AgCl (higher than NHPI at
+  0.78 V)
 - tBuOOH as safe, non-flammable co-oxidant replacing O₂
 - Reticulated vitreous carbon (RVC) electrodes providing high surface area
 - Pyridine base (2.0 equiv) for Cl₄NHPI deprotonation
-- Lithium perchlorate or lithium tetrafluoroborate as supporting electrolyte (tetraalkylammonium salts
-  are incompetent)
-- Technical-grade reagents and solvents acceptable; no oxygen-free or moisture-free precautions needed
+- Lithium perchlorate or lithium tetrafluoroborate as supporting electrolyte (tetraalkylammonium
+  salts are incompetent)
+- Technical-grade reagents and solvents acceptable; no oxygen-free or moisture-free
+  precautions needed
 problem_structure:
-  objects: Allylic C–H bonds on olefinic substrates (e.g., valencene, α-pinene, sterols) and a catalytic
-    N-oxyl radical mediator (Cl₄NHPI/PINO•) cycling between reduced and oxidized states at a carbon anode.
-  unknown: The enone or allylic alcohol product formed by selective oxidation of a specific allylic C–H
-    bond to C–O, with high regioselectivity and yield.
-  constraints: Must avoid stoichiometric toxic heavy metals (Cr, Se) and expensive precious-metal catalysts
-    (Pd, Rh). Must operate without flammable O₂. Must use only lithium-salt electrolytes (tetraalkylammonium
-    salts fail). Substrate must possess an accessible allylic C–H bond; electron-deficient and some acyclic
-    alkenes are unreactive.
-  objective: 'Maximize isolated yield of the allylic oxidation product while improving Process Greenness
-    Score (target: exceed 55% vs. 32% for CrO₃ baseline) and demonstrating gram-scale scalability.'
-  regime: Constant-current bulk electrolysis in an undivided cell at ambient temperature; demonstrated
-    from millimole research scale to 734 mmol (100 g) preparative scale.
-  invariants: Cl₄NHPI is catalytic (20 mol% loading) and regenerated each cycle. Carbon and oxygen atoms
-    are conserved across the overall stoichiometry (substrate + tBuOOH → enone + tBuOH + 2H⁺ + 2e⁻). The
-    electrode surface regenerates both the N-oxyl radical and the tBuOO• co-oxidant, closing the electrochemical
-    circuit.
+  objects: Allylic C–H bonds on olefinic substrates (e.g., valencene, α-pinene, sterols)
+    and a catalytic N-oxyl radical mediator (Cl₄NHPI/PINO•) cycling between reduced
+    and oxidized states at a carbon anode.
+  unknown: The enone or allylic alcohol product formed by selective oxidation of a
+    specific allylic C–H bond to C–O, with high regioselectivity and yield.
+  constraints: Must avoid stoichiometric toxic heavy metals (Cr, Se) and expensive
+    precious-metal catalysts (Pd, Rh). Must operate without flammable O₂. Must use
+    only lithium-salt electrolytes (tetraalkylammonium salts fail). Substrate must
+    possess an accessible allylic C–H bond; electron-deficient and some acyclic alkenes
+    are unreactive.
+  objective: 'Maximize isolated yield of the allylic oxidation product while improving
+    Process Greenness Score (target: exceed 55% vs. 32% for CrO₃ baseline) and demonstrating
+    gram-scale scalability.'
+  regime: Constant-current bulk electrolysis in an undivided cell at ambient temperature;
+    demonstrated from millimole research scale to 734 mmol (100 g) preparative scale.
+  invariants: Cl₄NHPI is catalytic (20 mol% loading) and regenerated each cycle. Carbon
+    and oxygen atoms are conserved across the overall stoichiometry (substrate + tBuOOH
+    → enone + tBuOH + 2H⁺ + 2e⁻). The electrode surface regenerates both the N-oxyl
+    radical and the tBuOO• co-oxidant, closing the electrochemical circuit.
 failed_attempts:
 - approach: Shono direct electrochemical oxidation of α-pinene (1968)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Direct anodic oxidation of α-pinene caused cyclobutane ring fragmentation with methanol
-    or acetic acid incorporation, giving products in only 22–24% yield, far too low for preparative utility.
+  why_it_failed: Direct anodic oxidation of α-pinene caused cyclobutane ring fragmentation
+    with methanol or acetic acid incorporation, giving products in only 22–24% yield,
+    far too low for preparative utility.
   span: s:003
 - approach: Masui NHPI-mediated electrochemical allylic oxidation (1985)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Using NHPI as an electrochemical mediator, verbenone was isolated in only 13–23% yield;
-    when applied to valencene the yield dropped to 6%, making the reaction useless preparatively.
+  why_it_failed: Using NHPI as an electrochemical mediator, verbenone was isolated
+    in only 13–23% yield; when applied to valencene the yield dropped to 6%, making
+    the reaction useless preparatively.
   span: s:003
 - approach: NHPI/O₂ aerobic electrochemical variant
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Bubbling O₂ improved valencene conversion to 18% but NHPI/O₂ systems have been explicitly
-    avoided by the pharmaceutical industry due to flammability challenges and safety issues arising from
-    reliably performing oxygen-mediated reactions on large scale.
+  why_it_failed: Bubbling O₂ improved valencene conversion to 18% but NHPI/O₂ systems
+    have been explicitly avoided by the pharmaceutical industry due to flammability
+    challenges and safety issues arising from reliably performing oxygen-mediated
+    reactions on large scale.
   span: s:006
 - approach: Traditional CrO₃-mediated allylic oxidation
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The vast majority of existing allylic oxidation conditions employ highly toxic stoichiometric
-    reagents based on chromium, selenium, or other toxic elements, yielding a Process Greenness Score
-    of only 32.1% and making the transformation rarely embraced for large-scale manufacturing.
+  why_it_failed: The vast majority of existing allylic oxidation conditions employ
+    highly toxic stoichiometric reagents based on chromium, selenium, or other toxic
+    elements, yielding a Process Greenness Score of only 32.1% and making the transformation
+    rarely embraced for large-scale manufacturing.
   span: s:002
 operator_interface:
   requires:
-  - A substrate bearing an abstractly abstractable site (allylic C–H) with sufficient bond-dissociation
-    energy for radical abstraction
-  - A catalytic mediator whose oxidized form has a redox potential accessible at the electrode surface
-    and whose reduced form can regenerate via a co-oxidant
-  - A co-oxidant that is safe at scale (non-flammable) and can be electrochemically or chemically regenerated
-    to close the cycle
-  - An electrode material with sufficient surface area (e.g., reticulated) to sustain catalytic turnover
-    at practical current densities
-  - A supporting electrolyte compatible with the mediator (lithium salts; tetraalkylammonium salts fail)
+  - A substrate bearing an abstractly abstractable site (allylic C–H) with sufficient
+    bond-dissociation energy for radical abstraction
+  - A catalytic mediator whose oxidized form has a redox potential accessible at the
+    electrode surface and whose reduced form can regenerate via a co-oxidant
+  - A co-oxidant that is safe at scale (non-flammable) and can be electrochemically
+    or chemically regenerated to close the cycle
+  - An electrode material with sufficient surface area (e.g., reticulated) to sustain
+    catalytic turnover at practical current densities
+  - A supporting electrolyte compatible with the mediator (lithium salts; tetraalkylammonium
+    salts fail)
   produces:
-  - A selectively oxidized product at the abstractable site with yields competitive with stoichiometric
-    toxic-metal methods
-  - A closed catalytic cycle requiring only sub-stoichiometric mediator loading (20 mol%)
+  - A selectively oxidized product at the abstractable site with yields competitive
+    with stoichiometric toxic-metal methods
+  - A closed catalytic cycle requiring only sub-stoichiometric mediator loading (20
+    mol%)
   - Improved process greenness metrics relative to heavy-metal oxidation pathways
   conflicts_with:
   - Substrates lacking abstractable sites (no allylic/benzylic C–H bonds)
-  - Electron-deficient substrates where radical stabilization is insufficient for selective abstraction
-  - Systems requiring tetraalkylammonium electrolytes (incompatible with mediator regeneration)
-  - Reactions where the oxidized product adsorbs strongly to the electrode surface, passivating it
+  - Electron-deficient substrates where radical stabilization is insufficient for
+    selective abstraction
+  - Systems requiring tetraalkylammonium electrolytes (incompatible with mediator
+    regeneration)
+  - Reactions where the oxidized product adsorbs strongly to the electrode surface,
+    passivating it
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: catalytic_redox_mediator_cycle
-  abstract_form: 'A catalytic mediator is oxidized at an electrode surface to a high-energy reactive intermediate,
-    which abstracts a hydrogen atom from a substrate to generate a substrate radical; the radical is trapped
-    by a co-oxidant-derived species and eliminated to yield the oxidized product, while the mediator is
-    regenerated electrochemically, closing a sustainable catalytic cycle that replaces stoichiometric
-    toxic oxidants.
+  abstract_form: 'A catalytic mediator is oxidized at an electrode surface to a high-energy
+    reactive intermediate, which abstracts a hydrogen atom from a substrate to generate
+    a substrate radical; the radical is trapped by a co-oxidant-derived species and
+    eliminated to yield the oxidized product, while the mediator is regenerated electrochemically,
+    closing a sustainable catalytic cycle that replaces stoichiometric toxic oxidants.
 
     '
-  before_state: 'A substrate containing an abstractable C–H bond adjacent to a reactive site, with no
-    selective, scalable, non-toxic method available to functionalize that bond. Prior electrochemical
-    attempts yield <25% conversion due to insufficient mediator reactivity or hazardous co-oxidant requirements.
+  before_state: 'A substrate containing an abstractable C–H bond adjacent to a reactive
+    site, with no selective, scalable, non-toxic method available to functionalize
+    that bond. Prior electrochemical attempts yield <25% conversion due to insufficient
+    mediator reactivity or hazardous co-oxidant requirements.
 
     '
-  obstacle: 'The direct electrochemical oxidation of the substrate has too high a potential (or too slow
-    kinetics) for selective single-site functionalization, leading to over-oxidation or low yields. Stoichiometric
-    toxic-metal oxidants achieve selectivity but are incompatible with large-scale sustainable manufacturing.
-    Aerobic variants introduce flammability hazards that preclude industrial adoption.
+  obstacle: 'The direct electrochemical oxidation of the substrate has too high a
+    potential (or too slow kinetics) for selective single-site functionalization,
+    leading to over-oxidation or low yields. Stoichiometric toxic-metal oxidants achieve
+    selectivity but are incompatible with large-scale sustainable manufacturing. Aerobic
+    variants introduce flammability hazards that preclude industrial adoption.
 
     '
-  transformation: 'Introduce a catalytic mediator whose electron-withdrawing substituents raise its oxidation
-    potential, enabling generation of a higher-energy radical species at a lower overpotential. Pair this
-    with a safe (non-flammable) co-oxidant that regenerates the active radical species and traps the substrate
-    radical. Use high-surface-area electrodes to sustain catalytic current. The mediator cycles between
-    reduced and oxidized states at the electrode, converting electrical energy into selective chemical
-    reactivity without toxic stoichiometric reagents.
+  transformation: 'Introduce a catalytic mediator whose electron-withdrawing substituents
+    raise its oxidation potential, enabling generation of a higher-energy radical
+    species at a lower overpotential. Pair this with a safe (non-flammable) co-oxidant
+    that regenerates the active radical species and traps the substrate radical. Use
+    high-surface-area electrodes to sustain catalytic current. The mediator cycles
+    between reduced and oxidized states at the electrode, converting electrical energy
+    into selective chemical reactivity without toxic stoichiometric reagents.
 
     '
-  invariant_exploited: 'The redox potential of the mediator is tunable via substituent electronics (electron-withdrawing
-    groups raise the N-oxyl radical energy), allowing selective hydrogen atom abstraction from specific
-    bond types while leaving other functionalities untouched. The catalytic cycle closes through electrochemical
-    regeneration, conserving the mediator and requiring only electrical current as the stoichiometric
-    oxidant input.
+  invariant_exploited: 'The redox potential of the mediator is tunable via substituent
+    electronics (electron-withdrawing groups raise the N-oxyl radical energy), allowing
+    selective hydrogen atom abstraction from specific bond types while leaving other
+    functionalities untouched. The catalytic cycle closes through electrochemical
+    regeneration, conserving the mediator and requiring only electrical current as
+    the stoichiometric oxidant input.
 
     '
-  cost_paid: 'Requires specialized electrode materials (reticulated vitreous carbon or graphite plates)
-    and constant-current electrochemical cell infrastructure. Sub-stoichiometric mediator loading (20
-    mol%) but mediator synthesis requires multi-step preparation from substituted anhydride precursors.
-    Co-oxidant (tBuOOH) is consumed stoichiometrically and must be handled with peroxide safety precautions.
-    Some substrate classes show incomplete conversion or electrode passivation, reducing effective yield.
+  cost_paid: 'Requires specialized electrode materials (reticulated vitreous carbon
+    or graphite plates) and constant-current electrochemical cell infrastructure.
+    Sub-stoichiometric mediator loading (20 mol%) but mediator synthesis requires
+    multi-step preparation from substituted anhydride precursors. Co-oxidant (tBuOOH)
+    is consumed stoichiometrically and must be handled with peroxide safety precautions.
+    Some substrate classes show incomplete conversion or electrode passivation, reducing
+    effective yield.
 
     '
   preconditions:
-  - Substrate must possess an abstractable hydrogen atom with bond-dissociation energy compatible with
-    the mediator radical's thermodynamic driving force
-  - Mediator redox potential must be accessible at practical electrode potentials without competing solvent
-    or substrate oxidation
+  - Substrate must possess an abstractable hydrogen atom with bond-dissociation energy
+    compatible with the mediator radical's thermodynamic driving force
+  - Mediator redox potential must be accessible at practical electrode potentials
+    without competing solvent or substrate oxidation
   - Co-oxidant must be regenerable or consumable at a rate matching mediator turnover
-  - Electrolyte must be compatible with both mediator stability and electrode surface (lithium salts required;
-    tetraalkylammonium salts fail)
+  - Electrolyte must be compatible with both mediator stability and electrode surface
+    (lithium salts required; tetraalkylammonium salts fail)
   - Product must not irreversibly adsorb to electrode surface causing passivation
   failure_modes:
-  - Electron-deficient substrates fail to undergo selective hydrogen abstraction due to insufficient radical
-    stabilization
-  - Acyclic alkenes without proper substitution patterns give low conversion to desired products
-  - Strong electrode adsorption of products or intermediates causes passivation and current drop
-  - Incompatible electrolyte salts prevent mediator regeneration or cause parasitic reactions
-  - Substrate decomposition or side reactions compete at extended reaction times, capping maximum yield
-    below 100%
+  - Electron-deficient substrates fail to undergo selective hydrogen abstraction due
+    to insufficient radical stabilization
+  - Acyclic alkenes without proper substitution patterns give low conversion to desired
+    products
+  - Strong electrode adsorption of products or intermediates causes passivation and
+    current drop
+  - Incompatible electrolyte salts prevent mediator regeneration or cause parasitic
+    reactions
+  - Substrate decomposition or side reactions compete at extended reaction times,
+    capping maximum yield below 100%
 sources:
 - id: PMC-4860034
   title: Scalable and sustainable electrochemical allylic C–H oxidation
@@ -203,6 +229,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,133 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7f66505dd3889a309a0190328cea96eab3082ccba98a2944c063c79fb061dcc4
-one_sentence_insight: Selective top-layer sulfurization of monolayer MoSe₂ at 800 °C creates an asymmetric
-  Janus S-Mo-Se structure that breaks inversion symmetry and activates the catalytically inert basal plane
-  for hydrogen evolution.
-the_trick: Gaseous sulfur molecules can only reach the top chalcogenide layer exposed to atmosphere; substituting
-  the bottom Se layer requires slow diffusion through the Van der Waals gap, creating a natural kinetic
-  asymmetry. By heating to exactly 800 °C—above the threshold for top-layer substitution but below the
-  threshold for bottom-layer or complete conversion—the team selectively replaced only the top Se atoms,
-  producing a structurally asymmetric S-Mo-Se tri-layer with an intrinsic out-of-plane electric field.
-counterfactual: Without the asymmetric Janus structure, the basal plane of conventional TMDs remains catalytically
-  inert with ΔG_H ≈ 2 eV, far from the thermoneutral optimum of 0 eV needed for efficient HER. Random
-  alloys or transferred heterojunctions fail to produce the intrinsic symmetry breaking required to activate
-  basal-plane catalysis within a single monolayer.
+one_sentence_insight: Selective top-layer sulfurization of monolayer MoSe₂ at 800
+  °C creates an asymmetric Janus S-Mo-Se structure that breaks inversion symmetry
+  and activates the catalytically inert basal plane for hydrogen evolution.
+the_trick: Gaseous sulfur molecules can only reach the top chalcogenide layer exposed
+  to atmosphere; substituting the bottom Se layer requires slow diffusion through
+  the Van der Waals gap, creating a natural kinetic asymmetry. By heating to exactly
+  800 °C—above the threshold for top-layer substitution but below the threshold for
+  bottom-layer or complete conversion—the team selectively replaced only the top Se
+  atoms, producing a structurally asymmetric S-Mo-Se tri-layer with an intrinsic out-of-plane
+  electric field.
+counterfactual: Without the asymmetric Janus structure, the basal plane of conventional
+  TMDs remains catalytically inert with ΔG_H ≈ 2 eV, far from the thermoneutral optimum
+  of 0 eV needed for efficient HER. Random alloys or transferred heterojunctions fail
+  to produce the intrinsic symmetry breaking required to activate basal-plane catalysis
+  within a single monolayer.
 enabling_conditions:
-- Narrow temperature window between 750 °C (no substitution) and 850 °C (complete conversion to MoS₂)
-- Kinetic barrier of Van der Waals gap diffusion protecting the bottom chalcogenide layer
+- Narrow temperature window between 750 °C (no substitution) and 850 °C (complete
+  conversion to MoS₂)
+- Kinetic barrier of Van der Waals gap diffusion protecting the bottom chalcogenide
+  layer
 - CVD-grown monolayer MoSe₂ providing atomically thin, uniform starting substrate
 - Controlled sulfur vapor delivery via argon carrier gas at defined flow and duration
 problem_structure:
-  objects: Two-dimensional transition-metal dichalcogenide monolayers (MoSe₂, MoS₂, Janus SMoSe) with
-    hexagonal 2H crystal symmetry, chalcogenide top/bottom layers, and a central Mo plane.
-  unknown: The precise temperature and kinetic conditions that selectively substitute only the top chalcogenide
-    layer while preserving the bottom layer, yielding a stable asymmetric Janus configuration.
-  constraints: Out-of-plane inversion symmetry must be broken within a single monolayer; bottom-layer
-    Se is kinetically shielded by the Van der Waals gap; temperature must remain in a narrow window to
-    avoid zero substitution or complete conversion.
-  objective: Synthesize a structurally asymmetric S-Mo-Se monolayer whose basal plane achieves near-thermoneutral
-    ΔG_H (≈ 0 eV) for HER without requiring edge sites or external strain.
-  regime: Monolayer two-dimensional limit at moderate temperatures (750–850 °C), CVD growth regime, with
-    surface-limited reaction kinetics dominating over bulk diffusion.
-  invariants: The 2H crystal structure and Mo oxidation state are preserved; the S:Mo:Se stoichiometry
-    remains 1:1:1; the top-to-bottom elemental ordering (S-Mo-Se) is fixed by the synthesis direction.
+  objects: Two-dimensional transition-metal dichalcogenide monolayers (MoSe₂, MoS₂,
+    Janus SMoSe) with hexagonal 2H crystal symmetry, chalcogenide top/bottom layers,
+    and a central Mo plane.
+  unknown: The precise temperature and kinetic conditions that selectively substitute
+    only the top chalcogenide layer while preserving the bottom layer, yielding a
+    stable asymmetric Janus configuration.
+  constraints: Out-of-plane inversion symmetry must be broken within a single monolayer;
+    bottom-layer Se is kinetically shielded by the Van der Waals gap; temperature
+    must remain in a narrow window to avoid zero substitution or complete conversion.
+  objective: Synthesize a structurally asymmetric S-Mo-Se monolayer whose basal plane
+    achieves near-thermoneutral ΔG_H (≈ 0 eV) for HER without requiring edge sites
+    or external strain.
+  regime: Monolayer two-dimensional limit at moderate temperatures (750–850 °C), CVD
+    growth regime, with surface-limited reaction kinetics dominating over bulk diffusion.
+  invariants: The 2H crystal structure and Mo oxidation state are preserved; the S:Mo:Se
+    stoichiometry remains 1:1:1; the top-to-bottom elemental ordering (S-Mo-Se) is
+    fixed by the synthesis direction.
 failed_attempts:
-- approach: Random alloy synthesis producing MoSₓSe₂₋ₓ with statistically distributed S and Se
+- approach: Random alloy synthesis producing MoSₓSe₂₋ₓ with statistically distributed
+    S and Se
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Random alloys exhibited Raman spectra that were merely superpositions of MoS₂ and MoSe₂
-    peaks, lacking any signature of ordered asymmetric structure, making it impossible to distinguish
-    a true Janus configuration from a statistical mixture.
+  why_it_failed: Random alloys exhibited Raman spectra that were merely superpositions
+    of MoS₂ and MoSe₂ peaks, lacking any signature of ordered asymmetric structure,
+    making it impossible to distinguish a true Janus configuration from a statistical
+    mixture.
   span: s:009
-- approach: Out-of-plane or in-plane heterojunctions assembled by transferring separate monolayers of
-    distinct TMDs
+- approach: Out-of-plane or in-plane heterojunctions assembled by transferring separate
+    monolayers of distinct TMDs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Heterojunctions required transfer methods that introduced extrinsic interfaces and strain
-    unrelated to intrinsic symmetry breaking within a single layer, failing to produce the clean asymmetric
-    structure needed for fundamental property exploration.
+  why_it_failed: Heterojunctions required transfer methods that introduced extrinsic
+    interfaces and strain unrelated to intrinsic symmetry breaking within a single
+    layer, failing to produce the clean asymmetric structure needed for fundamental
+    property exploration.
   span: s:004
-- approach: Uncontrolled or off-window temperature sulfurization (below 750 °C or above 850 °C)
+- approach: Uncontrolled or off-window temperature sulfurization (below 750 °C or
+    above 850 °C)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Below 750 °C sulfur lacked sufficient thermal driving force to substitute any Se atoms,
-    while above 850 °C complete substitution to MoS₂ occurred, leaving no intermediate regime accessible
-    without identifying the precise kinetic window for selective top-layer exchange.
+  why_it_failed: Below 750 °C sulfur lacked sufficient thermal driving force to substitute
+    any Se atoms, while above 850 °C complete substitution to MoS₂ occurred, leaving
+    no intermediate regime accessible without identifying the precise kinetic window
+    for selective top-layer exchange.
   span: s:007
 operator_interface:
   requires:
-  - A layered structure with at least two distinct faces exposed to different chemical environments
-  - A kinetic barrier that differentially protects one face from reagent access (e.g., substrate-side
-    diffusion barrier)
-  - A narrow temperature window where substitution rate is sufficient on the exposed face but negligible
-    on the protected face
+  - A layered structure with at least two distinct faces exposed to different chemical
+    environments
+  - A kinetic barrier that differentially protects one face from reagent access (e.g.,
+    substrate-side diffusion barrier)
+  - A narrow temperature window where substitution rate is sufficient on the exposed
+    face but negligible on the protected face
   produces:
-  - A single-layer structure with chemically distinct top and bottom faces, breaking out-of-plane inversion
-    symmetry
-  - An intrinsic out-of-plane electric field and activation of symmetry-forbidden modes
-  - Modified electronic band structure (direct-to-indirect or vice versa) and activated catalytic basal-plane
-    sites
+  - A single-layer structure with chemically distinct top and bottom faces, breaking
+    out-of-plane inversion symmetry
+  - An intrinsic out-of-plane electric field and activation of symmetry-forbidden
+    modes
+  - Modified electronic band structure (direct-to-indirect or vice versa) and activated
+    catalytic basal-plane sites
   conflicts_with:
-  - Temperatures outside the narrow kinetic window cause either no substitution or complete conversion,
-    destroying the asymmetric intermediate
-  - Reagents that contact both faces simultaneously (e.g., liquid-phase etching) produce random alloys
-    rather than ordered Janus structures
-  - Substrates that eliminate the diffusion barrier on the bottom face (e.g., suspended membranes) prevent
-    asymmetric substitution
+  - Temperatures outside the narrow kinetic window cause either no substitution or
+    complete conversion, destroying the asymmetric intermediate
+  - Reagents that contact both faces simultaneously (e.g., liquid-phase etching) produce
+    random alloys rather than ordered Janus structures
+  - Substrates that eliminate the diffusion barrier on the bottom face (e.g., suspended
+    membranes) prevent asymmetric substitution
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: selective_face_asymmetric_substitution
-  abstract_form: 'A kinetically gated, face-selective substitution that replaces chemical species on one
-    side of a layered structure while preserving the opposite side, thereby breaking inversion symmetry
-    of the original structure without altering its in-plane topology.
+  abstract_form: 'A kinetically gated, face-selective substitution that replaces chemical
+    species on one side of a layered structure while preserving the opposite side,
+    thereby breaking inversion symmetry of the original structure without altering
+    its in-plane topology.
 
     '
-  before_state: 'A layered structure with identical chemical species on both faces, possessing out-of-plane
-    inversion symmetry and a symmetric electronic/catalytic response on both surfaces.
+  before_state: 'A layered structure with identical chemical species on both faces,
+    possessing out-of-plane inversion symmetry and a symmetric electronic/catalytic
+    response on both surfaces.
 
     '
-  obstacle: 'Both faces are chemically identical, so any substitution process that reaches one face also
-    reaches the other, producing either no net change (both sides substituted equally) or a random alloy
-    (statistical mixing). No external field or template exists to differentiate the two faces.
+  obstacle: 'Both faces are chemically identical, so any substitution process that
+    reaches one face also reaches the other, producing either no net change (both
+    sides substituted equally) or a random alloy (statistical mixing). No external
+    field or template exists to differentiate the two faces.
 
     '
-  transformation: 'Exploit a kinetic asymmetry—where one face is directly accessible to a gaseous reagent
-    while the opposite face is shielded by a diffusion barrier (e.g., a Van der Waals gap or substrate
-    interface)—combined with a narrow thermodynamic window (temperature) where the substitution rate is
-    finite on the exposed face but negligible on the shielded face. This yields a single-step, ordered
-    replacement on one face only, producing a tri-layer A-B-A'' structure with A ≠ A''.
+  transformation: 'Exploit a kinetic asymmetry—where one face is directly accessible
+    to a gaseous reagent while the opposite face is shielded by a diffusion barrier
+    (e.g., a Van der Waals gap or substrate interface)—combined with a narrow thermodynamic
+    window (temperature) where the substitution rate is finite on the exposed face
+    but negligible on the shielded face. This yields a single-step, ordered replacement
+    on one face only, producing a tri-layer A-B-A'' structure with A ≠ A''.
 
     '
-  invariant_exploited: 'The out-of-plane inversion symmetry of the original structure is deliberately
-    broken by exploiting the spatial asymmetry of reagent access (top face exposed, bottom face shielded).
-    The in-plane translational symmetry and crystal registry are preserved, so the transformation activates
-    symmetry-forbidden modes (e.g., B₁₂g Raman) and generates a built-in dipole without introducing in-plane
+  invariant_exploited: 'The out-of-plane inversion symmetry of the original structure
+    is deliberately broken by exploiting the spatial asymmetry of reagent access (top
+    face exposed, bottom face shielded). The in-plane translational symmetry and crystal
+    registry are preserved, so the transformation activates symmetry-forbidden modes
+    (e.g., B₁₂g Raman) and generates a built-in dipole without introducing in-plane
     defects.
 
     '
-  cost_paid: 'A narrow processing temperature window (here ~750–850 °C) must be precisely controlled;
-    deviation in either direction destroys the asymmetric product. The method is demonstrated for one
-    specific material family (MoSe₂ → SMoSe) and may not generalize without re-optimization of the kinetic
-    window for other layered systems. Residual oxygen during high-temperature treatment introduces vacancies
+  cost_paid: 'A narrow processing temperature window (here ~750–850 °C) must be precisely
+    controlled; deviation in either direction destroys the asymmetric product. The
+    method is demonstrated for one specific material family (MoSe₂ → SMoSe) and may
+    not generalize without re-optimization of the kinetic window for other layered
+    systems. Residual oxygen during high-temperature treatment introduces vacancies
     that degrade charge transport (FET mobility ~6.2×10⁻² cm²V⁻¹s⁻¹).
 
     '
   preconditions:
-  - The layered structure must have a face-selective kinetic barrier (one face accessible, one face shielded
-    by substrate or interlayer gap)
-  - A gaseous or mobile reagent must exist that can substitute one chalcogen/species but not the other
-    at the chosen temperature
-  - The substitution must be thermodynamically favorable on the exposed face but kinetically blocked on
-    the shielded face within the same temperature range
+  - The layered structure must have a face-selective kinetic barrier (one face accessible,
+    one face shielded by substrate or interlayer gap)
+  - A gaseous or mobile reagent must exist that can substitute one chalcogen/species
+    but not the other at the chosen temperature
+  - The substitution must be thermodynamically favorable on the exposed face but kinetically
+    blocked on the shielded face within the same temperature range
   failure_modes:
   - Temperature too low → no substitution on either face (kinetic freeze)
-  - Temperature too high → complete substitution on both faces (loss of asymmetry, full conversion to
-    uniform phase)
-  - Reagent contacts both faces (e.g., liquid-phase or suspended geometry) → random alloy instead of ordered
-    Janus structure
-  - Substrate eliminates the diffusion barrier → both faces substituted equally, no symmetry breaking
-  - Extended reaction time beyond the kinetic window → gradual bottom-face substitution erodes the asymmetry
+  - Temperature too high → complete substitution on both faces (loss of asymmetry,
+    full conversion to uniform phase)
+  - Reagent contacts both faces (e.g., liquid-phase or suspended geometry) → random
+    alloy instead of ordered Janus structure
+  - Substrate eliminates the diffusion barrier → both faces substituted equally, no
+    symmetry breaking
+  - Extended reaction time beyond the kinetic window → gradual bottom-face substitution
+    erodes the asymmetry
 sources:
 - id: ARXIV-1704.06389
   title: Janus Monolayer Transition-Metal Dichalcogenides
@@ -185,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

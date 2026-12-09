@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6550188
 kind: solved_problem
-title: Pivotal trial of an autonomous AI-based diagnostic system for detection of diabetic retinopathy
-  in primary care offices
+title: Pivotal trial of an autonomous AI-based diagnostic system for detection of
+  diabetic retinopathy in primary care offices
 year: 2018
 streams:
 - medicine
@@ -13,156 +13,181 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: a5350bb160aadf4820f736d801597f76d239894293fb2450063bd72cb2a742d0
-one_sentence_insight: An autonomous AI system operated by non-expert primary care staff achieved 87.2%
-  sensitivity and 90.7% specificity for diabetic retinopathy detection, exceeding all FDA superiority
-  endpoints without any human expert reading images.
-the_trick: The diagnostic algorithm uses multiple independent, lesion-specific convolutional neural network
-  detectors—each trained on over one million lesion patches to identify microaneurysms, hemorrhages, and
-  exudates—whose outputs are fused by a separately trained machine-learning classifier into a single binary
-  disease-level decision. This physiologically plausible architecture makes the system robust to demographic
-  variation and small perturbations because the biomarkers it detects are clinically invariant across
-  races and ages. A companion Image Quality algorithm provides real-time feedback to non-expert operators,
-  enabling diagnostically sufficient image capture without ophthalmic training.
-counterfactual: Without autonomous AI, board-certified ophthalmologists performing indirect ophthalmoscopy
-  achieve only 33–73% sensitivity against the ETDRS gold standard, and fewer than 50% of diabetic patients
-  adhere to recommended eye-exam schedules. Removing the lesion-specific detector architecture would eliminate
-  the redundant, partially independent evidence streams that provide robustness across demographics and
-  image-quality variation.
+one_sentence_insight: An autonomous AI system operated by non-expert primary care
+  staff achieved 87.2% sensitivity and 90.7% specificity for diabetic retinopathy
+  detection, exceeding all FDA superiority endpoints without any human expert reading
+  images.
+the_trick: The diagnostic algorithm uses multiple independent, lesion-specific convolutional
+  neural network detectors—each trained on over one million lesion patches to identify
+  microaneurysms, hemorrhages, and exudates—whose outputs are fused by a separately
+  trained machine-learning classifier into a single binary disease-level decision.
+  This physiologically plausible architecture makes the system robust to demographic
+  variation and small perturbations because the biomarkers it detects are clinically
+  invariant across races and ages. A companion Image Quality algorithm provides real-time
+  feedback to non-expert operators, enabling diagnostically sufficient image capture
+  without ophthalmic training.
+counterfactual: Without autonomous AI, board-certified ophthalmologists performing
+  indirect ophthalmoscopy achieve only 33–73% sensitivity against the ETDRS gold standard,
+  and fewer than 50% of diabetic patients adhere to recommended eye-exam schedules.
+  Removing the lesion-specific detector architecture would eliminate the redundant,
+  partially independent evidence streams that provide robustness across demographics
+  and image-quality variation.
 enabling_conditions:
-- Nonmydriatic retinal camera (Topcon NW400) enabling rapid image capture without pharmacologic dilation
-  (76.4% of participants needed no dilation)
-- Standardized 4-hour training program enabling existing primary care staff to operate the imaging protocol
-  without ophthalmic expertise
-- Real-time AI image-quality feedback loop guiding non-expert operators to capture diagnostically sufficient
-  images within seconds
-- Physiologically plausible lesion-specific CNN architecture whose biomarkers (microaneurysms, hemorrhages,
-  exudates) are clinically invariant across races and demographics
-- Prospective intent-to-screen trial design with independent gold standard (FPRC widefield stereoscopic
-  photography plus macular OCT) and results held in escrow by an independent integrity provider
+- Nonmydriatic retinal camera (Topcon NW400) enabling rapid image capture without
+  pharmacologic dilation (76.4% of participants needed no dilation)
+- Standardized 4-hour training program enabling existing primary care staff to operate
+  the imaging protocol without ophthalmic expertise
+- Real-time AI image-quality feedback loop guiding non-expert operators to capture
+  diagnostically sufficient images within seconds
+- Physiologically plausible lesion-specific CNN architecture whose biomarkers (microaneurysms,
+  hemorrhages, exudates) are clinically invariant across races and demographics
+- Prospective intent-to-screen trial design with independent gold standard (FPRC widefield
+  stereoscopic photography plus macular OCT) and results held in escrow by an independent
+  integrity provider
 problem_structure:
-  objects: Retinal fundus images (four per eye) captured by nonmydriatic camera; lesion-level features
-    (microaneurysms, hemorrhages, lipoprotein exudates) extracted by convolutional neural network detectors;
-    ETDRS Severity Scale grading levels derived from widefield stereoscopic photographs and macular OCT.
-  unknown: 'A binary disease-level decision map: whether each patient has more-than-mild diabetic retinopathy
-    (mtmDR), defined as ETDRS level ≥35 or center-involved diabetic macular edema in either eye, taking
-    the worst eye.'
-  constraints: Images captured by non-expert operators with no ophthalmic training; no pharmacologic dilation
-    required; real-time image-quality gating must ensure sufficient diagnostic quality; diagnostic accuracy
-    must remain consistent across age, sex, race, ethnicity, HbA1c level, lens status, and site; gold-standard
-    grading uses majority voting of three validated readers masked to AI outputs.
-  objective: Maximize sensitivity (target >85%) and specificity (target >82.5%) for mtmDR detection relative
-    to the FPRC gold standard, while achieving imageability >90% and demonstrating no significant demographic
-    subgroup effects.
-  regime: Prospective, intent-to-screen clinical deployment in real primary care offices (not curated
-    laboratory datasets); fully analyzable population of 819 participants with 198 mtmDR cases (prevalence
-    ~24%); stepwise enrichment strategy used to recruit sufficient mtmDR cases while correcting for spectrum
-    bias.
-  invariants: The lesion biomarkers (microaneurysms, hemorrhages, exudates) are clinically invariant across
-    races and ethnicities; the binary mtmDR threshold (ETDRS ≥35 or DME) is fixed by the ETDRS Severity
-    Scale; the gold-standard grading protocol (FPRC-certified readers, majority voting, masked to AI outputs)
-    is independent of the AI system.
+  objects: Retinal fundus images (four per eye) captured by nonmydriatic camera; lesion-level
+    features (microaneurysms, hemorrhages, lipoprotein exudates) extracted by convolutional
+    neural network detectors; ETDRS Severity Scale grading levels derived from widefield
+    stereoscopic photographs and macular OCT.
+  unknown: 'A binary disease-level decision map: whether each patient has more-than-mild
+    diabetic retinopathy (mtmDR), defined as ETDRS level ≥35 or center-involved diabetic
+    macular edema in either eye, taking the worst eye.'
+  constraints: Images captured by non-expert operators with no ophthalmic training;
+    no pharmacologic dilation required; real-time image-quality gating must ensure
+    sufficient diagnostic quality; diagnostic accuracy must remain consistent across
+    age, sex, race, ethnicity, HbA1c level, lens status, and site; gold-standard grading
+    uses majority voting of three validated readers masked to AI outputs.
+  objective: Maximize sensitivity (target >85%) and specificity (target >82.5%) for
+    mtmDR detection relative to the FPRC gold standard, while achieving imageability
+    >90% and demonstrating no significant demographic subgroup effects.
+  regime: Prospective, intent-to-screen clinical deployment in real primary care offices
+    (not curated laboratory datasets); fully analyzable population of 819 participants
+    with 198 mtmDR cases (prevalence ~24%); stepwise enrichment strategy used to recruit
+    sufficient mtmDR cases while correcting for spectrum bias.
+  invariants: The lesion biomarkers (microaneurysms, hemorrhages, exudates) are clinically
+    invariant across races and ethnicities; the binary mtmDR threshold (ETDRS ≥35
+    or DME) is fixed by the ETDRS Severity Scale; the gold-standard grading protocol
+    (FPRC-certified readers, majority voting, masked to AI outputs) is independent
+    of the AI system.
 failed_attempts:
-- approach: Laboratory-only AI-based DR detection algorithms evaluated on curated images with expert oversight
+- approach: Laboratory-only AI-based DR detection algorithms evaluated on curated
+    images with expert oversight
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior AI algorithms had been examined only in laboratory settings where curated images
-    and expert oversight removed the challenges of real-world deployment, and no prior study had compared
-    an AI system against an independent high-quality gold standard in a primary care setting.
+  why_it_failed: Prior AI algorithms had been examined only in laboratory settings
+    where curated images and expert oversight removed the challenges of real-world
+    deployment, and no prior study had compared an AI system against an independent
+    high-quality gold standard in a primary care setting.
   span: s:004
-- approach: Telemedicine-based retinal imaging in primary care offices requiring expert human readers
+- approach: Telemedicine-based retinal imaging in primary care offices requiring expert
+    human readers
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Telemedicine-based retinal imaging had been widely studied but still required expert
-    human readers to interpret images, meaning the system could not operate autonomously in primary care
-    offices where ophthalmologist availability was the core bottleneck.
+  why_it_failed: Telemedicine-based retinal imaging had been widely studied but still
+    required expert human readers to interpret images, meaning the system could not
+    operate autonomously in primary care offices where ophthalmologist availability
+    was the core bottleneck.
   span: s:003
-- approach: Existing AI algorithms lacking instantaneous image-quality feedback for non-expert operators
+- approach: Existing AI algorithms lacking instantaneous image-quality feedback for
+    non-expert operators
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing algorithms lacked instantaneous image-quality feedback to guide non-expert operators,
-    and no system had demonstrated consistent diagnostic accuracy across diverse demographics in a prospective,
-    intent-to-screen design rather than a curated laboratory dataset.
+  why_it_failed: Existing algorithms lacked instantaneous image-quality feedback to
+    guide non-expert operators, and no system had demonstrated consistent diagnostic
+    accuracy across diverse demographics in a prospective, intent-to-screen design
+    rather than a curated laboratory dataset.
   span: s:023
 operator_interface:
   requires:
-  - A binary or ordinal diagnostic target with a validated gold-standard label available for calibration
-  - A standardized image-acquisition protocol with real-time quality feedback operable by non-expert operators
-  - A physiologically or mechanistically grounded set of intermediate biomarkers whose detection can be
-    independently verified
-  - A prospective enrollment design with pre-specified superiority endpoints and masked independent graders
+  - A binary or ordinal diagnostic target with a validated gold-standard label available
+    for calibration
+  - A standardized image-acquisition protocol with real-time quality feedback operable
+    by non-expert operators
+  - A physiologically or mechanistically grounded set of intermediate biomarkers whose
+    detection can be independently verified
+  - A prospective enrollment design with pre-specified superiority endpoints and masked
+    independent graders
   produces:
-  - A binary autonomous diagnostic decision (positive/negative) with quantified sensitivity and specificity
-    exceeding pre-specified thresholds
-  - Demonstrated demographic invariance of diagnostic accuracy across age, sex, race, and ethnicity
-  - Real-time image-quality gating that eliminates the need for expert operator intervention during acquisition
+  - A binary autonomous diagnostic decision (positive/negative) with quantified sensitivity
+    and specificity exceeding pre-specified thresholds
+  - Demonstrated demographic invariance of diagnostic accuracy across age, sex, race,
+    and ethnicity
+  - Real-time image-quality gating that eliminates the need for expert operator intervention
+    during acquisition
   conflicts_with:
-  - Diagnostic targets requiring detection of incidental or out-of-scope findings not covered by the trained
-    biomarker set
-  - Populations where the target biomarkers are not clinically invariant (e.g., disease-specific markers
-    absent in certain subtypes)
-  - Settings where image-acquisition hardware cannot meet the minimum resolution and field-of-view preconditions
+  - Diagnostic targets requiring detection of incidental or out-of-scope findings
+    not covered by the trained biomarker set
+  - Populations where the target biomarkers are not clinically invariant (e.g., disease-specific
+    markers absent in certain subtypes)
+  - Settings where image-acquisition hardware cannot meet the minimum resolution and
+    field-of-view preconditions
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A complex diagnostic decision problem is reduced to a preexisting, independently validated
-    gold-standard classification task by decomposing it into multiple mechanistically grounded sub-detectors
-    whose outputs are fused by a learned classifier, while a real-time quality-gating loop ensures input
-    validity before inference.
+  abstract_form: 'A complex diagnostic decision problem is reduced to a preexisting,
+    independently validated gold-standard classification task by decomposing it into
+    multiple mechanistically grounded sub-detectors whose outputs are fused by a learned
+    classifier, while a real-time quality-gating loop ensures input validity before
+    inference.
 
     '
-  before_state: 'A diagnostic task requiring expert human interpretation of high-dimensional sensory data,
-    where no autonomous system exists, non-expert operators cannot reliably acquire sufficient-quality
-    inputs, and prior algorithmic attempts have been validated only on curated laboratory datasets rather
-    than in the deployment environment.
+  before_state: 'A diagnostic task requiring expert human interpretation of high-dimensional
+    sensory data, where no autonomous system exists, non-expert operators cannot reliably
+    acquire sufficient-quality inputs, and prior algorithmic attempts have been validated
+    only on curated laboratory datasets rather than in the deployment environment.
 
     '
-  obstacle: 'The diagnostic decision requires expert-level pattern recognition that cannot be delegated
-    to non-expert operators, and no prior system has demonstrated autonomous accuracy in the actual deployment
-    setting with an independent gold standard, masked graders, and a prospective intent-to-screen design.
+  obstacle: 'The diagnostic decision requires expert-level pattern recognition that
+    cannot be delegated to non-expert operators, and no prior system has demonstrated
+    autonomous accuracy in the actual deployment setting with an independent gold
+    standard, masked graders, and a prospective intent-to-screen design.
 
     '
-  transformation: '(1) Decompose the monolithic diagnostic task into K independent sub-detectors, each
-    targeting a mechanistically distinct and domain-invariant biomarker; (2) train a fusion classifier
-    on sub-detector outputs to produce a single binary decision; (3) wrap the pipeline in a real-time
-    input-quality feedback loop that gates inference on validated acquisition quality; (4) validate the
-    entire pipeline against an independent gold standard in the deployment environment using a prospective,
-    pre-registered design with masked graders.
+  transformation: '(1) Decompose the monolithic diagnostic task into K independent
+    sub-detectors, each targeting a mechanistically distinct and domain-invariant
+    biomarker; (2) train a fusion classifier on sub-detector outputs to produce a
+    single binary decision; (3) wrap the pipeline in a real-time input-quality feedback
+    loop that gates inference on validated acquisition quality; (4) validate the entire
+    pipeline against an independent gold standard in the deployment environment using
+    a prospective, pre-registered design with masked graders.
 
     '
-  invariant_exploited: 'The selected biomarkers are clinically invariant across demographic subgroups
-    (age, sex, race, ethnicity), so the sub-detector outputs carry no demographic confound; the fusion
-    classifier operates on these invariant intermediate representations, ensuring demographic invariance
-    of the final decision without requiring demographic-stratified training.
+  invariant_exploited: 'The selected biomarkers are clinically invariant across demographic
+    subgroups (age, sex, race, ethnicity), so the sub-detector outputs carry no demographic
+    confound; the fusion classifier operates on these invariant intermediate representations,
+    ensuring demographic invariance of the final decision without requiring demographic-stratified
+    training.
 
     '
-  cost_paid: '(1) A one-time 4-hour standardized training program per operator site; (2) approximately
-    4% of inputs rejected by the quality gate, requiring re-acquisition; (3) the system is scoped to a
-    single binary decision boundary and cannot detect out-of-scope incidental findings; (4) reliance on
-    a fixed set of biomarkers means novel or atypical presentations outside the trained lesion taxonomy
-    are invisible to the system.
+  cost_paid: '(1) A one-time 4-hour standardized training program per operator site;
+    (2) approximately 4% of inputs rejected by the quality gate, requiring re-acquisition;
+    (3) the system is scoped to a single binary decision boundary and cannot detect
+    out-of-scope incidental findings; (4) reliance on a fixed set of biomarkers means
+    novel or atypical presentations outside the trained lesion taxonomy are invisible
+    to the system.
 
     '
   preconditions:
-  - A validated gold-standard labeling protocol with independent, masked expert graders exists for the
-    target condition
-  - The target condition's biomarkers are mechanistically distinct, independently detectable, and clinically
-    invariant across the target demographic
-  - A standardized image-acquisition device with sufficient resolution and field-of-view is available
-    at the deployment site
-  - Pre-specified superiority endpoints and a prospective enrollment design with intent-to-screen logic
-    are defined before deployment
+  - A validated gold-standard labeling protocol with independent, masked expert graders
+    exists for the target condition
+  - The target condition's biomarkers are mechanistically distinct, independently
+    detectable, and clinically invariant across the target demographic
+  - A standardized image-acquisition device with sufficient resolution and field-of-view
+    is available at the deployment site
+  - Pre-specified superiority endpoints and a prospective enrollment design with intent-to-screen
+    logic are defined before deployment
   failure_modes:
-  - Input images that fail the quality gate beyond a threshold rate, making the system inoperable at a
-    given site
-  - Target conditions or incidental findings outside the trained biomarker set are silently missed (no
-    referral triggered)
-  - Demographic or site-specific distribution shift in biomarker prevalence degrades sensitivity or specificity
-    below pre-specified endpoints
-  - The fusion classifier inherits correlated errors from sub-detectors if biomarker dependencies are
-    stronger than assumed during training
+  - Input images that fail the quality gate beyond a threshold rate, making the system
+    inoperable at a given site
+  - Target conditions or incidental findings outside the trained biomarker set are
+    silently missed (no referral triggered)
+  - Demographic or site-specific distribution shift in biomarker prevalence degrades
+    sensitivity or specificity below pre-specified endpoints
+  - The fusion classifier inherits correlated errors from sub-detectors if biomarker
+    dependencies are stronger than assumed during training
 sources:
 - id: PMC-6550188
-  title: Pivotal trial of an autonomous AI-based diagnostic system for detection of diabetic retinopathy
-    in primary care offices
+  title: Pivotal trial of an autonomous AI-based diagnostic system for detection of
+    diabetic retinopathy in primary care offices
   url: https://doi.org/10.1038/s41746-018-0040-6
 solves:
 - P-pivotal-trial-of-an-autonomous-ai-based-diagnostic-syste
@@ -205,6 +230,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

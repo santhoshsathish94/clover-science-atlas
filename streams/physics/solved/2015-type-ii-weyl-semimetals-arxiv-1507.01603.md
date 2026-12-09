@@ -12,138 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: bcf2e6229f2df452c8cf007ea3523445023bcb995994cc32856141e6a10c3455
-one_sentence_insight: A tilted Weyl cone where electron and hole pockets touch creates a new topological
-  fermion type with open Fermi surfaces, realized in WTe₂.
-the_trick: 'Include the kinetic tilt term T(k) in the Weyl Hamiltonian, which high-energy physics had
-  discarded as negligible under Lorentz symmetry, and prove via a quadric-surface theorem that exactly
-  two Weyl point types exist: type-I with closed Fermi surfaces and type-II with open ones. The tilt term
-  dominates when T(k̂) > U(k̂) along some direction, overtilting the cone so that electron and hole pockets
-  merge into open Fermi surfaces with finite density of states at the node.'
-counterfactual: Without the tilt term, WTe₂ would appear as a conventional type-I Weyl semimetal with
-  point-like Fermi surfaces, missing the topological Lifshitz transitions, anisotropic chiral anomaly,
-  and open Fermi surfaces that define the type-II phase. The classification of Weyl points would remain
-  incomplete, missing half the mathematically possible solutions.
+one_sentence_insight: A tilted Weyl cone where electron and hole pockets touch creates
+  a new topological fermion type with open Fermi surfaces, realized in WTe₂.
+the_trick: 'Include the kinetic tilt term T(k) in the Weyl Hamiltonian, which high-energy
+  physics had discarded as negligible under Lorentz symmetry, and prove via a quadric-surface
+  theorem that exactly two Weyl point types exist: type-I with closed Fermi surfaces
+  and type-II with open ones. The tilt term dominates when T(k̂) > U(k̂) along some
+  direction, overtilting the cone so that electron and hole pockets merge into open
+  Fermi surfaces with finite density of states at the node.'
+counterfactual: Without the tilt term, WTe₂ would appear as a conventional type-I
+  Weyl semimetal with point-like Fermi surfaces, missing the topological Lifshitz
+  transitions, anisotropic chiral anomaly, and open Fermi surfaces that define the
+  type-II phase. The classification of Weyl points would remain incomplete, missing
+  half the mathematically possible solutions.
 enabling_conditions:
-- Crystal symmetry of WTe₂ (orthorhombic, space group Pnm2₁) provides the anisotropy needed for strong
-  tilt along specific directions.
-- Spin-orbit coupling annihilates Weyl points away from the k_z=0 plane, leaving exactly eight protected
-  gapless points in that plane.
-- First-principles band-structure calculations are accurate enough to resolve Weyl points within 0.05–0.06
-  eV of the Fermi level.
-- The tilt term T(k) is linear in momentum and comparable in magnitude to the standard term U(k), making
-  overtilting physically achievable in solids.
+- Crystal symmetry of WTe₂ (orthorhombic, space group Pnm2₁) provides the anisotropy
+  needed for strong tilt along specific directions.
+- Spin-orbit coupling annihilates Weyl points away from the k_z=0 plane, leaving exactly
+  eight protected gapless points in that plane.
+- First-principles band-structure calculations are accurate enough to resolve Weyl
+  points within 0.05–0.06 eV of the Fermi level.
+- The tilt term T(k) is linear in momentum and comparable in magnitude to the standard
+  term U(k), making overtilting physically achievable in solids.
 problem_structure:
-  objects: Linear-in-momentum Bloch Hamiltonians for two-band Weyl nodes in three-dimensional crystalline
-    solids, characterized by a standard term U(k) and a kinetic tilt term T(k), with spin-orbit coupling
-    and crystal symmetry constraints.
-  unknown: Whether a Weyl point with open Fermi surfaces (type-II) exists as a distinct topological phase,
-    and whether a real material hosts such a phase.
-  constraints: Crystal symmetry (space group, point group) restricts allowed Hamiltonian terms; spin-orbit
-    coupling lifts degeneracies away from high-symmetry planes; the Weyl point must sit at a band crossing
-    with Chern number ±1 to remain gapless and topologically protected.
-  objective: Classify all possible Weyl point types from the most general linear Hamiltonian and identify
-    a material realization of the overtilted (type-II) class.
-  regime: Low-energy effective theory near band-crossing points in three-dimensional crystalline solids,
-    where Lorentz invariance is broken by the lattice but linear dispersion still holds close to the node.
-  invariants: Chern number (±1) of each Weyl point, total chirality balance across the Brillouin zone,
-    and the Fermi-arc connectivity on surfaces are topological invariants preserved under continuous deformations
-    that do not close the bulk gap.
+  objects: Linear-in-momentum Bloch Hamiltonians for two-band Weyl nodes in three-dimensional
+    crystalline solids, characterized by a standard term U(k) and a kinetic tilt term
+    T(k), with spin-orbit coupling and crystal symmetry constraints.
+  unknown: Whether a Weyl point with open Fermi surfaces (type-II) exists as a distinct
+    topological phase, and whether a real material hosts such a phase.
+  constraints: Crystal symmetry (space group, point group) restricts allowed Hamiltonian
+    terms; spin-orbit coupling lifts degeneracies away from high-symmetry planes;
+    the Weyl point must sit at a band crossing with Chern number ±1 to remain gapless
+    and topologically protected.
+  objective: Classify all possible Weyl point types from the most general linear Hamiltonian
+    and identify a material realization of the overtilted (type-II) class.
+  regime: Low-energy effective theory near band-crossing points in three-dimensional
+    crystalline solids, where Lorentz invariance is broken by the lattice but linear
+    dispersion still holds close to the node.
+  invariants: Chern number (±1) of each Weyl point, total chirality balance across
+    the Brillouin zone, and the Fermi-arc connectivity on surfaces are topological
+    invariants preserved under continuous deformations that do not close the bulk
+    gap.
 failed_attempts:
-- approach: Imposing Lorentz symmetry on condensed matter Weyl fermions, which forbids the kinetic tilt
-    term T(k) in the Hamiltonian.
+- approach: Imposing Lorentz symmetry on condensed matter Weyl fermions, which forbids
+    the kinetic tilt term T(k) in the Hamiltonian.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: High-energy physics treated Lorentz invariance as essential, which mathematically forbade
-    the linear-in-momentum tilt term T(k) from appearing in the Hamiltonian, leaving the full symmetry
-    structure of crystalline solids unexploited and hiding an entire class of Weyl points from consideration.
+  why_it_failed: High-energy physics treated Lorentz invariance as essential, which
+    mathematically forbade the linear-in-momentum tilt term T(k) from appearing in
+    the Hamiltonian, leaving the full symmetry structure of crystalline solids unexploited
+    and hiding an entire class of Weyl points from consideration.
   span: s:006
-- approach: Assuming all Weyl points have closed, point-like Fermi surfaces based on the massless Weyl
-    equation classification.
+- approach: Assuming all Weyl points have closed, point-like Fermi surfaces based
+    on the massless Weyl equation classification.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The mathematical classification of Weyl points assumed only type-I solutions with closed
-    Fermi surfaces, overlooking that a quadric-surface analysis of the most general linear Hamiltonian
-    yields exactly two types, with type-II having open Fermi surfaces and fundamentally different thermodynamic
-    properties.
+  why_it_failed: The mathematical classification of Weyl points assumed only type-I
+    solutions with closed Fermi surfaces, overlooking that a quadric-surface analysis
+    of the most general linear Hamiltonian yields exactly two types, with type-II
+    having open Fermi surfaces and fundamentally different thermodynamic properties.
   span: s:024
-- approach: Studying small tilting of Weyl cones without recognizing the Lifshitz transition at the type-I
-    to type-II boundary.
+- approach: Studying small tilting of Weyl cones without recognizing the Lifshitz
+    transition at the type-I to type-II boundary.
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Prior works discussing small tilting of Weyl cones treated the tilt as a perturbative
-    correction and did not recognize that crossing the threshold T(k̂) > U(k̂) produces a topological
-    Lifshitz transition with qualitatively new Fermi surface topology and thermodynamic properties, not
-    merely a quantitative shift.
+  why_it_failed: Prior works discussing small tilting of Weyl cones treated the tilt
+    as a perturbative correction and did not recognize that crossing the threshold
+    T(k̂) > U(k̂) produces a topological Lifshitz transition with qualitatively new
+    Fermi surface topology and thermodynamic properties, not merely a quantitative
+    shift.
   span: s:024
 operator_interface:
   requires:
-  - A crystalline or lattice system whose low-energy excitations admit a linear-in-momentum two-band Hamiltonian
-  - A discrete symmetry group (or lack thereof) that permits a tilt term linear in momentum without violating
-    crystal symmetry
-  - First-principles or tight-binding band structure providing the coefficients of the effective Hamiltonian
-    near the crossing
+  - A crystalline or lattice system whose low-energy excitations admit a linear-in-momentum
+    two-band Hamiltonian
+  - A discrete symmetry group (or lack thereof) that permits a tilt term linear in
+    momentum without violating crystal symmetry
+  - First-principles or tight-binding band structure providing the coefficients of
+    the effective Hamiltonian near the crossing
   produces:
-  - A complete two-class taxonomy (type-I vs type-II) of linear band crossings based on the tilt-to-velocity
-    ratio
-  - Predicted Fermi surface topology (closed point-like vs open electron-hole touching) as a function
-    of chemical potential
-  - Anisotropic transport signatures (direction-dependent chiral anomaly, topological Lifshitz transitions)
+  - A complete two-class taxonomy (type-I vs type-II) of linear band crossings based
+    on the tilt-to-velocity ratio
+  - Predicted Fermi surface topology (closed point-like vs open electron-hole touching)
+    as a function of chemical potential
+  - Anisotropic transport signatures (direction-dependent chiral anomaly, topological
+    Lifshitz transitions)
   conflicts_with:
-  - Systems where higher-order momentum corrections dominate near the crossing, invalidating the linear
-    approximation and closing the open Fermi surface
-  - Systems where Lorentz invariance is exact (e.g., relativistic QFT), which forbids the tilt term entirely
+  - Systems where higher-order momentum corrections dominate near the crossing, invalidating
+    the linear approximation and closing the open Fermi surface
+  - Systems where Lorentz invariance is exact (e.g., relativistic QFT), which forbids
+    the tilt term entirely
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: linear_crossing_classification_via_tilt_ratio
-  abstract_form: 'Classify linear band crossings in a two-band Hamiltonian into exactly two topological
-    classes by comparing the magnitude of a symmetry-allowed linear tilt term to the isotropic velocity
-    term, determining whether the Fermi surface is closed (point-like) or open (electron-hole pockets
-    touching).
+  abstract_form: 'Classify linear band crossings in a two-band Hamiltonian into exactly
+    two topological classes by comparing the magnitude of a symmetry-allowed linear
+    tilt term to the isotropic velocity term, determining whether the Fermi surface
+    is closed (point-like) or open (electron-hole pockets touching).
 
     '
-  before_state: 'A two-band Hamiltonian linear in momentum with a crossing point, where all linear terms
-    are assumed to have equal weight (isotropic, untilted cone), yielding a single assumed class of crossing
-    with point-like Fermi surfaces.
+  before_state: 'A two-band Hamiltonian linear in momentum with a crossing point,
+    where all linear terms are assumed to have equal weight (isotropic, untilted cone),
+    yielding a single assumed class of crossing with point-like Fermi surfaces.
 
     '
-  obstacle: 'An external symmetry constraint (Lorentz invariance) forbids a symmetry-allowed linear term
-    in the Hamiltonian, causing the full space of possible crossing types to be truncated to a single
-    subclass and the existence of a fundamentally distinct crossing topology to remain invisible.
+  obstacle: 'An external symmetry constraint (Lorentz invariance) forbids a symmetry-allowed
+    linear term in the Hamiltonian, causing the full space of possible crossing types
+    to be truncated to a single subclass and the existence of a fundamentally distinct
+    crossing topology to remain invisible.
 
     '
-  transformation: 'Remove the external symmetry constraint, admit the previously forbidden linear-in-momentum
-    tilt term into the Hamiltonian, and prove via a quadric-surface classification theorem that the ratio
-    of tilt magnitude to velocity magnitude partitions all linear crossings into exactly two classes:
-    one with a closed Fermi surface (subcritical ratio) and one with open Fermi surfaces (supercritical
-    ratio).
+  transformation: 'Remove the external symmetry constraint, admit the previously forbidden
+    linear-in-momentum tilt term into the Hamiltonian, and prove via a quadric-surface
+    classification theorem that the ratio of tilt magnitude to velocity magnitude
+    partitions all linear crossings into exactly two classes: one with a closed Fermi
+    surface (subcritical ratio) and one with open Fermi surfaces (supercritical ratio).
 
     '
-  invariant_exploited: 'The Chern number (topological charge) of each Weyl point is quantized to ±1 and
-    is invariant under continuous deformation of the Hamiltonian; the tilt term preserves this quantization
-    while changing the Fermi surface topology, so the two classes are distinguished by a discrete topological
-    invariant (the tilt-to-velocity ratio crossing unity) rather than by symmetry breaking.
+  invariant_exploited: 'The Chern number (topological charge) of each Weyl point is
+    quantized to ±1 and is invariant under continuous deformation of the Hamiltonian;
+    the tilt term preserves this quantization while changing the Fermi surface topology,
+    so the two classes are distinguished by a discrete topological invariant (the
+    tilt-to-velocity ratio crossing unity) rather than by symmetry breaking.
 
     '
-  cost_paid: 'The open Fermi surfaces of the supercritical class produce a divergent density of states
-    contribution (unbounded electron-hole pockets), making thermodynamic and transport quantities sensitive
-    to the chemical potential and to higher-order momentum corrections that eventually close the open
-    surfaces at finite energy away from the crossing.
+  cost_paid: 'The open Fermi surfaces of the supercritical class produce a divergent
+    density of states contribution (unbounded electron-hole pockets), making thermodynamic
+    and transport quantities sensitive to the chemical potential and to higher-order
+    momentum corrections that eventually close the open surfaces at finite energy
+    away from the crossing.
 
     '
   preconditions:
-  - The system must lack the external symmetry (e.g., Lorentz invariance) that forbids the tilt term,
-    or the tilt must be allowed by the residual discrete symmetry of the medium
-  - The low-energy excitations must be describable by a two-band Hamiltonian linear in momentum near the
-    crossing point
-  - The tilt term must be genuinely linear in momentum (not quadratic or higher order) for the classification
-    theorem to apply
+  - The system must lack the external symmetry (e.g., Lorentz invariance) that forbids
+    the tilt term, or the tilt must be allowed by the residual discrete symmetry of
+    the medium
+  - The low-energy excitations must be describable by a two-band Hamiltonian linear
+    in momentum near the crossing point
+  - The tilt term must be genuinely linear in momentum (not quadratic or higher order)
+    for the classification theorem to apply
   failure_modes:
-  - Higher-order momentum corrections become significant at finite energy away from the crossing, closing
-    the open Fermi surfaces and destroying the supercritical phase
-  - External tuning (e.g., pressure) pushes neighboring crossings apart in momentum space, driving a topological
-    Lifshitz transition that changes the Fermi surface topology discontinuously
-  - If the tilt is exactly at the critical ratio (isotropic limit), the classification is degenerate and
-    the system sits at a boundary between the two classes
+  - Higher-order momentum corrections become significant at finite energy away from
+    the crossing, closing the open Fermi surfaces and destroying the supercritical
+    phase
+  - External tuning (e.g., pressure) pushes neighboring crossings apart in momentum
+    space, driving a topological Lifshitz transition that changes the Fermi surface
+    topology discontinuously
+  - If the tilt is exactly at the critical ratio (isotropic limit), the classification
+    is degenerate and the system sits at a boundary between the two classes
 sources:
 - id: ARXIV-1507.01603
   title: Type-II Weyl semimetals
@@ -189,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,124 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 0f3aeb711f7492cc1a8322293e1d23446bba408b5c63bd93060bf29af4b43042
-one_sentence_insight: A change of controller variables linearizes multiobjective synthesis conditions
-  into solvable LMIs sharing one Lyapunov function.
-the_trick: The authors replace the controller matrices with new variables via a congruence transformation
-  using diag(I, X, Z), where X and Z come from a factorization of the inverse Lyapunov matrix. This converts
-  every bilinear analysis LMI into a linear synthesis LMI in the new variables, making all objectives
-  simultaneously tractable under a single common Lyapunov function.
-counterfactual: Without the variable transformation, each performance objective would demand its own Lyapunov
-  function, making simultaneous multiobjective synthesis intractable. Designers would be forced to accept
-  single-objective controllers that violate other specifications or impose severe conservatism.
+one_sentence_insight: A change of controller variables linearizes multiobjective synthesis
+  conditions into solvable LMIs sharing one Lyapunov function.
+the_trick: The authors replace the controller matrices with new variables via a congruence
+  transformation using diag(I, X, Z), where X and Z come from a factorization of the
+  inverse Lyapunov matrix. This converts every bilinear analysis LMI into a linear
+  synthesis LMI in the new variables, making all objectives simultaneously tractable
+  under a single common Lyapunov function.
+counterfactual: Without the variable transformation, each performance objective would
+  demand its own Lyapunov function, making simultaneous multiobjective synthesis intractable.
+  Designers would be forced to accept single-objective controllers that violate other
+  specifications or impose severe conservatism.
 enabling_conditions:
-- Plant matrices B2 and C2 must have full row rank so the variable transformation is invertible.
-- All objectives must be expressible as LMIs on a common Lyapunov function (no exact LMI characterization
-  needed for peak-to-peak gain, only upper bounds).
+- Plant matrices B2 and C2 must have full row rank so the variable transformation
+  is invertible.
+- All objectives must be expressible as LMIs on a common Lyapunov function (no exact
+  LMI characterization needed for peak-to-peak gain, only upper bounds).
 - Controller order is fixed to match the plant order (no reduced-order synthesis).
 problem_structure:
-  objects: Linear time-invariant plant with state-space realization (A, B1, B2, C1, D12, D21, D22) and
-    a dynamic output-feedback controller (Ac, Bc, Cc, Dc), coupled through channel-selection matrices
-    Win and Wout that map different input/output pairs per objective.
-  unknown: The controller matrices (Ac, Bc, Cc, Dc) — equivalently the transformed variables (hat_A, hat_B,
-    hat_C, hat_D) — that simultaneously satisfy all specified performance constraints.
-  constraints: A single common Lyapunov function P must certify all objectives at once; the closed-loop
-    interconnection must remain internally stable; each objective is an LMI in the closed-loop matrices
-    and P.
-  objective: Find a controller that satisfies a conjunction of heterogeneous performance specifications
-    (H-infinity norm bound, H2 variance bound, passivity, regional pole placement, time-domain amplitude
-    limits) on possibly different channels.
-  regime: Finite-dimensional LTI systems with fixed-order dynamic output-feedback controllers; the problem
-    is algebraic (no asymptotic or sample-size regime).
-  invariants: The closed-loop order equals the plant order (plus any internal model for regulation); the
-    Lyapunov matrix P is shared across all objective LMIs; the congruence transformation preserves feasibility
-    and introduces no extra conservatism.
+  objects: Linear time-invariant plant with state-space realization (A, B1, B2, C1,
+    D12, D21, D22) and a dynamic output-feedback controller (Ac, Bc, Cc, Dc), coupled
+    through channel-selection matrices Win and Wout that map different input/output
+    pairs per objective.
+  unknown: The controller matrices (Ac, Bc, Cc, Dc) — equivalently the transformed
+    variables (hat_A, hat_B, hat_C, hat_D) — that simultaneously satisfy all specified
+    performance constraints.
+  constraints: A single common Lyapunov function P must certify all objectives at
+    once; the closed-loop interconnection must remain internally stable; each objective
+    is an LMI in the closed-loop matrices and P.
+  objective: Find a controller that satisfies a conjunction of heterogeneous performance
+    specifications (H-infinity norm bound, H2 variance bound, passivity, regional
+    pole placement, time-domain amplitude limits) on possibly different channels.
+  regime: Finite-dimensional LTI systems with fixed-order dynamic output-feedback
+    controllers; the problem is algebraic (no asymptotic or sample-size regime).
+  invariants: The closed-loop order equals the plant order (plus any internal model
+    for regulation); the Lyapunov matrix P is shared across all objective LMIs; the
+    congruence transformation preserves feasibility and introduces no extra conservatism.
 failed_attempts:
-- approach: Single-Lyapunov-function multiobjective analysis without a systematic synthesis procedure
+- approach: Single-Lyapunov-function multiobjective analysis without a systematic
+    synthesis procedure
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Forcing a common Lyapunov function without a tractable procedure to derive LMI synthesis
-    conditions led to severe conservatism, because the nonlinear coupling between controller matrices
-    and Lyapunov variables made direct optimization non-convex and intractable.
+  why_it_failed: Forcing a common Lyapunov function without a tractable procedure
+    to derive LMI synthesis conditions led to severe conservatism, because the nonlinear
+    coupling between controller matrices and Lyapunov variables made direct optimization
+    non-convex and intractable.
   span: s:009
-- approach: Prior multiobjective control restricted to identical input/output channels across all objectives
+- approach: Prior multiobjective control restricted to identical input/output channels
+    across all objectives
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous work did not allow the selected input or output channels to differ across objectives,
-    so engineers could not assign distinct performance specifications to distinct channel pairs without
-    excessive conservatism or computational intractability.
+  why_it_failed: Previous work did not allow the selected input or output channels
+    to differ across objectives, so engineers could not assign distinct performance
+    specifications to distinct channel pairs without excessive conservatism or computational
+    intractability.
   span: s:002
-- approach: Direct optimization over controller parameters (Ac, Bc, Cc, Dc) with multiple objectives
+- approach: Direct optimization over controller parameters (Ac, Bc, Cc, Dc) with multiple
+    objectives
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The nonlinear coupling between controller matrices and Lyapunov variables in the synthesis
-    problem meant that direct optimization over controller parameters was non-convex and intractable,
-    with no systematic procedure to convert analysis conditions into solvable synthesis conditions.
+  why_it_failed: The nonlinear coupling between controller matrices and Lyapunov variables
+    in the synthesis problem meant that direct optimization over controller parameters
+    was non-convex and intractable, with no systematic procedure to convert analysis
+    conditions into solvable synthesis conditions.
   span: s:008
 operator_interface:
   requires:
-  - Plant state-space realization with full-row-rank input and feedthrough matrices (B₂, C₂) so the congruence
-    transformation is invertible
-  - Each performance specification expressible as an LMI on closed-loop matrices sharing a single Lyapunov
-    variable
+  - Plant state-space realization with full-row-rank input and feedthrough matrices
+    (B₂, C₂) so the congruence transformation is invertible
+  - Each performance specification expressible as an LMI on closed-loop matrices sharing
+    a single Lyapunov variable
   - Controller order allowed to match plant order (no reduced-order constraint)
   produces:
   - System of coupled LMIs linear in new synthesis variables, solvable by convex optimization
-  - Recovered controller matrices of the same order as the plant satisfying all imposed LMI constraints
-    simultaneously
+  - Recovered controller matrices of the same order as the plant satisfying all imposed
+    LMI constraints simultaneously
   conflicts_with:
-  - Objective lacking an exact LMI characterization (e.g., peak-to-peak gain requiring only upper-bound
-    parameterization)
+  - Objective lacking an exact LMI characterization (e.g., peak-to-peak gain requiring
+    only upper-bound parameterization)
   - Requirement for reduced-order controller strictly below plant order
-  - Plant matrices B₂ or C₂ not full row rank, rendering the variable transformation singular
+  - Plant matrices B₂ or C₂ not full row rank, rendering the variable transformation
+    singular
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'A nonlinear change of optimization variables—defined via algebraic identities derived
-    from a closed-loop interconnection and a congruence transformation—converts bilinear synthesis conditions
-    into a system of linear constraints, enabling simultaneous satisfaction of multiple heterogeneous
-    objectives through a single shared auxiliary variable.
+  abstract_form: 'A nonlinear change of optimization variables—defined via algebraic
+    identities derived from a closed-loop interconnection and a congruence transformation—converts
+    bilinear synthesis conditions into a system of linear constraints, enabling simultaneous
+    satisfaction of multiple heterogeneous objectives through a single shared auxiliary
+    variable.
 
     '
-  before_state: 'A set of heterogeneous performance specifications, each expressible as a matrix inequality
-    on closed-loop system matrices, coupled through nonlinear (bilinear) products between the Lyapunov
-    variable and the controller parameters, making direct optimization non-convex.
+  before_state: 'A set of heterogeneous performance specifications, each expressible
+    as a matrix inequality on closed-loop system matrices, coupled through nonlinear
+    (bilinear) products between the Lyapunov variable and the controller parameters,
+    making direct optimization non-convex.
 
     '
-  obstacle: 'The bilinear coupling between the Lyapunov matrix and the controller matrices renders the
-    joint feasibility problem non-convex; prior approaches either forced all objectives onto a single
-    channel or required separate Lyapunov functions per objective, precluding simultaneous multi-objective
-    synthesis.
+  obstacle: 'The bilinear coupling between the Lyapunov matrix and the controller
+    matrices renders the joint feasibility problem non-convex; prior approaches either
+    forced all objectives onto a single channel or required separate Lyapunov functions
+    per objective, precluding simultaneous multi-objective synthesis.
 
     '
-  transformation: 'Factor the inverse Lyapunov variable and introduce new variables through algebraic
-    identities derived from the closed-loop interconnection; apply a congruence transformation (block-diagonal
-    with identity and the factor blocks) to each analysis inequality, converting every bilinear term into
-    a linear expression in the new variables; solve the resulting convex feasibility problem; invert the
+  transformation: 'Factor the inverse Lyapunov variable and introduce new variables
+    through algebraic identities derived from the closed-loop interconnection; apply
+    a congruence transformation (block-diagonal with identity and the factor blocks)
+    to each analysis inequality, converting every bilinear term into a linear expression
+    in the new variables; solve the resulting convex feasibility problem; invert the
     transformation to recover the original controller parameters.
 
     '
-  invariant_exploited: 'The algebraic identity linking closed-loop system matrices to the new variables
-    under congruence transformation preserves the feasibility set exactly—no conservatism is introduced
-    beyond the shared-Lyapunov-function assumption already present in the analysis step.
+  invariant_exploited: 'The algebraic identity linking closed-loop system matrices
+    to the new variables under congruence transformation preserves the feasibility
+    set exactly—no conservatism is introduced beyond the shared-Lyapunov-function
+    assumption already present in the analysis step.
 
     '
-  cost_paid: 'All objectives must share a single Lyapunov function (conservatism relative to per-objective
-    Lyapunov functions); the recovered controller has the same order as the plant (no order reduction);
-    the congruence transformation requires invertibility of the factor blocks, imposing full-rank conditions
-    on certain plant matrices.
+  cost_paid: 'All objectives must share a single Lyapunov function (conservatism relative
+    to per-objective Lyapunov functions); the recovered controller has the same order
+    as the plant (no order reduction); the congruence transformation requires invertibility
+    of the factor blocks, imposing full-rank conditions on certain plant matrices.
 
     '
   preconditions:
-  - Each performance objective admits an exact LMI characterization on closed-loop matrices
-  - A common Lyapunov variable can be imposed across all objectives without unacceptable conservatism
-  - The plant input and feedthrough matrices have full row rank, ensuring the congruence transformation
-    is invertible
+  - Each performance objective admits an exact LMI characterization on closed-loop
+    matrices
+  - A common Lyapunov variable can be imposed across all objectives without unacceptable
+    conservatism
+  - The plant input and feedthrough matrices have full row rank, ensuring the congruence
+    transformation is invertible
   failure_modes:
-  - An objective lacks an exact LMI characterization (only an upper-bound parameterization exists), so
-    the linearized system cannot encode it exactly
-  - The plant matrices fail the full-rank precondition, making the variable transformation singular and
-    the inversion step undefined
-  - A reduced-order controller is required, but the transformation always yields a controller of at least
-    plant order
+  - An objective lacks an exact LMI characterization (only an upper-bound parameterization
+    exists), so the linearized system cannot encode it exactly
+  - The plant matrices fail the full-rank precondition, making the variable transformation
+    singular and the inversion step undefined
+  - A reduced-order controller is required, but the transformation always yields a
+    controller of at least plant order
 sources:
 - id: W2115424783
   title: Multiobjective output-feedback control via LMI optimization
@@ -176,6 +194,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

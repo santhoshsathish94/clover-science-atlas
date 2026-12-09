@@ -12,17 +12,19 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 751b3b83d9fedf034efc6daeca13c1c6b59bf4895cdfab2b1293e3eef6d877ae
-one_sentence_insight: The derivative of mutual information with respect to SNR equals exactly half the
-  minimum mean-square error, for any finite-power input distribution.
-the_trick: The authors construct an "SNR-incremental channel" — a Gaussian pipe where noise is added gradually
-  through a Markov chain of progressively degraded outputs — and apply the chain rule for information
-  to decompose the full-SNR mutual information into a sum of low-SNR increments. At vanishing SNR each
-  increment is proportional to the MMSE times the SNR step, so summing recovers the derivative identity
-  for all SNRs without needing a closed-form for either quantity.
-counterfactual: Without the incremental-channel decomposition, one would have to compute mutual information
-  and MMSE separately for each input distribution, making the universal identity inaccessible for non-Gaussian
-  inputs where neither quantity has a closed form. The link between information theory and estimation
-  theory would remain a collection of isolated special cases rather than a single derivative identity.
+one_sentence_insight: The derivative of mutual information with respect to SNR equals
+  exactly half the minimum mean-square error, for any finite-power input distribution.
+the_trick: The authors construct an "SNR-incremental channel" — a Gaussian pipe where
+  noise is added gradually through a Markov chain of progressively degraded outputs
+  — and apply the chain rule for information to decompose the full-SNR mutual information
+  into a sum of low-SNR increments. At vanishing SNR each increment is proportional
+  to the MMSE times the SNR step, so summing recovers the derivative identity for
+  all SNRs without needing a closed-form for either quantity.
+counterfactual: Without the incremental-channel decomposition, one would have to compute
+  mutual information and MMSE separately for each input distribution, making the universal
+  identity inaccessible for non-Gaussian inputs where neither quantity has a closed
+  form. The link between information theory and estimation theory would remain a collection
+  of isolated special cases rather than a single derivative identity.
 enabling_conditions:
 - Additive Gaussian noise with known variance (unit or scalar)
 - Finite input power (E||X||^2 < infinity)
@@ -30,98 +32,113 @@ enabling_conditions:
 - Use of natural logarithms (nats) to eliminate log-base conversion factors
 - Continuity of MMSE guaranteed by the Lebesgue dominated convergence theorem
 problem_structure:
-  objects: A finite-power random input signal X observed through an additive Gaussian noise channel Y
-    = sqrt(snr)*X + N, in scalar or vector form, discrete-time or continuous-time. Mutual information
-    I(snr) in nats and MMSE(snr) are the two primary functionals.
-  unknown: A closed-form relationship (specifically a derivative identity) linking the rate of change
-    of mutual information with respect to SNR to the MMSE, valid for arbitrary input distributions.
-  constraints: Input power must be finite. Noise is additive Gaussian. The channel model is fixed (no
-    feedback, no interference). The identity must hold universally across input distributions, not just
-    Gaussian ones.
-  objective: Prove the exact derivative identity d/d(snr) I(snr) = (1/2) mmse(snr) for all finite-power
-    inputs, and extend it to vector and continuous-time settings.
-  regime: All finite SNR values from zero to infinity, for arbitrary (not necessarily Gaussian) finite-power
-    input distributions, in both scalar and vector, discrete-time and continuous-time regimes.
-  invariants: The identity dI/d(snr) = (1/2) mmse(snr) is invariant to the input distribution — it holds
-    identically whether X is Gaussian, uniform, discrete, or any other finite-power law. The MMSE at snr=0
-    equals the input variance sigma_X^2. In continuous time, the causal filtering MMSE equals the average
-    of the noncausal smoothing MMSE over all higher SNRs.
+  objects: A finite-power random input signal X observed through an additive Gaussian
+    noise channel Y = sqrt(snr)*X + N, in scalar or vector form, discrete-time or
+    continuous-time. Mutual information I(snr) in nats and MMSE(snr) are the two primary
+    functionals.
+  unknown: A closed-form relationship (specifically a derivative identity) linking
+    the rate of change of mutual information with respect to SNR to the MMSE, valid
+    for arbitrary input distributions.
+  constraints: Input power must be finite. Noise is additive Gaussian. The channel
+    model is fixed (no feedback, no interference). The identity must hold universally
+    across input distributions, not just Gaussian ones.
+  objective: Prove the exact derivative identity d/d(snr) I(snr) = (1/2) mmse(snr)
+    for all finite-power inputs, and extend it to vector and continuous-time settings.
+  regime: All finite SNR values from zero to infinity, for arbitrary (not necessarily
+    Gaussian) finite-power input distributions, in both scalar and vector, discrete-time
+    and continuous-time regimes.
+  invariants: The identity dI/d(snr) = (1/2) mmse(snr) is invariant to the input distribution
+    — it holds identically whether X is Gaussian, uniform, discrete, or any other
+    finite-power law. The MMSE at snr=0 equals the input variance sigma_X^2. In continuous
+    time, the causal filtering MMSE equals the average of the noncausal smoothing
+    MMSE over all higher SNRs.
 failed_attempts:
-- approach: Nolte and others' likelihood-ratio approach connecting conditional mean estimation to gradients
-    and Laplacians of the log-likelihood ratio
+- approach: Nolte and others' likelihood-ratio approach connecting conditional mean
+    estimation to gradients and Laplacians of the log-likelihood ratio
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Earlier work noted simple relationships between conditional mean estimation and the gradient
-    and Laplacian of the log-likelihood ratio, but they did not import mutual information into the picture,
-    leaving the information-theoretic connection entirely unexplored. Without a formula tying mutual information
-    to MMSE, no general tool existed for translating between the estimation and information domains.
+  why_it_failed: Earlier work noted simple relationships between conditional mean
+    estimation and the gradient and Laplacian of the log-likelihood ratio, but they
+    did not import mutual information into the picture, leaving the information-theoretic
+    connection entirely unexplored. Without a formula tying mutual information to
+    MMSE, no general tool existed for translating between the estimation and information
+    domains.
   span: s:002
 - approach: Direct verification for Gaussian inputs only
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: For Gaussian inputs the relationship is trivially visible by direct calculus, but extending
-    this to arbitrary input distributions was the real bottleneck — no existing proof technique could
-    handle the generality of non-Gaussian, finite-power inputs without imposing restrictive distributional
-    assumptions.
+  why_it_failed: For Gaussian inputs the relationship is trivially visible by direct
+    calculus, but extending this to arbitrary input distributions was the real bottleneck
+    — no existing proof technique could handle the generality of non-Gaussian, finite-power
+    inputs without imposing restrictive distributional assumptions.
   span: s:003
 operator_interface:
   requires:
-  - A finite-power input distribution (E||X||^2 < infinity) observed through an additive Gaussian noise
-    channel
+  - A finite-power input distribution (E||X||^2 < infinity) observed through an additive
+    Gaussian noise channel
   - A well-defined SNR parameterization allowing continuous differentiation
-  - Mutual information measured in nats (natural logarithm) to eliminate log-base constants
+  - Mutual information measured in nats (natural logarithm) to eliminate log-base
+    constants
   produces:
-  - A universal identity d/d(snr) I(snr) = (1/2) mmse(snr) valid for any finite-power input, scalar or
-    vector, discrete-time or continuous-time
-  - '{''In continuous-time'': ''causal filtering MMSE equals the average of noncausal smoothing MMSE over
-    all higher SNRs''}'
+  - A universal identity d/d(snr) I(snr) = (1/2) mmse(snr) valid for any finite-power
+    input, scalar or vector, discrete-time or continuous-time
+  - '{''In continuous-time'': ''causal filtering MMSE equals the average of noncausal
+    smoothing MMSE over all higher SNRs''}'
   conflicts_with:
   - Infinite-power inputs (E||X||^2 = infinity) violate the finite-power precondition
   - Non-Gaussian noise channels break the additive-Gaussian-noise precondition
   - Discrete SNR grids without continuity prevent the derivative from being well-defined
 operator_card:
   operator_class: density_increment
-  abstract_form: 'Decompose a continuous parameter change into infinitesimal increments, evaluate a local
-    proportionality at each increment via a tractable limiting case, and sum (integrate) to recover a
-    global derivative identity linking two otherwise unrelated functionals.
+  abstract_form: 'Decompose a continuous parameter change into infinitesimal increments,
+    evaluate a local proportionality at each increment via a tractable limiting case,
+    and sum (integrate) to recover a global derivative identity linking two otherwise
+    unrelated functionals.
 
     '
-  before_state: 'Two functionals — one measuring information content and one measuring estimation error
-    — defined on the same input-output system parameterized by a continuous scalar, with no known analytical
-    relationship between them for arbitrary input distributions.
+  before_state: 'Two functionals — one measuring information content and one measuring
+    estimation error — defined on the same input-output system parameterized by a
+    continuous scalar, with no known analytical relationship between them for arbitrary
+    input distributions.
 
     '
-  obstacle: 'Direct computation of either functional is intractable for general (non-Gaussian) inputs,
-    and no existing technique connects their rates of change with respect to the shared parameter without
-    imposing restrictive distributional assumptions.
+  obstacle: 'Direct computation of either functional is intractable for general (non-Gaussian)
+    inputs, and no existing technique connects their rates of change with respect
+    to the shared parameter without imposing restrictive distributional assumptions.
 
     '
-  transformation: 'Construct a Markov chain of progressively degraded outputs by adding noise in small
-    increments along the parameter axis; apply the chain rule for information to decompose the total change
-    into a sum of local increments; evaluate each local increment in the vanishing-parameter limit where
-    it is proportional to the estimation-error functional times the parameter increment; integrate to
-    recover the global derivative identity.
+  transformation: 'Construct a Markov chain of progressively degraded outputs by adding
+    noise in small increments along the parameter axis; apply the chain rule for information
+    to decompose the total change into a sum of local increments; evaluate each local
+    increment in the vanishing-parameter limit where it is proportional to the estimation-error
+    functional times the parameter increment; integrate to recover the global derivative
+    identity.
 
     '
-  invariant_exploited: 'The chain rule for information over a Markov chain, combined with the fact that
-    at vanishing parameter the local information increment is universally proportional to the estimation-error
-    functional regardless of input distribution — a distribution-independent local linearity.
+  invariant_exploited: 'The chain rule for information over a Markov chain, combined
+    with the fact that at vanishing parameter the local information increment is universally
+    proportional to the estimation-error functional regardless of input distribution
+    — a distribution-independent local linearity.
 
     '
-  cost_paid: 'Requires the parameter to be continuous and differentiable; requires finite input power
-    for convergence; the incremental decomposition must be refined to a continuum limit (infinitely many
-    increments), which is an idealization rather than a finite computation.
+  cost_paid: 'Requires the parameter to be continuous and differentiable; requires
+    finite input power for convergence; the incremental decomposition must be refined
+    to a continuum limit (infinitely many increments), which is an idealization rather
+    than a finite computation.
 
     '
   preconditions:
   - Input distribution has finite second moment (finite power)
-  - Noise is additive Gaussian (or circularly symmetric complex Gaussian for vector/complex extensions)
+  - Noise is additive Gaussian (or circularly symmetric complex Gaussian for vector/complex
+    extensions)
   - The shared parameter (SNR) varies continuously over a connected interval
   - Mutual information is measured in nats (natural log) to absorb base-change constants
   failure_modes:
   - Infinite-power inputs cause the MMSE to diverge at zero parameter, breaking continuity
-  - Non-Gaussian noise breaks the local linearity of the information increment at vanishing parameter
-  - Discrete or discontinuous parameter changes prevent the integral (sum) from converging to a derivative
+  - Non-Gaussian noise breaks the local linearity of the information increment at
+    vanishing parameter
+  - Discrete or discontinuous parameter changes prevent the integral (sum) from converging
+    to a derivative
 sources:
 - id: W2111616148
   title: Mutual Information and Minimum Mean-Square Error in Gaussian Channels
@@ -166,6 +183,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

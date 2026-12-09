@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2310.00775
 kind: solved_problem
-title: Multi-market Optimal Energy Storage Arbitrage with Capacity Blocking for Emergency Services
+title: Multi-market Optimal Energy Storage Arbitrage with Capacity Blocking for Emergency
+  Services
 year: 2023
 streams:
 - engineering
@@ -12,127 +13,148 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: fda538acb8bf21f3a27249190e60480130f35473293a21a2f6679174dfcb8bc3
-one_sentence_insight: A grid-scale battery arbitraging across two price-divergent markets becomes tractable
-  by reformulating the non-convex "either-or" charging constraint into an exact MILP via disjunctive linearization.
-the_trick: The mutual-exclusivity requirement — the battery must charge from one grid or the other, never
-  both simultaneously — is encoded as the bilinear constraint x_a · x_b ≥ 0, which is non-convex and intractable
-  in raw form. The authors replace it with an exact mixed-integer linear reformulation using disjunctive
-  linearization, introducing binary variables that partition the feasible region into convex sub-domains,
+one_sentence_insight: A grid-scale battery arbitraging across two price-divergent
+  markets becomes tractable by reformulating the non-convex "either-or" charging constraint
+  into an exact MILP via disjunctive linearization.
+the_trick: The mutual-exclusivity requirement — the battery must charge from one grid
+  or the other, never both simultaneously — is encoded as the bilinear constraint
+  x_a · x_b ≥ 0, which is non-convex and intractable in raw form. The authors replace
+  it with an exact mixed-integer linear reformulation using disjunctive linearization,
+  introducing binary variables that partition the feasible region into convex sub-domains,
   yielding a standard MILP solvable by off-the-shelf solvers.
-counterfactual: Without the exact disjunctive reformulation, the conventional McCormick relaxation of
-  the bilinear term produces a weak relaxation that permits simultaneous charging and discharging — physically
-  meaningless solutions that destroy the arbitrage revenue estimate.
+counterfactual: Without the exact disjunctive reformulation, the conventional McCormick
+  relaxation of the bilinear term produces a weak relaxation that permits simultaneous
+  charging and discharging — physically meaningless solutions that destroy the arbitrage
+  revenue estimate.
 enabling_conditions:
-- Two or more interconnected electricity markets with persistent price divergence (e.g., post-Brexit Belgium–UK).
-- HVDC interconnector with known efficiency and rent parameters enabling exact price-adjustment formulas.
-- Battery power and energy ratings large enough that interconnector capacity blocking for emergency services
-  materially affects arbitrage revenue.
-- Availability of standard MILP solvers capable of handling the binary variables introduced by disjunctive
-  linearization.
+- Two or more interconnected electricity markets with persistent price divergence
+  (e.g., post-Brexit Belgium–UK).
+- HVDC interconnector with known efficiency and rent parameters enabling exact price-adjustment
+  formulas.
+- Battery power and energy ratings large enough that interconnector capacity blocking
+  for emergency services materially affects arbitrage revenue.
+- Availability of standard MILP solvers capable of handling the binary variables introduced
+  by disjunctive linearization.
 problem_structure:
-  objects: A grid-scale battery with state-of-charge dynamics, two (or more) interconnected electricity
-    markets linked by HVDC interconnectors with known efficiency and toll charges, and binary decision
-    variables encoding mutual-exclusivity of charging/discharging across grids.
-  unknown: The optimal time-resolved charge/discharge schedule (energy change per time step per grid)
-    that maximizes arbitrage revenue subject to physical, contractual, and interconnector constraints.
-  constraints: Battery energy bounds [b_min, b_max], combined ramping limits on (x_a + x_b), separate
-    charge/discharge efficiencies, interconnector capacity limits, interconnector efficiency and rent,
-    and the non-convex mutual-exclusivity constraint x_a · x_b ≥ 0 enforced via disjunctive linearization.
-  objective: Minimize total cost (equivalently maximize profit) over a convex piecewise linear cost function
-    subject to linear constraints and binary variables, evaluated through revenue, operational cycles,
-    payback period, and shelf life.
-  regime: Finite-horizon deterministic optimization over historical or forecasted hourly price data (e.g.,
-    2019–2020 ENTSO-E), with a fixed number of interconnector configurations and time steps.
-  invariants: Battery energy conservation (b_i = b_{i-1} + x_i), power balance across grids, interconnector
-    flow limits, and the physical impossibility of simultaneous charge and discharge across both grids
-    at any time step.
+  objects: A grid-scale battery with state-of-charge dynamics, two (or more) interconnected
+    electricity markets linked by HVDC interconnectors with known efficiency and toll
+    charges, and binary decision variables encoding mutual-exclusivity of charging/discharging
+    across grids.
+  unknown: The optimal time-resolved charge/discharge schedule (energy change per
+    time step per grid) that maximizes arbitrage revenue subject to physical, contractual,
+    and interconnector constraints.
+  constraints: Battery energy bounds [b_min, b_max], combined ramping limits on (x_a
+    + x_b), separate charge/discharge efficiencies, interconnector capacity limits,
+    interconnector efficiency and rent, and the non-convex mutual-exclusivity constraint
+    x_a · x_b ≥ 0 enforced via disjunctive linearization.
+  objective: Minimize total cost (equivalently maximize profit) over a convex piecewise
+    linear cost function subject to linear constraints and binary variables, evaluated
+    through revenue, operational cycles, payback period, and shelf life.
+  regime: Finite-horizon deterministic optimization over historical or forecasted
+    hourly price data (e.g., 2019–2020 ENTSO-E), with a fixed number of interconnector
+    configurations and time steps.
+  invariants: Battery energy conservation (b_i = b_{i-1} + x_i), power balance across
+    grids, interconnector flow limits, and the physical impossibility of simultaneous
+    charge and discharge across both grids at any time step.
 failed_attempts:
 - approach: McCormick relaxation of the bilinear complementarity constraint
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The McCormick envelope of the bilinear term x_a · x_b ≥ 0 produces a weak convex relaxation
-    that admits simultaneous charging and discharging solutions, which are physically meaningless and
-    destroy the arbitrage revenue estimate.
+  why_it_failed: The McCormick envelope of the bilinear term x_a · x_b ≥ 0 produces
+    a weak convex relaxation that admits simultaneous charging and discharging solutions,
+    which are physically meaningless and destroy the arbitrage revenue estimate.
   span: s:041
-- approach: Single-interconnector or decoupled-market formulations without unified MILP
+- approach: Single-interconnector or decoupled-market formulations without unified
+    MILP
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior works examined only single interconnector arbitrage (e.g., the Anglo-French IFA)
-    or explored decoupled markets without a unified MILP formulation that jointly handles interconnector
-    capacity, efficiency losses, interconnector rent, and capacity blocking for emergency services.
+  why_it_failed: Prior works examined only single interconnector arbitrage (e.g.,
+    the Anglo-French IFA) or explored decoupled markets without a unified MILP formulation
+    that jointly handles interconnector capacity, efficiency losses, interconnector
+    rent, and capacity blocking for emergency services.
   span: s:008
 operator_interface:
   requires:
-  - A decision variable decomposable into mutually exclusive sub-variables, each bounded within a shared
-    aggregate constraint
-  - A non-convex complementarity or either-or constraint expressible as a product of sub-variables (e.g.,
-    x_a · x_b ≥ 0)
-  - Finite, bounded domains for each sub-variable so that big-M or disjunctive bounds can be set
-  - A convex or piecewise-linear objective (or one that can be reformulated as such) over the decomposed
-    variables
+  - A decision variable decomposable into mutually exclusive sub-variables, each bounded
+    within a shared aggregate constraint
+  - A non-convex complementarity or either-or constraint expressible as a product
+    of sub-variables (e.g., x_a · x_b ≥ 0)
+  - Finite, bounded domains for each sub-variable so that big-M or disjunctive bounds
+    can be set
+  - A convex or piecewise-linear objective (or one that can be reformulated as such)
+    over the decomposed variables
   produces:
-  - An exact MILP whose continuous relaxation is tight (no spurious simultaneous activation of mutually
-    exclusive sub-variables)
-  - Binary-variable-augmented linear constraints that encode the original non-convex complementarity exactly
-  - A tractable optimization problem solvable by standard MILP solvers with guaranteed global optimality
+  - An exact MILP whose continuous relaxation is tight (no spurious simultaneous activation
+    of mutually exclusive sub-variables)
+  - Binary-variable-augmented linear constraints that encode the original non-convex
+    complementarity exactly
+  - A tractable optimization problem solvable by standard MILP solvers with guaranteed
+    global optimality
   conflicts_with:
-  - Systems with a large number of mutually exclusive sub-variable pairs, where binary variable count
-    scales prohibitively with time steps or terminal configurations
-  - Problems where the objective is inherently non-convex and non-piecewise-linear, preventing clean MILP
-    reformulation
-  - Continuous or unbounded sub-variable domains where big-M constants cannot be set without destroying
-    relaxation tightness
+  - Systems with a large number of mutually exclusive sub-variable pairs, where binary
+    variable count scales prohibitively with time steps or terminal configurations
+  - Problems where the objective is inherently non-convex and non-piecewise-linear,
+    preventing clean MILP reformulation
+  - Continuous or unbounded sub-variable domains where big-M constants cannot be set
+    without destroying relaxation tightness
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a non-convex bilinear complementarity constraint over decomposed sub-variables
-    with an exact mixed-integer linear reformulation via disjunctive linearization, reducing a bilinear
-    program to a tractable MILP with guaranteed global optimality.
+  abstract_form: 'Replace a non-convex bilinear complementarity constraint over decomposed
+    sub-variables with an exact mixed-integer linear reformulation via disjunctive
+    linearization, reducing a bilinear program to a tractable MILP with guaranteed
+    global optimality.
 
     '
-  before_state: 'A decision variable is decomposed into two or more sub-variables, each associated with
-    a distinct mode or channel, subject to a non-convex complementarity constraint (product of sub-variables
-    ≥ 0) that enforces mutual exclusivity — at most one sub-variable may be active in any given direction
-    at any time.
+  before_state: 'A decision variable is decomposed into two or more sub-variables,
+    each associated with a distinct mode or channel, subject to a non-convex complementarity
+    constraint (product of sub-variables ≥ 0) that enforces mutual exclusivity — at
+    most one sub-variable may be active in any given direction at any time.
 
     '
-  obstacle: 'The bilinear complementarity constraint is non-convex; standard convex relaxations (e.g.,
-    McCormick envelopes) produce a weak relaxation that admits physically meaningless simultaneous activation
-    of all sub-variables, destroying solution feasibility and optimality guarantees.
+  obstacle: 'The bilinear complementarity constraint is non-convex; standard convex
+    relaxations (e.g., McCormick envelopes) produce a weak relaxation that admits
+    physically meaningless simultaneous activation of all sub-variables, destroying
+    solution feasibility and optimality guarantees.
 
     '
-  transformation: 'Apply disjunctive linearization: introduce binary indicator variables for each sub-variable''s
-    activation mode, then encode the complementarity as a set of linear constraints coupled to these binaries
-    (big-M or convex-hull reformulation), yielding an exact MILP whose feasible set is the union of the
-    original non-convex feasible regions.
+  transformation: 'Apply disjunctive linearization: introduce binary indicator variables
+    for each sub-variable''s activation mode, then encode the complementarity as a
+    set of linear constraints coupled to these binaries (big-M or convex-hull reformulation),
+    yielding an exact MILP whose feasible set is the union of the original non-convex
+    feasible regions.
 
     '
-  invariant_exploited: 'The complementarity constraint defines a union of convex polyhedral regions (each
-    sub-variable restricted to one sign); disjunctive programming exploits this disjunctive structure
-    to represent the non-convex feasible set exactly as a mixed-integer linear set without loss or relaxation.
+  invariant_exploited: 'The complementarity constraint defines a union of convex polyhedral
+    regions (each sub-variable restricted to one sign); disjunctive programming exploits
+    this disjunctive structure to represent the non-convex feasible set exactly as
+    a mixed-integer linear set without loss or relaxation.
 
     '
-  cost_paid: 'Introduction of binary variables whose count scales linearly with the number of decomposed
-    sub-variable pairs and time steps; computational cost of branch-and-bound grows combinatorially in
-    the worst case, though practical performance remains tractable for moderate problem sizes.
+  cost_paid: 'Introduction of binary variables whose count scales linearly with the
+    number of decomposed sub-variable pairs and time steps; computational cost of
+    branch-and-bound grows combinatorially in the worst case, though practical performance
+    remains tractable for moderate problem sizes.
 
     '
   preconditions:
-  - Sub-variables are bounded within finite intervals so that big-M constants or convex-hull vertices
-    can be determined
-  - The objective function is convex or can be reformulated as a convex piecewise-linear function over
-    the decomposed variables
-  - The number of mutually exclusive sub-variable pairs is moderate enough that the MILP solver can handle
-    the resulting binary variable count within acceptable time
+  - Sub-variables are bounded within finite intervals so that big-M constants or convex-hull
+    vertices can be determined
+  - The objective function is convex or can be reformulated as a convex piecewise-linear
+    function over the decomposed variables
+  - The number of mutually exclusive sub-variable pairs is moderate enough that the
+    MILP solver can handle the resulting binary variable count within acceptable time
   failure_modes:
-  - When the number of sub-variable pairs or time steps is very large, the binary variable count explodes
-    and branch-and-bound becomes intractable
-  - When sub-variable bounds are very loose or poorly chosen, big-M constants inflate the LP relaxation
-    gap, degrading solver performance toward LP-bound weakness similar to McCormick relaxation
-  - When the objective is non-convex and non-piecewise-linear, the MILP reformulation of the constraint
-    alone does not yield a tractable overall problem
+  - When the number of sub-variable pairs or time steps is very large, the binary
+    variable count explodes and branch-and-bound becomes intractable
+  - When sub-variable bounds are very loose or poorly chosen, big-M constants inflate
+    the LP relaxation gap, degrading solver performance toward LP-bound weakness similar
+    to McCormick relaxation
+  - When the objective is non-convex and non-piecewise-linear, the MILP reformulation
+    of the constraint alone does not yield a tractable overall problem
 sources:
 - id: ARXIV-2310.00775
-  title: Multi-market Optimal Energy Storage Arbitrage with Capacity Blocking for Emergency Services
+  title: Multi-market Optimal Energy Storage Arbitrage with Capacity Blocking for
+    Emergency Services
   url: https://arxiv.org/abs/2310.00775
 solves:
 - P-multi-market-optimal-energy-storage-arbitrage-with-capac
@@ -174,6 +196,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

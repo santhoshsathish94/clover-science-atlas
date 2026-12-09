@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5497063
 kind: solved_problem
-title: Ultrafast water sensing and thermal imaging by a metal-organic framework with switchable luminescence
+title: Ultrafast water sensing and thermal imaging by a metal-organic framework with
+  switchable luminescence
 year: 2017
 streams:
 - chemistry
@@ -12,134 +13,157 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 5adbfe2305082f5806ac575319879b0155f42a7378115c9001b40ca4628956a1
-one_sentence_insight: A zinc-MOF whose ligand undergoes excited-state proton transfer switches blue-to-cyan
-  emission in ~2 seconds driven solely by water coordination, enabling ultrafast selective water sensing.
-the_trick: The H₂hpi2cf ligand carries a hydroxyl group and an imine nitrogen separated by 2.552 Å, forming
-  an intramolecular hydrogen bond that enables ESIPT between enol and keto tautomers. In the hydrated
-  MOF, a coordinating water molecule bridges to the hydroxyl via intermolecular hydrogen bonds (2.797
-  Å), physically blocking proton transfer and locking blue enol emission at 463 nm. Removing water locally
-  releases this block, allowing keto emission at 493 nm—selectivity arises because only water participates
-  in the critical H-bond gate.
-counterfactual: Without the ESIPT-gated hydrogen-bond mechanism, any small molecule entering the pores
-  would cause non-selective quenching, as seen in triplet-state oxygen-sensing MOFs that respond identically
-  to nitric oxide and nitrobenzene. The sensor would lose molecular-level selectivity and revert to bulk-adsorption
-  behaviour with minute-scale response times.
+one_sentence_insight: A zinc-MOF whose ligand undergoes excited-state proton transfer
+  switches blue-to-cyan emission in ~2 seconds driven solely by water coordination,
+  enabling ultrafast selective water sensing.
+the_trick: The H₂hpi2cf ligand carries a hydroxyl group and an imine nitrogen separated
+  by 2.552 Å, forming an intramolecular hydrogen bond that enables ESIPT between enol
+  and keto tautomers. In the hydrated MOF, a coordinating water molecule bridges to
+  the hydroxyl via intermolecular hydrogen bonds (2.797 Å), physically blocking proton
+  transfer and locking blue enol emission at 463 nm. Removing water locally releases
+  this block, allowing keto emission at 493 nm—selectivity arises because only water
+  participates in the critical H-bond gate.
+counterfactual: Without the ESIPT-gated hydrogen-bond mechanism, any small molecule
+  entering the pores would cause non-selective quenching, as seen in triplet-state
+  oxygen-sensing MOFs that respond identically to nitric oxide and nitrobenzene. The
+  sensor would lose molecular-level selectivity and revert to bulk-adsorption behaviour
+  with minute-scale response times.
 enabling_conditions:
-- Ligand must contain an intramolecular H-bond donor–acceptor pair (–OH and imine N) at ~2.5 Å separation
-  to enable ESIPT
-- Coordinating water must form intermolecular H-bonds strong enough to block proton transfer yet weak
-  enough (67.8 J g⁻¹ release enthalpy) to be removed in seconds
-- MOF framework must undergo reversible single-crystal-to-single-crystal transformation so local water
-  loss does not destroy bulk structure
-- Amphipathic microporosity below 3 Å to admit water but exclude larger interfering molecules
+- Ligand must contain an intramolecular H-bond donor–acceptor pair (–OH and imine
+  N) at ~2.5 Å separation to enable ESIPT
+- Coordinating water must form intermolecular H-bonds strong enough to block proton
+  transfer yet weak enough (67.8 J g⁻¹ release enthalpy) to be removed in seconds
+- MOF framework must undergo reversible single-crystal-to-single-crystal transformation
+  so local water loss does not destroy bulk structure
+- Amphipathic microporosity below 3 Å to admit water but exclude larger interfering
+  molecules
 problem_structure:
-  objects: A crystalline Zn-MOF (LIFM-CL1) built from an ESIPT-active H₂hpi2cf ligand, with coordinated
-    water molecules acting as reversible H-bond gates between enol and keto tautomers in the solid state.
-  unknown: The local water concentration (humidity, water fraction in organic solvents, or temperature)
-    mapped to a two-colour luminescence ratio (463 nm enol vs 493 nm keto emission).
-  constraints: Only water molecules can gate ESIPT via specific intermolecular H-bonding to the hydroxyl
-    group; other small molecules cannot participate in this mechanism. The structural transformation must
-    be reversible without fatigue and occur locally without destroying the crystal lattice.
-  objective: Maximize selectivity (water-only response), sensitivity (sub-1% detection limit), and speed
-    (seconds-level response) of photoluminescence-based water sensing.
-  regime: Trace-water regime (0.05% v/v in organic solvents, <1% RH in gases) at ambient to moderately
-    elevated temperatures (295–375 K) in porous crystalline solids.
-  invariants: The enol emission wavelength (463 nm) and keto emission wavelength (493 nm) remain fixed;
-    the intramolecular H-bond geometry (2.552 Å) and ESIPT energy gap are conserved across cycles; the
-    SC–SC transformation preserves the overall crystal phase.
+  objects: A crystalline Zn-MOF (LIFM-CL1) built from an ESIPT-active H₂hpi2cf ligand,
+    with coordinated water molecules acting as reversible H-bond gates between enol
+    and keto tautomers in the solid state.
+  unknown: The local water concentration (humidity, water fraction in organic solvents,
+    or temperature) mapped to a two-colour luminescence ratio (463 nm enol vs 493
+    nm keto emission).
+  constraints: Only water molecules can gate ESIPT via specific intermolecular H-bonding
+    to the hydroxyl group; other small molecules cannot participate in this mechanism.
+    The structural transformation must be reversible without fatigue and occur locally
+    without destroying the crystal lattice.
+  objective: Maximize selectivity (water-only response), sensitivity (sub-1% detection
+    limit), and speed (seconds-level response) of photoluminescence-based water sensing.
+  regime: Trace-water regime (0.05% v/v in organic solvents, <1% RH in gases) at ambient
+    to moderately elevated temperatures (295–375 K) in porous crystalline solids.
+  invariants: The enol emission wavelength (463 nm) and keto emission wavelength (493
+    nm) remain fixed; the intramolecular H-bond geometry (2.552 Å) and ESIPT energy
+    gap are conserved across cycles; the SC–SC transformation preserves the overall
+    crystal phase.
 failed_attempts:
 - approach: Triplet-state oxygen quenching MOF sensors
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Triplet-state quenching MOFs respond similarly to any molecule with a triplet electronic
-    ground state, including nitric oxide and nitrobenzene, making it impossible to distinguish water from
-    other analytes based on emission change alone.
+  why_it_failed: Triplet-state quenching MOFs respond similarly to any molecule with
+    a triplet electronic ground state, including nitric oxide and nitrobenzene, making
+    it impossible to distinguish water from other analytes based on emission change
+    alone.
   span: s:003
 - approach: Bulk-adsorption-based MOF luminescence sensors
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Conventional porous sensors rely on collective adsorption where enough water molecules
-    must accumulate before luminescence changes, preventing ultrafast localized sensing at the molecular
-    level and yielding minute-scale rather than second-scale response times.
+  why_it_failed: Conventional porous sensors rely on collective adsorption where enough
+    water molecules must accumulate before luminescence changes, preventing ultrafast
+    localized sensing at the molecular level and yielding minute-scale rather than
+    second-scale response times.
   span: s:020
 - approach: Karl Fischer titration and electrochemical water detection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Traditional methods lack the versatility of photoluminescence sensing, which offers easy
-    preparation, simple operability, high sensitivity, and non-invasive detection that titration and electrochemical
-    approaches cannot provide.
+  why_it_failed: Traditional methods lack the versatility of photoluminescence sensing,
+    which offers easy preparation, simple operability, high sensitivity, and non-invasive
+    detection that titration and electrochemical approaches cannot provide.
   span: s:004
 operator_interface:
   requires:
-  - A molecular switch whose two-state interconversion is gated by a single specific intermolecular interaction
-    (not bulk adsorption)
-  - A reversible structural transformation that propagates locally without destroying the bulk phase
-  - A readout signal (e.g., emission wavelength) that is bimodal between the two states with sufficient
-    spectral separation
+  - A molecular switch whose two-state interconversion is gated by a single specific
+    intermolecular interaction (not bulk adsorption)
+  - A reversible structural transformation that propagates locally without destroying
+    the bulk phase
+  - A readout signal (e.g., emission wavelength) that is bimodal between the two states
+    with sufficient spectral separation
   produces:
-  - Ultrafast (<seconds), selective, reversible binary-to-analog signal transduction from a single molecular
-    interaction event
-  - Spatially localized sensing that does not require global phase change of the host material
+  - Ultrafast (<seconds), selective, reversible binary-to-analog signal transduction
+    from a single molecular interaction event
+  - Spatially localized sensing that does not require global phase change of the host
+    material
   conflicts_with:
   - Analytes that participate in the same gating interaction (cross-reactivity)
   - Operating conditions beyond the thermal stability window of the reversible transformation
-  - Environments where competing interactions of similar strength to the gating interaction are present
+  - Environments where competing interactions of similar strength to the gating interaction
+    are present
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: gated_intermolecular_interaction_switch
-  abstract_form: 'A specific intermolecular interaction acts as a reversible gate on an intrinsic molecular
-    bistability, converting the presence or absence of a single target species into a discrete, spectrally
-    resolvable two-state output with sub-second switching kinetics.
+  abstract_form: 'A specific intermolecular interaction acts as a reversible gate
+    on an intrinsic molecular bistability, converting the presence or absence of a
+    single target species into a discrete, spectrally resolvable two-state output
+    with sub-second switching kinetics.
 
     '
-  before_state: 'A bistable molecular unit whose two states are interconvertible in principle but are
-    kinetically blocked by an intermolecular hydrogen-bond (or equivalent specific interaction) with a
-    particular guest species; the blocking interaction is present, locking the system in one state.
+  before_state: 'A bistable molecular unit whose two states are interconvertible in
+    principle but are kinetically blocked by an intermolecular hydrogen-bond (or equivalent
+    specific interaction) with a particular guest species; the blocking interaction
+    is present, locking the system in one state.
 
     '
-  obstacle: 'Conventional porous sensors rely on collective bulk adsorption thresholds, making them non-selective
-    (any similarly sized guest triggers the same response) and slow (requiring macroscopic uptake before
-    signal change).
+  obstacle: 'Conventional porous sensors rely on collective bulk adsorption thresholds,
+    making them non-selective (any similarly sized guest triggers the same response)
+    and slow (requiring macroscopic uptake before signal change).
 
     '
-  transformation: 'Remove the gating guest species (e.g., by dehydration), which eliminates the specific
-    intermolecular interaction that was kinetically blocking the intrinsic molecular transformation; the
-    bistable unit then switches to its alternative state, producing a distinct spectral signature. Re-introduction
-    of the guest re-blocks the transformation, restoring the original state—achieving fully reversible,
-    selective, ultrafast switching.
+  transformation: 'Remove the gating guest species (e.g., by dehydration), which eliminates
+    the specific intermolecular interaction that was kinetically blocking the intrinsic
+    molecular transformation; the bistable unit then switches to its alternative state,
+    producing a distinct spectral signature. Re-introduction of the guest re-blocks
+    the transformation, restoring the original state—achieving fully reversible, selective,
+    ultrafast switching.
 
     '
-  invariant_exploited: 'The intrinsic molecular bistability (e.g., enol–keto tautomerism via excited-state
-    intramolecular proton transfer) is invariant to the host framework; only the kinetic gate (a specific
-    intermolecular H-bond) is toggled. The low enthalpy of the gating interaction (~46 kJ/mol) ensures
-    it can be broken and reformed without structural fatigue, while the bistability itself has a much
-    higher intrinsic barrier that is never crossed by the host.
+  invariant_exploited: 'The intrinsic molecular bistability (e.g., enol–keto tautomerism
+    via excited-state intramolecular proton transfer) is invariant to the host framework;
+    only the kinetic gate (a specific intermolecular H-bond) is toggled. The low enthalpy
+    of the gating interaction (~46 kJ/mol) ensures it can be broken and reformed without
+    structural fatigue, while the bistability itself has a much higher intrinsic barrier
+    that is never crossed by the host.
 
     '
-  cost_paid: 'Selectivity is absolute—only the species that forms the gating interaction is detected;
-    all other analytes are invisible. The thermal window for reversible operation is bounded (here 295–375
-    K). Quantitative readout requires calibration against known concentrations because the spectral shift
-    is nonlinear with respect to guest concentration in some solvents.
+  cost_paid: 'Selectivity is absolute—only the species that forms the gating interaction
+    is detected; all other analytes are invisible. The thermal window for reversible
+    operation is bounded (here 295–375 K). Quantitative readout requires calibration
+    against known concentrations because the spectral shift is nonlinear with respect
+    to guest concentration in some solvents.
 
     '
   preconditions:
-  - The molecular switch must possess an intrinsic two-state interconversion with distinct spectral signatures
-    (e.g., ESIPT-active fluorophore)
-  - A specific, reversible intermolecular interaction must exist between the switch and exactly one target
-    guest species, with binding enthalpy low enough for sub-second cycling
-  - The host framework must accommodate local, non-destructive structural rearrangement (e.g., SC–SC transformation)
-    so that switching does not propagate destructively
+  - The molecular switch must possess an intrinsic two-state interconversion with
+    distinct spectral signatures (e.g., ESIPT-active fluorophore)
+  - A specific, reversible intermolecular interaction must exist between the switch
+    and exactly one target guest species, with binding enthalpy low enough for sub-second
+    cycling
+  - The host framework must accommodate local, non-destructive structural rearrangement
+    (e.g., SC–SC transformation) so that switching does not propagate destructively
   failure_modes:
-  - Competing guest species that form the same type of gating interaction cause false positives (loss
-    of selectivity)
-  - Temperatures outside the reversible window cause irreversible structural change or no further switching
-  - In solvents where the target guest interacts differently with the host (e.g., stronger solvation),
-    the gating interaction is weakened and the spectral contrast diminishes
-  - If the gating interaction enthalpy is too high, switching kinetics slow beyond the ultrafast regime;
-    if too low, the blocked state is thermally unstable at ambient conditions
+  - Competing guest species that form the same type of gating interaction cause false
+    positives (loss of selectivity)
+  - Temperatures outside the reversible window cause irreversible structural change
+    or no further switching
+  - In solvents where the target guest interacts differently with the host (e.g.,
+    stronger solvation), the gating interaction is weakened and the spectral contrast
+    diminishes
+  - If the gating interaction enthalpy is too high, switching kinetics slow beyond
+    the ultrafast regime; if too low, the blocked state is thermally unstable at ambient
+    conditions
 sources:
 - id: PMC-5497063
-  title: Ultrafast water sensing and thermal imaging by a metal-organic framework with switchable luminescence
+  title: Ultrafast water sensing and thermal imaging by a metal-organic framework
+    with switchable luminescence
   url: https://doi.org/10.1038/ncomms15985
 solves:
 - P-ultrafast-water-sensing-and-thermal-imaging-by-a-metal-o
@@ -181,6 +205,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

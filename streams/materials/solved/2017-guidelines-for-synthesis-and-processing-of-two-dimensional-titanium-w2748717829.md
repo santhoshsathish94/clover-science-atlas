@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2748717829
 kind: solved_problem
-title: Guidelines for Synthesis and Processing of Two-Dimensional Titanium Carbide (Ti 3 C 2 T x MXene)
+title: Guidelines for Synthesis and Processing of Two-Dimensional Titanium Carbide
+  (Ti 3 C 2 T x MXene)
 year: 2017
 streams:
 - materials
@@ -12,133 +13,148 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9d4c18e10580983755856eaa9d972498ce05a8e47c1a8e027ee104f864e3eade
-one_sentence_insight: Gentle hand-shaking of a mildly etched Ti₃C₂Tₓ "clay" slurry yields large, low-defect
-  single flakes whose films conduct 40× better than sonicated ones.
-the_trick: 'Replace aggressive sonication with a two-part mild protocol: etch Ti₃AlC₂ with 7.5M LiF /
-  9M HCl to generate a swollen, accordion-like multilayer slurry, then delaminate by manual hand-shaking
-  alone. The higher HCl concentration (9M vs. 6M) and the pre-swollen structure mean that minimal mechanical
-  shear is sufficient to separate individual flakes, preserving their large lateral size and low defect
+one_sentence_insight: Gentle hand-shaking of a mildly etched Ti₃C₂Tₓ "clay" slurry
+  yields large, low-defect single flakes whose films conduct 40× better than sonicated
+  ones.
+the_trick: 'Replace aggressive sonication with a two-part mild protocol: etch Ti₃AlC₂
+  with 7.5M LiF / 9M HCl to generate a swollen, accordion-like multilayer slurry,
+  then delaminate by manual hand-shaking alone. The higher HCl concentration (9M vs.
+  6M) and the pre-swollen structure mean that minimal mechanical shear is sufficient
+  to separate individual flakes, preserving their large lateral size and low defect
   density.'
-counterfactual: Without the mild protocol—e.g., using sonication on clay-method Ti₃C₂Tₓ—flakes fracture
-  into small, defective fragments, and films made via TMAOH intercalation show conductivity of only ~200
-  S/cm compared to ~8,000 S/cm for MILD-produced films.
+counterfactual: Without the mild protocol—e.g., using sonication on clay-method Ti₃C₂Tₓ—flakes
+  fracture into small, defective fragments, and films made via TMAOH intercalation
+  show conductivity of only ~200 S/cm compared to ~8,000 S/cm for MILD-produced films.
 enabling_conditions:
 - Ti₃AlC₂ feedstock must be phase-pure (no Ti₂AlC impurity) to avoid mixed-phase MXene
-- In-situ HF generation via LiF + HCl provides controlled, safer etching than direct HF
-- HCl concentration must be ≥9M to achieve sufficient swelling for hand-shake-only delamination
-- Centrifugation washes (3500 rpm, 5 min) must separate delaminated supernatant from unetched sediment
+- In-situ HF generation via LiF + HCl provides controlled, safer etching than direct
+  HF
+- HCl concentration must be ≥9M to achieve sufficient swelling for hand-shake-only
+  delamination
+- Centrifugation washes (3500 rpm, 5 min) must separate delaminated supernatant from
+  unetched sediment
 - Colloidal solution must be stored at ~5 °C to maintain stability
 problem_structure:
-  objects: Multilayered MAX-phase ceramic (Ti₃AlC₂) composed of alternating M (Ti), A (Al), and X (C)
-    atomic planes; the target object is the 2D monolayer MXene sheet (Ti₃C₂Tₓ) with surface terminations
-    Tₓ = O, OH, F.
-  unknown: The optimal etchant recipe and delamination energy input that maximizes flake lateral size,
-    minimizes defect density, and yields a stable colloidal suspension suitable for film casting.
-  constraints: Etching must selectively remove Al (A-layer) without degrading the Ti–C framework; delamination
-    must supply enough shear to separate swollen layers but not enough to fracture the 2D sheets; interlayer
-    spacing must increase (confirmed by XRD (002) peak shift from 9.5° to 9.0°) to verify Al removal.
-  objective: Maximize electrical conductivity of freestanding films (target ~8,000 S/cm) by maximizing
-    flake size and crystallinity, which requires minimizing mechanical and chemical damage during delamination.
-  regime: Solution-processed 2D inorganic nanomaterial regime at ambient conditions; colloidal concentrations
-    ~1 mg/mL; film thicknesses from nanometers (spin coating) to micrometers (rolling).
-  invariants: The Ti₃C₂ core structure (Mn+1Xn) is preserved through etching; surface terminations Tₓ
-    are determined by the etchant chemistry; the (002) XRD interlayer spacing is a conserved diagnostic
-    of etching completeness and phase purity.
+  objects: Multilayered MAX-phase ceramic (Ti₃AlC₂) composed of alternating M (Ti),
+    A (Al), and X (C) atomic planes; the target object is the 2D monolayer MXene sheet
+    (Ti₃C₂Tₓ) with surface terminations Tₓ = O, OH, F.
+  unknown: The optimal etchant recipe and delamination energy input that maximizes
+    flake lateral size, minimizes defect density, and yields a stable colloidal suspension
+    suitable for film casting.
+  constraints: Etching must selectively remove Al (A-layer) without degrading the
+    Ti–C framework; delamination must supply enough shear to separate swollen layers
+    but not enough to fracture the 2D sheets; interlayer spacing must increase (confirmed
+    by XRD (002) peak shift from 9.5° to 9.0°) to verify Al removal.
+  objective: Maximize electrical conductivity of freestanding films (target ~8,000
+    S/cm) by maximizing flake size and crystallinity, which requires minimizing mechanical
+    and chemical damage during delamination.
+  regime: Solution-processed 2D inorganic nanomaterial regime at ambient conditions;
+    colloidal concentrations ~1 mg/mL; film thicknesses from nanometers (spin coating)
+    to micrometers (rolling).
+  invariants: The Ti₃C₂ core structure (Mn+1Xn) is preserved through etching; surface
+    terminations Tₓ are determined by the etchant chemistry; the (002) XRD interlayer
+    spacing is a conserved diagnostic of etching completeness and phase purity.
 failed_attempts:
 - approach: Direct concentrated HF etching of Ti₃AlC₂
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Concentrated HF is hazardous and produces inconsistent, poorly controlled etching results,
-    making it impossible to reliably reproduce flake quality or etching completeness.
+  why_it_failed: Concentrated HF is hazardous and produces inconsistent, poorly controlled
+    etching results, making it impossible to reliably reproduce flake quality or etching
+    completeness.
   span: s:004
 - approach: Clay method (5M LiF / 6M HCl) followed by sonication for delamination
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Sonication supplies excessive mechanical energy that fractures the already-swollen flakes
-    into small, defective fragments, capping lateral flake size and destroying crystallinity needed for
-    high conductivity.
+  why_it_failed: Sonication supplies excessive mechanical energy that fractures the
+    already-swollen flakes into small, defective fragments, capping lateral flake
+    size and destroying crystallinity needed for high conductivity.
   span: s:011
 - approach: TBAOH intercalation for delamination of Ti₃C₂Tₓ
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Tetraalkylammonium hydroxides (TBAOH) cannot delaminate Ti₃C₂Tₓ even with sonication,
-    representing a complete dead end for this MXene composition.
+  why_it_failed: Tetraalkylammonium hydroxides (TBAOH) cannot delaminate Ti₃C₂Tₓ even
+    with sonication, representing a complete dead end for this MXene composition.
   span: s:012
 - approach: TMAOH intercalation for delamination of Ti₃C₂Tₓ
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: TMAOH delamination was reported by one group but could not be reproduced by the authors
-    using TMAOH alone as an etchant, indicating the result was confounded by uncontrolled variables or
-    irreproducible conditions.
+  why_it_failed: TMAOH delamination was reported by one group but could not be reproduced
+    by the authors using TMAOH alone as an etchant, indicating the result was confounded
+    by uncontrolled variables or irreproducible conditions.
   span: s:012
 operator_interface:
   requires:
-  - A layered composite whose inter-layer bonding is weaker than intra-layer bonding (enabling selective
-    removal of one constituent)
-  - A mild in-situ reactive agent that generates the active etchant gradually rather than in a single
-    aggressive burst
-  - A post-removal intermediate state that is mechanically labile (swollen / expanded) so that minimal
-    external shear suffices for full separation
+  - A layered composite whose inter-layer bonding is weaker than intra-layer bonding
+    (enabling selective removal of one constituent)
+  - A mild in-situ reactive agent that generates the active etchant gradually rather
+    than in a single aggressive burst
+  - A post-removal intermediate state that is mechanically labile (swollen / expanded)
+    so that minimal external shear suffices for full separation
   produces:
   - Large-lateral-dimension, low-defect monolayer dispersions in colloidal suspension
   - Freestanding thin films with near-intrinsic electrical transport properties preserved
   conflicts_with:
-  - Feedstock containing a secondary phase with different layer chemistry, yielding mixed-composition
-    products with altered transport
-  - Application of high-energy mechanical dispersion (e.g., sonication) that exceeds the critical fracture
-    energy of the individual layers
+  - Feedstock containing a secondary phase with different layer chemistry, yielding
+    mixed-composition products with altered transport
+  - Application of high-energy mechanical dispersion (e.g., sonication) that exceeds
+    the critical fracture energy of the individual layers
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'Selectively remove one constituent from a multi-component layered composite via a mild
-    in-situ reactive agent, then apply minimal mechanical shear to the weakened intermediate to isolate
-    intact monolayer units without fragmentation.
+  abstract_form: 'Selectively remove one constituent from a multi-component layered
+    composite via a mild in-situ reactive agent, then apply minimal mechanical shear
+    to the weakened intermediate to isolate intact monolayer units without fragmentation.
 
     '
-  before_state: 'A densely bonded multi-component layered composite in which all constituent layers are
-    strongly coupled, preventing access to individual layers.
+  before_state: 'A densely bonded multi-component layered composite in which all constituent
+    layers are strongly coupled, preventing access to individual layers.
 
     '
-  obstacle: 'Aggressive delamination methods (high-energy mechanical dispersion, harsh chemical intercalants)
-    fracture the target layers during isolation, capping lateral domain size and introducing defects that
-    degrade intrinsic transport properties by orders of magnitude.
+  obstacle: 'Aggressive delamination methods (high-energy mechanical dispersion, harsh
+    chemical intercalants) fracture the target layers during isolation, capping lateral
+    domain size and introducing defects that degrade intrinsic transport properties
+    by orders of magnitude.
 
     '
-  transformation: '(1) Generate a mild reactive etchant in situ from a salt-acid pair that selectively
-    dissolves one constituent while leaving the target layers intact, producing a swollen, expanded intermediate
-    with weakened inter-layer bonding. (2) Apply only gentle manual shear—below the critical fracture
-    energy of the target layers—to fully separate the swollen intermediate into individual monolayer units.
+  transformation: '(1) Generate a mild reactive etchant in situ from a salt-acid pair
+    that selectively dissolves one constituent while leaving the target layers intact,
+    producing a swollen, expanded intermediate with weakened inter-layer bonding.
+    (2) Apply only gentle manual shear—below the critical fracture energy of the target
+    layers—to fully separate the swollen intermediate into individual monolayer units.
 
     '
-  invariant_exploited: 'Differential bond strength across constituent layers: the sacrificial layer''s
-    bonds are selectively cleavable by the in-situ etchant while the target layers'' covalent in-plane
-    bonds remain intact, so that the inter-layer van der Waals gap can be expanded to a critical width
-    where minimal external energy suffices for complete separation.
+  invariant_exploited: 'Differential bond strength across constituent layers: the
+    sacrificial layer''s bonds are selectively cleavable by the in-situ etchant while
+    the target layers'' covalent in-plane bonds remain intact, so that the inter-layer
+    van der Waals gap can be expanded to a critical width where minimal external energy
+    suffices for complete separation.
 
     '
-  cost_paid: 'Extended reaction time at lower etchant concentration (24 h at 5 wt.% vs. 18 h at 10–30
-    wt.%); yield is limited to the supernatant fraction after centrifugation; colloidal stability is finite
-    and requires cold storage (~5 °C).
+  cost_paid: 'Extended reaction time at lower etchant concentration (24 h at 5 wt.%
+    vs. 18 h at 10–30 wt.%); yield is limited to the supernatant fraction after centrifugation;
+    colloidal stability is finite and requires cold storage (~5 °C).
 
     '
   preconditions:
-  - The composite must be layered with at least one constituent whose bonds are selectively cleavable
-    by the chosen etchant chemistry while the remaining layers are chemically robust
-  - The etchant must be generated in situ (not added at full strength) to ensure gradual, uniform penetration
-    rather than surface-limited reaction
-  - The post-etch intermediate must exhibit sufficient swelling (expanded inter-layer spacing) that manual
-    shear alone can overcome residual inter-layer adhesion
+  - The composite must be layered with at least one constituent whose bonds are selectively
+    cleavable by the chosen etchant chemistry while the remaining layers are chemically
+    robust
+  - The etchant must be generated in situ (not added at full strength) to ensure gradual,
+    uniform penetration rather than surface-limited reaction
+  - The post-etch intermediate must exhibit sufficient swelling (expanded inter-layer
+    spacing) that manual shear alone can overcome residual inter-layer adhesion
   failure_modes:
-  - Feedstock contains a secondary phase with different layer chemistry, producing mixed-composition output
-    with altered and unpredictable transport properties
-  - Etchant concentration too low or reaction time too short, leaving incomplete removal of the sacrificial
-    constituent (detectable by residual precursor diffraction peaks)
-  - External mechanical energy exceeds the critical fracture threshold of the target layers, fragmenting
-    them and destroying lateral extent
-  - Certain intercalant chemistries are fundamentally incompatible with specific layer terminations and
-    cannot achieve delamination regardless of mechanical assistance
+  - Feedstock contains a secondary phase with different layer chemistry, producing
+    mixed-composition output with altered and unpredictable transport properties
+  - Etchant concentration too low or reaction time too short, leaving incomplete removal
+    of the sacrificial constituent (detectable by residual precursor diffraction peaks)
+  - External mechanical energy exceeds the critical fracture threshold of the target
+    layers, fragmenting them and destroying lateral extent
+  - Certain intercalant chemistries are fundamentally incompatible with specific layer
+    terminations and cannot achieve delamination regardless of mechanical assistance
 sources:
 - id: W2748717829
-  title: Guidelines for Synthesis and Processing of Two-Dimensional Titanium Carbide (Ti 3 C 2 T x MXene)
+  title: Guidelines for Synthesis and Processing of Two-Dimensional Titanium Carbide
+    (Ti 3 C 2 T x MXene)
   url: https://doi.org/10.1021/acs.chemmater.7b02847
 solves:
 - P-guidelines-for-synthesis-and-processing-of-two-dimension
@@ -180,6 +196,7 @@ provenance:
     exec_on: eng-19
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

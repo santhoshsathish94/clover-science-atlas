@@ -12,136 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9d1415a985e2f4cbc5788f8c8ec7b021e32ed1e9bd1bf5ca0325094129656604
-one_sentence_insight: Borrowing constraints push capital toward low-productivity incumbents instead of
-  high-productivity entrants, creating large measurable aggregate TFP losses.
-the_trick: Derive closed-form aggregate TFP expressions under both a first-best planner allocation and
-  a decentralized credit-constrained allocation, then take their ratio. The gap isolates misallocation
-  purely from observable plant-level capital and labor distributions by mapping the constraint multiplier
-  μᵢ into the capital decision rule, eliminating the need to observe shadow prices directly.
-counterfactual: Without the structural mapping from μᵢ to observable decision rules, one cannot compute
-  the first-best TFP benchmark, making it impossible to quantify how much output is lost to financial
-  frictions versus other distortions. In frictionless economies where μᵢ ≈ 0 for most producers, the dispersion
-  in average product of capital vanishes and TFP losses become negligible.
+one_sentence_insight: Borrowing constraints push capital toward low-productivity incumbents
+  instead of high-productivity entrants, creating large measurable aggregate TFP losses.
+the_trick: Derive closed-form aggregate TFP expressions under both a first-best planner
+  allocation and a decentralized credit-constrained allocation, then take their ratio.
+  The gap isolates misallocation purely from observable plant-level capital and labor
+  distributions by mapping the constraint multiplier μᵢ into the capital decision
+  rule, eliminating the need to observe shadow prices directly.
+counterfactual: Without the structural mapping from μᵢ to observable decision rules,
+  one cannot compute the first-best TFP benchmark, making it impossible to quantify
+  how much output is lost to financial frictions versus other distortions. In frictionless
+  economies where μᵢ ≈ 0 for most producers, the dispersion in average product of
+  capital vanishes and TFP losses become negligible.
 enabling_conditions:
-- Plant-level data with observable output, capital, labor, and growth rates across heterogeneous producers
-  within the same industry
-- Cobb-Douglas production technology with span-of-control parameter η admitting closed-form decision rules
-  for labor and capital
-- Borrowing constraint of the form k ≤ a/(1−θ) that introduces a tractable multiplier μᵢ into first-order
-  conditions
-- Ability to estimate μᵢ from observed dispersion in the average product of capital across producers
+- Plant-level data with observable output, capital, labor, and growth rates across
+  heterogeneous producers within the same industry
+- Cobb-Douglas production technology with span-of-control parameter η admitting closed-form
+  decision rules for labor and capital
+- Borrowing constraint of the form k ≤ a/(1−θ) that introduces a tractable multiplier
+  μᵢ into first-order conditions
+- Ability to estimate μᵢ from observed dispersion in the average product of capital
+  across producers
 problem_structure:
-  objects: Heterogeneous producers indexed by i, each with idiosyncratic productivity shock eᵢ, permanent
-    productivity zᵢ, capital kᵢ, labor lᵢ, net worth aᵢ, and a constraint multiplier μᵢ ≥ 0. Aggregate
-    inputs L and K, wage w, interest rate r, depreciation δ, and shadow cost of funds r̃.
-  unknown: The fraction of aggregate TFP lost to capital misallocation caused by binding borrowing constraints,
-    computed as the ratio TFP_constrained / TFP_first_best, and the distribution of constraint multipliers
-    μᵢ across producers.
-  constraints: Each producer faces a borrowing constraint kᵢ ≤ aᵢ/(1−θ) binding when μᵢ > 0. Production
-    uses Cobb-Douglas with span-of-control parameter η. Capital is predetermined with respect to current-period
-    productivity shocks. The constraint multiplier μᵢ depends on unobservables (net worth, future productivity).
-  objective: Quantify aggregate TFP losses attributable specifically to credit constraints by comparing
-    decentralized equilibrium allocation to a first-best planner allocation, using only observable plant-level
-    moments.
-  regime: Large-sample cross-section of plant-level observations within industries, with heterogeneous
-    productivity and collateral. Validated on datasets ranging from ~700,000 (Korea) to ~2 million (China)
-    plant-year observations.
-  invariants: The span-of-control parameter η governs how strongly misallocation scales. The capital decision
-    rule exponent αη/(1−η) is invariant across producers. Aggregate TFP under first-best depends only
-    on the integral of productivity, independent of μᵢ.
+  objects: Heterogeneous producers indexed by i, each with idiosyncratic productivity
+    shock eᵢ, permanent productivity zᵢ, capital kᵢ, labor lᵢ, net worth aᵢ, and a
+    constraint multiplier μᵢ ≥ 0. Aggregate inputs L and K, wage w, interest rate
+    r, depreciation δ, and shadow cost of funds r̃.
+  unknown: The fraction of aggregate TFP lost to capital misallocation caused by binding
+    borrowing constraints, computed as the ratio TFP_constrained / TFP_first_best,
+    and the distribution of constraint multipliers μᵢ across producers.
+  constraints: Each producer faces a borrowing constraint kᵢ ≤ aᵢ/(1−θ) binding when
+    μᵢ > 0. Production uses Cobb-Douglas with span-of-control parameter η. Capital
+    is predetermined with respect to current-period productivity shocks. The constraint
+    multiplier μᵢ depends on unobservables (net worth, future productivity).
+  objective: Quantify aggregate TFP losses attributable specifically to credit constraints
+    by comparing decentralized equilibrium allocation to a first-best planner allocation,
+    using only observable plant-level moments.
+  regime: Large-sample cross-section of plant-level observations within industries,
+    with heterogeneous productivity and collateral. Validated on datasets ranging
+    from ~700,000 (Korea) to ~2 million (China) plant-year observations.
+  invariants: The span-of-control parameter η governs how strongly misallocation scales.
+    The capital decision rule exponent αη/(1−η) is invariant across producers. Aggregate
+    TFP under first-best depends only on the integral of productivity, independent
+    of μᵢ.
 failed_attempts:
 - approach: Reduced-form correlation of external finance dependence with growth rates
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Reduced-form approaches could correlate external finance dependence with growth but could
-    not decompose aggregate TFP losses into a counterfactual without frictions, leaving it impossible
-    to separate financial frictions from other distortions like taxes or adjustment costs.
+  why_it_failed: Reduced-form approaches could correlate external finance dependence
+    with growth but could not decompose aggregate TFP losses into a counterfactual
+    without frictions, leaving it impossible to separate financial frictions from
+    other distortions like taxes or adjustment costs.
   span: s:020
 - approach: Representative-firm macro models with financial frictions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing macro models with financial frictions assumed representative firms or lacked
-    plant-level heterogeneity in productivity and collateral, making them unable to match the observed
-    dispersion in capital's average product across producers within the same industry.
+  why_it_failed: Existing macro models with financial frictions assumed representative
+    firms or lacked plant-level heterogeneity in productivity and collateral, making
+    them unable to match the observed dispersion in capital's average product across
+    producers within the same industry.
   span: s:004
-- approach: Direct observation of capital stocks without structural model linking μᵢ to decision rules
+- approach: Direct observation of capital stocks without structural model linking
+    μᵢ to decision rules
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Borrowing constraints introduce a multiplier μᵢ that varies across producers and depends
-    on unobservables such as net worth and future productivity, so simply observing capital stocks does
-    not reveal whether the allocation is inefficient without a structural model connecting μᵢ to observable
-    decision rules.
+  why_it_failed: Borrowing constraints introduce a multiplier μᵢ that varies across
+    producers and depends on unobservables such as net worth and future productivity,
+    so simply observing capital stocks does not reveal whether the allocation is inefficient
+    without a structural model connecting μᵢ to observable decision rules.
   span: s:011
 operator_interface:
   requires:
   - Heterogeneous agents with observable productivity, capital, and labor distributions
   - A parametric production technology with known or estimable elasticity parameters
   - A binding-constraint structure yielding agent-specific non-negative multipliers
-  - A well-defined frictionless (first-best) benchmark allocation for counterfactual comparison
+  - A well-defined frictionless (first-best) benchmark allocation for counterfactual
+    comparison
   produces:
-  - A scalar TFP-loss ratio decomposable into per-agent contributions from observable moments
-  - Agent-level multiplier estimates calibrated to cross-sectional dispersion in marginal returns
+  - A scalar TFP-loss ratio decomposable into per-agent contributions from observable
+    moments
+  - Agent-level multiplier estimates calibrated to cross-sectional dispersion in marginal
+    returns
   conflicts_with:
-  - When constraints are non-binding for most agents (multipliers collapse to zero, ratio degenerates
-    to one)
-  - When measurement error in the aggregate quantity dominates true dispersion (signal-to-noise inversion)
+  - When constraints are non-binding for most agents (multipliers collapse to zero,
+    ratio degenerates to one)
+  - When measurement error in the aggregate quantity dominates true dispersion (signal-to-noise
+    inversion)
   - When the constraint structure is heterogeneous in a way that breaks the single-multiplier-per-agent
     parameterization
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'Derive closed-form optimal decision rules under binding inequality constraints via Lagrangian
-    duality, then compute the ratio of aggregate output under constrained vs. unconstrained (first-best)
-    allocations to isolate efficiency losses attributable solely to the constraint structure.
+  abstract_form: 'Derive closed-form optimal decision rules under binding inequality
+    constraints via Lagrangian duality, then compute the ratio of aggregate output
+    under constrained vs. unconstrained (first-best) allocations to isolate efficiency
+    losses attributable solely to the constraint structure.
 
     '
-  before_state: 'A population of heterogeneous agents, each with a private productivity parameter and
-    a binding inequality constraint introducing an agent-specific non-negative Lagrange multiplier, producing
-    an aggregate outcome that is a nonlinear integral over individual decision rules.
+  before_state: 'A population of heterogeneous agents, each with a private productivity
+    parameter and a binding inequality constraint introducing an agent-specific non-negative
+    Lagrange multiplier, producing an aggregate outcome that is a nonlinear integral
+    over individual decision rules.
 
     '
-  obstacle: 'The Lagrange multipliers encoding constraint tightness are unobservable and depend on latent
-    agent characteristics (net worth, future productivity), so the constrained equilibrium cannot be directly
-    compared to the frictionless benchmark without a structural mapping from observables to multipliers.
+  obstacle: 'The Lagrange multipliers encoding constraint tightness are unobservable
+    and depend on latent agent characteristics (net worth, future productivity), so
+    the constrained equilibrium cannot be directly compared to the frictionless benchmark
+    without a structural mapping from observables to multipliers.
 
     '
-  transformation: '(1) Write the Lagrangian for each agent''s optimization problem including the inequality
-    constraint with its multiplier. (2) Derive closed-form decision rules as functions of productivity,
-    market prices, and the multiplier. (3) Integrate decision rules over the agent distribution to obtain
-    aggregate output under frictions. (4) Replace private shadow prices with social planner shadow prices
-    to obtain first-best aggregate output. (5) Take the ratio to isolate the TFP loss attributable to
-    the constraint structure.
+  transformation: '(1) Write the Lagrangian for each agent''s optimization problem
+    including the inequality constraint with its multiplier. (2) Derive closed-form
+    decision rules as functions of productivity, market prices, and the multiplier.
+    (3) Integrate decision rules over the agent distribution to obtain aggregate output
+    under frictions. (4) Replace private shadow prices with social planner shadow
+    prices to obtain first-best aggregate output. (5) Take the ratio to isolate the
+    TFP loss attributable to the constraint structure.
 
     '
-  invariant_exploited: 'Cobb-Douglas multiplicative separability: the aggregate production function factors
-    into a productivity-weighted integral over agents and a capital-labor aggregate, so the constraint-induced
-    distortion enters only through the multiplier-dependent exponents on each agent''s decision rule,
-    leaving the functional form of the ratio analytically tractable.
+  invariant_exploited: 'Cobb-Douglas multiplicative separability: the aggregate production
+    function factors into a productivity-weighted integral over agents and a capital-labor
+    aggregate, so the constraint-induced distortion enters only through the multiplier-dependent
+    exponents on each agent''s decision rule, leaving the functional form of the ratio
+    analytically tractable.
 
     '
-  cost_paid: 'Requires parametric specification of the production technology (Cobb-Douglas with span-of-control
-    parameter η); misspecification of η propagates nonlinearly into the TFP-loss ratio. Calibration of
-    agent-specific multipliers from cross-sectional dispersion adds estimation uncertainty. The ratio
-    is sensitive to the tail of the productivity distribution where few agents carry large weight.
+  cost_paid: 'Requires parametric specification of the production technology (Cobb-Douglas
+    with span-of-control parameter η); misspecification of η propagates nonlinearly
+    into the TFP-loss ratio. Calibration of agent-specific multipliers from cross-sectional
+    dispersion adds estimation uncertainty. The ratio is sensitive to the tail of
+    the productivity distribution where few agents carry large weight.
 
     '
   preconditions:
-  - Agents face a binding inequality constraint that can be parameterized by a single non-negative multiplier
-    per agent
-  - Production technology is multiplicatively separable in productivity and inputs (or admits a tractable
-    generalization)
-  - Agent-level distributions of productivity, capital, and labor are observable or estimable from cross-sectional
-    data
-  - A well-defined frictionless benchmark exists (all multipliers set to zero) for counterfactual comparison
+  - Agents face a binding inequality constraint that can be parameterized by a single
+    non-negative multiplier per agent
+  - Production technology is multiplicatively separable in productivity and inputs
+    (or admits a tractable generalization)
+  - Agent-level distributions of productivity, capital, and labor are observable or
+    estimable from cross-sectional data
+  - A well-defined frictionless benchmark exists (all multipliers set to zero) for
+    counterfactual comparison
   failure_modes:
-  - When constraints are non-binding for most agents, all multipliers vanish and the TFP ratio collapses
-    to unity, yielding no diagnostic power
-  - When measurement error in the aggregate quantity is large relative to true cross-agent dispersion,
-    the estimated multipliers are dominated by noise
-  - When the constraint is endogenous to the agent's investment choice (predetermined capital not measurable
-    w.r.t. current productivity), the static decision rules no longer hold and the closed-form ratio breaks
-  - When the production technology departs substantially from the parametric family, the integral over
-    agents cannot be reduced to a tractable ratio and numerical methods with high-dimensional integration
-    are required
+  - When constraints are non-binding for most agents, all multipliers vanish and the
+    TFP ratio collapses to unity, yielding no diagnostic power
+  - When measurement error in the aggregate quantity is large relative to true cross-agent
+    dispersion, the estimated multipliers are dominated by noise
+  - When the constraint is endogenous to the agent's investment choice (predetermined
+    capital not measurable w.r.t. current productivity), the static decision rules
+    no longer hold and the closed-form ratio breaks
+  - When the production technology departs substantially from the parametric family,
+    the integral over agents cannot be reduced to a tractable ratio and numerical
+    methods with high-dimensional integration are required
 sources:
 - id: W1981936924
   title: 'Finance and Misallocation: Evidence from Plant-Level Data'
@@ -187,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

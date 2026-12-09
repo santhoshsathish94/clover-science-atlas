@@ -12,147 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 6fd20bb9a176bece20932dddec5624624afa3f34408e2cd2bf50c37fbacb4ab4
-one_sentence_insight: MetFrag2.2 boosted compound identification from 22% to 89% top-rank accuracy by
-  fusing fragmentation scores with reference counts, retention-time predictions, and suspect-list screening
-  into a single weighted ranking function.
-the_trick: Rather than relying solely on in-silico bond-dissociation fragment matching, MetFrag2.2 introduced
-  a weighted-sum scoring function that normalizes each evidence term—fragmentation score, reference/patent
-  count, retention-time deviation, substructure match, and suspect-list flag—to a maximum of 1 within
-  the candidate list, then combines them with tunable weights. This lets orthogonal evidence sources compensate
-  for each other's blind spots, so a candidate that scores poorly on fragmentation can still rank highly
-  if it has strong literature support or consistent retention time.
-counterfactual: Without the additional reference and retention-time terms, MetFrag2.2 achieved only 105
-  Top 1 ranks (22%) on the 473-spectrum dataset using ChemSpider, and only 30 (6%) using PubChem with
-  fragmentation alone, demonstrating that fragment prediction in isolation is insufficient for reliable
-  identification.
+one_sentence_insight: MetFrag2.2 boosted compound identification from 22% to 89% top-rank
+  accuracy by fusing fragmentation scores with reference counts, retention-time predictions,
+  and suspect-list screening into a single weighted ranking function.
+the_trick: Rather than relying solely on in-silico bond-dissociation fragment matching,
+  MetFrag2.2 introduced a weighted-sum scoring function that normalizes each evidence
+  term—fragmentation score, reference/patent count, retention-time deviation, substructure
+  match, and suspect-list flag—to a maximum of 1 within the candidate list, then combines
+  them with tunable weights. This lets orthogonal evidence sources compensate for
+  each other's blind spots, so a candidate that scores poorly on fragmentation can
+  still rank highly if it has strong literature support or consistent retention time.
+counterfactual: Without the additional reference and retention-time terms, MetFrag2.2
+  achieved only 105 Top 1 ranks (22%) on the 473-spectrum dataset using ChemSpider,
+  and only 30 (6%) using PubChem with fragmentation alone, demonstrating that fragment
+  prediction in isolation is insufficient for reliable identification.
 enabling_conditions:
-- Access to large compound databases (PubChem, ChemSpider, KEGG) with reference/patent counts retrievable
-  via web services
-- Availability of at least ten analytical standards measured under identical LC conditions to calibrate
-  the log P–retention-time linear model
-- InChIKey first-block filtering to collapse stereoisomer redundancy that MS/MS cannot distinguish
-- Normalization of each score term to a maximum of 1 within the candidate list so that heterogeneous evidence
-  sources are comparable
-- User-defined weighting scheme allowing inclusion or exclusion of individual score terms
+- Access to large compound databases (PubChem, ChemSpider, KEGG) with reference/patent
+  counts retrievable via web services
+- Availability of at least ten analytical standards measured under identical LC conditions
+  to calibrate the log P–retention-time linear model
+- InChIKey first-block filtering to collapse stereoisomer redundancy that MS/MS cannot
+  distinguish
+- Normalization of each score term to a maximum of 1 within the candidate list so
+  that heterogeneous evidence sources are comparable
+- User-defined weighting scheme allowing inclusion or exclusion of individual score
+  terms
 problem_structure:
-  objects: Candidate molecular structures retrieved from compound databases, each associated with a set
-    of in-silico predicted MS/MS fragment ions, reference/patent counts, predicted log P values, and suspect-list
-    membership flags.
-  unknown: The correct molecular identity (structure) among a ranked candidate list for each observed
-    tandem mass spectrum.
-  constraints: Precursor mass must match within a given ppm tolerance; adduct types must be accounted
-    for in both precursor and product ions; stereoisomers are indistinguishable by MS/MS and must be collapsed;
-    mass spectra dominated by a single fragment carry insufficient information to discriminate candidates.
-  objective: Maximize the number of spectra for which the correct compound is ranked first (Top 1 rank)
-    by combining multiple normalized evidence terms into a single weighted score.
-  regime: High-throughput metabolomics and environmental screening with hundreds to thousands of candidate
-    structures per spectrum from databases containing millions of compounds.
-  invariants: The molecular formula or exact precursor mass is conserved across all candidates; the set
-    of observed product-ion m/z values is fixed; normalized score terms are bounded to [0, 1] and weights
-    sum to 1.
+  objects: Candidate molecular structures retrieved from compound databases, each
+    associated with a set of in-silico predicted MS/MS fragment ions, reference/patent
+    counts, predicted log P values, and suspect-list membership flags.
+  unknown: The correct molecular identity (structure) among a ranked candidate list
+    for each observed tandem mass spectrum.
+  constraints: Precursor mass must match within a given ppm tolerance; adduct types
+    must be accounted for in both precursor and product ions; stereoisomers are indistinguishable
+    by MS/MS and must be collapsed; mass spectra dominated by a single fragment carry
+    insufficient information to discriminate candidates.
+  objective: Maximize the number of spectra for which the correct compound is ranked
+    first (Top 1 rank) by combining multiple normalized evidence terms into a single
+    weighted score.
+  regime: High-throughput metabolomics and environmental screening with hundreds to
+    thousands of candidate structures per spectrum from databases containing millions
+    of compounds.
+  invariants: The molecular formula or exact precursor mass is conserved across all
+    candidates; the set of observed product-ion m/z values is fixed; normalized score
+    terms are bounded to [0, 1] and weights sum to 1.
 failed_attempts:
-- approach: In-silico fragmentation alone (MetFrag2010) using bond-dissociation fragment matching against
-    PubChem or ChemSpider
+- approach: In-silico fragmentation alone (MetFrag2010) using bond-dissociation fragment
+    matching against PubChem or ChemSpider
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Mass spectra dominated by one or a few fragments—such as a water loss—can be explained
-    by most candidates, meaning the spectrum simply does not contain enough information to distinguish
-    between them, and no refinement of the fragmentation algorithm alone can resolve this fundamental
-    ambiguity.
+  why_it_failed: Mass spectra dominated by one or a few fragments—such as a water
+    loss—can be explained by most candidates, meaning the spectrum simply does not
+    contain enough information to distinguish between them, and no refinement of the
+    fragmentation algorithm alone can resolve this fundamental ambiguity.
   span: s:008
-- approach: Candidate selection by molecular formula to narrow the search space before fragmentation scoring
+- approach: Candidate selection by molecular formula to narrow the search space before
+    fragmentation scoring
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Candidate selection by molecular formula risks discarding the correct candidate entirely
-    if the formula prediction is uncertain, making exact mass search more appropriate when multiple formulas
-    are possible.
+  why_it_failed: Candidate selection by molecular formula risks discarding the correct
+    candidate entirely if the formula prediction is uncertain, making exact mass search
+    more appropriate when multiple formulas are possible.
   span: s:008
-- approach: Scaling up database size (e.g., PubChem 2009 vs 2006) without adding orthogonal evidence
+- approach: Scaling up database size (e.g., PubChem 2009 vs 2006) without adding orthogonal
+    evidence
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The original MetFrag2010 achieved a median rank of only 8 with an average of 338 candidates
-    per compound on a 2006 PubChem version, degrading to 31.5 on a 2009 PubChem with more candidates,
-    showing that simply enlarging the candidate pool worsens ranking without additional discriminating
-    evidence.
+  why_it_failed: The original MetFrag2010 achieved a median rank of only 8 with an
+    average of 338 candidates per compound on a 2006 PubChem version, degrading to
+    31.5 on a 2009 PubChem with more candidates, showing that simply enlarging the
+    candidate pool worsens ranking without additional discriminating evidence.
   span: s:006
 operator_interface:
   requires:
   - A candidate set of size >= 2 generated from a retrieval database or prior filter
-  - At least two mutually orthogonal evidence sources whose score vectors are not perfectly rank-correlated
-  - Each evidence source must produce a scalar score per candidate that can be normalized to [0, 1] within
-    the candidate list
+  - At least two mutually orthogonal evidence sources whose score vectors are not
+    perfectly rank-correlated
+  - Each evidence source must produce a scalar score per candidate that can be normalized
+    to [0, 1] within the candidate list
   - A tunable weight vector (non-negative, summing to 1) over the evidence sources
   produces:
   - A single ranked candidate list ordered by fused weighted score
-  - A guarantee that any evidence source whose score vector is rank-uncorrelated with the dominant source
-    can shift the top-1 candidate away from the dominant source's sole preference
+  - A guarantee that any evidence source whose score vector is rank-uncorrelated with
+    the dominant source can shift the top-1 candidate away from the dominant source's
+    sole preference
   conflicts_with:
-  - When all evidence sources are rank-correlated (collinear score vectors), fusion provides no discrimination
-    gain over the single best source
+  - When all evidence sources are rank-correlated (collinear score vectors), fusion
+    provides no discrimination gain over the single best source
   - When the candidate set is size 1, normalization is undefined and fusion degenerates
-  - When one evidence source has near-zero variance across candidates, its normalized scores are noise-dominated
-    and inflate the effective weight of other sources
+  - When one evidence source has near-zero variance across candidates, its normalized
+    scores are noise-dominated and inflate the effective weight of other sources
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Multiple heterogeneous scalar evidence functions over a finite candidate set are each
-    normalized to a common [0,1] scale within the candidate list, then fused via a tunable convex-combination
-    weighted sum whose weights are selected by random sampling over the simplex, reducing a multi-source
-    identification problem to a single ranked ordering.
+  abstract_form: 'Multiple heterogeneous scalar evidence functions over a finite candidate
+    set are each normalized to a common [0,1] scale within the candidate list, then
+    fused via a tunable convex-combination weighted sum whose weights are selected
+    by random sampling over the simplex, reducing a multi-source identification problem
+    to a single ranked ordering.
 
     '
-  before_state: 'A finite candidate set C = {c_1, ..., c_n} retrieved from a database, with one or more
-    evidence functions f_k: C -> R (k = 1..K) each producing a raw score per candidate, but no principled
-    way to combine them into a single ranking. Each f_k alone is insufficient to reliably identify the
-    correct candidate.
+  before_state: 'A finite candidate set C = {c_1, ..., c_n} retrieved from a database,
+    with one or more evidence functions f_k: C -> R (k = 1..K) each producing a raw
+    score per candidate, but no principled way to combine them into a single ranking.
+    Each f_k alone is insufficient to reliably identify the correct candidate.
 
     '
-  obstacle: 'Any single evidence function f_k has structural blind spots: its score vector may be near-constant
-    or rank-degenerate over subsets of C (e.g., many candidates produce identical scores under f_k), making
-    it impossible to distinguish the correct candidate from its peers using f_k alone. No single source
-    provides enough discriminative power for reliable top-1 identification.
+  obstacle: 'Any single evidence function f_k has structural blind spots: its score
+    vector may be near-constant or rank-degenerate over subsets of C (e.g., many candidates
+    produce identical scores under f_k), making it impossible to distinguish the correct
+    candidate from its peers using f_k alone. No single source provides enough discriminative
+    power for reliable top-1 identification.
 
     '
-  transformation: '(1) Normalize each evidence function f_k over the candidate list to f_k''(c) = f_k(c)
-    / max_{c'' in C} f_k(c''), mapping all scores into [0,1] with the list maximum at 1. (2) Define a
-    weight vector w in the probability simplex Delta^K (w_k >= 0, sum w_k = 1). (3) Compute the fused
-    score S(c) = sum_k w_k * f_k''(c) for each candidate c in C. (4) Rank candidates by S(c) descending.
-    (5) Select w by random sampling over Delta^K (e.g., 1000 Dirichlet-like draws summing to 1) and evaluate
-    top-1 accuracy to identify the optimal weight configuration.
+  transformation: '(1) Normalize each evidence function f_k over the candidate list
+    to f_k''(c) = f_k(c) / max_{c'' in C} f_k(c''), mapping all scores into [0,1]
+    with the list maximum at 1. (2) Define a weight vector w in the probability simplex
+    Delta^K (w_k >= 0, sum w_k = 1). (3) Compute the fused score S(c) = sum_k w_k
+    * f_k''(c) for each candidate c in C. (4) Rank candidates by S(c) descending.
+    (5) Select w by random sampling over Delta^K (e.g., 1000 Dirichlet-like draws
+    summing to 1) and evaluate top-1 accuracy to identify the optimal weight configuration.
 
     '
-  invariant_exploited: 'Orthogonality of evidence sources: the score vectors of distinct evidence functions
-    are assumed to be rank-uncorrelated (or weakly correlated) over the candidate set, so that a convex
-    combination can compensate for any single source''s blind spots. The normalization to a common [0,1]
-    scale ensures that no source dominates purely by scale magnitude, making the weight vector the sole
+  invariant_exploited: 'Orthogonality of evidence sources: the score vectors of distinct
+    evidence functions are assumed to be rank-uncorrelated (or weakly correlated)
+    over the candidate set, so that a convex combination can compensate for any single
+    source''s blind spots. The normalization to a common [0,1] scale ensures that
+    no source dominates purely by scale magnitude, making the weight vector the sole
     degree of freedom for relative influence.
 
     '
-  cost_paid: '(1) Computational overhead of querying K external evidence sources per candidate (network
-    or database lookups for reference counts, retention-time predictions, substructure matches). (2) A
-    hyperparameter search over the K-dimensional simplex (sampled stochastically rather than solved analytically),
-    requiring evaluation of top-1 accuracy for each sampled weight vector. (3) Dependence on external
-    database coverage and quality: if a source''s database is stale or incomplete, its normalized scores
-    are systematically biased, and the fusion amplifies rather than corrects this bias.
+  cost_paid: '(1) Computational overhead of querying K external evidence sources per
+    candidate (network or database lookups for reference counts, retention-time predictions,
+    substructure matches). (2) A hyperparameter search over the K-dimensional simplex
+    (sampled stochastically rather than solved analytically), requiring evaluation
+    of top-1 accuracy for each sampled weight vector. (3) Dependence on external database
+    coverage and quality: if a source''s database is stale or incomplete, its normalized
+    scores are systematically biased, and the fusion amplifies rather than corrects
+    this bias.
 
     '
   preconditions:
-  - At least two evidence sources whose per-candidate score vectors are not perfectly rank-correlated
-    (non-collinear score vectors)
-  - Each evidence source must produce a well-defined scalar score for every candidate in the set (no missing
-    values after normalization)
-  - The candidate set must be finite and of size >= 2 for within-list normalization to be meaningful
-  - Weights must be non-negative and sum to 1 (convex combination) to preserve score interpretability
+  - At least two evidence sources whose per-candidate score vectors are not perfectly
+    rank-correlated (non-collinear score vectors)
+  - Each evidence source must produce a well-defined scalar score for every candidate
+    in the set (no missing values after normalization)
+  - The candidate set must be finite and of size >= 2 for within-list normalization
+    to be meaningful
+  - Weights must be non-negative and sum to 1 (convex combination) to preserve score
+    interpretability
   failure_modes:
-  - When all evidence sources are rank-correlated (collinear score vectors), the fused ranking is identical
-    to any single source's ranking, providing zero discrimination gain
-  - When the correct candidate has near-zero scores on all evidence sources (e.g., a novel compound absent
-    from reference databases), fusion cannot recover it regardless of weight tuning
-  - When one evidence source has near-zero variance across candidates, its normalized scores are dominated
-    by noise, effectively wasting its weight allocation and degrading the fused ranking relative to optimal
-    single-source performance
-  - When the candidate set is very large and dominated by structurally similar entries, normalization
-    compresses meaningful score differences into a narrow [0,1] sub-interval, reducing discriminative
-    power
+  - When all evidence sources are rank-correlated (collinear score vectors), the fused
+    ranking is identical to any single source's ranking, providing zero discrimination
+    gain
+  - When the correct candidate has near-zero scores on all evidence sources (e.g.,
+    a novel compound absent from reference databases), fusion cannot recover it regardless
+    of weight tuning
+  - When one evidence source has near-zero variance across candidates, its normalized
+    scores are dominated by noise, effectively wasting its weight allocation and degrading
+    the fused ranking relative to optimal single-source performance
+  - When the candidate set is very large and dominated by structurally similar entries,
+    normalization compresses meaningful score differences into a narrow [0,1] sub-interval,
+    reducing discriminative power
 sources:
 - id: PMC-4732001
   title: 'MetFrag relaunched: incorporating strategies beyond in silico fragmentation'
@@ -198,6 +218,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

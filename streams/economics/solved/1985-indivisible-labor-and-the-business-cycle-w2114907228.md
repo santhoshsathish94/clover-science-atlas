@@ -12,136 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 12e41cdb51906c93c457cc36d25f9ede43882efa173c17d87ba90bf858b61c52
-one_sentence_insight: Replacing each worker's hours choice with a probability of working makes aggregate
-  leisure linear, yielding infinite intertemporal substitution and large employment-driven hours fluctuations.
-the_trick: Each household chooses a probability α of working rather than hours directly, and a lottery
-  determines who actually works; this convexifies the consumption set so the representative agent's problem
-  becomes a standard concave dynamic program. The firm pays each worker for expected hours αh̄, which
-  simultaneously delivers full unemployment insurance and makes the representative agent's utility linear
-  in leisure—implying an infinite elasticity of substitution between leisure across periods regardless
-  of individual preferences.
-counterfactual: Without the lottery convexification, the consumption set is non-convex (each agent can
-  only work h̄ hours or zero), violating Debreu's Theorem 2 and making competitive equilibrium undefined.
-  The divisible-labor model that sidesteps this produces a hours-to-productivity variability ratio near
-  1, far below the U.S. data ratio of 1.4, failing to capture the dominant role of employment fluctuations.
+one_sentence_insight: Replacing each worker's hours choice with a probability of working
+  makes aggregate leisure linear, yielding infinite intertemporal substitution and
+  large employment-driven hours fluctuations.
+the_trick: Each household chooses a probability α of working rather than hours directly,
+  and a lottery determines who actually works; this convexifies the consumption set
+  so the representative agent's problem becomes a standard concave dynamic program.
+  The firm pays each worker for expected hours αh̄, which simultaneously delivers
+  full unemployment insurance and makes the representative agent's utility linear
+  in leisure—implying an infinite elasticity of substitution between leisure across
+  periods regardless of individual preferences.
+counterfactual: Without the lottery convexification, the consumption set is non-convex
+  (each agent can only work h̄ hours or zero), violating Debreu's Theorem 2 and making
+  competitive equilibrium undefined. The divisible-labor model that sidesteps this
+  produces a hours-to-productivity variability ratio near 1, far below the U.S. data
+  ratio of 1.4, failing to capture the dominant role of employment fluctuations.
 enabling_conditions:
-- Lottery mechanism convexifies the non-convex consumption set induced by indivisible labor
-- Firm pays expected hours αh̄ rather than actual hours, embedding full unemployment insurance
-- Representative agent's utility becomes linear in leisure, yielding infinite intertemporal elasticity
-  of substitution
+- Lottery mechanism convexifies the non-convex consumption set induced by indivisible
+  labor
+- Firm pays expected hours αh̄ rather than actual hours, embedding full unemployment
+  insurance
+- Representative agent's utility becomes linear in leisure, yielding infinite intertemporal
+  elasticity of substitution
 - Cobb-Douglas technology and log individual utility allow closed-form quadratic approximation
 problem_structure:
-  objects: A continuum of identical households on [0,1] choosing labor supply probability α, a Cobb-Douglas
-    production technology f(h,k,λ) = h·k^θ·λ^(1−θ), and a stochastic productivity process with persistence
-    γ.
-  unknown: The ratio of standard deviation of aggregate hours to standard deviation of productivity, and
-    the decomposition of aggregate hours variance into employment-driven versus hours-per-worker-driven
-    components.
-  constraints: Each worker faces a binary choice (work h̄ hours or zero), making the individual consumption
-    set non-convex; competitive equilibrium requires convexity (Debreu 1954 Theorem 2); the representative
-    agent's leisure elasticity must be reconciled with aggregate hours variability.
-  objective: Generate aggregate hours fluctuations large enough to match U.S. data (hours-to-productivity
-    ratio ≈ 1.4) and produce employment-driven variance dominance in aggregate hours.
-  regime: Quarterly U.S. post-war macroeconomic data; calibrated stochastic growth model with parameters
-    from Kydland and Prescott (1982); steady-state hours h̄ = 0.53, technology persistence γ = 0.95.
-  invariants: Cobb-Douglas factor shares (θ) are fixed; the lottery mechanism preserves the representative-agent
-    structure; the infinite elasticity of substitution is independent of the individual's leisure elasticity
-    parameter A.
+  objects: A continuum of identical households on [0,1] choosing labor supply probability
+    α, a Cobb-Douglas production technology f(h,k,λ) = h·k^θ·λ^(1−θ), and a stochastic
+    productivity process with persistence γ.
+  unknown: The ratio of standard deviation of aggregate hours to standard deviation
+    of productivity, and the decomposition of aggregate hours variance into employment-driven
+    versus hours-per-worker-driven components.
+  constraints: Each worker faces a binary choice (work h̄ hours or zero), making the
+    individual consumption set non-convex; competitive equilibrium requires convexity
+    (Debreu 1954 Theorem 2); the representative agent's leisure elasticity must be
+    reconciled with aggregate hours variability.
+  objective: Generate aggregate hours fluctuations large enough to match U.S. data
+    (hours-to-productivity ratio ≈ 1.4) and produce employment-driven variance dominance
+    in aggregate hours.
+  regime: Quarterly U.S. post-war macroeconomic data; calibrated stochastic growth
+    model with parameters from Kydland and Prescott (1982); steady-state hours h̄
+    = 0.53, technology persistence γ = 0.95.
+  invariants: Cobb-Douglas factor shares (θ) are fixed; the lottery mechanism preserves
+    the representative-agent structure; the infinite elasticity of substitution is
+    independent of the individual's leisure elasticity parameter A.
 failed_attempts:
-- approach: Divisible-labor real-business-cycle models (Kydland and Prescott 1982, Lucas 1977)
+- approach: Divisible-labor real-business-cycle models (Kydland and Prescott 1982,
+    Lucas 1977)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Assuming labor is continuously divisible ties the aggregate elasticity of substitution
-    between leisure across periods to the individual's elasticity, which cannot be made large enough to
-    generate hours variability exceeding productivity variability by the factor observed in U.S. data.
+  why_it_failed: Assuming labor is continuously divisible ties the aggregate elasticity
+    of substitution between leisure across periods to the individual's elasticity,
+    which cannot be made large enough to generate hours variability exceeding productivity
+    variability by the factor observed in U.S. data.
   span: s:016
 - approach: Non-time-separable utility as a patch (Kydland and Prescott 1982)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Introducing non-time-separable utility to make leisure across periods better substitutes
-    was a parametric patch on the same structural flaw—the aggregate elasticity remained tied to the individual's,
-    and no parameter choice could close the gap.
+  why_it_failed: Introducing non-time-separable utility to make leisure across periods
+    better substitutes was a parametric patch on the same structural flaw—the aggregate
+    elasticity remained tied to the individual's, and no parameter choice could close
+    the gap.
   span: s:015
 - approach: Direct modeling of indivisible labor without lotteries
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Modeling each agent as choosing between h̄ hours or zero makes the consumption possibilities
-    set non-convex, violating the convexity requirement of Debreu (1954) Theorem 2 for competitive equilibrium
-    support, so no closed-form solution exists even in principle.
+  why_it_failed: Modeling each agent as choosing between h̄ hours or zero makes the
+    consumption possibilities set non-convex, violating the convexity requirement
+    of Debreu (1954) Theorem 2 for competitive equilibrium support, so no closed-form
+    solution exists even in principle.
   span: s:008
 operator_interface:
   requires:
-  - A discrete choice variable (binary or finite-state) whose direct continuous relaxation yields a non-convex
-    feasible set
-  - A representative-agent or continuum limit where individual lotteries can be aggregated into a single
-    effective utility function
-  - A contractible or observable probability parameter so that the lottery equilibrium is well-defined
+  - A discrete choice variable (binary or finite-state) whose direct continuous relaxation
+    yields a non-convex feasible set
+  - A representative-agent or continuum limit where individual lotteries can be aggregated
+    into a single effective utility function
+  - A contractible or observable probability parameter so that the lottery equilibrium
+    is well-defined
   produces:
   - A convexified feasible set admitting concave-program solution methods
-  - An effective aggregate utility function whose curvature (or linearity) in the relevant variable is
-    structurally decoupled from the individual-level curvature
+  - An effective aggregate utility function whose curvature (or linearity) in the
+    relevant variable is structurally decoupled from the individual-level curvature
   conflicts_with:
-  - When the discrete choice variable depends on unobservable effort or action, inducing moral hazard
-    that breaks the lottery-equilibrium equivalence
-  - When heterogeneity across agents is essential and the representative-agent aggregation washes out
-    the very distributional structure the model aims to capture
+  - When the discrete choice variable depends on unobservable effort or action, inducing
+    moral hazard that breaks the lottery-equilibrium equivalence
+  - When heterogeneity across agents is essential and the representative-agent aggregation
+    washes out the very distributional structure the model aims to capture
 operator_card:
   operator_class: set_valued_or_filippov_relaxation
-  abstract_form: 'Replace a discrete (binary) choice variable with its probabilistic relaxation, convexifying
-    the feasible set so that the aggregate problem becomes a concave program, while the lottery structure
-    simultaneously endows the representative agent''s effective objective with altered curvature relative
-    to the individual-level objective.
+  abstract_form: 'Replace a discrete (binary) choice variable with its probabilistic
+    relaxation, convexifying the feasible set so that the aggregate problem becomes
+    a concave program, while the lottery structure simultaneously endows the representative
+    agent''s effective objective with altered curvature relative to the individual-level
+    objective.
 
     '
-  before_state: 'A dynamic optimization problem over a continuum of identical agents, each facing a discrete
-    (work-or-not) choice. The individual feasible set is non-convex (two isolated consumption points),
-    and the aggregate elasticity of substitution between the relevant variable across periods is pinned
-    to the individual-level elasticity.
+  before_state: 'A dynamic optimization problem over a continuum of identical agents,
+    each facing a discrete (work-or-not) choice. The individual feasible set is non-convex
+    (two isolated consumption points), and the aggregate elasticity of substitution
+    between the relevant variable across periods is pinned to the individual-level
+    elasticity.
 
     '
-  obstacle: 'The non-convexity of the individual feasible set violates the convexity condition required
-    for competitive equilibrium existence (Debreu 1954, Thm 2), blocking application of standard concave-programming
-    and dynamic-programming solution methods. Simultaneously, the aggregate elasticity of substitution
-    cannot exceed the individual''s, preventing the model from matching observed variability ratios.
+  obstacle: 'The non-convexity of the individual feasible set violates the convexity
+    condition required for competitive equilibrium existence (Debreu 1954, Thm 2),
+    blocking application of standard concave-programming and dynamic-programming solution
+    methods. Simultaneously, the aggregate elasticity of substitution cannot exceed
+    the individual''s, preventing the model from matching observed variability ratios.
 
     '
-  transformation: 'Introduce a lottery over the discrete choice: each agent selects a probability α ∈
-    [0,1] of being in the "active" state. The feasible set in α becomes convex (an interval). Aggregate
-    per-capita quantities become expectations over the lottery. The representative agent''s effective
-    utility is the expectation of individual utility over the lottery outcome, which—when substituted
-    back in terms of aggregate leisure—yields a utility function linear in the aggregate variable, regardless
-    of the individual''s curvature.
+  transformation: 'Introduce a lottery over the discrete choice: each agent selects
+    a probability α ∈ [0,1] of being in the "active" state. The feasible set in α
+    becomes convex (an interval). Aggregate per-capita quantities become expectations
+    over the lottery. The representative agent''s effective utility is the expectation
+    of individual utility over the lottery outcome, which—when substituted back in
+    terms of aggregate leisure—yields a utility function linear in the aggregate variable,
+    regardless of the individual''s curvature.
 
     '
-  invariant_exploited: 'Linearity of expectation: the expected utility over a lottery is a convex combination
-    of endpoint utilities, so the aggregate objective inherits the convex hull of the individual feasible
-    set. The key algebraic identity is that substituting α = (1 − l)/h̄ into the expected leisure utility
-    A[α log(1 − h̄) + (1 − α) log 1] yields a term linear in aggregate leisure l with slope B = −A log(1
-    − h̄)/h̄, making the marginal utility of leisure constant (infinite elasticity of substitution).
+  invariant_exploited: 'Linearity of expectation: the expected utility over a lottery
+    is a convex combination of endpoint utilities, so the aggregate objective inherits
+    the convex hull of the individual feasible set. The key algebraic identity is
+    that substituting α = (1 − l)/h̄ into the expected leisure utility A[α log(1 −
+    h̄) + (1 − α) log 1] yields a term linear in aggregate leisure l with slope B
+    = −A log(1 − h̄)/h̄, making the marginal utility of leisure constant (infinite
+    elasticity of substitution).
 
     '
-  cost_paid: 'The lottery mechanism implicitly provides full insurance against the discrete outcome, which
-    is an equilibrium outcome only when the probability α is observable and contractible. If α depends
-    on unobservable effort, moral hazard breaks the equivalence. Additionally, the infinite elasticity
-    of substitution is a strong structural prediction that may over-generate variability (model ratio
+  cost_paid: 'The lottery mechanism implicitly provides full insurance against the
+    discrete outcome, which is an equilibrium outcome only when the probability α
+    is observable and contractible. If α depends on unobservable effort, moral hazard
+    breaks the equivalence. Additionally, the infinite elasticity of substitution
+    is a strong structural prediction that may over-generate variability (model ratio
     2.7 vs. data ratio 1.4).
 
     '
   preconditions:
-  - The discrete choice must be binary or finitely supported so that the lottery convexification is exact
-    (not an approximation).
-  - A continuum or large-population limit must exist so that the law of large numbers makes aggregate
-    quantities deterministic given α.
-  - The probability α must be contractible (observable and enforceable) to sustain the lottery equilibrium
-    without moral hazard.
+  - The discrete choice must be binary or finitely supported so that the lottery convexification
+    is exact (not an approximation).
+  - A continuum or large-population limit must exist so that the law of large numbers
+    makes aggregate quantities deterministic given α.
+  - The probability α must be contractible (observable and enforceable) to sustain
+    the lottery equilibrium without moral hazard.
   failure_modes:
-  - If the discrete choice variable is endogenous to unobservable effort, the lottery-equilibrium equivalence
-    fails due to moral hazard.
-  - If agent heterogeneity is essential (e.g., different h̄ or different utility curvatures), the representative-agent
-    aggregation may not preserve the convexification or the altered elasticity.
-  - The infinite elasticity of substitution is a knife-edge property; any perturbation that breaks linearity
-    in the aggregate variable (e.g., adding a nonlinear disutility of being unemployed) restores finite
-    elasticity and may collapse the variability amplification.
+  - If the discrete choice variable is endogenous to unobservable effort, the lottery-equilibrium
+    equivalence fails due to moral hazard.
+  - If agent heterogeneity is essential (e.g., different h̄ or different utility curvatures),
+    the representative-agent aggregation may not preserve the convexification or the
+    altered elasticity.
+  - The infinite elasticity of substitution is a knife-edge property; any perturbation
+    that breaks linearity in the aggregate variable (e.g., adding a nonlinear disutility
+    of being unemployed) restores finite elasticity and may collapse the variability
+    amplification.
 sources:
 - id: W2114907228
   title: Indivisible labor and the business cycle
@@ -186,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

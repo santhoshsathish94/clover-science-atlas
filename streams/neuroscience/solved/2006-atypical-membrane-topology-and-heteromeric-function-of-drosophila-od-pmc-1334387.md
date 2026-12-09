@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-1334387
 kind: solved_problem
-title: Atypical Membrane Topology and Heteromeric Function of Drosophila Odorant Receptors In Vivo
+title: Atypical Membrane Topology and Heteromeric Function of Drosophila Odorant Receptors
+  In Vivo
 year: 2006
 streams:
 - neuroscience
@@ -12,164 +13,184 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 067595ea11cd38a93e04eb7304a83e204ed49164d19fdade56bcf9f78efd5401
-one_sentence_insight: The functional insect odorant receptor is a heteromeric OR–OR83b complex, where
-  OR83b is an obligate co-receptor that routes conventional ORs to sensory cilia and enables odor signal
-  transduction in vivo.
-the_trick: 'OR83b heterodimerizes with conventional ORs early in the endomembrane system, and this physical
-  association is the sole requirement for trafficking ORs out of the ER and into sensory cilia — no other
-  neuron-type-specific factors are needed. By co-expressing ORs with OR83b in non-olfactory neurons (Gr21a
-  CO2-responsive and mechanosensory neurons), the authors proved sufficiency: any OR paired with OR83b
-  reaches cilia and evokes ligand-specific calcium responses, reconstituting a functional odor detection
-  module de novo.'
-counterfactual: Without OR83b, conventional ORs are retained in the ER and progressively degraded, never
-  reaching the cilia where odor transduction occurs, which abolishes odor-evoked responses in vivo despite
-  normal OSN morphology. Temporal removal of OR83b in adults causes progressive loss of ORs from cilia
-  within 3–9 days, confirming continuous rather than developmental dependence.
+one_sentence_insight: The functional insect odorant receptor is a heteromeric OR–OR83b
+  complex, where OR83b is an obligate co-receptor that routes conventional ORs to
+  sensory cilia and enables odor signal transduction in vivo.
+the_trick: 'OR83b heterodimerizes with conventional ORs early in the endomembrane
+  system, and this physical association is the sole requirement for trafficking ORs
+  out of the ER and into sensory cilia — no other neuron-type-specific factors are
+  needed. By co-expressing ORs with OR83b in non-olfactory neurons (Gr21a CO2-responsive
+  and mechanosensory neurons), the authors proved sufficiency: any OR paired with
+  OR83b reaches cilia and evokes ligand-specific calcium responses, reconstituting
+  a functional odor detection module de novo.'
+counterfactual: Without OR83b, conventional ORs are retained in the ER and progressively
+  degraded, never reaching the cilia where odor transduction occurs, which abolishes
+  odor-evoked responses in vivo despite normal OSN morphology. Temporal removal of
+  OR83b in adults causes progressive loss of ORs from cilia within 3–9 days, confirming
+  continuous rather than developmental dependence.
 enabling_conditions:
 - Or83b null mutant background allowing immunostaining of mislocalized ORs
-- TARGET system (temperature-sensitive Gal80ts) for temporal and spatial control of OR83b expression in
-  specific OSN populations
-- Ectopic co-expression platform in non-olfactory neurons (Gr21a CO2-responsive and mechanosensory) to
-  test sufficiency of OR83b for OR trafficking
-- Protein-fragment complementation assay (PCA) with YFP fragments to confirm heteromeric complex formation
-  in living cilia
-- Calcium imaging readout to verify functional odorant responses in reconstituted neurons
+- TARGET system (temperature-sensitive Gal80ts) for temporal and spatial control of
+  OR83b expression in specific OSN populations
+- Ectopic co-expression platform in non-olfactory neurons (Gr21a CO2-responsive and
+  mechanosensory) to test sufficiency of OR83b for OR trafficking
+- Protein-fragment complementation assay (PCA) with YFP fragments to confirm heteromeric
+  complex formation in living cilia
+- Calcium imaging readout to verify functional odorant responses in reconstituted
+  neurons
 problem_structure:
-  objects: Two protein species — a conventional odorant receptor (OR) and a conserved co-receptor (OR83b)
-    — each with inverted membrane topology relative to vertebrate chemosensory receptors (N-termini and
-    conserved loops cytoplasmic). These proteins exist within olfactory sensory neurons (OSNs) and must
-    traffic through the endomembrane system to reach sensory cilia.
-  unknown: 'The molecular mechanism by which OR83b enables OR function in vivo: whether it acts as a folding
-    chaperone, a trafficking escort, a ciliary co-receptor, or some combination. Also unknown is the actual
-    membrane topology and signaling cascade of insect ORs.'
-  constraints: OR83b is co-expressed with conventional ORs in only 70–80% of antennal OSNs, complicating
-    loss-of-function interpretation. OR83b is absent from gustatory receptor neurons (Gr21a ab1C neurons),
-    which traffic their GRs via an OR83b-independent pathway. OR83b is partially destabilized without
-    a conventional OR partner, indicating reciprocal but asymmetric dependency. ER retention phenotype
-    is only partially penetrant (<20% of OSNs show KDEL accumulations).
-  objective: Determine whether OR83b is necessary and sufficient for OR ciliary localization and function,
-    identify the membrane topology of insect ORs, and establish whether OR–OR83b heteromeric complexes
-    form and function in living animals.
-  regime: In vivo Drosophila melanogaster olfactory system; single-neuron resolution within antennal OSNs;
-    temporal manipulation across adult aging (10-day-old flies); heterologous reconstitution in non-olfactory
-    sensory neurons.
-  invariants: OSN morphology (dendrite and cilium structure) is normal in Or83b null mutants regardless
-    of OR mislocalization. OR83b self-traffics to cilia independently of any conventional OR partner.
-    The ligand specificity of an OR is preserved when co-expressed with OR83b in a heterologous neuron
-    type — pharmacology travels with the OR, not the neuron context.
+  objects: Two protein species — a conventional odorant receptor (OR) and a conserved
+    co-receptor (OR83b) — each with inverted membrane topology relative to vertebrate
+    chemosensory receptors (N-termini and conserved loops cytoplasmic). These proteins
+    exist within olfactory sensory neurons (OSNs) and must traffic through the endomembrane
+    system to reach sensory cilia.
+  unknown: 'The molecular mechanism by which OR83b enables OR function in vivo: whether
+    it acts as a folding chaperone, a trafficking escort, a ciliary co-receptor, or
+    some combination. Also unknown is the actual membrane topology and signaling cascade
+    of insect ORs.'
+  constraints: OR83b is co-expressed with conventional ORs in only 70–80% of antennal
+    OSNs, complicating loss-of-function interpretation. OR83b is absent from gustatory
+    receptor neurons (Gr21a ab1C neurons), which traffic their GRs via an OR83b-independent
+    pathway. OR83b is partially destabilized without a conventional OR partner, indicating
+    reciprocal but asymmetric dependency. ER retention phenotype is only partially
+    penetrant (<20% of OSNs show KDEL accumulations).
+  objective: Determine whether OR83b is necessary and sufficient for OR ciliary localization
+    and function, identify the membrane topology of insect ORs, and establish whether
+    OR–OR83b heteromeric complexes form and function in living animals.
+  regime: In vivo Drosophila melanogaster olfactory system; single-neuron resolution
+    within antennal OSNs; temporal manipulation across adult aging (10-day-old flies);
+    heterologous reconstitution in non-olfactory sensory neurons.
+  invariants: OSN morphology (dendrite and cilium structure) is normal in Or83b null
+    mutants regardless of OR mislocalization. OR83b self-traffics to cilia independently
+    of any conventional OR partner. The ligand specificity of an OR is preserved when
+    co-expressed with OR83b in a heterologous neuron type — pharmacology travels with
+    the OR, not the neuron context.
 failed_attempts:
-- approach: Heterologous expression of ORs in cultured cells without OR83b, measuring small ligand-specific
-    odor responses
+- approach: Heterologous expression of ORs in cultured cells without OR83b, measuring
+    small ligand-specific odor responses
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Heterologous expression systems showed that ORs produce only small, ligand-specific odor
-    responses without OR83b, but functionality of OR–OR83b heteromeric complexes was never demonstrated
-    in any system, leaving the physiological role of the complex completely unresolved.
+  why_it_failed: Heterologous expression systems showed that ORs produce only small,
+    ligand-specific odor responses without OR83b, but functionality of OR–OR83b heteromeric
+    complexes was never demonstrated in any system, leaving the physiological role
+    of the complex completely unresolved.
   span: s:006
-- approach: BRET (bioluminescence resonance energy transfer) showing OR–OR83b heteromer formation in cultured
-    cells
+- approach: BRET (bioluminescence resonance energy transfer) showing OR–OR83b heteromer
+    formation in cultured cells
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: BRET confirmed that OR and OR83b physically interact in cultured cells, but heteromer
-    formation was never linked to any functional output — no evidence existed that these complexes were
-    functional in living animals or that they reached the correct subcellular location.
+  why_it_failed: BRET confirmed that OR and OR83b physically interact in cultured
+    cells, but heteromer formation was never linked to any functional output — no
+    evidence existed that these complexes were functional in living animals or that
+    they reached the correct subcellular location.
   span: s:006
-- approach: Assuming insect ORs are GPCRs based on predicted seven-transmembrane topology and modeling
-    signaling through Gα_olf
+- approach: Assuming insect ORs are GPCRs based on predicted seven-transmembrane topology
+    and modeling signaling through Gα_olf
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The assumption that insect ORs were GPCRs (like vertebrate rhodopsin-like receptors)
-    prevented researchers from considering radically different membrane topology — insect ORs actually
-    have inverted topology with N-termini and conserved loops in the cytoplasm — and from exploring non-G-protein
-    signaling mechanisms.
+  why_it_failed: The assumption that insect ORs were GPCRs (like vertebrate rhodopsin-like
+    receptors) prevented researchers from considering radically different membrane
+    topology — insect ORs actually have inverted topology with N-termini and conserved
+    loops in the cytoplasm — and from exploring non-G-protein signaling mechanisms.
   span: s:005
-- approach: Loss-of-function phenotyping of Or83b mutants without temporal or spatial resolution of OR83b
-    expression
+- approach: Loss-of-function phenotyping of Or83b mutants without temporal or spatial
+    resolution of OR83b expression
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without tools to manipulate OR83b expression temporally and spatially in specific OSN
-    populations, it was impossible to distinguish whether OR83b's role was developmental (cilia morphogenesis),
-    trafficking-related (ER exit), or functional (ciliary co-receptor), and the heterogeneous co-expression
-    of OR83b across OSN subtypes (70–80%) further confounded interpretation of loss-of-function phenotypes.
+  why_it_failed: Without tools to manipulate OR83b expression temporally and spatially
+    in specific OSN populations, it was impossible to distinguish whether OR83b's
+    role was developmental (cilia morphogenesis), trafficking-related (ER exit), or
+    functional (ciliary co-receptor), and the heterogeneous co-expression of OR83b
+    across OSN subtypes (70–80%) further confounded interpretation of loss-of-function
+    phenotypes.
   span: s:007
 operator_interface:
   requires:
-  - A target component that is structurally stable but cannot reach its functional site without a specific
-    obligate partner
-  - A controllable perturbation system enabling temporal and spatial modulation of the obligate partner's
-    expression
-  - A readout capable of distinguishing localization failure from functional failure (e.g., site-specific
-    vs. whole-cell signal)
+  - A target component that is structurally stable but cannot reach its functional
+    site without a specific obligate partner
+  - A controllable perturbation system enabling temporal and spatial modulation of
+    the obligate partner's expression
+  - A readout capable of distinguishing localization failure from functional failure
+    (e.g., site-specific vs. whole-cell signal)
   produces:
-  - Boolean necessity-and-sufficiency proof that the obligate partner is the sole gatekeeper for site
-    localization
-  - Reconstitution of functional output at the target site in a novel cellular context via ectopic partner
-    co-expression
-  - Temporal resolution of whether the partner's role is developmental or continuously required
+  - Boolean necessity-and-sufficiency proof that the obligate partner is the sole
+    gatekeeper for site localization
+  - Reconstitution of functional output at the target site in a novel cellular context
+    via ectopic partner co-expression
+  - Temporal resolution of whether the partner's role is developmental or continuously
+    required
   conflicts_with:
-  - Obligate partner is not expressed in all target-cell subtypes, yielding incomplete penetrance
-  - A second, non-canonical trafficking route partially compensates, confounding loss-of-function interpretation
-  - Obligate partner exhibits reciprocal destabilization, making single-knockout phenotypes asymmetric
-    and harder to interpret
+  - Obligate partner is not expressed in all target-cell subtypes, yielding incomplete
+    penetrance
+  - A second, non-canonical trafficking route partially compensates, confounding loss-of-function
+    interpretation
+  - Obligate partner exhibits reciprocal destabilization, making single-knockout phenotypes
+    asymmetric and harder to interpret
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A necessary-and-sufficient Boolean dependency is established between a stable-but-mislocalized
-    component and an obligate partner by temporally controlled perturbation, ectopic reconstitution in
-    a novel context, and site-specific localization readout, proving the partner is the sole gatekeeper
-    for functional-site delivery.
+  abstract_form: 'A necessary-and-sufficient Boolean dependency is established between
+    a stable-but-mislocalized component and an obligate partner by temporally controlled
+    perturbation, ectopic reconstitution in a novel context, and site-specific localization
+    readout, proving the partner is the sole gatekeeper for functional-site delivery.
 
     '
-  before_state: 'A target component is expressed but retained in a pre-functional compartment (e.g., ER)
-    due to absence of a specific obligate partner; the component is structurally competent but cannot
-    reach its functional site, and the partner''s role (developmental vs. ongoing, chaperone vs. trafficking
-    vs. co-receptor) is undifferentiated.
+  before_state: 'A target component is expressed but retained in a pre-functional
+    compartment (e.g., ER) due to absence of a specific obligate partner; the component
+    is structurally competent but cannot reach its functional site, and the partner''s
+    role (developmental vs. ongoing, chaperone vs. trafficking vs. co-receptor) is
+    undifferentiated.
 
     '
-  obstacle: 'The target component cannot reach its functional site without a specific obligate partner,
-    and prior in vitro assays cannot distinguish whether the partner acts as a folding chaperone, a trafficking
-    escort, or a functional co-receptor at the destination site; heterogeneous partner expression across
-    cell subtypes further confounds loss-of-function phenotypes.
+  obstacle: 'The target component cannot reach its functional site without a specific
+    obligate partner, and prior in vitro assays cannot distinguish whether the partner
+    acts as a folding chaperone, a trafficking escort, or a functional co-receptor
+    at the destination site; heterogeneous partner expression across cell subtypes
+    further confounds loss-of-function phenotypes.
 
     '
-  transformation: 'Three-step perturbation cascade: (1) null-mutant immunostaining to confirm mislocalization
-    and identify the retention compartment; (2) temperature-sensitive temporal control to switch partner
-    expression on/off in adults, separating developmental from ongoing requirements; (3) ectopic co-expression
-    of partner in a cell type that normally lacks both components, testing sufficiency and reconstituting
-    site-specific functional output.
+  transformation: 'Three-step perturbation cascade: (1) null-mutant immunostaining
+    to confirm mislocalization and identify the retention compartment; (2) temperature-sensitive
+    temporal control to switch partner expression on/off in adults, separating developmental
+    from ongoing requirements; (3) ectopic co-expression of partner in a cell type
+    that normally lacks both components, testing sufficiency and reconstituting site-specific
+    functional output.
 
     '
-  invariant_exploited: 'Obligate heteromeric assembly: the target component and partner form a stable
-    physical complex via direct cytoplasmic-domain interaction, making the partner a necessary and sufficient
-    Boolean gate for exit from the retention compartment — no other parallel trafficking factor is required.
+  invariant_exploited: 'Obligate heteromeric assembly: the target component and partner
+    form a stable physical complex via direct cytoplasmic-domain interaction, making
+    the partner a necessary and sufficient Boolean gate for exit from the retention
+    compartment — no other parallel trafficking factor is required.
 
     '
-  cost_paid: 'Requires a controllable temporal perturbation system (e.g., temperature-sensitive repressor)
-    and a heterologous cell type permissive to ectopic reconstitution; incomplete partner penetrance across
-    subtypes (70–80%) means some cell populations remain unrescued; reciprocal destabilization of the
-    partner in the absence of the target introduces asymmetric dependency that complicates single-knockout
-    interpretation.
+  cost_paid: 'Requires a controllable temporal perturbation system (e.g., temperature-sensitive
+    repressor) and a heterologous cell type permissive to ectopic reconstitution;
+    incomplete partner penetrance across subtypes (70–80%) means some cell populations
+    remain unrescued; reciprocal destabilization of the partner in the absence of
+    the target introduces asymmetric dependency that complicates single-knockout interpretation.
 
     '
   preconditions:
-  - The obligate partner must form a direct physical complex with the target component (not merely co-exist
-    in the same compartment)
-  - A controllable temporal system must exist to switch partner expression on/off post-developmentally
-  - A permissive heterologous cell type must exist that lacks endogenous partner and target but supports
-    their expression and site-specific readout
-  - The retention compartment must be distinguishable from the functional site by spatially resolved imaging
-    or localization assay
+  - The obligate partner must form a direct physical complex with the target component
+    (not merely co-exist in the same compartment)
+  - A controllable temporal system must exist to switch partner expression on/off
+    post-developmentally
+  - A permissive heterologous cell type must exist that lacks endogenous partner and
+    target but supports their expression and site-specific readout
+  - The retention compartment must be distinguishable from the functional site by
+    spatially resolved imaging or localization assay
   failure_modes:
-  - Obligate partner is not expressed in all target-cell subtypes, yielding incomplete rescue and ambiguous
-    population-level phenotypes
-  - A secondary, partially penetrant trafficking route exists that partially compensates for partner loss,
-    masking the obligate dependency
-  - Partner and target exhibit reciprocal destabilization, so single-knockout phenotypes reflect bidirectional
-    instability rather than a clean unidirectional gate
-  - Ectopic reconstitution in a novel cell type fails because the novel context lacks a downstream signaling
-    component required for functional output at the site
+  - Obligate partner is not expressed in all target-cell subtypes, yielding incomplete
+    rescue and ambiguous population-level phenotypes
+  - A secondary, partially penetrant trafficking route exists that partially compensates
+    for partner loss, masking the obligate dependency
+  - Partner and target exhibit reciprocal destabilization, so single-knockout phenotypes
+    reflect bidirectional instability rather than a clean unidirectional gate
+  - Ectopic reconstitution in a novel cell type fails because the novel context lacks
+    a downstream signaling component required for functional output at the site
 sources:
 - id: PMC-1334387
-  title: Atypical Membrane Topology and Heteromeric Function of Drosophila Odorant Receptors In Vivo
+  title: Atypical Membrane Topology and Heteromeric Function of Drosophila Odorant
+    Receptors In Vivo
   url: https://doi.org/10.1371/journal.pbio.0040020
 solves:
 - P-atypical-membrane-topology-and-heteromeric-function-of-d
@@ -209,6 +230,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

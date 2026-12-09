@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1105.5827
 kind: solved_problem
-title: A Phenomenological Model for the Quantum Capacitance of Monolayer and Bilayer Graphene Devices
+title: A Phenomenological Model for the Quantum Capacitance of Monolayer and Bilayer
+  Graphene Devices
 year: 2011
 streams:
 - materials
@@ -12,143 +13,160 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: fa564724b46f6d990cd4a4e53051fc9a32934c330c180d7cadfd9b68ae5ad323
-one_sentence_insight: Smearing graphene's ideal density of states with a single Gaussian broadening parameter
-  reproduces the finite minimum quantum capacitance observed at the Dirac point in both monolayer and
-  bilayer devices.
-the_trick: Instead of solving a full self-consistent disorder problem for electron-hole puddles, the model
-  convolves the ideal density of states with a Gaussian of width Γ, turning sharp band-structure features
-  into smooth ones. This yields closed-form expressions—via the error function—for both monolayer and
-  bilayer graphene, where setting the interlayer coupling γ₁ to zero recovers the monolayer limit from
-  the bilayer formula. The single parameter Γ, ranging from 15 to 75 meV, captures carrier density fluctuations
-  consistent with puddle physics on SiO₂ substrates.
-counterfactual: Without Gaussian broadening, the ideal monolayer density of states vanishes linearly at
-  the Dirac point, predicting zero quantum capacitance there—a result flatly contradicted by experiments
-  showing a finite minimum capacitance. Clean-band models also cannot reproduce the temperature dependence
-  or the rounded minimum regime observed in gated graphene devices.
+one_sentence_insight: Smearing graphene's ideal density of states with a single Gaussian
+  broadening parameter reproduces the finite minimum quantum capacitance observed
+  at the Dirac point in both monolayer and bilayer devices.
+the_trick: Instead of solving a full self-consistent disorder problem for electron-hole
+  puddles, the model convolves the ideal density of states with a Gaussian of width
+  Γ, turning sharp band-structure features into smooth ones. This yields closed-form
+  expressions—via the error function—for both monolayer and bilayer graphene, where
+  setting the interlayer coupling γ₁ to zero recovers the monolayer limit from the
+  bilayer formula. The single parameter Γ, ranging from 15 to 75 meV, captures carrier
+  density fluctuations consistent with puddle physics on SiO₂ substrates.
+counterfactual: Without Gaussian broadening, the ideal monolayer density of states
+  vanishes linearly at the Dirac point, predicting zero quantum capacitance there—a
+  result flatly contradicted by experiments showing a finite minimum capacitance.
+  Clean-band models also cannot reproduce the temperature dependence or the rounded
+  minimum regime observed in gated graphene devices.
 enabling_conditions:
-- Charged impurities on the substrate create electron-hole puddles whose net effect on the density of
-  states can be approximated as Gaussian broadening rather than requiring full self-consistent disorder
-  treatment.
-- The electrostatic potential remains position-independent so that the quantum capacitance relation C_Q
-  = e² ∂n/∂E_F holds in its standard thermodynamic form.
-- The interlayer coupling γ₁ in bilayer graphene provides a natural energy scale (0.39 eV) that unifies
-  monolayer and bilayer DOS into a single parametric family, with γ₁ = 0 recovering monolayer.
+- Charged impurities on the substrate create electron-hole puddles whose net effect
+  on the density of states can be approximated as Gaussian broadening rather than
+  requiring full self-consistent disorder treatment.
+- The electrostatic potential remains position-independent so that the quantum capacitance
+  relation C_Q = e² ∂n/∂E_F holds in its standard thermodynamic form.
+- The interlayer coupling γ₁ in bilayer graphene provides a natural energy scale (0.39
+  eV) that unifies monolayer and bilayer DOS into a single parametric family, with
+  γ₁ = 0 recovering monolayer.
 problem_structure:
-  objects: Ideal band dispersions (linear for monolayer, quadratic-to-linear for bilayer), density of
-    states functions, Fermi-Dirac distribution, gate voltage as tuning knob, Gaussian broadening kernel
-    of width Γ.
-  unknown: The quantum capacitance C_Q as a function of Fermi energy E_F and temperature T, including
-    its minimum value at the Dirac point and its temperature dependence.
-  constraints: The density of states must vanish at the Dirac point for the ideal (clean) band structure,
-    forcing any finite minimum capacitance to come from disorder or lifetime broadening. Spin and valley
-    degeneracy factors (4-fold) are fixed by the honeycomb lattice symmetry. The model assumes position-independent
-    electrostatic potential.
-  objective: Reproduce qualitatively the experimentally observed finite minimum quantum capacitance at
-    the Dirac point, its increase with broadening, the rounded minimum regime, linear far-from-Dirac-point
-    behavior, and electron-hole symmetry.
-  regime: Two-dimensional massless (monolayer) and massive (bilayer) fermions near charge neutrality,
-    at experimentally accessible temperatures and carrier densities induced by gate voltages on SiO₂ substrates.
-  invariants: Electron-hole symmetry of C_Q(E_F) about the Dirac point. The spin-valley degeneracy factor
-    of 4. The linear far-from-Dirac-point slope of C_Q set by the bare density of states, independent
-    of Γ.
+  objects: Ideal band dispersions (linear for monolayer, quadratic-to-linear for bilayer),
+    density of states functions, Fermi-Dirac distribution, gate voltage as tuning
+    knob, Gaussian broadening kernel of width Γ.
+  unknown: The quantum capacitance C_Q as a function of Fermi energy E_F and temperature
+    T, including its minimum value at the Dirac point and its temperature dependence.
+  constraints: The density of states must vanish at the Dirac point for the ideal
+    (clean) band structure, forcing any finite minimum capacitance to come from disorder
+    or lifetime broadening. Spin and valley degeneracy factors (4-fold) are fixed
+    by the honeycomb lattice symmetry. The model assumes position-independent electrostatic
+    potential.
+  objective: Reproduce qualitatively the experimentally observed finite minimum quantum
+    capacitance at the Dirac point, its increase with broadening, the rounded minimum
+    regime, linear far-from-Dirac-point behavior, and electron-hole symmetry.
+  regime: Two-dimensional massless (monolayer) and massive (bilayer) fermions near
+    charge neutrality, at experimentally accessible temperatures and carrier densities
+    induced by gate voltages on SiO₂ substrates.
+  invariants: Electron-hole symmetry of C_Q(E_F) about the Dirac point. The spin-valley
+    degeneracy factor of 4. The linear far-from-Dirac-point slope of C_Q set by the
+    bare density of states, independent of Γ.
 failed_attempts:
 - approach: Ideal clean-band density of states for monolayer graphene
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The ideal monolayer density of states vanishes linearly at the Dirac point because the
-    conical conduction and valence bands touch, predicting exactly zero quantum capacitance at charge
-    neutrality, which contradicts experiments consistently observing a finite minimum capacitance.
+  why_it_failed: The ideal monolayer density of states vanishes linearly at the Dirac
+    point because the conical conduction and valence bands touch, predicting exactly
+    zero quantum capacitance at charge neutrality, which contradicts experiments consistently
+    observing a finite minimum capacitance.
   span: s:003
 - approach: Ideal quadratic-band density of states for bilayer graphene
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The ideal bilayer band structure is quadratic at small momenta, implying a constant density
-    of states near the Dirac point, but experimental data revealed a hyperbolic and asymmetric band structure
-    without the constant DOS expected for a quadratic dispersion, breaking the clean-band prediction.
+  why_it_failed: The ideal bilayer band structure is quadratic at small momenta, implying
+    a constant density of states near the Dirac point, but experimental data revealed
+    a hyperbolic and asymmetric band structure without the constant DOS expected for
+    a quadratic dispersion, breaking the clean-band prediction.
   span: s:007
 - approach: Clean-band models ignoring electron-hole puddles
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Clean-band models ignored electron-hole puddles induced by charged impurities on substrates,
-    which create inhomogeneous carrier density variations over tens of nanometers; without accounting
-    for these puddles or finite lifetime broadening, no model could reproduce the experimentally observed
-    finite minimum capacitance or its temperature dependence.
+  why_it_failed: Clean-band models ignored electron-hole puddles induced by charged
+    impurities on substrates, which create inhomogeneous carrier density variations
+    over tens of nanometers; without accounting for these puddles or finite lifetime
+    broadening, no model could reproduce the experimentally observed finite minimum
+    capacitance or its temperature dependence.
   span: s:010
 operator_interface:
   requires:
-  - An ideal (unbroadened) spectral density function with known analytic form and at least one point where
-    it vanishes or is structurally degenerate
-  - A single scalar broadening parameter that can capture all dominant sources of spectral smearing as
-    an effective lumped quantity
-  - A thermal distribution function (e.g., Fermi-Dirac) for integrating the broadened density into an
-    observable response
+  - An ideal (unbroadened) spectral density function with known analytic form and
+    at least one point where it vanishes or is structurally degenerate
+  - A single scalar broadening parameter that can capture all dominant sources of
+    spectral smearing as an effective lumped quantity
+  - A thermal distribution function (e.g., Fermi-Dirac) for integrating the broadened
+    density into an observable response
   produces:
-  - A finite, strictly positive spectral density at formerly singular or vanishing points, scaling linearly
-    with the broadening parameter
-  - A closed-form or semi-analytic expression for the thermally integrated response (e.g., capacitance,
-    susceptibility) as a function of chemical potential and temperature
-  - Qualitative reproduction of rounded, finite-minimum features in the response curve near spectral degeneracy
-    points
+  - A finite, strictly positive spectral density at formerly singular or vanishing
+    points, scaling linearly with the broadening parameter
+  - A closed-form or semi-analytic expression for the thermally integrated response
+    (e.g., capacitance, susceptibility) as a function of chemical potential and temperature
+  - Qualitative reproduction of rounded, finite-minimum features in the response curve
+    near spectral degeneracy points
   conflicts_with:
-  - When the broadening is dominated by a single physical mechanism whose energy scale, spatial profile,
-    or field dependence differs fundamentally from a Gaussian kernel
-  - When the electrostatic or external potential varies spatially on scales shorter than the disorder
-    correlation length, invalidating the position-independent potential assumption
-  - When the ideal density of states itself is unknown or non-analytic, preventing closed-form convolution
+  - When the broadening is dominated by a single physical mechanism whose energy scale,
+    spatial profile, or field dependence differs fundamentally from a Gaussian kernel
+  - When the electrostatic or external potential varies spatially on scales shorter
+    than the disorder correlation length, invalidating the position-independent potential
+    assumption
+  - When the ideal density of states itself is unknown or non-analytic, preventing
+    closed-form convolution
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'Convolve a singular or vanishing spectral density with a Gaussian kernel of width Γ
-    to produce a smooth, finite density, then integrate against a thermal distribution to yield a regularized
-    response function that remains strictly positive at formerly degenerate spectral points.
+  abstract_form: 'Convolve a singular or vanishing spectral density with a Gaussian
+    kernel of width Γ to produce a smooth, finite density, then integrate against
+    a thermal distribution to yield a regularized response function that remains strictly
+    positive at formerly degenerate spectral points.
 
     '
-  before_state: 'An ideal spectral density function D₀(E) derived from a clean-band dispersion that vanishes
-    (or is structurally degenerate) at one or more critical energies, yielding a zero or divergent integrated
-    response at those points.
+  before_state: 'An ideal spectral density function D₀(E) derived from a clean-band
+    dispersion that vanishes (or is structurally degenerate) at one or more critical
+    energies, yielding a zero or divergent integrated response at those points.
 
     '
-  obstacle: 'The ideal density vanishes at critical spectral points due to band-touching or symmetry constraints,
-    predicting zero response where experiments consistently measure a finite minimum; spatial inhomogeneities
-    and finite quasiparticle lifetimes both contribute to smearing but are individually intractable to
-    model self-consistently.
+  obstacle: 'The ideal density vanishes at critical spectral points due to band-touching
+    or symmetry constraints, predicting zero response where experiments consistently
+    measure a finite minimum; spatial inhomogeneities and finite quasiparticle lifetimes
+    both contribute to smearing but are individually intractable to model self-consistently.
 
     '
-  transformation: 'Convolve D₀(E) with a Gaussian of width Γ to obtain D_broadened(E) in closed form (involving
-    error functions and exponential terms), then compute the thermally integrated response as the derivative
-    of the Fermi-weighted integral of D_broadened with respect to the chemical potential.
+  transformation: 'Convolve D₀(E) with a Gaussian of width Γ to obtain D_broadened(E)
+    in closed form (involving error functions and exponential terms), then compute
+    the thermally integrated response as the derivative of the Fermi-weighted integral
+    of D_broadened with respect to the chemical potential.
 
     '
-  invariant_exploited: 'The Gaussian convolution preserves the integral of the density (particle-number
-    conservation) while distributing spectral weight symmetrically about each singular point; the resulting
-    broadened density at a formerly vanishing point scales linearly with Γ, providing a single-parameter
-    control over the minimum response magnitude.
+  invariant_exploited: 'The Gaussian convolution preserves the integral of the density
+    (particle-number conservation) while distributing spectral weight symmetrically
+    about each singular point; the resulting broadened density at a formerly vanishing
+    point scales linearly with Γ, providing a single-parameter control over the minimum
+    response magnitude.
 
     '
-  cost_paid: 'All distinct physical sources of spectral broadening (spatial inhomogeneity, finite lifetime,
-    disorder correlations) are lumped into one scalar parameter Γ, sacrificing the ability to disentangle
-    their individual contributions; the Gaussian kernel is an approximation to the true (generally non-Gaussian,
-    energy-dependent) broadening profile; the model is strictly valid only under a position-independent
+  cost_paid: 'All distinct physical sources of spectral broadening (spatial inhomogeneity,
+    finite lifetime, disorder correlations) are lumped into one scalar parameter Γ,
+    sacrificing the ability to disentangle their individual contributions; the Gaussian
+    kernel is an approximation to the true (generally non-Gaussian, energy-dependent)
+    broadening profile; the model is strictly valid only under a position-independent
     potential assumption.
 
     '
   preconditions:
-  - The ideal (unbroadened) spectral density must have a known closed-form or semi-analytic expression
-    as a function of energy
-  - The dominant broadening mechanism must be approximately energy-independent over the relevant energy
-    window, justifying a single Gaussian width
-  - The system must be in or near thermal equilibrium so that a Fermi-Dirac (or Bose-Einstein) distribution
-    applies for the thermal integration step
+  - The ideal (unbroadened) spectral density must have a known closed-form or semi-analytic
+    expression as a function of energy
+  - The dominant broadening mechanism must be approximately energy-independent over
+    the relevant energy window, justifying a single Gaussian width
+  - The system must be in or near thermal equilibrium so that a Fermi-Dirac (or Bose-Einstein)
+    distribution applies for the thermal integration step
   failure_modes:
-  - When multiple broadening mechanisms have qualitatively different energy or spatial dependencies, the
-    single-Γ Gaussian cannot capture their combined effect and misestimates the minimum response
-  - When the external potential varies spatially on sub-disorder-length scales, the position-independent
-    potential assumption breaks and the convolution no longer represents the physical averaging
-  - When the ideal density of states is itself strongly energy-dependent over the broadening window (e.g.,
-    rapidly varying band structure), the Gaussian convolution distorts the lineshape beyond acceptable
-    approximation error
+  - When multiple broadening mechanisms have qualitatively different energy or spatial
+    dependencies, the single-Γ Gaussian cannot capture their combined effect and misestimates
+    the minimum response
+  - When the external potential varies spatially on sub-disorder-length scales, the
+    position-independent potential assumption breaks and the convolution no longer
+    represents the physical averaging
+  - When the ideal density of states is itself strongly energy-dependent over the
+    broadening window (e.g., rapidly varying band structure), the Gaussian convolution
+    distorts the lineshape beyond acceptable approximation error
 sources:
 - id: ARXIV-1105.5827
-  title: A Phenomenological Model for the Quantum Capacitance of Monolayer and Bilayer Graphene Devices
+  title: A Phenomenological Model for the Quantum Capacitance of Monolayer and Bilayer
+    Graphene Devices
   url: https://arxiv.org/abs/1105.5827
 solves:
 - P-a-phenomenological-model-for-the-quantum-capacitance-of-
@@ -191,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,132 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 9551c44f7d6b02ada92ed61b280142a1d2569f5109a33f157c3c7a85af74fe47
-one_sentence_insight: Continuous-state Euclidean MDPs can be approximated by finite-state imprecise MDPs
-  built from increasingly fine partitions, yielding provable upper and lower cost bounds that converge
-  to the true expected cost.
-the_trick: Each partition cell of the continuous state space becomes a single abstract state in an IMDP
-  whose transition probabilities and costs are closed sets (intervals) rather than point values, so an
-  adversary resolves the imprecision to produce worst-case and best-case expected-cost envelopes. Value
-  iteration on the resulting finite IMDP is tractable, and refining the partition shrinks the gap between
-  the envelopes to zero for finite horizons.
-counterfactual: Without the imprecise-MDP abstraction, partition-based finite abstractions of continuous
-  MDPs would yield only point estimates with no hard guarantee that the true expected cost lies within
-  the computed bounds. Reinforcement learning methods like UPPAAL STRATEGO can learn strategies empirically
-  but offer no provable approximation guarantees.
+one_sentence_insight: Continuous-state Euclidean MDPs can be approximated by finite-state
+  imprecise MDPs built from increasingly fine partitions, yielding provable upper
+  and lower cost bounds that converge to the true expected cost.
+the_trick: Each partition cell of the continuous state space becomes a single abstract
+  state in an IMDP whose transition probabilities and costs are closed sets (intervals)
+  rather than point values, so an adversary resolves the imprecision to produce worst-case
+  and best-case expected-cost envelopes. Value iteration on the resulting finite IMDP
+  is tractable, and refining the partition shrinks the gap between the envelopes to
+  zero for finite horizons.
+counterfactual: Without the imprecise-MDP abstraction, partition-based finite abstractions
+  of continuous MDPs would yield only point estimates with no hard guarantee that
+  the true expected cost lies within the computed bounds. Reinforcement learning methods
+  like UPPAAL STRATEGO can learn strategies empirically but offer no provable approximation
+  guarantees.
 enabling_conditions:
-- State space is a measurable subset of R^K with a Borel sigma-algebra, enabling partition into measurable
-  cells.
-- Transition kernel T(s,a,·) is a probability distribution over Borel sets, so all distributions for states
-  within a cell can be collected into a closed set.
-- Cost function is measurable and zero on absorbing goal states, allowing interval-valued cost abstraction
-  per cell.
-- Finite time horizon restriction, under which partition refinement guarantees convergence of upper and
-  lower bounds to the true cost.
+- State space is a measurable subset of R^K with a Borel sigma-algebra, enabling partition
+  into measurable cells.
+- Transition kernel T(s,a,·) is a probability distribution over Borel sets, so all
+  distributions for states within a cell can be collected into a closed set.
+- Cost function is measurable and zero on absorbing goal states, allowing interval-valued
+  cost abstraction per cell.
+- Finite time horizon restriction, under which partition refinement guarantees convergence
+  of upper and lower bounds to the true cost.
 - Finite action set, keeping the abstract IMDP transition structure manageable.
 problem_structure:
-  objects: Euclidean MDP (EMDP) with state space S ⊆ R^K, finite action set, Borel transition kernel T(s,a,·),
-    measurable cost function cost(s,a), and absorbing goal states with zero cost. Finite-state imprecise
-    MDP (IMDP) with abstract states induced by partition cells and interval-valued transitions and costs.
-  unknown: The true expected cost function E(cost, σ) of the continuous EMDP under an optimal strategy
-    σ, and provable upper and lower bounds on this cost obtainable from finite IMDP abstractions.
-  constraints: State space is continuous (uncountable), transition kernel maps to probability distributions
-    over Borel sets rather than finite matrices, cost function must be measurable, goal states are absorbing
-    with zero cost, and convergence is guaranteed only for finite time horizons.
-  objective: Compute provable lower and upper expected-cost bounds via value iteration on finite IMDPs,
-    prove these bounds contain the true EMDP cost, and show the bounds converge as partition granularity
-    increases.
-  regime: Finite time horizon regime with continuous state spaces discretized by refining partitions;
-    the approximation tightens as partition cells shrink, but infinite-horizon objectives require additional
-    assumptions.
-  invariants: The Bellman operator L is monotone on [0,∞]-valued measurable functions, and the expected
-    cost is its least fixed point (sup_n L^n ⊥). The true EMDP cost always lies within the computed upper
-    and lower IMDP bounds regardless of partition coarseness.
+  objects: Euclidean MDP (EMDP) with state space S ⊆ R^K, finite action set, Borel
+    transition kernel T(s,a,·), measurable cost function cost(s,a), and absorbing
+    goal states with zero cost. Finite-state imprecise MDP (IMDP) with abstract states
+    induced by partition cells and interval-valued transitions and costs.
+  unknown: The true expected cost function E(cost, σ) of the continuous EMDP under
+    an optimal strategy σ, and provable upper and lower bounds on this cost obtainable
+    from finite IMDP abstractions.
+  constraints: State space is continuous (uncountable), transition kernel maps to
+    probability distributions over Borel sets rather than finite matrices, cost function
+    must be measurable, goal states are absorbing with zero cost, and convergence
+    is guaranteed only for finite time horizons.
+  objective: Compute provable lower and upper expected-cost bounds via value iteration
+    on finite IMDPs, prove these bounds contain the true EMDP cost, and show the bounds
+    converge as partition granularity increases.
+  regime: Finite time horizon regime with continuous state spaces discretized by refining
+    partitions; the approximation tightens as partition cells shrink, but infinite-horizon
+    objectives require additional assumptions.
+  invariants: The Bellman operator L is monotone on [0,∞]-valued measurable functions,
+    and the expected cost is its least fixed point (sup_n L^n ⊥). The true EMDP cost
+    always lies within the computed upper and lower IMDP bounds regardless of partition
+    coarseness.
 failed_attempts:
-- approach: Finite-state MDP abstraction by state-space partitioning (lumping states into partition cells)
+- approach: Finite-state MDP abstraction by state-space partitioning (lumping states
+    into partition cells)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior partition-based abstraction work focused entirely on finite state spaces where
-    lumping is well-understood but rarely preserves the Markov property exactly; none addressed the case
-    where the primary model of interest has an infinite continuous state space, nor studied properties
-    of refinement sequences induced by partitions of increasing granularity.
+  why_it_failed: Prior partition-based abstraction work focused entirely on finite
+    state spaces where lumping is well-understood but rarely preserves the Markov
+    property exactly; none addressed the case where the primary model of interest
+    has an infinite continuous state space, nor studied properties of refinement sequences
+    induced by partitions of increasing granularity.
   span: s:013
 - approach: Imprecise Markov chains and IMDPs applied to fixed finite state spaces
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: IMDPs had been studied in operations research and AI, but the focus was on approximating
-    optimal policies for fixed finite state spaces, not on approximating infinite continuous models, leaving
-    a gap for continuous-state problems.
+  why_it_failed: IMDPs had been studied in operations research and AI, but the focus
+    was on approximating optimal policies for fixed finite state spaces, not on approximating
+    infinite continuous models, leaving a gap for continuous-state problems.
   span: s:012
 - approach: Reinforcement learning via online partition refinement (UPPAAL STRATEGO)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The reinforcement learning approach demonstrated empirical convergence on test models
-    but offered no hard approximation guarantees, leaving a critical gap between practical learning and
-    formal verification of cost bounds.
+  why_it_failed: The reinforcement learning approach demonstrated empirical convergence
+    on test models but offered no hard approximation guarantees, leaving a critical
+    gap between practical learning and formal verification of cost bounds.
   span: s:007
 operator_interface:
   requires:
   - A measurable state space embeddable in R^K with a Borel sigma-algebra
-  - A finite action set and a measurable cost function with absorbing zero-cost goal states
-  - A transition kernel mapping each state-action pair to a probability distribution over Borel sets
+  - A finite action set and a measurable cost function with absorbing zero-cost goal
+    states
+  - A transition kernel mapping each state-action pair to a probability distribution
+    over Borel sets
   - A finite time horizon (or additional assumptions for infinite horizons)
   produces:
   - Provably correct lower and upper expected-cost envelopes on a finite-state IMDP
-  - Convergence guarantee that the gap between bounds vanishes under partition refinement for finite horizons
+  - Convergence guarantee that the gap between bounds vanishes under partition refinement
+    for finite horizons
   - A finite-state value-iteration procedure tractable on the abstract IMDP
   conflicts_with:
-  - Infinite-horizon discounted or average-cost objectives without additional convergence assumptions
+  - Infinite-horizon discounted or average-cost objectives without additional convergence
+    assumptions
   - Non-measurable or discontinuous cost functions
   - State spaces not embeddable in finite-dimensional Euclidean space
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'A continuous-domain system is coarse-grained into a finite partition whose cells are
-    replaced by interval-valued (set-valued) parameters, and an adversarial resolution of the imprecision
-    yields converging upper and lower envelopes around the true system behavior.
+  abstract_form: 'A continuous-domain system is coarse-grained into a finite partition
+    whose cells are replaced by interval-valued (set-valued) parameters, and an adversarial
+    resolution of the imprecision yields converging upper and lower envelopes around
+    the true system behavior.
 
     '
-  before_state: 'A system defined on a continuous (uncountable) state space with a transition kernel over
-    a sigma-algebra and a measurable cost function, for which direct computation of expected cost is intractable
-    due to the uncountable domain.
+  before_state: 'A system defined on a continuous (uncountable) state space with a
+    transition kernel over a sigma-algebra and a measurable cost function, for which
+    direct computation of expected cost is intractable due to the uncountable domain.
 
     '
-  obstacle: 'The continuous state space prevents exact finite-state enumeration; naive partitioning into
-    point-valued abstractions yields only point estimates with no hard guarantee that the true expected
-    cost lies within computed bounds.
+  obstacle: 'The continuous state space prevents exact finite-state enumeration; naive
+    partitioning into point-valued abstractions yields only point estimates with no
+    hard guarantee that the true expected cost lies within computed bounds.
 
     '
-  transformation: 'Partition the continuous state space into finitely many measurable cells; replace each
-    cell''s transition kernel and cost function with closed sets (intervals) of all distributions and
-    values consistent with any concrete state in that cell; define a two-player zero-sum game where an
-    adversary resolves the set-valued parameters to produce lower and upper expected-cost envelopes; refine
+  transformation: 'Partition the continuous state space into finitely many measurable
+    cells; replace each cell''s transition kernel and cost function with closed sets
+    (intervals) of all distributions and values consistent with any concrete state
+    in that cell; define a two-player zero-sum game where an adversary resolves the
+    set-valued parameters to produce lower and upper expected-cost envelopes; refine
     the partition iteratively to shrink the envelope gap.
 
     '
-  invariant_exploited: 'Monotonicity of the Bellman operator on measurable functions and the least-fixed-point
-    characterization of expected cost ensure that value iteration on the finite abstract model correctly
-    computes bounds that always contain the true continuous-model cost; refinement tightens the interval
-    widths because each concrete state''s kernel and cost are contained in exactly one cell''s set.
+  invariant_exploited: 'Monotonicity of the Bellman operator on measurable functions
+    and the least-fixed-point characterization of expected cost ensure that value
+    iteration on the finite abstract model correctly computes bounds that always contain
+    the true continuous-model cost; refinement tightens the interval widths because
+    each concrete state''s kernel and cost are contained in exactly one cell''s set.
 
     '
-  cost_paid: 'Approximation error proportional to partition cell diameter; computational cost of value
-    iteration scales with the number of partition cells (exponential in dimension K); convergence guarantee
-    is restricted to finite time horizons, leaving infinite-horizon cases unresolved without additional
-    assumptions.
+  cost_paid: 'Approximation error proportional to partition cell diameter; computational
+    cost of value iteration scales with the number of partition cells (exponential
+    in dimension K); convergence guarantee is restricted to finite time horizons,
+    leaving infinite-horizon cases unresolved without additional assumptions.
 
     '
   preconditions:
   - State space is a measurable subset of R^K with a Borel sigma-algebra
-  - Transition kernel is a well-defined probability measure for each state-action pair
+  - Transition kernel is a well-defined probability measure for each state-action
+    pair
   - Cost function is measurable and zero on absorbing goal states
   - Action set is finite
   - Time horizon is finite (or additional structural assumptions are imposed)
   failure_modes:
-  - For infinite-horizon objectives the upper and lower bounds may fail to converge to the true cost without
-    extra contraction or discounting assumptions
+  - For infinite-horizon objectives the upper and lower bounds may fail to converge
+    to the true cost without extra contraction or discounting assumptions
   - Coarse partitions yield vacuously wide bounds that are useless as guarantees
-  - Non-measurable cost functions or state spaces outside R^K fall outside the framework entirely
-  - High-dimensional state spaces cause exponential blow-up in partition cells, making refinement computationally
-    infeasible
+  - Non-measurable cost functions or state spaces outside R^K fall outside the framework
+    entirely
+  - High-dimensional state spaces cause exponential blow-up in partition cells, making
+    refinement computationally infeasible
 sources:
 - id: ARXIV-2006.14923
   title: Approximating Euclidean by Imprecise Markov Decision Processes
@@ -182,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

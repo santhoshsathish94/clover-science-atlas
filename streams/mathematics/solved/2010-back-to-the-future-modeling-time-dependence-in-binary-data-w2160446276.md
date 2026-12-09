@@ -12,128 +12,147 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 68794e4dafa4392a031ab8c3b41f0334d928ab0866f6696f8aa69d97235ceff3
-one_sentence_insight: A cubic polynomial in time (t, t², t³) replaces both time dummies and splines for
-  modeling temporal dependence in binary event-history logistic regression, avoiding separation-driven
-  data loss and arbitrary knot placement.
-the_trick: Include t, t², and t³ as regressors in a standard logistic regression, which acts as a third-order
-  Taylor series approximation to the hazard function. This sidesteps the quasi-complete separation that
-  plagues time dummies (dropping up to 80% of them) and the arbitrary knot-placement problem of splines,
-  while remaining easy to implement and interpret.
-counterfactual: Without the cubic polynomial trick, researchers either accept severe data loss from separation
-  when using time dummies—losing up to 80% of dummies and hundreds of observations—or adopt splines with
-  default knot values (t = 1, 4, 7) that may be inappropriate for their data and ignore substantive discussion
-  of temporal dependence.
+one_sentence_insight: A cubic polynomial in time (t, t², t³) replaces both time dummies
+  and splines for modeling temporal dependence in binary event-history logistic regression,
+  avoiding separation-driven data loss and arbitrary knot placement.
+the_trick: Include t, t², and t³ as regressors in a standard logistic regression,
+  which acts as a third-order Taylor series approximation to the hazard function.
+  This sidesteps the quasi-complete separation that plagues time dummies (dropping
+  up to 80% of them) and the arbitrary knot-placement problem of splines, while remaining
+  easy to implement and interpret.
+counterfactual: Without the cubic polynomial trick, researchers either accept severe
+  data loss from separation when using time dummies—losing up to 80% of dummies and
+  hundreds of observations—or adopt splines with default knot values (t = 1, 4, 7)
+  that may be inappropriate for their data and ignore substantive discussion of temporal
+  dependence.
 enabling_conditions:
-- The hazard function is smooth enough to be approximated by a third-order polynomial over the observed
-  duration range.
-- The logistic regression framework is already in use, so adding polynomial terms requires no change to
-  the estimation method.
-- Durations are not so long that a cubic diverges badly at the tails (breakdown observed around t ≈ 15–20
-  for some hazard shapes).
+- The hazard function is smooth enough to be approximated by a third-order polynomial
+  over the observed duration range.
+- The logistic regression framework is already in use, so adding polynomial terms
+  requires no change to the estimation method.
+- Durations are not so long that a cubic diverges badly at the tails (breakdown observed
+  around t ≈ 15–20 for some hazard shapes).
 problem_structure:
-  objects: Binary event-history data (y_i ∈ {0,1}) indexed by duration t_i, covariates x_i, and a logistic
-    link function mapping a linear predictor to event probability.
-  unknown: The functional form of temporal dependence in the hazard—how Pr(y_i = 1 | x_i, t) varies with
-    duration t beyond what covariates explain.
-  constraints: The hazard must be estimated within a logistic regression framework; time dummies impose
-    a fully flexible but separation-prone parameterization; splines impose piecewise-polynomial structure
-    with knot-placement choices; the linear predictor xβ alone implies a constant hazard, which is inappropriate
-    under temporal dependence.
-  objective: Recover the true shape of the hazard over time (increasing, decreasing, or nonmonotonic)
-    accurately while preserving substantive covariate estimates β and avoiding data loss or arbitrary
-    tuning choices.
-  regime: Finite-sample event-history analysis with moderate to large N, durations typically in the range
-    t ∈ [1, 30], and binary outcomes observed in discrete time slices.
-  invariants: The substantive covariate parameter estimates β are largely invariant to the choice of time-dependence
-    modeling technique; only the hazard shape estimation and interpretation are affected.
+  objects: Binary event-history data (y_i ∈ {0,1}) indexed by duration t_i, covariates
+    x_i, and a logistic link function mapping a linear predictor to event probability.
+  unknown: The functional form of temporal dependence in the hazard—how Pr(y_i = 1
+    | x_i, t) varies with duration t beyond what covariates explain.
+  constraints: The hazard must be estimated within a logistic regression framework;
+    time dummies impose a fully flexible but separation-prone parameterization; splines
+    impose piecewise-polynomial structure with knot-placement choices; the linear
+    predictor xβ alone implies a constant hazard, which is inappropriate under temporal
+    dependence.
+  objective: Recover the true shape of the hazard over time (increasing, decreasing,
+    or nonmonotonic) accurately while preserving substantive covariate estimates β
+    and avoiding data loss or arbitrary tuning choices.
+  regime: Finite-sample event-history analysis with moderate to large N, durations
+    typically in the range t ∈ [1, 30], and binary outcomes observed in discrete time
+    slices.
+  invariants: The substantive covariate parameter estimates β are largely invariant
+    to the choice of time-dependence modeling technique; only the hazard shape estimation
+    and interpretation are affected.
 failed_attempts:
 - approach: Logistic regression with only a linear xβ specification (no time dependence)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A logit model with only a linear xβ specification implies a constant hazard, which is
-    inappropriate when the data-generating process is temporally dependent, failing to capture any variation
-    in event probability over duration.
+  why_it_failed: A logit model with only a linear xβ specification implies a constant
+    hazard, which is inappropriate when the data-generating process is temporally
+    dependent, failing to capture any variation in event probability over duration.
   span: s:004
 - approach: Time dummies (one dummy per time period)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Quasi-complete separation occurs when a time dummy perfectly predicts the outcome for
-    one of its values, forcing coefficient divergence and requiring observation or dummy dropping; Monte
-    Carlo experiments show up to 80% of dummies dropped under decreasing hazards and averages of 45% and
-    35% under nonmonotonic and increasing hazards respectively.
+  why_it_failed: Quasi-complete separation occurs when a time dummy perfectly predicts
+    the outcome for one of its values, forcing coefficient divergence and requiring
+    observation or dummy dropping; Monte Carlo experiments show up to 80% of dummies
+    dropped under decreasing hazards and averages of 45% and 35% under nonmonotonic
+    and increasing hazards respectively.
   span: s:007
 - approach: Restricted cubic splines with BKT default knots at t = 1, 4, 7
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Researchers default to BKT's knot values regardless of data appropriateness, and these
-    knots perform poorly unless most changes in the hazard occur within t ∈ [0, 12], leaving researchers
-    with arbitrary tuning choices and little substantive discussion of temporal dependence.
+  why_it_failed: Researchers default to BKT's knot values regardless of data appropriateness,
+    and these knots perform poorly unless most changes in the hazard occur within
+    t ∈ [0, 12], leaving researchers with arbitrary tuning choices and little substantive
+    discussion of temporal dependence.
   span: s:016
 operator_interface:
   requires:
-  - A scalar ordered time variable t ∈ ℕ⁺ (or ℝ⁺) indexing discrete event-history observations
+  - A scalar ordered time variable t ∈ ℕ⁺ (or ℝ⁺) indexing discrete event-history
+    observations
   - A binary outcome y ∈ {0, 1} with a logistic (or probit) link function
-  - Sufficient temporal support (enough distinct t-values with mixed outcomes) to identify cubic coefficients
+  - Sufficient temporal support (enough distinct t-values with mixed outcomes) to
+    identify cubic coefficients
   produces:
-  - A smooth, continuous hazard function h(t) = Λ(β₀ + β₁t + β₂t² + β₃t³ + xβ) free of separation-induced
-    divergence
-  - A likelihood-ratio-testable parameterization for nonproportional-hazard interaction tests
+  - A smooth, continuous hazard function h(t) = Λ(β₀ + β₁t + β₂t² + β₃t³ + xβ) free
+    of separation-induced divergence
+  - A likelihood-ratio-testable parameterization for nonproportional-hazard interaction
+    tests
   conflicts_with:
-  - True hazard shapes requiring higher-order or discontinuous structure (e.g., sharp thresholds, periodicity)
-    beyond cubic approximation capacity
-  - Very long time horizons where cubic polynomial extrapolation diverges from true hazard at large t
+  - True hazard shapes requiring higher-order or discontinuous structure (e.g., sharp
+    thresholds, periodicity) beyond cubic approximation capacity
+  - Very long time horizons where cubic polynomial extrapolation diverges from true
+    hazard at large t
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'Replace a high-dimensional discrete indicator basis (one parameter per time point) or
-    a knot-placement-dependent piecewise basis with a fixed low-dimensional polynomial basis (t, t², t³),
-    reparameterizing the same function space via a smooth global approximation that avoids per-cell degeneracy.
+  abstract_form: 'Replace a high-dimensional discrete indicator basis (one parameter
+    per time point) or a knot-placement-dependent piecewise basis with a fixed low-dimensional
+    polynomial basis (t, t², t³), reparameterizing the same function space via a smooth
+    global approximation that avoids per-cell degeneracy.
 
     '
-  before_state: 'A regression model where temporal dependence is encoded either as one dummy variable
-    per discrete time point (yielding p parameters for p time points) or as a piecewise-spline basis whose
-    knots must be chosen a priori, both of which can produce degenerate or arbitrary subspaces.
+  before_state: 'A regression model where temporal dependence is encoded either as
+    one dummy variable per discrete time point (yielding p parameters for p time points)
+    or as a piecewise-spline basis whose knots must be chosen a priori, both of which
+    can produce degenerate or arbitrary subspaces.
 
     '
-  obstacle: 'The discrete indicator basis suffers from quasi-complete separation: when a time cell has
-    a deterministic outcome, its coefficient diverges to ±∞, forcing deletion of up to 80% of cells and
-    their associated observations. The piecewise-spline basis avoids separation but introduces an arbitrary
-    knot-placement choice that can systematically misfit the hazard shape outside the knot range.
+  obstacle: 'The discrete indicator basis suffers from quasi-complete separation:
+    when a time cell has a deterministic outcome, its coefficient diverges to ±∞,
+    forcing deletion of up to 80% of cells and their associated observations. The
+    piecewise-spline basis avoids separation but introduces an arbitrary knot-placement
+    choice that can systematically misfit the hazard shape outside the knot range.
 
     '
-  transformation: 'Map the time axis to a fixed three-dimensional polynomial feature space spanned by
-    {t, t², t³}, embedding the hazard into a smooth cubic manifold. This is a bijective reparameterization
-    of a 3-dimensional subspace of the function space over t, replacing either a p-dimensional indicator
-    basis or a knot-dependent spline basis.
+  transformation: 'Map the time axis to a fixed three-dimensional polynomial feature
+    space spanned by {t, t², t³}, embedding the hazard into a smooth cubic manifold.
+    This is a bijective reparameterization of a 3-dimensional subspace of the function
+    space over t, replacing either a p-dimensional indicator basis or a knot-dependent
+    spline basis.
 
     '
-  invariant_exploited: 'The Taylor-series approximation theorem: any sufficiently smooth hazard function
-    can be locally approximated to third order by a polynomial, and the resulting basis is always full-rank
-    (no cell can deterministically predict the outcome within a continuous polynomial parameterization),
-    thereby eliminating the separation pathology by construction.
+  invariant_exploited: 'The Taylor-series approximation theorem: any sufficiently
+    smooth hazard function can be locally approximated to third order by a polynomial,
+    and the resulting basis is always full-rank (no cell can deterministically predict
+    the outcome within a continuous polynomial parameterization), thereby eliminating
+    the separation pathology by construction.
 
     '
-  cost_paid: 'Approximation bias: the cubic polynomial cannot represent hazards with features at finer
-    temporal resolution than the polynomial''s oscillation scale (e.g., sharp thresholds, periodic patterns).
-    Multicollinearity among t, t², t³ inflates variance, mitigated by centering t before exponentiation.
-    Extrapolation beyond the observed time range is unstable (cubic divergence).
+  cost_paid: 'Approximation bias: the cubic polynomial cannot represent hazards with
+    features at finer temporal resolution than the polynomial''s oscillation scale
+    (e.g., sharp thresholds, periodic patterns). Multicollinearity among t, t², t³
+    inflates variance, mitigated by centering t before exponentiation. Extrapolation
+    beyond the observed time range is unstable (cubic divergence).
 
     '
   preconditions:
-  - The true hazard is at least approximately smooth (third-order differentiable) over the observed time
-    range
-  - The observed time range is not so long that cubic divergence dominates (roughly t ≤ 20–25 in typical
-    event-history scales)
-  - The hazard does not exhibit sharp discontinuities or high-frequency oscillations within the observation
-    window
+  - The true hazard is at least approximately smooth (third-order differentiable)
+    over the observed time range
+  - The observed time range is not so long that cubic divergence dominates (roughly
+    t ≤ 20–25 in typical event-history scales)
+  - The hazard does not exhibit sharp discontinuities or high-frequency oscillations
+    within the observation window
   failure_modes:
-  - True hazard has a sharp threshold or step-change that a cubic cannot capture, leading to systematic
-    misfit
-  - Very long time horizons where t³ extrapolation diverges wildly beyond the data support
-  - Hazards with periodic or multi-modal structure requiring higher-order or non-polynomial bases
-  - Extreme multicollinearity when t-values are tightly clustered, inflating standard errors of polynomial
-    coefficients
+  - True hazard has a sharp threshold or step-change that a cubic cannot capture,
+    leading to systematic misfit
+  - Very long time horizons where t³ extrapolation diverges wildly beyond the data
+    support
+  - Hazards with periodic or multi-modal structure requiring higher-order or non-polynomial
+    bases
+  - Extreme multicollinearity when t-values are tightly clustered, inflating standard
+    errors of polynomial coefficients
 sources:
 - id: W2160446276
   title: 'Back to the Future: Modeling Time Dependence in Binary Data'
@@ -177,6 +196,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

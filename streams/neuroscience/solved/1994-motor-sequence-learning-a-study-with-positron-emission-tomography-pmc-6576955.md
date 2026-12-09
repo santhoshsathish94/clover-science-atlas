@@ -12,120 +12,135 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: b535c7a288289e38acdb8a5f67e8353b90ff46168ca2be59571180e99c084bec
-one_sentence_insight: Learning a new motor sequence and performing an overlearned one activate the same
-  sensorimotor cortex equally, but differ sharply in prefrontal and premotor recruitment.
-the_trick: Subjects pressed identical keys in both conditions; the sole experimental manipulation was
-  whether the sequence was novel or overlearned, letting PET isolate the cognitive cost of novelty from
-  motor execution. By ensuring exactly matched keypress counts and zero omissions across conditions, the
-  design eliminated motor-execution confounds entirely.
-counterfactual: Without the prelearned condition, one could not separate the neural signature of sequence
-  acquisition from the motor act itself, because both tasks produce identical sensorimotor activation.
-  Any observed brain change would be ambiguous between learning and altered movement kinematics.
+one_sentence_insight: Learning a new motor sequence and performing an overlearned
+  one activate the same sensorimotor cortex equally, but differ sharply in prefrontal
+  and premotor recruitment.
+the_trick: Subjects pressed identical keys in both conditions; the sole experimental
+  manipulation was whether the sequence was novel or overlearned, letting PET isolate
+  the cognitive cost of novelty from motor execution. By ensuring exactly matched
+  keypress counts and zero omissions across conditions, the design eliminated motor-execution
+  confounds entirely.
+counterfactual: Without the prelearned condition, one could not separate the neural
+  signature of sequence acquisition from the motor act itself, because both tasks
+  produce identical sensorimotor activation. Any observed brain change would be ambiguous
+  between learning and altered movement kinematics.
 enabling_conditions:
-- Subjects overlearned sequences to serial digit spans of five or six without errors, enabling automatic
-  performance indistinguishable in motor output from novel learning.
-- Keypresses were paced by auditory tones with eyes closed in a darkened room, controlling visual confounds
-  and ensuring identical motor execution across conditions.
-- PET statistical parametric mapping with Talairach normalization allowed voxel-wise comparison of regional
-  cerebral blood flow across three conditions (REST, PRE, NEW).
-- No subject made any omissions during motor sequence tasks, guaranteeing exact keypress-count matching
-  across scans.
+- Subjects overlearned sequences to serial digit spans of five or six without errors,
+  enabling automatic performance indistinguishable in motor output from novel learning.
+- Keypresses were paced by auditory tones with eyes closed in a darkened room, controlling
+  visual confounds and ensuring identical motor execution across conditions.
+- PET statistical parametric mapping with Talairach normalization allowed voxel-wise
+  comparison of regional cerebral blood flow across three conditions (REST, PRE, NEW).
+- No subject made any omissions during motor sequence tasks, guaranteeing exact keypress-count
+  matching across scans.
 problem_structure:
-  objects: Discrete motor sequences (ordered keypress patterns), brain regions mapped to Talairach coordinates,
-    regional cerebral blood flow (rCBF) measurements under three experimental conditions (rest, prelearned
-    performance, novel learning).
-  unknown: Which brain regions are uniquely recruited by novel motor sequence learning versus automatic
-    execution, and which are shared by both.
-  constraints: Motor output (keypress count, sequence identity, pacing rate) must be held constant across
-    active conditions; only sequence novelty varies. No visual input allowed (eyes closed). rCBF measured
-    via PET with ~2 cm spatial resolution after smoothing.
-  objective: Identify the dissociation between neural substrates of motor sequence acquisition and automatic
-    performance by isolating condition-specific rCBF changes while controlling for shared sensorimotor
-    activation.
-  regime: Human neuroimaging with PET (1994-era spatial and temporal resolution); paced discrete finger
-    movements; within-subject repeated-measures design with seven healthy subjects.
-  invariants: Contralateral sensorimotor cortex activation is invariant across novel and prelearned conditions
-    (Z-scores 6.33 vs 7.08), confirming that the motor execution component is identical regardless of
-    learning status.
+  objects: Discrete motor sequences (ordered keypress patterns), brain regions mapped
+    to Talairach coordinates, regional cerebral blood flow (rCBF) measurements under
+    three experimental conditions (rest, prelearned performance, novel learning).
+  unknown: Which brain regions are uniquely recruited by novel motor sequence learning
+    versus automatic execution, and which are shared by both.
+  constraints: Motor output (keypress count, sequence identity, pacing rate) must
+    be held constant across active conditions; only sequence novelty varies. No visual
+    input allowed (eyes closed). rCBF measured via PET with ~2 cm spatial resolution
+    after smoothing.
+  objective: Identify the dissociation between neural substrates of motor sequence
+    acquisition and automatic performance by isolating condition-specific rCBF changes
+    while controlling for shared sensorimotor activation.
+  regime: Human neuroimaging with PET (1994-era spatial and temporal resolution);
+    paced discrete finger movements; within-subject repeated-measures design with
+    seven healthy subjects.
+  invariants: Contralateral sensorimotor cortex activation is invariant across novel
+    and prelearned conditions (Z-scores 6.33 vs 7.08), confirming that the motor execution
+    component is identical regardless of learning status.
 failed_attempts:
 - approach: Friston et al. (1992) — practice of paced finger movements with PET
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Found no change in sensorimotor cortex activation as subjects practiced, but changes
-    in movement execution as subjects became more skilled confounded the results, making it impossible
-    to tell whether a brain-region change reflected learning or simply altered movement kinematics.
+  why_it_failed: Found no change in sensorimotor cortex activation as subjects practiced,
+    but changes in movement execution as subjects became more skilled confounded the
+    results, making it impossible to tell whether a brain-region change reflected
+    learning or simply altered movement kinematics.
   span: s:014
-- approach: Seitz et al. (1990) and Grafton et al. (1992) — practice-dependent SMC activation studies
+- approach: Seitz et al. (1990) and Grafton et al. (1992) — practice-dependent SMC
+    activation studies
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Found increased sensorimotor cortex activation with practice, but without holding motor
-    output constant, one could not tell whether a brain-region change reflected learning or simply altered
-    movement kinematics, because practice confounded both cognitive and motor dimensions simultaneously.
+  why_it_failed: Found increased sensorimotor cortex activation with practice, but
+    without holding motor output constant, one could not tell whether a brain-region
+    change reflected learning or simply altered movement kinematics, because practice
+    confounded both cognitive and motor dimensions simultaneously.
   span: s:014
 operator_interface:
   requires:
-  - Two conditions that share an identical low-level output manifold (same motor commands, same kinematics)
+  - Two conditions that share an identical low-level output manifold (same motor commands,
+    same kinematics)
   - A third baseline condition (rest) to anchor absolute activation levels
-  - Ability to verify post-hoc that the shared output component is in fact matched (e.g., identical keypress
-    counts, zero omissions)
+  - Ability to verify post-hoc that the shared output component is in fact matched
+    (e.g., identical keypress counts, zero omissions)
   produces:
-  - A set of brain-region activations attributable exclusively to the cognitive dimension of novelty,
-    with the shared motor-execution component cancelled out
-  - A dissociation between two distinct processing pathways (novel vs. automatic) within the same anatomical
-    domain
+  - A set of brain-region activations attributable exclusively to the cognitive dimension
+    of novelty, with the shared motor-execution component cancelled out
+  - A dissociation between two distinct processing pathways (novel vs. automatic)
+    within the same anatomical domain
   conflicts_with:
-  - When the two conditions cannot be held identical in their low-level output (e.g., practice changes
-    kinematics), the confound re-enters and the contrast is uninterpretable
-  - When spatial resolution of the measurement modality is insufficient to localize subcortical structures
-    that may carry the differential signal
+  - When the two conditions cannot be held identical in their low-level output (e.g.,
+    practice changes kinematics), the confound re-enters and the contrast is uninterpretable
+  - When spatial resolution of the measurement modality is insufficient to localize
+    subcortical structures that may carry the differential signal
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Two conditions sharing an identical low-level output are contrasted against a common
-    baseline; the shared component cancels, leaving only the differential signal attributable to the manipulated
-    high-level dimension (novelty vs. automatization).
+  abstract_form: 'Two conditions sharing an identical low-level output are contrasted
+    against a common baseline; the shared component cancels, leaving only the differential
+    signal attributable to the manipulated high-level dimension (novelty vs. automatization).
 
     '
-  before_state: 'A single measurement condition conflates two co-varying factors — a shared low-level
-    execution component and a condition-specific high-level cognitive component — making it impossible
-    to attribute any observed activation change to either factor independently.
+  before_state: 'A single measurement condition conflates two co-varying factors —
+    a shared low-level execution component and a condition-specific high-level cognitive
+    component — making it impossible to attribute any observed activation change to
+    either factor independently.
 
     '
-  obstacle: 'The low-level execution component is a nuisance variable that co-activates the same neural
-    substrate as the high-level component of interest; without holding it constant, any observed change
-    is ambiguous (could reflect learning, altered kinematics, or both).
+  obstacle: 'The low-level execution component is a nuisance variable that co-activates
+    the same neural substrate as the high-level component of interest; without holding
+    it constant, any observed change is ambiguous (could reflect learning, altered
+    kinematics, or both).
 
     '
-  transformation: 'Construct a three-condition design (baseline, condition-A, condition-B) where A and
-    B produce identical low-level outputs but differ only in the high-level dimension (novel vs. overlearned).
-    Subtract baseline from each, then contrast A vs. B to cancel the shared execution component and isolate
-    the cognitive differential.
+  transformation: 'Construct a three-condition design (baseline, condition-A, condition-B)
+    where A and B produce identical low-level outputs but differ only in the high-level
+    dimension (novel vs. overlearned). Subtract baseline from each, then contrast
+    A vs. B to cancel the shared execution component and isolate the cognitive differential.
 
     '
-  invariant_exploited: 'Additive separability of the shared low-level component from the condition-specific
-    high-level component in the measured signal; the shared component is invariant across A and B by experimental
-    design, so it annihilates under subtraction.
+  invariant_exploited: 'Additive separability of the shared low-level component from
+    the condition-specific high-level component in the measured signal; the shared
+    component is invariant across A and B by experimental design, so it annihilates
+    under subtraction.
 
     '
-  cost_paid: 'Requires an overlearning phase (subjects must reach criterion on the prelearned condition
-    before scanning), which is time-intensive and may not generalize to skills that cannot be fully automatized.
-    Spatial resolution of the measurement modality (PET ~2 cm smoothed ROIs) limits fine-grained subcortical
-    localization. The design cannot distinguish sub-processes that co-occur within the novel condition
+  cost_paid: 'Requires an overlearning phase (subjects must reach criterion on the
+    prelearned condition before scanning), which is time-intensive and may not generalize
+    to skills that cannot be fully automatized. Spatial resolution of the measurement
+    modality (PET ~2 cm smoothed ROIs) limits fine-grained subcortical localization.
+    The design cannot distinguish sub-processes that co-occur within the novel condition
     (e.g., sequence encoding vs. error-monitoring).
 
     '
   preconditions:
-  - The low-level output must be held exactly identical across the two active conditions (same number
-    of actions, same kinematics, zero omissions)
-  - The overlearned condition must reach a verified automatization criterion (e.g., error-free performance
-    under dual-task load) before scanning
-  - A rest baseline must be available to anchor absolute activation levels for each condition
+  - The low-level output must be held exactly identical across the two active conditions
+    (same number of actions, same kinematics, zero omissions)
+  - The overlearned condition must reach a verified automatization criterion (e.g.,
+    error-free performance under dual-task load) before scanning
+  - A rest baseline must be available to anchor absolute activation levels for each
+    condition
   failure_modes:
-  - If practice alters movement kinematics between conditions, the shared component no longer cancels
-    and the contrast is confounded by execution differences
-  - If the high-level cognitive load of the novel condition recruits non-specific attentional or working-memory
-    resources, the differential signal may reflect general cognitive effort rather than the targeted process
-  - If the measurement modality lacks spatial resolution to distinguish adjacent subcortical structures,
-    the anatomical locus of the differential may be misattributed
+  - If practice alters movement kinematics between conditions, the shared component
+    no longer cancels and the contrast is confounded by execution differences
+  - If the high-level cognitive load of the novel condition recruits non-specific
+    attentional or working-memory resources, the differential signal may reflect general
+    cognitive effort rather than the targeted process
+  - If the measurement modality lacks spatial resolution to distinguish adjacent subcortical
+    structures, the anatomical locus of the differential may be misattributed
 sources:
 - id: PMC-6576955
   title: 'Motor sequence learning: a study with positron emission tomography'
@@ -169,6 +184,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

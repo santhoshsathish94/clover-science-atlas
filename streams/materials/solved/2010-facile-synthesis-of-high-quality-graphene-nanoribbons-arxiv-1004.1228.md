@@ -12,77 +12,88 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3c42047b412b0344d176b4fb36a3f7112caa39bf2d965782d31bc3fb90f860e9
-one_sentence_insight: Mild gas-phase oxidation of carbon nanotubes creates selective etch pits that, combined
-  with sonication in a stabilizing polymer solution, yield pristine graphene nanoribbons with record mobility.
-the_trick: The authors decouple defect creation from defect propagation by using a mild 500 °C calcination
-  that selectively opens pre-existing defect sites into etch pits without generating new lattice damage,
-  then rely on sonochemical energy to unzip along the tube axis from those weak points. A conjugated polymer
-  (PmPV) noncovalently wraps the freed ribbons via π-stacking, preventing restacking and enabling stable
+one_sentence_insight: Mild gas-phase oxidation of carbon nanotubes creates selective
+  etch pits that, combined with sonication in a stabilizing polymer solution, yield
+  pristine graphene nanoribbons with record mobility.
+the_trick: The authors decouple defect creation from defect propagation by using a
+  mild 500 °C calcination that selectively opens pre-existing defect sites into etch
+  pits without generating new lattice damage, then rely on sonochemical energy to
+  unzip along the tube axis from those weak points. A conjugated polymer (PmPV) noncovalently
+  wraps the freed ribbons via π-stacking, preventing restacking and enabling stable
   suspension.
-counterfactual: Without the mild oxidation step, sonication alone has no preferential unzipping initiation
-  sites on the nanotube sidewalls, so no ribbons are produced. Without the PmPV/DCE dispersion, unzipped
-  ribbons immediately restack via van der Waals forces and become inaccessible for characterization or
-  device use.
+counterfactual: Without the mild oxidation step, sonication alone has no preferential
+  unzipping initiation sites on the nanotube sidewalls, so no ribbons are produced.
+  Without the PmPV/DCE dispersion, unzipped ribbons immediately restack via van der
+  Waals forces and become inaccessible for characterization or device use.
 enabling_conditions:
-- Pre-existing defect sites on multiwalled carbon nanotube sidewalls that serve as selective oxidation
-  nucleation points at 500 °C
-- Conjugated polymer PmPV providing noncovalent π-stacking stabilization of freed nanoribbons in 1,2-dichloroethane
-- Ultracentrifugation at 40,000 rpm for density-based separation of nanoribbons from unreacted nanotubes
+- Pre-existing defect sites on multiwalled carbon nanotube sidewalls that serve as
+  selective oxidation nucleation points at 500 °C
+- Conjugated polymer PmPV providing noncovalent π-stacking stabilization of freed
+  nanoribbons in 1,2-dichloroethane
+- Ultracentrifugation at 40,000 rpm for density-based separation of nanoribbons from
+  unreacted nanotubes
 problem_structure:
-  objects: Multiwalled carbon nanotubes as precursor scaffolds; graphene nanoribbons as target products
-    characterized by width, layer count, edge smoothness, and defect density (ID/IG ratio).
-  unknown: A synthesis pathway that simultaneously maximizes structural quality (low ID/IG, atomically
-    smooth edges), electrical transport (high mobility, low resistivity), and yield for ribbons in the
-    10–30 nm width range.
-  constraints: Ribbons must be few-layer (1–3 layers), narrower than 10 nm to exhibit a useful band gap,
-    and maintain sp² lattice integrity; edge structure is dictated by parent nanotube chirality and stochastic
-    etch-pit geometry, not atomically controlled.
-  objective: Maximize carrier mobility and minimize defect density (ID/IG) while achieving sufficient
-    yield (>2% from raw soot) for device-relevant quantities of pristine narrow nanoribbons.
-  regime: Sub-20 nm width, few-layer (1–3 layer) graphene nanoribbons at room temperature and cryogenic
-    (4.2 K) conditions; transport spans diffusive (room T) to phase-coherent Fabry-Perot (4.2 K, ~200
-    nm channel).
-  invariants: The sp² carbon lattice integrity is preserved through mild oxidation (Raman D-band remains
-    low, XPS oxygen levels match pristine nanotubes); ribbon layer count is bounded by calcination pit
-    depth (1–3 walls); PmPV coating does not alter electronic structure (noncovalent interaction only).
+  objects: Multiwalled carbon nanotubes as precursor scaffolds; graphene nanoribbons
+    as target products characterized by width, layer count, edge smoothness, and defect
+    density (ID/IG ratio).
+  unknown: A synthesis pathway that simultaneously maximizes structural quality (low
+    ID/IG, atomically smooth edges), electrical transport (high mobility, low resistivity),
+    and yield for ribbons in the 10–30 nm width range.
+  constraints: Ribbons must be few-layer (1–3 layers), narrower than 10 nm to exhibit
+    a useful band gap, and maintain sp² lattice integrity; edge structure is dictated
+    by parent nanotube chirality and stochastic etch-pit geometry, not atomically
+    controlled.
+  objective: Maximize carrier mobility and minimize defect density (ID/IG) while achieving
+    sufficient yield (>2% from raw soot) for device-relevant quantities of pristine
+    narrow nanoribbons.
+  regime: Sub-20 nm width, few-layer (1–3 layer) graphene nanoribbons at room temperature
+    and cryogenic (4.2 K) conditions; transport spans diffusive (room T) to phase-coherent
+    Fabry-Perot (4.2 K, ~200 nm channel).
+  invariants: The sp² carbon lattice integrity is preserved through mild oxidation
+    (Raman D-band remains low, XPS oxygen levels match pristine nanotubes); ribbon
+    layer count is bounded by calcination pit depth (1–3 walls); PmPV coating does
+    not alter electronic structure (noncovalent interaction only).
 failed_attempts:
 - approach: Lithographic patterning of graphene
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Lithographic methods produced clean edges but were limited to substrate-bound ribbons
-    with extremely low throughput and relatively high disorder (ID/IG ~1.5), making them unsuitable for
-    scalable production or solution-phase device integration.
+  why_it_failed: Lithographic methods produced clean edges but were limited to substrate-bound
+    ribbons with extremely low throughput and relatively high disorder (ID/IG ~1.5),
+    making them unsuitable for scalable production or solution-phase device integration.
   span: s:007
-- approach: Solution-phase unzipping via potassium permanganate or lithium/ammonia oxidation
+- approach: Solution-phase unzipping via potassium permanganate or lithium/ammonia
+    oxidation
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Aggressive oxidation chemistry successfully opened nanotubes but destroyed the sp² lattice,
-    producing heavily defective nanoribbons with ID/IG > 1 and resistivity on the order of ~1 MΩ, rendering
-    them electronically useless.
+  why_it_failed: Aggressive oxidation chemistry successfully opened nanotubes but
+    destroyed the sp² lattice, producing heavily defective nanoribbons with ID/IG
+    > 1 and resistivity on the order of ~1 MΩ, rendering them electronically useless.
   span: s:003
 - approach: Masked gas-phase plasma etching
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Plasma etching yielded higher-quality ribbons but was restricted to substrate-bound nanoribbon
-    formation, precluding solution-phase processing and device integration on arbitrary substrates.
+  why_it_failed: Plasma etching yielded higher-quality ribbons but was restricted
+    to substrate-bound nanoribbon formation, precluding solution-phase processing
+    and device integration on arbitrary substrates.
   span: s:003
 - approach: Catalytic cutting and high-current pulse burning
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These methods were reported but the quality and yield of resulting ribbons were unknown,
-    leaving it impossible to determine whether they could meet the combined requirements of structural
-    quality, electrical transport, and sufficient yield.
+  why_it_failed: These methods were reported but the quality and yield of resulting
+    ribbons were unknown, leaving it impossible to determine whether they could meet
+    the combined requirements of structural quality, electrical transport, and sufficient
+    yield.
   span: s:003
 operator_interface:
   requires:
-  - A tubular or layered precursor with pre-existing defect sites on its surface that can serve as preferential
-    reaction initiation points
-  - A mild oxidative treatment window narrow enough to open existing defects without creating new lattice
-    damage
+  - A tubular or layered precursor with pre-existing defect sites on its surface that
+    can serve as preferential reaction initiation points
+  - A mild oxidative treatment window narrow enough to open existing defects without
+    creating new lattice damage
   - A stabilizing dispersant medium that prevents restacking of liberated fragments
   produces:
-  - Narrow quasi-one-dimensional strips with near-atomically-smooth edges and low defect density (ID/IG
-    ≪ 1)
+  - Narrow quasi-one-dimensional strips with near-atomically-smooth edges and low
+    defect density (ID/IG ≪ 1)
   - Phase-coherent electronic transport over sub-micron channel lengths
   conflicts_with:
   - Precursors lacking pre-existing defect sites (no initiation points for unzipping)
@@ -90,56 +101,61 @@ operator_interface:
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: selective_defect_seeded_propagation
-  abstract_form: 'A two-phase transformation that first selectively activates pre-existing weak points
-    via a sub-threshold energy input, then propagates structural decomposition along a preferred axis
-    from those activated points using a distinct mechanical driver, decoupling defect initiation from
-    defect propagation.
+  abstract_form: 'A two-phase transformation that first selectively activates pre-existing
+    weak points via a sub-threshold energy input, then propagates structural decomposition
+    along a preferred axis from those activated points using a distinct mechanical
+    driver, decoupling defect initiation from defect propagation.
 
     '
-  before_state: 'A closed tubular or layered structure with a continuous lattice and a low but nonzero
-    density of pre-existing defect sites distributed stochastically along its surface.
+  before_state: 'A closed tubular or layered structure with a continuous lattice and
+    a low but nonzero density of pre-existing defect sites distributed stochastically
+    along its surface.
 
     '
-  obstacle: 'Aggressive energy input sufficient to initiate structural decomposition also creates new
-    defects that destroy the lattice integrity of the product; mild energy input sufficient to preserve
-    the lattice cannot initiate decomposition at scale. No single energy regime simultaneously opens initiation
-    sites and preserves structural quality.
+  obstacle: 'Aggressive energy input sufficient to initiate structural decomposition
+    also creates new defects that destroy the lattice integrity of the product; mild
+    energy input sufficient to preserve the lattice cannot initiate decomposition
+    at scale. No single energy regime simultaneously opens initiation sites and preserves
+    structural quality.
 
     '
-  transformation: 'Phase 1 — Apply a sub-threshold oxidative treatment that selectively reacts with pre-existing
-    defect sites (which have lower activation barriers than pristine lattice), opening them into etch
-    pits without creating new defects. Phase 2 — Apply mechanical energy (sonication) that preferentially
-    propagates unzipping along the structural axis from the etch pits, while a conjugated dispersant noncovalently
+  transformation: 'Phase 1 — Apply a sub-threshold oxidative treatment that selectively
+    reacts with pre-existing defect sites (which have lower activation barriers than
+    pristine lattice), opening them into etch pits without creating new defects. Phase
+    2 — Apply mechanical energy (sonication) that preferentially propagates unzipping
+    along the structural axis from the etch pits, while a conjugated dispersant noncovalently
     stabilizes liberated fragments against restacking.
 
     '
-  invariant_exploited: 'The activation-energy gap between pre-existing defect sites and pristine lattice:
-    defects react at lower temperatures than the perfect lattice, so a narrow thermal window selectively
-    opens defects while leaving the sp² network intact. This exploits the thermodynamic selectivity of
-    defect-site reactivity over basal-plane reactivity.
+  invariant_exploited: 'The activation-energy gap between pre-existing defect sites
+    and pristine lattice: defects react at lower temperatures than the perfect lattice,
+    so a narrow thermal window selectively opens defects while leaving the sp² network
+    intact. This exploits the thermodynamic selectivity of defect-site reactivity
+    over basal-plane reactivity.
 
     '
-  cost_paid: 'Low yield (~2% of precursor mass) because only nanotubes with suitably positioned pre-existing
-    defects are unzipped; stochastic etch-pit placement means edge structure is uncontrolled and determined
-    by original chirality; the sub-threshold thermal window caps product thickness to a few atomic layers.
+  cost_paid: 'Low yield (~2% of precursor mass) because only nanotubes with suitably
+    positioned pre-existing defects are unzipped; stochastic etch-pit placement means
+    edge structure is uncontrolled and determined by original chirality; the sub-threshold
+    thermal window caps product thickness to a few atomic layers.
 
     '
   preconditions:
-  - Precursor must possess a nonzero density of pre-existing surface defect sites (pristine defect-free
-    precursors yield no initiation points)
-  - A thermal treatment window must exist where defect-site oxidation rate exceeds basal-plane oxidation
-    rate by sufficient margin
-  - A dispersant with affinity for the liberated fragment surface must be available to prevent irreversible
-    restacking
+  - Precursor must possess a nonzero density of pre-existing surface defect sites
+    (pristine defect-free precursors yield no initiation points)
+  - A thermal treatment window must exist where defect-site oxidation rate exceeds
+    basal-plane oxidation rate by sufficient margin
+  - A dispersant with affinity for the liberated fragment surface must be available
+    to prevent irreversible restacking
   failure_modes:
-  - If the oxidative treatment exceeds the selectivity window, new lattice defects are created and product
-    quality collapses (ID/IG > 1)
-  - If the precursor has zero pre-existing defects, no etch pits form and unzipping cannot initiate regardless
-    of mechanical energy applied
-  - Edge chemistry and chirality remain stochastic and uncontrolled, precluding applications requiring
-    atomically precise edge structure
-  - Product thickness is bounded by the maximum etch-pit depth achievable within the selective thermal
-    window
+  - If the oxidative treatment exceeds the selectivity window, new lattice defects
+    are created and product quality collapses (ID/IG > 1)
+  - If the precursor has zero pre-existing defects, no etch pits form and unzipping
+    cannot initiate regardless of mechanical energy applied
+  - Edge chemistry and chirality remain stochastic and uncontrolled, precluding applications
+    requiring atomically precise edge structure
+  - Product thickness is bounded by the maximum etch-pit depth achievable within the
+    selective thermal window
 sources:
 - id: ARXIV-1004.1228
   title: Facile synthesis of high-quality graphene nanoribbons
@@ -183,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

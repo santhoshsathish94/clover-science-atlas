@@ -12,141 +12,165 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 6c5189261f8dcb2db755c31eaeff77e618212457b41400ff9894e7e45c2baeee
-one_sentence_insight: No low-degree threshold test can distinguish a standard Gaussian from a hidden-direction
-  moment-matching distribution unless the dimension or sample size is exponentially large in the matched-moment
-  count.
-the_trick: Replace Gaussian samples one-by-one with alternative samples in a hybrid argument, bounding
-  each replacement step by constructing a smooth surrogate function h that approximates the discontinuous
-  sign of the polynomial under Gaussian inputs. The smoothness of h is guaranteed by a strong anti-concentration
-  result showing that low-degree polynomials have derivative norms that grow predictably, with failure
-  probability only polynomial in the degree k rather than the worse dependence from Carbery-Wright.
-counterfactual: Without the polynomial-in-k anti-concentration bound, the mollification error would scale
-  too badly with degree, collapsing the degree bound k below any useful threshold and making the entire
-  PTF lower bound vacuous.
+one_sentence_insight: No low-degree threshold test can distinguish a standard Gaussian
+  from a hidden-direction moment-matching distribution unless the dimension or sample
+  size is exponentially large in the matched-moment count.
+the_trick: Replace Gaussian samples one-by-one with alternative samples in a hybrid
+  argument, bounding each replacement step by constructing a smooth surrogate function
+  h that approximates the discontinuous sign of the polynomial under Gaussian inputs.
+  The smoothness of h is guaranteed by a strong anti-concentration result showing
+  that low-degree polynomials have derivative norms that grow predictably, with failure
+  probability only polynomial in the degree k rather than the worse dependence from
+  Carbery-Wright.
+counterfactual: Without the polynomial-in-k anti-concentration bound, the mollification
+  error would scale too badly with degree, collapsing the degree bound k below any
+  useful threshold and making the entire PTF lower bound vacuous.
 enabling_conditions:
-- The alternative distribution A matches the first m moments of N(0,1) along the hidden direction, enabling
-  moment-matching to control each hybrid replacement step.
-- Strong anti-concentration of low-degree polynomials gives failure probability O(k^2 * epsilon), polynomial
-  in k, which is the critical ingredient for bounding the degree parameter.
-- The dimension d is large enough that max(k,m) < d^{c*/C*}, keeping the problem in the regime where exponential-time
-  enumeration of directions is infeasible.
+- The alternative distribution A matches the first m moments of N(0,1) along the hidden
+  direction, enabling moment-matching to control each hybrid replacement step.
+- Strong anti-concentration of low-degree polynomials gives failure probability O(k^2
+  * epsilon), polynomial in k, which is the critical ingredient for bounding the degree
+  parameter.
+- The dimension d is large enough that max(k,m) < d^{c*/C*}, keeping the problem in
+  the regime where exponential-time enumeration of directions is infeasible.
 problem_structure:
-  objects: Degree-k multivariate polynomial p on n samples in R^d, a hidden unit direction v in S^{d-1},
-    a univariate distribution A matching m moments of N(0,1), and the sign function sgn(p) applied to
-    n i.i.d. samples.
-  unknown: The minimum sample complexity n and polynomial degree k required for any PTF test to distinguish
-    the null (standard Gaussian) from the alternative (hidden-direction moment-matching distribution)
-    with non-trivial advantage.
-  constraints: The alternative distribution is Gaussian in all d-1 directions orthogonal to v; the non-Gaussian
-    component A matches exactly m moments of N(0,1); the test is restricted to sign(p) for a degree-k
-    polynomial p; m must be even; max(k,m) must be sub-exponential in d.
-  objective: Prove that no degree-k PTF test achieves advantage greater than 0.11 when n < d^{(1/4-c*)m}
-    and max(k,m) < d^{c*/C*}, establishing an information-computation gap.
-  regime: High-dimensional regime where d is large, sample size n is sub-exponential in d (specifically
-    n < d^{Omega(m)}), and polynomial degree k is sub-exponential in d; the gap between the PTF bound
-    d^{(1/4-c*)m} and the SQ/LDP bound d^{(1/2-c*)m} is inherent.
-  invariants: The first m moments of the non-Gaussian component A are identical to those of N(0,1); the
-    distribution is exactly Gaussian in all d-1 orthogonal directions; the hidden direction v is uniformly
-    random on the unit sphere.
+  objects: Degree-k multivariate polynomial p on n samples in R^d, a hidden unit direction
+    v in S^{d-1}, a univariate distribution A matching m moments of N(0,1), and the
+    sign function sgn(p) applied to n i.i.d. samples.
+  unknown: The minimum sample complexity n and polynomial degree k required for any
+    PTF test to distinguish the null (standard Gaussian) from the alternative (hidden-direction
+    moment-matching distribution) with non-trivial advantage.
+  constraints: The alternative distribution is Gaussian in all d-1 directions orthogonal
+    to v; the non-Gaussian component A matches exactly m moments of N(0,1); the test
+    is restricted to sign(p) for a degree-k polynomial p; m must be even; max(k,m)
+    must be sub-exponential in d.
+  objective: Prove that no degree-k PTF test achieves advantage greater than 0.11
+    when n < d^{(1/4-c*)m} and max(k,m) < d^{c*/C*}, establishing an information-computation
+    gap.
+  regime: High-dimensional regime where d is large, sample size n is sub-exponential
+    in d (specifically n < d^{Omega(m)}), and polynomial degree k is sub-exponential
+    in d; the gap between the PTF bound d^{(1/4-c*)m} and the SQ/LDP bound d^{(1/2-c*)m}
+    is inherent.
+  invariants: The first m moments of the non-Gaussian component A are identical to
+    those of N(0,1); the distribution is exactly Gaussian in all d-1 orthogonal directions;
+    the hidden direction v is uniformly random on the unit sphere.
 failed_attempts:
-- approach: Low-degree polynomial (LDP) test lower bounds via second-moment/Chebyshev argument
+- approach: Low-degree polynomial (LDP) test lower bounds via second-moment/Chebyshev
+    argument
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: LDP lower bounds only rule out tests that threshold at the midpoint of two expectations
-    using a specific Chebyshev-based proof technique, leaving open whether some other low-degree polynomial
-    thresholded differently or used in a different way could succeed; the authors demonstrate distribution
-    pairs where no polynomial satisfies the LDP separation condition yet PTF tests still solve the problem.
+  why_it_failed: LDP lower bounds only rule out tests that threshold at the midpoint
+    of two expectations using a specific Chebyshev-based proof technique, leaving
+    open whether some other low-degree polynomial thresholded differently or used
+    in a different way could succeed; the authors demonstrate distribution pairs where
+    no polynomial satisfies the LDP separation condition yet PTF tests still solve
+    the problem.
   span: s:015
 - approach: Pseudorandom generator constructions fooling PTFs under structured distributions
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: PRG literature constructed generators fooling PTFs evaluated on a single vector under
-    structured distributions like Gaussians, but those techniques targeted low-entropy distributions on
-    single vectors, not on n-sample tensors, requiring new structural results about how low-degree polynomials
-    behave when restricted to random directions in high dimensions.
+  why_it_failed: PRG literature constructed generators fooling PTFs evaluated on a
+    single vector under structured distributions like Gaussians, but those techniques
+    targeted low-entropy distributions on single vectors, not on n-sample tensors,
+    requiring new structural results about how low-degree polynomials behave when
+    restricted to random directions in high dimensions.
   span: s:023
 - approach: Direct Taylor expansion or moment-matching on sgn(p)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The function sgn(p) is discontinuous wherever p equals zero, so Taylor expansion or direct
-    moment-matching arguments cannot be applied to control the hybrid replacement steps without first
-    mollifying the sign function into a smooth surrogate.
+  why_it_failed: The function sgn(p) is discontinuous wherever p equals zero, so Taylor
+    expansion or direct moment-matching arguments cannot be applied to control the
+    hybrid replacement steps without first mollifying the sign function into a smooth
+    surrogate.
   span: s:038
 operator_interface:
   requires:
-  - A target function that is a discontinuous indicator (sign) of a low-degree multivariate polynomial
-  - Input distributions that agree on a specified number of moments along a hidden low-dimensional structure
-  - A smooth surrogate function constructible via mollification near the zero-set of the polynomial
-  - A strong anti-concentration bound with failure probability polynomial in the polynomial degree
+  - A target function that is a discontinuous indicator (sign) of a low-degree multivariate
+    polynomial
+  - Input distributions that agree on a specified number of moments along a hidden
+    low-dimensional structure
+  - A smooth surrogate function constructible via mollification near the zero-set
+    of the polynomial
+  - A strong anti-concentration bound with failure probability polynomial in the polynomial
+    degree
   produces:
-  - An indistinguishability guarantee bounding the advantage of any degree-k threshold test between two
-    distributions
+  - An indistinguishability guarantee bounding the advantage of any degree-k threshold
+    test between two distributions
   - A lower bound on the number of samples or degree required for computational separation
   conflicts_with:
-  - When the number of matched moments approaches the ambient dimension (exponential-time enumeration
-    becomes feasible)
-  - When the anti-concentration bound degrades to super-polynomial failure probability in the degree parameter
+  - When the number of matched moments approaches the ambient dimension (exponential-time
+    enumeration becomes feasible)
+  - When the anti-concentration bound degrades to super-polynomial failure probability
+    in the degree parameter
   - When the test function is not expressible as a threshold of a low-degree polynomial
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'A hybrid replacement argument progressively substitutes samples from one distribution
-    with samples from a moment-matching alternative, bounding each step''s error via a smooth mollified
-    surrogate of a discontinuous threshold function, where the surrogate''s accuracy is guaranteed by
-    strong anti-concentration of low-degree polynomials with polynomial-in-degree failure probability.
+  abstract_form: 'A hybrid replacement argument progressively substitutes samples
+    from one distribution with samples from a moment-matching alternative, bounding
+    each step''s error via a smooth mollified surrogate of a discontinuous threshold
+    function, where the surrogate''s accuracy is guaranteed by strong anti-concentration
+    of low-degree polynomials with polynomial-in-degree failure probability.
 
     '
-  before_state: 'Two distributions over a high-dimensional space that are identical in all but a hidden
-    low-dimensional structure, where the structure matches a specified number of moments with the reference
-    distribution; a discontinuous threshold test (sign of a low-degree polynomial) is applied to n samples
-    from either distribution.
+  before_state: 'Two distributions over a high-dimensional space that are identical
+    in all but a hidden low-dimensional structure, where the structure matches a specified
+    number of moments with the reference distribution; a discontinuous threshold test
+    (sign of a low-degree polynomial) is applied to n samples from either distribution.
 
     '
-  obstacle: 'The threshold function is discontinuous at the zero-set of the underlying polynomial, preventing
-    direct Taylor expansion or moment-matching arguments; prior second-moment/Chebyshev techniques only
-    rule out a narrow subclass of tests (those thresholding at a specific midpoint), leaving general threshold
-    tests unresolved; existing anti-concentration tools (e.g., Carbery-Wright) yield failure probabilities
+  obstacle: 'The threshold function is discontinuous at the zero-set of the underlying
+    polynomial, preventing direct Taylor expansion or moment-matching arguments; prior
+    second-moment/Chebyshev techniques only rule out a narrow subclass of tests (those
+    thresholding at a specific midpoint), leaving general threshold tests unresolved;
+    existing anti-concentration tools (e.g., Carbery-Wright) yield failure probabilities
     too weak to support strong degree lower bounds.
 
     '
-  transformation: '(1) Construct a smooth surrogate h in [0,1] that approximates the discontinuous threshold
-    function under the reference distribution by mollifying near the polynomial''s zero-set. (2) Replace
-    input samples one-by-one from the reference to the alternative distribution (hybrid argument). (3)
-    At each replacement step, bound the expectation change of h using the moment-matching condition and
-    the smoothness of h. (4) Control the disagreement region between h and the true threshold via a strong
-    anti-concentration inequality bounding the probability that all partial derivatives up to order t
-    are simultaneously small, with failure probability O(k^2 * epsilon) — polynomial in the degree k.
+  transformation: '(1) Construct a smooth surrogate h in [0,1] that approximates the
+    discontinuous threshold function under the reference distribution by mollifying
+    near the polynomial''s zero-set. (2) Replace input samples one-by-one from the
+    reference to the alternative distribution (hybrid argument). (3) At each replacement
+    step, bound the expectation change of h using the moment-matching condition and
+    the smoothness of h. (4) Control the disagreement region between h and the true
+    threshold via a strong anti-concentration inequality bounding the probability
+    that all partial derivatives up to order t are simultaneously small, with failure
+    probability O(k^2 * epsilon) — polynomial in the degree k.
 
     '
-  invariant_exploited: 'The moment-matching condition ensures that any smooth function of bounded degree
-    has nearly identical expectation under both distributions; the strong anti-concentration of low-degree
-    polynomials guarantees that the gradient norms of the polynomial do not simultaneously collapse, so
-    the mollification region (where h and the threshold disagree) has small measure under the reference
-    distribution.
+  invariant_exploited: 'The moment-matching condition ensures that any smooth function
+    of bounded degree has nearly identical expectation under both distributions; the
+    strong anti-concentration of low-degree polynomials guarantees that the gradient
+    norms of the polynomial do not simultaneously collapse, so the mollification region
+    (where h and the threshold disagree) has small measure under the reference distribution.
 
     '
-  cost_paid: 'The degree bound k is restricted to sub-polynomial in the ambient dimension (k < d^{c*});
-    the sample bound n is restricted to a specific polynomial power of d; the anti-concentration parameter
-    epsilon is set to k^{-2.1}, requiring a union bound over derivative orders; the hybrid argument introduces
-    a factor of n in the total error budget (each step must be o(1/n)).
+  cost_paid: 'The degree bound k is restricted to sub-polynomial in the ambient dimension
+    (k < d^{c*}); the sample bound n is restricted to a specific polynomial power
+    of d; the anti-concentration parameter epsilon is set to k^{-2.1}, requiring a
+    union bound over derivative orders; the hybrid argument introduces a factor of
+    n in the total error budget (each step must be o(1/n)).
 
     '
   preconditions:
-  - The alternative distribution must match at least m moments of the reference distribution along the
-    hidden structure
-  - The test function must be expressible as the sign of a polynomial of degree at most k
-  - The number of matched moments m must satisfy m < d^{c*/C*} (otherwise exponential-time enumeration
-    of directions is feasible)
-  - A strong anti-concentration result with failure probability polynomial (not merely polynomial in 1/epsilon
-    with worse degree dependence) must be available for the relevant polynomial class
+  - The alternative distribution must match at least m moments of the reference distribution
+    along the hidden structure
+  - The test function must be expressible as the sign of a polynomial of degree at
+    most k
+  - The number of matched moments m must satisfy m < d^{c*/C*} (otherwise exponential-time
+    enumeration of directions is feasible)
+  - A strong anti-concentration result with failure probability polynomial (not merely
+    polynomial in 1/epsilon with worse degree dependence) must be available for the
+    relevant polynomial class
   failure_modes:
-  - When m approaches d, the hidden structure becomes detectable by exhaustive directional search, collapsing
-    the lower bound
-  - When the anti-concentration bound degrades (e.g., using a weaker inequality with super-polynomial
-    failure probability in k), the degree bound k becomes too weak to be meaningful
-  - When the alternative distribution does not match enough moments, the moment-matching step in the hybrid
-    argument fails and the replacement error is no longer o(1/n)
-  - The technique does not extend to problems where the hidden structure is not a single direction or
-    where the test function is not a polynomial threshold
+  - When m approaches d, the hidden structure becomes detectable by exhaustive directional
+    search, collapsing the lower bound
+  - When the anti-concentration bound degrades (e.g., using a weaker inequality with
+    super-polynomial failure probability in k), the degree bound k becomes too weak
+    to be meaningful
+  - When the alternative distribution does not match enough moments, the moment-matching
+    step in the hybrid argument fails and the replacement error is no longer o(1/n)
+  - The technique does not extend to problems where the hidden structure is not a
+    single direction or where the test function is not a polynomial threshold
 sources:
 - id: ARXIV-2511.19398
   title: PTF Testing Lower Bounds for Non-Gaussian Component Analysis
@@ -193,6 +217,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

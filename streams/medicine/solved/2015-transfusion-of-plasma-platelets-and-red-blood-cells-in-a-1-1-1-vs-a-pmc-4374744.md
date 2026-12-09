@@ -2,8 +2,9 @@
 schema_version: '2.1'
 id: PMC-4374744
 kind: solved_problem
-title: 'Transfusion of Plasma, Platelets, and Red Blood Cells in a 1:1:1 vs a 1:1:2 Ratio and Mortality
-  in Patients With Severe Trauma: The PROPPR Randomized Clinical Trial'
+title: 'Transfusion of Plasma, Platelets, and Red Blood Cells in a 1:1:1 vs a 1:1:2
+  Ratio and Mortality in Patients With Severe Trauma: The PROPPR Randomized Clinical
+  Trial'
 year: 2015
 streams:
 - medicine
@@ -13,152 +14,172 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e215a676e754b9df8b6f895d0a45b486cc2d26979f6f929edb3c308b4066ac81
-one_sentence_insight: A 1:1:1 ratio of plasma, platelets, and red blood cells significantly reduced death
-  from exsanguination within 24 hours compared to 1:1:2, though overall mortality was not significantly
-  different.
-the_trick: The trial blinded treating physicians to the transfusion ratio by sealing blood product containers
-  prepared by each site's blood bank and delivering them to the bedside within 10 minutes, breaking the
-  seal only at the moment of randomization. This eliminated selection bias and clinician-judgment confounding
-  that plagued prior observational studies, allowing a clean causal comparison of fixed ratios.
-counterfactual: Without blinding, clinician judgment about which patients needed more plasma versus RBCs
-  would have introduced confounding by indication, making it impossible to attribute the observed 5.4%
-  absolute reduction in exsanguination death to the ratio itself rather than to differential clinical
-  decision-making.
+one_sentence_insight: A 1:1:1 ratio of plasma, platelets, and red blood cells significantly
+  reduced death from exsanguination within 24 hours compared to 1:1:2, though overall
+  mortality was not significantly different.
+the_trick: The trial blinded treating physicians to the transfusion ratio by sealing
+  blood product containers prepared by each site's blood bank and delivering them
+  to the bedside within 10 minutes, breaking the seal only at the moment of randomization.
+  This eliminated selection bias and clinician-judgment confounding that plagued prior
+  observational studies, allowing a clean causal comparison of fixed ratios.
+counterfactual: Without blinding, clinician judgment about which patients needed more
+  plasma versus RBCs would have introduced confounding by indication, making it impossible
+  to attribute the observed 5.4% absolute reduction in exsanguination death to the
+  ratio itself rather than to differential clinical decision-making.
 enabling_conditions:
-- Sealed opaque blood product containers enabling true blinding of transfusion ratio at bedside
+- Sealed opaque blood product containers enabling true blinding of transfusion ratio
+  at bedside
 - Rapid blood bank activation protocol delivering products within 10 minutes of enrollment
-- Pragmatic enrollment under exception from informed consent for patients unable to consent due to injury
-  severity
-- Twelve level I trauma centers providing sufficient volume to randomize 680 patients with 95% power for
-  a prespecified 10% mortality difference at 24 hours
-- Use of Assessment of Blood Consumption score or physician judgment as objective enrollment criteria
+- Pragmatic enrollment under exception from informed consent for patients unable to
+  consent due to injury severity
+- Twelve level I trauma centers providing sufficient volume to randomize 680 patients
+  with 95% power for a prespecified 10% mortality difference at 24 hours
+- Use of Assessment of Blood Consumption score or physician judgment as objective
+  enrollment criteria
 problem_structure:
-  objects: Severely injured trauma patients requiring massive transfusion; three blood product components
-    (plasma, platelets, packed red blood cells) administered in fixed unit ratios per sealed container.
-  unknown: The optimal fixed ratio of plasma:platelets:RBCs that minimizes mortality and maximizes hemostasis
-    achievement in patients predicted to require massive transfusion.
-  constraints: Patients are actively hemorrhaging and cannot consent; enrollment must occur within minutes
-    of arrival; blood products must be prepared and delivered under 10 minutes; ratio assignment must
-    be blinded to treating clinicians; post-randomization clinical care is unblinded and heterogeneous.
-  objective: Minimize all-cause mortality at 24 hours and 30 days while maximizing rate of achieving anatomic
-    hemostasis and minimizing death from exsanguination, without increasing transfusion-related complications.
-  regime: Multicenter pragmatic randomized trial regime with 680 patients across 12 level I trauma centers;
-    powered for a prespecified 10% absolute mortality difference at 24 hours but underpowered for the
-    observed 4.2% effect size.
-  invariants: Total blood product volume is titrated to clinical need; both arms receive the same components
-    (plasma, platelets, RBCs) but in different proportions; post-intervention resuscitation is unblinded
-    and guided by laboratory values in both groups.
+  objects: Severely injured trauma patients requiring massive transfusion; three blood
+    product components (plasma, platelets, packed red blood cells) administered in
+    fixed unit ratios per sealed container.
+  unknown: The optimal fixed ratio of plasma:platelets:RBCs that minimizes mortality
+    and maximizes hemostasis achievement in patients predicted to require massive
+    transfusion.
+  constraints: Patients are actively hemorrhaging and cannot consent; enrollment must
+    occur within minutes of arrival; blood products must be prepared and delivered
+    under 10 minutes; ratio assignment must be blinded to treating clinicians; post-randomization
+    clinical care is unblinded and heterogeneous.
+  objective: Minimize all-cause mortality at 24 hours and 30 days while maximizing
+    rate of achieving anatomic hemostasis and minimizing death from exsanguination,
+    without increasing transfusion-related complications.
+  regime: Multicenter pragmatic randomized trial regime with 680 patients across 12
+    level I trauma centers; powered for a prespecified 10% absolute mortality difference
+    at 24 hours but underpowered for the observed 4.2% effect size.
+  invariants: Total blood product volume is titrated to clinical need; both arms receive
+    the same components (plasma, platelets, RBCs) but in different proportions; post-intervention
+    resuscitation is unblinded and guided by laboratory values in both groups.
 failed_attempts:
-- approach: Retrospective and observational studies of damage control resuscitation ratios
+- approach: Retrospective and observational studies of damage control resuscitation
+    ratios
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Observational studies could not establish causation because clinician judgment about
-    which patients received higher plasma ratios was confounded by injury severity, survivorship bias,
-    and inability to blind treatment assignment, making it impossible to separate the effect of the ratio
-    from the effect of clinical decision-making.
+  why_it_failed: Observational studies could not establish causation because clinician
+    judgment about which patients received higher plasma ratios was confounded by
+    injury severity, survivorship bias, and inability to blind treatment assignment,
+    making it impossible to separate the effect of the ratio from the effect of clinical
+    decision-making.
   span: s:007
 - approach: PROMMTT observational study of early plasma transfusion
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The PROMMTT study showed that early plasma transfusion was associated with improved 6-hour
-    survival, but as an observational study it could not establish causation or compare fixed ratios,
-    leaving the optimal transfusion strategy unresolved.
+  why_it_failed: The PROMMTT study showed that early plasma transfusion was associated
+    with improved 6-hour survival, but as an observational study it could not establish
+    causation or compare fixed ratios, leaving the optimal transfusion strategy unresolved.
   span: s:008
 - approach: Small randomized trials with unblinded assignment and delayed enrollment
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Existing randomized trials were limited by small sample sizes, lack of blinded assignment,
-    enrollment only after bleeding had already slowed, and absence of survival as a primary endpoint,
-    preventing them from resolving the question of optimal ratio in actively hemorrhaging patients.
+  why_it_failed: Existing randomized trials were limited by small sample sizes, lack
+    of blinded assignment, enrollment only after bleeding had already slowed, and
+    absence of survival as a primary endpoint, preventing them from resolving the
+    question of optimal ratio in actively hemorrhaging patients.
   span: s:039
 - approach: Concerns about safety of large-volume plasma-containing products
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Concerns that large amounts of plasma-containing products would increase inflammatory-mediated
-    complications such as ARDS, multiple organ failure, venous thromboembolism, and sepsis could not be
-    resolved through retrospective studies alone, requiring a properly powered prospective trial with
-    prespecified safety endpoints.
+  why_it_failed: Concerns that large amounts of plasma-containing products would increase
+    inflammatory-mediated complications such as ARDS, multiple organ failure, venous
+    thromboembolism, and sepsis could not be resolved through retrospective studies
+    alone, requiring a properly powered prospective trial with prespecified safety
+    endpoints.
   span: s:007
 operator_interface:
   requires:
-  - A population identifiable by a rapid, pre-treatment eligibility criterion (e.g., a screening score
-    or clinician judgment threshold) enabling enrollment before outcome-determining confounders are fully
-    manifest
-  - A sealed, blinded delivery mechanism that prevents treating agents from inferring arm assignment before
-    randomization is locked
-  - A primary endpoint with sufficient event rate and follow-up completeness to power the comparison at
-    the observed effect size
+  - A population identifiable by a rapid, pre-treatment eligibility criterion (e.g.,
+    a screening score or clinician judgment threshold) enabling enrollment before
+    outcome-determining confounders are fully manifest
+  - A sealed, blinded delivery mechanism that prevents treating agents from inferring
+    arm assignment before randomization is locked
+  - A primary endpoint with sufficient event rate and follow-up completeness to power
+    the comparison at the observed effect size
   produces:
-  - A blinded, randomized comparison of two fixed-ratio multi-component interventions with causal attribution
-    of differential outcomes to the ratio parameter
-  - Quantified absolute risk reduction and NNT for the primary composite or component-specific endpoint
+  - A blinded, randomized comparison of two fixed-ratio multi-component interventions
+    with causal attribution of differential outcomes to the ratio parameter
+  - Quantified absolute risk reduction and NNT for the primary composite or component-specific
+    endpoint
   conflicts_with:
-  - When post-randomization rescue or catch-up protocols in the control arm converge toward the intervention
-    arm, diluting the between-arm contrast below detectable thresholds
-  - When competing causes of death or morbidity are highly prevalent and heterogeneous, masking the specific
-    mechanism under test
+  - When post-randomization rescue or catch-up protocols in the control arm converge
+    toward the intervention arm, diluting the between-arm contrast below detectable
+    thresholds
+  - When competing causes of death or morbidity are highly prevalent and heterogeneous,
+    masking the specific mechanism under test
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: blinded_ratio_randomization_with_sealed_delivery
-  abstract_form: 'A randomized controlled comparison of two fixed multi-component intervention ratios,
-    enforced by sealed delivery containers that prevent treatment-agent inference, isolating the causal
-    effect of the ratio parameter on a primary outcome in a population identified by rapid pre-treatment
-    eligibility screening.
+  abstract_form: 'A randomized controlled comparison of two fixed multi-component
+    intervention ratios, enforced by sealed delivery containers that prevent treatment-agent
+    inference, isolating the causal effect of the ratio parameter on a primary outcome
+    in a population identified by rapid pre-treatment eligibility screening.
 
     '
-  before_state: 'A population of subjects meeting a rapid eligibility threshold, with a multi-component
-    intervention whose optimal component ratio is unknown; prior evidence is limited to unblinded observational
-    studies subject to selection and survivorship bias, and existing trials are underpowered or lack blinded
-    assignment.
+  before_state: 'A population of subjects meeting a rapid eligibility threshold, with
+    a multi-component intervention whose optimal component ratio is unknown; prior
+    evidence is limited to unblinded observational studies subject to selection and
+    survivorship bias, and existing trials are underpowered or lack blinded assignment.
 
     '
-  obstacle: 'The causal effect of the intervention ratio cannot be identified from observational data
-    because treatment assignment is confounded by clinician judgment, timing bias, and survivorship; unblinded
-    randomized designs remain vulnerable to differential co-intervention and post-assignment behavioral
-    adjustment.
+  obstacle: 'The causal effect of the intervention ratio cannot be identified from
+    observational data because treatment assignment is confounded by clinician judgment,
+    timing bias, and survivorship; unblinded randomized designs remain vulnerable
+    to differential co-intervention and post-assignment behavioral adjustment.
 
     '
-  transformation: '(1) Define a rapid pre-treatment eligibility criterion to enroll subjects before outcome-determining
-    confounders fully manifest. (2) Prepare sealed, opaque intervention containers encoding the assigned
-    ratio, delivered within a fixed short time window. (3) Randomize subjects to one of two ratio arms;
-    break the seal only at the moment of randomization, preventing treatment-agent inference. (4) Compare
-    a prespecified primary outcome between arms with intention-to-treat analysis.
+  transformation: '(1) Define a rapid pre-treatment eligibility criterion to enroll
+    subjects before outcome-determining confounders fully manifest. (2) Prepare sealed,
+    opaque intervention containers encoding the assigned ratio, delivered within a
+    fixed short time window. (3) Randomize subjects to one of two ratio arms; break
+    the seal only at the moment of randomization, preventing treatment-agent inference.
+    (4) Compare a prespecified primary outcome between arms with intention-to-treat
+    analysis.
 
     '
-  invariant_exploited: 'The sealed-container blinding invariant: the treatment ratio is physically encoded
-    and opaque until randomization, ensuring that no post-assignment behavioral adjustment by treating
-    agents can differentially contaminate the two arms before the intervention window closes.
+  invariant_exploited: 'The sealed-container blinding invariant: the treatment ratio
+    is physically encoded and opaque until randomization, ensuring that no post-assignment
+    behavioral adjustment by treating agents can differentially contaminate the two
+    arms before the intervention window closes.
 
     '
-  cost_paid: '(1) The ratio components are co-administered and cannot be individually deconvolved (e.g.,
-    plasma vs. platelet contribution). (2) Post-intervention rescue protocols in the control arm may converge
-    toward the intervention arm, diluting the detectable effect at later time points. (3) Rapid enrollment
-    under exception from informed consent may include subjects with competing fatal comorbidities, adding
-    noise to the primary endpoint.
+  cost_paid: '(1) The ratio components are co-administered and cannot be individually
+    deconvolved (e.g., plasma vs. platelet contribution). (2) Post-intervention rescue
+    protocols in the control arm may converge toward the intervention arm, diluting
+    the detectable effect at later time points. (3) Rapid enrollment under exception
+    from informed consent may include subjects with competing fatal comorbidities,
+    adding noise to the primary endpoint.
 
     '
   preconditions:
-  - A rapid, validated eligibility criterion exists that identifies the target population before the intervention
-    window closes
-  - The intervention components can be physically sealed in opaque containers with a standardized delivery
-    protocol
-  - The primary endpoint has sufficient event rate and follow-up completeness to power the comparison
-    at the expected effect size
-  - Post-intervention rescue or catch-up protocols do not fully converge the control arm toward the intervention
-    arm within the observation window
+  - A rapid, validated eligibility criterion exists that identifies the target population
+    before the intervention window closes
+  - The intervention components can be physically sealed in opaque containers with
+    a standardized delivery protocol
+  - The primary endpoint has sufficient event rate and follow-up completeness to power
+    the comparison at the expected effect size
+  - Post-intervention rescue or catch-up protocols do not fully converge the control
+    arm toward the intervention arm within the observation window
   failure_modes:
-  - Post-randomization rescue or catch-up in the control arm converges toward the intervention arm, attenuating
-    the between-arm contrast below the detection threshold at later endpoints
-  - Competing causes of death or morbidity are highly prevalent and heterogeneous, masking the specific
-    mechanism under test and diluting the primary endpoint signal
-  - The sealed delivery mechanism fails (e.g., containers are opened before randomization or delivery
-    is delayed), breaking the blinding invariant and reintroducing selection bias
-  - The intervention ratio components cannot be individually deconvolved, leaving component-specific effects
-    unresolvable
+  - Post-randomization rescue or catch-up in the control arm converges toward the
+    intervention arm, attenuating the between-arm contrast below the detection threshold
+    at later endpoints
+  - Competing causes of death or morbidity are highly prevalent and heterogeneous,
+    masking the specific mechanism under test and diluting the primary endpoint signal
+  - The sealed delivery mechanism fails (e.g., containers are opened before randomization
+    or delivery is delayed), breaking the blinding invariant and reintroducing selection
+    bias
+  - The intervention ratio components cannot be individually deconvolved, leaving
+    component-specific effects unresolvable
 sources:
 - id: PMC-4374744
-  title: 'Transfusion of Plasma, Platelets, and Red Blood Cells in a 1:1:1 vs a 1:1:2 Ratio and Mortality
-    in Patients With Severe Trauma: The PROPPR Randomized Clinical Trial'
+  title: 'Transfusion of Plasma, Platelets, and Red Blood Cells in a 1:1:1 vs a 1:1:2
+    Ratio and Mortality in Patients With Severe Trauma: The PROPPR Randomized Clinical
+    Trial'
   url: https://doi.org/10.1001/jama.2015.12
 solves:
 - P-transfusion-of-plasma-platelets-and-red-blood-cells-in-a
@@ -198,6 +219,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

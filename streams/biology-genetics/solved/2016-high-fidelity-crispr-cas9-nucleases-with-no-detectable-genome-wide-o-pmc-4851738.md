@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4851738
 kind: solved_problem
-title: High-fidelity CRISPR–Cas9 nucleases with no detectable genome-wide off-target effects
+title: High-fidelity CRISPR–Cas9 nucleases with no detectable genome-wide off-target
+  effects
 year: 2016
 streams:
 - biology-genetics
@@ -12,147 +13,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: cc53bb1da2ecbb1d26f2c9b602968b27e1b77659e66c35319029302cce455cff
-one_sentence_insight: SpCas9 binds DNA with excess energy that tolerates mismatches; selectively removing
-  four non-essential backbone contacts eliminates off-target cutting while preserving on-target activity.
-the_trick: Four residues (N497, R661, Q695, Q926) form direct hydrogen bonds to the phosphate backbone
-  of the target DNA strand, contributing more binding energy than strictly necessary for correct-target
-  recognition. Replacing all four with alanine strips away just enough non-specific affinity so that only
-  perfectly matched or near-perfectly matched sites retain sufficient energy for cleavage, while on-target
+one_sentence_insight: SpCas9 binds DNA with excess energy that tolerates mismatches;
+  selectively removing four non-essential backbone contacts eliminates off-target
+  cutting while preserving on-target activity.
+the_trick: Four residues (N497, R661, Q695, Q926) form direct hydrogen bonds to the
+  phosphate backbone of the target DNA strand, contributing more binding energy than
+  strictly necessary for correct-target recognition. Replacing all four with alanine
+  strips away just enough non-specific affinity so that only perfectly matched or
+  near-perfectly matched sites retain sufficient energy for cleavage, while on-target
   cutting remains robust.
-counterfactual: Without these alanine substitutions, wild-type SpCas9 tolerates mismatches at off-target
-  sites because its excess binding energy covers the energetic cost of imperfect complementarity, producing
-  detectable off-target cleavage at 2–25 sites per sgRNA across tested loci.
+counterfactual: Without these alanine substitutions, wild-type SpCas9 tolerates mismatches
+  at off-target sites because its excess binding energy covers the energetic cost
+  of imperfect complementarity, producing detectable off-target cleavage at 2–25 sites
+  per sgRNA across tested loci.
 enabling_conditions:
-- Crystal structure of the SpCas9–sgRNA–target DNA complex (PDB 4UN3) identifying the four backbone-contacting
-  residues
-- Availability of a human-cell EGFP-disruption assay to rapidly screen all 15 substitution combinations
-  for on-target and mismatch discrimination
-- Genome-wide unbiased off-target detection method (GUIDE-seq) capable of cataloguing double-strand breaks
-  without prior site knowledge
-- Targeted deep amplicon sequencing to quantify residual off-target indel frequencies at GUIDE-seq-identified
-  sites
+- Crystal structure of the SpCas9–sgRNA–target DNA complex (PDB 4UN3) identifying
+  the four backbone-contacting residues
+- Availability of a human-cell EGFP-disruption assay to rapidly screen all 15 substitution
+  combinations for on-target and mismatch discrimination
+- Genome-wide unbiased off-target detection method (GUIDE-seq) capable of cataloguing
+  double-strand breaks without prior site knowledge
+- Targeted deep amplicon sequencing to quantify residual off-target indel frequencies
+  at GUIDE-seq-identified sites
 problem_structure:
-  objects: A protein–RNA–DNA ternary complex (SpCas9 bound to a single-guide RNA hybridized to a 20 bp
-    target DNA protospacer adjacent to an NGG PAM), along with a set of candidate point mutations at specific
-    residues.
-  unknown: The set of residue substitutions that maximizes the specificity ratio (on-target activity divided
-    by off-target activity) while keeping on-target activity comparable to wild-type.
-  constraints: Substitutions must not abolish on-target cleavage; the PAM recognition and sgRNA-guided
-    base-pairing mechanisms must remain intact; the protein must remain expressible and functional in
-    human cells.
-  objective: Maximize the specificity ratio S = A_on / A_off by reducing non-specific DNA-binding energy,
-    thereby driving off-target cleavage to near-background levels without sacrificing on-target cutting
-    efficiency.
-  regime: Mammalian-cell genome-editing regime with 3.2 billion bp genomes; off-target sites share 1–6
-    mismatches with the on-target protospacer and must be discriminated against a perfect-match target.
-  invariants: The NGG PAM requirement and the 20 bp sgRNA complementarity rule are conserved across all
-    variants; the HNH and RuvC catalytic domains remain unchanged; on-target activity for the majority
-    of sgRNAs stays within 90–140% of wild-type.
+  objects: A protein–RNA–DNA ternary complex (SpCas9 bound to a single-guide RNA hybridized
+    to a 20 bp target DNA protospacer adjacent to an NGG PAM), along with a set of
+    candidate point mutations at specific residues.
+  unknown: The set of residue substitutions that maximizes the specificity ratio (on-target
+    activity divided by off-target activity) while keeping on-target activity comparable
+    to wild-type.
+  constraints: Substitutions must not abolish on-target cleavage; the PAM recognition
+    and sgRNA-guided base-pairing mechanisms must remain intact; the protein must
+    remain expressible and functional in human cells.
+  objective: Maximize the specificity ratio S = A_on / A_off by reducing non-specific
+    DNA-binding energy, thereby driving off-target cleavage to near-background levels
+    without sacrificing on-target cutting efficiency.
+  regime: Mammalian-cell genome-editing regime with 3.2 billion bp genomes; off-target
+    sites share 1–6 mismatches with the on-target protospacer and must be discriminated
+    against a perfect-match target.
+  invariants: The NGG PAM requirement and the 20 bp sgRNA complementarity rule are
+    conserved across all variants; the HNH and RuvC catalytic domains remain unchanged;
+    on-target activity for the majority of sgRNAs stays within 90–140% of wild-type.
 failed_attempts:
 - approach: Truncated sgRNAs with shortened regions of target-site complementarity
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Shortening the guide RNA reduces the number of base pairs available for mismatch tolerance
-    but does not address the root energetic cause—excess protein–DNA binding energy—and was only partially
-    effective with unproven genome-wide efficacy.
+  why_it_failed: Shortening the guide RNA reduces the number of base pairs available
+    for mismatch tolerance but does not address the root energetic cause—excess protein–DNA
+    binding energy—and was only partially effective with unproven genome-wide efficacy.
   span: s:003
 - approach: SpCas9 D1135E variant (engineered high-specificity mutant)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: This single-residue mutation had as-yet unproven genome-wide efficacy and did not systematically
-    reduce the non-specific DNA contacts responsible for mismatch tolerance.
+  why_it_failed: This single-residue mutation had as-yet unproven genome-wide efficacy
+    and did not systematically reduce the non-specific DNA contacts responsible for
+    mismatch tolerance.
   span: s:003
 - approach: Paired SpCas9 nickases (two sgRNAs creating staggered nickes)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Requiring expression of two sgRNAs and two nicking events reduced the targeting range
-    and created challenges for delivery with viral vectors that have limited packaging capacity, while
-    still not addressing the excess binding energy at the protein–DNA interface.
+  why_it_failed: Requiring expression of two sgRNAs and two nicking events reduced
+    the targeting range and created challenges for delivery with viral vectors that
+    have limited packaging capacity, while still not addressing the excess binding
+    energy at the protein–DNA interface.
   span: s:003
-- approach: Dimeric fusions of catalytically inactive dSpCas9 to a non-specific FokI nuclease
+- approach: Dimeric fusions of catalytically inactive dSpCas9 to a non-specific FokI
+    nuclease
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Fusing additional functional domains to Cas9 reduced targeting range, created delivery
-    challenges due to viral vector packaging limits, and carried the potential to create new off-target
-    sites without resolving the fundamental energetic tolerance for mismatches.
+  why_it_failed: Fusing additional functional domains to Cas9 reduced targeting range,
+    created delivery challenges due to viral vector packaging limits, and carried
+    the potential to create new off-target sites without resolving the fundamental
+    energetic tolerance for mismatches.
   span: s:003
 operator_interface:
   requires:
-  - A multi-contact binding interface where structural analysis identifies a subset of contacts contributing
-    excess (non-essential) affinity
-  - A functional assay that can independently measure desired-target activity and off-target activity
-    to evaluate the specificity trade-off
-  - A feasible combinatorial screen over all subsets of candidate contact residues (tractable when candidate
-    set is small, e.g., ≤5)
+  - A multi-contact binding interface where structural analysis identifies a subset
+    of contacts contributing excess (non-essential) affinity
+  - A functional assay that can independently measure desired-target activity and
+    off-target activity to evaluate the specificity trade-off
+  - A feasible combinatorial screen over all subsets of candidate contact residues
+    (tractable when candidate set is small, e.g., ≤5)
   produces:
-  - A high-specificity variant whose off-target activity drops to near-background while retaining comparable
-    on-target activity for the majority of guide sequences
-  - A dramatically increased specificity ratio (on-target / off-target) without requiring additional functional
-    domains or altered guide architecture
+  - A high-specificity variant whose off-target activity drops to near-background
+    while retaining comparable on-target activity for the majority of guide sequences
+  - A dramatically increased specificity ratio (on-target / off-target) without requiring
+    additional functional domains or altered guide architecture
   conflicts_with:
-  - Targets with homopolymeric or highly repetitive sequences where residual off-target sites persist
-    even after non-specific contact removal
-  - Guide sequences whose on-target activity depends on the very contacts being weakened (observed in
-    ~8% of tested guides)
-  - Off-target sites with seed-region mismatches where residual tolerance may require additional mutations
-    beyond the non-specific contact set
+  - Targets with homopolymeric or highly repetitive sequences where residual off-target
+    sites persist even after non-specific contact removal
+  - Guide sequences whose on-target activity depends on the very contacts being weakened
+    (observed in ~8% of tested guides)
+  - Off-target sites with seed-region mismatches where residual tolerance may require
+    additional mutations beyond the non-specific contact set
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively weaken a subset of non-essential interactions in a multi-contact binding
-    interface to raise the discrimination threshold between perfectly matched and imperfectly matched
-    targets, without destroying the interface''s ability to engage the intended target.
+  abstract_form: 'Selectively weaken a subset of non-essential interactions in a multi-contact
+    binding interface to raise the discrimination threshold between perfectly matched
+    and imperfectly matched targets, without destroying the interface''s ability to
+    engage the intended target.
 
     '
-  before_state: 'A multi-contact binding interface where the aggregate binding energy exceeds the minimum
-    required for correct-target engagement, creating an energetic surplus that permits productive interaction
-    with imperfectly matched (off-target) substrates.
+  before_state: 'A multi-contact binding interface where the aggregate binding energy
+    exceeds the minimum required for correct-target engagement, creating an energetic
+    surplus that permits productive interaction with imperfectly matched (off-target)
+    substrates.
 
     '
-  obstacle: 'The binding interface possesses excess affinity distributed across multiple contacts, some
-    of which are non-essential for correct-target function but collectively provide enough energy to stabilize
-    and cleave mismatched targets; prior mitigation strategies (truncating guide length, adding bulky
-    domains) either reduce targeting range, introduce new off-target risks, or fail to address the root
-    energetic cause.
+  obstacle: 'The binding interface possesses excess affinity distributed across multiple
+    contacts, some of which are non-essential for correct-target function but collectively
+    provide enough energy to stabilize and cleave mismatched targets; prior mitigation
+    strategies (truncating guide length, adding bulky domains) either reduce targeting
+    range, introduce new off-target risks, or fail to address the root energetic cause.
 
     '
-  transformation: 'Identify the subset of interface contacts that contribute excess (non-essential) binding
-    energy via structural analysis; systematically screen all combinations of point perturbations at these
-    positions; select the combination that minimizes off-target engagement while preserving on-target
-    function.
+  transformation: 'Identify the subset of interface contacts that contribute excess
+    (non-essential) binding energy via structural analysis; systematically screen
+    all combinations of point perturbations at these positions; select the combination
+    that minimizes off-target engagement while preserving on-target function.
 
     '
-  invariant_exploited: 'The additivity of binding energy contributions across independent contacts: removing
-    a subset of non-essential contacts reduces total affinity below the threshold needed for mismatched-target
-    engagement while leaving matched-target engagement above threshold, because matched targets benefit
-    from additional cooperative contacts not targeted for perturbation.
+  invariant_exploited: 'The additivity of binding energy contributions across independent
+    contacts: removing a subset of non-essential contacts reduces total affinity below
+    the threshold needed for mismatched-target engagement while leaving matched-target
+    engagement above threshold, because matched targets benefit from additional cooperative
+    contacts not targeted for perturbation.
 
     '
-  cost_paid: 'A small fraction of guide sequences (~8% in the original system) lose on-target activity
-    entirely with no predictable sequence determinant; residual off-target activity at seed-region mismatches
-    and repetitive/homopolymeric loci persists above background, requiring additional refinement mutations;
-    the approach is limited to systems where structural identification of non-essential contacts is feasible.
+  cost_paid: 'A small fraction of guide sequences (~8% in the original system) lose
+    on-target activity entirely with no predictable sequence determinant; residual
+    off-target activity at seed-region mismatches and repetitive/homopolymeric loci
+    persists above background, requiring additional refinement mutations; the approach
+    is limited to systems where structural identification of non-essential contacts
+    is feasible.
 
     '
   preconditions:
-  - Structural or biophysical identification of a discrete set of interface contacts contributing excess
-    binding energy (non-essential for correct-target function)
-  - A combinatorial screen of all subsets of candidate perturbations is tractable (small candidate set,
-    typically ≤5 positions)
-  - Independent quantitative assays for both on-target and off-target activity to evaluate the specificity
-    trade-off
+  - Structural or biophysical identification of a discrete set of interface contacts
+    contributing excess binding energy (non-essential for correct-target function)
+  - A combinatorial screen of all subsets of candidate perturbations is tractable
+    (small candidate set, typically ≤5 positions)
+  - Independent quantitative assays for both on-target and off-target activity to
+    evaluate the specificity trade-off
   failure_modes:
-  - Some target sequences depend on the perturbed contacts for on-target function, leading to complete
-    loss of desired activity with no obvious predictive rule
-  - Off-target sites with mismatches in the most critical recognition region (seed) retain sufficient
-    residual affinity to remain above detection threshold even after perturbation
-  - Highly repetitive or homopolymeric target landscapes generate a large number of near-matched sites,
-    some of which remain above background after perturbation
-  - The excess-energy hypothesis may be incomplete; alternative mechanisms such as conformational changes
-    during active-complex formation or kinetic differences in off-target binding may limit the efficacy
-    of purely thermodynamic reasoning
+  - Some target sequences depend on the perturbed contacts for on-target function,
+    leading to complete loss of desired activity with no obvious predictive rule
+  - Off-target sites with mismatches in the most critical recognition region (seed)
+    retain sufficient residual affinity to remain above detection threshold even after
+    perturbation
+  - Highly repetitive or homopolymeric target landscapes generate a large number of
+    near-matched sites, some of which remain above background after perturbation
+  - The excess-energy hypothesis may be incomplete; alternative mechanisms such as
+    conformational changes during active-complex formation or kinetic differences
+    in off-target binding may limit the efficacy of purely thermodynamic reasoning
 sources:
 - id: PMC-4851738
-  title: High-fidelity CRISPR–Cas9 nucleases with no detectable genome-wide off-target effects
+  title: High-fidelity CRISPR–Cas9 nucleases with no detectable genome-wide off-target
+    effects
   url: https://doi.org/10.1038/nature16526
 solves:
 - P-high-fidelity-crispr-cas9-nucleases-with-no-detectable-g
@@ -196,6 +213,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

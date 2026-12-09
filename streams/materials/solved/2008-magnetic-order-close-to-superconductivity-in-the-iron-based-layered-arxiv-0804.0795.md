@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-0804.0795
 kind: solved_problem
-title: Magnetic order close to superconductivity in the iron-based layered LaO1-xF x FeAs systems
+title: Magnetic order close to superconductivity in the iron-based layered LaO1-xF
+  x FeAs systems
 year: 2008
 streams:
 - materials
@@ -12,145 +13,160 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 1c27be3412dfe7f4cbfeca985f2c16ef874e1132b31262d5c08d6510f6a32422
-one_sentence_insight: Neutron diffraction on polycrystalline LaOFeAs reveals a structural distortion at
-  ~155 K followed by long-range antiferromagnetic order at ~134 K with a small 0.36 μ_B moment, both suppressed
-  by fluorine doping in favor of.
-the_trick: The authors used temperature-difference neutron scattering spectra (8 K minus 170 K) on the
-  HB-1A triple-axis spectrometer to isolate the purely magnetic (1,0,3) Bragg peak at Q = 1.53 Å⁻¹, cleanly
-  separating magnetic scattering from the much stronger nuclear peaks. By tracking the squared magnetic
-  intensity as a function of temperature, they extracted T_N = 134(1) K and showed it sets in roughly
-  21 K below the structural transition, resolving the question of whether the two transitions were simultaneous
-  or sequential.
-counterfactual: Without direct neutron diffraction evidence, the spin-density-wave instability inferred
-  from optical conductivity and theory would have remained an indirect inference, leaving the structural-magnetic
-  coupling and its suppression by doping unverified. The actual ordered moment magnitude and its dramatic
-  discrepancy with theory (~0.36 vs ~2.3 μ_B) would have been impossible to establish.
+one_sentence_insight: Neutron diffraction on polycrystalline LaOFeAs reveals a structural
+  distortion at ~155 K followed by long-range antiferromagnetic order at ~134 K with
+  a small 0.36 μ_B moment, both suppressed by fluorine doping in favor of.
+the_trick: The authors used temperature-difference neutron scattering spectra (8 K
+  minus 170 K) on the HB-1A triple-axis spectrometer to isolate the purely magnetic
+  (1,0,3) Bragg peak at Q = 1.53 Å⁻¹, cleanly separating magnetic scattering from
+  the much stronger nuclear peaks. By tracking the squared magnetic intensity as a
+  function of temperature, they extracted T_N = 134(1) K and showed it sets in roughly
+  21 K below the structural transition, resolving the question of whether the two
+  transitions were simultaneous or sequential.
+counterfactual: Without direct neutron diffraction evidence, the spin-density-wave
+  instability inferred from optical conductivity and theory would have remained an
+  indirect inference, leaving the structural-magnetic coupling and its suppression
+  by doping unverified. The actual ordered moment magnitude and its dramatic discrepancy
+  with theory (~0.36 vs ~2.3 μ_B) would have been impossible to establish.
 enabling_conditions:
-- Polycrystalline LaOFeAs samples of sufficient quality for neutron powder diffraction at NIST and ORNL
-- Triple-axis spectrometer (HB-1A) capable of temperature-difference spectra to isolate magnetic from
-  nuclear scattering
-- High-temperature structural refinement at 175 K establishing the tetragonal P4/nmm reference before
-  cooling
-- Comparison sample of fluorine-doped superconducting La(O0.92F0.08)FeAs to confirm doping suppression
-  of both orders
+- Polycrystalline LaOFeAs samples of sufficient quality for neutron powder diffraction
+  at NIST and ORNL
+- Triple-axis spectrometer (HB-1A) capable of temperature-difference spectra to isolate
+  magnetic from nuclear scattering
+- High-temperature structural refinement at 175 K establishing the tetragonal P4/nmm
+  reference before cooling
+- Comparison sample of fluorine-doped superconducting La(O0.92F0.08)FeAs to confirm
+  doping suppression of both orders
 problem_structure:
-  objects: Polycrystalline LaOFeAs and La(O0.92F0.08)FeAs samples; neutron Bragg peaks indexed to nuclear
-    and magnetic reciprocal-lattice vectors; tetragonal-to-monoclinic structural distortion; antiferromagnetic
-    spin-density-wave order parameter.
-  unknown: Whether a long-range magnetic SDW order exists below ~150 K, its propagation vector, the magnitude
-    of the ordered Fe moment, the relationship between structural and magnetic transition temperatures,
-    and whether fluorine doping suppresses both.
-  constraints: Samples are polycrystalline, limiting momentum-space resolution. The magnetic moment is
-    expected to be small (theory predicts ~2.3 μ_B but actual value may differ). Nuclear Bragg peaks dominate
-    the scattering cross-section, requiring careful subtraction to isolate magnetic signal.
-  objective: Directly identify and quantify the magnetic and structural phase transitions in LaOFeAs,
-    determine the ordered moment, and establish whether superconductivity in F-doped samples emerges from
-    suppression of these orders.
-  regime: Polycrystalline iron-based pnictide in the temperature range 4–300 K, spanning the structural
-    transition (~155 K), magnetic ordering (~134 K), and superconducting regime (T_c up to 26 K in doped
-    samples).
-  invariants: Tetragonal symmetry P4/nmm is preserved in the undistorted high-temperature phase and in
-    fluorine-doped superconducting samples. The magnetic propagation vector corresponds to a √2a × √2b
-    × 2c magnetic unit cell with moments lying within the Fe-plane.
+  objects: Polycrystalline LaOFeAs and La(O0.92F0.08)FeAs samples; neutron Bragg peaks
+    indexed to nuclear and magnetic reciprocal-lattice vectors; tetragonal-to-monoclinic
+    structural distortion; antiferromagnetic spin-density-wave order parameter.
+  unknown: Whether a long-range magnetic SDW order exists below ~150 K, its propagation
+    vector, the magnitude of the ordered Fe moment, the relationship between structural
+    and magnetic transition temperatures, and whether fluorine doping suppresses both.
+  constraints: Samples are polycrystalline, limiting momentum-space resolution. The
+    magnetic moment is expected to be small (theory predicts ~2.3 μ_B but actual value
+    may differ). Nuclear Bragg peaks dominate the scattering cross-section, requiring
+    careful subtraction to isolate magnetic signal.
+  objective: Directly identify and quantify the magnetic and structural phase transitions
+    in LaOFeAs, determine the ordered moment, and establish whether superconductivity
+    in F-doped samples emerges from suppression of these orders.
+  regime: Polycrystalline iron-based pnictide in the temperature range 4–300 K, spanning
+    the structural transition (~155 K), magnetic ordering (~134 K), and superconducting
+    regime (T_c up to 26 K in doped samples).
+  invariants: Tetragonal symmetry P4/nmm is preserved in the undistorted high-temperature
+    phase and in fluorine-doped superconducting samples. The magnetic propagation
+    vector corresponds to a √2a × √2b × 2c magnetic unit cell with moments lying within
+    the Fe-plane.
 failed_attempts:
-- approach: Indirect inference of SDW instability from optical conductivity measurements and theoretical
-    calculations
+- approach: Indirect inference of SDW instability from optical conductivity measurements
+    and theoretical calculations
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Optical conductivity and band-structure calculations argued for a spin-density-wave instability
-    below 150 K, but provided no direct structural or magnetic evidence, making it impossible to confirm
-    the ordered moment, propagation vector, or the sequential relationship between structural and magnetic
-    transitions.
+  why_it_failed: Optical conductivity and band-structure calculations argued for a
+    spin-density-wave instability below 150 K, but provided no direct structural or
+    magnetic evidence, making it impossible to confirm the ordered moment, propagation
+    vector, or the sequential relationship between structural and magnetic transitions.
   span: s:004
-- approach: Theoretical predictions of the ordered Fe moment (~2.3 μ_B per Fe) from multiple groups
+- approach: Theoretical predictions of the ordered Fe moment (~2.3 μ_B per Fe) from
+    multiple groups
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Multiple theoretical groups predicted an ordered moment of ~2.3 μ_B per Fe, but without
-    experimental neutron diffraction these predictions could not be validated, and the actual measured
-    moment of 0.36(5) μ_B turned out to be far smaller, indicating that simple local-moment models were
-    inadequate.
+  why_it_failed: Multiple theoretical groups predicted an ordered moment of ~2.3 μ_B
+    per Fe, but without experimental neutron diffraction these predictions could not
+    be validated, and the actual measured moment of 0.36(5) μ_B turned out to be far
+    smaller, indicating that simple local-moment models were inadequate.
   span: s:008
 - approach: Resistivity and dc susceptibility anomaly detection near 150 K
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Bulk transport and susceptibility measurements showed anomalies near 150 K but could
-    not distinguish whether the underlying cause was structural, magnetic, or electronic in origin, leaving
-    the nature of the transition ambiguous.
+  why_it_failed: Bulk transport and susceptibility measurements showed anomalies near
+    150 K but could not distinguish whether the underlying cause was structural, magnetic,
+    or electronic in origin, leaving the nature of the transition ambiguous.
   span: s:005
 operator_interface:
   requires:
-  - A probe whose scattering cross-section differs between the signal of interest and the dominant background
-    (e.g., magnetic vs. nuclear cross-sections)
-  - A tunable control parameter (temperature, doping, field) that can drive the system between a symmetric
-    reference state and a symmetry-broken target state
-  - Access to a reciprocal-space or spectral observable where a symmetry-breaking transition manifests
-    as peak splitting or new-peak emergence
+  - A probe whose scattering cross-section differs between the signal of interest
+    and the dominant background (e.g., magnetic vs. nuclear cross-sections)
+  - A tunable control parameter (temperature, doping, field) that can drive the system
+    between a symmetric reference state and a symmetry-broken target state
+  - Access to a reciprocal-space or spectral observable where a symmetry-breaking
+    transition manifests as peak splitting or new-peak emergence
   produces:
-  - A background-subtracted signal isolating the symmetry-breaking order parameter from the dominant scattering
-    channel
-  - A critical temperature or control-parameter value at which the order parameter vanishes, extracted
-    via mean-field or power-law fit
+  - A background-subtracted signal isolating the symmetry-breaking order parameter
+    from the dominant scattering channel
+  - A critical temperature or control-parameter value at which the order parameter
+    vanishes, extracted via mean-field or power-law fit
   - A refined ordered-moment amplitude normalized against a known nuclear reference
   conflicts_with:
-  - When the signal and background scattering channels have comparable magnitudes, temperature-difference
-    subtraction cannot cleanly isolate the signal
-  - When the symmetry-breaking transition is first-order with large thermal hysteresis, the reference-state
-    subtraction becomes contaminated
-  - When the ordered moment is far below the detection threshold relative to nuclear Bragg peaks, the
-    signal is lost in noise
+  - When the signal and background scattering channels have comparable magnitudes,
+    temperature-difference subtraction cannot cleanly isolate the signal
+  - When the symmetry-breaking transition is first-order with large thermal hysteresis,
+    the reference-state subtraction becomes contaminated
+  - When the ordered moment is far below the detection threshold relative to nuclear
+    Bragg peaks, the signal is lost in noise
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'Subtract a high-temperature reference measurement from a low-temperature measurement
-    in a probe channel that couples preferentially to the target order, isolating the symmetry-breaking
-    signal from the dominant background scattering and extracting the order-parameter temperature dependence.
+  abstract_form: 'Subtract a high-temperature reference measurement from a low-temperature
+    measurement in a probe channel that couples preferentially to the target order,
+    isolating the symmetry-breaking signal from the dominant background scattering
+    and extracting the order-parameter temperature dependence.
 
     '
-  before_state: 'A many-body system in a high-symmetry phase where indirect probes (transport, spectroscopy)
-    suggest an instability but no direct structural or order-parameter evidence exists; the dominant scattering
-    channel (nuclear) overwhelms the subdominant channel (magnetic) in raw spectra.
+  before_state: 'A many-body system in a high-symmetry phase where indirect probes
+    (transport, spectroscopy) suggest an instability but no direct structural or order-parameter
+    evidence exists; the dominant scattering channel (nuclear) overwhelms the subdominant
+    channel (magnetic) in raw spectra.
 
     '
-  obstacle: 'The signal of interest (subdominant order) is buried under a much stronger background (dominant
-    scattering channel) in any single-temperature measurement, and indirect probes cannot distinguish
-    between competing structural, magnetic, or electronic origins of an anomaly.
+  obstacle: 'The signal of interest (subdominant order) is buried under a much stronger
+    background (dominant scattering channel) in any single-temperature measurement,
+    and indirect probes cannot distinguish between competing structural, magnetic,
+    or electronic origins of an anomaly.
 
     '
-  transformation: 'Form the difference spectrum S_low − S_high between a low-temperature measurement (where
-    both background and signal are present) and a high-temperature reference measurement (where only background
-    is present), exploiting the differential coupling of the probe to the two scattering channels; then
-    track the integrated intensity of the emerging peak versus control parameter and fit to extract the
+  transformation: 'Form the difference spectrum S_low − S_high between a low-temperature
+    measurement (where both background and signal are present) and a high-temperature
+    reference measurement (where only background is present), exploiting the differential
+    coupling of the probe to the two scattering channels; then track the integrated
+    intensity of the emerging peak versus control parameter and fit to extract the
     critical point and ordered amplitude.
 
     '
-  invariant_exploited: 'The probe''s differential coupling to signal vs. background channels is temperature-independent,
-    so the high-temperature reference spectrum captures only the background; subtraction cancels the background
-    exactly, leaving a pure signal spectrum whose integrated intensity is proportional to the square of
-    the order parameter.
+  invariant_exploited: 'The probe''s differential coupling to signal vs. background
+    channels is temperature-independent, so the high-temperature reference spectrum
+    captures only the background; subtraction cancels the background exactly, leaving
+    a pure signal spectrum whose integrated intensity is proportional to the square
+    of the order parameter.
 
     '
-  cost_paid: 'Requires two measurements at distinct temperatures (or doping levels) with identical instrumental
-    setup and normalization; polycrystalline averaging limits momentum-space resolution of the emergent
-    order; the extracted moment amplitude is sensitive to normalization against nuclear reference intensities
-    and to absorption corrections.
+  cost_paid: 'Requires two measurements at distinct temperatures (or doping levels)
+    with identical instrumental setup and normalization; polycrystalline averaging
+    limits momentum-space resolution of the emergent order; the extracted moment amplitude
+    is sensitive to normalization against nuclear reference intensities and to absorption
+    corrections.
 
     '
   preconditions:
-  - The probe must have a cross-section ratio between signal and background channels that remains stable
-    across the temperature (or parameter) range used for subtraction
-  - The high-temperature reference state must be in a single, well-defined phase with no residual short-range
-    order contributing to the signal channel
-  - The symmetry-breaking transition must produce a detectable new Bragg peak or peak splitting in reciprocal
-    space, not merely a diffuse or broadened feature
+  - The probe must have a cross-section ratio between signal and background channels
+    that remains stable across the temperature (or parameter) range used for subtraction
+  - The high-temperature reference state must be in a single, well-defined phase with
+    no residual short-range order contributing to the signal channel
+  - The symmetry-breaking transition must produce a detectable new Bragg peak or peak
+    splitting in reciprocal space, not merely a diffuse or broadened feature
   failure_modes:
-  - If the transition is a crossover rather than a sharp transition, the order-parameter fit becomes model-dependent
-    and the critical temperature is ambiguous
-  - If the subdominant channel's cross-section is too weak relative to the dominant channel, the subtracted
-    signal falls below the noise floor even after background cancellation
-  - If the reference temperature is not high enough to fully suppress the order (e.g., above T_c but below
-    a pseudogap or short-range-order regime), residual signal contaminates the subtraction
+  - If the transition is a crossover rather than a sharp transition, the order-parameter
+    fit becomes model-dependent and the critical temperature is ambiguous
+  - If the subdominant channel's cross-section is too weak relative to the dominant
+    channel, the subtracted signal falls below the noise floor even after background
+    cancellation
+  - If the reference temperature is not high enough to fully suppress the order (e.g.,
+    above T_c but below a pseudogap or short-range-order regime), residual signal
+    contaminates the subtraction
 sources:
 - id: ARXIV-0804.0795
-  title: Magnetic order close to superconductivity in the iron-based layered LaO1-xF x FeAs systems
+  title: Magnetic order close to superconductivity in the iron-based layered LaO1-xF
+    x FeAs systems
   url: https://doi.org/10.1038/nature07057
 solves:
 - P-magnetic-order-close-to-superconductivity-in-the-iron-ba
@@ -194,6 +210,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

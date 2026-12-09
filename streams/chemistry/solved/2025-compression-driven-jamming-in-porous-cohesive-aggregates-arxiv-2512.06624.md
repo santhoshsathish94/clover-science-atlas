@@ -12,142 +12,169 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 4c0c2f9fb06900d7fa3e2ad714432e989acdb1cca437a2db949cf67c328190bf
-one_sentence_insight: The jamming threshold of compressed porous cohesive aggregates depends strongly
-  on the initial aggregation morphology, with DLA jamming at a packing fraction roughly 21% lower than
-  RLA.
-the_trick: Compress pre-formed porous aggregates (rather than starting from dispersed particles) and measure
-  pressure as a function of packing fraction, revealing that P/k scales as (phi − phi_J)² — a qualitatively
-  different exponent from purely repulsive systems where P/k scales linearly. By systematically varying
-  the aggregation pathway (RLA, BPCA, DLA) and applying finite-size extrapolation, the morphology-dependent
+one_sentence_insight: The jamming threshold of compressed porous cohesive aggregates
+  depends strongly on the initial aggregation morphology, with DLA jamming at a packing
+  fraction roughly 21% lower than RLA.
+the_trick: Compress pre-formed porous aggregates (rather than starting from dispersed
+  particles) and measure pressure as a function of packing fraction, revealing that
+  P/k scales as (phi − phi_J)² — a qualitatively different exponent from purely repulsive
+  systems where P/k scales linearly. By systematically varying the aggregation pathway
+  (RLA, BPCA, DLA) and applying finite-size extrapolation, the morphology-dependent
   jamming point is cleanly extracted.
-counterfactual: Without controlling for initial aggregate morphology, the jamming point would appear universal
-  and the quadratic pressure scaling would go unnoticed, since prior work started from dispersed states
-  where only the linear repulsive scaling is visible. The 21% spread in phi_J between DLA and RLA would
-  remain hidden.
+counterfactual: Without controlling for initial aggregate morphology, the jamming
+  point would appear universal and the quadratic pressure scaling would go unnoticed,
+  since prior work started from dispersed states where only the linear repulsive scaling
+  is visible. The 21% spread in phi_J between DLA and RLA would remain hidden.
 enabling_conditions:
-- Three distinct off-lattice aggregation protocols (RLA, BPCA, DLA) producing controlled porous morphologies
-  at multiple system sizes
-- Unbreakable linear-spring contact model in DEM with exponentially shrinking wall and relaxation pauses
-  to reach static equilibria
-- Finite-size scaling ansatz phi_J = phi_{J,inf} − c·N^{−1/2} enabling extrapolation to the thermodynamic
-  limit
+- Three distinct off-lattice aggregation protocols (RLA, BPCA, DLA) producing controlled
+  porous morphologies at multiple system sizes
+- Unbreakable linear-spring contact model in DEM with exponentially shrinking wall
+  and relaxation pauses to reach static equilibria
+- Finite-size scaling ansatz phi_J = phi_{J,inf} − c·N^{−1/2} enabling extrapolation
+  to the thermodynamic limit
 - Pressure measured only in relaxed static configurations, avoiding dynamic artifacts
 problem_structure:
-  objects: Porous aggregates of soft frictionless particles (N = 1024–16384) formed by RLA, BPCA, or DLA
-    coagulation, compressed by a shrinking circular wall in 2D discrete element simulation.
-  unknown: The morphology-dependent jamming packing fraction phi_{J,∞} in the infinite-system limit and
-    the critical exponent governing pressure scaling near phi_J.
-  constraints: Contacts are unbreakable linear springs (F_e = (k/2)δ_ij n_ij, k = 10); particles interact
-    only through contact overlaps; system must reach mechanical equilibrium (static configuration) before
-    pressure is measured; finite-size effects must be extrapolated via N^{−1/2} scaling.
-  objective: Identify the jamming threshold phi_J for each morphology and determine the critical scaling
-    exponent of P/k near phi_J, then extrapolate to the infinite-system limit.
-  regime: Athermal 2D quasi-static compression of frictionless soft particles; packing fractions near
-    the jamming transition; system sizes N = 1024–16384 extrapolated to N → ∞.
-  invariants: Particle contact topology is preserved (unbreakable contacts); total particle number N is
-    fixed during compression; the pressure vanishes identically below phi_J and the bulk modulus K varies
-    continuously (no discontinuous jump) across the transition.
+  objects: Porous aggregates of soft frictionless particles (N = 1024–16384) formed
+    by RLA, BPCA, or DLA coagulation, compressed by a shrinking circular wall in 2D
+    discrete element simulation.
+  unknown: The morphology-dependent jamming packing fraction phi_{J,∞} in the infinite-system
+    limit and the critical exponent governing pressure scaling near phi_J.
+  constraints: Contacts are unbreakable linear springs (F_e = (k/2)δ_ij n_ij, k =
+    10); particles interact only through contact overlaps; system must reach mechanical
+    equilibrium (static configuration) before pressure is measured; finite-size effects
+    must be extrapolated via N^{−1/2} scaling.
+  objective: Identify the jamming threshold phi_J for each morphology and determine
+    the critical scaling exponent of P/k near phi_J, then extrapolate to the infinite-system
+    limit.
+  regime: Athermal 2D quasi-static compression of frictionless soft particles; packing
+    fractions near the jamming transition; system sizes N = 1024–16384 extrapolated
+    to N → ∞.
+  invariants: Particle contact topology is preserved (unbreakable contacts); total
+    particle number N is fixed during compression; the pressure vanishes identically
+    below phi_J and the bulk modulus K varies continuously (no discontinuous jump)
+    across the transition.
 failed_attempts:
-- approach: Jamming studies of cohesive frictionless particles starting from initially dispersed (unaggregated)
-    states
+- approach: Jamming studies of cohesive frictionless particles starting from initially
+    dispersed (unaggregated) states
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Starting from dispersed states never generates pre-formed porous clusters, so the influence
-    of aggregation morphology on the jamming threshold and pressure scaling is entirely invisible — the
-    key observable (morphology-dependent phi_J) is never accessed.
+  why_it_failed: Starting from dispersed states never generates pre-formed porous
+    clusters, so the influence of aggregation morphology on the jamming threshold
+    and pressure scaling is entirely invisible — the key observable (morphology-dependent
+    phi_J) is never accessed.
   span: s:009
-- approach: Examining attractive forces on contact mechanics without systematically varying the aggregation
-    pathway
+- approach: Examining attractive forces on contact mechanics without systematically
+    varying the aggregation pathway
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior work showed qualitatively different phi-dependence of the bulk modulus for attractive
-    systems but did not separate the three distinct coagulation pathways (RLA, BPCA, DLA), so the morphology-specific
-    shift in phi_J could not be identified or attributed.
+  why_it_failed: Prior work showed qualitatively different phi-dependence of the bulk
+    modulus for attractive systems but did not separate the three distinct coagulation
+    pathways (RLA, BPCA, DLA), so the morphology-specific shift in phi_J could not
+    be identified or attributed.
   span: s:008
-- approach: Assuming the linear pressure scaling P/k ∝ (phi − phi_J) from purely repulsive frictionless
-    systems applies universally
+- approach: Assuming the linear pressure scaling P/k ∝ (phi − phi_J) from purely repulsive
+    frictionless systems applies universally
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The linear scaling and discontinuous bulk modulus jump hold for repulsive systems but
-    break down for cohesive porous aggregates, which instead follow a quadratic scaling P/k ∝ (phi − phi_J)²
-    with a continuous bulk modulus — a regime change that the repulsive-system exponent cannot capture.
+  why_it_failed: The linear scaling and discontinuous bulk modulus jump hold for repulsive
+    systems but break down for cohesive porous aggregates, which instead follow a
+    quadratic scaling P/k ∝ (phi − phi_J)² with a continuous bulk modulus — a regime
+    change that the repulsive-system exponent cannot capture.
   span: s:041
 operator_interface:
   requires:
-  - A family of initial configurations parameterized by a controllable structural variable (e.g., morphology,
-    porosity, connectivity) with known generation protocols
-  - A monotone control parameter (e.g., compression) that can be swept quasi-statically to drive the system
-    through a critical threshold
-  - A measurable intensive or semi-intensive response quantity (e.g., pressure, energy) that vanishes
-    or changes scaling at the threshold
+  - A family of initial configurations parameterized by a controllable structural
+    variable (e.g., morphology, porosity, connectivity) with known generation protocols
+  - A monotone control parameter (e.g., compression) that can be swept quasi-statically
+    to drive the system through a critical threshold
+  - A measurable intensive or semi-intensive response quantity (e.g., pressure, energy)
+    that vanishes or changes scaling at the threshold
   - Ability to vary system size N to perform finite-size extrapolation of the threshold
   produces:
-  - A morphology-resolved critical threshold φ_J with quantified uncertainty from finite-size extrapolation
-  - The critical scaling exponent (e.g., quadratic vs. linear) governing the response near the threshold
-  - A continuous or discontinuous bulk-modulus signature distinguishing the universality class
+  - A morphology-resolved critical threshold φ_J with quantified uncertainty from
+    finite-size extrapolation
+  - The critical scaling exponent (e.g., quadratic vs. linear) governing the response
+    near the threshold
+  - A continuous or discontinuous bulk-modulus signature distinguishing the universality
+    class
   conflicts_with:
-  - Systems where the structural variable cannot be independently controlled before the control sweep
-    (e.g., self-assembling systems where structure and compression are coupled)
-  - Systems where the response quantity does not cleanly vanish at a single threshold (e.g., glassy systems
-    with continuous slowdown)
-  - Very small system sizes where finite-size corrections deviate from the assumed N^{-1/2} scaling
+  - Systems where the structural variable cannot be independently controlled before
+    the control sweep (e.g., self-assembling systems where structure and compression
+    are coupled)
+  - Systems where the response quantity does not cleanly vanish at a single threshold
+    (e.g., glassy systems with continuous slowdown)
+  - Very small system sizes where finite-size corrections deviate from the assumed
+    N^{-1/2} scaling
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Prepare structurally distinct initial ensembles from a controlled generative family,
-    apply a quasi-static control sweep to each, extract the critical threshold and scaling exponent via
-    power-law fitting, and extrapolate to the infinite-system limit — thereby resolving how a structural
-    control variable shifts a phase boundary and its universality class.
+  abstract_form: 'Prepare structurally distinct initial ensembles from a controlled
+    generative family, apply a quasi-static control sweep to each, extract the critical
+    threshold and scaling exponent via power-law fitting, and extrapolate to the infinite-system
+    limit — thereby resolving how a structural control variable shifts a phase boundary
+    and its universality class.
 
     '
-  before_state: 'A set of initial configurations generated by distinct protocols from the same generative
-    family, each producing a different structural morphology (e.g., porosity, connectivity) but identical
-    particle-level interaction rules. The system is at low density with no external control applied.
+  before_state: 'A set of initial configurations generated by distinct protocols from
+    the same generative family, each producing a different structural morphology (e.g.,
+    porosity, connectivity) but identical particle-level interaction rules. The system
+    is at low density with no external control applied.
 
     '
-  obstacle: 'The critical threshold and its scaling exponent are assumed universal across all initial
-    structures, but in reality they depend on the pre-compression morphology. Starting from a single (or
-    uncontrolled) initial structure conflates morphology effects with intrinsic critical behavior, yielding
-    a biased threshold and potentially wrong exponent.
+  obstacle: 'The critical threshold and its scaling exponent are assumed universal
+    across all initial structures, but in reality they depend on the pre-compression
+    morphology. Starting from a single (or uncontrolled) initial structure conflates
+    morphology effects with intrinsic critical behavior, yielding a biased threshold
+    and potentially wrong exponent.
 
     '
-  transformation: '(1) Generate multiple structurally distinct ensembles by varying the generative protocol
-    while keeping interaction rules fixed. (2) Apply a quasi-static control parameter (compression) with
-    intermediate relaxation to each ensemble. (3) Measure a response quantity as a function of the control
-    parameter. (4) Fit the response to a power law (P ∝ (φ − φ_J)^α) in a bounded window above the threshold
-    to extract α and φ_J per ensemble. (5) Extrapolate φ_J to N → ∞ via φ_J(N) = φ_{J,∞} − cN^{-β}.
+  transformation: '(1) Generate multiple structurally distinct ensembles by varying
+    the generative protocol while keeping interaction rules fixed. (2) Apply a quasi-static
+    control parameter (compression) with intermediate relaxation to each ensemble.
+    (3) Measure a response quantity as a function of the control parameter. (4) Fit
+    the response to a power law (P ∝ (φ − φ_J)^α) in a bounded window above the threshold
+    to extract α and φ_J per ensemble. (5) Extrapolate φ_J to N → ∞ via φ_J(N) = φ_{J,∞}
+    − cN^{-β}.
 
     '
-  invariant_exploited: 'The interaction rules (contact model, force law) are held invariant across morphologies,
-    so any difference in the extracted critical exponent or threshold is attributable solely to the structural
-    control variable. The power-law scaling form P ∝ (φ − φ_J)^α is itself an invariant of the universality
-    class, and the finite-size correction N^{-β} provides a second independent scaling law enabling extrapolation.
+  invariant_exploited: 'The interaction rules (contact model, force law) are held
+    invariant across morphologies, so any difference in the extracted critical exponent
+    or threshold is attributable solely to the structural control variable. The power-law
+    scaling form P ∝ (φ − φ_J)^α is itself an invariant of the universality class,
+    and the finite-size correction N^{-β} provides a second independent scaling law
+    enabling extrapolation.
 
     '
-  cost_paid: 'Multiple independent realizations per morphology per system size (five realizations × three
-    sizes × three morphologies = 45+ simulations). A bounded fitting window is required — too wide admits
-    higher-order corrections, too narrow is dominated by noise. The finite-size extrapolation assumes
-    a specific N^{-β} form that may break at extreme N. The most porous morphologies exhibit the largest
+  cost_paid: 'Multiple independent realizations per morphology per system size (five
+    realizations × three sizes × three morphologies = 45+ simulations). A bounded
+    fitting window is required — too wide admits higher-order corrections, too narrow
+    is dominated by noise. The finite-size extrapolation assumes a specific N^{-β}
+    form that may break at extreme N. The most porous morphologies exhibit the largest
     extrapolation uncertainty.
 
     '
   preconditions:
-  - The generative family must produce morphologically distinct but internally reproducible structures
-    (low realization-to-realization variance within each morphology)
-  - The control sweep must be quasi-static enough that the system remains in mechanical equilibrium (relaxation
-    timescale ≫ compression timescale)
-  - The response quantity must exhibit a clean power-law regime in a resolvable window above the threshold
-  - System sizes must span enough decades in N to reliably fit the finite-size correction exponent
+  - The generative family must produce morphologically distinct but internally reproducible
+    structures (low realization-to-realization variance within each morphology)
+  - The control sweep must be quasi-static enough that the system remains in mechanical
+    equilibrium (relaxation timescale ≫ compression timescale)
+  - The response quantity must exhibit a clean power-law regime in a resolvable window
+    above the threshold
+  - System sizes must span enough decades in N to reliably fit the finite-size correction
+    exponent
   failure_modes:
-  - If the generative protocols produce morphologies that are too similar (e.g., both dense), the threshold
-    differences fall within uncertainty and the morphology dependence is undetectable
-  - If the most porous morphology is highly heterogeneous, individual realizations may not show a clean
-    power law, degrading the fit and inflating extrapolation uncertainty
-  - If the fitting window is too narrow (response too close to threshold), scatter in the response quantity
-    dominates and the exponent cannot be reliably extracted
-  - If the finite-size scaling exponent β differs from the assumed value, the extrapolated φ_{J,∞} carries
-    systematic bias
-  - If the contact model allows bond breaking during compression, the irreversible structural rearrangements
-    may erase the memory of the initial morphology, collapsing all thresholds toward a single value
+  - If the generative protocols produce morphologies that are too similar (e.g., both
+    dense), the threshold differences fall within uncertainty and the morphology dependence
+    is undetectable
+  - If the most porous morphology is highly heterogeneous, individual realizations
+    may not show a clean power law, degrading the fit and inflating extrapolation
+    uncertainty
+  - If the fitting window is too narrow (response too close to threshold), scatter
+    in the response quantity dominates and the exponent cannot be reliably extracted
+  - If the finite-size scaling exponent β differs from the assumed value, the extrapolated
+    φ_{J,∞} carries systematic bias
+  - If the contact model allows bond breaking during compression, the irreversible
+    structural rearrangements may erase the memory of the initial morphology, collapsing
+    all thresholds toward a single value
 sources:
 - id: ARXIV-2512.06624
   title: Compression-driven jamming in porous cohesive aggregates
@@ -194,6 +221,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

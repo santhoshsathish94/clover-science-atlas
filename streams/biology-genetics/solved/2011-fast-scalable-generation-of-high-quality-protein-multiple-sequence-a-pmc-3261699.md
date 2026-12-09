@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3261699
 kind: solved_problem
-title: Fast, scalable generation of high‐quality protein multiple sequence alignments using Clustal Omega
+title: Fast, scalable generation of high‐quality protein multiple sequence alignments
+  using Clustal Omega
 year: 2011
 streams:
 - biology-genetics
@@ -12,137 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: 1f776ed4b01de3d248e0a670021a955fe1fa465c45d931249e3c50460fe04f35
-one_sentence_insight: Clustal Omega replaces O(N²) guide-tree construction with an O(N log N) mBed embedding,
-  enabling accurate alignments of over 190,000 protein sequences on a single processor.
-the_trick: Each sequence is mapped to a low-dimensional vector of distances to a small set of reference
-  sequences (n ∝ log N), reducing the all-vs-all comparison from O(N²) to O(N log N). These compact vectors
-  are then clustered by k-means++ or UPGMA to build a guide tree just as accurate as conventional O(N²)
-  methods, preserving alignment quality while scaling to enormous sequence counts.
-counterfactual: Without the mBed embedding, guide-tree construction reverts to O(N²) all-vs-all comparisons,
-  capping practical alignment at roughly 10,000 sequences. MAFFT PartTree breaks this barrier but sacrifices
-  accuracy, requiring iterative refinement to compensate for the loss.
+one_sentence_insight: Clustal Omega replaces O(N²) guide-tree construction with an
+  O(N log N) mBed embedding, enabling accurate alignments of over 190,000 protein
+  sequences on a single processor.
+the_trick: Each sequence is mapped to a low-dimensional vector of distances to a small
+  set of reference sequences (n ∝ log N), reducing the all-vs-all comparison from
+  O(N²) to O(N log N). These compact vectors are then clustered by k-means++ or UPGMA
+  to build a guide tree just as accurate as conventional O(N²) methods, preserving
+  alignment quality while scaling to enormous sequence counts.
+counterfactual: Without the mBed embedding, guide-tree construction reverts to O(N²)
+  all-vs-all comparisons, capping practical alignment at roughly 10,000 sequences.
+  MAFFT PartTree breaks this barrier but sacrifices accuracy, requiring iterative
+  refinement to compensate for the loss.
 enabling_conditions:
-- mBed embedding reduces pairwise distance computations from O(N²) to O(N log N) by using only n ∝ log
-  N reference sequences.
-- k-means++ or UPGMA clustering of the low-dimensional embedding vectors produces guide trees of equivalent
-  accuracy to conventional methods.
-- External Profile Alignment (EPA) via profile HMMs allows transfer of preexisting alignment knowledge,
-  boosting accuracy by up to 30% when curated profiles are available.
-- Simple iteration scheme (convert MSA to HMM, re-run EPA with guide-tree recalculation) provides compounding
-  accuracy gains for large sequence sets.
+- mBed embedding reduces pairwise distance computations from O(N²) to O(N log N) by
+  using only n ∝ log N reference sequences.
+- k-means++ or UPGMA clustering of the low-dimensional embedding vectors produces
+  guide trees of equivalent accuracy to conventional methods.
+- External Profile Alignment (EPA) via profile HMMs allows transfer of preexisting
+  alignment knowledge, boosting accuracy by up to 30% when curated profiles are available.
+- Simple iteration scheme (convert MSA to HMM, re-run EPA with guide-tree recalculation)
+  provides compounding accuracy gains for large sequence sets.
 problem_structure:
-  objects: A set of N protein sequences of variable length L, a guide tree encoding pairwise evolutionary
-    relationships, and a progressive alignment profile built by merging subalignments along the tree.
-  unknown: A near-optimal multiple sequence alignment (column-by-column residue correspondence) that maximizes
-    correctly aligned positions relative to a ground-truth or reference alignment.
-  constraints: Optimal MSA is O(L^N) in complexity; progressive alignment is greedy and irreversible (early
-    mistakes propagate); consistency-based refinement improves accuracy 5–10% but at O(N²) or worse cost;
-    guide-tree construction itself requires pairwise distances among all N sequences.
-  objective: Maximize total column (TC) score — the fraction of correctly aligned residue positions —
-    while keeping wall-clock time tractable as N grows into the tens or hundreds of thousands.
-  regime: Large-N regime (N from hundreds to >190,000 sequences) with moderate sequence length L; benchmarks
-    span small (≤100), medium (100–10,000), and large (>10,000) protein families.
-  invariants: Homology relationships among sequences are fixed; the guide tree topology determines alignment
-    order; progressive alignment is deterministic given a guide tree; TC score is the standard accuracy
-    metric across all benchmarks.
+  objects: A set of N protein sequences of variable length L, a guide tree encoding
+    pairwise evolutionary relationships, and a progressive alignment profile built
+    by merging subalignments along the tree.
+  unknown: A near-optimal multiple sequence alignment (column-by-column residue correspondence)
+    that maximizes correctly aligned positions relative to a ground-truth or reference
+    alignment.
+  constraints: Optimal MSA is O(L^N) in complexity; progressive alignment is greedy
+    and irreversible (early mistakes propagate); consistency-based refinement improves
+    accuracy 5–10% but at O(N²) or worse cost; guide-tree construction itself requires
+    pairwise distances among all N sequences.
+  objective: Maximize total column (TC) score — the fraction of correctly aligned
+    residue positions — while keeping wall-clock time tractable as N grows into the
+    tens or hundreds of thousands.
+  regime: Large-N regime (N from hundreds to >190,000 sequences) with moderate sequence
+    length L; benchmarks span small (≤100), medium (100–10,000), and large (>10,000)
+    protein families.
+  invariants: Homology relationships among sequences are fixed; the guide tree topology
+    determines alignment order; progressive alignment is deterministic given a guide
+    tree; TC score is the standard accuracy metric across all benchmarks.
 failed_attempts:
 - approach: Conventional O(N²) guide-tree construction (all-vs-all pairwise alignment)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Building a guide tree by aligning every sequence to every other sequence requires O(N²)
-    time and memory, which becomes a hard bottleneck when N exceeds a few thousand sequences, making it
-    impossible to scale to the large protein families produced by modern genome sequencing projects.
+  why_it_failed: Building a guide tree by aligning every sequence to every other sequence
+    requires O(N²) time and memory, which becomes a hard bottleneck when N exceeds
+    a few thousand sequences, making it impossible to scale to the large protein families
+    produced by modern genome sequencing projects.
   span: s:005
 - approach: Consistency-based methods (MSAprobs, Probalign, Probcons, T-Coffee)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: These methods produce more accurate alignments by enforcing consistency constraints across
-    all pairwise alignments, but their runtimes range from 25 minutes to 22 hours on standard benchmarks
-    and they are restricted to small numbers of sequences, making them computationally intractable for
-    large families.
+  why_it_failed: These methods produce more accurate alignments by enforcing consistency
+    constraints across all pairwise alignments, but their runtimes range from 25 minutes
+    to 22 hours on standard benchmarks and they are restricted to small numbers of
+    sequences, making them computationally intractable for large families.
   span: s:008
 - approach: Fast progressive methods (Clustal W, Kalign, MAFFT default)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These methods scale better but show considerable drops in accuracy — Clustal W achieves
-    only 0.458 average TC score on BAliBASE versus 0.554 for Clustal Omega — and MAFFT default cannot
-    even run on families exceeding 20,000 sequences.
+  why_it_failed: These methods scale better but show considerable drops in accuracy
+    — Clustal W achieves only 0.458 average TC score on BAliBASE versus 0.554 for
+    Clustal Omega — and MAFFT default cannot even run on families exceeding 20,000
+    sequences.
   span: s:009
 - approach: MAFFT PartTree
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: MAFFT PartTree breaks the O(N²) barrier and can handle >10,000 sequences, but it leads
-    to a loss in accuracy that must be compensated by iteration and other heuristics, making it faster
-    but less accurate than Clustal Omega.
+  why_it_failed: MAFFT PartTree breaks the O(N²) barrier and can handle >10,000 sequences,
+    but it leads to a loss in accuracy that must be compensated by iteration and other
+    heuristics, making it faster but less accurate than Clustal Omega.
   span: s:017
 operator_interface:
   requires:
-  - A set of N comparable elements with a well-defined pairwise distance or similarity metric
-  - A downstream progressive merge procedure that consumes a guide tree (topology + ordering)
+  - A set of N comparable elements with a well-defined pairwise distance or similarity
+    metric
+  - A downstream progressive merge procedure that consumes a guide tree (topology
+    + ordering)
   - N sufficiently large that O(N²) pairwise construction is the bottleneck (N ≳ 10³)
   produces:
-  - A guide tree of quality comparable to O(N²) all-vs-all construction, built in O(N log N) time
-  - A progressive alignment (or hierarchical merge) whose accuracy is within ~5% of consistency-based
-    methods at 24–150× lower runtime
+  - A guide tree of quality comparable to O(N²) all-vs-all construction, built in
+    O(N log N) time
+  - A progressive alignment (or hierarchical merge) whose accuracy is within ~5% of
+    consistency-based methods at 24–150× lower runtime
   conflicts_with:
-  - When N is small (N < ~500), the O(N log N) advantage vanishes and the approximation in the embedding
-    may degrade guide-tree quality below exact O(N²) construction
-  - When the downstream merge is itself the bottleneck (e.g., consistency-based refinement), improving
-    only the guide tree yields diminishing returns
+  - When N is small (N < ~500), the O(N log N) advantage vanishes and the approximation
+    in the embedding may degrade guide-tree quality below exact O(N²) construction
+  - When the downstream merge is itself the bottleneck (e.g., consistency-based refinement),
+    improving only the guide tree yields diminishing returns
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Replace an O(N²) all-vs-all pairwise comparison with an O(N log N) embedding into a
-    low-dimensional reference-distance space, cluster the embedded vectors to produce a hierarchical merge
-    tree, then execute a greedy progressive merge following that tree.
+  abstract_form: 'Replace an O(N²) all-vs-all pairwise comparison with an O(N log
+    N) embedding into a low-dimensional reference-distance space, cluster the embedded
+    vectors to produce a hierarchical merge tree, then execute a greedy progressive
+    merge following that tree.
 
     '
-  before_state: 'N elements with a pairwise distance/similarity metric; a hierarchical merge (guide tree)
-    is needed to order a progressive aggregation, but constructing it requires O(N²) pairwise comparisons
-    that are computationally infeasible for large N.
+  before_state: 'N elements with a pairwise distance/similarity metric; a hierarchical
+    merge (guide tree) is needed to order a progressive aggregation, but constructing
+    it requires O(N²) pairwise comparisons that are computationally infeasible for
+    large N.
 
     '
-  obstacle: 'The guide-tree (merge-order) construction requires all-vs-all pairwise distances, giving
-    O(N²) time and memory; this quadratic bottleneck caps practical problem size at ~10⁴ elements regardless
-    of downstream merge efficiency.
+  obstacle: 'The guide-tree (merge-order) construction requires all-vs-all pairwise
+    distances, giving O(N²) time and memory; this quadratic bottleneck caps practical
+    problem size at ~10⁴ elements regardless of downstream merge efficiency.
 
     '
-  transformation: '(1) Select n = O(log N) reference elements from the N inputs. (2) Embed each element
-    as an n-dimensional vector of distances to the n references, reducing the representation from O(N²)
-    to O(N log N). (3) Cluster the n-dimensional vectors by k-means++ or UPGMA to produce a guide tree.
-    (4) Feed the guide tree into a standard progressive pairwise merge. Optionally iterate: convert the
-    resulting alignment to a profile, re-embed, rebuild the guide tree, and re-align.
+  transformation: '(1) Select n = O(log N) reference elements from the N inputs. (2)
+    Embed each element as an n-dimensional vector of distances to the n references,
+    reducing the representation from O(N²) to O(N log N). (3) Cluster the n-dimensional
+    vectors by k-means++ or UPGMA to produce a guide tree. (4) Feed the guide tree
+    into a standard progressive pairwise merge. Optionally iterate: convert the resulting
+    alignment to a profile, re-embed, rebuild the guide tree, and re-align.
 
     '
-  invariant_exploited: 'The triangle inequality and metric embedding theory guarantee that distance vectors
-    to a logarithmic number of well-spread reference points preserve the hierarchical cluster structure
-    of the full distance matrix with high probability; thus the approximate guide tree retains the same
-    topology as the exact O(N²) tree for clustering purposes.
+  invariant_exploited: 'The triangle inequality and metric embedding theory guarantee
+    that distance vectors to a logarithmic number of well-spread reference points
+    preserve the hierarchical cluster structure of the full distance matrix with high
+    probability; thus the approximate guide tree retains the same topology as the
+    exact O(N²) tree for clustering purposes.
 
     '
-  cost_paid: '(1) Embedding approximation: the n-dimensional reference-distance vectors are a lossy compression
-    of the full distance matrix, so the guide tree is approximate rather than exact—accuracy degrades
-    as n shrinks relative to N. (2) Greedy progressive merge: errors introduced early in the merge cannot
-    be corrected later (no backtracking). (3) Reference selection: quality depends on choosing well-spread
-    references; poor selection inflates embedding distortion.
+  cost_paid: '(1) Embedding approximation: the n-dimensional reference-distance vectors
+    are a lossy compression of the full distance matrix, so the guide tree is approximate
+    rather than exact—accuracy degrades as n shrinks relative to N. (2) Greedy progressive
+    merge: errors introduced early in the merge cannot be corrected later (no backtracking).
+    (3) Reference selection: quality depends on choosing well-spread references; poor
+    selection inflates embedding distortion.
 
     '
   preconditions:
   - A well-defined pairwise distance or similarity metric on the input elements
-  - N large enough that O(N log N) embedding provides meaningful speedup over O(N²) (practically N ≳ 500)
+  - N large enough that O(N log N) embedding provides meaningful speedup over O(N²)
+    (practically N ≳ 500)
   - A downstream progressive merge procedure that accepts a guide tree as input
   failure_modes:
-  - For very small N, the O(N log N) advantage is negligible and the embedding approximation may produce
-    a worse guide tree than exact computation
-  - When true evolutionary or structural distances are highly non-metric (e.g., rearrangement-heavy data),
-    the reference-distance embedding may fail to preserve cluster topology
-  - Iterative refinement can degrade accuracy on small or homogeneous inputs where the initial guide tree
-    is already near-optimal
-  - The progressive merge stage remains O(N²) in the worst case if the guide tree is very unbalanced,
-    though balanced trees keep it near O(N log N)
+  - For very small N, the O(N log N) advantage is negligible and the embedding approximation
+    may produce a worse guide tree than exact computation
+  - When true evolutionary or structural distances are highly non-metric (e.g., rearrangement-heavy
+    data), the reference-distance embedding may fail to preserve cluster topology
+  - Iterative refinement can degrade accuracy on small or homogeneous inputs where
+    the initial guide tree is already near-optimal
+  - The progressive merge stage remains O(N²) in the worst case if the guide tree
+    is very unbalanced, though balanced trees keep it near O(N log N)
 sources:
 - id: PMC-3261699
-  title: Fast, scalable generation of high‐quality protein multiple sequence alignments using Clustal
-    Omega
+  title: Fast, scalable generation of high‐quality protein multiple sequence alignments
+    using Clustal Omega
   url: https://doi.org/10.1038/msb.2011.75
 solves:
 - P-fast-scalable-generation-of-high-quality-protein-multipl
@@ -185,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

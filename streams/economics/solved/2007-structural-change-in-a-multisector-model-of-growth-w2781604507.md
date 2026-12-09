@@ -12,118 +12,134 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 79cbc74aa3d2e71c355b7d0756abb5c161fad477d49965e0273ebaf52955bb58
-one_sentence_insight: Logarithmic utility plus subunit elasticity of substitution lets structural change
-  and balanced aggregate growth coexist in a multisector economy.
-the_trick: Setting the intertemporal elasticity parameter θ = 1 annihilates the drift term (θ − 1)(γ_m
-  − γ̄) in the aggregate consumption dynamics, collapsing the multi-sector system into a one-sector Ramsey
-  problem in aggregate consumption and capital. Combined with ε < 1, this guarantees that ψ remains constant
-  and aggregate ratios stay balanced while employment shares shift persistently across sectors.
-counterfactual: Without θ = 1, the weighted average TFP growth rate γ̄ drifts as employment shares evolve,
-  making ψ time-varying and destroying balanced aggregate growth. Structural change and balanced growth
-  cannot coexist under any other parameterization.
+one_sentence_insight: Logarithmic utility plus subunit elasticity of substitution
+  lets structural change and balanced aggregate growth coexist in a multisector economy.
+the_trick: Setting the intertemporal elasticity parameter θ = 1 annihilates the drift
+  term (θ − 1)(γ_m − γ̄) in the aggregate consumption dynamics, collapsing the multi-sector
+  system into a one-sector Ramsey problem in aggregate consumption and capital. Combined
+  with ε < 1, this guarantees that ψ remains constant and aggregate ratios stay balanced
+  while employment shares shift persistently across sectors.
+counterfactual: Without θ = 1, the weighted average TFP growth rate γ̄ drifts as employment
+  shares evolve, making ψ time-varying and destroying balanced aggregate growth. Structural
+  change and balanced growth cannot coexist under any other parameterization.
 enabling_conditions:
 - Elasticity of substitution across final goods ε < 1
 - Logarithmic intertemporal utility (θ = 1)
 - Identical production functions across sectors differing only in TFP levels
 - Static efficiency (equal factor returns across sectors)
 problem_structure:
-  objects: m sectors with CES-aggregated final goods, sector-specific TFP levels and growth rates, labor
-    and capital allocations, relative prices, and employment shares.
-  unknown: Conditions on utility and production parameters under which structural change (shifting employment
-    shares) and balanced aggregate growth (constant aggregate ratios) coexist.
-  constraints: Static efficiency requires equal factor returns across sectors; CES utility with elasticity
-    ε governs demand reallocation; intertemporal elasticity 1/θ governs aggregate savings behavior; all
-    sectors share identical production function form.
-  objective: Derive sufficient conditions on utility and production functions proving simultaneous existence
-    of structural change and balanced growth path.
-  regime: Continuous-time multisector growth model with heterogeneous TFP growth rates and CES demand
-    structure.
-  invariants: Aggregate capital-labor ratio k converges to a steady state; aggregate consumption-to-output
-    ratio c/y remains constant on the balanced growth path; relative price growth equals TFP growth differentials.
+  objects: m sectors with CES-aggregated final goods, sector-specific TFP levels and
+    growth rates, labor and capital allocations, relative prices, and employment shares.
+  unknown: Conditions on utility and production parameters under which structural
+    change (shifting employment shares) and balanced aggregate growth (constant aggregate
+    ratios) coexist.
+  constraints: Static efficiency requires equal factor returns across sectors; CES
+    utility with elasticity ε governs demand reallocation; intertemporal elasticity
+    1/θ governs aggregate savings behavior; all sectors share identical production
+    function form.
+  objective: Derive sufficient conditions on utility and production functions proving
+    simultaneous existence of structural change and balanced growth path.
+  regime: Continuous-time multisector growth model with heterogeneous TFP growth rates
+    and CES demand structure.
+  invariants: Aggregate capital-labor ratio k converges to a steady state; aggregate
+    consumption-to-output ratio c/y remains constant on the balanced growth path;
+    relative price growth equals TFP growth differentials.
 failed_attempts:
 - approach: Equal TFP growth across all sectors
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Equalizing TFP growth across sectors eliminates structural change entirely because relative
-    prices and employment shares never shift, defeating the purpose of modeling structural transformation.
+  why_it_failed: Equalizing TFP growth across sectors eliminates structural change
+    entirely because relative prices and employment shares never shift, defeating
+    the purpose of modeling structural transformation.
   span: s:011
 - approach: Unit elasticity of substitution (ε = 1)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: With ε = 1, relative prices stay constant and structural change among consumption sectors
-    vanishes, collapsing the model back to a trivial one-sector economy with no reallocation.
+  why_it_failed: With ε = 1, relative prices stay constant and structural change among
+    consumption sectors vanishes, collapsing the model back to a trivial one-sector
+    economy with no reallocation.
   span: s:011
 - approach: Allowing θ ≠ 1 with heterogeneous TFP growth
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The term (θ − 1)(γ_m − γ̄) in aggregate consumption dynamics is generically time-varying
-    because γ̄ drifts as employment shares shift, preventing the aggregate capital-labor ratio from converging
-    to a steady state.
+  why_it_failed: The term (θ − 1)(γ_m − γ̄) in aggregate consumption dynamics is generically
+    time-varying because γ̄ drifts as employment shares shift, preventing the aggregate
+    capital-labor ratio from converging to a steady state.
   span: s:010
 operator_interface:
   requires:
-  - N parallel subsystems each characterized by a single scalar growth/decay rate γ_i
+  - N parallel subsystems each characterized by a single scalar growth/decay rate
+    γ_i
   - A CES-type aggregator with elasticity ε < 1 across subsystem outputs
   - Intertemporal elasticity of substitution set to unity (θ = 1)
   - Identical production structure across subsystems (differing only in scalar rate)
   produces:
-  - A reduced one-dimensional aggregate dynamical system (2 ODEs in aggregate capital and consumption)
-    with constant growth rate γ_m
-  - Guaranteed coexistence of balanced aggregate growth and persistent intra-system structural change
-  - Closed-form proportionality between relative employment-share growth and relative price growth, scaled
-    by (1 − ε)
+  - A reduced one-dimensional aggregate dynamical system (2 ODEs in aggregate capital
+    and consumption) with constant growth rate γ_m
+  - Guaranteed coexistence of balanced aggregate growth and persistent intra-system
+    structural change
+  - Closed-form proportionality between relative employment-share growth and relative
+    price growth, scaled by (1 − ε)
   conflicts_with:
   - ε ≥ 1 (structural change vanishes or reverses direction)
   - θ ≠ 1 (weighted average γ̄ drifts, destroying balanced growth)
-  - Heterogeneous production structures across subsystems (breaks equal factor-return condition)
+  - Heterogeneous production structures across subsystems (breaks equal factor-return
+    condition)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A parameter-constrained specialization (θ = 1, ε < 1) of a multi-component system collapses
-    N coupled subsystem dynamics into a single aggregate dynamical system by annihilating a time-varying
-    weighted-average term, while preserving internal structural change within the original subsystems.
+  abstract_form: 'A parameter-constrained specialization (θ = 1, ε < 1) of a multi-component
+    system collapses N coupled subsystem dynamics into a single aggregate dynamical
+    system by annihilating a time-varying weighted-average term, while preserving
+    internal structural change within the original subsystems.
 
     '
-  before_state: 'N coupled subsystems, each with its own scalar growth rate γ_i, linked through a CES
-    aggregator with elasticity ε and intertemporal elasticity 1/θ. The aggregate dynamics contain a term
-    (θ − 1)(γ_m − γ̄) where γ̄ = Σ x_i γ_i is a time-varying weighted average whose weights depend on
-    evolving relative subsystem states.
+  before_state: 'N coupled subsystems, each with its own scalar growth rate γ_i, linked
+    through a CES aggregator with elasticity ε and intertemporal elasticity 1/θ. The
+    aggregate dynamics contain a term (θ − 1)(γ_m − γ̄) where γ̄ = Σ x_i γ_i is a
+    time-varying weighted average whose weights depend on evolving relative subsystem
+    states.
 
     '
-  obstacle: 'The weighted average γ̄ drifts over time because employment/state shares shift as relative
-    subsystem levels evolve, making the aggregate dynamical system non-autonomous and preventing convergence
-    to a steady-state growth path. No choice of ε alone can eliminate this drift without also eliminating
-    structural change.
+  obstacle: 'The weighted average γ̄ drifts over time because employment/state shares
+    shift as relative subsystem levels evolve, making the aggregate dynamical system
+    non-autonomous and preventing convergence to a steady-state growth path. No choice
+    of ε alone can eliminate this drift without also eliminating structural change.
 
     '
-  transformation: 'Impose θ = 1 (logarithmic intertemporal utility) to zero out the coefficient (θ − 1)
-    multiplying the drifting γ̄, and impose ε < 1 to ensure relative state shares evolve proportionally
-    to relative price differentials. The N-dimensional system reduces to a 2-dimensional aggregate system
-    in (aggregate capital, aggregate consumption) with constant growth rate γ_m—formally identical to
-    a single-component Ramsey problem.
+  transformation: 'Impose θ = 1 (logarithmic intertemporal utility) to zero out the
+    coefficient (θ − 1) multiplying the drifting γ̄, and impose ε < 1 to ensure relative
+    state shares evolve proportionally to relative price differentials. The N-dimensional
+    system reduces to a 2-dimensional aggregate system in (aggregate capital, aggregate
+    consumption) with constant growth rate γ_m—formally identical to a single-component
+    Ramsey problem.
 
     '
-  invariant_exploited: 'The algebraic identity (θ − 1)(γ_m − γ̄) = 0 when θ = 1, regardless of γ̄''s time-variation.
-    This decouples the aggregate growth rate from the internal redistribution dynamics, exploiting the
-    separability between the intertemporal elasticity channel and the cross-sectional reallocation channel.
+  invariant_exploited: 'The algebraic identity (θ − 1)(γ_m − γ̄) = 0 when θ = 1, regardless
+    of γ̄''s time-variation. This decouples the aggregate growth rate from the internal
+    redistribution dynamics, exploiting the separability between the intertemporal
+    elasticity channel and the cross-sectional reallocation channel.
 
     '
-  cost_paid: 'Exact logarithmic intertemporal utility (θ = 1) is required—any deviation reintroduces drift.
-    The elasticity must satisfy ε < 1 strictly, ruling out the Cobb-Douglas boundary (ε = 1) and gross
-    substitutes (ε > 1). Production functions must be identical across subsystems up to a scalar rate,
-    ruling out heterogeneous factor intensities.
+  cost_paid: 'Exact logarithmic intertemporal utility (θ = 1) is required—any deviation
+    reintroduces drift. The elasticity must satisfy ε < 1 strictly, ruling out the
+    Cobb-Douglas boundary (ε = 1) and gross substitutes (ε > 1). Production functions
+    must be identical across subsystems up to a scalar rate, ruling out heterogeneous
+    factor intensities.
 
     '
   preconditions:
-  - All subsystems share identical production structure differing only in a scalar TFP growth rate γ_i
+  - All subsystems share identical production structure differing only in a scalar
+    TFP growth rate γ_i
   - CES aggregator with elasticity ε strictly less than 1
   - Intertemporal elasticity of substitution exactly equal to 1 (log utility)
   - Static efficiency (equal factor returns across subsystems) holds
   failure_modes:
-  - θ ≠ 1 causes γ̄ to drift, destroying balanced aggregate growth despite structural change
+  - θ ≠ 1 causes γ̄ to drift, destroying balanced aggregate growth despite structural
+    change
   - ε = 1 freezes relative prices and eliminates structural change entirely
   - ε > 1 reverses the direction of reallocation (fast-growing subsystems gain share)
-  - Heterogeneous production structures break the equal factor-return condition, invalidating the price-growth
-    identity
+  - Heterogeneous production structures break the equal factor-return condition, invalidating
+    the price-growth identity
 sources:
 - id: W2781604507
   title: Structural Change in a Multisector Model of Growth
@@ -166,6 +182,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

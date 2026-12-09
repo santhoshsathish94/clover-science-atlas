@@ -12,133 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 26e2adc90b6c456268beb7a8c93365d0cf6ceadae3c29c882c19067bc1cfbd68
-one_sentence_insight: Any clean-label surrogate loss can be repurposed for noisy-label classification
-  by reweighting each sample's loss with a non-negative importance ratio, preserving consistency guarantees.
-the_trick: Each noisy sample is assigned a weight equal to the ratio of the clean posterior to the noisy
-  posterior, which is always non-negative and therefore preserves the convexity of the original objective.
-  The reweighted empirical risk provably converges to the clean-data expected risk at the same rate as
-  standard empirical risk minimization, making the method loss-agnostic.
-counterfactual: Without importance reweighting, most existing algorithms are locked to specific loss functions
-  or require known noise rates, and unbiased estimators of surrogate losses can become non-convex even
-  when the original loss is convex.
+one_sentence_insight: Any clean-label surrogate loss can be repurposed for noisy-label
+  classification by reweighting each sample's loss with a non-negative importance
+  ratio, preserving consistency guarantees.
+the_trick: Each noisy sample is assigned a weight equal to the ratio of the clean
+  posterior to the noisy posterior, which is always non-negative and therefore preserves
+  the convexity of the original objective. The reweighted empirical risk provably
+  converges to the clean-data expected risk at the same rate as standard empirical
+  risk minimization, making the method loss-agnostic.
+counterfactual: Without importance reweighting, most existing algorithms are locked
+  to specific loss functions or require known noise rates, and unbiased estimators
+  of surrogate losses can become non-convex even when the original loss is convex.
 enabling_conditions:
-- Random classification noise with known or estimable class-conditional flip rates strictly below 0.5
-- Non-negativity of the importance weight, preserving convexity of the surrogate loss objective
-- Existence of some input x where the clean posterior is exactly zero, enabling consistent noise-rate
-  estimation
-- Access to a density-ratio estimator (e.g., KLIEP) for the noisy conditional distribution in high dimensions
+- Random classification noise with known or estimable class-conditional flip rates
+  strictly below 0.5
+- Non-negativity of the importance weight, preserving convexity of the surrogate loss
+  objective
+- Existence of some input x where the clean posterior is exactly zero, enabling consistent
+  noise-rate estimation
+- Access to a density-ratio estimator (e.g., KLIEP) for the noisy conditional distribution
+  in high dimensions
 problem_structure:
-  objects: Binary classification samples (X, Y-hat) drawn from a noisy distribution D_rho derived from
-    a clean distribution D by independent class-conditional label flips with rates rho_{+1} and rho_{-1}.
-  unknown: A classifier f in F minimizing the clean-data expected risk R_{ell,D}, plus the noise rates
-    rho_{+1} and rho_{-1} estimated from noisy data alone.
-  constraints: Labels are corrupted independently with class-conditional flip probabilities summing to
-    less than 1; the clean sample (X,Y) is never observed; the marginal P_D(X) equals P_{D_rho}(X).
-  objective: Minimize the reweighted empirical risk R_{beta*ell,D_rho} over f in F, which provably converges
-    to the clean expected risk R_{ell,D} as sample size grows.
-  regime: Finite-sample regime with n noisy i.i.d. samples; convergence governed by Rademacher complexity
-    of the loss-function class composed with the hypothesis class.
-  invariants: The importance weight beta(X,Y-hat) is non-negative, so convexity of the original surrogate
-    loss is preserved; the reweighted risk satisfies an exact algebraic identity recovering the clean
-    risk in expectation.
+  objects: Binary classification samples (X, Y-hat) drawn from a noisy distribution
+    D_rho derived from a clean distribution D by independent class-conditional label
+    flips with rates rho_{+1} and rho_{-1}.
+  unknown: A classifier f in F minimizing the clean-data expected risk R_{ell,D},
+    plus the noise rates rho_{+1} and rho_{-1} estimated from noisy data alone.
+  constraints: Labels are corrupted independently with class-conditional flip probabilities
+    summing to less than 1; the clean sample (X,Y) is never observed; the marginal
+    P_D(X) equals P_{D_rho}(X).
+  objective: Minimize the reweighted empirical risk R_{beta*ell,D_rho} over f in F,
+    which provably converges to the clean expected risk R_{ell,D} as sample size grows.
+  regime: Finite-sample regime with n noisy i.i.d. samples; convergence governed by
+    Rademacher complexity of the loss-function class composed with the hypothesis
+    class.
+  invariants: The importance weight beta(X,Y-hat) is non-negative, so convexity of
+    the original surrogate loss is preserved; the reweighted risk satisfies an exact
+    algebraic identity recovering the clean risk in expectation.
 failed_attempts:
-- approach: Model-specific corrections (kernel matrix corrections, multiple kernel learning) tailored
-    to particular classifiers
+- approach: Model-specific corrections (kernel matrix corrections, multiple kernel
+    learning) tailored to particular classifiers
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These algorithms were designed for specific models and did not generalize across surrogate
-    losses, making them inapplicable when the practitioner wanted to use a different loss function.
+  why_it_failed: These algorithms were designed for specific models and did not generalize
+    across surrogate losses, making them inapplicable when the practitioner wanted
+    to use a different loss function.
   span: s:004
-- approach: Unbiased-estimator approach of Natarajan et al. for correcting surrogate losses under noisy
-    labels
+- approach: Unbiased-estimator approach of Natarajan et al. for correcting surrogate
+    losses under noisy labels
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The unbiased-estimator approach could produce non-convex objectives even when the original
-    loss function was convex, destroying the optimization guarantees that make surrogate losses practical.
+  why_it_failed: The unbiased-estimator approach could produce non-convex objectives
+    even when the original loss function was convex, destroying the optimization guarantees
+    that make surrogate losses practical.
   span: s:005
-- approach: Assuming known noise rates or using cross-validation without generalization guarantees
+- approach: Assuming known noise rates or using cross-validation without generalization
+    guarantees
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Most methods assumed the noise rate was known a priori or relied on cross-validation
-    with no theoretical guarantee, leaving noise-rate estimation from noisy data alone as an open problem.
+  why_it_failed: Most methods assumed the noise rate was known a priori or relied
+    on cross-validation with no theoretical guarantee, leaving noise-rate estimation
+    from noisy data alone as an open problem.
   span: s:007
 - approach: Mixture proportion estimation for inversed noise rates (Scott et al.)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Scott et al. provided estimators for inversed noise rates via mixture proportion estimation,
-    but their convergence rates could be slow and no efficient algorithm existed until Scott's concurrent
-    release, limiting practical applicability.
+  why_it_failed: Scott et al. provided estimators for inversed noise rates via mixture
+    proportion estimation, but their convergence rates could be slow and no efficient
+    algorithm existed until Scott's concurrent release, limiting practical applicability.
   span: s:011
 operator_interface:
   requires:
-  - Random class-conditional label corruption with known or estimable noise rates strictly below 0.5
-  - A base surrogate loss function defined for clean-label classification (any convex or non-convex loss)
-  - Ability to estimate the noisy conditional probability P_noisy(Y_hat|X) via density ratio estimation
-    or equivalent
-  - Existence of at least one input x where the clean posterior P(Y|x) equals zero for noise-rate identifiability
+  - Random class-conditional label corruption with known or estimable noise rates
+    strictly below 0.5
+  - A base surrogate loss function defined for clean-label classification (any convex
+    or non-convex loss)
+  - Ability to estimate the noisy conditional probability P_noisy(Y_hat|X) via density
+    ratio estimation or equivalent
+  - Existence of at least one input x where the clean posterior P(Y|x) equals zero
+    for noise-rate identifiability
   produces:
-  - Reweighted empirical risk minimizing the clean-data expected risk for any surrogate loss
+  - Reweighted empirical risk minimizing the clean-data expected risk for any surrogate
+    loss
   - Consistent estimators of class-conditional noise rates from noisy data alone
-  - Generalization bound inheriting the Rademacher complexity rate of the base hypothesis class
+  - Generalization bound inheriting the Rademacher complexity rate of the base hypothesis
+    class
   conflicts_with:
-  - Noise rates at or above 0.5 where the clean posterior cannot be recovered from the noisy posterior
-  - Heavy-tailed clean posteriors that never reach zero, biasing the noise-rate estimator upward
-  - High-dimensional inputs where density ratio estimation suffers from slow O(n^{-1/4}) convergence
+  - Noise rates at or above 0.5 where the clean posterior cannot be recovered from
+    the noisy posterior
+  - Heavy-tailed clean posteriors that never reach zero, biasing the noise-rate estimator
+    upward
+  - High-dimensional inputs where density ratio estimation suffers from slow O(n^{-1/4})
+    convergence
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A corrupted-data learning problem with unknown corruption rates is reduced to a clean-data
-    learning problem by reweighting each sample''s loss with the ratio of clean to corrupted conditional
-    probabilities, unifying any surrogate loss under a single reweighted risk minimization framework with
-    preserved consistency guarantees.
+  abstract_form: 'A corrupted-data learning problem with unknown corruption rates
+    is reduced to a clean-data learning problem by reweighting each sample''s loss
+    with the ratio of clean to corrupted conditional probabilities, unifying any surrogate
+    loss under a single reweighted risk minimization framework with preserved consistency
+    guarantees.
 
     '
-  before_state: 'A classification problem where observed labels are independently corrupted by class-conditional
-    noise with unknown rates, and the learner has access only to corrupted label-input pairs. Existing
-    methods are either tied to specific loss functions, require known noise rates, or produce non-convex
-    objectives even from convex losses.
+  before_state: 'A classification problem where observed labels are independently
+    corrupted by class-conditional noise with unknown rates, and the learner has access
+    only to corrupted label-input pairs. Existing methods are either tied to specific
+    loss functions, require known noise rates, or produce non-convex objectives even
+    from convex losses.
 
     '
-  obstacle: 'The learner cannot directly apply any surrogate loss designed for clean labels because the
-    observed labels are corrupted; naive unbiased-estimator corrections destroy convexity, and noise rates
-    are unknown, creating a dual estimation-and-optimization bottleneck with no unified solution across
-    loss functions.
+  obstacle: 'The learner cannot directly apply any surrogate loss designed for clean
+    labels because the observed labels are corrupted; naive unbiased-estimator corrections
+    destroy convexity, and noise rates are unknown, creating a dual estimation-and-optimization
+    bottleneck with no unified solution across loss functions.
 
     '
-  transformation: 'Assign each corrupted sample (X, Y_hat) a non-negative importance weight beta(X, Y_hat)
-    = P_clean(Y|X) / P_noisy(Y_hat|X), then minimize the reweighted empirical risk (1/n) sum beta(X_i,
-    Y_hat_i) * ell(f(X_i), Y_hat_i) over the same hypothesis class and any surrogate loss ell. Estimate
-    P_noisy(Y_hat|X) via density ratio estimation (KLIEP/Bregman divergence) and noise rates via min_X
-    P_noisy(Y_hat|X) under a zero-posterior identifiability condition.
+  transformation: 'Assign each corrupted sample (X, Y_hat) a non-negative importance
+    weight beta(X, Y_hat) = P_clean(Y|X) / P_noisy(Y_hat|X), then minimize the reweighted
+    empirical risk (1/n) sum beta(X_i, Y_hat_i) * ell(f(X_i), Y_hat_i) over the same
+    hypothesis class and any surrogate loss ell. Estimate P_noisy(Y_hat|X) via density
+    ratio estimation (KLIEP/Bregman divergence) and noise rates via min_X P_noisy(Y_hat|X)
+    under a zero-posterior identifiability condition.
 
     '
-  invariant_exploited: 'The marginal input distribution is invariant under label corruption (P(X) = P_noisy(X)),
-    so the importance weight reduces to a ratio of conditional posteriors. Non-negativity of beta preserves
-    convexity of the original loss. The algebraic identity E_{Y_hat}[beta * ell] = E_Y[ell] for fixed
-    X ensures the reweighted risk equals the clean risk in expectation, enabling Rademacher-based consistency
+  invariant_exploited: 'The marginal input distribution is invariant under label corruption
+    (P(X) = P_noisy(X)), so the importance weight reduces to a ratio of conditional
+    posteriors. Non-negativity of beta preserves convexity of the original loss. The
+    algebraic identity E_{Y_hat}[beta * ell] = E_Y[ell] for fixed X ensures the reweighted
+    risk equals the clean risk in expectation, enabling Rademacher-based consistency
     transfer.
 
     '
-  cost_paid: 'Density ratio estimation convergence rate O(1/min(n_+, n_-)^{1/4}), which is slow when one
-    class is underrepresented. Noise-rate estimation requires the zero-posterior identifiability assumption.
-    Joint estimation of weights, noise rates, and classifier introduces compounding estimation error,
-    though Theorem 4 extends consistency to the full pipeline.
+  cost_paid: 'Density ratio estimation convergence rate O(1/min(n_+, n_-)^{1/4}),
+    which is slow when one class is underrepresented. Noise-rate estimation requires
+    the zero-posterior identifiability assumption. Joint estimation of weights, noise
+    rates, and classifier introduces compounding estimation error, though Theorem
+    4 extends consistency to the full pipeline.
 
     '
   preconditions:
-  - Label corruption is random, class-conditional, with noise rates strictly below 0.5
+  - Label corruption is random, class-conditional, with noise rates strictly below
+    0.5
   - The marginal distribution of inputs is identical between clean and corrupted distributions
-  - A consistent estimator for the noisy conditional probability P_noisy(Y_hat|X) is available (e.g.,
-    via density ratio estimation)
-  - There exists at least one input x where the clean posterior P(Y|x) = 0 for noise-rate identifiability
+  - A consistent estimator for the noisy conditional probability P_noisy(Y_hat|X)
+    is available (e.g., via density ratio estimation)
+  - There exists at least one input x where the clean posterior P(Y|x) = 0 for noise-rate
+    identifiability
   failure_modes:
-  - When clean posteriors never reach zero (heavy-tailed), the noise-rate estimator is biased upward,
-    corrupting all downstream weights
-  - In high dimensions, density ratio estimation converges too slowly for practical use, degrading weight
-    accuracy
-  - When noise rates approach 0.5, the denominator P_noisy(Y_hat|X) approaches 0.5 uniformly, making the
-    weight ratio uninformative and variance explodes
-  - Model misspecification in the density ratio estimator propagates multiplicatively into the reweighted
-    risk, with no self-correcting mechanism
+  - When clean posteriors never reach zero (heavy-tailed), the noise-rate estimator
+    is biased upward, corrupting all downstream weights
+  - In high dimensions, density ratio estimation converges too slowly for practical
+    use, degrading weight accuracy
+  - When noise rates approach 0.5, the denominator P_noisy(Y_hat|X) approaches 0.5
+    uniformly, making the weight ratio uninformative and variance explodes
+  - Model misspecification in the density ratio estimator propagates multiplicatively
+    into the reweighted risk, with no self-correcting mechanism
 sources:
 - id: ARXIV-1411.7718
   title: Classification with Noisy Labels by Importance Reweighting
@@ -185,6 +212,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

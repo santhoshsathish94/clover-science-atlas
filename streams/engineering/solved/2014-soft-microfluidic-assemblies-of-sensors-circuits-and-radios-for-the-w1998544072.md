@@ -12,151 +12,175 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4dffb4746ec730002fec8f2a1298bc2a1ad14643dbe36f48d4496046c3f2566f
-one_sentence_insight: Suspended rigid chips in a liquid-filled elastomeric pocket, linked by free-floating
-  serpentine wires, yield a skin-mounted system whose effective modulus is only 3–5 % above bare elastomer
-  and whose metal sees < 0.2 %.
-the_trick: Bond each chip only to small cylindrical support posts, leaving it otherwise floating in dielectric
-  fluid, and route interconnects as self-similar serpentine ribbons that buckle, twist and deform in and
-  out of plane. This selective bonding plus fluidic isolation decouples the stiff electronics from the
-  substrate's deformation, so the substrate can stretch freely while the rigid components barely move.
-counterfactual: Replace the fluid with solid elastomer and elastic stretchability collapses to 6 %, with
-  local effective moduli ranging from > 100 GPa (chip-like) to ~250 kPa — badly mismatched to skin. Without
-  selective post bonding, chips shift and the substrate deforms non-uniformly under load.
+one_sentence_insight: Suspended rigid chips in a liquid-filled elastomeric pocket,
+  linked by free-floating serpentine wires, yield a skin-mounted system whose effective
+  modulus is only 3–5 % above bare elastomer and whose metal sees < 0.2 %.
+the_trick: Bond each chip only to small cylindrical support posts, leaving it otherwise
+  floating in dielectric fluid, and route interconnects as self-similar serpentine
+  ribbons that buckle, twist and deform in and out of plane. This selective bonding
+  plus fluidic isolation decouples the stiff electronics from the substrate's deformation,
+  so the substrate can stretch freely while the rigid components barely move.
+counterfactual: Replace the fluid with solid elastomer and elastic stretchability
+  collapses to 6 %, with local effective moduli ranging from > 100 GPa (chip-like)
+  to ~250 kPa — badly mismatched to skin. Without selective post bonding, chips shift
+  and the substrate deforms non-uniformly under load.
 enabling_conditions:
-- Microfluidic enclosure sealed by edge-bonded superstrate to substrate, filled with dielectric fluid
-- Patterned surface chemistry and cylindrical support posts that enforce selective, localized adhesion
-  only at chip contact points
-- Self-similar serpentine interconnect geometry with multilayer neutral mechanical plane layout and midpoint
-  bonding site to guarantee reversible buckling kinematics
-- Thin elastomer substrate (~mm-scale) conformable to skin curvilinear surfaces at ~30 % uniaxial strain
-  and ~75° twist
+- Microfluidic enclosure sealed by edge-bonded superstrate to substrate, filled with
+  dielectric fluid
+- Patterned surface chemistry and cylindrical support posts that enforce selective,
+  localized adhesion only at chip contact points
+- Self-similar serpentine interconnect geometry with multilayer neutral mechanical
+  plane layout and midpoint bonding site to guarantee reversible buckling kinematics
+- Thin elastomer substrate (~mm-scale) conformable to skin curvilinear surfaces at
+  ~30 % uniaxial strain and ~75° twist
 problem_structure:
-  objects: Rigid electronic components (ICs, RF hardware, MEMS, sensors, power sources) with moduli ~100
-    GPa; thin elastomeric substrate and superstrate with modulus ~180 kPa; dielectric fluid filling a
-    sealed microfluidic cavity; serpentine metal interconnect ribbons; cylindrical support posts with
-    patterned surface chemistry.
-  unknown: The composite architecture (bonding topology, interconnect geometry, fluid enclosure) that
-    minimizes strain transfer from substrate to electronics while maintaining full electrical connectivity
-    and conformal skin contact.
-  constraints: Six-orders-of-magnitude modulus gap between electronics (~100 GPa) and skin (~180 kPa);
-    substrate must achieve ~30 % uniaxial stretch and ~75° twist; interconnect buckling must be reversible
-    (no entanglement); enclosure must remain sealed; selective adhesion only at posts.
-  objective: Maximize elastic stretchability and minimize system-level effective modulus increase relative
-    to bare elastomer, while keeping maximum principal strain in metal interconnects below ~0.2 % at 50
-    % biaxial stretch.
-  regime: 'Large-deformation soft-mechanics regime: equi-biaxial strains up to 100 %, uniaxial strains
-    up to 30 %, with rigid inclusions and slender serpentine ribbons undergoing geometrically nonlinear
-    buckling and post-buckling deformation.'
-  invariants: Electrical connectivity between all devices via serpentine interconnects; selective bonding
-    only at cylindrical posts (no adhesion elsewhere); dielectric fluid volume conserved within sealed
-    enclosure; serpentine arc length conserved during in-plane and out-of-plane deformation.
+  objects: Rigid electronic components (ICs, RF hardware, MEMS, sensors, power sources)
+    with moduli ~100 GPa; thin elastomeric substrate and superstrate with modulus
+    ~180 kPa; dielectric fluid filling a sealed microfluidic cavity; serpentine metal
+    interconnect ribbons; cylindrical support posts with patterned surface chemistry.
+  unknown: The composite architecture (bonding topology, interconnect geometry, fluid
+    enclosure) that minimizes strain transfer from substrate to electronics while
+    maintaining full electrical connectivity and conformal skin contact.
+  constraints: Six-orders-of-magnitude modulus gap between electronics (~100 GPa)
+    and skin (~180 kPa); substrate must achieve ~30 % uniaxial stretch and ~75° twist;
+    interconnect buckling must be reversible (no entanglement); enclosure must remain
+    sealed; selective adhesion only at posts.
+  objective: Maximize elastic stretchability and minimize system-level effective modulus
+    increase relative to bare elastomer, while keeping maximum principal strain in
+    metal interconnects below ~0.2 % at 50 % biaxial stretch.
+  regime: 'Large-deformation soft-mechanics regime: equi-biaxial strains up to 100
+    %, uniaxial strains up to 30 %, with rigid inclusions and slender serpentine ribbons
+    undergoing geometrically nonlinear buckling and post-buckling deformation.'
+  invariants: Electrical connectivity between all devices via serpentine interconnects;
+    selective bonding only at cylindrical posts (no adhesion elsewhere); dielectric
+    fluid volume conserved within sealed enclosure; serpentine arc length conserved
+    during in-plane and out-of-plane deformation.
 failed_attempts:
-- approach: Bonding or embedding rigid chips and interconnects into a solid or porous elastomer substrate
+- approach: Bonding or embedding rigid chips and interconnects into a solid or porous
+    elastomer substrate
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Any design that bonds or embeds rigid chips and interconnects into a solid elastomer
-    forces the stiff network to share the substrate's deformation, so metal strains rise quickly with
-    applied stretch; the solid-elastomer control shows elastic stretchability of only 6 % and local effective
-    moduli varying from > 100 GPa to ~250 kPa.
+  why_it_failed: Any design that bonds or embeds rigid chips and interconnects into
+    a solid elastomer forces the stiff network to share the substrate's deformation,
+    so metal strains rise quickly with applied stretch; the solid-elastomer control
+    shows elastic stretchability of only 6 % and local effective moduli varying from
+    > 100 GPa to ~250 kPa.
   span: s:008
-- approach: Epidermal electronics using ultrathin geometries, soft active materials, and/or liquid metals
+- approach: Epidermal electronics using ultrathin geometries, soft active materials,
+    and/or liquid metals
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior epidermal approaches matched skin mechanics by exploiting ultrathin geometries
-    and soft or liquid materials, which ruled out commercial chip-scale components entirely, making multifunctional
-    wireless system integration impossible.
+  why_it_failed: Prior epidermal approaches matched skin mechanics by exploiting ultrathin
+    geometries and soft or liquid materials, which ruled out commercial chip-scale
+    components entirely, making multifunctional wireless system integration impossible.
   span: s:006
-- approach: Designs without selective bonding of chips to support posts (uniform or uncontrolled adhesion)
+- approach: Designs without selective bonding of chips to support posts (uniform or
+    uncontrolled adhesion)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Without controlled, localized bonding at posts, chips shift under load and the substrate
-    deforms highly non-uniformly, destroying the strain-isolation mechanism and producing irreversible
-    mechanical response.
+  why_it_failed: Without controlled, localized bonding at posts, chips shift under
+    load and the substrate deforms highly non-uniformly, destroying the strain-isolation
+    mechanism and producing irreversible mechanical response.
   span: s:011
-- approach: Long interconnect ribbons constrained along their full length without midpoint bonding sites
+- approach: Long interconnect ribbons constrained along their full length without
+    midpoint bonding sites
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Long ribbons constrained along their length entangle and buckle irreversibly, so the
-    interconnect geometry must be tuned with a small bonding site at the midpoint to guarantee reversibility
-    in its mechanics.
+  why_it_failed: Long ribbons constrained along their length entangle and buckle irreversibly,
+    so the interconnect geometry must be tuned with a small bonding site at the midpoint
+    to guarantee reversibility in its mechanics.
   span: s:010
 operator_interface:
   requires:
-  - A compliant enclosure (modulus ≪ rigid-component modulus) that can be sealed around suspended components
-  - Rigid components that can be selectively bonded at discrete, localized support features while remaining
-    otherwise free
-  - Interconnect geometry tunable to guarantee reversible out-of-plane buckling under applied strain
+  - A compliant enclosure (modulus ≪ rigid-component modulus) that can be sealed around
+    suspended components
+  - Rigid components that can be selectively bonded at discrete, localized support
+    features while remaining otherwise free
+  - Interconnect geometry tunable to guarantee reversible out-of-plane buckling under
+    applied strain
   produces:
-  - A composite whose effective modulus is within ~5 % of the bare compliant substrate despite embedded
-    rigid components spanning ~6 orders of magnitude in modulus
-  - A strain-transfer ratio ε_metal / ε_applied < 0.004 at 50 % biaxial stretch, yielding ~10–20× stretchability
-    gain over bonded or embedded baselines
-  - Reversible, conformable mechanical response up to ~30 % uniaxial strain and ~75° twist with preserved
-    signal fidelity
+  - A composite whose effective modulus is within ~5 % of the bare compliant substrate
+    despite embedded rigid components spanning ~6 orders of magnitude in modulus
+  - A strain-transfer ratio ε_metal / ε_applied < 0.004 at 50 % biaxial stretch, yielding
+    ~10–20× stretchability gain over bonded or embedded baselines
+  - Reversible, conformable mechanical response up to ~30 % uniaxial strain and ~75°
+    twist with preserved signal fidelity
   conflicts_with:
-  - Enclosure seal failure or loss of selective post adhesion, which reintroduces non-uniform substrate
-    deformation and strain coupling
-  - Interconnect geometries untuned for reversibility, causing entanglement and irreversible buckling
-  - Applied strain exceeding the design envelope (~30 % uniaxial or ~100 % biaxial), where principal strains
-    in active elements rise above ~2 %
+  - Enclosure seal failure or loss of selective post adhesion, which reintroduces
+    non-uniform substrate deformation and strain coupling
+  - Interconnect geometries untuned for reversibility, causing entanglement and irreversible
+    buckling
+  - Applied strain exceeding the design envelope (~30 % uniaxial or ~100 % biaxial),
+    where principal strains in active elements rise above ~2 %
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: selective_adhesion_mechanical_isolation
-  abstract_form: 'Mechanically isolate rigid sub-components from a compliant matrix by bonding them only
-    at discrete, localized support points while suspending them in a fluid-filled cavity, and route interconnects
-    as free-floating self-similar serpentine ribbons that absorb applied strain through reversible out-of-plane
-    buckling, thereby decoupling the composite''s effective modulus from the rigid inclusions.
+  abstract_form: 'Mechanically isolate rigid sub-components from a compliant matrix
+    by bonding them only at discrete, localized support points while suspending them
+    in a fluid-filled cavity, and route interconnects as free-floating self-similar
+    serpentine ribbons that absorb applied strain through reversible out-of-plane
+    buckling, thereby decoupling the composite''s effective modulus from the rigid
+    inclusions.
 
     '
-  before_state: 'A composite system containing rigid components (modulus ~100 GPa) embedded in or bonded
-    to a compliant substrate (modulus ~180 kPa), where any applied macroscopic strain is fully transferred
-    to the rigid elements, causing strain concentrations that exceed material failure limits at ~6 % applied
-    stretch.
+  before_state: 'A composite system containing rigid components (modulus ~100 GPa)
+    embedded in or bonded to a compliant substrate (modulus ~180 kPa), where any applied
+    macroscopic strain is fully transferred to the rigid elements, causing strain
+    concentrations that exceed material failure limits at ~6 % applied stretch.
 
     '
-  obstacle: 'A ~6-order-of-magnitude modulus mismatch between rigid functional elements and the compliant
-    matrix forces shared deformation: any design that bonds or embeds rigid components into a solid compliant
-    substrate couples substrate strain directly to the rigid network, collapsing elastic stretchability
-    to ~6 % and producing local effective moduli ranging from >100 GPa to ~250 kPa — a severe mismatch
-    to the target compliant surface.
+  obstacle: 'A ~6-order-of-magnitude modulus mismatch between rigid functional elements
+    and the compliant matrix forces shared deformation: any design that bonds or embeds
+    rigid components into a solid compliant substrate couples substrate strain directly
+    to the rigid network, collapsing elastic stretchability to ~6 % and producing
+    local effective moduli ranging from >100 GPa to ~250 kPa — a severe mismatch to
+    the target compliant surface.
 
     '
-  transformation: '(1) Bond each rigid component only to small, localized cylindrical support posts on
-    the substrate surface, leaving it otherwise floating in a dielectric fluid within a sealed enclosure;
-    (2) route interconnects as free-floating, self-similar serpentine ribbons with multilayer neutral-mechanical-plane
-    layouts that buckle, twist, and deform in and out of plane under applied strain; (3) tune interconnect
-    geometry (e.g., add a midpoint bonding site) to guarantee reversible buckling kinematics.
+  transformation: '(1) Bond each rigid component only to small, localized cylindrical
+    support posts on the substrate surface, leaving it otherwise floating in a dielectric
+    fluid within a sealed enclosure; (2) route interconnects as free-floating, self-similar
+    serpentine ribbons with multilayer neutral-mechanical-plane layouts that buckle,
+    twist, and deform in and out of plane under applied strain; (3) tune interconnect
+    geometry (e.g., add a midpoint bonding site) to guarantee reversible buckling
+    kinematics.
 
     '
-  invariant_exploited: 'Selective point-bonding breaks the strain-transmission path between the compliant
-    matrix and rigid inclusions: the fluid cavity enforces near-zero shear coupling at the component-matrix
-    interface, so the composite''s effective modulus is governed almost entirely by the compliant substrate
-    (E_eff ≈ 1.05 × E_elastomer) regardless of inclusion modulus. The self-similar serpentine geometry
-    converts in-plane stretch into out-of-plane buckling modes, exploiting geometric nonlinearity to reduce
-    the strain-transfer ratio to ε_metal / ε_applied < 0.004.
+  invariant_exploited: 'Selective point-bonding breaks the strain-transmission path
+    between the compliant matrix and rigid inclusions: the fluid cavity enforces near-zero
+    shear coupling at the component-matrix interface, so the composite''s effective
+    modulus is governed almost entirely by the compliant substrate (E_eff ≈ 1.05 ×
+    E_elastomer) regardless of inclusion modulus. The self-similar serpentine geometry
+    converts in-plane stretch into out-of-plane buckling modes, exploiting geometric
+    nonlinearity to reduce the strain-transfer ratio to ε_metal / ε_applied < 0.004.
 
     '
-  cost_paid: 'Fabrication complexity of microfluidic enclosure sealing, patterned surface chemistry for
-    selective adhesion, and serpentine interconnect transfer-printing; a ~5 % increase in effective modulus
-    above bare elastomer; geometric tuning of interconnect midpoints to avoid irreversible entanglement;
-    finite envelope of ~30 % uniaxial strain and ~75° twist beyond which principal strains in active elements
-    rise above ~2 %.
+  cost_paid: 'Fabrication complexity of microfluidic enclosure sealing, patterned
+    surface chemistry for selective adhesion, and serpentine interconnect transfer-printing;
+    a ~5 % increase in effective modulus above bare elastomer; geometric tuning of
+    interconnect midpoints to avoid irreversible entanglement; finite envelope of
+    ~30 % uniaxial strain and ~75° twist beyond which principal strains in active
+    elements rise above ~2 %.
 
     '
   preconditions:
-  - Compliant enclosure must be sealable and maintain dielectric fluid containment under cyclic loading
-  - Rigid components must be bondable at discrete support posts with controlled, localized adhesion chemistry
-  - Interconnect length-to-width ratio must permit reversible out-of-plane buckling within the applied
-    strain range
-  - Applied strain must remain within the design envelope (~30 % uniaxial, ~100 % biaxial)
+  - Compliant enclosure must be sealable and maintain dielectric fluid containment
+    under cyclic loading
+  - Rigid components must be bondable at discrete support posts with controlled, localized
+    adhesion chemistry
+  - Interconnect length-to-width ratio must permit reversible out-of-plane buckling
+    within the applied strain range
+  - Applied strain must remain within the design envelope (~30 % uniaxial, ~100 %
+    biaxial)
   failure_modes:
-  - Enclosure seal breach causes fluid loss, collapsing mechanical isolation and reintroducing direct
-    strain coupling
-  - Loss of selective post adhesion (non-selective bonding) produces highly non-uniform substrate deformation
-    and strain concentration at rigid components
-  - Untuned interconnect geometry leads to irreversible entanglement under large strain, destroying reversibility
-  - Strain beyond the design envelope drives principal strains in active elements above ~2 %, risking
-    functional failure
+  - Enclosure seal breach causes fluid loss, collapsing mechanical isolation and reintroducing
+    direct strain coupling
+  - Loss of selective post adhesion (non-selective bonding) produces highly non-uniform
+    substrate deformation and strain concentration at rigid components
+  - Untuned interconnect geometry leads to irreversible entanglement under large strain,
+    destroying reversibility
+  - Strain beyond the design envelope drives principal strains in active elements
+    above ~2 %, risking functional failure
 sources:
 - id: W1998544072
   title: Soft Microfluidic Assemblies of Sensors, Circuits, and Radios for the Skin
@@ -202,6 +226,7 @@ provenance:
     exec_on: eng-11
     box: BoxC
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

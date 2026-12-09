@@ -12,141 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c2597e20e8a57947f4c6dba898f93d8e395c24c4de969b5f0aeec67f3a847b13
-one_sentence_insight: Mechanically exfoliated few-layer black phosphorus yields field-effect transistors
-  with on/off ratios of 10⁵ and hole mobility near 1000 cm²/Vs, exploiting its thickness-tunable direct
-  band gap.
-the_trick: High-pressure bulk crystal growth followed by scotch-tape mechanical exfoliation onto SiO₂/Si
-  produces thin black phosphorus flakes whose direct band gap (0.3–2 eV depending on thickness) enables
-  full channel depletion and thus large on/off current modulation. Careful selection of channel-length-to-dielectric-thickness
-  ratio yields well-developed current saturation, confirming that the Fermi level sweeps across the gap
-  under gate bias.
-counterfactual: Without a usable direct band gap, a 2D channel like graphene cannot be fully switched
-  off, capping drain current modulation far below 10⁵ and eliminating current saturation entirely. The
-  entire transistor function collapses without the gap.
+one_sentence_insight: Mechanically exfoliated few-layer black phosphorus yields field-effect
+  transistors with on/off ratios of 10⁵ and hole mobility near 1000 cm²/Vs, exploiting
+  its thickness-tunable direct band gap.
+the_trick: High-pressure bulk crystal growth followed by scotch-tape mechanical exfoliation
+  onto SiO₂/Si produces thin black phosphorus flakes whose direct band gap (0.3–2
+  eV depending on thickness) enables full channel depletion and thus large on/off
+  current modulation. Careful selection of channel-length-to-dielectric-thickness
+  ratio yields well-developed current saturation, confirming that the Fermi level
+  sweeps across the gap under gate bias.
+counterfactual: Without a usable direct band gap, a 2D channel like graphene cannot
+  be fully switched off, capping drain current modulation far below 10⁵ and eliminating
+  current saturation entirely. The entire transistor function collapses without the
+  gap.
 enabling_conditions:
-- High-pressure bulk crystal growth (10 kbar, 1000 °C) producing high-quality black phosphorus single
-  crystals verified by XRD
-- Mechanical exfoliation onto degenerately doped Si with thermally grown SiO₂ to provide a global back
-  gate
-- Direct band gap in few-layer phosphorene (0.3 eV bulk to ~2 eV monolayer) enabling full gate depletion
-  of the channel
-- Channel-length-to-dielectric-thickness ratio tuned to achieve current saturation in the output characteristics
+- High-pressure bulk crystal growth (10 kbar, 1000 °C) producing high-quality black
+  phosphorus single crystals verified by XRD
+- Mechanical exfoliation onto degenerately doped Si with thermally grown SiO₂ to provide
+  a global back gate
+- Direct band gap in few-layer phosphorene (0.3 eV bulk to ~2 eV monolayer) enabling
+  full gate depletion of the channel
+- Channel-length-to-dielectric-thickness ratio tuned to achieve current saturation
+  in the output characteristics
 - Cr/Au stencil-masked contacts and e-beam lithography for reproducible device fabrication
 problem_structure:
-  objects: Layered van der Waals semiconductor (black phosphorus) exfoliated into few-layer flakes; metal-semiconductor
-    contacts (Cr/Au); SiO₂/Si back-gate dielectric; two-dimensional electron/hole gas in the channel.
-  unknown: Field-effect hole mobility as a function of flake thickness and temperature; on/off current
-    modulation ratio; subthreshold swing; ambipolar gating behavior (Fermi-level sweep across the band
-    gap).
-  constraints: The channel must be a direct-gap semiconductor to allow full depletion; SiO₂ dielectric
-    limits maximum gate doping (breakdown field caps C_g); contact Schottky barriers are asymmetric (favoring
-    p-type); ambient degradation is unmitigated; inter-layer resistance and charge screening couple thickness
-    to mobility.
-  objective: Demonstrate working FET operation with high on/off ratio, measurable current saturation,
-    and thickness-dependent mobility consistent with a self-consistent carrier distribution model.
-  regime: Few-layer to bulk black phosphorus (thickness ~5–30 nm); room temperature and variable-temperature
-    transport; back-gated 2D semiconductor regime where gate coupling is limited by SiO₂ capacitance.
-  invariants: Each phosphorus atom is covalently bonded to three neighbors in a puckered honeycomb lattice;
-    layers are held by van der Waals forces; the direct band gap decreases monotonically with increasing
-    layer number; hole mobility is governed by phonon scattering at high T and charged-impurity scattering
-    at low T.
+  objects: Layered van der Waals semiconductor (black phosphorus) exfoliated into
+    few-layer flakes; metal-semiconductor contacts (Cr/Au); SiO₂/Si back-gate dielectric;
+    two-dimensional electron/hole gas in the channel.
+  unknown: Field-effect hole mobility as a function of flake thickness and temperature;
+    on/off current modulation ratio; subthreshold swing; ambipolar gating behavior
+    (Fermi-level sweep across the band gap).
+  constraints: The channel must be a direct-gap semiconductor to allow full depletion;
+    SiO₂ dielectric limits maximum gate doping (breakdown field caps C_g); contact
+    Schottky barriers are asymmetric (favoring p-type); ambient degradation is unmitigated;
+    inter-layer resistance and charge screening couple thickness to mobility.
+  objective: Demonstrate working FET operation with high on/off ratio, measurable
+    current saturation, and thickness-dependent mobility consistent with a self-consistent
+    carrier distribution model.
+  regime: Few-layer to bulk black phosphorus (thickness ~5–30 nm); room temperature
+    and variable-temperature transport; back-gated 2D semiconductor regime where gate
+    coupling is limited by SiO₂ capacitance.
+  invariants: Each phosphorus atom is covalently bonded to three neighbors in a puckered
+    honeycomb lattice; layers are held by van der Waals forces; the direct band gap
+    decreases monotonically with increasing layer number; hole mobility is governed
+    by phonon scattering at high T and charged-impurity scattering at low T.
 failed_attempts:
-- approach: Graphene field-effect transistors as the prototypical 2D semiconductor channel
+- approach: Graphene field-effect transistors as the prototypical 2D semiconductor
+    channel
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Graphene lacks a band gap entirely, so the channel cannot be fully switched off; drain
-    current modulation is fundamentally limited and well-developed current saturation is absent from the
-    output characteristics.
+  why_it_failed: Graphene lacks a band gap entirely, so the channel cannot be fully
+    switched off; drain current modulation is fundamentally limited and well-developed
+    current saturation is absent from the output characteristics.
   span: s:004
-- approach: Bulk black phosphorus studied for decades via conventional electrical measurements
+- approach: Bulk black phosphorus studied for decades via conventional electrical
+    measurements
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Although black phosphorus electrical properties were known since the 1950s, no one had
-    demonstrated that mechanically exfoliated few-layer flakes could function as a transistor channel
-    with useful gate modulation, leaving the device-relevant transport observables unmeasured.
+  why_it_failed: Although black phosphorus electrical properties were known since
+    the 1950s, no one had demonstrated that mechanically exfoliated few-layer flakes
+    could function as a transistor channel with useful gate modulation, leaving the
+    device-relevant transport observables unmeasured.
   span: s:017
 - approach: Other layered 2D semiconductors such as MoS₂ explored as alternative channels
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: MoS₂ and similar layered semiconductors did not simultaneously deliver adequate mobility,
-    current saturation, and thin-film processability in the few-layer regime needed for competitive FET
-    performance.
+  why_it_failed: MoS₂ and similar layered semiconductors did not simultaneously deliver
+    adequate mobility, current saturation, and thin-film processability in the few-layer
+    regime needed for competitive FET performance.
   span: s:006
-- approach: Back-gated 2D FET configurations with SiO₂ dielectrics for subthreshold switching
+- approach: Back-gated 2D FET configurations with SiO₂ dielectrics for subthreshold
+    switching
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Subthreshold swing values in back-gated 2D FETs were orders of magnitude larger than
-    commercial Si devices (~70 mV/decade), scaling poorly because the SiO₂ dielectric breakdown field
-    limits gate doping and thus gate control over the channel.
+  why_it_failed: Subthreshold swing values in back-gated 2D FETs were orders of magnitude
+    larger than commercial Si devices (~70 mV/decade), scaling poorly because the
+    SiO₂ dielectric breakdown field limits gate doping and thus gate control over
+    the channel.
   span: s:006
 operator_interface:
   requires:
-  - A layered material with van der Waals inter-layer bonding that can be exfoliated into few-unit-cell-thick
-    films
-  - A thickness-tunable direct band gap spanning at least ~0.3 eV to ~2 eV across accessible layer counts
-  - A gate dielectric with known capacitance per unit area and a usable breakdown field
-  - Metal contacts forming at least one ohmic (or near-ohmic) Schottky junction to enable carrier injection
+  - A layered material with van der Waals inter-layer bonding that can be exfoliated
+    into few-unit-cell-thick films
+  - A thickness-tunable direct band gap spanning at least ~0.3 eV to ~2 eV across
+    accessible layer counts
+  - A gate dielectric with known capacitance per unit area and a usable breakdown
+    field
+  - Metal contacts forming at least one ohmic (or near-ohmic) Schottky junction to
+    enable carrier injection
   produces:
-  - Gate-tunable ambipolar or unipolar FET with drain current modulation >= 10^4 and measurable current
-    saturation
-  - Thickness-dependent field-effect mobility extractable from linear-regime conductance via mu_FE = (L
-    / (W C_g V_ds)) dI_ds/dV_g
-  - Direct experimental confirmation of Fermi-level sweep across the band gap (via Hall sign inversion
-    or conductance gap)
+  - Gate-tunable ambipolar or unipolar FET with drain current modulation >= 10^4 and
+    measurable current saturation
+  - Thickness-dependent field-effect mobility extractable from linear-regime conductance
+    via mu_FE = (L / (W C_g V_ds)) dI_ds/dV_g
+  - Direct experimental confirmation of Fermi-level sweep across the band gap (via
+    Hall sign inversion or conductance gap)
   conflicts_with:
-  - Ambient oxidative degradation of the channel surface (unpassivated few-layer films degrade, destroying
-    gate modulation)
-  - Schottky-barrier-dominated contacts on the minority-carrier side suppress one polarity of ambipolar
-    operation
-  - Excessive channel thickness (> ~10 nm) forces current into ungated top layers, collapsing field-effect
-    mobility
+  - Ambient oxidative degradation of the channel surface (unpassivated few-layer films
+    degrade, destroying gate modulation)
+  - Schottky-barrier-dominated contacts on the minority-carrier side suppress one
+    polarity of ambipolar operation
+  - Excessive channel thickness (> ~10 nm) forces current into ungated top layers,
+    collapsing field-effect mobility
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'A bulk layered material is thinned to the quasi-2D limit so that quantum confinement
-    opens (or widens) a direct band gap, enabling electrostatic gating to fully deplete the carrier channel
-    and achieve high on/off switching.
+  abstract_form: 'A bulk layered material is thinned to the quasi-2D limit so that
+    quantum confinement opens (or widens) a direct band gap, enabling electrostatic
+    gating to fully deplete the carrier channel and achieve high on/off switching.
 
     '
-  before_state: 'A bulk layered crystal with indirect or narrow band gap, where free carriers populate
-    all layers and no electrostatic potential can fully deplete the conduction channel.
+  before_state: 'A bulk layered crystal with indirect or narrow band gap, where free
+    carriers populate all layers and no electrostatic potential can fully deplete
+    the conduction channel.
 
     '
-  obstacle: 'A gapless or near-gapless 2D channel cannot be switched off by any feasible gate voltage,
-    capping drain-current modulation at low values and preventing current saturation—fundamentally blocking
-    transistor action.
+  obstacle: 'A gapless or near-gapless 2D channel cannot be switched off by any feasible
+    gate voltage, capping drain-current modulation at low values and preventing current
+    saturation—fundamentally blocking transistor action.
 
     '
-  transformation: 'Reduce the material thickness to a few atomic layers (via exfoliation or growth), exploiting
-    the thickness-dependent direct band gap so that a gate electric field can sweep the Fermi level across
-    the gap and fully deplete or accumulate the 2D carrier sheet.
+  transformation: 'Reduce the material thickness to a few atomic layers (via exfoliation
+    or growth), exploiting the thickness-dependent direct band gap so that a gate
+    electric field can sweep the Fermi level across the gap and fully deplete or accumulate
+    the 2D carrier sheet.
 
     '
-  invariant_exploited: 'The direct band gap persists (and increases) as dimensionality decreases from
-    3D to monolayer, a consequence of reduced inter-layer orbital hybridization and quantum confinement
-    in the puckered honeycomb lattice.
+  invariant_exploited: 'The direct band gap persists (and increases) as dimensionality
+    decreases from 3D to monolayer, a consequence of reduced inter-layer orbital hybridization
+    and quantum confinement in the puckered honeycomb lattice.
 
     '
-  cost_paid: 'Thinner films suffer stronger interfacial charge-impurity scattering (mobility drops below
-    ~10 nm thickness); thicker films suffer finite inter-layer resistance that screens the gate from top
-    layers; ambient chemical instability of the exposed 2D surface requires passivation.
+  cost_paid: 'Thinner films suffer stronger interfacial charge-impurity scattering
+    (mobility drops below ~10 nm thickness); thicker films suffer finite inter-layer
+    resistance that screens the gate from top layers; ambient chemical instability
+    of the exposed 2D surface requires passivation.
 
     '
   preconditions:
-  - The bulk material must have van der Waals inter-layer bonding enabling clean mechanical or chemical
-    thinning
-  - The band gap must be direct (or quasi-direct) and tunable with layer number to remain in a usable
-    range (>= ~0.3 eV) for room-temperature switching
-  - A gate dielectric must provide sufficient capacitance and breakdown field to induce measurable carrier
-    density modulation
+  - The bulk material must have van der Waals inter-layer bonding enabling clean mechanical
+    or chemical thinning
+  - The band gap must be direct (or quasi-direct) and tunable with layer number to
+    remain in a usable range (>= ~0.3 eV) for room-temperature switching
+  - A gate dielectric must provide sufficient capacitance and breakdown field to induce
+    measurable carrier density modulation
   failure_modes:
-  - If the band gap closes or becomes indirect at the target thickness, gate depletion fails and on/off
-    ratio collapses
-  - If inter-layer resistance is too high relative to gate capacitance, top layers remain ungated and
-    effective mobility is suppressed
-  - If surface oxidation or contamination introduces mid-gap trap states, subthreshold swing degrades
-    and hysteresis appears
-  - If contact Schottky barriers dominate, one carrier polarity is blocked, preventing ambipolar operation
-    and limiting circuit design flexibility
+  - If the band gap closes or becomes indirect at the target thickness, gate depletion
+    fails and on/off ratio collapses
+  - If inter-layer resistance is too high relative to gate capacitance, top layers
+    remain ungated and effective mobility is suppressed
+  - If surface oxidation or contamination introduces mid-gap trap states, subthreshold
+    swing degrades and hysteresis appears
+  - If contact Schottky barriers dominate, one carrier polarity is blocked, preventing
+    ambipolar operation and limiting circuit design flexibility
 sources:
 - id: ARXIV-1401.4117
   title: Black phosphorus field-effect transistors
@@ -192,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

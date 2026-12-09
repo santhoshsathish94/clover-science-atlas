@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2006.00136
 kind: solved_problem
-title: Quasiparticles and Band Transport in Organized Nanostructures of Donor-Acceptor Copolymers
+title: Quasiparticles and Band Transport in Organized Nanostructures of Donor-Acceptor
+  Copolymers
 year: 2020
 streams:
 - chemistry
@@ -12,153 +13,179 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 307bda9ce4e93e2bd8e4d2b8b64549f9469bf4c204161c56b0710ec2a95c48bb
-one_sentence_insight: Acceptor units in donor–acceptor copolymers create a localized impurity band enabling
-  edge-to-edge electron transport orthogonal to hole transport along the conjugated backbone.
-the_trick: Apply stochastic GW many-body perturbation theory to fully condensed-phase 3D crystalline copolymer
-  supercells, capturing non-local exchange and dynamical correlation effects that govern inter-chain band
-  dispersion. This reveals three distinct bands — a delocalized lower conjugated band, a localized acceptor
-  impurity band, and an upper conjugated band — whose anisotropic dispersions produce orthogonal ambipolar
-  transport channels invisible at the mean-field level.
-counterfactual: Without many-body GW corrections, mean-field DFT underestimates conjugated-band and impurity-band
-  bandwidths by roughly 25% and 46% respectively, and completely misses the impurity band's edge-to-edge
-  dispersion, rendering orthogonal ambipolar transport undetectable.
+one_sentence_insight: Acceptor units in donor–acceptor copolymers create a localized
+  impurity band enabling edge-to-edge electron transport orthogonal to hole transport
+  along the conjugated backbone.
+the_trick: Apply stochastic GW many-body perturbation theory to fully condensed-phase
+  3D crystalline copolymer supercells, capturing non-local exchange and dynamical
+  correlation effects that govern inter-chain band dispersion. This reveals three
+  distinct bands — a delocalized lower conjugated band, a localized acceptor impurity
+  band, and an upper conjugated band — whose anisotropic dispersions produce orthogonal
+  ambipolar transport channels invisible at the mean-field level.
+counterfactual: Without many-body GW corrections, mean-field DFT underestimates conjugated-band
+  and impurity-band bandwidths by roughly 25% and 46% respectively, and completely
+  misses the impurity band's edge-to-edge dispersion, rendering orthogonal ambipolar
+  transport undetectable.
 enabling_conditions:
-- Stochastic GW many-body perturbation theory with converged random-vector sampling (20,000 random vectors,
-  1,000 Green's function vectors, 50 a.u. propagation)
-- Fully relaxed condensed-phase supercell geometries using GGA-DFT with Tkachenko-Scheffler van der Waals
-  corrections
-- Strongly electron-affine acceptor units that produce a well-separated impurity band within the conjugated
-  gap
-- Rigid-straight-chain approximation preserving torsion angles (43°–56°) critical for inter-chain coupling
+- Stochastic GW many-body perturbation theory with converged random-vector sampling
+  (20,000 random vectors, 1,000 Green's function vectors, 50 a.u. propagation)
+- Fully relaxed condensed-phase supercell geometries using GGA-DFT with Tkachenko-Scheffler
+  van der Waals corrections
+- Strongly electron-affine acceptor units that produce a well-separated impurity band
+  within the conjugated gap
+- Rigid-straight-chain approximation preserving torsion angles (43°–56°) critical
+  for inter-chain coupling
 problem_structure:
-  objects: Three-dimensional crystalline supercells of donor–acceptor copolymer chains (e.g., FBT) with
-    periodic boundary conditions in 1D, 2D, and 3D topologies; quasiparticle energy bands derived from
-    many-body Green's function formalism; tight-binding-like band structure with donor and acceptor sublattices.
-  unknown: The full quasiparticle band structure (energies, bandwidths, effective masses, and dispersions
-    along all crystallographic directions) of the condensed-phase copolymer, and the identification of
-    distinct transport channels (conjugated vs. impurity bands) and their directional anisotropy.
-  constraints: Polymer chains are held together by van der Waals forces and are highly polarizable; torsion
-    angles between donor and acceptor units are fixed by geometry optimization (43°–56°); the system must
-    be treated in full 3D periodicity to capture inter-chain correlations; quasiparticle energies must
-    include non-local, frequency-dependent self-energy corrections.
-  objective: Identify and characterize all quasiparticle bands (LCB, AIB, UCB) in the condensed phase,
-    determine their bandwidths and effective masses along each crystallographic direction, and establish
-    whether orthogonal ambipolar transport emerges from the band topology.
-  regime: Condensed-phase (bulk crystalline) regime of semi-rigid conjugated polymer aggregates at the
-    nanoscale; requires full 3D periodic treatment beyond isolated-chain or 1D approximations; quasiparticle
-    energies in the low-energy frontier-band regime near the fundamental gap.
-  invariants: The acceptor impurity band energy separation from the upper conjugated band varies only
-    weakly across acceptor variants (1.11–1.38 eV for BT, O-, Se-substituted acceptors); the computed
-    ionization potential (5.48 ± 0.02 eV) and bulk gap (2.23 eV) are robust against supercell dimensionality;
-    the donor-dominated character of the LCB and acceptor-dominated character of the AIB are preserved
-    across all topologies.
+  objects: Three-dimensional crystalline supercells of donor–acceptor copolymer chains
+    (e.g., FBT) with periodic boundary conditions in 1D, 2D, and 3D topologies; quasiparticle
+    energy bands derived from many-body Green's function formalism; tight-binding-like
+    band structure with donor and acceptor sublattices.
+  unknown: The full quasiparticle band structure (energies, bandwidths, effective
+    masses, and dispersions along all crystallographic directions) of the condensed-phase
+    copolymer, and the identification of distinct transport channels (conjugated vs.
+    impurity bands) and their directional anisotropy.
+  constraints: Polymer chains are held together by van der Waals forces and are highly
+    polarizable; torsion angles between donor and acceptor units are fixed by geometry
+    optimization (43°–56°); the system must be treated in full 3D periodicity to capture
+    inter-chain correlations; quasiparticle energies must include non-local, frequency-dependent
+    self-energy corrections.
+  objective: Identify and characterize all quasiparticle bands (LCB, AIB, UCB) in
+    the condensed phase, determine their bandwidths and effective masses along each
+    crystallographic direction, and establish whether orthogonal ambipolar transport
+    emerges from the band topology.
+  regime: Condensed-phase (bulk crystalline) regime of semi-rigid conjugated polymer
+    aggregates at the nanoscale; requires full 3D periodic treatment beyond isolated-chain
+    or 1D approximations; quasiparticle energies in the low-energy frontier-band regime
+    near the fundamental gap.
+  invariants: The acceptor impurity band energy separation from the upper conjugated
+    band varies only weakly across acceptor variants (1.11–1.38 eV for BT, O-, Se-substituted
+    acceptors); the computed ionization potential (5.48 ± 0.02 eV) and bulk gap (2.23
+    eV) are robust against supercell dimensionality; the donor-dominated character
+    of the LCB and acceptor-dominated character of the AIB are preserved across all
+    topologies.
 failed_attempts:
-- approach: Mean-field DFT (local and static exchange-correlation functionals) applied to isolated oligomers
-    or 1D periodic polymer chains
+- approach: Mean-field DFT (local and static exchange-correlation functionals) applied
+    to isolated oligomers or 1D periodic polymer chains
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Mean-field DFT methods lack the non-local, frequency-dependent screened Coulomb interaction
-    needed to capture dynamical electron-electron correlations, causing them to underestimate conjugated-band
-    bandwidths by ~25% and impurity-band bandwidths by ~46%, and to completely miss inter-chain transport
-    mechanisms.
+  why_it_failed: Mean-field DFT methods lack the non-local, frequency-dependent screened
+    Coulomb interaction needed to capture dynamical electron-electron correlations,
+    causing them to underestimate conjugated-band bandwidths by ~25% and impurity-band
+    bandwidths by ~46%, and to completely miss inter-chain transport mechanisms.
   span: s:004
-- approach: Computational treatment restricted to isolated single chains or 1D periodic systems without
-    condensed-phase packing
+- approach: Computational treatment restricted to isolated single chains or 1D periodic
+    systems without condensed-phase packing
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior computational efforts considered only isolated oligomers or 1D periodic systems,
-    which cannot capture the inter-chain van der Waals interactions and cooperative polarization effects
-    that restructure bands in the bulk and enable orthogonal transport pathways.
+  why_it_failed: Prior computational efforts considered only isolated oligomers or
+    1D periodic systems, which cannot capture the inter-chain van der Waals interactions
+    and cooperative polarization effects that restructure bands in the bulk and enable
+    orthogonal transport pathways.
   span: s:004
-- approach: Quantitative theoretical predictions of electronic excitations in condensed-phase systems
-    (limited to small-molecule crystals)
+- approach: Quantitative theoretical predictions of electronic excitations in condensed-phase
+    systems (limited to small-molecule crystals)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Quantitative theoretical predictions of electronic excitations in condensed-phase systems
-    had been limited to crystals of small molecules; no theoretical method could handle the highly polarizable,
-    van der Waals-bound polymer chains in their full condensed-phase arrangement.
+  why_it_failed: Quantitative theoretical predictions of electronic excitations in
+    condensed-phase systems had been limited to crystals of small molecules; no theoretical
+    method could handle the highly polarizable, van der Waals-bound polymer chains
+    in their full condensed-phase arrangement.
   span: s:004
 operator_interface:
   requires:
   - A periodic supercell geometry relaxed with dispersion-corrected mean-field methods
-  - A basis set or plane-wave representation capable of resolving weakly-dispersive localized sub-bands
-  - Stochastic sampling parameters (random vectors, propagation time) converged to target accuracy
-  - A system with at least two distinct electronic sub-units (e.g., differing electron affinity) that
-    generate spectrally separated bands
+  - A basis set or plane-wave representation capable of resolving weakly-dispersive
+    localized sub-bands
+  - Stochastic sampling parameters (random vectors, propagation time) converged to
+    target accuracy
+  - A system with at least two distinct electronic sub-units (e.g., differing electron
+    affinity) that generate spectrally separated bands
   produces:
-  - Quasiparticle-corrected band structures with non-local, energy-dependent self-energy corrections
-  - Identification of spectrally distinct transport channels (delocalized vs. localized) with direction-resolved
-    bandwidths
-  - Quantitative ionization potentials and fundamental gaps validated against spectroscopic measurements
+  - Quasiparticle-corrected band structures with non-local, energy-dependent self-energy
+    corrections
+  - Identification of spectrally distinct transport channels (delocalized vs. localized)
+    with direction-resolved bandwidths
+  - Quantitative ionization potentials and fundamental gaps validated against spectroscopic
+    measurements
   conflicts_with:
-  - Systems where both sub-units have nearly identical electron affinity (bands merge, no impurity band
-    resolves)
+  - Systems where both sub-units have nearly identical electron affinity (bands merge,
+    no impurity band resolves)
   - Highly flexible backbones where rigid-chain periodic approximation breaks down
   - Stochastic GW parameters far from convergence (bandwidths and gaps become unreliable)
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'Apply a stochastically compressed, energy-dependent non-local self-energy operator to
-    a mean-field Hamiltonian, replacing local-static exchange-correlation with a dynamically screened
-    interaction estimated from a low-rank random-vector decomposition of the polarizability, thereby resolving
-    spectrally distinct quasiparticle sub-bands whose dispersions encode directionally anisotropic transport
-    channels.
+  abstract_form: 'Apply a stochastically compressed, energy-dependent non-local self-energy
+    operator to a mean-field Hamiltonian, replacing local-static exchange-correlation
+    with a dynamically screened interaction estimated from a low-rank random-vector
+    decomposition of the polarizability, thereby resolving spectrally distinct quasiparticle
+    sub-bands whose dispersions encode directionally anisotropic transport channels.
 
     '
-  before_state: 'A periodic condensed-phase system with two or more chemically distinct sub-units, described
-    by a mean-field eigenvalue spectrum in which all bands are underestimated in width and inter-unit
-    spectral separation is inaccurate; inter-chain correlations are absent or qualitatively wrong.
+  before_state: 'A periodic condensed-phase system with two or more chemically distinct
+    sub-units, described by a mean-field eigenvalue spectrum in which all bands are
+    underestimated in width and inter-unit spectral separation is inaccurate; inter-chain
+    correlations are absent or qualitatively wrong.
 
     '
-  obstacle: 'Mean-field approximations replace the true energy-dependent, non-local screened interaction
-    with a local static potential, systematically underestimating bandwidths (by ~25–46% depending on
-    band localization) and completely erasing weakly-dispersive sub-bands whose existence and directional
-    anisotropy encode distinct transport pathways; the computational cost of exact many-body evaluation
+  obstacle: 'Mean-field approximations replace the true energy-dependent, non-local
+    screened interaction with a local static potential, systematically underestimating
+    bandwidths (by ~25–46% depending on band localization) and completely erasing
+    weakly-dispersive sub-bands whose existence and directional anisotropy encode
+    distinct transport pathways; the computational cost of exact many-body evaluation
     scales prohibitively with system size.
 
     '
-  transformation: '(1) Construct a periodic supercell and relax geometry with dispersion-corrected mean-field
-    theory. (2) Compute the non-local self-energy Σ(ω) via stochastic evaluation of the screened interaction
-    W = ε⁻¹v using O(√N) random vectors to compress the dielectric matrix and O(√N) vectors for the Green''s
-    function, with real-time propagation to reach the frequency-dependent pole. (3) Solve the quasiparticle
-    equation ε = ε^KS + ⟨φ|Σ̂(ε) − v_xc|φ⟩ iteratively at selected k-points. (4) Unfold the supercell
-    band structure to the primitive-cell Brillouin zone and interpolate via cubic splines to recover full
-    dispersion along all crystallographic directions.
+  transformation: '(1) Construct a periodic supercell and relax geometry with dispersion-corrected
+    mean-field theory. (2) Compute the non-local self-energy Σ(ω) via stochastic evaluation
+    of the screened interaction W = ε⁻¹v using O(√N) random vectors to compress the
+    dielectric matrix and O(√N) vectors for the Green''s function, with real-time
+    propagation to reach the frequency-dependent pole. (3) Solve the quasiparticle
+    equation ε = ε^KS + ⟨φ|Σ̂(ε) − v_xc|φ⟩ iteratively at selected k-points. (4) Unfold
+    the supercell band structure to the primitive-cell Brillouin zone and interpolate
+    via cubic splines to recover full dispersion along all crystallographic directions.
 
     '
-  invariant_exploited: 'The spectral separation between sub-units with different electron affinity creates
-    a protected energy window (a gap region) in which a localized impurity band can form without hybridizing
-    with delocalized bands; this spectral gap is robust to moderate perturbations in sub-unit identity,
-    allowing the impurity band to be identified and its dispersion resolved independently. Additionally,
-    the stochastic low-rank compression exploits the rapid decay of the dielectric matrix in a localized
-    basis, so that a small number of random vectors captures the dominant screening channels.
+  invariant_exploited: 'The spectral separation between sub-units with different electron
+    affinity creates a protected energy window (a gap region) in which a localized
+    impurity band can form without hybridizing with delocalized bands; this spectral
+    gap is robust to moderate perturbations in sub-unit identity, allowing the impurity
+    band to be identified and its dispersion resolved independently. Additionally,
+    the stochastic low-rank compression exploits the rapid decay of the dielectric
+    matrix in a localized basis, so that a small number of random vectors captures
+    the dominant screening channels.
 
     '
-  cost_paid: 'O(N^(3/2)) stochastic sampling cost (20,000 random vectors for dielectric compression, 1,000
-    for Green''s function, 50 a.u. real-time propagation) plus iterative quasiparticle equation solving
-    at each k-point; geometry optimization with van der Waals corrections adds a further mean-field cost;
-    band interpolation via cubic splines introduces a smoothness assumption between computed k-points.
+  cost_paid: 'O(N^(3/2)) stochastic sampling cost (20,000 random vectors for dielectric
+    compression, 1,000 for Green''s function, 50 a.u. real-time propagation) plus
+    iterative quasiparticle equation solving at each k-point; geometry optimization
+    with van der Waals corrections adds a further mean-field cost; band interpolation
+    via cubic splines introduces a smoothness assumption between computed k-points.
 
     '
   preconditions:
-  - The system must possess at least two sub-units with sufficiently different electron affinity to generate
-    spectrally resolvable bands (separation ≫ stochastic noise floor)
-  - The periodic supercell must be large enough to capture all relevant inter-unit coupling directions
-    (at least 3D for full anisotropic transport)
-  - Stochastic GW parameters must be converged such that bandwidth errors are below the target resolution
-  - The rigid-chain approximation must be valid (torsion angles stable across the supercell)
+  - The system must possess at least two sub-units with sufficiently different electron
+    affinity to generate spectrally resolvable bands (separation ≫ stochastic noise
+    floor)
+  - The periodic supercell must be large enough to capture all relevant inter-unit
+    coupling directions (at least 3D for full anisotropic transport)
+  - Stochastic GW parameters must be converged such that bandwidth errors are below
+    the target resolution
+  - The rigid-chain approximation must be valid (torsion angles stable across the
+    supercell)
   failure_modes:
-  - If both sub-units have nearly identical electron affinity, the impurity band merges with conjugated
-    bands and directional transport channels become indistinguishable
-  - If backbone flexibility introduces conformational disorder beyond the straight-chain approximation,
-    the periodic supercell no longer represents the physical ensemble and band dispersions are artificially
-    sharp
-  - If stochastic sampling parameters are under-converged, the self-energy noise swamps the weakly-dispersive
-    impurity band, making it invisible
-  - For systems dominated by short-range correlation (e.g., Mott insulators), the GW screened-exchange
-    approximation misses the dominant physics entirely
+  - If both sub-units have nearly identical electron affinity, the impurity band merges
+    with conjugated bands and directional transport channels become indistinguishable
+  - If backbone flexibility introduces conformational disorder beyond the straight-chain
+    approximation, the periodic supercell no longer represents the physical ensemble
+    and band dispersions are artificially sharp
+  - If stochastic sampling parameters are under-converged, the self-energy noise swamps
+    the weakly-dispersive impurity band, making it invisible
+  - For systems dominated by short-range correlation (e.g., Mott insulators), the
+    GW screened-exchange approximation misses the dominant physics entirely
 sources:
 - id: ARXIV-2006.00136
-  title: Quasiparticles and Band Transport in Organized Nanostructures of Donor-Acceptor Copolymers
+  title: Quasiparticles and Band Transport in Organized Nanostructures of Donor-Acceptor
+    Copolymers
   url: https://arxiv.org/abs/2006.00136
 solves:
 - P-quasiparticles-and-band-transport-in-organized-nanostruc
@@ -201,6 +228,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

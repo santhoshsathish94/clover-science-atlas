@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W4382358671
 kind: solved_problem
-title: Search for an Isotropic Gravitational-wave Background with the Parkes Pulsar Timing Array
+title: Search for an Isotropic Gravitational-wave Background with the Parkes Pulsar
+  Timing Array
 year: 2023
 streams:
 - physics
@@ -12,156 +13,175 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 384b10036e0cb29f8e4ea075418828b00e60c70ea0bd79952770e3ea27805c59
-one_sentence_insight: The Parkes Pulsar Timing Array detected a common red-noise signal across 30 millisecond
-  pulsars consistent with a gravitational-wave background, but could not yet confirm the tell-tale spatial
-  correlation pattern.
-the_trick: The team exploited the fact that an isotropic gravitational-wave background has zero spatial
-  correlation between any two pulsars, which lets the full array likelihood factorize into a product of
-  independent single-pulsar likelihoods. Each pulsar's posterior amplitude PDF is then multiplied together
-  to recover the array-level posterior, and kernel density estimation with importance-sampling reweighting
-  converts those posteriors into probability densities for the Hellings–Downs correlation coefficient
+one_sentence_insight: The Parkes Pulsar Timing Array detected a common red-noise signal
+  across 30 millisecond pulsars consistent with a gravitational-wave background, but
+  could not yet confirm the tell-tale spatial correlation pattern.
+the_trick: The team exploited the fact that an isotropic gravitational-wave background
+  has zero spatial correlation between any two pulsars, which lets the full array
+  likelihood factorize into a product of independent single-pulsar likelihoods. Each
+  pulsar's posterior amplitude PDF is then multiplied together to recover the array-level
+  posterior, and kernel density estimation with importance-sampling reweighting converts
+  those posteriors into probability densities for the Hellings–Downs correlation coefficient
   Γ across all 435 pulsar pairs.
-counterfactual: Without the factorized-likelihood trick, the team would need to fit a fully correlated
-  noise model across all 435 pulsar pairs simultaneously, making Bayesian inference computationally intractable
-  for a 30-pulsar array with decade-long data spans. The assessment of Hellings–Downs support from cross
-  correlations alone would be impossible.
+counterfactual: Without the factorized-likelihood trick, the team would need to fit
+  a fully correlated noise model across all 435 pulsar pairs simultaneously, making
+  Bayesian inference computationally intractable for a 30-pulsar array with decade-long
+  data spans. The assessment of Hellings–Downs support from cross correlations alone
+  would be impossible.
 enabling_conditions:
-- An isotropic gravitational-wave background has zero spatial correlation, which mathematically justifies
-  factorizing the full array likelihood into independent per-pulsar likelihoods.
-- A sufficiently large pulsar array (30 pulsars, 435 pairs) with decade-long timing baselines provides
-  enough statistical power to distinguish a common process from individual red noise.
-- Kernel density estimation with calibrated Gaussian bandwidths (σ_KDE = 0.05 in log₁₀A, σ_KDE(Γ) = 0.27)
-  enables smooth reweighting of posterior samples into correlation-coefficient PDFs.
+- An isotropic gravitational-wave background has zero spatial correlation, which mathematically
+  justifies factorizing the full array likelihood into independent per-pulsar likelihoods.
+- A sufficiently large pulsar array (30 pulsars, 435 pairs) with decade-long timing
+  baselines provides enough statistical power to distinguish a common process from
+  individual red noise.
+- Kernel density estimation with calibrated Gaussian bandwidths (σ_KDE = 0.05 in log₁₀A,
+  σ_KDE(Γ) = 0.27) enables smooth reweighting of posterior samples into correlation-coefficient
+  PDFs.
 problem_structure:
-  objects: 30 millisecond pulsars observed over decade-long timescales, each producing a time-of-arrival
-    residual time series. A common red-noise process with power spectral density P ∝ f^(-γ) is injected
-    into each pulsar's noise model. The Hellings–Downs overlap reduction function Γ(ξ) parameterizes the
-    expected spatial correlation between pulsar pairs as a function of angular separation ξ.
-  unknown: The amplitude A_CRN^(13/3) of the common red-noise process, its spectral index γ, and the Bayes
-    factor supporting Hellings–Downs spatial correlations (Γ = Hellings–Downs curve) versus zero correlations
-    (Γ = 0) across all 435 pulsar pairs.
-  constraints: The isotropic GWB signal must share a common amplitude and spectrum across all pulsars.
-    Individual pulsar red noise, ephemeris errors, and other uncorrelated processes act as confounding
-    noise. Two pulsars (PSR J1824−2452A and PSR J1741+1351) are excluded due to excessive intrinsic noise
-    and insufficient data, respectively.
-  objective: Determine whether the measured common red-noise process is consistent with an astrophysical
-    gravitational-wave background by computing Bayes factors for Hellings–Downs correlations and verifying
-    amplitude consistency between autocorrelation-only and cross-correlation measurements.
-  regime: Nanohertz gravitational-wave frequency band (f ~ 1–30 nHz), decade-long observational baselines,
-    30-pulsar array size, with the signal buried below individual pulsar red noise and requiring Bayesian
-    model comparison to extract.
-  invariants: The spectral index γ = 13/3 is fixed by the astrophysical model of inspiraling supermassive
-    black hole binaries. The Hellings–Downs angular correlation function is a fixed geometric prediction
-    of general relativity for an isotropic stochastic background. The factorization of the likelihood
-    into per-pulsar terms is exact under the assumption of zero spatial correlation.
+  objects: 30 millisecond pulsars observed over decade-long timescales, each producing
+    a time-of-arrival residual time series. A common red-noise process with power
+    spectral density P ∝ f^(-γ) is injected into each pulsar's noise model. The Hellings–Downs
+    overlap reduction function Γ(ξ) parameterizes the expected spatial correlation
+    between pulsar pairs as a function of angular separation ξ.
+  unknown: The amplitude A_CRN^(13/3) of the common red-noise process, its spectral
+    index γ, and the Bayes factor supporting Hellings–Downs spatial correlations (Γ
+    = Hellings–Downs curve) versus zero correlations (Γ = 0) across all 435 pulsar
+    pairs.
+  constraints: The isotropic GWB signal must share a common amplitude and spectrum
+    across all pulsars. Individual pulsar red noise, ephemeris errors, and other uncorrelated
+    processes act as confounding noise. Two pulsars (PSR J1824−2452A and PSR J1741+1351)
+    are excluded due to excessive intrinsic noise and insufficient data, respectively.
+  objective: Determine whether the measured common red-noise process is consistent
+    with an astrophysical gravitational-wave background by computing Bayes factors
+    for Hellings–Downs correlations and verifying amplitude consistency between autocorrelation-only
+    and cross-correlation measurements.
+  regime: Nanohertz gravitational-wave frequency band (f ~ 1–30 nHz), decade-long
+    observational baselines, 30-pulsar array size, with the signal buried below individual
+    pulsar red noise and requiring Bayesian model comparison to extract.
+  invariants: The spectral index γ = 13/3 is fixed by the astrophysical model of inspiraling
+    supermassive black hole binaries. The Hellings–Downs angular correlation function
+    is a fixed geometric prediction of general relativity for an isotropic stochastic
+    background. The factorization of the likelihood into per-pulsar terms is exact
+    under the assumption of zero spatial correlation.
 failed_attempts:
 - approach: Previous PTA upper-limit searches using smaller pulsar subsets
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Earlier upper limits (e.g., A_CRN^(13/3) < 1.2 × 10⁻¹⁵ at 95% confidence from the first
-    half of PPTA data) fell below the amplitude of the common noise now detected, and using a small number
-    of pulsars increased the chance of underestimating upper limits, though this was not the sole origin
-    of apparent time variability since all available pulsars were used in each sliding window.
+  why_it_failed: Earlier upper limits (e.g., A_CRN^(13/3) < 1.2 × 10⁻¹⁵ at 95% confidence
+    from the first half of PPTA data) fell below the amplitude of the common noise
+    now detected, and using a small number of pulsars increased the chance of underestimating
+    upper limits, though this was not the sole origin of apparent time variability
+    since all available pulsars were used in each sliding window.
   span: s:007
-- approach: Attributing apparent amplitude time-variability to stochastic background variance alone
+- approach: Attributing apparent amplitude time-variability to stochastic background
+    variance alone
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The measured uncorrelated common-spectrum amplitude log₁₀ A_CRN^(13/3) = −14.69 lies
-    at the 99.8th percentile of reweighted samples from the first 9-year window, indicating extreme nonstationarity
-    that cannot be explained by stochastic background variance alone, pointing to a regime where the signal
-    is not yet stationary.
+  why_it_failed: The measured uncorrelated common-spectrum amplitude log₁₀ A_CRN^(13/3)
+    = −14.69 lies at the 99.8th percentile of reweighted samples from the first 9-year
+    window, indicating extreme nonstationarity that cannot be explained by stochastic
+    background variance alone, pointing to a regime where the signal is not yet stationary.
   span: s:008
 - approach: Treating all pulsars as equally supportive of the GWB signal
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Three pulsars showed negative likelihood support for the existence of the gravitational-wave
-    background, raising the question of whether individual pulsar noise properties are contaminating the
-    common process and whether the signal is genuine.
+  why_it_failed: Three pulsars showed negative likelihood support for the existence
+    of the gravitational-wave background, raising the question of whether individual
+    pulsar noise properties are contaminating the common process and whether the signal
+    is genuine.
   span: s:012
 operator_interface:
   requires:
-  - A multi-sensor observation set where each sensor's noise model can be independently parameterized
-  - A known or assumed spatial correlation structure (or its absence) across sensor pairs
+  - A multi-sensor observation set where each sensor's noise model can be independently
+    parameterized
+  - A known or assumed spatial correlation structure (or its absence) across sensor
+    pairs
   - Posterior PDFs for a shared parameter available per-sensor from independent fits
-  - A computationally tractable per-sensor likelihood (low-dimensional parameter space per sensor)
+  - A computationally tractable per-sensor likelihood (low-dimensional parameter space
+    per sensor)
   produces:
-  - An array-level joint posterior obtained by multiplying per-sensor posterior PDFs, valid when inter-sensor
-    spatial correlation is zero
-  - A reweighted posterior PDF for a correlation coefficient across all sensor pairs, obtained via KDE
-    + importance sampling on per-sensor amplitude posteriors
-  - A likelihood-ratio statistic quantifying support for a specific spatial correlation pattern over the
-    null of zero correlation
+  - An array-level joint posterior obtained by multiplying per-sensor posterior PDFs,
+    valid when inter-sensor spatial correlation is zero
+  - A reweighted posterior PDF for a correlation coefficient across all sensor pairs,
+    obtained via KDE + importance sampling on per-sensor amplitude posteriors
+  - A likelihood-ratio statistic quantifying support for a specific spatial correlation
+    pattern over the null of zero correlation
   conflicts_with:
-  - When inter-sensor spatial correlations are non-zero, the factorized likelihood is invalid and joint
-    inference is required
-  - When per-sensor noise models are strongly non-Gaussian or non-stationary, posterior multiplication
-    does not yield a valid joint posterior
-  - When the shared parameter's posterior is dominated by a small number of sensors, importance-sampling
-    reweighting suffers from weight degeneracy
+  - When inter-sensor spatial correlations are non-zero, the factorized likelihood
+    is invalid and joint inference is required
+  - When per-sensor noise models are strongly non-Gaussian or non-stationary, posterior
+    multiplication does not yield a valid joint posterior
+  - When the shared parameter's posterior is dominated by a small number of sensors,
+    importance-sampling reweighting suffers from weight degeneracy
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a joint inference problem over N coupled sensors into N independent per-sensor
-    sub-problems by exploiting a known zero-correlation structure, then recombine per-sensor posteriors
-    multiplicatively and use kernel-density reweighting to recover pairwise correlation statistics without
-    solving the full coupled system.
+  abstract_form: 'Decompose a joint inference problem over N coupled sensors into
+    N independent per-sensor sub-problems by exploiting a known zero-correlation structure,
+    then recombine per-sensor posteriors multiplicatively and use kernel-density reweighting
+    to recover pairwise correlation statistics without solving the full coupled system.
 
     '
-  before_state: 'A joint likelihood over N sensors with a shared latent parameter, where the full parameter
-    space scales combinatorially with N (here N=30 sensors yielding 435 pairs), making direct joint Bayesian
-    inference computationally intractable.
+  before_state: 'A joint likelihood over N sensors with a shared latent parameter,
+    where the full parameter space scales combinatorially with N (here N=30 sensors
+    yielding 435 pairs), making direct joint Bayesian inference computationally intractable.
 
     '
-  obstacle: 'The full correlated noise model requires simultaneous fitting across all sensor pairs, whose
-    computational cost grows superlinearly with the number of sensors and data span, rendering brute-force
-    joint inference infeasible for large N and long observation baselines.
+  obstacle: 'The full correlated noise model requires simultaneous fitting across
+    all sensor pairs, whose computational cost grows superlinearly with the number
+    of sensors and data span, rendering brute-force joint inference infeasible for
+    large N and long observation baselines.
 
     '
-  transformation: '(1) Factorize the joint likelihood into a product of N independent per-sensor likelihoods
-    by assuming zero inter-sensor spatial correlation. (2) Fit each sensor independently to obtain a posterior
-    PDF for the shared parameter''s amplitude. (3) Multiply the N per-sensor posterior PDFs to obtain
-    an array-level posterior. (4) Apply Gaussian KDE (bandwidth σ_KDE) to per-sensor amplitude posteriors
-    and reweight via importance sampling to recover the posterior PDF of a correlation coefficient for
-    each of the N(N−1)/2 sensor pairs.
+  transformation: '(1) Factorize the joint likelihood into a product of N independent
+    per-sensor likelihoods by assuming zero inter-sensor spatial correlation. (2)
+    Fit each sensor independently to obtain a posterior PDF for the shared parameter''s
+    amplitude. (3) Multiply the N per-sensor posterior PDFs to obtain an array-level
+    posterior. (4) Apply Gaussian KDE (bandwidth σ_KDE) to per-sensor amplitude posteriors
+    and reweight via importance sampling to recover the posterior PDF of a correlation
+    coefficient for each of the N(N−1)/2 sensor pairs.
 
     '
-  invariant_exploited: 'The zero spatial correlation of the target signal across sensor pairs is the key
-    structural invariant: it guarantees that the joint likelihood factorizes exactly into a product of
-    per-sensor likelihoods, making independent fitting equivalent to joint fitting under the null correlation
-    model.
+  invariant_exploited: 'The zero spatial correlation of the target signal across sensor
+    pairs is the key structural invariant: it guarantees that the joint likelihood
+    factorizes exactly into a product of per-sensor likelihoods, making independent
+    fitting equivalent to joint fitting under the null correlation model.
 
     '
-  cost_paid: 'The factorization is exact only under the zero-correlation assumption; when true correlations
-    are non-zero, the multiplicative recombination introduces a bias whose magnitude scales with the true
-    correlation strength. The KDE reweighting step introduces a smoothing bias controlled by the kernel
-    bandwidth σ_KDE, and importance-sampling reweighting suffers from variance inflation when per-sensor
+  cost_paid: 'The factorization is exact only under the zero-correlation assumption;
+    when true correlations are non-zero, the multiplicative recombination introduces
+    a bias whose magnitude scales with the true correlation strength. The KDE reweighting
+    step introduces a smoothing bias controlled by the kernel bandwidth σ_KDE, and
+    importance-sampling reweighting suffers from variance inflation when per-sensor
     posteriors are widely dispersed relative to the KDE bandwidth.
 
     '
   preconditions:
-  - Each sensor's noise model must be independently parameterizable with a low-dimensional parameter space
-    per sensor
-  - A known spatial correlation structure (or its absence) must be available a priori to justify or test
-    the factorization
-  - Per-sensor posterior PDFs for the shared parameter must be unimodal or at least well-approximated
-    by a Gaussian KDE
-  - The number of sensors N must be large enough that the product of per-sensor posteriors concentrates
-    on the shared parameter (N ≳ 10 for meaningful concentration)
+  - Each sensor's noise model must be independently parameterizable with a low-dimensional
+    parameter space per sensor
+  - A known spatial correlation structure (or its absence) must be available a priori
+    to justify or test the factorization
+  - Per-sensor posterior PDFs for the shared parameter must be unimodal or at least
+    well-approximated by a Gaussian KDE
+  - The number of sensors N must be large enough that the product of per-sensor posteriors
+    concentrates on the shared parameter (N ≳ 10 for meaningful concentration)
   failure_modes:
-  - When inter-sensor correlations are genuinely non-zero, the factorized likelihood is misspecified and
-    the multiplicative recombination yields an overconfident (too-narrow) joint posterior
-  - When a small subset of sensors dominates the shared-parameter posterior (e.g., due to heterogeneous
-    sensitivity), the array-level posterior is driven by those sensors and the factorization provides
-    no effective dimensionality reduction
-  - When the shared parameter is strongly nonstationary over the observation span, sliding-window analyses
-    of the factorized posterior can show extreme amplitude variability that is indistinguishable from
-    stochastic variance, making it impossible to attribute the nonstationarity to a distinct physical
-    process
-  - KDE bandwidth selection is critical; too large a bandwidth oversmooths the per-sensor posteriors and
-    washes out the correlation signal, while too small a bandwidth produces spiky reweighted PDFs with
-    high Monte Carlo variance
+  - When inter-sensor correlations are genuinely non-zero, the factorized likelihood
+    is misspecified and the multiplicative recombination yields an overconfident (too-narrow)
+    joint posterior
+  - When a small subset of sensors dominates the shared-parameter posterior (e.g.,
+    due to heterogeneous sensitivity), the array-level posterior is driven by those
+    sensors and the factorization provides no effective dimensionality reduction
+  - When the shared parameter is strongly nonstationary over the observation span,
+    sliding-window analyses of the factorized posterior can show extreme amplitude
+    variability that is indistinguishable from stochastic variance, making it impossible
+    to attribute the nonstationarity to a distinct physical process
+  - KDE bandwidth selection is critical; too large a bandwidth oversmooths the per-sensor
+    posteriors and washes out the correlation signal, while too small a bandwidth
+    produces spiky reweighted PDFs with high Monte Carlo variance
 sources:
 - id: W4382358671
-  title: Search for an Isotropic Gravitational-wave Background with the Parkes Pulsar Timing Array
+  title: Search for an Isotropic Gravitational-wave Background with the Parkes Pulsar
+    Timing Array
   url: https://doi.org/10.3847/2041-8213/acdd02
 solves:
 - P-search-for-an-isotropic-gravitational-wave-background-wi
@@ -205,6 +225,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

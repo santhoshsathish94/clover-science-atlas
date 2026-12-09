@@ -12,116 +12,139 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 0533eb186e5af16cb01f032c741baba2e6b72f85b746873363730a27f3976a3c
-one_sentence_insight: ggmap turns static map tiles into a ggplot2 object so that every spatial data layer
-  inherits one consistent set of aesthetic scales across all layers and facets.
-the_trick: Fix the x aesthetic to longitude, the y aesthetic to latitude, and the coordinate system to
-  the Mercator projection, then let ggplot2's layered grammar enforce exactly one scale per aesthetic
-  across every layer and facet. A map tile becomes just the base layer of an ordinary ggplot call, and
-  any ggplot2 geom can be added on top with consistent colour, fill, alpha, and axis mappings.
-counterfactual: Without grammar-level scale unification, faceted spatial plots would silently use different
-  axes and colour mappings per panel, making cross-panel comparison unreliable. Each new plot would require
-  ad-hoc effort to reconcile disconnected coordinate and aesthetic systems.
+one_sentence_insight: ggmap turns static map tiles into a ggplot2 object so that every
+  spatial data layer inherits one consistent set of aesthetic scales across all layers
+  and facets.
+the_trick: Fix the x aesthetic to longitude, the y aesthetic to latitude, and the
+  coordinate system to the Mercator projection, then let ggplot2's layered grammar
+  enforce exactly one scale per aesthetic across every layer and facet. A map tile
+  becomes just the base layer of an ordinary ggplot call, and any ggplot2 geom can
+  be added on top with consistent colour, fill, alpha, and axis mappings.
+counterfactual: Without grammar-level scale unification, faceted spatial plots would
+  silently use different axes and colour mappings per panel, making cross-panel comparison
+  unreliable. Each new plot would require ad-hoc effort to reconcile disconnected
+  coordinate and aesthetic systems.
 enabling_conditions:
-- ggplot2's layered grammar of graphics enforces one scale per aesthetic across all layers and facets
-  automatically.
-- A unified get_map function abstracts over multiple tile sources (Google, OpenStreetMap, Stamen, CloudMade)
-  by fetching a reference bounding box and cropping other sources to match.
-- Static map tiles are representable as a raster object carrying a bounding-box attribute compatible with
-  ggplot2's coordinate system.
-- Utility functions (geocode, mapdist, route) return data frames that feed directly into ggplot2 geoms
-  without manual reshaping.
+- ggplot2's layered grammar of graphics enforces one scale per aesthetic across all
+  layers and facets automatically.
+- A unified get_map function abstracts over multiple tile sources (Google, OpenStreetMap,
+  Stamen, CloudMade) by fetching a reference bounding box and cropping other sources
+  to match.
+- Static map tiles are representable as a raster object carrying a bounding-box attribute
+  compatible with ggplot2's coordinate system.
+- Utility functions (geocode, mapdist, route) return data frames that feed directly
+  into ggplot2 geoms without manual reshaping.
 problem_structure:
-  objects: Static map tiles (raster images with bounding-box metadata), spatial data layers (points, polygons,
-    density surfaces), aesthetic mappings (longitude, latitude, colour, fill, alpha), and faceting specifications.
-  unknown: A compositional rendering framework that produces spatial plots where all layers and facets
-    share consistent coordinate and aesthetic scales without ad-hoc reconciliation.
-  constraints: Each aesthetic (x, y, colour, fill, alpha) must receive exactly one scale across all layers
-    and facets. Map tiles from different providers must be stitched to a common bounding box. The coordinate
-    system must be fixed (Mercator) so that longitude and latitude axes are unambiguous.
-  objective: Produce a modular, layered spatial visualization where a map tile is the base layer and any
-    ggplot2 geom can be added with guaranteed scale consistency across layers and facets.
-  regime: Finite-resolution raster tile regime with fixed Mercator projection; tile grids from different
-    providers may differ in pixel-per-degree resolution but must cover the same geographic bounding box.
-  invariants: The bounding box of the final composite map must exactly match the reference (Google) map's
-    bounding box. Each aesthetic receives exactly one scale across all layers and facets, regardless of
-    how many layers or panels are added.
+  objects: Static map tiles (raster images with bounding-box metadata), spatial data
+    layers (points, polygons, density surfaces), aesthetic mappings (longitude, latitude,
+    colour, fill, alpha), and faceting specifications.
+  unknown: A compositional rendering framework that produces spatial plots where all
+    layers and facets share consistent coordinate and aesthetic scales without ad-hoc
+    reconciliation.
+  constraints: Each aesthetic (x, y, colour, fill, alpha) must receive exactly one
+    scale across all layers and facets. Map tiles from different providers must be
+    stitched to a common bounding box. The coordinate system must be fixed (Mercator)
+    so that longitude and latitude axes are unambiguous.
+  objective: Produce a modular, layered spatial visualization where a map tile is
+    the base layer and any ggplot2 geom can be added with guaranteed scale consistency
+    across layers and facets.
+  regime: Finite-resolution raster tile regime with fixed Mercator projection; tile
+    grids from different providers may differ in pixel-per-degree resolution but must
+    cover the same geographic bounding box.
+  invariants: The bounding box of the final composite map must exactly match the reference
+    (Google) map's bounding box. Each aesthetic receives exactly one scale across
+    all layers and facets, regardless of how many layers or panels are added.
 failed_attempts:
-- approach: Separate map rendering and data plotting via sp, RgoogleMaps, and maptools packages
+- approach: Separate map rendering and data plotting via sp, RgoogleMaps, and maptools
+    packages
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing R packages treated map rendering and data plotting as separate, disconnected
-    operations with no unified way to keep aesthetic scales consistent when multiple data layers were
-    stacked on a map, so every new plot required ad-hoc effort to produce something an audience could
-    read.
+  why_it_failed: Existing R packages treated map rendering and data plotting as separate,
+    disconnected operations with no unified way to keep aesthetic scales consistent
+    when multiple data layers were stacked on a map, so every new plot required ad-hoc
+    effort to produce something an audience could read.
   span: s:001
 - approach: Ad-hoc coordinate handling without a shared compositional grammar
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Without a shared grammar, faceted plots would silently use different scales per panel,
-    destroying comparability, and switching map sources meant rewriting code because each provider required
-    different API calls and bounding-box logic.
+  why_it_failed: Without a shared grammar, faceted plots would silently use different
+    scales per panel, destroying comparability, and switching map sources meant rewriting
+    code because each provider required different API calls and bounding-box logic.
   span: s:003
 operator_interface:
   requires:
-  - A rasterizable spatial domain with a well-defined bounding box in a fixed coordinate system
-  - A tile-based or grid-based external source that can be fetched and stitched to cover the bounding
-    box
-  - A layered composition grammar where each aesthetic maps to exactly one scale across all layers
+  - A rasterizable spatial domain with a well-defined bounding box in a fixed coordinate
+    system
+  - A tile-based or grid-based external source that can be fetched and stitched to
+    cover the bounding box
+  - A layered composition grammar where each aesthetic maps to exactly one scale across
+    all layers
   produces:
-  - A single compositional object whose base layer (external raster) and all subsequent data layers share
-    identical coordinate, colour, fill, and alpha scales
-  - Faceted sub-plots that automatically inherit identical axis ranges and aesthetic mappings, enabling
-    cross-panel comparison
+  - A single compositional object whose base layer (external raster) and all subsequent
+    data layers share identical coordinate, colour, fill, and alpha scales
+  - Faceted sub-plots that automatically inherit identical axis ranges and aesthetic
+    mappings, enabling cross-panel comparison
   conflicts_with:
-  - When layers require incompatible coordinate projections (e.g., non-Mercator) without explicit reprojection
-  - When external API rate limits or tile-grid mismatches prevent the stitched extent from covering the
-    reference bounding box
+  - When layers require incompatible coordinate projections (e.g., non-Mercator) without
+    explicit reprojection
+  - When external API rate limits or tile-grid mismatches prevent the stitched extent
+    from covering the reference bounding box
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a heterogeneous multi-source composition problem to a single layered grammar
-    by fixing a shared coordinate system and enforcing one scale per aesthetic across all layers, so that
-    each external source becomes a pluggable base layer under the same compositional rules.
+  abstract_form: 'Reduce a heterogeneous multi-source composition problem to a single
+    layered grammar by fixing a shared coordinate system and enforcing one scale per
+    aesthetic across all layers, so that each external source becomes a pluggable
+    base layer under the same compositional rules.
 
     '
-  before_state: 'Multiple independent data sources (raster tiles, vector overlays, tabular spatial data)
-    each carry their own coordinate handling, scale definitions, and rendering logic, with no shared framework
-    to enforce consistency across layers or facets.
+  before_state: 'Multiple independent data sources (raster tiles, vector overlays,
+    tabular spatial data) each carry their own coordinate handling, scale definitions,
+    and rendering logic, with no shared framework to enforce consistency across layers
+    or facets.
 
     '
-  obstacle: 'Without a unified compositional grammar, each additional data layer or facet silently introduces
-    its own scale for the same aesthetic dimension, destroying cross-layer and cross-panel comparability;
-    switching between external sources requires rewriting all downstream code.
+  obstacle: 'Without a unified compositional grammar, each additional data layer or
+    facet silently introduces its own scale for the same aesthetic dimension, destroying
+    cross-layer and cross-panel comparability; switching between external sources
+    requires rewriting all downstream code.
 
     '
-  transformation: '(1) Fix the coordinate system (x → longitude, y → latitude, projection → Mercator).
-    (2) Wrap each external source into a common object type carrying a bounding-box attribute. (3) Abstract
-    source-specific fetching behind a single interface that normalizes tile grids to the reference bounding
-    box. (4) Feed the wrapped object as the base layer of the layered grammar, so all subsequent layers
+  transformation: '(1) Fix the coordinate system (x → longitude, y → latitude, projection
+    → Mercator). (2) Wrap each external source into a common object type carrying
+    a bounding-box attribute. (3) Abstract source-specific fetching behind a single
+    interface that normalizes tile grids to the reference bounding box. (4) Feed the
+    wrapped object as the base layer of the layered grammar, so all subsequent layers
     inherit the fixed scales automatically.
 
     '
-  invariant_exploited: 'The layered grammar''s one-scale-per-aesthetic invariant: once a scale is assigned
-    to an aesthetic (longitude, latitude, colour, fill, alpha), every layer and facet must use that same
-    scale, guaranteeing compositional consistency without manual synchronization.
+  invariant_exploited: 'The layered grammar''s one-scale-per-aesthetic invariant:
+    once a scale is assigned to an aesthetic (longitude, latitude, colour, fill, alpha),
+    every layer and facet must use that same scale, guaranteeing compositional consistency
+    without manual synchronization.
 
     '
-  cost_paid: 'Dependency on external API availability and rate limits; loss of projection flexibility
-    (Mercator lock); bounding-box alignment overhead when stitching tiles from sources with different
-    native grids; cropping waste when the stitched extent exceeds the reference box.
+  cost_paid: 'Dependency on external API availability and rate limits; loss of projection
+    flexibility (Mercator lock); bounding-box alignment overhead when stitching tiles
+    from sources with different native grids; cropping waste when the stitched extent
+    exceeds the reference box.
 
     '
   preconditions:
-  - The spatial domain must be representable in the fixed coordinate system (Mercator-projected longitude/latitude).
-  - An external tile source must be reachable and return tiles whose stitched extent can cover the reference
-    bounding box.
-  - The composition framework must enforce a single scale per aesthetic across all layers and facets.
+  - The spatial domain must be representable in the fixed coordinate system (Mercator-projected
+    longitude/latitude).
+  - An external tile source must be reachable and return tiles whose stitched extent
+    can cover the reference bounding box.
+  - The composition framework must enforce a single scale per aesthetic across all
+    layers and facets.
   failure_modes:
-  - External API deprecation or tile-grid change breaks the source-fetching abstraction without downstream
-    code changes.
-  - API rate limits throttle large-scale spatial queries, making batch processing infeasible.
-  - Layers requiring a different projection than the fixed one produce geometric distortion or misalignment.
-  - When the map does not fill the device (cropped extent), certain presentation controls (e.g., darkening,
-    device-level legends) silently fail.
+  - External API deprecation or tile-grid change breaks the source-fetching abstraction
+    without downstream code changes.
+  - API rate limits throttle large-scale spatial queries, making batch processing
+    infeasible.
+  - Layers requiring a different projection than the fixed one produce geometric distortion
+    or misalignment.
+  - When the map does not fill the device (cropped extent), certain presentation controls
+    (e.g., darkening, device-level legends) silently fail.
 sources:
 - id: W2788650779
   title: 'ggmap: Spatial Visualization with ggplot2'
@@ -164,6 +187,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

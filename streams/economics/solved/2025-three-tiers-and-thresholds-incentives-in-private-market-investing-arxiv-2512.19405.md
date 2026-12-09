@@ -12,121 +12,138 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 45af42af8f92b0f7b615ad1e39c11b064b41a4851f6e35be03021b0cf6afd63a
-one_sentence_insight: A three-tier contract paying only on aligned recommendation–outcome pairs suffices
-  to induce costly due diligence and truthful reporting, collapsing to a simple threshold rule under symmetry
-  and MLRP.
-the_trick: Fix a target accuracy γ* and solve a linear program for the cheapest contract inducing that
-  accuracy, then optimize over γ* to find the profit-maximizing level. This separates "how to buy accuracy
-  at minimum cost" from "how much accuracy is worth buying." The LP's extreme-point structure guarantees
-  that strictly positive rewards need only occupy a few outcome–report cells, yielding a three-tier contract
+one_sentence_insight: A three-tier contract paying only on aligned recommendation–outcome
+  pairs suffices to induce costly due diligence and truthful reporting, collapsing
+  to a simple threshold rule under symmetry and MLRP.
+the_trick: Fix a target accuracy γ* and solve a linear program for the cheapest contract
+  inducing that accuracy, then optimize over γ* to find the profit-maximizing level.
+  This separates "how to buy accuracy at minimum cost" from "how much accuracy is
+  worth buying." The LP's extreme-point structure guarantees that strictly positive
+  rewards need only occupy a few outcome–report cells, yielding a three-tier contract
   with payments in {0, r₁, r₂}.
-counterfactual: Without MLRP, threshold contracts are suboptimal; optimal payments may require non-monotonic,
-  non-threshold structures to preserve both effort and truthfulness incentives simultaneously. Without
-  the two-step decomposition, the principal faces a joint optimization over contract payments and accuracy
-  levels that resists clean characterization.
+counterfactual: Without MLRP, threshold contracts are suboptimal; optimal payments
+  may require non-monotonic, non-threshold structures to preserve both effort and
+  truthfulness incentives simultaneously. Without the two-step decomposition, the
+  principal faces a joint optimization over contract payments and accuracy levels
+  that resists clean characterization.
 enabling_conditions:
 - Convex effort cost function c(γ)
 - Finite return support
 - Observability of outcomes for declined investments
 - Symmetric distributions satisfying MLRP (for threshold simplification)
 problem_structure:
-  objects: A principal choosing a payment schedule r(report, realized_return) ∈ {0, r₁, r₂}; an agent
-    exerting costly information-gathering effort to produce a binary signal of accuracy γ; a risky asset
-    with finite-support return v drawn from state-dependent distributions F_l and F_h; a safe asset with
-    known return 1.
-  unknown: The profit-maximizing contract (payment levels and their placement on report–outcome cells)
-    and the induced signal accuracy γ*.
-  constraints: Agent effort cost c(γ) is convex; agent derives no intrinsic utility from effort; agent's
-    signal is private; outcomes of declined investments are observable; contract must satisfy both effort
-    incentive compatibility (T'(γ*;r) = c'(γ*)) and reporting incentive compatibility (no profitable misreport).
-  objective: Maximize the principal's expected profit net of payments, V(γ*) − T(γ*;r), over both the
-    accuracy target γ* and the contract structure r.
-  regime: Finite return support with two states; general (non-symmetric, non-MLRP) distributions for the
-    three-tier sufficiency result; symmetric MLRP distributions for the threshold simplification.
-  invariants: The three-tier payment structure {0, r₁, r₂} is sufficient regardless of distributional
-    symmetry; the decomposition into accuracy-minimization LP followed by accuracy selection is always
-    valid; under MLRP, tail outcomes are most diagnostic of the corresponding state.
+  objects: A principal choosing a payment schedule r(report, realized_return) ∈ {0,
+    r₁, r₂}; an agent exerting costly information-gathering effort to produce a binary
+    signal of accuracy γ; a risky asset with finite-support return v drawn from state-dependent
+    distributions F_l and F_h; a safe asset with known return 1.
+  unknown: The profit-maximizing contract (payment levels and their placement on report–outcome
+    cells) and the induced signal accuracy γ*.
+  constraints: Agent effort cost c(γ) is convex; agent derives no intrinsic utility
+    from effort; agent's signal is private; outcomes of declined investments are observable;
+    contract must satisfy both effort incentive compatibility (T'(γ*;r) = c'(γ*))
+    and reporting incentive compatibility (no profitable misreport).
+  objective: Maximize the principal's expected profit net of payments, V(γ*) − T(γ*;r),
+    over both the accuracy target γ* and the contract structure r.
+  regime: Finite return support with two states; general (non-symmetric, non-MLRP)
+    distributions for the three-tier sufficiency result; symmetric MLRP distributions
+    for the threshold simplification.
+  invariants: The three-tier payment structure {0, r₁, r₂} is sufficient regardless
+    of distributional symmetry; the decomposition into accuracy-minimization LP followed
+    by accuracy selection is always valid; under MLRP, tail outcomes are most diagnostic
+    of the corresponding state.
 failed_attempts:
-- approach: Scoring rules and elicitation mechanisms maximizing forecast accuracy under an ex post budget
-    constraint
+- approach: Scoring rules and elicitation mechanisms maximizing forecast accuracy
+    under an ex post budget constraint
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior elicitation work focused on maximizing forecast accuracy subject to a budget constraint
-    rather than maximizing the principal's expected profit net of payments, so it ignored the critical
-    trade-off that higher accuracy increases expected commission payments and may reduce net profit.
+  why_it_failed: Prior elicitation work focused on maximizing forecast accuracy subject
+    to a budget constraint rather than maximizing the principal's expected profit
+    net of payments, so it ignored the critical trade-off that higher accuracy increases
+    expected commission payments and may reduce net profit.
   span: s:008
 - approach: Classical managerial incentive models with unobservable effort
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Classical models did not address the joint problem of inducing both information acquisition
-    and truthful reporting in settings where outcomes of declined investments are observable, leaving
-    a critical incentive gap because the principal could not reward prudent pass decisions.
+  why_it_failed: Classical models did not address the joint problem of inducing both
+    information acquisition and truthful reporting in settings where outcomes of declined
+    investments are observable, leaving a critical incentive gap because the principal
+    could not reward prudent pass decisions.
   span: s:009
 operator_interface:
   requires:
-  - A principal-agent pair with a binary (or finite) action space and a finite-support outcome distribution
+  - A principal-agent pair with a binary (or finite) action space and a finite-support
+    outcome distribution
   - Convex effort cost function c(γ) with well-defined marginal cost c'(γ)
-  - Outcome observability for both accepted and declined actions (or negligible loss from relaxing this)
-  - '{''For threshold simplification'': ''symmetric state priors and MLRP-ordered outcome distributions''}'
+  - Outcome observability for both accepted and declined actions (or negligible loss
+    from relaxing this)
+  - '{''For threshold simplification'': ''symmetric state priors and MLRP-ordered
+    outcome distributions''}'
   produces:
-  - A three-tier payment contract (payments in {0, r₁, r₂}) sufficient for joint effort and truthfulness
-    incentives
+  - A three-tier payment contract (payments in {0, r₁, r₂}) sufficient for joint effort
+    and truthfulness incentives
   - Under MLRP + symmetry, a threshold contract paying only on aligned extreme outcomes
-  - A calibrated target accuracy γ* maximizing net value (gross value minus expected payment)
+  - A calibrated target accuracy γ* maximizing net value (gross value minus expected
+    payment)
   conflicts_with:
-  - When MLRP fails, threshold contracts are suboptimal and non-monotonic payment structures may be required
-  - When outcome observability for declined actions is absent, the prudent-pass incentive gap cannot be
-    closed by this contract class
+  - When MLRP fails, threshold contracts are suboptimal and non-monotonic payment
+    structures may be required
+  - When outcome observability for declined actions is absent, the prudent-pass incentive
+    gap cannot be closed by this contract class
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Decompose a joint incentive-design problem into (1) a linear program that finds the
-    sparsest payment structure achieving a fixed target performance level, then (2) an outer optimization
-    over the target level itself, exploiting extreme-point sparsity of the LP to reduce the contract to
-    a small number of non-zero payment tiers.
+  abstract_form: 'Decompose a joint incentive-design problem into (1) a linear program
+    that finds the sparsest payment structure achieving a fixed target performance
+    level, then (2) an outer optimization over the target level itself, exploiting
+    extreme-point sparsity of the LP to reduce the contract to a small number of non-zero
+    payment tiers.
 
     '
-  before_state: 'A principal must induce an agent to both exert costly unobservable effort and truthfully
-    report a private signal, with payments contingent on observable outcomes and reports, but no prior
-    structure on which outcome–report cells should carry non-zero rewards.
+  before_state: 'A principal must induce an agent to both exert costly unobservable
+    effort and truthfully report a private signal, with payments contingent on observable
+    outcomes and reports, but no prior structure on which outcome–report cells should
+    carry non-zero rewards.
 
     '
-  obstacle: 'Two simultaneous incentive constraints (effort provision and truthful reporting) interact
-    through a shared payment schedule; naively maximizing forecast accuracy ignores that higher accuracy
-    inflates expected payments, and classical single-constraint models cannot exploit outcome observability
-    for both accepted and rejected actions.
+  obstacle: 'Two simultaneous incentive constraints (effort provision and truthful
+    reporting) interact through a shared payment schedule; naively maximizing forecast
+    accuracy ignores that higher accuracy inflates expected payments, and classical
+    single-constraint models cannot exploit outcome observability for both accepted
+    and rejected actions.
 
     '
-  transformation: 'Fix a target accuracy γ*, solve a linear program over the payment simplex to find the
-    cheapest contract inducing γ* (the LP''s extreme-point structure guarantees at most three non-zero
-    payment tiers), then optimize γ* to maximize net value, balancing marginal accuracy value against
-    marginal payment cost.
+  transformation: 'Fix a target accuracy γ*, solve a linear program over the payment
+    simplex to find the cheapest contract inducing γ* (the LP''s extreme-point structure
+    guarantees at most three non-zero payment tiers), then optimize γ* to maximize
+    net value, balancing marginal accuracy value against marginal payment cost.
 
     '
-  invariant_exploited: 'Linear-programming extreme-point sparsity (optimal solutions lie on vertices,
-    so strictly positive payments concentrate on few cells); under MLRP and symmetry, likelihood-ratio
-    monotonicity concentrates diagnostic power in distribution tails, collapsing the three-tier contract
-    to a two-threshold form.
+  invariant_exploited: 'Linear-programming extreme-point sparsity (optimal solutions
+    lie on vertices, so strictly positive payments concentrate on few cells); under
+    MLRP and symmetry, likelihood-ratio monotonicity concentrates diagnostic power
+    in distribution tails, collapsing the three-tier contract to a two-threshold form.
 
     '
-  cost_paid: 'The principal must solve an inner LP for each candidate target accuracy and then optimize
-    over the target, incurring a two-level optimization cost; the threshold simplification is lost when
-    MLRP or symmetry fails, requiring full three-tier (or richer) contract search.
+  cost_paid: 'The principal must solve an inner LP for each candidate target accuracy
+    and then optimize over the target, incurring a two-level optimization cost; the
+    threshold simplification is lost when MLRP or symmetry fails, requiring full three-tier
+    (or richer) contract search.
 
     '
   preconditions:
-  - Finite outcome support with known (or estimable) conditional distributions under each state
+  - Finite outcome support with known (or estimable) conditional distributions under
+    each state
   - Convex, differentiable effort cost function with well-defined marginal cost
   - Binary action space (accept/reject) with observable outcomes in both branches
   - For threshold collapse: symmetric priors and MLRP-ordered likelihood ratios
   failure_modes:
-  - When MLRP is violated, optimal payments may be non-monotonic and non-threshold, invalidating the simple
-    tail-payment structure
-  - When effort cost is non-convex or has flat regions, the first-order condition T'(γ*;r) = c'(γ*) may
-    have multiple or no solutions
-  - When outcomes of declined actions are unobservable, the prudent-pass incentive is lost and the three-tier
-    sufficiency result does not apply
-  - Raising rewards uniformly does not monotonically improve principal payoff because higher accuracy
-    increases expected payments faster than gross value in some regimes
+  - When MLRP is violated, optimal payments may be non-monotonic and non-threshold,
+    invalidating the simple tail-payment structure
+  - When effort cost is non-convex or has flat regions, the first-order condition
+    T'(γ*;r) = c'(γ*) may have multiple or no solutions
+  - When outcomes of declined actions are unobservable, the prudent-pass incentive
+    is lost and the three-tier sufficiency result does not apply
+  - Raising rewards uniformly does not monotonically improve principal payoff because
+    higher accuracy increases expected payments faster than gross value in some regimes
 sources:
 - id: ARXIV-2512.19405
   title: 'Three Tiers and Thresholds: Incentives in Private Market Investing'
@@ -171,6 +188,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2009.07756
 kind: solved_problem
-title: Exploring Bayesian Surprise to Prevent Overfitting and to Predict Model Performance in Non-Intrusive
-  Load Monitoring
+title: Exploring Bayesian Surprise to Prevent Overfitting and to Predict Model Performance
+  in Non-Intrusive Load Monitoring
 year: 2020
 streams:
 - ai-solved-science
@@ -13,146 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 2361313e3be8fb45319620212e6622d839f86aba924935d79ac8c195460cf6fe
-one_sentence_insight: Bayesian surprise between a model's predictive distributions before and after new
-  data reveals when training data becomes redundant and when genuinely novel appliance behaviour appears.
-the_trick: 'Two complementary KL-divergence measures are computed over a Dirichlet Process Mixture Model
-  fitted to steady-state appliance events: postdictive surprise captures how much the predictive distribution
-  over observable states shifts after a sliding window, while transitional surprise captures how the Markov
-  transition matrix rows change. Both are normalized by running maxima and gated by a patience parameter
-  to identify a data truncation point beyond which additional samples no longer improve the downstream
-  model.'
-counterfactual: Without surprise-based truncation, practitioners would train on ever-larger datasets under
-  the assumption that more data always helps, wasting compute and risking overfitting with no principled,
-  model-agnostic stopping criterion. Novel appliance behaviour in the stream would go undetected, silently
-  degrading model performance.
+one_sentence_insight: Bayesian surprise between a model's predictive distributions
+  before and after new data reveals when training data becomes redundant and when
+  genuinely novel appliance behaviour appears.
+the_trick: 'Two complementary KL-divergence measures are computed over a Dirichlet
+  Process Mixture Model fitted to steady-state appliance events: postdictive surprise
+  captures how much the predictive distribution over observable states shifts after
+  a sliding window, while transitional surprise captures how the Markov transition
+  matrix rows change. Both are normalized by running maxima and gated by a patience
+  parameter to identify a data truncation point beyond which additional samples no
+  longer improve the downstream model.'
+counterfactual: Without surprise-based truncation, practitioners would train on ever-larger
+  datasets under the assumption that more data always helps, wasting compute and risking
+  overfitting with no principled, model-agnostic stopping criterion. Novel appliance
+  behaviour in the stream would go undetected, silently degrading model performance.
 enabling_conditions:
-- A Dirichlet Process Mixture Model can represent an unbounded number of Gaussian components via stick-breaking,
-  so new appliance states instantiate new components without pre-specifying K.
-- A fast steady-state block-filter reliably extracts discrete activation events from the raw aggregate
-  power signal, producing levels amenable to Gaussian modelling.
-- Variational inference (coordinate ascent over stick lengths, component parameters, and assignment indicators)
-  makes DPMM posterior computation tractable with a truncation at K=30.
-- The downstream NILM algorithm is treated as a black box, so the surprise signal must be model-agnostic
-  and data-centric rather than parameter-centric.
+- A Dirichlet Process Mixture Model can represent an unbounded number of Gaussian
+  components via stick-breaking, so new appliance states instantiate new components
+  without pre-specifying K.
+- A fast steady-state block-filter reliably extracts discrete activation events from
+  the raw aggregate power signal, producing levels amenable to Gaussian modelling.
+- Variational inference (coordinate ascent over stick lengths, component parameters,
+  and assignment indicators) makes DPMM posterior computation tractable with a truncation
+  at K=30.
+- The downstream NILM algorithm is treated as a black box, so the surprise signal
+  must be model-agnostic and data-centric rather than parameter-centric.
 problem_structure:
-  objects: A stream of steady-state appliance activation events extracted from a single aggregated power
-    signal; a Dirichlet Process Mixture Model (stick-breaking prior, Gaussian components) fitted to these
-    events; a K×K Markov transition matrix over appliance-state sequences; sliding windows of w consecutive
-    events.
-  unknown: The truncation point N* in the data stream beyond which additional events no longer improve
-    downstream NILM model performance, and the detection of windows where genuinely novel appliance behaviour
-    occurs.
-  constraints: Only the aggregate power signal is observable—individual appliance sub-meters are unavailable.
-    The surprise measure must be model-agnostic (independent of any specific downstream NILM architecture).
-    The DPMM requires a hard truncation at K=30 components for variational inference tractability. Steady-state
-    events must be well-modeled by Gaussians after block-filtering.
-  objective: Identify a data truncation point where marginal information gain from additional training
-    events drops below a threshold, using normalized KL-divergence surprise measures with a patience-gated
-    exceedance rule.
-  regime: Online / streaming regime with a single aggregate signal from a residential household; finite
-    but potentially large event sequences; the DPMM operates in a nonparametric Bayesian regime truncated
-    at K=30 for computational feasibility.
-  invariants: The KL divergence is always non-negative and equals zero only when distributions are identical.
-    The running maximum normalization ensures surprise values are bounded in [0,1]. The patience parameter
-    ρ guarantees that once a truncation point is declared, no subsequent window within ρ steps can retroactively
-    change it.
+  objects: A stream of steady-state appliance activation events extracted from a single
+    aggregated power signal; a Dirichlet Process Mixture Model (stick-breaking prior,
+    Gaussian components) fitted to these events; a K×K Markov transition matrix over
+    appliance-state sequences; sliding windows of w consecutive events.
+  unknown: The truncation point N* in the data stream beyond which additional events
+    no longer improve downstream NILM model performance, and the detection of windows
+    where genuinely novel appliance behaviour occurs.
+  constraints: Only the aggregate power signal is observable—individual appliance
+    sub-meters are unavailable. The surprise measure must be model-agnostic (independent
+    of any specific downstream NILM architecture). The DPMM requires a hard truncation
+    at K=30 components for variational inference tractability. Steady-state events
+    must be well-modeled by Gaussians after block-filtering.
+  objective: Identify a data truncation point where marginal information gain from
+    additional training events drops below a threshold, using normalized KL-divergence
+    surprise measures with a patience-gated exceedance rule.
+  regime: Online / streaming regime with a single aggregate signal from a residential
+    household; finite but potentially large event sequences; the DPMM operates in
+    a nonparametric Bayesian regime truncated at K=30 for computational feasibility.
+  invariants: The KL divergence is always non-negative and equals zero only when distributions
+    are identical. The running maximum normalization ensures surprise values are bounded
+    in [0,1]. The patience parameter ρ guarantees that once a truncation point is
+    declared, no subsequent window within ρ steps can retroactively change it.
 failed_attempts:
 - approach: Early stopping on validation loss
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Early stopping monitors a model's loss metric over a validation partition, but the entire
-    available training set is still consumed, and the criterion is tied to specific model parameters rather
-    than providing a data-centric, model-agnostic signal for when data becomes redundant.
+  why_it_failed: Early stopping monitors a model's loss metric over a validation partition,
+    but the entire available training set is still consumed, and the criterion is
+    tied to specific model parameters rather than providing a data-centric, model-agnostic
+    signal for when data becomes redundant.
   span: s:005
 - approach: Dropout and sparsity constraints as overfitting countermeasures
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These countermeasures operate at the level of model parameters or validation partitions,
-    not at the level of the data itself, so they cannot tell a practitioner when the incoming data stream
-    has become redundant or when novel appliance behaviour appears.
+  why_it_failed: These countermeasures operate at the level of model parameters or
+    validation partitions, not at the level of the data itself, so they cannot tell
+    a practitioner when the incoming data stream has become redundant or when novel
+    appliance behaviour appears.
   span: s:014
 - approach: Itti & Baldi Bayesian surprise over a set of possible models
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Their formulation measures surprise over a set of competing models, but NILM requires
-    a formulation restricted to a single fixed model where surprise reflects the data's intrinsic novelty
-    relative to what has already been observed, making the multi-model surprise inapplicable.
+  why_it_failed: Their formulation measures surprise over a set of competing models,
+    but NILM requires a formulation restricted to a single fixed model where surprise
+    reflects the data's intrinsic novelty relative to what has already been observed,
+    making the multi-model surprise inapplicable.
   span: s:013
 - approach: Online GMM-based surprise methods optimizing their own clustering performance
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods optimized their own internal clustering performance rather than using surprise
-    to evaluate whether external downstream models still benefit from additional data, so they could not
-    serve as a model-agnostic data-quality signal.
+  why_it_failed: These methods optimized their own internal clustering performance
+    rather than using surprise to evaluate whether external downstream models still
+    benefit from additional data, so they could not serve as a model-agnostic data-quality
+    signal.
   span: s:015
 operator_interface:
   requires:
-  - A sequential stream of discrete or discretizable observations extractable as steady-state events
-  - A nonparametric mixture model (or equivalent) whose predictive distribution updates with each new
-    observation
-  - A sliding-window parameter w and patience parameter rho to define surprise accumulation horizons
+  - A sequential stream of discrete or discretizable observations extractable as steady-state
+    events
+  - A nonparametric mixture model (or equivalent) whose predictive distribution updates
+    with each new observation
+  - A sliding-window parameter w and patience parameter rho to define surprise accumulation
+    horizons
   produces:
-  - A data truncation index marking the boundary beyond which additional observations are redundant
-  - A normalized surprise signal per window usable as a novelty detector for incoming data streams
+  - A data truncation index marking the boundary beyond which additional observations
+    are redundant
+  - A normalized surprise signal per window usable as a novelty detector for incoming
+    data streams
   conflicts_with:
-  - Systems where observations are non-stationary by design and novelty is the target signal rather than
-    redundancy
-  - Settings where the underlying mixture model cannot approximate the observation distribution (e.g.,
-    highly non-Gaussian steady states)
+  - Systems where observations are non-stationary by design and novelty is the target
+    signal rather than redundancy
+  - Settings where the underlying mixture model cannot approximate the observation
+    distribution (e.g., highly non-Gaussian steady states)
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Measure the KL divergence between a nonparametric Bayesian model''s predictive distribution
-    before and after observing a sliding window of new data, normalize by running maxima, and apply a
-    patience-based threshold to identify a truncation point beyond which additional data is redundant.
+  abstract_form: 'Measure the KL divergence between a nonparametric Bayesian model''s
+    predictive distribution before and after observing a sliding window of new data,
+    normalize by running maxima, and apply a patience-based threshold to identify
+    a truncation point beyond which additional data is redundant.
 
     '
-  before_state: 'A sequential data stream of unknown length with no principled criterion for determining
-    when the stream has provided sufficient information, leading to either underfitting (too little data)
-    or overfitting/redundancy (too much data).
+  before_state: 'A sequential data stream of unknown length with no principled criterion
+    for determining when the stream has provided sufficient information, leading to
+    either underfitting (too little data) or overfitting/redundancy (too much data).
 
     '
-  obstacle: 'Existing stopping criteria (early stopping, dropout, sparsity) operate at the model-parameter
-    or validation-partition level, not at the data level; they cannot detect when the data itself becomes
-    redundant or when genuinely novel observations arrive, and they are model-specific rather than model-agnostic.
+  obstacle: 'Existing stopping criteria (early stopping, dropout, sparsity) operate
+    at the model-parameter or validation-partition level, not at the data level; they
+    cannot detect when the data itself becomes redundant or when genuinely novel observations
+    arrive, and they are model-specific rather than model-agnostic.
 
     '
-  transformation: 'Fit a nonparametric mixture model (Dirichlet Process Mixture) to discretized observations;
-    compute postdictive surprise as KL(p_new || p_old) between predictive distributions before and after
-    each window, and transitional surprise as KL divergence between rows of a Markov transition matrix;
-    normalize both by running maxima and apply a patience parameter rho to return the last exceedance
+  transformation: 'Fit a nonparametric mixture model (Dirichlet Process Mixture) to
+    discretized observations; compute postdictive surprise as KL(p_new || p_old) between
+    predictive distributions before and after each window, and transitional surprise
+    as KL divergence between rows of a Markov transition matrix; normalize both by
+    running maxima and apply a patience parameter rho to return the last exceedance
     as a truncation index.
 
     '
-  invariant_exploited: 'The nonparametric Bayesian predictive distribution concentrates as more observations
-    are drawn from the same distribution—KL divergence between successive predictive distributions converges
-    to zero under stationarity, providing a natural concentration signal for redundancy detection.
+  invariant_exploited: 'The nonparametric Bayesian predictive distribution concentrates
+    as more observations are drawn from the same distribution—KL divergence between
+    successive predictive distributions converges to zero under stationarity, providing
+    a natural concentration signal for redundancy detection.
 
     '
-  cost_paid: 'Variational inference truncation at K=30 components bounds expressiveness; the patience
-    parameter rho is a heuristic; normalization by running maxima retroactively rescales early surprise
-    values; the Gaussian steady-state assumption may not hold for all observation types; transitional
-    surprise captures only Markovian (first-order) dynamics.
+  cost_paid: 'Variational inference truncation at K=30 components bounds expressiveness;
+    the patience parameter rho is a heuristic; normalization by running maxima retroactively
+    rescales early surprise values; the Gaussian steady-state assumption may not hold
+    for all observation types; transitional surprise captures only Markovian (first-order)
+    dynamics.
 
     '
   preconditions:
-  - Observations must be extractable as discrete steady-state events from a sequential stream
-  - A nonparametric mixture model must be applicable to the observation space (unbounded component count
-    via stick-breaking)
-  - The observation distribution must be approximately stationary within each regime for predictive concentration
-    to hold
+  - Observations must be extractable as discrete steady-state events from a sequential
+    stream
+  - A nonparametric mixture model must be applicable to the observation space (unbounded
+    component count via stick-breaking)
+  - The observation distribution must be approximately stationary within each regime
+    for predictive concentration to hold
   failure_modes:
-  - Highly variable or non-Gaussian observation distributions violate the mixture model assumption, producing
-    spurious surprise signals
-  - Non-stationary systems where novelty is the target signal rather than redundancy cause the truncation
-    to fire prematurely
-  - The patience parameter rho is dataset-dependent; a fixed value may be too aggressive (truncating useful
-    data) or too lenient (retaining redundant data)
-  - Running-max normalization means a single outlier surprise event retroactively rescales all prior normalized
-    values, destabilizing the threshold
+  - Highly variable or non-Gaussian observation distributions violate the mixture
+    model assumption, producing spurious surprise signals
+  - Non-stationary systems where novelty is the target signal rather than redundancy
+    cause the truncation to fire prematurely
+  - The patience parameter rho is dataset-dependent; a fixed value may be too aggressive
+    (truncating useful data) or too lenient (retaining redundant data)
+  - Running-max normalization means a single outlier surprise event retroactively
+    rescales all prior normalized values, destabilizing the threshold
 sources:
 - id: ARXIV-2009.07756
-  title: Exploring Bayesian Surprise to Prevent Overfitting and to Predict Model Performance in Non-Intrusive
-    Load Monitoring
+  title: Exploring Bayesian Surprise to Prevent Overfitting and to Predict Model Performance
+    in Non-Intrusive Load Monitoring
   url: https://arxiv.org/abs/2009.07756
 solves:
 - P-exploring-bayesian-surprise-to-prevent-overfitting-and-t
@@ -195,6 +214,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

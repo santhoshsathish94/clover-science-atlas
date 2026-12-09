@@ -12,140 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 4f4f3db9530179734d00e85a60f892591dfa73a0d5eb4dcc59f1bc6c4b4ed81c
-one_sentence_insight: High configurational entropy in multi-principal-element alloys thermodynamically
-  destabilizes intermetallic compounds, enabling temperature-controlled microstructural design impossible
-  in conventional alloys.
-the_trick: Select element palettes filtered by melting temperature, density, and Young's modulus to define
-  three HEA families (LOW-T, MED-T, HI-T), then exploit the large configurational entropy (Sconf ≥ 1.5R)
-  to shift the Gibbs free energy of the solid solution below that of competing intermetallic phases at
-  target temperatures. A three-stage hierarchical screening pipeline—CALPHAD computation, diffusion multiples,
-  and microstructure-gradient libraries—systematically narrows the combinatorial space of ~200,000 equimolar
-  candidates to viable compositions.
-counterfactual: Without the entropy-driven destabilization framework, 40%–60% of intermetallic compounds
-  stable in binary alloys at 1,500 K would remain stable in HEAs, eliminating the ability to control dissolution
-  temperatures for particle strengthening. Engineers would be left with no rational design lever to navigate
-  the vast compositional space, repeating the narrow focus on Co-Cr-Cu-Fe-Mn-Ni systems.
+one_sentence_insight: High configurational entropy in multi-principal-element alloys
+  thermodynamically destabilizes intermetallic compounds, enabling temperature-controlled
+  microstructural design impossible in conventional alloys.
+the_trick: Select element palettes filtered by melting temperature, density, and Young's
+  modulus to define three HEA families (LOW-T, MED-T, HI-T), then exploit the large
+  configurational entropy (Sconf ≥ 1.5R) to shift the Gibbs free energy of the solid
+  solution below that of competing intermetallic phases at target temperatures. A
+  three-stage hierarchical screening pipeline—CALPHAD computation, diffusion multiples,
+  and microstructure-gradient libraries—systematically narrows the combinatorial space
+  of ~200,000 equimolar candidates to viable compositions.
+counterfactual: Without the entropy-driven destabilization framework, 40%–60% of intermetallic
+  compounds stable in binary alloys at 1,500 K would remain stable in HEAs, eliminating
+  the ability to control dissolution temperatures for particle strengthening. Engineers
+  would be left with no rational design lever to navigate the vast compositional space,
+  repeating the narrow focus on Co-Cr-Cu-Fe-Mn-Ni systems.
 enabling_conditions:
-- Configurational entropy Sconf ≥ 1.5R achievable with N ≥ 5 elements at 5–35 at.% each
-- CALPHAD thermodynamic databases providing phase-equilibria predictions for multicomponent systems
-- High-throughput experimental methods (diffusion multiples, materials libraries) to validate computational
-  screening at scale
-- Element palettes pre-filtered by melting temperature, density, and modulus to satisfy family-specific
-  structural targets
+- Configurational entropy Sconf ≥ 1.5R achievable with N ≥ 5 elements at 5–35 at.%
+  each
+- CALPHAD thermodynamic databases providing phase-equilibria predictions for multicomponent
+  systems
+- High-throughput experimental methods (diffusion multiples, materials libraries)
+  to validate computational screening at scale
+- Element palettes pre-filtered by melting temperature, density, and modulus to satisfy
+  family-specific structural targets
 problem_structure:
-  objects: Multi-component metallic alloys defined by element palettes drawn from the periodic table,
-    intermetallic compound phases with formation enthalpies and entropies, and solid-solution phases characterized
-    by crystal structure (fcc, bcc, hcp).
-  unknown: The set of element combinations and processing conditions that yield a target microstructure
-    (single-phase solid solution or controlled two-phase) with specified strength, ductility, and thermal
-    stability at a given use temperature.
-  constraints: Each element concentration must be 5–35 at.%; at least five elements required (N ≥ 5);
-    configurational entropy must satisfy Sconf ≥ 1.5R; family-specific bounds on melting temperature,
-    density, and Young's modulus must be met simultaneously.
-  objective: Identify HEA compositions whose solid-solution Gibbs free energy is lower than competing
-    intermetallic phases at the target operating temperature, maximizing the temperature window for single-phase
-    stability or controlling second-phase dissolution for precipitation strengthening.
-  regime: Equimolar or near-equimolar multi-principal-element compositions at temperatures from 300 K
-    to above 1,500 K, spanning low-temperature (≤150 °C) to high-temperature (≥1,100 °C) structural applications.
-  invariants: Configurational entropy Sconf = R ln(N) for equimolar N-component systems; total atomic
-    fraction sums to unity; element identities and crystal structures of constituent phases are conserved
-    under thermal equilibrium.
+  objects: Multi-component metallic alloys defined by element palettes drawn from
+    the periodic table, intermetallic compound phases with formation enthalpies and
+    entropies, and solid-solution phases characterized by crystal structure (fcc,
+    bcc, hcp).
+  unknown: The set of element combinations and processing conditions that yield a
+    target microstructure (single-phase solid solution or controlled two-phase) with
+    specified strength, ductility, and thermal stability at a given use temperature.
+  constraints: Each element concentration must be 5–35 at.%; at least five elements
+    required (N ≥ 5); configurational entropy must satisfy Sconf ≥ 1.5R; family-specific
+    bounds on melting temperature, density, and Young's modulus must be met simultaneously.
+  objective: Identify HEA compositions whose solid-solution Gibbs free energy is lower
+    than competing intermetallic phases at the target operating temperature, maximizing
+    the temperature window for single-phase stability or controlling second-phase
+    dissolution for precipitation strengthening.
+  regime: Equimolar or near-equimolar multi-principal-element compositions at temperatures
+    from 300 K to above 1,500 K, spanning low-temperature (≤150 °C) to high-temperature
+    (≥1,100 °C) structural applications.
+  invariants: Configurational entropy Sconf = R ln(N) for equimolar N-component systems;
+    total atomic fraction sums to unity; element identities and crystal structures
+    of constituent phases are conserved under thermal equilibrium.
 failed_attempts:
-- approach: Narrow element palette focused on Co, Cr, Cu, Fe, Mn, and Ni (extending austenitic stainless
-    steels)
+- approach: Narrow element palette focused on Co, Cr, Cu, Fe, Mn, and Ni (extending
+    austenitic stainless steels)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Early HEA research fixated on a handful of familiar elements despite the vast compositional
-    space of nearly 200,000 equimolar combinations, leaving most of the design space unexplored and failing
-    to systematically target structural property requirements.
+  why_it_failed: Early HEA research fixated on a handful of familiar elements despite
+    the vast compositional space of nearly 200,000 equimolar combinations, leaving
+    most of the design space unexplored and failing to systematically target structural
+    property requirements.
   span: s:014
 - approach: Reliance on configurational entropy alone to guarantee intermetallic suppression
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Configurational entropy only increases the probability of intermetallic destabilization
-    rather than guaranteeing it; without quantitative prediction of which compounds dissolve at which
-    temperatures, engineers cannot control the dissolution temperature of strengthening phases.
+  why_it_failed: Configurational entropy only increases the probability of intermetallic
+    destabilization rather than guaranteeing it; without quantitative prediction of
+    which compounds dissolve at which temperatures, engineers cannot control the dissolution
+    temperature of strengthening phases.
   span: s:008
-- approach: Uncorrected CALPHAD thermodynamic database predictions for multicomponent HEA phase equilibria
+- approach: Uncorrected CALPHAD thermodynamic database predictions for multicomponent
+    HEA phase equilibria
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: CALPHAD predictions showed systematic disagreement with experimental observations regarding
-    the number of phases, their volume fractions, and their compositions, indicating that thermodynamic
-    databases lacked the accuracy needed for reliable HEA design.
+  why_it_failed: CALPHAD predictions showed systematic disagreement with experimental
+    observations regarding the number of phases, their volume fractions, and their
+    compositions, indicating that thermodynamic databases lacked the accuracy needed
+    for reliable HEA design.
   span: s:022
 operator_interface:
   requires:
-  - A discrete palette of N >= 5 components with known pairwise interaction energies and melting temperatures
-  - A target property threshold (temperature, density, modulus) defining admissible design space
+  - A discrete palette of N >= 5 components with known pairwise interaction energies
+    and melting temperatures
+  - A target property threshold (temperature, density, modulus) defining admissible
+    design space
   - Thermodynamic database or interaction parameters sufficient for Gibbs energy estimation
   produces:
-  - A ranked candidate set of compositions predicted to form single-phase solid solutions or controlled
-    multi-phase microstructures at target temperatures
-  - A temperature-resolved stability map indicating which pairwise compounds are destabilized vs. stable
+  - A ranked candidate set of compositions predicted to form single-phase solid solutions
+    or controlled multi-phase microstructures at target temperatures
+  - A temperature-resolved stability map indicating which pairwise compounds are destabilized
+    vs. stable
   conflicts_with:
-  - Compounds whose formation Gibbs energy is more negative than approximately -15 kJ/mol remain stable
-    regardless of entropy contribution
-  - Thermodynamic databases with insufficient binary/ternary interaction parameters yield unreliable phase
-    predictions
+  - Compounds whose formation Gibbs energy is more negative than approximately -15
+    kJ/mol remain stable regardless of entropy contribution
+  - Thermodynamic databases with insufficient binary/ternary interaction parameters
+    yield unreliable phase predictions
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Increase the entropy term in a free-energy expression by expanding the number of equimolar
-    components, thereby raising the free-energy floor of the mixed state above that of ordered compound
-    states for a probabilistic fraction of pairwise interactions, then screen the enlarged design space
-    via hierarchical multi-stage filtering.
+  abstract_form: 'Increase the entropy term in a free-energy expression by expanding
+    the number of equimolar components, thereby raising the free-energy floor of the
+    mixed state above that of ordered compound states for a probabilistic fraction
+    of pairwise interactions, then screen the enlarged design space via hierarchical
+    multi-stage filtering.
 
     '
-  before_state: 'A design space of N >= 5 components with combinatorially vast compositions (O(N^5) candidates),
-    where ordered phases (analogous to intermetallics) are thermodynamically favored over the disordered
-    mixed state for most pairwise sub-combinations, making the stable-phase landscape unpredictable and
-    the search space intractable.
+  before_state: 'A design space of N >= 5 components with combinatorially vast compositions
+    (O(N^5) candidates), where ordered phases (analogous to intermetallics) are thermodynamically
+    favored over the disordered mixed state for most pairwise sub-combinations, making
+    the stable-phase landscape unpredictable and the search space intractable.
 
     '
-  obstacle: 'The configurational entropy of mixing scales as R·ln(N) and is insufficient to destabilize
-    all ordered phases; for strongly bound pairs (|ΔG_compound| >> T·R·ln(N)) the ordered state remains
-    lower in free energy, so entropy alone cannot guarantee single-phase formation, and brute-force enumeration
-    of the compositional space is computationally and experimentally prohibitive.
+  obstacle: 'The configurational entropy of mixing scales as R·ln(N) and is insufficient
+    to destabilize all ordered phases; for strongly bound pairs (|ΔG_compound| >>
+    T·R·ln(N)) the ordered state remains lower in free energy, so entropy alone cannot
+    guarantee single-phase formation, and brute-force enumeration of the compositional
+    space is computationally and experimentally prohibitive.
 
     '
-  transformation: '(1) Compute Sconf = R·ln(N) for equimolar N-component mixtures and compare ΔG_HEA =
-    ΔH_mix − T·Sconf against ΔG_compound for each pairwise sub-system at target temperatures. (2) Filter
-    element palettes by scalar property thresholds (melting temperature, density, modulus) to define admissible
-    sub-spaces. (3) Apply a 3-stage hierarchical screen: Stage 0 (computational thermodynamic equilibrium
-    calculation) prunes infeasible compositions; Stage 1 (diffusion-multiplex experiments) maps phase
-    boundaries across composition gradients; Stage 2 (microstructure-gradient libraries) optimizes processing-structure-property
-    relations on surviving candidates.
+  transformation: '(1) Compute Sconf = R·ln(N) for equimolar N-component mixtures
+    and compare ΔG_HEA = ΔH_mix − T·Sconf against ΔG_compound for each pairwise sub-system
+    at target temperatures. (2) Filter element palettes by scalar property thresholds
+    (melting temperature, density, modulus) to define admissible sub-spaces. (3) Apply
+    a 3-stage hierarchical screen: Stage 0 (computational thermodynamic equilibrium
+    calculation) prunes infeasible compositions; Stage 1 (diffusion-multiplex experiments)
+    maps phase boundaries across composition gradients; Stage 2 (microstructure-gradient
+    libraries) optimizes processing-structure-property relations on surviving candidates.
 
     '
-  invariant_exploited: 'The logarithmic scaling of configurational entropy with component count N provides
-    a systematic free-energy offset (−T·R·ln(N)) that shifts the stability boundary of the disordered
-    state relative to ordered states; this offset is uniform across all sub-combinations, so compounds
-    with formation energies near zero are preferentially destabilized while strongly bound compounds are
-    preserved—a concentration-of-measure effect over the compound-energy distribution.
+  invariant_exploited: 'The logarithmic scaling of configurational entropy with component
+    count N provides a systematic free-energy offset (−T·R·ln(N)) that shifts the
+    stability boundary of the disordered state relative to ordered states; this offset
+    is uniform across all sub-combinations, so compounds with formation energies near
+    zero are preferentially destabilized while strongly bound compounds are preserved—a
+    concentration-of-measure effect over the compound-energy distribution.
 
     '
-  cost_paid: '(1) Only ~10–15% of ordered phases are destabilized at 300 K and ~40–60% at 1,500 K; compounds
-    with ΔG more negative than ≈ −15 kJ/mol survive at all temperatures, so the operator cannot universally
-    eliminate ordered phases. (2) CALPHAD predictions show quantitative disagreement with observations
-    (phase fractions, compositions), requiring iterative database refinement. (3) The 3-stage screening
-    pipeline demands fabrication and characterization of diffusion multiples and materials libraries,
-    which is experimentally expensive. (4) As-cast samples from Stage 1/2 typically require post-processing
-    (forging, rolling) before mechanical properties are meaningful.
+  cost_paid: '(1) Only ~10–15% of ordered phases are destabilized at 300 K and ~40–60%
+    at 1,500 K; compounds with ΔG more negative than ≈ −15 kJ/mol survive at all temperatures,
+    so the operator cannot universally eliminate ordered phases. (2) CALPHAD predictions
+    show quantitative disagreement with observations (phase fractions, compositions),
+    requiring iterative database refinement. (3) The 3-stage screening pipeline demands
+    fabrication and characterization of diffusion multiples and materials libraries,
+    which is experimentally expensive. (4) As-cast samples from Stage 1/2 typically
+    require post-processing (forging, rolling) before mechanical properties are meaningful.
 
     '
   preconditions:
-  - At least N >= 5 components selected from a palette satisfying scalar property thresholds for the target
-    application regime
-  - Pairwise (or at minimum binary/ternary) thermodynamic interaction parameters available for free-energy
-    estimation
-  - Target operating temperature known to evaluate the entropy-vs-enthalpy competition at the relevant
-    T
+  - At least N >= 5 components selected from a palette satisfying scalar property
+    thresholds for the target application regime
+  - Pairwise (or at minimum binary/ternary) thermodynamic interaction parameters available
+    for free-energy estimation
+  - Target operating temperature known to evaluate the entropy-vs-enthalpy competition
+    at the relevant T
   failure_modes:
-  - Ordered phases with formation Gibbs energy more negative than ≈ −15 kJ/mol are not destabilized even
-    at 1,500 K, limiting the operator's reach for strongly bound sub-systems
-  - Inaccurate or incomplete thermodynamic databases produce false-positive phase predictions, propagating
-    errors through all downstream screening stages
-  - As-cast microstructures with casting defects invalidate mechanical property measurements unless post-processing
-    is applied, creating a gap between thermodynamic prediction and functional performance
+  - Ordered phases with formation Gibbs energy more negative than ≈ −15 kJ/mol are
+    not destabilized even at 1,500 K, limiting the operator's reach for strongly bound
+    sub-systems
+  - Inaccurate or incomplete thermodynamic databases produce false-positive phase
+    predictions, propagating errors through all downstream screening stages
+  - As-cast microstructures with casting defects invalidate mechanical property measurements
+    unless post-processing is applied, creating a gap between thermodynamic prediction
+    and functional performance
 sources:
 - id: W1975568151
   title: Exploration and Development of High Entropy Alloys for Structural Applications
@@ -191,6 +212,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

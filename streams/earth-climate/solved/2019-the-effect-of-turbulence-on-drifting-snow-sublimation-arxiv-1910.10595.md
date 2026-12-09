@@ -12,114 +12,134 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: c2ac8e31596eb10d0a569836ecb9f65538afccffd3f3287ec5b1ccc76921ef17
-one_sentence_insight: Near-surface snow sublimation dominates total drifting-snow sublimation because
-  enormous particle concentration overwhelms a humidity deficit of less than one percent.
-the_trick: The LES model explicitly resolves turbulent eddies larger than the grid scale, which carries
-  moisture upward from the near-surface layer and creates a slight humidity deficit (< 1% below saturation)
-  that permits sublimation there. This turbulent moisture transport couples with the exponentially decaying
-  particle concentration profile so that even a tiny humidity deficit near the surface produces large
-  sublimation rates due to the massive particle density at low altitudes.
-counterfactual: Without turbulent moisture transport, the near-surface air remains fully saturated and
-  sublimation there simply does not occur, as confirmed by test simulations with moisture transportation
-  turned off. The dominant near-surface sublimation contribution would be entirely missed.
+one_sentence_insight: Near-surface snow sublimation dominates total drifting-snow
+  sublimation because enormous particle concentration overwhelms a humidity deficit
+  of less than one percent.
+the_trick: The LES model explicitly resolves turbulent eddies larger than the grid
+  scale, which carries moisture upward from the near-surface layer and creates a slight
+  humidity deficit (< 1% below saturation) that permits sublimation there. This turbulent
+  moisture transport couples with the exponentially decaying particle concentration
+  profile so that even a tiny humidity deficit near the surface produces large sublimation
+  rates due to the massive particle density at low altitudes.
+counterfactual: Without turbulent moisture transport, the near-surface air remains
+  fully saturated and sublimation there simply does not occur, as confirmed by test
+  simulations with moisture transportation turned off. The dominant near-surface sublimation
+  contribution would be entirely missed.
 enabling_conditions:
-- LES framework (ARPS) that resolves turbulent eddies above grid scale rather than relying on a simple
-  diffusion equation
-- Lagrangian particle tracking coupled to wind field and thermodynamic feedback via source terms in diffusion
-  equations
-- Grain-scale-dependent splash function derived from first physical principles to sustain steady-state
-  particle concentration
-- Validation against wind-tunnel measurements confirming simulated flux and humidity profiles match observations
+- LES framework (ARPS) that resolves turbulent eddies above grid scale rather than
+  relying on a simple diffusion equation
+- Lagrangian particle tracking coupled to wind field and thermodynamic feedback via
+  source terms in diffusion equations
+- Grain-scale-dependent splash function derived from first physical principles to
+  sustain steady-state particle concentration
+- Validation against wind-tunnel measurements confirming simulated flux and humidity
+  profiles match observations
 problem_structure:
-  objects: Drifting snow particles (Lagrangian tracers), turbulent wind field, air temperature and moisture
-    (humidity) profiles, grain-bed splash function, and sublimation rate formula for ice crystals.
-  unknown: Vertical partitioning of total drifting-snow sublimation rate — specifically, how much sublimation
-    occurs in the near-surface saltation layer versus higher altitudes.
-  constraints: Near-surface humidity is nearly saturated (RH > 99%), particle concentration decays exponentially
-    with height, steady state requires vapor production to balance turbulent diffusion, and the result
-    is independent of the initial humidity profile.
-  objective: Quantify the fraction of total sublimation attributable to the near-surface saltation layer
-    and identify the physical mechanism enabling it.
-  regime: Turbulent boundary layer over snow-covered surfaces in cold, windy polar or alpine environments;
-    both wind-tunnel (2×1×1 m) and field-scale (10×5×16 m) configurations.
-  invariants: Steady-state water vapor production balances turbulent diffusion; sublimation partitioning
-    is robust to modest changes in snow mass density; splash entrainment dominates over aerodynamic entrainment
-    in steady state.
+  objects: Drifting snow particles (Lagrangian tracers), turbulent wind field, air
+    temperature and moisture (humidity) profiles, grain-bed splash function, and sublimation
+    rate formula for ice crystals.
+  unknown: Vertical partitioning of total drifting-snow sublimation rate — specifically,
+    how much sublimation occurs in the near-surface saltation layer versus higher
+    altitudes.
+  constraints: Near-surface humidity is nearly saturated (RH > 99%), particle concentration
+    decays exponentially with height, steady state requires vapor production to balance
+    turbulent diffusion, and the result is independent of the initial humidity profile.
+  objective: Quantify the fraction of total sublimation attributable to the near-surface
+    saltation layer and identify the physical mechanism enabling it.
+  regime: Turbulent boundary layer over snow-covered surfaces in cold, windy polar
+    or alpine environments; both wind-tunnel (2×1×1 m) and field-scale (10×5×16 m)
+    configurations.
+  invariants: Steady-state water vapor production balances turbulent diffusion; sublimation
+    partitioning is robust to modest changes in snow mass density; splash entrainment
+    dominates over aerodynamic entrainment in steady state.
 failed_attempts:
-- approach: Simple diffusion equation models that did not resolve actual turbulent eddies for moisture
-    transport
+- approach: Simple diffusion equation models that did not resolve actual turbulent
+    eddies for moisture transport
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These models treated moisture diffusion through a simple diffusion equation rather than
-    resolving turbulent eddies, so they could not capture the subtle near-surface humidity gradients created
-    by turbulent mixing, leading to the assumption that near-surface air was fully saturated and sublimation
-    there was negligible.
+  why_it_failed: These models treated moisture diffusion through a simple diffusion
+    equation rather than resolving turbulent eddies, so they could not capture the
+    subtle near-surface humidity gradients created by turbulent mixing, leading to
+    the assumption that near-surface air was fully saturated and sublimation there
+    was negligible.
   span: s:016
-- approach: Widespread belief based on measurements that a nearly saturated near-surface layer makes sublimation
-    ignorable
+- approach: Widespread belief based on measurements that a nearly saturated near-surface
+    layer makes sublimation ignorable
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Numerous measurements and model predictions showed a nearly saturated layer near the
-    surface, leading to the widespread belief that sublimation within it could be ignored, but the counter-intuitive
-    coupling between high particle concentration and slight humidity deficits had never been quantified.
+  why_it_failed: Numerous measurements and model predictions showed a nearly saturated
+    layer near the surface, leading to the widespread belief that sublimation within
+    it could be ignored, but the counter-intuitive coupling between high particle
+    concentration and slight humidity deficits had never been quantified.
   span: s:020
 operator_interface:
   requires:
-  - A spatially resolved turbulent flow field capable of resolving eddies above grid scale
+  - A spatially resolved turbulent flow field capable of resolving eddies above grid
+    scale
   - A concentration field with steep exponential decay from a boundary source
   - A thermodynamic closure linking humidity deficit to phase-change rate
   produces:
-  - Height-resolved partitioning of phase-change rate between near-boundary and elevated layers
+  - Height-resolved partitioning of phase-change rate between near-boundary and elevated
+    layers
   - Steady-state humidity and temperature profiles coupled to particle concentration
   conflicts_with:
-  - Grid resolution too coarse to resolve subgrid moisture gradients (deficit remains artificially zero)
+  - Grid resolution too coarse to resolve subgrid moisture gradients (deficit remains
+    artificially zero)
   - Particle concentration profile not steeply decaying (near-boundary dominance vanishes)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Resolve a sub-grid-scale transport process that a coarse model cannot capture by explicitly
-    simulating the fine-scale turbulent mixing, then integrate the resolved fine-scale fluxes across all
-    scales to obtain a corrected aggregate rate that was previously attributed to a single dominant layer.
+  abstract_form: 'Resolve a sub-grid-scale transport process that a coarse model cannot
+    capture by explicitly simulating the fine-scale turbulent mixing, then integrate
+    the resolved fine-scale fluxes across all scales to obtain a corrected aggregate
+    rate that was previously attributed to a single dominant layer.
 
     '
-  before_state: 'A coupled multi-component system (particles, flow field, thermodynamic fields) where
-    one component''s near-boundary concentration decays exponentially with distance from the boundary,
-    and a competing component''s driving potential (humidity deficit) is assumed uniform and saturated
-    at the boundary, yielding zero net flux there.
+  before_state: 'A coupled multi-component system (particles, flow field, thermodynamic
+    fields) where one component''s near-boundary concentration decays exponentially
+    with distance from the boundary, and a competing component''s driving potential
+    (humidity deficit) is assumed uniform and saturated at the boundary, yielding
+    zero net flux there.
 
     '
-  obstacle: 'The coarse-scale model enforces a saturation constraint at the boundary, making the driving
-    potential identically zero in the region of highest concentration; the product of a near-zero potential
-    and a large concentration is incorrectly treated as negligible, hiding the dominant contribution.
+  obstacle: 'The coarse-scale model enforces a saturation constraint at the boundary,
+    making the driving potential identically zero in the region of highest concentration;
+    the product of a near-zero potential and a large concentration is incorrectly
+    treated as negligible, hiding the dominant contribution.
 
     '
-  transformation: 'Replace the coarse diffusion closure with an explicit fine-scale turbulent transport
-    model that resolves eddies larger than the grid scale, allowing moisture to be mixed vertically from
-    lower to higher elevations; this creates a small but nonzero potential deficit at the boundary where
-    concentration is maximal, and the product of the small deficit and large concentration dominates the
-    vertically integrated rate.
+  transformation: 'Replace the coarse diffusion closure with an explicit fine-scale
+    turbulent transport model that resolves eddies larger than the grid scale, allowing
+    moisture to be mixed vertically from lower to higher elevations; this creates
+    a small but nonzero potential deficit at the boundary where concentration is maximal,
+    and the product of the small deficit and large concentration dominates the vertically
+    integrated rate.
 
     '
-  invariant_exploited: 'Exponential decay of concentration with height: even a sub-percent driving-potential
-    deficit at the boundary, multiplied by orders-of-magnitude higher concentration there, overwhelms
-    larger deficits at heights where concentration has decayed by many orders of magnitude.
+  invariant_exploited: 'Exponential decay of concentration with height: even a sub-percent
+    driving-potential deficit at the boundary, multiplied by orders-of-magnitude higher
+    concentration there, overwhelms larger deficits at heights where concentration
+    has decayed by many orders of magnitude.
 
     '
-  cost_paid: 'Computational cost of resolving turbulent eddies at grid scale (LES) rather than using a
-    simple parameterized diffusion equation; additionally, the absolute rates depend on splash-function
-    parameters and grid resolution, introducing sensitivity to sub-model choices.
+  cost_paid: 'Computational cost of resolving turbulent eddies at grid scale (LES)
+    rather than using a simple parameterized diffusion equation; additionally, the
+    absolute rates depend on splash-function parameters and grid resolution, introducing
+    sensitivity to sub-model choices.
 
     '
   preconditions:
   - A spatially resolved turbulent flow field (not a bulk-parameterized one)
-  - A particle or tracer concentration field with steep exponential decay from a boundary source
-  - A thermodynamic or chemical closure that converts a small potential deficit into a nonzero rate
+  - A particle or tracer concentration field with steep exponential decay from a boundary
+    source
+  - A thermodynamic or chemical closure that converts a small potential deficit into
+    a nonzero rate
   failure_modes:
-  - Grid resolution too coarse to resolve the subgrid moisture gradients, leaving the boundary artificially
-    saturated and the dominant contribution invisible
-  - Concentration profile not steeply decaying (e.g., well-mixed), so near-boundary dominance vanishes
-    and the fine-scale correction is negligible
-  - Validation data cover only the region above the dominant layer, leaving the corrected near-boundary
-    rates unverifiable
+  - Grid resolution too coarse to resolve the subgrid moisture gradients, leaving
+    the boundary artificially saturated and the dominant contribution invisible
+  - Concentration profile not steeply decaying (e.g., well-mixed), so near-boundary
+    dominance vanishes and the fine-scale correction is negligible
+  - Validation data cover only the region above the dominant layer, leaving the corrected
+    near-boundary rates unverifiable
 sources:
 - id: ARXIV-1910.10595
   title: The effect of turbulence on drifting snow sublimation
@@ -166,6 +186,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

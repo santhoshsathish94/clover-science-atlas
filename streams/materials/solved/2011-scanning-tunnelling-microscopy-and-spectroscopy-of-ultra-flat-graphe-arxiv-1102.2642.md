@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1102.2642
 kind: solved_problem
-title: Scanning tunnelling microscopy and spectroscopy of ultra-flat graphene on hexagonal boron nitride
+title: Scanning tunnelling microscopy and spectroscopy of ultra-flat graphene on hexagonal
+  boron nitride
 year: 2011
 streams:
 - materials
@@ -12,147 +13,166 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6ba439f5f2d18ce835c72881dcb3afcb811a7496795428891787c9b07368a494
-one_sentence_insight: Placing graphene on hexagonal boron nitride suppresses charge fluctuations by over
-  100×, making the Dirac point accessible to local scanning tunneling spectroscopy for the first time.
-the_trick: The 1.8% lattice mismatch and arbitrary relative rotation angle between graphene and hBN destroy
-  any commensurate sublattice-symmetry-breaking alignment, so the predicted 50 meV band gap collapses
-  below 10⁻⁶ eV and graphene stays gapless. Combined with hBN's crystalline flatness (height roughness
-  30 pm vs 225 pm on SiO₂), this yields a charge-disorder environment quiet enough for nanoscale Dirac-point
+one_sentence_insight: Placing graphene on hexagonal boron nitride suppresses charge
+  fluctuations by over 100×, making the Dirac point accessible to local scanning tunneling
+  spectroscopy for the first time.
+the_trick: The 1.8% lattice mismatch and arbitrary relative rotation angle between
+  graphene and hBN destroy any commensurate sublattice-symmetry-breaking alignment,
+  so the predicted 50 meV band gap collapses below 10⁻⁶ eV and graphene stays gapless.
+  Combined with hBN's crystalline flatness (height roughness 30 pm vs 225 pm on SiO₂),
+  this yields a charge-disorder environment quiet enough for nanoscale Dirac-point
   spectroscopy.
-counterfactual: Without the lattice mismatch and rotational misalignment, a commensurate alignment would
-  lock carbon atoms into a fixed sublattice registry with boron or nitrogen, opening a gap of order 50
-  meV and destroying the linear Dirac dispersion. Even with a gapless graphene layer, a SiO₂ substrate's
-  100× larger charge-fluctuation density would still produce electron-hole puddles that completely mask
-  the charge neutrality point at the nanoscale.
+counterfactual: Without the lattice mismatch and rotational misalignment, a commensurate
+  alignment would lock carbon atoms into a fixed sublattice registry with boron or
+  nitrogen, opening a gap of order 50 meV and destroying the linear Dirac dispersion.
+  Even with a gapless graphene layer, a SiO₂ substrate's 100× larger charge-fluctuation
+  density would still produce electron-hole puddles that completely mask the charge
+  neutrality point at the nanoscale.
 enabling_conditions:
-- hBN is crystalline and atomically flat, reducing surface roughness by a factor of 7.5 compared to amorphous
-  SiO₂
-- The 1.8% lattice mismatch plus arbitrary twist angle between graphene and hBN lattices guarantees incommensurability,
-  preventing sublattice-symmetry-breaking gap opening
-- Low-temperature (4.5 K) ultrahigh-vacuum (≤10⁻¹¹ mbar) STM environment eliminates contamination and
-  thermal broadening
-- Mechanical exfoliation produces thin, flat few-layer hBN flakes suitable for graphene transfer via PMMA
-  carrier
+- hBN is crystalline and atomically flat, reducing surface roughness by a factor of
+  7.5 compared to amorphous SiO₂
+- The 1.8% lattice mismatch plus arbitrary twist angle between graphene and hBN lattices
+  guarantees incommensurability, preventing sublattice-symmetry-breaking gap opening
+- Low-temperature (4.5 K) ultrahigh-vacuum (≤10⁻¹¹ mbar) STM environment eliminates
+  contamination and thermal broadening
+- Mechanical exfoliation produces thin, flat few-layer hBN flakes suitable for graphene
+  transfer via PMMA carrier
 problem_structure:
-  objects: A two-dimensional crystalline carbon lattice (graphene) placed in van der Waals contact with
-    an insulating crystalline boron nitride substrate, forming a Moiré superlattice characterized by lattice
-    mismatch and relative rotation angle.
-  unknown: The local electronic density of states near the Dirac point as a function of energy and position,
-    specifically whether the charge neutrality point is spatially resolvable and what the local Fermi
-    velocity is.
-  constraints: Graphene's sublattice symmetry must remain unbroken (no commensurate registry with substrate);
-    the interlayer potential must not open a gap; charge inhomogeneity must be low enough that Dirac-point
-    energy fluctuations are smaller than the energy resolution of the measurement.
-  objective: Demonstrate that the Dirac point is spatially accessible via scanning tunneling spectroscopy
-    by showing that Dirac-point energy fluctuations are reduced to a few meV and that the dI/dV curve
-    is nearly linear with a clear minimum at charge neutrality.
-  regime: Low-energy, near-charge-neutrality regime of a 2D massless Dirac fermion system on an atomically
-    flat insulating substrate at cryogenic temperature (4.5 K) in ultrahigh vacuum.
-  invariants: Graphene's linear energy-momentum dispersion (Dirac cone) is preserved; the Fermi velocity
-    remains approximately constant (v_F ≈ 10⁶ m/s); sublattice symmetry of the graphene honeycomb lattice
-    is maintained regardless of Moiré superlattice formation.
+  objects: A two-dimensional crystalline carbon lattice (graphene) placed in van der
+    Waals contact with an insulating crystalline boron nitride substrate, forming
+    a Moiré superlattice characterized by lattice mismatch and relative rotation angle.
+  unknown: The local electronic density of states near the Dirac point as a function
+    of energy and position, specifically whether the charge neutrality point is spatially
+    resolvable and what the local Fermi velocity is.
+  constraints: Graphene's sublattice symmetry must remain unbroken (no commensurate
+    registry with substrate); the interlayer potential must not open a gap; charge
+    inhomogeneity must be low enough that Dirac-point energy fluctuations are smaller
+    than the energy resolution of the measurement.
+  objective: Demonstrate that the Dirac point is spatially accessible via scanning
+    tunneling spectroscopy by showing that Dirac-point energy fluctuations are reduced
+    to a few meV and that the dI/dV curve is nearly linear with a clear minimum at
+    charge neutrality.
+  regime: Low-energy, near-charge-neutrality regime of a 2D massless Dirac fermion
+    system on an atomically flat insulating substrate at cryogenic temperature (4.5
+    K) in ultrahigh vacuum.
+  invariants: Graphene's linear energy-momentum dispersion (Dirac cone) is preserved;
+    the Fermi velocity remains approximately constant (v_F ≈ 10⁶ m/s); sublattice
+    symmetry of the graphene honeycomb lattice is maintained regardless of Moiré superlattice
+    formation.
 failed_attempts:
 - approach: Freely suspended graphene in air
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Suspended graphene yields drastically improved mobility and enabled observation of the
-    fractional quantum Hall effect, but the suspended membrane is incompatible with the tip-surface proximity
-    required for STM tunneling spectroscopy, making local electronic properties unmeasurable.
+  why_it_failed: Suspended graphene yields drastically improved mobility and enabled
+    observation of the fractional quantum Hall effect, but the suspended membrane
+    is incompatible with the tip-surface proximity required for STM tunneling spectroscopy,
+    making local electronic properties unmeasurable.
   span: s:003
 - approach: Graphene on conventional SiO₂ substrates
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Impurity-induced charge traps on amorphous SiO₂ cause graphene to electronically break
-    up into electron-hole puddles with a Dirac-point energy standard deviation of 55.6 meV, completely
-    masking the charge neutrality point at the nanoscale and preventing any local spectroscopic access
-    to the Dirac point.
+  why_it_failed: Impurity-induced charge traps on amorphous SiO₂ cause graphene to
+    electronically break up into electron-hole puddles with a Dirac-point energy standard
+    deviation of 55.6 meV, completely masking the charge neutrality point at the nanoscale
+    and preventing any local spectroscopic access to the Dirac point.
   span: s:003
 - approach: Theoretical prediction that graphene on hBN would open a 50 meV band gap
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Earlier calculations predicted a 50 meV gap from sublattice-symmetry breaking but neglected
-    both the 1.8% lattice mismatch and the arbitrary relative rotation angle between graphene and hBN,
-    which together destroy any commensurate alignment and suppress the gap to below 10⁻⁶ eV.
+  why_it_failed: Earlier calculations predicted a 50 meV gap from sublattice-symmetry
+    breaking but neglected both the 1.8% lattice mismatch and the arbitrary relative
+    rotation angle between graphene and hBN, which together destroy any commensurate
+    alignment and suppress the gap to below 10⁻⁶ eV.
   span: s:010
 operator_interface:
   requires:
-  - A crystalline insulating substrate whose lattice is incommensurate with the active layer (lattice
-    mismatch > 0 or relative rotation angle ≠ 0)
-  - The active layer must be conformally transferable onto the substrate without introducing new defect
-    states
-  - A local probe (e.g., tunneling tip) capable of resolving electronic structure at sub-nanometer proximity
+  - A crystalline insulating substrate whose lattice is incommensurate with the active
+    layer (lattice mismatch > 0 or relative rotation angle ≠ 0)
+  - The active layer must be conformally transferable onto the substrate without introducing
+    new defect states
+  - A local probe (e.g., tunneling tip) capable of resolving electronic structure
+    at sub-nanometer proximity
   produces:
-  - An atomically flat interface with charge-fluctuation density reduced by >2 orders of magnitude relative
-    to amorphous substrates
-  - Access to the charge-neutrality (Dirac) point via spatially resolved local spectroscopy with meV-scale
-    energy resolution
-  - Preservation of the intrinsic gapless linear dispersion of the active layer despite intimate substrate
-    contact
+  - An atomically flat interface with charge-fluctuation density reduced by >2 orders
+    of magnitude relative to amorphous substrates
+  - Access to the charge-neutrality (Dirac) point via spatially resolved local spectroscopy
+    with meV-scale energy resolution
+  - Preservation of the intrinsic gapless linear dispersion of the active layer despite
+    intimate substrate contact
   conflicts_with:
   - If the two lattices become commensurate (zero mismatch and zero rotation), sublattice-symmetry-breaking
     re-emerges and a finite gap opens
-  - If residual Moiré modulation is too strong (large mismatch or specific alignment), local electronic
-    properties become spatially inhomogeneous at the Moiré scale
+  - If residual Moiré modulation is too strong (large mismatch or specific alignment),
+    local electronic properties become spatially inhomogeneous at the Moiré scale
 operator_card:
   operator_class: symmetry_annihilation
-  abstract_form: 'Superimposing two periodic structures with deliberate incommensurability (mismatch and/or
-    rotation) causes any local symmetry-breaking potential to average to zero over each unit cell of the
-    active layer, annihilating the gap-opening interaction while preserving the intrinsic dispersion.
+  abstract_form: 'Superimposing two periodic structures with deliberate incommensurability
+    (mismatch and/or rotation) causes any local symmetry-breaking potential to average
+    to zero over each unit cell of the active layer, annihilating the gap-opening
+    interaction while preserving the intrinsic dispersion.
 
     '
-  before_state: 'A gapless 2D active layer in intimate contact with a substrate, where the substrate''s
-    charge disorder creates spatially fluctuating electron-hole puddles that mask the charge-neutrality
-    point at the nanoscale, and where naive commensurate stacking would additionally open a symmetry-breaking
-    gap.
+  before_state: 'A gapless 2D active layer in intimate contact with a substrate, where
+    the substrate''s charge disorder creates spatially fluctuating electron-hole puddles
+    that mask the charge-neutrality point at the nanoscale, and where naive commensurate
+    stacking would additionally open a symmetry-breaking gap.
 
     '
-  obstacle: 'Two coupled obstructions: (1) amorphous substrate roughness and charge traps induce nanoscale
-    potential fluctuations (σ ~ 55 meV) that prevent access to the charge-neutrality point; (2) any commensurate
-    registry between the two lattices locks sublattice sites into inequivalent environments, breaking
-    the symmetry that protects the gapless dispersion and opening a finite gap.
+  obstacle: 'Two coupled obstructions: (1) amorphous substrate roughness and charge
+    traps induce nanoscale potential fluctuations (σ ~ 55 meV) that prevent access
+    to the charge-neutrality point; (2) any commensurate registry between the two
+    lattices locks sublattice sites into inequivalent environments, breaking the symmetry
+    that protects the gapless dispersion and opening a finite gap.
 
     '
-  transformation: 'Replace the amorphous substrate with a crystalline insulator whose lattice is incommensurate
-    with the active layer (via lattice mismatch and arbitrary relative rotation). The resulting Moiré
-    superstructure ensures that each site of the active layer samples both inequivalent sublattice environments
-    of the substrate equally over a few unit cells, so the interlayer potential does not break the protecting
-    symmetry. The gap upper bound scales as Δ < 10⁻⁶ eV for large incommensurate supercells.
+  transformation: 'Replace the amorphous substrate with a crystalline insulator whose
+    lattice is incommensurate with the active layer (via lattice mismatch and arbitrary
+    relative rotation). The resulting Moiré superstructure ensures that each site
+    of the active layer samples both inequivalent sublattice environments of the substrate
+    equally over a few unit cells, so the interlayer potential does not break the
+    protecting symmetry. The gap upper bound scales as Δ < 10⁻⁶ eV for large incommensurate
+    supercells.
 
     '
-  invariant_exploited: 'The sublattice (or bipartite) symmetry of the active layer''s tight-binding Hamiltonian:
-    when the interlayer potential is sublattice-symmetric (equal weight on both sublattice sites), the
-    Dirac cones remain gapless. Incommensurability enforces effective sublattice symmetry by spatial averaging,
-    even though the microscopic potential is sublattice-asymmetric at each atomic position.
+  invariant_exploited: 'The sublattice (or bipartite) symmetry of the active layer''s
+    tight-binding Hamiltonian: when the interlayer potential is sublattice-symmetric
+    (equal weight on both sublattice sites), the Dirac cones remain gapless. Incommensurability
+    enforces effective sublattice symmetry by spatial averaging, even though the microscopic
+    potential is sublattice-asymmetric at each atomic position.
 
     '
-  cost_paid: 'A Moiré superstructure is introduced, producing long-wavelength periodic modulation (1–3
-    nm scale) that imprints residual spatial inhomogeneity on electronic properties (e.g., 25% Fermi-velocity
-    asymmetry between electrons and holes depending on local Moiré alignment). The fabrication requires
-    mechanical exfoliation and transfer of two distinct 2D materials, adding process complexity relative
-    to direct growth on a single substrate.
+  cost_paid: 'A Moiré superstructure is introduced, producing long-wavelength periodic
+    modulation (1–3 nm scale) that imprints residual spatial inhomogeneity on electronic
+    properties (e.g., 25% Fermi-velocity asymmetry between electrons and holes depending
+    on local Moiré alignment). The fabrication requires mechanical exfoliation and
+    transfer of two distinct 2D materials, adding process complexity relative to direct
+    growth on a single substrate.
 
     '
   preconditions:
-  - The substrate must be crystalline and atomically flat (height-distribution σ comparable to the active
-    layer's own roughness)
-  - The lattice mismatch and/or relative rotation angle between the two layers must be nonzero to guarantee
-    incommensurability
-  - The active layer must conform to the substrate without introducing strain-induced symmetry breaking
-    or new defect states
+  - The substrate must be crystalline and atomically flat (height-distribution σ comparable
+    to the active layer's own roughness)
+  - The lattice mismatch and/or relative rotation angle between the two layers must
+    be nonzero to guarantee incommensurability
+  - The active layer must conform to the substrate without introducing strain-induced
+    symmetry breaking or new defect states
   - The interlayer coupling strength must be weak enough that the Moiré-averaged sublattice-symmetric
     potential dominates over any residual gap-opening terms
   failure_modes:
-  - If the two lattices accidentally align commensurately (zero mismatch, zero rotation), sublattice-symmetry
-    breaking is restored and a finite gap of order 50 meV opens, destroying the gapless dispersion
-  - If the substrate introduces charge traps or defects despite being crystalline, the charge-fluctuation
-    reduction is degraded and puddling persists
-  - If the Moiré wavelength is too short (very large mismatch), the Moiré modulation itself becomes a
-    source of electronic inhomogeneity that limits spectroscopic resolution
-  - If the active layer is not conformally transferable (e.g., due to strong adhesion or polymer residue),
-    interfacial bubbles and contamination reintroduce disorder
+  - If the two lattices accidentally align commensurately (zero mismatch, zero rotation),
+    sublattice-symmetry breaking is restored and a finite gap of order 50 meV opens,
+    destroying the gapless dispersion
+  - If the substrate introduces charge traps or defects despite being crystalline,
+    the charge-fluctuation reduction is degraded and puddling persists
+  - If the Moiré wavelength is too short (very large mismatch), the Moiré modulation
+    itself becomes a source of electronic inhomogeneity that limits spectroscopic
+    resolution
+  - If the active layer is not conformally transferable (e.g., due to strong adhesion
+    or polymer residue), interfacial bubbles and contamination reintroduce disorder
 sources:
 - id: ARXIV-1102.2642
-  title: Scanning tunnelling microscopy and spectroscopy of ultra-flat graphene on hexagonal boron nitride
+  title: Scanning tunnelling microscopy and spectroscopy of ultra-flat graphene on
+    hexagonal boron nitride
   url: https://doi.org/10.1038/nmat2968
 solves:
 - P-scanning-tunnelling-microscopy-and-spectroscopy-of-ultra
@@ -194,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3758886
 kind: solved_problem
-title: Genetically encoded norbornene directs site-specific cellular protein labelling via a rapid bioorthogonal
-  reaction
+title: Genetically encoded norbornene directs site-specific cellular protein labelling
+  via a rapid bioorthogonal reaction
 year: 2012
 streams:
 - chemistry
@@ -13,151 +13,182 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d1c7d83b491acd5677dbfe5837229046468f453bf6849a64d9a492f5c88ef99a
-one_sentence_insight: Genetically encoding the strained alkene norbornene into proteins enables site-specific,
-  ultrafast bioorthogonal labelling with tetrazine probes that are orders of magnitude faster than any
-  previously encodable reaction.
-the_trick: Pair a genetically encodable strained alkene (norbornene amino acid 2) with tetrazine-based
-  fluorophores whose fluorescence is quenched until the inverse electron-demand Diels–Alder cycloaddition
-  occurs, producing a 5–10 fold "turn-on" signal only at the labelled site. The tetrazine chromophore
-  absorbs at 510–530 nm and quenches the attached fluorophore through conjugation; once the cycloaddition
-  expels N₂ and forms the dihydropyridazine adduct, the conjugation is broken and fluorescence is restored,
-  giving built-in background suppression.
-counterfactual: Without the strained-alkene/tetrazine pairing, site-specific protein labelling on the
-  mammalian cell surface using genetically encoded unnatural amino acids would remain impossible, because
-  no prior encodable bioorthogonal reaction achieved sufficient second-order rate constants (only 10⁻²
-  to 10⁻⁴ M⁻¹ s⁻¹) for quantitative single-site labelling in live-cell timeframes.
+one_sentence_insight: Genetically encoding the strained alkene norbornene into proteins
+  enables site-specific, ultrafast bioorthogonal labelling with tetrazine probes that
+  are orders of magnitude faster than any previously encodable reaction.
+the_trick: Pair a genetically encodable strained alkene (norbornene amino acid 2)
+  with tetrazine-based fluorophores whose fluorescence is quenched until the inverse
+  electron-demand Diels–Alder cycloaddition occurs, producing a 5–10 fold "turn-on"
+  signal only at the labelled site. The tetrazine chromophore absorbs at 510–530 nm
+  and quenches the attached fluorophore through conjugation; once the cycloaddition
+  expels N₂ and forms the dihydropyridazine adduct, the conjugation is broken and
+  fluorescence is restored, giving built-in background suppression.
+counterfactual: Without the strained-alkene/tetrazine pairing, site-specific protein
+  labelling on the mammalian cell surface using genetically encoded unnatural amino
+  acids would remain impossible, because no prior encodable bioorthogonal reaction
+  achieved sufficient second-order rate constants (only 10⁻² to 10⁻⁴ M⁻¹ s⁻¹) for
+  quantitative single-site labelling in live-cell timeframes.
 enabling_conditions:
-- Norbornene amino acid 2 is efficiently recognized by the orthogonal PylRS/tRNA_CUA pair in both E. coli
-  and mammalian cells, enabling genetic encoding at amber-stop codons.
-- Tetrazine dienes are sufficiently stable in aqueous-organic solvent mixtures for several days at room
-  temperature to permit incubation with live cells and purified proteins.
-- The tetrazine chromophore intrinsically quenches attached fluorophores via conjugation, providing turn-on
-  fluorescence without additional wash steps or enzymatic amplification.
-- The strain energy of the norbornene bicyclic alkene lowers the activation barrier for inverse electron-demand
-  Diels–Alder cycloaddition, yielding second-order rate constants near 9 M⁻¹ s⁻¹ under physiological conditions.
+- Norbornene amino acid 2 is efficiently recognized by the orthogonal PylRS/tRNA_CUA
+  pair in both E. coli and mammalian cells, enabling genetic encoding at amber-stop
+  codons.
+- Tetrazine dienes are sufficiently stable in aqueous-organic solvent mixtures for
+  several days at room temperature to permit incubation with live cells and purified
+  proteins.
+- The tetrazine chromophore intrinsically quenches attached fluorophores via conjugation,
+  providing turn-on fluorescence without additional wash steps or enzymatic amplification.
+- The strain energy of the norbornene bicyclic alkene lowers the activation barrier
+  for inverse electron-demand Diels–Alder cycloaddition, yielding second-order rate
+  constants near 9 M⁻¹ s⁻¹ under physiological conditions.
 problem_structure:
-  objects: A protein of interest bearing a single genetically encoded unnatural amino acid (norbornene
-    amino acid 2) at a defined position, and a library of tetrazine-conjugated fluorophore probes (compounds
-    5–14) in aqueous buffer.
-  unknown: Whether a bioorthogonal reaction pair can achieve quantitative, site-specific covalent ligation
-    of a fluorophore to a single engineered residue on a dilute protein (∼10 μM) within a timeframe compatible
-    with live-cell imaging.
-  constraints: The reactive handle must be genetically encodable via a single orthogonal tRNA-synthetase
-    pair; the reaction must proceed without metal catalysts or toxic reagents; the probe must be cell-membrane-permeant
-    or applicable to extracellular domains; background reactivity with the native proteome must be negligible.
-  objective: Maximize the second-order rate constant of the bioorthogonal reaction under physiological
-    conditions (aqueous, 21–37 °C, pH ∼7) while maintaining absolute selectivity for the encoded handle
-    over all native functional groups.
-  regime: Dilute protein regime (∼1–10 μM single-site protein in whole lysate or on cell surface), physiological
-    temperature and pH, aqueous buffer with up to 5% organic co-solvent.
-  invariants: The norbornene amino acid 2 is incorporated only at the amber-suppressed codon position;
-    the tetrazine–norbornene cycloaddition is irreversible under physiological conditions; the fluorophore
-    remains dark until cycloaddition breaks the quenching conjugation.
+  objects: A protein of interest bearing a single genetically encoded unnatural amino
+    acid (norbornene amino acid 2) at a defined position, and a library of tetrazine-conjugated
+    fluorophore probes (compounds 5–14) in aqueous buffer.
+  unknown: Whether a bioorthogonal reaction pair can achieve quantitative, site-specific
+    covalent ligation of a fluorophore to a single engineered residue on a dilute
+    protein (∼10 μM) within a timeframe compatible with live-cell imaging.
+  constraints: The reactive handle must be genetically encodable via a single orthogonal
+    tRNA-synthetase pair; the reaction must proceed without metal catalysts or toxic
+    reagents; the probe must be cell-membrane-permeant or applicable to extracellular
+    domains; background reactivity with the native proteome must be negligible.
+  objective: Maximize the second-order rate constant of the bioorthogonal reaction
+    under physiological conditions (aqueous, 21–37 °C, pH ∼7) while maintaining absolute
+    selectivity for the encoded handle over all native functional groups.
+  regime: Dilute protein regime (∼1–10 μM single-site protein in whole lysate or on
+    cell surface), physiological temperature and pH, aqueous buffer with up to 5%
+    organic co-solvent.
+  invariants: The norbornene amino acid 2 is incorporated only at the amber-suppressed
+    codon position; the tetrazine–norbornene cycloaddition is irreversible under physiological
+    conditions; the fluorophore remains dark until cycloaddition breaks the quenching
+    conjugation.
 failed_attempts:
-- approach: Azide–alkyne cycloaddition (copper-catalysed click chemistry) genetically encoded via unnatural
-    amino acids
+- approach: Azide–alkyne cycloaddition (copper-catalysed click chemistry) genetically
+    encoded via unnatural amino acids
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The second-order rate constants of azide–alkyne cycloadditions fall in the range 10⁻²
-    to 10⁻⁴ M⁻¹ s⁻¹, which suffices for high-density arrays but fails for quantitative labelling of a
-    single site on a dilute protein; copper-catalysed labelling of an alkyne-containing protein required
-    50 equivalents of azide fluorophore and 18 hours to complete.
+  why_it_failed: The second-order rate constants of azide–alkyne cycloadditions fall
+    in the range 10⁻² to 10⁻⁴ M⁻¹ s⁻¹, which suffices for high-density arrays but
+    fails for quantitative labelling of a single site on a dilute protein; copper-catalysed
+    labelling of an alkyne-containing protein required 50 equivalents of azide fluorophore
+    and 18 hours to complete.
   span: s:005
-- approach: Ketone–hydrazide condensation genetically encoded via unnatural amino acids
+- approach: Ketone–hydrazide condensation genetically encoded via unnatural amino
+    acids
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Ketone–hydrazide condensations share the same kinetic regime (10⁻² to 10⁻⁴ M⁻¹ s⁻¹) as
-    azide–alkyne reactions, making them equally incapable of achieving quantitative single-site labelling
-    on dilute proteins within live-cell-compatible timeframes.
+  why_it_failed: Ketone–hydrazide condensations share the same kinetic regime (10⁻²
+    to 10⁻⁴ M⁻¹ s⁻¹) as azide–alkyne reactions, making them equally incapable of achieving
+    quantitative single-site labelling on dilute proteins within live-cell-compatible
+    timeframes.
   span: s:005
-- approach: Fluorescent protein fusions, self-labelling tags (SNAPtag, HALOtag, CLIPtag), and ligases
+- approach: Fluorescent protein fusions, self-labelling tags (SNAPtag, HALOtag, CLIPtag),
+    and ligases
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods require protein fusions or additional amino-acid sequences that may disturb
-    native protein structure and function, and they restrict probe placement to specific termini or accessible
-    loops, preventing labelling at arbitrary positions within any protein.
+  why_it_failed: These methods require protein fusions or additional amino-acid sequences
+    that may disturb native protein structure and function, and they restrict probe
+    placement to specific termini or accessible loops, preventing labelling at arbitrary
+    positions within any protein.
   span: s:003
 - approach: Cyclooctyne–azide bioorthogonal pair on mammalian cell-surface proteins
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Even with comparable incorporation efficiency of azide amino acid 4 into EGFR-GFP at
-    position 128, specific labelling with TAMRA-DIBO-alkyne could not be achieved under identical conditions,
-    confirming that the cyclooctyne–azide kinetics remain insufficient for selective cell-surface labelling.
+  why_it_failed: Even with comparable incorporation efficiency of azide amino acid
+    4 into EGFR-GFP at position 128, specific labelling with TAMRA-DIBO-alkyne could
+    not be achieved under identical conditions, confirming that the cyclooctyne–azide
+    kinetics remain insufficient for selective cell-surface labelling.
   span: s:022
 operator_interface:
   requires:
-  - A target site addressable by site-selective genetic encoding (amber stop-codon or equivalent)
-  - A strained dienophile handle that is genetically incorporable without loss of protein function
-  - A diene probe bearing a signal-quenching chromophore conjugated to a reporter fluorophore
-  - A biosynthetic machinery (aminoacyl-tRNA synthetase / tRNA pair) orthogonal to endogenous systems
+  - A target site addressable by site-selective genetic encoding (amber stop-codon
+    or equivalent)
+  - A strained dienophile handle that is genetically incorporable without loss of
+    protein function
+  - A diene probe bearing a signal-quenching chromophore conjugated to a reporter
+    fluorophore
+  - A biosynthetic machinery (aminoacyl-tRNA synthetase / tRNA pair) orthogonal to
+    endogenous systems
   produces:
   - Site-specific covalent adduct between probe and target at a single defined position
-  - Fluorescence turn-on signal (5–10×) gated exclusively by the cycloaddition event, yielding near-zero
-    background
-  - '{''Kinetic selectivity'': ''target-site rate exceeds background by orders of magnitude at comparable
-    reagent concentrations''}'
+  - Fluorescence turn-on signal (5–10×) gated exclusively by the cycloaddition event,
+    yielding near-zero background
+  - '{''Kinetic selectivity'': ''target-site rate exceeds background by orders of
+    magnitude at comparable reagent concentrations''}'
   conflicts_with:
-  - Probe stability window is finite (days at room temperature in aqueous/organic mixtures)
-  - Solvent polarity shifts reaction rate; highly aqueous conditions may slow or accelerate unpredictably
-  - Fluorophore–quenching efficiency is pair-specific; not all reporter–quencher combinations yield sufficient
-    turn-on contrast
+  - Probe stability window is finite (days at room temperature in aqueous/organic
+    mixtures)
+  - Solvent polarity shifts reaction rate; highly aqueous conditions may slow or accelerate
+    unpredictably
+  - Fluorophore–quenching efficiency is pair-specific; not all reporter–quencher combinations
+    yield sufficient turn-on contrast
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Genetically install a strained reactive handle at a single addressable site within a
-    complex system, then trigger a kinetically dominant bioorthogonal cycloaddition with a complementary
-    probe whose signal is quenched until the reaction fires, producing site-exclusive activation with
-    near-zero background.
+  abstract_form: 'Genetically install a strained reactive handle at a single addressable
+    site within a complex system, then trigger a kinetically dominant bioorthogonal
+    cycloaddition with a complementary probe whose signal is quenched until the reaction
+    fires, producing site-exclusive activation with near-zero background.
 
     '
-  before_state: 'A complex system (protein, cell, or material) with no chemically addressable reactive
-    handle at the desired target site; all existing handles react too slowly at dilute single-site concentrations
-    to achieve quantitative modification within a practical timeframe.
+  before_state: 'A complex system (protein, cell, or material) with no chemically
+    addressable reactive handle at the desired target site; all existing handles react
+    too slowly at dilute single-site concentrations to achieve quantitative modification
+    within a practical timeframe.
 
     '
-  obstacle: 'The second-order rate constants of all previously encodable bioorthogonal reactions (10⁻²–10⁻⁴
-    M⁻¹ s⁻¹) are kinetically insufficient for quantitative single-site labelling at micromolar substrate
-    concentrations; the reaction cannot compete with background processes or complete within the timescale
-    compatible with live-system observation.
+  obstacle: 'The second-order rate constants of all previously encodable bioorthogonal
+    reactions (10⁻²–10⁻⁴ M⁻¹ s⁻¹) are kinetically insufficient for quantitative single-site
+    labelling at micromolar substrate concentrations; the reaction cannot compete
+    with background processes or complete within the timescale compatible with live-system
+    observation.
 
     '
-  transformation: '(1) Genetically encode a strained dienophile (norbornene derivative) at a single amber-suppressed
-    codon via an orthogonal synthetase/tRNA pair. (2) Introduce a complementary diene probe (tetrazine
-    conjugate) bearing a fluorophore whose emission is quenched by the diene chromophore. (3) The inverse
-    electron-demand Diels–Alder [4+2] cycloaddition proceeds with N₂ extrusion at ~1–9 M⁻¹ s⁻¹, releasing
-    fluorescence quenching and producing a 5–10× turn-on signal exclusively at the encoded site.
+  transformation: '(1) Genetically encode a strained dienophile (norbornene derivative)
+    at a single amber-suppressed codon via an orthogonal synthetase/tRNA pair. (2)
+    Introduce a complementary diene probe (tetrazine conjugate) bearing a fluorophore
+    whose emission is quenched by the diene chromophore. (3) The inverse electron-demand
+    Diels–Alder [4+2] cycloaddition proceeds with N₂ extrusion at ~1–9 M⁻¹ s⁻¹, releasing
+    fluorescence quenching and producing a 5–10× turn-on signal exclusively at the
+    encoded site.
 
     '
-  invariant_exploited: 'Ring strain in the bicyclic dienophile lowers the activation barrier for [4+2]
-    cycloaddition by several orders of magnitude relative to unstrained alkenes or alkynes; the retro-[4+2]
-    expulsion of N₂ is thermodynamically irreversible, driving the reaction to completion. The quenching–unquenching
-    transition is gated by the cycloaddition event itself, making signal generation intrinsically coupled
+  invariant_exploited: 'Ring strain in the bicyclic dienophile lowers the activation
+    barrier for [4+2] cycloaddition by several orders of magnitude relative to unstrained
+    alkenes or alkynes; the retro-[4+2] expulsion of N₂ is thermodynamically irreversible,
+    driving the reaction to completion. The quenching–unquenching transition is gated
+    by the cycloaddition event itself, making signal generation intrinsically coupled
     to covalent bond formation.
 
     '
-  cost_paid: 'Three-step 77%-yield chemical synthesis of the unnatural amino acid; finite probe shelf-life
-    (days in solution); solvent-dependent rate modulation; fluorophore–quencher pair must be empirically
-    matched for adequate turn-on contrast; requires orthogonal biosynthetic machinery (synthetase + tRNA
-    pair) to be co-expressed in the target system.
+  cost_paid: 'Three-step 77%-yield chemical synthesis of the unnatural amino acid;
+    finite probe shelf-life (days in solution); solvent-dependent rate modulation;
+    fluorophore–quencher pair must be empirically matched for adequate turn-on contrast;
+    requires orthogonal biosynthetic machinery (synthetase + tRNA pair) to be co-expressed
+    in the target system.
 
     '
   preconditions:
-  - Target site must be addressable by amber-suppression or equivalent site-selective genetic encoding
-  - Orthogonal aminoacyl-tRNA synthetase / tRNA pair must be available and functional in the host organism
+  - Target site must be addressable by amber-suppression or equivalent site-selective
+    genetic encoding
+  - Orthogonal aminoacyl-tRNA synthetase / tRNA pair must be available and functional
+    in the host organism
   - Strained dienophile must be incorporable without abolishing target protein function
-  - Diene probe must be stable for the duration of the experiment and soluble in the reaction medium
+  - Diene probe must be stable for the duration of the experiment and soluble in the
+    reaction medium
   failure_modes:
-  - Probe decomposition over time in aqueous or polar solvent reduces effective reagent concentration
+  - Probe decomposition over time in aqueous or polar solvent reduces effective reagent
+    concentration
   - Excessive solvent polarity shifts or suppresses cycloaddition rate unpredictably
-  - Poor fluorophore–quenching spectral overlap yields insufficient turn-on contrast for detection
-  - Direct oxidation of unprotected diene intermediates produces electronically deactivated probes with
-    markedly reduced reactivity
-  - The kinetic advantage is specific to this strained-dienophile/diene pair; substituting a less strained
-    handle (e.g., cyclooctyne–azide) fails to achieve specific labelling under identical conditions on
-    live cell surfaces
+  - Poor fluorophore–quenching spectral overlap yields insufficient turn-on contrast
+    for detection
+  - Direct oxidation of unprotected diene intermediates produces electronically deactivated
+    probes with markedly reduced reactivity
+  - The kinetic advantage is specific to this strained-dienophile/diene pair; substituting
+    a less strained handle (e.g., cyclooctyne–azide) fails to achieve specific labelling
+    under identical conditions on live cell surfaces
 sources:
 - id: PMC-3758886
-  title: Genetically encoded norbornene directs site-specific cellular protein labelling via a rapid bioorthogonal
-    reaction
+  title: Genetically encoded norbornene directs site-specific cellular protein labelling
+    via a rapid bioorthogonal reaction
   url: https://doi.org/10.1038/nchem.1250
 solves:
 - P-genetically-encoded-norbornene-directs-site-specific-cel
@@ -198,6 +229,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,112 +12,127 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: f3611fe77bf1d94647516d184f646ef71d1963e55fdd49b81d8f68980043a48a
-one_sentence_insight: The mean random effect variance in any GLMM equals the trace of ZΣZ′ divided by
-  n, generalizing R² GLMM to random slopes models.
-the_trick: Build the n × n matrix ZΣZ′ from the random effects design matrix Z and covariance matrix Σ,
-  then extract its leading diagonal to obtain observation-level variances and average them via the trace
-  formula. This reduces to the original Nakagawa & Schielzeth formula for random intercepts models but
-  works for any random effects structure, including random slopes where variance depends on covariate
-  values.
-counterfactual: Without the trace-based approach, analysts must approximate R² GLMM from a misspecified
-  random intercepts model, introducing uncontrolled accuracy loss in both marginal and conditional R²
-  estimates whose magnitude depends on how poorly the simpler model fits.
+one_sentence_insight: The mean random effect variance in any GLMM equals the trace
+  of ZΣZ′ divided by n, generalizing R² GLMM to random slopes models.
+the_trick: Build the n × n matrix ZΣZ′ from the random effects design matrix Z and
+  covariance matrix Σ, then extract its leading diagonal to obtain observation-level
+  variances and average them via the trace formula. This reduces to the original Nakagawa
+  & Schielzeth formula for random intercepts models but works for any random effects
+  structure, including random slopes where variance depends on covariate values.
+counterfactual: Without the trace-based approach, analysts must approximate R² GLMM
+  from a misspecified random intercepts model, introducing uncontrolled accuracy loss
+  in both marginal and conditional R² estimates whose magnitude depends on how poorly
+  the simpler model fits.
 enabling_conditions:
-- The random effect mixture has a constant mean (zero), so the mixture variance equals the mean of component
-  variances (Behboodian 1970 identity).
-- The observation-level variances can be expressed as the diagonal of ZΣZ′, making them computable via
-  standard matrix operations.
-- The formula must reproduce the original random intercepts result exactly for backward compatibility.
+- The random effect mixture has a constant mean (zero), so the mixture variance equals
+  the mean of component variances (Behboodian 1970 identity).
+- The observation-level variances can be expressed as the diagonal of ZΣZ′, making
+  them computable via standard matrix operations.
+- The formula must reproduce the original random intercepts result exactly for backward
+  compatibility.
 problem_structure:
-  objects: A GLMM with random effects design matrix Z (n × k), random effects covariance matrix Σ (k ×
-    k), covariate values x_ij, and observation-level random effect variances that vary with x_ij in random
-    slopes models.
-  unknown: A single scalar mean random effect variance σ²_u that can be substituted into Nakagawa & Schielzeth's
-    marginal and conditional R² GLMM formulas.
-  constraints: In random slopes models the observation-specific variance σ²_0 + 2x_ij·σ_α0α1 + x²_ij·σ²_1
-    depends on covariate values, so no single variance component can be read from Σ alone; the number
-    of distinct variances equals the number of observations when x values are unique.
-  objective: Compute a general, computationally simple mean random effect variance that works for arbitrary
-    random effects structures and reduces to the original formula for random intercepts models.
-  regime: Finite-sample regime with arbitrary random effects specifications (intercepts, slopes, or combinations)
-    in generalized linear mixed models.
-  invariants: The trace formula Tr(ZΣZ′)/n is invariant to the specific random effects structure and always
-    equals the mean of observation-level variances when the mixture mean is zero.
+  objects: A GLMM with random effects design matrix Z (n × k), random effects covariance
+    matrix Σ (k × k), covariate values x_ij, and observation-level random effect variances
+    that vary with x_ij in random slopes models.
+  unknown: A single scalar mean random effect variance σ²_u that can be substituted
+    into Nakagawa & Schielzeth's marginal and conditional R² GLMM formulas.
+  constraints: In random slopes models the observation-specific variance σ²_0 + 2x_ij·σ_α0α1
+    + x²_ij·σ²_1 depends on covariate values, so no single variance component can
+    be read from Σ alone; the number of distinct variances equals the number of observations
+    when x values are unique.
+  objective: Compute a general, computationally simple mean random effect variance
+    that works for arbitrary random effects structures and reduces to the original
+    formula for random intercepts models.
+  regime: Finite-sample regime with arbitrary random effects specifications (intercepts,
+    slopes, or combinations) in generalized linear mixed models.
+  invariants: The trace formula Tr(ZΣZ′)/n is invariant to the specific random effects
+    structure and always equals the mean of observation-level variances when the mixture
+    mean is zero.
 failed_attempts:
-- approach: Direct extraction of a single random effect variance from the covariance matrix Σ
+- approach: Direct extraction of a single random effect variance from the covariance
+    matrix Σ
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: In random slopes models the observation-specific variance depends on covariate values
-    x_ij, so no single variance component can be read off from Σ alone; one must incorporate the actual
-    covariate data, making the original extraction method structurally inapplicable.
+  why_it_failed: In random slopes models the observation-specific variance depends
+    on covariate values x_ij, so no single variance component can be read off from
+    Σ alone; one must incorporate the actual covariate data, making the original extraction
+    method structurally inapplicable.
   span: s:007
 - approach: Approximating R² GLMM from a misspecified random intercepts model
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The recommended workaround introduces uncontrolled accuracy loss whose magnitude depends
-    on how poorly the random intercepts model approximates the true random slopes structure, and no general
-    computationally simple formula existed for arbitrary specifications.
+  why_it_failed: The recommended workaround introduces uncontrolled accuracy loss
+    whose magnitude depends on how poorly the random intercepts model approximates
+    the true random slopes structure, and no general computationally simple formula
+    existed for arbitrary specifications.
   span: s:012
 operator_interface:
   requires:
-  - A random-effects design matrix Z (n × k) encoding the grouping and covariate structure of the random
-    effects
+  - A random-effects design matrix Z (n × k) encoding the grouping and covariate structure
+    of the random effects
   - A positive-semidefinite random-effects covariance matrix Σ (k × k)
-  - A constant-mean (zero-mean) random-effects structure so the mixture-variance identity applies
+  - A constant-mean (zero-mean) random-effects structure so the mixture-variance identity
+    applies
   produces:
-  - A single scalar mean random-effect variance σ²_u = Tr(ZΣZ′)/n suitable for substitution into any variance-partitioning
-    formula
-  - Backward-compatible reduction to the simpler per-group variance when Z is a block-diagonal indicator
-    matrix
+  - A single scalar mean random-effect variance σ²_u = Tr(ZΣZ′)/n suitable for substitution
+    into any variance-partitioning formula
+  - Backward-compatible reduction to the simpler per-group variance when Z is a block-diagonal
+    indicator matrix
   conflicts_with:
   - Non-zero-mean random effects (mixture-variance identity requires constant mean)
-  - Models where the random-effects covariance Σ is not estimable or is rank-deficient without regularization
+  - Models where the random-effects covariance Σ is not estimable or is rank-deficient
+    without regularization
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: trace_diagonal_variance_aggregation
-  abstract_form: 'Given a linear map Z and a covariance operator Σ, compute the mean of the diagonal entries
-    of ZΣZ′ to collapse a vector of observation-specific variances into a single scalar variance component,
-    exploiting the identity that the variance of a zero-mean mixture equals the mean of its component
-    variances.
+  abstract_form: 'Given a linear map Z and a covariance operator Σ, compute the mean
+    of the diagonal entries of ZΣZ′ to collapse a vector of observation-specific variances
+    into a single scalar variance component, exploiting the identity that the variance
+    of a zero-mean mixture equals the mean of its component variances.
 
     '
-  before_state: 'A random-effects model whose observation-specific variance varies across data points
-    because the variance depends on covariate values, yielding a vector of n distinct variances rather
-    than a single scalar variance component.
+  before_state: 'A random-effects model whose observation-specific variance varies
+    across data points because the variance depends on covariate values, yielding
+    a vector of n distinct variances rather than a single scalar variance component.
 
     '
-  obstacle: 'No single variance component can be read off the covariance matrix Σ alone when the random-effect
-    design matrix Z couples Σ with observation-varying covariates; the variance is heterogeneous across
-    observations, blocking direct substitution into any formula that expects one scalar variance.
+  obstacle: 'No single variance component can be read off the covariance matrix Σ
+    alone when the random-effect design matrix Z couples Σ with observation-varying
+    covariates; the variance is heterogeneous across observations, blocking direct
+    substitution into any formula that expects one scalar variance.
 
     '
-  transformation: 'Form the n × n matrix ZΣZ′, extract its leading diagonal to obtain the n observation-level
-    variances, and average them via the trace: σ²_u = Tr(ZΣZ′)/n. This is equivalent to applying the mixture-variance
-    identity (mean of component variances when means are equal) and expressing the result as a trace of
-    a quadratic form.
+  transformation: 'Form the n × n matrix ZΣZ′, extract its leading diagonal to obtain
+    the n observation-level variances, and average them via the trace: σ²_u = Tr(ZΣZ′)/n.
+    This is equivalent to applying the mixture-variance identity (mean of component
+    variances when means are equal) and expressing the result as a trace of a quadratic
+    form.
 
     '
-  invariant_exploited: 'Mixture-variance identity for zero-mean components: Var(Σ w_i N(0, σ²_i)) = mean(σ²_i)
-    when all component means are zero. Equivalently, the linearity of the trace operator: Tr(ZΣZ′) = Tr(Z′ZΣ),
-    allowing the diagonal extraction to be computed without forming the full n × n matrix.
+  invariant_exploited: 'Mixture-variance identity for zero-mean components: Var(Σ
+    w_i N(0, σ²_i)) = mean(σ²_i) when all component means are zero. Equivalently,
+    the linearity of the trace operator: Tr(ZΣZ′) = Tr(Z′ZΣ), allowing the diagonal
+    extraction to be computed without forming the full n × n matrix.
 
     '
-  cost_paid: 'O(nk²) or O(n²k) matrix multiplication cost (depending on implementation order), plus O(n)
-    storage for the intermediate n × n matrix ZΣZ′ if formed explicitly; negligible overhead relative
-    to model fitting when n is moderate, but O(n²) memory for very large n.
+  cost_paid: 'O(nk²) or O(n²k) matrix multiplication cost (depending on implementation
+    order), plus O(n) storage for the intermediate n × n matrix ZΣZ′ if formed explicitly;
+    negligible overhead relative to model fitting when n is moderate, but O(n²) memory
+    for very large n.
 
     '
   preconditions:
   - Random effects have zero mean (or a known constant mean that can be subtracted)
-  - The random-effects covariance matrix Σ is positive semi-definite and of fixed dimension k ≪ n
+  - The random-effects covariance matrix Σ is positive semi-definite and of fixed
+    dimension k ≪ n
   - The design matrix Z is known and fully specified (no latent grouping structure)
   failure_modes:
-  - If random effects have non-zero or heterogeneous means, the mixture-variance identity does not hold
-    and the trace formula underestimates total variance
-  - If Σ is misspecified (e.g., omitted random-effect correlations), the diagonal of ZΣZ′ yields biased
-    observation-level variances
-  - For extremely large n, forming the n × n matrix ZΣZ′ explicitly becomes memory-prohibitive; a factored
-    trace computation Tr(Z′ZΣ) is needed instead
+  - If random effects have non-zero or heterogeneous means, the mixture-variance identity
+    does not hold and the trace formula underestimates total variance
+  - If Σ is misspecified (e.g., omitted random-effect correlations), the diagonal
+    of ZΣZ′ yields biased observation-level variances
+  - For extremely large n, forming the n × n matrix ZΣZ′ explicitly becomes memory-prohibitive;
+    a factored trace computation Tr(Z′ZΣ) is needed instead
 sources:
 - id: PMC-4368045
   title: Extension of Nakagawa & Schielzeth's R2GLMM to random slopes models
@@ -161,6 +176,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

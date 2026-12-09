@@ -12,129 +12,143 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 7a0da2fbccc9373053f1f4a11996c4b094ddfb4cf777939eb3a981d2be4444fc
-one_sentence_insight: miRBase v20 maps 305 publicly available deep sequencing data sets back to 24 521
-  annotated hairpin loci and applies five fixed structural and read-pattern criteria to automatically
-  flag high confidence microRNAs.
-the_trick: The team collated 305 publicly available small RNA deep sequencing data sets from 38 species
-  and mapped reads to each annotated hairpin locus, then applied five deterministic pass/fail criteria—minimum
-  mismatch-free read counts per arm, 0–4 nt 3′ overhang pairing, consistent 5′ ends, hairpin folding energy
-  below −0.2 kcal/mol/nt, and at least 60% base-paired mature bases—to classify each locus as high confidence
-  or not. This converted a subjective quality judgment into a uniform, automated, reproducible filter
-  grounded in Drosha/Dicer processing signatures.
-counterfactual: Without this read-pattern-based confidence system, poorly annotated microRNAs would continue
-  to propagate unchecked through the database, degrading the quality of the entire microRNA sequence data
-  set for downstream researchers. The database would remain unable to distinguish bona fide microRNAs
-  from transcribed fragments or weakly supported predictions.
+one_sentence_insight: miRBase v20 maps 305 publicly available deep sequencing data
+  sets back to 24 521 annotated hairpin loci and applies five fixed structural and
+  read-pattern criteria to automatically flag high confidence microRNAs.
+the_trick: The team collated 305 publicly available small RNA deep sequencing data
+  sets from 38 species and mapped reads to each annotated hairpin locus, then applied
+  five deterministic pass/fail criteria—minimum mismatch-free read counts per arm,
+  0–4 nt 3′ overhang pairing, consistent 5′ ends, hairpin folding energy below −0.2
+  kcal/mol/nt, and at least 60% base-paired mature bases—to classify each locus as
+  high confidence or not. This converted a subjective quality judgment into a uniform,
+  automated, reproducible filter grounded in Drosha/Dicer processing signatures.
+counterfactual: Without this read-pattern-based confidence system, poorly annotated
+  microRNAs would continue to propagate unchecked through the database, degrading
+  the quality of the entire microRNA sequence data set for downstream researchers.
+  The database would remain unable to distinguish bona fide microRNAs from transcribed
+  fragments or weakly supported predictions.
 enabling_conditions:
-- Large volumes of publicly available small RNA deep sequencing data in repositories such as GEO and the
-  Short Read Archive
-- A fixed, deterministic set of five structural and read-pattern criteria that mirror canonical Drosha/Dicer
-  processing signatures
-- Sufficient sequencing depth per species to yield enough mapped reads for statistical assessment of each
-  hairpin locus
+- Large volumes of publicly available small RNA deep sequencing data in repositories
+  such as GEO and the Short Read Archive
+- A fixed, deterministic set of five structural and read-pattern criteria that mirror
+  canonical Drosha/Dicer processing signatures
+- Sufficient sequencing depth per species to yield enough mapped reads for statistical
+  assessment of each hairpin locus
 problem_structure:
-  objects: Annotated microRNA hairpin loci (24 521 across 206 species), each with predicted 5p and 3p
-    mature arms; publicly available small RNA deep sequencing read sets (305 data sets from 38 species);
-    per-locus read-mapping statistics including read counts, 5′ end distributions, 3′ overhang lengths,
-    hairpin folding energies, and base-pairing fractions.
-  unknown: A binary confidence label (high confidence vs. not) for each annotated microRNA locus, determined
-    by whether the locus's read-mapping pattern is consistent with genuine Drosha/Dicer processing.
-  constraints: 'Each locus must satisfy all five criteria simultaneously: at least 10 mismatch-free reads
-    per mature arm, 0–4 nt 3′ overhang on the mature duplex, at least 50% of reads per arm sharing the
-    same 5′ end, hairpin folding free energy below −0.2 kcal/mol/nt, and at least 60% of mature bases
-    paired in the predicted hairpin. Non-canonical biogenesis pathways (Dicer-independent, Drosha-independent)
+  objects: Annotated microRNA hairpin loci (24 521 across 206 species), each with
+    predicted 5p and 3p mature arms; publicly available small RNA deep sequencing
+    read sets (305 data sets from 38 species); per-locus read-mapping statistics including
+    read counts, 5′ end distributions, 3′ overhang lengths, hairpin folding energies,
+    and base-pairing fractions.
+  unknown: A binary confidence label (high confidence vs. not) for each annotated
+    microRNA locus, determined by whether the locus's read-mapping pattern is consistent
+    with genuine Drosha/Dicer processing.
+  constraints: 'Each locus must satisfy all five criteria simultaneously: at least
+    10 mismatch-free reads per mature arm, 0–4 nt 3′ overhang on the mature duplex,
+    at least 50% of reads per arm sharing the same 5′ end, hairpin folding free energy
+    below −0.2 kcal/mol/nt, and at least 60% of mature bases paired in the predicted
+    hairpin. Non-canonical biogenesis pathways (Dicer-independent, Drosha-independent)
     are structurally excluded by these constraints.'
-  objective: Maximize the reliability of the microRNA annotation database by identifying a high confidence
-    subset whose members are consistent with canonical microRNA processing evidence, while making the
-    full collection still available.
-  regime: Post-genomic, deep-sequencing era where sequencing cost has dropped and depth has increased,
-    enabling detection of microRNAs expressed at very low levels or in highly specific tissues, leading
-    to rapid locus growth (~2/3 increase in 3 years) and heterogeneous annotation quality across research
-    groups.
-  invariants: Canonical microRNA biogenesis produces a duplex with 2-nt 3′ overhangs from both arms of
-    a hairpin; Drosha and Dicer processing leave characteristic read-length and positional signatures;
-    the hairpin must fold into a stable secondary structure with sufficient base-pairing in the mature
-    regions.
+  objective: Maximize the reliability of the microRNA annotation database by identifying
+    a high confidence subset whose members are consistent with canonical microRNA
+    processing evidence, while making the full collection still available.
+  regime: Post-genomic, deep-sequencing era where sequencing cost has dropped and
+    depth has increased, enabling detection of microRNAs expressed at very low levels
+    or in highly specific tissues, leading to rapid locus growth (~2/3 increase in
+    3 years) and heterogeneous annotation quality across research groups.
+  invariants: Canonical microRNA biogenesis produces a duplex with 2-nt 3′ overhangs
+    from both arms of a hairpin; Drosha and Dicer processing leave characteristic
+    read-length and positional signatures; the hairpin must fold into a stable secondary
+    structure with sufficient base-pairing in the mature regions.
 failed_attempts:
 - approach: Peer-review-based submission without systematic post-hoc quality assessment
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: miRBase entries were submitted after publication in peer-reviewed journals with no automated,
-    uniform method to assess whether a given annotation was consistent with genuine Drosha/Dicer processing
-    patterns, so quality varied widely across submissions and no post-hoc correction mechanism existed.
+  why_it_failed: miRBase entries were submitted after publication in peer-reviewed
+    journals with no automated, uniform method to assess whether a given annotation
+    was consistent with genuine Drosha/Dicer processing patterns, so quality varied
+    widely across submissions and no post-hoc correction mechanism existed.
   span: s:003
 - approach: Heterogeneous per-group annotation stringency without cross-group calibration
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Different research groups used different stringencies of criteria to annotate loci as
-    microRNAs, leading to variable quality data sets where a single poorly annotated microRNA could degrade
-    the overall quality of the sequence data set, and there was no way to distinguish real microRNAs from
-    fragments of other transcripts.
+  why_it_failed: Different research groups used different stringencies of criteria
+    to annotate loci as microRNAs, leading to variable quality data sets where a single
+    poorly annotated microRNA could degrade the overall quality of the sequence data
+    set, and there was no way to distinguish real microRNAs from fragments of other
+    transcripts.
   span: s:006
-- approach: Uncurated accumulation of publicly available deep sequencing data without mapping back to
-    annotations
+- approach: Uncurated accumulation of publicly available deep sequencing data without
+    mapping back to annotations
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Large numbers of deep sequencing data sets were publicly available in databases such
-    as GEO and the Short Read Archive, but these had not been systematically collated and mapped back
-    to miRBase annotations to provide post-hoc confidence assessments, leaving a critical evidence source
-    unexploited.
+  why_it_failed: Large numbers of deep sequencing data sets were publicly available
+    in databases such as GEO and the Short Read Archive, but these had not been systematically
+    collated and mapped back to miRBase annotations to provide post-hoc confidence
+    assessments, leaving a critical evidence source unexploited.
   span: s:008
 operator_interface:
   requires:
   - A large corpus of raw observational read data mapped to candidate loci
-  - A known generative processing model with characteristic structural signatures (e.g., overhang length,
-    arm pairing)
+  - A known generative processing model with characteristic structural signatures
+    (e.g., overhang length, arm pairing)
   - A reference annotation set of candidate entities to be scored
   produces:
-  - A binary high-confidence classification per candidate entity based on multi-criteria pass/fail
+  - A binary high-confidence classification per candidate entity based on multi-criteria
+    pass/fail
   - A filtered subset of entities meeting all predefined quality thresholds
   conflicts_with:
-  - Entities generated by non-canonical pathways that violate the assumed processing signature
-  - Cases where read coverage is too sparse to satisfy minimum-count thresholds despite true signal
+  - Entities generated by non-canonical pathways that violate the assumed processing
+    signature
+  - Cases where read coverage is too sparse to satisfy minimum-count thresholds despite
+    true signal
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Apply a fixed set of deterministic, multi-criteria filters derived from a known generative
-    model to classify each candidate entity as high-confidence or not, reducing heterogeneous quality
-    assessments to a uniform pass/fail decision.
+  abstract_form: 'Apply a fixed set of deterministic, multi-criteria filters derived
+    from a known generative model to classify each candidate entity as high-confidence
+    or not, reducing heterogeneous quality assessments to a uniform pass/fail decision.
 
     '
-  before_state: 'A heterogeneous collection of candidate entities annotated under variable, non-uniform
-    criteria, with no systematic post-hoc quality assessment based on raw observational evidence.
+  before_state: 'A heterogeneous collection of candidate entities annotated under
+    variable, non-uniform criteria, with no systematic post-hoc quality assessment
+    based on raw observational evidence.
 
     '
-  obstacle: 'The absence of a uniform, automated method to evaluate whether each candidate entity is consistent
-    with the expected generative processing pattern, leading to uncontrolled propagation of low-quality
-    annotations.
+  obstacle: 'The absence of a uniform, automated method to evaluate whether each candidate
+    entity is consistent with the expected generative processing pattern, leading
+    to uncontrolled propagation of low-quality annotations.
 
     '
-  transformation: 'Map raw observational reads to each candidate locus, then apply a conjunction of five
-    fixed structural and read-pattern criteria (minimum read count, signature overhang pairing, 5′-end
-    consistency, folding energy threshold, base-pairing fraction) to produce a binary high-confidence
-    classification per entity.
+  transformation: 'Map raw observational reads to each candidate locus, then apply
+    a conjunction of five fixed structural and read-pattern criteria (minimum read
+    count, signature overhang pairing, 5′-end consistency, folding energy threshold,
+    base-pairing fraction) to produce a binary high-confidence classification per
+    entity.
 
     '
-  invariant_exploited: 'The generative processing model produces characteristic, invariant signatures
-    (e.g., 2-nt 3′ overhang, dual-arm read pairing, consistent 5′ ends) that are preserved across genuine
-    instances and absent in noise or artifacts.
+  invariant_exploited: 'The generative processing model produces characteristic, invariant
+    signatures (e.g., 2-nt 3′ overhang, dual-arm read pairing, consistent 5′ ends)
+    that are preserved across genuine instances and absent in noise or artifacts.
 
     '
-  cost_paid: 'Requires collation of a large external corpus of raw observational data; excludes non-canonical
-    instances that violate assumed signatures; coverage is uneven and dependent on data availability per
-    entity; minimum-count thresholds may reject true positives with sparse coverage.
+  cost_paid: 'Requires collation of a large external corpus of raw observational data;
+    excludes non-canonical instances that violate assumed signatures; coverage is
+    uneven and dependent on data availability per entity; minimum-count thresholds
+    may reject true positives with sparse coverage.
 
     '
   preconditions:
   - A known generative model with identifiable structural signatures for genuine instances
-  - Sufficient raw observational data mapped to each candidate entity to evaluate all criteria
+  - Sufficient raw observational data mapped to each candidate entity to evaluate
+    all criteria
   - Candidate entities are discrete, enumerable loci amenable to per-locus read mapping
   failure_modes:
-  - Non-canonical instances generated by alternative pathways fail one or more criteria despite being
-    genuine
-  - Well-established instances with naturally variable signatures (e.g., variable 5′ ends) are incorrectly
-    excluded
-  - Entities in species or conditions with insufficient observational data coverage cannot be evaluated
-    and remain unclassified
+  - Non-canonical instances generated by alternative pathways fail one or more criteria
+    despite being genuine
+  - Well-established instances with naturally variable signatures (e.g., variable
+    5′ ends) are incorrectly excluded
+  - Entities in species or conditions with insufficient observational data coverage
+    cannot be evaluated and remain unclassified
 sources:
 - id: PMC-3965103
   title: 'miRBase: annotating high confidence microRNAs using deep sequencing data'
@@ -179,6 +193,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,135 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: cf3049bda242bb79662ea6be89833989786f3c63f78eccaad9205de33b5b7884
-one_sentence_insight: Decomposing each lexicalized grammar rule into a chain of small head-conditioned
-  sub-decisions makes parameter estimation feasible despite enormous vocabulary-driven sparsity.
-the_trick: Instead of predicting an entire lexicalized right-hand side in one shot, the model applies
-  the chain rule of probability to factor each internal rule into three sequential stages—head choice,
-  left modifiers, then right modifiers—each conditioned only on the parent category, the head word, and
-  a binary distance feature. This reduces the number of free parameters per rule from exponential to linear
-  in the number of modifiers, so every conditional distribution has enough training counts to estimate
-  reliably.
-counterfactual: Without head-driven decomposition, predicting the full lexicalized RHS in a single step
-  yields near-zero numerator counts because the space of possible lexicalized RHSs is enormous relative
-  to the denominator, making maximum-likelihood estimation useless. Independence assumptions that ignore
-  head-word conditioning also assign unreasonably high probability to linguistically impossible configurations,
+one_sentence_insight: Decomposing each lexicalized grammar rule into a chain of small
+  head-conditioned sub-decisions makes parameter estimation feasible despite enormous
+  vocabulary-driven sparsity.
+the_trick: Instead of predicting an entire lexicalized right-hand side in one shot,
+  the model applies the chain rule of probability to factor each internal rule into
+  three sequential stages—head choice, left modifiers, then right modifiers—each conditioned
+  only on the parent category, the head word, and a binary distance feature. This
+  reduces the number of free parameters per rule from exponential to linear in the
+  number of modifiers, so every conditional distribution has enough training counts
+  to estimate reliably.
+counterfactual: Without head-driven decomposition, predicting the full lexicalized
+  RHS in a single step yields near-zero numerator counts because the space of possible
+  lexicalized RHSs is enormous relative to the denominator, making maximum-likelihood
+  estimation useless. Independence assumptions that ignore head-word conditioning
+  also assign unreasonably high probability to linguistically impossible configurations,
   such as generating both a subject and an object as subjects of the same verb.
 enabling_conditions:
-- Head-word and POS-tag annotation of every nonterminal, anchoring all conditionals to a small lexical
-  identity
-- Chain-rule factorization that splits one large joint distribution into a product of low-cardinality
-  conditionals
-- Binary distance feature (empty vs. contains-verb) that captures subcategorization context without full-history
-  conditioning
-- Three-level back-off smoothing (full context → drop head word → parent category only) to handle unseen
-  parameter combinations
-- Dynamic-programming chart parser with O(n⁵) complexity and pruning to make inference tractable
+- Head-word and POS-tag annotation of every nonterminal, anchoring all conditionals
+  to a small lexical identity
+- Chain-rule factorization that splits one large joint distribution into a product
+  of low-cardinality conditionals
+- Binary distance feature (empty vs. contains-verb) that captures subcategorization
+  context without full-history conditioning
+- Three-level back-off smoothing (full context → drop head word → parent category
+  only) to handle unseen parameter combinations
+- Dynamic-programming chart parser with O(n⁵) complexity and pruning to make inference
+  tractable
 problem_structure:
-  objects: Probabilistic context-free grammar rules whose nonterminals are lexicalized with a specific
-    head word and POS tag; each rule maps a parent category-head pair to a sequence of daughter categories,
-    each also lexicalized.
-  unknown: The conditional probability distribution for each sub-decision (head choice, each modifier
-    insertion, stop signal) given the parent category, head word, and a limited context feature.
-  constraints: Every conditional distribution must sum to one over its outcomes; the full chain-rule product
-    must reconstruct the joint probability of the complete lexicalized derivation; parameter counts must
-    remain estimable from finite treebank data.
-  objective: Maximize labeled F1 on parsed treebank sentences by finding independence assumptions that
-    are both linguistically adequate and statistically estimable.
-  regime: Finite treebank regime (~2,400 training sentences) where vocabulary size (tens of thousands
-    of word types) times POS tags creates extreme sparsity in any fully lexicalized parameter table.
-  invariants: The chain-rule identity (product of conditionals equals joint probability) holds exactly;
-    the head word of a constituent is invariant across all sub-decisions within that constituent's expansion;
-    the total probability of all derivations for a given sentence sums to one.
+  objects: Probabilistic context-free grammar rules whose nonterminals are lexicalized
+    with a specific head word and POS tag; each rule maps a parent category-head pair
+    to a sequence of daughter categories, each also lexicalized.
+  unknown: The conditional probability distribution for each sub-decision (head choice,
+    each modifier insertion, stop signal) given the parent category, head word, and
+    a limited context feature.
+  constraints: Every conditional distribution must sum to one over its outcomes; the
+    full chain-rule product must reconstruct the joint probability of the complete
+    lexicalized derivation; parameter counts must remain estimable from finite treebank
+    data.
+  objective: Maximize labeled F1 on parsed treebank sentences by finding independence
+    assumptions that are both linguistically adequate and statistically estimable.
+  regime: Finite treebank regime (~2,400 training sentences) where vocabulary size
+    (tens of thousands of word types) times POS tags creates extreme sparsity in any
+    fully lexicalized parameter table.
+  invariants: The chain-rule identity (product of conditionals equals joint probability)
+    holds exactly; the head word of a constituent is invariant across all sub-decisions
+    within that constituent's expansion; the total probability of all derivations
+    for a given sentence sums to one.
 failed_attempts:
-- approach: Fully lexicalized PCFG predicting the entire lexicalized right-hand side in one step
+- approach: Fully lexicalized PCFG predicting the entire lexicalized right-hand side
+    in one step
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Lexicalizing nonterminals multiplies the number of distinct rule types by vocabulary
-    size times POS tags, so the denominator count for any specific lexicalized nonterminal is low while
-    the number of possible lexicalized RHSs is enormous, driving the maximum-likelihood numerator to near-zero.
+  why_it_failed: Lexicalizing nonterminals multiplies the number of distinct rule
+    types by vocabulary size times POS tags, so the denominator count for any specific
+    lexicalized nonterminal is low while the number of possible lexicalized RHSs is
+    enormous, driving the maximum-likelihood numerator to near-zero.
   span: s:006
-- approach: Simple independence model generating subject and object complements independently of each
-    other
+- approach: Simple independence model generating subject and object complements independently
+    of each other
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Assuming complements are generated independently assigns unreasonably high probability
-    to sentences where both a subject and an object are generated as subjects of the same verb, because
-    the model cannot distinguish their syntactic roles without conditioning on a shared subcategorization
-    frame.
+  why_it_failed: Assuming complements are generated independently assigns unreasonably
+    high probability to sentences where both a subject and an object are generated
+    as subjects of the same verb, because the model cannot distinguish their syntactic
+    roles without conditioning on a shared subcategorization frame.
   span: s:010
 - approach: Independence assumptions applied to wh-movement and coordination phenomena
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Wh-movement and coordination break simple independence assumptions because the position
-    of a gap or coordinated phrase depends on structural relationships that a flat independence model
-    cannot represent, requiring a dedicated gap-propagation parameter and special coordination flags.
+  why_it_failed: Wh-movement and coordination break simple independence assumptions
+    because the position of a gap or coordinated phrase depends on structural relationships
+    that a flat independence model cannot represent, requiring a dedicated gap-propagation
+    parameter and special coordination flags.
   span: s:012
 operator_interface:
   requires:
   - A hierarchical generative structure with a designated head element per node
   - Finite training corpus with annotated derivations over a bounded vocabulary
-  - A chain-rule decomposition of the joint probability into conditionals each parameterized by a small
-    conditioning context
+  - A chain-rule decomposition of the joint probability into conditionals each parameterized
+    by a small conditioning context
   produces:
-  - A tractable joint probability distribution over structured outputs via factorized conditionals
+  - A tractable joint probability distribution over structured outputs via factorized
+    conditionals
   - A dynamic-programming-parseable grammar with bounded per-node parameter count
   conflicts_with:
   - Structures where head-selection is ambiguous or absent (no clear generative head)
-  - Tasks requiring joint dependencies between non-adjacent siblings that violate the applied independence
-    assumptions
-  - Domains where the number of head-word × POS-tag combinations still exceeds data density (hyper-lexicalized
-    regime)
+  - Tasks requiring joint dependencies between non-adjacent siblings that violate
+    the applied independence assumptions
+  - Domains where the number of head-word × POS-tag combinations still exceeds data
+    density (hyper-lexicalized regime)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a single high-dimensional joint probability over a structured output into
-    a chain of low-dimensional conditional sub-decisions, each conditioned on a designated head element
-    and a bounded context window, so that parameter estimation scales with context size rather than output
-    space size.
+  abstract_form: 'Decompose a single high-dimensional joint probability over a structured
+    output into a chain of low-dimensional conditional sub-decisions, each conditioned
+    on a designated head element and a bounded context window, so that parameter estimation
+    scales with context size rather than output space size.
 
     '
-  before_state: 'A generative model over structured outputs where each production rule maps a single annotated
-    parent to a full annotated right-hand side, yielding a joint distribution whose parameter space grows
-    combinatorially with the number of distinct right-hand-side configurations.
+  before_state: 'A generative model over structured outputs where each production
+    rule maps a single annotated parent to a full annotated right-hand side, yielding
+    a joint distribution whose parameter space grows combinatorially with the number
+    of distinct right-hand-side configurations.
 
     '
-  obstacle: 'Lexicalization (annotating each node with a specific element from a large discrete set) causes
-    the denominator count for any specific rule to collapse while the number of possible right-hand-side
-    configurations explodes, making maximum-likelihood estimation degenerate (near-zero numerator counts).
+  obstacle: 'Lexicalization (annotating each node with a specific element from a large
+    discrete set) causes the denominator count for any specific rule to collapse while
+    the number of possible right-hand-side configurations explodes, making maximum-likelihood
+    estimation degenerate (near-zero numerator counts).
 
     '
-  transformation: 'Apply the chain rule of probability to factor the joint over (head, left-modifiers,
-    right-modifiers) into a sequential product of conditionals, each conditioned only on (parent-category,
-    head-element, head-category, bounded-distance-feature). Introduce a multi-level backoff smoothing
-    hierarchy that drops conditioning variables from most-specific to most-general, ensuring every parameter
-    is estimated from a non-degenerate count.
+  transformation: 'Apply the chain rule of probability to factor the joint over (head,
+    left-modifiers, right-modifiers) into a sequential product of conditionals, each
+    conditioned only on (parent-category, head-element, head-category, bounded-distance-feature).
+    Introduce a multi-level backoff smoothing hierarchy that drops conditioning variables
+    from most-specific to most-general, ensuring every parameter is estimated from
+    a non-degenerate count.
 
     '
-  invariant_exploited: 'The chain rule of probability is exact (no approximation): P(A, B, C) = P(A) ·
-    P(B|A) · P(C|A,B). The factorization is lossless at the level of the probability identity; only the
-    independence assumptions imposed on the conditioning context introduce approximation.
+  invariant_exploited: 'The chain rule of probability is exact (no approximation):
+    P(A, B, C) = P(A) · P(B|A) · P(C|A,B). The factorization is lossless at the level
+    of the probability identity; only the independence assumptions imposed on the
+    conditioning context introduce approximation.
 
     '
-  cost_paid: '(1) Independence assumptions on the conditioning context discard long-range dependencies
-    between siblings, introducing systematic bias for phenomena like coordination or long-distance movement.
-    (2) Parsing complexity rises to O(n⁵) due to the richer nonterminal space. (3) The backoff smoothing
-    hierarchy introduces a bias-variance tradeoff: level-1 (full context) parameters are sparse, level-3
+  cost_paid: '(1) Independence assumptions on the conditioning context discard long-range
+    dependencies between siblings, introducing systematic bias for phenomena like
+    coordination or long-distance movement. (2) Parsing complexity rises to O(n⁵)
+    due to the richer nonterminal space. (3) The backoff smoothing hierarchy introduces
+    a bias-variance tradeoff: level-1 (full context) parameters are sparse, level-3
     (category-only) parameters are underfit.
 
     '
   preconditions:
-  - The structured output admits a designated head element per node (head-driven hierarchy exists)
-  - The chain-rule factorization order (head-first, then left, then right) is fixed and linguistically
-    or structurally motivated
-  - A bounded feature set (e.g., binary distance flag) suffices to capture the dominant conditioning dependencies
+  - The structured output admits a designated head element per node (head-driven hierarchy
+    exists)
+  - The chain-rule factorization order (head-first, then left, then right) is fixed
+    and linguistically or structurally motivated
+  - A bounded feature set (e.g., binary distance flag) suffices to capture the dominant
+    conditioning dependencies
   - Training data provides annotated derivations with head annotations
   failure_modes:
-  - When sibling elements are strongly interdependent (e.g., coordinated structures), the independence
-    assumption on the conditioning context assigns unreasonably high probability to invalid configurations
-  - When the head element itself is ambiguous or multiply possible, the head-first decomposition commits
-    early to a choice that may be wrong, and no subsequent modifier decision can recover
-  - When the number of distinct head-element × category combinations still exceeds data density (e.g.,
-    very large vocabulary with little data), even the factorized conditionals remain sparse and backoff
-    smoothing degrades to category-level statistics
+  - When sibling elements are strongly interdependent (e.g., coordinated structures),
+    the independence assumption on the conditioning context assigns unreasonably high
+    probability to invalid configurations
+  - When the head element itself is ambiguous or multiply possible, the head-first
+    decomposition commits early to a choice that may be wrong, and no subsequent modifier
+    decision can recover
+  - When the number of distinct head-element × category combinations still exceeds
+    data density (e.g., very large vocabulary with little data), even the factorized
+    conditionals remain sparse and backoff smoothing degrades to category-level statistics
 sources:
 - id: W2092654472
   title: Head-Driven Statistical Models for Natural Language Parsing
@@ -186,6 +207,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2011.12582
 kind: solved_problem
-title: 'Supervised Learning Achieves Human-Level Performance in MOBA Games: A Case Study of Honor of Kings'
+title: 'Supervised Learning Achieves Human-Level Performance in MOBA Games: A Case
+  Study of Honor of Kings'
 year: 2020
 streams:
 - ai-solved-science
@@ -12,79 +13,98 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: a2b56e12459361706efc21cd05665b529e5afd8d4265b193edbfa8ad4aa0dc94
-one_sentence_insight: A purely supervised, end-to-end neural network trained on top-1% human gameplay
-  can reach human-level MOBA performance without any reinforcement learning or self-play.
-the_trick: The model decomposes micromanagement into a hierarchical multiclass classification (level-1
-  action type, level-2 execution detail) while simultaneously predicting macro-strategy intent labels
-  (global map region, local positioning) as auxiliary multitask heads. Scene-based sampling segments gameplay
-  into six tunable snippets—Push-Turret, Combat, Lane-Farm, Jungle-Farm, Return, Navigation—and balances
-  their distributions by downsampling, ensuring rare but critical scenarios receive adequate training
+one_sentence_insight: A purely supervised, end-to-end neural network trained on top-1%
+  human gameplay can reach human-level MOBA performance without any reinforcement
+  learning or self-play.
+the_trick: The model decomposes micromanagement into a hierarchical multiclass classification
+  (level-1 action type, level-2 execution detail) while simultaneously predicting
+  macro-strategy intent labels (global map region, local positioning) as auxiliary
+  multitask heads. Scene-based sampling segments gameplay into six tunable snippets—Push-Turret,
+  Combat, Lane-Farm, Jungle-Farm, Return, Navigation—and balances their distributions
+  by downsampling, ensuring rare but critical scenarios receive adequate training
   coverage.
-counterfactual: Without scene-based sampling, rare scenes like jungle invasions are underrepresented and
-  the model fails against strategies absent from the dominant data distribution. Without the auxiliary
-  intent-label multitask loss, the micromanagement head lacks the macro-strategy signal needed to coordinate
-  positioning with fine-grained actions, degrading team-level play.
+counterfactual: Without scene-based sampling, rare scenes like jungle invasions are
+  underrepresented and the model fails against strategies absent from the dominant
+  data distribution. Without the auxiliary intent-label multitask loss, the micromanagement
+  head lacks the macro-strategy signal needed to coordinate positioning with fine-grained
+  actions, degrading team-level play.
 enabling_conditions:
-- Approximately 100 million training samples extracted from roughly 0.12 million games played by the top
-  1% of human players, filtered by a performance-score threshold.
-- Multimodal input combining vector game-state features (gold difference, kill difference, game time)
-  with image-like features from local view and minimap processed by convolutional networks.
-- Scene-based data sampling that segments gameplay into six priority-ordered scene types and uniformly
-  balances their distributions via downsampling.
-- Move-label enhancement using position differences between consecutive frames rather than single-frame
-  labels to reduce noise from random player movements.
-- Attack-sample normalization ensuring equal representation of attacking processes across all heroes.
+- Approximately 100 million training samples extracted from roughly 0.12 million games
+  played by the top 1% of human players, filtered by a performance-score threshold.
+- Multimodal input combining vector game-state features (gold difference, kill difference,
+  game time) with image-like features from local view and minimap processed by convolutional
+  networks.
+- Scene-based data sampling that segments gameplay into six priority-ordered scene
+  types and uniformly balances their distributions via downsampling.
+- Move-label enhancement using position differences between consecutive frames rather
+  than single-frame labels to reduce noise from random player movements.
+- Attack-sample normalization ensuring equal representation of attacking processes
+  across all heroes.
 problem_structure:
-  objects: 'A multimodal observation tuple per decision frame: vector features encoding game-state scalars
-    (gold, kills, time), image-like features from a local viewport and a minimap, and a discrete map partitioned
-    into a 24×24 grid for global intent targeting.'
-  unknown: A joint policy mapping observations to (a) macro-strategy intent labels—global target region
-    and local positioning—and (b) hierarchical micromanagement labels—level-1 action type and level-2
-    execution detail (direction, target).
-  constraints: Labels are derived from human demonstrations only; no simulated environment or reward signal
-    is available. Training data is heavily imbalanced across scene types, requiring explicit rebalancing.
-    The action space is discrete and multiclass, not continuous.
-  objective: Minimize a weighted sum of cross-entropy losses over four prediction heads (level-1 action,
-    level-2 action, global intent, local intent) to maximize agreement with expert human demonstrations.
-  regime: 'Large-scale supervised regime: ~100M samples from ~120K expert games, operating in a fixed
-    discrete action space with multimodal inputs, evaluated in real-time 5v5 competitive matches.'
-  invariants: The hierarchical decomposition (macro intent → micro action) and the scene-type taxonomy
-    remain fixed across all heroes and game phases; the multitask loss structure and feature-encoding
-    pipeline are shared end-to-end without per-hero or per-scene architectural changes.
+  objects: 'A multimodal observation tuple per decision frame: vector features encoding
+    game-state scalars (gold, kills, time), image-like features from a local viewport
+    and a minimap, and a discrete map partitioned into a 24×24 grid for global intent
+    targeting.'
+  unknown: A joint policy mapping observations to (a) macro-strategy intent labels—global
+    target region and local positioning—and (b) hierarchical micromanagement labels—level-1
+    action type and level-2 execution detail (direction, target).
+  constraints: Labels are derived from human demonstrations only; no simulated environment
+    or reward signal is available. Training data is heavily imbalanced across scene
+    types, requiring explicit rebalancing. The action space is discrete and multiclass,
+    not continuous.
+  objective: Minimize a weighted sum of cross-entropy losses over four prediction
+    heads (level-1 action, level-2 action, global intent, local intent) to maximize
+    agreement with expert human demonstrations.
+  regime: 'Large-scale supervised regime: ~100M samples from ~120K expert games, operating
+    in a fixed discrete action space with multimodal inputs, evaluated in real-time
+    5v5 competitive matches.'
+  invariants: The hierarchical decomposition (macro intent → micro action) and the
+    scene-type taxonomy remain fixed across all heroes and game phases; the multitask
+    loss structure and feature-encoding pipeline are shared end-to-end without per-hero
+    or per-scene architectural changes.
 failed_attempts:
 - approach: Tencent HMS — phase-specific supervised macro-strategy model
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: HMS addressed only macro-strategy (predicting where to go on the map) using phase-specific
-    supervised models but completely overlooked micromanagement (specific actions to take), making it
-    impossible to function as a standalone system-level AI capable of executing fine-grained gameplay.
+  why_it_failed: HMS addressed only macro-strategy (predicting where to go on the
+    map) using phase-specific supervised models but completely overlooked micromanagement
+    (specific actions to take), making it impossible to function as a standalone system-level
+    AI capable of executing fine-grained gameplay.
   span: s:013
-- approach: OpenAI Five — deep reinforcement learning via self-play with scaled-up PPO for Dota 2
+- approach: OpenAI Five — deep reinforcement learning via self-play with scaled-up
+    PPO for Dota 2
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: OpenAI Five's approach requires massive computational resources and a simulated environment
-    for self-play, which is not always available; it did not demonstrate that pure supervised learning
-    could simultaneously handle both macro-strategy and micromanagement in a unified end-to-end fashion
-    for MOBA games.
+  why_it_failed: OpenAI Five's approach requires massive computational resources and
+    a simulated environment for self-play, which is not always available; it did not
+    demonstrate that pure supervised learning could simultaneously handle both macro-strategy
+    and micromanagement in a unified end-to-end fashion for MOBA games.
   span: s:017
 operator_interface:
   requires:
   - A large demonstration dataset from an expert policy covering the target regime
-  - A decomposable action space admitting a two-level hierarchy (coarse type + fine execution)
-  - A scene or regime taxonomy that partitions the input distribution into identifiable segments
+  - A decomposable action space admitting a two-level hierarchy (coarse type + fine
+    execution)
+  - A scene or regime taxonomy that partitions the input distribution into identifiable
+    segments
   - Multimodal input representation (vector features + spatial/grid features)
   produces:
   - A hierarchical policy achieving expert-level performance within the training distribution
-  - Per-scene tunability allowing targeted fine-grained data augmentation for underrepresented regimes
-  - Auxiliary intent predictions that provide macro-strategy signal to the micromanagement head
+  - Per-scene tunability allowing targeted fine-grained data augmentation for underrepresented
+    regimes
+  - Auxiliary intent predictions that provide macro-strategy signal to the micromanagement
+    head
   conflicts_with:
-  - Regimes where the expert demonstration distribution is absent or severely underrepresented (out-of-distribution
-    tactics)
-  - Domains requiring discovery of strategies beyond the demonstrated distribution (no self-play or exploration)
-  - Action spaces that cannot be decomposed into a two-level hierarchy without loss of critical information
+  - Regimes where the expert demonstration distribution is absent or severely underrepresented
+    (out-of-distribution tactics)
+  - Domains requiring discovery of strategies beyond the demonstrated distribution
+    (no self-play or exploration)
+  - Action spaces that cannot be decomposed into a two-level hierarchy without loss
+    of critical information
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reformulate a complex sequential decision problem as a hierarchical multiclass
+  abstract_form: 'Reformulate a complex sequential decision problem as a hierarchical
+    multiclass
 
     classification task with auxiliary intent heads, trained end-to-end via a
 
@@ -93,14 +113,16 @@ operator_card:
     subsampling to balance regime coverage.
 
     '
-  before_state: 'A sequential decision problem with coupled strategic (macro) and tactical
+  before_state: 'A sequential decision problem with coupled strategic (macro) and
+    tactical
 
     (micro) sub-decisions, where prior approaches either address only one level
 
     or require a simulated environment for self-play reinforcement learning.
 
     '
-  obstacle: 'No unified representation exists that jointly encodes strategic intent and
+  obstacle: 'No unified representation exists that jointly encodes strategic intent
+    and
 
     fine-grained actions from demonstration data alone; macro-only or micro-only
 
@@ -109,7 +131,8 @@ operator_card:
     computationally expensive simulated environments that may be unavailable.
 
     '
-  transformation: '(1) Decompose the action space into a two-level hierarchy (coarse action type
+  transformation: '(1) Decompose the action space into a two-level hierarchy (coarse
+    action type
 
     + fine execution detail). (2) Construct auxiliary intent labels at global and
 
@@ -124,7 +147,8 @@ operator_card:
     adequate coverage of rare but critical regimes.
 
     '
-  invariant_exploited: 'The additive decomposition of a multitask cross-entropy loss: each prediction
+  invariant_exploited: 'The additive decomposition of a multitask cross-entropy loss:
+    each prediction
 
     head''s gradient is independent given shared feature encoding, so auxiliary
 
@@ -135,7 +159,8 @@ operator_card:
     coupled sub-decisions through a single loss surface.
 
     '
-  cost_paid: 'Requires a large curated expert demonstration dataset (on the order of 10^8
+  cost_paid: 'Requires a large curated expert demonstration dataset (on the order
+    of 10^8
 
     samples from ~10^5 games); manual scene taxonomy design and per-scene
 
@@ -147,25 +172,29 @@ operator_card:
 
     '
   preconditions:
-  - Expert demonstration data covering the target decision regime with sufficient volume and diversity
-  - Action space decomposable into a two-level hierarchy (type + execution) without information loss
-  - Existence of a scene or regime taxonomy that partitions the input distribution into semantically meaningful
-    segments
-  - Multimodal input representation available (at least one vector feature set and one spatial/grid feature
-    set)
+  - Expert demonstration data covering the target decision regime with sufficient
+    volume and diversity
+  - Action space decomposable into a two-level hierarchy (type + execution) without
+    information loss
+  - Existence of a scene or regime taxonomy that partitions the input distribution
+    into semantically meaningful segments
+  - Multimodal input representation available (at least one vector feature set and
+    one spatial/grid feature set)
   failure_modes:
-  - Out-of-distribution adversarial tactics absent from or underrepresented in the training distribution
-    cause systematic failure until targeted data is collected and the model is fine-tuned
-  - Inability to discover novel strategies beyond the expert demonstration distribution (no exploration
-    or self-play mechanism)
-  - Scene taxonomy mis-specification leads to residual imbalance in critical regimes, degrading performance
-    in those segments
-  - Two-level action decomposition may lose inter-level dependencies if fine-grained execution choices
-    are strongly coupled to strategic context in ways not captured by the auxiliary intent heads
+  - Out-of-distribution adversarial tactics absent from or underrepresented in the
+    training distribution cause systematic failure until targeted data is collected
+    and the model is fine-tuned
+  - Inability to discover novel strategies beyond the expert demonstration distribution
+    (no exploration or self-play mechanism)
+  - Scene taxonomy mis-specification leads to residual imbalance in critical regimes,
+    degrading performance in those segments
+  - Two-level action decomposition may lose inter-level dependencies if fine-grained
+    execution choices are strongly coupled to strategic context in ways not captured
+    by the auxiliary intent heads
 sources:
 - id: ARXIV-2011.12582
-  title: 'Supervised Learning Achieves Human-Level Performance in MOBA Games: A Case Study of Honor of
-    Kings'
+  title: 'Supervised Learning Achieves Human-Level Performance in MOBA Games: A Case
+    Study of Honor of Kings'
   url: https://arxiv.org/abs/2011.12582
 solves:
 - P-supervised-learning-achieves-human-level-performance-in-
@@ -211,6 +240,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2302.13455
 kind: solved_problem
-title: 'Nickell bias in panel local projection: Financial crises are worse than you think'
+title: 'Nickell bias in panel local projection: Financial crises are worse than you
+  think'
 year: 2026
 streams:
 - economics
@@ -12,137 +13,152 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 8b28bd2a695b181e60b8f833cf761392575f4ae2349998a15d9fe524128cd390
-one_sentence_insight: Panel local projection with fixed effects harbors a hidden Nickell bias from the
-  underlying dynamic VAR structure, systematically underestimating the true economic damage of financial
-  crises.
-the_trick: Split the time dimension into two halves, run the same fixed-effects regression on each half
-  separately, then combine the full-sample and half-sample estimates via the jackknife formula β_spj =
-  2β_fe − ½(β_a + β_b). Because the first-order 1/T bias doubles when T is halved, this linear combination
-  cancels the bias term exactly, restoring asymptotic unbiasedness and valid normal-based inference without
+one_sentence_insight: Panel local projection with fixed effects harbors a hidden Nickell
+  bias from the underlying dynamic VAR structure, systematically underestimating the
+  true economic damage of financial crises.
+the_trick: Split the time dimension into two halves, run the same fixed-effects regression
+  on each half separately, then combine the full-sample and half-sample estimates
+  via the jackknife formula β_spj = 2β_fe − ½(β_a + β_b). Because the first-order
+  1/T bias doubles when T is halved, this linear combination cancels the bias term
+  exactly, restoring asymptotic unbiasedness and valid normal-based inference without
   requiring instrumental variables or closed-form bias corrections.
-counterfactual: Without the SPJ correction, policymakers relying on FE estimates would systematically
-  underestimate both the severity and duration of crisis-induced output losses—by 16% to 75% at peak horizons
-  in real applications—leading to insufficient or prematurely withdrawn interventions calibrated on biased
-  numbers.
+counterfactual: Without the SPJ correction, policymakers relying on FE estimates would
+  systematically underestimate both the severity and duration of crisis-induced output
+  losses—by 16% to 75% at peak horizons in real applications—leading to insufficient
+  or prematurely withdrawn interventions calibrated on biased numbers.
 enabling_conditions:
 - Cross-sectional independence of innovations (no cross-sectional dependence)
 - Strict stationarity of the underlying panel VAR (all roots outside the unit circle)
 - N/T³ → 0 asymptotic regime (moderate T relative to N)
 - Access to both full-sample and half-sample FE estimates from the same specification
 problem_structure:
-  objects: Panel VAR system with N cross-sectional units observed over T time periods; impulse response
-    functions β^(h) mapping a financial shock x_{i,t} to future outcomes y_{i,t+h}; within-group demeaned
-    regressors and errors induced by fixed-effects transformation.
-  unknown: The true impulse response coefficients β^(h) at each horizon h, free from the first-order 1/T
-    Nickell bias that contaminates the fixed-effects estimator.
-  constraints: Strict exogeneity is violated because the composite error e_{i,t+h} depends on future innovations
-    in x that correlate with past x values after within-group demeaning; the bias has closed-form order
-    1/T and attenuates toward zero; no lagged dependent variable appears in the regression but the hidden
-    AR dynamics of x still induce the bias.
-  objective: Construct an estimator that is asymptotically unbiased and asymptotically normal centered
-    at zero under N/T³ → 0, restoring valid t-based inference for impulse response functions in panel
-    local projection.
-  regime: Large-N, moderate-T panel asymptotics with N/T³ → 0; bias is first-order in 1/T and worsens
-    with horizon h and regressor persistence ρ.
-  invariants: The sign and order of the Nickell bias (negative, order 1/T, same sign as β^(0)); the half-sample
-    bias is approximately twice the full-sample bias, enabling exact cancellation via the jackknife linear
-    combination.
+  objects: Panel VAR system with N cross-sectional units observed over T time periods;
+    impulse response functions β^(h) mapping a financial shock x_{i,t} to future outcomes
+    y_{i,t+h}; within-group demeaned regressors and errors induced by fixed-effects
+    transformation.
+  unknown: The true impulse response coefficients β^(h) at each horizon h, free from
+    the first-order 1/T Nickell bias that contaminates the fixed-effects estimator.
+  constraints: Strict exogeneity is violated because the composite error e_{i,t+h}
+    depends on future innovations in x that correlate with past x values after within-group
+    demeaning; the bias has closed-form order 1/T and attenuates toward zero; no lagged
+    dependent variable appears in the regression but the hidden AR dynamics of x still
+    induce the bias.
+  objective: Construct an estimator that is asymptotically unbiased and asymptotically
+    normal centered at zero under N/T³ → 0, restoring valid t-based inference for
+    impulse response functions in panel local projection.
+  regime: Large-N, moderate-T panel asymptotics with N/T³ → 0; bias is first-order
+    in 1/T and worsens with horizon h and regressor persistence ρ.
+  invariants: The sign and order of the Nickell bias (negative, order 1/T, same sign
+    as β^(0)); the half-sample bias is approximately twice the full-sample bias, enabling
+    exact cancellation via the jackknife linear combination.
 failed_attempts:
 - approach: Instrumental variable methods (Arellano-Bond, Blundell-Bond GMM)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: IV methods suffer from weak instrument problems and poor finite-sample performance when
-    regressors are persistent, making them unreliable for the persistent financial shock indicators typical
-    in macro-finance panel LP applications.
+  why_it_failed: IV methods suffer from weak instrument problems and poor finite-sample
+    performance when regressors are persistent, making them unreliable for the persistent
+    financial shock indicators typical in macro-finance panel LP applications.
   span: s:020
 - approach: Analytical bias corrections derived case by case
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Analytical corrections require closed-form bias formulas derived individually for each
-    specification, which is impractical across the wide variety of LP specifications (different lag orders,
-    controls, dependent variable forms) used in empirical macro-finance.
+  why_it_failed: Analytical corrections require closed-form bias formulas derived
+    individually for each specification, which is impractical across the wide variety
+    of LP specifications (different lag orders, controls, dependent variable forms)
+    used in empirical macro-finance.
   span: s:020
-- approach: Single-equation LP framework following Jordà (2005) without recognizing hidden VAR structure
+- approach: Single-equation LP framework following Jordà (2005) without recognizing
+    hidden VAR structure
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The LP literature sidestepped the full VAR system and focused on direct single-equation
-    regressions, creating a blind spot where researchers did not recognize that within-group demeaning
-    still induces Nickell bias through the autoregressive dynamics of x even without explicit lagged y
-    terms.
+  why_it_failed: The LP literature sidestepped the full VAR system and focused on
+    direct single-equation regressions, creating a blind spot where researchers did
+    not recognize that within-group demeaning still induces Nickell bias through the
+    autoregressive dynamics of x even without explicit lagged y terms.
   span: s:019
 operator_interface:
   requires:
-  - Panel data with N cross-sectional units and T time periods satisfying N/T^3 → 0
-  - Underlying DGP contains autoregressive dynamics in regressors (persistence parameter ρ) inducing strict-exogeneity
-    violation after within-group demeaning
-  - First-order bias admits a 1/T expansion so that half-sample bias ≈ 2× full-sample bias
+  - Panel data with N cross-sectional units and T time periods satisfying N/T^3 →
+    0
+  - Underlying DGP contains autoregressive dynamics in regressors (persistence parameter
+    ρ) inducing strict-exogeneity violation after within-group demeaning
+  - First-order bias admits a 1/T expansion so that half-sample bias ≈ 2× full-sample
+    bias
   - Cross-sectional independence of innovations (no cross-sectional dependence)
   - Strict stationarity (all autoregressive roots outside the unit circle)
   produces:
-  - Asymptotically unbiased estimator of the target parameter with first-order 1/T bias cancelled
-  - Asymptotic normality centered at zero, restoring valid t-based inference and confidence intervals
-  - Domain-agnostic applicability to any single-equation panel regression whose regressors carry hidden
-    dynamic structure
+  - Asymptotically unbiased estimator of the target parameter with first-order 1/T
+    bias cancelled
+  - Asymptotic normality centered at zero, restoring valid t-based inference and confidence
+    intervals
+  - Domain-agnostic applicability to any single-equation panel regression whose regressors
+    carry hidden dynamic structure
   conflicts_with:
-  - Near-unit-root or highly persistent regressors where the 1/T bias expansion diverges and the half-sample
-    doubling assumption fails
-  - Cross-sectionally dependent panels where demeaning introduces inter-unit correlation that the jackknife
-    cannot cancel
-  - Very small T (e.g., T < 10) where half-sample effective T/2 is too short for asymptotic approximations
-    to hold
+  - Near-unit-root or highly persistent regressors where the 1/T bias expansion diverges
+    and the half-sample doubling assumption fails
+  - Cross-sectionally dependent panels where demeaning introduces inter-unit correlation
+    that the jackknife cannot cancel
+  - Very small T (e.g., T < 10) where half-sample effective T/2 is too short for asymptotic
+    approximations to hold
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A split-and-recombine jackknife on the time dimension cancels the first-order 1/T bias
-    of a within-group estimator by exploiting the linear scaling of bias with inverse sample size across
-    subsamples.
+  abstract_form: 'A split-and-recombine jackknife on the time dimension cancels the
+    first-order 1/T bias of a within-group estimator by exploiting the linear scaling
+    of bias with inverse sample size across subsamples.
 
     '
-  before_state: 'A fixed-effects panel estimator whose regressors carry hidden autoregressive dynamics,
-    causing within-group demeaning to induce a nonzero correlation between demeaned regressor and demeaned
-    error, yielding an O(1/T) attenuation bias toward zero.
+  before_state: 'A fixed-effects panel estimator whose regressors carry hidden autoregressive
+    dynamics, causing within-group demeaning to induce a nonzero correlation between
+    demeaned regressor and demeaned error, yielding an O(1/T) attenuation bias toward
+    zero.
 
     '
-  obstacle: 'Strict exogeneity is violated because future composite errors depend on past innovations
-    in the regressor; the within-group transformation cannot eliminate this correlation, and the resulting
-    bias does not vanish at standard N/T asymptotics, invalidating conventional inference.
+  obstacle: 'Strict exogeneity is violated because future composite errors depend
+    on past innovations in the regressor; the within-group transformation cannot eliminate
+    this correlation, and the resulting bias does not vanish at standard N/T asymptotics,
+    invalidating conventional inference.
 
     '
-  transformation: 'Partition the T time periods into two halves, compute the same fixed-effects estimator
-    on each half (effective sample T/2, so each half-sample bias ≈ 2× the full-sample bias), then form
-    the linear combination 2×(full-sample) − ½×(half-sample A + half-sample B), which algebraically cancels
-    the first-order 1/T bias term while preserving the leading structural parameter.
+  transformation: 'Partition the T time periods into two halves, compute the same
+    fixed-effects estimator on each half (effective sample T/2, so each half-sample
+    bias ≈ 2× the full-sample bias), then form the linear combination 2×(full-sample)
+    − ½×(half-sample A + half-sample B), which algebraically cancels the first-order
+    1/T bias term while preserving the leading structural parameter.
 
     '
-  invariant_exploited: 'The first-order bias is exactly proportional to 1/T; halving T doubles the bias
-    coefficient, so the specific linear combination 2β_full − ½(β_A + β_B) annihilates the 1/T term identically,
-    leaving only higher-order remainder.
+  invariant_exploited: 'The first-order bias is exactly proportional to 1/T; halving
+    T doubles the bias coefficient, so the specific linear combination 2β_full − ½(β_A
+    + β_B) annihilates the 1/T term identically, leaving only higher-order remainder.
 
     '
-  cost_paid: 'Effective time-dimension sample size is halved for each sub-estimation (T → T/2), inflating
-    variance of the half-sample estimates; the jackknife combination partially recovers this but the estimator
-    carries higher variance than the naive full-sample FE estimator. Requires N/T^3 → 0 for asymptotic
-    validity, a stricter condition than the standard N/T → c regime.
+  cost_paid: 'Effective time-dimension sample size is halved for each sub-estimation
+    (T → T/2), inflating variance of the half-sample estimates; the jackknife combination
+    partially recovers this but the estimator carries higher variance than the naive
+    full-sample FE estimator. Requires N/T^3 → 0 for asymptotic validity, a stricter
+    condition than the standard N/T → c regime.
 
     '
   preconditions:
-  - Regressors exhibit autoregressive persistence (ρ ≠ 0) creating hidden dynamic structure in an otherwise
-    static-looking regression
-  - First-order bias admits a closed-form 1/T expansion (analytically derivable or at least order-identifiable)
+  - Regressors exhibit autoregressive persistence (ρ ≠ 0) creating hidden dynamic
+    structure in an otherwise static-looking regression
+  - First-order bias admits a closed-form 1/T expansion (analytically derivable or
+    at least order-identifiable)
   - Cross-sectional units are independent (no cross-sectional dependence in innovations)
   - All autoregressive roots lie strictly outside the unit circle (strict stationarity)
   - T is large enough that T/2 remains in the asymptotic regime for half-sample estimates
   failure_modes:
-  - Near-unit-root regressors where the 1/T bias expansion is not the dominant term and the half-sample
-    doubling assumption breaks down
-  - Cross-sectionally dependent panels where demeaning introduces inter-unit correlation that the time-split
-    jackknife cannot address
-  - Very short panels (small T) where half-sample estimates are too noisy for the asymptotic bias-cancellation
-    argument to hold in finite samples
-  - Nonlinear or non-separable models where the additive bias decomposition underlying the jackknife identity
-    does not apply
+  - Near-unit-root regressors where the 1/T bias expansion is not the dominant term
+    and the half-sample doubling assumption breaks down
+  - Cross-sectionally dependent panels where demeaning introduces inter-unit correlation
+    that the time-split jackknife cannot address
+  - Very short panels (small T) where half-sample estimates are too noisy for the
+    asymptotic bias-cancellation argument to hold in finite samples
+  - Nonlinear or non-separable models where the additive bias decomposition underlying
+    the jackknife identity does not apply
 sources:
 - id: ARXIV-2302.13455
-  title: 'Nickell bias in panel local projection: Financial crises are worse than you think'
+  title: 'Nickell bias in panel local projection: Financial crises are worse than
+    you think'
   url: https://doi.org/10.1016/j.jinteco.2025.104210
 solves:
 - P-nickell-bias-in-panel-local-projection-financial-crises-
@@ -184,6 +200,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

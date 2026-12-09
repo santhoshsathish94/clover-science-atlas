@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1912.00640
 kind: solved_problem
-title: Temperature effects on the ionic conductivity in concentrated alkaline electrolyte solutions
+title: Temperature effects on the ionic conductivity in concentrated alkaline electrolyte
+  solutions
 year: 2019
 streams:
 - chemistry
@@ -12,146 +13,166 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: cc6c4d0a7df472623ff3a40b334c7e5f073f64e64c946c2bbd71deb2509c9056
-one_sentence_insight: In concentrated NaOH solutions, higher temperature amplifies proton-transfer contributions
-  to conductivity and increases deviations from the Nernst-Einstein relation.
-the_trick: 'The authors exploit a fundamental asymmetry: proton transfer events contribute to the mean
-  squared displacement (MSD) of OH⁻ ions but do not contribute to the velocity correlation function (VCF),
-  because a proton hop changes position without changing velocity. By computing OH⁻ self-diffusion coefficients
-  from both MSD and VCF and taking their difference, they cleanly isolate the proton-transfer contribution
-  from all other effects. The distinct diffusion coefficients extracted from VCFs then capture cross-correlated
-  ion motions, revealing their hydrodynamic character.'
-counterfactual: Without the MSD-vs-VCF decomposition, all deviations from Nernst-Einstein conductivity
-  would be incorrectly attributed to ion-pairing, completely missing the dominant role of temperature-enhanced
-  proton transfer and the hydrodynamic nature of cross-correlated ion motions.
+one_sentence_insight: In concentrated NaOH solutions, higher temperature amplifies
+  proton-transfer contributions to conductivity and increases deviations from the
+  Nernst-Einstein relation.
+the_trick: 'The authors exploit a fundamental asymmetry: proton transfer events contribute
+  to the mean squared displacement (MSD) of OH⁻ ions but do not contribute to the
+  velocity correlation function (VCF), because a proton hop changes position without
+  changing velocity. By computing OH⁻ self-diffusion coefficients from both MSD and
+  VCF and taking their difference, they cleanly isolate the proton-transfer contribution
+  from all other effects. The distinct diffusion coefficients extracted from VCFs
+  then capture cross-correlated ion motions, revealing their hydrodynamic character.'
+counterfactual: Without the MSD-vs-VCF decomposition, all deviations from Nernst-Einstein
+  conductivity would be incorrectly attributed to ion-pairing, completely missing
+  the dominant role of temperature-enhanced proton transfer and the hydrodynamic nature
+  of cross-correlated ion motions.
 enabling_conditions:
-- DFT-quality neural network potentials trained on dispersion-corrected GGA-level calculations for NaOH
-  solutions, validated against experiment
-- Long-timescale MD simulations (15 ns NVT) accessible via NNP surrogate, covering 10 concentrations (0.896–24.509
-  m) at two temperatures (293 K and 323 K)
+- DFT-quality neural network potentials trained on dispersion-corrected GGA-level
+  calculations for NaOH solutions, validated against experiment
+- Long-timescale MD simulations (15 ns NVT) accessible via NNP surrogate, covering
+  10 concentrations (0.896–24.509 m) at two temperatures (293 K and 323 K)
 - Hungarian algorithm to track OH⁻ identity through proton transfer events in MD trajectories
-- Experimental conductivity measurements up to 25 molality at 293 K and 323 K for validation
+- Experimental conductivity measurements up to 25 molality at 293 K and 323 K for
+  validation
 problem_structure:
-  objects: Concentrated aqueous NaOH electrolyte solutions modeled as collections of Na⁺ cations, OH⁻
-    anions, and H₂O molecules. Key derived quantities are self-diffusion coefficients (D₊, D₋) from MSD
-    and VCF, distinct diffusion coefficients (D₊ᵈ, D₋ᵈ, D₊₋ᵈ) from cross-velocity correlations, and itinerant
-    polarization P(t) in the simulation box.
-  unknown: The decomposition of ionic conductivity σ into its Nernst-Einstein part and distinct-diffusion
-    corrections, and the relative magnitudes of proton-transfer versus ion-pairing versus hydrodynamic
-    cross-correlation contributions at each concentration and temperature.
-  constraints: Conductivity must satisfy the Green-Kubo identity σ_GK = σ_N-E + σ₊ᵈ + σ₋ᵈ + σ₊₋ᵈ. Proton
-    transfer affects MSD but not VCF by construction. Finite-size effects must be corrected via Yeh-Hummer
-    relation. The NNP must remain within its training domain of concentrations and temperatures.
-  objective: Identify and quantify which physical mechanism—proton transfer, ion-pairing, or hydrodynamic
-    cross-correlations—dominates the deviation from Nernst-Einstein conductivity at each concentration
-    and temperature, and explain the temperature dependence.
-  regime: Concentrated electrolyte solutions (0.896–24.509 molality) at ambient and elevated temperatures
-    (293 K and 323 K), where Nernst-Einstein breaks down and long-timescale dynamics are needed for conductivity
-    convergence.
-  invariants: Charge neutrality of the solution. The Green-Kubo conductivity decomposition identity. The
-    sum of distinct diffusion contributions from VCFs must equal (σ_GK − σ_N-E) computed from MSD, within
-    statistical error.
+  objects: Concentrated aqueous NaOH electrolyte solutions modeled as collections
+    of Na⁺ cations, OH⁻ anions, and H₂O molecules. Key derived quantities are self-diffusion
+    coefficients (D₊, D₋) from MSD and VCF, distinct diffusion coefficients (D₊ᵈ,
+    D₋ᵈ, D₊₋ᵈ) from cross-velocity correlations, and itinerant polarization P(t) in
+    the simulation box.
+  unknown: The decomposition of ionic conductivity σ into its Nernst-Einstein part
+    and distinct-diffusion corrections, and the relative magnitudes of proton-transfer
+    versus ion-pairing versus hydrodynamic cross-correlation contributions at each
+    concentration and temperature.
+  constraints: Conductivity must satisfy the Green-Kubo identity σ_GK = σ_N-E + σ₊ᵈ
+    + σ₋ᵈ + σ₊₋ᵈ. Proton transfer affects MSD but not VCF by construction. Finite-size
+    effects must be corrected via Yeh-Hummer relation. The NNP must remain within
+    its training domain of concentrations and temperatures.
+  objective: Identify and quantify which physical mechanism—proton transfer, ion-pairing,
+    or hydrodynamic cross-correlations—dominates the deviation from Nernst-Einstein
+    conductivity at each concentration and temperature, and explain the temperature
+    dependence.
+  regime: Concentrated electrolyte solutions (0.896–24.509 molality) at ambient and
+    elevated temperatures (293 K and 323 K), where Nernst-Einstein breaks down and
+    long-timescale dynamics are needed for conductivity convergence.
+  invariants: Charge neutrality of the solution. The Green-Kubo conductivity decomposition
+    identity. The sum of distinct diffusion contributions from VCFs must equal (σ_GK
+    − σ_N-E) computed from MSD, within statistical error.
 failed_attempts:
 - approach: Finite-field DFT-based molecular dynamics to accelerate polarization convergence
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Finite-field methods speed up convergence of the polarization P but remain limited to
-    DFT-level timescales, which are far too short to capture the long-timescale diffusive motions needed
-    for concentrated solutions at multiple temperatures.
+  why_it_failed: Finite-field methods speed up convergence of the polarization P but
+    remain limited to DFT-level timescales, which are far too short to capture the
+    long-timescale diffusive motions needed for concentrated solutions at multiple
+    temperatures.
   span: s:011
 - approach: Reactive force fields to access longer simulation timescales
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Reactive force fields can reach the necessary long timescales but lack DFT-quality accuracy,
-    so they cannot simultaneously provide the accuracy and the simulation length required for concentrated
-    NaOH solutions across a range of temperatures.
+  why_it_failed: Reactive force fields can reach the necessary long timescales but
+    lack DFT-quality accuracy, so they cannot simultaneously provide the accuracy
+    and the simulation length required for concentrated NaOH solutions across a range
+    of temperatures.
   span: s:011
 - approach: Attributing all Nernst-Einstein deviations to ion-pairing alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without decomposing MSD-based versus VCF-based diffusion coefficients, proton-transfer
-    effects and ion-pairing effects are confounded in the total conductivity deviation, making it impossible
-    to identify which mechanism dominates at each concentration and temperature.
+  why_it_failed: Without decomposing MSD-based versus VCF-based diffusion coefficients,
+    proton-transfer effects and ion-pairing effects are confounded in the total conductivity
+    deviation, making it impossible to identify which mechanism dominates at each
+    concentration and temperature.
   span: s:024
 operator_interface:
   requires:
-  - A single aggregate observable that is the sum of contributions from multiple distinct microscopic
-    mechanisms
-  - At least two complementary trajectory statistics whose sensitivity to each mechanism differs (one
-    mechanism affects one statistic but not the other)
-  - A validated surrogate model capable of reaching the timescale needed for converged transport statistics
-  - An additive decomposition identity expressing the aggregate as a sum of per-species and cross-species
-    terms
+  - A single aggregate observable that is the sum of contributions from multiple distinct
+    microscopic mechanisms
+  - At least two complementary trajectory statistics whose sensitivity to each mechanism
+    differs (one mechanism affects one statistic but not the other)
+  - A validated surrogate model capable of reaching the timescale needed for converged
+    transport statistics
+  - An additive decomposition identity expressing the aggregate as a sum of per-species
+    and cross-species terms
   produces:
   - Per-mechanism quantitative attribution of the aggregate observable
   - Isolation of the mechanism that contributes to one statistic but not the other
-  - Confirmation of whether cross-species correlations are hydrodynamic or mechanistic in origin
+  - Confirmation of whether cross-species correlations are hydrodynamic or mechanistic
+    in origin
   conflicts_with:
-  - When all contributing mechanisms affect both trajectory statistics identically, the decomposition
-    becomes degenerate and cannot separate them
-  - When the surrogate model is untrained or extrapolated outside its validated domain, transport statistics
-    are unreliable
-  - When finite-size or boundary artifacts dominate the deviation between the two statistics, masking
-    the mechanistic signal
+  - When all contributing mechanisms affect both trajectory statistics identically,
+    the decomposition becomes degenerate and cannot separate them
+  - When the surrogate model is untrained or extrapolated outside its validated domain,
+    transport statistics are unreliable
+  - When finite-size or boundary artifacts dominate the deviation between the two
+    statistics, masking the mechanistic signal
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Decompose a single aggregate transport observable into additive per-component and cross-component
-    contributions by exploiting a differential sensitivity asymmetry—where one mechanism is visible in
-    one trajectory statistic but invisible in another—thereby isolating each mechanism''s contribution
-    without direct perturbation.
+  abstract_form: 'Decompose a single aggregate transport observable into additive
+    per-component and cross-component contributions by exploiting a differential sensitivity
+    asymmetry—where one mechanism is visible in one trajectory statistic but invisible
+    in another—thereby isolating each mechanism''s contribution without direct perturbation.
 
     '
-  before_state: 'A many-body system whose macroscopic transport coefficient is measured (or computed)
-    as a single aggregate quantity, with multiple microscopic mechanisms contributing simultaneously and
-    no way to distinguish their individual magnitudes from the aggregate alone.
+  before_state: 'A many-body system whose macroscopic transport coefficient is measured
+    (or computed) as a single aggregate quantity, with multiple microscopic mechanisms
+    contributing simultaneously and no way to distinguish their individual magnitudes
+    from the aggregate alone.
 
     '
-  obstacle: 'Two or more distinct microscopic mechanisms contribute to the same aggregate observable,
-    and at least one mechanism is confounded with others because it affects all measured quantities in
-    the same way, making attribution from any single measurement ambiguous.
+  obstacle: 'Two or more distinct microscopic mechanisms contribute to the same aggregate
+    observable, and at least one mechanism is confounded with others because it affects
+    all measured quantities in the same way, making attribution from any single measurement
+    ambiguous.
 
     '
-  transformation: 'Compute the same transport-relevant quantity from two complementary trajectory statistics
-    that have different sensitivity profiles to the underlying mechanisms. The mechanism that appears
-    in one statistic but not the other is isolated by subtraction. The remaining contributions are then
-    decomposed additively into per-species self-terms and cross-species correlation terms using a known
-    algebraic identity, yielding a full attribution of the aggregate.
+  transformation: 'Compute the same transport-relevant quantity from two complementary
+    trajectory statistics that have different sensitivity profiles to the underlying
+    mechanisms. The mechanism that appears in one statistic but not the other is isolated
+    by subtraction. The remaining contributions are then decomposed additively into
+    per-species self-terms and cross-species correlation terms using a known algebraic
+    identity, yielding a full attribution of the aggregate.
 
     '
-  invariant_exploited: 'A differential-sensitivity invariant: one transport mechanism (e.g., structural
-    rearrangement events tracked by displacement) contributes to one trajectory statistic (mean-squared
-    displacement) but is invisible to another (velocity correlation function), because the latter depends
-    only on instantaneous velocities, not on topological identity changes. This asymmetry acts as a projection
-    that cancels the confounding mechanism from one channel, leaving it as a residual when the two channels
-    are compared.
+  invariant_exploited: 'A differential-sensitivity invariant: one transport mechanism
+    (e.g., structural rearrangement events tracked by displacement) contributes to
+    one trajectory statistic (mean-squared displacement) but is invisible to another
+    (velocity correlation function), because the latter depends only on instantaneous
+    velocities, not on topological identity changes. This asymmetry acts as a projection
+    that cancels the confounding mechanism from one channel, leaving it as a residual
+    when the two channels are compared.
 
     '
-  cost_paid: 'Requires two independent long-timescale trajectory computations (or two statistics from
-    the same trajectory) to achieve statistical convergence of both the displacement-based and velocity-based
-    quantities; additionally requires a validated surrogate potential to reach the necessary timescale,
-    and a known additive decomposition identity to partition the residual into per-species and cross-species
-    terms.
+  cost_paid: 'Requires two independent long-timescale trajectory computations (or
+    two statistics from the same trajectory) to achieve statistical convergence of
+    both the displacement-based and velocity-based quantities; additionally requires
+    a validated surrogate potential to reach the necessary timescale, and a known
+    additive decomposition identity to partition the residual into per-species and
+    cross-species terms.
 
     '
   preconditions:
-  - At least one contributing mechanism must exhibit a differential sensitivity asymmetry between two
-    accessible trajectory statistics
-  - The aggregate observable must admit an additive decomposition into per-component and cross-component
-    terms
-  - The surrogate model must be validated within the thermodynamic state space of interest
-  - Finite-size corrections to individual statistics must be small relative to the inter-statistic deviation
-    being measured
+  - At least one contributing mechanism must exhibit a differential sensitivity asymmetry
+    between two accessible trajectory statistics
+  - The aggregate observable must admit an additive decomposition into per-component
+    and cross-component terms
+  - The surrogate model must be validated within the thermodynamic state space of
+    interest
+  - Finite-size corrections to individual statistics must be small relative to the
+    inter-statistic deviation being measured
   failure_modes:
-  - If all mechanisms affect both trajectory statistics identically, the subtraction yields zero and no
-    mechanism is isolated
-  - If a new transport mechanism emerges outside the validated domain of the surrogate model, the decomposition
-    attributes its effect incorrectly
-  - If the additive decomposition identity does not hold (e.g., strong nonlinear coupling between species),
-    the per-term attribution is invalid
-  - If finite-size or boundary artifacts are comparable to the mechanistic signal, they are misattributed
-    to a transport mechanism
+  - If all mechanisms affect both trajectory statistics identically, the subtraction
+    yields zero and no mechanism is isolated
+  - If a new transport mechanism emerges outside the validated domain of the surrogate
+    model, the decomposition attributes its effect incorrectly
+  - If the additive decomposition identity does not hold (e.g., strong nonlinear coupling
+    between species), the per-term attribution is invalid
+  - If finite-size or boundary artifacts are comparable to the mechanistic signal,
+    they are misattributed to a transport mechanism
 sources:
 - id: ARXIV-1912.00640
-  title: Temperature effects on the ionic conductivity in concentrated alkaline electrolyte solutions
+  title: Temperature effects on the ionic conductivity in concentrated alkaline electrolyte
+    solutions
   url: https://arxiv.org/abs/1912.00640
 solves:
 - P-temperature-effects-on-the-ionic-conductivity-in-concent
@@ -193,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

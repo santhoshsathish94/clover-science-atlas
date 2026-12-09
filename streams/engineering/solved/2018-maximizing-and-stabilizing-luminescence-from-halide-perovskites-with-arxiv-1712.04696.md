@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1712.04696
 kind: solved_problem
-title: Maximizing and stabilizing luminescence from halide perovskites with potassium passivation
+title: Maximizing and stabilizing luminescence from halide perovskites with potassium
+  passivation
 year: 2018
 streams:
 - engineering
@@ -12,126 +13,143 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2314cd2a099d5f2e242d628115513db285cad0d61675413ff9efd1d25c21968a
-one_sentence_insight: Adding potassium iodide to perovskite precursors simultaneously fills halide vacancies
-  and immobilises excess halides at grain boundaries, solving two degradation problems with one additive.
-the_trick: Potassium ions bind to excess halide ions released during KI dissolution, immobilising them
-  as benign potassium-halide species that phase-segregate into K- and Br-rich interlayers at grain boundaries
-  and surfaces. These interlayers passivate non-radiative recombination centres (halide vacancies) without
-  introducing mobile ionic defects, while the excess halide component fills the vacancies directly — a
-  dual mechanism that preserves carrier mobility up to x ≈ 0.1.
-counterfactual: Without potassium passivation, the same mixed-halide perovskite films suffer a 6.7× PLQE
-  collapse when interfaced with an electron-collecting electrode (dropping to 3.0%), and solar cells stall
-  at 17.3% efficiency with severe current-voltage hysteresis instead of reaching 21.5% with hysteresis
-  eliminated.
+one_sentence_insight: Adding potassium iodide to perovskite precursors simultaneously
+  fills halide vacancies and immobilises excess halides at grain boundaries, solving
+  two degradation problems with one additive.
+the_trick: Potassium ions bind to excess halide ions released during KI dissolution,
+  immobilising them as benign potassium-halide species that phase-segregate into K-
+  and Br-rich interlayers at grain boundaries and surfaces. These interlayers passivate
+  non-radiative recombination centres (halide vacancies) without introducing mobile
+  ionic defects, while the excess halide component fills the vacancies directly —
+  a dual mechanism that preserves carrier mobility up to x ≈ 0.1.
+counterfactual: Without potassium passivation, the same mixed-halide perovskite films
+  suffer a 6.7× PLQE collapse when interfaced with an electron-collecting electrode
+  (dropping to 3.0%), and solar cells stall at 17.3% efficiency with severe current-voltage
+  hysteresis instead of reaching 21.5% with hysteresis eliminated.
 enabling_conditions:
-- Triple-cation mixed-halide perovskite composition (Cs,FA,MA)Pb(I,Br)₃ with tunable Br fraction for bandgap
-  engineering
-- KI soluble in DMF/DMSO (4:1 v:v) at 1.5 M concentration for straightforward precursor integration
-- Optimal K fraction x = [K]/([A]+[K]) ≈ 0.1 balancing vacancy passivation against charge transport perturbation
-- STEM-EDX multivariate statistical analysis capability to resolve K-halide-rich grain boundary phases
+- Triple-cation mixed-halide perovskite composition (Cs,FA,MA)Pb(I,Br)₃ with tunable
+  Br fraction for bandgap engineering
+- KI soluble in DMF/DMSO (4:1 v:v) at 1.5 M concentration for straightforward precursor
+  integration
+- Optimal K fraction x = [K]/([A]+[K]) ≈ 0.1 balancing vacancy passivation against
+  charge transport perturbation
+- STEM-EDX multivariate statistical analysis capability to resolve K-halide-rich grain
+  boundary phases
 problem_structure:
-  objects: Mixed-halide perovskite thin films (Cs,FA,MA)Pb(I₁₋ₓBrₓ)₃ with grain boundaries, surfaces,
-    and halide vacancy defects; KI additive in DMF/DMSO precursor solution; electron-collecting (TiO₂)
-    and hole-collecting (Spiro-OMeTAD) interfaces.
-  unknown: Optimal potassium fraction x that maximises photoluminescence quantum yield and solar cell
-    efficiency while minimising photo-induced ion migration and current-voltage hysteresis.
-  constraints: Carrier mobility must remain above ~42 cm²V⁻¹s⁻¹ (unperturbed value) to avoid transport
-    losses; K-halide interlayer thickness at grain boundaries must not exceed a threshold that blocks
-    charge extraction; halide stoichiometry must be maintained to preserve perovskite crystal phase.
-  objective: Maximise internal PLQE and power conversion efficiency while eliminating hysteresis and stabilising
-    emission spectra under continuous illumination.
-  regime: Thin-film polycrystalline perovskite optoelectronics at 1-sun illumination; mixed-halide compositions
-    with bandgaps 1.70–1.89 eV relevant to tandem solar cells; champion-cell scale with statistical distributions
-    across 10 devices per composition.
-  invariants: Perovskite crystal structure and bandgap are preserved at x ≤ 0.1; carrier mobility remains
-    constant at ~42 cm²V⁻¹s⁻¹ for x ≤ 0.1; the K-halide-rich phase segregates exclusively to grain boundaries
-    and surfaces rather than the perovskite bulk.
+  objects: Mixed-halide perovskite thin films (Cs,FA,MA)Pb(I₁₋ₓBrₓ)₃ with grain boundaries,
+    surfaces, and halide vacancy defects; KI additive in DMF/DMSO precursor solution;
+    electron-collecting (TiO₂) and hole-collecting (Spiro-OMeTAD) interfaces.
+  unknown: Optimal potassium fraction x that maximises photoluminescence quantum yield
+    and solar cell efficiency while minimising photo-induced ion migration and current-voltage
+    hysteresis.
+  constraints: Carrier mobility must remain above ~42 cm²V⁻¹s⁻¹ (unperturbed value)
+    to avoid transport losses; K-halide interlayer thickness at grain boundaries must
+    not exceed a threshold that blocks charge extraction; halide stoichiometry must
+    be maintained to preserve perovskite crystal phase.
+  objective: Maximise internal PLQE and power conversion efficiency while eliminating
+    hysteresis and stabilising emission spectra under continuous illumination.
+  regime: Thin-film polycrystalline perovskite optoelectronics at 1-sun illumination;
+    mixed-halide compositions with bandgaps 1.70–1.89 eV relevant to tandem solar
+    cells; champion-cell scale with statistical distributions across 10 devices per
+    composition.
+  invariants: Perovskite crystal structure and bandgap are preserved at x ≤ 0.1; carrier
+    mobility remains constant at ~42 cm²V⁻¹s⁻¹ for x ≤ 0.1; the K-halide-rich phase
+    segregates exclusively to grain boundaries and surfaces rather than the perovskite
+    bulk.
 failed_attempts:
-- approach: Passivating agents that fill halide vacancies but introduce new mobile species such as iodide
-    interstitials
+- approach: Passivating agents that fill halide vacancies but introduce new mobile
+    species such as iodide interstitials
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Passivating agents that filled halide vacancies also introduced new species — such as
-    iodide interstitials — that could themselves create additional non-radiative decay pathways and provide
-    mobile species responsible for photo-induced and field-induced halide migration, creating a trade-off
-    between passivation quality and charge extraction.
+  why_it_failed: Passivating agents that filled halide vacancies also introduced new
+    species — such as iodide interstitials — that could themselves create additional
+    non-radiative decay pathways and provide mobile species responsible for photo-induced
+    and field-induced halide migration, creating a trade-off between passivation quality
+    and charge extraction.
   span: s:015
 - approach: Simply adding excess halide to fill vacancies without chemical immobilisation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Excess halides that were not chemically immobilised by a complexing agent remained mobile
-    and became new sources of instability, driving photo-induced ion segregation and bandgap drift rather
-    than preventing it.
+  why_it_failed: Excess halides that were not chemically immobilised by a complexing
+    agent remained mobile and became new sources of instability, driving photo-induced
+    ion segregation and bandgap drift rather than preventing it.
   span: s:015
 operator_interface:
   requires:
-  - A host lattice with intrinsic point defects (vacancies) at surfaces and grain boundaries that create
-    non-radiative recombination or degradation pathways
-  - A secondary species (additive) that can selectively bind to excess or mobile defect-related species,
-    immobilising them as inert complexes at boundary regions
-  - An optimal loading fraction exists below which the secondary species does not disrupt the primary
-    transport pathway
+  - A host lattice with intrinsic point defects (vacancies) at surfaces and grain
+    boundaries that create non-radiative recombination or degradation pathways
+  - A secondary species (additive) that can selectively bind to excess or mobile defect-related
+    species, immobilising them as inert complexes at boundary regions
+  - An optimal loading fraction exists below which the secondary species does not
+    disrupt the primary transport pathway
   produces:
-  - Simultaneous passivation of non-radiative defect sites and immobilisation of mobile species at grain
-    boundaries, with preserved charge carrier transport up to the optimal loading
-  - A stable output state where defect density is reduced and mobile-species concentration at reactive
-    boundaries is suppressed
+  - Simultaneous passivation of non-radiative defect sites and immobilisation of mobile
+    species at grain boundaries, with preserved charge carrier transport up to the
+    optimal loading
+  - A stable output state where defect density is reduced and mobile-species concentration
+    at reactive boundaries is suppressed
   conflicts_with:
-  - Loading fraction exceeding the optimal threshold, where excess secondary-species complexes accumulate
-    at boundaries and impede the primary transport pathway
+  - Loading fraction exceeding the optimal threshold, where excess secondary-species
+    complexes accumulate at boundaries and impede the primary transport pathway
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: dual_function_boundary_passivation
-  abstract_form: 'Introduce a secondary species that simultaneously fills vacancy-type defects in a host
-    lattice (via its mobile constituent) and immobilises excess mobile species at boundary regions (via
-    its immobile counter-ion), achieving dual defect passivation and species stabilisation without disrupting
-    bulk transport up to a critical loading fraction.
+  abstract_form: 'Introduce a secondary species that simultaneously fills vacancy-type
+    defects in a host lattice (via its mobile constituent) and immobilises excess
+    mobile species at boundary regions (via its immobile counter-ion), achieving dual
+    defect passivation and species stabilisation without disrupting bulk transport
+    up to a critical loading fraction.
 
     '
-  before_state: 'A host lattice with a high density of vacancy-type defects at surfaces and grain boundaries,
-    creating non-radiative recombination centres, and with mobile excess species at those boundaries that
-    undergo field- or light-induced migration, causing progressive degradation of performance.
+  before_state: 'A host lattice with a high density of vacancy-type defects at surfaces
+    and grain boundaries, creating non-radiative recombination centres, and with mobile
+    excess species at those boundaries that undergo field- or light-induced migration,
+    causing progressive degradation of performance.
 
     '
-  obstacle: 'Passivating agents that fill vacancies also introduce new mobile species that become additional
-    sources of instability; simply adding excess of the deficient species fills vacancies but leaves the
-    excess mobile and susceptible to migration, creating a trade-off between defect passivation and species
-    mobility.
+  obstacle: 'Passivating agents that fill vacancies also introduce new mobile species
+    that become additional sources of instability; simply adding excess of the deficient
+    species fills vacancies but leaves the excess mobile and susceptible to migration,
+    creating a trade-off between defect passivation and species mobility.
 
     '
-  transformation: 'Add a compound at a controlled sub-critical fraction whose mobile constituent fills
-    lattice vacancies (eliminating non-radiative centres) while its immobile counter-ion binds excess
-    mobile species into inert complexes that phase-segregate to grain boundaries and surfaces, immobilising
-    them and preventing migration.
+  transformation: 'Add a compound at a controlled sub-critical fraction whose mobile
+    constituent fills lattice vacancies (eliminating non-radiative centres) while
+    its immobile counter-ion binds excess mobile species into inert complexes that
+    phase-segregate to grain boundaries and surfaces, immobilising them and preventing
+    migration.
 
     '
-  invariant_exploited: 'Differential binding affinity: the counter-ion selectively binds the mobile species
-    with sufficient strength to immobilise them at boundaries but without introducing new electronic states
-    within the transport gap, preserving bulk carrier mobility up to the critical loading.
+  invariant_exploited: 'Differential binding affinity: the counter-ion selectively
+    binds the mobile species with sufficient strength to immobilise them at boundaries
+    but without introducing new electronic states within the transport gap, preserving
+    bulk carrier mobility up to the critical loading.
 
     '
-  cost_paid: 'A narrow optimal loading window (x ≈ 0.1 in the demonstrated case); beyond this, excess
-    counter-ion complexes accumulate at boundaries and degrade carrier mobility from ~42 to ~30 cm²V⁻¹s⁻¹,
-    representing a sharp trade-off between passivation completeness and transport integrity.
+  cost_paid: 'A narrow optimal loading window (x ≈ 0.1 in the demonstrated case);
+    beyond this, excess counter-ion complexes accumulate at boundaries and degrade
+    carrier mobility from ~42 to ~30 cm²V⁻¹s⁻¹, representing a sharp trade-off between
+    passivation completeness and transport integrity.
 
     '
   preconditions:
-  - The host lattice must possess vacancy-type defects at surfaces and grain boundaries that act as non-radiative
-    or degradation centres
-  - The secondary species must have one constituent that fills the vacancy type and another that selectively
-    binds the excess mobile species into immobile complexes
-  - The immobile complexes must phase-segregate to boundary regions rather than penetrating the bulk transport
-    channel at the target loading fraction
+  - The host lattice must possess vacancy-type defects at surfaces and grain boundaries
+    that act as non-radiative or degradation centres
+  - The secondary species must have one constituent that fills the vacancy type and
+    another that selectively binds the excess mobile species into immobile complexes
+  - The immobile complexes must phase-segregate to boundary regions rather than penetrating
+    the bulk transport channel at the target loading fraction
   failure_modes:
-  - Loading fraction exceeds the critical threshold, causing excess secondary-species complexes to accumulate
-    at boundaries and impede charge or mass transport
-  - The counter-ion introduces new electronic defect states within the transport gap, creating additional
-    non-radiative pathways instead of eliminating them
-  - The immobile complexes do not preferentially segregate to boundaries but instead distribute into the
-    bulk, disrupting the host lattice periodicity
+  - Loading fraction exceeds the critical threshold, causing excess secondary-species
+    complexes to accumulate at boundaries and impede charge or mass transport
+  - The counter-ion introduces new electronic defect states within the transport gap,
+    creating additional non-radiative pathways instead of eliminating them
+  - The immobile complexes do not preferentially segregate to boundaries but instead
+    distribute into the bulk, disrupting the host lattice periodicity
 sources:
 - id: ARXIV-1712.04696
-  title: Maximizing and stabilizing luminescence from halide perovskites with potassium passivation
+  title: Maximizing and stabilizing luminescence from halide perovskites with potassium
+    passivation
   url: https://doi.org/10.1038/nature25989
 solves:
 - P-maximizing-and-stabilizing-luminescence-from-halide-pero
@@ -173,6 +191,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

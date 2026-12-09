@@ -12,143 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8ec520b98f65dc6585a5a1ca7efe4b3569094baded2448bb77505406f2eb1b41
-one_sentence_insight: The R package dagitty tests whether a DAG is consistent with its dataset via d-separation
-  implications and finds adjustment sets valid across all statistically equivalent DAGs.
-the_trick: Rather than trusting a single DAG specification, dagitty enumerates all DAGs that are statistically
-  equivalent to the given one and identifies covariate adjustment sets that remain valid for the entire
-  equivalence class. This means that even if some arrow directions are misspecified—because different
-  DAGs can encode exactly the same testable conditional independencies—the chosen adjustment set is still
-  correct. The package also tests each implied conditional independence statistically via partial-correlation
-  residual tests with Holm-Bonferroni correction, flagging DAG-dataset inconsistencies.
-counterfactual: Without equivalence-class reasoning, researchers would have to rely on a single DAG being
-  perfectly specified, yet different DAGs (e.g., full mediation X→M→Y versus X←M←Y) share identical testable
-  implications and cannot be distinguished from data alone. This leaves the chosen adjustment set potentially
-  invalid under the true causal structure.
+one_sentence_insight: The R package dagitty tests whether a DAG is consistent with
+  its dataset via d-separation implications and finds adjustment sets valid across
+  all statistically equivalent DAGs.
+the_trick: Rather than trusting a single DAG specification, dagitty enumerates all
+  DAGs that are statistically equivalent to the given one and identifies covariate
+  adjustment sets that remain valid for the entire equivalence class. This means that
+  even if some arrow directions are misspecified—because different DAGs can encode
+  exactly the same testable conditional independencies—the chosen adjustment set is
+  still correct. The package also tests each implied conditional independence statistically
+  via partial-correlation residual tests with Holm-Bonferroni correction, flagging
+  DAG-dataset inconsistencies.
+counterfactual: Without equivalence-class reasoning, researchers would have to rely
+  on a single DAG being perfectly specified, yet different DAGs (e.g., full mediation
+  X→M→Y versus X←M←Y) share identical testable implications and cannot be distinguished
+  from data alone. This leaves the chosen adjustment set potentially invalid under
+  the true causal structure.
 enabling_conditions:
-- d-separation criterion provides a complete graphical characterization of conditional independencies
-  implied by a DAG
-- Statistical equivalence classes of DAGs can be enumerated algorithmically (same skeleton, same v-structures)
-- The same JavaScript DAGitty engine is integrated into R via the V8 package, ensuring feature synchronization
-  without re-implementation
-- Holm-Bonferroni correction allows valid multiple-testing inference without assuming independence of
-  hypotheses
-- Partial-correlation residual tests provide a concrete statistical procedure for checking each implied
-  conditional independence
+- d-separation criterion provides a complete graphical characterization of conditional
+  independencies implied by a DAG
+- Statistical equivalence classes of DAGs can be enumerated algorithmically (same
+  skeleton, same v-structures)
+- The same JavaScript DAGitty engine is integrated into R via the V8 package, ensuring
+  feature synchronization without re-implementation
+- Holm-Bonferroni correction allows valid multiple-testing inference without assuming
+  independence of hypotheses
+- Partial-correlation residual tests provide a concrete statistical procedure for
+  checking each implied conditional independence
 problem_structure:
-  objects: Directed acyclic graphs (DAGs) over a finite set of observed variables; conditional independence
-    statements implied by d-separation; covariate adjustment sets; statistical equivalence classes of
-    DAGs sharing the same skeleton and v-structures.
-  unknown: A covariate adjustment set that yields an unbiased causal effect estimate for a specified exposure-outcome
-    pair, robust to uncertainty about exact arrow directions within the equivalence class.
-  constraints: The DAG must be acyclic; implied conditional independencies must hold in the observed data
-    distribution (d-separation testable implications); adjustment sets must satisfy a generalized back-door
-    criterion valid for every DAG in the equivalence class; partial-correlation tests assume approximately
-    normal distributions.
-  objective: Identify a minimal adjustment set that is valid across all DAGs in the statistical equivalence
-    class, and verify that the DAG's testable implications are consistent with the dataset.
-  regime: Finite-sample observational studies with moderate-to-large numbers of variables (tens of arrows),
-    where graphical criteria become cumbersome by hand and multiple-testing corrections are needed across
-    many implied conditional independencies.
-  invariants: The skeleton (undirected edge set) and the v-structures (collider configurations) are invariant
-    across all DAGs in a statistical equivalence class; arrows whose direction is fixed by v-structures
-    remain the same, while others may be reversed without changing testable implications.
+  objects: Directed acyclic graphs (DAGs) over a finite set of observed variables;
+    conditional independence statements implied by d-separation; covariate adjustment
+    sets; statistical equivalence classes of DAGs sharing the same skeleton and v-structures.
+  unknown: A covariate adjustment set that yields an unbiased causal effect estimate
+    for a specified exposure-outcome pair, robust to uncertainty about exact arrow
+    directions within the equivalence class.
+  constraints: The DAG must be acyclic; implied conditional independencies must hold
+    in the observed data distribution (d-separation testable implications); adjustment
+    sets must satisfy a generalized back-door criterion valid for every DAG in the
+    equivalence class; partial-correlation tests assume approximately normal distributions.
+  objective: Identify a minimal adjustment set that is valid across all DAGs in the
+    statistical equivalence class, and verify that the DAG's testable implications
+    are consistent with the dataset.
+  regime: Finite-sample observational studies with moderate-to-large numbers of variables
+    (tens of arrows), where graphical criteria become cumbersome by hand and multiple-testing
+    corrections are needed across many implied conditional independencies.
+  invariants: The skeleton (undirected edge set) and the v-structures (collider configurations)
+    are invariant across all DAGs in a statistical equivalence class; arrows whose
+    direction is fixed by v-structures remain the same, while others may be reversed
+    without changing testable implications.
 failed_attempts:
-- approach: Manual application of graphical criteria such as the back-door criterion to identify adjustment
-    sets in large DAGs.
+- approach: Manual application of graphical criteria such as the back-door criterion
+    to identify adjustment sets in large DAGs.
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Graphical criteria like the back-door criterion are intuitive for DAGs with few variables
-    but become cumbersome to use in those with larger numbers of variables, a situation that is not uncommon
-    in many epidemiological studies.
+  why_it_failed: Graphical criteria like the back-door criterion are intuitive for
+    DAGs with few variables but become cumbersome to use in those with larger numbers
+    of variables, a situation that is not uncommon in many epidemiological studies.
   span: s:005
-- approach: The original DAGitty web application as a standalone platform for DAG drawing and adjustment-set
-    identification.
+- approach: The original DAGitty web application as a standalone platform for DAG
+    drawing and adjustment-set identification.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The web application's separation from statistical software (R, Stata, SAS) created a
-    workflow bottleneck that may have discouraged researchers from using DAGs, since they had to switch
-    platforms between DAG analysis and statistical modeling.
+  why_it_failed: The web application's separation from statistical software (R, Stata,
+    SAS) created a workflow bottleneck that may have discouraged researchers from
+    using DAGs, since they had to switch platforms between DAG analysis and statistical
+    modeling.
   span: s:007
-- approach: Trusting a single DAG specification and treating consistency with data as proof of correctness.
+- approach: Trusting a single DAG specification and treating consistency with data
+    as proof of correctness.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Consistency between a DAG and its dataset does not amount to proof that the DAG is correct,
-    because different DAGs (e.g., X→M→Y, X←M←Y, X←M→Y) can have exactly the same testable implications
-    and thus cannot be distinguished from data alone.
+  why_it_failed: Consistency between a DAG and its dataset does not amount to proof
+    that the DAG is correct, because different DAGs (e.g., X→M→Y, X←M←Y, X←M→Y) can
+    have exactly the same testable implications and thus cannot be distinguished from
+    data alone.
   span: s:023
 operator_interface:
   requires:
-  - A directed acyclic graph over a finite variable set with no latent or selection nodes in the conditioning
-    set
-  - Approximately continuous (or rank-transformable) joint distribution enabling partial-correlation tests
-    of conditional independence
-  - A priori DAG specification not iteratively modified against the same dataset (no post-hoc overfitting)
+  - A directed acyclic graph over a finite variable set with no latent or selection
+    nodes in the conditioning set
+  - Approximately continuous (or rank-transformable) joint distribution enabling partial-correlation
+    tests of conditional independence
+  - A priori DAG specification not iteratively modified against the same dataset (no
+    post-hoc overfitting)
   produces:
-  - A covariate adjustment set guaranteed valid for every DAG in the statistical equivalence class of
-    the input DAG
-  - A set of testable conditional-independence implications with multiplicity-corrected p-values for DAG-dataset
-    consistency checking
+  - A covariate adjustment set guaranteed valid for every DAG in the statistical equivalence
+    class of the input DAG
+  - A set of testable conditional-independence implications with multiplicity-corrected
+    p-values for DAG-dataset consistency checking
   conflicts_with:
-  - DAG contains latent common causes or selection bias nodes that violate faithfulness assumptions
-  - Variables are strongly discrete or heavy-tailed, invalidating partial-correlation tests of d-separation
-  - DAG is iteratively modified post-hoc to pass consistency tests, destroying a priori specification
-    and introducing overfitting bias
+  - DAG contains latent common causes or selection bias nodes that violate faithfulness
+    assumptions
+  - Variables are strongly discrete or heavy-tailed, invalidating partial-correlation
+    tests of d-separation
+  - DAG is iteratively modified post-hoc to pass consistency tests, destroying a priori
+    specification and introducing overfitting bias
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Enumerate all graph structures statistically indistinguishable from a given directed
-    acyclic graph under d-separation, then compute a single adjustment set valid for the entire equivalence
-    class, and test whether the class''s implied conditional independencies are consistent with observed
-    data.
+  abstract_form: 'Enumerate all graph structures statistically indistinguishable from
+    a given directed acyclic graph under d-separation, then compute a single adjustment
+    set valid for the entire equivalence class, and test whether the class''s implied
+    conditional independencies are consistent with observed data.
 
     '
-  before_state: 'A single directed acyclic graph over a finite variable set, with a dataset whose joint
-    distribution may or may not satisfy the graph''s implied conditional independence constraints; the
-    graph''s arrow directions are partially or fully ambiguous within a Markov equivalence class.
+  before_state: 'A single directed acyclic graph over a finite variable set, with
+    a dataset whose joint distribution may or may not satisfy the graph''s implied
+    conditional independence constraints; the graph''s arrow directions are partially
+    or fully ambiguous within a Markov equivalence class.
 
     '
-  obstacle: 'Multiple distinct directed acyclic graphs encode exactly the same set of testable conditional
-    independence constraints (Markov equivalence), so no amount of data-driven goodness-of-fit can uniquely
-    determine the true causal structure; naive graphical criteria (e.g., back-door) become computationally
-    intractable on large graphs and fragile to any single arrow misspecification.
+  obstacle: 'Multiple distinct directed acyclic graphs encode exactly the same set
+    of testable conditional independence constraints (Markov equivalence), so no amount
+    of data-driven goodness-of-fit can uniquely determine the true causal structure;
+    naive graphical criteria (e.g., back-door) become computationally intractable
+    on large graphs and fragile to any single arrow misspecification.
 
     '
-  transformation: '(1) Apply d-separation to enumerate all conditional independence implications of the
-    input graph. (2) Test each implication via residual partial-correlation with Holm-Bonferroni multiplicity
-    correction, flagging inconsistencies. (3) Enumerate the full Markov equivalence class of the input
-    graph. (4) Compute a generalized back-door adjustment set that is valid for every member of the equivalence
-    class, yielding a causal estimate robust to within-class arrow ambiguity.
+  transformation: '(1) Apply d-separation to enumerate all conditional independence
+    implications of the input graph. (2) Test each implication via residual partial-correlation
+    with Holm-Bonferroni multiplicity correction, flagging inconsistencies. (3) Enumerate
+    the full Markov equivalence class of the input graph. (4) Compute a generalized
+    back-door adjustment set that is valid for every member of the equivalence class,
+    yielding a causal estimate robust to within-class arrow ambiguity.
 
     '
-  invariant_exploited: 'The d-separation criterion is a graph-theoretic invariant: two directed acyclic
-    graphs are Markov-equivalent if and only if they share the same skeleton and the same v-structures
-    (collider nodes with unshielded parents). This equivalence partitions the space of DAGs into classes
-    with identical testable implications, making within-class arrow directions epistemically inaccessible
+  invariant_exploited: 'The d-separation criterion is a graph-theoretic invariant:
+    two directed acyclic graphs are Markov-equivalent if and only if they share the
+    same skeleton and the same v-structures (collider nodes with unshielded parents).
+    This equivalence partitions the space of DAGs into classes with identical testable
+    implications, making within-class arrow directions epistemically inaccessible
     from observational data alone.
 
     '
-  cost_paid: 'Equivalence-class enumeration is exponential in the number of nodes in the worst case; partial-correlation
-    tests of conditional independence require approximately normal (or rank-transformable) distributions;
-    multiplicity correction (Holm-Bonferroni) reduces power for large DAGs with many implied independencies;
-    non-parametric testing of conditional independence for discrete or heavy-tailed variables remains
-    an open challenge.
+  cost_paid: 'Equivalence-class enumeration is exponential in the number of nodes
+    in the worst case; partial-correlation tests of conditional independence require
+    approximately normal (or rank-transformable) distributions; multiplicity correction
+    (Holm-Bonferroni) reduces power for large DAGs with many implied independencies;
+    non-parametric testing of conditional independence for discrete or heavy-tailed
+    variables remains an open challenge.
 
     '
   preconditions:
-  - The input graph must be a directed acyclic graph with no latent or selection variables in the conditioning
-    set (faithfulness and causal sufficiency assumed)
-  - The DAG must be specified a priori, not iteratively modified against the same dataset to pass consistency
-    tests
-  - Variables must be approximately continuous or amenable to rank-based transformation for partial-correlation
-    tests to be valid
+  - The input graph must be a directed acyclic graph with no latent or selection variables
+    in the conditioning set (faithfulness and causal sufficiency assumed)
+  - The DAG must be specified a priori, not iteratively modified against the same
+    dataset to pass consistency tests
+  - Variables must be approximately continuous or amenable to rank-based transformation
+    for partial-correlation tests to be valid
   failure_modes:
-  - Latent common causes or selection nodes violate causal sufficiency, invalidating d-separation-based
-    adjustment set identification
-  - Strongly discrete or heavy-tailed variables cause partial-correlation tests to have incorrect Type-I
-    error rates
-  - Post-hoc DAG modification to pass consistency tests constitutes overfitting, destroying the a priori
-    specification and biasing causal estimates
-  - Equivalence class enumeration becomes computationally intractable for very large graphs (hundreds
-    of nodes)
+  - Latent common causes or selection nodes violate causal sufficiency, invalidating
+    d-separation-based adjustment set identification
+  - Strongly discrete or heavy-tailed variables cause partial-correlation tests to
+    have incorrect Type-I error rates
+  - Post-hoc DAG modification to pass consistency tests constitutes overfitting, destroying
+    the a priori specification and biasing causal estimates
+  - Equivalence class enumeration becomes computationally intractable for very large
+    graphs (hundreds of nodes)
 sources:
 - id: W2576536258
   title: 'Robust causal inference using directed acyclic graphs: the R package ‘dagitty’'
@@ -193,6 +212,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

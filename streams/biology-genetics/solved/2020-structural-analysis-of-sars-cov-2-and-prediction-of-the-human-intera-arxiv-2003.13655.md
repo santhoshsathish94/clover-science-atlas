@@ -12,166 +12,189 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: b6dcb6643c7eb12c022ba11bd78cff52ca579ec7e760876c3d4ada70adc81cb3
-one_sentence_insight: The SARS-CoV-2 genome's most double-stranded regions, especially the 5′ end and
-  spike S locus, preferentially recruit specific human RNA-binding proteins whose functions converge on
-  antiviral defense.
-the_trick: The authors partitioned the viral genome into 30 non-overlapping 1000-nucleotide fragments
-  and screened each against 3340 human RNA-binding proteins using catRAPID omics, which estimates binding
-  propensity from secondary structure, hydrogen bonding, and van der Waals contributions. This proteome-scale
-  interaction screen was coupled with CROSS structural profiling and CROSSalign conservation analysis
-  across ~2800 coronaviruses, producing over 100,000 predicted interactions ranked by Z-score and linking
-  structural stability to functional annotation.
-counterfactual: Without the structural profiling step to identify which genomic regions are double-stranded
-  and therefore likely to recruit proteins, the interaction screen would lack spatial resolution to pinpoint
-  the 5′ and spike S regions as the most protein-recruiting elements. The conservation analysis connecting
-  structural stability to ACE2-binding function would also be impossible.
+one_sentence_insight: The SARS-CoV-2 genome's most double-stranded regions, especially
+  the 5′ end and spike S locus, preferentially recruit specific human RNA-binding
+  proteins whose functions converge on antiviral defense.
+the_trick: The authors partitioned the viral genome into 30 non-overlapping 1000-nucleotide
+  fragments and screened each against 3340 human RNA-binding proteins using catRAPID
+  omics, which estimates binding propensity from secondary structure, hydrogen bonding,
+  and van der Waals contributions. This proteome-scale interaction screen was coupled
+  with CROSS structural profiling and CROSSalign conservation analysis across ~2800
+  coronaviruses, producing over 100,000 predicted interactions ranked by Z-score and
+  linking structural stability to functional annotation.
+counterfactual: Without the structural profiling step to identify which genomic regions
+  are double-stranded and therefore likely to recruit proteins, the interaction screen
+  would lack spatial resolution to pinpoint the 5′ and spike S regions as the most
+  protein-recruiting elements. The conservation analysis connecting structural stability
+  to ACE2-binding function would also be impossible.
 enabling_conditions:
 - Complete SARS-CoV-2 genome sequence available (Wuhan strain MN908947.3)
-- CROSS algorithm capable of single-nucleotide-resolution structural profiling without sequence-length
-  restrictions
+- CROSS algorithm capable of single-nucleotide-resolution structural profiling without
+  sequence-length restrictions
 - catRAPID omics able to scale binding prediction across 3340 human RBPs simultaneously
-- Large coronavirus sequence database (~2800 genomes) enabling cross-species structural conservation analysis
-  via Dynamic Time Warping
-- Independent experimental datasets (Gordon et al.) available for partial validation of computational
-  predictions
+- Large coronavirus sequence database (~2800 genomes) enabling cross-species structural
+  conservation analysis via Dynamic Time Warping
+- Independent experimental datasets (Gordon et al.) available for partial validation
+  of computational predictions
 problem_structure:
-  objects: A viral RNA genome (~29,903 nucleotides) partitioned into 30 fixed-length fragments of 1000
-    nt each, and a set of 3340 human RNA-binding proteins, each characterized by amino-acid sequence and
-    predicted secondary structure.
-  unknown: The full map of which human RNA-binding proteins bind to which genomic regions of SARS-CoV-2,
-    ranked by binding propensity (Z-score), and the structural conservation profile of each genomic region
-    across coronaviruses.
-  constraints: Interactions must be predicted from sequence and structure alone (no experimental binding
-    data available in real time). Structural predictions must operate at single-nucleotide resolution
-    without sequence-length restrictions. Interaction scores must be normalized against a reference RBP
-    background distribution to enable cross-fragment comparison.
-  objective: Identify the genomic regions with highest structural propensity for protein recruitment,
-    rank all predicted protein–RNA interactions by statistical significance (Z-score), and functionally
-    annotate the predicted interactors via Gene Ontology enrichment.
-  regime: Genome-scale structural profiling (~30,000 nt) crossed with proteome-scale interaction prediction
-    (3340 proteins × 30 fragments = 100,200 pairwise predictions), operating in a regime where no experimental
-    ground truth exists for the novel virus.
-  invariants: The secondary structure of spike S nucleotides 23000–24000 is conserved across ~2800 coronaviruses
-    by both structural (CROSSalign DTW) and sequence (Clustal W) measures. The 5′ end and spike S regions
-    consistently show the highest double-stranded density. The Z-score normalization formula Z = (raw
-    − μ_ref) / σ_ref remains fixed across all fragment–protein pairs.
+  objects: A viral RNA genome (~29,903 nucleotides) partitioned into 30 fixed-length
+    fragments of 1000 nt each, and a set of 3340 human RNA-binding proteins, each
+    characterized by amino-acid sequence and predicted secondary structure.
+  unknown: The full map of which human RNA-binding proteins bind to which genomic
+    regions of SARS-CoV-2, ranked by binding propensity (Z-score), and the structural
+    conservation profile of each genomic region across coronaviruses.
+  constraints: Interactions must be predicted from sequence and structure alone (no
+    experimental binding data available in real time). Structural predictions must
+    operate at single-nucleotide resolution without sequence-length restrictions.
+    Interaction scores must be normalized against a reference RBP background distribution
+    to enable cross-fragment comparison.
+  objective: Identify the genomic regions with highest structural propensity for protein
+    recruitment, rank all predicted protein–RNA interactions by statistical significance
+    (Z-score), and functionally annotate the predicted interactors via Gene Ontology
+    enrichment.
+  regime: Genome-scale structural profiling (~30,000 nt) crossed with proteome-scale
+    interaction prediction (3340 proteins × 30 fragments = 100,200 pairwise predictions),
+    operating in a regime where no experimental ground truth exists for the novel
+    virus.
+  invariants: The secondary structure of spike S nucleotides 23000–24000 is conserved
+    across ~2800 coronaviruses by both structural (CROSSalign DTW) and sequence (Clustal
+    W) measures. The 5′ end and spike S regions consistently show the highest double-stranded
+    density. The Z-score normalization formula Z = (raw − μ_ref) / σ_ref remains fixed
+    across all fragment–protein pairs.
 failed_attempts:
 - approach: Experimental protein–RNA interaction mapping via CLIP-based methods
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: CLIP-based methods are low-throughput, require specific antibodies for each protein,
-    and cannot scale to screen the full human RBP proteome (>3000 proteins) against a novel viral genome
-    in real time, making exhaustive interaction mapping infeasible during an emerging pandemic.
+  why_it_failed: CLIP-based methods are low-throughput, require specific antibodies
+    for each protein, and cannot scale to screen the full human RBP proteome (>3000
+    proteins) against a novel viral genome in real time, making exhaustive interaction
+    mapping infeasible during an emerging pandemic.
   span: s:008
 - approach: Sequence-based conservation analysis alone (without structural profiling)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Two sequences can be divergent yet maintain the same secondary structure, or conserved
-    in sequence yet differ in structural propensity, so sequence-only conservation analysis misses the
-    structural dimension needed to identify which regions are competent to recruit proteins.
+  why_it_failed: Two sequences can be divergent yet maintain the same secondary structure,
+    or conserved in sequence yet differ in structural propensity, so sequence-only
+    conservation analysis misses the structural dimension needed to identify which
+    regions are competent to recruit proteins.
   span: s:012
 - approach: Prior structural prediction tools applied at genome scale
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Existing structural prediction tools imposed sequence-length restrictions or were too
-    computationally slow for genome-scale profiling of a ~30,000-nucleotide viral genome at single-nucleotide
-    resolution, preventing the structural profiling step from being performed at the required scale.
+  why_it_failed: Existing structural prediction tools imposed sequence-length restrictions
+    or were too computationally slow for genome-scale profiling of a ~30,000-nucleotide
+    viral genome at single-nucleotide resolution, preventing the structural profiling
+    step from being performed at the required scale.
   span: s:029
 operator_interface:
   requires:
-  - A linear sequence of discrete subunits (length ≥ fragment_size × n_fragments) that can be partitioned
-    into fixed-length non-overlapping windows
-  - A reference background distribution of the target interaction type (e.g., a curated set of known binders)
-    from which mean and standard deviation can be estimated for normalization
-  - A computational predictor of pairwise interaction propensity that accepts (protein_sequence, nucleic_acid_sequence)
-    pairs and returns a scalar binding score decomposable into physical contributions
-  - An independent structural or thermodynamic validation method applicable at the same resolution as
-    the primary profiler
+  - A linear sequence of discrete subunits (length ≥ fragment_size × n_fragments)
+    that can be partitioned into fixed-length non-overlapping windows
+  - A reference background distribution of the target interaction type (e.g., a curated
+    set of known binders) from which mean and standard deviation can be estimated
+    for normalization
+  - A computational predictor of pairwise interaction propensity that accepts (protein_sequence,
+    nucleic_acid_sequence) pairs and returns a scalar binding score decomposable into
+    physical contributions
+  - An independent structural or thermodynamic validation method applicable at the
+    same resolution as the primary profiler
   produces:
-  - A ranked list of candidate pairwise interactions per fragment, normalized by Z-score against the reference
-    background, filterable at tunable stringency thresholds
-  - A per-position structural density profile of the input sequence, comparable across sequences via alignment
-    of structural profiles (not just raw sequences)
-  - Functional enrichment annotations for each fragment's interactor set, linking predicted binders to
-    known biological process categories
+  - A ranked list of candidate pairwise interactions per fragment, normalized by Z-score
+    against the reference background, filterable at tunable stringency thresholds
+  - A per-position structural density profile of the input sequence, comparable across
+    sequences via alignment of structural profiles (not just raw sequences)
+  - Functional enrichment annotations for each fragment's interactor set, linking
+    predicted binders to known biological process categories
   conflicts_with:
-  - When the reference background distribution is itself contaminated with the interaction class under
-    study, Z-score normalization loses discriminative power
-  - When subunit-level sequence variability is so high that fixed-length fragments span structurally incoherent
-    regions, fragment-wise screening produces false negatives at fragment boundaries
-  - When the interaction predictor's intrinsic accuracy (e.g., AUC) is too low for the chosen Z-score
-    threshold to yield a meaningful positive predictive value
+  - When the reference background distribution is itself contaminated with the interaction
+    class under study, Z-score normalization loses discriminative power
+  - When subunit-level sequence variability is so high that fixed-length fragments
+    span structurally incoherent regions, fragment-wise screening produces false negatives
+    at fragment boundaries
+  - When the interaction predictor's intrinsic accuracy (e.g., AUC) is too low for
+    the chosen Z-score threshold to yield a meaningful positive predictive value
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A long sequential input is partitioned into fixed-length non-overlapping fragments;
-    each fragment is independently screened against a large reference set of candidate partners using
-    a physics-based propensity predictor, and raw scores are normalized against a reference background
-    distribution to produce a ranked, thresholdable interaction map at fragment resolution, which is then
-    aggregated with a coarser structural profile of the full sequence to identify regions of highest interaction
-    propensity.
+  abstract_form: 'A long sequential input is partitioned into fixed-length non-overlapping
+    fragments; each fragment is independently screened against a large reference set
+    of candidate partners using a physics-based propensity predictor, and raw scores
+    are normalized against a reference background distribution to produce a ranked,
+    thresholdable interaction map at fragment resolution, which is then aggregated
+    with a coarser structural profile of the full sequence to identify regions of
+    highest interaction propensity.
 
     '
-  before_state: 'A single long sequential input (e.g., a genome-length string) with no known partition
-    into functionally coherent interaction domains, and a large uncharacterized set of candidate partner
-    molecules with no pre-computed affinity scores against any sub-region of the input.
+  before_state: 'A single long sequential input (e.g., a genome-length string) with
+    no known partition into functionally coherent interaction domains, and a large
+    uncharacterized set of candidate partner molecules with no pre-computed affinity
+    scores against any sub-region of the input.
 
     '
-  obstacle: 'Exhaustive pairwise screening of every sub-region against every candidate partner is combinatorially
-    infeasible at full resolution; moreover, sequence-level similarity alone does not guarantee structural
-    or functional equivalence, so conservation in one representation may miss the relevant interaction
-    landscape captured in another.
+  obstacle: 'Exhaustive pairwise screening of every sub-region against every candidate
+    partner is combinatorially infeasible at full resolution; moreover, sequence-level
+    similarity alone does not guarantee structural or functional equivalence, so conservation
+    in one representation may miss the relevant interaction landscape captured in
+    another.
 
     '
-  transformation: '(1) Partition the input sequence into fixed-length non-overlapping fragments. (2) Independently
-    profile each fragment''s structural propensity at single-element resolution using a physics-based
-    folding predictor, producing a per-position structural density profile. (3) Align structural profiles
-    across multiple input sequences via dynamic time warping to identify structurally conserved (not merely
-    sequence-conserved) regions. (4) Screen each fragment against the full candidate partner set using
-    a propensity predictor decomposable into physical interaction terms, yielding a raw score matrix.
-    (5) Normalize each score against the mean and standard deviation of a reference partner set to produce
-    Z-scores, then filter at tunable thresholds to yield a sparse ranked interaction map per fragment.
-    (6) Apply functional enrichment to each fragment''s filtered interactor set to assign biological meaning.
+  transformation: '(1) Partition the input sequence into fixed-length non-overlapping
+    fragments. (2) Independently profile each fragment''s structural propensity at
+    single-element resolution using a physics-based folding predictor, producing a
+    per-position structural density profile. (3) Align structural profiles across
+    multiple input sequences via dynamic time warping to identify structurally conserved
+    (not merely sequence-conserved) regions. (4) Screen each fragment against the
+    full candidate partner set using a propensity predictor decomposable into physical
+    interaction terms, yielding a raw score matrix. (5) Normalize each score against
+    the mean and standard deviation of a reference partner set to produce Z-scores,
+    then filter at tunable thresholds to yield a sparse ranked interaction map per
+    fragment. (6) Apply functional enrichment to each fragment''s filtered interactor
+    set to assign biological meaning.
 
     '
-  invariant_exploited: 'The assumption that interaction propensity is approximately local to each fragment
-    (i.e., that a fragment''s binding behavior is dominated by its own structural and sequence content
-    rather than long-range context), and that the reference background distribution of interaction scores
-    is stationary enough that Z-score normalization is a valid dimensionless ranking criterion across
+  invariant_exploited: 'The assumption that interaction propensity is approximately
+    local to each fragment (i.e., that a fragment''s binding behavior is dominated
+    by its own structural and sequence content rather than long-range context), and
+    that the reference background distribution of interaction scores is stationary
+    enough that Z-score normalization is a valid dimensionless ranking criterion across
     different fragments and different partner sets.
 
     '
-  cost_paid: 'Fixed-length partitioning introduces boundary artifacts: true interaction sites spanning
-    fragment boundaries are split and may be missed or diluted. The propensity predictor has finite accuracy
-    (AUC ~0.78 in the source domain), so a non-trivial fraction of high-Z-score predictions are false
-    positives. The reference background distribution must be representative; if it is biased toward or
-    against the interaction class under study, normalization compresses or inflates the dynamic range.
-    Computational cost scales linearly in (n_fragments × n_candidates), which is tractable only because
-    each fragment is screened independently and in parallel.
+  cost_paid: 'Fixed-length partitioning introduces boundary artifacts: true interaction
+    sites spanning fragment boundaries are split and may be missed or diluted. The
+    propensity predictor has finite accuracy (AUC ~0.78 in the source domain), so
+    a non-trivial fraction of high-Z-score predictions are false positives. The reference
+    background distribution must be representative; if it is biased toward or against
+    the interaction class under study, normalization compresses or inflates the dynamic
+    range. Computational cost scales linearly in (n_fragments × n_candidates), which
+    is tractable only because each fragment is screened independently and in parallel.
 
     '
   preconditions:
-  - The input sequence must be long enough to be meaningfully partitioned into multiple fixed-length fragments
-    (length ≫ fragment_size).
-  - A reference background set of candidate partners must exist with known or estimable interaction propensity
-    scores, enabling mean and standard deviation computation for Z-score normalization.
-  - The interaction propensity predictor must accept arbitrary (partner, fragment) pairs and return a
-    scalar score; it need not be exact but must be monotone with respect to true binding affinity for
-    Z-score ranking to be informative.
-  - The structural profiling method must operate without sequence-length restrictions and produce comparable
-    profiles across different input sequences for alignment.
+  - The input sequence must be long enough to be meaningfully partitioned into multiple
+    fixed-length fragments (length ≫ fragment_size).
+  - A reference background set of candidate partners must exist with known or estimable
+    interaction propensity scores, enabling mean and standard deviation computation
+    for Z-score normalization.
+  - The interaction propensity predictor must accept arbitrary (partner, fragment)
+    pairs and return a scalar score; it need not be exact but must be monotone with
+    respect to true binding affinity for Z-score ranking to be informative.
+  - The structural profiling method must operate without sequence-length restrictions
+    and produce comparable profiles across different input sequences for alignment.
   failure_modes:
-  - If the true interaction landscape is dominated by long-range structural contacts spanning multiple
-    fragments, the fixed-length partition severs the relevant signal and produces false negatives at every
-    fragment boundary.
-  - If the reference background distribution is non-stationary across fragments (e.g., different fragments
-    have intrinsically different score distributions due to composition bias), a single global Z-score
-    normalization mis-ranks interactions, requiring per-fragment normalization.
-  - If the propensity predictor's errors are correlated with fragment structural class (e.g., systematically
-    over-predicting for highly structured fragments), the Z-score filter amplifies rather than suppresses
-    systematic bias.
-  - When sequence variability at fragment ends is driven by technical artifacts (e.g., sequencing errors
-    at termini), structural conservation analysis on those fragments yields unreliable alignment, and
-    interaction predictions for boundary regions are untrustworthy.
+  - If the true interaction landscape is dominated by long-range structural contacts
+    spanning multiple fragments, the fixed-length partition severs the relevant signal
+    and produces false negatives at every fragment boundary.
+  - If the reference background distribution is non-stationary across fragments (e.g.,
+    different fragments have intrinsically different score distributions due to composition
+    bias), a single global Z-score normalization mis-ranks interactions, requiring
+    per-fragment normalization.
+  - If the propensity predictor's errors are correlated with fragment structural class
+    (e.g., systematically over-predicting for highly structured fragments), the Z-score
+    filter amplifies rather than suppresses systematic bias.
+  - When sequence variability at fragment ends is driven by technical artifacts (e.g.,
+    sequencing errors at termini), structural conservation analysis on those fragments
+    yields unreliable alignment, and interaction predictions for boundary regions
+    are untrustworthy.
 sources:
 - id: ARXIV-2003.13655
   title: Structural analysis of SARS-CoV-2 and prediction of the human interactome
@@ -219,6 +242,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

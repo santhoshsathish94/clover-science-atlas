@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2310.01412
 kind: solved_problem
-title: 'DriveGPT4: Interpretable End-to-End Autonomous Driving Via Large Language Model'
+title: 'DriveGPT4: Interpretable End-to-End Autonomous Driving Via Large Language
+  Model'
 year: 2024
 streams:
 - engineering
@@ -12,148 +13,172 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3b98de8cd163e7e253f8e6520e4f479065b921d73fc5ad9bc4148295b8be60f5
-one_sentence_insight: Encoding vehicle control signals as text tokens lets a single multimodal LLM output
-  both human-readable driving explanations and numerical commands in one forward pass.
-the_trick: Speed and turning angle are tokenized using the same LLaMA text tokenizer as natural language,
-  so the model predicts them identically to words without a separate regression head. A mix-finetuning
-  strategy jointly trains on 56K domain-specific driving instruction samples and 223K general visual instruction-following
-  samples, preserving the model's broad QA ability while teaching driving-specific knowledge.
-counterfactual: Without the 223K general instruction-following data, severe performance degradation is
-  observed, indicating that domain-only fine-tuning destroys the model's versatile question-answering
-  capabilities. Without control-as-language tokenization, a separate prediction head would be needed,
-  breaking the unified single-pass architecture.
+one_sentence_insight: Encoding vehicle control signals as text tokens lets a single
+  multimodal LLM output both human-readable driving explanations and numerical commands
+  in one forward pass.
+the_trick: Speed and turning angle are tokenized using the same LLaMA text tokenizer
+  as natural language, so the model predicts them identically to words without a separate
+  regression head. A mix-finetuning strategy jointly trains on 56K domain-specific
+  driving instruction samples and 223K general visual instruction-following samples,
+  preserving the model's broad QA ability while teaching driving-specific knowledge.
+counterfactual: Without the 223K general instruction-following data, severe performance
+  degradation is observed, indicating that domain-only fine-tuning destroys the model's
+  versatile question-answering capabilities. Without control-as-language tokenization,
+  a separate prediction head would be needed, breaking the unified single-pass architecture.
 enabling_conditions:
-- CLIP-based video tokenizer with temporal and spatial feature pooling compresses multi-frame visual input
-  into compact representations projectable into text space.
-- RT-2 insight that low-level control signals occupy the same representational domain as text tokens,
-  validated for driving speed and steering angle.
-- ChatGPT-generated privileged-information conversations (40K samples) augment limited BDD-X labels to
-  provide diverse multi-round driving scenario dialogues.
-- Two-stage training (pretraining on 593K image-text and 703K video-text pairs, then mix-finetuning) aligns
-  video-text representations before domain adaptation.
+- CLIP-based video tokenizer with temporal and spatial feature pooling compresses
+  multi-frame visual input into compact representations projectable into text space.
+- RT-2 insight that low-level control signals occupy the same representational domain
+  as text tokens, validated for driving speed and steering angle.
+- ChatGPT-generated privileged-information conversations (40K samples) augment limited
+  BDD-X labels to provide diverse multi-round driving scenario dialogues.
+- Two-stage training (pretraining on 593K image-text and 703K video-text pairs, then
+  mix-finetuning) aligns video-text representations before domain adaptation.
 problem_structure:
-  objects: Multi-frame video sequences from a forward-facing dashcam, low-level vehicle control signals
-    (speed in m/s, turning angle in degrees), and free-form natural language queries about the driving
-    scenario.
-  unknown: A joint mapping from video frames to (a) numerical next-frame control signals (speed, turning
-    angle) and (b) natural language explanations and answers to arbitrary user questions about the scene.
-  constraints: Control signals must be predicted in a fixed numerical format tokenizable by a text tokenizer.
-    The model must handle open-ended queries, not just predefined templates. Only 8-frame video windows
-    are available due to memory and inference speed constraints.
-  objective: Minimize RMSE on predicted control signals while maximizing text generation quality (CIDEr,
-    BLEU4, ROUGE-L) and threshold accuracy across Easy, Medium, and Hard BDD-X splits.
-  regime: Open-loop evaluation on dashcam video at moderate speeds with 8-frame temporal windows; the
-    problem lives in a supervised fine-tuning regime with approximately 279K total instruction samples.
-  invariants: Speed and turning angle are continuous physical quantities that must remain within realistic
-    vehicle operating ranges. The text tokenizer's vocabulary and encoding scheme are fixed and shared
-    between language and control outputs.
+  objects: Multi-frame video sequences from a forward-facing dashcam, low-level vehicle
+    control signals (speed in m/s, turning angle in degrees), and free-form natural
+    language queries about the driving scenario.
+  unknown: A joint mapping from video frames to (a) numerical next-frame control signals
+    (speed, turning angle) and (b) natural language explanations and answers to arbitrary
+    user questions about the scene.
+  constraints: Control signals must be predicted in a fixed numerical format tokenizable
+    by a text tokenizer. The model must handle open-ended queries, not just predefined
+    templates. Only 8-frame video windows are available due to memory and inference
+    speed constraints.
+  objective: Minimize RMSE on predicted control signals while maximizing text generation
+    quality (CIDEr, BLEU4, ROUGE-L) and threshold accuracy across Easy, Medium, and
+    Hard BDD-X splits.
+  regime: Open-loop evaluation on dashcam video at moderate speeds with 8-frame temporal
+    windows; the problem lives in a supervised fine-tuning regime with approximately
+    279K total instruction samples.
+  invariants: Speed and turning angle are continuous physical quantities that must
+    remain within realistic vehicle operating ranges. The text tokenizer's vocabulary
+    and encoding scheme are fixed and shared between language and control outputs.
 failed_attempts:
-- approach: Small language models (BERT, GPT) in interpretable driving systems like ADAPT
+- approach: Small language models (BERT, GPT) in interpretable driving systems like
+    ADAPT
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Small language models had limited capacity, producing rigid responses to predefined questions
-    only, and could not handle open-ended human queries about the driving scenario.
+  why_it_failed: Small language models had limited capacity, producing rigid responses
+    to predefined questions only, and could not handle open-ended human queries about
+    the driving scenario.
   span: s:006
 - approach: Rule-based modular autonomous driving systems
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Conventional modular systems relied on hand-crafted rules that fail abruptly when encountering
-    unseen cases such as rare accidents, with no graceful degradation.
+  why_it_failed: Conventional modular systems relied on hand-crafted rules that fail
+    abruptly when encountering unseen cases such as rare accidents, with no graceful
+    degradation.
   span: s:004
 - approach: Pure black-box end-to-end driving systems
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: End-to-end systems that directly predicted paths and controls lacked any interpretability
-    layer, functioning as pure black boxes with no way for humans to comprehend or verify the generated
-    decisions.
+  why_it_failed: End-to-end systems that directly predicted paths and controls lacked
+    any interpretability layer, functioning as pure black boxes with no way for humans
+    to comprehend or verify the generated decisions.
   span: s:005
 - approach: Existing multimodal LLMs applied to driving (DriveLikeHuman, NuPrompt)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: DriveLikeHuman was limited to simple simulation scenes, while NuPrompt focused only on
-    object tracking without addressing end-to-end control or action reasoning, leaving no unified architecture
-    for video, free-form QA, and numerical control simultaneously.
+  why_it_failed: DriveLikeHuman was limited to simple simulation scenes, while NuPrompt
+    focused only on object tracking without addressing end-to-end control or action
+    reasoning, leaving no unified architecture for video, free-form QA, and numerical
+    control simultaneously.
   span: s:012
 operator_interface:
   requires:
-  - A pretrained large autoregressive sequence model with a fixed text de-tokenizer (vocabulary covering
-    both natural language and discretized continuous control values)
-  - A visual encoder producing fixed-dimensionality patch embeddings that can be projected into the text
-    embedding space via a learned linear or MLP projector
-  - A mixed training corpus containing both domain-specific task samples and general instruction-following
-    samples to prevent catastrophic forgetting of general QA ability
+  - A pretrained large autoregressive sequence model with a fixed text de-tokenizer
+    (vocabulary covering both natural language and discretized continuous control
+    values)
+  - A visual encoder producing fixed-dimensionality patch embeddings that can be projected
+    into the text embedding space via a learned linear or MLP projector
+  - A mixed training corpus containing both domain-specific task samples and general
+    instruction-following samples to prevent catastrophic forgetting of general QA
+    ability
   produces:
-  - A single forward pass yielding both natural-language explanations and discretized numerical control
-    signals from the same autoregressive decoder, with no separate regression or classification head
-  - Open-ended question-answering capability over the visual scene beyond predefined templates, leveraging
-    the LLM's world knowledge
+  - A single forward pass yielding both natural-language explanations and discretized
+    numerical control signals from the same autoregressive decoder, with no separate
+    regression or classification head
+  - Open-ended question-answering capability over the visual scene beyond predefined
+    templates, leveraging the LLM's world knowledge
   conflicts_with:
-  - Tasks requiring closed-loop real-time control feedback (open-loop prediction only; no causal feedback
-    loop from predicted action to subsequent observation)
-  - Domains where control signals cannot be meaningfully discretized into the text tokenizer's vocabulary
-    granularity (continuous high-precision control with fine resolution)
+  - Tasks requiring closed-loop real-time control feedback (open-loop prediction only;
+    no causal feedback loop from predicted action to subsequent observation)
+  - Domains where control signals cannot be meaningfully discretized into the text
+    tokenizer's vocabulary granularity (continuous high-precision control with fine
+    resolution)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous output space (natural language tokens + discretized continuous control
-    signals) is reduced to a single token sequence in a shared vocabulary, allowing one autoregressive
-    sequence model to produce both interpretive explanations and numerical actions in one forward pass
-    without task-specific output heads.
+  abstract_form: 'A heterogeneous output space (natural language tokens + discretized
+    continuous control signals) is reduced to a single token sequence in a shared
+    vocabulary, allowing one autoregressive sequence model to produce both interpretive
+    explanations and numerical actions in one forward pass without task-specific output
+    heads.
 
     '
-  before_state: 'A multimodal perception-to-action system where interpretability (natural language explanation)
-    and control (numerical signal prediction) are handled by separate, architecturally distinct modules—a
-    black-box regressor for control and a constrained template-based generator for explanation—each with
-    its own training objective and inference path.
+  before_state: 'A multimodal perception-to-action system where interpretability (natural
+    language explanation) and control (numerical signal prediction) are handled by
+    separate, architecturally distinct modules—a black-box regressor for control and
+    a constrained template-based generator for explanation—each with its own training
+    objective and inference path.
 
     '
-  obstacle: 'The output spaces of explanation (discrete symbolic tokens from a natural language vocabulary)
-    and control (continuous numerical values) are structurally disjoint, preventing a single model from
-    producing both without either a separate prediction head (breaking unification) or a small-capacity
-    model that cannot handle open-ended queries (breaking interpretability breadth).
+  obstacle: 'The output spaces of explanation (discrete symbolic tokens from a natural
+    language vocabulary) and control (continuous numerical values) are structurally
+    disjoint, preventing a single model from producing both without either a separate
+    prediction head (breaking unification) or a small-capacity model that cannot handle
+    open-ended queries (breaking interpretability breadth).
 
     '
-  transformation: 'Discretize continuous control values into string representations that are valid tokens
-    under the existing text de-tokenizer, then concatenate these control tokens with natural language
-    tokens into a single target sequence. Train a single autoregressive model (with a learned visual projector)
-    on a mixed corpus of domain-specific and general instruction-following data so that the model learns
-    to generate both explanation tokens and control tokens from the same visual conditioning context.
+  transformation: 'Discretize continuous control values into string representations
+    that are valid tokens under the existing text de-tokenizer, then concatenate these
+    control tokens with natural language tokens into a single target sequence. Train
+    a single autoregressive model (with a learned visual projector) on a mixed corpus
+    of domain-specific and general instruction-following data so that the model learns
+    to generate both explanation tokens and control tokens from the same visual conditioning
+    context.
 
     '
-  invariant_exploited: 'The autoregressive sequence model''s token-prediction objective is agnostic to
-    the semantic type of each token; any value representable as a finite string in the tokenizer''s vocabulary
-    is equally learnable. This exploits the closure of the text vocabulary under numeric string encoding,
-    making control prediction formally identical to next-token prediction.
+  invariant_exploited: 'The autoregressive sequence model''s token-prediction objective
+    is agnostic to the semantic type of each token; any value representable as a finite
+    string in the tokenizer''s vocabulary is equally learnable. This exploits the
+    closure of the text vocabulary under numeric string encoding, making control prediction
+    formally identical to next-token prediction.
 
     '
-  cost_paid: '(1) Quantization error from discretizing continuous control values into text tokens—resolution
-    is bounded by the tokenizer''s numeric string granularity. (2) Inference latency of autoregressive
-    generation for numerical outputs that could otherwise be produced in a single forward pass by a regression
-    head. (3) Training cost of maintaining a mixed corpus (56K domain + 223K general samples) to prevent
-    catastrophic forgetting. (4) Frame-count limitation (8 frames) due to memory and speed constraints
-    of the autoregressive multimodal pipeline.
+  cost_paid: '(1) Quantization error from discretizing continuous control values into
+    text tokens—resolution is bounded by the tokenizer''s numeric string granularity.
+    (2) Inference latency of autoregressive generation for numerical outputs that
+    could otherwise be produced in a single forward pass by a regression head. (3)
+    Training cost of maintaining a mixed corpus (56K domain + 223K general samples)
+    to prevent catastrophic forgetting. (4) Frame-count limitation (8 frames) due
+    to memory and speed constraints of the autoregressive multimodal pipeline.
 
     '
   preconditions:
-  - A pretrained large autoregressive language model with sufficient world knowledge and instruction-following
-    capacity (small models fail to produce open-ended explanations)
-  - Continuous control signals that can be meaningfully discretized into the text tokenizer's vocabulary
-    without unacceptable precision loss
-  - A visual encoder whose output dimensionality can be projected into the LLM's embedding space via a
-    learned mapping
-  - Availability of both domain-specific and general instruction-following training data to prevent catastrophic
-    forgetting during fine-tuning
+  - A pretrained large autoregressive language model with sufficient world knowledge
+    and instruction-following capacity (small models fail to produce open-ended explanations)
+  - Continuous control signals that can be meaningfully discretized into the text
+    tokenizer's vocabulary without unacceptable precision loss
+  - A visual encoder whose output dimensionality can be projected into the LLM's embedding
+    space via a learned mapping
+  - Availability of both domain-specific and general instruction-following training
+    data to prevent catastrophic forgetting during fine-tuning
   failure_modes:
-  - Open-loop only—no causal feedback from predicted action to subsequent observation, so compounding
-    errors in sequential decision-making are unmeasured and potentially unbounded
-  - Discretization granularity of control values may be insufficient for tasks requiring fine continuous
-    precision (e.g., sub-degree steering or sub-cm/s speed control)
-  - Removing the general instruction-following data from the mixed corpus causes severe degradation of
-    open-ended QA ability (catastrophic forgetting), making the mix-finetuning ratio a critical hyperparameter
-  - The autoregressive generation of numerical tokens is slower than a direct regression head, creating
-    an inference latency bottleneck for real-time applications
+  - Open-loop only—no causal feedback from predicted action to subsequent observation,
+    so compounding errors in sequential decision-making are unmeasured and potentially
+    unbounded
+  - Discretization granularity of control values may be insufficient for tasks requiring
+    fine continuous precision (e.g., sub-degree steering or sub-cm/s speed control)
+  - Removing the general instruction-following data from the mixed corpus causes severe
+    degradation of open-ended QA ability (catastrophic forgetting), making the mix-finetuning
+    ratio a critical hyperparameter
+  - The autoregressive generation of numerical tokens is slower than a direct regression
+    head, creating an inference latency bottleneck for real-time applications
 sources:
 - id: ARXIV-2310.01412
-  title: 'DriveGPT4: Interpretable End-to-End Autonomous Driving Via Large Language Model'
+  title: 'DriveGPT4: Interpretable End-to-End Autonomous Driving Via Large Language
+    Model'
   url: https://doi.org/10.1109/lra.2024.3440097
 solves:
 - P-drivegpt4-interpretable-end-to-end-autonomous-driving-vi
@@ -196,6 +221,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

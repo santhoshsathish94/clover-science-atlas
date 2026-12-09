@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4406487
 kind: solved_problem
-title: Single-electron transmetalation in organoboron cross-coupling by photoredox/nickel dual catalysis
+title: Single-electron transmetalation in organoboron cross-coupling by photoredox/nickel
+  dual catalysis
 year: 2014
 streams:
 - chemistry
@@ -12,163 +13,181 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: da188e67460759523209a556cd9a34304665c7f27b02809f7b766b50762a77b6
-one_sentence_insight: Replacing two-electron transmetalation with a single-electron transfer pathway via
-  photoredox/nickel dual catalysis unlocks Csp3 cross-coupling under mild visible-light conditions.
-the_trick: 'An iridium photoredox catalyst absorbs visible light and uses its strongly oxidizing excited
-  state to strip one electron from a potassium organotrifluoroborate, generating a carbon radical through
-  fragmentation. A nickel catalyst then captures this radical at a Ni(II) center, forming a Ni(III) intermediate
-  that undergoes reductive elimination to deliver the cross-coupled product. This single-electron manifold
-  inverts the reactivity hierarchy: Csp3 nucleophiles become preferred partners because their homolytic
-  C–B bond strengths are more favorable for radical generation, the opposite of the heterolytic bond-strength
-  trend that governs classical two-electron transmetalation.'
-counterfactual: Without the photoredox catalyst to generate the alkyl radical via single-electron oxidation,
-  or without nickel's favorable redox potentials to capture that radical, the reaction simply does not
-  proceed—control experiments omitting photocatalyst, Ni catalyst, or light each yielded no detectable
-  product.
+one_sentence_insight: Replacing two-electron transmetalation with a single-electron
+  transfer pathway via photoredox/nickel dual catalysis unlocks Csp3 cross-coupling
+  under mild visible-light conditions.
+the_trick: 'An iridium photoredox catalyst absorbs visible light and uses its strongly
+  oxidizing excited state to strip one electron from a potassium organotrifluoroborate,
+  generating a carbon radical through fragmentation. A nickel catalyst then captures
+  this radical at a Ni(II) center, forming a Ni(III) intermediate that undergoes reductive
+  elimination to deliver the cross-coupled product. This single-electron manifold
+  inverts the reactivity hierarchy: Csp3 nucleophiles become preferred partners because
+  their homolytic C–B bond strengths are more favorable for radical generation, the
+  opposite of the heterolytic bond-strength trend that governs classical two-electron
+  transmetalation.'
+counterfactual: Without the photoredox catalyst to generate the alkyl radical via
+  single-electron oxidation, or without nickel's favorable redox potentials to capture
+  that radical, the reaction simply does not proceed—control experiments omitting
+  photocatalyst, Ni catalyst, or light each yielded no detectable product.
 enabling_conditions:
-- Iridium photoredox catalyst with excited-state reduction potential (+1.21 V) sufficient to oxidize the
-  trifluoroborate (Eox = −1.10 V)
-- Nickel catalyst with redox potentials compatible with radical capture and Ni(I)/Ni(0) regeneration by
-  the reduced photocatalyst
-- Potassium organotrifluoroborates as radical precursors capable of single-electron oxidation and fragmentation
-  to alkyl radicals
-- Visible-light irradiation (e.g., 26-W CFL bulb) at room temperature with no strong base required
+- Iridium photoredox catalyst with excited-state reduction potential (+1.21 V) sufficient
+  to oxidize the trifluoroborate (Eox = −1.10 V)
+- Nickel catalyst with redox potentials compatible with radical capture and Ni(I)/Ni(0)
+  regeneration by the reduced photocatalyst
+- Potassium organotrifluoroborates as radical precursors capable of single-electron
+  oxidation and fragmentation to alkyl radicals
+- Visible-light irradiation (e.g., 26-W CFL bulb) at room temperature with no strong
+  base required
 - 2,6-Lutidine as additive to modulate the reaction environment
 problem_structure:
-  objects: Organoboron reagents (potassium organotrifluoroborates) as carbon nucleophile partners; aryl
-    or heteroaryl halides as electrophilic partners; a transition-metal catalyst (Ni or Pd) mediating
-    bond formation; a photoredox catalyst (Ir complex) mediating electron transfer.
-  unknown: A reliable catalytic cycle that couples Csp3-hybridized carbon centers to Csp2 centers under
-    mild conditions, bypassing the sluggish two-electron transmetalation step that has been the rate-limiting
-    bottleneck.
-  constraints: The C–B bond in organoboron reagents is strong and poorly polarized, making heterolytic
-    cleavage (two-electron transmetalation) kinetically slow for Csp3 partners. Alkylmetallic intermediates
-    are prone to β-hydride elimination. The reaction must tolerate protic, heterocyclic, and base-sensitive
-    functional groups, ruling out strong base and high temperature.
-  objective: Achieve high-yield cross-coupling between Csp3 nucleophiles and Csp2 electrophiles under
-    conditions (ambient temperature, visible light, no strong base) that preserve functional group tolerance
-    and stereochemical integrity.
-  regime: Ambient temperature, visible-light photoexcitation regime; operates on activated trifluoroborates
-    (benzylic, α-alkoxy) whose radical intermediates are stabilized enough for selective capture.
-  invariants: The nickel catalyst cycles through oxidation states Ni(0)/Ni(II)/Ni(III)/Ni(I) and must
-    be regenerated by the photocatalyst's reduced form to close both catalytic cycles. The photocatalyst
-    cycles between ground and excited states, with both SET steps (oxidation of trifluoroborate and reduction
-    of Ni(I)) being thermodynamically favorable (ΔG_drive = 2.31 V and 2.47 V, respectively).
+  objects: Organoboron reagents (potassium organotrifluoroborates) as carbon nucleophile
+    partners; aryl or heteroaryl halides as electrophilic partners; a transition-metal
+    catalyst (Ni or Pd) mediating bond formation; a photoredox catalyst (Ir complex)
+    mediating electron transfer.
+  unknown: A reliable catalytic cycle that couples Csp3-hybridized carbon centers
+    to Csp2 centers under mild conditions, bypassing the sluggish two-electron transmetalation
+    step that has been the rate-limiting bottleneck.
+  constraints: The C–B bond in organoboron reagents is strong and poorly polarized,
+    making heterolytic cleavage (two-electron transmetalation) kinetically slow for
+    Csp3 partners. Alkylmetallic intermediates are prone to β-hydride elimination.
+    The reaction must tolerate protic, heterocyclic, and base-sensitive functional
+    groups, ruling out strong base and high temperature.
+  objective: Achieve high-yield cross-coupling between Csp3 nucleophiles and Csp2
+    electrophiles under conditions (ambient temperature, visible light, no strong
+    base) that preserve functional group tolerance and stereochemical integrity.
+  regime: Ambient temperature, visible-light photoexcitation regime; operates on activated
+    trifluoroborates (benzylic, α-alkoxy) whose radical intermediates are stabilized
+    enough for selective capture.
+  invariants: The nickel catalyst cycles through oxidation states Ni(0)/Ni(II)/Ni(III)/Ni(I)
+    and must be regenerated by the photocatalyst's reduced form to close both catalytic
+    cycles. The photocatalyst cycles between ground and excited states, with both
+    SET steps (oxidation of trifluoroborate and reduction of Ni(I)) being thermodynamically
+    favorable (ΔG_drive = 2.31 V and 2.47 V, respectively).
 failed_attempts:
-- approach: Classical two-electron transmetalation in Suzuki-Miyaura cross-coupling applied to Csp3 organoboron
-    reagents
+- approach: Classical two-electron transmetalation in Suzuki-Miyaura cross-coupling
+    applied to Csp3 organoboron reagents
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The two-electron transmetalation mechanism makes reactivity inversely proportional to
-    heterolytic C–B bond strength, which inherently disfavors Csp3 nucleophiles whose C–B bonds are stronger
-    in the heterolytic sense, causing sluggish transmetalation rates and forcing chemists to abandon boronic
-    acids for more reactive but less tolerant organometallic reagents.
+  why_it_failed: The two-electron transmetalation mechanism makes reactivity inversely
+    proportional to heterolytic C–B bond strength, which inherently disfavors Csp3
+    nucleophiles whose C–B bonds are stronger in the heterolytic sense, causing sluggish
+    transmetalation rates and forcing chemists to abandon boronic acids for more reactive
+    but less tolerant organometallic reagents.
   span: s:005
 - approach: Excess base and high temperature to accelerate Csp3 transmetalation rates
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Raising base equivalents and temperature to push sluggish transmetalation destroyed functional
-    group tolerance and promoted deleterious side reactions such as epimerization of amino acid derivatives,
-    as demonstrated by prior conditions requiring 5 equiv CsOH at 105°C for 24 hours for α-alkoxy alkyltrifluoroborate
+  why_it_failed: Raising base equivalents and temperature to push sluggish transmetalation
+    destroyed functional group tolerance and promoted deleterious side reactions such
+    as epimerization of amino acid derivatives, as demonstrated by prior conditions
+    requiring 5 equiv CsOH at 105°C for 24 hours for α-alkoxy alkyltrifluoroborate
     coupling.
   span: s:004
 - approach: Stoichiometric Ag and Cu salt additives to improve transmetalation efficiency
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Although stoichiometric silver and copper salts improved transmetalation in some systems,
-    the mechanism by which the acceleration was achieved remained unclear, preventing rational optimization
-    and limiting widespread application.
+  why_it_failed: Although stoichiometric silver and copper salts improved transmetalation
+    in some systems, the mechanism by which the acceleration was achieved remained
+    unclear, preventing rational optimization and limiting widespread application.
   span: s:004
 - approach: Prior Suzuki coupling of benzylboron compounds with aryl halides
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Previous approaches to cross-coupling benzylboron compounds with aryl halides required
-    excess (3 equiv) aqueous base and temperatures no lower than 60°C, conditions incompatible with base-sensitive
-    functional groups.
+  why_it_failed: Previous approaches to cross-coupling benzylboron compounds with
+    aryl halides required excess (3 equiv) aqueous base and temperatures no lower
+    than 60°C, conditions incompatible with base-sensitive functional groups.
   span: s:012
 operator_interface:
   requires:
-  - A substrate whose homolytic bond-dissociation energy is lower than that of competing substrates (enabling
-    selective single-electron oxidation)
-  - A photosensitizer whose excited-state reduction potential exceeds the oxidation potential of the target
-    substrate
-  - A transition-metal center with accessible multi-electron redox states (M^n / M^(n+1) / M^(n-1)) to
-    capture and eliminate from a radical intermediate
-  - A redox-potential cascade in which the reduced photosensitizer can regenerate the low-valent metal
-    state
+  - A substrate whose homolytic bond-dissociation energy is lower than that of competing
+    substrates (enabling selective single-electron oxidation)
+  - A photosensitizer whose excited-state reduction potential exceeds the oxidation
+    potential of the target substrate
+  - A transition-metal center with accessible multi-electron redox states (M^n / M^(n+1)
+    / M^(n-1)) to capture and eliminate from a radical intermediate
+  - A redox-potential cascade in which the reduced photosensitizer can regenerate
+    the low-valent metal state
   produces:
-  - A cross-coupled product from two coupling partners whose reactivity hierarchy is inverted relative
-    to the heterolytic (two-electron) manifold
-  - Stereoconvergent product from racemic starting material when a chiral ligand environment is imposed
-    on the metal center
+  - A cross-coupled product from two coupling partners whose reactivity hierarchy
+    is inverted relative to the heterolytic (two-electron) manifold
+  - Stereoconvergent product from racemic starting material when a chiral ligand environment
+    is imposed on the metal center
   conflicts_with:
-  - Substrates whose homolytic bond strength is higher than competing substrates (selectivity inverts
-    unfavorably)
-  - Functional groups susceptible to single-electron oxidation at potentials below the photosensitizer's
-    excited-state reduction potential
-  - Electrophilic coupling partners prone to rapid oxidative addition at the low-valent metal center (e.g.,
-    five-membered heterocyclic halides)
+  - Substrates whose homolytic bond strength is higher than competing substrates (selectivity
+    inverts unfavorably)
+  - Functional groups susceptible to single-electron oxidation at potentials below
+    the photosensitizer's excited-state reduction potential
+  - Electrophilic coupling partners prone to rapid oxidative addition at the low-valent
+    metal center (e.g., five-membered heterocyclic halides)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a kinetically disfavored two-electron activation pathway with a single-electron
-    transfer pathway by introducing an external photoexcitable redox mediator, thereby inverting the substrate
-    reactivity hierarchy from heterolytic to homolytic bond-strength ordering and reducing the original
-    coupling problem to a radical-capture-and-elimination sequence at a multi-state metal center.
+  abstract_form: 'Replace a kinetically disfavored two-electron activation pathway
+    with a single-electron transfer pathway by introducing an external photoexcitable
+    redox mediator, thereby inverting the substrate reactivity hierarchy from heterolytic
+    to homolytic bond-strength ordering and reducing the original coupling problem
+    to a radical-capture-and-elimination sequence at a multi-state metal center.
 
     '
-  before_state: 'Two coupling partners whose desired activation follows a two-electron mechanism with
-    a reactivity ordering inversely proportional to heterolytic bond strength; the target substrate (weaker
-    heterolytic partner) is kinetically disfavored, and brute-force conditions (excess base, high temperature)
-    are required to force the reaction, degrading functional-group tolerance.
+  before_state: 'Two coupling partners whose desired activation follows a two-electron
+    mechanism with a reactivity ordering inversely proportional to heterolytic bond
+    strength; the target substrate (weaker heterolytic partner) is kinetically disfavored,
+    and brute-force conditions (excess base, high temperature) are required to force
+    the reaction, degrading functional-group tolerance.
 
     '
-  obstacle: 'The two-electron activation manifold imposes a reactivity ordering that is orthogonal to
-    the desired selectivity: the substrate that should react preferentially under homolytic criteria is
-    the slowest under heterolytic criteria, creating a fundamental kinetic mismatch that cannot be resolved
-    by adjusting concentration or temperature alone without unacceptable side reactions.
+  obstacle: 'The two-electron activation manifold imposes a reactivity ordering that
+    is orthogonal to the desired selectivity: the substrate that should react preferentially
+    under homolytic criteria is the slowest under heterolytic criteria, creating a
+    fundamental kinetic mismatch that cannot be resolved by adjusting concentration
+    or temperature alone without unacceptable side reactions.
 
     '
-  transformation: 'Introduce a photoexcitable redox mediator whose excited-state reduction potential is
-    tuned to selectively oxidize one substrate via single-electron transfer, generating a radical intermediate.
-    A second metal catalyst with accessible multi-electron redox states captures the radical, undergoes
-    reductive elimination to form the coupled product, and is regenerated by the reduced mediator—closing
-    a dual catalytic cycle. The reactivity ordering now follows homolytic bond-dissociation energies,
+  transformation: 'Introduce a photoexcitable redox mediator whose excited-state reduction
+    potential is tuned to selectively oxidize one substrate via single-electron transfer,
+    generating a radical intermediate. A second metal catalyst with accessible multi-electron
+    redox states captures the radical, undergoes reductive elimination to form the
+    coupled product, and is regenerated by the reduced mediator—closing a dual catalytic
+    cycle. The reactivity ordering now follows homolytic bond-dissociation energies,
     inverting the selectivity relative to the original two-electron manifold.
 
     '
-  invariant_exploited: 'The thermodynamic inequality between heterolytic and homolytic bond-strength orderings
-    across different hybridization states: a substrate disfavored under heterolytic activation (strong
-    C–B heterolytic bond) is favored under homolytic activation (weaker C–B homolytic bond), enabling
-    selective engagement via the single-electron manifold.
+  invariant_exploited: 'The thermodynamic inequality between heterolytic and homolytic
+    bond-strength orderings across different hybridization states: a substrate disfavored
+    under heterolytic activation (strong C–B heterolytic bond) is favored under homolytic
+    activation (weaker C–B homolytic bond), enabling selective engagement via the
+    single-electron manifold.
 
     '
-  cost_paid: 'Requires an external photon source and a photosensitizer with precisely tuned redox potentials;
-    the radical intermediate is subject to uncontrolled side reactions (homocoupling, hydrogen-atom abstraction)
-    if radical capture at the metal center is not kinetically competitive; the dual catalytic cycle demands
-    that both redox shuttles (substrate oxidation and metal regeneration) be thermodynamically favorable
-    simultaneously, constraining the accessible potential window.
+  cost_paid: 'Requires an external photon source and a photosensitizer with precisely
+    tuned redox potentials; the radical intermediate is subject to uncontrolled side
+    reactions (homocoupling, hydrogen-atom abstraction) if radical capture at the
+    metal center is not kinetically competitive; the dual catalytic cycle demands
+    that both redox shuttles (substrate oxidation and metal regeneration) be thermodynamically
+    favorable simultaneously, constraining the accessible potential window.
 
     '
   preconditions:
-  - Target substrate must undergo irreversible single-electron oxidation at a potential accessible by
-    the photosensitizer's excited state
-  - The resulting radical must be sufficiently long-lived to be captured by the metal catalyst before
-    parasitic pathways dominate
-  - The metal catalyst must possess at least three accessible oxidation states to support radical capture,
-    reductive elimination, and regeneration
-  - The reduced photosensitizer must be a strong enough reductant to regenerate the low-valent metal state
+  - Target substrate must undergo irreversible single-electron oxidation at a potential
+    accessible by the photosensitizer's excited state
+  - The resulting radical must be sufficiently long-lived to be captured by the metal
+    catalyst before parasitic pathways dominate
+  - The metal catalyst must possess at least three accessible oxidation states to
+    support radical capture, reductive elimination, and regeneration
+  - The reduced photosensitizer must be a strong enough reductant to regenerate the
+    low-valent metal state
   failure_modes:
-  - Substrates lacking a homolytic bond weakness relative to competitors show no selectivity inversion
-    and may not react at all
-  - Functional groups with oxidation potentials below the photosensitizer's excited-state reduction potential
-    are oxidized competitively, consuming the mediator
-  - Metal centers lacking a suitable high-valent state for reductive elimination cannot close the catalytic
-    cycle
-  - Radical intermediates that are too short-lived or too sterically hindered escape capture and undergo
-    unproductive dimerization or decomposition
+  - Substrates lacking a homolytic bond weakness relative to competitors show no selectivity
+    inversion and may not react at all
+  - Functional groups with oxidation potentials below the photosensitizer's excited-state
+    reduction potential are oxidized competitively, consuming the mediator
+  - Metal centers lacking a suitable high-valent state for reductive elimination cannot
+    close the catalytic cycle
+  - Radical intermediates that are too short-lived or too sterically hindered escape
+    capture and undergo unproductive dimerization or decomposition
 sources:
 - id: PMC-4406487
-  title: Single-electron transmetalation in organoboron cross-coupling by photoredox/nickel dual catalysis
+  title: Single-electron transmetalation in organoboron cross-coupling by photoredox/nickel
+    dual catalysis
   url: https://doi.org/10.1126/science.1253647
 solves:
 - P-single-electron-transmetalation-in-organoboron-cross-cou
@@ -210,6 +229,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

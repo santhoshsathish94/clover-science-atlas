@@ -12,123 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 4b18e669f3d9f1ec7c013a96e587f61b50cbf6e09eed0d1cd36c9d1568bb123c
-one_sentence_insight: EFX allocations can fail to exist even for objective mixed items under lexicographic
-  preferences, providing the first counterexample over any subdomain of additive valuations.
-the_trick: The authors restrict to lexicographic preferences where each agent has a strict importance
-  ranking over items, then exploit the structural asymmetry between goods and chores in picking sequences.
-  For mixed items, sequencibility no longer implies Pareto optimality, which breaks the key equivalence
-  that made goods-only instances tractable and allows construction of a concrete EFX non-existence counterexample.
-counterfactual: Without the lexicographic restriction, EFX existence for additive valuations over mixed
-  items was already an open question; the lexicographic subclass provides the structural rigidity needed
-  to exhibit a definitive counterexample. Removing the importance-ordering structure would leave no handle
-  on which bundle comparisons are decisive, making the non-existence proof intractable.
+one_sentence_insight: EFX allocations can fail to exist even for objective mixed items
+  under lexicographic preferences, providing the first counterexample over any subdomain
+  of additive valuations.
+the_trick: The authors restrict to lexicographic preferences where each agent has
+  a strict importance ranking over items, then exploit the structural asymmetry between
+  goods and chores in picking sequences. For mixed items, sequencibility no longer
+  implies Pareto optimality, which breaks the key equivalence that made goods-only
+  instances tractable and allows construction of a concrete EFX non-existence counterexample.
+counterfactual: Without the lexicographic restriction, EFX existence for additive
+  valuations over mixed items was already an open question; the lexicographic subclass
+  provides the structural rigidity needed to exhibit a definitive counterexample.
+  Removing the importance-ordering structure would leave no handle on which bundle
+  comparisons are decisive, making the non-existence proof intractable.
 enabling_conditions:
-- Lexicographic preference structure with strict importance ordering over individual items
+- Lexicographic preference structure with strict importance ordering over individual
+  items
 - Presence of both goods and chores (mixed items) to create asymmetric bundle comparisons
-- Objective mixed items where all agents agree on good/chore classification, strengthening the negative
-  result
+- Objective mixed items where all agents agree on good/chore classification, strengthening
+  the negative result
 problem_structure:
-  objects: Finite sets of indivisible items partitioned into goods (positive utility) and chores (negative
-    utility), distributed among agents whose preferences are lexicographic orderings over item importance
-    rankings.
-  unknown: Whether an allocation satisfying envy-freeness up to any item (EFX) exists for every instance,
-    and if so, how to compute it efficiently.
-  constraints: Each agent has a strict importance ordering over items with good/chore labels; bundle preferences
-    extend lexicographically by prioritizing higher-ranked goods then minimizing higher-ranked chores;
-    items are indivisible and must be fully allocated.
-  objective: Prove or disprove universal existence of EFX allocations; identify domain restrictions guaranteeing
-    EFX plus Pareto optimality; establish computational complexity of envy-free and EFX existence.
-  regime: Finite combinatorial regime with a fixed number of agents and items under lexicographic (non-additive)
-    valuation structures over mixed goods-and-chores instances.
-  invariants: The importance ranking of each agent over items is fixed and total; the good/chore classification
-    of each item is either objective (shared) or subjective (agent-specific); bundle comparison is determined
-    lexicographically by highest-ranked goods first, then lowest-ranked chores.
+  objects: Finite sets of indivisible items partitioned into goods (positive utility)
+    and chores (negative utility), distributed among agents whose preferences are
+    lexicographic orderings over item importance rankings.
+  unknown: Whether an allocation satisfying envy-freeness up to any item (EFX) exists
+    for every instance, and if so, how to compute it efficiently.
+  constraints: Each agent has a strict importance ordering over items with good/chore
+    labels; bundle preferences extend lexicographically by prioritizing higher-ranked
+    goods then minimizing higher-ranked chores; items are indivisible and must be
+    fully allocated.
+  objective: Prove or disprove universal existence of EFX allocations; identify domain
+    restrictions guaranteeing EFX plus Pareto optimality; establish computational
+    complexity of envy-free and EFX existence.
+  regime: Finite combinatorial regime with a fixed number of agents and items under
+    lexicographic (non-additive) valuation structures over mixed goods-and-chores
+    instances.
+  invariants: The importance ranking of each agent over items is fixed and total;
+    the good/chore classification of each item is either objective (shared) or subjective
+    (agent-specific); bundle comparison is determined lexicographically by highest-ranked
+    goods first, then lowest-ranked chores.
 failed_attempts:
 - approach: Picking sequences guaranteeing EFX and Pareto optimality (goods-only toolkit)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The goods-only toolkit relies on picking sequences that simultaneously guarantee EFX
-    and Pareto optimality under lexicographic preferences, but for mixed items this equivalence collapses—a
-    picking sequence can produce an allocation that is neither EFX nor Pareto optimal.
+  why_it_failed: The goods-only toolkit relies on picking sequences that simultaneously
+    guarantee EFX and Pareto optimality under lexicographic preferences, but for mixed
+    items this equivalence collapses—a picking sequence can produce an allocation
+    that is neither EFX nor Pareto optimal.
   span: s:007
-- approach: Carryover of axiomatic and algorithmic techniques from goods-only setting to mixed items
+- approach: Carryover of axiomatic and algorithmic techniques from goods-only setting
+    to mixed items
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Goods and chores interact asymmetrically under lexicographic preferences—removing a good
-    from the envied bundle versus removing a chore from the envious bundle are fundamentally different
-    operations—so many techniques from the goods-only setting simply do not carry over.
+  why_it_failed: Goods and chores interact asymmetrically under lexicographic preferences—removing
+    a good from the envied bundle versus removing a chore from the envious bundle
+    are fundamentally different operations—so many techniques from the goods-only
+    setting simply do not carry over.
   span: s:042
 - approach: Additive valuation framework for mixed items
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior work on additive valuations left EFX existence for mixed items entirely open, and
-    no concrete counterexample or positive existence result had been established for any subdomain of
-    additive valuations over mixed items.
+  why_it_failed: Prior work on additive valuations left EFX existence for mixed items
+    entirely open, and no concrete counterexample or positive existence result had
+    been established for any subdomain of additive valuations over mixed items.
   span: s:005
 operator_interface:
   requires:
-  - A set of indivisible items partitioned into goods and chores with a strict importance ordering per
-    agent
-  - Lexicographic preference structure where bundle comparison is determined by highest-ranked goods first,
-    then highest-ranked chores
+  - A set of indivisible items partitioned into goods and chores with a strict importance
+    ordering per agent
+  - Lexicographic preference structure where bundle comparison is determined by highest-ranked
+    goods first, then highest-ranked chores
   produces:
-  - A definitive existence or non-existence verdict for EFX allocations under the given preference domain
-  - A polynomial-time computable MMS allocation for any mixed instance under lexicographic preferences
+  - A definitive existence or non-existence verdict for EFX allocations under the
+    given preference domain
+  - A polynomial-time computable MMS allocation for any mixed instance under lexicographic
+    preferences
   - A domain-restricted sufficient condition (top-item) guaranteeing EFX + PO coexistence
   conflicts_with:
-  - General additive valuations where lexicographic structure is absent and picking-sequence equivalences
-    do not hold
-  - Instances requiring simultaneous EF + PO for chores-only settings where the problem is NP-complete
+  - General additive valuations where lexicographic structure is absent and picking-sequence
+    equivalences do not hold
+  - Instances requiring simultaneous EF + PO for chores-only settings where the problem
+    is NP-complete
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A strict ordinal importance ranking over indivisible items is imposed on each agent''s
-    preferences, and a concrete counterexample is constructed to prove that a fairness guarantee (EFX)
-    which holds in a restricted subdomain provably fails to exist when heterogeneous item types (beneficial
-    vs. costly) are mixed, while a weaker guarantee (MMS) is shown to survive universally.
+  abstract_form: 'A strict ordinal importance ranking over indivisible items is imposed
+    on each agent''s preferences, and a concrete counterexample is constructed to
+    prove that a fairness guarantee (EFX) which holds in a restricted subdomain provably
+    fails to exist when heterogeneous item types (beneficial vs. costly) are mixed,
+    while a weaker guarantee (MMS) is shown to survive universally.
 
     '
-  before_state: 'A set of indivisible items (some beneficial, some costly) to be partitioned among agents,
-    where each agent holds a strict ordinal importance ranking over items and bundle preferences extend
-    lexicographically (prioritize highest-ranked beneficial items, then minimize highest-ranked costly
-    items).
+  before_state: 'A set of indivisible items (some beneficial, some costly) to be partitioned
+    among agents, where each agent holds a strict ordinal importance ranking over
+    items and bundle preferences extend lexicographically (prioritize highest-ranked
+    beneficial items, then minimize highest-ranked costly items).
 
     '
-  obstacle: 'The structural equivalence between a constructive allocation procedure (picking sequence)
-    and the target fairness guarantee breaks down when beneficial and costly items coexist: removing a
-    beneficial item from one bundle versus removing a costly item from another bundle are asymmetric operations
-    under lexicographic ordering, so no allocation procedure can guarantee the fairness property universally.
+  obstacle: 'The structural equivalence between a constructive allocation procedure
+    (picking sequence) and the target fairness guarantee breaks down when beneficial
+    and costly items coexist: removing a beneficial item from one bundle versus removing
+    a costly item from another bundle are asymmetric operations under lexicographic
+    ordering, so no allocation procedure can guarantee the fairness property universally.
 
     '
-  transformation: '(1) Formalize lexicographic bundle comparison as a two-tier priority (maximize highest-ranked
-    goods, then minimize highest-ranked chores). (2) Construct a minimal concrete instance where every
-    possible partition violates the fairness guarantee, proving non-existence. (3) Identify a structural
-    domain restriction (top-item condition) under which the guarantee is restored and computable in polynomial
-    time. (4) Prove a weaker guarantee (MMS) holds universally by exploiting the ordinal structure directly.
+  transformation: '(1) Formalize lexicographic bundle comparison as a two-tier priority
+    (maximize highest-ranked goods, then minimize highest-ranked chores). (2) Construct
+    a minimal concrete instance where every possible partition violates the fairness
+    guarantee, proving non-existence. (3) Identify a structural domain restriction
+    (top-item condition) under which the guarantee is restored and computable in polynomial
+    time. (4) Prove a weaker guarantee (MMS) holds universally by exploiting the ordinal
+    structure directly.
 
     '
-  invariant_exploited: 'The lexicographic priority structure creates a strict total order on bundles determined
-    by the single highest-ranked item each agent receives; this ordinal rigidity means that once a top-ranked
-    beneficial item is allocated to one agent, no reallocation of lower-ranked items can eliminate envy,
-    making the non-existence proof tractable via exhaustive case analysis on a small instance.
+  invariant_exploited: 'The lexicographic priority structure creates a strict total
+    order on bundles determined by the single highest-ranked item each agent receives;
+    this ordinal rigidity means that once a top-ranked beneficial item is allocated
+    to one agent, no reallocation of lower-ranked items can eliminate envy, making
+    the non-existence proof tractable via exhaustive case analysis on a small instance.
 
     '
-  cost_paid: 'The fairness guarantee (EFX) is sacrificed entirely for the general mixed-item domain; only
-    the weaker MMS guarantee survives universally, and the positive EFX result requires restricting to
-    a proper subdomain (top-item condition), narrowing applicability.
+  cost_paid: 'The fairness guarantee (EFX) is sacrificed entirely for the general
+    mixed-item domain; only the weaker MMS guarantee survives universally, and the
+    positive EFX result requires restricting to a proper subdomain (top-item condition),
+    narrowing applicability.
 
     '
   preconditions:
-  - Each agent's preferences are lexicographic over a strict importance ordering of items (not general
-    additive utilities)
-  - Items are indivisible and each item is classified as either beneficial or costly (binary type)
+  - Each agent's preferences are lexicographic over a strict importance ordering of
+    items (not general additive utilities)
+  - Items are indivisible and each item is classified as either beneficial or costly
+    (binary type)
   - The number of agents and items is finite
   failure_modes:
-  - General additive valuations (non-lexicographic) fall outside the framework entirely; the ordinal rigidity
-    that enables the counterexample does not apply
-  - The top-item domain restriction may be vacuously satisfied or unsatisfiable for certain item-agent
-    configurations, yielding no positive guarantee
-  - For chores-only instances, even the weaker EF existence problem is NP-complete, so no polynomial-time
-    algorithm exists regardless of domain restrictions
+  - General additive valuations (non-lexicographic) fall outside the framework entirely;
+    the ordinal rigidity that enables the counterexample does not apply
+  - The top-item domain restriction may be vacuously satisfied or unsatisfiable for
+    certain item-agent configurations, yielding no positive guarantee
+  - For chores-only instances, even the weaker EF existence problem is NP-complete,
+    so no polynomial-time algorithm exists regardless of domain restrictions
 sources:
 - id: ARXIV-2203.07279
   title: Fairly Dividing Mixtures of Goods and Chores under Lexicographic Preferences
@@ -174,6 +195,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

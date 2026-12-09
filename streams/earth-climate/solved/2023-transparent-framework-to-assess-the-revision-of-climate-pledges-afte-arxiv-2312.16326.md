@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2312.16326
 kind: solved_problem
-title: Transparent framework to assess the revision of climate pledges after the first Global Stocktake
+title: Transparent framework to assess the revision of climate pledges after the first
+  Global Stocktake
 year: 2023
 streams:
 - earth-climate
@@ -12,151 +13,177 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 9d607f7dbd2366f21179dd11fced0ba9b311cc6733ad27ff011bbc0ec7e6e712
-one_sentence_insight: Overshooting 1.5 °C is unavoidable under current pledges, requiring strategies to
-  limit further overshoot and ultimately reduce warming toward 1.5 °C.
-the_trick: The paper converts heterogeneous national pledges into comparable CO₂-equivalent pathways by
-  combining GWP-based aggregation, TCRE, and Zero Emissions Commitment, then cross-checks the result with
-  reduced-complexity models. This creates a traceable bridge from national pledges to cumulative CO₂-equivalent
-  emissions, temperature response, and policy-relevant overshoot assessment.
-counterfactual: Without this transparent country-level scenario framework, the temperature effect of revising
-  pledges after the first Global Stocktake would be harder to trace, compare, and connect to concrete
-  policy options such as net-zero timing, methane pledges, and land-use action.
+one_sentence_insight: Overshooting 1.5 °C is unavoidable under current pledges, requiring
+  strategies to limit further overshoot and ultimately reduce warming toward 1.5 °C.
+the_trick: The paper converts heterogeneous national pledges into comparable CO₂-equivalent
+  pathways by combining GWP-based aggregation, TCRE, and Zero Emissions Commitment,
+  then cross-checks the result with reduced-complexity models. This creates a traceable
+  bridge from national pledges to cumulative CO₂-equivalent emissions, temperature
+  response, and policy-relevant overshoot assessment.
+counterfactual: Without this transparent country-level scenario framework, the temperature
+  effect of revising pledges after the first Global Stocktake would be harder to trace,
+  compare, and connect to concrete policy options such as net-zero timing, methane
+  pledges, and land-use action.
 enabling_conditions:
-- GWP-based aggregation of short-lived and long-lived climate forcers into comparable CO₂-equivalent emissions
-- TCRE linear relationship linking cumulative CO₂-equivalent emissions to temperature change
+- GWP-based aggregation of short-lived and long-lived climate forcers into comparable
+  CO₂-equivalent emissions
+- TCRE linear relationship linking cumulative CO₂-equivalent emissions to temperature
+  change
 - Zero Emissions Commitment adjustment for long-term temperature evolution after net-zero
-- Cross-validation against reduced-complexity models (ACC2 and AR5 impulse response function)
+- Cross-validation against reduced-complexity models (ACC2 and AR5 impulse response
+  function)
 - Transparent separation of CO₂, CH₄, N₂O, and land-use land-cover-change contributions
 problem_structure:
-  objects: Nationally Determined Contributions and Long-Term Strategies expressed as heterogeneous emission
-    targets (CO₂, CH₄, N₂O, land-use fluxes), each with conditional or unconditional ranges, net-zero
-    timing, and methane or land-use commitments.
-  unknown: Global mean temperature change by 2100 implied by the collective set of national pledges, and
-    the temperature effect of specific pledge revisions (enhanced, delayed, methane-expanded, or land-use-reinterpreted
-    scenarios).
-  constraints: Pledges mix near-term targets, net-zero targets, methane actions, land-use commitments,
-    and conditional versus unconditional ranges; GWP100 aggregation is required by the Paris Agreement
-    rulebook; methane pledges must not be double-counted against NDC reductions; implementation gaps (missing
-    near-term targets or delayed net-zero) shift outcomes.
-  objective: Determine the end-of-century warming implied by current and revised pledges, identify which
-    pledge revisions could change the outcome, and quantify whether supplementary carbon dioxide removal
-    or solar radiation management is needed under different Paris Agreement interpretations.
-  regime: Global aggregate climate policy assessment at decadal-to-century timescales, operating in the
-    regime where cumulative CO₂-equivalent emissions map approximately linearly to peak warming via TCRE,
-    with post-net-zero adjustment governed by ZEC.
-  invariants: Cumulative CO₂-equivalent emissions determine peak warming through TCRE regardless of the
-    emission pathway shape; ZEC provides a fixed long-term adjustment after net-zero; GWP-based aggregation
-    preserves comparability across greenhouse gas species within the Paris rulebook context.
+  objects: Nationally Determined Contributions and Long-Term Strategies expressed
+    as heterogeneous emission targets (CO₂, CH₄, N₂O, land-use fluxes), each with
+    conditional or unconditional ranges, net-zero timing, and methane or land-use
+    commitments.
+  unknown: Global mean temperature change by 2100 implied by the collective set of
+    national pledges, and the temperature effect of specific pledge revisions (enhanced,
+    delayed, methane-expanded, or land-use-reinterpreted scenarios).
+  constraints: Pledges mix near-term targets, net-zero targets, methane actions, land-use
+    commitments, and conditional versus unconditional ranges; GWP100 aggregation is
+    required by the Paris Agreement rulebook; methane pledges must not be double-counted
+    against NDC reductions; implementation gaps (missing near-term targets or delayed
+    net-zero) shift outcomes.
+  objective: Determine the end-of-century warming implied by current and revised pledges,
+    identify which pledge revisions could change the outcome, and quantify whether
+    supplementary carbon dioxide removal or solar radiation management is needed under
+    different Paris Agreement interpretations.
+  regime: Global aggregate climate policy assessment at decadal-to-century timescales,
+    operating in the regime where cumulative CO₂-equivalent emissions map approximately
+    linearly to peak warming via TCRE, with post-net-zero adjustment governed by ZEC.
+  invariants: Cumulative CO₂-equivalent emissions determine peak warming through TCRE
+    regardless of the emission pathway shape; ZEC provides a fixed long-term adjustment
+    after net-zero; GWP-based aggregation preserves comparability across greenhouse
+    gas species within the Paris rulebook context.
 failed_attempts:
-- approach: Pre-COP28 studies modeling future emissions and temperatures to assess pledges before the
-    first Global Stocktake concluded
+- approach: Pre-COP28 studies modeling future emissions and temperatures to assess
+    pledges before the first Global Stocktake concluded
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Recent studies before COP28 mostly modeled future emissions and temperatures to assess
-    pledges before the first Global Stocktake concluded, meaning they could not capture the post-GST policy
-    revision context or the full set of updated national pledges.
+  why_it_failed: Recent studies before COP28 mostly modeled future emissions and temperatures
+    to assess pledges before the first Global Stocktake concluded, meaning they could
+    not capture the post-GST policy revision context or the full set of updated national
+    pledges.
   span: s:005
 - approach: Earlier work evaluating pledges up to around COP26
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Earlier work evaluated pledges only up to around COP26, leaving a gap in assessing the
-    temperature effect of pledge revisions after the first Global Stocktake.
+  why_it_failed: Earlier work evaluated pledges only up to around COP26, leaving a
+    gap in assessing the temperature effect of pledge revisions after the first Global
+    Stocktake.
   span: s:005
-- approach: Integrated Assessment Model community country pathways without a standardized methodological
-    framework
+- approach: Integrated Assessment Model community country pathways without a standardized
+    methodological framework
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The Integrated Assessment Model community produced country pathways with more detailed
-    approaches but called for a standardized methodological framework for national scenarios, meaning
-    heterogeneous methods made cross-country comparison and traceability of pledge-to-temperature effects
-    unreliable.
+  why_it_failed: The Integrated Assessment Model community produced country pathways
+    with more detailed approaches but called for a standardized methodological framework
+    for national scenarios, meaning heterogeneous methods made cross-country comparison
+    and traceability of pledge-to-temperature effects unreliable.
   span: s:007
-- approach: Direct comparison of heterogeneous national pledges mixing near-term targets, net-zero targets,
-    methane actions, and conditional ranges
+- approach: Direct comparison of heterogeneous national pledges mixing near-term targets,
+    net-zero targets, methane actions, and conditional ranges
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: National pledges mixed near-term targets, net-zero targets, methane actions, land-use
-    commitments, and conditional or unconditional ranges, making their climate effect hard to compare
-    in one transparent chain without a unifying conversion framework.
+  why_it_failed: National pledges mixed near-term targets, net-zero targets, methane
+    actions, land-use commitments, and conditional or unconditional ranges, making
+    their climate effect hard to compare in one transparent chain without a unifying
+    conversion framework.
   span: s:005
 operator_interface:
   requires:
-  - A set of heterogeneous agent-level commitment targets expressed in mixed units (near-term reductions,
-    net-zero dates, short-lived forcer actions, conditional vs unconditional ranges)
-  - A linear or near-linear cumulative-emissions-to-temperature proportionality coefficient with known
-    uncertainty range
-  - A weighting function (e.g., GWP-based) to convert short-lived and long-lived forcers into a common
-    scalar currency
-  - A post-net-zero adjustment term capturing residual temperature drift after emissions reach zero
+  - A set of heterogeneous agent-level commitment targets expressed in mixed units
+    (near-term reductions, net-zero dates, short-lived forcer actions, conditional
+    vs unconditional ranges)
+  - A linear or near-linear cumulative-emissions-to-temperature proportionality coefficient
+    with known uncertainty range
+  - A weighting function (e.g., GWP-based) to convert short-lived and long-lived forcers
+    into a common scalar currency
+  - A post-net-zero adjustment term capturing residual temperature drift after emissions
+    reach zero
   produces:
-  - A comparable scalar cumulative-equivalent emissions pathway per agent, traceable to individual commitment
-    components
-  - An aggregate temperature projection with uncertainty band, decomposable by gas and sector
-  - A policy-relevant overshoot assessment (peak temperature, timing, and required supplementary action)
+  - A comparable scalar cumulative-equivalent emissions pathway per agent, traceable
+    to individual commitment components
+  - An aggregate temperature projection with uncertainty band, decomposable by gas
+    and sector
+  - A policy-relevant overshoot assessment (peak temperature, timing, and required
+    supplementary action)
   conflicts_with:
-  - When commitments are treated as fully realized but implementation falls short (e.g., 10% near-term
-    miss or 10-year net-zero delay)
+  - When commitments are treated as fully realized but implementation falls short
+    (e.g., 10% near-term miss or 10-year net-zero delay)
   - When short-lived forcer actions are double-counted across overlapping pledge categories
-  - When the target temperature threshold is strictly non-overshoot and no supplementary mitigation lever
-    is available
+  - When the target temperature threshold is strictly non-overshoot and no supplementary
+    mitigation lever is available
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a heterogeneous multi-agent, multi-variable commitment set into a single comparable
-    scalar currency via weighted aggregation, then map cumulative scalar totals to a shared outcome variable
-    through a linear proportionality relation with an additive post-completion adjustment, cross-validated
-    against an independent reduced-complexity model.
+  abstract_form: 'Reduce a heterogeneous multi-agent, multi-variable commitment set
+    into a single comparable scalar currency via weighted aggregation, then map cumulative
+    scalar totals to a shared outcome variable through a linear proportionality relation
+    with an additive post-completion adjustment, cross-validated against an independent
+    reduced-complexity model.
 
     '
-  before_state: 'A collection of heterogeneous agent-level targets expressed in incompatible units (near-term
-    percentage cuts, dated net-zero goals, short-lived forcer actions, conditional/unconditional ranges,
-    land-use commitments), with no common scalar metric and no traceable link from individual targets
-    to a shared aggregate outcome.
+  before_state: 'A collection of heterogeneous agent-level targets expressed in incompatible
+    units (near-term percentage cuts, dated net-zero goals, short-lived forcer actions,
+    conditional/unconditional ranges, land-use commitments), with no common scalar
+    metric and no traceable link from individual targets to a shared aggregate outcome.
 
     '
-  obstacle: 'The structural incomparability of multi-dimensional, multi-gas, multi-timescale commitments
-    prevents direct aggregation into a single outcome projection; each agent''s pledge mixes near-term
-    and long-term levers, conditional and unconditional ranges, and different forcer types, so no straightforward
-    summation yields a meaningful aggregate outcome estimate.
+  obstacle: 'The structural incomparability of multi-dimensional, multi-gas, multi-timescale
+    commitments prevents direct aggregation into a single outcome projection; each
+    agent''s pledge mixes near-term and long-term levers, conditional and unconditional
+    ranges, and different forcer types, so no straightforward summation yields a meaningful
+    aggregate outcome estimate.
 
     '
-  transformation: '(1) Convert each agent''s heterogeneous forcer-specific targets into a common scalar
-    currency using a fixed weighting function. (2) Sum scalar equivalents across agents and time to obtain
-    cumulative scalar totals. (3) Map cumulative totals to the shared outcome variable via a linear proportionality
-    coefficient. (4) Add a post-completion adjustment term for residual drift after the driving quantity
-    reaches zero. (5) Cross-check the result against an independent reduced-complexity model.
+  transformation: '(1) Convert each agent''s heterogeneous forcer-specific targets
+    into a common scalar currency using a fixed weighting function. (2) Sum scalar
+    equivalents across agents and time to obtain cumulative scalar totals. (3) Map
+    cumulative totals to the shared outcome variable via a linear proportionality
+    coefficient. (4) Add a post-completion adjustment term for residual drift after
+    the driving quantity reaches zero. (5) Cross-check the result against an independent
+    reduced-complexity model.
 
     '
-  invariant_exploited: 'Near-linear proportionality between cumulative scalar-equivalent emissions and
-    peak temperature change (the transient climate response to cumulative emissions is approximately constant
-    over policy-relevant timescales), enabling dimension reduction from a multi-gas, multi-agent, multi-timescale
-    problem to a single cumulative scalar.
+  invariant_exploited: 'Near-linear proportionality between cumulative scalar-equivalent
+    emissions and peak temperature change (the transient climate response to cumulative
+    emissions is approximately constant over policy-relevant timescales), enabling
+    dimension reduction from a multi-gas, multi-agent, multi-timescale problem to
+    a single cumulative scalar.
 
     '
-  cost_paid: 'Linearity approximation of the emissions-to-temperature relation (ignores non-linear carbon-cycle
-    feedbacks at extreme forcing levels); weighting-function choice (e.g., GWP100 vs GWP*) introduces
-    a normative dependency; post-completion adjustment adds a small but uncertain additive term; cross-validation
-    requires a second independent model.
+  cost_paid: 'Linearity approximation of the emissions-to-temperature relation (ignores
+    non-linear carbon-cycle feedbacks at extreme forcing levels); weighting-function
+    choice (e.g., GWP100 vs GWP*) introduces a normative dependency; post-completion
+    adjustment adds a small but uncertain additive term; cross-validation requires
+    a second independent model.
 
     '
   preconditions:
-  - A linear or near-linear cumulative-emissions-to-outcome proportionality holds over the relevant range
-    of cumulative totals
-  - A consistent weighting function is chosen and applied uniformly across all agents and forcer types
-  - Agent-level targets are specified with enough detail to decompose into forcer-specific and time-resolved
-    components
-  - The post-completion adjustment term is bounded and small relative to the main proportionality contribution
+  - A linear or near-linear cumulative-emissions-to-outcome proportionality holds
+    over the relevant range of cumulative totals
+  - A consistent weighting function is chosen and applied uniformly across all agents
+    and forcer types
+  - Agent-level targets are specified with enough detail to decompose into forcer-specific
+    and time-resolved components
+  - The post-completion adjustment term is bounded and small relative to the main
+    proportionality contribution
   failure_modes:
-  - Non-linear regime shifts in the outcome variable (e.g., tipping-point activation) invalidate the linear
-    proportionality assumption
-  - Double-counting of overlapping commitment components across agents or categories inflates the aggregate
-    scalar
-  - Implementation gaps between stated targets and realized actions cause systematic overestimation of
-    ambition
-  - The weighting function choice (e.g., GWP100 vs GWP*) materially changes the ranking of agent contributions,
-    making the scalar currency policy-dependent rather than physically neutral
+  - Non-linear regime shifts in the outcome variable (e.g., tipping-point activation)
+    invalidate the linear proportionality assumption
+  - Double-counting of overlapping commitment components across agents or categories
+    inflates the aggregate scalar
+  - Implementation gaps between stated targets and realized actions cause systematic
+    overestimation of ambition
+  - The weighting function choice (e.g., GWP100 vs GWP*) materially changes the ranking
+    of agent contributions, making the scalar currency policy-dependent rather than
+    physically neutral
 sources:
 - id: ARXIV-2312.16326
-  title: Transparent framework to assess the revision of climate pledges after the first Global Stocktake
+  title: Transparent framework to assess the revision of climate pledges after the
+    first Global Stocktake
   url: https://arxiv.org/abs/2312.16326
 solves:
 - P-transparent-framework-to-assess-the-revision-of-climate-
@@ -200,6 +227,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

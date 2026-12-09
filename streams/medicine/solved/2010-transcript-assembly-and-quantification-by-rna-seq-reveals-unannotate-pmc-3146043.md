@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3146043
 kind: solved_problem
-title: Transcript assembly and quantification by RNA-Seq reveals unannotated transcripts and isoform switching
-  during cell differentiation
+title: Transcript assembly and quantification by RNA-Seq reveals unannotated transcripts
+  and isoform switching during cell differentiation
 year: 2010
 streams:
 - medicine
@@ -13,135 +13,160 @@ distillation_status: trusted
 source_tier: A
 license: CC-OA-PMC
 source_sha256: 10e4f45f8ca488da53779880ceb61a37d0c1c8beecd8e6ec7c34a373af584d7f
-one_sentence_insight: Cufflinks reduces transcript assembly to minimum chain decomposition on a fragment
-  overlap graph and couples it with a probabilistic abundance model, enabling simultaneous discovery of
-  unannotated transcripts and isoform quantification.
-the_trick: By modeling fragment compatibility as a directed acyclic graph and invoking Dilworth's Theorem,
-  Cufflinks converts transcript assembly into a minimum chain decomposition problem whose solution is
-  the provably smallest set of transcripts explaining all observed reads. Edge weights based on percent-spliced-in
-  costs resolve ambiguity among equally parsimonious assemblies, and a generative likelihood model with
-  effective transcript lengths yields MAP abundance estimates via Bayesian importance sampling.
-counterfactual: Without de novo assembly, restricting analysis to known annotated isoforms would produce
-  incorrect abundance estimates—e.g., the known isoform of Fhl3 would be misquantified because a dominant
-  novel isoform with a different transcription start site would be invisible. Removing novel transcripts
-  biases known isoform abundances, sometimes by orders of magnitude.
+one_sentence_insight: Cufflinks reduces transcript assembly to minimum chain decomposition
+  on a fragment overlap graph and couples it with a probabilistic abundance model,
+  enabling simultaneous discovery of unannotated transcripts and isoform quantification.
+the_trick: By modeling fragment compatibility as a directed acyclic graph and invoking
+  Dilworth's Theorem, Cufflinks converts transcript assembly into a minimum chain
+  decomposition problem whose solution is the provably smallest set of transcripts
+  explaining all observed reads. Edge weights based on percent-spliced-in costs resolve
+  ambiguity among equally parsimonious assemblies, and a generative likelihood model
+  with effective transcript lengths yields MAP abundance estimates via Bayesian importance
+  sampling.
+counterfactual: Without de novo assembly, restricting analysis to known annotated
+  isoforms would produce incorrect abundance estimates—e.g., the known isoform of
+  Fhl3 would be misquantified because a dominant novel isoform with a different transcription
+  start site would be invisible. Removing novel transcripts biases known isoform abundances,
+  sometimes by orders of magnitude.
 enabling_conditions:
 - Accurate spliced alignment of reads to the genome (via TopHat) before assembly
-- Fragment compatibility defined by exact implied-intron matching, yielding a directed acyclic overlap
-  graph
-- Dilworth's Theorem guarantees minimum chain decomposition equals maximum antichain size
-- Generative probabilistic model with effective transcript lengths accounts for ambiguous multi-isoform
-  read assignment
+- Fragment compatibility defined by exact implied-intron matching, yielding a directed
+  acyclic overlap graph
+- Dilworth's Theorem guarantees minimum chain decomposition equals maximum antichain
+  size
+- Generative probabilistic model with effective transcript lengths accounts for ambiguous
+  multi-isoform read assignment
 - Spike-in controls and simulation benchmarks available for abundance validation
 problem_structure:
-  objects: Sets of mapped RNA-Seq fragment alignments at a genomic locus, each fragment defining a partial
-    path through exons with implied splice junctions (introns).
-  unknown: The set of transcript structures (exon chains) present at each locus and their relative abundances
-    (FPKM values).
-  constraints: Fragments sharing exons cannot be uniquely assigned to a single transcript; compatibility
-    requires exact implied-intron matching; transcripts at non-overlapping loci are independent; the assembly
-    must explain all observed fragments with the minimum number of transcripts.
-  objective: Find the minimum-cardinality chain decomposition of the fragment overlap graph (assembly)
-    and MAP-estimate transcript abundances under a generative fragment-distribution likelihood (quantification).
-  regime: Millions of paired-end short reads (75 bp) per locus with moderate-to-high coverage; thousands
-    of loci assembled independently; transcript abundances spanning several orders of magnitude.
-  invariants: Every observed fragment must be explained by at least one transcript in the assembly; the
-    overlap graph is a DAG (no cycles) because edges follow genomic coordinate order; chain decomposition
-    cardinality equals maximum antichain size by Dilworth's Theorem.
+  objects: Sets of mapped RNA-Seq fragment alignments at a genomic locus, each fragment
+    defining a partial path through exons with implied splice junctions (introns).
+  unknown: The set of transcript structures (exon chains) present at each locus and
+    their relative abundances (FPKM values).
+  constraints: Fragments sharing exons cannot be uniquely assigned to a single transcript;
+    compatibility requires exact implied-intron matching; transcripts at non-overlapping
+    loci are independent; the assembly must explain all observed fragments with the
+    minimum number of transcripts.
+  objective: Find the minimum-cardinality chain decomposition of the fragment overlap
+    graph (assembly) and MAP-estimate transcript abundances under a generative fragment-distribution
+    likelihood (quantification).
+  regime: Millions of paired-end short reads (75 bp) per locus with moderate-to-high
+    coverage; thousands of loci assembled independently; transcript abundances spanning
+    several orders of magnitude.
+  invariants: Every observed fragment must be explained by at least one transcript
+    in the assembly; the overlap graph is a DAG (no cycles) because edges follow genomic
+    coordinate order; chain decomposition cardinality equals maximum antichain size
+    by Dilworth's Theorem.
 failed_attempts:
-- approach: Gene-level expression estimation (fraction of reads mapping to a gene's exons, normalized
-    by gene length)
+- approach: Gene-level expression estimation (fraction of reads mapping to a gene's
+    exons, normalized by gene length)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Gene-level estimates ignored the fact that multiple splice and promoter isoforms are
-    co-expressed in the same tissue, making it impossible to allocate reads to specific alternate isoforms
-    or detect isoform switching during differentiation.
+  why_it_failed: Gene-level estimates ignored the fact that multiple splice and promoter
+    isoforms are co-expressed in the same tissue, making it impossible to allocate
+    reads to specific alternate isoforms or detect isoform switching during differentiation.
   span: s:002
-- approach: Annotation-dependent transcript analysis (restricting to known annotated isoforms)
+- approach: Annotation-dependent transcript analysis (restricting to known annotated
+    isoforms)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Existing gene annotations are incomplete, so reliance on annotation alone systematically
-    misses novel transcripts—3,724 unannotated transcripts were ultimately discovered, 62% supported by
-    independent evidence—and known isoform abundances are biased by orders of magnitude when dominant
-    novel isoforms are invisible.
+  why_it_failed: Existing gene annotations are incomplete, so reliance on annotation
+    alone systematically misses novel transcripts—3,724 unannotated transcripts were
+    ultimately discovered, 62% supported by independent evidence—and known isoform
+    abundances are biased by orders of magnitude when dominant novel isoforms are
+    invisible.
   span: s:002
-- approach: EST-based assemblers like PASA (collapsing alignments by splicing compatibility without statistical
-    abundance model)
+- approach: EST-based assemblers like PASA (collapsing alignments by splicing compatibility
+    without statistical abundance model)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: PASA introduced the idea of collapsing alignments based on splicing compatibility, but
-    no method combined this with a rigorous statistical abundance model that accounts for the probabilistic
-    nature of fragment assignment across shared exons, leaving abundance estimation unsolved.
+  why_it_failed: PASA introduced the idea of collapsing alignments based on splicing
+    compatibility, but no method combined this with a rigorous statistical abundance
+    model that accounts for the probabilistic nature of fragment assignment across
+    shared exons, leaving abundance estimation unsolved.
   span: s:005
 operator_interface:
   requires:
-  - A set of observations (fragments) each carrying partial compatibility constraints with other observations
-    (shared sub-segments)
+  - A set of observations (fragments) each carrying partial compatibility constraints
+    with other observations (shared sub-segments)
   - A notion of effective observation length to normalize abundance estimates
-  - A directed acyclic overlap relation computable from pairwise compatibility of observations
+  - A directed acyclic overlap relation computable from pairwise compatibility of
+    observations
   produces:
-  - A provably minimal set of latent components (transcripts) explaining all observations via chain decomposition
-  - Per-component abundance estimates in normalized units (FPKM) via MAP inference under a generative
-    likelihood
+  - A provably minimal set of latent components (transcripts) explaining all observations
+    via chain decomposition
+  - Per-component abundance estimates in normalized units (FPKM) via MAP inference
+    under a generative likelihood
   - Discovery of previously unannotated components invisible to annotation-only pipelines
   conflicts_with:
-  - Loci where components overlap in genomic coordinates, violating the disjoint-locus independence assumption
-  - Input alignment errors that create spurious compatibility edges in the overlap graph
+  - Loci where components overlap in genomic coordinates, violating the disjoint-locus
+    independence assumption
+  - Input alignment errors that create spurious compatibility edges in the overlap
+    graph
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reformulate a latent-component discovery and quantification problem as a minimum chain
-    decomposition on a compatibility DAG, then couple it with a generative probabilistic abundance model
-    to jointly recover component structure and per-component intensities from ambiguous observations.
+  abstract_form: 'Reformulate a latent-component discovery and quantification problem
+    as a minimum chain decomposition on a compatibility DAG, then couple it with a
+    generative probabilistic abundance model to jointly recover component structure
+    and per-component intensities from ambiguous observations.
 
     '
-  before_state: 'A set of partial observations, each mapping to overlapping regions of a shared latent
-    space, with no unique assignment of any observation to a specific latent component; only aggregate
-    (gene-level) counts are available.
+  before_state: 'A set of partial observations, each mapping to overlapping regions
+    of a shared latent space, with no unique assignment of any observation to a specific
+    latent component; only aggregate (gene-level) counts are available.
 
     '
-  obstacle: 'Observations that map to shared sub-regions of multiple latent components cannot be uniquely
-    assigned, making both component discovery and abundance estimation ill-posed without a statistical
-    model that accounts for probabilistic assignment ambiguity.
+  obstacle: 'Observations that map to shared sub-regions of multiple latent components
+    cannot be uniquely assigned, making both component discovery and abundance estimation
+    ill-posed without a statistical model that accounts for probabilistic assignment
+    ambiguity.
 
     '
-  transformation: '(1) Build a directed acyclic overlap graph where nodes are observations and edges encode
-    pairwise compatibility (matching implied internal constraints). (2) Apply Dilworth''s Theorem to compute
-    a minimum chain decomposition, yielding the smallest set of components that explains all observations.
-    (3) Weight edges by a cost function derived from abundance inhomogeneities and select a minimum-cost
-    maximum matching to resolve ambiguity among equally parsimonious decompositions. (4) Fit a generative
-    likelihood over fragment distributions parameterized by component abundances and effective lengths,
-    obtaining MAP estimates via Bayesian importance sampling.
+  transformation: '(1) Build a directed acyclic overlap graph where nodes are observations
+    and edges encode pairwise compatibility (matching implied internal constraints).
+    (2) Apply Dilworth''s Theorem to compute a minimum chain decomposition, yielding
+    the smallest set of components that explains all observations. (3) Weight edges
+    by a cost function derived from abundance inhomogeneities and select a minimum-cost
+    maximum matching to resolve ambiguity among equally parsimonious decompositions.
+    (4) Fit a generative likelihood over fragment distributions parameterized by component
+    abundances and effective lengths, obtaining MAP estimates via Bayesian importance
+    sampling.
 
     '
-  invariant_exploited: 'Dilworth''s Theorem: in any finite partially ordered set, the minimum number of
-    chains needed to cover all elements equals the maximum antichain size, guaranteeing that the chain
-    decomposition is provably minimal and that the number of discovered components is a tight lower bound.
+  invariant_exploited: 'Dilworth''s Theorem: in any finite partially ordered set,
+    the minimum number of chains needed to cover all elements equals the maximum antichain
+    size, guaranteeing that the chain decomposition is provably minimal and that the
+    number of discovered components is a tight lower bound.
 
     '
-  cost_paid: 'The chain decomposition is not guaranteed to be unique, requiring a heuristic edge-weighting
-    (percent-spliced-in cost) to arbitrate; the abundance model assumes components in disjoint loci are
-    independent, which fails for overlapping components; accuracy depends on upstream alignment quality
-    and sufficient sequencing depth (transcripts with FPKM ≥ 15 are robustly recovered at ~40M reads).
+  cost_paid: 'The chain decomposition is not guaranteed to be unique, requiring a
+    heuristic edge-weighting (percent-spliced-in cost) to arbitrate; the abundance
+    model assumes components in disjoint loci are independent, which fails for overlapping
+    components; accuracy depends on upstream alignment quality and sufficient sequencing
+    depth (transcripts with FPKM ≥ 15 are robustly recovered at ~40M reads).
 
     '
   preconditions:
-  - Observations must be partitionable into non-overlapping loci that can be assembled independently
-  - Pairwise compatibility must be decidable from internal structural constraints of each observation
+  - Observations must be partitionable into non-overlapping loci that can be assembled
+    independently
+  - Pairwise compatibility must be decidable from internal structural constraints
+    of each observation
   - The overlap graph must be a directed acyclic graph (no cyclic compatibility)
-  - A generative model for observation distributions given component abundances must be well-defined
+  - A generative model for observation distributions given component abundances must
+    be well-defined
   failure_modes:
-  - Overlapping components in the same locus violate the independence assumption, causing abundance estimates
-    to be biased
-  - Erroneous upstream alignments introduce spurious compatibility edges, corrupting the overlap graph
-    and producing incorrect component structures
-  - At low sequencing depth, moderately expressed components fall below the detection threshold and are
-    missed entirely
-  - The minimum chain decomposition may be non-unique, and the heuristic weighting may select a suboptimal
-    decomposition in complex loci with many equally parsimonious solutions
+  - Overlapping components in the same locus violate the independence assumption,
+    causing abundance estimates to be biased
+  - Erroneous upstream alignments introduce spurious compatibility edges, corrupting
+    the overlap graph and producing incorrect component structures
+  - At low sequencing depth, moderately expressed components fall below the detection
+    threshold and are missed entirely
+  - The minimum chain decomposition may be non-unique, and the heuristic weighting
+    may select a suboptimal decomposition in complex loci with many equally parsimonious
+    solutions
 sources:
 - id: PMC-3146043
-  title: Transcript assembly and quantification by RNA-Seq reveals unannotated transcripts and isoform
-    switching during cell differentiation
+  title: Transcript assembly and quantification by RNA-Seq reveals unannotated transcripts
+    and isoform switching during cell differentiation
   url: https://doi.org/10.1038/nbt.1621
 solves:
 - P-transcript-assembly-and-quantification-by-rna-seq-reveal
@@ -184,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: cellular_in_vitro
 ---
 
 ## 0. One-Sentence Insight & The Trick

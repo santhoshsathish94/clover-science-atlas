@@ -12,142 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 306971a107aed01960c1e797bd67b21b12e9e73756df7dc9947cf461e4132008
-one_sentence_insight: A mild LiF/HCl etchant simultaneously removes Al from Ti₃AlC₂ and intercalates water,
-  producing a rollable Ti₃C₂Tₓ clay whose films reach 900 F/cm³ volumetric capacitance.
-the_trick: Dissolving LiF in 6 M HCl generates HF in situ at low concentration, which selectively etches
-  the Al A-layer from Ti₃AlC₂ while simultaneously allowing water and cations to intercalate between the
-  resulting Ti₃C₂Tₓ sheets. This single-step etch-and-intercalate eliminates the need for separate post-synthesis
-  intercalation, delamination, and filtration, and the intercalated water acts as a molecular lubricant
-  that lets multilayer particles shear into continuous, free-standing films under mechanical rolling.
-counterfactual: Without the single-step etch-and-intercalate route, MXene films would still require the
-  laborious sequence of post-synthesis intercalation (e.g., DMSO), prolonged sonication (~4 h), and filtration,
-  and attempts to roll HF-etched MXene into films failed because tightly bound layers lacked the intercalated
-  water needed for lubrication during shearing.
+one_sentence_insight: A mild LiF/HCl etchant simultaneously removes Al from Ti₃AlC₂
+  and intercalates water, producing a rollable Ti₃C₂Tₓ clay whose films reach 900
+  F/cm³ volumetric capacitance.
+the_trick: Dissolving LiF in 6 M HCl generates HF in situ at low concentration, which
+  selectively etches the Al A-layer from Ti₃AlC₂ while simultaneously allowing water
+  and cations to intercalate between the resulting Ti₃C₂Tₓ sheets. This single-step
+  etch-and-intercalate eliminates the need for separate post-synthesis intercalation,
+  delamination, and filtration, and the intercalated water acts as a molecular lubricant
+  that lets multilayer particles shear into continuous, free-standing films under
+  mechanical rolling.
+counterfactual: Without the single-step etch-and-intercalate route, MXene films would
+  still require the laborious sequence of post-synthesis intercalation (e.g., DMSO),
+  prolonged sonication (~4 h), and filtration, and attempts to roll HF-etched MXene
+  into films failed because tightly bound layers lacked the intercalated water needed
+  for lubrication during shearing.
 enabling_conditions:
-- LiF/HCl etchant generates HF in situ at low concentration, avoiding hazardous concentrated HF while
-  still selectively removing the Al A-layer
-- Mild etching temperature (40 °C) and extended duration (45 h) produce larger, defect-free flakes with
-  higher delamination yield (~45%)
-- Repeated water washing raises pH toward neutral, driving cation and water co-intercalation that expands
-  the c-lattice parameter to 28 Å
-- Intercalated water molecules serve as interlayer lubricants enabling facile shearing of multilayer particles
-  into continuous films during rolling
-- Surface terminations (Ti–O and Ti–F bonds) provide intrinsic pseudocapacitive redox activity at surface
-  Ti atoms
+- LiF/HCl etchant generates HF in situ at low concentration, avoiding hazardous concentrated
+  HF while still selectively removing the Al A-layer
+- Mild etching temperature (40 °C) and extended duration (45 h) produce larger, defect-free
+  flakes with higher delamination yield (~45%)
+- Repeated water washing raises pH toward neutral, driving cation and water co-intercalation
+  that expands the c-lattice parameter to 28 Å
+- Intercalated water molecules serve as interlayer lubricants enabling facile shearing
+  of multilayer particles into continuous films during rolling
+- Surface terminations (Ti–O and Ti–F bonds) provide intrinsic pseudocapacitive redox
+  activity at surface Ti atoms
 problem_structure:
-  objects: Two-dimensional transition-metal carbide (MXene) nanosheets derived from a ternary MAX-phase
-    ceramic (Ti₃AlC₂), characterized by layered crystallographic structure with tunable surface terminations
-    and intercalated species between sheets.
-  unknown: The optimal combination of etchant chemistry, processing route, and film morphology that simultaneously
-    maximizes volumetric capacitance, electrical conductivity, and mechanical processability into thick
-    free-standing electrodes.
-  constraints: Electrode material must combine metallic-level conductivity with faradaic (pseudocapacitive)
-    charge storage; volumetric capacitance must exceed ~300 F/cm³ (carbon benchmark); film must be free-standing
-    and additive-free; processing must avoid hazardous concentrated HF; electrode thickness must be scalable
-    beyond thin-film regimes.
-  objective: Maximize volumetric capacitance (F/cm³) while maintaining high Coulombic efficiency, rate
-    capability, and mechanical integrity of free-standing thick electrodes.
-  regime: Nanoscale-thick films (tens of micrometers) of 2D layered materials operating in aqueous electrolyte;
-    pseudocapacitive regime where surface redox dominates over bulk diffusion at scan rates ≥20 mV/s.
-  invariants: The Ti₃C₂ core structure is preserved after Al etching; surface Ti atoms remain electrochemically
-    active; the c-lattice expansion from intercalation is reversible upon rehydration; Coulombic efficiency
-    remains near 100% over 10,000 cycles indicating no parasitic faradaic degradation.
+  objects: Two-dimensional transition-metal carbide (MXene) nanosheets derived from
+    a ternary MAX-phase ceramic (Ti₃AlC₂), characterized by layered crystallographic
+    structure with tunable surface terminations and intercalated species between sheets.
+  unknown: The optimal combination of etchant chemistry, processing route, and film
+    morphology that simultaneously maximizes volumetric capacitance, electrical conductivity,
+    and mechanical processability into thick free-standing electrodes.
+  constraints: Electrode material must combine metallic-level conductivity with faradaic
+    (pseudocapacitive) charge storage; volumetric capacitance must exceed ~300 F/cm³
+    (carbon benchmark); film must be free-standing and additive-free; processing must
+    avoid hazardous concentrated HF; electrode thickness must be scalable beyond thin-film
+    regimes.
+  objective: Maximize volumetric capacitance (F/cm³) while maintaining high Coulombic
+    efficiency, rate capability, and mechanical integrity of free-standing thick electrodes.
+  regime: Nanoscale-thick films (tens of micrometers) of 2D layered materials operating
+    in aqueous electrolyte; pseudocapacitive regime where surface redox dominates
+    over bulk diffusion at scan rates ≥20 mV/s.
+  invariants: The Ti₃C₂ core structure is preserved after Al etching; surface Ti atoms
+    remain electrochemically active; the c-lattice expansion from intercalation is
+    reversible upon rehydration; Coulombic efficiency remains near 100% over 10,000
+    cycles indicating no parasitic faradaic degradation.
 failed_attempts:
 - approach: Concentrated HF etching of MAX phases to produce MXenes
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Concentrated HF etching introduced nanometer-size defects in the MXene flakes, degrading
-    flake quality and lateral dimensions, and the resulting material required a laborious multi-step post-synthesis
-    process (DMSO intercalation, ~4 h sonication, filtration) to convert into films.
+  why_it_failed: Concentrated HF etching introduced nanometer-size defects in the
+    MXene flakes, degrading flake quality and lateral dimensions, and the resulting
+    material required a laborious multi-step post-synthesis process (DMSO intercalation,
+    ~4 h sonication, filtration) to convert into films.
   span: s:003
 - approach: Mechanical rolling of HF-etched multilayer MXene into free-standing films
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Attempts to roll HF-produced MXene into films were unsuccessful because the tightly bound
-    layers lacked the intercalated water needed for lubrication during shearing, making the multilayer
-    particles impossible to shear into continuous films.
+  why_it_failed: Attempts to roll HF-produced MXene into films were unsuccessful because
+    the tightly bound layers lacked the intercalated water needed for lubrication
+    during shearing, making the multilayer particles impossible to shear into continuous
+    films.
   span: s:009
-- approach: Carbon-based electrodes (activated carbon, activated graphene) for volumetric supercapacitors
+- approach: Carbon-based electrodes (activated carbon, activated graphene) for volumetric
+    supercapacitors
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Carbon-based electrodes are capped at ~300 F/cm³ volumetric capacitance, cannot access
-    metal redox chemistry, and their conductivity is substantially decreased by redox-active functional
-    groups, limiting the achievable energy density for volume-constrained applications.
+  why_it_failed: Carbon-based electrodes are capped at ~300 F/cm³ volumetric capacitance,
+    cannot access metal redox chemistry, and their conductivity is substantially decreased
+    by redox-active functional groups, limiting the achievable energy density for
+    volume-constrained applications.
   span: s:002
 - approach: Hydrated RuO₂ thin-film electrodes for high volumetric capacitance
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Hydrated RuO₂ reaches 1000–1500 F/cm³ but only for thin films, making it unsuitable for
-    thick, scalable, free-standing electrodes needed in practical volume-constrained devices.
+  why_it_failed: Hydrated RuO₂ reaches 1000–1500 F/cm³ but only for thin films, making
+    it unsuitable for thick, scalable, free-standing electrodes needed in practical
+    volume-constrained devices.
   span: s:002
 operator_interface:
   requires:
-  - A layered precursor with at least one selectively removable sub-layer bonded to a robust framework
-  - A mild in-situ etchant system that generates the active species at low concentration rather than adding
-    it bulk
-  - Post-etch swelling medium (protic solvent) capable of intercalating between framework layers
+  - A layered precursor with at least one selectively removable sub-layer bonded to
+    a robust framework
+  - A mild in-situ etchant system that generates the active species at low concentration
+    rather than adding it bulk
+  - Post-etch swelling medium (protic solvent) capable of intercalating between framework
+    layers
   produces:
-  - A processable, lubricated 2D-flake suspension or paste with expanded inter-layer spacing suitable
-    for rolling, casting, or filtration into free-standing films
-  - Surface-functionalized flakes with larger lateral dimensions and fewer structural defects than bulk-etchant
-    routes
+  - A processable, lubricated 2D-flake suspension or paste with expanded inter-layer
+    spacing suitable for rolling, casting, or filtration into free-standing films
+  - Surface-functionalized flakes with larger lateral dimensions and fewer structural
+    defects than bulk-etchant routes
   conflicts_with:
   - Precursors where all layers are equally bonded (no selectivity for in-situ etchant)
   - Frameworks that collapse irreversibly upon intercalant removal (no swelling pathway)
-  - Applications requiring purely single-species surface termination (mixed termination is inherent)
+  - Applications requiring purely single-species surface termination (mixed termination
+    is inherent)
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'Selectively remove one sub-lattice from a layered composite structure via a low-concentration
-    in-situ-generated etchant, simultaneously intercalating a swelling medium that expands inter-layer
-    spacing and provides lubrication for mechanical exfoliation into processable thin films.
+  abstract_form: 'Selectively remove one sub-lattice from a layered composite structure
+    via a low-concentration in-situ-generated etchant, simultaneously intercalating
+    a swelling medium that expands inter-layer spacing and provides lubrication for
+    mechanical exfoliation into processable thin films.
 
     '
-  before_state: 'A densely packed, multi-layer composite structure in which one sub-lattice is strongly
-    bonded to the framework, preventing inter-layer sliding, separation, or film formation; any etchant
-    strong enough to remove the sacrificial sub-lattice also introduces structural defects and requires
-    hazardous bulk handling.
+  before_state: 'A densely packed, multi-layer composite structure in which one sub-lattice
+    is strongly bonded to the framework, preventing inter-layer sliding, separation,
+    or film formation; any etchant strong enough to remove the sacrificial sub-lattice
+    also introduces structural defects and requires hazardous bulk handling.
 
     '
-  obstacle: 'The sacrificial sub-lattice cannot be removed by a mild bulk etchant without either (a) leaving
-    layers too tightly bound to shear into films or (b) requiring a hazardous, defect-inducing aggressive
-    etchant; post-etch processing demands multiple sequential steps (intercalation, delamination, filtration)
-    that limit scalability and film quality.
+  obstacle: 'The sacrificial sub-lattice cannot be removed by a mild bulk etchant
+    without either (a) leaving layers too tightly bound to shear into films or (b)
+    requiring a hazardous, defect-inducing aggressive etchant; post-etch processing
+    demands multiple sequential steps (intercalation, delamination, filtration) that
+    limit scalability and film quality.
 
     '
-  transformation: 'Generate the active etchant species in situ at low effective concentration from a benign
-    precursor pair; this selectively removes the sacrificial sub-lattice while simultaneously intercalating
-    solvent and cations into the resulting framework, expanding the inter-layer spacing and creating a
-    lubricated, moldable paste that can be mechanically sheared into ordered thin films in a single continuous
-    step.
+  transformation: 'Generate the active etchant species in situ at low effective concentration
+    from a benign precursor pair; this selectively removes the sacrificial sub-lattice
+    while simultaneously intercalating solvent and cations into the resulting framework,
+    expanding the inter-layer spacing and creating a lubricated, moldable paste that
+    can be mechanically sheared into ordered thin films in a single continuous step.
 
     '
-  invariant_exploited: 'Differential bond lability: the sacrificial sub-lattice is selectively reactive
-    under mild acidic conditions while the framework layers remain structurally intact; the intercalated
-    solvent molecules preserve the layered symmetry (c-direction periodicity) while reducing the inter-layer
-    shear strength to enable mechanical exfoliation.
+  invariant_exploited: 'Differential bond lability: the sacrificial sub-lattice is
+    selectively reactive under mild acidic conditions while the framework layers remain
+    structurally intact; the intercalated solvent molecules preserve the layered symmetry
+    (c-direction periodicity) while reducing the inter-layer shear strength to enable
+    mechanical exfoliation.
 
     '
-  cost_paid: 'Extended reaction time (45 h at 40 °C) versus faster aggressive etching; mixed surface terminations
-    (O/F) rather than pure single-species termination; incomplete removal of sacrificial sub-lattice leaves
-    residual precursor peaks; film density decreases with increasing thickness due to open-core morphology,
+  cost_paid: 'Extended reaction time (45 h at 40 °C) versus faster aggressive etching;
+    mixed surface terminations (O/F) rather than pure single-species termination;
+    incomplete removal of sacrificial sub-lattice leaves residual precursor peaks;
+    film density decreases with increasing thickness due to open-core morphology,
     capping volumetric performance at larger dimensions.
 
     '
   preconditions:
-  - Layered precursor must contain at least one sub-lattice with selectively higher reactivity under mild
-    conditions than the framework
-  - The etchant precursor pair must generate the active species at sufficiently low concentration to avoid
-    framework degradation
-  - A protic swelling medium must be available to intercalate and expand inter-layer spacing post-etch
+  - Layered precursor must contain at least one sub-lattice with selectively higher
+    reactivity under mild conditions than the framework
+  - The etchant precursor pair must generate the active species at sufficiently low
+    concentration to avoid framework degradation
+  - A protic swelling medium must be available to intercalate and expand inter-layer
+    spacing post-etch
   failure_modes:
-  - If the etchant concentration is too high, framework layers are degraded and defect density increases,
-    destroying mechanical and electronic integrity
-  - If the precursor lacks a selectively removable sub-lattice (all layers equally bonded), no selective
-    etching occurs
-  - If the intercalated medium cannot be retained (e.g., irreversible collapse upon drying), the lubrication
-    pathway for film formation is lost
-  - Film thickness beyond a critical limit introduces open-core porosity that reduces volumetric capacitance
-    despite preserved rate performance
+  - If the etchant concentration is too high, framework layers are degraded and defect
+    density increases, destroying mechanical and electronic integrity
+  - If the precursor lacks a selectively removable sub-lattice (all layers equally
+    bonded), no selective etching occurs
+  - If the intercalated medium cannot be retained (e.g., irreversible collapse upon
+    drying), the lubrication pathway for film formation is lost
+  - Film thickness beyond a critical limit introduces open-core porosity that reduces
+    volumetric capacitance despite preserved rate performance
 sources:
 - id: W1988080928
   title: Conductive two-dimensional titanium carbide ‘clay’ with high volumetric capacitance
@@ -194,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

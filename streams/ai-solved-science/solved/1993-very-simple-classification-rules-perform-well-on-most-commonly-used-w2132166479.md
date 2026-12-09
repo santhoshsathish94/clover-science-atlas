@@ -12,131 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d4c78600550239abdba317173d0f430df4e494886097ad5a0e4a585e0f02bc85
-one_sentence_insight: A single-attribute majority-vote rule (1R) achieves accuracy within 3.1 percentage
-  points of complex decision trees on most common datasets.
-the_trick: Instead of building a multi-attribute hierarchical decision tree, evaluate each attribute independently
-  by assigning each of its values to the most frequent class among training examples sharing that value,
-  then pick whichever attribute yields the highest training accuracy. This reduces the entire classifier
-  to a single lookup table with no interaction terms, yet captures most of the predictive signal on realistic
-  datasets.
-counterfactual: Without this insight, researchers would have continued assuming that complex multi-attribute
-  rules are necessary for high accuracy, missing the fact that the accuracy-complexity tradeoff is remarkably
-  flat on most realistic datasets. The field would have lacked a simple upper-bound benchmark (1Rw) to
-  judge whether added complexity is justified.
+one_sentence_insight: A single-attribute majority-vote rule (1R) achieves accuracy
+  within 3.1 percentage points of complex decision trees on most common datasets.
+the_trick: Instead of building a multi-attribute hierarchical decision tree, evaluate
+  each attribute independently by assigning each of its values to the most frequent
+  class among training examples sharing that value, then pick whichever attribute
+  yields the highest training accuracy. This reduces the entire classifier to a single
+  lookup table with no interaction terms, yet captures most of the predictive signal
+  on realistic datasets.
+counterfactual: Without this insight, researchers would have continued assuming that
+  complex multi-attribute rules are necessary for high accuracy, missing the fact
+  that the accuracy-complexity tradeoff is remarkably flat on most realistic datasets.
+  The field would have lacked a simple upper-bound benchmark (1Rw) to judge whether
+  added complexity is justified.
 enabling_conditions:
-- Most commonly used classification datasets have a flat accuracy-complexity tradeoff where single-attribute
-  rules capture the dominant signal.
-- A rigorous empirical benchmark across sixteen diverse datasets was available to compare simple and complex
-  classifiers on equal footing.
-- The majority-class baseline was too weak to serve as a meaningful comparison, making a stronger simple-rule
-  baseline (1R) necessary.
+- Most commonly used classification datasets have a flat accuracy-complexity tradeoff
+  where single-attribute rules capture the dominant signal.
+- A rigorous empirical benchmark across sixteen diverse datasets was available to
+  compare simple and complex classifiers on equal footing.
+- The majority-class baseline was too weak to serve as a meaningful comparison, making
+  a stronger simple-rule baseline (1R) necessary.
 problem_structure:
-  objects: Discrete classification datasets consisting of a finite set of examples, each described by
-    a tuple of categorical or continuous attribute values and a discrete class label. Decision rules mapping
-    attribute values to class predictions.
-  unknown: The accuracy achievable by the simplest possible classifier (one-level, single-attribute rule)
-    relative to complex multi-attribute decision trees, and whether any improved selection criterion could
-    meaningfully close the gap.
-  constraints: Rules must be evaluated on held-out test data. Continuous attributes must be partitioned
-    into intervals before majority-vote assignment. The number of classes and attribute cardinalities
-    bound the maximum achievable single-attribute accuracy.
-  objective: Minimize the accuracy gap between a one-level single-attribute classifier and a full decision
-    tree learner (C4) across a representative set of datasets, and establish whether that gap is reducible.
-  regime: Finite-sample regime on commonly used benchmark datasets of moderate size (tens to thousands
-    of examples), with a mix of binary and multi-class problems and both low- and high-cardinality attributes.
-  invariants: The majority-class baseline accuracy is invariant to any rule structure. The upper bound
-    on single-attribute accuracy (1R*) is invariant to the choice of selection criterion, depending only
-    on the dataset's attribute-class distribution.
+  objects: Discrete classification datasets consisting of a finite set of examples,
+    each described by a tuple of categorical or continuous attribute values and a
+    discrete class label. Decision rules mapping attribute values to class predictions.
+  unknown: The accuracy achievable by the simplest possible classifier (one-level,
+    single-attribute rule) relative to complex multi-attribute decision trees, and
+    whether any improved selection criterion could meaningfully close the gap.
+  constraints: Rules must be evaluated on held-out test data. Continuous attributes
+    must be partitioned into intervals before majority-vote assignment. The number
+    of classes and attribute cardinalities bound the maximum achievable single-attribute
+    accuracy.
+  objective: Minimize the accuracy gap between a one-level single-attribute classifier
+    and a full decision tree learner (C4) across a representative set of datasets,
+    and establish whether that gap is reducible.
+  regime: Finite-sample regime on commonly used benchmark datasets of moderate size
+    (tens to thousands of examples), with a mix of binary and multi-class problems
+    and both low- and high-cardinality attributes.
+  invariants: The majority-class baseline accuracy is invariant to any rule structure.
+    The upper bound on single-attribute accuracy (1R*) is invariant to the choice
+    of selection criterion, depending only on the dataset's attribute-class distribution.
 failed_attempts:
-- approach: Assuming complex multi-attribute decision trees are necessary for high accuracy without testing
-    against a simple baseline.
+- approach: Assuming complex multi-attribute decision trees are necessary for high
+    accuracy without testing against a simple baseline.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The community assumed that rules exploiting interactions among multiple attributes were
-    essential for good accuracy, but this assumption had never been rigorously tested against the simplest
-    possible baseline, leaving a gap in empirical understanding of the accuracy-complexity tradeoff.
+  why_it_failed: The community assumed that rules exploiting interactions among multiple
+    attributes were essential for good accuracy, but this assumption had never been
+    rigorously tested against the simplest possible baseline, leaving a gap in empirical
+    understanding of the accuracy-complexity tradeoff.
   span: s:001
-- approach: Using the majority-class baseline (always predict the most frequent class) as a meaningful
-    comparison point.
+- approach: Using the majority-class baseline (always predict the most frequent class)
+    as a meaningful comparison point.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The baseline accuracy—the percentage of examples in the most frequent class—was too low
-    to be useful as a meaningful comparison point, making it impossible to judge whether a classifier
-    added real predictive value beyond trivial guessing.
+  why_it_failed: The baseline accuracy—the percentage of examples in the most frequent
+    class—was too low to be useful as a meaningful comparison point, making it impossible
+    to judge whether a classifier added real predictive value beyond trivial guessing.
   span: s:010
-- approach: Interpreting small accuracy differences between complex systems and simpler methods as significant
-    without proper analysis of practical meaningfulness.
+- approach: Interpreting small accuracy differences between complex systems and simpler
+    methods as significant without proper analysis of practical meaningfulness.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: When comparing systems like C4 against simpler methods, the accuracy differences were
-    often small but interpreted as significant without proper analysis of whether those differences were
-    practically meaningful, obscuring the fact that complexity bought very little accuracy on most datasets.
+  why_it_failed: When comparing systems like C4 against simpler methods, the accuracy
+    differences were often small but interpreted as significant without proper analysis
+    of whether those differences were practically meaningful, obscuring the fact that
+    complexity bought very little accuracy on most datasets.
   span: s:005
 operator_interface:
   requires:
-  - A finite set of candidate features each partitioning the input space into discrete or interval-binned
-    values
+  - A finite set of candidate features each partitioning the input space into discrete
+    or interval-binned values
   - A labeled training set with a finite number of target classes
-  - Class-conditional majority is a meaningful aggregation (i.e., each feature-value bucket has a dominant
-    class)
+  - Class-conditional majority is a meaningful aggregation (i.e., each feature-value
+    bucket has a dominant class)
   produces:
-  - A single-feature classification rule achieving accuracy within a small constant gap of a multi-feature
-    learner on most datasets
-  - A tight upper bound (1R*) on achievable accuracy for any single-feature selection criterion
+  - A single-feature classification rule achieving accuracy within a small constant
+    gap of a multi-feature learner on most datasets
+  - A tight upper bound (1R*) on achievable accuracy for any single-feature selection
+    criterion
   - A practical benchmark (1Rw) for evaluating whether added model complexity is justified
   conflicts_with:
-  - Datasets with many classes and few high-cardinality features where single-feature rules are structurally
-    capped far below achievable accuracy
-  - Datasets whose discriminative structure genuinely requires multi-feature interactions (e.g., XOR-like
-    or engineered problems)
+  - Datasets with many classes and few high-cardinality features where single-feature
+    rules are structurally capped far below achievable accuracy
+  - Datasets whose discriminative structure genuinely requires multi-feature interactions
+    (e.g., XOR-like or engineered problems)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: minimal_sufficient_complexity_baseline
-  abstract_form: 'Select the single feature whose one-level majority-vote rule maximizes training accuracy,
-    then use the resulting accuracy as both a practical classifier and an upper-bound oracle to quantify
-    how much accuracy is attributable to feature complexity versus single-feature signal.
+  abstract_form: 'Select the single feature whose one-level majority-vote rule maximizes
+    training accuracy, then use the resulting accuracy as both a practical classifier
+    and an upper-bound oracle to quantify how much accuracy is attributable to feature
+    complexity versus single-feature signal.
 
     '
-  before_state: 'A labeled dataset with multiple candidate features and a prevailing assumption that multi-feature
-    hierarchical rules are necessary for high classification accuracy; no clear baseline exists to measure
-    whether added complexity is justified.
+  before_state: 'A labeled dataset with multiple candidate features and a prevailing
+    assumption that multi-feature hierarchical rules are necessary for high classification
+    accuracy; no clear baseline exists to measure whether added complexity is justified.
 
     '
-  obstacle: 'The accuracy-complexity tradeoff is unquantified: without a tight, interpretable lower bound
-    on achievable accuracy from the simplest possible rule, the community cannot determine whether complex
-    multi-feature models provide practically meaningful gains or merely marginal improvements over trivial
-    baselines.
+  obstacle: 'The accuracy-complexity tradeoff is unquantified: without a tight, interpretable
+    lower bound on achievable accuracy from the simplest possible rule, the community
+    cannot determine whether complex multi-feature models provide practically meaningful
+    gains or merely marginal improvements over trivial baselines.
 
     '
-  transformation: 'For each feature independently, construct a one-level rule assigning each feature value
-    to the most frequent class among training examples with that value; select the feature yielding the
-    highest training accuracy (1R). Additionally, compute an optimistic upper bound (1R*) by exhaustively
-    evaluating all single-feature rules on test data, establishing the ceiling for any single-feature
-    selection criterion.
+  transformation: 'For each feature independently, construct a one-level rule assigning
+    each feature value to the most frequent class among training examples with that
+    value; select the feature yielding the highest training accuracy (1R). Additionally,
+    compute an optimistic upper bound (1R*) by exhaustively evaluating all single-feature
+    rules on test data, establishing the ceiling for any single-feature selection
+    criterion.
 
     '
-  invariant_exploited: 'On most naturally occurring datasets, the discriminative signal is concentrated
-    in a small number of highly informative individual features, making the accuracy gap between single-feature
-    and multi-feature rules small (flat accuracy-complexity tradeoff). This is an empirical regularity,
-    not a proven algebraic invariant.
+  invariant_exploited: 'On most naturally occurring datasets, the discriminative signal
+    is concentrated in a small number of highly informative individual features, making
+    the accuracy gap between single-feature and multi-feature rules small (flat accuracy-complexity
+    tradeoff). This is an empirical regularity, not a proven algebraic invariant.
 
     '
-  cost_paid: 'Accuracy loss of ~3.1 percentage points on average relative to a full multi-feature decision
-    tree learner; catastrophic failure (>30 pp gap) on datasets with many classes and few high-cardinality
-    features or on datasets engineered to require multi-feature interactions.
+  cost_paid: 'Accuracy loss of ~3.1 percentage points on average relative to a full
+    multi-feature decision tree learner; catastrophic failure (>30 pp gap) on datasets
+    with many classes and few high-cardinality features or on datasets engineered
+    to require multi-feature interactions.
 
     '
   preconditions:
   - Features must be discrete or binnable into a finite number of intervals
-  - The dataset must have a moderate number of classes relative to the number of features (otherwise single-feature
-    rules are structurally capped)
+  - The dataset must have a moderate number of classes relative to the number of features
+    (otherwise single-feature rules are structurally capped)
   - The dataset should not be artificially engineered to require multi-feature interactions
   failure_modes:
-  - ? Many-class, few-feature datasets where a single feature cannot partition the class space finely
-      enough (e.g., chess dataset
+  - ? Many-class, few-feature datasets where a single feature cannot partition the
+      class space finely enough (e.g., chess dataset
     : 15 classes, best single feature caps at ~86%)
-  - Datasets with genuine multi-feature interaction structure (e.g., XOR, soybean) where no single feature
-    carries sufficient discriminative signal
+  - Datasets with genuine multi-feature interaction structure (e.g., XOR, soybean)
+    where no single feature carries sufficient discriminative signal
   - Engineered or adversarial datasets designed to defeat greedy single-feature selection
 sources:
 - id: W2132166479
@@ -183,6 +194,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

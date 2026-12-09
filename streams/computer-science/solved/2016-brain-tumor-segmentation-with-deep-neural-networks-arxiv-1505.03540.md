@@ -12,135 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 26e7506ebbc5e5af8854dd62abd952b3d53f64977aef14689dc842df1326331d
-one_sentence_insight: A dual-pathway CNN with a convolutional output layer and cascaded refinement achieves
-  competitive brain tumor segmentation over 30 times faster than prior methods.
-the_trick: Replace the fully connected final layer with a convolutional output layer using one kernel
-  per segmentation label, yielding a 40-fold test-time speed-up, and cascade a second CNN that consumes
-  the first CNN's output probabilities as extra input channels to cheaply model inter-label spatial dependencies
-  without expensive CRF inference. Two parallel pathways—one with small 7×7 receptive fields for fine
-  detail, one with large 13×13 receptive fields for broad context—ensure the output layer sees both local
-  texture and global anatomy simultaneously.
-counterfactual: Without the convolutional output layer, a fully connected final layer makes whole-brain
-  prediction prohibitively slow, negating the speed advantage that makes the method clinically viable.
-  Without the two-pathway design, predictions miss either fine local texture or broader anatomical context,
-  degrading accuracy on tumors that vary widely in shape, size, and contrast.
+one_sentence_insight: A dual-pathway CNN with a convolutional output layer and cascaded
+  refinement achieves competitive brain tumor segmentation over 30 times faster than
+  prior methods.
+the_trick: Replace the fully connected final layer with a convolutional output layer
+  using one kernel per segmentation label, yielding a 40-fold test-time speed-up,
+  and cascade a second CNN that consumes the first CNN's output probabilities as extra
+  input channels to cheaply model inter-label spatial dependencies without expensive
+  CRF inference. Two parallel pathways—one with small 7×7 receptive fields for fine
+  detail, one with large 13×13 receptive fields for broad context—ensure the output
+  layer sees both local texture and global anatomy simultaneously.
+counterfactual: Without the convolutional output layer, a fully connected final layer
+  makes whole-brain prediction prohibitively slow, negating the speed advantage that
+  makes the method clinically viable. Without the two-pathway design, predictions
+  miss either fine local texture or broader anatomical context, degrading accuracy
+  on tumors that vary widely in shape, size, and contrast.
 enabling_conditions:
 - Multiple co-registered MRI modalities (T1, T1C, T2, FLAIR) available as input channels
-- Sufficient labeled training data with two-phase training procedure to handle severe class imbalance
+- Sufficient labeled training data with two-phase training procedure to handle severe
+  class imbalance
 - GPU hardware enabling fast convolutional inference at scale
 problem_structure:
-  objects: 2D axial MRI slices represented as M×M patches with multiple modality channels (T1, T1C, T2,
-    FLAIR), where each voxel carries a grayscale intensity whose scale varies across hospitals and scanner
-    strengths (1.5, 3, or 7 tesla).
-  unknown: A per-pixel multinomial label map assigning each voxel to one of five tissue classes (healthy,
-    necrotic core, edema, enhancing tumor, non-enhancing tumor) across the brain slice.
-  constraints: Tumor boundaries are diffuse and poorly contrasted with tentacle-like extensions into healthy
-    tissue; voxel intensities are not standardized across acquisition protocols; the third spatial dimension
-    lacks resolution in the available dataset, forcing slice-independent processing; label distributions
-    are severely imbalanced with rare sub-regions.
-  objective: Maximize segmentation accuracy (per-class Dice/sensitivity) while minimizing per-brain inference
-    time to achieve clinical viability, balancing the accuracy-speed Pareto frontier.
-  regime: Finite-sample supervised regime with moderate labeled datasets (BRATS challenge scale), high-dimensional
-    input (multiple modalities × spatial patch), and severe class imbalance in the target labels.
-  invariants: Each MRI modality provides a unique and complementary tissue signature; spatial adjacency
-    of voxels implies label dependencies (neighboring voxels tend to share tissue class); the five tissue
-    classes are mutually exclusive per voxel.
+  objects: 2D axial MRI slices represented as M×M patches with multiple modality channels
+    (T1, T1C, T2, FLAIR), where each voxel carries a grayscale intensity whose scale
+    varies across hospitals and scanner strengths (1.5, 3, or 7 tesla).
+  unknown: A per-pixel multinomial label map assigning each voxel to one of five tissue
+    classes (healthy, necrotic core, edema, enhancing tumor, non-enhancing tumor)
+    across the brain slice.
+  constraints: Tumor boundaries are diffuse and poorly contrasted with tentacle-like
+    extensions into healthy tissue; voxel intensities are not standardized across
+    acquisition protocols; the third spatial dimension lacks resolution in the available
+    dataset, forcing slice-independent processing; label distributions are severely
+    imbalanced with rare sub-regions.
+  objective: Maximize segmentation accuracy (per-class Dice/sensitivity) while minimizing
+    per-brain inference time to achieve clinical viability, balancing the accuracy-speed
+    Pareto frontier.
+  regime: Finite-sample supervised regime with moderate labeled datasets (BRATS challenge
+    scale), high-dimensional input (multiple modalities × spatial patch), and severe
+    class imbalance in the target labels.
+  invariants: Each MRI modality provides a unique and complementary tissue signature;
+    spatial adjacency of voxels implies label dependencies (neighboring voxels tend
+    to share tissue class); the five tissue classes are mutually exclusive per voxel.
 failed_attempts:
 - approach: Hand-designed feature pipelines with SVM or random-forest classifiers
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Hand-engineered features exploit generic edge-related information with no specific adaptation
-    to brain tumors, and achieving accuracy requires computing a large number of features, making methods
-    slow and memory-expensive while the classifier's training does not influence the nature of the features.
+  why_it_failed: Hand-engineered features exploit generic edge-related information
+    with no specific adaptation to brain tumors, and achieving accuracy requires computing
+    a large number of features, making methods slow and memory-expensive while the
+    classifier's training does not influence the nature of the features.
   span: s:008
-- approach: Generative models relying on domain-specific anatomical priors and atlas alignment
+- approach: Generative models relying on domain-specific anatomical priors and atlas
+    alignment
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Generative models depend heavily on domain-specific anatomical priors and atlas alignment,
-    which struggle with the diffuse, variable appearance of gliomas that can appear anywhere with almost
-    any shape, size, and contrast.
+  why_it_failed: Generative models depend heavily on domain-specific anatomical priors
+    and atlas alignment, which struggle with the diffuse, variable appearance of gliomas
+    that can appear anywhere with almost any shape, size, and contrast.
   span: s:015
-- approach: Standard CNNs predicting each pixel label independently without spatial dependency modeling
+- approach: Standard CNNs predicting each pixel label independently without spatial
+    dependency modeling
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Standard CNNs predict each pixel's label independently, ignoring spatial dependencies
-    between adjacent labels, and modeling those dependencies via CRFs is computationally expensive and
-    impractical for day-to-day clinical use.
+  why_it_failed: Standard CNNs predict each pixel's label independently, ignoring
+    spatial dependencies between adjacent labels, and modeling those dependencies
+    via CRFs is computationally expensive and impractical for day-to-day clinical
+    use.
   span: s:011
 operator_interface:
   requires:
-  - Multi-channel input where each channel carries a distinct modality or feature map of the same spatial
-    domain
+  - Multi-channel input where each channel carries a distinct modality or feature
+    map of the same spatial domain
   - Per-pixel (or per-element) ground-truth labels available for supervised training
-  - Severe class imbalance in the target distribution (or at least non-uniform label frequencies)
-  - Sufficiently large receptive field coverage to capture both local detail and global context within
-    a single patch
+  - Severe class imbalance in the target distribution (or at least non-uniform label
+    frequencies)
+  - Sufficiently large receptive field coverage to capture both local detail and global
+    context within a single patch
   produces:
   - Per-element multinomial label distribution via convolutional softmax output
-  - Refined label distribution after cascade stage that accounts for inter-label spatial dependencies
-  - Inference cost linear in spatial extent (not quadratic or exponential in label count)
+  - Refined label distribution after cascade stage that accounts for inter-label spatial
+    dependencies
+  - Inference cost linear in spatial extent (not quadratic or exponential in label
+    count)
   conflicts_with:
   - Input modalities are missing or corrupted, breaking the fixed-channel input structure
-  - Task requires exact probabilistic graphical model inference (cascade is approximate mean-field, not
-    exact CRF)
+  - Task requires exact probabilistic graphical model inference (cascade is approximate
+    mean-field, not exact CRF)
   - Third-dimensional volumetric context is essential but only 2D slices are available
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a dense per-element prediction task into parallel multi-scale feature extraction
-    pathways whose outputs are concatenated and mapped through a label-count-many convolutional output
-    layer, then optionally cascade a second stage that consumes first-stage probability maps as additional
-    input channels to approximate inter-label spatial dependencies.
+  abstract_form: 'Decompose a dense per-element prediction task into parallel multi-scale
+    feature extraction pathways whose outputs are concatenated and mapped through
+    a label-count-many convolutional output layer, then optionally cascade a second
+    stage that consumes first-stage probability maps as additional input channels
+    to approximate inter-label spatial dependencies.
 
     '
-  before_state: 'A multi-channel input signal over a spatial domain where each element must be assigned
-    one label from a discrete set, with severe class imbalance and no explicit model of spatial label
-    co-occurrence.
+  before_state: 'A multi-channel input signal over a spatial domain where each element
+    must be assigned one label from a discrete set, with severe class imbalance and
+    no explicit model of spatial label co-occurrence.
 
     '
-  obstacle: 'A single-scale receptive field cannot simultaneously resolve fine local texture and broad
-    contextual structure; a fully connected output layer makes inference cost prohibitive; independent
-    per-element prediction ignores spatial dependencies between adjacent labels, and modeling those dependencies
-    via exact graphical-model inference is computationally intractable for dense outputs.
+  obstacle: 'A single-scale receptive field cannot simultaneously resolve fine local
+    texture and broad contextual structure; a fully connected output layer makes inference
+    cost prohibitive; independent per-element prediction ignores spatial dependencies
+    between adjacent labels, and modeling those dependencies via exact graphical-model
+    inference is computationally intractable for dense outputs.
 
     '
-  transformation: '(1) Split the feature extractor into two parallel convolutional pathways with different
-    kernel sizes (local vs. global receptive fields) and concatenate their top-layer feature maps, achieving
-    multi-scale representation without a deep pyramid. (2) Replace the fully connected classification
-    head with a convolutional output layer having exactly one kernel per label, reducing per-element inference
-    from O(hidden_dim × num_labels) to O(kernel_area × num_labels) per spatial position. (3) Optionally
-    cascade a second network that takes the first network''s softmax probability maps as extra input channels,
-    performing one approximate refinement pass analogous to a single mean-field iteration but at negligible
-    additional cost relative to exact CRF inference.
+  transformation: '(1) Split the feature extractor into two parallel convolutional
+    pathways with different kernel sizes (local vs. global receptive fields) and concatenate
+    their top-layer feature maps, achieving multi-scale representation without a deep
+    pyramid. (2) Replace the fully connected classification head with a convolutional
+    output layer having exactly one kernel per label, reducing per-element inference
+    from O(hidden_dim × num_labels) to O(kernel_area × num_labels) per spatial position.
+    (3) Optionally cascade a second network that takes the first network''s softmax
+    probability maps as extra input channels, performing one approximate refinement
+    pass analogous to a single mean-field iteration but at negligible additional cost
+    relative to exact CRF inference.
 
     '
-  invariant_exploited: 'Translation-equivariant convolutional structure ensures that a kernel learned
-    at one spatial position generalizes to all positions, making the convolutional output layer a strict
-    generalization of the fully connected layer with weight sharing; the softmax normalization identity
-    (outputs sum to 1, ordering preserved) guarantees a valid per-element distribution regardless of logit
-    magnitudes.
+  invariant_exploited: 'Translation-equivariant convolutional structure ensures that
+    a kernel learned at one spatial position generalizes to all positions, making
+    the convolutional output layer a strict generalization of the fully connected
+    layer with weight sharing; the softmax normalization identity (outputs sum to
+    1, ordering preserved) guarantees a valid per-element distribution regardless
+    of logit magnitudes.
 
     '
-  cost_paid: 'Two parallel pathways double the feature-extraction compute relative to a single-pathway
-    network of equivalent depth; the cascade stage adds a second full forward pass proportional to the
-    number of cascade stages; the mean-field analogy is approximate because the second-stage kernels are
-    independently learned rather than reusing the first-stage pairwise potentials; 2D slice-wise processing
+  cost_paid: 'Two parallel pathways double the feature-extraction compute relative
+    to a single-pathway network of equivalent depth; the cascade stage adds a second
+    full forward pass proportional to the number of cascade stages; the mean-field
+    analogy is approximate because the second-stage kernels are independently learned
+    rather than reusing the first-stage pairwise potentials; 2D slice-wise processing
     forfeits 3D volumetric context.
 
     '
   preconditions:
-  - Input is representable as a fixed number of co-registered channels over a regular spatial grid
+  - Input is representable as a fixed number of co-registered channels over a regular
+    spatial grid
   - Ground-truth per-element labels are available for supervised training
-  - The number of output labels is small enough that one convolutional kernel per label is practical
+  - The number of output labels is small enough that one convolutional kernel per
+    label is practical
   - Class imbalance can be addressed by a two-phase or re-weighted training procedure
   failure_modes:
-  - If a required input channel is missing or corrupted, the fixed-channel architecture cannot process
-    the input
-  - If exact inter-label dependency modeling is required, the single-pass cascade approximation is insufficient
-    (unlike iterative mean-field or exact CRF)
-  - If the target structure spans multiple slices with no in-plane context, 2D processing loses critical
-    3D spatial information
-  - Without the two-phase training procedure, rare-label sub-regions are poorly segmented due to gradient
-    dominance by majority classes
+  - If a required input channel is missing or corrupted, the fixed-channel architecture
+    cannot process the input
+  - If exact inter-label dependency modeling is required, the single-pass cascade
+    approximation is insufficient (unlike iterative mean-field or exact CRF)
+  - If the target structure spans multiple slices with no in-plane context, 2D processing
+    loses critical 3D spatial information
+  - Without the two-phase training procedure, rare-label sub-regions are poorly segmented
+    due to gradient dominance by majority classes
 sources:
 - id: ARXIV-1505.03540
   title: Brain tumor segmentation with Deep Neural Networks
@@ -190,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

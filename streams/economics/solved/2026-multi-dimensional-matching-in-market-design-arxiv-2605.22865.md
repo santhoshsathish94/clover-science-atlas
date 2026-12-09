@@ -12,131 +12,147 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: dd37c5836adc7451a3cf9cfaa9098eacf8f34bc603447255d0d4d0922448e64b
-one_sentence_insight: A single SVD projection collapses multi-dimensional matching into a one-dimensional
-  sort solvable in near-linear time while approximately maximizing Nash Social Welfare.
-the_trick: The first right singular vector of the object-feature matrix identifies the direction of maximum
-  variance across all features simultaneously. Projecting both objects and agents onto this single axis
-  reduces the entire multi-dimensional matching problem to sorting along one line and assigning in rank
-  order, which runs in O(N log N) time.
-counterfactual: Without the spectral rank-1 reduction, computing even an epsilon-approximate Hylland-Zeckhauser
-  equilibrium is PPAD-complete, making exact pseudo-market mechanisms infeasible for markets with thousands
-  of agents.
+one_sentence_insight: A single SVD projection collapses multi-dimensional matching
+  into a one-dimensional sort solvable in near-linear time while approximately maximizing
+  Nash Social Welfare.
+the_trick: The first right singular vector of the object-feature matrix identifies
+  the direction of maximum variance across all features simultaneously. Projecting
+  both objects and agents onto this single axis reduces the entire multi-dimensional
+  matching problem to sorting along one line and assigning in rank order, which runs
+  in O(N log N) time.
+counterfactual: Without the spectral rank-1 reduction, computing even an epsilon-approximate
+  Hylland-Zeckhauser equilibrium is PPAD-complete, making exact pseudo-market mechanisms
+  infeasible for markets with thousands of agents.
 enabling_conditions:
-- Low-dimensionality condition rho_1 = sigma_1^2 / sum(sigma_l^2) >> 1/X holds, meaning one singular direction
-  dominates feature variance.
-- Agent utility is additively separable over features, i.e., U_ij = u_i dot f_j, which guarantees gross
-  substitutability.
-- Feature space dimension X is small relative to the number of objects J, keeping SVD cost tractable.
+- Low-dimensionality condition rho_1 = sigma_1^2 / sum(sigma_l^2) >> 1/X holds, meaning
+  one singular direction dominates feature variance.
+- Agent utility is additively separable over features, i.e., U_ij = u_i dot f_j, which
+  guarantees gross substitutability.
+- Feature space dimension X is small relative to the number of objects J, keeping
+  SVD cost tractable.
 problem_structure:
-  objects: A feature matrix F (J objects × X features), agent preference vectors w_i in R^X, and a capacity
-    vector M_j per object.
-  unknown: An assignment map from agents to objects that approximately maximizes Nash Social Welfare under
-    capacity constraints.
-  constraints: Each object j has a hard capacity M_j; agents with identical preferences must receive identical
-    allocations (exact symmetry); utility must be additively separable over features.
-  objective: Maximize Nash Social Welfare (geometric mean of utilities above disagreement point) subject
-    to capacity and symmetry constraints.
-  regime: Finite markets with I agents and J objects in X-dimensional feature space; the approximation
-    guarantee tightens as sigma_1/sigma_2 grows large.
-  invariants: The dominant singular direction v_1 is invariant to rotations of the feature basis; the
-    rank-1 projection preserves the ordering of objects along the maximum-variance axis regardless of
-    agent-specific weights.
+  objects: A feature matrix F (J objects × X features), agent preference vectors w_i
+    in R^X, and a capacity vector M_j per object.
+  unknown: An assignment map from agents to objects that approximately maximizes Nash
+    Social Welfare under capacity constraints.
+  constraints: Each object j has a hard capacity M_j; agents with identical preferences
+    must receive identical allocations (exact symmetry); utility must be additively
+    separable over features.
+  objective: Maximize Nash Social Welfare (geometric mean of utilities above disagreement
+    point) subject to capacity and symmetry constraints.
+  regime: Finite markets with I agents and J objects in X-dimensional feature space;
+    the approximation guarantee tightens as sigma_1/sigma_2 grows large.
+  invariants: The dominant singular direction v_1 is invariant to rotations of the
+    feature basis; the rank-1 projection preserves the ordering of objects along the
+    maximum-variance axis regardless of agent-specific weights.
 failed_attempts:
 - approach: Hylland-Zeckhauser pseudo-market mechanism via Kakutani fixed-point theorem
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The fixed-point theorem guarantees existence of equilibrium but is non-constructive,
-    and computing even an epsilon-approximate HZ equilibrium was later proved PPAD-complete, placing it
-    in the same intractable class as Nash equilibrium computation.
+  why_it_failed: The fixed-point theorem guarantees existence of equilibrium but is
+    non-constructive, and computing even an epsilon-approximate HZ equilibrium was
+    later proved PPAD-complete, placing it in the same intractable class as Nash equilibrium
+    computation.
   span: s:013
-- approach: Configuration LP and random sampling for NSW approximation (Abebe et al. 2020)
+- approach: Configuration LP and random sampling for NSW approximation (Abebe et al.
+    2020)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The method requires agents to report complete utility values u_ij for every object, incurring
-    O(J) elicitation cost per agent, which becomes prohibitive for markets with thousands of agents and
-    hundreds of objects.
+  why_it_failed: The method requires agents to report complete utility values u_ij
+    for every object, incurring O(J) elicitation cost per agent, which becomes prohibitive
+    for markets with thousands of agents and hundreds of objects.
   span: s:016
 - approach: GPZ bundle-demand equilibrium under M-natural-concavity
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: No polynomial-time algorithm is known for computing the GPZ equilibrium, leaving the
-    mechanism theoretically grounded but computationally infeasible in practice.
+  why_it_failed: No polynomial-time algorithm is known for computing the GPZ equilibrium,
+    leaving the mechanism theoretically grounded but computationally infeasible in
+    practice.
   span: s:011
 - approach: Zhou-Park impossibility (exact efficiency + truthfulness + symmetry)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A foundational impossibility result proves no mechanism can simultaneously achieve exact
-    efficiency, exact truthfulness, and exact symmetry with cardinal utilities, forcing any tractable
-    mechanism to relax at least one property.
+  why_it_failed: A foundational impossibility result proves no mechanism can simultaneously
+    achieve exact efficiency, exact truthfulness, and exact symmetry with cardinal
+    utilities, forcing any tractable mechanism to relax at least one property.
   span: s:036
 operator_interface:
   requires:
-  - A rectangular feature matrix F ∈ ℝ^{J×X} whose singular values satisfy a low-dimensionality gap σ₁
-    ≫ σ₂ (equivalently ρ₁ = σ₁²/Σσℓ² ≫ 1/X)
-  - Agent preferences expressible as weight vectors in the same X-dimensional feature space, with utility
-    defined as an inner product u_i · f_j (additive separability)
-  - Object capacities M_j known and fixed; total agent count I and object count J finite
+  - A rectangular feature matrix F ∈ ℝ^{J×X} whose singular values satisfy a low-dimensionality
+    gap σ₁ ≫ σ₂ (equivalently ρ₁ = σ₁²/Σσℓ² ≫ 1/X)
+  - Agent preferences expressible as weight vectors in the same X-dimensional feature
+    space, with utility defined as an inner product u_i · f_j (additive separability)
+  - Object capacities M_j known and fixed; total agent count I and object count J
+    finite
   produces:
-  - A deterministic rank-order assignment achieving welfare approximation ratio (1 − O(σ₂²/σ₁²)) to the
-    Nash Social Welfare optimum
-  - Exact symmetry (identical reported preferences yield identical allocations) and distributional truthfulness
-    bounded by DKW inequality P(D_i > λ) ≤ 2e^{−2λ²X}
-  - O(min(J²X, JX²) + I log I + J log J) time complexity, polynomial in all problem dimensions
+  - A deterministic rank-order assignment achieving welfare approximation ratio (1
+    − O(σ₂²/σ₁²)) to the Nash Social Welfare optimum
+  - Exact symmetry (identical reported preferences yield identical allocations) and
+    distributional truthfulness bounded by DKW inequality P(D_i > λ) ≤ 2e^{−2λ²X}
+  - O(min(J²X, JX²) + I log I + J log J) time complexity, polynomial in all problem
+    dimensions
   conflicts_with:
-  - When feature variance is isotropic (σ₁ ≈ σ₂ ≈ … ≈ σ_X), the rank-1 projection discards most signal
-    and welfare degrades toward random matching
-  - When agent utility is non-additive or non-separable over features (e.g., complementarities or supermodularities),
-    the inner-product utility model U_{ij} = u_i · f_j is misspecified and the projection is invalid
-  - When exact Pareto efficiency is required rather than an approximation, the rank-1 truncation inherently
-    sacrifices optimality
+  - When feature variance is isotropic (σ₁ ≈ σ₂ ≈ … ≈ σ_X), the rank-1 projection
+    discards most signal and welfare degrades toward random matching
+  - When agent utility is non-additive or non-separable over features (e.g., complementarities
+    or supermodularities), the inner-product utility model U_{ij} = u_i · f_j is misspecified
+    and the projection is invalid
+  - When exact Pareto efficiency is required rather than an approximation, the rank-1
+    truncation inherently sacrifices optimality
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'A rank-1 spectral projection of a rectangular matrix onto its dominant right singular
-    vector reduces a multi-dimensional assignment problem to a one-dimensional sort-and-match, trading
-    a quantifiable welfare loss O(σ₂²/σ₁²) for polynomial-time tractability.
+  abstract_form: 'A rank-1 spectral projection of a rectangular matrix onto its dominant
+    right singular vector reduces a multi-dimensional assignment problem to a one-dimensional
+    sort-and-match, trading a quantifiable welfare loss O(σ₂²/σ₁²) for polynomial-time
+    tractability.
 
     '
-  before_state: 'A bipartite assignment problem where agents hold preference vectors in ℝ^X and objects
-    carry feature vectors in ℝ^X, with utility defined as the inner product between preference and feature
-    vectors; the joint optimization over all assignments is combinatorially hard (PPAD-complete for ε-approximate
-    equilibrium).
+  before_state: 'A bipartite assignment problem where agents hold preference vectors
+    in ℝ^X and objects carry feature vectors in ℝ^X, with utility defined as the inner
+    product between preference and feature vectors; the joint optimization over all
+    assignments is combinatorially hard (PPAD-complete for ε-approximate equilibrium).
 
     '
-  obstacle: 'Exact or ε-approximate market-clearing equilibrium computation is PPAD-complete; no polynomial-time
-    algorithm is known for the fixed-point characterization, and eliciting complete utility matrices costs
-    O(J) per agent, making direct optimization infeasible at scale.
+  obstacle: 'Exact or ε-approximate market-clearing equilibrium computation is PPAD-complete;
+    no polynomial-time algorithm is known for the fixed-point characterization, and
+    eliciting complete utility matrices costs O(J) per agent, making direct optimization
+    infeasible at scale.
 
     '
-  transformation: 'Compute the SVD of the J×X feature matrix F = UΣV^T, extract the first right singular
-    vector v₁ (the unit direction maximizing projected variance by Eckart–Young), project both object
-    features and agent preferences onto v₁ to obtain scalar scores, then sort both lists and assign in
-    rank order respecting capacities.
+  transformation: 'Compute the SVD of the J×X feature matrix F = UΣV^T, extract the
+    first right singular vector v₁ (the unit direction maximizing projected variance
+    by Eckart–Young), project both object features and agent preferences onto v₁ to
+    obtain scalar scores, then sort both lists and assign in rank order respecting
+    capacities.
 
     '
-  invariant_exploited: 'The Eckart–Young theorem guarantees v₁ captures the maximum-variance direction;
-    when σ₁ ≫ σ₂, the rank-1 approximation error is bounded by O(σ₂²/σ₁²), so the dominant singular direction
-    preserves the ordering structure that determines near-optimal assignment.
+  invariant_exploited: 'The Eckart–Young theorem guarantees v₁ captures the maximum-variance
+    direction; when σ₁ ≫ σ₂, the rank-1 approximation error is bounded by O(σ₂²/σ₁²),
+    so the dominant singular direction preserves the ordering structure that determines
+    near-optimal assignment.
 
     '
-  cost_paid: 'Welfare approximation loss of O(σ₂²/σ₁²) relative to the full multi-dimensional NSW optimum;
-    information from all singular directions beyond the first is discarded; exact Pareto efficiency is
-    sacrificed for polynomial-time computation.
+  cost_paid: 'Welfare approximation loss of O(σ₂²/σ₁²) relative to the full multi-dimensional
+    NSW optimum; information from all singular directions beyond the first is discarded;
+    exact Pareto efficiency is sacrificed for polynomial-time computation.
 
     '
   preconditions:
-  - Feature matrix F has a dominant singular value satisfying ρ₁ = σ₁²/Σσℓ² ≫ 1/X (low-dimensionality
-    / spectral gap condition)
-  - Agent utility is additively separable over features (inner-product form), which implies gross substitutability
-  - Capacities are fixed and known; the assignment is one-to-one or many-to-one with bounded capacity
+  - Feature matrix F has a dominant singular value satisfying ρ₁ = σ₁²/Σσℓ² ≫ 1/X
+    (low-dimensionality / spectral gap condition)
+  - Agent utility is additively separable over features (inner-product form), which
+    implies gross substitutability
+  - Capacities are fixed and known; the assignment is one-to-one or many-to-one with
+    bounded capacity
   failure_modes:
-  - Isotropic feature variance (σ₁ ≈ σ₂) causes the rank-1 projection to discard most signal, degrading
-    welfare toward random matching
-  - Non-additive or non-separable utility functions violate the inner-product model, making the projection
-    misaligned with true preferences
-  - When X is very large relative to J, the SVD computation itself becomes the bottleneck (O(min(J²X,
-    JX²)))
-  - Distributional truthfulness bound P(D_i > λ) ≤ 2e^{−2λ²X} weakens when X is small, reducing incentive
-    compatibility guarantees
+  - Isotropic feature variance (σ₁ ≈ σ₂) causes the rank-1 projection to discard most
+    signal, degrading welfare toward random matching
+  - Non-additive or non-separable utility functions violate the inner-product model,
+    making the projection misaligned with true preferences
+  - When X is very large relative to J, the SVD computation itself becomes the bottleneck
+    (O(min(J²X, JX²)))
+  - Distributional truthfulness bound P(D_i > λ) ≤ 2e^{−2λ²X} weakens when X is small,
+    reducing incentive compatibility guarantees
 sources:
 - id: ARXIV-2605.22865
   title: Multi-Dimensional Matching in Market Design
@@ -182,6 +198,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

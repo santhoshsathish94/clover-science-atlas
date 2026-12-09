@@ -12,142 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 73fcb893843aaa9552638b0a6e3419e5ef1e85b2b3c44149c3b5b7c860e12cfd
-one_sentence_insight: BEAST 2.5 is a modular software platform that composes independently developed sub-model
-  packages into joint Bayesian phylogenetic analyses via MCMC sampling.
-the_trick: The platform decouples model development from the core software by treating each sub-model
-  (site models, tree priors, population dynamics, fossilization processes) as a standalone package linked
-  through a version-controlled package manager. This lets researchers mix and match compatible sub-models—birth-death
-  skyline, structured coalescent, reversible-jump site models—into a single coherent joint model without
+one_sentence_insight: BEAST 2.5 is a modular software platform that composes independently
+  developed sub-model packages into joint Bayesian phylogenetic analyses via MCMC
+  sampling.
+the_trick: The platform decouples model development from the core software by treating
+  each sub-model (site models, tree priors, population dynamics, fossilization processes)
+  as a standalone package linked through a version-controlled package manager. This
+  lets researchers mix and match compatible sub-models—birth-death skyline, structured
+  coalescent, reversible-jump site models—into a single coherent joint model without
   modifying or recompiling the core engine.
-counterfactual: Without the package architecture, every new sub-model would require forking and patching
-  a monolithic codebase, making method development slow and incompatible analyses impossible to compose.
-  Researchers would be forced to switch between separate software packages and file formats to test competing
-  hypotheses across data types.
+counterfactual: Without the package architecture, every new sub-model would require
+  forking and patching a monolithic codebase, making method development slow and incompatible
+  analyses impossible to compose. Researchers would be forced to switch between separate
+  software packages and file formats to test competing hypotheses across data types.
 enabling_conditions:
-- Mature package manager with command-line and GUI interfaces supporting multiple repositories and simultaneous
-  version installation for reproducibility
-- Shared computational core (MCMC engine, Felsenstein likelihood calculator, tree proposal distributions)
-  that all packages plug into via a common API
-- Generalized phylogenetic tree structures (species trees, multi-type time trees, sampled ancestor trees,
-  ancestral recombination graphs, species networks) with appropriate Metropolis-Hastings proposals and
-  tree priors
+- Mature package manager with command-line and GUI interfaces supporting multiple
+  repositories and simultaneous version installation for reproducibility
+- Shared computational core (MCMC engine, Felsenstein likelihood calculator, tree
+  proposal distributions) that all packages plug into via a common API
+- Generalized phylogenetic tree structures (species trees, multi-type time trees,
+  sampled ancestor trees, ancestral recombination graphs, species networks) with appropriate
+  Metropolis-Hastings proposals and tree priors
 problem_structure:
   objects: Phylogenetic trees or networks (binary, multi-type, sampled-ancestor, recombination-graph,
-    or species-network topologies), each with branch lengths in time, plus associated parameter vectors
-    governing substitution processes, population dynamics, and sampling/fossilization.
-  unknown: The joint posterior distribution over tree topologies, node ages, and all model parameters
-    (substitution rates, birth/death/sampling rates, population trajectories) given multiple heterogeneous
-    data sources (DNA sequences, sampling dates, fossils, geographic ranges, phenotypes).
-  constraints: Data are partial and noisy—only extant or sampled lineages are observed, ancestral states
-    are latent, and different data types (genomes, fossils, geography) carry independent but correlated
-    information that must be reconciled under a single coherent generative model.
-  objective: Sample from the joint posterior P(tree, parameters | all data) via MCMC, integrating out
-    nuisance parameters and model uncertainty (e.g., site model choice) within a single analysis run.
-  regime: Finite-sample Bayesian regime with typically hundreds to thousands of sequences, tens to hundreds
-    of parameters, and MCMC chain lengths of 10^7–10^9 steps; population dynamic models add computational
-    cost proportional to the number of co-occurring individuals that must be sampled.
-  invariants: Tree topology must remain a valid phylogenetic structure (e.g., no self-loops, correct number
-    of tips); time-calibrated branches must respect temporal ordering (children younger than parents);
-    likelihood calculations must remain consistent under Felsenstein's pruning algorithm regardless of
-    tree structure variant.
+    or species-network topologies), each with branch lengths in time, plus associated
+    parameter vectors governing substitution processes, population dynamics, and sampling/fossilization.
+  unknown: The joint posterior distribution over tree topologies, node ages, and all
+    model parameters (substitution rates, birth/death/sampling rates, population trajectories)
+    given multiple heterogeneous data sources (DNA sequences, sampling dates, fossils,
+    geographic ranges, phenotypes).
+  constraints: Data are partial and noisy—only extant or sampled lineages are observed,
+    ancestral states are latent, and different data types (genomes, fossils, geography)
+    carry independent but correlated information that must be reconciled under a single
+    coherent generative model.
+  objective: Sample from the joint posterior P(tree, parameters | all data) via MCMC,
+    integrating out nuisance parameters and model uncertainty (e.g., site model choice)
+    within a single analysis run.
+  regime: Finite-sample Bayesian regime with typically hundreds to thousands of sequences,
+    tens to hundreds of parameters, and MCMC chain lengths of 10^7–10^9 steps; population
+    dynamic models add computational cost proportional to the number of co-occurring
+    individuals that must be sampled.
+  invariants: Tree topology must remain a valid phylogenetic structure (e.g., no self-loops,
+    correct number of tips); time-calibrated branches must respect temporal ordering
+    (children younger than parents); likelihood calculations must remain consistent
+    under Felsenstein's pruning algorithm regardless of tree structure variant.
 failed_attempts:
-- approach: Monolithic BEAST 1.x software with all models hardcoded into a single codebase
+- approach: Monolithic BEAST 1.x software with all models hardcoded into a single
+    codebase
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The original BEAST software was monolithic, making it difficult for third parties to
-    extend with new models and data types, which blocked the development of compatible sub-models needed
-    for joint inference across genomes, fossils, and biogeographic data.
+  why_it_failed: The original BEAST software was monolithic, making it difficult for
+    third parties to extend with new models and data types, which blocked the development
+    of compatible sub-models needed for joint inference across genomes, fossils, and
+    biogeographic data.
   span: s:006
-- approach: Traditional phylogenetic software handling only classic binary rooted time trees
+- approach: Traditional phylogenetic software handling only classic binary rooted
+    time trees
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Evolutionary questions demanded generalization beyond binary time trees to population
-    trees, sampled ancestor trees, structured populations, ancestral recombination graphs, and species
-    networks incorporating hybridization, which traditional software could not represent.
+  why_it_failed: Evolutionary questions demanded generalization beyond binary time
+    trees to population trees, sampled ancestor trees, structured populations, ancestral
+    recombination graphs, and species networks incorporating hybridization, which
+    traditional software could not represent.
   span: s:014
 - approach: Node-calibration approaches for integrating fossil information
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Node-calibration approaches to fossil integration are incoherent because they impose
-    arbitrary age constraints on internal nodes rather than modelling the fossil sampling process, leading
-    to biased divergence time estimates when fossils are analyzed separately from molecular data.
+  why_it_failed: Node-calibration approaches to fossil integration are incoherent
+    because they impose arbitrary age constraints on internal nodes rather than modelling
+    the fossil sampling process, leading to biased divergence time estimates when
+    fossils are analyzed separately from molecular data.
   span: s:036
-- approach: Exact structured coalescent via MultiTypeTree requiring MCMC sampling of all ancestral states
+- approach: Exact structured coalescent via MultiTypeTree requiring MCMC sampling
+    of all ancestral states
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: MultiTypeTree considers P(T|θ) where all lineages at all times have states assigned,
-    requiring MCMC sampling of ancestral states, which becomes very slow as the number of lineages and
-    states grows.
+  why_it_failed: MultiTypeTree considers P(T|θ) where all lineages at all times have
+    states assigned, requiring MCMC sampling of ancestral states, which becomes very
+    slow as the number of lineages and states grows.
   span: s:040
 operator_interface:
   requires:
-  - A set of heterogeneous data sources (sequences, dates, traits, ranges) that can be factorized into
-    conditionally independent likelihood contributions given latent parameters
-  - A base generative model (e.g., birth-death or coalescent) parameterized on a continuous or piecewise-constant
-    time axis
-  - A package/plugin interface allowing new sub-models to register compatible proposal distributions and
-    tree priors without modifying core inference engine
+  - A set of heterogeneous data sources (sequences, dates, traits, ranges) that can
+    be factorized into conditionally independent likelihood contributions given latent
+    parameters
+  - A base generative model (e.g., birth-death or coalescent) parameterized on a continuous
+    or piecewise-constant time axis
+  - A package/plugin interface allowing new sub-models to register compatible proposal
+    distributions and tree priors without modifying core inference engine
   produces:
-  - Joint posterior samples over latent tree/network topologies, node ages, and model parameters via MCMC
-  - Model-averaged site-model uncertainty integrated within a single MCMC run via reversible-jump proposals
-  - Time-resolved parameter trajectories (e.g., effective reproduction number) from piecewise-constant
-    parameterization
+  - Joint posterior samples over latent tree/network topologies, node ages, and model
+    parameters via MCMC
+  - Model-averaged site-model uncertainty integrated within a single MCMC run via
+    reversible-jump proposals
+  - Time-resolved parameter trajectories (e.g., effective reproduction number) from
+    piecewise-constant parameterization
   conflicts_with:
-  - Exact structured-coalescent models requiring MCMC sampling of all ancestral lineage states at all
-    times (computationally intractable for large trees)
-  - Models where lineage state evolution is strongly interdependent across lineages (independence approximation
-    breaks down)
+  - Exact structured-coalescent models requiring MCMC sampling of all ancestral lineage
+    states at all times (computationally intractable for large trees)
+  - Models where lineage state evolution is strongly interdependent across lineages
+    (independence approximation breaks down)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A modular composition operator that reduces the problem of joint inference over heterogeneous
-    data sources and generalized latent structures to a single unified MCMC sampling interface, where
-    independently developed sub-models are linked by a shared package protocol without modifying the core
-    inference engine.
+  abstract_form: 'A modular composition operator that reduces the problem of joint
+    inference over heterogeneous data sources and generalized latent structures to
+    a single unified MCMC sampling interface, where independently developed sub-models
+    are linked by a shared package protocol without modifying the core inference engine.
 
     '
-  before_state: 'A monolithic inference system supporting a fixed set of data types and a single latent-structure
-    class (e.g., binary rooted time trees), where extending to new data types or structural generalizations
-    requires modifying the core codebase.
+  before_state: 'A monolithic inference system supporting a fixed set of data types
+    and a single latent-structure class (e.g., binary rooted time trees), where extending
+    to new data types or structural generalizations requires modifying the core codebase.
 
     '
-  obstacle: 'Joint inference across multiple heterogeneous data sources (sequences, dates, traits, geographic
-    ranges) and generalized latent structures (networks, sampled-ancestor trees, multi-type trees) cannot
-    be expressed within a monolithic framework; each new sub-model requires deep integration, and incompatible
-    software packages prevent unified analysis.
+  obstacle: 'Joint inference across multiple heterogeneous data sources (sequences,
+    dates, traits, geographic ranges) and generalized latent structures (networks,
+    sampled-ancestor trees, multi-type trees) cannot be expressed within a monolithic
+    framework; each new sub-model requires deep integration, and incompatible software
+    packages prevent unified analysis.
 
     '
-  transformation: 'Decompose the joint model into independently developed sub-model packages (likelihood
-    contributions, tree priors, proposal kernels, data-type handlers) linked by a version-controlled package
-    manager; compose compatible sub-models into a full model hierarchy; run a single MCMC sampler over
-    the joint posterior of the composed model.
+  transformation: 'Decompose the joint model into independently developed sub-model
+    packages (likelihood contributions, tree priors, proposal kernels, data-type handlers)
+    linked by a version-controlled package manager; compose compatible sub-models
+    into a full model hierarchy; run a single MCMC sampler over the joint posterior
+    of the composed model.
 
     '
-  invariant_exploited: 'Conditional independence of likelihood contributions given latent parameters:
-    the joint posterior factorizes into a product of sub-model contributions, so each sub-model can be
-    developed and validated in isolation while the MCMC sampler operates on the full composed state space.
+  invariant_exploited: 'Conditional independence of likelihood contributions given
+    latent parameters: the joint posterior factorizes into a product of sub-model
+    contributions, so each sub-model can be developed and validated in isolation while
+    the MCMC sampler operates on the full composed state space.
 
     '
-  cost_paid: 'MCMC sampling of ancestral states in exact structured-coalescent models scales poorly with
-    tree size; reversible-jump MCMC between site models adds proposal-tuning overhead; piecewise-constant
-    time-varying parameterization introduces interval-boundary sensitivity; the independence approximation
-    in structured-coalescent shortcuts (BASTA, MASCOT) trades accuracy for tractability.
+  cost_paid: 'MCMC sampling of ancestral states in exact structured-coalescent models
+    scales poorly with tree size; reversible-jump MCMC between site models adds proposal-tuning
+    overhead; piecewise-constant time-varying parameterization introduces interval-boundary
+    sensitivity; the independence approximation in structured-coalescent shortcuts
+    (BASTA, MASCOT) trades accuracy for tractability.
 
     '
   preconditions:
-  - Sub-model packages must expose compatible interfaces (proposal kernels, prior densities, likelihood
-    evaluations) to the core MCMC engine
-  - The joint model must admit a factorization into conditionally independent contributions given the
-    latent state
-  - A package manager with version resolution must be available to ensure reproducible compositions
+  - Sub-model packages must expose compatible interfaces (proposal kernels, prior
+    densities, likelihood evaluations) to the core MCMC engine
+  - The joint model must admit a factorization into conditionally independent contributions
+    given the latent state
+  - A package manager with version resolution must be available to ensure reproducible
+    compositions
   failure_modes:
-  - Exact structured-coalescent models become computationally intractable when the number of lineages
-    requiring state assignment at each time step is large
-  - Structured-coalescent approximations assuming lineage-state independence produce biased estimates
-    when inter-lineage dependencies are strong
-  - Parametric birth-death models whose parameters depend on the number of co-occurring individuals require
-    expensive MCMC sampling of those counts
-  - Incompatible sub-model packages (conflicting state-space definitions or proposal kernels) cannot be
-    composed without manual reconciliation
+  - Exact structured-coalescent models become computationally intractable when the
+    number of lineages requiring state assignment at each time step is large
+  - Structured-coalescent approximations assuming lineage-state independence produce
+    biased estimates when inter-lineage dependencies are strong
+  - Parametric birth-death models whose parameters depend on the number of co-occurring
+    individuals require expensive MCMC sampling of those counts
+  - Incompatible sub-model packages (conflicting state-space definitions or proposal
+    kernels) cannot be composed without manual reconciliation
 sources:
 - id: PMC-6472827
   title: 'BEAST 2.5: An advanced software platform for Bayesian evolutionary analysis'
@@ -195,6 +215,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

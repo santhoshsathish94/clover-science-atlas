@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-2760011
 kind: solved_problem
-title: Postsynthetic Modifications of Iron-Carboxylate Nanoscale Metal−Organic Frameworks for Imaging
-  and Drug Delivery
+title: Postsynthetic Modifications of Iron-Carboxylate Nanoscale Metal−Organic Frameworks
+  for Imaging and Drug Delivery
 year: 2009
 streams:
 - chemistry
@@ -13,159 +13,177 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b5bbf7f52241c5bf2974fa9d0c8df9e7d236f29d51681336df76beadf9bac6d1
-one_sentence_insight: Grafting imaging dyes and anticancer prodrugs onto pendant amines inside pre-formed
-  iron-carboxylate nanoparticles via post-synthetic modification preserves framework crystallinity while
-  enabling high-payload, tunable cargo delivery.
-the_trick: Amino-functionalized MIL-101 nanoparticles are first assembled with a low fraction (≤17.5 mol%)
-  of 2-aminoterephthalic acid to avoid a phase change to MIL-88B, then imaging dyes or drug prodrugs are
-  covalently grafted onto the free pendant amines after particle formation. This decouples framework synthesis
-  from cargo loading, so any cargo bearing a reactive handle can be attached without disturbing the crystalline
+one_sentence_insight: Grafting imaging dyes and anticancer prodrugs onto pendant amines
+  inside pre-formed iron-carboxylate nanoparticles via post-synthetic modification
+  preserves framework crystallinity while enabling high-payload, tunable cargo delivery.
+the_trick: Amino-functionalized MIL-101 nanoparticles are first assembled with a low
+  fraction (≤17.5 mol%) of 2-aminoterephthalic acid to avoid a phase change to MIL-88B,
+  then imaging dyes or drug prodrugs are covalently grafted onto the free pendant
+  amines after particle formation. This decouples framework synthesis from cargo loading,
+  so any cargo bearing a reactive handle can be attached without disturbing the crystalline
   structure or particle morphology.
-counterfactual: Without post-synthetic modification, both the imaging agent and the drug would have to
-  be incorporated as metal-connecting points or bridging ligands during nanoparticle synthesis itself,
-  which constrains cargo choice and risks framework disruption. The amino-group density would also be
-  locked in at synthesis time, making it impossible to independently tune payload type or loading level
-  after particle assembly.
+counterfactual: Without post-synthetic modification, both the imaging agent and the
+  drug would have to be incorporated as metal-connecting points or bridging ligands
+  during nanoparticle synthesis itself, which constrains cargo choice and risks framework
+  disruption. The amino-group density would also be locked in at synthesis time, making
+  it impossible to independently tune payload type or loading level after particle
+  assembly.
 enabling_conditions:
-- Fe(III)-carboxylate MIL-101 nanoparticles (~200 nm octahedral) can be synthesized by solvothermal microwave
-  heating of FeCl₃ and terephthalic acid in DMF at 150 °C
-- NH₂-BDC incorporation must stay at or below 17.5 mol% in the feed to preserve the MIL-101 phase and
-  avoid transition to MIL-88B
-- Pendant amines on NH₂-BDC are reactive toward both sulfonyl chlorides (BODIPY) and activated carboxylates
-  (ESCP via CDI), enabling modular cargo attachment
-- Na₂SiO₃ (non-basic) silica coating preserves the MIL-101(Fe) core, whereas tetraethoxysilane under basic
-  conditions decomposes it entirely
-- Framework degradation in PBS buffer provides a built-in release mechanism whose kinetics can be tuned
-  by an external silica diffusion barrier
+- Fe(III)-carboxylate MIL-101 nanoparticles (~200 nm octahedral) can be synthesized
+  by solvothermal microwave heating of FeCl₃ and terephthalic acid in DMF at 150 °C
+- NH₂-BDC incorporation must stay at or below 17.5 mol% in the feed to preserve the
+  MIL-101 phase and avoid transition to MIL-88B
+- Pendant amines on NH₂-BDC are reactive toward both sulfonyl chlorides (BODIPY) and
+  activated carboxylates (ESCP via CDI), enabling modular cargo attachment
+- Na₂SiO₃ (non-basic) silica coating preserves the MIL-101(Fe) core, whereas tetraethoxysilane
+  under basic conditions decomposes it entirely
+- Framework degradation in PBS buffer provides a built-in release mechanism whose
+  kinetics can be tuned by an external silica diffusion barrier
 problem_structure:
-  objects: Crystalline Fe(III)-carboxylate MIL-101 nanoparticles (Fe₃(μ₃-O)Cl(H₂O)₂(BDC)₃, ~200 nm octahedral),
-    dicarboxylate bridging ligands (terephthalic acid and 2-aminoterephthalic acid), pendant primary amine
-    sites, cargo molecules (BODIPY fluorophore, ethoxysuccinato-cisplatin prodrug), and silica shell coatings.
-  unknown: The maximum covalent cargo loading per nanoparticle, the conversion efficiency of amine functionalization,
-    and the release kinetics profile under physiologically relevant conditions.
-  constraints: NH₂-BDC feed fraction must remain ≤17.5 mol% to avoid a phase change from MIL-101 to MIL-88B;
-    the framework is unstable under basic conditions (pH > ~8) and degrades in PBS buffer; cargo molecules
-    must bear a reactive handle compatible with amine coupling chemistry; particle size must remain below
-    ~300 nm for biomedical relevance.
-  objective: Maximize covalent cargo payload (dye or drug) per nanoparticle while preserving MIL-101 crystallinity,
-    particle morphology, and achieving tunable controlled release kinetics suitable for combined imaging
-    and therapy.
-  regime: Nanoparticle regime (~200 nm), aqueous physiological buffer (PBS, pH 7.4), intracellular delivery
-    into cancer cells (HT-29 line), with cargo release governed by framework degradation rather than simple
-    diffusion.
-  invariants: MIL-101 crystal structure (confirmed by PXRD) is preserved through all post-synthetic modification
-    steps; octahedral morphology and ~200 nm particle size are maintained after BODIPY loading, ESCP loading,
-    and silica coating; the Fe₃(μ₃-O) cluster connectivity remains intact until deliberate degradation-triggered
+  objects: Crystalline Fe(III)-carboxylate MIL-101 nanoparticles (Fe₃(μ₃-O)Cl(H₂O)₂(BDC)₃,
+    ~200 nm octahedral), dicarboxylate bridging ligands (terephthalic acid and 2-aminoterephthalic
+    acid), pendant primary amine sites, cargo molecules (BODIPY fluorophore, ethoxysuccinato-cisplatin
+    prodrug), and silica shell coatings.
+  unknown: The maximum covalent cargo loading per nanoparticle, the conversion efficiency
+    of amine functionalization, and the release kinetics profile under physiologically
+    relevant conditions.
+  constraints: NH₂-BDC feed fraction must remain ≤17.5 mol% to avoid a phase change
+    from MIL-101 to MIL-88B; the framework is unstable under basic conditions (pH
+    > ~8) and degrades in PBS buffer; cargo molecules must bear a reactive handle
+    compatible with amine coupling chemistry; particle size must remain below ~300
+    nm for biomedical relevance.
+  objective: Maximize covalent cargo payload (dye or drug) per nanoparticle while
+    preserving MIL-101 crystallinity, particle morphology, and achieving tunable controlled
+    release kinetics suitable for combined imaging and therapy.
+  regime: Nanoparticle regime (~200 nm), aqueous physiological buffer (PBS, pH 7.4),
+    intracellular delivery into cancer cells (HT-29 line), with cargo release governed
+    by framework degradation rather than simple diffusion.
+  invariants: MIL-101 crystal structure (confirmed by PXRD) is preserved through all
+    post-synthetic modification steps; octahedral morphology and ~200 nm particle
+    size are maintained after BODIPY loading, ESCP loading, and silica coating; the
+    Fe₃(μ₃-O) cluster connectivity remains intact until deliberate degradation-triggered
     release.
 failed_attempts:
-- approach: Direct co-synthesis of imaging and drug components as metal-connecting points or bridging
-    ligands during NMOF formation
+- approach: Direct co-synthesis of imaging and drug components as metal-connecting
+    points or bridging ligands during NMOF formation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Incorporating cargo molecules as structural framework components during synthesis limited
-    the range of possible cargoes and risked disrupting framework crystallinity, because any cargo had
-    to simultaneously satisfy both its biological function and the geometric/electronic requirements of
-    a metal-connecting or bridging ligand.
+  why_it_failed: Incorporating cargo molecules as structural framework components
+    during synthesis limited the range of possible cargoes and risked disrupting framework
+    crystallinity, because any cargo had to simultaneously satisfy both its biological
+    function and the geometric/electronic requirements of a metal-connecting or bridging
+    ligand.
   span: s:004
-- approach: High NH₂-BDC incorporation (>20 mol%) to maximize amine density for cargo loading
+- approach: High NH₂-BDC incorporation (>20 mol%) to maximize amine density for cargo
+    loading
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Particles with NH₂-BDC incorporation above 20 mol% in the feed underwent an abrupt phase
-    change from MIL-101 to MIL-88B, meaning amine density could not be increased beyond ~17.5 mol% without
-    destroying the desired framework structure.
+  why_it_failed: Particles with NH₂-BDC incorporation above 20 mol% in the feed underwent
+    an abrupt phase change from MIL-101 to MIL-88B, meaning amine density could not
+    be increased beyond ~17.5 mol% without destroying the desired framework structure.
   span: s:006
-- approach: Base-catalyzed sol-gel silica coating using tetraethoxysilane (TEOS) to create a controlled-release
-    shell
+- approach: Base-catalyzed sol-gel silica coating using tetraethoxysilane (TEOS) to
+    create a controlled-release shell
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The basic conditions required for TEOS sol-gel chemistry completely decomposed the MIL-101(Fe)
-    nanoparticles into amorphous iron hydroxide/oxide phases, because the Fe-carboxylate framework is
-    thermodynamically unstable under basic conditions.
+  why_it_failed: The basic conditions required for TEOS sol-gel chemistry completely
+    decomposed the MIL-101(Fe) nanoparticles into amorphous iron hydroxide/oxide phases,
+    because the Fe-carboxylate framework is thermodynamically unstable under basic
+    conditions.
   span: s:010
 operator_interface:
   requires:
-  - A scaffold whose crystalline topology is robust to post-synthetic covalent grafting without amorphization
-  - At least one pendant reactive handle (e.g., primary amine) on the scaffold that survives the assembly
-    conditions at sub-threshold mole fraction
-  - A cargo bearing a complementary reactive group for covalent coupling to the pendant handle
-  - A coating or encapsulation strategy compatible with the scaffold's chemical stability envelope (e.g.,
-    non-basic conditions for acid-labile scaffolds)
+  - A scaffold whose crystalline topology is robust to post-synthetic covalent grafting
+    without amorphization
+  - At least one pendant reactive handle (e.g., primary amine) on the scaffold that
+    survives the assembly conditions at sub-threshold mole fraction
+  - A cargo bearing a complementary reactive group for covalent coupling to the pendant
+    handle
+  - A coating or encapsulation strategy compatible with the scaffold's chemical stability
+    envelope (e.g., non-basic conditions for acid-labile scaffolds)
   produces:
-  - A covalently functionalized scaffold with independently tunable cargo payload (imaging agent, therapeutic,
-    or both) loaded post-synthesis
-  - A diffusion-barrier shell that modulates cargo release kinetics without decomposing the core scaffold
+  - A covalently functionalized scaffold with independently tunable cargo payload
+    (imaging agent, therapeutic, or both) loaded post-synthesis
+  - A diffusion-barrier shell that modulates cargo release kinetics without decomposing
+    the core scaffold
   conflicts_with:
-  - Functional-handle precursor mole fraction exceeding the phase-purity threshold triggers a structural
-    phase change, destroying the original scaffold topology
-  - Coating chemistry whose pH or reactivity falls outside the scaffold's stability window causes complete
-    core decomposition
-  - Cargo that requires a specific intracellular activation pathway (e.g., redox-triggered prodrug activation)
-    when the target environment lacks that pathway
+  - Functional-handle precursor mole fraction exceeding the phase-purity threshold
+    triggers a structural phase change, destroying the original scaffold topology
+  - Coating chemistry whose pH or reactivity falls outside the scaffold's stability
+    window causes complete core decomposition
+  - Cargo that requires a specific intracellular activation pathway (e.g., redox-triggered
+    prodrug activation) when the target environment lacks that pathway
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: temporal_separation_of_synthesis_and_loading
-  abstract_form: 'Decouple the assembly of a structural scaffold from the attachment of functional payloads
-    by embedding a low-mole-fraction reactive handle during assembly (below a phase-purity threshold)
-    and then covalently grafting diverse cargoes onto those handles in a subsequent post-assembly step,
-    preserving scaffold crystallinity and morphology throughout.
+  abstract_form: 'Decouple the assembly of a structural scaffold from the attachment
+    of functional payloads by embedding a low-mole-fraction reactive handle during
+    assembly (below a phase-purity threshold) and then covalently grafting diverse
+    cargoes onto those handles in a subsequent post-assembly step, preserving scaffold
+    crystallinity and morphology throughout.
 
     '
-  before_state: 'A functional scaffold with no reactive handles available for cargo attachment, or a scaffold
-    whose cargo-bearing components must be co-incorporated during assembly, constraining cargo choice
-    and risking structural disruption.
+  before_state: 'A functional scaffold with no reactive handles available for cargo
+    attachment, or a scaffold whose cargo-bearing components must be co-incorporated
+    during assembly, constraining cargo choice and risking structural disruption.
 
     '
-  obstacle: 'Co-incorporating diverse cargo molecules as structural components during scaffold assembly
-    limits cargo flexibility and can disrupt the crystalline or topological order of the scaffold; additionally,
-    the mole fraction of the reactive-handle precursor is capped by a structural phase-purity boundary
-    beyond which the scaffold topology changes.
+  obstacle: 'Co-incorporating diverse cargo molecules as structural components during
+    scaffold assembly limits cargo flexibility and can disrupt the crystalline or
+    topological order of the scaffold; additionally, the mole fraction of the reactive-handle
+    precursor is capped by a structural phase-purity boundary beyond which the scaffold
+    topology changes.
 
     '
-  transformation: '(1) Co-crystallize the scaffold with a sub-threshold mole fraction of a handle-bearing
-    precursor to produce a functionalized but phase-pure scaffold. (2) In a separate post-assembly step,
-    react the pendant handles with activated cargo molecules via covalent bond formation, loading one
-    or more cargo types without disturbing the scaffold lattice. (3) Optionally apply a chemically compatible
+  transformation: '(1) Co-crystallize the scaffold with a sub-threshold mole fraction
+    of a handle-bearing precursor to produce a functionalized but phase-pure scaffold.
+    (2) In a separate post-assembly step, react the pendant handles with activated
+    cargo molecules via covalent bond formation, loading one or more cargo types without
+    disturbing the scaffold lattice. (3) Optionally apply a chemically compatible
     shell coating to modulate release kinetics.
 
     '
-  invariant_exploited: 'The scaffold''s crystalline topology is invariant under covalent surface/pendant-group
-    reactions (the framework bonds are robust to the grafting conditions), so cargo attachment does not
-    propagate structural disorder; the phase-purity boundary acts as a hard ceiling on handle density,
-    creating a controlled trade-off between functionalization level and structural fidelity.
+  invariant_exploited: 'The scaffold''s crystalline topology is invariant under covalent
+    surface/pendant-group reactions (the framework bonds are robust to the grafting
+    conditions), so cargo attachment does not propagate structural disorder; the phase-purity
+    boundary acts as a hard ceiling on handle density, creating a controlled trade-off
+    between functionalization level and structural fidelity.
 
     '
-  cost_paid: 'Maximum handle density is capped by the phase-purity threshold (e.g., ≤17.5 mol% in this
-    system), limiting maximum cargo payload; the post-synthetic step adds a separate reaction and purification
-    cycle; the scaffold''s intrinsic stability window constrains the choice of coating and cargo activation
-    chemistry; cargo conversion efficiency is partial (typically 20–40%), not quantitative.
+  cost_paid: 'Maximum handle density is capped by the phase-purity threshold (e.g.,
+    ≤17.5 mol% in this system), limiting maximum cargo payload; the post-synthetic
+    step adds a separate reaction and purification cycle; the scaffold''s intrinsic
+    stability window constrains the choice of coating and cargo activation chemistry;
+    cargo conversion efficiency is partial (typically 20–40%), not quantitative.
 
     '
   preconditions:
-  - The scaffold must possess a crystalline or topologically rigid structure that survives covalent post-synthetic
-    reactions without amorphization
-  - A reactive handle precursor must be structurally isomorphous with the primary scaffold linker so it
-    co-crystallizes without disrupting the lattice at low mole fractions
-  - The handle-bearing precursor mole fraction must be empirically determined to remain below the phase-purity
-    threshold for the specific scaffold system
-  - The cargo must bear a functional group complementary to the pendant handle for selective covalent
-    coupling
-  - Any protective shell or coating chemistry must be compatible with the scaffold's chemical stability
-    envelope (pH, redox, solvent)
+  - The scaffold must possess a crystalline or topologically rigid structure that
+    survives covalent post-synthetic reactions without amorphization
+  - A reactive handle precursor must be structurally isomorphous with the primary
+    scaffold linker so it co-crystallizes without disrupting the lattice at low mole
+    fractions
+  - The handle-bearing precursor mole fraction must be empirically determined to remain
+    below the phase-purity threshold for the specific scaffold system
+  - The cargo must bear a functional group complementary to the pendant handle for
+    selective covalent coupling
+  - Any protective shell or coating chemistry must be compatible with the scaffold's
+    chemical stability envelope (pH, redox, solvent)
   failure_modes:
-  - Handle-precursor mole fraction exceeding the phase-purity threshold causes a structural phase change,
-    yielding a different (often less porous or less stable) topology
-  - Post-synthetic reaction conditions (pH, temperature, solvent) outside the scaffold's stability window
-    cause framework decomposition or amorphization
-  - Coating or encapsulation chemistry incompatible with the scaffold's chemical environment (e.g., basic
-    conditions on an acid-labile scaffold) destroys the core
-  - Cargo conversion efficiency remains partial, leaving unreacted handles that may cause off-target reactivity
-    or alter surface properties unpredictably
-  - Cargo requiring a specific intracellular activation mechanism fails if the target environment lacks
-    the necessary trigger (e.g., reductant concentration)
+  - Handle-precursor mole fraction exceeding the phase-purity threshold causes a structural
+    phase change, yielding a different (often less porous or less stable) topology
+  - Post-synthetic reaction conditions (pH, temperature, solvent) outside the scaffold's
+    stability window cause framework decomposition or amorphization
+  - Coating or encapsulation chemistry incompatible with the scaffold's chemical environment
+    (e.g., basic conditions on an acid-labile scaffold) destroys the core
+  - Cargo conversion efficiency remains partial, leaving unreacted handles that may
+    cause off-target reactivity or alter surface properties unpredictably
+  - Cargo requiring a specific intracellular activation mechanism fails if the target
+    environment lacks the necessary trigger (e.g., reductant concentration)
 sources:
 - id: PMC-2760011
-  title: Postsynthetic Modifications of Iron-Carboxylate Nanoscale Metal−Organic Frameworks for Imaging
-    and Drug Delivery
+  title: Postsynthetic Modifications of Iron-Carboxylate Nanoscale Metal−Organic Frameworks
+    for Imaging and Drug Delivery
   url: https://doi.org/10.1021/ja906198y
 solves:
 - P-postsynthetic-modifications-of-iron-carboxylate-nanoscal
@@ -207,6 +225,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

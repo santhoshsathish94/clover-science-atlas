@@ -12,136 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 21caedbd5aad2b82fbb5eea710f859c9734daed4e3ff768231922eb228e7a6d7
-one_sentence_insight: Expected stock market risk premiums rise with predictable volatility, confirmed
-  indirectly by a reliably negative relation between unexpected returns and unexpected volatility changes.
-the_trick: Decompose estimated monthly volatility into a predictable component (via ARIMA or GARCH) and
-  an unpredictable residual, then regress realized risk premiums on both components simultaneously. The
-  coefficient on the unpredicted component provides indirect evidence about the ex ante risk premium–volatility
-  relation, because a positive ex ante effect mechanically induces a negative coefficient on the surprise
+one_sentence_insight: Expected stock market risk premiums rise with predictable volatility,
+  confirmed indirectly by a reliably negative relation between unexpected returns
+  and unexpected volatility changes.
+the_trick: Decompose estimated monthly volatility into a predictable component (via
+  ARIMA or GARCH) and an unpredictable residual, then regress realized risk premiums
+  on both components simultaneously. The coefficient on the unpredicted component
+  provides indirect evidence about the ex ante risk premium–volatility relation, because
+  a positive ex ante effect mechanically induces a negative coefficient on the surprise
   component.
-counterfactual: Without separating predictable from unpredictable volatility, the two opposing forces—higher
-  expected premiums from ex ante risk and lower realized premiums from volatility surprises—cancel in
-  a single regression, making the ex ante relation undetectable. Prior work using contemporaneous volatility
-  measures conflated these forces and never tested whether the key parameter equals zero.
+counterfactual: Without separating predictable from unpredictable volatility, the
+  two opposing forces—higher expected premiums from ex ante risk and lower realized
+  premiums from volatility surprises—cancel in a single regression, making the ex
+  ante relation undetectable. Prior work using contemporaneous volatility measures
+  conflated these forces and never tested whether the key parameter equals zero.
 enabling_conditions:
-- Daily S&P composite return data spanning January 1928 through December 1984, enabling accurate non-overlapping
-  monthly standard deviation estimates free from nonsynchronous trading contamination.
-- A univariate ARIMA model (or GARCH(1,1) with moving average term) capable of producing reliable conditional
-  forecasts and prediction errors for monthly variance.
-- Lognormal correction formulas (equations 4a/4b) that account for prediction error variance when constructing
-  conditional forecasts of standard deviation and variance.
-- Weighted least squares framework with 1/sigma_hat weights to handle heteroskedasticity in the regression
-  of realized premiums on predictable and unpredicted volatility components.
+- Daily S&P composite return data spanning January 1928 through December 1984, enabling
+  accurate non-overlapping monthly standard deviation estimates free from nonsynchronous
+  trading contamination.
+- A univariate ARIMA model (or GARCH(1,1) with moving average term) capable of producing
+  reliable conditional forecasts and prediction errors for monthly variance.
+- Lognormal correction formulas (equations 4a/4b) that account for prediction error
+  variance when constructing conditional forecasts of standard deviation and variance.
+- Weighted least squares framework with 1/sigma_hat weights to handle heteroskedasticity
+  in the regression of realized premiums on predictable and unpredicted volatility
+  components.
 problem_structure:
-  objects: Monthly standard deviation estimates of S&P composite returns computed from daily data; conditional
-    forecasts (predictable component sigma_hat) and prediction errors (unpredicted component sigma_hat_u)
-    from ARIMA or GARCH models; realized monthly risk premiums (stock market return minus risk-free rate).
-  unknown: The coefficient gamma capturing the ex ante relation between expected risk premiums and predictable
-    volatility, and whether it is reliably positive (or equivalently, whether the coefficient on unpredicted
-    volatility is reliably negative).
-  constraints: Realized risk premiums embed both the expected premium (driven by ex ante volatility) and
-    the unexpected change in volatility, so any regression using contemporaneous volatility conflates
-    two opposing forces. Volatility parameters are unstable across subperiods (1928–52 vs 1953–84), as
-    shown by chi-squared tests on ARCH model parameters.
-  objective: Identify and estimate the sign and magnitude of the intertemporal relation between expected
-    market risk premiums and ex ante volatility, using indirect evidence from the unpredicted volatility
-    component and direct evidence from GARCH-in-mean specifications.
-  regime: Monthly and daily U.S. equity return data from 1928–1984 (approximately 57 years, ~684 monthly
-    observations), with subperiod splits at 1953 and 1962 to test parameter stability.
-  invariants: The theoretical identity that a positive ex ante risk premium–volatility coefficient gamma
-    implies a negative coefficient on the unpredicted volatility component in the realized premium regression;
-    the decomposition of realized volatility into predictable and unpredictable parts is exhaustive and
-    mutually exclusive.
+  objects: Monthly standard deviation estimates of S&P composite returns computed
+    from daily data; conditional forecasts (predictable component sigma_hat) and prediction
+    errors (unpredicted component sigma_hat_u) from ARIMA or GARCH models; realized
+    monthly risk premiums (stock market return minus risk-free rate).
+  unknown: The coefficient gamma capturing the ex ante relation between expected risk
+    premiums and predictable volatility, and whether it is reliably positive (or equivalently,
+    whether the coefficient on unpredicted volatility is reliably negative).
+  constraints: Realized risk premiums embed both the expected premium (driven by ex
+    ante volatility) and the unexpected change in volatility, so any regression using
+    contemporaneous volatility conflates two opposing forces. Volatility parameters
+    are unstable across subperiods (1928–52 vs 1953–84), as shown by chi-squared tests
+    on ARCH model parameters.
+  objective: Identify and estimate the sign and magnitude of the intertemporal relation
+    between expected market risk premiums and ex ante volatility, using indirect evidence
+    from the unpredicted volatility component and direct evidence from GARCH-in-mean
+    specifications.
+  regime: Monthly and daily U.S. equity return data from 1928–1984 (approximately
+    57 years, ~684 monthly observations), with subperiod splits at 1953 and 1962 to
+    test parameter stability.
+  invariants: The theoretical identity that a positive ex ante risk premium–volatility
+    coefficient gamma implies a negative coefficient on the unpredicted volatility
+    component in the realized premium regression; the decomposition of realized volatility
+    into predictable and unpredictable parts is exhaustive and mutually exclusive.
 failed_attempts:
 - approach: Merton (1980) contemporaneous volatility regression
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Merton used contemporaneous rather than ex ante measures of volatility, so his volatility
-    measures mixed both the predictable component and the unexpected change in volatility into a single
-    regressor, and he never tested whether the key parameter rho equals zero, leaving the ex ante relation
-    unidentified.
+  why_it_failed: Merton used contemporaneous rather than ex ante measures of volatility,
+    so his volatility measures mixed both the predictable component and the unexpected
+    change in volatility into a single regressor, and he never tested whether the
+    key parameter rho equals zero, leaving the ex ante relation unidentified.
   span: s:005
 - approach: Gennette and Marsh (1985) generated-regressor prediction model
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Gennette and Marsh predicted this month's variance as the square of last month's risk
-    premium, producing a generated regressor that conflates the prediction mechanism with the risk premium
-    itself, making the estimated coefficient unreliable despite being more than five standard errors from
-    zero.
+  why_it_failed: Gennette and Marsh predicted this month's variance as the square
+    of last month's risk premium, producing a generated regressor that conflates the
+    prediction mechanism with the risk premium itself, making the estimated coefficient
+    unreliable despite being more than five standard errors from zero.
   span: s:024
 operator_interface:
   requires:
-  - A time-series observable whose realized value is the sum of a predictable component (estimable from
-    past history) and an unpredictable innovation
-  - A theoretical prediction that the predictable component and the unpredictable innovation enter the
-    target variable with the same coefficient but opposite effective signs, enabling indirect inference
-  - Sufficient temporal resolution to compute non-overlapping sub-period variance estimates from higher-frequency
-    data
+  - A time-series observable whose realized value is the sum of a predictable component
+    (estimable from past history) and an unpredictable innovation
+  - A theoretical prediction that the predictable component and the unpredictable
+    innovation enter the target variable with the same coefficient but opposite effective
+    signs, enabling indirect inference
+  - Sufficient temporal resolution to compute non-overlapping sub-period variance
+    estimates from higher-frequency data
   produces:
-  - A reliably signed coefficient on the unpredicted component providing indirect evidence of the ex ante
-    relation between the predictable component and the target
-  - A direct positive coefficient on the predictable component when embedded in a conditional-mean model
-    (GARCH-in-mean)
+  - A reliably signed coefficient on the unpredicted component providing indirect
+    evidence of the ex ante relation between the predictable component and the target
+  - A direct positive coefficient on the predictable component when embedded in a
+    conditional-mean model (GARCH-in-mean)
   conflicts_with:
-  - When the predictable/unpredictable decomposition parameters are unstable across sub-periods (structural
-    break), the decomposition loses validity
-  - When the predictable component has near-zero variance relative to the unpredictable component, the
-    indirect inference channel is dominated by noise
+  - When the predictable/unpredictable decomposition parameters are unstable across
+    sub-periods (structural break), the decomposition loses validity
+  - When the predictable component has near-zero variance relative to the unpredictable
+    component, the indirect inference channel is dominated by noise
 operator_card:
   operator_class: partialling_out
-  abstract_form: 'Decompose a noisy composite signal into a predictable component and an unpredictable
-    innovation via a fitted time-series model, then regress the target on both components simultaneously
-    so that the coefficient on the innovation provides indirect evidence about the ex ante effect of the
-    predictable component, while a conditional-mean embedding provides direct evidence.
+  abstract_form: 'Decompose a noisy composite signal into a predictable component
+    and an unpredictable innovation via a fitted time-series model, then regress the
+    target on both components simultaneously so that the coefficient on the innovation
+    provides indirect evidence about the ex ante effect of the predictable component,
+    while a conditional-mean embedding provides direct evidence.
 
     '
-  before_state: 'A target variable (realized outcome) whose contemporaneous measure conflates a predictable
-    driver and an unpredictable shock, making the ex ante relation between the predictable driver and
-    the target unidentifiable from a single contemporaneous regression.
+  before_state: 'A target variable (realized outcome) whose contemporaneous measure
+    conflates a predictable driver and an unpredictable shock, making the ex ante
+    relation between the predictable driver and the target unidentifiable from a single
+    contemporaneous regression.
 
     '
-  obstacle: 'The realized target embeds both the expected effect of the predictable component and the
-    unexpected effect of the unpredictable innovation; regressing on the contemporaneous composite mixes
-    two opposing forces, attenuating or reversing the true ex ante coefficient toward zero.
+  obstacle: 'The realized target embeds both the expected effect of the predictable
+    component and the unexpected effect of the unpredictable innovation; regressing
+    on the contemporaneous composite mixes two opposing forces, attenuating or reversing
+    the true ex ante coefficient toward zero.
 
     '
-  transformation: '(1) Fit a univariate ARIMA model to the log of the composite signal to produce conditional
-    forecasts (predictable component) and prediction errors (unpredicted component). (2) Regress the target
-    on both components jointly via weighted least squares; the coefficient on the unpredicted component
-    captures the indirect sign of the ex ante relation. (3) Alternatively, embed the predicted conditional
-    variance directly into the conditional mean equation (GARCH-in-mean) to obtain a direct positive coefficient
-    on the predictable component.
+  transformation: '(1) Fit a univariate ARIMA model to the log of the composite signal
+    to produce conditional forecasts (predictable component) and prediction errors
+    (unpredicted component). (2) Regress the target on both components jointly via
+    weighted least squares; the coefficient on the unpredicted component captures
+    the indirect sign of the ex ante relation. (3) Alternatively, embed the predicted
+    conditional variance directly into the conditional mean equation (GARCH-in-mean)
+    to obtain a direct positive coefficient on the predictable component.
 
     '
-  invariant_exploited: 'Additive decomposition identity: the realized outcome equals the predictable component
-    plus the unpredictable innovation, so the coefficient on the innovation must equal the negative of
-    the ex ante coefficient on the predictable component when the same parameter governs both channels—this
-    sign-flip identity is the identifying restriction.
+  invariant_exploited: 'Additive decomposition identity: the realized outcome equals
+    the predictable component plus the unpredictable innovation, so the coefficient
+    on the innovation must equal the negative of the ex ante coefficient on the predictable
+    component when the same parameter governs both channels—this sign-flip identity
+    is the identifying restriction.
 
     '
-  cost_paid: 'The ARIMA decomposition introduces model-dependence (choice of lag order, stationarity assumptions);
-    the joint regression does not achieve full statistical power on the predictable-component coefficient
-    (it is within one SE of zero in the original application), so inference relies on the indirect channel;
-    the GARCH-in-mean approach requires correct specification of the conditional variance dynamics and
+  cost_paid: 'The ARIMA decomposition introduces model-dependence (choice of lag order,
+    stationarity assumptions); the joint regression does not achieve full statistical
+    power on the predictable-component coefficient (it is within one SE of zero in
+    the original application), so inference relies on the indirect channel; the GARCH-in-mean
+    approach requires correct specification of the conditional variance dynamics and
     is sensitive to sub-period parameter instability.
 
     '
   preconditions:
-  - The composite signal must be decomposable into a conditionally predictable part and a zero-mean unpredictable
-    innovation via a stationary or difference-stationary model
-  - The theoretical model must predict that the same parameter governs both the ex ante effect and the
-    surprise effect (sign-flip restriction)
-  - Sub-period variance estimates must be computed from sufficiently high-frequency data to reduce measurement
-    error and avoid nonsynchronous contamination
+  - The composite signal must be decomposable into a conditionally predictable part
+    and a zero-mean unpredictable innovation via a stationary or difference-stationary
+    model
+  - The theoretical model must predict that the same parameter governs both the ex
+    ante effect and the surprise effect (sign-flip restriction)
+  - Sub-period variance estimates must be computed from sufficiently high-frequency
+    data to reduce measurement error and avoid nonsynchronous contamination
   failure_modes:
-  - Structural break in the decomposition parameters across sub-periods invalidates the ARIMA forecasts
-    and the sign-flip identity
-  - If the predictable component has negligible variance relative to the unpredictable innovation, the
-    indirect inference channel lacks power
-  - If the theoretical sign-flip restriction does not hold (different parameters govern ex ante and surprise
-    effects), the indirect inference is invalid
-  - GARCH-in-mean specification is sensitive to the choice of conditional variance dynamics (e.g., missing
-    a moving-average term for microstructure effects)
+  - Structural break in the decomposition parameters across sub-periods invalidates
+    the ARIMA forecasts and the sign-flip identity
+  - If the predictable component has negligible variance relative to the unpredictable
+    innovation, the indirect inference channel lacks power
+  - If the theoretical sign-flip restriction does not hold (different parameters govern
+    ex ante and surprise effects), the indirect inference is invalid
+  - GARCH-in-mean specification is sensitive to the choice of conditional variance
+    dynamics (e.g., missing a moving-average term for microstructure effects)
 sources:
 - id: W1966268097
   title: Expected stock returns and volatility
@@ -187,6 +204,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

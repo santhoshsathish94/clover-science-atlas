@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-5596335
 kind: solved_problem
-title: 'The Effect of Water upon Deep Eutectic Solvent Nanostructure: An Unusual Transition from Ionic
-  Mixture to Aqueous Solution'
+title: 'The Effect of Water upon Deep Eutectic Solvent Nanostructure: An Unusual Transition
+  from Ionic Mixture to Aqueous Solution'
 year: 2017
 streams:
 - chemistry
@@ -13,141 +13,159 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: b57e2f29d739392188c134768c925b1db9d2e8a8be67931292e95710fe3d552d
-one_sentence_insight: Deep eutectic solvents retain their nanostructure up to ~42 wt % water via solvophobic
-  clustering around choline cations, then undergo a sharp discontinuity at 51 wt % into a simple aqueous
-  solution.
-the_trick: Neutron total scattering with five H/D isotope contrasts per composition at ISIS, resolved
-  via empirical potential structure refinement, yields partial radial distribution functions and coordination
-  numbers for every pair interaction across the full hydration range. This reveals that the transition
-  is a step change in intermolecular coordination—not gradual dilution—pinpointing the exact hydration
-  threshold where DES identity is lost.
-counterfactual: Without isotope-contrast neutron diffraction, the solvophobic clustering mechanism would
-  remain invisible because bulk property trends alone suggest only a gradual change and cannot identify
-  the critical discontinuity or the unexpected strengthening of choline–urea bonding at 1w.
+one_sentence_insight: Deep eutectic solvents retain their nanostructure up to ~42
+  wt % water via solvophobic clustering around choline cations, then undergo a sharp
+  discontinuity at 51 wt % into a simple aqueous solution.
+the_trick: Neutron total scattering with five H/D isotope contrasts per composition
+  at ISIS, resolved via empirical potential structure refinement, yields partial radial
+  distribution functions and coordination numbers for every pair interaction across
+  the full hydration range. This reveals that the transition is a step change in intermolecular
+  coordination—not gradual dilution—pinpointing the exact hydration threshold where
+  DES identity is lost.
+counterfactual: Without isotope-contrast neutron diffraction, the solvophobic clustering
+  mechanism would remain invisible because bulk property trends alone suggest only
+  a gradual change and cannot identify the critical discontinuity or the unexpected
+  strengthening of choline–urea bonding at 1w.
 enabling_conditions:
-- Five H/D isotope contrasts per composition enabling separation of individual pair correlations in a
-  multi-component liquid
-- Empirical potential structure refinement (EPSR) to equilibrate atomistic models to neutron data and
-  extract partial radial distribution functions
+- Five H/D isotope contrasts per composition enabling separation of individual pair
+  correlations in a multi-component liquid
+- Empirical potential structure refinement (EPSR) to equilibrate atomistic models
+  to neutron data and extract partial radial distribution functions
 - Wide compositional range (1w to 30w) covering both sides of the transition
-- Access to pulsed neutron sources (ISIS NIMROD and SANDALS) for total scattering measurements
+- Access to pulsed neutron sources (ISIS NIMROD and SANDALS) for total scattering
+  measurements
 problem_structure:
-  objects: 'Multi-component liquid system: choline chloride, urea, and water at varying molar ratios,
-    characterized by partial radial distribution functions and coordination numbers for all pairwise interactions.'
-  unknown: The precise hydration threshold at which DES nanostructure transitions to aqueous solution,
-    and the structural mechanism (coordination number changes) governing that transition.
-  constraints: Strongly hydrogen-bonded multi-component liquid with overlapping scattering lengths; limited
-    prior compositional window; no macroscopic phase separation (confirmed by absence of small-angle scattering).
-  objective: Identify the critical composition where DES identity is lost at the nanostructural level
-    and determine whether the transition is gradual or discontinuous.
-  regime: Condensed-phase soft-matter / liquid-state structural chemistry; ambient temperature; composition
-    range from pure DES to ~90 mol % water.
-  invariants: Molar ratios of choline chloride to urea (1:2) remain fixed; total scattering cross-sections
-    are composition-dependent but internally consistent; choline–urea hydrogen-bonding persists across
-    all compositions studied.
+  objects: 'Multi-component liquid system: choline chloride, urea, and water at varying
+    molar ratios, characterized by partial radial distribution functions and coordination
+    numbers for all pairwise interactions.'
+  unknown: The precise hydration threshold at which DES nanostructure transitions
+    to aqueous solution, and the structural mechanism (coordination number changes)
+    governing that transition.
+  constraints: Strongly hydrogen-bonded multi-component liquid with overlapping scattering
+    lengths; limited prior compositional window; no macroscopic phase separation (confirmed
+    by absence of small-angle scattering).
+  objective: Identify the critical composition where DES identity is lost at the nanostructural
+    level and determine whether the transition is gradual or discontinuous.
+  regime: Condensed-phase soft-matter / liquid-state structural chemistry; ambient
+    temperature; composition range from pure DES to ~90 mol % water.
+  invariants: Molar ratios of choline chloride to urea (1:2) remain fixed; total scattering
+    cross-sections are composition-dependent but internally consistent; choline–urea
+    hydrogen-bonding persists across all compositions studied.
 failed_attempts:
 - approach: NMR spectroscopy over a limited compositional range
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: NMR cannot resolve intermolecular coordination numbers or nanoscale spatial density functions,
-    and the limited compositional window probed could not capture the structural discontinuity across
-    the full hydration range.
+  why_it_failed: NMR cannot resolve intermolecular coordination numbers or nanoscale
+    spatial density functions, and the limited compositional window probed could not
+    capture the structural discontinuity across the full hydration range.
   span: s:004
 - approach: Bulk property measurements (melting point, viscosity)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Macroscopic measurements suggest an upper hydration limit but cannot identify the structural
-    mechanism or the precise discontinuity point, leaving the solvophobic sequestration mechanism undiscovered.
+  why_it_failed: Macroscopic measurements suggest an upper hydration limit but cannot
+    identify the structural mechanism or the precise discontinuity point, leaving
+    the solvophobic sequestration mechanism undiscovered.
   span: s:004
 - approach: Conventional diffraction without isotope contrast
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without multiple H/D contrasts, individual pair correlations in the multi-component liquid
-    cannot be separated, making it impossible to extract partial radial distribution functions for specific
-    interactions.
+  why_it_failed: Without multiple H/D contrasts, individual pair correlations in the
+    multi-component liquid cannot be separated, making it impossible to extract partial
+    radial distribution functions for specific interactions.
   span: s:005
 operator_interface:
   requires:
-  - A multi-component system whose pairwise correlations are degenerate under a single measurement contrast
-  - At least (N_components) independent contrast variations (e.g., isotopic substitutions) to resolve
-    N(N+1)/2 partial pair correlations
-  - A structural-refinement model capable of equilibrating atomistic configurations to multiple simultaneous
-    diffraction datasets
+  - A multi-component system whose pairwise correlations are degenerate under a single
+    measurement contrast
+  - At least (N_components) independent contrast variations (e.g., isotopic substitutions)
+    to resolve N(N+1)/2 partial pair correlations
+  - A structural-refinement model capable of equilibrating atomistic configurations
+    to multiple simultaneous diffraction datasets
   produces:
-  - Partial radial distribution functions and coordination numbers for every pair interaction across the
-    full composition range
-  - Identification of discontinuous (step-change) structural transitions versus gradual dilution, pinpointing
-    exact critical composition thresholds
-  - Mechanistic assignment (e.g., solvophobic sequestration vs. bond disruption) grounded in quantitative
-    coordination-number trajectories
+  - Partial radial distribution functions and coordination numbers for every pair
+    interaction across the full composition range
+  - Identification of discontinuous (step-change) structural transitions versus gradual
+    dilution, pinpointing exact critical composition thresholds
+  - Mechanistic assignment (e.g., solvophobic sequestration vs. bond disruption) grounded
+    in quantitative coordination-number trajectories
   conflicts_with:
-  - Systems where isotopic substitution is unavailable or introduces structural perturbation (kinetic
-    isotope effects in reactive systems)
-  - Systems undergoing macroscopic phase separation where small-angle scattering contributions overwhelm
-    the total-scattering signal
-  - Compositions where the number of distinguishable contrast variants is fewer than required to resolve
-    all pairwise correlations
+  - Systems where isotopic substitution is unavailable or introduces structural perturbation
+    (kinetic isotope effects in reactive systems)
+  - Systems undergoing macroscopic phase separation where small-angle scattering contributions
+    overwhelm the total-scattering signal
+  - Compositions where the number of distinguishable contrast variants is fewer than
+    required to resolve all pairwise correlations
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'Acquire multiple measurements of the same multi-component system under controlled contrast
-    variations (isotopic substitutions), then invert the overdetermined set of correlated signals to recover
-    individual pairwise interaction functions, revealing discontinuous structural transitions hidden in
-    bulk-averaged data.
+  abstract_form: 'Acquire multiple measurements of the same multi-component system
+    under controlled contrast variations (isotopic substitutions), then invert the
+    overdetermined set of correlated signals to recover individual pairwise interaction
+    functions, revealing discontinuous structural transitions hidden in bulk-averaged
+    data.
 
     '
-  before_state: 'A multi-component system with N distinguishable species whose pairwise spatial correlations
-    are entangled in a single bulk measurement; only aggregate properties (e.g., melting point, viscosity)
-    are observable, suggesting a smooth trend with composition but offering no resolution of individual
-    pair interactions or critical thresholds.
+  before_state: 'A multi-component system with N distinguishable species whose pairwise
+    spatial correlations are entangled in a single bulk measurement; only aggregate
+    properties (e.g., melting point, viscosity) are observable, suggesting a smooth
+    trend with composition but offering no resolution of individual pair interactions
+    or critical thresholds.
 
     '
-  obstacle: 'With a single measurement contrast, all pairwise correlations contribute additively to one
-    signal, making it impossible to disentangle which specific pair interactions strengthen, weaken, or
-    undergo discontinuous change at a given composition—creating a degeneracy that scales as N(N+1)/2
-    unknowns constrained by only one observable per composition.
+  obstacle: 'With a single measurement contrast, all pairwise correlations contribute
+    additively to one signal, making it impossible to disentangle which specific pair
+    interactions strengthen, weaken, or undergo discontinuous change at a given composition—creating
+    a degeneracy that scales as N(N+1)/2 unknowns constrained by only one observable
+    per composition.
 
     '
-  transformation: 'Systematically vary a contrast parameter (isotopic identity) across at least N independent
-    measurements per composition; each contrast weights the pairwise correlations differently, yielding
-    an overdetermined linear(ish) system that, when jointly refined against an atomistic structural model,
-    decomposes the single degenerate signal into resolved partial pair distribution functions and coordination
-    numbers for every species pair.
+  transformation: 'Systematically vary a contrast parameter (isotopic identity) across
+    at least N independent measurements per composition; each contrast weights the
+    pairwise correlations differently, yielding an overdetermined linear(ish) system
+    that, when jointly refined against an atomistic structural model, decomposes the
+    single degenerate signal into resolved partial pair distribution functions and
+    coordination numbers for every species pair.
 
     '
-  invariant_exploited: 'The total scattering intensity is a coherent, additive superposition of partial
-    structure factors weighted by contrast-dependent coefficients; varying the contrast parameter changes
-    these weights while leaving the underlying partial correlations invariant, enabling their unique recovery
-    from the overdetermined system.
+  invariant_exploited: 'The total scattering intensity is a coherent, additive superposition
+    of partial structure factors weighted by contrast-dependent coefficients; varying
+    the contrast parameter changes these weights while leaving the underlying partial
+    correlations invariant, enabling their unique recovery from the overdetermined
+    system.
 
     '
-  cost_paid: 'Requires N distinct isotopically substituted samples per composition (experimentally expensive),
-    careful control of sample purity and structural integrity across substitutions, and a structural-refinement
-    model whose empirical potentials may introduce systematic bias; computational cost of joint EPSR refinement
-    across all contrasts scales with system size and number of contrast variants.
+  cost_paid: 'Requires N distinct isotopically substituted samples per composition
+    (experimentally expensive), careful control of sample purity and structural integrity
+    across substitutions, and a structural-refinement model whose empirical potentials
+    may introduce systematic bias; computational cost of joint EPSR refinement across
+    all contrasts scales with system size and number of contrast variants.
 
     '
   preconditions:
-  - At least N distinguishable components in the system, each with a unique isotopic substitution variant
-    available
-  - Isotopic substitution must not perturb the structural correlations being measured (no kinetic or thermodynamic
-    isotope effects on structure)
-  - A structural-refinement framework exists that can simultaneously fit multiple diffraction patterns
-    to a single atomistic model
-  - The system remains in a single homogeneous phase across the composition range studied (no macroscopic
-    demixing)
+  - At least N distinguishable components in the system, each with a unique isotopic
+    substitution variant available
+  - Isotopic substitution must not perturb the structural correlations being measured
+    (no kinetic or thermodynamic isotope effects on structure)
+  - A structural-refinement framework exists that can simultaneously fit multiple
+    diffraction patterns to a single atomistic model
+  - The system remains in a single homogeneous phase across the composition range
+    studied (no macroscopic demixing)
   failure_modes:
-  - If fewer contrast variants are available than needed to resolve all pairwise correlations, the inverse
-    problem remains underdetermined and partial pair functions cannot be uniquely recovered
-  - If isotopic substitution alters the intermolecular interactions (e.g., H/D affects hydrogen-bond strength),
-    the recovered correlations are biased by the probe rather than reflecting the native structure
-  - At macroscopic phase boundaries, small-angle scattering from density fluctuations overwhelms the total-scattering
-    signal, corrupting the extracted partial pair distribution functions
-  - The structural-refinement model may converge to spurious local minima if the empirical potentials
-    are poorly parameterized for the composition range, yielding physically implausible coordination numbers
+  - If fewer contrast variants are available than needed to resolve all pairwise correlations,
+    the inverse problem remains underdetermined and partial pair functions cannot
+    be uniquely recovered
+  - If isotopic substitution alters the intermolecular interactions (e.g., H/D affects
+    hydrogen-bond strength), the recovered correlations are biased by the probe rather
+    than reflecting the native structure
+  - At macroscopic phase boundaries, small-angle scattering from density fluctuations
+    overwhelms the total-scattering signal, corrupting the extracted partial pair
+    distribution functions
+  - The structural-refinement model may converge to spurious local minima if the empirical
+    potentials are poorly parameterized for the composition range, yielding physically
+    implausible coordination numbers
 sources:
 - id: PMC-5596335
-  title: 'The Effect of Water upon Deep Eutectic Solvent Nanostructure: An Unusual Transition from Ionic
-    Mixture to Aqueous Solution'
+  title: 'The Effect of Water upon Deep Eutectic Solvent Nanostructure: An Unusual
+    Transition from Ionic Mixture to Aqueous Solution'
   url: https://doi.org/10.1002/anie.201702486
 solves:
 - P-the-effect-of-water-upon-deep-eutectic-solvent-nanostruc
@@ -189,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

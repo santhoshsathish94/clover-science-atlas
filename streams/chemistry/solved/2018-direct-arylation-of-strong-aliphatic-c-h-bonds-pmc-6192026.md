@@ -12,143 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c33ca3c408e562504ea6c44b42ea8638025ec9354b08af83c8c8aed127e57e57
-one_sentence_insight: A polyoxometalate HAT photocatalyst paired with nickel cross-coupling enables direct
-  arylation of strong, unactivated aliphatic C–H bonds without prefunctionalization.
-the_trick: The decatungstate anion, when photoexcited by near-UV light, abstracts a hydrogen atom from
-  inert C–H bonds (BDEs up to 100 kcal mol⁻¹) to generate a carbon-centered radical. This radical is captured
-  by a Ni⁰ species that undergoes oxidative addition into an aryl halide followed by reductive elimination,
-  forging a C(sp³)–C(sp²) bond. The doubly-reduced decatungstate then shuttles electrons back to the nickel
-  catalyst, closing both catalytic cycles simultaneously.
-counterfactual: Without the decatungstate HAT photocatalyst, there is no viable pathway to abstract hydrogen
-  from strong, unactivated aliphatic C–H bonds, because no other species in the system can overcome bond
-  dissociation energies near 100 kcal mol⁻¹. Traditional methods would require prefunctionalized alkylmetal
-  or bromide coupling partners, defeating the atom-economy goal of direct C–H functionalization.
+one_sentence_insight: A polyoxometalate HAT photocatalyst paired with nickel cross-coupling
+  enables direct arylation of strong, unactivated aliphatic C–H bonds without prefunctionalization.
+the_trick: The decatungstate anion, when photoexcited by near-UV light, abstracts
+  a hydrogen atom from inert C–H bonds (BDEs up to 100 kcal mol⁻¹) to generate a carbon-centered
+  radical. This radical is captured by a Ni⁰ species that undergoes oxidative addition
+  into an aryl halide followed by reductive elimination, forging a C(sp³)–C(sp²) bond.
+  The doubly-reduced decatungstate then shuttles electrons back to the nickel catalyst,
+  closing both catalytic cycles simultaneously.
+counterfactual: Without the decatungstate HAT photocatalyst, there is no viable pathway
+  to abstract hydrogen from strong, unactivated aliphatic C–H bonds, because no other
+  species in the system can overcome bond dissociation energies near 100 kcal mol⁻¹.
+  Traditional methods would require prefunctionalized alkylmetal or bromide coupling
+  partners, defeating the atom-economy goal of direct C–H functionalization.
 enabling_conditions:
 - Strict exclusion of oxygen and water (standard benchtop techniques suffice)
 - Near-UV irradiation at 390 nm (Kessil 34 W LEDs) to excite the decatungstate photocatalyst
 - Five equivalents of the C–H nucleophile (alkane substrate) to ensure optimal yield
-- Thermodynamic feasibility of electron transfer from doubly-reduced decatungstate to nickel precatalyst
-  (ΔE = +0.05 V)
+- Thermodynamic feasibility of electron transfer from doubly-reduced decatungstate
+  to nickel precatalyst (ΔE = +0.05 V)
 - Acetonitrile solvent with potassium phosphate base
 problem_structure:
-  objects: Strong aliphatic C–H bonds (BDEs up to 100 kcal mol⁻¹) on saturated hydrocarbon frameworks,
-    aryl bromide electrophiles, a polyoxometalate HAT photocatalyst (decatungstate anion), and a nickel
-    cross-coupling catalyst (NiBr₂•dtbbpy precatalyst).
-  unknown: The C(sp³)–C(sp²) cross-coupled product formed by direct arylation at an unactivated, undirected
-    aliphatic C–H site.
-  constraints: C–H bonds must be strong and unactivated (no pre-existing directing groups, no heteroatom
-    α-activation required). Selectivity is governed by the decatungstate's preference for electron-rich,
-    sterically accessible (hydridic) C–H bonds and nickel's preference for less sterically hindered radical
-    capture. Strict anhydrous and anaerobic conditions are required.
-  objective: Maximize yield of the direct C(sp³)–C(sp²) arylation product while maintaining broad substrate
-    scope across cyclic, linear, benzylic, bridged bicyclic, and α-heteroatom alkanes coupled with diverse
-    aryl bromides.
-  regime: Mild-condition organic photoredox regime operating at room temperature under near-UV irradiation,
-    bridging the gap between radical hydrogen-atom-transfer chemistry and organometallic cross-coupling
-    catalysis.
-  invariants: The decatungstate anion is regenerated through disproportionation and electron shuttling,
-    maintaining photocatalyst turnover. The nickel catalyst cycles through Ni⁰/Niᴵ/Niᴵᴵᴵ oxidation states.
-    Total electron bookkeeping per turnover requires three electrons (two for Niᴵᴵ→Ni⁰ reduction, one
-    for Niᴵ→Ni⁰ regeneration), supplied by successive reductions of doubly-reduced decatungstate.
+  objects: Strong aliphatic C–H bonds (BDEs up to 100 kcal mol⁻¹) on saturated hydrocarbon
+    frameworks, aryl bromide electrophiles, a polyoxometalate HAT photocatalyst (decatungstate
+    anion), and a nickel cross-coupling catalyst (NiBr₂•dtbbpy precatalyst).
+  unknown: The C(sp³)–C(sp²) cross-coupled product formed by direct arylation at an
+    unactivated, undirected aliphatic C–H site.
+  constraints: C–H bonds must be strong and unactivated (no pre-existing directing
+    groups, no heteroatom α-activation required). Selectivity is governed by the decatungstate's
+    preference for electron-rich, sterically accessible (hydridic) C–H bonds and nickel's
+    preference for less sterically hindered radical capture. Strict anhydrous and
+    anaerobic conditions are required.
+  objective: Maximize yield of the direct C(sp³)–C(sp²) arylation product while maintaining
+    broad substrate scope across cyclic, linear, benzylic, bridged bicyclic, and α-heteroatom
+    alkanes coupled with diverse aryl bromides.
+  regime: Mild-condition organic photoredox regime operating at room temperature under
+    near-UV irradiation, bridging the gap between radical hydrogen-atom-transfer chemistry
+    and organometallic cross-coupling catalysis.
+  invariants: The decatungstate anion is regenerated through disproportionation and
+    electron shuttling, maintaining photocatalyst turnover. The nickel catalyst cycles
+    through Ni⁰/Niᴵ/Niᴵᴵᴵ oxidation states. Total electron bookkeeping per turnover
+    requires three electrons (two for Niᴵᴵ→Ni⁰ reduction, one for Niᴵ→Ni⁰ regeneration),
+    supplied by successive reductions of doubly-reduced decatungstate.
 failed_attempts:
-- approach: Metallaphotoredox C(sp³)–H functionalization relying on low BDEs and polarity effects
+- approach: Metallaphotoredox C(sp³)–H functionalization relying on low BDEs and polarity
+    effects
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Existing metallaphotoredox approaches for C(sp³)–H functionalization relied on low bond
-    dissociation energies and/or polarity effects (α-heteroatom, benzylic, and formyl positions), limiting
-    them to activated C–H bonds only and failing on strong, unactivated aliphatic C–H bonds.
+  why_it_failed: Existing metallaphotoredox approaches for C(sp³)–H functionalization
+    relied on low bond dissociation energies and/or polarity effects (α-heteroatom,
+    benzylic, and formyl positions), limiting them to activated C–H bonds only and
+    failing on strong, unactivated aliphatic C–H bonds.
   span: s:003
 - approach: Hydrogen atom transfer strategies using electrophilic open-shell species
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Hydrogen atom transfer strategies using electrophilic open-shell species worked only
-    for weak, hydridic C–H bonds and could not abstract hydrogen from strong aliphatic C–H bonds with
-    BDEs up to 100 kcal mol⁻¹.
+  why_it_failed: Hydrogen atom transfer strategies using electrophilic open-shell
+    species worked only for weak, hydridic C–H bonds and could not abstract hydrogen
+    from strong aliphatic C–H bonds with BDEs up to 100 kcal mol⁻¹.
   span: s:002
 - approach: Substrate-directed transition metal C–H insertion methods
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior C(sp³)–heteroatom bond forming reactions and substrate-directed transition metal
-    C–H insertion methods could not achieve undirected carbon–carbon bond formation from strong, inert
-    C–H bonds, as they required pre-installed directing groups or prefunctionalized coupling partners.
+  why_it_failed: Prior C(sp³)–heteroatom bond forming reactions and substrate-directed
+    transition metal C–H insertion methods could not achieve undirected carbon–carbon
+    bond formation from strong, inert C–H bonds, as they required pre-installed directing
+    groups or prefunctionalized coupling partners.
   span: s:002
-- approach: Decatungstate photocatalysis applied to oxygenations, dehydrogenations, conjugate additions,
-    and fluorinations
+- approach: Decatungstate photocatalysis applied to oxygenations, dehydrogenations,
+    conjugate additions, and fluorinations
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The decatungstate anion had been broadly utilized for oxygenations, dehydrogenations,
-    conjugate additions, and fluorinations of strong aliphatic C–H bonds, but had never been combined
-    with nickel catalysis to achieve cross-coupling, leaving the C–C bond-forming regime unexplored.
+  why_it_failed: The decatungstate anion had been broadly utilized for oxygenations,
+    dehydrogenations, conjugate additions, and fluorinations of strong aliphatic C–H
+    bonds, but had never been combined with nickel catalysis to achieve cross-coupling,
+    leaving the C–C bond-forming regime unexplored.
   span: s:004
 operator_interface:
   requires:
-  - A substrate bearing C–H bonds with BDEs up to ~100 kcal/mol accessible to photoexcited HAT abstractor
-  - A transition-metal precatalyst whose reduction potential is thermodynamically matched (within ~0.1
-    V) to the reduced photocatalyst's electron-donating potential
-  - A sacrificial electron acceptor (aryl halide) to close the metal catalytic cycle via oxidative addition
-  - Strict anhydrous, anaerobic conditions to prevent photocatalyst quenching and metal oxidation
+  - A substrate bearing C–H bonds with BDEs up to ~100 kcal/mol accessible to photoexcited
+    HAT abstractor
+  - A transition-metal precatalyst whose reduction potential is thermodynamically
+    matched (within ~0.1 V) to the reduced photocatalyst's electron-donating potential
+  - A sacrificial electron acceptor (aryl halide) to close the metal catalytic cycle
+    via oxidative addition
+  - Strict anhydrous, anaerobic conditions to prevent photocatalyst quenching and
+    metal oxidation
   produces:
   - A C(sp³)–C(sp²) cross-coupled product from direct C–H cleavage without prefunctionalization
-  - Regioselectivity governed by combined electronic (hydridic character) and steric (radical capture
-    face) selectivity
+  - Regioselectivity governed by combined electronic (hydridic character) and steric
+    (radical capture face) selectivity
   - Dual catalytic cycle closure with net redox-neutral stoichiometry
   conflicts_with:
   - Substrates lacking accessible C–H bonds (e.g., fully halogenated or perfluorinated)
   - Conditions with competing low-BDE C–H bonds that outcompete target abstraction
-  - Protic or oxidizing solvents that quench the reduced photocatalyst or radical intermediates
+  - Protic or oxidizing solvents that quench the reduced photocatalyst or radical
+    intermediates
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Two independent catalytic cycles—one photochemical radical generator and one organometallic
-    coupler—are merged into a single redox-neutral pipeline by matching their electron-transfer potentials,
-    converting an inert bond into a radical intermediate that is captured by the second catalyst for bond
-    construction.
+  abstract_form: 'Two independent catalytic cycles—one photochemical radical generator
+    and one organometallic coupler—are merged into a single redox-neutral pipeline
+    by matching their electron-transfer potentials, converting an inert bond into
+    a radical intermediate that is captured by the second catalyst for bond construction.
 
     '
-  before_state: 'A strong, unactivated C–H bond (high BDE, no directing group, no prefunctionalization)
-    that resists direct transition-metal insertion or nucleophilic substitution, coupled with a separate
-    electrophilic coupling partner requiring its own activation pathway.
+  before_state: 'A strong, unactivated C–H bond (high BDE, no directing group, no
+    prefunctionalization) that resists direct transition-metal insertion or nucleophilic
+    substitution, coupled with a separate electrophilic coupling partner requiring
+    its own activation pathway.
 
     '
-  obstacle: 'The bond dissociation energy of the target C–H bond (up to ~100 kcal/mol) exceeds the activation
-    threshold of conventional metallcatalytic or polar activation strategies, and no single catalyst can
-    both abstract hydrogen from such a strong bond and perform cross-coupling chemistry.
+  obstacle: 'The bond dissociation energy of the target C–H bond (up to ~100 kcal/mol)
+    exceeds the activation threshold of conventional metallcatalytic or polar activation
+    strategies, and no single catalyst can both abstract hydrogen from such a strong
+    bond and perform cross-coupling chemistry.
 
     '
-  transformation: 'A photoexcited HAT photocatalyst abstracts a hydrogen atom from the strong C–H bond
-    to generate a carbon-centered radical; this radical is intercepted by a low-valent transition-metal
-    species (generated in situ via multi-electron reduction by the sacrificially reduced photocatalyst)
-    which undergoes radical capture, oxidative addition into an electrophilic partner, and reductive elimination
-    to forge a new C–C bond, closing both catalytic cycles through complementary single-electron transfers.
+  transformation: 'A photoexcited HAT photocatalyst abstracts a hydrogen atom from
+    the strong C–H bond to generate a carbon-centered radical; this radical is intercepted
+    by a low-valent transition-metal species (generated in situ via multi-electron
+    reduction by the sacrificially reduced photocatalyst) which undergoes radical
+    capture, oxidative addition into an electrophilic partner, and reductive elimination
+    to forge a new C–C bond, closing both catalytic cycles through complementary single-electron
+    transfers.
 
     '
-  invariant_exploited: 'Thermodynamic redox-potential matching: the reduction potential of the sacrificially
-    reduced photocatalyst (E ≈ −1.52 V) is sufficiently negative relative to the metal precatalyst reduction
-    potential (E ≈ −1.47 V) to drive spontaneous electron transfer (ΔE = +0.05 V), enabling autonomous
-    cycle closure without external reductant.
+  invariant_exploited: 'Thermodynamic redox-potential matching: the reduction potential
+    of the sacrificially reduced photocatalyst (E ≈ −1.52 V) is sufficiently negative
+    relative to the metal precatalyst reduction potential (E ≈ −1.47 V) to drive spontaneous
+    electron transfer (ΔE = +0.05 V), enabling autonomous cycle closure without external
+    reductant.
 
     '
-  cost_paid: 'Near-UV irradiation (390 nm) required for photocatalyst excitation; excess (5 equiv) of
-    the C–H substrate to outcompete photocatalyst degradation pathways; strict exclusion of oxygen and
-    water; modest ΔE (+0.05 V) leaves little thermodynamic margin, making the system sensitive to solvent
-    and substrate perturbations of redox potentials.
+  cost_paid: 'Near-UV irradiation (390 nm) required for photocatalyst excitation;
+    excess (5 equiv) of the C–H substrate to outcompete photocatalyst degradation
+    pathways; strict exclusion of oxygen and water; modest ΔE (+0.05 V) leaves little
+    thermodynamic margin, making the system sensitive to solvent and substrate perturbations
+    of redox potentials.
 
     '
   preconditions:
-  - A photocatalyst whose excited state is a sufficiently strong HAT agent for the target C–H BDE
-  - A transition-metal precatalyst with a reduction potential thermodynamically accessible by the reduced
-    photocatalyst (ΔE > 0)
-  - An electrophilic coupling partner (e.g., aryl halide) compatible with the metal's oxidative addition
-    manifold
-  - Aprotic, non-oxidizing reaction medium to preserve radical intermediates and reduced photocatalyst
-    states
+  - A photocatalyst whose excited state is a sufficiently strong HAT agent for the
+    target C–H BDE
+  - A transition-metal precatalyst with a reduction potential thermodynamically accessible
+    by the reduced photocatalyst (ΔE > 0)
+  - An electrophilic coupling partner (e.g., aryl halide) compatible with the metal's
+    oxidative addition manifold
+  - Aprotic, non-oxidizing reaction medium to preserve radical intermediates and reduced
+    photocatalyst states
   failure_modes:
-  - Competing C–H bonds with lower BDE or higher hydridic character outcompete the target site, eroding
-    regioselectivity
+  - Competing C–H bonds with lower BDE or higher hydridic character outcompete the
+    target site, eroding regioselectivity
   - Mismatched redox potentials (ΔE ≤ 0) halt catalytic cycle closure, stalling turnover
-  - Presence of oxygen or water quenches the reduced photocatalyst or oxidizes the low-valent metal, terminating
-    both cycles
-  - Substrates with sterically inaccessible C–H bonds resist HAT abstraction regardless of thermodynamic
-    driving force
+  - Presence of oxygen or water quenches the reduced photocatalyst or oxidizes the
+    low-valent metal, terminating both cycles
+  - Substrates with sterically inaccessible C–H bonds resist HAT abstraction regardless
+    of thermodynamic driving force
 sources:
 - id: PMC-6192026
   title: Direct arylation of strong aliphatic C–H bonds
@@ -193,6 +212,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

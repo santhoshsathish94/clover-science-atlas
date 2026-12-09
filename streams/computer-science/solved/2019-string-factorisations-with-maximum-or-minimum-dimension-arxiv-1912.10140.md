@@ -12,121 +12,140 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f1f5db364deace9bc3d1f56213b74a1620f0f75b7ee23586c83930fbd2b24227
-one_sentence_insight: Greedily merging only "good" adjacent pairs in a bounded-width string factorisation
-  achieves a tight 3/2-approximation for minimising distinct factor types.
-the_trick: A factor ab is classified as "good" if some valid 2-factorisation exists where no other factor
-  contains a or b, which guarantees that each greedy merge removes at most 4 symbols from the good-symbol
-  pool. This structural classification lets the proof bound the greedy dimension from above and the optimal
-  dimension from below via a canonical-form restructuring, yielding the 3/2 ratio.
-counterfactual: Without the good/bad distinction, a naive greedy that merges any adjacent pair can overshoot,
-  producing a factorisation whose dimension exceeds 3/2 of optimal. The canonical-form lemma shows that
-  bad factors must always share symbols with other bad factors, a property essential to the vertex-cover
-  argument that underpins the lower bound on optimal dimension.
+one_sentence_insight: Greedily merging only "good" adjacent pairs in a bounded-width
+  string factorisation achieves a tight 3/2-approximation for minimising distinct
+  factor types.
+the_trick: A factor ab is classified as "good" if some valid 2-factorisation exists
+  where no other factor contains a or b, which guarantees that each greedy merge removes
+  at most 4 symbols from the good-symbol pool. This structural classification lets
+  the proof bound the greedy dimension from above and the optimal dimension from below
+  via a canonical-form restructuring, yielding the 3/2 ratio.
+counterfactual: Without the good/bad distinction, a naive greedy that merges any adjacent
+  pair can overshoot, producing a factorisation whose dimension exceeds 3/2 of optimal.
+  The canonical-form lemma shows that bad factors must always share symbols with other
+  bad factors, a property essential to the vertex-cover argument that underpins the
+  lower bound on optimal dimension.
 enabling_conditions:
-- Width bound k=2 restricts factor length, making the good/bad classification tractable and the canonical-form
-  restructuring possible.
-- The canonical-form lemma guarantees any optimal factorisation can be restructured so that good factors
-  never share symbols and bad factors always share symbols with another bad factor.
-- Each greedy merge step removes at most 4 symbols from the good-symbol pool, giving a clean counting
-  bound on the number of merges.
+- Width bound k=2 restricts factor length, making the good/bad classification tractable
+  and the canonical-form restructuring possible.
+- The canonical-form lemma guarantees any optimal factorisation can be restructured
+  so that good factors never share symbols and bad factors always share symbols with
+  another bad factor.
+- Each greedy merge step removes at most 4 symbols from the good-symbol pool, giving
+  a clean counting bound on the number of merges.
 problem_structure:
-  objects: A string w over a finite alphabet Sigma, factorised into contiguous substrings (factors) each
-    of length at most k. The dimension of a factorisation is the number of distinct factor types.
-  unknown: The minimum (FMb) or maximum (FM) dimension achievable over all valid k-bounded factorisations
-    of w, or an approximation thereof.
-  constraints: Every factor must be a contiguous substring of w with length at most k. The factorisation
-    must exactly reconstruct w. For FMb with k=2, the problem is NP-hard with unbounded alphabet size,
-    ruling out exact polynomial algorithms.
-  objective: Minimise or maximise the number of distinct factor types (dimension) in a k-bounded factorisation
-    of w.
-  regime: Finite strings of length n over alphabets of size m, with fixed width bound k (k=2 for the approximation
-    result, k>=3 for FM hardness).
-  invariants: The total number of symbols consumed equals n. The set of good factors A(w) is determined
-    solely by w and k. Each greedy merge removes at most 4 symbols from the good-symbol pool S_good.
+  objects: A string w over a finite alphabet Sigma, factorised into contiguous substrings
+    (factors) each of length at most k. The dimension of a factorisation is the number
+    of distinct factor types.
+  unknown: The minimum (FMb) or maximum (FM) dimension achievable over all valid k-bounded
+    factorisations of w, or an approximation thereof.
+  constraints: Every factor must be a contiguous substring of w with length at most
+    k. The factorisation must exactly reconstruct w. For FMb with k=2, the problem
+    is NP-hard with unbounded alphabet size, ruling out exact polynomial algorithms.
+  objective: Minimise or maximise the number of distinct factor types (dimension)
+    in a k-bounded factorisation of w.
+  regime: Finite strings of length n over alphabets of size m, with fixed width bound
+    k (k=2 for the approximation result, k>=3 for FM hardness).
+  invariants: The total number of symbols consumed equals n. The set of good factors
+    A(w) is determined solely by w and k. Each greedy merge removes at most 4 symbols
+    from the good-symbol pool S_good.
 failed_attempts:
 - approach: Exact polynomial-time algorithm for FMb with k=2
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The FMb problem was already proved NP-hard for k=2 with unbounded alphabet size in prior
-    work, making exact polynomial-time algorithms impossible and leaving approximation as the only viable
-    route.
+  why_it_failed: The FMb problem was already proved NP-hard for k=2 with unbounded
+    alphabet size in prior work, making exact polynomial-time algorithms impossible
+    and leaving approximation as the only viable route.
   span: s:005
 - approach: Trivial all-singletons algorithm for FMb
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Outputting all singletons achieves only a k-approximation (factor of 2 for k=2), which
-    is too loose; closing the gap requires understanding which adjacent pairs can be safely merged without
-    inflating dimension beyond optimal.
+  why_it_failed: Outputting all singletons achieves only a k-approximation (factor
+    of 2 for k=2), which is too loose; closing the gap requires understanding which
+    adjacent pairs can be safely merged without inflating dimension beyond optimal.
   span: s:009
 - approach: Exact algorithm for FM (maximisation) for general k
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The FM problem is NP-hard for any k>=3 via reduction from 3-Dimensional Matching, so
-    no efficient exact algorithm exists in general; only an exponential-time algorithm and a 2-approximation
-    are available.
+  why_it_failed: The FM problem is NP-hard for any k>=3 via reduction from 3-Dimensional
+    Matching, so no efficient exact algorithm exists in general; only an exponential-time
+    algorithm and a 2-approximation are available.
   span: s:036
 operator_interface:
   requires:
   - A finite sequence decomposable into contiguous segments of bounded width k
-  - A binary predicate (good/bad) classifying each candidate merge by a structural isolation property
-  - A canonical-form theorem guaranteeing any optimal solution can be restructured without increasing
-    cost
+  - A binary predicate (good/bad) classifying each candidate merge by a structural
+    isolation property
+  - A canonical-form theorem guaranteeing any optimal solution can be restructured
+    without increasing cost
   produces:
-  - A factorisation whose distinct-type count is within a provable constant factor (3/2) of optimal
+  - A factorisation whose distinct-type count is within a provable constant factor
+    (3/2) of optimal
   - A tight worst-case instance family demonstrating the approximation ratio is achieved
   conflicts_with:
-  - When k >= 3 and the good/bad structural isolation property does not generalise to longer factors
-  - When the maximisation variant is required (NP-hard for k >= 3, no constant-factor exact guarantee)
+  - When k >= 3 and the good/bad structural isolation property does not generalise
+    to longer factors
+  - When the maximisation variant is required (NP-hard for k >= 3, no constant-factor
+    exact guarantee)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A greedy iterative merge operator on a bounded-width sequence factorisation, filtered
-    by a binary good/bad classification of candidate merges, reduces an NP-hard distinct-type-count optimisation
-    to a polynomial-time procedure with a provable constant-factor approximation ratio derived from a
-    canonical-form restructuring lemma and a vertex-cover dimension bound.
+  abstract_form: 'A greedy iterative merge operator on a bounded-width sequence factorisation,
+    filtered by a binary good/bad classification of candidate merges, reduces an NP-hard
+    distinct-type-count optimisation to a polynomial-time procedure with a provable
+    constant-factor approximation ratio derived from a canonical-form restructuring
+    lemma and a vertex-cover dimension bound.
 
     '
-  before_state: 'A finite sequence of symbols with an initial factorisation into all singletons (maximum
-    distinct-type count), and a set of candidate adjacent merges classified as good (structurally isolated—no
-    other factor in any valid factorisation shares their symbols) or bad.
+  before_state: 'A finite sequence of symbols with an initial factorisation into all
+    singletons (maximum distinct-type count), and a set of candidate adjacent merges
+    classified as good (structurally isolated—no other factor in any valid factorisation
+    shares their symbols) or bad.
 
     '
-  obstacle: 'The exact minimisation of distinct-type count in a bounded-width factorisation is NP-hard
-    even for width k=2, and a naive greedy that merges any adjacent pair can overshoot, producing a factorisation
-    whose dimension exceeds 3/2 of optimal because bad merges consume symbols that an optimal solution
-    would reuse across multiple factors.
+  obstacle: 'The exact minimisation of distinct-type count in a bounded-width factorisation
+    is NP-hard even for width k=2, and a naive greedy that merges any adjacent pair
+    can overshoot, producing a factorisation whose dimension exceeds 3/2 of optimal
+    because bad merges consume symbols that an optimal solution would reuse across
+    multiple factors.
 
     '
-  transformation: 'Iteratively merge only good adjacent pairs (those whose symbols appear in no other
-    factor of any valid factorisation), removing from the candidate pool all pairs sharing a symbol with
-    the merged pair; bound the greedy dimension above by m − m_good/4 and the optimal dimension below
-    by (2/3)(m − m_good/4) via a canonical-form lemma (restructuring any optimal solution so bad factors
-    form a graph with no isolated vertices) and a greedy vertex-cover argument on that graph, yielding
-    a 3/2 approximation ratio.
+  transformation: 'Iteratively merge only good adjacent pairs (those whose symbols
+    appear in no other factor of any valid factorisation), removing from the candidate
+    pool all pairs sharing a symbol with the merged pair; bound the greedy dimension
+    above by m − m_good/4 and the optimal dimension below by (2/3)(m − m_good/4) via
+    a canonical-form lemma (restructuring any optimal solution so bad factors form
+    a graph with no isolated vertices) and a greedy vertex-cover argument on that
+    graph, yielding a 3/2 approximation ratio.
 
     '
-  invariant_exploited: 'The structural isolation invariant of good factors: in any canonical optimal factorisation,
-    good factors never share symbols with any other factor, so each greedy merge of a good pair removes
-    at most 4 symbols from the good-symbol pool while reducing distinct-type count by exactly 1; bad factors,
-    by contrast, always share symbols with at least one other bad factor, enabling a vertex-cover bound
-    that limits their contribution to the optimal dimension.
+  invariant_exploited: 'The structural isolation invariant of good factors: in any
+    canonical optimal factorisation, good factors never share symbols with any other
+    factor, so each greedy merge of a good pair removes at most 4 symbols from the
+    good-symbol pool while reducing distinct-type count by exactly 1; bad factors,
+    by contrast, always share symbols with at least one other bad factor, enabling
+    a vertex-cover bound that limits their contribution to the optimal dimension.
 
     '
-  cost_paid: 'Approximation ratio of 3/2 (tight); the algorithm runs in O(kn) time but the proof structure
-    does not extend beyond k=2; for the maximisation variant, only a 2-approximation and an exponential-time
-    exact algorithm O(nk|Σ|^k · 4^{|Σ|^k}) are available.
+  cost_paid: 'Approximation ratio of 3/2 (tight); the algorithm runs in O(kn) time
+    but the proof structure does not extend beyond k=2; for the maximisation variant,
+    only a 2-approximation and an exponential-time exact algorithm O(nk|Σ|^k · 4^{|Σ|^k})
+    are available.
 
     '
   preconditions:
-  - Factor width k = 2 (the good/bad classification and canonical-form lemma are specific to binary merges)
-  - The sequence is finite and decomposable into contiguous segments of length at most k
-  - A polynomial-time decidable predicate for classifying candidate merges as good or bad
+  - Factor width k = 2 (the good/bad classification and canonical-form lemma are specific
+    to binary merges)
+  - The sequence is finite and decomposable into contiguous segments of length at
+    most k
+  - A polynomial-time decidable predicate for classifying candidate merges as good
+    or bad
   failure_modes:
-  - For k >= 3 the good/bad structural isolation property does not generalise and the canonical-form lemma
-    breaks down, leaving the approximation ratio unbounded
-  - For the maximisation variant (FM) the problem is NP-hard for any k >= 3 via reduction from 3-Dimensional
-    Matching, so no constant-factor exact algorithm exists
-  - When no good factors exist (A(w) = ∅), the greedy outputs all singletons, achieving only the trivial
-    k-approximation
+  - For k >= 3 the good/bad structural isolation property does not generalise and
+    the canonical-form lemma breaks down, leaving the approximation ratio unbounded
+  - For the maximisation variant (FM) the problem is NP-hard for any k >= 3 via reduction
+    from 3-Dimensional Matching, so no constant-factor exact algorithm exists
+  - When no good factors exist (A(w) = ∅), the greedy outputs all singletons, achieving
+    only the trivial k-approximation
 sources:
 - id: ARXIV-1912.10140
   title: String factorisations with maximum or minimum dimension
@@ -172,6 +191,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

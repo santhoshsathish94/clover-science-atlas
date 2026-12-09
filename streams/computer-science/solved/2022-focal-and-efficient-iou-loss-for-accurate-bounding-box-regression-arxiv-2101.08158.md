@@ -12,138 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ecf2bb5f36cda4125b6088daca7a159230205a45635456eba71501c32b1ed7af
-one_sentence_insight: IOU-based bounding box losses converge slowly because they couple width and height
-  errors through a ratio proxy and let low-quality anchors dominate gradients.
-the_trick: Replace CIOU's aspect-ratio penalty with two independent squared-distance penalties on width
-  and height, so each dimension is corrected simultaneously without opposite-sign gradient coupling. Then
-  multiply the EIOU loss by an IOU^γ focal reweighting factor that suppresses gradients from low-quality
-  anchors while amplifying high-quality ones, normalized by the batch weight sum to prevent early-training
-  slowdown.
-counterfactual: Without the focal reweighting, the vast majority of low-quality anchors with small IOUs
-  produce excessively large gradients that dominate optimization and degrade training. Without decomposing
-  the aspect-ratio term into separate width and height penalties, the optimizer cannot independently correct
-  width and height errors because increasing one dimension forces the other to decrease.
+one_sentence_insight: IOU-based bounding box losses converge slowly because they couple
+  width and height errors through a ratio proxy and let low-quality anchors dominate
+  gradients.
+the_trick: Replace CIOU's aspect-ratio penalty with two independent squared-distance
+  penalties on width and height, so each dimension is corrected simultaneously without
+  opposite-sign gradient coupling. Then multiply the EIOU loss by an IOU^γ focal reweighting
+  factor that suppresses gradients from low-quality anchors while amplifying high-quality
+  ones, normalized by the batch weight sum to prevent early-training slowdown.
+counterfactual: Without the focal reweighting, the vast majority of low-quality anchors
+  with small IOUs produce excessively large gradients that dominate optimization and
+  degrade training. Without decomposing the aspect-ratio term into separate width
+  and height penalties, the optimizer cannot independently correct width and height
+  errors because increasing one dimension forces the other to decrease.
 enabling_conditions:
-- Direct width and height distance penalties must be separable so gradients on w and h share the same
-  sign
-- The focal reweighting factor IOU^γ must be applied multiplicatively to EIOU rather than nesting FocalL1
-  inside EIOU, which causes vanishing gradients
-- Batch-level weight normalization is required to prevent the focal factor from suppressing overall gradient
-  magnitude in early training
+- Direct width and height distance penalties must be separable so gradients on w and
+  h share the same sign
+- The focal reweighting factor IOU^γ must be applied multiplicatively to EIOU rather
+  than nesting FocalL1 inside EIOU, which causes vanishing gradients
+- Batch-level weight normalization is required to prevent the focal factor from suppressing
+  overall gradient magnitude in early training
 - The BBR loss weight must be tuned carefully; performance degrades above weight 2.5
 problem_structure:
-  objects: Predicted bounding boxes B = (x, y, w, h) and ground-truth boxes B_gt = (x_gt, y_gt, w_gt,
-    h_gt) in 2D image space, along with their intersection area, enclosing box, and center-point coordinates.
-  unknown: The optimal bounding box coordinates (x, y, w, h) that minimize localization error relative
-    to ground-truth annotations across all anchor boxes in a detection batch.
-  constraints: Boxes must have positive width and height; the loss must be differentiable for gradient-based
-    optimization; the aspect-ratio proxy v is invariant under uniform scaling (w = k·w_gt, h = k·h_gt
-    for any k > 0), making it blind to absolute size errors.
-  objective: Minimize a bounding box regression loss that simultaneously maximizes overlap area, minimizes
-    center-point distance, and independently penalizes width and height discrepancies, while downweighting
-    low-quality anchors.
-  regime: Standard object detection training on large-scale datasets (COCO) with thousands of anchor boxes
-    per image, where the vast majority of anchors have low IOU with ground truth and only a small fraction
-    are informative for localization.
-  invariants: The overlap area |A ∩ B| is always non-negative and bounded by min(|A|, |B|); the center-point
-    distance is translation-invariant; the focal reweighting factor IOU^γ is monotone in overlap quality
-    and normalized to [0, 1].
+  objects: Predicted bounding boxes B = (x, y, w, h) and ground-truth boxes B_gt =
+    (x_gt, y_gt, w_gt, h_gt) in 2D image space, along with their intersection area,
+    enclosing box, and center-point coordinates.
+  unknown: The optimal bounding box coordinates (x, y, w, h) that minimize localization
+    error relative to ground-truth annotations across all anchor boxes in a detection
+    batch.
+  constraints: Boxes must have positive width and height; the loss must be differentiable
+    for gradient-based optimization; the aspect-ratio proxy v is invariant under uniform
+    scaling (w = k·w_gt, h = k·h_gt for any k > 0), making it blind to absolute size
+    errors.
+  objective: Minimize a bounding box regression loss that simultaneously maximizes
+    overlap area, minimizes center-point distance, and independently penalizes width
+    and height discrepancies, while downweighting low-quality anchors.
+  regime: Standard object detection training on large-scale datasets (COCO) with thousands
+    of anchor boxes per image, where the vast majority of anchors have low IOU with
+    ground truth and only a small fraction are informative for localization.
+  invariants: The overlap area |A ∩ B| is always non-negative and bounded by min(|A|,
+    |B|); the center-point distance is translation-invariant; the focal reweighting
+    factor IOU^γ is monotone in overlap quality and normalized to [0, 1].
 failed_attempts:
 - approach: IOU loss (intersection over union as direct regression objective)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: When two boxes have no intersection, the IOU loss is always zero and provides no gradient
-    signal to reflect their spatial closeness, making it impossible to optimize boxes that do not overlap.
+  why_it_failed: When two boxes have no intersection, the IOU loss is always zero
+    and provides no gradient signal to reflect their spatial closeness, making it
+    impossible to optimize boxes that do not overlap.
   span: s:013
 - approach: GIOU loss (generalized IOU with smallest enclosing box)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: When intersection is zero, GIOU paradoxically tries to increase the bounding box area
-    rather than reducing spatial discrepancy; when intersection is positive, the enclosing-box penalty
-    term becomes small or zero, causing GIOU to degrade back into plain IOU.
+  why_it_failed: When intersection is zero, GIOU paradoxically tries to increase the
+    bounding box area rather than reducing spatial discrepancy; when intersection
+    is positive, the enclosing-box penalty term becomes small or zero, causing GIOU
+    to degrade back into plain IOU.
   span: s:014
 - approach: CIOU aspect-ratio penalty term v
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The aspect-ratio term v only measures the width-to-height ratio discrepancy, so all boxes
-    satisfying (w = k·w_gt, h = k·h_gt) for any k > 0 yield v = 0 regardless of actual size error, and
-    the partial derivatives ∂v/∂w and ∂v/∂h have opposite signs, forcing one dimension to decrease when
-    the other should increase.
+  why_it_failed: The aspect-ratio term v only measures the width-to-height ratio discrepancy,
+    so all boxes satisfying (w = k·w_gt, h = k·h_gt) for any k > 0 yield v = 0 regardless
+    of actual size error, and the partial derivatives ∂v/∂w and ∂v/∂h have opposite
+    signs, forcing one dimension to decrease when the other should increase.
   span: s:016
 - approach: Nesting FocalL1 directly inside EIOU (v1 variant)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Near convergence the gradient ∂L_EIOU/∂B_i becomes very small, and compounding it with
-    ∂L_f/∂L_EIOU produces vanishing gradients for high-quality examples, defeating the purpose of focal
-    reweighting.
+  why_it_failed: Near convergence the gradient ∂L_EIOU/∂B_i becomes very small, and
+    compounding it with ∂L_f/∂L_EIOU produces vanishing gradients for high-quality
+    examples, defeating the purpose of focal reweighting.
   span: s:027
 operator_interface:
   requires:
-  - A multi-component scalar loss whose components are coupled through a shared proxy metric that conflates
-    independent degrees of freedom
+  - A multi-component scalar loss whose components are coupled through a shared proxy
+    metric that conflates independent degrees of freedom
   - A sample-quality or alignment score in [0, 1] that correlates with gradient informativeness
-  - Batch-level normalization to prevent reweighting from suppressing overall gradient magnitude in early
-    training
+  - Batch-level normalization to prevent reweighting from suppressing overall gradient
+    magnitude in early training
   produces:
-  - A reweighted composite loss where each geometric/geometric-analog dimension is penalized independently
-    and low-quality samples are down-weighted by a power-law factor
-  - Decoupled per-dimension gradients that allow simultaneous correction of all dimensions without sign
-    opposition
+  - A reweighted composite loss where each geometric/geometric-analog dimension is
+    penalized independently and low-quality samples are down-weighted by a power-law
+    factor
+  - Decoupled per-dimension gradients that allow simultaneous correction of all dimensions
+    without sign opposition
   conflicts_with:
-  - Nesting a second focal-style reweighting inside the already-reweighted loss (compounding small derivatives
-    causes vanishing gradients for high-quality samples)
-  - Scenarios where all samples are uniformly low-quality (reweighting suppresses all gradients without
-    discriminating signal from noise)
+  - Nesting a second focal-style reweighting inside the already-reweighted loss (compounding
+    small derivatives causes vanishing gradients for high-quality samples)
+  - Scenarios where all samples are uniformly low-quality (reweighting suppresses
+    all gradients without discriminating signal from noise)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: decoupled_penalty_with_quality_reweighting
-  abstract_form: 'Decompose a coupled multi-component penalty into independent per-dimension terms, then
-    apply a power-law quality-dependent reweighting factor to suppress gradients from low-alignment samples
-    while preserving high-alignment gradients.
+  abstract_form: 'Decompose a coupled multi-component penalty into independent per-dimension
+    terms, then apply a power-law quality-dependent reweighting factor to suppress
+    gradients from low-alignment samples while preserving high-alignment gradients.
 
     '
-  before_state: 'A composite loss function whose penalty couples multiple independent degrees of freedom
-    through a shared proxy metric (e.g., a ratio-based term that is invariant to uniform scaling of all
-    dimensions), and where sample gradients are unweighted so that low-alignment samples with large residuals
-    dominate the optimization signal.
+  before_state: 'A composite loss function whose penalty couples multiple independent
+    degrees of freedom through a shared proxy metric (e.g., a ratio-based term that
+    is invariant to uniform scaling of all dimensions), and where sample gradients
+    are unweighted so that low-alignment samples with large residuals dominate the
+    optimization signal.
 
     '
-  obstacle: 'The coupled proxy metric produces gradients with opposite signs for different dimensions,
-    preventing simultaneous correction; additionally, the unweighted gradient distribution is dominated
-    by low-quality samples whose large residuals produce excessively large and uninformative gradient
-    contributions, slowing convergence.
+  obstacle: 'The coupled proxy metric produces gradients with opposite signs for different
+    dimensions, preventing simultaneous correction; additionally, the unweighted gradient
+    distribution is dominated by low-quality samples whose large residuals produce
+    excessively large and uninformative gradient contributions, slowing convergence.
 
     '
-  transformation: '(1) Replace the coupled proxy penalty with separate additive penalties on each dimension''s
-    absolute deviation from its target, eliminating sign-opposing gradient coupling. (2) Multiply the
-    entire composite loss by a quality-score raised to a tunable power γ ∈ [0, ∞), so that samples with
-    higher alignment contribute proportionally larger gradients. (3) Normalize by the batch sum of weights
-    to prevent early-training gradient suppression.
+  transformation: '(1) Replace the coupled proxy penalty with separate additive penalties
+    on each dimension''s absolute deviation from its target, eliminating sign-opposing
+    gradient coupling. (2) Multiply the entire composite loss by a quality-score raised
+    to a tunable power γ ∈ [0, ∞), so that samples with higher alignment contribute
+    proportionally larger gradients. (3) Normalize by the batch sum of weights to
+    prevent early-training gradient suppression.
 
     '
-  invariant_exploited: 'The quality score (e.g., overlap ratio) is a monotone proxy for gradient informativeness:
-    higher alignment implies smaller residual and more useful gradient direction. The power-law reweighting
-    exploits this monotonicity to implement soft effective-example mining without hard thresholding.
+  invariant_exploited: 'The quality score (e.g., overlap ratio) is a monotone proxy
+    for gradient informativeness: higher alignment implies smaller residual and more
+    useful gradient direction. The power-law reweighting exploits this monotonicity
+    to implement soft effective-example mining without hard thresholding.
 
     '
-  cost_paid: 'One additional hyperparameter γ controlling reweighting strength; batch-level weight normalization
-    adds a small overhead; early-training convergence may slow because low-quality samples are suppressed
-    before the model has learned coarse alignment.
+  cost_paid: 'One additional hyperparameter γ controlling reweighting strength; batch-level
+    weight normalization adds a small overhead; early-training convergence may slow
+    because low-quality samples are suppressed before the model has learned coarse
+    alignment.
 
     '
   preconditions:
-  - The loss must decompose into geometrically or structurally independent components that can be penalized
-    separately without loss of information
-  - A sample-level quality or alignment score in [0, 1] must be computable at every training step
-  - The batch must contain a mix of quality levels so that reweighting can discriminate informative from
-    uninformative samples
+  - The loss must decompose into geometrically or structurally independent components
+    that can be penalized separately without loss of information
+  - A sample-level quality or alignment score in [0, 1] must be computable at every
+    training step
+  - The batch must contain a mix of quality levels so that reweighting can discriminate
+    informative from uninformative samples
   failure_modes:
-  - If the quality score is near zero for all samples (e.g., very early training with poor initialization),
-    the reweighting suppresses all gradients uniformly, stalling learning
-  - Nesting a second focal-style reweighting inside the already-reweighted loss compounds small derivatives,
-    causing vanishing gradients for high-quality samples near convergence
-  - If the independent per-dimension penalties are not truly independent (i.e., dimensions are correlated
-    in the target manifold), the decomposition may over-penalize directions that should be coupled
+  - If the quality score is near zero for all samples (e.g., very early training with
+    poor initialization), the reweighting suppresses all gradients uniformly, stalling
+    learning
+  - Nesting a second focal-style reweighting inside the already-reweighted loss compounds
+    small derivatives, causing vanishing gradients for high-quality samples near convergence
+  - If the independent per-dimension penalties are not truly independent (i.e., dimensions
+    are correlated in the target manifold), the decomposition may over-penalize directions
+    that should be coupled
 sources:
 - id: ARXIV-2101.08158
   title: Focal and efficient IOU loss for accurate bounding box regression
@@ -188,6 +203,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2409.06182
 kind: solved_problem
-title: Influence of temperature and crack-tip speed on crack propagation in elastic solids
+title: Influence of temperature and crack-tip speed on crack propagation in elastic
+  solids
 year: 2024
 streams:
 - chemistry
@@ -12,103 +13,112 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 487fc8b1325daaa3b5a7de5869a08a4101286f127d9467e3d180c3f355adf0d7
-one_sentence_insight: Crack-tip bond breaking in rubber-like materials is a stress-aided thermally activated
-  process, so the crack energy rises with speed and falls with temperature.
-the_trick: Model each interfacial bond as a polymer chain sitting in a two-state potential (bound state
-  A, detached state B) with thermally activated transition rates κ_A = ν_A exp(−βV_break) and κ_B = ν_B
-  exp(−βV_form). The crack-tip stress field stretches the bond, which lowers V_break and raises the rupture
-  rate, turning bond breaking into a race between thermal fluctuation and crack-tip approach. Crack speed
-  sets the timescale of stress ramp-up, so faster cracks give less time for thermal assistance and demand
-  higher stress—and thus higher G₀—to achieve rupture.
-counterfactual: Without thermal activation, bonds would only break when the crack-tip stress reaches a
-  fixed critical value, yielding a velocity-independent G₀ that cannot reproduce the sharp increase in
-  crack energy observed above v_c ≈ 0.1 mm/s for PDMS on silica glass. The temperature dependence of fracture
-  energy would also vanish entirely.
+one_sentence_insight: Crack-tip bond breaking in rubber-like materials is a stress-aided
+  thermally activated process, so the crack energy rises with speed and falls with
+  temperature.
+the_trick: Model each interfacial bond as a polymer chain sitting in a two-state potential
+  (bound state A, detached state B) with thermally activated transition rates κ_A
+  = ν_A exp(−βV_break) and κ_B = ν_B exp(−βV_form). The crack-tip stress field stretches
+  the bond, which lowers V_break and raises the rupture rate, turning bond breaking
+  into a race between thermal fluctuation and crack-tip approach. Crack speed sets
+  the timescale of stress ramp-up, so faster cracks give less time for thermal assistance
+  and demand higher stress—and thus higher G₀—to achieve rupture.
+counterfactual: Without thermal activation, bonds would only break when the crack-tip
+  stress reaches a fixed critical value, yielding a velocity-independent G₀ that cannot
+  reproduce the sharp increase in crack energy observed above v_c ≈ 0.1 mm/s for PDMS
+  on silica glass. The temperature dependence of fracture energy would also vanish
+  entirely.
 enabling_conditions:
-- Bond-breaking at the crack tip is slow enough for thermal fluctuations to compete with the mechanical
-  loading rate (low-to-moderate crack speeds).
-- Broken bonds can reform (reversible two-state kinetics), appropriate for weak Van der Waals adhesion
-  rather than irreversible processes like stress corrosion.
-- Viscoelastic dissipation far from the crack tip is negligible, so G₀(v,T) dominates the total crack
-  energy G(v,T) = G₀(v,T)[1+f(v,T)].
-- Linear elastic stress field remains valid at the length scale of the bond-breaking zone (breaks down
-  for adhesive PDMS/glass where a₀ is subatomic).
+- Bond-breaking at the crack tip is slow enough for thermal fluctuations to compete
+  with the mechanical loading rate (low-to-moderate crack speeds).
+- Broken bonds can reform (reversible two-state kinetics), appropriate for weak Van
+  der Waals adhesion rather than irreversible processes like stress corrosion.
+- Viscoelastic dissipation far from the crack tip is negligible, so G₀(v,T) dominates
+  the total crack energy G(v,T) = G₀(v,T)[1+f(v,T)].
+- Linear elastic stress field remains valid at the length scale of the bond-breaking
+  zone (breaks down for adhesive PDMS/glass where a₀ is subatomic).
 problem_structure:
-  objects: Interfacial polymer bonds modeled as two-state potentials (bound state A with stiffness k_A
-    and detached state B with stiffness k_B), a moving crack tip producing a linear-elastic stress field
-    σ_zz, and thermally activated transition rates κ_A and κ_B governed by activation barriers V_break
-    and V_form.
-  unknown: The bond-breaking contribution to crack energy G₀(v,T) as a function of crack-tip velocity
-    v and temperature T, derived from the microscopic bond-rupture kinetics.
-  constraints: Bonds must satisfy the two-state potential with barrier crossing at u_c = (2U_A/k_A)^{1/2};
-    the stress field ahead of the crack tip follows linear elastic fracture mechanics; total probability
-    is conserved (P_A + P_B = 1); the barrier V_break decreases monotonically with applied force F.
-  objective: Derive a closed-form expression for G₀(v,T) that captures the experimentally observed increase
-    of crack energy with crack speed and decrease with temperature, validated against adhesion measurements
-    for PDMS/silica systems.
-  regime: Low-to-moderate crack-tip speeds (v ≲ 1 mm/s) and temperatures well above the glass transition
-    (T ≫ T_g ≈ −120 °C for PDMS), where thermal activation dominates over viscoelastic dissipation and
-    the Lake–Thomas chain-stretching mechanism.
-  invariants: The bond energy landscape parameters (U_A, U_B, k_A, k_B, u_c) are material constants independent
-    of crack speed; the attempt frequencies ν_A and ν_B are temperature-independent prefactors; the functional
-    form of the stress field ahead of the crack tip is fixed by linear elasticity.
+  objects: Interfacial polymer bonds modeled as two-state potentials (bound state
+    A with stiffness k_A and detached state B with stiffness k_B), a moving crack
+    tip producing a linear-elastic stress field σ_zz, and thermally activated transition
+    rates κ_A and κ_B governed by activation barriers V_break and V_form.
+  unknown: The bond-breaking contribution to crack energy G₀(v,T) as a function of
+    crack-tip velocity v and temperature T, derived from the microscopic bond-rupture
+    kinetics.
+  constraints: Bonds must satisfy the two-state potential with barrier crossing at
+    u_c = (2U_A/k_A)^{1/2}; the stress field ahead of the crack tip follows linear
+    elastic fracture mechanics; total probability is conserved (P_A + P_B = 1); the
+    barrier V_break decreases monotonically with applied force F.
+  objective: Derive a closed-form expression for G₀(v,T) that captures the experimentally
+    observed increase of crack energy with crack speed and decrease with temperature,
+    validated against adhesion measurements for PDMS/silica systems.
+  regime: Low-to-moderate crack-tip speeds (v ≲ 1 mm/s) and temperatures well above
+    the glass transition (T ≫ T_g ≈ −120 °C for PDMS), where thermal activation dominates
+    over viscoelastic dissipation and the Lake–Thomas chain-stretching mechanism.
+  invariants: The bond energy landscape parameters (U_A, U_B, k_A, k_B, u_c) are material
+    constants independent of crack speed; the attempt frequencies ν_A and ν_B are
+    temperature-independent prefactors; the functional form of the stress field ahead
+    of the crack tip is fixed by linear elasticity.
 failed_attempts:
 - approach: Purely mechanical threshold model (bonds snap when stress reaches σ_c)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The standard fracture framework treats bond breaking as a purely mechanical threshold
-    where bonds snap when stress reaches a critical value, giving a velocity-independent G₀. This works
-    at zero temperature but cannot explain the experimentally observed velocity and temperature dependence
-    of G₀(v,T), failing precisely in the regime where thermal fluctuations are comparable to the loading
+  why_it_failed: The standard fracture framework treats bond breaking as a purely
+    mechanical threshold where bonds snap when stress reaches a critical value, giving
+    a velocity-independent G₀. This works at zero temperature but cannot explain the
+    experimentally observed velocity and temperature dependence of G₀(v,T), failing
+    precisely in the regime where thermal fluctuations are comparable to the loading
     rate.
   span: s:017
 - approach: Lake–Thomas polymer chain stretching mechanism
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The Lake–Thomas mechanism explains enhanced cohesive crack energy through polymer chain
-    stretching (up to a factor of ~100), but it operates only at high crack-tip speeds where thermal effects
-    are negligible. It does not address the low-speed regime where thermal fluctuations dominate and cannot
-    account for the temperature dependence of G₀.
+  why_it_failed: The Lake–Thomas mechanism explains enhanced cohesive crack energy
+    through polymer chain stretching (up to a factor of ~100), but it operates only
+    at high crack-tip speeds where thermal effects are negligible. It does not address
+    the low-speed regime where thermal fluctuations dominate and cannot account for
+    the temperature dependence of G₀.
   span: s:010
 - approach: Linear elasticity applied to adhesive cracks with subatomic cutoff
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Applying linear elasticity to adhesive PDMS-on-glass cracks yields a cutoff distance
-    a₀ ≈ 10⁻¹³ m, which is smaller than an atomic length—physically impossible. This signals that linear
-    elasticity breaks down near the crack tip and that a microscopic treatment of bond-breaking kinetics
-    is needed to resolve the singularity.
+  why_it_failed: Applying linear elasticity to adhesive PDMS-on-glass cracks yields
+    a cutoff distance a₀ ≈ 10⁻¹³ m, which is smaller than an atomic length—physically
+    impossible. This signals that linear elasticity breaks down near the crack tip
+    and that a microscopic treatment of bond-breaking kinetics is needed to resolve
+    the singularity.
   span: s:023
-- approach: Absence of unified framework connecting thermal activation, stress-aided barrier lowering,
-    and crack-tip velocity
+- approach: Absence of unified framework connecting thermal activation, stress-aided
+    barrier lowering, and crack-tip velocity
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior theories lacked a single framework that simultaneously incorporates thermal activation,
-    stress-aided barrier lowering, and crack-tip velocity into one expression for G₀(v,T). Each existing
-    model captured only one facet of the problem, leaving the coupled velocity-temperature dependence
-    unexplained.
+  why_it_failed: Prior theories lacked a single framework that simultaneously incorporates
+    thermal activation, stress-aided barrier lowering, and crack-tip velocity into
+    one expression for G₀(v,T). Each existing model captured only one facet of the
+    problem, leaving the coupled velocity-temperature dependence unexplained.
   span: s:011
 operator_interface:
   requires:
-  - A time-dependent external force F(t) on each microscopic bond, ramping as the driving front sweeps
-    past (e.g., from a linear-elastic stress field or equivalent)
-  - A two-state (bound / detached) potential landscape with known well depths U_A, U_B and curvatures
-    k_A, k_B
+  - A time-dependent external force F(t) on each microscopic bond, ramping as the
+    driving front sweeps past (e.g., from a linear-elastic stress field or equivalent)
+  - A two-state (bound / detached) potential landscape with known well depths U_A,
+    U_B and curvatures k_A, k_B
   - A critical rupture displacement u_c defining the barrier-crossing threshold
   - Temperature T and attempt frequencies ν_A, ν_B for the Arrhenius rate expressions
   produces:
-  - A rate-dependent effective energy G₀(v, T) that increases with driving speed and decreases with temperature,
-    replacing a single threshold value
-  - A survival probability P(t) for each bond as a function of the ramp rate, yielding a distribution
-    of rupture times ahead of the front
-  - A closed-form expression for the critical speed v_c below which thermal assistance dominates and above
-    which purely mechanical rupture takes over
+  - A rate-dependent effective energy G₀(v, T) that increases with driving speed and
+    decreases with temperature, replacing a single threshold value
+  - A survival probability P(t) for each bond as a function of the ramp rate, yielding
+    a distribution of rupture times ahead of the front
+  - A closed-form expression for the critical speed v_c below which thermal assistance
+    dominates and above which purely mechanical rupture takes over
   conflicts_with:
-  - Regimes where the linear-elastic stress field predicts a subatomic cutoff distance (nonlinear elasticity
-    or plasticity required)
-  - Irreversible bond-breaking processes where the detached state B cannot reform (reversible two-state
-    assumption violated)
-  - Materials with dominant viscoelastic dissipation far from the front tip (the factor [1+f(v,T)] must
-    be treated separately)
+  - Regimes where the linear-elastic stress field predicts a subatomic cutoff distance
+    (nonlinear elasticity or plasticity required)
+  - Irreversible bond-breaking processes where the detached state B cannot reform
+    (reversible two-state assumption violated)
+  - Materials with dominant viscoelastic dissipation far from the front tip (the factor
+    [1+f(v,T)] must be treated separately)
 operator_card:
   operator_class: probabilistic_method_or_concentration
   abstract_form: 'Replace a deterministic threshold-rupture criterion with a stochastic
@@ -120,7 +130,8 @@ operator_card:
     and the rate of barrier suppression.
 
     '
-  before_state: 'A population of microscopic bonds, each modeled as a particle in a
+  before_state: 'A population of microscopic bonds, each modeled as a particle in
+    a
 
     two-state potential well (bound vs. detached), subjected to a
 
@@ -161,7 +172,8 @@ operator_card:
     moving front to extract the effective energy G₀(v, T).
 
     '
-  invariant_exploited: 'Detailed balance of the two-state Markov process (P_A + P_B = 1) and
+  invariant_exploited: 'Detailed balance of the two-state Markov process (P_A + P_B
+    = 1) and
 
     the Arrhenius exponential sensitivity of the rate to the barrier height
 
@@ -185,23 +197,27 @@ operator_card:
     '
   preconditions:
   - Bond-level two-state potential with well-defined depths and curvatures
-  - External force ramps monotonically with time at each bond location (front-driven loading)
-  - Thermal energy k_BT is non-negligible relative to the barrier scale (otherwise the problem reverts
-    to the deterministic threshold limit)
-  - Linear-elastic stress field is valid down to the bond length scale (cutoff distance a₀ is larger than
-    atomic dimensions)
+  - External force ramps monotonically with time at each bond location (front-driven
+    loading)
+  - Thermal energy k_BT is non-negligible relative to the barrier scale (otherwise
+    the problem reverts to the deterministic threshold limit)
+  - Linear-elastic stress field is valid down to the bond length scale (cutoff distance
+    a₀ is larger than atomic dimensions)
   failure_modes:
-  - At very low temperature or very high loading rate, thermal assistance vanishes and the model reduces
-    to the deterministic threshold, losing its explanatory power for rate dependence
-  - When the linear-elastic cutoff distance a₀ becomes subatomic, the stress field input is unphysical
-    and nonlinear elasticity or plasticity must replace it
-  - If bond rupture is irreversible (no reforming from state B), the two-state master equation overestimates
-    survival probability and underestimates G₀
-  - For materials where viscoelastic dissipation dominates far from the front, the factor [1+f(v,T)] overwhelms
-    G₀ and the thermal-activation analysis becomes a small correction on a large background
+  - At very low temperature or very high loading rate, thermal assistance vanishes
+    and the model reduces to the deterministic threshold, losing its explanatory power
+    for rate dependence
+  - When the linear-elastic cutoff distance a₀ becomes subatomic, the stress field
+    input is unphysical and nonlinear elasticity or plasticity must replace it
+  - If bond rupture is irreversible (no reforming from state B), the two-state master
+    equation overestimates survival probability and underestimates G₀
+  - For materials where viscoelastic dissipation dominates far from the front, the
+    factor [1+f(v,T)] overwhelms G₀ and the thermal-activation analysis becomes a
+    small correction on a large background
 sources:
 - id: ARXIV-2409.06182
-  title: Influence of temperature and crack-tip speed on crack propagation in elastic solids
+  title: Influence of temperature and crack-tip speed on crack propagation in elastic
+    solids
   url: https://arxiv.org/abs/2409.06182
 solves:
 - P-influence-of-temperature-and-crack-tip-speed-on-crack-pr
@@ -244,6 +260,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

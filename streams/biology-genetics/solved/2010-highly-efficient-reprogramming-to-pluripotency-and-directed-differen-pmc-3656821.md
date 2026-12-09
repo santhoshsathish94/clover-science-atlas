@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3656821
 kind: solved_problem
-title: Highly Efficient Reprogramming to Pluripotency and Directed Differentiation of Human Cells with
-  Synthetic Modified mRNA
+title: Highly Efficient Reprogramming to Pluripotency and Directed Differentiation
+  of Human Cells with Synthetic Modified mRNA
 year: 2010
 streams:
 - biology-genetics
@@ -13,169 +13,188 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2da6b306087052c3ff04471cf0bf1c41167309cca61e2190a21d0c048fa19cc3
-one_sentence_insight: Chemically modified synthetic mRNA that evades innate immune sensors enables daily
-  reprogramming of human somatic cells to pluripotency at efficiencies 36-fold higher than retroviral
-  methods with zero genomic integration risk.
-the_trick: Complete substitution of 5-methylcytidine for cytidine and pseudouridine for uridine in in-vitro-transcribed
-  mRNA, combined with ARCA cap analog co-transcription and post-transcriptional phosphatase stripping
-  of residual 5′-triphosphates, renders the transcript invisible to RIG-I, PKR, and endosomal TLR7/TLR8
-  sensors. This silences the interferon and NF-κB alarm cascades that would otherwise destroy transfected
-  cells and shut down translation, permitting sustained daily re-dosing of reprogramming factors over
-  the multi-week window required for pluripotency induction.
-counterfactual: Without nucleoside modifications, unmodified single-stranded RNA triggers dose-dependent
-  interferon and NF-κB cytotoxicity that worsens with repeated transfection, making sustained factor expression
-  impossible and collapsing reprogramming efficiency. The positive-feedback loop of autocrine Type I interferon
-  signaling amplifies the response, so even a single unmodified dose can poison subsequent transfections.
+one_sentence_insight: Chemically modified synthetic mRNA that evades innate immune
+  sensors enables daily reprogramming of human somatic cells to pluripotency at efficiencies
+  36-fold higher than retroviral methods with zero genomic integration risk.
+the_trick: Complete substitution of 5-methylcytidine for cytidine and pseudouridine
+  for uridine in in-vitro-transcribed mRNA, combined with ARCA cap analog co-transcription
+  and post-transcriptional phosphatase stripping of residual 5′-triphosphates, renders
+  the transcript invisible to RIG-I, PKR, and endosomal TLR7/TLR8 sensors. This silences
+  the interferon and NF-κB alarm cascades that would otherwise destroy transfected
+  cells and shut down translation, permitting sustained daily re-dosing of reprogramming
+  factors over the multi-week window required for pluripotency induction.
+counterfactual: Without nucleoside modifications, unmodified single-stranded RNA triggers
+  dose-dependent interferon and NF-κB cytotoxicity that worsens with repeated transfection,
+  making sustained factor expression impossible and collapsing reprogramming efficiency.
+  The positive-feedback loop of autocrine Type I interferon signaling amplifies the
+  response, so even a single unmodified dose can poison subsequent transfections.
 enabling_conditions:
-- Complete nucleoside modification (5-methylcytidine and pseudouridine) to evade RIG-I/PKR/TLR7/TLR8 innate
-  immune sensors
-- ARCA cap analog co-transcriptional incorporation for translation initiation and 5′-end capping
-- Post-transcriptional Antarctic Phosphatase treatment to strip residual 5′-triphosphates that activate
-  RIG-I
-- Daily transfection schedule to compensate for rapid mRNA turnover (peak expression at 12–18 hours post-delivery)
-- Low-oxygen culture (5% O₂) with human fibroblast feeders and bFGF supplementation to sustain reprogramming
-  competence
-- Five-factor cocktail (KLF4, c-MYC, OCT4, SOX2, LIN28) delivered as individual modified mRNAs via cationic
-  lipid complexation
+- Complete nucleoside modification (5-methylcytidine and pseudouridine) to evade RIG-I/PKR/TLR7/TLR8
+  innate immune sensors
+- ARCA cap analog co-transcriptional incorporation for translation initiation and
+  5′-end capping
+- Post-transcriptional Antarctic Phosphatase treatment to strip residual 5′-triphosphates
+  that activate RIG-I
+- Daily transfection schedule to compensate for rapid mRNA turnover (peak expression
+  at 12–18 hours post-delivery)
+- Low-oxygen culture (5% O₂) with human fibroblast feeders and bFGF supplementation
+  to sustain reprogramming competence
+- Five-factor cocktail (KLF4, c-MYC, OCT4, SOX2, LIN28) delivered as individual modified
+  mRNAs via cationic lipid complexation
 problem_structure:
-  objects: Human somatic cells (fibroblasts, keratinocytes) as starting population; synthetic modified
-    mRNA molecules encoding pluripotency transcription factors (KLF4, c-MYC, OCT4, SOX2, LIN28); cationic
-    lipid delivery vehicles; innate immune sensor proteins (RIG-I, PKR, TLR7/TLR8) as environmental constraints.
-  unknown: The minimum sustained intracellular concentration and duration of each reprogramming transcription
-    factor required to drive somatic cells past the epigenetic barrier to pluripotency, and the nucleoside
-    modification scheme that permits achieving it without triggering immune destruction.
-  constraints: No genomic integration permitted (rules out retro/lentiviral vectors). Exogenous ssRNA
-    inherently activates innate immune sensors unless chemically modified. Reprogramming requires 2–4
-    weeks of continuous factor expression, but mRNA half-life is hours. Each cell type has different epigenetic
-    starting states affecting reprogramming difficulty.
-  objective: Maximize the fraction of starting somatic cells that convert to induced pluripotent stem
-    cells (iPS efficiency) while maintaining zero integration risk and enabling directed differentiation
-    to clinically useful lineages.
-  regime: Multi-day repeated-dose regime (16–25 days of daily transfection) in primary human somatic cell
-    populations at low passage, under hypoxic culture (5% O₂), with transient (hours-scale) factor expression
-    requiring daily replenishment.
-  invariants: The pluripotency endpoint requires demethylation of the OCT4 locus, activation of endogenous
-    OCT4/SOX2/NANOG/hTERT, and capacity for tri-lineage differentiation—these are the same regardless
-    of delivery method. The innate immune sensor activation threshold for unmodified ssRNA is a fixed
-    biophysical property independent of the cargo sequence.
+  objects: Human somatic cells (fibroblasts, keratinocytes) as starting population;
+    synthetic modified mRNA molecules encoding pluripotency transcription factors
+    (KLF4, c-MYC, OCT4, SOX2, LIN28); cationic lipid delivery vehicles; innate immune
+    sensor proteins (RIG-I, PKR, TLR7/TLR8) as environmental constraints.
+  unknown: The minimum sustained intracellular concentration and duration of each
+    reprogramming transcription factor required to drive somatic cells past the epigenetic
+    barrier to pluripotency, and the nucleoside modification scheme that permits achieving
+    it without triggering immune destruction.
+  constraints: No genomic integration permitted (rules out retro/lentiviral vectors).
+    Exogenous ssRNA inherently activates innate immune sensors unless chemically modified.
+    Reprogramming requires 2–4 weeks of continuous factor expression, but mRNA half-life
+    is hours. Each cell type has different epigenetic starting states affecting reprogramming
+    difficulty.
+  objective: Maximize the fraction of starting somatic cells that convert to induced
+    pluripotent stem cells (iPS efficiency) while maintaining zero integration risk
+    and enabling directed differentiation to clinically useful lineages.
+  regime: Multi-day repeated-dose regime (16–25 days of daily transfection) in primary
+    human somatic cell populations at low passage, under hypoxic culture (5% O₂),
+    with transient (hours-scale) factor expression requiring daily replenishment.
+  invariants: The pluripotency endpoint requires demethylation of the OCT4 locus,
+    activation of endogenous OCT4/SOX2/NANOG/hTERT, and capacity for tri-lineage differentiation—these
+    are the same regardless of delivery method. The innate immune sensor activation
+    threshold for unmodified ssRNA is a fixed biophysical property independent of
+    the cargo sequence.
 failed_attempts:
 - approach: Retroviral and lentiviral vector-mediated delivery of Yamanaka factors
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Viral vectors integrate into the host genome, creating insertional mutagenesis risk that
-    disqualifies them from therapeutic use, and even under parallel conditions yielded only 0.04% iPS
-    efficiency in dH1f fibroblasts—36-fold lower than the modified-mRNA approach.
+  why_it_failed: Viral vectors integrate into the host genome, creating insertional
+    mutagenesis risk that disqualifies them from therapeutic use, and even under parallel
+    conditions yielded only 0.04% iPS efficiency in dH1f fibroblasts—36-fold lower
+    than the modified-mRNA approach.
   span: s:003
 - approach: Non-integrating DNA methods (transient plasmids, episomal vectors, adenoviruses)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These methods still carry residual risk of genomic recombination and showed low reprogramming
-    efficiency attributed to weak or inconstant expression of reprogramming factors over the multi-day
-    window required.
+  why_it_failed: These methods still carry residual risk of genomic recombination
+    and showed low reprogramming efficiency attributed to weak or inconstant expression
+    of reprogramming factors over the multi-day window required.
   span: s:004
 - approach: Direct protein transduction of reprogramming factors
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Protein delivery avoids nucleic acids entirely but requires laborious recombinant protein
-    generation and purification at scale, and the transient nature of protein delivery cannot sustain
-    factor levels over the weeks needed for reprogramming.
+  why_it_failed: Protein delivery avoids nucleic acids entirely but requires laborious
+    recombinant protein generation and purification at scale, and the transient nature
+    of protein delivery cannot sustain factor levels over the weeks needed for reprogramming.
   span: s:004
 - approach: Sendai virus-mediated RNA delivery
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Sendai virus demands stringent viral clearance steps and its RNA replicase is sensitive
-    to transgene sequence content, limiting generality across different factor combinations and cell types.
+  why_it_failed: Sendai virus demands stringent viral clearance steps and its RNA
+    replicase is sensitive to transgene sequence content, limiting generality across
+    different factor combinations and cell types.
   span: s:004
 - approach: Unmodified synthetic mRNA transfection (straightforward IVT product)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Unmodified ssRNA triggers high dose-dependent cytotoxicity via RIG-I, PKR, and TLR7/TLR8
-    activation that was not attributable to the lipid vehicle and worsened with repeated dosing, making
-    sustained daily transfection impossible.
+  why_it_failed: Unmodified ssRNA triggers high dose-dependent cytotoxicity via RIG-I,
+    PKR, and TLR7/TLR8 activation that was not attributable to the lipid vehicle and
+    worsened with repeated dosing, making sustained daily transfection impossible.
   span: s:007
 operator_interface:
   requires:
-  - A target molecular species whose native recognition pattern is known to a host defense sensor
-  - A delivery vehicle capable of repeated intracellular administration without additional toxicity
-  - A functional window (expression duration) shorter than the required sustained-effect window, necessitating
-    daily re-dosing
-  - A downstream biological or computational process that tolerates stochastic on/off switching of the
-    delivered factor between doses
+  - A target molecular species whose native recognition pattern is known to a host
+    defense sensor
+  - A delivery vehicle capable of repeated intracellular administration without additional
+    toxicity
+  - A functional window (expression duration) shorter than the required sustained-effect
+    window, necessitating daily re-dosing
+  - A downstream biological or computational process that tolerates stochastic on/off
+    switching of the delivered factor between doses
   produces:
-  - A sensor-invisible, fully translatable molecular payload that achieves sustained functional output
-    through repeated transient dosing
+  - A sensor-invisible, fully translatable molecular payload that achieves sustained
+    functional output through repeated transient dosing
   - Zero genomic integration or permanent genetic modification of the target system
   conflicts_with:
-  - Systems where a single missed dose causes irreversible failure (no redundancy in the transient window)
-  - Targets whose defense sensors recognize multiple independent molecular patterns not all simultaneously
-    modified
+  - Systems where a single missed dose causes irreversible failure (no redundancy
+    in the transient window)
+  - Targets whose defense sensors recognize multiple independent molecular patterns
+    not all simultaneously modified
   - Applications requiring permanent or heritable modification of the target system
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Apply a chemically modified functional payload that is structurally invisible to a host
-    detection-and-rejection system, delivering it repeatedly to maintain a target variable above a critical
-    threshold despite rapid payload turnover.
+  abstract_form: 'Apply a chemically modified functional payload that is structurally
+    invisible to a host detection-and-rejection system, delivering it repeatedly to
+    maintain a target variable above a critical threshold despite rapid payload turnover.
 
     '
-  before_state: 'A target system (cell, network, or process) that must be driven from one stable state
-    to another by sustained exposure to a functional agent, but where every known delivery method either
-    (a) permanently alters the target''s state space (irreversible integration) or (b) triggers a host
-    defense response that destroys the agent before it can act.
+  before_state: 'A target system (cell, network, or process) that must be driven from
+    one stable state to another by sustained exposure to a functional agent, but where
+    every known delivery method either (a) permanently alters the target''s state
+    space (irreversible integration) or (b) triggers a host defense response that
+    destroys the agent before it can act.
 
     '
-  obstacle: 'The host system''s innate defense sensors detect molecular patterns on the delivered agent
-    (e.g., specific terminal chemistries, unmodified nucleobase identities) and initiate a dose-dependent
-    rejection cascade—signal amplification via autocrine/paracrine feedback loops—that worsens with repeated
-    dosing, making sustained functional output impossible regardless of initial payload dose.
+  obstacle: 'The host system''s innate defense sensors detect molecular patterns on
+    the delivered agent (e.g., specific terminal chemistries, unmodified nucleobase
+    identities) and initiate a dose-dependent rejection cascade—signal amplification
+    via autocrine/paracrine feedback loops—that worsens with repeated dosing, making
+    sustained functional output impossible regardless of initial payload dose.
 
     '
-  transformation: 'Systematically replace each detectable molecular pattern on the payload with a structurally
-    analogous but sensor-silent variant (molecular mimicry at the recognition-interface level), while
-    preserving the payload''s functional output capability (translatability, catalytic activity, or binding
-    affinity). Combine with removal of residual detectable terminal chemistries (e.g., dephosphorylation
-    of exposed termini) to eliminate secondary sensor activation pathways. Deliver the modified payload
-    repeatedly at intervals shorter than its functional decay time to maintain target-variable concentration
-    above the activation threshold.
+  transformation: 'Systematically replace each detectable molecular pattern on the
+    payload with a structurally analogous but sensor-silent variant (molecular mimicry
+    at the recognition-interface level), while preserving the payload''s functional
+    output capability (translatability, catalytic activity, or binding affinity).
+    Combine with removal of residual detectable terminal chemistries (e.g., dephosphorylation
+    of exposed termini) to eliminate secondary sensor activation pathways. Deliver
+    the modified payload repeatedly at intervals shorter than its functional decay
+    time to maintain target-variable concentration above the activation threshold.
 
     '
-  invariant_exploited: 'The host defense system''s recognition function is a many-to-one mapping from
-    molecular structure to sensor activation: multiple distinct molecular structures map to the same "self"
-    (non-activated) output. By finding preimages of the "self" output that retain the payload''s functional
-    mapping, one can exploit this recognition degeneracy to achieve sensor evasion without functional
-    loss.
+  invariant_exploited: 'The host defense system''s recognition function is a many-to-one
+    mapping from molecular structure to sensor activation: multiple distinct molecular
+    structures map to the same "self" (non-activated) output. By finding preimages
+    of the "self" output that retain the payload''s functional mapping, one can exploit
+    this recognition degeneracy to achieve sensor evasion without functional loss.
 
     '
-  cost_paid: '(1) Attenuated—not eliminated—defense response: residual sensor activation remains detectable,
-    imposing a non-zero background stress on the target system. (2) Repeated-dosing overhead: the transient
-    nature of the payload necessitates daily administration over the full functional window (16–25+ cycles),
-    making the protocol labor-intensive and sensitive to missed doses. (3) Cell-type dependence: the threshold
-    for sustained reprogramming varies across target-system types, requiring empirical calibration of
-    dose, frequency, and auxiliary conditions per target.
+  cost_paid: '(1) Attenuated—not eliminated—defense response: residual sensor activation
+    remains detectable, imposing a non-zero background stress on the target system.
+    (2) Repeated-dosing overhead: the transient nature of the payload necessitates
+    daily administration over the full functional window (16–25+ cycles), making the
+    protocol labor-intensive and sensitive to missed doses. (3) Cell-type dependence:
+    the threshold for sustained reprogramming varies across target-system types, requiring
+    empirical calibration of dose, frequency, and auxiliary conditions per target.
 
     '
   preconditions:
-  - The host defense system's recognition patterns on the payload are characterized (which sensors detect
-    which molecular features)
-  - A sensor-silent molecular variant exists for each detectable pattern, and the variant preserves the
-    payload's functional output
-  - The payload's functional half-life within the target system is known and shorter than the re-dosing
-    interval
-  - The target process requires sustained factor levels above a threshold, and the threshold is achievable
-    within the per-dose expression window
-  - A non-toxic delivery vehicle exists for repeated administration to the target system
+  - The host defense system's recognition patterns on the payload are characterized
+    (which sensors detect which molecular features)
+  - A sensor-silent molecular variant exists for each detectable pattern, and the
+    variant preserves the payload's functional output
+  - The payload's functional half-life within the target system is known and shorter
+    than the re-dosing interval
+  - The target process requires sustained factor levels above a threshold, and the
+    threshold is achievable within the per-dose expression window
+  - A non-toxic delivery vehicle exists for repeated administration to the target
+    system
   failure_modes:
-  - If the host defense system recognizes additional molecular patterns not simultaneously modified, the
-    rejection cascade persists and functional output collapses
-  - If a single dose is missed and the functional window is shorter than the gap, the target variable
-    drops below threshold and the process stalls irreversibly
-  - If the target system's defense response has a positive-feedback amplification loop (autocrine/paracrine
-    signaling), even attenuated initial activation can escalate over repeated dosing cycles
-  - If the payload's functional output is required to be permanent or heritable, the transient-dosing
-    architecture is fundamentally incompatible with the goal
+  - If the host defense system recognizes additional molecular patterns not simultaneously
+    modified, the rejection cascade persists and functional output collapses
+  - If a single dose is missed and the functional window is shorter than the gap,
+    the target variable drops below threshold and the process stalls irreversibly
+  - If the target system's defense response has a positive-feedback amplification
+    loop (autocrine/paracrine signaling), even attenuated initial activation can escalate
+    over repeated dosing cycles
+  - If the payload's functional output is required to be permanent or heritable, the
+    transient-dosing architecture is fundamentally incompatible with the goal
 sources:
 - id: PMC-3656821
-  title: Highly Efficient Reprogramming to Pluripotency and Directed Differentiation of Human Cells with
-    Synthetic Modified mRNA
+  title: Highly Efficient Reprogramming to Pluripotency and Directed Differentiation
+    of Human Cells with Synthetic Modified mRNA
   url: https://doi.org/10.1016/j.stem.2010.08.012
 solves:
 - P-highly-efficient-reprogramming-to-pluripotency-and-direc
@@ -217,6 +236,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

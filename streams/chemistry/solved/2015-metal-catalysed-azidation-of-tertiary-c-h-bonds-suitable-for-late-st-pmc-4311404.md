@@ -12,16 +12,18 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6145b43da11f0480cdc9ef167ac1566dfbeb76237fbc49e726d69415cf27e262
-one_sentence_insight: An iron–pybox catalyst paired with a hypervalent iodine azide reagent converts unactivated
-  tertiary C–H bonds directly to alkyl azides at room temperature with high site selectivity.
-the_trick: The iron complex of a tridentate pybox ligand generates a tertiary alkyl radical by hydrogen-atom
-  abstraction from the weakest, most electron-rich C–H bond, then the radical recombines with an iron-bound
-  azide species rather than a free nitrene to form the C–N bond. The large N–Fe–N bite angle of the oxazoline-derived
-  pybox ligand is the critical structural feature that enables efficient activation of the hypervalent
-  iodine azide reagent under mild conditions.
-counterfactual: Without the iron catalyst, radical initiation by benzoyl peroxide at 80 °C gives poor
-  yields, distinct isomer ratios, and decomposition of complex substrates, confirming that the metal is
-  essential for both selectivity and mildness.
+one_sentence_insight: An iron–pybox catalyst paired with a hypervalent iodine azide
+  reagent converts unactivated tertiary C–H bonds directly to alkyl azides at room
+  temperature with high site selectivity.
+the_trick: The iron complex of a tridentate pybox ligand generates a tertiary alkyl
+  radical by hydrogen-atom abstraction from the weakest, most electron-rich C–H bond,
+  then the radical recombines with an iron-bound azide species rather than a free
+  nitrene to form the C–N bond. The large N–Fe–N bite angle of the oxazoline-derived
+  pybox ligand is the critical structural feature that enables efficient activation
+  of the hypervalent iodine azide reagent under mild conditions.
+counterfactual: Without the iron catalyst, radical initiation by benzoyl peroxide
+  at 80 °C gives poor yields, distinct isomer ratios, and decomposition of complex
+  substrates, confirming that the metal is essential for both selectivity and mildness.
 enabling_conditions:
 - Tridentate pybox ligand (L10/L11) with large N–Fe–N bite angle on iron
 - Hypervalent iodine azide reagent as azide source and oxidant
@@ -29,124 +31,140 @@ enabling_conditions:
 - Substrate as limiting reagent (no excess required)
 - Radical-mechanism pathway (confirmed by TEMPO/BHT inhibition and KIE)
 problem_structure:
-  objects: Unactivated aliphatic C–H bonds on complex drug-like scaffolds, a hypervalent iodine azide
-    reagent, and an iron–pybox catalyst complex.
-  unknown: The selective C–N bond-forming pathway that converts a specific tertiary C–H bond to a C–N₃
-    bond under mild conditions with high site selectivity.
-  constraints: Substrate must be used as limiting reagent; reaction must proceed at room temperature;
-    no directing groups allowed; multiple sensitive functional groups (epoxides, aziridines, ketones)
-    must be tolerated; selectivity must favor tertiary over secondary and primary C–H bonds.
-  objective: Maximize yield and site selectivity for tertiary C–H azidation while maintaining functional-group
-    tolerance on complex scaffolds.
-  regime: Mild-condition organic synthesis regime (23 °C, ambient pressure) on complex polyfunctional
-    molecules; selectivity governed by C–H bond dissociation energy and electron density rather than steric
-    or electronic directing effects.
-  invariants: C–H bond strength and electron density determine site selectivity (tertiary > secondary
-    > primary); stereochemical outcome at the azide-bearing carbon is independent of reactant configuration,
-    converging diastereomeric starting materials to a single major azide product.
+  objects: Unactivated aliphatic C–H bonds on complex drug-like scaffolds, a hypervalent
+    iodine azide reagent, and an iron–pybox catalyst complex.
+  unknown: The selective C–N bond-forming pathway that converts a specific tertiary
+    C–H bond to a C–N₃ bond under mild conditions with high site selectivity.
+  constraints: Substrate must be used as limiting reagent; reaction must proceed at
+    room temperature; no directing groups allowed; multiple sensitive functional groups
+    (epoxides, aziridines, ketones) must be tolerated; selectivity must favor tertiary
+    over secondary and primary C–H bonds.
+  objective: Maximize yield and site selectivity for tertiary C–H azidation while
+    maintaining functional-group tolerance on complex scaffolds.
+  regime: Mild-condition organic synthesis regime (23 °C, ambient pressure) on complex
+    polyfunctional molecules; selectivity governed by C–H bond dissociation energy
+    and electron density rather than steric or electronic directing effects.
+  invariants: C–H bond strength and electron density determine site selectivity (tertiary
+    > secondary > primary); stereochemical outcome at the azide-bearing carbon is
+    independent of reactant configuration, converging diastereomeric starting materials
+    to a single major azide product.
 failed_attempts:
 - approach: Hypervalent iodine azide reagent alone (thermal or radical-initiated)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The reagent is thermally stable up to 130 °C and published reactions were limited to
-    simple hydrocarbons used in excess or to activated C–H bonds at high temperatures with radical initiators,
-    failing on complex substrates under mild conditions.
+  why_it_failed: The reagent is thermally stable up to 130 °C and published reactions
+    were limited to simple hydrocarbons used in excess or to activated C–H bonds at
+    high temperatures with radical initiators, failing on complex substrates under
+    mild conditions.
   span: s:003
-- approach: Iron and manganese porphyrins with sodium azide and iodosobenzene or t-BuOOH as oxidants
+- approach: Iron and manganese porphyrins with sodium azide and iodosobenzene or t-BuOOH
+    as oxidants
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These catalyst systems were reported but limited in scope, unable to achieve selective
-    tertiary C–H azidation on complex drug-like scaffolds.
+  why_it_failed: These catalyst systems were reported but limited in scope, unable
+    to achieve selective tertiary C–H azidation on complex drug-like scaffolds.
   span: s:003
-- approach: Various metal complexes including metal-porphyrins screened with cis-decalin as limiting reagent
-    at 23 °C
+- approach: Various metal complexes including metal-porphyrins screened with cis-decalin
+    as limiting reagent at 23 °C
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Only iron complexes gave measurable azide yield, and even then below 5%, indicating that
-    standard metal-porphyrin catalysts lack the reactivity needed for mild C–H azidation.
+  why_it_failed: Only iron complexes gave measurable azide yield, and even then below
+    5%, indicating that standard metal-porphyrin catalysts lack the reactivity needed
+    for mild C–H azidation.
   span: s:004
-- approach: Fe(OAc)₂ combined with bi-, tri-, and tetradentate nitrogen ligands (L1–L5) including hydroxylation
-    catalysts
+- approach: Fe(OAc)₂ combined with bi-, tri-, and tetradentate nitrogen ligands (L1–L5)
+    including hydroxylation catalysts
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These combinations gave only 3–11% yield of product 3a, demonstrating that ligands optimized
-    for hydroxylation lack the bite angle and electronic properties needed for efficient azide transfer.
+  why_it_failed: These combinations gave only 3–11% yield of product 3a, demonstrating
+    that ligands optimized for hydroxylation lack the bite angle and electronic properties
+    needed for efficient azide transfer.
   span: s:004
 - approach: Benzoyl peroxide-initiated radical azidation at 80 °C
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Peroxide-initiated radical reactions at 80 °C gave poor yields, distinct isomer ratios,
-    and decomposition of complex substrates like the gibberellic acid derivative, confirming a fundamentally
-    different and inferior C–N bond-forming pathway.
+  why_it_failed: Peroxide-initiated radical reactions at 80 °C gave poor yields, distinct
+    isomer ratios, and decomposition of complex substrates like the gibberellic acid
+    derivative, confirming a fundamentally different and inferior C–N bond-forming
+    pathway.
   span: s:010
 operator_interface:
   requires:
-  - A substrate bearing at least one tertiary or benzylic C–H bond with accessible bond-dissociation energy
-    below a threshold
-  - A metal center with a tridentate or larger-bite-angle ligand capable of coordinating a hypervalent
-    oxidant to generate a selective radical-abstraction species
-  - A radical-transfer reagent (e.g., N-transfer agent) that can recombine with the metal-bound intermediate
-  - Mild reaction conditions (ambient temperature) to avoid competing thermal radical pathways
+  - A substrate bearing at least one tertiary or benzylic C–H bond with accessible
+    bond-dissociation energy below a threshold
+  - A metal center with a tridentate or larger-bite-angle ligand capable of coordinating
+    a hypervalent oxidant to generate a selective radical-abstraction species
+  - A radical-transfer reagent (e.g., N-transfer agent) that can recombine with the
+    metal-bound intermediate
+  - Mild reaction conditions (ambient temperature) to avoid competing thermal radical
+    pathways
   produces:
-  - A site-selective C–N bond at the most electron-rich, weakest tertiary C–H position with loss of configuration
-    at the reactive carbon
+  - A site-selective C–N bond at the most electron-rich, weakest tertiary C–H position
+    with loss of configuration at the reactive carbon
   - A versatile downstream handle (reducible to primary amine, cyclizable, cycloaddition-competent)
   conflicts_with:
   - Substrates lacking tertiary or benzylic C–H bonds (only primary/secondary available)
   - Reactions requiring retention of stereochemistry at the functionalized carbon
-  - Substrates with multiple electronically and sterically equivalent tertiary C–H sites where selectivity
-    cannot discriminate
+  - Substrates with multiple electronically and sterically equivalent tertiary C–H
+    sites where selectivity cannot discriminate
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A catalyst-bound reactive intermediate selectively abstracts the weakest, most electron-rich
-    bond from a polyfunctional substrate at a specific site, then recombines with a complementary fragment
-    to install a new functional group—achieving site-selective transformation without pre-existing directing
-    groups or protecting-group strategies.
+  abstract_form: 'A catalyst-bound reactive intermediate selectively abstracts the
+    weakest, most electron-rich bond from a polyfunctional substrate at a specific
+    site, then recombines with a complementary fragment to install a new functional
+    group—achieving site-selective transformation without pre-existing directing groups
+    or protecting-group strategies.
 
     '
-  before_state: 'A polyfunctional molecular scaffold bearing multiple C–H bonds of varying strength and
-    electron density, with no pre-installed reactive handle at the desired transformation site.
+  before_state: 'A polyfunctional molecular scaffold bearing multiple C–H bonds of
+    varying strength and electron density, with no pre-installed reactive handle at
+    the desired transformation site.
 
     '
-  obstacle: 'No known catalyst can selectively activate an unactivated tertiary C–H bond under mild conditions
-    in a complex molecule without directing groups, excess substrate, or harsh radical-initiation conditions
-    that destroy sensitive functionality.
+  obstacle: 'No known catalyst can selectively activate an unactivated tertiary C–H
+    bond under mild conditions in a complex molecule without directing groups, excess
+    substrate, or harsh radical-initiation conditions that destroy sensitive functionality.
 
     '
-  transformation: 'A metal–ligand complex coordinates a hypervalent oxidant to form a selective radical-abstraction
-    species; this species cleaves the weakest, most electron-rich C–H bond (turnover-limiting, KIE ≈ 5)
-    to generate a localized radical intermediate, which then recombines with a metal-bound heteroatom
-    fragment to form the new C–heteroatom bond with loss of stereochemical information at the reactive
-    center.
+  transformation: 'A metal–ligand complex coordinates a hypervalent oxidant to form
+    a selective radical-abstraction species; this species cleaves the weakest, most
+    electron-rich C–H bond (turnover-limiting, KIE ≈ 5) to generate a localized radical
+    intermediate, which then recombines with a metal-bound heteroatom fragment to
+    form the new C–heteroatom bond with loss of stereochemical information at the
+    reactive center.
 
     '
-  invariant_exploited: 'Monotonic relationship between C–H bond dissociation energy and electron density:
-    tertiary > secondary > primary, and within a class, more electron-rich > more electron-poor. The catalyst''s
-    steric environment (bite angle) gates access to only the most accessible weak bond, creating a kinetic
-    selectivity window that mirrors thermodynamic bond-strength ordering.
+  invariant_exploited: 'Monotonic relationship between C–H bond dissociation energy
+    and electron density: tertiary > secondary > primary, and within a class, more
+    electron-rich > more electron-poor. The catalyst''s steric environment (bite angle)
+    gates access to only the most accessible weak bond, creating a kinetic selectivity
+    window that mirrors thermodynamic bond-strength ordering.
 
     '
-  cost_paid: 'Complete loss of stereochemical configuration at the functionalized carbon (radical intermediate
-    is planar); restriction to substrates possessing at least one tertiary or benzylic C–H bond; catalyst
-    turnover limited by the rate of C–H abstraction (KIE-gated); radical-quencher sensitivity (complete
-    inhibition by TEMPO/BHT confirms radical chain character).
+  cost_paid: 'Complete loss of stereochemical configuration at the functionalized
+    carbon (radical intermediate is planar); restriction to substrates possessing
+    at least one tertiary or benzylic C–H bond; catalyst turnover limited by the rate
+    of C–H abstraction (KIE-gated); radical-quencher sensitivity (complete inhibition
+    by TEMPO/BHT confirms radical chain character).
 
     '
   preconditions:
-  - Substrate must contain at least one tertiary or benzylic C–H bond with bond-dissociation energy below
-    the abstraction threshold of the metal–oxidant species
-  - Reaction must proceed under mild (ambient) conditions to avoid competing unselective thermal radical
-    pathways
-  - Catalyst ligand must provide a sufficiently large bite angle to enable productive coordination of
-    the hypervalent oxidant
+  - Substrate must contain at least one tertiary or benzylic C–H bond with bond-dissociation
+    energy below the abstraction threshold of the metal–oxidant species
+  - Reaction must proceed under mild (ambient) conditions to avoid competing unselective
+    thermal radical pathways
+  - Catalyst ligand must provide a sufficiently large bite angle to enable productive
+    coordination of the hypervalent oxidant
   - No strong radical quenchers may be present in the reaction mixture
   failure_modes:
-  - Substrates with only primary or secondary C–H bonds yield negligible product (bond too strong for
-    selective abstraction)
-  - Substrates with multiple electronically equivalent tertiary C–H sites show poor site selectivity
-  - Stereochemical integrity at the reactive carbon cannot be preserved (radical intermediate erases configuration)
-  - Radical initiators at elevated temperature produce different isomer ratios and decompose sensitive
-    scaffolds, confirming a distinct non-catalytic pathway
+  - Substrates with only primary or secondary C–H bonds yield negligible product (bond
+    too strong for selective abstraction)
+  - Substrates with multiple electronically equivalent tertiary C–H sites show poor
+    site selectivity
+  - Stereochemical integrity at the reactive carbon cannot be preserved (radical intermediate
+    erases configuration)
+  - Radical initiators at elevated temperature produce different isomer ratios and
+    decompose sensitive scaffolds, confirming a distinct non-catalytic pathway
   - Radical-quenching additives (TEMPO, BHT) completely shut down the reaction
 sources:
 - id: PMC-4311404
@@ -193,6 +211,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

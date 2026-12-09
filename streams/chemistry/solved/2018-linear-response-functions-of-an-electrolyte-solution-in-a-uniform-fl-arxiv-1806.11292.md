@@ -12,147 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 7ac052e407589a21286c19f54f3127b105d71344cc63680c4b4b888f5cd7cf2e
-one_sentence_insight: A uniform flow breaks radial symmetry of Debye-Hückel screening, leaving a moving
-  charge under-screened downstream and over-screened upstream, inducing long-range dipolar fields.
-the_trick: Linearizing the full seven-field electro-hydrodynamic system around the homogeneous base state
-  causes the coupled PDEs to split into three completely independent subsystems—hydrodynamic, number-density,
-  and electric—because cross-coupling terms vanish at first order. The electric subsystem then acquires
-  a single convective term u₀·∇c₁ that breaks isotropy without reintroducing full nonlinear coupling,
+one_sentence_insight: A uniform flow breaks radial symmetry of Debye-Hückel screening,
+  leaving a moving charge under-screened downstream and over-screened upstream, inducing
+  long-range dipolar fields.
+the_trick: Linearizing the full seven-field electro-hydrodynamic system around the
+  homogeneous base state causes the coupled PDEs to split into three completely independent
+  subsystems—hydrodynamic, number-density, and electric—because cross-coupling terms
+  vanish at first order. The electric subsystem then acquires a single convective
+  term u₀·∇c₁ that breaks isotropy without reintroducing full nonlinear coupling,
   yielding a modified Helmholtz equation solvable in closed form.
-counterfactual: Without the uniform flow (u₀ = 0), the electric response collapses back to spherically
-  symmetric Debye-Hückel screening with no directional asymmetry, no induced far-field dipolar distortion,
-  and no net electric current. Without the linearization trick, the full nonlinear coupling between hydrodynamics
-  and electrostatics remains analytically intractable.
+counterfactual: Without the uniform flow (u₀ = 0), the electric response collapses
+  back to spherically symmetric Debye-Hückel screening with no directional asymmetry,
+  no induced far-field dipolar distortion, and no net electric current. Without the
+  linearization trick, the full nonlinear coupling between hydrodynamics and electrostatics
+  remains analytically intractable.
 enabling_conditions:
-- Perturbations are small enough that quadratic terms in the expansion around the homogeneous base state
-  are negligible (linear response regime).
-- Ideal-gas (van 't Hoff) pressure for ionic species, excluding steric effects and beyond-mean-field electrostatic
-  fluctuations.
+- Perturbations are small enough that quadratic terms in the expansion around the
+  homogeneous base state are negligible (linear response regime).
+- Ideal-gas (van 't Hoff) pressure for ionic species, excluding steric effects and
+  beyond-mean-field electrostatic fluctuations.
 - Point-like ions with identical friction coefficients for cations and anions.
-- Uniform far-field flow velocity u₀ that is constant in space and time, providing a well-defined base
-  state.
+- Uniform far-field flow velocity u₀ that is constant in space and time, providing
+  a well-defined base state.
 - No chemical reactions or ionic source/sink terms in the continuity equations.
 problem_structure:
-  objects: Seven continuum fields—pressure, velocity, number density, number current, electrostatic potential,
-    charge density, and electric current—defined in 3D space, coupled through Stokes, Poisson, force-balance,
-    and continuity equations.
-  unknown: Closed-form linear response functions mapping three external sources (force density F, chemical
-    potential gradient ∇μ, charge density q) to all seven field perturbations.
-  constraints: Incompressibility of the fluid, local electroneutrality at the base state, linearization
-    validity (perturbations small relative to homogeneous background), and absence of boundary or surface
-    effects.
-  objective: Derive explicit analytical expressions for all seven linear response functions in both Fourier
-    and real space, generalizing Debye-Hückel theory to include flow-induced asymmetry.
-  regime: Steady-state, far-field, weak-perturbation regime with uniform background flow; linear response
-    in external sources; no steric or strong-coupling effects.
-  invariants: Homogeneous base state values (c = ψ = J = j = 0, n = P = 1, u = u₀) are preserved; total
-    charge neutrality of the bulk; the decoupling of hydrodynamic and electric sectors at linear order.
+  objects: Seven continuum fields—pressure, velocity, number density, number current,
+    electrostatic potential, charge density, and electric current—defined in 3D space,
+    coupled through Stokes, Poisson, force-balance, and continuity equations.
+  unknown: Closed-form linear response functions mapping three external sources (force
+    density F, chemical potential gradient ∇μ, charge density q) to all seven field
+    perturbations.
+  constraints: Incompressibility of the fluid, local electroneutrality at the base
+    state, linearization validity (perturbations small relative to homogeneous background),
+    and absence of boundary or surface effects.
+  objective: Derive explicit analytical expressions for all seven linear response
+    functions in both Fourier and real space, generalizing Debye-Hückel theory to
+    include flow-induced asymmetry.
+  regime: Steady-state, far-field, weak-perturbation regime with uniform background
+    flow; linear response in external sources; no steric or strong-coupling effects.
+  invariants: Homogeneous base state values (c = ψ = J = j = 0, n = P = 1, u = u₀)
+    are preserved; total charge neutrality of the bulk; the decoupling of hydrodynamic
+    and electric sectors at linear order.
 failed_attempts:
-- approach: Quiescent-fluid linear response theory treating hydrodynamics and electrostatics independently
-    via Oseen tensor and Debye-Hückel potential
+- approach: Quiescent-fluid linear response theory treating hydrodynamics and electrostatics
+    independently via Oseen tensor and Debye-Hückel potential
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: In a quiescent electrolyte the charge-density perturbation is spherically symmetric and
-    the velocity field decouples entirely from electrostatics, but once a uniform flow is introduced the
-    convective terms break radial symmetry, making the charge density and potential directionally dependent
-    and inseparable from the flow direction.
+  why_it_failed: In a quiescent electrolyte the charge-density perturbation is spherically
+    symmetric and the velocity field decouples entirely from electrostatics, but once
+    a uniform flow is introduced the convective terms break radial symmetry, making
+    the charge density and potential directionally dependent and inseparable from
+    the flow direction.
   span: s:006
-- approach: Frameworks that neglected hydrodynamic coupling or could not handle the advection-diffusion
-    structure introduced by flow
+- approach: Frameworks that neglected hydrodynamic coupling or could not handle the
+    advection-diffusion structure introduced by flow
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior frameworks either omitted hydrodynamic coupling entirely or lacked the mathematical
-    machinery to handle the advection-diffusion structure introduced by the uniform flow, leaving the
-    linear response in a moving frame analytically inaccessible.
+  why_it_failed: Prior frameworks either omitted hydrodynamic coupling entirely or
+    lacked the mathematical machinery to handle the advection-diffusion structure
+    introduced by the uniform flow, leaving the linear response in a moving frame
+    analytically inaccessible.
   span: s:007
-- approach: Direct solution of the full nonlinear coupled electro-hydrodynamic system with uniform flow
+- approach: Direct solution of the full nonlinear coupled electro-hydrodynamic system
+    with uniform flow
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The charge-density term c∇ψ in the Stokes equation couples hydrodynamics and electrostatics,
-    and with a uniform flow the convective terms break radial symmetry, so the seven coupled nonlinear
-    PDEs cannot be solved in closed form without first linearizing around the homogeneous base state to
-    achieve decoupling.
+  why_it_failed: The charge-density term c∇ψ in the Stokes equation couples hydrodynamics
+    and electrostatics, and with a uniform flow the convective terms break radial
+    symmetry, so the seven coupled nonlinear PDEs cannot be solved in closed form
+    without first linearizing around the homogeneous base state to achieve decoupling.
   span: s:020
 operator_interface:
   requires:
-  - A homogeneous base state with spatially uniform unperturbed fields (zeroth-order fields constant or
-    uniform-flow)
-  - Perturbations small enough that quadratic and higher-order terms in the expansion are negligible (linear
-    regime)
-  - A single uniform background flow vector that breaks isotropy but preserves translational invariance
-    of the base state
-  - Point-like or mean-field species with identical or known friction coefficients (no steric or strong-coupling
-    effects)
+  - A homogeneous base state with spatially uniform unperturbed fields (zeroth-order
+    fields constant or uniform-flow)
+  - Perturbations small enough that quadratic and higher-order terms in the expansion
+    are negligible (linear regime)
+  - A single uniform background flow vector that breaks isotropy but preserves translational
+    invariance of the base state
+  - Point-like or mean-field species with identical or known friction coefficients
+    (no steric or strong-coupling effects)
   produces:
-  - Closed-form analytical response functions (Green's functions) for all coupled fields in Fourier or
-    real space
-  - Directionally asymmetric screening kernels parameterized by flow speed, reducing to isotropic kernels
-    at zero flow
-  - Decoupled subsystem solutions (hydrodynamic, diffusive, electric) that can be recombined for any external
-    source configuration
+  - Closed-form analytical response functions (Green's functions) for all coupled
+    fields in Fourier or real space
+  - Directionally asymmetric screening kernels parameterized by flow speed, reducing
+    to isotropic kernels at zero flow
+  - Decoupled subsystem solutions (hydrodynamic, diffusive, electric) that can be
+    recombined for any external source configuration
   conflicts_with:
   - Strong electrostatic coupling or high surface potentials where linearization fails
-  - Spatially varying or turbulent base flows that break translational invariance of the homogeneous state
-  - Systems with steric effects, finite ion size, or chemical reactions that violate the ideal-gas / no-source
-    assumptions
+  - Spatially varying or turbulent base flows that break translational invariance
+    of the homogeneous state
+  - Systems with steric effects, finite ion size, or chemical reactions that violate
+    the ideal-gas / no-source assumptions
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A coupled multi-field PDE system linearized around a uniform-flow base state decomposes
-    into independent subsystems via field-separation, and a subsequent change to a co-moving frame converts
-    the time-dependent problem into a steady-state advection-diffusion problem whose anisotropic Green''s
-    function is obtained by solving a modified Helmholtz equation with a directional first-order term.
+  abstract_form: 'A coupled multi-field PDE system linearized around a uniform-flow
+    base state decomposes into independent subsystems via field-separation, and a
+    subsequent change to a co-moving frame converts the time-dependent problem into
+    a steady-state advection-diffusion problem whose anisotropic Green''s function
+    is obtained by solving a modified Helmholtz equation with a directional first-order
+    term.
 
     '
-  before_state: 'A system of N coupled nonlinear PDEs governing N fields, where a subset of fields is
-    advected by a uniform background flow, creating cross-coupling terms (advection of perturbed quantities
-    by the base flow) that break the isotropic symmetry of the zero-flow kernel and prevent closed-form
-    solution.
+  before_state: 'A system of N coupled nonlinear PDEs governing N fields, where a
+    subset of fields is advected by a uniform background flow, creating cross-coupling
+    terms (advection of perturbed quantities by the base flow) that break the isotropic
+    symmetry of the zero-flow kernel and prevent closed-form solution.
 
     '
-  obstacle: 'The convective term u_0 · ∇(perturbed field) couples the advected sector to the remaining
-    sectors and destroys the radial symmetry of the isotropic Green''s function, making the standard spherically
-    symmetric kernel inapplicable and the full coupled system analytically intractable without exploiting
-    structural decoupling.
+  obstacle: 'The convective term u_0 · ∇(perturbed field) couples the advected sector
+    to the remaining sectors and destroys the radial symmetry of the isotropic Green''s
+    function, making the standard spherically symmetric kernel inapplicable and the
+    full coupled system analytically intractable without exploiting structural decoupling.
 
     '
-  transformation: '(1) Expand each field as base + first-order perturbation and retain only linear terms,
-    exploiting the block-triangular structure of the linearized Jacobian to decouple the N-field system
-    into independent subsystems. (2) Transform to a frame co-moving with the uniform flow to eliminate
-    time dependence. (3) Solve each decoupled subsystem in Fourier space, where the advection term becomes
-    a simple multiplicative factor, yielding anisotropic (direction-dependent) Green''s functions that
-    reduce to the isotropic kernel when the flow vanishes.
+  transformation: '(1) Expand each field as base + first-order perturbation and retain
+    only linear terms, exploiting the block-triangular structure of the linearized
+    Jacobian to decouple the N-field system into independent subsystems. (2) Transform
+    to a frame co-moving with the uniform flow to eliminate time dependence. (3) Solve
+    each decoupled subsystem in Fourier space, where the advection term becomes a
+    simple multiplicative factor, yielding anisotropic (direction-dependent) Green''s
+    functions that reduce to the isotropic kernel when the flow vanishes.
 
     '
-  invariant_exploited: 'Translational invariance of the homogeneous base state (all zeroth-order fields
-    are spatially constant or uniform-flow) ensures that Fourier modes decouple, and the block-triangular
-    structure of the linearized operator matrix guarantees that certain field sectors do not feed back
-    into others at linear order, enabling exact subsystem decomposition.
+  invariant_exploited: 'Translational invariance of the homogeneous base state (all
+    zeroth-order fields are spatially constant or uniform-flow) ensures that Fourier
+    modes decouple, and the block-triangular structure of the linearized operator
+    matrix guarantees that certain field sectors do not feed back into others at linear
+    order, enabling exact subsystem decomposition.
 
     '
-  cost_paid: 'Linearization restricts validity to weak-perturbation regime; the co-moving frame transformation
-    is exact but only for a single uniform flow vector (no shear or turbulence); the ideal-gas / mean-field
-    assumption excludes steric and correlation effects; solutions are valid only in the far-field regime
-    away from source boundaries.
+  cost_paid: 'Linearization restricts validity to weak-perturbation regime; the co-moving
+    frame transformation is exact but only for a single uniform flow vector (no shear
+    or turbulence); the ideal-gas / mean-field assumption excludes steric and correlation
+    effects; solutions are valid only in the far-field regime away from source boundaries.
 
     '
   preconditions:
-  - Base state is spatially homogeneous (or uniform-flow) so that translational invariance holds and Fourier
-    decomposition is valid
-  - All perturbations are first-order small, ensuring the linearized Jacobian accurately represents the
-    system
-  - The linearized operator matrix has a block-triangular or block-diagonal structure allowing subsystem
-    decoupling
-  - Species are point-like with known friction coefficients (mean-field, no strong coupling)
+  - Base state is spatially homogeneous (or uniform-flow) so that translational invariance
+    holds and Fourier decomposition is valid
+  - All perturbations are first-order small, ensuring the linearized Jacobian accurately
+    represents the system
+  - The linearized operator matrix has a block-triangular or block-diagonal structure
+    allowing subsystem decoupling
+  - Species are point-like with known friction coefficients (mean-field, no strong
+    coupling)
   failure_modes:
-  - Strong coupling or high perturbation amplitude invalidates the linearization, requiring full nonlinear
-    solution
-  - Spatially varying or turbulent base flow breaks translational invariance, preventing Fourier decoupling
-  - Steric effects, finite ion size, or chemical reactions violate the ideal-gas / no-source assumptions
-    underlying the decoupling structure
-  - Multiple non-collinear flow vectors or rotating flows introduce additional coupling that the simple
-    three-block decomposition cannot resolve
+  - Strong coupling or high perturbation amplitude invalidates the linearization,
+    requiring full nonlinear solution
+  - Spatially varying or turbulent base flow breaks translational invariance, preventing
+    Fourier decoupling
+  - Steric effects, finite ion size, or chemical reactions violate the ideal-gas /
+    no-source assumptions underlying the decoupling structure
+  - Multiple non-collinear flow vectors or rotating flows introduce additional coupling
+    that the simple three-block decomposition cannot resolve
 sources:
 - id: ARXIV-1806.11292
   title: Linear response functions of an electrolyte solution in a uniform flow
@@ -198,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

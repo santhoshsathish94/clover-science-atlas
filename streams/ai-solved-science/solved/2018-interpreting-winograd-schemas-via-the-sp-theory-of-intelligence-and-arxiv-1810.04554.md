@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1810.04554
 kind: solved_problem
-title: Interpreting Winograd Schemas Via the SP Theory of Intelligence and Its Realisation in the SP Computer
-  Model
+title: Interpreting Winograd Schemas Via the SP Theory of Intelligence and Its Realisation
+  in the SP Computer Model
 year: 2018
 streams:
 - ai-solved-science
@@ -13,133 +13,153 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 402ff70771e2b28f9305de74ca53aa212172a201bf44d3c475fbc065aad8c48b
-one_sentence_insight: The SP System resolves Winograd Schema pronoun ambiguity by detecting discontinuous
-  associations among linguistic features through a unified pattern representation that treats syntax and
-  semantics identically.
-the_trick: The SP Computer Model represents all knowledge—both syntactic and semantic—as uniform information
-  patterns, then aligns a New SP-pattern (the ambiguous sentence) against a set of Old SP-patterns (supplied
-  knowledge structures) via SP-multiple-alignments. The referent of the pronoun is whichever candidate
-  yields the strongest, most coherent pattern of discontinuous feature co-occurrences, requiring no separate
-  grammar parser or world-knowledge engine.
-counterfactual: Without a unified information representation that treats syntax and semantics identically,
-  a system would need separate grammar parsers and world-knowledge engines, making seamless integration
-  impossible and leaving pronoun disambiguation dependent on brittle, domain-specific heuristics.
+one_sentence_insight: The SP System resolves Winograd Schema pronoun ambiguity by
+  detecting discontinuous associations among linguistic features through a unified
+  pattern representation that treats syntax and semantics identically.
+the_trick: The SP Computer Model represents all knowledge—both syntactic and semantic—as
+  uniform information patterns, then aligns a New SP-pattern (the ambiguous sentence)
+  against a set of Old SP-patterns (supplied knowledge structures) via SP-multiple-alignments.
+  The referent of the pronoun is whichever candidate yields the strongest, most coherent
+  pattern of discontinuous feature co-occurrences, requiring no separate grammar parser
+  or world-knowledge engine.
+counterfactual: Without a unified information representation that treats syntax and
+  semantics identically, a system would need separate grammar parsers and world-knowledge
+  engines, making seamless integration impossible and leaving pronoun disambiguation
+  dependent on brittle, domain-specific heuristics.
 enabling_conditions:
 - All syntactic and semantic knowledge supplied ready-made as Old SP-patterns
 - Unified information representation with no formal syntax/semantics distinction
 - SP-multiple-alignments mechanism capable of capturing discontinuous associations
 - System requires no modification from its original architecture to handle WS interpretation
 problem_structure:
-  objects: SP-patterns (information patterns encoding syntactic and semantic knowledge), linguistic feature
-    vectors, candidate referents, and pronoun cue vectors derived from sentence context.
-  unknown: The correct referent of an ambiguous pronoun in a Winograd Schema sentence, determined by which
-    candidate maximizes pattern-of-associations coherence.
-  constraints: Knowledge must be supplied externally as Old SP-patterns; no unsupervised learning is applied
-    at interpretation time; the system must operate without any architecture modification; syntax and
-    semantics are treated identically with no formal distinction.
-  objective: Identify the candidate referent that yields the strongest, most coherent pattern of discontinuous
-    associations among linguistic features when aligned against the ambiguous sentence pattern.
-  regime: Small-scale demonstration regime with supplied knowledge; three specific WSIs demonstrated;
-    unsupervised learning capabilities not yet sufficient for independent knowledge acquisition at scale.
-  invariants: The unified pattern representation remains invariant across syntactic and semantic knowledge
-    types; the SP-multiple-alignments mechanism is unchanged from its original design; interpretations
-    align with human judgment.
+  objects: SP-patterns (information patterns encoding syntactic and semantic knowledge),
+    linguistic feature vectors, candidate referents, and pronoun cue vectors derived
+    from sentence context.
+  unknown: The correct referent of an ambiguous pronoun in a Winograd Schema sentence,
+    determined by which candidate maximizes pattern-of-associations coherence.
+  constraints: Knowledge must be supplied externally as Old SP-patterns; no unsupervised
+    learning is applied at interpretation time; the system must operate without any
+    architecture modification; syntax and semantics are treated identically with no
+    formal distinction.
+  objective: Identify the candidate referent that yields the strongest, most coherent
+    pattern of discontinuous associations among linguistic features when aligned against
+    the ambiguous sentence pattern.
+  regime: Small-scale demonstration regime with supplied knowledge; three specific
+    WSIs demonstrated; unsupervised learning capabilities not yet sufficient for independent
+    knowledge acquisition at scale.
+  invariants: The unified pattern representation remains invariant across syntactic
+    and semantic knowledge types; the SP-multiple-alignments mechanism is unchanged
+    from its original design; interpretations align with human judgment.
 failed_attempts:
-- approach: Cheap tricks or heuristics such as resolving "pregnant" vs. "carcinogenic" by selectional
-    restrictions alone
+- approach: Cheap tricks or heuristics such as resolving "pregnant" vs. "carcinogenic"
+    by selectional restrictions alone
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches can be learned by sampling a corpus and do not demonstrate genuine understanding;
-    they sidestep real reasoning and were explicitly warned against by Levesque as avoiding the core challenge.
+  why_it_failed: These approaches can be learned by sampling a corpus and do not demonstrate
+    genuine understanding; they sidestep real reasoning and were explicitly warned
+    against by Levesque as avoiding the core challenge.
   span: s:012
-- approach: Machine learning and statistical resolvers like the Combined Resolver (Stanford resolver +
-    Baseline Ranker)
+- approach: Machine learning and statistical resolvers like the Combined Resolver
+    (Stanford resolver + Baseline Ranker)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: While significantly outperforming prior state-of-the-art, these statistical approaches
-    still had a lot of room for improvement and lacked a unified framework integrating syntactic and semantic
-    knowledge seamlessly.
+  why_it_failed: While significantly outperforming prior state-of-the-art, these statistical
+    approaches still had a lot of room for improvement and lacked a unified framework
+    integrating syntactic and semantic knowledge seamlessly.
   span: s:029
 - approach: Knowledge-hunting methods that query search engines for text snippets
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods compare well with AI alternatives but are not as good as a person, lacking
-    the integrated pattern-based reasoning needed for robust commonsense disambiguation.
+  why_it_failed: These methods compare well with AI alternatives but are not as good
+    as a person, lacking the integrated pattern-based reasoning needed for robust
+    commonsense disambiguation.
   span: s:033
 - approach: First official WSC competition at IJCAI-16
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The competition achieved only 58% correct, below the threshold for awarding prizes, demonstrating
-    that existing approaches could not reliably integrate commonsense knowledge about space, time, physical
-    reasoning, emotions, and social constructs.
+  why_it_failed: The competition achieved only 58% correct, below the threshold for
+    awarding prizes, demonstrating that existing approaches could not reliably integrate
+    commonsense knowledge about space, time, physical reasoning, emotions, and social
+    constructs.
   span: s:028
 operator_interface:
   requires:
-  - A set of Old patterns encoding relevant syntactic and semantic knowledge in a uniform representation
-    (no syntax/semantics distinction)
-  - A New pattern containing an ambiguous element that must be resolved against candidate referents
-  - Pre-supplied knowledge structures (no unsupervised learning required at inference time)
+  - A set of Old patterns encoding relevant syntactic and semantic knowledge in a
+    uniform representation (no syntax/semantics distinction)
+  - A New pattern containing an ambiguous element that must be resolved against candidate
+    referents
+  - Pre-supplied knowledge structures (no unsupervised learning required at inference
+    time)
   produces:
-  - A ranked alignment of the ambiguous element to candidate referents based on strength of discontinuous
-    feature co-occurrence
-  - A single resolved interpretation when one candidate yields a strictly stronger association pattern
-    than all others
+  - A ranked alignment of the ambiguous element to candidate referents based on strength
+    of discontinuous feature co-occurrence
+  - A single resolved interpretation when one candidate yields a strictly stronger
+    association pattern than all others
   conflicts_with:
   - When the required knowledge structures are absent or incomplete (no learning fallback)
-  - When multiple candidates yield equally strong association patterns (inherently ambiguous items)
-  - When the pattern representation cannot capture the relevant discontinuous associations among features
+  - When multiple candidates yield equally strong association patterns (inherently
+    ambiguous items)
+  - When the pattern representation cannot capture the relevant discontinuous associations
+    among features
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A unified pattern-alignment operator that resolves an ambiguous element in a structured
-    input by computing alignment scores between the input pattern and a set of known patterns, eliminating
-    the need for separate syntactic and semantic processing pipelines.
+  abstract_form: 'A unified pattern-alignment operator that resolves an ambiguous
+    element in a structured input by computing alignment scores between the input
+    pattern and a set of known patterns, eliminating the need for separate syntactic
+    and semantic processing pipelines.
 
     '
-  before_state: 'A structured input containing an ambiguous element whose referent or interpretation cannot
-    be determined without external knowledge, and where prior approaches require separate grammar-parsing
-    and world-knowledge engines that cannot be seamlessly integrated.
+  before_state: 'A structured input containing an ambiguous element whose referent
+    or interpretation cannot be determined without external knowledge, and where prior
+    approaches require separate grammar-parsing and world-knowledge engines that cannot
+    be seamlessly integrated.
 
     '
-  obstacle: 'The structural separation between syntactic processing and semantic knowledge representation
-    prevents a single mechanism from resolving ambiguity that depends on both form and meaning simultaneously;
-    ad hoc heuristics for specific ambiguity types do not generalize.
+  obstacle: 'The structural separation between syntactic processing and semantic knowledge
+    representation prevents a single mechanism from resolving ambiguity that depends
+    on both form and meaning simultaneously; ad hoc heuristics for specific ambiguity
+    types do not generalize.
 
     '
-  transformation: 'Encode all knowledge (syntactic and semantic) uniformly as information patterns; encode
-    the ambiguous input as a query pattern; compute alignment scores between the query pattern and all
-    candidate knowledge patterns via discontinuous feature co-occurrence; select the candidate with the
-    strongest coherent association pattern as the resolved interpretation.
+  transformation: 'Encode all knowledge (syntactic and semantic) uniformly as information
+    patterns; encode the ambiguous input as a query pattern; compute alignment scores
+    between the query pattern and all candidate knowledge patterns via discontinuous
+    feature co-occurrence; select the candidate with the strongest coherent association
+    pattern as the resolved interpretation.
 
     '
-  invariant_exploited: 'The invariant that syntactic and semantic information can be represented in the
-    same formal pattern structure without loss, allowing a single alignment mechanism to operate uniformly
-    across both types of knowledge.
+  invariant_exploited: 'The invariant that syntactic and semantic information can
+    be represented in the same formal pattern structure without loss, allowing a single
+    alignment mechanism to operate uniformly across both types of knowledge.
 
     '
-  cost_paid: 'All required knowledge must be pre-supplied as ready-made patterns (no unsupervised learning
-    at inference time); the approach has been demonstrated only on a small number of examples rather than
-    at scale; the alignment computation scales with the number of candidate patterns × feature dimensions.
+  cost_paid: 'All required knowledge must be pre-supplied as ready-made patterns (no
+    unsupervised learning at inference time); the approach has been demonstrated only
+    on a small number of examples rather than at scale; the alignment computation
+    scales with the number of candidate patterns × feature dimensions.
 
     '
   preconditions:
-  - A uniform representation exists that can encode both syntactic and semantic knowledge as the same
-    kind of information pattern
-  - Relevant knowledge structures are available and correctly encoded as Old patterns before inference
+  - A uniform representation exists that can encode both syntactic and semantic knowledge
+    as the same kind of information pattern
+  - Relevant knowledge structures are available and correctly encoded as Old patterns
+    before inference
   - The ambiguous element has a finite, enumerable set of candidate referents or interpretations
-  - At least one candidate yields a distinguishably stronger association pattern than competing candidates
+  - At least one candidate yields a distinguishably stronger association pattern than
+    competing candidates
   failure_modes:
-  - When the required knowledge is not pre-supplied and the system lacks sufficient unsupervised learning
-    to acquire it, resolution fails entirely
-  - When the ambiguity is inherent (multiple candidates are equally plausible), no alignment score can
-    disambiguate
-  - When the pattern representation is too coarse to capture the discontinuous associations that distinguish
-    the correct referent from distractors
-  - When the number of candidate patterns or feature dimensions grows large, alignment computation becomes
-    intractable without approximation
+  - When the required knowledge is not pre-supplied and the system lacks sufficient
+    unsupervised learning to acquire it, resolution fails entirely
+  - When the ambiguity is inherent (multiple candidates are equally plausible), no
+    alignment score can disambiguate
+  - When the pattern representation is too coarse to capture the discontinuous associations
+    that distinguish the correct referent from distractors
+  - When the number of candidate patterns or feature dimensions grows large, alignment
+    computation becomes intractable without approximation
 sources:
 - id: ARXIV-1810.04554
-  title: Interpreting Winograd Schemas Via the SP Theory of Intelligence and Its Realisation in the SP
-    Computer Model
+  title: Interpreting Winograd Schemas Via the SP Theory of Intelligence and Its Realisation
+    in the SP Computer Model
   url: https://arxiv.org/abs/1810.04554
 solves:
 - P-interpreting-winograd-schemas-via-the-sp-theory-of-intel
@@ -181,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

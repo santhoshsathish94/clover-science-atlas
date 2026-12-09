@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1910.03751
 kind: solved_problem
-title: An MDL-Based Classifier for Transactional Datasets with Application in Malware Detection
+title: An MDL-Based Classifier for Transactional Datasets with Application in Malware
+  Detection
 year: 2019
 streams:
 - computer-science
@@ -12,133 +13,150 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 9f57a192524f3eee4ca3abb0966b0c37b13e37ff8cf8f739b4400341c1ed1859
-one_sentence_insight: Clustering a transactional dataset before closed-pattern mining acts as a summarization
-  filter that keeps long informative patterns and drops short ones, making MDL model selection tractable
-  at scale.
-the_trick: Instead of extracting all closed frequent patterns from the full dataset and then pruning,
-  cluster the data first with CLOPE, run CFPM independently inside each high-quality cluster, and take
-  the union of per-cluster patterns. Long patterns tend to be supported by transactions that cluster together
-  and survive in a single cluster, while short patterns appear across multiple clusters and get naturally
-  dropped—yielding a candidate set biased toward longer, more compressive patterns without explicit pruning.
-counterfactual: Without the clustering pre-filter, a small minimum-support threshold causes an exponential
-  explosion of short candidate patterns, making both the CFPM extraction step and the subsequent greedy
-  MDL code-table construction computationally intractable for datasets more than 10–100× larger than prior
-  KRIMP methods could handle.
+one_sentence_insight: Clustering a transactional dataset before closed-pattern mining
+  acts as a summarization filter that keeps long informative patterns and drops short
+  ones, making MDL model selection tractable at scale.
+the_trick: Instead of extracting all closed frequent patterns from the full dataset
+  and then pruning, cluster the data first with CLOPE, run CFPM independently inside
+  each high-quality cluster, and take the union of per-cluster patterns. Long patterns
+  tend to be supported by transactions that cluster together and survive in a single
+  cluster, while short patterns appear across multiple clusters and get naturally
+  dropped—yielding a candidate set biased toward longer, more compressive patterns
+  without explicit pruning.
+counterfactual: Without the clustering pre-filter, a small minimum-support threshold
+  causes an exponential explosion of short candidate patterns, making both the CFPM
+  extraction step and the subsequent greedy MDL code-table construction computationally
+  intractable for datasets more than 10–100× larger than prior KRIMP methods could
+  handle.
 enabling_conditions:
-- CLOPE clustering does not require specifying the number of clusters in advance, using a global criterion
-  to group similar transactions.
-- The LCM algorithm extracts closed frequent patterns directly without enumerating all frequent patterns
-  first, avoiding an intermediate exponential blowup.
-- Cluster quality is measurable via a simple height-to-size ratio H/|C_i|, allowing selective mining of
-  only high-quality clusters.
-- The MDL greedy code-table construction is order-independent enough that a reduced candidate set still
-  yields a near-optimal code table.
+- CLOPE clustering does not require specifying the number of clusters in advance,
+  using a global criterion to group similar transactions.
+- The LCM algorithm extracts closed frequent patterns directly without enumerating
+  all frequent patterns first, avoiding an intermediate exponential blowup.
+- Cluster quality is measurable via a simple height-to-size ratio H/|C_i|, allowing
+  selective mining of only high-quality clusters.
+- The MDL greedy code-table construction is order-independent enough that a reduced
+  candidate set still yields a near-optimal code table.
 problem_structure:
-  objects: Binary transactional datasets (sets of itemsets over a fixed item universe), closed frequent
-    pattern sets, MDL code tables (ordered subsets of patterns with real-valued weights), and per-class
-    compression models.
-  unknown: A compact MDL-optimal code table per class that minimizes total description length, and a classification
-    map assigning each new transaction to the class yielding the shortest description.
-  constraints: Patterns must be closed (no superset with identical support). The code table must satisfy
-    the Kraft inequality for prefix-free encoding. Minimum support threshold controls candidate generation
-    but drives combinatorial explosion when set low on large datasets.
-  objective: Minimize the sum of the data description length given the code table plus the code table's
-    own description length, ℓ(D|CT) + ℓ(CT), per class.
-  regime: Large-scale transactional datasets (tens of thousands of samples, tens of thousands of items)
-    where the number of frequent patterns grows exponentially with low minimum-support thresholds, far
-    beyond the scale prior KRIMP methods could handle.
-  invariants: The union of per-cluster CFPs is always a subset of the full-dataset CFPs. Closed-pattern
-    status is preserved within each cluster's sub-dataset. The MDL objective remains monotone in the greedy
-    addition order regardless of candidate set size.
+  objects: Binary transactional datasets (sets of itemsets over a fixed item universe),
+    closed frequent pattern sets, MDL code tables (ordered subsets of patterns with
+    real-valued weights), and per-class compression models.
+  unknown: A compact MDL-optimal code table per class that minimizes total description
+    length, and a classification map assigning each new transaction to the class yielding
+    the shortest description.
+  constraints: Patterns must be closed (no superset with identical support). The code
+    table must satisfy the Kraft inequality for prefix-free encoding. Minimum support
+    threshold controls candidate generation but drives combinatorial explosion when
+    set low on large datasets.
+  objective: Minimize the sum of the data description length given the code table
+    plus the code table's own description length, ℓ(D|CT) + ℓ(CT), per class.
+  regime: Large-scale transactional datasets (tens of thousands of samples, tens of
+    thousands of items) where the number of frequent patterns grows exponentially
+    with low minimum-support thresholds, far beyond the scale prior KRIMP methods
+    could handle.
+  invariants: The union of per-cluster CFPs is always a subset of the full-dataset
+    CFPs. Closed-pattern status is preserved within each cluster's sub-dataset. The
+    MDL objective remains monotone in the greedy addition order regardless of candidate
+    set size.
 failed_attempts:
-- approach: 'Standard KRIMP two-step pipeline: extract all closed frequent patterns from the full dataset
-    via CFPM, then greedily build an MDL code table over the full candidate set.'
+- approach: 'Standard KRIMP two-step pipeline: extract all closed frequent patterns
+    from the full dataset via CFPM, then greedily build an MDL code table over the
+    full candidate set.'
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: A low minimum-support threshold on large datasets generates an exponentially large number
-    of candidate closed frequent patterns, making the CFPM extraction step itself intractable and the
-    subsequent greedy MDL code-table construction prohibitively expensive because each candidate must
-    be tested individually.
+  why_it_failed: A low minimum-support threshold on large datasets generates an exponentially
+    large number of candidate closed frequent patterns, making the CFPM extraction
+    step itself intractable and the subsequent greedy MDL code-table construction
+    prohibitively expensive because each candidate must be tested individually.
   span: s:033
-- approach: Prior MDL-based methods (KRIMP and its variants) applied directly to large transactional datasets.
+- approach: Prior MDL-based methods (KRIMP and its variants) applied directly to large
+    transactional datasets.
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: These methods could only handle datasets up to a certain size; the proposed method targets
-    datasets more than 10 to 100 times larger, indicating that the computational cost of full-dataset
-    CFPM extraction and MDL optimization scales superlinearly with dataset size and item universe.
+  why_it_failed: These methods could only handle datasets up to a certain size; the
+    proposed method targets datasets more than 10 to 100 times larger, indicating
+    that the computational cost of full-dataset CFPM extraction and MDL optimization
+    scales superlinearly with dataset size and item universe.
   span: s:006
 operator_interface:
   requires:
-  - A transactional dataset representable as binary item-presence vectors over a finite item universe
-  - A minimum-support threshold and a clustering algorithm with a global quality criterion that does not
-    require a pre-specified cluster count
-  - A downstream greedy model-selection procedure (e.g., MDL code-table construction) that evaluates candidates
-    one-by-one
+  - A transactional dataset representable as binary item-presence vectors over a finite
+    item universe
+  - A minimum-support threshold and a clustering algorithm with a global quality criterion
+    that does not require a pre-specified cluster count
+  - A downstream greedy model-selection procedure (e.g., MDL code-table construction)
+    that evaluates candidates one-by-one
   produces:
-  - A pruned candidate set of closed patterns biased toward longer, higher-quality patterns, suitable
-    as input to greedy model selection
+  - A pruned candidate set of closed patterns biased toward longer, higher-quality
+    patterns, suitable as input to greedy model selection
   - An interpretable model whose components are human-readable item combinations
   conflicts_with:
-  - Datasets with heterogeneous subpopulations that the clustering algorithm cannot cleanly separate,
-    causing genuinely long patterns to be missed
-  - Regimes where the minimum-support threshold is already high enough to prevent pattern explosion, making
-    the clustering overhead unnecessary
+  - Datasets with heterogeneous subpopulations that the clustering algorithm cannot
+    cleanly separate, causing genuinely long patterns to be missed
+  - Regimes where the minimum-support threshold is already high enough to prevent
+    pattern explosion, making the clustering overhead unnecessary
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a large combinatorial search space into locally homogeneous subspaces via
-    clustering, solve a pattern-extraction subproblem independently within each high-quality subspace,
-    and take the union of sub-results as a quality-filtered candidate set that naturally suppresses short
-    trivial patterns while preserving long informative ones.
+  abstract_form: 'Partition a large combinatorial search space into locally homogeneous
+    subspaces via clustering, solve a pattern-extraction subproblem independently
+    within each high-quality subspace, and take the union of sub-results as a quality-filtered
+    candidate set that naturally suppresses short trivial patterns while preserving
+    long informative ones.
 
     '
-  before_state: 'A large transactional dataset over a finite item universe where exhaustive closed-pattern
-    mining under a low support threshold generates an exponentially large candidate set dominated by short,
-    uninformative patterns, making subsequent greedy model selection computationally intractable.
+  before_state: 'A large transactional dataset over a finite item universe where exhaustive
+    closed-pattern mining under a low support threshold generates an exponentially
+    large candidate set dominated by short, uninformative patterns, making subsequent
+    greedy model selection computationally intractable.
 
     '
-  obstacle: 'The number of closed frequent patterns grows combinatorially as the support threshold decreases,
-    and the vast majority of these are short patterns that appear across many transactions and contribute
-    negligibly to compression or discrimination, yet each must be individually evaluated by the downstream
-    model-selection procedure.
+  obstacle: 'The number of closed frequent patterns grows combinatorially as the support
+    threshold decreases, and the vast majority of these are short patterns that appear
+    across many transactions and contribute negligibly to compression or discrimination,
+    yet each must be individually evaluated by the downstream model-selection procedure.
 
     '
-  transformation: 'Cluster the dataset using a global-criterion algorithm that groups similar transactions
-    without requiring a pre-specified cluster count; rank clusters by a quality metric (height divided
-    by size); run closed-pattern mining independently within each high-quality cluster; take the union
-    of per-cluster closed patterns as the candidate set. Long patterns supported by transactions that
-    co-cluster survive in a single cluster, while short patterns that appear across multiple clusters
-    are either dropped or demoted because they become non-closed within any individual cluster.
+  transformation: 'Cluster the dataset using a global-criterion algorithm that groups
+    similar transactions without requiring a pre-specified cluster count; rank clusters
+    by a quality metric (height divided by size); run closed-pattern mining independently
+    within each high-quality cluster; take the union of per-cluster closed patterns
+    as the candidate set. Long patterns supported by transactions that co-cluster
+    survive in a single cluster, while short patterns that appear across multiple
+    clusters are either dropped or demoted because they become non-closed within any
+    individual cluster.
 
     '
-  invariant_exploited: 'The closure property of frequent patterns: a pattern closed within a cluster may
-    not be closed (or may not exist) when the same pattern is evaluated in a broader context, and conversely,
-    short patterns that are globally frequent tend to be subsumed by longer patterns in at least one cluster,
-    so the union of per-cluster closed sets is a strict subset biased toward longer patterns.
+  invariant_exploited: 'The closure property of frequent patterns: a pattern closed
+    within a cluster may not be closed (or may not exist) when the same pattern is
+    evaluated in a broader context, and conversely, short patterns that are globally
+    frequent tend to be subsumed by longer patterns in at least one cluster, so the
+    union of per-cluster closed sets is a strict subset biased toward longer patterns.
 
     '
-  cost_paid: 'One additional clustering pass over the full dataset (O(n · d) for CLOPE-style algorithms),
-    plus the risk that genuinely long patterns spanning multiple clusters are missed if the clustering
-    quality threshold is set too aggressively; the approximation is that the union of per-cluster CFPs
-    is a subset of all CFPs, not the full set.
+  cost_paid: 'One additional clustering pass over the full dataset (O(n · d) for CLOPE-style
+    algorithms), plus the risk that genuinely long patterns spanning multiple clusters
+    are missed if the clustering quality threshold is set too aggressively; the approximation
+    is that the union of per-cluster CFPs is a subset of all CFPs, not the full set.
 
     '
   preconditions:
   - The dataset must be representable as binary transactions over a finite item universe
-  - A clustering algorithm with a global quality criterion must exist that does not require specifying
-    the number of clusters a priori
-  - The downstream model-selection procedure must accept a candidate set and evaluate candidates greedily
-    (not require exhaustive enumeration)
+  - A clustering algorithm with a global quality criterion must exist that does not
+    require specifying the number of clusters a priori
+  - The downstream model-selection procedure must accept a candidate set and evaluate
+    candidates greedily (not require exhaustive enumeration)
   failure_modes:
-  - If the clustering quality criterion is too strict, too few clusters are selected and genuinely informative
-    long patterns that span cluster boundaries are lost
-  - If the dataset contains heterogeneous subpopulations that the clustering algorithm cannot cleanly
-    separate, per-cluster mining produces patterns that are artifacts of mixed clusters rather than true
-    subpopulation structure
-  - When the support threshold is already high enough to prevent pattern explosion, the clustering step
-    adds computational overhead without benefit
+  - If the clustering quality criterion is too strict, too few clusters are selected
+    and genuinely informative long patterns that span cluster boundaries are lost
+  - If the dataset contains heterogeneous subpopulations that the clustering algorithm
+    cannot cleanly separate, per-cluster mining produces patterns that are artifacts
+    of mixed clusters rather than true subpopulation structure
+  - When the support threshold is already high enough to prevent pattern explosion,
+    the clustering step adds computational overhead without benefit
 sources:
 - id: ARXIV-1910.03751
-  title: An MDL-Based Classifier for Transactional Datasets with Application in Malware Detection
+  title: An MDL-Based Classifier for Transactional Datasets with Application in Malware
+    Detection
   url: https://arxiv.org/abs/1910.03751
 solves:
 - P-an-mdl-based-classifier-for-transactional-datasets-with-
@@ -181,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

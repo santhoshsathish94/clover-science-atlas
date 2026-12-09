@@ -12,144 +12,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 1b8011e30ce2b550513299dd05f67c4654cbbed0563a1c69f82e3ddececcb17b
-one_sentence_insight: Modularity can be rewritten as a matrix trace, turning community detection into
-  an eigenvalue problem solvable by spectral methods.
-the_trick: 'Express modularity Q as Tr(S^T B S) where B is the modularity matrix (actual edges minus null-model
-  expectation) and S is a community indicator matrix, then decompose B into its eigenvectors and eigenvalues
-  so that Q becomes a sum of squared projections onto those eigenvectors. This recasts the combinatorial
-  search over partitions into a linear-algebra problem: align community vectors with the leading eigenvectors
-  of B, yielding a fast recursive spectral algorithm.'
-counterfactual: Without the spectral reformulation, optimizing modularity requires brute-force or approximate
-  search over an astronomically large number of possible divisions, offering no structural insight into
-  why particular partitions are preferred. The graph Laplacian approach also fails because it trivially
-  collapses to putting all vertices in one group.
+one_sentence_insight: Modularity can be rewritten as a matrix trace, turning community
+  detection into an eigenvalue problem solvable by spectral methods.
+the_trick: 'Express modularity Q as Tr(S^T B S) where B is the modularity matrix (actual
+  edges minus null-model expectation) and S is a community indicator matrix, then
+  decompose B into its eigenvectors and eigenvalues so that Q becomes a sum of squared
+  projections onto those eigenvectors. This recasts the combinatorial search over
+  partitions into a linear-algebra problem: align community vectors with the leading
+  eigenvectors of B, yielding a fast recursive spectral algorithm.'
+counterfactual: Without the spectral reformulation, optimizing modularity requires
+  brute-force or approximate search over an astronomically large number of possible
+  divisions, offering no structural insight into why particular partitions are preferred.
+  The graph Laplacian approach also fails because it trivially collapses to putting
+  all vertices in one group.
 enabling_conditions:
-- The modularity function can be algebraically rewritten as a quadratic form in indicator vectors
+- The modularity function can be algebraically rewritten as a quadratic form in indicator
+  vectors
 - The modularity matrix B is real and symmetric, guaranteeing an orthogonal eigendecomposition
-- The configuration null model (edges expected proportional to degree product) provides a natural baseline
-  for B
-- Recursive subdivision is valid because modularity is additive over community-level contributions
+- The configuration null model (edges expected proportional to degree product) provides
+  a natural baseline for B
+- Recursive subdivision is valid because modularity is additive over community-level
+  contributions
 problem_structure:
-  objects: A network (graph) represented by its adjacency matrix A, vertex degrees k_i, total edge count
-    m, and a partition of vertices into c disjoint communities encoded as an indicator matrix S.
-  unknown: The optimal partition of vertices into communities that maximizes the modularity function Q.
-  constraints: Communities must form a disjoint and exhaustive partition of all vertices. Modularity optimization
-    is NP-hard (equivalent to MAX-CUT), so exact polynomial-time solutions are not expected. The null
-    model preserves each vertex's degree, so B has zero row and column sums.
-  objective: Maximize modularity Q, which measures the fraction of edges falling within communities minus
-    the expected fraction under a degree-preserving random null model.
-  regime: Finite networks of arbitrary size and density; the method is most useful for large networks
-    where exhaustive search is infeasible, but suffers a resolution limit that can merge small communities
-    in very large networks.
-  invariants: The modularity matrix B has zero row sums and zero column sums by construction (sum_j B_ij
-    = k_i - k_i * sum_j k_j / (2m) = 0). The eigenvalues of B sum to zero (trace is zero). The leading
-    eigenvector's sign pattern determines the optimal two-way split direction.
+  objects: A network (graph) represented by its adjacency matrix A, vertex degrees
+    k_i, total edge count m, and a partition of vertices into c disjoint communities
+    encoded as an indicator matrix S.
+  unknown: The optimal partition of vertices into communities that maximizes the modularity
+    function Q.
+  constraints: Communities must form a disjoint and exhaustive partition of all vertices.
+    Modularity optimization is NP-hard (equivalent to MAX-CUT), so exact polynomial-time
+    solutions are not expected. The null model preserves each vertex's degree, so
+    B has zero row and column sums.
+  objective: Maximize modularity Q, which measures the fraction of edges falling within
+    communities minus the expected fraction under a degree-preserving random null
+    model.
+  regime: Finite networks of arbitrary size and density; the method is most useful
+    for large networks where exhaustive search is infeasible, but suffers a resolution
+    limit that can merge small communities in very large networks.
+  invariants: The modularity matrix B has zero row sums and zero column sums by construction
+    (sum_j B_ij = k_i - k_i * sum_j k_j / (2m) = 0). The eigenvalues of B sum to zero
+    (trace is zero). The leading eigenvector's sign pattern determines the optimal
+    two-way split direction.
 failed_attempts:
 - approach: Greedy agglomerative algorithms (e.g., Newman's greedy modularity optimization)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Greedy methods produce good approximate results but require impractically large computational
-    effort because the number of possible divisions grows combinatorially, and they offer no structural
-    insight into why certain divisions are preferred.
+  why_it_failed: Greedy methods produce good approximate results but require impractically
+    large computational effort because the number of possible divisions grows combinatorially,
+    and they offer no structural insight into why certain divisions are preferred.
   span: s:002
 - approach: Simulated annealing on modularity
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Simulated annealing yields good results but demands impractically large computational
-    effort for exhaustive or near-exhaustive optimization over the astronomically many possible network
-    divisions.
+  why_it_failed: Simulated annealing yields good results but demands impractically
+    large computational effort for exhaustive or near-exhaustive optimization over
+    the astronomically many possible network divisions.
   span: s:002
 - approach: Extremal optimization applied to modularity
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Extremal optimization produces good approximate results but still faces the fundamental
-    bottleneck of searching an exponentially large space of partitions without structural guidance.
+  why_it_failed: Extremal optimization produces good approximate results but still
+    faces the fundamental bottleneck of searching an exponentially large space of
+    partitions without structural guidance.
   span: s:002
 - approach: Graph Laplacian spectral partitioning
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The standard spectral method based on the graph Laplacian breaks down when community
-    sizes are not fixed, because the minimum cut is trivially achieved by putting all vertices in one
-    group and none in the other, yielding a useless partition.
+  why_it_failed: The standard spectral method based on the graph Laplacian breaks
+    down when community sizes are not fixed, because the minimum cut is trivially
+    achieved by putting all vertices in one group and none in the other, yielding
+    a useless partition.
   span: s:005
 - approach: Ratio cut method
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The ratio cut method penalizes unbalanced divisions but does not connect naturally to
-    the modularity framework, so it cannot capture the degree-corrected null model that makes modularity
-    meaningful.
+  why_it_failed: The ratio cut method penalizes unbalanced divisions but does not
+    connect naturally to the modularity framework, so it cannot capture the degree-corrected
+    null model that makes modularity meaningful.
   span: s:005
 operator_interface:
   requires:
   - A symmetric adjacency or affinity matrix encoding pairwise relationships
-  - A computable null-model expectation matrix (e.g., degree-product / total-edge normalization) to subtract
-    from the adjacency
-  - A real-symmetric (or Hermitian) matrix so that orthogonal eigendecomposition is guaranteed
+  - A computable null-model expectation matrix (e.g., degree-product / total-edge
+    normalization) to subtract from the adjacency
+  - A real-symmetric (or Hermitian) matrix so that orthogonal eigendecomposition is
+    guaranteed
   produces:
-  - A partition of elements into groups by sign patterns of leading eigenvectors of the residual matrix
+  - A partition of elements into groups by sign patterns of leading eigenvectors of
+    the residual matrix
   - A recursive hierarchical subdivision tree of the partition
   - A per-element centrality ranking derived from eigenvector components
   conflicts_with:
-  - Networks where the desired community structure is finer than the resolution limit of the null model
-    (small communities merged)
-  - Cases requiring the exact global optimum of the objective (spectral method is approximate; NP-hardness
-    of exact optimization)
+  - Networks where the desired community structure is finer than the resolution limit
+    of the null model (small communities merged)
+  - Cases requiring the exact global optimum of the objective (spectral method is
+    approximate; NP-hardness of exact optimization)
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'Reformulate a combinatorial partitioning objective as a trace of a residual matrix (observed
-    matrix minus null-model expectation) against indicator vectors, then relax the discrete optimization
-    to a continuous spectral problem whose solution is given by the leading eigenvectors of the residual
-    matrix.
+  abstract_form: 'Reformulate a combinatorial partitioning objective as a trace of
+    a residual matrix (observed matrix minus null-model expectation) against indicator
+    vectors, then relax the discrete optimization to a continuous spectral problem
+    whose solution is given by the leading eigenvectors of the residual matrix.
 
     '
-  before_state: 'A discrete combinatorial search space of all possible partitions of N elements, with
-    an objective function that compares observed pairwise structure against a null-model baseline; the
-    search space grows super-exponentially with N.
+  before_state: 'A discrete combinatorial search space of all possible partitions
+    of N elements, with an objective function that compares observed pairwise structure
+    against a null-model baseline; the search space grows super-exponentially with
+    N.
 
     '
-  obstacle: 'Exhaustive optimization over all partitions is computationally intractable (NP-hard), and
-    naive spectral partitioning (e.g., via graph Laplacian) collapses to a trivial solution where all
-    elements belong to one group because the minimum cut is always achieved by isolating a single element.
+  obstacle: 'Exhaustive optimization over all partitions is computationally intractable
+    (NP-hard), and naive spectral partitioning (e.g., via graph Laplacian) collapses
+    to a trivial solution where all elements belong to one group because the minimum
+    cut is always achieved by isolating a single element.
 
     '
-  transformation: '(1) Construct the residual matrix B = A − E, where A is the observed symmetric matrix
-    and E is the null-model expectation matrix encoding background structure. (2) Write the partition
-    objective as Q = Tr(S^T B S) with S a matrix of indicator vectors. (3) Eigendecompose B = U D U^T,
-    so Q becomes a sum of eigenvalue-weighted squared projections of community vectors onto eigenvectors.
-    (4) Align community assignments with eigenvectors of the most positive (or most negative) eigenvalues,
-    yielding a fast approximate partition. (5) Recursively subdivide by restricting B to sub-communities
-    and repeating.
+  transformation: '(1) Construct the residual matrix B = A − E, where A is the observed
+    symmetric matrix and E is the null-model expectation matrix encoding background
+    structure. (2) Write the partition objective as Q = Tr(S^T B S) with S a matrix
+    of indicator vectors. (3) Eigendecompose B = U D U^T, so Q becomes a sum of eigenvalue-weighted
+    squared projections of community vectors onto eigenvectors. (4) Align community
+    assignments with eigenvectors of the most positive (or most negative) eigenvalues,
+    yielding a fast approximate partition. (5) Recursively subdivide by restricting
+    B to sub-communities and repeating.
 
     '
-  invariant_exploited: 'Orthogonality of the eigenvector basis of a real-symmetric matrix: the trace form
-    Tr(S^T B S) decomposes into a sum of independent eigenvalue-weighted projections, making the optimal
-    continuous relaxation of the partition problem diagonalizable and solvable in polynomial time via
-    eigendecomposition.
+  invariant_exploited: 'Orthogonality of the eigenvector basis of a real-symmetric
+    matrix: the trace form Tr(S^T B S) decomposes into a sum of independent eigenvalue-weighted
+    projections, making the optimal continuous relaxation of the partition problem
+    diagonalizable and solvable in polynomial time via eigendecomposition.
 
     '
-  cost_paid: '(1) The spectral relaxation is approximate — it does not guarantee the global optimum of
-    the discrete objective (NP-hardness is not circumvented, only a good approximation is obtained). (2)
-    A resolution limit exists: communities smaller than a scale set by the null model cannot be detected
-    and are merged. (3) Post-hoc refinement (e.g., local vertex-swap moves) is required to recover accuracy
-    lost in the relaxation. (4) Eigendecomposition costs O(N^3) for dense matrices or O(N · k · iterations)
-    for sparse iterative methods.
+  cost_paid: '(1) The spectral relaxation is approximate — it does not guarantee the
+    global optimum of the discrete objective (NP-hardness is not circumvented, only
+    a good approximation is obtained). (2) A resolution limit exists: communities
+    smaller than a scale set by the null model cannot be detected and are merged.
+    (3) Post-hoc refinement (e.g., local vertex-swap moves) is required to recover
+    accuracy lost in the relaxation. (4) Eigendecomposition costs O(N^3) for dense
+    matrices or O(N · k · iterations) for sparse iterative methods.
 
     '
   preconditions:
-  - The observed matrix must be real-symmetric (or Hermitian) to guarantee an orthogonal eigendecomposition.
-  - A meaningful null-model expectation matrix must be definable (e.g., degree-product normalization for
-    networks) so that the residual B captures non-trivial structure.
-  - The leading eigenvalues of B must be positive (or trailing ones negative) for the spectral relaxation
-    to yield a non-trivial partition; if all eigenvalues are near zero, no community structure is detectable.
+  - The observed matrix must be real-symmetric (or Hermitian) to guarantee an orthogonal
+    eigendecomposition.
+  - A meaningful null-model expectation matrix must be definable (e.g., degree-product
+    normalization for networks) so that the residual B captures non-trivial structure.
+  - The leading eigenvalues of B must be positive (or trailing ones negative) for
+    the spectral relaxation to yield a non-trivial partition; if all eigenvalues are
+    near zero, no community structure is detectable.
   failure_modes:
-  - Resolution limit — communities below a size threshold set by the null model are undetectable and merged
-    into larger groups.
-  - Near-degenerate leading eigenvalues — when the spectral gap is small, the eigenvector-based split
-    is unstable and sensitive to noise.
-  - Non-symmetric or directed structures — the orthogonal eigendecomposition does not apply, requiring
-    adaptation (e.g., to singular vectors or non-symmetric spectral theory).
-  - Objective landscape with many near-optimal local partitions — the greedy recursive subdivision may
-    commit early to a suboptimal split that cannot be corrected by further subdivision.
+  - Resolution limit — communities below a size threshold set by the null model are
+    undetectable and merged into larger groups.
+  - Near-degenerate leading eigenvalues — when the spectral gap is small, the eigenvector-based
+    split is unstable and sensitive to noise.
+  - Non-symmetric or directed structures — the orthogonal eigendecomposition does
+    not apply, requiring adaptation (e.g., to singular vectors or non-symmetric spectral
+    theory).
+  - Objective landscape with many near-optimal local partitions — the greedy recursive
+    subdivision may commit early to a suboptimal split that cannot be corrected by
+    further subdivision.
 sources:
 - id: W2015953751
   title: Finding community structure in networks using the eigenvectors of matrices
@@ -194,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

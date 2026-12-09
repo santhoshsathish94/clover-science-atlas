@@ -12,80 +12,88 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c6a7154726d2769756774733407a745bb2ec1eeb454e166fa9d0f48329596390
-one_sentence_insight: Daily oral FTC–TDF taken before any known exposure reduced HIV acquisition by 44%
-  in high-risk men, with protection scaling directly to detectable intracellular drug levels.
-the_trick: The trial eliminated the postexposure timing bottleneck by shifting the intervention to a daily
-  pill taken before any known exposure event, so no recognition of risk or 72-hour countdown was required.
-  Combining two antiretrovirals (FTC and TDF) in a single oral tablet leveraged synergistic protective
-  activity demonstrated in animal models, and the pharmacokinetic persistence of intracellular drug metabolites
+one_sentence_insight: Daily oral FTC–TDF taken before any known exposure reduced HIV
+  acquisition by 44% in high-risk men, with protection scaling directly to detectable
+  intracellular drug levels.
+the_trick: The trial eliminated the postexposure timing bottleneck by shifting the
+  intervention to a daily pill taken before any known exposure event, so no recognition
+  of risk or 72-hour countdown was required. Combining two antiretrovirals (FTC and
+  TDF) in a single oral tablet leveraged synergistic protective activity demonstrated
+  in animal models, and the pharmacokinetic persistence of intracellular drug metabolites
   (TFV-DP detectable for 14+ days) provided a forgiving window around each dose.
-counterfactual: Without daily preexposure dosing, protection depends entirely on the person recognizing
-  a high-risk exposure event and initiating therapy within 72 hours — a two-step behavioral bottleneck
-  the authors explicitly called a substantial limitation. Behavioral counseling alone had not been shown
-  to outperform standard counseling in this population, leaving no viable pharmacological fallback.
+counterfactual: Without daily preexposure dosing, protection depends entirely on the
+  person recognizing a high-risk exposure event and initiating therapy within 72 hours
+  — a two-step behavioral bottleneck the authors explicitly called a substantial limitation.
+  Behavioral counseling alone had not been shown to outperform standard counseling
+  in this population, leaving no viable pharmacological fallback.
 enabling_conditions:
-- Demonstrated synergistic protective activity of FTC + TDF combination in humanized mouse and nonhuman
-  primate models before exposure
-- Intracellular pharmacokinetics of TFV-DP persisting 14+ days after last dose, creating a forgiving adherence
-  window
-- Comprehensive prevention service package (HIV testing, risk-reduction counseling, condoms, STI management)
-  bundled with pill provision to support adherence and reduce behavioral confounding
-- Multinational randomized double-blind placebo-controlled design across 11 sites in 6 countries enabling
-  generalizable efficacy signal
+- Demonstrated synergistic protective activity of FTC + TDF combination in humanized
+  mouse and nonhuman primate models before exposure
+- Intracellular pharmacokinetics of TFV-DP persisting 14+ days after last dose, creating
+  a forgiving adherence window
+- Comprehensive prevention service package (HIV testing, risk-reduction counseling,
+  condoms, STI management) bundled with pill provision to support adherence and reduce
+  behavioral confounding
+- Multinational randomized double-blind placebo-controlled design across 11 sites
+  in 6 countries enabling generalizable efficacy signal
 problem_structure:
-  objects: HIV-seronegative individuals at high risk of acquisition; intracellular antiretroviral drug
-    metabolites (FTC-TP, TFV-DP); hazard rates of seroconversion per person-year of follow-up; adherence
-    fractions (pill counts, dispensation records, self-report).
-  unknown: The relative risk reduction (1 − hazard ratio) of HIV acquisition attributable to daily oral
-    FTC–TDF versus placebo, and the dose–response relationship between detectable intracellular drug concentration
-    and protection.
-  constraints: Participants must be HIV-seronegative at enrollment (preexisting infections confound resistance
-    profiles). Adherence is self-reported and subject to placebo-design bias. Intracellular drug assays
-    detect metabolites for only ~14 days post-dose, capping the observable adherence window. Rectal mucosal
-    transmission differs mechanistically from the mucosal pathways where circumcision provides partial
-    protection.
-  objective: Establish a statistically significant relative risk reduction in HIV incidence for FTC–TDF
-    versus placebo, with a biologically plausible adherence–efficacy gradient confirming pharmacological
-    rather than behavioral causation.
-  regime: Moderate-sample randomized controlled trial (N ≈ 2500, ~3300 person-years) in a high-incidence
-    population; efficacy measured as hazard ratio over a median follow-up of ~1.25 years per participant.
-  invariants: HIV status at enrollment (seronegative) is fixed; emergent infections are irreversible;
-    no FTC or TDF resistance was detected among incident infections in the treatment arm, preserving drug
-    susceptibility for future use.
+  objects: HIV-seronegative individuals at high risk of acquisition; intracellular
+    antiretroviral drug metabolites (FTC-TP, TFV-DP); hazard rates of seroconversion
+    per person-year of follow-up; adherence fractions (pill counts, dispensation records,
+    self-report).
+  unknown: The relative risk reduction (1 − hazard ratio) of HIV acquisition attributable
+    to daily oral FTC–TDF versus placebo, and the dose–response relationship between
+    detectable intracellular drug concentration and protection.
+  constraints: Participants must be HIV-seronegative at enrollment (preexisting infections
+    confound resistance profiles). Adherence is self-reported and subject to placebo-design
+    bias. Intracellular drug assays detect metabolites for only ~14 days post-dose,
+    capping the observable adherence window. Rectal mucosal transmission differs mechanistically
+    from the mucosal pathways where circumcision provides partial protection.
+  objective: Establish a statistically significant relative risk reduction in HIV
+    incidence for FTC–TDF versus placebo, with a biologically plausible adherence–efficacy
+    gradient confirming pharmacological rather than behavioral causation.
+  regime: Moderate-sample randomized controlled trial (N ≈ 2500, ~3300 person-years)
+    in a high-incidence population; efficacy measured as hazard ratio over a median
+    follow-up of ~1.25 years per participant.
+  invariants: HIV status at enrollment (seronegative) is fixed; emergent infections
+    are irreversible; no FTC or TDF resistance was detected among incident infections
+    in the treatment arm, preserving drug susceptibility for future use.
 failed_attempts:
-- approach: Postexposure chemoprophylaxis (PEP) requiring exposure recognition and initiation within 72
-    hours
+- approach: Postexposure chemoprophylaxis (PEP) requiring exposure recognition and
+    initiation within 72 hours
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: PEP required the person to recognize a potential exposure event and then initiate therapy
-    within a hard 72-hour window — a discontinuous behavioral threshold the authors explicitly labeled
-    a substantial limitation, making real-world uptake unreliable.
+  why_it_failed: PEP required the person to recognize a potential exposure event and
+    then initiate therapy within a hard 72-hour window — a discontinuous behavioral
+    threshold the authors explicitly labeled a substantial limitation, making real-world
+    uptake unreliable.
   span: s:004
 - approach: Behavioral risk-reduction counseling as the primary preventive intervention
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Behavioral risk-reduction counseling had not been shown to be superior to standard counseling
-    for this population, meaning its protective effect could not be cleanly separated from general risk-awareness
-    or Hawthorne-type confounding.
+  why_it_failed: Behavioral risk-reduction counseling had not been shown to be superior
+    to standard counseling for this population, meaning its protective effect could
+    not be cleanly separated from general risk-awareness or Hawthorne-type confounding.
   span: s:038
 - approach: Male circumcision as a biological barrier to HIV acquisition
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Male circumcision provides partial protection against heterosexual transmission but was
-    not expected to protect against transmission through rectal mucosa, leaving a mechanistic gap for
-    the population most affected.
+  why_it_failed: Male circumcision provides partial protection against heterosexual
+    transmission but was not expected to protect against transmission through rectal
+    mucosa, leaving a mechanistic gap for the population most affected.
   span: s:038
 - approach: Tenofovir 1% vaginal gel (adapted concept for rectal use)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Tenofovir vaginal gel had reduced HIV infection by 39% among women, but the safety and
-    utility of tenofovir topical formulations for rectal use were unknown, making direct transfer of the
-    approach untestable.
+  why_it_failed: Tenofovir vaginal gel had reduced HIV infection by 39% among women,
+    but the safety and utility of tenofovir topical formulations for rectal use were
+    unknown, making direct transfer of the approach untestable.
   span: s:038
 operator_interface:
   requires:
   - A target system whose vulnerability window is continuous rather than event-triggered
-  - A pharmacologically active agent with demonstrated pre-exposure protective activity in model organisms
+  - A pharmacologically active agent with demonstrated pre-exposure protective activity
+    in model organisms
   - A measurable intracellular biomarker to verify actual exposure to the agent
   - A population identifiable by elevated baseline risk for enrollment
   produces:
@@ -93,66 +101,73 @@ operator_interface:
   - A dose-dependent efficacy gradient verifiable via biomarker detection
   - A randomized-controlled-trial-grade efficacy estimate (RRR = 1 − HR)
   conflicts_with:
-  - Populations where unrecognized acute infection at enrollment risks selecting for drug resistance
-  - Contexts where the agent's subtherapeutic exposure is insufficient to prevent resistance emergence
-    in already-infected subjects
-  - Scenarios requiring protection at non-rectal/non-mucosal transmission routes without re-validation
+  - Populations where unrecognized acute infection at enrollment risks selecting for
+    drug resistance
+  - Contexts where the agent's subtherapeutic exposure is insufficient to prevent
+    resistance emergence in already-infected subjects
+  - Scenarios requiring protection at non-rectal/non-mucosal transmission routes without
+    re-validation
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: continuous_preemptive_coverage_replacement
-  abstract_form: 'Replace a time-constrained reactive intervention (requiring event detection and a bounded
-    response window) with a continuous preemptive intervention administered independently of event occurrence,
-    converting a conditional-response problem into an unconditional-maintenance problem.
+  abstract_form: 'Replace a time-constrained reactive intervention (requiring event
+    detection and a bounded response window) with a continuous preemptive intervention
+    administered independently of event occurrence, converting a conditional-response
+    problem into an unconditional-maintenance problem.
 
     '
-  before_state: 'A system vulnerable to a discrete harmful event, where the only available protective
-    intervention requires (a) recognizing that the event has occurred or is imminent and (b) acting within
-    a narrow temporal window after the event. Protection is therefore contingent on detection accuracy
-    and response latency.
+  before_state: 'A system vulnerable to a discrete harmful event, where the only available
+    protective intervention requires (a) recognizing that the event has occurred or
+    is imminent and (b) acting within a narrow temporal window after the event. Protection
+    is therefore contingent on detection accuracy and response latency.
 
     '
-  obstacle: 'The protective intervention''s efficacy is gated by the subject''s ability to recognize the
-    exposure event and initiate therapy within a strict deadline (e.g., 72 hours). Both recognition and
-    timed response are substantial practical limitations, making real-world coverage unreliable.
+  obstacle: 'The protective intervention''s efficacy is gated by the subject''s ability
+    to recognize the exposure event and initiate therapy within a strict deadline
+    (e.g., 72 hours). Both recognition and timed response are substantial practical
+    limitations, making real-world coverage unreliable.
 
     '
-  transformation: 'Redefine the intervention as a daily maintenance state rather than an event-triggered
-    response. The protective agent is maintained at a steady intracellular concentration continuously,
-    so that when the harmful event occurs, the system is already in a protected state without requiring
-    any recognition or timed action.
+  transformation: 'Redefine the intervention as a daily maintenance state rather than
+    an event-triggered response. The protective agent is maintained at a steady intracellular
+    concentration continuously, so that when the harmful event occurs, the system
+    is already in a protected state without requiring any recognition or timed action.
 
     '
-  invariant_exploited: 'The protective agent''s intracellular active metabolite persists for an extended
-    period (14+ days) after the last dose, creating a temporal buffer that decouples dosing frequency
-    from exposure timing. Efficacy scales monotonically with detectable drug concentration, providing
-    a verifiable dose–response gradient.
+  invariant_exploited: 'The protective agent''s intracellular active metabolite persists
+    for an extended period (14+ days) after the last dose, creating a temporal buffer
+    that decouples dosing frequency from exposure timing. Efficacy scales monotonically
+    with detectable drug concentration, providing a verifiable dose–response gradient.
 
     '
-  cost_paid: 'Continuous daily administration regardless of actual exposure frequency; subtherapeutic
-    systemic drug exposure that may cause subclinical renal and bone-density signals; risk of selecting
-    drug resistance if administered during unrecognized acute infection; adherence-dependent efficacy
-    (protection drops sharply below ~50% pill use).
+  cost_paid: 'Continuous daily administration regardless of actual exposure frequency;
+    subtherapeutic systemic drug exposure that may cause subclinical renal and bone-density
+    signals; risk of selecting drug resistance if administered during unrecognized
+    acute infection; adherence-dependent efficacy (protection drops sharply below
+    ~50% pill use).
 
     '
   preconditions:
   - The harmful event's timing is unpredictable or unrecognizable by the subject
-  - A pharmacological agent exists with demonstrated pre-exposure protective activity in model systems
+  - A pharmacological agent exists with demonstrated pre-exposure protective activity
+    in model systems
   - An intracellular biomarker assay can verify actual drug exposure post hoc
   - The target population can be identified by elevated baseline risk for enrollment
-  - The agent does not cause harm if taken during an unrecognized pre-existing infection (or screening
-    is feasible)
+  - The agent does not cause harm if taken during an unrecognized pre-existing infection
+    (or screening is feasible)
   failure_modes:
-  - If the subject does not maintain the daily maintenance state (adherence < 50%), protection degrades
-    sharply toward the unprotected baseline
-  - If the subject is already infected at initiation, subtherapeutic drug pressure may select for drug-resistant
-    strains
-  - If the protective agent's intracellular persistence is shorter than the inter-dose interval, continuous
-    coverage is lost
-  - If the population or transmission route differs from the validated context, efficacy cannot be assumed
-    to transfer
+  - If the subject does not maintain the daily maintenance state (adherence < 50%),
+    protection degrades sharply toward the unprotected baseline
+  - If the subject is already infected at initiation, subtherapeutic drug pressure
+    may select for drug-resistant strains
+  - If the protective agent's intracellular persistence is shorter than the inter-dose
+    interval, continuous coverage is lost
+  - If the population or transmission route differs from the validated context, efficacy
+    cannot be assumed to transfer
 sources:
 - id: PMC-3079639
-  title: Preexposure Chemoprophylaxis for HIV Prevention in Men Who Have Sex with Men
+  title: Preexposure Chemoprophylaxis for HIV Prevention in Men Who Have Sex with
+    Men
   url: https://doi.org/10.1056/nejmoa1011205
 solves:
 - P-preexposure-chemoprophylaxis-for-hiv-prevention-in-men-w
@@ -196,6 +211,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -207,6 +207,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

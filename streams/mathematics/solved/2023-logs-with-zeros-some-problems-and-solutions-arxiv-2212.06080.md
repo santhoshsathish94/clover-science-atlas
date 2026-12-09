@@ -12,120 +12,138 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e6801c650cbbc4c870e61c8b4f0582df0a58beabd8e129cfa23ebf3e8d3e39ad
-one_sentence_insight: Average treatment effects for log-like transformations of outcomes containing zeros
-  are arbitrarily sensitive to the units of measurement and cannot be interpreted as percentage effects.
-the_trick: The authors prove a formal trilemma showing that no treatment effect parameter can simultaneously
-  be an average of individual-level effects, invariant to rescaling of outcome units, and point-identified
-  from marginal distributions alone when zeros are present. The key mechanism is decomposing the ATE into
-  intensive and extensive margin contributions, where the extensive-margin term grows logarithmically
-  with the scale factor while the intensive-margin term remains scale-invariant.
-counterfactual: Without this trilemma, researchers would continue reporting arcsinh-based estimates as
-  "percentage effects" even though multiplying the outcome by 100 can change the estimate by more than
-  100% of its original value. The field would lack a principled framework for choosing among alternative
-  estimators.
+one_sentence_insight: Average treatment effects for log-like transformations of outcomes
+  containing zeros are arbitrarily sensitive to the units of measurement and cannot
+  be interpreted as percentage effects.
+the_trick: The authors prove a formal trilemma showing that no treatment effect parameter
+  can simultaneously be an average of individual-level effects, invariant to rescaling
+  of outcome units, and point-identified from marginal distributions alone when zeros
+  are present. The key mechanism is decomposing the ATE into intensive and extensive
+  margin contributions, where the extensive-margin term grows logarithmically with
+  the scale factor while the intensive-margin term remains scale-invariant.
+counterfactual: Without this trilemma, researchers would continue reporting arcsinh-based
+  estimates as "percentage effects" even though multiplying the outcome by 100 can
+  change the estimate by more than 100% of its original value. The field would lack
+  a principled framework for choosing among alternative estimators.
 enabling_conditions:
 - Outcome variable is weakly positive and can equal zero (e.g., earnings data)
 - Treatment affects the extensive margin, meaning P(Y(1)=0) differs from P(Y(0)=0)
 - Transformation function m(y) behaves like log(y) for large y
 problem_structure:
-  objects: Weakly positive outcome variable Y ∈ [0,∞) with potential outcomes (Y(1), Y(0)) under treatment
-    and control, log-like transformation functions m(y) satisfying m(y)/log(y) → 1 as y → ∞, and scale
-    factor a > 0 for unit rescaling.
-  unknown: Whether any treatment effect parameter θ = E[m(aY(1)) - m(aY(0))] can simultaneously satisfy
-    individual-level averaging, scale invariance, and point identification from marginal distributions.
-  constraints: Outcome must be weakly positive with possible zeros; transformation must approximate log
-    behavior at large values; treatment may affect extensive margin (probability of being positive); no
-    parametric assumptions on joint distribution of potential outcomes.
-  objective: Establish an impossibility result (trilemma) proving that at least one of three desirable
-    properties must be sacrificed, and provide a menu of alternative estimators with clear interpretations.
-  regime: General nonparametric setting with discrete or continuous outcomes; asymptotic behavior as scale
-    factor a → ∞ or a → 0; finite-sample empirical replication across published applications.
-  invariants: The intensive-margin contribution (both outcomes positive) is scale-invariant for large
-    a; the extensive-margin contribution (one outcome zero) grows as log(a) times the extensive margin
-    effect P(Y(1)>0) - P(Y(0)>0).
+  objects: Weakly positive outcome variable Y ∈ [0,∞) with potential outcomes (Y(1),
+    Y(0)) under treatment and control, log-like transformation functions m(y) satisfying
+    m(y)/log(y) → 1 as y → ∞, and scale factor a > 0 for unit rescaling.
+  unknown: Whether any treatment effect parameter θ = E[m(aY(1)) - m(aY(0))] can simultaneously
+    satisfy individual-level averaging, scale invariance, and point identification
+    from marginal distributions.
+  constraints: Outcome must be weakly positive with possible zeros; transformation
+    must approximate log behavior at large values; treatment may affect extensive
+    margin (probability of being positive); no parametric assumptions on joint distribution
+    of potential outcomes.
+  objective: Establish an impossibility result (trilemma) proving that at least one
+    of three desirable properties must be sacrificed, and provide a menu of alternative
+    estimators with clear interpretations.
+  regime: General nonparametric setting with discrete or continuous outcomes; asymptotic
+    behavior as scale factor a → ∞ or a → 0; finite-sample empirical replication across
+    published applications.
+  invariants: The intensive-margin contribution (both outcomes positive) is scale-invariant
+    for large a; the extensive-margin contribution (one outcome zero) grows as log(a)
+    times the extensive margin effect P(Y(1)>0) - P(Y(0)>0).
 failed_attempts:
 - approach: Simulation-based demonstrations of unit sensitivity in specific applications
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Previous work showed in simulations or selected applications that results for log(1+Y)
-    or arcsinh(Y) may be sensitive to units, but lacked a general theoretical proof that scale-dependence
-    is unavoidable for any log-like transformation.
+  why_it_failed: Previous work showed in simulations or selected applications that
+    results for log(1+Y) or arcsinh(Y) may be sensitive to units, but lacked a general
+    theoretical proof that scale-dependence is unavoidable for any log-like transformation.
   span: s:014
 - approach: Mullahy and Norton (2023) marginal effects from linear regressions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: While showing marginal effects are scale-sensitive, this concurrent work did not prove
-    that scale-dependence is a necessary feature of any identified ATE well-defined with zero-valued outcomes,
-    nor that the dependence is arbitrarily bad.
+  why_it_failed: While showing marginal effects are scale-sensitive, this concurrent
+    work did not prove that scale-dependence is a necessary feature of any identified
+    ATE well-defined with zero-valued outcomes, nor that the dependence is arbitrarily
+    bad.
   span: s:014
 - approach: Structural equations approaches with semi-elasticity interpretations
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Structural equations approaches reached diverging conclusions, with some finding semi-elasticity
-    interpretations valid and others finding inconsistency, but none established a formal impossibility
-    result showing the problem cannot be fixed by choosing a better transformation.
+  why_it_failed: Structural equations approaches reached diverging conclusions, with
+    some finding semi-elasticity interpretations valid and others finding inconsistency,
+    but none established a formal impossibility result showing the problem cannot
+    be fixed by choosing a better transformation.
   span: s:015
 operator_interface:
   requires:
-  - A contrast functional θ(a) = E[m(a·Y(1))] − E[m(a·Y(0))] where m is increasing and m(y)/log(y) → 1
-    as y → ∞
-  - The outcome variable Y must be weakly positive (Y ∈ [0, ∞)) with a non-degenerate mass at zero
-  - A known or hypothesized extensive-margin effect P(Y(1) > 0) ≠ P(Y(0) > 0) for scale-dependence to
-    be non-trivial
+  - A contrast functional θ(a) = E[m(a·Y(1))] − E[m(a·Y(0))] where m is increasing
+    and m(y)/log(y) → 1 as y → ∞
+  - The outcome variable Y must be weakly positive (Y ∈ [0, ∞)) with a non-degenerate
+    mass at zero
+  - A known or hypothesized extensive-margin effect P(Y(1) > 0) ≠ P(Y(0) > 0) for
+    scale-dependence to be non-trivial
   produces:
-  - A formal trilemma proving that no estimator can simultaneously satisfy individual-level averaging,
-    scale-invariance, and point-identification from marginals alone
-  - A quantitative decomposition showing θ(a) ≈ θ_intensive + log(a) × extensive_margin, enabling sensitivity
-    analysis via unit rescaling
-  - A menu of alternative estimands each sacrificing exactly one of the three trilemma properties
+  - A formal trilemma proving that no estimator can simultaneously satisfy individual-level
+    averaging, scale-invariance, and point-identification from marginals alone
+  - A quantitative decomposition showing θ(a) ≈ θ_intensive + log(a) × extensive_margin,
+    enabling sensitivity analysis via unit rescaling
+  - A menu of alternative estimands each sacrificing exactly one of the three trilemma
+    properties
   conflicts_with:
-  - When Y can take negative values the log-like transformation m is not defined on the full support
-  - When the extensive margin is exactly zero (P(Y(1)=0) = P(Y(0)=0)) the scale-dependence vanishes and
-    the trilemma is non-binding
+  - When Y can take negative values the log-like transformation m is not defined on
+    the full support
+  - When the extensive margin is exactly zero (P(Y(1)=0) = P(Y(0)=0)) the scale-dependence
+    vanishes and the trilemma is non-binding
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: impossibility_trilemma_via_margin_decomposition
-  abstract_form: 'A contrast functional decomposed into intensive and extensive margin contributions is
-    shown to exhibit unbounded scale-dependence on the extensive-margin term, establishing a formal trilemma
-    that no estimator can simultaneously be an average of individual-level effects, invariant to rescaling,
-    and point-identified from marginal distributions alone.
+  abstract_form: 'A contrast functional decomposed into intensive and extensive margin
+    contributions is shown to exhibit unbounded scale-dependence on the extensive-margin
+    term, establishing a formal trilemma that no estimator can simultaneously be an
+    average of individual-level effects, invariant to rescaling, and point-identified
+    from marginal distributions alone.
 
     '
-  before_state: 'A scalar contrast functional θ(a) = E[m(a·Y(1))] − E[m(a·Y(0))] applied to a weakly positive
-    outcome with a point mass at zero, where m grows logarithmically at infinity.
+  before_state: 'A scalar contrast functional θ(a) = E[m(a·Y(1))] − E[m(a·Y(0))] applied
+    to a weakly positive outcome with a point mass at zero, where m grows logarithmically
+    at infinity.
 
     '
-  obstacle: 'The extensive-margin contribution (where one potential outcome is zero and the other is positive)
-    grows as log(a) under rescaling by a, making the overall estimate arbitrarily sensitive to the unit
-    of measurement—no choice of log-like transformation m can eliminate this dependence.
+  obstacle: 'The extensive-margin contribution (where one potential outcome is zero
+    and the other is positive) grows as log(a) under rescaling by a, making the overall
+    estimate arbitrarily sensitive to the unit of measurement—no choice of log-like
+    transformation m can eliminate this dependence.
 
     '
-  transformation: 'Decompose θ(a) into an intensive-margin integral (both outcomes positive, scale-invariant
-    for large a) and an extensive-margin sum (one outcome zero, contributing log(a)·ΔP where ΔP = P(Y(1)>0)
-    − P(Y(0)>0)); prove that for every target value θ* there exists a rescaling a achieving it, establishing
-    the impossibility trilemma.
+  transformation: 'Decompose θ(a) into an intensive-margin integral (both outcomes
+    positive, scale-invariant for large a) and an extensive-margin sum (one outcome
+    zero, contributing log(a)·ΔP where ΔP = P(Y(1)>0) − P(Y(0)>0)); prove that for
+    every target value θ* there exists a rescaling a achieving it, establishing the
+    impossibility trilemma.
 
     '
-  invariant_exploited: 'The asymptotic identity m(a·y) − m(0) ≈ log(a) + log(y) for large a and y > 0,
-    which isolates the scale factor log(a) as a multiplicative weight on the extensive-margin probability
-    difference, decoupling it from the intensive-margin ratio log(y₁/y₀).
+  invariant_exploited: 'The asymptotic identity m(a·y) − m(0) ≈ log(a) + log(y) for
+    large a and y > 0, which isolates the scale factor log(a) as a multiplicative
+    weight on the extensive-margin probability difference, decoupling it from the
+    intensive-margin ratio log(y₁/y₀).
 
     '
-  cost_paid: 'One of three desirable properties (individual-level averaging, scale-invariance, point-identification)
-    must be sacrificed; no free lunch exists—each alternative estimand gives up exactly one property.
+  cost_paid: 'One of three desirable properties (individual-level averaging, scale-invariance,
+    point-identification) must be sacrificed; no free lunch exists—each alternative
+    estimand gives up exactly one property.
 
     '
   preconditions:
-  - Outcome Y is weakly positive with Y ∈ [0, ∞) and P(Y = 0) > 0 under at least one treatment arm
+  - Outcome Y is weakly positive with Y ∈ [0, ∞) and P(Y = 0) > 0 under at least one
+    treatment arm
   - Transformation m satisfies m(y)/log(y) → 1 as y → ∞ (log-like growth at infinity)
   - The extensive margin is non-degenerate, i.e., P(Y(1) > 0) ≠ P(Y(0) > 0)
   failure_modes:
-  - If Y can take negative values the log-like transformation is undefined on the full support and the
-    decomposition does not apply
-  - If P(Y(1) = 0) = P(Y(0) = 0) exactly, the extensive-margin term vanishes and scale-dependence is bounded,
-    so the trilemma is non-binding
-  - For continuous treatments the decomposition extends but requires additional regularity on the conditional
-    distribution of dose
+  - If Y can take negative values the log-like transformation is undefined on the
+    full support and the decomposition does not apply
+  - If P(Y(1) = 0) = P(Y(0) = 0) exactly, the extensive-margin term vanishes and scale-dependence
+    is bounded, so the trilemma is non-binding
+  - For continuous treatments the decomposition extends but requires additional regularity
+    on the conditional distribution of dose
 sources:
 - id: ARXIV-2212.06080
   title: Logs with Zeros? Some Problems and Solutions
@@ -170,6 +188,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

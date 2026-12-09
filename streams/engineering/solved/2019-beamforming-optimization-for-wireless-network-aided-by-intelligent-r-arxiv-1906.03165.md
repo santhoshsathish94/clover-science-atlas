@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1906.03165
 kind: solved_problem
-title: Beamforming Optimization for Wireless Network Aided by Intelligent Reflecting Surface With Discrete
-  Phase Shifts
+title: Beamforming Optimization for Wireless Network Aided by Intelligent Reflecting
+  Surface With Discrete Phase Shifts
 year: 2019
 streams:
 - engineering
@@ -13,143 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 98c0fb5b8301c2f64de78e57dc32d580ae87ca05d49d0e81ed503c3573bd29e3
-one_sentence_insight: Discrete phase shifts at an IRS cause only a constant power loss in dB regardless
-  of element count, preserving the full asymptotic array gain even with 1-bit hardware.
-the_trick: Reformulate the mixed-integer non-linear program for single-user power minimization into an
-  integer linear program by encoding each element's discrete phase choice as an SOS1 binary vector, making
-  globally optimal solutions reachable via branch-and-bound. Then apply a successive refinement algorithm
-  that optimizes one element's phase at a time while holding others fixed, exploiting the fact that the
-  objective becomes linear in each individual phase variable, yielding a closed-form nearest-discrete-value
-  update rule.
-counterfactual: Without the ILP reformulation and successive refinement, the only practical approach is
-  to relax discrete phases to continuous, solve, then quantize to the nearest discrete value—a method
-  shown to be ineffective for low-resolution IRS (especially 1-bit) in multiuser interference-limited
-  scenarios. The gap between theoretical continuous-phase gains and realizable discrete-phase performance
-  would remain unbridgeable for practical hardware.
+one_sentence_insight: Discrete phase shifts at an IRS cause only a constant power
+  loss in dB regardless of element count, preserving the full asymptotic array gain
+  even with 1-bit hardware.
+the_trick: Reformulate the mixed-integer non-linear program for single-user power
+  minimization into an integer linear program by encoding each element's discrete
+  phase choice as an SOS1 binary vector, making globally optimal solutions reachable
+  via branch-and-bound. Then apply a successive refinement algorithm that optimizes
+  one element's phase at a time while holding others fixed, exploiting the fact that
+  the objective becomes linear in each individual phase variable, yielding a closed-form
+  nearest-discrete-value update rule.
+counterfactual: Without the ILP reformulation and successive refinement, the only
+  practical approach is to relax discrete phases to continuous, solve, then quantize
+  to the nearest discrete value—a method shown to be ineffective for low-resolution
+  IRS (especially 1-bit) in multiuser interference-limited scenarios. The gap between
+  theoretical continuous-phase gains and realizable discrete-phase performance would
+  remain unbridgeable for practical hardware.
 enabling_conditions:
-- Single-user case admits MRT precoding, reducing the problem to a quadratic form in the phase-shift vector
-  that can be linearized via SOS1 encoding.
-- For any single IRS element with all others fixed, the objective is linear in that element's complex
-  phase factor, enabling a closed-form nearest-discrete-value update.
-- Asymptotic regime (N to infinity) under Rayleigh fading makes quantization errors i.i.d. across elements,
-  yielding a constant power-loss factor independent of N.
-- Multiuser case requires zero-forcing precoding at the AP with at least as many antennas as users (M
-  >= K) to decouple interference before optimizing IRS phases.
+- Single-user case admits MRT precoding, reducing the problem to a quadratic form
+  in the phase-shift vector that can be linearized via SOS1 encoding.
+- For any single IRS element with all others fixed, the objective is linear in that
+  element's complex phase factor, enabling a closed-form nearest-discrete-value update.
+- Asymptotic regime (N to infinity) under Rayleigh fading makes quantization errors
+  i.i.d. across elements, yielding a constant power-loss factor independent of N.
+- Multiuser case requires zero-forcing precoding at the AP with at least as many antennas
+  as users (M >= K) to decouple interference before optimizing IRS phases.
 problem_structure:
-  objects: A diagonal IRS phase-shift matrix Theta with N elements, each constrained to a finite discrete
-    set of L phase levels; continuous transmit precoding vectors at a multi-antenna access point; composite
-    channel matrices combining AP-to-IRS, IRS-to-user, and AP-to-user direct links.
-  unknown: The optimal discrete phase-shift vector for the IRS (each element choosing from L discrete
-    levels) jointly with continuous precoding vectors at the AP, minimizing total transmit power subject
-    to per-user SINR constraints.
-  constraints: Each IRS element's phase shift is restricted to a finite discrete set F of L values (e.g.,
-    L=2 for 1-bit, L=4 for 2-bit), determined by the number of PIN diodes available per element. The combined
-    optimization couples continuous precoder variables with discrete phase-shift variables, creating a
-    mixed-integer non-linear program.
-  objective: Minimize the AP's total transmit power subject to minimum SINR requirements at each user,
-    over both continuous precoding vectors and discrete IRS phase shifts.
-  regime: Finite-N regime with practical discrete hardware (b=1 to 3 bits per element); asymptotic N-to-infinity
-    regime under Rayleigh fading where quantization loss converges to a constant.
-  invariants: The asymptotic power ratio eta(b) between discrete and continuous phase shifts converges
-    to a constant determined solely by the bit resolution b, independent of the number of elements N.
-    The objective function is non-decreasing over successive refinement iterations and upper-bounded,
-    guaranteeing convergence.
+  objects: A diagonal IRS phase-shift matrix Theta with N elements, each constrained
+    to a finite discrete set of L phase levels; continuous transmit precoding vectors
+    at a multi-antenna access point; composite channel matrices combining AP-to-IRS,
+    IRS-to-user, and AP-to-user direct links.
+  unknown: The optimal discrete phase-shift vector for the IRS (each element choosing
+    from L discrete levels) jointly with continuous precoding vectors at the AP, minimizing
+    total transmit power subject to per-user SINR constraints.
+  constraints: Each IRS element's phase shift is restricted to a finite discrete set
+    F of L values (e.g., L=2 for 1-bit, L=4 for 2-bit), determined by the number of
+    PIN diodes available per element. The combined optimization couples continuous
+    precoder variables with discrete phase-shift variables, creating a mixed-integer
+    non-linear program.
+  objective: Minimize the AP's total transmit power subject to minimum SINR requirements
+    at each user, over both continuous precoding vectors and discrete IRS phase shifts.
+  regime: Finite-N regime with practical discrete hardware (b=1 to 3 bits per element);
+    asymptotic N-to-infinity regime under Rayleigh fading where quantization loss
+    converges to a constant.
+  invariants: The asymptotic power ratio eta(b) between discrete and continuous phase
+    shifts converges to a constant determined solely by the bit resolution b, independent
+    of the number of elements N. The objective function is non-decreasing over successive
+    refinement iterations and upper-bounded, guaranteeing convergence.
 failed_attempts:
 - approach: Continuous-phase relaxation followed by nearest-value quantization
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Relaxing discrete phases to continuous and then quantizing to the nearest discrete value
-    remains suboptimal because the underlying problem is still non-convex after relaxation, and direct
-    quantization performs poorly with low-resolution phase shifters (e.g., 1-bit) in multiuser settings
-    with severe co-channel interference.
+  why_it_failed: Relaxing discrete phases to continuous and then quantizing to the
+    nearest discrete value remains suboptimal because the underlying problem is still
+    non-convex after relaxation, and direct quantization performs poorly with low-resolution
+    phase shifters (e.g., 1-bit) in multiuser settings with severe co-channel interference.
   span: s:020
-- approach: Assuming continuous phase shifts at every IRS element (ignoring hardware discreteness)
+- approach: Assuming continuous phase shifts at every IRS element (ignoring hardware
+    discreteness)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior IRS-aided communication works assumed continuous phase shifts, which is practically
-    difficult to implement because each additional phase-shift level demands more PIN diodes per element
-    and more control pins at the IRS controller, making element design harder due to limited physical
-    size.
+  why_it_failed: Prior IRS-aided communication works assumed continuous phase shifts,
+    which is practically difficult to implement because each additional phase-shift
+    level demands more PIN diodes per element and more control pins at the IRS controller,
+    making element design harder due to limited physical size.
   span: s:007
 operator_interface:
   requires:
-  - A composite objective that is linear in each discrete variable when all other discrete variables are
-    held fixed (separable coordinate-wise linearity)
-  - A finite discrete alphabet F of size L per variable, with a well-defined nearest-element projection
-    onto F
-  - A continuous relaxation of the discrete problem that is tractable (provides a benchmark and initialization)
+  - A composite objective that is linear in each discrete variable when all other
+    discrete variables are held fixed (separable coordinate-wise linearity)
+  - A finite discrete alphabet F of size L per variable, with a well-defined nearest-element
+    projection onto F
+  - A continuous relaxation of the discrete problem that is tractable (provides a
+    benchmark and initialization)
   produces:
-  - Globally optimal discrete assignment for single-variable-coupled problems (via exact ILP/SOS1 reformulation)
-  - A locally optimal discrete assignment with monotone non-decreasing objective for multi-variable-coupled
-    problems (via successive refinement)
-  - An asymptotic constant power-loss bound η(b) independent of problem dimension N
+  - Globally optimal discrete assignment for single-variable-coupled problems (via
+    exact ILP/SOS1 reformulation)
+  - A locally optimal discrete assignment with monotone non-decreasing objective for
+    multi-variable-coupled problems (via successive refinement)
+  - An asymptotic constant power-loss bound η(b) independent of problem dimension
+    N
   conflicts_with:
-  - Problems where fixing all-but-one discrete variable does NOT yield a tractable sub-problem (non-separable
-    coupling)
-  - Regimes requiring globally optimal solutions for multi-variable-coupled problems (successive refinement
-    gives only local optima)
-  - Low-resolution (b=1) multi-user interference-limited scenarios where the relax-then-quantize baseline
-    is already ineffective and no exact ILP reformulation exists
+  - Problems where fixing all-but-one discrete variable does NOT yield a tractable
+    sub-problem (non-separable coupling)
+  - Regimes requiring globally optimal solutions for multi-variable-coupled problems
+    (successive refinement gives only local optima)
+  - Low-resolution (b=1) multi-user interference-limited scenarios where the relax-then-quantize
+    baseline is already ineffective and no exact ILP reformulation exists
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: discrete_reformulation_and_coordinate_refinement
-  abstract_form: 'Reformulate a mixed-integer non-linear program over discrete variables coupled to continuous
-    variables into an integer linear program via SOS1 binary encoding, then apply coordinate-wise successive
-    refinement exploiting per-variable linearity to obtain locally optimal discrete assignments with a
-    dimension-independent asymptotic performance bound.
+  abstract_form: 'Reformulate a mixed-integer non-linear program over discrete variables
+    coupled to continuous variables into an integer linear program via SOS1 binary
+    encoding, then apply coordinate-wise successive refinement exploiting per-variable
+    linearity to obtain locally optimal discrete assignments with a dimension-independent
+    asymptotic performance bound.
 
     '
-  before_state: 'A continuous optimization problem over N variables, each constrained to a finite discrete
-    alphabet of L levels, coupled to continuous auxiliary variables through a non-linear objective; the
-    joint feasible set is non-convex and the discrete-continuous coupling makes the problem NP-hard.
+  before_state: 'A continuous optimization problem over N variables, each constrained
+    to a finite discrete alphabet of L levels, coupled to continuous auxiliary variables
+    through a non-linear objective; the joint feasible set is non-convex and the discrete-continuous
+    coupling makes the problem NP-hard.
 
     '
-  obstacle: 'The discrete constraint set is non-convex and couples with continuous variables, so (a) continuous
-    relaxation followed by nearest-discrete quantization is suboptimal—especially at low resolution—and
-    (b) exhaustive search over L^N combinations is exponential; no prior method addressed the MINLP structure
-    arising from discrete variables jointly optimized with continuous ones.
+  obstacle: 'The discrete constraint set is non-convex and couples with continuous
+    variables, so (a) continuous relaxation followed by nearest-discrete quantization
+    is suboptimal—especially at low resolution—and (b) exhaustive search over L^N
+    combinations is exponential; no prior method addressed the MINLP structure arising
+    from discrete variables jointly optimized with continuous ones.
 
     '
-  transformation: '(1) Encode each discrete variable as an SOS1 binary vector of length L, linearizing
-    the non-linear objective into an ILP solvable by branch-and-bound for the single-variable-coupled
-    case. (2) For the multi-variable-coupled case, exploit the fact that fixing all variables except one
-    renders the objective linear in the remaining variable''s complex exponential, yielding a closed-form
-    nearest-discrete-value update; sweep all N variables iteratively for monotone convergence to a local
+  transformation: '(1) Encode each discrete variable as an SOS1 binary vector of length
+    L, linearizing the non-linear objective into an ILP solvable by branch-and-bound
+    for the single-variable-coupled case. (2) For the multi-variable-coupled case,
+    exploit the fact that fixing all variables except one renders the objective linear
+    in the remaining variable''s complex exponential, yielding a closed-form nearest-discrete-value
+    update; sweep all N variables iteratively for monotone convergence to a local
     optimum.
 
     '
-  invariant_exploited: 'Coordinate-wise linearity: the objective is linear in e^{jθ_n} for any single
-    variable n when all others are fixed, enabling a closed-form nearest-discrete-value update. Asymptotic
-    law of large numbers: under i.i.d. uniform quantization error over [-π/2^b, π/2^b], the expected power
-    ratio E(e^{jθ̄}) = (2^b/π)sin(π/2^b) converges to a constant independent of N, so the discrete-vs-continuous
-    performance gap is a fixed dB loss regardless of problem scale.
+  invariant_exploited: 'Coordinate-wise linearity: the objective is linear in e^{jθ_n}
+    for any single variable n when all others are fixed, enabling a closed-form nearest-discrete-value
+    update. Asymptotic law of large numbers: under i.i.d. uniform quantization error
+    over [-π/2^b, π/2^b], the expected power ratio E(e^{jθ̄}) = (2^b/π)sin(π/2^b)
+    converges to a constant independent of N, so the discrete-vs-continuous performance
+    gap is a fixed dB loss regardless of problem scale.
 
     '
-  cost_paid: 'Exact ILP via SOS1 is tractable only for single-variable-coupled problems; for multi-variable-coupled
-    problems, successive refinement yields only a local optimum (not global). The global optimum for multi-variable
-    problems requires exhaustive search over L^N combinations, which is exponential in N. The ZF-based
-    multi-user extension requires at least as many continuous-side resources as discrete-side users.
+  cost_paid: 'Exact ILP via SOS1 is tractable only for single-variable-coupled problems;
+    for multi-variable-coupled problems, successive refinement yields only a local
+    optimum (not global). The global optimum for multi-variable problems requires
+    exhaustive search over L^N combinations, which is exponential in N. The ZF-based
+    multi-user extension requires at least as many continuous-side resources as discrete-side
+    users.
 
     '
   preconditions:
-  - The objective must be linear in each discrete variable's complex exponential when all other discrete
-    variables are held fixed (coordinate-wise separability)
+  - The objective must be linear in each discrete variable's complex exponential when
+    all other discrete variables are held fixed (coordinate-wise separability)
   - The discrete alphabet must be finite and enumerable (L levels per variable)
-  - For the asymptotic constant-loss bound, quantization errors must be i.i.d. uniform across variables
-    (e.g., Rayleigh fading with M=1)
+  - For the asymptotic constant-loss bound, quantization errors must be i.i.d. uniform
+    across variables (e.g., Rayleigh fading with M=1)
   failure_modes:
-  - When variables are strongly coupled such that fixing all-but-one does not simplify the sub-problem,
-    the successive refinement update loses its closed-form structure
-  - In multi-variable-coupled settings, successive refinement converges to a local optimum that can be
-    far from the global optimum, especially at low resolution (b=1)
-  - The asymptotic constant-loss guarantee requires i.i.d. channel statistics; correlated or deterministic
-    channels can break the uniform quantization error assumption
-  - The relax-then-quantize baseline (the natural fallback) is ineffective at low resolution in interference-limited
-    multi-variable scenarios, leaving no good approximate starting point
+  - When variables are strongly coupled such that fixing all-but-one does not simplify
+    the sub-problem, the successive refinement update loses its closed-form structure
+  - In multi-variable-coupled settings, successive refinement converges to a local
+    optimum that can be far from the global optimum, especially at low resolution
+    (b=1)
+  - The asymptotic constant-loss guarantee requires i.i.d. channel statistics; correlated
+    or deterministic channels can break the uniform quantization error assumption
+  - The relax-then-quantize baseline (the natural fallback) is ineffective at low
+    resolution in interference-limited multi-variable scenarios, leaving no good approximate
+    starting point
 sources:
 - id: ARXIV-1906.03165
-  title: Beamforming Optimization for Wireless Network Aided by Intelligent Reflecting Surface With Discrete
-    Phase Shifts
+  title: Beamforming Optimization for Wireless Network Aided by Intelligent Reflecting
+    Surface With Discrete Phase Shifts
   url: https://doi.org/10.1109/tcomm.2019.2958916
 solves:
 - P-beamforming-optimization-for-wireless-network-aided-by-i
@@ -161,9 +180,10 @@ breaks_obstacle:
 depends_on:
 - id: ARXIV-1810.03961
   span: s:002
-  reason: '[s:002] explicitly cites the IRS-enhanced wireless network architecture (joint active and passive
-    beamforming via a large passive reflecting surface with individually tunable phase shifts) as the
-    foundational system model upon which discrete-phase-shift optimization is built.'
+  reason: '[s:002] explicitly cites the IRS-enhanced wireless network architecture
+    (joint active and passive beamforming via a large passive reflecting surface with
+    individually tunable phase shifts) as the foundational system model upon which
+    discrete-phase-shift optimization is built.'
 combines_with:
 - ARXIV-2103.15154
 provenance:
@@ -196,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,135 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: fcb959aa3237197c7790221e0793f35d5c658bb8c33346ba488be04d907feeb4
-one_sentence_insight: A distance-7 surface-code logical qubit on superconducting hardware achieves 0.143%
-  error per cycle and outlives its best physical qubit by 2.4×, proving exponential error suppression
-  below threshold is real.
-the_trick: Improved fabrication, participation-ratio engineering, and circuit-parameter optimization push
-  physical coherence times high enough (T₁ = 68 μs, T₂,CPMG = 89 μs) to operate below threshold. Data-qubit
-  leakage removal (DQLR) actively swaps leakage excitations off data qubits, boosting the suppression
-  factor Λ by 35%, while a streaming real-time decoder with 63 ± 17 μs latency keeps classical decoding
-  within the 1.1 μs cycle budget.
-counterfactual: Without DQLR, the distance-5 suppression factor Λ drops by roughly 35%, pushing the logical
-  error rate back toward or above threshold. Without a real-time decoder fast enough for the 1.1 μs cycle
-  time, syndrome data would pile up and non-deterministic logical operations would stall the entire fault-tolerant
-  pipeline.
+one_sentence_insight: A distance-7 surface-code logical qubit on superconducting hardware
+  achieves 0.143% error per cycle and outlives its best physical qubit by 2.4×, proving
+  exponential error suppression below threshold is real.
+the_trick: Improved fabrication, participation-ratio engineering, and circuit-parameter
+  optimization push physical coherence times high enough (T₁ = 68 μs, T₂,CPMG = 89
+  μs) to operate below threshold. Data-qubit leakage removal (DQLR) actively swaps
+  leakage excitations off data qubits, boosting the suppression factor Λ by 35%, while
+  a streaming real-time decoder with 63 ± 17 μs latency keeps classical decoding within
+  the 1.1 μs cycle budget.
+counterfactual: Without DQLR, the distance-5 suppression factor Λ drops by roughly
+  35%, pushing the logical error rate back toward or above threshold. Without a real-time
+  decoder fast enough for the 1.1 μs cycle time, syndrome data would pile up and non-deterministic
+  logical operations would stall the entire fault-tolerant pipeline.
 enabling_conditions:
-- Physical error rate below the surface-code threshold, enabled by improved fabrication and coherence
-  times (T₁ = 68 μs, T₂,CPMG = 89 μs)
-- Active data-qubit leakage removal (DQLR) to prevent leakage excitations from degrading logical performance
-  disproportionately at larger distances
-- Real-time streaming decoder (sparse blossom algorithm, 63 ± 17 μs latency) matching the 1.1 μs syndrome-extraction
-  cycle time
-- High-accuracy offline decoders (neural network, ensembled matching synthesis) fine-tuned or reinforcement-learned
-  to adapt to device noise
+- Physical error rate below the surface-code threshold, enabled by improved fabrication
+  and coherence times (T₁ = 68 μs, T₂,CPMG = 89 μs)
+- Active data-qubit leakage removal (DQLR) to prevent leakage excitations from degrading
+  logical performance disproportionately at larger distances
+- Real-time streaming decoder (sparse blossom algorithm, 63 ± 17 μs latency) matching
+  the 1.1 μs syndrome-extraction cycle time
+- High-accuracy offline decoders (neural network, ensembled matching synthesis) fine-tuned
+  or reinforcement-learned to adapt to device noise
 problem_structure:
-  objects: Logical qubits encoded in surface codes of distance d on superconducting processors; physical
-    data qubits, measure qubits, and leakage-removal qubits; syndrome measurement outcomes (parity bits);
-    classical decoder processing syndrome streams.
-  unknown: The logical error rate per cycle ε_d as a function of code distance d, and whether the suppression
-    factor Λ = ε_d / ε_{d+2} exceeds 1 (below-threshold operation with exponential error decay).
-  constraints: Physical error rate must be below a critical threshold p_thr; syndrome extraction cycles
-    are 1.1 μs; leakage to higher transmon states acts as a correlated error source; high-energy impact
-    events cause burst errors localized to ~30-qubit neighborhoods; classical decoder latency must not
-    exceed cycle time.
-  objective: Demonstrate that ε_d decreases exponentially with d (Λ > 1), achieving a logical qubit whose
-    lifetime exceeds the best physical qubit lifetime, and sustain below-threshold operation under real-time
-    decoding.
-  regime: Sub-threshold physical error regime on superconducting hardware with distances d = 3, 5, 7;
-    extrapolation to d = 27 (1,457 qubits) for 10⁻⁶ logical error rate; stability tested over 15-hour
-    runs.
-  invariants: The logical eigenstate (X_L or Z_L of the ZXXZ surface code) is preserved across cycles
-    when correction succeeds; syndrome parity structure is conserved per cycle; Λ remains stable across
-    recalibration cycles (average Λ = 2.18 ± 0.07 over 15 hours).
+  objects: Logical qubits encoded in surface codes of distance d on superconducting
+    processors; physical data qubits, measure qubits, and leakage-removal qubits;
+    syndrome measurement outcomes (parity bits); classical decoder processing syndrome
+    streams.
+  unknown: The logical error rate per cycle ε_d as a function of code distance d,
+    and whether the suppression factor Λ = ε_d / ε_{d+2} exceeds 1 (below-threshold
+    operation with exponential error decay).
+  constraints: Physical error rate must be below a critical threshold p_thr; syndrome
+    extraction cycles are 1.1 μs; leakage to higher transmon states acts as a correlated
+    error source; high-energy impact events cause burst errors localized to ~30-qubit
+    neighborhoods; classical decoder latency must not exceed cycle time.
+  objective: Demonstrate that ε_d decreases exponentially with d (Λ > 1), achieving
+    a logical qubit whose lifetime exceeds the best physical qubit lifetime, and sustain
+    below-threshold operation under real-time decoding.
+  regime: Sub-threshold physical error regime on superconducting hardware with distances
+    d = 3, 5, 7; extrapolation to d = 27 (1,457 qubits) for 10⁻⁶ logical error rate;
+    stability tested over 15-hour runs.
+  invariants: The logical eigenstate (X_L or Z_L of the ZXXZ surface code) is preserved
+    across cycles when correction succeeds; syndrome parity structure is conserved
+    per cycle; Λ remains stable across recalibration cycles (average Λ = 2.18 ± 0.07
+    over 15 hours).
 failed_attempts:
 - approach: Repetition codes on prior superconducting processors
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: High-energy impact events occurring approximately once every 10 seconds caused large
-    correlated error bursts that manifested a logical error floor around 10⁻⁶, preventing further exponential
-    suppression of logical error with increasing code distance.
+  why_it_failed: High-energy impact events occurring approximately once every 10 seconds
+    caused large correlated error bursts that manifested a logical error floor around
+    10⁻⁶, preventing further exponential suppression of logical error with increasing
+    code distance.
   span: s:023
 - approach: Surface codes without data-qubit leakage removal
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Leakage to higher excited states of transmon qubits, if unaddressed, degraded logical
-    performance disproportionately at larger code distances, confounding the measurement of true below-threshold
-    suppression and reducing Λ by roughly 35%.
+  why_it_failed: Leakage to higher excited states of transmon qubits, if unaddressed,
+    degraded logical performance disproportionately at larger code distances, confounding
+    the measurement of true below-threshold suppression and reducing Λ by roughly
+    35%.
   span: s:021
 - approach: Classical decoding without real-time streaming capability
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Syndrome information produced by the quantum device at 1.1 μs cycle intervals must be
-    decoded as fast as it is generated, but prior decoders could not keep pace, and syndrome measurement
-    counts grow quadratically with code distance, compounding the real-time decoding bottleneck.
+  why_it_failed: Syndrome information produced by the quantum device at 1.1 μs cycle
+    intervals must be decoded as fast as it is generated, but prior decoders could
+    not keep pace, and syndrome measurement counts grow quadratically with code distance,
+    compounding the real-time decoding bottleneck.
   span: s:005
 operator_interface:
   requires:
   - Physical error rate strictly below the code threshold p_thr
-  - Syndrome extraction cycle time fast enough that a classical decoder can keep pace (latency < cycle
-    time)
+  - Syndrome extraction cycle time fast enough that a classical decoder can keep pace
+    (latency < cycle time)
   - Ability to detect and remove leakage excitations from data qubits each cycle
   - Multi-qubit entangling gates with fidelity sufficient to place p below p_thr
   produces:
-  - Exponential logical error suppression ε_d ~ (p/p_thr)^{(d+1)/2} with measured suppression factor Λ
-    > 2
-  - Logical qubit lifetime exceeding the best constituent physical qubit lifetime (beyond-breakeven)
-  - A scalable logical error budget parameterized by (p, p_thr, d) for arbitrary code distance
+  - Exponential logical error suppression ε_d ~ (p/p_thr)^{(d+1)/2} with measured
+    suppression factor Λ > 2
+  - Logical qubit lifetime exceeding the best constituent physical qubit lifetime
+    (beyond-breakeven)
+  - A scalable logical error budget parameterized by (p, p_thr, d) for arbitrary code
+    distance
   conflicts_with:
-  - Correlated error bursts (e.g., cosmic-ray / phonon events) that create spatially localized multi-qubit
-    failures exceeding the code's correction radius
-  - Physical error rate at or above threshold where increasing distance d amplifies rather than suppresses
-    logical error
-  - Decoder latency exceeding the syndrome cycle time, stalling the fault-tolerant pipeline
+  - Correlated error bursts (e.g., cosmic-ray / phonon events) that create spatially
+    localized multi-qubit failures exceeding the code's correction radius
+  - Physical error rate at or above threshold where increasing distance d amplifies
+    rather than suppresses logical error
+  - Decoder latency exceeding the syndrome cycle time, stalling the fault-tolerant
+    pipeline
 operator_card:
   operator_class: error_correction_or_channel_polarization
-  abstract_form: 'Encode fragile information into a redundant multi-component code whose logical error
-    rate decreases exponentially with code distance, provided the physical error rate is below a critical
-    threshold and a real-time decoder keeps pace with syndrome generation.
+  abstract_form: 'Encode fragile information into a redundant multi-component code
+    whose logical error rate decreases exponentially with code distance, provided
+    the physical error rate is below a critical threshold and a real-time decoder
+    keeps pace with syndrome generation.
 
     '
-  before_state: 'A set of noisy physical components, each with error rate p, where p is close to but below
-    a critical threshold p_thr; logical information is unprotected and errors accumulate linearly.
+  before_state: 'A set of noisy physical components, each with error rate p, where
+    p is close to but below a critical threshold p_thr; logical information is unprotected
+    and errors accumulate linearly.
 
     '
-  obstacle: 'Three coupled obstructions: (1) physical error rate too high for exponential suppression
-    to manifest, (2) leakage to non-computational states degrades logical fidelity disproportionately
-    at larger distances, and (3) classical decoder latency exceeds the syndrome extraction cycle time,
-    preventing real-time feedback.
+  obstacle: 'Three coupled obstructions: (1) physical error rate too high for exponential
+    suppression to manifest, (2) leakage to non-computational states degrades logical
+    fidelity disproportionately at larger distances, and (3) classical decoder latency
+    exceeds the syndrome extraction cycle time, preventing real-time feedback.
 
     '
-  transformation: '(a) Improve component coherence and reduce p via fabrication and parameter engineering
-    so that p < p_thr. (b) After each syndrome extraction cycle, detect and swap leakage excitations from
-    data components to ancillary components, annihilating the leakage subspace. (c) Deploy a streaming
-    decoder on a constant-size graph buffer that processes syndrome data in real time within the cycle-time
-    budget, enabling continuous error correction without pipeline stalls.
+  transformation: '(a) Improve component coherence and reduce p via fabrication and
+    parameter engineering so that p < p_thr. (b) After each syndrome extraction cycle,
+    detect and swap leakage excitations from data components to ancillary components,
+    annihilating the leakage subspace. (c) Deploy a streaming decoder on a constant-size
+    graph buffer that processes syndrome data in real time within the cycle-time budget,
+    enabling continuous error correction without pipeline stalls.
 
     '
-  invariant_exploited: 'The topological structure of the code guarantees that logical errors require strings
-    of physical errors spanning the full code distance d; when p < p_thr, the probability of such strings
-    decreases as (p/p_thr)^{(d+1)/2}, yielding exponential suppression. Leakage is orthogonal to the computational
-    subspace and can be detected and relocated without disturbing encoded logical information.
+  invariant_exploited: 'The topological structure of the code guarantees that logical
+    errors require strings of physical errors spanning the full code distance d; when
+    p < p_thr, the probability of such strings decreases as (p/p_thr)^{(d+1)/2}, yielding
+    exponential suppression. Leakage is orthogonal to the computational subspace and
+    can be detected and relocated without disturbing encoded logical information.
 
     '
-  cost_paid: 'Quadratic growth in syndrome measurements per cycle with code distance d; O(d²) physical
-    components per logical qubit; real-time classical decoder must sustain sub-microsecond latency per
-    cycle; residual correlated error bursts (occurring ~once per 10⁸ cycles) impose a logical error floor
-    of ~10⁻¹⁰ that scales poorly with distance.
+  cost_paid: 'Quadratic growth in syndrome measurements per cycle with code distance
+    d; O(d²) physical components per logical qubit; real-time classical decoder must
+    sustain sub-microsecond latency per cycle; residual correlated error bursts (occurring
+    ~once per 10⁸ cycles) impose a logical error floor of ~10⁻¹⁰ that scales poorly
+    with distance.
 
     '
   preconditions:
   - Physical error rate p must be strictly below the code threshold p_thr
-  - Leakage detection and removal must be available as a per-cycle operation on data components
-  - Classical decoder throughput must exceed syndrome generation rate (latency < cycle time)
+  - Leakage detection and removal must be available as a per-cycle operation on data
+    components
+  - Classical decoder throughput must exceed syndrome generation rate (latency < cycle
+    time)
   - Component coherence times must be stable over the full experiment duration (hours)
   failure_modes:
-  - Correlated error bursts (spatially localized, ~30-component neighborhoods) create a logical error
-    floor ~10⁻¹⁰ that does not decrease with increasing distance
-  - If p ≥ p_thr, increasing distance d amplifies logical error rather than suppressing it
-  - Decoder latency exceeding cycle time stalls the error-correction pipeline, reverting to uncorrected
-    behavior
-  - Error budget overpredicts suppression factor Λ by ~14%, indicating unmodeled error channels that grow
-    in relative importance as p decreases
+  - Correlated error bursts (spatially localized, ~30-component neighborhoods) create
+    a logical error floor ~10⁻¹⁰ that does not decrease with increasing distance
+  - If p ≥ p_thr, increasing distance d amplifies logical error rather than suppressing
+    it
+  - Decoder latency exceeding cycle time stalls the error-correction pipeline, reverting
+    to uncorrected behavior
+  - Error budget overpredicts suppression factor Λ by ~14%, indicating unmodeled error
+    channels that grow in relative importance as p decreases
 sources:
 - id: PMC-11864966
   title: Quantum error correction below the surface code threshold
@@ -189,6 +207,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

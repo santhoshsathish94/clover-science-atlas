@@ -12,129 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 7927a119bb35fdc870b0fba9956d0e126029a6feacd79161452383c9a03f4cc8
-one_sentence_insight: A Rockafellar–Uryasev auxiliary function converts risk-averse submodular maximization
-  into a tractable grid search over a scalar threshold, restoring submodularity for greedy.
-the_trick: The Rockafellar–Uryasev auxiliary function H(S, τ) = τ − (1/α)·E[(τ − f(S,y))₊] is provably
-  monotone submodular in S for any fixed τ, even though CVaR itself is not submodular in S. This unlocks
-  the standard greedy algorithm at each discretized τ on a grid over [0, Γ], and the best (S, τ) pair
-  across all grid points yields a (1/(1+k_f))-approximation guarantee with a controllable additive error.
-counterfactual: Without the auxiliary reformulation, one must directly optimize CVaR over discrete sets,
-  which Maehara (2015) proved admits no polynomial-time multiplicative approximation under reasonable
-  complexity assumptions. The only prior workaround—selecting a distribution over sets rather than a single
-  set—fails when a one-shot decision is required.
+one_sentence_insight: A Rockafellar–Uryasev auxiliary function converts risk-averse
+  submodular maximization into a tractable grid search over a scalar threshold, restoring
+  submodularity for greedy.
+the_trick: The Rockafellar–Uryasev auxiliary function H(S, τ) = τ − (1/α)·E[(τ − f(S,y))₊]
+  is provably monotone submodular in S for any fixed τ, even though CVaR itself is
+  not submodular in S. This unlocks the standard greedy algorithm at each discretized
+  τ on a grid over [0, Γ], and the best (S, τ) pair across all grid points yields
+  a (1/(1+k_f))-approximation guarantee with a controllable additive error.
+counterfactual: Without the auxiliary reformulation, one must directly optimize CVaR
+  over discrete sets, which Maehara (2015) proved admits no polynomial-time multiplicative
+  approximation under reasonable complexity assumptions. The only prior workaround—selecting
+  a distribution over sets rather than a single set—fails when a one-shot decision
+  is required.
 enabling_conditions:
 - f(S, y) is normalized, monotone, and submodular in S for every realization y
 - The ground set is constrained by a matroid (greedy subroutine requires matroid structure)
 - A known upper bound Γ on the threshold τ is available
 - CVaR tail parameter α is not too small (additive error scales as 1/α − 1)
 problem_structure:
-  objects: A finite ground set X with a matroid constraint, a monotone submodular set function f(S, y)
-    parameterized by a random variable y with known distribution, and a scalar threshold τ ∈ [0, Γ].
-  unknown: The single set S ⊆ X maximizing CVaR_α(f(S, y)) under the matroid constraint, approximated
-    via joint optimization over (S, τ).
-  constraints: Matroid independence constraint on S; f(S, y) must be normalized, monotone, and submodular
-    in S for every y; τ is discretized on a grid with separation Δ over [0, Γ].
-  objective: Maximize CVaR_α(S) = max_τ H(S, τ), equivalently maximize the auxiliary function H(S, τ)
-    jointly over S and τ, achieving a (1/(1+k_f))-approximation with additive error.
-  regime: Finite discrete ground set with a finite or discretely sampled distribution over y; sampling
-    oracle uses n_s = O((1/ε²) log(1/δ)) samples; polynomial-time regime in |X|, Γ/Δ, and n_s.
-  invariants: Monotonicity and submodularity of f(·, y) in S are preserved for every fixed y and hence
-    inherited by H(·, τ) for any fixed τ; the matroid rank constraint is maintained throughout greedy
-    selection.
+  objects: A finite ground set X with a matroid constraint, a monotone submodular
+    set function f(S, y) parameterized by a random variable y with known distribution,
+    and a scalar threshold τ ∈ [0, Γ].
+  unknown: The single set S ⊆ X maximizing CVaR_α(f(S, y)) under the matroid constraint,
+    approximated via joint optimization over (S, τ).
+  constraints: Matroid independence constraint on S; f(S, y) must be normalized, monotone,
+    and submodular in S for every y; τ is discretized on a grid with separation Δ
+    over [0, Γ].
+  objective: Maximize CVaR_α(S) = max_τ H(S, τ), equivalently maximize the auxiliary
+    function H(S, τ) jointly over S and τ, achieving a (1/(1+k_f))-approximation with
+    additive error.
+  regime: Finite discrete ground set with a finite or discretely sampled distribution
+    over y; sampling oracle uses n_s = O((1/ε²) log(1/δ)) samples; polynomial-time
+    regime in |X|, Γ/Δ, and n_s.
+  invariants: Monotonicity and submodularity of f(·, y) in S are preserved for every
+    fixed y and hence inherited by H(·, τ) for any fixed τ; the matroid rank constraint
+    is maintained throughout greedy selection.
 failed_attempts:
 - approach: Direct CVaR maximization via greedy on the submodular set function
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: CVaR of a submodular set function is neither submodular nor supermodular in S, so the
-    standard greedy algorithm's approximation guarantees do not apply, and Maehara (2015) proved no polynomial-time
-    multiplicative approximation exists under reasonable complexity assumptions.
+  why_it_failed: CVaR of a submodular set function is neither submodular nor supermodular
+    in S, so the standard greedy algorithm's approximation guarantees do not apply,
+    and Maehara (2015) proved no polynomial-time multiplicative approximation exists
+    under reasonable complexity assumptions.
   span: s:011
-- approach: Portfolio optimization — selecting a distribution over sets (Ohsaka & Yoshida, 2017)
+- approach: Portfolio optimization — selecting a distribution over sets (Ohsaka &
+    Yoshida, 2017)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: This approach sidesteps hardness by outputting a distribution over sets rather than a
-    single set, which is inapplicable when a one-shot deterministic decision is required, such as sensor
-    placement or vehicle assignment.
+  why_it_failed: This approach sidesteps hardness by outputting a distribution over
+    sets rather than a single set, which is inapplicable when a one-shot deterministic
+    decision is required, such as sensor placement or vehicle assignment.
   span: s:012
 - approach: Continuous submodular extension (Wilder, 2018)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Wilder extended the portfolio approach to continuous submodular functions achieving a
-    (1−1/e)-approximation, but this does not directly apply to discrete submodular set functions which
-    are the natural objects in combinatorial optimization problems.
+  why_it_failed: Wilder extended the portfolio approach to continuous submodular functions
+    achieving a (1−1/e)-approximation, but this does not directly apply to discrete
+    submodular set functions which are the natural objects in combinatorial optimization
+    problems.
   span: s:011
 operator_interface:
   requires:
-  - A set function f(S, y) that is normalized, monotone, and submodular in S for every realization y of
-    a random variable y
+  - A set function f(S, y) that is normalized, monotone, and submodular in S for every
+    realization y of a random variable y
   - A matroid constraint on the ground set X (independence oracle available)
   - A known finite upper bound Gamma on the scalar auxiliary parameter tau
   - A sampling oracle for y with known or estimable distribution
   produces:
-  - A single set S* together with a scalar tau* achieving a (1/(1+k_f))-multiplicative approximation of
-    CVaR_alpha(S*) minus additive error terms (discretization gap Delta and curvature-dependent tail term)
-  - A polynomial-time guarantee O(ceil(Gamma/Delta) * |X|^2 * n_s) where n_s is the sampling budget
+  - A single set S* together with a scalar tau* achieving a (1/(1+k_f))-multiplicative
+    approximation of CVaR_alpha(S*) minus additive error terms (discretization gap
+    Delta and curvature-dependent tail term)
+  - A polynomial-time guarantee O(ceil(Gamma/Delta) * |X|^2 * n_s) where n_s is the
+    sampling budget
   conflicts_with:
-  - When f(S, y) is not submodular in S for some realizations y, Lemma 1 (submodularity of H) fails and
-    the greedy subroutine loses its approximation guarantee
-  - When no matroid constraint is present, the greedy subroutine does not achieve the (1/(1+k_f)) bound
-  - When alpha is very small (thin tail), the additive term Gamma*(1/alpha - 1) dominates and the guarantee
-    becomes vacuous
+  - When f(S, y) is not submodular in S for some realizations y, Lemma 1 (submodularity
+    of H) fails and the greedy subroutine loses its approximation guarantee
+  - When no matroid constraint is present, the greedy subroutine does not achieve
+    the (1/(1+k_f)) bound
+  - When alpha is very small (thin tail), the additive term Gamma*(1/alpha - 1) dominates
+    and the guarantee becomes vacuous
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reformulate a risk-averse objective (CVaR) over a combinatorial set function—where the
-    objective is provably not submodular—into a joint optimization over the set and an auxiliary scalar
-    parameter, such that for each fixed scalar value the objective becomes submodular in the set, enabling
-    a standard greedy solver to be applied at each discretized scalar grid point and the best pair selected
+  abstract_form: 'Reformulate a risk-averse objective (CVaR) over a combinatorial
+    set function—where the objective is provably not submodular—into a joint optimization
+    over the set and an auxiliary scalar parameter, such that for each fixed scalar
+    value the objective becomes submodular in the set, enabling a standard greedy
+    solver to be applied at each discretized scalar grid point and the best pair selected
     post hoc.
 
     '
-  before_state: 'A monotone submodular set function f(S, y) parameterized by a random variable y, to be
-    maximized in expectation of its worst-alpha-tail (CVaR) over sets S drawn from a matroid-constrained
-    ground set. The CVaR objective is neither submodular nor supermodular in S, so no greedy or local-search
-    guarantee applies.
+  before_state: 'A monotone submodular set function f(S, y) parameterized by a random
+    variable y, to be maximized in expectation of its worst-alpha-tail (CVaR) over
+    sets S drawn from a matroid-constrained ground set. The CVaR objective is neither
+    submodular nor supermodular in S, so no greedy or local-search guarantee applies.
 
     '
-  obstacle: 'The CVaR of a submodular set function is not itself submodular in S; prior negative results
-    (Maehara 2015) rule out any polynomial-time multiplicative approximation for direct CVaR maximization
-    under standard complexity assumptions. Portfolio/distribution-over-sets relaxations sidestep the hardness
-    but do not yield a single set.
+  obstacle: 'The CVaR of a submodular set function is not itself submodular in S;
+    prior negative results (Maehara 2015) rule out any polynomial-time multiplicative
+    approximation for direct CVaR maximization under standard complexity assumptions.
+    Portfolio/distribution-over-sets relaxations sidestep the hardness but do not
+    yield a single set.
 
     '
-  transformation: 'Introduce the Rockafellar–Uryasev auxiliary function H(S, tau) = tau - (1/alpha) *
-    E[(tau - f(S,y))_+], which is provably monotone submodular in S for any fixed tau (Lemma 1). Discretize
-    tau over [0, Gamma] with grid spacing Delta, run the standard greedy algorithm on H(·, tau_i) at each
-    grid point under the matroid constraint, collect all candidate (S_i, tau_i) pairs, and return the
-    pair maximizing H. This reduces the intractable single-objective problem to a family of tractable
-    submodular maximization problems indexed by a scalar parameter.
+  transformation: 'Introduce the Rockafellar–Uryasev auxiliary function H(S, tau)
+    = tau - (1/alpha) * E[(tau - f(S,y))_+], which is provably monotone submodular
+    in S for any fixed tau (Lemma 1). Discretize tau over [0, Gamma] with grid spacing
+    Delta, run the standard greedy algorithm on H(·, tau_i) at each grid point under
+    the matroid constraint, collect all candidate (S_i, tau_i) pairs, and return the
+    pair maximizing H. This reduces the intractable single-objective problem to a
+    family of tractable submodular maximization problems indexed by a scalar parameter.
 
     '
-  invariant_exploited: 'The positive-part penalty (tau - f(S,y))_+ is convex and non-increasing in f(S,y);
-    combined with submodularity of f in S, the expectation E[(tau - f(S,y))_+] is supermodular in S, so
-    subtracting it from the linear term tau yields a submodular H in S. This algebraic identity—convexity
-    of the hinge composed with submodularity of the inner function—preserves the diminishing-returns property
-    that greedy exploits.
+  invariant_exploited: 'The positive-part penalty (tau - f(S,y))_+ is convex and non-increasing
+    in f(S,y); combined with submodularity of f in S, the expectation E[(tau - f(S,y))_+]
+    is supermodular in S, so subtracting it from the linear term tau yields a submodular
+    H in S. This algebraic identity—convexity of the hinge composed with submodularity
+    of the inner function—preserves the diminishing-returns property that greedy exploits.
 
     '
-  cost_paid: '(1) Scalar discretization: the tau-grid introduces an additive error Delta, reducible linearly
-    in compute. (2) Curvature-dependent additive term: (k_f/(1+k_f)) * Gamma * (1/alpha - 1), which blows
-    up for small alpha (thin tail). (3) Sampling error: O(1/epsilon^2 * log(1/delta)) samples needed for
-    epsilon-accurate CVaR estimation, adding to total error. (4) Requires a known upper bound Gamma on
-    tau; overly large Gamma inflates runtime.
+  cost_paid: '(1) Scalar discretization: the tau-grid introduces an additive error
+    Delta, reducible linearly in compute. (2) Curvature-dependent additive term: (k_f/(1+k_f))
+    * Gamma * (1/alpha - 1), which blows up for small alpha (thin tail). (3) Sampling
+    error: O(1/epsilon^2 * log(1/delta)) samples needed for epsilon-accurate CVaR
+    estimation, adding to total error. (4) Requires a known upper bound Gamma on tau;
+    overly large Gamma inflates runtime.
 
     '
   preconditions:
-  - f(S, y) must be normalized, monotone, and submodular in S for every realization y
+  - f(S, y) must be normalized, monotone, and submodular in S for every realization
+    y
   - The feasible sets must form a matroid (independence oracle available)
   - A finite upper bound Gamma on the auxiliary scalar tau must be known or estimable
   - A sampling oracle for y with known or estimable distribution must be available
   failure_modes:
-  - If f(S, y) fails to be submodular for even one realization y, Lemma 1 breaks and the greedy subroutine
-    loses its (1/(1+k_f)) guarantee
-  - Without a matroid constraint, the greedy subroutine does not achieve the stated approximation ratio
-  - For very small alpha (thin tail), the additive curvature term Gamma*(1/alpha - 1) dominates, rendering
-    the multiplicative guarantee vacuous
-  - If Gamma is set too large relative to Delta, the number of grid points and hence runtime scales prohibitively
+  - If f(S, y) fails to be submodular for even one realization y, Lemma 1 breaks and
+    the greedy subroutine loses its (1/(1+k_f)) guarantee
+  - Without a matroid constraint, the greedy subroutine does not achieve the stated
+    approximation ratio
+  - For very small alpha (thin tail), the additive curvature term Gamma*(1/alpha -
+    1) dominates, rendering the multiplicative guarantee vacuous
+  - If Gamma is set too large relative to Delta, the number of grid points and hence
+    runtime scales prohibitively
 sources:
 - id: ARXIV-1807.09358
   title: An Approximation Algorithm for Risk-averse Submodular Optimization
@@ -180,6 +200,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

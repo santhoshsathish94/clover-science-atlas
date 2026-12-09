@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3659198
 kind: solved_problem
-title: 'Mediation analysis allowing for exposure–mediator interactions and causal interpretation: Theoretical
-  assumptions and implementation with SAS and SPSS macros'
+title: 'Mediation analysis allowing for exposure–mediator interactions and causal
+  interpretation: Theoretical assumptions and implementation with SAS and SPSS macros'
 year: 2013
 streams:
 - mathematics
@@ -13,148 +13,166 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 2572d74017cf847d81f0412bd87cf0d54e01d2f071b4feb951bce2cc0638e6d8
-one_sentence_insight: Causal mediation analysis can be extended to handle exposure–mediator interactions
-  and non-linear models by defining direct and indirect effects through counterfactual quantities that
-  decompose the total effect additively or multiplicatively.
-the_trick: Define controlled direct effect, natural direct effect, and natural indirect effect in the
-  counterfactual framework, then estimate them by plugging regression coefficients from a mediator model
-  and an outcome model that includes an exposure–mediator interaction term into closed-form formulas.
-  The natural direct effect changes exposure while holding the mediator at its untreated potential level;
-  the natural indirect effect fixes exposure and moves the mediator between its treated and untreated
-  potential levels. This guarantees TE = NDE + NIE for continuous outcomes and TE = NDE × NIE (on the
-  odds-ratio scale) for binary outcomes.
-counterfactual: Without counterfactual definitions, the Baron–Kenny product method cannot decompose the
-  total effect when an interaction term is present, because the old direct and indirect formulas no longer
-  sum to the total effect. The interaction coefficient θ₃ is left unattributed, making the decomposition
-  incomplete and the causal interpretation invalid.
+one_sentence_insight: Causal mediation analysis can be extended to handle exposure–mediator
+  interactions and non-linear models by defining direct and indirect effects through
+  counterfactual quantities that decompose the total effect additively or multiplicatively.
+the_trick: Define controlled direct effect, natural direct effect, and natural indirect
+  effect in the counterfactual framework, then estimate them by plugging regression
+  coefficients from a mediator model and an outcome model that includes an exposure–mediator
+  interaction term into closed-form formulas. The natural direct effect changes exposure
+  while holding the mediator at its untreated potential level; the natural indirect
+  effect fixes exposure and moves the mediator between its treated and untreated potential
+  levels. This guarantees TE = NDE + NIE for continuous outcomes and TE = NDE × NIE
+  (on the odds-ratio scale) for binary outcomes.
+counterfactual: Without counterfactual definitions, the Baron–Kenny product method
+  cannot decompose the total effect when an interaction term is present, because the
+  old direct and indirect formulas no longer sum to the total effect. The interaction
+  coefficient θ₃ is left unattributed, making the decomposition incomplete and the
+  causal interpretation invalid.
 enabling_conditions:
-- No unmeasured mediator-outcome confounder affected by the treatment (cross-world independence)
+- No unmeasured mediator-outcome confounder affected by the treatment (cross-world
+  independence)
 - Correct temporal ordering of exposure, mediator, and outcome
-- No uncontrolled treatment-outcome or treatment-mediator confounding (or treatment randomized)
-- For binary outcomes, rare-outcome assumption for odds-ratio-to-risk-ratio approximation, or use of a
-  log-link model
+- No uncontrolled treatment-outcome or treatment-mediator confounding (or treatment
+  randomized)
+- For binary outcomes, rare-outcome assumption for odds-ratio-to-risk-ratio approximation,
+  or use of a log-link model
 problem_structure:
-  objects: A directed acyclic causal graph with exposure A, mediator M, outcome Y, and confounders C₁
-    (exposure-outcome) and C₂ (mediator-outcome). Regression coefficient vectors θ = (θ₁, θ₂, θ₃) from
-    the outcome model and β from the mediator model.
-  unknown: The natural direct effect (NDE), natural indirect effect (NIE), controlled direct effect (CDE),
-    and total effect (TE) as functions of the regression coefficients, evaluated at specified exposure
-    levels.
-  constraints: The decomposition TE = NDE + NIE must hold exactly for continuous outcomes; for binary
-    outcomes the multiplicative odds-ratio identity must hold. The mediator-outcome confounder must not
-    be affected by treatment. The outcome model must include the exposure–mediator interaction term θ₃.
-  objective: Identify and consistently estimate causal direct and indirect effects under explicit identifiability
-    assumptions, enabling valid decomposition of the total effect even in the presence of interaction
-    and non-linearity.
-  regime: Finite-sample regression setting with continuous, dichotomous, or count outcomes; standard asymptotic
-    inference via delta method or bootstrap for standard errors.
-  invariants: The additive decomposition TE = NDE + NIE (continuous outcome) or multiplicative decomposition
-    on the odds-ratio scale (binary outcome) is preserved regardless of the magnitude of the interaction
-    coefficient θ₃.
+  objects: A directed acyclic causal graph with exposure A, mediator M, outcome Y,
+    and confounders C₁ (exposure-outcome) and C₂ (mediator-outcome). Regression coefficient
+    vectors θ = (θ₁, θ₂, θ₃) from the outcome model and β from the mediator model.
+  unknown: The natural direct effect (NDE), natural indirect effect (NIE), controlled
+    direct effect (CDE), and total effect (TE) as functions of the regression coefficients,
+    evaluated at specified exposure levels.
+  constraints: The decomposition TE = NDE + NIE must hold exactly for continuous outcomes;
+    for binary outcomes the multiplicative odds-ratio identity must hold. The mediator-outcome
+    confounder must not be affected by treatment. The outcome model must include the
+    exposure–mediator interaction term θ₃.
+  objective: Identify and consistently estimate causal direct and indirect effects
+    under explicit identifiability assumptions, enabling valid decomposition of the
+    total effect even in the presence of interaction and non-linearity.
+  regime: Finite-sample regression setting with continuous, dichotomous, or count
+    outcomes; standard asymptotic inference via delta method or bootstrap for standard
+    errors.
+  invariants: The additive decomposition TE = NDE + NIE (continuous outcome) or multiplicative
+    decomposition on the odds-ratio scale (binary outcome) is preserved regardless
+    of the magnitude of the interaction coefficient θ₃.
 failed_attempts:
 - approach: Baron and Kenny product method (θ₂β₁ indirect, θ₁ direct)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The product method assumes no exposure–mediator interaction, so when the interaction
-    coefficient θ₃ is nonzero the direct and indirect effect formulas no longer sum to the total effect,
-    leaving the decomposition incomplete and the causal interpretation invalid.
+  why_it_failed: The product method assumes no exposure–mediator interaction, so when
+    the interaction coefficient θ₃ is nonzero the direct and indirect effect formulas
+    no longer sum to the total effect, leaving the decomposition incomplete and the
+    causal interpretation invalid.
   span: s:012
-- approach: Requiring a significant total effect and its reduction after controlling for the mediator
+- approach: Requiring a significant total effect and its reduction after controlling
+    for the mediator
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The significance-based criteria fail in cases of inconsistent mediation where direct
-    and indirect effects have opposite signs, causing the total effect to appear null or small even though
-    substantial mediated pathways exist.
+  why_it_failed: The significance-based criteria fail in cases of inconsistent mediation
+    where direct and indirect effects have opposite signs, causing the total effect
+    to appear null or small even though substantial mediated pathways exist.
   span: s:008
-- approach: Logistic regression for binary outcomes without accounting for non-collapsibility of odds
-    ratios
+- approach: Logistic regression for binary outcomes without accounting for non-collapsibility
+    of odds ratios
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Logistic regression estimates are biased for risk-ratio causal effects when the outcome
-    is not rare, because odds ratios are non-collapsible and diverge from risk ratios as outcome prevalence
-    increases.
+  why_it_failed: Logistic regression estimates are biased for risk-ratio causal effects
+    when the outcome is not rare, because odds ratios are non-collapsible and diverge
+    from risk ratios as outcome prevalence increases.
   span: s:025
 operator_interface:
   requires:
-  - A directed acyclic causal structure with ordered variables (exposure → mediator → outcome) and identified
-    confounder sets
+  - A directed acyclic causal structure with ordered variables (exposure → mediator
+    → outcome) and identified confounder sets
   - No mediator-outcome confounder affected by the exposure (cross-world independence)
   - Correct temporal ordering of exposure, mediator, and outcome
-  - For multiplicative-link outcomes, rare-outcome condition or use of a log-link model for exact ratio-scale
-    interpretation
+  - For multiplicative-link outcomes, rare-outcome condition or use of a log-link
+    model for exact ratio-scale interpretation
   produces:
-  - Additive decomposition TE = NDE + NIE for continuous outcomes, or multiplicative decomposition for
-    binary outcomes, with causal interpretability under stated identifiability conditions
+  - Additive decomposition TE = NDE + NIE for continuous outcomes, or multiplicative
+    decomposition for binary outcomes, with causal interpretability under stated identifiability
+    conditions
   - Controlled direct effect (CDE) at any fixed mediator level
-  - Natural direct and natural indirect effects defined via counterfactual potential outcomes
+  - Natural direct and natural indirect effects defined via counterfactual potential
+    outcomes
   conflicts_with:
-  - Presence of unmeasured mediator-outcome confounders affected by exposure (breaks cross-world independence)
-  - Non-rare binary outcomes analyzed with logistic odds-ratio link (approximation bias)
+  - Presence of unmeasured mediator-outcome confounders affected by exposure (breaks
+    cross-world independence)
+  - Non-rare binary outcomes analyzed with logistic odds-ratio link (approximation
+    bias)
   - Violated temporal ordering among exposure, mediator, and outcome
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Decompose a total effect on an outcome into a natural direct effect and a natural indirect
-    effect by defining counterfactual potential-outcome contrasts under an explicit causal DAG, then estimating
-    each component by plugging regression coefficients from a model that includes an interaction term
-    between the treatment and the mediating variable into closed-form counterfactual expressions.
+  abstract_form: 'Decompose a total effect on an outcome into a natural direct effect
+    and a natural indirect effect by defining counterfactual potential-outcome contrasts
+    under an explicit causal DAG, then estimating each component by plugging regression
+    coefficients from a model that includes an interaction term between the treatment
+    and the mediating variable into closed-form counterfactual expressions.
 
     '
-  before_state: 'A system with a treatment variable, a mediating variable, and an outcome variable, where
-    the treatment may influence the outcome both directly and through the mediator, and where the treatment
-    and mediator may interact in their joint effect on the outcome. The total effect cannot be cleanly
-    split into additive direct and indirect parts using classical product-of-coefficients methods.
+  before_state: 'A system with a treatment variable, a mediating variable, and an
+    outcome variable, where the treatment may influence the outcome both directly
+    and through the mediator, and where the treatment and mediator may interact in
+    their joint effect on the outcome. The total effect cannot be cleanly split into
+    additive direct and indirect parts using classical product-of-coefficients methods.
 
     '
-  obstacle: 'When an interaction term between the treatment and the mediator is present in the outcome
-    model, the classical product-of-coefficients decomposition (path coefficient times mediator coefficient)
-    no longer yields a valid partition of the total effect into direct and indirect parts; the residual
-    direct effect is ill-defined and the sum of naive direct and indirect parts does not equal the total
-    effect.
+  obstacle: 'When an interaction term between the treatment and the mediator is present
+    in the outcome model, the classical product-of-coefficients decomposition (path
+    coefficient times mediator coefficient) no longer yields a valid partition of
+    the total effect into direct and indirect parts; the residual direct effect is
+    ill-defined and the sum of naive direct and indirect parts does not equal the
+    total effect.
 
     '
-  transformation: '(1) Specify a causal DAG encoding confounders and temporal ordering. (2) Define four
-    counterfactual quantities—controlled direct effect (CDE), natural direct effect (NDE), natural indirect
-    effect (NIE), and total effect (TE)—as contrasts of potential outcomes under interventions on the
-    treatment and mediator. (3) Fit a mediator model and an outcome model that includes the treatment–mediator
-    interaction term. (4) Plug estimated coefficients into closed-form counterfactual formulas that recover
-    TE = NDE + NIE (additive case) or TE = NDE × NIE (multiplicative case).
+  transformation: '(1) Specify a causal DAG encoding confounders and temporal ordering.
+    (2) Define four counterfactual quantities—controlled direct effect (CDE), natural
+    direct effect (NDE), natural indirect effect (NIE), and total effect (TE)—as contrasts
+    of potential outcomes under interventions on the treatment and mediator. (3) Fit
+    a mediator model and an outcome model that includes the treatment–mediator interaction
+    term. (4) Plug estimated coefficients into closed-form counterfactual formulas
+    that recover TE = NDE + NIE (additive case) or TE = NDE × NIE (multiplicative
+    case).
 
     '
-  invariant_exploited: 'The additive (or multiplicative) decomposition identity TE = NDE + NIE holds exactly
-    when the counterfactual definitions are used and the outcome model includes the interaction term;
-    this identity is an algebraic consequence of the law of total expectation applied to potential outcomes,
-    not an approximation.
+  invariant_exploited: 'The additive (or multiplicative) decomposition identity TE
+    = NDE + NIE holds exactly when the counterfactual definitions are used and the
+    outcome model includes the interaction term; this identity is an algebraic consequence
+    of the law of total expectation applied to potential outcomes, not an approximation.
 
     '
-  cost_paid: 'Requires measurement and adjustment for mediator-outcome confounders (including the strong
-    requirement that no mediator-outcome confounder is itself affected by the treatment); for non-rare
-    binary outcomes, logistic odds-ratio formulas introduce approximation bias requiring a log-link alternative;
-    delta-method or bootstrap standard errors are needed for uncertainty quantification of nonlinear plug-in
-    estimators.
+  cost_paid: 'Requires measurement and adjustment for mediator-outcome confounders
+    (including the strong requirement that no mediator-outcome confounder is itself
+    affected by the treatment); for non-rare binary outcomes, logistic odds-ratio
+    formulas introduce approximation bias requiring a log-link alternative; delta-method
+    or bootstrap standard errors are needed for uncertainty quantification of nonlinear
+    plug-in estimators.
 
     '
   preconditions:
-  - A correctly specified directed acyclic causal graph with identified confounder sets for treatment-outcome,
-    treatment-mediator, and mediator-outcome relationships
-  - No mediator-outcome confounder affected by the exposure (cross-world independence / no intermediate
-    confounding)
+  - A correctly specified directed acyclic causal graph with identified confounder
+    sets for treatment-outcome, treatment-mediator, and mediator-outcome relationships
+  - No mediator-outcome confounder affected by the exposure (cross-world independence
+    / no intermediate confounding)
   - Correct temporal ordering of exposure, mediator, and outcome
   - Outcome model correctly includes the exposure-mediator interaction term
-  - For ratio-scale causal effects on binary outcomes, either rare-outcome condition or use of a log-link
-    model
+  - For ratio-scale causal effects on binary outcomes, either rare-outcome condition
+    or use of a log-link model
   failure_modes:
-  - Unmeasured mediator-outcome confounder affected by exposure destroys cross-world independence and
-    invalidates causal interpretation of NDE and NIE
-  - Omission of the interaction term in the outcome model collapses the decomposition back to the biased
-    classical product method
-  - Non-rare binary outcome with logistic link produces odds-ratio approximations that diverge from true
-    risk-ratio effects
-  - Violated temporal ordering (e.g., mediator measured after outcome) makes the causal DAG misspecified
-    and all counterfactual contrasts uninterpretable
+  - Unmeasured mediator-outcome confounder affected by exposure destroys cross-world
+    independence and invalidates causal interpretation of NDE and NIE
+  - Omission of the interaction term in the outcome model collapses the decomposition
+    back to the biased classical product method
+  - Non-rare binary outcome with logistic link produces odds-ratio approximations
+    that diverge from true risk-ratio effects
+  - Violated temporal ordering (e.g., mediator measured after outcome) makes the causal
+    DAG misspecified and all counterfactual contrasts uninterpretable
 sources:
 - id: PMC-3659198
-  title: 'Mediation analysis allowing for exposure–mediator interactions and causal interpretation: Theoretical
-    assumptions and implementation with SAS and SPSS macros'
+  title: 'Mediation analysis allowing for exposure–mediator interactions and causal
+    interpretation: Theoretical assumptions and implementation with SAS and SPSS macros'
   url: https://doi.org/10.1037/a0031034
 solves:
 - P-mediation-analysis-allowing-for-exposure-mediator-intera
@@ -197,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

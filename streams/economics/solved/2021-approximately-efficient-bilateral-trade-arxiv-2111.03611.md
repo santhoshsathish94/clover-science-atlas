@@ -12,120 +12,140 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: acdf94bf135e05c1b2202b1dc747cd1752d746ad0625952183855b5608d7c57e
-one_sentence_insight: The better of a seller-pricing or buyer-pricing mechanism always guarantees at least
-  one-tenth of the first-best gains-from-trade in bilateral trade.
-the_trick: For each seller cost, the first-best gain is split into a "seller margin" (the gap from cost
-  to the median buyer value) and a "buyer margin" (the gap above the median), then the buyer margin is
-  bounded by a telescoping sum over iterated-median quantile bands, each band contributing a geometrically
-  shrinking piece captured by the buyer-pricing benchmark. This decomposition converts a continuous tail
-  integral into a discrete sum that can be compared against the buyer-pricing mechanism's guaranteed profit,
-  yielding the pointwise inequality fb(c) ≤ 2·sp(c) + 8·bp(c).
-counterfactual: Without the quantile-partition telescoping argument, there is no way to relate the continuous
-  tail of buyer values above the median to the discrete buyer-pricing benchmark, leaving the ratio sb/fb
-  potentially unbounded in any known proof technique. Prior approaches could only handle special distribution
-  families (i.i.d. or monotone-hazard-rate), not arbitrary distributions.
+one_sentence_insight: The better of a seller-pricing or buyer-pricing mechanism always
+  guarantees at least one-tenth of the first-best gains-from-trade in bilateral trade.
+the_trick: For each seller cost, the first-best gain is split into a "seller margin"
+  (the gap from cost to the median buyer value) and a "buyer margin" (the gap above
+  the median), then the buyer margin is bounded by a telescoping sum over iterated-median
+  quantile bands, each band contributing a geometrically shrinking piece captured
+  by the buyer-pricing benchmark. This decomposition converts a continuous tail integral
+  into a discrete sum that can be compared against the buyer-pricing mechanism's guaranteed
+  profit, yielding the pointwise inequality fb(c) ≤ 2·sp(c) + 8·bp(c).
+counterfactual: Without the quantile-partition telescoping argument, there is no way
+  to relate the continuous tail of buyer values above the median to the discrete buyer-pricing
+  benchmark, leaving the ratio sb/fb potentially unbounded in any known proof technique.
+  Prior approaches could only handle special distribution families (i.i.d. or monotone-hazard-rate),
+  not arbitrary distributions.
 enabling_conditions:
-- Distributions F and G are continuous with positive densities on [0,1] (or approximable in Lévy metric)
+- Distributions F and G are continuous with positive densities on [0,1] (or approximable
+  in Lévy metric)
 - Full knowledge of both distributions F and G is available to the mechanism designer
-- The median function μ(x) = F⁻¹((1+F(x))/2) and its iterates μ^(k) are well-defined and continuous
-- The quantile bands [μ^(k)(c), μ^(k+1)(c)] exhibit geometric decay, enabling telescoping bounds
+- The median function μ(x) = F⁻¹((1+F(x))/2) and its iterates μ^(k) are well-defined
+  and continuous
+- The quantile bands [μ^(k)(c), μ^(k+1)(c)] exhibit geometric decay, enabling telescoping
+  bounds
 problem_structure:
-  objects: Two independent private-value distributions F (buyer) and G (seller) on [0,1]; a seller-pricing
-    mechanism sp, a buyer-pricing mechanism bp, and the first-best gains-from-trade fb; the median function
-    μ and its iterated quantile bands μ^(k).
-  unknown: A universal constant C such that max(sp, bp) ≥ fb/C for all distribution pairs (F, G), i.e.,
-    a constant-factor approximation to the second-best optimum.
-  constraints: The mechanism must satisfy Bayesian incentive compatibility (BIC), individual rationality
-    (IR), and weak budget balance (WBB) simultaneously; Myerson-Satterthwaite impossibility forbids achieving
-    fb exactly whenever supports of F and G overlap.
-  objective: Prove a tight or near-tight constant-factor upper bound on sb/fb, the ratio of second-best
-    to first-best gains-from-trade, valid for all distribution pairs.
-  regime: General (non-i.i.d., non-monotone-hazard-rate) distributions on [0,1]; the result must hold
-    universally, not just in special parametric families.
-  invariants: The pointwise decomposition fb(c) ≤ 2·sp(c) + 8·bp(c) holds for every seller cost c individually;
-    the telescoping sum over quantile bands has exact geometric decay governed by the median function's
-    measure property.
+  objects: Two independent private-value distributions F (buyer) and G (seller) on
+    [0,1]; a seller-pricing mechanism sp, a buyer-pricing mechanism bp, and the first-best
+    gains-from-trade fb; the median function μ and its iterated quantile bands μ^(k).
+  unknown: A universal constant C such that max(sp, bp) ≥ fb/C for all distribution
+    pairs (F, G), i.e., a constant-factor approximation to the second-best optimum.
+  constraints: The mechanism must satisfy Bayesian incentive compatibility (BIC),
+    individual rationality (IR), and weak budget balance (WBB) simultaneously; Myerson-Satterthwaite
+    impossibility forbids achieving fb exactly whenever supports of F and G overlap.
+  objective: Prove a tight or near-tight constant-factor upper bound on sb/fb, the
+    ratio of second-best to first-best gains-from-trade, valid for all distribution
+    pairs.
+  regime: General (non-i.i.d., non-monotone-hazard-rate) distributions on [0,1]; the
+    result must hold universally, not just in special parametric families.
+  invariants: The pointwise decomposition fb(c) ≤ 2·sp(c) + 8·bp(c) holds for every
+    seller cost c individually; the telescoping sum over quantile bands has exact
+    geometric decay governed by the median function's measure property.
 failed_attempts:
 - approach: McAfee's fixed-price approximation under i.i.d. distributions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: McAfee showed fp ≥ (1/2)fb only when F and G are identically distributed, a restriction
-    that excludes the general case where buyer and seller distributions differ arbitrarily.
+  why_it_failed: McAfee showed fp ≥ (1/2)fb only when F and G are identically distributed,
+    a restriction that excludes the general case where buyer and seller distributions
+    differ arbitrarily.
   span: s:006
 - approach: Blumrosen and Mizrahi's seller-pricing bound under monotone hazard rate
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: They showed sp ≥ (1/e)fb only under a monotone-hazard-rate condition on F, which fails
-    for many realistic distributions and does not extend to arbitrary F and G.
+  why_it_failed: They showed sp ≥ (1/e)fb only under a monotone-hazard-rate condition
+    on F, which fails for many realistic distributions and does not extend to arbitrary
+    F and G.
   span: s:006
-- approach: Blumrosen and Dobzinski's negative result showing fixed-price can be arbitrarily bad
+- approach: Blumrosen and Dobzinski's negative result showing fixed-price can be arbitrarily
+    bad
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: They proved fp can be arbitrarily small relative to fb (even fp < ε·sb for any ε > 0),
-    demonstrating that no single mechanism works universally, but providing no positive constant-approximation
-    result for any mechanism.
+  why_it_failed: They proved fp can be arbitrarily small relative to fb (even fp <
+    ε·sb for any ε > 0), demonstrating that no single mechanism works universally,
+    but providing no positive constant-approximation result for any mechanism.
   span: s:006
 - approach: Brustle et al.'s additive bound sb ≤ sp + bp
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Their result gives a 2-approximation to sb itself but does not bound sb against fb, leaving
-    the fundamental question of sb/fb's universal constant unresolved.
+  why_it_failed: Their result gives a 2-approximation to sb itself but does not bound
+    sb against fb, leaving the fundamental question of sb/fb's universal constant
+    unresolved.
   span: s:008
 operator_interface:
   requires:
-  - Two independent private-value distributions with overlapping supports on a common ordered domain
+  - Two independent private-value distributions with overlapping supports on a common
+    ordered domain
   - A monotone quantile function admitting iterated application and inversion
-  - Existence of at least two distinct pricing benchmarks whose optima are individually computable
+  - Existence of at least two distinct pricing benchmarks whose optima are individually
+    computable
   produces:
-  - A constant-factor approximation ratio between the best single benchmark and the unconstrained first-best
-    optimum
+  - A constant-factor approximation ratio between the best single benchmark and the
+    unconstrained first-best optimum
   - A pointwise decomposition of the first-best gain into two bounded margin terms
   conflicts_with:
-  - Distributions with atoms or zero-density regions that break continuity of the quantile function
-  - Settings where the quantile function is not strictly increasing, causing telescoping bands to collapse
+  - Distributions with atoms or zero-density regions that break continuity of the
+    quantile function
+  - Settings where the quantile function is not strictly increasing, causing telescoping
+    bands to collapse
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a continuous value domain into geometrically shrinking quantile bands via
-    iterated median application, decompose a global objective into per-band margin terms, and bound each
-    term by a distinct single-parameter benchmark to yield a constant-factor approximation of the unconstrained
-    optimum.
+  abstract_form: 'Partition a continuous value domain into geometrically shrinking
+    quantile bands via iterated median application, decompose a global objective into
+    per-band margin terms, and bound each term by a distinct single-parameter benchmark
+    to yield a constant-factor approximation of the unconstrained optimum.
 
     '
-  before_state: 'A global objective (first-best gain) defined as an integral over a two-dimensional private-value
-    space, with no mechanism achieving it under incentive and budget constraints.
+  before_state: 'A global objective (first-best gain) defined as an integral over
+    a two-dimensional private-value space, with no mechanism achieving it under incentive
+    and budget constraints.
 
     '
-  obstacle: 'No single fixed-price or one-sided pricing mechanism universally approximates the unconstrained
-    optimum for arbitrary distribution pairs; combining benchmarks requires relating a continuous tail
-    integral to discrete pricing thresholds without a shared analytical handle.
+  obstacle: 'No single fixed-price or one-sided pricing mechanism universally approximates
+    the unconstrained optimum for arbitrary distribution pairs; combining benchmarks
+    requires relating a continuous tail integral to discrete pricing thresholds without
+    a shared analytical handle.
 
     '
-  transformation: 'Define a median (or λ-quantile) mapping μ on the value domain, iterate it to produce
-    a geometric band partition, and telescope the buyer-margin integral across bands so that each band''s
-    contribution is bounded by the inverse-iterated-median benchmark evaluated at that scale.
+  transformation: 'Define a median (or λ-quantile) mapping μ on the value domain,
+    iterate it to produce a geometric band partition, and telescope the buyer-margin
+    integral across bands so that each band''s contribution is bounded by the inverse-iterated-median
+    benchmark evaluated at that scale.
 
     '
-  invariant_exploited: 'The median function satisfies a measure-preservation property: integrating from
-    μ(c) instead of c retains at least half the probability mass, and the iterated medians μ^(k) converge
-    geometrically, making the telescoping sum over bands converge with a fixed ratio.
+  invariant_exploited: 'The median function satisfies a measure-preservation property:
+    integrating from μ(c) instead of c retains at least half the probability mass,
+    and the iterated medians μ^(k) converge geometrically, making the telescoping
+    sum over bands converge with a fixed ratio.
 
     '
-  cost_paid: 'A multiplicative constant factor (10, improvable to 8.23) in the approximation ratio; requires
-    full distributional knowledge of both sides; assumes continuity of distributions (or WLOG approximation
-    in Lévy metric).
+  cost_paid: 'A multiplicative constant factor (10, improvable to 8.23) in the approximation
+    ratio; requires full distributional knowledge of both sides; assumes continuity
+    of distributions (or WLOG approximation in Lévy metric).
 
     '
   preconditions:
   - Two independent random variables on a common ordered domain with overlapping supports
   - Quantile function is continuous and strictly increasing (or approximable by such)
-  - At least two distinct single-parameter pricing benchmarks are available and individually computable
+  - At least two distinct single-parameter pricing benchmarks are available and individually
+    computable
   failure_modes:
-  - Discontinuous or atomic distributions cause the iterated-median bands to collapse or become ill-defined,
-    breaking the telescoping bound
-  - If the two distributions have non-overlapping supports, the first-best is trivially achievable and
-    the decomposition is unnecessary
-  - The constant factor degrades if the quantile function has regions of near-zero density where iterated
-    medians converge too slowly for the geometric telescoping to close
+  - Discontinuous or atomic distributions cause the iterated-median bands to collapse
+    or become ill-defined, breaking the telescoping bound
+  - If the two distributions have non-overlapping supports, the first-best is trivially
+    achievable and the decomposition is unnecessary
+  - The constant factor degrades if the quantile function has regions of near-zero
+    density where iterated medians converge too slowly for the geometric telescoping
+    to close
 sources:
 - id: ARXIV-2111.03611
   title: Approximately Efficient Bilateral Trade
@@ -172,6 +192,7 @@ provenance:
     exec_on: eng-09
     box: BoxC
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

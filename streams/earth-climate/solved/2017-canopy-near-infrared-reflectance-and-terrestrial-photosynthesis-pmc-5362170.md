@@ -12,135 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: a5afc6487bad24b42e68f4e0b8105daeb18e6b5edb0711b71d3972ee61416c60
-one_sentence_insight: Multiplying total scene near-infrared reflectance by NDVI isolates the vegetation-only
-  NIR signal from mixed pixels and strongly predicts gross primary production across all land cover types.
-the_trick: The product NIRT × NDVI mathematically normalizes for background soil brightness and non-vegetated
-  surface contamination, producing a quantity proportional to the fraction of NIR reflectance actually
-  attributable to vegetation. A simplified two-dimensional reflectance model confirms that this product
-  form captures the vegetated fraction, and Sellers' two-stream approximation shows NIRV tracks fPAR with
-  R² = 0.99 across all soil reflectances, far exceeding NDVI alone at R² = 0.95.
-counterfactual: Without this normalization, raw NIRT correlates with SIF only over highly vegetated pixels
-  and degrades sharply at low vegetated fraction, leaving sparse-canopy and mixed landscapes unresolvable.
-  Background soil brightness contaminates the signal, making it impossible to disentangle vegetation reflectance
-  from substrate brightness in any pixel that is not fully closed-canopy.
+one_sentence_insight: Multiplying total scene near-infrared reflectance by NDVI isolates
+  the vegetation-only NIR signal from mixed pixels and strongly predicts gross primary
+  production across all land cover types.
+the_trick: The product NIRT × NDVI mathematically normalizes for background soil brightness
+  and non-vegetated surface contamination, producing a quantity proportional to the
+  fraction of NIR reflectance actually attributable to vegetation. A simplified two-dimensional
+  reflectance model confirms that this product form captures the vegetated fraction,
+  and Sellers' two-stream approximation shows NIRV tracks fPAR with R² = 0.99 across
+  all soil reflectances, far exceeding NDVI alone at R² = 0.95.
+counterfactual: Without this normalization, raw NIRT correlates with SIF only over
+  highly vegetated pixels and degrades sharply at low vegetated fraction, leaving
+  sparse-canopy and mixed landscapes unresolvable. Background soil brightness contaminates
+  the signal, making it impossible to disentangle vegetation reflectance from substrate
+  brightness in any pixel that is not fully closed-canopy.
 enabling_conditions:
-- Availability of moderate-resolution satellite NIR and red reflectance bands (e.g., MODIS) enabling per-pixel
-  NIRT and NDVI computation.
-- Canopy radiation transport theory (two-stream approximation) providing the physical basis that NDVI
-  × NIRT isolates the vegetated NIR fraction.
-- Independent SIF observations (GOME-2) available as a validation benchmark to confirm NIRV-SIF correlation
-  across all land cover types.
-- Global flux tower network (FLUXNET, 105 sites) providing in situ CO₂ flux measurements for empirical
-  ground-truthing.
+- Availability of moderate-resolution satellite NIR and red reflectance bands (e.g.,
+  MODIS) enabling per-pixel NIRT and NDVI computation.
+- Canopy radiation transport theory (two-stream approximation) providing the physical
+  basis that NDVI × NIRT isolates the vegetated NIR fraction.
+- Independent SIF observations (GOME-2) available as a validation benchmark to confirm
+  NIRV-SIF correlation across all land cover types.
+- Global flux tower network (FLUXNET, 105 sites) providing in situ CO₂ flux measurements
+  for empirical ground-truthing.
 problem_structure:
-  objects: 'Per-pixel satellite reflectance quantities: total scene near-infrared reflectance (NIRT),
-    red and NIR band radiances, NDVI, and derived fPAR. Underlying physical objects include canopy leaf
-    area, leaf optical properties, soil background reflectance, and incident photosynthetically active
-    radiation.'
-  unknown: The fraction of absorbed photosynthetically active radiation attributable to vegetation (fPAR)
-    and, by extension, gross primary production (GPP) at each pixel, disentangled from background soil
-    and non-photosynthetic surface contributions.
-  constraints: Each pixel is a mixture of vegetated and non-vegetated surfaces (bare soil, branches, litter).
-    Soil background reflectance varies widely across sites and seasons. Satellite sensors have finite
-    spatial resolution (hundreds of meters to kilometers), making pure-vegetation pixels rare outside
-    dense forests. Incident light is approximately constant in satellite overpass geometry.
-  objective: Maximize the linear correlation (R²) between a single satellite-derived spectral index and
-    observed GPP across all biomes and vegetated fractions, without requiring additional meteorological
-    or radiation inputs.
-  regime: Global terrestrial biosphere at monthly temporal resolution, spanning all land cover types from
-    dense evergreen forests to sparse grasslands and croplands, with pixel-level vegetated fractions ranging
-    from near-zero to full canopy closure.
-  invariants: The product NIRT × NDVI remains proportional to the vegetated fraction of NIR reflectance
-    regardless of soil brightness, as confirmed by the two-stream model across all possible soil reflectances.
-    NIRV maintains a strong linear relationship with fPAR (R² = 0.99) independent of background conditions.
+  objects: 'Per-pixel satellite reflectance quantities: total scene near-infrared
+    reflectance (NIRT), red and NIR band radiances, NDVI, and derived fPAR. Underlying
+    physical objects include canopy leaf area, leaf optical properties, soil background
+    reflectance, and incident photosynthetically active radiation.'
+  unknown: The fraction of absorbed photosynthetically active radiation attributable
+    to vegetation (fPAR) and, by extension, gross primary production (GPP) at each
+    pixel, disentangled from background soil and non-photosynthetic surface contributions.
+  constraints: Each pixel is a mixture of vegetated and non-vegetated surfaces (bare
+    soil, branches, litter). Soil background reflectance varies widely across sites
+    and seasons. Satellite sensors have finite spatial resolution (hundreds of meters
+    to kilometers), making pure-vegetation pixels rare outside dense forests. Incident
+    light is approximately constant in satellite overpass geometry.
+  objective: Maximize the linear correlation (R²) between a single satellite-derived
+    spectral index and observed GPP across all biomes and vegetated fractions, without
+    requiring additional meteorological or radiation inputs.
+  regime: Global terrestrial biosphere at monthly temporal resolution, spanning all
+    land cover types from dense evergreen forests to sparse grasslands and croplands,
+    with pixel-level vegetated fractions ranging from near-zero to full canopy closure.
+  invariants: The product NIRT × NDVI remains proportional to the vegetated fraction
+    of NIR reflectance regardless of soil brightness, as confirmed by the two-stream
+    model across all possible soil reflectances. NIRV maintains a strong linear relationship
+    with fPAR (R² = 0.99) independent of background conditions.
 failed_attempts:
 - approach: NDVI alone as a proxy for fPAR and photosynthetic capacity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: NDVI does not isolate the vegetated NIR signal from variations in non-vegetated background
-    reflectance, so it conflates soil brightness effects with vegetation signal, degrading its ability
-    to predict fPAR and GPP in mixed or sparse-canopy pixels.
+  why_it_failed: NDVI does not isolate the vegetated NIR signal from variations in
+    non-vegetated background reflectance, so it conflates soil brightness effects
+    with vegetation signal, degrading its ability to predict fPAR and GPP in mixed
+    or sparse-canopy pixels.
   span: s:006
 - approach: Raw NIRT (total scene near-infrared reflectance) as a direct GPP proxy
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Raw NIRT correlates with SIF over highly vegetated pixels, but the correlation decreases
-    sharply with lower vegetated fraction because background soil brightness contaminates the NIR signal,
-    making it impossible to resolve sparse-canopy and mixed landscapes.
+  why_it_failed: Raw NIRT correlates with SIF over highly vegetated pixels, but the
+    correlation decreases sharply with lower vegetated fraction because background
+    soil brightness contaminates the NIR signal, making it impossible to resolve sparse-canopy
+    and mixed landscapes.
   span: s:007
-- approach: Solar-induced chlorophyll fluorescence (SIF) from GOME-2 as a standalone GPP predictor
+- approach: Solar-induced chlorophyll fluorescence (SIF) from GOME-2 as a standalone
+    GPP predictor
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: SIF bypasses background contamination but has very coarse spatial resolution (40 × 60
-    km²) and a short observational record beginning only in 2007, limiting its spatial detail and temporal
-    coverage for global GPP estimation.
+  why_it_failed: SIF bypasses background contamination but has very coarse spatial
+    resolution (40 × 60 km²) and a short observational record beginning only in 2007,
+    limiting its spatial detail and temporal coverage for global GPP estimation.
   span: s:009
 operator_interface:
   requires:
-  - Two spectrally distinct reflectance channels (one sensitive to absorber, one to scatterer) measured
-    on the same pixel
+  - Two spectrally distinct reflectance channels (one sensitive to absorber, one to
+    scatterer) measured on the same pixel
   - A known or estimable background-only baseline for the scatterer-sensitive channel
-  - Spatial resolution coarse enough that each pixel integrates a mixture of target and non-target surface
-    fractions
+  - Spatial resolution coarse enough that each pixel integrates a mixture of target
+    and non-target surface fractions
   produces:
-  - A single scalar per pixel proportional to the target-attributable fraction of the scatterer-channel
-    signal, linearly related to the target's functional capacity across all background types
-  - Robustness to background brightness variation without requiring explicit endmember unmixing or additional
-    ancillary inputs
+  - A single scalar per pixel proportional to the target-attributable fraction of
+    the scatterer-channel signal, linearly related to the target's functional capacity
+    across all background types
+  - Robustness to background brightness variation without requiring explicit endmember
+    unmixing or additional ancillary inputs
   conflicts_with:
-  - Scenes where the scatterer-channel signal is dominated by non-target contributions that are spectrally
-    indistinguishable from the target (zero contrast)
-  - Diurnal or angular geometries where incident illumination varies significantly and reflectance normalization
-    is invalid
+  - Scenes where the scatterer-channel signal is dominated by non-target contributions
+    that are spectrally indistinguishable from the target (zero contrast)
+  - Diurnal or angular geometries where incident illumination varies significantly
+    and reflectance normalization is invalid
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Multiplying a nuisance-sensitive observable by a normalized contrast index cancels the
-    nuisance component, yielding a quantity proportional to the target-attributable fraction of the observable.
+  abstract_form: 'Multiplying a nuisance-sensitive observable by a normalized contrast
+    index cancels the nuisance component, yielding a quantity proportional to the
+    target-attributable fraction of the observable.
 
     '
-  before_state: 'A mixed-signal observable (total scene reflectance in one spectral band) contaminated
-    by a spatially varying background whose brightness is uncorrelated with the target signal but co-varies
-    with the observable, plus a separate normalized contrast index that partially isolates the target
-    fraction but does not cancel background brightness variation.
+  before_state: 'A mixed-signal observable (total scene reflectance in one spectral
+    band) contaminated by a spatially varying background whose brightness is uncorrelated
+    with the target signal but co-varies with the observable, plus a separate normalized
+    contrast index that partially isolates the target fraction but does not cancel
+    background brightness variation.
 
     '
-  obstacle: 'The raw observable correlates with the target only when the target fraction is high; at low
-    target fractions the background brightness dominates, destroying the linear relationship and making
-    the observable useless across heterogeneous scenes.
+  obstacle: 'The raw observable correlates with the target only when the target fraction
+    is high; at low target fractions the background brightness dominates, destroying
+    the linear relationship and making the observable useless across heterogeneous
+    scenes.
 
     '
-  transformation: 'Compute the element-wise product of the raw observable and the normalized contrast
-    index (with background baseline subtracted from the index), producing a new quantity that is proportional
-    to the target-attributable portion of the observable and is invariant to background brightness.
+  transformation: 'Compute the element-wise product of the raw observable and the
+    normalized contrast index (with background baseline subtracted from the index),
+    producing a new quantity that is proportional to the target-attributable portion
+    of the observable and is invariant to background brightness.
 
     '
-  invariant_exploited: 'The multiplicative structure of canopy radiation transport: the target''s contribution
-    to the observable is linearly proportional to the target fraction, and the contrast index is itself
-    approximately proportional to the same target fraction, so their product scales as the square of the
-    target fraction while the background contribution scales linearly with background brightness times
-    target fraction — the ratio of target to background signal improves, and under the two-stream approximation
-    the product becomes linearly proportional to the absorbed-fraction variable of interest.
+  invariant_exploited: 'The multiplicative structure of canopy radiation transport:
+    the target''s contribution to the observable is linearly proportional to the target
+    fraction, and the contrast index is itself approximately proportional to the same
+    target fraction, so their product scales as the square of the target fraction
+    while the background contribution scales linearly with background brightness times
+    target fraction — the ratio of target to background signal improves, and under
+    the two-stream approximation the product becomes linearly proportional to the
+    absorbed-fraction variable of interest.
 
     '
-  cost_paid: 'Assumes the background baseline is spatially constant or estimable; does not correct for
-    non-linear mixing (e.g., branch shading geometry) beyond the two-stream approximation; requires the
-    contrast index to remain in [0,1] and the background-subtracted index to remain positive for physical
-    validity.
+  cost_paid: 'Assumes the background baseline is spatially constant or estimable;
+    does not correct for non-linear mixing (e.g., branch shading geometry) beyond
+    the two-stream approximation; requires the contrast index to remain in [0,1] and
+    the background-subtracted index to remain positive for physical validity.
 
     '
   preconditions:
-  - Two spectrally distinct channels exist where one is dominated by target absorption and the other by
-    scattering, enabling construction of a normalized contrast index
+  - Two spectrally distinct channels exist where one is dominated by target absorption
+    and the other by scattering, enabling construction of a normalized contrast index
   - Background-only baseline of the contrast index is estimable (e.g., bare-soil NDVI)
-  - The target's contribution to the observable is multiplicative with its areal or functional fraction
-    (linear mixing at the pixel scale)
+  - The target's contribution to the observable is multiplicative with its areal or
+    functional fraction (linear mixing at the pixel scale)
   failure_modes:
-  - When the background-subtracted contrast index is near zero or negative, the product amplifies noise
-    and loses physical meaning
-  - When illumination geometry varies (e.g., diurnal cycle in field measurements), reflectance normalization
-    breaks and radiance-based correction is needed instead
-  - When the target is spectrally indistinguishable from background in both channels, the contrast index
-    carries no information and the product is meaningless
+  - When the background-subtracted contrast index is near zero or negative, the product
+    amplifies noise and loses physical meaning
+  - When illumination geometry varies (e.g., diurnal cycle in field measurements),
+    reflectance normalization breaks and radiance-based correction is needed instead
+  - When the target is spectrally indistinguishable from background in both channels,
+    the contrast index carries no information and the product is meaningless
 sources:
 - id: PMC-5362170
   title: Canopy near-infrared reflectance and terrestrial photosynthesis
@@ -157,9 +172,10 @@ breaks_obstacle:
 depends_on:
 - id: W2063623478
   span: s:006
-  reason: NDVI (normalized difference of red and NIR radiances) is the foundational vegetation index whose
-    product with NIRT forms NIRV; Sellers' two-stream model extends NDVI's fPAR relationship by multiplying
-    by NIRT to cancel background soil reflectance.
+  reason: NDVI (normalized difference of red and NIR radiances) is the foundational
+    vegetation index whose product with NIRT forms NIRV; Sellers' two-stream model
+    extends NDVI's fPAR relationship by multiplying by NIRT to cancel background soil
+    reflectance.
 combines_with:
 - W2002570697
 provenance:
@@ -192,6 +208,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

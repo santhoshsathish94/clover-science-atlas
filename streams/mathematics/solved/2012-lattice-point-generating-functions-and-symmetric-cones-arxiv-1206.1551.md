@@ -12,109 +12,126 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 078ffe8c7473440e5d87efce559fb4a99ba2b3f51dcd173875ed84d4661d266e
-one_sentence_insight: A symmetric cone under a reflection group decomposes into disjoint simplicial pieces
-  indexed by descent sets, yielding a clean rational generating function.
-the_trick: Triangulate the symmetric cone C into simplicial pieces σC₊ using a fundamental domain F, then
-  strip facets indexed by the right descent set Dr(σ) from each piece to enforce disjointness. This converts
-  an overlapping union into a disjoint decomposition, so the generating function becomes a simple sum
-  over W of rational functions with numerator factors from descent-set facets and denominator factors
-  from all simple-root hyperplanes.
-counterfactual: Without the descent-set tiebreaker, the pieces σC₊ overlap on shared boundary faces, forcing
-  a messy inclusion-exclusion correction instead of a clean additive formula. The generating function
-  would not decompose into a tractable sum over group elements.
+one_sentence_insight: A symmetric cone under a reflection group decomposes into disjoint
+  simplicial pieces indexed by descent sets, yielding a clean rational generating
+  function.
+the_trick: Triangulate the symmetric cone C into simplicial pieces σC₊ using a fundamental
+  domain F, then strip facets indexed by the right descent set Dr(σ) from each piece
+  to enforce disjointness. This converts an overlapping union into a disjoint decomposition,
+  so the generating function becomes a simple sum over W of rational functions with
+  numerator factors from descent-set facets and denominator factors from all simple-root
+  hyperplanes.
+counterfactual: Without the descent-set tiebreaker, the pieces σC₊ overlap on shared
+  boundary faces, forcing a messy inclusion-exclusion correction instead of a clean
+  additive formula. The generating function would not decompose into a tractable sum
+  over group elements.
 enabling_conditions:
 - W is a crystallographic reflection group preserving the lattice Γ
-- The fundamental piece C₊ = C ∩ F is unimodular with primitive generators forming a lattice basis
-- The right descent set Dr(σ) in the Coxeter group correctly identifies which facets to strip for disjointness
+- The fundamental piece C₊ = C ∩ F is unimodular with primitive generators forming
+  a lattice basis
+- The right descent set Dr(σ) in the Coxeter group correctly identifies which facets
+  to strip for disjointness
 problem_structure:
-  objects: Monoconditional symmetric cones C in a Euclidean space V = V₁ ⊕ V₂, acted upon by an almost
-    irreducible crystallographic reflection group W (types A, B, D). The cone is defined by inequalities
-    ⟨σx, φ⟩ ≥ 0 for all σ ∈ W. Lattice points Γ ∩ C are enumerated.
-  unknown: The multivariate generating function f_C(φ) = Σ_{λ ∈ C ∩ Γ} e^{-⟨λ, φ⟩}, expressed as a closed-form
-    rational function in variables indexed by simple roots.
-  constraints: The cone must be invariant under the full reflection group W. The fundamental piece C₊
-    must be simplicial and unimodular. The decomposition must respect the Coxeter structure so that descent
-    sets are well-defined.
-  objective: Derive an explicit closed-form rational generating function for lattice points in symmetric
-    cones, generalizing from type A (symmetric group) to all crystallographic reflection groups.
-  regime: Finite-dimensional Euclidean spaces of arbitrary rank n, for any crystallographic reflection
-    group W (not limited to S_n). The formula is exact, not asymptotic.
-  invariants: The group W and its Coxeter structure (simple reflections, descent sets, fundamental domain)
-    are invariant. The unimodularity of C₊ and the simplicial decomposition are preserved under the group
-    action.
+  objects: Monoconditional symmetric cones C in a Euclidean space V = V₁ ⊕ V₂, acted
+    upon by an almost irreducible crystallographic reflection group W (types A, B,
+    D). The cone is defined by inequalities ⟨σx, φ⟩ ≥ 0 for all σ ∈ W. Lattice points
+    Γ ∩ C are enumerated.
+  unknown: The multivariate generating function f_C(φ) = Σ_{λ ∈ C ∩ Γ} e^{-⟨λ, φ⟩},
+    expressed as a closed-form rational function in variables indexed by simple roots.
+  constraints: The cone must be invariant under the full reflection group W. The fundamental
+    piece C₊ must be simplicial and unimodular. The decomposition must respect the
+    Coxeter structure so that descent sets are well-defined.
+  objective: Derive an explicit closed-form rational generating function for lattice
+    points in symmetric cones, generalizing from type A (symmetric group) to all crystallographic
+    reflection groups.
+  regime: Finite-dimensional Euclidean spaces of arbitrary rank n, for any crystallographic
+    reflection group W (not limited to S_n). The formula is exact, not asymptotic.
+  invariants: The group W and its Coxeter structure (simple reflections, descent sets,
+    fundamental domain) are invariant. The unimodularity of C₊ and the simplicial
+    decomposition are preserved under the group action.
 failed_attempts:
-- approach: Direct application of S_n-specific combinatorial methods relying on permutation symmetry of
-    coordinates in R^n
+- approach: Direct application of S_n-specific combinatorial methods relying on permutation
+    symmetry of coordinates in R^n
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous methods relied on specific properties of S_n acting on R^n and lacked a unified
-    geometric framework to handle the almost irreducible action where V decomposes into V₁ ⊕ V₂ with W
-    acting trivially on V₂, making generalization to types B and D intractable.
+  why_it_failed: Previous methods relied on specific properties of S_n acting on R^n
+    and lacked a unified geometric framework to handle the almost irreducible action
+    where V decomposes into V₁ ⊕ V₂ with W acting trivially on V₂, making generalization
+    to types B and D intractable.
   span: s:002
 - approach: Naive triangulation of C into σC₊ pieces without enforcing disjointness
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Without a mechanism to ensure the triangulation was disjoint, the union of simplicial
-    cones overlapped on boundaries, making the generating function a messy inclusion-exclusion sum rather
-    than a clean rational expression, and deriving closed forms for types B and D was intractable.
+  why_it_failed: Without a mechanism to ensure the triangulation was disjoint, the
+    union of simplicial cones overlapped on boundaries, making the generating function
+    a messy inclusion-exclusion sum rather than a clean rational expression, and deriving
+    closed forms for types B and D was intractable.
   span: s:007
 operator_interface:
   requires:
-  - A crystallographic reflection group W acting on a lattice V with a chosen fundamental domain F
-  - A simplicial cone C_+ = C ∩ F that is unimodular (primitive generators form a lattice basis)
-  - A Coxeter presentation of W with simple reflections indexed to fundamental domain facets
+  - A crystallographic reflection group W acting on a lattice V with a chosen fundamental
+    domain F
+  - A simplicial cone C_+ = C ∩ F that is unimodular (primitive generators form a
+    lattice basis)
+  - A Coxeter presentation of W with simple reflections indexed to fundamental domain
+    facets
   produces:
-  - A closed-form multivariate rational generating function for lattice points in C, expressed as a sum
-    over W of descent-set-indexed rational terms
+  - A closed-form multivariate rational generating function for lattice points in
+    C, expressed as a sum over W of descent-set-indexed rational terms
   - A disjoint decomposition of C into σ C_{Dr(σ)} pieces enabling term-by-term summation
   conflicts_with:
   - Non-crystallographic groups (lattice-invariance fails)
-  - Non-unimodular C_+ (primitive generators do not form a basis, product formula breaks)
+  - Non-unimodular C_+ (primitive generators do not form a basis, product formula
+    breaks)
   - Non-Coxeter presentations (descent set logic is undefined)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a group-orbit-covered cone into disjoint simplicial pieces indexed by group
-    elements and their descent sets, then sum per-piece generating functions into a single closed-form
-    rational expression.
+  abstract_form: 'Decompose a group-orbit-covered cone into disjoint simplicial pieces
+    indexed by group elements and their descent sets, then sum per-piece generating
+    functions into a single closed-form rational expression.
 
     '
-  before_state: 'A cone C defined by a system of linear inequalities invariant under a reflection group
-    W, with no tractable direct formula for its lattice-point generating function due to overlapping orbit
-    images.
+  before_state: 'A cone C defined by a system of linear inequalities invariant under
+    a reflection group W, with no tractable direct formula for its lattice-point generating
+    function due to overlapping orbit images.
 
     '
-  obstacle: 'The naive union of W-translates of a fundamental piece C_+ overlaps on boundary faces, preventing
-    a clean additive decomposition of the generating function; prior methods lacked a canonical tiebreaker
-    to assign boundary points to exactly one piece.
+  obstacle: 'The naive union of W-translates of a fundamental piece C_+ overlaps on
+    boundary faces, preventing a clean additive decomposition of the generating function;
+    prior methods lacked a canonical tiebreaker to assign boundary points to exactly
+    one piece.
 
     '
-  transformation: 'Triangulate C via a fundamental domain F to obtain C_+ = C ∩ F, then strip facets indexed
-    by the right descent set Dr(σ) from each group translate σC_+, yielding a disjoint union C = ⊔_{σ∈W}
-    σC_{Dr(σ)} whose generating function is a sum of rational terms with numerator factors e^{-⟨σb_j,φ⟩}
-    for j ∈ Dr(σ) and denominator factors (1 − e^{-⟨σb_i,φ⟩}).
+  transformation: 'Triangulate C via a fundamental domain F to obtain C_+ = C ∩ F,
+    then strip facets indexed by the right descent set Dr(σ) from each group translate
+    σC_+, yielding a disjoint union C = ⊔_{σ∈W} σC_{Dr(σ)} whose generating function
+    is a sum of rational terms with numerator factors e^{-⟨σb_j,φ⟩} for j ∈ Dr(σ)
+    and denominator factors (1 − e^{-⟨σb_i,φ⟩}).
 
     '
-  invariant_exploited: 'The Coxeter-group descent-set structure provides a canonical, deterministic assignment
-    of each boundary point to exactly one group element''s piece, exploiting the bijection between descent
-    sets and face-stabilizer subgroups.
+  invariant_exploited: 'The Coxeter-group descent-set structure provides a canonical,
+    deterministic assignment of each boundary point to exactly one group element''s
+    piece, exploiting the bijection between descent sets and face-stabilizer subgroups.
 
     '
-  cost_paid: 'Requires explicit knowledge of the fundamental domain geometry, the unimodularity check
-    on C_+, and enumeration of all |W| group elements; the resulting formula has |W| rational summands,
-    so computational cost scales with group order.
+  cost_paid: 'Requires explicit knowledge of the fundamental domain geometry, the
+    unimodularity check on C_+, and enumeration of all |W| group elements; the resulting
+    formula has |W| rational summands, so computational cost scales with group order.
 
     '
   preconditions:
   - W is a crystallographic (lattice-preserving) Coxeter reflection group
-  - C_+ = C ∩ F is a unimodular simplicial cone (primitive generators form a lattice basis)
+  - C_+ = C ∩ F is a unimodular simplicial cone (primitive generators form a lattice
+    basis)
   - The fundamental domain F and its facet-to-simple-reflection indexing are known
   failure_modes:
-  - If C_+ is not unimodular, the product denominator formula for each piece is invalid and must be replaced
-    by a more complex lattice-point count
-  - If W is not a Coxeter group or the generators do not correspond to fundamental domain facets, the
-    descent set Dr(σ) is undefined and the disjointness argument collapses
-  - If the cone C is not monoconditional (defined by a single orbit of inequalities), the fundamental-domain
-    triangulation does not apply
+  - If C_+ is not unimodular, the product denominator formula for each piece is invalid
+    and must be replaced by a more complex lattice-point count
+  - If W is not a Coxeter group or the generators do not correspond to fundamental
+    domain facets, the descent set Dr(σ) is undefined and the disjointness argument
+    collapses
+  - If the cone C is not monoconditional (defined by a single orbit of inequalities),
+    the fundamental-domain triangulation does not apply
 sources:
 - id: ARXIV-1206.1551
   title: Lattice Point Generating Functions and Symmetric Cones
@@ -160,6 +177,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

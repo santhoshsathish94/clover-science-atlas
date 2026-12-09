@@ -12,129 +12,147 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: f8fa361f07ba40c784d726aa66b377f06a43d2ba730a255e6c7b1b9a741e9037
-one_sentence_insight: lme4 reformulates linear mixed-model fitting by expressing the covariance matrix
-  through a sparse block-diagonal relative covariance factor, enabling efficient profiled likelihood evaluation.
-the_trick: The covariance matrix Σ is factored as σ²ΛΛᵀ, where Λ is a block-diagonal matrix assembled
-  from repeated lower-triangular template matrices whose entries are the covariance parameters θ. During
-  optimization, updating Λ for new parameter values is a cheap index lookup into the template rather than
-  a full matrix decomposition, and the extreme sparsity of Λ keeps all downstream operations tractable
-  even when the number of grouping levels or random-effect dimensions is large.
-counterfactual: Without the sparse template representation, fitting mixed models with many grouping levels
-  or vector-valued random effects would require dense q×q matrix operations at every optimization step,
-  making the computation scale poorly or become infeasible for realistic datasets.
+one_sentence_insight: lme4 reformulates linear mixed-model fitting by expressing the
+  covariance matrix through a sparse block-diagonal relative covariance factor, enabling
+  efficient profiled likelihood evaluation.
+the_trick: The covariance matrix Σ is factored as σ²ΛΛᵀ, where Λ is a block-diagonal
+  matrix assembled from repeated lower-triangular template matrices whose entries
+  are the covariance parameters θ. During optimization, updating Λ for new parameter
+  values is a cheap index lookup into the template rather than a full matrix decomposition,
+  and the extreme sparsity of Λ keeps all downstream operations tractable even when
+  the number of grouping levels or random-effect dimensions is large.
+counterfactual: Without the sparse template representation, fitting mixed models with
+  many grouping levels or vector-valued random effects would require dense q×q matrix
+  operations at every optimization step, making the computation scale poorly or become
+  infeasible for realistic datasets.
 enabling_conditions:
-- The random-effects model matrix Z is sparse with a known block-diagonal cross-product structure ZᵀZ,
-  which mirrors the grouping-factor indicator matrix.
-- The covariance matrix Σ is parameterized via a lower-triangular Cholesky-like template so that Σ = σ²ΛΛᵀ
-  is positive semidefinite by construction without constrained optimization.
-- The profiled likelihood or REML criterion can be expressed as a function of only the template entries
-  θ and the residual variance σ², reducing the optimization dimension.
+- The random-effects model matrix Z is sparse with a known block-diagonal cross-product
+  structure ZᵀZ, which mirrors the grouping-factor indicator matrix.
+- The covariance matrix Σ is parameterized via a lower-triangular Cholesky-like template
+  so that Σ = σ²ΛΛᵀ is positive semidefinite by construction without constrained optimization.
+- The profiled likelihood or REML criterion can be expressed as a function of only
+  the template entries θ and the residual variance σ², reducing the optimization dimension.
 problem_structure:
-  objects: A linear mixed-effects model with fixed-effects design matrix X (n×p), random-effects design
-    matrices Z_i (n×q_i) built from grouping-factor indicator matrices, a block-diagonal relative covariance
-    factor Λ assembled from lower-triangular templates T_i, and a response vector Y.
-  unknown: The fixed-effects coefficient vector β and the covariance parameters θ (entries of the lower-triangular
-    templates) that determine the random-effects covariance matrix Σ_θ = σ²ΛΛᵀ.
-  constraints: Σ_θ must remain positive semidefinite (guaranteed by the ΛΛᵀ factorization). The model
-    matrix Z must preserve its sparse block-diagonal structure induced by the grouping factor. Each template
-    T_i is p_i×p_i lower triangular with m_i = C(p_i+1, 2) free parameters.
-  objective: Maximize the profiled log-likelihood or minimize the REML criterion over θ and σ², with β
-    profiled out analytically at each evaluation.
-  regime: Finite-sample regime with n observations, potentially many grouping levels (ℓ_i large), and
-    multiple random-effects terms (k terms), where sparse-matrix structure is essential for tractability.
-  invariants: The positive semidefiniteness of Σ_θ is invariant under parameter updates because it is
-    constructed as σ²ΛΛᵀ. The sparsity pattern of Λ and Z is fixed by the model formula and grouping structure,
-    independent of parameter values.
+  objects: A linear mixed-effects model with fixed-effects design matrix X (n×p),
+    random-effects design matrices Z_i (n×q_i) built from grouping-factor indicator
+    matrices, a block-diagonal relative covariance factor Λ assembled from lower-triangular
+    templates T_i, and a response vector Y.
+  unknown: The fixed-effects coefficient vector β and the covariance parameters θ
+    (entries of the lower-triangular templates) that determine the random-effects
+    covariance matrix Σ_θ = σ²ΛΛᵀ.
+  constraints: Σ_θ must remain positive semidefinite (guaranteed by the ΛΛᵀ factorization).
+    The model matrix Z must preserve its sparse block-diagonal structure induced by
+    the grouping factor. Each template T_i is p_i×p_i lower triangular with m_i =
+    C(p_i+1, 2) free parameters.
+  objective: Maximize the profiled log-likelihood or minimize the REML criterion over
+    θ and σ², with β profiled out analytically at each evaluation.
+  regime: Finite-sample regime with n observations, potentially many grouping levels
+    (ℓ_i large), and multiple random-effects terms (k terms), where sparse-matrix
+    structure is essential for tractability.
+  invariants: The positive semidefiniteness of Σ_θ is invariant under parameter updates
+    because it is constructed as σ²ΛΛᵀ. The sparsity pattern of Λ and Z is fixed by
+    the model formula and grouping structure, independent of parameter values.
 failed_attempts:
-- approach: Henderson's mixed-model equations and earlier equivalent formulations of the profiled likelihood
+- approach: Henderson's mixed-model equations and earlier equivalent formulations
+    of the profiled likelihood
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Earlier formulations did not exploit the sparse block-diagonal structure of the relative
-    covariance factor Λ, so for models with many grouping levels or vector-valued random effects the dense
-    matrix operations on Z and Λ scaled poorly, making optimization computationally infeasible for realistic
-    data sizes.
+  why_it_failed: Earlier formulations did not exploit the sparse block-diagonal structure
+    of the relative covariance factor Λ, so for models with many grouping levels or
+    vector-valued random effects the dense matrix operations on Z and Λ scaled poorly,
+    making optimization computationally infeasible for realistic data sizes.
   span: s:003
 - approach: Naive dense-matrix mixed-model fitting without sparse template decomposition
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Without the sparse template representation, the matrices Z and Λ become large and dense,
-    and naive dense-matrix operations scale poorly with the number of grouping levels and random-effect
-    dimensions, rendering optimization intractable for realistic datasets.
+  why_it_failed: Without the sparse template representation, the matrices Z and Λ
+    become large and dense, and naive dense-matrix operations scale poorly with the
+    number of grouping levels and random-effect dimensions, rendering optimization
+    intractable for realistic datasets.
   span: s:007
 operator_interface:
   requires:
-  - A linear model whose random-effects design matrix Z is sparse and block-structured by grouping levels
-  - A positive-definite covariance parameterization expressible as Sigma = sigma^2 * Lambda * Lambda^T
-    with Lambda lower-triangular or block-diagonal
-  - A profiled or REML objective function evaluable as a function of template covariance parameters theta
+  - A linear model whose random-effects design matrix Z is sparse and block-structured
+    by grouping levels
+  - A positive-definite covariance parameterization expressible as Sigma = sigma^2
+    * Lambda * Lambda^T with Lambda lower-triangular or block-diagonal
+  - A profiled or REML objective function evaluable as a function of template covariance
+    parameters theta
   produces:
-  - A sparse block-diagonal relative covariance factor Lambda whose parameterization guarantees positive
-    semidefiniteness of Sigma by construction
-  - Efficient profiled log-likelihood or REML criterion evaluation via cheap index-lookup updates of Lambda
-    during optimization
-  - Modular decomposition into formula parsing, objective construction, optimization, and output packaging
+  - A sparse block-diagonal relative covariance factor Lambda whose parameterization
+    guarantees positive semidefiniteness of Sigma by construction
+  - Efficient profiled log-likelihood or REML criterion evaluation via cheap index-lookup
+    updates of Lambda during optimization
+  - Modular decomposition into formula parsing, objective construction, optimization,
+    and output packaging
   conflicts_with:
-  - Models requiring dense non-block-diagonal covariance structures across grouping levels (e.g., full
-    unstructured covariance between distinct grouping factors)
-  - Cases where the number of covariance parameters per template is large relative to the number of grouping
-    levels, making the template parameterization less efficient than direct parameterization
+  - Models requiring dense non-block-diagonal covariance structures across grouping
+    levels (e.g., full unstructured covariance between distinct grouping factors)
+  - Cases where the number of covariance parameters per template is large relative
+    to the number of grouping levels, making the template parameterization less efficient
+    than direct parameterization
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'Reparameterize a positive-semidefinite covariance matrix as the product of a sparse
-    block-diagonal lower-triangular factor and its transpose, where the factor is assembled by repeating
-    a small template matrix across all group levels, reducing the optimization parameter space to the
-    template entries and enabling index-lookup updates during numerical optimization.
+  abstract_form: 'Reparameterize a positive-semidefinite covariance matrix as the
+    product of a sparse block-diagonal lower-triangular factor and its transpose,
+    where the factor is assembled by repeating a small template matrix across all
+    group levels, reducing the optimization parameter space to the template entries
+    and enabling index-lookup updates during numerical optimization.
 
     '
-  before_state: 'A covariance matrix Sigma of dimension q×q parameterized by free-form entries, where
-    q grows with the number of grouping levels, making dense matrix operations (Cholesky, inversion) scale
-    as O(q³) and optimization over covariance parameters require expensive dense linear algebra at each
-    step.
+  before_state: 'A covariance matrix Sigma of dimension q×q parameterized by free-form
+    entries, where q grows with the number of grouping levels, making dense matrix
+    operations (Cholesky, inversion) scale as O(q³) and optimization over covariance
+    parameters require expensive dense linear algebra at each step.
 
     '
-  obstacle: 'Direct optimization over the entries of Sigma does not exploit the block-diagonal sparsity
-    induced by independent grouping levels, and naive parameterizations (e.g., unconstrained entries)
-    do not guarantee positive semidefiniteness, leading to both computational infeasibility and numerical
-    instability for large q.
+  obstacle: 'Direct optimization over the entries of Sigma does not exploit the block-diagonal
+    sparsity induced by independent grouping levels, and naive parameterizations (e.g.,
+    unconstrained entries) do not guarantee positive semidefiniteness, leading to
+    both computational infeasibility and numerical instability for large q.
 
     '
-  transformation: 'Factor Sigma = sigma² · Λ · Λᵀ where Λ is a q×q block-diagonal matrix formed by repeating
-    a p×p lower-triangular template T (containing m = p(p+1)/2 free parameters) once per grouping level.
-    The template entries constitute the optimization vector θ; updating Λ for a new θ is a cheap index
-    lookup into the template, and ΛᵀΛ is automatically positive semidefinite.
+  transformation: 'Factor Sigma = sigma² · Λ · Λᵀ where Λ is a q×q block-diagonal
+    matrix formed by repeating a p×p lower-triangular template T (containing m = p(p+1)/2
+    free parameters) once per grouping level. The template entries constitute the
+    optimization vector θ; updating Λ for a new θ is a cheap index lookup into the
+    template, and ΛᵀΛ is automatically positive semidefinite.
 
     '
-  invariant_exploited: 'The product ΛΛᵀ is positive semidefinite by construction for any real Λ, eliminating
-    the need for constrained optimization or projection onto the PSD cone. The block-diagonal repetition
-    structure exploits the conditional independence of random effects across grouping levels, so that
-    the full Λ inherits sparsity from the repeated template.
+  invariant_exploited: 'The product ΛΛᵀ is positive semidefinite by construction for
+    any real Λ, eliminating the need for constrained optimization or projection onto
+    the PSD cone. The block-diagonal repetition structure exploits the conditional
+    independence of random effects across grouping levels, so that the full Λ inherits
+    sparsity from the repeated template.
 
     '
-  cost_paid: 'The template must be lower-triangular (p×p), limiting the covariance structure within each
-    grouping level to what a Cholesky-type factor can represent; the number of free parameters per template
-    is m = p(p+1)/2, which grows quadratically with the random-effects dimension p. For very large p relative
-    to the number of grouping levels, the template parameterization offers no asymptotic savings over
+  cost_paid: 'The template must be lower-triangular (p×p), limiting the covariance
+    structure within each grouping level to what a Cholesky-type factor can represent;
+    the number of free parameters per template is m = p(p+1)/2, which grows quadratically
+    with the random-effects dimension p. For very large p relative to the number of
+    grouping levels, the template parameterization offers no asymptotic savings over
     direct parameterization.
 
     '
   preconditions:
-  - The random-effects covariance structure must be expressible as a direct sum of independent blocks
-    (one per grouping level or term)
-  - Each block must share the same covariance matrix (i.e., all groups have the same variance-covariance
-    structure)
-  - The random-effects design matrix Z must be sparse and block-structured with respect to the grouping
-    factor
+  - The random-effects covariance structure must be expressible as a direct sum of
+    independent blocks (one per grouping level or term)
+  - Each block must share the same covariance matrix (i.e., all groups have the same
+    variance-covariance structure)
+  - The random-effects design matrix Z must be sparse and block-structured with respect
+    to the grouping factor
   failure_modes:
-  - When grouping levels are heterogeneous (different covariance structures per level), the repeated-template
-    structure does not apply and must be replaced by a full parameterization
-  - When the random-effects dimension p is large relative to the number of grouping levels, the template
-    parameterization loses its sparsity advantage and the index-lookup optimization becomes no cheaper
-    than dense methods
-  - Models with uncorrelated random slopes and intercepts imposed via notation constraints break invariance
-    under additive shifts of continuous predictors, altering likelihood values depending on parameterization
-    choice
+  - When grouping levels are heterogeneous (different covariance structures per level),
+    the repeated-template structure does not apply and must be replaced by a full
+    parameterization
+  - When the random-effects dimension p is large relative to the number of grouping
+    levels, the template parameterization loses its sparsity advantage and the index-lookup
+    optimization becomes no cheaper than dense methods
+  - Models with uncorrelated random slopes and intercepts imposed via notation constraints
+    break invariance under additive shifts of continuous predictors, altering likelihood
+    values depending on parameterization choice
 sources:
 - id: W1951724000
   title: Fitting Linear Mixed-Effects Models Using lme4
@@ -181,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

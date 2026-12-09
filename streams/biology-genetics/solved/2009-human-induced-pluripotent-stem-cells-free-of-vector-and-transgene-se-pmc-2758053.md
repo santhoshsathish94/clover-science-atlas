@@ -12,156 +12,178 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a4e74895c2b442ea380054ae532ef4723fd222aef00fda3f7720c2f69c1c5c14
-one_sentence_insight: Non-integrating oriP/EBNA1 episomal vectors that self-eliminate from human fibroblasts
-  at ~5% per generation yield iPS cells completely free of vector and transgene sequences.
-the_trick: oriP/EBNA1 episomal vectors replicate as extrachromosomal plasmids but are lost at ~5% per
-  cell generation when drug selection is removed, due to defects in plasmid synthesis and partitioning.
-  This means simple subcloning of iPS colonies spontaneously yields clones with zero vector or transgene
-  DNA in either the genomic or episomal fractions, without any genetic surgery.
-counterfactual: Without the self-eliminating property of the episome, researchers would have been forced
-  to use Cre/LoxP excision (which leaves residual vector backbone sequences) or labor-intensive piggyBac
-  transposon excision (not yet demonstrated in human iPS cells), both of which leave behind genomic scars
-  that pose insertional mutagenesis and oncogenicity risks.
+one_sentence_insight: Non-integrating oriP/EBNA1 episomal vectors that self-eliminate
+  from human fibroblasts at ~5% per generation yield iPS cells completely free of
+  vector and transgene sequences.
+the_trick: oriP/EBNA1 episomal vectors replicate as extrachromosomal plasmids but
+  are lost at ~5% per cell generation when drug selection is removed, due to defects
+  in plasmid synthesis and partitioning. This means simple subcloning of iPS colonies
+  spontaneously yields clones with zero vector or transgene DNA in either the genomic
+  or episomal fractions, without any genetic surgery.
+counterfactual: Without the self-eliminating property of the episome, researchers
+  would have been forced to use Cre/LoxP excision (which leaves residual vector backbone
+  sequences) or labor-intensive piggyBac transposon excision (not yet demonstrated
+  in human iPS cells), both of which leave behind genomic scars that pose insertional
+  mutagenesis and oncogenicity risks.
 enabling_conditions:
-- oriP/EBNA1 episomal system establishes stable extrachromosomal replication in ~1% of transfected human
-  cells under drug selection
-- Episomes are lost at ~5% per generation without drug selection, enabling spontaneous vector-free subclones
-- SV40 large T antigen co-expression counteracts c-Myc toxicity that otherwise causes substantial cell
-  death during episomal reprogramming
-- Lentiviral priming step boosts reprogramming efficiency ~tenfold to ~0.1% before episomal delivery,
-  overcoming the combined low transfection and low reprogramming rates
-- Successful factor combinations require at least two plasmids expressing OCT4 and SOX2 on the episomal
-  vectors
+- oriP/EBNA1 episomal system establishes stable extrachromosomal replication in ~1%
+  of transfected human cells under drug selection
+- Episomes are lost at ~5% per generation without drug selection, enabling spontaneous
+  vector-free subclones
+- SV40 large T antigen co-expression counteracts c-Myc toxicity that otherwise causes
+  substantial cell death during episomal reprogramming
+- Lentiviral priming step boosts reprogramming efficiency ~tenfold to ~0.1% before
+  episomal delivery, overcoming the combined low transfection and low reprogramming
+  rates
+- Successful factor combinations require at least two plasmids expressing OCT4 and
+  SOX2 on the episomal vectors
 problem_structure:
-  objects: Human somatic fibroblasts, oriP/EBNA1 episomal plasmid vectors carrying reprogramming transcription
-    factors (OCT4, SOX2, NANOG, LIN28, c-Myc, KLF4, SV40LT), lentiviral vectors for initial priming, and
-    the resulting iPS cell clones.
-  unknown: Whether a reprogramming protocol can produce pluripotent iPS cells with zero exogenous vector
-    or transgene sequences in both the genomic and episomal DNA fractions, while maintaining full pluripotency.
-  constraints: Episomal vectors are lost stochastically at ~5% per generation without selection; episomal
-    transfection efficiency is ~two orders of magnitude lower than lentiviral; baseline reprogramming
-    efficiency with four factors is <0.01%; c-Myc at high episomal copy number is toxic without SV40LT
-    co-expression; at least two plasmids are needed for OCT4/SOX2 delivery.
-  objective: Derive iPS cells that are completely free of vector and transgene sequences (confirmed by
-    RT-PCR, PCR, and Southern blot) while exhibiting normal karyotype, ES cell morphology, demethylated
-    pluripotency gene promoters, and teratoma formation with all three germ layers.
-  regime: Human foreskin fibroblasts in culture; episomal reprogramming yields ~3–6 colonies per 10⁶ input
-    cells; subcloning over ~12 generations at 5% loss per generation yields >1/3 vector-free clones.
-  invariants: Pluripotency markers (OCT4/NANOG promoter demethylation, ES cell surface markers, global
-    gene expression correlation with hES cells) and normal karyotype must be preserved after vector elimination;
-    episome loss is irreversible once drug selection is withdrawn.
+  objects: Human somatic fibroblasts, oriP/EBNA1 episomal plasmid vectors carrying
+    reprogramming transcription factors (OCT4, SOX2, NANOG, LIN28, c-Myc, KLF4, SV40LT),
+    lentiviral vectors for initial priming, and the resulting iPS cell clones.
+  unknown: Whether a reprogramming protocol can produce pluripotent iPS cells with
+    zero exogenous vector or transgene sequences in both the genomic and episomal
+    DNA fractions, while maintaining full pluripotency.
+  constraints: Episomal vectors are lost stochastically at ~5% per generation without
+    selection; episomal transfection efficiency is ~two orders of magnitude lower
+    than lentiviral; baseline reprogramming efficiency with four factors is <0.01%;
+    c-Myc at high episomal copy number is toxic without SV40LT co-expression; at least
+    two plasmids are needed for OCT4/SOX2 delivery.
+  objective: Derive iPS cells that are completely free of vector and transgene sequences
+    (confirmed by RT-PCR, PCR, and Southern blot) while exhibiting normal karyotype,
+    ES cell morphology, demethylated pluripotency gene promoters, and teratoma formation
+    with all three germ layers.
+  regime: Human foreskin fibroblasts in culture; episomal reprogramming yields ~3–6
+    colonies per 10⁶ input cells; subcloning over ~12 generations at 5% loss per generation
+    yields >1/3 vector-free clones.
+  invariants: Pluripotency markers (OCT4/NANOG promoter demethylation, ES cell surface
+    markers, global gene expression correlation with hES cells) and normal karyotype
+    must be preserved after vector elimination; episome loss is irreversible once
+    drug selection is withdrawn.
 failed_attempts:
-- approach: Lentiviral vector delivery of reprogramming factors with permanent genomic integration
+- approach: Lentiviral vector delivery of reprogramming factors with permanent genomic
+    integration
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Lentiviral vectors permanently integrate both the vector backbone and transgenes into
-    the host genome, creating insertional mutations, residual transgene expression, and oncogenic risk
-    from leftover c-Myc activity that cannot be removed without additional genetic surgery.
+  why_it_failed: Lentiviral vectors permanently integrate both the vector backbone
+    and transgenes into the host genome, creating insertional mutations, residual
+    transgene expression, and oncogenic risk from leftover c-Myc activity that cannot
+    be removed without additional genetic surgery.
   span: s:003
 - approach: Cre/LoxP recombination to excise integrated transgenes after reprogramming
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Cre/LoxP recombination could remove transgene coding sequences but left behind residual
-    vector backbone sequences that could still cause insertional mutations, failing to achieve complete
-    removal of all exogenous DNA.
+  why_it_failed: Cre/LoxP recombination could remove transgene coding sequences but
+    left behind residual vector backbone sequences that could still cause insertional
+    mutations, failing to achieve complete removal of all exogenous DNA.
   span: s:004
 - approach: PiggyBac transposon excision for seamless transgene removal
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: PiggyBac transposon excision achieved seamless removal in mouse iPS cells but had not
-    been successfully applied to human iPS cells, and removing multiple transposons was labor-intensive,
-    making it impractical for the human system.
+  why_it_failed: PiggyBac transposon excision achieved seamless removal in mouse iPS
+    cells but had not been successfully applied to human iPS cells, and removing multiple
+    transposons was labor-intensive, making it impractical for the human system.
   span: s:004
 - approach: Direct episomal transfection without lentiviral priming or SV40LT co-expression
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Initial tests with six factors (OCT4, SOX2, NANOG, LIN28, c-Myc, KLF4) on episomal vectors
-    failed due to c-Myc toxicity causing substantial cell death in the first week, and the combined low
-    transfection efficiency (~two orders of magnitude below lentiviral) and low reprogramming efficiency
-    (<0.01%) made colony recovery nearly impossible without a boosting step.
+  why_it_failed: Initial tests with six factors (OCT4, SOX2, NANOG, LIN28, c-Myc,
+    KLF4) on episomal vectors failed due to c-Myc toxicity causing substantial cell
+    death in the first week, and the combined low transfection efficiency (~two orders
+    of magnitude below lentiviral) and low reprogramming efficiency (<0.01%) made
+    colony recovery nearly impossible without a boosting step.
   span: s:007
 operator_interface:
   requires:
-  - A self-eliminating carrier system whose retention follows geometric decay when selective pressure
-    is removed
-  - A target state reachable only by transient expression of a factor set, where permanent genomic presence
-    of those factors is itself the obstacle
-  - A secondary boosting mechanism to raise initial transition probability above the detection floor of
-    the carrier system
-  - A downstream subcloning or single-cell isolation step to harvest fully eliminated individuals from
-    a stochastic distribution
+  - A self-eliminating carrier system whose retention follows geometric decay when
+    selective pressure is removed
+  - A target state reachable only by transient expression of a factor set, where permanent
+    genomic presence of those factors is itself the obstacle
+  - A secondary boosting mechanism to raise initial transition probability above the
+    detection floor of the carrier system
+  - A downstream subcloning or single-cell isolation step to harvest fully eliminated
+    individuals from a stochastic distribution
   produces:
-  - A population of cells in which the exogenous carrier and all transgene sequences are absent from both
-    genomic and extrachromosomal fractions
-  - A stable target-state phenotype (pluripotency-equivalent) confirmed by multi-layered functional and
-    molecular assays
+  - A population of cells in which the exogenous carrier and all transgene sequences
+    are absent from both genomic and extrachromosomal fractions
+  - A stable target-state phenotype (pluripotency-equivalent) confirmed by multi-layered
+    functional and molecular assays
   conflicts_with:
-  - Cell types where episome establishment frequency is too low for any carrier-positive cells to arise
-  - Factor combinations where a required factor is toxic without a co-delivered buffer, and the buffer
-    itself cannot be reliably eliminated
-  - Applications requiring deterministic single-pass elimination rather than stochastic enrichment followed
-    by screening
+  - Cell types where episome establishment frequency is too low for any carrier-positive
+    cells to arise
+  - Factor combinations where a required factor is toxic without a co-delivered buffer,
+    and the buffer itself cannot be reliably eliminated
+  - Applications requiring deterministic single-pass elimination rather than stochastic
+    enrichment followed by screening
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: transient_carrier_with_stochastic_self_elimination
-  abstract_form: 'Introduce a self-eliminating extrachromosomal carrier into a target system, use it to
-    transiently express a factor set that drives a state transition, then exploit the carrier''s geometric-decay
-    loss rate under relaxed selective pressure to stochastically isolate fully carrier-free individuals
-    in the target state.
+  abstract_form: 'Introduce a self-eliminating extrachromosomal carrier into a target
+    system, use it to transiently express a factor set that drives a state transition,
+    then exploit the carrier''s geometric-decay loss rate under relaxed selective
+    pressure to stochastically isolate fully carrier-free individuals in the target
+    state.
 
     '
-  before_state: 'A target system that cannot reach a desired state on its own but can be driven there
-    by transient expression of specific factors; any permanent genomic integration of those factors constitutes
-    a disqualifying liability.
+  before_state: 'A target system that cannot reach a desired state on its own but
+    can be driven there by transient expression of specific factors; any permanent
+    genomic integration of those factors constitutes a disqualifying liability.
 
     '
-  obstacle: 'The only available delivery mechanisms integrate permanently into the host genome, and post-hoc
-    excision strategies leave residual backbone sequences; additionally, the non-integrating alternative
-    has delivery efficiency orders of magnitude below the integrating alternative, making the combined
-    success rate too low to recover any target-state individuals.
+  obstacle: 'The only available delivery mechanisms integrate permanently into the
+    host genome, and post-hoc excision strategies leave residual backbone sequences;
+    additionally, the non-integrating alternative has delivery efficiency orders of
+    magnitude below the integrating alternative, making the combined success rate
+    too low to recover any target-state individuals.
 
     '
-  transformation: '(1) Boost transition probability using an integrating delivery system as a transient
-    priming phase. (2) Switch to a non-integrating carrier (oriP/EBNA1 episome) that replicates extrachromosomally
-    and is lost at a fixed per-generation rate (~5%) when selective pressure is removed. (3) Co-deliver
-    a toxicity-buffer factor (SV40LT) to counteract cell death from high-level expression of a required
-    factor (c-Myc). (4) Subclone target-state colonies to harvest individuals from the tail of the geometric-decay
-    distribution where carrier load is zero.
+  transformation: '(1) Boost transition probability using an integrating delivery
+    system as a transient priming phase. (2) Switch to a non-integrating carrier (oriP/EBNA1
+    episome) that replicates extrachromosomally and is lost at a fixed per-generation
+    rate (~5%) when selective pressure is removed. (3) Co-deliver a toxicity-buffer
+    factor (SV40LT) to counteract cell death from high-level expression of a required
+    factor (c-Myc). (4) Subclone target-state colonies to harvest individuals from
+    the tail of the geometric-decay distribution where carrier load is zero.
 
     '
-  invariant_exploited: 'The episomal carrier''s replication machinery is intrinsically defective in plasmid
-    synthesis and partitioning, producing a deterministic geometric-decay retention curve f(n) = (1-r)^n
-    under relaxed selection; this guarantees that a nonzero fraction of the population will be completely
-    carrier-free after sufficient generations, converting a permanent-integration problem into a stochastic-segregation-and-screening
+  invariant_exploited: 'The episomal carrier''s replication machinery is intrinsically
+    defective in plasmid synthesis and partitioning, producing a deterministic geometric-decay
+    retention curve f(n) = (1-r)^n under relaxed selection; this guarantees that a
+    nonzero fraction of the population will be completely carrier-free after sufficient
+    generations, converting a permanent-integration problem into a stochastic-segregation-and-screening
     problem.
 
     '
-  cost_paid: 'Reprogramming efficiency remains ~3–6 colonies per 10^6 input cells (orders of magnitude
-    below integrating methods); elimination is stochastic rather than deterministic, requiring subcloning
-    and multi-modal verification (RT-PCR, PCR, Southern blot) for each candidate; a toxicity-buffer transgene
-    (SV40LT) must itself be co-eliminated, adding one more factor to the screening burden; demonstrated
+  cost_paid: 'Reprogramming efficiency remains ~3–6 colonies per 10^6 input cells
+    (orders of magnitude below integrating methods); elimination is stochastic rather
+    than deterministic, requiring subcloning and multi-modal verification (RT-PCR,
+    PCR, Southern blot) for each candidate; a toxicity-buffer transgene (SV40LT) must
+    itself be co-eliminated, adding one more factor to the screening burden; demonstrated
     only in one cell type (foreskin fibroblasts).
 
     '
   preconditions:
-  - A carrier system exists that replicates extrachromosomally and is lost at a measurable per-generation
-    rate when selection is withdrawn
-  - The factor set required for the state transition is known and can be split across multiple plasmids
-  - At least one factor in the set is toxic at the expression levels achievable by the carrier, and a
-    non-oncogenic buffer factor exists to counteract that toxicity
-  - A downstream single-cell or single-colony isolation step is available to screen for carrier-free individuals
-  - The target-state phenotype can be validated by independent molecular and functional assays
+  - A carrier system exists that replicates extrachromosomally and is lost at a measurable
+    per-generation rate when selection is withdrawn
+  - The factor set required for the state transition is known and can be split across
+    multiple plasmids
+  - At least one factor in the set is toxic at the expression levels achievable by
+    the carrier, and a non-oncogenic buffer factor exists to counteract that toxicity
+  - A downstream single-cell or single-colony isolation step is available to screen
+    for carrier-free individuals
+  - The target-state phenotype can be validated by independent molecular and functional
+    assays
   failure_modes:
-  - Carrier establishment frequency is too low in a given cell type, yielding zero carrier-positive cells
-    and thus zero transition events
-  - A required factor has no known toxicity buffer, causing cell death before any transition intermediates
-    form
-  - The carrier integrates at low but nonzero frequency, producing rare genomic-insertion events that
-    evade PCR-based screening
-  - The geometric decay rate is too slow, requiring impractically many subcloning passes to enrich for
-    carrier-free individuals
-  - The target state is unstable without continued factor expression, so carrier loss also causes loss
-    of the desired phenotype
+  - Carrier establishment frequency is too low in a given cell type, yielding zero
+    carrier-positive cells and thus zero transition events
+  - A required factor has no known toxicity buffer, causing cell death before any
+    transition intermediates form
+  - The carrier integrates at low but nonzero frequency, producing rare genomic-insertion
+    events that evade PCR-based screening
+  - The geometric decay rate is too slow, requiring impractically many subcloning
+    passes to enrich for carrier-free individuals
+  - The target state is unstable without continued factor expression, so carrier loss
+    also causes loss of the desired phenotype
 sources:
 - id: PMC-2758053
   title: Human Induced Pluripotent Stem Cells Free of Vector and Transgene Sequences
@@ -208,6 +230,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

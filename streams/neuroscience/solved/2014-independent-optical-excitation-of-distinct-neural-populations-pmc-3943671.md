@@ -12,133 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d0a69984d7bf3a6bcb8aeac0de12898e02f713e8b00dbc93316168916468bb83
-one_sentence_insight: Two newly discovered algal channelrhodopsins—Chronos (ultra-fast, blue-sensitive)
-  and Chrimson (red-shifted)—enable crosstalk-free two-color optical activation of distinct neural populations
-  in mouse brain.
-the_trick: Chronos's extremely fast on-kinetics (~2.3 ms, roughly 10× faster than Chrimson) combined with
-  its high blue-light sensitivity means that very low blue irradiance (0.2–0.5 mW/mm²) drives 100% Chronos-mediated
-  spiking while producing only subthreshold depolarization in Chrimson-expressing cells. The complementary
-  spectral and kinetic profiles of the two proteins create a clean operational window where blue light
-  activates only Chronos cells and red light activates only Chrimson cells, achieving zero spike crosstalk.
-counterfactual: Without Chronos's fast kinetics and high sensitivity, one would need higher blue power
-  to spike Chronos cells, which would inevitably also spike Chrimson cells (whose blue sensitivity cannot
-  be eliminated), destroying two-color independence. Any opsin pair lacking a large kinetic or sensitivity
-  gap in their blue-light response would collapse the operational window to zero.
+one_sentence_insight: Two newly discovered algal channelrhodopsins—Chronos (ultra-fast,
+  blue-sensitive) and Chrimson (red-shifted)—enable crosstalk-free two-color optical
+  activation of distinct neural populations in mouse brain.
+the_trick: Chronos's extremely fast on-kinetics (~2.3 ms, roughly 10× faster than
+  Chrimson) combined with its high blue-light sensitivity means that very low blue
+  irradiance (0.2–0.5 mW/mm²) drives 100% Chronos-mediated spiking while producing
+  only subthreshold depolarization in Chrimson-expressing cells. The complementary
+  spectral and kinetic profiles of the two proteins create a clean operational window
+  where blue light activates only Chronos cells and red light activates only Chrimson
+  cells, achieving zero spike crosstalk.
+counterfactual: Without Chronos's fast kinetics and high sensitivity, one would need
+  higher blue power to spike Chronos cells, which would inevitably also spike Chrimson
+  cells (whose blue sensitivity cannot be eliminated), destroying two-color independence.
+  Any opsin pair lacking a large kinetic or sensitivity gap in their blue-light response
+  would collapse the operational window to zero.
 enabling_conditions:
-- De novo transcriptome screening of 127 algal species yielding 61 channelrhodopsin homologs for unbiased
-  discovery
-- Chronos turn-on kinetics (~2.3 ms) approximately 10× faster than Chrimson, creating a charge-integration
-  separation window
-- Chrimson spectral peak at 590 nm (45 nm red-shifted from any prior channelrhodopsin) with strong far-red
-  photocurrents
-- ChrimsonR K176R mutation reducing off-kinetics to 15.8 ms without altering red-shifted action spectrum
-- Ability to independently target two neuron populations via Cre-on/Cre-off electroporation in the same
-  tissue
+- De novo transcriptome screening of 127 algal species yielding 61 channelrhodopsin
+  homologs for unbiased discovery
+- Chronos turn-on kinetics (~2.3 ms) approximately 10× faster than Chrimson, creating
+  a charge-integration separation window
+- Chrimson spectral peak at 590 nm (45 nm red-shifted from any prior channelrhodopsin)
+  with strong far-red photocurrents
+- ChrimsonR K176R mutation reducing off-kinetics to 15.8 ms without altering red-shifted
+  action spectrum
+- Ability to independently target two neuron populations via Cre-on/Cre-off electroporation
+  in the same tissue
 problem_structure:
-  objects: Light-gated cation channels (channelrhodopsins) expressed in distinct neural populations, each
-    characterized by spectral absorption peak, photocurrent amplitude, on/off kinetics, and light sensitivity
-    threshold.
-  unknown: A pair of channelrhodopsins whose spectral and kinetic parameter spaces are sufficiently separated
-    to allow independent activation by two distinct wavelengths without crosstalk.
-  constraints: All natural channelrhodopsins share an intrinsic blue absorption from the retinal chromophore,
-    so blue-light sensitivity of red-shifted variants cannot be eliminated. Existing opsins exhibited
-    an inverse relationship between high light sensitivity and fast kinetics. Off-kinetics of red-shifted
-    opsins exceeded 100 ms, limiting high-frequency utility.
-  objective: Identify or engineer a pair of opsins where low-power blue light achieves 100% spiking probability
-    in Chronos-expressing neurons while keeping spiking probability at 0% in Chrimson-expressing neurons,
-    and red light achieves the reverse.
-  regime: Mammalian brain slice electrophysiology at physiological temperatures; blue irradiances 0.05–0.5
-    mW/mm², red irradiances 1–4 mW/mm²; stimulation frequencies 5–60 Hz.
-  invariants: The retinal chromophore's intrinsic blue absorption is conserved across all channelrhodopsins,
-    meaning every opsin retains some blue sensitivity regardless of red-shifting mutations. Membrane capacitance
-    and spike threshold are fixed biophysical properties of the target neurons.
+  objects: Light-gated cation channels (channelrhodopsins) expressed in distinct neural
+    populations, each characterized by spectral absorption peak, photocurrent amplitude,
+    on/off kinetics, and light sensitivity threshold.
+  unknown: A pair of channelrhodopsins whose spectral and kinetic parameter spaces
+    are sufficiently separated to allow independent activation by two distinct wavelengths
+    without crosstalk.
+  constraints: All natural channelrhodopsins share an intrinsic blue absorption from
+    the retinal chromophore, so blue-light sensitivity of red-shifted variants cannot
+    be eliminated. Existing opsins exhibited an inverse relationship between high
+    light sensitivity and fast kinetics. Off-kinetics of red-shifted opsins exceeded
+    100 ms, limiting high-frequency utility.
+  objective: Identify or engineer a pair of opsins where low-power blue light achieves
+    100% spiking probability in Chronos-expressing neurons while keeping spiking probability
+    at 0% in Chrimson-expressing neurons, and red light achieves the reverse.
+  regime: Mammalian brain slice electrophysiology at physiological temperatures; blue
+    irradiances 0.05–0.5 mW/mm², red irradiances 1–4 mW/mm²; stimulation frequencies
+    5–60 Hz.
+  invariants: The retinal chromophore's intrinsic blue absorption is conserved across
+    all channelrhodopsins, meaning every opsin retains some blue sensitivity regardless
+    of red-shifting mutations. Membrane capacitance and spike threshold are fixed
+    biophysical properties of the target neurons.
 failed_attempts:
-- approach: Empirical mutagenesis to red-shift existing blue-green channelrhodopsins (e.g., C1V1, ReaChR)
+- approach: Empirical mutagenesis to red-shift existing blue-green channelrhodopsins
+    (e.g., C1V1, ReaChR)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: All engineered red-shifted variants still peaked in the green (~545 nm) and retained
-    significant blue-light sensitivity due to the intrinsic retinal chromophore absorption, making crosstalk-free
-    two-color activation impossible.
+  why_it_failed: All engineered red-shifted variants still peaked in the green (~545
+    nm) and retained significant blue-light sensitivity due to the intrinsic retinal
+    chromophore absorption, making crosstalk-free two-color activation impossible.
   span: s:007
-- approach: Using existing channelrhodopsins with slow off-kinetics for red-shifted activation
+- approach: Using existing channelrhodopsins with slow off-kinetics for red-shifted
+    activation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Slow off-kinetics exceeding 100 ms in red-shifted opsins limited their utility for high-frequency
-    neural activation, preventing reliable temporally precise spiking needed for circuit-level experiments.
+  why_it_failed: Slow off-kinetics exceeding 100 ms in red-shifted opsins limited
+    their utility for high-frequency neural activation, preventing reliable temporally
+    precise spiking needed for circuit-level experiments.
   span: s:011
-- approach: Relying on residual blue-light spiking crosstalk in red-shifted channelrhodopsins for two-color
-    experiments
+- approach: Relying on residual blue-light spiking crosstalk in red-shifted channelrhodopsins
+    for two-color experiments
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Residual blue-light spiking in red-shifted channelrhodopsins meant that blue illumination
-    intended for one population inevitably activated the other, making independent two-color causal interrogation
-    of parallel pathways impossible in mammalian brain tissue.
+  why_it_failed: Residual blue-light spiking in red-shifted channelrhodopsins meant
+    that blue illumination intended for one population inevitably activated the other,
+    making independent two-color causal interrogation of parallel pathways impossible
+    in mammalian brain tissue.
   span: s:003
 operator_interface:
   requires:
   - A library of candidate actuators with complementary spectral and kinetic profiles
   - A target system where two or more sub-populations must be independently addressable
-  - A measurable threshold separating activation from sub-threshold response for each actuator
+  - A measurable threshold separating activation from sub-threshold response for each
+    actuator
   produces:
-  - Crosstalk-free independent actuation of distinct sub-populations via separate spectral channels
-  - A defined operational irradiance/power window where each channel activates only its target population
+  - Crosstalk-free independent actuation of distinct sub-populations via separate
+    spectral channels
+  - A defined operational irradiance/power window where each channel activates only
+    its target population
   conflicts_with:
-  - High-frequency pulse trains that allow charge integration to push the off-target sub-population past
-    threshold
-  - Off-target actuator expression levels too high relative to on-target, collapsing the operational window
+  - High-frequency pulse trains that allow charge integration to push the off-target
+    sub-population past threshold
+  - Off-target actuator expression levels too high relative to on-target, collapsing
+    the operational window
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Screen a large candidate library de novo to discover two agents whose complementary
-    kinetic and spectral profiles create a non-overlapping activation window, enabling independent selective
-    perturbation of two distinct sub-populations within the same system.
+  abstract_form: 'Screen a large candidate library de novo to discover two agents
+    whose complementary kinetic and spectral profiles create a non-overlapping activation
+    window, enabling independent selective perturbation of two distinct sub-populations
+    within the same system.
 
     '
-  before_state: 'A single actuator type is available; all sub-populations respond to the same stimulus
-    wavelength/intensity, making it impossible to selectively perturb one sub-population without also
-    perturbing the other.
+  before_state: 'A single actuator type is available; all sub-populations respond
+    to the same stimulus wavelength/intensity, making it impossible to selectively
+    perturb one sub-population without also perturbing the other.
 
     '
-  obstacle: 'All available actuators share overlapping spectral sensitivity (intrinsic absorption of the
-    shared chromophore), and no engineering of existing actuators has succeeded in eliminating off-target
-    spectral overlap—every candidate responds at least partially to the same stimulus band.
+  obstacle: 'All available actuators share overlapping spectral sensitivity (intrinsic
+    absorption of the shared chromophore), and no engineering of existing actuators
+    has succeeded in eliminating off-target spectral overlap—every candidate responds
+    at least partially to the same stimulus band.
 
     '
-  transformation: 'De novo transcriptomic screening of a large natural library (127 species → 61 homologs
-    → 20 functional candidates) identifies two agents with maximally complementary properties: one with
-    ultra-fast kinetics and high sensitivity (enabling activation at very low stimulus intensity) and
-    one with a large spectral shift (enabling activation at a non-overlapping wavelength). The kinetic
-    asymmetry creates a threshold gap: at low intensity of the shared wavelength, only the fast/sensitive
+  transformation: 'De novo transcriptomic screening of a large natural library (127
+    species → 61 homologs → 20 functional candidates) identifies two agents with maximally
+    complementary properties: one with ultra-fast kinetics and high sensitivity (enabling
+    activation at very low stimulus intensity) and one with a large spectral shift
+    (enabling activation at a non-overlapping wavelength). The kinetic asymmetry creates
+    a threshold gap: at low intensity of the shared wavelength, only the fast/sensitive
     agent reaches activation threshold while the slow/insensitive agent remains sub-threshold.
 
     '
-  invariant_exploited: 'The ratio of activation kinetics (τ_on) between two agents determines the charge-integration
-    threshold at any given pulse duration; a ~10× kinetic asymmetry guarantees a non-empty operational
-    window where one agent''s depolarization exceeds threshold while the other''s remains below, exploiting
-    the linear relationship between conductance × pulse duration and membrane charge integration.
+  invariant_exploited: 'The ratio of activation kinetics (τ_on) between two agents
+    determines the charge-integration threshold at any given pulse duration; a ~10×
+    kinetic asymmetry guarantees a non-empty operational window where one agent''s
+    depolarization exceeds threshold while the other''s remains below, exploiting
+    the linear relationship between conductance × pulse duration and membrane charge
+    integration.
 
     '
-  cost_paid: 'Large-scale de novo screening effort (127 transcriptomes, 61 clones, extensive patch-clamp
-    characterization); the operational window is finite—high-frequency or high-intensity stimulation of
-    the shared-wavelength channel eventually causes charge integration in the off-target agent, breaking
-    independence; the red-shifted agent requires a secondary engineering step (K176R mutation) to achieve
-    sufficient off-kinetics for practical use.
+  cost_paid: 'Large-scale de novo screening effort (127 transcriptomes, 61 clones,
+    extensive patch-clamp characterization); the operational window is finite—high-frequency
+    or high-intensity stimulation of the shared-wavelength channel eventually causes
+    charge integration in the off-target agent, breaking independence; the red-shifted
+    agent requires a secondary engineering step (K176R mutation) to achieve sufficient
+    off-kinetics for practical use.
 
     '
   preconditions:
-  - A sufficiently large and diverse natural library exists to find agents with complementary spectral-kinetic
-    profiles
-  - The target system supports independent expression of two distinct agents in separate sub-populations
-  - The activation threshold is measurable and separable for each agent under shared-wavelength stimulation
-  - Pulse duration and intensity can be controlled to stay within the identified operational window
+  - A sufficiently large and diverse natural library exists to find agents with complementary
+    spectral-kinetic profiles
+  - The target system supports independent expression of two distinct agents in separate
+    sub-populations
+  - The activation threshold is measurable and separable for each agent under shared-wavelength
+    stimulation
+  - Pulse duration and intensity can be controlled to stay within the identified operational
+    window
   failure_modes:
-  - High-frequency pulse trains on the shared-wavelength channel cause temporal charge integration in
-    the off-target agent, pushing it past threshold and destroying independence
-  - If both agents are expressed at unequal densities (e.g., stronger promoter in off-target cells), the
-    operational window narrows or vanishes
-  - The red-shifted agent's slow off-kinetics caps maximum stimulation frequency, limiting temporal resolution
-    for that channel
-  - In complex in vivo geometries, achieving precise irradiance control within the narrow operational
-    window requires specialized illumination hardware
+  - High-frequency pulse trains on the shared-wavelength channel cause temporal charge
+    integration in the off-target agent, pushing it past threshold and destroying
+    independence
+  - If both agents are expressed at unequal densities (e.g., stronger promoter in
+    off-target cells), the operational window narrows or vanishes
+  - The red-shifted agent's slow off-kinetics caps maximum stimulation frequency,
+    limiting temporal resolution for that channel
+  - In complex in vivo geometries, achieving precise irradiance control within the
+    narrow operational window requires specialized illumination hardware
 sources:
 - id: PMC-3943671
   title: Independent optical excitation of distinct neural populations
@@ -181,6 +207,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,156 +12,181 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: ea2703cb3d073a07669297a5a8aa2bf9881a26042e0ca1a6e1aa15afdc3b07f0
-one_sentence_insight: The fronto-parietal control network acts as a set of flexible hubs whose brain-wide
-  connectivity patterns shift more than any other network's across task states, enabling rapid adaptive
-  control of novel tasks.
-the_trick: Permute 12 task rules into 64 distinct task states, measure task-state functional connectivity
-  across 264 brain regions, and show that FPN connectivity variability — quantified by a new measure called
-  the Global Variability Coefficient — is both the highest of any network and systematically decodable
-  into task identity. The combinatorial task design generates enough states to estimate distributions
-  of context-dependent connectivity, which is the prerequisite for testing whether those distributions
-  transfer from practiced to novel tasks.
-counterfactual: Without the combinatorial task paradigm generating 64 states from a fixed rule set, one
-  could not estimate distributions of context-dependent connectivity or test whether connectivity patterns
-  transfer from practiced to novel tasks — the two core predictions of the flexible hub theory. With only
-  two or three task conditions, simple pairwise correlation changes could be observed but no distributional
-  or transfer claims are possible.
+one_sentence_insight: The fronto-parietal control network acts as a set of flexible
+  hubs whose brain-wide connectivity patterns shift more than any other network's
+  across task states, enabling rapid adaptive control of novel tasks.
+the_trick: Permute 12 task rules into 64 distinct task states, measure task-state
+  functional connectivity across 264 brain regions, and show that FPN connectivity
+  variability — quantified by a new measure called the Global Variability Coefficient
+  — is both the highest of any network and systematically decodable into task identity.
+  The combinatorial task design generates enough states to estimate distributions
+  of context-dependent connectivity, which is the prerequisite for testing whether
+  those distributions transfer from practiced to novel tasks.
+counterfactual: Without the combinatorial task paradigm generating 64 states from
+  a fixed rule set, one could not estimate distributions of context-dependent connectivity
+  or test whether connectivity patterns transfer from practiced to novel tasks — the
+  two core predictions of the flexible hub theory. With only two or three task conditions,
+  simple pairwise correlation changes could be observed but no distributional or transfer
+  claims are possible.
 enabling_conditions:
-- A combinatorial task paradigm (PRO) that generates 64 distinct task states from 12 permutable rules,
-  providing enough states to estimate connectivity distributions.
-- An independently derived brain parcellation (Power et al. 264-region, 10-network scheme) fixed before
-  task-state analysis, ensuring network definitions are not circularly fitted to the data.
-- A graph-theoretical measure (GVC) designed specifically to quantify dynamic, task-dependent connectivity
-  variability rather than static mean connectivity.
-- Multivariate pattern classification (hierarchical linear SVM) capable of decoding 64-way task identity
-  from connectivity patterns alone.
+- A combinatorial task paradigm (PRO) that generates 64 distinct task states from
+  12 permutable rules, providing enough states to estimate connectivity distributions.
+- An independently derived brain parcellation (Power et al. 264-region, 10-network
+  scheme) fixed before task-state analysis, ensuring network definitions are not circularly
+  fitted to the data.
+- A graph-theoretical measure (GVC) designed specifically to quantify dynamic, task-dependent
+  connectivity variability rather than static mean connectivity.
+- Multivariate pattern classification (hierarchical linear SVM) capable of decoding
+  64-way task identity from connectivity patterns alone.
 problem_structure:
-  objects: A 264 × 264 × 64 tensor of between-region functional connectivity values, where each slice
-    is a task-state-specific connectivity matrix over 264 cortical regions partitioned into 10 networks.
-    Each region has 263 off-diagonal connections, each measured across 64 task states.
-  unknown: Which network (or networks) exhibits the highest task-state connectivity variability, whether
-    that variability is globally distributed across all networks, and whether connectivity patterns encode
-    compositional task identity and transfer from practiced to novel tasks.
-  constraints: Network parcellation is fixed a priori (Power et al.) and must not be fitted to task-state
-    data. The 64 tasks share uniform timing, modality, and response structure by design, so differences
-    in connectivity must reflect rule composition rather than low-level stimulus confounds. Only within-subject
-    fMRI data from 15 participants are available, limiting between-subject generalization.
-  objective: Identify the network with the highest Global Variability Coefficient, confirm its variability
-    is globally distributed (high participation coefficient), and demonstrate that its connectivity patterns
-    are decodable into task identity and transferable across practiced-to-novel contexts.
-  regime: Within-subject fMRI with 15 participants, 64 task states, 264 regions — a regime where per-region
-    connectivity estimates are reliable (many task repetitions per state) but between-subject variance
-    is high, favoring group-level graph-theoretical summaries over individual-region inference.
-  invariants: The 10-network parcellation is fixed across all task states. The set of 64 task states is
-    combinatorially complete (4 × 4 × 4 rule permutations), so every rule domain is fully crossed. The
-    GVC computation is symmetric with respect to connection direction (undirected connectivity), and the
-    participation coefficient is threshold-invariant within the tested range.
+  objects: A 264 × 264 × 64 tensor of between-region functional connectivity values,
+    where each slice is a task-state-specific connectivity matrix over 264 cortical
+    regions partitioned into 10 networks. Each region has 263 off-diagonal connections,
+    each measured across 64 task states.
+  unknown: Which network (or networks) exhibits the highest task-state connectivity
+    variability, whether that variability is globally distributed across all networks,
+    and whether connectivity patterns encode compositional task identity and transfer
+    from practiced to novel tasks.
+  constraints: Network parcellation is fixed a priori (Power et al.) and must not
+    be fitted to task-state data. The 64 tasks share uniform timing, modality, and
+    response structure by design, so differences in connectivity must reflect rule
+    composition rather than low-level stimulus confounds. Only within-subject fMRI
+    data from 15 participants are available, limiting between-subject generalization.
+  objective: Identify the network with the highest Global Variability Coefficient,
+    confirm its variability is globally distributed (high participation coefficient),
+    and demonstrate that its connectivity patterns are decodable into task identity
+    and transferable across practiced-to-novel contexts.
+  regime: Within-subject fMRI with 15 participants, 64 task states, 264 regions —
+    a regime where per-region connectivity estimates are reliable (many task repetitions
+    per state) but between-subject variance is high, favoring group-level graph-theoretical
+    summaries over individual-region inference.
+  invariants: The 10-network parcellation is fixed across all task states. The set
+    of 64 task states is combinatorially complete (4 × 4 × 4 rule permutations), so
+    every rule domain is fully crossed. The GVC computation is symmetric with respect
+    to connection direction (undirected connectivity), and the participation coefficient
+    is threshold-invariant within the tested range.
 failed_attempts:
 - approach: Within-FPN connectivity changes across a small number of tasks
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior evidence that LPFC alters its functional connectivity according to task state was
-    limited to either within-FPN connectivity changes across a small number of tasks, which cannot reveal
-    whether connectivity variability extends beyond the FPN or whether it is a general property of the
-    network.
+  why_it_failed: Prior evidence that LPFC alters its functional connectivity according
+    to task state was limited to either within-FPN connectivity changes across a small
+    number of tasks, which cannot reveal whether connectivity variability extends
+    beyond the FPN or whether it is a general property of the network.
   span: s:008
-- approach: FPN connectivity changes as a function of working memory load or content rather than task
-    rules
+- approach: FPN connectivity changes as a function of working memory load or content
+    rather than task rules
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Studies examining FPN connectivity as a function of working memory load or content rather
-    than task rules confound the source of connectivity change, making it impossible to determine whether
-    the FPN's variability is specifically driven by task-rule composition or by general cognitive load.
+  why_it_failed: Studies examining FPN connectivity as a function of working memory
+    load or content rather than task rules confound the source of connectivity change,
+    making it impossible to determine whether the FPN's variability is specifically
+    driven by task-rule composition or by general cognitive load.
   span: s:008
 - approach: Resting-state studies showing high global FPN connectivity
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Resting-state studies showed the FPN has high global connectivity, but these were static
-    estimates that could not reveal whether connectivity is flexibly updated by task demands — the critical
-    dynamic property the flexible hub theory requires.
+  why_it_failed: Resting-state studies showed the FPN has high global connectivity,
+    but these were static estimates that could not reveal whether connectivity is
+    flexibly updated by task demands — the critical dynamic property the flexible
+    hub theory requires.
   span: s:016
-- approach: Two-condition task studies demonstrating simple region-to-region correlation changes
+- approach: Two-condition task studies demonstrating simple region-to-region correlation
+    changes
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Studies involving only two task conditions could demonstrate simple region-to-region
-    correlation changes but could not support broader inferences about general flexible connectivity properties,
-    because two conditions provide no distribution of connectivity states to characterize.
+  why_it_failed: Studies involving only two task conditions could demonstrate simple
+    region-to-region correlation changes but could not support broader inferences
+    about general flexible connectivity properties, because two conditions provide
+    no distribution of connectivity states to characterize.
   span: s:016
-- approach: Multivariate pattern analyses of connectivity restricted to a single task rule domain
+- approach: Multivariate pattern analyses of connectivity restricted to a single task
+    rule domain
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior multivariate pattern analyses of connectivity were restricted to a single task
-    rule domain (logical decision) and examined activity patterns rather than connectivity patterns, leaving
-    untested whether compositional coding operates at the connectivity level across multiple rule domains.
+  why_it_failed: Prior multivariate pattern analyses of connectivity were restricted
+    to a single task rule domain (logical decision) and examined activity patterns
+    rather than connectivity patterns, leaving untested whether compositional coding
+    operates at the connectivity level across multiple rule domains.
   span: s:012
 operator_interface:
   requires:
-  - A fixed parcellation of N regions into K networks, defined independently of the task states being
-    compared
-  - A task paradigm generating M >= 3 distinct task states from a combinatorial rule set (permuted dimensions)
-  - Per-task functional connectivity estimates (e.g., gPPI, correlation, or covariance) yielding an N×N×M
-    connectivity tensor
+  - A fixed parcellation of N regions into K networks, defined independently of the
+    task states being compared
+  - A task paradigm generating M >= 3 distinct task states from a combinatorial rule
+    set (permuted dimensions)
+  - Per-task functional connectivity estimates (e.g., gPPI, correlation, or covariance)
+    yielding an N×N×M connectivity tensor
   produces:
   - Per-region scalar GVC ranking regions by cross-task connectivity variability
   - Per-network mean GVC and participation coefficient enabling hub identification
-  - A 64×64 (or M×M) connectivity-similarity matrix suitable for representational similarity analysis
-    and multivariate decoding
+  - A 64×64 (or M×M) connectivity-similarity matrix suitable for representational
+    similarity analysis and multivariate decoding
   conflicts_with:
-  - Task paradigms with fewer than ~3 distinct states, where variance estimates are degenerate
-  - Situations where the parcellation is derived from the same task-state data, creating circularity
+  - Task paradigms with fewer than ~3 distinct states, where variance estimates are
+    degenerate
+  - Situations where the parcellation is derived from the same task-state data, creating
+    circularity
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: cross_context_connectivity_variability_profiling
-  abstract_form: 'Enumerate M distinct task states via combinatorial permutation of rule dimensions, compute
-    a full N×N×M connectivity tensor, then reduce each node''s M-varying connectivity profile to a single
-    scalar variability index (mean of per-edge standard deviations across states) to rank nodes by context-flexibility
-    and decode task identity from connectivity patterns.
+  abstract_form: 'Enumerate M distinct task states via combinatorial permutation of
+    rule dimensions, compute a full N×N×M connectivity tensor, then reduce each node''s
+    M-varying connectivity profile to a single scalar variability index (mean of per-edge
+    standard deviations across states) to rank nodes by context-flexibility and decode
+    task identity from connectivity patterns.
 
     '
-  before_state: 'A static N×N connectivity matrix estimated from a single condition (e.g., rest or one
-    task), with no information about how connectivity reconfigures across multiple task contexts.
+  before_state: 'A static N×N connectivity matrix estimated from a single condition
+    (e.g., rest or one task), with no information about how connectivity reconfigures
+    across multiple task contexts.
 
     '
-  obstacle: 'A single static connectivity snapshot cannot distinguish a fixed hub from a flexible hub;
-    without M >= 3 task states, variance-based measures are degenerate, and without combinatorial task
-    generation, the number of states is too small to estimate reliable distributions or test transfer
-    from practiced to novel contexts.
+  obstacle: 'A single static connectivity snapshot cannot distinguish a fixed hub
+    from a flexible hub; without M >= 3 task states, variance-based measures are degenerate,
+    and without combinatorial task generation, the number of states is too small to
+    estimate reliable distributions or test transfer from practiced to novel contexts.
 
     '
-  transformation: '(1) Generate M task states by permuting D rule dimensions of sizes d_1 × d_2 × ...
-    × d_D = M. (2) Estimate an N×N connectivity matrix per task state, forming an N×N×M tensor. (3) For
-    each node i, compute the standard deviation of each of its (N-1) connections across the M-task dimension,
-    then average to yield a scalar GVC_i. (4) Aggregate GVC_i within network partitions to identify the
-    most variable network. (5) Optionally decode task identity from the full connectivity pattern via
-    multivariate classification.
+  transformation: '(1) Generate M task states by permuting D rule dimensions of sizes
+    d_1 × d_2 × ... × d_D = M. (2) Estimate an N×N connectivity matrix per task state,
+    forming an N×N×M tensor. (3) For each node i, compute the standard deviation of
+    each of its (N-1) connections across the M-task dimension, then average to yield
+    a scalar GVC_i. (4) Aggregate GVC_i within network partitions to identify the
+    most variable network. (5) Optionally decode task identity from the full connectivity
+    pattern via multivariate classification.
 
     '
-  invariant_exploited: 'The combinatorial structure of the task space guarantees that each task state
-    shares a controlled number of rule dimensions with every other state, enabling representational similarity
-    analysis: the known task-similarity matrix (0, 1, or 2 shared rules) serves as a ground-truth embedding
-    against which connectivity-similarity structure is validated.
+  invariant_exploited: 'The combinatorial structure of the task space guarantees that
+    each task state shares a controlled number of rule dimensions with every other
+    state, enabling representational similarity analysis: the known task-similarity
+    matrix (0, 1, or 2 shared rules) serves as a ground-truth embedding against which
+    connectivity-similarity structure is validated.
 
     '
-  cost_paid: 'Requires M distinct task states per subject (high behavioral demand and scan time); the
-    N×N×M connectivity tensor scales quadratically in regions and linearly in tasks; low absolute decoding
-    accuracy (5% for 64-way) means the signal is distributed and weak per-pair; results depend on the
-    parcellation being fixed a priori and not circularly derived from the same data.
+  cost_paid: 'Requires M distinct task states per subject (high behavioral demand
+    and scan time); the N×N×M connectivity tensor scales quadratically in regions
+    and linearly in tasks; low absolute decoding accuracy (5% for 64-way) means the
+    signal is distributed and weak per-pair; results depend on the parcellation being
+    fixed a priori and not circularly derived from the same data.
 
     '
   preconditions:
-  - An independently validated parcellation of N regions into K networks (not derived from the current
-    task data)
-  - A combinatorial task design with at least 3 (practically many more) distinct, behaviorally matched
-    task states
-  - Per-task connectivity estimation method robust to the number of task states (e.g., gPPI for task-based
-    fMRI)
+  - An independently validated parcellation of N regions into K networks (not derived
+    from the current task data)
+  - A combinatorial task design with at least 3 (practically many more) distinct,
+    behaviorally matched task states
+  - Per-task connectivity estimation method robust to the number of task states (e.g.,
+    gPPI for task-based fMRI)
   failure_modes:
-  - If fewer than ~3 task states are available, per-edge standard deviation is degenerate or uninformative
-  - If the parcellation is derived from the same connectivity data, the variability ranking is circular
-  - If tasks differ in low-level attributes (timing, modality) rather than cognitive rules, variability
-    may reflect sensory differences rather than flexible control
-  - If the combinatorial rule dimensions are not behaviorally matched in difficulty, confounds inflate
-    or deflate GVC for specific networks
+  - If fewer than ~3 task states are available, per-edge standard deviation is degenerate
+    or uninformative
+  - If the parcellation is derived from the same connectivity data, the variability
+    ranking is circular
+  - If tasks differ in low-level attributes (timing, modality) rather than cognitive
+    rules, variability may reflect sensory differences rather than flexible control
+  - If the combinatorial rule dimensions are not behaviorally matched in difficulty,
+    confounds inflate or deflate GVC for specific networks
 sources:
 - id: PMC-3758404
   title: Multi-task connectivity reveals flexible hubs for adaptive task control
@@ -208,6 +233,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

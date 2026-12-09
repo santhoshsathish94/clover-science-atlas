@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-0803.3325
 kind: solved_problem
-title: Unconventional Pairing Originating from the Disconnected Fermi Surfaces of Superconducting LaFeAsO1−xFx
+title: Unconventional Pairing Originating from the Disconnected Fermi Surfaces of
+  Superconducting LaFeAsO1−xFx
 year: 2008
 streams:
 - materials
@@ -12,139 +13,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0e80955b1ac19bca5bc819d748fe7e86356bd647edaa7b9c3c8589f3cadb4c9f
-one_sentence_insight: Multiple spin-fluctuation modes from nesting across disconnected Fermi surfaces—two
-  hole pockets at Γ and two electron pockets at (π,0)/(0,π)—produce sign-changing extended s-wave pairing
-  in LaFeAsO₁₋ₓFₓ.
-the_trick: Construct a minimal five-band tight-binding model from maximally localized Wannier functions
-  capturing all five Fe d-orbitals, then apply multiorbital RPA to the Eliashberg equation so the disconnected
-  Fermi-surface topology naturally generates the sign-changing pairing interaction. The five-band completeness
-  is essential because tetrahedral As coordination heavily entangles all d-orbitals, making any reduced-band
-  description inadequate.
-counterfactual: Without all five Fe d-orbitals in the model, the heavy orbital entanglement from tetrahedral
-  As coordination is missed, and the multiple nesting vectors that drive the spin-fluctuation spectrum
-  and pairing would not emerge. A single-band or reduced-band model cannot reproduce the disconnected
-  Fermi-surface topology responsible for extended s-wave pairing.
+one_sentence_insight: Multiple spin-fluctuation modes from nesting across disconnected
+  Fermi surfaces—two hole pockets at Γ and two electron pockets at (π,0)/(0,π)—produce
+  sign-changing extended s-wave pairing in LaFeAsO₁₋ₓFₓ.
+the_trick: Construct a minimal five-band tight-binding model from maximally localized
+  Wannier functions capturing all five Fe d-orbitals, then apply multiorbital RPA
+  to the Eliashberg equation so the disconnected Fermi-surface topology naturally
+  generates the sign-changing pairing interaction. The five-band completeness is essential
+  because tetrahedral As coordination heavily entangles all d-orbitals, making any
+  reduced-band description inadequate.
+counterfactual: Without all five Fe d-orbitals in the model, the heavy orbital entanglement
+  from tetrahedral As coordination is missed, and the multiple nesting vectors that
+  drive the spin-fluctuation spectrum and pairing would not emerge. A single-band
+  or reduced-band model cannot reproduce the disconnected Fermi-surface topology responsible
+  for extended s-wave pairing.
 enabling_conditions:
-- Five-band tight-binding model from maximally localized Wannier functions preserving all Fe d-orbital
-  symmetries
-- Disconnected Fermi-surface topology with two hole pockets at Γ and two electron pockets at (π,0)/(0,π)
-  at band filling n ≈ 6.1
-- Multiorbital RPA framework with standard Coulomb parameters (U, U′, J, J′) enabling 25×25 spin/orbital
-  susceptibility matrices
-- Tetragonal layered crystal structure with Fe on a square lattice allowing Brillouin-zone unfolding to
-  an effective 2D model
+- Five-band tight-binding model from maximally localized Wannier functions preserving
+  all Fe d-orbital symmetries
+- Disconnected Fermi-surface topology with two hole pockets at Γ and two electron
+  pockets at (π,0)/(0,π) at band filling n ≈ 6.1
+- Multiorbital RPA framework with standard Coulomb parameters (U, U′, J, J′) enabling
+  25×25 spin/orbital susceptibility matrices
+- Tetragonal layered crystal structure with Fe on a square lattice allowing Brillouin-zone
+  unfolding to an effective 2D model
 problem_structure:
-  objects: Five Fe d-orbital bands (d_{3Z²−R²}, d_{XZ}, d_{YZ}, d_{X²−Y²}, d_{XY}) on a square lattice;
-    5×5 Green's function matrix; 25×25 spin and orbital susceptibility matrices; Fermi-surface pockets
-    (hole α₁, α₂ at Γ; electron β₁, β₂ at (π,0)/(0,π)); multiorbital Coulomb interaction parameters (U,
-    U′, J, J′).
-  unknown: The pairing symmetry (gap function structure and sign pattern across Fermi-surface sheets)
-    and the Eliashberg eigenvalue λ determining superconducting transition temperature.
-  constraints: Tetragonal crystal symmetry with two Fe atoms per unit cell; strong hybridization from
-    tetrahedral As coordination entangling all five d-orbitals; electron-phonon coupling too weak to account
-    for T_c = 26 K; parent compound LaFeAsO is a bad metal with resistivity anomalies near 100 K; self-energy
-    corrections neglected in the RPA calculation.
-  objective: Identify the dominant pairing symmetry by maximizing the Eliashberg eigenvalue λ within the
-    multiorbital RPA framework, and determine whether spin fluctuations or phonons drive superconductivity.
-  regime: Doped (x ≈ 0.11, band filling n ≈ 6.1) quasi-two-dimensional iron-based superconductor at low
-    temperature (T = 0.02 eV in RPA); intermediate coupling regime where RPA spin-fluctuation exchange
-    dominates over phonon-mediated pairing.
-  invariants: Total band filling n = 6.1 (electron count per Fe site); tetragonal lattice symmetry; five-orbital
-    completeness of the Fe d-manifold; Fermi-surface topology (two hole + two electron pockets) at the
-    relevant doping level.
+  objects: Five Fe d-orbital bands (d_{3Z²−R²}, d_{XZ}, d_{YZ}, d_{X²−Y²}, d_{XY})
+    on a square lattice; 5×5 Green's function matrix; 25×25 spin and orbital susceptibility
+    matrices; Fermi-surface pockets (hole α₁, α₂ at Γ; electron β₁, β₂ at (π,0)/(0,π));
+    multiorbital Coulomb interaction parameters (U, U′, J, J′).
+  unknown: The pairing symmetry (gap function structure and sign pattern across Fermi-surface
+    sheets) and the Eliashberg eigenvalue λ determining superconducting transition
+    temperature.
+  constraints: Tetragonal crystal symmetry with two Fe atoms per unit cell; strong
+    hybridization from tetrahedral As coordination entangling all five d-orbitals;
+    electron-phonon coupling too weak to account for T_c = 26 K; parent compound LaFeAsO
+    is a bad metal with resistivity anomalies near 100 K; self-energy corrections
+    neglected in the RPA calculation.
+  objective: Identify the dominant pairing symmetry by maximizing the Eliashberg eigenvalue
+    λ within the multiorbital RPA framework, and determine whether spin fluctuations
+    or phonons drive superconductivity.
+  regime: Doped (x ≈ 0.11, band filling n ≈ 6.1) quasi-two-dimensional iron-based
+    superconductor at low temperature (T = 0.02 eV in RPA); intermediate coupling
+    regime where RPA spin-fluctuation exchange dominates over phonon-mediated pairing.
+  invariants: Total band filling n = 6.1 (electron count per Fe site); tetragonal
+    lattice symmetry; five-orbital completeness of the Fe d-manifold; Fermi-surface
+    topology (two hole + two electron pockets) at the relevant doping level.
 failed_attempts:
 - approach: First-principles band structure calculations for LaFeAsO
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Standard DFT band structure calculations produced metallic band structures with five
-    Fermi-surface sheets in the undoped system, contradicting the experimental observation that LaFeAsO
-    is not metallic, and thus could not identify the correct pairing mechanism.
+  why_it_failed: Standard DFT band structure calculations produced metallic band structures
+    with five Fermi-surface sheets in the undoped system, contradicting the experimental
+    observation that LaFeAsO is not metallic, and thus could not identify the correct
+    pairing mechanism.
   span: s:004
 - approach: Dynamical mean-field theory (DMFT) studies of LaFeAsO
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: DMFT showed that electron correlation enhances crystal field splitting to produce band-semiconducting
-    behavior, but this approach did not directly address the pairing mechanism or gap symmetry, leaving
-    the superconducting problem unresolved.
+  why_it_failed: DMFT showed that electron correlation enhances crystal field splitting
+    to produce band-semiconducting behavior, but this approach did not directly address
+    the pairing mechanism or gap symmetry, leaving the superconducting problem unresolved.
   span: s:004
 - approach: Local spin-density approximation (LSDA) calculations
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Local spin-density calculations placed the system near the border between magnetic and
-    nonmagnetic states with competing tendencies toward both ferromagnetism and antiferromagnetism, making
-    the pairing mechanism ambiguous and unidentifiable from the magnetic ground state alone.
+  why_it_failed: Local spin-density calculations placed the system near the border
+    between magnetic and nonmagnetic states with competing tendencies toward both
+    ferromagnetism and antiferromagnetism, making the pairing mechanism ambiguous
+    and unidentifiable from the magnetic ground state alone.
   span: s:004
 - approach: Single-band or reduced-band tight-binding models
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The five Fe d-bands are heavily entangled due to strong hybridization from tetrahedral
-    As coordination around Fe, meaning any minimal model must include all five orbitals; reduced-band
-    models miss the multiple nesting vectors and orbital entanglement essential for the pairing mechanism.
+  why_it_failed: The five Fe d-bands are heavily entangled due to strong hybridization
+    from tetrahedral As coordination around Fe, meaning any minimal model must include
+    all five orbitals; reduced-band models miss the multiple nesting vectors and orbital
+    entanglement essential for the pairing mechanism.
   span: s:010
 operator_interface:
   requires:
-  - Multi-band tight-binding model with all entangled orbitals retained (no single-band reduction valid)
+  - Multi-band tight-binding model with all entangled orbitals retained (no single-band
+    reduction valid)
   - Disconnected Fermi-surface pockets with nesting vectors connecting distinct sheets
-  - Repulsive on-site and inter-site Coulomb interactions (U, U′, J, J′) with Hund's coupling
+  - Repulsive on-site and inter-site Coulomb interactions (U, U′, J, J′) with Hund's
+    coupling
   produces:
-  - Sign-changing extended s-wave pairing eigenvalue λ from spin-fluctuation-mediated Eliashberg equation
+  - Sign-changing extended s-wave pairing eigenvalue λ from spin-fluctuation-mediated
+    Eliashberg equation
   - Multiorbital gap matrix with interband off-diagonal elements encoding band entanglement
   conflicts_with:
-  - Attractive (phonon-mediated) pairing mechanism where sign change is not energetically favoured
-  - Single-band or reduced-band models that discard orbital entanglement from tetrahedral coordination
+  - Attractive (phonon-mediated) pairing mechanism where sign change is not energetically
+    favoured
+  - Single-band or reduced-band models that discard orbital entanglement from tetrahedral
+    coordination
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: fermi_surface_nesting_sign_change_pairing
-  abstract_form: 'Construct a multiorbital RPA spin-fluctuation kernel from a minimal tight-binding model
-    preserving all entangled orbitals, then solve the Eliashberg eigenvalue equation on disconnected Fermi-surface
-    sheets to extract a sign-changing pairing eigenfunction whose sign structure is dictated by the nesting
-    vectors connecting distinct sheets.
+  abstract_form: 'Construct a multiorbital RPA spin-fluctuation kernel from a minimal
+    tight-binding model preserving all entangled orbitals, then solve the Eliashberg
+    eigenvalue equation on disconnected Fermi-surface sheets to extract a sign-changing
+    pairing eigenfunction whose sign structure is dictated by the nesting vectors
+    connecting distinct sheets.
 
     '
-  before_state: 'A multiband quantum system with multiple disconnected Fermi-surface sheets (hole and
-    electron pockets) connected by nesting vectors, strong inter-orbital hybridization entangling all
-    bands, and repulsive Coulomb interactions that preclude conventional phonon-mediated pairing.
+  before_state: 'A multiband quantum system with multiple disconnected Fermi-surface
+    sheets (hole and electron pockets) connected by nesting vectors, strong inter-orbital
+    hybridization entangling all bands, and repulsive Coulomb interactions that preclude
+    conventional phonon-mediated pairing.
 
     '
-  obstacle: 'Heavy orbital entanglement from local coordination geometry makes any single-band or reduced-band
-    reduction invalid, and the disconnected Fermi-surface topology with multiple nesting vectors prevents
-    a single-band BCS or simple d-wave ansatz from capturing the dominant pairing instability.
+  obstacle: 'Heavy orbital entanglement from local coordination geometry makes any
+    single-band or reduced-band reduction invalid, and the disconnected Fermi-surface
+    topology with multiple nesting vectors prevents a single-band BCS or simple d-wave
+    ansatz from capturing the dominant pairing instability.
 
     '
-  transformation: '(1) Project first-principles band structure onto maximally localized Wannier functions
-    retaining all entangled orbitals to build a minimal tight-binding model. (2) Compute multiorbital
-    spin susceptibility χ_s(q,ω) via RPA with full 5×5 (orbital) Green''s-function matrix. (3) Solve the
-    Eliashberg eigenvalue equation with the RPA-mediated interaction kernel; the eigenfunction naturally
-    acquires a sign change between Fermi-surface sheets connected by the dominant nesting vector Q.
+  transformation: '(1) Project first-principles band structure onto maximally localized
+    Wannier functions retaining all entangled orbitals to build a minimal tight-binding
+    model. (2) Compute multiorbital spin susceptibility χ_s(q,ω) via RPA with full
+    5×5 (orbital) Green''s-function matrix. (3) Solve the Eliashberg eigenvalue equation
+    with the RPA-mediated interaction kernel; the eigenfunction naturally acquires
+    a sign change between Fermi-surface sheets connected by the dominant nesting vector
+    Q.
 
     '
-  invariant_exploited: 'Nesting topology of disconnected Fermi-surface sheets: the nesting vector Q connecting
-    hole and electron pockets maximizes χ_s(Q), and the RPA-enhanced pairing interaction is maximized
-    when the gap function changes sign across Q—converting repulsive interaction into attractive pairing
-    in the sign-changing channel.
+  invariant_exploited: 'Nesting topology of disconnected Fermi-surface sheets: the
+    nesting vector Q connecting hole and electron pockets maximizes χ_s(Q), and the
+    RPA-enhanced pairing interaction is maximized when the gap function changes sign
+    across Q—converting repulsive interaction into attractive pairing in the sign-changing
+    channel.
 
     '
-  cost_paid: 'Full multiorbital RPA requires 25×25 matrix inversions in orbital⊗spin space at each q-point;
-    self-energy corrections (e.g., fluctuation-exchange) are neglected, limiting quantitative accuracy
-    of T_c; interaction parameters U, U′, J, J′ must be chosen a priori and results are sensitive to their
-    values.
+  cost_paid: 'Full multiorbital RPA requires 25×25 matrix inversions in orbital⊗spin
+    space at each q-point; self-energy corrections (e.g., fluctuation-exchange) are
+    neglected, limiting quantitative accuracy of T_c; interaction parameters U, U′,
+    J, J′ must be chosen a priori and results are sensitive to their values.
 
     '
   preconditions:
-  - Fermi surface must contain disconnected hole and electron pockets connected by identifiable nesting
-    vectors
-  - All entangled orbitals must be retained in the tight-binding model (no valid single-band reduction)
-  - Dominant pairing interaction must be repulsive (Coulomb/spin-fluctuation), not phonon-mediated attractive
+  - Fermi surface must contain disconnected hole and electron pockets connected by
+    identifiable nesting vectors
+  - All entangled orbitals must be retained in the tight-binding model (no valid single-band
+    reduction)
+  - Dominant pairing interaction must be repulsive (Coulomb/spin-fluctuation), not
+    phonon-mediated attractive
   failure_modes:
-  - If nesting vectors are absent or Fermi-surface pockets are connected, spin-fluctuation peaks are weak
-    and the sign-changing eigenvalue λ remains small
-  - If self-energy renormalization is significant (strong coupling), the neglect of self-energy corrections
-    in RPA shifts the Fermi surface and invalidates the nesting-based pairing kernel
-  - If band filling changes such that one Fermi-surface sheet disappears, the dominant nesting vector
-    changes and the pairing symmetry can transition (e.g., from extended s-wave to d_{x²−y²}-wave)
+  - If nesting vectors are absent or Fermi-surface pockets are connected, spin-fluctuation
+    peaks are weak and the sign-changing eigenvalue λ remains small
+  - If self-energy renormalization is significant (strong coupling), the neglect of
+    self-energy corrections in RPA shifts the Fermi surface and invalidates the nesting-based
+    pairing kernel
+  - If band filling changes such that one Fermi-surface sheet disappears, the dominant
+    nesting vector changes and the pairing symmetry can transition (e.g., from extended
+    s-wave to d_{x²−y²}-wave)
 sources:
 - id: ARXIV-0803.3325
-  title: Unconventional Pairing Originating from the Disconnected Fermi Surfaces of Superconducting LaFeAsO1−xFx
+  title: Unconventional Pairing Originating from the Disconnected Fermi Surfaces of
+    Superconducting LaFeAsO1−xFx
   url: https://doi.org/10.1103/physrevlett.101.087004
 solves:
 - P-unconventional-pairing-originating-from-the-disconnected
@@ -157,9 +182,9 @@ breaks_obstacle:
 depends_on:
 - id: ARXIV-0803.0429
   span: s:004
-  reason: '[s:004] explicitly cites DFT and local spin-density studies of LaFeAsO₁₋ₓFₓ establishing itinerant
-    magnetism borderline and five-band metallic FS, which this paper builds upon by adding multiorbital
-    RPA pairing.'
+  reason: '[s:004] explicitly cites DFT and local spin-density studies of LaFeAsO₁₋ₓFₓ
+    establishing itinerant magnetism borderline and five-band metallic FS, which this
+    paper builds upon by adding multiorbital RPA pairing.'
 combines_with: []
 provenance:
   memory_snapshot_sha: 7dc8fe9b068e
@@ -191,6 +216,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

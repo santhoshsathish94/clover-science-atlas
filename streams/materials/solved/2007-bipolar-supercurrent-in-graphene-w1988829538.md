@@ -12,128 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5fb022761dc4649599043ffbdfae5dce5bcb41aedb7ac946a2d8f4cfe0e507e3
-one_sentence_insight: Graphene sustains a gate-tunable Josephson supercurrent that survives at the Dirac
-  charge-neutrality point because superconducting electrodes couple both K-valleys coherently.
-the_trick: The superconducting niobium electrodes couple electrons from opposite K-valleys within each
-  Cooper pair, restoring the full two-valley time-reversal symmetry that is absent in single-valley normal
-  transport. This intervalley coupling enables phase-coherent supercurrent flow even at the Dirac point,
-  where the single-valley density of states vanishes and quantum interference would otherwise be destroyed
-  by perturbations that break the fragile effective TRS.
-counterfactual: Without intervalley coupling through the superconducting electrodes, true time-reversal
-  symmetry cannot be realized in single-valley transport, so quantum corrections like weak localization
-  are suppressed or absent and the Josephson effect—which fundamentally requires TRS—becomes impossible.
+one_sentence_insight: Graphene sustains a gate-tunable Josephson supercurrent that
+  survives at the Dirac charge-neutrality point because superconducting electrodes
+  couple both K-valleys coherently.
+the_trick: The superconducting niobium electrodes couple electrons from opposite K-valleys
+  within each Cooper pair, restoring the full two-valley time-reversal symmetry that
+  is absent in single-valley normal transport. This intervalley coupling enables phase-coherent
+  supercurrent flow even at the Dirac point, where the single-valley density of states
+  vanishes and quantum interference would otherwise be destroyed by perturbations
+  that break the fragile effective TRS.
+counterfactual: Without intervalley coupling through the superconducting electrodes,
+  true time-reversal symmetry cannot be realized in single-valley transport, so quantum
+  corrections like weak localization are suppressed or absent and the Josephson effect—which
+  fundamentally requires TRS—becomes impossible.
 enabling_conditions:
-- High-quality mechanically exfoliated single-layer graphene identified by half-integer quantum Hall plateaus
-  at 4e²/h
-- Superconducting niobium electrodes with Tc ~ 1.3 K placed 100–500 nm apart on oxidized Si to induce
-  proximity effect
-- Sub-Kelvin temperatures to maintain superconductivity and phase coherence in the graphene channel
-- Gate-tunable carrier density allowing exploration across the Dirac point and bipolar regime
+- High-quality mechanically exfoliated single-layer graphene identified by half-integer
+  quantum Hall plateaus at 4e²/h
+- Superconducting niobium electrodes with Tc ~ 1.3 K placed 100–500 nm apart on oxidized
+  Si to induce proximity effect
+- Sub-Kelvin temperatures to maintain superconductivity and phase coherence in the
+  graphene channel
+- Gate-tunable carrier density allowing exploration across the Dirac point and bipolar
+  regime
 problem_structure:
-  objects: Massless chiral Dirac fermions in a two-valley (K and K') honeycomb lattice, coupled to s-wave
-    superconducting electrodes via proximity effect; Cooper pairs carrying intervalley coherence.
-  unknown: Whether a gate-tunable Josephson critical current Ic(VG) exists in graphene, its magnitude
-    relative to the theoretical IcRn ≈ 2.5∆/e for ballistic transport, and whether it survives at charge
-    neutrality.
-  constraints: Time-reversal symmetry is required for the Josephson effect but is only realized as a fragile
-    effective operator within a single valley; full TRS demands coupling of both K-valleys. The density
-    of states vanishes linearly at the Dirac point in ideal graphene.
-  objective: Demonstrate a finite, gate-tunable supercurrent through a graphene channel between two superconducting
-    electrodes, verify Josephson relations (Fraunhofer pattern, Shapiro steps, MAR subgap structure),
-    and confirm phase coherence persists at the Dirac point.
-  regime: Mesoscopic ballistic regime (junction length 100–500 nm, shorter than mean free path), temperatures
-    below 1.3 K, single-layer graphene on SiO₂/Si with subgap energies ∆ = 125 µeV.
-  invariants: Total valley degeneracy of two (K and K'); charge conservation across the junction; the
-    superconducting phase difference across the junction governs the supercurrent via the Josephson relation
-    Ic = Ic_max |cos(φ/2)|; the product IcRn is bounded by the theoretical Ambegaokar-Baratoff value.
+  objects: Massless chiral Dirac fermions in a two-valley (K and K') honeycomb lattice,
+    coupled to s-wave superconducting electrodes via proximity effect; Cooper pairs
+    carrying intervalley coherence.
+  unknown: Whether a gate-tunable Josephson critical current Ic(VG) exists in graphene,
+    its magnitude relative to the theoretical IcRn ≈ 2.5∆/e for ballistic transport,
+    and whether it survives at charge neutrality.
+  constraints: Time-reversal symmetry is required for the Josephson effect but is
+    only realized as a fragile effective operator within a single valley; full TRS
+    demands coupling of both K-valleys. The density of states vanishes linearly at
+    the Dirac point in ideal graphene.
+  objective: Demonstrate a finite, gate-tunable supercurrent through a graphene channel
+    between two superconducting electrodes, verify Josephson relations (Fraunhofer
+    pattern, Shapiro steps, MAR subgap structure), and confirm phase coherence persists
+    at the Dirac point.
+  regime: Mesoscopic ballistic regime (junction length 100–500 nm, shorter than mean
+    free path), temperatures below 1.3 K, single-layer graphene on SiO₂/Si with subgap
+    energies ∆ = 125 µeV.
+  invariants: Total valley degeneracy of two (K and K'); charge conservation across
+    the junction; the superconducting phase difference across the junction governs
+    the supercurrent via the Josephson relation Ic = Ic_max |cos(φ/2)|; the product
+    IcRn is bounded by the theoretical Ambegaokar-Baratoff value.
 failed_attempts:
-- approach: Single-valley weak localization as evidence of time-reversal symmetry in normal graphene transport
+- approach: Single-valley weak localization as evidence of time-reversal symmetry
+    in normal graphene transport
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Weak localization, which requires robust time-reversal symmetry, was observed to vanish
-    or be strongly sample-dependent in graphene because the single-valley effective TRS operator is fragile
-    against perturbations such as curvature, edge scattering, and trigonal warping, making it impossible
-    to confirm TRS-preserving quantum interference within a single K-point approximation.
+  why_it_failed: Weak localization, which requires robust time-reversal symmetry,
+    was observed to vanish or be strongly sample-dependent in graphene because the
+    single-valley effective TRS operator is fragile against perturbations such as
+    curvature, edge scattering, and trigonal warping, making it impossible to confirm
+    TRS-preserving quantum interference within a single K-point approximation.
   span: s:002
 - approach: Single-valley Hamiltonian approximation ignoring intervalley coupling
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The single-valley Hamiltonian possesses only an effective TRS operator U that is not
-    robust against physical perturbations normally preserving TRS, so time-reversed trajectories involving
-    opposite K-points cannot interfere, rendering the Josephson effect—which fundamentally requires TRS—apparently
-    impossible in normal graphene transport.
+  why_it_failed: The single-valley Hamiltonian possesses only an effective TRS operator
+    U that is not robust against physical perturbations normally preserving TRS, so
+    time-reversed trajectories involving opposite K-points cannot interfere, rendering
+    the Josephson effect—which fundamentally requires TRS—apparently impossible in
+    normal graphene transport.
   span: s:018
-- approach: Expecting supercurrent at the Dirac point based on finite density-of-states arguments alone
+- approach: Expecting supercurrent at the Dirac point based on finite density-of-states
+    arguments alone
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Theory predicts a vanishing density of states at the Dirac point for perfect graphene,
-    which would naively suggest that no supercurrent can be sustained when the Fermi level sits exactly
-    at charge neutrality, yet experiments showed the critical current remains finite there due to intervalley
-    coupling mechanisms beyond simple DOS arguments.
+  why_it_failed: Theory predicts a vanishing density of states at the Dirac point
+    for perfect graphene, which would naively suggest that no supercurrent can be
+    sustained when the Fermi level sits exactly at charge neutrality, yet experiments
+    showed the critical current remains finite there due to intervalley coupling mechanisms
+    beyond simple DOS arguments.
   span: s:005
 operator_interface:
   requires:
-  - A mesoscopic coherent channel whose intrinsic symmetry is only effective (not robust) within a single
-    symmetry sector
-  - Two proximate superconducting (or symmetry-restoring) contacts that couple states from distinct symmetry
-    sectors
+  - A mesoscopic coherent channel whose intrinsic symmetry is only effective (not
+    robust) within a single symmetry sector
+  - Two proximate superconducting (or symmetry-restoring) contacts that couple states
+    from distinct symmetry sectors
   - Phase-coherent transport length exceeding the contact separation
   produces:
-  - A gate-tunable supercurrent whose critical current remains finite at charge neutrality (zero DOS)
-  - Full two-sector time-reversal symmetry restored via inter-sector coupling through the contacts
+  - A gate-tunable supercurrent whose critical current remains finite at charge neutrality
+    (zero DOS)
+  - Full two-sector time-reversal symmetry restored via inter-sector coupling through
+    the contacts
   - Quantized ac Josephson response (Shapiro steps) confirming phase coherence
   conflicts_with:
   - Contact separation exceeding the phase-coherence length in the channel
-  - Strong intervalley (or inter-sector) scattering in the normal channel destroying the coupling mechanism
+  - Strong intervalley (or inter-sector) scattering in the normal channel destroying
+    the coupling mechanism
 operator_card:
   operator_class: symmetry_annihilation
-  abstract_form: 'Two boundary contacts that each couple distinct symmetry sectors restore a global symmetry
-    (time-reversal) that is only effective and fragile within any single sector, enabling a coherent transport
-    phenomenon (supercurrent) that is impossible in the single-sector approximation.
+  abstract_form: 'Two boundary contacts that each couple distinct symmetry sectors
+    restore a global symmetry (time-reversal) that is only effective and fragile within
+    any single sector, enabling a coherent transport phenomenon (supercurrent) that
+    is impossible in the single-sector approximation.
 
     '
-  before_state: 'A coherent transport channel with a two-fold degenerate symmetry structure (two K-valleys),
-    where each sector individually possesses only an effective, non-robust symmetry operator that is fragile
-    against perturbations (curvature, edge scattering, warping).
+  before_state: 'A coherent transport channel with a two-fold degenerate symmetry
+    structure (two K-valleys), where each sector individually possesses only an effective,
+    non-robust symmetry operator that is fragile against perturbations (curvature,
+    edge scattering, warping).
 
     '
-  obstacle: 'The true symmetry (time-reversal) connects states across distinct sectors and cannot be realized
-    within a single-sector approximation; the effective single-sector symmetry is destroyed by generic
-    perturbations, suppressing quantum interference phenomena (weak localization, Josephson effect) that
-    require robust symmetry.
+  obstacle: 'The true symmetry (time-reversal) connects states across distinct sectors
+    and cannot be realized within a single-sector approximation; the effective single-sector
+    symmetry is destroyed by generic perturbations, suppressing quantum interference
+    phenomena (weak localization, Josephson effect) that require robust symmetry.
 
     '
-  transformation: 'Two proximate boundary contacts couple states from opposite symmetry sectors within
-    a Cooper pair, restoring the full two-sector symmetry globally; the supercurrent then flows through
-    the symmetry-restored channel, bypassing the single-sector fragility.
+  transformation: 'Two proximate boundary contacts couple states from opposite symmetry
+    sectors within a Cooper pair, restoring the full two-sector symmetry globally;
+    the supercurrent then flows through the symmetry-restored channel, bypassing the
+    single-sector fragility.
 
     '
-  invariant_exploited: 'Time-reversal symmetry of the full two-valley (two-sector) Hamiltonian: the symmetry
-    operator maps one sector to the other, and only the combined two-sector description supports a robust
-    TRS; the boundary contacts enforce this inter-sector coupling, making the global symmetry exact rather
-    than effective.
+  invariant_exploited: 'Time-reversal symmetry of the full two-valley (two-sector)
+    Hamiltonian: the symmetry operator maps one sector to the other, and only the
+    combined two-sector description supports a robust TRS; the boundary contacts enforce
+    this inter-sector coupling, making the global symmetry exact rather than effective.
 
     '
-  cost_paid: 'Critical current is suppressed by a factor 2–3 near charge neutrality compared to the ballistic
-    theoretical maximum (~2.5∆/e); requires sub-Kelvin temperatures and mesoscopic-scale device fabrication;
-    the mechanism operates only within the superconducting proximity regime and does not restore single-sector
-    quantum interference in normal transport.
+  cost_paid: 'Critical current is suppressed by a factor 2–3 near charge neutrality
+    compared to the ballistic theoretical maximum (~2.5∆/e); requires sub-Kelvin temperatures
+    and mesoscopic-scale device fabrication; the mechanism operates only within the
+    superconducting proximity regime and does not restore single-sector quantum interference
+    in normal transport.
 
     '
   preconditions:
-  - Channel must support phase-coherent transport over the contact separation length scale
+  - Channel must support phase-coherent transport over the contact separation length
+    scale
   - Two distinct symmetry sectors must exist in the channel's band structure
-  - Boundary contacts must be superconducting (or otherwise symmetry-restoring) to couple opposite sectors
+  - Boundary contacts must be superconducting (or otherwise symmetry-restoring) to
+    couple opposite sectors
   - Contact separation must be mesoscopic (below the superconducting coherence length)
   failure_modes:
-  - If the channel length exceeds the phase-coherence length, supercurrent vanishes before inter-sector
-    coupling can act
-  - If intervalley scattering in the normal channel is too strong, the clean two-sector structure is destroyed
-    and the symmetry-restoring mechanism fails
-  - At temperatures above the contact critical temperature, proximity-induced superconductivity is lost
-    and the mechanism ceases
-  - In single-valley (single-sector) transport without inter-sector coupling, the effective TRS remains
-    fragile and quantum interference is suppressed
+  - If the channel length exceeds the phase-coherence length, supercurrent vanishes
+    before inter-sector coupling can act
+  - If intervalley scattering in the normal channel is too strong, the clean two-sector
+    structure is destroyed and the symmetry-restoring mechanism fails
+  - At temperatures above the contact critical temperature, proximity-induced superconductivity
+    is lost and the mechanism ceases
+  - In single-valley (single-sector) transport without inter-sector coupling, the
+    effective TRS remains fragile and quantum interference is suppressed
 sources:
 - id: W1988829538
   title: Bipolar supercurrent in graphene
@@ -176,6 +200,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

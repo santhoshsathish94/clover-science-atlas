@@ -12,143 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2c1dad40c9a49180c1016d7aba25af64aab1ab01b5af3417d6672bb953b3a5c9
-one_sentence_insight: Sliding two hexagonal-boron-nitride flakes into a metastable parallel stacking creates
-  switchable ferroelectric domains at a van der Waals interface.
-the_trick: Instead of forcing ferroelectricity into conventional 3D thin films where surface effects and
-  long-range dipole interactions dominate, the authors exploit the van der Waals interface of 2D h-BN
-  crystals. A simple lateral sliding of one lattice site between AB and BA stacking configurations flips
-  the out-of-plane polarization direction, creating oppositely-polarized domains that can be switched
-  by a biased scanning tip.
-counterfactual: If the interlayer Coulomb interaction were negligible compared to van der Waals cohesion,
-  the AB stacking would not break inversion symmetry in a way that produces a net out-of-plane dipole,
-  and no switchable ferroelectricity would arise at the interface. Without the metastable AB/BA stacking
-  being accessible, the system would remain locked in the centrosymmetric AA' ground state with zero net
-  polarization.
+one_sentence_insight: Sliding two hexagonal-boron-nitride flakes into a metastable
+  parallel stacking creates switchable ferroelectric domains at a van der Waals interface.
+the_trick: Instead of forcing ferroelectricity into conventional 3D thin films where
+  surface effects and long-range dipole interactions dominate, the authors exploit
+  the van der Waals interface of 2D h-BN crystals. A simple lateral sliding of one
+  lattice site between AB and BA stacking configurations flips the out-of-plane polarization
+  direction, creating oppositely-polarized domains that can be switched by a biased
+  scanning tip.
+counterfactual: If the interlayer Coulomb interaction were negligible compared to
+  van der Waals cohesion, the AB stacking would not break inversion symmetry in a
+  way that produces a net out-of-plane dipole, and no switchable ferroelectricity
+  would arise at the interface. Without the metastable AB/BA stacking being accessible,
+  the system would remain locked in the centrosymmetric AA' ground state with zero
+  net polarization.
 enabling_conditions:
-- Two exfoliated h-BN flakes stacked with a twist angle below approximately 0.24 degrees to allow structural
-  relaxation into commensurate AB and BA domains
-- Interlayer Coulomb interaction strong enough relative to Pauli repulsion to drive a sign-changing vertical
-  displacement between eclipsed and hollow sites
-- Conducting substrate (graphite or gold) enabling Kelvin-probe force microscopy readout and biased-tip
-  writing of polarization domains
+- Two exfoliated h-BN flakes stacked with a twist angle below approximately 0.24 degrees
+  to allow structural relaxation into commensurate AB and BA domains
+- Interlayer Coulomb interaction strong enough relative to Pauli repulsion to drive
+  a sign-changing vertical displacement between eclipsed and hollow sites
+- Conducting substrate (graphite or gold) enabling Kelvin-probe force microscopy readout
+  and biased-tip writing of polarization domains
 - Flakes thin enough (1–5 nm) that interfacial stacking dominates over bulk AA' ordering
 problem_structure:
-  objects: Two stacked 2D hexagonal-boron-nitride flakes treated as point-charge lattices interacting
-    via Lennard-Jones and Coulomb potentials, with a relative twist angle and lateral registry (AB vs
-    BA) as discrete structural degrees of freedom.
-  unknown: The local out-of-plane polarization direction and magnitude at each interfacial domain, and
-    the conditions (twist angle, interlayer coupling strength) under which switchable ferroelectric domains
-    form.
-  constraints: The crystal must break inversion symmetry (ruling out centrosymmetric AA' stacking); the
-    metastable AB configuration must be energetically accessible below a critical twist angle (~0.24°);
-    interlayer Coulomb energy must compete with Pauli repulsion at a specific ratio ε/q² ~ 3.5 meV.
-  objective: Identify and demonstrate a stable, locally switchable ferroelectric polarization at a van
-    der Waals interface, quantified by domain-resolved contact potential difference and DFT-calculated
-    dipole moment per unit area.
-  regime: Two-dimensional atomic-thickness limit with small twist angles (below ~0.24°), few-layer flakes
-    (1–5 nm), and domain sizes ranging from ~0.01 to 1 µm².
-  invariants: Total number of domain walls is conserved during polarization switching (only domain-wall
-    motion occurs, not creation or annihilation); the AB and BA stackings carry equal and opposite polarization
-    magnitudes; the Coulomb force per atom in AB stacking is exactly half that in AA' stacking by symmetry.
+  objects: Two stacked 2D hexagonal-boron-nitride flakes treated as point-charge lattices
+    interacting via Lennard-Jones and Coulomb potentials, with a relative twist angle
+    and lateral registry (AB vs BA) as discrete structural degrees of freedom.
+  unknown: The local out-of-plane polarization direction and magnitude at each interfacial
+    domain, and the conditions (twist angle, interlayer coupling strength) under which
+    switchable ferroelectric domains form.
+  constraints: The crystal must break inversion symmetry (ruling out centrosymmetric
+    AA' stacking); the metastable AB configuration must be energetically accessible
+    below a critical twist angle (~0.24°); interlayer Coulomb energy must compete
+    with Pauli repulsion at a specific ratio ε/q² ~ 3.5 meV.
+  objective: Identify and demonstrate a stable, locally switchable ferroelectric polarization
+    at a van der Waals interface, quantified by domain-resolved contact potential
+    difference and DFT-calculated dipole moment per unit area.
+  regime: Two-dimensional atomic-thickness limit with small twist angles (below ~0.24°),
+    few-layer flakes (1–5 nm), and domain sizes ranging from ~0.01 to 1 µm².
+  invariants: Total number of domain walls is conserved during polarization switching
+    (only domain-wall motion occurs, not creation or annihilation); the AB and BA
+    stackings carry equal and opposite polarization magnitudes; the Coulomb force
+    per atom in AB stacking is exactly half that in AA' stacking by symmetry.
 failed_attempts:
 - approach: Conventional 3D ferroelectric thin-film miniaturization
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: As polarized domains shrink toward the atomic scale, long-range dipole interactions couple
-    neighboring domain orientations, while surface effects and external strains become dominant due to
-    the increasing surface-to-volume ratio, making it impossible to maintain stable, individually switchable
-    domains below ~100 nm².
+  why_it_failed: As polarized domains shrink toward the atomic scale, long-range dipole
+    interactions couple neighboring domain orientations, while surface effects and
+    external strains become dominant due to the increasing surface-to-volume ratio,
+    making it impossible to maintain stable, individually switchable domains below
+    ~100 nm².
   span: s:003
 - approach: Relying on the natural AA' (anti-parallel) stacking of h-BN for ferroelectricity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The optimal anti-parallel AA' configuration is centrosymmetric with full nitrogen-boron
-    overlap, meaning it possesses inversion symmetry and therefore cannot carry any net electric polarization,
-    rendering it useless as a ferroelectric state.
+  why_it_failed: The optimal anti-parallel AA' configuration is centrosymmetric with
+    full nitrogen-boron overlap, meaning it possesses inversion symmetry and therefore
+    cannot carry any net electric polarization, rendering it useless as a ferroelectric
+    state.
   span: s:004
 - approach: Forcing fully eclipsed AA (parallel) stacking of h-BN layers
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The fully eclipsed AA configuration is unstable because it forces pairs of bulky nitrogen
-    atoms directly atop each other, creating excessive steric repulsion that drives the system to relax
-    laterally into the metastable AB stacking instead of remaining in the symmetry-breaking AA arrangement.
+  why_it_failed: The fully eclipsed AA configuration is unstable because it forces
+    pairs of bulky nitrogen atoms directly atop each other, creating excessive steric
+    repulsion that drives the system to relax laterally into the metastable AB stacking
+    instead of remaining in the symmetry-breaking AA arrangement.
   span: s:004
 operator_interface:
   requires:
-  - A layered diatomic crystal whose thermodynamic ground-state stacking is centrosymmetric (inversion-symmetric)
-    and therefore non-polar
-  - A metastable non-centrosymmetric stacking configuration accessible via a discrete lateral lattice
-    shift of one sub-lattice site
-  - Inter-layer Coulomb interaction strong enough relative to van der Waals cohesion to break inversion
-    symmetry in the metastable configuration (ε/q² above a critical threshold)
-  - Ability to fabricate or select an interface with sufficiently small twist angle (< critical angle)
-    to permit domain reconstruction into commensurate symmetry-broken phases
+  - A layered diatomic crystal whose thermodynamic ground-state stacking is centrosymmetric
+    (inversion-symmetric) and therefore non-polar
+  - A metastable non-centrosymmetric stacking configuration accessible via a discrete
+    lateral lattice shift of one sub-lattice site
+  - Inter-layer Coulomb interaction strong enough relative to van der Waals cohesion
+    to break inversion symmetry in the metastable configuration (ε/q² above a critical
+    threshold)
+  - Ability to fabricate or select an interface with sufficiently small twist angle
+    (< critical angle) to permit domain reconstruction into commensurate symmetry-broken
+    phases
   produces:
-  - A spatially resolved, reversibly switchable out-of-plane polarization at a van der Waals interface,
-    with domain areas tunable from sub-µm² down to atomic scale
-  - A binary polarization state (two degenerate orientations) coupled to a discrete lateral displacement,
-    enabling non-volatile memory encoding via tip-induced domain-wall motion
+  - A spatially resolved, reversibly switchable out-of-plane polarization at a van
+    der Waals interface, with domain areas tunable from sub-µm² down to atomic scale
+  - A binary polarization state (two degenerate orientations) coupled to a discrete
+    lateral displacement, enabling non-volatile memory encoding via tip-induced domain-wall
+    motion
   conflicts_with:
-  - Twist angles exceeding the critical reconstruction threshold, where incommensurate stacking prevents
-    domain formation and long-range polarization order
-  - Systems where inter-layer Coulomb interaction is negligible compared to van der Waals cohesion, so
-    that no net dipole arises from lateral displacement
-  - Excessive flake thickness variation or thermal fluctuations that destabilize the metastable non-centrosymmetric
-    configuration against the centrosymmetric ground state
+  - Twist angles exceeding the critical reconstruction threshold, where incommensurate
+    stacking prevents domain formation and long-range polarization order
+  - Systems where inter-layer Coulomb interaction is negligible compared to van der
+    Waals cohesion, so that no net dipole arises from lateral displacement
+  - Excessive flake thickness variation or thermal fluctuations that destabilize the
+    metastable non-centrosymmetric configuration against the centrosymmetric ground
+    state
 operator_card:
   operator_class: symmetry_annihilation
-  abstract_form: 'A discrete lateral shift between two sub-lattices of a bilayer system selects a metastable
-    stacking that breaks inversion symmetry, producing a switchable out-of-plane polarization whose sign
-    is determined by the direction of the shift.
+  abstract_form: 'A discrete lateral shift between two sub-lattices of a bilayer system
+    selects a metastable stacking that breaks inversion symmetry, producing a switchable
+    out-of-plane polarization whose sign is determined by the direction of the shift.
 
     '
-  before_state: 'A bilayer system of two identical 2D lattices stacked in a thermodynamically stable anti-parallel
-    (centrosymmetric) configuration, where every atom of one layer sits directly above a chemically opposite
-    atom of the other, yielding zero net out-of-plane dipole by inversion symmetry.
+  before_state: 'A bilayer system of two identical 2D lattices stacked in a thermodynamically
+    stable anti-parallel (centrosymmetric) configuration, where every atom of one
+    layer sits directly above a chemically opposite atom of the other, yielding zero
+    net out-of-plane dipole by inversion symmetry.
 
     '
-  obstacle: 'The ground-state stacking preserves inversion symmetry, so no spontaneous polarization exists;
-    forcing polarization into conventional 3D thin films at nanoscale domains is blocked by long-range
-    dipole–dipole interactions and dominant surface/strain effects at high surface-to-volume ratios.
+  obstacle: 'The ground-state stacking preserves inversion symmetry, so no spontaneous
+    polarization exists; forcing polarization into conventional 3D thin films at nanoscale
+    domains is blocked by long-range dipole–dipole interactions and dominant surface/strain
+    effects at high surface-to-volume ratios.
 
     '
-  transformation: 'Apply a minute twist angle between two parallel-oriented flakes, then allow structural
-    relaxation: for twist angles below a critical threshold, the system reconstructs into large domains
-    of two degenerate metastable stackings (AB and BA) that are related by inversion. Each domain carries
-    a net out-of-plane dipole whose sign is set by which sub-lattice is displaced. A local biased stimulus
-    (e.g., charged tip) drives domain-wall motion to reversibly switch the polarization direction.
+  transformation: 'Apply a minute twist angle between two parallel-oriented flakes,
+    then allow structural relaxation: for twist angles below a critical threshold,
+    the system reconstructs into large domains of two degenerate metastable stackings
+    (AB and BA) that are related by inversion. Each domain carries a net out-of-plane
+    dipole whose sign is set by which sub-lattice is displaced. A local biased stimulus
+    (e.g., charged tip) drives domain-wall motion to reversibly switch the polarization
+    direction.
 
     '
-  invariant_exploited: 'The Coulomb force per atom in the symmetry-broken AB stacking is exactly half
-    that in the centrosymmetric AA'' stacking, because hollow sites contribute zero Coulomb force by symmetry
-    while eclipsed sites are identical in both configurations (F_AB^C = ½ F_AA''^C). This exact factor-of-two
-    identity, rooted in the point-group symmetry of the hexagonal lattice, ensures that the vertical displacement
-    Δd changes sign between AB and BA domains, producing opposite polarizations.
+  invariant_exploited: 'The Coulomb force per atom in the symmetry-broken AB stacking
+    is exactly half that in the centrosymmetric AA'' stacking, because hollow sites
+    contribute zero Coulomb force by symmetry while eclipsed sites are identical in
+    both configurations (F_AB^C = ½ F_AA''^C). This exact factor-of-two identity,
+    rooted in the point-group symmetry of the hexagonal lattice, ensures that the
+    vertical displacement Δd changes sign between AB and BA domains, producing opposite
+    polarizations.
 
     '
-  cost_paid: 'The metastable AB/BA stackings are higher in energy than the AA'' ground state due to steric
-    repulsion at eclipsed sites; the system pays this energy penalty in exchange for broken inversion
-    symmetry. Domain walls (~10 nm wide) carry an interfacial energy cost. The twist angle must be tuned
-    below ~0.24° (triangle edges ≥ 60 nm), limiting the accessible domain geometry. The polarization magnitude
+  cost_paid: 'The metastable AB/BA stackings are higher in energy than the AA'' ground
+    state due to steric repulsion at eclipsed sites; the system pays this energy penalty
+    in exchange for broken inversion symmetry. Domain walls (~10 nm wide) carry an
+    interfacial energy cost. The twist angle must be tuned below ~0.24° (triangle
+    edges ≥ 60 nm), limiting the accessible domain geometry. The polarization magnitude
     (~0.55–0.66 Debye/nm²) is modest compared to conventional ferroelectrics.
 
     '
   preconditions:
-  - The material must be a layered diatomic 2D crystal whose ground-state stacking is centrosymmetric
-    but whose metastable parallel stackings are non-centrosymmetric
-  - Inter-layer Coulomb interaction must be non-negligible relative to van der Waals cohesion (ε/q² above
-    a critical value ~3.5 meV in the minimal model)
-  - The twist angle between stacked flakes must be below a critical threshold to permit commensurate domain
-    reconstruction
-  - A conducting substrate or gate must be available to apply local bias for polarization switching
+  - The material must be a layered diatomic 2D crystal whose ground-state stacking
+    is centrosymmetric but whose metastable parallel stackings are non-centrosymmetric
+  - Inter-layer Coulomb interaction must be non-negligible relative to van der Waals
+    cohesion (ε/q² above a critical value ~3.5 meV in the minimal model)
+  - The twist angle between stacked flakes must be below a critical threshold to permit
+    commensurate domain reconstruction
+  - A conducting substrate or gate must be available to apply local bias for polarization
+    switching
   failure_modes:
-  - Twist angle exceeds the critical reconstruction threshold, leaving the interface incommensurate and
-    preventing long-range domain formation
-  - Inter-layer coupling is too weak (ε/q² below critical value), so the metastable non-centrosymmetric
-    configuration cannot be stabilized against thermal fluctuations
-  - Excessive flake thickness or thickness variation introduces strain and edge effects that overwhelm
-    the interfacial polarization
-  - Domain walls become pinned by defects or contamination, preventing reversible polarization switching
+  - Twist angle exceeds the critical reconstruction threshold, leaving the interface
+    incommensurate and preventing long-range domain formation
+  - Inter-layer coupling is too weak (ε/q² below critical value), so the metastable
+    non-centrosymmetric configuration cannot be stabilized against thermal fluctuations
+  - Excessive flake thickness or thickness variation introduces strain and edge effects
+    that overwhelm the interfacial polarization
+  - Domain walls become pinned by defects or contamination, preventing reversible
+    polarization switching
 sources:
 - id: ARXIV-2010.05182
   title: Interfacial ferroelectricity by van der Waals sliding
@@ -193,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

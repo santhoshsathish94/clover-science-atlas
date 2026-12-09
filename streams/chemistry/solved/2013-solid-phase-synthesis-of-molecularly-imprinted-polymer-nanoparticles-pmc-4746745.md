@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4746745
 kind: solved_problem
-title: Solid‐Phase Synthesis of Molecularly Imprinted Polymer Nanoparticles with a Reusable Template–“Plastic
-  Antibodies”
+title: Solid‐Phase Synthesis of Molecularly Imprinted Polymer Nanoparticles with a
+  Reusable Template–“Plastic Antibodies”
 year: 2013
 streams:
 - chemistry
@@ -13,157 +13,175 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f0c160aa56bc31357efc8edbedfc9daea540cbe613d70d212d9dcfe4f81dfa10
-one_sentence_insight: Covalently anchoring the molecular template on solid glass beads inside a UV-initiated
-  column reactor produces antibody-grade nanoparticle MIPs reproducibly and reuses the same template column
-  for over 30 batches.
-the_trick: Immobilizing the template on a solid support eliminates its translational and rotational degrees
-  of freedom, forcing binding sites to form in a controlled orientation at the bead–solution interface
-  rather than randomly throughout a bulk matrix. After polymerization, a temperature-swing wash selectively
-  releases only high-affinity nanoparticles from the template surface, performing affinity purification
+one_sentence_insight: Covalently anchoring the molecular template on solid glass beads
+  inside a UV-initiated column reactor produces antibody-grade nanoparticle MIPs reproducibly
+  and reuses the same template column for over 30 batches.
+the_trick: Immobilizing the template on a solid support eliminates its translational
+  and rotational degrees of freedom, forcing binding sites to form in a controlled
+  orientation at the bead–solution interface rather than randomly throughout a bulk
+  matrix. After polymerization, a temperature-swing wash selectively releases only
+  high-affinity nanoparticles from the template surface, performing affinity purification
   in situ without any separate chromatography step.
-counterfactual: Without immobilization, soluble templates retain full translational and rotational freedom
-  during polymerization, producing a polyclonal population of binding sites with random orientations,
-  heterogeneous affinities, and persistent template leaching — the exact defects that prevented MIPs from
-  matching antibody specificity.
+counterfactual: Without immobilization, soluble templates retain full translational
+  and rotational freedom during polymerization, producing a polyclonal population
+  of binding sites with random orientations, heterogeneous affinities, and persistent
+  template leaching — the exact defects that prevented MIPs from matching antibody
+  specificity.
 enabling_conditions:
-- Covalent immobilization of template on 75 μm glass beads via APTMS silanization and glutaraldehyde crosslinking
-- UV photochemical initiation enabling radical polymerization at or below room temperature (20 °C) without
-  thermal initiators
-- Temperature-controlled column reactor with computer-controlled fluid handling (syringe pumps, multi-way
-  valve, thermocouple)
-- Temperature-swing elution protocol (cold wash to remove low-affinity material, warm elution to release
-  high-affinity nanoparticles)
-- Iniferter-based controlled radical polymerization chemistry compatible with low-temperature photo-initiation
+- Covalent immobilization of template on 75 μm glass beads via APTMS silanization
+  and glutaraldehyde crosslinking
+- UV photochemical initiation enabling radical polymerization at or below room temperature
+  (20 °C) without thermal initiators
+- Temperature-controlled column reactor with computer-controlled fluid handling (syringe
+  pumps, multi-way valve, thermocouple)
+- Temperature-swing elution protocol (cold wash to remove low-affinity material, warm
+  elution to release high-affinity nanoparticles)
+- Iniferter-based controlled radical polymerization chemistry compatible with low-temperature
+  photo-initiation
 problem_structure:
-  objects: A molecular template (e.g., melamine, vancomycin, peptide) covalently anchored on a solid support
-    (glass beads), a monomer/initiator mixture (functional monomer, cross-linkers, iniferter, chain-transfer
-    agent in solvent), and UV photons as the radical trigger.
-  unknown: The size, binding affinity (Kd), specificity, and monodispersity of the resulting nanoparticle
-    MIP population, plus the number of template molecules per particle and the optimal irradiation time
-    window.
-  constraints: Polymerization must occur at low temperature (−30 °C to +10 °C ideal) to favor monomer–template
-    complexation; binding sites must be surface-accessible (not buried in pores); residual template must
-    fall below detection limits; particle size must remain in the 30–400 nm range for rigidity and sensor
-    compatibility.
-  objective: Maximize binding affinity and specificity of the nanoparticle population while minimizing
-    size heterogeneity, template leaching, and batch-to-batch variability, all within an automated reproducible
-    cycle.
-  regime: Nanoparticle regime (30–400 nm) at moderate monomer concentration (70% w/v in acetonitrile),
-    near-room-temperature photochemical radical polymerization, solid–liquid interfacial synthesis with
-    affinity-based in situ purification.
-  invariants: The covalent template–bead linkage survives polymerization, cold washing, and thermal elution
-    cycles; the number of template molecules per particle is fixed by the geometric contact patch between
-    the growing nanoparticle and the flat bead surface; the immobilized template retains binding capacity
-    over 30+ reuse cycles.
+  objects: A molecular template (e.g., melamine, vancomycin, peptide) covalently anchored
+    on a solid support (glass beads), a monomer/initiator mixture (functional monomer,
+    cross-linkers, iniferter, chain-transfer agent in solvent), and UV photons as
+    the radical trigger.
+  unknown: The size, binding affinity (Kd), specificity, and monodispersity of the
+    resulting nanoparticle MIP population, plus the number of template molecules per
+    particle and the optimal irradiation time window.
+  constraints: Polymerization must occur at low temperature (−30 °C to +10 °C ideal)
+    to favor monomer–template complexation; binding sites must be surface-accessible
+    (not buried in pores); residual template must fall below detection limits; particle
+    size must remain in the 30–400 nm range for rigidity and sensor compatibility.
+  objective: Maximize binding affinity and specificity of the nanoparticle population
+    while minimizing size heterogeneity, template leaching, and batch-to-batch variability,
+    all within an automated reproducible cycle.
+  regime: Nanoparticle regime (30–400 nm) at moderate monomer concentration (70% w/v
+    in acetonitrile), near-room-temperature photochemical radical polymerization,
+    solid–liquid interfacial synthesis with affinity-based in situ purification.
+  invariants: The covalent template–bead linkage survives polymerization, cold washing,
+    and thermal elution cycles; the number of template molecules per particle is fixed
+    by the geometric contact patch between the growing nanoparticle and the flat bead
+    surface; the immobilized template retains binding capacity over 30+ reuse cycles.
 failed_attempts:
-- approach: Bulk polymerization in monolith, membrane, film, or bead formats with template in free solution
+- approach: Bulk polymerization in monolith, membrane, film, or bead formats with
+    template in free solution
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Soluble templates undergo both translation and rotation during binding-site formation,
-    so imprinted cavities form in random orientations and positions — some partially accessible on pore
-    walls, some fully encapsulated inside porous particles — producing a polyclonal population of binding
-    sites with wide heterogeneity in affinity and accessibility, plus persistent template leaching.
+  why_it_failed: Soluble templates undergo both translation and rotation during binding-site
+    formation, so imprinted cavities form in random orientations and positions — some
+    partially accessible on pore walls, some fully encapsulated inside porous particles
+    — producing a polyclonal population of binding sites with wide heterogeneity in
+    affinity and accessibility, plus persistent template leaching.
   span: s:006
 - approach: Conventional thermal initiation of MIP polymerization at elevated temperature
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: MIP synthesis ideally requires moderately low temperature (−30 °C to +10 °C) to favor
-    monomer–template complex formation, but conventional thermal initiation could not meet this requirement,
-    and there was no mechanism to separate high-affinity nanoparticles from low-affinity byproducts within
-    the reactor design.
+  why_it_failed: MIP synthesis ideally requires moderately low temperature (−30 °C
+    to +10 °C) to favor monomer–template complex formation, but conventional thermal
+    initiation could not meet this requirement, and there was no mechanism to separate
+    high-affinity nanoparticles from low-affinity byproducts within the reactor design.
   span: s:007
 - approach: Manual batch synthesis without automation or in situ purification
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: No automated synthesis method existed for producing nanoparticle MIPs reproducibly, in
-    contrast to the automation revolution that solid-phase peptide synthesis and DNA sequencing had already
-    triggered, making scale-up and batch-to-batch consistency unachievable.
+  why_it_failed: No automated synthesis method existed for producing nanoparticle
+    MIPs reproducibly, in contrast to the automation revolution that solid-phase peptide
+    synthesis and DNA sequencing had already triggered, making scale-up and batch-to-batch
+    consistency unachievable.
   span: s:003
 operator_interface:
   requires:
-  - A target molecule whose binding interaction with a complementary polymer site is thermodynamically
-    specific and reversible via temperature or chemical trigger
+  - A target molecule whose binding interaction with a complementary polymer site
+    is thermodynamically specific and reversible via temperature or chemical trigger
   - A solid support surface amenable to covalent anchoring of the target molecule
-  - A polymerization mechanism triggerable photochemically at low temperature (not requiring thermal initiation)
-  - A differential affinity threshold between high-affinity product and low-affinity byproducts exploitable
-    by wash/elution cycling
+  - A polymerization mechanism triggerable photochemically at low temperature (not
+    requiring thermal initiation)
+  - A differential affinity threshold between high-affinity product and low-affinity
+    byproducts exploitable by wash/elution cycling
   produces:
-  - A size-narrow, surface-accessible nanoparticle population with binding-site specificity and affinity
-    comparable to biological receptors
-  - A reusable solid-phase template medium capable of >30 consecutive production cycles without performance
-    loss
-  - A purified high-affinity fraction separated in situ from low-affinity byproducts and unreacted monomers
+  - A size-narrow, surface-accessible nanoparticle population with binding-site specificity
+    and affinity comparable to biological receptors
+  - A reusable solid-phase template medium capable of >30 consecutive production cycles
+    without performance loss
+  - A purified high-affinity fraction separated in situ from low-affinity byproducts
+    and unreacted monomers
   conflicts_with:
-  - Targets too small or too large relative to the support bead curvature for effective interfacial imprinting
-  - Systems where the polymer cannot be photochemically initiated at temperatures low enough to favor
-    ordered complex formation
-  - Targets requiring non-covalent immobilization that cannot withstand polymerization and wash conditions
+  - Targets too small or too large relative to the support bead curvature for effective
+    interfacial imprinting
+  - Systems where the polymer cannot be photochemically initiated at temperatures
+    low enough to favor ordered complex formation
+  - Targets requiring non-covalent immobilization that cannot withstand polymerization
+    and wash conditions
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: anchored_template_affinity_sorting
-  abstract_form: 'Anchor a recognition template to a solid support to eliminate its translational and
-    rotational degrees of freedom during structure formation, then exploit differential binding affinity
-    to sort high-fidelity products from heterogeneous byproducts in a single reusable reactor cycle.
+  abstract_form: 'Anchor a recognition template to a solid support to eliminate its
+    translational and rotational degrees of freedom during structure formation, then
+    exploit differential binding affinity to sort high-fidelity products from heterogeneous
+    byproducts in a single reusable reactor cycle.
 
     '
-  before_state: 'A recognition template is freely dissolved in solution alongside reactive precursors;
-    any nascent product structures form in random orientations and positions, yielding a heterogeneous
-    population with variable fidelity and persistent template contamination.
+  before_state: 'A recognition template is freely dissolved in solution alongside
+    reactive precursors; any nascent product structures form in random orientations
+    and positions, yielding a heterogeneous population with variable fidelity and
+    persistent template contamination.
 
     '
-  obstacle: 'The template''s translational and rotational degrees of freedom during structure formation
-    cause stochastic, misoriented cavity creation, producing a polyclonal mixture of binding sites with
-    wide heterogeneity in affinity and accessibility, plus irreversible template entrapment (leaching)
-    in the product matrix.
+  obstacle: 'The template''s translational and rotational degrees of freedom during
+    structure formation cause stochastic, misoriented cavity creation, producing a
+    polyclonal mixture of binding sites with wide heterogeneity in affinity and accessibility,
+    plus irreversible template entrapment (leaching) in the product matrix.
 
     '
-  transformation: '(1) Covalently immobilize the template on a solid support surface, reducing its degrees
-    of freedom to a fixed orientation. (2) Initiate polymerization photochemically at low temperature
-    at the template–support interface, confining structure growth to a controlled surface. (3) Wash at
-    low temperature to remove unreacted material and low-affinity byproducts. (4) Raise temperature (or
-    add competitive eluent) to selectively release only high-affinity products bound to the immobilized
-    template, which is then reused for the next cycle.
+  transformation: '(1) Covalently immobilize the template on a solid support surface,
+    reducing its degrees of freedom to a fixed orientation. (2) Initiate polymerization
+    photochemically at low temperature at the template–support interface, confining
+    structure growth to a controlled surface. (3) Wash at low temperature to remove
+    unreacted material and low-affinity byproducts. (4) Raise temperature (or add
+    competitive eluent) to selectively release only high-affinity products bound to
+    the immobilized template, which is then reused for the next cycle.
 
     '
-  invariant_exploited: 'The differential binding affinity between correctly imprinted sites and misprinted
-    or non-imprinted sites acts as a thermodynamic sorting criterion: at low temperature only high-affinity
-    sites retain their bound product, while at elevated temperature the exchange rate increases sufficiently
-    to release the sorted fraction. The covalent anchor eliminates orientational entropy, making cavity
-    formation deterministic rather than stochastic.
+  invariant_exploited: 'The differential binding affinity between correctly imprinted
+    sites and misprinted or non-imprinted sites acts as a thermodynamic sorting criterion:
+    at low temperature only high-affinity sites retain their bound product, while
+    at elevated temperature the exchange rate increases sufficiently to release the
+    sorted fraction. The covalent anchor eliminates orientational entropy, making
+    cavity formation deterministic rather than stochastic.
 
     '
-  cost_paid: 'Throughput is capped by the available surface area of the immobilized template (template
-    is the limiting reagent, ~6.6 mg per cycle from 23.5 g of derivatized beads). The covalent immobilization
-    chemistry adds a multi-step bead functionalization protocol. The immobilized template layer degrades
-    over repeated cycles, imposing a finite lifetime (>30 cycles demonstrated). Particle size is bounded:
-    too-small particles lack rigidity, too-large particles cannot engage the immobilized template on a
-    planar sensor surface.
+  cost_paid: 'Throughput is capped by the available surface area of the immobilized
+    template (template is the limiting reagent, ~6.6 mg per cycle from 23.5 g of derivatized
+    beads). The covalent immobilization chemistry adds a multi-step bead functionalization
+    protocol. The immobilized template layer degrades over repeated cycles, imposing
+    a finite lifetime (>30 cycles demonstrated). Particle size is bounded: too-small
+    particles lack rigidity, too-large particles cannot engage the immobilized template
+    on a planar sensor surface.
 
     '
   preconditions:
-  - The target molecule must present a well-defined binding face amenable to covalent anchoring without
-    destroying recognition functionality
-  - The polymerization chemistry must be triggerable photochemically at temperatures (−30 °C to +20 °C)
-    where monomer–template complexation is thermodynamically favored over rapid random polymerization
-  - A differential affinity gap must exist between correctly imprinted and misprinted sites, exploitable
-    by a temperature or chemical wash gradient
-  - The solid support must be mechanically and chemically stable under polymerization, wash, and elution
-    conditions
+  - The target molecule must present a well-defined binding face amenable to covalent
+    anchoring without destroying recognition functionality
+  - The polymerization chemistry must be triggerable photochemically at temperatures
+    (−30 °C to +20 °C) where monomer–template complexation is thermodynamically favored
+    over rapid random polymerization
+  - A differential affinity gap must exist between correctly imprinted and misprinted
+    sites, exploitable by a temperature or chemical wash gradient
+  - The solid support must be mechanically and chemically stable under polymerization,
+    wash, and elution conditions
   failure_modes:
-  - If the template cannot be covalently anchored without conformational distortion, imprinting fidelity
-    collapses to the stochastic baseline
-  - If photochemical initiation is unavailable or incompatible with the monomer system, thermal initiation
-    forces temperatures too high for ordered complex formation
-  - If the affinity gap between high- and low-affinity products is too small, wash/elution sorting fails
-    and the purified fraction remains heterogeneous
-  - If the target is too small relative to the polymer mesh or too large relative to the bead curvature,
-    effective interfacial imprinting geometry is lost
-  - No non-imprinted blank control can be produced because without template there is no retention mechanism
-    on the column
+  - If the template cannot be covalently anchored without conformational distortion,
+    imprinting fidelity collapses to the stochastic baseline
+  - If photochemical initiation is unavailable or incompatible with the monomer system,
+    thermal initiation forces temperatures too high for ordered complex formation
+  - If the affinity gap between high- and low-affinity products is too small, wash/elution
+    sorting fails and the purified fraction remains heterogeneous
+  - If the target is too small relative to the polymer mesh or too large relative
+    to the bead curvature, effective interfacial imprinting geometry is lost
+  - No non-imprinted blank control can be produced because without template there
+    is no retention mechanism on the column
 sources:
 - id: PMC-4746745
-  title: Solid‐Phase Synthesis of Molecularly Imprinted Polymer Nanoparticles with a Reusable Template–“Plastic
-    Antibodies”
+  title: Solid‐Phase Synthesis of Molecularly Imprinted Polymer Nanoparticles with
+    a Reusable Template–“Plastic Antibodies”
   url: https://doi.org/10.1002/adfm.201202397
 solves:
 - P-solid-phase-synthesis-of-molecularly-imprinted-polymer-n
@@ -205,6 +223,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

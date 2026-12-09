@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2609.32176
 kind: solved_problem
-title: Efficient Support Recovery of Mixtures of Sparse Linear Classifiers with Fewer Measurements
+title: Efficient Support Recovery of Mixtures of Sparse Linear Classifiers with Fewer
+  Measurements
 year: 2026
 streams:
 - computer-science
@@ -12,71 +13,80 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: ece14219f461f4f31b38183fe3e2331e78aa03bafbaa256830194e651c234aa2
-one_sentence_insight: A mixture of l unknown k-sparse vectors can be fully recovered from O(k²l⁴log²n)
-  one-bit queries by splitting into union-support recovery and frequency-based individual-support identification.
-the_trick: Repeat each measurement vector and its negation enough times so that every candidate is sampled
-  at least once (the "All Covered" event), then aggregate all signs into a single binary group test that
-  feeds a standard compressed-sensing decoder to recover the union support. After the union support is
-  known, construct a singletons-and-pairs measurement matrix over the union support and use coordinate
-  and coordinate-pair frequency statistics across repeated queries to disentangle which coordinates belong
+one_sentence_insight: A mixture of l unknown k-sparse vectors can be fully recovered
+  from O(k²l⁴log²n) one-bit queries by splitting into union-support recovery and frequency-based
+  individual-support identification.
+the_trick: Repeat each measurement vector and its negation enough times so that every
+  candidate is sampled at least once (the "All Covered" event), then aggregate all
+  signs into a single binary group test that feeds a standard compressed-sensing decoder
+  to recover the union support. After the union support is known, construct a singletons-and-pairs
+  measurement matrix over the union support and use coordinate and coordinate-pair
+  frequency statistics across repeated queries to disentangle which coordinates belong
   to which individual candidate.
-counterfactual: Without the repetition-and-aggregation trick, each one-bit measurement samples a random
-  candidate, so a single measurement gives no guarantee of hitting any particular vector and individual
-  sign outcomes are uninformative. Without the frequency-based second stage, even knowing the full union
-  support leaves the combinatorial assignment of coordinates to individual candidates unresolved.
+counterfactual: Without the repetition-and-aggregation trick, each one-bit measurement
+  samples a random candidate, so a single measurement gives no guarantee of hitting
+  any particular vector and individual sign outcomes are uninformative. Without the
+  frequency-based second stage, even knowing the full union support leaves the combinatorial
+  assignment of coordinates to individual candidates unresolved.
 enabling_conditions:
-- 'Assumption 1 holds: each candidate has at least one coordinate that uniquely identifies it (a singleton
-  coordinate appearing in exactly one candidate).'
-- The EDOCS-AE matrix universally recovers any kl-sparse signal's support, providing a reliable union-support
-  decoder.
-- The repetition count R is chosen large enough (R = ceil(l log(2m'lλ))) that the All-Covered event holds
-  with high probability for every row.
-- Hoeffding concentration applies to frequency estimates over at most 2|β|² pairs, enabling reliable singleton
-  and pair identification with R' repetitions.
+- 'Assumption 1 holds: each candidate has at least one coordinate that uniquely identifies
+  it (a singleton coordinate appearing in exactly one candidate).'
+- The EDOCS-AE matrix universally recovers any kl-sparse signal's support, providing
+  a reliable union-support decoder.
+- The repetition count R is chosen large enough (R = ceil(l log(2m'lλ))) that the
+  All-Covered event holds with high probability for every row.
+- Hoeffding concentration applies to frequency estimates over at most 2|β|² pairs,
+  enabling reliable singleton and pair identification with R' repetitions.
 problem_structure:
-  objects: l unknown k-sparse vectors β₁,…,βₗ ∈ ℝⁿ, a one-bit sign oracle that samples a random candidate
-    per query, an EDOCS-AE measurement matrix A ∈ ℝ^{m'×n}, and a singletons-and-pairs indicator matrix
-    M_{n,β}.
-  unknown: The full support of each individual candidate vector βᵢ — i.e., exactly which coordinates are
-    nonzero in each βᵢ — plus the union support β = ∪ᵢ supp(βᵢ).
-  constraints: Each measurement independently samples one of l candidates uniformly at random and returns
-    only the sign of the inner product. No direct access to any single candidate's measurements. Assumption
-    1 guarantees each candidate has at least one uniquely identifying coordinate.
-  objective: Minimize the total number of one-bit queries m while achieving exact support recovery of
-    all l candidates with failure probability at most 2/λ.
-  regime: High-dimensional sparse regime where n ≫ k, l, and the query complexity scales as m = O(k²l⁴log²(n)log(klλlog
-    n)), which is sublinear in n for fixed k and l.
-  invariants: 'The union support β is invariant across all candidates and can be recovered independently
-    of individual assignments. Coordinate frequency Freq(c) = |{i : c ∈ supp(βᵢ)}|/l and pair frequency
-    Freq(c₁,c₂) are invariant structural properties that uniquely determine individual supports under
-    Assumption 1.'
+  objects: l unknown k-sparse vectors β₁,…,βₗ ∈ ℝⁿ, a one-bit sign oracle that samples
+    a random candidate per query, an EDOCS-AE measurement matrix A ∈ ℝ^{m'×n}, and
+    a singletons-and-pairs indicator matrix M_{n,β}.
+  unknown: The full support of each individual candidate vector βᵢ — i.e., exactly
+    which coordinates are nonzero in each βᵢ — plus the union support β = ∪ᵢ supp(βᵢ).
+  constraints: Each measurement independently samples one of l candidates uniformly
+    at random and returns only the sign of the inner product. No direct access to
+    any single candidate's measurements. Assumption 1 guarantees each candidate has
+    at least one uniquely identifying coordinate.
+  objective: Minimize the total number of one-bit queries m while achieving exact
+    support recovery of all l candidates with failure probability at most 2/λ.
+  regime: High-dimensional sparse regime where n ≫ k, l, and the query complexity
+    scales as m = O(k²l⁴log²(n)log(klλlog n)), which is sublinear in n for fixed k
+    and l.
+  invariants: 'The union support β is invariant across all candidates and can be recovered
+    independently of individual assignments. Coordinate frequency Freq(c) = |{i :
+    c ∈ supp(βᵢ)}|/l and pair frequency Freq(c₁,c₂) are invariant structural properties
+    that uniquely determine individual supports under Assumption 1.'
 failed_attempts:
 - approach: Standard one-bit compressed sensing applied directly to each candidate
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Standard one-bit compressed sensing assumes measurements come from a single fixed sparse
-    vector, so each sign measurement directly constrains that vector's support. In the mixture setting,
-    each measurement independently samples one of l candidates, meaning a single measurement tells you
-    almost nothing about any specific βᵢ because you do not even know which candidate was queried.
+  why_it_failed: Standard one-bit compressed sensing assumes measurements come from
+    a single fixed sparse vector, so each sign measurement directly constrains that
+    vector's support. In the mixture setting, each measurement independently samples
+    one of l candidates, meaning a single measurement tells you almost nothing about
+    any specific βᵢ because you do not even know which candidate was queried.
   span: s:003
 - approach: Naive repetition without sign aggregation
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: A naive approach would need O(l) repetitions per measurement just to have a chance of
-    hitting each candidate, but without aggregation, individual sign outcomes are noisy and uninformative,
-    making it impossible to extract reliable support information from the repeated measurements.
+  why_it_failed: A naive approach would need O(l) repetitions per measurement just
+    to have a chance of hitting each candidate, but without aggregation, individual
+    sign outcomes are noisy and uninformative, making it impossible to extract reliable
+    support information from the repeated measurements.
   span: s:005
 - approach: Union-support recovery alone without individual assignment
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Even if you recover the union support β = ∪ᵢ supp(βᵢ), you still face the combinatorial
-    problem of assigning each coordinate in β to the correct candidate vector(s), which requires additional
-    structural information beyond what the union support provides.
+  why_it_failed: Even if you recover the union support β = ∪ᵢ supp(βᵢ), you still
+    face the combinatorial problem of assigning each coordinate in β to the correct
+    candidate vector(s), which requires additional structural information beyond what
+    the union support provides.
   span: s:012
 operator_interface:
   requires:
   - l unknown k-sparse vectors in R^n with at most k nonzero entries each
-  - Access to a one-bit sign oracle that samples one of l candidates uniformly per query
+  - Access to a one-bit sign oracle that samples one of l candidates uniformly per
+    query
   - Each candidate has at least one coordinate unique to it (Assumption 1)
   - Known upper bounds on l, k, n, and target failure probability lambda
   produces:
@@ -85,67 +95,81 @@ operator_interface:
   - Total query complexity O(k^2 l^4 log^2(n) log(kl*lambda*log(n)))
   - Decoding complexity O(km)
   conflicts_with:
-  - Two or more candidates sharing identical supports (no frequency-based disambiguation possible)
+  - Two or more candidates sharing identical supports (no frequency-based disambiguation
+    possible)
   - Candidates whose sparsity k is unbounded relative to n (decoder assumptions violated)
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Recover the union and individual supports of l unknown k-sparse vectors from a one-bit
-    sign oracle that samples one of l candidates per query, by repeating each measurement enough times
-    to guarantee coverage of every candidate (concentration via coupon-collector bound), aggregating signs
-    into a binary group test decoded by a sparse-support algorithm, then resolving individual assignments
-    via coordinate and coordinate-pair frequency estimation (concentration via Hoeffding bound).
+  abstract_form: 'Recover the union and individual supports of l unknown k-sparse
+    vectors from a one-bit sign oracle that samples one of l candidates per query,
+    by repeating each measurement enough times to guarantee coverage of every candidate
+    (concentration via coupon-collector bound), aggregating signs into a binary group
+    test decoded by a sparse-support algorithm, then resolving individual assignments
+    via coordinate and coordinate-pair frequency estimation (concentration via Hoeffding
+    bound).
 
     '
-  before_state: 'l unknown k-sparse vectors in R^n, accessible only through a one-bit oracle that returns
-    the sign of an inner product with a randomly sampled candidate; no measurement is guaranteed to target
-    any specific candidate.
+  before_state: 'l unknown k-sparse vectors in R^n, accessible only through a one-bit
+    oracle that returns the sign of an inner product with a randomly sampled candidate;
+    no measurement is guaranteed to target any specific candidate.
 
     '
-  obstacle: 'Each measurement independently samples one of l candidates, so a single sign outcome is uninformative
-    about any particular candidate; recovering the union support requires ensuring every candidate is
-    hit, and recovering individual supports requires disentangling which coordinates belong to which candidate
-    beyond the union.
+  obstacle: 'Each measurement independently samples one of l candidates, so a single
+    sign outcome is uninformative about any particular candidate; recovering the union
+    support requires ensuring every candidate is hit, and recovering individual supports
+    requires disentangling which coordinates belong to which candidate beyond the
+    union.
 
     '
-  transformation: 'Stage 1 — Repeat each measurement row and its negation R = ceil(l * log(2*m''*l*lambda))
-    times so that by a coupon-collector / union-bound argument every candidate is sampled at least once
-    (the "All Covered" event, probability >= 1 - 1/lambda); aggregate the 2R signs into a single binary
-    group test (all-positive = disjoint from union support, any-negative = intersects); feed aggregated
-    outputs into a sparse-support decoder to recover the union support. Stage 2 — Construct a singletons-and-pairs
-    indicator matrix over the recovered union support, repeat R'' = ceil(2*l^2 * log(4*k^2*l^2*lambda))
-    times, estimate coordinate and pair frequencies via Hoeffding concentration, identify singleton coordinates
-    (frequency ~ 1/l), merge them into candidate groups via pair frequencies, and assign remaining coordinates.
+  transformation: 'Stage 1 — Repeat each measurement row and its negation R = ceil(l
+    * log(2*m''*l*lambda)) times so that by a coupon-collector / union-bound argument
+    every candidate is sampled at least once (the "All Covered" event, probability
+    >= 1 - 1/lambda); aggregate the 2R signs into a single binary group test (all-positive
+    = disjoint from union support, any-negative = intersects); feed aggregated outputs
+    into a sparse-support decoder to recover the union support. Stage 2 — Construct
+    a singletons-and-pairs indicator matrix over the recovered union support, repeat
+    R'' = ceil(2*l^2 * log(4*k^2*l^2*lambda)) times, estimate coordinate and pair
+    frequencies via Hoeffding concentration, identify singleton coordinates (frequency
+    ~ 1/l), merge them into candidate groups via pair frequencies, and assign remaining
+    coordinates.
 
     '
-  invariant_exploited: 'The coupon-collector property guarantees that R repetitions suffice to cover all
-    l candidates with high probability; the sign-aggregation step exploits the fact that a measurement
-    vector disjoint from the union support yields all-positive signs regardless of which candidate is
-    sampled, while any intersection yields at least one negative sign with high probability; frequency
-    estimation exploits Hoeffding concentration to distinguish 1/l from higher frequencies with O(l^2
-    log) samples.
+  invariant_exploited: 'The coupon-collector property guarantees that R repetitions
+    suffice to cover all l candidates with high probability; the sign-aggregation
+    step exploits the fact that a measurement vector disjoint from the union support
+    yields all-positive signs regardless of which candidate is sampled, while any
+    intersection yields at least one negative sign with high probability; frequency
+    estimation exploits Hoeffding concentration to distinguish 1/l from higher frequencies
+    with O(l^2 log) samples.
 
     '
-  cost_paid: 'O(k^2 l^4 log^2(n) log(kl*lambda*log(n))) total one-bit queries (quartic in l, quadratic
-    in k); O(km) decoding time; failure probability 2/lambda; requires known bounds on l, k, n, and lambda;
-    requires Assumption 1 (each candidate has at least one unique coordinate).
+  cost_paid: 'O(k^2 l^4 log^2(n) log(kl*lambda*log(n))) total one-bit queries (quartic
+    in l, quadratic in k); O(km) decoding time; failure probability 2/lambda; requires
+    known bounds on l, k, n, and lambda; requires Assumption 1 (each candidate has
+    at least one unique coordinate).
 
     '
   preconditions:
   - Each of the l candidate vectors has at most k nonzero entries in R^n
-  - Each candidate has at least one coordinate appearing in no other candidate (unique-coordinate / Assumption
-    1)
+  - Each candidate has at least one coordinate appearing in no other candidate (unique-coordinate
+    / Assumption 1)
   - Upper bounds on l, k, n, and target failure probability are known a priori
-  - A universal sparse-support decoder exists for kl-sparse signals from m' = O(k^2 l^2 log^2 n) measurements
+  - A universal sparse-support decoder exists for kl-sparse signals from m' = O(k^2
+    l^2 log^2 n) measurements
   failure_modes:
-  - Two or more candidates share identical supports, making frequency-based disambiguation impossible
-  - Sparsity k is too large relative to n, violating the decoder's universal recovery guarantee
-  - lambda is set too small (insufficient repetitions), causing the All-Covered event or Hoeffding concentration
-    to fail
-  - Accidental zeros (measurement intersects union support but has zero inner product with every sampled
-    candidate) degrade frequency estimates, though the R' repetition bound absorbs this in practice
+  - Two or more candidates share identical supports, making frequency-based disambiguation
+    impossible
+  - Sparsity k is too large relative to n, violating the decoder's universal recovery
+    guarantee
+  - lambda is set too small (insufficient repetitions), causing the All-Covered event
+    or Hoeffding concentration to fail
+  - Accidental zeros (measurement intersects union support but has zero inner product
+    with every sampled candidate) degrade frequency estimates, though the R' repetition
+    bound absorbs this in practice
 sources:
 - id: ARXIV-2609.32176
-  title: Efficient Support Recovery of Mixtures of Sparse Linear Classifiers with Fewer Measurements
+  title: Efficient Support Recovery of Mixtures of Sparse Linear Classifiers with
+    Fewer Measurements
   url: https://arxiv.org/abs/2609.32176
 solves:
 - P-efficient-support-recovery-of-mixtures-of-sparse-linear-
@@ -189,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,116 +12,133 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: c7b2013ebe71a5efc92cbfcde612aaac3b25c7adc1cf9a5d582ac6bb4e0a7908
-one_sentence_insight: A fair assignment matrix can decompose into deterministic lotteries where envy probability
-  reaches 2/3, but a symmetric construction guarantees envy probability at most 1/2 for up to three agents
-  or two preference types.
-the_trick: Subtract the minimum matrix entry from every cell, spread that minimum uniformly across all
-  six permutations at weight p*/2 each, then uniquely decompose the remaining sparse residual—this symmetrization
-  caps envy probability at 1/2 for three agents. For two-type instances, iteratively subtract symmetric
-  permutation families built from cyclic shifts and reflections, eliminating at least one type-object
+one_sentence_insight: A fair assignment matrix can decompose into deterministic lotteries
+  where envy probability reaches 2/3, but a symmetric construction guarantees envy
+  probability at most 1/2 for up to three agents or two preference types.
+the_trick: Subtract the minimum matrix entry from every cell, spread that minimum
+  uniformly across all six permutations at weight p*/2 each, then uniquely decompose
+  the remaining sparse residual—this symmetrization caps envy probability at 1/2 for
+  three agents. For two-type instances, iteratively subtract symmetric permutation
+  families built from cyclic shifts and reflections, eliminating at least one type-object
   pair per step until the matrix is exhausted.
-counterfactual: Without the symmetric subtraction-and-spread construction, standard Birkhoff decomposition
-  concentrates probability on cyclic permutations that produce envy probability of 2/3, far exceeding
-  the 1/2 threshold. The assignment matrix alone cannot distinguish these decompositions, so fairness
-  failures remain invisible unless the decomposition itself is controlled.
+counterfactual: Without the symmetric subtraction-and-spread construction, standard
+  Birkhoff decomposition concentrates probability on cyclic permutations that produce
+  envy probability of 2/3, far exceeding the 1/2 threshold. The assignment matrix
+  alone cannot distinguish these decompositions, so fairness failures remain invisible
+  unless the decomposition itself is controlled.
 enabling_conditions:
 - Bistochasticity of the assignment matrix (row and column sums equal 1)
 - SD-EF constraints providing lower bounds on diagonal and cumulative entries
 - At most three agents or at most two distinct preference types
-- Symmetry of the permutation family (cyclic shifts and reflections) ensuring equal envy probability across
-  same-type agents
+- Symmetry of the permutation family (cyclic shifts and reflections) ensuring equal
+  envy probability across same-type agents
 problem_structure:
-  objects: Bistochastic assignment matrices (probability each agent receives each object), their decompositions
-    into convex combinations of permutation matrices, and agent preference orderings over objects.
-  unknown: Whether a given SD-EF assignment matrix admits at least one decomposition where every pairwise
-    envy probability is at most 1/2 (Dec-EF decomposability).
-  constraints: The matrix must be bistochastic (rows and columns sum to 1) and satisfy SD-EF inequalities
-    (each agent's row stochastically dominates every other agent's row). Decompositions must be convex
-    combinations of permutation matrices summing to the original matrix.
-  objective: Prove that every SD-EF assignment matrix is EF-decomposable (admits a Dec-EF decomposition)
-    within the restricted regimes of n ≤ 3 agents or at most two preference types.
-  regime: Finite random assignment problems with small agent counts (n ≤ 3) or restricted preference diversity
-    (≤ 2 types); the general case of n ≥ 4 agents with 3+ preference types remains open.
-  invariants: Row and column sums of the assignment matrix are conserved at 1 throughout decomposition
-    steps. The envy probability threshold of 1/2 is tight and cannot be lowered when all agents share
-    identical preferences.
+  objects: Bistochastic assignment matrices (probability each agent receives each
+    object), their decompositions into convex combinations of permutation matrices,
+    and agent preference orderings over objects.
+  unknown: Whether a given SD-EF assignment matrix admits at least one decomposition
+    where every pairwise envy probability is at most 1/2 (Dec-EF decomposability).
+  constraints: The matrix must be bistochastic (rows and columns sum to 1) and satisfy
+    SD-EF inequalities (each agent's row stochastically dominates every other agent's
+    row). Decompositions must be convex combinations of permutation matrices summing
+    to the original matrix.
+  objective: Prove that every SD-EF assignment matrix is EF-decomposable (admits a
+    Dec-EF decomposition) within the restricted regimes of n ≤ 3 agents or at most
+    two preference types.
+  regime: Finite random assignment problems with small agent counts (n ≤ 3) or restricted
+    preference diversity (≤ 2 types); the general case of n ≥ 4 agents with 3+ preference
+    types remains open.
+  invariants: Row and column sums of the assignment matrix are conserved at 1 throughout
+    decomposition steps. The envy probability threshold of 1/2 is tight and cannot
+    be lowered when all agents share identical preferences.
 failed_attempts:
-- approach: Treating the assignment matrix as the complete fairness story (Bogomolnaia–Moulin framework)
+- approach: Treating the assignment matrix as the complete fairness story (Bogomolnaia–Moulin
+    framework)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The standard framework declared that two probability distributions over deterministic
-    assignments yielding the same bistochastic matrix "will not be distinguished," so no one investigated
-    whether a fair decomposition even exists for a given SD-EF matrix.
+  why_it_failed: The standard framework declared that two probability distributions
+    over deterministic assignments yielding the same bistochastic matrix "will not
+    be distinguished," so no one investigated whether a fair decomposition even exists
+    for a given SD-EF matrix.
   span: s:004
-- approach: Standard Birkhoff decomposition minimizing the number of deterministic assignments
+- approach: Standard Birkhoff decomposition minimizing the number of deterministic
+    assignments
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Birkhoff's algorithm concentrates probability mass on a small set of permutations, which
-    in the cyclic three-agent example places weight 1/3 on each of three cyclic permutations, yielding
-    envy probability 2/3 instead of the achievable 1/2.
+  why_it_failed: Birkhoff's algorithm concentrates probability mass on a small set
+    of permutations, which in the cyclic three-agent example places weight 1/3 on
+    each of three cyclic permutations, yielding envy probability 2/3 instead of the
+    achievable 1/2.
   span: s:006
 operator_interface:
   requires:
-  - A bistochastic assignment matrix satisfying the relevant stochastic-dominance fairness constraints
+  - A bistochastic assignment matrix satisfying the relevant stochastic-dominance
+    fairness constraints
   - Either at most three agents or at most two distinct preference types among agents
   - Known preference ordering for each agent type over objects
   produces:
-  - A convex decomposition of the bistochastic matrix into permutation matrices where every pairwise envy
-    probability is at most one-half
-  - A bounded number of permutations in the decomposition (at most 4rs(n+1) for two-type instances)
+  - A convex decomposition of the bistochastic matrix into permutation matrices where
+    every pairwise envy probability is at most one-half
+  - A bounded number of permutations in the decomposition (at most 4rs(n+1) for two-type
+    instances)
   conflicts_with:
-  - Four or more agents with three or more distinct preference types (general case unresolved)
-  - Instances where the bistochastic matrix fails stochastic-dominance envy-freeness (no guarantee)
+  - Four or more agents with three or more distinct preference types (general case
+    unresolved)
+  - Instances where the bistochastic matrix fails stochastic-dominance envy-freeness
+    (no guarantee)
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Decompose a constrained bistochastic matrix into a uniform-weight symmetric permutation
-    family plus a residual sparse decomposition, ensuring all pairwise comparison probabilities remain
-    bounded by a tight threshold.
+  abstract_form: 'Decompose a constrained bistochastic matrix into a uniform-weight
+    symmetric permutation family plus a residual sparse decomposition, ensuring all
+    pairwise comparison probabilities remain bounded by a tight threshold.
 
     '
-  before_state: 'A bistochastic matrix satisfying stochastic-dominance fairness constraints, with no guarantee
-    that any of its convex decompositions into permutation matrices keeps pairwise envy probability below
-    one-half.
+  before_state: 'A bistochastic matrix satisfying stochastic-dominance fairness constraints,
+    with no guarantee that any of its convex decompositions into permutation matrices
+    keeps pairwise envy probability below one-half.
 
     '
-  obstacle: 'The Birkhoff–von Neumann decomposition of a bistochastic matrix is non-unique; standard algorithms
-    minimize the number of permutations used, which can concentrate probability mass on asymmetric permutations
-    that drive pairwise envy probability above the tight 1/2 threshold.
+  obstacle: 'The Birkhoff–von Neumann decomposition of a bistochastic matrix is non-unique;
+    standard algorithms minimize the number of permutations used, which can concentrate
+    probability mass on asymmetric permutations that drive pairwise envy probability
+    above the tight 1/2 threshold.
 
     '
-  transformation: '(1) Identify the minimum entry p* of the matrix. (2) Subtract p* from every entry and
-    assign weight p*/2 uniformly to each of the full symmetric group''s permutation matrices (all n! permutations
-    for n≤3, or cyclic-shift-plus-reflection families for two-type instances). (3) Uniquely decompose
-    the residual (which now has at least one zero entry, reducing to a smaller subproblem). (4) For two-type
-    instances, iterate: at each step subtract a scaled symmetric permutation family, eliminating at least
-    one type-object pair, for at most n+1 steps.
+  transformation: '(1) Identify the minimum entry p* of the matrix. (2) Subtract p*
+    from every entry and assign weight p*/2 uniformly to each of the full symmetric
+    group''s permutation matrices (all n! permutations for n≤3, or cyclic-shift-plus-reflection
+    families for two-type instances). (3) Uniquely decompose the residual (which now
+    has at least one zero entry, reducing to a smaller subproblem). (4) For two-type
+    instances, iterate: at each step subtract a scaled symmetric permutation family,
+    eliminating at least one type-object pair, for at most n+1 steps.
 
     '
-  invariant_exploited: 'Full symmetric-group invariance (or cyclic-shift-plus-reflection invariance within
-    type blocks) guarantees that every ordered pair of agents is treated identically by the uniform permutation
-    family, forcing pairwise envy probability to exactly 1/2 by symmetry; the residual decomposition then
-    only adds non-negative corrections that cannot exceed the 1/2 bound when combined with the stochastic-dominance
+  invariant_exploited: 'Full symmetric-group invariance (or cyclic-shift-plus-reflection
+    invariance within type blocks) guarantees that every ordered pair of agents is
+    treated identically by the uniform permutation family, forcing pairwise envy probability
+    to exactly 1/2 by symmetry; the residual decomposition then only adds non-negative
+    corrections that cannot exceed the 1/2 bound when combined with the stochastic-dominance
     constraints.
 
     '
-  cost_paid: 'For three agents: exhaustive case analysis over all positions where the minimum entry can
-    occur (up to 9 cases), each requiring algebraic verification against the constraint system. For two
-    types: the decomposition may use up to 4rs(n+1) permutations, which grows with the number of agents
-    and type-block sizes.
+  cost_paid: 'For three agents: exhaustive case analysis over all positions where
+    the minimum entry can occur (up to 9 cases), each requiring algebraic verification
+    against the constraint system. For two types: the decomposition may use up to
+    4rs(n+1) permutations, which grows with the number of agents and type-block sizes.
 
     '
   preconditions:
   - The input matrix must be bistochastic (all row and column sums equal 1)
-  - The input matrix must satisfy stochastic-dominance envy-freeness constraints (row-wise cumulative
-    dominance inequalities)
+  - The input matrix must satisfy stochastic-dominance envy-freeness constraints (row-wise
+    cumulative dominance inequalities)
   - Either at most three agents or at most two distinct preference types
   failure_modes:
-  - For four or more agents with three or more distinct preference types, no constructive decomposition
-    guaranteeing envy probability ≤ 1/2 is known
-  - If the input matrix violates stochastic-dominance envy-freeness, the algebraic case analysis breaks
-    down and envy probability bounds cannot be established
-  - The 1/2 threshold is tight and cannot be lowered; instances with identical preferences force some
-    pair to envy with probability exactly 1/2
+  - For four or more agents with three or more distinct preference types, no constructive
+    decomposition guaranteeing envy probability ≤ 1/2 is known
+  - If the input matrix violates stochastic-dominance envy-freeness, the algebraic
+    case analysis breaks down and envy probability bounds cannot be established
+  - The 1/2 threshold is tight and cannot be lowered; instances with identical preferences
+    force some pair to envy with probability exactly 1/2
 sources:
 - id: ARXIV-2604.16973
   title: Decomposition Envy-Freeness in Random Assignment
@@ -167,6 +184,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

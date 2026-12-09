@@ -12,141 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: b9f1ece06e79c79c597b8c14c20f7c8f7f5d7c992ef9fd985957341b09974d02
-one_sentence_insight: Updating turbulent viscosity from stochastically forced linearized-model statistics
-  predicts drag reduction from wall oscillations without costly DNS.
-the_trick: Linearize the Navier-Stokes equations around the turbulent mean flow with eddy-viscosity-augmented
-  viscosity, drive the system with white-in-time stochastic forcing whose spatial spectrum matches the
-  uncontrolled turbulent energy spectrum, then extract turbulent kinetic energy k and dissipation rate
-  ε from the resulting second-order statistics. Feed these into the Boussinesq relation ν_T = c R_τ² k²/ε
-  to update the turbulent viscosity, which corrects the mean velocity and drag prediction in a single
-  feedback loop.
-counterfactual: Without the stochastic-forcing update of ν_T, using only the uncontrolled turbulent viscosity
-  ν_T0 predicts that wall oscillations produce a spanwise velocity but leave the streamwise mean velocity
-  completely unchanged, yielding zero drag reduction—directly contradicting experiments and DNS showing
-  up to 40% reduction.
+one_sentence_insight: Updating turbulent viscosity from stochastically forced linearized-model
+  statistics predicts drag reduction from wall oscillations without costly DNS.
+the_trick: Linearize the Navier-Stokes equations around the turbulent mean flow with
+  eddy-viscosity-augmented viscosity, drive the system with white-in-time stochastic
+  forcing whose spatial spectrum matches the uncontrolled turbulent energy spectrum,
+  then extract turbulent kinetic energy k and dissipation rate ε from the resulting
+  second-order statistics. Feed these into the Boussinesq relation ν_T = c R_τ² k²/ε
+  to update the turbulent viscosity, which corrects the mean velocity and drag prediction
+  in a single feedback loop.
+counterfactual: Without the stochastic-forcing update of ν_T, using only the uncontrolled
+  turbulent viscosity ν_T0 predicts that wall oscillations produce a spanwise velocity
+  but leave the streamwise mean velocity completely unchanged, yielding zero drag
+  reduction—directly contradicting experiments and DNS showing up to 40% reduction.
 enabling_conditions:
-- The Boussinesq eddy-viscosity hypothesis holds for the controlled turbulent flow, linking ν_T to k and
-  ε.
-- White-in-time stochastic forcing with spatial spectrum matched to uncontrolled DNS energy spectrum reproduces
-  realistic turbulence statistics in the linearized model.
-- A single update of ν_T suffices to capture the dominant feedback of control on turbulence for predicting
-  the optimal oscillation period.
-- Small-to-moderate oscillation amplitudes where perturbation analysis in α remains valid.
+- The Boussinesq eddy-viscosity hypothesis holds for the controlled turbulent flow,
+  linking ν_T to k and ε.
+- White-in-time stochastic forcing with spatial spectrum matched to uncontrolled DNS
+  energy spectrum reproduces realistic turbulence statistics in the linearized model.
+- A single update of ν_T suffices to capture the dominant feedback of control on turbulence
+  for predicting the optimal oscillation period.
+- Small-to-moderate oscillation amplitudes where perturbation analysis in α remains
+  valid.
 problem_structure:
-  objects: Turbulent channel flow governed by Reynolds-averaged Navier-Stokes equations with Boussinesq
-    closure; wall-normal coordinate y; streamwise mean velocity U(y); spanwise wall oscillation W(y,t);
-    turbulent viscosity ν_T(y); turbulent kinetic energy k(y); dissipation rate ε(y); stochastic forcing
-    field with spectral density M(κ).
-  unknown: The corrected turbulent viscosity profile ν_T(y) under wall oscillation control, and consequently
-    the modified mean velocity U(y), skin-friction drag reduction percentage, and optimal oscillation
-    period T⁺.
-  constraints: No-slip and oscillation boundary conditions at walls W(±1,t) = 2α sin(ω_t t); Boussinesq
-    hypothesis ν_T = c R_τ² k²/ε with c = 0.09; cyclo-stationary statistics over one oscillation period;
-    friction Reynolds number R_τ fixed (e.g., 186–200).
-  objective: Predict drag reduction percentage and net efficiency as a function of oscillation amplitude
-    α and period T⁺ without full DNS, then identify the optimal T⁺ maximizing net energy savings.
-  regime: Fully developed turbulent channel flow at moderate friction Reynolds numbers (R_τ ≈ 186–200);
-    small-to-moderate oscillation amplitudes; oscillation periods T⁺ in the range where drag reduction
-    is effective (roughly T⁺ < 150 for the α² scaling regime).
-  invariants: The uncontrolled turbulent energy spectrum serves as the fixed spectral anchor for stochastic
-    forcing; the Boussinesq constant c = 0.09 remains fixed; the channel half-height and molecular viscosity
-    set the nondimensionalization; mass conservation and periodicity in the streamwise and spanwise directions
-    are preserved.
+  objects: Turbulent channel flow governed by Reynolds-averaged Navier-Stokes equations
+    with Boussinesq closure; wall-normal coordinate y; streamwise mean velocity U(y);
+    spanwise wall oscillation W(y,t); turbulent viscosity ν_T(y); turbulent kinetic
+    energy k(y); dissipation rate ε(y); stochastic forcing field with spectral density
+    M(κ).
+  unknown: The corrected turbulent viscosity profile ν_T(y) under wall oscillation
+    control, and consequently the modified mean velocity U(y), skin-friction drag
+    reduction percentage, and optimal oscillation period T⁺.
+  constraints: No-slip and oscillation boundary conditions at walls W(±1,t) = 2α sin(ω_t
+    t); Boussinesq hypothesis ν_T = c R_τ² k²/ε with c = 0.09; cyclo-stationary statistics
+    over one oscillation period; friction Reynolds number R_τ fixed (e.g., 186–200).
+  objective: Predict drag reduction percentage and net efficiency as a function of
+    oscillation amplitude α and period T⁺ without full DNS, then identify the optimal
+    T⁺ maximizing net energy savings.
+  regime: Fully developed turbulent channel flow at moderate friction Reynolds numbers
+    (R_τ ≈ 186–200); small-to-moderate oscillation amplitudes; oscillation periods
+    T⁺ in the range where drag reduction is effective (roughly T⁺ < 150 for the α²
+    scaling regime).
+  invariants: The uncontrolled turbulent energy spectrum serves as the fixed spectral
+    anchor for stochastic forcing; the Boussinesq constant c = 0.09 remains fixed;
+    the channel half-height and molecular viscosity set the nondimensionalization;
+    mass conservation and periodicity in the streamwise and spanwise directions are
+    preserved.
 failed_attempts:
 - approach: Linearization around laminar flow profile for flow control design
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior model-based flow control focused on maintaining laminar flow and relaminarization
-    at low Reynolds numbers, linearizing Navier-Stokes around the laminar profile; this approach cannot
-    be extended to fully developed turbulent flows because the laminar linearization misses the dominant
-    physics of turbulence entirely.
+  why_it_failed: Prior model-based flow control focused on maintaining laminar flow
+    and relaminarization at low Reynolds numbers, linearizing Navier-Stokes around
+    the laminar profile; this approach cannot be extended to fully developed turbulent
+    flows because the laminar linearization misses the dominant physics of turbulence
+    entirely.
   span: s:010
-- approach: Using turbulent mean velocity with uncontrolled turbulent viscosity ν_T0 as base flow
+- approach: Using turbulent mean velocity with uncontrolled turbulent viscosity ν_T0
+    as base flow
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: When the turbulent mean velocity was paired with the uncontrolled turbulent viscosity
-    ν_T0, the model predicted that wall oscillations produce a spanwise velocity W₀ but leave the streamwise
-    mean velocity U₀ completely unchanged, yielding zero drag reduction—contradicting experiments and
-    DNS showing up to 40% reduction.
+  why_it_failed: When the turbulent mean velocity was paired with the uncontrolled
+    turbulent viscosity ν_T0, the model predicted that wall oscillations produce a
+    spanwise velocity W₀ but leave the streamwise mean velocity U₀ completely unchanged,
+    yielding zero drag reduction—contradicting experiments and DNS showing up to 40%
+    reduction.
   span: s:024
 - approach: Determining ν_T for controlled flow via empirical closure models or DNS
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The turbulent viscosity ν_T depends on second-order statistics of fluctuations modified
-    by control, but computing ν_T for the controlled flow required either expensive DNS for each candidate
-    oscillation setting or empirical closure models not validated for controlled turbulent flows, making
-    the design process prohibitively costly.
+  why_it_failed: The turbulent viscosity ν_T depends on second-order statistics of
+    fluctuations modified by control, but computing ν_T for the controlled flow required
+    either expensive DNS for each candidate oscillation setting or empirical closure
+    models not validated for controlled turbulent flows, making the design process
+    prohibitively costly.
   span: s:011
 operator_interface:
   requires:
-  - A base mean-flow profile and an uncontrolled turbulent viscosity profile from a prior uncontrolled
-    solution
-  - A known or estimable energy spectrum of the uncontrolled turbulent fluctuations to calibrate stochastic
-    forcing
-  - A scalar closure relation linking turbulent viscosity to second-order statistics (k and epsilon)
+  - A base mean-flow profile and an uncontrolled turbulent viscosity profile from
+    a prior uncontrolled solution
+  - A known or estimable energy spectrum of the uncontrolled turbulent fluctuations
+    to calibrate stochastic forcing
+  - A scalar closure relation linking turbulent viscosity to second-order statistics
+    (k and epsilon)
   - A controllable boundary perturbation parameterized by amplitude and frequency
   produces:
   - Updated turbulent viscosity profile reflecting the controlled flow statistics
   - Corrected mean velocity profile and skin-friction drag prediction
   - Net efficiency estimate accounting for actuation power cost
   conflicts_with:
-  - Strongly anisotropic controlled flows where the Boussinesq eddy-viscosity hypothesis (isotropic momentum
-    transport along mean strain) breaks down
-  - Large-amplitude oscillations where a single update of turbulent viscosity is insufficient and full
-    iteration or DNS is needed
-  - High Reynolds number regimes where drag reduction efficacy degrades and the linearized model loses
-    predictive accuracy
+  - Strongly anisotropic controlled flows where the Boussinesq eddy-viscosity hypothesis
+    (isotropic momentum transport along mean strain) breaks down
+  - Large-amplitude oscillations where a single update of turbulent viscosity is insufficient
+    and full iteration or DNS is needed
+  - High Reynolds number regimes where drag reduction efficacy degrades and the linearized
+    model loses predictive accuracy
 operator_card:
   operator_class: fixed_point_or_contraction
-  abstract_form: 'An iterative closure update replaces a fixed effective-parameter profile by solving
-    a stochastically forced linearized system around the current base state, computing second-order statistics
-    of the fluctuations, and feeding them back through a scalar constitutive law to produce an updated
-    effective-parameter profile—converging in a single pass when the perturbation is small.
+  abstract_form: 'An iterative closure update replaces a fixed effective-parameter
+    profile by solving a stochastically forced linearized system around the current
+    base state, computing second-order statistics of the fluctuations, and feeding
+    them back through a scalar constitutive law to produce an updated effective-parameter
+    profile—converging in a single pass when the perturbation is small.
 
     '
-  before_state: 'A base mean-flow profile and an uncontrolled effective-parameter (turbulent viscosity)
-    profile, where the effective parameter is assumed independent of the applied control perturbation.
+  before_state: 'A base mean-flow profile and an uncontrolled effective-parameter
+    (turbulent viscosity) profile, where the effective parameter is assumed independent
+    of the applied control perturbation.
 
     '
-  obstacle: 'The effective parameter depends on second-order statistics of fluctuations, which are themselves
-    modified by the control; using the uncontrolled effective parameter predicts zero effect of the control
-    on the mean flow, contradicting observations.
+  obstacle: 'The effective parameter depends on second-order statistics of fluctuations,
+    which are themselves modified by the control; using the uncontrolled effective
+    parameter predicts zero effect of the control on the mean flow, contradicting
+    observations.
 
     '
-  transformation: '(1) Linearize the governing equations around the current base state with the current
-    effective parameter as augmented viscosity; (2) drive the linearized system with stochastic forcing
-    whose spatial spectrum matches the known uncontrolled fluctuation energy spectrum; (3) solve for the
-    steady-state covariance via Lyapunov equations to extract second-order statistics (energy and dissipation
-    rate); (4) apply a scalar constitutive law to map these statistics to an updated effective parameter;
-    (5) feed the updated effective parameter back into the mean-flow equations to obtain corrected profiles
-    and performance metrics.
+  transformation: '(1) Linearize the governing equations around the current base state
+    with the current effective parameter as augmented viscosity; (2) drive the linearized
+    system with stochastic forcing whose spatial spectrum matches the known uncontrolled
+    fluctuation energy spectrum; (3) solve for the steady-state covariance via Lyapunov
+    equations to extract second-order statistics (energy and dissipation rate); (4)
+    apply a scalar constitutive law to map these statistics to an updated effective
+    parameter; (5) feed the updated effective parameter back into the mean-flow equations
+    to obtain corrected profiles and performance metrics.
 
     '
-  invariant_exploited: 'The Boussinesq hypothesis—that turbulent momentum transport is proportional to
-    mean strain via a scalar eddy viscosity—provides a closed algebraic link between second-order fluctuation
-    statistics and the effective parameter, enabling a single-pass update without full nonlinear iteration.
+  invariant_exploited: 'The Boussinesq hypothesis—that turbulent momentum transport
+    is proportional to mean strain via a scalar eddy viscosity—provides a closed algebraic
+    link between second-order fluctuation statistics and the effective parameter,
+    enabling a single-pass update without full nonlinear iteration.
 
     '
-  cost_paid: 'One linearized solve with stochastic forcing and a Lyapunov covariance computation per update;
-    accuracy degrades for large perturbations where a single update is insufficient; the Boussinesq scalar
-    hypothesis introduces modeling error for strongly anisotropic or separated flows.
+  cost_paid: 'One linearized solve with stochastic forcing and a Lyapunov covariance
+    computation per update; accuracy degrades for large perturbations where a single
+    update is insufficient; the Boussinesq scalar hypothesis introduces modeling error
+    for strongly anisotropic or separated flows.
 
     '
   preconditions:
   - A well-defined base mean-flow profile exists (from uncontrolled solution)
-  - The uncontrolled fluctuation energy spectrum is known or estimable to calibrate stochastic forcing
-  - The scalar constitutive law (effective parameter as a function of second-order statistics) is valid
-    for the flow regime
-  - The control perturbation amplitude is small enough that linearization around the base state remains
-    meaningful
+  - The uncontrolled fluctuation energy spectrum is known or estimable to calibrate
+    stochastic forcing
+  - The scalar constitutive law (effective parameter as a function of second-order
+    statistics) is valid for the flow regime
+  - The control perturbation amplitude is small enough that linearization around the
+    base state remains meaningful
   failure_modes:
-  - Large-amplitude control where the linearized fluctuation model underestimates nonlinear modifications
-    to turbulence statistics, requiring full iteration or direct simulation
-  - Flow regimes with strong anisotropy or separation where the scalar eddy-viscosity hypothesis is invalid
-  - High Reynolds number regimes where drag reduction efficacy diminishes and the model's predictions
-    diverge from measurements
-  - Single-pass update insufficient for convergence when the perturbation is not a small deviation from
-    the base state
+  - Large-amplitude control where the linearized fluctuation model underestimates
+    nonlinear modifications to turbulence statistics, requiring full iteration or
+    direct simulation
+  - Flow regimes with strong anisotropy or separation where the scalar eddy-viscosity
+    hypothesis is invalid
+  - High Reynolds number regimes where drag reduction efficacy diminishes and the
+    model's predictions diverge from measurements
+  - Single-pass update insufficient for convergence when the perturbation is not a
+    small deviation from the base state
 sources:
 - id: ARXIV-1206.0101
   title: Model-based design of transverse wall oscillations for turbulent drag reduction
@@ -194,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

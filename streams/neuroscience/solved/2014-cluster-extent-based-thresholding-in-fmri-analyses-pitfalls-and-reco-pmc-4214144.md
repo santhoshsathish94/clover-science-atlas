@@ -12,137 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4666e59c69bfe88999a0301c5b54d67a606bf336c58ad6a02ea714c5e99578b7
-one_sentence_insight: Cluster-extent thresholding controls false positives for entire clusters but cannot
-  certify individual voxels, so liberal primary thresholds produce anatomically meaningless results.
-the_trick: 'The authors demonstrate through a survey of 814 fMRI studies and targeted simulations that
-  the primary (cluster-defining) threshold is the single most critical knob: tightening it from p < .01
-  to p < .001 dramatically shrinks cluster sizes, restores valid FWER control, and makes anatomical inferences
-  defensible. The key mechanism is recognizing that cluster-level FWER control does not imply voxel-level
-  FWER control, and that the primary threshold directly determines whether clusters remain anatomically
-  constrained enough for meaningful interpretation.'
-counterfactual: Without this analysis, researchers would continue defaulting to software defaults (65%
-  of FSL users used p < .01 because it was the default), producing maps where a single cluster covers
-  11+ anatomical regions and authors routinely—but incorrectly—discuss findings in every region the cluster
-  touches.
+one_sentence_insight: Cluster-extent thresholding controls false positives for entire
+  clusters but cannot certify individual voxels, so liberal primary thresholds produce
+  anatomically meaningless results.
+the_trick: 'The authors demonstrate through a survey of 814 fMRI studies and targeted
+  simulations that the primary (cluster-defining) threshold is the single most critical
+  knob: tightening it from p < .01 to p < .001 dramatically shrinks cluster sizes,
+  restores valid FWER control, and makes anatomical inferences defensible. The key
+  mechanism is recognizing that cluster-level FWER control does not imply voxel-level
+  FWER control, and that the primary threshold directly determines whether clusters
+  remain anatomically constrained enough for meaningful interpretation.'
+counterfactual: Without this analysis, researchers would continue defaulting to software
+  defaults (65% of FSL users used p < .01 because it was the default), producing maps
+  where a single cluster covers 11+ anatomical regions and authors routinely—but incorrectly—discuss
+  findings in every region the cluster touches.
 enabling_conditions:
-- Large-scale survey data (814 studies) quantifying actual threshold choices and their software-default
-  drivers
-- Simulations using real fMRI noise from 23 participants with realistic spatial correlation structure
+- Large-scale survey data (814 studies) quantifying actual threshold choices and their
+  software-default drivers
+- Simulations using real fMRI noise from 23 participants with realistic spatial correlation
+  structure
 - Gaussian random field theory framework to compute cluster-extent thresholds analytically
-- Known brain mask geometry (328,798 voxels at 2×2×2 mm³) enabling concrete cluster-size calculations
+- Known brain mask geometry (328,798 voxels at 2×2×2 mm³) enabling concrete cluster-size
+  calculations
 problem_structure:
-  objects: 3-D brain imaging volumes composed of discrete voxels (328,798 in a 2×2×2 mm³ mask), spatially
-    correlated statistical parametric maps, and connected suprathreshold clusters defined by a primary
-    voxel-level threshold and a cluster-extent threshold k.
-  unknown: The true spatial location and extent of neural activation within a significant cluster, and
-    the actual false-positive rate at both cluster and voxel levels under a given thresholding scheme.
-  constraints: Voxel-level signals are spatially correlated (smoothness ~8.3 voxel FWHM), the null hypothesis
-    holds everywhere under H₀, cluster-level FWER control does not bound voxel-level FWER, and anatomical
-    boundaries are fixed regardless of statistical thresholds.
-  objective: Identify a primary threshold level and reporting practice that maintains valid cluster-level
-    FWER control while keeping clusters anatomically constrained enough that region-specific inferences
-    are defensible.
-  regime: Typical fMRI studies with moderate sample sizes (N < 50, Cohen's d < .8) where voxel-wise corrections
-    are underpowered and cluster-extent thresholding is the practical choice; smoothness and cluster-size
-    relationships governed by Gaussian random field theory.
-  invariants: The probability that any specific voxel within a significant cluster is truly active is
-    not controlled by cluster-level FWER; the spatial extent of a cluster grows monotonically as the primary
-    threshold is liberalized; software defaults systematically drive threshold choices independent of
-    statistical properties.
+  objects: 3-D brain imaging volumes composed of discrete voxels (328,798 in a 2×2×2
+    mm³ mask), spatially correlated statistical parametric maps, and connected suprathreshold
+    clusters defined by a primary voxel-level threshold and a cluster-extent threshold
+    k.
+  unknown: The true spatial location and extent of neural activation within a significant
+    cluster, and the actual false-positive rate at both cluster and voxel levels under
+    a given thresholding scheme.
+  constraints: Voxel-level signals are spatially correlated (smoothness ~8.3 voxel
+    FWHM), the null hypothesis holds everywhere under H₀, cluster-level FWER control
+    does not bound voxel-level FWER, and anatomical boundaries are fixed regardless
+    of statistical thresholds.
+  objective: Identify a primary threshold level and reporting practice that maintains
+    valid cluster-level FWER control while keeping clusters anatomically constrained
+    enough that region-specific inferences are defensible.
+  regime: Typical fMRI studies with moderate sample sizes (N < 50, Cohen's d < .8)
+    where voxel-wise corrections are underpowered and cluster-extent thresholding
+    is the practical choice; smoothness and cluster-size relationships governed by
+    Gaussian random field theory.
+  invariants: The probability that any specific voxel within a significant cluster
+    is truly active is not controlled by cluster-level FWER; the spatial extent of
+    a cluster grows monotonically as the primary threshold is liberalized; software
+    defaults systematically drive threshold choices independent of statistical properties.
 failed_attempts:
 - approach: Voxel-wise corrections (Bonferroni, RFT-based)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Voxel-wise corrections are so stringent that they dramatically increase Type II errors
-    without extremely large sample sizes, which is why the field abandoned them in favor of cluster-extent
-    thresholding as a practical compromise for typical study sizes.
+  why_it_failed: Voxel-wise corrections are so stringent that they dramatically increase
+    Type II errors without extremely large sample sizes, which is why the field abandoned
+    them in favor of cluster-extent thresholding as a practical compromise for typical
+    study sizes.
   span: s:005
 - approach: Liberal primary threshold (p < .01) driven by FSL software default
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: At p < .01, clusters become so large they span multiple anatomical regions (one cluster
-    covered 11+ distinct regions), making it impossible to identify which specific voxels or regions within
-    the cluster are truly active, rendering neuroscientific inferences meaningless.
+  why_it_failed: At p < .01, clusters become so large they span multiple anatomical
+    regions (one cluster covered 11+ distinct regions), making it impossible to identify
+    which specific voxels or regions within the cluster are truly active, rendering
+    neuroscientific inferences meaningless.
   span: s:007
 - approach: Threshold-free cluster enhancement (TFCE)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: TFCE eliminates the arbitrary primary threshold but still suffers from the same low spatial
-    specificity when clusters are large, because the fundamental problem is that cluster-level statistics
-    cannot certify individual voxel activation regardless of how clusters are defined.
+  why_it_failed: TFCE eliminates the arbitrary primary threshold but still suffers
+    from the same low spatial specificity when clusters are large, because the fundamental
+    problem is that cluster-level statistics cannot certify individual voxel activation
+    regardless of how clusters are defined.
   span: s:009
 - approach: Hierarchical FDR
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Hierarchical FDR depends on a priori information such as pre-defined clusters or weights
-    that is generally unavailable in exploratory fMRI analyses, making it impractical for the majority
-    of studies.
+  why_it_failed: Hierarchical FDR depends on a priori information such as pre-defined
+    clusters or weights that is generally unavailable in exploratory fMRI analyses,
+    making it impractical for the majority of studies.
   span: s:009
 operator_interface:
   requires:
-  - A spatially correlated null test-statistic field over a discrete lattice (voxel grid)
-  - A tunable primary (cluster-defining) threshold parameter p_primary at the element level
-  - A cluster-extent threshold k derived from the null distribution (e.g., via GRF or permutation)
-  - Sufficient sample size or realistic noise model to estimate null cluster-size distribution
+  - A spatially correlated null test-statistic field over a discrete lattice (voxel
+    grid)
+  - A tunable primary (cluster-defining) threshold parameter p_primary at the element
+    level
+  - A cluster-extent threshold k derived from the null distribution (e.g., via GRF
+    or permutation)
+  - Sufficient sample size or realistic noise model to estimate null cluster-size
+    distribution
   produces:
-  - A calibrated primary threshold p_primary that keeps cluster-level FWER at or below nominal α
-  - Anatomically constrained clusters whose spatial extent is interpretable as a region-level inference
-  - An explicit separation guarantee between cluster-level FWER and voxel-level FDR (they are NOT equivalent)
+  - A calibrated primary threshold p_primary that keeps cluster-level FWER at or below
+    nominal α
+  - Anatomically constrained clusters whose spatial extent is interpretable as a region-level
+    inference
+  - An explicit separation guarantee between cluster-level FWER and voxel-level FDR
+    (they are NOT equivalent)
   conflicts_with:
-  - When the true signal is genuinely diffuse across many regions, even stringent thresholds yield uninterpretable
-    clusters
-  - When studies are highly powered, cluster-extent thresholding is unnecessary and voxel-wise correction
-    dominates
+  - When the true signal is genuinely diffuse across many regions, even stringent
+    thresholds yield uninterpretable clusters
+  - When studies are highly powered, cluster-extent thresholding is unnecessary and
+    voxel-wise correction dominates
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Calibrate a primary element-level threshold in a cluster-extent multiple-comparison
-    procedure so that the resulting cluster-level FWER control does not become anti-conservative, thereby
-    restoring the interpretability of spatially localized inferences.
+  abstract_form: 'Calibrate a primary element-level threshold in a cluster-extent
+    multiple-comparison procedure so that the resulting cluster-level FWER control
+    does not become anti-conservative, thereby restoring the interpretability of spatially
+    localized inferences.
 
     '
-  before_state: 'A test-statistic field over a discrete lattice is thresholded at a liberal primary level
-    (e.g., p < .01 uncorrected), producing large connected clusters that span many distinct sub-regions;
-    the cluster-level FWER is nominally controlled but in practice anti-conservative, and readers incorrectly
-    interpret every element inside a significant cluster as truly active.
+  before_state: 'A test-statistic field over a discrete lattice is thresholded at
+    a liberal primary level (e.g., p < .01 uncorrected), producing large connected
+    clusters that span many distinct sub-regions; the cluster-level FWER is nominally
+    controlled but in practice anti-conservative, and readers incorrectly interpret
+    every element inside a significant cluster as truly active.
 
     '
-  obstacle: 'The primary threshold level is chosen by software default rather than principled calibration,
-    causing clusters to become so large that (a) the null cluster-size distribution is poorly approximated,
-    inflating the actual FWER above the nominal rate, and (b) spatial specificity is lost, making region-level
-    inferences from cluster membership invalid.
+  obstacle: 'The primary threshold level is chosen by software default rather than
+    principled calibration, causing clusters to become so large that (a) the null
+    cluster-size distribution is poorly approximated, inflating the actual FWER above
+    the nominal rate, and (b) spatial specificity is lost, making region-level inferences
+    from cluster membership invalid.
 
     '
-  transformation: 'Tighten the primary (cluster-defining) threshold from a liberal level (p < .01) to
-    a stringent level (p ≤ .001) chosen a priori, or abandon cluster-extent thresholding entirely in favor
-    of voxel-wise FWER/FDR correction when power permits; additionally, enforce reporting conventions
-    (distinct cluster colors, explicit disclaimers, coarse anatomical labels) that prevent over-interpretation
-    of cluster interiors.
+  transformation: 'Tighten the primary (cluster-defining) threshold from a liberal
+    level (p < .01) to a stringent level (p ≤ .001) chosen a priori, or abandon cluster-extent
+    thresholding entirely in favor of voxel-wise FWER/FDR correction when power permits;
+    additionally, enforce reporting conventions (distinct cluster colors, explicit
+    disclaimers, coarse anatomical labels) that prevent over-interpretation of cluster
+    interiors.
 
     '
-  invariant_exploited: 'The monotone relationship between primary threshold stringency and maximum expected
-    null cluster size under a spatially correlated Gaussian random field: stricter primary thresholds
-    shrink the expected null cluster extent, which keeps the GRF approximation of the null cluster-size
-    distribution accurate and prevents FWER inflation.
+  invariant_exploited: 'The monotone relationship between primary threshold stringency
+    and maximum expected null cluster size under a spatially correlated Gaussian random
+    field: stricter primary thresholds shrink the expected null cluster extent, which
+    keeps the GRF approximation of the null cluster-size distribution accurate and
+    prevents FWER inflation.
 
     '
-  cost_paid: 'Reduced sensitivity to weak, spatially diffuse signals (increased Type II error rate); requires
-    larger sample sizes to detect effects that would survive only at liberal thresholds; imposes a priori
-    commitment to a threshold level before seeing data.
+  cost_paid: 'Reduced sensitivity to weak, spatially diffuse signals (increased Type
+    II error rate); requires larger sample sizes to detect effects that would survive
+    only at liberal thresholds; imposes a priori commitment to a threshold level before
+    seeing data.
 
     '
   preconditions:
-  - The test-statistic field must exhibit spatial correlation that can be modeled (e.g., by GRF smoothness
-    estimates or permutation null)
-  - A cluster-extent threshold k must be derivable from the null distribution at the chosen primary threshold
-  - The analyst must have the ability to set the primary threshold a priori (not post hoc)
+  - The test-statistic field must exhibit spatial correlation that can be modeled
+    (e.g., by GRF smoothness estimates or permutation null)
+  - A cluster-extent threshold k must be derivable from the null distribution at the
+    chosen primary threshold
+  - The analyst must have the ability to set the primary threshold a priori (not post
+    hoc)
   failure_modes:
-  - When the true signal is genuinely diffuse (spread over many regions), even stringent thresholds produce
-    clusters too large for anatomical interpretation; ICA or component-based methods are needed instead
-  - When studies are highly powered, cluster-extent thresholding is unnecessarily conservative and voxel-wise
-    correction should be used directly
-  - When the spatial smoothness of the data deviates strongly from the assumed Gaussian random field model,
-    the GRF-derived cluster-extent threshold k may be miscalibrated regardless of the primary threshold
-    choice
+  - When the true signal is genuinely diffuse (spread over many regions), even stringent
+    thresholds produce clusters too large for anatomical interpretation; ICA or component-based
+    methods are needed instead
+  - When studies are highly powered, cluster-extent thresholding is unnecessarily
+    conservative and voxel-wise correction should be used directly
+  - When the spatial smoothness of the data deviates strongly from the assumed Gaussian
+    random field model, the GRF-derived cluster-extent threshold k may be miscalibrated
+    regardless of the primary threshold choice
 sources:
 - id: PMC-4214144
   title: 'Cluster-extent based thresholding in fMRI analyses: Pitfalls and recommendations'
@@ -189,6 +216,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

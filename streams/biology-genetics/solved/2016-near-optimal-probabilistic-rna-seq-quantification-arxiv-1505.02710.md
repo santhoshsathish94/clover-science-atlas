@@ -12,143 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ac627800fab49672a792961fa065d54b95177db2643b764277627e128d7c254b
-one_sentence_insight: RNA-Seq quantification only needs to know which transcripts a read could have come
-  from, not its exact base-level alignment position.
-the_trick: Build a colored de Bruijn graph over the transcriptome where each k-mer node stores the set
-  of all transcripts containing it, then pseudoalign each read by hashing its k-mers and intersecting
-  their compatibility classes to determine the read's equivalence class without any base-level alignment.
-  Redundant k-mers within the same contig are skipped using positional information, reducing hash lookups
+one_sentence_insight: RNA-Seq quantification only needs to know which transcripts
+  a read could have come from, not its exact base-level alignment position.
+the_trick: Build a colored de Bruijn graph over the transcriptome where each k-mer
+  node stores the set of all transcripts containing it, then pseudoalign each read
+  by hashing its k-mers and intersecting their compatibility classes to determine
+  the read's equivalence class without any base-level alignment. Redundant k-mers
+  within the same contig are skipped using positional information, reducing hash lookups
   to as few as two per read for the majority of reads.
-counterfactual: Without this insight, one must perform full base-level alignment at prohibitive computational
-  cost (e.g., 23 core hours for 20 samples of 30 million reads), or shred reads into independent k-mers
-  which discards paired-end linkage information and loses substantial quantification accuracy.
+counterfactual: Without this insight, one must perform full base-level alignment at
+  prohibitive computational cost (e.g., 23 core hours for 20 samples of 30 million
+  reads), or shred reads into independent k-mers which discards paired-end linkage
+  information and loses substantial quantification accuracy.
 enabling_conditions:
-- The sufficient statistics for the EM-based transcript abundance model are equivalence classes (compatibility
-  sets), not base-level alignment coordinates.
-- A k-mer length can be chosen large enough that random sequences of length k do not spuriously match
-  the transcriptome, yet short enough for robustness to sequencing errors.
-- Contigs in the de Bruijn graph share identical colorings, enabling redundant k-mer skipping within a
-  contig.
-- Equivalence class counts are compact (hundreds of thousands rather than tens of millions of reads),
-  making EM and bootstrapping extremely fast.
+- The sufficient statistics for the EM-based transcript abundance model are equivalence
+  classes (compatibility sets), not base-level alignment coordinates.
+- A k-mer length can be chosen large enough that random sequences of length k do not
+  spuriously match the transcriptome, yet short enough for robustness to sequencing
+  errors.
+- Contigs in the de Bruijn graph share identical colorings, enabling redundant k-mer
+  skipping within a contig.
+- Equivalence class counts are compact (hundreds of thousands rather than tens of
+  millions of reads), making EM and bootstrapping extremely fast.
 problem_structure:
-  objects: A transcriptome (set of transcript sequences), a set of RNA-Seq reads (short DNA fragments,
-    possibly paired-end), a k-mer hash table mapping k-mers to contig positions, and a colored de Bruijn
-    graph encoding which transcripts contain each k-mer.
-  unknown: The vector of transcript abundances α_t (probability of selecting fragments from each transcript
-    t), estimated via maximum likelihood from equivalence class counts.
-  constraints: Reads may multi-map to multiple transcripts (paralogs, shared exons); sequencing errors
-    introduce erroneous k-mers; paired-end linkage must be preserved; equivalence classes must be computed
-    without base-level alignment.
-  objective: Maximize the likelihood L(α) ∝ ∏_e (∑_{t∈e} α_t l_t / ∑_f α_f l_f)^{c_e} over abundance parameters
-    α, where c_e are equivalence class counts and l_t are effective transcript lengths.
-  regime: High-throughput transcriptomics with tens of millions of paired-end reads per sample across
-    potentially thousands of samples; k-mer length k is a tunable parameter balancing specificity and
-    error tolerance.
-  invariants: The equivalence class of a read is invariant to its exact alignment position; the sufficient
-    statistics (equivalence class counts c_e) are invariant to the number of individual reads within each
-    class; the color set of a k-mer node in the T-DBG is invariant to read data.
+  objects: A transcriptome (set of transcript sequences), a set of RNA-Seq reads (short
+    DNA fragments, possibly paired-end), a k-mer hash table mapping k-mers to contig
+    positions, and a colored de Bruijn graph encoding which transcripts contain each
+    k-mer.
+  unknown: The vector of transcript abundances α_t (probability of selecting fragments
+    from each transcript t), estimated via maximum likelihood from equivalence class
+    counts.
+  constraints: Reads may multi-map to multiple transcripts (paralogs, shared exons);
+    sequencing errors introduce erroneous k-mers; paired-end linkage must be preserved;
+    equivalence classes must be computed without base-level alignment.
+  objective: Maximize the likelihood L(α) ∝ ∏_e (∑_{t∈e} α_t l_t / ∑_f α_f l_f)^{c_e}
+    over abundance parameters α, where c_e are equivalence class counts and l_t are
+    effective transcript lengths.
+  regime: High-throughput transcriptomics with tens of millions of paired-end reads
+    per sample across potentially thousands of samples; k-mer length k is a tunable
+    parameter balancing specificity and error tolerance.
+  invariants: The equivalence class of a read is invariant to its exact alignment
+    position; the sufficient statistics (equivalence class counts c_e) are invariant
+    to the number of individual reads within each class; the color set of a k-mer
+    node in the T-DBG is invariant to read data.
 failed_attempts:
 - approach: Full base-level alignment with TopHat2 followed by Cufflinks quantification
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Aligning 20 samples of 30 million reads with TopHat2 took 23 core hours and Cufflinks
-    added another 10, making the approach impractical as projects scale to thousands of samples.
+  why_it_failed: Aligning 20 samples of 30 million reads with TopHat2 took 23 core
+    hours and Cufflinks added another 10, making the approach impractical as projects
+    scale to thousands of samples.
   span: s:003
 - approach: Exact k-mer matching via hash table (Sailfish-style read shredding)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Shredding reads into independent k-mers discards valuable information present in complete
-    reads, particularly paired-end linkage, resulting in a substantial loss of accuracy (median relative
-    difference 0.37 vs. 0.11 for kallisto).
+  why_it_failed: Shredding reads into independent k-mers discards valuable information
+    present in complete reads, particularly paired-end linkage, resulting in a substantial
+    loss of accuracy (median relative difference 0.37 vs. 0.11 for kallisto).
   span: s:003
 - approach: Cufflinks EM applied only to genomic multi-mapping reads
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Cufflinks applied the EM algorithm only in limited cases where reads multi-map across
-    genomic locations, leading to inferior performance compared to methods that model all multi-mapping
-    probabilistically.
+  why_it_failed: Cufflinks applied the EM algorithm only in limited cases where reads
+    multi-map across genomic locations, leading to inferior performance compared to
+    methods that model all multi-mapping probabilistically.
   span: s:010
 operator_interface:
   requires:
-  - A finite reference set of candidate sources, each expressible as a sequence of discrete symbols
-  - A fixed decomposition of each source into fixed-length substrings (k-mers) of a chosen length k
-  - Observations (reads) that are subsequences of at least one candidate source, possibly with bounded
-    substitution errors
-  - A generative model where each observation is drawn from a mixture over candidate sources with unknown
-    mixing weights
+  - A finite reference set of candidate sources, each expressible as a sequence of
+    discrete symbols
+  - A fixed decomposition of each source into fixed-length substrings (k-mers) of
+    a chosen length k
+  - Observations (reads) that are subsequences of at least one candidate source, possibly
+    with bounded substitution errors
+  - A generative model where each observation is drawn from a mixture over candidate
+    sources with unknown mixing weights
   produces:
-  - Equivalence-class counts (compact sufficient statistics) summarizing which candidate sources are compatible
-    with each observation, without positional coordinates
-  - Maximum-likelihood estimates of mixing weights (abundances) via EM on the compressed statistics
+  - Equivalence-class counts (compact sufficient statistics) summarizing which candidate
+    sources are compatible with each observation, without positional coordinates
+  - Maximum-likelihood estimates of mixing weights (abundances) via EM on the compressed
+    statistics
   - Bootstrap-ready uncertainty quantification by resampling equivalence-class counts
   conflicts_with:
-  - When k is too small, random substrings collide across unrelated sources, inflating equivalence classes
-    and destroying specificity
-  - When sources share long identical subsequences (near-duplicates), equivalence classes become indistinguishable
-    regardless of k
-  - When observations contain insertions or deletions (not just substitutions), k-mer compatibility breaks
-    down because contiguous k-mer windows are disrupted
+  - When k is too small, random substrings collide across unrelated sources, inflating
+    equivalence classes and destroying specificity
+  - When sources share long identical subsequences (near-duplicates), equivalence
+    classes become indistinguishable regardless of k
+  - When observations contain insertions or deletions (not just substitutions), k-mer
+    compatibility breaks down because contiguous k-mer windows are disrupted
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a high-dimensional observation-to-source assignment problem with a compressed
-    equivalence-class representation by computing, for each observation, the intersection of per-substring
-    compatibility sets over a pre-indexed colored de Bruijn graph, then reduce the estimation problem
-    to a product-form likelihood over equivalence-class counts that serves as sufficient statistics for
-    an EM solver.
+  abstract_form: 'Replace a high-dimensional observation-to-source assignment problem
+    with a compressed equivalence-class representation by computing, for each observation,
+    the intersection of per-substring compatibility sets over a pre-indexed colored
+    de Bruijn graph, then reduce the estimation problem to a product-form likelihood
+    over equivalence-class counts that serves as sufficient statistics for an EM solver.
 
     '
-  before_state: 'A set of observations, each of which could have been generated by any of several candidate
-    sources; the goal is to estimate per-source mixing weights. Direct estimation requires resolving each
-    observation to specific positional coordinates within sources, which is computationally expensive
-    and scales poorly with observation count.
+  before_state: 'A set of observations, each of which could have been generated by
+    any of several candidate sources; the goal is to estimate per-source mixing weights.
+    Direct estimation requires resolving each observation to specific positional coordinates
+    within sources, which is computationally expensive and scales poorly with observation
+    count.
 
     '
-  obstacle: 'The observation-to-source assignment step (analogous to alignment) is the computational bottleneck:
-    it is information-preserving but costs O(|observations| × |sources|) or worse, while naive hashing
-    of individual substrings is fast but discards inter-substring linkage information within each observation,
-    causing substantial accuracy loss.
+  obstacle: 'The observation-to-source assignment step (analogous to alignment) is
+    the computational bottleneck: it is information-preserving but costs O(|observations|
+    × |sources|) or worse, while naive hashing of individual substrings is fast but
+    discards inter-substring linkage information within each observation, causing
+    substantial accuracy loss.
 
     '
-  transformation: '(1) Build a colored index mapping each fixed-length substring to the set of candidate
-    sources containing it (colored de Bruijn graph). (2) For each observation, look up its constituent
-    substrings, retrieve their compatibility sets, and intersect them to obtain a single equivalence class
-    (the set of compatible sources). (3) Skip redundant substring lookups within contiguous index regions
-    sharing the same compatibility set, reducing lookups to as few as two per observation. (4) Aggregate
-    observations into equivalence-class counts, which are sufficient statistics for a product-form likelihood,
-    and feed these counts to an EM algorithm to estimate mixing weights.
+  transformation: '(1) Build a colored index mapping each fixed-length substring to
+    the set of candidate sources containing it (colored de Bruijn graph). (2) For
+    each observation, look up its constituent substrings, retrieve their compatibility
+    sets, and intersect them to obtain a single equivalence class (the set of compatible
+    sources). (3) Skip redundant substring lookups within contiguous index regions
+    sharing the same compatibility set, reducing lookups to as few as two per observation.
+    (4) Aggregate observations into equivalence-class counts, which are sufficient
+    statistics for a product-form likelihood, and feed these counts to an EM algorithm
+    to estimate mixing weights.
 
     '
-  invariant_exploited: 'The sufficient-statistic property of the generative mixture model: the likelihood
-    factorizes as a product over equivalence classes raised to their counts, so the exact positional mapping
-    of each observation within each compatible source is irrelevant to the abundance estimate — only the
-    set of compatible sources matters. This is the key algebraic identity that makes coordinate-free pseudoassignment
-    lossless for the estimation task.
+  invariant_exploited: 'The sufficient-statistic property of the generative mixture
+    model: the likelihood factorizes as a product over equivalence classes raised
+    to their counts, so the exact positional mapping of each observation within each
+    compatible source is irrelevant to the abundance estimate — only the set of compatible
+    sources matters. This is the key algebraic identity that makes coordinate-free
+    pseudoassignment lossless for the estimation task.
 
     '
-  cost_paid: '(1) Choice of substring length k trades off collision rate (too small k → spurious compatibility)
-    against error tolerance (too large k → observations with errors lose all matching substrings). (2)
-    The colored de Bruijn index requires O(total source length) memory. (3) Near-duplicate sources with
-    long shared subsequences produce identical equivalence classes, making them statistically indistinguishable
-    — an irreducible ambiguity cost. (4) The method is restricted to substitution-error models; indels
-    break contiguous k-mer windows.
+  cost_paid: '(1) Choice of substring length k trades off collision rate (too small
+    k → spurious compatibility) against error tolerance (too large k → observations
+    with errors lose all matching substrings). (2) The colored de Bruijn index requires
+    O(total source length) memory. (3) Near-duplicate sources with long shared subsequences
+    produce identical equivalence classes, making them statistically indistinguishable
+    — an irreducible ambiguity cost. (4) The method is restricted to substitution-error
+    models; indels break contiguous k-mer windows.
 
     '
   preconditions:
   - Candidate sources are finite, enumerable sequences over a discrete alphabet
-  - Observations are contiguous subsequences of at least one candidate source (or contain only substitution
-    errors)
-  - The generative model is a finite mixture with unknown mixing weights and known effective lengths
-  - Substring length k is chosen so that random length-k strings are unlikely to match the source set
-    by chance
+  - Observations are contiguous subsequences of at least one candidate source (or
+    contain only substitution errors)
+  - The generative model is a finite mixture with unknown mixing weights and known
+    effective lengths
+  - Substring length k is chosen so that random length-k strings are unlikely to match
+    the source set by chance
   failure_modes:
-  - k too small causes hash collisions across unrelated sources, inflating equivalence classes and reducing
-    specificity
-  - k too large causes error-containing observations to lose all matching substrings, reducing sensitivity
-  - Near-duplicate sources (sharing long identical subsequences) produce identical equivalence classes,
-    making their abundances unidentifiable
-  - Insertion/deletion errors disrupt contiguous k-mer windows, breaking the compatibility intersection
-  - The method is scoped to a closed reference set; novel sources absent from the index are invisible
+  - k too small causes hash collisions across unrelated sources, inflating equivalence
+    classes and reducing specificity
+  - k too large causes error-containing observations to lose all matching substrings,
+    reducing sensitivity
+  - Near-duplicate sources (sharing long identical subsequences) produce identical
+    equivalence classes, making their abundances unidentifiable
+  - Insertion/deletion errors disrupt contiguous k-mer windows, breaking the compatibility
+    intersection
+  - The method is scoped to a closed reference set; novel sources absent from the
+    index are invisible
 sources:
 - id: ARXIV-1505.02710
   title: Near-optimal probabilistic RNA-seq quantification
@@ -166,8 +187,9 @@ breaks_obstacle:
 depends_on:
 - id: PMC-3163565
   span: s:004
-  reason: Span s:004 explicitly frames the bottleneck as the alignment step preceding EM-based probabilistic
-    quantification, building on RSEM's EM framework for ambiguous read assignment.
+  reason: Span s:004 explicitly frames the bottleneck as the alignment step preceding
+    EM-based probabilistic quantification, building on RSEM's EM framework for ambiguous
+    read assignment.
 combines_with:
 - PMC-3146043
 provenance:
@@ -199,6 +221,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

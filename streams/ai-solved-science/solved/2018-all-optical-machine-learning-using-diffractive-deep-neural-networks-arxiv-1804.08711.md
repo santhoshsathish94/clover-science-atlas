@@ -12,71 +12,83 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: db4675271d92ec7bc0a428c62cf00f8b978bea9c339ba1c7ed0ecc46c6ba80ff
-one_sentence_insight: A stack of passive, 3D-printed diffractive surfaces can physically perform machine-learning
-  inference at the speed of light, replacing electronic computation with pure optical diffraction through
-  trained phase-only layers.
-the_trick: Each neuron in a diffractive layer is modeled as a secondary source of a spherical wave governed
-  by the Rayleigh-Sommerfeld diffraction equation, so the forward pass of the network is simply coherent
-  light propagating through cascaded phase masks. The Rayleigh-Sommerfeld integral naturally provides
-  a fully-connected, weighted summation of all neurons in the preceding layer, making optical diffraction
-  itself the matrix-multiplication engine — no electronics, no digital computation at inference time.
-counterfactual: Without this physical instantiation, the same classification task would require electronic
-  neural-network hardware running digital matrix multiplications, consuming far more energy and time than
-  the passive optical forward pass through the fabricated D²NN. The network would remain a purely digital
-  artifact rather than a physical object performing inference at the speed of light.
+one_sentence_insight: A stack of passive, 3D-printed diffractive surfaces can physically
+  perform machine-learning inference at the speed of light, replacing electronic computation
+  with pure optical diffraction through trained phase-only layers.
+the_trick: Each neuron in a diffractive layer is modeled as a secondary source of
+  a spherical wave governed by the Rayleigh-Sommerfeld diffraction equation, so the
+  forward pass of the network is simply coherent light propagating through cascaded
+  phase masks. The Rayleigh-Sommerfeld integral naturally provides a fully-connected,
+  weighted summation of all neurons in the preceding layer, making optical diffraction
+  itself the matrix-multiplication engine — no electronics, no digital computation
+  at inference time.
+counterfactual: Without this physical instantiation, the same classification task
+  would require electronic neural-network hardware running digital matrix multiplications,
+  consuming far more energy and time than the passive optical forward pass through
+  the fabricated D²NN. The network would remain a purely digital artifact rather than
+  a physical object performing inference at the speed of light.
 enabling_conditions:
-- Coherent illumination source (e.g., 0.4 THz continuous-wave) to sustain interference-based computation
-  across layers.
-- Phase-only modulation via 3D-printed diffractive surfaces with controllable transmission coefficients.
-- Axial inter-layer spacing tuned so diffracted waves remain above the detection noise floor within the
-  desired receptive field.
-- Digital backpropagation training pipeline to optimize phase-only transmission coefficients before physical
-  fabrication.
-- Low-loss fabrication material (e.g., VeroBlackPlus RGD875 at ~1 mm thickness, ~51% power attenuation
-  at 0.4 THz) compatible with 3D printing.
+- Coherent illumination source (e.g., 0.4 THz continuous-wave) to sustain interference-based
+  computation across layers.
+- Phase-only modulation via 3D-printed diffractive surfaces with controllable transmission
+  coefficients.
+- Axial inter-layer spacing tuned so diffracted waves remain above the detection noise
+  floor within the desired receptive field.
+- Digital backpropagation training pipeline to optimize phase-only transmission coefficients
+  before physical fabrication.
+- Low-loss fabrication material (e.g., VeroBlackPlus RGD875 at ~1 mm thickness, ~51%
+  power attenuation at 0.4 THz) compatible with 3D printing.
 problem_structure:
-  objects: Coherent electromagnetic wavefronts propagating through cascaded phase-only diffractive surfaces,
-    where each surface is a 2D array of sub-wavelength neurons acting as secondary spherical-wave sources.
-  unknown: The optimal set of phase-only transmission coefficients t_i^(l) for each neuron in each layer,
-    such that the optical field at designated output detector regions correctly classifies or images arbitrary
-    inputs.
-  constraints: Each layer is a passive, phase-only mask (no gain, no electronic feedback). Neurons are
-    fully connected via the Rayleigh-Sommerfeld diffraction kernel. Receptive field is physically bounded
-    by inter-layer spacing, illumination intensity, detection SNR, and source coherence. Multiple inter-layer
-    reflections are neglected.
-  objective: Minimize classification or reconstruction error over the trained transmission coefficients,
-    subject to the physical diffraction forward model, so that the fabricated device achieves high accuracy
-    at inference with zero electronic computation.
-  regime: Scalar coherent diffraction regime at sub-millimeter wavelength (0.4 THz, λ ≈ 0.75 mm) with
-    centimeter-scale layer footprints (8 × 8 cm) and millimeter-scale inter-layer spacing, where the paraxial
-    approximation is relaxed and full Rayleigh-Sommerfeld propagation applies.
-  invariants: Energy conservation through passive phase-only layers (amplitude is preserved, only phase
-    is modulated). Coherence of the illumination field is maintained across all layers. The diffraction
-    kernel h is fixed by geometry and wavelength, not learned — only the transmission coefficients are
-    optimized.
+  objects: Coherent electromagnetic wavefronts propagating through cascaded phase-only
+    diffractive surfaces, where each surface is a 2D array of sub-wavelength neurons
+    acting as secondary spherical-wave sources.
+  unknown: The optimal set of phase-only transmission coefficients t_i^(l) for each
+    neuron in each layer, such that the optical field at designated output detector
+    regions correctly classifies or images arbitrary inputs.
+  constraints: Each layer is a passive, phase-only mask (no gain, no electronic feedback).
+    Neurons are fully connected via the Rayleigh-Sommerfeld diffraction kernel. Receptive
+    field is physically bounded by inter-layer spacing, illumination intensity, detection
+    SNR, and source coherence. Multiple inter-layer reflections are neglected.
+  objective: Minimize classification or reconstruction error over the trained transmission
+    coefficients, subject to the physical diffraction forward model, so that the fabricated
+    device achieves high accuracy at inference with zero electronic computation.
+  regime: Scalar coherent diffraction regime at sub-millimeter wavelength (0.4 THz,
+    λ ≈ 0.75 mm) with centimeter-scale layer footprints (8 × 8 cm) and millimeter-scale
+    inter-layer spacing, where the paraxial approximation is relaxed and full Rayleigh-Sommerfeld
+    propagation applies.
+  invariants: Energy conservation through passive phase-only layers (amplitude is
+    preserved, only phase is modulated). Coherence of the illumination field is maintained
+    across all layers. The diffraction kernel h is fixed by geometry and wavelength,
+    not learned — only the transmission coefficients are optimized.
 failed_attempts:
-- approach: Purely digital multilayered artificial neural networks implemented in a computer for all inference
-    tasks
+- approach: Purely digital multilayered artificial neural networks implemented in
+    a computer for all inference tasks
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Every inference step requires electronic computation of digital matrix operations, which
-    is bottlenecked by processor speed and energy consumption rather than the speed of information propagation,
-    and this bottleneck worsens as networks scale to millions of neurons and billions of connections.
+  why_it_failed: Every inference step requires electronic computation of digital matrix
+    operations, which is bottlenecked by processor speed and energy consumption rather
+    than the speed of information propagation, and this bottleneck worsens as networks
+    scale to millions of neurons and billions of connections.
   span: s:002
-- approach: Traditional fully connected weight matrices mapped onto physical wave-diffraction hardware
+- approach: Traditional fully connected weight matrices mapped onto physical wave-diffraction
+    hardware
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Traditional neural network connectivity (fully connected scalar weight matrices) does
-    not naturally map onto the physics of wave diffraction, where each neuron radiates a secondary wave
-    whose amplitude and phase depend on the entire input field, not a simple scalar weight, making direct
-    physical instantiation of standard architectures impossible.
+  why_it_failed: Traditional neural network connectivity (fully connected scalar weight
+    matrices) does not naturally map onto the physics of wave diffraction, where each
+    neuron radiates a secondary wave whose amplitude and phase depend on the entire
+    input field, not a simple scalar weight, making direct physical instantiation
+    of standard architectures impossible.
   span: s:007
 operator_interface:
   requires:
-  - Input signal must be representable as a coherent wavefront (complex amplitude and phase)
+  - Input signal must be representable as a coherent wavefront (complex amplitude
+    and phase)
   - A physically fabricable medium supporting wave propagation between layers
-  - Layer spacing and source coherence length must be compatible with desired receptive field
-  - Training data and labels available for digital backpropagation optimization of phase masks
+  - Layer spacing and source coherence length must be compatible with desired receptive
+    field
+  - Training data and labels available for digital backpropagation optimization of
+    phase masks
   produces:
   - Passive, zero-electronic-compute inference at wave-propagation speed
   - Fully connected weighted summation realized by physical diffraction kernel
@@ -84,61 +96,76 @@ operator_interface:
   conflicts_with:
   - Tasks requiring non-coherent or incoherent signal processing
   - Regimes where inter-layer multiple reflections are non-negligible
-  - Tasks requiring adaptive or reconfigurable weights at inference time (passive layers are fixed post-fabrication)
-  - High-precision tasks where fabrication imperfections and material attenuation exceed error budget
+  - Tasks requiring adaptive or reconfigurable weights at inference time (passive
+    layers are fixed post-fabrication)
+  - High-precision tasks where fabrication imperfections and material attenuation
+    exceed error budget
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A learned discrete computational graph is physically instantiated as cascaded passive
-    wave-modulating surfaces, reducing the inference step from sequential electronic computation to a
-    single coherent wave-propagation event whose physics naturally implements fully connected weighted
-    summation.
+  abstract_form: 'A learned discrete computational graph is physically instantiated
+    as cascaded passive wave-modulating surfaces, reducing the inference step from
+    sequential electronic computation to a single coherent wave-propagation event
+    whose physics naturally implements fully connected weighted summation.
 
     '
-  before_state: 'A trained computational model exists only as digital parameters (weight matrices) requiring
-    sequential electronic arithmetic (multiply-accumulate) at inference time, bottlenecked by processor
-    clock speed and energy dissipation.
+  before_state: 'A trained computational model exists only as digital parameters (weight
+    matrices) requiring sequential electronic arithmetic (multiply-accumulate) at
+    inference time, bottlenecked by processor clock speed and energy dissipation.
 
     '
-  obstacle: 'No physical substrate exists whose native dynamics naturally realize the fully connected,
-    weighted, nonlinear summation of a trained computational graph without digital computation; the connectivity
-    pattern of a dense graph does not map onto any single passive physical process.
+  obstacle: 'No physical substrate exists whose native dynamics naturally realize
+    the fully connected, weighted, nonlinear summation of a trained computational
+    graph without digital computation; the connectivity pattern of a dense graph does
+    not map onto any single passive physical process.
 
     '
-  transformation: 'Map each abstract neuron to a secondary wave source whose amplitude and phase are set
-    by a learned transmission coefficient; map each layer-to-layer connection to free-space wave propagation
-    governed by a diffraction kernel; stack these passive surfaces at fixed geometry so that the coherent
-    superposition of all secondary waves at each downstream position automatically computes the weighted
-    sum — thereby reducing the inference problem to the preexisting physical solver of wave propagation.
+  transformation: 'Map each abstract neuron to a secondary wave source whose amplitude
+    and phase are set by a learned transmission coefficient; map each layer-to-layer
+    connection to free-space wave propagation governed by a diffraction kernel; stack
+    these passive surfaces at fixed geometry so that the coherent superposition of
+    all secondary waves at each downstream position automatically computes the weighted
+    sum — thereby reducing the inference problem to the preexisting physical solver
+    of wave propagation.
 
     '
-  invariant_exploited: 'The Rayleigh-Sommerfeld diffraction integral provides an exact, fully connected,
-    complex-weighted summation of all source contributions at every observation point, with no approximation
-    needed in the scalar regime; coherent interference is the native arithmetic of wave superposition.
+  invariant_exploited: 'The Rayleigh-Sommerfeld diffraction integral provides an exact,
+    fully connected, complex-weighted summation of all source contributions at every
+    observation point, with no approximation needed in the scalar regime; coherent
+    interference is the native arithmetic of wave superposition.
 
     '
-  cost_paid: '(1) Phase-only modulation discards amplitude degrees of freedom, reducing per-neuron expressiveness;
-    (2) finite fabrication precision and material attenuation (~51% power loss per layer) degrade signal-to-noise
-    ratio; (3) receptive field is physically bounded by diffraction decay and detection SNR, capping effective
-    connectivity at large inter-layer distances; (4) the network is fixed post-fabrication — no runtime
-    reconfigurability; (5) digital training is still required, so the speedup applies only to inference,
-    not training.
+  cost_paid: '(1) Phase-only modulation discards amplitude degrees of freedom, reducing
+    per-neuron expressiveness; (2) finite fabrication precision and material attenuation
+    (~51% power loss per layer) degrade signal-to-noise ratio; (3) receptive field
+    is physically bounded by diffraction decay and detection SNR, capping effective
+    connectivity at large inter-layer distances; (4) the network is fixed post-fabrication
+    — no runtime reconfigurability; (5) digital training is still required, so the
+    speedup applies only to inference, not training.
 
     '
   preconditions:
-  - Input must be encodable as a coherent wavefront with controllable amplitude and phase
-  - A fabrication process must achieve sufficient phase-mask precision at the operating wavelength
-  - Inter-layer spacing must be chosen so that the diffraction kernel spans the desired receptive field
-    without excessive decay
-  - Multiple reflections between layers must be negligible relative to forward-propagating waves
-  - The target function must be learnable by backpropagation through the differentiable diffraction model
+  - Input must be encodable as a coherent wavefront with controllable amplitude and
+    phase
+  - A fabrication process must achieve sufficient phase-mask precision at the operating
+    wavelength
+  - Inter-layer spacing must be chosen so that the diffraction kernel spans the desired
+    receptive field without excessive decay
+  - Multiple reflections between layers must be negligible relative to forward-propagating
+    waves
+  - The target function must be learnable by backpropagation through the differentiable
+    diffraction model
   failure_modes:
-  - Fabrication defects (surface roughness, thickness variation) introduce phase errors that accumulate
-    across layers, degrading accuracy especially for inputs with fine spatial features
-  - Material absorption and scattering attenuate signal below detection floor for deep stacks or lossy
-    materials
-  - Alignment errors between layers break the assumed planar geometry, shifting the diffraction kernel
-  - At larger physical scales, increased path lengths demand higher optical power to maintain SNR
-  - Tasks requiring runtime adaptability or weight updates cannot be served by a fixed passive structure
+  - Fabrication defects (surface roughness, thickness variation) introduce phase errors
+    that accumulate across layers, degrading accuracy especially for inputs with fine
+    spatial features
+  - Material absorption and scattering attenuate signal below detection floor for
+    deep stacks or lossy materials
+  - Alignment errors between layers break the assumed planar geometry, shifting the
+    diffraction kernel
+  - At larger physical scales, increased path lengths demand higher optical power
+    to maintain SNR
+  - Tasks requiring runtime adaptability or weight updates cannot be served by a fixed
+    passive structure
 sources:
 - id: ARXIV-1804.08711
   title: All-optical machine learning using diffractive deep neural networks
@@ -183,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

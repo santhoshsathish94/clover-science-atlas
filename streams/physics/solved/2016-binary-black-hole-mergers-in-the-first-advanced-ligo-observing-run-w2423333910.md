@@ -12,143 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 34b83ac0bf2e7730a64957814ab4c3d2f34a11d6735d0e07a3212520fe940cdb
-one_sentence_insight: Advanced LIGO's first run detected two binary black hole mergers above 5σ, confirming
-  stellar-mass BBH systems merge within a Hubble time.
-the_trick: Two independent matched-filter pipelines (PyCBC and GstLAL) cross-validated candidate events
-  against banks of general-relativity waveform templates, providing complementary significance estimates
-  that could not be faked by noise fluctuations. Once a confident signal was identified, its triggers
-  were surgically removed from the background distribution, sharpening the noise model enough to assess
-  weaker candidates without contamination.
-counterfactual: Without dual-pipeline cross-validation, a single pipeline's noise fluctuations could masquerade
-  as a detection, making it impossible to claim confident significance. Without removing confirmed signal
-  triggers from the background estimate, the high-SNR event GW150914 would have inflated the noise distribution,
-  making weaker candidates like LVT151012 impossible to evaluate accurately.
+one_sentence_insight: Advanced LIGO's first run detected two binary black hole mergers
+  above 5σ, confirming stellar-mass BBH systems merge within a Hubble time.
+the_trick: Two independent matched-filter pipelines (PyCBC and GstLAL) cross-validated
+  candidate events against banks of general-relativity waveform templates, providing
+  complementary significance estimates that could not be faked by noise fluctuations.
+  Once a confident signal was identified, its triggers were surgically removed from
+  the background distribution, sharpening the noise model enough to assess weaker
+  candidates without contamination.
+counterfactual: Without dual-pipeline cross-validation, a single pipeline's noise
+  fluctuations could masquerade as a detection, making it impossible to claim confident
+  significance. Without removing confirmed signal triggers from the background estimate,
+  the high-SNR event GW150914 would have inflated the noise distribution, making weaker
+  candidates like LVT151012 impossible to evaluate accurately.
 enabling_conditions:
-- Advanced LIGO sensitivity sufficient to resolve BBH chirp signals above the detector noise floor
+- Advanced LIGO sensitivity sufficient to resolve BBH chirp signals above the detector
+  noise floor
 - Two independent matched-filter pipelines (PyCBC and GstLAL) with complementary systematics
-- General-relativity waveform templates (EOBNR and IMRPhenom) covering the BBH parameter space in masses
-  and aligned spins
-- Background estimation via time-shifted data with ability to excise identified signal triggers
+- General-relativity waveform templates (EOBNR and IMRPhenom) covering the BBH parameter
+  space in masses and aligned spins
+- Background estimation via time-shifted data with ability to excise identified signal
+  triggers
 problem_structure:
-  objects: Time-series strain data from laser interferometers, parameterized gravitational-wave template
-    waveforms (chirp signals from inspiraling binary black holes), noise power spectral densities, and
-    template banks indexed by component masses and aligned spins.
-  unknown: Whether a given short-duration transient is a genuine astrophysical BBH merger signal, and
-    if so, the component masses, spins, luminosity distance, sky position, and final remnant black hole
-    properties.
-  constraints: Signals are restricted to BBH systems with total mass below 100 solar masses; template
-    banks assume circular binaries with aligned or anti-aligned spin; mass ratio is degenerate with spin
-    absent a precession signature; the full nonlinear merger-ringdown regime requires general-relativity
-    waveform models beyond post-Newtonian inspiral approximations.
-  objective: Achieve detection significance above 5σ for astrophysical BBH merger candidates, extract
-    posterior distributions for physical parameters, and verify consistency with general relativity.
-  regime: First observing run (O1) with limited data volume; strong-field, highly nonlinear gravity regime
-    near merger; single-run statistics yielding large uncertainties on population-level quantities like
-    merger rate.
-  invariants: The total mass-energy radiated as gravitational waves (5–8% of initial mass), the final
-    remnant spin parameter (0.68–0.74), and the chirp mass as the primary observable controlling the frequency
-    evolution during inspiral.
+  objects: Time-series strain data from laser interferometers, parameterized gravitational-wave
+    template waveforms (chirp signals from inspiraling binary black holes), noise
+    power spectral densities, and template banks indexed by component masses and aligned
+    spins.
+  unknown: Whether a given short-duration transient is a genuine astrophysical BBH
+    merger signal, and if so, the component masses, spins, luminosity distance, sky
+    position, and final remnant black hole properties.
+  constraints: Signals are restricted to BBH systems with total mass below 100 solar
+    masses; template banks assume circular binaries with aligned or anti-aligned spin;
+    mass ratio is degenerate with spin absent a precession signature; the full nonlinear
+    merger-ringdown regime requires general-relativity waveform models beyond post-Newtonian
+    inspiral approximations.
+  objective: Achieve detection significance above 5σ for astrophysical BBH merger
+    candidates, extract posterior distributions for physical parameters, and verify
+    consistency with general relativity.
+  regime: First observing run (O1) with limited data volume; strong-field, highly
+    nonlinear gravity regime near merger; single-run statistics yielding large uncertainties
+    on population-level quantities like merger rate.
+  invariants: The total mass-energy radiated as gravitational waves (5–8% of initial
+    mass), the final remnant spin parameter (0.68–0.74), and the chirp mass as the
+    primary observable controlling the frequency evolution during inspiral.
 failed_attempts:
-- approach: Ground-based interferometric gravitational-wave detection prior to Advanced LIGO
+- approach: Ground-based interferometric gravitational-wave detection prior to Advanced
+    LIGO
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Pre-Advanced LIGO detectors lacked the sensitivity to resolve BBH chirp signals above
-    their noise floors, meaning no direct confirmation of BBH mergers existed despite theoretical predictions.
+  why_it_failed: Pre-Advanced LIGO detectors lacked the sensitivity to resolve BBH
+    chirp signals above their noise floors, meaning no direct confirmation of BBH
+    mergers existed despite theoretical predictions.
   span: s:006
 - approach: Single-pipeline detection without rigorous background estimation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Raw data streams contain noise fluctuations that can mimic short-duration transient signals,
-    making it impossible to claim a detection from a single pipeline without rigorous background estimation
-    to separate signal from noise.
+  why_it_failed: Raw data streams contain noise fluctuations that can mimic short-duration
+    transient signals, making it impossible to claim a detection from a single pipeline
+    without rigorous background estimation to separate signal from noise.
   span: s:010
-- approach: Independent determination of mass ratio and spin from gravitational-wave signal alone
+- approach: Independent determination of mass ratio and spin from gravitational-wave
+    signal alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The mass ratio of a BBH system is degenerate with the spin of the compact objects, meaning
-    without a clear imprint of orbital precession in the waveform, one cannot independently determine
-    both parameters from the gravitational-wave signal alone.
+  why_it_failed: The mass ratio of a BBH system is degenerate with the spin of the
+    compact objects, meaning without a clear imprint of orbital precession in the
+    waveform, one cannot independently determine both parameters from the gravitational-wave
+    signal alone.
   span: s:014
 - approach: Inspiral-only waveform models for higher-mass BBH systems
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Higher-mass systems merge at lower frequencies where the inspiral is shorter and the
-    merger-ringdown dominates, requiring waveform models that accurately capture the full nonlinear regime
-    rather than just the inspiral phase.
+  why_it_failed: Higher-mass systems merge at lower frequencies where the inspiral
+    is shorter and the merger-ringdown dominates, requiring waveform models that accurately
+    capture the full nonlinear regime rather than just the inspiral phase.
   span: s:013
 operator_interface:
   requires:
-  - A noisy time-series channel with a known or estimable noise power spectral density Sₙ(f)
+  - A noisy time-series channel with a known or estimable noise power spectral density
+    Sₙ(f)
   - A parameterized family of template waveforms spanning the expected signal manifold
-  - Sufficient detector bandwidth and sensitivity to place the signal above the noise floor in at least
-    part of the band
+  - Sufficient detector bandwidth and sensitivity to place the signal above the noise
+    floor in at least part of the band
   produces:
-  - A ranked list of candidate events with calibrated false-alarm rates and posterior parameter distributions
-  - A cleaned background distribution with confirmed signal triggers excised for subsequent significance
-    assessment
+  - A ranked list of candidate events with calibrated false-alarm rates and posterior
+    parameter distributions
+  - A cleaned background distribution with confirmed signal triggers excised for subsequent
+    significance assessment
   conflicts_with:
-  - Signal morphology outside the template bank parameterization (e.g., highly precessing or eccentric
-    systems not covered)
-  - Noise transients or glitches that are spectrally coincident with template morphologies, producing
-    false positives that survive time-slip background estimation
+  - Signal morphology outside the template bank parameterization (e.g., highly precessing
+    or eccentric systems not covered)
+  - Noise transients or glitches that are spectrally coincident with template morphologies,
+    producing false positives that survive time-slip background estimation
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A noisy observation stream is reduced to a finite-dimensional hypothesis-testing problem
-    by projecting it onto a precomputed template bank via inner-product matched filtering, then cross-validated
-    across independent pipelines with background estimation by time-shifting to separate true signals
-    from noise fluctuations.
+  abstract_form: 'A noisy observation stream is reduced to a finite-dimensional hypothesis-testing
+    problem by projecting it onto a precomputed template bank via inner-product matched
+    filtering, then cross-validated across independent pipelines with background estimation
+    by time-shifting to separate true signals from noise fluctuations.
 
     '
-  before_state: 'A continuous noisy time-series with unknown transient signals buried below or comparable
-    to the noise floor, where noise fluctuations can mimic short-duration features and the signal parameter
-    space is high-dimensional.
+  before_state: 'A continuous noisy time-series with unknown transient signals buried
+    below or comparable to the noise floor, where noise fluctuations can mimic short-duration
+    features and the signal parameter space is high-dimensional.
 
     '
-  obstacle: 'Raw noise fluctuations in the data stream can produce transient features indistinguishable
-    from genuine signals by amplitude alone; additionally, the signal parameter space is too large for
-    brute-force search, and a single pipeline cannot reliably distinguish true detections from noise artifacts
-    without independent cross-validation and rigorous background modeling.
+  obstacle: 'Raw noise fluctuations in the data stream can produce transient features
+    indistinguishable from genuine signals by amplitude alone; additionally, the signal
+    parameter space is too large for brute-force search, and a single pipeline cannot
+    reliably distinguish true detections from noise artifacts without independent
+    cross-validation and rigorous background modeling.
 
     '
-  transformation: '(1) Construct a template bank covering the signal parameter space parameterized by
-    a small set of physical parameters. (2) Compute the noise-weighted inner product (matched filter)
-    between the data and each template, reducing the continuous search to a discrete ranking by signal-to-noise
-    ratio. (3) Run two or more independent search pipelines on the same data and cross-validate candidate
-    events. (4) Estimate the background noise distribution by time-shifting data segments to destroy astrophysical
-    coincidences while preserving noise correlations, then excise confirmed signal triggers from the background
-    to sharpen significance for weaker candidates.
+  transformation: '(1) Construct a template bank covering the signal parameter space
+    parameterized by a small set of physical parameters. (2) Compute the noise-weighted
+    inner product (matched filter) between the data and each template, reducing the
+    continuous search to a discrete ranking by signal-to-noise ratio. (3) Run two
+    or more independent search pipelines on the same data and cross-validate candidate
+    events. (4) Estimate the background noise distribution by time-shifting data segments
+    to destroy astrophysical coincidences while preserving noise correlations, then
+    excise confirmed signal triggers from the background to sharpen significance for
+    weaker candidates.
 
     '
-  invariant_exploited: 'The noise-weighted inner product ρ² = ∫(2|h̃(f)|²/Sₙ(f))dln(f) is invariant under
-    time-translation of the signal and is the sufficient statistic for detecting a known-shape signal
-    in stationary Gaussian noise; time-shifting preserves the noise statistics while destroying genuine
-    astrophysical coincidences, providing a clean null distribution.
+  invariant_exploited: 'The noise-weighted inner product ρ² = ∫(2|h̃(f)|²/Sₙ(f))dln(f)
+    is invariant under time-translation of the signal and is the sufficient statistic
+    for detecting a known-shape signal in stationary Gaussian noise; time-shifting
+    preserves the noise statistics while destroying genuine astrophysical coincidences,
+    providing a clean null distribution.
 
     '
-  cost_paid: 'Template bank construction cost scales combinatorially with the number of physical parameters
-    (masses, spins); matched-filter computation scales linearly with bank size and data length; time-shift
-    background estimation requires generating many synthetic noise realizations (typically O(10³–10⁵)
-    time shifts), multiplying the computational cost of significance assessment by that factor; parameter
-    degeneracies (e.g., mass ratio vs. spin) limit the resolution of individual parameters even when detection
-    significance is high.
+  cost_paid: 'Template bank construction cost scales combinatorially with the number
+    of physical parameters (masses, spins); matched-filter computation scales linearly
+    with bank size and data length; time-shift background estimation requires generating
+    many synthetic noise realizations (typically O(10³–10⁵) time shifts), multiplying
+    the computational cost of significance assessment by that factor; parameter degeneracies
+    (e.g., mass ratio vs. spin) limit the resolution of individual parameters even
+    when detection significance is high.
 
     '
   preconditions:
-  - The signal waveform family is known or well-modeled from first-principles theory, enabling template
-    bank construction
-  - The noise is approximately stationary and Gaussian over the relevant timescale, so that the matched-filter
-    SNR is a valid detection statistic
+  - The signal waveform family is known or well-modeled from first-principles theory,
+    enabling template bank construction
+  - The noise is approximately stationary and Gaussian over the relevant timescale,
+    so that the matched-filter SNR is a valid detection statistic
   - The noise power spectral density can be estimated from data with sufficient accuracy
   - At least two algorithmically independent search pipelines are available for cross-validation
   failure_modes:
-  - Signal morphology outside the template bank parameterization (e.g., eccentric binaries, highly precessing
-    systems) is missed or recovered with reduced SNR
-  - Non-stationary or non-Gaussian noise transients (glitches) can produce false positives that survive
-    time-slip background estimation if they are correlated across detectors
-  - Parameter degeneracies (e.g., mass ratio vs. spin without precession signature) prevent independent
-    resolution of individual physical parameters even at high detection significance
-  - With very few candidate events, the background estimation has large statistical uncertainty, limiting
-    the precision of population-level rate inference
+  - Signal morphology outside the template bank parameterization (e.g., eccentric
+    binaries, highly precessing systems) is missed or recovered with reduced SNR
+  - Non-stationary or non-Gaussian noise transients (glitches) can produce false positives
+    that survive time-slip background estimation if they are correlated across detectors
+  - Parameter degeneracies (e.g., mass ratio vs. spin without precession signature)
+    prevent independent resolution of individual physical parameters even at high
+    detection significance
+  - With very few candidate events, the background estimation has large statistical
+    uncertainty, limiting the precision of population-level rate inference
 sources:
 - id: W2423333910
   title: Binary Black Hole Mergers in the First Advanced LIGO Observing Run
@@ -163,12 +182,12 @@ breaks_obstacle:
 depends_on:
 - id: W2252795400
   span: s:008
-  reason: '[s:008] defines the matched-filter SNR integral ρ² = ∫(2|h̃(f)|²/Sₙ(f))dln(f) on the strain
-    channel produced by the interferometer described in W2252795400.'
+  reason: '[s:008] defines the matched-filter SNR integral ρ² = ∫(2|h̃(f)|²/Sₙ(f))dln(f)
+    on the strain channel produced by the interferometer described in W2252795400.'
 - id: ARXIV-1602.03837
   span: s:009
-  reason: '[s:009] describes the template bank construction and matched-filter search pipeline that directly
-    builds on the detection methodology established in ARXIV-1602.03837.'
+  reason: '[s:009] describes the template bank construction and matched-filter search
+    pipeline that directly builds on the detection methodology established in ARXIV-1602.03837.'
 combines_with:
 - W1989120577
 provenance:
@@ -201,6 +220,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

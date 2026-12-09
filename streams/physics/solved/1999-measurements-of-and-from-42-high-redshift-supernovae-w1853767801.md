@@ -12,156 +12,178 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d77936d227efdaf5fbe85fe54a2e985a74f86999aca7a19c47d6b3c1593a7af0
-one_sentence_insight: Fitting 42 high-redshift and 18 low-redshift Type Ia supernovae jointly to the Friedmann
-  equation revealed a matter density of 0.28, ruling out a flat empty-universe model.
-the_trick: Standardize each supernova's peak brightness using the lightcurve width-luminosity relation
-  (the stretch factor), then fit all 60 supernovae simultaneously across two widely separated redshift
-  ranges so that the low-z sample calibrates the absolute magnitude and stretch slope while the high-z
-  sample constrains the cosmological parameters. This wide lever arm in redshift breaks the degeneracy
-  between matter density and dark energy that no single redshift range can resolve.
-counterfactual: Without the width-luminosity standardization, the residual 0.17 mag intrinsic dispersion
-  would have swamped the cosmological signal entirely. Without the joint low/high-z fitting strategy,
-  the absolute magnitude and stretch slope would remain degenerate with the cosmological parameters, making
-  it impossible to separate Ω_M from Ω_Λ.
+one_sentence_insight: Fitting 42 high-redshift and 18 low-redshift Type Ia supernovae
+  jointly to the Friedmann equation revealed a matter density of 0.28, ruling out
+  a flat empty-universe model.
+the_trick: Standardize each supernova's peak brightness using the lightcurve width-luminosity
+  relation (the stretch factor), then fit all 60 supernovae simultaneously across
+  two widely separated redshift ranges so that the low-z sample calibrates the absolute
+  magnitude and stretch slope while the high-z sample constrains the cosmological
+  parameters. This wide lever arm in redshift breaks the degeneracy between matter
+  density and dark energy that no single redshift range can resolve.
+counterfactual: Without the width-luminosity standardization, the residual 0.17 mag
+  intrinsic dispersion would have swamped the cosmological signal entirely. Without
+  the joint low/high-z fitting strategy, the absolute magnitude and stretch slope
+  would remain degenerate with the cosmological parameters, making it impossible to
+  separate Ω_M from Ω_Λ.
 enabling_conditions:
-- Systematic discovery pipeline producing 42 Type Ia supernovae at redshifts 0.18–0.83, overcoming the
-  prior bottleneck of only one SN Ia at z=0.31
-- Lightcurve width-luminosity relation providing a standardizable candle with ~0.17 mag residual dispersion
-  after stretch correction
-- Joint fitting of 18 low-z Calán/Tololo supernovae with 42 high-z SCP supernovae to marginalize nuisance
-  parameters (absolute magnitude and stretch slope)
-- Improved K-correction templates from low-z SN Ia spectra and IUE/HST data reducing systematic bandpass-matching
-  errors
-- Verified consistency of stretch and color-excess distributions between low-z and high-z samples, ruling
-  out differential Malmquist bias and host-galaxy reddening
+- Systematic discovery pipeline producing 42 Type Ia supernovae at redshifts 0.18–0.83,
+  overcoming the prior bottleneck of only one SN Ia at z=0.31
+- Lightcurve width-luminosity relation providing a standardizable candle with ~0.17
+  mag residual dispersion after stretch correction
+- Joint fitting of 18 low-z Calán/Tololo supernovae with 42 high-z SCP supernovae
+  to marginalize nuisance parameters (absolute magnitude and stretch slope)
+- Improved K-correction templates from low-z SN Ia spectra and IUE/HST data reducing
+  systematic bandpass-matching errors
+- Verified consistency of stretch and color-excess distributions between low-z and
+  high-z samples, ruling out differential Malmquist bias and host-galaxy reddening
 problem_structure:
-  objects: Type Ia supernovae characterized by peak apparent magnitude, lightcurve stretch factor, redshift,
-    and K-correction; the Friedmann-Robertson-Walker luminosity distance as a function of redshift parameterized
-    by Ω_M and Ω_Λ.
-  unknown: 'The matter density Ω_M and cosmological-constant density Ω_Λ (or equivalently the deceleration
-    parameter and its deviation from unity), along with nuisance parameters: the absolute B-band magnitude
-    M_B and the width-luminosity slope α.'
-  constraints: Flat-universe assumption (Ω_M + Ω_Λ = 1) reduces the parameter space to one dimension;
-    the width-luminosity relation must hold identically across redshift ranges; K-corrections and Galactic
-    extinction must be accurately modeled; the two samples must share the same intrinsic SN Ia population.
-  objective: Minimize χ² of the joint fit of standardized magnitudes to the FRW magnitude-redshift relation,
-    marginalizing over M_B and α, to identify the confidence region in the (Ω_M, Ω_Λ) plane.
-  regime: Intermediate-to-high redshift regime (0.18 ≤ z ≤ 0.83) where the expansion history departs measurably
-    from linear Hubble flow; sample size of 60 supernovae is the minimum to overcome ~0.17 mag per-object
-    scatter and resolve the Ω_M–Ω_Λ degeneracy.
-  invariants: The width-luminosity slope α and absolute magnitude M_B are invariant across redshift (verified
-    by stretch-distribution consistency); the restframe B-band luminosity of SN Ia is an intrinsic standard
-    candle property; the FRW luminosity distance relation holds universally given the cosmological parameters.
+  objects: Type Ia supernovae characterized by peak apparent magnitude, lightcurve
+    stretch factor, redshift, and K-correction; the Friedmann-Robertson-Walker luminosity
+    distance as a function of redshift parameterized by Ω_M and Ω_Λ.
+  unknown: 'The matter density Ω_M and cosmological-constant density Ω_Λ (or equivalently
+    the deceleration parameter and its deviation from unity), along with nuisance
+    parameters: the absolute B-band magnitude M_B and the width-luminosity slope α.'
+  constraints: Flat-universe assumption (Ω_M + Ω_Λ = 1) reduces the parameter space
+    to one dimension; the width-luminosity relation must hold identically across redshift
+    ranges; K-corrections and Galactic extinction must be accurately modeled; the
+    two samples must share the same intrinsic SN Ia population.
+  objective: Minimize χ² of the joint fit of standardized magnitudes to the FRW magnitude-redshift
+    relation, marginalizing over M_B and α, to identify the confidence region in the
+    (Ω_M, Ω_Λ) plane.
+  regime: Intermediate-to-high redshift regime (0.18 ≤ z ≤ 0.83) where the expansion
+    history departs measurably from linear Hubble flow; sample size of 60 supernovae
+    is the minimum to overcome ~0.17 mag per-object scatter and resolve the Ω_M–Ω_Λ
+    degeneracy.
+  invariants: The width-luminosity slope α and absolute magnitude M_B are invariant
+    across redshift (verified by stretch-distribution consistency); the restframe
+    B-band luminosity of SN Ia is an intrinsic standard candle property; the FRW luminosity
+    distance relation holds universally given the cosmological parameters.
 failed_attempts:
-- approach: Early deceleration-parameter measurements from very few high-redshift supernovae
+- approach: Early deceleration-parameter measurements from very few high-redshift
+    supernovae
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Only one SN Ia at z=0.31 had been followed to peak brightness after a multi-year effort,
-    providing far too few data points to constrain the expansion history beyond a crude deceleration estimate.
+  why_it_failed: Only one SN Ia at z=0.31 had been followed to peak brightness after
+    a multi-year effort, providing far too few data points to constrain the expansion
+    history beyond a crude deceleration estimate.
   span: s:007
-- approach: Seven-supernova sample at z~0.4 yielding a confidence region for flat Λ=0 cosmology
+- approach: Seven-supernova sample at z~0.4 yielding a confidence region for flat
+    Λ=0 cosmology
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The confidence region was suggestive but had error bars too large to distinguish between
-    cosmological models, because seven supernovae cannot overcome photometric scatter and systematic uncertainties
-    at the required precision.
+  why_it_failed: The confidence region was suggestive but had error bars too large
+    to distinguish between cosmological models, because seven supernovae cannot overcome
+    photometric scatter and systematic uncertainties at the required precision.
   span: s:009
 - approach: Single z=0.83 supernova added to low-z sample giving Ω_M = 0.2 ± 0.4
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A single high-redshift supernova produced an error bar of ±0.4 on Ω_M, consistent with
-    zero and therefore unable to distinguish between an accelerating, decelerating, or coasting universe.
+  why_it_failed: A single high-redshift supernova produced an error bar of ±0.4 on
+    Ω_M, consistent with zero and therefore unable to distinguish between an accelerating,
+    decelerating, or coasting universe.
   span: s:009
 - approach: Independent four-supernova analysis giving Ω_M = -0.1 ± 0.5
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Four supernovae yielded a negative central value with ±0.5 uncertainty, demonstrating
-    that the sample was too small for the systematic-error subset analyses to have any statistical power
-    to discriminate cosmological models.
+  why_it_failed: Four supernovae yielded a negative central value with ±0.5 uncertainty,
+    demonstrating that the sample was too small for the systematic-error subset analyses
+    to have any statistical power to discriminate cosmological models.
   span: s:009
 operator_interface:
   requires:
-  - A population of individually noisy observations each linked to shared latent parameters through a
-    known forward model
-  - At least one nuisance parameter that can be calibrated from a subset of the data (low-noise or low-complexity
-    regime)
-  - A second subset spanning a regime where the target parameters produce measurably different predictions
-    than the nuisance parameters alone
-  - An empirical standardization relation (observable vs. a measurable shape or width statistic) that
-    reduces per-item scatter below the inter-model signal
+  - A population of individually noisy observations each linked to shared latent parameters
+    through a known forward model
+  - At least one nuisance parameter that can be calibrated from a subset of the data
+    (low-noise or low-complexity regime)
+  - A second subset spanning a regime where the target parameters produce measurably
+    different predictions than the nuisance parameters alone
+  - An empirical standardization relation (observable vs. a measurable shape or width
+    statistic) that reduces per-item scatter below the inter-model signal
   produces:
-  - Posterior constraints on target parameters with nuisance parameters analytically or numerically marginalized
-    out
-  - Degeneracy breaking between parameters that are individually degenerate over any single data subset
-  - Quantified systematic-error budget from cross-regime consistency checks (color, stretch, extinction
-    distributions)
+  - Posterior constraints on target parameters with nuisance parameters analytically
+    or numerically marginalized out
+  - Degeneracy breaking between parameters that are individually degenerate over any
+    single data subset
+  - Quantified systematic-error budget from cross-regime consistency checks (color,
+    stretch, extinction distributions)
   conflicts_with:
-  - When the standardization relation slope differs systematically between calibration and target regimes,
-    marginalization absorbs a bias instead of removing it
-  - When the target-regime sample is too small for subset-based systematic-error checks to have statistical
-    power
-  - When the forward model itself is misspecified (wrong functional form), the joint fit converges to
-    a biased optimum with artificially tight error bars
+  - When the standardization relation slope differs systematically between calibration
+    and target regimes, marginalization absorbs a bias instead of removing it
+  - When the target-regime sample is too small for subset-based systematic-error checks
+    to have statistical power
+  - When the forward model itself is misspecified (wrong functional form), the joint
+    fit converges to a biased optimum with artificially tight error bars
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Standardize heterogeneous noisy observations via an empirical calibration relation,
-    then jointly fit a parametric forward model across two or more widely separated data regimes so that
-    nuisance parameters are constrained by the regime where they dominate and target parameters are constrained
-    by the regime where they produce distinct predictions, with nuisance parameters marginalized over
+  abstract_form: 'Standardize heterogeneous noisy observations via an empirical calibration
+    relation, then jointly fit a parametric forward model across two or more widely
+    separated data regimes so that nuisance parameters are constrained by the regime
+    where they dominate and target parameters are constrained by the regime where
+    they produce distinct predictions, with nuisance parameters marginalized over
     the joint likelihood.
 
     '
-  before_state: 'A population of noisy scalar observations, each linked to a small set of shared latent
-    parameters through a known forward model, but where the latent parameters are mutually degenerate
-    over any single data subset and per-item scatter is comparable to or larger than the inter-model signal.
+  before_state: 'A population of noisy scalar observations, each linked to a small
+    set of shared latent parameters through a known forward model, but where the latent
+    parameters are mutually degenerate over any single data subset and per-item scatter
+    is comparable to or larger than the inter-model signal.
 
     '
-  obstacle: 'Two structural barriers compound: (1) intrinsic per-item dispersion is large relative to
-    the inter-model prediction differences, so individual observations carry too little information; (2)
-    the target parameters are degenerate with each other (and with nuisance parameters) when the data
-    covers only a narrow range of the independent variable, making it impossible to separate their contributions
+  obstacle: 'Two structural barriers compound: (1) intrinsic per-item dispersion is
+    large relative to the inter-model prediction differences, so individual observations
+    carry too little information; (2) the target parameters are degenerate with each
+    other (and with nuisance parameters) when the data covers only a narrow range
+    of the independent variable, making it impossible to separate their contributions
     from a single regime alone.
 
     '
-  transformation: 'Step 1 — Standardize each observation by correcting it with an empirically calibrated
-    relation between a measurable shape statistic and the observable, reducing per-item scatter. Step
-    2 — Fit the parametric forward model simultaneously to data from at least two widely separated regimes,
-    treating nuisance parameters as free variables integrated over (marginalized), so that the regime
-    where nuisance parameters dominate pins them down and the regime where target parameters produce distinct
-    predictions breaks their mutual degeneracy. Step 3 — Verify systematic robustness by comparing distributional
-    statistics (color, shape, extinction) across regimes to confirm no differential bias.
+  transformation: 'Step 1 — Standardize each observation by correcting it with an
+    empirically calibrated relation between a measurable shape statistic and the observable,
+    reducing per-item scatter. Step 2 — Fit the parametric forward model simultaneously
+    to data from at least two widely separated regimes, treating nuisance parameters
+    as free variables integrated over (marginalized), so that the regime where nuisance
+    parameters dominate pins them down and the regime where target parameters produce
+    distinct predictions breaks their mutual degeneracy. Step 3 — Verify systematic
+    robustness by comparing distributional statistics (color, shape, extinction) across
+    regimes to confirm no differential bias.
 
     '
-  invariant_exploited: 'The forward model''s predictions for the target parameters vary measurably across
-    the independent variable (e.g., redshift), while nuisance parameters enter as additive or multiplicative
-    corrections that are approximately constant across regimes — this differential sensitivity is what
-    allows the joint fit to orthogonalize nuisance from target parameters.
+  invariant_exploited: 'The forward model''s predictions for the target parameters
+    vary measurably across the independent variable (e.g., redshift), while nuisance
+    parameters enter as additive or multiplicative corrections that are approximately
+    constant across regimes — this differential sensitivity is what allows the joint
+    fit to orthogonalize nuisance from target parameters.
 
     '
-  cost_paid: 'Requires a large, systematically discovered sample spanning a wide lever arm in the independent
-    variable (orders of magnitude more observations than a single-regime study); requires an empirical
-    calibration relation whose slope must be assumed regime-independent; requires numerical integration
-    of the forward model over the parameter space for marginalization.
+  cost_paid: 'Requires a large, systematically discovered sample spanning a wide lever
+    arm in the independent variable (orders of magnitude more observations than a
+    single-regime study); requires an empirical calibration relation whose slope must
+    be assumed regime-independent; requires numerical integration of the forward model
+    over the parameter space for marginalization.
 
     '
   preconditions:
-  - A known parametric forward model mapping latent parameters to observable predictions as a function
-    of the independent variable
-  - An empirical standardization relation (shape statistic vs. observable) that reduces per-item scatter
-    below the inter-model signal, with a slope assumed constant across regimes
-  - Data coverage in at least two widely separated regimes of the independent variable, with sufficient
-    sample size in each for systematic-error subset analyses
-  - Nuisance parameters that are approximately regime-independent (or whose regime dependence is independently
-    constrained)
+  - A known parametric forward model mapping latent parameters to observable predictions
+    as a function of the independent variable
+  - An empirical standardization relation (shape statistic vs. observable) that reduces
+    per-item scatter below the inter-model signal, with a slope assumed constant across
+    regimes
+  - Data coverage in at least two widely separated regimes of the independent variable,
+    with sufficient sample size in each for systematic-error subset analyses
+  - Nuisance parameters that are approximately regime-independent (or whose regime
+    dependence is independently constrained)
   failure_modes:
-  - The standardization relation slope differs systematically between regimes, causing the joint fit to
-    absorb a bias into the marginalized nuisance parameters rather than removing it
-  - The target-regime sample is too small for cross-regime consistency checks (distributional comparisons)
-    to detect systematic biases, leaving undetected errors
-  - The forward model is misspecified (wrong functional form for the parameter-to-observable map), causing
-    the joint fit to converge to a biased optimum with artificially tight error bars
-  - The independent variable lever arm is too narrow, leaving the target parameters mutually degenerate
-    even after nuisance marginalization
+  - The standardization relation slope differs systematically between regimes, causing
+    the joint fit to absorb a bias into the marginalized nuisance parameters rather
+    than removing it
+  - The target-regime sample is too small for cross-regime consistency checks (distributional
+    comparisons) to detect systematic biases, leaving undetected errors
+  - The forward model is misspecified (wrong functional form for the parameter-to-observable
+    map), causing the joint fit to converge to a biased optimum with artificially
+    tight error bars
+  - The independent variable lever arm is too narrow, leaving the target parameters
+    mutually degenerate even after nuisance marginalization
 sources:
 - id: W1853767801
   title: Measurements of Ω and Λ from 42 High‐Redshift Supernovae
@@ -208,6 +230,7 @@ provenance:
     exec_on: eng-10
     box: BoxC
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

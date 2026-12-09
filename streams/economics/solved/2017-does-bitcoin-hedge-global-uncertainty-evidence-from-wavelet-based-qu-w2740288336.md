@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2740288336
 kind: solved_problem
-title: Does Bitcoin hedge global uncertainty? Evidence from wavelet-based quantile-in-quantile regressions
+title: Does Bitcoin hedge global uncertainty? Evidence from wavelet-based quantile-in-quantile
+  regressions
 year: 2017
 streams:
 - economics
@@ -12,136 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0a27488dffc6dec7f8ad8bd5f0618280315ced8d737ed94684f81dce17293dfe
-one_sentence_insight: Bitcoin hedges global uncertainty only at higher return quantiles and shorter investment
-  horizons, a relationship invisible to standard mean-based regression.
-the_trick: Decompose Bitcoin returns into frequency-specific components via MODWT wavelets, then apply
-  quantile-on-quantile regressions that let each quantile of global uncertainty affect each quantile of
-  Bitcoin returns independently at every frequency. This three-layer pipeline—wavelet decomposition, quantile
-  regression, and QQ regression—captures the full conditional dependence structure that mean-based OLS
-  collapses into a single misleading coefficient.
-counterfactual: Without the wavelet-plus-QQ pipeline, OLS alone yields a uniformly negative coefficient,
-  leading to the conclusion that Bitcoin never hedges uncertainty and missing the hedging effect entirely
-  at upper quantiles and short horizons.
+one_sentence_insight: Bitcoin hedges global uncertainty only at higher return quantiles
+  and shorter investment horizons, a relationship invisible to standard mean-based
+  regression.
+the_trick: Decompose Bitcoin returns into frequency-specific components via MODWT
+  wavelets, then apply quantile-on-quantile regressions that let each quantile of
+  global uncertainty affect each quantile of Bitcoin returns independently at every
+  frequency. This three-layer pipeline—wavelet decomposition, quantile regression,
+  and QQ regression—captures the full conditional dependence structure that mean-based
+  OLS collapses into a single misleading coefficient.
+counterfactual: Without the wavelet-plus-QQ pipeline, OLS alone yields a uniformly
+  negative coefficient, leading to the conclusion that Bitcoin never hedges uncertainty
+  and missing the hedging effect entirely at upper quantiles and short horizons.
 enabling_conditions:
-- Daily Bitcoin returns and VIX data from 14 developed and developing markets spanning March 2011 to October
-  2016
-- MODWT chosen over DWT because it works for any sample size and uses zero-phase filters that align features
-  with the original series
-- Gaussian kernel bandwidth selection for local QQ estimation following Sim and Zhou (2015)
-- First principal component of 14 standardized VIXs provides a single global uncertainty measure (WVIX)
+- Daily Bitcoin returns and VIX data from 14 developed and developing markets spanning
+  March 2011 to October 2016
+- MODWT chosen over DWT because it works for any sample size and uses zero-phase filters
+  that align features with the original series
+- Gaussian kernel bandwidth selection for local QQ estimation following Sim and Zhou
+  (2015)
+- First principal component of 14 standardized VIXs provides a single global uncertainty
+  measure (WVIX)
 problem_structure:
-  objects: Daily log-return series of Bitcoin, a global uncertainty index (WVIX) constructed as the first
-    principal component of 14 standardized national VIXs, and their wavelet-decomposed frequency components
-    (D1–D6 detail coefficients and S6 smooth).
-  unknown: The quantile-specific, frequency-specific conditional dependence function β_τ(WVIX_t) mapping
-    each quantile of global uncertainty to each quantile of Bitcoin returns at every investment horizon.
-  constraints: Both Bitcoin returns and global uncertainty exhibit heavy-tailed, non-normal distributions;
-    the relationship is heterogeneous across quantiles and time scales; MODWT requires zero-phase filters
-    and works for arbitrary sample sizes; kernel bandwidth controls smoothness of QQ surfaces.
-  objective: Identify whether and at which quantiles and frequencies Bitcoin returns provide a positive
-    (hedging) response to increases in global uncertainty, capturing the full joint distributional dependence
-    rather than just the mean effect.
-  regime: Finite-sample daily financial time series (March 2011–October 2016, approximately 2,072 observations)
-    with heavy-tailed distributions; wavelet decomposition spans 2–128 day oscillation periods.
-  invariants: The MODWT decomposition is complete and invertible (detail plus smooth reconstruct the original
-    series); the first principal component of standardized VIXs captures the dominant co-movement in global
-    uncertainty; quantile regression at each τ preserves the conditional quantile property regardless
-    of distributional shape.
+  objects: Daily log-return series of Bitcoin, a global uncertainty index (WVIX) constructed
+    as the first principal component of 14 standardized national VIXs, and their wavelet-decomposed
+    frequency components (D1–D6 detail coefficients and S6 smooth).
+  unknown: The quantile-specific, frequency-specific conditional dependence function
+    β_τ(WVIX_t) mapping each quantile of global uncertainty to each quantile of Bitcoin
+    returns at every investment horizon.
+  constraints: Both Bitcoin returns and global uncertainty exhibit heavy-tailed, non-normal
+    distributions; the relationship is heterogeneous across quantiles and time scales;
+    MODWT requires zero-phase filters and works for arbitrary sample sizes; kernel
+    bandwidth controls smoothness of QQ surfaces.
+  objective: Identify whether and at which quantiles and frequencies Bitcoin returns
+    provide a positive (hedging) response to increases in global uncertainty, capturing
+    the full joint distributional dependence rather than just the mean effect.
+  regime: Finite-sample daily financial time series (March 2011–October 2016, approximately
+    2,072 observations) with heavy-tailed distributions; wavelet decomposition spans
+    2–128 day oscillation periods.
+  invariants: The MODWT decomposition is complete and invertible (detail plus smooth
+    reconstruct the original series); the first principal component of standardized
+    VIXs captures the dominant co-movement in global uncertainty; quantile regression
+    at each τ preserves the conditional quantile property regardless of distributional
+    shape.
 failed_attempts:
 - approach: Standard OLS regression of Bitcoin returns on global uncertainty
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: OLS collapses the rich, distribution-dependent relationship into a single mean-based
-    coefficient, which is systematically biased toward the center of the heavy-tailed distributions and
-    masks tail behavior entirely.
+  why_it_failed: OLS collapses the rich, distribution-dependent relationship into
+    a single mean-based coefficient, which is systematically biased toward the center
+    of the heavy-tailed distributions and masks tail behavior entirely.
   span: s:010
 - approach: Prior studies examining Bitcoin's relationship with the US VIX only
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior work focused exclusively on the US VIX rather than a global composite uncertainty
-    measure, leaving the question of whether Bitcoin hedges global uncertainty untested.
+  why_it_failed: Prior work focused exclusively on the US VIX rather than a global
+    composite uncertainty measure, leaving the question of whether Bitcoin hedges
+    global uncertainty untested.
   span: s:005
 - approach: Mean-based analysis without frequency decomposition of Bitcoin returns
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Without separating Bitcoin returns into distinct investment horizons, the hedging relationship
-    could differ between short-term speculative moves and long-term trends, but no study had isolated
-    frequency-specific effects.
+  why_it_failed: Without separating Bitcoin returns into distinct investment horizons,
+    the hedging relationship could differ between short-term speculative moves and
+    long-term trends, but no study had isolated frequency-specific effects.
   span: s:004
 operator_interface:
   requires:
   - A bivariate signal pair exhibiting heavy-tailed, non-normal marginal distributions
-  - A time series amenable to maximal-overlap wavelet decomposition (any sample size, zero-phase filters)
-  - Sufficient sample size to support kernel-weighted local estimation at every quantile pair
+  - A time series amenable to maximal-overlap wavelet decomposition (any sample size,
+    zero-phase filters)
+  - Sufficient sample size to support kernel-weighted local estimation at every quantile
+    pair
   produces:
-  - A full conditional dependence surface mapping each quantile of the explanatory variable to each quantile
-    of the response variable at every frequency scale
-  - Frequency-resolved quantile-regression coefficient profiles revealing scale-dependent sign reversals
+  - A full conditional dependence surface mapping each quantile of the explanatory
+    variable to each quantile of the response variable at every frequency scale
+  - Frequency-resolved quantile-regression coefficient profiles revealing scale-dependent
+    sign reversals
   conflicts_with:
-  - When the relationship is truly mean-homogeneous across all quantiles and frequencies, the added layers
-    introduce variance without informational gain
-  - When kernel bandwidth is misspecified, the QQ surface becomes over-smoothed or noisy, obscuring genuine
-    tail dependence
+  - When the relationship is truly mean-homogeneous across all quantiles and frequencies,
+    the added layers introduce variance without informational gain
+  - When kernel bandwidth is misspecified, the QQ surface becomes over-smoothed or
+    noisy, obscuring genuine tail dependence
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a bivariate signal into orthogonal frequency bands via maximal-overlap wavelet
-    transform, then at each band estimate the full conditional dependence structure by regressing each
-    quantile of the response on each quantile of the predictor via kernel-weighted local quantile regression,
-    producing a multi-scale quantile-on-quantile dependence surface.
+  abstract_form: 'Decompose a bivariate signal into orthogonal frequency bands via
+    maximal-overlap wavelet transform, then at each band estimate the full conditional
+    dependence structure by regressing each quantile of the response on each quantile
+    of the predictor via kernel-weighted local quantile regression, producing a multi-scale
+    quantile-on-quantile dependence surface.
 
     '
-  before_state: 'A bivariate time-series pair with heavy-tailed, non-normal marginals whose relationship
-    may vary in sign and magnitude across different regions of the joint distribution and across different
-    temporal scales, but which is observed only as a single aggregate series.
+  before_state: 'A bivariate time-series pair with heavy-tailed, non-normal marginals
+    whose relationship may vary in sign and magnitude across different regions of
+    the joint distribution and across different temporal scales, but which is observed
+    only as a single aggregate series.
 
     '
-  obstacle: 'A mean-only linear estimator collapses a heterogeneous, distribution-dependent, scale-dependent
-    relationship into a single coefficient, systematically masking sign reversals and tail-specific effects
-    that exist at particular quantile-frequency combinations.
+  obstacle: 'A mean-only linear estimator collapses a heterogeneous, distribution-dependent,
+    scale-dependent relationship into a single coefficient, systematically masking
+    sign reversals and tail-specific effects that exist at particular quantile-frequency
+    combinations.
 
     '
-  transformation: '(1) Apply MODWT to decompose the response into detail coefficients at multiple frequency
-    bands plus a long-term smooth component. (2) At each frequency band, run quantile regression of the
-    response quantile on the predictor. (3) Replace the single-quantile QR with a QQ regression that models
-    each quantile of the response as a function of each quantile of the predictor, using a Gaussian kernel
-    to weight local observations around each predictor quantile, yielding a 3D dependence surface per
-    frequency band.
+  transformation: '(1) Apply MODWT to decompose the response into detail coefficients
+    at multiple frequency bands plus a long-term smooth component. (2) At each frequency
+    band, run quantile regression of the response quantile on the predictor. (3) Replace
+    the single-quantile QR with a QQ regression that models each quantile of the response
+    as a function of each quantile of the predictor, using a Gaussian kernel to weight
+    local observations around each predictor quantile, yielding a 3D dependence surface
+    per frequency band.
 
     '
-  invariant_exploited: 'Orthogonality of the MODWT frequency decomposition ensures that each detail/smooth
-    component captures a disjoint band of the signal''s variance, so quantile-regression coefficients
-    at each band are not confounded by contributions from other bands; the Gaussian kernel''s locality
-    ensures that the QQ estimate at each (τ, θ) pair reflects only observations near the target quantile,
-    isolating local dependence structure from global distributional shape.
+  invariant_exploited: 'Orthogonality of the MODWT frequency decomposition ensures
+    that each detail/smooth component captures a disjoint band of the signal''s variance,
+    so quantile-regression coefficients at each band are not confounded by contributions
+    from other bands; the Gaussian kernel''s locality ensures that the QQ estimate
+    at each (τ, θ) pair reflects only observations near the target quantile, isolating
+    local dependence structure from global distributional shape.
 
     '
-  cost_paid: 'MODWT decomposition into K bands multiplies the number of regressions by K; the QQ regression
-    at each band requires estimating a two-dimensional grid of local coefficients (|τ| × |θ| cells), each
-    fitted by kernel-weighted quantile regression, inflating computational cost to O(K × |τ| × |θ| × n)
-    and introducing sensitivity to kernel bandwidth choice; the heavy-tailed marginals that motivate the
-    method also mean that extreme quantiles have fewer effective observations, increasing estimator variance
-    in the tails.
+  cost_paid: 'MODWT decomposition into K bands multiplies the number of regressions
+    by K; the QQ regression at each band requires estimating a two-dimensional grid
+    of local coefficients (|τ| × |θ| cells), each fitted by kernel-weighted quantile
+    regression, inflating computational cost to O(K × |τ| × |θ| × n) and introducing
+    sensitivity to kernel bandwidth choice; the heavy-tailed marginals that motivate
+    the method also mean that extreme quantiles have fewer effective observations,
+    increasing estimator variance in the tails.
 
     '
   preconditions:
-  - The response time series must be decomposable into approximately orthogonal frequency bands (satisfying
-    MODWT admissibility)
-  - Both variables must exhibit sufficient variation across quantiles (non-degenerate marginals) for the
-    QQ surface to be informative
-  - Sample size must be large enough relative to the number of quantile pairs and frequency bands to support
-    stable kernel-weighted local estimation
+  - The response time series must be decomposable into approximately orthogonal frequency
+    bands (satisfying MODWT admissibility)
+  - Both variables must exhibit sufficient variation across quantiles (non-degenerate
+    marginals) for the QQ surface to be informative
+  - Sample size must be large enough relative to the number of quantile pairs and
+    frequency bands to support stable kernel-weighted local estimation
   failure_modes:
-  - When the true relationship is homogeneous across quantiles and frequencies, the multiscale-QQ pipeline
-    adds noise without signal, and simpler mean-based methods suffice
-  - Kernel bandwidth misspecification causes over-smoothing (erasing genuine tail dependence) or under-smoothing
-    (producing noisy, unstable QQ surfaces)
-  - Structural breaks in the time series invalidate the stationarity assumption underlying wavelet decomposition,
-    producing spurious frequency-band coefficients
-  - At extreme quantiles with sparse effective observations, the local kernel-weighted estimator becomes
-    unstable and confidence intervals widen beyond usefulness
+  - When the true relationship is homogeneous across quantiles and frequencies, the
+    multiscale-QQ pipeline adds noise without signal, and simpler mean-based methods
+    suffice
+  - Kernel bandwidth misspecification causes over-smoothing (erasing genuine tail
+    dependence) or under-smoothing (producing noisy, unstable QQ surfaces)
+  - Structural breaks in the time series invalidate the stationarity assumption underlying
+    wavelet decomposition, producing spurious frequency-band coefficients
+  - At extreme quantiles with sparse effective observations, the local kernel-weighted
+    estimator becomes unstable and confidence intervals widen beyond usefulness
 sources:
 - id: W2740288336
-  title: Does Bitcoin hedge global uncertainty? Evidence from wavelet-based quantile-in-quantile regressions
+  title: Does Bitcoin hedge global uncertainty? Evidence from wavelet-based quantile-in-quantile
+    regressions
   url: https://doi.org/10.1016/j.frl.2017.02.009
 solves:
 - P-does-bitcoin-hedge-global-uncertainty-evidence-from-wave
@@ -184,6 +205,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

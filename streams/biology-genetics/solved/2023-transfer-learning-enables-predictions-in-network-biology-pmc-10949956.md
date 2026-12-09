@@ -12,154 +12,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8854908faed55aaee0c4aff8f9734a0293e8edf6adaf92716a1322628e235bd2
-one_sentence_insight: Pretraining a transformer on 30 million unlabeled single-cell transcriptomes with
-  a masked gene-prediction objective enables accurate, context-specific network biology predictions from
-  as few as 884 labeled cells.
-the_trick: Convert each cell's transcriptome into a rank value encoding where genes are ranked by expression
-  within that cell after normalization by their corpus-wide nonzero median, then pretrain a six-layer
-  transformer with 15% masked-gene prediction so the model learns which genes are most important to attend
-  to in each cell state without any labels. This rank encoding is robust to technical artifacts (sequencing
-  platform, preservation method, patient variability) and naturally elevates context-distinguishing genes
-  like transcription factors while deprioritizing housekeeping genes.
-counterfactual: Without large-scale self-supervised pretraining, each downstream task would require training
-  a new model from scratch on limited task-specific data, yielding near-random predictions because supervised
-  methods cannot exploit generalizable knowledge from diverse unlabeled datasets. Dosage sensitivity prediction
-  would collapse from AUC 0.91 to near-chance with only 10,000 fine-tuning cells, and network centrality
+one_sentence_insight: Pretraining a transformer on 30 million unlabeled single-cell
+  transcriptomes with a masked gene-prediction objective enables accurate, context-specific
+  network biology predictions from as few as 884 labeled cells.
+the_trick: Convert each cell's transcriptome into a rank value encoding where genes
+  are ranked by expression within that cell after normalization by their corpus-wide
+  nonzero median, then pretrain a six-layer transformer with 15% masked-gene prediction
+  so the model learns which genes are most important to attend to in each cell state
+  without any labels. This rank encoding is robust to technical artifacts (sequencing
+  platform, preservation method, patient variability) and naturally elevates context-distinguishing
+  genes like transcription factors while deprioritizing housekeeping genes.
+counterfactual: Without large-scale self-supervised pretraining, each downstream task
+  would require training a new model from scratch on limited task-specific data, yielding
+  near-random predictions because supervised methods cannot exploit generalizable
+  knowledge from diverse unlabeled datasets. Dosage sensitivity prediction would collapse
+  from AUC 0.91 to near-chance with only 10,000 fine-tuning cells, and network centrality
   prediction would fail entirely at the 884-cell scale.
 enabling_conditions:
-- Large-scale unlabeled single-cell transcriptome corpus (29.9 million cells from 561 datasets) available
-  for self-supervised pretraining
-- Rank value encoding that normalizes gene expression by corpus-wide nonzero median, making representations
-  robust to technical batch effects and sequencing artifacts
-- Transformer architecture with self-attention that captures context-dependent gene-gene interactions
-  rather than treating each gene independently
-- Masked learning objective (15% masking) that forces the model to infer gene importance from surrounding
-  gene context without labels
-- Sufficient corpus diversity across cell types, tissues, and conditions so that pretraining captures
-  broadly generalizable network dynamics
+- Large-scale unlabeled single-cell transcriptome corpus (29.9 million cells from
+  561 datasets) available for self-supervised pretraining
+- Rank value encoding that normalizes gene expression by corpus-wide nonzero median,
+  making representations robust to technical batch effects and sequencing artifacts
+- Transformer architecture with self-attention that captures context-dependent gene-gene
+  interactions rather than treating each gene independently
+- Masked learning objective (15% masking) that forces the model to infer gene importance
+  from surrounding gene context without labels
+- Sufficient corpus diversity across cell types, tissues, and conditions so that pretraining
+  captures broadly generalizable network dynamics
 problem_structure:
-  objects: Single-cell transcriptomes represented as rank value encodings over a vocabulary of ~25,424
-    protein-coding or miRNA genes, where each cell is a sequence of genes ranked by corpus-normalized
-    expression within that cell.
-  unknown: Context-specific gene regulatory relationships—dosage sensitivity, bivalent chromatin state,
-    network centrality, therapeutic target effects—conditioned on cell type, developmental stage, and
-    disease state.
-  constraints: Task-specific labeled data is extremely scarce (hundreds to tens of thousands of cells);
-    absolute transcript counts are confounded by technical artifacts (sequencing platform, preservation
-    method, patient variability); predictions must be context-dependent rather than averaged across cell
-    types.
-  objective: Maximize predictive accuracy (AUC) for diverse downstream network biology tasks using minimal
-    fine-tuning data, while remaining robust to batch effects and technical noise.
-  regime: Low-sample, high-dimensional regime where the number of task-specific labeled cells (10^2–10^4)
-    is orders of magnitude smaller than the number of genes (~25,000) and the pretraining corpus (10^7).
-  invariants: Relative gene ranking within a cell after corpus-wide normalization is invariant to sequencing
-    depth and platform-specific scaling; the hierarchical structure of gene regulatory networks (transcription
-    factors attending to downstream targets) is preserved across cell types and conditions.
+  objects: Single-cell transcriptomes represented as rank value encodings over a vocabulary
+    of ~25,424 protein-coding or miRNA genes, where each cell is a sequence of genes
+    ranked by corpus-normalized expression within that cell.
+  unknown: Context-specific gene regulatory relationships—dosage sensitivity, bivalent
+    chromatin state, network centrality, therapeutic target effects—conditioned on
+    cell type, developmental stage, and disease state.
+  constraints: Task-specific labeled data is extremely scarce (hundreds to tens of
+    thousands of cells); absolute transcript counts are confounded by technical artifacts
+    (sequencing platform, preservation method, patient variability); predictions must
+    be context-dependent rather than averaged across cell types.
+  objective: Maximize predictive accuracy (AUC) for diverse downstream network biology
+    tasks using minimal fine-tuning data, while remaining robust to batch effects
+    and technical noise.
+  regime: Low-sample, high-dimensional regime where the number of task-specific labeled
+    cells (10^2–10^4) is orders of magnitude smaller than the number of genes (~25,000)
+    and the pretraining corpus (10^7).
+  invariants: Relative gene ranking within a cell after corpus-wide normalization
+    is invariant to sequencing depth and platform-specific scaling; the hierarchical
+    structure of gene regulatory networks (transcription factors attending to downstream
+    targets) is preserved across cell types and conditions.
 failed_attempts:
-- approach: Supervised per-task model training from scratch (XGBoost, standard deep neural networks)
+- approach: Supervised per-task model training from scratch (XGBoost, standard deep
+    neural networks)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Each model was trained independently per tissue or task without leveraging the large
-    amounts of unlabeled transcriptomic data available broadly, so performance degraded sharply when task-specific
-    labeled data was scarce.
+  why_it_failed: Each model was trained independently per tissue or task without leveraging
+    the large amounts of unlabeled transcriptomic data available broadly, so performance
+    degraded sharply when task-specific labeled data was scarce.
   span: s:005
 - approach: Models using absolute transcript counts as input features
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Absolute transcript counts are vulnerable to technical artifacts including sequencing
-    platform differences, preservation method variation, and patient-specific biases that systematically
-    distort expression values, making cross-dataset integration unreliable and confounding true biological
-    signal.
+  why_it_failed: Absolute transcript counts are vulnerable to technical artifacts
+    including sequencing platform differences, preservation method variation, and
+    patient-specific biases that systematically distort expression values, making
+    cross-dataset integration unreliable and confounding true biological signal.
   span: s:009
 - approach: Retraining a new model from scratch for each downstream task
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior approaches necessitated retraining for each task, failing to exploit generalizable
-    knowledge from diverse datasets, which caused a fundamental breakdown in the low-data regime where
-    task-specific samples are insufficient to train expressive models from scratch.
+  why_it_failed: Prior approaches necessitated retraining for each task, failing to
+    exploit generalizable knowledge from diverse datasets, which caused a fundamental
+    breakdown in the low-data regime where task-specific samples are insufficient
+    to train expressive models from scratch.
   span: s:013
 operator_interface:
   requires:
-  - A large unlabeled corpus of high-dimensional compositional observations (e.g., per-entity expression
-    profiles) from diverse contexts
-  - A nonparametric within-entity ranking scheme that normalizes each entity's features by corpus-wide
-    reference statistics, yielding a token sequence robust to technical batch artifacts
-  - A masked self-supervised pretraining objective on the token sequence (predict masked positions from
-    unmasked context)
+  - A large unlabeled corpus of high-dimensional compositional observations (e.g.,
+    per-entity expression profiles) from diverse contexts
+  - A nonparametric within-entity ranking scheme that normalizes each entity's features
+    by corpus-wide reference statistics, yielding a token sequence robust to technical
+    batch artifacts
+  - A masked self-supervised pretraining objective on the token sequence (predict
+    masked positions from unmasked context)
   - Sufficient corpus diversity to cover the downstream task's context distribution
   produces:
-  - Context-aware embeddings of each entity that encode its functional role within the observed system,
-    robust to platform/patient-level nuisance variation
-  - A fine-tunable model that achieves high predictive accuracy on diverse downstream tasks with orders-of-magnitude
-    fewer task-specific labels than training from scratch
-  - In silico perturbation capability (deletion of any entity and measurement of embedding shift) without
-    physical experimentation
+  - Context-aware embeddings of each entity that encode its functional role within
+    the observed system, robust to platform/patient-level nuisance variation
+  - A fine-tunable model that achieves high predictive accuracy on diverse downstream
+    tasks with orders-of-magnitude fewer task-specific labels than training from scratch
+  - In silico perturbation capability (deletion of any entity and measurement of embedding
+    shift) without physical experimentation
   conflicts_with:
-  - Downstream tasks whose target context is severely underrepresented in the pretraining corpus (performance
-    degrades)
-  - Tasks requiring precise absolute quantitative measurements rather than relative ranking (rank encoding
-    discards magnitude information)
-  - Systems where the relevant signal is in inter-entity correlations rather than intra-entity composition
-    (the rank encoding is per-entity, not cross-entity)
+  - Downstream tasks whose target context is severely underrepresented in the pretraining
+    corpus (performance degrades)
+  - Tasks requiring precise absolute quantitative measurements rather than relative
+    ranking (rank encoding discards magnitude information)
+  - Systems where the relevant signal is in inter-entity correlations rather than
+    intra-entity composition (the rank encoding is per-entity, not cross-entity)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Pretrain a context-aware sequence model on a large unlabeled corpus via a masked self-supervised
-    objective over nonparametrically rank-encoded tokens, then fine-tune the pretrained model on diverse
-    downstream tasks with minimal task-specific labels, reducing many distinct prediction problems to
-    a single shared representation-learning interface.
+  abstract_form: 'Pretrain a context-aware sequence model on a large unlabeled corpus
+    via a masked self-supervised objective over nonparametrically rank-encoded tokens,
+    then fine-tune the pretrained model on diverse downstream tasks with minimal task-specific
+    labels, reducing many distinct prediction problems to a single shared representation-learning
+    interface.
 
     '
-  before_state: 'A collection of high-dimensional compositional observations (each entity described by
-    a vector of feature values) from many contexts, with no labels for any downstream task; each downstream
-    task has its own limited labeled dataset, and training a separate model per task from scratch yields
-    near-random performance due to data scarcity.
+  before_state: 'A collection of high-dimensional compositional observations (each
+    entity described by a vector of feature values) from many contexts, with no labels
+    for any downstream task; each downstream task has its own limited labeled dataset,
+    and training a separate model per task from scratch yields near-random performance
+    due to data scarcity.
 
     '
-  obstacle: 'Each downstream task requires a model trained from scratch on limited task-specific data,
-    and absolute feature values are confounded by systematic technical artifacts (platform, preservation,
-    batch) that prevent reliable cross-dataset transfer; no single model generalizes across tasks without
-    exploiting the shared structure in the unlabeled corpus.
+  obstacle: 'Each downstream task requires a model trained from scratch on limited
+    task-specific data, and absolute feature values are confounded by systematic technical
+    artifacts (platform, preservation, batch) that prevent reliable cross-dataset
+    transfer; no single model generalizes across tasks without exploiting the shared
+    structure in the unlabeled corpus.
 
     '
-  transformation: '(1) Normalize each entity''s feature values by corpus-wide reference statistics (nonzero
-    median per feature), then rank features within each entity to produce a nonparametric token sequence
-    invariant to monotonic per-feature scaling. (2) Pretrain a transformer on this token sequence using
-    a masked-language-modeling objective (mask a fraction of tokens, predict them from unmasked context),
-    learning context-aware embeddings without any task labels. (3) Fine-tune the pretrained model on each
-    downstream task using only the small task-specific labeled dataset, leveraging the shared representation.
+  transformation: '(1) Normalize each entity''s feature values by corpus-wide reference
+    statistics (nonzero median per feature), then rank features within each entity
+    to produce a nonparametric token sequence invariant to monotonic per-feature scaling.
+    (2) Pretrain a transformer on this token sequence using a masked-language-modeling
+    objective (mask a fraction of tokens, predict them from unmasked context), learning
+    context-aware embeddings without any task labels. (3) Fine-tune the pretrained
+    model on each downstream task using only the small task-specific labeled dataset,
+    leveraging the shared representation.
 
     '
-  invariant_exploited: 'The relative rank ordering of features within each entity is invariant to monotonic
-    transformations of absolute feature values (e.g., sequencing depth, platform-specific scaling), so
-    the rank encoding is robust to technical nuisance variation while preserving biologically meaningful
-    relative importance; additionally, the masked self-supervised objective exploits the compositional
-    structure of the system—knowing which features are present/absent at high rank constrains predictions
-    about masked features.
+  invariant_exploited: 'The relative rank ordering of features within each entity
+    is invariant to monotonic transformations of absolute feature values (e.g., sequencing
+    depth, platform-specific scaling), so the rank encoding is robust to technical
+    nuisance variation while preserving biologically meaningful relative importance;
+    additionally, the masked self-supervised objective exploits the compositional
+    structure of the system—knowing which features are present/absent at high rank
+    constrains predictions about masked features.
 
     '
-  cost_paid: '(1) Massive pretraining compute (29.9M entities, 6-layer transformer, 256-dim embeddings,
-    3 epochs). (2) Information loss from discarding absolute magnitudes in favor of ranks—precise quantitative
-    relationships are not fully captured. (3) Dependence on corpus diversity: underrepresented contexts
-    in the pretraining corpus yield degraded downstream performance. (4) Fine-tuning still requires a
-    small but nonzero labeled dataset per task (hundreds to tens of thousands of examples).
+  cost_paid: '(1) Massive pretraining compute (29.9M entities, 6-layer transformer,
+    256-dim embeddings, 3 epochs). (2) Information loss from discarding absolute magnitudes
+    in favor of ranks—precise quantitative relationships are not fully captured. (3)
+    Dependence on corpus diversity: underrepresented contexts in the pretraining corpus
+    yield degraded downstream performance. (4) Fine-tuning still requires a small
+    but nonzero labeled dataset per task (hundreds to tens of thousands of examples).
 
     '
   preconditions:
-  - A sufficiently large and diverse unlabeled corpus of compositional observations spanning the contexts
-    relevant to downstream tasks
-  - Features that are meaningfully comparable across entities within a corpus (e.g., same gene vocabulary)
-  - A downstream task whose target signal is encoded in the relative composition/ranking of features rather
-    than in absolute quantitative values alone
-  - A transformer-capable architecture with sufficient capacity to learn context-dependent attention patterns
+  - A sufficiently large and diverse unlabeled corpus of compositional observations
+    spanning the contexts relevant to downstream tasks
+  - Features that are meaningfully comparable across entities within a corpus (e.g.,
+    same gene vocabulary)
+  - A downstream task whose target signal is encoded in the relative composition/ranking
+    of features rather than in absolute quantitative values alone
+  - A transformer-capable architecture with sufficient capacity to learn context-dependent
+    attention patterns
   failure_modes:
-  - Downstream task context is severely underrepresented in the pretraining corpus, causing the learned
-    embeddings to be poorly calibrated for that context
-  - Task requires precise absolute quantitative predictions (e.g., exact expression fold-changes) that
-    rank encoding cannot recover
-  - Corpus is too small or too homogeneous, so the self-supervised objective cannot learn generalizable
-    context-aware representations
-  - Feature vocabulary mismatch between pretraining corpus and downstream task (e.g., different measurement
-    platforms with non-overlapping feature sets)
+  - Downstream task context is severely underrepresented in the pretraining corpus,
+    causing the learned embeddings to be poorly calibrated for that context
+  - Task requires precise absolute quantitative predictions (e.g., exact expression
+    fold-changes) that rank encoding cannot recover
+  - Corpus is too small or too homogeneous, so the self-supervised objective cannot
+    learn generalizable context-aware representations
+  - Feature vocabulary mismatch between pretraining corpus and downstream task (e.g.,
+    different measurement platforms with non-overlapping feature sets)
 sources:
 - id: PMC-10949956
   title: Transfer learning enables predictions in network biology
@@ -205,6 +222,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

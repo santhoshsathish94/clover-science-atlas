@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1307.6557
 kind: solved_problem
-title: Cosmogenic nuclide enhancement via deposition from long-period comets as a test of the Younger
-  Dryas impact hypothesis
+title: Cosmogenic nuclide enhancement via deposition from long-period comets as a
+  test of the Younger Dryas impact hypothesis
 year: 2013
 streams:
 - earth-climate
@@ -13,143 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 7da735398cf4f778bba856f4075833a6d999634d4dee7b347c584dc2bfc9aa87
-one_sentence_insight: Long-period comets accumulate cosmogenic nuclides at 3–5 orders of magnitude above
-  terrestrial rates while dwelling outside the heliosphere, and their distinctive ²⁶Al/¹⁰Be ratio (~0.6
-  vs. atmospheric ~1.89×10⁻³) provides an impact fingerprint immune to solar.
-the_trick: 'The authors exploit the fact that cometary material spends eons beyond the heliopause, where
-  unshielded cosmic ray flux is 3–5 orders of magnitude higher than at Earth''s surface, building up a
-  large inventory of ¹⁴C, ¹⁰Be, and ²⁶Al. The critical mechanism is the ²⁶Al/¹⁰Be ratio: because ²⁶Al
-  is produced primarily from silicon spallation—abundant on comets but shielded by Earth''s atmosphere—cometary
-  ²⁶Al/¹⁰Be (~0.6) is roughly 300× the atmospheric mean (~1.89×10⁻³), creating a ratio-based diagnostic
-  that geomagnetic reversals and solar proton events cannot mimic since those processes affect all nuclide
-  production uniformly.'
-counterfactual: Without accounting for pre-impact cosmic ray exposure in interstellar space, one would
-  underestimate cometary nuclide loads by orders of magnitude and miss the diagnostic ²⁶Al/¹⁰Be ratio
-  entirely, since terrestrial ²⁶Al production is suppressed by atmospheric shielding of silicon targets.
-  Relying on ¹⁴C alone leaves the impact hypothesis indistinguishable from geomagnetic or solar explanations.
+one_sentence_insight: Long-period comets accumulate cosmogenic nuclides at 3–5 orders
+  of magnitude above terrestrial rates while dwelling outside the heliosphere, and
+  their distinctive ²⁶Al/¹⁰Be ratio (~0.6 vs. atmospheric ~1.89×10⁻³) provides an
+  impact fingerprint immune to solar.
+the_trick: 'The authors exploit the fact that cometary material spends eons beyond
+  the heliopause, where unshielded cosmic ray flux is 3–5 orders of magnitude higher
+  than at Earth''s surface, building up a large inventory of ¹⁴C, ¹⁰Be, and ²⁶Al.
+  The critical mechanism is the ²⁶Al/¹⁰Be ratio: because ²⁶Al is produced primarily
+  from silicon spallation—abundant on comets but shielded by Earth''s atmosphere—cometary
+  ²⁶Al/¹⁰Be (~0.6) is roughly 300× the atmospheric mean (~1.89×10⁻³), creating a ratio-based
+  diagnostic that geomagnetic reversals and solar proton events cannot mimic since
+  those processes affect all nuclide production uniformly.'
+counterfactual: Without accounting for pre-impact cosmic ray exposure in interstellar
+  space, one would underestimate cometary nuclide loads by orders of magnitude and
+  miss the diagnostic ²⁶Al/¹⁰Be ratio entirely, since terrestrial ²⁶Al production
+  is suppressed by atmospheric shielding of silicon targets. Relying on ¹⁴C alone
+  leaves the impact hypothesis indistinguishable from geomagnetic or solar explanations.
 enabling_conditions:
-- Long-period comets spend the vast majority of their lifetime beyond the heliopause, exposed to unshielded
-  interstellar cosmic ray flux 3–5 orders of magnitude above terrestrial levels.
-- Silicon is abundant on cometary surfaces but shielded by Earth's atmosphere, creating a uniquely elevated
-  ²⁶Al/¹⁰Be ratio in cometary material (~0.6 vs. ~1.89×10⁻³ atmospheric).
-- MCNPX 2.6 Monte Carlo radiation transport can model particle showers through cometary columns with sufficient
-  depth resolution (20 bins of 1 m) to capture secondary neutron flux attenuation.
-- Steady-state nuclide balance (production rate equals decay rate) is valid because cometary exposure
-  timescales far exceed the relevant decay half-lives for ¹⁴C, ¹⁰Be, and ²⁶Al.
+- Long-period comets spend the vast majority of their lifetime beyond the heliopause,
+  exposed to unshielded interstellar cosmic ray flux 3–5 orders of magnitude above
+  terrestrial levels.
+- Silicon is abundant on cometary surfaces but shielded by Earth's atmosphere, creating
+  a uniquely elevated ²⁶Al/¹⁰Be ratio in cometary material (~0.6 vs. ~1.89×10⁻³ atmospheric).
+- MCNPX 2.6 Monte Carlo radiation transport can model particle showers through cometary
+  columns with sufficient depth resolution (20 bins of 1 m) to capture secondary neutron
+  flux attenuation.
+- Steady-state nuclide balance (production rate equals decay rate) is valid because
+  cometary exposure timescales far exceed the relevant decay half-lives for ¹⁴C, ¹⁰Be,
+  and ²⁶Al.
 problem_structure:
-  objects: Spherical cometary bodies (mass 10⁷–10¹⁶ kg, density 0.3–0.6 g/cm³) composed of nitrogen, oxygen,
-    and silicon targets; interstellar cosmic ray spectrum (10 MeV–1 GeV); cosmogenic nuclides ¹⁴C, ¹⁰Be,
-    ²⁶Al as steady-state inventories; Earth's atmospheric nuclide reservoir for ratio comparison.
-  unknown: Steady-state masses of ¹⁴C, ¹⁰Be, and ²⁶Al as functions of comet mass; the resulting ²⁶Al/¹⁰Be
-    ratio in cometary material; the fraction of atmospheric ¹⁴C deposited upon impact for comets in the
-    4×10¹²–5×10¹³ kg range.
-  constraints: Cosmic ray flux beyond the heliopause is 3–5 orders of magnitude above terrestrial; secondary
-    neutron flux drops to negligible levels beyond ~20 m depth in cometary ice; silicon targets for ²⁶Al
-    are shielded by Earth's atmosphere but unshielded on comets; nuclide production scales with surface
-    area (M^(2/3) for spheres), not volume.
-  objective: Determine whether a long-period cometary impactor of the proposed Younger Dryas mass range
-    could produce the observed ~5% ¹⁴C spike, and whether the ²⁶Al/¹⁰Be ratio provides a discriminating
-    fingerprint immune to geomagnetic and solar confounders.
-  regime: Interstellar cosmic ray exposure regime (unshielded, 10 MeV–1 GeV proton spectrum) over exposure
-    timescales >> 717 kyr (²⁶Al half-life), with cometary masses spanning 10⁷–10¹⁶ kg and impactor masses
-    of 4×10¹²–5×10¹³ kg relevant to the Younger Dryas event.
-  invariants: The ²⁶Al/¹⁰Be production ratio in cometary material is invariant to geomagnetic field strength
-    and solar activity because both nuclides are produced by the same cosmic ray spectrum; nuclide mass
-    scales as M^(2/3) (surface area) for spherical comets; steady-state balance holds when exposure time
-    >> decay half-life for each isotope.
+  objects: Spherical cometary bodies (mass 10⁷–10¹⁶ kg, density 0.3–0.6 g/cm³) composed
+    of nitrogen, oxygen, and silicon targets; interstellar cosmic ray spectrum (10
+    MeV–1 GeV); cosmogenic nuclides ¹⁴C, ¹⁰Be, ²⁶Al as steady-state inventories; Earth's
+    atmospheric nuclide reservoir for ratio comparison.
+  unknown: Steady-state masses of ¹⁴C, ¹⁰Be, and ²⁶Al as functions of comet mass;
+    the resulting ²⁶Al/¹⁰Be ratio in cometary material; the fraction of atmospheric
+    ¹⁴C deposited upon impact for comets in the 4×10¹²–5×10¹³ kg range.
+  constraints: Cosmic ray flux beyond the heliopause is 3–5 orders of magnitude above
+    terrestrial; secondary neutron flux drops to negligible levels beyond ~20 m depth
+    in cometary ice; silicon targets for ²⁶Al are shielded by Earth's atmosphere but
+    unshielded on comets; nuclide production scales with surface area (M^(2/3) for
+    spheres), not volume.
+  objective: Determine whether a long-period cometary impactor of the proposed Younger
+    Dryas mass range could produce the observed ~5% ¹⁴C spike, and whether the ²⁶Al/¹⁰Be
+    ratio provides a discriminating fingerprint immune to geomagnetic and solar confounders.
+  regime: Interstellar cosmic ray exposure regime (unshielded, 10 MeV–1 GeV proton
+    spectrum) over exposure timescales >> 717 kyr (²⁶Al half-life), with cometary
+    masses spanning 10⁷–10¹⁶ kg and impactor masses of 4×10¹²–5×10¹³ kg relevant to
+    the Younger Dryas event.
+  invariants: The ²⁶Al/¹⁰Be production ratio in cometary material is invariant to
+    geomagnetic field strength and solar activity because both nuclides are produced
+    by the same cosmic ray spectrum; nuclide mass scales as M^(2/3) (surface area)
+    for spherical comets; steady-state balance holds when exposure time >> decay half-life
+    for each isotope.
 failed_attempts:
 - approach: Crater-based and geological searches for the Younger Dryas impactor
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Airbursts—where the object fragments and explodes thermally in the atmosphere—leave no
-    crater and minimal fragments, making direct geological evidence of the impactor absent or ambiguous.
+  why_it_failed: Airbursts—where the object fragments and explodes thermally in the
+    atmosphere—leave no crater and minimal fragments, making direct geological evidence
+    of the impactor absent or ambiguous.
   span: s:002
 - approach: Using ¹⁴C spike alone as evidence of a cometary impact
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: ¹⁴C increases alone cannot discriminate between an impact origin and alternative causes
-    such as geomagnetic reversals and solar proton events, which can produce similar isotopic excursions.
+  why_it_failed: ¹⁴C increases alone cannot discriminate between an impact origin
+    and alternative causes such as geomagnetic reversals and solar proton events,
+    which can produce similar isotopic excursions.
   span: s:004
 - approach: Absence of computed cosmogenic nuclide inventory for long-period comets
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Nobody had computed the cosmogenic nuclide inventory of long-period comets exposed to
-    interstellar cosmic ray fluxes, making it impossible to predict whether cometary deposition could
-    account for the observed isotopic anomalies.
+  why_it_failed: Nobody had computed the cosmogenic nuclide inventory of long-period
+    comets exposed to interstellar cosmic ray fluxes, making it impossible to predict
+    whether cometary deposition could account for the observed isotopic anomalies.
   span: s:007
 operator_interface:
   requires:
-  - A source body exposed to an elevated-flux environment for a duration long enough to reach steady-state
-    nuclide inventory (production rate equals decay rate for each isotope).
-  - At least two measurable isotopes whose production target elements are unequally available in the source
-    environment versus the detection environment, yielding a ratio that differs by orders of magnitude
-    between source and background.
-  - A known or estimable exposure geometry (e.g., spherical) and composition to compute target-nuclei
-    column densities for spallation cross-section integration.
+  - A source body exposed to an elevated-flux environment for a duration long enough
+    to reach steady-state nuclide inventory (production rate equals decay rate for
+    each isotope).
+  - At least two measurable isotopes whose production target elements are unequally
+    available in the source environment versus the detection environment, yielding
+    a ratio that differs by orders of magnitude between source and background.
+  - A known or estimable exposure geometry (e.g., spherical) and composition to compute
+    target-nuclei column densities for spallation cross-section integration.
   produces:
-  - A ratio-based discriminant (e.g., isotope A / isotope B) that is immune to uniform-flux confounders
-    (geomagnetic, solar, atmospheric shielding) because both numerator and denominator are affected identically
-    by common-mode variations, leaving only the source-specific ratio.
-  - Steady-state nuclide masses scaling as a power law of source body mass (M^(2/3) for surface-exposed
-    spheres), enabling prediction of deposited signal magnitude from independently estimated source-body
-    mass.
+  - A ratio-based discriminant (e.g., isotope A / isotope B) that is immune to uniform-flux
+    confounders (geomagnetic, solar, atmospheric shielding) because both numerator
+    and denominator are affected identically by common-mode variations, leaving only
+    the source-specific ratio.
+  - Steady-state nuclide masses scaling as a power law of source body mass (M^(2/3)
+    for surface-exposed spheres), enabling prediction of deposited signal magnitude
+    from independently estimated source-body mass.
   conflicts_with:
-  - If the source body spends negligible time in the elevated-flux environment, steady-state is never
-    reached and nuclide inventory is dominated by transient production, invalidating the balance equation.
-  - If the detection environment provides the same target elements as the source environment (no shielding
-    asymmetry), the diagnostic ratio collapses to unity and loses discriminating power.
+  - If the source body spends negligible time in the elevated-flux environment, steady-state
+    is never reached and nuclide inventory is dominated by transient production, invalidating
+    the balance equation.
+  - If the detection environment provides the same target elements as the source environment
+    (no shielding asymmetry), the diagnostic ratio collapses to unity and loses discriminating
+    power.
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Construct a ratio of two quantities that share identical sensitivity to a common-mode
-    confounding variable, thereby cancelling the confounder and isolating a source-specific signal that
-    no background process can mimic.
+  abstract_form: 'Construct a ratio of two quantities that share identical sensitivity
+    to a common-mode confounding variable, thereby cancelling the confounder and isolating
+    a source-specific signal that no background process can mimic.
 
     '
-  before_state: 'A measured anomaly (e.g., isotopic spike) that is consistent with multiple distinct causal
-    mechanisms, making attribution ambiguous because all candidate causes produce the same observable
-    signature.
+  before_state: 'A measured anomaly (e.g., isotopic spike) that is consistent with
+    multiple distinct causal mechanisms, making attribution ambiguous because all
+    candidate causes produce the same observable signature.
 
     '
-  obstacle: 'The discriminating information is buried in a nuisance dimension (common-mode flux variation,
-    shielding, geomagnetic modulation) that affects all candidate causes identically, so single-observable
-    analysis cannot separate them.
+  obstacle: 'The discriminating information is buried in a nuisance dimension (common-mode
+    flux variation, shielding, geomagnetic modulation) that affects all candidate
+    causes identically, so single-observable analysis cannot separate them.
 
     '
-  transformation: 'Identify two observables whose production depends on the same nuisance variable but
-    on different target-element abundances that are asymmetrically distributed between source and detection
-    environments; form their ratio, which cancels the nuisance variable and amplifies the source-specific
-    asymmetry by orders of magnitude.
+  transformation: 'Identify two observables whose production depends on the same nuisance
+    variable but on different target-element abundances that are asymmetrically distributed
+    between source and detection environments; form their ratio, which cancels the
+    nuisance variable and amplifies the source-specific asymmetry by orders of magnitude.
 
     '
-  invariant_exploited: 'The ratio of two co-produced quantities is invariant under any multiplicative
-    common-mode perturbation (flux intensity, exposure duration, shielding column density) applied equally
-    to both, provided the target-element abundance asymmetry between source and detection environments
-    is preserved.
+  invariant_exploited: 'The ratio of two co-produced quantities is invariant under
+    any multiplicative common-mode perturbation (flux intensity, exposure duration,
+    shielding column density) applied equally to both, provided the target-element
+    abundance asymmetry between source and detection environments is preserved.
 
     '
-  cost_paid: 'Requires measurement of a rare isotope at high precision, demanding orders-of-magnitude
-    larger sample sizes (e.g., 5–10 kg vs. ~100 kg of material) and Monte Carlo simulation of particle
-    transport through the source body to establish the predicted ratio.
+  cost_paid: 'Requires measurement of a rare isotope at high precision, demanding
+    orders-of-magnitude larger sample sizes (e.g., 5–10 kg vs. ~100 kg of material)
+    and Monte Carlo simulation of particle transport through the source body to establish
+    the predicted ratio.
 
     '
   preconditions:
-  - Two measurable isotopes must exist whose nuclear target elements are unequally abundant in the source
-    environment versus the detection environment.
-  - The source body must have been exposed to the elevated-flux environment long enough for each isotope
-    to reach steady-state (production rate equals decay rate).
-  - The nuisance confounders must act as multiplicative common-mode factors on both isotopes, not as source-specific
-    additive contributions.
+  - Two measurable isotopes must exist whose nuclear target elements are unequally
+    abundant in the source environment versus the detection environment.
+  - The source body must have been exposed to the elevated-flux environment long enough
+    for each isotope to reach steady-state (production rate equals decay rate).
+  - The nuisance confounders must act as multiplicative common-mode factors on both
+    isotopes, not as source-specific additive contributions.
   failure_modes:
-  - If the target-element asymmetry between source and detection environments is small, the diagnostic
-    ratio is only marginally elevated above background and loses discriminating power.
-  - If the source body is non-spherical or has internal shielding heterogeneity, the steady-state scaling
-    law (M^(2/3)) and the predicted ratio shift, requiring geometry-specific recalibration.
-  - If a background process can independently produce the same ratio (e.g., by fractionating the two isotopes),
-    the discriminant is no longer unique to the hypothesized source.
+  - If the target-element asymmetry between source and detection environments is small,
+    the diagnostic ratio is only marginally elevated above background and loses discriminating
+    power.
+  - If the source body is non-spherical or has internal shielding heterogeneity, the
+    steady-state scaling law (M^(2/3)) and the predicted ratio shift, requiring geometry-specific
+    recalibration.
+  - If a background process can independently produce the same ratio (e.g., by fractionating
+    the two isotopes), the discriminant is no longer unique to the hypothesized source.
 sources:
 - id: ARXIV-1307.6557
-  title: Cosmogenic nuclide enhancement via deposition from long-period comets as a test of the Younger
-    Dryas impact hypothesis
+  title: Cosmogenic nuclide enhancement via deposition from long-period comets as
+    a test of the Younger Dryas impact hypothesis
   url: https://arxiv.org/abs/1307.6557
 solves:
 - P-cosmogenic-nuclide-enhancement-via-deposition-from-long-
@@ -192,6 +211,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1802.05192
 kind: solved_problem
-title: Data Driven Charge Transfer Atlas Provides Topological View of Electronic Structure Properties
-  for Arbitrary Proteins Complexes
+title: Data Driven Charge Transfer Atlas Provides Topological View of Electronic Structure
+  Properties for Arbitrary Proteins Complexes
 year: 2018
 streams:
 - chemistry
@@ -13,134 +13,149 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: faaa4d10bc7a64852b0238d33bd7a9e4bf2e6c9c4f4c0ac09ba320b47b084795
-one_sentence_insight: Pre-computing tight-binding charge-transfer couplings for all amino acid side-chain
-  pairs into a geometric look-up atlas replaces millions of quantum-chemistry calculations per protein
-  with a fast nearest-neighbor search.
-the_trick: Build a charge-transfer atlas by clustering 482,555 side-chain conformations from high-resolution
-  PDB structures into representative geometries, then compute bioTB tight-binding couplings for each representative
-  once. For any new protein, match each residue-pair contact to the nearest atlas entry via a relative-error
-  metric and threshold at 0.02 eV to produce a binary network graph whose node degrees reveal charge-transfer
-  hotspots.
-counterfactual: Without the atlas, every novel protein structure would demand millions of tight-binding
-  Hamiltonian evaluations to map its charge-transfer landscape, making proteome-scale analysis computationally
-  infeasible. Without the network abstraction, one would have to solve the full eigenvalue problem HC
-  = EC for each structure to extract charge-transfer topology rather than reading it off node degrees.
+one_sentence_insight: Pre-computing tight-binding charge-transfer couplings for all
+  amino acid side-chain pairs into a geometric look-up atlas replaces millions of
+  quantum-chemistry calculations per protein with a fast nearest-neighbor search.
+the_trick: Build a charge-transfer atlas by clustering 482,555 side-chain conformations
+  from high-resolution PDB structures into representative geometries, then compute
+  bioTB tight-binding couplings for each representative once. For any new protein,
+  match each residue-pair contact to the nearest atlas entry via a relative-error
+  metric and threshold at 0.02 eV to produce a binary network graph whose node degrees
+  reveal charge-transfer hotspots.
+counterfactual: Without the atlas, every novel protein structure would demand millions
+  of tight-binding Hamiltonian evaluations to map its charge-transfer landscape, making
+  proteome-scale analysis computationally infeasible. Without the network abstraction,
+  one would have to solve the full eigenvalue problem HC = EC for each structure to
+  extract charge-transfer topology rather than reading it off node degrees.
 enabling_conditions:
-- High-resolution protein structures (≤ 2.0 Å) available in sufficient quantity to densely sample side-chain
-  pair geometries
-- Charge-transfer couplings are strongly geometry-dependent but cluster into discrete basins under RMSD
-  < 1.5 Å grouping, making a finite atlas representative
-- A 0.02 eV threshold cleanly separates meaningful couplings from background noise (0.01–0.02 eV), enabling
-  a binary graph abstraction
-- bioTB tight-binding method provides a fast, approximate but accurate electronic-structure calculation
-  suitable for pre-computation at atlas scale
+- High-resolution protein structures (≤ 2.0 Å) available in sufficient quantity to
+  densely sample side-chain pair geometries
+- Charge-transfer couplings are strongly geometry-dependent but cluster into discrete
+  basins under RMSD < 1.5 Å grouping, making a finite atlas representative
+- A 0.02 eV threshold cleanly separates meaningful couplings from background noise
+  (0.01–0.02 eV), enabling a binary graph abstraction
+- bioTB tight-binding method provides a fast, approximate but accurate electronic-structure
+  calculation suitable for pre-computation at atlas scale
 problem_structure:
-  objects: Amino acid side-chain pairs (20×20 types) embedded in 3D protein structures, each characterized
-    by geometric coordinates and a tight-binding charge-transfer coupling value.
-  unknown: The binary charge-transfer network (edge set) for an arbitrary protein complex, identifying
-    which residue-residue contacts support electronic coupling above threshold.
-  constraints: Couplings are strongly sensitive to precise geometric orientation of side chains; a single
-    pair type (e.g., Lys/Asp) can vary from −0.3 eV to +0.3 eV depending on geometry. Tight-binding approximation
-    assumes only neighboring units contribute, missing long-range superexchange.
-  objective: Construct a topological map of charge-transfer hot and cold residues for any protein complex
-    with minimal computational cost, replacing per-structure quantum-chemistry with atlas look-up.
-  regime: Proteome-scale regime with thousands of known high-resolution structures; each protein contains
-    hundreds to thousands of residue-residue contacts requiring electronic coupling evaluation.
-  invariants: The 20 amino acid types are fixed; the tight-binding Hamiltonian structure (on-site energies
-    plus transfer integrals with Löwdin orthogonalization) is consistent across all pairs; the 0.02 eV
-    threshold is invariant across the atlas.
+  objects: Amino acid side-chain pairs (20×20 types) embedded in 3D protein structures,
+    each characterized by geometric coordinates and a tight-binding charge-transfer
+    coupling value.
+  unknown: The binary charge-transfer network (edge set) for an arbitrary protein
+    complex, identifying which residue-residue contacts support electronic coupling
+    above threshold.
+  constraints: Couplings are strongly sensitive to precise geometric orientation of
+    side chains; a single pair type (e.g., Lys/Asp) can vary from −0.3 eV to +0.3
+    eV depending on geometry. Tight-binding approximation assumes only neighboring
+    units contribute, missing long-range superexchange.
+  objective: Construct a topological map of charge-transfer hot and cold residues
+    for any protein complex with minimal computational cost, replacing per-structure
+    quantum-chemistry with atlas look-up.
+  regime: Proteome-scale regime with thousands of known high-resolution structures;
+    each protein contains hundreds to thousands of residue-residue contacts requiring
+    electronic coupling evaluation.
+  invariants: The 20 amino acid types are fixed; the tight-binding Hamiltonian structure
+    (on-site energies plus transfer integrals with Löwdin orthogonalization) is consistent
+    across all pairs; the 0.02 eV threshold is invariant across the atlas.
 failed_attempts:
-- approach: Graph-theory tunneling-pathway methods (Beratan et al.) using empirical or semi-empirical
-    coupling formulas
+- approach: Graph-theory tunneling-pathway methods (Beratan et al.) using empirical
+    or semi-empirical coupling formulas
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods relied on approximate or empirical coupling values rather than direct electronic-structure
-    calculations, limiting their accuracy for realistic protein geometries where couplings vary dramatically
-    with side-chain orientation.
+  why_it_failed: These methods relied on approximate or empirical coupling values
+    rather than direct electronic-structure calculations, limiting their accuracy
+    for realistic protein geometries where couplings vary dramatically with side-chain
+    orientation.
   span: s:004
-- approach: Coarse-grained models based on simple closest-contact terms (covalent, hydrogen bond, van
-    der Waals)
+- approach: Coarse-grained models based on simple closest-contact terms (covalent,
+    hydrogen bond, van der Waals)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Coarse-grained contact-type models could not capture the strong geometric sensitivity
-    of charge-transfer couplings, which for a single amino acid pair like Lys/Asp can vary from −0.3 eV
-    to +0.3 eV depending on precise geometric orientation.
+  why_it_failed: Coarse-grained contact-type models could not capture the strong geometric
+    sensitivity of charge-transfer couplings, which for a single amino acid pair like
+    Lys/Asp can vary from −0.3 eV to +0.3 eV depending on precise geometric orientation.
   span: s:005
-- approach: Direct quantum-chemistry calculations for every residue pair in every protein structure
+- approach: Direct quantum-chemistry calculations for every residue pair in every
+    protein structure
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: While feasible in principle, computing tight-binding Hamiltonians for every residue-residue
-    contact in every known protein structure was prohibitively expensive at proteome scale, with millions
-    of evaluations needed per structure.
+  why_it_failed: While feasible in principle, computing tight-binding Hamiltonians
+    for every residue-residue contact in every known protein structure was prohibitively
+    expensive at proteome scale, with millions of evaluations needed per structure.
   span: s:006
 operator_interface:
   requires:
-  - A discrete set of pairwise interactions whose coupling magnitudes depend on relative geometry of two
-    subunits
-  - A pre-built atlas of representative geometries with pre-computed couplings spanning the relevant geometric
-    ensemble
+  - A discrete set of pairwise interactions whose coupling magnitudes depend on relative
+    geometry of two subunits
+  - A pre-built atlas of representative geometries with pre-computed couplings spanning
+    the relevant geometric ensemble
   - A scalar threshold separating signal couplings from background noise
   produces:
   - A binary adjacency graph whose node degrees identify high-coupling hub elements
-  - A topological map of active vs. inactive interaction sites at negligible per-query cost
+  - A topological map of active vs. inactive interaction sites at negligible per-query
+    cost
   conflicts_with:
-  - Query geometries falling outside the atlas coverage radius (>20% relative error) without a fallback
-    ab initio computation
-  - Systems where long-range or multi-site cooperative effects dominate and pairwise tight-binding is
-    insufficient
+  - Query geometries falling outside the atlas coverage radius (>20% relative error)
+    without a fallback ab initio computation
+  - Systems where long-range or multi-site cooperative effects dominate and pairwise
+    tight-binding is insufficient
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a family of expensive per-instance eigenvalue computations with a single pre-computed
-    geometric look-up atlas, reducing each new query to a nearest-neighbor search plus a scalar threshold
-    to produce a binary interaction graph.
+  abstract_form: 'Replace a family of expensive per-instance eigenvalue computations
+    with a single pre-computed geometric look-up atlas, reducing each new query to
+    a nearest-neighbor search plus a scalar threshold to produce a binary interaction
+    graph.
 
     '
-  before_state: 'A large collection of pairwise subunits whose interaction strengths depend sensitively
-    on their relative geometric configuration, requiring expensive quantum-chemistry or eigenvalue calculations
-    for every new instance.
+  before_state: 'A large collection of pairwise subunits whose interaction strengths
+    depend sensitively on their relative geometric configuration, requiring expensive
+    quantum-chemistry or eigenvalue calculations for every new instance.
 
     '
-  obstacle: 'The interaction strength for any given pair varies by orders of magnitude across the geometric
-    ensemble (e.g., −0.3 eV to +0.3 eV for a single pair type), so no uniform empirical formula can accurately
-    estimate couplings; direct computation for every pair in every structure is prohibitively expensive
-    at scale.
+  obstacle: 'The interaction strength for any given pair varies by orders of magnitude
+    across the geometric ensemble (e.g., −0.3 eV to +0.3 eV for a single pair type),
+    so no uniform empirical formula can accurately estimate couplings; direct computation
+    for every pair in every structure is prohibitively expensive at scale.
 
     '
-  transformation: '(1) Cluster the full geometric ensemble of pairwise configurations into representatives
-    by RMSD; (2) compute exact couplings for each representative once; (3) for each new query, match to
-    the nearest atlas entry via a relative-error metric; (4) threshold the matched coupling at a fixed
-    scalar cutoff to assign a binary edge; (5) aggregate edges into a graph whose node degrees reveal
-    hub elements.
+  transformation: '(1) Cluster the full geometric ensemble of pairwise configurations
+    into representatives by RMSD; (2) compute exact couplings for each representative
+    once; (3) for each new query, match to the nearest atlas entry via a relative-error
+    metric; (4) threshold the matched coupling at a fixed scalar cutoff to assign
+    a binary edge; (5) aggregate edges into a graph whose node degrees reveal hub
+    elements.
 
     '
-  invariant_exploited: 'The coupling magnitude is a smooth, single-valued function of the relative geometry
-    of the two subunits, so geometric proximity in configuration space implies coupling proximity—enabling
-    interpolation by nearest-neighbor rather than re-computation.
+  invariant_exploited: 'The coupling magnitude is a smooth, single-valued function
+    of the relative geometry of the two subunits, so geometric proximity in configuration
+    space implies coupling proximity—enabling interpolation by nearest-neighbor rather
+    than re-computation.
 
     '
-  cost_paid: 'One-time O(N²) atlas construction cost (N = number of cluster representatives per pair type,
-    ~482K total); per-query cost reduced to O(N) nearest-neighbor search; accuracy loss from (a) the 20%
-    relative-error matching radius and (b) the binary threshold discarding sub-threshold couplings; incremental
-    ab initio fallback for out-of-atlas geometries.
+  cost_paid: 'One-time O(N²) atlas construction cost (N = number of cluster representatives
+    per pair type, ~482K total); per-query cost reduced to O(N) nearest-neighbor search;
+    accuracy loss from (a) the 20% relative-error matching radius and (b) the binary
+    threshold discarding sub-threshold couplings; incremental ab initio fallback for
+    out-of-atlas geometries.
 
     '
   preconditions:
-  - The interaction strength is a deterministic function of pairwise relative geometry (not many-body
-    or environment-dependent)
-  - The geometric ensemble of pairwise configurations is finite and can be clustered into a manageable
-    number of representatives
-  - A scalar threshold exists that cleanly separates signal from background noise in the coupling distribution
+  - The interaction strength is a deterministic function of pairwise relative geometry
+    (not many-body or environment-dependent)
+  - The geometric ensemble of pairwise configurations is finite and can be clustered
+    into a manageable number of representatives
+  - A scalar threshold exists that cleanly separates signal from background noise
+    in the coupling distribution
   failure_modes:
-  - Novel geometries outside the atlas coverage radius require expensive fallback computation, degrading
-    the speed advantage
-  - Long-range or superexchange pathways involving more than two subunits are invisible to the pairwise
-    tight-binding approximation
-  - Raising the threshold to suppress noise may eliminate weakly-coupled but functionally relevant elements
-    from the graph
+  - Novel geometries outside the atlas coverage radius require expensive fallback
+    computation, degrading the speed advantage
+  - Long-range or superexchange pathways involving more than two subunits are invisible
+    to the pairwise tight-binding approximation
+  - Raising the threshold to suppress noise may eliminate weakly-coupled but functionally
+    relevant elements from the graph
 sources:
 - id: ARXIV-1802.05192
-  title: Data Driven Charge Transfer Atlas Provides Topological View of Electronic Structure Properties
-    for Arbitrary Proteins Complexes
+  title: Data Driven Charge Transfer Atlas Provides Topological View of Electronic
+    Structure Properties for Arbitrary Proteins Complexes
   url: https://arxiv.org/abs/1802.05192
 solves:
 - P-data-driven-charge-transfer-atlas-provides-topological-v
@@ -183,6 +198,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

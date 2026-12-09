@@ -12,147 +12,174 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 805d3ca08ace05ace149438f1358fe378dcf6232047effc1af28bc1d72ca888c
-one_sentence_insight: DMFT maps the intractable lattice problem of strongly correlated electrons onto
-  a single-site quantum impurity model solved self-consistently, making spectral properties of correlated
-  materials computable.
-the_trick: The full lattice many-body problem is reduced to an auxiliary quantum impurity model whose
-  Green's function is forced to match the local lattice Green's function via a self-consistency condition.
-  This self-consistent loop—compute the local Green's function from the lattice, extract a bath, solve
-  the impurity problem, and update the self-energy—captures all local diagrams exactly, sidestepping the
-  combinatorial explosion of diagrammatic expansions.
-counterfactual: Without the impurity-mapping trick, strongly correlated materials with active 3d-, 4f-,
-  or 5f-orbitals would remain outside the reach of quantitative electronic structure prediction, because
-  standard density functional theory approximations like LDA and GGA cannot address strongly-correlated
-  phenomena.
+one_sentence_insight: DMFT maps the intractable lattice problem of strongly correlated
+  electrons onto a single-site quantum impurity model solved self-consistently, making
+  spectral properties of correlated materials computable.
+the_trick: The full lattice many-body problem is reduced to an auxiliary quantum impurity
+  model whose Green's function is forced to match the local lattice Green's function
+  via a self-consistency condition. This self-consistent loop—compute the local Green's
+  function from the lattice, extract a bath, solve the impurity problem, and update
+  the self-energy—captures all local diagrams exactly, sidestepping the combinatorial
+  explosion of diagrammatic expansions.
+counterfactual: Without the impurity-mapping trick, strongly correlated materials
+  with active 3d-, 4f-, or 5f-orbitals would remain outside the reach of quantitative
+  electronic structure prediction, because standard density functional theory approximations
+  like LDA and GGA cannot address strongly-correlated phenomena.
 enabling_conditions:
-- Local (on-site) electron-electron interaction dominates over non-local spatial correlations, justifying
-  the single-site approximation.
-- A tight-binding or Wannier basis is available to project the first-principles band structure onto correlated
-  orbitals.
-- A numerically tractable impurity solver (e.g., quantum Monte Carlo, exact diagonalization, or iterative
-  perturbation theory) exists for the chosen interaction strength and temperature range.
-- The self-consistency loop between lattice and impurity Green's functions converges, which requires careful
-  handling of pole singularities and Brillouin-zone integrations.
+- Local (on-site) electron-electron interaction dominates over non-local spatial correlations,
+  justifying the single-site approximation.
+- A tight-binding or Wannier basis is available to project the first-principles band
+  structure onto correlated orbitals.
+- A numerically tractable impurity solver (e.g., quantum Monte Carlo, exact diagonalization,
+  or iterative perturbation theory) exists for the chosen interaction strength and
+  temperature range.
+- The self-consistency loop between lattice and impurity Green's functions converges,
+  which requires careful handling of pole singularities and Brillouin-zone integrations.
 problem_structure:
-  objects: Many-electron Hamiltonian on a lattice with local Coulomb interaction; one-particle Green's
-    function G(k, iω) in momentum-frequency space; local (on-site) Green's function G_loc(iω); self-energy
-    Σ(iω); Anderson impurity model with a bath of auxiliary sites.
-  unknown: The frequency-dependent self-energy Σ(iω) and the local Green's function G_loc(iω) that together
-    encode the full excitation spectrum (spectral density, quasiparticle weights, Hubbard bands) of the
-    correlated material.
-  constraints: The self-energy must be local (site-diagonal in orbital space) in the DMFT approximation;
-    the impurity Green's function must equal the local lattice Green's function at every iteration; the
-    Brillouin-zone average must be evaluated accurately, sometimes encountering pole singularities in
-    the integrand.
-  objective: Self-consistently determine Σ(iω) such that the impurity-model Green's function matches the
-    local lattice Green's function, yielding the spectral function A(ω) = -(1/π) Im G_ret(ω) for comparison
-    with photoemission and transport experiments.
-  regime: Finite temperature and finite frequency regime of strongly correlated electron systems where
-    quasiparticle descriptions break down over wide ranges of temperature and binding energy; applicable
-    to materials with partially filled 3d, 4f, or 5f shells.
-  invariants: Particle number (filling) is conserved through the self-consistency loop; the local interaction
-    strength U is fixed by the downfolding procedure; the lattice Green's function and impurity Green's
-    function must agree at convergence, preserving the one-to-one mapping between Σ and G_loc.
+  objects: Many-electron Hamiltonian on a lattice with local Coulomb interaction;
+    one-particle Green's function G(k, iω) in momentum-frequency space; local (on-site)
+    Green's function G_loc(iω); self-energy Σ(iω); Anderson impurity model with a
+    bath of auxiliary sites.
+  unknown: The frequency-dependent self-energy Σ(iω) and the local Green's function
+    G_loc(iω) that together encode the full excitation spectrum (spectral density,
+    quasiparticle weights, Hubbard bands) of the correlated material.
+  constraints: The self-energy must be local (site-diagonal in orbital space) in the
+    DMFT approximation; the impurity Green's function must equal the local lattice
+    Green's function at every iteration; the Brillouin-zone average must be evaluated
+    accurately, sometimes encountering pole singularities in the integrand.
+  objective: Self-consistently determine Σ(iω) such that the impurity-model Green's
+    function matches the local lattice Green's function, yielding the spectral function
+    A(ω) = -(1/π) Im G_ret(ω) for comparison with photoemission and transport experiments.
+  regime: Finite temperature and finite frequency regime of strongly correlated electron
+    systems where quasiparticle descriptions break down over wide ranges of temperature
+    and binding energy; applicable to materials with partially filled 3d, 4f, or 5f
+    shells.
+  invariants: Particle number (filling) is conserved through the self-consistency
+    loop; the local interaction strength U is fixed by the downfolding procedure;
+    the lattice Green's function and impurity Green's function must agree at convergence,
+    preserving the one-to-one mapping between Σ and G_loc.
 failed_attempts:
-- approach: Standard density functional theory (LDA/GGA) applied directly to strongly correlated materials
+- approach: Standard density functional theory (LDA/GGA) applied directly to strongly
+    correlated materials
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: LDA and GGA approximate the exchange-correlation functional as a local or semi-local
-    function of the charge density, which cannot capture the energy scale of on-site Coulomb repulsion
-    in 3d, 4f, or 5f shells; the resulting one-electron spectra lack Hubbard bands and narrow coherent
-    quasiparticle peaks that define correlated materials.
+  why_it_failed: LDA and GGA approximate the exchange-correlation functional as a
+    local or semi-local function of the charge density, which cannot capture the energy
+    scale of on-site Coulomb repulsion in 3d, 4f, or 5f shells; the resulting one-electron
+    spectra lack Hubbard bands and narrow coherent quasiparticle peaks that define
+    correlated materials.
   span: s:004
 - approach: Direct diagrammatic many-body perturbation theory on the full lattice
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The number of local Feynman diagrams grows factorially with perturbation order, and at
-    the interaction strengths relevant to correlated electrons the series does not converge, making brute-force
-    diagrammatic summation on the lattice computationally intractable.
+  why_it_failed: The number of local Feynman diagrams grows factorially with perturbation
+    order, and at the interaction strengths relevant to correlated electrons the series
+    does not converge, making brute-force diagrammatic summation on the lattice computationally
+    intractable.
   span: s:003
-- approach: Self-consistency iteration without careful treatment of pole singularities in the Brillouin-zone
-    integral
+- approach: Self-consistency iteration without careful treatment of pole singularities
+    in the Brillouin-zone integral
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The self-consistency condition requires inversion of a matrix and summation over k of
-    an integrand that in some cases has a pole singularity, causing numerical instability or divergence
-    if the singularity is not handled with sufficient care.
+  why_it_failed: The self-consistency condition requires inversion of a matrix and
+    summation over k of an integrand that in some cases has a pole singularity, causing
+    numerical instability or divergence if the singularity is not handled with sufficient
+    care.
   span: s:019
-- approach: Single-site DMFT applied to systems where spatial (non-local) correlations are important
+- approach: Single-site DMFT applied to systems where spatial (non-local) correlations
+    are important
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Single-site DMFT neglects spatial correlations beyond the on-site interaction; in regimes
-    where non-local correlations matter—such as near antiferromagnetic ordering or in low-dimensional
-    systems—cluster extensions are needed because the single-site approximation breaks down.
+  why_it_failed: Single-site DMFT neglects spatial correlations beyond the on-site
+    interaction; in regimes where non-local correlations matter—such as near antiferromagnetic
+    ordering or in low-dimensional systems—cluster extensions are needed because the
+    single-site approximation breaks down.
   span: s:021
 operator_interface:
   requires:
-  - A local interaction term that dominates over kinetic energy in a well-defined subspace of orbitals
-  - A separable decomposition into a weakly-correlated background and a strongly-correlated local subspace
+  - A local interaction term that dominates over kinetic energy in a well-defined
+    subspace of orbitals
+  - A separable decomposition into a weakly-correlated background and a strongly-correlated
+    local subspace
   - A solver capable of producing the self-energy from the auxiliary single-site problem
-  - A well-defined Brillouin zone and reciprocal-space discretization for momentum averaging
+  - A well-defined Brillouin zone and reciprocal-space discretization for momentum
+    averaging
   produces:
-  - A converged local Green's function and self-energy capturing local dynamical correlations beyond mean-field
-  - Spectral density with correct qualitative features (e.g., Hubbard bands, quasiparticle renormalization)
-    for strongly-correlated regimes
+  - A converged local Green's function and self-energy capturing local dynamical correlations
+    beyond mean-field
+  - Spectral density with correct qualitative features (e.g., Hubbard bands, quasiparticle
+    renormalization) for strongly-correlated regimes
   conflicts_with:
-  - When spatial (non-local) correlations dominate and single-site self-energy is insufficient
-  - When the unit cell contains so many atoms that the k-grid and impurity-solver cost become prohibitive
-  - When the interaction is non-local or momentum-dependent, violating the locality assumption
+  - When spatial (non-local) correlations dominate and single-site self-energy is
+    insufficient
+  - When the unit cell contains so many atoms that the k-grid and impurity-solver
+    cost become prohibitive
+  - When the interaction is non-local or momentum-dependent, violating the locality
+    assumption
 operator_card:
   operator_class: fixed_point_or_contraction
-  abstract_form: 'A many-body problem on a high-dimensional lattice is mapped onto a self-consistently
-    solved single-site auxiliary problem by iterating between a momentum-space average and a local solver
-    until a fixed point in the self-energy is reached.
+  abstract_form: 'A many-body problem on a high-dimensional lattice is mapped onto
+    a self-consistently solved single-site auxiliary problem by iterating between
+    a momentum-space average and a local solver until a fixed point in the self-energy
+    is reached.
 
     '
-  before_state: 'A coupled system of N interacting degrees of freedom on a lattice, where the full many-body
-    Green''s function is intractable due to the exponential growth of the Hilbert space with system size,
-    and no closed-form or perturbative solution exists for the self-energy.
+  before_state: 'A coupled system of N interacting degrees of freedom on a lattice,
+    where the full many-body Green''s function is intractable due to the exponential
+    growth of the Hilbert space with system size, and no closed-form or perturbative
+    solution exists for the self-energy.
 
     '
-  obstacle: 'The exact self-energy is a functional of the full Green''s function, which itself depends
-    on the self-energy, creating a non-linear integral equation over the entire Brillouin zone that cannot
-    be solved directly when local interactions are strong and non-perturbative.
+  obstacle: 'The exact self-energy is a functional of the full Green''s function,
+    which itself depends on the self-energy, creating a non-linear integral equation
+    over the entire Brillouin zone that cannot be solved directly when local interactions
+    are strong and non-perturbative.
 
     '
-  transformation: 'Introduce an auxiliary single-site problem whose solution (self-energy) is fed back
-    into the lattice propagator; compute the local Green''s function by averaging the lattice Green''s
-    function over all momenta; impose a self-consistency condition equating the local Green''s function
-    of the lattice to that of the auxiliary problem; iterate until the self-energy converges, thereby
-    reducing the N-body lattice problem to a sequence of single-site problems coupled through a momentum
+  transformation: 'Introduce an auxiliary single-site problem whose solution (self-energy)
+    is fed back into the lattice propagator; compute the local Green''s function by
+    averaging the lattice Green''s function over all momenta; impose a self-consistency
+    condition equating the local Green''s function of the lattice to that of the auxiliary
+    problem; iterate until the self-energy converges, thereby reducing the N-body
+    lattice problem to a sequence of single-site problems coupled through a momentum
     average.
 
     '
-  invariant_exploited: 'In the limit of infinite effective dimensionality (or formally, infinite coordination
-    number), the self-energy becomes purely local (momentum-independent), so that the lattice self-energy
-    equals the single-site self-energy exactly; the momentum average over the Brillouin zone acts as a
-    projection that isolates the local (site-diagonal) component of the full Green''s function.
+  invariant_exploited: 'In the limit of infinite effective dimensionality (or formally,
+    infinite coordination number), the self-energy becomes purely local (momentum-independent),
+    so that the lattice self-energy equals the single-site self-energy exactly; the
+    momentum average over the Brillouin zone acts as a projection that isolates the
+    local (site-diagonal) component of the full Green''s function.
 
     '
-  cost_paid: 'Each self-consistency iteration requires solving a non-trivial quantum impurity problem
-    (computationally expensive, e.g., quantum Monte Carlo with sign-problem risk), inverting a matrix
-    and summing over a dense k-grid at each Matsubara frequency, and repeating until convergence; the
-    single-site approximation discards all spatial correlations beyond the local site, introducing a systematic
-    error of order 1/L for cluster extensions.
+  cost_paid: 'Each self-consistency iteration requires solving a non-trivial quantum
+    impurity problem (computationally expensive, e.g., quantum Monte Carlo with sign-problem
+    risk), inverting a matrix and summing over a dense k-grid at each Matsubara frequency,
+    and repeating until convergence; the single-site approximation discards all spatial
+    correlations beyond the local site, introducing a systematic error of order 1/L
+    for cluster extensions.
 
     '
   preconditions:
-  - The dominant correlation must be local (on-site or short-range) so that a momentum-independent self-energy
-    is a leading-order approximation
-  - A clean separation must exist between a weakly-correlated background (treatable by a mean-field method)
-    and a strongly-correlated local subspace
-  - The auxiliary single-site problem must be solvable to sufficient accuracy by some numerical or analytical
-    method
-  - The Brillouin zone must be discretizable with enough k-points to converge the momentum average
+  - The dominant correlation must be local (on-site or short-range) so that a momentum-independent
+    self-energy is a leading-order approximation
+  - A clean separation must exist between a weakly-correlated background (treatable
+    by a mean-field method) and a strongly-correlated local subspace
+  - The auxiliary single-site problem must be solvable to sufficient accuracy by some
+    numerical or analytical method
+  - The Brillouin zone must be discretizable with enough k-points to converge the
+    momentum average
   failure_modes:
-  - When long-range spatial correlations (e.g., critical fluctuations, non-local ordering) dominate, the
-    single-site self-energy is qualitatively wrong and cluster extensions are required
-  - When the impurity solver itself suffers from a sign problem or convergence failure, the self-consistency
-    loop does not close
-  - In low-coordination or low-dimensional lattices, the locality assumption underlying the fixed-point
-    mapping is a poor approximation, and the converged fixed point may not reflect the true lattice physics
-  - For very large unit cells, the dense k-grid sampling and repeated impurity solves become computationally
-    prohibitive
+  - When long-range spatial correlations (e.g., critical fluctuations, non-local ordering)
+    dominate, the single-site self-energy is qualitatively wrong and cluster extensions
+    are required
+  - When the impurity solver itself suffers from a sign problem or convergence failure,
+    the self-consistency loop does not close
+  - In low-coordination or low-dimensional lattices, the locality assumption underlying
+    the fixed-point mapping is a poor approximation, and the converged fixed point
+    may not reflect the true lattice physics
+  - For very large unit cells, the dense k-grid sampling and repeated impurity solves
+    become computationally prohibitive
 sources:
 - id: W2161516432
   title: Electronic structure calculations with dynamical mean-field theory
@@ -198,6 +225,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

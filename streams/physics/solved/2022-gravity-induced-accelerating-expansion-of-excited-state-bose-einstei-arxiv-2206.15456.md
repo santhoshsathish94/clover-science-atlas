@@ -12,127 +12,145 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 12e51645dac59ae6b2ddfb0d58f48568f2a8b42ea6729158ac075abfc193eb97
-one_sentence_insight: Excited-state Bose-Einstein condensates in a gravitational field exhibit anomalous
-  upward center-of-mass motion, driving accelerating expansion of matter in an expanding spatial background.
-the_trick: 'The authors exploit a sum-rule constraint: in a finite symmetric box, the total gravitic susceptibility
-  summed over all quantum states must vanish because the position operator''s matrix elements respect
-  the box symmetry. Since the ground-state susceptibility is provably negative (all energy denominators
-  are negative), at least one excited state must carry positive susceptibility, forcing its center of
-  mass to rise against gravity. This anomalous static response maps onto accelerating cosmological expansion
-  via a time redefinition that converts spatial expansion into an increasing effective gravitational field.'
-counterfactual: Without the finite-size box boundary and the orthogonality constraint on quantum states,
-  the sum rule forcing positive susceptibility for some excited states would not hold, and the anomalous
-  gravitational response would vanish. In a free-space or unbounded geometry, the symmetric cancellation
-  that guarantees sign alternation across levels breaks down entirely.
+one_sentence_insight: Excited-state Bose-Einstein condensates in a gravitational field
+  exhibit anomalous upward center-of-mass motion, driving accelerating expansion of
+  matter in an expanding spatial background.
+the_trick: 'The authors exploit a sum-rule constraint: in a finite symmetric box,
+  the total gravitic susceptibility summed over all quantum states must vanish because
+  the position operator''s matrix elements respect the box symmetry. Since the ground-state
+  susceptibility is provably negative (all energy denominators are negative), at least
+  one excited state must carry positive susceptibility, forcing its center of mass
+  to rise against gravity. This anomalous static response maps onto accelerating cosmological
+  expansion via a time redefinition that converts spatial expansion into an increasing
+  effective gravitational field.'
+counterfactual: Without the finite-size box boundary and the orthogonality constraint
+  on quantum states, the sum rule forcing positive susceptibility for some excited
+  states would not hold, and the anomalous gravitational response would vanish. In
+  a free-space or unbounded geometry, the symmetric cancellation that guarantees sign
+  alternation across levels breaks down entirely.
 enabling_conditions:
-- Finite-size box potential providing discrete orthogonal quantum states with definite parity
+- Finite-size box potential providing discrete orthogonal quantum states with definite
+  parity
 - Symmetric box geometry ensuring the total susceptibility sum rule equals zero
-- Repulsive interatomic interactions (positive scattering length) stabilizing the condensate
+- Repulsive interatomic interactions (positive scattering length) stabilizing the
+  condensate
 - Adiabatic regime where non-adiabatic tunneling between states remains negligible
 problem_structure:
-  objects: Bose-Einstein condensate wavefunctions in a 1D box potential under gravity, described by the
-    Gross-Pitaevskii equation; discrete quantum states labeled by node count; center-of-mass position
-    operator; gravitic susceptibility per state; expanding spatial metric mapped to a ring trap with tunable
-    radius.
-  unknown: The sign and magnitude of the center-of-mass displacement of each excited state under gravity,
-    and the time evolution of the matter expansion factor relative to the spatial expansion factor in
-    a cosmological setting.
-  constraints: Total gravitic susceptibility summed over all states must vanish (sum rule from box symmetry).
-    Ground-state susceptibility is always negative. Wavefunctions must satisfy hard-wall boundary conditions.
-    The adiabatic approximation requires slow expansion relative to internal BEC dynamics.
-  objective: Determine whether excited-state BECs respond anomalously to gravity (upward center-of-mass
-    shift) and whether gravity accelerates or decelerates matter expansion in an expanding spatial background.
-  regime: One-dimensional, finite-box, weak-to-moderate gravitational field relative to interaction energy;
-    noninteracting or weakly interacting limit for analytical susceptibility; mildly relativistic expanding-space
-    mapping with moderate scale factors.
-  invariants: 'Total probability (normalization of the wavefunction). Sum of gravitic susceptibilities
-    over all states equals zero. Energy conservation: work done by gravity transfers to kinetic energy
-    change. Adiabatic overlap between dynamical and instantaneous stationary wavefunctions exceeds 99
-    percent in the validated regime.'
+  objects: Bose-Einstein condensate wavefunctions in a 1D box potential under gravity,
+    described by the Gross-Pitaevskii equation; discrete quantum states labeled by
+    node count; center-of-mass position operator; gravitic susceptibility per state;
+    expanding spatial metric mapped to a ring trap with tunable radius.
+  unknown: The sign and magnitude of the center-of-mass displacement of each excited
+    state under gravity, and the time evolution of the matter expansion factor relative
+    to the spatial expansion factor in a cosmological setting.
+  constraints: Total gravitic susceptibility summed over all states must vanish (sum
+    rule from box symmetry). Ground-state susceptibility is always negative. Wavefunctions
+    must satisfy hard-wall boundary conditions. The adiabatic approximation requires
+    slow expansion relative to internal BEC dynamics.
+  objective: Determine whether excited-state BECs respond anomalously to gravity (upward
+    center-of-mass shift) and whether gravity accelerates or decelerates matter expansion
+    in an expanding spatial background.
+  regime: One-dimensional, finite-box, weak-to-moderate gravitational field relative
+    to interaction energy; noninteracting or weakly interacting limit for analytical
+    susceptibility; mildly relativistic expanding-space mapping with moderate scale
+    factors.
+  invariants: 'Total probability (normalization of the wavefunction). Sum of gravitic
+    susceptibilities over all states equals zero. Energy conservation: work done by
+    gravity transfers to kinetic energy change. Adiabatic overlap between dynamical
+    and instantaneous stationary wavefunctions exceeds 99 percent in the validated
+    regime.'
 failed_attempts:
 - approach: Ground-state BEC analysis applied by analogy to excited states
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior work focused almost entirely on ground-state BECs in gravitational or expanding
-    settings, deriving phenomena like phononic redshift, Hubble friction, and topological defect generation
-    exclusively for ground states, leaving the fundamentally different quantum structure of excited states
-    unexamined.
+  why_it_failed: Prior work focused almost entirely on ground-state BECs in gravitational
+    or expanding settings, deriving phenomena like phononic redshift, Hubble friction,
+    and topological defect generation exclusively for ground states, leaving the fundamentally
+    different quantum structure of excited states unexamined.
   span: s:004
-- approach: Classical intuition that gravity always pulls matter downward and slows expansion
+- approach: Classical intuition that gravity always pulls matter downward and slows
+    expansion
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Intuition from classical physics and ground-state quantum mechanics suggested gravity
-    should always pull matter downward and decelerate expansion, but no one had identified the sum-rule
-    observable (gravitic susceptibility sign alternation) that reveals the anomalous excited-state response.
+  why_it_failed: Intuition from classical physics and ground-state quantum mechanics
+    suggested gravity should always pull matter downward and decelerate expansion,
+    but no one had identified the sum-rule observable (gravitic susceptibility sign
+    alternation) that reveals the anomalous excited-state response.
   span: s:005
 operator_interface:
   requires:
   - A discrete spectrum of orthogonal eigenstates confined in a finite symmetric domain
-  - A perturbation whose first-order response is expressible as a susceptibility sum over off-diagonal
-    matrix elements divided by energy differences
-  - A sum rule (e.g., Thomas-Reiche-Kuhn or symmetry-derived) constraining the total susceptibility to
-    vanish
+  - A perturbation whose first-order response is expressible as a susceptibility sum
+    over off-diagonal matrix elements divided by energy differences
+  - A sum rule (e.g., Thomas-Reiche-Kuhn or symmetry-derived) constraining the total
+    susceptibility to vanish
   produces:
-  - Sign-definite partition of susceptibility across eigenstate levels (ground-state negative, some excited-state
-    positive)
-  - A time-reparameterized mapping from a dynamical expanding-domain problem to a static problem with
-    growing effective perturbation strength
+  - Sign-definite partition of susceptibility across eigenstate levels (ground-state
+    negative, some excited-state positive)
+  - A time-reparameterized mapping from a dynamical expanding-domain problem to a
+    static problem with growing effective perturbation strength
   conflicts_with:
-  - Non-adiabatic regime where inter-state tunneling introduces oscillations and invalidates the stationary-state
-    susceptibility formula
-  - Systems too large or perturbation too weak relative to interaction energy, pushing into a regime where
-    node structure and level ordering change qualitatively
+  - Non-adiabatic regime where inter-state tunneling introduces oscillations and invalidates
+    the stationary-state susceptibility formula
+  - Systems too large or perturbation too weak relative to interaction energy, pushing
+    into a regime where node structure and level ordering change qualitatively
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Exploit the orthogonality of a discrete eigenstate basis in a finite symmetric domain
-    to derive a vanishing sum rule on a perturbative response function, forcing sign-definite partitioning
-    of that response across levels and thereby predicting anomalous (counter-intuitive-sign) behavior
-    for excited states.
+  abstract_form: 'Exploit the orthogonality of a discrete eigenstate basis in a finite
+    symmetric domain to derive a vanishing sum rule on a perturbative response function,
+    forcing sign-definite partitioning of that response across levels and thereby
+    predicting anomalous (counter-intuitive-sign) behavior for excited states.
 
     '
-  before_state: 'A confined many-body or single-particle system with a discrete orthogonal eigenstate
-    spectrum in a finite symmetric domain, subjected to a weak external perturbation whose classical intuition
-    predicts a uniform-sign response across all states.
+  before_state: 'A confined many-body or single-particle system with a discrete orthogonal
+    eigenstate spectrum in a finite symmetric domain, subjected to a weak external
+    perturbation whose classical intuition predicts a uniform-sign response across
+    all states.
 
     '
-  obstacle: 'Classical and ground-state quantum intuition predicts that the perturbation always produces
-    a response of uniform sign (e.g., always downward), making it impossible to explain or predict any
-    state exhibiting anomalous opposite-sign response without a rigorous constraint.
+  obstacle: 'Classical and ground-state quantum intuition predicts that the perturbation
+    always produces a response of uniform sign (e.g., always downward), making it
+    impossible to explain or predict any state exhibiting anomalous opposite-sign
+    response without a rigorous constraint.
 
     '
-  transformation: 'Compute the first-order perturbative susceptibility for each eigenstate as a sum over
-    off-diagonal matrix elements divided by energy differences; apply the symmetry-derived sum rule that
-    the total susceptibility over all states must vanish; since the ground-state susceptibility is provably
-    negative (all energy denominators negative), at least one excited state must have positive susceptibility,
+  transformation: 'Compute the first-order perturbative susceptibility for each eigenstate
+    as a sum over off-diagonal matrix elements divided by energy differences; apply
+    the symmetry-derived sum rule that the total susceptibility over all states must
+    vanish; since the ground-state susceptibility is provably negative (all energy
+    denominators negative), at least one excited state must have positive susceptibility,
     forcing an anomalous response.
 
     '
-  invariant_exploited: 'Orthogonality of eigenstates in a finite symmetric domain enforces a sum rule
-    (total susceptibility equals zero), which—combined with the sign-definiteness of the ground-state
-    response—rigidly constrains the sign structure of excited-state responses.
+  invariant_exploited: 'Orthogonality of eigenstates in a finite symmetric domain
+    enforces a sum rule (total susceptibility equals zero), which—combined with the
+    sign-definiteness of the ground-state response—rigidly constrains the sign structure
+    of excited-state responses.
 
     '
-  cost_paid: 'Requires exact diagonalization or iterative solution of the nonlinear eigenproblem to obtain
-    eigenstates and matrix elements; truncation of the state sum introduces basis-cutoff error; the adiabatic
-    approximation must hold (non-adiabatic tunneling invalidates the stationary-state susceptibility formula).
+  cost_paid: 'Requires exact diagonalization or iterative solution of the nonlinear
+    eigenproblem to obtain eigenstates and matrix elements; truncation of the state
+    sum introduces basis-cutoff error; the adiabatic approximation must hold (non-adiabatic
+    tunneling invalidates the stationary-state susceptibility formula).
 
     '
   preconditions:
-  - Discrete orthogonal eigenstate spectrum in a finite symmetric domain (hard-wall or equivalent confining
-    boundary)
+  - Discrete orthogonal eigenstate spectrum in a finite symmetric domain (hard-wall
+    or equivalent confining boundary)
   - Perturbation weak enough to be treated at first order (or at least adiabatically)
-  - A provable or derivable sum rule constraining the total response to vanish (e.g., from domain symmetry
-    or completeness)
-  - Ground-state response sign is known and opposite to the classically expected sign for excited states
+  - A provable or derivable sum rule constraining the total response to vanish (e.g.,
+    from domain symmetry or completeness)
+  - Ground-state response sign is known and opposite to the classically expected sign
+    for excited states
   failure_modes:
-  - Non-adiabatic regime where inter-state tunneling introduces oscillatory corrections invalidating the
-    stationary susceptibility
-  - Domain too large or perturbation too weak relative to interaction energy, causing a regime change
-    in node structure and level ordering
-  - System too large such that the confining potential dominates and the system ceases to expand (saturation
-    of the anomalous response)
-  - Absence of a vanishing sum rule (e.g., asymmetric domain or infinite domain) removes the sign-definite
-    partitioning argument
+  - Non-adiabatic regime where inter-state tunneling introduces oscillatory corrections
+    invalidating the stationary susceptibility
+  - Domain too large or perturbation too weak relative to interaction energy, causing
+    a regime change in node structure and level ordering
+  - System too large such that the confining potential dominates and the system ceases
+    to expand (saturation of the anomalous response)
+  - Absence of a vanishing sum rule (e.g., asymmetric domain or infinite domain) removes
+    the sign-definite partitioning argument
 sources:
 - id: ARXIV-2206.15456
   title: Gravity-induced accelerating expansion of excited-state Bose-Einstein condensate
@@ -179,6 +197,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

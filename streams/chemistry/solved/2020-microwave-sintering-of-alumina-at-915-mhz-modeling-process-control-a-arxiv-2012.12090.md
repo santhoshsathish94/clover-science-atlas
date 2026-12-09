@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2012.12090
 kind: solved_problem
-title: 'Microwave Sintering of Alumina at 915 MHz: Modeling, Process Control, and Microstructure Distribution'
+title: 'Microwave Sintering of Alumina at 915 MHz: Modeling, Process Control, and
+  Microstructure Distribution'
 year: 2020
 streams:
 - chemistry
@@ -12,171 +13,195 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 8359ab81541fd24cebadf583f1b29bdff55fed455ed0a1741a97c6e7a811c944
-one_sentence_insight: Aligning SiC susceptors parallel to the electric field in a pseudo-resonant 915
-  MHz cavity enables reproducible full densification of large alumina samples with controlled grain gradients.
-the_trick: SiC susceptors oriented with their largest surface parallel to the E-field act as dominant
-  radiative heaters, while alumina's enormous microwave penetration depth (247 cm at 1400 °C) ensures
-  the field reaches every point in the sample volume simultaneously. This hybrid heating mode—volumetric
-  microwave penetration plus external T⁴ radiation—densifies the sample center and periphery at the same
-  time rather than sequentially, and a pseudo-resonant cavity tuning (iris moved 60 mm closer) replaces
-  a sharp S₁₁ dip with a broad stable profile that a three-loop PID controller can reliably track.
-counterfactual: Without the pseudo-resonant tuning and parallel-susceptor geometry, the abrupt resonant
-  mode creates an inhomogeneous electric field that destabilizes temperature regulation, making reproducible
-  sintering of large samples impossible. The sharp resonance is hypersensitive to small dimensional changes,
-  so even minor thermal expansion during heating shifts the operating point and disrupts the power coupling.
+one_sentence_insight: Aligning SiC susceptors parallel to the electric field in a
+  pseudo-resonant 915 MHz cavity enables reproducible full densification of large
+  alumina samples with controlled grain gradients.
+the_trick: SiC susceptors oriented with their largest surface parallel to the E-field
+  act as dominant radiative heaters, while alumina's enormous microwave penetration
+  depth (247 cm at 1400 °C) ensures the field reaches every point in the sample volume
+  simultaneously. This hybrid heating mode—volumetric microwave penetration plus external
+  T⁴ radiation—densifies the sample center and periphery at the same time rather than
+  sequentially, and a pseudo-resonant cavity tuning (iris moved 60 mm closer) replaces
+  a sharp S₁₁ dip with a broad stable profile that a three-loop PID controller can
+  reliably track.
+counterfactual: Without the pseudo-resonant tuning and parallel-susceptor geometry,
+  the abrupt resonant mode creates an inhomogeneous electric field that destabilizes
+  temperature regulation, making reproducible sintering of large samples impossible.
+  The sharp resonance is hypersensitive to small dimensional changes, so even minor
+  thermal expansion during heating shifts the operating point and disrupts the power
+  coupling.
 enabling_conditions:
-- Alumina's extremely large microwave penetration depth (247 cm at 1400 °C) at 915 MHz ensures volumetric
-  field access to the entire sample volume.
-- SiC susceptors with sufficient microwave absorption to act as dominant radiative heaters compensating
-  for alumina's low intrinsic dissipation factor.
-- A multiphysics FEM model coupling Maxwell's equations, transient heat equation, and surface-to-surface
-  radiation to optimize cavity geometry before experimentation.
-- A three-loop automated control system (impedance matching, resonance maintenance, auto-adaptive PID
-  power regulation) to track temperature ramps despite the strongly coupled multiphysics.
-- A two-ramp thermal cycle that slows from 27 °C/min to 7 °C/min above 1250 °C to accommodate growing
-  T⁴ radiative losses.
+- Alumina's extremely large microwave penetration depth (247 cm at 1400 °C) at 915
+  MHz ensures volumetric field access to the entire sample volume.
+- SiC susceptors with sufficient microwave absorption to act as dominant radiative
+  heaters compensating for alumina's low intrinsic dissipation factor.
+- A multiphysics FEM model coupling Maxwell's equations, transient heat equation,
+  and surface-to-surface radiation to optimize cavity geometry before experimentation.
+- A three-loop automated control system (impedance matching, resonance maintenance,
+  auto-adaptive PID power regulation) to track temperature ramps despite the strongly
+  coupled multiphysics.
+- A two-ramp thermal cycle that slows from 27 °C/min to 7 °C/min above 1250 °C to
+  accommodate growing T⁴ radiative losses.
 problem_structure:
-  objects: A rectangular single-mode microwave cavity at 915 MHz supporting TE₁₀ modes; SiC susceptors
-    (80×80×7 mm) as radiative heaters; a hexagonal alumina green compact (59 mm × 10 mm, 60 % green density);
-    a tunable iris coupling port; a pyrometer for non-contact temperature measurement; and a PID power
-    controller.
-  unknown: The coupled microwave field distribution, cavity resonance condition, and transient temperature
-    field as functions of geometry, material properties (temperature-dependent complex permittivity),
-    and control parameters, such that the alumina reaches ≥99.6 % theoretical density with a controlled
-    grain-size profile.
-  constraints: The cavity operates in a single TE₁₀ mode at 915 MHz; the resonance is highly sensitive
-    to cavity dimensions and load perturbations. Alumina has a low dielectric dissipation factor, making
-    it a poor direct microwave absorber. The pyrometer measures an apparent temperature contaminated by
-    susceptor radiation, creating an initial ~500 °C measurement gap. Radiative losses scale as T⁴ and
+  objects: A rectangular single-mode microwave cavity at 915 MHz supporting TE₁₀ modes;
+    SiC susceptors (80×80×7 mm) as radiative heaters; a hexagonal alumina green compact
+    (59 mm × 10 mm, 60 % green density); a tunable iris coupling port; a pyrometer
+    for non-contact temperature measurement; and a PID power controller.
+  unknown: The coupled microwave field distribution, cavity resonance condition, and
+    transient temperature field as functions of geometry, material properties (temperature-dependent
+    complex permittivity), and control parameters, such that the alumina reaches ≥99.6
+    % theoretical density with a controlled grain-size profile.
+  constraints: The cavity operates in a single TE₁₀ mode at 915 MHz; the resonance
+    is highly sensitive to cavity dimensions and load perturbations. Alumina has a
+    low dielectric dissipation factor, making it a poor direct microwave absorber.
+    The pyrometer measures an apparent temperature contaminated by susceptor radiation,
+    creating an initial ~500 °C measurement gap. Radiative losses scale as T⁴ and
     eventually exceed available microwave power above ~1250 °C.
-  objective: Achieve fully automated, reproducible sintering of large (>30 cm³) alumina samples to near-full
-    theoretical density (99.6 %) with a uniform, controlled microstructure and minimal grain-size gradient.
-  regime: High-temperature (>1200 °C) microwave dielectric sintering in a single-mode cavity at 915 MHz,
-    where the sample dimensions are much smaller than the penetration depth but comparable to the cavity
-    wavelength, placing the problem in a strongly coupled electromagnetic-thermal-radiative regime.
-  invariants: Total microwave power delivered by the magnetron is bounded; energy conservation links absorbed
-    microwave power, radiative exchange, and conductive storage. The cavity Q-factor and resonant frequency
-    are determined by geometry and load permittivity. The theoretical density of alumina (3.99 g/cm³)
-    is a fixed material constant.
+  objective: Achieve fully automated, reproducible sintering of large (>30 cm³) alumina
+    samples to near-full theoretical density (99.6 %) with a uniform, controlled microstructure
+    and minimal grain-size gradient.
+  regime: High-temperature (>1200 °C) microwave dielectric sintering in a single-mode
+    cavity at 915 MHz, where the sample dimensions are much smaller than the penetration
+    depth but comparable to the cavity wavelength, placing the problem in a strongly
+    coupled electromagnetic-thermal-radiative regime.
+  invariants: Total microwave power delivered by the magnetron is bounded; energy
+    conservation links absorbed microwave power, radiative exchange, and conductive
+    storage. The cavity Q-factor and resonant frequency are determined by geometry
+    and load permittivity. The theoretical density of alumina (3.99 g/cm³) is a fixed
+    material constant.
 failed_attempts:
-- approach: Empirical trial-and-error tuning of cavity geometry and power without a multiphysics model,
-    relying on the strong coupling between microwave field distribution, cavity resonance, and thermal
-    response to self-stabilize.
+- approach: Empirical trial-and-error tuning of cavity geometry and power without
+    a multiphysics model, relying on the strong coupling between microwave field distribution,
+    cavity resonance, and thermal response to self-stabilize.
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The strong coupling between microwave field distribution, cavity resonance, and thermal
-    response meant that small dimensional or load changes shifted the resonance and destabilized the reflected-power
-    coefficient S₁₁, making empirical tuning essentially guesswork without a coupled multiphysics model
-    to predict the interactions.
+  why_it_failed: The strong coupling between microwave field distribution, cavity
+    resonance, and thermal response meant that small dimensional or load changes shifted
+    the resonance and destabilized the reflected-power coefficient S₁₁, making empirical
+    tuning essentially guesswork without a coupled multiphysics model to predict the
+    interactions.
   span: s:009
-- approach: Prior single-mode microwave sintering of alumina at 2.45 GHz (Croquesel et al.) without addressing
-    large-sample, fully automated process control.
+- approach: Prior single-mode microwave sintering of alumina at 2.45 GHz (Croquesel
+    et al.) without addressing large-sample, fully automated process control.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior work at 2.45 GHz demonstrated single-mode sintering of alumina but did not address
-    the large-sample (>30 cm³), fully automated process control needed for reproducible microstructures,
-    leaving the technology unreliable for high-temperature processing above 1200 °C.
+  why_it_failed: Prior work at 2.45 GHz demonstrated single-mode sintering of alumina
+    but did not address the large-sample (>30 cm³), fully automated process control
+    needed for reproducible microstructures, leaving the technology unreliable for
+    high-temperature processing above 1200 °C.
   span: s:005
-- approach: Relying on direct microwave absorption by alumina alone without SiC susceptors, using standard
-    resonant cavity tuning with a sharp S₁₁ dip.
+- approach: Relying on direct microwave absorption by alumina alone without SiC susceptors,
+    using standard resonant cavity tuning with a sharp S₁₁ dip.
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Alumina's low dielectric dissipation factor means it absorbs microwave energy poorly
-    on its own, and the sharp resonant S₁₁ dip creates abrupt field intensities that are hypersensitive
-    to cavity dimensions, making temperature regulation unstable and preventing reproducible sintering
-    of large samples.
+  why_it_failed: Alumina's low dielectric dissipation factor means it absorbs microwave
+    energy poorly on its own, and the sharp resonant S₁₁ dip creates abrupt field
+    intensities that are hypersensitive to cavity dimensions, making temperature regulation
+    unstable and preventing reproducible sintering of large samples.
   span: s:022
 operator_interface:
   requires:
-  - A primary absorber whose penetration depth far exceeds the target domain extent (ensuring volumetric
-    field access)
-  - A secondary high-loss element that can be geometrically aligned to the driving field to serve as dominant
-    energy coupler
-  - A tunable resonant structure whose geometry can be shifted away from sharp resonance to a broad pseudo-resonant
-    regime
-  - A measurable output signal (e.g., temperature) that is contaminated by radiation from the secondary
-    element, requiring a feedback loop to decouple true state from apparent state
+  - A primary absorber whose penetration depth far exceeds the target domain extent
+    (ensuring volumetric field access)
+  - A secondary high-loss element that can be geometrically aligned to the driving
+    field to serve as dominant energy coupler
+  - A tunable resonant structure whose geometry can be shifted away from sharp resonance
+    to a broad pseudo-resonant regime
+  - A measurable output signal (e.g., temperature) that is contaminated by radiation
+    from the secondary element, requiring a feedback loop to decouple true state from
+    apparent state
   produces:
-  - Spatially uniform energy deposition across the target domain despite large initial absorber-target
-    temperature gap
-  - Stable closed-loop power regulation with auto-tuned controller coefficients derived from an initial
-    characterization pulse
-  - Controlled gradient in a secondary output variable (e.g., grain size) bounded by the hybrid heating
-    symmetry
+  - Spatially uniform energy deposition across the target domain despite large initial
+    absorber-target temperature gap
+  - Stable closed-loop power regulation with auto-tuned controller coefficients derived
+    from an initial characterization pulse
+  - Controlled gradient in a secondary output variable (e.g., grain size) bounded
+    by the hybrid heating symmetry
   conflicts_with:
-  - When the primary absorber's own dissipation is high enough to dominate heating, the secondary element
-    becomes redundant and its radiative contamination of the sensor corrupts feedback
-  - When the driving frequency is high enough that penetration depth becomes comparable to or smaller
-    than the domain extent, volumetric uniformity is lost
-  - When radiative losses scale as T⁴ and exceed available input power, the feedback loop saturates and
-    cannot maintain the target ramp
+  - When the primary absorber's own dissipation is high enough to dominate heating,
+    the secondary element becomes redundant and its radiative contamination of the
+    sensor corrupts feedback
+  - When the driving frequency is high enough that penetration depth becomes comparable
+    to or smaller than the domain extent, volumetric uniformity is lost
+  - When radiative losses scale as T⁴ and exceed available input power, the feedback
+    loop saturates and cannot maintain the target ramp
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'A closed-loop controller continuously adjusts a tunable energy input to drive a coupled
-    absorber-emitter system toward a target trajectory, where the emitter is geometrically aligned to
-    maximize coupling with the driving field and the absorber''s deep penetration ensures volumetric access,
-    while a pseudo-resonant detuning of the driving structure replaces a sharp instability with a broad
-    stable operating regime.
+  abstract_form: 'A closed-loop controller continuously adjusts a tunable energy input
+    to drive a coupled absorber-emitter system toward a target trajectory, where the
+    emitter is geometrically aligned to maximize coupling with the driving field and
+    the absorber''s deep penetration ensures volumetric access, while a pseudo-resonant
+    detuning of the driving structure replaces a sharp instability with a broad stable
+    operating regime.
 
     '
-  before_state: 'A coupled system of a low-loss absorber domain and a high-loss emitter element inside
-    a resonant cavity, where the emitter-target temperature gap is large (~500 °C), the cavity resonance
-    is sharp and highly sensitive to dimensional perturbations, and the sensor reading is contaminated
-    by emitter radiation rather than reflecting true absorber state.
+  before_state: 'A coupled system of a low-loss absorber domain and a high-loss emitter
+    element inside a resonant cavity, where the emitter-target temperature gap is
+    large (~500 °C), the cavity resonance is sharp and highly sensitive to dimensional
+    perturbations, and the sensor reading is contaminated by emitter radiation rather
+    than reflecting true absorber state.
 
     '
-  obstacle: 'The strong bidirectional coupling between the driving field distribution, the resonant boundary
-    condition, and the temperature-dependent material properties creates a positive feedback loop: heating
-    alters material properties, which shift the resonance, which redistributes the field, which alters
-    heating—making open-loop or naive closed-loop control unstable and empirical tuning intractable.
+  obstacle: 'The strong bidirectional coupling between the driving field distribution,
+    the resonant boundary condition, and the temperature-dependent material properties
+    creates a positive feedback loop: heating alters material properties, which shift
+    the resonance, which redistributes the field, which alters heating—making open-loop
+    or naive closed-loop control unstable and empirical tuning intractable.
 
     '
-  transformation: 'Three simultaneous sub-transformations: (1) geometric alignment of the emitter''s largest
-    surface parallel to the field vector to maximize coupling efficiency and field homogeneity; (2) deliberate
-    detuning of the resonant structure to a broad pseudo-resonant regime, replacing a sharp S-parameter
-    dip with a wide stable plateau; (3) a three-loop auto-adaptive controller (impedance matching, resonance
-    maintenance, PID power regulation) initialized by a fixed-power characterization pulse that measures
-    the system''s thermal impulse response and auto-tunes P, I, D coefficients before engaging ramp tracking.
+  transformation: 'Three simultaneous sub-transformations: (1) geometric alignment
+    of the emitter''s largest surface parallel to the field vector to maximize coupling
+    efficiency and field homogeneity; (2) deliberate detuning of the resonant structure
+    to a broad pseudo-resonant regime, replacing a sharp S-parameter dip with a wide
+    stable plateau; (3) a three-loop auto-adaptive controller (impedance matching,
+    resonance maintenance, PID power regulation) initialized by a fixed-power characterization
+    pulse that measures the system''s thermal impulse response and auto-tunes P, I,
+    D coefficients before engaging ramp tracking.
 
     '
-  invariant_exploited: 'The absorber''s penetration depth far exceeding the domain extent (247 cm vs.
-    ~6 cm sample) is the invariant exploited: it guarantees that the electromagnetic field reaches every
-    interior point regardless of thermal state, so the heating mechanism is dominated by external radiation
-    (T⁴ law) from the aligned emitter rather than by spatially varying direct absorption, decoupling the
-    field distribution from the thermal state and breaking the destabilizing feedback loop.
+  invariant_exploited: 'The absorber''s penetration depth far exceeding the domain
+    extent (247 cm vs. ~6 cm sample) is the invariant exploited: it guarantees that
+    the electromagnetic field reaches every interior point regardless of thermal state,
+    so the heating mechanism is dominated by external radiation (T⁴ law) from the
+    aligned emitter rather than by spatially varying direct absorption, decoupling
+    the field distribution from the thermal state and breaking the destabilizing feedback
+    loop.
 
     '
-  cost_paid: '(1) An initial characterization pulse (fixed-power square wave) at each cycle start to auto-tune
-    controller coefficients, adding process overhead; (2) a mandatory ramp-rate reduction (from 27 °C/min
-    to 7 °C/min) at the temperature where radiative losses begin to exceed available power, slowing throughput;
-    (3) precision machining tolerance on cavity dimensions because the pseudo-resonant regime, while broader
-    than sharp resonance, is still sensitive to geometric perturbations at the chosen frequency; (4) a
-    residual output gradient (e.g., grain size 1 µm → 1.9 µm) that is reduced but not eliminated by the
-    hybrid heating symmetry.
+  cost_paid: '(1) An initial characterization pulse (fixed-power square wave) at each
+    cycle start to auto-tune controller coefficients, adding process overhead; (2)
+    a mandatory ramp-rate reduction (from 27 °C/min to 7 °C/min) at the temperature
+    where radiative losses begin to exceed available power, slowing throughput; (3)
+    precision machining tolerance on cavity dimensions because the pseudo-resonant
+    regime, while broader than sharp resonance, is still sensitive to geometric perturbations
+    at the chosen frequency; (4) a residual output gradient (e.g., grain size 1 µm
+    → 1.9 µm) that is reduced but not eliminated by the hybrid heating symmetry.
 
     '
   preconditions:
-  - The absorber's electromagnetic penetration depth must exceed the characteristic domain extent by at
-    least one order of magnitude
-  - The emitter's loss tangent must be sufficiently high to dominate energy coupling when geometrically
-    aligned to the field
-  - The resonant structure must have at least one tunable geometric parameter (e.g., iris position) to
-    shift the operating point away from sharp resonance
-  - A sensor must be available whose reading can be mapped to true absorber state after accounting for
-    emitter radiation contamination
+  - The absorber's electromagnetic penetration depth must exceed the characteristic
+    domain extent by at least one order of magnitude
+  - The emitter's loss tangent must be sufficiently high to dominate energy coupling
+    when geometrically aligned to the field
+  - The resonant structure must have at least one tunable geometric parameter (e.g.,
+    iris position) to shift the operating point away from sharp resonance
+  - A sensor must be available whose reading can be mapped to true absorber state
+    after accounting for emitter radiation contamination
   failure_modes:
-  - If the absorber's penetration depth drops below the domain extent (e.g., at higher frequency or after
-    phase change), volumetric uniformity collapses and the hybrid mechanism degenerates to surface heating
-  - If radiative losses (T⁴) exceed maximum available input power before the target state is reached,
-    the controller saturates and cannot track the ramp
-  - If cavity geometry drifts beyond the pseudo-resonant bandwidth, the system re-enters a sharp-resonance
-    regime and the S-parameter becomes unstable again
-  - If the emitter-target temperature gap is too large at startup, the sensor contamination overwhelms
-    the PID loop's ability to distinguish true absorber temperature from apparent temperature, causing
-    overshoot or oscillation
+  - If the absorber's penetration depth drops below the domain extent (e.g., at higher
+    frequency or after phase change), volumetric uniformity collapses and the hybrid
+    mechanism degenerates to surface heating
+  - If radiative losses (T⁴) exceed maximum available input power before the target
+    state is reached, the controller saturates and cannot track the ramp
+  - If cavity geometry drifts beyond the pseudo-resonant bandwidth, the system re-enters
+    a sharp-resonance regime and the S-parameter becomes unstable again
+  - If the emitter-target temperature gap is too large at startup, the sensor contamination
+    overwhelms the PID loop's ability to distinguish true absorber temperature from
+    apparent temperature, causing overshoot or oscillation
 sources:
 - id: ARXIV-2012.12090
-  title: 'Microwave Sintering of Alumina at 915 MHz: Modeling, Process Control, and Microstructure Distribution'
+  title: 'Microwave Sintering of Alumina at 915 MHz: Modeling, Process Control, and
+    Microstructure Distribution'
   url: https://arxiv.org/abs/2012.12090
 solves:
 - P-microwave-sintering-of-alumina-at-915-mhz-modeling-proce
@@ -221,6 +246,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

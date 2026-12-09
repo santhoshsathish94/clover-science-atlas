@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4692656
 kind: solved_problem
-title: An integrated approach to correction for off-resonance effects and subject movement in diffusion
-  MR imaging
+title: An integrated approach to correction for off-resonance effects and subject
+  movement in diffusion MR imaging
 year: 2015
 streams:
 - medicine
@@ -13,141 +13,158 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: da2de7cf1761a736b6352ff7d814b7bade7fe4bb2fa739aefed0d07f84745a1b
-one_sentence_insight: Register each diffusion volume to a Gaussian Process prediction of itself rather
-  than to a fixed reference, sidestepping the contrast mismatch that breaks conventional registration.
-the_trick: A Gaussian Process predicts what each diffusion-weighted volume should look like by forming
-  a weighted combination of all other observed volumes, exploiting axial symmetry so that predictions
-  for gradient direction g and −g are identical. The residual between prediction and observation isolates
-  the distortion and movement signal, which is then decomposed via a Gauss–Newton step using partial derivatives
+one_sentence_insight: Register each diffusion volume to a Gaussian Process prediction
+  of itself rather than to a fixed reference, sidestepping the contrast mismatch that
+  breaks conventional registration.
+the_trick: A Gaussian Process predicts what each diffusion-weighted volume should
+  look like by forming a weighted combination of all other observed volumes, exploiting
+  axial symmetry so that predictions for gradient direction g and −g are identical.
+  The residual between prediction and observation isolates the distortion and movement
+  signal, which is then decomposed via a Gauss–Newton step using partial derivatives
   with respect to eddy-current polynomial coefficients and rigid-body parameters.
-counterfactual: Without the GP-prediction strategy, one must register against a geometrically faithful
-  undistorted reference image, but every diffusion-weighted image is itself distorted and has inherently
-  different contrast from any b=0 image, making any straightforward similarity metric inadequate at high
-  b-values.
+counterfactual: Without the GP-prediction strategy, one must register against a geometrically
+  faithful undistorted reference image, but every diffusion-weighted image is itself
+  distorted and has inherently different contrast from any b=0 image, making any straightforward
+  similarity metric inadequate at high b-values.
 enabling_conditions:
-- Diffusion signal varies smoothly with b-value and gradient direction, making GP interpolation valid.
-- Axial symmetry holds so that gradient directions g and −g yield identical signal predictions.
-- Eddy-current-induced field can be adequately modeled by a low-order polynomial (first, second, or third
-  order) in scanner coordinates.
-- Susceptibility-induced field is stationary in subject space while eddy-current field is stationary in
-  scanner space, allowing separate treatment.
+- Diffusion signal varies smoothly with b-value and gradient direction, making GP
+  interpolation valid.
+- Axial symmetry holds so that gradient directions g and −g yield identical signal
+  predictions.
+- Eddy-current-induced field can be adequately modeled by a low-order polynomial (first,
+  second, or third order) in scanner coordinates.
+- Susceptibility-induced field is stationary in subject space while eddy-current field
+  is stationary in scanner space, allowing separate treatment.
 problem_structure:
-  objects: A set of diffusion-weighted EPI volumes, each associated with a gradient direction g_i and
-    b-value; a spatial off-resonance field (eddy-current polynomial coefficients β_i and rigid-body movement
-    parameters r_i per volume); a Gaussian Process kernel over gradient directions and b-values.
-  unknown: Per-volume eddy-current field parameters β_i (polynomial coefficients) and rigid-body movement
-    parameters r_i (six degrees of freedom), jointly estimated across all volumes.
-  constraints: Axial symmetry of the GP (predictions for g and −g must be identical); eddy-current field
-    is fixed in scanner space while susceptibility field is fixed in subject space; each update must reduce
-    sum-of-squares to be accepted.
-  objective: Minimize the residual between each observed volume and its GP prediction by finding the eddy-current
-    and movement parameters that best explain the discrepancy, applied in a single resampling step with
-    Jacobian modulation.
-  regime: High b-value (up to 7000 s/mm²), high angular resolution (up to 150 directions per shell), sub-millimeter
-    isotropic voxels on modern 3 T and 7 T scanners with strong Stejskal–Tanner gradients.
-  invariants: The GP prediction is a linear combination of observed volumes with data-driven hyperparameters;
-    the Gauss–Newton design matrix D encodes partial derivatives of the prediction with respect to each
-    correction parameter; total correction is applied exactly once per volume.
+  objects: A set of diffusion-weighted EPI volumes, each associated with a gradient
+    direction g_i and b-value; a spatial off-resonance field (eddy-current polynomial
+    coefficients β_i and rigid-body movement parameters r_i per volume); a Gaussian
+    Process kernel over gradient directions and b-values.
+  unknown: Per-volume eddy-current field parameters β_i (polynomial coefficients)
+    and rigid-body movement parameters r_i (six degrees of freedom), jointly estimated
+    across all volumes.
+  constraints: Axial symmetry of the GP (predictions for g and −g must be identical);
+    eddy-current field is fixed in scanner space while susceptibility field is fixed
+    in subject space; each update must reduce sum-of-squares to be accepted.
+  objective: Minimize the residual between each observed volume and its GP prediction
+    by finding the eddy-current and movement parameters that best explain the discrepancy,
+    applied in a single resampling step with Jacobian modulation.
+  regime: High b-value (up to 7000 s/mm²), high angular resolution (up to 150 directions
+    per shell), sub-millimeter isotropic voxels on modern 3 T and 7 T scanners with
+    strong Stejskal–Tanner gradients.
+  invariants: The GP prediction is a linear combination of observed volumes with data-driven
+    hyperparameters; the Gauss–Newton design matrix D encodes partial derivatives
+    of the prediction with respect to each correction parameter; total correction
+    is applied exactly once per volume.
 failed_attempts:
-- approach: Linear model for eddy-current-induced field (field as linear combination of three primary
-    gradient directions)
+- approach: Linear model for eddy-current-induced field (field as linear combination
+    of three primary gradient directions)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The linear model assumes eddy currents reside only in the gradient coils and produce
-    a field that is a linear combination of linear gradients in three primary directions, but modern gradient
-    systems are not particularly linear, so the model cannot adequately describe the observed fields and
-    distortions.
+  why_it_failed: The linear model assumes eddy currents reside only in the gradient
+    coils and produce a field that is a linear combination of linear gradients in
+    three primary directions, but modern gradient systems are not particularly linear,
+    so the model cannot adequately describe the observed fields and distortions.
   span: s:007
-- approach: Registration of diffusion-weighted images to a b=0 image using FLIRT with 12-dof affine transformation
-    and correlation ratio (eddy_correct)
+- approach: Registration of diffusion-weighted images to a b=0 image using FLIRT with
+    12-dof affine transformation and correlation ratio (eddy_correct)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Diffusion-weighted images acquired with different gradient directions have inherently
-    different contrast, violating the assumption that images are identical except for a geometric transform,
-    and at high b-values two images from the same subject can look almost unrecognizably different, making
-    correlation ratio to a b=0 image vastly inferior.
+  why_it_failed: Diffusion-weighted images acquired with different gradient directions
+    have inherently different contrast, violating the assumption that images are identical
+    except for a geometric transform, and at high b-values two images from the same
+    subject can look almost unrecognizably different, making correlation ratio to
+    a b=0 image vastly inferior.
   span: s:008
 operator_interface:
   requires:
-  - A set of observed volumes parameterized by a continuous or directional index (e.g., gradient direction
-    on the sphere) with known pairwise relationships
-  - An assumed smoothness structure over the parameter space enabling interpolation/prediction of any
-    single volume from the others
-  - A parametric model for the nuisance distortion field (polynomial basis of sufficient order) and rigid-body
-    transform
+  - A set of observed volumes parameterized by a continuous or directional index (e.g.,
+    gradient direction on the sphere) with known pairwise relationships
+  - An assumed smoothness structure over the parameter space enabling interpolation/prediction
+    of any single volume from the others
+  - A parametric model for the nuisance distortion field (polynomial basis of sufficient
+    order) and rigid-body transform
   - At least one volume per parameter-space neighborhood to anchor the GP prediction
   produces:
-  - A set of co-registered volumes corrected for both geometric distortion and rigid-body displacement
-    in a single resampling step
-  - Jacobian-modulated intensity compensation preserving signal conservation under the estimated deformation
-    field
+  - A set of co-registered volumes corrected for both geometric distortion and rigid-body
+    displacement in a single resampling step
+  - Jacobian-modulated intensity compensation preserving signal conservation under
+    the estimated deformation field
   conflicts_with:
-  - Parameter-space sampling that is grossly non-uniform (e.g., all gradients in one hemisphere), causing
-    the GP-predicted average space to inherit a systematic distortion
-  - Nuisance effects that are non-stationary in scanner space (e.g., temporally varying fields during
-    readout causing blurring rather than geometric shift)
+  - Parameter-space sampling that is grossly non-uniform (e.g., all gradients in one
+    hemisphere), causing the GP-predicted average space to inherit a systematic distortion
+  - Nuisance effects that are non-stationary in scanner space (e.g., temporally varying
+    fields during readout causing blurring rather than geometric shift)
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Iteratively minimize a sum-of-squares residual between observed data and a smoothness-prior-based
-    prediction of each element, where the prediction is formed by a kernel-weighted combination of all
-    other observed elements, and the residual is attributed to parametric nuisance distortions via a Gauss–Newton
+  abstract_form: 'Iteratively minimize a sum-of-squares residual between observed
+    data and a smoothness-prior-based prediction of each element, where the prediction
+    is formed by a kernel-weighted combination of all other observed elements, and
+    the residual is attributed to parametric nuisance distortions via a Gauss–Newton
     update on a polynomial-plus-rigid-body deformation model.
 
     '
-  before_state: 'A set of observed volumes, each corrupted by an unknown combination of a smooth nuisance
-    field (parameterized by polynomial coefficients) and a rigid-body displacement, with no reliable fixed
-    reference to which any single volume can be registered due to inherent contrast heterogeneity across
-    volumes.
+  before_state: 'A set of observed volumes, each corrupted by an unknown combination
+    of a smooth nuisance field (parameterized by polynomial coefficients) and a rigid-body
+    displacement, with no reliable fixed reference to which any single volume can
+    be registered due to inherent contrast heterogeneity across volumes.
 
     '
-  obstacle: 'Standard registration requires a fixed reference image of identical contrast, but here each
-    volume has intrinsically different contrast due to its acquisition parameter, and the nuisance field
-    model (linear) is too low-order to capture the true nonlinear distortion, so neither the target nor
-    the model is adequate for direct optimization.
+  obstacle: 'Standard registration requires a fixed reference image of identical contrast,
+    but here each volume has intrinsically different contrast due to its acquisition
+    parameter, and the nuisance field model (linear) is too low-order to capture the
+    true nonlinear distortion, so neither the target nor the model is adequate for
+    direct optimization.
 
     '
-  transformation: '(1) For each volume, predict its expected appearance via a Gaussian Process kernel
-    over the acquisition-parameter space (with enforced symmetry g ↔ −g), using all other observed volumes.
-    (2) Compute the residual between prediction and observation. (3) Model the residual as a linear combination
-    of partial derivatives of the prediction with respect to nuisance-field polynomial coefficients and
-    rigid-body parameters. (4) Solve the resulting linear least-squares system (Gauss–Newton step) for
-    the parameter update. (5) Accept or reject based on sum-of-squares reduction. (6) Iterate, increasing
-    model complexity across iterations.
+  transformation: '(1) For each volume, predict its expected appearance via a Gaussian
+    Process kernel over the acquisition-parameter space (with enforced symmetry g
+    ↔ −g), using all other observed volumes. (2) Compute the residual between prediction
+    and observation. (3) Model the residual as a linear combination of partial derivatives
+    of the prediction with respect to nuisance-field polynomial coefficients and rigid-body
+    parameters. (4) Solve the resulting linear least-squares system (Gauss–Newton
+    step) for the parameter update. (5) Accept or reject based on sum-of-squares reduction.
+    (6) Iterate, increasing model complexity across iterations.
 
     '
-  invariant_exploited: 'Axial symmetry of the acquisition geometry: the signal for gradient direction
-    g and −g is identical, halving the effective parameter-space volume the GP must interpolate and doubling
-    the predictive information available for each volume.
+  invariant_exploited: 'Axial symmetry of the acquisition geometry: the signal for
+    gradient direction g and −g is identical, halving the effective parameter-space
+    volume the GP must interpolate and doubling the predictive information available
+    for each volume.
 
     '
-  cost_paid: 'GP prediction requires inverting or solving a dense kernel matrix over all volumes at each
-    iteration (O(N²) to O(N³) in number of volumes); the polynomial field model of order >1 increases
-    the parameter count per volume; the method has no knowledge of the true undistorted geometry and converges
-    to an average space that may itself be distorted if sampling is non-uniform.
+  cost_paid: 'GP prediction requires inverting or solving a dense kernel matrix over
+    all volumes at each iteration (O(N²) to O(N³) in number of volumes); the polynomial
+    field model of order >1 increases the parameter count per volume; the method has
+    no knowledge of the true undistorted geometry and converges to an average space
+    that may itself be distorted if sampling is non-uniform.
 
     '
   preconditions:
-  - The signal varies smoothly over the acquisition-parameter space (b-value and gradient direction) so
-    that a GP kernel is a valid prior
-  - The nuisance distortion is spatially smooth and can be approximated by a polynomial of sufficiently
-    high order
-  - Rigid-body movement is the only subject-motion model needed (no deformation beyond rigid body)
-  - The acquisition-parameter sampling is sufficiently uniform over the sphere to avoid systematic bias
-    in the GP-predicted average space
+  - The signal varies smoothly over the acquisition-parameter space (b-value and gradient
+    direction) so that a GP kernel is a valid prior
+  - The nuisance distortion is spatially smooth and can be approximated by a polynomial
+    of sufficiently high order
+  - Rigid-body movement is the only subject-motion model needed (no deformation beyond
+    rigid body)
+  - The acquisition-parameter sampling is sufficiently uniform over the sphere to
+    avoid systematic bias in the GP-predicted average space
   failure_modes:
-  - Grossly non-uniform sampling over the parameter space (e.g., all gradients in one hemisphere) causes
-    the GP-predicted average space to be systematically distorted, propagating error into all corrected
-    volumes
-  - Temporally varying nuisance fields during readout produce blurring (k-space corruption) rather than
-    a static geometric shift, which the polynomial spatial model cannot represent
-  - Severe subject movement exceeding the linearization radius of the Gauss–Newton step causes divergence
-    or convergence to a local minimum
-  - The method registers to an average space with no inherent undistorted reference, so absolute geometric
-    fidelity to true anatomy is not guaranteed without external validation
+  - Grossly non-uniform sampling over the parameter space (e.g., all gradients in
+    one hemisphere) causes the GP-predicted average space to be systematically distorted,
+    propagating error into all corrected volumes
+  - Temporally varying nuisance fields during readout produce blurring (k-space corruption)
+    rather than a static geometric shift, which the polynomial spatial model cannot
+    represent
+  - Severe subject movement exceeding the linearization radius of the Gauss–Newton
+    step causes divergence or convergence to a local minimum
+  - The method registers to an average space with no inherent undistorted reference,
+    so absolute geometric fidelity to true anatomy is not guaranteed without external
+    validation
 sources:
 - id: PMC-4692656
-  title: An integrated approach to correction for off-resonance effects and subject movement in diffusion
-    MR imaging
+  title: An integrated approach to correction for off-resonance effects and subject
+    movement in diffusion MR imaging
   url: https://doi.org/10.1016/j.neuroimage.2015.10.019
 solves:
 - P-an-integrated-approach-to-correction-for-off-resonance-e
@@ -189,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-2719288
 kind: solved_problem
-title: Genome-wide association study of 14,000 cases of seven common diseases and 3,000 shared controls
+title: Genome-wide association study of 14,000 cases of seven common diseases and
+  3,000 shared controls
 year: 2007
 streams:
 - biology-genetics
@@ -12,154 +13,179 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 13c50f169207ec8574afbda86996054494bc8a30584dea3f45639c65b80b31ba
-one_sentence_insight: A shared control group genotyped on one dense chip, combined with a Bayesian threshold
-  calibrated to prior odds rather than raw test count, enables a multi-disease genome-wide scan to detect
-  24 genuine association signals.
-the_trick: Replace the conventional Bonferroni-style correction—which treats every SNP as a test of one
-  global null—with a posterior-odds framework that links prior odds, statistical power, and the significance
-  threshold. Given prior odds of roughly 100,000:1 against a true hit and power of 0.5, a threshold of
-  P<5×10⁻⁷ yields posterior odds of 10:1 in favour of a genuine association, providing a principled and
-  reproducible cutoff. A single shared control pool genotyped on one chip across all seven diseases further
-  amplifies power while keeping genotyping noise uniform.
-counterfactual: Without the shared-control design, each disease would have required its own separately
-  recruited and genotyped control set, multiplying cost and introducing platform-specific batch effects
-  that confound comparison. Without the Bayesian threshold logic, studies would either drown in false
-  positives from an overly lenient cutoff or miss genuine signals by applying an unnecessarily conservative
-  correction, making a simultaneous seven-disease scan of this scale statistically incoherent.
+one_sentence_insight: A shared control group genotyped on one dense chip, combined
+  with a Bayesian threshold calibrated to prior odds rather than raw test count, enables
+  a multi-disease genome-wide scan to detect 24 genuine association signals.
+the_trick: Replace the conventional Bonferroni-style correction—which treats every
+  SNP as a test of one global null—with a posterior-odds framework that links prior
+  odds, statistical power, and the significance threshold. Given prior odds of roughly
+  100,000:1 against a true hit and power of 0.5, a threshold of P<5×10⁻⁷ yields posterior
+  odds of 10:1 in favour of a genuine association, providing a principled and reproducible
+  cutoff. A single shared control pool genotyped on one chip across all seven diseases
+  further amplifies power while keeping genotyping noise uniform.
+counterfactual: Without the shared-control design, each disease would have required
+  its own separately recruited and genotyped control set, multiplying cost and introducing
+  platform-specific batch effects that confound comparison. Without the Bayesian threshold
+  logic, studies would either drown in false positives from an overly lenient cutoff
+  or miss genuine signals by applying an unnecessarily conservative correction, making
+  a simultaneous seven-disease scan of this scale statistically incoherent.
 enabling_conditions:
-- International HapMap resource documenting genome-wide linkage disequilibrium patterns across populations
+- International HapMap resource documenting genome-wide linkage disequilibrium patterns
+  across populations
 - Dense genotyping chips (Affymetrix 500K) covering over 500,000 SNPs per individual
 - Large well-characterized clinical sample collections with detailed phenotype records
-- New genotype-calling algorithm (CHIAMO) achieving sub-0.2% error rate across all samples simultaneously
-- Multilocus imputation method extending coverage to 2.19 million additional HapMap SNPs not on the chip
+- New genotype-calling algorithm (CHIAMO) achieving sub-0.2% error rate across all
+  samples simultaneously
+- Multilocus imputation method extending coverage to 2.19 million additional HapMap
+  SNPs not on the chip
 problem_structure:
-  objects: A set of approximately 500,000 single-nucleotide polymorphisms (SNPs) genotyped across 17,000
-    individuals (14,000 cases spanning seven diseases and 3,000 shared controls), each SNP represented
-    as an allele-frequency vector conditioned on case/control status.
-  unknown: The subset of SNPs whose allele frequencies differ significantly between cases and controls,
-    indicating genuine genetic association with disease susceptibility rather than population stratification
-    or genotyping noise.
-  constraints: Each SNP is tested under linkage disequilibrium with neighbouring markers, so tests are
-    correlated rather than independent. Population structure introduces confounding ancestry effects.
-    Genotyping error rates must stay below 0.2% to avoid spurious signals. The prior probability that
-    any given SNP is truly disease-associated is extremely low (~1 in 100,000).
-  objective: Identify a set of SNPs at genome-wide significance (posterior odds ≥10:1 for a true association)
-    while controlling the false-positive rate, maximizing replication success across seven diseases simultaneously.
-  regime: Large-sample regime (N≈17,000) with moderate effect sizes (odds ratios ~1.2–1.5), dense marker
-    coverage (~500K SNPs), and low per-variant prior probability of true association, placing the problem
-    in a high-dimensional sparse-signal detection regime.
-  invariants: Allele frequencies in the shared control pool are stable across two independent recruitment
-    sources (58BC and UKBS). Population structure contributes at most two ancestry-informative principal
-    components with negligible impact on P-values after exclusion of non-European migrants. Genotype call
-    rates average 99.63% across all samples and SNPs.
+  objects: A set of approximately 500,000 single-nucleotide polymorphisms (SNPs) genotyped
+    across 17,000 individuals (14,000 cases spanning seven diseases and 3,000 shared
+    controls), each SNP represented as an allele-frequency vector conditioned on case/control
+    status.
+  unknown: The subset of SNPs whose allele frequencies differ significantly between
+    cases and controls, indicating genuine genetic association with disease susceptibility
+    rather than population stratification or genotyping noise.
+  constraints: Each SNP is tested under linkage disequilibrium with neighbouring markers,
+    so tests are correlated rather than independent. Population structure introduces
+    confounding ancestry effects. Genotyping error rates must stay below 0.2% to avoid
+    spurious signals. The prior probability that any given SNP is truly disease-associated
+    is extremely low (~1 in 100,000).
+  objective: Identify a set of SNPs at genome-wide significance (posterior odds ≥10:1
+    for a true association) while controlling the false-positive rate, maximizing
+    replication success across seven diseases simultaneously.
+  regime: Large-sample regime (N≈17,000) with moderate effect sizes (odds ratios ~1.2–1.5),
+    dense marker coverage (~500K SNPs), and low per-variant prior probability of true
+    association, placing the problem in a high-dimensional sparse-signal detection
+    regime.
+  invariants: Allele frequencies in the shared control pool are stable across two
+    independent recruitment sources (58BC and UKBS). Population structure contributes
+    at most two ancestry-informative principal components with negligible impact on
+    P-values after exclusion of non-European migrants. Genotype call rates average
+    99.63% across all samples and SNPs.
 failed_attempts:
 - approach: Linkage studies mapping broad chromosomal regions to disease loci
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Linkage studies mapped broad chromosomal regions but lacked the resolution to identify
-    specific genes, leaving a critical gap between known heritability and pinpointed susceptibility loci.
+  why_it_failed: Linkage studies mapped broad chromosomal regions but lacked the resolution
+    to identify specific genes, leaving a critical gap between known heritability
+    and pinpointed susceptibility loci.
   span: s:003
 - approach: Candidate-gene association studies testing a handful of pre-selected genes
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Candidate-gene association studies tested only a small number of pre-selected genes and
-    often failed to replicate, providing no systematic route to discovering unknown susceptibility loci
-    across the genome.
+  why_it_failed: Candidate-gene association studies tested only a small number of
+    pre-selected genes and often failed to replicate, providing no systematic route
+    to discovering unknown susceptibility loci across the genome.
   span: s:003
-- approach: Classical Bonferroni-style multiple-testing correction treating every SNP as a test of one
-    global null hypothesis
+- approach: Classical Bonferroni-style multiple-testing correction treating every
+    SNP as a test of one global null hypothesis
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The Bonferroni correction treats every SNP as a test of a single global null hypothesis,
-    which the WTCCC argued was far removed from the actual problem of testing multiple independent hypotheses
-    across the genome, leading to either excessive conservatism or arbitrary thresholds without principled
-    calibration.
+  why_it_failed: The Bonferroni correction treats every SNP as a test of a single
+    global null hypothesis, which the WTCCC argued was far removed from the actual
+    problem of testing multiple independent hypotheses across the genome, leading
+    to either excessive conservatism or arbitrary thresholds without principled calibration.
   span: s:019
 operator_interface:
   requires:
-  - A large sample of individuals each characterized by a binary disease label and a high-dimensional
-    vector of independent markers genotyped on a common dense platform
-  - A reference panel documenting pairwise correlation structure among markers across the genome
-  - Prior odds of a true signal being genuine can be estimated (or assumed) from the number of independent
-    markers and expected effect-size distribution
-  - A shared control group is feasible—i.e., the set of non-diseased individuals can be pooled across
-    multiple independent hypotheses without introducing systematic bias
+  - A large sample of individuals each characterized by a binary disease label and
+    a high-dimensional vector of independent markers genotyped on a common dense platform
+  - A reference panel documenting pairwise correlation structure among markers across
+    the genome
+  - Prior odds of a true signal being genuine can be estimated (or assumed) from the
+    number of independent markers and expected effect-size distribution
+  - A shared control group is feasible—i.e., the set of non-diseased individuals can
+    be pooled across multiple independent hypotheses without introducing systematic
+    bias
   produces:
-  - A calibrated significance threshold derived from posterior-odds reasoning rather than raw test count,
-    yielding a principled false-positive rate for genome-wide scans
-  - A ranked list of independent association signals at the calibrated threshold, each with a posterior
-    probability of genuineness
-  - Imputed marker values at positions not directly assayed, extending effective coverage beyond the physical
-    platform
+  - A calibrated significance threshold derived from posterior-odds reasoning rather
+    than raw test count, yielding a principled false-positive rate for genome-wide
+    scans
+  - A ranked list of independent association signals at the calibrated threshold,
+    each with a posterior probability of genuineness
+  - Imputed marker values at positions not directly assayed, extending effective coverage
+    beyond the physical platform
   conflicts_with:
-  - When the number of truly independent hypotheses is so large or effect sizes so small that the assumed
-    prior odds are invalid, the calibrated threshold becomes anti-conservative
-  - When population substructure is strong and cannot be removed by a small number of principal components,
-    residual confounding inflates false positives
-  - When marker correlation structure differs substantially between the reference panel and the study
-    population, imputation accuracy degrades
+  - When the number of truly independent hypotheses is so large or effect sizes so
+    small that the assumed prior odds are invalid, the calibrated threshold becomes
+    anti-conservative
+  - When population substructure is strong and cannot be removed by a small number
+    of principal components, residual confounding inflates false positives
+  - When marker correlation structure differs substantially between the reference
+    panel and the study population, imputation accuracy degrades
 operator_card:
   operator_class: empirical_bayes_shrinkage
-  abstract_form: 'Replace a conservative frequentist multiplicity correction with a Bayesian posterior-odds
-    threshold calibrated to prior odds and power, then apply it to a massively parallel hypothesis-testing
-    scan over a high-dimensional marker space to extract a small set of genuine signals while controlling
-    false positives.
+  abstract_form: 'Replace a conservative frequentist multiplicity correction with
+    a Bayesian posterior-odds threshold calibrated to prior odds and power, then apply
+    it to a massively parallel hypothesis-testing scan over a high-dimensional marker
+    space to extract a small set of genuine signals while controlling false positives.
 
     '
-  before_state: 'A large set of individuals, each described by a binary outcome label and a high-dimensional
-    vector of independent markers measured on a shared dense platform, with no established method for
-    setting a significance threshold that accounts for the actual prior probability of a true signal among
-    many independent markers.
+  before_state: 'A large set of individuals, each described by a binary outcome label
+    and a high-dimensional vector of independent markers measured on a shared dense
+    platform, with no established method for setting a significance threshold that
+    accounts for the actual prior probability of a true signal among many independent
+    markers.
 
     '
-  obstacle: 'Classical multiplicity corrections (e.g., Bonferroni) treat every marker as a test of a single
-    global null, producing thresholds that are either far too conservative (missing genuine signals) or
-    arbitrarily chosen (admitting false positives), because they ignore the prior odds against any individual
-    marker being a true hit and the power of the test.
+  obstacle: 'Classical multiplicity corrections (e.g., Bonferroni) treat every marker
+    as a test of a single global null, producing thresholds that are either far too
+    conservative (missing genuine signals) or arbitrarily chosen (admitting false
+    positives), because they ignore the prior odds against any individual marker being
+    a true hit and the power of the test.
 
     '
-  transformation: '(1) Genotype all individuals on a single dense platform to maximize marker coverage
-    per sample. (2) Use a joint calling algorithm to reduce per-marker genotyping error below 0.2%. (3)
-    Validate a shared control group across two independent sources to confirm absence of systematic bias.
-    (4) Remove population-structure confounding via multidimensional scaling and principal-component covariates.
-    (5) Impute genotypes at unassayed markers using a linkage-disequilibrium model from a reference panel.
-    (6) Derive a significance threshold from the posterior-odds identity: posterior odds = (power / alpha)
-    / prior_odds_against, setting alpha so that posterior odds exceed a chosen decision ratio (e.g., 10:1).
-    (7) Apply the threshold uniformly across all diseases and markers to extract independent signals.
+  transformation: '(1) Genotype all individuals on a single dense platform to maximize
+    marker coverage per sample. (2) Use a joint calling algorithm to reduce per-marker
+    genotyping error below 0.2%. (3) Validate a shared control group across two independent
+    sources to confirm absence of systematic bias. (4) Remove population-structure
+    confounding via multidimensional scaling and principal-component covariates. (5)
+    Impute genotypes at unassayed markers using a linkage-disequilibrium model from
+    a reference panel. (6) Derive a significance threshold from the posterior-odds
+    identity: posterior odds = (power / alpha) / prior_odds_against, setting alpha
+    so that posterior odds exceed a chosen decision ratio (e.g., 10:1). (7) Apply
+    the threshold uniformly across all diseases and markers to extract independent
+    signals.
 
     '
-  invariant_exploited: 'The multiplicative decomposition of posterior odds into prior odds and Bayes factor
-    (likelihood ratio), which is invariant to the specific disease or marker being tested—allowing a single
-    threshold to be calibrated once from aggregate properties (number of independent markers, assumed
-    power) and applied uniformly across all hypotheses.
+  invariant_exploited: 'The multiplicative decomposition of posterior odds into prior
+    odds and Bayes factor (likelihood ratio), which is invariant to the specific disease
+    or marker being tested—allowing a single threshold to be calibrated once from
+    aggregate properties (number of independent markers, assumed power) and applied
+    uniformly across all hypotheses.
 
     '
-  cost_paid: 'Requires a large shared sample (thousands of individuals) genotyped on a dense platform;
-    requires a reference panel for imputation; requires an assumption about prior odds and power that
-    may not hold for traits with very different genetic architectures; imputation introduces model-dependent
-    approximation error at unassayed markers.
+  cost_paid: 'Requires a large shared sample (thousands of individuals) genotyped
+    on a dense platform; requires a reference panel for imputation; requires an assumption
+    about prior odds and power that may not hold for traits with very different genetic
+    architectures; imputation introduces model-dependent approximation error at unassayed
+    markers.
 
     '
   preconditions:
-  - Markers are approximately independent (or correlation structure is well-characterized) so that the
-    effective number of independent tests can be estimated
-  - A shared control group is valid across hypotheses (no disease-specific ascertainment bias in controls)
-  - Population substructure is either absent or removable by a low-dimensional adjustment (e.g., a few
-    principal components)
-  - Prior odds against a true signal can be reasonably estimated from the number of independent markers
-    and the expected distribution of effect sizes
+  - Markers are approximately independent (or correlation structure is well-characterized)
+    so that the effective number of independent tests can be estimated
+  - A shared control group is valid across hypotheses (no disease-specific ascertainment
+    bias in controls)
+  - Population substructure is either absent or removable by a low-dimensional adjustment
+    (e.g., a few principal components)
+  - Prior odds against a true signal can be reasonably estimated from the number of
+    independent markers and the expected distribution of effect sizes
   failure_modes:
-  - If the assumed prior odds are too optimistic (too few true signals expected), the calibrated threshold
-    is anti-conservative and admits false positives
-  - If population substructure is strong and not captured by the chosen low-dimensional adjustment, confounding
-    inflates test statistics uniformly, producing spurious signals
-  - If marker correlation structure in the study population diverges from the reference panel, imputation
-    accuracy drops and genuine signals at imputed markers are lost
-  - If effect sizes are very small (odds ratio < 1.2), power is too low for the threshold to be meaningful,
-    and the posterior-odds framework becomes uninformative
+  - If the assumed prior odds are too optimistic (too few true signals expected),
+    the calibrated threshold is anti-conservative and admits false positives
+  - If population substructure is strong and not captured by the chosen low-dimensional
+    adjustment, confounding inflates test statistics uniformly, producing spurious
+    signals
+  - If marker correlation structure in the study population diverges from the reference
+    panel, imputation accuracy drops and genuine signals at imputed markers are lost
+  - If effect sizes are very small (odds ratio < 1.2), power is too low for the threshold
+    to be meaningful, and the posterior-odds framework becomes uninformative
 sources:
 - id: PMC-2719288
-  title: Genome-wide association study of 14,000 cases of seven common diseases and 3,000 shared controls
+  title: Genome-wide association study of 14,000 cases of seven common diseases and
+    3,000 shared controls
   url: https://doi.org/10.1038/nature05911
 solves:
 - P-genome-wide-association-study-of-14-000-cases-of-seven-c
@@ -203,6 +229,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

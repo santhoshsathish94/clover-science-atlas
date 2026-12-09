@@ -12,153 +12,168 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f89430bbfce47a2baeea7e930ca57e32d1555aa16f38a33aab5114d2a2b5df9e
-one_sentence_insight: Replacing LayerNorm, GELU, and cyclic-shift windows in Swin Transformers with RescaleNorm,
-  SoftReLU, and reflection-padding yields the first dehazing Transformer exceeding 40 dB PSNR.
-the_trick: 'Three targeted swaps fix the pixel-level fidelity gap: RescaleNorm computes mean and variance
-  across both spatial and channel axes and re-injects them via learned affine projections at the block
-  output, preserving inter-patch brightness that LayerNorm destroys; SoftReLU provides a smooth monotonic
-  activation that remains invertible when decoding features back to pixel space; reflection-padding shifted
-  windows keep edge-region attention windows at full configured size instead of shrinking them. A parallel
-  convolution branch on V before window partitioning complements MHSA''s inherently low-pass attention,
-  and a soft reconstruction module weakly constrains outputs through the atmospheric scattering model.'
-counterfactual: Without these fixes, a Swin-based dehazing network inherits LayerNorm's per-patch normalization
-  that erases relative brightness between patches, GELU's non-monotonic gradients that corrupt decoded
-  images, and cyclic-shift masking that biases training on edge regions, causing performance to fall well
-  below CNN baselines despite the Transformer's expressive attention capacity.
+one_sentence_insight: Replacing LayerNorm, GELU, and cyclic-shift windows in Swin
+  Transformers with RescaleNorm, SoftReLU, and reflection-padding yields the first
+  dehazing Transformer exceeding 40 dB PSNR.
+the_trick: 'Three targeted swaps fix the pixel-level fidelity gap: RescaleNorm computes
+  mean and variance across both spatial and channel axes and re-injects them via learned
+  affine projections at the block output, preserving inter-patch brightness that LayerNorm
+  destroys; SoftReLU provides a smooth monotonic activation that remains invertible
+  when decoding features back to pixel space; reflection-padding shifted windows keep
+  edge-region attention windows at full configured size instead of shrinking them.
+  A parallel convolution branch on V before window partitioning complements MHSA''s
+  inherently low-pass attention, and a soft reconstruction module weakly constrains
+  outputs through the atmospheric scattering model.'
+counterfactual: Without these fixes, a Swin-based dehazing network inherits LayerNorm's
+  per-patch normalization that erases relative brightness between patches, GELU's
+  non-monotonic gradients that corrupt decoded images, and cyclic-shift masking that
+  biases training on edge regions, causing performance to fall well below CNN baselines
+  despite the Transformer's expressive attention capacity.
 enabling_conditions:
-- The atmospheric scattering model provides a physically grounded constraint linking hazy observation
-  to latent clean image via transmission and airlight parameters.
-- Synthetic training pairs with known ground-truth haze-free images are available to supervise pixel-level
-  reconstruction.
-- The U-Net encoder-decoder architecture allows replacing convolutional blocks with modified Transformer
-  blocks while preserving multi-scale feature hierarchies.
-- MHSA attention weights are always positive and normalized, creating a low-pass filter that a parallel
-  convolution branch can complement with high-frequency aggregation.
+- The atmospheric scattering model provides a physically grounded constraint linking
+  hazy observation to latent clean image via transmission and airlight parameters.
+- Synthetic training pairs with known ground-truth haze-free images are available
+  to supervise pixel-level reconstruction.
+- The U-Net encoder-decoder architecture allows replacing convolutional blocks with
+  modified Transformer blocks while preserving multi-scale feature hierarchies.
+- MHSA attention weights are always positive and normalized, creating a low-pass filter
+  that a parallel convolution branch can complement with high-frequency aggregation.
 problem_structure:
-  objects: A single hazy image I(x) observed through a medium, modeled as a pixel-wise linear mixture
-    of a latent haze-free image J(x), a medium transmission map t(x) dependent on scene depth d(x) and
-    scattering coefficient β, and a global atmospheric light A.
-  unknown: The latent haze-free image J(x) and the medium transmission map t(x), to be jointly recovered
-    from a single hazy observation I(x).
-  constraints: The observation follows the atmospheric scattering model I(x) = J(x)·t(x) + A·(1 − t(x)),
-    making the inverse problem ill-posed without additional structural priors; t(x) is spatially varying
-    and depends on unknown scene depth.
-  objective: Minimize pixel-level reconstruction error (L1 loss) between the recovered haze-free image
-    and the ground-truth clean image, maximizing PSNR on standard benchmarks.
-  regime: Single-image dehazing with synthetic training data; the method targets high-fidelity pixel reconstruction
-    rather than high-level semantic understanding, operating at full image resolution with multi-scale
-    feature extraction.
-  invariants: The atmospheric scattering model's linear mixing structure constrains the relationship between
-    transmission and airlight; the latent image J(x) must be non-negative and physically plausible; global
-    atmospheric light A is spatially constant across the scene.
+  objects: A single hazy image I(x) observed through a medium, modeled as a pixel-wise
+    linear mixture of a latent haze-free image J(x), a medium transmission map t(x)
+    dependent on scene depth d(x) and scattering coefficient β, and a global atmospheric
+    light A.
+  unknown: The latent haze-free image J(x) and the medium transmission map t(x), to
+    be jointly recovered from a single hazy observation I(x).
+  constraints: The observation follows the atmospheric scattering model I(x) = J(x)·t(x)
+    + A·(1 − t(x)), making the inverse problem ill-posed without additional structural
+    priors; t(x) is spatially varying and depends on unknown scene depth.
+  objective: Minimize pixel-level reconstruction error (L1 loss) between the recovered
+    haze-free image and the ground-truth clean image, maximizing PSNR on standard
+    benchmarks.
+  regime: Single-image dehazing with synthetic training data; the method targets high-fidelity
+    pixel reconstruction rather than high-level semantic understanding, operating
+    at full image resolution with multi-scale feature extraction.
+  invariants: The atmospheric scattering model's linear mixing structure constrains
+    the relationship between transmission and airlight; the latent image J(x) must
+    be non-negative and physically plausible; global atmospheric light A is spatially
+    constant across the scene.
 failed_attempts:
 - approach: LayerNorm in Swin Transformer blocks (inherited by SwinIR, Uformer)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: LayerNorm normalizes each token independently along the channel axis, computing per-patch
-    mean and standard deviation, which discards the relative brightness and contrast between patches—critical
-    information for image reconstruction; an autoencoder experiment confirmed that inserting LayerNorm
-    caused visible block artifacts because the network could only memorize statistics of uniform regions
+  why_it_failed: LayerNorm normalizes each token independently along the channel axis,
+    computing per-patch mean and standard deviation, which discards the relative brightness
+    and contrast between patches—critical information for image reconstruction; an
+    autoencoder experiment confirmed that inserting LayerNorm caused visible block
+    artifacts because the network could only memorize statistics of uniform regions
     at the expense of rich-texture areas.
   span: s:008
 - approach: GELU activation function in Transformer blocks for low-level vision
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: GELU's non-monotonic nonlinearity introduces gradient reversal problems when features
-    are decoded back to image-domain pixel signals, unlike high-level vision tasks where features are
-    never inverted to pixels; ablation confirmed the ordering LeakyReLU ≈ ReLU > SoftReLU > GELU for dehazing
-    quality.
+  why_it_failed: GELU's non-monotonic nonlinearity introduces gradient reversal problems
+    when features are decoded back to image-domain pixel signals, unlike high-level
+    vision tasks where features are never inverted to pixels; ablation confirmed the
+    ordering LeakyReLU ≈ ReLU > SoftReLU > GELU for dehazing quality.
   span: s:029
 - approach: Cyclic-shift window partitioning with masked MHSA in Swin Transformer
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Cyclic-shift window partitioning uses masked MHSA that shrinks effective window sizes
-    at image edges; for dehazing, edge pixels are as important as center pixels, and smaller windows at
-    edges bias training by reducing token counts in those regions, degrading reconstruction quality at
-    boundaries.
+  why_it_failed: Cyclic-shift window partitioning uses masked MHSA that shrinks effective
+    window sizes at image edges; for dehazing, edge pixels are as important as center
+    pixels, and smaller windows at edges bias training by reducing token counts in
+    those regions, degrading reconstruction quality at boundaries.
   span: s:009
 operator_interface:
   requires:
-  - A sequential token-based architecture where per-token normalization discards cross-token statistics
-    needed for faithful signal reconstruction
-  - A non-monotonic activation function whose gradient reversals corrupt pixel-domain or signal-domain
-    decoding
-  - A windowed or partitioned attention scheme with boundary effects that shrink effective context at
-    edges
+  - A sequential token-based architecture where per-token normalization discards cross-token
+    statistics needed for faithful signal reconstruction
+  - A non-monotonic activation function whose gradient reversals corrupt pixel-domain
+    or signal-domain decoding
+  - A windowed or partitioned attention scheme with boundary effects that shrink effective
+    context at edges
   produces:
-  - A normalized representation that preserves global feature-map mean and variance via re-injected learned
-    affine statistics
-  - A monotonic smooth activation guaranteeing non-negative derivatives and invertibility for inverse-mapping
-    tasks
+  - A normalized representation that preserves global feature-map mean and variance
+    via re-injected learned affine statistics
+  - A monotonic smooth activation guaranteeing non-negative derivatives and invertibility
+    for inverse-mapping tasks
   - Constant-size attention windows at all spatial positions including boundaries
   conflicts_with:
-  - Tasks where per-token normalization is essential (e.g., classification where inter-token brightness
-    is irrelevant nuisance)
-  - Architectures where cyclic-shift partitioning is deeply coupled to positional-encoding schemes that
-    reflection padding cannot substitute
+  - Tasks where per-token normalization is essential (e.g., classification where inter-token
+    brightness is irrelevant nuisance)
+  - Architectures where cyclic-shift partitioning is deeply coupled to positional-encoding
+    schemes that reflection padding cannot substitute
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: targeted_component_substitution_for_inverse_fidelity
   abstract_form: 'Replace three specific components of a generic token-based architecture—normalization,
-    activation, and boundary-handling—with variants that preserve inter-token statistics, maintain monotonic
-    invertibility, and eliminate boundary receptive-field shrinkage, yielding a modified architecture
-    suited for signal-reconstruction (inverse) tasks rather than high-level recognition tasks.
+    activation, and boundary-handling—with variants that preserve inter-token statistics,
+    maintain monotonic invertibility, and eliminate boundary receptive-field shrinkage,
+    yielding a modified architecture suited for signal-reconstruction (inverse) tasks
+    rather than high-level recognition tasks.
 
     '
-  before_state: 'A token-based architecture (e.g., hierarchical windowed-attention network) designed for
-    high-level vision tasks, where per-token normalization discards cross-token brightness/contrast, a
-    non-monotonic activation introduces gradient reversals, and cyclic-shift partitioning with masked
-    attention shrinks effective windows at boundaries.
+  before_state: 'A token-based architecture (e.g., hierarchical windowed-attention
+    network) designed for high-level vision tasks, where per-token normalization discards
+    cross-token brightness/contrast, a non-monotonic activation introduces gradient
+    reversals, and cyclic-shift partitioning with masked attention shrinks effective
+    windows at boundaries.
 
     '
-  obstacle: 'For inverse problems requiring faithful pixel-level or signal-level reconstruction, per-token
-    normalization destroys inter-token relative statistics (causing block artifacts), non-monotonic activations
-    corrupt the decoded output via gradient reversal, and boundary-shrunk attention windows bias training
-    by reducing token counts at edges—each individually sufficient to degrade reconstruction quality below
-    CNN baselines.
+  obstacle: 'For inverse problems requiring faithful pixel-level or signal-level reconstruction,
+    per-token normalization destroys inter-token relative statistics (causing block
+    artifacts), non-monotonic activations corrupt the decoded output via gradient
+    reversal, and boundary-shrunk attention windows bias training by reducing token
+    counts at edges—each individually sufficient to degrade reconstruction quality
+    below CNN baselines.
 
     '
-  transformation: '(1) Replace per-token normalization with a normalization that computes statistics along
-    spatial+channel axes and re-injects them via learned affine projections at the residual-block output,
-    initialized to identity for fast convergence. (2) Replace the non-monotonic activation with a smooth
-    monotonic approximation parameterized by a shape parameter α, reducing exactly to the hard nonlinearity
-    at α=0. (3) Replace cyclic-shift partitioning with reflection-padding so that shifted windows maintain
-    constant size at all boundaries, eliminating the need for masked attention. Additionally, add a parallel
-    static convolution branch on the value projection before window partitioning to complement the low-pass
-    filtering behavior of attention, and a soft physics-informed reconstruction module that weakly constrains
-    outputs via a generative model while allowing degeneration to unconstrained residual prediction.
+  transformation: '(1) Replace per-token normalization with a normalization that computes
+    statistics along spatial+channel axes and re-injects them via learned affine projections
+    at the residual-block output, initialized to identity for fast convergence. (2)
+    Replace the non-monotonic activation with a smooth monotonic approximation parameterized
+    by a shape parameter α, reducing exactly to the hard nonlinearity at α=0. (3)
+    Replace cyclic-shift partitioning with reflection-padding so that shifted windows
+    maintain constant size at all boundaries, eliminating the need for masked attention.
+    Additionally, add a parallel static convolution branch on the value projection
+    before window partitioning to complement the low-pass filtering behavior of attention,
+    and a soft physics-informed reconstruction module that weakly constrains outputs
+    via a generative model while allowing degeneration to unconstrained residual prediction.
 
     '
-  invariant_exploited: 'Monotonicity of the activation function (non-negative derivative everywhere) ensures
-    invertibility for inverse-mapping tasks; global (spatial+channel) normalization preserves the inter-token
-    mean/variance invariant that per-token normalization destroys; reflection padding preserves the constant-window-size
+  invariant_exploited: 'Monotonicity of the activation function (non-negative derivative
+    everywhere) ensures invertibility for inverse-mapping tasks; global (spatial+channel)
+    normalization preserves the inter-token mean/variance invariant that per-token
+    normalization destroys; reflection padding preserves the constant-window-size
     invariant at boundaries that cyclic shift violates.
 
     '
-  cost_paid: 'Reflection padding adds computational overhead at boundaries (diminishing with image size);
-    the parallel convolution branch adds parameters and FLOPs proportional to the value-projection dimension;
-    the soft reconstruction module requires a generative model assumption (atmospheric scattering model)
-    that may not hold in all domains; the shape parameter α for the smooth activation is a hyperparameter
-    requiring tuning.
+  cost_paid: 'Reflection padding adds computational overhead at boundaries (diminishing
+    with image size); the parallel convolution branch adds parameters and FLOPs proportional
+    to the value-projection dimension; the soft reconstruction module requires a generative
+    model assumption (atmospheric scattering model) that may not hold in all domains;
+    the shape parameter α for the smooth activation is a hyperparameter requiring
+    tuning.
 
     '
   preconditions:
-  - The task requires faithful signal-level reconstruction (not merely high-level recognition), so inter-token
-    statistics and activation invertibility are critical
-  - The architecture uses windowed or partitioned attention where boundary effects are non-negligible
-    relative to total token count
-  - A generative forward model (if used for soft reconstruction) is a reasonable approximation of the
-    observed data-generating process
+  - The task requires faithful signal-level reconstruction (not merely high-level
+    recognition), so inter-token statistics and activation invertibility are critical
+  - The architecture uses windowed or partitioned attention where boundary effects
+    are non-negligible relative to total token count
+  - A generative forward model (if used for soft reconstruction) is a reasonable approximation
+    of the observed data-generating process
   failure_modes:
-  - If the task is high-level recognition (classification, detection) where per-token normalization removes
-    nuisance variation, the RescaleNorm modification is unnecessary and may hurt by retaining irrelevant
-    statistics
-  - If image or signal boundaries constitute a negligible fraction of total tokens (very large inputs),
-    the reflection-padding benefit vanishes while its cost remains
-  - The soft reconstruction module's physics constraint may mislead the network if the assumed generative
-    model is a poor fit to the actual data distribution
-  - The smooth activation with small α approximates the hard nonlinearity closely but may underperform
-    it when sharp nonlinearity is genuinely needed for expressivity
+  - If the task is high-level recognition (classification, detection) where per-token
+    normalization removes nuisance variation, the RescaleNorm modification is unnecessary
+    and may hurt by retaining irrelevant statistics
+  - If image or signal boundaries constitute a negligible fraction of total tokens
+    (very large inputs), the reflection-padding benefit vanishes while its cost remains
+  - The soft reconstruction module's physics constraint may mislead the network if
+    the assumed generative model is a poor fit to the actual data distribution
+  - The smooth activation with small α approximates the hard nonlinearity closely
+    but may underperform it when sharp nonlinearity is genuinely needed for expressivity
 sources:
 - id: ARXIV-2204.03883
   title: Vision Transformers for Single Image Dehazing
@@ -207,6 +222,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

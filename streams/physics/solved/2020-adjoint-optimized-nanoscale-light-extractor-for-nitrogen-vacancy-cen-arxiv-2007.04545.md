@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2007.04545
 kind: solved_problem
-title: Adjoint-optimized nanoscale light extractor for nitrogen-vacancy centers in diamond
+title: Adjoint-optimized nanoscale light extractor for nitrogen-vacancy centers in
+  diamond
 year: 2020
 streams:
 - physics
@@ -12,63 +13,76 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 1702ac538e45dc8ebafcd19b908bba273b754a17c220831fa0089a3ae8d6cc66
-one_sentence_insight: A patterned silicon layer on diamond, designed by adjoint optimization over broadband
-  FDTD simulations, extracts and beams NV-center fluorescence into free space without etching the diamond
-  surface.
-the_trick: The adjoint method computes a sensitivity gradient from forward and adjoint field overlaps
-  across the full broadband NV emission spectrum, evolving a continuous refractive-index profile that
-  is then binarized via conical blurring and a push function into a pure silicon-air structure. Because
-  Maxwell's equations are scale-invariant, optimizing across the broadband spectrum automatically bakes
-  in fabrication robustness, eliminating the need for explicit dilated and eroded variant simulations
-  at each iteration.
-counterfactual: Without adjoint optimization, achieving fabrication robustness would require simulating
-  dilated and eroded structural variants at every iteration, tripling the simulation cost per optimization
-  step as prior frequency-domain approaches demanded. Without the broadband optimization pass, the resulting
-  structure would be sensitive to nanometer-scale fabrication errors and NV positioning tolerances.
+one_sentence_insight: A patterned silicon layer on diamond, designed by adjoint optimization
+  over broadband FDTD simulations, extracts and beams NV-center fluorescence into
+  free space without etching the diamond surface.
+the_trick: The adjoint method computes a sensitivity gradient from forward and adjoint
+  field overlaps across the full broadband NV emission spectrum, evolving a continuous
+  refractive-index profile that is then binarized via conical blurring and a push
+  function into a pure silicon-air structure. Because Maxwell's equations are scale-invariant,
+  optimizing across the broadband spectrum automatically bakes in fabrication robustness,
+  eliminating the need for explicit dilated and eroded variant simulations at each
+  iteration.
+counterfactual: Without adjoint optimization, achieving fabrication robustness would
+  require simulating dilated and eroded structural variants at every iteration, tripling
+  the simulation cost per optimization step as prior frequency-domain approaches demanded.
+  Without the broadband optimization pass, the resulting structure would be sensitive
+  to nanometer-scale fabrication errors and NV positioning tolerances.
 enabling_conditions:
-- Broadband time-domain (FDTD) simulation framework covering the full 635–800 nm NV emission range
-- Scale-invariance of Maxwell's equations enabling broadband optimization to implicitly encode fabrication
-  robustness
-- Column-wise constraint forcing refractive index constant along Z to ensure top-down fabricable geometry
-- Adjoint gradient computation from forward/adjoint field overlaps averaged across both NV dipole orientations
+- Broadband time-domain (FDTD) simulation framework covering the full 635–800 nm NV
+  emission range
+- Scale-invariance of Maxwell's equations enabling broadband optimization to implicitly
+  encode fabrication robustness
+- Column-wise constraint forcing refractive index constant along Z to ensure top-down
+  fabricable geometry
+- Adjoint gradient computation from forward/adjoint field overlaps averaged across
+  both NV dipole orientations
 problem_structure:
-  objects: A continuous refractive-index profile p(r') defined over a 2D cross-section of a silicon layer
-    atop a diamond half-space, with a dipole source (representing the NV center) placed 10 nm below the
-    diamond surface.
-  unknown: The optimal binary (silicon/air) spatial distribution of refractive index in the silicon layer
-    that maximizes far-field collection efficiency and Purcell enhancement simultaneously.
-  constraints: Refractive index must be constant along Z (no vertical material variance) to ensure top-down
-    fabricability; final structure must be binary (pure silicon or air); NV dipole is fixed at 10 nm depth
-    with a specific 35.3° tilt in [100] diamond.
-  objective: Maximize the figure of merit (FoM) combining collection efficiency into a specified numerical-aperture
-    objective and Purcell enhancement of the NV radiative emission rate, broadband over 635–800 nm.
-  regime: Nanoscale photonic structures (sub-wavelength features, ~40 nm blur radius) operating at visible
-    wavelengths (635–800 nm) in a high-index-contrast dielectric system (silicon n≈3.4 on diamond n≈2.4).
-  invariants: Total electromagnetic energy conservation (Maxwell's equations); scale-invariance of Maxwell's
-    equations under wavelength scaling; dipole radiation pattern symmetry in [100] diamond crystal orientation.
+  objects: A continuous refractive-index profile p(r') defined over a 2D cross-section
+    of a silicon layer atop a diamond half-space, with a dipole source (representing
+    the NV center) placed 10 nm below the diamond surface.
+  unknown: The optimal binary (silicon/air) spatial distribution of refractive index
+    in the silicon layer that maximizes far-field collection efficiency and Purcell
+    enhancement simultaneously.
+  constraints: Refractive index must be constant along Z (no vertical material variance)
+    to ensure top-down fabricability; final structure must be binary (pure silicon
+    or air); NV dipole is fixed at 10 nm depth with a specific 35.3° tilt in [100]
+    diamond.
+  objective: Maximize the figure of merit (FoM) combining collection efficiency into
+    a specified numerical-aperture objective and Purcell enhancement of the NV radiative
+    emission rate, broadband over 635–800 nm.
+  regime: Nanoscale photonic structures (sub-wavelength features, ~40 nm blur radius)
+    operating at visible wavelengths (635–800 nm) in a high-index-contrast dielectric
+    system (silicon n≈3.4 on diamond n≈2.4).
+  invariants: Total electromagnetic energy conservation (Maxwell's equations); scale-invariance
+    of Maxwell's equations under wavelength scaling; dipole radiation pattern symmetry
+    in [100] diamond crystal orientation.
 failed_attempts:
-- approach: Etching diamond surfaces to create bullseye gratings, vertical nanowires, solid-immersion
-    metalenses, or parabolic reflectors
+- approach: Etching diamond surfaces to create bullseye gratings, vertical nanowires,
+    solid-immersion metalenses, or parabolic reflectors
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Etching diamond is a complicated fabrication process that can adversely affect NV spin
-    coherence properties, and the resulting dielectric structures provide only FoMs of approximately 10
-    to 20 from collection enhancement alone with little to no Purcell enhancement.
+  why_it_failed: Etching diamond is a complicated fabrication process that can adversely
+    affect NV spin coherence properties, and the resulting dielectric structures provide
+    only FoMs of approximately 10 to 20 from collection enhancement alone with little
+    to no Purcell enhancement.
   span: s:002
-- approach: Structures requiring high numerical aperture oil-immersion objectives for emission collection
+- approach: Structures requiring high numerical aperture oil-immersion objectives
+    for emission collection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches added system complexity by requiring high-NA oil-immersion objectives
-    to efficiently collect emission, rather than solving the extraction problem at the source with a monolithic
-    on-chip structure.
+  why_it_failed: These approaches added system complexity by requiring high-NA oil-immersion
+    objectives to efficiently collect emission, rather than solving the extraction
+    problem at the source with a monolithic on-chip structure.
   span: s:002
 - approach: Resonant plasmonic geometries and theoretical metal-dielectric structures
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: While plasmonic geometries achieved FoMs up to ~35 and theoretical metal-dielectric structures
-    promised FoMs above 100, they required elaborate fabrication (filling etched diamond apertures with
-    metal) and imposed NV positioning tolerances within ~5 nm of the field maximum, making them impractical
-    outside an extremely narrow regime.
+  why_it_failed: While plasmonic geometries achieved FoMs up to ~35 and theoretical
+    metal-dielectric structures promised FoMs above 100, they required elaborate fabrication
+    (filling etched diamond apertures with metal) and imposed NV positioning tolerances
+    within ~5 nm of the field maximum, making them impractical outside an extremely
+    narrow regime.
   span: s:023
 operator_interface:
   requires:
@@ -77,71 +91,82 @@ operator_interface:
   - A known source geometry and emission bandwidth to seed forward simulations
   - A blur kernel and binarization schedule parameterized by increasing sharpness
   produces:
-  - A binary two-material structural design with inherent broadband and fabrication robustness
-  - A sensitivity gradient field averaged over source orientations and constrained to be uniform along
-    the fabrication axis
+  - A binary two-material structural design with inherent broadband and fabrication
+    robustness
+  - A sensitivity gradient field averaged over source orientations and constrained
+    to be uniform along the fabrication axis
   conflicts_with:
   - Source position or orientation varies significantly from the optimized configuration
-  - The figure-of-merit is non-differentiable or discontinuous with respect to the design variables
-  - The required feature size falls below the blur kernel radius, collapsing resolvable structure
+  - The figure-of-merit is non-differentiable or discontinuous with respect to the
+    design variables
+  - The required feature size falls below the blur kernel radius, collapsing resolvable
+    structure
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'A continuous design field is iteratively updated along the adjoint-computed sensitivity
-    gradient of a broadband figure-of-merit, then progressively binarized via a blur-and-push schedule
-    to yield a two-material structure that is inherently robust across the full optimization bandwidth
-    without explicit perturbation simulations.
+  abstract_form: 'A continuous design field is iteratively updated along the adjoint-computed
+    sensitivity gradient of a broadband figure-of-merit, then progressively binarized
+    via a blur-and-push schedule to yield a two-material structure that is inherently
+    robust across the full optimization bandwidth without explicit perturbation simulations.
 
     '
-  before_state: 'A continuous, spatially varying design field seeded from a random distribution between
-    two material endpoints, embedded in a simulation domain with a fixed source geometry and a target
-    figure-of-merit integrated over a broad spectral range.
+  before_state: 'A continuous, spatially varying design field seeded from a random
+    distribution between two material endpoints, embedded in a simulation domain with
+    a fixed source geometry and a target figure-of-merit integrated over a broad spectral
+    range.
 
     '
-  obstacle: 'The design space is high-dimensional and the figure-of-merit is a non-convex functional of
-    the refractive-index distribution; naive gradient descent over full 3D fields produces non-fabricable
-    structures, and achieving robustness to manufacturing perturbations requires simulating dilated and
-    eroded variants at every iteration, tripling computational cost.
+  obstacle: 'The design space is high-dimensional and the figure-of-merit is a non-convex
+    functional of the refractive-index distribution; naive gradient descent over full
+    3D fields produces non-fabricable structures, and achieving robustness to manufacturing
+    perturbations requires simulating dilated and eroded variants at every iteration,
+    tripling computational cost.
 
     '
-  transformation: '(1) Run forward simulations for each source orientation and adjoint simulations for
-    each collection channel; compute the sensitivity gradient G(r'') from forward/adjoint field overlap.
-    (2) Average G column-wise along the fabrication axis to enforce vertical uniformity. (3) Update the
-    design field as p_new = p_old + c·G. (4) Apply a conical blur (fixed radius) to smooth features, then
-    a binarization push with increasing sharpness parameter β that drives the field toward the two material
-    endpoints. Repeat until the field is fully binary.
+  transformation: '(1) Run forward simulations for each source orientation and adjoint
+    simulations for each collection channel; compute the sensitivity gradient G(r'')
+    from forward/adjoint field overlap. (2) Average G column-wise along the fabrication
+    axis to enforce vertical uniformity. (3) Update the design field as p_new = p_old
+    + c·G. (4) Apply a conical blur (fixed radius) to smooth features, then a binarization
+    push with increasing sharpness parameter β that drives the field toward the two
+    material endpoints. Repeat until the field is fully binary.
 
     '
-  invariant_exploited: 'Scale-invariance of the underlying wave equations: optimizing a figure-of-merit
-    integrated over a broadband spectrum automatically penalizes narrowband resonances and sharp geometric
-    features, baking in fabrication robustness without explicit perturbation analysis. Additionally, the
-    adjoint method provides the exact gradient of the broadband objective from a single forward and a
-    single adjoint simulation per channel, independent of the number of design variables.
+  invariant_exploited: 'Scale-invariance of the underlying wave equations: optimizing
+    a figure-of-merit integrated over a broadband spectrum automatically penalizes
+    narrowband resonances and sharp geometric features, baking in fabrication robustness
+    without explicit perturbation analysis. Additionally, the adjoint method provides
+    the exact gradient of the broadband objective from a single forward and a single
+    adjoint simulation per channel, independent of the number of design variables.
 
     '
-  cost_paid: 'Two forward and two adjoint broadband time-domain simulations per optimization iteration;
-    a blur kernel whose radius sets the minimum resolvable feature size; a fixed source depth and orientation
-    baked into the optimization, limiting tolerance to deviations from that configuration.
+  cost_paid: 'Two forward and two adjoint broadband time-domain simulations per optimization
+    iteration; a blur kernel whose radius sets the minimum resolvable feature size;
+    a fixed source depth and orientation baked into the optimization, limiting tolerance
+    to deviations from that configuration.
 
     '
   preconditions:
-  - The figure-of-merit must be differentiable with respect to the continuous design field via a computable
-    forward/adjoint overlap integral
-  - The source geometry (position, orientation, emission spectrum) must be fixed and known a priori
-  - The design must be constrained to be uniform along at least one axis (column-wise averaging) to ensure
-    top-down fabricability
-  - The blur kernel radius must be compatible with the minimum feature size achievable by the target fabrication
-    process
+  - The figure-of-merit must be differentiable with respect to the continuous design
+    field via a computable forward/adjoint overlap integral
+  - The source geometry (position, orientation, emission spectrum) must be fixed and
+    known a priori
+  - The design must be constrained to be uniform along at least one axis (column-wise
+    averaging) to ensure top-down fabricability
+  - The blur kernel radius must be compatible with the minimum feature size achievable
+    by the target fabrication process
   failure_modes:
-  - Source position or orientation deviates significantly from the optimized configuration, causing rapid
-    performance degradation beyond the tolerance window
-  - The optimization converges to a local minimum in the non-convex landscape, yielding suboptimal figure-of-merit
-  - Required feature sizes fall below the blur kernel radius, causing the binarization to erase critical
-    structure
-  - The broadband integration bandwidth is too narrow, losing the automatic robustness benefit and requiring
-    explicit perturbation simulations
+  - Source position or orientation deviates significantly from the optimized configuration,
+    causing rapid performance degradation beyond the tolerance window
+  - The optimization converges to a local minimum in the non-convex landscape, yielding
+    suboptimal figure-of-merit
+  - Required feature sizes fall below the blur kernel radius, causing the binarization
+    to erase critical structure
+  - The broadband integration bandwidth is too narrow, losing the automatic robustness
+    benefit and requiring explicit perturbation simulations
 sources:
 - id: ARXIV-2007.04545
-  title: Adjoint-optimized nanoscale light extractor for nitrogen-vacancy centers in diamond
+  title: Adjoint-optimized nanoscale light extractor for nitrogen-vacancy centers
+    in diamond
   url: https://arxiv.org/abs/2007.04545
 solves:
 - P-adjoint-optimized-nanoscale-light-extractor-for-nitrogen
@@ -185,6 +210,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

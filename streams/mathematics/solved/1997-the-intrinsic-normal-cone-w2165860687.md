@@ -12,129 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7132266b98aaab686b51d5a1b044ebeef40192345345f1844d50ad274e3d1085
-one_sentence_insight: The intrinsic normal cone embeds canonically into a vector bundle stack built from
-  the cotangent complex, yielding a virtual fundamental class without any ambient embedding.
-the_trick: Replace the extrinsic normal cone (which depends on a choice of embedding into a smooth ambient
-  scheme) by an intrinsic object constructed from the cotangent complex via the functor h¹/h⁰ applied
-  to the dual of the flat pullback, producing an abelian cone stack that encodes all first-order deformation
-  and obstruction data of X at every point. This cone stack naturally sits inside a vector bundle stack
-  derived from any perfect obstruction theory, so intersecting with the zero section yields a canonical
-  virtual fundamental class independent of any embedding choice.
-counterfactual: Without the intrinsic construction, one must embed X into a smooth ambient space to define
-  a normal cone, making the resulting virtual class depend on the arbitrary choice of embedding and preventing
-  a canonical, moduli-independent definition.
+one_sentence_insight: The intrinsic normal cone embeds canonically into a vector bundle
+  stack built from the cotangent complex, yielding a virtual fundamental class without
+  any ambient embedding.
+the_trick: Replace the extrinsic normal cone (which depends on a choice of embedding
+  into a smooth ambient scheme) by an intrinsic object constructed from the cotangent
+  complex via the functor h¹/h⁰ applied to the dual of the flat pullback, producing
+  an abelian cone stack that encodes all first-order deformation and obstruction data
+  of X at every point. This cone stack naturally sits inside a vector bundle stack
+  derived from any perfect obstruction theory, so intersecting with the zero section
+  yields a canonical virtual fundamental class independent of any embedding choice.
+counterfactual: Without the intrinsic construction, one must embed X into a smooth
+  ambient space to define a normal cone, making the resulting virtual class depend
+  on the arbitrary choice of embedding and preventing a canonical, moduli-independent
+  definition.
 enabling_conditions:
-- '{''The cotangent complex L_X^• satisfies Condition (★)'': ''cohomology vanishes in positive degrees
-  and h⁰, h⁻¹ are coherent sheaves.''}'
-- The perfect obstruction theory morphism φ induces h⁰(φ) as an isomorphism and h⁻¹(φ) as a surjection,
-  ensuring the dual map is a closed immersion.
-- Chow groups for Artin stacks are available (or the obstruction theory is globally presented by vector
-  bundles, reducing to classical intersection theory).
+- '{''The cotangent complex L_X^• satisfies Condition (★)'': ''cohomology vanishes
+  in positive degrees and h⁰, h⁻¹ are coherent sheaves.''}'
+- The perfect obstruction theory morphism φ induces h⁰(φ) as an isomorphism and h⁻¹(φ)
+  as a surjection, ensuring the dual map is a closed immersion.
+- Chow groups for Artin stacks are available (or the obstruction theory is globally
+  presented by vector bundles, reducing to classical intersection theory).
 problem_structure:
-  objects: Moduli spaces in algebraic geometry, their cotangent complexes L_X^•, perfect obstruction theories
-    (two-term complexes mapping to the cotangent complex), abelian cone stacks, vector bundle stacks,
-    and Chow groups of Artin stacks.
-  unknown: A canonical virtual fundamental class of the expected dimension on moduli spaces that may be
-    singular or have components of unexpected dimension.
-  constraints: The construction must be intrinsic to X (no ambient embedding), must work for arbitrary
-    perfect obstruction theories satisfying Condition (★), and must produce a closed immersion of the
-    normal cone into the vector bundle stack.
-  objective: Define a virtual fundamental class via intersection of the intrinsic normal cone with the
-    zero section of a vector bundle stack, valid on any moduli space equipped with a perfect obstruction
-    theory.
-  regime: General algebraic geometry over arbitrary base fields; applies to moduli spaces of stable maps,
-    sheaves, and varieties where deformation theory is governed by a two-term perfect obstruction theory.
-  invariants: The virtual fundamental class is invariant under quasi-isomorphism of the obstruction theory
-    complex and independent of the choice of embedding, depending only on the intrinsic deformation theory
-    of X.
+  objects: Moduli spaces in algebraic geometry, their cotangent complexes L_X^•, perfect
+    obstruction theories (two-term complexes mapping to the cotangent complex), abelian
+    cone stacks, vector bundle stacks, and Chow groups of Artin stacks.
+  unknown: A canonical virtual fundamental class of the expected dimension on moduli
+    spaces that may be singular or have components of unexpected dimension.
+  constraints: The construction must be intrinsic to X (no ambient embedding), must
+    work for arbitrary perfect obstruction theories satisfying Condition (★), and
+    must produce a closed immersion of the normal cone into the vector bundle stack.
+  objective: Define a virtual fundamental class via intersection of the intrinsic
+    normal cone with the zero section of a vector bundle stack, valid on any moduli
+    space equipped with a perfect obstruction theory.
+  regime: General algebraic geometry over arbitrary base fields; applies to moduli
+    spaces of stable maps, sheaves, and varieties where deformation theory is governed
+    by a two-term perfect obstruction theory.
+  invariants: The virtual fundamental class is invariant under quasi-isomorphism of
+    the obstruction theory complex and independent of the choice of embedding, depending
+    only on the intrinsic deformation theory of X.
 failed_attempts:
 - approach: Extrinsic normal cone via embedding into a smooth ambient scheme
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The classical normal cone N_X is defined only relative to a specific embedding X ↪ Y
-    into a smooth ambient scheme Y, so the resulting class is not an invariant of X itself but depends
-    on the arbitrary choice of embedding, which is problematic for moduli spaces where no canonical smooth
-    ambient exists.
+  why_it_failed: The classical normal cone N_X is defined only relative to a specific
+    embedding X ↪ Y into a smooth ambient scheme Y, so the resulting class is not
+    an invariant of X itself but depends on the arbitrary choice of embedding, which
+    is problematic for moduli spaces where no canonical smooth ambient exists.
   span: s:004
 - approach: Direct use of Chow groups on Artin stacks for intersection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Chow groups for Artin stacks were not available at the time, creating a second technical
-    bottleneck that prevented defining the virtual fundamental class by intersecting the intrinsic normal
-    cone with the zero section inside a vector bundle stack.
+  why_it_failed: Chow groups for Artin stacks were not available at the time, creating
+    a second technical bottleneck that prevented defining the virtual fundamental
+    class by intersecting the intrinsic normal cone with the zero section inside a
+    vector bundle stack.
   span: s:004
 operator_interface:
   requires:
-  - A two-term complex in the derived category serving as a perfect obstruction theory, with cohomology
-    concentrated in degrees 0 and -1 and coherent in those degrees (Condition ★)
-  - A morphism from the obstruction theory complex to the cotangent complex such that h⁰ is an isomorphism
-    and h⁻¹ is surjective (ensuring closed immersion)
-  - A graded symmetric-algebra framework (abelian cone construction) to convert sheaf cohomology data
-    into a geometric cone stack
+  - A two-term complex in the derived category serving as a perfect obstruction theory,
+    with cohomology concentrated in degrees 0 and -1 and coherent in those degrees
+    (Condition ★)
+  - A morphism from the obstruction theory complex to the cotangent complex such that
+    h⁰ is an isomorphism and h⁻¹ is surjective (ensuring closed immersion)
+  - A graded symmetric-algebra framework (abelian cone construction) to convert sheaf
+    cohomology data into a geometric cone stack
   produces:
-  - A closed subcone stack canonically embedded in a vector bundle stack, independent of any ambient embedding
-    choice
-  - A virtual fundamental class obtained by intersecting the subcone with the zero section of the ambient
-    bundle stack, yielding an intersection-theoretic invariant of the expected dimension
+  - A closed subcone stack canonically embedded in a vector bundle stack, independent
+    of any ambient embedding choice
+  - A virtual fundamental class obtained by intersecting the subcone with the zero
+    section of the ambient bundle stack, yielding an intersection-theoretic invariant
+    of the expected dimension
   conflicts_with:
-  - When the cotangent complex has nonvanishing cohomology in positive degrees, the h¹/h⁰ functor fails
-    to produce an abelian cone stack and the construction collapses
-  - When h⁰ of the obstruction morphism is not an isomorphism or h⁻¹ is not surjective, the image is not
-    a closed immersion and no well-defined subcone exists
+  - When the cotangent complex has nonvanishing cohomology in positive degrees, the
+    h¹/h⁰ functor fails to produce an abelian cone stack and the construction collapses
+  - When h⁰ of the obstruction morphism is not an isomorphism or h⁻¹ is not surjective,
+    the image is not a closed immersion and no well-defined subcone exists
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: intrinsic_cone_stack_realization
-  abstract_form: 'Replace an extrinsic, embedding-dependent normal cone by a canonical closed cone stack
-    built intrinsically from a derived-category obstruction complex, then extract a well-defined intersection
-    class by cutting the cone stack with the zero section of an ambient vector bundle stack.
+  abstract_form: 'Replace an extrinsic, embedding-dependent normal cone by a canonical
+    closed cone stack built intrinsically from a derived-category obstruction complex,
+    then extract a well-defined intersection class by cutting the cone stack with
+    the zero section of an ambient vector bundle stack.
 
     '
-  before_state: 'A geometric object whose local deformation theory is encoded in a derived complex, but
-    whose normal cone can only be defined relative to a choice of smooth ambient embedding, making any
-    resulting class embedding-dependent and non-canonical.
+  before_state: 'A geometric object whose local deformation theory is encoded in a
+    derived complex, but whose normal cone can only be defined relative to a choice
+    of smooth ambient embedding, making any resulting class embedding-dependent and
+    non-canonical.
 
     '
-  obstacle: 'The normal cone depends on an extrinsic embedding into a smooth ambient space; no canonical
-    intrinsic construction exists because the relevant stack-theoretic language (abelian cone stacks,
-    Picard stacks from two-term complexes) has not been brought to bear, and Chow groups for Artin stacks
-    are unavailable to perform the final intersection.
+  obstacle: 'The normal cone depends on an extrinsic embedding into a smooth ambient
+    space; no canonical intrinsic construction exists because the relevant stack-theoretic
+    language (abelian cone stacks, Picard stacks from two-term complexes) has not
+    been brought to bear, and Chow groups for Artin stacks are unavailable to perform
+    the final intersection.
 
     '
-  transformation: '(1) Apply the h¹/h⁰ functor to the dual of the flat pullback of the cotangent complex,
-    producing an abelian cone stack that encodes all first-order deformation and obstruction data intrinsically.
-    (2) Map this cone stack into the vector bundle stack obtained by applying h¹/h⁰ to the dual of the
-    obstruction theory complex, yielding a closed subcone stack. (3) Intersect the subcone with the zero
-    section of the bundle stack to obtain a class of the expected dimension.
+  transformation: '(1) Apply the h¹/h⁰ functor to the dual of the flat pullback of
+    the cotangent complex, producing an abelian cone stack that encodes all first-order
+    deformation and obstruction data intrinsically. (2) Map this cone stack into the
+    vector bundle stack obtained by applying h¹/h⁰ to the dual of the obstruction
+    theory complex, yielding a closed subcone stack. (3) Intersect the subcone with
+    the zero section of the bundle stack to obtain a class of the expected dimension.
 
     '
-  invariant_exploited: 'The quasi-isomorphism invariance of the h¹/h⁰ functor (Proposition 2.1): it sends
-    quasi-isomorphisms of two-term complexes to isomorphisms of Picard stacks, so the resulting cone stack
-    depends only on the derived equivalence class of the obstruction theory, not on any particular representative
-    or embedding.
+  invariant_exploited: 'The quasi-isomorphism invariance of the h¹/h⁰ functor (Proposition
+    2.1): it sends quasi-isomorphisms of two-term complexes to isomorphisms of Picard
+    stacks, so the resulting cone stack depends only on the derived equivalence class
+    of the obstruction theory, not on any particular representative or embedding.
 
     '
-  cost_paid: 'Requires working in the category of algebraic stacks (Artin cones and cone stacks) rather
-    than schemes; requires the obstruction theory to satisfy Condition ★ (cohomology concentrated in degrees
-    0, −1 and coherent there); requires either a global two-term resolution by vector bundles to avoid
-    Chow groups of stacks, or an alternative Riemann–Roch theorem for stacks to pass from Chow groups
-    to K-theory.
+  cost_paid: 'Requires working in the category of algebraic stacks (Artin cones and
+    cone stacks) rather than schemes; requires the obstruction theory to satisfy Condition
+    ★ (cohomology concentrated in degrees 0, −1 and coherent there); requires either
+    a global two-term resolution by vector bundles to avoid Chow groups of stacks,
+    or an alternative Riemann–Roch theorem for stacks to pass from Chow groups to
+    K-theory.
 
     '
   preconditions:
-  - The cotangent complex has cohomology vanishing in all positive degrees and coherent cohomology in
-    degrees 0 and −1 (Condition ★)
-  - A perfect obstruction theory exists, i.e., a two-term complex with a morphism to the cotangent complex
-    inducing h⁰-isomorphism and h⁻¹-surjection on cohomology sheaves
-  - The base scheme admits a well-behaved theory of algebraic stacks (smooth surjective presentations,
-    symmetric algebras of coherent sheaves)
+  - The cotangent complex has cohomology vanishing in all positive degrees and coherent
+    cohomology in degrees 0 and −1 (Condition ★)
+  - A perfect obstruction theory exists, i.e., a two-term complex with a morphism
+    to the cotangent complex inducing h⁰-isomorphism and h⁻¹-surjection on cohomology
+    sheaves
+  - The base scheme admits a well-behaved theory of algebraic stacks (smooth surjective
+    presentations, symmetric algebras of coherent sheaves)
   failure_modes:
-  - If the cotangent complex has nonzero cohomology in positive degrees (object not quasi-smooth in the
-    derived sense), h¹/h⁰ fails to yield an abelian cone stack and the intrinsic normal cone is undefined
-  - If h⁰ of the obstruction morphism is not an isomorphism or h⁻¹ is not surjective, the image is not
-    a closed immersion, so no closed subcone exists inside the bundle stack
-  - Without a global resolution by vector bundles, the final intersection with the zero section cannot
-    be carried out in classical Chow theory, requiring an alternative (e.g., virtual structure sheaf)
-    that demands a Riemann–Roch theorem for stacks
+  - If the cotangent complex has nonzero cohomology in positive degrees (object not
+    quasi-smooth in the derived sense), h¹/h⁰ fails to yield an abelian cone stack
+    and the intrinsic normal cone is undefined
+  - If h⁰ of the obstruction morphism is not an isomorphism or h⁻¹ is not surjective,
+    the image is not a closed immersion, so no closed subcone exists inside the bundle
+    stack
+  - Without a global resolution by vector bundles, the final intersection with the
+    zero section cannot be carried out in classical Chow theory, requiring an alternative
+    (e.g., virtual structure sheaf) that demands a Riemann–Roch theorem for stacks
 sources:
 - id: W2165860687
   title: The intrinsic normal cone
@@ -178,6 +193,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

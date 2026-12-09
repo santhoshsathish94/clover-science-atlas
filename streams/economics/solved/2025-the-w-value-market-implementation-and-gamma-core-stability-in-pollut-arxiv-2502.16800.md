@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2502.16800
 kind: solved_problem
-title: 'The w-value: Market Implementation and gamma-Core Stability in Pollution-Control Games'
+title: 'The w-value: Market Implementation and gamma-Core Stability in Pollution-Control
+  Games'
 year: 2025
 streams:
 - economics
@@ -12,17 +13,18 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 9a65b924967328d47f986b5ae7bd444c533fc5d9ff4d368aa2d031c8153ccff0
-one_sentence_insight: The w-value decomposes cooperative pollution-control games into price-setting and
-  permit-allocation sub-games, yielding a unique γ-core-stable welfare allocation implementable via a
-  simple market mechanism.
-the_trick: The paper proves that any equilibrium must achieve Pareto optimality through specific price
-  constraints (Sub-game 1), and that welfare distribution depends solely on initial permit allocation
-  regardless of those prices (Sub-game 2). This two-step decomposition reduces the full cooperative game
-  to sequentially solvable sub-problems, each governed by clean lemmas, making both computation and γ-core
-  stability tractable.
-counterfactual: Without the decomposition, agents would need to negotiate over all policy instruments
-  simultaneously, making computation intractable and stability analysis opaque. The γ-core membership
-  guarantee would remain unproven because no clean separation exists between efficiency and distribution.
+one_sentence_insight: The w-value decomposes cooperative pollution-control games into
+  price-setting and permit-allocation sub-games, yielding a unique γ-core-stable welfare
+  allocation implementable via a simple market mechanism.
+the_trick: The paper proves that any equilibrium must achieve Pareto optimality through
+  specific price constraints (Sub-game 1), and that welfare distribution depends solely
+  on initial permit allocation regardless of those prices (Sub-game 2). This two-step
+  decomposition reduces the full cooperative game to sequentially solvable sub-problems,
+  each governed by clean lemmas, making both computation and γ-core stability tractable.
+counterfactual: Without the decomposition, agents would need to negotiate over all
+  policy instruments simultaneously, making computation intractable and stability
+  analysis opaque. The γ-core membership guarantee would remain unproven because no
+  clean separation exists between efficiency and distribution.
 enabling_conditions:
 - Standard concavity and convexity assumptions on revenue and damage functions
 - Inada condition guaranteeing interior emission solutions
@@ -30,112 +32,130 @@ enabling_conditions:
 - Coalition rationality (Lemma 1) justifying treating coalitions as single agents
 - γ-core deviation concept where outsiders remain as singletons
 problem_structure:
-  objects: Cooperative transferable-utility game with N agents, each holding an emission revenue function
-    R_i(s_i) and a damage function D_i(S) over aggregate pollution stock S. Coalition structures, price
-    vectors (taxes/subsidies), and initial permit allocations are the manipulable objects.
-  unknown: A unique welfare allocation vector (the w-value) that is simultaneously Pareto-optimal, market-equilibrium-consistent,
-    fiscally balanced, and γ-core-stable.
-  constraints: Pareto optimality requires marginal revenue of each agent to equal total marginal damage.
-    Fiscal balance requires total subsidies to equal total taxes. Inada conditions enforce interior solutions.
-    Concavity/convexity of revenue and damage functions must hold.
-  objective: Prove existence, uniqueness, and γ-core membership of the w-value, and provide a constructive
-    market mechanism that implements it.
-  regime: Finite-agent cooperative game theory with continuous emission strategies, smooth differentiable
-    revenue and damage functions, and monetary transferability of welfare.
-  invariants: Total welfare at equilibrium equals the Pareto-optimal total welfare regardless of initial
-    permit allocation (Lemma 7). All coalition members share the same marginal condition at any coalition
-    optimum (Lemma 1). Any agent deviating to non-cooperative behavior prevents Pareto optimality (Lemma
-    6).
+  objects: Cooperative transferable-utility game with N agents, each holding an emission
+    revenue function R_i(s_i) and a damage function D_i(S) over aggregate pollution
+    stock S. Coalition structures, price vectors (taxes/subsidies), and initial permit
+    allocations are the manipulable objects.
+  unknown: A unique welfare allocation vector (the w-value) that is simultaneously
+    Pareto-optimal, market-equilibrium-consistent, fiscally balanced, and γ-core-stable.
+  constraints: Pareto optimality requires marginal revenue of each agent to equal
+    total marginal damage. Fiscal balance requires total subsidies to equal total
+    taxes. Inada conditions enforce interior solutions. Concavity/convexity of revenue
+    and damage functions must hold.
+  objective: Prove existence, uniqueness, and γ-core membership of the w-value, and
+    provide a constructive market mechanism that implements it.
+  regime: Finite-agent cooperative game theory with continuous emission strategies,
+    smooth differentiable revenue and damage functions, and monetary transferability
+    of welfare.
+  invariants: Total welfare at equilibrium equals the Pareto-optimal total welfare
+    regardless of initial permit allocation (Lemma 7). All coalition members share
+    the same marginal condition at any coalition optimum (Lemma 1). Any agent deviating
+    to non-cooperative behavior prevents Pareto optimality (Lemma 6).
 failed_attempts:
-- approach: Treating coalitions as single agents without proving coalition rationality (Chander and Wooders
-    2010, Chander 2007)
+- approach: Treating coalitions as single agents without proving coalition rationality
+    (Chander and Wooders 2010, Chander 2007)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior work assumed coalition behavior without mathematically establishing why members
-    would accept collective decision-making, leaving a foundational gap in the rationality premise that
-    undermined the entire solution concept.
+  why_it_failed: Prior work assumed coalition behavior without mathematically establishing
+    why members would accept collective decision-making, leaving a foundational gap
+    in the rationality premise that undermined the entire solution concept.
   span: s:025
 - approach: Solving the full cooperative game without decomposing into sub-games
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Without decomposing the cooperative game into logically connected sub-games, it was unclear
-    which policy instruments drive efficiency versus distribution, making stability analysis opaque and
-    computational methods for finding stable allocations unavailable.
+  why_it_failed: Without decomposing the cooperative game into logically connected
+    sub-games, it was unclear which policy instruments drive efficiency versus distribution,
+    making stability analysis opaque and computational methods for finding stable
+    allocations unavailable.
   span: s:015
 - approach: Seeking stable allocations without proving γ-core membership
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The γ-core stability property—guaranteeing resistance to coalitional deviations—had not
-    been established for any practical solution concept in pollution-control games, leaving allocations
-    vulnerable to coalition breakdowns with no theoretical safeguard.
+  why_it_failed: The γ-core stability property—guaranteeing resistance to coalitional
+    deviations—had not been established for any practical solution concept in pollution-control
+    games, leaving allocations vulnerable to coalition breakdowns with no theoretical
+    safeguard.
   span: s:002
 operator_interface:
   requires:
-  - Agents with concave revenue and convex damage functions over a shared resource stock
+  - Agents with concave revenue and convex damage functions over a shared resource
+    stock
   - Transferable utility measured in a common monetary unit
   - Interior solutions guaranteed (e.g., Inada-type boundary conditions)
   - Coalition formation governed by γ-core assumptions (outsiders remain as singletons)
   produces:
-  - A unique Pareto-optimal, γ-core-stable allocation decomposed into price constraints and initial permit
-    distribution
-  - Proof that any equilibrium achieves total Pareto-optimal welfare regardless of permit allocation
-  - A computationally feasible two-step procedure replacing joint negotiation over all instruments
+  - A unique Pareto-optimal, γ-core-stable allocation decomposed into price constraints
+    and initial permit distribution
+  - Proof that any equilibrium achieves total Pareto-optimal welfare regardless of
+    permit allocation
+  - A computationally feasible two-step procedure replacing joint negotiation over
+    all instruments
   conflicts_with:
-  - Non-transferable utility settings where welfare cannot be compared in a single monetary metric
-  - Settings where boundary conditions fail (e.g., zero or infinite marginal values at domain edges)
-  - Strategic environments where deviating coalitions can absorb outsiders, violating γ-core singleton
-    assumption
+  - Non-transferable utility settings where welfare cannot be compared in a single
+    monetary metric
+  - Settings where boundary conditions fail (e.g., zero or infinite marginal values
+    at domain edges)
+  - Strategic environments where deviating coalitions can absorb outsiders, violating
+    γ-core singleton assumption
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A cooperative game over a shared resource is decomposed into two sequentially solvable
-    sub-games—one determining price constraints for efficiency and one determining initial allocation
-    for distribution—yielding a unique, core-stable solution implementable via a simple market mechanism.
+  abstract_form: 'A cooperative game over a shared resource is decomposed into two
+    sequentially solvable sub-games—one determining price constraints for efficiency
+    and one determining initial allocation for distribution—yielding a unique, core-stable
+    solution implementable via a simple market mechanism.
 
     '
-  before_state: 'A cooperative game with N agents sharing a common resource, where agents have private
-    payoff functions and can form coalitions, but no tractable method exists to compute a stable, efficient
-    allocation; coalition rationality is unproven and joint negotiation over all policy instruments is
-    intractable.
+  before_state: 'A cooperative game with N agents sharing a common resource, where
+    agents have private payoff functions and can form coalitions, but no tractable
+    method exists to compute a stable, efficient allocation; coalition rationality
+    is unproven and joint negotiation over all policy instruments is intractable.
 
     '
-  obstacle: 'The full cooperative game couples efficiency (price/tax design) and distribution (initial
-    endowment allocation) into a single intractable negotiation problem, with no proof that coalitions
-    behave rationally or that any solution concept resists coalitional deviations.
+  obstacle: 'The full cooperative game couples efficiency (price/tax design) and distribution
+    (initial endowment allocation) into a single intractable negotiation problem,
+    with no proof that coalitions behave rationally or that any solution concept resists
+    coalitional deviations.
 
     '
-  transformation: '(1) Prove coalition rationality via a shared marginal condition (Lemma 1), justifying
-    single-agent treatment of coalitions. (2) Decompose the game into Sub-game 1 (price constraints ensuring
-    Pareto optimality via necessary-and-sufficient conditions) and Sub-game 2 (initial permit allocation
-    determining welfare distribution). (3) Prove that total equilibrium welfare is invariant to permit
-    allocation (Lemma 7), decoupling efficiency from distribution. (4) Axiomatize the solution (PO + ME
-    + FB) to establish uniqueness within the γ-core.
+  transformation: '(1) Prove coalition rationality via a shared marginal condition
+    (Lemma 1), justifying single-agent treatment of coalitions. (2) Decompose the
+    game into Sub-game 1 (price constraints ensuring Pareto optimality via necessary-and-sufficient
+    conditions) and Sub-game 2 (initial permit allocation determining welfare distribution).
+    (3) Prove that total equilibrium welfare is invariant to permit allocation (Lemma
+    7), decoupling efficiency from distribution. (4) Axiomatize the solution (PO +
+    ME + FB) to establish uniqueness within the γ-core.
 
     '
-  invariant_exploited: 'The marginal-condition identity shared by all coalition members at their joint
-    optimum (Lemma 1) and the invariance of total equilibrium welfare to initial allocation (Lemma 7)
-    together ensure that efficiency and distribution are orthogonal degrees of freedom.
+  invariant_exploited: 'The marginal-condition identity shared by all coalition members
+    at their joint optimum (Lemma 1) and the invariance of total equilibrium welfare
+    to initial allocation (Lemma 7) together ensure that efficiency and distribution
+    are orthogonal degrees of freedom.
 
     '
-  cost_paid: 'Requires concavity/convexity regularity on payoff functions and interior-solution boundary
-    conditions; assumes transferable utility in a common metric; γ-core stability holds only under the
-    singleton-deviation assumption for outsiders.
+  cost_paid: 'Requires concavity/convexity regularity on payoff functions and interior-solution
+    boundary conditions; assumes transferable utility in a common metric; γ-core stability
+    holds only under the singleton-deviation assumption for outsiders.
 
     '
   preconditions:
-  - Concave revenue and convex damage (or cost) functions on each agent's strategy space
+  - Concave revenue and convex damage (or cost) functions on each agent's strategy
+    space
   - Transferable utility measured in a single monetary unit
   - Interior solutions guaranteed (Inada-type or equivalent boundary conditions)
   - Coalition deviation model follows γ-core convention (non-deviators remain as singletons)
   failure_modes:
-  - Non-transferable utility invalidates the monetary welfare comparison underlying the decomposition
-  - Boundary solutions (e.g., zero emissions for some agent) break the interior first-order conditions
-    used in Lemma 1
-  - If deviating coalitions can absorb outsiders, γ-core membership no longer guarantees stability
-  - Non-concave or non-convex payoff structures cause multiple equilibria, breaking uniqueness of the
-    w-value
+  - Non-transferable utility invalidates the monetary welfare comparison underlying
+    the decomposition
+  - Boundary solutions (e.g., zero emissions for some agent) break the interior first-order
+    conditions used in Lemma 1
+  - If deviating coalitions can absorb outsiders, γ-core membership no longer guarantees
+    stability
+  - Non-concave or non-convex payoff structures cause multiple equilibria, breaking
+    uniqueness of the w-value
 sources:
 - id: ARXIV-2502.16800
-  title: 'The w-value: Market Implementation and gamma-Core Stability in Pollution-Control Games'
+  title: 'The w-value: Market Implementation and gamma-Core Stability in Pollution-Control
+    Games'
   url: https://arxiv.org/abs/2502.16800
 solves:
 - P-the-w-value-market-implementation-and-gamma-core-stabili
@@ -180,6 +200,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

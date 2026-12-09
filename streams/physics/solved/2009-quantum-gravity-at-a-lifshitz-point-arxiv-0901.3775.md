@@ -12,133 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a60d76503ff7d18f592e0a4a2b3734e23a9e8f35d054706f3aef4c57a7f24af7
-one_sentence_insight: Gravity in 3+1 dimensions becomes power-counting renormalizable by abandoning Lorentz
-  invariance at short distances and adopting anisotropic scaling with dynamical critical exponent z=3.
-the_trick: Replace the relativistic graviton propagator ~1/(ω²−k²) with an anisotropic propagator ~1/(ω²−G(k²)^z)
-  where z=3, which improves UV behavior without introducing ghost poles because only first-order time
-  derivatives appear. Space and time scale differently (t→b³t, x→bx), making the gravitational coupling
-  dimensionless and bounding the degree of divergence to a constant, so only finitely many counterterms
-  are needed. Lorentz symmetry is then recovered as an accidental infrared symmetry driven by relevant
-  deformations.
-counterfactual: Without anisotropic scaling (i.e., enforcing z=1), the dimensionful coupling [G_N]=−2
-  forces an infinite tower of ever-higher-curvature counterterms, rendering the theory non-renormalizable
-  beyond effective-field-theory use. Adding relativistic higher-derivative corrections instead cures UV
-  divergences but introduces ghost excitations that violate perturbative unitarity.
+one_sentence_insight: Gravity in 3+1 dimensions becomes power-counting renormalizable
+  by abandoning Lorentz invariance at short distances and adopting anisotropic scaling
+  with dynamical critical exponent z=3.
+the_trick: Replace the relativistic graviton propagator ~1/(ω²−k²) with an anisotropic
+  propagator ~1/(ω²−G(k²)^z) where z=3, which improves UV behavior without introducing
+  ghost poles because only first-order time derivatives appear. Space and time scale
+  differently (t→b³t, x→bx), making the gravitational coupling dimensionless and bounding
+  the degree of divergence to a constant, so only finitely many counterterms are needed.
+  Lorentz symmetry is then recovered as an accidental infrared symmetry driven by
+  relevant deformations.
+counterfactual: Without anisotropic scaling (i.e., enforcing z=1), the dimensionful
+  coupling [G_N]=−2 forces an infinite tower of ever-higher-curvature counterterms,
+  rendering the theory non-renormalizable beyond effective-field-theory use. Adding
+  relativistic higher-derivative corrections instead cures UV divergences but introduces
+  ghost excitations that violate perturbative unitarity.
 enabling_conditions:
-- Anisotropic scaling with dynamical critical exponent z=3 in 3+1 dimensions (z≥D for power-counting renormalizability)
-- Foliation-preserving diffeomorphism invariance Diff_F replacing full spacetime diffeomorphism invariance
-- Kinetic term built from extrinsic curvature K_ij of spatial leaves, containing only first-order time
-  derivatives to avoid ghosts
-- Relevant deformations (lower-dimension operators) that drive z→1 in the infrared, recovering Lorentz
-  invariance accidentally
-- Detailed balance condition to reduce proliferation of independent coupling constants via Cotton tensor
-  geometry
+- Anisotropic scaling with dynamical critical exponent z=3 in 3+1 dimensions (z≥D
+  for power-counting renormalizability)
+- Foliation-preserving diffeomorphism invariance Diff_F replacing full spacetime diffeomorphism
+  invariance
+- Kinetic term built from extrinsic curvature K_ij of spatial leaves, containing only
+  first-order time derivatives to avoid ghosts
+- Relevant deformations (lower-dimension operators) that drive z→1 in the infrared,
+  recovering Lorentz invariance accidentally
+- Detailed balance condition to reduce proliferation of independent coupling constants
+  via Cotton tensor geometry
 problem_structure:
-  objects: Dynamical spatial metric g_ij on a foliated 3+1-dimensional spacetime manifold, extrinsic curvature
-    K_ij of constant-time leaves, and the gravitational coupling κ (or equivalently G_N). The foliation
-    defines a preferred time slicing with codimension-one hypersurfaces.
-  unknown: Whether a self-contained quantum field theory of gravity exists in 3+1 dimensions that is power-counting
-    renormalizable, unitary (ghost-free), and flows to general relativity with Lorentz invariance in the
-    infrared.
-  constraints: Perturbative unitarity (no ghost poles in the propagator), power-counting renormalizability
-    (finite number of counterterms), compatibility with observed low-energy general relativity, and foliation-preserving
-    diffeomorphism invariance Diff_F as the residual spacetime symmetry.
-  objective: Construct a UV-complete quantum field theory of gravity whose degree of divergence is bounded
-    (requiring only finitely many counterterms) and whose IR limit reproduces Einstein gravity with an
-    emergent speed of light.
-  regime: 3+1 spacetime dimensions with anisotropic scaling exponent z=3 at short distances (UV fixed
-    point), flowing to z=1 (Lorentz-invariant) at long distances. The theory operates as a perturbative
-    QFT around a flat-background or de Donder gauge.
-  invariants: Foliation-preserving diffeomorphism invariance Diff_F, spatial diffeomorphism invariance
-    on each leaf, and the number of propagating degrees of freedom (no extra ghost modes). Under detailed
-    balance, Cotton tensor geometry provides additional structural constraints.
+  objects: Dynamical spatial metric g_ij on a foliated 3+1-dimensional spacetime manifold,
+    extrinsic curvature K_ij of constant-time leaves, and the gravitational coupling
+    κ (or equivalently G_N). The foliation defines a preferred time slicing with codimension-one
+    hypersurfaces.
+  unknown: Whether a self-contained quantum field theory of gravity exists in 3+1
+    dimensions that is power-counting renormalizable, unitary (ghost-free), and flows
+    to general relativity with Lorentz invariance in the infrared.
+  constraints: Perturbative unitarity (no ghost poles in the propagator), power-counting
+    renormalizability (finite number of counterterms), compatibility with observed
+    low-energy general relativity, and foliation-preserving diffeomorphism invariance
+    Diff_F as the residual spacetime symmetry.
+  objective: Construct a UV-complete quantum field theory of gravity whose degree
+    of divergence is bounded (requiring only finitely many counterterms) and whose
+    IR limit reproduces Einstein gravity with an emergent speed of light.
+  regime: 3+1 spacetime dimensions with anisotropic scaling exponent z=3 at short
+    distances (UV fixed point), flowing to z=1 (Lorentz-invariant) at long distances.
+    The theory operates as a perturbative QFT around a flat-background or de Donder
+    gauge.
+  invariants: Foliation-preserving diffeomorphism invariance Diff_F, spatial diffeomorphism
+    invariance on each leaf, and the number of propagating degrees of freedom (no
+    extra ghost modes). Under detailed balance, Cotton tensor geometry provides additional
+    structural constraints.
 failed_attempts:
-- approach: Relativistic higher-derivative gravity (adding quadratic curvature corrections to the Einstein-Hilbert
-    action)
+- approach: Relativistic higher-derivative gravity (adding quadratic curvature corrections
+    to the Einstein-Hilbert action)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The resummed propagator ~1/k⁴ exhibits two poles — one for the massless graviton and
-    another for ghost excitations — violating perturbative unitarity, so the theory cannot serve as a
-    consistent quantum theory of gravity despite curing UV divergences.
+  why_it_failed: The resummed propagator ~1/k⁴ exhibits two poles — one for the massless
+    graviton and another for ghost excitations — violating perturbative unitarity,
+    so the theory cannot serve as a consistent quantum theory of gravity despite curing
+    UV divergences.
   span: s:008
 - approach: Anisotropic scaling with dynamical critical exponent z=2
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Anisotropic scaling with z=2 shifts the critical dimension to 2+1, which is suitable
-    only for membrane worldvolume theories and does not achieve power-counting renormalizability for gravity
-    in 3+1 spacetime dimensions.
+  why_it_failed: Anisotropic scaling with z=2 shifts the critical dimension to 2+1,
+    which is suitable only for membrane worldvolume theories and does not achieve
+    power-counting renormalizability for gravity in 3+1 spacetime dimensions.
   span: s:009
 - approach: Loop quantum gravity as an alternative UV completion
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Loop quantum gravity offers an alternative path but has not produced a power-counting
-    renormalizable framework, leaving the fundamental question of a self-contained perturbatively renormalizable
-    QFT of gravity in 3+1 dimensions unresolved.
+  why_it_failed: Loop quantum gravity offers an alternative path but has not produced
+    a power-counting renormalizable framework, leaving the fundamental question of
+    a self-contained perturbatively renormalizable QFT of gravity in 3+1 dimensions
+    unresolved.
   span: s:005
 operator_interface:
   requires:
-  - A dynamical system whose UV divergence is controlled by a dimensionful coupling with negative mass
-    dimension
-  - A spacetime or state-space manifold admitting a codimension-one foliation (preferred time slicing)
-  - Spatial dimension D and dynamical exponent z satisfying z >= D for power-counting renormalizability
+  - A dynamical system whose UV divergence is controlled by a dimensionful coupling
+    with negative mass dimension
+  - A spacetime or state-space manifold admitting a codimension-one foliation (preferred
+    time slicing)
+  - Spatial dimension D and dynamical exponent z satisfying z >= D for power-counting
+    renormalizability
   produces:
   - A power-counting renormalizable UV fixed point with finite coupling constants
-  - An accidental emergent isotropic (Lorentz-like) scaling in the infrared via relevant deformations
+  - An accidental emergent isotropic (Lorentz-like) scaling in the infrared via relevant
+    deformations
   - A propagator free of ghost poles due to absence of higher-order time derivatives
   conflicts_with:
-  - Full spacetime symmetry (diffeomorphism or Lorentz) must be preserved at all scales — this operator
-    fundamentally breaks it in the UV
-  - The number of independent coupling constants in the potential sector must be constrained (e.g., by
-    detailed balance) or explicit calculations become intractable
-  - Global topological or boundary effects cannot be incorporated within the foliation-preserving framework
+  - Full spacetime symmetry (diffeomorphism or Lorentz) must be preserved at all scales
+    — this operator fundamentally breaks it in the UV
+  - The number of independent coupling constants in the potential sector must be constrained
+    (e.g., by detailed balance) or explicit calculations become intractable
+  - Global topological or boundary effects cannot be incorporated within the foliation-preserving
+    framework
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'Redefine the scaling relation between independent variables (time vs. space) via an
-    anisotropic exponent z, trading full symmetry for improved UV degree-of-divergence boundedness, then
-    flow back to the symmetric regime in the infrared via relevant deformations.
+  abstract_form: 'Redefine the scaling relation between independent variables (time
+    vs. space) via an anisotropic exponent z, trading full symmetry for improved UV
+    degree-of-divergence boundedness, then flow back to the symmetric regime in the
+    infrared via relevant deformations.
 
     '
-  before_state: 'A field theory in D+1 dimensions whose coupling constant carries negative mass dimension,
-    causing an unbounded tower of counterterms at each loop order (perturbative non-renormalizability).
+  before_state: 'A field theory in D+1 dimensions whose coupling constant carries
+    negative mass dimension, causing an unbounded tower of counterterms at each loop
+    order (perturbative non-renormalizability).
 
     '
-  obstacle: 'The negative mass dimension of the coupling forces the superficial degree of divergence to
-    grow with the number of internal lines, requiring infinitely many counterterms; the standard relativistic
-    fix (higher-derivative propagators) introduces ghost poles that violate unitarity.
+  obstacle: 'The negative mass dimension of the coupling forces the superficial degree
+    of divergence to grow with the number of internal lines, requiring infinitely
+    many counterterms; the standard relativistic fix (higher-derivative propagators)
+    introduces ghost poles that violate unitarity.
 
     '
-  transformation: 'Assign anisotropic scaling t → b^z t, x → b x with z chosen so that the coupling becomes
-    dimensionless (z = D for the critical case). Reduce the full symmetry group to the subgroup preserving
-    the foliation (foliation-preserving diffeomorphisms). Construct the kinetic and potential terms from
-    geometric objects covariant under the reduced symmetry, ensuring the propagator scales as 1/(ω² −
-    G(k²)^z) with only first-order time derivatives. Add lower-dimension relevant operators that drive
-    z → 1 at low energies, recovering the original symmetry as an accidental IR fixed point.
+  transformation: 'Assign anisotropic scaling t → b^z t, x → b x with z chosen so
+    that the coupling becomes dimensionless (z = D for the critical case). Reduce
+    the full symmetry group to the subgroup preserving the foliation (foliation-preserving
+    diffeomorphisms). Construct the kinetic and potential terms from geometric objects
+    covariant under the reduced symmetry, ensuring the propagator scales as 1/(ω²
+    − G(k²)^z) with only first-order time derivatives. Add lower-dimension relevant
+    operators that drive z → 1 at low energies, recovering the original symmetry as
+    an accidental IR fixed point.
 
     '
-  invariant_exploited: 'Foliation-preserving diffeomorphism invariance (the subgroup of full diffeomorphisms
-    respecting a preferred time slicing) provides enough covariance to constrain the action while permitting
-    anisotropic scaling; the absence of higher-order time derivatives in the kinetic term guarantees no
-    ghost poles (a structural consequence of the foliation, not a fine-tuning).
+  invariant_exploited: 'Foliation-preserving diffeomorphism invariance (the subgroup
+    of full diffeomorphisms respecting a preferred time slicing) provides enough covariance
+    to constrain the action while permitting anisotropic scaling; the absence of higher-order
+    time derivatives in the kinetic term guarantees no ghost poles (a structural consequence
+    of the foliation, not a fine-tuning).
 
     '
-  cost_paid: 'Fundamental breaking of full spacetime symmetry (Lorentz/diffeomorphism) at short distances;
-    proliferation of independent coupling constants in the potential sector unless additional constraints
-    (e.g., detailed balance) are imposed; experimental tension from residual symmetry violation that must
-    be suppressed in the IR; exclusion of global topological and boundary effects.
+  cost_paid: 'Fundamental breaking of full spacetime symmetry (Lorentz/diffeomorphism)
+    at short distances; proliferation of independent coupling constants in the potential
+    sector unless additional constraints (e.g., detailed balance) are imposed; experimental
+    tension from residual symmetry violation that must be suppressed in the IR; exclusion
+    of global topological and boundary effects.
 
     '
   preconditions:
-  - The theory's spacetime manifold admits a codimension-one foliation with a globally defined time function
-  - The dynamical exponent z satisfies z >= D (spatial dimensions) for power-counting renormalizability
-  - The kinetic term is constructed from objects with at most one time derivative (to avoid ghost poles)
-  - Relevant (lower-dimension) deformations exist that can drive the system back to the isotropic scaling
-    regime in the IR
+  - The theory's spacetime manifold admits a codimension-one foliation with a globally
+    defined time function
+  - The dynamical exponent z satisfies z >= D (spatial dimensions) for power-counting
+    renormalizability
+  - The kinetic term is constructed from objects with at most one time derivative
+    (to avoid ghost poles)
+  - Relevant (lower-dimension) deformations exist that can drive the system back to
+    the isotropic scaling regime in the IR
   failure_modes:
-  - If z < D, the degree of divergence still grows with loop order and the theory remains non-renormalizable
-  - If the potential sector has too many unconstrained couplings, explicit loop calculations become intractable
-  - If no relevant deformations exist to restore isotropic scaling in the IR, the theory predicts observable
-    Lorentz violation at all energies, conflicting with experiment
-  - Global topology or non-trivial boundary conditions are incompatible with the foliation structure
+  - If z < D, the degree of divergence still grows with loop order and the theory
+    remains non-renormalizable
+  - If the potential sector has too many unconstrained couplings, explicit loop calculations
+    become intractable
+  - If no relevant deformations exist to restore isotropic scaling in the IR, the
+    theory predicts observable Lorentz violation at all energies, conflicting with
+    experiment
+  - Global topology or non-trivial boundary conditions are incompatible with the foliation
+    structure
 sources:
 - id: ARXIV-0901.3775
   title: Quantum gravity at a Lifshitz point
@@ -185,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

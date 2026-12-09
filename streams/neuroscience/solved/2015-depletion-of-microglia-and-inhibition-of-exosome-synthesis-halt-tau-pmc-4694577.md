@@ -12,139 +12,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2f1704314845422f1b48ef8b20e371e9ca9d097e468706a99056e2ea9f48a2cf
-one_sentence_insight: Microglia engulf tau aggregates and re-secrete them in exosomes that infect downstream
-  neurons, so depleting microglia or blocking exosome synthesis halts tau propagation.
-the_trick: The authors compressed a two-year tau propagation timeline into four weeks by injecting AAV2/6-SYN1
-  carrying P301L tau into the medial entorhinal cortex, then applied two independent microglia-depletion
-  strategies (clodronate liposomes and CSF1R inhibitor PLX3397) plus a pharmacological nSMase2 inhibitor
-  (GW4869) to dissect the exosome-mediated non-synaptic transmission route. Convergent evidence from two
-  tauopathy models, two depletion methods, and direct immunoelectron microscopy of tau inside exosome
-  membranes established microglia as the primary vehicle for inter-neuronal tau spread.
-counterfactual: Without microglial depletion or exosome inhibition, tau spreads from the entorhinal cortex
-  to the dentate gyrus via both trans-synaptic and non-synaptic routes, causing significant granule cell
-  loss and reduced neuronal excitability that cannot be rescued.
+one_sentence_insight: Microglia engulf tau aggregates and re-secrete them in exosomes
+  that infect downstream neurons, so depleting microglia or blocking exosome synthesis
+  halts tau propagation.
+the_trick: The authors compressed a two-year tau propagation timeline into four weeks
+  by injecting AAV2/6-SYN1 carrying P301L tau into the medial entorhinal cortex, then
+  applied two independent microglia-depletion strategies (clodronate liposomes and
+  CSF1R inhibitor PLX3397) plus a pharmacological nSMase2 inhibitor (GW4869) to dissect
+  the exosome-mediated non-synaptic transmission route. Convergent evidence from two
+  tauopathy models, two depletion methods, and direct immunoelectron microscopy of
+  tau inside exosome membranes established microglia as the primary vehicle for inter-neuronal
+  tau spread.
+counterfactual: Without microglial depletion or exosome inhibition, tau spreads from
+  the entorhinal cortex to the dentate gyrus via both trans-synaptic and non-synaptic
+  routes, causing significant granule cell loss and reduced neuronal excitability
+  that cannot be rescued.
 enabling_conditions:
-- AAV2/6-SYN1 vector enables neuron-specific P301L tau expression and rapid four-week propagation from
-  entorhinal cortex to dentate gyrus
-- Two orthogonal microglia-depletion methods (clodronate liposomes and PLX3397 CSF1R inhibitor) provide
-  independent pharmacological confirmation
-- GW4869 nSMase2 inhibitor selectively blocks exosome biogenesis without affecting initial tau accumulation
-  at the injection site
-- Immunoelectron microscopy and confocal imaging resolve tau inside microglial processes and within 50–100
-  nm exosome vesicles in vivo
+- AAV2/6-SYN1 vector enables neuron-specific P301L tau expression and rapid four-week
+  propagation from entorhinal cortex to dentate gyrus
+- Two orthogonal microglia-depletion methods (clodronate liposomes and PLX3397 CSF1R
+  inhibitor) provide independent pharmacological confirmation
+- GW4869 nSMase2 inhibitor selectively blocks exosome biogenesis without affecting
+  initial tau accumulation at the injection site
+- Immunoelectron microscopy and confocal imaging resolve tau inside microglial processes
+  and within 50–100 nm exosome vesicles in vivo
 problem_structure:
-  objects: Pathological tau protein aggregates (P301L mutant, AT8+/PHF1+/T22+ epitopes), microglial cells
-    (Iba1+ phagocytes), exosomes (50–100 nm Tsg101+ extracellular vesicles), and dentate gyrus granule
-    neurons in mouse hippocampus.
-  unknown: The cellular and molecular mechanism by which tau pathology propagates from the entorhinal
-    cortex to the dentate gyrus beyond synapses, specifically whether microglia facilitate or inhibit
-    inter-cellular tau transmission.
-  constraints: Tau propagation must traverse the anatomical boundary between entorhinal cortex layer II/III
-    and dentate gyrus granule cell layer; microglia are the only cell type shown to both phagocytose tau
-    and package it into exosomes; exosome-mediated transmission is secondary to initial accumulation at
-    the injection site.
-  objective: Identify and causally demonstrate the dominant non-synaptic route of tau propagation, then
-    show that interrupting this route (via microglia depletion or exosome inhibition) reduces pathological
-    tau burden and rescues neuronal function.
-  regime: In vivo mouse hippocampus over a 4–28 day post-injection window; two independent tauopathy models
-    (AAV-P301L and PS19 transgenic); cellular resolution via confocal and immunoelectron microscopy.
-  invariants: Tau aggregates are phagocytosed by microglia but not by neurons or astrocytes; tau in exosomes
-    is oligomeric rather than fully fibrillar; exosome-dependent propagation occurs downstream of initial
-    tau accumulation; microglial depletion rescues population spike amplitude in the dentate gyrus.
+  objects: Pathological tau protein aggregates (P301L mutant, AT8+/PHF1+/T22+ epitopes),
+    microglial cells (Iba1+ phagocytes), exosomes (50–100 nm Tsg101+ extracellular
+    vesicles), and dentate gyrus granule neurons in mouse hippocampus.
+  unknown: The cellular and molecular mechanism by which tau pathology propagates
+    from the entorhinal cortex to the dentate gyrus beyond synapses, specifically
+    whether microglia facilitate or inhibit inter-cellular tau transmission.
+  constraints: Tau propagation must traverse the anatomical boundary between entorhinal
+    cortex layer II/III and dentate gyrus granule cell layer; microglia are the only
+    cell type shown to both phagocytose tau and package it into exosomes; exosome-mediated
+    transmission is secondary to initial accumulation at the injection site.
+  objective: Identify and causally demonstrate the dominant non-synaptic route of
+    tau propagation, then show that interrupting this route (via microglia depletion
+    or exosome inhibition) reduces pathological tau burden and rescues neuronal function.
+  regime: In vivo mouse hippocampus over a 4–28 day post-injection window; two independent
+    tauopathy models (AAV-P301L and PS19 transgenic); cellular resolution via confocal
+    and immunoelectron microscopy.
+  invariants: Tau aggregates are phagocytosed by microglia but not by neurons or astrocytes;
+    tau in exosomes is oligomeric rather than fully fibrillar; exosome-dependent propagation
+    occurs downstream of initial tau accumulation; microglial depletion rescues population
+    spike amplitude in the dentate gyrus.
 failed_attempts:
-- approach: rTgECtau transgenic mouse model for studying entorhinal-to-dentate tau propagation
+- approach: rTgECtau transgenic mouse model for studying entorhinal-to-dentate tau
+    propagation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The rTgECtau model required approximately two years for tau to propagate from the entorhinal
-    cortex to the dentate gyrus, making mechanistic study impractical, and it expressed human tau non-specifically
-    in mossy fibers and dentate granule cells, confounding anatomical specificity.
+  why_it_failed: The rTgECtau model required approximately two years for tau to propagate
+    from the entorhinal cortex to the dentate gyrus, making mechanistic study impractical,
+    and it expressed human tau non-specifically in mossy fibers and dentate granule
+    cells, confounding anatomical specificity.
   span: s:025
-- approach: C57BL/6 mice injected with preformed tau fibrils to observe spontaneous propagation
+- approach: C57BL/6 mice injected with preformed tau fibrils to observe spontaneous
+    propagation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Even with preformed fibril injections, C57BL/6 mice required 11 months before tau accumulation
-    appeared in downstream regions, placing the observation window far outside practical experimental
-    timelines.
+  why_it_failed: Even with preformed fibril injections, C57BL/6 mice required 11 months
+    before tau accumulation appeared in downstream regions, placing the observation
+    window far outside practical experimental timelines.
   span: s:027
-- approach: Correlational observation that microglia are positively associated with tau pathology
+- approach: Correlational observation that microglia are positively associated with
+    tau pathology
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Microglia were known to be positively correlated with tau pathology, but no study had
-    directly tested whether microglia causally facilitate or inhibit tau propagation, leaving the direction
-    and mechanism of their involvement completely unidentified.
+  why_it_failed: Microglia were known to be positively correlated with tau pathology,
+    but no study had directly tested whether microglia causally facilitate or inhibit
+    tau propagation, leaving the direction and mechanism of their involvement completely
+    unidentified.
   span: s:004
 operator_interface:
   requires:
-  - A self-amplifying propagation process whose spread depends on an intermediary carrier cell type
-  - At least two independent ablation or inhibition modalities targeting the same intermediary
-  - A rapid model system that compresses the propagation timeline to an experimentally tractable window
+  - A self-amplifying propagation process whose spread depends on an intermediary
+    carrier cell type
+  - At least two independent ablation or inhibition modalities targeting the same
+    intermediary
+  - A rapid model system that compresses the propagation timeline to an experimentally
+    tractable window
   - A downstream readout sensitive to propagated (not merely initial) pathology
   produces:
-  - Causal attribution of propagation to a specific intermediary cell type and its secreted vesicular
-    cargo
+  - Causal attribution of propagation to a specific intermediary cell type and its
+    secreted vesicular cargo
   - Quantitative reduction percentages for each ablation modality, enabling cross-validation
-  - Functional (electrophysiological) rescue confirming that reduced marker load corresponds to restored
-    system performance
+  - Functional (electrophysiological) rescue confirming that reduced marker load corresponds
+    to restored system performance
   conflicts_with:
-  - Propagation that is purely cell-autonomous or purely diffusion-driven without intermediary carrier
-    involvement
-  - Systems where the intermediary cell type is essential for a parallel protective function, making depletion
-    counterproductive
-  - Pathways where the initial accumulation site and the propagation front are mechanistically identical,
-    rendering downstream blockade ineffective at the origin
+  - Propagation that is purely cell-autonomous or purely diffusion-driven without
+    intermediary carrier involvement
+  - Systems where the intermediary cell type is essential for a parallel protective
+    function, making depletion counterproductive
+  - Pathways where the initial accumulation site and the propagation front are mechanistically
+    identical, rendering downstream blockade ineffective at the origin
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Identify a hidden intermediary agent that converts a locally confined pathological state
-    into a spreading cascade by packaging and re-secreting the agent in transmissible vesicles, then selectively
-    ablate or inhibit the intermediary to collapse the propagation front while leaving the initial accumulation
-    site intact.
+  abstract_form: 'Identify a hidden intermediary agent that converts a locally confined
+    pathological state into a spreading cascade by packaging and re-secreting the
+    agent in transmissible vesicles, then selectively ablate or inhibit the intermediary
+    to collapse the propagation front while leaving the initial accumulation site
+    intact.
 
     '
-  before_state: 'A pathological agent accumulates at a localized origin and progressively invades downstream
-    regions via both direct (synaptic-like) and indirect (non-synaptic) routes; the indirect route is
-    mediated by a phagocytic intermediary cell that internalizes the agent and re-emits it in membrane-bound
-    vesicles, amplifying spread.
+  before_state: 'A pathological agent accumulates at a localized origin and progressively
+    invades downstream regions via both direct (synaptic-like) and indirect (non-synaptic)
+    routes; the indirect route is mediated by a phagocytic intermediary cell that
+    internalizes the agent and re-emits it in membrane-bound vesicles, amplifying
+    spread.
 
     '
-  obstacle: 'The propagation timescale is too long for mechanistic study in existing models, and the non-synaptic
-    transmission route is invisible to methods that only track direct cell-to-cell contact; moreover,
-    no selective tool exists to eliminate the intermediary without perturbing other cell populations.
+  obstacle: 'The propagation timescale is too long for mechanistic study in existing
+    models, and the non-synaptic transmission route is invisible to methods that only
+    track direct cell-to-cell contact; moreover, no selective tool exists to eliminate
+    the intermediary without perturbing other cell populations.
 
     '
-  transformation: '(1) Compress the propagation timeline by expressing the pathological agent via a neuron-specific
-    viral vector at a defined anatomical origin, achieving downstream invasion in weeks rather than years.
-    (2) Apply two mechanistically independent depletion strategies against the intermediary cell type
-    (phagocytosis-blocking liposomes and receptor-inhibitor drug) to confirm that removal of the intermediary
-    collapses downstream pathology. (3) Pharmacologically inhibit the vesicle-synthesis enzyme in the
-    intermediary to block the packaging step, confirming that the vesicular route—not phagocytosis per
-    se—is the transmission vehicle.
+  transformation: '(1) Compress the propagation timeline by expressing the pathological
+    agent via a neuron-specific viral vector at a defined anatomical origin, achieving
+    downstream invasion in weeks rather than years. (2) Apply two mechanistically
+    independent depletion strategies against the intermediary cell type (phagocytosis-blocking
+    liposomes and receptor-inhibitor drug) to confirm that removal of the intermediary
+    collapses downstream pathology. (3) Pharmacologically inhibit the vesicle-synthesis
+    enzyme in the intermediary to block the packaging step, confirming that the vesicular
+    route—not phagocytosis per se—is the transmission vehicle.
 
     '
-  invariant_exploited: 'The intermediary cell''s phagocytic uptake and vesicular secretion are mechanistically
-    separable steps; blocking either step independently collapses the same downstream readout, establishing
-    a conjunctive causal chain (uptake AND secretion both required) rather than a single-point dependency.
+  invariant_exploited: 'The intermediary cell''s phagocytic uptake and vesicular secretion
+    are mechanistically separable steps; blocking either step independently collapses
+    the same downstream readout, establishing a conjunctive causal chain (uptake AND
+    secretion both required) rather than a single-point dependency.
 
     '
-  cost_paid: 'Depleting the intermediary cell type removes all of its physiological functions (including
-    potential neuroprotective roles), so the rescue is not a clean pathway-specific knockout but a broad
-    cell-type ablation; the vesicle-synthesis inhibitor has a ceiling effect at the origin site where
-    accumulation is vesicle-independent; small sample sizes and sex-limited subjects reduce generalizability.
+  cost_paid: 'Depleting the intermediary cell type removes all of its physiological
+    functions (including potential neuroprotective roles), so the rescue is not a
+    clean pathway-specific knockout but a broad cell-type ablation; the vesicle-synthesis
+    inhibitor has a ceiling effect at the origin site where accumulation is vesicle-independent;
+    small sample sizes and sex-limited subjects reduce generalizability.
 
     '
   preconditions:
-  - A propagation process demonstrably faster than natural history when initiated by targeted viral expression
-  - The intermediary cell type is identifiable by a selective surface marker or pharmacological target
-  - At least two orthogonal ablation or inhibition modalities are available for the intermediary
-  - Downstream pathology can be quantified with a marker that distinguishes propagated from de novo accumulation
+  - A propagation process demonstrably faster than natural history when initiated
+    by targeted viral expression
+  - The intermediary cell type is identifiable by a selective surface marker or pharmacological
+    target
+  - At least two orthogonal ablation or inhibition modalities are available for the
+    intermediary
+  - Downstream pathology can be quantified with a marker that distinguishes propagated
+    from de novo accumulation
   failure_modes:
-  - If the intermediary cell type also clears pathology protectively, net depletion may worsen rather
-    than improve the downstream state
-  - If propagation is entirely cell-autonomous or diffusion-limited, intermediary depletion has no effect
-    on spread rate
-  - The vesicle-synthesis inhibitor fails at the primary accumulation site where the agent accumulates
-    independently of vesicular transport, limiting its therapeutic window to secondary spread only
-  - If the intermediary packages the agent in a form undetectable by standard markers (e.g., oligomeric
-    vs. fibrillar), immunoblot-based validation of vesicular cargo may yield false negatives
+  - If the intermediary cell type also clears pathology protectively, net depletion
+    may worsen rather than improve the downstream state
+  - If propagation is entirely cell-autonomous or diffusion-limited, intermediary
+    depletion has no effect on spread rate
+  - The vesicle-synthesis inhibitor fails at the primary accumulation site where the
+    agent accumulates independently of vesicular transport, limiting its therapeutic
+    window to secondary spread only
+  - If the intermediary packages the agent in a form undetectable by standard markers
+    (e.g., oligomeric vs. fibrillar), immunoblot-based validation of vesicular cargo
+    may yield false negatives
 sources:
 - id: PMC-4694577
   title: Depletion of microglia and inhibition of exosome synthesis halt tau propagation
@@ -190,6 +216,7 @@ provenance:
     exec_on: eng-08
     box: BoxC
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

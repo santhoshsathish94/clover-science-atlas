@@ -12,123 +12,145 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9b0b4fbc5d0b874b42a279181ca6b7da0b4bc85053c799414231ffd8d90dc3f3
-one_sentence_insight: A nearby, extremely energetic gamma-ray burst was shown to host a hypernova, proving
-  that massive star collapse drives classical long-duration GRBs.
-the_trick: Researchers decomposed the fading optical spectra of GRB030329 into a power-law afterglow component
-  and a scaled SN1998bw supernova template, isolating the supernova SN2003dh that emerged as the afterglow
-  dimmed. Broad absorption lines and an expansion velocity of 36,000 km/s confirmed a hypernova, while
-  the temporal coincidence with the GRB ruled out delayed-explosion models.
-counterfactual: Without spectral decomposition of a burst close enough (810 Mpc) to resolve the supernova
-  light curve, the supernova signature would have remained buried in the afterglow, leaving the physical
-  engine of classical cosmological GRBs unconfirmed.
+one_sentence_insight: A nearby, extremely energetic gamma-ray burst was shown to host
+  a hypernova, proving that massive star collapse drives classical long-duration GRBs.
+the_trick: Researchers decomposed the fading optical spectra of GRB030329 into a power-law
+  afterglow component and a scaled SN1998bw supernova template, isolating the supernova
+  SN2003dh that emerged as the afterglow dimmed. Broad absorption lines and an expansion
+  velocity of 36,000 km/s confirmed a hypernova, while the temporal coincidence with
+  the GRB ruled out delayed-explosion models.
+counterfactual: Without spectral decomposition of a burst close enough (810 Mpc) to
+  resolve the supernova light curve, the supernova signature would have remained buried
+  in the afterglow, leaving the physical engine of classical cosmological GRBs unconfirmed.
 enabling_conditions:
-- GRB030329 was both energetic (classical burst) and close enough (z = 0.1685, 810 Mpc) for detailed spectroscopic
-  follow-up
-- SN1998bw provided a validated spectral template for Type Ic hypernovae to use in decomposition fitting
-- UVES on the VLT delivered high-quality redshift and time-resolved spectroscopy from 5 to 33 days post-burst
-- The afterglow faded sufficiently fast relative to the supernova rise, allowing temporal separation of
-  the two components
+- GRB030329 was both energetic (classical burst) and close enough (z = 0.1685, 810
+  Mpc) for detailed spectroscopic follow-up
+- SN1998bw provided a validated spectral template for Type Ic hypernovae to use in
+  decomposition fitting
+- UVES on the VLT delivered high-quality redshift and time-resolved spectroscopy from
+  5 to 33 days post-burst
+- The afterglow faded sufficiently fast relative to the supernova rise, allowing temporal
+  separation of the two components
 problem_structure:
-  objects: Time-resolved optical spectra of a gamma-ray burst afterglow, a supernova template spectrum
-    (SN1998bw), a power-law spectral index, and redshift-corrected rest-frame temporal profiles.
-  unknown: Whether a classical energetic GRB is physically associated with a Type Ic hypernova, and the
-    expansion velocity and spectral type of the associated supernova.
-  constraints: The afterglow and supernova are spatially and spectrally superimposed in the same observed
-    spectrum; the supernova is orders of magnitude fainter than the early afterglow; template validity
-    assumes SN1998bw is representative; afterglow must follow a simple power law for clean decomposition.
-  objective: Isolate the supernova component from the combined afterglow-plus-supernova spectrum and confirm
-    Type Ic hypernova classification with measured expansion velocity.
-  regime: Intermediate redshift (z ~ 0.17), days-to-weeks post-burst restframe, optical to near-UV wavelength
-    range, where afterglow luminosity transitions from dominant to sub-dominant relative to the supernova.
-  invariants: The redshift z = 0.1685 is fixed by absorption lines; the power-law spectral index of the
-    afterglow remains approximately constant over the observation window; the supernova template shape
-    (line ratios and widths) is assumed invariant from SN1998bw.
+  objects: Time-resolved optical spectra of a gamma-ray burst afterglow, a supernova
+    template spectrum (SN1998bw), a power-law spectral index, and redshift-corrected
+    rest-frame temporal profiles.
+  unknown: Whether a classical energetic GRB is physically associated with a Type
+    Ic hypernova, and the expansion velocity and spectral type of the associated supernova.
+  constraints: The afterglow and supernova are spatially and spectrally superimposed
+    in the same observed spectrum; the supernova is orders of magnitude fainter than
+    the early afterglow; template validity assumes SN1998bw is representative; afterglow
+    must follow a simple power law for clean decomposition.
+  objective: Isolate the supernova component from the combined afterglow-plus-supernova
+    spectrum and confirm Type Ic hypernova classification with measured expansion
+    velocity.
+  regime: Intermediate redshift (z ~ 0.17), days-to-weeks post-burst restframe, optical
+    to near-UV wavelength range, where afterglow luminosity transitions from dominant
+    to sub-dominant relative to the supernova.
+  invariants: The redshift z = 0.1685 is fixed by absorption lines; the power-law
+    spectral index of the afterglow remains approximately constant over the observation
+    window; the supernova template shape (line ratios and widths) is assumed invariant
+    from SN1998bw.
 failed_attempts:
-- approach: Reliance on the single low-redshift GRB980425/SN1998bw association as evidence for the GRB-supernova
-    connection
+- approach: Reliance on the single low-redshift GRB980425/SN1998bw association as
+    evidence for the GRB-supernova connection
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: GRB980425 occurred at z = 0.0085 with a gamma-ray energy budget four orders of magnitude
-    below typical long-duration bursts, making it an unrepresentative outlier that could not confirm whether
-    the supernova-GRB link extends to the classical cosmological GRB population.
+  why_it_failed: GRB980425 occurred at z = 0.0085 with a gamma-ray energy budget four
+    orders of magnitude below typical long-duration bursts, making it an unrepresentative
+    outlier that could not confirm whether the supernova-GRB link extends to the classical
+    cosmological GRB population.
   span: s:003
-- approach: Spectroscopic identification of the underlying supernova in distant classical GRBs without
-    spectral decomposition
+- approach: Spectroscopic identification of the underlying supernova in distant classical
+    GRBs without spectral decomposition
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The extreme faintness and distance of classical GRBs made the supernova component impossible
-    to resolve spectroscopically, as it was completely overwhelmed by the brighter afterglow at all previously
-    observed distances.
+  why_it_failed: The extreme faintness and distance of classical GRBs made the supernova
+    component impossible to resolve spectroscopically, as it was completely overwhelmed
+    by the brighter afterglow at all previously observed distances.
   span: s:004
-- approach: The supranova model proposing explosions in evolved stars with delayed core collapse
+- approach: The supranova model proposing explosions in evolved stars with delayed
+    core collapse
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The supranova model could not be ruled out without a burst showing precise temporal coincidence
-    between the GRB and the supernova; the tight timing of SN2003dh with GRB030329 and the high nickel
-    abundance directly contradicted the predicted delay.
+  why_it_failed: The supranova model could not be ruled out without a burst showing
+    precise temporal coincidence between the GRB and the supernova; the tight timing
+    of SN2003dh with GRB030329 and the high nickel abundance directly contradicted
+    the predicted delay.
   span: s:007
 operator_interface:
   requires:
-  - A composite signal formed by linear superposition of at least two physically distinct components
-  - At least one component has a known or well-characterized template shape (spectral, temporal, or spatial)
-  - The components are separable in at least one domain (spectral shape, temporal evolution, or spatial
-    morphology)
+  - A composite signal formed by linear superposition of at least two physically distinct
+    components
+  - At least one component has a known or well-characterized template shape (spectral,
+    temporal, or spatial)
+  - The components are separable in at least one domain (spectral shape, temporal
+    evolution, or spatial morphology)
   - Sufficient signal-to-noise ratio to constrain free parameters of the decomposition
   produces:
   - Isolated component amplitudes and shapes for each constituent of the superposition
-  - Residual signal after subtraction of all modeled components, enabling detection of unmodeled contributions
+  - Residual signal after subtraction of all modeled components, enabling detection
+    of unmodeled contributions
   conflicts_with:
-  - When the template component is a poor match for the true underlying component shape, yielding biased
-    amplitude estimates
-  - When two components share nearly identical functional forms (e.g., similar power-law indices), making
-    the decomposition degenerate
-  - When the composite signal is dominated by noise such that component amplitudes are unconstrained
+  - When the template component is a poor match for the true underlying component
+    shape, yielding biased amplitude estimates
+  - When two components share nearly identical functional forms (e.g., similar power-law
+    indices), making the decomposition degenerate
+  - When the composite signal is dominated by noise such that component amplitudes
+    are unconstrained
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'A composite signal modeled as a linear superposition of a parametric nuisance component
-    and a scaled known template is decomposed by fitting both simultaneously, isolating the template component
-    from the nuisance.
+  abstract_form: 'A composite signal modeled as a linear superposition of a parametric
+    nuisance component and a scaled known template is decomposed by fitting both simultaneously,
+    isolating the template component from the nuisance.
 
     '
-  before_state: 'A single observed signal that is the sum of a bright, slowly varying nuisance component
-    and a fainter, structured target component, where the target is not directly resolvable from the nuisance
-    by simple thresholding or bandpass filtering.
+  before_state: 'A single observed signal that is the sum of a bright, slowly varying
+    nuisance component and a fainter, structured target component, where the target
+    is not directly resolvable from the nuisance by simple thresholding or bandpass
+    filtering.
 
     '
-  obstacle: 'The target component is orders of magnitude fainter than the nuisance component and spectrally
-    or morphologically overlapping with it, so direct observation of the target is impossible without
-    first removing the nuisance contribution.
+  obstacle: 'The target component is orders of magnitude fainter than the nuisance
+    component and spectrally or morphologically overlapping with it, so direct observation
+    of the target is impossible without first removing the nuisance contribution.
 
     '
-  transformation: 'Construct a joint parametric model consisting of (1) a nuisance component with a flexible
-    functional form (e.g., power law) and (2) a scaled version of a known template for the target component;
-    fit both simultaneously to the observed data, then subtract the fitted nuisance to isolate the target.
+  transformation: 'Construct a joint parametric model consisting of (1) a nuisance
+    component with a flexible functional form (e.g., power law) and (2) a scaled version
+    of a known template for the target component; fit both simultaneously to the observed
+    data, then subtract the fitted nuisance to isolate the target.
 
     '
-  invariant_exploited: 'The nuisance and target components occupy distinguishable regions of the joint
-    parameter-function space (different spectral shapes, different temporal evolution laws), so their
-    linear superposition is identifiable given sufficient spectral or temporal coverage.
+  invariant_exploited: 'The nuisance and target components occupy distinguishable
+    regions of the joint parameter-function space (different spectral shapes, different
+    temporal evolution laws), so their linear superposition is identifiable given
+    sufficient spectral or temporal coverage.
 
     '
-  cost_paid: 'Dependence on the accuracy of the template (mismatch introduces systematic bias in the target
-    amplitude); additional free parameters for the nuisance model increase variance; requires multi-epoch
-    or multi-band data to break degeneracies between components.
+  cost_paid: 'Dependence on the accuracy of the template (mismatch introduces systematic
+    bias in the target amplitude); additional free parameters for the nuisance model
+    increase variance; requires multi-epoch or multi-band data to break degeneracies
+    between components.
 
     '
   preconditions:
   - A reliable template exists for at least one component of the superposition
-  - The nuisance component follows a smooth, low-dimensional parametric form (e.g., power law, polynomial)
-  - Observations span a range (spectral, temporal, or spatial) where the two components have measurably
-    different profiles
-  - The composite signal is well approximated by a linear combination of the two components (no significant
-    nonlinear coupling)
+  - The nuisance component follows a smooth, low-dimensional parametric form (e.g.,
+    power law, polynomial)
+  - Observations span a range (spectral, temporal, or spatial) where the two components
+    have measurably different profiles
+  - The composite signal is well approximated by a linear combination of the two components
+    (no significant nonlinear coupling)
   failure_modes:
-  - Template mismatch — if the true target component differs substantially from the assumed template,
-    the fitted amplitude and shape are systematically biased
-  - Spectral or temporal degeneracy — if the nuisance and target components have similar functional forms
-    over the observed band, the decomposition is ill-conditioned and amplitudes are unconstrained
-  - Nonlinear contamination — if additional unmodeled components (e.g., emission lines, absorption features)
-    are present, they leak into the fitted amplitudes of the modeled components
+  - Template mismatch — if the true target component differs substantially from the
+    assumed template, the fitted amplitude and shape are systematically biased
+  - Spectral or temporal degeneracy — if the nuisance and target components have similar
+    functional forms over the observed band, the decomposition is ill-conditioned
+    and amplitudes are unconstrained
+  - Nonlinear contamination — if additional unmodeled components (e.g., emission lines,
+    absorption features) are present, they leak into the fitted amplitudes of the
+    modeled components
 sources:
 - id: W2114800671
   title: A very energetic supernova associated with the γ-ray burst of 29 March 2003
@@ -171,6 +193,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,60 +12,67 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: dfbb013c54cbc0edf8235d030176da849ff163e60cccf46cfe64519a466ac909
-one_sentence_insight: A Fourier-domain block-diagonalization of third-order tensors yields a tractable
-  convex nuclear norm whose minimization recovers low tubal-rank tensors from optimally few random samples.
-the_trick: Define a t-product via circular convolution of tensor tubes, which converts third-order tensor
-  algebra into block-diagonal matrix algebra in the Fourier domain, so that standard matrix SVD can be
-  applied slice-by-slice. The resulting tensor nuclear norm—summing singular values of all frontal slices
-  in the Fourier domain—becomes the tightest convex relaxation of tubal rank, reducing completion to a
-  single convex program with provable sample-complexity bounds.
-counterfactual: Without the t-product and Fourier block-diagonalization, one is stuck with CP decomposition
-  (non-convex, rank undeterminable) or Tucker-based nuclear norms (no principled weighting, no sample-complexity
-  guarantees), neither yielding order-wise optimal recovery bounds.
+one_sentence_insight: A Fourier-domain block-diagonalization of third-order tensors
+  yields a tractable convex nuclear norm whose minimization recovers low tubal-rank
+  tensors from optimally few random samples.
+the_trick: Define a t-product via circular convolution of tensor tubes, which converts
+  third-order tensor algebra into block-diagonal matrix algebra in the Fourier domain,
+  so that standard matrix SVD can be applied slice-by-slice. The resulting tensor
+  nuclear norm—summing singular values of all frontal slices in the Fourier domain—becomes
+  the tightest convex relaxation of tubal rank, reducing completion to a single convex
+  program with provable sample-complexity bounds.
+counterfactual: Without the t-product and Fourier block-diagonalization, one is stuck
+  with CP decomposition (non-convex, rank undeterminable) or Tucker-based nuclear
+  norms (no principled weighting, no sample-complexity guarantees), neither yielding
+  order-wise optimal recovery bounds.
 enabling_conditions:
-- Third-order tensor structure allowing circular convolution along mode-3 to define an algebra with block-diagonalization
-  via FFT
-- Standard tensor incoherent condition bounding parameter mu_0 so that information is spread uniformly
-  across entries
+- Third-order tensor structure allowing circular convolution along mode-3 to define
+  an algebra with block-diagonalization via FFT
+- Standard tensor incoherent condition bounding parameter mu_0 so that information
+  is spread uniformly across entries
 - Bernoulli random sampling model with known probability p over observed entries
 problem_structure:
-  objects: Third-order real tensor of dimensions n1 × n2 × n3 with tubal rank r, observed entry set Ω
-    drawn from a Bernoulli(p) model, and the t-SVD factorization into orthogonal tensors U, V and f-diagonal
-    singular tensor S.
-  unknown: The full tensor M recovered from partial observations, certified as the unique minimizer of
-    the tensor nuclear norm convex program.
-  constraints: Observed entries must agree exactly (P_Ω(Z) = P_Ω(M)); the tensor must satisfy the standard
-    tensor incoherent condition with parameter μ₀; sampling follows a Bernoulli model with probability
-    p.
-  objective: Minimize the tensor nuclear norm ‖Z‖_TNN subject to agreement on observed entries, and prove
-    that the true tensor is the unique minimizer with high probability.
-  regime: Sample size m proportional to (n1 + n2) r n3 log²(n1 n3) μ₀, with recovery probability at least
-    1 − c₁((n1 + n2)n3)^{−c₂}, valid for large n1, n2, n3.
-  invariants: Tubal rank r is invariant under t-product orthogonal transformations; the multi-rank vector
-    (ranks of frontal slices in Fourier domain) is preserved by the t-SVD; the tensor nuclear norm is
-    the tightest convex surrogate of the ℓ₁ norm of the multi-rank.
+  objects: Third-order real tensor of dimensions n1 × n2 × n3 with tubal rank r, observed
+    entry set Ω drawn from a Bernoulli(p) model, and the t-SVD factorization into
+    orthogonal tensors U, V and f-diagonal singular tensor S.
+  unknown: The full tensor M recovered from partial observations, certified as the
+    unique minimizer of the tensor nuclear norm convex program.
+  constraints: Observed entries must agree exactly (P_Ω(Z) = P_Ω(M)); the tensor must
+    satisfy the standard tensor incoherent condition with parameter μ₀; sampling follows
+    a Bernoulli model with probability p.
+  objective: Minimize the tensor nuclear norm ‖Z‖_TNN subject to agreement on observed
+    entries, and prove that the true tensor is the unique minimizer with high probability.
+  regime: Sample size m proportional to (n1 + n2) r n3 log²(n1 n3) μ₀, with recovery
+    probability at least 1 − c₁((n1 + n2)n3)^{−c₂}, valid for large n1, n2, n3.
+  invariants: Tubal rank r is invariant under t-product orthogonal transformations;
+    the multi-rank vector (ranks of frontal slices in Fourier domain) is preserved
+    by the t-SVD; the tensor nuclear norm is the tightest convex surrogate of the
+    ℓ₁ norm of the multi-rank.
 failed_attempts:
 - approach: CP-decomposition-based tensor completion
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The optimization problem is non-convex so only local minima can be guaranteed, and for
-    practical problems it is computationally difficult to determine the CP rank or the best low-rank CP
-    approximation beforehand; extension beyond symmetric n×n×n tensors remained unclear with no explicit
-    supporting result.
+  why_it_failed: The optimization problem is non-convex so only local minima can be
+    guaranteed, and for practical problems it is computationally difficult to determine
+    the CP rank or the best low-rank CP approximation beforehand; extension beyond
+    symmetric n×n×n tensors remained unclear with no explicit supporting result.
   span: s:007
-- approach: Tucker-based nuclear norm minimization (sum of mode-n matricization nuclear norms)
+- approach: Tucker-based nuclear norm minimization (sum of mode-n matricization nuclear
+    norms)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: There is no principled way to choose the weighting constants αᵢ, the approach is not
-    applicable to higher-order tensors without knowing how to assign each weight, and there are no theoretical
-    guarantees on the number of samples required for exact recovery.
+  why_it_failed: There is no principled way to choose the weighting constants αᵢ,
+    the approach is not applicable to higher-order tensors without knowing how to
+    assign each weight, and there are no theoretical guarantees on the number of samples
+    required for exact recovery.
   span: s:009
-- approach: Tensor Incoherent Conditions (TIC) requiring incoherence in unfoldings of every mode
+- approach: Tensor Incoherent Conditions (TIC) requiring incoherence in unfoldings
+    of every mode
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The TIC approach requires the tensor to satisfy incoherence in the unfoldings of every
-    mode simultaneously, which is a restrictive multi-mode requirement that fails for tensors incoherent
-    only in the t-SVD sense.
+  why_it_failed: The TIC approach requires the tensor to satisfy incoherence in the
+    unfoldings of every mode simultaneously, which is a restrictive multi-mode requirement
+    that fails for tensors incoherent only in the t-SVD sense.
   span: s:012
 operator_interface:
   requires:
@@ -73,9 +80,10 @@ operator_interface:
   - Entries observed under Bernoulli(p) sampling with m >= C * (n1+n2)*r*n3*log^2(n1*n3)*mu_0
   - Standard tensor incoherent condition satisfied with parameter mu_0
   produces:
-  - Unique minimizer of tensor nuclear norm program equals the true low-tubal-rank tensor with probability
-    >= 1 - c1*((n1+n2)*n3)^(-c2)
-  - Convex relaxation tightness guarantee (TNN is tightest convex envelope of l1 of multi-rank)
+  - Unique minimizer of tensor nuclear norm program equals the true low-tubal-rank
+    tensor with probability >= 1 - c1*((n1+n2)*n3)^(-c2)
+  - Convex relaxation tightness guarantee (TNN is tightest convex envelope of l1 of
+    multi-rank)
   conflicts_with:
   - Tensor is highly coherent (mu_0 large, columns aligned with basis elements)
   - Tubal rank r is large relative to min(n1, n2)
@@ -83,11 +91,14 @@ operator_interface:
   - Tensor is not third-order (t-product defined only for mode-3 circular convolution)
 operator_card:
   operator_class: fourier_or_ntt_transform
-  abstract_form: 'Apply a length-n3 circular convolution algebra (via FFT along one mode) to convert a
+  abstract_form: 'Apply a length-n3 circular convolution algebra (via FFT along one
+    mode) to convert a
 
-    third-order tensor into n3 independent block-diagonal matrix sub-problems, define a
+    third-order tensor into n3 independent block-diagonal matrix sub-problems, define
+    a
 
-    spectral norm (sum of per-block singular values) as the tightest convex relaxation of
+    spectral norm (sum of per-block singular values) as the tightest convex relaxation
+    of
 
     a block-wise rank vector, and recover the full object from random entries by solving
 
@@ -96,60 +107,75 @@ operator_card:
     matrix concentration inequality adapted to the block algebra.
 
     '
-  before_state: 'A third-order tensor of unknown entries, partially observed under random sampling,
+  before_state: 'A third-order tensor of unknown entries, partially observed under
+    random sampling,
 
     believed to have low tubal rank r in a circular-convolution algebra. No tractable
 
-    convex rank surrogate exists because the natural rank notions (CP rank, Tucker rank)
+    convex rank surrogate exists because the natural rank notions (CP rank, Tucker
+    rank)
 
     are either non-convex or lack principled weighting.
 
     '
-  obstacle: '(1) CP-rank minimization is non-convex and rank determination is NP-hard in general;
+  obstacle: '(1) CP-rank minimization is non-convex and rank determination is NP-hard
+    in general;
 
     (2) Tucker-based nuclear norms require arbitrary mode weights with no sample-complexity
 
-    guarantees; (3) existing incoherence conditions demand joint incoherence across all
+    guarantees; (3) existing incoherence conditions demand joint incoherence across
+    all
 
     unfoldings, which is overly restrictive.
 
     '
-  transformation: '(a) Define t-product as circular convolution along mode 3, block-diagonalizing the
+  transformation: '(a) Define t-product as circular convolution along mode 3, block-diagonalizing
+    the
 
-    tensor into n3 independent matrix blocks via FFT. (b) Define tubal rank as the max
+    tensor into n3 independent matrix blocks via FFT. (b) Define tubal rank as the
+    max
 
-    matrix rank across blocks. (c) Define tensor nuclear norm as the sum of matrix nuclear
+    matrix rank across blocks. (c) Define tensor nuclear norm as the sum of matrix
+    nuclear
 
-    norms of all Fourier-domain frontal slices — the tightest convex relaxation of the l1
+    norms of all Fourier-domain frontal slices — the tightest convex relaxation of
+    the l1
 
     norm of the multi-rank vector. (d) Solve the resulting convex program. (e) Construct
 
-    a dual certificate using a Non-commutative Bernstein Inequality adapted to the t-product
+    a dual certificate using a Non-commutative Bernstein Inequality adapted to the
+    t-product
 
     algebra, with an l_{inf,2} norm technique to avoid joint incoherence.
 
     '
-  invariant_exploited: 'The block-circulant structure induced by circular convolution: the FFT along mode
-    3
+  invariant_exploited: 'The block-circulant structure induced by circular convolution:
+    the FFT along mode 3
 
-    is a bijective algebra isomorphism from the t-product ring to direct-sum matrix algebras,
+    is a bijective algebra isomorphism from the t-product ring to direct-sum matrix
+    algebras,
 
     so tensor orthogonality, SVD, and nuclear norms decompose exactly into independent
 
-    per-block matrix operations. This isomorphism is the key algebraic identity that makes
+    per-block matrix operations. This isomorphism is the key algebraic identity that
+    makes
 
     the convex relaxation tight and the dual certificate constructible block-by-block.
 
     '
-  cost_paid: '(1) The t-product is defined only for third-order tensors with a distinguished mode for
+  cost_paid: '(1) The t-product is defined only for third-order tensors with a distinguished
+    mode for
 
-    circular convolution; extension to higher orders requires unfolding choices. (2) The
+    circular convolution; extension to higher orders requires unfolding choices. (2)
+    The
 
     sample complexity bound carries a log^2(n1*n3) factor and depends on the incoherence
 
-    parameter mu_0, which can be as large as min(n1,n2)/r. (3) The proof must bridge the
+    parameter mu_0, which can be as large as min(n1,n2)/r. (3) The proof must bridge
+    the
 
-    original sampling domain and the Fourier domain, which is non-trivial and does not
+    original sampling domain and the Fourier domain, which is non-trivial and does
+    not
 
     reduce to a straightforward matrix-completion argument.
 
@@ -160,12 +186,14 @@ operator_card:
   - Standard tensor incoherent condition holds with parameter mu_0 (mu_0 >= 1)
   - Sampling probability p satisfies m = n1*n2*n3*p >= C*(n1+n2)*r*n3*log^2(n1*n3)*mu_0
   failure_modes:
-  - Tensor columns are highly coherent (mu_0 ~ min(n1,n2)/r), making sample complexity prohibitive
+  - Tensor columns are highly coherent (mu_0 ~ min(n1,n2)/r), making sample complexity
+    prohibitive
   - Tubal rank is large relative to tensor dimensions, so the convex program is underdetermined
-  - Sampling model deviates significantly from Bernoulli (e.g., highly structured missingness)
+  - Sampling model deviates significantly from Bernoulli (e.g., highly structured
+    missingness)
   - Tensor is of order > 3 without a canonical choice of circular-convolution mode
-  - The block-diagonalization does not capture the true low-rank structure (e.g., low CP rank but high
-    tubal rank in a different mode)
+  - The block-diagonalization does not capture the true low-rank structure (e.g.,
+    low CP rank but high tubal rank in a different mode)
 sources:
 - id: ARXIV-1502.04689
   title: Exact Tensor Completion Using t-SVD
@@ -213,6 +241,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,138 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 542407293a904a10072fd68e9faf14295d06fb1e6369eb6a305ee9ec9174af57
-one_sentence_insight: AGREE maps all twelve green analytical chemistry principles onto a unified 0–1 scale
-  via principle-specific scoring functions, then combines them into a single weighted geometric product
-  displayed as a clock-like pictogram.
-the_trick: Each heterogeneous input variable—binary hazard flags, discrete step counts, continuous energy
-  values in kWh—is transformed through a principle-specific function (lookup table, linear ramp, or threshold
-  band) onto a common continuous 0–1 scale. The twelve normalized scores are then aggregated as a weighted
-  geometric product, so that any single near-zero principle drags the composite toward zero, and user-assigned
+one_sentence_insight: AGREE maps all twelve green analytical chemistry principles
+  onto a unified 0–1 scale via principle-specific scoring functions, then combines
+  them into a single weighted geometric product displayed as a clock-like pictogram.
+the_trick: Each heterogeneous input variable—binary hazard flags, discrete step counts,
+  continuous energy values in kWh—is transformed through a principle-specific function
+  (lookup table, linear ramp, or threshold band) onto a common continuous 0–1 scale.
+  The twelve normalized scores are then aggregated as a weighted geometric product,
+  so that any single near-zero principle drags the composite toward zero, and user-assigned
   weights control each principle's influence on the final number.
-counterfactual: Without the unified 0–1 transformation, the twelve principles—which measure waste mass,
-  energy, step count, derivatization hazard, and other incommensurable quantities—cannot be combined into
-  a single comparable number, leaving the assessment as an opaque checklist. Without user-assigned weights,
-  the composite score cannot reflect context-specific priorities such as waste minimization versus procedural
+counterfactual: Without the unified 0–1 transformation, the twelve principles—which
+  measure waste mass, energy, step count, derivatization hazard, and other incommensurable
+  quantities—cannot be combined into a single comparable number, leaving the assessment
+  as an opaque checklist. Without user-assigned weights, the composite score cannot
+  reflect context-specific priorities such as waste minimization versus procedural
   simplicity.
 enabling_conditions:
-- All twelve GAC principles must be identifiable and measurable for any analytical procedure, including
-  sample treatment, energy, waste, reagent toxicity, and operator safety.
-- Each principle must admit a principled scoring function (lookup table, linear ramp, or threshold band)
-  that maps its native units onto the 0–1 interval.
-- The multiplicative aggregation must be sensitive to weak principles so that a single near-zero score
-  meaningfully penalizes the composite.
-- The output format (clock pictogram) must simultaneously encode overall score, per-principle color, and
-  weight-proportional segment width for immediate readability.
+- All twelve GAC principles must be identifiable and measurable for any analytical
+  procedure, including sample treatment, energy, waste, reagent toxicity, and operator
+  safety.
+- Each principle must admit a principled scoring function (lookup table, linear ramp,
+  or threshold band) that maps its native units onto the 0–1 interval.
+- The multiplicative aggregation must be sensitive to weak principles so that a single
+  near-zero score meaningfully penalizes the composite.
+- The output format (clock pictogram) must simultaneously encode overall score, per-principle
+  color, and weight-proportional segment width for immediate readability.
 problem_structure:
-  objects: Twelve heterogeneous greenness criteria for an analytical procedure, each expressed in its
-    own native units (mass in grams, energy in kWh, step count as integer, hazard type as categorical,
-    reagent volume in mL).
-  unknown: A single composite greenness score in [0, 1] for a given analytical procedure, together with
-    twelve per-principle sub-scores also in [0, 1].
-  constraints: Each principle's native scale is incommensurable with the others (mass vs. energy vs. step
-    count vs. hazard category), so no direct arithmetic combination is meaningful without normalization.
-    The composite must remain sensitive to the weakest principle (multiplicative penalty). Metrological
-    quality (LOD, precision, accuracy) and economic cost are deliberately excluded from the greenness
-    score.
-  objective: Produce a comprehensive, user-weightable, and immediately readable greenness metric that
-    covers all twelve GAC principles simultaneously and differentiates greener from less-green analytical
-    procedures.
-  regime: Applied analytical chemistry assessment across diverse laboratory techniques (extraction, chromatography,
-    spectroscopy), operating at the scale of individual analytical procedures rather than industrial synthesis.
-  invariants: The composite score always lies in [0, 1]. A procedure scoring 1.0 on all twelve principles
-    yields composite 1.0 regardless of weights. Any principle scoring 0.0 drives the composite toward
-    0.0 under any positive weight assignment. The relative ordering of two procedures can change when
-    weights change, reflecting genuine priority shifts.
+  objects: Twelve heterogeneous greenness criteria for an analytical procedure, each
+    expressed in its own native units (mass in grams, energy in kWh, step count as
+    integer, hazard type as categorical, reagent volume in mL).
+  unknown: A single composite greenness score in [0, 1] for a given analytical procedure,
+    together with twelve per-principle sub-scores also in [0, 1].
+  constraints: Each principle's native scale is incommensurable with the others (mass
+    vs. energy vs. step count vs. hazard category), so no direct arithmetic combination
+    is meaningful without normalization. The composite must remain sensitive to the
+    weakest principle (multiplicative penalty). Metrological quality (LOD, precision,
+    accuracy) and economic cost are deliberately excluded from the greenness score.
+  objective: Produce a comprehensive, user-weightable, and immediately readable greenness
+    metric that covers all twelve GAC principles simultaneously and differentiates
+    greener from less-green analytical procedures.
+  regime: Applied analytical chemistry assessment across diverse laboratory techniques
+    (extraction, chromatography, spectroscopy), operating at the scale of individual
+    analytical procedures rather than industrial synthesis.
+  invariants: The composite score always lies in [0, 1]. A procedure scoring 1.0 on
+    all twelve principles yields composite 1.0 regardless of weights. Any principle
+    scoring 0.0 drives the composite toward 0.0 under any positive weight assignment.
+    The relative ordering of two procedures can change when weights change, reflecting
+    genuine priority shifts.
 failed_attempts:
 - approach: NEMI (National Environmental Methods Index) four-quadrant pictogram
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: NEMI covered only four criteria (waste, persistent/bioaccumulative/toxic reagents, hazardous
-    reagents, corrosive conditions) and used binary green/uncolored flags, leaving eight of the twelve
-    GAC principles entirely unassessed and providing no continuous or weightable output.
+  why_it_failed: NEMI covered only four criteria (waste, persistent/bioaccumulative/toxic
+    reagents, hazardous reagents, corrosive conditions) and used binary green/uncolored
+    flags, leaving eight of the twelve GAC principles entirely unassessed and providing
+    no continuous or weightable output.
   span: s:004
 - approach: Analytical Eco-Scale penalty-point system
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Analytical Eco-Scale subtracted penalty points from a base of 100 but still covered
-    only a subset of greenness aspects and produced a single opaque number without per-criterion breakdown,
-    making it impossible to identify which specific principles were poorly met.
+  why_it_failed: The Analytical Eco-Scale subtracted penalty points from a base of
+    100 but still covered only a subset of greenness aspects and produced a single
+    opaque number without per-criterion breakdown, making it impossible to identify
+    which specific principles were poorly met.
   span: s:004
 - approach: MCDA-based (multi-criteria decision analysis) ranking tools
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: MCDA approaches allowed ranking of procedures but did not address all twelve GAC principles,
-    and their results failed to reveal the structure of hazards or give sufficiently specific information
-    about the assessed procedure.
+  why_it_failed: MCDA approaches allowed ranking of procedures but did not address
+    all twelve GAC principles, and their results failed to reveal the structure of
+    hazards or give sufficiently specific information about the assessed procedure.
   span: s:005
 operator_interface:
   requires:
-  - A finite set of heterogeneous evaluation criteria, each measurable or classifiable into a discrete
-    or continuous value
-  - A principle-specific scoring function (lookup table, piecewise equation, or hazard guide) mapping
-    each criterion's raw value onto [0, 1]
+  - A finite set of heterogeneous evaluation criteria, each measurable or classifiable
+    into a discrete or continuous value
+  - A principle-specific scoring function (lookup table, piecewise equation, or hazard
+    guide) mapping each criterion's raw value onto [0, 1]
   - User-assigned non-negative weights per criterion, summing to 1 (or normalizable)
   produces:
-  - A single composite score in [0, 1] via weighted geometric product, where any near-zero criterion score
-    drives the composite toward zero
-  - A per-criterion color-coded pictogram whose segment widths encode user-assigned weights, enabling
-    immediate visual diagnosis of which criteria are weak
+  - A single composite score in [0, 1] via weighted geometric product, where any near-zero
+    criterion score drives the composite toward zero
+  - A per-criterion color-coded pictogram whose segment widths encode user-assigned
+    weights, enabling immediate visual diagnosis of which criteria are weak
   conflicts_with:
-  - When a single criterion's near-zero score dominates the composite, potentially misrepresenting overall
-    quality if the user's true priorities do not align with the multiplicative penalty structure
-  - When the evaluation criteria set is incomplete or excludes parameters critical to the decision (e.g.,
-    quality or cost metrics), the composite score may be misleadingly high
+  - When a single criterion's near-zero score dominates the composite, potentially
+    misrepresenting overall quality if the user's true priorities do not align with
+    the multiplicative penalty structure
+  - When the evaluation criteria set is incomplete or excludes parameters critical
+    to the decision (e.g., quality or cost metrics), the composite score may be misleadingly
+    high
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Map a set of heterogeneous, incommensurable evaluation criteria onto a common [0,1]
-    scale via criterion-specific scalarization functions, then aggregate into a single composite score
-    via weighted geometric product, yielding both a scalar ranking and a per-criterion visual decomposition.
+  abstract_form: 'Map a set of heterogeneous, incommensurable evaluation criteria
+    onto a common [0,1] scale via criterion-specific scalarization functions, then
+    aggregate into a single composite score via weighted geometric product, yielding
+    both a scalar ranking and a per-criterion visual decomposition.
 
     '
-  before_state: 'A multi-criteria evaluation problem where each criterion has a different unit, scale,
-    and semantic type (binary flag, discrete count, continuous measurement, categorical hazard level),
-    with no existing mapping to a shared scale and no mechanism to combine them into a single comparable
-    value.
+  before_state: 'A multi-criteria evaluation problem where each criterion has a different
+    unit, scale, and semantic type (binary flag, discrete count, continuous measurement,
+    categorical hazard level), with no existing mapping to a shared scale and no mechanism
+    to combine them into a single comparable value.
 
     '
-  obstacle: 'Heterogeneous criteria cannot be directly combined because they lack a common scale; prior
-    approaches either covered only a subset of criteria with binary/penalty-point functions or produced
-    opaque single numbers without per-criterion breakdown, making results non-actionable and non-weightable.
+  obstacle: 'Heterogeneous criteria cannot be directly combined because they lack
+    a common scale; prior approaches either covered only a subset of criteria with
+    binary/penalty-point functions or produced opaque single numbers without per-criterion
+    breakdown, making results non-actionable and non-weightable.
 
     '
-  transformation: '(1) Define a criterion-specific scalarization function f_k: raw_value_k → [0,1] for
-    each of K criteria, using lookup tables, piecewise equations, or hazard guides. (2) Assign user-defined
-    weights w_k ≥ 0 to each criterion. (3) Compute composite score S = ∏_{k=1}^{K} f_k(x_k)^{w_k}, a weighted
-    geometric product. (4) Render a pictogram where segment color encodes f_k(x_k) and segment width encodes
-    w_k.
+  transformation: '(1) Define a criterion-specific scalarization function f_k: raw_value_k
+    → [0,1] for each of K criteria, using lookup tables, piecewise equations, or hazard
+    guides. (2) Assign user-defined weights w_k ≥ 0 to each criterion. (3) Compute
+    composite score S = ∏_{k=1}^{K} f_k(x_k)^{w_k}, a weighted geometric product.
+    (4) Render a pictogram where segment color encodes f_k(x_k) and segment width
+    encodes w_k.
 
     '
-  invariant_exploited: 'The weighted geometric mean preserves the property that S ∈ [min(f_k), max(f_k)]
-    and that S → 0 if any f_k → 0, ensuring the composite is both bounded and sensitive to the weakest
-    criterion—mirroring the multiplicative structure of independent reliability or conjunctive constraint
-    satisfaction.
+  invariant_exploited: 'The weighted geometric mean preserves the property that S
+    ∈ [min(f_k), max(f_k)] and that S → 0 if any f_k → 0, ensuring the composite is
+    both bounded and sensitive to the weakest criterion—mirroring the multiplicative
+    structure of independent reliability or conjunctive constraint satisfaction.
 
     '
-  cost_paid: 'Requires designing and validating K separate scalarization functions (one per criterion),
-    each grounded in domain-specific thresholds; the multiplicative aggregation is highly sensitive to
-    near-zero scores, so a single poorly calibrated scalarization function can dominate the composite;
-    the metric excludes dimensions outside the chosen K criteria, so completeness of the criterion set
-    is a prerequisite not guaranteed by the operator itself.
+  cost_paid: 'Requires designing and validating K separate scalarization functions
+    (one per criterion), each grounded in domain-specific thresholds; the multiplicative
+    aggregation is highly sensitive to near-zero scores, so a single poorly calibrated
+    scalarization function can dominate the composite; the metric excludes dimensions
+    outside the chosen K criteria, so completeness of the criterion set is a prerequisite
+    not guaranteed by the operator itself.
 
     '
   preconditions:
-  - The evaluation criteria set is finite, enumerable, and exhaustive with respect to the decision being
-    made
-  - Each criterion admits a well-defined scalarization function mapping its raw value to [0,1] with monotonicity
-    (higher = better)
-  - User-assigned weights are available and reflect genuine priority differences among criteria
+  - The evaluation criteria set is finite, enumerable, and exhaustive with respect
+    to the decision being made
+  - Each criterion admits a well-defined scalarization function mapping its raw value
+    to [0,1] with monotonicity (higher = better)
+  - User-assigned weights are available and reflect genuine priority differences among
+    criteria
   failure_modes:
-  - A single criterion with a near-zero score drives the entire composite toward zero, potentially masking
-    otherwise strong performance on remaining criteria
-  - If the criterion set is incomplete (omitting critical dimensions), the composite score is misleadingly
-    high for procedures that are green on assessed criteria but poor on unassessed ones
-  - Scalarization functions calibrated on one domain's thresholds may not transfer to another domain without
-    re-calibration, limiting portability of the scoring functions themselves
+  - A single criterion with a near-zero score drives the entire composite toward zero,
+    potentially masking otherwise strong performance on remaining criteria
+  - If the criterion set is incomplete (omitting critical dimensions), the composite
+    score is misleadingly high for procedures that are green on assessed criteria
+    but poor on unassessed ones
+  - Scalarization functions calibrated on one domain's thresholds may not transfer
+    to another domain without re-calibration, limiting portability of the scoring
+    functions themselves
 sources:
 - id: PMC-7588019
   title: AGREE─Analytical GREEnness Metric Approach and Software
@@ -188,6 +204,7 @@ provenance:
     exec_on: eng-10
     box: BoxC
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

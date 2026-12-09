@@ -12,142 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: fe5b60344266bda9c1578ad44107f51a9a7ade3ed3a3e7d593dc55acdd3be8d2
-one_sentence_insight: With hundreds of base-station antennas, each user's transmit power can shrink as
-  1/M (perfect CSI) or 1/√M (imperfect CSI) while keeping quality-of-service fixed.
-the_trick: When the number of base-station antennas M grows large, random channel vectors between users
-  and the BS become pairwise orthogonal—a phenomenon called favorable propagation—so inter-user interference
-  vanishes and the system behaves like an interference-free SISO link with no fast fading. This lets simple
-  linear receivers (MRC, ZF, MMSE) achieve the power-scaling laws without needing sophisticated nonlinear
-  processing.
-counterfactual: Without large-array orthogonality, inter-user interference would dominate and power could
-  not be scaled down proportionally to 1/M or 1/√M; the cross-talk from inferior receivers like MRC would
-  remain above the noise floor, preventing the power-saving regime entirely.
+one_sentence_insight: With hundreds of base-station antennas, each user's transmit
+  power can shrink as 1/M (perfect CSI) or 1/√M (imperfect CSI) while keeping quality-of-service
+  fixed.
+the_trick: When the number of base-station antennas M grows large, random channel
+  vectors between users and the BS become pairwise orthogonal—a phenomenon called
+  favorable propagation—so inter-user interference vanishes and the system behaves
+  like an interference-free SISO link with no fast fading. This lets simple linear
+  receivers (MRC, ZF, MMSE) achieve the power-scaling laws without needing sophisticated
+  nonlinear processing.
+counterfactual: Without large-array orthogonality, inter-user interference would dominate
+  and power could not be scaled down proportionally to 1/M or 1/√M; the cross-talk
+  from inferior receivers like MRC would remain above the noise floor, preventing
+  the power-saving regime entirely.
 enabling_conditions:
-- Number of base-station antennas M is very large relative to number of users K (M >> K)
-- Fast fading coefficients are i.i.d. zero-mean unit-variance, enabling favorable propagation via law
-  of large numbers
+- Number of base-station antennas M is very large relative to number of users K (M
+  >> K)
+- Fast fading coefficients are i.i.d. zero-mean unit-variance, enabling favorable
+  propagation via law of large numbers
 - Coherence interval T is long enough to accommodate τ ≥ K orthogonal pilot symbols
 - Users have single antennas (or extra antennas treated as additional autonomous users)
 - Large-scale fading matrix D is well-conditioned and bounded away from zero
 problem_structure:
-  objects: A base station with M antennas serving K single-antenna users over an uplink channel matrix
-    G (M×K) decomposed into fast-fading H and large-scale-fading D. Linear receive filters (MRC, ZF, MMSE)
-    applied to the received signal vector y. Channel estimates Ĝ obtained via MMSE estimation from τ orthogonal
-    uplink pilot symbols.
-  unknown: The optimal power-scaling law p_u(M) as M → ∞ that maintains a fixed achievable rate (quality-of-service)
-    for each user, and the corresponding closed-form lower bounds on uplink achievable rates for each
-    receiver type.
-  constraints: Fast fading coefficients are i.i.d. zero-mean unit-variance. Channel estimation uses τ
-    orthogonal pilots within a coherence interval of T symbols. Pilot power p_p = τ·p_u couples estimation
-    quality to data power. The SINR expression contains a squaring effect under imperfect CSI because
-    both signal and estimation error scale with p_u.
-  objective: Derive closed-form asymptotic achievable-rate lower bounds for MRC, ZF, and MMSE receivers
-    under perfect and imperfect CSI, and identify the fastest power-scaling law p_u(M) that maintains
-    a fixed rate as M → ∞.
-  regime: Asymptotic regime M → ∞ with finite K and fixed large-scale fading β_k. Finite-M regime for
-    practical system dimensions. Low transmit-power regime where spectral and energy efficiency can improve
-    simultaneously.
-  invariants: 'The asymptotic achievable rate converges to an interference-free SISO rate: log₂(1 + E_u·β_k)
-    for perfect CSI and log₂(1 + τ·β_k·E_u²) for imperfect CSI. Inter-cell interference also vanishes
-    as M → ∞ due to favorable propagation across cells.'
+  objects: A base station with M antennas serving K single-antenna users over an uplink
+    channel matrix G (M×K) decomposed into fast-fading H and large-scale-fading D.
+    Linear receive filters (MRC, ZF, MMSE) applied to the received signal vector y.
+    Channel estimates Ĝ obtained via MMSE estimation from τ orthogonal uplink pilot
+    symbols.
+  unknown: The optimal power-scaling law p_u(M) as M → ∞ that maintains a fixed achievable
+    rate (quality-of-service) for each user, and the corresponding closed-form lower
+    bounds on uplink achievable rates for each receiver type.
+  constraints: Fast fading coefficients are i.i.d. zero-mean unit-variance. Channel
+    estimation uses τ orthogonal pilots within a coherence interval of T symbols.
+    Pilot power p_p = τ·p_u couples estimation quality to data power. The SINR expression
+    contains a squaring effect under imperfect CSI because both signal and estimation
+    error scale with p_u.
+  objective: Derive closed-form asymptotic achievable-rate lower bounds for MRC, ZF,
+    and MMSE receivers under perfect and imperfect CSI, and identify the fastest power-scaling
+    law p_u(M) that maintains a fixed rate as M → ∞.
+  regime: Asymptotic regime M → ∞ with finite K and fixed large-scale fading β_k.
+    Finite-M regime for practical system dimensions. Low transmit-power regime where
+    spectral and energy efficiency can improve simultaneously.
+  invariants: 'The asymptotic achievable rate converges to an interference-free SISO
+    rate: log₂(1 + E_u·β_k) for perfect CSI and log₂(1 + τ·β_k·E_u²) for imperfect
+    CSI. Inter-cell interference also vanishes as M → ∞ due to favorable propagation
+    across cells.'
 failed_attempts:
-- approach: Prior analyses assuming perfect CSI or focusing on downlink with sophisticated scheduling
+- approach: Prior analyses assuming perfect CSI or focusing on downlink with sophisticated
+    scheduling
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior work either assumed perfect CSI or focused on downlink scenarios with sophisticated
-    scheduling schemes, leaving the uplink power-scaling question unresolved for realistic receiver structures
-    under imperfect channel state information.
+  why_it_failed: Prior work either assumed perfect CSI or focused on downlink scenarios
+    with sophisticated scheduling schemes, leaving the uplink power-scaling question
+    unresolved for realistic receiver structures under imperfect channel state information.
   span: s:005
 - approach: Naive 1/M power scaling applied under imperfect CSI from uplink pilots
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: With imperfect CSI obtained from uplink pilots, a naive 1/M power scaling would fail
-    because both the data signal and pilot signal suffer the power reduction, creating a squaring effect
-    in the SINR that makes the denominator vanish too slowly.
+  why_it_failed: With imperfect CSI obtained from uplink pilots, a naive 1/M power
+    scaling would fail because both the data signal and pilot signal suffer the power
+    reduction, creating a squaring effect in the SINR that makes the denominator vanish
+    too slowly.
   span: s:031
-- approach: Existing deterministic-equivalent SINR results assuming both transmit antennas and users go
-    to infinity with bounded ratio
+- approach: Existing deterministic-equivalent SINR results assuming both transmit
+    antennas and users go to infinity with bounded ratio
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Existing results derived deterministic equivalents of SINR assuming both transmit antennas
-    and users go to infinity with bounded ratio, which did not apply to the finite-M regime relevant for
-    practical very large MIMO systems.
+  why_it_failed: Existing results derived deterministic equivalents of SINR assuming
+    both transmit antennas and users go to infinity with bounded ratio, which did
+    not apply to the finite-M regime relevant for practical very large MIMO systems.
   span: s:005
 operator_interface:
   requires:
-  - A linear observation model y = sqrt(p) G x + n where G has i.i.d. zero-mean unit-variance entries
-    (favorable propagation regime)
-  - Number of receive dimensions M growing large relative to number of users K (M >> K)
-  - '{''For imperfect-CSI variant'': ''a pilot-based MMSE estimator with at least K orthogonal pilot symbols
-    per coherence interval''}'
+  - A linear observation model y = sqrt(p) G x + n where G has i.i.d. zero-mean unit-variance
+    entries (favorable propagation regime)
+  - Number of receive dimensions M growing large relative to number of users K (M
+    >> K)
+  - '{''For imperfect-CSI variant'': ''a pilot-based MMSE estimator with at least
+    K orthogonal pilot symbols per coherence interval''}'
   produces:
-  - A deterministic asymptotic SINR expression free of random channel realizations, enabling closed-form
-    power-scaling laws
-  - Proof that transmit power can scale as 1/M (perfect CSI) or 1/sqrt(M) (imperfect CSI) while maintaining
-    fixed QoS
-  - Equivalence to an interference-free scalar link with effective SNR determined solely by large-scale
-    fading statistics
+  - A deterministic asymptotic SINR expression free of random channel realizations,
+    enabling closed-form power-scaling laws
+  - Proof that transmit power can scale as 1/M (perfect CSI) or 1/sqrt(M) (imperfect
+    CSI) while maintaining fixed QoS
+  - Equivalence to an interference-free scalar link with effective SNR determined
+    solely by large-scale fading statistics
   conflicts_with:
-  - Line-of-sight or rank-deficient channel matrices where favorable propagation fails (channel vectors
-    do not become orthogonal)
-  - Coherence interval too short to accommodate K orthogonal pilot symbols (pilot contamination or non-orthogonal
-    pilots break the MMSE estimation guarantee)
-  - Regime where M and K grow simultaneously at fixed ratio M/K < infinity without the M >> K separation
-    (deterministic equivalents require different analysis)
+  - Line-of-sight or rank-deficient channel matrices where favorable propagation fails
+    (channel vectors do not become orthogonal)
+  - Coherence interval too short to accommodate K orthogonal pilot symbols (pilot
+    contamination or non-orthogonal pilots break the MMSE estimation guarantee)
+  - Regime where M and K grow simultaneously at fixed ratio M/K < infinity without
+    the M >> K separation (deterministic equivalents require different analysis)
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Exploit concentration of measure in high-dimensional random matrices—where normalized
-    inner products between independent random vectors converge to zero by the law of large numbers—to
-    eliminate cross-talk interference, reducing a coupled multi-user estimation/detection problem to a
-    set of independent scalar problems with deterministic asymptotic SNR.
+  abstract_form: 'Exploit concentration of measure in high-dimensional random matrices—where
+    normalized inner products between independent random vectors converge to zero
+    by the law of large numbers—to eliminate cross-talk interference, reducing a coupled
+    multi-user estimation/detection problem to a set of independent scalar problems
+    with deterministic asymptotic SNR.
 
     '
-  before_state: 'A coupled multi-user system where K users share a common medium observed through M receive
-    dimensions; each user''s signal is corrupted by inter-user interference whose power scales with M,
-    preventing power reduction while maintaining quality-of-service.
+  before_state: 'A coupled multi-user system where K users share a common medium observed
+    through M receive dimensions; each user''s signal is corrupted by inter-user interference
+    whose power scales with M, preventing power reduction while maintaining quality-of-service.
 
     '
-  obstacle: 'Inter-user interference grows proportionally with the number of receive dimensions M, so
-    naive power scaling p = const/M fails: the interference term in the SINR does not vanish fast enough,
-    and under imperfect CSI a "squaring effect" (both signal and pilot power scale down) compounds the
-    problem, making the SINR collapse doubly.
+  obstacle: 'Inter-user interference grows proportionally with the number of receive
+    dimensions M, so naive power scaling p = const/M fails: the interference term
+    in the SINR does not vanish fast enough, and under imperfect CSI a "squaring effect"
+    (both signal and pilot power scale down) compounds the problem, making the SINR
+    collapse doubly.
 
     '
-  transformation: 'Apply the law of large numbers to the random channel matrix G (i.i.d. zero-mean entries):
-    (1/M) G^H G converges to a diagonal matrix of large-scale fading coefficients as M → ∞, annihilating
-    off-diagonal (inter-user) terms. This converts the stochastic SINR into a deterministic expression.
-    Then set p_u = E_u / M^alpha with alpha = 1 (perfect CSI) or alpha = 1/2 (imperfect CSI) and show
-    the deterministic SINR converges to a finite constant, proving the power-scaling law.
+  transformation: 'Apply the law of large numbers to the random channel matrix G (i.i.d.
+    zero-mean entries): (1/M) G^H G converges to a diagonal matrix of large-scale
+    fading coefficients as M → ∞, annihilating off-diagonal (inter-user) terms. This
+    converts the stochastic SINR into a deterministic expression. Then set p_u = E_u
+    / M^alpha with alpha = 1 (perfect CSI) or alpha = 1/2 (imperfect CSI) and show
+    the deterministic SINR converges to a finite constant, proving the power-scaling
+    law.
 
     '
-  invariant_exploited: 'Favorable propagation: for i.i.d. zero-mean random vectors in R^C or C^C with
-    M components, the normalized inner product (1/M) g_i^H g_j → 0 for i ≠ j as M → ∞ (concentration of
-    measure / law of large numbers). This is an orthogonality-by-concentration invariant—no structural
-    orthogonality is imposed; it emerges probabilistically from dimensionality.
+  invariant_exploited: 'Favorable propagation: for i.i.d. zero-mean random vectors
+    in R^C or C^C with M components, the normalized inner product (1/M) g_i^H g_j
+    → 0 for i ≠ j as M → ∞ (concentration of measure / law of large numbers). This
+    is an orthogonality-by-concentration invariant—no structural orthogonality is
+    imposed; it emerges probabilistically from dimensionality.
 
     '
-  cost_paid: '(1) Requires M >> K (many more receive dimensions than users); spectral efficiency per user
-    is bounded by the scalar SISO rate log2(1 + E_u β_k), so no multiplexing gain beyond K parallel SISO
-    links is achieved. (2) Under imperfect CSI, the pilot overhead τ consumes coherence resources and
-    the effective SNR is reduced by a factor involving τ and the squared power scaling, yielding a 1/sqrt(M)
-    law instead of 1/M. (3) The asymptotic results hold only in the M → ∞ limit; finite-M performance
-    depends on the specific channel realization and may deviate.
+  cost_paid: '(1) Requires M >> K (many more receive dimensions than users); spectral
+    efficiency per user is bounded by the scalar SISO rate log2(1 + E_u β_k), so no
+    multiplexing gain beyond K parallel SISO links is achieved. (2) Under imperfect
+    CSI, the pilot overhead τ consumes coherence resources and the effective SNR is
+    reduced by a factor involving τ and the squared power scaling, yielding a 1/sqrt(M)
+    law instead of 1/M. (3) The asymptotic results hold only in the M → ∞ limit; finite-M
+    performance depends on the specific channel realization and may deviate.
 
     '
   preconditions:
-  - Channel entries are i.i.d. zero-mean with finite variance (favorable propagation holds)
-  - Number of receive antennas M is much larger than number of users K (M/K → ∞ or at least M >> K)
-  - For imperfect CSI: at least K orthogonal pilot symbols are available per coherence interval (τ ≥ K)
-  - Users have single-antenna transmitters (or extra antennas are treated as independent users)
+  - Channel entries are i.i.d. zero-mean with finite variance (favorable propagation
+    holds)
+  - Number of receive antennas M is much larger than number of users K (M/K → ∞ or
+    at least M >> K)
+  - For imperfect CSI: at least K orthogonal pilot symbols are available per coherence
+      interval (τ ≥ K)
+  - Users have single-antenna transmitters (or extra antennas are treated as independent
+    users)
   failure_modes:
-  - Line-of-sight or correlated channel matrices violate i.i.d. assumption; favorable propagation fails
-    and interference does not vanish, breaking the power-scaling law
-  - Coherence interval shorter than K symbols forces non-orthogonal pilots, introducing pilot contamination
-    that does not vanish with M
-  - Finite M with moderate M/K ratio: asymptotic approximations are loose, and the deterministic SINR
-      bound may significantly overestimate achievable rate
-  - If users have unequal large-scale fading with extreme dynamic range, the weakest users may not achieve
-    the asymptotic rate even as M → ∞
+  - Line-of-sight or correlated channel matrices violate i.i.d. assumption; favorable
+    propagation fails and interference does not vanish, breaking the power-scaling
+    law
+  - Coherence interval shorter than K symbols forces non-orthogonal pilots, introducing
+    pilot contamination that does not vanish with M
+  - Finite M with moderate M/K ratio: asymptotic approximations are loose, and the
+      deterministic SINR bound may significantly overestimate achievable rate
+  - If users have unequal large-scale fading with extreme dynamic range, the weakest
+    users may not achieve the asymptotic rate even as M → ∞
 sources:
 - id: ARXIV-1112.3810
   title: Energy and Spectral Efficiency of Very Large Multiuser MIMO Systems
@@ -194,6 +215,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

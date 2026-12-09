@@ -12,135 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 0fd6248a8eec5a5336069b7b0e27a9745158898f1f8207d9d1b9f339ff663da9
-one_sentence_insight: Fast single-pulse optimal-control gates with dark-state engineering on neutral atoms
-  achieve 99.5% two-qubit fidelity, crossing the error-correction threshold.
-the_trick: By choosing opposite signs for the intermediate-state detuning Δ and the two-photon detuning
-  δ, the atomic population is steered into a dark state |D⟩ ∝ −|1⟩ + |r⟩ that contains zero amplitude
-  on the lossy intermediate state |e⟩, suppressing the dominant scattering error channel. This is combined
-  with a transition to a lower-lying n = 53 Rydberg state and a 100-W 1,013-nm laser, which together permit
-  a tenfold-higher intermediate-state detuning (Δ/2π = 7.8 GHz) while maintaining a usable two-photon
-  Rabi frequency (Ω/2π = 4.6 MHz), breaking the old trade-off between detuning and gate speed.
+one_sentence_insight: Fast single-pulse optimal-control gates with dark-state engineering
+  on neutral atoms achieve 99.5% two-qubit fidelity, crossing the error-correction
+  threshold.
+the_trick: By choosing opposite signs for the intermediate-state detuning Δ and the
+  two-photon detuning δ, the atomic population is steered into a dark state |D⟩ ∝
+  −|1⟩ + |r⟩ that contains zero amplitude on the lossy intermediate state |e⟩, suppressing
+  the dominant scattering error channel. This is combined with a transition to a lower-lying
+  n = 53 Rydberg state and a 100-W 1,013-nm laser, which together permit a tenfold-higher
+  intermediate-state detuning (Δ/2π = 7.8 GHz) while maintaining a usable two-photon
+  Rabi frequency (Ω/2π = 4.6 MHz), breaking the old trade-off between detuning and
+  gate speed.
 counterfactual: Without dark-state engineering and the upgraded laser power, the detuning–Rabi-frequency
-  trade-off persists, capping fidelity near 97.5% and leaving gate errors above 2.5%—far beyond the 1%
-  threshold needed for quantum error correction.
+  trade-off persists, capping fidelity near 97.5% and leaving gate errors above 2.5%—far
+  beyond the 1% threshold needed for quantum error correction.
 enabling_conditions:
-- Transition to n = 53 Rydberg state providing 50% higher Rabi frequency than n = 70 at the same laser
-  power
+- Transition to n = 53 Rydberg state providing 50% higher Rabi frequency than n =
+  70 at the same laser power
 - 100-W 1,013-nm laser enabling Δ/2π = 7.8 GHz while keeping Ω/2π = 4.6 MHz
-- Λ-enhanced grey molasses cooling on the 795-nm D1 line to reduce atomic temperature and motional decoherence
+- Λ-enhanced grey molasses cooling on the 795-nm D1 line to reduce atomic temperature
+  and motional decoherence
 - Improved optical pumping technique that avoids heating atoms during state preparation
-- Analytically parameterized single-pulse phase profiles robust to systematic offsets and finite laser
-  rise time
+- Analytically parameterized single-pulse phase profiles robust to systematic offsets
+  and finite laser rise time
 problem_structure:
-  objects: Pairs of neutral ⁸⁷Rb atoms encoded in long-lived m_F = 0 hyperfine qubit states, coupled via
-    two-photon transitions through an intermediate state |e⟩ to a shared Rydberg state |r⟩, with Rydberg-blockade
-    interaction generating state-dependent phase accumulation.
-  unknown: The time-dependent laser phase and amplitude profile φ(t) that realizes a high-fidelity CZ
-    (or CCZ) entangling gate while minimizing population in the lossy intermediate state |e⟩.
-  constraints: Intermediate-state scattering rate scales as γ_e/Δ², so large detuning suppresses errors
-    but reduces the two-photon Rabi frequency Ω = Ω₄₂₀Ω₁₀₁₃/(2Δ), lengthening the gate and exposing atoms
-    to Rydberg decay γ_r and ground-Rydberg decoherence. Atomic temperature, laser intensity noise, and
-    finite pulse rise time impose additional bounds on achievable fidelity.
-  objective: Maximize two-qubit gate fidelity (minimize error rate) subject to fixed atom number, fixed
-    Rydberg decay rate, and fixed available laser power, targeting fidelity > 99% to surpass the surface-code
-    threshold.
-  regime: Large principal quantum number (n ≈ 53–70) Rydberg blockade regime with weak-excitation limit,
-    moderate atomic temperatures (µK range), and parallel operation on up to 60 qubits simultaneously.
-  invariants: The Rydberg blockade mechanism enforces that at most one atom in a pair occupies the Rydberg
-    state, creating the state-dependent energy shift that generates entanglement. The dark-state subspace
-    (spanned by |1⟩ and |r⟩ with no |e⟩ component) is preserved when Δ and δ have opposite signs, making
-    scattering a parametrically suppressed error channel.
+  objects: Pairs of neutral ⁸⁷Rb atoms encoded in long-lived m_F = 0 hyperfine qubit
+    states, coupled via two-photon transitions through an intermediate state |e⟩ to
+    a shared Rydberg state |r⟩, with Rydberg-blockade interaction generating state-dependent
+    phase accumulation.
+  unknown: The time-dependent laser phase and amplitude profile φ(t) that realizes
+    a high-fidelity CZ (or CCZ) entangling gate while minimizing population in the
+    lossy intermediate state |e⟩.
+  constraints: Intermediate-state scattering rate scales as γ_e/Δ², so large detuning
+    suppresses errors but reduces the two-photon Rabi frequency Ω = Ω₄₂₀Ω₁₀₁₃/(2Δ),
+    lengthening the gate and exposing atoms to Rydberg decay γ_r and ground-Rydberg
+    decoherence. Atomic temperature, laser intensity noise, and finite pulse rise
+    time impose additional bounds on achievable fidelity.
+  objective: Maximize two-qubit gate fidelity (minimize error rate) subject to fixed
+    atom number, fixed Rydberg decay rate, and fixed available laser power, targeting
+    fidelity > 99% to surpass the surface-code threshold.
+  regime: Large principal quantum number (n ≈ 53–70) Rydberg blockade regime with
+    weak-excitation limit, moderate atomic temperatures (µK range), and parallel operation
+    on up to 60 qubits simultaneously.
+  invariants: The Rydberg blockade mechanism enforces that at most one atom in a pair
+    occupies the Rydberg state, creating the state-dependent energy shift that generates
+    entanglement. The dark-state subspace (spanned by |1⟩ and |r⟩ with no |e⟩ component)
+    is preserved when Δ and δ have opposite signs, making scattering a parametrically
+    suppressed error channel.
 failed_attempts:
-- approach: Increasing intermediate-state detuning Δ alone to suppress scattering without adjusting the
-    Rabi frequency or laser power
+- approach: Increasing intermediate-state detuning Δ alone to suppress scattering
+    without adjusting the Rabi frequency or laser power
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Increasing Δ suppresses the scattering rate (∝ 1/Δ²) but simultaneously reduces the two-photon
-    Rabi frequency Ω, which lengthens the gate duration and exposes atoms to more Rydberg-state decay
-    and dephasing, so the net fidelity improvement saturates or reverses.
+  why_it_failed: Increasing Δ suppresses the scattering rate (∝ 1/Δ²) but simultaneously
+    reduces the two-photon Rabi frequency Ω, which lengthens the gate duration and
+    exposes atoms to more Rydberg-state decay and dephasing, so the net fidelity improvement
+    saturates or reverses.
   span: s:007
-- approach: Operating at higher principal quantum numbers (e.g., n = 70) to increase Rydberg interaction
-    strength
+- approach: Operating at higher principal quantum numbers (e.g., n = 70) to increase
+    Rydberg interaction strength
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Higher-n Rydberg states yield lower Rabi frequencies for a given laser power, making
-    it impossible to simultaneously achieve high intermediate-state detuning and high two-photon Rabi
-    frequency, which caps the achievable gate speed and fidelity.
+  why_it_failed: Higher-n Rydberg states yield lower Rabi frequencies for a given
+    laser power, making it impossible to simultaneously achieve high intermediate-state
+    detuning and high two-photon Rabi frequency, which caps the achievable gate speed
+    and fidelity.
   span: s:032
 - approach: Standard optical pumping and cooling procedures without improved techniques
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Atomic heating from conventional optical pumping negated the benefits of cooling, increasing
-    motional decoherence and degrading gate fidelity through position-dependent phase errors across the
-    atom array.
+  why_it_failed: Atomic heating from conventional optical pumping negated the benefits
+    of cooling, increasing motional decoherence and degrading gate fidelity through
+    position-dependent phase errors across the atom array.
   span: s:027
 operator_interface:
   requires:
-  - A three-level subsystem with a protected dark state orthogonal to the lossy intermediate state
-  - Independent tunability of at least two detuning parameters (one-photon and two-photon) with opposite-sign
-    access
-  - A controllable coupling-strength-to-detuning ratio that can be shifted by increasing available drive
-    power
-  - A parameterized pulse family with a small number of global calibration knobs robust to systematic
-    offsets
+  - A three-level subsystem with a protected dark state orthogonal to the lossy intermediate
+    state
+  - Independent tunability of at least two detuning parameters (one-photon and two-photon)
+    with opposite-sign access
+  - A controllable coupling-strength-to-detuning ratio that can be shifted by increasing
+    available drive power
+  - A parameterized pulse family with a small number of global calibration knobs robust
+    to systematic offsets
   produces:
-  - A high-fidelity pairwise interaction gate operating in parallel across N sites with fidelity exceeding
-    the error-correction threshold
-  - A native multi-qubit gate (three-body) whose duration penalty scales sub-linearly relative to the
-    two-body gate
+  - A high-fidelity pairwise interaction gate operating in parallel across N sites
+    with fidelity exceeding the error-correction threshold
+  - A native multi-qubit gate (three-body) whose duration penalty scales sub-linearly
+    relative to the two-body gate
   conflicts_with:
-  - When drive power cannot be scaled to maintain coupling strength at larger interaction ranges, the
-    detuning-strength tradeoff re-emerges
-  - When spatial inhomogeneity of the control field across the array exceeds calibration tolerance, site-dependent
-    gate errors degrade parallel fidelity
+  - When drive power cannot be scaled to maintain coupling strength at larger interaction
+    ranges, the detuning-strength tradeoff re-emerges
+  - When spatial inhomogeneity of the control field across the array exceeds calibration
+    tolerance, site-dependent gate errors degrade parallel fidelity
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Select opposite signs of two independent detuning parameters so that the system''s instantaneous
-    state aligns with a dark eigenstate orthogonal to the lossy intermediate state, thereby suppressing
-    the dominant error channel without sacrificing coupling strength.
+  abstract_form: 'Select opposite signs of two independent detuning parameters so
+    that the system''s instantaneous state aligns with a dark eigenstate orthogonal
+    to the lossy intermediate state, thereby suppressing the dominant error channel
+    without sacrificing coupling strength.
 
     '
-  before_state: 'A driven three-level quantum system where the intermediate state is lossy (finite spontaneous-emission
-    rate), and increasing detuning to suppress loss simultaneously weakens the effective coupling, lengthening
-    the operation and exposing the system to secondary decoherence channels.
+  before_state: 'A driven three-level quantum system where the intermediate state
+    is lossy (finite spontaneous-emission rate), and increasing detuning to suppress
+    loss simultaneously weakens the effective coupling, lengthening the operation
+    and exposing the system to secondary decoherence channels.
 
     '
-  obstacle: 'A monotonic tradeoff between detuning (which suppresses the dominant loss channel ∝ 1/Δ²)
-    and coupling strength (which scales as Ω ∝ 1/Δ), making it impossible to simultaneously minimize loss
-    and operation time through detuning alone.
+  obstacle: 'A monotonic tradeoff between detuning (which suppresses the dominant
+    loss channel ∝ 1/Δ²) and coupling strength (which scales as Ω ∝ 1/Δ), making it
+    impossible to simultaneously minimize loss and operation time through detuning
+    alone.
 
     '
-  transformation: '(1) Increase available drive power to shift the operating point, enabling larger detuning
-    at fixed coupling strength. (2) Choose opposite signs for the one-photon and two-photon detunings
-    so the instantaneous state maximally populates the dark eigenstate |D⟩ ∝ −|1⟩ + |r⟩, which has zero
-    overlap with the lossy intermediate state |e⟩. (3) Apply a single-pulse parameterized phase profile
+  transformation: '(1) Increase available drive power to shift the operating point,
+    enabling larger detuning at fixed coupling strength. (2) Choose opposite signs
+    for the one-photon and two-photon detunings so the instantaneous state maximally
+    populates the dark eigenstate |D⟩ ∝ −|1⟩ + |r⟩, which has zero overlap with the
+    lossy intermediate state |e⟩. (3) Apply a single-pulse parameterized phase profile
     with a small set of global calibration parameters for robustness.
 
     '
-  invariant_exploited: 'The dark state |D⟩ is an exact zero-eigenvector of the intermediate-state coupling
-    operator in the large-detuning limit; its orthogonality to |e⟩ (⟨e|D⟩ = 0) guarantees zero intermediate-state
-    population and hence zero scattering from that channel, regardless of detuning magnitude.
+  invariant_exploited: 'The dark state |D⟩ is an exact zero-eigenvector of the intermediate-state
+    coupling operator in the large-detuning limit; its orthogonality to |e⟩ (⟨e|D⟩
+    = 0) guarantees zero intermediate-state population and hence zero scattering from
+    that channel, regardless of detuning magnitude.
 
     '
-  cost_paid: 'Requires ~100 W of additional laser power at a specific wavelength (1013 nm) to sustain
-    the higher Rabi frequency at larger detuning; requires a lower principal quantum number (n = 53 vs
-    n = 70) which introduces coupling to adjacent Rydberg levels as a secondary error channel; requires
-    improved cooling to counteract heating from optical pumping.
+  cost_paid: 'Requires ~100 W of additional laser power at a specific wavelength (1013
+    nm) to sustain the higher Rabi frequency at larger detuning; requires a lower
+    principal quantum number (n = 53 vs n = 70) which introduces coupling to adjacent
+    Rydberg levels as a secondary error channel; requires improved cooling to counteract
+    heating from optical pumping.
 
     '
   preconditions:
-  - A three-level Λ-system with a well-isolated intermediate state whose decay rate is the dominant error
-    channel
-  - Ability to independently control at least two detuning parameters with opposite-sign access
+  - A three-level Λ-system with a well-isolated intermediate state whose decay rate
+    is the dominant error channel
+  - Ability to independently control at least two detuning parameters with opposite-sign
+    access
   - Sufficient laser power to maintain coupling strength at the chosen large detuning
-  - A pulse-shaping capability (phase modulation) to engineer the instantaneous state trajectory
+  - A pulse-shaping capability (phase modulation) to engineer the instantaneous state
+    trajectory
   failure_modes:
-  - If beam inhomogeneity across the array causes site-dependent detuning or coupling errors, parallel
-    gate fidelity degrades non-uniformly
-  - If the secondary error channel (coupling to adjacent levels) becomes dominant at the chosen quantum
-    number, the dark-state protection is undermined
-  - If laser power cannot be scaled to larger interaction zones, the detuning-strength tradeoff re-emerges
-    and fidelity drops below threshold
+  - If beam inhomogeneity across the array causes site-dependent detuning or coupling
+    errors, parallel gate fidelity degrades non-uniformly
+  - If the secondary error channel (coupling to adjacent levels) becomes dominant
+    at the chosen quantum number, the dark-state protection is undermined
+  - If laser power cannot be scaled to larger interaction zones, the detuning-strength
+    tradeoff re-emerges and fidelity drops below threshold
 sources:
 - id: PMC-10567572
   title: High-fidelity parallel entangling gates on a neutral-atom quantum computer
@@ -184,6 +204,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

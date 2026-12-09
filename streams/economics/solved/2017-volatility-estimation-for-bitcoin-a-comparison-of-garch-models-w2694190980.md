@@ -12,110 +12,128 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 532dc90d0be9e204dcadcb2d9ed8b362ae79950ac016f1ecfdfc091ad89d01f2
-one_sentence_insight: Bitcoin's volatility is best modelled by a CGARCH(1,1) specification that separates
-  short-run transitory variance from long-run permanent variance.
-the_trick: Decompose the conditional variance into two distinct components—a transitory (short-run) deviation
-  and a permanent (long-run) level—each following its own GARCH-type dynamic, rather than forcing a single-component
-  model to absorb both types of volatility behaviour simultaneously. This two-component architecture lets
-  the model track Bitcoin's persistent long-memory fluctuations and its sudden speculative spikes without
-  one dynamic distorting the other.
-counterfactual: Without the two-component decomposition, any single-component GARCH-type model (GARCH,
-  EGARCH, TGARCH, APARCH) must compress both persistent and transitory volatility into one equation, yielding
-  lower log-likelihood and worse information-criterion scores. The researcher would lack a specification
-  capable of capturing the full volatility structure that Bitcoin's market exhibits.
+one_sentence_insight: Bitcoin's volatility is best modelled by a CGARCH(1,1) specification
+  that separates short-run transitory variance from long-run permanent variance.
+the_trick: Decompose the conditional variance into two distinct components—a transitory
+  (short-run) deviation and a permanent (long-run) level—each following its own GARCH-type
+  dynamic, rather than forcing a single-component model to absorb both types of volatility
+  behaviour simultaneously. This two-component architecture lets the model track Bitcoin's
+  persistent long-memory fluctuations and its sudden speculative spikes without one
+  dynamic distorting the other.
+counterfactual: Without the two-component decomposition, any single-component GARCH-type
+  model (GARCH, EGARCH, TGARCH, APARCH) must compress both persistent and transitory
+  volatility into one equation, yielding lower log-likelihood and worse information-criterion
+  scores. The researcher would lack a specification capable of capturing the full
+  volatility structure that Bitcoin's market exhibits.
 enabling_conditions:
-- Daily closing price series long enough (2267 observations) to estimate multi-component variance dynamics
-  reliably
-- Confirmed presence of conditional heteroskedasticity via ARCH(5) test before model fitting
+- Daily closing price series long enough (2267 observations) to estimate multi-component
+  variance dynamics reliably
+- Confirmed presence of conditional heteroskedasticity via ARCH(5) test before model
+  fitting
 - Stationarity of the return series verified by ADF and PP unit-root tests
-- Availability of multiple information criteria (AIC, BIC, HQ) to penalise over-parameterisation during
-  model selection
+- Availability of multiple information criteria (AIC, BIC, HQ) to penalise over-parameterisation
+  during model selection
 problem_structure:
-  objects: Daily log-return series of an asset (Bitcoin) exhibiting conditional heteroskedasticity; six
-    competing GARCH-type variance specifications (GARCH, EGARCH, TGARCH, APARCH, CGARCH, ACGARCH) each
-    paired with an AR(1) conditional mean equation.
-  unknown: The conditional variance process—specifically, which variance decomposition (single-component
-    vs. two-component) best describes the time-varying volatility of Bitcoin returns over the full sample
-    period.
-  constraints: Return series must be stationary (no unit root). Residuals must exhibit no remaining ARCH
-    effects and no autocorrelation. All estimated parameters must be statistically significant. Model
-    complexity is penalised via information criteria to prevent overfitting.
-  objective: Identify the GARCH-type variance specification that maximises log-likelihood while minimising
-    AIC, BIC, and HQ, subject to passing residual diagnostic tests (ARCH(5), Ljung-Box Q(10)).
-  regime: Finite-sample daily financial time series (2267 observations, July 2010–October 2016) in a highly
-    speculative, non-stationary-variance asset market with long-memory volatility characteristics.
-  invariants: The conditional variance h_t must remain positive at all times. The decomposition identity
-    h_t = q_t + s_t must hold exactly, where q_t is the long-run component and s_t is the short-run deviation.
-    Total variance explained must be non-negative.
+  objects: Daily log-return series of an asset (Bitcoin) exhibiting conditional heteroskedasticity;
+    six competing GARCH-type variance specifications (GARCH, EGARCH, TGARCH, APARCH,
+    CGARCH, ACGARCH) each paired with an AR(1) conditional mean equation.
+  unknown: The conditional variance process—specifically, which variance decomposition
+    (single-component vs. two-component) best describes the time-varying volatility
+    of Bitcoin returns over the full sample period.
+  constraints: Return series must be stationary (no unit root). Residuals must exhibit
+    no remaining ARCH effects and no autocorrelation. All estimated parameters must
+    be statistically significant. Model complexity is penalised via information criteria
+    to prevent overfitting.
+  objective: Identify the GARCH-type variance specification that maximises log-likelihood
+    while minimising AIC, BIC, and HQ, subject to passing residual diagnostic tests
+    (ARCH(5), Ljung-Box Q(10)).
+  regime: Finite-sample daily financial time series (2267 observations, July 2010–October
+    2016) in a highly speculative, non-stationary-variance asset market with long-memory
+    volatility characteristics.
+  invariants: The conditional variance h_t must remain positive at all times. The
+    decomposition identity h_t = q_t + s_t must hold exactly, where q_t is the long-run
+    component and s_t is the short-run deviation. Total variance explained must be
+    non-negative.
 failed_attempts:
 - approach: Single-component linear GARCH model applied to Bitcoin returns
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A single-component GARCH model forces all volatility dynamics—both persistent long-run
-    trends and transitory short-run spikes—into one variance equation, which cannot simultaneously capture
-    the two distinct temporal scales present in Bitcoin's volatility.
+  why_it_failed: A single-component GARCH model forces all volatility dynamics—both
+    persistent long-run trends and transitory short-run spikes—into one variance equation,
+    which cannot simultaneously capture the two distinct temporal scales present in
+    Bitcoin's volatility.
   span: s:005
 - approach: Exponential GARCH (EGARCH) model applied to Bitcoin returns
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: EGARCH captures asymmetry (leverage effects) but still relies on a single variance component,
-    leaving it unable to represent the long-memory and persistent volatility structure that Bitcoin exhibits
-    alongside transitory fluctuations.
+  why_it_failed: EGARCH captures asymmetry (leverage effects) but still relies on
+    a single variance component, leaving it unable to represent the long-memory and
+    persistent volatility structure that Bitcoin exhibits alongside transitory fluctuations.
   span: s:005
 - approach: Threshold GARCH (TGARCH) model applied to Bitcoin returns
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: TGARCH introduces threshold-based asymmetry but remains a single-component specification,
-    failing to separate the permanent and transitory variance components that Bitcoin's volatility requires.
+  why_it_failed: TGARCH introduces threshold-based asymmetry but remains a single-component
+    specification, failing to separate the permanent and transitory variance components
+    that Bitcoin's volatility requires.
   span: s:005
-- approach: Sub-period splitting of the Bitcoin sample (Bouoiyour and Selmi, 2015, 2016)
+- approach: Sub-period splitting of the Bitcoin sample (Bouoiyour and Selmi, 2015,
+    2016)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Splitting the sample into sub-periods avoids the question of which model best explains
-    Bitcoin volatility over the entire period since its introduction, leaving no unified model-selection
-    framework applied to the full dataset.
+  why_it_failed: Splitting the sample into sub-periods avoids the question of which
+    model best explains Bitcoin volatility over the entire period since its introduction,
+    leaving no unified model-selection framework applied to the full dataset.
   span: s:005
 operator_interface:
   requires:
-  - A time-series exhibiting conditional heteroskedasticity (ARCH effects confirmed by test)
+  - A time-series exhibiting conditional heteroskedasticity (ARCH effects confirmed
+    by test)
   - A stationary return series (unit-root tests reject non-stationarity)
-  - A candidate set of variance specifications spanning single- and multi-component families
+  - A candidate set of variance specifications spanning single- and multi-component
+    families
   produces:
-  - A selected variance model with validated residual diagnostics (no remaining ARCH effects, no autocorrelation)
+  - A selected variance model with validated residual diagnostics (no remaining ARCH
+    effects, no autocorrelation)
   - Decomposed long-run and short-run variance components with distinct dynamic parameters
   conflicts_with:
   - Non-stationary input series (unit root not rejected)
   - Series with no conditional heteroskedasticity (ARCH test fails to reject)
-  - Regimes requiring higher-order or non-GARCH nonlinear variance dynamics beyond first-order specifications
+  - Regimes requiring higher-order or non-GARCH nonlinear variance dynamics beyond
+    first-order specifications
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a single noisy aggregate signal into additive long-run (persistent) and short-run
-    (transitory) sub-components, each governed by its own dynamic process, then select the best decomposition
-    from a candidate set via penalised information criteria.
+  abstract_form: 'Decompose a single noisy aggregate signal into additive long-run
+    (persistent) and short-run (transitory) sub-components, each governed by its own
+    dynamic process, then select the best decomposition from a candidate set via penalised
+    information criteria.
 
     '
-  before_state: 'A single-component model must simultaneously capture both persistent and transitory dynamics
-    of a heteroskedastic variance process, leading to systematic misfit and inferior information criteria.
+  before_state: 'A single-component model must simultaneously capture both persistent
+    and transitory dynamics of a heteroskedastic variance process, leading to systematic
+    misfit and inferior information criteria.
 
     '
-  obstacle: 'A univariate variance specification lacks sufficient degrees of freedom to separately track
-    slow-moving structural variance and fast-mean-reverting fluctuations, causing all single-component
-    candidates to underfit relative to the data''s true multi-scale structure.
+  obstacle: 'A univariate variance specification lacks sufficient degrees of freedom
+    to separately track slow-moving structural variance and fast-mean-reverting fluctuations,
+    causing all single-component candidates to underfit relative to the data''s true
+    multi-scale structure.
 
     '
-  transformation: 'Split the conditional variance h_t into q_t (long-run, slowly varying) and s_t = h_t
-    - q_t (short-run, transitory), assign independent autoregressive-type dynamics to each component,
-    and select among candidate decompositions by minimising AIC/BIC/HQ over the full sample.
+  transformation: 'Split the conditional variance h_t into q_t (long-run, slowly varying)
+    and s_t = h_t - q_t (short-run, transitory), assign independent autoregressive-type
+    dynamics to each component, and select among candidate decompositions by minimising
+    AIC/BIC/HQ over the full sample.
 
     '
-  invariant_exploited: 'Additive variance decomposition identity h_t = q_t + s_t, which is exact and lossless;
-    the two components evolve on distinct temporal scales, so their superposition reconstructs the full
-    variance without information loss.
+  invariant_exploited: 'Additive variance decomposition identity h_t = q_t + s_t,
+    which is exact and lossless; the two components evolve on distinct temporal scales,
+    so their superposition reconstructs the full variance without information loss.
 
     '
-  cost_paid: 'Additional model parameters (two sets of GARCH coefficients instead of one), increasing
-    estimation variance and requiring longer time series for reliable fitting; risk of overfitting if
-    sample is short relative to parameter count.
+  cost_paid: 'Additional model parameters (two sets of GARCH coefficients instead
+    of one), increasing estimation variance and requiring longer time series for reliable
+    fitting; risk of overfitting if sample is short relative to parameter count.
 
     '
   preconditions:
@@ -124,14 +142,15 @@ operator_card:
   - Candidate model set includes at least one multi-component variance specification
   - Sample length is sufficient relative to total parameter count across all candidates
   failure_modes:
-  - If the true variance process has only one temporal scale, the extra parameters of the two-component
-    model add noise without improving fit, and information criteria may still favour it due to sample-specific
-    fluctuations.
-  - If heteroskedasticity is driven by higher-order nonlinearities (e.g., regime switches, jumps) not
-    captured by any first-order GARCH-type component, the decomposition improves fit marginally but fails
-    diagnostic checks.
-  - Out-of-sample regime changes (structural breaks) invalidate the estimated long-run component, causing
-    the decomposition to misattribute regime-shift variance to the short-run component.
+  - If the true variance process has only one temporal scale, the extra parameters
+    of the two-component model add noise without improving fit, and information criteria
+    may still favour it due to sample-specific fluctuations.
+  - If heteroskedasticity is driven by higher-order nonlinearities (e.g., regime switches,
+    jumps) not captured by any first-order GARCH-type component, the decomposition
+    improves fit marginally but fails diagnostic checks.
+  - Out-of-sample regime changes (structural breaks) invalidate the estimated long-run
+    component, causing the decomposition to misattribute regime-shift variance to
+    the short-run component.
 sources:
 - id: W2694190980
   title: 'Volatility estimation for Bitcoin: A comparison of GARCH models'
@@ -177,6 +196,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

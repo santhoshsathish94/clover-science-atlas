@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-1564154
 kind: solved_problem
-title: UniFrac – An online tool for comparing microbial community diversity in a phylogenetic context
+title: UniFrac – An online tool for comparing microbial community diversity in a phylogenetic
+  context
 year: 2006
 streams:
 - earth-climate
@@ -12,121 +13,141 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 3ed5ee0a1a95748375e50427165d185f109e114170c90b7194e8d09ea2803627
-one_sentence_insight: UniFrac measures microbial community distance as the fraction of phylogenetic branch
-  length leading to descendants found in only one of two environments.
-the_trick: By mapping sequences onto a single rooted phylogenetic tree and computing the proportion of
-  branch length unique to each community, UniFrac converts evolutionary history into a quantitative distance
-  metric. This distance matrix then feeds into standard multivariate techniques—UPGMA clustering and principal
-  coordinates analysis—allowing simultaneous comparison of many environments and identification of which
-  lineages drive community differences.
-counterfactual: Without phylogenetic branch lengths, comparisons collapse into presence/absence "species"
-  overlaps (Jaccard, Sörenson) that ignore how deeply divergent or closely related the organisms are,
-  making it impossible to distinguish communities that share distantly related taxa from those sharing
-  close relatives.
+one_sentence_insight: UniFrac measures microbial community distance as the fraction
+  of phylogenetic branch length leading to descendants found in only one of two environments.
+the_trick: By mapping sequences onto a single rooted phylogenetic tree and computing
+  the proportion of branch length unique to each community, UniFrac converts evolutionary
+  history into a quantitative distance metric. This distance matrix then feeds into
+  standard multivariate techniques—UPGMA clustering and principal coordinates analysis—allowing
+  simultaneous comparison of many environments and identification of which lineages
+  drive community differences.
+counterfactual: Without phylogenetic branch lengths, comparisons collapse into presence/absence
+  "species" overlaps (Jaccard, Sörenson) that ignore how deeply divergent or closely
+  related the organisms are, making it impossible to distinguish communities that
+  share distantly related taxa from those sharing close relatives.
 enabling_conditions:
 - A single rooted phylogenetic tree containing all sequences from at least two environments
 - A mapping file assigning each sequence tip to its source environment
 - Branch lengths representing evolutionary divergence (not just topology)
 - Web-accessible interface removing the need for programming expertise
 problem_structure:
-  objects: A rooted phylogenetic tree with weighted branch lengths; a set of environmental samples each
-    associated with a subset of tree tips (leaf sequences).
-  unknown: Pairwise distance between every pair of environments, plus per-lineage tests of whether specific
-    clades are enriched or depleted in a given environment.
-  constraints: Distances must respect tree topology and branch lengths simultaneously; significance tests
-    must account for multiple environments and multiple comparisons; dereplication choice affects p-values
-    but not the distance itself.
-  objective: Quantify and visualize how much of the total evolutionary history is shared versus unique
-    between communities, and identify which phylogenetic lineages drive observed differences.
-  regime: Moderate sample sizes (tens of environments, thousands of sequences per environment) typical
-    of environmental SSU rRNA amplicon surveys; tree depths of tens to hundreds of tips.
-  invariants: The total branch length of the tree is fixed; UniFrac distance between a community and itself
-    is zero; distance is symmetric; the sum of unique branch lengths for any pair is bounded by total
-    tree length.
+  objects: A rooted phylogenetic tree with weighted branch lengths; a set of environmental
+    samples each associated with a subset of tree tips (leaf sequences).
+  unknown: Pairwise distance between every pair of environments, plus per-lineage
+    tests of whether specific clades are enriched or depleted in a given environment.
+  constraints: Distances must respect tree topology and branch lengths simultaneously;
+    significance tests must account for multiple environments and multiple comparisons;
+    dereplication choice affects p-values but not the distance itself.
+  objective: Quantify and visualize how much of the total evolutionary history is
+    shared versus unique between communities, and identify which phylogenetic lineages
+    drive observed differences.
+  regime: Moderate sample sizes (tens of environments, thousands of sequences per
+    environment) typical of environmental SSU rRNA amplicon surveys; tree depths of
+    tens to hundreds of tips.
+  invariants: The total branch length of the tree is fixed; UniFrac distance between
+    a community and itself is zero; distance is symmetric; the sum of unique branch
+    lengths for any pair is bounded by total tree length.
 failed_attempts:
-- approach: Species-overlap indices (Jaccard, Sörenson) treating each sequence as an independent taxon
+- approach: Species-overlap indices (Jaccard, Sörenson) treating each sequence as
+    an independent taxon
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These indices ignore evolutionary relationships and branch lengths entirely, so they
-    cannot distinguish communities that share deeply divergent lineages from those sharing close relatives,
-    collapsing all phylogenetic information into a flat presence/absence comparison.
+  why_it_failed: These indices ignore evolutionary relationships and branch lengths
+    entirely, so they cannot distinguish communities that share deeply divergent lineages
+    from those sharing close relatives, collapsing all phylogenetic information into
+    a flat presence/absence comparison.
   span: s:006
-- approach: Pairwise significance testing between community pairs without multivariate context
+- approach: Pairwise significance testing between community pairs without multivariate
+    context
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Evaluating each pair of communities in isolation yields many p-values without revealing
-    whether differences are concentrated in particular lineages or whether environmental factors group
-    multiple communities together, making broad ecological understanding impossible.
+  why_it_failed: Evaluating each pair of communities in isolation yields many p-values
+    without revealing whether differences are concentrated in particular lineages
+    or whether environmental factors group multiple communities together, making broad
+    ecological understanding impossible.
   span: s:005
-- approach: Visual inspection of phylogenetic trees and qualitative comparison of pie charts or BLAST
-    hit distributions
+- approach: Visual inspection of phylogenetic trees and qualitative comparison of
+    pie charts or BLAST hit distributions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Subjective visual comparison of trees and pie charts cannot determine whether community
-    differences stem from particular lineages or environmental gradients, leaving researchers unable to
-    make quantitative or reproducible statements about community structure.
+  why_it_failed: Subjective visual comparison of trees and pie charts cannot determine
+    whether community differences stem from particular lineages or environmental gradients,
+    leaving researchers unable to make quantitative or reproducible statements about
+    community structure.
   span: s:039
-- approach: Existing phylogenetic comparison methods requiring computer programming expertise
+- approach: Existing phylogenetic comparison methods requiring computer programming
+    expertise
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Phylogenetic techniques for comparing microbial communities had only recently been introduced
-    and were not accessible to the majority of microbiologists who lacked programming experience, blocking
-    widespread adoption.
+  why_it_failed: Phylogenetic techniques for comparing microbial communities had only
+    recently been introduced and were not accessible to the majority of microbiologists
+    who lacked programming experience, blocking widespread adoption.
   span: s:007
 operator_interface:
   requires:
-  - A rooted tree encoding hierarchical relationships among all elements of the compared sets, with quantitative
-    edge weights (branch lengths)
-  - A mapping assigning each leaf element to exactly one of at least two disjoint sets
-  - A distance metric defined as a function of tree topology and edge weights (not merely leaf identity)
+  - A rooted tree encoding hierarchical relationships among all elements of the compared
+    sets, with quantitative edge weights (branch lengths)
+  - A mapping assigning each leaf element to exactly one of at least two disjoint
+    sets
+  - A distance metric defined as a function of tree topology and edge weights (not
+    merely leaf identity)
   produces:
-  - A pairwise distance matrix between sets, where each entry equals the fraction of total tree edge-weight
-    leading to descendants exclusive to one set
-  - A low-dimensional embedding of sets via principal-coordinates projection of the distance matrix, preserving
-    inter-set distances up to one fewer dimension than the number of sets
-  - Per-lineage statistical tests identifying whether specific subtrees carry excess or deficit of elements
-    from a given set
+  - A pairwise distance matrix between sets, where each entry equals the fraction
+    of total tree edge-weight leading to descendants exclusive to one set
+  - A low-dimensional embedding of sets via principal-coordinates projection of the
+    distance matrix, preserving inter-set distances up to one fewer dimension than
+    the number of sets
+  - Per-lineage statistical tests identifying whether specific subtrees carry excess
+    or deficit of elements from a given set
   conflicts_with:
-  - When the input tree is unrooted or lacks quantitative edge weights, the distance metric degenerates
-    to a topology-only measure and loses the weighted-branch-length signal
-  - When the number of sets is very large, Bonferroni correction for multiple comparisons across lineages
-    can suppress all significant results regardless of true divergence
+  - When the input tree is unrooted or lacks quantitative edge weights, the distance
+    metric degenerates to a topology-only measure and loses the weighted-branch-length
+    signal
+  - When the number of sets is very large, Bonferroni correction for multiple comparisons
+    across lineages can suppress all significant results regardless of true divergence
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce pairwise comparison of multiple disjoint sets of labeled elements to a single
-    weighted hierarchical tree, then compute inter-set distances as the fraction of total edge-weight
-    leading to descendants exclusive to one set, and project the resulting distance matrix into a low-dimensional
-    embedding for simultaneous multi-set visualization and lineage-resolved statistical testing.
+  abstract_form: 'Reduce pairwise comparison of multiple disjoint sets of labeled
+    elements to a single weighted hierarchical tree, then compute inter-set distances
+    as the fraction of total edge-weight leading to descendants exclusive to one set,
+    and project the resulting distance matrix into a low-dimensional embedding for
+    simultaneous multi-set visualization and lineage-resolved statistical testing.
 
     '
-  before_state: 'Multiple disjoint sets of labeled elements, each set associated with a subset of leaves
-    on a single rooted weighted tree; no quantitative inter-set distance exists; prior comparison methods
-    treat all elements as equally distinct regardless of their hierarchical relationships.
+  before_state: 'Multiple disjoint sets of labeled elements, each set associated with
+    a subset of leaves on a single rooted weighted tree; no quantitative inter-set
+    distance exists; prior comparison methods treat all elements as equally distinct
+    regardless of their hierarchical relationships.
 
     '
-  obstacle: 'Traditional set-comparison methods (e.g., Jaccard, Sörenson) operate on element identity
-    alone and are blind to the hierarchical structure and quantitative edge-weight relationships among
-    elements, making it impossible to determine whether inter-set differences are concentrated in particular
-    subtrees or distributed uniformly across the hierarchy.
+  obstacle: 'Traditional set-comparison methods (e.g., Jaccard, Sörenson) operate
+    on element identity alone and are blind to the hierarchical structure and quantitative
+    edge-weight relationships among elements, making it impossible to determine whether
+    inter-set differences are concentrated in particular subtrees or distributed uniformly
+    across the hierarchy.
 
     '
-  transformation: '(1) Embed all elements from all sets onto a single rooted weighted tree. (2) For each
-    pair of sets, compute the UniFrac distance as the fraction of total tree edge-weight whose descendant
-    leaves belong exclusively to one set. (3) Feed the resulting distance matrix into hierarchical clustering
-    (UPGMA) and principal-coordinates analysis to produce a low-dimensional embedding. (4) Apply a goodness-of-fit
-    test per lineage at a specified depth to detect subtree-specific set enrichment or depletion.
+  transformation: '(1) Embed all elements from all sets onto a single rooted weighted
+    tree. (2) For each pair of sets, compute the UniFrac distance as the fraction
+    of total tree edge-weight whose descendant leaves belong exclusively to one set.
+    (3) Feed the resulting distance matrix into hierarchical clustering (UPGMA) and
+    principal-coordinates analysis to produce a low-dimensional embedding. (4) Apply
+    a goodness-of-fit test per lineage at a specified depth to detect subtree-specific
+    set enrichment or depletion.
 
     '
-  invariant_exploited: 'The additive path-length metric on a rooted tree: the total branch length between
-    any two leaves equals the sum of their respective edge-weights to the nearest common ancestor, so
-    the fraction of tree edge-weight exclusive to one set is a well-defined, additive, and tree-decomposable
-    quantity that respects the hierarchical nesting of subtrees.
+  invariant_exploited: 'The additive path-length metric on a rooted tree: the total
+    branch length between any two leaves equals the sum of their respective edge-weights
+    to the nearest common ancestor, so the fraction of tree edge-weight exclusive
+    to one set is a well-defined, additive, and tree-decomposable quantity that respects
+    the hierarchical nesting of subtrees.
 
     '
-  cost_paid: 'Requires a pre-existing rooted phylogenetic tree with quantitative branch lengths; the Bonferroni
-    correction for multiple lineage-level comparisons scales linearly with the number of lineages tested,
-    reducing statistical power for large trees; dereplication of input elements can substantially alter
-    statistical significance (though not the distance itself).
+  cost_paid: 'Requires a pre-existing rooted phylogenetic tree with quantitative branch
+    lengths; the Bonferroni correction for multiple lineage-level comparisons scales
+    linearly with the number of lineages tested, reducing statistical power for large
+    trees; dereplication of input elements can substantially alter statistical significance
+    (though not the distance itself).
 
     '
   preconditions:
@@ -135,18 +156,19 @@ operator_card:
   - A complete assignment mapping every leaf to exactly one set
   - At least two disjoint sets to compare
   failure_modes:
-  - When the tree is unrooted or lacks quantitative edge weights, the distance metric collapses to a topology-only
-    measure and loses the weighted-branch-length signal
-  - When many lineages are tested simultaneously, Bonferroni correction can suppress all significant results
-    even for highly divergent sets
-  - When input elements are dereplicated or not, the statistical significance of distances changes substantially
-    even though the distance values themselves are unaffected
-  - When a large depth from the root is specified for lineage-level testing, the number of comparisons
-    grows and P-values are multiplied by the number of tests, making detection of significant lineage-specific
-    differences difficult
+  - When the tree is unrooted or lacks quantitative edge weights, the distance metric
+    collapses to a topology-only measure and loses the weighted-branch-length signal
+  - When many lineages are tested simultaneously, Bonferroni correction can suppress
+    all significant results even for highly divergent sets
+  - When input elements are dereplicated or not, the statistical significance of distances
+    changes substantially even though the distance values themselves are unaffected
+  - When a large depth from the root is specified for lineage-level testing, the number
+    of comparisons grows and P-values are multiplied by the number of tests, making
+    detection of significant lineage-specific differences difficult
 sources:
 - id: PMC-1564154
-  title: UniFrac – An online tool for comparing microbial community diversity in a phylogenetic context
+  title: UniFrac – An online tool for comparing microbial community diversity in a
+    phylogenetic context
   url: https://doi.org/10.1186/1471-2105-7-371
 solves:
 - P-unifrac-an-online-tool-for-comparing-microbial-community
@@ -188,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

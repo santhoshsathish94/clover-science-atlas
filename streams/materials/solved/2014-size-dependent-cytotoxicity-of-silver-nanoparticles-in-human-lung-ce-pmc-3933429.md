@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3933429
 kind: solved_problem
-title: 'Size-dependent cytotoxicity of silver nanoparticles in human lung cells: the role of cellular
-  uptake, agglomeration and Ag release'
+title: 'Size-dependent cytotoxicity of silver nanoparticles in human lung cells: the
+  role of cellular uptake, agglomeration and Ag release'
 year: 2014
 streams:
 - materials
@@ -13,150 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: bed56e2149e3588b07fb471967fdd788c43f8cde2cfff450f8e5d80963352eef
-one_sentence_insight: Only 10 nm silver nanoparticles killed human lung cells, and the killing tracked
-  with intracellular silver dissolution — a Trojan-horse mechanism where the particle enters the cell
-  then dissolves.
-the_trick: The researchers systematically eliminated every alternative explanation — differential uptake,
-  subcellular localization, extracellular silver release, and ROS generation — by measuring each candidate
-  mechanism independently with orthogonal assays. What remained was intracellular silver dissolution,
-  which scaled with surface-area-to-volume ratio and explained why only the smallest particles were toxic.
-counterfactual: 'Without separating extracellular from intracellular silver release, one would conclude
-  that dissolved silver ions in the medium kill cells, missing the requirement that the particle must
-  be internalized first. The supernatant control experiment proved this: extracellular released silver
-  caused no cytotoxicity when applied to fresh cells.'
+one_sentence_insight: Only 10 nm silver nanoparticles killed human lung cells, and
+  the killing tracked with intracellular silver dissolution — a Trojan-horse mechanism
+  where the particle enters the cell then dissolves.
+the_trick: The researchers systematically eliminated every alternative explanation
+  — differential uptake, subcellular localization, extracellular silver release, and
+  ROS generation — by measuring each candidate mechanism independently with orthogonal
+  assays. What remained was intracellular silver dissolution, which scaled with surface-area-to-volume
+  ratio and explained why only the smallest particles were toxic.
+counterfactual: 'Without separating extracellular from intracellular silver release,
+  one would conclude that dissolved silver ions in the medium kill cells, missing
+  the requirement that the particle must be internalized first. The supernatant control
+  experiment proved this: extracellular released silver caused no cytotoxicity when
+  applied to fresh cells.'
 enabling_conditions:
-- Highly purified, well-characterized nanoparticle panel spanning 10–75 nm with controlled coatings (citrate,
-  PVP, uncoated)
-- Photon cross-correlation spectroscopy to measure time-dependent agglomeration state in actual cell medium
-- Atomic absorption spectroscopy to quantify released silver mass fraction independently for each particle
-  size
-- Dual cytotoxicity assays (Alamar Blue for mitochondrial activity, LDH for membrane integrity) to cross-validate
-  cell death signals
-- Supernatant transfer experiment to test whether extracellular released silver is itself toxic
+- Highly purified, well-characterized nanoparticle panel spanning 10–75 nm with controlled
+  coatings (citrate, PVP, uncoated)
+- Photon cross-correlation spectroscopy to measure time-dependent agglomeration state
+  in actual cell medium
+- Atomic absorption spectroscopy to quantify released silver mass fraction independently
+  for each particle size
+- Dual cytotoxicity assays (Alamar Blue for mitochondrial activity, LDH for membrane
+  integrity) to cross-validate cell death signals
+- Supernatant transfer experiment to test whether extracellular released silver is
+  itself toxic
 problem_structure:
-  objects: A panel of silver nanoparticles characterized by primary diameter (10–75 nm), surface coating
-    (citrate, PVP, uncoated), agglomeration state in biological medium, and released silver mass fraction
-    over time.
-  unknown: The causal physicochemical property of silver nanoparticles that drives cytotoxicity in human
-    lung epithelial cells, and the mechanistic pathway by which it operates.
-  constraints: Cellular uptake and subcellular localization are approximately constant across sizes (2.1–3.2
-    pg/cell for 10 nm vs 75 nm). Extracellular released silver is non-toxic. All sizes agglomerate in
-    serum-free medium. ROS and double-strand DNA breaks are not induced.
-  objective: Identify the single dominant mechanism linking a nanoparticle physicochemical property to
-    cytotoxicity, isolating it from confounding factors (uptake differences, coating effects, extracellular
-    ion release).
-  regime: In vitro pulmonary exposure at 5–50 μg/mL over 4–24 h in serum-free BEGM medium using BEAS-2B
-    human bronchial epithelial cells.
-  invariants: Cellular silver uptake per cell is approximately constant across particle sizes. All particle
-    sizes localize to membrane-bound intracellular structures with no nuclear penetration. All sizes cause
-    some DNA strand breaks via a separate indirect pathway.
+  objects: A panel of silver nanoparticles characterized by primary diameter (10–75
+    nm), surface coating (citrate, PVP, uncoated), agglomeration state in biological
+    medium, and released silver mass fraction over time.
+  unknown: The causal physicochemical property of silver nanoparticles that drives
+    cytotoxicity in human lung epithelial cells, and the mechanistic pathway by which
+    it operates.
+  constraints: Cellular uptake and subcellular localization are approximately constant
+    across sizes (2.1–3.2 pg/cell for 10 nm vs 75 nm). Extracellular released silver
+    is non-toxic. All sizes agglomerate in serum-free medium. ROS and double-strand
+    DNA breaks are not induced.
+  objective: Identify the single dominant mechanism linking a nanoparticle physicochemical
+    property to cytotoxicity, isolating it from confounding factors (uptake differences,
+    coating effects, extracellular ion release).
+  regime: In vitro pulmonary exposure at 5–50 μg/mL over 4–24 h in serum-free BEGM
+    medium using BEAS-2B human bronchial epithelial cells.
+  invariants: Cellular silver uptake per cell is approximately constant across particle
+    sizes. All particle sizes localize to membrane-bound intracellular structures
+    with no nuclear penetration. All sizes cause some DNA strand breaks via a separate
+    indirect pathway.
 failed_attempts:
-- approach: Attributing cytotoxicity solely to released silver ions in the extracellular medium without
-    distinguishing intra- from extracellular release
+- approach: Attributing cytotoxicity solely to released silver ions in the extracellular
+    medium without distinguishing intra- from extracellular release
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior studies could not separate whether toxic silver ions originated outside or inside
-    the cell, making it impossible to identify the particle-internalization step as a necessary precondition
-    for toxicity.
+  why_it_failed: Prior studies could not separate whether toxic silver ions originated
+    outside or inside the cell, making it impossible to identify the particle-internalization
+    step as a necessary precondition for toxicity.
   span: s:007
-- approach: Characterizing nanoparticles in deionized water or simple buffers rather than in the actual
-    biological exposure medium
+- approach: Characterizing nanoparticles in deionized water or simple buffers rather
+    than in the actual biological exposure medium
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Studies that characterized particles outside the biological medium ignored time-dependent
-    agglomeration and coating displacement driven by high ionic strength, so the effective dose and particle
-    state during exposure were unmeasured.
+  why_it_failed: Studies that characterized particles outside the biological medium
+    ignored time-dependent agglomeration and coating displacement driven by high ionic
+    strength, so the effective dose and particle state during exposure were unmeasured.
   span: s:006
-- approach: Attributing cytotoxicity to particle-specific mechanisms based on gene expression changes
-    without controlling for released silver confound
+- approach: Attributing cytotoxicity to particle-specific mechanisms based on gene
+    expression changes without controlling for released silver confound
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Beer et al. attributed cytotoxicity to released silver ions, while follow-up gene expression
-    work suggested a particle-specific mechanism, but neither study isolated intracellular dissolution
-    as the distinct driver by ruling out extracellular release toxicity.
+  why_it_failed: Beer et al. attributed cytotoxicity to released silver ions, while
+    follow-up gene expression work suggested a particle-specific mechanism, but neither
+    study isolated intracellular dissolution as the distinct driver by ruling out
+    extracellular release toxicity.
   span: s:007
 operator_interface:
   requires:
-  - A panel of variants differing in at least one physicochemical dimension (e.g., scale, coating) at
-    matched purity and characterization
-  - A measurable output flux (e.g., dissolution rate, ion release) that can be quantified independently
-    inside and outside the compartment boundary
-  - A compartment-resolved assay capable of distinguishing extracellular from intracellular concentrations
-    of the active agent
-  - A secondary assay that is not confounded by the released agent itself (e.g., LDH inhibited by released
-    ions)
+  - A panel of variants differing in at least one physicochemical dimension (e.g.,
+    scale, coating) at matched purity and characterization
+  - A measurable output flux (e.g., dissolution rate, ion release) that can be quantified
+    independently inside and outside the compartment boundary
+  - A compartment-resolved assay capable of distinguishing extracellular from intracellular
+    concentrations of the active agent
+  - A secondary assay that is not confounded by the released agent itself (e.g., LDH
+    inhibited by released ions)
   produces:
-  - Isolation of a single causal driver (intracellular dissolution rate) from a set of correlated candidate
-    factors
-  - Quantitative scaling law linking a geometric invariant (surface-area-to-volume ratio) to the observed
-    dose-response threshold
+  - Isolation of a single causal driver (intracellular dissolution rate) from a set
+    of correlated candidate factors
+  - Quantitative scaling law linking a geometric invariant (surface-area-to-volume
+    ratio) to the observed dose-response threshold
   - Falsification of the extracellular-only hypothesis via supernatant-transfer control
   conflicts_with:
-  - When the released agent is itself directly toxic extracellularly, the compartment-transfer control
-    loses discriminating power
-  - When the assay readout is inhibited by the released agent (e.g., enzyme-based viability assays), true
-    effect sizes are underestimated
-  - When variants differ in multiple dimensions simultaneously (size AND coating AND charge), single-factor
-    attribution is confounded
+  - When the released agent is itself directly toxic extracellularly, the compartment-transfer
+    control loses discriminating power
+  - When the assay readout is inhibited by the released agent (e.g., enzyme-based
+    viability assays), true effect sizes are underestimated
+  - When variants differ in multiple dimensions simultaneously (size AND coating AND
+    charge), single-factor attribution is confounded
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Systematically eliminate correlated candidate causes by measuring each candidate factor
-    independently across a controlled variant panel, then apply a compartment-transfer intervention to
-    isolate the single causal mechanism from confounded multi-factor variation.
+  abstract_form: 'Systematically eliminate correlated candidate causes by measuring
+    each candidate factor independently across a controlled variant panel, then apply
+    a compartment-transfer intervention to isolate the single causal mechanism from
+    confounded multi-factor variation.
 
     '
-  before_state: 'A set of input variants that differ along multiple correlated dimensions (scale, surface
-    chemistry, agglomeration state), producing a dose-response signal whose causal driver is ambiguous
-    because all candidate factors co-vary with the observed outcome.
+  before_state: 'A set of input variants that differ along multiple correlated dimensions
+    (scale, surface chemistry, agglomeration state), producing a dose-response signal
+    whose causal driver is ambiguous because all candidate factors co-vary with the
+    observed outcome.
 
     '
-  obstacle: 'Multiple candidate mechanisms (direct particle contact, extracellular ion release, intracellular
-    dissolution, uptake-rate differences, localization differences) are simultaneously plausible and correlated
-    with the variant dimension, making it impossible to attribute the outcome to any single cause from
-    observational dose-response data alone.
+  obstacle: 'Multiple candidate mechanisms (direct particle contact, extracellular
+    ion release, intracellular dissolution, uptake-rate differences, localization
+    differences) are simultaneously plausible and correlated with the variant dimension,
+    making it impossible to attribute the outcome to any single cause from observational
+    dose-response data alone.
 
     '
-  transformation: '(1) Measure each candidate factor independently across the variant panel (uptake quantification,
-    localization imaging, extracellular release quantification). (2) Statistically or experimentally rule
-    out factors that do not vary with the outcome. (3) Apply a compartment-transfer intervention: transfer
-    the extracellular fraction of the released agent to fresh recipients; if no effect is observed, the
-    agent must act only after crossing the compartment boundary, isolating intracellular transformation
-    as the causal mechanism.
+  transformation: '(1) Measure each candidate factor independently across the variant
+    panel (uptake quantification, localization imaging, extracellular release quantification).
+    (2) Statistically or experimentally rule out factors that do not vary with the
+    outcome. (3) Apply a compartment-transfer intervention: transfer the extracellular
+    fraction of the released agent to fresh recipients; if no effect is observed,
+    the agent must act only after crossing the compartment boundary, isolating intracellular
+    transformation as the causal mechanism.
 
     '
-  invariant_exploited: 'Geometric scaling invariant: for fixed mass dose, total reactive surface area
-    scales as 1/d (inverse of characteristic dimension), producing a monotone, predictable variation in
-    the release-rate candidate that can be separated from non-scaling candidates (uptake mass, localization)
-    which remain approximately constant across variants.
+  invariant_exploited: 'Geometric scaling invariant: for fixed mass dose, total reactive
+    surface area scales as 1/d (inverse of characteristic dimension), producing a
+    monotone, predictable variation in the release-rate candidate that can be separated
+    from non-scaling candidates (uptake mass, localization) which remain approximately
+    constant across variants.
 
     '
-  cost_paid: 'Requires a fully characterized variant panel (exhaustive physicochemical characterization
-    in the actual exposure medium), compartment-resolved quantification assays, and a secondary assay
-    validated against interference from the released agent — substantially more experimental overhead
-    than a single-endpoint dose-response screen.
+  cost_paid: 'Requires a fully characterized variant panel (exhaustive physicochemical
+    characterization in the actual exposure medium), compartment-resolved quantification
+    assays, and a secondary assay validated against interference from the released
+    agent — substantially more experimental overhead than a single-endpoint dose-response
+    screen.
 
     '
   preconditions:
-  - Variants must be individually characterized in the actual exposure medium (not just nominal dry-state
-    properties)
-  - At least one candidate factor must exhibit a clean scaling relationship with the variant dimension
-    to serve as the discriminating variable
-  - The compartment boundary must be experimentally accessible (particles can be internalized and the
-    extracellular fraction separately collected)
-  - The viability/mechanism assay must not be inhibited by the released agent at relevant concentrations
+  - Variants must be individually characterized in the actual exposure medium (not
+    just nominal dry-state properties)
+  - At least one candidate factor must exhibit a clean scaling relationship with the
+    variant dimension to serve as the discriminating variable
+  - The compartment boundary must be experimentally accessible (particles can be internalized
+    and the extracellular fraction separately collected)
+  - The viability/mechanism assay must not be inhibited by the released agent at relevant
+    concentrations
   failure_modes:
   - If the released agent is toxic both extracellularly and intracellularly, the compartment-transfer
     control cannot discriminate and the causal attribution collapses
-  - If multiple variant dimensions are confounded (e.g., smaller particles also have different coating
-    chemistry), single-factor attribution is invalid without additional orthogonal controls
-  - If the assay readout is itself inhibited by the released agent (false-negative interference), the
-    true causal effect is underestimated and the threshold dose is overestimated
-  - If agglomeration dynamics in the exposure medium change the effective particle size distribution over
-    time, the nominal size dimension no longer maps cleanly to the scaling invariant
+  - If multiple variant dimensions are confounded (e.g., smaller particles also have
+    different coating chemistry), single-factor attribution is invalid without additional
+    orthogonal controls
+  - If the assay readout is itself inhibited by the released agent (false-negative
+    interference), the true causal effect is underestimated and the threshold dose
+    is overestimated
+  - If agglomeration dynamics in the exposure medium change the effective particle
+    size distribution over time, the nominal size dimension no longer maps cleanly
+    to the scaling invariant
 sources:
 - id: PMC-3933429
-  title: 'Size-dependent cytotoxicity of silver nanoparticles in human lung cells: the role of cellular
-    uptake, agglomeration and Ag release'
+  title: 'Size-dependent cytotoxicity of silver nanoparticles in human lung cells:
+    the role of cellular uptake, agglomeration and Ag release'
   url: https://doi.org/10.1186/1743-8977-11-11
 solves:
 - P-size-dependent-cytotoxicity-of-silver-nanoparticles-in-h
@@ -197,6 +215,7 @@ provenance:
     exec_on: eng-08
     box: BoxC
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

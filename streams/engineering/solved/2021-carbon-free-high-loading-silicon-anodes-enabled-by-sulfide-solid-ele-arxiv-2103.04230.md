@@ -12,140 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: fcdd4b062b859089e1509415aadac5761218612e2794763509b00394e63fe24a
-one_sentence_insight: Sulfide solid electrolytes passivate the silicon anode interface, enabling 99.9
-  wt% micro-Si electrodes without carbon additives to cycle stably for 500 cycles.
-the_trick: Replacing liquid electrolytes with sulfide solid electrolytes restricts interfacial contact
-  to a 2D plane, preventing electrolyte permeation through the porous electrode and allowing a thin passivating
-  SEI to form that halts further lithium consumption. Eliminating carbon additives removes the catalytic
-  driver of solid-electrolyte decomposition, since bulk micro-Si already possesses sufficient electronic
-  conductivity (~3 × 10⁻⁵ S cm⁻¹) for electrode operation.
-counterfactual: Without eliminating carbon additives, severe solid-electrolyte decomposition occurs, producing
-  nanocrystalline Li₂S and consuming the Li⁺ inventory needed for µSi lithiation. Without the solid electrolyte's
-  2D-planar contact geometry, liquid electrolyte permeates the porous electrode, forming continuous SEI
-  that traps lithium and encapsulates each particle in electronically insulating layers.
+one_sentence_insight: Sulfide solid electrolytes passivate the silicon anode interface,
+  enabling 99.9 wt% micro-Si electrodes without carbon additives to cycle stably for
+  500 cycles.
+the_trick: Replacing liquid electrolytes with sulfide solid electrolytes restricts
+  interfacial contact to a 2D plane, preventing electrolyte permeation through the
+  porous electrode and allowing a thin passivating SEI to form that halts further
+  lithium consumption. Eliminating carbon additives removes the catalytic driver of
+  solid-electrolyte decomposition, since bulk micro-Si already possesses sufficient
+  electronic conductivity (~3 × 10⁻⁵ S cm⁻¹) for electrode operation.
+counterfactual: Without eliminating carbon additives, severe solid-electrolyte decomposition
+  occurs, producing nanocrystalline Li₂S and consuming the Li⁺ inventory needed for
+  µSi lithiation. Without the solid electrolyte's 2D-planar contact geometry, liquid
+  electrolyte permeates the porous electrode, forming continuous SEI that traps lithium
+  and encapsulates each particle in electronically insulating layers.
 enabling_conditions:
-- Sulfide solid electrolyte that does not permeate porous Si electrodes, limiting interfacial contact
-  to a 2D plane
+- Sulfide solid electrolyte that does not permeate porous Si electrodes, limiting
+  interfacial contact to a 2D plane
 - Carbon-free electrode formulation (99.9 wt% µSi with only 0.1 wt% PVDF binder)
-- Bulk µSi electronic conductivity (~3 × 10⁻⁵ S cm⁻¹) sufficient without conductive additives
+- Bulk µSi electronic conductivity (~3 × 10⁻⁵ S cm⁻¹) sufficient without conductive
+  additives
 - 40% electrode porosity to accommodate >300% volumetric expansion during lithiation
-- Passivating SEI chemistry at the sulfide/µSi interface that self-limits after initial formation
+- Passivating SEI chemistry at the sulfide/µSi interface that self-limits after initial
+  formation
 problem_structure:
-  objects: Micro-silicon (µSi) particles in a porous composite electrode, sulfide solid electrolyte, liquid
-    or solid electrolyte at the interface, SEI layers, Li⁺ ions, and the Li-Si alloy phase formed during
-    lithiation.
-  unknown: The stable interfacial chemistry and electrode architecture that maximizes reversible lithium
-    storage in high-loading Si anodes while minimizing irreversible Li⁺ loss and trapped Li-Si over extended
-    cycling.
-  constraints: Silicon undergoes >300% volumetric expansion during lithiation; carbon additives catalyze
-    sulfide electrolyte decomposition; liquid electrolytes permeate porous electrodes creating 3D interfacial
-    contact; SEI components must remain electronically insulating to passivate but must permit Li⁺ transport.
-  objective: Maximize cycle life and coulombic efficiency of carbon-free µSi anodes by minimizing continuous
-    SEI growth and irreversible lithium trapping, while maintaining high areal capacity and wide temperature
-    operation.
-  regime: High-loading thick electrodes (12 mAh cm⁻² cathode) with near-theoretical Si utilization (2890
-    mAh g⁻¹ at 0.1C), operating from -20°C to 80°C at moderate current densities (≤5 mA cm⁻²).
-  invariants: Total lithium inventory in the cell; direct particle-particle connectivity of µSi within
-    the electrode; 2D-planar interfacial geometry between solid electrolyte and electrode; electronic
-    conductivity of bulk µSi sufficient for electrode-level operation without additives.
+  objects: Micro-silicon (µSi) particles in a porous composite electrode, sulfide
+    solid electrolyte, liquid or solid electrolyte at the interface, SEI layers, Li⁺
+    ions, and the Li-Si alloy phase formed during lithiation.
+  unknown: The stable interfacial chemistry and electrode architecture that maximizes
+    reversible lithium storage in high-loading Si anodes while minimizing irreversible
+    Li⁺ loss and trapped Li-Si over extended cycling.
+  constraints: Silicon undergoes >300% volumetric expansion during lithiation; carbon
+    additives catalyze sulfide electrolyte decomposition; liquid electrolytes permeate
+    porous electrodes creating 3D interfacial contact; SEI components must remain
+    electronically insulating to passivate but must permit Li⁺ transport.
+  objective: Maximize cycle life and coulombic efficiency of carbon-free µSi anodes
+    by minimizing continuous SEI growth and irreversible lithium trapping, while maintaining
+    high areal capacity and wide temperature operation.
+  regime: High-loading thick electrodes (12 mAh cm⁻² cathode) with near-theoretical
+    Si utilization (2890 mAh g⁻¹ at 0.1C), operating from -20°C to 80°C at moderate
+    current densities (≤5 mA cm⁻²).
+  invariants: Total lithium inventory in the cell; direct particle-particle connectivity
+    of µSi within the electrode; 2D-planar interfacial geometry between solid electrolyte
+    and electrode; electronic conductivity of bulk µSi sufficient for electrode-level
+    operation without additives.
 failed_attempts:
 - approach: Carbon-additive-containing Si electrodes paired with liquid organic electrolytes
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Liquid electrolyte permeates through the porous Si electrode, forming SEI that encompasses
-    each µSi particle in 3D, creating electronically insulating components that hinder Li⁺ diffusion and
-    electron transport, while continuous SEI growth irreversibly consumes both lithium ions and silicon
-    particles.
+  why_it_failed: Liquid electrolyte permeates through the porous Si electrode, forming
+    SEI that encompasses each µSi particle in 3D, creating electronically insulating
+    components that hinder Li⁺ diffusion and electron transport, while continuous
+    SEI growth irreversibly consumes both lithium ions and silicon particles.
   span: s:014
 - approach: Carbon additives (20 wt%) combined with sulfide solid electrolytes
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Carbon increases the kinetics of solid electrolyte decomposition at electrode interfaces,
-    causing severe decomposition evidenced by disappearance of pristine solid electrolyte XRD signals
-    and formation of nanocrystalline Li₂S as a major product, which consumes Li⁺ inventory and limits
-    µSi lithiation.
+  why_it_failed: Carbon increases the kinetics of solid electrolyte decomposition
+    at electrode interfaces, causing severe decomposition evidenced by disappearance
+    of pristine solid electrolyte XRD signals and formation of nanocrystalline Li₂S
+    as a major product, which consumes Li⁺ inventory and limits µSi lithiation.
   span: s:008
 operator_interface:
   requires:
-  - A reactive bulk phase whose intrinsic electronic conductivity is comparable to the target operating
-    range of the system
-  - A solid or semi-solid medium that cannot permeate the porous electrode/electrode architecture, restricting
-    contact to a lower-dimensional interface
-  - A sacrificial or reactive additive whose presence catalytically accelerates degradation of the medium
-    (additive must be removable without sacrificing conductivity)
-  - Sufficient engineered porosity (e.g., ~40%) in the pristine electrode to accommodate volumetric expansion
-    of the active phase during operation
+  - A reactive bulk phase whose intrinsic electronic conductivity is comparable to
+    the target operating range of the system
+  - A solid or semi-solid medium that cannot permeate the porous electrode/electrode
+    architecture, restricting contact to a lower-dimensional interface
+  - A sacrificial or reactive additive whose presence catalytically accelerates degradation
+    of the medium (additive must be removable without sacrificing conductivity)
+  - Sufficient engineered porosity (e.g., ~40%) in the pristine electrode to accommodate
+    volumetric expansion of the active phase during operation
   produces:
-  - A self-limiting passivating interfacial layer that halts further consumption of mobile charge carriers
-    after initial formation
-  - Sustained particle-to-particle connectivity enabling charge transport without electronically insulating
-    barriers throughout the bulk
-  - Stable cycling with near-unity coulombic efficiency over hundreds of cycles at moderate current densities
+  - A self-limiting passivating interfacial layer that halts further consumption of
+    mobile charge carriers after initial formation
+  - Sustained particle-to-particle connectivity enabling charge transport without
+    electronically insulating barriers throughout the bulk
+  - Stable cycling with near-unity coulombic efficiency over hundreds of cycles at
+    moderate current densities
   conflicts_with:
-  - Systems where the medium permeates the porous architecture (e.g., liquid infiltration), restoring
-    3D contact and preventing passivation
-  - Operating conditions (extreme current density or temperature) where charge-carrier diffusion within
-    the solid medium becomes rate-limiting before the passivating layer can stabilize
-  - Electrode architectures that require conductive additives for sufficient bulk electronic transport
-    (intrinsic conductivity below operational threshold)
+  - Systems where the medium permeates the porous architecture (e.g., liquid infiltration),
+    restoring 3D contact and preventing passivation
+  - Operating conditions (extreme current density or temperature) where charge-carrier
+    diffusion within the solid medium becomes rate-limiting before the passivating
+    layer can stabilize
+  - Electrode architectures that require conductive additives for sufficient bulk
+    electronic transport (intrinsic conductivity below operational threshold)
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Restricting a reactive interface from a permeating 3D contact geometry to a discrete
-    2D planar contact by replacing a fluid medium with a solid medium, thereby enabling a self-limiting
-    passivating layer to form and terminate runaway degradation.
+  abstract_form: 'Restricting a reactive interface from a permeating 3D contact geometry
+    to a discrete 2D planar contact by replacing a fluid medium with a solid medium,
+    thereby enabling a self-limiting passivating layer to form and terminate runaway
+    degradation.
 
     '
-  before_state: 'A highly reactive bulk phase is immersed in or permeated by a fluid medium that reaches
-    every internal surface of a porous composite electrode, creating a 3D interfacial network where continuous
-    parasitic reactions consume both the reactive phase and the charge-carrier inventory without forming
-    a stable boundary.
+  before_state: 'A highly reactive bulk phase is immersed in or permeated by a fluid
+    medium that reaches every internal surface of a porous composite electrode, creating
+    a 3D interfacial network where continuous parasitic reactions consume both the
+    reactive phase and the charge-carrier inventory without forming a stable boundary.
 
     '
-  obstacle: 'The fluid medium permeates the entire porous architecture, ensuring that every particle surface
-    is exposed to parasitic reactions. Additionally, a conductive additive commonly required for electronic
-    transport catalytically accelerates decomposition of the medium, compounding charge-carrier loss and
-    preventing any passivating layer from stabilizing.
+  obstacle: 'The fluid medium permeates the entire porous architecture, ensuring that
+    every particle surface is exposed to parasitic reactions. Additionally, a conductive
+    additive commonly required for electronic transport catalytically accelerates
+    decomposition of the medium, compounding charge-carrier loss and preventing any
+    passivating layer from stabilizing.
 
     '
-  transformation: 'Replace the permeating fluid medium with a solid medium that cannot infiltrate the
-    porous electrode, confining interfacial contact to a 2D plane. Simultaneously remove the catalytically
-    detrimental conductive additive, relying on the bulk phase''s intrinsic electronic conductivity (which
-    is already sufficient) to maintain charge transport. The solid medium enables a one-time interfacial
-    reaction that forms a self-limiting passivating layer, after which further parasitic reactions are
-    kinetically arrested.
+  transformation: 'Replace the permeating fluid medium with a solid medium that cannot
+    infiltrate the porous electrode, confining interfacial contact to a 2D plane.
+    Simultaneously remove the catalytically detrimental conductive additive, relying
+    on the bulk phase''s intrinsic electronic conductivity (which is already sufficient)
+    to maintain charge transport. The solid medium enables a one-time interfacial
+    reaction that forms a self-limiting passivating layer, after which further parasitic
+    reactions are kinetically arrested.
 
     '
-  invariant_exploited: 'Dimensional reduction of the reactive contact area from 3D (volumetric permeation)
-    to 2D (planar interface) fundamentally changes the topology of degradation: in 3D, every newly exposed
-    surface during volumetric expansion is immediately attacked; in 2D, the passivating layer forms once
-    at the single interface and shields the entire bulk, exploiting the geometric fact that a sealed planar
-    boundary has zero internal surface area for parasitic attack.
+  invariant_exploited: 'Dimensional reduction of the reactive contact area from 3D
+    (volumetric permeation) to 2D (planar interface) fundamentally changes the topology
+    of degradation: in 3D, every newly exposed surface during volumetric expansion
+    is immediately attacked; in 2D, the passivating layer forms once at the single
+    interface and shields the entire bulk, exploiting the geometric fact that a sealed
+    planar boundary has zero internal surface area for parasitic attack.
 
     '
-  cost_paid: 'The solid medium introduces a finite ionic conductivity lower than its liquid counterpart,
-    imposing a kinetic ceiling on achievable current density and a lower bound on operating temperature.
-    The 2D contact geometry also limits the total interfacial area available for charge transfer per unit
-    electrode footprint, capping areal throughput compared to a fully permeating 3D architecture.
+  cost_paid: 'The solid medium introduces a finite ionic conductivity lower than its
+    liquid counterpart, imposing a kinetic ceiling on achievable current density and
+    a lower bound on operating temperature. The 2D contact geometry also limits the
+    total interfacial area available for charge transfer per unit electrode footprint,
+    capping areal throughput compared to a fully permeating 3D architecture.
 
     '
   preconditions:
-  - The bulk reactive phase must possess sufficient intrinsic electronic conductivity (comparable to typical
-    electrode materials, ~10⁻⁶–10⁻⁴ S cm⁻¹) to obviate conductive additives
-  - The solid medium must be immiscible with and non-permeating into the porous electrode architecture
-  - The electrode must retain engineered porosity (e.g., ~40%) to accommodate volumetric expansion of
-    the reactive phase without mechanical failure
-  - Any conductive additive must be chemically incompatible with the solid medium (i.e., its presence
-    must catalytically accelerate medium decomposition)
+  - The bulk reactive phase must possess sufficient intrinsic electronic conductivity
+    (comparable to typical electrode materials, ~10⁻⁶–10⁻⁴ S cm⁻¹) to obviate conductive
+    additives
+  - The solid medium must be immiscible with and non-permeating into the porous electrode
+    architecture
+  - The electrode must retain engineered porosity (e.g., ~40%) to accommodate volumetric
+    expansion of the reactive phase without mechanical failure
+  - Any conductive additive must be chemically incompatible with the solid medium
+    (i.e., its presence must catalytically accelerate medium decomposition)
   failure_modes:
-  - If the solid medium partially permeates or wets into the porous architecture, the contact reverts
-    toward 3D geometry and the passivating layer cannot self-terminate
-  - At current densities or temperatures beyond the ionic conductivity window of the solid medium, charge-carrier
-    transport becomes rate-limiting, causing plating or inhomogeneous deposition before the passivating
-    layer can stabilize
-  - If the bulk phase lacks sufficient intrinsic conductivity, removal of conductive additives causes
-    electronic isolation of particles, breaking the percolation network
-  - If volumetric expansion exceeds the engineered porosity budget, the densified structure mechanically
-    fractures, exposing fresh reactive surfaces that breach the passivating layer
+  - If the solid medium partially permeates or wets into the porous architecture,
+    the contact reverts toward 3D geometry and the passivating layer cannot self-terminate
+  - At current densities or temperatures beyond the ionic conductivity window of the
+    solid medium, charge-carrier transport becomes rate-limiting, causing plating
+    or inhomogeneous deposition before the passivating layer can stabilize
+  - If the bulk phase lacks sufficient intrinsic conductivity, removal of conductive
+    additives causes electronic isolation of particles, breaking the percolation network
+  - If volumetric expansion exceeds the engineered porosity budget, the densified
+    structure mechanically fractures, exposing fresh reactive surfaces that breach
+    the passivating layer
 sources:
 - id: ARXIV-2103.04230
   title: Carbon-free high-loading silicon anodes enabled by sulfide solid electrolytes
@@ -192,6 +210,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

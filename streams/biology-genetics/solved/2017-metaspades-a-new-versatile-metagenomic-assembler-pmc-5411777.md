@@ -12,141 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 722d74dc4c06ebe909d6f53a4d25e57e99436548c22f53509d68472275f0188d
-one_sentence_insight: Metagenomic assembly is bottlenecked by wildly uneven species coverage, shared repeats,
-  and strain microdiversity, and metaSPAdes tackles all three by adapting single-cell and diploid-genome
-  graph tricks to the metagenomic setting.
-the_trick: Instead of globally removing low-coverage edges (which would delete rare species), metaSPAdes
-  uses a local coverage-ratio test between adjacent edges to identify "filigree" edges from rare strains
-  and disconnects rather than removes them, preserving rare-strain information while protecting the consensus
-  backbone. The disconnection removes only the first or last k-mer of a condensed edge, not the entire
-  edge, so rare-strain data survives for downstream repeat resolution.
-counterfactual: Without this local ratio test and the disconnection strategy, a global coverage threshold
-  would either retain too many strain-variant artifacts (fragmenting contigs) or discard edges belonging
-  to genuinely rare species, collapsing assembly quality on complex communities like the SOIL data set.
+one_sentence_insight: Metagenomic assembly is bottlenecked by wildly uneven species
+  coverage, shared repeats, and strain microdiversity, and metaSPAdes tackles all
+  three by adapting single-cell and diploid-genome graph tricks to the metagenomic
+  setting.
+the_trick: Instead of globally removing low-coverage edges (which would delete rare
+  species), metaSPAdes uses a local coverage-ratio test between adjacent edges to
+  identify "filigree" edges from rare strains and disconnects rather than removes
+  them, preserving rare-strain information while protecting the consensus backbone.
+  The disconnection removes only the first or last k-mer of a condensed edge, not
+  the entire edge, so rare-strain data survives for downstream repeat resolution.
+counterfactual: Without this local ratio test and the disconnection strategy, a global
+  coverage threshold would either retain too many strain-variant artifacts (fragmenting
+  contigs) or discard edges belonging to genuinely rare species, collapsing assembly
+  quality on complex communities like the SOIL data set.
 enabling_conditions:
-- De Bruijn graph representation of the metagenome with k-mer coverage estimates per edge and vertex
-- Aggressive bulge-collapsing and tip-removal settings that project (not delete) strain-variation information
-  for later reuse
-- Local coverage-ratio threshold (default ratio = 10) that distinguishes strain-level filigree edges from
-  genuine low-coverage species edges
-- exSPAnder module for iterative repeat resolution using decision rules over multiple information sources
+- De Bruijn graph representation of the metagenome with k-mer coverage estimates per
+  edge and vertex
+- Aggressive bulge-collapsing and tip-removal settings that project (not delete) strain-variation
+  information for later reuse
+- Local coverage-ratio threshold (default ratio = 10) that distinguishes strain-level
+  filigree edges from genuine low-coverage species edges
+- exSPAnder module for iterative repeat resolution using decision rules over multiple
+  information sources
 problem_structure:
-  objects: A de Bruijn graph built from metagenomic reads, where vertices represent (k−1)-mers and edges
-    represent k-mers, each annotated with coverage depth; condensed assembly graph with genomic paths
-    to be reconstructed.
-  unknown: A set of contiguous genomic paths (contigs/scaffolds) that approximate the genomes of all species
-    present in the community, including both abundant and rare species.
-  constraints: Species abundances vary by orders of magnitude, producing highly nonuniform read coverage
-    across the graph. Different species share conserved genomic regions, creating interspecies repeats
-    that cause fragmentation and misassembly. Closely related strains introduce microdiversity (SNPs,
-    small indels, mobile-element insertions, rearrangements, horizontal gene transfer) that generates
-    spurious bulge and tip structures. No single global coverage threshold can simultaneously remove rare-strain
+  objects: A de Bruijn graph built from metagenomic reads, where vertices represent
+    (k−1)-mers and edges represent k-mers, each annotated with coverage depth; condensed
+    assembly graph with genomic paths to be reconstructed.
+  unknown: A set of contiguous genomic paths (contigs/scaffolds) that approximate
+    the genomes of all species present in the community, including both abundant and
+    rare species.
+  constraints: Species abundances vary by orders of magnitude, producing highly nonuniform
+    read coverage across the graph. Different species share conserved genomic regions,
+    creating interspecies repeats that cause fragmentation and misassembly. Closely
+    related strains introduce microdiversity (SNPs, small indels, mobile-element insertions,
+    rearrangements, horizontal gene transfer) that generates spurious bulge and tip
+    structures. No single global coverage threshold can simultaneously remove rare-strain
     artifacts and preserve genuinely rare species.
-  objective: Maximize total scaffold length, contiguity (N50), and gene recovery across communities of
-    varying complexity, while correctly resolving repeats and suppressing strain-variant noise.
-  regime: Finite-sample metagenomic regime with highly skewed species abundance distributions, ranging
-    from simple synthetic communities (SYNTH, 64 species) to extremely diverse real communities (SOIL,
-    MARINE) where only a fraction of genomes reach assembly-grade coverage.
-  invariants: The consensus backbone of abundant strains is preserved by disconnection (not deletion)
-    of weak edges; bulge-projection retains strain-variation information for downstream repeat resolution
-    rather than discarding it.
+  objective: Maximize total scaffold length, contiguity (N50), and gene recovery across
+    communities of varying complexity, while correctly resolving repeats and suppressing
+    strain-variant noise.
+  regime: Finite-sample metagenomic regime with highly skewed species abundance distributions,
+    ranging from simple synthetic communities (SYNTH, 64 species) to extremely diverse
+    real communities (SOIL, MARINE) where only a fraction of genomes reach assembly-grade
+    coverage.
+  invariants: The consensus backbone of abundant strains is preserved by disconnection
+    (not deletion) of weak edges; bulge-projection retains strain-variation information
+    for downstream repeat resolution rather than discarding it.
 failed_attempts:
-- approach: Conventional assemblers (Celera, JAZZ) applied to early metagenomes with minor modifications
+- approach: Conventional assemblers (Celera, JAZZ) applied to early metagenomes with
+    minor modifications
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These assemblers were designed for single-genome or simple-community settings and failed
-    outright on complex metagenomes like the Sargasso Sea community, where uneven coverage and shared
-    repeats overwhelmed their graph-simplification logic.
+  why_it_failed: These assemblers were designed for single-genome or simple-community
+    settings and failed outright on complex metagenomes like the Sargasso Sea community,
+    where uneven coverage and shared repeats overwhelmed their graph-simplification
+    logic.
   span: s:002
-- approach: Specialized metagenomic assemblers (IDBA-UD, Ray-Meta, MEGAHIT) with standard global coverage
-    thresholds
+- approach: Specialized metagenomic assemblers (IDBA-UD, Ray-Meta, MEGAHIT) with standard
+    global coverage thresholds
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These tools used only rudimentary procedures for assembling strain mixtures with high
-    microdiversity, and their global coverage thresholds could not simultaneously remove rare-strain filigree
-    artifacts and preserve edges from genuinely rare species, leading to either fragmented contigs or
-    lost rare-species genomes.
+  why_it_failed: These tools used only rudimentary procedures for assembling strain
+    mixtures with high microdiversity, and their global coverage thresholds could
+    not simultaneously remove rare-strain filigree artifacts and preserve edges from
+    genuinely rare species, leading to either fragmented contigs or lost rare-species
+    genomes.
   span: s:006
 - approach: Standard SPAdes toolkit (isolate mode) applied to metagenomic data
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: SPAdes was designed for single-cell and diploid genome assembly, not for the multi-species,
-    multi-strain, highly nonuniform coverage regime of metagenomics, and its performance deteriorated
-    on complex bacterial communities.
+  why_it_failed: SPAdes was designed for single-cell and diploid genome assembly,
+    not for the multi-species, multi-strain, highly nonuniform coverage regime of
+    metagenomics, and its performance deteriorated on complex bacterial communities.
   span: s:008
 operator_interface:
   requires:
-  - A graph representation where nodes carry scalar coverage/abundance estimates and edges carry their
-    own scalar coverage estimates
-  - Adjacent edges incident to a shared vertex exhibit a detectable coverage-ratio gap between dominant
-    and subordinate signals
-  - A tunable ratio threshold parameter that separates subordinate-signal edges from genuinely low-abundance
-    dominant-signal edges
+  - A graph representation where nodes carry scalar coverage/abundance estimates and
+    edges carry their own scalar coverage estimates
+  - Adjacent edges incident to a shared vertex exhibit a detectable coverage-ratio
+    gap between dominant and subordinate signals
+  - A tunable ratio threshold parameter that separates subordinate-signal edges from
+    genuinely low-abundance dominant-signal edges
   produces:
-  - A simplified graph where subordinate-signal edges are disconnected (not deleted), preserving their
-    information for downstream recovery
-  - A consensus backbone path set assembled from dominant-signal edges with reduced fragmentation from
-    strain-variant artifacts
+  - A simplified graph where subordinate-signal edges are disconnected (not deleted),
+    preserving their information for downstream recovery
+  - A consensus backbone path set assembled from dominant-signal edges with reduced
+    fragmentation from strain-variant artifacts
   conflicts_with:
-  - When all signals in the graph have near-uniform coverage, the ratio test degenerates and cannot distinguish
-    artifacts from genuine structure
-  - When a subordinate signal's coverage is within a factor of the ratio threshold of its neighbor, genuine
-    low-abundance components are misclassified as artifacts
+  - When all signals in the graph have near-uniform coverage, the ratio test degenerates
+    and cannot distinguish artifacts from genuine structure
+  - When a subordinate signal's coverage is within a factor of the ratio threshold
+    of its neighbor, genuine low-abundance components are misclassified as artifacts
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a heterogeneous graph into a dominant-signal backbone and subordinate-signal
-    filaments by applying a local (not global) coverage-ratio test between adjacent edges, then selectively
-    disconnect subordinate edges at minimal granularity to preserve information while eliminating structural
-    noise.
+  abstract_form: 'Decompose a heterogeneous graph into a dominant-signal backbone
+    and subordinate-signal filaments by applying a local (not global) coverage-ratio
+    test between adjacent edges, then selectively disconnect subordinate edges at
+    minimal granularity to preserve information while eliminating structural noise.
 
     '
-  before_state: 'A graph whose nodes and edges carry scalar abundance/coverage values spanning orders
-    of magnitude, where low-abundance substructures (rare strains, noise variants) are topologically entangled
-    with high-abundance backbones through shared vertices, making it impossible to apply a single global
-    threshold to separate signal from noise.
+  before_state: 'A graph whose nodes and edges carry scalar abundance/coverage values
+    spanning orders of magnitude, where low-abundance substructures (rare strains,
+    noise variants) are topologically entangled with high-abundance backbones through
+    shared vertices, making it impossible to apply a single global threshold to separate
+    signal from noise.
 
     '
-  obstacle: 'A global coverage threshold cannot simultaneously retain genuinely low-abundance components
-    and eliminate high-abundance-component artifacts, because both occupy the same low-coverage regime;
-    removing low-coverage edges globally destroys rare-component information, while keeping them fragments
-    the dominant backbone with spurious branches.
+  obstacle: 'A global coverage threshold cannot simultaneously retain genuinely low-abundance
+    components and eliminate high-abundance-component artifacts, because both occupy
+    the same low-coverage regime; removing low-coverage edges globally destroys rare-component
+    information, while keeping them fragments the dominant backbone with spurious
+    branches.
 
     '
-  transformation: 'For each edge e incident to vertex v, compute a local ratio test: if ratio × cov(e)
-    < cov(v), classify e as a weak (subordinate) edge and disconnect it by removing only the terminal
-    k-mer of the condensed edge rather than deleting the entire edge. Additionally, apply aggressive bulge-collapsing
-    and tip-removal with a projection strategy that stores masked information for later reuse. Finally,
-    iteratively extend genomic paths from single condensed edges using decision rules that select well-supported
-    extension edges, resolving repeats through multi-source evidence.
+  transformation: 'For each edge e incident to vertex v, compute a local ratio test:
+    if ratio × cov(e) < cov(v), classify e as a weak (subordinate) edge and disconnect
+    it by removing only the terminal k-mer of the condensed edge rather than deleting
+    the entire edge. Additionally, apply aggressive bulge-collapsing and tip-removal
+    with a projection strategy that stores masked information for later reuse. Finally,
+    iteratively extend genomic paths from single condensed edges using decision rules
+    that select well-supported extension edges, resolving repeats through multi-source
+    evidence.
 
     '
-  invariant_exploited: 'The local coverage ratio between adjacent edges is invariant to global abundance
-    scaling: a subordinate edge''s coverage relative to its neighbor''s coverage remains small regardless
-    of the absolute abundance level, enabling scale-free discrimination between artifact branches and
-    genuine low-abundance structures.
+  invariant_exploited: 'The local coverage ratio between adjacent edges is invariant
+    to global abundance scaling: a subordinate edge''s coverage relative to its neighbor''s
+    coverage remains small regardless of the absolute abundance level, enabling scale-free
+    discrimination between artifact branches and genuine low-abundance structures.
 
     '
-  cost_paid: 'The ratio parameter introduces a tunable sensitivity threshold (default 10×) that trades
-    off false-positive disconnection of genuine rare edges against false-negative retention of artifact
-    edges; aggressive bulge masking intentionally discards strain-specific features of rare variants,
-    sacrificing fine-grained diversity for backbone continuity; iterative path extension adds computational
-    overhead proportional to graph complexity.
+  cost_paid: 'The ratio parameter introduces a tunable sensitivity threshold (default
+    10×) that trades off false-positive disconnection of genuine rare edges against
+    false-negative retention of artifact edges; aggressive bulge masking intentionally
+    discards strain-specific features of rare variants, sacrificing fine-grained diversity
+    for backbone continuity; iterative path extension adds computational overhead
+    proportional to graph complexity.
 
     '
   preconditions:
-  - Each edge and vertex must have a reliable scalar coverage/abundance estimate derived from read depth
-    or equivalent
-  - The graph must be a condensed de Bruijn or assembly graph where edges represent contiguous k-mer paths
-    of sufficient length for coverage estimation
-  - The abundance distribution must be sufficiently nonuniform that a local ratio test can discriminate
-    between dominant and subordinate signals (i.e., not all coverages are approximately equal)
+  - Each edge and vertex must have a reliable scalar coverage/abundance estimate derived
+    from read depth or equivalent
+  - The graph must be a condensed de Bruijn or assembly graph where edges represent
+    contiguous k-mer paths of sufficient length for coverage estimation
+  - The abundance distribution must be sufficiently nonuniform that a local ratio
+    test can discriminate between dominant and subordinate signals (i.e., not all
+    coverages are approximately equal)
   failure_modes:
-  - When coverage distributions are nearly uniform across all species, the ratio test loses discriminative
-    power and either over-disconnects or under-disconnects
-  - When a genuinely rare component's coverage is within the ratio factor of an adjacent dominant vertex,
-    it is misclassified as a filigree edge and disconnected, losing that component
-  - The consensus-backbone strategy inherently ignores strain-specific features of rare variants, making
-    it inapplicable when the goal is full strain-resolved assembly rather than community-level scaffolding
+  - When coverage distributions are nearly uniform across all species, the ratio test
+    loses discriminative power and either over-disconnects or under-disconnects
+  - When a genuinely rare component's coverage is within the ratio factor of an adjacent
+    dominant vertex, it is misclassified as a filigree edge and disconnected, losing
+    that component
+  - The consensus-backbone strategy inherently ignores strain-specific features of
+    rare variants, making it inapplicable when the goal is full strain-resolved assembly
+    rather than community-level scaffolding
 sources:
 - id: PMC-5411777
   title: 'metaSPAdes: a new versatile metagenomic assembler'
@@ -194,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

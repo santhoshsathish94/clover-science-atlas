@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3779648
 kind: solved_problem
-title: A Resource of Cre Driver Lines for Genetic Targeting of GABAergic Neurons in Cerebral Cortex
+title: A Resource of Cre Driver Lines for Genetic Targeting of GABAergic Neurons in
+  Cerebral Cortex
 year: 2011
 streams:
 - neuroscience
@@ -12,140 +13,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 657172c22eb1f66f02e741bb7de6b2879396feef3508e1be94d8dd3304ab8a8a
-one_sentence_insight: Inserting Cre recombinase cassettes directly into endogenous GABAergic gene loci
-  via ES-cell targeting produces ~20 driver lines whose expression faithfully mirrors native gene regulation.
-the_trick: By placing Cre or CreER coding sequences at the translation start or stop codon of the target
-  gene itself, the recombinase is driven by the gene's own full complement of cis-regulatory elements—enhancers,
-  repressors, and insulators—regardless of their genomic distance from the transcription start site. This
-  eliminates the structural mismatch inherent in transgenic constructs that carry only a fraction of the
-  regulatory landscape. Four orthogonal reporter alleles at Rosa26 and intersectional Cre+Flp logic further
-  enable sparse, temporally controlled, and combinatorial labeling of specific interneuron subtypes.
-counterfactual: Without locus-faithful knockin, transgenic drivers miss distant regulatory elements, producing
-  ectopic or incomplete recombination that misidentifies interneuron subtypes and corrupts any downstream
-  circuit-level analysis of the ~20% cortical neurons that are GABAergic.
+one_sentence_insight: Inserting Cre recombinase cassettes directly into endogenous
+  GABAergic gene loci via ES-cell targeting produces ~20 driver lines whose expression
+  faithfully mirrors native gene regulation.
+the_trick: By placing Cre or CreER coding sequences at the translation start or stop
+  codon of the target gene itself, the recombinase is driven by the gene's own full
+  complement of cis-regulatory elements—enhancers, repressors, and insulators—regardless
+  of their genomic distance from the transcription start site. This eliminates the
+  structural mismatch inherent in transgenic constructs that carry only a fraction
+  of the regulatory landscape. Four orthogonal reporter alleles at Rosa26 and intersectional
+  Cre+Flp logic further enable sparse, temporally controlled, and combinatorial labeling
+  of specific interneuron subtypes.
+counterfactual: Without locus-faithful knockin, transgenic drivers miss distant regulatory
+  elements, producing ectopic or incomplete recombination that misidentifies interneuron
+  subtypes and corrupts any downstream circuit-level analysis of the ~20% cortical
+  neurons that are GABAergic.
 enabling_conditions:
 - Embryonic stem cell gene targeting to insert cassettes at native loci
-- Availability of multiple reporter alleles at Rosa26 (RCE-LoxP, RCE-Frt, Ai9, RCE-dual) for recombination
-  assay
+- Availability of multiple reporter alleles at Rosa26 (RCE-LoxP, RCE-Frt, Ai9, RCE-dual)
+  for recombination assay
 - Tamoxifen-inducible CreER variants for temporal control over recombination timing
 - Intersectional Cre+Flp dual-recombinase logic for AND-gate subtype specificity
-- Quantitative immunofluorescence validation pipeline measuring specificity and efficiency per driver
+- Quantitative immunofluorescence validation pipeline measuring specificity and efficiency
+  per driver
 problem_structure:
-  objects: Endogenous gene loci (Gad2, Nkx2.1, Lhx6, Er81, Dlx1, Dlx5, SST, CCK, VIP, CRH, CST, nNOS,
-    PV, CR) encoding GABAergic marker proteins, and Cre/CreER/Flp recombinase cassettes as molecular tools.
-  unknown: The precise spatiotemporal mapping from each endogenous gene's expression pattern to a recombinase
-    activity pattern that labels exactly the intended interneuron population with minimal off-target recombination.
-  constraints: Cre expression must be driven by the full native cis-regulatory architecture (enhancers,
-    repressors, insulators at arbitrary genomic distances); some markers (CCK) are expressed at low levels
-    in non-target populations (pyramidal neurons), requiring intersectional gating; tamoxifen dose controls
-    labeling density but not uniformity.
-  objective: Maximize specificity (fraction of labeled cells that belong to the target subtype) and efficiency
-    (fraction of target cells that are labeled) simultaneously across ~20 distinct GABAergic marker genes,
-    enabling reliable genetic access to each interneuron class.
-  regime: Mammalian cortical tissue in vivo, postnatal and developmental stages, with single-cell-resolution
-    immunofluorescence as the measurement regime.
-  invariants: Each endogenous gene's transcriptional regulatory logic is invariant across cell lineages;
-    Cre knockin preserves this logic by construction; GABAergic identity is fixed by birth in medial/caudal
-    ganglionic eminences before migration.
+  objects: Endogenous gene loci (Gad2, Nkx2.1, Lhx6, Er81, Dlx1, Dlx5, SST, CCK, VIP,
+    CRH, CST, nNOS, PV, CR) encoding GABAergic marker proteins, and Cre/CreER/Flp
+    recombinase cassettes as molecular tools.
+  unknown: The precise spatiotemporal mapping from each endogenous gene's expression
+    pattern to a recombinase activity pattern that labels exactly the intended interneuron
+    population with minimal off-target recombination.
+  constraints: Cre expression must be driven by the full native cis-regulatory architecture
+    (enhancers, repressors, insulators at arbitrary genomic distances); some markers
+    (CCK) are expressed at low levels in non-target populations (pyramidal neurons),
+    requiring intersectional gating; tamoxifen dose controls labeling density but
+    not uniformity.
+  objective: Maximize specificity (fraction of labeled cells that belong to the target
+    subtype) and efficiency (fraction of target cells that are labeled) simultaneously
+    across ~20 distinct GABAergic marker genes, enabling reliable genetic access to
+    each interneuron class.
+  regime: Mammalian cortical tissue in vivo, postnatal and developmental stages, with
+    single-cell-resolution immunofluorescence as the measurement regime.
+  invariants: Each endogenous gene's transcriptional regulatory logic is invariant
+    across cell lineages; Cre knockin preserves this logic by construction; GABAergic
+    identity is fixed by birth in medial/caudal ganglionic eminences before migration.
 failed_attempts:
 - approach: BAC transgenic expression of Cre under endogenous promoter fragments
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Transgene expression often does not fully recapitulate endogenous gene expression because
-    cis-regulatory elements such as enhancers and repressors are frequently located very far from the
-    transcription start site, and BAC constructs lack the full complement of these distant regulatory
-    elements, causing variable and unpredictable expression patterns across lines.
+  why_it_failed: Transgene expression often does not fully recapitulate endogenous
+    gene expression because cis-regulatory elements such as enhancers and repressors
+    are frequently located very far from the transcription start site, and BAC constructs
+    lack the full complement of these distant regulatory elements, causing variable
+    and unpredictable expression patterns across lines.
   span: s:042
 - approach: Nkx2.1 transgenic line with constitutive Cre expression
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The constitutive Cre expression deviated from the spatiotemporal endogenous Nkx2.1 pattern
-    and offered no temporal control, making it impossible to restrict recombination to specific developmental
-    windows or to distinguish MGE-derived lineages by birth timing.
+  why_it_failed: The constitutive Cre expression deviated from the spatiotemporal
+    endogenous Nkx2.1 pattern and offered no temporal control, making it impossible
+    to restrict recombination to specific developmental windows or to distinguish
+    MGE-derived lineages by birth timing.
   span: s:012
 - approach: Dlx5/6-Cre and Dlx1/2-Cre transgenic lines using short enhancer elements
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These lines relied on short enhancer fragments that did not fully recapitulate endogenous
-    Dlx expression and showed ectopic Cre recombination in cells outside the intended Dlx-expressing population.
+  why_it_failed: These lines relied on short enhancer fragments that did not fully
+    recapitulate endogenous Dlx expression and showed ectopic Cre recombination in
+    cells outside the intended Dlx-expressing population.
   span: s:015
 - approach: CCK-ires-Cre transgenic driver for CCK+ interneuron targeting
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: CCK is expressed at low levels in pyramidal neurons or their precursors during development,
-    so the CCK-ires-Cre driver activated reporter in both pyramidal neurons and GABAergic interneurons,
-    making it impossible to distinguish CCK+ GABAergic cells from CCK+ non-GABAergic cells without intersectional
-    strategies.
+  why_it_failed: CCK is expressed at low levels in pyramidal neurons or their precursors
+    during development, so the CCK-ires-Cre driver activated reporter in both pyramidal
+    neurons and GABAergic interneurons, making it impossible to distinguish CCK+ GABAergic
+    cells from CCK+ non-GABAergic cells without intersectional strategies.
   span: s:026
 operator_interface:
   requires:
-  - A target element whose native regulatory context (cis-regulatory landscape) fully governs its expression
-    pattern
-  - A secondary orthogonal element with non-overlapping expression domain for intersectional gating
-  - A controllable temporal trigger (e.g., chemical inducer) if temporal resolution is needed
+  - A target element whose native regulatory context (cis-regulatory landscape) fully
+    governs its expression pattern
+  - A secondary orthogonal element with non-overlapping expression domain for intersectional
+    gating
+  - A controllable temporal trigger (e.g., chemical inducer) if temporal resolution
+    is needed
   produces:
-  - A readout whose spatial and temporal activation pattern faithfully mirrors the endogenous regulatory
-    control of the target element
-  - Boolean-gated specificity exceeding any single-element gate when intersected with an orthogonal element
+  - A readout whose spatial and temporal activation pattern faithfully mirrors the
+    endogenous regulatory control of the target element
+  - Boolean-gated specificity exceeding any single-element gate when intersected with
+    an orthogonal element
   conflicts_with:
-  - Target element is expressed at low levels in off-target populations during development (single-gate
-    specificity collapses)
+  - Target element is expressed at low levels in off-target populations during development
+    (single-gate specificity collapses)
   - Recombinase activity is too low for reliable detection (efficiency floor)
   - Downstream reporter sensitivity varies, altering apparent labeling extent
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Embed a controllable actuator directly at the native locus of a target element so that
-    the actuator''s activation pattern is governed by the element''s full endogenous regulatory context,
-    then optionally intersect multiple such embedded actuators via a Boolean AND gate to achieve specificity
-    exceeding any single actuator.
+  abstract_form: 'Embed a controllable actuator directly at the native locus of a
+    target element so that the actuator''s activation pattern is governed by the element''s
+    full endogenous regulatory context, then optionally intersect multiple such embedded
+    actuators via a Boolean AND gate to achieve specificity exceeding any single actuator.
 
     '
-  before_state: 'A heterogeneous population of distinguishable subunits, each governed by a distinct regulatory
-    program, with no reliable experimental means to selectively access or manipulate a specific subunit
-    class.
+  before_state: 'A heterogeneous population of distinguishable subunits, each governed
+    by a distinct regulatory program, with no reliable experimental means to selectively
+    access or manipulate a specific subunit class.
 
     '
-  obstacle: 'External actuators (e.g., transgenic constructs) are decoupled from the target''s full regulatory
-    context because distant regulatory elements are not captured at the integration site, causing off-target
-    activation and unpredictable expression patterns that cannot be corrected post hoc.
+  obstacle: 'External actuators (e.g., transgenic constructs) are decoupled from the
+    target''s full regulatory context because distant regulatory elements are not
+    captured at the integration site, causing off-target activation and unpredictable
+    expression patterns that cannot be corrected post hoc.
 
     '
-  transformation: '(1) Insert a controllable actuator cassette at the native locus of each target element,
-    inheriting its complete cis-regulatory landscape so activation mirrors endogenous spatiotemporal control.
-    (2) Optionally add a temporal inducibility module (e.g., ligand-gated activation) for time-resolved
-    access. (3) For subpopulations defined by conjunction of two markers, embed two orthogonal actuators
-    and require Boolean AND of both for output activation.
+  transformation: '(1) Insert a controllable actuator cassette at the native locus
+    of each target element, inheriting its complete cis-regulatory landscape so activation
+    mirrors endogenous spatiotemporal control. (2) Optionally add a temporal inducibility
+    module (e.g., ligand-gated activation) for time-resolved access. (3) For subpopulations
+    defined by conjunction of two markers, embed two orthogonal actuators and require
+    Boolean AND of both for output activation.
 
     '
-  invariant_exploited: 'The endogenous cis-regulatory architecture is the sole ground-truth determinant
-    of a subunit''s identity and expression pattern; by co-locating the actuator with the target, the
-    regulatory context is preserved exactly, making the actuator''s activation pattern a faithful proxy
-    for the target''s native pattern.
+  invariant_exploited: 'The endogenous cis-regulatory architecture is the sole ground-truth
+    determinant of a subunit''s identity and expression pattern; by co-locating the
+    actuator with the target, the regulatory context is preserved exactly, making
+    the actuator''s activation pattern a faithful proxy for the target''s native pattern.
 
     '
-  cost_paid: 'Each embedded actuator requires a dedicated engineering effort at the native locus; intersectional
-    gating reduces sensitivity (only cells expressing ALL required elements are labeled, so rare conjunctions
-    may be undercounted); inducible versions may exhibit variable recombination efficiency depending on
+  cost_paid: 'Each embedded actuator requires a dedicated engineering effort at the
+    native locus; intersectional gating reduces sensitivity (only cells expressing
+    ALL required elements are labeled, so rare conjunctions may be undercounted);
+    inducible versions may exhibit variable recombination efficiency depending on
     inducer dose and element kinetics.
 
     '
   preconditions:
-  - The target element's expression is governed by a sufficiently well-characterized regulatory landscape
-    at its native locus
-  - For intersectional gating, at least two elements with partially overlapping but distinguishable expression
-    domains are available
-  - A detectable downstream readout exists whose sensitivity is calibrated relative to the actuator
+  - The target element's expression is governed by a sufficiently well-characterized
+    regulatory landscape at its native locus
+  - For intersectional gating, at least two elements with partially overlapping but
+    distinguishable expression domains are available
+  - A detectable downstream readout exists whose sensitivity is calibrated relative
+    to the actuator
   failure_modes:
-  - A single target element is expressed at low levels in off-target populations, causing single-gate
-    specificity to collapse (requires intersectional rescue)
-  - The actuator's recombination or activation efficiency falls below the detection threshold for the
-    downstream reporter
-  - Temporal induction at the wrong developmental stage labels a different progenitor pool than intended
-  - Reporter sensitivity differences cause the same actuator to appear to label different populations
-    depending on the readout used
+  - A single target element is expressed at low levels in off-target populations,
+    causing single-gate specificity to collapse (requires intersectional rescue)
+  - The actuator's recombination or activation efficiency falls below the detection
+    threshold for the downstream reporter
+  - Temporal induction at the wrong developmental stage labels a different progenitor
+    pool than intended
+  - Reporter sensitivity differences cause the same actuator to appear to label different
+    populations depending on the readout used
 sources:
 - id: PMC-3779648
-  title: A Resource of Cre Driver Lines for Genetic Targeting of GABAergic Neurons in Cerebral Cortex
+  title: A Resource of Cre Driver Lines for Genetic Targeting of GABAergic Neurons
+    in Cerebral Cortex
   url: https://doi.org/10.1016/j.neuron.2011.07.026
 solves:
 - P-a-resource-of-cre-driver-lines-for-genetic-targeting-of-
@@ -188,6 +210,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

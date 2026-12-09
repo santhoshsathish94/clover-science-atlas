@@ -12,125 +12,138 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f81a3a2aaa090262e843248084933ac55579ab42e52b1e1364f7355b000a75df
-one_sentence_insight: Weak positive sorting—ruling out any pair of matched couples violating global positive
-  sorting while satisfying global negative sorting—characterizes a necessary optimality condition under
-  pairwise supermodularity.
-the_trick: Decompose full supermodularity of the output function into pairwise supermodularity conditions
-  for each attribute pair, then use upper-set properties of the supermodular order to identify Pareto-improving
-  swaps between matched couples. Any matching violating weak positive sorting admits such a swap, proving
-  it cannot be optimal.
-counterfactual: Without pairwise decomposition, one would incorrectly conclude that simultaneous positive
-  complementarities across all attribute pairs imply global positive sorting, which is infeasible when
-  agents' attribute profiles are non-aligned. The theory would lose all predictive power for multidimensional
-  matching markets.
+one_sentence_insight: Weak positive sorting—ruling out any pair of matched couples
+  violating global positive sorting while satisfying global negative sorting—characterizes
+  a necessary optimality condition under pairwise supermodularity.
+the_trick: Decompose full supermodularity of the output function into pairwise supermodularity
+  conditions for each attribute pair, then use upper-set properties of the supermodular
+  order to identify Pareto-improving swaps between matched couples. Any matching violating
+  weak positive sorting admits such a swap, proving it cannot be optimal.
+counterfactual: Without pairwise decomposition, one would incorrectly conclude that
+  simultaneous positive complementarities across all attribute pairs imply global
+  positive sorting, which is infeasible when agents' attribute profiles are non-aligned.
+  The theory would lose all predictive power for multidimensional matching markets.
 enabling_conditions:
 - Strict pairwise supermodularity on a designated set P of attribute pairs
 - Strict pairwise submodularity on a disjoint set N of attribute pairs
 - All outcome-relevant attributes are observed by the planner
 - No-single property holds (marginals match prescribed distributions F and G)
 problem_structure:
-  objects: Multidimensional agent types (firms and workers) each carrying multiple outcome-relevant attributes;
-    an output function Q(x,y) mapping matched pairs to aggregate productivity; a matching distribution
-    M over agent pairs.
-  unknown: The set of optimal matching distributions M* that maximize aggregate output, characterized
-    as a subset of matchings satisfying weak positive sorting with respect to complementarity set P.
-  constraints: 'No-single property: marginals of M must match prescribed distributions F and G. Pairwise
-    supermodularity on P and pairwise submodularity on N must hold strictly. Attributes must be fully
-    observed.'
-  objective: Maximize aggregate output ∫ Q dM over all feasible matching distributions, then characterize
-    the necessary sorting structure of optimal matchings.
-  regime: Finite-dimensional type space with multiple discrete or continuous attributes; no asymptotic
-    regime—results hold for any sample size and any dimension of attribute space.
-  invariants: Marginal distributions F and G are fixed; the partition of attribute pairs into sets P and
-    N is invariant; pairwise supermodularity signs are preserved across all feasible matchings.
+  objects: Multidimensional agent types (firms and workers) each carrying multiple
+    outcome-relevant attributes; an output function Q(x,y) mapping matched pairs to
+    aggregate productivity; a matching distribution M over agent pairs.
+  unknown: The set of optimal matching distributions M* that maximize aggregate output,
+    characterized as a subset of matchings satisfying weak positive sorting with respect
+    to complementarity set P.
+  constraints: 'No-single property: marginals of M must match prescribed distributions
+    F and G. Pairwise supermodularity on P and pairwise submodularity on N must hold
+    strictly. Attributes must be fully observed.'
+  objective: Maximize aggregate output ∫ Q dM over all feasible matching distributions,
+    then characterize the necessary sorting structure of optimal matchings.
+  regime: Finite-dimensional type space with multiple discrete or continuous attributes;
+    no asymptotic regime—results hold for any sample size and any dimension of attribute
+    space.
+  invariants: Marginal distributions F and G are fixed; the partition of attribute
+    pairs into sets P and N is invariant; pairwise supermodularity signs are preserved
+    across all feasible matchings.
 failed_attempts:
 - approach: Global positive sorting (positive sorting on every attribute simultaneously)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Global positive sorting may simply be infeasible for arbitrary agent distributions, as
-    demonstrated by a concrete two-firm, two-worker example where any matching violates at least one dimension's
-    positive sorting.
+  why_it_failed: Global positive sorting may simply be infeasible for arbitrary agent
+    distributions, as demonstrated by a concrete two-firm, two-worker example where
+    any matching violates at least one dimension's positive sorting.
   span: s:007
 - approach: Within-group sorting (conditioning on one attribute and sorting on another)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Within-group sorting is always feasible but lacks predictive power because multiple matchings
-    satisfy it, and some satisfying within-group sorting can never be optimal under strictly positive
-    complementarities.
+  why_it_failed: Within-group sorting is always feasible but lacks predictive power
+    because multiple matchings satisfy it, and some satisfying within-group sorting
+    can never be optimal under strictly positive complementarities.
   span: s:009
-- approach: Lindenlaub (2017) strong restrictions (additive separability, uniform-sign complementarities,
-    one-to-one attribute complementarity)
+- approach: Lindenlaub (2017) strong restrictions (additive separability, uniform-sign
+    complementarities, one-to-one attribute complementarity)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Lindenlaub's framework requires each attribute on one side to complement exactly one
-    attribute on the other side with all complementarities sharing the same sign, ruling out empirically
-    documented cross-attribute complementarities and mixed-sign structures found in real marriage market
-    data.
+  why_it_failed: Lindenlaub's framework requires each attribute on one side to complement
+    exactly one attribute on the other side with all complementarities sharing the
+    same sign, ruling out empirically documented cross-attribute complementarities
+    and mixed-sign structures found in real marriage market data.
   span: s:017
 operator_interface:
   requires:
-  - A bipartite assignment problem with agents on each side carrying multi-dimensional type vectors
-  - A pairwise complementarity matrix partitioned into disjoint supermodular set P and submodular set
-    N
-  - Marginal distributions of types on both sides fixed (no-single-crossing / no-single property)
+  - A bipartite assignment problem with agents on each side carrying multi-dimensional
+    type vectors
+  - A pairwise complementarity matrix partitioned into disjoint supermodular set P
+    and submodular set N
+  - Marginal distributions of types on both sides fixed (no-single-crossing / no-single
+    property)
   produces:
-  - A necessary condition (weak positive sorting w.r.t. P) that strictly narrows the set of candidate
-    optimal matchings
-  - A Pareto-improving swap certificate for any matching violating the weak sorting condition
+  - A necessary condition (weak positive sorting w.r.t. P) that strictly narrows the
+    set of candidate optimal matchings
+  - A Pareto-improving swap certificate for any matching violating the weak sorting
+    condition
   conflicts_with:
-  - Complementarity structures requiring additive separability or one-to-one attribute correspondence
-    for uniqueness
-  - Settings where outcome-relevant attributes are unobserved without additional distributional assumptions
+  - Complementarity structures requiring additive separability or one-to-one attribute
+    correspondence for uniqueness
+  - Settings where outcome-relevant attributes are unobserved without additional distributional
+    assumptions
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a global complementarity condition over a multi-dimensional type space into
-    pairwise sub-conditions on individual attribute pairs, then use ordering properties of each sub-condition
-    to identify and eliminate suboptimal elements from the feasible assignment set via local swap arguments.
+  abstract_form: 'Decompose a global complementarity condition over a multi-dimensional
+    type space into pairwise sub-conditions on individual attribute pairs, then use
+    ordering properties of each sub-condition to identify and eliminate suboptimal
+    elements from the feasible assignment set via local swap arguments.
 
     '
-  before_state: 'A feasible assignment set over multi-dimensional types where global positive sorting
-    (simultaneous monotone alignment on every attribute pair) may be infeasible, and within-group sorting
-    is feasible but admits too many candidates including suboptimal ones.
+  before_state: 'A feasible assignment set over multi-dimensional types where global
+    positive sorting (simultaneous monotone alignment on every attribute pair) may
+    be infeasible, and within-group sorting is feasible but admits too many candidates
+    including suboptimal ones.
 
     '
-  obstacle: 'The complementarity structure across attribute pairs is heterogeneous—some pairs exhibit
-    positive complementarity, others negative—so no single global sorting direction exists, and decomposing
-    into independent per-attribute sorting problems yields mutually infeasible or non-predictive solutions.
+  obstacle: 'The complementarity structure across attribute pairs is heterogeneous—some
+    pairs exhibit positive complementarity, others negative—so no single global sorting
+    direction exists, and decomposing into independent per-attribute sorting problems
+    yields mutually infeasible or non-predictive solutions.
 
     '
-  transformation: 'Partition attribute pairs into disjoint sets P (strictly pairwise supermodular) and
-    N (strictly pairwise submodular). For each pair in P, exploit the upper-set property of the supermodular
-    order to construct Pareto-improving swaps that strictly increase aggregate output. Show that any matching
-    violating weak positive sorting (no pair of matched couples simultaneously consistent with global
-    negative sorting while violating global positive sorting) admits such a swap, hence is suboptimal.
+  transformation: 'Partition attribute pairs into disjoint sets P (strictly pairwise
+    supermodular) and N (strictly pairwise submodular). For each pair in P, exploit
+    the upper-set property of the supermodular order to construct Pareto-improving
+    swaps that strictly increase aggregate output. Show that any matching violating
+    weak positive sorting (no pair of matched couples simultaneously consistent with
+    global negative sorting while violating global positive sorting) admits such a
+    swap, hence is suboptimal.
 
     '
-  invariant_exploited: 'The supermodular order''s upper-set closure property: if a function is supermodular
-    in a pair of coordinates, then the set of maximizers is closed under coordinate-wise meet and join,
-    guaranteeing that a specific swap direction always improves the objective when pairwise supermodularity
-    holds strictly.
+  invariant_exploited: 'The supermodular order''s upper-set closure property: if a
+    function is supermodular in a pair of coordinates, then the set of maximizers
+    is closed under coordinate-wise meet and join, guaranteeing that a specific swap
+    direction always improves the objective when pairwise supermodularity holds strictly.
 
     '
-  cost_paid: 'Predictive power is weakened from uniqueness (Becker''s scalar case) to a necessary-condition
-    characterization: the set of optimal matchings is contained within, but not equal to, the set satisfying
-    weak positive sorting. Multiple optimal matchings may exist, and weak sorting is not sufficient for
-    optimality.
+  cost_paid: 'Predictive power is weakened from uniqueness (Becker''s scalar case)
+    to a necessary-condition characterization: the set of optimal matchings is contained
+    within, but not equal to, the set satisfying weak positive sorting. Multiple optimal
+    matchings may exist, and weak sorting is not sufficient for optimality.
 
     '
   preconditions:
-  - Strict pairwise supermodularity on set P and strict pairwise submodularity on disjoint set N of attribute
-    pairs
-  - All outcome-relevant attributes are observed (or unobserved heterogeneity is handled via an explicit
-    latent-type framework)
+  - Strict pairwise supermodularity on set P and strict pairwise submodularity on
+    disjoint set N of attribute pairs
+  - All outcome-relevant attributes are observed (or unobserved heterogeneity is handled
+    via an explicit latent-type framework)
   - Marginal type distributions on both sides are fixed and known
   failure_modes:
-  - When complementarity among unobserved attributes interacts with observed attributes, aggregated observed
-    sorting patterns may appear to violate weak sorting even though the true matching satisfies it
-  - Weak positive sorting is necessary but not sufficient; a matching satisfying it may still admit Pareto-improving
-    swaps through attribute pairs outside P ∪ N
-  - Uniqueness of the optimal matching and smooth comparative statics require stronger structural assumptions
-    (additive separability, uniform-sign complementarity, one-to-one attribute correspondence) beyond
-    pairwise modularity
+  - When complementarity among unobserved attributes interacts with observed attributes,
+    aggregated observed sorting patterns may appear to violate weak sorting even though
+    the true matching satisfies it
+  - Weak positive sorting is necessary but not sufficient; a matching satisfying it
+    may still admit Pareto-improving swaps through attribute pairs outside P ∪ N
+  - Uniqueness of the optimal matching and smooth comparative statics require stronger
+    structural assumptions (additive separability, uniform-sign complementarity, one-to-one
+    attribute correspondence) beyond pairwise modularity
 sources:
 - id: ARXIV-2006.14243
   title: 'Matching Multidimensional Types: Theory and Application'
@@ -178,6 +191,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

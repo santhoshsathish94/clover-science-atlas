@@ -12,154 +12,174 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 5368275c1f68669bd3cafe12859f65ba8ba99da1ea8f61b11289d9462b714432
-one_sentence_insight: Representing joint rotations as unit quaternions and training with a differentiable
-  forward-kinematics position loss eliminates discontinuities and mis-weighted joint errors simultaneously.
-the_trick: The network predicts joint rotations encoded as unit quaternions in R⁴, which are free of the
-  discontinuities and gimbal-lock singularities that plague any three-parameter rotation representation.
-  A differentiable forward-kinematics layer then maps those predicted quaternions to absolute 3D joint
-  positions, so the training loss penalizes Cartesian position errors—automatically weighting proximal-joint
+one_sentence_insight: Representing joint rotations as unit quaternions and training
+  with a differentiable forward-kinematics position loss eliminates discontinuities
+  and mis-weighted joint errors simultaneously.
+the_trick: The network predicts joint rotations encoded as unit quaternions in R⁴,
+  which are free of the discontinuities and gimbal-lock singularities that plague
+  any three-parameter rotation representation. A differentiable forward-kinematics
+  layer then maps those predicted quaternions to absolute 3D joint positions, so the
+  training loss penalizes Cartesian position errors—automatically weighting proximal-joint
   errors more heavily because they propagate further along the kinematic chain.
-counterfactual: Without quaternion encoding, Euler-angle or exponential-map parameterizations introduce
-  discontinuities and gimbal-lock singularities that cause exploding gradients and training instability.
-  Without the forward-kinematics loss, uniform per-joint angle averaging ignores that a small angular
-  error at the trunk causes massive positional drift at the wrists while the same error at a fingertip
-  barely matters.
+counterfactual: Without quaternion encoding, Euler-angle or exponential-map parameterizations
+  introduce discontinuities and gimbal-lock singularities that cause exploding gradients
+  and training instability. Without the forward-kinematics loss, uniform per-joint
+  angle averaging ignores that a small angular error at the trunk causes massive positional
+  drift at the wrists while the same error at a fingertip barely matters.
 enabling_conditions:
-- Unit quaternions provide a singularity-free, numerically stable four-parameter rotation representation
-  in R⁴.
-- Forward kinematics is differentiable with respect to joint rotations, enabling end-to-end gradient flow
-  through the position loss.
-- Skeleton bone lengths are fixed, so position errors directly reflect rotation errors without bone-stretching
-  ambiguity.
-- Scheduled sampling with exponentially decaying teacher-forcing probability mitigates exposure bias during
-  long-term autoregressive generation.
+- Unit quaternions provide a singularity-free, numerically stable four-parameter rotation
+  representation in R⁴.
+- Forward kinematics is differentiable with respect to joint rotations, enabling end-to-end
+  gradient flow through the position loss.
+- Skeleton bone lengths are fixed, so position errors directly reflect rotation errors
+  without bone-stretching ambiguity.
+- Scheduled sampling with exponentially decaying teacher-forcing probability mitigates
+  exposure bias during long-term autoregressive generation.
 problem_structure:
-  objects: Sequences of 3D human skeletal poses, where each pose is a set of joint rotations encoded as
-    unit quaternions in R⁴, connected by fixed-length bones forming a kinematic tree.
-  unknown: A map from a short observed window of n past joint-rotation frames (plus optional conditioning
-    signals like translations or controls) to k future joint-rotation frames.
-  constraints: Joint rotations must remain unit quaternions (norm-1 constraint). Bone lengths are fixed
-    by the skeleton topology. The kinematic chain imposes that errors at proximal joints propagate to
-    all distal joints. Human motion is inherently stochastic and multi-modal.
-  objective: Minimize the mean absolute error between predicted and ground-truth absolute 3D joint positions
-    computed via differentiable forward kinematics, rather than minimizing per-joint rotation-angle error.
-  regime: Short-term prediction (up to ~1 second horizon) on Human3.6M with 3D skeleton data; long-term
-    generation (multi-second horizons) on locomotion datasets with stochastic motion.
-  invariants: Bone lengths (rigid-link constraint). Skeleton topology (parent-child joint relationships).
-    Unit-norm quaternion representation (no singularities). Temporal continuity of predicted motion trajectories.
+  objects: Sequences of 3D human skeletal poses, where each pose is a set of joint
+    rotations encoded as unit quaternions in R⁴, connected by fixed-length bones forming
+    a kinematic tree.
+  unknown: A map from a short observed window of n past joint-rotation frames (plus
+    optional conditioning signals like translations or controls) to k future joint-rotation
+    frames.
+  constraints: Joint rotations must remain unit quaternions (norm-1 constraint). Bone
+    lengths are fixed by the skeleton topology. The kinematic chain imposes that errors
+    at proximal joints propagate to all distal joints. Human motion is inherently
+    stochastic and multi-modal.
+  objective: Minimize the mean absolute error between predicted and ground-truth absolute
+    3D joint positions computed via differentiable forward kinematics, rather than
+    minimizing per-joint rotation-angle error.
+  regime: Short-term prediction (up to ~1 second horizon) on Human3.6M with 3D skeleton
+    data; long-term generation (multi-second horizons) on locomotion datasets with
+    stochastic motion.
+  invariants: Bone lengths (rigid-link constraint). Skeleton topology (parent-child
+    joint relationships). Unit-norm quaternion representation (no singularities).
+    Temporal continuity of predicted motion trajectories.
 failed_attempts:
 - approach: Euler-angle rotation parameterization for joint rotations
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Euler angles suffer from non-uniqueness (angle α and α+2πn are identical), discontinuity
-    in the representation space, and gimbal-lock singularities, all of which cause exploding gradients
-    and training instability during optimization.
+  why_it_failed: Euler angles suffer from non-uniqueness (angle α and α+2πn are identical),
+    discontinuity in the representation space, and gimbal-lock singularities, all
+    of which cause exploding gradients and training instability during optimization.
   span: s:042
 - approach: Exponential-map (axis-angle) rotation parameterization
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Exponential maps were adopted as a mitigation for Euler-angle issues but do not fully
-    solve them—all rotation representations in R³ share the same pathologies of discontinuity and singularity.
+  why_it_failed: Exponential maps were adopted as a mitigation for Euler-angle issues
+    but do not fully solve them—all rotation representations in R³ share the same
+    pathologies of discontinuity and singularity.
   span: s:006
 - approach: Direct joint-position regression with post-hoc skeleton reprojection
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Position-prediction models avoid rotation parameterization issues but require a computationally
-    expensive post-hoc reprojection step onto skeleton constraints to prevent bone stretching, which creates
-    temporal discontinuities and is invisible to the training loss so the model optimizes a different
-    objective than what is deployed.
+  why_it_failed: Position-prediction models avoid rotation parameterization issues
+    but require a computationally expensive post-hoc reprojection step onto skeleton
+    constraints to prevent bone stretching, which creates temporal discontinuities
+    and is invisible to the training loss so the model optimizes a different objective
+    than what is deployed.
   span: s:017
 - approach: Uniform per-joint angle-error loss for rotation-prediction models
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Rotation-prediction models typically average errors uniformly across joints, ignoring
-    that a small angular error at the root joint propagates into massive positional errors at end-effectors
-    while the same angular error at a fingertip barely matters, leading to mis-weighted gradients.
+  why_it_failed: Rotation-prediction models typically average errors uniformly across
+    joints, ignoring that a small angular error at the root joint propagates into
+    massive positional errors at end-effectors while the same angular error at a fingertip
+    barely matters, leading to mis-weighted gradients.
   span: s:016
 - approach: Velocity (delta) prediction instead of absolute pose prediction
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Predicting velocities concentrates the data distribution but accumulates errors over
-    long prediction horizons and is sensitive to noise in training data, causing compounding drift in
-    generated motion sequences.
+  why_it_failed: Predicting velocities concentrates the data distribution but accumulates
+    errors over long prediction horizons and is sensitive to noise in training data,
+    causing compounding drift in generated motion sequences.
   span: s:019
 operator_interface:
   requires:
-  - A sequential or tree-structured state whose local transformations compose via a non-commutative group
-    (e.g., SO(3) rotations along a kinematic or hierarchical chain)
-  - A differentiable mapping from the lifted representation to the target output space (e.g., forward
-    kinematics from rotations to Cartesian positions)
-  - A loss function definable in the target output space that implicitly weights upstream errors by their
-    downstream positional influence
+  - A sequential or tree-structured state whose local transformations compose via
+    a non-commutative group (e.g., SO(3) rotations along a kinematic or hierarchical
+    chain)
+  - A differentiable mapping from the lifted representation to the target output space
+    (e.g., forward kinematics from rotations to Cartesian positions)
+  - A loss function definable in the target output space that implicitly weights upstream
+    errors by their downstream positional influence
   produces:
-  - A continuous, singularity-free representation of the group element in a higher-dimensional ambient
-    space
-  - A training loss whose gradient magnitudes are automatically proportional to each element's influence
-    on the final output, without manual weighting
+  - A continuous, singularity-free representation of the group element in a higher-dimensional
+    ambient space
+  - A training loss whose gradient magnitudes are automatically proportional to each
+    element's influence on the final output, without manual weighting
   conflicts_with:
-  - Tasks where the output space is the same as the input representation and no differentiable downstream
-    mapping exists (the FK-loss component becomes inapplicable)
-  - Systems requiring a minimal parameter count per element, since the lifted representation uses more
-    coordinates than the intrinsic dimension
+  - Tasks where the output space is the same as the input representation and no differentiable
+    downstream mapping exists (the FK-loss component becomes inapplicable)
+  - Systems requiring a minimal parameter count per element, since the lifted representation
+    uses more coordinates than the intrinsic dimension
 operator_card:
   operator_class: dimensional_lifting
-  abstract_form: 'Lift a state from a discontinuous, singular minimal parameterization in R^d to a continuous,
-    singularity-free over-parameterized representation in R^{d+k} (with one algebraic constraint), then
-    apply a differentiable structural mapping to a target output space so that the training loss automatically
-    weights upstream errors by their downstream influence.
+  abstract_form: 'Lift a state from a discontinuous, singular minimal parameterization
+    in R^d to a continuous, singularity-free over-parameterized representation in
+    R^{d+k} (with one algebraic constraint), then apply a differentiable structural
+    mapping to a target output space so that the training loss automatically weights
+    upstream errors by their downstream influence.
 
     '
-  before_state: 'A sequential or hierarchical system whose local transformations are parameterized in
-    a minimal R^d representation (e.g., 3-parameter Euler angles or axis-angle vectors) that suffers from
-    coordinate singularities, discontinuities, and non-uniqueness, and whose training loss treats all
-    elements uniformly regardless of their structural influence on the final output.
+  before_state: 'A sequential or hierarchical system whose local transformations are
+    parameterized in a minimal R^d representation (e.g., 3-parameter Euler angles
+    or axis-angle vectors) that suffers from coordinate singularities, discontinuities,
+    and non-uniqueness, and whose training loss treats all elements uniformly regardless
+    of their structural influence on the final output.
 
     '
-  obstacle: 'Any minimal R^d parameterization of a compact non-commutative Lie group introduces topological
-    obstructions (gimbal lock, branch-cut discontinuities, non-uniqueness modulo periodicity) that cause
-    exploding or vanishing gradients; simultaneously, a uniform per-element loss ignores that errors at
-    upstream elements propagate and amplify along the structural chain while errors at downstream elements
+  obstacle: 'Any minimal R^d parameterization of a compact non-commutative Lie group
+    introduces topological obstructions (gimbal lock, branch-cut discontinuities,
+    non-uniqueness modulo periodicity) that cause exploding or vanishing gradients;
+    simultaneously, a uniform per-element loss ignores that errors at upstream elements
+    propagate and amplify along the structural chain while errors at downstream elements
     remain local.
 
     '
-  transformation: '(1) Embed each group element into a higher-dimensional over-parameterized representation
-    (e.g., unit quaternions in R^4 with a unit-norm constraint) that is continuous, singularity-free,
-    and computationally stable. (2) Insert a differentiable structural mapping (e.g., forward kinematics)
-    from the lifted representation to the target output space (e.g., Cartesian positions). (3) Define
-    the training loss in the target output space, so gradients are automatically scaled by each element''s
+  transformation: '(1) Embed each group element into a higher-dimensional over-parameterized
+    representation (e.g., unit quaternions in R^4 with a unit-norm constraint) that
+    is continuous, singularity-free, and computationally stable. (2) Insert a differentiable
+    structural mapping (e.g., forward kinematics) from the lifted representation to
+    the target output space (e.g., Cartesian positions). (3) Define the training loss
+    in the target output space, so gradients are automatically scaled by each element''s
     cumulative structural influence on the output.
 
     '
-  invariant_exploited: 'The double-cover homomorphism from the unit 3-sphere S^3 (unit quaternions) to
-    SO(3) is continuous and singularity-free, eliminating the topological obstruction that forces any
-    global R^3 parameterization to have discontinuities; the chain-rule structure of the differentiable
-    structural mapping automatically encodes the correct error weighting proportional to downstream leverage.
+  invariant_exploited: 'The double-cover homomorphism from the unit 3-sphere S^3 (unit
+    quaternions) to SO(3) is continuous and singularity-free, eliminating the topological
+    obstruction that forces any global R^3 parameterization to have discontinuities;
+    the chain-rule structure of the differentiable structural mapping automatically
+    encodes the correct error weighting proportional to downstream leverage.
 
     '
-  cost_paid: 'One extra scalar dimension per group element (4 vs. 3 for 3D rotations), a unit-norm normalization
-    constraint, and the computational overhead of evaluating the differentiable structural mapping (forward
-    kinematics) during training; the 2:1 double-cover means two antipodal quaternions represent the same
-    rotation, requiring sign-consistency handling.
+  cost_paid: 'One extra scalar dimension per group element (4 vs. 3 for 3D rotations),
+    a unit-norm normalization constraint, and the computational overhead of evaluating
+    the differentiable structural mapping (forward kinematics) during training; the
+    2:1 double-cover means two antipodal quaternions represent the same rotation,
+    requiring sign-consistency handling.
 
     '
   preconditions:
-  - The local transformations must compose via a non-commutative Lie group whose minimal parameterization
-    in R^d has known topological singularities.
-  - A differentiable, closed-form mapping from the lifted representation to the target output space must
-    exist (e.g., forward kinematics on a known structure).
-  - The target output space must be one where errors have physically meaningful, non-uniform influence
-    (i.e., upstream errors matter more than downstream errors).
+  - The local transformations must compose via a non-commutative Lie group whose minimal
+    parameterization in R^d has known topological singularities.
+  - A differentiable, closed-form mapping from the lifted representation to the target
+    output space must exist (e.g., forward kinematics on a known structure).
+  - The target output space must be one where errors have physically meaningful, non-uniform
+    influence (i.e., upstream errors matter more than downstream errors).
   failure_modes:
-  - If no differentiable structural mapping to a meaningful output space exists, the loss-weighting component
-    degenerates to a uniform per-element loss in the lifted space, recovering only the representation
-    benefit and not the automatic weighting.
-  - For groups whose minimal parameterization is already continuous and singularity-free (e.g., SO(2)
-    parameterized by a single angle in R^1), the lifting adds cost without benefit.
-  - The over-parameterized representation introduces a sign ambiguity (double cover) that can cause training
-    instability if not handled by consistent sign conventions or normalization.
-  - For very long sequential horizons, compounding prediction errors in the lifted space still accumulate,
-    and the loss weighting does not eliminate exposure bias—only mitigate it via auxiliary techniques
-    like scheduled sampling.
+  - If no differentiable structural mapping to a meaningful output space exists, the
+    loss-weighting component degenerates to a uniform per-element loss in the lifted
+    space, recovering only the representation benefit and not the automatic weighting.
+  - For groups whose minimal parameterization is already continuous and singularity-free
+    (e.g., SO(2) parameterized by a single angle in R^1), the lifting adds cost without
+    benefit.
+  - The over-parameterized representation introduces a sign ambiguity (double cover)
+    that can cause training instability if not handled by consistent sign conventions
+    or normalization.
+  - For very long sequential horizons, compounding prediction errors in the lifted
+    space still accumulate, and the loss weighting does not eliminate exposure bias—only
+    mitigate it via auxiliary techniques like scheduled sampling.
 sources:
 - id: ARXIV-1901.07677
   title: Modeling Human Motion with Quaternion-based Neural Networks
@@ -205,6 +225,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2990605642
 kind: solved_problem
-title: A laser-engraved wearable sensor for sensitive detection of uric acid and tyrosine in sweat
+title: A laser-engraved wearable sensor for sensitive detection of uric acid and tyrosine
+  in sweat
 year: 2019
 streams:
 - engineering
@@ -12,141 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3d3e621f44ef0aaab27ecd317470920185524462993e8779cf27b183e57a1940
-one_sentence_insight: A single CO₂ laser pass through polyimide creates three distinct sensor types—chemical,
-  strain, and temperature—on one flexible patch, enabling multiplexed sweat biomarker detection without
-  separate fabrication steps.
-the_trick: Two laser modes—vector mode for cutting sharp graphene micropatterns and microfluidic channels
-  at ~100 µm resolution, and raster mode for scribing porous, fiber-like graphene electrode surfaces at
-  ~5–10 µm features—convert the same polyimide substrate into three functionally different sensors in
-  one fabrication flow. The chemical sensor exploits differential pulse voltammetry peak separation to
-  distinguish uric acid and tyrosine from 30+ sweat interferents, while the strain and temperature sensors
-  share the same LEG material.
-counterfactual: Without dual-mode laser engraving, each sensing modality would require a separate fabrication
-  process on different materials, making a low-cost, mass-producible multimodal patch impractical. Prior
-  flexible graphene electrodes also lacked the resolution and reproducibility needed for batch-to-batch
-  consistency across 10+ production batches.
+one_sentence_insight: A single CO₂ laser pass through polyimide creates three distinct
+  sensor types—chemical, strain, and temperature—on one flexible patch, enabling multiplexed
+  sweat biomarker detection without separate fabrication steps.
+the_trick: Two laser modes—vector mode for cutting sharp graphene micropatterns and
+  microfluidic channels at ~100 µm resolution, and raster mode for scribing porous,
+  fiber-like graphene electrode surfaces at ~5–10 µm features—convert the same polyimide
+  substrate into three functionally different sensors in one fabrication flow. The
+  chemical sensor exploits differential pulse voltammetry peak separation to distinguish
+  uric acid and tyrosine from 30+ sweat interferents, while the strain and temperature
+  sensors share the same LEG material.
+counterfactual: Without dual-mode laser engraving, each sensing modality would require
+  a separate fabrication process on different materials, making a low-cost, mass-producible
+  multimodal patch impractical. Prior flexible graphene electrodes also lacked the
+  resolution and reproducibility needed for batch-to-batch consistency across 10+
+  production batches.
 enabling_conditions:
 - CO₂ laser with distinct vector and raster engraving modes on polyimide film
-- Differential pulse voltammetry providing oxidation-potential separation for UA and Tyr discrimination
-- Flexible printed circuit board with potentiostat analog front-end and low-pass filter for multiplexed
-  signal conditioning
-- Polyimide substrate compatible with both laser conversion to graphene and skin-adhesive integration
+- Differential pulse voltammetry providing oxidation-potential separation for UA and
+  Tyr discrimination
+- Flexible printed circuit board with potentiostat analog front-end and low-pass filter
+  for multiplexed signal conditioning
+- Polyimide substrate compatible with both laser conversion to graphene and skin-adhesive
+  integration
 problem_structure:
-  objects: Polyimide film converted to laser-engraved graphene (LEG) in two structural morphologies—dense
-    micropatterns (vector-cut) and porous fiber-like surfaces (raster-scribed)—plus a complex sweat matrix
-    containing 30+ electroactive interferents including amino acids, organic acids, and vitamins.
-  unknown: Concentration maps of uric acid (0–40 µM) and tyrosine (0–500 µM) in sweat, simultaneously
-    with strain (0–0.25%) and temperature, from a single wearable platform.
-  constraints: Selectivity must hold across pH 4.2–5.6 (physiological sweat range) and under 0–0.25% bending
-    strain in both axes. Signal must remain stable across 10+ fabrication batches. DPV peak potentials
-    for UA and Tyr must not overlap with any of 30+ common sweat interferents at physiologically relevant
-    concentrations.
-  objective: Maximize selectivity and sensitivity of electrochemical detection for UA and Tyr while maintaining
-    mechanical robustness, batch reproducibility, and multiplexed readout on a single flexible patch.
-  regime: Physiological sweat concentrations (µM range for UA, sub-mM for Tyr), skin-conformal mechanical
-    deformation (<0.25% strain), and physiological sweat pH (4.2–5.6).
-  invariants: LEG conversion from PI is consistent across all three sensor types (confirmed by Raman D/G/2D
-    bands and XPS C 1s/N 1s/O 1s). DPV oxidation peak potentials for UA and Tyr remain distinct and stable
-    under varying pH and strain. Linear calibration holds within tested concentration ranges.
+  objects: Polyimide film converted to laser-engraved graphene (LEG) in two structural
+    morphologies—dense micropatterns (vector-cut) and porous fiber-like surfaces (raster-scribed)—plus
+    a complex sweat matrix containing 30+ electroactive interferents including amino
+    acids, organic acids, and vitamins.
+  unknown: Concentration maps of uric acid (0–40 µM) and tyrosine (0–500 µM) in sweat,
+    simultaneously with strain (0–0.25%) and temperature, from a single wearable platform.
+  constraints: Selectivity must hold across pH 4.2–5.6 (physiological sweat range)
+    and under 0–0.25% bending strain in both axes. Signal must remain stable across
+    10+ fabrication batches. DPV peak potentials for UA and Tyr must not overlap with
+    any of 30+ common sweat interferents at physiologically relevant concentrations.
+  objective: Maximize selectivity and sensitivity of electrochemical detection for
+    UA and Tyr while maintaining mechanical robustness, batch reproducibility, and
+    multiplexed readout on a single flexible patch.
+  regime: Physiological sweat concentrations (µM range for UA, sub-mM for Tyr), skin-conformal
+    mechanical deformation (<0.25% strain), and physiological sweat pH (4.2–5.6).
+  invariants: LEG conversion from PI is consistent across all three sensor types (confirmed
+    by Raman D/G/2D bands and XPS C 1s/N 1s/O 1s). DPV oxidation peak potentials for
+    UA and Tyr remain distinct and stable under varying pH and strain. Linear calibration
+    holds within tested concentration ranges.
 failed_attempts:
 - approach: Rigid electrochemical electrodes for sweat biomarker detection
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Rigid electrodes cannot conform to curved, deforming skin surfaces, producing unreliable
-    contact and signal dropout during normal movement, and they cannot simultaneously host multiple sensing
-    modalities on a single platform.
+  why_it_failed: Rigid electrodes cannot conform to curved, deforming skin surfaces,
+    producing unreliable contact and signal dropout during normal movement, and they
+    cannot simultaneously host multiple sensing modalities on a single platform.
   span: s:002
 - approach: Separately fabricated flexible sensors for each modality
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Each sensing modality (chemical, strain, temperature) required its own fabrication process
-    on different materials, making integration into a single low-cost, mass-producible patch impractical
-    due to process incompatibility and cost scaling.
+  why_it_failed: Each sensing modality (chemical, strain, temperature) required its
+    own fabrication process on different materials, making integration into a single
+    low-cost, mass-producible patch impractical due to process incompatibility and
+    cost scaling.
   span: s:004
 - approach: Prior fabrication methods for flexible graphene electrodes
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing methods lacked the resolution and reproducibility needed for batch-to-batch
-    consistency across 10 or more production batches, preventing reliable mass production of electrochemical
-    sensors with uniform surface chemistry.
+  why_it_failed: Existing methods lacked the resolution and reproducibility needed
+    for batch-to-batch consistency across 10 or more production batches, preventing
+    reliable mass production of electrochemical sensors with uniform surface chemistry.
   span: s:007
 - approach: Single-material, single-mode fabrication for combined stability and selectivity
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Maintaining electrochemical performance under mechanical deformation (bending) and across
-    varying sweat pH levels simultaneously posed a combined stability-selectivity bottleneck that a single-material,
-    single-mode fabrication approach could not resolve.
+  why_it_failed: Maintaining electrochemical performance under mechanical deformation
+    (bending) and across varying sweat pH levels simultaneously posed a combined stability-selectivity
+    bottleneck that a single-material, single-mode fabrication approach could not
+    resolve.
   span: s:012
 operator_interface:
   requires:
-  - A substrate material convertible to a conductive sensing surface via a single patterning process
-  - Target analytes possessing distinguishable redox or response potentials (or response signatures) within
-    the accessible operating window
-  - A mechanical operating regime within the validated strain range of the patterned substrate
+  - A substrate material convertible to a conductive sensing surface via a single
+    patterning process
+  - Target analytes possessing distinguishable redox or response potentials (or response
+    signatures) within the accessible operating window
+  - A mechanical operating regime within the validated strain range of the patterned
+    substrate
   produces:
-  - Simultaneous quantitative readout of multiple analyte concentrations via distinct potential-resolved
-    signal peaks on a single electrode surface
-  - Concurrent mechanical and thermal state monitoring from the same patterned substrate without cross-talk
+  - Simultaneous quantitative readout of multiple analyte concentrations via distinct
+    potential-resolved signal peaks on a single electrode surface
+  - Concurrent mechanical and thermal state monitoring from the same patterned substrate
+    without cross-talk
   - Batch-reproducible sensor performance across multiple fabrication runs
   conflicts_with:
-  - Sample containing an interferent whose response potential closely overlaps a target analyte's potential,
-    causing peak coalescence
-  - Operating conditions (pH, strain, temperature) outside the characterized validation envelope
+  - Sample containing an interferent whose response potential closely overlaps a target
+    analyte's potential, causing peak coalescence
+  - Operating conditions (pH, strain, temperature) outside the characterized validation
+    envelope
   - Analyte concentrations exceeding the validated linear dynamic range without re-calibration
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A single fabrication process applied to a convertible substrate produces multiple functionally
-    distinct sensing elements, each exploiting a different response dimension (potential, resistance,
-    thermal) to resolve its target signal, thereby reducing N separate sensor-fabrication problems to
-    one unified manufacturing and readout interface.
+  abstract_form: 'A single fabrication process applied to a convertible substrate
+    produces multiple functionally distinct sensing elements, each exploiting a different
+    response dimension (potential, resistance, thermal) to resolve its target signal,
+    thereby reducing N separate sensor-fabrication problems to one unified manufacturing
+    and readout interface.
 
     '
-  before_state: 'A homogeneous, non-conductive substrate with no sensing capability; N distinct sensing
-    modalities (chemical, mechanical, thermal) each requiring separate materials, separate fabrication
-    flows, and separate electrode architectures.
+  before_state: 'A homogeneous, non-conductive substrate with no sensing capability;
+    N distinct sensing modalities (chemical, mechanical, thermal) each requiring separate
+    materials, separate fabrication flows, and separate electrode architectures.
 
     '
-  obstacle: 'Each sensing modality demands a different material property, geometry, and transduction mechanism,
-    making independent fabrication costly, non-conformable to curved surfaces, and prone to integration
-    failure at heterogeneous interfaces.
+  obstacle: 'Each sensing modality demands a different material property, geometry,
+    and transduction mechanism, making independent fabrication costly, non-conformable
+    to curved surfaces, and prone to integration failure at heterogeneous interfaces.
 
     '
-  transformation: 'A single patterning process converts the substrate into multiple spatially defined
-    regions with modality-specific microstructures (porous high-surface-area regions for electrochemical
-    sensing, serpentine geometries for strain sensing, uniform films for thermal sensing). Each region
-    is then interrogated through its native transduction channel—differential pulse voltammetry for chemical
-    species (resolving analytes by distinct oxidation potentials), resistance change for strain, and resistance
-    change for temperature—on a shared flexible circuit.
+  transformation: 'A single patterning process converts the substrate into multiple
+    spatially defined regions with modality-specific microstructures (porous high-surface-area
+    regions for electrochemical sensing, serpentine geometries for strain sensing,
+    uniform films for thermal sensing). Each region is then interrogated through its
+    native transduction channel—differential pulse voltammetry for chemical species
+    (resolving analytes by distinct oxidation potentials), resistance change for strain,
+    and resistance change for temperature—on a shared flexible circuit.
 
     '
-  invariant_exploited: 'The substrate material retains a consistent conductive-graphene-like electronic
-    structure across all patterned regions (verified by spectroscopic identity), while the patterning
-    process independently controls local morphology (feature size, porosity, geometry) to tailor each
-    region''s dominant transduction mechanism without altering the shared material identity.
+  invariant_exploited: 'The substrate material retains a consistent conductive-graphene-like
+    electronic structure across all patterned regions (verified by spectroscopic identity),
+    while the patterning process independently controls local morphology (feature
+    size, porosity, geometry) to tailor each region''s dominant transduction mechanism
+    without altering the shared material identity.
 
     '
-  cost_paid: 'Finite linear dynamic range per analyte (calibration valid only within tested concentration
-    bounds); selectivity bounded by the potential separation between target and nearest interferent; mechanical
-    stability validated only up to a small strain limit; scan-rate trade-off between temporal resolution
-    and signal-to-noise ratio.
+  cost_paid: 'Finite linear dynamic range per analyte (calibration valid only within
+    tested concentration bounds); selectivity bounded by the potential separation
+    between target and nearest interferent; mechanical stability validated only up
+    to a small strain limit; scan-rate trade-off between temporal resolution and signal-to-noise
+    ratio.
 
     '
   preconditions:
-  - Substrate must be convertible to a conductive form via the chosen patterning process with spatial
-    control over morphology
-  - Target analytes must exhibit distinguishable response signatures (e.g., non-overlapping oxidation
-    potentials) within the accessible operating window
-  - Operating environment (pH, strain, temperature) must remain within the characterized validation envelope
+  - Substrate must be convertible to a conductive form via the chosen patterning process
+    with spatial control over morphology
+  - Target analytes must exhibit distinguishable response signatures (e.g., non-overlapping
+    oxidation potentials) within the accessible operating window
+  - Operating environment (pH, strain, temperature) must remain within the characterized
+    validation envelope
   failure_modes:
-  - An interferent with a response potential closely overlapping a target analyte causes peak coalescence
-    and dequantification accuracy
-  - Analyte concentrations exceeding the validated linear range produce non-linear or saturated response
-    without re-calibration
-  - Mechanical deformation beyond the validated strain limit degrades electrode integrity and signal stability
-  - Operating pH outside the characterized range shifts response potentials and alters calibration
+  - An interferent with a response potential closely overlapping a target analyte
+    causes peak coalescence and dequantification accuracy
+  - Analyte concentrations exceeding the validated linear range produce non-linear
+    or saturated response without re-calibration
+  - Mechanical deformation beyond the validated strain limit degrades electrode integrity
+    and signal stability
+  - Operating pH outside the characterized range shifts response potentials and alters
+    calibration
 sources:
 - id: W2990605642
-  title: A laser-engraved wearable sensor for sensitive detection of uric acid and tyrosine in sweat
+  title: A laser-engraved wearable sensor for sensitive detection of uric acid and
+    tyrosine in sweat
   url: https://doi.org/10.1038/s41587-019-0321-x
 solves:
 - P-a-laser-engraved-wearable-sensor-for-sensitive-detection
@@ -191,6 +213,7 @@ provenance:
     exec_on: eng-09
     box: BoxC
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

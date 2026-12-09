@@ -12,130 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 5ade078fd2fd65aeba4f45a26071288039ef7bcd9e24914fa852506a510e2b0d
-one_sentence_insight: Adding a fraction of hand-to-mouth consumers who spend their entire current income
-  to a sticky-price DSGE model makes consumption rise after government spending shocks, matching the data.
-the_trick: The authors introduce a fraction λ of "rule-of-thumb" consumers who consume all of their current
-  after-tax labor income without intertemporal smoothing, so any government-spending-driven rise in employment
-  and wages directly boosts their consumption. Combined with sticky Calvo prices and deficit financing,
-  this produces a modified aggregate Euler equation where consumption depends positively on employment
-  and negatively on taxes, generating a Keynesian multiplier inside a micro-founded DSGE framework.
-counterfactual: 'Without rule-of-thumb consumers (λ = 0), the model collapses to the standard neoclassical
-  prediction: higher government purchases raise hours and lower the marginal product of labor, which necessarily
-  implies consumption must drop—the opposite of what the data show.'
+one_sentence_insight: Adding a fraction of hand-to-mouth consumers who spend their
+  entire current income to a sticky-price DSGE model makes consumption rise after
+  government spending shocks, matching the data.
+the_trick: The authors introduce a fraction λ of "rule-of-thumb" consumers who consume
+  all of their current after-tax labor income without intertemporal smoothing, so
+  any government-spending-driven rise in employment and wages directly boosts their
+  consumption. Combined with sticky Calvo prices and deficit financing, this produces
+  a modified aggregate Euler equation where consumption depends positively on employment
+  and negatively on taxes, generating a Keynesian multiplier inside a micro-founded
+  DSGE framework.
+counterfactual: 'Without rule-of-thumb consumers (λ = 0), the model collapses to the
+  standard neoclassical prediction: higher government purchases raise hours and lower
+  the marginal product of labor, which necessarily implies consumption must drop—the
+  opposite of what the data show.'
 enabling_conditions:
-- A fraction λ > 0 of rule-of-thumb consumers who hand-to-mouth consume current after-tax labor income
+- A fraction λ > 0 of rule-of-thumb consumers who hand-to-mouth consume current after-tax
+  labor income
 - Sticky prices via Calvo price-setting (nominal rigidities)
 - Deficit financing of government spending (fiscal rule with parameter φ_b)
-- Coexistence of optimizing Ricardian households and rule-of-thumb households in the same economy
+- Coexistence of optimizing Ricardian households and rule-of-thumb households in the
+  same economy
 problem_structure:
-  objects: Two heterogeneous household types (optimizing Ricardian and rule-of-thumb), aggregate consumption,
-    employment, real wages, taxes, government purchases, real interest rate, inflation, and a fiscal rule
-    governing debt and tax feedback.
-  unknown: The dynamic response functions of aggregate consumption, output, hours, and real wages to a
-    government spending shock, and the calibrated value of λ that matches empirical impulse responses.
-  constraints: All consumers must satisfy their respective budget constraints; optimizing households follow
-    a standard Euler equation; rule-of-thumb households consume exactly their current after-tax labor
-    income; prices follow Calvo staggered setting; monetary policy follows a Taylor rule with φ_π > 1;
-    government debt evolves via the fiscal rule.
-  objective: Match the empirically observed positive and significant consumption response to government
-    spending shocks (consumption multiplier rising from ~0.17 to ~0.95 over two years) while maintaining
-    internal consistency of a DSGE model.
-  regime: Post-war US quarterly data; moderate government spending shocks; a regime where sticky prices
-    and deficit financing are both active, placing the model between pure RBC (flexible prices, balanced
-    budgets) and pure IS-LM (no micro-foundations).
-  invariants: The aggregate resource constraint holds; the labor market clears; the government budget
-    constraint is satisfied through the fiscal rule; as λ → 0 the model must reduce to the standard Euler
-    equation with σ = 1, Θ_n = 0, Θ_τ = 0.
+  objects: Two heterogeneous household types (optimizing Ricardian and rule-of-thumb),
+    aggregate consumption, employment, real wages, taxes, government purchases, real
+    interest rate, inflation, and a fiscal rule governing debt and tax feedback.
+  unknown: The dynamic response functions of aggregate consumption, output, hours,
+    and real wages to a government spending shock, and the calibrated value of λ that
+    matches empirical impulse responses.
+  constraints: All consumers must satisfy their respective budget constraints; optimizing
+    households follow a standard Euler equation; rule-of-thumb households consume
+    exactly their current after-tax labor income; prices follow Calvo staggered setting;
+    monetary policy follows a Taylor rule with φ_π > 1; government debt evolves via
+    the fiscal rule.
+  objective: Match the empirically observed positive and significant consumption response
+    to government spending shocks (consumption multiplier rising from ~0.17 to ~0.95
+    over two years) while maintaining internal consistency of a DSGE model.
+  regime: Post-war US quarterly data; moderate government spending shocks; a regime
+    where sticky prices and deficit financing are both active, placing the model between
+    pure RBC (flexible prices, balanced budgets) and pure IS-LM (no micro-foundations).
+  invariants: The aggregate resource constraint holds; the labor market clears; the
+    government budget constraint is satisfied through the fiscal rule; as λ → 0 the
+    model must reduce to the standard Euler equation with σ = 1, Θ_n = 0, Θ_τ = 0.
 failed_attempts:
 - approach: Standard RBC model with fully optimizing Ricardian agents
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The standard RBC model predicts that a rise in government purchases raises hours worked
-    and lowers the marginal product of labor, which under the optimizing household's first-order condition
-    necessarily implies consumption must drop, contradicting the empirical evidence of a significant consumption
-    increase.
+  why_it_failed: The standard RBC model predicts that a rise in government purchases
+    raises hours worked and lowers the marginal product of labor, which under the
+    optimizing household's first-order condition necessarily implies consumption must
+    drop, contradicting the empirical evidence of a significant consumption increase.
   span: s:002
-- approach: Textbook new Keynesian model with only optimizing households and sticky prices
+- approach: Textbook new Keynesian model with only optimizing households and sticky
+    prices
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Even with sticky prices, if all consumers are forward-looking Ricardian agents who smooth
-    consumption via capital markets, the Euler equation still ties consumption to expected future real
-    interest rates rather than to current employment or wages, so the model cannot generate the observed
-    comovement of consumption and government spending without a non-Ricardian channel.
+  why_it_failed: Even with sticky prices, if all consumers are forward-looking Ricardian
+    agents who smooth consumption via capital markets, the Euler equation still ties
+    consumption to expected future real interest rates rather than to current employment
+    or wages, so the model cannot generate the observed comovement of consumption
+    and government spending without a non-Ricardian channel.
   span: s:004
 - approach: Introducing non-Ricardian households alone without nominal rigidities
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The existence of non-Ricardian households cannot in itself generate the observed comovement
-    without also incorporating nominal rigidities, because without sticky prices the real interest rate
-    would not respond to fiscal shocks in a way that permits the consumption increase.
+  why_it_failed: The existence of non-Ricardian households cannot in itself generate
+    the observed comovement without also incorporating nominal rigidities, because
+    without sticky prices the real interest rate would not respond to fiscal shocks
+    in a way that permits the consumption increase.
   span: s:004
 operator_interface:
   requires:
-  - A single aggregate dynamic equation (e.g., Euler equation) derived from a homogeneous optimizing agent
-  - A shock whose empirical response contradicts the homogeneous agent's predicted sign or magnitude
-  - A well-defined sub-population whose behavioral rule is non-optimizing and mechanically tied to the
-    shock-transmission variable
+  - A single aggregate dynamic equation (e.g., Euler equation) derived from a homogeneous
+    optimizing agent
+  - A shock whose empirical response contradicts the homogeneous agent's predicted
+    sign or magnitude
+  - A well-defined sub-population whose behavioral rule is non-optimizing and mechanically
+    tied to the shock-transmission variable
   produces:
-  - A modified aggregate equation with additional state-dependent terms parameterized by the sub-population
-    fraction
-  - A continuous interpolation between the original homogeneous prediction (fraction → 0) and a qualitatively
-    different regime (fraction > 0)
-  - A testable reduced-form coefficient linking the sub-population fraction to observable aggregate responses
+  - A modified aggregate equation with additional state-dependent terms parameterized
+    by the sub-population fraction
+  - A continuous interpolation between the original homogeneous prediction (fraction
+    → 0) and a qualitatively different regime (fraction > 0)
+  - A testable reduced-form coefficient linking the sub-population fraction to observable
+    aggregate responses
   conflicts_with:
-  - When the sub-population fraction is empirically indistinguishable from zero, the operator collapses
-    to the original homogeneous model and adds no explanatory power
-  - When the shock does not mechanically move the sub-population's behavioral variable (e.g., a pure interest-rate
-    shock with no income effect), the added terms vanish and the operator is inert
+  - When the sub-population fraction is empirically indistinguishable from zero, the
+    operator collapses to the original homogeneous model and adds no explanatory power
+  - When the shock does not mechanically move the sub-population's behavioral variable
+    (e.g., a pure interest-rate shock with no income effect), the added terms vanish
+    and the operator is inert
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a single homogeneous agent type in an equilibrium system with a calibrated mixture
-    of two agent types—one optimizing and one mechanically reactive—so that the aggregate equation acquires
-    additional state-dependent terms parameterized by the reactive fraction, unifying two previously contradictory
+  abstract_form: 'Replace a single homogeneous agent type in an equilibrium system
+    with a calibrated mixture of two agent types—one optimizing and one mechanically
+    reactive—so that the aggregate equation acquires additional state-dependent terms
+    parameterized by the reactive fraction, unifying two previously contradictory
     qualitative predictions into a single continuous model.
 
     '
-  before_state: 'A dynamic equilibrium system in which all agents are identical optimizing agents following
-    a single first-order condition (Euler equation), producing a unique sign prediction for the aggregate
-    response to any exogenous shock.
+  before_state: 'A dynamic equilibrium system in which all agents are identical optimizing
+    agents following a single first-order condition (Euler equation), producing a
+    unique sign prediction for the aggregate response to any exogenous shock.
 
     '
-  obstacle: 'The homogeneous optimizing agent''s first-order condition imposes a necessary sign constraint
-    on the aggregate response (e.g., a rise in one policy variable must decrease the aggregate outcome),
-    which is contradicted by empirical evidence showing the opposite sign.
+  obstacle: 'The homogeneous optimizing agent''s first-order condition imposes a necessary
+    sign constraint on the aggregate response (e.g., a rise in one policy variable
+    must decrease the aggregate outcome), which is contradicted by empirical evidence
+    showing the opposite sign.
 
     '
-  transformation: 'Partition the agent population into a fraction λ of mechanically reactive agents (whose
-    behavior is a direct function of current state variables) and a fraction (1−λ) of optimizing agents.
-    Derive the aggregate equation as a weighted combination of the two behavioral rules, yielding a modified
-    aggregate equation with additional terms proportional to λ that couple the shock variable to the aggregate
-    outcome through the reactive channel.
+  transformation: 'Partition the agent population into a fraction λ of mechanically
+    reactive agents (whose behavior is a direct function of current state variables)
+    and a fraction (1−λ) of optimizing agents. Derive the aggregate equation as a
+    weighted combination of the two behavioral rules, yielding a modified aggregate
+    equation with additional terms proportional to λ that couple the shock variable
+    to the aggregate outcome through the reactive channel.
 
     '
-  invariant_exploited: 'The algebraic identity that the modified aggregate equation continuously reduces
-    to the original homogeneous equation as λ → 0 (all added terms vanish), ensuring the operator is a
-    strict generalization rather than an ad-hoc addition; the sign of each added term is determined by
-    the structural parameters and λ, so the direction of the qualitative change is analytically predictable.
+  invariant_exploited: 'The algebraic identity that the modified aggregate equation
+    continuously reduces to the original homogeneous equation as λ → 0 (all added
+    terms vanish), ensuring the operator is a strict generalization rather than an
+    ad-hoc addition; the sign of each added term is determined by the structural parameters
+    and λ, so the direction of the qualitative change is analytically predictable.
 
     '
-  cost_paid: 'One additional free parameter λ must be calibrated to data; the model loses the analytical
-    tractability of a single representative agent (the system dimension roughly doubles); the added parameters
-    interact nonlinearly, complicating identification and increasing sensitivity to calibration choices.
+  cost_paid: 'One additional free parameter λ must be calibrated to data; the model
+    loses the analytical tractability of a single representative agent (the system
+    dimension roughly doubles); the added parameters interact nonlinearly, complicating
+    identification and increasing sensitivity to calibration choices.
 
     '
   preconditions:
-  - The system must contain a well-defined sub-population whose behavioral rule is mechanically (not intertemporally)
-    tied to the shock-transmission variable
-  - The original homogeneous model must produce a sign prediction that is empirically falsified
-  - The sub-population fraction λ must be bounded in (0,1) and empirically identifiable from aggregate
-    data
+  - The system must contain a well-defined sub-population whose behavioral rule is
+    mechanically (not intertemporally) tied to the shock-transmission variable
+  - The original homogeneous model must produce a sign prediction that is empirically
+    falsified
+  - The sub-population fraction λ must be bounded in (0,1) and empirically identifiable
+    from aggregate data
   failure_modes:
-  - If λ is too small, the added terms are negligible and the model cannot generate a response large enough
-    to match the data
-  - If λ is too large, other model implications (e.g., responses of other aggregates) become inconsistent
-    with evidence, creating a calibration tension
-  - If the shock does not mechanically move the reactive sub-population's behavioral variable, the added
-    terms vanish and the operator provides no explanatory gain over the original model
+  - If λ is too small, the added terms are negligible and the model cannot generate
+    a response large enough to match the data
+  - If λ is too large, other model implications (e.g., responses of other aggregates)
+    become inconsistent with evidence, creating a calibration tension
+  - If the shock does not mechanically move the reactive sub-population's behavioral
+    variable, the added terms vanish and the operator provides no explanatory gain
+    over the original model
 sources:
 - id: W2149530077
   title: Understanding the Effects of Government Spending on Consumption
@@ -179,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

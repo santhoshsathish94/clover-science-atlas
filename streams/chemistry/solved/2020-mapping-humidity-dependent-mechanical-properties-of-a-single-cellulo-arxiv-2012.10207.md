@@ -12,139 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d4bbae4e0cd4ae5f25994085ffcf0f2d9ae82ad7b9652438fa345f09640b25bc
-one_sentence_insight: Cellulose fibres are mechanically inhomogeneous along their axis, and this inhomogeneity—especially
-  its humidity dependence—can be mapped point-by-point using colloidal probe AFM combined with CLSM swelling
-  data and SEM fibril imaging.
-the_trick: Instead of a single conventional three-point bending test, the authors performed a scanning
-  three-point bending test every 5 µm along the fibre axis, extracting local contact stress, strain, adhesion,
-  dissipation, and bending at each loading point. They then combined these with local fibre radius measurements
-  from CLSM at every loading point to compute position-resolved stress–strain curves, enabling a full
-  mechanical map of the fibre.
-counterfactual: Without local fibre radius data from CLSM at each loading point, the contact area between
-  probe and fibre could not be estimated, making it impossible to convert force–bending data into meaningful
-  local stress and strain values. The entire spatially resolved mechanical map would collapse back to
-  a single bulk average.
+one_sentence_insight: Cellulose fibres are mechanically inhomogeneous along their
+  axis, and this inhomogeneity—especially its humidity dependence—can be mapped point-by-point
+  using colloidal probe AFM combined with CLSM swelling data and SEM fibril imaging.
+the_trick: Instead of a single conventional three-point bending test, the authors
+  performed a scanning three-point bending test every 5 µm along the fibre axis, extracting
+  local contact stress, strain, adhesion, dissipation, and bending at each loading
+  point. They then combined these with local fibre radius measurements from CLSM at
+  every loading point to compute position-resolved stress–strain curves, enabling
+  a full mechanical map of the fibre.
+counterfactual: Without local fibre radius data from CLSM at each loading point, the
+  contact area between probe and fibre could not be estimated, making it impossible
+  to convert force–bending data into meaningful local stress and strain values. The
+  entire spatially resolved mechanical map would collapse back to a single bulk average.
 enabling_conditions:
-- Fibre freely suspended with fixed trench distance L = 1 mm, fully exposed to controlled humidity at
-  each RH step
-- Colloidal probe AFM with 50 µm SiO₂ sphere enabling force–distance curve acquisition every 5 µm along
-  the fibre axis
-- CLSM cross-section imaging at each RH step providing local fibre radius R_Fibre at every loading point
-- SEM secondary electron imaging at 3 kV providing local macroscopic fibril orientation and fibre topology
-  for structural correlation
-- Small bending regime (δ ≈ 2 µm vs L = 1 mm) allowing simplified geometric elongation estimation without
-  Euler–Bernoulli beam theory
+- Fibre freely suspended with fixed trench distance L = 1 mm, fully exposed to controlled
+  humidity at each RH step
+- Colloidal probe AFM with 50 µm SiO₂ sphere enabling force–distance curve acquisition
+  every 5 µm along the fibre axis
+- CLSM cross-section imaging at each RH step providing local fibre radius R_Fibre
+  at every loading point
+- SEM secondary electron imaging at 3 kV providing local macroscopic fibril orientation
+  and fibre topology for structural correlation
+- Small bending regime (δ ≈ 2 µm vs L = 1 mm) allowing simplified geometric elongation
+  estimation without Euler–Bernoulli beam theory
 problem_structure:
-  objects: A single cellulose fibre (natural, inhomogeneous along its axis) treated as a beam clamped
-    at both ends with fixed trench distance L = 1 mm, probed point-by-point by a colloidal AFM tip under
-    controlled relative humidity.
-  unknown: Position-resolved maps of local Young's modulus, contact stress, strain, adhesion, and dissipation
-    along the fibre axis at multiple humidity levels (2%, 40%, 75%, 90% RH).
-  constraints: Fibre cross-section varies along its axis (inhomogeneous geometry); contact area A depends
-    on local fibre radius which changes with humidity; bending must remain small relative to span length
-    to avoid beam-theory assumptions requiring homogeneity; contact area estimation approximates elliptical
-    contact as a rectangle.
-  objective: Produce a spatially resolved, humidity-dependent mechanical map (stress–strain curves and
-    Young's modulus at each point) along the fibre axis, correlated with local structural features from
-    SEM and CLSM.
-  regime: Sub-micron to micron scale on a single natural fibre; forces in the nN range; humidity from
-    2% to 90% RH; small-deformation bending regime (δ/L ≈ 0.002).
-  invariants: Trench distance L = 1 mm is fixed across all measurements; the colloidal probe radius (50
-    µm) and nominal spring constant (200 N/m) are constant; the same fibre is measured at all RH levels
-    enabling direct comparison.
+  objects: A single cellulose fibre (natural, inhomogeneous along its axis) treated
+    as a beam clamped at both ends with fixed trench distance L = 1 mm, probed point-by-point
+    by a colloidal AFM tip under controlled relative humidity.
+  unknown: Position-resolved maps of local Young's modulus, contact stress, strain,
+    adhesion, and dissipation along the fibre axis at multiple humidity levels (2%,
+    40%, 75%, 90% RH).
+  constraints: Fibre cross-section varies along its axis (inhomogeneous geometry);
+    contact area A depends on local fibre radius which changes with humidity; bending
+    must remain small relative to span length to avoid beam-theory assumptions requiring
+    homogeneity; contact area estimation approximates elliptical contact as a rectangle.
+  objective: Produce a spatially resolved, humidity-dependent mechanical map (stress–strain
+    curves and Young's modulus at each point) along the fibre axis, correlated with
+    local structural features from SEM and CLSM.
+  regime: Sub-micron to micron scale on a single natural fibre; forces in the nN range;
+    humidity from 2% to 90% RH; small-deformation bending regime (δ/L ≈ 0.002).
+  invariants: Trench distance L = 1 mm is fixed across all measurements; the colloidal
+    probe radius (50 µm) and nominal spring constant (200 N/m) are constant; the same
+    fibre is measured at all RH levels enabling direct comparison.
 failed_attempts:
 - approach: Conventional three-point bending test at fibre centre
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The conventional three-point bending test bends the specimen only at the centre and requires
-    the second moment of inertia I to be homogenized along the fibre to obtain Young's modulus, which
-    is invalid for a natural fibre whose cross-section varies along its axis.
+  why_it_failed: The conventional three-point bending test bends the specimen only
+    at the centre and requires the second moment of inertia I to be homogenized along
+    the fibre to obtain Young's modulus, which is invalid for a natural fibre whose
+    cross-section varies along its axis.
   span: s:018
 - approach: AFM indentation for wet cellulose mechanical properties
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: AFM-based indentation methods had been used to test mechanical properties of wet cellulose
-    and estimate Young's modulus in the kPa range, but these methods did not provide a spatially resolved
-    map of mechanical properties along the fibre axis.
+  why_it_failed: AFM-based indentation methods had been used to test mechanical properties
+    of wet cellulose and estimate Young's modulus in the kPa range, but these methods
+    did not provide a spatially resolved map of mechanical properties along the fibre
+    axis.
   span: s:008
 - approach: Breaking load measurement of single fibre vs RH
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The breaking load of a single fibre depending on relative humidity had been determined,
-    but without local resolution along the fibre axis, leaving position-dependent variations in stiffness,
-    swelling, and adhesion unmeasured.
+  why_it_failed: The breaking load of a single fibre depending on relative humidity
+    had been determined, but without local resolution along the fibre axis, leaving
+    position-dependent variations in stiffness, swelling, and adhesion unmeasured.
   span: s:008
 operator_interface:
   requires:
-  - A quasi-one-dimensional specimen whose cross-sectional geometry varies along its axis
-  - A controlled external parameter (e.g., humidity, temperature) that can be stepped to probe state-dependent
-    response
-  - Local geometric measurement capability co-registered with each mechanical loading point
-  - A contact-mechanics model (e.g., Hertz) linking applied force to contact area given local geometry
-    and material stiffness
+  - A quasi-one-dimensional specimen whose cross-sectional geometry varies along its
+    axis
+  - A controlled external parameter (e.g., humidity, temperature) that can be stepped
+    to probe state-dependent response
+  - Local geometric measurement capability co-registered with each mechanical loading
+    point
+  - A contact-mechanics model (e.g., Hertz) linking applied force to contact area
+    given local geometry and material stiffness
   produces:
-  - Position-resolved stress–strain curves along the specimen axis at each external parameter level
-  - Local elastic modulus, adhesion, and dissipation maps as functions of position and external parameter
+  - Position-resolved stress–strain curves along the specimen axis at each external
+    parameter level
+  - Local elastic modulus, adhesion, and dissipation maps as functions of position
+    and external parameter
   conflicts_with:
-  - Specimens whose cross-section is truly homogeneous (local mapping adds no information over bulk test)
-  - External parameter changes that induce large-scale specimen repositioning or slippage between measurement
-    points
-  - Contact geometries where the elliptical-to-rectangular approximation of contact area introduces unacceptable
-    error
+  - Specimens whose cross-section is truly homogeneous (local mapping adds no information
+    over bulk test)
+  - External parameter changes that induce large-scale specimen repositioning or slippage
+    between measurement points
+  - Contact geometries where the elliptical-to-rectangular approximation of contact
+    area introduces unacceptable error
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a spatially inhomogeneous quasi-one-dimensional system into discrete local
-    segments, measure local geometry and local response independently at each segment under controlled
-    external conditions, then recombine the local stress–strain relations into a position-resolved multiscale
-    property map.
+  abstract_form: 'Decompose a spatially inhomogeneous quasi-one-dimensional system
+    into discrete local segments, measure local geometry and local response independently
+    at each segment under controlled external conditions, then recombine the local
+    stress–strain relations into a position-resolved multiscale property map.
 
     '
-  before_state: 'A quasi-one-dimensional specimen with unknown spatial variation in geometry and mechanical
-    properties, treated as a single homogeneous entity yielding only bulk-averaged property values.
+  before_state: 'A quasi-one-dimensional specimen with unknown spatial variation in
+    geometry and mechanical properties, treated as a single homogeneous entity yielding
+    only bulk-averaged property values.
 
     '
-  obstacle: 'The specimen''s cross-sectional geometry and internal structure vary along its axis, so any
-    single-value homogenization (e.g., a single second moment of inertia) destroys local information and
-    cannot resolve position-dependent property changes induced by external conditions.
+  obstacle: 'The specimen''s cross-sectional geometry and internal structure vary
+    along its axis, so any single-value homogenization (e.g., a single second moment
+    of inertia) destroys local information and cannot resolve position-dependent property
+    changes induced by external conditions.
 
     '
-  transformation: '(1) Partition the specimen axis into discrete loading points at fixed spacing. (2)
-    At each point, acquire local geometry via a co-registered imaging modality and local mechanical response
-    via force–distance probing. (3) Convert force–displacement data at each point into local stress and
-    strain using a contact-mechanics relation parameterized by the locally measured geometry. (4) Repeat
-    under stepped external conditions to produce a multi-condition, position-resolved property map.
+  transformation: '(1) Partition the specimen axis into discrete loading points at
+    fixed spacing. (2) At each point, acquire local geometry via a co-registered imaging
+    modality and local mechanical response via force–distance probing. (3) Convert
+    force–displacement data at each point into local stress and strain using a contact-mechanics
+    relation parameterized by the locally measured geometry. (4) Repeat under stepped
+    external conditions to produce a multi-condition, position-resolved property map.
 
     '
-  invariant_exploited: 'Local force–displacement response at a single loading point depends only on the
-    local cross-section and local material state, not on distant segments—valid because bending is confined
-    to small deflections relative to the support span, decoupling each loading point from global beam
-    theory.
+  invariant_exploited: 'Local force–displacement response at a single loading point
+    depends only on the local cross-section and local material state, not on distant
+    segments—valid because bending is confined to small deflections relative to the
+    support span, decoupling each loading point from global beam theory.
 
     '
-  cost_paid: 'Spatial resolution is limited by the loading-point spacing (discretization cost); the contact-area
-    model approximates an elliptical contact as a rectangle (geometric approximation cost); manual realignment
-    at each external-condition step introduces throughput and reproducibility overhead; the small-deflection
+  cost_paid: 'Spatial resolution is limited by the loading-point spacing (discretization
+    cost); the contact-area model approximates an elliptical contact as a rectangle
+    (geometric approximation cost); manual realignment at each external-condition
+    step introduces throughput and reproducibility overhead; the small-deflection
     assumption excludes large-deformation regimes.
 
     '
   preconditions:
-  - The specimen must be freely suspended or clamped at two fixed supports so that local bending is decoupled
-    from global boundary effects
-  - Local cross-sectional dimensions must be measurable at each loading point by an independent imaging
-    technique co-registered with the mechanical probe
-  - The external parameter (e.g., relative humidity) must be controllable and stable long enough for equilibration
-    before measurement
-  - The contact-mechanics model used to convert force to stress must be applicable at the force and curvature
-    scales involved
+  - The specimen must be freely suspended or clamped at two fixed supports so that
+    local bending is decoupled from global boundary effects
+  - Local cross-sectional dimensions must be measurable at each loading point by an
+    independent imaging technique co-registered with the mechanical probe
+  - The external parameter (e.g., relative humidity) must be controllable and stable
+    long enough for equilibration before measurement
+  - The contact-mechanics model used to convert force to stress must be applicable
+    at the force and curvature scales involved
   failure_modes:
-  - If the specimen cross-section changes abruptly between adjacent loading points, the local stress–strain
-    extraction at the transition zone is unreliable due to mixed geometry
-  - If the external parameter induces large-scale dimensional change (e.g., >10% length change), the small-deflection
-    assumption breaks and the strain calculation becomes invalid
-  - If the contact geometry deviates strongly from the assumed model (e.g., highly rough or curved surfaces
-    at the contact scale), the contact-area estimate introduces systematic error in stress values
-  - Regions near clamping boundaries exhibit artificially elevated contact stress due to attachment constraints,
-    confounding local property extraction
+  - If the specimen cross-section changes abruptly between adjacent loading points,
+    the local stress–strain extraction at the transition zone is unreliable due to
+    mixed geometry
+  - If the external parameter induces large-scale dimensional change (e.g., >10% length
+    change), the small-deflection assumption breaks and the strain calculation becomes
+    invalid
+  - If the contact geometry deviates strongly from the assumed model (e.g., highly
+    rough or curved surfaces at the contact scale), the contact-area estimate introduces
+    systematic error in stress values
+  - Regions near clamping boundaries exhibit artificially elevated contact stress
+    due to attachment constraints, confounding local property extraction
 sources:
 - id: ARXIV-2012.10207
   title: Mapping Humidity-dependent Mechanical Properties of a Single Cellulose Fibre
@@ -190,6 +207,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

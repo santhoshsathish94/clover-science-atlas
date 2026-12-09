@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2024989408
 kind: solved_problem
-title: Evaluation of Lithium-Ion Battery Equivalent Circuit Models for State of Charge Estimation by an
-  Experimental Approach
+title: Evaluation of Lithium-Ion Battery Equivalent Circuit Models for State of Charge
+  Estimation by an Experimental Approach
 year: 2011
 streams:
 - engineering
@@ -13,140 +13,155 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 3391d7a5b13bac7f895b25713e51ea1c68785a8bd0d1a17328ecac42dde38a49
-one_sentence_insight: Splitting a single RC polarization branch into two distinct RC pairs—one for fast
-  electrochemical and one for slow concentration polarization—cuts maximum voltage error to 0.2183 V and
-  SoC error to 0.0309.
-the_trick: Instead of lumping all internal polarization into one parallel RC network, the DP model assigns
-  separate resistance-capacitance pairs (R_pa, C_pa) for electrochemical polarization and (R_pc, C_pc)
-  for concentration polarization, each with its own time constant. This lets the model resolve two physically
-  distinct transient voltage responses that a single RC pair cannot separate, dramatically improving both
-  voltage fidelity and real-time SoC estimation accuracy.
-counterfactual: Without the second RC pair, the Thevenin model's maximum voltage error rises to 0.2967
-  V and its maximum SoC error to 0.0500, because a single time constant cannot capture both fast and slow
-  polarization dynamics simultaneously. The simpler Rint model, which omits polarization entirely, reaches
-  1.6229 V maximum voltage error, confirming that ignoring polarization dynamics degrades both voltage
-  tracking and state estimation.
+one_sentence_insight: Splitting a single RC polarization branch into two distinct
+  RC pairs—one for fast electrochemical and one for slow concentration polarization—cuts
+  maximum voltage error to 0.2183 V and SoC error to 0.0309.
+the_trick: Instead of lumping all internal polarization into one parallel RC network,
+  the DP model assigns separate resistance-capacitance pairs (R_pa, C_pa) for electrochemical
+  polarization and (R_pc, C_pc) for concentration polarization, each with its own
+  time constant. This lets the model resolve two physically distinct transient voltage
+  responses that a single RC pair cannot separate, dramatically improving both voltage
+  fidelity and real-time SoC estimation accuracy.
+counterfactual: Without the second RC pair, the Thevenin model's maximum voltage error
+  rises to 0.2967 V and its maximum SoC error to 0.0500, because a single time constant
+  cannot capture both fast and slow polarization dynamics simultaneously. The simpler
+  Rint model, which omits polarization entirely, reaches 1.6229 V maximum voltage
+  error, confirming that ignoring polarization dynamics degrades both voltage tracking
+  and state estimation.
 enabling_conditions:
-- HPPC test data at 0.1 SoC intervals provides sufficient excitation to identify two distinct time constants
-  via genetic algorithm optimization.
-- A fixed 20 °C operating temperature isolates the polarization dynamics from temperature-dependent parameter
-  drift.
-- The Robust Extended Kalman Filter can consume the DP model's three-state discretized form (U_pa, U_pc,
-  SoC) for real-time estimation without divergence.
+- HPPC test data at 0.1 SoC intervals provides sufficient excitation to identify two
+  distinct time constants via genetic algorithm optimization.
+- A fixed 20 °C operating temperature isolates the polarization dynamics from temperature-dependent
+  parameter drift.
+- The Robust Extended Kalman Filter can consume the DP model's three-state discretized
+  form (U_pa, U_pc, SoC) for real-time estimation without divergence.
 problem_structure:
-  objects: A lithium-ion battery module (LiMn2O4) whose terminal voltage is modeled as a lumped-parameter
-    electrical network of voltage sources, resistors, and capacitors representing ohmic drop and polarization
-    dynamics.
-  unknown: The state-of-charge (SoC) trajectory as a function of time, estimated from measured terminal
-    voltage and known load current.
-  constraints: The model must remain in discrete-time state-space form suitable for real-time filtering;
-    parameters are identified at fixed temperature (20 °C) from HPPC pulse tests; the OCV-SoC relationship
-    is treated as a known nonlinear map.
-  objective: Minimize the maximum and mean voltage prediction error across dynamic load profiles, and
-    minimize the maximum and variance of SoC estimation error under the REKF.
-  regime: Dynamic discharge profiles (DST, FUDS) at moderate C-rates on a single battery module at constant
-    ambient temperature; parameters identified at discrete SoC grid points from 0.1 to 1.0.
-  invariants: The open-circuit voltage as a function of SoC is treated as invariant; the total terminal
-    voltage equation U_L = U_oc - U_pa - U_pc - I_L * R_o conserves Kirchhoff's voltage law; each RC pair's
-    steady-state polarization voltage converges to R * I_L.
+  objects: A lithium-ion battery module (LiMn2O4) whose terminal voltage is modeled
+    as a lumped-parameter electrical network of voltage sources, resistors, and capacitors
+    representing ohmic drop and polarization dynamics.
+  unknown: The state-of-charge (SoC) trajectory as a function of time, estimated from
+    measured terminal voltage and known load current.
+  constraints: The model must remain in discrete-time state-space form suitable for
+    real-time filtering; parameters are identified at fixed temperature (20 °C) from
+    HPPC pulse tests; the OCV-SoC relationship is treated as a known nonlinear map.
+  objective: Minimize the maximum and mean voltage prediction error across dynamic
+    load profiles, and minimize the maximum and variance of SoC estimation error under
+    the REKF.
+  regime: Dynamic discharge profiles (DST, FUDS) at moderate C-rates on a single battery
+    module at constant ambient temperature; parameters identified at discrete SoC
+    grid points from 0.1 to 1.0.
+  invariants: The open-circuit voltage as a function of SoC is treated as invariant;
+    the total terminal voltage equation U_L = U_oc - U_pa - U_pc - I_L * R_o conserves
+    Kirchhoff's voltage law; each RC pair's steady-state polarization voltage converges
+    to R * I_L.
 failed_attempts:
 - approach: Rint model (open-circuit voltage source plus single ohmic resistance)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Rint model completely ignores polarization dynamics, producing a maximum terminal
-    voltage error of 1.6229 V (2.8176% error rate) because it cannot represent any transient voltage response
-    beyond the instantaneous ohmic drop.
+  why_it_failed: The Rint model completely ignores polarization dynamics, producing
+    a maximum terminal voltage error of 1.6229 V (2.8176% error rate) because it cannot
+    represent any transient voltage response beyond the instantaneous ohmic drop.
   span: s:019
-- approach: RC model (two capacitors and three resistors, designed by SAFT Battery Company)
+- approach: RC model (two capacitors and three resistors, designed by SAFT Battery
+    Company)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The RC model achieves a maximum error of 1.0785 V but its structure does not cleanly
-    map to the physical polarization mechanisms, leaving it unable to accurately capture the distinct
-    electrochemical and concentration polarization transients.
+  why_it_failed: The RC model achieves a maximum error of 1.0785 V but its structure
+    does not cleanly map to the physical polarization mechanisms, leaving it unable
+    to accurately capture the distinct electrochemical and concentration polarization
+    transients.
   span: s:019
 - approach: Thevenin model (single parallel RC pair added to Rint)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Thevenin model lumps electrochemical and concentration polarization into a single
-    time constant, which causes inaccurate simulation at the end of charge or discharge and yields a maximum
-    voltage error of 0.2967 V—better than simpler models but still insufficient for precise SoC tracking.
+  why_it_failed: The Thevenin model lumps electrochemical and concentration polarization
+    into a single time constant, which causes inaccurate simulation at the end of
+    charge or discharge and yields a maximum voltage error of 0.2967 V—better than
+    simpler models but still insufficient for precise SoC tracking.
   span: s:008
 - approach: PNGV model (Thevenin plus a series capacitor C_PN to track OCV drift)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The extra capacitor C_PN introduces a fluctuation in the battery model output, causing
-    a larger maximum error of 0.5772 V than the simpler Thevenin model, because the additional state creates
-    numerical instability without resolving the fundamental polarization separation problem.
+  why_it_failed: The extra capacitor C_PN introduces a fluctuation in the battery
+    model output, causing a larger maximum error of 0.5772 V than the simpler Thevenin
+    model, because the additional state creates numerical instability without resolving
+    the fundamental polarization separation problem.
   span: s:019
 operator_interface:
   requires:
-  - A system whose output response is a superposition of at least two distinct-rate transient modes driven
-    by the same input
-  - Each transient mode must be individually identifiable from input-output data (sufficient excitation
-    to separate time constants)
-  - A parameterized state-space or transfer-function representation admitting additive decomposition of
-    the output into per-mode contributions
+  - A system whose output response is a superposition of at least two distinct-rate
+    transient modes driven by the same input
+  - Each transient mode must be individually identifiable from input-output data (sufficient
+    excitation to separate time constants)
+  - A parameterized state-space or transfer-function representation admitting additive
+    decomposition of the output into per-mode contributions
   produces:
-  - A state-space model with one state variable per resolved transient mode, each governed by its own
-    first-order linear dynamics with a distinct time constant
-  - Improved output-tracking fidelity proportional to the ratio of the slowest to fastest unresolved time
-    constants
+  - A state-space model with one state variable per resolved transient mode, each
+    governed by its own first-order linear dynamics with a distinct time constant
+  - Improved output-tracking fidelity proportional to the ratio of the slowest to
+    fastest unresolved time constants
   conflicts_with:
-  - When all transient modes share nearly identical time constants (ratio < ~3), the decomposition is
-    ill-conditioned and the extra states add noise without reducing error
-  - When the system is driven by multiple unmeasured inputs that couple into the same output, the per-mode
-    attribution becomes non-identifiable without additional sensors or constraints
+  - When all transient modes share nearly identical time constants (ratio < ~3), the
+    decomposition is ill-conditioned and the extra states add noise without reducing
+    error
+  - When the system is driven by multiple unmeasured inputs that couple into the same
+    output, the per-mode attribution becomes non-identifiable without additional sensors
+    or constraints
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a single lumped dynamic response into two or more additive first-order subsystems,
-    each assigned its own time constant, so that transient modes operating at different temporal scales
-    are resolved independently rather than conflated into one effective rate.
+  abstract_form: 'Decompose a single lumped dynamic response into two or more additive
+    first-order subsystems, each assigned its own time constant, so that transient
+    modes operating at different temporal scales are resolved independently rather
+    than conflated into one effective rate.
 
     '
-  before_state: 'A dynamic system whose output is modeled as a single lumped transient (one resistance-capacitance
-    pair or one relaxation mode) superimposed on an instantaneous gain, unable to distinguish fast from
-    slow internal processes.
+  before_state: 'A dynamic system whose output is modeled as a single lumped transient
+    (one resistance-capacitance pair or one relaxation mode) superimposed on an instantaneous
+    gain, unable to distinguish fast from slow internal processes.
 
     '
-  obstacle: 'Two or more physically distinct relaxation processes with different time constants are lumped
-    into a single effective time constant, causing systematic residual error at transitions where the
-    faster and slower modes diverge in amplitude.
+  obstacle: 'Two or more physically distinct relaxation processes with different time
+    constants are lumped into a single effective time constant, causing systematic
+    residual error at transitions where the faster and slower modes diverge in amplitude.
 
     '
-  transformation: 'Replace the single lumped dynamic element with a parallel sum of N first-order subsystems,
-    each with its own (R_i, C_i) pair and time constant tau_i = R_i * C_i, so the total output is the
-    superposition of all resolved modes plus the instantaneous term. Parameters are identified by optimizing
-    the set of time constants (e.g., via evolutionary search) and then solving for remaining amplitudes
-    by linear regression.
+  transformation: 'Replace the single lumped dynamic element with a parallel sum of
+    N first-order subsystems, each with its own (R_i, C_i) pair and time constant
+    tau_i = R_i * C_i, so the total output is the superposition of all resolved modes
+    plus the instantaneous term. Parameters are identified by optimizing the set of
+    time constants (e.g., via evolutionary search) and then solving for remaining
+    amplitudes by linear regression.
 
     '
-  invariant_exploited: 'Linear superposition of independent first-order responses: each mode evolves autonomously
-    under its own exponential kernel exp(-t/tau_i) and contributes additively to the output, so resolving
-    one mode does not perturb the others.
+  invariant_exploited: 'Linear superposition of independent first-order responses:
+    each mode evolves autonomously under its own exponential kernel exp(-t/tau_i)
+    and contributes additively to the output, so resolving one mode does not perturb
+    the others.
 
     '
-  cost_paid: 'One additional state variable (and two additional parameters) per resolved mode; the parameter
-    identification requires a global optimizer over the time-constant vector, which is more expensive
-    than a single linear fit but remains tractable for N <= 3 modes.
+  cost_paid: 'One additional state variable (and two additional parameters) per resolved
+    mode; the parameter identification requires a global optimizer over the time-constant
+    vector, which is more expensive than a single linear fit but remains tractable
+    for N <= 3 modes.
 
     '
   preconditions:
-  - The system must exhibit at least two distinguishable transient time constants in its impulse or step
-    response
-  - The input signal must contain frequency content spanning both time constants (persistent excitation)
-    to enable identification
+  - The system must exhibit at least two distinguishable transient time constants
+    in its impulse or step response
+  - The input signal must contain frequency content spanning both time constants (persistent
+    excitation) to enable identification
   - The modes must be approximately linear and additive over the operating range
   failure_modes:
-  - If the two time constants are too close in magnitude, the optimization landscape becomes flat and
-    the decomposition is non-identifiable
-  - If the system is operated outside the temperature or loading range used for identification, the time
-    constants drift and the decomposition loses accuracy
-  - Adding more than two modes yields diminishing returns when higher-order modes have negligible amplitude
-    relative to measurement noise
+  - If the two time constants are too close in magnitude, the optimization landscape
+    becomes flat and the decomposition is non-identifiable
+  - If the system is operated outside the temperature or loading range used for identification,
+    the time constants drift and the decomposition loses accuracy
+  - Adding more than two modes yields diminishing returns when higher-order modes
+    have negligible amplitude relative to measurement noise
 sources:
 - id: W2024989408
-  title: Evaluation of Lithium-Ion Battery Equivalent Circuit Models for State of Charge Estimation by
-    an Experimental Approach
+  title: Evaluation of Lithium-Ion Battery Equivalent Circuit Models for State of
+    Charge Estimation by an Experimental Approach
   url: https://doi.org/10.3390/en4040582
 solves:
 - P-evaluation-of-lithium-ion-battery-equivalent-circuit-mod
@@ -186,6 +201,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

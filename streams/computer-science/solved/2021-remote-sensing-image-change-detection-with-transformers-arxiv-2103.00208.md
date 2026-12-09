@@ -12,126 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f12de2a15ea33baa0cb05b258545513e12af62847ee9f423ecf0672df3f9a9c6
-one_sentence_insight: Compressing each temporal feature map into a handful of semantic tokens lets a transformer
-  model global space-time change context at a fraction of pixel-level attention cost.
-the_trick: A learned spatial-attention pooling step collapses each temporal feature map (H×W pixels) into
-  just L=4 semantic tokens, so the transformer encoder self-attends over only 2L=8 tokens instead of HW
-  pixels. A cross-attention decoder then projects the context-rich tokens back to every pixel, recovering
-  full spatial resolution without ever computing dense pixel-to-pixel attention.
-counterfactual: Without the token bottleneck, a standard vision transformer would need to attend over
-  all H×W pixels jointly, making self-attention computationally infeasible for high-resolution remote
-  sensing imagery where H and W are large. Purely convolutional alternatives remain limited to local receptive
-  fields and cannot capture the global space-time context needed to distinguish real changes from appearance
+one_sentence_insight: Compressing each temporal feature map into a handful of semantic
+  tokens lets a transformer model global space-time change context at a fraction of
+  pixel-level attention cost.
+the_trick: A learned spatial-attention pooling step collapses each temporal feature
+  map (H×W pixels) into just L=4 semantic tokens, so the transformer encoder self-attends
+  over only 2L=8 tokens instead of HW pixels. A cross-attention decoder then projects
+  the context-rich tokens back to every pixel, recovering full spatial resolution
+  without ever computing dense pixel-to-pixel attention.
+counterfactual: Without the token bottleneck, a standard vision transformer would
+  need to attend over all H×W pixels jointly, making self-attention computationally
+  infeasible for high-resolution remote sensing imagery where H and W are large. Purely
+  convolutional alternatives remain limited to local receptive fields and cannot capture
+  the global space-time context needed to distinguish real changes from appearance
   variation.
 enabling_conditions:
-- A CNN backbone (ResNet18_S5) already provides semantically meaningful feature maps at a moderate downsampling
-  factor of 4, so the tokenizer pools informative features rather than raw pixels.
-- The change-detection task has low semantic diversity per scene — most pixels are unchanged — so L=4
-  tokens suffice to capture the dominant change and no-change concepts.
-- Cross-attention (pixels as queries, tokens as keys/values) is sufficient to broadcast global context
-  back to pixel-space, avoiding the need for pixel-to-pixel self-attention.
+- A CNN backbone (ResNet18_S5) already provides semantically meaningful feature maps
+  at a moderate downsampling factor of 4, so the tokenizer pools informative features
+  rather than raw pixels.
+- The change-detection task has low semantic diversity per scene — most pixels are
+  unchanged — so L=4 tokens suffice to capture the dominant change and no-change concepts.
+- Cross-attention (pixels as queries, tokens as keys/values) is sufficient to broadcast
+  global context back to pixel-space, avoiding the need for pixel-to-pixel self-attention.
 problem_structure:
-  objects: Two co-registered remote sensing images (bitemporal pair) of the same geographic region at
-    different times, each represented as a high-level semantic feature map X^i ∈ ℝ^(HW×C) extracted by
-    a shared CNN backbone.
-  unknown: A binary pixel-level change map assigning each pixel a label of change or no-change, derived
-    from the difference of context-refined bitemporal feature maps.
-  constraints: Images are co-registered and share the same spatial grid; the same semantic object (e.g.,
-    a building) may exhibit different spectral signatures across time due to illumination and appearance
-    variation; computational budget restricts attention to sub-quadratic cost relative to pixel count.
-  objective: Maximize pixel-level change detection accuracy (measured by F1 score) while minimizing computational
-    cost (FLOPs) and model parameters relative to prior methods.
-  regime: High-resolution remote sensing with large spatial dimensions (e.g., 256×256 patches at 0.5 m
-    or 0.075 m resolution), where pixel count H×W is large enough that dense self-attention is prohibitive
-    but small enough that a compact token set (L=4) can summarize scene semantics.
-  invariants: The Siamese architecture enforces identical feature extraction and tokenization for both
-    temporal images; the softmax over the HW dimension guarantees each token's attention weights sum to
-    1, making every token a convex combination of pixel features.
+  objects: Two co-registered remote sensing images (bitemporal pair) of the same geographic
+    region at different times, each represented as a high-level semantic feature map
+    X^i ∈ ℝ^(HW×C) extracted by a shared CNN backbone.
+  unknown: A binary pixel-level change map assigning each pixel a label of change
+    or no-change, derived from the difference of context-refined bitemporal feature
+    maps.
+  constraints: Images are co-registered and share the same spatial grid; the same
+    semantic object (e.g., a building) may exhibit different spectral signatures across
+    time due to illumination and appearance variation; computational budget restricts
+    attention to sub-quadratic cost relative to pixel count.
+  objective: Maximize pixel-level change detection accuracy (measured by F1 score)
+    while minimizing computational cost (FLOPs) and model parameters relative to prior
+    methods.
+  regime: High-resolution remote sensing with large spatial dimensions (e.g., 256×256
+    patches at 0.5 m or 0.075 m resolution), where pixel count H×W is large enough
+    that dense self-attention is prohibitive but small enough that a compact token
+    set (L=4) can summarize scene semantics.
+  invariants: The Siamese architecture enforces identical feature extraction and tokenization
+    for both temporal images; the softmax over the HW dimension guarantees each token's
+    attention weights sum to 1, making every token a convex combination of pixel features.
 failed_attempts:
 - approach: Purely convolutional CNN pipelines for change detection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Purely convolutional networks are inherently limited to the receptive field size of each
-    pixel, making it difficult to capture global context needed to relate long-range concepts across bitemporal
-    images.
+  why_it_failed: Purely convolutional networks are inherently limited to the receptive
+    field size of each pixel, making it difficult to capture global context needed
+    to relate long-range concepts across bitemporal images.
   span: s:006
-- approach: Stacking more convolution layers or using dilated convolution to enlarge receptive field
+- approach: Stacking more convolution layers or using dilated convolution to enlarge
+    receptive field
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Enlarging the receptive field via deeper or dilated convolutions still could not fully
-    exploit time-related context because the network remained constrained by local neighborhood aggregation
-    rather than modeling global space-time dependencies.
+  why_it_failed: Enlarging the receptive field via deeper or dilated convolutions
+    still could not fully exploit time-related context because the network remained
+    constrained by local neighborhood aggregation rather than modeling global space-time
+    dependencies.
   span: s:006
-- approach: Channel attention or spatial attention applied separately to each temporal image
+- approach: Channel attention or spatial attention applied separately to each temporal
+    image
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Most existing attention-based methods applied attention independently to each temporal
-    image or merely re-weighted fused bitemporal features in the channel or spatial dimension, failing
-    to model joint space-time context across both images.
+  why_it_failed: Most existing attention-based methods applied attention independently
+    to each temporal image or merely re-weighted fused bitemporal features in the
+    channel or spatial dimension, failing to model joint space-time context across
+    both images.
   span: s:017
 - approach: Non-local self-attention modeling dense relations among all pixel pairs
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Non-local self-attention approaches that compute dense pixel-to-pixel relations show
-    promising performance but are computationally inefficient for high-resolution imagery, where the quadratic
-    cost in pixel count becomes prohibitive.
+  why_it_failed: Non-local self-attention approaches that compute dense pixel-to-pixel
+    relations show promising performance but are computationally inefficient for high-resolution
+    imagery, where the quadratic cost in pixel count becomes prohibitive.
   span: s:002
 operator_interface:
   requires:
-  - A high-dimensional input representable as N items each with a feature vector (N >> L)
-  - A learnable scoring function mapping each item to a soft-assignment distribution over L latent groups
+  - A high-dimensional input representable as N items each with a feature vector (N
+    >> L)
+  - A learnable scoring function mapping each item to a soft-assignment distribution
+    over L latent groups
   - A downstream task that can tolerate information loss from N-to-L compression
   produces:
-  - A compact L-token latent representation capturing global context at O(L²) cost instead of O(N²)
-  - Context-refined per-item representations via cross-attention back-projection at O(N·L) cost
+  - A compact L-token latent representation capturing global context at O(L²) cost
+    instead of O(N²)
+  - Context-refined per-item representations via cross-attention back-projection at
+    O(N·L) cost
   conflicts_with:
-  - Tasks requiring exact preservation of all N items' individual information (lossless bottleneck)
+  - Tasks requiring exact preservation of all N items' individual information (lossless
+    bottleneck)
   - Scenes whose semantic diversity exceeds the fixed token vocabulary L
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Compress N high-dimensional items into L ≪ N latent tokens via learned soft-assignment
-    attention pooling, perform global self-attention in the O(L²) compressed space, then project context
-    back to all N items via cross-attention, reducing overall complexity from O(N²) to O(N·L + L²).
+  abstract_form: 'Compress N high-dimensional items into L ≪ N latent tokens via learned
+    soft-assignment attention pooling, perform global self-attention in the O(L²)
+    compressed space, then project context back to all N items via cross-attention,
+    reducing overall complexity from O(N²) to O(N·L + L²).
 
     '
-  before_state: 'N items each represented as a C-dimensional feature vector, with a pairwise interaction
-    structure that would naively require O(N²) attention to model global context.
+  before_state: 'N items each represented as a C-dimensional feature vector, with
+    a pairwise interaction structure that would naively require O(N²) attention to
+    model global context.
 
     '
-  obstacle: 'Dense pairwise attention over all N items incurs O(N²) computational cost, which is prohibitive
-    when N is large; meanwhile purely local operations (e.g., fixed-window convolutions) cannot capture
-    long-range dependencies among items.
+  obstacle: 'Dense pairwise attention over all N items incurs O(N²) computational
+    cost, which is prohibitive when N is large; meanwhile purely local operations
+    (e.g., fixed-window convolutions) cannot capture long-range dependencies among
+    items.
 
     '
-  transformation: '(1) A learned scoring function produces a softmax attention matrix A ∈ ℝ^{N×L} over
-    L latent groups; tokens T = A^T · X compress N items into L tokens as convex combinations. (2) Self-attention
-    operates on the 2L-token concatenated sequence at O(L²) cost. (3) Cross-attention projects context-rich
-    tokens back to pixel-space (pixels as queries, tokens as keys/values) at O(N·L) cost, refining each
-    item''s representation.
+  transformation: '(1) A learned scoring function produces a softmax attention matrix
+    A ∈ ℝ^{N×L} over L latent groups; tokens T = A^T · X compress N items into L tokens
+    as convex combinations. (2) Self-attention operates on the 2L-token concatenated
+    sequence at O(L²) cost. (3) Cross-attention projects context-rich tokens back
+    to pixel-space (pixels as queries, tokens as keys/values) at O(N·L) cost, refining
+    each item''s representation.
 
     '
-  invariant_exploited: 'Each token is a convex combination of all items (softmax weights sum to 1 per
-    token), guaranteeing that the compressed representation remains in the convex hull of the input feature
-    space; the bottleneck dimension L acts as a low-rank constraint on the interaction matrix.
+  invariant_exploited: 'Each token is a convex combination of all items (softmax weights
+    sum to 1 per token), guaranteeing that the compressed representation remains in
+    the convex hull of the input feature space; the bottleneck dimension L acts as
+    a low-rank constraint on the interaction matrix.
 
     '
-  cost_paid: 'Information loss from compressing N items into only L tokens — fine-grained distinctions
-    among items within the same semantic group are discarded; the fixed token budget L caps the maximum
-    semantic vocabulary the model can represent, and scenes exceeding this vocabulary see degraded performance.
+  cost_paid: 'Information loss from compressing N items into only L tokens — fine-grained
+    distinctions among items within the same semantic group are discarded; the fixed
+    token budget L caps the maximum semantic vocabulary the model can represent, and
+    scenes exceeding this vocabulary see degraded performance.
 
     '
   preconditions:
-  - Input items share a common feature space and admit a meaningful soft clustering into L groups
-  - The downstream task tolerates lossy compression of individual item identities into group-level summaries
-  - L is chosen large enough to capture the dominant semantic modes but small enough that O(L²) self-attention
-    is tractable
+  - Input items share a common feature space and admit a meaningful soft clustering
+    into L groups
+  - The downstream task tolerates lossy compression of individual item identities
+    into group-level summaries
+  - L is chosen large enough to capture the dominant semantic modes but small enough
+    that O(L²) self-attention is tractable
   failure_modes:
-  - When the true semantic diversity of the scene exceeds L distinct modes, the token bottleneck merges
-    distinct concepts and loses discriminative detail
-  - When the softmax attention distribution becomes near-uniform (no clear clustering structure), tokens
-    degenerate toward global averages and lose spatial specificity
-  - When the task requires exact per-item reconstruction or pixel-perfect localization, the lossy compression
-    step introduces irrecoverable errors
+  - When the true semantic diversity of the scene exceeds L distinct modes, the token
+    bottleneck merges distinct concepts and loses discriminative detail
+  - When the softmax attention distribution becomes near-uniform (no clear clustering
+    structure), tokens degenerate toward global averages and lose spatial specificity
+  - When the task requires exact per-item reconstruction or pixel-perfect localization,
+    the lossy compression step introduces irrecoverable errors
 sources:
 - id: ARXIV-2103.00208
   title: Remote Sensing Image Change Detection With Transformers
@@ -177,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,143 +12,178 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 2180b35a154d819b9434cb176783bea39807e61b38212e3cc1d29932c412bbc4
-one_sentence_insight: Two complementary Lyapunov-type theorems—one built on a scalar max-function of individual
-  agent states, the other on a pairwise max-function—guarantee asymptotic consensus under switching topologies
-  without requiring convexity of the dynamics.
-the_trick: 'Instead of imposing a convexity condition on each agent''s dynamics, the authors construct
-  two classes of Lyapunov-like functions: the first aggregates individual agent states via a scalar max-function
-  f_{V,m}(x) = max_j V(x_j), and the second aggregates pairwise disagreements via f_{W,m,m}(x) = max_{(i,j)}
-  W(x_i, x_j). The upper Dini derivative of these max-functions reduces to the maximum of time-derivatives
-  over only the agents (or pairs) achieving the maximum, which transforms the consensus problem into showing
-  that the worst-case agent''s value is decreasing—a far weaker requirement than global convexity.'
-counterfactual: Without these two function classes, one would be forced to rely on convexity assumptions
-  (inward-pointing condition relative to the convex hull of neighbor states), which fail when the control
-  law involves nonlinear scaling of agent states rather than just pairwise differences. The prior framework
-  cannot certify consensus in such cases, leaving a gap in the theory of distributed control under switching
-  topologies.
+one_sentence_insight: Two complementary Lyapunov-type theorems—one built on a scalar
+  max-function of individual agent states, the other on a pairwise max-function—guarantee
+  asymptotic consensus under switching topologies without requiring convexity of the
+  dynamics.
+the_trick: 'Instead of imposing a convexity condition on each agent''s dynamics, the
+  authors construct two classes of Lyapunov-like functions: the first aggregates individual
+  agent states via a scalar max-function f_{V,m}(x) = max_j V(x_j), and the second
+  aggregates pairwise disagreements via f_{W,m,m}(x) = max_{(i,j)} W(x_i, x_j). The
+  upper Dini derivative of these max-functions reduces to the maximum of time-derivatives
+  over only the agents (or pairs) achieving the maximum, which transforms the consensus
+  problem into showing that the worst-case agent''s value is decreasing—a far weaker
+  requirement than global convexity.'
+counterfactual: Without these two function classes, one would be forced to rely on
+  convexity assumptions (inward-pointing condition relative to the convex hull of
+  neighbor states), which fail when the control law involves nonlinear scaling of
+  agent states rather than just pairwise differences. The prior framework cannot certify
+  consensus in such cases, leaving a gap in the theory of distributed control under
+  switching topologies.
 enabling_conditions:
-- Each agent dynamics function is Lipschitz in state uniformly in time on a compact region, ensuring existence
-  and uniqueness of solutions.
-- The switching signal satisfies a dwell-time lower bound tau_D > 0 to prevent chattering, and optionally
-  an upper bound tau_U to ensure sufficient topology mixing.
-- The interconnection topology is uniformly strongly connected (first theorem) or uniformly quasi-strongly
-  connected (second theorem) over bounded time windows.
-- Agent states remain in a compact set D for the first theorem's strong attractiveness guarantee.
+- Each agent dynamics function is Lipschitz in state uniformly in time on a compact
+  region, ensuring existence and uniqueness of solutions.
+- The switching signal satisfies a dwell-time lower bound tau_D > 0 to prevent chattering,
+  and optionally an upper bound tau_U to ensure sufficient topology mixing.
+- The interconnection topology is uniformly strongly connected (first theorem) or
+  uniformly quasi-strongly connected (second theorem) over bounded time windows.
+- Agent states remain in a compact set D for the first theorem's strong attractiveness
+  guarantee.
 problem_structure:
-  objects: n agents with continuous-time states x_i(t) in R^m, a finite set of Lipschitz dynamics functions
-    F indexed by a piecewise right-continuous switching signal sigma(t), and associated directed interconnection
-    graphs G_k for each topology.
-  unknown: A Lyapunov-like certificate (scalar or pairwise max-function) whose Dini derivative is negative
-    outside the consensus set, proving asymptotic convergence of all agent states to a common value.
-  constraints: Switching signal must satisfy dwell-time lower bound tau_D > 0 (and optionally upper bound
-    tau_U). Topology must be uniformly strongly or quasi-strongly connected over bounded windows. Each
-    dynamics function must be Lipschitz in x uniformly in t on a compact set.
-  objective: Prove asymptotic consensus (all agent states converge to the same value) or uniform asymptotic
-    stability of the consensus manifold under switching topologies without convexity assumptions on the
-    dynamics.
-  regime: Continuous-time, finite-agent, finite-dimensional state space with time-varying switching topologies;
-    the regime is asymptotic (t -> infinity) under dwell-time-constrained switching.
-  invariants: 'The average of agent states is preserved under the linear consensus dynamics (sum-preserving
-    Laplacian structure). The consensus set A = {(c, c, ..., c) : c in R^m} is invariant once reached.
-    The max-function f_{V,m} or f_{W,m,m} is non-increasing along trajectories when the Lyapunov conditions
-    hold.'
+  objects: n agents with continuous-time states x_i(t) in R^m, a finite set of Lipschitz
+    dynamics functions F indexed by a piecewise right-continuous switching signal
+    sigma(t), and associated directed interconnection graphs G_k for each topology.
+  unknown: A Lyapunov-like certificate (scalar or pairwise max-function) whose Dini
+    derivative is negative outside the consensus set, proving asymptotic convergence
+    of all agent states to a common value.
+  constraints: Switching signal must satisfy dwell-time lower bound tau_D > 0 (and
+    optionally upper bound tau_U). Topology must be uniformly strongly or quasi-strongly
+    connected over bounded windows. Each dynamics function must be Lipschitz in x
+    uniformly in t on a compact set.
+  objective: Prove asymptotic consensus (all agent states converge to the same value)
+    or uniform asymptotic stability of the consensus manifold under switching topologies
+    without convexity assumptions on the dynamics.
+  regime: Continuous-time, finite-agent, finite-dimensional state space with time-varying
+    switching topologies; the regime is asymptotic (t -> infinity) under dwell-time-constrained
+    switching.
+  invariants: 'The average of agent states is preserved under the linear consensus
+    dynamics (sum-preserving Laplacian structure). The consensus set A = {(c, c, ...,
+    c) : c in R^m} is invariant once reached. The max-function f_{V,m} or f_{W,m,m}
+    is non-increasing along trajectories when the Lyapunov conditions hold.'
 failed_attempts:
-- approach: Convexity-based consensus proofs requiring inward-pointing condition relative to the convex
-    hull of neighbor states
+- approach: Convexity-based consensus proofs requiring inward-pointing condition relative
+    to the convex hull of neighbor states
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The convexity condition holds only for linear or convex-type dynamics where the right-hand
-    side is inward-pointing relative to the convex hull of neighbors; it breaks down when the control
-    law involves nonlinear scaling of agent states rather than just pairwise differences, making it impossible
-    to certify consensus in those cases.
+  why_it_failed: The convexity condition holds only for linear or convex-type dynamics
+    where the right-hand side is inward-pointing relative to the convex hull of neighbors;
+    it breaks down when the control law involves nonlinear scaling of agent states
+    rather than just pairwise differences, making it impossible to certify consensus
+    in those cases.
   span: s:008
 - approach: Graph-Laplacian methods restricted to linear agent dynamics
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Much of the earlier work focused on linear dynamics and graph-Laplacian spectral methods,
-    which do not extend to the broad class of nonlinear agent dynamics considered here, leaving a gap
-    in the theoretical toolkit for nonlinear consensus under switching topologies.
+  why_it_failed: Much of the earlier work focused on linear dynamics and graph-Laplacian
+    spectral methods, which do not extend to the broad class of nonlinear agent dynamics
+    considered here, leaving a gap in the theoretical toolkit for nonlinear consensus
+    under switching topologies.
   span: s:007
 operator_interface:
   requires:
   - A finite set of agents with states in a common metric space
   - A switching signal with a positive dwell-time lower bound
-  - Uniform (quasi-)strong connectivity of the interconnection topology over bounded time windows
-  - Each mode's dynamics function is Lipschitz in state uniformly in time on a compact region
+  - Uniform (quasi-)strong connectivity of the interconnection topology over bounded
+    time windows
+  - Each mode's dynamics function is Lipschitz in state uniformly in time on a compact
+    region
   produces:
   - Asymptotic convergence of all agent states to a common value (consensus manifold)
-  - A Lyapunov-type certificate (max-aggregate function) whose Dini derivative is negative outside the
-    consensus set
+  - A Lyapunov-type certificate (max-aggregate function) whose Dini derivative is
+    negative outside the consensus set
   conflicts_with:
   - Topologies that switch faster than the dwell-time lower bound (chattering destabilizes)
   - Topologies that are never connected over any bounded window (no information flow)
-  - Agent dynamics that are not Lipschitz on the relevant compact set (existence/uniqueness fails)
+  - Agent dynamics that are not Lipschitz on the relevant compact set (existence/uniqueness
+    fails)
 operator_card:
   operator_class: fixed_point_or_contraction
-  abstract_form: 'Construct two classes of max-aggregate Lyapunov functions—one over individual agent
-    scalar
+  abstract_form: 'Construct two classes of max-aggregate Lyapunov functions—one over
+    individual agent scalar
 
-    potentials, one over pairwise disagreement functions—whose upper Dini derivatives reduce to
+    potentials, one over pairwise disagreement functions—whose upper Dini derivatives
+    reduce to
 
-    the maximum derivative among the active (max-achieving) agents or pairs, thereby certifying
+    the maximum derivative among the active (max-achieving) agents or pairs, thereby
+    certifying
 
-    contraction toward the consensus manifold under switching interconnection topologies without
+    contraction toward the consensus manifold under switching interconnection topologies
+    without
 
     requiring convexity of the dynamics.
 
     '
-  before_state: 'A collection of n agents with states in R^m, coupled through a directed interconnection
+  before_state: 'A collection of n agents with states in R^m, coupled through a directed
+    interconnection
 
-    topology that switches over time among a finite set of modes, each mode satisfying only
+    topology that switches over time among a finite set of modes, each mode satisfying
+    only
 
-    uniform (quasi-)strong connectivity over bounded windows with a dwell-time lower bound.
+    uniform (quasi-)strong connectivity over bounded windows with a dwell-time lower
+    bound.
 
     '
-  obstacle: 'Prior consensus guarantees relied on a convexity (inward-pointing) condition on the dynamics
+  obstacle: 'Prior consensus guarantees relied on a convexity (inward-pointing) condition
+    on the dynamics
 
-    relative to the convex hull of neighbor states, which fails when the control law involves
+    relative to the convex hull of neighbor states, which fails when the control law
+    involves
 
-    nonlinear scaling of agent states rather than pairwise differences; graph-Laplacian spectral
+    nonlinear scaling of agent states rather than pairwise differences; graph-Laplacian
+    spectral
 
-    methods are restricted to linear dynamics and do not extend to general nonlinear agent
+    methods are restricted to linear dynamics and do not extend to general nonlinear
+    agent
 
     dynamics under switching topologies.
 
     '
-  transformation: '(1) Define a scalar potential V on the state space and form the max-aggregate
+  transformation: '(1) Define a scalar potential V on the state space and form the
+    max-aggregate
 
     f_{V,m}(x) = max_j V(x_j), or a pairwise disagreement function W and form
 
-    f_{W,m,m}(x) = max_{(i,j)} W(x_i, x_j). (2) Compute the upper Dini derivative of the
+    f_{W,m,m}(x) = max_{(i,j)} W(x_i, x_j). (2) Compute the upper Dini derivative
+    of the
 
-    max-aggregate, which equals the maximum of the time-derivatives over the set of agents (or
+    max-aggregate, which equals the maximum of the time-derivatives over the set of
+    agents (or
 
-    pairs) achieving the maximum. (3) Show this derivative is negative whenever the consensus
+    pairs) achieving the maximum. (3) Show this derivative is negative whenever the
+    consensus
 
-    set has not been reached, using the uniform connectivity condition to ensure that every
+    set has not been reached, using the uniform connectivity condition to ensure that
+    every
 
-    agent (or a root-reaching chain) eventually receives information. (4) Conclude via Lyapunov''s
+    agent (or a root-reaching chain) eventually receives information. (4) Conclude
+    via Lyapunov''s
 
-    second method that the max-aggregate decreases to zero, i.e., all agents converge to a common
+    second method that the max-aggregate decreases to zero, i.e., all agents converge
+    to a common
 
     state.
 
     '
-  invariant_exploited: 'The max-function identity: the upper Dini derivative of a pointwise maximum of
-    finitely many
+  invariant_exploited: 'The max-function identity: the upper Dini derivative of a
+    pointwise maximum of finitely many
 
-    differentiable functions equals the maximum of their derivatives restricted to the active
+    differentiable functions equals the maximum of their derivatives restricted to
+    the active
 
-    (max-achieving) index set. This reduces a high-dimensional consensus problem to tracking a
+    (max-achieving) index set. This reduces a high-dimensional consensus problem to
+    tracking a
 
-    single scalar that contracts, regardless of the dimension m of individual agent states.
+    single scalar that contracts, regardless of the dimension m of individual agent
+    states.
 
     '
-  cost_paid: 'Requires a dwell-time lower bound on switching (excluding arbitrarily fast chattering);
+  cost_paid: 'Requires a dwell-time lower bound on switching (excluding arbitrarily
+    fast chattering);
 
     requires uniform connectivity over bounded windows (excluding permanently disconnected
 
-    topologies); requires Lipschitz continuity of each mode''s dynamics on a compact set;
+    topologies); requires Lipschitz continuity of each mode''s dynamics on a compact
+    set;
 
     the first theorem additionally requires compactness of the agent-state domain.
 
@@ -156,16 +191,21 @@ operator_card:
   preconditions:
   - Finite set of agents with states in a common finite-dimensional space
   - Switching signal with positive dwell-time lower bound tau_D > 0
-  - Union interconnection graph is uniformly strongly connected (Theorem 1) or uniformly quasi-strongly
-    connected (Theorem 2) over bounded time windows
-  - Each mode's dynamics function is Lipschitz in state uniformly in time on a compact region
+  - Union interconnection graph is uniformly strongly connected (Theorem 1) or uniformly
+    quasi-strongly connected (Theorem 2) over bounded time windows
+  - Each mode's dynamics function is Lipschitz in state uniformly in time on a compact
+    region
   failure_modes:
-  - Switching faster than the dwell-time lower bound causes chattering and potential destabilization
-  - Topology never connected over any bounded window prevents information propagation to all agents
-  - Non-Lipschitz dynamics on the relevant compact set break existence/uniqueness of solutions
-  - Without compactness of the state domain, the first theorem's strong attractiveness guarantee fails
-  - Under only quasi-strong connectivity, the stronger attractiveness property is lost (only uniform asymptotic
-    stability is guaranteed)
+  - Switching faster than the dwell-time lower bound causes chattering and potential
+    destabilization
+  - Topology never connected over any bounded window prevents information propagation
+    to all agents
+  - Non-Lipschitz dynamics on the relevant compact set break existence/uniqueness
+    of solutions
+  - Without compactness of the state domain, the first theorem's strong attractiveness
+    guarantee fails
+  - Under only quasi-strong connectivity, the stronger attractiveness property is
+    lost (only uniform asymptotic stability is guaranteed)
 sources:
 - id: ARXIV-1311.5220
   title: Convergence Tools for Consensus in Multi-Agent Systems with Switching Topologies
@@ -214,6 +254,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

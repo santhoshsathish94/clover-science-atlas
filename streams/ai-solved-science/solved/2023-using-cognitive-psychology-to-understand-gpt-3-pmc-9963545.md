@@ -12,131 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 127b00719e9d79926468e1dfce3509dc383a8b8a0ed7bda8657c6117ed39f695
-one_sentence_insight: GPT-3, trained only to predict next words, passes many classic cognitive-psychology
-  experiments at or above human level, yet small prompt tweaks and lack of directed exploration expose
-  sharp reasoning limits.
-the_trick: Treat GPT-3 as an experimental participant in carefully designed psychological paradigms—both
-  canonical vignette-based scenarios and procedurally generated task-based experiments—rather than measuring
-  it only by benchmark accuracy scores. This dual approach lets researchers probe not just whether GPT-3
-  gets the right answer but how it arrives at it, revealing cognitive biases, exploration strategies,
-  and causal-reasoning gaps invisible to accuracy-only evaluation.
-counterfactual: Without the cognitive-psychology lens, evaluation remains stuck on benchmark accuracy
-  scores that become meaningless once models exceed human performance on standard datasets. Knowing what
-  a model can do tells you nothing about how it does it, leaving its internal reasoning mechanisms completely
-  opaque.
+one_sentence_insight: GPT-3, trained only to predict next words, passes many classic
+  cognitive-psychology experiments at or above human level, yet small prompt tweaks
+  and lack of directed exploration expose sharp reasoning limits.
+the_trick: Treat GPT-3 as an experimental participant in carefully designed psychological
+  paradigms—both canonical vignette-based scenarios and procedurally generated task-based
+  experiments—rather than measuring it only by benchmark accuracy scores. This dual
+  approach lets researchers probe not just whether GPT-3 gets the right answer but
+  how it arrives at it, revealing cognitive biases, exploration strategies, and causal-reasoning
+  gaps invisible to accuracy-only evaluation.
+counterfactual: Without the cognitive-psychology lens, evaluation remains stuck on
+  benchmark accuracy scores that become meaningless once models exceed human performance
+  on standard datasets. Knowing what a model can do tells you nothing about how it
+  does it, leaving its internal reasoning mechanisms completely opaque.
 enabling_conditions:
-- GPT-3 large enough (175B parameters, hundreds of billions of training words) to engage with canonical
-  psychology paradigms meaningfully
-- Availability of both vignette-based and procedurally generated task-based experimental designs from
-  cognitive psychology
-- Deterministic decoding (temperature 0) enabling reproducible single-shot responses for vignette probes
-- Log-odds ratio and logistic-regression analytical tools from psychology to quantify biases and exploration
-  strategies
-- Procedurally generated stimuli (e.g., 13,000+ gamble problems) to sidestep prompt-sensitivity confounds
-  in task-based experiments
+- GPT-3 large enough (175B parameters, hundreds of billions of training words) to
+  engage with canonical psychology paradigms meaningfully
+- Availability of both vignette-based and procedurally generated task-based experimental
+  designs from cognitive psychology
+- Deterministic decoding (temperature 0) enabling reproducible single-shot responses
+  for vignette probes
+- Log-odds ratio and logistic-regression analytical tools from psychology to quantify
+  biases and exploration strategies
+- Procedurally generated stimuli (e.g., 13,000+ gamble problems) to sidestep prompt-sensitivity
+  confounds in task-based experiments
 problem_structure:
-  objects: Canonical cognitive-psychology paradigms (vignettes like the Linda problem, Wason's card selection,
-    CRT; tasks like multiarmed bandits, two-step decision tasks, causal-reasoning scenarios) and procedurally
-    generated stimulus sets presented as text prompts to a large language model.
-  unknown: The mapping from GPT-3's text-prediction mechanism to its underlying cognitive strategy—whether
-    it uses model-based vs. model-free reinforcement learning, directed vs. random exploration, normative
-    vs. biased causal inference, and which human cognitive biases it replicates.
-  constraints: GPT-3 is accessed only via text prompts (no weight inspection); vignette responses are
-    fragile to minor rewordings; procedurally generated tasks avoid prompt leakage but still depend on
-    prompt format; temperature-0 decoding ensures determinism but does not guarantee robustness.
-  objective: Identify which canonical human cognitive phenomena GPT-3 reproduces, which it fails to reproduce,
-    and what internal mechanisms (exploration type, learning model, causal-graph usage) underlie its behavior
-    across diverse reasoning paradigms.
-  regime: Post-training-evaluation regime where model performance on standard benchmarks already exceeds
-    human level, making accuracy-only metrics uninformative; the analysis operates at the level of qualitative
-    behavioral signatures rather than aggregate scores.
-  invariants: The normative structure of each psychological paradigm (e.g., correct answer to Wason's
-    task, optimal regret in bandit tasks, normative causal-inference rules) remains fixed; the statistical
-    tests (log-odds ratios, logistic regressions, chi-squared) used to detect biases and exploration strategies
-    are invariant across model variants.
+  objects: Canonical cognitive-psychology paradigms (vignettes like the Linda problem,
+    Wason's card selection, CRT; tasks like multiarmed bandits, two-step decision
+    tasks, causal-reasoning scenarios) and procedurally generated stimulus sets presented
+    as text prompts to a large language model.
+  unknown: The mapping from GPT-3's text-prediction mechanism to its underlying cognitive
+    strategy—whether it uses model-based vs. model-free reinforcement learning, directed
+    vs. random exploration, normative vs. biased causal inference, and which human
+    cognitive biases it replicates.
+  constraints: GPT-3 is accessed only via text prompts (no weight inspection); vignette
+    responses are fragile to minor rewordings; procedurally generated tasks avoid
+    prompt leakage but still depend on prompt format; temperature-0 decoding ensures
+    determinism but does not guarantee robustness.
+  objective: Identify which canonical human cognitive phenomena GPT-3 reproduces,
+    which it fails to reproduce, and what internal mechanisms (exploration type, learning
+    model, causal-graph usage) underlie its behavior across diverse reasoning paradigms.
+  regime: Post-training-evaluation regime where model performance on standard benchmarks
+    already exceeds human level, making accuracy-only metrics uninformative; the analysis
+    operates at the level of qualitative behavioral signatures rather than aggregate
+    scores.
+  invariants: The normative structure of each psychological paradigm (e.g., correct
+    answer to Wason's task, optimal regret in bandit tasks, normative causal-inference
+    rules) remains fixed; the statistical tests (log-odds ratios, logistic regressions,
+    chi-squared) used to detect biases and exploration strategies are invariant across
+    model variants.
 failed_attempts:
 - approach: Performance-based benchmark evaluation (accuracy on standard datasets)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: As models surpass human-level scores on most standard tasks, purely performance-based
-    evaluation becomes less meaningful because knowing what a model can do tells you nothing about how
-    it does it, and accuracy scores saturate without revealing internal mechanisms.
+  why_it_failed: As models surpass human-level scores on most standard tasks, purely
+    performance-based evaluation becomes less meaningful because knowing what a model
+    can do tells you nothing about how it does it, and accuracy scores saturate without
+    revealing internal mechanisms.
   span: s:006
 - approach: Vignette-based probing alone (canonical psychology scenarios as text prompts)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: GPT-3 may have encountered identical scenarios in training data, and its responses are
-    extremely fragile to marginally changing the vignette text—simply reordering options or swapping a
-    single word can cause wildly different answers, making results unreliable.
+  why_it_failed: GPT-3 may have encountered identical scenarios in training data,
+    and its responses are extremely fragile to marginally changing the vignette text—simply
+    reordering options or swapping a single word can cause wildly different answers,
+    making results unreliable.
   span: s:007
 operator_interface:
   requires:
   - A black-box sequential predictor whose internal decision process is opaque
-  - A library of canonical diagnostic paradigms with known normative solutions and known human behavioral
-    signatures
-  - Ability to generate procedurally varied stimuli to control for memorization of specific instances
+  - A library of canonical diagnostic paradigms with known normative solutions and
+    known human behavioral signatures
+  - Ability to generate procedurally varied stimuli to control for memorization of
+    specific instances
   produces:
-  - A behavioral fingerprint decomposing the predictor's strategy into distinct cognitive sub-processes
-    (e.g., random vs. directed exploration, model-based vs. model-free control)
-  - Detection of systematic biases that mirror or diverge from known human cognitive biases
-  - Identification of specific failure boundaries invisible to aggregate accuracy metrics
+  - A behavioral fingerprint decomposing the predictor's strategy into distinct cognitive
+    sub-processes (e.g., random vs. directed exploration, model-based vs. model-free
+    control)
+  - Detection of systematic biases that mirror or diverge from known human cognitive
+    biases
+  - Identification of specific failure boundaries invisible to aggregate accuracy
+    metrics
   conflicts_with:
-  - When the predictor has memorized the exact diagnostic stimuli from training data, vignette-based probes
-    become uninformative
-  - When the diagnostic paradigm requires active directed exploration or causal-graph reasoning, the predictor
-    may fail uniformly, yielding no gradient of information
+  - When the predictor has memorized the exact diagnostic stimuli from training data,
+    vignette-based probes become uninformative
+  - When the diagnostic paradigm requires active directed exploration or causal-graph
+    reasoning, the predictor may fail uniformly, yielding no gradient of information
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce an opaque evaluation problem ("does system S exhibit general reasoning?") to
-    a set of pre-existing, well-characterized diagnostic paradigms from a different domain, each with
-    known normative solutions and known behavioral signatures, thereby importing a mature measurement
-    toolkit into an otherwise unmeasurable space.
+  abstract_form: 'Reduce an opaque evaluation problem ("does system S exhibit general
+    reasoning?") to a set of pre-existing, well-characterized diagnostic paradigms
+    from a different domain, each with known normative solutions and known behavioral
+    signatures, thereby importing a mature measurement toolkit into an otherwise unmeasurable
+    space.
 
     '
-  before_state: 'A black-box system whose internal decision process is inaccessible, evaluated only by
-    aggregate accuracy on benchmark datasets. When accuracy saturates above the human ceiling, the evaluation
-    metric loses discriminative power and reveals nothing about the mechanism of performance.
+  before_state: 'A black-box system whose internal decision process is inaccessible,
+    evaluated only by aggregate accuracy on benchmark datasets. When accuracy saturates
+    above the human ceiling, the evaluation metric loses discriminative power and
+    reveals nothing about the mechanism of performance.
 
     '
-  obstacle: 'Aggregate performance metrics become uninformative once a system exceeds the human baseline
-    on standard tasks; knowing *what* a system can do tells nothing about *how* it does it, and the internal
-    mechanism remains opaque.
+  obstacle: 'Aggregate performance metrics become uninformative once a system exceeds
+    the human baseline on standard tasks; knowing *what* a system can do tells nothing
+    about *how* it does it, and the internal mechanism remains opaque.
 
     '
-  transformation: 'Map each evaluation question onto a canonical diagnostic paradigm from an external
-    domain (cognitive psychology), where normative solutions, known human biases, and established experimental
-    controls (vignette vs. procedurally generated stimuli) already exist. Run the system through these
-    paradigms and apply the domain''s analytical tools (log-odds ratios, logistic regressions, model-based
+  transformation: 'Map each evaluation question onto a canonical diagnostic paradigm
+    from an external domain (cognitive psychology), where normative solutions, known
+    human biases, and established experimental controls (vignette vs. procedurally
+    generated stimuli) already exist. Run the system through these paradigms and apply
+    the domain''s analytical tools (log-odds ratios, logistic regressions, model-based
     vs. model-free decomposition) to decompose behavior into sub-processes.
 
     '
-  invariant_exploited: 'The invariance of cognitive architecture signatures across substrates: if a system''s
-    behavior can be decomposed into the same latent sub-processes (e.g., random vs. directed exploration,
-    model-based vs. model-free control) that the external domain''s analytical framework was designed
-    to detect, then that framework''s measurement apparatus transfers directly.
+  invariant_exploited: 'The invariance of cognitive architecture signatures across
+    substrates: if a system''s behavior can be decomposed into the same latent sub-processes
+    (e.g., random vs. directed exploration, model-based vs. model-free control) that
+    the external domain''s analytical framework was designed to detect, then that
+    framework''s measurement apparatus transfers directly.
 
     '
-  cost_paid: 'Vignette-based probes are fragile to surface-form perturbations (option reordering, synonym
-    substitution) because the system may have memorized exact training instances; procedurally generated
-    stimuli mitigate this but require paradigm-specific engineering effort. The approach also requires
-    domain expertise to select and adapt appropriate diagnostic paradigms, and results are interpretive
-    rather than constitutive—they reveal behavioral signatures but not internal weights or circuits.
+  cost_paid: 'Vignette-based probes are fragile to surface-form perturbations (option
+    reordering, synonym substitution) because the system may have memorized exact
+    training instances; procedurally generated stimuli mitigate this but require paradigm-specific
+    engineering effort. The approach also requires domain expertise to select and
+    adapt appropriate diagnostic paradigms, and results are interpretive rather than
+    constitutive—they reveal behavioral signatures but not internal weights or circuits.
 
     '
   preconditions:
-  - A library of diagnostic paradigms with known normative solutions and characterized human behavioral
-    signatures exists in an external domain
-  - The system under test can be prompted or conditioned to produce responses on these paradigms
+  - A library of diagnostic paradigms with known normative solutions and characterized
+    human behavioral signatures exists in an external domain
+  - The system under test can be prompted or conditioned to produce responses on these
+    paradigms
   - Stimuli can be procedurally varied to control for memorization of specific instances
   failure_modes:
-  - The system has memorized the exact diagnostic stimuli, making vignette probes uninformative and requiring
-    procedurally generated alternatives
-  - The system fails uniformly on a paradigm (e.g., lacks directed exploration entirely), yielding a flat
-    signal with no gradient to decompose
-  - The system's failure mode is sensitive to surface-form perturbations (option order, phrasing), conflating
-    genuine cognitive limitations with prompt fragility
-  - The external domain's analytical framework assumes agency or goal-directedness that the system does
-    not possess, leading to over-interpretation of behavioral signatures
+  - The system has memorized the exact diagnostic stimuli, making vignette probes
+    uninformative and requiring procedurally generated alternatives
+  - The system fails uniformly on a paradigm (e.g., lacks directed exploration entirely),
+    yielding a flat signal with no gradient to decompose
+  - The system's failure mode is sensitive to surface-form perturbations (option order,
+    phrasing), conflating genuine cognitive limitations with prompt fragility
+  - The external domain's analytical framework assumes agency or goal-directedness
+    that the system does not possess, leading to over-interpretation of behavioral
+    signatures
 sources:
 - id: PMC-9963545
   title: Using cognitive psychology to understand GPT-3
@@ -182,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

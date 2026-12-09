@@ -12,143 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: baa96ba57677b9e9b99435ef42138ad7d6097a24177a75c17a99e3eec54d45fe
-one_sentence_insight: Fiji bridges the gap between algorithm developers and biologists by abstracting
-  image dimensionality and data type away from algorithm logic, enabling a single implementation to work
-  across all imaging modalities.
-the_trick: ImgLib decouples algorithm logic from image dimensionality, data type, and storage strategy,
-  so a single implementation of an algorithm like DoG or MSER operates identically on 1D curves, 2D slices,
-  or 3D volumes without code modification. Combined with curated plugin distribution and multi-language
-  scripting, this lets biologists deploy state-of-the-art computer vision algorithms without becoming
-  software engineers.
-counterfactual: Without the ImgLib abstraction layer, each algorithm would require separate implementations
-  per dimensionality and data type, multiplying development cost and fragmenting the plugin ecosystem.
-  Computer scientists would still face an unattractive architecture for contributing, leaving the infrastructure
-  gap between algorithm discovery and biologist deployment unresolved.
+one_sentence_insight: Fiji bridges the gap between algorithm developers and biologists
+  by abstracting image dimensionality and data type away from algorithm logic, enabling
+  a single implementation to work across all imaging modalities.
+the_trick: ImgLib decouples algorithm logic from image dimensionality, data type,
+  and storage strategy, so a single implementation of an algorithm like DoG or MSER
+  operates identically on 1D curves, 2D slices, or 3D volumes without code modification.
+  Combined with curated plugin distribution and multi-language scripting, this lets
+  biologists deploy state-of-the-art computer vision algorithms without becoming software
+  engineers.
+counterfactual: Without the ImgLib abstraction layer, each algorithm would require
+  separate implementations per dimensionality and data type, multiplying development
+  cost and fragmenting the plugin ecosystem. Computer scientists would still face
+  an unattractive architecture for contributing, leaving the infrastructure gap between
+  algorithm discovery and biologist deployment unresolved.
 enabling_conditions:
-- ImgLib provides type-, dimension-, and storage-independent image representation enabling generic high-performance
-  algorithms
-- Multi-language scripting (Jython, Clojure, JavaScript, JRuby, Beanshell) lowers the programming barrier
-  for biologists
-- Fiji Updater delivers curated, community-reviewed plugins instantaneously to thousands of users worldwide
-- Full backward compatibility with existing ImageJ plugins and macros preserves the user base during transition
-- Cross-plugin integration via shared global optimizers allows different registration methods to interoperate
+- ImgLib provides type-, dimension-, and storage-independent image representation
+  enabling generic high-performance algorithms
+- Multi-language scripting (Jython, Clojure, JavaScript, JRuby, Beanshell) lowers
+  the programming barrier for biologists
+- Fiji Updater delivers curated, community-reviewed plugins instantaneously to thousands
+  of users worldwide
+- Full backward compatibility with existing ImageJ plugins and macros preserves the
+  user base during transition
+- Cross-plugin integration via shared global optimizers allows different registration
+  methods to interoperate
 problem_structure:
-  objects: Multi-dimensional biological image data (1D curves, 2D slices, 3D volumes, 4D time-series)
-    of varying bit depths (8-bit, 16-bit) and storage strategies (memory, paged to disc, distributed),
-    plus image processing algorithms expressed as mathematical operators on these data.
-  unknown: The mapping from raw biological image data to extracted biological information—blob locations,
-    cell identities, registration transforms, and structural annotations—delivered through a unified,
-    dimension-agnostic algorithmic pipeline.
-  constraints: Algorithms must operate identically regardless of image dimensionality, data type, or storage
-    backend; the platform must remain accessible to biologists without deep programming expertise; plugin
-    proliferation must be controlled through curation; and the system must handle terabyte-scale datasets
-    on standard hardware.
-  objective: Maximize the rate at which novel computer vision algorithms reach end-user biologists by
-    minimizing the engineering overhead of algorithm deployment, while maintaining algorithmic transparency
-    and open-source accessibility.
-  regime: High-throughput, multi-dimensional biological imaging at scale—ranging from single-cell confocal
-    stacks to terabyte-scale serial-section transmission electron microscopy mosaics—on commodity hardware
-    with standard Java runtime.
-  invariants: Algorithm correctness is invariant to image dimensionality, data type, and storage strategy;
-    the curated plugin set maintains backward compatibility with legacy ImageJ macros; blob detection
-    via DoG preserves the algebraic identity that intensity maxima correspond to bright blobs regardless
-    of input dimension.
+  objects: Multi-dimensional biological image data (1D curves, 2D slices, 3D volumes,
+    4D time-series) of varying bit depths (8-bit, 16-bit) and storage strategies (memory,
+    paged to disc, distributed), plus image processing algorithms expressed as mathematical
+    operators on these data.
+  unknown: The mapping from raw biological image data to extracted biological information—blob
+    locations, cell identities, registration transforms, and structural annotations—delivered
+    through a unified, dimension-agnostic algorithmic pipeline.
+  constraints: Algorithms must operate identically regardless of image dimensionality,
+    data type, or storage backend; the platform must remain accessible to biologists
+    without deep programming expertise; plugin proliferation must be controlled through
+    curation; and the system must handle terabyte-scale datasets on standard hardware.
+  objective: Maximize the rate at which novel computer vision algorithms reach end-user
+    biologists by minimizing the engineering overhead of algorithm deployment, while
+    maintaining algorithmic transparency and open-source accessibility.
+  regime: High-throughput, multi-dimensional biological imaging at scale—ranging from
+    single-cell confocal stacks to terabyte-scale serial-section transmission electron
+    microscopy mosaics—on commodity hardware with standard Java runtime.
+  invariants: Algorithm correctness is invariant to image dimensionality, data type,
+    and storage strategy; the curated plugin set maintains backward compatibility
+    with legacy ImageJ macros; blob detection via DoG preserves the algebraic identity
+    that intensity maxima correspond to bright blobs regardless of input dimension.
 failed_attempts:
-- approach: ImageJ's original architecture developed by biologists for biologists without modern software
-    engineering practices
+- approach: ImageJ's original architecture developed by biologists for biologists
+    without modern software engineering practices
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: ImageJ's architecture did not follow modern software engineering principles such as version
-    control, third-party library inclusion, or automated compilation, making it unattractive for computer
-    scientists who wanted to deliver new algorithmic solutions to biologists.
+  why_it_failed: ImageJ's architecture did not follow modern software engineering
+    principles such as version control, third-party library inclusion, or automated
+    compilation, making it unattractive for computer scientists who wanted to deliver
+    new algorithmic solutions to biologists.
   span: s:004
-- approach: Commercial platforms (Imaris, Volocity, Amira) that hid algorithmic details from users
+- approach: Commercial platforms (Imaris, Volocity, Amira) that hid algorithmic details
+    from users
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Commercial tools concealed algorithmic internals, making them unsuitable for frontier
-    research where researchers needed to understand and modify the processing pipeline to answer novel
-    biological questions.
+  why_it_failed: Commercial tools concealed algorithmic internals, making them unsuitable
+    for frontier research where researchers needed to understand and modify the processing
+    pipeline to answer novel biological questions.
   span: s:004
-- approach: Uncurated plugin proliferation in ImageJ with redundant and overlapping plugins
+- approach: Uncurated plugin proliferation in ImageJ with redundant and overlapping
+    plugins
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The overproliferation and redundancy of plugins made it difficult for biologists to identify
-    which solutions were suitable for a particular biological problem, creating a selection bottleneck
-    despite abundant algorithmic options.
+  why_it_failed: The overproliferation and redundancy of plugins made it difficult
+    for biologists to identify which solutions were suitable for a particular biological
+    problem, creating a selection bottleneck despite abundant algorithmic options.
   span: s:008
-- approach: Direct transfer of computer vision algorithms designed for natural images without adaptation
-    for biological data characteristics
+- approach: Direct transfer of computer vision algorithms designed for natural images
+    without adaptation for biological data characteristics
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Algorithms developed for natural images required adaptation for biological data, and
-    the mathematical formulations needed to be transferred into environments accessible to biologists
-    who lacked deep programming expertise, leaving a persistent infrastructure gap between algorithm discovery
-    and practical deployment.
+  why_it_failed: Algorithms developed for natural images required adaptation for biological
+    data, and the mathematical formulations needed to be transferred into environments
+    accessible to biologists who lacked deep programming expertise, leaving a persistent
+    infrastructure gap between algorithm discovery and practical deployment.
   span: s:003
 operator_interface:
   requires:
-  - A heterogeneous ecosystem of algorithm implementations targeting a common user base
-  - A legacy platform with a large user base but outdated software engineering infrastructure (no version
-    control, no curated distribution)
-  - Multiple data dimensionalities, types, and storage backends that algorithms must handle uniformly
+  - A heterogeneous ecosystem of algorithm implementations targeting a common user
+    base
+  - A legacy platform with a large user base but outdated software engineering infrastructure
+    (no version control, no curated distribution)
+  - Multiple data dimensionalities, types, and storage backends that algorithms must
+    handle uniformly
   produces:
-  - A unified platform where a single algorithm implementation operates across all dimensionalities, data
-    types, and storage strategies without modification
-  - A curated, version-controlled distribution channel that delivers reviewed algorithmic components to
-    end users automatically
+  - A unified platform where a single algorithm implementation operates across all
+    dimensionalities, data types, and storage strategies without modification
+  - A curated, version-controlled distribution channel that delivers reviewed algorithmic
+    components to end users automatically
   conflicts_with:
-  - Domains requiring raw computational throughput exceeding what a generic abstraction layer can deliver
-    (specialized C/C++ implementations outperform generic ones)
-  - Domains where algorithmic transparency is not required and opaque commercial pipelines suffice
+  - Domains requiring raw computational throughput exceeding what a generic abstraction
+    layer can deliver (specialized C/C++ implementations outperform generic ones)
+  - Domains where algorithmic transparency is not required and opaque commercial pipelines
+    suffice
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a fragmented ecosystem of N×M algorithm×platform combinations to N algorithm
-    implementations behind a unified abstraction layer that is dimension-, type-, and storage-agnostic,
-    then distribute them through a curated, version-controlled channel to a shared user base.
+  abstract_form: 'Reduce a fragmented ecosystem of N×M algorithm×platform combinations
+    to N algorithm implementations behind a unified abstraction layer that is dimension-,
+    type-, and storage-agnostic, then distribute them through a curated, version-controlled
+    channel to a shared user base.
 
     '
-  before_state: 'A mature platform with a large user base but outdated software engineering practices
-    (no version control, no automated compilation, no curated distribution), creating a disconnect between
-    algorithm developers and end users; algorithms must be reimplemented for each combination of dimensionality,
-    data type, and storage strategy.
+  before_state: 'A mature platform with a large user base but outdated software engineering
+    practices (no version control, no automated compilation, no curated distribution),
+    creating a disconnect between algorithm developers and end users; algorithms must
+    be reimplemented for each combination of dimensionality, data type, and storage
+    strategy.
 
     '
-  obstacle: 'The infrastructure gap between algorithm discovery and practical deployment: developers of
-    modern algorithms are deterred by the legacy platform''s architecture, while end users cannot access
-    frontier algorithms because the distribution and abstraction layers are missing, causing redundant
-    plugin proliferation and unmanageable complexity.
+  obstacle: 'The infrastructure gap between algorithm discovery and practical deployment:
+    developers of modern algorithms are deterred by the legacy platform''s architecture,
+    while end users cannot access frontier algorithms because the distribution and
+    abstraction layers are missing, causing redundant plugin proliferation and unmanageable
+    complexity.
 
     '
-  transformation: '(1) Introduce a generic abstraction library that decouples algorithm logic from dimensionality,
-    data type, and storage backend, enabling a single implementation to operate on any input configuration.
-    (2) Replace ad-hoc plugin distribution with a curated, categorized, version-controlled update system
-    that delivers reviewed components to all users. (3) Add multi-language scripting interfaces that lower
+  transformation: '(1) Introduce a generic abstraction library that decouples algorithm
+    logic from dimensionality, data type, and storage backend, enabling a single implementation
+    to operate on any input configuration. (2) Replace ad-hoc plugin distribution
+    with a curated, categorized, version-controlled update system that delivers reviewed
+    components to all users. (3) Add multi-language scripting interfaces that lower
     the programming barrier for end users to compose algorithmic pipelines.
 
     '
-  invariant_exploited: 'The algebraic structure of image processing operators (e.g., convolution, blob
-    detection) is invariant under changes in dimensionality, bit-depth, and storage strategy; the same
-    mathematical operation applies identically regardless of these implementation details, so a single
-    generic implementation suffices.
+  invariant_exploited: 'The algebraic structure of image processing operators (e.g.,
+    convolution, blob detection) is invariant under changes in dimensionality, bit-depth,
+    and storage strategy; the same mathematical operation applies identically regardless
+    of these implementation details, so a single generic implementation suffices.
 
     '
-  cost_paid: 'Generic abstraction incurs a performance penalty relative to specialized implementations
-    (Java generic code vs. hand-tuned C/C++); the platform trades raw computational speed for usability,
-    flexibility, and ecosystem coherence.
+  cost_paid: 'Generic abstraction incurs a performance penalty relative to specialized
+    implementations (Java generic code vs. hand-tuned C/C++); the platform trades
+    raw computational speed for usability, flexibility, and ecosystem coherence.
 
     '
   preconditions:
-  - A legacy platform with an existing large user base that can be preserved through backward compatibility
-  - A sufficiently heterogeneous set of data dimensionalities, types, and storage backends to justify
-    the abstraction overhead
+  - A legacy platform with an existing large user base that can be preserved through
+    backward compatibility
+  - A sufficiently heterogeneous set of data dimensionalities, types, and storage
+    backends to justify the abstraction overhead
   - An active community willing to curate and review algorithmic contributions
   failure_modes:
-  - When raw throughput is paramount, specialized low-level implementations outperform the generic abstraction
-    layer
-  - When the algorithm ecosystem is too small or homogeneous, the curation and abstraction overhead exceeds
-    the benefit
-  - When the legacy platform's API is too deeply coupled to its internals, the abstraction layer cannot
-    be introduced without breaking backward compatibility
+  - When raw throughput is paramount, specialized low-level implementations outperform
+    the generic abstraction layer
+  - When the algorithm ecosystem is too small or homogeneous, the curation and abstraction
+    overhead exceeds the benefit
+  - When the legacy platform's API is too deeply coupled to its internals, the abstraction
+    layer cannot be introduced without breaking backward compatibility
 sources:
 - id: PMC-3855844
   title: 'Fiji: an open-source platform for biological-image analysis'
@@ -192,6 +209,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 4
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

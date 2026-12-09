@@ -12,142 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 9f306e6aca4f340552f42b8bdf08f46b879e9a0e069cd18a1d2f391ca7501956
-one_sentence_insight: Feeding thermoplastic filament and continuous fibers separately into a heated nozzle
-  for in-nozzle impregnation enables 3D printing of high-strength continuous-fiber composites without
-  pre-impregnated filament or molds.
-the_trick: The molten resin inside the nozzle is pushed out from the solid resin section because the filament
-  diameter (1.85 mm) exceeds the nozzle diameter (1.4 mm), generating pressure that drives molten resin
-  into the fiber bundles. Fibers are automatically supplied by the movement of the resin filament, eliminating
-  the need for any additional fiber-feeding device. Preheating the fibers with a nichrome wire before
-  they enter the nozzle further enhances permeation and reduces resin viscosity.
-counterfactual: Without in-nozzle impregnation, the resin-fiber combination would be predetermined at
-  the filament stage, making it impossible to swap resins or reinforcing fibers for the same printer.
-  Composites reinforced with short fibers or particles mixed into filaments would remain mechanically
-  inferior to continuous-fiber composites, capping achievable stiffness and strength far below structural-grade
-  targets.
+one_sentence_insight: Feeding thermoplastic filament and continuous fibers separately
+  into a heated nozzle for in-nozzle impregnation enables 3D printing of high-strength
+  continuous-fiber composites without pre-impregnated filament or molds.
+the_trick: The molten resin inside the nozzle is pushed out from the solid resin section
+  because the filament diameter (1.85 mm) exceeds the nozzle diameter (1.4 mm), generating
+  pressure that drives molten resin into the fiber bundles. Fibers are automatically
+  supplied by the movement of the resin filament, eliminating the need for any additional
+  fiber-feeding device. Preheating the fibers with a nichrome wire before they enter
+  the nozzle further enhances permeation and reduces resin viscosity.
+counterfactual: Without in-nozzle impregnation, the resin-fiber combination would
+  be predetermined at the filament stage, making it impossible to swap resins or reinforcing
+  fibers for the same printer. Composites reinforced with short fibers or particles
+  mixed into filaments would remain mechanically inferior to continuous-fiber composites,
+  capping achievable stiffness and strength far below structural-grade targets.
 enabling_conditions:
-- Filament diameter (1.85 mm) must exceed nozzle diameter (1.4 mm) to generate impregnation pressure from
-  the solid-to-molten resin transition.
-- Reinforcing fibers must be preheated (nichrome wire) before entering the nozzle to lower resin viscosity
-  and enhance bundle permeation.
-- Fiber feeding speed (100 mm/min) must differ from nozzle head speed (60 mm/min) to prevent fiber stacking
-  inside the nozzle.
-- A heated build table (80 °C) is required to maintain adhesion and layer bonding during deposition.
+- Filament diameter (1.85 mm) must exceed nozzle diameter (1.4 mm) to generate impregnation
+  pressure from the solid-to-molten resin transition.
+- Reinforcing fibers must be preheated (nichrome wire) before entering the nozzle
+  to lower resin viscosity and enhance bundle permeation.
+- Fiber feeding speed (100 mm/min) must differ from nozzle head speed (60 mm/min)
+  to prevent fiber stacking inside the nozzle.
+- A heated build table (80 °C) is required to maintain adhesion and layer bonding
+  during deposition.
 problem_structure:
-  objects: Thermoplastic resin filament (PLA), continuous reinforcing fiber tow (carbon fiber or twisted
-    jute yarn), heated nozzle with solid-to-molten resin transition zone, and a layered deposition substrate.
-  unknown: The achievable tensile modulus and tensile strength of the printed continuous-fiber composite
-    relative to neat thermoplastic, as a function of fiber volume fraction, impregnation quality, and
-    interfacial adhesion.
-  constraints: Fibers must remain continuous (not chopped) through the nozzle; resin must fully permeate
-    fiber bundles before extrusion; fiber volume fraction is limited by nozzle geometry and feeding dynamics;
-    interfacial adhesion between fiber and matrix is governed by surface chemistry and wetting.
-  objective: Maximize tensile modulus and strength of 3D-printed continuous-fiber thermoplastic composites
-    while maintaining mold-free, direct digital fabrication with flexible material selection.
-  regime: Single-pass extrusion at low printing speeds (60–100 mm/min), low fiber volume fractions (~6–7%),
-    and temperatures near the thermoplastic melting point—well below autoclave-cure conditions used in
-    conventional composite manufacturing.
-  invariants: Fiber continuity is preserved through the nozzle; the resin-fiber mass ratio is controlled
-    by independent feed rates; the pressure-driven impregnation mechanism depends solely on the geometric
-    mismatch between filament and nozzle diameters.
+  objects: Thermoplastic resin filament (PLA), continuous reinforcing fiber tow (carbon
+    fiber or twisted jute yarn), heated nozzle with solid-to-molten resin transition
+    zone, and a layered deposition substrate.
+  unknown: The achievable tensile modulus and tensile strength of the printed continuous-fiber
+    composite relative to neat thermoplastic, as a function of fiber volume fraction,
+    impregnation quality, and interfacial adhesion.
+  constraints: Fibers must remain continuous (not chopped) through the nozzle; resin
+    must fully permeate fiber bundles before extrusion; fiber volume fraction is limited
+    by nozzle geometry and feeding dynamics; interfacial adhesion between fiber and
+    matrix is governed by surface chemistry and wetting.
+  objective: Maximize tensile modulus and strength of 3D-printed continuous-fiber
+    thermoplastic composites while maintaining mold-free, direct digital fabrication
+    with flexible material selection.
+  regime: Single-pass extrusion at low printing speeds (60–100 mm/min), low fiber
+    volume fractions (~6–7%), and temperatures near the thermoplastic melting point—well
+    below autoclave-cure conditions used in conventional composite manufacturing.
+  invariants: Fiber continuity is preserved through the nozzle; the resin-fiber mass
+    ratio is controlled by independent feed rates; the pressure-driven impregnation
+    mechanism depends solely on the geometric mismatch between filament and nozzle
+    diameters.
 failed_attempts:
-- approach: Short-fiber or chopped-fiber composites mixed into thermoplastic filaments before printing
+- approach: Short-fiber or chopped-fiber composites mixed into thermoplastic filaments
+    before printing
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Composites reinforced with short fibers, chopped carbon fibers, or nanoparticles mixed
-    into filaments showed poor mechanical properties compared to conventionally manufactured continuous-fiber
-    composites, because discontinuous fibers cannot transfer load as effectively along the print path.
+  why_it_failed: Composites reinforced with short fibers, chopped carbon fibers, or
+    nanoparticles mixed into filaments showed poor mechanical properties compared
+    to conventionally manufactured continuous-fiber composites, because discontinuous
+    fibers cannot transfer load as effectively along the print path.
   span: s:005
 - approach: Pre-impregnated carbon-fiber filament loaded into a standard FDM printer
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The resin-fiber combination was predetermined at the filament stage, making it impossible
-    to select any other resin or reinforcing fibers for the same printer, eliminating material flexibility.
+  why_it_failed: The resin-fiber combination was predetermined at the filament stage,
+    making it impossible to select any other resin or reinforcing fibers for the same
+    printer, eliminating material flexibility.
   span: s:006
 - approach: Conventional composite fabrication using autoclaves and rigid molds
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Conventional methods required expensive facilities such as autoclaves and complex rigid
-    molds, which hindered wide application and prevented the mold-free, direct digital fabrication needed
-    for next-generation composite manufacturing.
+  why_it_failed: Conventional methods required expensive facilities such as autoclaves
+    and complex rigid molds, which hindered wide application and prevented the mold-free,
+    direct digital fabrication needed for next-generation composite manufacturing.
   span: s:004
 operator_interface:
   requires:
-  - A continuous reinforcing element (fiber tow or yarn) with bundle-level permeability to a molten matrix
-    phase
-  - A thermoplastic matrix whose melt viscosity can be reduced below a threshold permitting bundle infiltration
-    under moderate pressure
-  - A geometric constraint where feedstock diameter exceeds orifice diameter, generating back-pressure
-    at the melt front
-  - Independent supply paths for matrix and reinforcement upstream of a shared heated zone
+  - A continuous reinforcing element (fiber tow or yarn) with bundle-level permeability
+    to a molten matrix phase
+  - A thermoplastic matrix whose melt viscosity can be reduced below a threshold permitting
+    bundle infiltration under moderate pressure
+  - A geometric constraint where feedstock diameter exceeds orifice diameter, generating
+    back-pressure at the melt front
+  - Independent supply paths for matrix and reinforcement upstream of a shared heated
+    zone
   produces:
-  - A continuous composite filament with in-situ matrix impregnation of reinforcement bundles, deposited
-    layer-by-layer without pre-impregnated feedstock
+  - A continuous composite filament with in-situ matrix impregnation of reinforcement
+    bundles, deposited layer-by-layer without pre-impregnated feedstock
   - Decoupled selection of matrix and reinforcement materials at the point of fabrication
   conflicts_with:
-  - Reinforcement elements with zero bundle permeability (e.g., solid monolithic rods) that cannot admit
-    matrix infiltration
-  - Matrix viscosities too high at the operating temperature for pressure-driven infiltration through
-    tight fiber bundles
+  - Reinforcement elements with zero bundle permeability (e.g., solid monolithic rods)
+    that cannot admit matrix infiltration
+  - Matrix viscosities too high at the operating temperature for pressure-driven infiltration
+    through tight fiber bundles
   - Feedstock geometries where feed diameter ≤ orifice diameter, eliminating the pressure-differential
     mechanism
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: pressure_differential_in_situ_composite_formation
-  abstract_form: 'Two distinct material streams are independently fed into a shared confined orifice where
-    a geometric diameter mismatch (feed > orifice) generates a pressure differential that drives one molten
-    phase into the interstitial and capillary spaces of the other continuous phase, producing a composite
-    at the point of deposition rather than at the feedstock stage.
+  abstract_form: 'Two distinct material streams are independently fed into a shared
+    confined orifice where a geometric diameter mismatch (feed > orifice) generates
+    a pressure differential that drives one molten phase into the interstitial and
+    capillary spaces of the other continuous phase, producing a composite at the point
+    of deposition rather than at the feedstock stage.
 
     '
-  before_state: 'Two separate material streams (a thermoplastic matrix and a continuous reinforcing element)
-    exist as independent feedstocks with no pre-existing material interface between them; any composite
-    formation would require a separate upstream impregnation step or pre-impregnated feedstock.
+  before_state: 'Two separate material streams (a thermoplastic matrix and a continuous
+    reinforcing element) exist as independent feedstocks with no pre-existing material
+    interface between them; any composite formation would require a separate upstream
+    impregnation step or pre-impregnated feedstock.
 
     '
-  obstacle: 'Pre-impregnated feedstock locks the matrix–reinforcement pairing at manufacturing time, preventing
-    on-demand material selection; alternatively, short-fiber or particle additives mixed into the matrix
-    yield composites whose mechanical properties are fundamentally capped below the continuous-fiber limit.
+  obstacle: 'Pre-impregnated feedstock locks the matrix–reinforcement pairing at manufacturing
+    time, preventing on-demand material selection; alternatively, short-fiber or particle
+    additives mixed into the matrix yield composites whose mechanical properties are
+    fundamentally capped below the continuous-fiber limit.
 
     '
-  transformation: 'The feedstock diameter is made larger than the orifice diameter so that the molten
-    matrix is compressed against a solid upstream plug, generating hydrostatic pressure at the melt front.
-    This pressure, combined with upstream preheating of the reinforcement to reduce local viscosity and
-    enhance bundle permeation, forces the molten matrix into the capillary spaces between and within the
-    reinforcement bundles inside the confined orifice. The reinforcement is passively drawn forward by
-    friction with the moving matrix, eliminating the need for an independent feed mechanism.
+  transformation: 'The feedstock diameter is made larger than the orifice diameter
+    so that the molten matrix is compressed against a solid upstream plug, generating
+    hydrostatic pressure at the melt front. This pressure, combined with upstream
+    preheating of the reinforcement to reduce local viscosity and enhance bundle permeation,
+    forces the molten matrix into the capillary spaces between and within the reinforcement
+    bundles inside the confined orifice. The reinforcement is passively drawn forward
+    by friction with the moving matrix, eliminating the need for an independent feed
+    mechanism.
 
     '
-  invariant_exploited: 'The geometric constraint (feed diameter > orifice diameter) guarantees a non-zero
-    pressure differential at the solid–melt interface, converting mechanical feed force into hydrostatic
-    impregnation pressure without any external pump or auxiliary actuator.
+  invariant_exploited: 'The geometric constraint (feed diameter > orifice diameter)
+    guarantees a non-zero pressure differential at the solid–melt interface, converting
+    mechanical feed force into hydrostatic impregnation pressure without any external
+    pump or auxiliary actuator.
 
     '
-  cost_paid: 'Low fiber volume fraction (~6.6% for carbon fiber) due to limited residence time and pressure
-    in the nozzle; insufficient interfacial adhesion between matrix and reinforcement (evidenced by fiber
-    pullout), requiring downstream surface treatment; void formation between deposited filaments inherent
-    to layer-by-layer extrusion; reduced strain-to-failure compared to neat matrix due to brittle reinforcement.
+  cost_paid: 'Low fiber volume fraction (~6.6% for carbon fiber) due to limited residence
+    time and pressure in the nozzle; insufficient interfacial adhesion between matrix
+    and reinforcement (evidenced by fiber pullout), requiring downstream surface treatment;
+    void formation between deposited filaments inherent to layer-by-layer extrusion;
+    reduced strain-to-failure compared to neat matrix due to brittle reinforcement.
 
     '
   preconditions:
   - Feedstock diameter must exceed orifice diameter to generate the pressure differential
-  - Reinforcement must be continuous (tow or yarn) with inter-bundle capillary pathways accessible to
-    the molten matrix
-  - Matrix melt viscosity at operating temperature must be low enough for pressure-driven infiltration
-    within the nozzle residence time
-  - Feed speed of matrix must exceed orifice-exit speed to maintain tension and prevent reinforcement
-    buckling or stacking inside the orifice
-  - Reinforcement preheating must be sufficient to reduce thermal shock and local viscosity spike at the
-    matrix–reinforcement interface
+  - Reinforcement must be continuous (tow or yarn) with inter-bundle capillary pathways
+    accessible to the molten matrix
+  - Matrix melt viscosity at operating temperature must be low enough for pressure-driven
+    infiltration within the nozzle residence time
+  - Feed speed of matrix must exceed orifice-exit speed to maintain tension and prevent
+    reinforcement buckling or stacking inside the orifice
+  - Reinforcement preheating must be sufficient to reduce thermal shock and local
+    viscosity spike at the matrix–reinforcement interface
   failure_modes:
-  - If feed diameter ≤ orifice diameter, no pressure differential develops and impregnation fails
-  - If reinforcement has no inter-bundle permeability (monolithic rod), capillary infiltration cannot
-    occur regardless of pressure
-  - If matrix viscosity is too high at operating temperature, infiltration is incomplete and dry fiber
-    regions persist
-  - If feed-speed ratio is poorly tuned, reinforcement stacks or buckles inside the nozzle, causing clogging
-  - Without tension on the reinforcement supply, non-uniform fiber configuration creates weak points in
-    the deposited composite
+  - If feed diameter ≤ orifice diameter, no pressure differential develops and impregnation
+    fails
+  - If reinforcement has no inter-bundle permeability (monolithic rod), capillary
+    infiltration cannot occur regardless of pressure
+  - If matrix viscosity is too high at operating temperature, infiltration is incomplete
+    and dry fiber regions persist
+  - If feed-speed ratio is poorly tuned, reinforcement stacks or buckles inside the
+    nozzle, causing clogging
+  - Without tension on the reinforcement supply, non-uniform fiber configuration creates
+    weak points in the deposited composite
 sources:
 - id: PMC-4786850
   title: Three-dimensional printing of continuous-fiber composites by in-nozzle impregnation
@@ -192,6 +211,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,134 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ca55b5e5a20a5f910c2413620ccdab61af4eead7e74db5d8b6b1dc2e63275ac4
-one_sentence_insight: Surrogate-based analysis and optimization replaces expensive high-fidelity simulations
-  with fast data-driven approximations built from a small set of carefully chosen sample points.
-the_trick: Construct a surrogate model (Kriging, RBF, or polynomial regression) from a limited Design
-  of Experiments, validate its generalization error via cross-validation, and then use the cheap surrogate
-  for global optimization and sensitivity analysis instead of the original expensive model. Multiple surrogate
-  averaging via weighted combination further reduces prediction variance relative to any single surrogate.
-counterfactual: Without surrogates, every candidate design point requires a full high-fidelity simulation,
-  which is typically time consuming and computationally expensive, rendering global optimization and sensitivity
-  analysis infeasible for complex aerospace systems. Without validated generalization error estimates,
-  practitioners cannot reliably assess whether the approximation holds away from sampled points.
+one_sentence_insight: Surrogate-based analysis and optimization replaces expensive
+  high-fidelity simulations with fast data-driven approximations built from a small
+  set of carefully chosen sample points.
+the_trick: Construct a surrogate model (Kriging, RBF, or polynomial regression) from
+  a limited Design of Experiments, validate its generalization error via cross-validation,
+  and then use the cheap surrogate for global optimization and sensitivity analysis
+  instead of the original expensive model. Multiple surrogate averaging via weighted
+  combination further reduces prediction variance relative to any single surrogate.
+counterfactual: Without surrogates, every candidate design point requires a full high-fidelity
+  simulation, which is typically time consuming and computationally expensive, rendering
+  global optimization and sensitivity analysis infeasible for complex aerospace systems.
+  Without validated generalization error estimates, practitioners cannot reliably
+  assess whether the approximation holds away from sampled points.
 enabling_conditions:
-- A small but space-filling DOE (e.g., Latin Hypercube Sampling) that covers the input domain uniformly
-  with limited samples
-- A kernel-based regression framework (unified via the Representer Theorem) that supports Kriging, RBF,
-  and polynomial regression under one formalism
-- Cross-validation or GCV to quantify generalization error and select regularization parameters
-- Tikhonov regularization to balance goodness-of-fit against model complexity (Occam's razor)
+- A small but space-filling DOE (e.g., Latin Hypercube Sampling) that covers the input
+  domain uniformly with limited samples
+- A kernel-based regression framework (unified via the Representer Theorem) that supports
+  Kriging, RBF, and polynomial regression under one formalism
+- Cross-validation or GCV to quantify generalization error and select regularization
+  parameters
+- Tikhonov regularization to balance goodness-of-fit against model complexity (Occam's
+  razor)
 problem_structure:
-  objects: A high-fidelity deterministic computer simulation mapping a multi-dimensional design vector
-    x to one or more scalar or vector outputs f(x), evaluated via expensive CFD, FEA, or propulsion codes.
-  unknown: The global optimum of f(x) over the design space, plus the sensitivity of each objective to
-    each design variable, both of which require dense sampling of the input-output map.
-  constraints: Each evaluation of f(x) is computationally expensive (one full simulation run), the number
-    of affordable evaluations N_s is severely limited, and the design space may be multi-modal with competing
-    objectives.
-  objective: Minimize (or optimize) a vector of expensive black-box objectives over a bounded design space
-    while controlling the bias-variance tradeoff of the surrogate approximation.
-  regime: Small-sample regime where N_s is far below the dimensionality needed for direct fitting, requiring
-    careful regularization and model selection to avoid overfitting.
-  invariants: The surrogate must interpolate or closely approximate the high-fidelity model at the DOE
-    sample points; the generalization error estimate must remain bounded and reliable across the input
-    domain.
+  objects: A high-fidelity deterministic computer simulation mapping a multi-dimensional
+    design vector x to one or more scalar or vector outputs f(x), evaluated via expensive
+    CFD, FEA, or propulsion codes.
+  unknown: The global optimum of f(x) over the design space, plus the sensitivity
+    of each objective to each design variable, both of which require dense sampling
+    of the input-output map.
+  constraints: Each evaluation of f(x) is computationally expensive (one full simulation
+    run), the number of affordable evaluations N_s is severely limited, and the design
+    space may be multi-modal with competing objectives.
+  objective: Minimize (or optimize) a vector of expensive black-box objectives over
+    a bounded design space while controlling the bias-variance tradeoff of the surrogate
+    approximation.
+  regime: Small-sample regime where N_s is far below the dimensionality needed for
+    direct fitting, requiring careful regularization and model selection to avoid
+    overfitting.
+  invariants: The surrogate must interpolate or closely approximate the high-fidelity
+    model at the DOE sample points; the generalization error estimate must remain
+    bounded and reliable across the input domain.
 failed_attempts:
 - approach: Direct optimization of high-fidelity models
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Each function evaluation requires a full CFD or FEA run, so even moderate-dimensional
-    design spaces with thousands of candidate points become computationally intractable, making global
-    optimization and sensitivity analysis infeasible.
+  why_it_failed: Each function evaluation requires a full CFD or FEA run, so even
+    moderate-dimensional design spaces with thousands of candidate points become computationally
+    intractable, making global optimization and sensitivity analysis infeasible.
   span: s:001
 - approach: Naive random sampling DOE designs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Pure random sampling lacks uniformity in covering the input space, leaving regions undersampled
-    and degrading surrogate accuracy in those areas.
+  why_it_failed: Pure random sampling lacks uniformity in covering the input space,
+    leaving regions undersampled and degrading surrogate accuracy in those areas.
   span: s:012
 - approach: Orthogonal array DOE designs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Orthogonal arrays suffer from lack of flexibility and produce point replicates that are
-    undesirable for deterministic computer experiments, wasting expensive simulation runs on duplicate
-    inputs.
+  why_it_failed: Orthogonal arrays suffer from lack of flexibility and produce point
+    replicates that are undesirable for deterministic computer experiments, wasting
+    expensive simulation runs on duplicate inputs.
   span: s:012
 - approach: Unregularized surrogate fitting with limited data
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: When the number of data points is severely limited due to computational expense, unregularized
-    fitting hits the bias-variance tradeoff wall, and without a principled validation pipeline the generalization
-    error remains unquantified.
+  why_it_failed: When the number of data points is severely limited due to computational
+    expense, unregularized fitting hits the bias-variance tradeoff wall, and without
+    a principled validation pipeline the generalization error remains unquantified.
   span: s:010
 operator_interface:
   requires:
-  - '{''A deterministic or low-noise expensive-to-evaluate function f'': ''R^d -> R with a bounded input
-    domain''}'
-  - Ability to run f at a chosen set of N_s design points to collect input-output pairs
-  - A kernel or basis family parameterized by a tunable complexity hyperparameter (e.g., correlation length
-    theta, regularization lambda)
+  - '{''A deterministic or low-noise expensive-to-evaluate function f'': ''R^d ->
+    R with a bounded input domain''}'
+  - Ability to run f at a chosen set of N_s design points to collect input-output
+    pairs
+  - A kernel or basis family parameterized by a tunable complexity hyperparameter
+    (e.g., correlation length theta, regularization lambda)
   produces:
-  - '{''A cheap-to-evaluate surrogate model f_hat'': ''R^d -> R with quantified generalization error (GMSE,
-    GCV, or bootstrap CI)''}'
-  - A validated set of candidate optima or sensitivity indices derived from f_hat, ready for spot-checking
-    against f
+  - '{''A cheap-to-evaluate surrogate model f_hat'': ''R^d -> R with quantified generalization
+    error (GMSE, GCV, or bootstrap CI)''}'
+  - A validated set of candidate optima or sensitivity indices derived from f_hat,
+    ready for spot-checking against f
   conflicts_with:
-  - DOE sample count N_s too small relative to intrinsic dimensionality or model complexity, causing uncontrolled
-    variance
-  - Surrogate extrapolation far outside the convex hull of DOE points where kernel correlation decays
-    to zero and predictions revert to the prior mean
-  - Stochastic or noisy simulators where leave-one-out CV conflates noise variance with model misspecification
+  - DOE sample count N_s too small relative to intrinsic dimensionality or model complexity,
+    causing uncontrolled variance
+  - Surrogate extrapolation far outside the convex hull of DOE points where kernel
+    correlation decays to zero and predictions revert to the prior mean
+  - Stochastic or noisy simulators where leave-one-out CV conflates noise variance
+    with model misspecification
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace an expensive black-box function with a kernel-based surrogate fitted to a space-filling
-    design-of-experiments sample, then perform optimization or sensitivity analysis on the surrogate instead
-    of the original function.
+  abstract_form: 'Replace an expensive black-box function with a kernel-based surrogate
+    fitted to a space-filling design-of-experiments sample, then perform optimization
+    or sensitivity analysis on the surrogate instead of the original function.
 
     '
-  before_state: 'A deterministic function f: R^d -> R that is computationally expensive to evaluate (each
-    call requires a full high-fidelity simulation), with no closed-form gradient or analytical structure
-    available.
+  before_state: 'A deterministic function f: R^d -> R that is computationally expensive
+    to evaluate (each call requires a full high-fidelity simulation), with no closed-form
+    gradient or analytical structure available.
 
     '
-  obstacle: 'Direct global optimization or sensitivity analysis of f requires O(N) evaluations where N
-    is large enough to resolve the input space, but each evaluation is so costly that N is severely limited,
-    leaving the bias-variance tradeoff unbalanced and generalization error unquantified.
+  obstacle: 'Direct global optimization or sensitivity analysis of f requires O(N)
+    evaluations where N is large enough to resolve the input space, but each evaluation
+    is so costly that N is severely limited, leaving the bias-variance tradeoff unbalanced
+    and generalization error unquantified.
 
     '
-  transformation: '(1) Select N_s space-filling DOE points via Latin Hypercube Sampling (stratified marginal
-    coverage). (2) Evaluate f at those points to obtain {(x^(i), f_i)}. (3) Fit a surrogate f_hat via
-    kernel regression (Kriging: f_hat = mu + r^T R^{-1}(f - 1*mu); or RBF: w_hat = (H^T H)^{-1} H f) with
-    Tikhonov regularization lambda balancing fit and smoothness. (4) Validate f_hat via leave-one-out
-    GMSE or GCV. (5) Optimize or analyze f_hat at negligible cost, then spot-check top candidates against
-    f.
+  transformation: '(1) Select N_s space-filling DOE points via Latin Hypercube Sampling
+    (stratified marginal coverage). (2) Evaluate f at those points to obtain {(x^(i),
+    f_i)}. (3) Fit a surrogate f_hat via kernel regression (Kriging: f_hat = mu +
+    r^T R^{-1}(f - 1*mu); or RBF: w_hat = (H^T H)^{-1} H f) with Tikhonov regularization
+    lambda balancing fit and smoothness. (4) Validate f_hat via leave-one-out GMSE
+    or GCV. (5) Optimize or analyze f_hat at negligible cost, then spot-check top
+    candidates against f.
 
     '
-  invariant_exploited: 'The Representer Theorem guarantees that the optimal regularized solution in a
-    reproducing kernel Hilbert space lies in the span of kernel evaluations at the training points, reducing
-    an infinite-dimensional function estimation problem to a finite-dimensional linear system solvable
-    in O(N_s^3).
+  invariant_exploited: 'The Representer Theorem guarantees that the optimal regularized
+    solution in a reproducing kernel Hilbert space lies in the span of kernel evaluations
+    at the training points, reducing an infinite-dimensional function estimation problem
+    to a finite-dimensional linear system solvable in O(N_s^3).
 
     '
-  cost_paid: 'N_s expensive evaluations of f to build the DOE; O(N_s^3) cost to invert the correlation
-    matrix R; approximation error from finite-sample bias-variance tradeoff; regularization parameter
-    lambda must be tuned (L-curve or GCV), and GCV can become flat and unreliable for large N_s; surrogate
-    predictions degrade under extrapolation outside the sampled region.
+  cost_paid: 'N_s expensive evaluations of f to build the DOE; O(N_s^3) cost to invert
+    the correlation matrix R; approximation error from finite-sample bias-variance
+    tradeoff; regularization parameter lambda must be tuned (L-curve or GCV), and
+    GCV can become flat and unreliable for large N_s; surrogate predictions degrade
+    under extrapolation outside the sampled region.
 
     '
   preconditions:
-  - The expensive function f is deterministic (or low-noise) so that repeated evaluation at the same point
-    yields the same output
-  - The input domain is bounded and of moderate dimensionality (typically d <= 20) so that a space-filling
-    DOE of practical size N_s can cover it
-  - A kernel or basis family with tunable complexity is available (e.g., exponential, Gaussian, thin-plate
-    spline)
+  - The expensive function f is deterministic (or low-noise) so that repeated evaluation
+    at the same point yields the same output
+  - The input domain is bounded and of moderate dimensionality (typically d <= 20)
+    so that a space-filling DOE of practical size N_s can cover it
+  - A kernel or basis family with tunable complexity is available (e.g., exponential,
+    Gaussian, thin-plate spline)
   failure_modes:
-  - DOE too sparse relative to model complexity, yielding high-variance surrogate with poor generalization
-  - Orthogonal array DOE produces point replicates, which are undesirable for deterministic computer experiments
+  - DOE too sparse relative to model complexity, yielding high-variance surrogate
+    with poor generalization
+  - Orthogonal array DOE produces point replicates, which are undesirable for deterministic
+    computer experiments
   - GCV or CV selects lambda too small (flat GCV function), leading to overfitting
-  - Surrogate is queried far from sampled regions where kernel correlation vanishes and predictions collapse
-    to the prior mean, providing no useful information
+  - Surrogate is queried far from sampled regions where kernel correlation vanishes
+    and predictions collapse to the prior mean, providing no useful information
 sources:
 - id: W1984753492
   title: Surrogate-based analysis and optimization
@@ -183,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

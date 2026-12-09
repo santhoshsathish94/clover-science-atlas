@@ -12,126 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 32121ec70b66baf7273b94d47c791ab042e2af1262057e53c9cb349ecc855046
-one_sentence_insight: AlphaFold2 applied to full-length human protein chains covers 98.5% of proteins
-  and doubles confident structural coverage to 58% of residues.
-the_trick: Instead of predicting only pre-annotated structural domains, AlphaFold2 processes entire protein
-  chains end-to-end, preserving inter-domain context that domain-only pipelines discard. This enables
-  accurate inter-domain packing geometry and captures structured regions that lack domain annotations
-  entirely.
-counterfactual: Without full-chain processing, structured regions lacking domain annotations would be
-  missed entirely, and multi-domain packing geometry—critical for understanding how domains interact—would
-  remain unexplored.
+one_sentence_insight: AlphaFold2 applied to full-length human protein chains covers
+  98.5% of proteins and doubles confident structural coverage to 58% of residues.
+the_trick: Instead of predicting only pre-annotated structural domains, AlphaFold2
+  processes entire protein chains end-to-end, preserving inter-domain context that
+  domain-only pipelines discard. This enables accurate inter-domain packing geometry
+  and captures structured regions that lack domain annotations entirely.
+counterfactual: Without full-chain processing, structured regions lacking domain annotations
+  would be missed entirely, and multi-domain packing geometry—critical for understanding
+  how domains interact—would remain unexplored.
 enabling_conditions:
-- AlphaFold2 neural architecture with per-residue confidence metric (pLDDT) calibrated to experimental
-  accuracy via lDDT-Cα
-- Reduced BFD database with Jackhmmer from HMMER3 replacing metagenomics search to make proteome-scale
-  MSA construction computationally feasible
-- GPU inference scaling with adaptive worker allocation (two GPUs for 1,401–2,000 residues, four GPUs
-  for 2,001–2,700 residues)
-- Constrained relaxation post-processing of predicted structures to relieve steric clashes
+- AlphaFold2 neural architecture with per-residue confidence metric (pLDDT) calibrated
+  to experimental accuracy via lDDT-Cα
+- Reduced BFD database with Jackhmmer from HMMER3 replacing metagenomics search to
+  make proteome-scale MSA construction computationally feasible
+- GPU inference scaling with adaptive worker allocation (two GPUs for 1,401–2,000
+  residues, four GPUs for 2,001–2,700 residues)
+- Constrained relaxation post-processing of predicted structures to relieve steric
+  clashes
 problem_structure:
-  objects: Full-length amino acid sequences (16–2,700 residues) from the human reference proteome, each
-    mapped to a three-dimensional atomic coordinate structure with per-residue confidence scores.
-  unknown: The three-dimensional conformation (atomic coordinates) of each full-length protein chain,
-    plus a per-residue confidence estimate indicating whether each region is structured or disordered.
-  constraints: Sequences must exclude ambiguous residue codes (B, J, O, U, Z, X); length capped at 2,700
-    residues; predictions are single-chain only (no heterotypic cross-chain contacts); confidence calibration
-    relies on linear relationship between pLDDT and lDDT-Cα.
-  objective: Maximize fraction of human proteome residues covered by confident structural predictions
-    (pLDDT > 70) while maintaining atomic-level accuracy (pLDDT > 90 for rotamer correctness).
-  regime: Proteome-scale regime covering ~20,000 human genes simultaneously, where prior experimental
-    coverage stood at only 17% of residues and computational resources are bounded (~930 GPU days total).
-  invariants: The linear calibration between pLDDT and lDDT-Cα (slope ≈ 0.967, intercept ≈ 1.9) holds
-    across accuracy bands; pLDDT < 50 reliably identifies disordered regions; pTM correlates with actual
-    TM-score (Pearson's r = 0.84).
+  objects: Full-length amino acid sequences (16–2,700 residues) from the human reference
+    proteome, each mapped to a three-dimensional atomic coordinate structure with
+    per-residue confidence scores.
+  unknown: The three-dimensional conformation (atomic coordinates) of each full-length
+    protein chain, plus a per-residue confidence estimate indicating whether each
+    region is structured or disordered.
+  constraints: Sequences must exclude ambiguous residue codes (B, J, O, U, Z, X);
+    length capped at 2,700 residues; predictions are single-chain only (no heterotypic
+    cross-chain contacts); confidence calibration relies on linear relationship between
+    pLDDT and lDDT-Cα.
+  objective: Maximize fraction of human proteome residues covered by confident structural
+    predictions (pLDDT > 70) while maintaining atomic-level accuracy (pLDDT > 90 for
+    rotamer correctness).
+  regime: Proteome-scale regime covering ~20,000 human genes simultaneously, where
+    prior experimental coverage stood at only 17% of residues and computational resources
+    are bounded (~930 GPU days total).
+  invariants: The linear calibration between pLDDT and lDDT-Cα (slope ≈ 0.967, intercept
+    ≈ 1.9) holds across accuracy bands; pLDDT < 50 reliably identifies disordered
+    regions; pTM correlates with actual TM-score (Pearson's r = 0.84).
 failed_attempts:
-- approach: Domain-restricted structure prediction pipelines that predict only pre-identified structural
-    domains rather than full-length chains
+- approach: Domain-restricted structure prediction pipelines that predict only pre-identified
+    structural domains rather than full-length chains
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Domain-restricted approaches miss structured regions that have not yet been annotated
-    as domains and discard contextual information from the rest of the sequence, making inter-domain packing
-    predictions impossible.
+  why_it_failed: Domain-restricted approaches miss structured regions that have not
+    yet been annotated as domains and discard contextual information from the rest
+    of the sequence, making inter-domain packing predictions impossible.
   span: s:014
-- approach: Experimental structure determination via crystallography, cryo-EM, and NMR applied to individual
-    protein targets
+- approach: Experimental structure determination via crystallography, cryo-EM, and
+    NMR applied to individual protein targets
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Experimental methods require proteins to be produced in sufficient quantities and purified,
-    with targets potentially proving intractable at any stage; membrane proteins, large proteins, and
-    disordered regions remain systematically underrepresented, capping coverage at 17% of residues.
+  why_it_failed: Experimental methods require proteins to be produced in sufficient
+    quantities and purified, with targets potentially proving intractable at any stage;
+    membrane proteins, large proteins, and disordered regions remain systematically
+    underrepresented, capping coverage at 17% of residues.
   span: s:004
-- approach: Prior large-scale computational prediction methods whose accuracy, while improving through
-    CASP, had not reached routinely high accuracy at proteome scale
+- approach: Prior large-scale computational prediction methods whose accuracy, while
+    improving through CASP, had not reached routinely high accuracy at proteome scale
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Earlier prediction methods had not achieved the routinely high accuracy needed for downstream
-    applications like molecular replacement or druggable pocket detection across the full proteome.
+  why_it_failed: Earlier prediction methods had not achieved the routinely high accuracy
+    needed for downstream applications like molecular replacement or druggable pocket
+    detection across the full proteome.
   span: s:006
 operator_interface:
   requires:
-  - A sequence of length within the model's context window (≤2700 residues) with unambiguous residue codes
-  - A sufficiently rich evolutionary database (reduced or full) to construct a multiple sequence alignment
-    capturing co-evolutionary signal
-  - A calibrated per-residue confidence metric whose output scale is linearly related to ground-truth
-    local accuracy
+  - A sequence of length within the model's context window (≤2700 residues) with unambiguous
+    residue codes
+  - A sufficiently rich evolutionary database (reduced or full) to construct a multiple
+    sequence alignment capturing co-evolutionary signal
+  - A calibrated per-residue confidence metric whose output scale is linearly related
+    to ground-truth local accuracy
   produces:
-  - Full-chain 3D coordinate predictions with per-residue confidence scores calibrated to local distance
-    difference test accuracy
-  - A binary or graded confidence mask partitioning residues into structured (pLDDT > threshold) vs. disordered
-    (pLDDT < threshold) regions
-  - A global topology confidence score (pTM) weighting resolved regions by their probability of being
-    experimentally observable
+  - Full-chain 3D coordinate predictions with per-residue confidence scores calibrated
+    to local distance difference test accuracy
+  - A binary or graded confidence mask partitioning residues into structured (pLDDT
+    > threshold) vs. disordered (pLDDT < threshold) regions
+  - A global topology confidence score (pTM) weighting resolved regions by their probability
+    of being experimentally observable
   conflicts_with:
-  - Regions with high heterotypic cross-chain contact density where single-chain prediction lacks inter-chain
-    context
-  - Targets requiring explicit conformational ensembles rather than a single predicted structure
+  - Regions with high heterotypic cross-chain contact density where single-chain prediction
+    lacks inter-chain context
+  - Targets requiring explicit conformational ensembles rather than a single predicted
+    structure
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'A neural network trained on known input–output pairs amortizes the cost of iterative
-    physical inference into a single forward pass, producing calibrated per-element confidence scores
-    that partition the output into reliable and unreliable regions.
+  abstract_form: 'A neural network trained on known input–output pairs amortizes the
+    cost of iterative physical inference into a single forward pass, producing calibrated
+    per-element confidence scores that partition the output into reliable and unreliable
+    regions.
 
     '
-  before_state: 'A large set of sequential inputs (length N) with sparse, fragmentary ground-truth structural
-    annotations covering only a small fraction of elements; no direct computational path exists to map
-    inputs to full-length outputs at scale.
+  before_state: 'A large set of sequential inputs (length N) with sparse, fragmentary
+    ground-truth structural annotations covering only a small fraction of elements;
+    no direct computational path exists to map inputs to full-length outputs at scale.
 
     '
-  obstacle: 'The input–output mapping is too expensive to compute per-instance via first-principles methods,
-    and prior decomposition into independently solvable sub-problems discards inter-subproblem contextual
-    information, leaving structured regions without local annotations unresolvable.
+  obstacle: 'The input–output mapping is too expensive to compute per-instance via
+    first-principles methods, and prior decomposition into independently solvable
+    sub-problems discards inter-subproblem contextual information, leaving structured
+    regions without local annotations unresolvable.
 
     '
-  transformation: 'Train a neural architecture end-to-end on known input–output pairs with a learned confidence
-    head; at inference, apply the amortized model to full-length inputs (not pre-segmented sub-problems),
-    preserving inter-region context, then rank and relax outputs using the calibrated confidence metric
-    to select the highest-quality prediction per input.
+  transformation: 'Train a neural architecture end-to-end on known input–output pairs
+    with a learned confidence head; at inference, apply the amortized model to full-length
+    inputs (not pre-segmented sub-problems), preserving inter-region context, then
+    rank and relax outputs using the calibrated confidence metric to select the highest-quality
+    prediction per input.
 
     '
-  invariant_exploited: 'A linear calibration relationship between the model''s internal confidence score
-    and an external ground-truth accuracy metric (Pearson r ≈ 0.73), enabling the confidence score to
-    serve as a reliable proxy for actual structural correctness without access to ground truth at inference
-    time.
+  invariant_exploited: 'A linear calibration relationship between the model''s internal
+    confidence score and an external ground-truth accuracy metric (Pearson r ≈ 0.73),
+    enabling the confidence score to serve as a reliable proxy for actual structural
+    correctness without access to ground truth at inference time.
 
     '
-  cost_paid: 'Approximately 930 GPU-days of inference compute for five models per input; a reduced database
-    (trading MSA depth for speed) and reduced ensembling (factor of 8) lower per-instance cost but may
-    sacrifice accuracy on inputs with weak evolutionary signal; a hard length cutoff (2700 residues) excludes
-    longer inputs entirely.
+  cost_paid: 'Approximately 930 GPU-days of inference compute for five models per
+    input; a reduced database (trading MSA depth for speed) and reduced ensembling
+    (factor of 8) lower per-instance cost but may sacrifice accuracy on inputs with
+    weak evolutionary signal; a hard length cutoff (2700 residues) excludes longer
+    inputs entirely.
 
     '
   preconditions:
-  - A training set of input–output pairs sufficient to learn the mapping with generalization to unseen
-    inputs
-  - An evolutionary database rich enough to produce informative alignment profiles for the target input
-  - A confidence metric whose calibration to ground-truth accuracy is validated on held-out data
+  - A training set of input–output pairs sufficient to learn the mapping with generalization
+    to unseen inputs
+  - An evolutionary database rich enough to produce informative alignment profiles
+    for the target input
+  - A confidence metric whose calibration to ground-truth accuracy is validated on
+    held-out data
   failure_modes:
-  - Regions with high inter-chain contact density where single-chain context is insufficient for accurate
-    prediction
+  - Regions with high inter-chain contact density where single-chain context is insufficient
+    for accurate prediction
   - Inputs exceeding the model's length cutoff are silently excluded from coverage
-  - Genuinely structured regions with weak evolutionary signal may receive low confidence scores, conflating
-    prediction failure with intrinsic disorder
+  - Genuinely structured regions with weak evolutionary signal may receive low confidence
+    scores, conflating prediction failure with intrinsic disorder
 sources:
 - id: PMC-8387240
   title: Highly accurate protein structure prediction for the human proteome
@@ -176,6 +192,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

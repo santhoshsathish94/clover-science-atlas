@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6533084
 kind: solved_problem
-title: A consensus guide to capturing the ability to inhibit actions and impulsive behaviors in the stop-signal
-  task
+title: A consensus guide to capturing the ability to inhibit actions and impulsive
+  behaviors in the stop-signal task
 year: 2019
 streams:
 - neuroscience
@@ -13,160 +13,185 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 6f63c5157cc61762c6649544f386e2fa19cc0a96fbe8954a6a217e9c7029bab8
-one_sentence_insight: The stop-signal task can covertly estimate response-inhibition latency via an independent
-  race model, but only when a specific set of design, tracking, and estimation choices are followed correctly.
-the_trick: Replace the popular but biased "mean method" with the integration method (with replacement
-  of go omissions), use an adaptive tracking procedure to converge p(respond|signal) ≈ 0.50, and enforce
-  a battery of design constraints—salient stop signal, 25% stop trials, at least 50 stop trials—to keep
-  race-model assumptions intact. Together these choices ensure the covert stop latency is identified from
-  observable go reaction-time distributions without contamination from strategic waiting, stimulus overlap,
-  or distributional skew.
-counterfactual: Without these safeguards, small design details can have an immense impact on the nature
-  of the stop process, race-model independence can be silently violated, and SSRT estimates become artefactual—leading
-  to incorrect conclusions about response inhibition across studies.
+one_sentence_insight: The stop-signal task can covertly estimate response-inhibition
+  latency via an independent race model, but only when a specific set of design, tracking,
+  and estimation choices are followed correctly.
+the_trick: Replace the popular but biased "mean method" with the integration method
+  (with replacement of go omissions), use an adaptive tracking procedure to converge
+  p(respond|signal) ≈ 0.50, and enforce a battery of design constraints—salient stop
+  signal, 25% stop trials, at least 50 stop trials—to keep race-model assumptions
+  intact. Together these choices ensure the covert stop latency is identified from
+  observable go reaction-time distributions without contamination from strategic waiting,
+  stimulus overlap, or distributional skew.
+counterfactual: Without these safeguards, small design details can have an immense
+  impact on the nature of the stop process, race-model independence can be silently
+  violated, and SSRT estimates become artefactual—leading to incorrect conclusions
+  about response inhibition across studies.
 enabling_conditions:
 - Standard two-choice go task that avoids stimulus overlap with the stop signal
 - Salient stop signal so perceptual processes contribute minimally to SSRT
 - Stop-signal probability set to 25% to discourage strategic waiting
 - Adaptive tracking procedure converging p(respond|signal) to approximately 0.50
 - Participants instructed not to wait, with block-based feedback reinforcing compliance
-- At least 50 stop trials (approximately 200 total trials) for reliable group-level estimates
+- At least 50 stop trials (approximately 200 total trials) for reliable group-level
+  estimates
 problem_structure:
-  objects: A covert, unobservable stop-process latency (SSRT) that must be inferred from observable go
-    reaction-time distributions, stop-signal delays (SSDs), and binary stop-trial outcomes (respond vs.
-    inhibit). The independent race model treats go and stop processes as parallel, independent runners.
-  unknown: The mean stop-signal reaction time (SSRT)—the latency of the covert inhibitory process that
-    cancels a prepotent go response on stop trials.
-  constraints: The go and stop processes must be independent (race-model assumption). The stop signal
-    must not overlap perceptually with the go stimulus. Participants must not strategically delay responding
-    to wait for the stop signal. The go RT distribution must not be excessively skewed or contaminated
-    by high omission rates. p(respond|signal) must remain in a usable range (0.25–0.75).
-  objective: Produce a reliable, unbiased, and comparable estimate of SSRT across studies and populations
-    by enforcing design, execution, and estimation standards that preserve race-model validity.
-  regime: Group-level behavioral neuroscience experiments with hundreds of trials per participant; reliability
-    of individual-level estimates requires substantially more trials and may remain insufficient for diagnostic
-    use.
-  invariants: The race-model identity SSRT = (nth go RT) − mean SSD holds when independence is satisfied.
-    The target p(respond|signal) ≈ 0.50 is the fixed point of the adaptive tracking procedure. The integration
-    method's n = total_go_trials × p(respond|signal) indexing is invariant to the shape of the go RT distribution.
+  objects: A covert, unobservable stop-process latency (SSRT) that must be inferred
+    from observable go reaction-time distributions, stop-signal delays (SSDs), and
+    binary stop-trial outcomes (respond vs. inhibit). The independent race model treats
+    go and stop processes as parallel, independent runners.
+  unknown: The mean stop-signal reaction time (SSRT)—the latency of the covert inhibitory
+    process that cancels a prepotent go response on stop trials.
+  constraints: The go and stop processes must be independent (race-model assumption).
+    The stop signal must not overlap perceptually with the go stimulus. Participants
+    must not strategically delay responding to wait for the stop signal. The go RT
+    distribution must not be excessively skewed or contaminated by high omission rates.
+    p(respond|signal) must remain in a usable range (0.25–0.75).
+  objective: Produce a reliable, unbiased, and comparable estimate of SSRT across
+    studies and populations by enforcing design, execution, and estimation standards
+    that preserve race-model validity.
+  regime: Group-level behavioral neuroscience experiments with hundreds of trials
+    per participant; reliability of individual-level estimates requires substantially
+    more trials and may remain insufficient for diagnostic use.
+  invariants: The race-model identity SSRT = (nth go RT) − mean SSD holds when independence
+    is satisfied. The target p(respond|signal) ≈ 0.50 is the fixed point of the adaptive
+    tracking procedure. The integration method's n = total_go_trials × p(respond|signal)
+    indexing is invariant to the shape of the go RT distribution.
 failed_attempts:
 - approach: Mean method (subtract mean SSD from mean go RT)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The mean method is strongly influenced by the right tail (skew) of the go RT distribution
-    and by go omissions, making it biased and less reliable than the integration method; it conflates
-    distributional shape with the stop-process latency, producing confounded estimates.
+  why_it_failed: The mean method is strongly influenced by the right tail (skew) of
+    the go RT distribution and by go omissions, making it biased and less reliable
+    than the integration method; it conflates distributional shape with the stop-process
+    latency, producing confounded estimates.
   span: s:025
-- approach: Heterogeneous ad-hoc study designs varying go-task difficulty, stop-signal salience, and SSD
-    adjustment procedures
+- approach: Heterogeneous ad-hoc study designs varying go-task difficulty, stop-signal
+    salience, and SSD adjustment procedures
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Studies varied widely in design parameters, and these variations could violate race-model
-    assumptions or alter the nature of the stop process itself, making SSRT estimates incomparable across
-    studies and some combinations of features incompatible.
+  why_it_failed: Studies varied widely in design parameters, and these variations
+    could violate race-model assumptions or alter the nature of the stop process itself,
+    making SSRT estimates incomparable across studies and some combinations of features
+    incompatible.
   span: s:005
 - approach: Non-parametric SSRT estimation without checking for trigger failures
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The stop runner may not be triggered on all stop trials, and non-parametric estimation
-    methods will overestimate SSRT when trigger failures are present, yet these methods cannot detect
-    their presence, leaving a critical confound invisible.
+  why_it_failed: The stop runner may not be triggered on all stop trials, and non-parametric
+    estimation methods will overestimate SSRT when trigger failures are present, yet
+    these methods cannot detect their presence, leaving a critical confound invisible.
   span: s:028
-- approach: Very simple go tasks where stop signal closely overlaps with go stimulus in time
+- approach: Very simple go tasks where stop signal closely overlaps with go stimulus
+    in time
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: When the go task is too simple, the stop signal closely overlaps with the go stimulus
-    in time, interfering with encoding of the go stimulus and violating the race-model independence assumption,
-    which silently corrupts SSRT estimates.
+  why_it_failed: When the go task is too simple, the stop signal closely overlaps
+    with the go stimulus in time, interfering with encoding of the go stimulus and
+    violating the race-model independence assumption, which silently corrupts SSRT
+    estimates.
   span: s:011
 operator_interface:
   requires:
-  - A covert process whose latency cannot be directly observed but whose presence/absence is detectable
-    via a binary response on each trial
-  - Two independent competing processes (go runner and stop runner) that can be modeled as racing toward
-    completion
-  - Ability to parametrically vary the temporal offset (delay) between trial onset and the signal targeting
-    the covert process
-  - Sufficient trial count to populate the empirical CDF of the observable process at the resolution needed
-    for quantile selection
+  - A covert process whose latency cannot be directly observed but whose presence/absence
+    is detectable via a binary response on each trial
+  - Two independent competing processes (go runner and stop runner) that can be modeled
+    as racing toward completion
+  - Ability to parametrically vary the temporal offset (delay) between trial onset
+    and the signal targeting the covert process
+  - Sufficient trial count to populate the empirical CDF of the observable process
+    at the resolution needed for quantile selection
   produces:
-  - A point estimate of the covert process latency (SSRT) derived from the observable process's empirical
-    CDF, gated by an assumption-check that the two processes are independent
-  - A calibrated operating point (p(respond|signal) ≈ 0.50) maintained by adaptive tracking, ensuring
-    the quantile is selected from the middle of the distribution where reliability is maximized
-  - A validity flag (pass/fail) indicating whether the independence assumption holds, enabling principled
-    exclusion of unreliable estimates
+  - A point estimate of the covert process latency (SSRT) derived from the observable
+    process's empirical CDF, gated by an assumption-check that the two processes are
+    independent
+  - A calibrated operating point (p(respond|signal) ≈ 0.50) maintained by adaptive
+    tracking, ensuring the quantile is selected from the middle of the distribution
+    where reliability is maximized
+  - A validity flag (pass/fail) indicating whether the independence assumption holds,
+    enabling principled exclusion of unreliable estimates
   conflicts_with:
-  - When the covert process is not triggered on a fraction of trials (trigger failures), the quantile-selection
-    estimator silently overestimates latency and cannot detect the failure
-  - When the observable process distribution is heavily skewed or has high omission rate, quantile selection
-    becomes unstable even with the integration method
-  - When the two processes are not independent (e.g., strategic waiting), the race-model identity SSRT
-    = F^{-1}(p_respond) − mean_SSD is invalid
+  - When the covert process is not triggered on a fraction of trials (trigger failures),
+    the quantile-selection estimator silently overestimates latency and cannot detect
+    the failure
+  - When the observable process distribution is heavily skewed or has high omission
+    rate, quantile selection becomes unstable even with the integration method
+  - When the two processes are not independent (e.g., strategic waiting), the race-model
+    identity SSRT = F^{-1}(p_respond) − mean_SSD is invalid
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce the estimation of an unobservable covert process latency to a quantile-selection
-    problem on the observable process''s empirical CDF, by exploiting an independent-race identity that
-    links the covert latency to the observable process''s response probability at a controlled temporal
-    offset, then apply adaptive staircase tracking to converge the operating point to the distribution''s
-    center of maximum reliability.
+  abstract_form: 'Reduce the estimation of an unobservable covert process latency
+    to a quantile-selection problem on the observable process''s empirical CDF, by
+    exploiting an independent-race identity that links the covert latency to the observable
+    process''s response probability at a controlled temporal offset, then apply adaptive
+    staircase tracking to converge the operating point to the distribution''s center
+    of maximum reliability.
 
     '
-  before_state: 'A system with two competing covert processes (one observable via response, one unobservable)
-    whose relative latencies determine the binary outcome on each trial. The unobservable latency cannot
-    be measured directly because successful inhibition produces no observable event—only its absence.
+  before_state: 'A system with two competing covert processes (one observable via
+    response, one unobservable) whose relative latencies determine the binary outcome
+    on each trial. The unobservable latency cannot be measured directly because successful
+    inhibition produces no observable event—only its absence.
 
     '
-  obstacle: 'The target quantity (covert process latency) is structurally unobservable: it manifests only
-    as the absence of an action, which is indistinguishable from other causes of absence (inattention,
-    trigger failure, motor noise). Naive estimators (e.g., mean subtraction) are biased by distributional
-    skew and by the very omissions that signal successful inhibition, creating a circular dependency.
+  obstacle: 'The target quantity (covert process latency) is structurally unobservable:
+    it manifests only as the absence of an action, which is indistinguishable from
+    other causes of absence (inattention, trigger failure, motor noise). Naive estimators
+    (e.g., mean subtraction) are biased by distributional skew and by the very omissions
+    that signal successful inhibition, creating a circular dependency.
 
     '
-  transformation: '(1) Model the two processes as independent race runners with known temporal offset
-    (SSD). (2) Derive the identity: the quantile of the observable process''s CDF at level p(respond|signal)
-    equals the covert latency plus mean SSD. (3) Replace biased mean-based subtraction with integration
-    (quantile selection from the full empirical CDF, with omission imputation at the maximum). (4) Apply
-    adaptive staircase tracking on SSD to converge p(respond|signal) → 0.50, centering the selected quantile
-    in the densest region of the CDF. (5) Gate the estimate behind an independence check (observable-process
-    RT on inhibited trials must not exceed RT on uninhibited trials).
+  transformation: '(1) Model the two processes as independent race runners with known
+    temporal offset (SSD). (2) Derive the identity: the quantile of the observable
+    process''s CDF at level p(respond|signal) equals the covert latency plus mean
+    SSD. (3) Replace biased mean-based subtraction with integration (quantile selection
+    from the full empirical CDF, with omission imputation at the maximum). (4) Apply
+    adaptive staircase tracking on SSD to converge p(respond|signal) → 0.50, centering
+    the selected quantile in the densest region of the CDF. (5) Gate the estimate
+    behind an independence check (observable-process RT on inhibited trials must not
+    exceed RT on uninhibited trials).
 
     '
-  invariant_exploited: 'The independent-race identity: if two processes race independently, then P(stop
-    wins) = P(go RT > stop latency), which means the stop latency equals the p(respond|signal)-quantile
-    of the go RT distribution minus mean SSD. This identity holds exactly under independence and is the
-    sole algebraic bridge from observable to covert.
+  invariant_exploited: 'The independent-race identity: if two processes race independently,
+    then P(stop wins) = P(go RT > stop latency), which means the stop latency equals
+    the p(respond|signal)-quantile of the go RT distribution minus mean SSD. This
+    identity holds exactly under independence and is the sole algebraic bridge from
+    observable to covert.
 
     '
-  cost_paid: 'Requires a minimum of ~50 stop trials (≈200 total) for group-level reliability; individual-level
-    estimates require substantially more. The independence assumption must be verified post-hoc and cannot
-    be guaranteed a priori. Trigger failures remain undetectable without additional design features (e.g.,
-    zero-SSD trials). The adaptive tracking procedure sacrifices some SSD diversity for convergence precision.
+  cost_paid: 'Requires a minimum of ~50 stop trials (≈200 total) for group-level reliability;
+    individual-level estimates require substantially more. The independence assumption
+    must be verified post-hoc and cannot be guaranteed a priori. Trigger failures
+    remain undetectable without additional design features (e.g., zero-SSD trials).
+    The adaptive tracking procedure sacrifices some SSD diversity for convergence
+    precision.
 
     '
   preconditions:
-  - Two processes must race independently (no strategic interaction, no stimulus overlap, no shared resource
-    contention)
-  - The observable process must produce a continuous RT distribution with sufficient density near the
-    median
-  - The temporal offset (SSD) must be adjustable trial-by-trial via an adaptive tracking procedure
-  - Go omissions must be low enough that maximum-RT imputation does not distort the CDF at the selected
-    quantile
+  - Two processes must race independently (no strategic interaction, no stimulus overlap,
+    no shared resource contention)
+  - The observable process must produce a continuous RT distribution with sufficient
+    density near the median
+  - The temporal offset (SSD) must be adjustable trial-by-trial via an adaptive tracking
+    procedure
+  - Go omissions must be low enough that maximum-RT imputation does not distort the
+    CDF at the selected quantile
   - p(respond|signal) must fall within [0.25, 0.75] for the estimate to be reliable
   failure_modes:
-  - Trigger failures (covert process not initiated on some trials) cause silent overestimation of the
-    covert latency; undetectable by the standard independence check
-  - Strategic waiting (participants anticipating the signal) violates independence and biases the estimate
-    downward
-  - High go-omission rates (>10%) destabilize quantile selection even with maximum-RT imputation
-  - Heavily skewed observable-process distributions make the mean-SSD subtraction term inappropriate,
-    requiring parametric corrections
-  - When p(respond|signal) falls outside [0.25, 0.75], the selected quantile sits in the tail of the CDF
-    where density is low and variance is high
+  - Trigger failures (covert process not initiated on some trials) cause silent overestimation
+    of the covert latency; undetectable by the standard independence check
+  - Strategic waiting (participants anticipating the signal) violates independence
+    and biases the estimate downward
+  - High go-omission rates (>10%) destabilize quantile selection even with maximum-RT
+    imputation
+  - Heavily skewed observable-process distributions make the mean-SSD subtraction
+    term inappropriate, requiring parametric corrections
+  - When p(respond|signal) falls outside [0.25, 0.75], the selected quantile sits
+    in the tail of the CDF where density is low and variance is high
 sources:
 - id: PMC-6533084
-  title: A consensus guide to capturing the ability to inhibit actions and impulsive behaviors in the
-    stop-signal task
+  title: A consensus guide to capturing the ability to inhibit actions and impulsive
+    behaviors in the stop-signal task
   url: https://doi.org/10.7554/elife.46323
 solves:
 - P-a-consensus-guide-to-capturing-the-ability-to-inhibit-ac
@@ -212,6 +237,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

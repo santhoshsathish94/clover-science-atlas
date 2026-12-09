@@ -12,162 +12,186 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c8f2b4ad3e9e7696ced6f79f9264a66409d9fd746d85cdbfe69531ac1137d80e
-one_sentence_insight: The bandwidth of each van Hove singularity, not the energy separation between the
-  two singularities, is minimized near the magic angle of ~1.1°, which is where correlated insulating
-  and superconducting phases emerge.
-the_trick: By fabricating atomically clean twisted bilayer graphene on hexagonal boron nitride with a
-  large twist to the substrate (eliminating substrate Moiré perturbation) and measuring scanning tunneling
-  spectra at five twist angles from 3.48° down to 0.79°, the authors extracted both the half-width and
-  the separation of the two van Hove singularities as independent functions of angle. They showed that
-  the half-width reaches a minimum near 1.10° while the separation keeps shrinking monotonically below
-  that angle, proving that flat-band width—not inter-vHs spacing—is the controlling energy scale for correlated
-  physics.
-counterfactual: If the vHs separation were the controlling parameter, superconductivity and correlated
-  gaps would appear at the smallest angles studied (0.79°, separation 13 meV), but instead the peaks have
-  nearly merged and broadened and no correlated gap is observed there. Without separating bandwidth from
-  separation, theory would lack the experimental anchor needed to predict which angle maximizes the interaction-to-bandwidth
+one_sentence_insight: The bandwidth of each van Hove singularity, not the energy separation
+  between the two singularities, is minimized near the magic angle of ~1.1°, which
+  is where correlated insulating and superconducting phases emerge.
+the_trick: By fabricating atomically clean twisted bilayer graphene on hexagonal boron
+  nitride with a large twist to the substrate (eliminating substrate Moiré perturbation)
+  and measuring scanning tunneling spectra at five twist angles from 3.48° down to
+  0.79°, the authors extracted both the half-width and the separation of the two van
+  Hove singularities as independent functions of angle. They showed that the half-width
+  reaches a minimum near 1.10° while the separation keeps shrinking monotonically
+  below that angle, proving that flat-band width—not inter-vHs spacing—is the controlling
+  energy scale for correlated physics.
+counterfactual: If the vHs separation were the controlling parameter, superconductivity
+  and correlated gaps would appear at the smallest angles studied (0.79°, separation
+  13 meV), but instead the peaks have nearly merged and broadened and no correlated
+  gap is observed there. Without separating bandwidth from separation, theory would
+  lack the experimental anchor needed to predict which angle maximizes the interaction-to-bandwidth
   ratio J = U²/t.
 enabling_conditions:
-- hBN substrate with intentionally large twist angle to TBLG to eliminate substrate-induced Moiré perturbation
-  and yield clean atomic-resolution STM topography
-- Low-temperature fabrication (below 80 °C) using PPC polymer tear-and-stack to prevent reversion to Bernal
-  stacking
-- Back-gating capability to tune carrier density in situ and track vHs position relative to the Fermi
-  level
-- Systematic angle series (3.48°, 2.02°, 1.59°, 1.10°, 0.79°) enabling extraction of bandwidth and separation
-  as independent functions of twist angle
+- hBN substrate with intentionally large twist angle to TBLG to eliminate substrate-induced
+  Moiré perturbation and yield clean atomic-resolution STM topography
+- Low-temperature fabrication (below 80 °C) using PPC polymer tear-and-stack to prevent
+  reversion to Bernal stacking
+- Back-gating capability to tune carrier density in situ and track vHs position relative
+  to the Fermi level
+- Systematic angle series (3.48°, 2.02°, 1.59°, 1.10°, 0.79°) enabling extraction
+  of bandwidth and separation as independent functions of twist angle
 problem_structure:
-  objects: Twisted bilayer graphene moiré superlattice with two layers rotated by angle θ relative to
-    each other, producing AA-stacked and AB/BA-stacked domains. The low-energy electronic structure is
-    characterized by two van Hove singularities (vHs) whose positions, bandwidths, and separations depend
-    on θ. The local density of states (LDOS) at atomic resolution is the primary measured quantity.
-  unknown: Which energy scale—the bandwidth (half-width) of each individual vHs or the energy separation
-    between the two vHs—is minimized at the magic angle and therefore drives the emergence of correlated
-    insulating and superconducting phases.
-  constraints: Interlayer hybridization between graphene layers modifies the band structure near the magic
-    angle. Lattice relaxation creates domain-wall networks that confine wavefunctions to AA regions. Substrate
-    Moiré must be eliminated to avoid confounding the intrinsic TBLG spectrum. Disorder and strain can
-    mimic or obscure interaction-driven gaps.
-  objective: Identify the energy scale that is optimized at the magic angle by extracting vHs bandwidth
-    and separation as functions of twist angle, then demonstrate that bandwidth minimization (maximizing
-    J = U²/t) coincides with the onset of correlated phases.
-  regime: Two-dimensional van der Waals heterostructure at cryogenic temperatures (5.7 K), twist angles
-    from ~0.8° to ~3.5°, energies within ±100 meV of the Dirac point, atomic-scale spatial resolution.
-  invariants: The nearest-neighbor hopping parameter t₀ ≈ 16.3 meV of pristine graphene sets the overall
-    energy scale. The on-site Coulomb interaction U ≈ 4.03 meV decreases only slowly with angle. The Dirac
-    point energy remains fixed as a reference. C₃ rotational symmetry of the moiré cell is preserved in
-    the underlying lattice but can be broken in the electronic spectrum.
+  objects: Twisted bilayer graphene moiré superlattice with two layers rotated by
+    angle θ relative to each other, producing AA-stacked and AB/BA-stacked domains.
+    The low-energy electronic structure is characterized by two van Hove singularities
+    (vHs) whose positions, bandwidths, and separations depend on θ. The local density
+    of states (LDOS) at atomic resolution is the primary measured quantity.
+  unknown: Which energy scale—the bandwidth (half-width) of each individual vHs or
+    the energy separation between the two vHs—is minimized at the magic angle and
+    therefore drives the emergence of correlated insulating and superconducting phases.
+  constraints: Interlayer hybridization between graphene layers modifies the band
+    structure near the magic angle. Lattice relaxation creates domain-wall networks
+    that confine wavefunctions to AA regions. Substrate Moiré must be eliminated to
+    avoid confounding the intrinsic TBLG spectrum. Disorder and strain can mimic or
+    obscure interaction-driven gaps.
+  objective: Identify the energy scale that is optimized at the magic angle by extracting
+    vHs bandwidth and separation as functions of twist angle, then demonstrate that
+    bandwidth minimization (maximizing J = U²/t) coincides with the onset of correlated
+    phases.
+  regime: Two-dimensional van der Waals heterostructure at cryogenic temperatures
+    (5.7 K), twist angles from ~0.8° to ~3.5°, energies within ±100 meV of the Dirac
+    point, atomic-scale spatial resolution.
+  invariants: The nearest-neighbor hopping parameter t₀ ≈ 16.3 meV of pristine graphene
+    sets the overall energy scale. The on-site Coulomb interaction U ≈ 4.03 meV decreases
+    only slowly with angle. The Dirac point energy remains fixed as a reference. C₃
+    rotational symmetry of the moiré cell is preserved in the underlying lattice but
+    can be broken in the electronic spectrum.
 failed_attempts:
-- approach: Continuum model predictions of vHs flattening and hybridization near the magic angle without
-    direct spectroscopic verification
+- approach: Continuum model predictions of vHs flattening and hybridization near the
+    magic angle without direct spectroscopic verification
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Continuum models predicted that interlayer hybridization would push vHs energies toward
-    the Dirac point and flatten their bandwidth near 1.1°, but no direct spectroscopic measurement of
-    the local density of states at atomic resolution existed to confirm or refute these predictions, leaving
-    the key question of bandwidth versus separation unanswerable.
+  why_it_failed: Continuum models predicted that interlayer hybridization would push
+    vHs energies toward the Dirac point and flatten their bandwidth near 1.1°, but
+    no direct spectroscopic measurement of the local density of states at atomic resolution
+    existed to confirm or refute these predictions, leaving the key question of bandwidth
+    versus separation unanswerable.
   span: s:002
-- approach: Prior STM measurements of AA and AB/BA stacking regions without low-energy electronic structure
-    mapping near the magic angle
+- approach: Prior STM measurements of AA and AB/BA stacking regions without low-energy
+    electronic structure mapping near the magic angle
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Earlier STM work confirmed the spatial moiré reconstruction pattern but had not resolved
-    the low-energy electronic structure at atomic resolution near the magic angle, so the doping-dependent
-    LDOS needed to identify the correlated gap remained unmeasured.
+  why_it_failed: Earlier STM work confirmed the spatial moiré reconstruction pattern
+    but had not resolved the low-energy electronic structure at atomic resolution
+    near the magic angle, so the doping-dependent LDOS needed to identify the correlated
+    gap remained unmeasured.
   span: s:004
-- approach: Attributing correlated insulating behavior to disorder or strain without simultaneous mapping
-    of atomic reconstruction and doping-dependent LDOS on the same device
+- approach: Attributing correlated insulating behavior to disorder or strain without
+    simultaneous mapping of atomic reconstruction and doping-dependent LDOS on the
+    same device
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without simultaneously mapping both the atomic reconstruction and the doping-dependent
-    LDOS on the same clean device, it was impossible to disentangle whether the insulating behavior originated
-    from many-body interactions, extrinsic disorder, or strain-induced effects, leaving the mechanism
-    unidentified.
+  why_it_failed: Without simultaneously mapping both the atomic reconstruction and
+    the doping-dependent LDOS on the same clean device, it was impossible to disentangle
+    whether the insulating behavior originated from many-body interactions, extrinsic
+    disorder, or strain-induced effects, leaving the mechanism unidentified.
   span: s:004
-- approach: Theoretical modeling of correlated states without a firm experimental anchor for whether vHs
-    separation or vHs bandwidth is the relevant energy scale
+- approach: Theoretical modeling of correlated states without a firm experimental
+    anchor for whether vHs separation or vHs bandwidth is the relevant energy scale
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Theoretical models of correlated phases lacked an experimental determination of which
-    energy scale—bandwidth or separation—was minimized at the magic angle, making it impossible to constrain
-    the interaction-to-bandwidth ratio J = U²/t and anchor predictions to measurement.
+  why_it_failed: Theoretical models of correlated phases lacked an experimental determination
+    of which energy scale—bandwidth or separation—was minimized at the magic angle,
+    making it impossible to constrain the interaction-to-bandwidth ratio J = U²/t
+    and anchor predictions to measurement.
   span: s:010
 operator_interface:
   requires:
-  - A two-parameter family of systems parameterized by a twist or coupling angle θ spanning a continuous
-    range
-  - Spectroscopic access to local density of states at sub-meV energy resolution and atomic spatial resolution
-  - Ability to independently tune carrier density (gating) to track spectral feature evolution through
-    a reference energy
-  - Substrate or environment decoupled sufficiently to avoid extraneous superlattice perturbations
+  - A two-parameter family of systems parameterized by a twist or coupling angle θ
+    spanning a continuous range
+  - Spectroscopic access to local density of states at sub-meV energy resolution and
+    atomic spatial resolution
+  - Ability to independently tune carrier density (gating) to track spectral feature
+    evolution through a reference energy
+  - Substrate or environment decoupled sufficiently to avoid extraneous superlattice
+    perturbations
   produces:
-  - Identification of the parameter θ* at which a single spectral feature's bandwidth is minimized, distinguishing
-    it from inter-feature separation
-  - A dimensionless coupling ratio J = U²/t evaluated at θ* that ranks correlated-phase propensity across
-    the parameter family
-  - Doping-dependent gap magnitude anchored to the spectral feature crossing a reference energy
+  - Identification of the parameter θ* at which a single spectral feature's bandwidth
+    is minimized, distinguishing it from inter-feature separation
+  - A dimensionless coupling ratio J = U²/t evaluated at θ* that ranks correlated-phase
+    propensity across the parameter family
+  - Doping-dependent gap magnitude anchored to the spectral feature crossing a reference
+    energy
   conflicts_with:
-  - When inter-feature separation (not bandwidth) is the dominant energy scale, this operator's minimization
-    criterion selects the wrong parameter
-  - When disorder or strain broadening exceeds the intrinsic bandwidth, the bandwidth minimum becomes
-    unresolvable
+  - When inter-feature separation (not bandwidth) is the dominant energy scale, this
+    operator's minimization criterion selects the wrong parameter
+  - When disorder or strain broadening exceeds the intrinsic bandwidth, the bandwidth
+    minimum becomes unresolvable
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: spectral_bandwidth_minimization_discrimination
-  abstract_form: 'Across a continuous family of coupled subsystems parameterized by a geometric angle
-    θ, measure the bandwidth of individual spectral features and their mutual separation as independent
-    functions of θ, then identify the parameter θ* where bandwidth (not separation) is minimized as the
-    operating point for strong-correlation emergence.
+  abstract_form: 'Across a continuous family of coupled subsystems parameterized by
+    a geometric angle θ, measure the bandwidth of individual spectral features and
+    their mutual separation as independent functions of θ, then identify the parameter
+    θ* where bandwidth (not separation) is minimized as the operating point for strong-correlation
+    emergence.
 
     '
-  before_state: 'A family of coupled subsystems indexed by a continuous geometric parameter θ, each exhibiting
-    multiple spectral features whose energies and widths vary with θ. Two candidate energy scales—individual
-    feature bandwidth and inter-feature separation—both vary with θ, and their relative behavior is unknown.
+  before_state: 'A family of coupled subsystems indexed by a continuous geometric
+    parameter θ, each exhibiting multiple spectral features whose energies and widths
+    vary with θ. Two candidate energy scales—individual feature bandwidth and inter-feature
+    separation—both vary with θ, and their relative behavior is unknown.
 
     '
-  obstacle: 'Two competing energy scales (bandwidth vs. separation) both vary monotonically or near-monotonically
-    with θ, making it impossible to determine which scale controls the emergence of a correlated phase
-    without independently resolving both as functions of θ at sub-feature-width resolution.
+  obstacle: 'Two competing energy scales (bandwidth vs. separation) both vary monotonically
+    or near-monotonically with θ, making it impossible to determine which scale controls
+    the emergence of a correlated phase without independently resolving both as functions
+    of θ at sub-feature-width resolution.
 
     '
-  transformation: '(1) Fabricate a family of devices spanning a range of θ. (2) At each θ, resolve individual
-    spectral features at sub-feature-width energy resolution and atomic spatial resolution. (3) Extract
-    bandwidth and separation as independent functions of θ. (4) Identify θ* where bandwidth is minimized.
-    (5) Tune a conjugate parameter (carrier density) to drive a spectral feature through a reference energy
-    and observe gap emergence, confirming many-body origin. (6) Evaluate the dimensionless ratio J = U²/t
-    at θ* to rank correlation propensity.
+  transformation: '(1) Fabricate a family of devices spanning a range of θ. (2) At
+    each θ, resolve individual spectral features at sub-feature-width energy resolution
+    and atomic spatial resolution. (3) Extract bandwidth and separation as independent
+    functions of θ. (4) Identify θ* where bandwidth is minimized. (5) Tune a conjugate
+    parameter (carrier density) to drive a spectral feature through a reference energy
+    and observe gap emergence, confirming many-body origin. (6) Evaluate the dimensionless
+    ratio J = U²/t at θ* to rank correlation propensity.
 
     '
-  invariant_exploited: 'The ratio J = U²/t is maximized when t is minimized, provided U varies slowly
-    with θ relative to t. This decouples the bandwidth-minimization criterion from the separation criterion,
-    allowing unambiguous identification of the controlling energy scale.
+  invariant_exploited: 'The ratio J = U²/t is maximized when t is minimized, provided
+    U varies slowly with θ relative to t. This decouples the bandwidth-minimization
+    criterion from the separation criterion, allowing unambiguous identification of
+    the controlling energy scale.
 
     '
-  cost_paid: 'Requires atomic-resolution spectroscopy at cryogenic temperatures across multiple independently
-    fabricated devices at different θ values; each device must be individually characterized, making the
-    measurement campaign expensive in fabrication and measurement time. The mean-field (Hartree-Fock)
-    modeling used to extract U assumes a single-band approximation and neglects correlation-induced lifetime
+  cost_paid: 'Requires atomic-resolution spectroscopy at cryogenic temperatures across
+    multiple independently fabricated devices at different θ values; each device must
+    be individually characterized, making the measurement campaign expensive in fabrication
+    and measurement time. The mean-field (Hartree-Fock) modeling used to extract U
+    assumes a single-band approximation and neglects correlation-induced lifetime
     broadening.
 
     '
   preconditions:
-  - A continuous, tunable geometric parameter θ that modifies inter-layer or inter-subsystem coupling
-    without destroying subsystem integrity
-  - Spectroscopic probe with energy resolution finer than the narrowest expected bandwidth and spatial
-    resolution sufficient to isolate individual coupling-domain sites
-  - Independent gating or doping knob to shift spectral features through a reference energy without altering
-    θ
-  - Substrate or environment sufficiently decoupled (e.g., large twist to substrate lattice) to avoid
-    extraneous superlattice modulation of the spectrum
+  - A continuous, tunable geometric parameter θ that modifies inter-layer or inter-subsystem
+    coupling without destroying subsystem integrity
+  - Spectroscopic probe with energy resolution finer than the narrowest expected bandwidth
+    and spatial resolution sufficient to isolate individual coupling-domain sites
+  - Independent gating or doping knob to shift spectral features through a reference
+    energy without altering θ
+  - Substrate or environment sufficiently decoupled (e.g., large twist to substrate
+    lattice) to avoid extraneous superlattice modulation of the spectrum
   failure_modes:
-  - When bandwidth and separation are minimized at the same θ, the discrimination between the two candidate
-    scales is lost and the operator cannot identify the controlling mechanism
-  - When disorder or strain broadening exceeds the intrinsic bandwidth at small θ, the bandwidth minimum
-    becomes experimentally inaccessible and the operator returns a spurious or absent minimum
-  - When U does not vary slowly with θ (e.g., strong angle-dependent screening), the J = U²/t maximization
-    no longer coincides with bandwidth minimization, invalidating the ranking criterion
-  - When the subsystem cannot be fabricated cleanly at the target θ (e.g., structural relaxation or reconstruction
-    alters the effective angle), the measured bandwidth reflects the relaxed rather than the nominal geometry
+  - When bandwidth and separation are minimized at the same θ, the discrimination
+    between the two candidate scales is lost and the operator cannot identify the
+    controlling mechanism
+  - When disorder or strain broadening exceeds the intrinsic bandwidth at small θ,
+    the bandwidth minimum becomes experimentally inaccessible and the operator returns
+    a spurious or absent minimum
+  - When U does not vary slowly with θ (e.g., strong angle-dependent screening), the
+    J = U²/t maximization no longer coincides with bandwidth minimization, invalidating
+    the ranking criterion
+  - When the subsystem cannot be fabricated cleanly at the target θ (e.g., structural
+    relaxation or reconstruction alters the effective angle), the measured bandwidth
+    reflects the relaxed rather than the nominal geometry
 sources:
 - id: ARXIV-1812.08776
   title: Maximized electron interactions at the magic angle in twisted bilayer graphene
@@ -214,6 +238,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

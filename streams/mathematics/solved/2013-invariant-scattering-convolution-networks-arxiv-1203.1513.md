@@ -12,147 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b4b93696e506718f6b144d1fa8ddb1c56bb901e152d47be152867c91db186c8d
-one_sentence_insight: Cascading wavelet convolutions with modulus non-linearity and low-pass averaging
-  yields translation-invariant image descriptors that are provably stable to small deformations.
-the_trick: Replace the linear wavelet transform with a non-linear modulus operator applied to wavelet
-  coefficients, then smooth with a low-pass filter to achieve local translation invariance; iterate this
-  cascade so that second-order paths recover the high-frequency detail lost by the first averaging step.
-  Energy conservation guarantees no information is lost across layers, and the contractive propagator
+one_sentence_insight: Cascading wavelet convolutions with modulus non-linearity and
+  low-pass averaging yields translation-invariant image descriptors that are provably
+  stable to small deformations.
+the_trick: Replace the linear wavelet transform with a non-linear modulus operator
+  applied to wavelet coefficients, then smooth with a low-pass filter to achieve local
+  translation invariance; iterate this cascade so that second-order paths recover
+  the high-frequency detail lost by the first averaging step. Energy conservation
+  guarantees no information is lost across layers, and the contractive propagator
   ensures deeper layers contribute diminishing but bounded energy.
-counterfactual: Without the modulus non-linearity, any linear operator commuting with translations produces
-  a trivially zero integral for band-pass wavelets, making it impossible to build any translation-invariant
-  representation from wavelets alone. Simply taking global L1 norms of wavelet coefficients does yield
-  invariants but destroys all non-zero frequency information, collapsing the representation into something
-  too crude for discrimination.
+counterfactual: Without the modulus non-linearity, any linear operator commuting with
+  translations produces a trivially zero integral for band-pass wavelets, making it
+  impossible to build any translation-invariant representation from wavelets alone.
+  Simply taking global L1 norms of wavelet coefficients does yield invariants but
+  destroys all non-zero frequency information, collapsing the representation into
+  something too crude for discrimination.
 enabling_conditions:
-- Wavelet frame must be tight (admissibility constant epsilon near zero) for energy conservation to hold
-  exactly
-- Modulus must be the sole non-linearity; replacing it with max-pooling or other operators breaks the
-  Lipschitz deformation-stability proof
+- Wavelet frame must be tight (admissibility constant epsilon near zero) for energy
+  conservation to hold exactly
+- Modulus must be the sole non-linearity; replacing it with max-pooling or other operators
+  breaks the Lipschitz deformation-stability proof
 - Wavelet must have compact support in a dyadic annulus in frequency space
-- Energy decays exponentially with path length, so a shallow cascade (2-3 layers) suffices for typical
-  images
+- Energy decays exponentially with path length, so a shallow cascade (2-3 layers)
+  suffices for typical images
 problem_structure:
-  objects: Multi-dimensional signals (images) x in L2(R^2), band-pass wavelet filters psi_lambda parameterized
-    by scale and rotation, low-pass scaling filters phi, and deformation maps tau(u) with bounded gradient
-    norm.
-  unknown: A representation map Phi(x) that is simultaneously translation-invariant, Lipschitz-stable
-    under small non-rigid deformations, and retains enough high-frequency structure to discriminate textures
-    and fine features.
-  constraints: The representation must commute with global translations (invariance), satisfy a Lipschitz
-    bound ||Phi(x) - Phi(L_tau x)|| <= C ||nabla tau|| for small deformations, and preserve enough spectral
-    content to distinguish signals sharing the same Fourier power spectrum.
-  objective: Construct a multi-layer cascade of convolutions, moduli, and averagings whose output coefficients
-    are provably deformation-stable, translation-invariant, and energy-conserving, enabling a simple kernel
-    classifier to achieve strong image recognition.
-  regime: Finite-energy 2D signals on compact support; moderate deformations with small gradient norm;
-    practical image classification where within-class variability spans translations, rotations, and non-rigid
-    distortions.
-  invariants: Total signal energy ||x||^2 is conserved across the full scattering cascade when the frame
-    is tight; energy at each successive layer decays geometrically; the modulus is the unique pointwise
-    operator commuting with translations and deformations while preserving L2 stability.
+  objects: Multi-dimensional signals (images) x in L2(R^2), band-pass wavelet filters
+    psi_lambda parameterized by scale and rotation, low-pass scaling filters phi,
+    and deformation maps tau(u) with bounded gradient norm.
+  unknown: A representation map Phi(x) that is simultaneously translation-invariant,
+    Lipschitz-stable under small non-rigid deformations, and retains enough high-frequency
+    structure to discriminate textures and fine features.
+  constraints: The representation must commute with global translations (invariance),
+    satisfy a Lipschitz bound ||Phi(x) - Phi(L_tau x)|| <= C ||nabla tau|| for small
+    deformations, and preserve enough spectral content to distinguish signals sharing
+    the same Fourier power spectrum.
+  objective: Construct a multi-layer cascade of convolutions, moduli, and averagings
+    whose output coefficients are provably deformation-stable, translation-invariant,
+    and energy-conserving, enabling a simple kernel classifier to achieve strong image
+    recognition.
+  regime: Finite-energy 2D signals on compact support; moderate deformations with
+    small gradient norm; practical image classification where within-class variability
+    spans translations, rotations, and non-rigid distortions.
+  invariants: Total signal energy ||x||^2 is conserved across the full scattering
+    cascade when the frame is tight; energy at each successive layer decays geometrically;
+    the modulus is the unique pointwise operator commuting with translations and deformations
+    while preserving L2 stability.
 failed_attempts:
 - approach: Fourier modulus invariance
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: 'The Fourier modulus |x_hat| is translation-invariant but catastrophically unstable at
-    high frequencies: even an arbitrarily small dilation can make the difference of Fourier moduli arbitrarily
-    large, violating the Lipschitz deformation-stability condition.'
+  why_it_failed: 'The Fourier modulus |x_hat| is translation-invariant but catastrophically
+    unstable at high frequencies: even an arbitrarily small dilation can make the
+    difference of Fourier moduli arbitrarily large, violating the Lipschitz deformation-stability
+    condition.'
   span: s:013
 - approach: Registration invariants
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Registration invariants x(u - a(x)) carry more information than Fourier modulus but inherit
-    the same high-frequency instability via the Plancherel formula, so they also fail the Lipschitz deformation
-    bound.
+  why_it_failed: Registration invariants x(u - a(x)) carry more information than Fourier
+    modulus but inherit the same high-frequency instability via the Plancherel formula,
+    so they also fail the Lipschitz deformation bound.
   span: s:014
 - approach: Linear wavelet transform used directly as features
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Wavelet transforms are localized and stable to deformations, but they are translation-covariant
-    rather than invariant, so a kernel classifier operating on raw wavelet coefficients cannot distinguish
-    shifted versions of the same pattern.
+  why_it_failed: Wavelet transforms are localized and stable to deformations, but
+    they are translation-covariant rather than invariant, so a kernel classifier operating
+    on raw wavelet coefficients cannot distinguish shifted versions of the same pattern.
   span: s:015
 - approach: Global L1 norms of wavelet coefficients
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Taking L1 norms ||x * psi_lambda||_1 does produce translation-invariant quantities, but
-    it destroys all non-zero frequency information, making the representation too coarse to discriminate
-    textures and fine structures.
+  why_it_failed: Taking L1 norms ||x * psi_lambda||_1 does produce translation-invariant
+    quantities, but it destroys all non-zero frequency information, making the representation
+    too coarse to discriminate textures and fine structures.
   span: s:021
 operator_interface:
   requires:
-  - Input signal lives in L2(R^d) or L2(Z^d) with a well-defined convolution against dilated/rotated band-pass
-    filters forming a tight or near-tight frame
-  - Deformations of interest have bounded gradient norm (small |∇τ|) so that Lipschitz stability bounds
-    hold
-  - A low-pass scaling filter φ exists whose support is strictly larger than the band-pass filters' support
-    (scale separation)
+  - Input signal lives in L2(R^d) or L2(Z^d) with a well-defined convolution against
+    dilated/rotated band-pass filters forming a tight or near-tight frame
+  - Deformations of interest have bounded gradient norm (small |∇τ|) so that Lipschitz
+    stability bounds hold
+  - A low-pass scaling filter φ exists whose support is strictly larger than the band-pass
+    filters' support (scale separation)
   produces:
-  - A multi-order coefficient array that is locally translation-invariant (invariant to shifts smaller
-    than 2^J) and Lipschitz-stable to small deformations
-  - Energy-conservation guarantee ‖S_J[P_J]x‖ ≤ ‖x‖ with equality for tight frames, ensuring no information
-    loss
-  - Exponentially decaying energy across cascade depth, bounding the number of layers needed
+  - A multi-order coefficient array that is locally translation-invariant (invariant
+    to shifts smaller than 2^J) and Lipschitz-stable to small deformations
+  - Energy-conservation guarantee ‖S_J[P_J]x‖ ≤ ‖x‖ with equality for tight frames,
+    ensuring no information loss
+  - Exponentially decaying energy across cascade depth, bounding the number of layers
+    needed
   conflicts_with:
-  - Replacing the modulus non-linearity with max-pooling or other non-linearities breaks the Lipschitz
-    deformation-stability proof
-  - Using a non-tight frame (ε > 0) degrades energy conservation to a strict inequality, weakening the
-    information-retention guarantee
-  - Signals with very dense wavelet coefficient distributions (uniform textures) require deeper cascades
-    than the exponential decay bound suggests
+  - Replacing the modulus non-linearity with max-pooling or other non-linearities
+    breaks the Lipschitz deformation-stability proof
+  - Using a non-tight frame (ε > 0) degrades energy conservation to a strict inequality,
+    weakening the information-retention guarantee
+  - Signals with very dense wavelet coefficient distributions (uniform textures) require
+    deeper cascades than the exponential decay bound suggests
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A cascaded multi-layer operator applies band-pass filtering, pointwise modulus, and
-    low-pass averaging in successive layers to produce a hierarchy of locally translation-invariant, deformation-stable
-    coefficients whose total energy is conserved across all layers.
+  abstract_form: 'A cascaded multi-layer operator applies band-pass filtering, pointwise
+    modulus, and low-pass averaging in successive layers to produce a hierarchy of
+    locally translation-invariant, deformation-stable coefficients whose total energy
+    is conserved across all layers.
 
     '
-  before_state: 'A signal x in L2(R^d) with translation-covariant linear representations (e.g., wavelet
-    coefficients) that change arbitrarily under small shifts, and no stable invariant representation available
-    at high frequencies.
+  before_state: 'A signal x in L2(R^d) with translation-covariant linear representations
+    (e.g., wavelet coefficients) that change arbitrarily under small shifts, and no
+    stable invariant representation available at high frequencies.
 
     '
-  obstacle: 'Linear translation-covariant operators cannot produce translation-invariant outputs (the
-    integral of a band-pass wavelet is zero), while the only pointwise non-linearity preserving L2 stability
-    and commuting with translations is the modulus |·|; naively applying it and averaging globally destroys
-    all high-frequency discriminative information.
+  obstacle: 'Linear translation-covariant operators cannot produce translation-invariant
+    outputs (the integral of a band-pass wavelet is zero), while the only pointwise
+    non-linearity preserving L2 stability and commuting with translations is the modulus
+    |·|; naively applying it and averaging globally destroys all high-frequency discriminative
+    information.
 
     '
-  transformation: 'At each layer m, convolve the previous layer''s outputs with a bank of dilated/rotated
-    band-pass filters ψ_λ, apply the modulus |·|, then convolve with a low-pass filter φ_{2^J} to obtain
-    local translation invariance; feed these outputs as inputs to the next layer, recovering high-frequency
-    structure lost by the first averaging.
+  transformation: 'At each layer m, convolve the previous layer''s outputs with a
+    bank of dilated/rotated band-pass filters ψ_λ, apply the modulus |·|, then convolve
+    with a low-pass filter φ_{2^J} to obtain local translation invariance; feed these
+    outputs as inputs to the next layer, recovering high-frequency structure lost
+    by the first averaging.
 
     '
-  invariant_exploited: 'Energy conservation of a tight wavelet frame (‖x‖² = ‖x ⋆ φ‖² + Σ_λ ‖x ⋆ ψ_λ‖²)
-    guarantees that the cascade partitions signal energy across scales without loss; the modulus is the
-    unique pointwise operator that is simultaneously translation-equivariant, deformation-commuting, and
-    L2-stable.
+  invariant_exploited: 'Energy conservation of a tight wavelet frame (‖x‖² = ‖x ⋆
+    φ‖² + Σ_λ ‖x ⋆ ψ_λ‖²) guarantees that the cascade partitions signal energy across
+    scales without loss; the modulus is the unique pointwise operator that is simultaneously
+    translation-equivariant, deformation-commuting, and L2-stable.
 
     '
-  cost_paid: 'Computational cost of O(m_max · |Λ|) convolutions where |Λ| is the number of filter orientations/scales
-    per layer; exponential energy decay with path length m means deeper layers contribute diminishing
-    information, capping useful depth; the low-pass averaging at scale 2^J sacrifices invariance at scales
-    finer than 2^J.
+  cost_paid: 'Computational cost of O(m_max · |Λ|) convolutions where |Λ| is the number
+    of filter orientations/scales per layer; exponential energy decay with path length
+    m means deeper layers contribute diminishing information, capping useful depth;
+    the low-pass averaging at scale 2^J sacrifices invariance at scales finer than
+    2^J.
 
     '
   preconditions:
-  - Band-pass filters form a tight or near-tight frame (admissibility constant ε small) over the frequency
-    plane
+  - Band-pass filters form a tight or near-tight frame (admissibility constant ε small)
+    over the frequency plane
   - Input signal is in L2 with compact or rapidly decaying support
   - Deformations to be tolerated have small gradient norm (bounded |∇τ|)
-  - Low-pass filter φ has support strictly larger than band-pass filters (scale separation J > 0)
+  - Low-pass filter φ has support strictly larger than band-pass filters (scale separation
+    J > 0)
   failure_modes:
-  - Replacing modulus with max-pooling or other non-linearities voids the Lipschitz deformation-stability
-    guarantee
-  - For signals with very dense wavelet coefficient distributions (e.g., uniform textures), higher-order
-    coefficients remain significant longer, requiring more cascade layers than the exponential decay bound
-    predicts
-  - Non-tight frames (ε > 0) reduce energy conservation to an inequality, weakening the information-retention
-    guarantee
-  - Global (not local) translation invariance is not achieved; shifts larger than 2^J are not absorbed
-    by the low-pass averaging
+  - Replacing modulus with max-pooling or other non-linearities voids the Lipschitz
+    deformation-stability guarantee
+  - For signals with very dense wavelet coefficient distributions (e.g., uniform textures),
+    higher-order coefficients remain significant longer, requiring more cascade layers
+    than the exponential decay bound predicts
+  - Non-tight frames (ε > 0) reduce energy conservation to an inequality, weakening
+    the information-retention guarantee
+  - Global (not local) translation invariance is not achieved; shifts larger than
+    2^J are not absorbed by the low-pass averaging
 sources:
 - id: ARXIV-1203.1513
   title: Invariant Scattering Convolution Networks
@@ -200,6 +213,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

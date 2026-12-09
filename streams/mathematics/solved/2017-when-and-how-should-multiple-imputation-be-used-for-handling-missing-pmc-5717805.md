@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-5717805
 kind: solved_problem
-title: When and how should multiple imputation be used for handling missing data in randomised clinical
-  trials – a practical guide with flowcharts
+title: When and how should multiple imputation be used for handling missing data in
+  randomised clinical trials – a practical guide with flowcharts
 year: 2017
 streams:
 - mathematics
@@ -13,143 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 9984b1ef9d2e86b438bc7725e0925527401804d7b3a7af266eeafe241c95acd0
-one_sentence_insight: Multiple imputation replaces each missing value with random plausible draws across
-  many datasets, then pools results to yield unbiased estimates under missing-at-random without discarding
-  participants.
-the_trick: The imputation model must be compatible with—or more general than—the analysis model, so every
-  interaction, transformation, and covariate in the analysis is also represented during imputation. This
-  prevents silent bias from model mismatch while Rubin's rules correctly inflate variance to account for
-  uncertainty about the true missing values.
-counterfactual: Without multiple imputation, analysts default to complete-case analysis or single imputation,
-  both of which systematically overestimate benefit and underestimate harm when data are not missing completely
-  at random. Single imputation further underestimates variability by treating each imputed value as if
-  it were observed.
+one_sentence_insight: Multiple imputation replaces each missing value with random
+  plausible draws across many datasets, then pools results to yield unbiased estimates
+  under missing-at-random without discarding participants.
+the_trick: The imputation model must be compatible with—or more general than—the analysis
+  model, so every interaction, transformation, and covariate in the analysis is also
+  represented during imputation. This prevents silent bias from model mismatch while
+  Rubin's rules correctly inflate variance to account for uncertainty about the true
+  missing values.
+counterfactual: Without multiple imputation, analysts default to complete-case analysis
+  or single imputation, both of which systematically overestimate benefit and underestimate
+  harm when data are not missing completely at random. Single imputation further underestimates
+  variability by treating each imputed value as if it were observed.
 enabling_conditions:
 - Missingness mechanism is MAR (or MCAR), which is untestable from observed data alone
-- Imputation model includes all covariates, interactions, and transformations present in the analysis
-  model (compatibility)
-- Sufficient number of imputations (50 or more) to reduce sampling variability from the imputation process
-- Sensitivity analyses (best-worst / worst-best case scenarios) are run to bound potential MNAR impact
-- Missingness proportion is moderate (below ~40% on key variables) for results to be more than hypothesis-generating
+- Imputation model includes all covariates, interactions, and transformations present
+  in the analysis model (compatibility)
+- Sufficient number of imputations (50 or more) to reduce sampling variability from
+  the imputation process
+- Sensitivity analyses (best-worst / worst-best case scenarios) are run to bound potential
+  MNAR impact
+- Missingness proportion is moderate (below ~40% on key variables) for results to
+  be more than hypothesis-generating
 problem_structure:
-  objects: A randomised clinical trial dataset with participants assigned to treatment arms, each having
-    a vector of observed and potentially missing outcome and covariate values, plus auxiliary variables
-    that may predict missingness.
-  unknown: The true intervention effect (e.g., treatment arm difference in outcome means) adjusted for
-    the bias introduced by selectively missing data points.
-  constraints: The missingness mechanism (MCAR, MAR, or MNAR) is fundamentally unidentifiable from observed
-    data alone; MAR and MNAR produce identical observed-data distributions, creating an irreducible uncertainty
-    that no statistical test can resolve.
-  objective: Produce an unbiased point estimate of the intervention effect with correctly calibrated standard
-    errors that reflect both sampling variability and uncertainty about missing values, valid under the
-    MAR assumption.
-  regime: Finite-sample regime typical of clinical trials (hundreds to thousands of participants) with
-    moderate missingness (5–40% on key variables); asymptotic theory for Rubin's rules assumes large M
-    (number of imputations) and proper posterior draws.
-  invariants: Under MCAR, complete-case analysis remains unbiased (though inefficient); under MAR, the
-    complete-data likelihood factorises such that valid inferences depend only on observed data and the
-    MAR assumption; Rubin's total variance decomposition T = U_bar + (1 + 1/M)B is invariant to the number
-    of imputations M in expectation.
+  objects: A randomised clinical trial dataset with participants assigned to treatment
+    arms, each having a vector of observed and potentially missing outcome and covariate
+    values, plus auxiliary variables that may predict missingness.
+  unknown: The true intervention effect (e.g., treatment arm difference in outcome
+    means) adjusted for the bias introduced by selectively missing data points.
+  constraints: The missingness mechanism (MCAR, MAR, or MNAR) is fundamentally unidentifiable
+    from observed data alone; MAR and MNAR produce identical observed-data distributions,
+    creating an irreducible uncertainty that no statistical test can resolve.
+  objective: Produce an unbiased point estimate of the intervention effect with correctly
+    calibrated standard errors that reflect both sampling variability and uncertainty
+    about missing values, valid under the MAR assumption.
+  regime: Finite-sample regime typical of clinical trials (hundreds to thousands of
+    participants) with moderate missingness (5–40% on key variables); asymptotic theory
+    for Rubin's rules assumes large M (number of imputations) and proper posterior
+    draws.
+  invariants: Under MCAR, complete-case analysis remains unbiased (though inefficient);
+    under MAR, the complete-data likelihood factorises such that valid inferences
+    depend only on observed data and the MAR assumption; Rubin's total variance decomposition
+    T = U_bar + (1 + 1/M)B is invariant to the number of imputations M in expectation.
 failed_attempts:
 - approach: Complete-case analysis (excluding any participant with missing data)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Complete-case analysis discards entire participants with any missing value, reducing
-    statistical power and producing systematically biased estimates that overestimate benefit and underestimate
-    harm when data are not MCAR, because the excluded participants are non-randomly distributed across
-    treatment arms.
+  why_it_failed: Complete-case analysis discards entire participants with any missing
+    value, reducing statistical power and producing systematically biased estimates
+    that overestimate benefit and underestimate harm when data are not MCAR, because
+    the excluded participants are non-randomly distributed across treatment arms.
   span: s:015
 - approach: Single imputation (e.g., last observation carried forward, mean imputation)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Single imputation replaces missing values with a fixed deterministic rule, which underestimates
-    variability because each imputed value carries the same weight as an observed value, and the assumptions
-    required (e.g., that missing values equal the last observed value) are often unrealistic, leading
-    to artificially narrow confidence intervals.
+  why_it_failed: Single imputation replaces missing values with a fixed deterministic
+    rule, which underestimates variability because each imputed value carries the
+    same weight as an observed value, and the assumptions required (e.g., that missing
+    values equal the last observed value) are often unrealistic, leading to artificially
+    narrow confidence intervals.
   span: s:017
-- approach: Naive imputation model incompatible with the analysis model (omitting interactions or transformations)
+- approach: Naive imputation model incompatible with the analysis model (omitting
+    interactions or transformations)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: When the imputation model omits interactions, transformations, or covariates present
-    in the analysis model, the resulting estimates are silently invalid because the imputation does not
-    preserve the relationships the analysis model depends on, creating a model-mismatch bias that cannot
-    be detected from the output.
+  why_it_failed: When the imputation model omits interactions, transformations, or
+    covariates present in the analysis model, the resulting estimates are silently
+    invalid because the imputation does not preserve the relationships the analysis
+    model depends on, creating a model-mismatch bias that cannot be detected from
+    the output.
   span: s:028
 operator_interface:
   requires:
-  - A dataset with partially observed entries whose missingness mechanism is at least MAR (or sensitivity-bounded
-    MNAR)
-  - A pre-specified analysis model whose covariates, interactions, and transformations are known a priori
-  - Auxiliary or covariate variables correlated with the missing entries to inform plausible-value sampling
+  - A dataset with partially observed entries whose missingness mechanism is at least
+    MAR (or sensitivity-bounded MNAR)
+  - A pre-specified analysis model whose covariates, interactions, and transformations
+    are known a priori
+  - Auxiliary or covariate variables correlated with the missing entries to inform
+    plausible-value sampling
   produces:
-  - A pooled point estimate combining within- and between-imputation variance via Rubin's rules
+  - A pooled point estimate combining within- and between-imputation variance via
+    Rubin's rules
   - Valid frequentist confidence intervals and p-values under the assumed MAR mechanism
   - Sensitivity bounds (best-worst / worst-best) quantifying residual MNAR uncertainty
   conflicts_with:
-  - MNAR mechanism with no sensitivity analysis — imputation is provably biased and no data-driven test
-    can detect this
-  - Missingness exceeding ~40% on key variables — results degrade to hypothesis-generating regardless
-    of method
-  - Analysis model more complex than imputation model (omitted interactions or transformations) — silent
-    incompatibility invalidates results
+  - MNAR mechanism with no sensitivity analysis — imputation is provably biased and
+    no data-driven test can detect this
+  - Missingness exceeding ~40% on key variables — results degrade to hypothesis-generating
+    regardless of method
+  - Analysis model more complex than imputation model (omitted interactions or transformations)
+    — silent incompatibility invalidates results
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: stochastic_completion_and_pooling
-  abstract_form: 'Replace each missing entry in a partially observed dataset with M independent random
-    draws from its conditional distribution given observed entries, analyse each completed dataset separately,
-    then pool point estimates and inflate variance by the between-imputation component to recover valid
-    inference under the assumed missingness mechanism.
+  abstract_form: 'Replace each missing entry in a partially observed dataset with
+    M independent random draws from its conditional distribution given observed entries,
+    analyse each completed dataset separately, then pool point estimates and inflate
+    variance by the between-imputation component to recover valid inference under
+    the assumed missingness mechanism.
 
     '
-  before_state: 'A dataset with partially observed entries where the set of observed entries is fixed
-    but the values at missing positions are unknown; any direct analysis on observed entries alone risks
-    selection bias or power loss.
+  before_state: 'A dataset with partially observed entries where the set of observed
+    entries is fixed but the values at missing positions are unknown; any direct analysis
+    on observed entries alone risks selection bias or power loss.
 
     '
-  obstacle: 'The missingness mechanism (MCAR vs MAR vs MNAR) is fundamentally unidentifiable from observed
-    data alone, so no purely data-driven procedure can confirm which mechanism operates; additionally,
-    naive single-value substitution underestimates total variance by treating imputed values as if they
-    were observed, and model incompatibility between the imputation and analysis steps silently invalidates
+  obstacle: 'The missingness mechanism (MCAR vs MAR vs MNAR) is fundamentally unidentifiable
+    from observed data alone, so no purely data-driven procedure can confirm which
+    mechanism operates; additionally, naive single-value substitution underestimates
+    total variance by treating imputed values as if they were observed, and model
+    incompatibility between the imputation and analysis steps silently invalidates
     results.
 
     '
-  transformation: '(1) For each of M completed datasets, draw missing values from their conditional distributions
-    given observed data and auxiliary variables, ensuring the imputation model is at least as general
-    as the analysis model. (2) Apply the analysis model independently to each completed dataset. (3) Pool:
-    point estimate = mean of M estimates; total variance T = U_bar + (1 + 1/M) B, where U_bar is average
-    within-imputation variance and B is between-imputation variance.
+  transformation: '(1) For each of M completed datasets, draw missing values from
+    their conditional distributions given observed data and auxiliary variables, ensuring
+    the imputation model is at least as general as the analysis model. (2) Apply the
+    analysis model independently to each completed dataset. (3) Pool: point estimate
+    = mean of M estimates; total variance T = U_bar + (1 + 1/M) B, where U_bar is
+    average within-imputation variance and B is between-imputation variance.
 
     '
-  invariant_exploited: 'The law of total variance decomposes total uncertainty into within-imputation
-    and between-imputation components; Rubin''s pooling identity T = U_bar + (1 + 1/M) B is exact under
-    proper imputation, ensuring that the variance inflation factor (1 + 1/M) correctly accounts for the
-    extra uncertainty introduced by not knowing the true missing values.
+  invariant_exploited: 'The law of total variance decomposes total uncertainty into
+    within-imputation and between-imputation components; Rubin''s pooling identity
+    T = U_bar + (1 + 1/M) B is exact under proper imputation, ensuring that the variance
+    inflation factor (1 + 1/M) correctly accounts for the extra uncertainty introduced
+    by not knowing the true missing values.
 
     '
-  cost_paid: 'M-fold increase in analysis computation (M >= 50 recommended); residual bias under MNAR
-    that cannot be eliminated but only bounded by sensitivity analysis; requirement that the imputation
-    model be specified to include all analysis-model covariates, interactions, and transformations, increasing
-    model complexity.
+  cost_paid: 'M-fold increase in analysis computation (M >= 50 recommended); residual
+    bias under MNAR that cannot be eliminated but only bounded by sensitivity analysis;
+    requirement that the imputation model be specified to include all analysis-model
+    covariates, interactions, and transformations, increasing model complexity.
 
     '
   preconditions:
-  - Missingness mechanism is at least MAR conditional on observed variables and auxiliary variables
-  - Imputation model includes every covariate, interaction, and transformation present in the analysis
-    model (or is strictly more general)
-  - Missingness proportion on key variables is below ~40% for results to be more than hypothesis-generating
-  - Sufficient auxiliary variables are available to inform the conditional distributions used for imputation
+  - Missingness mechanism is at least MAR conditional on observed variables and auxiliary
+    variables
+  - Imputation model includes every covariate, interaction, and transformation present
+    in the analysis model (or is strictly more general)
+  - Missingness proportion on key variables is below ~40% for results to be more than
+    hypothesis-generating
+  - Sufficient auxiliary variables are available to inform the conditional distributions
+    used for imputation
   failure_modes:
-  - MNAR mechanism with no sensitivity analysis — imputation is provably biased and the bias direction
-    (overestimation of benefit, underestimation of harm) is systematic
-  - Imputation model omits interactions or transformations present in the analysis model — results are
-    silently invalid due to model incompatibility
-  - Missingness exceeds ~40% on key variables — all methods degrade to hypothesis-generating status
-  - Full-information maximum likelihood alternative breaks down for non-continuous outcomes in most standard
-    software
+  - MNAR mechanism with no sensitivity analysis — imputation is provably biased and
+    the bias direction (overestimation of benefit, underestimation of harm) is systematic
+  - Imputation model omits interactions or transformations present in the analysis
+    model — results are silently invalid due to model incompatibility
+  - Missingness exceeds ~40% on key variables — all methods degrade to hypothesis-generating
+    status
+  - Full-information maximum likelihood alternative breaks down for non-continuous
+    outcomes in most standard software
 sources:
 - id: PMC-5717805
-  title: When and how should multiple imputation be used for handling missing data in randomised clinical
-    trials – a practical guide with flowcharts
+  title: When and how should multiple imputation be used for handling missing data
+    in randomised clinical trials – a practical guide with flowcharts
   url: https://doi.org/10.1186/s12874-017-0442-1
 solves:
 - P-when-and-how-should-multiple-imputation-be-used-for-hand
@@ -192,6 +211,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

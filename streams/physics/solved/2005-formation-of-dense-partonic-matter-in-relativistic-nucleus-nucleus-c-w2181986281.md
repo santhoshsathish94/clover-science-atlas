@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2181986281
 kind: solved_problem
-title: 'Formation of dense partonic matter in relativistic nucleus–nucleus collisions at RHIC: Experimental
-  evaluation by the PHENIX Collaboration'
+title: 'Formation of dense partonic matter in relativistic nucleus–nucleus collisions
+  at RHIC: Experimental evaluation by the PHENIX Collaboration'
 year: 2005
 streams:
 - physics
@@ -13,138 +13,157 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f40ea6e0fce5bb66c2dcb4a026c79da70d65f90d871a8e476ad03b3184703a91
-one_sentence_insight: PHENIX showed that relativistic gold-gold collisions at RHIC produce energy densities
-  exceeding the QCD deconfinement threshold, creating a quark-gluon plasma.
-the_trick: Apply the Bjorken energy density formula ε = (1/(τ_Form·A_T))·dE_T/dy, which converts experimentally
-  measurable final-state transverse energy and multiplicity into a frame-independent, model-independent
-  estimate of the initial energy density in the comoving frame. This bypasses the meaningless Lorentz-boosted
-  energy of the incoming nuclei and instead uses only produced-particle observables, valid whenever the
-  formation time τ_Form greatly exceeds the nuclear crossing time 2R/γ.
-counterfactual: Without the Bjorken estimator, one can only compute a trivial Lorentz-boosted energy density
-  (γ²ρ₀) that is artificially inflated by frame choice and carries no physical information about thermalization
-  or deconfinement. The incoming-nuclei energy density lasts only ~0.13 fm/c—far too short for any scattering—so
-  no meaningful QGP diagnosis is possible.
+one_sentence_insight: PHENIX showed that relativistic gold-gold collisions at RHIC
+  produce energy densities exceeding the QCD deconfinement threshold, creating a quark-gluon
+  plasma.
+the_trick: Apply the Bjorken energy density formula ε = (1/(τ_Form·A_T))·dE_T/dy,
+  which converts experimentally measurable final-state transverse energy and multiplicity
+  into a frame-independent, model-independent estimate of the initial energy density
+  in the comoving frame. This bypasses the meaningless Lorentz-boosted energy of the
+  incoming nuclei and instead uses only produced-particle observables, valid whenever
+  the formation time τ_Form greatly exceeds the nuclear crossing time 2R/γ.
+counterfactual: Without the Bjorken estimator, one can only compute a trivial Lorentz-boosted
+  energy density (γ²ρ₀) that is artificially inflated by frame choice and carries
+  no physical information about thermalization or deconfinement. The incoming-nuclei
+  energy density lasts only ~0.13 fm/c—far too short for any scattering—so no meaningful
+  QGP diagnosis is possible.
 enabling_conditions:
-- A finite formation time τ_Form can be defined for produced secondaries (τ_Form ~ ℏ/m_T).
-- The formation time must satisfy τ_Form >> 2R/γ (≈ 0.13 fm/c for Au at RHIC), ensuring the crossing is
-  complete before particle production.
-- Final-state transverse energy dE_T/dη and charged multiplicity dN_ch/dη are experimentally measurable
-  over a rapidity plateau.
-- The formula is independent of the shape of the dE_T/dy distribution, requiring only that longitudinal
-  velocity in the comoving frame is infinitesimally small.
+- A finite formation time τ_Form can be defined for produced secondaries (τ_Form ~
+  ℏ/m_T).
+- The formation time must satisfy τ_Form >> 2R/γ (≈ 0.13 fm/c for Au at RHIC), ensuring
+  the crossing is complete before particle production.
+- Final-state transverse energy dE_T/dη and charged multiplicity dN_ch/dη are experimentally
+  measurable over a rapidity plateau.
+- The formula is independent of the shape of the dE_T/dy distribution, requiring only
+  that longitudinal velocity in the comoving frame is infinitesimally small.
 problem_structure:
-  objects: Relativistic heavy-ion collision system (Au+Au nuclei at √s_NN = 130–200 GeV), final-state
-    produced particles, transverse energy spectrum dE_T/dη, charged-particle multiplicity dN_ch/dη, nuclear
-    overlap area A_T, proper formation time τ_Form, and the QCD critical energy density ε_C ~ 1 GeV/fm³.
-  unknown: The initial energy density ε_Bj of the produced matter at formation time τ_Form, and whether
-    it exceeds the QCD deconfinement threshold ε_C, thereby confirming quark-gluon plasma formation.
-  constraints: The energy density estimate must be frame-independent and model-independent; the formation
-    time must satisfy τ_Form >> 2R/γ; the system must be highly Lorentz-contracted (γ ~ 107 at RHIC);
-    the near-T_C regime is non-perturbative with strong coupling (Γ > 1), ruling out perturbative QCD
-    pressure calculations.
-  objective: Establish that the measured energy density in central Au+Au collisions exceeds ε_C ~ 1 GeV/fm³,
-    confirming deconfinement, and corroborate this with independent signatures of thermalization (elliptic
-    flow), partonic degrees of freedom (high-p_T suppression), and collectivity.
-  regime: Ultra-relativistic heavy-ion collisions at √s_NN = 20–200 GeV (RHIC energies), where Lorentz
-    contraction factor γ ~ 10–107, nuclear crossing time 2R/γ ~ 0.1–1 fm/c, and the QCD transition is
-    non-perturbative near T_C ~ 170 MeV.
-  invariants: The ratio dE_T/dη ÷ dN/dη ≈ ⟨m_T⟩ is approximately constant (~0.85 GeV) across centralities
-    at fixed beam energy, reflecting a thermal-like particle production mechanism; the Bjorken formula's
-    algebraic identity ε_Bj · τ_Form · A_T = dE_T/dy holds exactly regardless of rapidity distribution
-    shape.
+  objects: Relativistic heavy-ion collision system (Au+Au nuclei at √s_NN = 130–200
+    GeV), final-state produced particles, transverse energy spectrum dE_T/dη, charged-particle
+    multiplicity dN_ch/dη, nuclear overlap area A_T, proper formation time τ_Form,
+    and the QCD critical energy density ε_C ~ 1 GeV/fm³.
+  unknown: The initial energy density ε_Bj of the produced matter at formation time
+    τ_Form, and whether it exceeds the QCD deconfinement threshold ε_C, thereby confirming
+    quark-gluon plasma formation.
+  constraints: The energy density estimate must be frame-independent and model-independent;
+    the formation time must satisfy τ_Form >> 2R/γ; the system must be highly Lorentz-contracted
+    (γ ~ 107 at RHIC); the near-T_C regime is non-perturbative with strong coupling
+    (Γ > 1), ruling out perturbative QCD pressure calculations.
+  objective: Establish that the measured energy density in central Au+Au collisions
+    exceeds ε_C ~ 1 GeV/fm³, confirming deconfinement, and corroborate this with independent
+    signatures of thermalization (elliptic flow), partonic degrees of freedom (high-p_T
+    suppression), and collectivity.
+  regime: Ultra-relativistic heavy-ion collisions at √s_NN = 20–200 GeV (RHIC energies),
+    where Lorentz contraction factor γ ~ 10–107, nuclear crossing time 2R/γ ~ 0.1–1
+    fm/c, and the QCD transition is non-perturbative near T_C ~ 170 MeV.
+  invariants: The ratio dE_T/dη ÷ dN/dη ≈ ⟨m_T⟩ is approximately constant (~0.85 GeV)
+    across centralities at fixed beam energy, reflecting a thermal-like particle production
+    mechanism; the Bjorken formula's algebraic identity ε_Bj · τ_Form · A_T = dE_T/dy
+    holds exactly regardless of rapidity distribution shape.
 failed_attempts:
-- approach: Naive Lorentz-boosted energy density (total mass-energy divided by volume in a boosted frame)
+- approach: Naive Lorentz-boosted energy density (total mass-energy divided by volume
+    in a boosted frame)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A static system with energy density ρ₀ appears as γ²ρ₀ in a boosted frame, making any
-    computed value frame-dependent and trivially adjustable by choosing a sufficiently energetic frame,
-    thus carrying no physical information about particle production or thermalization.
+  why_it_failed: A static system with energy density ρ₀ appears as γ²ρ₀ in a boosted
+    frame, making any computed value frame-dependent and trivially adjustable by choosing
+    a sufficiently energetic frame, thus carrying no physical information about particle
+    production or thermalization.
   span: s:018
 - approach: Energy density of the incoming Lorentz-contracted nuclei (before any interaction)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: For elastic-only interactions the high energy density of the incoming nuclei lasts only
-    t = 2R/γ ≈ 0.13 fm/c for Au at RHIC, far too short for any inelastic scattering to occur unless momentum
-    transfers exceed Q > 1.5 GeV/c, making this quantity physically irrelevant for diagnosing thermalized
-    matter.
+  why_it_failed: For elastic-only interactions the high energy density of the incoming
+    nuclei lasts only t = 2R/γ ≈ 0.13 fm/c for Au at RHIC, far too short for any inelastic
+    scattering to occur unless momentum transfers exceed Q > 1.5 GeV/c, making this
+    quantity physically irrelevant for diagnosing thermalized matter.
   span: s:019
 - approach: Perturbative QCD pressure calculations near the critical temperature
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The transition region near T_C is non-perturbative with a strongly-coupled plasma where
-    the coupling constant is of order unity (Γ > 1), and perturbative QCD pressure calculations show slow
-    convergence toward the Stefan-Boltzmann limit, confirming the near-T_C regime is far from weakly coupled
-    and inaccessible to perturbation theory.
+  why_it_failed: The transition region near T_C is non-perturbative with a strongly-coupled
+    plasma where the coupling constant is of order unity (Γ > 1), and perturbative
+    QCD pressure calculations show slow convergence toward the Stefan-Boltzmann limit,
+    confirming the near-T_C regime is far from weakly coupled and inaccessible to
+    perturbation theory.
   span: s:011
 operator_interface:
   requires:
-  - A highly asymmetric (boosted) initial configuration where the interaction duration in the lab frame
-    is much shorter than the proper-time scale of produced secondaries
-  - Measurable final-state integrated transverse flux per unit rapidity (or equivalent boost-invariant
-    observable)
-  - A lower bound on proper formation time that can be estimated from quantum-mechanical uncertainty (ℏ/m_T)
+  - A highly asymmetric (boosted) initial configuration where the interaction duration
+    in the lab frame is much shorter than the proper-time scale of produced secondaries
+  - Measurable final-state integrated transverse flux per unit rapidity (or equivalent
+    boost-invariant observable)
+  - A lower bound on proper formation time that can be estimated from quantum-mechanical
+    uncertainty (ℏ/m_T)
   produces:
-  - A frame-independent, model-independent lower-bound estimate of initial energy density in the comoving
-    frame
-  - A single scalar quantity directly comparable to a theoretical phase-transition threshold
+  - A frame-independent, model-independent lower-bound estimate of initial energy
+    density in the comoving frame
+  - A single scalar quantity directly comparable to a theoretical phase-transition
+    threshold
   conflicts_with:
-  - Systems that do not thermalize or reach local equilibrium (no meaningful comoving frame)
-  - Regimes where the lab-frame crossing time is comparable to or exceeds the proper formation time (low-boost
-    limit)
-  - Cases where the final-state rapidity distribution has no plateau and formation time is ill-defined
+  - Systems that do not thermalize or reach local equilibrium (no meaningful comoving
+    frame)
+  - Regimes where the lab-frame crossing time is comparable to or exceeds the proper
+    formation time (low-boost limit)
+  - Cases where the final-state rapidity distribution has no plateau and formation
+    time is ill-defined
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: symmetry_invariant_observable_projection
-  abstract_form: 'Reformulate a frame-dependent, trivially boostable energy density into a Lorentz-invariant
-    estimator by expressing it as the ratio of a measured final-state integrated transverse flux to a
-    proper-time × transverse-area volume element, exploiting boost invariance of the central rapidity
-    plateau.
+  abstract_form: 'Reformulate a frame-dependent, trivially boostable energy density
+    into a Lorentz-invariant estimator by expressing it as the ratio of a measured
+    final-state integrated transverse flux to a proper-time × transverse-area volume
+    element, exploiting boost invariance of the central rapidity plateau.
 
     '
-  before_state: 'A high-energy collision system where the only accessible energy-density measure is the
-    naive lab-frame total energy divided by a volume, which scales as γ²ρ₀ and is therefore frame-dependent
-    and physically uninformative about the produced state.
+  before_state: 'A high-energy collision system where the only accessible energy-density
+    measure is the naive lab-frame total energy divided by a volume, which scales
+    as γ²ρ₀ and is therefore frame-dependent and physically uninformative about the
+    produced state.
 
     '
-  obstacle: 'The naive energy density is trivially adjustable by choosing a Lorentz frame; moreover, the
-    lab-frame interaction duration (2R/γ) is too short for any inelastic scattering to occur, making the
-    pre-collision energy density irrelevant to phase-structure determination.
+  obstacle: 'The naive energy density is trivially adjustable by choosing a Lorentz
+    frame; moreover, the lab-frame interaction duration (2R/γ) is too short for any
+    inelastic scattering to occur, making the pre-collision energy density irrelevant
+    to phase-structure determination.
 
     '
-  transformation: 'Switch to the comoving (proper-time) representation: compute ε = (1/(τ_Form · A_T))
-    · dE_T/dy, where dE_T/dy is the experimentally measured transverse energy per unit rapidity, τ_Form
-    is the proper formation time estimated from quantum uncertainty, and A_T is the transverse overlap
-    area. This maps the frame-dependent problem onto a single boost-invariant scalar.
+  transformation: 'Switch to the comoving (proper-time) representation: compute ε
+    = (1/(τ_Form · A_T)) · dE_T/dy, where dE_T/dy is the experimentally measured transverse
+    energy per unit rapidity, τ_Form is the proper formation time estimated from quantum
+    uncertainty, and A_T is the transverse overlap area. This maps the frame-dependent
+    problem onto a single boost-invariant scalar.
 
     '
-  invariant_exploited: 'Boost invariance of the central rapidity plateau: in the limit of highly Lorentz-contracted
-    initial states, the longitudinal proper expansion is approximately boost-invariant (β_∥ ≈ 0 in the
-    comoving frame), making dE_T/dy independent of the observer''s rapidity and the resulting ε_Bj frame-independent.
+  invariant_exploited: 'Boost invariance of the central rapidity plateau: in the limit
+    of highly Lorentz-contracted initial states, the longitudinal proper expansion
+    is approximately boost-invariant (β_∥ ≈ 0 in the comoving frame), making dE_T/dy
+    independent of the observer''s rapidity and the resulting ε_Bj frame-independent.
 
     '
-  cost_paid: 'A lower bound on proper formation time τ_Form must be estimated (introducing model dependence
-    in the absolute scale of ε_Bj); the estimate is a lower bound, not an exact initial energy density;
-    the formula assumes approximate boost invariance which breaks at very low collision energies or very
-    forward/backward rapidities.
+  cost_paid: 'A lower bound on proper formation time τ_Form must be estimated (introducing
+    model dependence in the absolute scale of ε_Bj); the estimate is a lower bound,
+    not an exact initial energy density; the formula assumes approximate boost invariance
+    which breaks at very low collision energies or very forward/backward rapidities.
 
     '
   preconditions:
-  - The initial state must be highly Lorentz-contracted so that the lab-frame crossing time 2R/γ is much
-    shorter than the proper formation time τ_Form
-  - A finite proper formation time must be definable from quantum-mechanical grounds (e.g., τ_Form ~ ℏ/m_T)
-  - The final-state transverse energy per unit rapidity must be experimentally measurable over a sufficient
-    rapidity range
+  - The initial state must be highly Lorentz-contracted so that the lab-frame crossing
+    time 2R/γ is much shorter than the proper formation time τ_Form
+  - A finite proper formation time must be definable from quantum-mechanical grounds
+    (e.g., τ_Form ~ ℏ/m_T)
+  - The final-state transverse energy per unit rapidity must be experimentally measurable
+    over a sufficient rapidity range
   failure_modes:
-  - At low beam energies where 2R/γ becomes comparable to τ_Form, the separation of timescales breaks
-    down and the estimator is invalid
-  - If the system does not thermalize or reach local equilibrium, no meaningful comoving-frame energy
-    density exists
-  - If the rapidity distribution has no plateau (β_∥ not infinitesimally small), the boost-invariance
-    assumption fails and the estimator acquires spurious frame dependence
+  - At low beam energies where 2R/γ becomes comparable to τ_Form, the separation of
+    timescales breaks down and the estimator is invalid
+  - If the system does not thermalize or reach local equilibrium, no meaningful comoving-frame
+    energy density exists
+  - If the rapidity distribution has no plateau (β_∥ not infinitesimally small), the
+    boost-invariance assumption fails and the estimator acquires spurious frame dependence
 sources:
 - id: W2181986281
-  title: 'Formation of dense partonic matter in relativistic nucleus–nucleus collisions at RHIC: Experimental
-    evaluation by the PHENIX Collaboration'
+  title: 'Formation of dense partonic matter in relativistic nucleus–nucleus collisions
+    at RHIC: Experimental evaluation by the PHENIX Collaboration'
   url: https://doi.org/10.1016/j.nuclphysa.2005.03.086
 solves:
 - P-formation-of-dense-partonic-matter-in-relativistic-nucle
@@ -187,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

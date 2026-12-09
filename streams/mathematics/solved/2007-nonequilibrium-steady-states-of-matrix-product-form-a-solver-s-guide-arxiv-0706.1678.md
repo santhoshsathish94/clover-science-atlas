@@ -12,147 +12,168 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f4df937e02180b1500cc89bdfc77dfb1f49b48c3bc8caab07a18f608f8f97111
-one_sentence_insight: Replacing scalar site weights with non-commuting matrices in a product ansatz captures
-  inter-site correlations exactly, yielding closed-form steady states for a wide class of nonequilibrium
-  lattice models.
-the_trick: Each scalar factor f_i(n_i) in a factorised steady state is promoted to a matrix X_{n_i}, so
-  the steady-state probability becomes a matrix-element sandwich ⟨W|∏X_{n_i}|V⟩. Because matrices need
-  not commute, the product naturally encodes correlations between occupancies at different sites—something
-  scalar factorisation cannot do—while the master equation reduces to a finite set of quadratic algebraic
+one_sentence_insight: Replacing scalar site weights with non-commuting matrices in
+  a product ansatz captures inter-site correlations exactly, yielding closed-form
+  steady states for a wide class of nonequilibrium lattice models.
+the_trick: Each scalar factor f_i(n_i) in a factorised steady state is promoted to
+  a matrix X_{n_i}, so the steady-state probability becomes a matrix-element sandwich
+  ⟨W|∏X_{n_i}|V⟩. Because matrices need not commute, the product naturally encodes
+  correlations between occupancies at different sites—something scalar factorisation
+  cannot do—while the master equation reduces to a finite set of quadratic algebraic
   relations among the matrices and boundary vectors.
-counterfactual: Without the matrix-product structure, one is limited to factorised steady states valid
-  only under stringent rate constraints (e.g., zero-range processes), or to brute-force linear-algebra
-  solutions whose cost scales exponentially with system size. Inter-site correlations beyond global particle-number
-  constraints remain inaccessible.
+counterfactual: Without the matrix-product structure, one is limited to factorised
+  steady states valid only under stringent rate constraints (e.g., zero-range processes),
+  or to brute-force linear-algebra solutions whose cost scales exponentially with
+  system size. Inter-site correlations beyond global particle-number constraints remain
+  inaccessible.
 enabling_conditions:
-- One-dimensional lattice geometry allowing sequential matrix-product ordering of sites
-- Transition rates that are local (nearest-neighbour) so the master equation yields closed quadratic algebraic
-  relations
-- Existence of a quadratic algebra (e.g., deformed oscillators or q-commuting variables) whose representation
-  solves the matrix relations
-- Boundary reservoirs modelled by boundary vectors ⟨W| and |V⟩, keeping boundary terms algebraically tractable
+- One-dimensional lattice geometry allowing sequential matrix-product ordering of
+  sites
+- Transition rates that are local (nearest-neighbour) so the master equation yields
+  closed quadratic algebraic relations
+- Existence of a quadratic algebra (e.g., deformed oscillators or q-commuting variables)
+  whose representation solves the matrix relations
+- Boundary reservoirs modelled by boundary vectors ⟨W| and |V⟩, keeping boundary terms
+  algebraically tractable
 problem_structure:
-  objects: Stochastic lattice gas models (ASEP and variants) on a one-dimensional chain of N sites, each
-    site occupied or empty, with continuous-time Markovian hopping dynamics and optional open-boundary
-    particle reservoirs at rates α (injection) and β (exit).
-  unknown: The exact steady-state probability P(C) of each microstate C, and from it all macroscopic observables—particle
-    current J, density profile ρ_i, correlation functions, and phase boundaries.
-  constraints: Hard-core exclusion (at most one particle per site); detailed balance is generically violated
-    (nonequilibrium driving); the master equation is a linear system whose configuration space grows combinatorially
-    as 2^N (or C(N,M) with fixed particle number).
-  objective: Find a structural ansatz for P(C) that reduces the exponentially large linear master equation
-    to a finite algebraic problem, then extract exact expressions for currents, densities, and phase diagrams.
-  regime: One-dimensional driven diffusive systems far from equilibrium, arbitrary system size N, arbitrary
-    boundary driving rates α and β; the method is exact for any N but restricted to 1D geometry.
-  invariants: Total particle number is conserved in the periodic case; in the open case the steady-state
-    particle current J is spatially uniform (constant across every bond) by stationarity of the master
-    equation.
+  objects: Stochastic lattice gas models (ASEP and variants) on a one-dimensional
+    chain of N sites, each site occupied or empty, with continuous-time Markovian
+    hopping dynamics and optional open-boundary particle reservoirs at rates α (injection)
+    and β (exit).
+  unknown: The exact steady-state probability P(C) of each microstate C, and from
+    it all macroscopic observables—particle current J, density profile ρ_i, correlation
+    functions, and phase boundaries.
+  constraints: Hard-core exclusion (at most one particle per site); detailed balance
+    is generically violated (nonequilibrium driving); the master equation is a linear
+    system whose configuration space grows combinatorially as 2^N (or C(N,M) with
+    fixed particle number).
+  objective: Find a structural ansatz for P(C) that reduces the exponentially large
+    linear master equation to a finite algebraic problem, then extract exact expressions
+    for currents, densities, and phase diagrams.
+  regime: One-dimensional driven diffusive systems far from equilibrium, arbitrary
+    system size N, arbitrary boundary driving rates α and β; the method is exact for
+    any N but restricted to 1D geometry.
+  invariants: Total particle number is conserved in the periodic case; in the open
+    case the steady-state particle current J is spatially uniform (constant across
+    every bond) by stationarity of the master equation.
 failed_attempts:
 - approach: Onsager–Machlup near-equilibrium fluctuation theory
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: This theory assumes linear restoring forces near equilibrium and breaks down in far-from-equilibrium
-    regimes where the driving flux is large and nonlinear constitutive relations dominate.
+  why_it_failed: This theory assumes linear restoring forces near equilibrium and
+    breaks down in far-from-equilibrium regimes where the driving flux is large and
+    nonlinear constitutive relations dominate.
   span: s:008
 - approach: Mean-field and kinematic-wave constitutive relation J(ρ)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The postulated current-density relation J(ρ) assumes uncorrelated site occupancies, an
-    assumption that is demonstrably false in interacting particle systems where nearest-neighbour exclusion
-    generates strong spatial correlations.
+  why_it_failed: The postulated current-density relation J(ρ) assumes uncorrelated
+    site occupancies, an assumption that is demonstrably false in interacting particle
+    systems where nearest-neighbour exclusion generates strong spatial correlations.
   span: s:037
 - approach: Factorised steady states P(C) ∝ ∏ f_i(n_i)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Factorised forms exist only under stringent constraints on transition rates (e.g., hop
-    rates depending solely on the departure site) and cannot capture inter-site correlations beyond global
-    constraints like fixed particle number.
+  why_it_failed: Factorised forms exist only under stringent constraints on transition
+    rates (e.g., hop rates depending solely on the departure site) and cannot capture
+    inter-site correlations beyond global constraints like fixed particle number.
   span: s:019
 - approach: Direct solution of the master equation as a linear system
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The number of configurations grows combinatorially with system size, so computing the
-    normalisation Z = Σ_C f(C) and inverting the transition-rate matrix requires operations whose cost
-    scales exponentially, making direct solution intractable for any moderate N.
+  why_it_failed: The number of configurations grows combinatorially with system size,
+    so computing the normalisation Z = Σ_C f(C) and inverting the transition-rate
+    matrix requires operations whose cost scales exponentially, making direct solution
+    intractable for any moderate N.
   span: s:021
 - approach: Equilibrium Gibbs–Boltzmann statistics applied to nonequilibrium systems
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Nonequilibrium systems generically violate detailed balance, so the equilibrium machinery
-    of Gibbs–Boltzmann statistics is simply inapplicable—there is no underlying energy function whose
-    exponential gives the steady state.
+  why_it_failed: Nonequilibrium systems generically violate detailed balance, so the
+    equilibrium machinery of Gibbs–Boltzmann statistics is simply inapplicable—there
+    is no underlying energy function whose exponential gives the steady state.
   span: s:018
 operator_interface:
   requires:
-  - A one-dimensional lattice (or tree) geometry with nearest-neighbour interactions only
+  - A one-dimensional lattice (or tree) geometry with nearest-neighbour interactions
+    only
   - Transition rates that are local functions of at most two adjacent site occupancies
-  - A quadratic algebra (or deformed oscillator algebra) admitting a finite-dimensional or finitely-generated
-    representation
+  - A quadratic algebra (or deformed oscillator algebra) admitting a finite-dimensional
+    or finitely-generated representation
   - Boundary reservoir rates expressible as linear functionals on the algebra representation
   produces:
-  - Exact steady-state probability of any configuration as a matrix-product expectation value
-  - Exact particle current, density profile, and equal-time correlation functions for all system sizes
+  - Exact steady-state probability of any configuration as a matrix-product expectation
+    value
+  - Exact particle current, density profile, and equal-time correlation functions
+    for all system sizes
   - Exact phase boundaries and critical exponents for boundary-driven phase transitions
   conflicts_with:
-  - Two- or higher-dimensional lattice geometries where no known matrix-product ansatz exists
-  - Models whose steady-state measure is non-ergodic over the full configuration space without a known
-    invariant subspace
-  - Models whose transition rates depend on more than two adjacent sites (next-nearest-neighbour or longer-range
-    interactions break the quadratic algebra closure)
+  - Two- or higher-dimensional lattice geometries where no known matrix-product ansatz
+    exists
+  - Models whose steady-state measure is non-ergodic over the full configuration space
+    without a known invariant subspace
+  - Models whose transition rates depend on more than two adjacent sites (next-nearest-neighbour
+    or longer-range interactions break the quadratic algebra closure)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: algebraic_ansatz_enrichment
-  abstract_form: 'Replace scalar multiplicative site weights in a product-state ansatz with non-commuting
-    matrices whose ordered product encodes all inter-site correlations, converting an exponentially large
-    linear system into a closed quadratic algebra.
+  abstract_form: 'Replace scalar multiplicative site weights in a product-state ansatz
+    with non-commuting matrices whose ordered product encodes all inter-site correlations,
+    converting an exponentially large linear system into a closed quadratic algebra.
 
     '
-  before_state: 'A stochastic many-body system on a 1D lattice whose steady-state probability is postulated
-    as a product of independent scalar site weights, $P(\mathcal{C})\propto\prod_i f_i(n_i)$, which captures
-    only factorised (uncorrelated) statistics and fails whenever inter-site correlations are nonzero.
+  before_state: 'A stochastic many-body system on a 1D lattice whose steady-state
+    probability is postulated as a product of independent scalar site weights, $P(\mathcal{C})\propto\prod_i
+    f_i(n_i)$, which captures only factorised (uncorrelated) statistics and fails
+    whenever inter-site correlations are nonzero.
 
     '
-  obstacle: 'The master equation for the steady state is a linear system of dimension $\binom{N}{M}$ (or
-    $2^N$), growing exponentially with system size; scalar factorisation cannot encode inter-site correlations,
-    and no equilibrium Gibbs-Boltzmann principle applies because detailed balance is broken by boundary
-    driving.
+  obstacle: 'The master equation for the steady state is a linear system of dimension
+    $\binom{N}{M}$ (or $2^N$), growing exponentially with system size; scalar factorisation
+    cannot encode inter-site correlations, and no equilibrium Gibbs-Boltzmann principle
+    applies because detailed balance is broken by boundary driving.
 
     '
-  transformation: 'Promote each scalar weight $f_i(n_i)$ to a matrix $X_{n_i}$ acting on an auxiliary
-    vector space, so that $P(\mathcal{C})\propto\langle W|\,X_{n_1}X_{n_2}\cdots X_{n_N}\,|V\rangle$ where
-    $\langle W|$ and $|V\rangle$ are boundary vectors. Substituting this ansatz into the master equation
-    yields a closed set of quadratic algebraic relations among $\{X_0, X_1\}$ and linear boundary conditions
-    on $\langle W|, |V\rangle$, reducing the problem from solving $2^N$ coupled equations to solving a
-    finite system of algebraic equations in the representation space.
+  transformation: 'Promote each scalar weight $f_i(n_i)$ to a matrix $X_{n_i}$ acting
+    on an auxiliary vector space, so that $P(\mathcal{C})\propto\langle W|\,X_{n_1}X_{n_2}\cdots
+    X_{n_N}\,|V\rangle$ where $\langle W|$ and $|V\rangle$ are boundary vectors. Substituting
+    this ansatz into the master equation yields a closed set of quadratic algebraic
+    relations among $\{X_0, X_1\}$ and linear boundary conditions on $\langle W|,
+    |V\rangle$, reducing the problem from solving $2^N$ coupled equations to solving
+    a finite system of algebraic equations in the representation space.
 
     '
-  invariant_exploited: 'The non-commutativity of the matrices $X_0$ and $X_1$ is the key algebraic invariant:
-    it allows the ordered product $\prod_i X_{n_i}$ to encode arbitrary nearest-neighbour correlations
-    that scalar (commuting) weights cannot represent, while the quadratic algebra structure ensures that
-    the infinite hierarchy of master-equation constraints closes at the level of two generators.
+  invariant_exploited: 'The non-commutativity of the matrices $X_0$ and $X_1$ is the
+    key algebraic invariant: it allows the ordered product $\prod_i X_{n_i}$ to encode
+    arbitrary nearest-neighbour correlations that scalar (commuting) weights cannot
+    represent, while the quadratic algebra structure ensures that the infinite hierarchy
+    of master-equation constraints closes at the level of two generators.
 
     '
-  cost_paid: 'The auxiliary matrix space may be infinite-dimensional (requiring a specific representation
-    such as deformed oscillators or $q$-Onsager algebra); the method is restricted to 1D nearest-neighbour
-    geometries; extracting macroscopic observables from the matrix-product form requires computing matrix-element
-    ratios or traces whose complexity grows polynomially (not exponentially) but still depends on the
-    representation dimension.
+  cost_paid: 'The auxiliary matrix space may be infinite-dimensional (requiring a
+    specific representation such as deformed oscillators or $q$-Onsager algebra);
+    the method is restricted to 1D nearest-neighbour geometries; extracting macroscopic
+    observables from the matrix-product form requires computing matrix-element ratios
+    or traces whose complexity grows polynomially (not exponentially) but still depends
+    on the representation dimension.
 
     '
   preconditions:
-  - The lattice is one-dimensional with nearest-neighbour (or next-nearest-neighbour with extended algebra)
-    interactions
+  - The lattice is one-dimensional with nearest-neighbour (or next-nearest-neighbour
+    with extended algebra) interactions
   - Transition rates are local functions of at most two adjacent site occupancies
-  - The resulting quadratic algebra admits a solvable representation (e.g., finite-dimensional or realisable
-    via deformed oscillators)
+  - The resulting quadratic algebra admits a solvable representation (e.g., finite-dimensional
+    or realisable via deformed oscillators)
   - Boundary driving rates can be encoded as linear functionals on the algebra representation
   failure_modes:
-  - Extension to two or higher spatial dimensions where no known matrix-product ansatz closes the algebra
-  - Models with long-range interactions beyond nearest-neighbour that break quadratic algebra closure
-  - Non-ergodic dynamics where the steady state is supported on a disconnected subspace with no known
-    invariant decomposition
-  - Time-dependent or dynamical observables (relaxation spectra, dynamic exponents) that lie outside the
-    steady-state matrix-product construction
+  - Extension to two or higher spatial dimensions where no known matrix-product ansatz
+    closes the algebra
+  - Models with long-range interactions beyond nearest-neighbour that break quadratic
+    algebra closure
+  - Non-ergodic dynamics where the steady state is supported on a disconnected subspace
+    with no known invariant decomposition
+  - Time-dependent or dynamical observables (relaxation spectra, dynamic exponents)
+    that lie outside the steady-state matrix-product construction
 sources:
 - id: ARXIV-0706.1678
   title: 'Nonequilibrium steady states of matrix-product form: a solver''s guide'
@@ -199,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

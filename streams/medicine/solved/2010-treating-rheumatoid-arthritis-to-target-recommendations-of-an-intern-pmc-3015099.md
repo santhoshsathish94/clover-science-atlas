@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3015099
 kind: solved_problem
-title: 'Treating rheumatoid arthritis to target: recommendations of an international task force'
+title: 'Treating rheumatoid arthritis to target: recommendations of an international
+  task force'
 year: 2010
 streams:
 - medicine
@@ -12,147 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: c5076899378364414b4368cf6d6652687165aab8ec5074ca6089128ea3aef045
-one_sentence_insight: Structured treat-to-target management of rheumatoid arthritis—measuring disease
-  activity with composite scores and adjusting therapy every three months until remission—is superior
-  to unstructured follow-up.
-the_trick: The task force defined an explicit numeric therapeutic target (remission, with low disease
-  activity as fallback), mandated composite disease activity measures including joint counts at every
-  visit, and enforced a hard three-month deadline to adjust therapy if the target was not met. This mirrors
-  the already-successful framework in diabetes and hypertension, where specific lab values guide dose
-  adjustments, and translates it into rheumatology for the first time.
-counterfactual: Without a defined target and structured follow-up cadence, patients remain in moderate
-  or high disease activity states, joint damage progresses silently, and physical disability worsens—outcomes
-  directly predicted by sustained disease activity.
+one_sentence_insight: Structured treat-to-target management of rheumatoid arthritis—measuring
+  disease activity with composite scores and adjusting therapy every three months
+  until remission—is superior to unstructured follow-up.
+the_trick: The task force defined an explicit numeric therapeutic target (remission,
+  with low disease activity as fallback), mandated composite disease activity measures
+  including joint counts at every visit, and enforced a hard three-month deadline
+  to adjust therapy if the target was not met. This mirrors the already-successful
+  framework in diabetes and hypertension, where specific lab values guide dose adjustments,
+  and translates it into rheumatology for the first time.
+counterfactual: Without a defined target and structured follow-up cadence, patients
+  remain in moderate or high disease activity states, joint damage progresses silently,
+  and physical disability worsens—outcomes directly predicted by sustained disease
+  activity.
 enabling_conditions:
-- Validated composite disease activity scores (e.g., DAS28) that include joint counts and acute-phase
-  reactants
+- Validated composite disease activity scores (e.g., DAS28) that include joint counts
+  and acute-phase reactants
 - Availability of DMARDs and biological agents with known dose-adjustment pharmacodynamics
-- Clinical trial evidence that joint damage progression is recognizable within weeks, justifying monthly
-  assessment
-- International expert consensus (modified Delphi) to codify recommendations with high agreement (7.8–9.7/10)
-- Patient engagement and shared decision-making infrastructure so patients know their target and participate
-  in therapy choices
+- Clinical trial evidence that joint damage progression is recognizable within weeks,
+  justifying monthly assessment
+- International expert consensus (modified Delphi) to codify recommendations with
+  high agreement (7.8–9.7/10)
+- Patient engagement and shared decision-making infrastructure so patients know their
+  target and participate in therapy choices
 problem_structure:
-  objects: Composite disease activity scores (continuous or ordinal indices combining joint counts, lab
-    values, patient reports), therapeutic regimens (DMARDs, biologics, dose schedules), and structural
-    damage assessments (radiographic scores).
-  unknown: The optimal therapy adjustment map—given current disease activity state and treatment history,
-    what change (if any) to the regimen should be applied at each assessment point to reach and sustain
-    remission or low disease activity.
-  constraints: Therapy must be adjusted at least every three months if target is not met; disease activity
-    must be measured monthly in high/moderate states; composite scores must include joint assessments;
-    structural damage and comorbidities must be considered alongside composite measures; the achieved
-    target must be maintained indefinitely.
-  objective: Minimize sustained disease activity to achieve remission (primary) or low disease activity
-    (alternative), thereby preventing structural joint damage and disability progression.
-  regime: Chronic longitudinal disease management over months to years, with assessment intervals of one
-    to three months; the problem lives in the regime where disease activity changes are slow enough to
-    require repeated measurement but fast enough that damage accrues within weeks.
-  invariants: The therapeutic target (remission or LDA) is fixed once set; the three-month maximum adjustment
-    interval is invariant; composite measures must always include joint counts; structural damage assessment
-    is cumulative and irreversible.
+  objects: Composite disease activity scores (continuous or ordinal indices combining
+    joint counts, lab values, patient reports), therapeutic regimens (DMARDs, biologics,
+    dose schedules), and structural damage assessments (radiographic scores).
+  unknown: The optimal therapy adjustment map—given current disease activity state
+    and treatment history, what change (if any) to the regimen should be applied at
+    each assessment point to reach and sustain remission or low disease activity.
+  constraints: Therapy must be adjusted at least every three months if target is not
+    met; disease activity must be measured monthly in high/moderate states; composite
+    scores must include joint assessments; structural damage and comorbidities must
+    be considered alongside composite measures; the achieved target must be maintained
+    indefinitely.
+  objective: Minimize sustained disease activity to achieve remission (primary) or
+    low disease activity (alternative), thereby preventing structural joint damage
+    and disability progression.
+  regime: Chronic longitudinal disease management over months to years, with assessment
+    intervals of one to three months; the problem lives in the regime where disease
+    activity changes are slow enough to require repeated measurement but fast enough
+    that damage accrues within weeks.
+  invariants: The therapeutic target (remission or LDA) is fixed once set; the three-month
+    maximum adjustment interval is invariant; composite measures must always include
+    joint counts; structural damage assessment is cumulative and irreversible.
 failed_attempts:
 - approach: Ad hoc clinical judgment without a defined numeric therapeutic target
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Unlike diabetes or hypertension where specific numeric targets (HbA1c, blood pressure)
-    guide therapy, no equivalent target had been defined for RA, leaving treatment decisions to unstructured
-    clinical judgment with no clear benchmark for whether therapy was adequate.
+  why_it_failed: Unlike diabetes or hypertension where specific numeric targets (HbA1c,
+    blood pressure) guide therapy, no equivalent target had been defined for RA, leaving
+    treatment decisions to unstructured clinical judgment with no clear benchmark
+    for whether therapy was adequate.
   span: s:001
-- approach: Unstructured follow-up without mandated composite disease activity measurement at every visit
+- approach: Unstructured follow-up without mandated composite disease activity measurement
+    at every visit
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Structured patient management aiming for a treatment target leads to better outcomes
-    than traditional follow-up, but this structured approach had not been codified into clear recommendations,
-    so clinicians continued with ad hoc visit schedules and incomplete disease activity assessments.
+  why_it_failed: Structured patient management aiming for a treatment target leads
+    to better outcomes than traditional follow-up, but this structured approach had
+    not been codified into clear recommendations, so clinicians continued with ad
+    hoc visit schedules and incomplete disease activity assessments.
   span: s:006
-- approach: Awareness of paradigmatic advances (early DMARDs, biologics, composite measures) without synthesizing
-    them into actionable clinical guidance
+- approach: Awareness of paradigmatic advances (early DMARDs, biologics, composite
+    measures) without synthesizing them into actionable clinical guidance
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Major paradigmatic changes in RA treatment had each been demonstrated independently over
-    15 years, but they had not been synthesized into a unified clinical strategy, and many changes had
-    not been brought into effect in most countries, leaving a gap between trial evidence and routine practice.
+  why_it_failed: Major paradigmatic changes in RA treatment had each been demonstrated
+    independently over 15 years, but they had not been synthesized into a unified
+    clinical strategy, and many changes had not been brought into effect in most countries,
+    leaving a gap between trial evidence and routine practice.
   span: s:003
-- approach: Prescribing only a small number of DMARDs despite long disease duration, reflecting inadequate
-    treatment intensity
+- approach: Prescribing only a small number of DMARDs despite long disease duration,
+    reflecting inadequate treatment intensity
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Patients in recent clinical trials often received only a very small number of DMARDs
-    despite long disease duration, indicating that even rheumatologists who were well-informed of recent
-    insights defaulted to insufficient treatment intensity, allowing joint damage and disability to continue
-    accumulating.
+  why_it_failed: Patients in recent clinical trials often received only a very small
+    number of DMARDs despite long disease duration, indicating that even rheumatologists
+    who were well-informed of recent insights defaulted to insufficient treatment
+    intensity, allowing joint damage and disability to continue accumulating.
   span: s:007
 operator_interface:
   requires:
-  - A scalar or composite measure of system state that is validated and sensitive to change over short
-    intervals
-  - A pre-specified target threshold (or acceptable-alternative threshold) on that measure
+  - A scalar or composite measure of system state that is validated and sensitive
+    to change over short intervals
+  - A pre-specified target threshold (or acceptable-alternative threshold) on that
+    measure
   - A fixed reassessment cadence (maximum interval between checks)
   - A finite set of adjustable interventions available to the controller
   produces:
-  - A closed-loop control signal that either maintains the current intervention or triggers adjustment,
-    guaranteeing convergence toward the target within a bounded number of adjustment cycles
+  - A closed-loop control signal that either maintains the current intervention or
+    triggers adjustment, guaranteeing convergence toward the target within a bounded
+    number of adjustment cycles
   - A sustained-maintenance protocol that prevents regression once the target is reached
   conflicts_with:
-  - When the composite measure is invalidated by comorbidities or confounders that inflate or deflate
-    individual components
-  - When no adjustable intervention exists that can move the measure toward the target (therapeutic exhaustion)
-  - When the target threshold is set so aggressively that chronic sub-target states cause cumulative cost
-    or harm without proportional benefit
+  - When the composite measure is invalidated by comorbidities or confounders that
+    inflate or deflate individual components
+  - When no adjustable intervention exists that can move the measure toward the target
+    (therapeutic exhaustion)
+  - When the target threshold is set so aggressively that chronic sub-target states
+    cause cumulative cost or harm without proportional benefit
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'A closed-loop control operator that repeatedly measures a scalar composite state variable,
-    compares it against a pre-specified target threshold, and adjusts a control input at fixed intervals
-    until the target is reached, then maintains the control input to sustain the target.
+  abstract_form: 'A closed-loop control operator that repeatedly measures a scalar
+    composite state variable, compares it against a pre-specified target threshold,
+    and adjusts a control input at fixed intervals until the target is reached, then
+    maintains the control input to sustain the target.
 
     '
-  before_state: 'An open-loop system in which interventions are chosen by ad hoc judgment without a defined
-    target, without mandatory periodic reassessment, and without a hard deadline for adjustment—resulting
-    in sustained sub-optimal states and progressive degradation.
+  before_state: 'An open-loop system in which interventions are chosen by ad hoc judgment
+    without a defined target, without mandatory periodic reassessment, and without
+    a hard deadline for adjustment—resulting in sustained sub-optimal states and progressive
+    degradation.
 
     '
-  obstacle: 'Absence of a formalized target and enforced feedback cadence: the system has no mechanism
-    to detect persistent deviation from an optimal state or to compel corrective action, so degradation
-    accumulates silently between unstructured visits.
+  obstacle: 'Absence of a formalized target and enforced feedback cadence: the system
+    has no mechanism to detect persistent deviation from an optimal state or to compel
+    corrective action, so degradation accumulates silently between unstructured visits.
 
     '
-  transformation: '(1) Define an explicit target threshold T on a validated composite state measure. (2)
-    At each fixed reassessment interval Δt, measure the current state s(t). (3) If s(t) > T, adjust the
-    control input and re-measure after the next interval. (4) If s(t) ≤ T, maintain the current control
-    input and continue periodic monitoring to prevent regression. (5) Allow a relaxed alternative target
+  transformation: '(1) Define an explicit target threshold T on a validated composite
+    state measure. (2) At each fixed reassessment interval Δt, measure the current
+    state s(t). (3) If s(t) > T, adjust the control input and re-measure after the
+    next interval. (4) If s(t) ≤ T, maintain the current control input and continue
+    periodic monitoring to prevent regression. (5) Allow a relaxed alternative target
     T'' > T for cases where the primary target is unattainable.
 
     '
-  invariant_exploited: 'Monotone relationship between sustained state level and cumulative damage: the
-    integral of state-over-threshold over time is a good predictor of irreversible structural degradation,
-    so driving the state below threshold at every assessment point bounds cumulative damage.
+  invariant_exploited: 'Monotone relationship between sustained state level and cumulative
+    damage: the integral of state-over-threshold over time is a good predictor of
+    irreversible structural degradation, so driving the state below threshold at every
+    assessment point bounds cumulative damage.
 
     '
-  cost_paid: 'Requires repeated measurement (resource cost of assessment), enforces a minimum adjustment
-    interval (up to 3 months of potentially sub-optimal therapy before first mandatory adjustment), and
-    demands patient engagement and shared decision-making infrastructure.
+  cost_paid: 'Requires repeated measurement (resource cost of assessment), enforces
+    a minimum adjustment interval (up to 3 months of potentially sub-optimal therapy
+    before first mandatory adjustment), and demands patient engagement and shared
+    decision-making infrastructure.
 
     '
   preconditions:
-  - A validated composite measure exists that is sensitive to short-term change and correlates with long-term
-    outcome
-  - At least one adjustable intervention exists that can move the state toward the target
+  - A validated composite measure exists that is sensitive to short-term change and
+    correlates with long-term outcome
+  - At least one adjustable intervention exists that can move the state toward the
+    target
   - The system can be reassessed at the prescribed cadence without prohibitive cost
-  - The target threshold is calibrated to a level where the benefit of reaching it outweighs the cost
-    of the interventions required
+  - The target threshold is calibrated to a level where the benefit of reaching it
+    outweighs the cost of the interventions required
   failure_modes:
-  - Composite measure becomes invalid due to comorbidities or confounders that distort individual components,
-    causing the controller to chase a noisy or biased signal
-  - No available intervention can move the state below threshold (therapeutic exhaustion), leading to
-    perpetual sub-target operation with escalating intervention cost
-  - Target set too aggressively for a subset of the population, causing overtreatment without proportional
-    benefit
-  - Maintenance phase failure: cessation of control input after target is reached causes rapid regression
-      (demonstrated by flare-up rates doubling when therapy is withdrawn)
+  - Composite measure becomes invalid due to comorbidities or confounders that distort
+    individual components, causing the controller to chase a noisy or biased signal
+  - No available intervention can move the state below threshold (therapeutic exhaustion),
+    leading to perpetual sub-target operation with escalating intervention cost
+  - Target set too aggressively for a subset of the population, causing overtreatment
+    without proportional benefit
+  - Maintenance phase failure: cessation of control input after target is reached
+      causes rapid regression (demonstrated by flare-up rates doubling when therapy
+      is withdrawn)
 sources:
 - id: PMC-3015099
-  title: 'Treating rheumatoid arthritis to target: recommendations of an international task force'
+  title: 'Treating rheumatoid arthritis to target: recommendations of an international
+    task force'
   url: https://doi.org/10.1136/ard.2009.123919
 solves:
 - P-treating-rheumatoid-arthritis-to-target-recommendations-
@@ -195,6 +217,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

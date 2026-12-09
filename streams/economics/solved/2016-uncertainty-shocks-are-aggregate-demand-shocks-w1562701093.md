@@ -12,149 +12,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d7378bd2c4b5da846cb16b7f3855af17b65e4741a5aa0f1ce3af3b5719932651
-one_sentence_insight: Uncertainty shocks raise unemployment and lower inflation simultaneously, proving
-  they propagate through an aggregate demand channel, not just supply-side frictions.
-the_trick: The authors combine an option-value channel from labor search frictions—where firms optimally
-  delay hiring when future profits are more uncertain—with an aggregate-demand channel from nominal rigidities—where
-  sticky prices cause demand shortfalls to erode match profits. The interaction between these two channels
-  amplifies the recessionary effect of uncertainty, generating roughly 60 percent of the observed unemployment
+one_sentence_insight: Uncertainty shocks raise unemployment and lower inflation simultaneously,
+  proving they propagate through an aggregate demand channel, not just supply-side
+  frictions.
+the_trick: The authors combine an option-value channel from labor search frictions—where
+  firms optimally delay hiring when future profits are more uncertain—with an aggregate-demand
+  channel from nominal rigidities—where sticky prices cause demand shortfalls to erode
+  match profits. The interaction between these two channels amplifies the recessionary
+  effect of uncertainty, generating roughly 60 percent of the observed unemployment
   increase following an uncertainty shock.
-counterfactual: Without search frictions (a standard RBC spot-labor-market model), the option-value channel
-  vanishes entirely and uncertainty shocks produce only a small impact on real economic activity. Without
-  nominal rigidities, the option-value channel operates but cannot generate the observed decline in inflation,
-  which is the hallmark of a demand-side shock.
+counterfactual: Without search frictions (a standard RBC spot-labor-market model),
+  the option-value channel vanishes entirely and uncertainty shocks produce only a
+  small impact on real economic activity. Without nominal rigidities, the option-value
+  channel operates but cannot generate the observed decline in inflation, which is
+  the hallmark of a demand-side shock.
 enabling_conditions:
-- Search frictions in the labor market via a Cobb-Douglas matching function that creates an option value
-  of waiting to hire
-- Nominal rigidities via Rotemberg-style quadratic price adjustment costs that allow aggregate demand
-  shortfalls to propagate into real effects
-- Third-order approximation to solve the model, since uncertainty shocks are second-moment shocks that
-  vanish in a first-order log-linear approximation
-- A novel empirical uncertainty measure (consumer-perceived uncertainty) beyond the VIX, with robustness
-  checks across both measures
+- Search frictions in the labor market via a Cobb-Douglas matching function that creates
+  an option value of waiting to hire
+- Nominal rigidities via Rotemberg-style quadratic price adjustment costs that allow
+  aggregate demand shortfalls to propagate into real effects
+- Third-order approximation to solve the model, since uncertainty shocks are second-moment
+  shocks that vanish in a first-order log-linear approximation
+- A novel empirical uncertainty measure (consumer-perceived uncertainty) beyond the
+  VIX, with robustness checks across both measures
 problem_structure:
-  objects: A DSGE model with a labor market governed by a Cobb-Douglas matching function m_t = mu * u_t^alpha
-    * v_t^(1-alpha), monopolistically competitive goods firms with Rotemberg price adjustment costs, and
-    a technology shock whose standard deviation sigma_zt follows its own stationary stochastic process.
-    A four-variable Bayesian VAR (uncertainty, unemployment, inflation, nominal interest rate) provides
-    empirical impulse responses.
-  unknown: The quantitative magnitude and transmission channels through which a second-moment uncertainty
-    shock propagates to first-moment macroeconomic outcomes—specifically the joint response of unemployment
-    and inflation.
-  constraints: Uncertainty shocks are second-moment shocks that vanish under first-order (log-linear)
-    approximation, requiring third-order perturbation. The model must simultaneously match the empirical
-    pattern of rising unemployment and falling inflation. The matching function and steady-state calibration
-    must be internally consistent with observed labor market tightness.
-  objective: Identify and quantify the channels through which uncertainty shocks produce contractionary
-    effects on both real activity (unemployment) and nominal variables (inflation), and determine whether
-    an aggregate demand mechanism is necessary alongside real frictions.
-  regime: Post-Great Recession US macroeconomic data (2008–2009 and recovery period). The model operates
-    in a steady-state neighborhood solved to third order, with calibrated labor market parameters targeting
-    6.4 percent unemployment and a 0.7 job-filling rate.
-  invariants: The matching function identity m_t = mu * u_t^alpha * v_t^(1-alpha) holds in all regimes.
-    The Cholesky ordering places uncertainty first, making it contemporaneously exogenous. The qualitative
-    pattern—unemployment rises, inflation falls—is robust across alternative uncertainty measures (VIX
-    vs. consumer uncertainty) and alternative interest rate measures (short-term vs. long-term).
+  objects: A DSGE model with a labor market governed by a Cobb-Douglas matching function
+    m_t = mu * u_t^alpha * v_t^(1-alpha), monopolistically competitive goods firms
+    with Rotemberg price adjustment costs, and a technology shock whose standard deviation
+    sigma_zt follows its own stationary stochastic process. A four-variable Bayesian
+    VAR (uncertainty, unemployment, inflation, nominal interest rate) provides empirical
+    impulse responses.
+  unknown: The quantitative magnitude and transmission channels through which a second-moment
+    uncertainty shock propagates to first-moment macroeconomic outcomes—specifically
+    the joint response of unemployment and inflation.
+  constraints: Uncertainty shocks are second-moment shocks that vanish under first-order
+    (log-linear) approximation, requiring third-order perturbation. The model must
+    simultaneously match the empirical pattern of rising unemployment and falling
+    inflation. The matching function and steady-state calibration must be internally
+    consistent with observed labor market tightness.
+  objective: Identify and quantify the channels through which uncertainty shocks produce
+    contractionary effects on both real activity (unemployment) and nominal variables
+    (inflation), and determine whether an aggregate demand mechanism is necessary
+    alongside real frictions.
+  regime: Post-Great Recession US macroeconomic data (2008–2009 and recovery period).
+    The model operates in a steady-state neighborhood solved to third order, with
+    calibrated labor market parameters targeting 6.4 percent unemployment and a 0.7
+    job-filling rate.
+  invariants: The matching function identity m_t = mu * u_t^alpha * v_t^(1-alpha)
+    holds in all regimes. The Cholesky ordering places uncertainty first, making it
+    contemporaneously exogenous. The qualitative pattern—unemployment rises, inflation
+    falls—is robust across alternative uncertainty measures (VIX vs. consumer uncertainty)
+    and alternative interest rate measures (short-term vs. long-term).
 failed_attempts:
 - approach: Standard real business cycle models with spot labor markets
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Standard RBC models with spot labor markets could not produce contractionary effects
-    from uncertainty because they lacked the friction that makes firms delay hiring when the future is
-    uncertain—without search frictions, there is no option-value channel.
+  why_it_failed: Standard RBC models with spot labor markets could not produce contractionary
+    effects from uncertainty because they lacked the friction that makes firms delay
+    hiring when the future is uncertain—without search frictions, there is no option-value
+    channel.
   span: s:004
 - approach: Models with search frictions but flexible prices (no nominal rigidities)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Models with search frictions but flexible prices could generate a recession via the option-value
-    channel but could not explain the observed decline in inflation, which is the hallmark of a demand-side
-    shock.
+  why_it_failed: Models with search frictions but flexible prices could generate a
+    recession via the option-value channel but could not explain the observed decline
+    in inflation, which is the hallmark of a demand-side shock.
   span: s:020
-- approach: Existing theoretical literature lacking interaction between search frictions and nominal rigidities
+- approach: Existing theoretical literature lacking interaction between search frictions
+    and nominal rigidities
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The existing theoretical literature on macroeconomic effects of uncertainty was vast
-    but lacked emphasis on the interaction between search frictions and nominal rigidities as a joint
-    transmission mechanism, leaving no single framework that captured both channels.
+  why_it_failed: The existing theoretical literature on macroeconomic effects of uncertainty
+    was vast but lacked emphasis on the interaction between search frictions and nominal
+    rigidities as a joint transmission mechanism, leaving no single framework that
+    captured both channels.
   span: s:005
 - approach: Reliance solely on the VIX as the uncertainty measure
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The VIX and consumer-perceived uncertainty were only weakly correlated with a sample
-    correlation of about 0.24, meaning the VIX alone could not robustly identify the uncertainty shock's
-    macroeconomic transmission without alternative measures.
+  why_it_failed: The VIX and consumer-perceived uncertainty were only weakly correlated
+    with a sample correlation of about 0.24, meaning the VIX alone could not robustly
+    identify the uncertainty shock's macroeconomic transmission without alternative
+    measures.
   span: s:006
 operator_interface:
   requires:
-  - A dynamic system with at least two distinct frictions (one governing agent entry/exit decisions, one
-    governing price or quantity adjustment) that can each independently dampen or amplify a perturbation
-  - A perturbation that enters as a time-varying second moment (variance) of a driving process, not as
-    a first-moment (mean) shift
-  - A solver capable of handling third-order or higher perturbation expansions (first-order log-linearization
-    annihilates second-moment shocks)
+  - A dynamic system with at least two distinct frictions (one governing agent entry/exit
+    decisions, one governing price or quantity adjustment) that can each independently
+    dampen or amplify a perturbation
+  - A perturbation that enters as a time-varying second moment (variance) of a driving
+    process, not as a first-moment (mean) shift
+  - A solver capable of handling third-order or higher perturbation expansions (first-order
+    log-linearization annihilates second-moment shocks)
   produces:
-  - A quantified joint response of first-moment observables (e.g., employment, price level) to a second-moment
-    shock, with each friction's marginal contribution decomposable
-  - An amplification factor showing how much larger the aggregate response is under the interaction of
-    both frictions versus either friction alone
+  - A quantified joint response of first-moment observables (e.g., employment, price
+    level) to a second-moment shock, with each friction's marginal contribution decomposable
+  - An amplification factor showing how much larger the aggregate response is under
+    the interaction of both frictions versus either friction alone
   conflicts_with:
-  - Systems where only one friction is operative (removing either friction collapses the amplification
-    to a negligible single-channel effect)
-  - Settings where the second-moment shock is perfectly hedged by a countervailing first-moment adjustment
-    (e.g., a policy that fully offsets the precautionary motive)
+  - Systems where only one friction is operative (removing either friction collapses
+    the amplification to a negligible single-channel effect)
+  - Settings where the second-moment shock is perfectly hedged by a countervailing
+    first-moment adjustment (e.g., a policy that fully offsets the precautionary motive)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: dual_friction_second_moment_amplification
-  abstract_form: 'A second-moment (variance) perturbation to a dynamic system is amplified into a first-moment
-    aggregate response by the multiplicative interaction of two structurally distinct frictions, each
-    of which alone produces only a negligible response.
+  abstract_form: 'A second-moment (variance) perturbation to a dynamic system is amplified
+    into a first-moment aggregate response by the multiplicative interaction of two
+    structurally distinct frictions, each of which alone produces only a negligible
+    response.
 
     '
-  before_state: 'A dynamic system with two independent frictions (one creating an option-value-of-waiting
-    channel, one creating a nominal-rigidity channel), each individually capable of producing a small
-    first-moment response to a variance perturbation but neither sufficient to match observed magnitudes.
+  before_state: 'A dynamic system with two independent frictions (one creating an
+    option-value-of-waiting channel, one creating a nominal-rigidity channel), each
+    individually capable of producing a small first-moment response to a variance
+    perturbation but neither sufficient to match observed magnitudes.
 
     '
-  obstacle: 'Second-moment shocks vanish under first-order (log-linear) approximation, and each friction
-    in isolation generates a quantitatively insufficient response—neither friction alone can account for
-    the observed joint movement of multiple first-moment observables.
+  obstacle: 'Second-moment shocks vanish under first-order (log-linear) approximation,
+    and each friction in isolation generates a quantitatively insufficient response—neither
+    friction alone can account for the observed joint movement of multiple first-moment
+    observables.
 
     '
-  transformation: 'Solve the system to third order in perturbation so that the variance shock enters at
-    first order; then show that the two frictions interact multiplicatively: friction A reduces agent
-    participation (option-value-of-waiting), which depresses aggregate demand, which friction B (price/quantity
-    rigidity) prevents from being absorbed by price adjustment, which further depresses the value of participation
-    under friction A—closing a reinforcing loop that amplifies the aggregate response by roughly an order
-    of magnitude over either channel alone.
+  transformation: 'Solve the system to third order in perturbation so that the variance
+    shock enters at first order; then show that the two frictions interact multiplicatively:
+    friction A reduces agent participation (option-value-of-waiting), which depresses
+    aggregate demand, which friction B (price/quantity rigidity) prevents from being
+    absorbed by price adjustment, which further depresses the value of participation
+    under friction A—closing a reinforcing loop that amplifies the aggregate response
+    by roughly an order of magnitude over either channel alone.
 
     '
-  invariant_exploited: 'The multiplicative structure of the amplification: the cross-term (product of
-    friction A''s effect and friction B''s effect) in the third-order expansion is the dominant contributor,
-    exploiting the algebraic fact that for two positive-definite perturbations, the product term exceeds
-    either individual term when both are small but nonzero.
+  invariant_exploited: 'The multiplicative structure of the amplification: the cross-term
+    (product of friction A''s effect and friction B''s effect) in the third-order
+    expansion is the dominant contributor, exploiting the algebraic fact that for
+    two positive-definite perturbations, the product term exceeds either individual
+    term when both are small but nonzero.
 
     '
-  cost_paid: 'Third-order perturbation approximation is required (computationally more expensive than
-    log-linearization and introduces approximation error that grows with shock magnitude); the model also
-    requires calibration of both friction parameters jointly, and the quantitative fit remains partial
-    (e.g., the price-level response is underpredicted).
+  cost_paid: 'Third-order perturbation approximation is required (computationally
+    more expensive than log-linearization and introduces approximation error that
+    grows with shock magnitude); the model also requires calibration of both friction
+    parameters jointly, and the quantitative fit remains partial (e.g., the price-level
+    response is underpredicted).
 
     '
   preconditions:
-  - At least two structurally distinct frictions must be present and independently parameterized
+  - At least two structurally distinct frictions must be present and independently
+    parameterized
   - The shock must enter as a time-varying second moment (variance), not a mean shift
   - The solver must retain at least third-order terms in the perturbation expansion
-  - The two frictions must operate on different margins of the same decision (e.g., participation margin
-    vs. pricing margin) so their effects are complementary rather than redundant
+  - The two frictions must operate on different margins of the same decision (e.g.,
+    participation margin vs. pricing margin) so their effects are complementary rather
+    than redundant
   failure_modes:
-  - If either friction is removed or set to zero, the amplification collapses to a negligible single-channel
-    effect (no multiplicative cross-term)
-  - If the perturbation is small enough that third-order terms are negligible relative to second-order
-    terms, the amplification vanishes
-  - If the two frictions operate on the same margin (redundant rather than complementary), the cross-term
-    does not generate additional amplification beyond the larger of the two individual effects
-  - The model underpredicts the magnitude of the price-level response, indicating that additional frictions
-    or channels may be needed for full quantitative fit
+  - If either friction is removed or set to zero, the amplification collapses to a
+    negligible single-channel effect (no multiplicative cross-term)
+  - If the perturbation is small enough that third-order terms are negligible relative
+    to second-order terms, the amplification vanishes
+  - If the two frictions operate on the same margin (redundant rather than complementary),
+    the cross-term does not generate additional amplification beyond the larger of
+    the two individual effects
+  - The model underpredicts the magnitude of the price-level response, indicating
+    that additional frictions or channels may be needed for full quantitative fit
 sources:
 - id: W1562701093
   title: Uncertainty shocks are aggregate demand shocks
@@ -198,6 +220,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

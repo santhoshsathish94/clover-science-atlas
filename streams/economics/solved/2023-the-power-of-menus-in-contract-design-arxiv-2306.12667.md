@@ -12,54 +12,60 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 8674b1ff5a63740d0fb21bd27704b7e5564daef3d669bb038bfa858c8bdfce17
-one_sentence_insight: A menu of deterministic contracts can achieve Ω(n) times more profit than any single
-  contract in a principal-agent problem with n agent types.
-the_trick: Construct a hard instance where a "deadweight" type (type 3) always produces a worthless outcome,
-  forcing any single contract to pay it a positive amount that caps total profit. A menu of two contracts
-  decouples payments across types, offering each productive type a contract that pays zero on the deadweight
-  outcome, thereby extracting full surplus without cross-subsidizing the unproductive type.
-counterfactual: Without menus, any single contract that incentivizes productive types must also pay the
-  deadweight type a positive amount for a zero-return outcome, which collapses total profit to O(1/n^{n+1})
-  instead of Ω(1/n^n). The deadweight payment is forced to be negligibly small by non-negativity of profit,
-  leaving productive types insufficiently incentivized.
+one_sentence_insight: A menu of deterministic contracts can achieve Ω(n) times more
+  profit than any single contract in a principal-agent problem with n agent types.
+the_trick: Construct a hard instance where a "deadweight" type (type 3) always produces
+  a worthless outcome, forcing any single contract to pay it a positive amount that
+  caps total profit. A menu of two contracts decouples payments across types, offering
+  each productive type a contract that pays zero on the deadweight outcome, thereby
+  extracting full surplus without cross-subsidizing the unproductive type.
+counterfactual: Without menus, any single contract that incentivizes productive types
+  must also pay the deadweight type a positive amount for a zero-return outcome, which
+  collapses total profit to O(1/n^{n+1}) instead of Ω(1/n^n). The deadweight payment
+  is forced to be negligibly small by non-negativity of profit, leaving productive
+  types insufficiently incentivized.
 enabling_conditions:
 - Principal observes outcomes but not actions taken by agents
 - Agent types have private cost vectors and forecast tensors mapping actions to outcomes
 - Contracts must satisfy incentive compatibility and individual rationality
-- At least one agent type is a deadweight type that always produces a zero-reward outcome regardless of
-  action
+- At least one agent type is a deadweight type that always produces a zero-reward
+  outcome regardless of action
 - Payment vectors are deterministic (not randomized)
 problem_structure:
-  objects: Principal-agent contracts defined as payment vectors over T outcomes, agent types with private
-    cost vectors and forecast tensors mapping actions to outcome distributions, and menus (sets of contracts)
-    offered simultaneously.
-  unknown: The worst-case approximation gap between optimal menu profit and optimal single-contract profit
-    as a function of n (number of types) and T (number of outcomes).
-  constraints: 'Incentive compatibility: each type must weakly prefer its intended action over all others
-    under its assigned contract. Individual rationality: each type must weakly prefer participating over
-    opting out. Non-negativity of total profit. Single contract must use the same payment vector for all
-    types.'
-  objective: Prove a lower bound on the ratio of optimal menu profit to optimal single-contract profit,
-    establishing separation results of Ω(n) for deterministic contracts and Ω(log T) for a different construction.
-  regime: Asymptotic regime in n (number of agent types) and T (number of outcomes), with welfare and
-    cost parameters scaling as inverse powers of n^n and n^{n+1}.
-  invariants: The deadweight type's outcome is invariant to its action choice. The payment on the deadweight
-    outcome is bounded above by a vanishing function of n due to non-negative profit. Menu contracts can
-    independently target each type's payment structure.
+  objects: Principal-agent contracts defined as payment vectors over T outcomes, agent
+    types with private cost vectors and forecast tensors mapping actions to outcome
+    distributions, and menus (sets of contracts) offered simultaneously.
+  unknown: The worst-case approximation gap between optimal menu profit and optimal
+    single-contract profit as a function of n (number of types) and T (number of outcomes).
+  constraints: 'Incentive compatibility: each type must weakly prefer its intended
+    action over all others under its assigned contract. Individual rationality: each
+    type must weakly prefer participating over opting out. Non-negativity of total
+    profit. Single contract must use the same payment vector for all types.'
+  objective: Prove a lower bound on the ratio of optimal menu profit to optimal single-contract
+    profit, establishing separation results of Ω(n) for deterministic contracts and
+    Ω(log T) for a different construction.
+  regime: Asymptotic regime in n (number of agent types) and T (number of outcomes),
+    with welfare and cost parameters scaling as inverse powers of n^n and n^{n+1}.
+  invariants: The deadweight type's outcome is invariant to its action choice. The
+    payment on the deadweight outcome is bounded above by a vanishing function of
+    n due to non-negative profit. Menu contracts can independently target each type's
+    payment structure.
 failed_attempts:
 - approach: Single-contract design with uniform payment vector across all types
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A single contract must use the same payment vector for all agent types, so any payment
-    that incentivizes productive types also pays the deadweight type 3 for a worthless outcome, capping
-    x_4 at 5/n^{3n} and collapsing total profit to at most 14/n^{n+1}.
+  why_it_failed: A single contract must use the same payment vector for all agent
+    types, so any payment that incentivizes productive types also pays the deadweight
+    type 3 for a worthless outcome, capping x_4 at 5/n^{3n} and collapsing total profit
+    to at most 14/n^{n+1}.
   span: s:003
 - approach: Cascade argument for Ω(log T) gap with many types under a single contract
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: When too many types prefer action 1 under a single contract, incentive constraints force
-    payments on intermediate outcomes that cascade and grow unboundedly, contradicting non-negative profit
-    and bounding single-contract profit to at most 6/(N·16^N).
+  why_it_failed: When too many types prefer action 1 under a single contract, incentive
+    constraints force payments on intermediate outcomes that cascade and grow unboundedly,
+    contradicting non-negative profit and bounding single-contract profit to at most
+    6/(N·16^N).
   span: s:032
 operator_interface:
   requires:
@@ -72,39 +78,43 @@ operator_interface:
   - Provably tight upper bound on single-contract profit via cascade lemmas
   - Decoupled type-specific payments that exclude deadweight types at zero cost
   conflicts_with:
-  - Randomized contracts (optimal linear contract already achieves O(T) approximation of optimal randomized
-    menu)
+  - Randomized contracts (optimal linear contract already achieves O(T) approximation
+    of optimal randomized menu)
   - Correlated agent types (independent type assumption is load-bearing for the separation)
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Replacing a single universal payment rule with a menu of type-targeted payment rules
-    decouples incentive constraints across heterogeneous agents, eliminating cross-subsidization of zero-value
-    types and achieving Omega(n) profit amplification over any single rule.
+  abstract_form: 'Replacing a single universal payment rule with a menu of type-targeted
+    payment rules decouples incentive constraints across heterogeneous agents, eliminating
+    cross-subsidization of zero-value types and achieving Omega(n) profit amplification
+    over any single rule.
 
     '
-  before_state: 'A principal must design one payment vector over outcomes that simultaneously satisfies
-    incentive compatibility and individual rationality for all n agent types, where some types generate
-    zero reward regardless of action.
+  before_state: 'A principal must design one payment vector over outcomes that simultaneously
+    satisfies incentive compatibility and individual rationality for all n agent types,
+    where some types generate zero reward regardless of action.
 
     '
-  obstacle: 'A single payment vector must pay every type on every outcome; any payment that incentivizes
-    a productive type also pays a deadweight type on a worthless outcome, and non-negativity of total
-    profit caps that payment to a negligible value, collapsing incentive strength for productive types.
+  obstacle: 'A single payment vector must pay every type on every outcome; any payment
+    that incentivizes a productive type also pays a deadweight type on a worthless
+    outcome, and non-negativity of total profit caps that payment to a negligible
+    value, collapsing incentive strength for productive types.
 
     '
-  transformation: 'Construct a menu of k contracts, each targeting a specific type by paying only on outcomes
-    that type can produce, so that deadweight types receive zero payment on their guaranteed outcome and
-    productive types are fully incentivized without cross-subsidy.
+  transformation: 'Construct a menu of k contracts, each targeting a specific type
+    by paying only on outcomes that type can produce, so that deadweight types receive
+    zero payment on their guaranteed outcome and productive types are fully incentivized
+    without cross-subsidy.
 
     '
-  invariant_exploited: 'The forecast tensor of each type maps actions to a deterministic outcome distribution;
-    by choosing payment vectors that are zero on outcomes unreachable by a given type, the principal exploits
-    the disjointness of outcome supports to decouple incentive constraints.
+  invariant_exploited: 'The forecast tensor of each type maps actions to a deterministic
+    outcome distribution; by choosing payment vectors that are zero on outcomes unreachable
+    by a given type, the principal exploits the disjointness of outcome supports to
+    decouple incentive constraints.
 
     '
-  cost_paid: 'The menu size grows linearly in the number of agent types (k contracts for k types), and
-    the construction requires explicit knowledge of each type''s outcome forecast to design targeted payment
-    vectors.
+  cost_paid: 'The menu size grows linearly in the number of agent types (k contracts
+    for k types), and the construction requires explicit knowledge of each type''s
+    outcome forecast to design targeted payment vectors.
 
     '
   preconditions:
@@ -113,12 +123,12 @@ operator_card:
   - Each type's outcome forecast is known or can be elicited for menu design
   - Payment vectors must be non-negative (no principal subsidy allowed)
   failure_modes:
-  - If agent types are correlated, a contract targeting one type may inadvertently attract another, breaking
-    the decoupling
-  - If the principal can only offer randomized contracts, a single linear contract already achieves O(T)
-    approximation, collapsing the separation
-  - If a deadweight type can mimic a productive type's outcome distribution, the menu cannot exclude it
-    without also excluding the productive type
+  - If agent types are correlated, a contract targeting one type may inadvertently
+    attract another, breaking the decoupling
+  - If the principal can only offer randomized contracts, a single linear contract
+    already achieves O(T) approximation, collapsing the separation
+  - If a deadweight type can mimic a productive type's outcome distribution, the menu
+    cannot exclude it without also excluding the productive type
 sources:
 - id: ARXIV-2306.12667
   title: The Power of Menus in Contract Design
@@ -165,6 +175,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

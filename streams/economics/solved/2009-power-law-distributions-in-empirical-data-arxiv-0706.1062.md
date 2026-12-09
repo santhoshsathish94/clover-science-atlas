@@ -12,141 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e3540e9cbdf8720a1db9d4ec05386ea197fd93765ca004653287d2c127dfb197
-one_sentence_insight: Power-law distributions can be reliably identified and parameterized by combining
-  maximum-likelihood estimation with Kolmogorov-Smirnov goodness-of-fit tests, replacing biased log-log
-  regression.
-the_trick: Estimate the scaling exponent α via maximum likelihood (continuous Eq. 9 or discrete Eq. 13)
-  and choose the lower bound x_min by minimizing the KS distance between the empirical and fitted CDFs,
-  then formally test whether the power law is plausible via a p-value and compare against alternatives
-  via likelihood-ratio tests. This three-step recipe replaces subjective visual inspection with objective,
+one_sentence_insight: Power-law distributions can be reliably identified and parameterized
+  by combining maximum-likelihood estimation with Kolmogorov-Smirnov goodness-of-fit
+  tests, replacing biased log-log regression.
+the_trick: Estimate the scaling exponent α via maximum likelihood (continuous Eq.
+  9 or discrete Eq. 13) and choose the lower bound x_min by minimizing the KS distance
+  between the empirical and fitted CDFs, then formally test whether the power law
+  is plausible via a p-value and compare against alternatives via likelihood-ratio
+  tests. This three-step recipe replaces subjective visual inspection with objective,
   statistically grounded parameter estimation and hypothesis testing.
-counterfactual: Without this framework, researchers continue to use least-squares fits on log-transformed
-  histograms, which produce substantially biased estimates of α with no warning of the bias and no indication
-  of whether the data actually obey a power law at all.
+counterfactual: Without this framework, researchers continue to use least-squares
+  fits on log-transformed histograms, which produce substantially biased estimates
+  of α with no warning of the bias and no indication of whether the data actually
+  obey a power law at all.
 enabling_conditions:
 - Sufficient sample size (n ≳ 50) for asymptotic MLE guarantees to hold
-- Availability of a well-defined lower bound x_min above which power-law behavior is hypothesized
-- Ability to compute the Hurwitz zeta function for discrete MLE or its continuous approximation
+- Availability of a well-defined lower bound x_min above which power-law behavior
+  is hypothesized
+- Ability to compute the Hurwitz zeta function for discrete MLE or its continuous
+  approximation
 - Access to alternative distribution families for likelihood-ratio model comparison
 problem_structure:
-  objects: Empirical observations x_i drawn from a heavy-tailed distribution, candidate power-law model
-    p(x) ∝ x^{-α} defined for x ≥ x_min, empirical CDF S(x), fitted CDF P(x), and alternative distribution
-    families for comparison.
-  unknown: The scaling exponent α (continuous or discrete), the lower cutoff x_min, and whether the power-law
-    hypothesis is statistically plausible for the given data.
-  constraints: α must exceed 1 for normalizability of the continuous power law; discrete data require
-    integer-valued x ≥ x_min; MLE unbiasedness holds only asymptotically; x_min must be chosen to exclude
-    non-power-law bulk while retaining enough tail data.
-  objective: Minimize the KS statistic D between empirical and fitted CDFs to select x_min, maximize the
-    likelihood to estimate α, and maximize the p-value to validate the power-law hypothesis against alternatives.
-  regime: Finite-sample regime with n ≳ 50 observations in the tail; asymptotic guarantees for MLE consistency
-    apply as n → ∞; discrete data require x_min ≳ 6 for continuous approximation accuracy.
-  invariants: The power-law exponent α is invariant under the choice of binning or histogram construction;
-    the KS statistic measures the maximum vertical deviation between CDFs regardless of data ordering;
-    the likelihood-ratio sign is invariant to monotone reparameterization of the alternative model.
+  objects: Empirical observations x_i drawn from a heavy-tailed distribution, candidate
+    power-law model p(x) ∝ x^{-α} defined for x ≥ x_min, empirical CDF S(x), fitted
+    CDF P(x), and alternative distribution families for comparison.
+  unknown: The scaling exponent α (continuous or discrete), the lower cutoff x_min,
+    and whether the power-law hypothesis is statistically plausible for the given
+    data.
+  constraints: α must exceed 1 for normalizability of the continuous power law; discrete
+    data require integer-valued x ≥ x_min; MLE unbiasedness holds only asymptotically;
+    x_min must be chosen to exclude non-power-law bulk while retaining enough tail
+    data.
+  objective: Minimize the KS statistic D between empirical and fitted CDFs to select
+    x_min, maximize the likelihood to estimate α, and maximize the p-value to validate
+    the power-law hypothesis against alternatives.
+  regime: Finite-sample regime with n ≳ 50 observations in the tail; asymptotic guarantees
+    for MLE consistency apply as n → ∞; discrete data require x_min ≳ 6 for continuous
+    approximation accuracy.
+  invariants: The power-law exponent α is invariant under the choice of binning or
+    histogram construction; the KS statistic measures the maximum vertical deviation
+    between CDFs regardless of data ordering; the likelihood-ratio sign is invariant
+    to monotone reparameterization of the alternative model.
 failed_attempts:
-- approach: Log-log linear regression on histogrammed data (least-squares fit to binned frequencies plotted
-    on doubly logarithmic axes)
+- approach: Log-log linear regression on histogrammed data (least-squares fit to binned
+    frequencies plotted on doubly logarithmic axes)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Least-squares fits to log-transformed histograms produce significantly biased estimates
-    of α under relatively common conditions, and their error estimates give no warning of the bias—there
-    is nothing to alert experimenters that their results are substantially incorrect.
+  why_it_failed: Least-squares fits to log-transformed histograms produce significantly
+    biased estimates of α under relatively common conditions, and their error estimates
+    give no warning of the bias—there is nothing to alert experimenters that their
+    results are substantially incorrect.
   span: s:016
-- approach: Logarithmic-bin histogram regression (binning data into logarithmically spaced bins and fitting
-    a straight line)
+- approach: Logarithmic-bin histogram regression (binning data into logarithmically
+    spaced bins and fitting a straight line)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Logarithmic-bin histograms also yield significantly biased values of α compared to the
-    true parameter, as demonstrated by synthetic tests with known α = 2.5 where only MLE recovers the
-    correct value.
+  why_it_failed: Logarithmic-bin histograms also yield significantly biased values
+    of α compared to the true parameter, as demonstrated by synthetic tests with known
+    α = 2.5 where only MLE recovers the correct value.
   span: s:027
 - approach: Visual inspection of log-log plots to choose x_min
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The choice of x_min by visual inspection is subjective and sensitive to noise; choosing
-    it too low biases α badly by fitting non-power-law data, while choosing it too high discards legitimate
-    data and inflates statistical error.
+  why_it_failed: The choice of x_min by visual inspection is subjective and sensitive
+    to noise; choosing it too low biases α badly by fitting non-power-law data, while
+    choosing it too high discards legitimate data and inflates statistical error.
   span: s:036
 - approach: BIC-based method for estimating x_min (Handcock & Jones)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The BIC-based method can underestimate x_min when the distribution below x_min is representable
-    with fewer parameters, and it does not generalize to continuous data, limiting its applicability.
+  why_it_failed: The BIC-based method can underestimate x_min when the distribution
+    below x_min is representable with fewer parameters, and it does not generalize
+    to continuous data, limiting its applicability.
   span: s:039
 operator_interface:
   requires:
-  - Univariate sample of scalar observations x_i (continuous or discrete) from a right-skewed distribution
+  - Univariate sample of scalar observations x_i (continuous or discrete) from a right-skewed
+    distribution
   - Sufficient sample size n ≳ 50 for asymptotic MLE guarantees to hold
   - Ability to evaluate or approximate the Hurwitz zeta function for discrete data
   produces:
   - MLE estimate α̂ with standard error σ̂ = (α̂ − 1)/√n
   - Objective lower-bound x̂_min selected by KS-distance minimization
   - p-value for power-law goodness-of-fit (reject if p ≤ 0.1)
-  - Likelihood-ratio statistic for pairwise model comparison against any alternative distribution
+  - Likelihood-ratio statistic for pairwise model comparison against any alternative
+    distribution
   conflicts_with:
-  - Data whose tail is genuinely non-power-law (method returns a fit but p-value correctly flags it)
+  - Data whose tail is genuinely non-power-law (method returns a fit but p-value correctly
+    flags it)
   - Sample sizes n ≪ 50 where MLE bias is O(n⁻¹) and cannot be reliably corrected
   - Multivariate or non-i.i.d. data without marginalization to a univariate tail
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a biased, untestable visual fitting procedure with a principled three-step pipeline—maximum-likelihood
-    parameter estimation, KS-distance-based threshold selection, and likelihood-ratio hypothesis testing—that
-    reduces the problem of identifying and characterizing a heavy-tailed distribution to well-calibrated
+  abstract_form: 'Replace a biased, untestable visual fitting procedure with a principled
+    three-step pipeline—maximum-likelihood parameter estimation, KS-distance-based
+    threshold selection, and likelihood-ratio hypothesis testing—that reduces the
+    problem of identifying and characterizing a heavy-tailed distribution to well-calibrated
     statistical inference on a single-parameter family.
 
     '
-  before_state: 'A right-skewed empirical sample whose tail is suspected to follow a power-law form, but
-    where the only available fitting method is log-log linear regression on binned histograms, producing
-    systematically biased parameter estimates with no diagnostic for model misspecification and no objective
-    criterion for selecting the lower bound of the fitted regime.
+  before_state: 'A right-skewed empirical sample whose tail is suspected to follow
+    a power-law form, but where the only available fitting method is log-log linear
+    regression on binned histograms, producing systematically biased parameter estimates
+    with no diagnostic for model misspecification and no objective criterion for selecting
+    the lower bound of the fitted regime.
 
     '
-  obstacle: 'Log-log regression on binned data introduces systematic bias in the scaling exponent whose
-    magnitude depends on binning choices and sample size, yet provides no error signal to warn of the
-    bias; additionally, the lower bound of the power-law regime is chosen by subjective visual inspection,
-    making results irreproducible and sensitive to noise in the tail.
+  obstacle: 'Log-log regression on binned data introduces systematic bias in the scaling
+    exponent whose magnitude depends on binning choices and sample size, yet provides
+    no error signal to warn of the bias; additionally, the lower bound of the power-law
+    regime is chosen by subjective visual inspection, making results irreproducible
+    and sensitive to noise in the tail.
 
     '
-  transformation: '(1) Estimate the scaling exponent via maximum likelihood (closed-form Hill estimator
-    for continuous data; transcendental Hurwitz-zeta equation for discrete data). (2) Select the lower
-    bound x_min by minimizing the Kolmogorov–Smirnov distance between the empirical CDF and the fitted
-    model CDF over all candidate thresholds. (3) Compute a KS p-value to test whether the power-law hypothesis
-    is plausible (retain if p > 0.1). (4) For each alternative distribution, compute the log-likelihood
+  transformation: '(1) Estimate the scaling exponent via maximum likelihood (closed-form
+    Hill estimator for continuous data; transcendental Hurwitz-zeta equation for discrete
+    data). (2) Select the lower bound x_min by minimizing the Kolmogorov–Smirnov distance
+    between the empirical CDF and the fitted model CDF over all candidate thresholds.
+    (3) Compute a KS p-value to test whether the power-law hypothesis is plausible
+    (retain if p > 0.1). (4) For each alternative distribution, compute the log-likelihood
     ratio to determine which model the data favor.
 
     '
-  invariant_exploited: 'The sufficient statistic for the power-law exponent under the MLE framework is
-    the sum of log-ratios of observations to the threshold, which is a complete and minimal sufficient
-    statistic for the one-parameter exponential-family-like tail model; the KS statistic exploits the
-    Glivenko–Cantelli theorem guaranteeing uniform convergence of the empirical CDF to the true CDF, making
-    the distance between empirical and model CDFs a consistent test statistic.
+  invariant_exploited: 'The sufficient statistic for the power-law exponent under
+    the MLE framework is the sum of log-ratios of observations to the threshold, which
+    is a complete and minimal sufficient statistic for the one-parameter exponential-family-like
+    tail model; the KS statistic exploits the Glivenko–Cantelli theorem guaranteeing
+    uniform convergence of the empirical CDF to the true CDF, making the distance
+    between empirical and model CDFs a consistent test statistic.
 
     '
-  cost_paid: 'Numerical solution of a transcendental equation (discrete case) or evaluation of the Hurwitz
-    zeta function; O(n · K) computation where K is the number of candidate x_min values scanned; asymptotic
-    (not finite-sample) unbiasedness requiring n ≳ 50; the method assumes i.i.d. observations above x_min
-    and provides no diagnostic for dependence structure in the tail.
+  cost_paid: 'Numerical solution of a transcendental equation (discrete case) or evaluation
+    of the Hurwitz zeta function; O(n · K) computation where K is the number of candidate
+    x_min values scanned; asymptotic (not finite-sample) unbiasedness requiring n
+    ≳ 50; the method assumes i.i.d. observations above x_min and provides no diagnostic
+    for dependence structure in the tail.
 
     '
   preconditions:
-  - Observations are univariate, scalar-valued, and drawn i.i.d. from a distribution with a power-law
-    tail above some unknown x_min
+  - Observations are univariate, scalar-valued, and drawn i.i.d. from a distribution
+    with a power-law tail above some unknown x_min
   - Sample size n is large enough (≳ 50) for asymptotic MLE properties to hold
-  - The distribution is right-skewed so that the CDF has most of its dynamic range near x_min (making
-    KS minimization sensitive)
-  - For discrete data, x_min ≳ 6 to ensure the continuous approximation (Eq. 15) is accurate to ~1%
+  - The distribution is right-skewed so that the CDF has most of its dynamic range
+    near x_min (making KS minimization sensitive)
+  - For discrete data, x_min ≳ 6 to ensure the continuous approximation (Eq. 15) is
+    accurate to ~1%
   failure_modes:
-  - If the true distribution is not power-law, the MLE still returns a value but the KS p-value correctly
-    flags poor fit—however, users who skip the goodness-of-fit step will be misled
-  - For n ≪ 50, MLE bias is O(n⁻¹) and confidence intervals are unreliable; alternative distributions
-    cannot be ruled out even when data are truly power-law
-  - Choosing x_min too low (fitting non-power-law bulk data) severely biases α̂; choosing it too high
-    discards data and inflates variance
-  - The BIC-based alternative for x_min selection can underestimate x_min when the sub-threshold distribution
-    is parsimonious, and does not extend to continuous data
-  - The method is strictly univariate; multivariate or dependent data require marginalization or copula
-    decomposition before application
+  - If the true distribution is not power-law, the MLE still returns a value but the
+    KS p-value correctly flags poor fit—however, users who skip the goodness-of-fit
+    step will be misled
+  - For n ≪ 50, MLE bias is O(n⁻¹) and confidence intervals are unreliable; alternative
+    distributions cannot be ruled out even when data are truly power-law
+  - Choosing x_min too low (fitting non-power-law bulk data) severely biases α̂; choosing
+    it too high discards data and inflates variance
+  - The BIC-based alternative for x_min selection can underestimate x_min when the
+    sub-threshold distribution is parsimonious, and does not extend to continuous
+    data
+  - The method is strictly univariate; multivariate or dependent data require marginalization
+    or copula decomposition before application
 sources:
 - id: ARXIV-0706.1062
   title: Power-Law Distributions in Empirical Data
@@ -196,6 +219,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

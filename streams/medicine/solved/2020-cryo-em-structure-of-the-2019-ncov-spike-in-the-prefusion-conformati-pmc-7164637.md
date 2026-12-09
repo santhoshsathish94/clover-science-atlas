@@ -12,134 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 36b23ecdde1f3697e9270cf207e3664f784d7441843130b3ae7f2118fcb11182
-one_sentence_insight: Two proline mutations lock the metastable coronavirus spike protein in its prefusion
-  shape, enabling cryo-EM imaging that reveals a receptor-binding affinity ten to twenty times stronger
-  than SARS-CoV.
-the_trick: The spike protein naturally springs from its prefusion to a postfusion shape during purification,
-  destroying the very conformation needed for vaccine and antibody design. By introducing two proline
-  substitutions in the C-terminal S2 fusion machinery—a strategy already validated on related betacoronaviruses—the
-  researchers rigidly locked the trimer in its native prefusion state. This yielded a stable, homogeneous
-  sample suitable for high-resolution cryo-EM reconstruction, preserving the receptor-binding domain in
-  its functionally relevant up-and-down arrangement.
-counterfactual: Without the proline-stabilizing mutations, the spike ectodomain would spontaneously collapse
-  into the postfusion conformation during expression and purification, obliterating the prefusion epitopes
-  that neutralizing antibodies recognize. The resulting structural heterogeneity would make cryo-EM reconstruction
-  impossible at useful resolution, leaving vaccine designers without an atomic-level template.
+one_sentence_insight: Two proline mutations lock the metastable coronavirus spike
+  protein in its prefusion shape, enabling cryo-EM imaging that reveals a receptor-binding
+  affinity ten to twenty times stronger than SARS-CoV.
+the_trick: The spike protein naturally springs from its prefusion to a postfusion
+  shape during purification, destroying the very conformation needed for vaccine and
+  antibody design. By introducing two proline substitutions in the C-terminal S2 fusion
+  machinery—a strategy already validated on related betacoronaviruses—the researchers
+  rigidly locked the trimer in its native prefusion state. This yielded a stable,
+  homogeneous sample suitable for high-resolution cryo-EM reconstruction, preserving
+  the receptor-binding domain in its functionally relevant up-and-down arrangement.
+counterfactual: Without the proline-stabilizing mutations, the spike ectodomain would
+  spontaneously collapse into the postfusion conformation during expression and purification,
+  obliterating the prefusion epitopes that neutralizing antibodies recognize. The
+  resulting structural heterogeneity would make cryo-EM reconstruction impossible
+  at useful resolution, leaving vaccine designers without an atomic-level template.
 enabling_conditions:
-- Prior validation of proline-stabilization strategy on related betacoronavirus spike proteins
-- High-yield expression (~0.5 mg/L) in FreeStyle 293 mammalian cells producing fully glycosylated protein
-- Cryo-EM capability including ab initio 3D reconstruction to resolve small asymmetric features (~21 kDa
-  RBD)
+- Prior validation of proline-stabilization strategy on related betacoronavirus spike
+  proteins
+- High-yield expression (~0.5 mg/L) in FreeStyle 293 mammalian cells producing fully
+  glycosylated protein
+- Cryo-EM capability including ab initio 3D reconstruction to resolve small asymmetric
+  features (~21 kDa RBD)
 - Surface plasmon resonance and biolayer interferometry for quantitative binding validation
 problem_structure:
-  objects: A trimeric class I membrane-fusion glycoprotein (spike ectodomain, residues 1–1208) with three
-    receptor-binding domains, two structural domains per subunit, and 66 N-linked glycosylation sites,
-    existing in two large-scale conformational states (prefusion and postfusion).
-  unknown: The high-resolution three-dimensional atomic structure of the prefusion spike trimer, including
-    the spatial arrangement of receptor-binding domains in up and down states, glycan positions, and the
-    quantitative binding affinity to the host receptor ACE2.
-  constraints: The spike is metastable and transitions irreversibly to postfusion upon receptor engagement
-    or during purification; the RBD undergoes stochastic hinge-like conformational exchange between up
-    and down states creating structural heterogeneity; the small RBD mass (~21 kDa) relative to the full
-    trimer limits symmetry-based reconstruction; the protein is heavily glycosylated (66 N-linked sites
-    per trimer).
-  objective: Resolve a high-resolution prefusion structure that preserves neutralization-sensitive epitopes,
-    quantify ACE2 binding affinity relative to SARS-CoV, and test cross-reactivity of known SARS-CoV antibodies
-    to inform vaccine and therapeutic design.
-  regime: Single-particle cryo-EM at near-atomic resolution (3.2–3.5 Å) on a ~500 kDa glycoprotein trimer
-    in vitreous ice; biophysical binding measurements in the nanomolar K_d regime.
-  invariants: The trimeric quaternary arrangement is conserved; the class I fusion architecture (fusion
-    peptide, heptad repeats, transmembrane anchor) is maintained; the overall fold topology (NTD-RBD-SD1/SD2-S2)
-    is conserved with SARS-CoV at RMSD 3.8 Å over 959 Cα atoms; the ACE2 binding interface geometry is
-    preserved despite affinity differences.
+  objects: A trimeric class I membrane-fusion glycoprotein (spike ectodomain, residues
+    1–1208) with three receptor-binding domains, two structural domains per subunit,
+    and 66 N-linked glycosylation sites, existing in two large-scale conformational
+    states (prefusion and postfusion).
+  unknown: The high-resolution three-dimensional atomic structure of the prefusion
+    spike trimer, including the spatial arrangement of receptor-binding domains in
+    up and down states, glycan positions, and the quantitative binding affinity to
+    the host receptor ACE2.
+  constraints: The spike is metastable and transitions irreversibly to postfusion
+    upon receptor engagement or during purification; the RBD undergoes stochastic
+    hinge-like conformational exchange between up and down states creating structural
+    heterogeneity; the small RBD mass (~21 kDa) relative to the full trimer limits
+    symmetry-based reconstruction; the protein is heavily glycosylated (66 N-linked
+    sites per trimer).
+  objective: Resolve a high-resolution prefusion structure that preserves neutralization-sensitive
+    epitopes, quantify ACE2 binding affinity relative to SARS-CoV, and test cross-reactivity
+    of known SARS-CoV antibodies to inform vaccine and therapeutic design.
+  regime: Single-particle cryo-EM at near-atomic resolution (3.2–3.5 Å) on a ~500
+    kDa glycoprotein trimer in vitreous ice; biophysical binding measurements in the
+    nanomolar K_d regime.
+  invariants: The trimeric quaternary arrangement is conserved; the class I fusion
+    architecture (fusion peptide, heptad repeats, transmembrane anchor) is maintained;
+    the overall fold topology (NTD-RBD-SD1/SD2-S2) is conserved with SARS-CoV at RMSD
+    3.8 Å over 959 Cα atoms; the ACE2 binding interface geometry is preserved despite
+    affinity differences.
 failed_attempts:
-- approach: Expression and purification of unmodified spike ectodomain without conformational stabilization
+- approach: Expression and purification of unmodified spike ectodomain without conformational
+    stabilization
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The metastable prefusion spike spontaneously and irreversibly transitions to the postfusion
-    conformation during purification, destroying the prefusion epitopes most relevant for neutralizing
-    antibody discovery and rendering the structure useless for structure-based design.
+  why_it_failed: The metastable prefusion spike spontaneously and irreversibly transitions
+    to the postfusion conformation during purification, destroying the prefusion epitopes
+    most relevant for neutralizing antibody discovery and rendering the structure
+    useless for structure-based design.
   span: s:006
-- approach: Symmetry-imposed cryo-EM reconstruction assuming C3 symmetry for the full trimer
+- approach: Symmetry-imposed cryo-EM reconstruction assuming C3 symmetry for the full
+    trimer
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The trimer is asymmetric because only one of three RBDs occupies the up conformation,
-    and the small RBD mass (~21 kDa) makes this asymmetry undetectable without ab initio 3D reconstruction
-    and classification, causing symmetry-imposed averaging to blur or erase the functionally critical
-    RBD-up state.
+  why_it_failed: The trimer is asymmetric because only one of three RBDs occupies
+    the up conformation, and the small RBD mass (~21 kDa) makes this asymmetry undetectable
+    without ab initio 3D reconstruction and classification, causing symmetry-imposed
+    averaging to blur or erase the functionally critical RBD-up state.
   span: s:010
-- approach: Direct transfer of SARS-CoV RBD-directed monoclonal antibodies (S230, m396, 80R) as therapeutics
-    for 2019-nCoV
+- approach: Direct transfer of SARS-CoV RBD-directed monoclonal antibodies (S230,
+    m396, 80R) as therapeutics for 2019-nCoV
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Despite high structural homology to SARS-CoV S, three published SARS-CoV RBD-directed
-    monoclonal antibodies showed no detectable binding to the 2019-nCoV RBD at 1 μM by biolayer interferometry,
-    demonstrating that the affinity regime and epitope landscape differ sufficiently to invalidate cross-reactivity
-    assumptions.
+  why_it_failed: Despite high structural homology to SARS-CoV S, three published SARS-CoV
+    RBD-directed monoclonal antibodies showed no detectable binding to the 2019-nCoV
+    RBD at 1 μM by biolayer interferometry, demonstrating that the affinity regime
+    and epitope landscape differ sufficiently to invalidate cross-reactivity assumptions.
   span: s:018
 operator_interface:
   requires:
-  - A metastable multi-state molecular assembly whose native functional state is thermodynamically unstable
-    relative to a lower-energy alternative
-  - A known structural homology to a related system whose stabilization strategy can be transferred
+  - A metastable multi-state molecular assembly whose native functional state is thermodynamically
+    unstable relative to a lower-energy alternative
+  - A known structural homology to a related system whose stabilization strategy can
+    be transferred
   - Sufficiently pure and homogeneous sample concentration for single-particle reconstruction
   produces:
-  - A high-resolution 3D structural model of the metastable native state preserved by targeted point mutations
+  - A high-resolution 3D structural model of the metastable native state preserved
+    by targeted point mutations
   - Quantitative binding-affinity measurements enabling cross-system comparison
   - A validated antigenic template for downstream therapeutic and vaccine design
   conflicts_with:
-  - Systems where the functional state is the thermodynamic ground state (no stabilization needed)
-  - Systems where the target conformational state cannot be trapped by point mutations in the fusion machinery
-  - Targets too small relative to the assembly for ab initio asymmetric reconstruction to resolve subunit-level
-    heterogeneity
+  - Systems where the functional state is the thermodynamic ground state (no stabilization
+    needed)
+  - Systems where the target conformational state cannot be trapped by point mutations
+    in the fusion machinery
+  - Targets too small relative to the assembly for ab initio asymmetric reconstruction
+    to resolve subunit-level heterogeneity
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Introduce minimal, site-specific perturbations at a known conformational hinge to kinetically
-    trap a metastable state in a multi-state system, then exploit the stabilized state for high-resolution
-    characterization and downstream design.
+  abstract_form: 'Introduce minimal, site-specific perturbations at a known conformational
+    hinge to kinetically trap a metastable state in a multi-state system, then exploit
+    the stabilized state for high-resolution characterization and downstream design.
 
     '
-  before_state: 'A multi-state system whose native functional state is metastable and spontaneously transitions
-    to a thermodynamically stable alternative state during isolation or measurement, destroying the information-bearing
-    configuration.
+  before_state: 'A multi-state system whose native functional state is metastable
+    and spontaneously transitions to a thermodynamically stable alternative state
+    during isolation or measurement, destroying the information-bearing configuration.
 
     '
-  obstacle: 'The target state is kinetically accessible but thermodynamically disfavored; any perturbation
-    large enough to isolate the system cleanly also triggers the transition to the stable state, erasing
-    the very structure one seeks to observe.
+  obstacle: 'The target state is kinetically accessible but thermodynamically disfavored;
+    any perturbation large enough to isolate the system cleanly also triggers the
+    transition to the stable state, erasing the very structure one seeks to observe.
 
     '
-  transformation: 'Apply a small number of targeted substitutions at structurally identified hinge or
-    junction points in the transition pathway, raising the local energy barrier to the stable-state transition
-    without altering the native-state fold, thereby extending the metastable state''s lifetime sufficiently
-    for measurement.
+  transformation: 'Apply a small number of targeted substitutions at structurally
+    identified hinge or junction points in the transition pathway, raising the local
+    energy barrier to the stable-state transition without altering the native-state
+    fold, thereby extending the metastable state''s lifetime sufficiently for measurement.
 
     '
-  invariant_exploited: 'The metastable and stable states share a common structural scaffold but differ
-    at specific hinge/junction coordinates; local perturbations at those coordinates selectively raise
-    the transition barrier while leaving the native-state energy basin unchanged (local rigidity of the
-    native basin).
+  invariant_exploited: 'The metastable and stable states share a common structural
+    scaffold but differ at specific hinge/junction coordinates; local perturbations
+    at those coordinates selectively raise the transition barrier while leaving the
+    native-state energy basin unchanged (local rigidity of the native basin).
 
     '
-  cost_paid: 'The stabilized construct carries non-native point mutations that may subtly alter conformational
-    dynamics or antigenic surface relative to the wild-type system; additionally, residual stochastic
-    heterogeneity (e.g., subunit-level conformational breathing) degrades local resolution in flexible
-    regions even after stabilization.
+  cost_paid: 'The stabilized construct carries non-native point mutations that may
+    subtly alter conformational dynamics or antigenic surface relative to the wild-type
+    system; additionally, residual stochastic heterogeneity (e.g., subunit-level conformational
+    breathing) degrades local resolution in flexible regions even after stabilization.
 
     '
   preconditions:
-  - The metastable-to-stable transition pathway and its structural hinge points are identifiable from
-    homology to a related system or from prior structural knowledge
-  - The native-state fold is robust to single-residue substitutions at the chosen hinge coordinates
-  - The system can be expressed recombinantly in sufficient quantity and purity for single-particle measurement
+  - The metastable-to-stable transition pathway and its structural hinge points are
+    identifiable from homology to a related system or from prior structural knowledge
+  - The native-state fold is robust to single-residue substitutions at the chosen
+    hinge coordinates
+  - The system can be expressed recombinantly in sufficient quantity and purity for
+    single-particle measurement
   failure_modes:
-  - The chosen substitution sites do not actually lie on the transition pathway, failing to raise the
-    barrier and allowing collapse to the stable state
-  - The substitution destabilizes the native-state fold itself, causing misfolding or aggregation instead
-    of stabilization
-  - Residual conformational heterogeneity in flexible sub-regions remains too high for high-resolution
-    reconstruction even after global stabilization, limiting the resolved model to rigid core regions
-    only
+  - The chosen substitution sites do not actually lie on the transition pathway, failing
+    to raise the barrier and allowing collapse to the stable state
+  - The substitution destabilizes the native-state fold itself, causing misfolding
+    or aggregation instead of stabilization
+  - Residual conformational heterogeneity in flexible sub-regions remains too high
+    for high-resolution reconstruction even after global stabilization, limiting the
+    resolved model to rigid core regions only
 sources:
 - id: PMC-7164637
   title: Cryo-EM structure of the 2019-nCoV spike in the prefusion conformation
@@ -185,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

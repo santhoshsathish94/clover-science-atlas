@@ -12,147 +12,169 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 23c6da7562a568694f05b7fcf9a36c5538f88b48fbd6d0b175a9833fea571d2e
-one_sentence_insight: Astrocyte glycogen breakdown produces lactate that is shuttled into neurons via
-  MCT4→MCT2 transport, and this relay is strictly required for long-term memory but not short-term memory.
+one_sentence_insight: Astrocyte glycogen breakdown produces lactate that is shuttled
+  into neurons via MCT4→MCT2 transport, and this relay is strictly required for long-term
+  memory but not short-term memory.
 the_trick: Selectively block each molecular step of the astrocyte-neuron lactate shuttle—glycogenolysis
-  (DAB), astrocytic export (MCT4-ODN, MCT1-ODN), or neuronal import (MCT2-ODN)—and show that each block
-  causes amnesia at 24 hr that is rescued by exogenous L-lactate only when the block is upstream of neuronal
-  import. This positional rescue logic proves lactate, not glucose, is the critical astrocyte-derived
-  substrate for memory consolidation.
-counterfactual: Without the targeted transporter knockdown approach, one might have assumed glucose alone
-  could fuel memory consolidation; equicaloric glucose failed to rescue MCT4-ODN amnesia and only transiently
-  rescued MCT1-ODN amnesia, proving lactate—not glucose—is the critical astrocyte-derived substrate.
+  (DAB), astrocytic export (MCT4-ODN, MCT1-ODN), or neuronal import (MCT2-ODN)—and
+  show that each block causes amnesia at 24 hr that is rescued by exogenous L-lactate
+  only when the block is upstream of neuronal import. This positional rescue logic
+  proves lactate, not glucose, is the critical astrocyte-derived substrate for memory
+  consolidation.
+counterfactual: Without the targeted transporter knockdown approach, one might have
+  assumed glucose alone could fuel memory consolidation; equicaloric glucose failed
+  to rescue MCT4-ODN amnesia and only transiently rescued MCT1-ODN amnesia, proving
+  lactate—not glucose—is the critical astrocyte-derived substrate.
 enabling_conditions:
-- Bilateral hippocampal injection of DAB (glycogen phosphorylase inhibitor) to selectively block astrocytic
-  glycogenolysis in vivo
-- Antisense oligodeoxynucleotides (ODNs) targeting MCT4, MCT1, and MCT2 individually to dissect each transport
-  step
-- In vivo microdialysis to confirm training-induced lactate elevation (170–190%) and its abolition by
-  DAB
-- Exogenous L-lactate rescue experiments with dose-response (100 nmol effective, 10 nmol insufficient)
-  and D-lactate isomer control
-- Multi-timepoint memory testing (1 hr, 24 hr, 7 days) to dissociate short-term from long-term memory
-  dependence
-- Western blot verification of selective transporter knockdown without off-target MCT changes
+- Bilateral hippocampal injection of DAB (glycogen phosphorylase inhibitor) to selectively
+  block astrocytic glycogenolysis in vivo
+- Antisense oligodeoxynucleotides (ODNs) targeting MCT4, MCT1, and MCT2 individually
+  to dissect each transport step
+- In vivo microdialysis to confirm training-induced lactate elevation (170–190%) and
+  its abolition by DAB
+- Exogenous L-lactate rescue experiments with dose-response (100 nmol effective, 10
+  nmol insufficient) and D-lactate isomer control
+- Multi-timepoint memory testing (1 hr, 24 hr, 7 days) to dissociate short-term from
+  long-term memory dependence
+- Western blot verification of selective transporter knockdown without off-target
+  MCT changes
 problem_structure:
-  objects: 'A directional metabolic dependency chain: astrocytic glycogen → lactate → MCT4/MCT1 export
-    → extracellular space → MCT2 import → neuronal gene expression (Arc, pCREB, pcofilin) → long-term
-    memory consolidation. Each node is a molecular entity (enzyme, transporter, metabolite, transcription
-    factor) connected by causal transport or catalytic edges.'
-  unknown: Which specific step in the astrocyte-neuron lactate shuttle is causally necessary for long-term
-    memory formation, and whether supplying the downstream product can rescue an upstream block (positional
-    necessity map).
-  constraints: 'The mechanism applies only to long-term memory (24 hr+), not short-term memory (1 hr).
-    There is a limited temporal window: DAB injected 24 hr after training has no effect. MCT1 is expressed
-    in multiple cell types (astrocytes, endothelial cells, oligodendrocytes), introducing cell-type ambiguity.
-    Downstream substrates of lactate (glutamine, GABA) may also contribute to rescue.'
-  objective: Establish a causal necessity map for each molecular step in the astrocyte-neuron lactate
-    shuttle and demonstrate that lactate—not glucose—is the critical astrocyte-derived substrate for long-term
-    memory consolidation.
-  regime: In vivo mammalian hippocampal circuitry during inhibitory avoidance learning; consolidation
-    window spans minutes to days post-training; molecular readouts at 30 min and 20 hr post-training.
-  invariants: 'Short-term memory (1 hr) is invariant to all lactate shuttle manipulations. The directional
-    dependency chain is irreversible: blocking neuronal import cannot be rescued by supplying upstream
-    metabolites. D-lactate (inactive isomer) never rescues, confirming stereospecificity.'
+  objects: 'A directional metabolic dependency chain: astrocytic glycogen → lactate
+    → MCT4/MCT1 export → extracellular space → MCT2 import → neuronal gene expression
+    (Arc, pCREB, pcofilin) → long-term memory consolidation. Each node is a molecular
+    entity (enzyme, transporter, metabolite, transcription factor) connected by causal
+    transport or catalytic edges.'
+  unknown: Which specific step in the astrocyte-neuron lactate shuttle is causally
+    necessary for long-term memory formation, and whether supplying the downstream
+    product can rescue an upstream block (positional necessity map).
+  constraints: 'The mechanism applies only to long-term memory (24 hr+), not short-term
+    memory (1 hr). There is a limited temporal window: DAB injected 24 hr after training
+    has no effect. MCT1 is expressed in multiple cell types (astrocytes, endothelial
+    cells, oligodendrocytes), introducing cell-type ambiguity. Downstream substrates
+    of lactate (glutamine, GABA) may also contribute to rescue.'
+  objective: Establish a causal necessity map for each molecular step in the astrocyte-neuron
+    lactate shuttle and demonstrate that lactate—not glucose—is the critical astrocyte-derived
+    substrate for long-term memory consolidation.
+  regime: In vivo mammalian hippocampal circuitry during inhibitory avoidance learning;
+    consolidation window spans minutes to days post-training; molecular readouts at
+    30 min and 20 hr post-training.
+  invariants: 'Short-term memory (1 hr) is invariant to all lactate shuttle manipulations.
+    The directional dependency chain is irreversible: blocking neuronal import cannot
+    be rescued by supplying upstream metabolites. D-lactate (inactive isomer) never
+    rescues, confirming stereospecificity.'
 failed_attempts:
 - approach: Glutamine precursor hypothesis in day-old chicks
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior work in chicks showed glycogenolysis was important for memory but attributed the
-    critical precursor to glutamine (for neuronal glutamate and GABA synthesis) rather than lactate itself,
-    conflating downstream metabolic products with the primary transported substrate.
+  why_it_failed: Prior work in chicks showed glycogenolysis was important for memory
+    but attributed the critical precursor to glutamine (for neuronal glutamate and
+    GABA synthesis) rather than lactate itself, conflating downstream metabolic products
+    with the primary transported substrate.
   span: s:032
 - approach: Glucose as primary brain fuel for memory
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Glucose appeared to rescue memory impairment in some paradigms, but its effect was transient
-    and found only immediately after injection, not later, suggesting different or slower kinetics than
-    lactate and failing to account for sustained long-term memory consolidation.
+  why_it_failed: Glucose appeared to rescue memory impairment in some paradigms, but
+    its effect was transient and found only immediately after injection, not later,
+    suggesting different or slower kinetics than lactate and failing to account for
+    sustained long-term memory consolidation.
   span: s:034
-- approach: Absence of in vivo lactate release measurement and transporter-specific manipulation
+- approach: Absence of in vivo lactate release measurement and transporter-specific
+    manipulation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No study had demonstrated that learning-induced glycogenolysis leads to lactate release
-    in vivo in the adult hippocampus, nor had individual lactate transporters along the astrocyte-neuron
-    axis been selectively manipulated to test their necessity, leaving the specific molecular mechanism
-    untested.
+  why_it_failed: No study had demonstrated that learning-induced glycogenolysis leads
+    to lactate release in vivo in the adult hippocampus, nor had individual lactate
+    transporters along the astrocyte-neuron axis been selectively manipulated to test
+    their necessity, leaving the specific molecular mechanism untested.
   span: s:033
 operator_interface:
   requires:
-  - A serial multi-step causal chain where each step is molecularly addressable by a selective perturbation
-    reagent
-  - A known downstream product that can be supplied exogenously to test whether a block is upstream or
-    downstream of the critical bottleneck
-  - A measurable functional readout at multiple temporal scales (short vs. long) to distinguish transient
-    from sustained effects
-  - Selective molecular tools (inhibitors or knockdowns) that each target exactly one step without collateral
-    effects on adjacent steps
+  - A serial multi-step causal chain where each step is molecularly addressable by
+    a selective perturbation reagent
+  - A known downstream product that can be supplied exogenously to test whether a
+    block is upstream or downstream of the critical bottleneck
+  - A measurable functional readout at multiple temporal scales (short vs. long) to
+    distinguish transient from sustained effects
+  - Selective molecular tools (inhibitors or knockdowns) that each target exactly
+    one step without collateral effects on adjacent steps
   produces:
-  - A necessity map identifying which steps in the chain are individually required for the output
-  - A topological ordering of the chain via rescue-success/failure patterns (rescue succeeds iff the supplied
-    product is downstream of the blocked step)
-  - Identification of the single critical bottleneck step (the one whose block is NOT rescuable by any
-    upstream product)
+  - A necessity map identifying which steps in the chain are individually required
+    for the output
+  - A topological ordering of the chain via rescue-success/failure patterns (rescue
+    succeeds iff the supplied product is downstream of the blocked step)
+  - Identification of the single critical bottleneck step (the one whose block is
+    NOT rescuable by any upstream product)
   conflicts_with:
-  - Parallel or redundant pathways where blocking one step is compensated by an alternative route (rescue
-    would succeed even for downstream blocks)
-  - Systems where the critical metabolite or signal cannot be supplied exogenously at effective concentration
-  - Chains where individual steps cannot be selectively perturbed (pleiotropic reagents confound step
-    attribution)
+  - Parallel or redundant pathways where blocking one step is compensated by an alternative
+    route (rescue would succeed even for downstream blocks)
+  - Systems where the critical metabolite or signal cannot be supplied exogenously
+    at effective concentration
+  - Chains where individual steps cannot be selectively perturbed (pleiotropic reagents
+    confound step attribution)
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively perturb each step in a serial causal chain and use a rescue-success matrix
-    (block step i, supply product j) to determine which steps are necessary and to identify the topological
-    bottleneck by finding the step whose block is not rescuable by any upstream product.
+  abstract_form: 'Selectively perturb each step in a serial causal chain and use a
+    rescue-success matrix (block step i, supply product j) to determine which steps
+    are necessary and to identify the topological bottleneck by finding the step whose
+    block is not rescuable by any upstream product.
 
     '
-  before_state: 'A serial multi-step causal chain (step_1 → step_2 → … → step_n → output) where the necessity
-    of individual steps for the output is unknown, and the chain may contain redundant or parallel routes.
+  before_state: 'A serial multi-step causal chain (step_1 → step_2 → … → step_n →
+    output) where the necessity of individual steps for the output is unknown, and
+    the chain may contain redundant or parallel routes.
 
     '
-  obstacle: 'The chain cannot be dissected by global inhibition alone because blocking the entire chain
-    conflates all steps; individual step necessity and the location of the critical bottleneck remain
-    ambiguous without selective perturbation and downstream rescue logic.
+  obstacle: 'The chain cannot be dissected by global inhibition alone because blocking
+    the entire chain conflates all steps; individual step necessity and the location
+    of the critical bottleneck remain ambiguous without selective perturbation and
+    downstream rescue logic.
 
     '
-  transformation: 'For each step i in the chain, apply a selective perturbation that blocks only step
-    i while leaving all other steps intact. Then supply each possible downstream product j (where j >
-    i in chain order) exogenously and record whether the output is rescued. The resulting rescue-success
-    matrix R[i,j] = 1 if supplying product j rescues the block at step i, 0 otherwise. The critical bottleneck
-    is the step k for which R[k,j] = 0 for all j > k, meaning no downstream product can compensate.
+  transformation: 'For each step i in the chain, apply a selective perturbation that
+    blocks only step i while leaving all other steps intact. Then supply each possible
+    downstream product j (where j > i in chain order) exogenously and record whether
+    the output is rescued. The resulting rescue-success matrix R[i,j] = 1 if supplying
+    product j rescues the block at step i, 0 otherwise. The critical bottleneck is
+    the step k for which R[k,j] = 0 for all j > k, meaning no downstream product can
+    compensate.
 
     '
-  invariant_exploited: 'Serial topology of the causal chain: in a strictly serial chain, supplying a product
-    downstream of the blocked step bypasses the block, while supplying a product upstream of or at the
-    blocked step does not. This monotone rescue-success pattern (R[i,j] = 1 iff j > i) is the structural
-    invariant that allows topological identification of each step''s position and necessity.
+  invariant_exploited: 'Serial topology of the causal chain: in a strictly serial
+    chain, supplying a product downstream of the blocked step bypasses the block,
+    while supplying a product upstream of or at the blocked step does not. This monotone
+    rescue-success pattern (R[i,j] = 1 iff j > i) is the structural invariant that
+    allows topological identification of each step''s position and necessity.
 
     '
-  cost_paid: 'Requires n selective perturbation reagents (one per step), each validated for selectivity
-    (no off-target effects on adjacent steps); requires exogenous supply of each candidate product at
-    effective concentration; requires temporal resolution to distinguish transient from sustained rescue;
-    assumes the chain is serial enough that parallel bypass routes do not confound the rescue matrix.
+  cost_paid: 'Requires n selective perturbation reagents (one per step), each validated
+    for selectivity (no off-target effects on adjacent steps); requires exogenous
+    supply of each candidate product at effective concentration; requires temporal
+    resolution to distinguish transient from sustained rescue; assumes the chain is
+    serial enough that parallel bypass routes do not confound the rescue matrix.
 
     '
   preconditions:
   - The causal chain is predominantly serial (not heavily parallel or redundant)
-  - Each step can be selectively blocked by a validated perturbation reagent with no collateral effects
-    on other steps
-  - At least one downstream product can be supplied exogenously at biologically effective concentrations
-  - The functional output can be measured at multiple time points to distinguish transient from sustained
-    effects
-  - The system is intact enough that perturbation does not cause global failure (e.g., cell death, tissue
-    damage) confounding step-specific attribution
+  - Each step can be selectively blocked by a validated perturbation reagent with
+    no collateral effects on other steps
+  - At least one downstream product can be supplied exogenously at biologically effective
+    concentrations
+  - The functional output can be measured at multiple time points to distinguish transient
+    from sustained effects
+  - The system is intact enough that perturbation does not cause global failure (e.g.,
+    cell death, tissue damage) confounding step-specific attribution
   failure_modes:
-  - Parallel or redundant pathways compensate for a blocked step, making R[i,j] = 1 even for downstream
-    blocks, obscuring the bottleneck
-  - A perturbation reagent has off-target effects on adjacent steps, corrupting the step-specific attribution
-  - The downstream product cannot cross the boundary to reach the site of action (e.g., cannot enter the
-    target compartment), yielding a false-negative rescue
-  - The chain is not strictly serial but has feedback loops or bidirectional dependencies, violating the
-    monotone rescue-success invariant
-  - The critical bottleneck involves a step whose product is unstable or rapidly degraded, so exogenous
-    supply fails even when the step is upstream
+  - Parallel or redundant pathways compensate for a blocked step, making R[i,j] =
+    1 even for downstream blocks, obscuring the bottleneck
+  - A perturbation reagent has off-target effects on adjacent steps, corrupting the
+    step-specific attribution
+  - The downstream product cannot cross the boundary to reach the site of action (e.g.,
+    cannot enter the target compartment), yielding a false-negative rescue
+  - The chain is not strictly serial but has feedback loops or bidirectional dependencies,
+    violating the monotone rescue-success invariant
+  - The critical bottleneck involves a step whose product is unstable or rapidly degraded,
+    so exogenous supply fails even when the step is upstream
 sources:
 - id: PMC-3073831
   title: Astrocyte-Neuron Lactate Transport Is Required for Long-Term Memory Formation
@@ -195,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

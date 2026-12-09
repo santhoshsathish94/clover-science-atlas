@@ -12,121 +12,139 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 08fc2e1525d47fcaf2076d928911cc5687a12b45f440ff2c4fdfcbba23342674
-one_sentence_insight: When agents rationally respond to enforcement rules, equalizing false positive and
-  false negative rates across groups minimizes crime, while equalizing predictive parity does not.
-the_trick: Because the signal distributions depend only on guilt or innocence—not on group membership—the
-  optimal policy sets the same threshold on the raw signal for every group, which automatically equalizes
-  disincentives, FPR, and FNR across groups regardless of how outside-option distributions differ. This
-  works because a common signal threshold conditions decisions only on information under the agent's control
-  (their action), making the rule maximally effective at deterring crime.
-counterfactual: Without endogenizing behavior, the optimal policy would instead use a common threshold
-  on posterior beliefs, which equalizes PPV but conditions on group-level priors that agents cannot influence,
-  distorting incentives without improving deterrence. The resulting policy fails to minimize the equilibrium
-  crime rate because it ignores that base rates are themselves decision variables shaped by incentives.
+one_sentence_insight: When agents rationally respond to enforcement rules, equalizing
+  false positive and false negative rates across groups minimizes crime, while equalizing
+  predictive parity does not.
+the_trick: Because the signal distributions depend only on guilt or innocence—not
+  on group membership—the optimal policy sets the same threshold on the raw signal
+  for every group, which automatically equalizes disincentives, FPR, and FNR across
+  groups regardless of how outside-option distributions differ. This works because
+  a common signal threshold conditions decisions only on information under the agent's
+  control (their action), making the rule maximally effective at deterring crime.
+counterfactual: Without endogenizing behavior, the optimal policy would instead use
+  a common threshold on posterior beliefs, which equalizes PPV but conditions on group-level
+  priors that agents cannot influence, distorting incentives without improving deterrence.
+  The resulting policy fails to minimize the equilibrium crime rate because it ignores
+  that base rates are themselves decision variables shaped by incentives.
 enabling_conditions:
 - Signal distributions are group-independent conditional on guilt or innocence status
-- Agents are rational actors whose crime decisions respond endogenously to the adjudicator's classification
-  rule
-- The adjudicator's objective is explicitly welfare-based (minimizing total crime rate) rather than purely
-  normative
-- Outside-option distributions may differ across groups without breaking the common-threshold optimality
-  result
+- Agents are rational actors whose crime decisions respond endogenously to the adjudicator's
+  classification rule
+- The adjudicator's objective is explicitly welfare-based (minimizing total crime
+  rate) rather than purely normative
+- Outside-option distributions may differ across groups without breaking the common-threshold
+  optimality result
 problem_structure:
-  objects: Two demographic groups of agents, each privately drawing a crime reward, punishment cost, and
-    outside option. An adjudicator observes a noisy signal whose density depends only on guilt or innocence,
-    not group. The adjudicator chooses a classification rule mapping signals to arrest probabilities.
-  unknown: The optimal signal-to-decision mapping (threshold function) that minimizes the total equilibrium
-    crime rate across all groups, accounting for endogenous behavioral responses.
-  constraints: Signal densities are group-independent conditional on guilt/innocence. Agents commit crime
-    if reward minus expected penalty exceeds their private outside option. The adjudicator cannot directly
-    observe guilt, only a noisy signal.
-  objective: Minimize the total crime rate across all groups, where each group's crime rate is the survivor
-    function of its outside-option distribution evaluated at the marginal disincentive (TPR minus FPR).
-  regime: Static partial-equilibrium setting with two groups, continuous signal space, and rational inattentive
-    agents responding to marginal enforcement incentives.
-  invariants: The marginal disincentive to commit crime for each group equals TPR minus FPR. Under group-independent
-    signal distributions, the optimal policy equalizes disincentives, FPR, and FNR across groups automatically.
+  objects: Two demographic groups of agents, each privately drawing a crime reward,
+    punishment cost, and outside option. An adjudicator observes a noisy signal whose
+    density depends only on guilt or innocence, not group. The adjudicator chooses
+    a classification rule mapping signals to arrest probabilities.
+  unknown: The optimal signal-to-decision mapping (threshold function) that minimizes
+    the total equilibrium crime rate across all groups, accounting for endogenous
+    behavioral responses.
+  constraints: Signal densities are group-independent conditional on guilt/innocence.
+    Agents commit crime if reward minus expected penalty exceeds their private outside
+    option. The adjudicator cannot directly observe guilt, only a noisy signal.
+  objective: Minimize the total crime rate across all groups, where each group's crime
+    rate is the survivor function of its outside-option distribution evaluated at
+    the marginal disincentive (TPR minus FPR).
+  regime: Static partial-equilibrium setting with two groups, continuous signal space,
+    and rational inattentive agents responding to marginal enforcement incentives.
+  invariants: The marginal disincentive to commit crime for each group equals TPR
+    minus FPR. Under group-independent signal distributions, the optimal policy equalizes
+    disincentives, FPR, and FNR across groups automatically.
 failed_attempts:
-- approach: Exogenous-type fairness frameworks assuming agent types are fixed regardless of the decision
-    rule
+- approach: Exogenous-type fairness frameworks assuming agent types are fixed regardless
+    of the decision rule
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Virtually all prior work assumed agent types were exogenously determined, ignoring that
-    the base rate of crime is itself a decision variable shaped by incentives, so optimizing classification
-    accuracy under this assumption leads to posterior-threshold rules that do not minimize the equilibrium
-    crime rate.
+  why_it_failed: Virtually all prior work assumed agent types were exogenously determined,
+    ignoring that the base rate of crime is itself a decision variable shaped by incentives,
+    so optimizing classification accuracy under this assumption leads to posterior-threshold
+    rules that do not minimize the equilibrium crime rate.
   span: s:005
-- approach: Normative fairness metrics disconnected from welfare consequences (e.g., predictive parity,
-    equalized odds treated as standalone goals)
+- approach: Normative fairness metrics disconnected from welfare consequences (e.g.,
+    predictive parity, equalized odds treated as standalone goals)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Proposed fairness notions were motivated by ethical or normative grounds without evaluating
-    how they interact with real objectives like minimizing crime, leaving practitioners unable to rank
-    competing fairness metrics against any welfare criterion.
+  why_it_failed: Proposed fairness notions were motivated by ethical or normative
+    grounds without evaluating how they interact with real objectives like minimizing
+    crime, leaving practitioners unable to rank competing fairness metrics against
+    any welfare criterion.
   span: s:005
-- approach: Impossibility results showing equalizing FPR, FNR, and PPV simultaneously is impossible under
-    mild conditions
+- approach: Impossibility results showing equalizing FPR, FNR, and PPV simultaneously
+    is impossible under mild conditions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The impossibility results left practitioners without guidance on which metric to prioritize
-    because, without endogenizing behavior, there was no principled way to rank fairness notions against
-    a welfare objective.
+  why_it_failed: The impossibility results left practitioners without guidance on
+    which metric to prioritize because, without endogenizing behavior, there was no
+    principled way to rank fairness notions against a welfare objective.
   span: s:033
-- approach: Outcome tests based on common posterior thresholds to detect disparate treatment
+- approach: Outcome tests based on common posterior thresholds to detect disparate
+    treatment
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Identifying the marginal agent in each group is practically difficult due to the infra-marginality
-    problem, making common-posterior-threshold outcome tests hard to implement in real adjudication settings.
+  why_it_failed: Identifying the marginal agent in each group is practically difficult
+    due to the infra-marginality problem, making common-posterior-threshold outcome
+    tests hard to implement in real adjudication settings.
   span: s:008
 operator_interface:
   requires:
-  - Signal likelihood distributions are group-invariant conditional on latent type (f(s|guilty) and f(s|innocent)
-    identical across groups)
-  - Agents' observable actions respond monotonically to the marginal detection probability (disincentive)
-  - A single welfare objective (e.g., aggregate crime rate) is specified to rank fairness notions
+  - Signal likelihood distributions are group-invariant conditional on latent type
+    (f(s|guilty) and f(s|innocent) identical across groups)
+  - Agents' observable actions respond monotonically to the marginal detection probability
+    (disincentive)
+  - A single welfare objective (e.g., aggregate crime rate) is specified to rank fairness
+    notions
   produces:
-  - A decision rule that equalizes false positive rates, false negative rates, and marginal disincentives
-    across all groups simultaneously
-  - Proof that the equalized-disincentive rule minimizes the aggregate welfare objective under the stated
-    assumptions
+  - A decision rule that equalizes false positive rates, false negative rates, and
+    marginal disincentives across all groups simultaneously
+  - Proof that the equalized-disincentive rule minimizes the aggregate welfare objective
+    under the stated assumptions
   conflicts_with:
-  - Signal distributions differ across groups conditional on latent type (group-dependent noise)
-  - Welfare objective requires equalizing posterior predictive values rather than minimizing aggregate
-    action rate
+  - Signal distributions differ across groups conditional on latent type (group-dependent
+    noise)
+  - Welfare objective requires equalizing posterior predictive values rather than
+    minimizing aggregate action rate
   - Dynamic feedback loops where past decisions alter future outside-option distributions
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'When agents endogenously choose actions in response to a decision rule, the welfare-optimal
-    rule sets a common threshold on the group-invariant raw signal, which automatically equalizes the
-    marginal incentive gradient across groups without conditioning on group-level priors.
+  abstract_form: 'When agents endogenously choose actions in response to a decision
+    rule, the welfare-optimal rule sets a common threshold on the group-invariant
+    raw signal, which automatically equalizes the marginal incentive gradient across
+    groups without conditioning on group-level priors.
 
     '
-  before_state: 'A population of agents with heterogeneous outside-option distributions across groups,
-    each choosing actions based on private payoffs and a noisy signal; a decision-maker must select a
-    classification policy that satisfies fairness constraints while optimizing a welfare objective.
+  before_state: 'A population of agents with heterogeneous outside-option distributions
+    across groups, each choosing actions based on private payoffs and a noisy signal;
+    a decision-maker must select a classification policy that satisfies fairness constraints
+    while optimizing a welfare objective.
 
     '
-  obstacle: 'Multiple fairness metrics (equalized false positive rates, equalized false negative rates,
-    equalized positive predictive values) are mutually incompatible under exogenous-type assumptions,
-    and the exogenous-type framework provides no principled way to rank them against a welfare objective
-    because it ignores that the base rate of the latent type is itself shaped by incentives.
+  obstacle: 'Multiple fairness metrics (equalized false positive rates, equalized
+    false negative rates, equalized positive predictive values) are mutually incompatible
+    under exogenous-type assumptions, and the exogenous-type framework provides no
+    principled way to rank them against a welfare objective because it ignores that
+    the base rate of the latent type is itself shaped by incentives.
 
     '
-  transformation: 'Endogenize agent behavior by modeling each agent''s action as a rational response to
-    the marginal detection probability (disincentive = TPR − FPR). Because the signal likelihood is group-invariant,
-    the optimal policy applies the same threshold on the raw signal for every group, which equalizes disincentives,
+  transformation: 'Endogenize agent behavior by modeling each agent''s action as a
+    rational response to the marginal detection probability (disincentive = TPR −
+    FPR). Because the signal likelihood is group-invariant, the optimal policy applies
+    the same threshold on the raw signal for every group, which equalizes disincentives,
     FPR, and FNR across groups and minimizes the aggregate action rate.
 
     '
-  invariant_exploited: 'Group-invariance of the signal likelihood conditional on latent type: the likelihood
-    ratio f(s|guilty)/f(s|innocent) is identical across groups, so the optimal threshold on the raw signal
-    is group-independent and automatically equalizes the incentive gradient without needing group-level
-    prior information.
+  invariant_exploited: 'Group-invariance of the signal likelihood conditional on latent
+    type: the likelihood ratio f(s|guilty)/f(s|innocent) is identical across groups,
+    so the optimal threshold on the raw signal is group-independent and automatically
+    equalizes the incentive gradient without needing group-level prior information.
 
     '
-  cost_paid: 'Requires the strong assumption that signal distributions are group-invariant conditional
-    on latent type; when signal quality or observation intensity differs across groups, the common-threshold
-    rule is no longer optimal and the clean equalization result breaks down.
+  cost_paid: 'Requires the strong assumption that signal distributions are group-invariant
+    conditional on latent type; when signal quality or observation intensity differs
+    across groups, the common-threshold rule is no longer optimal and the clean equalization
+    result breaks down.
 
     '
   preconditions:
@@ -134,12 +152,13 @@ operator_card:
   - Agents' action choices respond monotonically to the marginal detection probability
   - A single aggregate welfare objective is specified to rank competing fairness notions
   failure_modes:
-  - Group-dependent signal distributions (e.g., noisier observations for certain groups) break the common-threshold
-    optimality
-  - Dynamic settings where past decisions feed back into future outside-option distributions invalidate
-    the static equilibrium characterization
-  - Welfare objectives that require equalizing posterior predictive values (rather than minimizing aggregate
-    action rate) are not served by the common-threshold rule
+  - Group-dependent signal distributions (e.g., noisier observations for certain groups)
+    break the common-threshold optimality
+  - Dynamic settings where past decisions feed back into future outside-option distributions
+    invalidate the static equilibrium characterization
+  - Welfare objectives that require equalizing posterior predictive values (rather
+    than minimizing aggregate action rate) are not served by the common-threshold
+    rule
 sources:
 - id: ARXIV-2002.07147
   title: Fair Prediction with Endogenous Behavior
@@ -186,6 +205,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

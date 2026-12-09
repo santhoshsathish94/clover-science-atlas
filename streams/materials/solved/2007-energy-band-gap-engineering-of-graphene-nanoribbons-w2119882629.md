@@ -12,125 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d9df0084f5ccc8814e1943f3fa0f86c789a3a8a797d1b5f304b5f36ea2974a8b
-one_sentence_insight: Etching graphene into narrow ribbons via lithography opens a tunable energy gap
-  that scales inversely with width, enabling semiconductor-like switching.
-the_trick: Use electron-beam lithography with an HSQ etch mask to pattern graphene into quasi-one-dimensional
-  ribbons of controlled width and crystallographic orientation, connecting each ribbon to wider graphene
-  contact blocks to eliminate Schottky barriers. Then measure differential conductance as a function of
-  both bias voltage and gate voltage at cryogenic temperatures to directly map the turned-off region and
-  extract the gap size as a function of width.
-counterfactual: Without lateral confinement, charge carriers in unpatterned graphene follow a linear energy
-  dispersion near the Dirac point with zero band gap, making it impossible to achieve any on/off ratio
-  for digital logic applications.
+one_sentence_insight: Etching graphene into narrow ribbons via lithography opens a
+  tunable energy gap that scales inversely with width, enabling semiconductor-like
+  switching.
+the_trick: Use electron-beam lithography with an HSQ etch mask to pattern graphene
+  into quasi-one-dimensional ribbons of controlled width and crystallographic orientation,
+  connecting each ribbon to wider graphene contact blocks to eliminate Schottky barriers.
+  Then measure differential conductance as a function of both bias voltage and gate
+  voltage at cryogenic temperatures to directly map the turned-off region and extract
+  the gap size as a function of width.
+counterfactual: Without lateral confinement, charge carriers in unpatterned graphene
+  follow a linear energy dispersion near the Dirac point with zero band gap, making
+  it impossible to achieve any on/off ratio for digital logic applications.
 enabling_conditions:
 - Electron-beam lithography with HSQ etch mask for sub-100 nm graphene patterning
-- Wide graphene contact blocks (~0.5 µm) to eliminate Schottky barriers and enable four-terminal geometry
-- Heavily doped Si substrate beneath 300 nm SiO₂ serving as a global back gate for carrier-density tuning
-- Low-temperature (1.6 K) differential conductance measurements sweeping both bias and gate voltage simultaneously
+- Wide graphene contact blocks (~0.5 µm) to eliminate Schottky barriers and enable
+  four-terminal geometry
+- Heavily doped Si substrate beneath 300 nm SiO₂ serving as a global back gate for
+  carrier-density tuning
+- Low-temperature (1.6 K) differential conductance measurements sweeping both bias
+  and gate voltage simultaneously
 problem_structure:
-  objects: Single-atom-thick graphene sheet patterned into quasi-one-dimensional ribbons of controlled
-    width (15–90 nm) and crystallographic orientation, contacted by metal electrodes through wider graphene
-    blocks on a gated SiO₂/Si substrate.
-  unknown: The energy gap E_gap as a function of ribbon width W and crystallographic orientation θ, specifically
-    whether a lithographically induced gap exists and how it scales.
-  constraints: Graphene's intrinsic linear dispersion near the Dirac point enforces zero gap in unpatterned
-    form; edge disorder introduces an inactive edge region W₀ (~10–16 nm) that reduces effective conducting
-    width; residual contact resistance (~1 kΩ) must be eliminated; SEM width measurements overestimate
-    true width due to residual HSQ mask.
-  objective: Demonstrate experimentally that a finite, tunable energy gap opens in graphene nanoribbons
-    and determine its scaling law with ribbon width.
-  regime: Quasi-one-dimensional ballistic-to-diffusive transport regime at cryogenic temperatures (1.6
-    K) in narrow graphene ribbons (W ~ 15–90 nm) on a doped Si back-gated substrate.
-  invariants: The product E_gap × W remains constant across widths for a given crystallographic orientation
-    family; conductance outside the gap scales linearly with effective width (W − W₀); the linear Dirac
-    dispersion is preserved in the wide-contact regions outside the ribbon.
+  objects: Single-atom-thick graphene sheet patterned into quasi-one-dimensional ribbons
+    of controlled width (15–90 nm) and crystallographic orientation, contacted by
+    metal electrodes through wider graphene blocks on a gated SiO₂/Si substrate.
+  unknown: The energy gap E_gap as a function of ribbon width W and crystallographic
+    orientation θ, specifically whether a lithographically induced gap exists and
+    how it scales.
+  constraints: Graphene's intrinsic linear dispersion near the Dirac point enforces
+    zero gap in unpatterned form; edge disorder introduces an inactive edge region
+    W₀ (~10–16 nm) that reduces effective conducting width; residual contact resistance
+    (~1 kΩ) must be eliminated; SEM width measurements overestimate true width due
+    to residual HSQ mask.
+  objective: Demonstrate experimentally that a finite, tunable energy gap opens in
+    graphene nanoribbons and determine its scaling law with ribbon width.
+  regime: Quasi-one-dimensional ballistic-to-diffusive transport regime at cryogenic
+    temperatures (1.6 K) in narrow graphene ribbons (W ~ 15–90 nm) on a doped Si back-gated
+    substrate.
+  invariants: The product E_gap × W remains constant across widths for a given crystallographic
+    orientation family; conductance outside the gap scales linearly with effective
+    width (W − W₀); the linear Dirac dispersion is preserved in the wide-contact regions
+    outside the ribbon.
 failed_attempts:
-- approach: Direct metal-contact fabrication on graphene without intermediate wide contact blocks
+- approach: Direct metal-contact fabrication on graphene without intermediate wide
+    contact blocks
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Direct metal-to-graphene contacts formed Schottky barriers that dominated the transport
-    signal, making it impossible to distinguish the intrinsic band gap from contact artifacts.
+  why_it_failed: Direct metal-to-graphene contacts formed Schottky barriers that dominated
+    the transport signal, making it impossible to distinguish the intrinsic band gap
+    from contact artifacts.
   span: s:004
 - approach: Two-terminal conductance measurement on patterned graphene nanoribbons
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Residual contact resistance of approximately 1 kΩ was confounded with the ribbon conductance
-    in two-terminal geometry, preventing unambiguous extraction of the gap from linear conductance alone.
+  why_it_failed: Residual contact resistance of approximately 1 kΩ was confounded
+    with the ribbon conductance in two-terminal geometry, preventing unambiguous extraction
+    of the gap from linear conductance alone.
   span: s:004
-- approach: Relying solely on linear conductance versus gate voltage to identify the gap
+- approach: Relying solely on linear conductance versus gate voltage to identify the
+    gap
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Linear conductance suppression near the Dirac point indicated a gap but could not resolve
-    its magnitude; non-linear differential conductance measured as a function of both bias and gate voltage
-    was required to directly map the turned-off region in the bias-gate plane.
+  why_it_failed: Linear conductance suppression near the Dirac point indicated a gap
+    but could not resolve its magnitude; non-linear differential conductance measured
+    as a function of both bias and gate voltage was required to directly map the turned-off
+    region in the bias-gate plane.
   span: s:009
 operator_interface:
   requires:
-  - A 2D material with gapless (or small-gap) linear dispersion near a charge neutrality point
-  - A lithographic process capable of patterning sub-100 nm features with controlled edge orientation
+  - A 2D material with gapless (or small-gap) linear dispersion near a charge neutrality
+    point
+  - A lithographic process capable of patterning sub-100 nm features with controlled
+    edge orientation
   - A global or local gate electrode to tune carrier density electrostatically
-  - Low-temperature environment (kT << target gap energy) to resolve the gap above thermal broadening
+  - Low-temperature environment (kT << target gap energy) to resolve the gap above
+    thermal broadening
   produces:
-  - A quasi-1D confined electronic system with a tunable energy gap scaling inversely with confinement
-    width
+  - A quasi-1D confined electronic system with a tunable energy gap scaling inversely
+    with confinement width
   - A measurable on/off conductance ratio suitable for semiconducting channel applications
   - An empirical gap-width scaling law E_gap proportional to 1/W for device design
   conflicts_with:
-  - Confinement widths below ~15 nm where edge roughness and fabrication disorder dominate over the confinement
-    gap
-  - Ribbon widths so large that the gap falls below thermal broadening energy at the operating temperature
-  - Systems where edge chemistry (rather than geometric confinement) dominates the gap, invalidating the
-    pure 1/W scaling
+  - Confinement widths below ~15 nm where edge roughness and fabrication disorder
+    dominate over the confinement gap
+  - Ribbon widths so large that the gap falls below thermal broadening energy at the
+    operating temperature
+  - Systems where edge chemistry (rather than geometric confinement) dominates the
+    gap, invalidating the pure 1/W scaling
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Laterally pattern a gapless 2D electronic system into quasi-one-dimensional strips of
-    controlled width W, opening an energy gap at the charge neutrality point that scales as E_gap ∝ 1/W,
-    thereby converting a metallic system into a tunable semiconducting one.
+  abstract_form: 'Laterally pattern a gapless 2D electronic system into quasi-one-dimensional
+    strips of controlled width W, opening an energy gap at the charge neutrality point
+    that scales as E_gap ∝ 1/W, thereby converting a metallic system into a tunable
+    semiconducting one.
 
     '
-  before_state: 'A two-dimensional electronic system with a gapless linear dispersion relation near the
-    charge neutrality point, supporting massless carriers with no on/off switching capability.
+  before_state: 'A two-dimensional electronic system with a gapless linear dispersion
+    relation near the charge neutrality point, supporting massless carriers with no
+    on/off switching capability.
 
     '
-  obstacle: 'The gapless band structure of the 2D system prevents finite on/off ratio in transport, making
-    it unusable as a semiconducting channel; additionally, metal contacts introduce Schottky barriers
-    and residual contact resistance that corrupt conductance measurements.
+  obstacle: 'The gapless band structure of the 2D system prevents finite on/off ratio
+    in transport, making it unusable as a semiconducting channel; additionally, metal
+    contacts introduce Schottky barriers and residual contact resistance that corrupt
+    conductance measurements.
 
     '
-  transformation: 'Etch the 2D system into parallel quasi-1D strips of controlled width W via lithography,
-    connecting each strip to wider contact blocks to eliminate Schottky barriers, then apply a global
-    gate to tune carrier density and measure differential conductance dI/dV as a function of both bias
-    voltage and gate voltage to map the energy gap in the bias-gate plane.
+  transformation: 'Etch the 2D system into parallel quasi-1D strips of controlled
+    width W via lithography, connecting each strip to wider contact blocks to eliminate
+    Schottky barriers, then apply a global gate to tune carrier density and measure
+    differential conductance dI/dV as a function of both bias voltage and gate voltage
+    to map the energy gap in the bias-gate plane.
 
     '
-  invariant_exploited: 'Quantum confinement in a strip geometry quantizes the transverse momentum component,
-    lifting the degeneracy at the Dirac point and opening a gap whose magnitude is inversely proportional
-    to the confinement width (analogous to particle-in-a-box level spacing scaling as 1/L² for the transverse
-    mode, but with a linear-in-1/W scaling due to the Dirac dispersion).
+  invariant_exploited: 'Quantum confinement in a strip geometry quantizes the transverse
+    momentum component, lifting the degeneracy at the Dirac point and opening a gap
+    whose magnitude is inversely proportional to the confinement width (analogous
+    to particle-in-a-box level spacing scaling as 1/L² for the transverse mode, but
+    with a linear-in-1/W scaling due to the Dirac dispersion).
 
     '
-  cost_paid: 'Lithographic patterning introduces edge disorder and an inactive edge region W₀ (~10–16
-    nm) that reduces the effective conducting width; SEM width measurements overestimate true width due
-    to residual etch mask; very narrow ribbons (W < 15 nm) become fabrication-limited and edge-roughness-dominated;
-    measurements require cryogenic temperatures (kT << E_gap) to resolve the gap.
+  cost_paid: 'Lithographic patterning introduces edge disorder and an inactive edge
+    region W₀ (~10–16 nm) that reduces the effective conducting width; SEM width measurements
+    overestimate true width due to residual etch mask; very narrow ribbons (W < 15
+    nm) become fabrication-limited and edge-roughness-dominated; measurements require
+    cryogenic temperatures (kT << E_gap) to resolve the gap.
 
     '
   preconditions:
-  - The 2D material must have a gapless or near-zero-gap linear dispersion near the Fermi level
-  - Lithographic resolution must be sufficient to define strips with widths comparable to the desired
-    gap energy scale
-  - A gate electrode (or equivalent electrostatic tuning mechanism) must be available to sweep carrier
-    density
-  - Operating temperature must satisfy kT << E_gap for the target ribbon width to resolve the gap above
-    thermal broadening
+  - The 2D material must have a gapless or near-zero-gap linear dispersion near the
+    Fermi level
+  - Lithographic resolution must be sufficient to define strips with widths comparable
+    to the desired gap energy scale
+  - A gate electrode (or equivalent electrostatic tuning mechanism) must be available
+    to sweep carrier density
+  - Operating temperature must satisfy kT << E_gap for the target ribbon width to
+    resolve the gap above thermal broadening
   failure_modes:
-  - Edge roughness and chemical disorder at sub-15 nm widths introduce localized states that fill the
-    gap, destroying the clean 1/W scaling
+  - Edge roughness and chemical disorder at sub-15 nm widths introduce localized states
+    that fill the gap, destroying the clean 1/W scaling
   - For very wide ribbons the gap becomes smaller than thermal broadening and is unresolvable
-  - Etch damage to edges introduces inactive regions that complicate conductance interpretation and shift
-    the effective width
-  - Crystallographic orientation of edges may break the simple 1/W scaling in principle (periodic in edge
-    angle θ), though within measurement resolution the scaling holds
+  - Etch damage to edges introduces inactive regions that complicate conductance interpretation
+    and shift the effective width
+  - Crystallographic orientation of edges may break the simple 1/W scaling in principle
+    (periodic in edge angle θ), though within measurement resolution the scaling holds
 sources:
 - id: W2119882629
   title: Energy Band-Gap Engineering of Graphene Nanoribbons
@@ -179,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

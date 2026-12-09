@@ -12,134 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 51c15a9e7f3b482c994bc3256ce44f5adadaf52f813f1156676a766b2ba86e6a
-one_sentence_insight: A platform can jointly learn optimal creator contracts and recommendation policies
-  by discretizing the contract space and running UCB bandits, achieving near-optimal regret rates.
-the_trick: Discretize the continuous contract parameter at resolution ε = T^{-1/3} (return-based) or ε
-  = T^{-1/(d+2)} (feature-based), then apply a UCB estimator over the finite grid while jointly selecting
-  a top-S recommendation policy. The extra recommendation-learning layer does not worsen the exponent
-  in T compared to a plain one-dimensional continuum-armed bandit, because Lipschitz smoothness ensures
-  the discretization error is absorbed without changing the regret exponent.
-counterfactual: Without joint online learning, a platform would either fix contracts statically (missing
-  creator adaptation) or ignore the recommendation layer (misattributing reward signals), leading to unbounded
-  regret in a dynamic creator economy.
+one_sentence_insight: A platform can jointly learn optimal creator contracts and recommendation
+  policies by discretizing the contract space and running UCB bandits, achieving near-optimal
+  regret rates.
+the_trick: Discretize the continuous contract parameter at resolution ε = T^{-1/3}
+  (return-based) or ε = T^{-1/(d+2)} (feature-based), then apply a UCB estimator over
+  the finite grid while jointly selecting a top-S recommendation policy. The extra
+  recommendation-learning layer does not worsen the exponent in T compared to a plain
+  one-dimensional continuum-armed bandit, because Lipschitz smoothness ensures the
+  discretization error is absorbed without changing the regret exponent.
+counterfactual: Without joint online learning, a platform would either fix contracts
+  statically (missing creator adaptation) or ignore the recommendation layer (misattributing
+  reward signals), leading to unbounded regret in a dynamic creator economy.
 enabling_conditions:
-- Lipschitz smoothness of reward, content-generation, and contract functions (Assumptions 1 and 2)
+- Lipschitz smoothness of reward, content-generation, and contract functions (Assumptions
+  1 and 2)
 - Tabular reward structure where rewards for each (user, content) pair are independent
 - Bounded contract space with finite metric-entropy dimension d(G)
 - Stochastic reward model with known sub-Gaussian tails
 problem_structure:
-  objects: A repeated game with three interacting parties (users, platform, creators). The platform offers
-    contracts from a continuous family (return-based α ∈ [0,1] or feature-based g ∈ G), creators respond
-    by generating content, and the platform selects a top-S recommendation policy π over users each round.
-  unknown: The optimal contract-recommendation pair (f*, π*) maximizing cumulative platform utility, and
-    the regret-minimizing online learning algorithm achieving the tightest possible rate in T.
-  constraints: Creators strategically respond to contract offers (content quality depends on α or g).
-    Rewards are stochastic and observed only for recommended content. The contract space is continuous,
-    requiring discretization. The recommendation policy is combinatorial (top-S selection over M users).
-  objective: Minimize cumulative regret — the gap between utility under the chosen contract-and-recommendation
-    pair and utility under the optimal pair — over T rounds.
-  regime: Finite-horizon T rounds with online stochastic feedback. Return-based contracts achieve Θ̃(T^{2/3})
-    regret; feature-based contracts achieve O(T^{(d+1)/(d+2)}) regret, tight for linear families.
-  invariants: The discretization grid size scales as 1/ε = T^{1/3} (return-based) or ε^{-d(G)} (feature-based).
-    The regret decomposition splits into a discretization term (∝ T·ε) and a bandit exploration term (∝
-    √(|G_ε|·T)), whose balance determines the optimal ε.
+  objects: A repeated game with three interacting parties (users, platform, creators).
+    The platform offers contracts from a continuous family (return-based α ∈ [0,1]
+    or feature-based g ∈ G), creators respond by generating content, and the platform
+    selects a top-S recommendation policy π over users each round.
+  unknown: The optimal contract-recommendation pair (f*, π*) maximizing cumulative
+    platform utility, and the regret-minimizing online learning algorithm achieving
+    the tightest possible rate in T.
+  constraints: Creators strategically respond to contract offers (content quality
+    depends on α or g). Rewards are stochastic and observed only for recommended content.
+    The contract space is continuous, requiring discretization. The recommendation
+    policy is combinatorial (top-S selection over M users).
+  objective: Minimize cumulative regret — the gap between utility under the chosen
+    contract-and-recommendation pair and utility under the optimal pair — over T rounds.
+  regime: Finite-horizon T rounds with online stochastic feedback. Return-based contracts
+    achieve Θ̃(T^{2/3}) regret; feature-based contracts achieve O(T^{(d+1)/(d+2)})
+    regret, tight for linear families.
+  invariants: The discretization grid size scales as 1/ε = T^{1/3} (return-based)
+    or ε^{-d(G)} (feature-based). The regret decomposition splits into a discretization
+    term (∝ T·ε) and a bandit exploration term (∝ √(|G_ε|·T)), whose balance determines
+    the optimal ε.
 failed_attempts:
-- approach: Prior contract theory (principal-agent problems in isolation, without a recommendation layer)
+- approach: Prior contract theory (principal-agent problems in isolation, without
+    a recommendation layer)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Classical contract theory studied principal-agent problems without modeling a recommendation
-    system, so it could not capture the coupled learning problem where creator content generation depends
-    on the contract and user rewards depend on which content is recommended.
+  why_it_failed: Classical contract theory studied principal-agent problems without
+    modeling a recommendation system, so it could not capture the coupled learning
+    problem where creator content generation depends on the contract and user rewards
+    depend on which content is recommended.
   span: s:008
-- approach: Ho et al. (2016) and Zhu et al. (2022) — online contract learning in a bandit setting with
-    a single agent
+- approach: Ho et al. (2016) and Zhu et al. (2022) — online contract learning in a
+    bandit setting with a single agent
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These works assumed a single agent and no recommendation system, and required monotonicity
-    and first-order stochastic dominance assumptions that do not naturally extend to the creator-economy
-    setting where multiple creators interact with a recommender.
+  why_it_failed: These works assumed a single agent and no recommendation system,
+    and required monotonicity and first-order stochastic dominance assumptions that
+    do not naturally extend to the creator-economy setting where multiple creators
+    interact with a recommender.
   span: s:008
-- approach: Recommender-systems literature (collaborative or content-based filtering without strategic
-    creator response)
+- approach: Recommender-systems literature (collaborative or content-based filtering
+    without strategic creator response)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior recommender-system work focused on collaborative or content-based filtering without
-    modeling the strategic response of content creators to contract changes, leaving the contract-design
-    dimension entirely unaddressed.
+  why_it_failed: Prior recommender-system work focused on collaborative or content-based
+    filtering without modeling the strategic response of content creators to contract
+    changes, leaving the contract-design dimension entirely unaddressed.
   span: s:011
 - approach: Performative-prediction and strategic-classification literature
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: These works studied smoothness in utility but did not jointly optimize contract design
-    and recommendation, failing to handle the combinatorial recommendation policy (top-S selection) coupled
-    with a continuous contract space under online learning.
+  why_it_failed: These works studied smoothness in utility but did not jointly optimize
+    contract design and recommendation, failing to handle the combinatorial recommendation
+    policy (top-S selection) coupled with a continuous contract space under online
+    learning.
   span: s:013
 operator_interface:
   requires:
-  - A continuous contract/parameter space that admits an epsilon-cover of known metric-entropy dimension
-    d
-  - Lipschitz smoothness of the reward and response functions with respect to the contract parameter
+  - A continuous contract/parameter space that admits an epsilon-cover of known metric-entropy
+    dimension d
+  - Lipschitz smoothness of the reward and response functions with respect to the
+    contract parameter
   - Stochastic (or at least sub-Gaussian) reward feedback per interaction round
   - A finite or tabular action space for the secondary (recommendation/policy) layer
   produces:
-  - An online algorithm achieving regret O(T^{(d+1)/(d+2)}) for d-dimensional contract families, reducing
-    to Theta(T^{2/3}) for d=1
-  - A finite-grid UCB policy whose regret exponent is provably unaffected by the added combinatorial policy
-    layer
+  - An online algorithm achieving regret O(T^{(d+1)/(d+2)}) for d-dimensional contract
+    families, reducing to Theta(T^{2/3}) for d=1
+  - A finite-grid UCB policy whose regret exponent is provably unaffected by the added
+    combinatorial policy layer
   conflicts_with:
-  - Non-smooth (discontinuous) reward or response functions, where discretization error does not vanish
-  - Full-recommendation regime with partial recommendation slots, where creator utility depends on others'
-    content through the policy
-  - Function-approximation (non-tabular) reward structures without known covering numbers
+  - Non-smooth (discontinuous) reward or response functions, where discretization
+    error does not vanish
+  - Full-recommendation regime with partial recommendation slots, where creator utility
+    depends on others' content through the policy
+  - Function-approximation (non-tabular) reward structures without known covering
+    numbers
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Discretize a continuous mechanism-design parameter at resolution ε tied to the horizon
-    T, then run a UCB bandit over the finite grid while jointly optimizing a combinatorial secondary policy,
-    achieving regret whose exponent in T is determined solely by the intrinsic dimension of the contract
-    space and is unaffected by the secondary layer.
+  abstract_form: 'Discretize a continuous mechanism-design parameter at resolution
+    ε tied to the horizon T, then run a UCB bandit over the finite grid while jointly
+    optimizing a combinatorial secondary policy, achieving regret whose exponent in
+    T is determined solely by the intrinsic dimension of the contract space and is
+    unaffected by the secondary layer.
 
     '
-  before_state: 'A repeated-interaction system with a principal choosing a contract from a continuous
-    parameter space and a secondary combinatorial selection layer, facing strategic agents whose responses
-    depend on the contract, with no prior knowledge of reward functions.
+  before_state: 'A repeated-interaction system with a principal choosing a contract
+    from a continuous parameter space and a secondary combinatorial selection layer,
+    facing strategic agents whose responses depend on the contract, with no prior
+    knowledge of reward functions.
 
     '
-  obstacle: 'The continuous contract space prevents direct enumeration; strategic agent responses couple
-    the contract-learning and policy-learning layers, so naive bandit methods either ignore the coupling
-    (misattributing rewards) or suffer compounded regret from the joint exploration problem.
+  obstacle: 'The continuous contract space prevents direct enumeration; strategic
+    agent responses couple the contract-learning and policy-learning layers, so naive
+    bandit methods either ignore the coupling (misattributing rewards) or suffer compounded
+    regret from the joint exploration problem.
 
     '
-  transformation: '(1) Cover the continuous contract space with an ε-net of size ε^{-d}; (2) run an exploration
-    phase over all grid points; (3) maintain per-triple UCB estimates with confidence bonus √(log(MKT/εδ)/n);
-    (4) each round select the (contract, policy) pair maximizing optimistic utility; (5) balance discretization
-    error O(Tε) against exploration error O(√(|G_ε|T)) by setting ε = T^{-1/(d+2)}.
+  transformation: '(1) Cover the continuous contract space with an ε-net of size ε^{-d};
+    (2) run an exploration phase over all grid points; (3) maintain per-triple UCB
+    estimates with confidence bonus √(log(MKT/εδ)/n); (4) each round select the (contract,
+    policy) pair maximizing optimistic utility; (5) balance discretization error O(Tε)
+    against exploration error O(√(|G_ε|T)) by setting ε = T^{-1/(d+2)}.
 
     '
-  invariant_exploited: 'Lipschitz smoothness of the reward and response functions ensures that the discretization
-    error is O(ε), which can be balanced against the bandit exploration term without changing the polynomial
-    exponent in T; the secondary combinatorial layer''s exploration cost is absorbed into the same confidence
-    bonus without worsening the exponent.
+  invariant_exploited: 'Lipschitz smoothness of the reward and response functions
+    ensures that the discretization error is O(ε), which can be balanced against the
+    bandit exploration term without changing the polynomial exponent in T; the secondary
+    combinatorial layer''s exploration cost is absorbed into the same confidence bonus
+    without worsening the exponent.
 
     '
-  cost_paid: 'The ε-net covering introduces a bias of O(ε) per round (total O(Tε)); the grid size ε^{-d}
-    inflates the exploration term; for high-dimensional contract families (large d) the regret exponent
-    (d+1)/(d+2) approaches 1, approaching the cost of no learning at all.
+  cost_paid: 'The ε-net covering introduces a bias of O(ε) per round (total O(Tε));
+    the grid size ε^{-d} inflates the exploration term; for high-dimensional contract
+    families (large d) the regret exponent (d+1)/(d+2) approaches 1, approaching the
+    cost of no learning at all.
 
     '
   preconditions:
-  - Contract parameter space is a bounded subset of R^d with known metric-entropy dimension d
+  - Contract parameter space is a bounded subset of R^d with known metric-entropy
+    dimension d
   - Reward and agent-response functions are Lipschitz continuous in the contract parameter
   - Per-round reward feedback is stochastic with bounded variance (sub-Gaussian suffices)
   - The secondary policy space is finite or tabular (top-S selection over M users)
   failure_modes:
-  - Discontinuous or non-smooth reward/response functions break the O(ε) discretization bound, potentially
-    requiring much finer grids or failing entirely
-  - In the full-recommendation regime with partial slots, creator utility becomes interdependent through
-    the policy, invalidating the per-triple UCB decomposition
-  - Extension to function-approximation (non-tabular) reward structures requires unknown covering numbers,
-    making the ε-T balance intractable
-  - If the contract family is richer than the covering class (misspecified model), the algorithm converges
-    to the best grid point, not the true optimum, incurring irreducible approximation error
+  - Discontinuous or non-smooth reward/response functions break the O(ε) discretization
+    bound, potentially requiring much finer grids or failing entirely
+  - In the full-recommendation regime with partial slots, creator utility becomes
+    interdependent through the policy, invalidating the per-triple UCB decomposition
+  - Extension to function-approximation (non-tabular) reward structures requires unknown
+    covering numbers, making the ε-T balance intractable
+  - If the contract family is richer than the covering class (misspecified model),
+    the algorithm converges to the best grid point, not the true optimum, incurring
+    irreducible approximation error
 sources:
 - id: ARXIV-2305.11381
   title: Online Learning in a Creator Economy
@@ -185,6 +208,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

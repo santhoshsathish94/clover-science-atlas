@@ -12,135 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f94c77104cbdc211c46be8d3ad473816a3089db51dfcc3c61d0a08e5e48ff240
-one_sentence_insight: Modeling base stations as a Poisson point process makes the coverage probability
-  of a cellular downlink collapse to a tractable closed-form integral.
-the_trick: The independence property of the Poisson point process allows the probability generating functional
-  (PGFL) to convert the Laplace transform of aggregate interference into a single spatial integral over
-  the plane, bypassing Monte Carlo simulation entirely. Conditioning on the distance to the nearest base
-  station and applying the PGFL reduces a doubly-intractable problem (random positions plus random fading)
+one_sentence_insight: Modeling base stations as a Poisson point process makes the
+  coverage probability of a cellular downlink collapse to a tractable closed-form
+  integral.
+the_trick: The independence property of the Poisson point process allows the probability
+  generating functional (PGFL) to convert the Laplace transform of aggregate interference
+  into a single spatial integral over the plane, bypassing Monte Carlo simulation
+  entirely. Conditioning on the distance to the nearest base station and applying
+  the PGFL reduces a doubly-intractable problem (random positions plus random fading)
   to a one-dimensional numerical integration.
-counterfactual: Without the PPP independence structure, the aggregate interference from a deterministic
-  grid of base stations remains a fixed but analytically intractable function of user position, forcing
-  reliance on computationally expensive Monte Carlo simulations or overly pessimistic worst-case cell-corner
-  analyses. The full toolkit of stochastic geometry — particularly the PGFL — becomes unavailable because
-  grid-placed base stations are perfectly correlated.
+counterfactual: Without the PPP independence structure, the aggregate interference
+  from a deterministic grid of base stations remains a fixed but analytically intractable
+  function of user position, forcing reliance on computationally expensive Monte Carlo
+  simulations or overly pessimistic worst-case cell-corner analyses. The full toolkit
+  of stochastic geometry — particularly the PGFL — becomes unavailable because grid-placed
+  base stations are perfectly correlated.
 enabling_conditions:
-- Base station locations modeled as a homogeneous Poisson point process (independence of positions)
+- Base station locations modeled as a homogeneous Poisson point process (independence
+  of positions)
 - Users associated with nearest base station via Voronoi tessellation
 - Rayleigh (exponential) fading on both desired signal and interference links
 - Interference-limited regime (thermal noise negligible or removable)
 - Path loss exponent alpha = 4 for closed-form simplification
 problem_structure:
-  objects: A homogeneous Poisson point process of base stations in R^2 with intensity lambda, a typical
-    user at the origin, random fading gains (exponential/Rayleigh), power-law path loss with exponent
-    alpha, and the resulting shot-noise interference field.
+  objects: A homogeneous Poisson point process of base stations in R^2 with intensity
+    lambda, a typical user at the origin, random fading gains (exponential/Rayleigh),
+    power-law path loss with exponent alpha, and the resulting shot-noise interference
+    field.
   unknown: The coverage probability P[SINR > T] (complementary CDF of signal-to-interference-plus-noise
-    ratio) and the mean spectral efficiency E[ln(1 + SINR)] for a randomly located user.
-  constraints: Users associate with their nearest base station (Voronoi tessellation). The nearest interferer
-    is at least distance r from the user. Fading is independent across links. The PPP is homogeneous and
-    stationary over R^2.
-  objective: Derive a closed-form or numerically tractable expression for the SINR coverage probability
-    and average rate as functions of the threshold T and path loss exponent alpha.
-  regime: Dense urban cellular downlink in the interference-limited regime with power-law path loss; the
-    closed-form result holds specifically at alpha = 4 with no thermal noise and exponential fading.
-  invariants: The closed-form coverage probability 4/(4 + pi*sqrt(T)) is independent of base station density
-    lambda — a consequence of the scale-invariance of the PPP under interference-limited conditions with
-    alpha = 4.
+    ratio) and the mean spectral efficiency E[ln(1 + SINR)] for a randomly located
+    user.
+  constraints: Users associate with their nearest base station (Voronoi tessellation).
+    The nearest interferer is at least distance r from the user. Fading is independent
+    across links. The PPP is homogeneous and stationary over R^2.
+  objective: Derive a closed-form or numerically tractable expression for the SINR
+    coverage probability and average rate as functions of the threshold T and path
+    loss exponent alpha.
+  regime: Dense urban cellular downlink in the interference-limited regime with power-law
+    path loss; the closed-form result holds specifically at alpha = 4 with no thermal
+    noise and exponential fading.
+  invariants: The closed-form coverage probability 4/(4 + pi*sqrt(T)) is independent
+    of base station density lambda — a consequence of the scale-invariance of the
+    PPP under interference-limited conditions with alpha = 4.
 failed_attempts:
 - approach: Deterministic hexagonal or square grid placement of base stations
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Grid models place base stations deterministically, making the interference sum a fixed
-    deterministic function of user position with no closed-form CDF for a random user location, so only
-    brute-force Monte Carlo simulation or pessimistic worst-case cell-corner analyses were feasible.
+  why_it_failed: Grid models place base stations deterministically, making the interference
+    sum a fixed deterministic function of user position with no closed-form CDF for
+    a random user location, so only brute-force Monte Carlo simulation or pessimistic
+    worst-case cell-corner analyses were feasible.
   span: s:005
 - approach: Information-theoretic Wyner model with fixed constant interference
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Wyner model distills interference to a fixed constant, which is highly inaccurate
-    for orthogonal multiple access systems like LTE and WiMAX where SINR values over a cell vary dramatically.
+  why_it_failed: The Wyner model distills interference to a fixed constant, which
+    is highly inaccurate for orthogonal multiple access systems like LTE and WiMAX
+    where SINR values over a cell vary dramatically.
   span: s:004
 - approach: Worst-case cell-corner analysis on a regular grid
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Worst-case cell-corner analyses gave very pessimistic results that did not reflect the
-    experience of most users, providing little guidance for typical network performance.
+  why_it_failed: Worst-case cell-corner analyses gave very pessimistic results that
+    did not reflect the experience of most users, providing little guidance for typical
+    network performance.
   span: s:005
 operator_interface:
   requires:
-  - Point process of interacting agents must be modelable as a Poisson point process (complete spatial
-    independence)
-  - Aggregate interference or interaction must be expressible as a shot-noise functional of the point
-    process
-  - Path-loss or interaction kernel must be a power law of distance (or otherwise integrable over R^d)
-  - Fading or channel distribution must admit a closed-form Laplace transform (e.g., exponential / Rayleigh)
+  - Point process of interacting agents must be modelable as a Poisson point process
+    (complete spatial independence)
+  - Aggregate interference or interaction must be expressible as a shot-noise functional
+    of the point process
+  - Path-loss or interaction kernel must be a power law of distance (or otherwise
+    integrable over R^d)
+  - Fading or channel distribution must admit a closed-form Laplace transform (e.g.,
+    exponential / Rayleigh)
   produces:
-  - Closed-form or single-integral coverage probability (SINR CCDF) for a typical agent at a random location
-  - Density-independent coverage in the interference-limited regime (coverage depends only on path-loss
-    exponent and threshold)
+  - Closed-form or single-integral coverage probability (SINR CCDF) for a typical
+    agent at a random location
+  - Density-independent coverage in the interference-limited regime (coverage depends
+    only on path-loss exponent and threshold)
   - Mean rate expression computable by one-dimensional numerical integration
   conflicts_with:
-  - Base-station or agent placement with strong repulsive or attractive correlations (e.g., hard-core
-    or clustered processes) where PPP independence fails
-  - Systems where nearest-neighbor association does not hold (e.g., range-expansion, load-balanced, or
-    SINR-based association)
-  - Regimes where thermal noise dominates over aggregate interference (closed-form density-independence
-    breaks)
+  - Base-station or agent placement with strong repulsive or attractive correlations
+    (e.g., hard-core or clustered processes) where PPP independence fails
+  - Systems where nearest-neighbor association does not hold (e.g., range-expansion,
+    load-balanced, or SINR-based association)
+  - Regimes where thermal noise dominates over aggregate interference (closed-form
+    density-independence breaks)
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Replace a deterministic, correlated arrangement of interacting agents with a completely
-    random (Poisson) point process so that the independence property enables the probability generating
-    functional to convert the Laplace transform of an aggregate interaction field into a tractable spatial
-    integral, yielding closed-form performance distributions for a typical agent.
+  abstract_form: 'Replace a deterministic, correlated arrangement of interacting agents
+    with a completely random (Poisson) point process so that the independence property
+    enables the probability generating functional to convert the Laplace transform
+    of an aggregate interaction field into a tractable spatial integral, yielding
+    closed-form performance distributions for a typical agent.
 
     '
-  before_state: 'A system of N interacting agents at deterministic (grid-like) positions, where the aggregate
-    interaction at any agent is a sum of power-law-decaying contributions from all others, and the positions
-    are perfectly correlated, making the distribution of aggregate interaction intractable for a randomly
-    located observer.
+  before_state: 'A system of N interacting agents at deterministic (grid-like) positions,
+    where the aggregate interaction at any agent is a sum of power-law-decaying contributions
+    from all others, and the positions are perfectly correlated, making the distribution
+    of aggregate interaction intractable for a randomly located observer.
 
     '
-  obstacle: 'Deterministic placement destroys the statistical independence among agent positions, preventing
-    any factorization of the joint distribution of the aggregate interaction field; the resulting sum
-    has no closed-form CDF, forcing brute-force simulation or overly pessimistic worst-case bounds.
+  obstacle: 'Deterministic placement destroys the statistical independence among agent
+    positions, preventing any factorization of the joint distribution of the aggregate
+    interaction field; the resulting sum has no closed-form CDF, forcing brute-force
+    simulation or overly pessimistic worst-case bounds.
 
     '
-  transformation: 'Model agent positions as a homogeneous Poisson point process of intensity λ in R^d.
-    The complete spatial independence of the PPP allows the PGFL identity E[∏ f(x_i)] = exp(−λ ∫ (1−f(x))
-    dx) to be applied, converting the Laplace transform of the shot-noise interference into a single deterministic
-    integral over R^d. Conditioning on the distance to the nearest agent (whose distribution follows from
-    the void probability) reduces the problem to a one-dimensional integral over distance.
+  transformation: 'Model agent positions as a homogeneous Poisson point process of
+    intensity λ in R^d. The complete spatial independence of the PPP allows the PGFL
+    identity E[∏ f(x_i)] = exp(−λ ∫ (1−f(x)) dx) to be applied, converting the Laplace
+    transform of the shot-noise interference into a single deterministic integral
+    over R^d. Conditioning on the distance to the nearest agent (whose distribution
+    follows from the void probability) reduces the problem to a one-dimensional integral
+    over distance.
 
     '
-  invariant_exploited: 'Complete spatial independence of the Poisson point process — the void probability
-    P(no point in region A) = exp(−λ|A|) and the PGFL factorization — which together convert a high-dimensional
-    stochastic sum into a deterministic integral.
+  invariant_exploited: 'Complete spatial independence of the Poisson point process
+    — the void probability P(no point in region A) = exp(−λ|A|) and the PGFL factorization
+    — which together convert a high-dimensional stochastic sum into a deterministic
+    integral.
 
     '
-  cost_paid: '(1) The PPP is a simplification of real deployments: it permits arbitrarily close agent
-    pairs, creating artificially high probability of a dominant near interferer, making it a lower bound
-    on coverage relative to a regular grid. (2) The closed-form density-independence holds only under
-    simultaneous simplifications (specific path-loss exponent, interference-limited regime, exponential
-    fading); relaxing any one requires numerical integration. (3) The model assumes nearest-neighbor association
-    and does not capture scheduling, load balancing, or multi-user effects.
+  cost_paid: '(1) The PPP is a simplification of real deployments: it permits arbitrarily
+    close agent pairs, creating artificially high probability of a dominant near interferer,
+    making it a lower bound on coverage relative to a regular grid. (2) The closed-form
+    density-independence holds only under simultaneous simplifications (specific path-loss
+    exponent, interference-limited regime, exponential fading); relaxing any one requires
+    numerical integration. (3) The model assumes nearest-neighbor association and
+    does not capture scheduling, load balancing, or multi-user effects.
 
     '
   preconditions:
-  - Agent positions are sufficiently random (or approximately so) that a Poisson model is a reasonable
-    approximation
-  - Interaction kernel is a power law of distance with exponent α > d (so the interference integral converges)
-  - Fading distribution admits a tractable Laplace transform (e.g., exponential / Rayleigh)
-  - Association rule is nearest-agent (Voronoi tessellation), giving a simple distance CDF from the void
-    probability
+  - Agent positions are sufficiently random (or approximately so) that a Poisson model
+    is a reasonable approximation
+  - Interaction kernel is a power law of distance with exponent α > d (so the interference
+    integral converges)
+  - Fading distribution admits a tractable Laplace transform (e.g., exponential /
+    Rayleigh)
+  - Association rule is nearest-agent (Voronoi tessellation), giving a simple distance
+    CDF from the void probability
   failure_modes:
-  - Strong spatial correlations in agent placement (hard-core repulsion, clustering, grid regularity)
-    violate PPP independence and invalidate the PGFL step
-  - Non-nearest-neighbor association rules (range expansion, fractional frequency reuse) break the simple
-    distance distribution
-  - When noise is non-negligible relative to interference, coverage becomes density-dependent and the
-    elegant closed form is lost
-  - Heavy-tailed or non-exponential fading distributions may not admit a closed-form Laplace transform,
-    reverting to numerical integration
+  - Strong spatial correlations in agent placement (hard-core repulsion, clustering,
+    grid regularity) violate PPP independence and invalidate the PGFL step
+  - Non-nearest-neighbor association rules (range expansion, fractional frequency
+    reuse) break the simple distance distribution
+  - When noise is non-negligible relative to interference, coverage becomes density-dependent
+    and the elegant closed form is lost
+  - Heavy-tailed or non-exponential fading distributions may not admit a closed-form
+    Laplace transform, reverting to numerical integration
 sources:
 - id: ARXIV-1009.0516
   title: A Tractable Approach to Coverage and Rate in Cellular Networks
@@ -185,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

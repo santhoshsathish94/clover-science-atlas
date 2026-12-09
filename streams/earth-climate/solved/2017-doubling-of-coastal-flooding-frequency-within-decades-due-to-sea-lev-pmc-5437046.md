@@ -12,150 +12,173 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 6f633d0786b824de059936f42953eceaeb4135061b1ea7c86605aaee63ebf119
-one_sentence_insight: Regions with short-tailed flood-level distributions, mainly in the Tropics, will
-  see the largest flooding-frequency increases from just 10–20 cm of sea-level rise.
-the_trick: Fit a Generalized Extreme Value distribution to the sum of tide, storm surge, and wave setup
-  at every 1°×1° ocean grid cell, then shift the location parameter μ upward by the prescribed sea-level
-  rise amount and recompute exceedance probabilities analytically from the GEV CDF—no new hydrodynamic
-  simulation needed. This lets the authors extract spatially-varying shape parameters (k from −0.18 to
-  0.20) rather than assuming a single Gumbel shape everywhere, capturing tropical vulnerability that uniform-shape
-  models miss.
-counterfactual: Without including wave-driven water levels and the spatially variable shape parameter
-  k, global assessments would systematically underestimate flooding increases, especially in the Tropics
-  where wave setup and tropical cyclone dynamics dominate the extreme-value distribution shape.
+one_sentence_insight: Regions with short-tailed flood-level distributions, mainly
+  in the Tropics, will see the largest flooding-frequency increases from just 10–20
+  cm of sea-level rise.
+the_trick: Fit a Generalized Extreme Value distribution to the sum of tide, storm
+  surge, and wave setup at every 1°×1° ocean grid cell, then shift the location parameter
+  μ upward by the prescribed sea-level rise amount and recompute exceedance probabilities
+  analytically from the GEV CDF—no new hydrodynamic simulation needed. This lets the
+  authors extract spatially-varying shape parameters (k from −0.18 to 0.20) rather
+  than assuming a single Gumbel shape everywhere, capturing tropical vulnerability
+  that uniform-shape models miss.
+counterfactual: Without including wave-driven water levels and the spatially variable
+  shape parameter k, global assessments would systematically underestimate flooding
+  increases, especially in the Tropics where wave setup and tropical cyclone dynamics
+  dominate the extreme-value distribution shape.
 enabling_conditions:
-- Three reanalysis products (GOW waves, Mog2D storm surge, TPXO tides) interpolated onto a consistent
-  1°×1° hourly grid for 1993–2013, providing continuous global coverage without tide-station sparsity.
-- GEV extreme value theory with the r-largest order statistic model (r=3, n=63) allows robust parameter
-  estimation from only 21 years of data at each grid cell.
-- Analytic shift of the GEV location parameter by SLR avoids computationally expensive re-simulation of
-  hydrodynamics.
+- Three reanalysis products (GOW waves, Mog2D storm surge, TPXO tides) interpolated
+  onto a consistent 1°×1° hourly grid for 1993–2013, providing continuous global coverage
+  without tide-station sparsity.
+- GEV extreme value theory with the r-largest order statistic model (r=3, n=63) allows
+  robust parameter estimation from only 21 years of data at each grid cell.
+- Analytic shift of the GEV location parameter by SLR avoids computationally expensive
+  re-simulation of hydrodynamics.
 problem_structure:
-  objects: Hourly total water level (TWL) time series at each 1°×1° ocean grid cell, constructed as the
-    sum of tidal harmonic constituents (13 from TPXO), wave setup (from GOW deep-water wave height and
-    wavelength), and storm surge (from Mog2D). Annual maxima extracted as the top three values per year
-    with 12-hour minimum peak separation.
-  unknown: The factor of increase f_inc in exceedance probability of a fixed water level (the former 50-year
-    event) and the future return period T_R after shifting the GEV location parameter μ by a prescribed
-    SLR amount, mapped globally across all ocean grid cells.
-  constraints: GEV parameters (μ, σ, k) must be estimated from only 21 years of reanalysis data (1993–2013)
-    using the r-largest order statistic model. Parameter stationarity is assumed—no temporal trend in
-    wave or surge climate is modeled. Nonlinear tide-surge-wave interactions are excluded. The coarse
-    1° resolution precludes simulation of localized hurricane storm surge.
-  objective: Compute the global map of f_inc (factor of increase in flooding frequency) and the SLR threshold
-    μ_2x that doubles the exceedance probability of the 50-year water level, as a function of GEV parameters
-    and SLR magnitude.
-  regime: Global ocean scale at 1°×1° resolution over a 21-year reanalysis window (1993–2013), with SLR
-    perturbations of 0.10–0.20 m representative of near-term (by 2050) projections. Extreme value regime
-    with r=3 annual maxima per year yielding n=63 samples per grid cell.
-  invariants: The GEV shape parameter k is spatially correlated with tropical storm track density and
-    ranges from −0.18 to 0.20 globally (mean −0.024). The location parameter μ strongly resembles the
-    M2 tidal amplitude. The doubling SLR threshold μ_2x equals the difference between the 50-year and
-    25-year return levels of the unaltered distribution.
+  objects: Hourly total water level (TWL) time series at each 1°×1° ocean grid cell,
+    constructed as the sum of tidal harmonic constituents (13 from TPXO), wave setup
+    (from GOW deep-water wave height and wavelength), and storm surge (from Mog2D).
+    Annual maxima extracted as the top three values per year with 12-hour minimum
+    peak separation.
+  unknown: The factor of increase f_inc in exceedance probability of a fixed water
+    level (the former 50-year event) and the future return period T_R after shifting
+    the GEV location parameter μ by a prescribed SLR amount, mapped globally across
+    all ocean grid cells.
+  constraints: GEV parameters (μ, σ, k) must be estimated from only 21 years of reanalysis
+    data (1993–2013) using the r-largest order statistic model. Parameter stationarity
+    is assumed—no temporal trend in wave or surge climate is modeled. Nonlinear tide-surge-wave
+    interactions are excluded. The coarse 1° resolution precludes simulation of localized
+    hurricane storm surge.
+  objective: Compute the global map of f_inc (factor of increase in flooding frequency)
+    and the SLR threshold μ_2x that doubles the exceedance probability of the 50-year
+    water level, as a function of GEV parameters and SLR magnitude.
+  regime: Global ocean scale at 1°×1° resolution over a 21-year reanalysis window
+    (1993–2013), with SLR perturbations of 0.10–0.20 m representative of near-term
+    (by 2050) projections. Extreme value regime with r=3 annual maxima per year yielding
+    n=63 samples per grid cell.
+  invariants: The GEV shape parameter k is spatially correlated with tropical storm
+    track density and ranges from −0.18 to 0.20 globally (mean −0.024). The location
+    parameter μ strongly resembles the M2 tidal amplitude. The doubling SLR threshold
+    μ_2x equals the difference between the 50-year and 25-year return levels of the
+    unaltered distribution.
 failed_attempts:
-- approach: Site-specific tide-station analysis using 198 global tide stations (Hunter 2012, IPCC 2013)
+- approach: Site-specific tide-station analysis using 198 global tide stations (Hunter
+    2012, IPCC 2013)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Water-level observation stations are sparsely located around the globe, especially in
-    the Indian Ocean and South Atlantic, leaving vast ocean regions with no data coverage for extreme
-    value fitting.
+  why_it_failed: Water-level observation stations are sparsely located around the
+    globe, especially in the Indian Ocean and South Atlantic, leaving vast ocean regions
+    with no data coverage for extreme value fitting.
   span: s:010
-- approach: Global-scale assessment assuming a Gumbel distribution (shape parameter k = 0) everywhere
+- approach: Global-scale assessment assuming a Gumbel distribution (shape parameter
+    k = 0) everywhere
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The GEV shape parameter ranges from −0.18 to 0.20 globally and is spatially correlated
-    with tropical storm track density; assuming k = 0 everywhere ignores this significant spatial variability
-    and misrepresents tail behavior in the Tropics.
+  why_it_failed: The GEV shape parameter ranges from −0.18 to 0.20 globally and is
+    spatially correlated with tropical storm track density; assuming k = 0 everywhere
+    ignores this significant spatial variability and misrepresents tail behavior in
+    the Tropics.
   span: s:020
-- approach: Local-scale detailed numerical modeling of wave-related nearshore water levels and coastal
-    flooding
+- approach: Local-scale detailed numerical modeling of wave-related nearshore water
+    levels and coastal flooding
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Local-scale assessments rely on computationally onerous numerical modeling to simulate
-    wave-related nearshore water levels, interactions with local topography, and resulting flooding—too
-    expensive for global coverage.
+  why_it_failed: Local-scale assessments rely on computationally onerous numerical
+    modeling to simulate wave-related nearshore water levels, interactions with local
+    topography, and resulting flooding—too expensive for global coverage.
   span: s:005
 - approach: Prior global estimates excluding wave-driven water-level contributions
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior global-scale estimates of increased coastal flooding due to SLR had not considered
-    elevated water levels due to waves, and thus systematically underestimated the potential impact.
+  why_it_failed: Prior global-scale estimates of increased coastal flooding due to
+    SLR had not considered elevated water levels due to waves, and thus systematically
+    underestimated the potential impact.
   span: s:002
 operator_interface:
   requires:
-  - A time series of extreme events at each spatial node, sufficient to fit a three-parameter extreme-value
-    distribution (≥ ~20 years of annual maxima)
+  - A time series of extreme events at each spatial node, sufficient to fit a three-parameter
+    extreme-value distribution (≥ ~20 years of annual maxima)
   - A spatially variable shape parameter field estimated per node (not assumed uniform)
   - A prescribed additive shift magnitude applied to the location parameter
   - Independence of annual maxima enforced via a minimum inter-event separation criterion
   produces:
-  - Analytic factor-of-increase in exceedance probability at any fixed threshold for any shift magnitude
+  - Analytic factor-of-increase in exceedance probability at any fixed threshold for
+    any shift magnitude
   - Future return period of any historical return-level event under the shifted distribution
-  - Spatially resolved map of shift-magnitude thresholds that double or multiply exceedance frequency
+  - Spatially resolved map of shift-magnitude thresholds that double or multiply exceedance
+    frequency
   conflicts_with:
-  - When the underlying distribution parameters are nonstationary (trending over time), the static shift-and-recompute
-    approach underestimates future hazard
-  - When nonlinear interactions between additive components are significant, the linear superposition
-    of components before distribution fitting introduces bias
-  - When spatial resolution is too coarse to resolve localized extreme events, the fitted distribution
-    parameters are unrepresentative of the true local extremes
+  - When the underlying distribution parameters are nonstationary (trending over time),
+    the static shift-and-recompute approach underestimates future hazard
+  - When nonlinear interactions between additive components are significant, the linear
+    superposition of components before distribution fitting introduces bias
+  - When spatial resolution is too coarse to resolve localized extreme events, the
+    fitted distribution parameters are unrepresentative of the true local extremes
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Fit a parametric extreme-value distribution to block maxima of a composite signal at
-    each spatial node, then analytically shift the location parameter by a prescribed additive perturbation
-    and recompute exceedance probabilities and return periods from the shifted CDF—replacing expensive
-    re-simulation with a closed-form evaluation.
+  abstract_form: 'Fit a parametric extreme-value distribution to block maxima of a
+    composite signal at each spatial node, then analytically shift the location parameter
+    by a prescribed additive perturbation and recompute exceedance probabilities and
+    return periods from the shifted CDF—replacing expensive re-simulation with a closed-form
+    evaluation.
 
     '
-  before_state: 'A spatially distributed set of time series, each composed of multiple additive sub-signals,
-    with no global probabilistic model of extreme-event frequency; observations are sparse and prior global
-    assessments assume a uniform distribution shape everywhere.
+  before_state: 'A spatially distributed set of time series, each composed of multiple
+    additive sub-signals, with no global probabilistic model of extreme-event frequency;
+    observations are sparse and prior global assessments assume a uniform distribution
+    shape everywhere.
 
     '
-  obstacle: 'Direct simulation of extreme-event frequency under a uniform additive shift across all spatial
-    nodes is computationally prohibitive at global scale; prior approaches either rely on sparse point
-    observations or assume a single distribution shape (e.g., Gumbel, k=0) everywhere, ignoring spatially
-    variable tail behavior that dominates in specific regions.
+  obstacle: 'Direct simulation of extreme-event frequency under a uniform additive
+    shift across all spatial nodes is computationally prohibitive at global scale;
+    prior approaches either rely on sparse point observations or assume a single distribution
+    shape (e.g., Gumbel, k=0) everywhere, ignoring spatially variable tail behavior
+    that dominates in specific regions.
 
     '
-  transformation: '(1) Synthesize a composite signal at each node by summing all additive sub-components
-    on a common grid. (2) Extract block maxima (top-r per year) with an independence criterion. (3) Fit
-    a three-parameter extreme-value distribution (location μ, scale σ, shape k) via maximum likelihood
-    at each node independently. (4) For a prescribed shift δ applied to μ, analytically evaluate the shifted
-    CDF at any fixed threshold x to obtain the new exceedance probability, factor of increase, and return
-    period—no re-simulation required.
+  transformation: '(1) Synthesize a composite signal at each node by summing all additive
+    sub-components on a common grid. (2) Extract block maxima (top-r per year) with
+    an independence criterion. (3) Fit a three-parameter extreme-value distribution
+    (location μ, scale σ, shape k) via maximum likelihood at each node independently.
+    (4) For a prescribed shift δ applied to μ, analytically evaluate the shifted CDF
+    at any fixed threshold x to obtain the new exceedance probability, factor of increase,
+    and return period—no re-simulation required.
 
     '
-  invariant_exploited: 'Additive separability of the composite signal into independent sub-components
-    whose sum''s extreme-value distribution can be characterized by a three-parameter family; the location
-    parameter absorbs a uniform shift without altering scale or shape, so the entire distribution translates
-    rigidly along the value axis.
+  invariant_exploited: 'Additive separability of the composite signal into independent
+    sub-components whose sum''s extreme-value distribution can be characterized by
+    a three-parameter family; the location parameter absorbs a uniform shift without
+    altering scale or shape, so the entire distribution translates rigidly along the
+    value axis.
 
     '
-  cost_paid: 'Requires ≥ ~20 years of hourly-resolution composite data per node for stable three-parameter
-    MLE fitting; assumes stationarity of σ and k (only μ shifts), which fails when sub-component statistics
-    trend; coarse spatial resolution (1°×1°) cannot resolve localized extreme events; linear superposition
-    of sub-components ignores nonlinear interactions; wave swash excluded due to estimation uncertainty.
+  cost_paid: 'Requires ≥ ~20 years of hourly-resolution composite data per node for
+    stable three-parameter MLE fitting; assumes stationarity of σ and k (only μ shifts),
+    which fails when sub-component statistics trend; coarse spatial resolution (1°×1°)
+    cannot resolve localized extreme events; linear superposition of sub-components
+    ignores nonlinear interactions; wave swash excluded due to estimation uncertainty.
 
     '
   preconditions:
-  - Each spatial node has a sufficiently long time series (≥ ~20 years) of the composite signal to fit
-    a three-parameter extreme-value distribution
-  - Sub-components are approximately linearly additive (nonlinear interactions between components are
-    negligible at the resolution of interest)
-  - The distribution shape parameter k varies spatially and is estimated per node rather than assumed
-    uniform
-  - Annual maxima are approximately independent (enforced by a minimum inter-event separation criterion)
-  - The perturbation is additive and uniform (applied as a rigid shift to the location parameter)
+  - Each spatial node has a sufficiently long time series (≥ ~20 years) of the composite
+    signal to fit a three-parameter extreme-value distribution
+  - Sub-components are approximately linearly additive (nonlinear interactions between
+    components are negligible at the resolution of interest)
+  - The distribution shape parameter k varies spatially and is estimated per node
+    rather than assumed uniform
+  - Annual maxima are approximately independent (enforced by a minimum inter-event
+    separation criterion)
+  - The perturbation is additive and uniform (applied as a rigid shift to the location
+    parameter)
   failure_modes:
-  - Nonstationarity in σ or k (e.g., trending wave climate) invalidates the static shift assumption and
-    underestimates future hazard
-  - Strong nonlinear interactions between sub-components (e.g., tide–surge coupling on shallow shelves)
-    violate the additive superposition assumption
-  - Spatial resolution too coarse to resolve localized extreme events (e.g., isolated tropical cyclone
-    surge) yields unrepresentative distribution parameters
-  - Too few years of data leads to high-variance MLE estimates of k, especially in the tail (k > 0), producing
-    unreliable return-period extrapolations
+  - Nonstationarity in σ or k (e.g., trending wave climate) invalidates the static
+    shift assumption and underestimates future hazard
+  - Strong nonlinear interactions between sub-components (e.g., tide–surge coupling
+    on shallow shelves) violate the additive superposition assumption
+  - Spatial resolution too coarse to resolve localized extreme events (e.g., isolated
+    tropical cyclone surge) yields unrepresentative distribution parameters
+  - Too few years of data leads to high-variance MLE estimates of k, especially in
+    the tail (k > 0), producing unreliable return-period extrapolations
 sources:
 - id: PMC-5437046
   title: Doubling of coastal flooding frequency within decades due to sea-level rise
@@ -201,6 +224,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-7418463
 kind: solved_problem
-title: Clinical-grade computational pathology using weakly supervised deep learning on whole slide images
+title: Clinical-grade computational pathology using weakly supervised deep learning
+  on whole slide images
 year: 2019
 streams:
 - ai-solved-science
@@ -12,144 +13,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 62efcaf3dae1e5e7790b8b8c14af08daa50c383d03dc86a0962b7c7623b605d0
-one_sentence_insight: Clinical-grade pathology AI is achievable without pixel-level annotations by training
-  on slide-level diagnoses via multiple instance learning at massive scale.
-the_trick: 'Replace expensive pixel-wise expert annotations with slide-level diagnostic labels pulled
-  directly from laboratory information systems, then use a two-stage architecture: a ResNet34 tile classifier
-  trained under the MIL assumption feeds learned feature representations into an RNN that integrates information
-  across the entire whole slide image. This eliminates the annotation bottleneck while capturing full
-  biological and technical variability by training on tens of thousands of uncurated clinical slides.'
-counterfactual: Without weak supervision, training on small curated datasets with exhaustive pixel-level
-  labels yields models that achieve strong in-distribution AUCs (0.930 on CAMELYON16) but fail to generalize
-  to real-world clinical data, because small curated sets cannot capture the vast biological, morphological,
-  and technical variability of cancer across patients and institutions.
+one_sentence_insight: Clinical-grade pathology AI is achievable without pixel-level
+  annotations by training on slide-level diagnoses via multiple instance learning
+  at massive scale.
+the_trick: 'Replace expensive pixel-wise expert annotations with slide-level diagnostic
+  labels pulled directly from laboratory information systems, then use a two-stage
+  architecture: a ResNet34 tile classifier trained under the MIL assumption feeds
+  learned feature representations into an RNN that integrates information across the
+  entire whole slide image. This eliminates the annotation bottleneck while capturing
+  full biological and technical variability by training on tens of thousands of uncurated
+  clinical slides.'
+counterfactual: Without weak supervision, training on small curated datasets with
+  exhaustive pixel-level labels yields models that achieve strong in-distribution
+  AUCs (0.930 on CAMELYON16) but fail to generalize to real-world clinical data, because
+  small curated sets cannot capture the vast biological, morphological, and technical
+  variability of cancer across patients and institutions.
 enabling_conditions:
-- Access to laboratory information systems providing slide-level diagnostic labels at scale without manual
-  annotation
-- Availability of tens of thousands of uncurated whole slide images spanning multiple cancer types and
-  institutions
-- Multiple instance learning framework that relaxes pixel-level supervision to bag-level labels
-- Computationally feasible tile-level deep learning (ResNet34) combined with sequence-level aggregation
-  (RNN)
+- Access to laboratory information systems providing slide-level diagnostic labels
+  at scale without manual annotation
+- Availability of tens of thousands of uncurated whole slide images spanning multiple
+  cancer types and institutions
+- Multiple instance learning framework that relaxes pixel-level supervision to bag-level
+  labels
+- Computationally feasible tile-level deep learning (ResNet34) combined with sequence-level
+  aggregation (RNN)
 problem_structure:
-  objects: Whole slide images (WSIs) decomposed into thousands of fixed-size tiles; each slide is a "bag"
-    of instances under MIL; each tile is classified by a ResNet34 convolutional network; slide-level representation
-    is aggregated via RNN over tile feature vectors.
-  unknown: A slide-level binary classification map (tumor-present vs. tumor-absent) learned from weak
-    bag-level labels without any pixel-level ground truth.
-  constraints: Only slide-level diagnostic labels are available (no pixel annotations); slides vary enormously
-    in size (gigapixels); biological and technical variability (staining, fixation, scanner type, artifacts)
-    is uncontrolled; a positive slide requires at least one positive tile (MIL assumption).
-  objective: Maximize slide-level classification AUC across diverse cancer types while maintaining clinical-grade
-    sensitivity and specificity at patient level.
-  regime: Large-sample regime with tens of thousands of slides (44,732 WSIs from 15,187 patients); validation
-    error not fully saturated at largest dataset size, indicating continued improvement with more data.
-  invariants: A negative slide must have all tiles negative; a positive slide must have at least one tile
-    containing tumor; the MIL bag-label assumption holds by construction of the diagnostic label.
+  objects: Whole slide images (WSIs) decomposed into thousands of fixed-size tiles;
+    each slide is a "bag" of instances under MIL; each tile is classified by a ResNet34
+    convolutional network; slide-level representation is aggregated via RNN over tile
+    feature vectors.
+  unknown: A slide-level binary classification map (tumor-present vs. tumor-absent)
+    learned from weak bag-level labels without any pixel-level ground truth.
+  constraints: Only slide-level diagnostic labels are available (no pixel annotations);
+    slides vary enormously in size (gigapixels); biological and technical variability
+    (staining, fixation, scanner type, artifacts) is uncontrolled; a positive slide
+    requires at least one positive tile (MIL assumption).
+  objective: Maximize slide-level classification AUC across diverse cancer types while
+    maintaining clinical-grade sensitivity and specificity at patient level.
+  regime: Large-sample regime with tens of thousands of slides (44,732 WSIs from 15,187
+    patients); validation error not fully saturated at largest dataset size, indicating
+    continued improvement with more data.
+  invariants: A negative slide must have all tiles negative; a positive slide must
+    have at least one tile containing tumor; the MIL bag-label assumption holds by
+    construction of the diagnostic label.
 failed_attempts:
 - approach: Manually engineered feature extraction based on expert domain knowledge
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Traditional predictive models relied on hand-crafted features designed by domain experts,
-    which were intrinsically domain-specific and generally insufficient for the vast morphological variability
-    encountered in clinical-grade pathology applications.
+  why_it_failed: Traditional predictive models relied on hand-crafted features designed
+    by domain experts, which were intrinsically domain-specific and generally insufficient
+    for the vast morphological variability encountered in clinical-grade pathology
+    applications.
   span: s:004
-- approach: Supervised deep learning on small curated datasets with pixel-level annotations (e.g., CAMELYON16)
+- approach: Supervised deep learning on small curated datasets with pixel-level annotations
+    (e.g., CAMELYON16)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Models trained on small, heavily curated datasets like CAMELYON16 (400 WSIs) achieved
-    0.930 AUC on their own test sets but failed to generalize to real-world clinical data, because small
-    curated datasets cannot capture the full biological, morphological, and technical variability of cancer
-    across patients, staining protocols, and preparation processes.
+  why_it_failed: Models trained on small, heavily curated datasets like CAMELYON16
+    (400 WSIs) achieved 0.930 AUC on their own test sets but failed to generalize
+    to real-world clinical data, because small curated datasets cannot capture the
+    full biological, morphological, and technical variability of cancer across patients,
+    staining protocols, and preparation processes.
   span: s:031
 - approach: Max-pooling aggregation for slide-level classification under MIL
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Max-pooling aggregation is not robust—a single spurious tile misclassification can flip
-    the entire slide prediction, leading to a large number of false positives, which motivated the RNN-based
-    sequential integration approach that was statistically significantly better for prostate cancer classification.
+  why_it_failed: Max-pooling aggregation is not robust—a single spurious tile misclassification
+    can flip the entire slide prediction, leading to a large number of false positives,
+    which motivated the RNN-based sequential integration approach that was statistically
+    significantly better for prostate cancer classification.
   span: s:020
 operator_interface:
   requires:
-  - A large-scale uncurated dataset (≥10⁴ instances) exhibiting full biological and technical variability
-  - Slide-level (bag-level) diagnostic labels readily extractable from an existing record system without
-    manual annotation
-  - A decomposable instance structure where each bag contains many instances (tiles) and the bag label
-    is consistent with at least one positive instance
-  - A pretrained tile-level feature extractor (e.g., ResNet34) capable of encoding local morphology into
-    fixed-dimension representations
+  - A large-scale uncurated dataset (≥10⁴ instances) exhibiting full biological and
+    technical variability
+  - Slide-level (bag-level) diagnostic labels readily extractable from an existing
+    record system without manual annotation
+  - A decomposable instance structure where each bag contains many instances (tiles)
+    and the bag label is consistent with at least one positive instance
+  - A pretrained tile-level feature extractor (e.g., ResNet34) capable of encoding
+    local morphology into fixed-dimension representations
   produces:
   - A slide-level classification score (AUC ≥ 0.96) without any pixel-level annotation
-  - A robust feature representation that integrates spatial context across the full bag via sequential
-    aggregation (RNN) rather than single-instance max-pooling
+  - A robust feature representation that integrates spatial context across the full
+    bag via sequential aggregation (RNN) rather than single-instance max-pooling
   - A workload-reduction guarantee (≥75% of instances removable at patient-level sensitivity)
   conflicts_with:
-  - When bag-level labels are noisy or systematically wrong (e.g., tissue absent from scanned instance),
-    the MIL assumption is violated and both max-pooling and RNN aggregation degrade
-  - When the dataset is small and heavily curated, the diversity of biological and technical variability
-    is insufficient and the model fails to generalize to real-world distributions
-  - When the aggregation function is max-pooling alone, a single spurious instance-level false positive
-    flips the entire bag prediction, making the system fragile
+  - When bag-level labels are noisy or systematically wrong (e.g., tissue absent from
+    scanned instance), the MIL assumption is violated and both max-pooling and RNN
+    aggregation degrade
+  - When the dataset is small and heavily curated, the diversity of biological and
+    technical variability is insufficient and the model fails to generalize to real-world
+    distributions
+  - When the aggregation function is max-pooling alone, a single spurious instance-level
+    false positive flips the entire bag prediction, making the system fragile
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a fine-grained instance-level supervised learning problem (requiring per-instance
-    labels) to a bag-level weakly supervised problem by exploiting the MIL assumption (bag is positive
-    iff at least one instance is positive), then aggregate instance-level predictions into a single bag-level
-    decision via a learned sequential function rather than a fixed max-pooling operator.
+  abstract_form: 'Reduce a fine-grained instance-level supervised learning problem
+    (requiring per-instance labels) to a bag-level weakly supervised problem by exploiting
+    the MIL assumption (bag is positive iff at least one instance is positive), then
+    aggregate instance-level predictions into a single bag-level decision via a learned
+    sequential function rather than a fixed max-pooling operator.
 
     '
-  before_state: 'A classification task over very large structured inputs (each input composed of many
-    sub-instances), where the only available supervision is a single label per whole input, and where
-    exhaustive per-instance annotation is prohibitively expensive or infeasible at scale.
+  before_state: 'A classification task over very large structured inputs (each input
+    composed of many sub-instances), where the only available supervision is a single
+    label per whole input, and where exhaustive per-instance annotation is prohibitively
+    expensive or infeasible at scale.
 
     '
-  obstacle: 'The annotation cost for pixel-level (instance-level) labels scales linearly with input size
-    and requires domain experts, making it impossible to collect sufficient training data from the natural
-    distribution; models trained on small curated datasets with exhaustive labels fail to generalize to
-    the full variability of real-world inputs.
+  obstacle: 'The annotation cost for pixel-level (instance-level) labels scales linearly
+    with input size and requires domain experts, making it impossible to collect sufficient
+    training data from the natural distribution; models trained on small curated datasets
+    with exhaustive labels fail to generalize to the full variability of real-world
+    inputs.
 
     '
-  transformation: '(1) Replace instance-level labels with bag-level labels extracted from an existing
-    record system (zero annotation cost). (2) Train a tile-level encoder under the MIL assumption: negative
-    bag ⇒ all instances negative; positive bag ⇒ at least one instance positive. (3) Replace the fixed
-    max-pooling aggregation with a learned sequential aggregator (RNN) that integrates instance representations
-    across the bag, producing a robust bag-level score that is not dominated by any single instance.
+  transformation: '(1) Replace instance-level labels with bag-level labels extracted
+    from an existing record system (zero annotation cost). (2) Train a tile-level
+    encoder under the MIL assumption: negative bag ⇒ all instances negative; positive
+    bag ⇒ at least one instance positive. (3) Replace the fixed max-pooling aggregation
+    with a learned sequential aggregator (RNN) that integrates instance representations
+    across the bag, producing a robust bag-level score that is not dominated by any
+    single instance.
 
     '
-  invariant_exploited: 'The MIL labeling assumption: a bag is positive if and only if at least one of
-    its instances is positive. This logical structure allows a single bag-level label to supervise thousands
-    of instance-level predictions without requiring per-instance ground truth.
+  invariant_exploited: 'The MIL labeling assumption: a bag is positive if and only
+    if at least one of its instances is positive. This logical structure allows a
+    single bag-level label to supervise thousands of instance-level predictions without
+    requiring per-instance ground truth.
 
     '
-  cost_paid: '(1) Requires ≥10⁴ bags to saturate validation error (compute and storage for massive uncurated
-    datasets). (2) The MIL assumption is violated when bag-level labels are noisy (e.g., relevant tissue
-    absent from the scanned instance), introducing irreducible label noise. (3) The RNN aggregation adds
-    sequential computation over instances within each bag, increasing inference latency compared to max-pooling.
-    (4) Sensitivity to technical variability: domain shift (different scanner, external institution) causes
-    ~3–6% AUC degradation.
+  cost_paid: '(1) Requires ≥10⁴ bags to saturate validation error (compute and storage
+    for massive uncurated datasets). (2) The MIL assumption is violated when bag-level
+    labels are noisy (e.g., relevant tissue absent from the scanned instance), introducing
+    irreducible label noise. (3) The RNN aggregation adds sequential computation over
+    instances within each bag, increasing inference latency compared to max-pooling.
+    (4) Sensitivity to technical variability: domain shift (different scanner, external
+    institution) causes ~3–6% AUC degradation.
 
     '
   preconditions:
-  - Each input decomposes into many sub-instances (tiles) that can be independently encoded by a shared
-    feature extractor
-  - A bag-level label is available for every input and is consistent with the MIL assumption (positive
-    bag contains at least one positive instance; negative bag contains none)
-  - The natural distribution of inputs is sufficiently diverse that a small curated dataset cannot represent
-    it (i.e., data scale, not annotation quality, is the bottleneck)
-  - A pretrained instance-level encoder exists or can be trained under MIL on the available bag-level
-    labels
+  - Each input decomposes into many sub-instances (tiles) that can be independently
+    encoded by a shared feature extractor
+  - A bag-level label is available for every input and is consistent with the MIL
+    assumption (positive bag contains at least one positive instance; negative bag
+    contains none)
+  - The natural distribution of inputs is sufficiently diverse that a small curated
+    dataset cannot represent it (i.e., data scale, not annotation quality, is the
+    bottleneck)
+  - A pretrained instance-level encoder exists or can be trained under MIL on the
+    available bag-level labels
   failure_modes:
-  - Bag-level labels are systematically wrong (e.g., relevant content absent from the scanned instance),
-    violating the MIL assumption and producing irreducible false negatives
-  - Dataset is too small or too curated to capture biological and technical variability, causing poor
-    generalization despite high in-distribution performance
-  - Max-pooling aggregation is used instead of learned aggregation, making the bag-level prediction fragile
-    to a single spurious instance-level false positive
-  - Domain shift in input acquisition (different scanner, staining protocol, institution) degrades performance,
-    particularly in specificity
+  - Bag-level labels are systematically wrong (e.g., relevant content absent from
+    the scanned instance), violating the MIL assumption and producing irreducible
+    false negatives
+  - Dataset is too small or too curated to capture biological and technical variability,
+    causing poor generalization despite high in-distribution performance
+  - Max-pooling aggregation is used instead of learned aggregation, making the bag-level
+    prediction fragile to a single spurious instance-level false positive
+  - Domain shift in input acquisition (different scanner, staining protocol, institution)
+    degrades performance, particularly in specificity
 sources:
 - id: PMC-7418463
-  title: Clinical-grade computational pathology using weakly supervised deep learning on whole slide images
+  title: Clinical-grade computational pathology using weakly supervised deep learning
+    on whole slide images
   url: https://doi.org/10.1038/s41591-019-0508-1
 solves:
 - P-clinical-grade-computational-pathology-using-weakly-supe
@@ -192,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

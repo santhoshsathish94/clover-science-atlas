@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-1260029
 kind: solved_problem
-title: 'Principles for characterizing the potential human health effects from exposure to nanomaterials:
-  elements of a screening strategy'
+title: 'Principles for characterizing the potential human health effects from exposure
+  to nanomaterials: elements of a screening strategy'
 year: 2005
 streams:
 - materials
@@ -13,159 +13,179 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e3623627548121a0a162e284a869143e6ad3b6e96dcbbb62c86a171e2c650982
-one_sentence_insight: Nanomaterials exhibit biological activity driven by nanostructure-dependent properties
-  that bulk chemistry alone cannot predict, requiring a characterization-first screening strategy.
-the_trick: Anchor every toxicity test to a rigorous, context-dependent physicochemical characterization—measuring
-  particle size, shape, crystal structure, surface area, surface chemistry, surface charge, porosity,
-  and agglomeration state—so that observed biological effects trace back to specific nanostructure-dependent
-  properties rather than bulk chemistry alone. Organize characterization into four contexts (post-administration,
-  at-administration, as-produced, and exposure-study) to capture how the material transforms in biological
-  environments.
-counterfactual: Without the characterization-first framework, regulators would screen hundreds of chemically
-  diverse nanomaterials using bulk-material protocols that miss nanostructure-driven toxicity entirely,
-  as demonstrated when traditionally inert bulk gold elicits a biological response at the nanoscale. Inconsistent
-  results across studies using different methods would remain irreconcilable without standardized physicochemical
-  anchors.
+one_sentence_insight: Nanomaterials exhibit biological activity driven by nanostructure-dependent
+  properties that bulk chemistry alone cannot predict, requiring a characterization-first
+  screening strategy.
+the_trick: Anchor every toxicity test to a rigorous, context-dependent physicochemical
+  characterization—measuring particle size, shape, crystal structure, surface area,
+  surface chemistry, surface charge, porosity, and agglomeration state—so that observed
+  biological effects trace back to specific nanostructure-dependent properties rather
+  than bulk chemistry alone. Organize characterization into four contexts (post-administration,
+  at-administration, as-produced, and exposure-study) to capture how the material
+  transforms in biological environments.
+counterfactual: Without the characterization-first framework, regulators would screen
+  hundreds of chemically diverse nanomaterials using bulk-material protocols that
+  miss nanostructure-driven toxicity entirely, as demonstrated when traditionally
+  inert bulk gold elicits a biological response at the nanoscale. Inconsistent results
+  across studies using different methods would remain irreconcilable without standardized
+  physicochemical anchors.
 enabling_conditions:
-- Physicochemical parameters (size, shape, crystal structure, surface area, surface chemistry, surface
-  charge, porosity, agglomeration state) are measurable with available instrumentation
-- Biological activity of particles scales inversely with particle size due to increased specific surface
-  area per unit mass
-- Oxidative stress serves as a common mechanistic endpoint across diverse nanomaterial species including
-  fullerenes, quantum dots, and carbon nanotubes
-- Multiple exposure routes (oral, dermal, inhalation, injection) can be systematically addressed through
-  tiered in vitro and in vivo assay batteries
-- Context-dependent characterization (post-administration vs. as-produced) captures material transformations
-  in biological environments
+- Physicochemical parameters (size, shape, crystal structure, surface area, surface
+  chemistry, surface charge, porosity, agglomeration state) are measurable with available
+  instrumentation
+- Biological activity of particles scales inversely with particle size due to increased
+  specific surface area per unit mass
+- Oxidative stress serves as a common mechanistic endpoint across diverse nanomaterial
+  species including fullerenes, quantum dots, and carbon nanotubes
+- Multiple exposure routes (oral, dermal, inhalation, injection) can be systematically
+  addressed through tiered in vitro and in vivo assay batteries
+- Context-dependent characterization (post-administration vs. as-produced) captures
+  material transformations in biological environments
 problem_structure:
-  objects: Engineered nanomaterials characterized by a multidimensional physicochemical parameter space
-    (size, shape, crystal structure, surface area, surface chemistry, surface charge, porosity, agglomeration
-    state) that goes beyond bulk chemical composition.
-  unknown: The mapping from nanostructure-dependent physicochemical properties to biological hazard outcomes
-    across multiple exposure routes and target organs.
-  constraints: Biological activity depends on nanostructure-specific properties not captured by mass and
-    composition alone; specific surface area scales as 1/radius; material properties change in biological
-    environments (aggregation, biomolecule adsorption, surface chemistry modification); quantitative toxicity
-    data remain sparse for most nanomaterial classes.
+  objects: Engineered nanomaterials characterized by a multidimensional physicochemical
+    parameter space (size, shape, crystal structure, surface area, surface chemistry,
+    surface charge, porosity, agglomeration state) that goes beyond bulk chemical
+    composition.
+  unknown: The mapping from nanostructure-dependent physicochemical properties to
+    biological hazard outcomes across multiple exposure routes and target organs.
+  constraints: Biological activity depends on nanostructure-specific properties not
+    captured by mass and composition alone; specific surface area scales as 1/radius;
+    material properties change in biological environments (aggregation, biomolecule
+    adsorption, surface chemistry modification); quantitative toxicity data remain
+    sparse for most nanomaterial classes.
   objective: A standardized, tiered screening strategy that reliably identifies nanostructure-dependent
-    toxicity by ensuring every biological observation is grounded in comprehensive physicochemical characterization
-    of the tested material.
-  regime: Early-stage hazard identification for a rapidly proliferating class of materials spanning fullerenes,
-    carbon nanotubes, metal/metal oxide nanoparticles, polymer nanoparticles, and quantum dots, with data
-    concentrated on a few well-studied types.
-  invariants: Specific surface area scales inversely with particle radius (SSA ∝ 1/r); oxidative stress
-    is a common mechanism across diverse nanomaterial species; particle number per unit mass scales as
-    1/r³ for spherical particles of fixed density.
+    toxicity by ensuring every biological observation is grounded in comprehensive
+    physicochemical characterization of the tested material.
+  regime: Early-stage hazard identification for a rapidly proliferating class of materials
+    spanning fullerenes, carbon nanotubes, metal/metal oxide nanoparticles, polymer
+    nanoparticles, and quantum dots, with data concentrated on a few well-studied
+    types.
+  invariants: Specific surface area scales inversely with particle radius (SSA ∝ 1/r);
+    oxidative stress is a common mechanism across diverse nanomaterial species; particle
+    number per unit mass scales as 1/r³ for spherical particles of fixed density.
 failed_attempts:
-- approach: Bulk-chemical toxicity screening based on mass and chemical composition alone
+- approach: Bulk-chemical toxicity screening based on mass and chemical composition
+    alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Traditional toxicity screening was designed for bulk chemicals characterized by mass
-    and chemical composition alone, but nanomaterials' biological activity depends on physicochemical
-    parameters—particle size, shape, crystal structure, surface area, surface chemistry, surface charge,
-    porosity, and agglomeration state—not routinely considered in such studies, making nanostructure-driven
-    effects unidentifiable from bulk-composition data.
+  why_it_failed: Traditional toxicity screening was designed for bulk chemicals characterized
+    by mass and chemical composition alone, but nanomaterials' biological activity
+    depends on physicochemical parameters—particle size, shape, crystal structure,
+    surface area, surface chemistry, surface charge, porosity, and agglomeration state—not
+    routinely considered in such studies, making nanostructure-driven effects unidentifiable
+    from bulk-composition data.
   span: s:003
 - approach: Respirable-fiber analogy for hazard classification
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The closest analogy—respirable fibers—showed that materials not fully characterized by
-    mass and composition alone could be hazardous, but the diversity and complexity of nanomaterials demanded
-    a far more sophisticated level of characterization than fiber-based frameworks provided.
+  why_it_failed: The closest analogy—respirable fibers—showed that materials not fully
+    characterized by mass and composition alone could be hazardous, but the diversity
+    and complexity of nanomaterials demanded a far more sophisticated level of characterization
+    than fiber-based frameworks provided.
   span: s:038
 - approach: Ultrafine particulate matter epidemiological studies from combustion sources
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Existing research on ultrafine particulate matter from combustion sources showed links
-    between morbidity, mortality, and particulate exposure, but results were inconsistent across studies,
-    and the range of approaches and methods used to reach conclusions about nanomaterial effects led to
-    different results, indicating that unstandardized methods confound causal attribution.
+  why_it_failed: Existing research on ultrafine particulate matter from combustion
+    sources showed links between morbidity, mortality, and particulate exposure, but
+    results were inconsistent across studies, and the range of approaches and methods
+    used to reach conclusions about nanomaterial effects led to different results,
+    indicating that unstandardized methods confound causal attribution.
   span: s:021
 - approach: Cell-culture and tissue analysis using bulk-material mechanistic frameworks
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Animal studies routinely showed pulmonary inflammation, oxidative stress, and distal
-    organ involvement, but cell-culture and tissue analyses pointed to complex mechanisms—oxidative stress,
-    inflammatory cytokine production, apoptosis, and gene expression changes—that bulk-material frameworks
-    could not systematically capture or reconcile across diverse nanomaterial types.
+  why_it_failed: Animal studies routinely showed pulmonary inflammation, oxidative
+    stress, and distal organ involvement, but cell-culture and tissue analyses pointed
+    to complex mechanisms—oxidative stress, inflammatory cytokine production, apoptosis,
+    and gene expression changes—that bulk-material frameworks could not systematically
+    capture or reconcile across diverse nanomaterial types.
   span: s:022
 operator_interface:
   requires:
-  - A heterogeneous material population whose emergent properties are non-additive functions of constituent
-    bulk properties
-  - A multi-dimensional parameter space capturing at least size, shape, surface chemistry, and agglomeration
-    state per material instance
-  - A tiered testing budget allowing escalation from low-cost to high-cost assays based on initial screening
-    results
+  - A heterogeneous material population whose emergent properties are non-additive
+    functions of constituent bulk properties
+  - A multi-dimensional parameter space capturing at least size, shape, surface chemistry,
+    and agglomeration state per material instance
+  - A tiered testing budget allowing escalation from low-cost to high-cost assays
+    based on initial screening results
   produces:
   - A context-anchored characterization-to-effect mapping traceable to specific nanostructure-dependent
     parameters rather than bulk composition alone
-  - A tiered evidence hierarchy distinguishing portal-of-entry from systemic endpoints with escalation
-    criteria
+  - A tiered evidence hierarchy distinguishing portal-of-entry from systemic endpoints
+    with escalation criteria
   conflicts_with:
-  - Testing protocols that fix characterization parameters a priori without adapting to observed biological
-    responses
-  - Material populations where nanostructure-dependent properties are negligible and bulk composition
-    fully determines behavior
+  - Testing protocols that fix characterization parameters a priori without adapting
+    to observed biological responses
+  - Material populations where nanostructure-dependent properties are negligible and
+    bulk composition fully determines behavior
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a heterogeneous material population into a multi-dimensional physicochemical
-    parameter space, characterize each instance across all significant dimensions in context-dependent
-    stages, and apply a tiered escalation protocol that maps observed effects back to specific parameter
-    dimensions rather than bulk composition.
+  abstract_form: 'Decompose a heterogeneous material population into a multi-dimensional
+    physicochemical parameter space, characterize each instance across all significant
+    dimensions in context-dependent stages, and apply a tiered escalation protocol
+    that maps observed effects back to specific parameter dimensions rather than bulk
+    composition.
 
     '
-  before_state: 'A heterogeneous population of entities whose behavior depends on multiple interacting
-    structural parameters, but where only bulk aggregate properties (mass, composition) are routinely
-    measured, and where existing single-scale screening protocols assume bulk properties fully determine
-    outcomes.
+  before_state: 'A heterogeneous population of entities whose behavior depends on
+    multiple interacting structural parameters, but where only bulk aggregate properties
+    (mass, composition) are routinely measured, and where existing single-scale screening
+    protocols assume bulk properties fully determine outcomes.
 
     '
-  obstacle: 'The emergent behavior of individual entities is a non-additive, nonlinear function of multiple
-    structural parameters (size, shape, surface state, agglomeration), so no single bulk aggregate metric
-    can predict outcomes; moreover, the parameter space is too large for exhaustive single-tier testing,
-    and results are inconsistent across studies using non-standardized characterization.
+  obstacle: 'The emergent behavior of individual entities is a non-additive, nonlinear
+    function of multiple structural parameters (size, shape, surface state, agglomeration),
+    so no single bulk aggregate metric can predict outcomes; moreover, the parameter
+    space is too large for exhaustive single-tier testing, and results are inconsistent
+    across studies using non-standardized characterization.
 
     '
-  transformation: '(1) Enumerate the full set of structurally significant parameters per entity, (2) characterize
-    each entity across all parameters in multiple contextual stages (as-supplied, at-administration, post-exposure),
-    (3) partition testing into a low-cost first tier targeting portal-of-entry and mechanistic endpoints,
-    and (4) escalate to a higher-cost second tier (translocation, toxicokinetics, biopersistence, developmental
-    endpoints) only when first-tier signals warrant it, thereby decomposing an intractable heterogeneous
-    screening problem into a tractable multi-scale, multi-tier hierarchy.
+  transformation: '(1) Enumerate the full set of structurally significant parameters
+    per entity, (2) characterize each entity across all parameters in multiple contextual
+    stages (as-supplied, at-administration, post-exposure), (3) partition testing
+    into a low-cost first tier targeting portal-of-entry and mechanistic endpoints,
+    and (4) escalate to a higher-cost second tier (translocation, toxicokinetics,
+    biopersistence, developmental endpoints) only when first-tier signals warrant
+    it, thereby decomposing an intractable heterogeneous screening problem into a
+    tractable multi-scale, multi-tier hierarchy.
 
     '
-  invariant_exploited: 'Specific surface area scales inversely with characteristic length (SSA ∝ 1/r for
-    fixed density), so reducing a single structural dimension by a factor k amplifies the interaction-relevant
-    surface by factor k; this monotone scaling law provides a predictable axis along which to stratify
-    and prioritize characterization effort.
+  invariant_exploited: 'Specific surface area scales inversely with characteristic
+    length (SSA ∝ 1/r for fixed density), so reducing a single structural dimension
+    by a factor k amplifies the interaction-relevant surface by factor k; this monotone
+    scaling law provides a predictable axis along which to stratify and prioritize
+    characterization effort.
 
     '
-  cost_paid: 'Comprehensive multi-parameter characterization is expensive and methodologically immature;
-    post-administration characterization—the highest-quality context—is often infeasible, forcing reliance
-    on lower-fidelity proxies; the tiered protocol requires pre-specifying escalation criteria, which
-    may miss unexpected endpoints not captured in the first tier.
+  cost_paid: 'Comprehensive multi-parameter characterization is expensive and methodologically
+    immature; post-administration characterization—the highest-quality context—is
+    often infeasible, forcing reliance on lower-fidelity proxies; the tiered protocol
+    requires pre-specifying escalation criteria, which may miss unexpected endpoints
+    not captured in the first tier.
 
     '
   preconditions:
   - The material population must exhibit at least one structural dimension where nanostructure-dependent
     properties diverge measurably from bulk properties
-  - A sufficiently rich characterization toolkit must exist to measure all identified significant parameters
-  - Testing endpoints must be selectable at multiple biological-organization levels (cellular, tissue,
-    organ, organism) to support tiered escalation
+  - A sufficiently rich characterization toolkit must exist to measure all identified
+    significant parameters
+  - Testing endpoints must be selectable at multiple biological-organization levels
+    (cellular, tissue, organ, organism) to support tiered escalation
   failure_modes:
-  - When the number of structurally significant parameters exceeds what any single characterization campaign
-    can measure, the parameter space remains underdetermined and effect attribution becomes ambiguous
-  - When entities undergo rapid post-administration transformation (aggregation, dissolution, biomolecule
-    adsorption), the as-supplied characterization becomes decoupled from the biologically active form,
-    breaking the parameter-to-effect mapping
-  - When the material population is too chemically diverse for any single tiered protocol to cover, the
-    strategy degenerates into a collection of material-specific sub-protocols, losing the unifying screening
-    framework
+  - When the number of structurally significant parameters exceeds what any single
+    characterization campaign can measure, the parameter space remains underdetermined
+    and effect attribution becomes ambiguous
+  - When entities undergo rapid post-administration transformation (aggregation, dissolution,
+    biomolecule adsorption), the as-supplied characterization becomes decoupled from
+    the biologically active form, breaking the parameter-to-effect mapping
+  - When the material population is too chemically diverse for any single tiered protocol
+    to cover, the strategy degenerates into a collection of material-specific sub-protocols,
+    losing the unifying screening framework
 sources:
 - id: PMC-1260029
-  title: 'Principles for characterizing the potential human health effects from exposure to nanomaterials:
-    elements of a screening strategy'
+  title: 'Principles for characterizing the potential human health effects from exposure
+    to nanomaterials: elements of a screening strategy'
   url: https://doi.org/10.1186/1743-8977-2-8
 solves:
 - P-principles-for-characterizing-the-potential-human-health
@@ -209,6 +229,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

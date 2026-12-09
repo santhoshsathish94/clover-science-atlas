@@ -12,131 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: abec7983cfc814b682efafb7a9b58e35f7ff0116347c6fa953e5d0022f24d4c3
-one_sentence_insight: Perineuronal nets wrapping inhibitory neurons in the medial entorhinal cortex are
-  essential for stabilizing grid cell spatial maps against novel-environment disruption.
-the_trick: Researchers locally injected Chondroitinase ABC into the medial entorhinal cortex of adult
-  rats to enzymatically digest perineuronal nets around parvalbumin-positive interneurons, reinstating
-  juvenile-like plasticity. This selectively weakened inhibitory synaptic contacts, allowing them to observe
-  how grid cell spatiotemporal relationships degrade when the stabilizing extracellular matrix is removed,
-  revealing that PNNs are not mere developmental byproducts but active maintenance structures.
-counterfactual: Without PNN degradation, the grid cell network remains locked in its mature configuration
-  and cannot reveal whether the nets are necessary for stability or merely co-occur with maturation. The
-  destabilization of stored spatial memories during novel-environment encoding would go undetected.
+one_sentence_insight: Perineuronal nets wrapping inhibitory neurons in the medial
+  entorhinal cortex are essential for stabilizing grid cell spatial maps against novel-environment
+  disruption.
+the_trick: Researchers locally injected Chondroitinase ABC into the medial entorhinal
+  cortex of adult rats to enzymatically digest perineuronal nets around parvalbumin-positive
+  interneurons, reinstating juvenile-like plasticity. This selectively weakened inhibitory
+  synaptic contacts, allowing them to observe how grid cell spatiotemporal relationships
+  degrade when the stabilizing extracellular matrix is removed, revealing that PNNs
+  are not mere developmental byproducts but active maintenance structures.
+counterfactual: Without PNN degradation, the grid cell network remains locked in its
+  mature configuration and cannot reveal whether the nets are necessary for stability
+  or merely co-occur with maturation. The destabilization of stored spatial memories
+  during novel-environment encoding would go undetected.
 enabling_conditions:
-- Localized enzymatic delivery (chABC injection) confined to the medial entorhinal cortex to avoid global
-  effects
-- Histological verification of PNN degradation via WFA staining reduction and 3B3 stub presence
-- Quantification of inhibitory synaptic loss through VGAT-expressing puncta counts on PV+ cells
-- Paired familiar and novel environment recording sessions to probe both maintenance and encoding stability
-- Continuous attractor network simulation to mechanistically link reduced E→I coupling to specificity
-  loss
+- Localized enzymatic delivery (chABC injection) confined to the medial entorhinal
+  cortex to avoid global effects
+- Histological verification of PNN degradation via WFA staining reduction and 3B3
+  stub presence
+- Quantification of inhibitory synaptic loss through VGAT-expressing puncta counts
+  on PV+ cells
+- Paired familiar and novel environment recording sessions to probe both maintenance
+  and encoding stability
+- Continuous attractor network simulation to mechanistically link reduced E→I coupling
+  to specificity loss
 problem_structure:
-  objects: Grid cell firing patterns in the medial entorhinal cortex, perineuronal nets (extracellular
-    matrix aggregates) enwrapping PV+ inhibitory interneurons, excitatory-to-inhibitory synaptic coupling
-    weights, and continuous attractor network dynamics governing spatial map formation.
-  unknown: Whether PNNs are a necessary stabilizing element for maintaining grid cell spatiotemporal relationships
-    during novel environment encoding, and how their removal alters the balance of excitation and inhibition
-    in the network.
-  constraints: Grid cell modules must maintain hexagonal periodicity and fixed inter-module relationships;
-    PNNs are developmentally timed to coincide with grid cell maturation; local perturbations of individual
-    cell types alter spike rates but not field locations, implying a network-level stabilizing mechanism.
-  objective: Determine whether PNN degradation destabilizes grid cell spatial representations, corrupts
-    spatiotemporal relationships within modules, and impairs the ability to encode novel environments
-    without destroying familiar-environment maps entirely.
-  regime: Adult rodent medial entorhinal cortex with mature PNN expression; novel-environment encoding
-    challenges on top of established familiar-environment representations; continuous attractor model
-    regime with reduced excitatory-to-inhibitory synaptic gain.
-  invariants: Gridness scores in familiar environments are not significantly reduced by PNN removal, indicating
-    the basic hexagonal pattern persists; the spatial periodicity and module structure of grid cells are
-    maintained at the gross level even when fine-scale specificity degrades.
+  objects: Grid cell firing patterns in the medial entorhinal cortex, perineuronal
+    nets (extracellular matrix aggregates) enwrapping PV+ inhibitory interneurons,
+    excitatory-to-inhibitory synaptic coupling weights, and continuous attractor network
+    dynamics governing spatial map formation.
+  unknown: Whether PNNs are a necessary stabilizing element for maintaining grid cell
+    spatiotemporal relationships during novel environment encoding, and how their
+    removal alters the balance of excitation and inhibition in the network.
+  constraints: Grid cell modules must maintain hexagonal periodicity and fixed inter-module
+    relationships; PNNs are developmentally timed to coincide with grid cell maturation;
+    local perturbations of individual cell types alter spike rates but not field locations,
+    implying a network-level stabilizing mechanism.
+  objective: Determine whether PNN degradation destabilizes grid cell spatial representations,
+    corrupts spatiotemporal relationships within modules, and impairs the ability
+    to encode novel environments without destroying familiar-environment maps entirely.
+  regime: Adult rodent medial entorhinal cortex with mature PNN expression; novel-environment
+    encoding challenges on top of established familiar-environment representations;
+    continuous attractor model regime with reduced excitatory-to-inhibitory synaptic
+    gain.
+  invariants: Gridness scores in familiar environments are not significantly reduced
+    by PNN removal, indicating the basic hexagonal pattern persists; the spatial periodicity
+    and module structure of grid cells are maintained at the gross level even when
+    fine-scale specificity degrades.
 failed_attempts:
-- approach: Local perturbations of different cell types (e.g., silencing specific interneuron subtypes)
-    to probe grid cell stability
+- approach: Local perturbations of different cell types (e.g., silencing specific
+    interneuron subtypes) to probe grid cell stability
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Local perturbations of different cell types changed spike rates and caused out-of-field
-    spikes but left grid field locations unaltered, suggesting the network was robust to cell-type-specific
-    manipulation and masking the network-level stabilizing role of PNNs.
+  why_it_failed: Local perturbations of different cell types changed spike rates and
+    caused out-of-field spikes but left grid field locations unaltered, suggesting
+    the network was robust to cell-type-specific manipulation and masking the network-level
+    stabilizing role of PNNs.
   span: s:005
-- approach: Observational correlation between PNN maturation timeline and grid cell development to infer
-    functional necessity
+- approach: Observational correlation between PNN maturation timeline and grid cell
+    development to infer functional necessity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The coincidence of PNN maturation with grid cell development could not distinguish whether
-    PNNs were necessary for stability or merely a byproduct of neural maturation, leaving their functional
-    role elusive without direct experimental disruption.
+  why_it_failed: The coincidence of PNN maturation with grid cell development could
+    not distinguish whether PNNs were necessary for stability or merely a byproduct
+    of neural maturation, leaving their functional role elusive without direct experimental
+    disruption.
   span: s:007
 operator_interface:
   requires:
-  - A mature network whose stability depends on a specific extracellular-matrix-mediated synaptic constraint
-  - A selective enzymatic agent that degrades only the target matrix component without disrupting cell
-    bodies or non-target synapses
-  - A measurable functional readout sensitive to the signal-to-noise ratio of network activity patterns
+  - A mature network whose stability depends on a specific extracellular-matrix-mediated
+    synaptic constraint
+  - A selective enzymatic agent that degrades only the target matrix component without
+    disrupting cell bodies or non-target synapses
+  - A measurable functional readout sensitive to the signal-to-noise ratio of network
+    activity patterns
   - A baseline characterization of network stability under undegraded conditions
   produces:
   - Quantified loss of pattern specificity (peak-to-mean activity ratio) in the network
-  - Demonstrated inability of the network to stabilize representations under novel input conditions
+  - Demonstrated inability of the network to stabilize representations under novel
+    input conditions
   - Evidence of downstream destabilization propagating through connected network stages
   conflicts_with:
-  - Conditions where network stability is maintained by mechanisms independent of the targeted matrix
-    component
-  - Cases where enzymatic degradation causes non-selective synaptic loss that destroys rather than merely
-    destabilizes the pattern
+  - Conditions where network stability is maintained by mechanisms independent of
+    the targeted matrix component
+  - Cases where enzymatic degradation causes non-selective synaptic loss that destroys
+    rather than merely destabilizes the pattern
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively degrade a specific extracellular structural component that constrains synaptic
-    gain in a subset of network nodes, thereby testing whether that component is necessary for maintaining
-    stable spatiotemporal patterns under novel input conditions.
+  abstract_form: 'Selectively degrade a specific extracellular structural component
+    that constrains synaptic gain in a subset of network nodes, thereby testing whether
+    that component is necessary for maintaining stable spatiotemporal patterns under
+    novel input conditions.
 
     '
-  before_state: 'A mature network with stable, high-specificity activity patterns maintained by a structural
-    extracellular component that condenses around inhibitory nodes, preserving synaptic integrity and
-    limiting excess plasticity.
+  before_state: 'A mature network with stable, high-specificity activity patterns
+    maintained by a structural extracellular component that condenses around inhibitory
+    nodes, preserving synaptic integrity and limiting excess plasticity.
 
     '
-  obstacle: 'The network''s stability mechanism is opaque: local perturbations of individual node types
-    alter output magnitude but not pattern geometry, suggesting a distributed structural constraint rather
-    than a single-node dependency. The functional role of the extracellular matrix in maintaining network-level
-    stability during novel input encoding remains unverified.
+  obstacle: 'The network''s stability mechanism is opaque: local perturbations of
+    individual node types alter output magnitude but not pattern geometry, suggesting
+    a distributed structural constraint rather than a single-node dependency. The
+    functional role of the extracellular matrix in maintaining network-level stability
+    during novel input encoding remains unverified.
 
     '
-  transformation: 'Apply a substrate-selective enzymatic agent that degrades only the target extracellular
-    matrix component around a specific inhibitory node population, reducing inhibitory synaptic contact
-    density and effectively scaling down the inhibitory coupling weight in the network''s dynamical equations,
-    then measure pattern specificity and stability under both familiar and novel input conditions.
+  transformation: 'Apply a substrate-selective enzymatic agent that degrades only
+    the target extracellular matrix component around a specific inhibitory node population,
+    reducing inhibitory synaptic contact density and effectively scaling down the
+    inhibitory coupling weight in the network''s dynamical equations, then measure
+    pattern specificity and stability under both familiar and novel input conditions.
 
     '
-  invariant_exploited: 'The continuous attractor structure of the network: pattern specificity (signal-to-noise
-    ratio of activity bumps) is a monotone function of the excitatory-to-inhibitory synaptic coupling
-    gain, so selectively reducing inhibitory gain necessarily degrades specificity without destroying
-    the underlying connectivity topology.
+  invariant_exploited: 'The continuous attractor structure of the network: pattern
+    specificity (signal-to-noise ratio of activity bumps) is a monotone function of
+    the excitatory-to-inhibitory synaptic coupling gain, so selectively reducing inhibitory
+    gain necessarily degrades specificity without destroying the underlying connectivity
+    topology.
 
     '
-  cost_paid: 'Loss of the structural constraint is irreversible within the experimental window; the network
-    reverts to a juvenile-like plasticity state, sacrificing long-term stability for flexibility. Downstream
-    network stages that depend on the perturbed stage inherit the destabilization, compounding the loss
-    of pattern fidelity.
+  cost_paid: 'Loss of the structural constraint is irreversible within the experimental
+    window; the network reverts to a juvenile-like plasticity state, sacrificing long-term
+    stability for flexibility. Downstream network stages that depend on the perturbed
+    stage inherit the destabilization, compounding the loss of pattern fidelity.
 
     '
   preconditions:
-  - The target structural component must be selectively degradable by a known enzymatic agent without
-    damaging non-target cell types or synapses
-  - The network must exhibit stable baseline patterns whose specificity can be quantified before and after
-    perturbation
-  - The inhibitory node population must be identifiable and spatially co-localized with the target extracellular
-    component
-  - A novel input condition must be available to challenge network stability beyond baseline robustness
+  - The target structural component must be selectively degradable by a known enzymatic
+    agent without damaging non-target cell types or synapses
+  - The network must exhibit stable baseline patterns whose specificity can be quantified
+    before and after perturbation
+  - The inhibitory node population must be identifiable and spatially co-localized
+    with the target extracellular component
+  - A novel input condition must be available to challenge network stability beyond
+    baseline robustness
   failure_modes:
-  - If the network's stability is redundantly maintained by alternative mechanisms (e.g., intrinsic membrane
-    properties or other matrix components), degradation of the single target component produces no measurable
-    destabilization
-  - If enzymatic diffusion is non-selective and damages non-target synapses, the perturbation conflates
-    the specific matrix role with general synaptic loss, destroying rather than merely destabilizing the
-    pattern
-  - If the novel input challenge is too similar to the familiar condition, the network may stabilize despite
-    reduced inhibitory gain, masking the perturbation effect
-  - If the perturbation alters oscillatory dynamics (e.g., frequency or power shifts) that independently
-    degrade the readout, the specificity loss cannot be attributed solely to reduced synaptic gain
+  - If the network's stability is redundantly maintained by alternative mechanisms
+    (e.g., intrinsic membrane properties or other matrix components), degradation
+    of the single target component produces no measurable destabilization
+  - If enzymatic diffusion is non-selective and damages non-target synapses, the perturbation
+    conflates the specific matrix role with general synaptic loss, destroying rather
+    than merely destabilizing the pattern
+  - If the novel input challenge is too similar to the familiar condition, the network
+    may stabilize despite reduced inhibitory gain, masking the perturbation effect
+  - If the perturbation alters oscillatory dynamics (e.g., frequency or power shifts)
+    that independently degrade the readout, the specificity loss cannot be attributed
+    solely to reduced synaptic gain
 sources:
 - id: PMC-7801665
   title: Perineuronal nets stabilize the grid cell network
@@ -181,6 +202,7 @@ provenance:
     exec_on: eng-18
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

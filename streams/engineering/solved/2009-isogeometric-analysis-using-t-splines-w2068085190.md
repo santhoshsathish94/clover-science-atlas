@@ -12,127 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 4271cbc0053f152b384457f2f80140d510d971f83252a190118160a2f4d21001
-one_sentence_insight: T-splines replace NURBS' global tensor-product knot grid with per-control-point
-  local knot vectors, enabling local refinement while preserving exact CAD geometry for simulation.
-the_trick: Each control point (anchor) in a T-mesh carries its own local knot vector, constructed by marching
-  outward from the anchor and recording the first (p+1)/2 orthogonal edges encountered in each parametric
-  direction. Because each blending function depends only on its own local knot vector via the Cox–de Boor
-  recursion, adding or removing anchors in one region does not alter basis functions elsewhere, achieving
-  truly local refinement without global knot propagation.
-counterfactual: Without local knot vectors, any knot insertion in a NURBS patch propagates across the
-  entire tensor-product grid, making it impossible to refine locally around geometric features or stress
-  concentrations without wastefully subdividing the whole domain. This forces either excessive global
-  mesh density or inability to represent detailed shapes at all.
+one_sentence_insight: T-splines replace NURBS' global tensor-product knot grid with
+  per-control-point local knot vectors, enabling local refinement while preserving
+  exact CAD geometry for simulation.
+the_trick: Each control point (anchor) in a T-mesh carries its own local knot vector,
+  constructed by marching outward from the anchor and recording the first (p+1)/2
+  orthogonal edges encountered in each parametric direction. Because each blending
+  function depends only on its own local knot vector via the Cox–de Boor recursion,
+  adding or removing anchors in one region does not alter basis functions elsewhere,
+  achieving truly local refinement without global knot propagation.
+counterfactual: Without local knot vectors, any knot insertion in a NURBS patch propagates
+  across the entire tensor-product grid, making it impossible to refine locally around
+  geometric features or stress concentrations without wastefully subdividing the whole
+  domain. This forces either excessive global mesh density or inability to represent
+  detailed shapes at all.
 enabling_conditions:
-- T-mesh must be a valid tiling of rectangular cells where every face has a positive integer value
-- Polynomial degree p must be chosen and anchors placed at vertices (odd p) or cell centers (even p)
-- Local knot vectors must be constructible by marching outward and finding at least (p+1)/2 orthogonal
-  edges per direction
-- Rational weights must be nonnegative to guarantee partition of unity and convex hull property
+- T-mesh must be a valid tiling of rectangular cells where every face has a positive
+  integer value
+- Polynomial degree p must be chosen and anchors placed at vertices (odd p) or cell
+  centers (even p)
+- Local knot vectors must be constructible by marching outward and finding at least
+  (p+1)/2 orthogonal edges per direction
+- Rational weights must be nonnegative to guarantee partition of unity and convex
+  hull property
 problem_structure:
-  objects: T-mesh (tiling of rectangular cells with integer-valued faces), anchor points at vertices or
-    cell centers, local knot vectors per anchor, B-spline blending functions built via Cox–de Boor recursion,
-    rational T-spline basis functions with nonnegative weights.
-  unknown: A set of blending (basis) functions that are locally supported, form a partition of unity,
-    achieve prescribed inter-element continuity, and exactly represent the CAD geometry at every refinement
-    level.
-  constraints: Each basis function must depend only on its own local knot vector (locality). Continuity
-    is determined locally by knot multiplicity (C^{p-k} for multiplicity k). The T-mesh must remain a
-    valid rectangular tiling. Partition of unity must hold globally via rational weights.
-  objective: Construct a spline basis that supports local refinement and coarsening without global knot
-    propagation, while maintaining exact CAD geometry representation and standard spline properties (nonnegativity,
-    compact support, partition of unity, convex hull).
-  regime: Two- and three-dimensional parametric domains with arbitrary polynomial degree; applies to structured
-    and locally refined meshes over planar and volumetric CAD geometries.
-  invariants: Partition of unity (sum of rational basis functions equals one everywhere). Convex hull
-    property. Nonnegativity of all blending functions. Exact geometry reproduction when the T-mesh is
-    a full tensor-product grid (equivalence to NURBS).
+  objects: T-mesh (tiling of rectangular cells with integer-valued faces), anchor
+    points at vertices or cell centers, local knot vectors per anchor, B-spline blending
+    functions built via Cox–de Boor recursion, rational T-spline basis functions with
+    nonnegative weights.
+  unknown: A set of blending (basis) functions that are locally supported, form a
+    partition of unity, achieve prescribed inter-element continuity, and exactly represent
+    the CAD geometry at every refinement level.
+  constraints: Each basis function must depend only on its own local knot vector (locality).
+    Continuity is determined locally by knot multiplicity (C^{p-k} for multiplicity
+    k). The T-mesh must remain a valid rectangular tiling. Partition of unity must
+    hold globally via rational weights.
+  objective: Construct a spline basis that supports local refinement and coarsening
+    without global knot propagation, while maintaining exact CAD geometry representation
+    and standard spline properties (nonnegativity, compact support, partition of unity,
+    convex hull).
+  regime: Two- and three-dimensional parametric domains with arbitrary polynomial
+    degree; applies to structured and locally refined meshes over planar and volumetric
+    CAD geometries.
+  invariants: Partition of unity (sum of rational basis functions equals one everywhere).
+    Convex hull property. Nonnegativity of all blending functions. Exact geometry
+    reproduction when the T-mesh is a full tensor-product grid (equivalence to NURBS).
 failed_attempts:
 - approach: Standard NURBS with global tensor-product knot vectors
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: NURBS' tensor-product structure means every knot insertion propagates across the entire
-    patch, making local refinement impossible and representing detailed local features extremely inefficient.
+  why_it_failed: NURBS' tensor-product structure means every knot insertion propagates
+    across the entire patch, making local refinement impossible and representing detailed
+    local features extremely inefficient.
   span: s:006
 - approach: Trimmed NURBS with gap-healing software
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Gaps and overlaps at trimmed NURBS surface intersections cannot be avoided, and existing
-    healing software only reduces gap size without eliminating the topological discontinuity, a problem
-    estimated to cost the US automotive industry over $1 billion annually.
+  why_it_failed: Gaps and overlaps at trimmed NURBS surface intersections cannot be
+    avoided, and existing healing software only reduces gap size without eliminating
+    the topological discontinuity, a problem estimated to cost the US automotive industry
+    over $1 billion annually.
   span: s:007
 - approach: Traditional finite element analysis with meshes disconnected from CAD
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: FEA meshes are disconnected from exact CAD geometry, creating a design-to-analysis bottleneck
-    where accurate geometry and mesh adaptivity are essential but automatic, differentiable CAD-to-mesh
-    mapping simply does not exist.
+  why_it_failed: FEA meshes are disconnected from exact CAD geometry, creating a design-to-analysis
+    bottleneck where accurate geometry and mesh adaptivity are essential but automatic,
+    differentiable CAD-to-mesh mapping simply does not exist.
   span: s:003
 operator_interface:
   requires:
-  - A rectangular-cell tiling (T-mesh) in index space with positive integer face values and knot values
-    assigned to each face
-  - A chosen polynomial degree p and anchor placement rule (vertex for odd p, cell-center for even p)
+  - A rectangular-cell tiling (T-mesh) in index space with positive integer face values
+    and knot values assigned to each face
+  - A chosen polynomial degree p and anchor placement rule (vertex for odd p, cell-center
+    for even p)
   - Nonnegative rational weights for each anchor to form partition-of-unity basis
   produces:
-  - A set of blending functions with compact support, nonnegativity, and partition of unity, each determined
-    by a local knot vector independent of all others
+  - A set of blending functions with compact support, nonnegativity, and partition
+    of unity, each determined by a local knot vector independent of all others
   - Local refinement and coarsening capability without global knot propagation
-  - Exact representation of the original geometry at all refinement levels (when rational weights are
-    used)
+  - Exact representation of the original geometry at all refinement levels (when rational
+    weights are used)
   conflicts_with:
   - T-meshes so irregular that stable blending function construction fails
-  - Domains requiring globally uniform continuity constraints that local knot multiplicity cannot enforce
+  - Domains requiring globally uniform continuity constraints that local knot multiplicity
+    cannot enforce
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: locality_decomposition_via_independent_local_parameters
-  abstract_form: 'Replace a single global knot vector governing a tensor-product basis with per-anchor
-    local knot vectors constructed by marching outward from each anchor and recording the first (p+1)/2
-    orthogonal edges, thereby decomposing a globally coupled basis into locally determined blending functions
-    that support independent refinement at each anchor without propagating changes to the entire domain.
+  abstract_form: 'Replace a single global knot vector governing a tensor-product basis
+    with per-anchor local knot vectors constructed by marching outward from each anchor
+    and recording the first (p+1)/2 orthogonal edges, thereby decomposing a globally
+    coupled basis into locally determined blending functions that support independent
+    refinement at each anchor without propagating changes to the entire domain.
 
     '
-  before_state: 'A tensor-product basis defined by a single global knot vector per parametric direction,
-    where every basis function depends on the full knot vector and any knot insertion or deletion modifies
-    all basis functions across the entire domain, making local refinement impossible without global re-evaluation.
+  before_state: 'A tensor-product basis defined by a single global knot vector per
+    parametric direction, where every basis function depends on the full knot vector
+    and any knot insertion or deletion modifies all basis functions across the entire
+    domain, making local refinement impossible without global re-evaluation.
 
     '
-  obstacle: 'The tensor-product structure rigidly couples all basis functions to a shared global knot
-    vector, so any local refinement (knot insertion) propagates across the entire domain, forcing wasteful
-    global mesh refinement and preventing efficient representation of localized features.
+  obstacle: 'The tensor-product structure rigidly couples all basis functions to a
+    shared global knot vector, so any local refinement (knot insertion) propagates
+    across the entire domain, forcing wasteful global mesh refinement and preventing
+    efficient representation of localized features.
 
     '
-  transformation: 'For each anchor in the tiling, construct a local knot vector by placing the anchor''s
-    index at the center and marching outward in each parametric direction, recording the first (p+1)/2
-    orthogonal edges encountered (repeating the last knot if none remain). Build blending functions from
-    each local knot vector via the Cox–de Boor recursion, yielding basis functions whose support and continuity
-    are determined solely by their own local knot vector, independent of all other anchors.
+  transformation: 'For each anchor in the tiling, construct a local knot vector by
+    placing the anchor''s index at the center and marching outward in each parametric
+    direction, recording the first (p+1)/2 orthogonal edges encountered (repeating
+    the last knot if none remain). Build blending functions from each local knot vector
+    via the Cox–de Boor recursion, yielding basis functions whose support and continuity
+    are determined solely by their own local knot vector, independent of all other
+    anchors.
 
     '
-  invariant_exploited: 'The Cox–de Boor recursion guarantees that each basis function is nonnegative,
-    has compact support, and that the full set forms a partition of unity; local knot multiplicity k yields
-    C^{p-k} continuity locally, and because each function depends only on its own local knot vector, continuity
-    reductions do not propagate globally.
+  invariant_exploited: 'The Cox–de Boor recursion guarantees that each basis function
+    is nonnegative, has compact support, and that the full set forms a partition of
+    unity; local knot multiplicity k yields C^{p-k} continuity locally, and because
+    each function depends only on its own local knot vector, continuity reductions
+    do not propagate globally.
 
     '
-  cost_paid: 'Loss of the simple tensor-product evaluation structure (no longer a single knot vector per
-    direction); increased bookkeeping complexity in T-mesh construction and anchor management; potential
-    for irregular T-meshes where blending function construction becomes unstable; continuity is only locally
-    controlled, so global smoothness guarantees require additional constraints.
+  cost_paid: 'Loss of the simple tensor-product evaluation structure (no longer a
+    single knot vector per direction); increased bookkeeping complexity in T-mesh
+    construction and anchor management; potential for irregular T-meshes where blending
+    function construction becomes unstable; continuity is only locally controlled,
+    so global smoothness guarantees require additional constraints.
 
     '
   preconditions:
-  - The domain must admit a tiling of rectangular cells (T-mesh) with positive integer face values
-  - A polynomial degree p must be chosen and anchors placed consistently (vertex for odd p, cell-center
-    for even p)
+  - The domain must admit a tiling of rectangular cells (T-mesh) with positive integer
+    face values
+  - A polynomial degree p must be chosen and anchors placed consistently (vertex for
+    odd p, cell-center for even p)
   - Knot values must be assigned to each face of the T-mesh
-  - Rational weights (if used) must be nonnegative to preserve partition of unity and convex hull property
+  - Rational weights (if used) must be nonnegative to preserve partition of unity
+    and convex hull property
   failure_modes:
-  - T-mesh becomes too irregular for stable blending function construction (e.g., dangling edges or degenerate
-    local knot vectors)
-  - Very complex geometries and assemblages where the T-mesh construction itself becomes intractable
-  - Applications requiring globally uniform high-order continuity that local knot multiplicity alone cannot
-    enforce across the entire domain
+  - T-mesh becomes too irregular for stable blending function construction (e.g.,
+    dangling edges or degenerate local knot vectors)
+  - Very complex geometries and assemblages where the T-mesh construction itself becomes
+    intractable
+  - Applications requiring globally uniform high-order continuity that local knot
+    multiplicity alone cannot enforce across the entire domain
 sources:
 - id: W2068085190
   title: Isogeometric analysis using T-splines
@@ -177,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

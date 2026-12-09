@@ -12,137 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: 4394e850f90fee8136b7c22adc33f52e262779119d13a4b8513c9342eb0892a4
-one_sentence_insight: Passive RISs suffer multiplicative fading that makes their reflected link thousands
-  of times weaker than the direct link, but active RIS elements with integrated reflection-type amplifiers
-  overcome this bottleneck.
-the_trick: Each reflecting element integrates a reflection-type amplifier (e.g., a current-inverting converter
-  or asymmetric current mirror) that boosts the reflected signal amplitude by a factor p_n > 1, directly
-  compensating for the cascaded two-hop path loss. The trade-off is that the amplifier also amplifies
-  its own thermal noise, but because the desired signal adds coherently across elements while the noise
-  does not—and the noise is further attenuated by the RIS-to-user path loss—the net SNR gain is overwhelmingly
-  positive for any practical element count.
-counterfactual: Without active amplification, a passive RIS would need roughly 2.5 million elements just
-  to match the SNR of an active RIS with only 256 elements, making channel estimation overhead and O(N²)
-  beamforming complexity completely impractical. Passive RISs therefore deliver meaningful capacity gains
-  only when the direct transmitter-receiver link is fully blocked.
+one_sentence_insight: Passive RISs suffer multiplicative fading that makes their reflected
+  link thousands of times weaker than the direct link, but active RIS elements with
+  integrated reflection-type amplifiers overcome this bottleneck.
+the_trick: Each reflecting element integrates a reflection-type amplifier (e.g., a
+  current-inverting converter or asymmetric current mirror) that boosts the reflected
+  signal amplitude by a factor p_n > 1, directly compensating for the cascaded two-hop
+  path loss. The trade-off is that the amplifier also amplifies its own thermal noise,
+  but because the desired signal adds coherently across elements while the noise does
+  not—and the noise is further attenuated by the RIS-to-user path loss—the net SNR
+  gain is overwhelmingly positive for any practical element count.
+counterfactual: Without active amplification, a passive RIS would need roughly 2.5
+  million elements just to match the SNR of an active RIS with only 256 elements,
+  making channel estimation overhead and O(N²) beamforming complexity completely impractical.
+  Passive RISs therefore deliver meaningful capacity gains only when the direct transmitter-receiver
+  link is fully blocked.
 enabling_conditions:
-- Reflection-type amplifiers (e.g., current-inverting converters or asymmetric current mirrors) can be
-  integrated into individual RIS patch elements at acceptable cost and complexity.
-- The RIS-to-receiver path loss is large enough to attenuate the amplifier-introduced thermal noise below
-  the receiver noise floor, so coherent signal addition dominates over incoherent noise accumulation.
-- A joint power budget constraint (splitting power between base-station transmit and active-RIS reflection
-  including noise amplification) can be formulated and optimized via fractional programming or ADMM/SUMT.
+- Reflection-type amplifiers (e.g., current-inverting converters or asymmetric current
+  mirrors) can be integrated into individual RIS patch elements at acceptable cost
+  and complexity.
+- The RIS-to-receiver path loss is large enough to attenuate the amplifier-introduced
+  thermal noise below the receiver noise floor, so coherent signal addition dominates
+  over incoherent noise accumulation.
+- A joint power budget constraint (splitting power between base-station transmit and
+  active-RIS reflection including noise amplification) can be formulated and optimized
+  via fractional programming or ADMM/SUMT.
 problem_structure:
-  objects: A reconfigurable intelligent surface composed of N reflecting elements, each with a controllable
-    phase shift θ_n and (in the active case) an amplification factor p_n. The surface sits between a multi-antenna
-    base station and single-antenna users, forming a cascaded transmitter-RIS-receiver channel. The key
-    physical objects are the RIS reflection-coefficient matrix Ψ = diag(p_1 e^{jθ_1}, …, p_N e^{jθ_N}),
-    the cascaded channel matrices (BS-to-RIS and RIS-to-user), and the additive noise vectors at the RIS
-    (dynamic and static) and at the receiver.
-  unknown: The optimal joint transmit beamforming vectors at the base station and the reflect-precoding
-    matrix (amplitudes and phase shifts per element) at the active RIS, maximizing the sum rate of all
-    users subject to power constraints.
-  constraints: 'Two hard power constraints: C_1 bounds the base-station total transmit power, and C_2
-    bounds the active RIS total reflect power including the noise-amplification power. The amplification
-    factors p_n must remain positive real numbers. The phase shifts θ_n are continuous. Channel state
-    information is assumed available. Self-interference from the active RIS amplifier leakage must be
-    suppressed in practical implementations.'
-  objective: Maximize the downlink sum rate (sum of per-user achievable rates) for a multi-user MISO system
-    aided by an active RIS, subject to the BS and active-RIS power budgets.
-  regime: Finite-dimensional regime with practically realizable N (tens to hundreds of elements), Rayleigh-fading
-    cascaded channels, and realistic carrier frequencies (5–28 GHz) at distances of ~100–200 m. The asymptotic
-    analysis compares scaling exponents (N² for passive vs. N for active) but the practical regime is
-    where N is small enough for tractable estimation and beamforming.
-  invariants: The total number of RIS elements N is fixed. The cascaded channel structure (product of
-    BS-to-RIS and RIS-to-user channels) is invariant regardless of RIS type. The receiver noise power
-    σ² is fixed. The fundamental trade-off between signal amplification and noise amplification is governed
-    by the same physical amplifier, so increasing p_n always increases both signal and noise power at
-    the RIS output.
+  objects: A reconfigurable intelligent surface composed of N reflecting elements,
+    each with a controllable phase shift θ_n and (in the active case) an amplification
+    factor p_n. The surface sits between a multi-antenna base station and single-antenna
+    users, forming a cascaded transmitter-RIS-receiver channel. The key physical objects
+    are the RIS reflection-coefficient matrix Ψ = diag(p_1 e^{jθ_1}, …, p_N e^{jθ_N}),
+    the cascaded channel matrices (BS-to-RIS and RIS-to-user), and the additive noise
+    vectors at the RIS (dynamic and static) and at the receiver.
+  unknown: The optimal joint transmit beamforming vectors at the base station and
+    the reflect-precoding matrix (amplitudes and phase shifts per element) at the
+    active RIS, maximizing the sum rate of all users subject to power constraints.
+  constraints: 'Two hard power constraints: C_1 bounds the base-station total transmit
+    power, and C_2 bounds the active RIS total reflect power including the noise-amplification
+    power. The amplification factors p_n must remain positive real numbers. The phase
+    shifts θ_n are continuous. Channel state information is assumed available. Self-interference
+    from the active RIS amplifier leakage must be suppressed in practical implementations.'
+  objective: Maximize the downlink sum rate (sum of per-user achievable rates) for
+    a multi-user MISO system aided by an active RIS, subject to the BS and active-RIS
+    power budgets.
+  regime: Finite-dimensional regime with practically realizable N (tens to hundreds
+    of elements), Rayleigh-fading cascaded channels, and realistic carrier frequencies
+    (5–28 GHz) at distances of ~100–200 m. The asymptotic analysis compares scaling
+    exponents (N² for passive vs. N for active) but the practical regime is where
+    N is small enough for tractable estimation and beamforming.
+  invariants: The total number of RIS elements N is fixed. The cascaded channel structure
+    (product of BS-to-RIS and RIS-to-user channels) is invariant regardless of RIS
+    type. The receiver noise power σ² is fixed. The fundamental trade-off between
+    signal amplification and noise amplification is governed by the same physical
+    amplifier, so increasing p_n always increases both signal and noise power at the
+    RIS output.
 failed_attempts:
-- approach: Passive RIS with very large element counts to compensate multiplicative fading
+- approach: Passive RIS with very large element counts to compensate multiplicative
+    fading
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The multiplicative fading effect means the reflected link path loss is the product of
-    two cascaded link losses, requiring thousands to millions of passive elements (e.g., N = 4034 at 5
-    GHz, N = 22587 at 28 GHz) just to match the direct link strength, which makes channel estimation overhead
-    (N pilots) and O(N²) beamforming complexity prohibitive.
+  why_it_failed: The multiplicative fading effect means the reflected link path loss
+    is the product of two cascaded link losses, requiring thousands to millions of
+    passive elements (e.g., N = 4034 at 5 GHz, N = 22587 at 28 GHz) just to match
+    the direct link strength, which makes channel estimation overhead (N pilots) and
+    O(N²) beamforming complexity prohibitive.
   span: s:016
 - approach: Passive RIS relying solely on coherent beamforming gain without any amplification
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Passive RISs only deliver significant capacity gains when the direct transmitter-receiver
-    link is completely blocked or very weak; in all other common propagation scenarios the multiplicative
-    fading renders the reflected link negligibly weak compared to the direct link, making passive RIS
-    gains disappointingly limited.
+  why_it_failed: Passive RISs only deliver significant capacity gains when the direct
+    transmitter-receiver link is completely blocked or very weak; in all other common
+    propagation scenarios the multiplicative fading renders the reflected link negligibly
+    weak compared to the direct link, making passive RIS gains disappointingly limited.
   span: s:004
 operator_interface:
   requires:
   - A cascaded two-hop signal path whose multiplicative path loss dominates the budget
   - Ability to integrate active amplification elements with known noise figure
   - A power budget that can be split between source and amplifying surface
-  - Channel state information sufficient for joint beamforming and reflect-precoding design
+  - Channel state information sufficient for joint beamforming and reflect-precoding
+    design
   produces:
-  - An amplified reflected signal whose SNR scales linearly in element count with a far smaller denominator
-    than the passive counterpart
-  - A joint transmit-reflect precoding solution via fractional programming subject to dual power constraints
+  - An amplified reflected signal whose SNR scales linearly in element count with
+    a far smaller denominator than the passive counterpart
+  - A joint transmit-reflect precoding solution via fractional programming subject
+    to dual power constraints
   conflicts_with:
-  - Scenarios where the direct link is fully blocked and passive RIS already dominates (amplification
-    adds noise with no benefit)
-  - Regimes where element count exceeds ~10^6 and O(N^2) beamforming complexity becomes intractable
-  - Systems where added thermal noise from amplification exceeds the cascaded path-loss penalty
+  - Scenarios where the direct link is fully blocked and passive RIS already dominates
+    (amplification adds noise with no benefit)
+  - Regimes where element count exceeds ~10^6 and O(N^2) beamforming complexity becomes
+    intractable
+  - Systems where added thermal noise from amplification exceeds the cascaded path-loss
+    penalty
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: active_element_cascaded_loss_compensation
-  abstract_form: 'Replace a passive cascaded relay stage (whose gain is the product of two sub-link attenuations)
-    with an active stage that injects controlled amplification at each element, trading a known additive
-    noise floor for exponential compensation of multiplicative path loss.
+  abstract_form: 'Replace a passive cascaded relay stage (whose gain is the product
+    of two sub-link attenuations) with an active stage that injects controlled amplification
+    at each element, trading a known additive noise floor for exponential compensation
+    of multiplicative path loss.
 
     '
-  before_state: 'A signal traverses two cascaded links, each with independent attenuation; the end-to-end
-    gain is the product of the two attenuations, yielding a reflected signal orders of magnitude weaker
-    than the direct link. The relay stage is purely passive (no energy injection, zero DC power).
+  before_state: 'A signal traverses two cascaded links, each with independent attenuation;
+    the end-to-end gain is the product of the two attenuations, yielding a reflected
+    signal orders of magnitude weaker than the direct link. The relay stage is purely
+    passive (no energy injection, zero DC power).
 
     '
-  obstacle: 'Multiplicative fading: the cascaded path loss grows as the product of two link losses, so
-    the reflected signal is thousands of times weaker than the direct link. Compensating with passive
-    elements alone requires O(product-of-losses) elements, making channel estimation and beamforming complexity
-    prohibitive.
+  obstacle: 'Multiplicative fading: the cascaded path loss grows as the product of
+    two link losses, so the reflected signal is thousands of times weaker than the
+    direct link. Compensating with passive elements alone requires O(product-of-losses)
+    elements, making channel estimation and beamforming complexity prohibitive.
 
     '
-  transformation: 'Equip each reflecting element with an integrated amplifier (gain p_n > 1) that boosts
-    the incident signal before re-radiation. The reflected signal model becomes y = Ψx + Ψv + n_s, where
-    Ψ = diag(p_n e^{jθ_n}), introducing dynamic noise Ψv and static noise n_s. The SNR denominator shrinks
-    from σ² (receiver noise only) to products of much smaller noise-power terms, so despite a lower scaling
-    exponent in N, the active SNR exceeds the passive SNR for all practically realizable N.
+  transformation: 'Equip each reflecting element with an integrated amplifier (gain
+    p_n > 1) that boosts the incident signal before re-radiation. The reflected signal
+    model becomes y = Ψx + Ψv + n_s, where Ψ = diag(p_n e^{jθ_n}), introducing dynamic
+    noise Ψv and static noise n_s. The SNR denominator shrinks from σ² (receiver noise
+    only) to products of much smaller noise-power terms, so despite a lower scaling
+    exponent in N, the active SNR exceeds the passive SNR for all practically realizable
+    N.
 
     '
-  invariant_exploited: 'Coherent addition of desired signals across N elements (constructive superposition)
-    versus incoherent addition of noise (power addition only). Additionally, amplified noise is attenuated
-    by the second-hop path loss before reaching the receiver, further suppressing its contribution relative
-    to the signal.
+  invariant_exploited: 'Coherent addition of desired signals across N elements (constructive
+    superposition) versus incoherent addition of noise (power addition only). Additionally,
+    amplified noise is attenuated by the second-hop path loss before reaching the
+    receiver, further suppressing its contribution relative to the signal.
 
     '
-  cost_paid: 'Added thermal noise from active components (dynamic noise Ψv and static noise n_s); non-zero
-    DC power consumption at each element; explicit power constraints C₁ and C₂ must be enforced on both
-    source and amplifying surface to prevent noise amplification from dominating; O(N²) beamforming complexity
-    remains.
+  cost_paid: 'Added thermal noise from active components (dynamic noise Ψv and static
+    noise n_s); non-zero DC power consumption at each element; explicit power constraints
+    C₁ and C₂ must be enforced on both source and amplifying surface to prevent noise
+    amplification from dominating; O(N²) beamforming complexity remains.
 
     '
   preconditions:
   - Cascaded two-hop topology with multiplicative (not additive) path loss
   - Amplification elements with characterized noise figure and stable gain
-  - Direct link is not fully blocked (otherwise passive RIS suffices without noise penalty)
+  - Direct link is not fully blocked (otherwise passive RIS suffices without noise
+    penalty)
   - Element count N is in a practical range (≲10⁴) where O(N²) optimization is tractable
   - Channel state information available for joint beamforming and reflect-precoding
   failure_modes:
-  - If amplification factors p_n are set too high, dynamic noise Ψv overwhelms the amplified signal, degrading
-    SNR below the passive baseline
-  - If the direct link is fully blocked, the passive RIS already dominates and the active noise floor
-    provides no benefit while consuming power
-  - If N exceeds ~2.5×10⁶, passive RIS asymptotically outperforms active RIS (Lemma 3 crossover), but
-    this regime is impractical due to estimation and complexity overhead
-  - Self-interference from reflection-type amplifiers can destabilize the surface if not explicitly suppressed
-    (requires ADMM/SUMT extension)
+  - If amplification factors p_n are set too high, dynamic noise Ψv overwhelms the
+    amplified signal, degrading SNR below the passive baseline
+  - If the direct link is fully blocked, the passive RIS already dominates and the
+    active noise floor provides no benefit while consuming power
+  - If N exceeds ~2.5×10⁶, passive RIS asymptotically outperforms active RIS (Lemma
+    3 crossover), but this regime is impractical due to estimation and complexity
+    overhead
+  - Self-interference from reflection-type amplifiers can destabilize the surface
+    if not explicitly suppressed (requires ADMM/SUMT extension)
 sources:
 - id: ARXIV-2103.15154
   title: 'Active RIS vs. Passive RIS: Which Will Prevail in 6G?'
@@ -188,6 +209,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

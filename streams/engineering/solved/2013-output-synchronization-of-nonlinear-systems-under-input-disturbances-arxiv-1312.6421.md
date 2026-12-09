@@ -12,63 +12,73 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 2611155222c8ac6441d52e46361a080c4f453d96d289b797dcf2d99320474793
-one_sentence_insight: Appending a single node-level internal model driven by aggregated neighbor output
-  errors lets incrementally passive nonlinear systems achieve exact output synchronization under unknown
-  constant or sinusoidal input disturbances.
-the_trick: Each node maintains one internal model subsystem whose input is the aggregated neighbor output
-  error (sum over all edges) rather than per-edge errors, so memory and communication costs stay independent
-  of network degree. The internal model shares the same skew-symmetric matrix A that generates the disturbance
-  dynamics, making it inherently passive, and its equilibrium is tuned via observability so that the composite
-  Lyapunov derivative cancels the disturbance term exactly.
-counterfactual: Without the internal model term, a proportional diffusive controller cannot cancel non-identical
-  constant biases, and outputs diverge—as demonstrated in the Goodwin oscillator simulation where a disturbance
-  vector of [0.26, 0.8, 0.05, 0.55] destroys synchronization. An edge-based internal model could cancel
-  disturbances but requires one subsystem per neighbor, making costs scale with network degree and becoming
-  prohibitive in dense networks.
+one_sentence_insight: Appending a single node-level internal model driven by aggregated
+  neighbor output errors lets incrementally passive nonlinear systems achieve exact
+  output synchronization under unknown constant or sinusoidal input disturbances.
+the_trick: Each node maintains one internal model subsystem whose input is the aggregated
+  neighbor output error (sum over all edges) rather than per-edge errors, so memory
+  and communication costs stay independent of network degree. The internal model shares
+  the same skew-symmetric matrix A that generates the disturbance dynamics, making
+  it inherently passive, and its equilibrium is tuned via observability so that the
+  composite Lyapunov derivative cancels the disturbance term exactly.
+counterfactual: Without the internal model term, a proportional diffusive controller
+  cannot cancel non-identical constant biases, and outputs diverge—as demonstrated
+  in the Goodwin oscillator simulation where a disturbance vector of [0.26, 0.8, 0.05,
+  0.55] destroys synchronization. An edge-based internal model could cancel disturbances
+  but requires one subsystem per neighbor, making costs scale with network degree
+  and becoming prohibitive in dense networks.
 enabling_conditions:
 - Each agent's dynamics must be incrementally passive with passivity shortage gamma
 - Network algebraic connectivity mu_2 must satisfy gamma + mu_2 > 0
-- Disturbance-generating matrix A must be known (skew-symmetric) though phases and magnitudes need not
-  be
+- Disturbance-generating matrix A must be known (skew-symmetric) though phases and
+  magnitudes need not be
 - Pair (A, B_i^T) must be observable for internal model design
 - Closed-loop solutions must remain bounded
 problem_structure:
-  objects: N incrementally passive nonlinear subsystems diffusively coupled over a connected graph, each
-    with local output y_i, control input u_i corrupted by unknown disturbance phi_i(t), and a distributed
-    controller composed of proportional feedback and an internal model state zeta_i.
-  unknown: A distributed control law bar_u_i such that all outputs y_i(t) converge asymptotically to their
-    average (1/N) * 1_N^T y(t).
-  constraints: Disturbances lie in the span of a known skew-symmetric exosystem matrix A (covering constants
-    and sinusoids of known frequency). The internal model input must be the aggregated neighbor error,
-    not per-edge errors. The equilibrium condition Pi*phi = L_I*lambda must be satisfiable, requiring
-    Pi*phi to be orthogonal to the null space of L_I.
-  objective: Asymptotic output synchronization—proving that output differences y_i - y_j converge to zero
-    for all node pairs under distributed control with disturbances.
-  regime: Continuous-time asymptotic regime on finite connected networks of arbitrary size with heterogeneous
-    constant or sinusoidal disturbances of known frequency but unknown phase and magnitude.
-  invariants: The average output (1/N)*1_N^T y(t) is preserved under the closed-loop dynamics. The composite
-    Lyapunov function Z = V + W is non-increasing, and its derivative is bounded by -(gamma + mu_2) times
-    a positive semi-definite quadratic form in the projected outputs.
+  objects: N incrementally passive nonlinear subsystems diffusively coupled over a
+    connected graph, each with local output y_i, control input u_i corrupted by unknown
+    disturbance phi_i(t), and a distributed controller composed of proportional feedback
+    and an internal model state zeta_i.
+  unknown: A distributed control law bar_u_i such that all outputs y_i(t) converge
+    asymptotically to their average (1/N) * 1_N^T y(t).
+  constraints: Disturbances lie in the span of a known skew-symmetric exosystem matrix
+    A (covering constants and sinusoids of known frequency). The internal model input
+    must be the aggregated neighbor error, not per-edge errors. The equilibrium condition
+    Pi*phi = L_I*lambda must be satisfiable, requiring Pi*phi to be orthogonal to
+    the null space of L_I.
+  objective: Asymptotic output synchronization—proving that output differences y_i
+    - y_j converge to zero for all node pairs under distributed control with disturbances.
+  regime: Continuous-time asymptotic regime on finite connected networks of arbitrary
+    size with heterogeneous constant or sinusoidal disturbances of known frequency
+    but unknown phase and magnitude.
+  invariants: The average output (1/N)*1_N^T y(t) is preserved under the closed-loop
+    dynamics. The composite Lyapunov function Z = V + W is non-increasing, and its
+    derivative is bounded by -(gamma + mu_2) times a positive semi-definite quadratic
+    form in the projected outputs.
 failed_attempts:
-- approach: Proportional diffusive control u_i = -sum p_ij(y_i - y_j) without disturbance compensation
+- approach: Proportional diffusive control u_i = -sum p_ij(y_i - y_j) without disturbance
+    compensation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The proportional controller reacts only to output differences and has no mechanism to
-    cancel the common-mode disturbance component, so non-identical constant biases phi_i immediately break
-    synchronization, as shown in the Goodwin oscillator example where phi = [0.26, 0.8, 0.05, 0.55] causes
-    outputs to diverge.
+  why_it_failed: The proportional controller reacts only to output differences and
+    has no mechanism to cancel the common-mode disturbance component, so non-identical
+    constant biases phi_i immediately break synchronization, as shown in the Goodwin
+    oscillator example where phi = [0.26, 0.8, 0.05, 0.55] causes outputs to diverge.
   span: s:017
 - approach: Edge-based internal model (one internal model subsystem per edge)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Defining a separate internal model for each edge requires each node to maintain one internal
-    model subsystem per neighbor, making memory and communication costs scale with network degree, which
-    becomes prohibitive in dense networks under processing and communication constraints.
+  why_it_failed: Defining a separate internal model for each edge requires each node
+    to maintain one internal model subsystem per neighbor, making memory and communication
+    costs scale with network degree, which becomes prohibitive in dense networks under
+    processing and communication constraints.
   span: s:004
 operator_interface:
   requires:
-  - Each agent's dynamics are incrementally passive with known passivity shortage gamma
-  - Disturbance-generating matrix A (skew-symmetric) is known; phases and magnitudes need not be
+  - Each agent's dynamics are incrementally passive with known passivity shortage
+    gamma
+  - Disturbance-generating matrix A (skew-symmetric) is known; phases and magnitudes
+    need not be
   - Pair (A, B_i^T) is observable for each agent's internal model design
   - Communication graph is undirected and connected (Laplacian has simple zero eigenvalue)
   - Algebraic connectivity mu_2 satisfies gamma + mu_2 > 0
@@ -82,40 +92,47 @@ operator_interface:
   - Non-incrementally-passive agent dynamics with gamma + mu_2 <= 0
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Append a node-level internal-model subsystem driven by the aggregated neighbor disagreement
-    signal to a proportional diffusive controller, so that the projection of an unknown exogenous disturbance
-    onto the disagreement subspace is exactly cancelled while the common-mode component is projected out
-    by the diffusive coupling.
+  abstract_form: 'Append a node-level internal-model subsystem driven by the aggregated
+    neighbor disagreement signal to a proportional diffusive controller, so that the
+    projection of an unknown exogenous disturbance onto the disagreement subspace
+    is exactly cancelled while the common-mode component is projected out by the diffusive
+    coupling.
 
     '
-  before_state: 'A network of incrementally passive agents coupled through a graph Laplacian, each subject
-    to a nonidentical persistent disturbance (constant or sinusoidal with known frequency but unknown
-    phase and magnitude) that destroys output synchronization under proportional feedback alone.
+  before_state: 'A network of incrementally passive agents coupled through a graph
+    Laplacian, each subject to a nonidentical persistent disturbance (constant or
+    sinusoidal with known frequency but unknown phase and magnitude) that destroys
+    output synchronization under proportional feedback alone.
 
     '
-  obstacle: 'The proportional diffusive controller reacts only to pairwise output differences and has
-    no mechanism to cancel the common-mode or nonidentical bias component of the disturbance; an edge-based
-    internal model could cancel disturbances but scales memory and communication linearly with node degree,
-    making it prohibitive in dense networks.
+  obstacle: 'The proportional diffusive controller reacts only to pairwise output
+    differences and has no mechanism to cancel the common-mode or nonidentical bias
+    component of the disturbance; an edge-based internal model could cancel disturbances
+    but scales memory and communication linearly with node degree, making it prohibitive
+    in dense networks.
 
     '
-  transformation: 'Augment each node with a single internal-model subsystem G_i whose dynamics matrix
-    A matches the disturbance-generating exosystem and whose input is the aggregated neighbor output error
-    sum_j n_ij(y_i - y_j) rather than per-edge errors. The control law becomes u_i = -L_p y_i - L_I eta_i
-    where eta_i is the internal-model output. Choose initial conditions of an auxiliary copy system so
-    that L_I lambda = Pi phi, cancelling the disturbance disagreement in the composite Lyapunov derivative.
+  transformation: 'Augment each node with a single internal-model subsystem G_i whose
+    dynamics matrix A matches the disturbance-generating exosystem and whose input
+    is the aggregated neighbor output error sum_j n_ij(y_i - y_j) rather than per-edge
+    errors. The control law becomes u_i = -L_p y_i - L_I eta_i where eta_i is the
+    internal-model output. Choose initial conditions of an auxiliary copy system so
+    that L_I lambda = Pi phi, cancelling the disturbance disagreement in the composite
+    Lyapunov derivative.
 
     '
-  invariant_exploited: 'The orthogonal decomposition R^N = range(1_N) ⊕ null(1_N^T) separates the disturbance
-    into a common-mode component (absorbed by the diffusive coupling''s invariance under 1_N) and a disagreement
-    component Pi phi (cancelled by the internal model). The skew-symmetry A = -A^T makes the internal
-    model incrementally passive, so the composite storage function Z = V + W has a non-positive derivative.
+  invariant_exploited: 'The orthogonal decomposition R^N = range(1_N) ⊕ null(1_N^T)
+    separates the disturbance into a common-mode component (absorbed by the diffusive
+    coupling''s invariance under 1_N) and a disagreement component Pi phi (cancelled
+    by the internal model). The skew-symmetry A = -A^T makes the internal model incrementally
+    passive, so the composite storage function Z = V + W has a non-positive derivative.
 
     '
-  cost_paid: 'One additional dynamic state of dimension dim(A) per node (independent of degree), requiring
-    knowledge of the disturbance frequency matrix A, and the observability condition (A, B_i^T) must hold.
-    The common-mode disturbance component 1_N^T phi / N is not compensated, so synchronized outputs may
-    drift from the nominal waveform unless this component vanishes or a leader node is designated.
+  cost_paid: 'One additional dynamic state of dimension dim(A) per node (independent
+    of degree), requiring knowledge of the disturbance frequency matrix A, and the
+    observability condition (A, B_i^T) must hold. The common-mode disturbance component
+    1_N^T phi / N is not compensated, so synchronized outputs may drift from the nominal
+    waveform unless this component vanishes or a leader node is designated.
 
     '
   preconditions:
@@ -129,8 +146,8 @@ operator_card:
   - Unknown disturbance frequency A prevents internal model construction
   - Disconnected or directed graph topology breaks the Laplacian spectral structure
   - gamma + mu_2 <= 0 means insufficient connectivity to overcome passivity shortage
-  - Nonzero common-mode disturbance 1_N^T phi / N causes synchronized outputs to deviate from nominal
-    waveform (mitigated by a disturbance-free leader)
+  - Nonzero common-mode disturbance 1_N^T phi / N causes synchronized outputs to deviate
+    from nominal waveform (mitigated by a disturbance-free leader)
   - Unbounded closed-loop trajectories invalidate the Lyapunov argument
 sources:
 - id: ARXIV-1312.6421
@@ -178,6 +195,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

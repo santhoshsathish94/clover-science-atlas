@@ -12,157 +12,176 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: ce61bc7a9ebf03ebfc717c136623b22c85d89669ef85e7af19dd695ed6057785
-one_sentence_insight: AIA broke the solar-imaging trade-off between cadence, temperature coverage, and
-  field of view by using four co-aligned telescopes with dual-channel filter wheels to image ten EUV/UV
-  channels continuously at 10–12 second cadence.
-the_trick: Each telescope employs a dual-channel design where a rotating metal filter wheel (aluminum
-  for wavelengths ≥171 Å, zirconium for shorter wavelengths) switches the optical path between two EUV
-  band passes, eliminating the need for separate telescopes per wavelength. Combined with back-illuminated
-  CCDs offering 150,000 electron full well, this achieves 10,000 dynamic range and signal-to-noise ratio
+one_sentence_insight: AIA broke the solar-imaging trade-off between cadence, temperature
+  coverage, and field of view by using four co-aligned telescopes with dual-channel
+  filter wheels to image ten EUV/UV channels continuously at 10–12 second cadence.
+the_trick: Each telescope employs a dual-channel design where a rotating metal filter
+  wheel (aluminum for wavelengths ≥171 Å, zirconium for shorter wavelengths) switches
+  the optical path between two EUV band passes, eliminating the need for separate
+  telescopes per wavelength. Combined with back-illuminated CCDs offering 150,000
+  electron full well, this achieves 10,000 dynamic range and signal-to-noise ratio
   of 100 simultaneously across seven EUV channels.
-counterfactual: Without the dual-channel filter-wheel architecture and high-full-well CCDs, achieving
-  both 10,000 dynamic range and 10–12 second cadence across seven EUV channels would have required prohibitively
-  heavy multiple dedicated telescopes or sacrificed either sensitivity or temporal resolution.
+counterfactual: Without the dual-channel filter-wheel architecture and high-full-well
+  CCDs, achieving both 10,000 dynamic range and 10–12 second cadence across seven
+  EUV channels would have required prohibitively heavy multiple dedicated telescopes
+  or sacrificed either sensitivity or temporal resolution.
 enabling_conditions:
-- Multilayer-coated Zerodur mirrors (Mo/Si, Mo/Y, SiC/Si) enabling normal-incidence EUV reflection across
-  required wavelength bands
-- Back-illuminated thinned CCDs with 150,000 electron full well and ~18 e⁻/photon sensitivity
-- Dual-channel metal filter wheels (Al for ≥171 Å, Zr for shorter wavelengths) with redundant thicker
-  filters for flare attenuation
+- Multilayer-coated Zerodur mirrors (Mo/Si, Mo/Y, SiC/Si) enabling normal-incidence
+  EUV reflection across required wavelength bands
+- Back-illuminated thinned CCDs with 150,000 electron full well and ~18 e⁻/photon
+  sensitivity
+- Dual-channel metal filter wheels (Al for ≥171 Å, Zr for shorter wavelengths) with
+  redundant thicker filters for flare attenuation
 - Guide telescopes with achromatic refractive designs providing sub-0.12 arcsec noise-equivalent-angle
   stabilization at 30 Hz bandwidth
-- Continuous telemetry via ground stations near White Sands, NM with lossless Rice compression (~2× data
-  reduction)
+- Continuous telemetry via ground stations near White Sands, NM with lossless Rice
+  compression (~2× data reduction)
 problem_structure:
-  objects: Solar coronal plasma at temperatures from 6×10⁴ K to 2×10⁷ K, emitting extreme-ultraviolet
-    radiation at specific iron-ion line wavelengths (94–335 Å) plus UV and visible continuum, imaged through
-    multilayer-coated normal-incidence optics onto CCD detectors.
-  unknown: Spatially resolved, multi-thermal maps of coronal plasma temperature, density, and dynamics
-    across the full solar disk, captured continuously at high cadence to track impulsive energy release
-    from seconds to minutes.
-  constraints: EUV photons (94–335 Å) are absorbed by all materials at normal incidence, requiring multilayer-coated
-    normal-incidence optics; dynamic range must span 10,000 between quiet corona and flaring plasma; signal-to-noise
-    ratio must reach 100 in quiescent conditions; full-Sun 41 arcmin field of view at 0.6-arcsec resolution;
+  objects: Solar coronal plasma at temperatures from 6×10⁴ K to 2×10⁷ K, emitting
+    extreme-ultraviolet radiation at specific iron-ion line wavelengths (94–335 Å)
+    plus UV and visible continuum, imaged through multilayer-coated normal-incidence
+    optics onto CCD detectors.
+  unknown: Spatially resolved, multi-thermal maps of coronal plasma temperature, density,
+    and dynamics across the full solar disk, captured continuously at high cadence
+    to track impulsive energy release from seconds to minutes.
+  constraints: EUV photons (94–335 Å) are absorbed by all materials at normal incidence,
+    requiring multilayer-coated normal-incidence optics; dynamic range must span 10,000
+    between quiet corona and flaring plasma; signal-to-noise ratio must reach 100
+    in quiescent conditions; full-Sun 41 arcmin field of view at 0.6-arcsec resolution;
     uninterrupted viewing for months at 10–12 second cadence.
-  objective: Simultaneously maximize spatial resolution, temperature coverage, dynamic range, signal-to-noise
-    ratio, and temporal cadence within a single spacecraft payload mass and power budget.
-  regime: Solar corona at sub-megakelvin to 20-megakelvin temperatures, observed in extreme-ultraviolet
-    and ultraviolet wavelengths from geosynchronous orbit with continuous ground telemetry.
-  invariants: Iron ionization states peak at distinct, well-separated temperatures (log T = 5.8 to 7.0
-    for six EUV channels), providing narrow-band temperature diagnostics; solar rotation and magnetic
-    field evolution occur on timescales (weeks to years) much longer than impulsive phenomena (seconds
-    to minutes).
+  objective: Simultaneously maximize spatial resolution, temperature coverage, dynamic
+    range, signal-to-noise ratio, and temporal cadence within a single spacecraft
+    payload mass and power budget.
+  regime: Solar corona at sub-megakelvin to 20-megakelvin temperatures, observed in
+    extreme-ultraviolet and ultraviolet wavelengths from geosynchronous orbit with
+    continuous ground telemetry.
+  invariants: Iron ionization states peak at distinct, well-separated temperatures
+    (log T = 5.8 to 7.0 for six EUV channels), providing narrow-band temperature diagnostics;
+    solar rotation and magnetic field evolution occur on timescales (weeks to years)
+    much longer than impulsive phenomena (seconds to minutes).
 failed_attempts:
-- approach: Single-channel telescopes requiring separate instruments for each temperature diagnostic
+- approach: Single-channel telescopes requiring separate instruments for each temperature
+    diagnostic
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Traditional single-channel telescopes required separate instruments for each temperature
-    diagnostic, multiplying mass, power, and complexity beyond what a single spacecraft could carry.
+  why_it_failed: Traditional single-channel telescopes required separate instruments
+    for each temperature diagnostic, multiplying mass, power, and complexity beyond
+    what a single spacecraft could carry.
   span: s:004
 - approach: CCD detectors with insufficient full-well capacity for high dynamic range
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: CCD detectors with insufficient full-well capacity could not handle the enormous dynamic
-    range between quiet corona and flaring plasma within the same exposure, saturating during flares while
-    losing sensitivity in quiescent regions.
+  why_it_failed: CCD detectors with insufficient full-well capacity could not handle
+    the enormous dynamic range between quiet corona and flaring plasma within the
+    same exposure, saturating during flares while losing sensitivity in quiescent
+    regions.
   span: s:009
 - approach: Conventional filter designs for broadband multi-temperature EUV coverage
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: EUV optics demand normal-incidence multilayer coatings because photons at 94–335 Å are
-    absorbed by all materials at normal incidence, making broadband multi-temperature coverage extremely
-    challenging with conventional filter designs.
+  why_it_failed: EUV optics demand normal-incidence multilayer coatings because photons
+    at 94–335 Å are absorbed by all materials at normal incidence, making broadband
+    multi-temperature coverage extremely challenging with conventional filter designs.
   span: s:011
 - approach: TRACE mission cadence and data volume limitations
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: AIA routinely gathers as much data in three days as the TRACE mission did during its
-    12-year mission, surpassing TRACE's cadence by more than a factor of ten, demonstrating that prior
-    missions could not achieve the required temporal resolution for studying impulsive coronal phenomena.
+  why_it_failed: AIA routinely gathers as much data in three days as the TRACE mission
+    did during its 12-year mission, surpassing TRACE's cadence by more than a factor
+    of ten, demonstrating that prior missions could not achieve the required temporal
+    resolution for studying impulsive coronal phenomena.
   span: s:010
 operator_interface:
   requires:
-  - A target signal spanning multiple distinct regimes (e.g., temperature decades, energy bands) that
-    cannot be resolved by a single fixed-bandwidth sensor
-  - A shared optical or sensing path with switchable band-selective elements (filters, coatings) enabling
-    sequential multi-band acquisition from one aperture
-  - A detector with full-well capacity sufficient to capture both quiescent and impulsive signal levels
-    within the same exposure without saturation
-  - An active stabilization loop with bandwidth exceeding the highest temporal frequency of interest to
-    maintain sub-pixel resolution during integration
+  - A target signal spanning multiple distinct regimes (e.g., temperature decades,
+    energy bands) that cannot be resolved by a single fixed-bandwidth sensor
+  - A shared optical or sensing path with switchable band-selective elements (filters,
+    coatings) enabling sequential multi-band acquisition from one aperture
+  - A detector with full-well capacity sufficient to capture both quiescent and impulsive
+    signal levels within the same exposure without saturation
+  - An active stabilization loop with bandwidth exceeding the highest temporal frequency
+    of interest to maintain sub-pixel resolution during integration
   produces:
-  - Co-temporal, co-spatial multi-band observations spanning >2 decades in the target parameter with uniform
-    spatial sampling
-  - Dynamic range ≥10,000 preserving both baseline and transient features in a single acquisition sequence
-  - Temporal cadence decoupled from per-band integration time via rapid filter switching within a shared
-    optical path
+  - Co-temporal, co-spatial multi-band observations spanning >2 decades in the target
+    parameter with uniform spatial sampling
+  - Dynamic range ≥10,000 preserving both baseline and transient features in a single
+    acquisition sequence
+  - Temporal cadence decoupled from per-band integration time via rapid filter switching
+    within a shared optical path
   conflicts_with:
-  - Targets requiring strictly simultaneous (zero-latency) multi-band capture; sequential filter switching
-    introduces inter-band temporal offsets
-  - Band passes whose optimal filter material is incompatible with the shared coating/filter-wheel architecture
-    (e.g., needing three distinct filter metals when only two are available)
-  - Post-deployment reconfiguration of optical alignment; co-alignment is fixed at integration and drift
-    must be corrected computationally
+  - Targets requiring strictly simultaneous (zero-latency) multi-band capture; sequential
+    filter switching introduces inter-band temporal offsets
+  - Band passes whose optimal filter material is incompatible with the shared coating/filter-wheel
+    architecture (e.g., needing three distinct filter metals when only two are available)
+  - Post-deployment reconfiguration of optical alignment; co-alignment is fixed at
+    integration and drift must be corrected computationally
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce N distinct single-band sensing problems into a unified multi-band acquisition
-    interface by exploiting shared optical paths with switchable band-selective elements, high-dynamic-range
-    detectors, and active stabilization to achieve simultaneous coverage of K>>N parameter regimes from
-    a single aperture.
+  abstract_form: 'Reduce N distinct single-band sensing problems into a unified multi-band
+    acquisition interface by exploiting shared optical paths with switchable band-selective
+    elements, high-dynamic-range detectors, and active stabilization to achieve simultaneous
+    coverage of K>>N parameter regimes from a single aperture.
 
     '
-  before_state: 'A sensing task requiring resolution of a target signal across K distinct, well-separated
-    parameter regimes (e.g., temperature decades, wavelength bands), where each regime traditionally demands
-    a dedicated sensor channel, multiplying mass, power, volume, and complexity by a factor of K.
+  before_state: 'A sensing task requiring resolution of a target signal across K distinct,
+    well-separated parameter regimes (e.g., temperature decades, wavelength bands),
+    where each regime traditionally demands a dedicated sensor channel, multiplying
+    mass, power, volume, and complexity by a factor of K.
 
     '
-  obstacle: '(1) Dedicated per-regime sensors scale linearly in mass/power/complexity, making full-coverage
-    systems infeasible under resource constraints; (2) detector full-well capacity is insufficient to
-    span the dynamic range between quiescent baseline and impulsive transient within a single exposure;
-    (3) the physical interaction mechanism (e.g., photon absorption) prevents broadband operation at normal
-    incidence, forcing narrow-band designs.
+  obstacle: '(1) Dedicated per-regime sensors scale linearly in mass/power/complexity,
+    making full-coverage systems infeasible under resource constraints; (2) detector
+    full-well capacity is insufficient to span the dynamic range between quiescent
+    baseline and impulsive transient within a single exposure; (3) the physical interaction
+    mechanism (e.g., photon absorption) prevents broadband operation at normal incidence,
+    forcing narrow-band designs.
 
     '
-  transformation: 'Deploy M shared-aperture telescopes (M < K), each equipped with a dual-channel filter
-    wheel selecting between two band-passes via distinct reflective coating pairs and absorptive filter
-    materials, paired with high-full-well back-illuminated detectors and closed-loop image stabilization.
-    Sequentially cycle through all K bands by rotating filters, achieving multi-regime coverage from M
-    apertures where M ≈ K/2.
+  transformation: 'Deploy M shared-aperture telescopes (M < K), each equipped with
+    a dual-channel filter wheel selecting between two band-passes via distinct reflective
+    coating pairs and absorptive filter materials, paired with high-full-well back-illuminated
+    detectors and closed-loop image stabilization. Sequentially cycle through all
+    K bands by rotating filters, achieving multi-regime coverage from M apertures
+    where M ≈ K/2.
 
     '
-  invariant_exploited: 'The target parameter regimes are discrete and well-separated (e.g., ionization-state-specific
-    emission lines at distinct temperatures), permitting time-division multiplexing without loss of regime
-    coverage. Additionally, the shared optical path preserves spatial registration across bands, so co-alignment
+  invariant_exploited: 'The target parameter regimes are discrete and well-separated
+    (e.g., ionization-state-specific emission lines at distinct temperatures), permitting
+    time-division multiplexing without loss of regime coverage. Additionally, the
+    shared optical path preserves spatial registration across bands, so co-alignment
     is achieved once at integration rather than per-band.
 
     '
-  cost_paid: '(1) Temporal offset between bands equal to filter-switching time (~seconds), preventing
-    strictly simultaneous multi-band snapshots; (2) only two filter materials available per telescope,
-    limiting optimization flexibility for intermediate bands; (3) mesh diffraction patterns from support
-    grids are not removed in standard processing, degrading bright-transient image fidelity; (4) no post-launch
-    optical realignment capability, so co-alignment drift accumulates and requires software correction.
+  cost_paid: '(1) Temporal offset between bands equal to filter-switching time (~seconds),
+    preventing strictly simultaneous multi-band snapshots; (2) only two filter materials
+    available per telescope, limiting optimization flexibility for intermediate bands;
+    (3) mesh diffraction patterns from support grids are not removed in standard processing,
+    degrading bright-transient image fidelity; (4) no post-launch optical realignment
+    capability, so co-alignment drift accumulates and requires software correction.
 
     '
   preconditions:
-  - The K target parameter regimes must be discretely separable with sufficient spacing to permit time-division
-    multiplexing without spectral overlap ambiguity
-  - A shared optical design (e.g., Cassegrain) can accommodate dual coating pairs and dual filter materials
-    covering all K bands
-  - Detector full-well capacity exceeds the ratio of peak transient flux to quiescent flux by the required
-    dynamic range factor
-  - Active stabilization bandwidth exceeds the inverse of the shortest temporal feature of interest
+  - The K target parameter regimes must be discretely separable with sufficient spacing
+    to permit time-division multiplexing without spectral overlap ambiguity
+  - A shared optical design (e.g., Cassegrain) can accommodate dual coating pairs
+    and dual filter materials covering all K bands
+  - Detector full-well capacity exceeds the ratio of peak transient flux to quiescent
+    flux by the required dynamic range factor
+  - Active stabilization bandwidth exceeds the inverse of the shortest temporal feature
+    of interest
   failure_modes:
-  - If two target regimes require the same filter material but different coating pairs that cannot be
-    co-fabricated on the same mirror half, band coverage is lost
-  - If the dynamic range of the target exceeds detector full-well capacity even with redundant attenuation
-    filters, saturation clips transient features irrecoverably
-  - If post-launch thermal or mechanical drift misaligns co-aligned telescopes beyond the software correction
-    tolerance, inter-band spatial registration degrades
-  - If contaminant buildup on optics is not periodically cleared, throughput drops non-uniformly across
-    bands, corrupting multi-band ratio diagnostics
+  - If two target regimes require the same filter material but different coating pairs
+    that cannot be co-fabricated on the same mirror half, band coverage is lost
+  - If the dynamic range of the target exceeds detector full-well capacity even with
+    redundant attenuation filters, saturation clips transient features irrecoverably
+  - If post-launch thermal or mechanical drift misaligns co-aligned telescopes beyond
+    the software correction tolerance, inter-band spatial registration degrades
+  - If contaminant buildup on optics is not periodically cleared, throughput drops
+    non-uniformly across bands, corrupting multi-band ratio diagnostics
 sources:
 - id: W2142234851
-  title: The Atmospheric Imaging Assembly (AIA) on the Solar Dynamics Observatory (SDO)
+  title: The Atmospheric Imaging Assembly (AIA) on the Solar Dynamics Observatory
+    (SDO)
   url: https://doi.org/10.1007/s11207-011-9776-8
 solves:
 - P-the-atmospheric-imaging-assembly-aia-on-the-solar-dynami
@@ -208,6 +227,7 @@ provenance:
     exec_on: eng-19
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

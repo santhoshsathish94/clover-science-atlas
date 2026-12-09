@@ -12,160 +12,181 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 230895576f2bb131103d1bd04b14589e7916cadc275563578b921f1415fd5f85
-one_sentence_insight: ENCODE systematically mapped functional elements in the human genome by deploying
-  multiple complementary high-throughput assays across 27 institutions, producing a comprehensive freely
-  accessible catalog of genome function.
-the_trick: Rather than relying on any single assay, ENCODE layered orthogonal experimental techniques—tiling
-  arrays, RNA-seq, DNaseI hypersensitivity, FAIRE, ChIP-seq, and DNA methylation profiling—each with matched
-  input or IgG controls and specialized peak-calling algorithms to filter sonication and sequencing biases.
-  This multi-assay design enabled cross-validation of every functional element call, so that a region
-  flagged by one method could be confirmed or rejected by an independent method operating on a different
-  biochemical principle.
-counterfactual: Without the multi-assay, multi-cell-type strategy with rigorous reproducibility standards,
-  the roughly one-third of the genome represented in steady-state RNA populations and the millions of
-  potential regulatory DNA regions would remain unannotated. GWAS-identified disease loci such as the
-  8q24 cancer-associated region would lack mechanistic interpretation, leaving statistical associations
-  without biological explanation.
+one_sentence_insight: ENCODE systematically mapped functional elements in the human
+  genome by deploying multiple complementary high-throughput assays across 27 institutions,
+  producing a comprehensive freely accessible catalog of genome function.
+the_trick: Rather than relying on any single assay, ENCODE layered orthogonal experimental
+  techniques—tiling arrays, RNA-seq, DNaseI hypersensitivity, FAIRE, ChIP-seq, and
+  DNA methylation profiling—each with matched input or IgG controls and specialized
+  peak-calling algorithms to filter sonication and sequencing biases. This multi-assay
+  design enabled cross-validation of every functional element call, so that a region
+  flagged by one method could be confirmed or rejected by an independent method operating
+  on a different biochemical principle.
+counterfactual: Without the multi-assay, multi-cell-type strategy with rigorous reproducibility
+  standards, the roughly one-third of the genome represented in steady-state RNA populations
+  and the millions of potential regulatory DNA regions would remain unannotated. GWAS-identified
+  disease loci such as the 8q24 cancer-associated region would lack mechanistic interpretation,
+  leaving statistical associations without biological explanation.
 enabling_conditions:
-- Seven Data Production Centers spanning 27 institutions generating complementary genome-wide data types
-  in parallel
-- Matched input chromatin or IgG control experiments for every ChIP-seq assay to identify false positives
-  from sonication and sequencing biases
-- Deep sequencing calibration demonstrating that approximately 80 million mapped reads robustly quantify
-  over 80 percent of the lowest-abundance gene class
-- Centralized Data Coordinating Center at UCSC enforcing reproducibility standards before public release
-- Integration with 1000 Genomes Project genotype data to connect functional annotations to allelic variation
+- Seven Data Production Centers spanning 27 institutions generating complementary
+  genome-wide data types in parallel
+- Matched input chromatin or IgG control experiments for every ChIP-seq assay to identify
+  false positives from sonication and sequencing biases
+- Deep sequencing calibration demonstrating that approximately 80 million mapped reads
+  robustly quantify over 80 percent of the lowest-abundance gene class
+- Centralized Data Coordinating Center at UCSC enforcing reproducibility standards
+  before public release
+- Integration with 1000 Genomes Project genotype data to connect functional annotations
+  to allelic variation
 problem_structure:
-  objects: The human genome as a linear sequence of approximately 3 billion base pairs, partitioned into
-    genes, transcripts, cis-regulatory regions (promoters, enhancers, silencers, insulators), chromatin
-    states (histone modifications), and DNA methylation patterns, each observable through distinct biochemical
-    assays.
-  unknown: A comprehensive genome-wide map assigning functional labels to every annotatable genomic locus,
-    including the identity, boundaries, abundance, and cell-type specificity of transcripts, regulatory
-    elements, and chromatin features.
-  constraints: Short-read sequencing cannot uniquely place reads in centromeric and telomeric segments
-    comprising roughly 15 percent of the genome due to segmental duplications and recent transposon insertions.
-    High-quality antibodies exist for only a fraction of the approximately 1500 human transcription factors.
-    Sequencing depth is finite and must be calibrated against transcript abundance to avoid systematic
+  objects: The human genome as a linear sequence of approximately 3 billion base pairs,
+    partitioned into genes, transcripts, cis-regulatory regions (promoters, enhancers,
+    silencers, insulators), chromatin states (histone modifications), and DNA methylation
+    patterns, each observable through distinct biochemical assays.
+  unknown: A comprehensive genome-wide map assigning functional labels to every annotatable
+    genomic locus, including the identity, boundaries, abundance, and cell-type specificity
+    of transcripts, regulatory elements, and chromatin features.
+  constraints: Short-read sequencing cannot uniquely place reads in centromeric and
+    telomeric segments comprising roughly 15 percent of the genome due to segmental
+    duplications and recent transposon insertions. High-quality antibodies exist for
+    only a fraction of the approximately 1500 human transcription factors. Sequencing
+    depth is finite and must be calibrated against transcript abundance to avoid systematic
     underdetection of low-abundance RNAs.
-  objective: Maximize the fraction of the genome correctly annotated with functional elements while controlling
-    false-positive rates across all assay types, subject to the constraint that each assay type has distinct
-    noise characteristics requiring orthogonal validation.
-  regime: Whole-genome scale with approximately 3 billion base pairs, requiring integration of data types
-    each operating at different spatial resolutions (nucleotide-level for TF binding, kilobase-level for
-    chromatin accessibility, gene-level for transcript quantification) across multiple cell lines.
-  invariants: Each functional element must be detectable by at least one assay and ideally corroborated
-    by an orthogonal assay operating on a different biochemical principle. Transcript abundance follows
-    a wide dynamic range spanning several orders of magnitude in RPKM, requiring depth calibration. Chromatin
-    accessibility and histone modification states are heritable through cell division, providing stable
-    targets for mapping.
+  objective: Maximize the fraction of the genome correctly annotated with functional
+    elements while controlling false-positive rates across all assay types, subject
+    to the constraint that each assay type has distinct noise characteristics requiring
+    orthogonal validation.
+  regime: Whole-genome scale with approximately 3 billion base pairs, requiring integration
+    of data types each operating at different spatial resolutions (nucleotide-level
+    for TF binding, kilobase-level for chromatin accessibility, gene-level for transcript
+    quantification) across multiple cell lines.
+  invariants: Each functional element must be detectable by at least one assay and
+    ideally corroborated by an orthogonal assay operating on a different biochemical
+    principle. Transcript abundance follows a wide dynamic range spanning several
+    orders of magnitude in RPKM, requiring depth calibration. Chromatin accessibility
+    and histone modification states are heritable through cell division, providing
+    stable targets for mapping.
 failed_attempts:
 - approach: Single-assay ChIP-seq for comprehensive transcription factor mapping
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: High-quality antibodies were available for only a fraction of the approximately 1500
-    transcription factors encoded in the human genome, making comprehensive TF mapping by ChIP-seq alone
-    impossible because the observable simply did not exist for most factors.
+  why_it_failed: High-quality antibodies were available for only a fraction of the
+    approximately 1500 transcription factors encoded in the human genome, making comprehensive
+    TF mapping by ChIP-seq alone impossible because the observable simply did not
+    exist for most factors.
   span: s:008
 - approach: Short-read sequencing for annotating repetitive genomic regions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Centromeric and telomeric segments comprising roughly 15 percent of the genome, enriched
-    in recent transposon insertions and segmental duplications, could not be reliably annotated because
-    short reads from these regions could not be placed uniquely within the genome.
+  why_it_failed: Centromeric and telomeric segments comprising roughly 15 percent
+    of the genome, enriched in recent transposon insertions and segmental duplications,
+    could not be reliably annotated because short reads from these regions could not
+    be placed uniquely within the genome.
   span: s:015
 - approach: Shallow RNA sequencing for transcript quantification
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Sequencing depth was a critical bottleneck; analyzing RNA transcripts required about
-    80 million mapped reads to yield robust quantification of more than 80 percent of the lowest abundance
-    class of genes at 2-19 RPKM, meaning shallow experiments systematically missed low-abundance transcripts
-    entirely.
+  why_it_failed: Sequencing depth was a critical bottleneck; analyzing RNA transcripts
+    required about 80 million mapped reads to yield robust quantification of more
+    than 80 percent of the lowest abundance class of genes at 2-19 RPKM, meaning shallow
+    experiments systematically missed low-abundance transcripts entirely.
   span: s:011
 - approach: ChIP-seq without matched input or IgG controls
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without proper input chromatin or control immunoprecipitation data, false positives introduced
-    by sonication biases or sequencing artifacts could not be distinguished from genuine protein-DNA or
-    histone modification signals, and different peak-calling algorithms varied widely in performance.
+  why_it_failed: Without proper input chromatin or control immunoprecipitation data,
+    false positives introduced by sonication biases or sequencing artifacts could
+    not be distinguished from genuine protein-DNA or histone modification signals,
+    and different peak-calling algorithms varied widely in performance.
   span: s:008
 - approach: Single-technology approaches for long-range chromatin interactions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: No single technology could resolve long-range chromatin interactions where enhancers
-    control genes from distances of tens to hundreds of kilobases through chromatin looping, requiring
-    the development of specialized methods like 5C for this purpose.
+  why_it_failed: No single technology could resolve long-range chromatin interactions
+    where enhancers control genes from distances of tens to hundreds of kilobases
+    through chromatin looping, requiring the development of specialized methods like
+    5C for this purpose.
   span: s:010
 operator_interface:
   requires:
-  - A high-dimensional target space that cannot be fully characterized by any single measurement modality
+  - A high-dimensional target space that cannot be fully characterized by any single
+    measurement modality
   - Multiple orthogonal measurement channels with independent noise profiles
   - Matched control or null-channel data for each measurement modality
   - Sufficient sampling depth calibrated to the lowest-abundance signal class of interest
   produces:
-  - A cross-validated catalog of functional elements where each element is confirmed by at least two independent
-    assay types
-  - Quantitative detection-probability curves mapping sampling depth to signal-class coverage
+  - A cross-validated catalog of functional elements where each element is confirmed
+    by at least two independent assay types
+  - Quantitative detection-probability curves mapping sampling depth to signal-class
+    coverage
   - A reproducible, publicly accessible integrated annotation with quality metadata
   conflicts_with:
-  - Target regions with repetitive or duplicated structure where short-read placement is ambiguous
+  - Target regions with repetitive or duplicated structure where short-read placement
+    is ambiguous
   - Targets lacking high-quality specific binding reagents for any assay channel
-  - Systems whose functional state varies continuously across a vast unenumerated space of conditions
+  - Systems whose functional state varies continuously across a vast unenumerated
+    space of conditions
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a high-dimensional characterization problem into multiple orthogonal measurement
-    layers, each capturing a distinct facet of the target with independent noise, then integrate across
-    layers with matched controls to cross-validate every element call and achieve coverage unattainable
-    by any single layer.
+  abstract_form: 'Decompose a high-dimensional characterization problem into multiple
+    orthogonal measurement layers, each capturing a distinct facet of the target with
+    independent noise, then integrate across layers with matched controls to cross-validate
+    every element call and achieve coverage unattainable by any single layer.
 
     '
-  before_state: 'A target space of unknown dimensionality and complexity where no single measurement modality
-    can reliably distinguish signal from noise across all feature classes, and where the full set of relevant
-    features is unknown a priori.
+  before_state: 'A target space of unknown dimensionality and complexity where no
+    single measurement modality can reliably distinguish signal from noise across
+    all feature classes, and where the full set of relevant features is unknown a
+    priori.
 
     '
-  obstacle: 'Each individual measurement channel has systematic biases (e.g., reagent specificity gaps,
-    sampling-depth saturation, placement ambiguity in repetitive regions) that cause false negatives for
-    certain feature classes and false positives from channel-specific artifacts; no single channel''s
-    noise profile covers all feature classes, so any one assay alone leaves critical regions of the target
+  obstacle: 'Each individual measurement channel has systematic biases (e.g., reagent
+    specificity gaps, sampling-depth saturation, placement ambiguity in repetitive
+    regions) that cause false negatives for certain feature classes and false positives
+    from channel-specific artifacts; no single channel''s noise profile covers all
+    feature classes, so any one assay alone leaves critical regions of the target
     space unannotated or misannotated.
 
     '
-  transformation: 'Deploy K orthogonal measurement modalities, each with its own noise model and matched
-    null-control channel; apply modality-specific peak-calling or quantification algorithms calibrated
-    by sampling-depth saturation analysis; integrate results across modalities so that a feature call
-    is retained only when corroborated by at least two independent channels, thereby suppressing per-channel
-    false positives while recovering feature classes invisible to any single channel.
+  transformation: 'Deploy K orthogonal measurement modalities, each with its own noise
+    model and matched null-control channel; apply modality-specific peak-calling or
+    quantification algorithms calibrated by sampling-depth saturation analysis; integrate
+    results across modalities so that a feature call is retained only when corroborated
+    by at least two independent channels, thereby suppressing per-channel false positives
+    while recovering feature classes invisible to any single channel.
 
     '
-  invariant_exploited: 'Orthogonality of noise profiles across measurement modalities: systematic biases
-    in one channel are uncorrelated with biases in another, so cross-modal corroboration acts as a filter
-    that exponentially suppresses false positives (analogous to independent-error intersection in coding
-    theory) while the union of channel-specific sensitivities covers a strictly larger feature space than
-    any single channel.
+  invariant_exploited: 'Orthogonality of noise profiles across measurement modalities:
+    systematic biases in one channel are uncorrelated with biases in another, so cross-modal
+    corroboration acts as a filter that exponentially suppresses false positives (analogous
+    to independent-error intersection in coding theory) while the union of channel-specific
+    sensitivities covers a strictly larger feature space than any single channel.
 
     '
-  cost_paid: 'K-fold increase in experimental throughput and cost (K orthogonal assays per sample), plus
-    computational cost of modality-specific calibration and cross-modal integration; residual coverage
-    gap in regions where all channels share a common blind spot (e.g., repetitive sequences unresolvable
-    by short-read placement regardless of modality).
+  cost_paid: 'K-fold increase in experimental throughput and cost (K orthogonal assays
+    per sample), plus computational cost of modality-specific calibration and cross-modal
+    integration; residual coverage gap in regions where all channels share a common
+    blind spot (e.g., repetitive sequences unresolvable by short-read placement regardless
+    of modality).
 
     '
   preconditions:
-  - At least two measurement modalities with provably independent or near-independent noise profiles are
-    available for the target
-  - Each modality admits a matched null-control (e.g., IgG, input chromatin) enabling artifact subtraction
-  - Sampling depth per modality is calibrated to saturate detection probability for the lowest-abundance
-    signal class of interest
-  - The target space admits decomposition into discrete, enumerable elements that can be compared across
-    modalities
+  - At least two measurement modalities with provably independent or near-independent
+    noise profiles are available for the target
+  - Each modality admits a matched null-control (e.g., IgG, input chromatin) enabling
+    artifact subtraction
+  - Sampling depth per modality is calibrated to saturate detection probability for
+    the lowest-abundance signal class of interest
+  - The target space admits decomposition into discrete, enumerable elements that
+    can be compared across modalities
   failure_modes:
-  - When all available modalities share a common structural blind spot (e.g., repetitive regions), cross-modal
-    corroboration cannot recover the missing features
-  - When the number of target feature classes exceeds the number of available high-quality orthogonal
-    assays, some classes remain systematically undetected
-  - When the target space is too large or heterogeneous (e.g., thousands of distinct cell states), exhaustive
-    multi-assay coverage becomes infeasible and the cross-validation guarantee degrades to a sparse sample
+  - When all available modalities share a common structural blind spot (e.g., repetitive
+    regions), cross-modal corroboration cannot recover the missing features
+  - When the number of target feature classes exceeds the number of available high-quality
+    orthogonal assays, some classes remain systematically undetected
+  - When the target space is too large or heterogeneous (e.g., thousands of distinct
+    cell states), exhaustive multi-assay coverage becomes infeasible and the cross-validation
+    guarantee degrades to a sparse sample
 sources:
 - id: PMC-3079585
   title: A User's Guide to the Encyclopedia of DNA Elements (ENCODE)
@@ -213,6 +234,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: cellular_in_vitro
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,166 +12,186 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 10c3cfef5d79824b1634f447cdc32be2b765095cea366f8fc65177a0c3abcabe
-one_sentence_insight: A sharp post-1990s rise in atmospheric vapor pressure deficit, driven by warming
-  and declining oceanic evaporation, stalled global vegetation greening by offsetting CO₂ fertilization.
-the_trick: The authors combined four independent global climate datasets, two satellite GPP models, and
-  a revised EC-LUE model with an explicit VPD constraint scalar to isolate VPD's causal contribution from
-  confounded drivers like temperature, radiation, and CO₂. Partial correlation analysis after detrending
-  and removing temperature, radiation, and CO₂ effects revealed that VPD alone negatively correlated with
-  vegetation greenness over 62% of vegetated areas, while factorial simulations quantified the GPP penalty
-  at 0.23–0.31 Pg C year⁻¹.
-counterfactual: Without the VPD constraint scalar and multi-dataset convergence strategy, the post-1990s
-  greening stall would remain an unexplained anomaly, and CO₂ fertilization would be incorrectly assumed
-  to drive continuous net greening. Current Earth system models lacking VPD sensitivity would overestimate
-  future carbon uptake by missing a penalty comparable to the CO₂ benefit.
+one_sentence_insight: A sharp post-1990s rise in atmospheric vapor pressure deficit,
+  driven by warming and declining oceanic evaporation, stalled global vegetation greening
+  by offsetting CO₂ fertilization.
+the_trick: The authors combined four independent global climate datasets, two satellite
+  GPP models, and a revised EC-LUE model with an explicit VPD constraint scalar to
+  isolate VPD's causal contribution from confounded drivers like temperature, radiation,
+  and CO₂. Partial correlation analysis after detrending and removing temperature,
+  radiation, and CO₂ effects revealed that VPD alone negatively correlated with vegetation
+  greenness over 62% of vegetated areas, while factorial simulations quantified the
+  GPP penalty at 0.23–0.31 Pg C year⁻¹.
+counterfactual: Without the VPD constraint scalar and multi-dataset convergence strategy,
+  the post-1990s greening stall would remain an unexplained anomaly, and CO₂ fertilization
+  would be incorrectly assumed to drive continuous net greening. Current Earth system
+  models lacking VPD sensitivity would overestimate future carbon uptake by missing
+  a penalty comparable to the CO₂ benefit.
 enabling_conditions:
-- Four independent global climate datasets (CRU, ERA-Interim, HadISDH, MERRA) converging on a late-1990s
-  VPD turning point
-- Identification of oceanic evaporation decline (~2.08 mm/year decrease) as the dominant moisture-supply
-  mechanism
-- Revised EC-LUE model with explicit VPD constraint scalar (Ws) calibrated at 50 EC towers and validated
-  at 41 independent towers
-- Partial correlation design that detrends and removes temperature, radiation, and CO₂ to isolate VPD's
-  independent signal
-- Five satellite NDVI/LAI products and tree-ring data from 171 sites providing independent vegetation-response
-  confirmation
+- Four independent global climate datasets (CRU, ERA-Interim, HadISDH, MERRA) converging
+  on a late-1990s VPD turning point
+- Identification of oceanic evaporation decline (~2.08 mm/year decrease) as the dominant
+  moisture-supply mechanism
+- Revised EC-LUE model with explicit VPD constraint scalar (Ws) calibrated at 50 EC
+  towers and validated at 41 independent towers
+- Partial correlation design that detrends and removes temperature, radiation, and
+  CO₂ to isolate VPD's independent signal
+- Five satellite NDVI/LAI products and tree-ring data from 171 sites providing independent
+  vegetation-response confirmation
 problem_structure:
-  objects: Global atmospheric vapor pressure deficit (VPD, kPa), satellite-derived vegetation indices
-    (NDVI, LAI), gross primary production (GPP, Pg C/year), saturated and actual vapor pressure, oceanic
-    evaporation rate (mm/year), CO₂ concentration (ppm), and air temperature (K).
-  unknown: The causal contribution of VPD increase to the post-1990s stall in global GPP, quantified as
-    the GPP decrease attributable to VPD relative to the CO₂ fertilization benefit, and the physical mechanism
-    driving the VPD turning point.
-  constraints: VPD is a composite variable (saturated minus actual vapor pressure) strongly correlated
-    with temperature, requiring partial correlation to disentangle. VPD sensitivity must be isolated from
-    radiation, CO₂, and temperature confounders. Most terrestrial ecosystem models fail to capture VPD
-    sensitivity, limiting model-based validation.
-  objective: Identify and quantify the specific atmospheric driver (VPD) responsible for the post-1990s
-    reversal in global vegetation greening, and determine whether its negative impact offsets or dominates
-    the positive CO₂ fertilization effect on GPP.
-  regime: Global terrestrial biosphere over 1982–2015, with a regime break around 1998–1999 where VPD
-    trends shift from gradual to sharply accelerating (1.66–17× stronger). Satellite era with concurrent
-    multi-product coverage.
-  invariants: Clausius-Clapeyron relationship (~7%/K increase in saturated vapor pressure per degree warming)
-    holds throughout. Oceanic evaporation supplies ~85% of atmospheric water vapor. The CO₂ fertilization
-    sensitivity (βCO₂ ≈ 19.01 Pg C per 100 ppm) remains positive and roughly constant across the study
-    period.
+  objects: Global atmospheric vapor pressure deficit (VPD, kPa), satellite-derived
+    vegetation indices (NDVI, LAI), gross primary production (GPP, Pg C/year), saturated
+    and actual vapor pressure, oceanic evaporation rate (mm/year), CO₂ concentration
+    (ppm), and air temperature (K).
+  unknown: The causal contribution of VPD increase to the post-1990s stall in global
+    GPP, quantified as the GPP decrease attributable to VPD relative to the CO₂ fertilization
+    benefit, and the physical mechanism driving the VPD turning point.
+  constraints: VPD is a composite variable (saturated minus actual vapor pressure)
+    strongly correlated with temperature, requiring partial correlation to disentangle.
+    VPD sensitivity must be isolated from radiation, CO₂, and temperature confounders.
+    Most terrestrial ecosystem models fail to capture VPD sensitivity, limiting model-based
+    validation.
+  objective: Identify and quantify the specific atmospheric driver (VPD) responsible
+    for the post-1990s reversal in global vegetation greening, and determine whether
+    its negative impact offsets or dominates the positive CO₂ fertilization effect
+    on GPP.
+  regime: Global terrestrial biosphere over 1982–2015, with a regime break around
+    1998–1999 where VPD trends shift from gradual to sharply accelerating (1.66–17×
+    stronger). Satellite era with concurrent multi-product coverage.
+  invariants: Clausius-Clapeyron relationship (~7%/K increase in saturated vapor pressure
+    per degree warming) holds throughout. Oceanic evaporation supplies ~85% of atmospheric
+    water vapor. The CO₂ fertilization sensitivity (βCO₂ ≈ 19.01 Pg C per 100 ppm)
+    remains positive and roughly constant across the study period.
 failed_attempts:
-- approach: Prior studies attributing greening trends solely to CO₂ fertilization without quantifying
-    large-scale VPD constraints
+- approach: Prior studies attributing greening trends solely to CO₂ fertilization
+    without quantifying large-scale VPD constraints
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior studies had not quantified the large-scale constraints of VPD changes on vegetation
-    growth, leaving the reversal mechanism unidentified at global scale, and VPD's strong correlation
-    with air temperature made it impossible to isolate VPD's independent effect without careful partial
-    correlation designs.
+  why_it_failed: Prior studies had not quantified the large-scale constraints of VPD
+    changes on vegetation growth, leaving the reversal mechanism unidentified at global
+    scale, and VPD's strong correlation with air temperature made it impossible to
+    isolate VPD's independent effect without careful partial correlation designs.
   span: s:004
-- approach: Reliance on long-term globally averaged land surface relative humidity trends as a proxy for
-    atmospheric water demand
+- approach: Reliance on long-term globally averaged land surface relative humidity
+    trends as a proxy for atmospheric water demand
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The long-term trend of globally averaged land surface relative humidity appeared statistically
-    insignificant, masking a sharp decrease observed since 2000 that implied a sharp increase in land
-    surface VPD, so the regime break was invisible to this aggregate metric.
+  why_it_failed: The long-term trend of globally averaged land surface relative humidity
+    appeared statistically insignificant, masking a sharp decrease observed since
+    2000 that implied a sharp increase in land surface VPD, so the regime break was
+    invisible to this aggregate metric.
   span: s:003
-- approach: Standard terrestrial ecosystem models (TRENDY ensemble) used to project vegetation response
-    to VPD
+- approach: Standard terrestrial ecosystem models (TRENDY ensemble) used to project
+    vegetation response to VPD
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Most of the 10 TRENDY models showed lower GPP sensitivity to VPD than satellite-based
-    models, and only the CLASS model reproduced the post-1990s GPP decrease, meaning standard models lacked
-    the expressiveness to capture VPD-driven vegetation stress.
+  why_it_failed: Most of the 10 TRENDY models showed lower GPP sensitivity to VPD
+    than satellite-based models, and only the CLASS model reproduced the post-1990s
+    GPP decrease, meaning standard models lacked the expressiveness to capture VPD-driven
+    vegetation stress.
   span: s:021
 operator_interface:
   requires:
-  - A composite driver variable decomposable into at least two physically distinct sub-components (e.g.,
-    supply-side and demand-side)
-  - At least two independent observational datasets covering the same spatiotemporal domain for convergence
-    verification
-  - A set of confounding covariates that can be held fixed or residualized out in partial-correlation
-    or factorial designs
-  - A response variable measurable at sufficient temporal resolution to detect a turning point via piecewise
-    regression
+  - A composite driver variable decomposable into at least two physically distinct
+    sub-components (e.g., supply-side and demand-side)
+  - At least two independent observational datasets covering the same spatiotemporal
+    domain for convergence verification
+  - A set of confounding covariates that can be held fixed or residualized out in
+    partial-correlation or factorial designs
+  - A response variable measurable at sufficient temporal resolution to detect a turning
+    point via piecewise regression
   produces:
-  - Quantified per-driver contribution to response change (magnitude and sign) with uncertainty bounds
-  - A verified turning point in the composite driver with multi-dataset convergence confirmation
+  - Quantified per-driver contribution to response change (magnitude and sign) with
+    uncertainty bounds
+  - A verified turning point in the composite driver with multi-dataset convergence
+    confirmation
   - A counterfactual estimate of the response absent the identified driver change
   conflicts_with:
-  - When the composite driver's sub-components are themselves strongly collinear and cannot be residualized
-    without severe variance inflation (Frisch–Waugh–Lovell 1/sin²θ blow-up)
-  - When the response variable's process model lacks the relevant driver as an explicit term, causing
-    systematic underestimation of the driver's effect
+  - When the composite driver's sub-components are themselves strongly collinear and
+    cannot be residualized without severe variance inflation (Frisch–Waugh–Lovell
+    1/sin²θ blow-up)
+  - When the response variable's process model lacks the relevant driver as an explicit
+    term, causing systematic underestimation of the driver's effect
 operator_card:
   operator_class: partialling_out
-  abstract_form: 'A composite driver formed as the product of two sub-components (one supply-side, one
-    demand-side) is decomposed; each sub-component''s independent contribution to a response variable
-    is isolated by residualizing out confounding covariates via partial correlation and factorial simulation,
-    then the net effect is computed as the sum of signed sub-component contributions.
+  abstract_form: 'A composite driver formed as the product of two sub-components (one
+    supply-side, one demand-side) is decomposed; each sub-component''s independent
+    contribution to a response variable is isolated by residualizing out confounding
+    covariates via partial correlation and factorial simulation, then the net effect
+    is computed as the sum of signed sub-component contributions.
 
     '
-  before_state: 'A response variable exhibits a clear trend reversal (positive trend stalls to negative)
-    coincident with a turning point in a composite driver, but the composite driver''s sub-components
-    are confounded with each other and with additional covariates, making it impossible to attribute the
-    reversal to any specific sub-component or to distinguish the composite driver''s effect from confounders.
+  before_state: 'A response variable exhibits a clear trend reversal (positive trend
+    stalls to negative) coincident with a turning point in a composite driver, but
+    the composite driver''s sub-components are confounded with each other and with
+    additional covariates, making it impossible to attribute the reversal to any specific
+    sub-component or to distinguish the composite driver''s effect from confounders.
 
     '
-  obstacle: 'The composite driver is a nonlinear function of multiple sub-components (e.g., a demand-side
-    exponential in temperature minus a supply-side moisture term), and these sub-components are themselves
-    correlated with external covariates (e.g., radiation, concentration of a fertilizing agent). Naive
-    marginal correlations between the composite driver and the response are confounded by all sub-components
-    and covariates simultaneously, so no single-driver causal contribution can be read off from bivariate
-    analysis.
+  obstacle: 'The composite driver is a nonlinear function of multiple sub-components
+    (e.g., a demand-side exponential in temperature minus a supply-side moisture term),
+    and these sub-components are themselves correlated with external covariates (e.g.,
+    radiation, concentration of a fertilizing agent). Naive marginal correlations
+    between the composite driver and the response are confounded by all sub-components
+    and covariates simultaneously, so no single-driver causal contribution can be
+    read off from bivariate analysis.
 
     '
-  transformation: '(1) Decompose the composite driver into its two physically distinct sub-components.
-    (2) Apply piecewise linear regression to each sub-component and the response across multiple independent
-    datasets to identify a shared turning point. (3) Residualize the response and the composite driver
-    against all confounding covariates (partial correlation), then test for significant residual correlation.
-    (4) Construct a factorial simulation: run a process model with and without the composite-driver constraint
-    term, and attribute the difference in model output to the composite driver''s contribution. (5) Quantify
-    the per-unit sensitivity of the response to the composite driver and multiply by the observed post-turning-point
+  transformation: '(1) Decompose the composite driver into its two physically distinct
+    sub-components. (2) Apply piecewise linear regression to each sub-component and
+    the response across multiple independent datasets to identify a shared turning
+    point. (3) Residualize the response and the composite driver against all confounding
+    covariates (partial correlation), then test for significant residual correlation.
+    (4) Construct a factorial simulation: run a process model with and without the
+    composite-driver constraint term, and attribute the difference in model output
+    to the composite driver''s contribution. (5) Quantify the per-unit sensitivity
+    of the response to the composite driver and multiply by the observed post-turning-point
     trend to obtain the absolute contribution.
 
     '
-  invariant_exploited: 'The composite driver''s sub-components have distinct physical origins and temporal
-    signatures (one follows a thermodynamic exponential law, the other follows a hydrological cycle),
-    so their turning points are separable in time even when their marginal correlations with the response
-    are confounded. The partial-correlation step exploits the near-orthogonality of the residualized driver
-    and residualized confounders after detrending.
+  invariant_exploited: 'The composite driver''s sub-components have distinct physical
+    origins and temporal signatures (one follows a thermodynamic exponential law,
+    the other follows a hydrological cycle), so their turning points are separable
+    in time even when their marginal correlations with the response are confounded.
+    The partial-correlation step exploits the near-orthogonality of the residualized
+    driver and residualized confounders after detrending.
 
     '
-  cost_paid: 'Partial correlation residualization against multiple confounders inflates variance by 1/sin²(θ)
-    where θ is the angle between the residualized driver and the residualized confounder space; here the
-    near-collinearity between the composite driver and temperature means the effective sample size for
-    isolating the driver''s independent effect is reduced. Additionally, the process model must be augmented
-    with an explicit constraint term not present in the original formulation, requiring recalibration
-    at flux-tower sites and introducing model-structure uncertainty (most existing models lack this term
-    and systematically underestimate the effect).
+  cost_paid: 'Partial correlation residualization against multiple confounders inflates
+    variance by 1/sin²(θ) where θ is the angle between the residualized driver and
+    the residualized confounder space; here the near-collinearity between the composite
+    driver and temperature means the effective sample size for isolating the driver''s
+    independent effect is reduced. Additionally, the process model must be augmented
+    with an explicit constraint term not present in the original formulation, requiring
+    recalibration at flux-tower sites and introducing model-structure uncertainty
+    (most existing models lack this term and systematically underestimate the effect).
 
     '
   preconditions:
-  - The composite driver must be expressible as a function of at least two sub-components with distinct
-    physical drivers and measurable temporal trends
-  - At least two independent observational datasets must cover the same spatiotemporal domain to confirm
-    the turning point is not an artifact of a single dataset
-  - Confounding covariates must be measurable and residualizable (not perfectly collinear with the composite
-    driver)
-  - The response variable must be observable at sufficient temporal resolution (sub-annual to annual)
-    to detect a turning point via piecewise regression
-  - A process model of the response must exist (or be constructible) that can be augmented with an explicit
-    constraint term for factorial attribution
+  - The composite driver must be expressible as a function of at least two sub-components
+    with distinct physical drivers and measurable temporal trends
+  - At least two independent observational datasets must cover the same spatiotemporal
+    domain to confirm the turning point is not an artifact of a single dataset
+  - Confounding covariates must be measurable and residualizable (not perfectly collinear
+    with the composite driver)
+  - The response variable must be observable at sufficient temporal resolution (sub-annual
+    to annual) to detect a turning point via piecewise regression
+  - A process model of the response must exist (or be constructible) that can be augmented
+    with an explicit constraint term for factorial attribution
   failure_modes:
-  - When the composite driver and its dominant sub-component are nearly perfectly collinear (e.g., the
-    supply-side sub-component is negligible relative to the demand-side), partial correlation cannot separate
-    them and the residualized driver is dominated by noise (Frisch–Waugh–Lovell variance inflation)
-  - When the process model used for factorial simulation lacks the relevant constraint term and cannot
-    be augmented (e.g., black-box models), the driver's contribution is systematically underestimated,
-    as demonstrated by most TRENDY models failing to reproduce the observed response reversal
-  - When the turning point is not shared across sub-components (e.g., supply-side trend reverses at a
-    different time than demand-side), the composite driver's trend is non-stationary and piecewise attribution
-    breaks down
-  - When local feedbacks (e.g., soil moisture, land–atmosphere coupling) dominate over the global-scale
-    sub-components, the global decomposition does not hold regionally
+  - When the composite driver and its dominant sub-component are nearly perfectly
+    collinear (e.g., the supply-side sub-component is negligible relative to the demand-side),
+    partial correlation cannot separate them and the residualized driver is dominated
+    by noise (Frisch–Waugh–Lovell variance inflation)
+  - When the process model used for factorial simulation lacks the relevant constraint
+    term and cannot be augmented (e.g., black-box models), the driver's contribution
+    is systematically underestimated, as demonstrated by most TRENDY models failing
+    to reproduce the observed response reversal
+  - When the turning point is not shared across sub-components (e.g., supply-side
+    trend reverses at a different time than demand-side), the composite driver's trend
+    is non-stationary and piecewise attribution breaks down
+  - When local feedbacks (e.g., soil moisture, land–atmosphere coupling) dominate
+    over the global-scale sub-components, the global decomposition does not hold regionally
 sources:
 - id: PMC-6693914
   title: Increased atmospheric vapor pressure deficit reduces global vegetation growth
@@ -218,6 +238,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

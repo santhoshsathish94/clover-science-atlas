@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3021840
 kind: solved_problem
-title: 'FieldTrip: Open Source Software for Advanced Analysis of MEG, EEG, and Invasive Electrophysiological
-  Data'
+title: 'FieldTrip: Open Source Software for Advanced Analysis of MEG, EEG, and Invasive
+  Electrophysiological Data'
 year: 2010
 streams:
 - neuroscience
@@ -13,162 +13,187 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: b1c254225b044a1a7ab7be932318363f69b1dd1593c23c0614e1b3da79268c2c
-one_sentence_insight: FieldTrip unified fragmented MEG/EEG analysis by separating stable high-level functions
-  from modifiable low-level internals, connected through parsimonious data structures that carry both
-  numeric data and full processing history.
-the_trick: Split the toolbox into two layers—high-level functions with a stable, consistent call interface
-  that maps one-to-one to analysis steps, and low-level functions organized by computation type that can
-  be freely modified—connected by parsimonious data structures carrying both numeric data and interpretive
-  metadata. Every output data structure also carries a nested configuration field that preserves the full
-  processing history, so any pipeline stage can be inspected, reproduced, or re-parameterized without
+one_sentence_insight: FieldTrip unified fragmented MEG/EEG analysis by separating
+  stable high-level functions from modifiable low-level internals, connected through
+  parsimonious data structures that carry both numeric data and full processing history.
+the_trick: Split the toolbox into two layers—high-level functions with a stable, consistent
+  call interface that maps one-to-one to analysis steps, and low-level functions organized
+  by computation type that can be freely modified—connected by parsimonious data structures
+  carrying both numeric data and interpretive metadata. Every output data structure
+  also carries a nested configuration field that preserves the full processing history,
+  so any pipeline stage can be inspected, reproduced, or re-parameterized without
   bespoke glue code.
-counterfactual: Without the two-layer architecture and parsimonious data structures, each new analysis
-  method would require building its own data I/O, visualization, and batch-processing scaffolding from
-  scratch, and users could not mix-and-match functions into custom pipelines or batch-process across subjects
-  without bespoke glue code.
+counterfactual: Without the two-layer architecture and parsimonious data structures,
+  each new analysis method would require building its own data I/O, visualization,
+  and batch-processing scaffolding from scratch, and users could not mix-and-match
+  functions into custom pipelines or batch-process across subjects without bespoke
+  glue code.
 enabling_conditions:
 - MATLAB as the host language with a scriptable command-line interface (no GUI dependency)
 - GNU public license enabling free distribution and community contribution
-- Parsimonious yet complete data structures (raw, freq, timelock, etc.) that all functions consume and
-  produce
+- Parsimonious yet complete data structures (raw, freq, timelock, etc.) that all functions
+  consume and produce
 - Nested configuration field in every data structure preserving full processing provenance
-- Modular low-level layer organized by computation type (fileio, preproc, specest, forward, connectivity,
-  multivariate) allowing independent modification
-- Shared code modules with complementary packages (SPM8, EEGLAB, BESA) for fileio, forward, and preproc
+- Modular low-level layer organized by computation type (fileio, preproc, specest,
+  forward, connectivity, multivariate) allowing independent modification
+- Shared code modules with complementary packages (SPM8, EEGLAB, BESA) for fileio,
+  forward, and preproc
 problem_structure:
-  objects: Electrophysiological recordings (MEG, EEG, invasive) as multi-channel time-series arrays, organized
-    into trials with associated channel labels, time vectors, and event markers; plus metadata describing
-    acquisition system, filter settings, and preprocessing history.
-  unknown: The correct analysis pipeline—preprocessing, time-frequency decomposition, source reconstruction,
-    connectivity estimation, and statistical inference—that maps raw multi-channel recordings onto interpretable
-    neural quantities (event-related fields, spectral power, source estimates, connectivity matrices)
-    with reproducible provenance.
-  constraints: Data formats vary widely across acquisition systems; datasets are large and multi-subject;
-    methods are constantly evolving; the platform must serve both experimental neuroscientists (reliability,
-    ease of use) and methods developers (extensibility, deployability on real data); batch processing
-    across subjects must be scriptable without GUI interaction.
-  objective: Provide a single open-source platform covering the full analysis chain from raw data reading
-    through statistical inference, with a stable function-call interface, parsimonious data representations,
-    and modular extensibility so that new algorithms can be added and shared without rebuilding infrastructure.
-  regime: Multi-subject cognitive neuroscience experiments with hundreds to thousands of trials per subject,
-    dozens to hundreds of channels, and analysis pipelines spanning preprocessing through group-level
-    statistics; software regime of 100+ high-level functions and 800+ low-level functions in ~100K lines
-    of MATLAB.
-  invariants: Every data structure carries both numeric data and interpretive metadata; every output preserves
-    the full nested configuration history of all preceding pipeline stages; the high-level function call
-    interface remains stable and consistent across analysis steps; low-level functions remain independently
-    modifiable without breaking high-level consumers.
+  objects: Electrophysiological recordings (MEG, EEG, invasive) as multi-channel time-series
+    arrays, organized into trials with associated channel labels, time vectors, and
+    event markers; plus metadata describing acquisition system, filter settings, and
+    preprocessing history.
+  unknown: The correct analysis pipeline—preprocessing, time-frequency decomposition,
+    source reconstruction, connectivity estimation, and statistical inference—that
+    maps raw multi-channel recordings onto interpretable neural quantities (event-related
+    fields, spectral power, source estimates, connectivity matrices) with reproducible
+    provenance.
+  constraints: Data formats vary widely across acquisition systems; datasets are large
+    and multi-subject; methods are constantly evolving; the platform must serve both
+    experimental neuroscientists (reliability, ease of use) and methods developers
+    (extensibility, deployability on real data); batch processing across subjects
+    must be scriptable without GUI interaction.
+  objective: Provide a single open-source platform covering the full analysis chain
+    from raw data reading through statistical inference, with a stable function-call
+    interface, parsimonious data representations, and modular extensibility so that
+    new algorithms can be added and shared without rebuilding infrastructure.
+  regime: Multi-subject cognitive neuroscience experiments with hundreds to thousands
+    of trials per subject, dozens to hundreds of channels, and analysis pipelines
+    spanning preprocessing through group-level statistics; software regime of 100+
+    high-level functions and 800+ low-level functions in ~100K lines of MATLAB.
+  invariants: Every data structure carries both numeric data and interpretive metadata;
+    every output preserves the full nested configuration history of all preceding
+    pipeline stages; the high-level function call interface remains stable and consistent
+    across analysis steps; low-level functions remain independently modifiable without
+    breaking high-level consumers.
 failed_attempts:
-- approach: GUI-centric software design where the graphical interface is the central structure for the
-    end user
+- approach: GUI-centric software design where the graphical interface is the central
+    structure for the end user
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: GUI-centric design forced developers to adhere to the GUI structure, making it difficult
-    to add new algorithms or combine functions flexibly, and users were locked into fixed analysis workflows
-    unable to script batch processing across subjects or systematically explore parameter settings.
+  why_it_failed: GUI-centric design forced developers to adhere to the GUI structure,
+    making it difficult to add new algorithms or combine functions flexibly, and users
+    were locked into fixed analysis workflows unable to script batch processing across
+    subjects or systematically explore parameter settings.
   span: s:009
-- approach: Fragmented landscape of independent toolboxes each handling their own data I/O and visualization
+- approach: Fragmented landscape of independent toolboxes each handling their own
+    data I/O and visualization
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Without a unified data-reading layer or parsimonious data representation, each analysis
-    tool had to handle file I/O independently, code was written repeatedly, collaboration between toolboxes
-    was rare, and the gap between methodological innovation and practical use remained wide.
+  why_it_failed: Without a unified data-reading layer or parsimonious data representation,
+    each analysis tool had to handle file I/O independently, code was written repeatedly,
+    collaboration between toolboxes was rare, and the gap between methodological innovation
+    and practical use remained wide.
   span: s:038
-- approach: Absence of a stable function-call interface or parsimonious data representation for methods
-    developers
+- approach: Absence of a stable function-call interface or parsimonious data representation
+    for methods developers
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Methods developers had no easy way to contribute new algorithms because there was no
-    parsimonious data representation or stable function-call interface to build upon, leaving no common
-    platform for deploying new methods on real-world data and receiving community feedback.
+  why_it_failed: Methods developers had no easy way to contribute new algorithms because
+    there was no parsimonious data representation or stable function-call interface
+    to build upon, leaving no common platform for deploying new methods on real-world
+    data and receiving community feedback.
   span: s:035
 operator_interface:
   requires:
-  - A heterogeneous set of input formats that can be parsed into a common parsimonious data structure
-    carrying both numeric arrays and interpretive metadata
-  - A stable, one-to-one mapping from each processing step to a high-level function with a consistent
-    call signature
-  - A modular low-level layer organized by computation type that can be independently modified or replaced
+  - A heterogeneous set of input formats that can be parsed into a common parsimonious
+    data structure carrying both numeric arrays and interpretive metadata
+  - A stable, one-to-one mapping from each processing step to a high-level function
+    with a consistent call signature
+  - A modular low-level layer organized by computation type that can be independently
+    modified or replaced
   produces:
-  - A composable pipeline where any high-level function's output is a valid input to any downstream high-level
-    function via shared data structures
-  - Full processing provenance preserved at every stage via a nested configuration field attached to each
-    output data structure
-  - Batch-processable scripts that can be wrapped in loops over external indices without modifying core
-    analysis logic
+  - A composable pipeline where any high-level function's output is a valid input
+    to any downstream high-level function via shared data structures
+  - Full processing provenance preserved at every stage via a nested configuration
+    field attached to each output data structure
+  - Batch-processable scripts that can be wrapped in loops over external indices without
+    modifying core analysis logic
   conflicts_with:
-  - Environments requiring a graphical user interface as the primary interaction model (no GUI is provided)
-  - Pipelines where intermediate results must be automatically retained without explicit variable assignment
-    or disk I/O
-  - Domains requiring creation of specialized geometric or structural artifacts not covered by the modular
-    low-level layer
+  - Environments requiring a graphical user interface as the primary interaction model
+    (no GUI is provided)
+  - Pipelines where intermediate results must be automatically retained without explicit
+    variable assignment or disk I/O
+  - Domains requiring creation of specialized geometric or structural artifacts not
+    covered by the modular low-level layer
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a fragmented ecosystem of N heterogeneous analysis tools—each with its own data
-    format, I/O layer, and invocation pattern—into a single unified platform by factoring the system into
-    (1) a stable high-level interface layer with one-to-one function-to-step mapping, (2) parsimonious
-    data structures that carry both numeric payloads and interpretive metadata, and (3) a modular low-level
-    layer organized by computation type, such that any function''s output is a valid input to any other
-    function and full provenance is preserved via a nested configuration field.
+  abstract_form: 'Reduce a fragmented ecosystem of N heterogeneous analysis tools—each
+    with its own data format, I/O layer, and invocation pattern—into a single unified
+    platform by factoring the system into (1) a stable high-level interface layer
+    with one-to-one function-to-step mapping, (2) parsimonious data structures that
+    carry both numeric payloads and interpretive metadata, and (3) a modular low-level
+    layer organized by computation type, such that any function''s output is a valid
+    input to any other function and full provenance is preserved via a nested configuration
+    field.
 
     '
-  before_state: 'A collection of M independent analysis tools, each with its own proprietary data format,
-    its own file I/O routines, its own visualization scaffolding, and its own (often GUI-bound) invocation
-    pattern. No shared data representation exists between tools, so composing two tools requires bespoke
-    glue code. Adding a new algorithm requires rebuilding all scaffolding from scratch.
+  before_state: 'A collection of M independent analysis tools, each with its own proprietary
+    data format, its own file I/O routines, its own visualization scaffolding, and
+    its own (often GUI-bound) invocation pattern. No shared data representation exists
+    between tools, so composing two tools requires bespoke glue code. Adding a new
+    algorithm requires rebuilding all scaffolding from scratch.
 
     '
-  obstacle: 'The structural obstruction is not any single missing algorithm but the combinatorial explosion
-    of interface incompatibilities: with M tools and N data formats, the number of required adapters scales
-    as O(M × N), and GUI-centric designs further lock users into fixed workflows, preventing scriptable
-    composition or batch processing. Methods developers cannot contribute new algorithms because there
-    is no parsimonious data representation or stable call interface to build upon.
+  obstacle: 'The structural obstruction is not any single missing algorithm but the
+    combinatorial explosion of interface incompatibilities: with M tools and N data
+    formats, the number of required adapters scales as O(M × N), and GUI-centric designs
+    further lock users into fixed workflows, preventing scriptable composition or
+    batch processing. Methods developers cannot contribute new algorithms because
+    there is no parsimonious data representation or stable call interface to build
+    upon.
 
     '
-  transformation: 'Introduce a three-layer factorization: (1) a high-level function layer where each function
-    maps one-to-one to an analysis step and exposes a stable, consistent call signature; (2) a parsimonious
-    data-structure layer where every data structure carries both numeric arrays (e.g., channel × timepoint
-    matrices) and interpretive metadata (e.g., channel labels, time vectors, trial indices) plus a nested
-    configuration field that accumulates full processing history; (3) a modular low-level function layer
-    organized by computation type (file I/O, preprocessing, spectral estimation, forward modeling, connectivity,
-    multivariate methods) that can be freely modified or shared across platforms. The high-level layer
-    consumes and produces the shared data structures, making any function''s output a valid input to any
-    downstream function.
+  transformation: 'Introduce a three-layer factorization: (1) a high-level function
+    layer where each function maps one-to-one to an analysis step and exposes a stable,
+    consistent call signature; (2) a parsimonious data-structure layer where every
+    data structure carries both numeric arrays (e.g., channel × timepoint matrices)
+    and interpretive metadata (e.g., channel labels, time vectors, trial indices)
+    plus a nested configuration field that accumulates full processing history; (3)
+    a modular low-level function layer organized by computation type (file I/O, preprocessing,
+    spectral estimation, forward modeling, connectivity, multivariate methods) that
+    can be freely modified or shared across platforms. The high-level layer consumes
+    and produces the shared data structures, making any function''s output a valid
+    input to any downstream function.
 
     '
-  invariant_exploited: 'Closure under composition: by ensuring that every high-level function''s output
-    conforms to the same parsimonious data-structure schema as its input, the pipeline is closed under
-    arbitrary composition—no function breaks the chain. The nested configuration field acts as a monoidal
-    accumulator of provenance, preserving the full transformation history without requiring any function
-    to inspect upstream logic.
+  invariant_exploited: 'Closure under composition: by ensuring that every high-level
+    function''s output conforms to the same parsimonious data-structure schema as
+    its input, the pipeline is closed under arbitrary composition—no function breaks
+    the chain. The nested configuration field acts as a monoidal accumulator of provenance,
+    preserving the full transformation history without requiring any function to inspect
+    upstream logic.
 
     '
-  cost_paid: 'Users must invest in learning a scripting interface (no GUI fallback), must explicitly manage
-    intermediate data by assigning variable names or writing to disk, and the platform depends on a specific
-    runtime environment (MATLAB) that carries licensing costs. The parsimonious data structures, while
-    complete, require users to understand their schema rather than offering automatic inference of metadata.
+  cost_paid: 'Users must invest in learning a scripting interface (no GUI fallback),
+    must explicitly manage intermediate data by assigning variable names or writing
+    to disk, and the platform depends on a specific runtime environment (MATLAB) that
+    carries licensing costs. The parsimonious data structures, while complete, require
+    users to understand their schema rather than offering automatic inference of metadata.
 
     '
   preconditions:
-  - The domain must admit a finite set of analysis steps that can each be mapped to a single high-level
-    function with a consistent call signature
-  - A parsimonious data structure must be definable that carries both the numeric payload and all interpretive
-    metadata needed by downstream steps
-  - The low-level computation modules must be decomposable by computation type (not by tool or vendor)
-    to enable cross-platform sharing
+  - The domain must admit a finite set of analysis steps that can each be mapped to
+    a single high-level function with a consistent call signature
+  - A parsimonious data structure must be definable that carries both the numeric
+    payload and all interpretive metadata needed by downstream steps
+  - The low-level computation modules must be decomposable by computation type (not
+    by tool or vendor) to enable cross-platform sharing
   failure_modes:
-  - If the domain's analysis steps cannot be cleanly partitioned into one-to-one high-level functions
-    (e.g., highly interleaved or stateful steps), the stable interface layer breaks down
-  - If the parsimonious data structure cannot carry sufficient metadata for all downstream consumers,
-    information is lost at composition boundaries
-  - If the runtime environment is unavailable or prohibitively expensive, the platform cannot be deployed
-    regardless of architectural elegance
-  - If users require automatic retention of all intermediate results without explicit management, the
-    parsimonious design's memory-efficiency trade-off becomes a usability barrier
+  - If the domain's analysis steps cannot be cleanly partitioned into one-to-one high-level
+    functions (e.g., highly interleaved or stateful steps), the stable interface layer
+    breaks down
+  - If the parsimonious data structure cannot carry sufficient metadata for all downstream
+    consumers, information is lost at composition boundaries
+  - If the runtime environment is unavailable or prohibitively expensive, the platform
+    cannot be deployed regardless of architectural elegance
+  - If users require automatic retention of all intermediate results without explicit
+    management, the parsimonious design's memory-efficiency trade-off becomes a usability
+    barrier
 sources:
 - id: PMC-3021840
-  title: 'FieldTrip: Open Source Software for Advanced Analysis of MEG, EEG, and Invasive Electrophysiological
-    Data'
+  title: 'FieldTrip: Open Source Software for Advanced Analysis of MEG, EEG, and Invasive
+    Electrophysiological Data'
   url: https://doi.org/10.1155/2011/156869
 solves:
 - P-fieldtrip-open-source-software-for-advanced-analysis-of-
@@ -213,6 +238,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

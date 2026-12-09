@@ -12,136 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 81e5daa102d207b129060eee819eda3474e20cadc9ebd6fbed6513ebecd66c8a
-one_sentence_insight: Millimeter wave path loss is fully compensated by proportional antenna gain because
-  the wavelength is 10 to 30 times smaller.
-the_trick: The authors conducted real-world NYC measurements at 28 and 73 GHz to build a three-state LOS/NLOS/outage
-  probability model and a cluster-based MIMO channel model with maximum likelihood parameter estimation,
-  then showed that highly directional beamforming achieves thermal-noise-dominated links where interference
-  is negligible.
-counterfactual: Without the three-state outage model and cluster-based spatial channel characterization,
-  system designers would have had no realistic way to evaluate whether mmW micro- and picocellular networks
-  could deliver usable capacity in dense urban deployments.
+one_sentence_insight: Millimeter wave path loss is fully compensated by proportional
+  antenna gain because the wavelength is 10 to 30 times smaller.
+the_trick: The authors conducted real-world NYC measurements at 28 and 73 GHz to build
+  a three-state LOS/NLOS/outage probability model and a cluster-based MIMO channel
+  model with maximum likelihood parameter estimation, then showed that highly directional
+  beamforming achieves thermal-noise-dominated links where interference is negligible.
+counterfactual: Without the three-state outage model and cluster-based spatial channel
+  characterization, system designers would have had no realistic way to evaluate whether
+  mmW micro- and picocellular networks could deliver usable capacity in dense urban
+  deployments.
 enabling_conditions:
-- Real-world measurement campaigns at 28 and 73 GHz in dense urban NYC with full azimuth and elevation
-  angular sweeps
-- Availability of 3GPP/ITU MIMO cluster-based channel model specification as structural template
-- Sufficient sample size (42 TX-RX location pairs) for maximum likelihood estimation of three-state probability
-  functions
-- Antenna arrays with enough elements (8×8 at BS, 4×4 or 8×8 at UE) to realize beamforming gain compensating
-  path loss
+- Real-world measurement campaigns at 28 and 73 GHz in dense urban NYC with full azimuth
+  and elevation angular sweeps
+- Availability of 3GPP/ITU MIMO cluster-based channel model specification as structural
+  template
+- Sufficient sample size (42 TX-RX location pairs) for maximum likelihood estimation
+  of three-state probability functions
+- Antenna arrays with enough elements (8×8 at BS, 4×4 or 8×8 at UE) to realize beamforming
+  gain compensating path loss
 problem_structure:
-  objects: Spatial MIMO channel matrices H, path clusters with angular spreads and power fractions, beamforming
-    vectors at transmitter and receiver, three-state propagation probability functions p_LOS(d), p_NLOS(d),
-    p_out(d).
-  unknown: The statistical distribution of achievable SINR and cellular capacity under realistic dense
-    urban mmW deployment with directional beamforming.
-  constraints: Signals must propagate at 28–73 GHz where omnidirectional path loss is 20–25 dB higher
-    than legacy bands; dense urban blockage creates significant outage probability; beamforming vectors
-    are unit-norm; channel clusters follow 3GPP/ITU structural specification.
+  objects: Spatial MIMO channel matrices H, path clusters with angular spreads and
+    power fractions, beamforming vectors at transmitter and receiver, three-state
+    propagation probability functions p_LOS(d), p_NLOS(d), p_out(d).
+  unknown: The statistical distribution of achievable SINR and cellular capacity under
+    realistic dense urban mmW deployment with directional beamforming.
+  constraints: Signals must propagate at 28–73 GHz where omnidirectional path loss
+    is 20–25 dB higher than legacy bands; dense urban blockage creates significant
+    outage probability; beamforming vectors are unit-norm; channel clusters follow
+    3GPP/ITU structural specification.
   objective: Determine whether mmW micro- and picocellular networks can achieve thermal-noise-dominated
     links with sufficient SINR for practical capacity in dense urban environments.
-  regime: Dense urban micro- and picocellular regime at 28–73 GHz with TX-RX distances from 30 m to 420
-    m, outdoor users, and large antenna arrays enabling highly directional beamforming.
-  invariants: Beamforming gain G_inst always exceeds omnidirectional gain G_omni for any channel matrix;
-    the three-state probabilities sum to one at every distance; cluster structure follows the 3GPP/ITU
-    MIMO specification regardless of frequency.
+  regime: Dense urban micro- and picocellular regime at 28–73 GHz with TX-RX distances
+    from 30 m to 420 m, outdoor users, and large antenna arrays enabling highly directional
+    beamforming.
+  invariants: Beamforming gain G_inst always exceeds omnidirectional gain G_omni for
+    any channel matrix; the three-state probabilities sum to one at every distance;
+    cluster structure follows the 3GPP/ITU MIMO specification regardless of frequency.
 failed_attempts:
 - approach: Standard 3GPP two-state probabilistic LOS-NLOS channel model
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The binary LOS/NLOS model failed to capture the significant possibility of complete signal
-    outage that characterizes mmW propagation in dense urban environments, leaving a critical propagation
-    state unmodeled.
+  why_it_failed: The binary LOS/NLOS model failed to capture the significant possibility
+    of complete signal outage that characterizes mmW propagation in dense urban environments,
+    leaving a critical propagation state unmodeled.
   span: s:002
 - approach: Channel models lacking spatial cluster structure for angular dispersion
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior models lacked the spatial cluster structure needed to accurately represent the
-    angular dispersion and multipath behavior observed in real mmW channels, making them unable to support
-    beamforming gain evaluation.
+  why_it_failed: Prior models lacked the spatial cluster structure needed to accurately
+    represent the angular dispersion and multipath behavior observed in real mmW channels,
+    making them unable to support beamforming gain evaluation.
   span: s:004
-- approach: Speculative channel models without empirical measurement grounding at mmW frequencies
+- approach: Speculative channel models without empirical measurement grounding at
+    mmW frequencies
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without real-world measurement data at mmW frequencies, any channel model remained speculative,
-    making it impossible to evaluate whether beamforming could actually compensate for the 20 to 25 dB
-    higher omnidirectional path loss.
+  why_it_failed: Without real-world measurement data at mmW frequencies, any channel
+    model remained speculative, making it impossible to evaluate whether beamforming
+    could actually compensate for the 20 to 25 dB higher omnidirectional path loss.
   span: s:008
 operator_interface:
   requires:
-  - A stochastic process whose state space is known to require more than two discrete states to capture
-    observed behavior
-  - Empirical measurement data spanning the relevant parameter space (distance, angle, frequency) for
-    maximum-likelihood fitting
-  - A known parametric family (e.g., cluster-based or path-loss model) into which observed statistics
-    can be projected
+  - A stochastic process whose state space is known to require more than two discrete
+    states to capture observed behavior
+  - Empirical measurement data spanning the relevant parameter space (distance, angle,
+    frequency) for maximum-likelihood fitting
+  - A known parametric family (e.g., cluster-based or path-loss model) into which
+    observed statistics can be projected
   produces:
-  - A calibrated multi-state probabilistic model with fitted parameters and validated goodness-of-fit
-    over the measurement domain
-  - A system-level capacity or performance evaluation grounded in the fitted channel model
+  - A calibrated multi-state probabilistic model with fitted parameters and validated
+    goodness-of-fit over the measurement domain
+  - A system-level capacity or performance evaluation grounded in the fitted channel
+    model
   conflicts_with:
-  - Deployment scenarios whose propagation environment differs qualitatively from the measurement environment
-    (e.g., indoor vs. outdoor, different urban density)
-  - Regimes where the number of latent states is itself unknown or unbounded, requiring nonparametric
-    model selection
+  - Deployment scenarios whose propagation environment differs qualitatively from
+    the measurement environment (e.g., indoor vs. outdoor, different urban density)
+  - Regimes where the number of latent states is itself unknown or unbounded, requiring
+    nonparametric model selection
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: empirical_multistate_channel_augmentation
-  abstract_form: 'Augment a binary-state stochastic model with an empirically fitted third state (absorbing/outage)
-    and a cluster-structured spatial component, then evaluate system-level performance through the enriched
-    model via maximum-likelihood parameter estimation from real-world measurements.
+  abstract_form: 'Augment a binary-state stochastic model with an empirically fitted
+    third state (absorbing/outage) and a cluster-structured spatial component, then
+    evaluate system-level performance through the enriched model via maximum-likelihood
+    parameter estimation from real-world measurements.
 
     '
-  before_state: 'A propagation or channel model with only two discrete states (e.g., line-of-sight vs.
-    non-line-of-sight), parameterized from generic or legacy-band assumptions, with no spatial cluster
-    structure and no explicit outage probability.
+  before_state: 'A propagation or channel model with only two discrete states (e.g.,
+    line-of-sight vs. non-line-of-sight), parameterized from generic or legacy-band
+    assumptions, with no spatial cluster structure and no explicit outage probability.
 
     '
-  obstacle: 'The binary-state model cannot represent a significant third outcome (complete signal outage)
-    that dominates in the target regime, and lacks the angular/spatial cluster structure needed to accurately
-    predict beamforming performance, making system-level capacity evaluation impossible without empirical
-    grounding.
+  obstacle: 'The binary-state model cannot represent a significant third outcome (complete
+    signal outage) that dominates in the target regime, and lacks the angular/spatial
+    cluster structure needed to accurately predict beamforming performance, making
+    system-level capacity evaluation impossible without empirical grounding.
 
     '
-  transformation: '(1) Conduct dense angular sweeps at target frequencies to collect empirical channel
-    impulse responses. (2) Decompose each response into a random number of clusters, each parameterized
-    by power fraction, central angles, angular spread, and delay. (3) Extend the binary state space to
-    three states by adding an outage state, and fit all state probabilities and cluster parameters via
-    maximum likelihood from measured data. (4) Evaluate system capacity by computing instantaneous beamforming
-    gain as the largest singular value of the estimated channel matrix and comparing signal-to-interference-plus-noise
-    distributions against legacy-band baselines.
+  transformation: '(1) Conduct dense angular sweeps at target frequencies to collect
+    empirical channel impulse responses. (2) Decompose each response into a random
+    number of clusters, each parameterized by power fraction, central angles, angular
+    spread, and delay. (3) Extend the binary state space to three states by adding
+    an outage state, and fit all state probabilities and cluster parameters via maximum
+    likelihood from measured data. (4) Evaluate system capacity by computing instantaneous
+    beamforming gain as the largest singular value of the estimated channel matrix
+    and comparing signal-to-interference-plus-noise distributions against legacy-band
+    baselines.
 
     '
-  invariant_exploited: 'The ratio of antenna gain to wavelength scales inversely with wavelength, so a
-    10–30× reduction in wavelength yields a proportional increase in directional beamforming gain that
-    exactly compensates the 20–25 dB higher omnidirectional path loss, leaving the link budget approximately
-    invariant across the frequency shift when antenna element count is scaled accordingly.
+  invariant_exploited: 'The ratio of antenna gain to wavelength scales inversely with
+    wavelength, so a 10–30× reduction in wavelength yields a proportional increase
+    in directional beamforming gain that exactly compensates the 20–25 dB higher omnidirectional
+    path loss, leaving the link budget approximately invariant across the frequency
+    shift when antenna element count is scaled accordingly.
 
     '
-  cost_paid: 'Extensive real-world measurement campaign (rooftop-to-street sweeps at multiple frequencies
-    and angular resolutions); maximum-likelihood fitting over a multi-parameter cluster model; model parameters
-    are regime-specific and do not transfer without re-validation to different propagation environments;
-    assumes infinite front-to-back antenna ratio, which overestimates isolation in some deployment geometries.
+  cost_paid: 'Extensive real-world measurement campaign (rooftop-to-street sweeps
+    at multiple frequencies and angular resolutions); maximum-likelihood fitting over
+    a multi-parameter cluster model; model parameters are regime-specific and do not
+    transfer without re-validation to different propagation environments; assumes
+    infinite front-to-back antenna ratio, which overestimates isolation in some deployment
+    geometries.
 
     '
   preconditions:
-  - Access to measurement hardware capable of angular sweeps at the target frequency band with sufficient
-    dynamic range
-  - A parametric cluster model family (e.g., 3GPP/ITU MIMO structure) that can absorb observed multipath
-    statistics
-  - Sufficient measurement locations (≥ tens of TX-RX pairs) to support maximum-likelihood estimation
-    of multi-state probabilities
-  - The target regime must exhibit a significant third-state (outage) fraction that a binary model demonstrably
-    fails to capture
+  - Access to measurement hardware capable of angular sweeps at the target frequency
+    band with sufficient dynamic range
+  - A parametric cluster model family (e.g., 3GPP/ITU MIMO structure) that can absorb
+    observed multipath statistics
+  - Sufficient measurement locations (≥ tens of TX-RX pairs) to support maximum-likelihood
+    estimation of multi-state probabilities
+  - The target regime must exhibit a significant third-state (outage) fraction that
+    a binary model demonstrably fails to capture
   failure_modes:
-  - If the deployment environment differs qualitatively from the measurement environment (e.g., dense
-    indoor vs. outdoor urban), fitted parameters become invalid and capacity estimates are unreliable
-  - If the true number of latent states exceeds three or is itself uncertain, the fixed three-state model
-    underfits and requires nonparametric model selection
-  - If antenna arrays are small enough that beamforming gain cannot compensate the frequency-dependent
-    path loss, the wavelength-scaling invariant breaks and the link budget degrades
-  - If indoor users constitute a significant fraction, the outdoor-only capacity model overestimates achievable
-    throughput because high-frequency signals cannot penetrate common building materials
+  - If the deployment environment differs qualitatively from the measurement environment
+    (e.g., dense indoor vs. outdoor urban), fitted parameters become invalid and capacity
+    estimates are unreliable
+  - If the true number of latent states exceeds three or is itself uncertain, the
+    fixed three-state model underfits and requires nonparametric model selection
+  - If antenna arrays are small enough that beamforming gain cannot compensate the
+    frequency-dependent path loss, the wavelength-scaling invariant breaks and the
+    link budget degrades
+  - If indoor users constitute a significant fraction, the outdoor-only capacity model
+    overestimates achievable throughput because high-frequency signals cannot penetrate
+    common building materials
 sources:
 - id: W1991056455
   title: Millimeter Wave Channel Modeling and Cellular Capacity Evaluation
@@ -186,6 +201,7 @@ provenance:
     exec_on: eng-11
     box: BoxC
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

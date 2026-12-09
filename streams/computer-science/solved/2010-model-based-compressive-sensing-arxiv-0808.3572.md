@@ -12,142 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 79637c5f895ecea2bb4cbd80b862bdbb0b94eb9f23a0153ee1e8dd6f7cbb6400
-one_sentence_insight: Exploiting structural dependencies among signal coefficients—such as tree-structured
-  wavelet supports or block clusters—lets model-based compressive sensing cut measurements from O(K log(N/K))
-  to O(K).
-the_trick: Replace the standard best-L-term approximation inside greedy recovery algorithms (CoSaMP, IHT)
-  with a structured sparse approximation that respects a known signal model M_K, then relax the RIP requirement
-  from the full union of all K-dimensional coordinate subspaces to the much smaller union M_K. This single
-  substitution yields provable recovery guarantees while reducing the measurement count proportionally
+one_sentence_insight: Exploiting structural dependencies among signal coefficients—such
+  as tree-structured wavelet supports or block clusters—lets model-based compressive
+  sensing cut measurements from O(K log(N/K)) to O(K).
+the_trick: Replace the standard best-L-term approximation inside greedy recovery algorithms
+  (CoSaMP, IHT) with a structured sparse approximation that respects a known signal
+  model M_K, then relax the RIP requirement from the full union of all K-dimensional
+  coordinate subspaces to the much smaller union M_K. This single substitution yields
+  provable recovery guarantees while reducing the measurement count proportionally
   to log(m_K) instead of log(N choose K).
-counterfactual: Without the structural model, a piecewise-smooth signal of length N=1024 requires M=O(K
-  log(N/K)) measurements; with the tree model, only M=O(K) suffice, cutting the measurement budget by
-  a factor proportional to log(N/K). The standard RIP must hold over all binomial(N,K) subspaces, forcing
-  an unnecessarily large measurement count regardless of known signal structure.
+counterfactual: Without the structural model, a piecewise-smooth signal of length
+  N=1024 requires M=O(K log(N/K)) measurements; with the tree model, only M=O(K) suffice,
+  cutting the measurement budget by a factor proportional to log(N/K). The standard
+  RIP must hold over all binomial(N,K) subspaces, forcing an unnecessarily large measurement
+  count regardless of known signal structure.
 enabling_conditions:
-- The structural model M_K must define a union of significantly fewer allowed subspaces than the full
-  union Sigma_K (m_K << binomial(N,K)).
-- The model must satisfy the Nested Approximation Property (NAP), ensuring supports nest across increasing
-  K values.
-- The assumed structure must genuinely match the true signal's coefficient dependencies; mismatched models
-  degrade recovery.
-- The measurement matrix must be random subgaussian to achieve the M_K-RIP with high probability.
+- The structural model M_K must define a union of significantly fewer allowed subspaces
+  than the full union Sigma_K (m_K << binomial(N,K)).
+- The model must satisfy the Nested Approximation Property (NAP), ensuring supports
+  nest across increasing K values.
+- The assumed structure must genuinely match the true signal's coefficient dependencies;
+  mismatched models degrade recovery.
+- The measurement matrix must be random subgaussian to achieve the M_K-RIP with high
+  probability.
 problem_structure:
-  objects: A signal x in R^N that is K-sparse or compressible in some basis, a measurement matrix Phi
-    (M x N random subgaussian), linear measurements y = Phi x, and a structural sparsity model M_K defined
-    as a union of m_K allowed K-dimensional coordinate subspaces.
-  unknown: The signal x itself, recovered from underdetermined measurements y = Phi x, along with provable
-    bounds on the minimum number of measurements M needed for stable recovery under the structural model.
-  constraints: M << N (compressive regime). The signal's support must lie within the allowed subspace
-    union M_K. The measurement matrix must satisfy M_K-RIP (near-isometry restricted to M_K subspaces).
-    For compressible signals, the model must have the Nested Approximation Property.
-  objective: Minimize the number of measurements M while guaranteeing stable and robust recovery of structured
-    sparse or compressible signals, with error bounds proportional to the best K-term structured approximation
-    error.
-  regime: High-dimensional compressive sensing regime where N is large, K is small relative to N, and
-    M scales as O(K log(m_K) + t) rather than O(K log(N/K)). The benefit grows as the structural model
-    becomes more restrictive (m_K shrinks relative to binomial(N,K)).
-  invariants: The number of allowed subspaces m_K is fixed by the structural model and does not change
-    with measurements. The Nested Approximation Property ensures residual subspaces R_{j,K}(M) are well-defined
-    across scales. The M_K-RIP constant delta_{M_K} governs recovery stability for all signals in the
-    model.
+  objects: A signal x in R^N that is K-sparse or compressible in some basis, a measurement
+    matrix Phi (M x N random subgaussian), linear measurements y = Phi x, and a structural
+    sparsity model M_K defined as a union of m_K allowed K-dimensional coordinate
+    subspaces.
+  unknown: The signal x itself, recovered from underdetermined measurements y = Phi
+    x, along with provable bounds on the minimum number of measurements M needed for
+    stable recovery under the structural model.
+  constraints: M << N (compressive regime). The signal's support must lie within the
+    allowed subspace union M_K. The measurement matrix must satisfy M_K-RIP (near-isometry
+    restricted to M_K subspaces). For compressible signals, the model must have the
+    Nested Approximation Property.
+  objective: Minimize the number of measurements M while guaranteeing stable and robust
+    recovery of structured sparse or compressible signals, with error bounds proportional
+    to the best K-term structured approximation error.
+  regime: High-dimensional compressive sensing regime where N is large, K is small
+    relative to N, and M scales as O(K log(m_K) + t) rather than O(K log(N/K)). The
+    benefit grows as the structural model becomes more restrictive (m_K shrinks relative
+    to binomial(N,K)).
+  invariants: The number of allowed subspaces m_K is fixed by the structural model
+    and does not change with measurements. The Nested Approximation Property ensures
+    residual subspaces R_{j,K}(M) are well-defined across scales. The M_K-RIP constant
+    delta_{M_K} governs recovery stability for all signals in the model.
 failed_attempts:
 - approach: Ad hoc structured sparsity approaches targeting single models
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Most prior approaches were tailored to one specific structured sparsity model and offered
-    no unified framework, making it impossible to systematically integrate arbitrary structural models
-    into practical recovery algorithms with rigorous guarantees.
+  why_it_failed: Most prior approaches were tailored to one specific structured sparsity
+    model and offered no unified framework, making it impossible to systematically
+    integrate arbitrary structural models into practical recovery algorithms with
+    rigorous guarantees.
   span: s:013
 - approach: Union-of-subspaces methods restricted to strictly sparse signals
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Work on unions of subspaces considered only strictly sparse signals and never addressed
-    compressible signals with power-law coefficient decay, nor provided feasible recovery algorithms with
-    provable guarantees for the broader compressible regime.
+  why_it_failed: Work on unions of subspaces considered only strictly sparse signals
+    and never addressed compressible signals with power-law coefficient decay, nor
+    provided feasible recovery algorithms with provable guarantees for the broader
+    compressible regime.
   span: s:013
 - approach: Standard RIP condition applied universally regardless of known structure
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The standard RIP requires Phi to be near-isometric over all binomial(N,K) K-dimensional
-    coordinate subspaces, which forces M = O(K log(N/K)) measurements regardless of any known structural
-    constraints, wasting the measurement budget on subspaces that the signal model already excludes.
+  why_it_failed: The standard RIP requires Phi to be near-isometric over all binomial(N,K)
+    K-dimensional coordinate subspaces, which forces M = O(K log(N/K)) measurements
+    regardless of any known structural constraints, wasting the measurement budget
+    on subspaces that the signal model already excludes.
   span: s:021
 operator_interface:
   requires:
-  - A structural model M_K defining a union of m_K allowed K-dimensional subspaces with m_K << C(N,K)
-  - A random subgaussian measurement matrix satisfying M_K-RIP with M = O(K log(m_K) + t) measurements
-  - The structural model possessing the Nested Approximation Property (supports nest across increasing
-    K)
-  - A greedy recovery algorithm (e.g., CoSaMP, IHT) whose best-L-term approximation step can be replaced
-    by a structured approximation M(x,L)
+  - A structural model M_K defining a union of m_K allowed K-dimensional subspaces
+    with m_K << C(N,K)
+  - A random subgaussian measurement matrix satisfying M_K-RIP with M = O(K log(m_K)
+    + t) measurements
+  - The structural model possessing the Nested Approximation Property (supports nest
+    across increasing K)
+  - A greedy recovery algorithm (e.g., CoSaMP, IHT) whose best-L-term approximation
+    step can be replaced by a structured approximation M(x,L)
   produces:
-  - Stable recovery of s-structured compressible signals with error proportional to G K^{-s} using M =
-    O(K) measurements for tree-structured models
-  - Provable robustness guarantees for both structured sparse and structured compressible signal classes
+  - Stable recovery of s-structured compressible signals with error proportional to
+    G K^{-s} using M = O(K) measurements for tree-structured models
+  - Provable robustness guarantees for both structured sparse and structured compressible
+    signal classes
   conflicts_with:
-  - Structural model M_K lacks the Nested Approximation Property, invalidating residual subspace decomposition
-    and RAmP analysis
-  - Assumed structural model does not match true signal structure, causing incorrect support restriction
-    and degraded recovery
-  - Structural model is too permissive (m_K close to C(N,K)), collapsing the measurement benefit back
-    to the standard O(K log(N/K)) bound
+  - Structural model M_K lacks the Nested Approximation Property, invalidating residual
+    subspace decomposition and RAmP analysis
+  - Assumed structural model does not match true signal structure, causing incorrect
+    support restriction and degraded recovery
+  - Structural model is too permissive (m_K close to C(N,K)), collapsing the measurement
+    benefit back to the standard O(K log(N/K)) bound
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Replace an unconstrained best-K-term sparse approximation with a structured approximation
-    restricted to a union of m_K allowed subspaces, then relax the isometry requirement from the full
-    C(N,K)-subspace union to the smaller m_K-subspace union, reducing the measurement complexity from
-    O(K log(N/K)) to O(K log(m_K)).
+  abstract_form: 'Replace an unconstrained best-K-term sparse approximation with a
+    structured approximation restricted to a union of m_K allowed subspaces, then
+    relax the isometry requirement from the full C(N,K)-subspace union to the smaller
+    m_K-subspace union, reducing the measurement complexity from O(K log(N/K)) to
+    O(K log(m_K)).
 
     '
-  before_state: 'A signal x in R^N that is K-sparse or compressible in some basis, with no structural
-    constraints on which K coordinates may be nonzero; recovery requires M = O(K log(N/K)) random measurements
-    to satisfy RIP over all C(N,K) coordinate subspaces.
+  before_state: 'A signal x in R^N that is K-sparse or compressible in some basis,
+    with no structural constraints on which K coordinates may be nonzero; recovery
+    requires M = O(K log(N/K)) random measurements to satisfy RIP over all C(N,K)
+    coordinate subspaces.
 
     '
-  obstacle: 'The standard RIP condition demands near-isometry over all C(N,K) K-dimensional coordinate
-    subspaces, forcing a measurement budget of O(K log(N/K)) regardless of any known structural dependencies
-    among coefficient locations; this ignores exploitable structure (e.g., tree connectivity, block clustering)
-    that reduces the true degrees of freedom below K log(N/K).
+  obstacle: 'The standard RIP condition demands near-isometry over all C(N,K) K-dimensional
+    coordinate subspaces, forcing a measurement budget of O(K log(N/K)) regardless
+    of any known structural dependencies among coefficient locations; this ignores
+    exploitable structure (e.g., tree connectivity, block clustering) that reduces
+    the true degrees of freedom below K log(N/K).
 
     '
-  transformation: '(1) Define a structural model M_K as a union of m_K allowed K-dimensional subspaces,
-    each corresponding to a permitted support set. (2) Relax RIP to M_K-RIP, requiring near-isometry only
-    over the m_K subspaces, achieved with M = O(K log(m_K) + t) random subgaussian measurements. (3) For
-    compressible signals, define the Nested Approximation Property and Restricted Amplification Property
-    (RAmP) over residual subspaces R_{j,K}(M) to bound amplification across nested model approximations.
-    (4) In any greedy recovery algorithm, substitute the standard best-L-term approximation with the structured
-    approximation M(x,L) that selects only from allowed supports.
+  transformation: '(1) Define a structural model M_K as a union of m_K allowed K-dimensional
+    subspaces, each corresponding to a permitted support set. (2) Relax RIP to M_K-RIP,
+    requiring near-isometry only over the m_K subspaces, achieved with M = O(K log(m_K)
+    + t) random subgaussian measurements. (3) For compressible signals, define the
+    Nested Approximation Property and Restricted Amplification Property (RAmP) over
+    residual subspaces R_{j,K}(M) to bound amplification across nested model approximations.
+    (4) In any greedy recovery algorithm, substitute the standard best-L-term approximation
+    with the structured approximation M(x,L) that selects only from allowed supports.
 
     '
-  invariant_exploited: 'The combinatorial sparsity of the allowed support family: when m_K << C(N,K),
-    the covering number of the structured union is exponentially smaller, so a random subgaussian matrix
-    achieves near-isometry with proportionally fewer measurements; the Nested Approximation Property ensures
-    residual components decompose into well-behaved sub-unions amenable to RAmP bounding.
+  invariant_exploited: 'The combinatorial sparsity of the allowed support family:
+    when m_K << C(N,K), the covering number of the structured union is exponentially
+    smaller, so a random subgaussian matrix achieves near-isometry with proportionally
+    fewer measurements; the Nested Approximation Property ensures residual components
+    decompose into well-behaved sub-unions amenable to RAmP bounding.
 
     '
-  cost_paid: 'The structural model must be known a priori and must accurately capture the true signal
-    structure; the structured approximation step M(x,L) is generally more expensive than sorting-and-truncating
-    (e.g., dynamic programming over a tree); the RAmP analysis requires the NAP to hold, adding a structural
-    regularity constraint; if m_K is only moderately smaller than C(N,K), the measurement savings are
-    marginal.
+  cost_paid: 'The structural model must be known a priori and must accurately capture
+    the true signal structure; the structured approximation step M(x,L) is generally
+    more expensive than sorting-and-truncating (e.g., dynamic programming over a tree);
+    the RAmP analysis requires the NAP to hold, adding a structural regularity constraint;
+    if m_K is only moderately smaller than C(N,K), the measurement savings are marginal.
 
     '
   preconditions:
-  - A structural model M_K with m_K << C(N,K) that accurately captures the signal's support geometry
-  - The structural model satisfies the Nested Approximation Property (supports nest across increasing
-    K)
+  - A structural model M_K with m_K << C(N,K) that accurately captures the signal's
+    support geometry
+  - The structural model satisfies the Nested Approximation Property (supports nest
+    across increasing K)
   - Measurement matrix is random subgaussian with M = O(K log(m_K) + t) rows
-  - A greedy iterative recovery algorithm is available whose sparsity step can be swapped for a structured
-    approximation
+  - A greedy iterative recovery algorithm is available whose sparsity step can be
+    swapped for a structured approximation
   failure_modes:
-  - Structural model lacks NAP, invalidating the residual subspace decomposition and RAmP-based error
-    bounds
-  - Mismatch between assumed structure and true signal structure causes the structured approximation to
-    select incorrect supports, degrading recovery below standard CS performance
-  - Structural model too permissive (m_K ~ C(N,K)), yielding no measurement savings over standard CS
-  - Structured approximation M(x,L) is computationally intractable for the given model (e.g., no efficient
-    algorithm to find the best L-term structured support)
+  - Structural model lacks NAP, invalidating the residual subspace decomposition and
+    RAmP-based error bounds
+  - Mismatch between assumed structure and true signal structure causes the structured
+    approximation to select incorrect supports, degrading recovery below standard
+    CS performance
+  - Structural model too permissive (m_K ~ C(N,K)), yielding no measurement savings
+    over standard CS
+  - Structured approximation M(x,L) is computationally intractable for the given model
+    (e.g., no efficient algorithm to find the best L-term structured support)
 sources:
 - id: ARXIV-0808.3572
   title: Model-Based Compressive Sensing
@@ -191,6 +212,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

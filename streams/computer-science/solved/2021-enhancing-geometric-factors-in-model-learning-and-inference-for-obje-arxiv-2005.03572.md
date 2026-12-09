@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2005.03572
 kind: solved_problem
-title: Enhancing Geometric Factors in Model Learning and Inference for Object Detection and Instance Segmentation
+title: Enhancing Geometric Factors in Model Learning and Inference for Object Detection
+  and Instance Segmentation
 year: 2021
 streams:
 - computer-science
@@ -12,156 +13,169 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5e4796dac438b3b3b80baf21ce7b2e237de75a6d7fea3a50faf0ce774379c2cd
-one_sentence_insight: Adding normalized center-distance and aspect-ratio penalties to IoU-based bounding
-  box loss, plus parallel cluster-based suppression at inference, consistently improves object detection
-  accuracy without speed cost.
-the_trick: CIoU loss decomposes the geometric mismatch between predicted and ground-truth boxes into three
-  scale-invariant factors — overlap area, normalized central point distance divided by the enclosing-box
-  diagonal, and an aspect-ratio consistency term — combining them into a single differentiable loss with
-  a trade-off parameter α. Cluster-NMS replaces sequential box-by-box suppression with iterative parallel
-  suppression on implicit clusters derived from a binarized IoU matrix, guaranteeing identical output
-  to original NMS while enabling easy incorporation of geometric factors like score penalties and center-distance
-  weighting.
-counterfactual: Without the normalized central point distance term, GIoU loss degenerates back to plain
-  IoU when boxes have extreme aspect ratios or inclusion relationships, causing very slow convergence
-  on those cases. Without Cluster-NMS, improved NMS variants like Soft-NMS are too slow for real-time
-  inference, and Fast NMS over-suppresses boxes because it ignores already-suppressed boxes in its decisions.
+one_sentence_insight: Adding normalized center-distance and aspect-ratio penalties
+  to IoU-based bounding box loss, plus parallel cluster-based suppression at inference,
+  consistently improves object detection accuracy without speed cost.
+the_trick: CIoU loss decomposes the geometric mismatch between predicted and ground-truth
+  boxes into three scale-invariant factors — overlap area, normalized central point
+  distance divided by the enclosing-box diagonal, and an aspect-ratio consistency
+  term — combining them into a single differentiable loss with a trade-off parameter
+  α. Cluster-NMS replaces sequential box-by-box suppression with iterative parallel
+  suppression on implicit clusters derived from a binarized IoU matrix, guaranteeing
+  identical output to original NMS while enabling easy incorporation of geometric
+  factors like score penalties and center-distance weighting.
+counterfactual: Without the normalized central point distance term, GIoU loss degenerates
+  back to plain IoU when boxes have extreme aspect ratios or inclusion relationships,
+  causing very slow convergence on those cases. Without Cluster-NMS, improved NMS
+  variants like Soft-NMS are too slow for real-time inference, and Fast NMS over-suppresses
+  boxes because it ignores already-suppressed boxes in its decisions.
 enabling_conditions:
 - Axis-aligned bounding boxes (no rotated or arbitrarily oriented detection)
 - Scale-invariant normalization via the smallest enclosing box diagonal
 - Binarized IoU matrix enables parallel cluster identification for suppression
 - Trade-off parameter α available to balance aspect-ratio vs overlap contributions
 problem_structure:
-  objects: Axis-aligned bounding boxes represented as (center, width, height) or (x1, y1, x2, y2) tuples;
-    sets of detected boxes with confidence scores; pairwise IoU matrices.
-  unknown: Optimal bounding box coordinates (center, width, height) that minimize geometric mismatch with
-    ground truth during training; optimal subset of detections to retain during inference post-processing.
-  constraints: Boxes must remain axis-aligned; loss must be differentiable for gradient-based optimization;
-    NMS must preserve the same output as sequential suppression; scale invariance is required so the loss
-    does not depend on absolute box size.
-  objective: Minimize geometric discrepancy between predicted and ground-truth boxes during training (measured
-    by AP/AR on validation); maximize detection accuracy while maintaining real-time inference speed during
-    post-processing.
-  regime: Dense object detection with thousands of anchor boxes per image; evaluation spans 7 aspect ratios,
-    7 scales, and 5,000 scattered anchor positions (1,715,000 regression cases in simulation).
-  invariants: IoU is invariant to global translation and uniform scaling of both boxes; the normalized
-    central point distance D is invariant to regression scale; Cluster-NMS output is identical to sequential
-    NMS output regardless of iteration count.
+  objects: Axis-aligned bounding boxes represented as (center, width, height) or (x1,
+    y1, x2, y2) tuples; sets of detected boxes with confidence scores; pairwise IoU
+    matrices.
+  unknown: Optimal bounding box coordinates (center, width, height) that minimize
+    geometric mismatch with ground truth during training; optimal subset of detections
+    to retain during inference post-processing.
+  constraints: Boxes must remain axis-aligned; loss must be differentiable for gradient-based
+    optimization; NMS must preserve the same output as sequential suppression; scale
+    invariance is required so the loss does not depend on absolute box size.
+  objective: Minimize geometric discrepancy between predicted and ground-truth boxes
+    during training (measured by AP/AR on validation); maximize detection accuracy
+    while maintaining real-time inference speed during post-processing.
+  regime: Dense object detection with thousands of anchor boxes per image; evaluation
+    spans 7 aspect ratios, 7 scales, and 5,000 scattered anchor positions (1,715,000
+    regression cases in simulation).
+  invariants: IoU is invariant to global translation and uniform scaling of both boxes;
+    the normalized central point distance D is invariant to regression scale; Cluster-NMS
+    output is identical to sequential NMS output regardless of iteration count.
 failed_attempts:
 - approach: ℓ_n-norm losses (MSE, Smooth-ℓ₁) for bounding box regression
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These losses are not consistent with the IoU evaluation metric used to judge detection
-    quality, so optimizing them does not directly minimize the geometric error that matters for detection
-    performance.
+  why_it_failed: These losses are not consistent with the IoU evaluation metric used
+    to judge detection quality, so optimizing them does not directly minimize the
+    geometric error that matters for detection performance.
   span: s:006
 - approach: IoU loss for bounding box regression
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: IoU loss produces a zero gradient whenever the predicted box does not overlap the ground-truth
-    box, meaning anchor boxes that miss the target entirely never receive any learning signal and never
-    move toward it.
+  why_it_failed: IoU loss produces a zero gradient whenever the predicted box does
+    not overlap the ground-truth box, meaning anchor boxes that miss the target entirely
+    never receive any learning signal and never move toward it.
   span: s:024
 - approach: GIoU loss with smallest enclosing box penalty
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: GIoU's enclosing-box penalty becomes negligible or zero when boxes have an inclusion
-    relationship or extreme aspect ratios, causing GIoU to degrade back to plain IoU and converge very
-    slowly on those cases.
+  why_it_failed: GIoU's enclosing-box penalty becomes negligible or zero when boxes
+    have an inclusion relationship or extreme aspect ratios, causing GIoU to degrade
+    back to plain IoU and converge very slowly on those cases.
   span: s:025
 - approach: Soft-NMS and Weighted-NMS for inference suppression
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: These methods improve accuracy over original NMS by applying continuous score penalties,
-    but their sequential box-by-box processing is too slow for real-time inference on dense detection
-    outputs.
+  why_it_failed: These methods improve accuracy over original NMS by applying continuous
+    score penalties, but their sequential box-by-box processing is too slow for real-time
+    inference on dense detection outputs.
   span: s:007
 - approach: Fast NMS with parallel binarized IoU matrix suppression
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Fast NMS parallelizes suppression but does not account for already-suppressed boxes when
-    deciding which boxes to suppress in subsequent iterations, leading to over-suppression and performance
-    drops.
+  why_it_failed: Fast NMS parallelizes suppression but does not account for already-suppressed
+    boxes when deciding which boxes to suppress in subsequent iterations, leading
+    to over-suppression and performance drops.
   span: s:035
 operator_interface:
   requires:
-  - A pair of axis-aligned rectangular regions (or equivalent parameterizable geometric primitives) each
-    described by a center coordinate and extent parameters
-  - A well-defined overlap measure (e.g., intersection-over-union) computable in closed form between any
-    two such regions
+  - A pair of axis-aligned rectangular regions (or equivalent parameterizable geometric
+    primitives) each described by a center coordinate and extent parameters
+  - A well-defined overlap measure (e.g., intersection-over-union) computable in closed
+    form between any two such regions
   - A scalar confidence or score associated with each detected region for ranking
   produces:
-  - A scale-invariant scalar loss decomposed into overlap, normalized-center-distance, and aspect-ratio-consistency
-    sub-terms, each independently bounded in [0,1]
-  - A parallel iterative suppression procedure guaranteed to produce the same output as sequential greedy
-    suppression but converging in fewer iterations
+  - A scale-invariant scalar loss decomposed into overlap, normalized-center-distance,
+    and aspect-ratio-consistency sub-terms, each independently bounded in [0,1]
+  - A parallel iterative suppression procedure guaranteed to produce the same output
+    as sequential greedy suppression but converging in fewer iterations
   conflicts_with:
-  - Rotated or arbitrarily oriented bounding geometries where axis-aligned overlap and aspect-ratio formulas
-    do not directly apply
-  - Tasks where the evaluation metric is not consistent with overlap-based scoring (e.g., center-point-only
-    metrics)
+  - Rotated or arbitrarily oriented bounding geometries where axis-aligned overlap
+    and aspect-ratio formulas do not directly apply
+  - Tasks where the evaluation metric is not consistent with overlap-based scoring
+    (e.g., center-point-only metrics)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: multi_factor_geometric_loss_decomposition
-  abstract_form: 'Decompose a single degenerate scalar similarity measure between two geometric primitives
-    into a weighted sum of three scale-invariant sub-terms (overlap, normalized center displacement, shape-consistency),
-    each resolving a distinct degeneracy of the original measure, and replace sequential greedy set-suppression
+  abstract_form: 'Decompose a single degenerate scalar similarity measure between
+    two geometric primitives into a weighted sum of three scale-invariant sub-terms
+    (overlap, normalized center displacement, shape-consistency), each resolving a
+    distinct degeneracy of the original measure, and replace sequential greedy set-suppression
     with an equivalent parallel iterative procedure on a binarized affinity matrix.
 
     '
-  before_state: 'A regression or selection task over geometric primitives where a single scalar metric
-    (e.g., overlap ratio) is used both as the training objective and as the post-hoc filtering criterion.
-    The scalar metric is blind to at least two independent geometric degrees of freedom (center offset
-    and shape mismatch), creating large plateaus or zero-gradient regions in the loss landscape and forcing
+  before_state: 'A regression or selection task over geometric primitives where a
+    single scalar metric (e.g., overlap ratio) is used both as the training objective
+    and as the post-hoc filtering criterion. The scalar metric is blind to at least
+    two independent geometric degrees of freedom (center offset and shape mismatch),
+    creating large plateaus or zero-gradient regions in the loss landscape and forcing
     sequential, inherently slow post-processing.
 
     '
-  obstacle: 'The single-factor scalar metric degenerates in two structural ways: (1) it produces zero
-    gradient when primitives do not overlap, freezing optimization; (2) it becomes indistinguishable from
-    a simpler metric when one primitive nearly contains the other or when aspect ratios are extreme, collapsing
-    the loss landscape into large error basins. On the inference side, sequential greedy suppression is
-    O(N) in the number of candidates and cannot be parallelized without changing the output.
+  obstacle: 'The single-factor scalar metric degenerates in two structural ways: (1)
+    it produces zero gradient when primitives do not overlap, freezing optimization;
+    (2) it becomes indistinguishable from a simpler metric when one primitive nearly
+    contains the other or when aspect ratios are extreme, collapsing the loss landscape
+    into large error basins. On the inference side, sequential greedy suppression
+    is O(N) in the number of candidates and cannot be parallelized without changing
+    the output.
 
     '
-  transformation: '(a) Augment the scalar overlap term with a normalized center-distance penalty (squared
-    Euclidean center distance divided by the squared diagonal of the smallest enclosing region) and an
-    aspect-ratio-consistency penalty, combined via a single adaptive trade-off parameter, yielding a composite
-    scale-invariant loss. (b) Replace sequential greedy suppression with an iterative parallel algorithm:
-    compute the full pairwise affinity matrix, binarize it, and iteratively suppress entire clusters of
-    mutually overlapping candidates while excluding already-suppressed entries, guaranteeing identical
-    output to sequential greedy in fewer iterations.
+  transformation: '(a) Augment the scalar overlap term with a normalized center-distance
+    penalty (squared Euclidean center distance divided by the squared diagonal of
+    the smallest enclosing region) and an aspect-ratio-consistency penalty, combined
+    via a single adaptive trade-off parameter, yielding a composite scale-invariant
+    loss. (b) Replace sequential greedy suppression with an iterative parallel algorithm:
+    compute the full pairwise affinity matrix, binarize it, and iteratively suppress
+    entire clusters of mutually overlapping candidates while excluding already-suppressed
+    entries, guaranteeing identical output to sequential greedy in fewer iterations.
 
     '
-  invariant_exploited: 'Scale invariance of the normalized center-distance term (division by enclosing-box
-    diagonal squared) and the aspect-ratio term (arctangent of width-to-height ratio) ensures the composite
-    loss is invariant to uniform rescaling of the coordinate system, so the optimizer sees the same loss
-    surface regardless of object size.
+  invariant_exploited: 'Scale invariance of the normalized center-distance term (division
+    by enclosing-box diagonal squared) and the aspect-ratio term (arctangent of width-to-height
+    ratio) ensures the composite loss is invariant to uniform rescaling of the coordinate
+    system, so the optimizer sees the same loss surface regardless of object size.
 
     '
-  cost_paid: 'One additional hyperparameter (trade-off parameter α weighting the aspect-ratio term) and
-    a conditional activation threshold (aspect-ratio term only active when overlap ≥ 0.5). The parallel
-    suppression requires an O(N²) affinity matrix computation, though this is already needed for the binarized
-    matrix; the parallel iterative loop typically converges in far fewer iterations than N but cannot
-    match hand-optimized CUDA-sequential NMS in raw wall-clock speed.
+  cost_paid: 'One additional hyperparameter (trade-off parameter α weighting the aspect-ratio
+    term) and a conditional activation threshold (aspect-ratio term only active when
+    overlap ≥ 0.5). The parallel suppression requires an O(N²) affinity matrix computation,
+    though this is already needed for the binarized matrix; the parallel iterative
+    loop typically converges in far fewer iterations than N but cannot match hand-optimized
+    CUDA-sequential NMS in raw wall-clock speed.
 
     '
   preconditions:
-  - Geometric primitives must be axis-aligned rectangles (or equivalent parameterizable shapes with closed-form
-    overlap and aspect-ratio computation)
+  - Geometric primitives must be axis-aligned rectangles (or equivalent parameterizable
+    shapes with closed-form overlap and aspect-ratio computation)
   - A meaningful overlap measure must be computable between any pair of primitives
-  - The evaluation metric at test time must be consistent with the augmented loss (i.e., overlap-based)
+  - The evaluation metric at test time must be consistent with the augmented loss
+    (i.e., overlap-based)
   failure_modes:
-  - For primitives with extreme aspect ratios where overlap is below the activation threshold, the aspect-ratio
-    consistency term is deactivated and the loss reverts to a simpler two-factor form, losing its advantage
-  - The method does not extend to rotated or arbitrarily oriented bounding geometries without redefining
-    the overlap and aspect-ratio terms
-  - The parallel suppression procedure, while equivalent to sequential greedy, cannot exploit early-exit
-    optimizations that highly optimized sequential implementations use, making it slower in wall-clock
-    time despite fewer logical iterations
+  - For primitives with extreme aspect ratios where overlap is below the activation
+    threshold, the aspect-ratio consistency term is deactivated and the loss reverts
+    to a simpler two-factor form, losing its advantage
+  - The method does not extend to rotated or arbitrarily oriented bounding geometries
+    without redefining the overlap and aspect-ratio terms
+  - The parallel suppression procedure, while equivalent to sequential greedy, cannot
+    exploit early-exit optimizations that highly optimized sequential implementations
+    use, making it slower in wall-clock time despite fewer logical iterations
 sources:
 - id: ARXIV-2005.03572
-  title: Enhancing Geometric Factors in Model Learning and Inference for Object Detection and Instance
-    Segmentation
+  title: Enhancing Geometric Factors in Model Learning and Inference for Object Detection
+    and Instance Segmentation
   url: https://doi.org/10.1109/tcyb.2021.3095305
 solves:
 - P-enhancing-geometric-factors-in-model-learning-and-infere
@@ -203,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

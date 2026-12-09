@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4729702
 kind: solved_problem
-title: Stacked Sparse Autoencoder (SSAE) for Nuclei Detection on Breast Cancer Histopathology Images
+title: Stacked Sparse Autoencoder (SSAE) for Nuclei Detection on Breast Cancer Histopathology
+  Images
 year: 2015
 streams:
 - ai-solved-science
@@ -12,141 +13,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 340772e16084d46cebc4dec74cf6763303c60ad8095bc775bfe365d327d0f94f
-one_sentence_insight: A two-layer sparse autoencoder trained unsupervised on raw pixel patches learns
-  hierarchical nuclear features that outperform eight competing detectors for breast cancer histopathology
-  nuclei identification.
-the_trick: Train a two-hidden-layer Stacked Sparse Autoencoder (400 then 225 hidden units) in an unsupervised
-  manner on 34×34×3 pixel patches, forcing each layer to learn selective, structured representations via
-  a sparsity penalty rather than trivial reconstructions. Attach a supervised Softmax classifier on the
-  second-layer activations for binary nuclear/non-nuclear detection, then apply sliding-window inference
-  with non-maxima suppression across whole-slide images.
-counterfactual: Removing the sparsity constraint (α = 0) degrades the model to a plain Stacked Autoencoder
-  that underperforms because hidden units learn unstructured reconstructions instead of discriminative
-  nuclear features. Removing depth (using a single SAE layer) also loses accuracy, confirming that hierarchical
-  composition of features across two layers is necessary to capture high-level nuclear shape and edge
-  interactions.
+one_sentence_insight: A two-layer sparse autoencoder trained unsupervised on raw pixel
+  patches learns hierarchical nuclear features that outperform eight competing detectors
+  for breast cancer histopathology nuclei identification.
+the_trick: Train a two-hidden-layer Stacked Sparse Autoencoder (400 then 225 hidden
+  units) in an unsupervised manner on 34×34×3 pixel patches, forcing each layer to
+  learn selective, structured representations via a sparsity penalty rather than trivial
+  reconstructions. Attach a supervised Softmax classifier on the second-layer activations
+  for binary nuclear/non-nuclear detection, then apply sliding-window inference with
+  non-maxima suppression across whole-slide images.
+counterfactual: Removing the sparsity constraint (α = 0) degrades the model to a plain
+  Stacked Autoencoder that underperforms because hidden units learn unstructured reconstructions
+  instead of discriminative nuclear features. Removing depth (using a single SAE layer)
+  also loses accuracy, confirming that hierarchical composition of features across
+  two layers is necessary to capture high-level nuclear shape and edge interactions.
 enabling_conditions:
-- Unlabeled image patches are abundant enough for unsupervised pre-training (14,421 nuclear and 28,032
-  non-nuclear patches from 37 training images)
-- H&E staining produces consistent enough color contrast at the structural level for learned features
-  to generalize beyond pixel-level color statistics
-- A sliding-window with non-maxima suppression strategy makes whole-slide inference tractable despite
-  ~1500 nuclei per image
-- 10-fold cross-validation on the training set enables reliable hyperparameter selection without test-set
-  leakage
+- Unlabeled image patches are abundant enough for unsupervised pre-training (14,421
+  nuclear and 28,032 non-nuclear patches from 37 training images)
+- H&E staining produces consistent enough color contrast at the structural level for
+  learned features to generalize beyond pixel-level color statistics
+- A sliding-window with non-maxima suppression strategy makes whole-slide inference
+  tractable despite ~1500 nuclei per image
+- 10-fold cross-validation on the training set enables reliable hyperparameter selection
+  without test-set leakage
 problem_structure:
-  objects: High-resolution H&E-stained histopathology image patches (34×34×3 pixel cubes), each flattened
-    into a 3468-dimensional input vector; hidden-layer activation vectors at two compression levels; a
-    Softmax output vector over two classes.
-  unknown: A binary label map assigning each sliding-window patch center to nuclear (1) or non-nuclear
-    (0), effectively a spatial detection function over the whole-slide image.
-  constraints: Nuclear size, shape, texture, and staining intensity vary widely across patients and imaging
-    sites; background tissue is noisy and non-homogeneous; no patient overlap between training (37 images)
-    and testing (500 images) sets; true-positive criterion requires detected center within 17 pixels of
-    a pathologist-annotated nucleus.
-  objective: Maximize detection accuracy (Precision, Recall, F-measure, Average Precision) for individual
-    nuclei while maintaining robustness to staining and scanner variability across sites.
-  regime: Finite-sample regime with ~42,000 labeled patches from 37 training images; high-dimensional
-    input (3468-dim) compressed to 400 then 225 hidden units; inference regime involves sliding windows
-    over ~2200×2200 pixel whole-slide images containing ~1500 nuclei each.
-  invariants: Nuclear tissue consistently exhibits higher hematoxylin (blue-purple) absorption than surrounding
-    stroma in H&E staining; the hierarchical spatial structure of nuclei (membrane edges, interior texture)
-    is preserved across staining protocols even when absolute color values drift.
+  objects: High-resolution H&E-stained histopathology image patches (34×34×3 pixel
+    cubes), each flattened into a 3468-dimensional input vector; hidden-layer activation
+    vectors at two compression levels; a Softmax output vector over two classes.
+  unknown: A binary label map assigning each sliding-window patch center to nuclear
+    (1) or non-nuclear (0), effectively a spatial detection function over the whole-slide
+    image.
+  constraints: Nuclear size, shape, texture, and staining intensity vary widely across
+    patients and imaging sites; background tissue is noisy and non-homogeneous; no
+    patient overlap between training (37 images) and testing (500 images) sets; true-positive
+    criterion requires detected center within 17 pixels of a pathologist-annotated
+    nucleus.
+  objective: Maximize detection accuracy (Precision, Recall, F-measure, Average Precision)
+    for individual nuclei while maintaining robustness to staining and scanner variability
+    across sites.
+  regime: Finite-sample regime with ~42,000 labeled patches from 37 training images;
+    high-dimensional input (3468-dim) compressed to 400 then 225 hidden units; inference
+    regime involves sliding windows over ~2200×2200 pixel whole-slide images containing
+    ~1500 nuclei each.
+  invariants: Nuclear tissue consistently exhibits higher hematoxylin (blue-purple)
+    absorption than surrounding stroma in H&E staining; the hierarchical spatial structure
+    of nuclei (membrane edges, interior texture) is preserved across staining protocols
+    even when absolute color values drift.
 failed_attempts:
 - approach: Expectation-Maximization (EM) based nuclei detection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: EM-based methods rely on hand-crafted low-level features such as color deconvolution
-    and blue-ratio thresholds, which capture only surface-level pixel statistics and fail to generalize
-    across different imaging sites and scanners due to signal drift artifacts in staining protocols.
+  why_it_failed: EM-based methods rely on hand-crafted low-level features such as
+    color deconvolution and blue-ratio thresholds, which capture only surface-level
+    pixel statistics and fail to generalize across different imaging sites and scanners
+    due to signal drift artifacts in staining protocols.
   span: s:006
 - approach: Blue Ratio thresholding for nuclear segmentation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Blue Ratio methods depend on fixed color-intensity thresholds that are highly susceptible
-    to signal drift artifacts across imaging sites, making them unreliable when staining protocols or
-    scanner characteristics vary between institutions.
+  why_it_failed: Blue Ratio methods depend on fixed color-intensity thresholds that
+    are highly susceptible to signal drift artifacts across imaging sites, making
+    them unreliable when staining protocols or scanner characteristics vary between
+    institutions.
   span: s:007
 - approach: Color Deconvolution for feature extraction
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Color deconvolution extracts low-level color and intensity attributes that capture only
-    surface-level pixel statistics rather than deeper structural patterns, and none of these approaches
-    had been extensively tested on multi-site data, leaving their cross-site robustness unverified.
+  why_it_failed: Color deconvolution extracts low-level color and intensity attributes
+    that capture only surface-level pixel statistics rather than deeper structural
+    patterns, and none of these approaches had been extensively tested on multi-site
+    data, leaving their cross-site robustness unverified.
   span: s:008
 - approach: Hand-crafted edge and texture descriptors combined with classical classifiers
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Hand-crafted features capture only surface-level pixel statistics rather than the deeper
-    structural patterns that distinguish nuclear from non-nuclear tissue consistently across varying staining
-    protocols and scanner characteristics, fundamentally limiting cross-site generalization.
+  why_it_failed: Hand-crafted features capture only surface-level pixel statistics
+    rather than the deeper structural patterns that distinguish nuclear from non-nuclear
+    tissue consistently across varying staining protocols and scanner characteristics,
+    fundamentally limiting cross-site generalization.
   span: s:011
 operator_interface:
   requires:
-  - Raw high-dimensional input vectors (e.g., flattened pixel patches) with no pre-existing hand-crafted
-    feature engineering
-  - Sufficient unlabeled training data to perform layer-wise unsupervised pre-training of the sparse autoencoder
-  - A labeled subset (smaller than unlabeled set) to fine-tune the final supervised classification head
+  - Raw high-dimensional input vectors (e.g., flattened pixel patches) with no pre-existing
+    hand-crafted feature engineering
+  - Sufficient unlabeled training data to perform layer-wise unsupervised pre-training
+    of the sparse autoencoder
+  - A labeled subset (smaller than unlabeled set) to fine-tune the final supervised
+    classification head
   produces:
-  - Hierarchical high-level feature representations learned directly from raw inputs, robust to low-level
-    signal drift
-  - Binary or multi-class classification scores via a downstream supervised head on top of learned representations
+  - Hierarchical high-level feature representations learned directly from raw inputs,
+    robust to low-level signal drift
+  - Binary or multi-class classification scores via a downstream supervised head on
+    top of learned representations
   conflicts_with:
   - Tasks requiring precise boundary segmentation rather than center-point detection
-  - Domains where low-level color or intensity cues are the primary discriminative signal and high-level
-    structural features are uninformative
+  - Domains where low-level color or intensity cues are the primary discriminative
+    signal and high-level structural features are uninformative
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'A multi-layer encoder compresses high-dimensional raw inputs into sparse hidden representations
-    via layer-wise unsupervised pre-training with sparsity penalties, then a supervised head maps these
-    compressed representations to discrete class labels.
+  abstract_form: 'A multi-layer encoder compresses high-dimensional raw inputs into
+    sparse hidden representations via layer-wise unsupervised pre-training with sparsity
+    penalties, then a supervised head maps these compressed representations to discrete
+    class labels.
 
     '
-  before_state: 'High-dimensional raw input vectors (e.g., flattened pixel patches) with no structured
-    latent representation; discriminative features must be hand-engineered from surface-level statistics.
+  before_state: 'High-dimensional raw input vectors (e.g., flattened pixel patches)
+    with no structured latent representation; discriminative features must be hand-engineered
+    from surface-level statistics.
 
     '
-  obstacle: 'Hand-crafted low-level features capture only surface-level pixel statistics and fail to generalize
-    across varying acquisition conditions (e.g., staining protocols, scanner characteristics) because
-    they encode nuisance variability rather than deeper structural patterns.
+  obstacle: 'Hand-crafted low-level features capture only surface-level pixel statistics
+    and fail to generalize across varying acquisition conditions (e.g., staining protocols,
+    scanner characteristics) because they encode nuisance variability rather than
+    deeper structural patterns.
 
     '
-  transformation: 'Layer-wise unsupervised pre-training of stacked sparse autoencoders: each layer learns
-    a compressed, sparsity-constrained representation of the previous layer''s activations by minimizing
-    reconstruction error plus an L1 sparsity penalty (weight α) and weight regularization (weight β).
-    After all autoencoder layers are pre-trained, a supervised classifier head is attached to the final
-    hidden layer and fine-tuned via gradient descent on labeled data.
+  transformation: 'Layer-wise unsupervised pre-training of stacked sparse autoencoders:
+    each layer learns a compressed, sparsity-constrained representation of the previous
+    layer''s activations by minimizing reconstruction error plus an L1 sparsity penalty
+    (weight α) and weight regularization (weight β). After all autoencoder layers
+    are pre-trained, a supervised classifier head is attached to the final hidden
+    layer and fine-tuned via gradient descent on labeled data.
 
     '
-  invariant_exploited: 'The sparsity constraint (L1 penalty on hidden activations) forces the network
-    to learn selective, structured features that activate only for specific input patterns, rather than
-    trivial dense reconstructions. Depth (stacking multiple sparse layers) enables composition of lower-level
-    features into higher-level abstractions that are more invariant to nuisance variability.
+  invariant_exploited: 'The sparsity constraint (L1 penalty on hidden activations)
+    forces the network to learn selective, structured features that activate only
+    for specific input patterns, rather than trivial dense reconstructions. Depth
+    (stacking multiple sparse layers) enables composition of lower-level features
+    into higher-level abstractions that are more invariant to nuisance variability.
 
     '
-  cost_paid: 'Two-phase training cost (unsupervised pre-training followed by supervised fine-tuning);
-    hyperparameter sensitivity to sparsity weight α, regularization weight β, and hidden layer sizes;
-    requires sufficient unlabeled data for effective pre-training; inference cost scales with sliding-window
-    traversal of large inputs.
+  cost_paid: 'Two-phase training cost (unsupervised pre-training followed by supervised
+    fine-tuning); hyperparameter sensitivity to sparsity weight α, regularization
+    weight β, and hidden layer sizes; requires sufficient unlabeled data for effective
+    pre-training; inference cost scales with sliding-window traversal of large inputs.
 
     '
   preconditions:
-  - Raw input vectors are high-dimensional and lack reliable hand-crafted feature representations that
-    generalize across domains
-  - A pool of unlabeled training data is available for unsupervised pre-training of the autoencoder layers
-  - A smaller labeled dataset is available for fine-tuning the supervised classification head
-  - The discriminative signal lies in higher-level structural patterns rather than low-level intensity
-    or color statistics
+  - Raw input vectors are high-dimensional and lack reliable hand-crafted feature
+    representations that generalize across domains
+  - A pool of unlabeled training data is available for unsupervised pre-training of
+    the autoencoder layers
+  - A smaller labeled dataset is available for fine-tuning the supervised classification
+    head
+  - The discriminative signal lies in higher-level structural patterns rather than
+    low-level intensity or color statistics
   failure_modes:
-  - Setting sparsity weight α to zero degrades the model to a plain stacked autoencoder, losing the discriminative
-    feature selection benefit
-  - Reducing depth to a single sparse layer loses the hierarchical composition of features, reducing accuracy
-  - The operator detects center points of target objects but cannot produce precise boundary segmentations
-  - Cross-domain generalization remains untested when the model is trained and evaluated on data from
-    a single acquisition site
+  - Setting sparsity weight α to zero degrades the model to a plain stacked autoencoder,
+    losing the discriminative feature selection benefit
+  - Reducing depth to a single sparse layer loses the hierarchical composition of
+    features, reducing accuracy
+  - The operator detects center points of target objects but cannot produce precise
+    boundary segmentations
+  - Cross-domain generalization remains untested when the model is trained and evaluated
+    on data from a single acquisition site
 sources:
 - id: PMC-4729702
-  title: Stacked Sparse Autoencoder (SSAE) for Nuclei Detection on Breast Cancer Histopathology Images
+  title: Stacked Sparse Autoencoder (SSAE) for Nuclei Detection on Breast Cancer Histopathology
+    Images
   url: https://doi.org/10.1109/tmi.2015.2458702
 solves:
 - P-stacked-sparse-autoencoder-ssae-for-nuclei-detection-on-
@@ -187,6 +211,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

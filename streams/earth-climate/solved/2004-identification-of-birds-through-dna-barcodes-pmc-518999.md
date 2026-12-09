@@ -12,149 +12,171 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: bd9c3ed8d31fa79a37a993a5a963b70f821fb28a20b07c3aeb321830edfaa996
-one_sentence_insight: A single standardized 648-bp region of the mitochondrial COI gene cleanly discriminates
-  bird species, with interspecific divergence averaging 18 times intraspecific divergence.
-the_trick: Because mitochondrial DNA evolves rapidly, closely related species accumulate large sequence
-  divergences while members within a species remain nearly identical, creating a natural "barcode gap."
-  Standardizing on one fixed 648-bp segment of COI and linking every sequence to a vouchered specimen
-  in a public library turns this gap into a universal, comparable species identifier that scales across
-  all animals.
-counterfactual: Without a standardized barcode region and a linked specimen library, DNA-based identification
-  lacked a common language and could not scale beyond ad hoc applications like food-web reconstruction
-  or pest detection. Each new study would use different gene regions, making cross-study comparisons and
-  systematic species identification impossible.
+one_sentence_insight: A single standardized 648-bp region of the mitochondrial COI
+  gene cleanly discriminates bird species, with interspecific divergence averaging
+  18 times intraspecific divergence.
+the_trick: Because mitochondrial DNA evolves rapidly, closely related species accumulate
+  large sequence divergences while members within a species remain nearly identical,
+  creating a natural "barcode gap." Standardizing on one fixed 648-bp segment of COI
+  and linking every sequence to a vouchered specimen in a public library turns this
+  gap into a universal, comparable species identifier that scales across all animals.
+counterfactual: Without a standardized barcode region and a linked specimen library,
+  DNA-based identification lacked a common language and could not scale beyond ad
+  hoc applications like food-web reconstruction or pest detection. Each new study
+  would use different gene regions, making cross-study comparisons and systematic
+  species identification impossible.
 enabling_conditions:
-- Mitochondrial DNA evolves fast enough to accumulate large interspecific divergences while remaining
-  conserved enough for universal primer amplification.
-- A fixed, standardized 648-bp segment of COI is chosen so all sequences are directly comparable across
-  taxa.
-- A public reference library of COI sequences linked to named voucher specimens is built, enabling lookup-based
-  identification.
-- The Kimura-2-parameter distance model provides a calibrated metric for quantifying sequence divergence.
-- Stratified sampling (one individual per species, additional individuals for intraspecific checks) enables
-  rigorous gap measurement.
+- Mitochondrial DNA evolves fast enough to accumulate large interspecific divergences
+  while remaining conserved enough for universal primer amplification.
+- A fixed, standardized 648-bp segment of COI is chosen so all sequences are directly
+  comparable across taxa.
+- A public reference library of COI sequences linked to named voucher specimens is
+  built, enabling lookup-based identification.
+- The Kimura-2-parameter distance model provides a calibrated metric for quantifying
+  sequence divergence.
+- Stratified sampling (one individual per species, additional individuals for intraspecific
+  checks) enables rigorous gap measurement.
 problem_structure:
-  objects: DNA barcode sequences (648-bp COI region) from individual organisms, each linked to a named
-    voucher specimen; pairwise sequence divergence matrices computed via the Kimura-2-parameter model.
-  unknown: A mapping from each unknown specimen's COI sequence to its correct species identity, validated
-    by demonstrating a clear divergence gap between within-species and between-species distances.
-  constraints: mtDNA is maternally inherited, so hybridization can cause barcode sharing between species;
-    recently diverged species may not yet have accumulated sufficient divergence; geographic history (e.g.,
-    glaciations) can artificially shape intraspecific variability; mitochondrial pseudogenes (NUMTs) can
-    contaminate amplifications.
-  objective: Maximize the ratio of mean interspecific to mean intraspecific K2P divergence (the "barcode
-    gap") while ensuring zero barcode sharing between distinct species, so that a simple threshold rule
-    can assign specimens to species.
-  regime: Regional fauna scale (260 North American bird species tested); assumes sufficient evolutionary
-    time since speciation for mtDNA to diverge; does not assume global representativeness.
-  invariants: Every species must have a unique COI barcode (no sharing between species); intraspecific
-    sequences are either identical or most similar to other conspecific sequences; the barcode gap ratio
-    remains far above 1 across all tested species pairs.
+  objects: DNA barcode sequences (648-bp COI region) from individual organisms, each
+    linked to a named voucher specimen; pairwise sequence divergence matrices computed
+    via the Kimura-2-parameter model.
+  unknown: A mapping from each unknown specimen's COI sequence to its correct species
+    identity, validated by demonstrating a clear divergence gap between within-species
+    and between-species distances.
+  constraints: mtDNA is maternally inherited, so hybridization can cause barcode sharing
+    between species; recently diverged species may not yet have accumulated sufficient
+    divergence; geographic history (e.g., glaciations) can artificially shape intraspecific
+    variability; mitochondrial pseudogenes (NUMTs) can contaminate amplifications.
+  objective: Maximize the ratio of mean interspecific to mean intraspecific K2P divergence
+    (the "barcode gap") while ensuring zero barcode sharing between distinct species,
+    so that a simple threshold rule can assign specimens to species.
+  regime: Regional fauna scale (260 North American bird species tested); assumes sufficient
+    evolutionary time since speciation for mtDNA to diverge; does not assume global
+    representativeness.
+  invariants: Every species must have a unique COI barcode (no sharing between species);
+    intraspecific sequences are either identical or most similar to other conspecific
+    sequences; the barcode gap ratio remains far above 1 across all tested species
+    pairs.
 failed_attempts:
-- approach: Ad hoc DNA-based identification using varied, non-standardized gene regions from GenBank
+- approach: Ad hoc DNA-based identification using varied, non-standardized gene regions
+    from GenBank
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Existing GenBank bird sequences came from many different gene regions, making systematic
-    cross-study comparisons impossible and preventing the establishment of a universal identification
-    standard.
+  why_it_failed: Existing GenBank bird sequences came from many different gene regions,
+    making systematic cross-study comparisons impossible and preventing the establishment
+    of a universal identification standard.
   span: s:007
 - approach: Slowly evolving genes such as ribosomal RNA for species-level discrimination
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Genes that evolve slowly, like ribosomal RNA, were indispensable for recovering ancient
-    phylogenetic relationships but often did not differ among closely related organisms, making them useless
-    for distinguishing recently diverged species.
+  why_it_failed: Genes that evolve slowly, like ribosomal RNA, were indispensable
+    for recovering ancient phylogenetic relationships but often did not differ among
+    closely related organisms, making them useless for distinguishing recently diverged
+    species.
   span: s:004
-- approach: Rapidly evolving genes without standardization for broad phylogenetic and identification use
+- approach: Rapidly evolving genes without standardization for broad phylogenetic
+    and identification use
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Genes that evolve rapidly could reveal divergences between closely related species but
-    risked overwriting traces of ancient affinities, and without a fixed standardized region they could
-    not serve as a universal identifier across taxa.
+  why_it_failed: Genes that evolve rapidly could reveal divergences between closely
+    related species but risked overwriting traces of ancient affinities, and without
+    a fixed standardized region they could not serve as a universal identifier across
+    taxa.
   span: s:004
-- approach: DNA-based identification without a linked reference library of vouchered specimens
+- approach: DNA-based identification without a linked reference library of vouchered
+    specimens
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without a curated library of sequences linked to named voucher specimens, there was no
-    ground-truth mapping from sequence to species name, so DNA-based identification could not become a
-    general-purpose tool and remained limited to ad hoc applications.
+  why_it_failed: Without a curated library of sequences linked to named voucher specimens,
+    there was no ground-truth mapping from sequence to species name, so DNA-based
+    identification could not become a general-purpose tool and remained limited to
+    ad hoc applications.
   span: s:006
 operator_interface:
   requires:
-  - A measurable signal whose within-class variance is orders of magnitude smaller than between-class
-    variance
-  - A fixed, standardized observation window (region) enabling direct pairwise comparison across all samples
-  - A curated reference library of labeled exemplars linked to verified ground-truth identities
-  - A distance model capable of quantifying divergence between any two observations in the standardized
-    window
+  - A measurable signal whose within-class variance is orders of magnitude smaller
+    than between-class variance
+  - A fixed, standardized observation window (region) enabling direct pairwise comparison
+    across all samples
+  - A curated reference library of labeled exemplars linked to verified ground-truth
+    identities
+  - A distance model capable of quantifying divergence between any two observations
+    in the standardized window
   produces:
   - A unique identifier per class derived from a single standardized signal region
-  - A quantifiable separation gap (ratio of between-class to within-class divergence) certifying discriminability
-  - A threshold rule (multiple of mean within-class divergence) enabling automated class assignment of
-    novel samples
-  - Flagging of anomalous samples whose within-class divergence exceeds the threshold, indicating candidate
-    sub-classes
+  - A quantifiable separation gap (ratio of between-class to within-class divergence)
+    certifying discriminability
+  - A threshold rule (multiple of mean within-class divergence) enabling automated
+    class assignment of novel samples
+  - Flagging of anomalous samples whose within-class divergence exceeds the threshold,
+    indicating candidate sub-classes
   conflicts_with:
-  - Classes connected by recent horizontal transfer or recombination of the signal carrier, causing shared
-    identifiers across distinct classes
-  - Classes separated by very recent divergence where within-class and between-class distributions overlap
-    below the threshold
-  - Signal carriers subject to uniparental or non-independent inheritance, breaking the one-class-one-identifier
-    assumption
+  - Classes connected by recent horizontal transfer or recombination of the signal
+    carrier, causing shared identifiers across distinct classes
+  - Classes separated by very recent divergence where within-class and between-class
+    distributions overlap below the threshold
+  - Signal carriers subject to uniparental or non-independent inheritance, breaking
+    the one-class-one-identifier assumption
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Select a single rapidly-varying observable component, standardize a fixed observation
-    window on it, and reduce the general class-identification problem to nearest-neighbor lookup in a
-    curated reference library, exploiting the empirical gap between within-class and between-class divergence
-    to guarantee discriminability.
+  abstract_form: 'Select a single rapidly-varying observable component, standardize
+    a fixed observation window on it, and reduce the general class-identification
+    problem to nearest-neighbor lookup in a curated reference library, exploiting
+    the empirical gap between within-class and between-class divergence to guarantee
+    discriminability.
 
     '
-  before_state: 'A set of classes (entities) each characterized by a high-dimensional, heterogeneous signal
-    space with no agreed-upon observation window; pairwise comparisons are impossible because different
-    sources use different signal regions; no reference library of labeled exemplars exists.
+  before_state: 'A set of classes (entities) each characterized by a high-dimensional,
+    heterogeneous signal space with no agreed-upon observation window; pairwise comparisons
+    are impossible because different sources use different signal regions; no reference
+    library of labeled exemplars exists.
 
     '
-  obstacle: 'Without a standardized observation window and a linked reference library, there is no common
-    coordinate system in which to compare signals across samples, making scalable class identification
-    impossible regardless of the informativeness of individual signals.
+  obstacle: 'Without a standardized observation window and a linked reference library,
+    there is no common coordinate system in which to compare signals across samples,
+    making scalable class identification impossible regardless of the informativeness
+    of individual signals.
 
     '
-  transformation: '(1) Identify a signal component whose intrinsic evolution rate produces large between-class
-    divergence relative to within-class divergence. (2) Fix a standardized sub-region of that component
-    as the universal observation window. (3) Build a reference library mapping each class to its canonical
-    signal in that window. (4) Reduce identification to computing pairwise distances in the standardized
+  transformation: '(1) Identify a signal component whose intrinsic evolution rate
+    produces large between-class divergence relative to within-class divergence. (2)
+    Fix a standardized sub-region of that component as the universal observation window.
+    (3) Build a reference library mapping each class to its canonical signal in that
+    window. (4) Reduce identification to computing pairwise distances in the standardized
     window and applying a threshold at a multiple of the mean within-class divergence.
 
     '
-  invariant_exploited: 'The rate-of-signal-accumulation asymmetry: within-class divergence remains near-zero
-    while between-class divergence grows proportionally to divergence time, creating a persistent multiplicative
-    gap (barcode gap) that is invariant to the particular class pair examined.
+  invariant_exploited: 'The rate-of-signal-accumulation asymmetry: within-class divergence
+    remains near-zero while between-class divergence grows proportionally to divergence
+    time, creating a persistent multiplicative gap (barcode gap) that is invariant
+    to the particular class pair examined.
 
     '
-  cost_paid: 'Loss of resolution for class pairs that diverged too recently (between-class divergence
-    falls below threshold); dependence on a single signal carrier whose inheritance mode may not reflect
-    the true class boundary (e.g., uniparental inheritance causing shared identifiers after horizontal
-    transfer); requirement for exhaustive reference-library construction before the method becomes operational.
+  cost_paid: 'Loss of resolution for class pairs that diverged too recently (between-class
+    divergence falls below threshold); dependence on a single signal carrier whose
+    inheritance mode may not reflect the true class boundary (e.g., uniparental inheritance
+    causing shared identifiers after horizontal transfer); requirement for exhaustive
+    reference-library construction before the method becomes operational.
 
     '
   preconditions:
-  - A signal component exists whose within-class to between-class divergence ratio is empirically large
-    (order-of-magnitude gap)
-  - The signal can be amplified or measured from a standardized, fixed-length sub-region using universal
-    protocols
-  - A sufficient number of classes can be sampled to estimate the within-class divergence distribution
-    and set a threshold
-  - Classes are defined by boundaries that the chosen signal carrier tracks (i.e., the carrier's inheritance
-    or transmission mode aligns with class membership)
+  - A signal component exists whose within-class to between-class divergence ratio
+    is empirically large (order-of-magnitude gap)
+  - The signal can be amplified or measured from a standardized, fixed-length sub-region
+    using universal protocols
+  - A sufficient number of classes can be sampled to estimate the within-class divergence
+    distribution and set a threshold
+  - Classes are defined by boundaries that the chosen signal carrier tracks (i.e.,
+    the carrier's inheritance or transmission mode aligns with class membership)
   failure_modes:
-  - Recent divergence between classes causes between-class distance to fall below the threshold, merging
-    distinct classes
-  - Horizontal or uniparental transfer of the signal carrier causes two distinct classes to share identical
-    identifiers
-  - Geographic or temporal sampling bias in the reference library produces false negatives for unsampled
-    populations
-  - Classes with anomalously high within-class diversity (e.g., recently subdivided populations) exceed
-    the threshold and are falsely flagged as multiple classes
+  - Recent divergence between classes causes between-class distance to fall below
+    the threshold, merging distinct classes
+  - Horizontal or uniparental transfer of the signal carrier causes two distinct classes
+    to share identical identifiers
+  - Geographic or temporal sampling bias in the reference library produces false negatives
+    for unsampled populations
+  - Classes with anomalously high within-class diversity (e.g., recently subdivided
+    populations) exceed the threshold and are falsely flagged as multiple classes
 sources:
 - id: PMC-518999
   title: Identification of Birds through DNA Barcodes
@@ -201,6 +223,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

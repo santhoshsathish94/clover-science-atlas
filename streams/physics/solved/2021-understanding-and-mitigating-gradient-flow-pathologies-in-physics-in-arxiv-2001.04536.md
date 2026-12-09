@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2001.04536
 kind: solved_problem
-title: Understanding and Mitigating Gradient Flow Pathologies in Physics-Informed Neural Networks
+title: Understanding and Mitigating Gradient Flow Pathologies in Physics-Informed
+  Neural Networks
 year: 2021
 streams:
 - physics
@@ -12,137 +13,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a43eb6bb22a80bae85d3406b93546e5c29c28b5e5e438c975b98ba2ae6e06214
-one_sentence_insight: PINNs fail on stiff PDEs because residual-loss gradients overwhelm boundary-condition
-  gradients, starving boundary fitting during training.
-the_trick: Compute per-loss-term weights online by taking the ratio of the maximum gradient magnitude
-  of the PDE residual loss to the mean gradient magnitude of each individual loss term, then smooth these
-  weights via a running average to reduce stochastic variance. The weighted gradient update rescales each
-  loss component so that boundary and residual contributions to the parameter update are balanced, eliminating
+one_sentence_insight: PINNs fail on stiff PDEs because residual-loss gradients overwhelm
+  boundary-condition gradients, starving boundary fitting during training.
+the_trick: Compute per-loss-term weights online by taking the ratio of the maximum
+  gradient magnitude of the PDE residual loss to the mean gradient magnitude of each
+  individual loss term, then smooth these weights via a running average to reduce
+  stochastic variance. The weighted gradient update rescales each loss component so
+  that boundary and residual contributions to the parameter update are balanced, eliminating
   the gradient imbalance that causes stiff PINN training to diverge or stall.
-counterfactual: Without adaptive annealing, gradient descent on stiff PINN losses oscillates wildly or
-  diverges because residual-loss Hessian eigenvalues reach 10^5, and boundary-condition gradients vanish
-  relative to residual gradients, yielding a 15.7% relative L2 error even on a simple 2D Helmholtz problem.
+counterfactual: Without adaptive annealing, gradient descent on stiff PINN losses
+  oscillates wildly or diverges because residual-loss Hessian eigenvalues reach 10^5,
+  and boundary-condition gradients vanish relative to residual gradients, yielding
+  a 15.7% relative L2 error even on a simple 2D Helmholtz problem.
 enabling_conditions:
-- Composite loss with separable terms (PDE residual, boundary condition, initial condition) whose gradient
-  magnitudes can be tracked independently
-- Full-batch or mini-batch gradient computation that exposes per-term gradient vectors before aggregation
-- Hessian eigenvalue monitoring available to diagnose stiffness (sigma_max of residual-loss Hessian)
+- Composite loss with separable terms (PDE residual, boundary condition, initial condition)
+  whose gradient magnitudes can be tracked independently
+- Full-batch or mini-batch gradient computation that exposes per-term gradient vectors
+  before aggregation
+- Hessian eigenvalue monitoring available to diagnose stiffness (sigma_max of residual-loss
+  Hessian)
 - Running-average smoothing of adaptive weights to suppress stochastic gradient noise
 problem_structure:
-  objects: A neural network f_theta(x,t) parameterized by theta, a composite scalar loss L(theta) decomposed
-    into PDE residual L_r, boundary-condition L_ub, and initial-condition L_u0 terms, and the Hessian
-    nabla^2_theta L(theta) governing gradient-flow stability.
-  unknown: The network parameters theta that minimize the composite loss while simultaneously satisfying
-    the PDE residual and boundary/initial conditions to high accuracy.
-  constraints: The PDE residual involves second-order derivatives of the network (via automatic differentiation),
-    making its Hessian eigenvalues scale with C^2 where C controls solution frequency, while boundary-condition
-    gradients do not scale similarly, creating an inherent stiffness imbalance.
-  objective: Minimize the composite PINN loss L(theta) = L_r(theta) + lambda_ub * L_ub(theta) + lambda_u0
-    * L_u0(theta) by adaptively tuning per-term weights lambda_i so that all loss components contribute
-    comparably to the gradient update.
-  regime: Finite-dimensional non-convex optimization over neural network parameters, where the loss landscape
-    is stiff (large Hessian eigenvalues up to 10^5) and gradient flow corresponds to a forward Euler discretization
-    whose stability is limited by sigma_max.
-  invariants: The ratio of residual-loss gradient magnitude to boundary-loss gradient magnitude scales
-    with C^2 (the stiffness constant), and the Hessian eigenvalue sigma_max of the residual-loss term
-    dominates the overall loss Hessian spectrum throughout training.
+  objects: A neural network f_theta(x,t) parameterized by theta, a composite scalar
+    loss L(theta) decomposed into PDE residual L_r, boundary-condition L_ub, and initial-condition
+    L_u0 terms, and the Hessian nabla^2_theta L(theta) governing gradient-flow stability.
+  unknown: The network parameters theta that minimize the composite loss while simultaneously
+    satisfying the PDE residual and boundary/initial conditions to high accuracy.
+  constraints: The PDE residual involves second-order derivatives of the network (via
+    automatic differentiation), making its Hessian eigenvalues scale with C^2 where
+    C controls solution frequency, while boundary-condition gradients do not scale
+    similarly, creating an inherent stiffness imbalance.
+  objective: Minimize the composite PINN loss L(theta) = L_r(theta) + lambda_ub *
+    L_ub(theta) + lambda_u0 * L_u0(theta) by adaptively tuning per-term weights lambda_i
+    so that all loss components contribute comparably to the gradient update.
+  regime: Finite-dimensional non-convex optimization over neural network parameters,
+    where the loss landscape is stiff (large Hessian eigenvalues up to 10^5) and gradient
+    flow corresponds to a forward Euler discretization whose stability is limited
+    by sigma_max.
+  invariants: The ratio of residual-loss gradient magnitude to boundary-loss gradient
+    magnitude scales with C^2 (the stiffness constant), and the Hessian eigenvalue
+    sigma_max of the residual-loss term dominates the overall loss Hessian spectrum
+    throughout training.
 failed_attempts:
-- approach: Standard PINN training with uniform loss weighting via Adam optimizer on a 4-layer 50-neuron
-    fully-connected network
+- approach: Standard PINN training with uniform loss weighting via Adam optimizer
+    on a 4-layer 50-neuron fully-connected network
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Back-propagated gradients of the boundary loss were sharply concentrated around zero
-    and orders of magnitude smaller than residual-loss gradients at every hidden layer, because residual-loss
-    Hessian eigenvalues reached 10^5 due to numerical stiffness, causing gradient descent to oscillate
-    wildly and neglect boundary conditions entirely.
+  why_it_failed: Back-propagated gradients of the boundary loss were sharply concentrated
+    around zero and orders of magnitude smaller than residual-loss gradients at every
+    hidden layer, because residual-loss Hessian eigenvalues reached 10^5 due to numerical
+    stiffness, causing gradient descent to oscillate wildly and neglect boundary conditions
+    entirely.
   span: s:018
-- approach: Relying on deeper chain-rule structure of the residual loss to naturally balance gradient
-    contributions across loss terms
+- approach: Relying on deeper chain-rule structure of the residual loss to naturally
+    balance gradient contributions across loss terms
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Paradoxically, although the chain rule for the residual loss is deeper (involving second
-    derivatives), it is the boundary loss gradients that vanish, not the residual gradients, because residual
-    gradients scale with C^2 while boundary gradients do not, so the deeper chain rule amplifies rather
-    than compensates the imbalance.
+  why_it_failed: Paradoxically, although the chain rule for the residual loss is deeper
+    (involving second derivatives), it is the boundary loss gradients that vanish,
+    not the residual gradients, because residual gradients scale with C^2 while boundary
+    gradients do not, so the deeper chain rule amplifies rather than compensates the
+    imbalance.
   span: s:020
-- approach: Forward Euler gradient descent on the full composite loss without per-term rescaling
+- approach: Forward Euler gradient descent on the full composite loss without per-term
+    rescaling
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: A second-order Taylor expansion shows that when many Hessian eigenvalues are large, the
-    loss can actually increase after a gradient step, meaning gradient descent fails even when moving
-    in the correct direction due to the stiffness-limited stability of the Euler discretization.
+  why_it_failed: A second-order Taylor expansion shows that when many Hessian eigenvalues
+    are large, the loss can actually increase after a gradient step, meaning gradient
+    descent fails even when moving in the correct direction due to the stiffness-limited
+    stability of the Euler discretization.
   span: s:029
 operator_interface:
   requires:
-  - A composite objective decomposable into ≥2 distinct loss terms whose gradients are computed separately
-    w.r.t. shared parameters
-  - Ability to monitor per-term gradient magnitudes (max and mean) at each update step
-  - Parameters updated by first-order gradient descent (or Adam) on a single shared parameter vector
+  - A composite objective decomposable into ≥2 distinct loss terms whose gradients
+    are computed separately w.r.t. shared parameters
+  - Ability to monitor per-term gradient magnitudes (max and mean) at each update
+    step
+  - Parameters updated by first-order gradient descent (or Adam) on a single shared
+    parameter vector
   produces:
-  - Per-term adaptive weights λ_i that equalize the effective gradient contribution of each loss term,
-    stabilizing the joint optimization trajectory
-  - A smoothed (running-average) weight schedule that reduces variance from stochastic mini-batch sampling
+  - Per-term adaptive weights λ_i that equalize the effective gradient contribution
+    of each loss term, stabilizing the joint optimization trajectory
+  - A smoothed (running-average) weight schedule that reduces variance from stochastic
+    mini-batch sampling
   conflicts_with:
-  - When gradient magnitude ratios are a poor proxy for true loss-term importance (e.g., a term with small
-    gradients is actually the critical constraint)
-  - When the number of loss terms is very large and the max-over-parameters normalization becomes dominated
-    by a single outlier parameter
+  - When gradient magnitude ratios are a poor proxy for true loss-term importance
+    (e.g., a term with small gradients is actually the critical constraint)
+  - When the number of loss terms is very large and the max-over-parameters normalization
+    becomes dominated by a single outlier parameter
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'A closed-loop adaptive weighting scheme that continuously monitors per-component gradient
-    magnitudes in a multi-term optimization and rescales each component''s contribution via a running-average
-    feedback ratio, maintaining balanced effective learning rates across competing objectives.
+  abstract_form: 'A closed-loop adaptive weighting scheme that continuously monitors
+    per-component gradient magnitudes in a multi-term optimization and rescales each
+    component''s contribution via a running-average feedback ratio, maintaining balanced
+    effective learning rates across competing objectives.
 
     '
-  before_state: 'A multi-term composite loss L(θ) = Σ_i L_i(θ) optimized by gradient descent, where one
-    or more terms produce gradients orders of magnitude larger than others due to structural stiffness
-    (e.g., higher-order derivative terms), causing the optimizer to effectively ignore the smaller-gradient
-    terms.
+  before_state: 'A multi-term composite loss L(θ) = Σ_i L_i(θ) optimized by gradient
+    descent, where one or more terms produce gradients orders of magnitude larger
+    than others due to structural stiffness (e.g., higher-order derivative terms),
+    causing the optimizer to effectively ignore the smaller-gradient terms.
 
     '
-  obstacle: 'Numerical stiffness in the gradient flow: the Hessian eigenvalues of the dominant loss term
-    are orders of magnitude larger than those of subordinate terms, so a single global learning rate either
-    destabilizes the dominant term or starves subordinate terms of learning signal, leading to oscillation
-    or divergence.
+  obstacle: 'Numerical stiffness in the gradient flow: the Hessian eigenvalues of
+    the dominant loss term are orders of magnitude larger than those of subordinate
+    terms, so a single global learning rate either destabilizes the dominant term
+    or starves subordinate terms of learning signal, leading to oscillation or divergence.
 
     '
-  transformation: 'At each update step (or every few steps), compute the instantaneous weight λ̂_i = max|∇_θ
-    L_dominant| / mean|∇_θ L_i| for each term i, then maintain λ_i as an exponential or arithmetic running
-    average of past λ̂_i values. Update parameters via θ_{n+1} = θ_n − η Σ_i λ_i ∇_θ L_i(θ_n), effectively
-    equalizing the gradient magnitudes across all terms.
+  transformation: 'At each update step (or every few steps), compute the instantaneous
+    weight λ̂_i = max|∇_θ L_dominant| / mean|∇_θ L_i| for each term i, then maintain
+    λ_i as an exponential or arithmetic running average of past λ̂_i values. Update
+    parameters via θ_{n+1} = θ_n − η Σ_i λ_i ∇_θ L_i(θ_n), effectively equalizing
+    the gradient magnitudes across all terms.
 
     '
-  invariant_exploited: 'The ratio of gradient magnitudes is a scale-invariant proxy for relative term
-    importance; by normalizing each term''s gradient to a common scale, the method exploits the fact that
-    gradient descent convergence depends on the balance of gradient contributions, not their absolute
-    magnitudes.
+  invariant_exploited: 'The ratio of gradient magnitudes is a scale-invariant proxy
+    for relative term importance; by normalizing each term''s gradient to a common
+    scale, the method exploits the fact that gradient descent convergence depends
+    on the balance of gradient contributions, not their absolute magnitudes.
 
     '
-  cost_paid: 'One additional forward-backward pass (or reuse of the same pass) to compute per-term gradients
-    separately; O(N_terms) bookkeeping for running averages; the heuristic nature of the weighting means
-    no convergence guarantee is provided, and the running-average smoothing introduces a lag that may
-    be suboptimal during rapid phase transitions in training.
+  cost_paid: 'One additional forward-backward pass (or reuse of the same pass) to
+    compute per-term gradients separately; O(N_terms) bookkeeping for running averages;
+    the heuristic nature of the weighting means no convergence guarantee is provided,
+    and the running-average smoothing introduces a lag that may be suboptimal during
+    rapid phase transitions in training.
 
     '
   preconditions:
-  - The composite loss must be decomposable into individually differentiable terms with respect to the
-    shared parameter vector θ
-  - At least one term must be identifiable as the "dominant" (stiffest) term whose gradient magnitude
-    serves as the normalization reference
-  - The optimizer must be first-order (SGD/Adam) so that per-term gradient magnitudes are meaningful and
-    separable
+  - The composite loss must be decomposable into individually differentiable terms
+    with respect to the shared parameter vector θ
+  - At least one term must be identifiable as the "dominant" (stiffest) term whose
+    gradient magnitude serves as the normalization reference
+  - The optimizer must be first-order (SGD/Adam) so that per-term gradient magnitudes
+    are meaningful and separable
   failure_modes:
-  - When all loss terms have comparable gradient magnitudes, the adaptive weights oscillate around 1 and
-    add noise without benefit
-  - When the dominant term's gradient magnitude itself fluctuates wildly (e.g., near saddle points), the
-    running average lags and the weighting becomes stale, potentially amplifying rather than correcting
-    imbalance
-  - When a subordinate term with small gradients encodes a hard constraint that must be satisfied exactly,
-    magnitude-based equalization may over-weight it early and under-weight it later, failing to enforce
-    the constraint to high precision
+  - When all loss terms have comparable gradient magnitudes, the adaptive weights
+    oscillate around 1 and add noise without benefit
+  - When the dominant term's gradient magnitude itself fluctuates wildly (e.g., near
+    saddle points), the running average lags and the weighting becomes stale, potentially
+    amplifying rather than correcting imbalance
+  - When a subordinate term with small gradients encodes a hard constraint that must
+    be satisfied exactly, magnitude-based equalization may over-weight it early and
+    under-weight it later, failing to enforce the constraint to high precision
 sources:
 - id: ARXIV-2001.04536
-  title: Understanding and Mitigating Gradient Flow Pathologies in Physics-Informed Neural Networks
+  title: Understanding and Mitigating Gradient Flow Pathologies in Physics-Informed
+    Neural Networks
   url: https://doi.org/10.1137/20m1318043
 solves:
 - P-understanding-and-mitigating-gradient-flow-pathologies-i
@@ -182,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

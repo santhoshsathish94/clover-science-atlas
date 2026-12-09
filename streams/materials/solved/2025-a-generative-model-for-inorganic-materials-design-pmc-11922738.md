@@ -12,86 +12,103 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 203a0a78a833b2d525dbd206afa13e71f37b1ca31c2ba49116664f9a8bbdc265
-one_sentence_insight: A diffusion model that jointly denoises atom types, coordinates, and lattice vectors—using
-  a periodicity-aware noise process—generates stable, diverse inorganic crystals steerable toward target
-  properties via lightweight adapters.
-the_trick: The diffusion corruption is redesigned so each crystal component (atom types, fractional coordinates,
-  lattice) receives a physically motivated noise distribution; coordinates use a wrapped Normal that respects
-  periodic boundaries and scales noise magnitude to account for cell-size effects in Cartesian space.
-  Adapter modules injected into every layer of the pretrained score network allow fine-tuning on small
-  labelled property datasets without full retraining, enabling conditional generation toward diverse scalar
-  targets like bandgap or bulk modulus.
-counterfactual: Without joint diffusion over all three components and the wrapped coordinate noise, generated
-  structures drift far from DFT energy minima—RMSD roughly an order of magnitude larger—making most outputs
-  unstable. Without the adapter-based fine-tuning on the vastly larger Alex-MP-20 dataset, the model reverts
-  to the low stability and novelty rates of prior methods constrained to narrow chemical spaces.
+one_sentence_insight: A diffusion model that jointly denoises atom types, coordinates,
+  and lattice vectors—using a periodicity-aware noise process—generates stable, diverse
+  inorganic crystals steerable toward target properties via lightweight adapters.
+the_trick: The diffusion corruption is redesigned so each crystal component (atom
+  types, fractional coordinates, lattice) receives a physically motivated noise distribution;
+  coordinates use a wrapped Normal that respects periodic boundaries and scales noise
+  magnitude to account for cell-size effects in Cartesian space. Adapter modules injected
+  into every layer of the pretrained score network allow fine-tuning on small labelled
+  property datasets without full retraining, enabling conditional generation toward
+  diverse scalar targets like bandgap or bulk modulus.
+counterfactual: Without joint diffusion over all three components and the wrapped
+  coordinate noise, generated structures drift far from DFT energy minima—RMSD roughly
+  an order of magnitude larger—making most outputs unstable. Without the adapter-based
+  fine-tuning on the vastly larger Alex-MP-20 dataset, the model reverts to the low
+  stability and novelty rates of prior methods constrained to narrow chemical spaces.
 enabling_conditions:
-- Alex-MP-20 training set of 607,683 stable structures with up to 20 atoms providing broad periodic-table
-  coverage
-- Equivariant score network architecture that respects crystal symmetries (rotations, translations, permutations)
-- Wrapped Normal noise distribution for fractional coordinates preserving periodic boundary conditions
-- Adapter module injection into each transformer layer enabling parameter-efficient fine-tuning on small
-  property-labelled datasets
-- Classifier-free guidance mechanism to steer sampling toward target property constraints at inference
-  time
+- Alex-MP-20 training set of 607,683 stable structures with up to 20 atoms providing
+  broad periodic-table coverage
+- Equivariant score network architecture that respects crystal symmetries (rotations,
+  translations, permutations)
+- Wrapped Normal noise distribution for fractional coordinates preserving periodic
+  boundary conditions
+- Adapter module injection into each transformer layer enabling parameter-efficient
+  fine-tuning on small property-labelled datasets
+- Classifier-free guidance mechanism to steer sampling toward target property constraints
+  at inference time
 problem_structure:
-  objects: 'Crystalline materials represented as a triple (A, X, L): discrete atom-type assignments A,
-    fractional coordinates X in [0,1)^N, and a 3×3 lattice matrix L defining the periodic unit cell.'
-  unknown: A mapping from desired scalar property targets (e.g., magnetic density, bandgap, bulk modulus)
-    to a distribution over stable, novel crystal structures (A, X, L) satisfying those targets.
-  constraints: Crystal periodicity requires coordinates to remain within the unit cell modulo 1; generated
-    structures must be near a DFT local energy minimum (thermodynamic stability); equivariance under rotation,
-    translation, and atom permutation must hold; property targets are scalar quantities drawn from potentially
-    narrow tails of the training distribution.
-  objective: Maximize the rate of Stable, Unique, and Novel (SUN) materials while minimizing RMSD between
-    generated and DFT-relaxed structures, subject to matching target property distributions.
-  regime: Finite crystal size (up to 20 atoms per unit cell), full periodic-table chemical space, and
-    fine-tuning on datasets as small as tens of thousands of labelled examples.
-  invariants: Crystal periodicity (coordinates modulo 1); equivariance of the score network under symmetry
-    operations; conservation of atom-count and charge neutrality in generated structures.
+  objects: 'Crystalline materials represented as a triple (A, X, L): discrete atom-type
+    assignments A, fractional coordinates X in [0,1)^N, and a 3×3 lattice matrix L
+    defining the periodic unit cell.'
+  unknown: A mapping from desired scalar property targets (e.g., magnetic density,
+    bandgap, bulk modulus) to a distribution over stable, novel crystal structures
+    (A, X, L) satisfying those targets.
+  constraints: Crystal periodicity requires coordinates to remain within the unit
+    cell modulo 1; generated structures must be near a DFT local energy minimum (thermodynamic
+    stability); equivariance under rotation, translation, and atom permutation must
+    hold; property targets are scalar quantities drawn from potentially narrow tails
+    of the training distribution.
+  objective: Maximize the rate of Stable, Unique, and Novel (SUN) materials while
+    minimizing RMSD between generated and DFT-relaxed structures, subject to matching
+    target property distributions.
+  regime: Finite crystal size (up to 20 atoms per unit cell), full periodic-table
+    chemical space, and fine-tuning on datasets as small as tens of thousands of labelled
+    examples.
+  invariants: Crystal periodicity (coordinates modulo 1); equivariance of the score
+    network under symmetry operations; conservation of atom-count and charge neutrality
+    in generated structures.
 failed_attempts:
 - approach: CDVAE (Crystal Diffusion Variational Autoencoder)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: CDVAE was trained only on MP-20 and generated structures whose average RMSD from DFT-relaxed
-    geometries was roughly an order of magnitude larger than MatterGen's, meaning most outputs were far
-    from stable energy minima and unsuitable as real materials.
+  why_it_failed: CDVAE was trained only on MP-20 and generated structures whose average
+    RMSD from DFT-relaxed geometries was roughly an order of magnitude larger than
+    MatterGen's, meaning most outputs were far from stable energy minima and unsuitable
+    as real materials.
   span: s:020
 - approach: DiffCSP (Diffusion-based Crystal Structure Prediction)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: DiffCSP was constrained to narrow chemical systems and limited property targets, unable
-    to generate across the full periodic table or handle diverse constraints like magnetic density, bandgap,
-    or bulk modulus simultaneously.
+  why_it_failed: DiffCSP was constrained to narrow chemical systems and limited property
+    targets, unable to generate across the full periodic table or handle diverse constraints
+    like magnetic density, bandgap, or bulk modulus simultaneously.
   span: s:005
 - approach: Prior diffusion models with naive coordinate noise
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Earlier diffusion approaches did not define a corruption process that correctly respects
-    crystal symmetry and periodicity, causing coordinate noise to violate periodic boundary conditions
-    and breaking the equivariance needed for physically valid crystal generation.
+  why_it_failed: Earlier diffusion approaches did not define a corruption process
+    that correctly respects crystal symmetry and periodicity, causing coordinate noise
+    to violate periodic boundary conditions and breaking the equivariance needed for
+    physically valid crystal generation.
   span: s:016
 operator_interface:
   requires:
-  - Structured output decomposable into discrete-type and continuous-coordinate components sharing a common
-    periodic or bounded domain
-  - A large pre-training corpus of stable ground-state examples spanning the target composition space
-  - An equivariant score network capable of processing joint (type, coordinate, lattice) inputs
+  - Structured output decomposable into discrete-type and continuous-coordinate components
+    sharing a common periodic or bounded domain
+  - A large pre-training corpus of stable ground-state examples spanning the target
+    composition space
+  - An equivariant score network capable of processing joint (type, coordinate, lattice)
+    inputs
   - Labelled property datasets (even small, ≥10³ examples) for adapter fine-tuning
   produces:
-  - Novel stable structures with DFT energy above convex hull < 0.1 eV/atom for ~78% of samples
-  - Property-conditioned structure candidates steerable toward scalar targets via classifier-free guidance
+  - Novel stable structures with DFT energy above convex hull < 0.1 eV/atom for ~78%
+    of samples
+  - Property-conditioned structure candidates steerable toward scalar targets via
+    classifier-free guidance
   - Adapter modules that transfer across distinct property tasks without full retraining
   conflicts_with:
-  - Non-scalar or tensor-valued property targets (band structure, XRD spectra) cannot currently be conditioned
-    upon
-  - Output distribution is biased toward low-symmetry (P1) space groups, limiting generation of high-symmetry
-    targets
+  - Non-scalar or tensor-valued property targets (band structure, XRD spectra) cannot
+    currently be conditioned upon
+  - Output distribution is biased toward low-symmetry (P1) space groups, limiting
+    generation of high-symmetry targets
   - Composition space is bounded by the elements present in the pre-training corpus
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: joint_continuous_discrete_diffusion_with_modular_conditioning
-  abstract_form: 'A joint denoising diffusion process over a mixed discrete-continuous structured
+  abstract_form: 'A joint denoising diffusion process over a mixed discrete-continuous
+    structured
 
     output space, where each component receives a topology-aware corruption kernel
 
@@ -106,7 +123,8 @@ operator_card:
     enabling post-hoc property steering without full retraining.
 
     '
-  before_state: 'A structured output space combining discrete categorical variables (atom types),
+  before_state: 'A structured output space combining discrete categorical variables
+    (atom types),
 
     continuous periodic variables (fractional coordinates in [0,1)^d), and a
 
@@ -117,7 +135,8 @@ operator_card:
     satisfying diverse scalar property constraints.
 
     '
-  obstacle: 'Three compounding barriers: (1) no single corruption process naturally handles
+  obstacle: 'Three compounding barriers: (1) no single corruption process naturally
+    handles
 
     the simultaneous discrete-type, continuous-coordinate, and lattice-parameter
 
@@ -132,7 +151,8 @@ operator_card:
     retraining is non-trivial.
 
     '
-  transformation: '(a) Define component-specific forward corruption kernels: wrapped Normal for
+  transformation: '(a) Define component-specific forward corruption kernels: wrapped
+    Normal for
 
     fractional coordinates (mod-1 ensures periodicity), scaled Gaussian for Cartesian
 
@@ -149,7 +169,8 @@ operator_card:
     steer the reverse process toward desired property values.
 
     '
-  invariant_exploited: 'Periodic boundary topology of the coordinate domain (mod-1 wrapping preserves
+  invariant_exploited: 'Periodic boundary topology of the coordinate domain (mod-1
+    wrapping preserves
 
     the toroidal structure of fractional coordinates); equivariance of the score
 
@@ -160,7 +181,8 @@ operator_card:
     compose additively without disrupting pretrained weights).
 
     '
-  cost_paid: 'Large-scale pre-training on ~600K stable structures; equivariant score network
+  cost_paid: 'Large-scale pre-training on ~600K stable structures; equivariant score
+    network
 
     inference is expensive (multiple denoising steps per sample); adapter fine-tuning
 
@@ -172,22 +194,23 @@ operator_card:
 
     '
   preconditions:
-  - Output space must decompose into discrete-type, continuous-periodic-coordinate, and lattice components
-    with known topology
-  - A sufficiently large and diverse corpus of stable ground-state structures must be available for pre-training
+  - Output space must decompose into discrete-type, continuous-periodic-coordinate,
+    and lattice components with known topology
+  - A sufficiently large and diverse corpus of stable ground-state structures must
+    be available for pre-training
   - Property targets must be expressible as scalar labels for adapter conditioning
   - The equivariant score network must be capable of processing the joint input representation
   failure_modes:
-  - Tensor-valued or spectral property targets (e.g., full band structure, XRD patterns) cannot be conditioned
-    upon with current adapter design
-  - Generated structures are biased toward low-symmetry (P1) space groups, making high-symmetry targets
-    underrepresented
-  - Composition space is bounded by elements present in the pre-training corpus; extrapolation to unseen
-    element combinations is unreliable
-  - Adapter fine-tuning on very small datasets (<10³ labels) may fail to shift the property distribution
-    meaningfully
-  - DFT validation remains necessary; the model does not guarantee synthesizability, only thermodynamic
-    stability above the convex hull
+  - Tensor-valued or spectral property targets (e.g., full band structure, XRD patterns)
+    cannot be conditioned upon with current adapter design
+  - Generated structures are biased toward low-symmetry (P1) space groups, making
+    high-symmetry targets underrepresented
+  - Composition space is bounded by elements present in the pre-training corpus; extrapolation
+    to unseen element combinations is unreliable
+  - Adapter fine-tuning on very small datasets (<10³ labels) may fail to shift the
+    property distribution meaningfully
+  - DFT validation remains necessary; the model does not guarantee synthesizability,
+    only thermodynamic stability above the convex hull
 sources:
 - id: PMC-11922738
   title: A generative model for inorganic materials design
@@ -235,6 +258,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

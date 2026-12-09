@@ -12,146 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: c7d4dabe1462563ea8dbf1d104a2f202edf61cef6cc7ccc3506de03048aa7418
-one_sentence_insight: SRM achieves precise, reproducible quantification of predefined low-abundance peptides
-  in complex mixtures by using two narrow mass filters on a triple quadrupole to select a specific precursor
-  and fragment ion pair.
-the_trick: Instead of scanning all ions across the full mass range (as in shotgun proteomics), SRM fixes
-  the first and third quadrupoles to specific m/z values and monitors only those precursor-to-fragment
-  transitions over time. This dual narrow-window filtering eliminates co-eluting background noise and
-  concentrates instrument dwell time entirely on targets, dramatically boosting both selectivity and sensitivity.
-counterfactual: Without SRM's dual-filter selectivity, shotgun proteomics' stochastic data-dependent precursor
-  selection cannot reliably quantify the same predefined set of proteins across multiple samples, which
-  is the fundamental requirement for building reproducible systems-biology models. Full-spectrum scanning
-  spreads instrument time across many m/z values, reducing sensitivity below the level needed for low-abundance
+one_sentence_insight: SRM achieves precise, reproducible quantification of predefined
+  low-abundance peptides in complex mixtures by using two narrow mass filters on a
+  triple quadrupole to select a specific precursor and fragment ion pair.
+the_trick: Instead of scanning all ions across the full mass range (as in shotgun
+  proteomics), SRM fixes the first and third quadrupoles to specific m/z values and
+  monitors only those precursor-to-fragment transitions over time. This dual narrow-window
+  filtering eliminates co-eluting background noise and concentrates instrument dwell
+  time entirely on targets, dramatically boosting both selectivity and sensitivity.
+counterfactual: Without SRM's dual-filter selectivity, shotgun proteomics' stochastic
+  data-dependent precursor selection cannot reliably quantify the same predefined
+  set of proteins across multiple samples, which is the fundamental requirement for
+  building reproducible systems-biology models. Full-spectrum scanning spreads instrument
+  time across many m/z values, reducing sensitivity below the level needed for low-abundance
   analytes.
 enabling_conditions:
-- Triple quadrupole (QQQ) mass spectrometer capable of independent precursor and fragment ion selection
-  with narrow mass windows
-- Prior knowledge of target proteins and their proteotypic peptides (from databases like PeptideAtlas
-  or prediction tools)
-- Stable isotope-labelled internal standards available for validation and absolute/relative quantification
-- Chromatographic separation (LC) providing retention-time dimension to complement mass selectivity
-- Ability to schedule transition acquisition to elution windows (scheduled SRM) to manage throughput
+- Triple quadrupole (QQQ) mass spectrometer capable of independent precursor and fragment
+  ion selection with narrow mass windows
+- Prior knowledge of target proteins and their proteotypic peptides (from databases
+  like PeptideAtlas or prediction tools)
+- Stable isotope-labelled internal standards available for validation and absolute/relative
+  quantification
+- Chromatographic separation (LC) providing retention-time dimension to complement
+  mass selectivity
+- Ability to schedule transition acquisition to elution windows (scheduled SRM) to
+  manage throughput
 problem_structure:
-  objects: Predefined set of target peptides (proteotypic peptides from selected proteins), each characterized
-    by a precursor m/z and a set of fragment ion m/z values (transitions), measured across a chromatographic
-    time axis in complex biological mixtures.
-  unknown: The concentration (relative or absolute) of each predefined target peptide in each sample,
-    derived from the intensity of its monitored transitions as a function of retention time.
-  constraints: Each transition requires a fixed dwell time; the product of number of transitions, dwell
-    time, and peptides must fit within the chromatographic peak width (cycle-time constraint). Peptides
-    must be proteotypic (uniquely mapping to one protein), free of labile modifications, and produce strong
-    MS responses. Co-eluting isobaric interferences must be resolved by the dual mass filter.
-  objective: Maximize the number of reliably quantified peptides per LC-MS run while maintaining sensitivity
-    (sufficient dwell time per transition) and selectivity (minimal interference from background ions).
-  regime: Complex proteomic mixtures containing thousands of peptides at widely varying concentrations,
-    where targets of interest are typically low-abundance and must be distinguished from a high background
-    of co-eluting non-target species.
-  invariants: Retention time of a given peptide is reproducible across runs under fixed chromatographic
-    conditions. Heavy isotope-labelled internal standards co-elute exactly with their light counterparts
-    and exhibit identical transition intensity ratios. Proteotypic peptide identity is invariant to sample
-    complexity.
+  objects: Predefined set of target peptides (proteotypic peptides from selected proteins),
+    each characterized by a precursor m/z and a set of fragment ion m/z values (transitions),
+    measured across a chromatographic time axis in complex biological mixtures.
+  unknown: The concentration (relative or absolute) of each predefined target peptide
+    in each sample, derived from the intensity of its monitored transitions as a function
+    of retention time.
+  constraints: Each transition requires a fixed dwell time; the product of number
+    of transitions, dwell time, and peptides must fit within the chromatographic peak
+    width (cycle-time constraint). Peptides must be proteotypic (uniquely mapping
+    to one protein), free of labile modifications, and produce strong MS responses.
+    Co-eluting isobaric interferences must be resolved by the dual mass filter.
+  objective: Maximize the number of reliably quantified peptides per LC-MS run while
+    maintaining sensitivity (sufficient dwell time per transition) and selectivity
+    (minimal interference from background ions).
+  regime: Complex proteomic mixtures containing thousands of peptides at widely varying
+    concentrations, where targets of interest are typically low-abundance and must
+    be distinguished from a high background of co-eluting non-target species.
+  invariants: Retention time of a given peptide is reproducible across runs under
+    fixed chromatographic conditions. Heavy isotope-labelled internal standards co-elute
+    exactly with their light counterparts and exhibit identical transition intensity
+    ratios. Proteotypic peptide identity is invariant to sample complexity.
 failed_attempts:
 - approach: Shotgun proteomics with data-dependent acquisition (DDA)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The mass spectrometer stochastically selects which peptides to fragment and identify,
-    so different peptides are detected in different runs, making consistent cross-sample quantification
-    of a predefined protein set impossible.
+  why_it_failed: The mass spectrometer stochastically selects which peptides to fragment
+    and identify, so different peptides are detected in different runs, making consistent
+    cross-sample quantification of a predefined protein set impossible.
   span: s:003
 - approach: Full mass spectrum scanning modes
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Recording full mass spectra spreads instrument time across many m/z values rather than
-    concentrating it on targets of interest, reducing sensitivity below the level needed for reliable
-    low-abundance quantification.
+  why_it_failed: Recording full mass spectra spreads instrument time across many m/z
+    values rather than concentrating it on targets of interest, reducing sensitivity
+    below the level needed for reliable low-abundance quantification.
   span: s:004
-- approach: Untargeted comprehensive proteomic measurement without predefined assay panel
+- approach: Untargeted comprehensive proteomic measurement without predefined assay
+    panel
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Unlike transcriptomics where microarrays provide a fixed known set of probes, proteomics
-    lacked an equivalent targeted measurement paradigm, so no method existed to guarantee that a predefined
-    set of analytes spanning the whole range of the cellular proteome would be measured with the required
-    selectivity, sensitivity, and dynamic range.
+  why_it_failed: Unlike transcriptomics where microarrays provide a fixed known set
+    of probes, proteomics lacked an equivalent targeted measurement paradigm, so no
+    method existed to guarantee that a predefined set of analytes spanning the whole
+    range of the cellular proteome would be measured with the required selectivity,
+    sensitivity, and dynamic range.
   span: s:005
 operator_interface:
   requires:
-  - A predefined finite set of target analytes, each identifiable by a unique pair of spectral coordinates
-    (precursor m/z and fragment m/z)
-  - A separable two-stage filtering apparatus capable of selecting and then re-selecting from a fragmented
-    signal
-  - Prior knowledge of target analyte identities to fix filter passbands before measurement begins
-  - A time-resolved separation stage (e.g., chromatography) providing a second coordinate axis orthogonal
-    to the spectral axis
+  - A predefined finite set of target analytes, each identifiable by a unique pair
+    of spectral coordinates (precursor m/z and fragment m/z)
+  - A separable two-stage filtering apparatus capable of selecting and then re-selecting
+    from a fragmented signal
+  - Prior knowledge of target analyte identities to fix filter passbands before measurement
+    begins
+  - A time-resolved separation stage (e.g., chromatography) providing a second coordinate
+    axis orthogonal to the spectral axis
   produces:
-  - A deterministic, reproducible intensity-vs-retention-time trace for each predefined target analyte
-    across repeated measurements
-  - High selectivity (co-eluting interferents suppressed by two cascaded narrow passbands) and high sensitivity
-    (duty cycle concentrated on targets)
-  - A validated quantitative assay per target, confirmable by parallel transition co-elution or labelled-standard
-    co-migration
+  - A deterministic, reproducible intensity-vs-retention-time trace for each predefined
+    target analyte across repeated measurements
+  - High selectivity (co-eluting interferents suppressed by two cascaded narrow passbands)
+    and high sensitivity (duty cycle concentrated on targets)
+  - A validated quantitative assay per target, confirmable by parallel transition
+    co-elution or labelled-standard co-migration
   conflicts_with:
-  - When the number of targeted transitions exceeds the instrument cycle-time budget, dwell time per transition
-    drops below the sensitivity threshold
-  - When non-target species share coincidentally similar precursor-fragment mass pairs, dual filtering
-    cannot fully suppress false quantitative signal
-  - When chemical modifications irreproducibly alter the targeted analyte's mass, the fixed passband no
-    longer captures the analyte
+  - When the number of targeted transitions exceeds the instrument cycle-time budget,
+    dwell time per transition drops below the sensitivity threshold
+  - When non-target species share coincidentally similar precursor-fragment mass pairs,
+    dual filtering cannot fully suppress false quantitative signal
+  - When chemical modifications irreproducibly alter the targeted analyte's mass,
+    the fixed passband no longer captures the analyte
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Replace a full-spectrum omnidirectional scan with a fixed, predefined set of narrow
-    passband projections, each defined by a two-stage cascaded filter pair, concentrating all measurement
-    duty cycle onto a known finite target set and suppressing all off-target signal by dual orthogonal
-    selection.
+  abstract_form: 'Replace a full-spectrum omnidirectional scan with a fixed, predefined
+    set of narrow passband projections, each defined by a two-stage cascaded filter
+    pair, concentrating all measurement duty cycle onto a known finite target set
+    and suppressing all off-target signal by dual orthogonal selection.
 
     '
-  before_state: 'A complex mixture of many co-existing analytes, where the measurement instrument must
-    scan broadly across all possible signal coordinates, spreading finite acquisition time uniformly and
-    stochastically selecting which subset to interrogate in each run, yielding non-reproducible coverage
-    across repeated measurements.
+  before_state: 'A complex mixture of many co-existing analytes, where the measurement
+    instrument must scan broadly across all possible signal coordinates, spreading
+    finite acquisition time uniformly and stochastically selecting which subset to
+    interrogate in each run, yielding non-reproducible coverage across repeated measurements.
 
     '
-  obstacle: 'The instrument''s finite duty cycle must be divided across a large, unknown signal space,
-    so (a) the probability of interrogating any specific predefined target in any given run is low and
-    stochastic, and (b) the signal-to-noise ratio for any individual target is diluted because acquisition
-    time is not concentrated on it.
+  obstacle: 'The instrument''s finite duty cycle must be divided across a large, unknown
+    signal space, so (a) the probability of interrogating any specific predefined
+    target in any given run is low and stochastic, and (b) the signal-to-noise ratio
+    for any individual target is diluted because acquisition time is not concentrated
+    on it.
 
     '
-  transformation: 'Fix both filter stages to predetermined narrow passbands corresponding to a known target
-    set (precursor selection followed by fragment selection). Monitor only these predefined transitions
-    over time, producing a deterministic chromatographic trace per target. Optionally schedule acquisition
-    windows to further concentrate dwell time on targets during their expected elution intervals.
+  transformation: 'Fix both filter stages to predetermined narrow passbands corresponding
+    to a known target set (precursor selection followed by fragment selection). Monitor
+    only these predefined transitions over time, producing a deterministic chromatographic
+    trace per target. Optionally schedule acquisition windows to further concentrate
+    dwell time on targets during their expected elution intervals.
 
     '
-  invariant_exploited: 'Each target analyte produces a unique, reproducible pair of spectral coordinates
-    (precursor mass and fragment mass) that is invariant across runs; cascading two narrow passband filters
-    multiplicatively suppresses off-target signal (selectivity scales as the product of two filter transmission
-    functions), exploiting the algebraic independence of the two spectral coordinates.
+  invariant_exploited: 'Each target analyte produces a unique, reproducible pair of
+    spectral coordinates (precursor mass and fragment mass) that is invariant across
+    runs; cascading two narrow passband filters multiplicatively suppresses off-target
+    signal (selectivity scales as the product of two filter transmission functions),
+    exploiting the algebraic independence of the two spectral coordinates.
 
     '
-  cost_paid: '(1) The target set must be known a priori—no discovery of unknown analytes is possible.
-    (2) The number of simultaneously monitorable transitions is bounded by cycle_time / (n_targets × dwell_time);
-    increasing targets or transitions forces shorter dwell times, reducing per-transition sensitivity.
-    (3) Coincidental mass-pair overlaps between non-target species can produce false signal that dual
-    filtering cannot fully eliminate.
+  cost_paid: '(1) The target set must be known a priori—no discovery of unknown analytes
+    is possible. (2) The number of simultaneously monitorable transitions is bounded
+    by cycle_time / (n_targets × dwell_time); increasing targets or transitions forces
+    shorter dwell times, reducing per-transition sensitivity. (3) Coincidental mass-pair
+    overlaps between non-target species can produce false signal that dual filtering
+    cannot fully eliminate.
 
     '
   preconditions:
   - A finite, predefined set of target analytes is specified before measurement begins
-  - Each target has at least one unique spectral coordinate pair (two-stage filterable signature) distinguishable
-    from background
-  - A time-resolved separation stage provides an orthogonal coordinate axis to further disambiguate co-eluting
-    species
-  - The instrument supports fixed-frequency (non-scanning) dual-stage filtering with programmable passbands
+  - Each target has at least one unique spectral coordinate pair (two-stage filterable
+    signature) distinguishable from background
+  - A time-resolved separation stage provides an orthogonal coordinate axis to further
+    disambiguate co-eluting species
+  - The instrument supports fixed-frequency (non-scanning) dual-stage filtering with
+    programmable passbands
   failure_modes:
-  - When the predefined target set is too large for the cycle-time budget, dwell time per transition falls
-    below the detection limit for low-abundance targets
-  - When a non-target species shares coincidentally similar precursor and fragment mass pairs, dual filtering
-    is insufficient and produces false quantitative signal
-  - When chemical or physical modifications irreproducibly shift a target's spectral coordinates, the
-    fixed passband misses the modified analyte
-  - When the analyte set is unknown or highly dynamic, the a priori targeting requirement becomes a fundamental
-    coverage limitation
+  - When the predefined target set is too large for the cycle-time budget, dwell time
+    per transition falls below the detection limit for low-abundance targets
+  - When a non-target species shares coincidentally similar precursor and fragment
+    mass pairs, dual filtering is insufficient and produces false quantitative signal
+  - When chemical or physical modifications irreproducibly shift a target's spectral
+    coordinates, the fixed passband misses the modified analyte
+  - When the analyte set is unknown or highly dynamic, the a priori targeting requirement
+    becomes a fundamental coverage limitation
 sources:
 - id: PMC-2583086
   title: 'Selected reaction monitoring for quantitative proteomics: a tutorial'
@@ -198,6 +214,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,133 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: c71ff8925b6f1cc8d51ba3077db7b1e6bf3cf9f1abcc8d09e0a0a2a61fc47ef1
-one_sentence_insight: A dyadic pigeonhole on multiplicative overlap isolates a single-scale subset whose
-  additive and multiplicative structures can be exploited simultaneously without logarithmic loss.
-the_trick: Fix a reference element z₀ in a large subset Z and partition Z into dyadic levels Zⱼ where
-  each level collects elements whose multiplicative overlap with z₀Z has size in a specific dyadic block
-  Nⱼ = {2^{j-1}, …, 2^j − 1}. A Chang-type lemma guarantees that one level Z_{j₀} captures enough multiplicative
-  energy (via maxⱼ 16^j |Zⱼ|³) so that the 16^{j₀} factor is exactly balanced against the additive growth
-  bound from Plünnecke-Ruzsa, eliminating the log overhead that previously propagated through the estimate.
-counterfactual: Without the dyadic decomposition, one cannot isolate a subset whose multiplicative overlap
-  is concentrated at a single scale, making it impossible to simultaneously exploit additive growth and
-  multiplicative expansion on the same structured subset. The logarithmic factors from pigeonholing over
-  all scales would remain, degrading the exponent.
+one_sentence_insight: A dyadic pigeonhole on multiplicative overlap isolates a single-scale
+  subset whose additive and multiplicative structures can be exploited simultaneously
+  without logarithmic loss.
+the_trick: Fix a reference element z₀ in a large subset Z and partition Z into dyadic
+  levels Zⱼ where each level collects elements whose multiplicative overlap with z₀Z
+  has size in a specific dyadic block Nⱼ = {2^{j-1}, …, 2^j − 1}. A Chang-type lemma
+  guarantees that one level Z_{j₀} captures enough multiplicative energy (via maxⱼ
+  16^j |Zⱼ|³) so that the 16^{j₀} factor is exactly balanced against the additive
+  growth bound from Plünnecke-Ruzsa, eliminating the log overhead that previously
+  propagated through the estimate.
+counterfactual: Without the dyadic decomposition, one cannot isolate a subset whose
+  multiplicative overlap is concentrated at a single scale, making it impossible to
+  simultaneously exploit additive growth and multiplicative expansion on the same
+  structured subset. The logarithmic factors from pigeonholing over all scales would
+  remain, degrading the exponent.
 enabling_conditions:
-- Working in F_p (prime-order finite field) so that Glibichuk-Konyagin expansion and sum-product dichotomy
-  lemmas apply.
-- Availability of a refined Plünnecke-Ruzsa inequality (Lemma 2) that extracts a large subset Z ⊂ A with
-  controlled quadruple sumset growth.
-- A Chang-type energy decomposition lemma (Lemma 5) that partitions a set into dyadic multiplicative-overlap
-  levels while preserving a lower bound on multiplicative energy.
-- A clean case split on whether the ratio set (Z−Z)/(Z−Z) equals F_p or is proper, enabling invocation
-  of either Glibichuk-Konyagin expansion or direct energy bounds.
+- Working in F_p (prime-order finite field) so that Glibichuk-Konyagin expansion and
+  sum-product dichotomy lemmas apply.
+- Availability of a refined Plünnecke-Ruzsa inequality (Lemma 2) that extracts a large
+  subset Z ⊂ A with controlled quadruple sumset growth.
+- A Chang-type energy decomposition lemma (Lemma 5) that partitions a set into dyadic
+  multiplicative-overlap levels while preserving a lower bound on multiplicative energy.
+- A clean case split on whether the ratio set (Z−Z)/(Z−Z) equals F_p or is proper,
+  enabling invocation of either Glibichuk-Konyagin expansion or direct energy bounds.
 problem_structure:
-  objects: Nonempty subsets A of F_p (the field of integers modulo a prime p), together with their sumsets
-    A±A, product sets AA, multiplicative energies E^×(Z,Z), and ratio sets (Z−Z)/(Z−Z).
-  unknown: The tightest possible exponent ε > 0 such that max{|A±A|, |AA|} ≽ |A|^{1+ε}, as a function
-    of the size regime |A| ~ p^δ.
-  constraints: The set A lives in F_p with |A| ≤ p; additive and multiplicative structures interact through
-    the ratio set, and the proof must handle the dichotomy between full and proper ratio sets. The Plünnecke-Ruzsa
-    extraction requires working over an abelian group (F_p under addition).
-  objective: Prove a lower bound on max{|A±A|, |AA|} that exceeds |A| by a power saving, with no logarithmic
-    loss factors, and extend the bound to larger size regimes via a minimum of two competing estimates.
-  regime: Sets A of size |A| ≼ p^{0.5} (small-to-medium regime) and extension to p^{0.5} ≼ |A| ≼ p^{12/23}
-    (medium regime), with asymptotic dependence on p as the prime grows.
-  invariants: Multiplicative energy E^×(Z,Z) satisfies E^× ≥ |Z|^4/|ZZ|; the dyadic decomposition preserves
-    total energy across levels; the Plünnecke-Ruzsa extraction preserves |Z| ≥ |A|/2 while controlling
-    quadruple sumset growth.
+  objects: Nonempty subsets A of F_p (the field of integers modulo a prime p), together
+    with their sumsets A±A, product sets AA, multiplicative energies E^×(Z,Z), and
+    ratio sets (Z−Z)/(Z−Z).
+  unknown: The tightest possible exponent ε > 0 such that max{|A±A|, |AA|} ≽ |A|^{1+ε},
+    as a function of the size regime |A| ~ p^δ.
+  constraints: The set A lives in F_p with |A| ≤ p; additive and multiplicative structures
+    interact through the ratio set, and the proof must handle the dichotomy between
+    full and proper ratio sets. The Plünnecke-Ruzsa extraction requires working over
+    an abelian group (F_p under addition).
+  objective: Prove a lower bound on max{|A±A|, |AA|} that exceeds |A| by a power saving,
+    with no logarithmic loss factors, and extend the bound to larger size regimes
+    via a minimum of two competing estimates.
+  regime: Sets A of size |A| ≼ p^{0.5} (small-to-medium regime) and extension to p^{0.5}
+    ≼ |A| ≼ p^{12/23} (medium regime), with asymptotic dependence on p as the prime
+    grows.
+  invariants: Multiplicative energy E^×(Z,Z) satisfies E^× ≥ |Z|^4/|ZZ|; the dyadic
+    decomposition preserves total energy across levels; the Plünnecke-Ruzsa extraction
+    preserves |Z| ≥ |A|/2 while controlling quadruple sumset growth.
 failed_attempts:
 - approach: Bourgain-Garaev dyadic pigeonhole with logarithmic loss
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The dyadic pigeonhole on multiplicative energy introduced a factor of 16^j that carried
-    a log|Z| overhead, which propagated through the final estimate and left a (log₂|A|)^{4/11} penalty
-    in the bound, preventing a clean power-saving exponent.
+  why_it_failed: The dyadic pigeonhole on multiplicative energy introduced a factor
+    of 16^j that carried a log|Z| overhead, which propagated through the final estimate
+    and left a (log₂|A|)^{4/11} penalty in the bound, preventing a clean power-saving
+    exponent.
   span: s:004
 - approach: Shen's refined covering argument for log exponent improvement
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Shen improved the logarithmic exponent from (log₂|A|)^{4/11} to (log₂|A|)^{1/3} using
-    elegant covering arguments, but the logarithmic factor could not be fully eliminated because the dyadic
-    level selection still incurred an unavoidable log loss when additive and multiplicative structures
-    were not simultaneously controlled on a single-scale subset.
+  why_it_failed: Shen improved the logarithmic exponent from (log₂|A|)^{4/11} to (log₂|A|)^{1/3}
+    using elegant covering arguments, but the logarithmic factor could not be fully
+    eliminated because the dyadic level selection still incurred an unavoidable log
+    loss when additive and multiplicative structures were not simultaneously controlled
+    on a single-scale subset.
   span: s:004
 - approach: Bourgain-Garaev extension to larger sets (|A| ≽ p^{0.5})
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The existing Bourgain-Garaev bound only extended to p^{0.5} ≼ |A| ≼ p^{12/23}, leaving
-    a gap for larger sets because the ratio-set dichotomy and energy bounds were not refined enough to
-    handle the transition regime where both additive and multiplicative structures are simultaneously
-    large.
+  why_it_failed: The existing Bourgain-Garaev bound only extended to p^{0.5} ≼ |A|
+    ≼ p^{12/23}, leaving a gap for larger sets because the ratio-set dichotomy and
+    energy bounds were not refined enough to handle the transition regime where both
+    additive and multiplicative structures are simultaneously large.
   span: s:005
 operator_interface:
   requires:
-  - A finite set in a structure supporting both additive and multiplicative (or two distinct) notions
-    of energy/overlap
-  - A doubling-type inequality (Plünnecke-Ruzsa or similar) enabling extraction of a subset with controlled
-    additive growth relative to the full set
-  - A dichotomy criterion splitting into a "structured/rigid" case and an "expanding/generic" case (e.g.,
-    ratio set equals ambient space vs. proper subset)
+  - A finite set in a structure supporting both additive and multiplicative (or two
+    distinct) notions of energy/overlap
+  - A doubling-type inequality (Plünnecke-Ruzsa or similar) enabling extraction of
+    a subset with controlled additive growth relative to the full set
+  - A dichotomy criterion splitting into a "structured/rigid" case and an "expanding/generic"
+    case (e.g., ratio set equals ambient space vs. proper subset)
   produces:
-  - A power-saving lower bound on max{additive growth, multiplicative growth} free of logarithmic factors
-    (in the symmetric single-set regime)
-  - A dyadic-level-indexed subset Z_{j0} whose multiplicative overlap is concentrated at a single scale,
-    enabling simultaneous exploitation of additive and multiplicative structure
+  - A power-saving lower bound on max{additive growth, multiplicative growth} free
+    of logarithmic factors (in the symmetric single-set regime)
+  - A dyadic-level-indexed subset Z_{j0} whose multiplicative overlap is concentrated
+    at a single scale, enabling simultaneous exploitation of additive and multiplicative
+    structure
   conflicts_with:
-  - When the set size approaches the full ambient space, subset extraction becomes trivial and the covering
-    argument loses all power
-  - In asymmetric two-set settings, the dyadic decomposition over the second set introduces an unavoidable
-    logarithmic factor from the number of levels
+  - When the set size approaches the full ambient space, subset extraction becomes
+    trivial and the covering argument loses all power
+  - In asymmetric two-set settings, the dyadic decomposition over the second set introduces
+    an unavoidable logarithmic factor from the number of levels
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a structured set into dyadic levels by a secondary overlap measure, select
-    the level maximizing a weighted energy-product, then exploit a structural dichotomy on that level
-    to derive a power-saving bound without logarithmic loss.
+  abstract_form: 'Partition a structured set into dyadic levels by a secondary overlap
+    measure, select the level maximizing a weighted energy-product, then exploit a
+    structural dichotomy on that level to derive a power-saving bound without logarithmic
+    loss.
 
     '
-  before_state: 'A finite set A in a two-operation algebraic structure (additive + multiplicative) with
-    known additive doubling but no direct handle on simultaneous additive-multiplicative growth; prior
-    dyadic pigeonhole arguments introduce logarithmic overhead.
+  before_state: 'A finite set A in a two-operation algebraic structure (additive +
+    multiplicative) with known additive doubling but no direct handle on simultaneous
+    additive-multiplicative growth; prior dyadic pigeonhole arguments introduce logarithmic
+    overhead.
 
     '
-  obstacle: 'Dyadic pigeonhole on multiplicative overlap concentrates energy at a single scale j0 but
-    carries a factor 16^{j0} that propagates as a log loss through the final estimate; additionally, additive
-    and multiplicative structures interact through a ratio set whose global size is uncontrolled, preventing
-    simultaneous exploitation on the same subset.
+  obstacle: 'Dyadic pigeonhole on multiplicative overlap concentrates energy at a
+    single scale j0 but carries a factor 16^{j0} that propagates as a log loss through
+    the final estimate; additionally, additive and multiplicative structures interact
+    through a ratio set whose global size is uncontrolled, preventing simultaneous
+    exploitation on the same subset.
 
     '
-  transformation: '(1) Extract a subset Z with controlled additive growth via a refined Plünnecke-Ruzsa
-    inequality. (2) Fix a base point and partition Z into dyadic levels Z_j by multiplicative overlap
-    size |z_0 Z ∩ z Z|. (3) Select j_0 maximizing 16^j |Z_j|^3, which captures the full multiplicative
-    energy. (4) Case-split on whether the ratio set of Z_{j_0} is the full ambient space or a proper subset,
-    applying either a direct energy bound or an expansion lemma. (5) Take the minimum of the two resulting
-    bounds to eliminate the log factor.
+  transformation: '(1) Extract a subset Z with controlled additive growth via a refined
+    Plünnecke-Ruzsa inequality. (2) Fix a base point and partition Z into dyadic levels
+    Z_j by multiplicative overlap size |z_0 Z ∩ z Z|. (3) Select j_0 maximizing 16^j
+    |Z_j|^3, which captures the full multiplicative energy. (4) Case-split on whether
+    the ratio set of Z_{j_0} is the full ambient space or a proper subset, applying
+    either a direct energy bound or an expansion lemma. (5) Take the minimum of the
+    two resulting bounds to eliminate the log factor.
 
     '
-  invariant_exploited: 'The multiplicative energy E^×(Z,Z) satisfies E^× ≥ |Z|^4/|ZZ|, and the dyadic
-    pigeonhole guarantees that at least one level Z_j carries a 16^j-weighted cubic mass capturing a constant
-    fraction of E^×(Z,Z)^4/|Z|^5; the ratio-set dichotomy ensures that either the set is small enough
-    for expansion lemmas or the ambient space is large enough to force a trivially strong bound.
+  invariant_exploited: 'The multiplicative energy E^×(Z,Z) satisfies E^× ≥ |Z|^4/|ZZ|,
+    and the dyadic pigeonhole guarantees that at least one level Z_j carries a 16^j-weighted
+    cubic mass capturing a constant fraction of E^×(Z,Z)^4/|Z|^5; the ratio-set dichotomy
+    ensures that either the set is small enough for expansion lemmas or the ambient
+    space is large enough to force a trivially strong bound.
 
     '
-  cost_paid: 'Loss of a constant fraction of the original set (|Z| ≥ |A|/2 rather than |Z| = |A|); in
-    asymmetric two-set variants, an unavoidable (log |B|) factor from the number of dyadic levels; the
-    bound degrades to triviality when |A| ~ p since subset extraction becomes vacuous.
+  cost_paid: 'Loss of a constant fraction of the original set (|Z| ≥ |A|/2 rather
+    than |Z| = |A|); in asymmetric two-set variants, an unavoidable (log |B|) factor
+    from the number of dyadic levels; the bound degrades to triviality when |A| ~
+    p since subset extraction becomes vacuous.
 
     '
   preconditions:
-  - The ambient structure supports a nontrivial notion of multiplicative energy with the inequality E^×
-    ≥ |X|^4/|XX|
-  - A Plünnecke-Ruzsa-type inequality is available to extract a subset with controlled additive growth
-  - A dichotomy lemma exists that separates the "ratio set is full" case (yielding a direct bound) from
-    the "ratio set is proper" case (yielding a size constraint enabling expansion)
+  - The ambient structure supports a nontrivial notion of multiplicative energy with
+    the inequality E^× ≥ |X|^4/|XX|
+  - A Plünnecke-Ruzsa-type inequality is available to extract a subset with controlled
+    additive growth
+  - A dichotomy lemma exists that separates the "ratio set is full" case (yielding
+    a direct bound) from the "ratio set is proper" case (yielding a size constraint
+    enabling expansion)
   failure_modes:
-  - When |A| ~ p (full ambient space), the Plünnecke-Ruzsa extraction is trivial and the covering argument
-    provides no power saving
-  - In asymmetric two-set formulations, the dyadic decomposition over the second set introduces a residual
-    logarithmic factor that cannot be eliminated
-  - If the ratio-set dichotomy lemma does not apply (e.g., in structures lacking a field's multiplicative
-    group structure), the case split fails and neither branch yields a useful bound
+  - When |A| ~ p (full ambient space), the Plünnecke-Ruzsa extraction is trivial and
+    the covering argument provides no power saving
+  - In asymmetric two-set formulations, the dyadic decomposition over the second set
+    introduces a residual logarithmic factor that cannot be eliminated
+  - If the ratio-set dichotomy lemma does not apply (e.g., in structures lacking a
+    field's multiplicative group structure), the case split fails and neither branch
+    yields a useful bound
 sources:
 - id: ARXIV-0907.2051
   title: Slightly improved sum-product estimates in fields of prime order
@@ -185,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

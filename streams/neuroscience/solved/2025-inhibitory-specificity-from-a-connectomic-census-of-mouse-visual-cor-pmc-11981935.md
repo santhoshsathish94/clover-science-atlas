@@ -12,133 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 9b58266f0ce91696b485e286b83a49df916d92cb75e73dc2975a6169d9049e74
-one_sentence_insight: Inhibitory neurons in mouse visual cortex form a highly specific, cell-type-targeted
-  wiring diagram rather than uniform noise, with distinct interneuron subclasses selectively synapsing
-  onto particular excitatory morphological types.
-the_trick: The authors reconstructed a complete, dense column of 1,352 neurons using millimetre-scale
-  volumetric electron microscopy, capturing entire dendritic arbours from pia to white matter. This allowed
-  them to map the full dendritic arbour of excitatory cells against the axonal output of inhibitory cells,
-  linking precise morphology to specific synaptic targeting rules previously invisible at smaller scales.
-counterfactual: Without this columnar sampling strategy that captured complete arbours, the study would
-  have failed to resolve the disinhibitory specialist connectivity or the specific M-type targeting of
-  excitatory cells, leaving circuit logic as an unspecific soup of connections.
+one_sentence_insight: Inhibitory neurons in mouse visual cortex form a highly specific,
+  cell-type-targeted wiring diagram rather than uniform noise, with distinct interneuron
+  subclasses selectively synapsing onto particular excitatory morphological types.
+the_trick: The authors reconstructed a complete, dense column of 1,352 neurons using
+  millimetre-scale volumetric electron microscopy, capturing entire dendritic arbours
+  from pia to white matter. This allowed them to map the full dendritic arbour of
+  excitatory cells against the axonal output of inhibitory cells, linking precise
+  morphology to specific synaptic targeting rules previously invisible at smaller
+  scales.
+counterfactual: Without this columnar sampling strategy that captured complete arbours,
+  the study would have failed to resolve the disinhibitory specialist connectivity
+  or the specific M-type targeting of excitatory cells, leaving circuit logic as an
+  unspecific soup of connections.
 enabling_conditions:
-- Millimetre-scale serial section transmission EM volume spanning 523 × 1,100 × 820 µm
-- 100 × 100-µm columnar sampling ensuring complete dendritic arbours from pia to white matter
-- Unsupervised consensus clustering on 29 morphological and synaptic features for excitatory M-type classification
-- Mapping of 70,884 inhibitory-to-excitatory synapses with connection density and specificity metrics
+- Millimetre-scale serial section transmission EM volume spanning 523 × 1,100 × 820
+  µm
+- 100 × 100-µm columnar sampling ensuring complete dendritic arbours from pia to white
+  matter
+- Unsupervised consensus clustering on 29 morphological and synaptic features for
+  excitatory M-type classification
+- Mapping of 70,884 inhibitory-to-excitatory synapses with connection density and
+  specificity metrics
 problem_structure:
-  objects: Neurons (excitatory and inhibitory) in mouse primary visual cortex, their dendritic arbours,
-    axonal projections, and synapses between them.
-  unknown: The specific synaptic connectivity map between inhibitory neuron subclasses and excitatory
-    M-types, including connection density and targeting specificity for each pair.
-  constraints: Axonal reconstructions capture only 50–75% of total synaptic output; columnar sampling
-    reflects only local inhibition sources; M-type classification relies on unsupervised clustering of
-    morphological features.
-  objective: Identify and quantify the target specificity of inhibitory neuron subclasses onto excitatory
-    M-types, revealing structured wiring rules rather than random connectivity.
-  regime: Millimetre-scale volumetric EM reconstruction of a single cortical column in mammalian neocortex,
-    spanning all layers from layer 1 to white matter.
-  invariants: Complete dendritic arbours from pia to white matter are preserved; cardinal subclass connectivity
-    patterns (e.g., PV inhibiting PV) remain consistent with known biology.
+  objects: Neurons (excitatory and inhibitory) in mouse primary visual cortex, their
+    dendritic arbours, axonal projections, and synapses between them.
+  unknown: The specific synaptic connectivity map between inhibitory neuron subclasses
+    and excitatory M-types, including connection density and targeting specificity
+    for each pair.
+  constraints: Axonal reconstructions capture only 50–75% of total synaptic output;
+    columnar sampling reflects only local inhibition sources; M-type classification
+    relies on unsupervised clustering of morphological features.
+  objective: Identify and quantify the target specificity of inhibitory neuron subclasses
+    onto excitatory M-types, revealing structured wiring rules rather than random
+    connectivity.
+  regime: Millimetre-scale volumetric EM reconstruction of a single cortical column
+    in mammalian neocortex, spanning all layers from layer 1 to white matter.
+  invariants: Complete dendritic arbours from pia to white matter are preserved; cardinal
+    subclass connectivity patterns (e.g., PV inhibiting PV) remain consistent with
+    known biology.
 failed_attempts:
-- approach: Small-volume electron microscopy unable to capture complete neuronal arbours in mammalian
-    cortex
+- approach: Small-volume electron microscopy unable to capture complete neuronal arbours
+    in mammalian cortex
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior EM volumes were too small to examine complete neuronal arbours in mammalian cortex,
-    unlike smaller model organisms like C. elegans or Drosophila where dense reconstruction was possible,
-    making the link between morphology and connectivity difficult to establish.
+  why_it_failed: Prior EM volumes were too small to examine complete neuronal arbours
+    in mammalian cortex, unlike smaller model organisms like C. elegans or Drosophila
+    where dense reconstruction was possible, making the link between morphology and
+    connectivity difficult to establish.
   span: s:006
 - approach: Physiological or viral approaches to measuring connectivity
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Physiological or viral approaches to measuring connectivity were challenging to scale
-    to the full diversity of potential cell type interactions, leaving most understanding based on broad
-    subclasses rather than individual cell types.
+  why_it_failed: Physiological or viral approaches to measuring connectivity were
+    challenging to scale to the full diversity of potential cell type interactions,
+    leaving most understanding based on broad subclasses rather than individual cell
+    types.
   span: s:006
-- approach: Reliance on cardinal subclasses (PV, SST, VIP) without individual cell type resolution
+- approach: Reliance on cardinal subclasses (PV, SST, VIP) without individual cell
+    type resolution
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Previous understanding relied on broad cardinal subclasses, but little was known about
-    the connectivity of individual cell types within these groups, making it unclear whether observed
-    selectivity in targeting was common or rare.
+  why_it_failed: Previous understanding relied on broad cardinal subclasses, but little
+    was known about the connectivity of individual cell types within these groups,
+    making it unclear whether observed selectivity in targeting was common or rare.
   span: s:005
 operator_interface:
   requires:
-  - A volumetric observation window large enough to capture complete morphological arbours of all constituent
-    elements in a contiguous population
-  - A multi-dimensional feature space (morphological + connectivity) sufficient to distinguish element
-    types via unsupervised clustering
-  - Exhaustive or near-exhaustive enumeration of pairwise interaction edges within the sampled volume
+  - A volumetric observation window large enough to capture complete morphological
+    arbours of all constituent elements in a contiguous population
+  - A multi-dimensional feature space (morphological + connectivity) sufficient to
+    distinguish element types via unsupervised clustering
+  - Exhaustive or near-exhaustive enumeration of pairwise interaction edges within
+    the sampled volume
   produces:
-  - A typed bipartite interaction matrix mapping each source-type to each target-type with quantified
-    connection density and compartment-specific targeting specificity
-  - Discrete element-type classifications derived from unsupervised consensus clustering on combined morphological
-    and connectivity features
-  - Motif groups of source elements sharing statistically similar targeting profiles across target types
+  - A typed bipartite interaction matrix mapping each source-type to each target-type
+    with quantified connection density and compartment-specific targeting specificity
+  - Discrete element-type classifications derived from unsupervised consensus clustering
+    on combined morphological and connectivity features
+  - Motif groups of source elements sharing statistically similar targeting profiles
+    across target types
   conflicts_with:
-  - Populations whose interaction range exceeds the sampled volume boundary, yielding truncated arbours
-    and biased density estimates
-  - Element types distinguishable only by molecular markers not reflected in morphology or connectivity
-    topology
+  - Populations whose interaction range exceeds the sampled volume boundary, yielding
+    truncated arbours and biased density estimates
+  - Element types distinguishable only by molecular markers not reflected in morphology
+    or connectivity topology
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a densely interacting system into a fully enumerated contiguous sub-volume,
-    exhaustively map all pairwise interaction edges within it, then apply unsupervised multi-feature clustering
-    to both source and target populations to discover a typed bipartite interaction matrix with compartment-resolved
-    specificity.
+  abstract_form: 'Partition a densely interacting system into a fully enumerated contiguous
+    sub-volume, exhaustively map all pairwise interaction edges within it, then apply
+    unsupervised multi-feature clustering to both source and target populations to
+    discover a typed bipartite interaction matrix with compartment-resolved specificity.
 
     '
-  before_state: 'A heterogeneous population of interacting elements whose types are known only at a coarse
-    categorical level; pairwise interaction topology is unresolved because the observation window is too
-    small to capture complete element morphologies, leaving connectivity rules invisible.
+  before_state: 'A heterogeneous population of interacting elements whose types are
+    known only at a coarse categorical level; pairwise interaction topology is unresolved
+    because the observation window is too small to capture complete element morphologies,
+    leaving connectivity rules invisible.
 
     '
-  obstacle: 'The observation volume is orders of magnitude smaller than the characteristic extent of individual
-    elements, so any sampled subgraph is a truncated fragment; without complete arbours, morphological
-    features needed for type assignment are missing, and without complete edge enumeration, interaction
-    specificity cannot be distinguished from sampling noise.
+  obstacle: 'The observation volume is orders of magnitude smaller than the characteristic
+    extent of individual elements, so any sampled subgraph is a truncated fragment;
+    without complete arbours, morphological features needed for type assignment are
+    missing, and without complete edge enumeration, interaction specificity cannot
+    be distinguished from sampling noise.
 
     '
-  transformation: '(1) Select a contiguous sub-volume whose lateral extent is large relative to element
-    morphology so that arbours are captured from boundary to boundary. (2) Exhaustively reconstruct all
-    elements and all pairwise interaction edges within the volume. (3) Classify source elements by the
-    spatial distribution of their output edges onto target compartments (e.g., proximal vs. distal vs.
-    somatic). (4) Cluster target elements via unsupervised consensus clustering on a joint feature vector
-    of morphological shape descriptors and aggregate input-edge properties. (5) Group source elements
-    into motif groups by similarity of their output-edge profiles across target clusters, yielding a typed
-    bipartite interaction matrix with per-pair connection density.
+  transformation: '(1) Select a contiguous sub-volume whose lateral extent is large
+    relative to element morphology so that arbours are captured from boundary to boundary.
+    (2) Exhaustively reconstruct all elements and all pairwise interaction edges within
+    the volume. (3) Classify source elements by the spatial distribution of their
+    output edges onto target compartments (e.g., proximal vs. distal vs. somatic).
+    (4) Cluster target elements via unsupervised consensus clustering on a joint feature
+    vector of morphological shape descriptors and aggregate input-edge properties.
+    (5) Group source elements into motif groups by similarity of their output-edge
+    profiles across target clusters, yielding a typed bipartite interaction matrix
+    with per-pair connection density.
 
     '
-  invariant_exploited: 'The assumption that an element''s functional role is encoded in the joint distribution
-    of its morphological embedding and its interaction-edge profile, and that unsupervised clustering
-    on this joint feature space recovers biologically meaningful type boundaries without requiring a priori
-    labels.
+  invariant_exploited: 'The assumption that an element''s functional role is encoded
+    in the joint distribution of its morphological embedding and its interaction-edge
+    profile, and that unsupervised clustering on this joint feature space recovers
+    biologically meaningful type boundaries without requiring a priori labels.
 
     '
-  cost_paid: 'Axonal reconstruction is exhaustive only within the imaged volume, capturing an estimated
-    50–75% of total output edges; connection densities are therefore lower bounds. The sub-volume is a
-    single local sample, so long-range or cross-region interaction motifs are invisible. Unsupervised
-    clustering may merge or split types relative to molecular definitions, introducing a representation-dependent
-    bias.
+  cost_paid: 'Axonal reconstruction is exhaustive only within the imaged volume, capturing
+    an estimated 50–75% of total output edges; connection densities are therefore
+    lower bounds. The sub-volume is a single local sample, so long-range or cross-region
+    interaction motifs are invisible. Unsupervised clustering may merge or split types
+    relative to molecular definitions, introducing a representation-dependent bias.
 
     '
   preconditions:
-  - The observation volume must be large enough relative to element morphology that a statistically meaningful
-    fraction of elements have complete (untruncated) arbours within the volume.
-  - Pairwise interaction edges must be exhaustively detectable at the imaging resolution (no missed edges
-    above a known detection threshold).
-  - The feature space used for clustering must be rich enough (both morphological and connectivity dimensions)
-    to separate functionally distinct types.
+  - The observation volume must be large enough relative to element morphology that
+    a statistically meaningful fraction of elements have complete (untruncated) arbours
+    within the volume.
+  - Pairwise interaction edges must be exhaustively detectable at the imaging resolution
+    (no missed edges above a known detection threshold).
+  - The feature space used for clustering must be rich enough (both morphological
+    and connectivity dimensions) to separate functionally distinct types.
   failure_modes:
-  - If the observation volume is too small relative to element extent, arbours are systematically truncated,
-    morphological features are biased, and clustering recovers artificial types driven by truncation artifacts
-    rather than true biological categories.
-  - If interaction edges are systematically missed (e.g., weak or distant synapses below detection threshold),
-    connection densities are underestimated and specificity rankings may be inverted.
-  - If the population is spatially non-uniform within the sampled volume (e.g., a layer boundary cuts
-    through the column), type frequencies and connectivity densities are confounded by sampling bias.
+  - If the observation volume is too small relative to element extent, arbours are
+    systematically truncated, morphological features are biased, and clustering recovers
+    artificial types driven by truncation artifacts rather than true biological categories.
+  - If interaction edges are systematically missed (e.g., weak or distant synapses
+    below detection threshold), connection densities are underestimated and specificity
+    rankings may be inverted.
+  - If the population is spatially non-uniform within the sampled volume (e.g., a
+    layer boundary cuts through the column), type frequencies and connectivity densities
+    are confounded by sampling bias.
 sources:
 - id: PMC-11981935
   title: Inhibitory specificity from a connectomic census of mouse visual cortex
@@ -181,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

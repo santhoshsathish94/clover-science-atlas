@@ -12,115 +12,131 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 89257e34668c5644340e141282d8407179dec7a6457e33dbf2b19f1b1fb4db82
-one_sentence_insight: The most efficient spreaders in a complex network are those in the innermost core
-  (highest k-shell index), not necessarily the most connected or most central nodes.
-the_trick: Apply a recursive pruning algorithm (k-shell decomposition) that strips away the network's
-  periphery layer by layer, assigning each node a coreness index k_S that captures its topological position
-  within the network's hierarchical structure. This coreness index proves far more predictive of spreading
-  influence than degree or betweenness centrality because it encodes global position rather than local
-  connectivity alone.
-counterfactual: Without k-shell decomposition, one would rely on degree or betweenness rankings that misidentify
-  peripheral hubs as top spreaders, wasting intervention resources on nodes that contribute poorly to
-  network-wide dissemination. Degree-based strategies consistently underperform because hubs are scattered
-  across shells rather than concentrated in the spreading core.
+one_sentence_insight: The most efficient spreaders in a complex network are those
+  in the innermost core (highest k-shell index), not necessarily the most connected
+  or most central nodes.
+the_trick: Apply a recursive pruning algorithm (k-shell decomposition) that strips
+  away the network's periphery layer by layer, assigning each node a coreness index
+  k_S that captures its topological position within the network's hierarchical structure.
+  This coreness index proves far more predictive of spreading influence than degree
+  or betweenness centrality because it encodes global position rather than local connectivity
+  alone.
+counterfactual: Without k-shell decomposition, one would rely on degree or betweenness
+  rankings that misidentify peripheral hubs as top spreaders, wasting intervention
+  resources on nodes that contribute poorly to network-wide dissemination. Degree-based
+  strategies consistently underperform because hubs are scattered across shells rather
+  than concentrated in the spreading core.
 enabling_conditions:
-- Real networks possess heterogeneous topological structure with hubs distributed across different shells
-  rather than concentrated in the core
-- The k-shell decomposition algorithm is computationally tractable and runs in linear time relative to
-  network size
-- SIR and SIS epidemic spreading models provide a measurable ground-truth (average infected population
-  M_i or persistence rho_i) to validate rankings
+- Real networks possess heterogeneous topological structure with hubs distributed
+  across different shells rather than concentrated in the core
+- The k-shell decomposition algorithm is computationally tractable and runs in linear
+  time relative to network size
+- SIR and SIS epidemic spreading models provide a measurable ground-truth (average
+  infected population M_i or persistence rho_i) to validate rankings
 problem_structure:
-  objects: Complex networks modeled as undirected graphs G = (V, E) with N nodes and E edges; each node
-    carries a degree k, betweenness centrality C_B, and a coreness index k_S derived from recursive pruning.
-  unknown: The ranking function that most accurately identifies which nodes, when seeded, produce the
-    largest epidemic outbreaks or information cascades across the network.
-  constraints: Spreading dynamics follow SIR or SIS models with fixed infection rate beta; the network
-    topology is fixed and known (or approximately known with up to 50% link removal); no external tuning
-    parameters beyond beta are available.
-  objective: Minimize the imprecision function epsilon(p), which measures the fraction of truly top-p
-    spreaders missed when using a given ranking strategy, across all fractions p of the population.
-  regime: Finite complex networks ranging from thousands to millions of nodes (LiveJournal, email, hospital,
-    actor-collaboration networks); tested across the full range of infection probabilities beta including
-    sub-threshold and super-threshold regimes.
-  invariants: For fixed k_S, the average infected population M(k_S, k) is approximately independent of
-    degree k; the relative ranking of k_S values is preserved under removal of up to 50% of links with
-    practically linear dependence.
+  objects: Complex networks modeled as undirected graphs G = (V, E) with N nodes and
+    E edges; each node carries a degree k, betweenness centrality C_B, and a coreness
+    index k_S derived from recursive pruning.
+  unknown: The ranking function that most accurately identifies which nodes, when
+    seeded, produce the largest epidemic outbreaks or information cascades across
+    the network.
+  constraints: Spreading dynamics follow SIR or SIS models with fixed infection rate
+    beta; the network topology is fixed and known (or approximately known with up
+    to 50% link removal); no external tuning parameters beyond beta are available.
+  objective: Minimize the imprecision function epsilon(p), which measures the fraction
+    of truly top-p spreaders missed when using a given ranking strategy, across all
+    fractions p of the population.
+  regime: Finite complex networks ranging from thousands to millions of nodes (LiveJournal,
+    email, hospital, actor-collaboration networks); tested across the full range of
+    infection probabilities beta including sub-threshold and super-threshold regimes.
+  invariants: For fixed k_S, the average infected population M(k_S, k) is approximately
+    independent of degree k; the relative ranking of k_S values is preserved under
+    removal of up to 50% of links with practically linear dependence.
 failed_attempts:
 - approach: Degree centrality ranking (select highest-degree nodes as top spreaders)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Degree k measures only local connectivity and ignores global topological position; in
-    real networks, highly connected hubs are scattered across different k-shells rather than concentrated
-    in the spreading core, making degree an unreliable predictor of spreading influence.
+  why_it_failed: Degree k measures only local connectivity and ignores global topological
+    position; in real networks, highly connected hubs are scattered across different
+    k-shells rather than concentrated in the spreading core, making degree an unreliable
+    predictor of spreading influence.
   span: s:003
 - approach: Betweenness centrality ranking (select nodes with highest C_B as top spreaders)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Betweenness centrality C_B counts shortest paths through a node but still fails to capture
-    the hierarchical core-periphery organization that governs large-scale spreading; it consistently underperforms
-    k-shell ranking in imprecision function tests across all real networks studied.
+  why_it_failed: Betweenness centrality C_B counts shortest paths through a node but
+    still fails to capture the hierarchical core-periphery organization that governs
+    large-scale spreading; it consistently underperforms k-shell ranking in imprecision
+    function tests across all real networks studied.
   span: s:021
 operator_interface:
   requires:
   - A discrete graph or network with well-defined adjacency structure
   - Non-uniform degree heterogeneity (scale-free or heavy-tailed degree distribution)
   produces:
-  - A hierarchical coreness index k_S assigning each node to a nested shell, strictly refining degree-based
-    ranking
-  - A robust spreading-influence predictor that is approximately independent of degree for fixed coreness
+  - A hierarchical coreness index k_S assigning each node to a nested shell, strictly
+    refining degree-based ranking
+  - A robust spreading-influence predictor that is approximately independent of degree
+    for fixed coreness
   conflicts_with:
-  - Fully random (Erdős–Rényi / configuration-model) networks where degree-preserving rewiring collapses
-    k_S onto degree ranking
+  - Fully random (Erdős–Rényi / configuration-model) networks where degree-preserving
+    rewiring collapses k_S onto degree ranking
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'A recursive peeling procedure assigns each element of a discrete structure a hierarchical
-    shell index by iteratively removing the least-connected elements, producing a coarse-grained ordering
-    that captures global embedding rather than local connectivity.
+  abstract_form: 'A recursive peeling procedure assigns each element of a discrete
+    structure a hierarchical shell index by iteratively removing the least-connected
+    elements, producing a coarse-grained ordering that captures global embedding rather
+    than local connectivity.
 
     '
-  before_state: 'A discrete structure (graph, network, or set system) where each element carries a local
-    connectivity count (degree) and a global centrality measure, but no ordering reflects the element''s
-    position within the structure''s hierarchical organization.
+  before_state: 'A discrete structure (graph, network, or set system) where each element
+    carries a local connectivity count (degree) and a global centrality measure, but
+    no ordering reflects the element''s position within the structure''s hierarchical
+    organization.
 
     '
-  obstacle: 'Local metrics (degree, betweenness) are blind to the global topological embedding of an element;
-    a highly connected element at the periphery is indistinguishable from a highly connected element at
-    the core, causing systematic misranking of influence or importance.
+  obstacle: 'Local metrics (degree, betweenness) are blind to the global topological
+    embedding of an element; a highly connected element at the periphery is indistinguishable
+    from a highly connected element at the core, causing systematic misranking of
+    influence or importance.
 
     '
-  transformation: 'Iteratively identify and remove all elements whose current connectivity equals the
-    minimum threshold (starting at 1, incrementing), assigning each removed element a shell index equal
-    to the iteration count; repeat until all elements are assigned. This is a discrete, deterministic
-    coarse-graining that maps the full structure onto a nested sequence of sub-structures.
+  transformation: 'Iteratively identify and remove all elements whose current connectivity
+    equals the minimum threshold (starting at 1, incrementing), assigning each removed
+    element a shell index equal to the iteration count; repeat until all elements
+    are assigned. This is a discrete, deterministic coarse-graining that maps the
+    full structure onto a nested sequence of sub-structures.
 
     '
-  invariant_exploited: 'The empirical observation that spreading outcome M(k_S, k) is approximately a
-    function of shell index k_S alone and nearly independent of local degree k for fixed k_S — i.e., the
-    hierarchical shell index is a sufficient statistic for spreading influence, collapsing a two-dimensional
-    (k_S, k) dependence onto one dimension.
+  invariant_exploited: 'The empirical observation that spreading outcome M(k_S, k)
+    is approximately a function of shell index k_S alone and nearly independent of
+    local degree k for fixed k_S — i.e., the hierarchical shell index is a sufficient
+    statistic for spreading influence, collapsing a two-dimensional (k_S, k) dependence
+    onto one dimension.
 
     '
-  cost_paid: 'O(N + E) time for the peeling procedure (linear in structure size); however, the method
-    provides no information gain over degree in maximally homogeneous (random) structures where all shells
-    collapse to a single layer, and it discards fine-grained local connectivity information that may matter
-    for non-spreading tasks.
+  cost_paid: 'O(N + E) time for the peeling procedure (linear in structure size);
+    however, the method provides no information gain over degree in maximally homogeneous
+    (random) structures where all shells collapse to a single layer, and it discards
+    fine-grained local connectivity information that may matter for non-spreading
+    tasks.
 
     '
   preconditions:
-  - The structure must exhibit non-uniform degree heterogeneity (heavy-tailed or scale-free degree distribution)
-    so that hierarchical shells are non-trivially populated
-  - The influence or spreading process must be monotone with respect to the nested shell structure (core
-    elements must have access to more pathways than peripheral elements)
+  - The structure must exhibit non-uniform degree heterogeneity (heavy-tailed or scale-free
+    degree distribution) so that hierarchical shells are non-trivially populated
+  - The influence or spreading process must be monotone with respect to the nested
+    shell structure (core elements must have access to more pathways than peripheral
+    elements)
   failure_modes:
-  - In fully random networks (configuration model), degree-preserving rewiring places all hubs in the
-    core, making the shell index identical to degree ranking and providing zero additional discriminative
-    power
-  - For structures with uniform degree distribution (e.g., regular lattices), all nodes share the same
-    shell index, yielding no ranking at all
-  - When the spreading process is non-monotone or direction-dependent (e.g., targeted attacks on specific
-    pathways), the shell index may misrank influence because it aggregates over all possible spreading
-    directions
+  - In fully random networks (configuration model), degree-preserving rewiring places
+    all hubs in the core, making the shell index identical to degree ranking and providing
+    zero additional discriminative power
+  - For structures with uniform degree distribution (e.g., regular lattices), all
+    nodes share the same shell index, yielding no ranking at all
+  - When the spreading process is non-monotone or direction-dependent (e.g., targeted
+    attacks on specific pathways), the shell index may misrank influence because it
+    aggregates over all possible spreading directions
 sources:
 - id: ARXIV-1001.5285
   title: Identification of influential spreaders in complex networks
@@ -163,6 +179,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

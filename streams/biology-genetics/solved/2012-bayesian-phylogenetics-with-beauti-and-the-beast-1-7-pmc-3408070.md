@@ -12,148 +12,165 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: ad14cbaf10fbf15fba4d253bc59b70c5d5b767f61450111bacb7e65b08ca7968
-one_sentence_insight: BEAST 1.7 unifies Bayesian phylogenetic inference, divergence-time dating, coalescent
-  analysis, phylogeography, and trait evolution into one MCMC package whose BEAUti GUI eliminates hand-coded
-  XML errors.
-the_trick: A purpose-built graphical interface (BEAUti) generates the full BEAST XML model specification
-  from point-and-click controls, letting users select substitution models, tree priors, relaxed clocks,
-  and data partitions without writing XML by hand. Simultaneously, integration with the BEAGLE library
-  exploits multicore CPUs, vectorization, and GPUs to slash likelihood-evaluation run-times, making large-scale
+one_sentence_insight: BEAST 1.7 unifies Bayesian phylogenetic inference, divergence-time
+  dating, coalescent analysis, phylogeography, and trait evolution into one MCMC package
+  whose BEAUti GUI eliminates hand-coded XML errors.
+the_trick: A purpose-built graphical interface (BEAUti) generates the full BEAST XML
+  model specification from point-and-click controls, letting users select substitution
+  models, tree priors, relaxed clocks, and data partitions without writing XML by
+  hand. Simultaneously, integration with the BEAGLE library exploits multicore CPUs,
+  vectorization, and GPUs to slash likelihood-evaluation run-times, making large-scale
   Bayesian analyses computationally feasible.
-counterfactual: Without BEAUti, researchers must hand-write complex XML, risking inadvertent model errors,
-  or accept a simpler GUI that exposes only preset models and hides advanced inference capabilities like
-  relaxed clocks, multispecies coalescent, and stochastic variable-rate sites.
+counterfactual: Without BEAUti, researchers must hand-write complex XML, risking inadvertent
+  model errors, or accept a simpler GUI that exposes only preset models and hides
+  advanced inference capabilities like relaxed clocks, multispecies coalescent, and
+  stochastic variable-rate sites.
 enabling_conditions:
-- Flexible XML model specification format (BEAST) that can encode arbitrary evolutionary models
+- Flexible XML model specification format (BEAST) that can encode arbitrary evolutionary
+  models
 - BEAUti GUI that maps user-friendly controls to valid XML without manual editing
 - BEAGLE library for parallel likelihood evaluation on multicore CPUs and GPUs
-- MCMC engine capable of sampling joint posteriors over trees, times, demographics, and traits
+- MCMC engine capable of sampling joint posteriors over trees, times, demographics,
+  and traits
 - Java 1.5+ runtime available cross-platform on Windows, Mac OS, and Linux
 problem_structure:
-  objects: Phylogenetic trees (topology, branch lengths), molecular sequence alignments, morphological
-    trait vectors, geographic location labels, fossil age calibrations, and demographic history curves
-    — all treated as stochastic objects under a Bayesian generative model.
-  unknown: The joint posterior distribution over tree topology, divergence times, substitution-model parameters,
-    demographic trajectories (population sizes through time), trait-evolution parameters, and geographic
-    transition rates, given observed sequence, trait, and geographic data.
-  constraints: Tree topologies must be valid bifurcating (or multifurcating) graphs; branch lengths must
-    be positive; clock models impose rate-smoothing or rate-heterogeneity constraints across branches;
-    coalescent tree priors enforce population-genetic consistency; data partitions may share a species
-    tree but have independent gene trees under incomplete lineage sorting.
-  objective: Approximate the joint posterior distribution via MCMC sampling, then summarize it (maximum
-    clade credibility trees, marginal probabilities, Bayes factors) to identify the best-supported evolutionary
-    history, divergence times, and demographic parameters.
-  regime: Finite-sample regime with tens to thousands of taxa and thousands of alignment sites; coalescent
-    timescales are measured relative to effective population size, and relaxed-clock accuracy degrades
-    below ~15 taxa.
-  invariants: Tree topology is a permutation-invariant labeled graph; total tree height equals the root
-    age; branch lengths are additive along paths; under a strict clock, all root-to-tip path lengths are
-    equal; under the coalescent, lineage coalescence probabilities depend only on branch length in units
-    of 2N_e generations.
+  objects: Phylogenetic trees (topology, branch lengths), molecular sequence alignments,
+    morphological trait vectors, geographic location labels, fossil age calibrations,
+    and demographic history curves — all treated as stochastic objects under a Bayesian
+    generative model.
+  unknown: The joint posterior distribution over tree topology, divergence times,
+    substitution-model parameters, demographic trajectories (population sizes through
+    time), trait-evolution parameters, and geographic transition rates, given observed
+    sequence, trait, and geographic data.
+  constraints: Tree topologies must be valid bifurcating (or multifurcating) graphs;
+    branch lengths must be positive; clock models impose rate-smoothing or rate-heterogeneity
+    constraints across branches; coalescent tree priors enforce population-genetic
+    consistency; data partitions may share a species tree but have independent gene
+    trees under incomplete lineage sorting.
+  objective: Approximate the joint posterior distribution via MCMC sampling, then
+    summarize it (maximum clade credibility trees, marginal probabilities, Bayes factors)
+    to identify the best-supported evolutionary history, divergence times, and demographic
+    parameters.
+  regime: Finite-sample regime with tens to thousands of taxa and thousands of alignment
+    sites; coalescent timescales are measured relative to effective population size,
+    and relaxed-clock accuracy degrades below ~15 taxa.
+  invariants: Tree topology is a permutation-invariant labeled graph; total tree height
+    equals the root age; branch lengths are additive along paths; under a strict clock,
+    all root-to-tip path lengths are equal; under the coalescent, lineage coalescence
+    probabilities depend only on branch length in units of 2N_e generations.
 failed_attempts:
 - approach: Hand-written BEAST XML model specification
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The XML format allowed great flexibility but working directly in it represented a high
-    barrier to accessibility and incurred significant risk of inadvertent errors being introduced into
-    the model specification.
+  why_it_failed: The XML format allowed great flexibility but working directly in
+    it represented a high barrier to accessibility and incurred significant risk of
+    inadvertent errors being introduced into the model specification.
   span: s:006
 - approach: Simpler graphical interfaces with preset model menus
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A simpler GUI unavoidably restricted the researcher to a prespecified set of models and
-    combinations, hiding many advanced inference models such as relaxed clocks, multispecies coalescent,
-    and stochastic variable-rate sites.
+  why_it_failed: A simpler GUI unavoidably restricted the researcher to a prespecified
+    set of models and combinations, hiding many advanced inference models such as
+    relaxed clocks, multispecies coalescent, and stochastic variable-rate sites.
   span: s:006
 - approach: Relaxed clock models with independent branch rates
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Relaxed clock models suffered from anticorrelation between branch rates, limiting their
-    accuracy on trees with fewer than 15 taxa because adjacent branch rates were confounded and could
-    not be independently estimated.
+  why_it_failed: Relaxed clock models suffered from anticorrelation between branch
+    rates, limiting their accuracy on trees with fewer than 15 taxa because adjacent
+    branch rates were confounded and could not be independently estimated.
   span: s:010
 - approach: Single-gene phylogenetic methods applied to multilocus data
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Multilocus data with incomplete lineage sorting produced gene-tree discordance that single-gene
-    methods could not resolve, especially when speciation intervals were short relative to population
-    sizes.
+  why_it_failed: Multilocus data with incomplete lineage sorting produced gene-tree
+    discordance that single-gene methods could not resolve, especially when speciation
+    intervals were short relative to population sizes.
   span: s:008
 - approach: Sequential CPU-only likelihood evaluation without parallel acceleration
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: There was no efficient way to exploit high-performance computing resources such as multicore
-    processors or GPUs to reduce run-times, making large-scale analyses computationally prohibitive.
+  why_it_failed: There was no efficient way to exploit high-performance computing
+    resources such as multicore processors or GPUs to reduce run-times, making large-scale
+    analyses computationally prohibitive.
   span: s:011
 operator_interface:
   requires:
-  - Heterogeneous observational data (sequences, traits, geography, fossils) representable as aligned
-    partitions with associated metadata
-  - A prior specification language capable of encoding tree priors, clock models, substitution models,
-    and demographic histories
-  - MCMC sampler configuration space (chain length, sampling frequency, operator weights) accessible to
-    the user
+  - Heterogeneous observational data (sequences, traits, geography, fossils) representable
+    as aligned partitions with associated metadata
+  - A prior specification language capable of encoding tree priors, clock models,
+    substitution models, and demographic histories
+  - MCMC sampler configuration space (chain length, sampling frequency, operator weights)
+    accessible to the user
   produces:
-  - Joint posterior distribution over phylogenetic trees, divergence times, demographic parameters, and
-    trait values
-  - Marginal likelihood estimates enabling Bayesian model comparison across clock, tree-prior, and substitution-model
-    configurations
-  - Visualizable spatiotemporal reconstructions (ancestral states, geographic diffusion, trait evolution)
-    as KML-animatable trajectories
+  - Joint posterior distribution over phylogenetic trees, divergence times, demographic
+    parameters, and trait values
+  - Marginal likelihood estimates enabling Bayesian model comparison across clock,
+    tree-prior, and substitution-model configurations
+  - Visualizable spatiotemporal reconstructions (ancestral states, geographic diffusion,
+    trait evolution) as KML-animatable trajectories
   conflicts_with:
-  - Hierarchical phylogenetic models common in intrahost viral evolution not yet supported [s:018]
-  - Analyses requiring calibration of tree priors with fossil/geological evidence where uncertainty in
-    ancient DNA age demands specialized damage models [s:010]
+  - Hierarchical phylogenetic models common in intrahost viral evolution not yet supported
+    [s:018]
+  - Analyses requiring calibration of tree priors with fossil/geological evidence
+    where uncertainty in ancient DNA age demands specialized damage models [s:010]
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A graphical specification layer compiles heterogeneous user selections (model families,
-    data partitions, sampler settings) into a single machine-readable configuration that drives a unified
-    MCMC engine, reducing N distinct inference pipelines to one coherent posterior-sampling interface.
+  abstract_form: 'A graphical specification layer compiles heterogeneous user selections
+    (model families, data partitions, sampler settings) into a single machine-readable
+    configuration that drives a unified MCMC engine, reducing N distinct inference
+    pipelines to one coherent posterior-sampling interface.
 
     '
-  before_state: 'Multiple independent inference pipelines (tree reconstruction, divergence dating, demographic
-    history, trait evolution, phylogeography) each require separate software, separate input formats,
-    and separate MCMC configurations; users must either hand-edit complex configuration files (high error
-    risk) or use simplified GUIs that expose only a prespecified subset of models.
+  before_state: 'Multiple independent inference pipelines (tree reconstruction, divergence
+    dating, demographic history, trait evolution, phylogeography) each require separate
+    software, separate input formats, and separate MCMC configurations; users must
+    either hand-edit complex configuration files (high error risk) or use simplified
+    GUIs that expose only a prespecified subset of models.
 
     '
-  obstacle: 'The configuration space of evolutionary models (substitution models × tree priors × clock
-    models × data partitions × trait processes) is combinatorially large; hand-coding risks silent model
-    errors, while rigid GUIs hide advanced capabilities, creating a bidirectional accessibility bottleneck.
+  obstacle: 'The configuration space of evolutionary models (substitution models ×
+    tree priors × clock models × data partitions × trait processes) is combinatorially
+    large; hand-coding risks silent model errors, while rigid GUIs hide advanced capabilities,
+    creating a bidirectional accessibility bottleneck.
 
     '
-  transformation: 'BEAUti acts as a compiler from GUI-level user selections to a fully specified XML model
-    configuration; the BEAST MCMC engine then samples the joint posterior over all parameters simultaneously,
-    unifying previously separate inference tasks (gene trees, species trees, divergence times, demographic
-    trajectories, trait diffusion, geographic spread) into a single coherent sampling run.
+  transformation: 'BEAUti acts as a compiler from GUI-level user selections to a fully
+    specified XML model configuration; the BEAST MCMC engine then samples the joint
+    posterior over all parameters simultaneously, unifying previously separate inference
+    tasks (gene trees, species trees, divergence times, demographic trajectories,
+    trait diffusion, geographic spread) into a single coherent sampling run.
 
     '
-  invariant_exploited: 'The joint posterior factorizes over data partitions and model components given
-    the tree, allowing modular model specification (each partition, prior, and clock is an independent
-    XML block) while MCMC explores the full joint space—exploiting conditional independence to decompose
-    a monolithic inference problem into composable sub-models without losing coherence.
+  invariant_exploited: 'The joint posterior factorizes over data partitions and model
+    components given the tree, allowing modular model specification (each partition,
+    prior, and clock is an independent XML block) while MCMC explores the full joint
+    space—exploiting conditional independence to decompose a monolithic inference
+    problem into composable sub-models without losing coherence.
 
     '
-  cost_paid: 'The GUI-to-XML compilation adds a specification layer that must be maintained as models
-    evolve; MCMC on large multilocus datasets remains computationally expensive even with GPU acceleration
-    (BEAGLE); relaxed-clock accuracy degrades on trees with fewer than ~15 taxa due to insufficient rate
-    information [s:010].
+  cost_paid: 'The GUI-to-XML compilation adds a specification layer that must be maintained
+    as models evolve; MCMC on large multilocus datasets remains computationally expensive
+    even with GPU acceleration (BEAGLE); relaxed-clock accuracy degrades on trees
+    with fewer than ~15 taxa due to insufficient rate information [s:010].
 
     '
   preconditions:
   - Input data must be partitionable into loci or traits with known homology correspondence
-  - A prior distribution must be specifiable for every model parameter (tree prior, clock model, substitution
-    model, demographic function)
-  - MCMC convergence must be achievable within feasible run-time given dataset size and model complexity
+  - A prior distribution must be specifiable for every model parameter (tree prior,
+    clock model, substitution model, demographic function)
+  - MCMC convergence must be achievable within feasible run-time given dataset size
+    and model complexity
   failure_modes:
-  - Hierarchical models (e.g., within-host viral dynamics with multi-level sampling) are not yet supported
-    [s:018]
-  - Relaxed clock models lose accuracy on very small trees (<15 taxa) due to branch-rate anticorrelation
-    [s:010]
-  - Fossil/geological calibration of tree priors remains immature; ancient DNA age uncertainty requires
-    specialized damage models not yet integrated [s:010]
-  - Gene-tree/species-tree discordance under extreme incomplete lineage sorting (very short internal branches
-    relative to N_e) yields wide credible sets with low resolution [s:015]
+  - Hierarchical models (e.g., within-host viral dynamics with multi-level sampling)
+    are not yet supported [s:018]
+  - Relaxed clock models lose accuracy on very small trees (<15 taxa) due to branch-rate
+    anticorrelation [s:010]
+  - Fossil/geological calibration of tree priors remains immature; ancient DNA age
+    uncertainty requires specialized damage models not yet integrated [s:010]
+  - Gene-tree/species-tree discordance under extreme incomplete lineage sorting (very
+    short internal branches relative to N_e) yields wide credible sets with low resolution
+    [s:015]
 sources:
 - id: PMC-3408070
   title: Bayesian Phylogenetics with BEAUti and the BEAST 1.7
@@ -203,6 +220,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

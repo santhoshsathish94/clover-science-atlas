@@ -12,161 +12,198 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 7e007af3279b8b8fed3027274d48d6d68d21097761e79b63a562f0a513fec352
-one_sentence_insight: The optimal attention-allocation path for learning a linear combination of correlated
-  unknowns is history-independent and identical across all decision problems.
-the_trick: The authors show that variance-minimizing strategies for different end dates can be "stringed
-  together" into a single dynamic strategy that minimizes posterior variance at every moment, making the
-  optimal attention path independent of when or whether the agent stops. This uniform-optimality property
-  holds under a weak condition on the prior covariance matrix, collapsing what would otherwise be a joint
-  stopping-and-allocation problem into a purely deterministic, payoff-independent schedule.
-counterfactual: Without uniform optimality, the decision-maker would have to jointly solve for the stopping
-  rule and the attention allocation, and the optimal strategy would depend on the specific payoff function
-  and stopping-time distribution, destroying tractability.
+one_sentence_insight: The optimal attention-allocation path for learning a linear
+  combination of correlated unknowns is history-independent and identical across all
+  decision problems.
+the_trick: The authors show that variance-minimizing strategies for different end
+  dates can be "stringed together" into a single dynamic strategy that minimizes posterior
+  variance at every moment, making the optimal attention path independent of when
+  or whether the agent stops. This uniform-optimality property holds under a weak
+  condition on the prior covariance matrix, collapsing what would otherwise be a joint
+  stopping-and-allocation problem into a purely deterministic, payoff-independent
+  schedule.
+counterfactual: Without uniform optimality, the decision-maker would have to jointly
+  solve for the stopping rule and the attention allocation, and the optimal strategy
+  would depend on the specific payoff function and stopping-time distribution, destroying
+  tractability.
 enabling_conditions:
-- Payoff-relevant state is a known linear combination of finitely many jointly normal attributes with
-  known prior covariance matrix Sigma.
-- For K=2, cov_1 + cov_2 >= 0 (satisfied when attributes are positively correlated or weights are equal);
-  for general K, one of three sufficient conditions on Sigma holds (perpetual substitutes, perpetual complements,
-  or diagonal dominance).
-- Waiting is costly in the sense that earlier decisions are weakly better (monotone stopping preference).
+- Payoff-relevant state is a known linear combination of finitely many jointly normal
+  attributes with known prior covariance matrix Sigma.
+- For K=2, cov_1 + cov_2 >= 0 (satisfied when attributes are positively correlated
+  or weights are equal); for general K, one of three sufficient conditions on Sigma
+  holds (perpetual substitutes, perpetual complements, or diagonal dominance).
+- Waiting is costly in the sense that earlier decisions are weakly better (monotone
+  stopping preference).
 problem_structure:
-  objects: K >= 2 noisy information sources, each a continuous-time diffusion observing one unknown attribute
-    theta_i; a payoff-relevant scalar omega that is a known linear combination of the attributes; a fixed
-    total attention budget allocated over continuous time.
-  unknown: The optimal dynamic attention-allocation path (beta_1(t), ..., beta_K(t)) that minimizes posterior
-    variance of omega at every point in time, without joint dependence on the stopping rule.
-  constraints: Attributes are jointly normal with known prior covariance Sigma; each source provides a
-    noisy signal whose precision equals cumulative attention time; attention budget is fixed and must
-    be split across sources; the payoff-relevant state has no residual uncertainty beyond the attributes.
-  objective: Characterize the variance-minimizing attention path that is uniformly optimal—i.e., minimizes
-    posterior variance of omega at every moment simultaneously for all stopping rules and all payoff functions
-    consistent with the linear structure.
-  regime: Continuous-time, finite-attribute regime with Gaussian priors and linear payoffs; no asymptotic
-    or large-sample approximation is invoked.
-  invariants: Posterior variance of omega is the sufficient statistic for Blackwell comparisons; the final
-    attention split is always proportional to the payoff weights alpha regardless of stopping time; the
-    switch time and stage structure are fully determined by (Sigma, alpha) alone.
+  objects: K >= 2 noisy information sources, each a continuous-time diffusion observing
+    one unknown attribute theta_i; a payoff-relevant scalar omega that is a known
+    linear combination of the attributes; a fixed total attention budget allocated
+    over continuous time.
+  unknown: The optimal dynamic attention-allocation path (beta_1(t), ..., beta_K(t))
+    that minimizes posterior variance of omega at every point in time, without joint
+    dependence on the stopping rule.
+  constraints: Attributes are jointly normal with known prior covariance Sigma; each
+    source provides a noisy signal whose precision equals cumulative attention time;
+    attention budget is fixed and must be split across sources; the payoff-relevant
+    state has no residual uncertainty beyond the attributes.
+  objective: Characterize the variance-minimizing attention path that is uniformly
+    optimal—i.e., minimizes posterior variance of omega at every moment simultaneously
+    for all stopping rules and all payoff functions consistent with the linear structure.
+  regime: Continuous-time, finite-attribute regime with Gaussian priors and linear
+    payoffs; no asymptotic or large-sample approximation is invoked.
+  invariants: Posterior variance of omega is the sufficient statistic for Blackwell
+    comparisons; the final attention split is always proportional to the payoff weights
+    alpha regardless of stopping time; the switch time and stage structure are fully
+    determined by (Sigma, alpha) alone.
 failed_attempts:
-- approach: Dynamic learning with correlated unknowns via single Brownian motion observed at different
-    points
+- approach: Dynamic learning with correlated unknowns via single Brownian motion observed
+    at different points
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing models with correlation assume agents can perfectly observe infinitely many
-    attributes and derive correlation from a primitive notion of similarity, which is structurally incompatible
-    with the finite-attribute, flexible-correlation setting where each source provides a noisy signal
-    about a distinct unknown.
+  why_it_failed: Existing models with correlation assume agents can perfectly observe
+    infinitely many attributes and derive correlation from a primitive notion of similarity,
+    which is structurally incompatible with the finite-attribute, flexible-correlation
+    setting where each source provides a noisy signal about a distinct unknown.
   span: s:013
 - approach: Best-arm identification literature with three or more arms
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Payoffs in the best-arm framework depend on a multi-dimensional unknown with no sufficient-statistic
-    reduction, so the tractable variance-minimization decomposition does not apply when the payoff-relevant
-    state is a general linear combination of correlated attributes.
+  why_it_failed: Payoffs in the best-arm framework depend on a multi-dimensional unknown
+    with no sufficient-statistic reduction, so the tractable variance-minimization
+    decomposition does not apply when the payoff-relevant state is a general linear
+    combination of correlated attributes.
   span: s:015
-- approach: Joint optimization of stopping rule and attention allocation without a compatibility condition
+- approach: Joint optimization of stopping rule and attention allocation without a
+    compatibility condition
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Without a structural condition ensuring that variance-minimizing strategies for different
-    end dates are compatible, strategies for different stopping times conflict with one another, making
-    the problem intractable because the agent would need to solve for the stopping rule and attention
-    allocation simultaneously.
+  why_it_failed: Without a structural condition ensuring that variance-minimizing
+    strategies for different end dates are compatible, strategies for different stopping
+    times conflict with one another, making the problem intractable because the agent
+    would need to solve for the stopping rule and attention allocation simultaneously.
   span: s:006
 operator_interface:
   requires:
-  - A finite set of unknown attributes with a known joint Gaussian prior (mean and covariance matrix Sigma)
+  - A finite set of unknown attributes with a known joint Gaussian prior (mean and
+    covariance matrix Sigma)
   - A payoff-relevant state expressible as a known linear combination of the attributes
   - A fixed total attention/information budget allocated over continuous time
-  - A compatibility condition on Sigma (e.g., cov_i + cov_j >= 0 for K=2) ensuring uniform optimality
+  - A compatibility condition on Sigma (e.g., cov_i + cov_j >= 0 for K=2) ensuring
+    uniform optimality
   produces:
-  - A deterministic, history-independent, multi-stage attention allocation path that minimizes posterior
-    variance of the target at every moment
-  - A closed-form switch time and final attention split computable from (Sigma, alpha) alone
-  - Robustness of the optimal path across all decision problems and all stopping-time distributions
+  - A deterministic, history-independent, multi-stage attention allocation path that
+    minimizes posterior variance of the target at every moment
+  - A closed-form switch time and final attention split computable from (Sigma, alpha)
+    alone
+  - Robustness of the optimal path across all decision problems and all stopping-time
+    distributions
   conflicts_with:
-  - Payoff-relevant state is nonlinear in the attributes (linear-combination requirement violated)
-  - Prior covariance violates the compatibility condition (e.g., cov_i + cov_j < 0 for K=2), causing strategies
-    for different end dates to conflict
-  - Waiting is not costly (earlier decisions are not weakly better), breaking the stopping-rule independence
+  - Payoff-relevant state is nonlinear in the attributes (linear-combination requirement
+    violated)
+  - Prior covariance violates the compatibility condition (e.g., cov_i + cov_j < 0
+    for K=2), causing strategies for different end dates to conflict
+  - Waiting is not costly (earlier decisions are not weakly better), breaking the
+    stopping-rule independence
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'A sequential resource-allocation problem over noisy information channels is reduced
-    to a
+  abstract_form: 'A sequential resource-allocation problem over noisy information
+    channels is reduced to a
 
     pointwise variance-minimization problem whose solution is a deterministic, history-independent
 
-    multi-stage path, decoupling the allocation strategy from any downstream decision rule.
+    multi-stage path, decoupling the allocation strategy from any downstream decision
+    rule.
 
     '
-  before_state: 'A decision-maker faces K correlated Gaussian unknowns with a known prior covariance matrix
+  before_state: 'A decision-maker faces K correlated Gaussian unknowns with a known
+    prior covariance matrix
 
-    Sigma, must allocate a fixed continuous-time attention budget across noisy signal sources,
+    Sigma, must allocate a fixed continuous-time attention budget across noisy signal
+    sources,
 
-    and must choose when to stop—all without knowing the specific payoff function or stopping-time
+    and must choose when to stop—all without knowing the specific payoff function
+    or stopping-time
 
     distribution in advance.
 
     '
-  obstacle: 'Without a structural compatibility condition on Sigma, variance-minimizing strategies optimized
+  obstacle: 'Without a structural compatibility condition on Sigma, variance-minimizing
+    strategies optimized
 
-    for different end dates conflict with one another, making the joint problem of attention
+    for different end dates conflict with one another, making the joint problem of
+    attention
 
-    allocation and stopping intractable; the agent would need to solve a coupled optimization that
+    allocation and stopping intractable; the agent would need to solve a coupled optimization
+    that
 
     depends on the specific decision problem.
 
     '
-  transformation: '(1) Model each source as a diffusion whose signal-to-noise ratio grows with allocated
-    attention
+  transformation: '(1) Model each source as a diffusion whose signal-to-noise ratio
+    grows with allocated attention
 
-    time. (2) Reduce the Blackwell-dominance criterion to pointwise posterior-variance minimization
+    time. (2) Reduce the Blackwell-dominance criterion to pointwise posterior-variance
+    minimization
 
-    under Gaussianity. (3) Prove that a compatibility condition on Sigma (for K=2, cov_i + cov_j >= 0)
+    under Gaussianity. (3) Prove that a compatibility condition on Sigma (for K=2,
+    cov_i + cov_j >= 0)
 
-    ensures that variance-minimizing strategies for all end dates are mutually compatible, yielding
+    ensures that variance-minimizing strategies for all end dates are mutually compatible,
+    yielding
 
-    a single uniformly optimal strategy. (4) Compute the resulting multi-stage attention path—an
+    a single uniformly optimal strategy. (4) Compute the resulting multi-stage attention
+    path—an
 
-    initial phase concentrating on the highest-covariance source, then a switch at a closed-form
+    initial phase concentrating on the highest-covariance source, then a switch at
+    a closed-form
 
-    time t*, then a final phase splitting attention proportional to the payoff weights alpha.
+    time t*, then a final phase splitting attention proportional to the payoff weights
+    alpha.
 
     '
-  invariant_exploited: 'The Gaussian conjugacy structure—posterior precision is additive in observed precision,
-    so the
+  invariant_exploited: 'The Gaussian conjugacy structure—posterior precision is additive
+    in observed precision, so the
 
-    variance-minimization problem admits a closed-form solution at every time t, and the compatibility
+    variance-minimization problem admits a closed-form solution at every time t, and
+    the compatibility
 
-    condition on Sigma guarantees that the argmin at each t is consistent with the argmin at all other
+    condition on Sigma guarantees that the argmin at each t is consistent with the
+    argmin at all other
 
     t, yielding a time-invariant optimal path.
 
     '
-  cost_paid: 'The compatibility condition on Sigma must hold (a structural restriction on the prior);
-    for K > 2,
+  cost_paid: 'The compatibility condition on Sigma must hold (a structural restriction
+    on the prior); for K > 2,
 
-    only sufficient conditions (not necessary) are known, so some prior structures outside these
+    only sufficient conditions (not necessary) are known, so some prior structures
+    outside these
 
-    conditions may admit uniform optimality but are not certified by this framework. The
+    conditions may admit uniform optimality but are not certified by this framework.
+    The
 
-    linear-combination requirement on the payoff-relevant state excludes nonlinear targets.
+    linear-combination requirement on the payoff-relevant state excludes nonlinear
+    targets.
 
     '
   preconditions:
-  - Finite set of K >= 2 unknown attributes with known joint Gaussian prior (Sigma, mu)
+  - Finite set of K >= 2 unknown attributes with known joint Gaussian prior (Sigma,
+    mu)
   - Payoff-relevant state is a known linear combination omega = sum_i alpha_i * theta_i
   - Attention is allocated in continuous time with a fixed budget rate
-  - Compatibility condition on Sigma holds (for K=2, cov_i + cov_j >= 0; for general K, one of perpetual
-    substitutes, perpetual complements, or diagonal dominance)
+  - Compatibility condition on Sigma holds (for K=2, cov_i + cov_j >= 0; for general
+    K, one of perpetual substitutes, perpetual complements, or diagonal dominance)
   - Waiting is costly (earlier stopping is weakly preferred)
   failure_modes:
-  - Prior covariance violates the compatibility condition (e.g., strongly negative cov_i + cov_j for K=2),
-    causing end-date-specific strategies to conflict and destroying history-independence
-  - Payoff-relevant state is nonlinear in the attributes, breaking the Gaussian conjugacy that enables
-    closed-form variance minimization
-  - For K > 2, the sufficient conditions on Sigma are not necessary, so the framework may fail to certify
-    uniform optimality even when it exists
-  - If the number of sources K grows without the compatibility structure, the multi-stage path may require
-    exponentially many stages, making computation intractable
+  - Prior covariance violates the compatibility condition (e.g., strongly negative
+    cov_i + cov_j for K=2), causing end-date-specific strategies to conflict and destroying
+    history-independence
+  - Payoff-relevant state is nonlinear in the attributes, breaking the Gaussian conjugacy
+    that enables closed-form variance minimization
+  - For K > 2, the sufficient conditions on Sigma are not necessary, so the framework
+    may fail to certify uniform optimality even when it exists
+  - If the number of sources K grows without the compatibility structure, the multi-stage
+    path may require exponentially many stages, making computation intractable
 sources:
 - id: ARXIV-1910.07015
   title: Dynamically Aggregating Diverse Information
@@ -214,6 +251,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

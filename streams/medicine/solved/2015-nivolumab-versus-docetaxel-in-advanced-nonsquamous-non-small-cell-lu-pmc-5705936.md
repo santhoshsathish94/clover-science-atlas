@@ -12,139 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e3c03219d89c254cc2258a434d418d905050a59134e6925e6b1c74b7a4626cf6
-one_sentence_insight: Nivolumab, an anti-PD-1 antibody, restored T-cell antitumor immunity and delivered
-  superior overall survival (HR 0.73) over docetaxel in previously treated advanced non-squamous NSCLC.
-the_trick: Instead of trying to kill tumor cells directly with cytotoxic chemotherapy, nivolumab blocks
-  the PD-1 receptor on activated T cells, preventing tumors from exploiting the PD-L1/PD-1 checkpoint
-  to suppress immune attack. This reactivates the patient's own immune system against the tumor, producing
-  a delayed but highly durable survival tail that separates from chemotherapy over time—a kinetic signature
+one_sentence_insight: Nivolumab, an anti-PD-1 antibody, restored T-cell antitumor
+  immunity and delivered superior overall survival (HR 0.73) over docetaxel in previously
+  treated advanced non-squamous NSCLC.
+the_trick: Instead of trying to kill tumor cells directly with cytotoxic chemotherapy,
+  nivolumab blocks the PD-1 receptor on activated T cells, preventing tumors from
+  exploiting the PD-L1/PD-1 checkpoint to suppress immune attack. This reactivates
+  the patient's own immune system against the tumor, producing a delayed but highly
+  durable survival tail that separates from chemotherapy over time—a kinetic signature
   unique to immune-modifying agents.
-counterfactual: Without PD-1 blockade, second-line agents like pemetrexed and erlotinib had already been
-  shown to be non-inferior or failed to demonstrate superiority over docetaxel, leaving no agent with
-  a proven survival advantage. Cytotoxic chemotherapy alone cannot address the tumor's active immune suppression
-  via PD-L1/PD-1 engagement, so the immune escape pathway remains unexploited.
+counterfactual: Without PD-1 blockade, second-line agents like pemetrexed and erlotinib
+  had already been shown to be non-inferior or failed to demonstrate superiority over
+  docetaxel, leaving no agent with a proven survival advantage. Cytotoxic chemotherapy
+  alone cannot address the tumor's active immune suppression via PD-L1/PD-1 engagement,
+  so the immune escape pathway remains unexploited.
 enabling_conditions:
-- Tumors express PD-L1/PD-L2 ligands that engage PD-1 on activated T cells, creating a druggable immune
-  checkpoint target
-- Phase 1 single-arm nivolumab data showed durable antitumor activity (17.6% response rate, 42% one-year
-  OS) justifying a phase 3 randomized comparison
-- Docetaxel was an established active comparator with known survival benefit over best supportive care,
-  enabling a superiority trial design
-- O'Brien-Fleming alpha spending allowed early stopping at interim analysis (P<0.0408), confirming superiority
-  without waiting for full follow-up
-- Favorable safety profile (10% vs 54% grade 3-5 adverse events) enabled sustained treatment duration
-  necessary for durable immune response
+- Tumors express PD-L1/PD-L2 ligands that engage PD-1 on activated T cells, creating
+  a druggable immune checkpoint target
+- Phase 1 single-arm nivolumab data showed durable antitumor activity (17.6% response
+  rate, 42% one-year OS) justifying a phase 3 randomized comparison
+- Docetaxel was an established active comparator with known survival benefit over
+  best supportive care, enabling a superiority trial design
+- O'Brien-Fleming alpha spending allowed early stopping at interim analysis (P<0.0408),
+  confirming superiority without waiting for full follow-up
+- Favorable safety profile (10% vs 54% grade 3-5 adverse events) enabled sustained
+  treatment duration necessary for durable immune response
 problem_structure:
-  objects: Advanced non-squamous NSCLC tumor cells expressing PD-L1/PD-L2; activated T cells bearing PD-1
-    receptors; docetaxel as cytotoxic chemotherapy comparator; nivolumab as fully human IgG4 anti-PD-1
-    monoclonal antibody.
-  unknown: Whether PD-1 checkpoint blockade yields a statistically significant overall survival advantage
-    over docetaxel in the second-line or third-line setting for advanced non-squamous NSCLC after platinum-based
-    chemotherapy failure.
-  constraints: Patients must have progressed after platinum-based chemotherapy; randomization stratified
-    by prior maintenance treatment and line of therapy (second vs third-line); PD-L1 expression not required
-    for enrollment; independent data monitoring committee governs interim analysis boundaries.
-  objective: Demonstrate superiority in overall survival (primary endpoint) of nivolumab versus docetaxel,
-    with secondary endpoints including progression-free survival, objective response rate, duration of
-    response, safety, and PD-L1 as a predictive biomarker.
-  regime: Phase 3 randomized controlled trial in heavily pretreated metastatic solid tumor population
-    (N=582); median follow-up 17.2 months; exponential survival model provides rough approximation but
-    Kaplan-Meier non-parametric estimates are authoritative.
-  invariants: Overall survival is the gold-standard endpoint unaffected by assessment schedule bias; PD-L1
-    expression level is a fixed tumor biomarker predictive of benefit magnitude; the delayed survival
-    curve separation is an invariant kinetic signature of immune-modifying agents distinct from cytotoxic
-    chemotherapy.
+  objects: Advanced non-squamous NSCLC tumor cells expressing PD-L1/PD-L2; activated
+    T cells bearing PD-1 receptors; docetaxel as cytotoxic chemotherapy comparator;
+    nivolumab as fully human IgG4 anti-PD-1 monoclonal antibody.
+  unknown: Whether PD-1 checkpoint blockade yields a statistically significant overall
+    survival advantage over docetaxel in the second-line or third-line setting for
+    advanced non-squamous NSCLC after platinum-based chemotherapy failure.
+  constraints: Patients must have progressed after platinum-based chemotherapy; randomization
+    stratified by prior maintenance treatment and line of therapy (second vs third-line);
+    PD-L1 expression not required for enrollment; independent data monitoring committee
+    governs interim analysis boundaries.
+  objective: Demonstrate superiority in overall survival (primary endpoint) of nivolumab
+    versus docetaxel, with secondary endpoints including progression-free survival,
+    objective response rate, duration of response, safety, and PD-L1 as a predictive
+    biomarker.
+  regime: Phase 3 randomized controlled trial in heavily pretreated metastatic solid
+    tumor population (N=582); median follow-up 17.2 months; exponential survival model
+    provides rough approximation but Kaplan-Meier non-parametric estimates are authoritative.
+  invariants: Overall survival is the gold-standard endpoint unaffected by assessment
+    schedule bias; PD-L1 expression level is a fixed tumor biomarker predictive of
+    benefit magnitude; the delayed survival curve separation is an invariant kinetic
+    signature of immune-modifying agents distinct from cytotoxic chemotherapy.
 failed_attempts:
 - approach: Pemetrexed as second-line chemotherapy for non-squamous NSCLC
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Pemetrexed was shown to be non-inferior to docetaxel in overall survival, meaning it
-    matched docetaxel's survival but did not exceed it, offering no improvement in the survival endpoint
-    that matters most.
+  why_it_failed: Pemetrexed was shown to be non-inferior to docetaxel in overall survival,
+    meaning it matched docetaxel's survival but did not exceed it, offering no improvement
+    in the survival endpoint that matters most.
   span: s:004
 - approach: Erlotinib as second-line targeted therapy for non-squamous NSCLC
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Erlotinib failed to demonstrate superiority over docetaxel in overall survival, leaving
-    no agent with a meaningful survival advantage beyond what docetaxel already provided in this setting.
+  why_it_failed: Erlotinib failed to demonstrate superiority over docetaxel in overall
+    survival, leaving no agent with a meaningful survival advantage beyond what docetaxel
+    already provided in this setting.
   span: s:004
 - approach: Cytotoxic chemotherapy mechanisms targeting rapidly dividing cells
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Cytotoxic chemotherapy works by directly killing rapidly dividing cells but does not
-    address the tumor's active suppression of the patient's immune system via PD-L1/PD-1 engagement on
-    T cells, leaving the immune escape pathway entirely unexploited.
+  why_it_failed: Cytotoxic chemotherapy works by directly killing rapidly dividing
+    cells but does not address the tumor's active suppression of the patient's immune
+    system via PD-L1/PD-1 engagement on T cells, leaving the immune escape pathway
+    entirely unexploited.
   span: s:005
 operator_interface:
   requires:
-  - A target system whose failure is driven by active suppression of an endogenous corrective mechanism
-    rather than absence of that mechanism
-  - A pre-existing endogenous effector population capable of restoring function once the suppressive signal
-    is removed
+  - A target system whose failure is driven by active suppression of an endogenous
+    corrective mechanism rather than absence of that mechanism
+  - A pre-existing endogenous effector population capable of restoring function once
+    the suppressive signal is removed
   - A measurable biomarker stratifying the target system by sensitivity to the intervention
   produces:
-  - A delayed-onset but durable improvement in outcome distribution with a long-term survival tail separating
-    from the control
+  - A delayed-onset but durable improvement in outcome distribution with a long-term
+    survival tail separating from the control
   - A favorable safety profile enabling sustained treatment duration
   - A biomarker-conditioned efficacy gradient across subgroups
   conflicts_with:
-  - Subgroups where the endogenous effector population is absent or the suppressive pathway is not the
-    dominant failure mode
-  - Settings requiring rapid early response (e.g., short median PFS may mislead under conventional progression-based
-    endpoints)
+  - Subgroups where the endogenous effector population is absent or the suppressive
+    pathway is not the dominant failure mode
+  - Settings requiring rapid early response (e.g., short median PFS may mislead under
+    conventional progression-based endpoints)
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Remove a specific inhibitory signal that an adversarial subsystem exploits to suppress
-    an endogenous corrective mechanism, thereby restoring the corrective mechanism''s native function
-    without directly acting on the adversarial subsystem itself.
+  abstract_form: 'Remove a specific inhibitory signal that an adversarial subsystem
+    exploits to suppress an endogenous corrective mechanism, thereby restoring the
+    corrective mechanism''s native function without directly acting on the adversarial
+    subsystem itself.
 
     '
-  before_state: 'A target system (e.g., tumor) has co-opted a regulatory feedback pathway—expressing a
-    ligand that engages a receptor on endogenous effector cells—to actively suppress those effector cells,
-    creating a state where the system''s own corrective mechanism is present but silenced.
+  before_state: 'A target system (e.g., tumor) has co-opted a regulatory feedback
+    pathway—expressing a ligand that engages a receptor on endogenous effector cells—to
+    actively suppress those effector cells, creating a state where the system''s own
+    corrective mechanism is present but silenced.
 
     '
-  obstacle: 'The endogenous corrective mechanism (e.g., immune effector cells) exists and is potentially
-    effective, but is held in check by a specific molecular interaction (e.g., receptor-ligand engagement)
-    that the adversarial subsystem exploits; prior interventions targeted the adversarial subsystem directly
-    (cytotoxic killing) without releasing the brake on the corrective mechanism, yielding no survival
+  obstacle: 'The endogenous corrective mechanism (e.g., immune effector cells) exists
+    and is potentially effective, but is held in check by a specific molecular interaction
+    (e.g., receptor-ligand engagement) that the adversarial subsystem exploits; prior
+    interventions targeted the adversarial subsystem directly (cytotoxic killing)
+    without releasing the brake on the corrective mechanism, yielding no survival
     advantage over the existing standard.
 
     '
-  transformation: 'Apply a high-affinity blocking agent that selectively disrupts the single inhibitory
-    receptor-ligand interaction, freeing the endogenous effector population to act against the adversarial
-    subsystem through its native recognition and attack pathways.
+  transformation: 'Apply a high-affinity blocking agent that selectively disrupts
+    the single inhibitory receptor-ligand interaction, freeing the endogenous effector
+    population to act against the adversarial subsystem through its native recognition
+    and attack pathways.
 
     '
-  invariant_exploited: 'The endogenous effector population retains its full functional capacity in the
-    absence of the inhibitory signal; the suppression is reversible and mediated by a single dominant
-    checkpoint interaction, so removing that interaction is sufficient to restore function without requiring
-    exogenous effector augmentation.
+  invariant_exploited: 'The endogenous effector population retains its full functional
+    capacity in the absence of the inhibitory signal; the suppression is reversible
+    and mediated by a single dominant checkpoint interaction, so removing that interaction
+    is sufficient to restore function without requiring exogenous effector augmentation.
 
     '
-  cost_paid: 'Delayed onset of therapeutic effect (kinetic lag for immune-mediated response to build),
-    shorter median progression-free survival despite superior overall survival, subgroup-specific non-benefit
-    in populations lacking the biomarker or dominant pathway, and risk of immune-mediated adverse events
-    from over-activation of the released effector population.
+  cost_paid: 'Delayed onset of therapeutic effect (kinetic lag for immune-mediated
+    response to build), shorter median progression-free survival despite superior
+    overall survival, subgroup-specific non-benefit in populations lacking the biomarker
+    or dominant pathway, and risk of immune-mediated adverse events from over-activation
+    of the released effector population.
 
     '
   preconditions:
-  - The endogenous corrective effector population must be present and functionally competent at baseline
-  - The adversarial subsystem must rely predominantly on the targeted inhibitory pathway for its survival
-    advantage
-  - A measurable biomarker must exist that stratifies the population by likelihood of benefit from checkpoint
-    release
-  - The intervention must not eliminate the corrective effector population itself (i.e., the effector
-    must survive the treatment)
+  - The endogenous corrective effector population must be present and functionally
+    competent at baseline
+  - The adversarial subsystem must rely predominantly on the targeted inhibitory pathway
+    for its survival advantage
+  - A measurable biomarker must exist that stratifies the population by likelihood
+    of benefit from checkpoint release
+  - The intervention must not eliminate the corrective effector population itself
+    (i.e., the effector must survive the treatment)
   failure_modes:
-  - The adversarial subsystem does not predominantly use the targeted inhibitory pathway, so blocking
-    it does not release the corrective mechanism
-  - The endogenous effector population is absent, exhausted beyond recovery, or lacks specificity for
-    the adversarial subsystem
-  - The biomarker is negative, indicating the dominant failure mode is not the targeted pathway, yielding
-    no survival benefit over the existing standard
-  - The delayed response kinetics cause premature treatment discontinuation under conventional early-progression
-    endpoints before the durable tail can manifest
+  - The adversarial subsystem does not predominantly use the targeted inhibitory pathway,
+    so blocking it does not release the corrective mechanism
+  - The endogenous effector population is absent, exhausted beyond recovery, or lacks
+    specificity for the adversarial subsystem
+  - The biomarker is negative, indicating the dominant failure mode is not the targeted
+    pathway, yielding no survival benefit over the existing standard
+  - The delayed response kinetics cause premature treatment discontinuation under
+    conventional early-progression endpoints before the durable tail can manifest
 sources:
 - id: PMC-5705936
   title: Nivolumab versus Docetaxel in Advanced Nonsquamous Non–Small-Cell Lung Cancer
@@ -189,6 +202,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

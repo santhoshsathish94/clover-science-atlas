@@ -12,139 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 451abe502a5a8dcd478d022141f5701db686837297013bf7882980911108cac7
-one_sentence_insight: A Gaussian copula graphical model with L1-penalized EM recovers a sparse precision
-  matrix that separates direct from indirect genetic-marker associations by conditioning on all other
-  markers simultaneously.
-the_trick: Observed ordinal genotypes are modeled as discretizations of latent Gaussian variables whose
-  joint dependence is captured by a correlation matrix; the precision matrix (its inverse) encodes conditional
-  independence through zero entries. An L1-penalized EM algorithm enforces sparsity so that only genuine
-  direct edges survive, while indirect correlations mediated by other markers are driven to zero.
-counterfactual: Without the conditional-independence framework, genome-wide scans test each marker–phenotype
-  pair in isolation against a stringent multiple-testing threshold, which misses weak long-range linkage
-  disequilibrium and cannot distinguish indirect correlations from direct ones.
+one_sentence_insight: A Gaussian copula graphical model with L1-penalized EM recovers
+  a sparse precision matrix that separates direct from indirect genetic-marker associations
+  by conditioning on all other markers simultaneously.
+the_trick: Observed ordinal genotypes are modeled as discretizations of latent Gaussian
+  variables whose joint dependence is captured by a correlation matrix; the precision
+  matrix (its inverse) encodes conditional independence through zero entries. An L1-penalized
+  EM algorithm enforces sparsity so that only genuine direct edges survive, while
+  indirect correlations mediated by other markers are driven to zero.
+counterfactual: Without the conditional-independence framework, genome-wide scans
+  test each marker–phenotype pair in isolation against a stringent multiple-testing
+  threshold, which misses weak long-range linkage disequilibrium and cannot distinguish
+  indirect correlations from direct ones.
 enabling_conditions:
 - Latent Gaussian copula structure adequately represents the ordinal genotype data
-- L1 penalty on the precision matrix enforces sparsity in the high-dimensional regime where markers exceed
-  individuals
-- EM algorithm with either Gibbs sampling or fast first-order approximation makes the E-step tractable
-  for ordinal data
+- L1 penalty on the precision matrix enforces sparsity in the high-dimensional regime
+  where markers exceed individuals
+- EM algorithm with either Gibbs sampling or fast first-order approximation makes
+  the E-step tractable for ordinal data
 - Extended BIC provides a principled criterion for tuning the regularization parameter
 problem_structure:
-  objects: A set of p genetic markers (ordinal or continuous) observed across n individuals, modeled as
-    discretizations of latent multivariate Gaussian variables with correlation matrix Ω and precision
-    matrix Θ = Ω⁻¹.
-  unknown: The sparse precision matrix Θ whose zero entries encode conditional independence among markers,
-    and from which linkage maps, LD networks, or genotype–phenotype association networks are derived.
-  constraints: p routinely exceeds n (high-dimensional regime); genotypes are ordinal with unknown thresholds;
-    missing data must be handled without discarding incomplete observations; the latent dependence is
-    assumed Gaussian copula.
-  objective: Recover a sparse Θ by maximizing a penalized log-likelihood with an L1 penalty, then convert
-    partial correlations to distances (inbred) or apply bandwidth-reduction permutation (outbred) to produce
-    a one-dimensional marker ordering.
-  regime: High-dimensional regime where the number of markers p far exceeds the number of individuals
-    n; computational cost acknowledged as expensive for GWAS-scale data exceeding 10⁵ markers.
-  invariants: Θ must remain positive definite; zero entries in Θ correspond exactly to conditional independence
-    between marker pairs given all others; the partial correlation formula r_ij = −θ_ij / √(θ_ii θ_jj)
-    maps precision entries to interpretable edge weights.
+  objects: A set of p genetic markers (ordinal or continuous) observed across n individuals,
+    modeled as discretizations of latent multivariate Gaussian variables with correlation
+    matrix Ω and precision matrix Θ = Ω⁻¹.
+  unknown: The sparse precision matrix Θ whose zero entries encode conditional independence
+    among markers, and from which linkage maps, LD networks, or genotype–phenotype
+    association networks are derived.
+  constraints: p routinely exceeds n (high-dimensional regime); genotypes are ordinal
+    with unknown thresholds; missing data must be handled without discarding incomplete
+    observations; the latent dependence is assumed Gaussian copula.
+  objective: Recover a sparse Θ by maximizing a penalized log-likelihood with an L1
+    penalty, then convert partial correlations to distances (inbred) or apply bandwidth-reduction
+    permutation (outbred) to produce a one-dimensional marker ordering.
+  regime: High-dimensional regime where the number of markers p far exceeds the number
+    of individuals n; computational cost acknowledged as expensive for GWAS-scale
+    data exceeding 10⁵ markers.
+  invariants: Θ must remain positive definite; zero entries in Θ correspond exactly
+    to conditional independence between marker pairs given all others; the partial
+    correlation formula r_ij = −θ_ij / √(θ_ii θ_jj) maps precision entries to interpretable
+    edge weights.
 failed_attempts:
 - approach: Pairwise LD measures using r² (squared correlation between locus pairs)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Pairwise methods cannot simultaneously account for information from more than two loci,
-    so indirect correlations arising through linkage disequilibrium chains are indistinguishable from
-    direct associations, and weak long-range LD goes undetected under genome-scale multiple-testing thresholds.
+  why_it_failed: Pairwise methods cannot simultaneously account for information from
+    more than two loci, so indirect correlations arising through linkage disequilibrium
+    chains are indistinguishable from direct associations, and weak long-range LD
+    goes undetected under genome-scale multiple-testing thresholds.
   span: s:006
-- approach: Individual marker-by-marker association testing with Bonferroni-style thresholds
+- approach: Individual marker-by-marker association testing with Bonferroni-style
+    thresholds
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Testing each marker individually against a trait at genome scale is underpowered, so
-    genuine weak signals fall below stringent significance thresholds while spurious indirect correlations
-    remain, and the approach cannot exploit multi-locus joint structure.
+  why_it_failed: Testing each marker individually against a trait at genome scale
+    is underpowered, so genuine weak signals fall below stringent significance thresholds
+    while spurious indirect correlations remain, and the approach cannot exploit multi-locus
+    joint structure.
   span: s:008
 - approach: Classical map-construction software for polyploid organisms
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing tools for polyploid species discard heterozygous markers as missing data rather
-    than modeling them, and few support outbred populations where parental alleles are not easily distinguishable,
-    leaving map construction especially underdeveloped for crops like potato, apple, and wheat.
+  why_it_failed: Existing tools for polyploid species discard heterozygous markers
+    as missing data rather than modeling them, and few support outbred populations
+    where parental alleles are not easily distinguishable, leaving map construction
+    especially underdeveloped for crops like potato, apple, and wheat.
   span: s:004
 operator_interface:
   requires:
-  - Observed variables are ordinal or mixed ordinal–continuous discretizations of latent Gaussian variables
-  - Joint dependence among variables is adequately modeled by a single Gaussian copula (monotone dependence
-    structure)
-  - True conditional independence graph is sparse enough that an L1 penalty can recover its support
-  - Number of individuals n is sufficient relative to sparsity level for penalized estimation to be consistent
-    (p may exceed n)
+  - Observed variables are ordinal or mixed ordinal–continuous discretizations of
+    latent Gaussian variables
+  - Joint dependence among variables is adequately modeled by a single Gaussian copula
+    (monotone dependence structure)
+  - True conditional independence graph is sparse enough that an L1 penalty can recover
+    its support
+  - Number of individuals n is sufficient relative to sparsity level for penalized
+    estimation to be consistent (p may exceed n)
   produces:
-  - Sparse precision matrix Theta whose zero entries encode conditional independence (direct edges only)
-  - Partial correlation matrix convertible to a distance matrix for 1-D embedding or bandwidth-reduction
-    ordering
-  - Latent Gaussian correlation matrix Omega recovered via EM without discarding incomplete observations
+  - Sparse precision matrix Theta whose zero entries encode conditional independence
+    (direct edges only)
+  - Partial correlation matrix convertible to a distance matrix for 1-D embedding
+    or bandwidth-reduction ordering
+  - Latent Gaussian correlation matrix Omega recovered via EM without discarding incomplete
+    observations
   conflicts_with:
-  - True latent dependence deviates substantially from Gaussian copula structure (nonparanormal fallback
-    needed)
-  - Dependence graph is dense (L1 penalty cannot enforce meaningful sparsity; computational cost becomes
-    prohibitive)
-  - Variables have non-monotone or non-ordinal dependence that the copula threshold model cannot represent
+  - True latent dependence deviates substantially from Gaussian copula structure (nonparanormal
+    fallback needed)
+  - Dependence graph is dense (L1 penalty cannot enforce meaningful sparsity; computational
+    cost becomes prohibitive)
+  - Variables have non-monotone or non-ordinal dependence that the copula threshold
+    model cannot represent
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Estimate a sparse precision matrix from discretized observations of latent Gaussian
-    variables via an L1-penalized EM algorithm, then read off conditional independence as zero entries
-    and convert to a low-dimensional embedding or ordering.
+  abstract_form: 'Estimate a sparse precision matrix from discretized observations
+    of latent Gaussian variables via an L1-penalized EM algorithm, then read off conditional
+    independence as zero entries and convert to a low-dimensional embedding or ordering.
 
     '
-  before_state: 'A set of p observed ordinal or mixed-scale variables per individual, with unknown joint
-    dependence structure, where p may exceed the number of individuals n, and pairwise marginal associations
-    conflate direct and indirect (mediated) relationships.
+  before_state: 'A set of p observed ordinal or mixed-scale variables per individual,
+    with unknown joint dependence structure, where p may exceed the number of individuals
+    n, and pairwise marginal associations conflate direct and indirect (mediated)
+    relationships.
 
     '
-  obstacle: 'Marginal pairwise testing cannot distinguish direct from indirect associations because each
-    test ignores all other variables; the high-dimensional regime (p >> n) makes unpenalized estimation
-    of the full joint dependence structure impossible, and missing data compounds the problem by discarding
-    incomplete observations.
+  obstacle: 'Marginal pairwise testing cannot distinguish direct from indirect associations
+    because each test ignores all other variables; the high-dimensional regime (p
+    >> n) makes unpenalized estimation of the full joint dependence structure impossible,
+    and missing data compounds the problem by discarding incomplete observations.
 
     '
-  transformation: '(1) Lift observed discrete variables to latent Gaussian variables via threshold-based
-    copula discretization. (2) Run an EM loop: E-step computes expected second moments of latent variables
-    (via Gibbs sampling or first-order approximation), M-step solves an L1-penalized maximum-likelihood
-    problem for the precision matrix Theta using glasso or CLIME. (3) Tune the penalty parameter by extended
-    BIC. (4) Convert off-diagonal entries of Theta to partial correlations, then to distances, and apply
-    multidimensional scaling or bandwidth-reduction to produce a 1-D ordering.
+  transformation: '(1) Lift observed discrete variables to latent Gaussian variables
+    via threshold-based copula discretization. (2) Run an EM loop: E-step computes
+    expected second moments of latent variables (via Gibbs sampling or first-order
+    approximation), M-step solves an L1-penalized maximum-likelihood problem for the
+    precision matrix Theta using glasso or CLIME. (3) Tune the penalty parameter by
+    extended BIC. (4) Convert off-diagonal entries of Theta to partial correlations,
+    then to distances, and apply multidimensional scaling or bandwidth-reduction to
+    produce a 1-D ordering.
 
     '
-  invariant_exploited: 'The fundamental identity of Gaussian graphical models: two variables are conditionally
-    independent given all others if and only if the corresponding off-diagonal entry of the precision
-    matrix (inverse of the correlation matrix) is exactly zero. This converts a graph-structure problem
-    into a matrix-sparsity problem solvable by convex L1 regularization.
+  invariant_exploited: 'The fundamental identity of Gaussian graphical models: two
+    variables are conditionally independent given all others if and only if the corresponding
+    off-diagonal entry of the precision matrix (inverse of the correlation matrix)
+    is exactly zero. This converts a graph-structure problem into a matrix-sparsity
+    problem solvable by convex L1 regularization.
 
     '
-  cost_paid: 'Computational cost of iterative EM with inner penalized-likelihood solves (glasso/CLIME)
-    at each M-step; Monte Carlo Gibbs sampling in the E-step is expensive for large p; the first-order
-    approximation trades accuracy for speed by factorizing cross-moments, losing fidelity under strong
-    multi-variable dependencies; the Gaussian copula assumption itself is a modeling cost that biases
-    results if the true latent dependence is non-Gaussian.
+  cost_paid: 'Computational cost of iterative EM with inner penalized-likelihood solves
+    (glasso/CLIME) at each M-step; Monte Carlo Gibbs sampling in the E-step is expensive
+    for large p; the first-order approximation trades accuracy for speed by factorizing
+    cross-moments, losing fidelity under strong multi-variable dependencies; the Gaussian
+    copula assumption itself is a modeling cost that biases results if the true latent
+    dependence is non-Gaussian.
 
     '
   preconditions:
-  - Observed variables must be ordinal or discretizable into ordered categories representable as threshold
-    cuts of a latent Gaussian
-  - The true conditional independence graph must be sparse (most entries of Theta are zero) for L1 regularization
-    to recover the correct support
-  - The latent joint distribution must be approximately multivariate Gaussian (or at least well-approximated
-    by a Gaussian copula)
-  - The penalty parameter must be tuned over a decreasing sequence with a model-selection criterion (e.g.,
-    extended BIC) to balance sparsity against fit
+  - Observed variables must be ordinal or discretizable into ordered categories representable
+    as threshold cuts of a latent Gaussian
+  - The true conditional independence graph must be sparse (most entries of Theta
+    are zero) for L1 regularization to recover the correct support
+  - The latent joint distribution must be approximately multivariate Gaussian (or
+    at least well-approximated by a Gaussian copula)
+  - The penalty parameter must be tuned over a decreasing sequence with a model-selection
+    criterion (e.g., extended BIC) to balance sparsity against fit
   failure_modes:
-  - If the true latent dependence is strongly non-Gaussian (e.g., heavy-tailed or with non-monotone conditional
-    structure), the copula threshold model produces biased precision matrix estimates and incorrect edge
-    detection
-  - If the true graph is dense, L1 regularization cannot enforce meaningful sparsity, leading to either
-    over-sparsification (missing real edges) or computational explosion
-  - The first-order approximation in the E-step factorizes cross-moments into products of marginal expectations,
-    which becomes inaccurate when many variables are strongly interdependent simultaneously
-  - For very large p (e.g., >10^5), the computational cost of repeated penalized matrix estimation per
-    EM iteration becomes prohibitive without further approximation or screening
+  - If the true latent dependence is strongly non-Gaussian (e.g., heavy-tailed or
+    with non-monotone conditional structure), the copula threshold model produces
+    biased precision matrix estimates and incorrect edge detection
+  - If the true graph is dense, L1 regularization cannot enforce meaningful sparsity,
+    leading to either over-sparsification (missing real edges) or computational explosion
+  - The first-order approximation in the E-step factorizes cross-moments into products
+    of marginal expectations, which becomes inaccurate when many variables are strongly
+    interdependent simultaneously
+  - For very large p (e.g., >10^5), the computational cost of repeated penalized matrix
+    estimation per EM iteration becomes prohibitive without further approximation
+    or screening
 sources:
 - id: ARXIV-1710.01236
   title: 'netgwas: An R Package for Network-Based Genome-Wide Association Studies'
@@ -191,6 +212,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

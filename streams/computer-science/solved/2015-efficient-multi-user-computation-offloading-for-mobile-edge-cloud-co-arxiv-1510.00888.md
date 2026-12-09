@@ -12,139 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 206d351be24c21cf11a8a1e6ed5eda55f02a6a2249470a7690935705939e89a9
-one_sentence_insight: A distributed game-theoretic formulation with an exact potential function guarantees
-  convergence to a self-stable offloading equilibrium, bypassing the NP-hard centralized optimum.
-the_trick: Construct an exact potential function Φ(a) whose change under any single-user strategy deviation
-  equals that user's overhead change, proving the offloading game is an exact potential game. This structural
-  property ensures a Nash equilibrium always exists and that any asynchronous better-response update process
-  reaches it in finite steps, requiring only local channel-usage observations per user.
-counterfactual: Without the potential-game structure, finding the optimal offloading profile requires
-  solving a combinatorial optimization over the discrete space {0,1,...,M}^N, which is NP-hard via reduction
-  from maximum cardinality bin packing and intractable for large user populations. Centralized mandates
-  also fail practically because users are self-interested agents who will not comply without incentive
-  compatibility.
+one_sentence_insight: A distributed game-theoretic formulation with an exact potential
+  function guarantees convergence to a self-stable offloading equilibrium, bypassing
+  the NP-hard centralized optimum.
+the_trick: Construct an exact potential function Φ(a) whose change under any single-user
+  strategy deviation equals that user's overhead change, proving the offloading game
+  is an exact potential game. This structural property ensures a Nash equilibrium
+  always exists and that any asynchronous better-response update process reaches it
+  in finite steps, requiring only local channel-usage observations per user.
+counterfactual: Without the potential-game structure, finding the optimal offloading
+  profile requires solving a combinatorial optimization over the discrete space {0,1,...,M}^N,
+  which is NP-hard via reduction from maximum cardinality bin packing and intractable
+  for large user populations. Centralized mandates also fail practically because users
+  are self-interested agents who will not comply without incentive compatibility.
 enabling_conditions:
-- Wireless access at the physical layer is the dominant bottleneck, not computation or higher-layer factors,
-  since the computation outcome is typically much smaller than the input data.
-- The beneficial cloud computing condition K_n^c(a) ≤ K_n^m is exactly equivalent to a received interference
-  threshold μ_n(a) ≤ T_n, enabling a clean potential function construction.
-- A quasi-static scenario where the set of users remains unchanged during a computation offloading period
-  of several hundred milliseconds.
-- Cloud computing resources can always satisfy all users' requirements, which holds for large telecom
-  operators.
+- Wireless access at the physical layer is the dominant bottleneck, not computation
+  or higher-layer factors, since the computation outcome is typically much smaller
+  than the input data.
+- The beneficial cloud computing condition K_n^c(a) ≤ K_n^m is exactly equivalent
+  to a received interference threshold μ_n(a) ≤ T_n, enabling a clean potential function
+  construction.
+- A quasi-static scenario where the set of users remains unchanged during a computation
+  offloading period of several hundred milliseconds.
+- Cloud computing resources can always satisfy all users' requirements, which holds
+  for large telecom operators.
 problem_structure:
-  objects: N mobile users, each owning a decision variable a_n ∈ {0, 1, ..., M} representing local computation
-    (0) or offloading via one of M wireless channels. Each user has transmit power q_n, channel gain g_{n,s},
-    input data size d_n, and local/cloud CPU frequencies. Users share M orthogonal wireless channels subject
-    to mutual interference.
-  unknown: A distributed offloading decision profile a = (a_1, ..., a_N) that constitutes a Nash equilibrium—no
-    single user can reduce its overhead by unilaterally switching channels or reverting to local computation.
-  constraints: Users sharing the same channel suffer mutual interference that reduces uplink data rate
-    via the Shannon formula. Each user's cloud offloading is beneficial only if received interference
-    μ_n(a) stays below a derived threshold T_n. The discrete strategy space {0,...,M}^N makes exhaustive
-    search intractable.
-  objective: Prove existence of a Nash equilibrium reachable by finite asynchronous better-response updates,
-    and quantify the efficiency ratio (price of anarchy) of the equilibrium relative to the centralized
-    optimum in terms of beneficial cloud users and system-wide overhead.
-  regime: Finite-user, finite-channel regime with quasi-static wireless conditions over several hundred
-    milliseconds. The NP-hardness holds in general N and M; the potential-game convergence guarantee holds
-    for any finite N and M under the stated overhead model.
-  invariants: The exact potential function Φ(a) is invariant to the order of unilateral improvements—any
-    sequence of better-response moves strictly decreases Φ, which is bounded below, guaranteeing finite
-    termination. The equivalence between beneficial cloud computing and the interference threshold T_n
-    is preserved across all strategy profiles.
+  objects: N mobile users, each owning a decision variable a_n ∈ {0, 1, ..., M} representing
+    local computation (0) or offloading via one of M wireless channels. Each user
+    has transmit power q_n, channel gain g_{n,s}, input data size d_n, and local/cloud
+    CPU frequencies. Users share M orthogonal wireless channels subject to mutual
+    interference.
+  unknown: A distributed offloading decision profile a = (a_1, ..., a_N) that constitutes
+    a Nash equilibrium—no single user can reduce its overhead by unilaterally switching
+    channels or reverting to local computation.
+  constraints: Users sharing the same channel suffer mutual interference that reduces
+    uplink data rate via the Shannon formula. Each user's cloud offloading is beneficial
+    only if received interference μ_n(a) stays below a derived threshold T_n. The
+    discrete strategy space {0,...,M}^N makes exhaustive search intractable.
+  objective: Prove existence of a Nash equilibrium reachable by finite asynchronous
+    better-response updates, and quantify the efficiency ratio (price of anarchy)
+    of the equilibrium relative to the centralized optimum in terms of beneficial
+    cloud users and system-wide overhead.
+  regime: Finite-user, finite-channel regime with quasi-static wireless conditions
+    over several hundred milliseconds. The NP-hardness holds in general N and M; the
+    potential-game convergence guarantee holds for any finite N and M under the stated
+    overhead model.
+  invariants: The exact potential function Φ(a) is invariant to the order of unilateral
+    improvements—any sequence of better-response moves strictly decreases Φ, which
+    is bounded below, guaranteeing finite termination. The equivalence between beneficial
+    cloud computing and the interference threshold T_n is preserved across all strategy
+    profiles.
 failed_attempts:
-- approach: Centralized combinatorial optimization over the joint offloading profile space {0,1,...,M}^N
+- approach: Centralized combinatorial optimization over the joint offloading profile
+    space {0,1,...,M}^N
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The centralized problem of maximizing the number of beneficial cloud computing users
-    is provably NP-hard via a reduction from maximum cardinality bin packing, where items map to users
-    with sizes p_n = q_n g_{n,s} and bins map to channels with capacity T_n + q_n g_{n,s}, ensuring no
-    polynomial-time algorithm can find the optimal offloading profile in general.
+  why_it_failed: The centralized problem of maximizing the number of beneficial cloud
+    computing users is provably NP-hard via a reduction from maximum cardinality bin
+    packing, where items map to users with sizes p_n = q_n g_{n,s} and bins map to
+    channels with capacity T_n + q_n g_{n,s}, ensuring no polynomial-time algorithm
+    can find the optimal offloading profile in general.
   span: s:032
 - approach: Centralized mandate imposed on all users without incentive compatibility
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Mobile devices are owned by different individuals who may pursue different personal interests,
-    making centralized mandates impractical without incentive compatibility, since users will not comply
-    with decisions that increase their own overhead.
+  why_it_failed: Mobile devices are owned by different individuals who may pursue
+    different personal interests, making centralized mandates impractical without
+    incentive compatibility, since users will not comply with decisions that increase
+    their own overhead.
   span: s:033
 operator_interface:
   requires:
-  - A multi-agent decision problem where each agent's cost depends on its own action and the actions of
-    others through a coupling constraint (e.g., shared resource contention).
-  - A per-agent cost function that can be decomposed into a self-term and an interaction term, where the
-    interaction term admits a telescoping or potential-function construction.
-  - A finite (or countable) discrete strategy set per agent with a well-defined unilateral deviation.
+  - A multi-agent decision problem where each agent's cost depends on its own action
+    and the actions of others through a coupling constraint (e.g., shared resource
+    contention).
+  - A per-agent cost function that can be decomposed into a self-term and an interaction
+    term, where the interaction term admits a telescoping or potential-function construction.
+  - A finite (or countable) discrete strategy set per agent with a well-defined unilateral
+    deviation.
   produces:
-  - A guaranteed-to-exist Nash equilibrium reachable by finite asynchronous better-response updates, with
-    an upper bound on convergence time.
-  - A distributed algorithm requiring only local observation of other agents' current actions, with no
-    central coordinator.
+  - A guaranteed-to-exist Nash equilibrium reachable by finite asynchronous better-response
+    updates, with an upper bound on convergence time.
+  - A distributed algorithm requiring only local observation of other agents' current
+    actions, with no central coordinator.
   conflicts_with:
-  - Continuous or unbounded strategy spaces where the potential function may not admit a finite-improvement
-    property.
-  - Settings where agents' cost functions contain non-coupled cyclic externalities that break the exact-potential-game
-    identity.
-  - Dynamic agent populations where the strategy profile changes faster than the convergence time bound.
+  - Continuous or unbounded strategy spaces where the potential function may not admit
+    a finite-improvement property.
+  - Settings where agents' cost functions contain non-coupled cyclic externalities
+    that break the exact-potential-game identity.
+  - Dynamic agent populations where the strategy profile changes faster than the convergence
+    time bound.
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Reformulate a provably NP-hard centralized discrete combinatorial optimization over
-    N agents and M+1 strategies as an exact potential game, so that unilateral cost-minimizing deviations
-    by individual agents are guaranteed to converge in finite steps to a self-stable Nash equilibrium
-    without any central coordinator.
+  abstract_form: 'Reformulate a provably NP-hard centralized discrete combinatorial
+    optimization over N agents and M+1 strategies as an exact potential game, so that
+    unilateral cost-minimizing deviations by individual agents are guaranteed to converge
+    in finite steps to a self-stable Nash equilibrium without any central coordinator.
 
     '
-  before_state: 'N agents each choose one of M+1 discrete strategies; each agent''s cost depends on its
-    own choice and the aggregate choices of co-channel agents through a shared interference or contention
-    constraint; the centralized problem of finding the globally optimal joint strategy profile is NP-hard
-    (reducible from a bin-packing-type combinatorial problem).
+  before_state: 'N agents each choose one of M+1 discrete strategies; each agent''s
+    cost depends on its own choice and the aggregate choices of co-channel agents
+    through a shared interference or contention constraint; the centralized problem
+    of finding the globally optimal joint strategy profile is NP-hard (reducible from
+    a bin-packing-type combinatorial problem).
 
     '
-  obstacle: 'The joint strategy space has cardinality (M+1)^N, and the centralized optimization is provably
-    NP-hard via reduction from maximum-cardinality bin packing, making exhaustive or polynomial-time centralized
-    search intractable for large N; additionally, agents are self-interested and cannot be centrally mandated
-    without incentive compatibility.
+  obstacle: 'The joint strategy space has cardinality (M+1)^N, and the centralized
+    optimization is provably NP-hard via reduction from maximum-cardinality bin packing,
+    making exhaustive or polynomial-time centralized search intractable for large
+    N; additionally, agents are self-interested and cannot be centrally mandated without
+    incentive compatibility.
 
     '
-  transformation: 'Construct an exact potential function Φ(a) over the joint strategy profile such that
-    for every agent k and every unilateral deviation a_k → a_k'', the change in agent k''s individual
-    cost Z_k equals the change in Φ. This exact-potential-game structure guarantees (1) existence of a
-    pure-strategy Nash equilibrium, (2) the finite improvement property, and (3) convergence of any asynchronous
-    better-response dynamics to a Nash equilibrium in a finite number of steps.
+  transformation: 'Construct an exact potential function Φ(a) over the joint strategy
+    profile such that for every agent k and every unilateral deviation a_k → a_k'',
+    the change in agent k''s individual cost Z_k equals the change in Φ. This exact-potential-game
+    structure guarantees (1) existence of a pure-strategy Nash equilibrium, (2) the
+    finite improvement property, and (3) convergence of any asynchronous better-response
+    dynamics to a Nash equilibrium in a finite number of steps.
 
     '
-  invariant_exploited: 'The exact-potential-game identity: the difference in each agent''s cost under
-    a unilateral deviation equals the difference in a single global potential function, which is strictly
-    decreasing along any better-response path. This telescoping invariant ensures no cycles and guarantees
-    finite termination.
+  invariant_exploited: 'The exact-potential-game identity: the difference in each
+    agent''s cost under a unilateral deviation equals the difference in a single global
+    potential function, which is strictly decreasing along any better-response path.
+    This telescoping invariant ensures no cycles and guarantees finite termination.
 
     '
-  cost_paid: 'The resulting Nash equilibrium is generally suboptimal relative to the centralized optimum
-    (efficiency loss quantifiable but not eliminated); worst-case convergence time can be exponential
-    in N in general potential games; the construction requires the cost functions to satisfy the exact-potential
-    identity, which constrains the admissible cost structures.
+  cost_paid: 'The resulting Nash equilibrium is generally suboptimal relative to the
+    centralized optimum (efficiency loss quantifiable but not eliminated); worst-case
+    convergence time can be exponential in N in general potential games; the construction
+    requires the cost functions to satisfy the exact-potential identity, which constrains
+    the admissible cost structures.
 
     '
   preconditions:
-  - Each agent's cost function must be expressible as a function of its own action and the actions of
-    other agents through a shared contention or interference variable.
+  - Each agent's cost function must be expressible as a function of its own action
+    and the actions of other agents through a shared contention or interference variable.
   - The strategy set per agent must be finite and discrete.
-  - The beneficial-vs-costly decision boundary must be expressible as a threshold condition on a scalar
-    aggregate (e.g., received interference ≤ threshold), enabling the potential function construction.
-  - Agents must be able to observe the current actions of other agents (or the resulting aggregate) to
-    evaluate unilateral deviations.
+  - The beneficial-vs-costly decision boundary must be expressible as a threshold
+    condition on a scalar aggregate (e.g., received interference ≤ threshold), enabling
+    the potential function construction.
+  - Agents must be able to observe the current actions of other agents (or the resulting
+    aggregate) to evaluate unilateral deviations.
   failure_modes:
-  - If the cost functions do not satisfy the exact-potential identity (e.g., due to heterogeneous cost
-    structures or additional coupling constraints), the game is not an exact potential game and convergence
-    is not guaranteed.
-  - In dynamic environments where agents enter or leave during the convergence window, the finite improvement
-    property may not hold because the strategy profile and potential function change mid-process.
-  - If the shared resource capacity is insufficient for all agents (e.g., cloud compute capacity is bounded),
-    the threshold condition T_n may become infeasible, breaking the equivalence between beneficial cloud
-    use and the interference threshold.
-  - The efficiency ratio of the Nash equilibrium to the centralized optimum can be arbitrarily bad in
-    the worst case, though typically bounded in practice.
+  - If the cost functions do not satisfy the exact-potential identity (e.g., due to
+    heterogeneous cost structures or additional coupling constraints), the game is
+    not an exact potential game and convergence is not guaranteed.
+  - In dynamic environments where agents enter or leave during the convergence window,
+    the finite improvement property may not hold because the strategy profile and
+    potential function change mid-process.
+  - If the shared resource capacity is insufficient for all agents (e.g., cloud compute
+    capacity is bounded), the threshold condition T_n may become infeasible, breaking
+    the equivalence between beneficial cloud use and the interference threshold.
+  - The efficiency ratio of the Nash equilibrium to the centralized optimum can be
+    arbitrarily bad in the worst case, though typically bounded in practice.
 sources:
 - id: ARXIV-1510.00888
   title: Efficient Multi-User Computation Offloading for Mobile-Edge Cloud Computing
@@ -189,6 +210,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

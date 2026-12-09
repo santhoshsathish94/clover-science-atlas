@@ -12,118 +12,139 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: 4ddabe48f5857f91016488244a5e1e2c78d468831e57a3b77c21c8436e9afda8
-one_sentence_insight: Global fire carbon emissions are driven by interannual variability in high-fuel-load
-  forest burning, not by total burned area dominated by low-fuel savannas.
-the_trick: The authors coupled a dynamic biogeochemical model (CASA) that simulates Net Primary Production
-  and fuel accumulation in real time with satellite-derived burned area maps, then multiplied area by
-  simulated fuel load and ecosystem-specific combustion completeness to compute emissions. This three-factor
-  product (E = A × F × CC) resolved the decoupling between burned area and actual carbon released, because
-  forests with small burned area but enormous fuel loads (e.g., Equatorial Asian peat) dominated emission
-  anomalies.
-counterfactual: Without dynamic fuel-load modeling, the 1997–1998 El Niño emission spike—driven by high-carbon
-  peat combustion in Equatorial Asia rather than simple area expansion—would have been missed entirely,
-  and the bottom-up estimates would have remained inconsistent with top-down MOPITT CO observations.
+one_sentence_insight: Global fire carbon emissions are driven by interannual variability
+  in high-fuel-load forest burning, not by total burned area dominated by low-fuel
+  savannas.
+the_trick: The authors coupled a dynamic biogeochemical model (CASA) that simulates
+  Net Primary Production and fuel accumulation in real time with satellite-derived
+  burned area maps, then multiplied area by simulated fuel load and ecosystem-specific
+  combustion completeness to compute emissions. This three-factor product (E = A ×
+  F × CC) resolved the decoupling between burned area and actual carbon released,
+  because forests with small burned area but enormous fuel loads (e.g., Equatorial
+  Asian peat) dominated emission anomalies.
+counterfactual: Without dynamic fuel-load modeling, the 1997–1998 El Niño emission
+  spike—driven by high-carbon peat combustion in Equatorial Asia rather than simple
+  area expansion—would have been missed entirely, and the bottom-up estimates would
+  have remained inconsistent with top-down MOPITT CO observations.
 enabling_conditions:
-- Continuous satellite burned-area record bridged across sensor eras (ATSR/VIRS to MODIS) via regression
-  on fire counts
-- CASA biogeochemical model driven by fAPAR and meteorological reanalysis to simulate dynamic NPP and
-  fuel accumulation
-- Region-specific combustion completeness factors calibrated by fuel type (fine fuels, coarse woody debris,
-  peat)
+- Continuous satellite burned-area record bridged across sensor eras (ATSR/VIRS to
+  MODIS) via regression on fire counts
+- CASA biogeochemical model driven by fAPAR and meteorological reanalysis to simulate
+  dynamic NPP and fuel accumulation
+- Region-specific combustion completeness factors calibrated by fuel type (fine fuels,
+  coarse woody debris, peat)
 - MOPITT satellite CO retrievals available as independent top-down validation constraint
 problem_structure:
-  objects: Gridded maps of burned area (A), simulated fuel load (F, split into biomass and litter), and
-    combustion completeness (CC) per ecosystem type, combined with emission factors for CO2, CO, and CH4.
-  unknown: Spatiotemporal field of carbon emissions from biomass burning, including its interannual variability
-    and regional partitioning across biomes.
-  constraints: Burned-area record is discontinuous across sensor transitions (ATSR/VIRS to MODIS); fuel
-    loads are not directly observable and must be inferred from NPP; combustion completeness varies by
-    fuel type and ecosystem; peat fires require distinct fuel-load parameterization from surface biomass.
-  objective: Produce a physically consistent, temporally continuous global fire-emission inventory whose
-    bottom-up totals and seasonal cycles match independent top-down CO constraints from MOPITT.
-  regime: Global scale, 1997–2004, monthly to annual temporal resolution, spanning a major El Niño–Southern
-    Oscillation cycle (SOI r = -0.53 with emissions).
-  invariants: Emissions must equal the product of burned area, fuel load, and combustion completeness
-    at every grid cell; global annual totals must remain within uncertainty bounds of top-down inversion
-    estimates; seasonal cycle amplitude in the Southern Hemisphere must be reproduced.
+  objects: Gridded maps of burned area (A), simulated fuel load (F, split into biomass
+    and litter), and combustion completeness (CC) per ecosystem type, combined with
+    emission factors for CO2, CO, and CH4.
+  unknown: Spatiotemporal field of carbon emissions from biomass burning, including
+    its interannual variability and regional partitioning across biomes.
+  constraints: Burned-area record is discontinuous across sensor transitions (ATSR/VIRS
+    to MODIS); fuel loads are not directly observable and must be inferred from NPP;
+    combustion completeness varies by fuel type and ecosystem; peat fires require
+    distinct fuel-load parameterization from surface biomass.
+  objective: Produce a physically consistent, temporally continuous global fire-emission
+    inventory whose bottom-up totals and seasonal cycles match independent top-down
+    CO constraints from MOPITT.
+  regime: Global scale, 1997–2004, monthly to annual temporal resolution, spanning
+    a major El Niño–Southern Oscillation cycle (SOI r = -0.53 with emissions).
+  invariants: Emissions must equal the product of burned area, fuel load, and combustion
+    completeness at every grid cell; global annual totals must remain within uncertainty
+    bounds of top-down inversion estimates; seasonal cycle amplitude in the Southern
+    Hemisphere must be reproduced.
 failed_attempts:
 - approach: GFED version 1 with static emission factors and no dynamic fuel-load modeling
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: GFEDv1 relied on simpler methodologies that could not account for dynamic fuel accumulation
-    or the specific combustion characteristics of peat and woody biomass, leading to underestimation of
-    emission anomalies in Equatorial Asia, Central and northern South America, and boreal regions as revealed
-    by independent inversion studies.
+  why_it_failed: GFEDv1 relied on simpler methodologies that could not account for
+    dynamic fuel accumulation or the specific combustion characteristics of peat and
+    woody biomass, leading to underestimation of emission anomalies in Equatorial
+    Asia, Central and northern South America, and boreal regions as revealed by independent
+    inversion studies.
   span: s:030
 - approach: Static burned-area-only emission inventories without fuel-load coupling
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Most global burned area occurred in savannas with low fuel loads, while forests accounting
-    for less than 20% of burned area contained the high fuel loads driving emission variability; without
-    dynamic fuel-load data, burned area alone could not distinguish high-emission from low-emission regions.
+  why_it_failed: Most global burned area occurred in savannas with low fuel loads,
+    while forests accounting for less than 20% of burned area contained the high fuel
+    loads driving emission variability; without dynamic fuel-load data, burned area
+    alone could not distinguish high-emission from low-emission regions.
   span: s:013
-- approach: Direct concatenation of ATSR/VIRS and MODIS burned-area records without cross-calibration
+- approach: Direct concatenation of ATSR/VIRS and MODIS burned-area records without
+    cross-calibration
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The transition between sensor eras introduced calibration inconsistencies and temporal
-    gaps, making it impossible to construct a continuous, physically consistent time series without a
-    regression-based bridging model to extend the MODIS record backward to 1997.
+  why_it_failed: The transition between sensor eras introduced calibration inconsistencies
+    and temporal gaps, making it impossible to construct a continuous, physically
+    consistent time series without a regression-based bridging model to extend the
+    MODIS record backward to 1997.
   span: s:007
 operator_interface:
   requires:
   - A spatially explicit area-of-event observable (A) available over the target domain
-  - A dynamic latent-state model (e.g., NPP proxy) capable of estimating a spatially and temporally varying
-    intensity field (F)
-  - A domain-specific transfer function or lookup table mapping state to efficiency (CC)
+  - A dynamic latent-state model (e.g., NPP proxy) capable of estimating a spatially
+    and temporally varying intensity field (F)
+  - A domain-specific transfer function or lookup table mapping state to efficiency
+    (CC)
   produces:
-  - A spatiotemporally resolved flux estimate (E) that decouples event extent from event intensity
-  - A continuous time-series record extended across sensor discontinuities via regression bridging
+  - A spatiotemporally resolved flux estimate (E) that decouples event extent from
+    event intensity
+  - A continuous time-series record extended across sensor discontinuities via regression
+    bridging
   conflicts_with:
-  - Systems where the latent intensity field (F) is decoupled from the proxy driver (e.g., rapid land-use
-    change breaking NPP-Fuel correlation)
+  - Systems where the latent intensity field (F) is decoupled from the proxy driver
+    (e.g., rapid land-use change breaking NPP-Fuel correlation)
   - Regimes where the efficiency function (CC) is non-stationary or unknown
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a scalar flux observable into the product of a directly observed extensive
-    variable (Area), a modeled intensive variable (Load), and a domain-specific efficiency factor, reducing
-    the estimation problem to independent calibration of these three components.
+  abstract_form: 'Decompose a scalar flux observable into the product of a directly
+    observed extensive variable (Area), a modeled intensive variable (Load), and a
+    domain-specific efficiency factor, reducing the estimation problem to independent
+    calibration of these three components.
 
     '
-  before_state: 'A scalar flux estimate derived from a static or single-source proxy (e.g., fixed emission
-    factor per unit area) that fails to capture interannual variability or cross-regional heterogeneity.
+  before_state: 'A scalar flux estimate derived from a static or single-source proxy
+    (e.g., fixed emission factor per unit area) that fails to capture interannual
+    variability or cross-regional heterogeneity.
 
     '
-  obstacle: 'The "decoupling" phenomenon where the extensive variable (Area) is dominated by low-intensity
-    events, while the total flux is driven by high-intensity events in a minority of the domain, causing
-    static proxies to miss anomalies.
+  obstacle: 'The "decoupling" phenomenon where the extensive variable (Area) is dominated
+    by low-intensity events, while the total flux is driven by high-intensity events
+    in a minority of the domain, causing static proxies to miss anomalies.
 
     '
-  transformation: 'Factorization of the flux $E$ into $A \times F \times CC$, where $F$ is dynamically
-    simulated from a biophysical proxy (NPP) and $CC$ is stratified by ecosystem type, allowing the model
-    to resolve high-flux events even when $A$ is constant or low.
+  transformation: 'Factorization of the flux $E$ into $A \times F \times CC$, where
+    $F$ is dynamically simulated from a biophysical proxy (NPP) and $CC$ is stratified
+    by ecosystem type, allowing the model to resolve high-flux events even when $A$
+    is constant or low.
 
     '
-  invariant_exploited: 'The multiplicative separability of the flux into extent, intensity, and efficiency,
-    and the correlation between the biophysical proxy (NPP) and the latent intensity (Fuel Load).
+  invariant_exploited: 'The multiplicative separability of the flux into extent, intensity,
+    and efficiency, and the correlation between the biophysical proxy (NPP) and the
+    latent intensity (Fuel Load).
 
     '
-  cost_paid: 'Dependence on the accuracy of the external biophysical model (NPP) and the assumption of
-    stationarity in the NPP-Fuel relationship; computational cost of running the dynamic model.
+  cost_paid: 'Dependence on the accuracy of the external biophysical model (NPP) and
+    the assumption of stationarity in the NPP-Fuel relationship; computational cost
+    of running the dynamic model.
 
     '
   preconditions:
-  - Existence of a robust biophysical proxy (e.g., NPP) that correlates with the latent intensity variable
-    (Fuel Load)
+  - Existence of a robust biophysical proxy (e.g., NPP) that correlates with the latent
+    intensity variable (Fuel Load)
   - Availability of a spatially explicit map of the extensive variable (Burned Area)
-  - Ability to stratify the domain into distinct regimes with constant efficiency factors (CC)
+  - Ability to stratify the domain into distinct regimes with constant efficiency
+    factors (CC)
   failure_modes:
-  - Breakdown of the correlation between the proxy (NPP) and the latent variable (Fuel Load) due to rapid
-    environmental change or stress
-  - Sensor calibration drift in the extensive variable (A) record that is not corrected by the regression
-    bridge
+  - Breakdown of the correlation between the proxy (NPP) and the latent variable (Fuel
+    Load) due to rapid environmental change or stress
+  - Sensor calibration drift in the extensive variable (A) record that is not corrected
+    by the regression bridge
 sources:
 - id: W2162953324
-  title: Interannual variability in global biomass burning emissions from 1997 to 2004
+  title: Interannual variability in global biomass burning emissions from 1997 to
+    2004
   url: https://doi.org/10.5194/acp-6-3423-2006
 solves:
 - P-interannual-variability-in-global-biomass-burning-emissi
@@ -166,6 +187,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

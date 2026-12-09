@@ -12,146 +12,166 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5c36a23c8b1df19520745fe66522005c67c5f104f41c6b68a84da3bddb7a9404
-one_sentence_insight: DeepStack sidesteps the impossible task of computing a full strategy for a 10^160-decision
-  game by re-solving small depth-limited subtrees on the fly, using a neural network as learned intuition
-  beyond the horizon.
-the_trick: Instead of abstracting the entire game tree before play, DeepStack maintains only two lightweight
-  vectors—its own hand-range and the opponent's counterfactual values—and re-solves a sparse subtree of
-  roughly 10^7 decision points from scratch at every decision point, discarding the computed strategy
-  immediately after acting. A deep neural network trained on millions of randomly generated games serves
-  as a learned value function that approximates counterfactual values beyond a four-action lookahead,
-  replacing the need for a complete precomputed strategy.
-counterfactual: Without continual re-solving, the system would need to store and maintain a complete strategy
-  for the entire game tree, which is intractable at HUNL's scale and forces lossy abstraction that leaves
-  strategies exploitable by over 3,000 mbb/g—four times worse than simply folding every hand.
+one_sentence_insight: DeepStack sidesteps the impossible task of computing a full
+  strategy for a 10^160-decision game by re-solving small depth-limited subtrees on
+  the fly, using a neural network as learned intuition beyond the horizon.
+the_trick: Instead of abstracting the entire game tree before play, DeepStack maintains
+  only two lightweight vectors—its own hand-range and the opponent's counterfactual
+  values—and re-solves a sparse subtree of roughly 10^7 decision points from scratch
+  at every decision point, discarding the computed strategy immediately after acting.
+  A deep neural network trained on millions of randomly generated games serves as
+  a learned value function that approximates counterfactual values beyond a four-action
+  lookahead, replacing the need for a complete precomputed strategy.
+counterfactual: Without continual re-solving, the system would need to store and maintain
+  a complete strategy for the entire game tree, which is intractable at HUNL's scale
+  and forces lossy abstraction that leaves strategies exploitable by over 3,000 mbb/g—four
+  times worse than simply folding every hand.
 enabling_conditions:
-- Zero-sum structure of the game allows the neural network output to be post-processed so both players'
-  counterfactual values sum to zero, enforcing a hard algebraic constraint that corrects estimation error.
-- Depth-limited lookahead with a restricted action set (fold, call, 2–3 bets, all-in) keeps each re-solve
-  to roughly 10^7 decision points, completing in under five seconds on a single GPU.
-- A deep neural network value function (seven hidden layers, 500 nodes each, parametric ReLU) trained
-  on 10 million random turn games and 1 million flop games provides accurate counterfactual value estimates
-  beyond the lookahead horizon.
-- Bayes' rule updates to the player's own range after each action, combined with opponent counterfactual
-  value updates from the re-solved strategy, keep the two maintained vectors current without storing a
-  full-game strategy.
+- Zero-sum structure of the game allows the neural network output to be post-processed
+  so both players' counterfactual values sum to zero, enforcing a hard algebraic constraint
+  that corrects estimation error.
+- Depth-limited lookahead with a restricted action set (fold, call, 2–3 bets, all-in)
+  keeps each re-solve to roughly 10^7 decision points, completing in under five seconds
+  on a single GPU.
+- A deep neural network value function (seven hidden layers, 500 nodes each, parametric
+  ReLU) trained on 10 million random turn games and 1 million flop games provides
+  accurate counterfactual value estimates beyond the lookahead horizon.
+- Bayes' rule updates to the player's own range after each action, combined with opponent
+  counterfactual value updates from the re-solved strategy, keep the two maintained
+  vectors current without storing a full-game strategy.
 problem_structure:
-  objects: A two-player extensive-form game tree with approximately 10^160 decision points, where each
-    node carries a public state (pot size, community cards, betting history) and each player holds a private
-    hand drawn from a probability distribution (range). The strategy at each node is a probability distribution
-    over available actions conditioned on the player's private information.
-  unknown: A strategy profile—one action distribution per decision point per player—that is unexploitable
-    (or near-unexploitable) against any opponent strategy, meaning no opponent can profit by more than
-    a negligible margin by deviating.
-  constraints: 'Imperfect information: each player observes only their private cards and the public state,
-    not the opponent''s hand. Zero-sum payoff structure: one player''s gain equals the other''s loss.
-    The strategy must be computed in real time (under five seconds per decision) at human-play speeds.'
-  objective: Minimize exploitability—the maximum expected profit an optimal opponent can extract—while
-    respecting real-time computation constraints and imperfect-information observability.
-  regime: Extremely large combinatorial game (10^160 decision points) with imperfect information, where
-    exact solution is intractable and abstraction-based approximation introduces exploitable gaps exceeding
-    3,000 mbb/g.
-  invariants: 'Zero-sum constraint: the sum of both players'' counterfactual values at any terminal node
-    equals zero. Range consistency: a player''s range must always reflect the Bayesian update of which
-    hands remain possible given observed actions and public cards.'
+  objects: A two-player extensive-form game tree with approximately 10^160 decision
+    points, where each node carries a public state (pot size, community cards, betting
+    history) and each player holds a private hand drawn from a probability distribution
+    (range). The strategy at each node is a probability distribution over available
+    actions conditioned on the player's private information.
+  unknown: A strategy profile—one action distribution per decision point per player—that
+    is unexploitable (or near-unexploitable) against any opponent strategy, meaning
+    no opponent can profit by more than a negligible margin by deviating.
+  constraints: 'Imperfect information: each player observes only their private cards
+    and the public state, not the opponent''s hand. Zero-sum payoff structure: one
+    player''s gain equals the other''s loss. The strategy must be computed in real
+    time (under five seconds per decision) at human-play speeds.'
+  objective: Minimize exploitability—the maximum expected profit an optimal opponent
+    can extract—while respecting real-time computation constraints and imperfect-information
+    observability.
+  regime: Extremely large combinatorial game (10^160 decision points) with imperfect
+    information, where exact solution is intractable and abstraction-based approximation
+    introduces exploitable gaps exceeding 3,000 mbb/g.
+  invariants: 'Zero-sum constraint: the sum of both players'' counterfactual values
+    at any terminal node equals zero. Range consistency: a player''s range must always
+    reflect the Bayesian update of which hands remain possible given observed actions
+    and public cards.'
 failed_attempts:
 - approach: Counterfactual regret minimization (CFR) with game abstraction
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: CFR-based programs must compute and store a complete strategy for the entire game tree
-    before any play begins, but HUNL's 10^160 decision points are too large to solve directly, forcing
-    abstraction down to roughly 10^14 situations by grouping similar hands and actions into buckets, which
-    loses critical information and produces strategies exploitable by over 3,000 mbb/g.
+  why_it_failed: CFR-based programs must compute and store a complete strategy for
+    the entire game tree before any play begins, but HUNL's 10^160 decision points
+    are too large to solve directly, forcing abstraction down to roughly 10^14 situations
+    by grouping similar hands and actions into buckets, which loses critical information
+    and produces strategies exploitable by over 3,000 mbb/g.
   span: s:007
-- approach: Pre-play abstraction-based strategy computation (Claudico and similar competition programs)
+- approach: Pre-play abstraction-based strategy computation (Claudico and similar
+    competition programs)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Abstraction-based programs compress the game into a manageable but lossy representation
-    before play, and the resulting strategies are massively exploitable—Claudico lost to professional
-    players by 91 mbb/g in 2015, described as a huge margin of victory, because the abstraction cannot
-    capture the fine-grained hand-strength distinctions that expert players exploit.
+  why_it_failed: Abstraction-based programs compress the game into a manageable but
+    lossy representation before play, and the resulting strategies are massively exploitable—Claudico
+    lost to professional players by 91 mbb/g in 2015, described as a huge margin of
+    victory, because the abstraction cannot capture the fine-grained hand-strength
+    distinctions that expert players exploit.
   span: s:007
 operator_interface:
   requires:
-  - A two-player zero-sum extensive-form game with imperfect information and a tractable depth-limited
-    subtree at each decision point
-  - A learned value function approximating counterfactual values beyond the lookahead horizon with bounded
-    error ε
-  - A restricted action set at each decision node that keeps the re-solved subtree small enough for real-time
-    computation
-  - Maintained belief-state vectors (own range and opponent counterfactual values) updated via Bayes rule
-    after each action
+  - A two-player zero-sum extensive-form game with imperfect information and a tractable
+    depth-limited subtree at each decision point
+  - A learned value function approximating counterfactual values beyond the lookahead
+    horizon with bounded error ε
+  - A restricted action set at each decision node that keeps the re-solved subtree
+    small enough for real-time computation
+  - Maintained belief-state vectors (own range and opponent counterfactual values)
+    updated via Bayes rule after each action
   produces:
-  - A near-optimal local strategy at each decision point with exploitability bounded by k₁ε + k₂/√T, without
-    ever storing a full-game strategy
-  - A zero-sum-consistent value estimate at the lookahead boundary enforced by algebraic post-processing
-    of the learned value function
+  - A near-optimal local strategy at each decision point with exploitability bounded
+    by k₁ε + k₂/√T, without ever storing a full-game strategy
+  - A zero-sum-consistent value estimate at the lookahead boundary enforced by algebraic
+    post-processing of the learned value function
   conflicts_with:
-  - Games where the restricted lookahead action set omits strategically critical actions, voiding the
-    soundness guarantee
-  - Domains where no compact belief-state representation exists for the hidden information, making the
-    two-vector maintenance infeasible
-  - Multi-player settings where pairwise zero-sum post-processing of value estimates does not generalize
+  - Games where the restricted lookahead action set omits strategically critical actions,
+    voiding the soundness guarantee
+  - Domains where no compact belief-state representation exists for the hidden information,
+    making the two-vector maintenance infeasible
+  - Multi-player settings where pairwise zero-sum post-processing of value estimates
+    does not generalize
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Replace the intractable task of computing a complete strategy over an enormous decision
-    space with a recursive decomposition that re-solves only a small, depth-limited subtree at each decision
-    point, using a learned amortized value function to approximate the contribution of the unexplored
-    remainder beyond the horizon.
+  abstract_form: 'Replace the intractable task of computing a complete strategy over
+    an enormous decision space with a recursive decomposition that re-solves only
+    a small, depth-limited subtree at each decision point, using a learned amortized
+    value function to approximate the contribution of the unexplored remainder beyond
+    the horizon.
 
     '
-  before_state: 'A two-player zero-sum extensive-form game with imperfect information whose full decision
-    tree contains an astronomically large number of nodes, making it impossible to compute, store, or
-    maintain a complete strategy for the entire game prior to or during play.
+  before_state: 'A two-player zero-sum extensive-form game with imperfect information
+    whose full decision tree contains an astronomically large number of nodes, making
+    it impossible to compute, store, or maintain a complete strategy for the entire
+    game prior to or during play.
 
     '
-  obstacle: 'The full strategy space is too large to enumerate or store; any attempt to compress the game
-    into a tractable representation before play (abstraction) introduces information loss that renders
-    the resulting strategy exploitable by a margin exceeding trivial baselines.
+  obstacle: 'The full strategy space is too large to enumerate or store; any attempt
+    to compress the game into a tractable representation before play (abstraction)
+    introduces information loss that renders the resulting strategy exploitable by
+    a margin exceeding trivial baselines.
 
     '
-  transformation: 'At each decision point, (1) maintain a compact belief-state representation (own probability
-    distribution over hidden states and opponent counterfactual value bounds), (2) re-solve a depth-limited
-    subtree from scratch using these vectors as boundary conditions, (3) invoke a learned neural value
-    function to approximate counterfactual values at the lookahead frontier, (4) enforce a zero-sum algebraic
-    constraint on the value function output, (5) execute the computed action, update the belief-state
-    vectors via Bayes rule, and discard the strategy immediately.
+  transformation: 'At each decision point, (1) maintain a compact belief-state representation
+    (own probability distribution over hidden states and opponent counterfactual value
+    bounds), (2) re-solve a depth-limited subtree from scratch using these vectors
+    as boundary conditions, (3) invoke a learned neural value function to approximate
+    counterfactual values at the lookahead frontier, (4) enforce a zero-sum algebraic
+    constraint on the value function output, (5) execute the computed action, update
+    the belief-state vectors via Bayes rule, and discard the strategy immediately.
 
     '
-  invariant_exploited: 'Zero-sum structure of the game: the sum of both players'' counterfactual values
-    must equal zero, enabling an algebraic correction (subtract half the weighted-sum residual from each
-    player''s estimate) that enforces this constraint on noisy learned outputs, preserving the theoretical
-    exploitability bound.
+  invariant_exploited: 'Zero-sum structure of the game: the sum of both players''
+    counterfactual values must equal zero, enabling an algebraic correction (subtract
+    half the weighted-sum residual from each player''s estimate) that enforces this
+    constraint on noisy learned outputs, preserving the theoretical exploitability
+    bound.
 
     '
-  cost_paid: '(1) Approximation error ε from the learned value function at the lookahead boundary, contributing
-    k₁ε to the exploitability bound; (2) finite CFR iterations T per re-solve, contributing k₂/√T; (3)
-    restriction of the lookahead action set to a small subset, which voids the soundness guarantee of
-    the theoretical bound; (4) repeated re-solving at every decision point, requiring sub-five-second
-    computation per node on dedicated hardware.
+  cost_paid: '(1) Approximation error ε from the learned value function at the lookahead
+    boundary, contributing k₁ε to the exploitability bound; (2) finite CFR iterations
+    T per re-solve, contributing k₂/√T; (3) restriction of the lookahead action set
+    to a small subset, which voids the soundness guarantee of the theoretical bound;
+    (4) repeated re-solving at every decision point, requiring sub-five-second computation
+    per node on dedicated hardware.
 
     '
   preconditions:
-  - The game is two-player zero-sum with imperfect information, enabling pairwise zero-sum post-processing
-    of value estimates
-  - A compact belief-state representation exists (probability distributions over hidden states) that can
-    be updated incrementally via Bayes rule
-  - A depth-limited subtree at each decision point is small enough to re-solve in real time (approximately
-    10⁷ nodes)
-  - A learned value function can be trained on randomly generated games to approximate counterfactual
-    values beyond the lookahead horizon with bounded error
-  - The restricted lookahead action set captures the strategically dominant actions at each decision point
+  - The game is two-player zero-sum with imperfect information, enabling pairwise
+    zero-sum post-processing of value estimates
+  - A compact belief-state representation exists (probability distributions over hidden
+    states) that can be updated incrementally via Bayes rule
+  - A depth-limited subtree at each decision point is small enough to re-solve in
+    real time (approximately 10⁷ nodes)
+  - A learned value function can be trained on randomly generated games to approximate
+    counterfactual values beyond the lookahead horizon with bounded error
+  - The restricted lookahead action set captures the strategically dominant actions
+    at each decision point
   failure_modes:
-  - If the learned value function error ε is large, the exploitability bound k₁ε + k₂/√T becomes dominated
-    by the approximation term, yielding a weak strategy
-  - If the restricted action set omits critical strategic actions, the computed local strategy is suboptimal
-    and the theoretical soundness guarantee is voided
-  - If the belief-state vectors are not updated correctly (e.g., due to incorrect Bayes updating or stale
-    opponent counterfactual values), the re-solved subtree is conditioned on wrong boundary information
-  - The approach does not generalize to multi-player games where zero-sum post-processing of pairwise
-    value estimates is undefined
-  - Real-time constraints limit the depth of lookahead, potentially missing long-horizon strategic considerations
-    that a full-game strategy would capture
+  - If the learned value function error ε is large, the exploitability bound k₁ε +
+    k₂/√T becomes dominated by the approximation term, yielding a weak strategy
+  - If the restricted action set omits critical strategic actions, the computed local
+    strategy is suboptimal and the theoretical soundness guarantee is voided
+  - If the belief-state vectors are not updated correctly (e.g., due to incorrect
+    Bayes updating or stale opponent counterfactual values), the re-solved subtree
+    is conditioned on wrong boundary information
+  - The approach does not generalize to multi-player games where zero-sum post-processing
+    of pairwise value estimates is undefined
+  - Real-time constraints limit the depth of lookahead, potentially missing long-horizon
+    strategic considerations that a full-game strategy would capture
 sources:
 - id: ARXIV-1701.01724
   title: 'DeepStack: Expert-level artificial intelligence in heads-up no-limit poker'
@@ -198,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

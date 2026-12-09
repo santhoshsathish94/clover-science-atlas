@@ -12,72 +12,88 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 0f279f5ae4ce8478f8e802f78b7a1de846e3cde3db3e8ccaeb9d2bdf276a3bc6
-one_sentence_insight: Random points in any unit-volume convex body in d dimensions produce Θ(n^d) expected
-  k-holes, matching the known upper bound and resolving the growth rate for all k ≥ d+1.
-the_trick: Embed a large (d−1)-dimensional ellipsoid S'' inside K, pick d anchor points on it with small
-  ε-neighborhoods, and show that with positive probability n random points land one in each neighborhood.
-  Then enlarge to a d-dimensional ellipsoid G of volume 1/(n−d) containing k−d disjoint spherical caps,
-  each guaranteed to capture a random point, completing a full k-hole with probability proportional to
-  n^d.
-counterfactual: Without the geometric embedding strategy, direct inclusion-exclusion or probabilistic
-  independence arguments fail because events of different k-tuples forming holes are strongly dependent,
-  leaving only the O(n^d) upper bound with no matching lower bound.
+one_sentence_insight: Random points in any unit-volume convex body in d dimensions
+  produce Θ(n^d) expected k-holes, matching the known upper bound and resolving the
+  growth rate for all k ≥ d+1.
+the_trick: Embed a large (d−1)-dimensional ellipsoid S'' inside K, pick d anchor points
+  on it with small ε-neighborhoods, and show that with positive probability n random
+  points land one in each neighborhood. Then enlarge to a d-dimensional ellipsoid
+  G of volume 1/(n−d) containing k−d disjoint spherical caps, each guaranteed to capture
+  a random point, completing a full k-hole with probability proportional to n^d.
+counterfactual: Without the geometric embedding strategy, direct inclusion-exclusion
+  or probabilistic independence arguments fail because events of different k-tuples
+  forming holes are strongly dependent, leaving only the O(n^d) upper bound with no
+  matching lower bound.
 enabling_conditions:
-- Existence of a sufficiently large (d−1)-dimensional ellipsoid inside any unit-volume convex body K
-- Ability to place k−d pairwise disjoint spherical caps inside a d-dimensional ellipsoid G of controlled
-  volume 1/(n−d)
-- Lemma 1 providing a concrete lower bound on spherical cap volume in any dimension d
+- Existence of a sufficiently large (d−1)-dimensional ellipsoid inside any unit-volume
+  convex body K
+- Ability to place k−d pairwise disjoint spherical caps inside a d-dimensional ellipsoid
+  G of controlled volume 1/(n−d)
+- Lemma 1 providing a concrete lower bound on spherical cap volume in any dimension
+  d
 - Convex position of anchor points guaranteed by their placement on a (d−1)-ellipsoid
 problem_structure:
-  objects: Finite point sets S of n i.i.d. uniform random points drawn from a unit-volume convex body
-    K ⊆ ℝ^d; subsets of k points in convex position whose convex hull is empty of other points of S (k-holes).
-  unknown: The asymptotic leading constant and growth rate of EH^K_{d,k}(n), the expected number of k-holes,
-    as n → ∞ for fixed d ≥ 2 and k ≥ d+1.
-  constraints: Points must be in general position; k-holes require exact convex position with no interior
-    points; K is an arbitrary unit-volume convex body; d and k are fixed while n grows.
-  objective: Establish tight Θ(n^d) bounds on EH^K_{d,k}(n), determine exact leading constants where possible,
-    and prove whether constants depend on K.
-  regime: Large-n asymptotic regime with fixed dimension d ≥ 2 and fixed hole size k ≥ d+1; planar case
-    (d=2) admits stronger results for all k ≥ 3.
-  invariants: The growth exponent d of EH^K_{d,k}(n) is universal across all unit-volume convex bodies;
-    in the plane (d=2) the leading constant is independent of K for all k ≥ 3.
+  objects: Finite point sets S of n i.i.d. uniform random points drawn from a unit-volume
+    convex body K ⊆ ℝ^d; subsets of k points in convex position whose convex hull
+    is empty of other points of S (k-holes).
+  unknown: The asymptotic leading constant and growth rate of EH^K_{d,k}(n), the expected
+    number of k-holes, as n → ∞ for fixed d ≥ 2 and k ≥ d+1.
+  constraints: Points must be in general position; k-holes require exact convex position
+    with no interior points; K is an arbitrary unit-volume convex body; d and k are
+    fixed while n grows.
+  objective: Establish tight Θ(n^d) bounds on EH^K_{d,k}(n), determine exact leading
+    constants where possible, and prove whether constants depend on K.
+  regime: Large-n asymptotic regime with fixed dimension d ≥ 2 and fixed hole size
+    k ≥ d+1; planar case (d=2) admits stronger results for all k ≥ 3.
+  invariants: The growth exponent d of EH^K_{d,k}(n) is universal across all unit-volume
+    convex bodies; in the plane (d=2) the leading constant is independent of K for
+    all k ≥ 3.
 failed_attempts:
-- approach: Direct inclusion-exclusion or probabilistic independence counting of k-hole events
+- approach: Direct inclusion-exclusion or probabilistic independence counting of k-hole
+    events
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The events of different k-tuples forming holes are strongly dependent, making inclusion-exclusion
-    or independence-based counting intractable for establishing a matching lower bound.
+  why_it_failed: The events of different k-tuples forming holes are strongly dependent,
+    making inclusion-exclusion or independence-based counting intractable for establishing
+    a matching lower bound.
   span: s:012
 - approach: Reitzner–Temesvari lower bound for empty simplices (k = d+1)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Their lower bound of 2/d! for the leading constant of empty simplices was not tight and
-    did not extend to general k > d+1, leaving a gap between the known upper and lower bounds.
+  why_it_failed: Their lower bound of 2/d! for the leading constant of empty simplices
+    was not tight and did not extend to general k > d+1, leaving a gap between the
+    known upper and lower bounds.
   span: s:011
 - approach: Fabila-Monroy, Huemer, Mitsche planar 4-hole upper bound
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Their bound EH^K_{2,4}(n) ≤ 18πD²n² + o(n²) gave a leading constant far from the exact
-    value 10 − 2π²/3 ≈ 3.42, and the method did not generalize to higher dimensions or larger k.
+  why_it_failed: Their bound EH^K_{2,4}(n) ≤ 18πD²n² + o(n²) gave a leading constant
+    far from the exact value 10 − 2π²/3 ≈ 3.42, and the method did not generalize
+    to higher dimensions or larger k.
   span: s:029
 operator_interface:
   requires:
   - A convex body of known finite volume in a fixed ambient dimension
-  - A target configuration type (k points in convex position, empty hull) with known local geometric realizability
-  - Ability to embed a lower-dimensional ellipsoid inside the domain with controlled volume
+  - A target configuration type (k points in convex position, empty hull) with known
+    local geometric realizability
+  - Ability to embed a lower-dimensional ellipsoid inside the domain with controlled
+    volume
   produces:
-  - A Theta(n^d) lower bound on the expected count of target configurations, matching the known polynomial
-    upper bound
-  - Exact leading constants for specific (d, k) pairs where Sylvester-type probabilities are known
+  - A Theta(n^d) lower bound on the expected count of target configurations, matching
+    the known polynomial upper bound
+  - Exact leading constants for specific (d, k) pairs where Sylvester-type probabilities
+    are known
   - Shape-independence of the leading constant in dimension 2 for all k >= 3
   conflicts_with:
-  - Configurations whose count grows faster than polynomially in n (the volume-scaling argument caps at
-    O(n^d))
+  - Configurations whose count grows faster than polynomially in n (the volume-scaling
+    argument caps at O(n^d))
   - Non-convex or disconnected domains where ellipsoid embedding fails
-  - Regimes where k grows with n (the fixed-k assumption underpins the cap-packing step)
+  - Regimes where k grows with n (the fixed-k assumption underpins the cap-packing
+    step)
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Embed a lower-dimensional structured subset inside a convex domain, select
+  abstract_form: 'Embed a lower-dimensional structured subset inside a convex domain,
+    select
 
     anchor neighborhoods to guarantee a positive-probability event, then pack
 
@@ -86,7 +102,8 @@ operator_card:
     configuration, yielding a matching lower bound on expected count.
 
     '
-  before_state: 'A convex domain of unit volume in R^d with n i.i.d. uniform points; a known
+  before_state: 'A convex domain of unit volume in R^d with n i.i.d. uniform points;
+    a known
 
     polynomial upper bound O(n^d) on the expected number of target
 
@@ -104,7 +121,8 @@ operator_card:
     emptiness become increasingly entangled as k grows beyond d+1.
 
     '
-  transformation: '(1) Embed a large (d-1)-dimensional ellipsoid S'''' inside the convex body K.
+  transformation: '(1) Embed a large (d-1)-dimensional ellipsoid S'''' inside the
+    convex body K.
 
     (2) Select d anchor points on S'''' and define epsilon-neighborhoods around
 
@@ -123,7 +141,8 @@ operator_card:
     configuration with probability Omega(n^{-d}), giving E[count] = Omega(n^d).
 
     '
-  invariant_exploited: 'Affine-invariance of convex position and the multiplicative structure of
+  invariant_exploited: 'Affine-invariance of convex position and the multiplicative
+    structure of
 
     volume ratios under uniform sampling: the probability that a random point
 
@@ -134,7 +153,8 @@ operator_card:
     into probabilistic independence.
 
     '
-  cost_paid: 'The constants C(d,k) obtained are not optimized; the argument requires the
+  cost_paid: 'The constants C(d,k) obtained are not optimized; the argument requires
+    the
 
     convex body to admit a sufficiently large inscribed (d-1)-ellipsoid (always
 
@@ -146,19 +166,24 @@ operator_card:
 
     '
   preconditions:
-  - The domain is a convex body of unit volume in R^d (ensures ellipsoid embedding and uniform sampling)
-  - The target configuration is realizable as k points in convex position with empty hull (geometric feasibility)
-  - k is fixed and independent of n (the cap-packing argument scales as n^d only for fixed k)
-  - d >= 2 and k >= d+1 (the construction requires at least d anchor dimensions and at least one cap)
+  - The domain is a convex body of unit volume in R^d (ensures ellipsoid embedding
+    and uniform sampling)
+  - The target configuration is realizable as k points in convex position with empty
+    hull (geometric feasibility)
+  - k is fixed and independent of n (the cap-packing argument scales as n^d only for
+    fixed k)
+  - d >= 2 and k >= d+1 (the construction requires at least d anchor dimensions and
+    at least one cap)
   failure_modes:
-  - If k grows with n, the volume 1/(n-d) of the enlargement ellipsoid G shrinks, making disjoint cap
-    packing infeasible
-  - If the domain is non-convex or has very thin geometry, the inscribed (d-1)-ellipsoid may be too small
-    to support the anchor construction
-  - The method yields only a lower bound; it cannot certify tightness of the upper bound or determine
-    exact leading constants without additional Sylvester-type probability computations
-  - For d >= 3 and k = d+1, the leading constant depends on the shape of K, so the method cannot produce
-    a universal constant without knowing p_{d-1}
+  - If k grows with n, the volume 1/(n-d) of the enlargement ellipsoid G shrinks,
+    making disjoint cap packing infeasible
+  - If the domain is non-convex or has very thin geometry, the inscribed (d-1)-ellipsoid
+    may be too small to support the anchor construction
+  - The method yields only a lower bound; it cannot certify tightness of the upper
+    bound or determine exact leading constants without additional Sylvester-type probability
+    computations
+  - For d >= 3 and k = d+1, the leading constant depends on the shape of K, so the
+    method cannot produce a universal constant without knowing p_{d-1}
 sources:
 - id: ARXIV-2111.12533
   title: Tight bounds on the expected number of holes in random point sets
@@ -207,6 +232,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

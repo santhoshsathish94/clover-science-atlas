@@ -12,137 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: c13c5f5f432bc816ff90ef22ebfbd5e327f958e841ef7704fd7a1ead471e1df9
-one_sentence_insight: Bistable switching in BPDN-DT molecular junctions is driven by a bias-voltage-induced
-  double-axis rotation of the bipyridine unit's intrinsic dipole, not by polaron formation.
-the_trick: The authors identify a specific family of consecutive two-axis π-rotation paths parameterized
-  by a junction geometry angle Φ ≈ 70°, where the rotational energy barrier (~100 meV) is high enough
-  to prevent thermal switching but low enough to be overcome by 1–4 V bias pulses. The molecule's intrinsic
-  dipole moment (~3.0 Debye from NO₂ groups) couples to the applied electric field, exerting a torque
-  that toggles the molecule between a ground-state "off" and a metastable "on" configuration.
-counterfactual: Without the double-axis rotation constraint, single-axis rotations (e.g., about the S–S
-  or C–C axis) produce barriers of ~200 meV, which are too high for practical switching voltages, ruling
-  out those paths entirely. Without the intrinsic dipole (as in the symmetric BP-DT molecule), no torque
-  exists to drive reorientation and hysteresis vanishes.
+one_sentence_insight: Bistable switching in BPDN-DT molecular junctions is driven
+  by a bias-voltage-induced double-axis rotation of the bipyridine unit's intrinsic
+  dipole, not by polaron formation.
+the_trick: The authors identify a specific family of consecutive two-axis π-rotation
+  paths parameterized by a junction geometry angle Φ ≈ 70°, where the rotational energy
+  barrier (~100 meV) is high enough to prevent thermal switching but low enough to
+  be overcome by 1–4 V bias pulses. The molecule's intrinsic dipole moment (~3.0 Debye
+  from NO₂ groups) couples to the applied electric field, exerting a torque that toggles
+  the molecule between a ground-state "off" and a metastable "on" configuration.
+counterfactual: Without the double-axis rotation constraint, single-axis rotations
+  (e.g., about the S–S or C–C axis) produce barriers of ~200 meV, which are too high
+  for practical switching voltages, ruling out those paths entirely. Without the intrinsic
+  dipole (as in the symmetric BP-DT molecule), no torque exists to drive reorientation
+  and hysteresis vanishes.
 enabling_conditions:
-- The BPDN functional unit carries a nonzero intrinsic dipole moment (~3.0 Debye) from NO₂ groups, breaking
-  inversion symmetry.
-- A specific double-axis rotation path with junction geometry angle Φ ≈ 70° yields a barrier (~100 meV)
-  that is simultaneously above kT (thermal stability) and below the bias-driven dipole energy scale.
-- Image-charge screening at the metal electrodes suppresses polaron formation, leaving conformational
-  reorientation as the sole bistable degree of freedom.
-- The molecular bridge is freely suspended (vacuum or dry electrodes), not immersed in a high-dielectric
-  electrochemical environment.
+- The BPDN functional unit carries a nonzero intrinsic dipole moment (~3.0 Debye)
+  from NO₂ groups, breaking inversion symmetry.
+- A specific double-axis rotation path with junction geometry angle Φ ≈ 70° yields
+  a barrier (~100 meV) that is simultaneously above kT (thermal stability) and below
+  the bias-driven dipole energy scale.
+- Image-charge screening at the metal electrodes suppresses polaron formation, leaving
+  conformational reorientation as the sole bistable degree of freedom.
+- The molecular bridge is freely suspended (vacuum or dry electrodes), not immersed
+  in a high-dielectric electrochemical environment.
 problem_structure:
-  objects: A single BPDN-DT molecule bridging two gold electrodes, characterized by its nuclear coordinates
-    (rotation angles θ and Φ), intrinsic dipole moment p₀, electronic structure (HOMO/LUMO levels), and
-    coupling to an applied bias voltage V_bias.
-  unknown: The specific molecular degree of freedom (conformational rotation path) responsible for the
-    observed bistable current-voltage hysteresis, and the bias voltage threshold required to switch between
-    states.
-  constraints: The molecule must remain charge-neutral in vacuum (image-charge screening rules out polaron
-    formation). The rotational barrier must exceed room-temperature kT (~25 meV) to prevent spontaneous
-    thermal switching, yet remain surmountable by 1–4 V bias. The junction geometry angle Φ is poorly
-    constrained by experiment and varies between measurements.
-  objective: Identify the physical mechanism (molecular rotation path) that produces two distinct, stable
-    IV curve branches with a reproducible switching voltage, and compute transport properties for each
-    state to match experimental hysteresis.
-  regime: Room-temperature, two-terminal molecular break-junction experiments in vacuum or dry electrodes;
-    low-bias to moderate-bias transport (0–4 V); single-molecule limit with coherent tunneling.
-  invariants: The molecular identity (BPDN-DT) and electrode material (Au) are fixed. The intrinsic dipole
-    magnitude p₀ ≈ 3.0 Debye is a molecular constant. The total charge on the molecule remains zero (no
-    net charging). The two stable states (θ = 0 and θ ≈ π) are topologically distinct and cannot interconvert
-    without overcoming the rotational barrier.
+  objects: A single BPDN-DT molecule bridging two gold electrodes, characterized by
+    its nuclear coordinates (rotation angles θ and Φ), intrinsic dipole moment p₀,
+    electronic structure (HOMO/LUMO levels), and coupling to an applied bias voltage
+    V_bias.
+  unknown: The specific molecular degree of freedom (conformational rotation path)
+    responsible for the observed bistable current-voltage hysteresis, and the bias
+    voltage threshold required to switch between states.
+  constraints: The molecule must remain charge-neutral in vacuum (image-charge screening
+    rules out polaron formation). The rotational barrier must exceed room-temperature
+    kT (~25 meV) to prevent spontaneous thermal switching, yet remain surmountable
+    by 1–4 V bias. The junction geometry angle Φ is poorly constrained by experiment
+    and varies between measurements.
+  objective: Identify the physical mechanism (molecular rotation path) that produces
+    two distinct, stable IV curve branches with a reproducible switching voltage,
+    and compute transport properties for each state to match experimental hysteresis.
+  regime: Room-temperature, two-terminal molecular break-junction experiments in vacuum
+    or dry electrodes; low-bias to moderate-bias transport (0–4 V); single-molecule
+    limit with coherent tunneling.
+  invariants: The molecular identity (BPDN-DT) and electrode material (Au) are fixed.
+    The intrinsic dipole magnitude p₀ ≈ 3.0 Debye is a molecular constant. The total
+    charge on the molecule remains zero (no net charging). The two stable states (θ
+    = 0 and θ ≈ π) are topologically distinct and cannot interconvert without overcoming
+    the rotational barrier.
 failed_attempts:
 - approach: Electrochemical oxidation-state change (He et al.)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: This mechanism requires an electrochemical environment with ion transport, but the experiments
-    are performed in vacuum or between dry electrodes where no such environment exists, making the oxidation-state
-    hypothesis inapplicable.
+  why_it_failed: This mechanism requires an electrochemical environment with ion transport,
+    but the experiments are performed in vacuum or between dry electrodes where no
+    such environment exists, making the oxidation-state hypothesis inapplicable.
   span: s:011
 - approach: Polaron formation (Galperin et al.)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: DFT calculations with Au₁₄ clusters show that after image-charge screening the charged
-    molecule's LUMO sits at ≈ −7.2 eV, far below the Fermi level, and structural relaxation cannot stabilize
-    the ion, so polaron formation is excluded in vacuum or dry-electrode break junctions.
+  why_it_failed: DFT calculations with Au₁₄ clusters show that after image-charge
+    screening the charged molecule's LUMO sits at ≈ −7.2 eV, far below the Fermi level,
+    and structural relaxation cannot stabilize the ion, so polaron formation is excluded
+    in vacuum or dry-electrode break junctions.
   span: s:011
 - approach: Bias-driven contact modification (Keane et al.)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: This hypothesis attributes switching to changes at the electrode-molecule contacts, but
-    provides no specific molecular degree of freedom or predictive mechanism; the authors instead identify
-    a concrete intramolecular rotation path that quantitatively reproduces the observed hysteresis.
+  why_it_failed: This hypothesis attributes switching to changes at the electrode-molecule
+    contacts, but provides no specific molecular degree of freedom or predictive mechanism;
+    the authors instead identify a concrete intramolecular rotation path that quantitatively
+    reproduces the observed hysteresis.
   span: s:011
 operator_interface:
   requires:
-  - A bistable system with an intrinsic asymmetric charge distribution (nonzero permanent dipole or equivalent
-    symmetry-breaking moment)
-  - An external control field whose magnitude can be tuned to exert torque on the intrinsic moment
-  - A conformational energy landscape with at least one metastable state separated by a barrier exceeding
-    thermal energy but below field-driven energy input
-  - A geometric parameterization of accessible rotation or reorientation paths between stable states
+  - A bistable system with an intrinsic asymmetric charge distribution (nonzero permanent
+    dipole or equivalent symmetry-breaking moment)
+  - An external control field whose magnitude can be tuned to exert torque on the
+    intrinsic moment
+  - A conformational energy landscape with at least one metastable state separated
+    by a barrier exceeding thermal energy but below field-driven energy input
+  - A geometric parameterization of accessible rotation or reorientation paths between
+    stable states
   produces:
-  - Two or more distinguishable output states (e.g., distinct transport signatures) selectable by control-field
-    polarity or amplitude
-  - A predicted switching voltage or field threshold derived from the ratio of rotational barrier to field-coupled
-    energy gain
-  - A design rule for tuning switching thresholds via modification of the intrinsic moment magnitude or
-    junction geometry angle
+  - Two or more distinguishable output states (e.g., distinct transport signatures)
+    selectable by control-field polarity or amplitude
+  - A predicted switching voltage or field threshold derived from the ratio of rotational
+    barrier to field-coupled energy gain
+  - A design rule for tuning switching thresholds via modification of the intrinsic
+    moment magnitude or junction geometry angle
   conflicts_with:
-  - Systems where the intrinsic moment vanishes by symmetry (no torque available for switching)
-  - Environments with strong dielectric screening that suppress the external field at the active site
-  - Geometries where all accessible rotation paths have barriers far exceeding the field-coupled energy
-    gain
+  - Systems where the intrinsic moment vanishes by symmetry (no torque available for
+    switching)
+  - Environments with strong dielectric screening that suppress the external field
+    at the active site
+  - Geometries where all accessible rotation paths have barriers far exceeding the
+    field-coupled energy gain
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'An external field exerts torque on an intrinsic asymmetric moment, driving a system
-    through a searched low-barrier multi-parameter reorientation path between two metastable energy minima
-    whose relative stability is toggled by field polarity.
+  abstract_form: 'An external field exerts torque on an intrinsic asymmetric moment,
+    driving a system through a searched low-barrier multi-parameter reorientation
+    path between two metastable energy minima whose relative stability is toggled
+    by field polarity.
 
     '
-  before_state: 'A bistable system possessing a single metastable ground-state configuration, with an
-    intrinsic symmetry-breaking moment (e.g., dipole) that couples linearly to an externally tunable field,
-    and a conformational energy landscape with multiple candidate reorientation paths of varying barrier
-    heights.
+  before_state: 'A bistable system possessing a single metastable ground-state configuration,
+    with an intrinsic symmetry-breaking moment (e.g., dipole) that couples linearly
+    to an externally tunable field, and a conformational energy landscape with multiple
+    candidate reorientation paths of varying barrier heights.
 
     '
-  obstacle: 'The most intuitive reorientation paths (single-axis rotations) have barriers too high for
-    the available field strength, while competing explanations (e.g., charging or contact modification)
-    are ruled out by screening arguments, leaving no viable switching mechanism identified.
+  obstacle: 'The most intuitive reorientation paths (single-axis rotations) have barriers
+    too high for the available field strength, while competing explanations (e.g.,
+    charging or contact modification) are ruled out by screening arguments, leaving
+    no viable switching mechanism identified.
 
     '
-  transformation: 'Systematically enumerate consecutive multi-axis rotation paths parameterized by a geometric
-    angle; compute the energy barrier along each path; select the path family whose barrier is simultaneously
-    above thermal energy (ensuring state stability) and below the field-coupled energy gain at practical
-    field amplitudes (enabling switching).
+  transformation: 'Systematically enumerate consecutive multi-axis rotation paths
+    parameterized by a geometric angle; compute the energy barrier along each path;
+    select the path family whose barrier is simultaneously above thermal energy (ensuring
+    state stability) and below the field-coupled energy gain at practical field amplitudes
+    (enabling switching).
 
     '
-  invariant_exploited: 'The intrinsic moment magnitude is a structural invariant of the system; the barrier
-    height varies continuously with the geometric path parameter, creating a tunable window where barrier
-    ≈ field-coupled energy at a specific geometric angle.
+  invariant_exploited: 'The intrinsic moment magnitude is a structural invariant of
+    the system; the barrier height varies continuously with the geometric path parameter,
+    creating a tunable window where barrier ≈ field-coupled energy at a specific geometric
+    angle.
 
     '
-  cost_paid: 'Exhaustive search over multi-axis rotation paths with first-principles energy evaluation
-    at each point; the selected path is geometry-dependent and sensitive to boundary/contact conformation,
-    introducing uncertainty in the predicted switching threshold.
+  cost_paid: 'Exhaustive search over multi-axis rotation paths with first-principles
+    energy evaluation at each point; the selected path is geometry-dependent and sensitive
+    to boundary/contact conformation, introducing uncertainty in the predicted switching
+    threshold.
 
     '
   preconditions:
   - The system must possess a nonzero intrinsic moment that breaks inversion symmetry
-  - The external field must be strong enough to deliver energy comparable to the rotational barrier at
-    the active site
-  - At least one multi-axis rotation path must yield a barrier in the window (thermal_energy << barrier
-    << field_coupled_energy)
-  - The metastable state must be kinetically trapped (barrier >> kT) to prevent spontaneous thermal relaxation
+  - The external field must be strong enough to deliver energy comparable to the rotational
+    barrier at the active site
+  - At least one multi-axis rotation path must yield a barrier in the window (thermal_energy
+    << barrier << field_coupled_energy)
+  - The metastable state must be kinetically trapped (barrier >> kT) to prevent spontaneous
+    thermal relaxation
   failure_modes:
-  - If symmetry forces the intrinsic moment to zero, no torque is available and switching cannot be induced
-  - If all accessible rotation paths have barriers far exceeding the field-coupled energy, the switching
-    voltage becomes impractically high
-  - If the geometric parameter controlling the barrier is poorly constrained by the boundary conditions,
-    the predicted switching threshold becomes unreliable
-  - In environments with strong dielectric screening, the effective field at the active site is suppressed
-    below the threshold needed to overcome the barrier
+  - If symmetry forces the intrinsic moment to zero, no torque is available and switching
+    cannot be induced
+  - If all accessible rotation paths have barriers far exceeding the field-coupled
+    energy, the switching voltage becomes impractically high
+  - If the geometric parameter controlling the barrier is poorly constrained by the
+    boundary conditions, the predicted switching threshold becomes unreliable
+  - In environments with strong dielectric screening, the effective field at the active
+    site is suppressed below the threshold needed to overcome the barrier
 sources:
 - id: ARXIV-0906.4640
   title: Molecular switch controlled by pulsed bias voltages
@@ -188,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

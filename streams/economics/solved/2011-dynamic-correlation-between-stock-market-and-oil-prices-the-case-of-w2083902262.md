@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2083902262
 kind: solved_problem
-title: 'Dynamic correlation between stock market and oil prices: The case of oil-importing and oil-exporting
-  countries'
+title: 'Dynamic correlation between stock market and oil prices: The case of oil-importing
+  and oil-exporting countries'
 year: 2011
 streams:
 - economics
@@ -13,141 +13,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f0d404807964dd1b95e4f53080d3f98c1bbe8c67679bb70a96958ea8ee59f177
-one_sentence_insight: Stock-oil correlation sign and magnitude depend on the origin of the oil price shock,
-  not on whether a country imports or exports oil.
-the_trick: Decompose the full covariance matrix into a diagonal scale component and a dynamic correlation
-  matrix via Engle's DCC factorization, then estimate each univariate variance with a GJR specification
-  that lets bad news hit harder than good news, all under a multivariate Student-t innovation distribution
-  to absorb fat tails. This two-step procedure slashes the parameter count relative to a full multivariate
+one_sentence_insight: Stock-oil correlation sign and magnitude depend on the origin
+  of the oil price shock, not on whether a country imports or exports oil.
+the_trick: Decompose the full covariance matrix into a diagonal scale component and
+  a dynamic correlation matrix via Engle's DCC factorization, then estimate each univariate
+  variance with a GJR specification that lets bad news hit harder than good news,
+  all under a multivariate Student-t innovation distribution to absorb fat tails.
+  This two-step procedure slashes the parameter count relative to a full multivariate
   GARCH while capturing both asymmetry and time-varying co-movement.
-counterfactual: Without the asymmetric GJR step, a symmetric GARCH would miss the empirically documented
-  leverage effect where negative innovations inflate conditional variance more than positive ones. Without
-  the DCC factorization, estimating a full multivariate GARCH-GJR for six countries and two assets each
-  would require far more parameters and become infeasible.
+counterfactual: Without the asymmetric GJR step, a symmetric GARCH would miss the
+  empirically documented leverage effect where negative innovations inflate conditional
+  variance more than positive ones. Without the DCC factorization, estimating a full
+  multivariate GARCH-GJR for six countries and two assets each would require far more
+  parameters and become infeasible.
 enabling_conditions:
-- Monthly data spanning January 1987 to September 2009, covering major oil-price shocks and financial
-  crises
-- Kilian (2009) taxonomy to classify oil price shocks into aggregate demand, precautionary demand, and
-  supply origins
-- Multivariate Student-t innovations with estimated degrees of freedom to capture excess leptokurtosis
-  in log-returns
-- Two-step estimation (univariate GJR-GARCH first, then DCC on standardized residuals) to keep parameter
-  count tractable
+- Monthly data spanning January 1987 to September 2009, covering major oil-price shocks
+  and financial crises
+- Kilian (2009) taxonomy to classify oil price shocks into aggregate demand, precautionary
+  demand, and supply origins
+- Multivariate Student-t innovations with estimated degrees of freedom to capture
+  excess leptokurtosis in log-returns
+- Two-step estimation (univariate GJR-GARCH first, then DCC on standardized residuals)
+  to keep parameter count tractable
 problem_structure:
-  objects: Bivariate return vectors y_t = (stock log-return, oil log-return) for six countries; conditional
-    covariance matrix H_t decomposed into diagonal scale Σ_t^{1/2} and dynamic correlation C_t; standardized
-    residuals z_t; Q_t recursion matrix.
-  unknown: The time-varying conditional correlation ρ_t between stock and oil returns, and how its sign
-    and magnitude map to the origin of oil price shocks (aggregate demand, precautionary demand, supply).
-  constraints: H_t must remain positive-definite at every t; C_t must have unit diagonal and off-diagonal
-    entries in [-1, 1]; innovations must follow a Student-t distribution with ν > 2 for finite variance;
-    Q_t recursion parameters a, b must satisfy a + b < 1 for stationarity.
-  objective: Maximize the Student-t log-likelihood of the bivariate return system to estimate GJR-GARCH
-    variance parameters and DCC correlation parameters, then classify correlation regimes by shock origin.
-  regime: Monthly frequency, six-country bivariate system, sample period 1987–2009 covering multiple structural
-    breaks and crisis episodes.
-  invariants: The DCC normalization identity guarantees C_t always has unit diagonal; the GJR asymmetry
-    parameter γ captures leverage effects consistently across assets; the unconditional covariance Q̄
-    of standardized residuals anchors the long-run correlation level.
+  objects: Bivariate return vectors y_t = (stock log-return, oil log-return) for six
+    countries; conditional covariance matrix H_t decomposed into diagonal scale Σ_t^{1/2}
+    and dynamic correlation C_t; standardized residuals z_t; Q_t recursion matrix.
+  unknown: The time-varying conditional correlation ρ_t between stock and oil returns,
+    and how its sign and magnitude map to the origin of oil price shocks (aggregate
+    demand, precautionary demand, supply).
+  constraints: H_t must remain positive-definite at every t; C_t must have unit diagonal
+    and off-diagonal entries in [-1, 1]; innovations must follow a Student-t distribution
+    with ν > 2 for finite variance; Q_t recursion parameters a, b must satisfy a +
+    b < 1 for stationarity.
+  objective: Maximize the Student-t log-likelihood of the bivariate return system
+    to estimate GJR-GARCH variance parameters and DCC correlation parameters, then
+    classify correlation regimes by shock origin.
+  regime: Monthly frequency, six-country bivariate system, sample period 1987–2009
+    covering multiple structural breaks and crisis episodes.
+  invariants: The DCC normalization identity guarantees C_t always has unit diagonal;
+    the GJR asymmetry parameter γ captures leverage effects consistently across assets;
+    the unconditional covariance Q̄ of standardized residuals anchors the long-run
+    correlation level.
 failed_attempts:
-- approach: Univariate regime-switching models (Aloui and Jammazi 2009; Lee and Chiou 2011)
+- approach: Univariate regime-switching models (Aloui and Jammazi 2009; Lee and Chiou
+    2011)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These models examined oil-stock relationships in isolation without capturing the joint
-    dynamic correlation structure, so they could not reveal how stock and oil returns co-move over time.
+  why_it_failed: These models examined oil-stock relationships in isolation without
+    capturing the joint dynamic correlation structure, so they could not reveal how
+    stock and oil returns co-move over time.
   span: s:009
-- approach: Constant conditional correlation GARCH (CCC-GARCH, Cifarelli and Paladino 2010)
+- approach: Constant conditional correlation GARCH (CCC-GARCH, Cifarelli and Paladino
+    2010)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The CCC-GARCH model assumed the correlation between oil and stock returns was fixed over
-    time, an assumption repeatedly rejected in applied contexts where correlations clearly fluctuate with
-    market conditions.
+  why_it_failed: The CCC-GARCH model assumed the correlation between oil and stock
+    returns was fixed over time, an assumption repeatedly rejected in applied contexts
+    where correlations clearly fluctuate with market conditions.
   span: s:009
-- approach: Symmetric DCC-GARCH with normal innovations (Chang et al. 2010; Choi and Hammoudeh 2010)
+- approach: Symmetric DCC-GARCH with normal innovations (Chang et al. 2010; Choi and
+    Hammoudeh 2010)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: 'These models imposed two restrictive assumptions simultaneously: they let only the magnitude
-    of innovations affect conditional variance (ignoring the leverage effect where bad news has a larger
-    impact), and they assumed multivariate normality, which fails to capture the excess leptokurtosis
-    present in financial log-returns.'
+  why_it_failed: 'These models imposed two restrictive assumptions simultaneously:
+    they let only the magnitude of innovations affect conditional variance (ignoring
+    the leverage effect where bad news has a larger impact), and they assumed multivariate
+    normality, which fails to capture the excess leptokurtosis present in financial
+    log-returns.'
   span: s:009
 operator_interface:
   requires:
-  - Bivariate or multivariate time series with excess leptokurtosis in innovations (fat-tailed marginal
-    distributions)
-  - Two-step estimability — univariate variance models must be separately identifiable before joint correlation
-    estimation
+  - Bivariate or multivariate time series with excess leptokurtosis in innovations
+    (fat-tailed marginal distributions)
+  - Two-step estimability — univariate variance models must be separately identifiable
+    before joint correlation estimation
   - Positive-definiteness of the Q_t matrix at each time step to permit normalization
   produces:
-  - Time-varying correlation matrix C_t with unit diagonal and off-diagonal entries in [-1, 1]
-  - Asymmetric conditional variance trajectories capturing differential response to positive vs negative
-    innovations
-  - Decomposed covariance H_t = D_t C_t D_t with scale and correlation separately interpretable
+  - Time-varying correlation matrix C_t with unit diagonal and off-diagonal entries
+    in [-1, 1]
+  - Asymmetric conditional variance trajectories capturing differential response to
+    positive vs negative innovations
+  - Decomposed covariance H_t = D_t C_t D_t with scale and correlation separately
+    interpretable
   conflicts_with:
-  - Systems where innovation asymmetry is absent (symmetric GARCH suffices, GJR adds noise)
-  - High-dimensional systems where two-step DCC loses efficiency relative to full BEKK parameterization
-  - Non-stationary Q_t processes where a + b >= 1 violates covariance-stationarity of the correlation
-    recursion
+  - Systems where innovation asymmetry is absent (symmetric GARCH suffices, GJR adds
+    noise)
+  - High-dimensional systems where two-step DCC loses efficiency relative to full
+    BEKK parameterization
+  - Non-stationary Q_t processes where a + b >= 1 violates covariance-stationarity
+    of the correlation recursion
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: covariance_factorization_via_congruence_normalization
-  abstract_form: 'Factor a time-varying covariance matrix into a diagonal scale component and a dynamic
-    correlation matrix via a two-step procedure, then apply an asymmetric variance filter to the scale
-    component and a normalized matrix recursion to the correlation component, reducing the parameter count
-    from O(n²) to O(n) for the scale block plus O(n²) for the correlation block estimated separately.
+  abstract_form: 'Factor a time-varying covariance matrix into a diagonal scale component
+    and a dynamic correlation matrix via a two-step procedure, then apply an asymmetric
+    variance filter to the scale component and a normalized matrix recursion to the
+    correlation component, reducing the parameter count from O(n²) to O(n) for the
+    scale block plus O(n²) for the correlation block estimated separately.
 
     '
-  before_state: 'A multivariate time series whose conditional covariance H_t evolves over time, with innovations
-    exhibiting excess leptokurtosis and asymmetric response to positive versus negative shocks, and where
-    the full covariance must be estimated jointly across all pairs.
+  before_state: 'A multivariate time series whose conditional covariance H_t evolves
+    over time, with innovations exhibiting excess leptokurtosis and asymmetric response
+    to positive versus negative shocks, and where the full covariance must be estimated
+    jointly across all pairs.
 
     '
-  obstacle: 'Direct estimation of a full multivariate GARCH-GJR covariance requires O(n²) variance parameters
-    plus O(n²) covariance parameters, becoming infeasible even for moderate n; symmetric variance specifications
-    miss the empirically documented leverage effect; constant-correlation assumptions are rejected by
-    the data.
+  obstacle: 'Direct estimation of a full multivariate GARCH-GJR covariance requires
+    O(n²) variance parameters plus O(n²) covariance parameters, becoming infeasible
+    even for moderate n; symmetric variance specifications miss the empirically documented
+    leverage effect; constant-correlation assumptions are rejected by the data.
 
     '
-  transformation: '(1) Decompose H_t = Σ_t^{1/2} C_t Σ_t^{1/2} into diagonal scale and correlation parts.
-    (2) Estimate each univariate diagonal element with an asymmetric GARCH filter where negative innovations
-    receive impact α + γ and positive innovations receive impact α. (3) Feed standardized residuals into
-    a matrix recursion Q_t = (1−a−b)Q̄ + a z_{t−1}z''_{t−1} + b Q_{t−1}. (4) Normalize Q_t to a proper
-    correlation matrix via C_t = Q_t*^{-1/2} Q_t Q_t*^{-1/2}. (5) Assume multivariate Student-t innovations
-    with estimated degrees of freedom to absorb residual leptokurtosis.
+  transformation: '(1) Decompose H_t = Σ_t^{1/2} C_t Σ_t^{1/2} into diagonal scale
+    and correlation parts. (2) Estimate each univariate diagonal element with an asymmetric
+    GARCH filter where negative innovations receive impact α + γ and positive innovations
+    receive impact α. (3) Feed standardized residuals into a matrix recursion Q_t
+    = (1−a−b)Q̄ + a z_{t−1}z''_{t−1} + b Q_{t−1}. (4) Normalize Q_t to a proper correlation
+    matrix via C_t = Q_t*^{-1/2} Q_t Q_t*^{-1/2}. (5) Assume multivariate Student-t
+    innovations with estimated degrees of freedom to absorb residual leptokurtosis.
 
     '
-  invariant_exploited: 'The algebraic identity that any positive-definite Q_t can be uniquely normalized
-    to a correlation matrix with unit diagonal via congruence transformation by Q_t*^{-1/2}, preserving
-    positive-definiteness and ensuring off-diagonal entries remain in [-1, 1]; this factorization is exact
-    and dimension-preserving.
+  invariant_exploited: 'The algebraic identity that any positive-definite Q_t can
+    be uniquely normalized to a correlation matrix with unit diagonal via congruence
+    transformation by Q_t*^{-1/2}, preserving positive-definiteness and ensuring off-diagonal
+    entries remain in [-1, 1]; this factorization is exact and dimension-preserving.
 
     '
-  cost_paid: 'Two-step estimation sacrifices full-information efficiency of a joint BEKK-type estimator;
-    the GJR asymmetry parameter γ adds one parameter per univariate equation; the Student-t degrees-of-freedom
-    parameter ν adds one global parameter; the Q_t recursion requires a + b < 1 for covariance stationarity,
-    constraining persistence.
+  cost_paid: 'Two-step estimation sacrifices full-information efficiency of a joint
+    BEKK-type estimator; the GJR asymmetry parameter γ adds one parameter per univariate
+    equation; the Student-t degrees-of-freedom parameter ν adds one global parameter;
+    the Q_t recursion requires a + b < 1 for covariance stationarity, constraining
+    persistence.
 
     '
   preconditions:
-  - Each univariate series must be mean-adjusted and exhibit conditionally heteroskedastic innovations
-  - The bivariate (or multivariate) system must have enough observations for reliable two-step maximum
-    likelihood estimation
-  - Q_t must remain positive-definite at every time step (guaranteed if a, b >= 0 and a + b < 1 with positive-definite
-    Q̄)
-  - Innovations must be fat-tailed enough to justify Student-t over Gaussian (verified by excess kurtosis)
+  - Each univariate series must be mean-adjusted and exhibit conditionally heteroskedastic
+    innovations
+  - The bivariate (or multivariate) system must have enough observations for reliable
+    two-step maximum likelihood estimation
+  - Q_t must remain positive-definite at every time step (guaranteed if a, b >= 0
+    and a + b < 1 with positive-definite Q̄)
+  - Innovations must be fat-tailed enough to justify Student-t over Gaussian (verified
+    by excess kurtosis)
   failure_modes:
-  - When a + b approaches or exceeds 1, the Q_t recursion becomes non-stationary and correlation estimates
-    diverge
-  - In high dimensions (large n), the two-step DCC loses efficiency relative to full BEKK and may produce
-    spurious correlations due to accumulated standardization errors from step 1
-  - During structural breaks not captured by the GJR asymmetry or Student-t tail flexibility (e.g., regime
-    changes in the mean), the model misattributes level shifts to variance or correlation changes
-  - Monthly aggregation smooths short-run dynamics, potentially masking high-frequency correlation spikes
-    that daily data would reveal
+  - When a + b approaches or exceeds 1, the Q_t recursion becomes non-stationary and
+    correlation estimates diverge
+  - In high dimensions (large n), the two-step DCC loses efficiency relative to full
+    BEKK and may produce spurious correlations due to accumulated standardization
+    errors from step 1
+  - During structural breaks not captured by the GJR asymmetry or Student-t tail flexibility
+    (e.g., regime changes in the mean), the model misattributes level shifts to variance
+    or correlation changes
+  - Monthly aggregation smooths short-run dynamics, potentially masking high-frequency
+    correlation spikes that daily data would reveal
 sources:
 - id: W2083902262
-  title: 'Dynamic correlation between stock market and oil prices: The case of oil-importing and oil-exporting
-    countries'
+  title: 'Dynamic correlation between stock market and oil prices: The case of oil-importing
+    and oil-exporting countries'
   url: https://doi.org/10.1016/j.irfa.2011.02.014
 solves:
 - P-dynamic-correlation-between-stock-market-and-oil-prices-
@@ -189,6 +212,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

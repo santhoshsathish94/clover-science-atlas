@@ -12,130 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9974852133a68861c7f0bffcd42855b4c06e0aa1b84380b7357d382841317f48
-one_sentence_insight: The CDC replaced unstructured long-term opioid prescribing with twelve GRADE-graded
-  recommendations anchored on zero evidence of long-term benefit and dose-dependent overdose risk.
-the_trick: Apply the GRADE framework to a body of evidence where the benefit side is essentially empty
-  for long-term use (no study ever evaluated outcomes at ≥1 year), making the risk-benefit calculus overwhelmingly
-  favor nonopioid therapy as the default. Quantify dose-dependent overdose risk (1.9–8.9× at 50+ MME/day)
-  to establish concrete thresholds (50 and 90 MME/day) that trigger reassessment rather than automatic
-  continuation.
-counterfactual: Without this structured guideline, clinicians continued prescribing opioids based on short-term
-  trial data (most RCTs ≤6 weeks) while 165,000 overdose deaths accumulated from 1999–2014 and an estimated
-  1.9 million persons abused or were dependent on prescription opioids in 2013 alone.
+one_sentence_insight: The CDC replaced unstructured long-term opioid prescribing with
+  twelve GRADE-graded recommendations anchored on zero evidence of long-term benefit
+  and dose-dependent overdose risk.
+the_trick: Apply the GRADE framework to a body of evidence where the benefit side
+  is essentially empty for long-term use (no study ever evaluated outcomes at ≥1 year),
+  making the risk-benefit calculus overwhelmingly favor nonopioid therapy as the default.
+  Quantify dose-dependent overdose risk (1.9–8.9× at 50+ MME/day) to establish concrete
+  thresholds (50 and 90 MME/day) that trigger reassessment rather than automatic continuation.
+counterfactual: Without this structured guideline, clinicians continued prescribing
+  opioids based on short-term trial data (most RCTs ≤6 weeks) while 165,000 overdose
+  deaths accumulated from 1999–2014 and an estimated 1.9 million persons abused or
+  were dependent on prescription opioids in 2013 alone.
 enabling_conditions:
-- Updated AHRQ systematic review confirming no study evaluated long-term (≥1 year) opioid benefit for
-  chronic pain
+- Updated AHRQ systematic review confirming no study evaluated long-term (≥1 year)
+  opioid benefit for chronic pain
 - Quantified dose-dependent overdose risk factors stratified by MME/day tiers
-- Evidence that acute-pain opioid prescribing predicts long-term use (adjusted OR up to 6.14 at high doses)
-- Catalogued nonopioid alternatives with demonstrated short-term benefit and lower harm profiles
-- GRADE framework available to systematically grade evidence quality and strength of recommendations
+- Evidence that acute-pain opioid prescribing predicts long-term use (adjusted OR
+  up to 6.14 at high doses)
+- Catalogued nonopioid alternatives with demonstrated short-term benefit and lower
+  harm profiles
+- GRADE framework available to systematically grade evidence quality and strength
+  of recommendations
 problem_structure:
-  objects: Chronic pain patients (adults, non-cancer, non-palliative), opioid prescriptions (immediate-release
-    vs ER/LA), dosage levels in morphine milligram equivalents (MME/day), nonopioid pharmacologic and
-    nonpharmacologic therapies, overdose and addiction risk functions, and evidence quality classifications
-    (types 1–4).
-  unknown: 'Optimal prescribing policy map: a set of twelve recommendations defining when to initiate
-    opioids, at what dose, with what monitoring frequency, and when to escalate, taper, or refer for medication-assisted
-    treatment.'
-  constraints: No long-term (≥1 year) efficacy evidence exists; all evidence bodies are type 3 or 4 (observational
-    or limited RCTs); meta-analysis infeasible due to heterogeneity; risk assessment instruments show
-    inconsistent accuracy; guideline is voluntary not prescriptive; excludes cancer, palliative, and end-of-life
-    populations.
-  objective: Minimize opioid-related harm (overdose, addiction, death) while preserving clinician flexibility,
-    by establishing nonopioid therapy as default and imposing dose-dependent reassessment triggers (50
-    and 90 MME/day) with structured follow-up intervals.
-  regime: Population-level primary care for chronic noncancer pain in the United States, 2016; evidence
-    base spans 1999–2016 observational and short-term RCT data covering approximately 3%–4% of adults
-    on long-term opioid therapy.
-  invariants: Dose-risk relationship is monotonically increasing across MME tiers (ordinal dose-risk ordering);
-    acute-pain prescribing duration and dose predict long-term use; opioid tolerance and physical dependence
-    develop with continued use, preventing extrapolation of short-term benefit to long-term therapy.
+  objects: Chronic pain patients (adults, non-cancer, non-palliative), opioid prescriptions
+    (immediate-release vs ER/LA), dosage levels in morphine milligram equivalents
+    (MME/day), nonopioid pharmacologic and nonpharmacologic therapies, overdose and
+    addiction risk functions, and evidence quality classifications (types 1–4).
+  unknown: 'Optimal prescribing policy map: a set of twelve recommendations defining
+    when to initiate opioids, at what dose, with what monitoring frequency, and when
+    to escalate, taper, or refer for medication-assisted treatment.'
+  constraints: No long-term (≥1 year) efficacy evidence exists; all evidence bodies
+    are type 3 or 4 (observational or limited RCTs); meta-analysis infeasible due
+    to heterogeneity; risk assessment instruments show inconsistent accuracy; guideline
+    is voluntary not prescriptive; excludes cancer, palliative, and end-of-life populations.
+  objective: Minimize opioid-related harm (overdose, addiction, death) while preserving
+    clinician flexibility, by establishing nonopioid therapy as default and imposing
+    dose-dependent reassessment triggers (50 and 90 MME/day) with structured follow-up
+    intervals.
+  regime: Population-level primary care for chronic noncancer pain in the United States,
+    2016; evidence base spans 1999–2016 observational and short-term RCT data covering
+    approximately 3%–4% of adults on long-term opioid therapy.
+  invariants: Dose-risk relationship is monotonically increasing across MME tiers
+    (ordinal dose-risk ordering); acute-pain prescribing duration and dose predict
+    long-term use; opioid tolerance and physical dependence develop with continued
+    use, preventing extrapolation of short-term benefit to long-term therapy.
 failed_attempts:
-- approach: Extrapolating short-term RCT efficacy (≤6 weeks) to justify long-term opioid therapy
+- approach: Extrapolating short-term RCT efficacy (≤6 weeks) to justify long-term
+    opioid therapy
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Most placebo-controlled RCTs were 6 weeks or shorter, and tolerance and physical dependence
-    raised serious questions about whether short-term benefits could be extrapolated to long-term therapy;
-    no study ever evaluated outcomes at ≥1 year, so the entire evidential basis for long-term use rested
-    on an untested regime extension.
+  why_it_failed: Most placebo-controlled RCTs were 6 weeks or shorter, and tolerance
+    and physical dependence raised serious questions about whether short-term benefits
+    could be extrapolated to long-term therapy; no study ever evaluated outcomes at
+    ≥1 year, so the entire evidential basis for long-term use rested on an untested
+    regime extension.
   span: s:015
 - approach: Meta-analysis across available opioid efficacy and safety studies
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Meta-analysis was not attempted due to limited study numbers, variability in designs,
-    clinical heterogeneity, and methodological shortcomings, leaving the entire body of evidence categorized
-    as type 3 or 4 with no pooled estimate achievable.
+  why_it_failed: Meta-analysis was not attempted due to limited study numbers, variability
+    in designs, clinical heterogeneity, and methodological shortcomings, leaving the
+    entire body of evidence categorized as type 3 or 4 with no pooled estimate achievable.
   span: s:014
-- approach: Using risk assessment instruments (e.g., Opioid Risk Tool) to predict and prevent opioid-related
-    harm
+- approach: Using risk assessment instruments (e.g., Opioid Risk Tool) to predict
+    and prevent opioid-related harm
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Risk assessment instruments showed inconsistent accuracy across populations, and no study
-    evaluated the effectiveness of risk mitigation strategies, meaning clinicians had no validated tools
-    to reliably predict or prevent harm from opioid prescribing.
+  why_it_failed: Risk assessment instruments showed inconsistent accuracy across populations,
+    and no study evaluated the effectiveness of risk mitigation strategies, meaning
+    clinicians had no validated tools to reliably predict or prevent harm from opioid
+    prescribing.
   span: s:019
 operator_interface:
   requires:
-  - A body of evidence with quantifiable, dose-dependent harm data but absent or insufficient long-term
-    benefit data
-  - A pre-existing structured framework (e.g., GRADE) capable of grading recommendation strength from
-    heterogeneous evidence types
+  - A body of evidence with quantifiable, dose-dependent harm data but absent or insufficient
+    long-term benefit data
+  - A pre-existing structured framework (e.g., GRADE) capable of grading recommendation
+    strength from heterogeneous evidence types
   - A defined population scope with explicit exclusion boundaries
   produces:
-  - A set of actionable, graded recommendations with explicit thresholds and reassessment triggers
-  - A documented risk-benefit asymmetry that shifts the default action toward the lower-harm alternative
+  - A set of actionable, graded recommendations with explicit thresholds and reassessment
+    triggers
+  - A documented risk-benefit asymmetry that shifts the default action toward the
+    lower-harm alternative
   conflicts_with:
-  - Domains where long-term benefit evidence is robust and comparable in quality to harm evidence
-  - Populations explicitly excluded from the evidence base (e.g., contexts where the harm-benefit calculus
-    is fundamentally different)
+  - Domains where long-term benefit evidence is robust and comparable in quality to
+    harm evidence
+  - Populations explicitly excluded from the evidence base (e.g., contexts where the
+    harm-benefit calculus is fundamentally different)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Apply a structured grading framework to a decision space where one side of the evidence
-    ledger is empirically empty, collapsing a complex multi-factor decision into a transparent risk-benefit
-    asymmetry that dictates a default action and quantified escalation thresholds.
+  abstract_form: 'Apply a structured grading framework to a decision space where one
+    side of the evidence ledger is empirically empty, collapsing a complex multi-factor
+    decision into a transparent risk-benefit asymmetry that dictates a default action
+    and quantified escalation thresholds.
 
     '
-  before_state: 'A decision domain with extensive evidence of dose-dependent harms but zero long-term
-    evidence of benefit, leaving practitioners to extrapolate from short-term data without validated risk-prediction
-    tools or structured thresholds.
+  before_state: 'A decision domain with extensive evidence of dose-dependent harms
+    but zero long-term evidence of benefit, leaving practitioners to extrapolate from
+    short-term data without validated risk-prediction tools or structured thresholds.
 
     '
-  obstacle: 'The evidence gap is asymmetric—harms are well-quantified and dose-dependent while long-term
-    benefits are entirely unmeasured—making naive extrapolation from short-term efficacy data unjustified
-    and unstructured practice unable to protect against cumulative harm.
+  obstacle: 'The evidence gap is asymmetric—harms are well-quantified and dose-dependent
+    while long-term benefits are entirely unmeasured—making naive extrapolation from
+    short-term efficacy data unjustified and unstructured practice unable to protect
+    against cumulative harm.
 
     '
-  transformation: 'Conduct a systematic review confirming the absence of long-term benefit evidence, quantify
-    dose-dependent harm as ordinal risk factors across dosage tiers, then apply a transparent grading
-    framework to issue strong recommendations that invert the default action (from intervention to non-intervention)
-    and establish explicit numerical thresholds as reassessment triggers rather than absolute ceilings.
+  transformation: 'Conduct a systematic review confirming the absence of long-term
+    benefit evidence, quantify dose-dependent harm as ordinal risk factors across
+    dosage tiers, then apply a transparent grading framework to issue strong recommendations
+    that invert the default action (from intervention to non-intervention) and establish
+    explicit numerical thresholds as reassessment triggers rather than absolute ceilings.
 
     '
-  invariant_exploited: 'Asymmetric evidence structure: when one side of a risk-benefit ledger is empirically
-    empty while the other is extensively quantified, the burden of proof shifts entirely to the intervention
-    side, making the default action the lower-harm alternative without requiring proof of ineffectiveness.
+  invariant_exploited: 'Asymmetric evidence structure: when one side of a risk-benefit
+    ledger is empirically empty while the other is extensively quantified, the burden
+    of proof shifts entirely to the intervention side, making the default action the
+    lower-harm alternative without requiring proof of ineffectiveness.
 
     '
-  cost_paid: 'All recommendations rest on absence-of-evidence rather than proof-of-ineffectiveness; risk
-    mitigation strategies (screening tools, monitoring protocols) are supported only by indirect evidence;
-    thresholds are voluntary decision triggers, not enforceable ceilings; applicability is undefined outside
-    the explicitly scoped population.
+  cost_paid: 'All recommendations rest on absence-of-evidence rather than proof-of-ineffectiveness;
+    risk mitigation strategies (screening tools, monitoring protocols) are supported
+    only by indirect evidence; thresholds are voluntary decision triggers, not enforceable
+    ceilings; applicability is undefined outside the explicitly scoped population.
 
     '
   preconditions:
-  - Harm evidence must be quantifiable and dose-dependent (ordinal risk factors across tiers)
-  - Benefit evidence must be genuinely absent at the relevant timescale (not merely weak)
-  - A transparent, pre-existing grading framework must be available to convert heterogeneous evidence
-    into graded recommendations
+  - Harm evidence must be quantifiable and dose-dependent (ordinal risk factors across
+    tiers)
+  - Benefit evidence must be genuinely absent at the relevant timescale (not merely
+    weak)
+  - A transparent, pre-existing grading framework must be available to convert heterogeneous
+    evidence into graded recommendations
   - The decision domain must have a clearly bounded population with explicit exclusions
   failure_modes:
-  - If long-term benefit evidence later emerges at comparable quality, the asymmetry collapses and recommendations
-    must be re-derived
-  - If risk assessment instruments prove inaccurate, the safety recommendations lose their evidential
-    basis
-  - If the population scope is too narrow, the guideline cannot be applied to excluded subpopulations
-    where the risk-benefit calculus differs
-  - Voluntary adoption without enforcement may fail to change prescribing behavior at the population level
+  - If long-term benefit evidence later emerges at comparable quality, the asymmetry
+    collapses and recommendations must be re-derived
+  - If risk assessment instruments prove inaccurate, the safety recommendations lose
+    their evidential basis
+  - If the population scope is too narrow, the guideline cannot be applied to excluded
+    subpopulations where the risk-benefit calculus differs
+  - Voluntary adoption without enforcement may fail to change prescribing behavior
+    at the population level
 sources:
 - id: PMC-6390846
   title: CDC Guideline for Prescribing Opioids for Chronic Pain—United States, 2016
@@ -182,6 +202,7 @@ provenance:
     exec_on: eng-18
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

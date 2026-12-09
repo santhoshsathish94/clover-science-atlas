@@ -12,142 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: a817921483bcf885318be50f23321c0ffcb795c870b55d68cde578b9095e5352
-one_sentence_insight: Replacing heavier Te with lighter Se in NiTe₂ linearly weakens spin-orbit coupling,
-  continuously shifting the type-II Dirac point across the Fermi level while preserving the band character.
-the_trick: Te atoms dominate the orbital character near the Fermi level and drive the SOC-induced band
-  inversion that creates the type-II Dirac cone, so substituting the lighter chalcogen Se directly reduces
-  SOC strength and proportionally lowers the Dirac point energy. Crucially, although pure 1T-NiSe₂ is
-  thermodynamically unstable, the full-range NiTe₂₋ₓSeₓ alloy remains structurally stable because the
-  NiTe₂ lattice provides a stabilizing scaffold, enabling continuous chemical tuning of SOC without collapsing
-  the crystal.
-counterfactual: Without SOC tuning via chalcogen substitution, the bulk Dirac point in NiTe₂ remains pinned
-  at roughly +70–100 meV above the Fermi level, making it impossible to position Dirac fermions at E_F
-  for topological transport phenomena like chiral anomaly or Majorana engineering. Naive full substitution
-  of Te with Se would also fail because pure 1T-NiSe₂ is thermodynamically unstable and the crystal structure
-  would collapse.
+one_sentence_insight: Replacing heavier Te with lighter Se in NiTe₂ linearly weakens
+  spin-orbit coupling, continuously shifting the type-II Dirac point across the Fermi
+  level while preserving the band character.
+the_trick: Te atoms dominate the orbital character near the Fermi level and drive
+  the SOC-induced band inversion that creates the type-II Dirac cone, so substituting
+  the lighter chalcogen Se directly reduces SOC strength and proportionally lowers
+  the Dirac point energy. Crucially, although pure 1T-NiSe₂ is thermodynamically unstable,
+  the full-range NiTe₂₋ₓSeₓ alloy remains structurally stable because the NiTe₂ lattice
+  provides a stabilizing scaffold, enabling continuous chemical tuning of SOC without
+  collapsing the crystal.
+counterfactual: Without SOC tuning via chalcogen substitution, the bulk Dirac point
+  in NiTe₂ remains pinned at roughly +70–100 meV above the Fermi level, making it
+  impossible to position Dirac fermions at E_F for topological transport phenomena
+  like chiral anomaly or Majorana engineering. Naive full substitution of Te with
+  Se would also fail because pure 1T-NiSe₂ is thermodynamically unstable and the crystal
+  structure would collapse.
 enabling_conditions:
-- Te p-orbitals dominate the band character near E_F, making them the effective SOC lever
-- Full compositional range of NiTe₂₋ₓSeₓ alloy is thermodynamically stable despite pure NiSe₂ instability
-- Lattice constants follow Vegard's law, confirming homogeneous substitution without phase separation
-- SOC strength scales linearly with chalcogen atomic number, enabling predictable linear BDP tuning
-- Hexagonal 1T crystal symmetry is preserved across all compositions, maintaining the type-II Dirac band
-  topology
+- Te p-orbitals dominate the band character near E_F, making them the effective SOC
+  lever
+- Full compositional range of NiTe₂₋ₓSeₓ alloy is thermodynamically stable despite
+  pure NiSe₂ instability
+- Lattice constants follow Vegard's law, confirming homogeneous substitution without
+  phase separation
+- SOC strength scales linearly with chalcogen atomic number, enabling predictable
+  linear BDP tuning
+- Hexagonal 1T crystal symmetry is preserved across all compositions, maintaining
+  the type-II Dirac band topology
 problem_structure:
-  objects: Bulk Dirac point (BDP) energy in a layered transition-metal dichalcogenide; spin-orbit coupling
-    strength ΔE_SOC; chalcogen p-orbital band inversions (A₁ and E bands) at the D-point along Γ–A; alloy
-    composition parameter x in NiTe₂₋ₓSeₓ.
-  unknown: The functional relationship between Se substitution fraction x and the BDP energy relative
-    to E_F, and the critical composition x* where BDP = 0.
-  constraints: Crystal structure must remain in the 1T hexagonal phase; type-II Dirac dispersion (strongly
-    tilted, overtilted cones) must be preserved; lattice must obey Vegard's law for homogeneous alloying;
-    SOC must remain the dominant band-inversion mechanism.
-  objective: Continuously and controllably shift the BDP energy across E_F by chemical substitution while
-    maintaining the type-II Dirac band character, enabling Dirac fermions to sit exactly at the Fermi
-    level.
-  regime: Bulk crystalline regime at low temperature; dilute-to-full substitution limit (x = 0 to 1) in
-    a quasi-2D layered material; energies within a few hundred meV of E_F where SOC-driven band inversions
-    are active.
-  invariants: Hexagonal 1T crystal symmetry; type-II Dirac cone topology (overtilted, Lorentz-violating
-    dispersion); Ni d-orbital contribution to bands near E_F remains secondary to chalcogen p-orbitals;
-    linear Vegard's-law lattice contraction.
+  objects: Bulk Dirac point (BDP) energy in a layered transition-metal dichalcogenide;
+    spin-orbit coupling strength ΔE_SOC; chalcogen p-orbital band inversions (A₁ and
+    E bands) at the D-point along Γ–A; alloy composition parameter x in NiTe₂₋ₓSeₓ.
+  unknown: The functional relationship between Se substitution fraction x and the
+    BDP energy relative to E_F, and the critical composition x* where BDP = 0.
+  constraints: Crystal structure must remain in the 1T hexagonal phase; type-II Dirac
+    dispersion (strongly tilted, overtilted cones) must be preserved; lattice must
+    obey Vegard's law for homogeneous alloying; SOC must remain the dominant band-inversion
+    mechanism.
+  objective: Continuously and controllably shift the BDP energy across E_F by chemical
+    substitution while maintaining the type-II Dirac band character, enabling Dirac
+    fermions to sit exactly at the Fermi level.
+  regime: Bulk crystalline regime at low temperature; dilute-to-full substitution
+    limit (x = 0 to 1) in a quasi-2D layered material; energies within a few hundred
+    meV of E_F where SOC-driven band inversions are active.
+  invariants: Hexagonal 1T crystal symmetry; type-II Dirac cone topology (overtilted,
+    Lorentz-violating dispersion); Ni d-orbital contribution to bands near E_F remains
+    secondary to chalcogen p-orbitals; linear Vegard's-law lattice contraction.
 failed_attempts:
-- approach: Direct electron or hole doping to shift the Fermi level relative to the fixed BDP
+- approach: Direct electron or hole doping to shift the Fermi level relative to the
+    fixed BDP
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Carrier doping shifts E_F but leaves the intrinsic BDP energy relative to the underlying
-    band structure unchanged, so the Dirac cone position in absolute band-energy space remains fixed and
-    cannot be repositioned for targeted topological transport applications.
+  why_it_failed: Carrier doping shifts E_F but leaves the intrinsic BDP energy relative
+    to the underlying band structure unchanged, so the Dirac cone position in absolute
+    band-energy space remains fixed and cannot be repositioned for targeted topological
+    transport applications.
   span: s:021
 - approach: Full substitution of Te with Se to maximize SOC reduction in pure 1T-NiSe₂
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Pure 1T-phase NiSe₂ is thermodynamically unstable, so attempting full Te-to-Se substitution
-    collapses the crystal structure entirely, destroying the very lattice needed to host the type-II Dirac
-    bands.
+  why_it_failed: Pure 1T-phase NiSe₂ is thermodynamically unstable, so attempting
+    full Te-to-Se substitution collapses the crystal structure entirely, destroying
+    the very lattice needed to host the type-II Dirac bands.
   span: s:005
 - approach: External strain or pressure tuning of SOC strength
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: No prior work demonstrated that SOC strength itself could be chemically tuned in a stable
-    alloy to move the BDP while preserving the type-II band dispersion, leaving strain-based approaches
-    as the only unexplored but unproven alternative with no demonstrated continuous tunability.
+  why_it_failed: No prior work demonstrated that SOC strength itself could be chemically
+    tuned in a stable alloy to move the BDP while preserving the type-II band dispersion,
+    leaving strain-based approaches as the only unexplored but unproven alternative
+    with no demonstrated continuous tunability.
   span: s:003
 operator_interface:
   requires:
-  - A two-component lattice where one component hosts the dominant orbital character near the target energy
-    level
-  - A second component of the same chemical class but with systematically weaker coupling strength (e.g.,
-    lighter atomic mass)
-  - A stable host structure that tolerates partial substitution even if the pure endpoint is unstable
-  - A monotonic, approximately linear relationship between substituent fraction and the target spectral
-    parameter
+  - A two-component lattice where one component hosts the dominant orbital character
+    near the target energy level
+  - A second component of the same chemical class but with systematically weaker coupling
+    strength (e.g., lighter atomic mass)
+  - A stable host structure that tolerates partial substitution even if the pure endpoint
+    is unstable
+  - A monotonic, approximately linear relationship between substituent fraction and
+    the target spectral parameter
   produces:
-  - Continuous linear tunability of a topological band parameter (e.g., Dirac point energy) across a reference
-    energy level
-  - Preservation of the parent topological band character (e.g., type-II Dirac dispersion) throughout
-    the composition range
-  - A predictable composition value at which the spectral parameter crosses the reference energy
+  - Continuous linear tunability of a topological band parameter (e.g., Dirac point
+    energy) across a reference energy level
+  - Preservation of the parent topological band character (e.g., type-II Dirac dispersion)
+    throughout the composition range
+  - A predictable composition value at which the spectral parameter crosses the reference
+    energy
   conflicts_with:
-  - Substituent whose orbital character dominates near the target energy, which would alter rather than
-    merely tune the band topology
-  - Composition range where the host structure undergoes a structural phase transition rather than maintaining
-    Vegard's-law continuity
-  - Systems where the spectral parameter depends nonlinearly on composition due to strong local disorder
-    or charge transfer effects
+  - Substituent whose orbital character dominates near the target energy, which would
+    alter rather than merely tune the band topology
+  - Composition range where the host structure undergoes a structural phase transition
+    rather than maintaining Vegard's-law continuity
+  - Systems where the spectral parameter depends nonlinearly on composition due to
+    strong local disorder or charge transfer effects
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Partially substitute a dominant-coupling-strength component with a weaker-coupling-strength
-    analogue of the same class, exploiting the linear scaling of a spectral inversion parameter with coupling
-    strength to continuously tune a topological band feature across a reference energy while preserving
-    the host structural symmetry and band character.
+  abstract_form: 'Partially substitute a dominant-coupling-strength component with
+    a weaker-coupling-strength analogue of the same class, exploiting the linear scaling
+    of a spectral inversion parameter with coupling strength to continuously tune
+    a topological band feature across a reference energy while preserving the host
+    structural symmetry and band character.
 
     '
-  before_state: 'A crystalline system whose topological band feature (e.g., a Dirac point) is pinned at
-    a fixed energy offset from a reference level by a strong spin-orbit-coupling-driven band inversion,
-    with no available knob to shift that offset without destroying the band character.
+  before_state: 'A crystalline system whose topological band feature (e.g., a Dirac
+    point) is pinned at a fixed energy offset from a reference level by a strong spin-orbit-coupling-driven
+    band inversion, with no available knob to shift that offset without destroying
+    the band character.
 
     '
-  obstacle: 'The spectral feature is governed by a coupling strength intrinsic to a specific heavy component;
-    the pure-light endpoint is thermodynamically unstable, preventing full substitution, and no external
-    field or doping mechanism can shift the intrinsic band inversion energy while preserving the topological
-    dispersion.
+  obstacle: 'The spectral feature is governed by a coupling strength intrinsic to
+    a specific heavy component; the pure-light endpoint is thermodynamically unstable,
+    preventing full substitution, and no external field or doping mechanism can shift
+    the intrinsic band inversion energy while preserving the topological dispersion.
 
     '
-  transformation: 'Replace a controlled fraction x of the heavy component with a lighter same-class element,
-    forming a stable solid solution across the full composition range despite endpoint instability of
-    the pure-light compound. The lighter element reduces the coupling strength proportionally, and because
-    the band inversion energy scales linearly with coupling strength, the spectral feature shifts linearly
-    with x, crossing the reference energy at a predictable composition.
+  transformation: 'Replace a controlled fraction x of the heavy component with a lighter
+    same-class element, forming a stable solid solution across the full composition
+    range despite endpoint instability of the pure-light compound. The lighter element
+    reduces the coupling strength proportionally, and because the band inversion energy
+    scales linearly with coupling strength, the spectral feature shifts linearly with
+    x, crossing the reference energy at a predictable composition.
 
     '
-  invariant_exploited: 'The linear proportionality between coupling strength and band inversion energy,
-    combined with Vegard''s-law lattice contraction that preserves the host symmetry and orbital character
-    near the reference energy, ensures the topological band dispersion type remains invariant under substitution.
+  invariant_exploited: 'The linear proportionality between coupling strength and band
+    inversion energy, combined with Vegard''s-law lattice contraction that preserves
+    the host symmetry and orbital character near the reference energy, ensures the
+    topological band dispersion type remains invariant under substitution.
 
     '
-  cost_paid: 'Approximate stoichiometric control due to incongruent melting and high vapor pressure of
-    the substituent; DFT-level predictions may carry energy offsets from exchange-correlation functional
-    approximations; the linear model may break down at high disorder concentrations or near structural
-    instabilities.
+  cost_paid: 'Approximate stoichiometric control due to incongruent melting and high
+    vapor pressure of the substituent; DFT-level predictions may carry energy offsets
+    from exchange-correlation functional approximations; the linear model may break
+    down at high disorder concentrations or near structural instabilities.
 
     '
   preconditions:
-  - The heavy component must dominate the orbital character near the target energy level (not merely contribute
-    passively)
-  - A lighter same-class substituent must exist that is thermodynamically compatible enough to form a
-    stable alloy despite the pure-light endpoint being unstable
-  - The coupling strength must scale monotonically and approximately linearly with substituent fraction
-  - The host crystal structure must remain in the same space group throughout the composition range (no
-    structural phase transition)
+  - The heavy component must dominate the orbital character near the target energy
+    level (not merely contribute passively)
+  - A lighter same-class substituent must exist that is thermodynamically compatible
+    enough to form a stable alloy despite the pure-light endpoint being unstable
+  - The coupling strength must scale monotonically and approximately linearly with
+    substituent fraction
+  - The host crystal structure must remain in the same space group throughout the
+    composition range (no structural phase transition)
   failure_modes:
-  - Substituent introduces competing orbital character near the reference energy, altering rather than
-    merely tuning the band topology
-  - Nonlinear or non-monotonic dependence of the spectral parameter on composition due to strong local
-    lattice distortion or charge redistribution
-  - Structural phase transition at intermediate compositions that destroys the topological band character
-    before the target crossing is reached
-  - Stoichiometric drift during synthesis (e.g., due to volatility mismatch) making the actual composition
-    differ significantly from the nominal value
+  - Substituent introduces competing orbital character near the reference energy,
+    altering rather than merely tuning the band topology
+  - Nonlinear or non-monotonic dependence of the spectral parameter on composition
+    due to strong local lattice distortion or charge redistribution
+  - Structural phase transition at intermediate compositions that destroys the topological
+    band character before the target crossing is reached
+  - Stoichiometric drift during synthesis (e.g., due to volatility mismatch) making
+    the actual composition differ significantly from the nominal value
 sources:
 - id: ARXIV-2310.14202
   title: Controlling spin-orbit coupling to tailor type-II Dirac bands
@@ -193,6 +211,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

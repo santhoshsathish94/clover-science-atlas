@@ -12,156 +12,182 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ac5f684940d6d2ceace9f4bc70468ed864e8e7d475c3fd68bd938a8d61871161
-one_sentence_insight: Integrating 960 recording sites, amplification, multiplexing, and digitization onto
-  a single CMOS chip enables order-of-magnitude more neurons per shank at negligible weight.
-the_trick: A custom 130 nm CMOS process tiles 960 porous-TiN sites in a checkerboard pattern (4 columns,
-  25 µm pitch) on a single 70×20 µm shank, while user-programmable switches let 384 channels address any
-  384 of the 960 sites with no measurable performance loss. All analog conditioning, dual-band digitization,
-  and multiplexing are integrated on a 6×9 mm base chip, collapsing what previously required bulky external
-  electronics into a 250 mg package.
-counterfactual: Without on-chip digitization and multiplexing, transmitting 960 analog channels would
-  demand bulky external amplification and cabling incompatible with freely moving animals, reverting to
-  the large-form-factor hardware that made prior multi-shank arrays impractical for chronic use. Without
-  the dense CMOS-compatible TiN sites, packing enough recording sites onto a single thin shank would remain
+one_sentence_insight: Integrating 960 recording sites, amplification, multiplexing,
+  and digitization onto a single CMOS chip enables order-of-magnitude more neurons
+  per shank at negligible weight.
+the_trick: A custom 130 nm CMOS process tiles 960 porous-TiN sites in a checkerboard
+  pattern (4 columns, 25 µm pitch) on a single 70×20 µm shank, while user-programmable
+  switches let 384 channels address any 384 of the 960 sites with no measurable performance
+  loss. All analog conditioning, dual-band digitization, and multiplexing are integrated
+  on a 6×9 mm base chip, collapsing what previously required bulky external electronics
+  into a 250 mg package.
+counterfactual: Without on-chip digitization and multiplexing, transmitting 960 analog
+  channels would demand bulky external amplification and cabling incompatible with
+  freely moving animals, reverting to the large-form-factor hardware that made prior
+  multi-shank arrays impractical for chronic use. Without the dense CMOS-compatible
+  TiN sites, packing enough recording sites onto a single thin shank would remain
   unsolved by conventional fabrication.
 enabling_conditions:
-- Custom 130 nm CMOS fabrication process compatible with dense site tiling on a thin shank
-- Porous TiN electrode material achieving low uniform impedance (149 ± 6 kΩ) with CMOS compatibility and
-  chronic stability
-- User-programmable multiplexing switches allowing 384 channels to address 384 of 960 sites without performance
-  loss
-- Dual-band digitization splitting each channel into AP and LFP bands to compensate for 10-bit ADC resolution
-  limits
+- Custom 130 nm CMOS fabrication process compatible with dense site tiling on a thin
+  shank
+- Porous TiN electrode material achieving low uniform impedance (149 ± 6 kΩ) with
+  CMOS compatibility and chronic stability
+- User-programmable multiplexing switches allowing 384 channels to address 384 of
+  960 sites without performance loss
+- Dual-band digitization splitting each channel into AP and LFP bands to compensate
+  for 10-bit ADC resolution limits
 - Probe weight (~250 mg) low enough for chronic implants in freely moving mice
 problem_structure:
-  objects: Extracellular microelectrode recording sites tiled on a silicon shank, each capturing voltage
-    fluctuations from nearby neurons; a CMOS base chip performing amplification, filtering, multiplexing,
-    and analog-to-digital conversion on each site's signal.
-  unknown: The maximum number of simultaneously recordable neurons per shank while maintaining low noise,
-    sub-millisecond temporal resolution, chronic stability (≥8 weeks), and a form factor compatible with
-    freely moving animals.
-  constraints: Shank cross-section must remain small (≤70×20 µm) to minimize tissue damage; electrode
-    impedance must be low and uniform for signal fidelity; total probe weight must stay below ~300 mg
-    for chronic mouse implants; fabrication must use standard CMOS-compatible processes for scalability;
-    data transmission must work through a single thin cable.
-  objective: Maximize simultaneously recorded neuron count per shank while minimizing noise, cross-sectional
-    area, weight, and external hardware requirements, subject to chronic stability and CMOS manufacturability
-    constraints.
-  regime: In vivo extracellular recording in rodent brains (cortex, hippocampus, thalamus, etc.) at acute
-    and chronic timescales (days to months), with site counts in the hundreds to low thousands per shank.
-  invariants: Each recording site must maintain low impedance and stable signal quality over weeks of
-    chronic implantation; the checkerboard site geometry and 25 µm pitch are fixed by CMOS layout rules;
-    the 384-channel addressing ratio is fixed by on-chip multiplexer capacity; AP and LFP frequency bands
-    are fixed by neural signal characteristics.
+  objects: Extracellular microelectrode recording sites tiled on a silicon shank,
+    each capturing voltage fluctuations from nearby neurons; a CMOS base chip performing
+    amplification, filtering, multiplexing, and analog-to-digital conversion on each
+    site's signal.
+  unknown: The maximum number of simultaneously recordable neurons per shank while
+    maintaining low noise, sub-millisecond temporal resolution, chronic stability
+    (≥8 weeks), and a form factor compatible with freely moving animals.
+  constraints: Shank cross-section must remain small (≤70×20 µm) to minimize tissue
+    damage; electrode impedance must be low and uniform for signal fidelity; total
+    probe weight must stay below ~300 mg for chronic mouse implants; fabrication must
+    use standard CMOS-compatible processes for scalability; data transmission must
+    work through a single thin cable.
+  objective: Maximize simultaneously recorded neuron count per shank while minimizing
+    noise, cross-sectional area, weight, and external hardware requirements, subject
+    to chronic stability and CMOS manufacturability constraints.
+  regime: In vivo extracellular recording in rodent brains (cortex, hippocampus, thalamus,
+    etc.) at acute and chronic timescales (days to months), with site counts in the
+    hundreds to low thousands per shank.
+  invariants: Each recording site must maintain low impedance and stable signal quality
+    over weeks of chronic implantation; the checkerboard site geometry and 25 µm pitch
+    are fixed by CMOS layout rules; the 384-channel addressing ratio is fixed by on-chip
+    multiplexer capacity; AP and LFP frequency bands are fixed by neural signal characteristics.
 failed_attempts:
 - approach: Single-shank extracellular microelectrode arrays with conventional fabrication
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Conventional fabrication processes could not pack enough recording sites onto a single
-    thin shank, limiting each probe to only a few dozen simultaneously monitored neurons, which was insufficient
-    for capturing coordinated population-level brain computations.
+  why_it_failed: Conventional fabrication processes could not pack enough recording
+    sites onto a single thin shank, limiting each probe to only a few dozen simultaneously
+    monitored neurons, which was insufficient for capturing coordinated population-level
+    brain computations.
   span: s:003
-- approach: Multi-shank silicon probes with external amplification and multiplexing electronics
+- approach: Multi-shank silicon probes with external amplification and multiplexing
+    electronics
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Scaling to many shanks (e.g., a 16-shank array achieving >300 isolated neurons) required
-    external amplification and multiplexing electronics with large-form-factor hardware, making such setups
-    impractical for freely moving rodents and incompatible with chronic implantation.
+  why_it_failed: Scaling to many shanks (e.g., a 16-shank array achieving >300 isolated
+    neurons) required external amplification and multiplexing electronics with large-form-factor
+    hardware, making such setups impractical for freely moving rodents and incompatible
+    with chronic implantation.
   span: s:002
-- approach: CMOS-compatible electrode materials without demonstrated low uniform impedance or chronic
-    stability
+- approach: CMOS-compatible electrode materials without demonstrated low uniform impedance
+    or chronic stability
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Electrode materials compatible with CMOS processes had not been demonstrated to offer
-    both low, uniform impedance and long-term stability in chronic implants, leaving a gap between fabrication
-    scalability and in vivo signal quality over weeks.
+  why_it_failed: Electrode materials compatible with CMOS processes had not been demonstrated
+    to offer both low, uniform impedance and long-term stability in chronic implants,
+    leaving a gap between fabrication scalability and in vivo signal quality over
+    weeks.
   span: s:007
 operator_interface:
   requires:
-  - A planar substrate compatible with the fabrication process (minimum feature size sets site pitch)
-  - A target signal whose bandwidth can be partitioned into disjoint sub-bands each within the dynamic
-    range of a fixed-resolution quantizer
-  - A spatial geometry where sensing sites can be tiled in a periodic or quasi-periodic lattice on a thin
-    substrate
-  - A multiplexing ratio (channels/sites) that is acceptable given the statistical sparsity of simultaneously
-    active sources
+  - A planar substrate compatible with the fabrication process (minimum feature size
+    sets site pitch)
+  - A target signal whose bandwidth can be partitioned into disjoint sub-bands each
+    within the dynamic range of a fixed-resolution quantizer
+  - A spatial geometry where sensing sites can be tiled in a periodic or quasi-periodic
+    lattice on a thin substrate
+  - A multiplexing ratio (channels/sites) that is acceptable given the statistical
+    sparsity of simultaneously active sources
   produces:
-  - A digitized multi-band data stream at each active channel with uniform low noise floor
-  - A spatially dense array of sensing sites addressable by a reduced set of readout channels
-  - A lightweight, low-noise output suitable for long-duration deployment without external amplification
+  - A digitized multi-band data stream at each active channel with uniform low noise
+    floor
+  - A spatially dense array of sensing sites addressable by a reduced set of readout
+    channels
+  - A lightweight, low-noise output suitable for long-duration deployment without
+    external amplification
   conflicts_with:
-  - When the full continuous bandwidth of the signal is required at a single channel without sub-band
-    splitting (10-bit quantization insufficient)
-  - When all sites must be simultaneously and independently read out (multiplexing ratio < 1)
+  - When the full continuous bandwidth of the signal is required at a single channel
+    without sub-band splitting (10-bit quantization insufficient)
+  - When all sites must be simultaneously and independently read out (multiplexing
+    ratio < 1)
   - When the sensing material is incompatible with the planar fabrication process
-  - When external electromagnetic interference exceeds the on-chip noise floor and no shielding is available
+  - When external electromagnetic interference exceeds the on-chip noise floor and
+    no shielding is available
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A dense planar array of N sensing elements on a thin substrate is reduced to M < N independently
-    digitized output channels by (1) tiling elements in a periodic lattice at the minimum pitch allowed
-    by the fabrication process, (2) routing all elements through programmable switches so any M-element
-    subset can be addressed, and (3) splitting each addressed element''s continuous signal into disjoint
-    frequency sub-bands, each amplified and quantized by a fixed-resolution ADC on the same substrate,
-    thereby unifying the previously separate problems of spatial density, channel count, bandwidth coverage,
-    and form-factor into a single integrated fabrication and readout pipeline.
+  abstract_form: 'A dense planar array of N sensing elements on a thin substrate is
+    reduced to M < N independently digitized output channels by (1) tiling elements
+    in a periodic lattice at the minimum pitch allowed by the fabrication process,
+    (2) routing all elements through programmable switches so any M-element subset
+    can be addressed, and (3) splitting each addressed element''s continuous signal
+    into disjoint frequency sub-bands, each amplified and quantized by a fixed-resolution
+    ADC on the same substrate, thereby unifying the previously separate problems of
+    spatial density, channel count, bandwidth coverage, and form-factor into a single
+    integrated fabrication and readout pipeline.
 
     '
-  before_state: 'A sensing task requiring simultaneous monitoring of many spatially distributed sources,
-    where each source produces a wideband signal spanning multiple frequency regimes, and where the available
-    readout electronics impose a hard limit on the number of simultaneously digitized channels and on
-    the physical size and weight of the interface hardware.
+  before_state: 'A sensing task requiring simultaneous monitoring of many spatially
+    distributed sources, where each source produces a wideband signal spanning multiple
+    frequency regimes, and where the available readout electronics impose a hard limit
+    on the number of simultaneously digitized channels and on the physical size and
+    weight of the interface hardware.
 
     '
-  obstacle: 'Three coupled bottlenecks: (1) conventional fabrication cannot pack enough sensing elements
-    onto a thin substrate at fine pitch; (2) routing analog signals from hundreds of elements demands
-    bulky off-chip amplification and cabling that adds weight, noise, and mechanical instability; (3)
-    a fixed-resolution quantizer cannot cover the full signal bandwidth with sufficient dynamic range
-    in a single pass.
+  obstacle: 'Three coupled bottlenecks: (1) conventional fabrication cannot pack enough
+    sensing elements onto a thin substrate at fine pitch; (2) routing analog signals
+    from hundreds of elements demands bulky off-chip amplification and cabling that
+    adds weight, noise, and mechanical instability; (3) a fixed-resolution quantizer
+    cannot cover the full signal bandwidth with sufficient dynamic range in a single
+    pass.
 
     '
-  transformation: '(a) Tile N elements in a checkerboard lattice at pitch set by the minimum lithographic
-    feature, maximizing density on a substrate of fixed width. (b) Insert programmable crossbar switches
-    so M readout channels can address any M of N elements, exploiting the statistical sparsity of simultaneously
-    active sources. (c) Split each addressed element''s signal into K disjoint frequency sub-bands, each
-    independently amplified and digitized by a fixed-resolution ADC co-located on the same substrate,
-    then recombine the sub-band streams into a composite digital output transmitted over a single thin
-    cable.
+  transformation: '(a) Tile N elements in a checkerboard lattice at pitch set by the
+    minimum lithographic feature, maximizing density on a substrate of fixed width.
+    (b) Insert programmable crossbar switches so M readout channels can address any
+    M of N elements, exploiting the statistical sparsity of simultaneously active
+    sources. (c) Split each addressed element''s signal into K disjoint frequency
+    sub-bands, each independently amplified and digitized by a fixed-resolution ADC
+    co-located on the same substrate, then recombine the sub-band streams into a composite
+    digital output transmitted over a single thin cable.
 
     '
-  invariant_exploited: 'The statistical sparsity of simultaneously active sources relative to total site
-    count (fewer active sources than sites at any instant) makes the M/N multiplexing ratio viable without
-    loss of information about individual sources; additionally, the spectral disjointness of the sub-bands
-    ensures that splitting does not introduce inter-band interference, preserving the total information
+  invariant_exploited: 'The statistical sparsity of simultaneously active sources
+    relative to total site count (fewer active sources than sites at any instant)
+    makes the M/N multiplexing ratio viable without loss of information about individual
+    sources; additionally, the spectral disjointness of the sub-bands ensures that
+    splitting does not introduce inter-band interference, preserving the total information
     content.
 
     '
-  cost_paid: '(1) Each channel samples only M of N sites at any instant, so the full N-site snapshot is
-    never simultaneously available—temporal multiplexing introduces a duty-cycle penalty. (2) The fixed-resolution
-    quantizer per sub-band limits dynamic range within each band; signals spanning more than K sub-bands
-    or exceeding per-band resolution are lost. (3) The checkerboard pitch is bounded below by lithographic
-    minimum feature size, capping maximum density. (4) The substrate area and thickness are bounded by
-    the fabrication process, limiting total shank length and cross-section.
+  cost_paid: '(1) Each channel samples only M of N sites at any instant, so the full
+    N-site snapshot is never simultaneously available—temporal multiplexing introduces
+    a duty-cycle penalty. (2) The fixed-resolution quantizer per sub-band limits dynamic
+    range within each band; signals spanning more than K sub-bands or exceeding per-band
+    resolution are lost. (3) The checkerboard pitch is bounded below by lithographic
+    minimum feature size, capping maximum density. (4) The substrate area and thickness
+    are bounded by the fabrication process, limiting total shank length and cross-section.
 
     '
   preconditions:
-  - A planar fabrication process with minimum feature size small enough to achieve the desired site pitch
-  - The signal of interest can be partitioned into K disjoint frequency sub-bands, each within the dynamic
-    range of the chosen ADC resolution
-  - The number of simultaneously active sources is much smaller than the total site count N, making the
-    M/N multiplexing ratio acceptable
-  - The physical deployment environment can accommodate a thin, lightweight substrate (e.g., mechanical
-    stiffness sufficient for insertion into a soft medium)
+  - A planar fabrication process with minimum feature size small enough to achieve
+    the desired site pitch
+  - The signal of interest can be partitioned into K disjoint frequency sub-bands,
+    each within the dynamic range of the chosen ADC resolution
+  - The number of simultaneously active sources is much smaller than the total site
+    count N, making the M/N multiplexing ratio acceptable
+  - The physical deployment environment can accommodate a thin, lightweight substrate
+    (e.g., mechanical stiffness sufficient for insertion into a soft medium)
   failure_modes:
-  - If all N sites must be read out simultaneously (M/N → 1), the multiplexing architecture collapses
-    and off-chip electronics become necessary again
-  - If the signal contains a single broadband component that cannot be split into sub-bands without loss,
-    the dual-band (or K-band) split introduces quantization artifacts
-  - If the fabrication process cannot achieve the required minimum pitch, site density is capped below
-    the target
-  - If the deployment medium is too large relative to the substrate length, the spatial coverage is insufficient
-    for the target domain
-  - If external interference couples into the high-impedance sites before on-chip amplification, the noise
-    floor degrades below acceptable levels
+  - If all N sites must be read out simultaneously (M/N → 1), the multiplexing architecture
+    collapses and off-chip electronics become necessary again
+  - If the signal contains a single broadband component that cannot be split into
+    sub-bands without loss, the dual-band (or K-band) split introduces quantization
+    artifacts
+  - If the fabrication process cannot achieve the required minimum pitch, site density
+    is capped below the target
+  - If the deployment medium is too large relative to the substrate length, the spatial
+    coverage is insufficient for the target domain
+  - If external interference couples into the high-impedance sites before on-chip
+    amplification, the noise floor degrades below acceptable levels
 sources:
 - id: PMC-5955206
   title: Fully integrated silicon probes for high-density recording of neural activity
@@ -209,6 +235,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

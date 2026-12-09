@@ -12,127 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 89b5a8392ba7f8bffc9f844f084b76f0a31f405873f7f3db73994cdae9e30e1a
-one_sentence_insight: Every fusion category over a characteristic-zero field has strictly positive global
-  dimension, a unitary modular S-matrix, and is rigid under deformation.
-the_trick: 'Realize every multi-fusion category as the representation category of a semisimple weak Hopf
-  algebra, then exploit semisimplicity to force unimodularity (α = ε), collapsing the generalized Radford
-  formula S⁴ = conjugation by an element a. This inner-ness of S⁴ yields a natural isomorphism g : Id
-  → ** ** of tensor functors, which in turn defines quantum-trace dimensions d(V) = Tr_V(a_V) that are
-  provably nonzero, forcing global dimension positivity.'
-counterfactual: 'Without the weak Hopf algebra machinery providing the S⁴ formula, there is no way to
-  construct the natural isomorphism g : Id → ** ** needed to define dimension-like quantities on simple
-  objects, and the proof of positive global dimension collapses entirely.'
+one_sentence_insight: Every fusion category over a characteristic-zero field has strictly
+  positive global dimension, a unitary modular S-matrix, and is rigid under deformation.
+the_trick: 'Realize every multi-fusion category as the representation category of
+  a semisimple weak Hopf algebra, then exploit semisimplicity to force unimodularity
+  (α = ε), collapsing the generalized Radford formula S⁴ = conjugation by an element
+  a. This inner-ness of S⁴ yields a natural isomorphism g : Id → ** ** of tensor functors,
+  which in turn defines quantum-trace dimensions d(V) = Tr_V(a_V) that are provably
+  nonzero, forcing global dimension positivity.'
+counterfactual: 'Without the weak Hopf algebra machinery providing the S⁴ formula,
+  there is no way to construct the natural isomorphism g : Id → ** ** needed to define
+  dimension-like quantities on simple objects, and the proof of positive global dimension
+  collapses entirely.'
 enabling_conditions:
 - Characteristic zero of the base field (required for positivity proof)
-- Semisimplicity of the weak Hopf algebra A (forces unimodularity, killing the distinguished group-like
-  element α)
-- Existence of a generalized Radford formula for weak Hopf algebras (Nikshych's extension of Radford's
-  S⁴ theorem)
-- '{''Realization theorem'': ''every multi-fusion category is Rep(A) for some semisimple weak Hopf algebra
-  A''}'
+- Semisimplicity of the weak Hopf algebra A (forces unimodularity, killing the distinguished
+  group-like element α)
+- Existence of a generalized Radford formula for weak Hopf algebras (Nikshych's extension
+  of Radford's S⁴ theorem)
+- '{''Realization theorem'': ''every multi-fusion category is Rep(A) for some semisimple
+  weak Hopf algebra A''}'
 problem_structure:
-  objects: Semisimple rigid tensor categories with finitely many simple objects (fusion categories), their
-    simple objects, tensor products, duals, and associated weak Hopf algebras.
-  unknown: Whether global dimension is strictly positive, whether the modular S-matrix is unitary, and
-    whether only finitely many categories realize a given fusion datum.
-  constraints: Semisimplicity, rigidity (existence of duals), finiteness of simple objects, characteristic
-    zero of the base field, and coherence axioms (pentagon, hexagon).
-  objective: Prove positivity of global dimension, unitarity of the S-matrix, and Ocneanu rigidity (finiteness
-    of deformations) for all fusion categories over characteristic-zero fields.
-  regime: Semisimple tensor categories over algebraically closed fields of characteristic zero; finite-rank
-    (finitely many simples).
-  invariants: Fusion coefficients N_{ij}^k, global dimension dim(C) = Σ|X_i|², Frobenius-Perron dimension,
-    quantum dimensions of simple objects, and the S-matrix entries.
+  objects: Semisimple rigid tensor categories with finitely many simple objects (fusion
+    categories), their simple objects, tensor products, duals, and associated weak
+    Hopf algebras.
+  unknown: Whether global dimension is strictly positive, whether the modular S-matrix
+    is unitary, and whether only finitely many categories realize a given fusion datum.
+  constraints: Semisimplicity, rigidity (existence of duals), finiteness of simple
+    objects, characteristic zero of the base field, and coherence axioms (pentagon,
+    hexagon).
+  objective: Prove positivity of global dimension, unitarity of the S-matrix, and
+    Ocneanu rigidity (finiteness of deformations) for all fusion categories over characteristic-zero
+    fields.
+  regime: Semisimple tensor categories over algebraically closed fields of characteristic
+    zero; finite-rank (finitely many simples).
+  invariants: Fusion coefficients N_{ij}^k, global dimension dim(C) = Σ|X_i|², Frobenius-Perron
+    dimension, quantum dimensions of simple objects, and the S-matrix entries.
 failed_attempts:
 - approach: Direct use of Radford's S⁴ formula for classical Hopf algebras
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A general fusion category has no classical Hopf algebra—only a weak Hopf algebra—so Radford's
-    original S⁴ formula does not apply, leaving no route to construct the pivotal isomorphism needed for
-    dimension positivity.
+  why_it_failed: A general fusion category has no classical Hopf algebra—only a weak
+    Hopf algebra—so Radford's original S⁴ formula does not apply, leaving no route
+    to construct the pivotal isomorphism needed for dimension positivity.
   span: s:002
 - approach: Larson-Radford theorem giving S² = id for semisimple Hopf algebras
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Larson-Radford theorem only covers representation categories of semisimple Hopf algebras,
-    not arbitrary fusion categories, so it cannot supply Id ≅ ** for the general case.
+  why_it_failed: The Larson-Radford theorem only covers representation categories
+    of semisimple Hopf algebras, not arbitrary fusion categories, so it cannot supply
+    Id ≅ ** for the general case.
   span: s:006
-- approach: Ocneanu rigidity for unitary categories (unpublished) and Blanchard-Wassermann algebraic approach
+- approach: Ocneanu rigidity for unitary categories (unpublished) and Blanchard-Wassermann
+    algebraic approach
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Ocneanu's rigidity result was known but unpublished for unitary categories, and the Blanchard-Wassermann
-    algebraic method did not extend to the non-unitary case, leaving a gap in the general theory.
+  why_it_failed: Ocneanu's rigidity result was known but unpublished for unitary categories,
+    and the Blanchard-Wassermann algebraic method did not extend to the non-unitary
+    case, leaving a gap in the general theory.
   span: s:011
 operator_interface:
   requires:
-  - A semisimple rigid monoidal category with finitely many simple objects over a field of characteristic
-    zero
-  - Existence of a weak Hopf algebra realization (Theorem 2.22) so that Hopf-algebraic tools (integrals,
-    Radford formula) transfer to the categorical setting
+  - A semisimple rigid monoidal category with finitely many simple objects over a
+    field of characteristic zero
+  - Existence of a weak Hopf algebra realization (Theorem 2.22) so that Hopf-algebraic
+    tools (integrals, Radford formula) transfer to the categorical setting
   produces:
-  - Strictly positive global dimension dim(C) = Σ|X_i|² > 0 for any fusion category C
+  - Strictly positive global dimension dim(C) = Σ|X_i|² > 0 for any fusion category
+    C
   - Unitary modular S-matrix (S†S = I) for any modular category
-  - '{''Ocneanu rigidity'': ''vanishing Yetter cohomology H^i(C) = 0 for i > 0, implying finitely many
-    categories realize any given fusion datum''}'
+  - '{''Ocneanu rigidity'': ''vanishing Yetter cohomology H^i(C) = 0 for i > 0, implying
+    finitely many categories realize any given fusion datum''}'
   conflicts_with:
-  - Positive characteristic fields where the generalized Radford formula and quantum trace nondegeneracy
-    fail, breaking the positivity proof
-  - Categories lacking a semisimple weak Hopf algebra realization (if Theorem 2.22 were found inapplicable,
-    the entire transfer mechanism collapses)
+  - Positive characteristic fields where the generalized Radford formula and quantum
+    trace nondegeneracy fail, breaking the positivity proof
+  - Categories lacking a semisimple weak Hopf algebra realization (if Theorem 2.22
+    were found inapplicable, the entire transfer mechanism collapses)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce an abstract algebraic structure (semisimple rigid tensor category) to a concrete
-    realization as representations of a weak algebraic object (semisimple weak Hopf algebra), then apply
-    known algebraic identities (generalized Radford formula) to derive structural invariants (positive
-    dimension, rigidity) that were inaccessible in the abstract setting.
+  abstract_form: 'Reduce an abstract algebraic structure (semisimple rigid tensor
+    category) to a concrete realization as representations of a weak algebraic object
+    (semisimple weak Hopf algebra), then apply known algebraic identities (generalized
+    Radford formula) to derive structural invariants (positive dimension, rigidity)
+    that were inaccessible in the abstract setting.
 
     '
-  before_state: 'An abstract semisimple rigid monoidal category C with finitely many simple objects over
-    a field k of characteristic zero, possessing fusion rules but no known pivotal structure, no established
-    positivity of global dimension, and no proven rigidity under deformation.
+  before_state: 'An abstract semisimple rigid monoidal category C with finitely many
+    simple objects over a field k of characteristic zero, possessing fusion rules
+    but no known pivotal structure, no established positivity of global dimension,
+    and no proven rigidity under deformation.
 
     '
-  obstacle: 'Without a pivotal structure (isomorphism Id → **), categorical dimensions cannot be defined
-    in a tensor-compatible way. The classical Radford S⁴ formula applies only to Hopf algebras, not to
-    the weak Hopf algebras that naturally arise from general fusion categories, leaving no mechanism to
-    construct the natural isomorphism g : Id → **** needed for quantum trace arguments.
+  obstacle: 'Without a pivotal structure (isomorphism Id → **), categorical dimensions
+    cannot be defined in a tensor-compatible way. The classical Radford S⁴ formula
+    applies only to Hopf algebras, not to the weak Hopf algebras that naturally arise
+    from general fusion categories, leaving no mechanism to construct the natural
+    isomorphism g : Id → **** needed for quantum trace arguments.
 
     '
-  transformation: '(1) Realize C ≅ Rep(A) for a semisimple weak Hopf algebra A via Theorem 2.22. (2) Exploit
-    semisimplicity to deduce unimodularity (α = ε), collapsing the generalized Radford formula S⁴ = conjugation
-    by a. (3) Construct g : Id → **** as a tensor functor isomorphism. (4) Define d(V) = Tr_V(a_V) via
-    quantum traces, proving positivity of dim(C) = Σ|X_i|². (5) Derive unitarity of S-matrix via Verlinde
-    formula and reality of s_{j0}. (6) Prove Ocneanu rigidity via vanishing Yetter cohomology.
+  transformation: '(1) Realize C ≅ Rep(A) for a semisimple weak Hopf algebra A via
+    Theorem 2.22. (2) Exploit semisimplicity to deduce unimodularity (α = ε), collapsing
+    the generalized Radford formula S⁴ = conjugation by a. (3) Construct g : Id →
+    **** as a tensor functor isomorphism. (4) Define d(V) = Tr_V(a_V) via quantum
+    traces, proving positivity of dim(C) = Σ|X_i|². (5) Derive unitarity of S-matrix
+    via Verlinde formula and reality of s_{j0}. (6) Prove Ocneanu rigidity via vanishing
+    Yetter cohomology.
 
     '
-  invariant_exploited: 'The generalized Radford formula for weak Hopf algebras (S⁴ = inner automorphism
-    when unimodular) provides the algebraic identity that forces Id ≅ ****, enabling quantum trace definitions.
-    Semisimplicity of A guarantees unimodularity, which is the critical simplification that makes S⁴ inner.
-    The Verlinde formula''s reality condition s_{j0} ∈ ℝ anchors S-matrix unitarity.
+  invariant_exploited: 'The generalized Radford formula for weak Hopf algebras (S⁴
+    = inner automorphism when unimodular) provides the algebraic identity that forces
+    Id ≅ ****, enabling quantum trace definitions. Semisimplicity of A guarantees
+    unimodularity, which is the critical simplification that makes S⁴ inner. The Verlinde
+    formula''s reality condition s_{j0} ∈ ℝ anchors S-matrix unitarity.
 
     '
-  cost_paid: 'Requires characteristic zero (the proof of positivity fails in positive characteristic).
-    Requires the existence of a weak Hopf algebra realization (Theorem 2.22), which adds an algebraic
-    layer of complexity. The construction of g : Id → **** requires choosing square roots a_V of g_V for
-    each simple V, introducing a non-canonical choice. Ocneanu rigidity depends on Yetter cohomology vanishing,
+  cost_paid: 'Requires characteristic zero (the proof of positivity fails in positive
+    characteristic). Requires the existence of a weak Hopf algebra realization (Theorem
+    2.22), which adds an algebraic layer of complexity. The construction of g : Id
+    → **** requires choosing square roots a_V of g_V for each simple V, introducing
+    a non-canonical choice. Ocneanu rigidity depends on Yetter cohomology vanishing,
     which is proved via weak Hopf algebra techniques rather than elementary means.
 
     '
   preconditions:
   - The category C is semisimple, rigid, and has finitely many simple objects
   - The base field k has characteristic zero
-  - C admits a realization as Rep(A) for a semisimple weak Hopf algebra A (guaranteed by Theorem 2.22
-    for multi-fusion categories)
+  - C admits a realization as Rep(A) for a semisimple weak Hopf algebra A (guaranteed
+    by Theorem 2.22 for multi-fusion categories)
   failure_modes:
-  - In positive characteristic, the generalized Radford formula and quantum trace nondegeneracy break
-    down, so positivity of global dimension is unproven
-  - If the weak Hopf algebra realization (Theorem 2.22) were inapplicable to some exotic tensor category,
-    the entire transfer mechanism would fail
-  - ? The conjecture that every fusion category admits a pivotal structure (Conjecture 2.8) remains open;
-      if false, simpler dimension arguments via a_V
-    : V → V** would not apply, though the ****-based proof of Theorem 2.3 is independent of this conjecture
-  - Ocneanu rigidity is proved for fusion categories but the deformation theory of non-semisimple tensor
-    categories remains outside scope
+  - In positive characteristic, the generalized Radford formula and quantum trace
+    nondegeneracy break down, so positivity of global dimension is unproven
+  - If the weak Hopf algebra realization (Theorem 2.22) were inapplicable to some
+    exotic tensor category, the entire transfer mechanism would fail
+  - ? The conjecture that every fusion category admits a pivotal structure (Conjecture
+      2.8) remains open; if false, simpler dimension arguments via a_V
+    : V → V** would not apply, though the ****-based proof of Theorem 2.3 is independent
+      of this conjecture
+  - Ocneanu rigidity is proved for fusion categories but the deformation theory of
+    non-semisimple tensor categories remains outside scope
 sources:
 - id: W2099773315
   title: On fusion categories
@@ -179,6 +196,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

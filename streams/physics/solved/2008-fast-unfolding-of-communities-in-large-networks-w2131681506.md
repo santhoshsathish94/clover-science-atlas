@@ -12,56 +12,62 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: fa17035ecee406708ff796876474f74432c459d815bbe3142cb7c24b2d4d5330
-one_sentence_insight: A two-phase greedy loop—locally moving nodes to better communities, then collapsing
-  communities into a coarser network—reaches high-modularity partitions on networks of 118 million nodes
-  in 152 minutes.
-the_trick: The gain in modularity from moving a single node into a community can be computed from just
-  five local quantities (internal weight, total weight, node degree, cross-weight, and total network weight),
-  making each move evaluation O(degree) rather than requiring a global recomputation. After a first pass
-  of local moves, communities are collapsed into super-nodes and the process repeats, naturally unfolding
-  a hierarchy of ever-coarser partitions.
-counterfactual: Without the local ΔQ formula, every candidate move would require re-evaluating the full
-  modularity of the entire partition, which would make the algorithm infeasible on networks beyond a few
-  thousand nodes. The collapse-and-recurse phase would also be impossible to iterate efficiently, since
-  each pass would still cost global recomputation.
+one_sentence_insight: A two-phase greedy loop—locally moving nodes to better communities,
+  then collapsing communities into a coarser network—reaches high-modularity partitions
+  on networks of 118 million nodes in 152 minutes.
+the_trick: The gain in modularity from moving a single node into a community can be
+  computed from just five local quantities (internal weight, total weight, node degree,
+  cross-weight, and total network weight), making each move evaluation O(degree) rather
+  than requiring a global recomputation. After a first pass of local moves, communities
+  are collapsed into super-nodes and the process repeats, naturally unfolding a hierarchy
+  of ever-coarser partitions.
+counterfactual: Without the local ΔQ formula, every candidate move would require re-evaluating
+  the full modularity of the entire partition, which would make the algorithm infeasible
+  on networks beyond a few thousand nodes. The collapse-and-recurse phase would also
+  be impossible to iterate efficiently, since each pass would still cost global recomputation.
 enabling_conditions:
-- Modularity gain ΔQ decomposes into a closed-form expression depending only on local quantities (sum_in,
-  sum_tot, k_i, k_i_in, m), enabling O(degree) move evaluation.
-- The network is sparse enough that most computation concentrates in the first pass, giving near-linear
-  overall complexity on typical real-world data.
-- Communities can be collapsed into super-nodes without losing the ability to re-run local moves on the
-  coarsened graph, preserving the greedy improvement property at each level.
+- Modularity gain ΔQ decomposes into a closed-form expression depending only on local
+  quantities (sum_in, sum_tot, k_i, k_i_in, m), enabling O(degree) move evaluation.
+- The network is sparse enough that most computation concentrates in the first pass,
+  giving near-linear overall complexity on typical real-world data.
+- Communities can be collapsed into super-nodes without losing the ability to re-run
+  local moves on the coarsened graph, preserving the greedy improvement property at
+  each level.
 problem_structure:
-  objects: A large undirected (or weighted) graph G = (V, E) with N nodes and M edges, where each node
-    represents an entity (person, web page, phone subscriber) and each edge represents a relationship
-    or interaction with an associated weight.
-  unknown: A partition of the node set V into disjoint communities C_1, C_2, ..., C_k that maximizes the
-    modularity score Q, a scalar quality function measuring the density of within-community edges relative
-    to a null model.
-  constraints: Exact optimization of modularity is NP-hard (combinatorial explosion over all partitions).
-    Each node must belong to exactly one community. The partition must be evaluated against a configuration-model
-    null expectation, coupling every community's score to the global degree distribution.
-  objective: Maximize the modularity Q = Σ_c [Σ_in(c)/(2m) − (Σ_tot(c)/(2m))²], which measures the fraction
-    of within-community edges minus the expected fraction under a random null model.
-  regime: Large-N sparse-network regime (N from 10³ to 10⁸+), where exact methods are intractable and
-    greedy local-search approximations are the only viable approach.
-  invariants: The total network weight m = Σ_edges w_e is fixed throughout the algorithm. Each node's
-    degree k_i is invariant. The partition remains a valid disjoint cover of V at every step.
+  objects: A large undirected (or weighted) graph G = (V, E) with N nodes and M edges,
+    where each node represents an entity (person, web page, phone subscriber) and
+    each edge represents a relationship or interaction with an associated weight.
+  unknown: A partition of the node set V into disjoint communities C_1, C_2, ...,
+    C_k that maximizes the modularity score Q, a scalar quality function measuring
+    the density of within-community edges relative to a null model.
+  constraints: Exact optimization of modularity is NP-hard (combinatorial explosion
+    over all partitions). Each node must belong to exactly one community. The partition
+    must be evaluated against a configuration-model null expectation, coupling every
+    community's score to the global degree distribution.
+  objective: Maximize the modularity Q = Σ_c [Σ_in(c)/(2m) − (Σ_tot(c)/(2m))²], which
+    measures the fraction of within-community edges minus the expected fraction under
+    a random null model.
+  regime: Large-N sparse-network regime (N from 10³ to 10⁸+), where exact methods
+    are intractable and greedy local-search approximations are the only viable approach.
+  invariants: The total network weight m = Σ_edges w_e is fixed throughout the algorithm.
+    Each node's degree k_i is invariant. The partition remains a valid disjoint cover
+    of V at every step.
 failed_attempts:
 - approach: Greedy agglomerative method of Clauset, Newman, and Moore (CNM)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: CNM recursively merges communities to maximize modularity gain, but it tends to produce
-    super-communities that swallow a large fraction of all nodes, even on synthetic networks with no significant
-    community structure. This artefact slows the algorithm considerably and makes it inapplicable to networks
-    of more than a million nodes.
+  why_it_failed: CNM recursively merges communities to maximize modularity gain, but
+    it tends to produce super-communities that swallow a large fraction of all nodes,
+    even on synthetic networks with no significant community structure. This artefact
+    slows the algorithm considerably and makes it inapplicable to networks of more
+    than a million nodes.
   span: s:007
 - approach: Simulated annealing for modularity optimization
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Simulated annealing achieves higher modularity than greedy methods but its computational
-    cost is prohibitive for large networks, limiting its applicability to much smaller networks where
-    it cannot compete on scale.
+  why_it_failed: Simulated annealing achieves higher modularity than greedy methods
+    but its computational cost is prohibitive for large networks, limiting its applicability
+    to much smaller networks where it cannot compete on scale.
   span: s:021
 operator_interface:
   requires:
@@ -73,57 +79,65 @@ operator_interface:
   - A coarse-grained weighted network at each level of the hierarchy
   - A locally optimal partition of the quality function (not guaranteed globally optimal)
   conflicts_with:
-  - Quality functions whose gain from a single-node move cannot be expressed in closed form from local
-    quantities
-  - Networks where the resolution limit of the quality function dominates and hides communities smaller
-    than a scale-dependent threshold
+  - Quality functions whose gain from a single-node move cannot be expressed in closed
+    form from local quantities
+  - Networks where the resolution limit of the quality function dominates and hides
+    communities smaller than a scale-dependent threshold
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'An iterative two-phase loop—local greedy assignment followed by structural coarsening—repeatedly
-    partitions a discrete system into groups by exploiting a locally computable gain formula, then collapses
-    each group into a single coarse element and recurses, yielding a multi-resolution hierarchy.
+  abstract_form: 'An iterative two-phase loop—local greedy assignment followed by
+    structural coarsening—repeatedly partitions a discrete system into groups by exploiting
+    a locally computable gain formula, then collapses each group into a single coarse
+    element and recurses, yielding a multi-resolution hierarchy.
 
     '
-  before_state: 'A discrete system of N elements with pairwise interaction weights and a global scalar
-    quality function whose exact optimization is computationally intractable (NP-hard or equivalent).
+  before_state: 'A discrete system of N elements with pairwise interaction weights
+    and a global scalar quality function whose exact optimization is computationally
+    intractable (NP-hard or equivalent).
 
     '
-  obstacle: 'Exact optimization of the global quality function is intractable; prior greedy agglomerative
-    methods produce degenerate coarse partitions that swallow most elements, and every candidate move
-    requires global recomputation, making both quality and scale prohibitive beyond small instances.
+  obstacle: 'Exact optimization of the global quality function is intractable; prior
+    greedy agglomerative methods produce degenerate coarse partitions that swallow
+    most elements, and every candidate move requires global recomputation, making
+    both quality and scale prohibitive beyond small instances.
 
     '
-  transformation: 'Phase 1: Initialize each element as its own group; sequentially evaluate each element''s
-    move to each neighboring group using a closed-form ΔQ depending only on five local quantities (internal
-    weight, total group weight, element degree, cross-weight, total system weight); move to the neighbor
-    yielding maximum positive gain; repeat until no single-element move improves the objective. Phase
-    2: Collapse each group into a super-element, summing inter-group weights and converting intra-group
-    links to self-loops, producing a coarser system. Iterate passes on the coarse system until convergence.
+  transformation: 'Phase 1: Initialize each element as its own group; sequentially
+    evaluate each element''s move to each neighboring group using a closed-form ΔQ
+    depending only on five local quantities (internal weight, total group weight,
+    element degree, cross-weight, total system weight); move to the neighbor yielding
+    maximum positive gain; repeat until no single-element move improves the objective.
+    Phase 2: Collapse each group into a super-element, summing inter-group weights
+    and converting intra-group links to self-loops, producing a coarser system. Iterate
+    passes on the coarse system until convergence.
 
     '
-  invariant_exploited: 'The global quality function is additively decomposable: the change in the objective
-    from relocating a single element depends only on that element''s local connectivity to the target
-    group and on precomputed global scalars, so ΔQ is O(degree) rather than O(N).
+  invariant_exploited: 'The global quality function is additively decomposable: the
+    change in the objective from relocating a single element depends only on that
+    element''s local connectivity to the target group and on precomputed global scalars,
+    so ΔQ is O(degree) rather than O(N).
 
     '
-  cost_paid: 'Greedy local moves guarantee only a local maximum of the quality function, not the global
-    optimum; the resolution limit of the quality function may prevent detection of groups below a scale-dependent
-    size threshold; intermediate hierarchy levels are not independently verified for accuracy.
+  cost_paid: 'Greedy local moves guarantee only a local maximum of the quality function,
+    not the global optimum; the resolution limit of the quality function may prevent
+    detection of groups below a scale-dependent size threshold; intermediate hierarchy
+    levels are not independently verified for accuracy.
 
     '
   preconditions:
-  - The global quality function must be expressible as a sum of per-group terms so that single-element
-    ΔQ admits a closed-form local expression
+  - The global quality function must be expressible as a sum of per-group terms so
+    that single-element ΔQ admits a closed-form local expression
   - The system must be representable as a graph (or hypergraph) with scalar edge weights
-  - A null-model baseline (e.g., degree-corrected configuration model) must be definable to penalize spurious
-    group merges
+  - A null-model baseline (e.g., degree-corrected configuration model) must be definable
+    to penalize spurious group merges
   failure_modes:
-  - Resolution limit — groups smaller than a scale-dependent threshold are undetectable and get merged
-    into larger groups
-  - Greedy local optima — the sequential single-element move strategy can become trapped in a partition
-    far from the global maximum
-  - Degenerate coarsening on structureless systems — on networks with no significant group structure,
-    the coarse-graining phase may still produce large super-groups, though less severely than pure agglomeration
+  - Resolution limit — groups smaller than a scale-dependent threshold are undetectable
+    and get merged into larger groups
+  - Greedy local optima — the sequential single-element move strategy can become trapped
+    in a partition far from the global maximum
+  - Degenerate coarsening on structureless systems — on networks with no significant
+    group structure, the coarse-graining phase may still produce large super-groups,
+    though less severely than pure agglomeration
 sources:
 - id: W2131681506
   title: Fast unfolding of communities in large networks
@@ -168,6 +182,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

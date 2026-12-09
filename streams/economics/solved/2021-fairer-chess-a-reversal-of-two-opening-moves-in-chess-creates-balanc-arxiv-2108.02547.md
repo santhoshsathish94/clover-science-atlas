@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2108.02547
 kind: solved_problem
-title: 'Fairer Chess: A Reversal of Two Opening Moves in Chess Creates Balance Between White and Black'
+title: 'Fairer Chess: A Reversal of Two Opening Moves in Chess Creates Balance Between
+  White and Black'
 year: 2021
 streams:
 - economics
@@ -12,124 +13,146 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 7b24bfb914570e8d5362aeeb94d6f1f738fb3258e2c1b88d2262f231182eb3a7
-one_sentence_insight: Reversing only the third and fourth moves of chess to create a Balanced Alternation
-  sequence (W/BB/WW/BW/BW/…) brackets the game between White- and Black-favorable extremes, making a draw
-  highly likely.
-the_trick: Identify two extreme move-order sequences—one that structurally favors White (standard WB/WB/WB…)
-  and one that favors Black (WBB/WB/WB…)—then construct a midpoint by giving Black a double move (BB)
-  immediately followed by White's double move (WW), so each side's early advantage cancels the other.
-  From the sixth move onward the sequence reverts to standard WB alternation, restoring just enough White
+one_sentence_insight: Reversing only the third and fourth moves of chess to create
+  a Balanced Alternation sequence (W/BB/WW/BW/BW/…) brackets the game between White-
+  and Black-favorable extremes, making a draw highly likely.
+the_trick: Identify two extreme move-order sequences—one that structurally favors
+  White (standard WB/WB/WB…) and one that favors Black (WBB/WB/WB…)—then construct
+  a midpoint by giving Black a double move (BB) immediately followed by White's double
+  move (WW), so each side's early advantage cancels the other. From the sixth move
+  onward the sequence reverts to standard WB alternation, restoring just enough White
   edge to neutralize Black's early boost.
-counterfactual: Without the reversal, standard chess structurally favors White because W precedes B in
-  every pair from the third move onward, and a Black-only double move (WBB/WB/WB…) swings the advantage
-  entirely to Black—neither ordering achieves balance.
+counterfactual: Without the reversal, standard chess structurally favors White because
+  W precedes B in every pair from the third move onward, and a Black-only double move
+  (WBB/WB/WB…) swings the advantage entirely to Black—neither ordering achieves balance.
 enabling_conditions:
-- The game tree is too large for brute-force verification, so structural bracketing arguments between
-  known extremes serve as a tractable proxy for proof.
-- A strong evaluation engine (Stockfish 13 NNUE) exists to empirically test whether resulting positions
-  are near 0.0 after the modified opening.
-- The modification must be minimal—only two moves reversed—to remain palatable to human players and preserve
-  existing opening theory structure.
+- The game tree is too large for brute-force verification, so structural bracketing
+  arguments between known extremes serve as a tractable proxy for proof.
+- A strong evaluation engine (Stockfish 13 NNUE) exists to empirically test whether
+  resulting positions are near 0.0 after the modified opening.
+- The modification must be minimal—only two moves reversed—to remain palatable to
+  human players and preserve existing opening theory structure.
 problem_structure:
-  objects: Finite move-order sequences over a two-symbol alphabet {W, B}, representing which player moves
-    at each ply, with optional double-move blocks where one player moves twice consecutively.
-  unknown: Whether a given move-order sequence produces a fair (draw-likely) game under optimal play,
-    or equivalently, which sequence minimizes first-mover advantage.
-  constraints: The full chess game tree is astronomically large, making backward induction or brute-force
-    verification intractable; any candidate rule change must preserve the basic structure of chess (standard
-    pieces, board, and rules) and remain simple enough for human adoption.
-  objective: Find a minimal, palatable modification to the move-order sequence that equalizes win probabilities
-    between White and Black, ideally forcing a draw under optimal play.
-  regime: Finite deterministic two-player perfect-information game with astronomically large game tree;
-    empirical evaluation via engine depth-limited search (Stockfish up to depth 49, Lc0 up to depth 30).
-  invariants: The first move is always White's; the total number of double-move blocks is fixed at two
-    (one BB, one WW); from the sixth move onward the alternation pattern matches standard chess (WB pairs).
+  objects: Finite move-order sequences over a two-symbol alphabet {W, B}, representing
+    which player moves at each ply, with optional double-move blocks where one player
+    moves twice consecutively.
+  unknown: Whether a given move-order sequence produces a fair (draw-likely) game
+    under optimal play, or equivalently, which sequence minimizes first-mover advantage.
+  constraints: The full chess game tree is astronomically large, making backward induction
+    or brute-force verification intractable; any candidate rule change must preserve
+    the basic structure of chess (standard pieces, board, and rules) and remain simple
+    enough for human adoption.
+  objective: Find a minimal, palatable modification to the move-order sequence that
+    equalizes win probabilities between White and Black, ideally forcing a draw under
+    optimal play.
+  regime: Finite deterministic two-player perfect-information game with astronomically
+    large game tree; empirical evaluation via engine depth-limited search (Stockfish
+    up to depth 49, Lc0 up to depth 30).
+  invariants: The first move is always White's; the total number of double-move blocks
+    is fixed at two (one BB, one WW); from the sixth move onward the alternation pattern
+    matches standard chess (WB pairs).
 failed_attempts:
-- approach: Brute-force backward induction over the full chess game tree (Zermelo-style verification)
+- approach: Brute-force backward induction over the full chess game tree (Zermelo-style
+    verification)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The astronomical number of choices in chess makes backward induction over the full game
-    tree computationally intractable, and even the fastest computers cannot brute-force verify whether
-    optimal play yields a draw [s:003][s:004].
+  why_it_failed: The astronomical number of choices in chess makes backward induction
+    over the full game tree computationally intractable, and even the fastest computers
+    cannot brute-force verify whether optimal play yields a draw [s:003][s:004].
   span: s:003
-- approach: Complex rule changes such as elimination of castling (Tomašev, Paquet, Hassabis, Kramnik 2020)
+- approach: Complex rule changes such as elimination of castling (Tomašev, Paquet,
+    Hassabis, Kramnik 2020)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior proposed rule changes are either too complex for adoption or not clearly aimed
-    at creating balance between the two sides, failing to offer a minimal and palatable fix [s:006].
+  why_it_failed: Prior proposed rule changes are either too complex for adoption or
+    not clearly aimed at creating balance between the two sides, failing to offer
+    a minimal and palatable fix [s:006].
   span: s:006
 - approach: Prouhet-Thue-Morse sequence and Marseillais chess (WW/BB/WW/BB/…)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These schemes allow more than two double moves (four in the first 16 moves for Prouhet-Thue-Morse)
-    or use double moves throughout, critically altering strategy and tactics far beyond what chess players
-    could readily adopt [s:012][s:013].
+  why_it_failed: These schemes allow more than two double moves (four in the first
+    16 moves for Prouhet-Thue-Morse) or use double moves throughout, critically altering
+    strategy and tactics far beyond what chess players could readily adopt [s:012][s:013].
   span: s:012
 operator_interface:
   requires:
   - A sequential two-party interaction with a known first-mover advantage
-  - A pair of extreme biased orderings (one favoring each party) that bracket the design space
-  - A structural metric of advantage (e.g., move-order precedence) that is monotone in the ordering
+  - A pair of extreme biased orderings (one favoring each party) that bracket the
+    design space
+  - A structural metric of advantage (e.g., move-order precedence) that is monotone
+    in the ordering
   produces:
   - A modified ordering that structurally interpolates between the two biased extremes
   - A palatable minimal-difference guarantee (fewest changes from the original ordering)
   conflicts_with:
-  - Systems where advantage is non-monotone in ordering or where deeper dynamics invert early-move favorability
-  - Domains where the two extremes are not clearly identifiable or not opposite in sign
+  - Systems where advantage is non-monotone in ordering or where deeper dynamics invert
+    early-move favorability
+  - Domains where the two extremes are not clearly identifiable or not opposite in
+    sign
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Identify two opposing biased orderings of a sequential two-party interaction, then construct
-    a minimal-permutation midpoint ordering that structurally brackets between them, offsetting each party''s
-    early advantage with a compensating later advantage to achieve equilibrium.
+  abstract_form: 'Identify two opposing biased orderings of a sequential two-party
+    interaction, then construct a minimal-permutation midpoint ordering that structurally
+    brackets between them, offsetting each party''s early advantage with a compensating
+    later advantage to achieve equilibrium.
 
     '
-  before_state: 'A sequential two-party interaction with a known structural advantage for one party due
-    to move-order precedence, where the advantage is monotone in the ordering and no simple rule change
-    has been shown to neutralize it.
+  before_state: 'A sequential two-party interaction with a known structural advantage
+    for one party due to move-order precedence, where the advantage is monotone in
+    the ordering and no simple rule change has been shown to neutralize it.
 
     '
-  obstacle: 'The first-mover advantage is structurally embedded in the ordering itself (W precedes B in
-    every pair), making it impossible to eliminate by removing the first move; brute-force verification
-    of fairness over the full interaction space is computationally intractable; and prior proposed modifications
-    are either too complex or fail to target the structural source of bias.
+  obstacle: 'The first-mover advantage is structurally embedded in the ordering itself
+    (W precedes B in every pair), making it impossible to eliminate by removing the
+    first move; brute-force verification of fairness over the full interaction space
+    is computationally intractable; and prior proposed modifications are either too
+    complex or fail to target the structural source of bias.
 
     '
-  transformation: '(1) Identify the two extreme biased orderings — one favoring each party — by analyzing
-    which party''s move precedes the other in each pair from a critical index onward. (2) Construct a
-    midpoint ordering by inserting a double-move for the disadvantaged party immediately after the advantaged
-    party''s double-move, then reverting to standard alternation. (3) Verify that the midpoint ordering
-    differs from the original by the minimal number of position swaps and that the tail reverts to the
-    original alternation pattern, creating a structural bracket between the two extremes.
+  transformation: '(1) Identify the two extreme biased orderings — one favoring each
+    party — by analyzing which party''s move precedes the other in each pair from
+    a critical index onward. (2) Construct a midpoint ordering by inserting a double-move
+    for the disadvantaged party immediately after the advantaged party''s double-move,
+    then reverting to standard alternation. (3) Verify that the midpoint ordering
+    differs from the original by the minimal number of position swaps and that the
+    tail reverts to the original alternation pattern, creating a structural bracket
+    between the two extremes.
 
     '
-  invariant_exploited: 'Monotonicity of advantage in move-order precedence: if W-before-B in every pair
-    favors White and B-before-W in every pair favors Black, then a sequence that gives Black an early
-    double-move advantage and White a compensating later double-move advantage, followed by standard alternation,
-    must lie between the two extremes in expected outcome.
+  invariant_exploited: 'Monotonicity of advantage in move-order precedence: if W-before-B
+    in every pair favors White and B-before-W in every pair favors Black, then a sequence
+    that gives Black an early double-move advantage and White a compensating later
+    double-move advantage, followed by standard alternation, must lie between the
+    two extremes in expected outcome.
 
     '
-  cost_paid: 'No formal proof of equilibrium is obtained — the bracketing argument is a structural postulate,
-    not a theorem; empirical verification covers only a small sample of initial configurations (four openings),
-    not the full interaction space; and the modified ordering requires participants to adjust their learned
+  cost_paid: 'No formal proof of equilibrium is obtained — the bracketing argument
+    is a structural postulate, not a theorem; empirical verification covers only a
+    small sample of initial configurations (four openings), not the full interaction
+    space; and the modified ordering requires participants to adjust their learned
     strategies for the new move sequence.
 
     '
   preconditions:
   - A sequential two-party interaction where advantage is monotone in move-order precedence
-  - Two clearly identifiable extreme biased orderings that are opposite in the direction of advantage
+  - Two clearly identifiable extreme biased orderings that are opposite in the direction
+    of advantage
   - A structural metric of advantage that can be decomposed into per-pair contributions
-  - The interaction space is large enough that brute-force equilibrium verification is infeasible
+  - The interaction space is large enough that brute-force equilibrium verification
+    is infeasible
   failure_modes:
-  - Advantage is non-monotone in ordering (e.g., deeper dynamics invert early-move favorability), breaking
-    the bracketing postulate
+  - Advantage is non-monotone in ordering (e.g., deeper dynamics invert early-move
+    favorability), breaking the bracketing postulate
   - The two extremes are not clearly opposite in sign, making the midpoint ill-defined
-  - Novel emergent tactics in the modified ordering systematically favor one side, violating the assumed
-    symmetry of early-move advantage
-  - The minimal-permutation constraint is too restrictive to achieve actual equilibrium, requiring more
-    changes than the operator permits
+  - Novel emergent tactics in the modified ordering systematically favor one side,
+    violating the assumed symmetry of early-move advantage
+  - The minimal-permutation constraint is too restrictive to achieve actual equilibrium,
+    requiring more changes than the operator permits
 sources:
 - id: ARXIV-2108.02547
-  title: 'Fairer Chess: A Reversal of Two Opening Moves in Chess Creates Balance Between White and Black'
+  title: 'Fairer Chess: A Reversal of Two Opening Moves in Chess Creates Balance Between
+    White and Black'
   url: https://arxiv.org/abs/2108.02547
 solves:
 - P-fairer-chess-a-reversal-of-two-opening-moves-in-chess-cr
@@ -173,6 +196,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

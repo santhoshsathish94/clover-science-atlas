@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1801.04130
 kind: solved_problem
-title: Interpretation of the vibrational spectra of glassy polymers using coarse-grained simulations
+title: Interpretation of the vibrational spectra of glassy polymers using coarse-grained
+  simulations
 year: 2018
 streams:
 - chemistry
@@ -12,139 +13,157 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 4917374456f02099ae04dbe222dc5a9a5c3112a017efbfc0d954d78d57ba7294
-one_sentence_insight: Increasing chain stiffness in coarse-grained polymer glasses pushes vibrational
-  modes from the low-frequency band into the high-frequency band, suppressing the Boson peak via structural
-  reorganisation.
-the_trick: Project each Hessian eigenvector onto a local bead-frame basis of three orthogonal directions—out-of-plane
-  rocking, in-plane perpendicular, and along-chain—so every vibrational mode is assigned a concrete physical
-  motion rather than remaining an anonymous eigenvalue. This decomposition reveals that the low-frequency
-  band is dominated by inter-chain LJ collective motions while the high-frequency band arises from FENE
-  skeletal backbone vibrations, and that bending stiffness selectively pushes perpendicular skeletal modes
-  upward in frequency.
-counterfactual: Without the eigenvector projection onto the local frame, the VDOS is just a histogram
-  of eigenfrequencies with no mechanistic interpretation, making it impossible to connect microstructural
-  changes like chain length or stiffness to specific spectral features such as the Boson peak. One would
-  see only two broad bands and could not identify which physical motions drive their evolution.
+one_sentence_insight: Increasing chain stiffness in coarse-grained polymer glasses
+  pushes vibrational modes from the low-frequency band into the high-frequency band,
+  suppressing the Boson peak via structural reorganisation.
+the_trick: Project each Hessian eigenvector onto a local bead-frame basis of three
+  orthogonal directions—out-of-plane rocking, in-plane perpendicular, and along-chain—so
+  every vibrational mode is assigned a concrete physical motion rather than remaining
+  an anonymous eigenvalue. This decomposition reveals that the low-frequency band
+  is dominated by inter-chain LJ collective motions while the high-frequency band
+  arises from FENE skeletal backbone vibrations, and that bending stiffness selectively
+  pushes perpendicular skeletal modes upward in frequency.
+counterfactual: Without the eigenvector projection onto the local frame, the VDOS
+  is just a histogram of eigenfrequencies with no mechanistic interpretation, making
+  it impossible to connect microstructural changes like chain length or stiffness
+  to specific spectral features such as the Boson peak. One would see only two broad
+  bands and could not identify which physical motions drive their evolution.
 enabling_conditions:
-- Coarse-grained Kremer-Grest bead-spring model with tunable three-body angular potentials allowing systematic
-  variation of chain length and stiffness
-- Harmonic approximation valid well below the glass transition temperature (T* = 0.1 vs Tg* ≈ 0.4–0.9),
-  enabling full Hessian diagonalisation
-- Local bead-frame basis construction from chain geometry (out-of-plane, in-plane perpendicular, along-chain)
-  to decompose eigenvectors into physical motions
-- Analytical L=3 toy model providing qualitative validation of the simulated spectral evolution with bending
-  stiffness
+- Coarse-grained Kremer-Grest bead-spring model with tunable three-body angular potentials
+  allowing systematic variation of chain length and stiffness
+- Harmonic approximation valid well below the glass transition temperature (T* = 0.1
+  vs Tg* ≈ 0.4–0.9), enabling full Hessian diagonalisation
+- Local bead-frame basis construction from chain geometry (out-of-plane, in-plane
+  perpendicular, along-chain) to decompose eigenvectors into physical motions
+- Analytical L=3 toy model providing qualitative validation of the simulated spectral
+  evolution with bending stiffness
 problem_structure:
-  objects: Coarse-grained polymer glass configurations of N beads connected by FENE bonds and three-body
-    angular potentials, with truncated-shifted LJ inter-chain interactions; the Hessian matrix in the
-    harmonic approximation whose eigenvalues give vibrational frequencies and whose eigenvectors encode
-    mode character.
-  unknown: The mapping from structural parameters (chain length L, bending stiffness κ_bend) to the vibrational
-    density of states (VDOS) band structure, including the mechanistic decomposition of each band into
-    physical motion types (inter-chain LJ vs. intra-chain FENE, rocking vs. stretching vs. bending).
-  constraints: Amorphous topology with no translational periodicity, ruling out group-theoretical methods;
-    harmonic approximation only valid well below Tg*; FENE bond length bounded by R₀ beyond which the
-    logarithmic potential diverges; angular stiffness capped at κ_bend/κ_FENE ≈ 1 before chain rupture.
-  objective: Establish how coarse-grained structural parameters (chain length, bending stiffness) map
-    onto VDOS spectral features—specifically the two-band splitting and Boson peak—and identify the physical
-    motions dominating each frequency regime.
-  regime: Amorphous polymer glasses quenched well below the glass transition temperature (T* = 0.1, Tg*
-    ≈ 0.4–0.9); chain lengths L = 2–50; stiffness parameters κ_bend from 0.0175 to 17.5; coarse-grained
-    bead-spring scale in reduced LJ units.
-  invariants: Total bead count and chain connectivity topology are fixed for each simulation; the rest
-    angle θ₀ = 109.5° is fixed by the three-body potential; the LJ rest position at 2^(1/6)σ and FENE
-    rest position at 0.96σ are fixed; the sum of all eigenvalues of the mass-weighted Hessian equals the
-    trace, conserving total force-constant stiffness.
+  objects: Coarse-grained polymer glass configurations of N beads connected by FENE
+    bonds and three-body angular potentials, with truncated-shifted LJ inter-chain
+    interactions; the Hessian matrix in the harmonic approximation whose eigenvalues
+    give vibrational frequencies and whose eigenvectors encode mode character.
+  unknown: The mapping from structural parameters (chain length L, bending stiffness
+    κ_bend) to the vibrational density of states (VDOS) band structure, including
+    the mechanistic decomposition of each band into physical motion types (inter-chain
+    LJ vs. intra-chain FENE, rocking vs. stretching vs. bending).
+  constraints: Amorphous topology with no translational periodicity, ruling out group-theoretical
+    methods; harmonic approximation only valid well below Tg*; FENE bond length bounded
+    by R₀ beyond which the logarithmic potential diverges; angular stiffness capped
+    at κ_bend/κ_FENE ≈ 1 before chain rupture.
+  objective: Establish how coarse-grained structural parameters (chain length, bending
+    stiffness) map onto VDOS spectral features—specifically the two-band splitting
+    and Boson peak—and identify the physical motions dominating each frequency regime.
+  regime: Amorphous polymer glasses quenched well below the glass transition temperature
+    (T* = 0.1, Tg* ≈ 0.4–0.9); chain lengths L = 2–50; stiffness parameters κ_bend
+    from 0.0175 to 17.5; coarse-grained bead-spring scale in reduced LJ units.
+  invariants: Total bead count and chain connectivity topology are fixed for each
+    simulation; the rest angle θ₀ = 109.5° is fixed by the three-body potential; the
+    LJ rest position at 2^(1/6)σ and FENE rest position at 0.96σ are fixed; the sum
+    of all eigenvalues of the mass-weighted Hessian equals the trace, conserving total
+    force-constant stiffness.
 failed_attempts:
 - approach: Wilson's GF-method combined with group theory for vibrational analysis
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Classical vibrational analysis methods require periodicity and translational symmetry,
-    which amorphous polymer glasses fundamentally lack because chain conformations in the disordered state
-    have no such symmetry, making group-theoretical decomposition inapplicable.
+  why_it_failed: Classical vibrational analysis methods require periodicity and translational
+    symmetry, which amorphous polymer glasses fundamentally lack because chain conformations
+    in the disordered state have no such symmetry, making group-theoretical decomposition
+    inapplicable.
   span: s:005
 - approach: Numerical diagonalisation of the full Hessian without mode decomposition
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Diagonalising the Hessian yields eigenfrequencies but does not by itself reveal which
-    physical motions—inter-chain versus intra-chain, bending versus stretching—dominate at each frequency,
-    leaving the VDOS as an uninterpretable histogram with no mechanistic link to structural parameters.
+  why_it_failed: Diagonalising the Hessian yields eigenfrequencies but does not by
+    itself reveal which physical motions—inter-chain versus intra-chain, bending versus
+    stretching—dominate at each frequency, leaving the VDOS as an uninterpretable
+    histogram with no mechanistic link to structural parameters.
   span: s:006
 - approach: Structural analysis without connection to spectral evolution
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The structural consequences of increasing chain stiffness—volumetric expansion, internal
-    stress accumulation, coordination number changes—were studied in isolation and never connected to
-    spectral changes, leaving a gap between structural and vibrational descriptions that prevented identifying
-    which microstructural rearrangement drives which spectral feature.
+  why_it_failed: The structural consequences of increasing chain stiffness—volumetric
+    expansion, internal stress accumulation, coordination number changes—were studied
+    in isolation and never connected to spectral changes, leaving a gap between structural
+    and vibrational descriptions that prevented identifying which microstructural
+    rearrangement drives which spectral feature.
   span: s:019
 operator_interface:
   requires:
-  - A system of coupled elements whose equilibrium geometry defines a local orthogonal frame at each element
-  - A harmonic (or near-harmonic) potential so that the Hessian is well-defined and positive semi-definite
-    at the minimum
-  - A tunable stiffness or coupling parameter whose variation induces measurable spectral redistribution
+  - A system of coupled elements whose equilibrium geometry defines a local orthogonal
+    frame at each element
+  - A harmonic (or near-harmonic) potential so that the Hessian is well-defined and
+    positive semi-definite at the minimum
+  - A tunable stiffness or coupling parameter whose variation induces measurable spectral
+    redistribution
   produces:
-  - A frequency-resolved decomposition of each eigenmode into physically distinct motion types (inter-element
-    vs. intra-element, bending vs. stretching)
-  - A monotonic mapping from structural parameter changes to spectral band weight redistribution
+  - A frequency-resolved decomposition of each eigenmode into physically distinct
+    motion types (inter-element vs. intra-element, bending vs. stretching)
+  - A monotonic mapping from structural parameter changes to spectral band weight
+    redistribution
   conflicts_with:
-  - Systems where the potential is strongly anharmonic at the operating temperature (harmonic approximation
-    invalid)
-  - Coupling constants large enough to drive elements beyond the domain of attraction of the potential
-    minimum (e.g., FENE bond rupture)
+  - Systems where the potential is strongly anharmonic at the operating temperature
+    (harmonic approximation invalid)
+  - Coupling constants large enough to drive elements beyond the domain of attraction
+    of the potential minimum (e.g., FENE bond rupture)
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'Project eigenvectors of a coupled-element system''s Hessian onto a locally defined orthogonal
-    basis derived from the equilibrium geometry, converting a featureless eigenfrequency histogram into
-    a physically resolved mode-character decomposition.
+  abstract_form: 'Project eigenvectors of a coupled-element system''s Hessian onto
+    a locally defined orthogonal basis derived from the equilibrium geometry, converting
+    a featureless eigenfrequency histogram into a physically resolved mode-character
+    decomposition.
 
     '
-  before_state: 'A set of eigenfrequencies and eigenvectors from diagonalising the Hessian of a disordered
-    coupled-element system, with no assignment of each mode to a specific physical motion type; the VDOS
-    is a single histogram of eigenvalues.
+  before_state: 'A set of eigenfrequencies and eigenvectors from diagonalising the
+    Hessian of a disordered coupled-element system, with no assignment of each mode
+    to a specific physical motion type; the VDOS is a single histogram of eigenvalues.
 
     '
-  obstacle: 'In systems lacking translational periodicity, group-theoretical mode classification is unavailable,
-    and raw eigenvectors carry no intrinsic label distinguishing inter-element collective motions from
-    intra-element skeletal motions, making spectral features mechanistically uninterpretable.
+  obstacle: 'In systems lacking translational periodicity, group-theoretical mode
+    classification is unavailable, and raw eigenvectors carry no intrinsic label distinguishing
+    inter-element collective motions from intra-element skeletal motions, making spectral
+    features mechanistically uninterpretable.
 
     '
-  transformation: 'For each element i, construct three orthonormal unit vectors from the local equilibrium
-    geometry (out-of-plane, in-plane perpendicular, along-chain). Project each eigenvector u_i(ω) onto
-    this local frame to obtain scalar weights per direction per frequency, yielding a resolved decomposition
-    of the VDOS into physically meaningful contributions.
+  transformation: 'For each element i, construct three orthonormal unit vectors from
+    the local equilibrium geometry (out-of-plane, in-plane perpendicular, along-chain).
+    Project each eigenvector u_i(ω) onto this local frame to obtain scalar weights
+    per direction per frequency, yielding a resolved decomposition of the VDOS into
+    physically meaningful contributions.
 
     '
-  invariant_exploited: 'Orthogonality of the local frame basis ensures a complete, non-redundant partition
-    of each eigenvector''s norm across the three directional channels; the harmonic approximation guarantees
-    that eigenvectors are well-defined and frequency-independent in character within each band.
+  invariant_exploited: 'Orthogonality of the local frame basis ensures a complete,
+    non-redundant partition of each eigenvector''s norm across the three directional
+    channels; the harmonic approximation guarantees that eigenvectors are well-defined
+    and frequency-independent in character within each band.
 
     '
-  cost_paid: 'One Hessian diagonalisation (O(N³) in system size N) plus O(N) projections per eigenvector;
-    the harmonic approximation neglects all anharmonic and thermal broadening effects; the local frame
-    is defined only at equilibrium and does not adapt to large displacements.
+  cost_paid: 'One Hessian diagonalisation (O(N³) in system size N) plus O(N) projections
+    per eigenvector; the harmonic approximation neglects all anharmonic and thermal
+    broadening effects; the local frame is defined only at equilibrium and does not
+    adapt to large displacements.
 
     '
   preconditions:
-  - The system must be at or near a mechanical energy minimum so the Hessian is positive semi-definite
-    (harmonic regime valid)
-  - The equilibrium geometry must unambiguously define a local orthogonal frame at each element (no degenerate
-    or collinear configurations)
-  - A continuous structural parameter (e.g., stiffness) must exist whose variation produces measurable
-    spectral evolution for the decomposition to be informative
+  - The system must be at or near a mechanical energy minimum so the Hessian is positive
+    semi-definite (harmonic regime valid)
+  - The equilibrium geometry must unambiguously define a local orthogonal frame at
+    each element (no degenerate or collinear configurations)
+  - A continuous structural parameter (e.g., stiffness) must exist whose variation
+    produces measurable spectral evolution for the decomposition to be informative
   failure_modes:
-  - When coupling strengths become large enough to push elements beyond the potential's domain of attraction,
-    the harmonic expansion diverges and eigenvector projections lose physical meaning
-  - In systems with near-degenerate eigenvalues, the projection weights become basis-dependent within
-    the degenerate subspace, obscuring mode assignment
-  - At temperatures where anharmonic effects are significant, the equilibrium-frame projection does not
-    capture time-averaged or thermally broadened mode character
+  - When coupling strengths become large enough to push elements beyond the potential's
+    domain of attraction, the harmonic expansion diverges and eigenvector projections
+    lose physical meaning
+  - In systems with near-degenerate eigenvalues, the projection weights become basis-dependent
+    within the degenerate subspace, obscuring mode assignment
+  - At temperatures where anharmonic effects are significant, the equilibrium-frame
+    projection does not capture time-averaged or thermally broadened mode character
 sources:
 - id: ARXIV-1801.04130
-  title: Interpretation of the vibrational spectra of glassy polymers using coarse-grained simulations
+  title: Interpretation of the vibrational spectra of glassy polymers using coarse-grained
+    simulations
   url: https://arxiv.org/abs/1801.04130
 solves:
 - P-interpretation-of-the-vibrational-spectra-of-glassy-poly
@@ -187,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

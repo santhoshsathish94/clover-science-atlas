@@ -12,82 +12,97 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: ea27dde7412a0e0720527e406d3ebf5208983b0431fe46127c60b73eab259857
-one_sentence_insight: When large institutional investors hold significant stakes in competing firms, those
-  firms compete less aggressively, raising prices for consumers.
-the_trick: The authors construct a Modified Herfindahl-Hirschman Index (MHHI) that decomposes total market
-  concentration into standard industry concentration (HHI) and a common-ownership component (MHHI delta),
-  isolating the pricing effect of shared shareholders. They then exploit BlackRock's 2009 acquisition
-  of Barclays Global Investors as a quasi-exogenous shock to common ownership, breaking the reverse-causality
+one_sentence_insight: When large institutional investors hold significant stakes in
+  competing firms, those firms compete less aggressively, raising prices for consumers.
+the_trick: The authors construct a Modified Herfindahl-Hirschman Index (MHHI) that
+  decomposes total market concentration into standard industry concentration (HHI)
+  and a common-ownership component (MHHI delta), isolating the pricing effect of shared
+  shareholders. They then exploit BlackRock's 2009 acquisition of Barclays Global
+  Investors as a quasi-exogenous shock to common ownership, breaking the reverse-causality
   loop that plagues simple cross-industry regressions.
-counterfactual: Without the MHHI decomposition, antitrust authorities would measure market concentration
-  that is roughly ten times smaller than the true economic concentration implied by shared investor portfolios.
-  Without the quasi-exogenous merger shock, any observed correlation between common ownership and prices
-  remains ambiguous because higher prices could themselves drive ownership changes.
+counterfactual: Without the MHHI decomposition, antitrust authorities would measure
+  market concentration that is roughly ten times smaller than the true economic concentration
+  implied by shared investor portfolios. Without the quasi-exogenous merger shock,
+  any observed correlation between common ownership and prices remains ambiguous because
+  higher prices could themselves drive ownership changes.
 enabling_conditions:
-- High-quality route-level price and quantity data publicly available in the US domestic airline industry
-- A plausibly exogenous portfolio-merger event (BlackRock-BGI 2009) whose variation in common ownership
-  is unrelated to expected airline pricing
-- Institutional investors holding 70-80% of US publicly traded firms, creating measurable common-ownership
-  overlap
-- Proportional-control assumption linking shareholder incentives to firm behavior, with robustness checks
-  for alternative governance frictions
+- High-quality route-level price and quantity data publicly available in the US domestic
+  airline industry
+- A plausibly exogenous portfolio-merger event (BlackRock-BGI 2009) whose variation
+  in common ownership is unrelated to expected airline pricing
+- Institutional investors holding 70-80% of US publicly traded firms, creating measurable
+  common-ownership overlap
+- Proportional-control assumption linking shareholder incentives to firm behavior,
+  with robustness checks for alternative governance frictions
 problem_structure:
-  objects: Market shares per firm, ownership matrices mapping each investor to fractional stakes in each
-    firm, route-level prices and quantities, and concentration indices (HHI, MHHI, MHHI delta).
-  unknown: The causal effect of common ownership concentration (MHHI delta) on product prices, net of
-    traditional industry concentration and controls.
-  constraints: Reverse causality between prices and ownership changes must be ruled out; omitted-variable
-    bias from unobserved route or firm characteristics; identification requires exogenous variation in
-    common ownership independent of pricing expectations.
-  objective: Identify and quantify the causal price premium attributable to common ownership, decomposed
-    from standard concentration effects.
-  regime: Cross-sectional and within-route variation in US airline markets with high institutional ownership
-    density; quasi-experimental event-study regime around a single large portfolio merger.
-  invariants: Market shares sum to one within each route; MHHI decomposes additively into HHI plus MHHI
-    delta; ownership weights are non-negative and sum to one per firm across investors.
+  objects: Market shares per firm, ownership matrices mapping each investor to fractional
+    stakes in each firm, route-level prices and quantities, and concentration indices
+    (HHI, MHHI, MHHI delta).
+  unknown: The causal effect of common ownership concentration (MHHI delta) on product
+    prices, net of traditional industry concentration and controls.
+  constraints: Reverse causality between prices and ownership changes must be ruled
+    out; omitted-variable bias from unobserved route or firm characteristics; identification
+    requires exogenous variation in common ownership independent of pricing expectations.
+  objective: Identify and quantify the causal price premium attributable to common
+    ownership, decomposed from standard concentration effects.
+  regime: Cross-sectional and within-route variation in US airline markets with high
+    institutional ownership density; quasi-experimental event-study regime around
+    a single large portfolio merger.
+  invariants: Market shares sum to one within each route; MHHI decomposes additively
+    into HHI plus MHHI delta; ownership weights are non-negative and sum to one per
+    firm across investors.
 failed_attempts:
-- approach: Simple cross-industry or cross-firm regressions of common ownership on profit margins or price-cost
-    margins
+- approach: Simple cross-industry or cross-firm regressions of common ownership on
+    profit margins or price-cost margins
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Correlations of common ownership and price-cost margins across firms or industries lack
-    causal interpretation because higher prices might cause ownership changes rather than the reverse,
-    and omitted controls confound the relationship.
+  why_it_failed: Correlations of common ownership and price-cost margins across firms
+    or industries lack causal interpretation because higher prices might cause ownership
+    changes rather than the reverse, and omitted controls confound the relationship.
   span: s:005
-- approach: Prior empirical literature assuming common ownership by financial institutions does not matter
-    for firms' objectives or product market outcomes
+- approach: Prior empirical literature assuming common ownership by financial institutions
+    does not matter for firms' objectives or product market outcomes
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Previous studies failed to examine effects of common ownership on product prices, focusing
-    instead on profit margins or market share growth, leaving the consumer-price channel entirely unmeasured.
+  why_it_failed: Previous studies failed to examine effects of common ownership on
+    product prices, focusing instead on profit margins or market share growth, leaving
+    the consumer-price channel entirely unmeasured.
   span: s:009
-- approach: Traditional antitrust concentration measurement ignoring beneficial ownership by financial
-    investors
+- approach: Traditional antitrust concentration measurement ignoring beneficial ownership
+    by financial investors
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Regulators traditionally ignore beneficial ownership by financial investors when calculating
-    market concentration, focusing only on direct competitors, which means the hidden social cost of reduced
-    competition from shared shareholders goes completely unmeasured.
+  why_it_failed: Regulators traditionally ignore beneficial ownership by financial
+    investors when calculating market concentration, focusing only on direct competitors,
+    which means the hidden social cost of reduced competition from shared shareholders
+    goes completely unmeasured.
   span: s:011
 operator_interface:
   requires:
   - A set of agents with measurable market shares or influence weights
   - A bipartite ownership/participation matrix mapping agents to external stakeholders
-  - A quasi-exogenous shock or instrument that varies stakeholder overlap independently of agent behavior
-  - Route-level or granular outcome data enabling within-unit (not just cross-sectional) variation
+  - A quasi-exogenous shock or instrument that varies stakeholder overlap independently
+    of agent behavior
+  - Route-level or granular outcome data enabling within-unit (not just cross-sectional)
+    variation
   produces:
-  - A decomposed concentration metric separating baseline concentration from stakeholder-overlap concentration
-  - A causal estimate of the effect of stakeholder overlap on agent behavior, purged of reverse causality
-  - A robustness-verified magnitude bound on the behavioral distortion attributable to shared ownership
+  - A decomposed concentration metric separating baseline concentration from stakeholder-overlap
+    concentration
+  - A causal estimate of the effect of stakeholder overlap on agent behavior, purged
+    of reverse causality
+  - A robustness-verified magnitude bound on the behavioral distortion attributable
+    to shared ownership
   conflicts_with:
-  - Markets where governance or informational frictions fully prevent stakeholders from influencing agent
-    decisions
-  - Settings where the quasi-exogenous shock is correlated with anticipated outcome changes (violating
-    exclusion restriction)
-  - Markets dominated by state control or bankruptcy where private ownership incentives are inoperative
+  - Markets where governance or informational frictions fully prevent stakeholders
+    from influencing agent decisions
+  - Settings where the quasi-exogenous shock is correlated with anticipated outcome
+    changes (violating exclusion restriction)
+  - Markets dominated by state control or bankruptcy where private ownership incentives
+    are inoperative
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Decompose a composite concentration measure into a baseline component and an
+  abstract_form: 'Decompose a composite concentration measure into a baseline component
+    and an
 
     overlap-attributable component, then use a quasi-exogenous portfolio-merger shock
 
@@ -105,7 +120,8 @@ operator_card:
     metrics that only count direct market shares.
 
     '
-  obstacle: 'Cross-sectional correlation between stakeholder overlap and agent outcomes is
+  obstacle: 'Cross-sectional correlation between stakeholder overlap and agent outcomes
+    is
 
     confounded by reverse causality (outcomes may drive ownership changes) and by
 
@@ -114,7 +130,8 @@ operator_card:
     network, underestimating effective concentration by an order of magnitude.
 
     '
-  transformation: '(1) Construct a modified concentration index MHHI = sum_k (sum_j alpha_kj * s_j)^2
+  transformation: '(1) Construct a modified concentration index MHHI = sum_k (sum_j
+    alpha_kj * s_j)^2
 
     over all stakeholders k, where alpha_kj is stakeholder k''s share in agent j and
 
@@ -131,7 +148,8 @@ operator_card:
     outcomes do not predict future MHHI_delta changes.
 
     '
-  invariant_exploited: 'Algebraic additivity of the Herfindahl decomposition: MHHI = HHI + MHHI_delta,
+  invariant_exploited: 'Algebraic additivity of the Herfindahl decomposition: MHHI
+    = HHI + MHHI_delta,
 
     which cleanly separates baseline market concentration from the incremental
 
@@ -140,7 +158,8 @@ operator_card:
     as a standalone treatment variable in the IV regression.
 
     '
-  cost_paid: 'Reliance on a single quasi-exogenous event (the stakeholder merger) limits
+  cost_paid: 'Reliance on a single quasi-exogenous event (the stakeholder merger)
+    limits
 
     external validity; the proportional-control assumption may not hold when
 
@@ -154,17 +173,19 @@ operator_card:
   preconditions:
   - Granular agent-level outcome data (not just aggregate industry averages)
   - A measurable bipartite ownership/participation matrix with sufficient variation
-  - At least one quasi-exogenous shock that changes stakeholder overlap without being anticipated by agents
-  - Stakeholders have at least some governance or informational channel to influence agent decisions
+  - At least one quasi-exogenous shock that changes stakeholder overlap without being
+    anticipated by agents
+  - Stakeholders have at least some governance or informational channel to influence
+    agent decisions
   failure_modes:
-  - If governance frictions fully insulate agents from stakeholder influence, MHHI_delta has no causal
-    effect and the IV estimate is zero by construction
-  - If the quasi-exogenous shock is correlated with anticipated outcome changes, the exclusion restriction
-    fails and the IV is biased
-  - In markets with extreme concentration or state ownership, the proportional-control assumption breaks
-    down and MHHI_delta loses interpretability
-  - When stakeholder portfolios are too diversified (near-equal weights across all agents), MHHI_delta
-    can be negative or near-zero, masking incentive alignment
+  - If governance frictions fully insulate agents from stakeholder influence, MHHI_delta
+    has no causal effect and the IV estimate is zero by construction
+  - If the quasi-exogenous shock is correlated with anticipated outcome changes, the
+    exclusion restriction fails and the IV is biased
+  - In markets with extreme concentration or state ownership, the proportional-control
+    assumption breaks down and MHHI_delta loses interpretability
+  - When stakeholder portfolios are too diversified (near-equal weights across all
+    agents), MHHI_delta can be negative or near-zero, masking incentive alignment
 sources:
 - id: W2887416572
   title: Anticompetitive Effects of Common Ownership
@@ -210,6 +231,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

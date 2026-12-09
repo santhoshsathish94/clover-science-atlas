@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4513196
 kind: solved_problem
-title: 'Naturalistic Developmental Behavioral Interventions: Empirically Validated Treatments for Autism
-  Spectrum Disorder'
+title: 'Naturalistic Developmental Behavioral Interventions: Empirically Validated
+  Treatments for Autism Spectrum Disorder'
 year: 2015
 streams:
 - neuroscience
@@ -13,160 +13,183 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 1c1644142f9dc39a0a9238b7925b9e562c333d896c06f77f1354c570898a5368
-one_sentence_insight: NDBIs succeed by fusing behavioral learning science with developmental understanding,
-  embedding teaching in natural motivating contexts where the child's own goal becomes the reinforcer.
-the_trick: Replace arbitrary response-reward contingencies (candy for saying "car") with natural contingencies
-  where the child's continued access to preferred materials or participation in preferred routines serves
-  as the reinforcer. Embed teaching within child-preferred activities and target developmental precursors
-  like joint attention and imitation, which catalyze broader language and cognitive gains through cross-domain
-  integration.
-counterfactual: Without naturalistic embedding, children fail to generalize newly learned skills across
-  environments, develop escape and avoidance behaviors, show lack of spontaneity, and become overdependent
-  on prompts. Skills learned in artificial decontextualized settings simply do not transfer to real-world
-  contexts.
+one_sentence_insight: NDBIs succeed by fusing behavioral learning science with developmental
+  understanding, embedding teaching in natural motivating contexts where the child's
+  own goal becomes the reinforcer.
+the_trick: Replace arbitrary response-reward contingencies (candy for saying "car")
+  with natural contingencies where the child's continued access to preferred materials
+  or participation in preferred routines serves as the reinforcer. Embed teaching
+  within child-preferred activities and target developmental precursors like joint
+  attention and imitation, which catalyze broader language and cognitive gains through
+  cross-domain integration.
+counterfactual: Without naturalistic embedding, children fail to generalize newly
+  learned skills across environments, develop escape and avoidance behaviors, show
+  lack of spontaneity, and become overdependent on prompts. Skills learned in artificial
+  decontextualized settings simply do not transfer to real-world contexts.
 enabling_conditions:
-- Early identification of ASD at younger ages to enable intervention during critical developmental windows
-- Availability of rigorous behavioral learning principles (modeling, shaping, chaining, prompting, differential
-  reinforcement) to pair with developmental sequencing
-- Fidelity of implementation assessments and systematic data collection to adapt intervention to each
-  child's needs
-- Environmental arrangement strategies (controlling access, playful obstruction, expectant waiting) to
-  elicit child initiation
-- Shared instructional control between child and therapist rather than adult-directed discrete trials
+- Early identification of ASD at younger ages to enable intervention during critical
+  developmental windows
+- Availability of rigorous behavioral learning principles (modeling, shaping, chaining,
+  prompting, differential reinforcement) to pair with developmental sequencing
+- Fidelity of implementation assessments and systematic data collection to adapt intervention
+  to each child's needs
+- Environmental arrangement strategies (controlling access, playful obstruction, expectant
+  waiting) to elicit child initiation
+- Shared instructional control between child and therapist rather than adult-directed
+  discrete trials
 problem_structure:
-  objects: Three-part behavioral contingencies (antecedent-response-consequence), developmental skill
-    hierarchies, natural reinforcement functions, and cross-domain integration maps linking social, language,
-    cognitive, play, and motor domains.
-  unknown: The mapping from intervention design parameters (naturalness of reinforcement, developmental
-    sequencing, environmental arrangement) to generalized skill acquisition rates across environments
-    and contexts.
-  constraints: Teaching must follow developmental sequences targeting the zone of proximal development;
-    reinforcement must be natural to the child's own goal; skills must be embedded in routines and play
-    activities; implementation fidelity must be maintained; individualized goal-setting is required per
-    child.
-  objective: Maximize generalized skill acquisition across multiple environments while minimizing escape/avoidance
-    behaviors, prompt dependency, and failure to transfer learned skills to natural contexts.
-  regime: Early childhood developmental regime where children are in the zone of proximal development
-    for foundational social-communication and cognitive skills, with intervention timing critical relative
-    to developmental windows.
-  invariants: Three-part contingency structure (antecedent-response-consequence) is preserved across all
-    NDBIs; developmental sequencing order is invariant; cross-domain integration between social, language,
-    and cognitive domains is a conserved requirement for generalization.
+  objects: Three-part behavioral contingencies (antecedent-response-consequence),
+    developmental skill hierarchies, natural reinforcement functions, and cross-domain
+    integration maps linking social, language, cognitive, play, and motor domains.
+  unknown: The mapping from intervention design parameters (naturalness of reinforcement,
+    developmental sequencing, environmental arrangement) to generalized skill acquisition
+    rates across environments and contexts.
+  constraints: Teaching must follow developmental sequences targeting the zone of
+    proximal development; reinforcement must be natural to the child's own goal; skills
+    must be embedded in routines and play activities; implementation fidelity must
+    be maintained; individualized goal-setting is required per child.
+  objective: Maximize generalized skill acquisition across multiple environments while
+    minimizing escape/avoidance behaviors, prompt dependency, and failure to transfer
+    learned skills to natural contexts.
+  regime: Early childhood developmental regime where children are in the zone of proximal
+    development for foundational social-communication and cognitive skills, with intervention
+    timing critical relative to developmental windows.
+  invariants: Three-part contingency structure (antecedent-response-consequence) is
+    preserved across all NDBIs; developmental sequencing order is invariant; cross-domain
+    integration between social, language, and cognitive domains is a conserved requirement
+    for generalization.
 failed_attempts:
 - approach: Discrete Trial Training (DTT) with arbitrary response-reward contingencies
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Skills learned in artificial, decontextualized settings with arbitrary contingencies
-    (e.g., candy for saying "car" rather than the car itself) failed to generalize across environments,
-    produced escape and avoidance behaviors, suppressed spontaneity, and created overdependence on prompts
-    because the learning landscape had a discontinuity between trained contexts and real-world contexts.
+  why_it_failed: Skills learned in artificial, decontextualized settings with arbitrary
+    contingencies (e.g., candy for saying "car" rather than the car itself) failed
+    to generalize across environments, produced escape and avoidance behaviors, suppressed
+    spontaneity, and created overdependence on prompts because the learning landscape
+    had a discontinuity between trained contexts and real-world contexts.
   span: s:006
-- approach: Developmental approaches operating without behavioral learning science principles
+- approach: Developmental approaches operating without behavioral learning science
+    principles
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Developmental researchers were less attuned to learning science principles crucial for
-    rapid skill building, leaving a critical observable—the rate and robustness of skill acquisition through
-    systematic reinforcement—unmeasured and unoptimized, resulting in interventions that understood how
-    children develop but could not efficiently accelerate learning.
+  why_it_failed: Developmental researchers were less attuned to learning science principles
+    crucial for rapid skill building, leaving a critical observable—the rate and robustness
+    of skill acquisition through systematic reinforcement—unmeasured and unoptimized,
+    resulting in interventions that understood how children develop but could not
+    efficiently accelerate learning.
   span: s:022
 - approach: Chronological-age-based skill sequencing ignoring developmental readiness
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Teaching skills at chronological rather than developmental age led to poorer acquisition,
-    generalization, and maintenance because the intervention operated outside the regime where the child
-    was developmentally ready to integrate new skills, causing performance to plateau or degrade regardless
-    of instructional intensity.
+  why_it_failed: Teaching skills at chronological rather than developmental age led
+    to poorer acquisition, generalization, and maintenance because the intervention
+    operated outside the regime where the child was developmentally ready to integrate
+    new skills, causing performance to plateau or degrade regardless of instructional
+    intensity.
   span: s:018
-- approach: Proliferation of multiple interventions with different names but common features
+- approach: Proliferation of multiple interventions with different names but common
+    features
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The field suffered from multiple interventions with different names but common underlying
-    features, creating confusion for families and providers and making it impossible to identify which
-    specific components drove outcomes, confounding attribution of treatment effects to particular mechanisms.
+  why_it_failed: The field suffered from multiple interventions with different names
+    but common underlying features, creating confusion for families and providers
+    and making it impossible to identify which specific components drove outcomes,
+    confounding attribution of treatment effects to particular mechanisms.
   span: s:002
 operator_interface:
   requires:
-  - A set of child-preferred motivating activities identifiable as simple action sequences with predictable
-    contingencies
-  - A developmental assessment establishing the current skill level and zone of proximal development for
-    goal selection
-  - A systematic data-collection mechanism (trial-by-trial, interval, or probe recording) to adapt intervention
-    in real time
-  - A trained implementer capable of shared-control modulation (not rigid antecedent-response delivery)
+  - A set of child-preferred motivating activities identifiable as simple action sequences
+    with predictable contingencies
+  - A developmental assessment establishing the current skill level and zone of proximal
+    development for goal selection
+  - A systematic data-collection mechanism (trial-by-trial, interval, or probe recording)
+    to adapt intervention in real time
+  - A trained implementer capable of shared-control modulation (not rigid antecedent-response
+    delivery)
   produces:
-  - Skills acquired in natural contexts with built-in generalization across materials, settings, and people
-  - Reduced escape/avoidance behavior through alignment of task demands with child preferences
-  - Targeted developmental precursors (joint attention, imitation) that facilitate downstream cross-domain
-    skill acquisition
+  - Skills acquired in natural contexts with built-in generalization across materials,
+    settings, and people
+  - Reduced escape/avoidance behavior through alignment of task demands with child
+    preferences
+  - Targeted developmental precursors (joint attention, imitation) that facilitate
+    downstream cross-domain skill acquisition
   conflicts_with:
-  - Purely arbitrary response-reward contingencies unlinked to the child's intrinsic goal
+  - Purely arbitrary response-reward contingencies unlinked to the child's intrinsic
+    goal
   - Instructional contexts that prohibit child initiation or shared control
-  - Implementation without fidelity monitoring, where manualization alone is insufficient for accurate
-    delivery
+  - Implementation without fidelity monitoring, where manualization alone is insufficient
+    for accurate delivery
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace an arbitrary external reward mapping with a natural-contingency mapping where
-    the system''s own goal-aligned activity serves as the reinforcement signal, embed the learning process
-    within the preferred activity context, and target precursor skills along a developmental sequence
-    to unify skill acquisition, generalization, and motivation into a single integrated intervention framework.
+  abstract_form: 'Replace an arbitrary external reward mapping with a natural-contingency
+    mapping where the system''s own goal-aligned activity serves as the reinforcement
+    signal, embed the learning process within the preferred activity context, and
+    target precursor skills along a developmental sequence to unify skill acquisition,
+    generalization, and motivation into a single integrated intervention framework.
 
     '
-  before_state: 'A learning system operating under discrete, decontextualized trials where reinforcement
-    is externally imposed (arbitrary response-reward contingencies), skills are acquired in isolation
-    from meaningful contexts, and the learner is a passive recipient of structured prompts with no initiation
-    role.
+  before_state: 'A learning system operating under discrete, decontextualized trials
+    where reinforcement is externally imposed (arbitrary response-reward contingencies),
+    skills are acquired in isolation from meaningful contexts, and the learner is
+    a passive recipient of structured prompts with no initiation role.
 
     '
-  obstacle: 'Skills acquired under arbitrary contingencies in artificial contexts fail to generalize to
-    natural environments; the learner develops prompt dependency, escape/avoidance responses, and lack
-    of spontaneity because the reinforcement structure is orthogonal to the learner''s intrinsic goal
-    structure.
+  obstacle: 'Skills acquired under arbitrary contingencies in artificial contexts
+    fail to generalize to natural environments; the learner develops prompt dependency,
+    escape/avoidance responses, and lack of spontaneity because the reinforcement
+    structure is orthogonal to the learner''s intrinsic goal structure.
 
     '
-  transformation: '(1) Identify the learner''s preferred activity and model it as a simple action sequence
-    with highly predictable internal contingencies. (2) Embed teaching opportunities within that activity
-    so the learner''s continued engagement serves as natural reinforcement. (3) Arrange the environment
-    to require learner initiation (controlling access, playful obstruction, expectant waiting). (4) Apply
-    behavioral shaping strategies (modeling, chaining, prompting, differential reinforcement) within the
-    natural activity to expand complexity. (5) Select targets along a developmental sequence at the learner''s
-    zone of proximal development. (6) Collect systematic data to adapt in real time.
+  transformation: '(1) Identify the learner''s preferred activity and model it as
+    a simple action sequence with highly predictable internal contingencies. (2) Embed
+    teaching opportunities within that activity so the learner''s continued engagement
+    serves as natural reinforcement. (3) Arrange the environment to require learner
+    initiation (controlling access, playful obstruction, expectant waiting). (4) Apply
+    behavioral shaping strategies (modeling, chaining, prompting, differential reinforcement)
+    within the natural activity to expand complexity. (5) Select targets along a developmental
+    sequence at the learner''s zone of proximal development. (6) Collect systematic
+    data to adapt in real time.
 
     '
-  invariant_exploited: 'The alignment invariant between the learner''s intrinsic goal and the reinforcement
-    structure: when the consequence of a response is the continuation or enhancement of the learner''s
-    own preferred activity (rather than an unrelated external reward), the learning rate increases because
-    the reinforcement is self-sustaining and context-bound, eliminating the generalization gap between
-    training and natural environments.
+  invariant_exploited: 'The alignment invariant between the learner''s intrinsic goal
+    and the reinforcement structure: when the consequence of a response is the continuation
+    or enhancement of the learner''s own preferred activity (rather than an unrelated
+    external reward), the learning rate increases because the reinforcement is self-sustaining
+    and context-bound, eliminating the generalization gap between training and natural
+    environments.
 
     '
-  cost_paid: 'Requires individualized developmental assessment to identify motivating activities and select
-    targets at the correct developmental level; requires trained implementers with ongoing coaching and
-    fidelity monitoring (manualization alone is insufficient); requires real-time data collection infrastructure;
-    slower discrete-skill acquisition compared to highly structured approaches in the short term, trading
+  cost_paid: 'Requires individualized developmental assessment to identify motivating
+    activities and select targets at the correct developmental level; requires trained
+    implementers with ongoing coaching and fidelity monitoring (manualization alone
+    is insufficient); requires real-time data collection infrastructure; slower discrete-skill
+    acquisition compared to highly structured approaches in the short term, trading
     speed of initial acquisition for durability and generalization.
 
     '
   preconditions:
-  - At least one clearly identifiable preferred activity or routine exists that can serve as the embedding
-    context
-  - A developmental assessment tool is available to establish the learner's current skill level and next
-    developmental targets
-  - The implementer has received training in shared-control strategies and environmental arrangement,
-    not just discrete-trial delivery
-  - A systematic data-collection mechanism is in place to monitor progress and adapt goals
+  - At least one clearly identifiable preferred activity or routine exists that can
+    serve as the embedding context
+  - A developmental assessment tool is available to establish the learner's current
+    skill level and next developmental targets
+  - The implementer has received training in shared-control strategies and environmental
+    arrangement, not just discrete-trial delivery
+  - A systematic data-collection mechanism is in place to monitor progress and adapt
+    goals
   failure_modes:
-  - Implementation fidelity is not monitored, leading to drift back toward arbitrary or decontextualized
-    delivery
-  - The learner has no identifiable preferred activity, making natural-contingency embedding impossible
-    without first establishing motivating operations
-  - Targets are selected at chronological rather than developmental level, violating the zone-of-proximal-development
-    precondition and degrading acquisition and generalization
-  - The intervention is implemented without behavioral strategies (shaping, chaining, differential reinforcement),
-    reducing it to unstructured play with no systematic skill-building mechanism
+  - Implementation fidelity is not monitored, leading to drift back toward arbitrary
+    or decontextualized delivery
+  - The learner has no identifiable preferred activity, making natural-contingency
+    embedding impossible without first establishing motivating operations
+  - Targets are selected at chronological rather than developmental level, violating
+    the zone-of-proximal-development precondition and degrading acquisition and generalization
+  - The intervention is implemented without behavioral strategies (shaping, chaining,
+    differential reinforcement), reducing it to unstructured play with no systematic
+    skill-building mechanism
 sources:
 - id: PMC-4513196
-  title: 'Naturalistic Developmental Behavioral Interventions: Empirically Validated Treatments for Autism
-    Spectrum Disorder'
+  title: 'Naturalistic Developmental Behavioral Interventions: Empirically Validated
+    Treatments for Autism Spectrum Disorder'
   url: https://doi.org/10.1007/s10803-015-2407-8
 solves:
 - P-naturalistic-developmental-behavioral-interventions-empi
@@ -211,6 +234,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

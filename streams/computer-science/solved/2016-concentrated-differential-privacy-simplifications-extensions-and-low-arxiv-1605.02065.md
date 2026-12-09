@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1605.02065
 kind: solved_problem
-title: 'Concentrated Differential Privacy: Simplifications, Extensions, and Lower Bounds'
+title: 'Concentrated Differential Privacy: Simplifications, Extensions, and Lower
+  Bounds'
 year: 2016
 streams:
 - computer-science
@@ -12,61 +13,70 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 7dbf675585ebec1ee2aded54234cd0553a632426083e1ede9254f06d9945f580
-one_sentence_insight: Reformulating concentrated differential privacy via Rényi divergence yields a single-parameter
-  definition that composes additively, survives postprocessing, and is exactly tight for the Gaussian
-  mechanism.
-the_trick: Replace the two-part mean-concentrated DP definition (which separately bounds the mean and
-  subgaussian concentration of privacy loss) with a single Rényi-divergence bound D_α(M(x)‖M(x')) ≤ ε
-  + αλ for all α > 1. This is equivalent to bounding the moment generating function of the privacy loss
-  random variable Z, forcing Z to be subgaussian with small mean, and because Rényi divergence is both
-  additive under composition and monotone under postprocessing, the new definition automatically inherits
-  both properties without extra proof machinery.
-counterfactual: 'Without the Rényi-divergence reformulation, composition of k approximate DP mechanisms
-  yields unwieldy (≈√k·ε, ≈kδ) bounds, and computing the tightest guarantee for heterogeneous compositions
-  is #P-hard. The original mean-concentrated DP definition is not closed under postprocessing, making
-  it unsuitable for modular algorithm design.'
+one_sentence_insight: Reformulating concentrated differential privacy via Rényi divergence
+  yields a single-parameter definition that composes additively, survives postprocessing,
+  and is exactly tight for the Gaussian mechanism.
+the_trick: Replace the two-part mean-concentrated DP definition (which separately
+  bounds the mean and subgaussian concentration of privacy loss) with a single Rényi-divergence
+  bound D_α(M(x)‖M(x')) ≤ ε + αλ for all α > 1. This is equivalent to bounding the
+  moment generating function of the privacy loss random variable Z, forcing Z to be
+  subgaussian with small mean, and because Rényi divergence is both additive under
+  composition and monotone under postprocessing, the new definition automatically
+  inherits both properties without extra proof machinery.
+counterfactual: 'Without the Rényi-divergence reformulation, composition of k approximate
+  DP mechanisms yields unwieldy (≈√k·ε, ≈kδ) bounds, and computing the tightest guarantee
+  for heterogeneous compositions is #P-hard. The original mean-concentrated DP definition
+  is not closed under postprocessing, making it unsuitable for modular algorithm design.'
 enabling_conditions:
-- Rényi divergence is additive under composition of independent mechanisms, giving linear parameter addition.
-- Rényi divergence is monotone under postprocessing, guaranteeing closure under arbitrary data transformations.
-- The Gaussian mechanism's Rényi divergence between equal-variance Gaussians has a closed-form linear-in-α
-  expression, enabling exact tightness proofs.
+- Rényi divergence is additive under composition of independent mechanisms, giving
+  linear parameter addition.
+- Rényi divergence is monotone under postprocessing, guaranteeing closure under arbitrary
+  data transformations.
+- The Gaussian mechanism's Rényi divergence between equal-variance Gaussians has a
+  closed-form linear-in-α expression, enabling exact tightness proofs.
 problem_structure:
-  objects: Randomized mechanisms M mapping neighboring datasets x, x' to output distributions; privacy
-    loss random variable Z = log(Pr[M(x)]/Pr[M(x')]); Rényi divergence D_α between output distributions;
-    composition of k mechanisms; group privacy over k individuals.
-  unknown: A privacy definition parameterized by a single scalar λ that simultaneously guarantees tight
-    composition (linear in k), postprocessing invariance, and exact characterization of the Gaussian mechanism.
-  constraints: The definition must be closed under composition (parameters add linearly), closed under
-    postprocessing, imply a meaningful (ε,δ)-DP conversion, and yield tight bounds for the Gaussian mechanism
-    at all α > 1.
-  objective: Identify a privacy definition that is strictly tighter than (ε,δ)-DP composition while remaining
-    postprocessing-safe, and derive its tight Gaussian bound, group privacy scaling, and conversion to
-    approximate DP.
-  regime: Finite-k composition regime with arbitrary heterogeneous mechanisms; asymptotic regime of large
-    databases where per-individual privacy budget λ is small; group privacy regime scaling with cohort
-    size k.
-  invariants: Rényi divergence additivity under composition; Rényi divergence monotonicity under postprocessing;
-    the closed-form Rényi divergence between equal-variance Gaussians D_α = α(μ₁−μ₂)²/(2σ²) is linear
-    in α, making the zCDP parameter λ = Δ²/(2σ²) invariant across all α.
+  objects: Randomized mechanisms M mapping neighboring datasets x, x' to output distributions;
+    privacy loss random variable Z = log(Pr[M(x)]/Pr[M(x')]); Rényi divergence D_α
+    between output distributions; composition of k mechanisms; group privacy over
+    k individuals.
+  unknown: A privacy definition parameterized by a single scalar λ that simultaneously
+    guarantees tight composition (linear in k), postprocessing invariance, and exact
+    characterization of the Gaussian mechanism.
+  constraints: The definition must be closed under composition (parameters add linearly),
+    closed under postprocessing, imply a meaningful (ε,δ)-DP conversion, and yield
+    tight bounds for the Gaussian mechanism at all α > 1.
+  objective: Identify a privacy definition that is strictly tighter than (ε,δ)-DP
+    composition while remaining postprocessing-safe, and derive its tight Gaussian
+    bound, group privacy scaling, and conversion to approximate DP.
+  regime: Finite-k composition regime with arbitrary heterogeneous mechanisms; asymptotic
+    regime of large databases where per-individual privacy budget λ is small; group
+    privacy regime scaling with cohort size k.
+  invariants: Rényi divergence additivity under composition; Rényi divergence monotonicity
+    under postprocessing; the closed-form Rényi divergence between equal-variance
+    Gaussians D_α = α(μ₁−μ₂)²/(2σ²) is linear in α, making the zCDP parameter λ =
+    Δ²/(2σ²) invariant across all α.
 failed_attempts:
 - approach: Advanced composition theorem for approximate (ε,δ)-DP
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: 'The advanced composition theorem for approximate DP produces (≈√k·ε, ≈kδ) bounds that
-    are not tight even for simple mechanisms like the Gaussian mechanism answering k queries, and computing
-    the exact composition of k heterogeneous (εᵢ, δᵢ) mechanisms is #P-hard.'
+  why_it_failed: 'The advanced composition theorem for approximate DP produces (≈√k·ε,
+    ≈kδ) bounds that are not tight even for simple mechanisms like the Gaussian mechanism
+    answering k queries, and computing the exact composition of k heterogeneous (εᵢ,
+    δᵢ) mechanisms is #P-hard.'
   span: s:005
 - approach: Mean-concentrated differential privacy (μCDP) by Dwork and Rothblum
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The μCDP definition requires bounding both the mean E[Z] ≤ μ and the subgaussian concentration
-    E[e^{(α−1)(Z−E[Z])}] ≤ e^{(α−1)²τ²/2} separately, and crucially μCDP is not closed under postprocessing,
-    meaning a μCDP mechanism can lose its privacy guarantee after arbitrary post-processing steps.
+  why_it_failed: The μCDP definition requires bounding both the mean E[Z] ≤ μ and
+    the subgaussian concentration E[e^{(α−1)(Z−E[Z])}] ≤ e^{(α−1)²τ²/2} separately,
+    and crucially μCDP is not closed under postprocessing, meaning a μCDP mechanism
+    can lose its privacy guarantee after arbitrary post-processing steps.
   span: s:014
 operator_interface:
   requires:
   - A privacy loss random variable Z defined over neighboring input pairs
-  - A divergence measure (Rényi) that is additive under composition and monotone under postprocessing
+  - A divergence measure (Rényi) that is additive under composition and monotone under
+    postprocessing
   - A mechanism whose privacy loss MGF is bounded for all orders alpha > 1
   produces:
   - A single-parameter privacy guarantee (lambda-zCDP) composable additively in k
@@ -74,61 +84,69 @@ operator_interface:
   - Tight conversion bounds to (epsilon, delta)-DP and pure epsilon-DP
   - Group privacy scaling as k^2 * lambda for groups of size k
   conflicts_with:
-  - Mechanisms relying on propose-test-release or stability-based techniques that exploit the breakdown
-    of group privacy in approximate DP
-  - Settings requiring sub-linear (non-quadratic) group privacy scaling, where zCDP's k^2 group bound
-    is strictly weaker than approximate DP
+  - Mechanisms relying on propose-test-release or stability-based techniques that
+    exploit the breakdown of group privacy in approximate DP
+  - Settings requiring sub-linear (non-quadratic) group privacy scaling, where zCDP's
+    k^2 group bound is strictly weaker than approximate DP
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Replace a two-parameter approximate privacy definition (bounding tail probability and
-    mean separately) with a single-parameter Rényi-divergence bound that forces the privacy loss random
-    variable to be subgaussian, yielding additive composition and postprocessing invariance.
+  abstract_form: 'Replace a two-parameter approximate privacy definition (bounding
+    tail probability and mean separately) with a single-parameter Rényi-divergence
+    bound that forces the privacy loss random variable to be subgaussian, yielding
+    additive composition and postprocessing invariance.
 
     '
-  before_state: 'A privacy definition parameterized by two independent knobs (epsilon for tail bound,
-    delta for failure probability) whose composition under k-fold application produces a sqrt(k)-scaled
-    epsilon and linearly-scaled delta, and whose tighter variant (mean-concentrated) is not closed under
-    postprocessing.
+  before_state: 'A privacy definition parameterized by two independent knobs (epsilon
+    for tail bound, delta for failure probability) whose composition under k-fold
+    application produces a sqrt(k)-scaled epsilon and linearly-scaled delta, and whose
+    tighter variant (mean-concentrated) is not closed under postprocessing.
 
     '
-  obstacle: 'The privacy loss random variable Z is controlled only through its tail probability, which
-    composes sub-optimally (sqrt(k) blowup) and whose tighter variant (separate mean + concentration bounds)
-    fails postprocessing invariance, making modular algorithm design impossible.
+  obstacle: 'The privacy loss random variable Z is controlled only through its tail
+    probability, which composes sub-optimally (sqrt(k) blowup) and whose tighter variant
+    (separate mean + concentration bounds) fails postprocessing invariance, making
+    modular algorithm design impossible.
 
     '
-  transformation: 'Reformulate the privacy constraint as a bound on the moment generating function E[exp((alpha-1)Z)]
-    for all alpha > 1, equivalently as a Rényi divergence bound D_alpha <= epsilon + alpha*lambda, which
-    is simultaneously (i) additive under composition of independent mechanisms, (ii) monotone under postprocessing,
+  transformation: 'Reformulate the privacy constraint as a bound on the moment generating
+    function E[exp((alpha-1)Z)] for all alpha > 1, equivalently as a Rényi divergence
+    bound D_alpha <= epsilon + alpha*lambda, which is simultaneously (i) additive
+    under composition of independent mechanisms, (ii) monotone under postprocessing,
     and (iii) exactly tight for the canonical Gaussian noise mechanism.
 
     '
-  invariant_exploited: 'Rényi divergence is additive under independent composition and monotone under
-    postprocessing—two algebraic properties that the tail-probability formulation of approximate privacy
-    lacks. The subgaussian MGF bound encodes both mean and variance control in a single parametric family
-    indexed by alpha.
+  invariant_exploited: 'Rényi divergence is additive under independent composition
+    and monotone under postprocessing—two algebraic properties that the tail-probability
+    formulation of approximate privacy lacks. The subgaussian MGF bound encodes both
+    mean and variance control in a single parametric family indexed by alpha.
 
     '
-  cost_paid: 'The stronger group privacy guarantee (k^2 * lambda scaling for groups of size k) is strictly
-    tighter than approximate DP''s group privacy, which imposes information-theoretic lower bounds (mutual
-    information I(X;M(X)) <= lambda * n^2) that can force larger dataset sizes n for certain query workloads.
-    Stability-based techniques incompatible with this tighter group privacy must be replaced.
+  cost_paid: 'The stronger group privacy guarantee (k^2 * lambda scaling for groups
+    of size k) is strictly tighter than approximate DP''s group privacy, which imposes
+    information-theoretic lower bounds (mutual information I(X;M(X)) <= lambda * n^2)
+    that can force larger dataset sizes n for certain query workloads. Stability-based
+    techniques incompatible with this tighter group privacy must be replaced.
 
     '
   preconditions:
-  - The privacy loss random variable Z must have a bounded MGF for all orders alpha > 1 (subgaussian tail
-    condition)
-  - The divergence measure used must be additive under composition of independent mechanisms
-  - The divergence measure must be monotone under postprocessing (data-processing inequality)
+  - The privacy loss random variable Z must have a bounded MGF for all orders alpha
+    > 1 (subgaussian tail condition)
+  - The divergence measure used must be additive under composition of independent
+    mechanisms
+  - The divergence measure must be monotone under postprocessing (data-processing
+    inequality)
   failure_modes:
-  - Mechanisms whose privacy loss has heavy tails (non-subgaussian MGF) cannot be bounded in this framework
-    without introducing an approximate relaxation
-  - Query workloads requiring sub-quadratic group privacy scaling (e.g., answering many point queries
-    on a large domain) face strictly worse sample complexity than under approximate DP
-  - Stability-based algorithms (propose-test-release) that exploit the slack in approximate DP's group
-    privacy break under zCDP's tighter k^2 scaling
+  - Mechanisms whose privacy loss has heavy tails (non-subgaussian MGF) cannot be
+    bounded in this framework without introducing an approximate relaxation
+  - Query workloads requiring sub-quadratic group privacy scaling (e.g., answering
+    many point queries on a large domain) face strictly worse sample complexity than
+    under approximate DP
+  - Stability-based algorithms (propose-test-release) that exploit the slack in approximate
+    DP's group privacy break under zCDP's tighter k^2 scaling
 sources:
 - id: ARXIV-1605.02065
-  title: 'Concentrated Differential Privacy: Simplifications, Extensions, and Lower Bounds'
+  title: 'Concentrated Differential Privacy: Simplifications, Extensions, and Lower
+    Bounds'
   url: https://arxiv.org/abs/1605.02065
 solves:
 - P-concentrated-differential-privacy-simplifications-extens
@@ -174,6 +192,7 @@ provenance:
     exec_on: eng-19
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

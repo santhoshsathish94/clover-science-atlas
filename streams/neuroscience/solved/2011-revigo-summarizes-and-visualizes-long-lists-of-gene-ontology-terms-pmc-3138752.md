@@ -12,141 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: f4171702aa1058905b45c6308e9dfc1e0bd51aed1e3a62f6d585fdbadf27057e
-one_sentence_insight: REVIGO clusters semantically similar Gene Ontology terms and keeps only statistically
-  significant representatives, reducing redundant enrichment lists to an interpretable subset.
-the_trick: Instead of filtering by GO hierarchy position (ancestors/descendants), REVIGO computes pairwise
-  semantic similarity using the SimRel measure based on information content, grouping terms that are close
-  in meaning regardless of their graph position. Cluster representatives are then selected by user-supplied
-  p-values, guaranteeing no two retained terms exceed a similarity cutoff C.
-counterfactual: Without semantic similarity clustering, parent terms appear significant purely because
-  they encompass child terms, inflating the perceived number of biologically relevant results and confounding
-  interpretation of enrichment analyses.
+one_sentence_insight: REVIGO clusters semantically similar Gene Ontology terms and
+  keeps only statistically significant representatives, reducing redundant enrichment
+  lists to an interpretable subset.
+the_trick: Instead of filtering by GO hierarchy position (ancestors/descendants),
+  REVIGO computes pairwise semantic similarity using the SimRel measure based on information
+  content, grouping terms that are close in meaning regardless of their graph position.
+  Cluster representatives are then selected by user-supplied p-values, guaranteeing
+  no two retained terms exceed a similarity cutoff C.
+counterfactual: Without semantic similarity clustering, parent terms appear significant
+  purely because they encompass child terms, inflating the perceived number of biologically
+  relevant results and confounding interpretation of enrichment analyses.
 enabling_conditions:
 - Pre-computed information content from reference databases (EBI GOA) for all GO terms
-- A well-defined semantic similarity measure (SimRel) with benchmarked statistical properties
+- A well-defined semantic similarity measure (SimRel) with benchmarked statistical
+  properties
 - User-supplied p-values or enrichment scores to rank cluster representatives
-- A tunable similarity threshold C with known statistical calibration (e.g., C=0.53 yields 99% confidence)
+- A tunable similarity threshold C with known statistical calibration (e.g., C=0.53
+  yields 99% confidence)
 problem_structure:
-  objects: A list of Gene Ontology terms, each associated with a p-value or enrichment score, embedded
-    in a directed acyclic graph (the GO ontology) with pre-computed information content per term.
-  unknown: A minimal subset of GO terms (cluster representatives) that preserves the biological signal
-    of the full list while eliminating semantic redundancy.
-  constraints: No two representatives may have pairwise SimRel similarity exceeding the user-defined cutoff
-    C. Representatives must be selected by statistical significance, not hierarchy position. Very general
-    terms are always excluded. Each removed term receives a dispensability score quantifying its redundancy.
-  objective: Minimize the number of retained terms while ensuring no biologically distinct signal is lost—equivalently,
-    maximize information density per retained term subject to the similarity cutoff constraint.
-  regime: High-throughput experiments producing hundreds to thousands of enriched GO terms per analysis,
-    where redundancy grows superlinearly with list size due to GO graph structure.
-  invariants: The pairwise SimRel similarity matrix is fixed and symmetric. The GO graph topology (ancestor/descendant
-    relations) is fixed. Information content values are pre-computed and stable for a given reference
-    database.
+  objects: A list of Gene Ontology terms, each associated with a p-value or enrichment
+    score, embedded in a directed acyclic graph (the GO ontology) with pre-computed
+    information content per term.
+  unknown: A minimal subset of GO terms (cluster representatives) that preserves the
+    biological signal of the full list while eliminating semantic redundancy.
+  constraints: No two representatives may have pairwise SimRel similarity exceeding
+    the user-defined cutoff C. Representatives must be selected by statistical significance,
+    not hierarchy position. Very general terms are always excluded. Each removed term
+    receives a dispensability score quantifying its redundancy.
+  objective: Minimize the number of retained terms while ensuring no biologically
+    distinct signal is lost—equivalently, maximize information density per retained
+    term subject to the similarity cutoff constraint.
+  regime: High-throughput experiments producing hundreds to thousands of enriched
+    GO terms per analysis, where redundancy grows superlinearly with list size due
+    to GO graph structure.
+  invariants: The pairwise SimRel similarity matrix is fixed and symmetric. The GO
+    graph topology (ancestor/descendant relations) is fixed. Information content values
+    are pre-computed and stable for a given reference database.
 failed_attempts:
 - approach: GO slims (curated cut-down versions of the GO hierarchy)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: GO slims are limited to general high-level terms which are typically less interesting
-    than the fine-grained terms they remove, discarding the specific biological signal researchers actually
-    care about.
+  why_it_failed: GO slims are limited to general high-level terms which are typically
+    less interesting than the fine-grained terms they remove, discarding the specific
+    biological signal researchers actually care about.
   span: s:006
 - approach: RedundancyMiner p-value-based similarity clustering
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: RedundancyMiner uses a p-value-based similarity measure that appears stronger for broad
-    terms than narrow ones even with identical overlap, and employs overlapping clusters where the same
-    GO term may appear in multiple clusters, reintroducing the very redundancy it aims to remove.
+  why_it_failed: RedundancyMiner uses a p-value-based similarity measure that appears
+    stronger for broad terms than narrow ones even with identical overlap, and employs
+    overlapping clusters where the same GO term may appear in multiple clusters, reintroducing
+    the very redundancy it aims to remove.
   span: s:032
 - approach: RedundancyMiner cluster labeling by concatenation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: RedundancyMiner does not explicitly select cluster representatives, instead labeling
-    clusters by concatenating all term names, which fails to produce a clean interpretable summary and
-    obscures which term best represents the cluster.
+  why_it_failed: RedundancyMiner does not explicitly select cluster representatives,
+    instead labeling clusters by concatenating all term names, which fails to produce
+    a clean interpretable summary and obscures which term best represents the cluster.
   span: s:035
 - approach: Local-installation tools tied to specific enrichment packages
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing tools either require local installation with specific dependencies or are tied
-    to particular enrichment packages, limiting interoperability and accessibility for researchers using
-    diverse pipelines.
+  why_it_failed: Existing tools either require local installation with specific dependencies
+    or are tied to particular enrichment packages, limiting interoperability and accessibility
+    for researchers using diverse pipelines.
   span: s:030
 operator_interface:
   requires:
-  - A list of items drawn from a structured ontology or taxonomy with computable pairwise semantic similarity
-    (e.g., information-content-based)
-  - A statistical significance score (p-value, enrichment score, or equivalent) for each item
+  - A list of items drawn from a structured ontology or taxonomy with computable pairwise
+    semantic similarity (e.g., information-content-based)
+  - A statistical significance score (p-value, enrichment score, or equivalent) for
+    each item
   - A user-defined similarity threshold C in (0, 1] controlling cluster granularity
   produces:
-  - A non-redundant subset of representatives guaranteed to have pairwise similarity below C
-  - A dispensability score for each removed item quantifying its redundancy with respect to its cluster
-    representative
-  - A uniqueness score for each representative quantifying its outlier status relative to the full input
-    list
-  - A low-dimensional embedding (2-D or 3-D) of the representative set preserving semantic similarity
-    distances
+  - A non-redundant subset of representatives guaranteed to have pairwise similarity
+    below C
+  - A dispensability score for each removed item quantifying its redundancy with respect
+    to its cluster representative
+  - A uniqueness score for each representative quantifying its outlier status relative
+    to the full input list
+  - A low-dimensional embedding (2-D or 3-D) of the representative set preserving
+    semantic similarity distances
   conflicts_with:
-  - When all items are highly specific and mutually dissimilar (no pair exceeds C), no clustering occurs
-    and the output equals the input
-  - When the underlying ontology's information content is computed from a reference population whose frequency
-    distribution is far from the actual input population, similarity estimates become unreliable
+  - When all items are highly specific and mutually dissimilar (no pair exceeds C),
+    no clustering occurs and the output equals the input
+  - When the underlying ontology's information content is computed from a reference
+    population whose frequency distribution is far from the actual input population,
+    similarity estimates become unreliable
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'A redundant item list is coarse-grained by clustering items whose pairwise semantic
-    similarity exceeds a threshold, retaining only statistically significant representatives per cluster
-    and assigning each removed item a dispensability score, thereby reducing the list to a non-redundant,
-    interpretable summary at controlled resolution.
+  abstract_form: 'A redundant item list is coarse-grained by clustering items whose
+    pairwise semantic similarity exceeds a threshold, retaining only statistically
+    significant representatives per cluster and assigning each removed item a dispensability
+    score, thereby reducing the list to a non-redundant, interpretable summary at
+    controlled resolution.
 
     '
-  before_state: 'A large, redundant list of items from a structured taxonomy, each annotated with a statistical
-    significance score, where many items are semantically overlapping or hierarchically nested, making
-    the list difficult to interpret and inflating the apparent number of distinct findings.
+  before_state: 'A large, redundant list of items from a structured taxonomy, each
+    annotated with a statistical significance score, where many items are semantically
+    overlapping or hierarchically nested, making the list difficult to interpret and
+    inflating the apparent number of distinct findings.
 
     '
-  obstacle: 'Semantic overlap among items causes parent or sibling concepts to appear as independent significant
-    findings purely due to shared constituent elements, creating redundancy that confounds interpretation;
-    hierarchical filtering (e.g., keeping only ancestors) discards fine-grained information that is often
-    the most informative.
+  obstacle: 'Semantic overlap among items causes parent or sibling concepts to appear
+    as independent significant findings purely due to shared constituent elements,
+    creating redundancy that confounds interpretation; hierarchical filtering (e.g.,
+    keeping only ancestors) discards fine-grained information that is often the most
+    informative.
 
     '
-  transformation: 'Compute pairwise semantic similarity for all items using a pre-calibrated metric (e.g.,
-    information-content-based SimRel). Apply greedy agglomerative clustering: process items in order of
-    statistical significance, assign each unclustered item as a representative, and absorb all items with
-    similarity above threshold C into its cluster. Select representatives by significance rather than
-    hierarchy position, avoiding overly general items. Assign dispensability scores to absorbed items
-    and uniqueness scores to representatives. Project representatives into low-dimensional space via multidimensional
-    scaling or force-directed layout for visualization.
+  transformation: 'Compute pairwise semantic similarity for all items using a pre-calibrated
+    metric (e.g., information-content-based SimRel). Apply greedy agglomerative clustering:
+    process items in order of statistical significance, assign each unclustered item
+    as a representative, and absorb all items with similarity above threshold C into
+    its cluster. Select representatives by significance rather than hierarchy position,
+    avoiding overly general items. Assign dispensability scores to absorbed items
+    and uniqueness scores to representatives. Project representatives into low-dimensional
+    space via multidimensional scaling or force-directed layout for visualization.
 
     '
-  invariant_exploited: 'Semantic similarity between taxonomy items is a well-defined, pre-computable metric
-    that captures conceptual overlap independently of hierarchical position; the triangle-inequality-like
-    structure of the similarity matrix ensures that a threshold-based greedy partition yields a guaranteed
-    upper bound on residual pairwise similarity among representatives.
+  invariant_exploited: 'Semantic similarity between taxonomy items is a well-defined,
+    pre-computable metric that captures conceptual overlap independently of hierarchical
+    position; the triangle-inequality-like structure of the similarity matrix ensures
+    that a threshold-based greedy partition yields a guaranteed upper bound on residual
+    pairwise similarity among representatives.
 
     '
-  cost_paid: 'Items with similarity just below the threshold C are retained even if they are arguably
-    redundant; items absorbed into a cluster lose individual representation; the greedy selection is order-dependent
-    (most-significant-first) and not globally optimal; the threshold C requires calibration (C=0.4 may
-    over-merge, C=0.9 may under-merge); pairwise similarity computation is O(n²) in the number of input
+  cost_paid: 'Items with similarity just below the threshold C are retained even if
+    they are arguably redundant; items absorbed into a cluster lose individual representation;
+    the greedy selection is order-dependent (most-significant-first) and not globally
+    optimal; the threshold C requires calibration (C=0.4 may over-merge, C=0.9 may
+    under-merge); pairwise similarity computation is O(n²) in the number of input
     items.
 
     '
   preconditions:
-  - Items must belong to a structured ontology or taxonomy with computable pairwise semantic similarity
-    (e.g., shared-ancestor information content)
-  - Each item must carry a statistical significance score enabling representative selection
-  - A reference population or database must exist to calibrate information content for the similarity
-    metric
-  - The similarity threshold C must be chosen within a range where the metric has statistical grounding
-    (e.g., C >= 0.53 for 99% confidence of above-background similarity)
+  - Items must belong to a structured ontology or taxonomy with computable pairwise
+    semantic similarity (e.g., shared-ancestor information content)
+  - Each item must carry a statistical significance score enabling representative
+    selection
+  - A reference population or database must exist to calibrate information content
+    for the similarity metric
+  - The similarity threshold C must be chosen within a range where the metric has
+    statistical grounding (e.g., C >= 0.53 for 99% confidence of above-background
+    similarity)
   failure_modes:
-  - When all items are highly specific and mutually dissimilar, no clustering occurs and redundancy is
-    not reduced
-  - When the reference population for information content is poorly matched to the input domain, similarity
-    estimates are biased and clustering is misleading
-  - When p-values are nearly tied among semantically related items, representative selection becomes arbitrary
-    and sensitive to tie-breaking
-  - The greedy algorithm does not guarantee a globally minimum number of representatives; a different
-    selection order could yield a more compact partition
+  - When all items are highly specific and mutually dissimilar, no clustering occurs
+    and redundancy is not reduced
+  - When the reference population for information content is poorly matched to the
+    input domain, similarity estimates are biased and clustering is misleading
+  - When p-values are nearly tied among semantically related items, representative
+    selection becomes arbitrary and sensitive to tie-breaking
+  - The greedy algorithm does not guarantee a globally minimum number of representatives;
+    a different selection order could yield a more compact partition
 sources:
 - id: PMC-3138752
   title: REVIGO Summarizes and Visualizes Long Lists of Gene Ontology Terms
@@ -192,6 +212,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

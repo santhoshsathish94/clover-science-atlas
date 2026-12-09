@@ -12,135 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 6673da71033e222d779501c1f993bfb964ef042cca25414cae02659209232c5c
-one_sentence_insight: Human Ser/Thr kinase substrate specificity is driven more by strong avoidance of
-  specific residues than by positive preferences alone.
-the_trick: Positional scanning peptide arrays systematically substitute 22 amino acids at nine positions
-  around a central phospho-acceptor site, enabling simultaneous high-throughput profiling of 303 kinases
-  to build position-specific scoring matrices. The resulting kinome-wide PSSM dataset captures both positive
-  preferences and negative selectivity, allowing computational ranking of tens of thousands of phosphosites
+one_sentence_insight: Human Ser/Thr kinase substrate specificity is driven more by
+  strong avoidance of specific residues than by positive preferences alone.
+the_trick: Positional scanning peptide arrays systematically substitute 22 amino acids
+  at nine positions around a central phospho-acceptor site, enabling simultaneous
+  high-throughput profiling of 303 kinases to build position-specific scoring matrices.
+  The resulting kinome-wide PSSM dataset captures both positive preferences and negative
+  selectivity, allowing computational ranking of tens of thousands of phosphosites
   against every kinase motif.
-counterfactual: Without comprehensive negative selectivity data across the full kinome, accurate kinase-substrate
-  assignment fails because fidelity in signalling requires knowing which residues non-cognate kinases
-  disfavoured when competing for the same substrate pool. Computational annotation of unassigned phosphosites
-  would remain blind to competitive substrate binding dynamics.
+counterfactual: Without comprehensive negative selectivity data across the full kinome,
+  accurate kinase-substrate assignment fails because fidelity in signalling requires
+  knowing which residues non-cognate kinases disfavoured when competing for the same
+  substrate pool. Computational annotation of unassigned phosphosites would remain
+  blind to competitive substrate binding dynamics.
 enabling_conditions:
 - Purified recombinant kinase preparations enabling in vitro phosphorylation assays
-- Combinatorial peptide library covering 22 amino acids at 9 positions around a Ser/Thr acceptor
-- Position-specific scoring matrices quantifying both positive and negative residue selectivity
+- Combinatorial peptide library covering 22 amino acids at 9 positions around a Ser/Thr
+  acceptor
+- Position-specific scoring matrices quantifying both positive and negative residue
+  selectivity
 - Hierarchical clustering framework to compare motif similarity across kinases
 - Large phosphoproteomic datasets (89,752+ sites) available for computational annotation
 problem_structure:
-  objects: 303 human Ser/Thr kinases, each characterized by a position-specific scoring matrix (PSSM)
-    over 9 flanking positions around a phospho-acceptor site, with 22 amino acid identities scored per
-    position.
-  unknown: The substrate specificity map—i.e., which of the 303 kinases phosphorylates each of 89,752+
-    known Ser/Thr phosphosites—and the full PSSM for every kinome member.
-  constraints: Each kinase recognizes residues at multiple positions surrounding the phospho-acceptor;
-    negative selectivity (active avoidance of certain residues) is as informative as positive preference;
-    first-order positional independence is assumed (no interpositional contacts captured).
-  objective: Construct complete kinome-wide PSSMs and use them to computationally rank all known phosphosites
-    against every kinase, maximizing coverage of sites with at least one favourable kinase match.
-  regime: Whole-kinome scale (~300 kinases × ~90,000 phosphosites × 9 positions × 22 amino acids), operating
-    in the regime where combinatorial coverage of kinase-substrate pairs exceeds what individual biochemical
-    studies can address.
-  invariants: The central phospho-acceptor position contains equivalent Ser and Thr; the same 22-amino-acid
-    alphabet is substituted uniformly at all nine positions; PSSM scores are additive across positions
-    (first-order approximation).
+  objects: 303 human Ser/Thr kinases, each characterized by a position-specific scoring
+    matrix (PSSM) over 9 flanking positions around a phospho-acceptor site, with 22
+    amino acid identities scored per position.
+  unknown: The substrate specificity map—i.e., which of the 303 kinases phosphorylates
+    each of 89,752+ known Ser/Thr phosphosites—and the full PSSM for every kinome
+    member.
+  constraints: Each kinase recognizes residues at multiple positions surrounding the
+    phospho-acceptor; negative selectivity (active avoidance of certain residues)
+    is as informative as positive preference; first-order positional independence
+    is assumed (no interpositional contacts captured).
+  objective: Construct complete kinome-wide PSSMs and use them to computationally
+    rank all known phosphosites against every kinase, maximizing coverage of sites
+    with at least one favourable kinase match.
+  regime: Whole-kinome scale (~300 kinases × ~90,000 phosphosites × 9 positions ×
+    22 amino acids), operating in the regime where combinatorial coverage of kinase-substrate
+    pairs exceeds what individual biochemical studies can address.
+  invariants: The central phospho-acceptor position contains equivalent Ser and Thr;
+    the same 22-amino-acid alphabet is substituted uniformly at all nine positions;
+    PSSM scores are additive across positions (first-order approximation).
 failed_attempts:
-- approach: Combinatorial peptide library screening applied to individual kinases one at a time
+- approach: Combinatorial peptide library screening applied to individual kinases
+    one at a time
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Previous combinatorial peptide library methods had only been applied to a subset of the
-    kinome, leaving the majority of ~300 human Ser/Thr kinases without substrate specificity data, which
-    made kinome-wide computational annotation impossible.
+  why_it_failed: Previous combinatorial peptide library methods had only been applied
+    to a subset of the kinome, leaving the majority of ~300 human Ser/Thr kinases
+    without substrate specificity data, which made kinome-wide computational annotation
+    impossible.
   span: s:005
-- approach: Reliance on published kinase-substrate relationships from targeted biochemical studies
+- approach: Reliance on published kinase-substrate relationships from targeted biochemical
+    studies
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The majority of published kinase-substrate relationships involved a relatively small
-    number of well-studied kinases, while few substrates had been identified for most kinases, leaving
-    over 96% of known phosphosites unannotated.
+  why_it_failed: The majority of published kinase-substrate relationships involved
+    a relatively small number of well-studied kinases, while few substrates had been
+    identified for most kinases, leaving over 96% of known phosphosites unannotated.
   span: s:004
-- approach: Computational annotation of phosphosites without negative selectivity data from competing
-    kinases
+- approach: Computational annotation of phosphosites without negative selectivity
+    data from competing kinases
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Accurate identification of kinase-substrate relationships requires comprehensive knowledge
-    of phosphorylation motifs not only for the kinase of interest but also for all other kinases competing
-    for the same substrate pool; without this competitive context, assignments are confounded.
+  why_it_failed: Accurate identification of kinase-substrate relationships requires
+    comprehensive knowledge of phosphorylation motifs not only for the kinase of interest
+    but also for all other kinases competing for the same substrate pool; without
+    this competitive context, assignments are confounded.
   span: s:027
 operator_interface:
   requires:
-  - A finite enumerable set of interacting entities (size N) each capable of responding to a combinatorial
-    perturbation library
-  - A central variable position around which N-1 flanking positions can be systematically varied
+  - A finite enumerable set of interacting entities (size N) each capable of responding
+    to a combinatorial perturbation library
+  - A central variable position around which N-1 flanking positions can be systematically
+    varied
   - Quantitative readout per entity per perturbation enabling scoring-matrix construction
   produces:
-  - Position-specific scoring matrices for all N entities covering the full entity space
-  - A ranking function that maps any observed substrate/site to its most likely cognate entity
-  - Hierarchical clustering of entities by functional similarity derived from interaction profiles
+  - Position-specific scoring matrices for all N entities covering the full entity
+    space
+  - A ranking function that maps any observed substrate/site to its most likely cognate
+    entity
+  - Hierarchical clustering of entities by functional similarity derived from interaction
+    profiles
   conflicts_with:
-  - When interpositional cooperative contacts (non-additive effects) dominate specificity, first-order
-    additive scoring fails
-  - When entity identity is determined by spatial co-localization or scaffolding rather than sequence/structural
-    complementarity
-  - When the substrate pool is so degenerate that ~1/3 of sites lack unique discriminating features
+  - When interpositional cooperative contacts (non-additive effects) dominate specificity,
+    first-order additive scoring fails
+  - When entity identity is determined by spatial co-localization or scaffolding rather
+    than sequence/structural complementarity
+  - When the substrate pool is so degenerate that ~1/3 of sites lack unique discriminating
+    features
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Systematically vary each of K positions around a central reactive site across all M
-    possible residue types for N entities, construct per-entity scoring matrices from the resulting quantitative
-    readouts, then reduce the assignment problem (which entity acts on which substrate) to a ranking problem
-    solvable by scoring each substrate against all N matrices and exploiting negative selectivity to disambiguate.
+  abstract_form: 'Systematically vary each of K positions around a central reactive
+    site across all M possible residue types for N entities, construct per-entity
+    scoring matrices from the resulting quantitative readouts, then reduce the assignment
+    problem (which entity acts on which substrate) to a ranking problem solvable by
+    scoring each substrate against all N matrices and exploiting negative selectivity
+    to disambiguate.
 
     '
-  before_state: 'A large set of N interacting entities and a large set of M potential substrates/sites,
-    where fewer than 5% of entity–substrate pairs are known. Each entity has a partially characterized
-    specificity profile covering only a small fraction of positions and residue types. No comprehensive
-    negative selectivity data exists for the majority of entities.
+  before_state: 'A large set of N interacting entities and a large set of M potential
+    substrates/sites, where fewer than 5% of entity–substrate pairs are known. Each
+    entity has a partially characterized specificity profile covering only a small
+    fraction of positions and residue types. No comprehensive negative selectivity
+    data exists for the majority of entities.
 
     '
-  obstacle: 'The combinatorial explosion of entity × substrate pairs (N × M) makes exhaustive pairwise
-    testing infeasible, and existing partial specificity data for a minority of entities cannot disambiguate
-    competitive binding because accurate assignment requires knowing which residues are actively disfavoured
-    by all competing entities, not merely which residues are preferred by a single entity.
+  obstacle: 'The combinatorial explosion of entity × substrate pairs (N × M) makes
+    exhaustive pairwise testing infeasible, and existing partial specificity data
+    for a minority of entities cannot disambiguate competitive binding because accurate
+    assignment requires knowing which residues are actively disfavoured by all competing
+    entities, not merely which residues are preferred by a single entity.
 
     '
-  transformation: '(1) Design a combinatorial perturbation library that independently substitutes M residue
-    types at K flanking positions around a central reactive site. (2) Profile all N entities against this
-    library in parallel to obtain quantitative interaction scores. (3) Convert scores into position-specific
-    scoring matrices (PSSMs) per entity. (4) Cluster entities by PSSM similarity. (5) Reduce the assignment
-    problem to: for each substrate, score against all N PSSMs and rank; negative selectivity scores (strong
-    avoidance of specific residues) dominate the ranking, enabling disambiguation even when positive preferences
-    are shared.
+  transformation: '(1) Design a combinatorial perturbation library that independently
+    substitutes M residue types at K flanking positions around a central reactive
+    site. (2) Profile all N entities against this library in parallel to obtain quantitative
+    interaction scores. (3) Convert scores into position-specific scoring matrices
+    (PSSMs) per entity. (4) Cluster entities by PSSM similarity. (5) Reduce the assignment
+    problem to: for each substrate, score against all N PSSMs and rank; negative selectivity
+    scores (strong avoidance of specific residues) dominate the ranking, enabling
+    disambiguation even when positive preferences are shared.
 
     '
-  invariant_exploited: 'Additive decomposition of positional contributions: the total interaction score
-    between an entity and a substrate is approximated as the sum of independent per-position scores, allowing
-    a K × M scoring matrix per entity to predict specificity for arbitrary substrates without measuring
-    every pairwise interaction.
+  invariant_exploited: 'Additive decomposition of positional contributions: the total
+    interaction score between an entity and a substrate is approximated as the sum
+    of independent per-position scores, allowing a K × M scoring matrix per entity
+    to predict specificity for arbitrary substrates without measuring every pairwise
+    interaction.
 
     '
-  cost_paid: 'N parallel profiling experiments (one per entity) against a shared library of M^K composite
-    probes; first-order additivity assumption ignores interpositional cooperative contacts; cannot distinguish
-    positional selection of the central reactive residue from direct modification of neighbouring residues;
-    approximately one-third of substrates remain ambiguously assigned due to degeneracy in sequence-discriminating
+  cost_paid: 'N parallel profiling experiments (one per entity) against a shared library
+    of M^K composite probes; first-order additivity assumption ignores interpositional
+    cooperative contacts; cannot distinguish positional selection of the central reactive
+    residue from direct modification of neighbouring residues; approximately one-third
+    of substrates remain ambiguously assigned due to degeneracy in sequence-discriminating
     features.
 
     '
   preconditions:
-  - The N entities must be individually isolable/purifiable and catalytically active in vitro
-  - The interaction readout must be quantitative and high-throughput compatible across all N entities
-  - Specificity must be approximately decomposable into independent positional contributions (first-order
-    additivity)
-  - The central reactive site must be chemically uniform (e.g., equivalent Ser/Thr mixture) to avoid confounding
-    positional vs. residue-type selection
+  - The N entities must be individually isolable/purifiable and catalytically active
+    in vitro
+  - The interaction readout must be quantitative and high-throughput compatible across
+    all N entities
+  - Specificity must be approximately decomposable into independent positional contributions
+    (first-order additivity)
+  - The central reactive site must be chemically uniform (e.g., equivalent Ser/Thr
+    mixture) to avoid confounding positional vs. residue-type selection
   failure_modes:
-  - When specificity is dominated by non-additive interpositional contacts (e.g., cooperative docking
-    interactions), first-order PSSMs misrank substrates
-  - When entity assignment depends on spatial co-localization, scaffolding, or compartmentalization rather
-    than sequence complementarity, ~1/3 of substrates lack unique discriminating features and remain unassigned
-  - When the substrate pool is highly degenerate (many sites match optimal motifs for many entities),
-    negative selectivity alone cannot resolve unique assignments without additional biological context
+  - When specificity is dominated by non-additive interpositional contacts (e.g.,
+    cooperative docking interactions), first-order PSSMs misrank substrates
+  - When entity assignment depends on spatial co-localization, scaffolding, or compartmentalization
+    rather than sequence complementarity, ~1/3 of substrates lack unique discriminating
+    features and remain unassigned
+  - When the substrate pool is highly degenerate (many sites match optimal motifs
+    for many entities), negative selectivity alone cannot resolve unique assignments
+    without additional biological context
 sources:
 - id: PMC-9876800
   title: An atlas of substrate specificities for the human serine/threonine kinome
@@ -187,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

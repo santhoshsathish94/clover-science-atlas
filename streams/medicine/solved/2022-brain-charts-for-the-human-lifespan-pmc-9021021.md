@@ -12,161 +12,182 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 6c294741a8f88138f5208f6bb13552ecc8200b605922c81465c6a1e4764e744a
-one_sentence_insight: Fitting GAMLSS models to over 123,000 MRI scans yields age- and sex-stratified normative
-  centile trajectories for brain morphology spanning the entire human lifespan.
-the_trick: Model not only the mean but also the variance, skewness, and kurtosis of each brain phenotype
-  as non-linear functions of age using fractional polynomials within a generalized gamma distribution,
-  while absorbing scanner and protocol heterogeneity through study-level random effects on all distributional
-  parameters. This lets any new scan be centile-scored against the normative curve after estimating only
-  three study-specific offsets (mean, variance, skewness) via maximum likelihood, requiring as few as
-  100 scans for stable alignment.
-counterfactual: Without GAMLSS's ability to model age-varying higher-order moments and study-level random
-  effects simultaneously, the 100+ methodologically heterogeneous studies could not have been harmonized
-  into a single reference standard, and no lifespan-spanning centile scores would be possible.
+one_sentence_insight: Fitting GAMLSS models to over 123,000 MRI scans yields age-
+  and sex-stratified normative centile trajectories for brain morphology spanning
+  the entire human lifespan.
+the_trick: Model not only the mean but also the variance, skewness, and kurtosis of
+  each brain phenotype as non-linear functions of age using fractional polynomials
+  within a generalized gamma distribution, while absorbing scanner and protocol heterogeneity
+  through study-level random effects on all distributional parameters. This lets any
+  new scan be centile-scored against the normative curve after estimating only three
+  study-specific offsets (mean, variance, skewness) via maximum likelihood, requiring
+  as few as 100 scans for stable alignment.
+counterfactual: Without GAMLSS's ability to model age-varying higher-order moments
+  and study-level random effects simultaneously, the 100+ methodologically heterogeneous
+  studies could not have been harmonized into a single reference standard, and no
+  lifespan-spanning centile scores would be possible.
 enabling_conditions:
-- Massive aggregation of 123,984 MRI scans from over 100 primary studies spanning 115 days post-conception
-  to 100 years
-- GAMLSS framework allowing all four distributional parameters (location, scale, shape) to depend on age
-  via fractional polynomials
-- Study-level random effects on mean and higher-order moments to absorb scanner batch effects
-- Generalized gamma distribution selected as optimal for capturing age-varying skewness in tissue-volume
-  distributions
+- Massive aggregation of 123,984 MRI scans from over 100 primary studies spanning
+  115 days post-conception to 100 years
+- GAMLSS framework allowing all four distributional parameters (location, scale, shape)
+  to depend on age via fractional polynomials
+- Study-level random effects on mean and higher-order moments to absorb scanner batch
+  effects
+- Generalized gamma distribution selected as optimal for capturing age-varying skewness
+  in tissue-volume distributions
 - Sex-stratified modelling with sex as fixed effect on all distributional parameters
-- Maximum likelihood estimation of study-specific offsets enabling out-of-sample centile scoring with
-  N > 100 scans
+- Maximum likelihood estimation of study-specific offsets enabling out-of-sample centile
+  scoring with N > 100 scans
 problem_structure:
-  objects: Brain morphometric phenotypes (total cortical grey matter volume, white matter volume, subcortical
-    grey matter volume, ventricular CSF volume, mean cortical thickness, total surface area, regional
-    volumes at 34 cortical areas) measured via MRI across 101,457 participants from 115 days post-conception
-    to 100 years.
-  unknown: Age- and sex-stratified normative centile trajectories for each brain phenotype, parameterized
-    as full distributional curves (mean, variance, skewness) that vary non-linearly with age, plus study-specific
-    offsets for out-of-sample alignment.
-  constraints: Data are drawn from 100+ heterogeneous studies with different scanners, acquisition protocols,
-    and pre-processing pipelines; study-level technical variance must be separated from biological signal;
-    the distribution of each phenotype is skewed and its shape changes with age; sex differences must
-    be modelled separately; the perinatal period through senescence must be covered continuously.
-  objective: Fit a single unified normative reference standard that produces stable, unbiased centile
-    scores for any individual scan across the full lifespan, enabling quantification of individual atypicality
-    and aggregate deviation (CMD) for case-control comparisons.
-  regime: Large-sample regime (N ≈ 124,000 scans) with heterogeneous multi-site data; out-of-sample alignment
-    requires N > 100 per new study; lifespan spans from 115 days post-conception to 100 years with non-uniform
-    sampling density across epochs.
-  invariants: Each brain phenotype follows a generalized gamma distribution whose parameters vary smoothly
-    with age; study-level random effects are drawn from a common N(0, δ²) distribution; sex is a fixed
-    stratification variable; fractional polynomial powers are selected by model comparison and held fixed
-    within each distributional parameter.
+  objects: Brain morphometric phenotypes (total cortical grey matter volume, white
+    matter volume, subcortical grey matter volume, ventricular CSF volume, mean cortical
+    thickness, total surface area, regional volumes at 34 cortical areas) measured
+    via MRI across 101,457 participants from 115 days post-conception to 100 years.
+  unknown: Age- and sex-stratified normative centile trajectories for each brain phenotype,
+    parameterized as full distributional curves (mean, variance, skewness) that vary
+    non-linearly with age, plus study-specific offsets for out-of-sample alignment.
+  constraints: Data are drawn from 100+ heterogeneous studies with different scanners,
+    acquisition protocols, and pre-processing pipelines; study-level technical variance
+    must be separated from biological signal; the distribution of each phenotype is
+    skewed and its shape changes with age; sex differences must be modelled separately;
+    the perinatal period through senescence must be covered continuously.
+  objective: Fit a single unified normative reference standard that produces stable,
+    unbiased centile scores for any individual scan across the full lifespan, enabling
+    quantification of individual atypicality and aggregate deviation (CMD) for case-control
+    comparisons.
+  regime: Large-sample regime (N ≈ 124,000 scans) with heterogeneous multi-site data;
+    out-of-sample alignment requires N > 100 per new study; lifespan spans from 115
+    days post-conception to 100 years with non-uniform sampling density across epochs.
+  invariants: Each brain phenotype follows a generalized gamma distribution whose
+    parameters vary smoothly with age; study-level random effects are drawn from a
+    common N(0, δ²) distribution; sex is a fixed stratification variable; fractional
+    polynomial powers are selected by model comparison and held fixed within each
+    distributional parameter.
 failed_attempts:
-- approach: Direct aggregation of raw MRI data across heterogeneous studies without harmonization
+- approach: Direct aggregation of raw MRI data across heterogeneous studies without
+    harmonization
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Brain morphometrics are highly sensitive to variation in scanner platforms, acquisition
-    sequences, and pre-processing pipelines, making direct aggregation of raw data across studies unreliable
-    because technical variance is confounded with biological signal.
+  why_it_failed: Brain morphometrics are highly sensitive to variation in scanner
+    platforms, acquisition sequences, and pre-processing pipelines, making direct
+    aggregation of raw data across studies unreliable because technical variance is
+    confounded with biological signal.
   span: s:005
-- approach: Conventional additive models (e.g., standard linear or generalized additive models on the
-    mean only)
+- approach: Conventional additive models (e.g., standard linear or generalized additive
+    models on the mean only)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Conventional additive models could only model additive means, failing to capture age-related
-    changes in between-subject variability—a critical limitation since developmental changes in variance
-    may intersect with vulnerability for mental health conditions.
+  why_it_failed: Conventional additive models could only model additive means, failing
+    to capture age-related changes in between-subject variability—a critical limitation
+    since developmental changes in variance may intersect with vulnerability for mental
+    health conditions.
   span: s:030
 - approach: Single-disorder case-control study designs
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Primary case-control studies were typically focused on single disorders, missing trans-diagnostically
-    shared risk factors and pathogenic mechanisms that could only be revealed by a normative reference
-    spanning the full lifespan.
+  why_it_failed: Primary case-control studies were typically focused on single disorders,
+    missing trans-diagnostically shared risk factors and pathogenic mechanisms that
+    could only be revealed by a normative reference spanning the full lifespan.
   span: s:005
 - approach: Exclusion of the perinatal period from lifespan brain-change analyses
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The perinatal period was rarely incorporated into analyses of age-related brain changes,
-    despite evidence that early biophysical processes powerfully influence life-long neurodevelopmental
-    trajectories, leaving a critical gap in the normative reference.
+  why_it_failed: The perinatal period was rarely incorporated into analyses of age-related
+    brain changes, despite evidence that early biophysical processes powerfully influence
+    life-long neurodevelopmental trajectories, leaving a critical gap in the normative
+    reference.
   span: s:005
 operator_interface:
   requires:
-  - A large-scale heterogeneous dataset of scalar or low-dimensional phenotype measurements pooled from
-    many contributing sites, each with a known study/group label.
-  - A continuous ordering variable (e.g., age) spanning the full domain of interest, with sufficient density
-    at each level to fit non-linear distributional trajectories.
-  - A parametric or semi-parametric distributional family flexible enough to model age-varying location,
-    scale, and shape parameters.
+  - A large-scale heterogeneous dataset of scalar or low-dimensional phenotype measurements
+    pooled from many contributing sites, each with a known study/group label.
+  - A continuous ordering variable (e.g., age) spanning the full domain of interest,
+    with sufficient density at each level to fit non-linear distributional trajectories.
+  - A parametric or semi-parametric distributional family flexible enough to model
+    age-varying location, scale, and shape parameters.
   produces:
-  - Age- and covariate-stratified normative centile trajectories for each phenotype, with confidence bands
-    on all distributional parameters.
-  - Per-observation centile scores that are comparable across contributing sites after estimating only
-    a small number of study-specific offsets via MLE.
-  - A composite multivariate distance metric quantifying aggregate atypicality of any new observation
-    relative to the normative reference.
+  - Age- and covariate-stratified normative centile trajectories for each phenotype,
+    with confidence bands on all distributional parameters.
+  - Per-observation centile scores that are comparable across contributing sites after
+    estimating only a small number of study-specific offsets via MLE.
+  - A composite multivariate distance metric quantifying aggregate atypicality of
+    any new observation relative to the normative reference.
   conflicts_with:
-  - When contributing sites differ in phenotype definition (not just acquisition parameters), random-effect
-    absorption cannot correct semantic non-equivalence of measurements.
-  - When the ordering variable has insufficient density in certain ranges, fractional polynomial extrapolation
-    becomes unstable and centile scores are unreliable.
-  - When the assumed distributional family cannot capture the true shape of the conditional distribution
-    (e.g., strongly bimodal phenotypes), centile scores will be systematically biased.
+  - When contributing sites differ in phenotype definition (not just acquisition parameters),
+    random-effect absorption cannot correct semantic non-equivalence of measurements.
+  - When the ordering variable has insufficient density in certain ranges, fractional
+    polynomial extrapolation becomes unstable and centile scores are unreliable.
+  - When the assumed distributional family cannot capture the true shape of the conditional
+    distribution (e.g., strongly bimodal phenotypes), centile scores will be systematically
+    biased.
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Fit a full-distributional regression (modeling location, scale, and shape as non-linear
-    functions of a continuous covariate) to massively pooled heterogeneous observations with group-level
-    random effects, then reduce any new observation to a normative centile score by estimating only a
-    few group-specific distributional offsets via maximum likelihood.
+  abstract_form: 'Fit a full-distributional regression (modeling location, scale,
+    and shape as non-linear functions of a continuous covariate) to massively pooled
+    heterogeneous observations with group-level random effects, then reduce any new
+    observation to a normative centile score by estimating only a few group-specific
+    distributional offsets via maximum likelihood.
 
     '
-  before_state: 'A large collection of scalar phenotype measurements pooled from many heterogeneous contributing
-    sites, each site characterized by uncontrolled technical offsets, with no existing normative reference
-    against which individual observations can be benchmarked across the full covariate range.
+  before_state: 'A large collection of scalar phenotype measurements pooled from many
+    heterogeneous contributing sites, each site characterized by uncontrolled technical
+    offsets, with no existing normative reference against which individual observations
+    can be benchmarked across the full covariate range.
 
     '
-  obstacle: 'Direct aggregation of raw measurements across heterogeneous sites is confounded by site-specific
-    technical variance that is inseparable from biological signal; conventional mean-only models cannot
-    capture covariate-dependent changes in dispersion or distributional shape, and no pre-existing normative
-    standard exists to score individual observations.
+  obstacle: 'Direct aggregation of raw measurements across heterogeneous sites is
+    confounded by site-specific technical variance that is inseparable from biological
+    signal; conventional mean-only models cannot capture covariate-dependent changes
+    in dispersion or distributional shape, and no pre-existing normative standard
+    exists to score individual observations.
 
     '
-  transformation: '(1) Fit a GAMLSS-type model where each distributional parameter (μ, σ, ν) of a flexible
-    distribution (generalized gamma) is linked via fractional polynomials of the continuous covariate
-    to linear predictors containing study-level random effects, absorbing site-specific offsets into the
-    distributional parameters. (2) For any new observation from an unseen site, estimate only three study-specific
-    offsets (mean, variance, skewness) via MLE against the fitted normative curves, requiring as few as
-    N > 100 observations. (3) Convert each observation to an age- and covariate-specific centile score,
-    then aggregate into a composite multivariate distance for atypicality quantification.
+  transformation: '(1) Fit a GAMLSS-type model where each distributional parameter
+    (μ, σ, ν) of a flexible distribution (generalized gamma) is linked via fractional
+    polynomials of the continuous covariate to linear predictors containing study-level
+    random effects, absorbing site-specific offsets into the distributional parameters.
+    (2) For any new observation from an unseen site, estimate only three study-specific
+    offsets (mean, variance, skewness) via MLE against the fitted normative curves,
+    requiring as few as N > 100 observations. (3) Convert each observation to an age-
+    and covariate-specific centile score, then aggregate into a composite multivariate
+    distance for atypicality quantification.
 
     '
-  invariant_exploited: 'The assumption that site-specific technical effects act as additive shifts on
-    the distributional parameters (location, scale, shape) rather than altering the fundamental covariate-phenotype
-    relationship, so that a small number of random-effect parameters per site suffice to absorb heterogeneity
-    without distorting the normative trajectory.
+  invariant_exploited: 'The assumption that site-specific technical effects act as
+    additive shifts on the distributional parameters (location, scale, shape) rather
+    than altering the fundamental covariate-phenotype relationship, so that a small
+    number of random-effect parameters per site suffice to absorb heterogeneity without
+    distorting the normative trajectory.
 
     '
-  cost_paid: 'Requires fitting a multi-parameter distributional model (≥3 distributional parameters ×
-    fractional polynomial degree) per phenotype per covariate stratum; assumes a single parametric distributional
-    family fits all covariate levels; normative curves are only as representative as the pooled training
-    data, which may under-represent certain covariate ranges or subpopulations; out-of-sample alignment
-    requires a minimum sample size (N > 100) per new site for stable MLE estimation.
+  cost_paid: 'Requires fitting a multi-parameter distributional model (≥3 distributional
+    parameters × fractional polynomial degree) per phenotype per covariate stratum;
+    assumes a single parametric distributional family fits all covariate levels; normative
+    curves are only as representative as the pooled training data, which may under-represent
+    certain covariate ranges or subpopulations; out-of-sample alignment requires a
+    minimum sample size (N > 100) per new site for stable MLE estimation.
 
     '
   preconditions:
-  - Phenotype measurements must be defined equivalently (same measurement semantics) across contributing
-    sites, even if acquisition parameters differ.
-  - The continuous covariate must be densely sampled across the full domain of interest to support stable
-    fractional polynomial fitting.
-  - A flexible parametric distributional family must adequately capture the conditional distribution shape
-    at each covariate level (verified by model selection).
-  - Each contributing site must contribute enough observations (N > ~100) for random-effect estimation
-    or out-of-sample MLE alignment.
+  - Phenotype measurements must be defined equivalently (same measurement semantics)
+    across contributing sites, even if acquisition parameters differ.
+  - The continuous covariate must be densely sampled across the full domain of interest
+    to support stable fractional polynomial fitting.
+  - A flexible parametric distributional family must adequately capture the conditional
+    distribution shape at each covariate level (verified by model selection).
+  - Each contributing site must contribute enough observations (N > ~100) for random-effect
+    estimation or out-of-sample MLE alignment.
   failure_modes:
-  - If sites differ in phenotype definition (not just acquisition), random effects absorb only location/scale/shape
-    shifts, not semantic misalignment, producing biased centile scores.
-  - If the true conditional distribution is strongly non-generalized-gamma (e.g., bimodal or heavy-tailed
-    beyond the fitted family), centile scores will be systematically miscalibrated in the tails.
-  - Extrapolation beyond the covariate range of the training data yields unstable fractional polynomial
-    predictions and unreliable centile scores.
-  - If a new site has fewer than ~100 observations, MLE estimation of study-specific offsets becomes unstable,
-    degrading centile score accuracy.
+  - If sites differ in phenotype definition (not just acquisition), random effects
+    absorb only location/scale/shape shifts, not semantic misalignment, producing
+    biased centile scores.
+  - If the true conditional distribution is strongly non-generalized-gamma (e.g.,
+    bimodal or heavy-tailed beyond the fitted family), centile scores will be systematically
+    miscalibrated in the tails.
+  - Extrapolation beyond the covariate range of the training data yields unstable
+    fractional polynomial predictions and unreliable centile scores.
+  - If a new site has fewer than ~100 observations, MLE estimation of study-specific
+    offsets becomes unstable, degrading centile score accuracy.
 sources:
 - id: PMC-9021021
   title: Brain charts for the human lifespan
@@ -213,6 +234,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

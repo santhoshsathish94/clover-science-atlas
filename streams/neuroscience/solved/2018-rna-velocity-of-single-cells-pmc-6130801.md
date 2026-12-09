@@ -12,135 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: CC-OA-PMC
 source_sha256: 40a42589aa63c3c576a1adc0c9acb69779cb39636a5ef3f5d4c8c2af0c0ed6c3
-one_sentence_insight: The ratio of unspliced to spliced mRNA in a single-cell snapshot encodes whether
-  a gene is being induced or repressed, yielding a velocity vector that predicts future cell state.
-the_trick: During a dynamic process, transcription rate changes cause unspliced mRNA to rise or fall rapidly
-  before spliced mRNA follows, creating a measurable imbalance. At steady state, unspliced and spliced
-  abundances satisfy a fixed-slope relationship u = γs; deviations from this equilibrium line directly
-  indicate the direction and rate of change of gene expression without any time-series measurement.
-counterfactual: Without separating unspliced from spliced reads, a static snapshot of total mRNA abundance
-  carries no directional information about whether expression is rising or falling, making time-resolved
-  analysis of developmental processes impossible.
+one_sentence_insight: The ratio of unspliced to spliced mRNA in a single-cell snapshot
+  encodes whether a gene is being induced or repressed, yielding a velocity vector
+  that predicts future cell state.
+the_trick: During a dynamic process, transcription rate changes cause unspliced mRNA
+  to rise or fall rapidly before spliced mRNA follows, creating a measurable imbalance.
+  At steady state, unspliced and spliced abundances satisfy a fixed-slope relationship
+  u = γs; deviations from this equilibrium line directly indicate the direction and
+  rate of change of gene expression without any time-series measurement.
+counterfactual: Without separating unspliced from spliced reads, a static snapshot
+  of total mRNA abundance carries no directional information about whether expression
+  is rising or falling, making time-resolved analysis of developmental processes impossible.
 enabling_conditions:
-- Common single-cell RNA-seq protocols (oligo-dT priming) incidentally capture 15–25% unspliced intronic
-  reads alongside spliced reads
-- mRNA half-lives (hours) are comparable to differentiation timescales, so kinetic disequilibrium is observable
-  within biological processes
-- A three-rate kinetic model (transcription α, splicing β, degradation γ) admits a closed-form steady-state
-  relation u = γs that serves as a reference line
-- Gene-specific degradation rate γ can be robustly estimated by regression on extreme expression quantiles
-  even when most cells are far from equilibrium
+- Common single-cell RNA-seq protocols (oligo-dT priming) incidentally capture 15–25%
+  unspliced intronic reads alongside spliced reads
+- mRNA half-lives (hours) are comparable to differentiation timescales, so kinetic
+  disequilibrium is observable within biological processes
+- A three-rate kinetic model (transcription α, splicing β, degradation γ) admits a
+  closed-form steady-state relation u = γs that serves as a reference line
+- Gene-specific degradation rate γ can be robustly estimated by regression on extreme
+  expression quantiles even when most cells are far from equilibrium
 problem_structure:
-  objects: Per-cell, per-gene pair of non-negative real-valued abundances (u, s) representing unspliced
-    and spliced mRNA counts, embedded in a high-dimensional gene-expression space across thousands of
-    cells.
-  unknown: The time-derivative vector (RNA velocity) for each cell in gene-expression space, encoding
-    the future trajectory of spliced mRNA abundance for every gene simultaneously.
-  constraints: Steady-state abundances must satisfy u = γs for a gene-specific degradation rate γ; deviations
-    from this line encode directionality. Velocity is determined by the balance βu − γs. Linear extrapolation
-    is valid only over short timescales where the expression manifold is approximately flat.
-  objective: Estimate a high-dimensional velocity vector per cell that predicts future gene-expression
-    state, enabling orientation of lineage trees and prediction of fate decisions at branching points.
-  regime: Single-cell resolution with thousands of cells, each measured once; dynamic processes unfolding
-    over hours to days, comparable to mRNA half-lives; high-dimensional sparse count data per cell.
-  invariants: The gene-specific degradation rate γ is constant across cells and defines the equilibrium
-    slope u = γs; at steady state the velocity βu − γs equals zero, providing a fixed reference point
-    for all cells.
+  objects: Per-cell, per-gene pair of non-negative real-valued abundances (u, s) representing
+    unspliced and spliced mRNA counts, embedded in a high-dimensional gene-expression
+    space across thousands of cells.
+  unknown: The time-derivative vector (RNA velocity) for each cell in gene-expression
+    space, encoding the future trajectory of spliced mRNA abundance for every gene
+    simultaneously.
+  constraints: Steady-state abundances must satisfy u = γs for a gene-specific degradation
+    rate γ; deviations from this line encode directionality. Velocity is determined
+    by the balance βu − γs. Linear extrapolation is valid only over short timescales
+    where the expression manifold is approximately flat.
+  objective: Estimate a high-dimensional velocity vector per cell that predicts future
+    gene-expression state, enabling orientation of lineage trees and prediction of
+    fate decisions at branching points.
+  regime: Single-cell resolution with thousands of cells, each measured once; dynamic
+    processes unfolding over hours to days, comparable to mRNA half-lives; high-dimensional
+    sparse count data per cell.
+  invariants: The gene-specific degradation rate γ is constant across cells and defines
+    the equilibrium slope u = γs; at steady state the velocity βu − γs equals zero,
+    providing a fixed reference point for all cells.
 failed_attempts:
-- approach: Treating all oligo-dT-enriched reads as a static measurement of mature spliced transcripts
-    only, discarding intronic reads as noise
+- approach: Treating all oligo-dT-enriched reads as a static measurement of mature
+    spliced transcripts only, discarding intronic reads as noise
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: All common single-cell RNA-seq protocols rely on oligo-dT primers, and the resulting
-    data was treated as a static measurement of mature spliced transcripts only, discarding the 15–25%
-    of reads containing unspliced intronic sequences as noise rather than recognizing them as a directional
-    signal.
+  why_it_failed: All common single-cell RNA-seq protocols rely on oligo-dT primers,
+    and the resulting data was treated as a static measurement of mature spliced transcripts
+    only, discarding the 15–25% of reads containing unspliced intronic sequences as
+    noise rather than recognizing them as a directional signal.
   span: s:003
 - approach: Metabolic labelling approaches for measuring RNA turnover in bulk tissue
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Metabolic labelling approaches existed in bulk but could not be applied to individual
-    cells at scale, leaving single-cell temporal resolution unaddressed.
+  why_it_failed: Metabolic labelling approaches existed in bulk but could not be applied
+    to individual cells at scale, leaving single-cell temporal resolution unaddressed.
   span: s:002
-- approach: Reconstructing lineage trees topologically from static gene-expression snapshots without directional
-    information
+- approach: Reconstructing lineage trees topologically from static gene-expression
+    snapshots without directional information
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Researchers could observe where cells were in gene expression space but had no way to
-    determine which direction they were moving or where they were headed along a differentiation trajectory,
-    so lineage trees could be reconstructed topologically but not oriented, and fate decisions at branching
-    points remained opaque.
+  why_it_failed: Researchers could observe where cells were in gene expression space
+    but had no way to determine which direction they were moving or where they were
+    headed along a differentiation trajectory, so lineage trees could be reconstructed
+    topologically but not oriented, and fate decisions at branching points remained
+    opaque.
   span: s:027
 operator_interface:
   requires:
-  - A two-state observable where one state is a direct precursor of the other via a known kinetic rate
-  - Ability to classify each observation as precursor-state or product-state (not merely aggregate abundance)
-  - At least one gene/unit observed across a range of non-equilibrium conditions to calibrate the degradation
-    coefficient
-  - Sufficient dynamic range so that some observations deviate measurably from steady-state equilibrium
+  - A two-state observable where one state is a direct precursor of the other via
+    a known kinetic rate
+  - Ability to classify each observation as precursor-state or product-state (not
+    merely aggregate abundance)
+  - At least one gene/unit observed across a range of non-equilibrium conditions to
+    calibrate the degradation coefficient
+  - Sufficient dynamic range so that some observations deviate measurably from steady-state
+    equilibrium
   produces:
-  - A signed velocity vector per observation in the high-dimensional observable space, indicating direction
-    and rate of future change
-  - An oriented trajectory field over a static snapshot, enabling root-to-tip direction assignment without
-    time-series data
+  - A signed velocity vector per observation in the high-dimensional observable space,
+    indicating direction and rate of future change
+  - An oriented trajectory field over a static snapshot, enabling root-to-tip direction
+    assignment without time-series data
   conflicts_with:
-  - Systems where the precursor and product states are kinetically coupled on timescales much faster than
-    the process of interest (quasi-steady-state collapse)
-  - Observations exclusively far from equilibrium where the degradation coefficient cannot be calibrated
-  - Extrapolation beyond short timescales where the expression manifold is strongly curved and linear
-    projection fails
+  - Systems where the precursor and product states are kinetically coupled on timescales
+    much faster than the process of interest (quasi-steady-state collapse)
+  - Observations exclusively far from equilibrium where the degradation coefficient
+    cannot be calibrated
+  - Extrapolation beyond short timescales where the expression manifold is strongly
+    curved and linear projection fails
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'A static two-channel measurement (precursor abundance vs. product abundance) is converted
-    into a directional time-derivative estimate by exploiting the known kinetic equilibrium ratio between
-    the two channels as an internal reference, so that deviation from equilibrium encodes the sign and
-    magnitude of future change without any time-series sampling.
+  abstract_form: 'A static two-channel measurement (precursor abundance vs. product
+    abundance) is converted into a directional time-derivative estimate by exploiting
+    the known kinetic equilibrium ratio between the two channels as an internal reference,
+    so that deviation from equilibrium encodes the sign and magnitude of future change
+    without any time-series sampling.
 
     '
-  before_state: 'A population of observations, each described by a scalar abundance in two coupled channels
-    (precursor and product), with no temporal ordering or external clock; the system is at an unknown
-    point along a dynamic trajectory.
+  before_state: 'A population of observations, each described by a scalar abundance
+    in two coupled channels (precursor and product), with no temporal ordering or
+    external clock; the system is at an unknown point along a dynamic trajectory.
 
     '
-  obstacle: 'The aggregate product-channel abundance is a scalar snapshot that is identical whether the
-    underlying rate is increasing or decreasing; without a second, kinetically offset channel, the time-derivative
-    is structurally unidentifiable from a single measurement.
+  obstacle: 'The aggregate product-channel abundance is a scalar snapshot that is
+    identical whether the underlying rate is increasing or decreasing; without a second,
+    kinetically offset channel, the time-derivative is structurally unidentifiable
+    from a single measurement.
 
     '
-  transformation: '(1) Classify each observation into precursor-state or product-state counts. (2) Estimate
-    the equilibrium slope γ by robust regression on extreme quantiles of the product channel. (3) For
-    each observation, compute the deviation of the precursor count from γ times the product count. (4)
-    Map this deviation through the kinetic rate equations to yield a signed velocity (time derivative
-    of the product channel). (5) Extrapolate forward by integrating the ODE system for each observation.
+  transformation: '(1) Classify each observation into precursor-state or product-state
+    counts. (2) Estimate the equilibrium slope γ by robust regression on extreme quantiles
+    of the product channel. (3) For each observation, compute the deviation of the
+    precursor count from γ times the product count. (4) Map this deviation through
+    the kinetic rate equations to yield a signed velocity (time derivative of the
+    product channel). (5) Extrapolate forward by integrating the ODE system for each
+    observation.
 
     '
-  invariant_exploited: 'At steady state the precursor-to-product ratio equals a fixed constant γ determined
-    by the degradation rate; this equilibrium line is invariant across the population, so any deviation
-    from it is a direct, sign-resolving proxy for the instantaneous rate of change—functioning as an internal
-    interferometric reference arm that requires no external time-series.
+  invariant_exploited: 'At steady state the precursor-to-product ratio equals a fixed
+    constant γ determined by the degradation rate; this equilibrium line is invariant
+    across the population, so any deviation from it is a direct, sign-resolving proxy
+    for the instantaneous rate of change—functioning as an internal interferometric
+    reference arm that requires no external time-series.
 
     '
-  cost_paid: 'Requires dual-channel (precursor + product) readout rather than a single aggregate; the
-    degradation coefficient γ must be estimated per unit from extreme quantiles, which is sensitive to
-    sampling noise when few observations populate the tails; linear extrapolation is valid only over short
-    timescales before manifold curvature invalidates the projection.
+  cost_paid: 'Requires dual-channel (precursor + product) readout rather than a single
+    aggregate; the degradation coefficient γ must be estimated per unit from extreme
+    quantiles, which is sensitive to sampling noise when few observations populate
+    the tails; linear extrapolation is valid only over short timescales before manifold
+    curvature invalidates the projection.
 
     '
   preconditions:
-  - Two kinetically coupled channels must be separately resolvable (not collapsed into a single aggregate)
-  - The equilibrium relationship between channels must be approximately linear with a gene-specific constant
-  - Some observations must be in non-equilibrium states to calibrate the equilibrium slope
-  - The kinetic timescale of the precursor-product coupling must be comparable to the timescale of the
-    process under study
+  - Two kinetically coupled channels must be separately resolvable (not collapsed
+    into a single aggregate)
+  - The equilibrium relationship between channels must be approximately linear with
+    a gene-specific constant
+  - Some observations must be in non-equilibrium states to calibrate the equilibrium
+    slope
+  - The kinetic timescale of the precursor-product coupling must be comparable to
+    the timescale of the process under study
   failure_modes:
-  - If all observations are at or near equilibrium, the deviation signal vanishes and velocity is zero
-    by construction (no dynamic information)
-  - If the precursor and product channels are kinetically too fast relative to the process, the system
-    is always at quasi-steady-state and the deviation is unresolvable
-  - If observations are exclusively far from equilibrium with no intermediate states, robust regression
-    on extreme quantiles cannot separate the equilibrium slope from the non-equilibrium offset
-  - Linear extrapolation fails on strongly curved manifolds beyond short timescales, producing trajectories
-    that leave the feasible state space
+  - If all observations are at or near equilibrium, the deviation signal vanishes
+    and velocity is zero by construction (no dynamic information)
+  - If the precursor and product channels are kinetically too fast relative to the
+    process, the system is always at quasi-steady-state and the deviation is unresolvable
+  - If observations are exclusively far from equilibrium with no intermediate states,
+    robust regression on extreme quantiles cannot separate the equilibrium slope from
+    the non-equilibrium offset
+  - Linear extrapolation fails on strongly curved manifolds beyond short timescales,
+    producing trajectories that leave the feasible state space
 sources:
 - id: PMC-6130801
   title: RNA velocity of single cells
@@ -185,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

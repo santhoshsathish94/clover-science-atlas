@@ -12,145 +12,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8f967b97fd3ad9bd08a29265bc8319a945d2f1fc10a31df060f995a150aad576
-one_sentence_insight: Father's age drives de novo mutation rate, explaining 94% of variation beyond Poisson
-  noise, with paternal mutations rising 4.28% per year.
-the_trick: Sequence 78 parent-offspring trios at >30× coverage and apply a five-criterion likelihood-ratio
-  filter (population exclusion, read quality, proband likelihood ratio >10¹⁰, parental likelihood ratio
-  >100, allele fraction >30%) to isolate true de novo SNPs from artifacts. Then regress combined mutation
-  counts on father's age using both linear and exponential models, confirming paternal dominance via multiple
+one_sentence_insight: Father's age drives de novo mutation rate, explaining 94% of
+  variation beyond Poisson noise, with paternal mutations rising 4.28% per year.
+the_trick: Sequence 78 parent-offspring trios at >30× coverage and apply a five-criterion
+  likelihood-ratio filter (population exclusion, read quality, proband likelihood
+  ratio >10¹⁰, parental likelihood ratio >100, allele fraction >30%) to isolate true
+  de novo SNPs from artifacts. Then regress combined mutation counts on father's age
+  using both linear and exponential models, confirming paternal dominance via multiple
   regression and three-generation haplotype phasing.
-counterfactual: Without trio-based direct sequencing at scale, de novo mutation studies remained restricted
-  to specific genes or small regions, and existing whole-genome studies were too small to detect the systematic
-  paternal age effect or its enormous explanatory power. Without the population-based artifact filter
-  (1859 samples), false-positive de novo calls would have swamped the regression signal.
+counterfactual: Without trio-based direct sequencing at scale, de novo mutation studies
+  remained restricted to specific genes or small regions, and existing whole-genome
+  studies were too small to detect the systematic paternal age effect or its enormous
+  explanatory power. Without the population-based artifact filter (1859 samples),
+  false-positive de novo calls would have swamped the regression signal.
 enabling_conditions:
-- 78 parent-offspring trios sequenced at >30× average coverage providing statistical power for cross-family
-  regression
-- 1859 population samples available as a filter baseline to exclude recurrent variants and sequencing
-  artifacts
-- Five three-generation families enabling direct haplotype-based paternal vs. maternal mutation origin
-  assignment
-- Sanger sequencing validation infrastructure to confirm low false-positive rate (~0.43%) on de novo calls
-- Icelandic population health registry (n=569 schizophrenia, n=631 ASD) for independent epidemiological
-  corroboration
+- 78 parent-offspring trios sequenced at >30× average coverage providing statistical
+  power for cross-family regression
+- 1859 population samples available as a filter baseline to exclude recurrent variants
+  and sequencing artifacts
+- Five three-generation families enabling direct haplotype-based paternal vs. maternal
+  mutation origin assignment
+- Sanger sequencing validation infrastructure to confirm low false-positive rate (~0.43%)
+  on de novo calls
+- Icelandic population health registry (n=569 schizophrenia, n=631 ASD) for independent
+  epidemiological corroboration
 problem_structure:
-  objects: Parent-offspring trio genotype vectors (father, mother, proband) at whole-genome SNP resolution;
-    de novo mutation count per trio as a scalar; father's and mother's age at conception as covariates;
-    population allele-frequency baseline from 1859 unrelated individuals.
-  unknown: The functional relationship between father's age at conception and expected de novo mutation
-    count in offspring, including the rate parameter (linear slope or exponential growth rate) and the
-    partition of mutations between paternal and maternal germline origins.
-  constraints: De novo calls must survive a five-criterion likelihood-ratio filter to control false positives
-    below ~0.5%. Mother's age is highly correlated with father's age (r=0.83), requiring multiple regression
-    to isolate the paternal effect. Father's age range in the trio sample is 18–40.5 years, limiting extrapolation.
-    Only autosomal SNP mutations are measured; indels, structural variants, and sex-chromosome mutations
-    are excluded.
-  objective: Quantify the rate of de novo SNP mutations per generation, determine whether father's or
-    mother's age is the dominant predictor, and fit a parametric model (linear or exponential) that maximizes
-    explained variance beyond Poisson expectation.
-  regime: Whole-genome scale (~3×10⁹ bp) with 78 trios yielding ~4933 high-confidence de novo SNPs; regression
-    operates in the regime of moderate sample size (n=78) with a strong signal-to-noise ratio (P=3.6×10⁻¹⁹
-    for linear effect).
-  invariants: Each de novo mutation is a single nucleotide substitution absent from both parents' genotypes
-    and from the population baseline. Maternal mutation contribution is approximately constant (~14.2
-    per offspring) regardless of maternal age. Total de novo SNP count per offspring is over-dispersed
-    relative to Poisson, with paternal mutations showing much stronger over-dispersion (variance=428.8)
-    than maternal.
+  objects: Parent-offspring trio genotype vectors (father, mother, proband) at whole-genome
+    SNP resolution; de novo mutation count per trio as a scalar; father's and mother's
+    age at conception as covariates; population allele-frequency baseline from 1859
+    unrelated individuals.
+  unknown: The functional relationship between father's age at conception and expected
+    de novo mutation count in offspring, including the rate parameter (linear slope
+    or exponential growth rate) and the partition of mutations between paternal and
+    maternal germline origins.
+  constraints: De novo calls must survive a five-criterion likelihood-ratio filter
+    to control false positives below ~0.5%. Mother's age is highly correlated with
+    father's age (r=0.83), requiring multiple regression to isolate the paternal effect.
+    Father's age range in the trio sample is 18–40.5 years, limiting extrapolation.
+    Only autosomal SNP mutations are measured; indels, structural variants, and sex-chromosome
+    mutations are excluded.
+  objective: Quantify the rate of de novo SNP mutations per generation, determine
+    whether father's or mother's age is the dominant predictor, and fit a parametric
+    model (linear or exponential) that maximizes explained variance beyond Poisson
+    expectation.
+  regime: Whole-genome scale (~3×10⁹ bp) with 78 trios yielding ~4933 high-confidence
+    de novo SNPs; regression operates in the regime of moderate sample size (n=78)
+    with a strong signal-to-noise ratio (P=3.6×10⁻¹⁹ for linear effect).
+  invariants: Each de novo mutation is a single nucleotide substitution absent from
+    both parents' genotypes and from the population baseline. Maternal mutation contribution
+    is approximately constant (~14.2 per offspring) regardless of maternal age. Total
+    de novo SNP count per offspring is over-dispersed relative to Poisson, with paternal
+    mutations showing much stronger over-dispersion (variance=428.8) than maternal.
 failed_attempts:
-- approach: Gene-specific or small-region de novo mutation studies via direct parent-offspring examination
+- approach: Gene-specific or small-region de novo mutation studies via direct parent-offspring
+    examination
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior investigations of de novo mutations through direct parent-offspring examination
-    were mostly limited to specific genes or small genomic regions, making it impossible to measure genome-wide
-    mutation rates or detect systematic variation between families.
+  why_it_failed: Prior investigations of de novo mutations through direct parent-offspring
+    examination were mostly limited to specific genes or small genomic regions, making
+    it impossible to measure genome-wide mutation rates or detect systematic variation
+    between families.
   span: s:002
 - approach: Early whole-genome sequencing studies of de novo mutations
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Whole-genome sequencing studies that did exist were too small in sample size to adequately
-    address the question of diversity in mutation rate across individuals, lacking the statistical power
-    needed for regression on parental age.
+  why_it_failed: Whole-genome sequencing studies that did exist were too small in
+    sample size to adequately address the question of diversity in mutation rate across
+    individuals, lacking the statistical power needed for regression on parental age.
   span: s:002
 - approach: De novo SNP calling without large population-based artifact filtering
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without a large population sample (1859 individuals), it was difficult to distinguish
-    genuine de novo SNPs from recurrent mutations or sequencing errors, leading to inflated false-positive
-    rates that would confound any age-regression analysis.
+  why_it_failed: Without a large population sample (1859 individuals), it was difficult
+    to distinguish genuine de novo SNPs from recurrent mutations or sequencing errors,
+    leading to inflated false-positive rates that would confound any age-regression
+    analysis.
   span: s:004
 operator_interface:
   requires:
-  - Parent-offspring genotype calls at sufficient depth (>=30x) to compute likelihood ratios for Mendelian-inconsistency
-    detection
-  - A large population reference panel (>=1000 individuals) to serve as a frequency-based artifact filter
-  - At least one continuous covariate hypothesized to drive per-individual variation in the measured quantity
+  - Parent-offspring genotype calls at sufficient depth (>=30x) to compute likelihood
+    ratios for Mendelian-inconsistency detection
+  - A large population reference panel (>=1000 individuals) to serve as a frequency-based
+    artifact filter
+  - At least one continuous covariate hypothesized to drive per-individual variation
+    in the measured quantity
   produces:
-  - A high-confidence set of novel events per individual with quantified false-positive rate (<1%)
-  - A regression model attributing variance in event counts to specific covariates with effect sizes and
-    confidence intervals
-  - A validated exponential or linear growth law for event rate as a function of the dominant covariate
+  - A high-confidence set of novel events per individual with quantified false-positive
+    rate (<1%)
+  - A regression model attributing variance in event counts to specific covariates
+    with effect sizes and confidence intervals
+  - A validated exponential or linear growth law for event rate as a function of the
+    dominant covariate
   conflicts_with:
-  - When the hypothesized dominant covariate is highly collinear with unmeasured confounders (r > 0.8),
-    multiple regression cannot fully disentangle causal from correlational contributions
-  - When the covariate range is narrow relative to the fitted model's extrapolation domain, the growth
-    law is unconstrained outside the observed range
+  - When the hypothesized dominant covariate is highly collinear with unmeasured confounders
+    (r > 0.8), multiple regression cannot fully disentangle causal from correlational
+    contributions
+  - When the covariate range is narrow relative to the fitted model's extrapolation
+    domain, the growth law is unconstrained outside the observed range
 operator_card:
   operator_class: partialling_out
-  abstract_form: 'Regress a noisy count variable on multiple candidate covariates via multiple regression
-    to isolate which covariate explains variance beyond a baseline stochastic (Poisson) model, then refine
-    the dominant-covariate relationship into a parametric growth law.
+  abstract_form: 'Regress a noisy count variable on multiple candidate covariates
+    via multiple regression to isolate which covariate explains variance beyond a
+    baseline stochastic (Poisson) model, then refine the dominant-covariate relationship
+    into a parametric growth law.
 
     '
-  before_state: 'A set of N individuals, each with a noisy integer count of rare events and several candidate
-    continuous covariates, where the count is over-dispersed relative to a Poisson baseline and the source
-    of over-dispersion is unknown.
+  before_state: 'A set of N individuals, each with a noisy integer count of rare events
+    and several candidate continuous covariates, where the count is over-dispersed
+    relative to a Poisson baseline and the source of over-dispersion is unknown.
 
     '
-  obstacle: 'The per-individual event count is dominated by a stochastic baseline (Poisson noise), and
-    the signal from any single covariate is buried within that noise; without a large enough sample and
-    a rigorous artifact filter, false-positive events inflate the count and obscure the true covariate
-    dependence.
+  obstacle: 'The per-individual event count is dominated by a stochastic baseline
+    (Poisson noise), and the signal from any single covariate is buried within that
+    noise; without a large enough sample and a rigorous artifact filter, false-positive
+    events inflate the count and obscure the true covariate dependence.
 
     '
-  transformation: '(1) Apply a multi-criterion likelihood-ratio filter against a population reference
-    panel to suppress false-positive events, reducing the noise floor. (2) Fit a multiple linear regression
-    of filtered event counts on all candidate covariates simultaneously, so that each covariate''s coefficient
-    is estimated after partialling out the others. (3) Identify the covariate whose coefficient remains
-    significant while others do not. (4) Replace the linear fit for the dominant covariate with an exponential
-    model and re-fit, measuring the fraction of residual variance explained.
+  transformation: '(1) Apply a multi-criterion likelihood-ratio filter against a population
+    reference panel to suppress false-positive events, reducing the noise floor. (2)
+    Fit a multiple linear regression of filtered event counts on all candidate covariates
+    simultaneously, so that each covariate''s coefficient is estimated after partialling
+    out the others. (3) Identify the covariate whose coefficient remains significant
+    while others do not. (4) Replace the linear fit for the dominant covariate with
+    an exponential model and re-fit, measuring the fraction of residual variance explained.
 
     '
-  invariant_exploited: 'Orthogonality of covariate effects in the regression design matrix: the dominant
-    covariate''s contribution is isolated by residualizing the response on all other covariates (Frisch–Waugh–Lovell
-    decomposition), exploiting the fact that the dominant covariate retains explanatory power after nuisance
+  invariant_exploited: 'Orthogonality of covariate effects in the regression design
+    matrix: the dominant covariate''s contribution is isolated by residualizing the
+    response on all other covariates (Frisch–Waugh–Lovell decomposition), exploiting
+    the fact that the dominant covariate retains explanatory power after nuisance
     covariates are projected out.
 
     '
-  cost_paid: 'Variance inflation by 1/sin^2(theta) where theta is the angle between the dominant covariate
-    and the nuisance covariate subspace; here r = 0.83 between the two candidate covariates implies substantial
-    collinearity and non-trivial variance inflation on the nuisance covariate''s coefficient, though the
-    dominant covariate''s coefficient remains robust due to its large effect size (P ~ 10^-19). Additionally,
-    the exponential model is fitted post-hoc on the same data, so degrees of freedom are not fully accounted
-    for in the reported P-values.
+  cost_paid: 'Variance inflation by 1/sin^2(theta) where theta is the angle between
+    the dominant covariate and the nuisance covariate subspace; here r = 0.83 between
+    the two candidate covariates implies substantial collinearity and non-trivial
+    variance inflation on the nuisance covariate''s coefficient, though the dominant
+    covariate''s coefficient remains robust due to its large effect size (P ~ 10^-19).
+    Additionally, the exponential model is fitted post-hoc on the same data, so degrees
+    of freedom are not fully accounted for in the reported P-values.
 
     '
   preconditions:
-  - Per-individual event counts must be over-dispersed relative to Poisson (variance >> mean) to have
-    signal to extract
-  - A large external reference panel must exist to filter artifacts from true novel events
-  - Candidate covariates must be measured with sufficient precision that measurement error does not dominate
-    the regression
-  - The sample size must be large enough that the dominant covariate's effect size exceeds the residual
-    standard error by several standard deviations
+  - Per-individual event counts must be over-dispersed relative to Poisson (variance
+    >> mean) to have signal to extract
+  - A large external reference panel must exist to filter artifacts from true novel
+    events
+  - Candidate covariates must be measured with sufficient precision that measurement
+    error does not dominate the regression
+  - The sample size must be large enough that the dominant covariate's effect size
+    exceeds the residual standard error by several standard deviations
   failure_modes:
-  - If all candidate covariates are highly collinear (r -> 1), the multiple regression cannot distinguish
-    which covariate is causal, and both coefficients become unstable
-  - If the true relationship is non-monotonic or has a threshold, a linear or exponential model will misestimate
-    the effect outside the observed covariate range
-  - If the artifact filter is too aggressive, true rare events are removed along with artifacts, biasing
-    the count downward and attenuating the covariate effect
-  - If the baseline stochastic model is not Poisson (e.g., negative binomial with heavy tails), the fraction-of-variance-explained
-    metric is misleading
+  - If all candidate covariates are highly collinear (r -> 1), the multiple regression
+    cannot distinguish which covariate is causal, and both coefficients become unstable
+  - If the true relationship is non-monotonic or has a threshold, a linear or exponential
+    model will misestimate the effect outside the observed covariate range
+  - If the artifact filter is too aggressive, true rare events are removed along with
+    artifacts, biasing the count downward and attenuating the covariate effect
+  - If the baseline stochastic model is not Poisson (e.g., negative binomial with
+    heavy tails), the fraction-of-variance-explained metric is misleading
 sources:
 - id: PMC-3548427
   title: Rate of de novo mutations and the importance of father’s age to disease risk
@@ -195,6 +215,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,136 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d98514ec9ab358b36a6d7b91492784ddabf8a7d38567fc751eae5d58ff0a97e2
-one_sentence_insight: Wind-driven surface gravity waves deepen the ocean mixed layer by ~10%, boost vertical
-  momentum diffusivity by ~40%, and dampen surface currents by 2–4% across all tested climate states.
-the_trick: Couple a spectral wave model (WAVEWATCH III) to an ocean GCM (NEMO) so that three mechanical
-  wave effects—air-sea momentum flux partitioning, Langmuir-turbulence TKE injection, and the Stokes-Coriolis
-  force—act simultaneously on the ocean surface boundary layer. Run the coupled system across a spectrum
-  of prescribed SST profiles on an idealized aquaplanet geometry to isolate wave-driven physics from continental
+one_sentence_insight: Wind-driven surface gravity waves deepen the ocean mixed layer
+  by ~10%, boost vertical momentum diffusivity by ~40%, and dampen surface currents
+  by 2–4% across all tested climate states.
+the_trick: Couple a spectral wave model (WAVEWATCH III) to an ocean GCM (NEMO) so
+  that three mechanical wave effects—air-sea momentum flux partitioning, Langmuir-turbulence
+  TKE injection, and the Stokes-Coriolis force—act simultaneously on the ocean surface
+  boundary layer. Run the coupled system across a spectrum of prescribed SST profiles
+  on an idealized aquaplanet geometry to isolate wave-driven physics from continental
   and bathymetric confounders.
-counterfactual: Without SGW parameterization the aquaplanet ocean misses ~40% of mixed-layer vertical
-  momentum diffusivity, underestimates midlatitude pycnocline depth, and overestimates Ekman-driven meridional
-  overturning circulation strength. Surface currents remain artificially strong and the upper-ocean stratification
-  profile is systematically wrong.
+counterfactual: Without SGW parameterization the aquaplanet ocean misses ~40% of mixed-layer
+  vertical momentum diffusivity, underestimates midlatitude pycnocline depth, and
+  overestimates Ekman-driven meridional overturning circulation strength. Surface
+  currents remain artificially strong and the upper-ocean stratification profile is
+  systematically wrong.
 enabling_conditions:
-- Idealized aquaplanet geometry with zonal symmetry that removes continental and bathymetric confounders,
-  isolating wave-driven physics.
-- Prescribed zonally-symmetric SST profiles spanning a controlled range of climate states (TM270–TM330)
-  enabling systematic forcing variation.
-- A spectral wave model (WAVEWATCH III) capable of resolving Stokes drift and air-sea momentum flux partitioning
-  to feed the ocean GCM.
-- KPP vertical mixing scheme in NEMO that accepts an additional Langmuir TKE source term parameterized
-  via Stokes drift.
+- Idealized aquaplanet geometry with zonal symmetry that removes continental and bathymetric
+  confounders, isolating wave-driven physics.
+- Prescribed zonally-symmetric SST profiles spanning a controlled range of climate
+  states (TM270–TM330) enabling systematic forcing variation.
+- A spectral wave model (WAVEWATCH III) capable of resolving Stokes drift and air-sea
+  momentum flux partitioning to feed the ocean GCM.
+- KPP vertical mixing scheme in NEMO that accepts an additional Langmuir TKE source
+  term parameterized via Stokes drift.
 problem_structure:
-  objects: Ocean surface boundary layer (OSBL) state variables—mixed-layer depth, vertical momentum diffusivity,
-    current profiles, stratification (buoyancy frequency N²), salinity—coupled to a spectral wave action
-    density field and 10-m wind stress tensor.
-  unknown: The quantitative change in mixed-layer depth, vertical momentum diffusivity, surface current
-    speed, pycnocline depth, and meridional overturning strength attributable to three SGW parameterizations,
-    and whether those changes are robust across climate states.
-  constraints: Zonal symmetry enforced by aquaplanet geometry; prescribed SST boundary conditions (no
-    two-way ocean-atmosphere feedback); Langmuir parameterization disabled where sea-ice concentration
-    exceeds 0.25; wave model forced by AGCM winds only (no wave-wave feedback to atmosphere).
-  objective: Quantify and confirm robustness of SGW-induced changes in upper-ocean thermodynamics and
-    dynamics across a spectrum of climate states, isolating wave-driven mechanisms from geographic noise.
-  regime: Idealized solstitial aquaplanet with prescribed SSTs; ocean-only dynamics with no bathymetry
-    or coastlines; climate states ranging from cooler (TM270) to warmer (TM330) tropical maxima.
-  invariants: Planetary rotation rate and gravitational acceleration held fixed; total wind stress magnitude
-    set by AGCM; wave action balance solved with ST4 physics and DIA nonlinear interactions; zonal symmetry
-    preserved throughout.
+  objects: Ocean surface boundary layer (OSBL) state variables—mixed-layer depth,
+    vertical momentum diffusivity, current profiles, stratification (buoyancy frequency
+    N²), salinity—coupled to a spectral wave action density field and 10-m wind stress
+    tensor.
+  unknown: The quantitative change in mixed-layer depth, vertical momentum diffusivity,
+    surface current speed, pycnocline depth, and meridional overturning strength attributable
+    to three SGW parameterizations, and whether those changes are robust across climate
+    states.
+  constraints: Zonal symmetry enforced by aquaplanet geometry; prescribed SST boundary
+    conditions (no two-way ocean-atmosphere feedback); Langmuir parameterization disabled
+    where sea-ice concentration exceeds 0.25; wave model forced by AGCM winds only
+    (no wave-wave feedback to atmosphere).
+  objective: Quantify and confirm robustness of SGW-induced changes in upper-ocean
+    thermodynamics and dynamics across a spectrum of climate states, isolating wave-driven
+    mechanisms from geographic noise.
+  regime: Idealized solstitial aquaplanet with prescribed SSTs; ocean-only dynamics
+    with no bathymetry or coastlines; climate states ranging from cooler (TM270) to
+    warmer (TM330) tropical maxima.
+  invariants: Planetary rotation rate and gravitational acceleration held fixed; total
+    wind stress magnitude set by AGCM; wave action balance solved with ST4 physics
+    and DIA nonlinear interactions; zonal symmetry preserved throughout.
 failed_attempts:
-- approach: Studying SGW effects on OGCMs using Earth-like geometries with real bathymetry and continental
-    boundaries.
+- approach: Studying SGW effects on OGCMs using Earth-like geometries with real bathymetry
+    and continental boundaries.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Real bathymetry and continental geometry introduce geographic confounders that make it
-    impossible to isolate the clean physical mechanisms of wave-driven mixing from regional ocean dynamics.
+  why_it_failed: Real bathymetry and continental geometry introduce geographic confounders
+    that make it impossible to isolate the clean physical mechanisms of wave-driven
+    mixing from regional ocean dynamics.
   span: s:008
-- approach: Using aquaplanet ocean models for poleward heat transport and exoplanet habitability without
-    coupling a spectral wave model.
+- approach: Using aquaplanet ocean models for poleward heat transport and exoplanet
+    habitability without coupling a spectral wave model.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Aquaplanet OGCMs had been used for climate studies but nobody had coupled a spectral
-    wave model to them, so the three mechanical SGW effects—momentum flux partitioning, Langmuir TKE injection,
-    and Stokes-Coriolis force—were entirely absent from the simulation.
+  why_it_failed: Aquaplanet OGCMs had been used for climate studies but nobody had
+    coupled a spectral wave model to them, so the three mechanical SGW effects—momentum
+    flux partitioning, Langmuir TKE injection, and Stokes-Coriolis force—were entirely
+    absent from the simulation.
   span: s:008
-- approach: Applying Langmuir turbulence parameterizations (KPP, ePBL, k-ε source terms) in isolation
-    without testing their combined effect across a spectrum of climate states.
+- approach: Applying Langmuir turbulence parameterizations (KPP, ePBL, k-ε source
+    terms) in isolation without testing their combined effect across a spectrum of
+    climate states.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Individual Langmuir parameterizations existed in various forms, but their combined effect
-    on large-scale ocean circulation across different climate states remained untested, leaving robustness
-    and interaction effects unknown.
+  why_it_failed: Individual Langmuir parameterizations existed in various forms, but
+    their combined effect on large-scale ocean circulation across different climate
+    states remained untested, leaving robustness and interaction effects unknown.
   span: s:007
 operator_interface:
   requires:
-  - A baseline circulation model with a surface boundary layer that can accept external momentum-flux
-    scaling, a TKE source term, and an additional force in the momentum equation
-  - A separate forcing model (e.g., wind field) that can drive an auxiliary sub-grid model whose outputs
-    (drift velocity, stress partition ratio) are passed as time-varying boundary corrections
-  - A dimensionless activity parameter (analogous to turbulent Langmuir number) below a critical threshold
-    to confirm the sub-grid mechanism is active
+  - A baseline circulation model with a surface boundary layer that can accept external
+    momentum-flux scaling, a TKE source term, and an additional force in the momentum
+    equation
+  - A separate forcing model (e.g., wind field) that can drive an auxiliary sub-grid
+    model whose outputs (drift velocity, stress partition ratio) are passed as time-varying
+    boundary corrections
+  - A dimensionless activity parameter (analogous to turbulent Langmuir number) below
+    a critical threshold to confirm the sub-grid mechanism is active
   produces:
-  - A corrected surface boundary layer with ~10% deeper mixed layer, ~40% higher vertical momentum diffusivity,
-    and ~2–4% damped surface currents relative to the uncorrected baseline
-  - Robustness of the correction magnitude across a range of background climate states (tested over a
-    60 K SST span)
+  - A corrected surface boundary layer with ~10% deeper mixed layer, ~40% higher vertical
+    momentum diffusivity, and ~2–4% damped surface currents relative to the uncorrected
+    baseline
+  - Robustness of the correction magnitude across a range of background climate states
+    (tested over a 60 K SST span)
   conflicts_with:
-  - Regions where a surface cover (e.g., ice fraction > 0.25) suppresses the sub-grid mechanism, requiring
-    the correction to be switched off
-  - Geometries with strong spatial heterogeneity (coastlines, bathymetry) where the clean isolation of
-    the mechanism is lost and local effects dominate
+  - Regions where a surface cover (e.g., ice fraction > 0.25) suppresses the sub-grid
+    mechanism, requiring the correction to be switched off
+  - Geometries with strong spatial heterogeneity (coastlines, bathymetry) where the
+    clean isolation of the mechanism is lost and local effects dominate
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A coarse-scale model of a driven dissipative system is corrected by coupling three distinct
-    sub-grid mechanisms—each derived from a separate fine-scale model—into the coarse model''s boundary
-    layer through three independent channels (flux partitioning, energy injection, and a rotational force),
-    then the combined correction is validated across a spectrum of background states.
+  abstract_form: 'A coarse-scale model of a driven dissipative system is corrected
+    by coupling three distinct sub-grid mechanisms—each derived from a separate fine-scale
+    model—into the coarse model''s boundary layer through three independent channels
+    (flux partitioning, energy injection, and a rotational force), then the combined
+    correction is validated across a spectrum of background states.
 
     '
-  before_state: 'A coarse-scale circulation model whose surface boundary layer is parameterized without
-    sub-grid mechanical forcing, yielding systematically shallow mixing, overly strong surface flow, and
-    incorrect stratification.
+  before_state: 'A coarse-scale circulation model whose surface boundary layer is
+    parameterized without sub-grid mechanical forcing, yielding systematically shallow
+    mixing, overly strong surface flow, and incorrect stratification.
 
     '
-  obstacle: 'Three distinct sub-grid physical processes (momentum-flux partitioning, turbulent kinetic-energy
-    injection from coherent structures, and a rotational drift force) each individually alter the boundary
-    layer, but their combined effect on the coarse model has never been isolated from confounding spatial
-    heterogeneity, making it impossible to quantify robustness across varying background states.
+  obstacle: 'Three distinct sub-grid physical processes (momentum-flux partitioning,
+    turbulent kinetic-energy injection from coherent structures, and a rotational
+    drift force) each individually alter the boundary layer, but their combined effect
+    on the coarse model has never been isolated from confounding spatial heterogeneity,
+    making it impossible to quantify robustness across varying background states.
 
     '
-  transformation: 'Decompose the sub-grid correction into three independent channels; compute each channel''s
-    contribution from a dedicated fine-scale auxiliary model; inject all three into the coarse model''s
-    boundary-layer equations simultaneously; then sweep a control parameter (background forcing) to verify
-    that the aggregate correction magnitude is invariant across the tested range.
+  transformation: 'Decompose the sub-grid correction into three independent channels;
+    compute each channel''s contribution from a dedicated fine-scale auxiliary model;
+    inject all three into the coarse model''s boundary-layer equations simultaneously;
+    then sweep a control parameter (background forcing) to verify that the aggregate
+    correction magnitude is invariant across the tested range.
 
     '
-  invariant_exploited: 'The three sub-grid mechanisms act through algebraically independent channels in
-    the boundary-layer equations (a multiplicative flux scaling, an additive source term, and a Coriolis-like
-    force), so their combined effect is approximately additive and each can be toggled or scaled independently
-    without re-deriving the others.
+  invariant_exploited: 'The three sub-grid mechanisms act through algebraically independent
+    channels in the boundary-layer equations (a multiplicative flux scaling, an additive
+    source term, and a Coriolis-like force), so their combined effect is approximately
+    additive and each can be toggled or scaled independently without re-deriving the
+    others.
 
     '
-  cost_paid: 'Requires running a separate fine-scale auxiliary model to generate time-varying boundary
-    corrections; the sub-grid parameterizations involve empirical constants (e.g., critical activity threshold,
-    mixing depth) that are calibrated rather than derived from first principles; the correction is switched
-    off in regions where a surface cover suppresses the mechanism, creating a discontinuity.
+  cost_paid: 'Requires running a separate fine-scale auxiliary model to generate time-varying
+    boundary corrections; the sub-grid parameterizations involve empirical constants
+    (e.g., critical activity threshold, mixing depth) that are calibrated rather than
+    derived from first principles; the correction is switched off in regions where
+    a surface cover suppresses the mechanism, creating a discontinuity.
 
     '
   preconditions:
-  - The coarse model must have a surface boundary layer with at least three distinct coupling points (flux,
-    energy source, rotational force) that can accept external corrections independently
-  - A dimensionless activity parameter derived from the ratio of coarse-scale forcing to fine-scale drift
-    must fall below a critical threshold for the sub-grid mechanism to be active
-  - The background forcing must be parameterizable as a continuous control variable so that robustness
-    can be tested across a spectrum of states
+  - The coarse model must have a surface boundary layer with at least three distinct
+    coupling points (flux, energy source, rotational force) that can accept external
+    corrections independently
+  - A dimensionless activity parameter derived from the ratio of coarse-scale forcing
+    to fine-scale drift must fall below a critical threshold for the sub-grid mechanism
+    to be active
+  - The background forcing must be parameterizable as a continuous control variable
+    so that robustness can be tested across a spectrum of states
   failure_modes:
-  - In regions where a surface cover (e.g., ice) exceeds a critical fraction, the sub-grid mechanism is
-    suppressed and the correction must be disabled, creating a spatial discontinuity
-  - In highly heterogeneous geometries (coastlines, variable bathymetry), the clean separation of the
-    three channels breaks down and local nonlinear interactions dominate, invalidating the additive approximation
-  - The prescribed-boundary experimental design omits two-way feedback between the coarse model and its
-    forcing, so the correction magnitude may shift under fully coupled dynamics
+  - In regions where a surface cover (e.g., ice) exceeds a critical fraction, the
+    sub-grid mechanism is suppressed and the correction must be disabled, creating
+    a spatial discontinuity
+  - In highly heterogeneous geometries (coastlines, variable bathymetry), the clean
+    separation of the three channels breaks down and local nonlinear interactions
+    dominate, invalidating the additive approximation
+  - The prescribed-boundary experimental design omits two-way feedback between the
+    coarse model and its forcing, so the correction magnitude may shift under fully
+    coupled dynamics
 sources:
 - id: ARXIV-2106.05032
   title: Role of Surface Gravity Waves in Aquaplanet Ocean Climates
@@ -188,6 +212,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

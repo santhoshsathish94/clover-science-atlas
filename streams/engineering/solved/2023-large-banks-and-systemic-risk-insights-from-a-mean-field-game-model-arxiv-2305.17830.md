@@ -12,141 +12,165 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 4a3ac4ec57b10d4ce177d8b0a5a1408e6667e1d16429bd218aeee958ceb85324
-one_sentence_insight: A large bank in an interbank market can improve systemic stability by coordinating
-  small banks, unless it is so big that its own default causes catastrophic spillovers.
-the_trick: Model the large bank as a major agent in a mean-field game whose log-reserve state directly
-  enters each small bank's drift as a weighted market-state signal, then derive closed-form linear best-response
-  strategies via convex analysis. The coupled Riccati ODEs for both major and minor banks yield an ε-Nash
-  equilibrium for the finite-player game, making the entire dynamic feedback tractable.
-counterfactual: Without the MFG major-agent framework, one is stuck with purely empirical or static models
-  that cannot capture the dynamic feedback between the large bank's reserve decisions and the small banks'
-  optimal trading rates. The finite-player Nash equilibrium is mathematically intractable without passing
-  to the mean-field limit.
+one_sentence_insight: A large bank in an interbank market can improve systemic stability
+  by coordinating small banks, unless it is so big that its own default causes catastrophic
+  spillovers.
+the_trick: Model the large bank as a major agent in a mean-field game whose log-reserve
+  state directly enters each small bank's drift as a weighted market-state signal,
+  then derive closed-form linear best-response strategies via convex analysis. The
+  coupled Riccati ODEs for both major and minor banks yield an ε-Nash equilibrium
+  for the finite-player game, making the entire dynamic feedback tractable.
+counterfactual: Without the MFG major-agent framework, one is stuck with purely empirical
+  or static models that cannot capture the dynamic feedback between the large bank's
+  reserve decisions and the small banks' optimal trading rates. The finite-player
+  Nash equilibrium is mathematically intractable without passing to the mean-field
+  limit.
 enabling_conditions:
-- Market clearing forces F + G = 1 and a₀ = aG, linking the major bank's mean-reversion rate to its market
-  share
-- Convexity requirement q² ≤ ε on the minor bank cost functional ensures Riccati solution existence
+- Market clearing forces F + G = 1 and a₀ = aG, linking the major bank's mean-reversion
+  rate to its market share
+- Convexity requirement q² ≤ ε on the minor bank cost functional ensures Riccati solution
+  existence
 - Independent Brownian motions across banks allow clean mean-field decoupling
-- Quadratic cost structure on all agents enables closed-form linear best-response strategies
+- Quadratic cost structure on all agents enables closed-form linear best-response
+  strategies
 problem_structure:
-  objects: Log-monetary reserves of N+1 banks (one major, N minor) as Itô SDEs; linear trading-rate controls;
-    a weighted market-state process combining major and average minor reserves; coupled Riccati ODEs for
-    feedback coefficients.
-  unknown: Optimal linear trading-rate strategies for both the major bank and a representative minor bank,
-    and the resulting systemic default probability as a function of major-bank size and speed.
-  constraints: Market clearing at every instant (sum of all trades equals zero); convexity q² ≤ ε on minor-bank
-    cost; F + G = 1; a₀ = aG; independent Brownian motions; terminal conditions φ_T⁰ = −c₀ and φ_T = −c
-    on Riccati coefficients.
-  objective: Prove that the derived best-response strategies form a Nash equilibrium in the mean-field
-    limit and an ε-Nash equilibrium for finite N, then characterize systemic risk as the probability that
-    average log-reserves fall below a default threshold.
-  regime: Mean-field limit N → ∞ with finite-player ε-Nash approximation; continuous-time finite horizon
-    [0, T]; linear-quadratic-Gaussian regime enabling closed-form solutions.
-  invariants: Market clearing identity F + G = 1 holds at all times; the major bank's mean-reversion rate
-    a₀ = aG is fully determined by its market share G; the market-state process is a convex combination
-    of major and minor average reserves.
+  objects: Log-monetary reserves of N+1 banks (one major, N minor) as Itô SDEs; linear
+    trading-rate controls; a weighted market-state process combining major and average
+    minor reserves; coupled Riccati ODEs for feedback coefficients.
+  unknown: Optimal linear trading-rate strategies for both the major bank and a representative
+    minor bank, and the resulting systemic default probability as a function of major-bank
+    size and speed.
+  constraints: Market clearing at every instant (sum of all trades equals zero); convexity
+    q² ≤ ε on minor-bank cost; F + G = 1; a₀ = aG; independent Brownian motions; terminal
+    conditions φ_T⁰ = −c₀ and φ_T = −c on Riccati coefficients.
+  objective: Prove that the derived best-response strategies form a Nash equilibrium
+    in the mean-field limit and an ε-Nash equilibrium for finite N, then characterize
+    systemic risk as the probability that average log-reserves fall below a default
+    threshold.
+  regime: Mean-field limit N → ∞ with finite-player ε-Nash approximation; continuous-time
+    finite horizon [0, T]; linear-quadratic-Gaussian regime enabling closed-form solutions.
+  invariants: Market clearing identity F + G = 1 holds at all times; the major bank's
+    mean-reversion rate a₀ = aG is fully determined by its market share G; the market-state
+    process is a convex combination of major and minor average reserves.
 failed_attempts:
 - approach: Purely empirical analysis of major-bank systemic importance
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Existing literature examined the role of a major bank primarily through empirical methods
-    that cannot capture the dynamic feedback between the large bank's reserve decisions and the small
-    banks' optimal trading rates.
+  why_it_failed: Existing literature examined the role of a major bank primarily through
+    empirical methods that cannot capture the dynamic feedback between the large bank's
+    reserve decisions and the small banks' optimal trading rates.
   span: s:006
 - approach: Static models of major-bank systemic risk
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Static models lack the dynamic structure needed to represent how a major bank's evolving
-    reserve state feeds into every small bank's drift and cost functional over time.
+  why_it_failed: Static models lack the dynamic structure needed to represent how
+    a major bank's evolving reserve state feeds into every small bank's drift and
+    cost functional over time.
   span: s:006
 - approach: Carmona et al. (2015) interbank MFG without a major agent
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The first interbank MFG model included only small banks borrowing and lending to each
-    other and to the central bank, with log-monetary reserves as coupled Ornstein–Uhlenbeck processes,
-    and could not accommodate a single agent whose actions directly influence the aggregate dynamics.
+  why_it_failed: The first interbank MFG model included only small banks borrowing
+    and lending to each other and to the central bank, with log-monetary reserves
+    as coupled Ornstein–Uhlenbeck processes, and could not accommodate a single agent
+    whose actions directly influence the aggregate dynamics.
   span: s:013
 - approach: Direct Nash equilibrium computation for finite N interacting banks
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Solving for a Nash equilibrium in a dynamic game with many interacting banks is already
-    mathematically intractable for finite N because each bank's optimal strategy depends on all individual
-    strategies of other banks, and adding a major agent whose state feeds into every small bank's cost
-    functional makes the problem even harder.
+  why_it_failed: Solving for a Nash equilibrium in a dynamic game with many interacting
+    banks is already mathematically intractable for finite N because each bank's optimal
+    strategy depends on all individual strategies of other banks, and adding a major
+    agent whose state feeds into every small bank's cost functional makes the problem
+    even harder.
   span: s:033
 operator_interface:
   requires:
-  - A large population of symmetric agents whose pairwise interaction enters only through an aggregate
-    (mean) statistic
-  - Each agent's dynamics are linear-Gaussian (affine drift in state and control, additive Brownian noise)
-  - A convex quadratic cost functional per agent with a control penalty ensuring strict convexity
-  - A market-clearing or conservation constraint linking individual controls to the aggregate drift
+  - A large population of symmetric agents whose pairwise interaction enters only
+    through an aggregate (mean) statistic
+  - Each agent's dynamics are linear-Gaussian (affine drift in state and control,
+    additive Brownian noise)
+  - A convex quadratic cost functional per agent with a control penalty ensuring strict
+    convexity
+  - A market-clearing or conservation constraint linking individual controls to the
+    aggregate drift
   produces:
-  - Closed-form linear best-response strategies for both major and representative minor agents, parameterized
-    by coupled Riccati ODEs
-  - An ε-Nash equilibrium guarantee for the finite-player game derived from the mean-field limit
-  - A redefined aggregate state (weighted combination of major-agent and population-average states) that
-    captures asymmetric influence
+  - Closed-form linear best-response strategies for both major and representative
+    minor agents, parameterized by coupled Riccati ODEs
+  - An ε-Nash equilibrium guarantee for the finite-player game derived from the mean-field
+    limit
+  - A redefined aggregate state (weighted combination of major-agent and population-average
+    states) that captures asymmetric influence
   conflicts_with:
   - Correlated or common shocks across agents (independent Brownian motions assumed)
   - Finite populations where ε-Nash deviation is non-negligible
-  - Non-quadratic or non-convex cost functionals where Riccati ODEs have no closed-form solution
+  - Non-quadratic or non-convex cost functionals where Riccati ODEs have no closed-form
+    solution
   - Asymmetric agent classes beyond a single major agent plus homogeneous minor agents
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A single major agent whose state directly enters every minor agent''s drift is embedded
-    into a mean-field game; convex-analysis best-response strategies for both the major agent and a representative
-    minor agent are derived in closed form via coupled Riccati ODEs, yielding an ε-Nash equilibrium for
-    the finite-player system.
+  abstract_form: 'A single major agent whose state directly enters every minor agent''s
+    drift is embedded into a mean-field game; convex-analysis best-response strategies
+    for both the major agent and a representative minor agent are derived in closed
+    form via coupled Riccati ODEs, yielding an ε-Nash equilibrium for the finite-player
+    system.
 
     '
-  before_state: 'A dynamic game with N interacting agents where each agent''s optimal strategy depends
-    on all individual strategies of every other agent, making Nash equilibrium computation intractable
-    for large N; a single major agent''s state feeds into every minor agent''s cost functional, creating
-    a many-to-one coupling structure.
+  before_state: 'A dynamic game with N interacting agents where each agent''s optimal
+    strategy depends on all individual strategies of every other agent, making Nash
+    equilibrium computation intractable for large N; a single major agent''s state
+    feeds into every minor agent''s cost functional, creating a many-to-one coupling
+    structure.
 
     '
-  obstacle: 'The finite-player dynamic game is mathematically intractable because each agent''s optimal
-    control depends on the full joint strategy profile of all other agents; adding a major agent whose
-    state enters every minor agent''s drift amplifies the coupling complexity beyond standard MFG formulations
-    that assume only population-average feedback.
+  obstacle: 'The finite-player dynamic game is mathematically intractable because
+    each agent''s optimal control depends on the full joint strategy profile of all
+    other agents; adding a major agent whose state enters every minor agent''s drift
+    amplifies the coupling complexity beyond standard MFG formulations that assume
+    only population-average feedback.
 
     '
-  transformation: '(1) Redefine the aggregate state as a weighted linear combination of the major agent''s
-    state and the population average, with weights set by market-clearing constraints. (2) Pass to the
-    mean-field limit N→∞ to decouple individual agents into a representative minor agent and the major
-    agent. (3) Solve each agent''s convex quadratic optimal-control problem via linear best-response strategies
-    governed by coupled Riccati ODEs with terminal conditions. (4) Prove the resulting strategy profile
-    is a Nash equilibrium in the limiting model and an ε-Nash equilibrium for finite N.
+  transformation: '(1) Redefine the aggregate state as a weighted linear combination
+    of the major agent''s state and the population average, with weights set by market-clearing
+    constraints. (2) Pass to the mean-field limit N→∞ to decouple individual agents
+    into a representative minor agent and the major agent. (3) Solve each agent''s
+    convex quadratic optimal-control problem via linear best-response strategies governed
+    by coupled Riccati ODEs with terminal conditions. (4) Prove the resulting strategy
+    profile is a Nash equilibrium in the limiting model and an ε-Nash equilibrium
+    for finite N.
 
     '
-  invariant_exploited: 'Linear-Gaussian structure (affine drift, additive noise, quadratic cost) ensures
-    that optimal strategies are linear in the state gap and that the value function is quadratic, reducing
-    the Hamilton-Jacobi-Bellman and Fokker-Planck equations to a finite-dimensional coupled Riccati system;
-    market-clearing imposes a conservation identity (F+G=1, a₀=aG) that links the major agent''s mean-reversion
+  invariant_exploited: 'Linear-Gaussian structure (affine drift, additive noise, quadratic
+    cost) ensures that optimal strategies are linear in the state gap and that the
+    value function is quadratic, reducing the Hamilton-Jacobi-Bellman and Fokker-Planck
+    equations to a finite-dimensional coupled Riccati system; market-clearing imposes
+    a conservation identity (F+G=1, a₀=aG) that links the major agent''s mean-reversion
     rate to its relative size.
 
     '
-  cost_paid: 'The mean-field approximation introduces an ε-Nash gap that vanishes only as N→∞; independent
-    Brownian motions are assumed, ruling out correlated shocks; the model admits only one major agent
-    and homogeneous minor agents, excluding richer asymmetric structures; analytical characterization
-    of systemic risk (tail/default probabilities) remains intractable and requires Monte Carlo estimation.
+  cost_paid: 'The mean-field approximation introduces an ε-Nash gap that vanishes
+    only as N→∞; independent Brownian motions are assumed, ruling out correlated shocks;
+    the model admits only one major agent and homogeneous minor agents, excluding
+    richer asymmetric structures; analytical characterization of systemic risk (tail/default
+    probabilities) remains intractable and requires Monte Carlo estimation.
 
     '
   preconditions:
   - Agent dynamics are linear-Gaussian with affine drift in state and control
   - Each agent's cost functional is convex quadratic in state and control
   - Interactions enter only through a population-average or weighted aggregate statistic
-  - A market-clearing or conservation constraint ties individual controls to the aggregate drift
+  - A market-clearing or conservation constraint ties individual controls to the aggregate
+    drift
   - Brownian motions are independent across agents
   failure_modes:
-  - Correlated or common noise across agents invalidates the propagation-of-chaos argument underlying
-    the mean-field limit
+  - Correlated or common noise across agents invalidates the propagation-of-chaos
+    argument underlying the mean-field limit
   - Non-convex or non-quadratic cost functionals prevent closed-form Riccati solutions
-  - Multiple major agents with heterogeneous states break the single-major-agent MFG structure
+  - Multiple major agents with heterogeneous states break the single-major-agent MFG
+    structure
   - Finite populations with strong coupling yield ε-Nash deviations that are not negligible
-  - The major agent's size parameter exceeding a critical threshold causes its default spillover to dominate,
-    reversing the stability benefit
+  - The major agent's size parameter exceeding a critical threshold causes its default
+    spillover to dominate, reversing the stability benefit
 sources:
 - id: ARXIV-2305.17830
   title: 'Large Banks and Systemic Risk: Insights from a Mean-Field Game Model'
@@ -193,6 +217,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

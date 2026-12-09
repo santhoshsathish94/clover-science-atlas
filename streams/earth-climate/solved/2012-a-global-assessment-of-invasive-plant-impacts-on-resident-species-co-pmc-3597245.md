@@ -2,8 +2,9 @@
 schema_version: '2.1'
 id: PMC-3597245
 kind: solved_problem
-title: 'A global assessment of invasive plant impacts on resident species, communities and ecosystems:
-  the interaction of impact measures, invading species'' traits and environment'
+title: 'A global assessment of invasive plant impacts on resident species, communities
+  and ecosystems: the interaction of impact measures, invading species'' traits and
+  environment'
 year: 2012
 streams:
 - earth-climate
@@ -13,145 +14,167 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 483c771874cf1037c34f77fbee38ceae574da6957e7a0e3d9b23b9051284a4a2
-one_sentence_insight: Invasive plant impacts are significant for some outcomes unconditionally, but for
-  others significance depends on a trait-by-biome interaction that only data mining can detect.
-the_trick: Instead of averaging effect sizes across studies (which cancels opposing signals), the authors
-  recoded each of 1551 cases as a binary significant/non-significant label and fed the full trait × environment
-  matrix into CART classification trees. The tree's recursive Gini-impurity splits automatically discover
-  high-order interactions—such as annual grasses in Mediterranean climates or tall woody plants in tropical
-  biomes—without pre-specifying them, turning a heterogeneous pooled dataset into interpretable decision
+one_sentence_insight: Invasive plant impacts are significant for some outcomes unconditionally,
+  but for others significance depends on a trait-by-biome interaction that only data
+  mining can detect.
+the_trick: Instead of averaging effect sizes across studies (which cancels opposing
+  signals), the authors recoded each of 1551 cases as a binary significant/non-significant
+  label and fed the full trait × environment matrix into CART classification trees.
+  The tree's recursive Gini-impurity splits automatically discover high-order interactions—such
+  as annual grasses in Mediterranean climates or tall woody plants in tropical biomes—without
+  pre-specifying them, turning a heterogeneous pooled dataset into interpretable decision
   paths.
-counterfactual: Without CART, the critical interaction effects remain invisible because they appear only
-  in cross-variable splits, not as main effects of any single trait or environment variable. Standard
-  linear models would miss the conditional structure entirely, and meta-analytic averaging would cancel
-  opposing directional signals into a null mean.
+counterfactual: Without CART, the critical interaction effects remain invisible because
+  they appear only in cross-variable splits, not as main effects of any single trait
+  or environment variable. Standard linear models would miss the conditional structure
+  entirely, and meta-analytic averaging would cancel opposing directional signals
+  into a null mean.
 enabling_conditions:
-- Large pooled dataset (1551 cases from 287 studies) providing sufficient sample size at every tree node
-  for stable splits
-- Binary recoding of impact significance that sidesteps the directional-cancellation problem of continuous
-  effect sizes
-- CART's ability to handle mixed categorical and numeric predictors, tolerate collinearity, and manage
-  missing data via surrogates without parametric assumptions
-- Pseudoreplication weighting (by species record count and study species count) preventing well-studied
-  taxa from dominating splits
-- Cross-validated one-SE rule for selecting optimal tree complexity, avoiding overfitting on the pooled
-  data
+- Large pooled dataset (1551 cases from 287 studies) providing sufficient sample size
+  at every tree node for stable splits
+- Binary recoding of impact significance that sidesteps the directional-cancellation
+  problem of continuous effect sizes
+- CART's ability to handle mixed categorical and numeric predictors, tolerate collinearity,
+  and manage missing data via surrogates without parametric assumptions
+- Pseudoreplication weighting (by species record count and study species count) preventing
+  well-studied taxa from dominating splits
+- Cross-validated one-SE rule for selecting optimal tree complexity, avoiding overfitting
+  on the pooled data
 problem_structure:
-  objects: A pooled dataset of 1551 binary-labeled ecological impact cases, each annotated with 12+ invasive
-    species traits (life form, height, pollination, N-fixation, clonal growth, seed size, dispersal, thorns,
-    toxicity) and site characteristics (biome, insularity, habitat, region), spanning 15 outcome measures
-    across 167 species from 49 families.
-  unknown: The conditional mapping from (species trait vector × environment vector) to binary impact significance,
-    specifically which interaction splits partition the data into high-significance and low-significance
-    terminal nodes.
-  constraints: Impacts vary in both magnitude and direction across studies, so averaging is invalid; predictors
-    are non-orthogonal and mixed-type; pseudoreplication risks require explicit weighting; taxonomic affiliation
-    is uninformative so generalizations must remain at species level.
-  objective: Maximize Gini impurity reduction at each recursive split to identify the trait-environment
-    interaction structure that best separates significant from non-significant ecological impacts, validated
-    by cross-validated misclassification rate.
-  regime: Finite-sample regime with 1551 observations across 15 outcome categories; heavily skewed geographic
-    coverage (temperate grasslands/woodlands of North America and Europe); sample sizes per outcome range
-    from 70 (soil) to 700 (soil resources), with the pooled tree operating at maximum n.
-  invariants: Each case carries a fixed binary significance label and fixed trait/environment annotations;
-    the Gini impurity function is deterministic given a node's label distribution; the tree topology is
-    reproducible given the same data and splitting criterion; taxonomic family identity is invariant to
-    impact probability (no detectable effect).
+  objects: A pooled dataset of 1551 binary-labeled ecological impact cases, each annotated
+    with 12+ invasive species traits (life form, height, pollination, N-fixation,
+    clonal growth, seed size, dispersal, thorns, toxicity) and site characteristics
+    (biome, insularity, habitat, region), spanning 15 outcome measures across 167
+    species from 49 families.
+  unknown: The conditional mapping from (species trait vector × environment vector)
+    to binary impact significance, specifically which interaction splits partition
+    the data into high-significance and low-significance terminal nodes.
+  constraints: Impacts vary in both magnitude and direction across studies, so averaging
+    is invalid; predictors are non-orthogonal and mixed-type; pseudoreplication risks
+    require explicit weighting; taxonomic affiliation is uninformative so generalizations
+    must remain at species level.
+  objective: Maximize Gini impurity reduction at each recursive split to identify
+    the trait-environment interaction structure that best separates significant from
+    non-significant ecological impacts, validated by cross-validated misclassification
+    rate.
+  regime: Finite-sample regime with 1551 observations across 15 outcome categories;
+    heavily skewed geographic coverage (temperate grasslands/woodlands of North America
+    and Europe); sample sizes per outcome range from 70 (soil) to 700 (soil resources),
+    with the pooled tree operating at maximum n.
+  invariants: Each case carries a fixed binary significance label and fixed trait/environment
+    annotations; the Gini impurity function is deterministic given a node's label
+    distribution; the tree topology is reproducible given the same data and splitting
+    criterion; taxonomic family identity is invariant to impact probability (no detectable
+    effect).
 failed_attempts:
 - approach: Meta-analytic mean effect sizes across studies
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Invasive plant impacts vary in both magnitude and direction—some studies report decreases,
-    others increases in the same outcome variable—and averaging these opposing signals causes them to
-    cancel out, masking real trends and producing misleadingly null mean effects.
+  why_it_failed: Invasive plant impacts vary in both magnitude and direction—some
+    studies report decreases, others increases in the same outcome variable—and averaging
+    these opposing signals causes them to cancel out, masking real trends and producing
+    misleadingly null mean effects.
   span: s:005
 - approach: Standard linear models with pre-specified main effects
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The crucial effects appear not as main effects of a single trait or environment variable
-    but in interactions between them (e.g., annual grasses in Mediterranean climates vs. tall trees in
-    tropical regions), which standard linear models cannot easily detect without exhaustive pre-specification
-    of interaction terms.
+  why_it_failed: The crucial effects appear not as main effects of a single trait
+    or environment variable but in interactions between them (e.g., annual grasses
+    in Mediterranean climates vs. tall trees in tropical regions), which standard
+    linear models cannot easily detect without exhaustive pre-specification of interaction
+    terms.
   span: s:024
 - approach: Prior reviews restricted to specific ecosystems or impact types
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior reviews had been restricted to specific ecosystems or types of impact, leaving
-    no synthesis that simultaneously assessed species traits and invasion context across the full range
-    of 15 outcome measures, so cross-cutting patterns remained unobservable.
+  why_it_failed: Prior reviews had been restricted to specific ecosystems or types
+    of impact, leaving no synthesis that simultaneously assessed species traits and
+    invasion context across the full range of 15 outcome measures, so cross-cutting
+    patterns remained unobservable.
   span: s:003
 operator_interface:
   requires:
-  - A binary-labeled response (significant vs. non-significant) derived from heterogeneous primary studies
+  - A binary-labeled response (significant vs. non-significant) derived from heterogeneous
+    primary studies
   - A mixed-type predictor set (categorical and numeric) with potential missing values
   - A weighting scheme that corrects for non-independent observations (pseudoreplication)
   produces:
-  - A hierarchical partition tree whose terminal nodes assign each input case a class-probability estimate
-  - A set of discovered interaction rules (trait × environment splits) that are non-obvious from marginal
-    effects
+  - A hierarchical partition tree whose terminal nodes assign each input case a class-probability
+    estimate
+  - A set of discovered interaction rules (trait × environment splits) that are non-obvious
+    from marginal effects
   conflicts_with:
-  - When the response is continuous and direction matters (tree only classifies significance, not sign)
-  - When the number of predictor levels vastly exceeds sample size per leaf, causing overfitting despite
-    penalization
-  - When the true signal is additive with no interactions, in which case a linear model is more parsimonious
-    and interpretable
+  - When the response is continuous and direction matters (tree only classifies significance,
+    not sign)
+  - When the number of predictor levels vastly exceeds sample size per leaf, causing
+    overfitting despite penalization
+  - When the true signal is additive with no interactions, in which case a linear
+    model is more parsimonious and interpretable
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Recursively partition a heterogeneous labeled dataset by greedily selecting the single
-    predictor split that maximizes impurity reduction, building a hierarchical decision tree whose terminal
-    nodes reveal which feature combinations—rather than individual features—determine class membership.
+  abstract_form: 'Recursively partition a heterogeneous labeled dataset by greedily
+    selecting the single predictor split that maximizes impurity reduction, building
+    a hierarchical decision tree whose terminal nodes reveal which feature combinations—rather
+    than individual features—determine class membership.
 
     '
-  before_state: 'A pooled dataset of N cases, each labeled binary (class A vs. class B), described by
-    a heterogeneous set of categorical and numeric predictors with potential missing values and non-independent
-    sampling structure.
+  before_state: 'A pooled dataset of N cases, each labeled binary (class A vs. class
+    B), described by a heterogeneous set of categorical and numeric predictors with
+    potential missing values and non-independent sampling structure.
 
     '
-  obstacle: 'The signal of interest lives in high-order interactions between predictors and varies in
-    direction across subpopulations, so (a) averaging marginal effects cancels opposing signals and (b)
-    additive models cannot represent conjunctive conditions without explicit pre-specification of every
-    interaction term.
+  obstacle: 'The signal of interest lives in high-order interactions between predictors
+    and varies in direction across subpopulations, so (a) averaging marginal effects
+    cancels opposing signals and (b) additive models cannot represent conjunctive
+    conditions without explicit pre-specification of every interaction term.
 
     '
-  transformation: 'At each node, evaluate all candidate splits on all predictors; select the split yielding
-    the largest weighted Gini-impurity reduction; recurse on children until a stopping criterion (cross-validated
-    one-SE rule) is met; then prune back to the modal optimal subtree. Missing values are routed via surrogate
-    splits. Pseudoreplication is corrected by weighting each unit''s contribution inversely to its replication
-    count.
+  transformation: 'At each node, evaluate all candidate splits on all predictors;
+    select the split yielding the largest weighted Gini-impurity reduction; recurse
+    on children until a stopping criterion (cross-validated one-SE rule) is met; then
+    prune back to the modal optimal subtree. Missing values are routed via surrogate
+    splits. Pseudoreplication is corrected by weighting each unit''s contribution
+    inversely to its replication count.
 
     '
-  invariant_exploited: 'The Gini impurity function is a strictly concave function of class proportions,
-    guaranteeing that any non-trivial partition of a mixed node strictly reduces weighted impurity; this
-    monotone-decrease property ensures the greedy recursion converges to a finite-depth tree without cycling.
+  invariant_exploited: 'The Gini impurity function is a strictly concave function
+    of class proportions, guaranteeing that any non-trivial partition of a mixed node
+    strictly reduces weighted impurity; this monotone-decrease property ensures the
+    greedy recursion converges to a finite-depth tree without cycling.
 
     '
-  cost_paid: 'Greedy splitting is NP-hard in the optimal-tree sense; the algorithm pays O(P · N · log
-    N) per node for scanning P predictors over N cases, plus a 10-fold × 50-repetition cross-validation
-    loop for tree-size selection. Interpretability degrades beyond depth ~4–5 as terminal nodes become
-    sparse. The binary significance coding discards directional information, so the tree cannot distinguish
-    magnitude or sign of effects.
+  cost_paid: 'Greedy splitting is NP-hard in the optimal-tree sense; the algorithm
+    pays O(P · N · log N) per node for scanning P predictors over N cases, plus a
+    10-fold × 50-repetition cross-validation loop for tree-size selection. Interpretability
+    degrades beyond depth ~4–5 as terminal nodes become sparse. The binary significance
+    coding discards directional information, so the tree cannot distinguish magnitude
+    or sign of effects.
 
     '
   preconditions:
-  - Response variable must be binarizable (or discretizable) into two classes with meaningful contrast
-  - Predictors must include at least some features that interact conjunctively to determine the label
-  - Sample size per leaf must remain sufficient (rule of thumb ≥ 5–10 cases) for stable class-proportion
-    estimates
-  - A principled weighting or subsampling scheme must exist to prevent pseudoreplicated units from dominating
-    splits
+  - Response variable must be binarizable (or discretizable) into two classes with
+    meaningful contrast
+  - Predictors must include at least some features that interact conjunctively to
+    determine the label
+  - Sample size per leaf must remain sufficient (rule of thumb ≥ 5–10 cases) for stable
+    class-proportion estimates
+  - A principled weighting or subsampling scheme must exist to prevent pseudoreplicated
+    units from dominating splits
   failure_modes:
-  - When the true decision boundary is smooth and additive, the tree produces an unnecessarily piecewise-constant
-    approximation with higher variance than a parametric fit
-  - When a categorical predictor has many levels, penalization may still fail to prevent it from being
-    selected for spurious splits on small samples
-  - When the response encodes only significance (not direction), the tree cannot recover whether an interaction
-    increases or decreases the outcome, limiting causal or mechanistic inference
-  - When geographic or taxonomic sampling is heavily skewed, terminal-node rules may encode sampling bias
-    rather than genuine ecological interaction structure
+  - When the true decision boundary is smooth and additive, the tree produces an unnecessarily
+    piecewise-constant approximation with higher variance than a parametric fit
+  - When a categorical predictor has many levels, penalization may still fail to prevent
+    it from being selected for spurious splits on small samples
+  - When the response encodes only significance (not direction), the tree cannot recover
+    whether an interaction increases or decreases the outcome, limiting causal or
+    mechanistic inference
+  - When geographic or taxonomic sampling is heavily skewed, terminal-node rules may
+    encode sampling bias rather than genuine ecological interaction structure
 sources:
 - id: PMC-3597245
-  title: 'A global assessment of invasive plant impacts on resident species, communities and ecosystems:
-    the interaction of impact measures, invading species'' traits and environment'
+  title: 'A global assessment of invasive plant impacts on resident species, communities
+    and ecosystems: the interaction of impact measures, invading species'' traits
+    and environment'
   url: https://doi.org/10.1111/j.1365-2486.2011.02636.x
 solves:
 - P-a-global-assessment-of-invasive-plant-impacts-on-residen
@@ -195,6 +218,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

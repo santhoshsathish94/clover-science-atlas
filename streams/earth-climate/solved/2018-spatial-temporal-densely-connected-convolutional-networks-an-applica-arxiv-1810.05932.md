@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1810.05932
 kind: solved_problem
-title: 'Spatial-Temporal Densely Connected Convolutional Networks: An Application to CO2 Leakage Detection'
+title: 'Spatial-Temporal Densely Connected Convolutional Networks: An Application
+  to CO2 Leakage Detection'
 year: 2018
 streams:
 - earth-climate
@@ -12,139 +13,160 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 1ab1ed4e7fce25b828fedac389d44340c31abd625497a12e33fe2ad5cc64b06e
-one_sentence_insight: Stacking 1-D temporal convolutions before 2-D dense spatial blocks lets the network
-  exploit both time-series and cross-receiver structure while cutting trainable parameters to 9M [s:016][s:023].
-the_trick: The network applies three 1-D convolutional layers to each single-receiver seismic trace first,
-  compressing the 6000-sample time axis to 124 samples and extracting temporal waveform patterns with
-  minimal parameters. The compressed 2-D feature map is then fed into densely connected 2-D convolutional
-  blocks where every layer receives the concatenation of all prior layer outputs, maximizing feature reuse
-  and keeping total parameters at 9M—roughly half of ResNet's 17M and one-third of VGG's 29M [s:016][s:017][s:014].
-counterfactual: Without the 1-D temporal front-end, the model must process raw 2-D seismograms directly,
-  inflating parameters and losing fine-grained temporal resolution. Without dense connectivity, the combined
-  1-D + 2-D architecture would carry an unmanageable parameter count, as the VGG-based CNN (29M parameters)
-  already underperforms the 9M-parameter ST-DenseNet [s:017][s:021].
+one_sentence_insight: Stacking 1-D temporal convolutions before 2-D dense spatial
+  blocks lets the network exploit both time-series and cross-receiver structure while
+  cutting trainable parameters to 9M [s:016][s:023].
+the_trick: The network applies three 1-D convolutional layers to each single-receiver
+  seismic trace first, compressing the 6000-sample time axis to 124 samples and extracting
+  temporal waveform patterns with minimal parameters. The compressed 2-D feature map
+  is then fed into densely connected 2-D convolutional blocks where every layer receives
+  the concatenation of all prior layer outputs, maximizing feature reuse and keeping
+  total parameters at 9M—roughly half of ResNet's 17M and one-third of VGG's 29M [s:016][s:017][s:014].
+counterfactual: Without the 1-D temporal front-end, the model must process raw 2-D
+  seismograms directly, inflating parameters and losing fine-grained temporal resolution.
+  Without dense connectivity, the combined 1-D + 2-D architecture would carry an unmanageable
+  parameter count, as the VGG-based CNN (29M parameters) already underperforms the
+  9M-parameter ST-DenseNet [s:017][s:021].
 enabling_conditions:
-- Seismic data has a clear separable structure—1-D temporal traces per receiver and 2-D spatial correlations
-  across receivers—that can be exploited by a staged architecture.
-- Dense concatenation-based connectivity (rather than additive skip connections) preserves all prior layer
-  features, enabling richer reuse with fewer parameters.
-- Synthetic training data from a controlled geological model (Kimberlina) provides clean labels spanning
-  a known dynamic range of leakage masses.
-- Log-transform of the leakage mass target stabilizes the regression across orders of magnitude (0 to
-  10^10 tonnes).
+- Seismic data has a clear separable structure—1-D temporal traces per receiver and
+  2-D spatial correlations across receivers—that can be exploited by a staged architecture.
+- Dense concatenation-based connectivity (rather than additive skip connections) preserves
+  all prior layer features, enabling richer reuse with fewer parameters.
+- Synthetic training data from a controlled geological model (Kimberlina) provides
+  clean labels spanning a known dynamic range of leakage masses.
+- Log-transform of the leakage mass target stabilizes the regression across orders
+  of magnitude (0 to 10^10 tonnes).
 problem_structure:
-  objects: A 3-D seismic data tensor of shape 6000 × 100 × 6 (time samples × receivers × sources) representing
-    subsurface reflection responses, and a scalar leakage mass Y spanning 0 to 10^10 tonnes [s:019].
-  unknown: A scalar mapping from the full 3-D seismic volume to the CO₂ leakage mass, learned end-to-end
-    without hand-crafted physical models [s:006].
-  constraints: Each column of the 2-D seismogram is a 1-D time series with its own temporal structure;
-    adjacent receiver traces carry spatially correlated information. The target spans many orders of magnitude,
-    requiring log-transform stabilization [s:016][s:020].
-  objective: Minimize mean squared error between predicted and ground-truth log-transformed leakage mass,
-    evaluated by ±r% accuracy at r = 3, 5, 10 [s:010][s:022].
-  regime: Finite synthetic dataset (2,400 train / 300 validation / 227 test) from a single hypothetical
-    reservoir model; fixed input geometry of 6000 × 100 × 6 [s:019][s:018].
-  invariants: The temporal ordering of seismic samples within each trace is preserved; spatial adjacency
-    between receiver traces encodes physical proximity in the subsurface; the log-transformed target compresses
-    the dynamic range but introduces bias near zero leakage [s:020].
+  objects: A 3-D seismic data tensor of shape 6000 × 100 × 6 (time samples × receivers
+    × sources) representing subsurface reflection responses, and a scalar leakage
+    mass Y spanning 0 to 10^10 tonnes [s:019].
+  unknown: A scalar mapping from the full 3-D seismic volume to the CO₂ leakage mass,
+    learned end-to-end without hand-crafted physical models [s:006].
+  constraints: Each column of the 2-D seismogram is a 1-D time series with its own
+    temporal structure; adjacent receiver traces carry spatially correlated information.
+    The target spans many orders of magnitude, requiring log-transform stabilization
+    [s:016][s:020].
+  objective: Minimize mean squared error between predicted and ground-truth log-transformed
+    leakage mass, evaluated by ±r% accuracy at r = 3, 5, 10 [s:010][s:022].
+  regime: Finite synthetic dataset (2,400 train / 300 validation / 227 test) from
+    a single hypothetical reservoir model; fixed input geometry of 6000 × 100 × 6
+    [s:019][s:018].
+  invariants: The temporal ordering of seismic samples within each trace is preserved;
+    spatial adjacency between receiver traces encodes physical proximity in the subsurface;
+    the log-transformed target compresses the dynamic range but introduces bias near
+    zero leakage [s:020].
 failed_attempts:
 - approach: Kernel Support Vector Regression (SVR) with radial basis function kernel
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: SVR achieved only 0.316 accuracy at ±10% tolerance and complete failure at tighter ±5%
-    and ±3% thresholds because it lacks automatic feature extraction and cannot learn the complex nonlinear
-    mapping from raw seismic waveforms to leakage mass without extensive manual preprocessing [s:021][s:023].
+  why_it_failed: SVR achieved only 0.316 accuracy at ±10% tolerance and complete failure
+    at tighter ±5% and ±3% thresholds because it lacks automatic feature extraction
+    and cannot learn the complex nonlinear mapping from raw seismic waveforms to leakage
+    mass without extensive manual preprocessing [s:021][s:023].
   span: s:021
 - approach: VGG-based deep CNN treating the 2-D seismogram as a flat image
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: VGG-based CNNs reached 0.895 at ±10% but treated the 2-D seismogram as a flat image,
-    ignoring the fact that each column is a 1-D time series with its own temporal structure, and used
-    29M parameters without architectural separation of temporal and spatial processing [s:016][s:021].
+  why_it_failed: VGG-based CNNs reached 0.895 at ±10% but treated the 2-D seismogram
+    as a flat image, ignoring the fact that each column is a 1-D time series with
+    its own temporal structure, and used 29M parameters without architectural separation
+    of temporal and spatial processing [s:016][s:021].
   span: s:021
 - approach: ResNet-based CNN with additive skip connections
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: ResNet-based CNNs improved accuracy to 0.988 at ±10% via skip connections but still used
-    17M parameters and did not explicitly separate temporal and spatial processing, making them parameter-heavy
-    and architecturally blind to the distinct 1-D temporal and 2-D spatial structure of multi-receiver
-    seismic data [s:021][s:017].
+  why_it_failed: ResNet-based CNNs improved accuracy to 0.988 at ±10% via skip connections
+    but still used 17M parameters and did not explicitly separate temporal and spatial
+    processing, making them parameter-heavy and architecturally blind to the distinct
+    1-D temporal and 2-D spatial structure of multi-receiver seismic data [s:021][s:017].
   span: s:021
 operator_interface:
   requires:
-  - Input must be a multi-dimensional tensor with at least one axis admitting 1-D convolution (sequential/temporal)
-    and at least one other axis admitting 2-D convolution (spatial/topological)
-  - Target variable should have a wide dynamic range amenable to logarithmic compression to stabilize
-    regression loss
-  - Sufficient training samples relative to parameter budget to avoid overfitting the dense connectivity
-    pattern
+  - Input must be a multi-dimensional tensor with at least one axis admitting 1-D
+    convolution (sequential/temporal) and at least one other axis admitting 2-D convolution
+    (spatial/topological)
+  - Target variable should have a wide dynamic range amenable to logarithmic compression
+    to stabilize regression loss
+  - Sufficient training samples relative to parameter budget to avoid overfitting
+    the dense connectivity pattern
   produces:
-  - A single scalar (or low-dimensional) regression output with parameter count sub-linear in network
-    depth due to dense concatenative reuse
-  - Hierarchical feature maps where early layers encode local sequential patterns and later layers encode
-    cross-axis spatial correlations
+  - A single scalar (or low-dimensional) regression output with parameter count sub-linear
+    in network depth due to dense concatenative reuse
+  - Hierarchical feature maps where early layers encode local sequential patterns
+    and later layers encode cross-axis spatial correlations
   conflicts_with:
-  - Input geometry is fixed; changing the number of channels along the spatial axis requires full architectural
-    re-parameterization
-  - No built-in uncertainty quantification; degrades silently under high input noise or distribution shift
-    from training domain
+  - Input geometry is fixed; changing the number of channels along the spatial axis
+    requires full architectural re-parameterization
+  - No built-in uncertainty quantification; degrades silently under high input noise
+    or distribution shift from training domain
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A hybrid deep network partitions a multi-axis input tensor into a sequential axis processed
-    by 1-D convolutions and a spatial axis processed by 2-D convolutions, then fuses the resulting feature
-    maps through densely connected blocks where each layer receives the concatenation of all preceding
-    layer outputs, achieving parameter-efficient multi-scale feature extraction.
+  abstract_form: 'A hybrid deep network partitions a multi-axis input tensor into
+    a sequential axis processed by 1-D convolutions and a spatial axis processed by
+    2-D convolutions, then fuses the resulting feature maps through densely connected
+    blocks where each layer receives the concatenation of all preceding layer outputs,
+    achieving parameter-efficient multi-scale feature extraction.
 
     '
-  before_state: 'A multi-dimensional input tensor (sequential axis × spatial axis × channel axis) that
-    must be mapped to a scalar target, where the sequential axis carries local temporal patterns and the
-    spatial axis carries cross-location correlations, and where a monolithic 2-D convolution treats both
-    axes identically, wasting parameters and missing axis-specific structure.
+  before_state: 'A multi-dimensional input tensor (sequential axis × spatial axis
+    × channel axis) that must be mapped to a scalar target, where the sequential axis
+    carries local temporal patterns and the spatial axis carries cross-location correlations,
+    and where a monolithic 2-D convolution treats both axes identically, wasting parameters
+    and missing axis-specific structure.
 
     '
-  obstacle: 'Standard deep CNNs either lack the capacity to learn the nonlinear mapping from raw multi-axis
-    data to the target (shallow models) or are prohibitively parameter-heavy (deep models like VGG/ResNet)
-    while remaining architecturally blind to the distinct roles of the sequential versus spatial axes,
-    leading to redundant parameter allocation and suboptimal feature reuse.
+  obstacle: 'Standard deep CNNs either lack the capacity to learn the nonlinear mapping
+    from raw multi-axis data to the target (shallow models) or are prohibitively parameter-heavy
+    (deep models like VGG/ResNet) while remaining architecturally blind to the distinct
+    roles of the sequential versus spatial axes, leading to redundant parameter allocation
+    and suboptimal feature reuse.
 
     '
-  transformation: '(1) Apply successive 1-D convolutional layers with strided downsampling along the sequential
-    axis to extract local temporal features and compress the axis length, producing a 2-D feature map.
-    (2) Feed this map into densely connected 2-D convolutional blocks where each layer''s input is the
-    concatenation of all prior layer outputs within the block, maximizing feature reuse. (3) Insert transition
-    layers (1×1 conv + pooling) between blocks to halve spatial dimensions and control growth. (4) Apply
-    a log transform to the regression target to compress its dynamic range before training with MSE loss.
+  transformation: '(1) Apply successive 1-D convolutional layers with strided downsampling
+    along the sequential axis to extract local temporal features and compress the
+    axis length, producing a 2-D feature map. (2) Feed this map into densely connected
+    2-D convolutional blocks where each layer''s input is the concatenation of all
+    prior layer outputs within the block, maximizing feature reuse. (3) Insert transition
+    layers (1×1 conv + pooling) between blocks to halve spatial dimensions and control
+    growth. (4) Apply a log transform to the regression target to compress its dynamic
+    range before training with MSE loss.
 
     '
-  invariant_exploited: 'The separability of the input tensor''s axes—local patterns along one axis are
-    translation-invariant and capturable by small 1-D kernels, while cross-axis correlations are capturable
-    by 2-D kernels—and the algebraic property that concatenation (unlike addition) strictly preserves
-    all prior layer outputs without information loss, enabling maximal feature reuse per parameter.
+  invariant_exploited: 'The separability of the input tensor''s axes—local patterns
+    along one axis are translation-invariant and capturable by small 1-D kernels,
+    while cross-axis correlations are capturable by 2-D kernels—and the algebraic
+    property that concatenation (unlike addition) strictly preserves all prior layer
+    outputs without information loss, enabling maximal feature reuse per parameter.
 
     '
-  cost_paid: 'The dense concatenation pattern causes the input channel dimension to grow linearly with
-    layer depth within each block, requiring growth-rate hyperparameters and transition layers to cap
-    memory; the architecture is rigidly tied to a specific input geometry (fixed number of spatial channels
-    and sequential length), so any change in sensor count or sampling rate demands full re-parameterization;
-    no uncertainty quantification is provided.
+  cost_paid: 'The dense concatenation pattern causes the input channel dimension to
+    grow linearly with layer depth within each block, requiring growth-rate hyperparameters
+    and transition layers to cap memory; the architecture is rigidly tied to a specific
+    input geometry (fixed number of spatial channels and sequential length), so any
+    change in sensor count or sampling rate demands full re-parameterization; no uncertainty
+    quantification is provided.
 
     '
   preconditions:
-  - Input tensor must have at least one axis of sufficient length to benefit from 1-D convolutional feature
-    extraction (sequential axis) and at least one other axis with spatial structure across which 2-D convolutions
-    are meaningful
-  - Regression target should span multiple orders of magnitude to justify log-transform stabilization
-  - Training data must be representative of the deployment distribution (synthetic-only validation is
-    a known limitation)
+  - Input tensor must have at least one axis of sufficient length to benefit from
+    1-D convolutional feature extraction (sequential axis) and at least one other
+    axis with spatial structure across which 2-D convolutions are meaningful
+  - Regression target should span multiple orders of magnitude to justify log-transform
+    stabilization
+  - Training data must be representative of the deployment distribution (synthetic-only
+    validation is a known limitation)
   failure_modes:
-  - Under high input noise or domain shift from training distribution, the fixed architecture degrades
-    without any built-in graceful degradation or uncertainty signal
-  - Changing the number of channels along the spatial axis or the length of the sequential axis requires
-    complete architectural redesign, making the operator non-portable across sensor configurations
-  - The log transform introduces bias near zero, potentially misestimating very small target values
+  - Under high input noise or domain shift from training distribution, the fixed architecture
+    degrades without any built-in graceful degradation or uncertainty signal
+  - Changing the number of channels along the spatial axis or the length of the sequential
+    axis requires complete architectural redesign, making the operator non-portable
+    across sensor configurations
+  - The log transform introduces bias near zero, potentially misestimating very small
+    target values
 sources:
 - id: ARXIV-1810.05932
-  title: 'Spatial-Temporal Densely Connected Convolutional Networks: An Application to CO2 Leakage Detection'
+  title: 'Spatial-Temporal Densely Connected Convolutional Networks: An Application
+    to CO2 Leakage Detection'
   url: https://arxiv.org/abs/1810.05932
 solves:
 - P-spatial-temporal-densely-connected-convolutional-network
@@ -188,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

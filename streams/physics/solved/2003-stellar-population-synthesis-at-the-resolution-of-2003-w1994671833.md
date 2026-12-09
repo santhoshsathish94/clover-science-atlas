@@ -12,128 +12,148 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 41154435d0b485271ce4f4abf0e892883a71bec49b222688a7ae5eef764da283
-one_sentence_insight: Any stellar population's spectrum can be computed as a single convolution integral
-  over instantaneous-burst simple stellar populations, enabling fast high-resolution galaxy-spectrum fitting.
-the_trick: Decompose an arbitrary star formation history into a series of instantaneous starbursts, each
-  represented by a simple stellar population (SSP) spectrum computed once from stellar evolution tracks
-  and a spectral library. Then convolve each SSP spectrum with the star formation rate via the isochrone
-  synthesis integral, exploiting linearity so that any new star formation history is just a weighted superposition
+one_sentence_insight: Any stellar population's spectrum can be computed as a single
+  convolution integral over instantaneous-burst simple stellar populations, enabling
+  fast high-resolution galaxy-spectrum fitting.
+the_trick: Decompose an arbitrary star formation history into a series of instantaneous
+  starbursts, each represented by a simple stellar population (SSP) spectrum computed
+  once from stellar evolution tracks and a spectral library. Then convolve each SSP
+  spectrum with the star formation rate via the isochrone synthesis integral, exploiting
+  linearity so that any new star formation history is just a weighted superposition
   of pre-computed SSP spectra rather than a fresh full simulation.
-counterfactual: Without the SSP decomposition, every new star formation history would require a bespoke
-  full stellar-evolution simulation, making large-scale galaxy-spectrum fitting (e.g., for 32,949 SDSS
-  EDR galaxies) computationally intractable.
+counterfactual: Without the SSP decomposition, every new star formation history would
+  require a bespoke full stellar-evolution simulation, making large-scale galaxy-spectrum
+  fitting (e.g., for 32,949 SDSS EDR galaxies) computationally intractable.
 enabling_conditions:
-- A hybrid spectral library combining STELIB (optical, 3 Å resolution), Pickles (UV–NIR), and BaSeL (far-UV
-  to far-IR) covering 91 Å to 160 µm with no wavelength or temperature gaps.
-- Updated Padova stellar evolution tracks including all phases through the thermally-pulsing AGB regime.
-- An observationally calibrated TP-AGB prescription (Marigo 2003) with metallicity-dependent carbon-star
-  treatment, resolving the dominant uncertainty in near-infrared colours of intermediate-age populations.
-- The linearity of stellar population synthesis, which permits superposition of SSP spectra weighted by
-  star formation rate.
+- A hybrid spectral library combining STELIB (optical, 3 Å resolution), Pickles (UV–NIR),
+  and BaSeL (far-UV to far-IR) covering 91 Å to 160 µm with no wavelength or temperature
+  gaps.
+- Updated Padova stellar evolution tracks including all phases through the thermally-pulsing
+  AGB regime.
+- An observationally calibrated TP-AGB prescription (Marigo 2003) with metallicity-dependent
+  carbon-star treatment, resolving the dominant uncertainty in near-infrared colours
+  of intermediate-age populations.
+- The linearity of stellar population synthesis, which permits superposition of SSP
+  spectra weighted by star formation rate.
 problem_structure:
-  objects: Simple stellar population (SSP) spectra S_λ[t′, ζ], each parameterised by age t′ and metallicity
-    ζ; star formation rate histories ψ(t); integrated spectral energy distributions F_λ(t) of composite
-    stellar populations.
-  unknown: The integrated spectral energy distribution F_λ(t) of a stellar population at time t, given
-    an arbitrary star formation history and metallicity distribution, at 3 Å resolution from 3200 Å to
-    9500 Å.
-  constraints: Spectra must span 3200–9500 Å at 3 Å FWHM (optical) with extended coverage from 91 Å to
-    160 µm at lower resolution; ages range from 1 × 10⁵ yr to 2 × 10¹⁰ yr; metallicity range 0.0001–0.10;
-    underlying stellar spectra assume scaled-solar abundance ratios.
-  objective: Produce accurate, high-resolution model spectra of stellar populations that break the age–metallicity
-    degeneracy and can be fitted to observed galaxy spectra at scale.
-  regime: Old and intermediate-age stellar populations (ages up to 2 × 10¹⁰ yr) where integrated light
-    is dominated by evolved stars (supergiants, AGB); applicable to galaxies with stellar masses spanning
-    dwarf to giant ellipticals.
-  invariants: Total stellar mass formed is conserved across the star formation history; SSP spectra are
-    fixed functions of age and metallicity independent of the star formation history; linearity of flux
-    superposition holds.
+  objects: Simple stellar population (SSP) spectra S_λ[t′, ζ], each parameterised
+    by age t′ and metallicity ζ; star formation rate histories ψ(t); integrated spectral
+    energy distributions F_λ(t) of composite stellar populations.
+  unknown: The integrated spectral energy distribution F_λ(t) of a stellar population
+    at time t, given an arbitrary star formation history and metallicity distribution,
+    at 3 Å resolution from 3200 Å to 9500 Å.
+  constraints: Spectra must span 3200–9500 Å at 3 Å FWHM (optical) with extended coverage
+    from 91 Å to 160 µm at lower resolution; ages range from 1 × 10⁵ yr to 2 × 10¹⁰
+    yr; metallicity range 0.0001–0.10; underlying stellar spectra assume scaled-solar
+    abundance ratios.
+  objective: Produce accurate, high-resolution model spectra of stellar populations
+    that break the age–metallicity degeneracy and can be fitted to observed galaxy
+    spectra at scale.
+  regime: Old and intermediate-age stellar populations (ages up to 2 × 10¹⁰ yr) where
+    integrated light is dominated by evolved stars (supergiants, AGB); applicable
+    to galaxies with stellar masses spanning dwarf to giant ellipticals.
+  invariants: Total stellar mass formed is conserved across the star formation history;
+    SSP spectra are fixed functions of age and metallicity independent of the star
+    formation history; linearity of flux superposition holds.
 failed_attempts:
-- approach: Purely theoretical spectral libraries (e.g., BaSeL alone) at low resolving power
+- approach: Purely theoretical spectral libraries (e.g., BaSeL alone) at low resolving
+    power
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Theoretical libraries like BaSeL had a median resolving power of only 300, far too low
-    to resolve the spectral features needed to break the age–metallicity degeneracy, which requires resolving
-    power of ~2000.
+  why_it_failed: Theoretical libraries like BaSeL had a median resolving power of
+    only 300, far too low to resolve the spectral features needed to break the age–metallicity
+    degeneracy, which requires resolving power of ~2000.
   span: s:005
 - approach: Observed spectral libraries (STELIB) used alone without gap-filling
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The STELIB library of 249 observed stellar spectra left gaps at extreme temperatures
-    and wavelengths outside 3200–9500 Å, requiring supplementation to achieve full spectral coverage from
-    91 Å to 160 µm.
+  why_it_failed: The STELIB library of 249 observed stellar spectra left gaps at extreme
+    temperatures and wavelengths outside 3200–9500 Å, requiring supplementation to
+    achieve full spectral coverage from 91 Å to 160 µm.
   span: s:006
-- approach: Stellar evolution models without reliable thermally-pulsing AGB (TP-AGB) prescriptions
+- approach: Stellar evolution models without reliable thermally-pulsing AGB (TP-AGB)
+    prescriptions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: TP-AGB stars are very bright and strongly influence integrated-light properties, yet
-    their evolution prescriptions were poorly constrained, making near-infrared colours of intermediate-age
-    populations unreliable and worsening the age–metallicity degeneracy.
+  why_it_failed: TP-AGB stars are very bright and strongly influence integrated-light
+    properties, yet their evolution prescriptions were poorly constrained, making
+    near-infrared colours of intermediate-age populations unreliable and worsening
+    the age–metallicity degeneracy.
   span: s:002
 operator_interface:
   requires:
-  - A linear response model where the system output at any time is a superposition of basis-element responses
-    weighted by a known or estimable input-rate function
-  - A pre-computed library of basis-element responses spanning the relevant parameter space (e.g., age,
-    composition) at sufficient resolution
-  - The input-rate function (e.g., star formation rate) must be expressible as a function of time and
-    a slowly-varying parameter
+  - A linear response model where the system output at any time is a superposition
+    of basis-element responses weighted by a known or estimable input-rate function
+  - A pre-computed library of basis-element responses spanning the relevant parameter
+    space (e.g., age, composition) at sufficient resolution
+  - The input-rate function (e.g., star formation rate) must be expressible as a function
+    of time and a slowly-varying parameter
   produces:
-  - A composite output spectrum (or signal) at arbitrary resolution, computed as a single convolution
-    integral over the basis-element library, for any admissible input history
-  - Degeneracy-breaking between parameters that produce similar aggregate outputs but differ in fine-grained
-    spectral features
+  - A composite output spectrum (or signal) at arbitrary resolution, computed as a
+    single convolution integral over the basis-element library, for any admissible
+    input history
+  - Degeneracy-breaking between parameters that produce similar aggregate outputs
+    but differ in fine-grained spectral features
   conflicts_with:
-  - Systems where the response of one element depends non-linearly on the presence or state of other elements
-    (no superposition)
-  - Parameter regimes outside the pre-computed basis-element library (e.g., non-solar abundance ratios,
-    uncalibrated extreme temperatures)
+  - Systems where the response of one element depends non-linearly on the presence
+    or state of other elements (no superposition)
+  - Parameter regimes outside the pre-computed basis-element library (e.g., non-solar
+    abundance ratios, uncalibrated extreme temperatures)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce the computation of a system''s aggregate response under an arbitrary time-varying
-    input to a single convolution integral over a pre-computed library of basis-element responses, exploiting
-    linearity of the response to decompose any input history into instantaneous bursts.
+  abstract_form: 'Reduce the computation of a system''s aggregate response under an
+    arbitrary time-varying input to a single convolution integral over a pre-computed
+    library of basis-element responses, exploiting linearity of the response to decompose
+    any input history into instantaneous bursts.
 
     '
-  before_state: 'A system whose aggregate output must be predicted for an arbitrary, potentially complex
-    input history, where each novel history would otherwise require a bespoke full simulation of all constituent
-    element evolutions.
+  before_state: 'A system whose aggregate output must be predicted for an arbitrary,
+    potentially complex input history, where each novel history would otherwise require
+    a bespoke full simulation of all constituent element evolutions.
 
     '
-  obstacle: 'The number of distinct input histories is unbounded, making direct simulation of each history
-    computationally intractable; additionally, aggregate outputs from different parameter combinations
-    are degenerate at low resolution, preventing unique inference of underlying parameters.
+  obstacle: 'The number of distinct input histories is unbounded, making direct simulation
+    of each history computationally intractable; additionally, aggregate outputs from
+    different parameter combinations are degenerate at low resolution, preventing
+    unique inference of underlying parameters.
 
     '
-  transformation: '(1) Decompose the arbitrary input history into a sum of instantaneous-burst (delta-function)
-    components. (2) Pre-compute the response of each basis element (instantaneous burst) across the full
-    parameter space at high resolution. (3) Convolve the input-rate function with the basis-element response
-    library via the integral F(t) = ∫ ψ(t−t′) S(t′, ζ(t−t′)) dt′, yielding the composite output for any
-    admissible history in a single evaluation.
+  transformation: '(1) Decompose the arbitrary input history into a sum of instantaneous-burst
+    (delta-function) components. (2) Pre-compute the response of each basis element
+    (instantaneous burst) across the full parameter space at high resolution. (3)
+    Convolve the input-rate function with the basis-element response library via the
+    integral F(t) = ∫ ψ(t−t′) S(t′, ζ(t−t′)) dt′, yielding the composite output for
+    any admissible history in a single evaluation.
 
     '
-  invariant_exploited: 'Linearity of the response: the aggregate output is a linear superposition of individual
-    element contributions, so the convolution of the input history with basis-element responses is exact
-    (not an approximation), provided element evolution is independent of other elements.
+  invariant_exploited: 'Linearity of the response: the aggregate output is a linear
+    superposition of individual element contributions, so the convolution of the input
+    history with basis-element responses is exact (not an approximation), provided
+    element evolution is independent of other elements.
 
     '
-  cost_paid: '(1) Pre-computation cost of the full basis-element response library across the parameter
-    space at high resolution. (2) Accuracy is bounded by the completeness and resolution of the spectral
-    library and the fidelity of the underlying element-evolution prescriptions. (3) Assumes scaled-solar
-    composition; non-standard abundance ratios fall outside the library''s validity.
+  cost_paid: '(1) Pre-computation cost of the full basis-element response library
+    across the parameter space at high resolution. (2) Accuracy is bounded by the
+    completeness and resolution of the spectral library and the fidelity of the underlying
+    element-evolution prescriptions. (3) Assumes scaled-solar composition; non-standard
+    abundance ratios fall outside the library''s validity.
 
     '
   preconditions:
-  - The system response must be linear in the input (superposition holds; no element-element interaction)
-  - A complete basis-element response library must exist spanning the relevant parameter space at sufficient
-    resolution
-  - The input-rate function must be expressible as a function of lookback time and a slowly-varying parameter
+  - The system response must be linear in the input (superposition holds; no element-element
+    interaction)
+  - A complete basis-element response library must exist spanning the relevant parameter
+    space at sufficient resolution
+  - The input-rate function must be expressible as a function of lookback time and
+    a slowly-varying parameter
   failure_modes:
-  - Non-linear element interactions (e.g., binary evolution, feedback) violate the superposition assumption
-  - Parameter regimes outside the pre-computed library (e.g., non-solar abundance ratios, uncalibrated
-    extreme temperatures) produce unreliable outputs
-  - Low-resolution aggregate outputs remain degenerate across parameters even with the convolution framework,
-    requiring high-resolution basis-element spectra to break degeneracies
+  - Non-linear element interactions (e.g., binary evolution, feedback) violate the
+    superposition assumption
+  - Parameter regimes outside the pre-computed library (e.g., non-solar abundance
+    ratios, uncalibrated extreme temperatures) produce unreliable outputs
+  - Low-resolution aggregate outputs remain degenerate across parameters even with
+    the convolution framework, requiring high-resolution basis-element spectra to
+    break degeneracies
 sources:
 - id: W1994671833
   title: Stellar population synthesis at the resolution of 2003
@@ -177,6 +197,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,143 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 20b9533592476285dd7c9cd2caf4ea1526defd2d5bea25bb626491a2d2cb6360
-one_sentence_insight: All observed congested traffic states—homogeneous, oscillating, and localized clusters—emerge
-  from a single microscopic car-following model by varying only the safe time headway parameter.
-the_trick: The IDM's intelligent braking term −a(s*/s)² guarantees collision-free behavior and realistic
-  deceleration approaching −b in emergency situations, while the dynamic desired gap s*(v, Δv) naturally
-  produces a fundamental diagram whose congested outflow sits at the margin of linear stability. This
-  margin-of-stability placement makes the model reproduce metastability and hysteresis without extra tuning,
-  so varying only the safe time headway T maps bottleneck strength δQ onto distinct congested states in
-  the theoretical phase diagram.
-counterfactual: Without the intelligent braking term—replacing −a(s*/s)² with a weaker exponent δ' ≤ 1—the
-  stabilizing behavior is lost and the model is no longer collision-free, destroying realistic congested
-  dynamics. Prior models with simpler braking laws produced unrealistically high maximum accelerations
-  (e.g., 30 m/s²) that prevented stable simulation of breakdown phenomena.
+one_sentence_insight: All observed congested traffic states—homogeneous, oscillating,
+  and localized clusters—emerge from a single microscopic car-following model by varying
+  only the safe time headway parameter.
+the_trick: The IDM's intelligent braking term −a(s*/s)² guarantees collision-free
+  behavior and realistic deceleration approaching −b in emergency situations, while
+  the dynamic desired gap s*(v, Δv) naturally produces a fundamental diagram whose
+  congested outflow sits at the margin of linear stability. This margin-of-stability
+  placement makes the model reproduce metastability and hysteresis without extra tuning,
+  so varying only the safe time headway T maps bottleneck strength δQ onto distinct
+  congested states in the theoretical phase diagram.
+counterfactual: Without the intelligent braking term—replacing −a(s*/s)² with a weaker
+  exponent δ' ≤ 1—the stabilizing behavior is lost and the model is no longer collision-free,
+  destroying realistic congested dynamics. Prior models with simpler braking laws
+  produced unrealistically high maximum accelerations (e.g., 30 m/s²) that prevented
+  stable simulation of breakdown phenomena.
 enabling_conditions:
-- The IDM's dynamic desired gap s*(v, Δv) places congested outflow Q_out at the margin of linear stability
-  (Q_c1 < Q_out ≈ Q_c2), enabling metastability and hysteresis.
-- The intelligent braking exponent δ = 2 ensures collision-free behavior and realistic emergency deceleration
-  approaching −b.
-- Empirical boundary conditions (measured upstream inflow Q_in and downstream geometry) provide physically
-  grounded inputs for bottleneck strength δQ.
-- All other IDM parameters (v₀, s₀, a, b, δ, l) are held fixed so that varying only T cleanly controls
-  bottleneck strength.
+- The IDM's dynamic desired gap s*(v, Δv) places congested outflow Q_out at the margin
+  of linear stability (Q_c1 < Q_out ≈ Q_c2), enabling metastability and hysteresis.
+- The intelligent braking exponent δ = 2 ensures collision-free behavior and realistic
+  emergency deceleration approaching −b.
+- Empirical boundary conditions (measured upstream inflow Q_in and downstream geometry)
+  provide physically grounded inputs for bottleneck strength δQ.
+- All other IDM parameters (v₀, s₀, a, b, δ, l) are held fixed so that varying only
+  T cleanly controls bottleneck strength.
 problem_structure:
-  objects: Microscopic car-following agents on a single-lane freeway segment, each characterized by position,
-    velocity, and leader spacing; bottleneck geometry; upstream inflow rate Q_in and downstream outflow
-    rate Q_out.
-  unknown: The mapping from a single scalar bottleneck-strength parameter δQ = Q_out − Q'_out to the emergent
-    congested traffic state (PLC, OCT, HCT, TSG), and the microscopic model parameters that reproduce
-    all observed states simultaneously.
-  constraints: Collision-free behavior must hold at all densities; maximum accelerations must remain physically
-    realistic (below ~3 m/s²); congested outflow must sit at the margin of linear stability for metastability;
-    all IDM parameters except T are held fixed across bottleneck types.
-  objective: Reproduce every empirically observed congested traffic state (HCT, OCT, PLC, MLC, TSG) using
-    a single microscopic model with empirically measured boundary conditions, and verify that each state's
-    position in (Q_in, δQ) space matches the theoretical phase diagram.
-  regime: Freeway traffic with densities spanning free-flow (~5 veh/km) to jam (~200 veh/km), desired
-    speeds ~90 m/s, and bottleneck strengths δQ ranging from near-zero (weak) to ~700 veh/h (strong);
-    empirical data from German, US, Dutch, and Korean freeways.
-  invariants: Vehicle number conservation along the freeway segment; the fundamental diagram Q_e(ρ) shape
-    (concave, single-peaked) is fixed by IDM parameters; jam density ρ_max = 1/l is constant; the phase-diagram
-    topology in (Q_in, δQ) space is universal for the IDM family.
+  objects: Microscopic car-following agents on a single-lane freeway segment, each
+    characterized by position, velocity, and leader spacing; bottleneck geometry;
+    upstream inflow rate Q_in and downstream outflow rate Q_out.
+  unknown: The mapping from a single scalar bottleneck-strength parameter δQ = Q_out
+    − Q'_out to the emergent congested traffic state (PLC, OCT, HCT, TSG), and the
+    microscopic model parameters that reproduce all observed states simultaneously.
+  constraints: Collision-free behavior must hold at all densities; maximum accelerations
+    must remain physically realistic (below ~3 m/s²); congested outflow must sit at
+    the margin of linear stability for metastability; all IDM parameters except T
+    are held fixed across bottleneck types.
+  objective: Reproduce every empirically observed congested traffic state (HCT, OCT,
+    PLC, MLC, TSG) using a single microscopic model with empirically measured boundary
+    conditions, and verify that each state's position in (Q_in, δQ) space matches
+    the theoretical phase diagram.
+  regime: Freeway traffic with densities spanning free-flow (~5 veh/km) to jam (~200
+    veh/km), desired speeds ~90 m/s, and bottleneck strengths δQ ranging from near-zero
+    (weak) to ~700 veh/h (strong); empirical data from German, US, Dutch, and Korean
+    freeways.
+  invariants: Vehicle number conservation along the freeway segment; the fundamental
+    diagram Q_e(ρ) shape (concave, single-peaked) is fixed by IDM parameters; jam
+    density ρ_max = 1/l is constant; the phase-diagram topology in (Q_in, δQ) space
+    is universal for the IDM family.
 failed_attempts:
 - approach: Newell-type car-following model
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The Newell-type model required maximum accelerations of order v₀/T_r; with v₀ = 30 m/s
-    and T_r = 1 s, this gave 30 m/s², which is clearly unrealistic and incompatible with observed driver
-    behavior.
+  why_it_failed: The Newell-type model required maximum accelerations of order v₀/T_r;
+    with v₀ = 30 m/s and T_r = 1 s, this gave 30 m/s², which is clearly unrealistic
+    and incompatible with observed driver behavior.
   span: s:005
 - approach: Bando et al. optimal-velocity model
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Realistic velocity relaxation times are 10–40 s, far larger than reaction delays of ~1
-    s, so crashes were only avoided if τ < 0.9 s, making the relaxation time comparable to the reaction
-    time and again producing unrealistically high maximum accelerations v₀/τ.
+  why_it_failed: Realistic velocity relaxation times are 10–40 s, far larger than
+    reaction delays of ~1 s, so crashes were only avoided if τ < 0.9 s, making the
+    relaxation time comparable to the reaction time and again producing unrealistically
+    high maximum accelerations v₀/τ.
   span: s:005
 - approach: Car-following models with braking exponent δ' ≤ 1 (non-intelligent braking)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Replacing the intelligent braking term −a(s*/s)² with −a'(s*/s)^δ' where δ' ≤ 1 loses
-    the stabilizing behavior, making the model no longer collision-free and destroying realistic congested
-    dynamics.
+  why_it_failed: Replacing the intelligent braking term −a(s*/s)² with −a'(s*/s)^δ'
+    where δ' ≤ 1 loses the stabilizing behavior, making the model no longer collision-free
+    and destroying realistic congested dynamics.
   span: s:008
 operator_interface:
   requires:
   - A one-dimensional open flow system with a localized bottleneck or perturbation
   - Measured upstream inflow Q_in as boundary condition
-  - A microscopic interaction law whose equilibrium fundamental diagram Q_e(rho) is concave with a congested
-    branch at the margin of linear stability
-  - A single tunable scalar parameter controlling bottleneck strength delta_Q relative to the phase diagram
+  - A microscopic interaction law whose equilibrium fundamental diagram Q_e(rho) is
+    concave with a congested branch at the margin of linear stability
+  - A single tunable scalar parameter controlling bottleneck strength delta_Q relative
+    to the phase diagram
   produces:
-  - A phase-diagram classification (PLC, OCT, HCT, TSG) of the emergent congested state given (Q_in, delta_Q)
-  - A fundamental diagram Q_e(rho) with analytically derivable critical densities rho_c1, rho_c2, rho_c3
+  - A phase-diagram classification (PLC, OCT, HCT, TSG) of the emergent congested
+    state given (Q_in, delta_Q)
+  - A fundamental diagram Q_e(rho) with analytically derivable critical densities
+    rho_c1, rho_c2, rho_c3
   - Metastability and hysteresis in the congested regime without additional tuning
   conflicts_with:
-  - Bottlenecks with multiple spatial inhomogeneities requiring spatially varying parameters
-  - Parameter regimes where the tunable scalar exceeds the stability threshold, eliminating all congested
-    states
+  - Bottlenecks with multiple spatial inhomogeneities requiring spatially varying
+    parameters
+  - Parameter regimes where the tunable scalar exceeds the stability threshold, eliminating
+    all congested states
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'A local agent-interaction rule with a dynamically adjusted desired separation—interpolating
-    between a free acceleration tendency and a nonlinear braking term whose exponent guarantees collision-free
-    convergence—produces a fundamental diagram whose congested outflow sits at the margin of linear stability,
-    enabling a single scalar bottleneck-strength parameter to select among distinct metastable macroscopic
-    flow states via a phase diagram.
+  abstract_form: 'A local agent-interaction rule with a dynamically adjusted desired
+    separation—interpolating between a free acceleration tendency and a nonlinear
+    braking term whose exponent guarantees collision-free convergence—produces a fundamental
+    diagram whose congested outflow sits at the margin of linear stability, enabling
+    a single scalar bottleneck-strength parameter to select among distinct metastable
+    macroscopic flow states via a phase diagram.
 
     '
-  before_state: 'A population of interacting agents on a linear track, each following a predecessor, with
-    a localized perturbation (bottleneck) reducing downstream capacity; no microscopic law exists that
-    simultaneously guarantees collision-free behavior, realistic acceleration bounds, and reproduction
-    of all observed metastable congested states.
+  before_state: 'A population of interacting agents on a linear track, each following
+    a predecessor, with a localized perturbation (bottleneck) reducing downstream
+    capacity; no microscopic law exists that simultaneously guarantees collision-free
+    behavior, realistic acceleration bounds, and reproduction of all observed metastable
+    congested states.
 
     '
-  obstacle: 'Prior microscopic interaction laws either produce unrealistically high maximum accelerations
-    (scaling as v_0 / tau with small reaction time tau) or fail to maintain collision-free behavior under
-    emergency braking, making it impossible to reproduce the full spectrum of metastable congested states
-    (homogeneous, oscillating, localized clusters) from a single model with empirically measured boundary
-    conditions.
+  obstacle: 'Prior microscopic interaction laws either produce unrealistically high
+    maximum accelerations (scaling as v_0 / tau with small reaction time tau) or fail
+    to maintain collision-free behavior under emergency braking, making it impossible
+    to reproduce the full spectrum of metastable congested states (homogeneous, oscillating,
+    localized clusters) from a single model with empirically measured boundary conditions.
 
     '
-  transformation: 'Define an acceleration law that interpolates between a free-road acceleration a_f(v)
-    = a[1 - (v/v_0)^delta] and an intelligent braking term -a(s*/s)^2, where the desired minimum gap s*(v,
-    dv) = s_0 + vT + v*dv/(2*sqrt(a*b)) adjusts dynamically with speed and approach rate. Derive the equilibrium
-    fundamental diagram Q_e(rho) from the micro-macro relation s = 1/rho - 1/rho_max, identify the congested
-    outflow Q_out at the margin of linear stability (Q_c1 < Q_out ~ Q_c2), and map bottleneck strength
-    delta_Q = Q_out - Q''_out onto a phase diagram in (Q_in, delta_Q) space. Vary a single scalar parameter
-    (safe time headway T) to control delta_Q and select the emergent congested state.
+  transformation: 'Define an acceleration law that interpolates between a free-road
+    acceleration a_f(v) = a[1 - (v/v_0)^delta] and an intelligent braking term -a(s*/s)^2,
+    where the desired minimum gap s*(v, dv) = s_0 + vT + v*dv/(2*sqrt(a*b)) adjusts
+    dynamically with speed and approach rate. Derive the equilibrium fundamental diagram
+    Q_e(rho) from the micro-macro relation s = 1/rho - 1/rho_max, identify the congested
+    outflow Q_out at the margin of linear stability (Q_c1 < Q_out ~ Q_c2), and map
+    bottleneck strength delta_Q = Q_out - Q''_out onto a phase diagram in (Q_in, delta_Q)
+    space. Vary a single scalar parameter (safe time headway T) to control delta_Q
+    and select the emergent congested state.
 
     '
-  invariant_exploited: 'The quadratic braking exponent (s*/s)^2 guarantees that the deceleration approaches
-    -b (the maximum comfortable deceleration) as s -> s*, ensuring collision-free behavior and realistic
-    emergency braking. The dynamic desired gap s*(v, dv) makes the equilibrium speed V_e(s) = min{v_0,
-    (s - s_0)/T} in the delta -> infinity limit, which yields a concave fundamental diagram with the congested
-    outflow at the margin of linear stability—a necessary and sufficient condition for metastability and
-    hysteresis.
+  invariant_exploited: 'The quadratic braking exponent (s*/s)^2 guarantees that the
+    deceleration approaches -b (the maximum comfortable deceleration) as s -> s*,
+    ensuring collision-free behavior and realistic emergency braking. The dynamic
+    desired gap s*(v, dv) makes the equilibrium speed V_e(s) = min{v_0, (s - s_0)/T}
+    in the delta -> infinity limit, which yields a concave fundamental diagram with
+    the congested outflow at the margin of linear stability—a necessary and sufficient
+    condition for metastability and hysteresis.
 
     '
-  cost_paid: 'The model requires empirical calibration of the safe time headway T at each bottleneck to
-    match observed delta_Q; for bottlenecks with multiple spatial inhomogeneities, T must vary spatially,
-    increasing calibration complexity. The delta -> infinity limit for the fundamental diagram is an approximation;
-    finite delta introduces corrections to the critical densities. The model is restricted to one-dimensional
-    open flow and cannot capture lane-changing or multi-lane effects without extension.
+  cost_paid: 'The model requires empirical calibration of the safe time headway T
+    at each bottleneck to match observed delta_Q; for bottlenecks with multiple spatial
+    inhomogeneities, T must vary spatially, increasing calibration complexity. The
+    delta -> infinity limit for the fundamental diagram is an approximation; finite
+    delta introduces corrections to the critical densities. The model is restricted
+    to one-dimensional open flow and cannot capture lane-changing or multi-lane effects
+    without extension.
 
     '
   preconditions:
-  - Agents interact only with their immediate predecessor (no lane-changing or multi-agent lookahead)
-  - The equilibrium fundamental diagram Q_e(rho) is concave with a unique congested branch
+  - Agents interact only with their immediate predecessor (no lane-changing or multi-agent
+    lookahead)
+  - The equilibrium fundamental diagram Q_e(rho) is concave with a unique congested
+    branch
   - The bottleneck perturbation is localized and stationary (or slowly varying)
   - Upstream inflow Q_in is measurable and can be imposed as a boundary condition
   failure_modes:
-  - Replacing the braking exponent 2 with delta' <= 1 destroys collision-free behavior and realistic deceleration
-    profiles
-  - When the tunable scalar T exceeds a critical threshold (~4 s), all flow becomes stable and no congested
-    states emerge
-  - For bottlenecks with multiple spatial inhomogeneities (e.g., intersections), varying a single scalar
-    T is insufficient; spatially varying parameters are required
-  - The model cannot reproduce congested states in multi-lane or network settings without extension to
-    lane-changing dynamics
+  - Replacing the braking exponent 2 with delta' <= 1 destroys collision-free behavior
+    and realistic deceleration profiles
+  - When the tunable scalar T exceeds a critical threshold (~4 s), all flow becomes
+    stable and no congested states emerge
+  - For bottlenecks with multiple spatial inhomogeneities (e.g., intersections), varying
+    a single scalar T is insufficient; spatially varying parameters are required
+  - The model cannot reproduce congested states in multi-lane or network settings
+    without extension to lane-changing dynamics
 sources:
 - id: W1965455100
   title: Congested traffic states in empirical observations and microscopic simulations
@@ -197,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

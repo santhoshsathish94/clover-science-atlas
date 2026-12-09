@@ -12,145 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 41ef573d9b240e3cddc4796abed735a6e11726a02fead2195ace0c57cf1117d7
-one_sentence_insight: Integer superharmonic matrices on the F-lattice are exactly the downward closure
-  of an overlapping circle packing, characterized by a positive-semidefiniteness condition on integer
-  parameters.
-the_trick: The key mechanism is a parity-aware Farey recursion that groups reduced fractions into odd-even
-  pairs and, for each pair, constructs two distinct tile odometers (standard and alternate) by combining
-  earlier odometers with binary boundary strings encoding compatibility across the recursive tree. A modified
-  lattice L'(n,d) doubles the first generator when (n+d) is odd, ensuring periodic Laplacians despite
-  the F-lattice's non-transitivity.
-counterfactual: Without the dual-odometer construction and boundary strings, single odometers cannot decompose
-  correctly across the recursive tree, and distant ancestor dependencies preclude finite-step inductive
-  proofs. The standard secant-line sweep produces odometers with no apparent recursive structure, making
-  the proof impossible.
+one_sentence_insight: Integer superharmonic matrices on the F-lattice are exactly
+  the downward closure of an overlapping circle packing, characterized by a positive-semidefiniteness
+  condition on integer parameters.
+the_trick: The key mechanism is a parity-aware Farey recursion that groups reduced
+  fractions into odd-even pairs and, for each pair, constructs two distinct tile odometers
+  (standard and alternate) by combining earlier odometers with binary boundary strings
+  encoding compatibility across the recursive tree. A modified lattice L'(n,d) doubles
+  the first generator when (n+d) is odd, ensuring periodic Laplacians despite the
+  F-lattice's non-transitivity.
+counterfactual: Without the dual-odometer construction and boundary strings, single
+  odometers cannot decompose correctly across the recursive tree, and distant ancestor
+  dependencies preclude finite-step inductive proofs. The standard secant-line sweep
+  produces odometers with no apparent recursive structure, making the proof impossible.
 enabling_conditions:
-- The F-lattice admits a parity-aware Farey recursion grouping rationals into odd-even pairs, enabling
-  a ternary tree of Farey quadruples via modified mediant operations.
-- Binary boundary strings encode compatibility properties across the recursive tree, allowing an analogue
-  of the Euclidean algorithm to prove well-definedness of glued odometers.
-- The modified lattice L'(n,d) doubles the first generator when (n+d) is odd, ensuring that periodic functions
-  have periodic Laplacians despite non-transitivity.
-- Recurrence (not maximality) is the correct structural property, since the F-lattice lacks the web-of-0s
-  property needed for maximality arguments.
+- The F-lattice admits a parity-aware Farey recursion grouping rationals into odd-even
+  pairs, enabling a ternary tree of Farey quadruples via modified mediant operations.
+- Binary boundary strings encode compatibility properties across the recursive tree,
+  allowing an analogue of the Euclidean algorithm to prove well-definedness of glued
+  odometers.
+- The modified lattice L'(n,d) doubles the first generator when (n+d) is odd, ensuring
+  that periodic functions have periodic Laplacians despite non-transitivity.
+- Recurrence (not maximality) is the correct structural property, since the F-lattice
+  lacks the web-of-0s property needed for maximality arguments.
 problem_structure:
-  objects: Integer-valued functions on a directed periodic planar graph (the F-lattice), symmetric matrices
-    describing quadratic growth, rational points on a specific hyperbola, and periodic lattice functions
-    called odometers.
-  unknown: The exact set of integer superharmonic matrices on the F-lattice, equivalently the set of matrices
-    A such that a superharmonic function exists with quadratic growth ½xᵀAx.
-  constraints: The F-lattice is non-transitive with edge orientations determined by parity of coordinate
-    sums. Periodicity of Laplacians requires even periods or a modified doubled lattice. The recursion
-    tree has distant ancestor dependencies that preclude finite-step induction.
-  objective: Characterize the boundary of the cone Γ_F of superharmonic matrices and prove it equals the
-    downward closure of an overlapping circle packing parameterized by rational points on a hyperbola.
-  regime: Two-dimensional integer lattice with quadratic growth regime; the characterization is exact
-    (not asymptotic) for the F-lattice, with generalization to F^(k) lattices for k≥3 remaining open.
-  invariants: The parity of (n+d) for reduced fractions n/d governs lattice doubling. Binary boundary
-    strings are invariant under the recursive gluing procedure. The map f(n,d) parameterizing rational
-    points on the hyperbola is dense in [0,1].
+  objects: Integer-valued functions on a directed periodic planar graph (the F-lattice),
+    symmetric matrices describing quadratic growth, rational points on a specific
+    hyperbola, and periodic lattice functions called odometers.
+  unknown: The exact set of integer superharmonic matrices on the F-lattice, equivalently
+    the set of matrices A such that a superharmonic function exists with quadratic
+    growth ½xᵀAx.
+  constraints: The F-lattice is non-transitive with edge orientations determined by
+    parity of coordinate sums. Periodicity of Laplacians requires even periods or
+    a modified doubled lattice. The recursion tree has distant ancestor dependencies
+    that preclude finite-step induction.
+  objective: Characterize the boundary of the cone Γ_F of superharmonic matrices and
+    prove it equals the downward closure of an overlapping circle packing parameterized
+    by rational points on a hyperbola.
+  regime: Two-dimensional integer lattice with quadratic growth regime; the characterization
+    is exact (not asymptotic) for the F-lattice, with generalization to F^(k) lattices
+    for k≥3 remaining open.
+  invariants: The parity of (n+d) for reduced fractions n/d governs lattice doubling.
+    Binary boundary strings are invariant under the recursive gluing procedure. The
+    map f(n,d) parameterizing rational points on the hyperbola is dense in [0,1].
 failed_attempts:
-- approach: Direct application of the square-lattice Apollonian packing proof (Levine-Pegden-Smart) using
-    single odometers per circle via Soddy recursion.
+- approach: Direct application of the square-lattice Apollonian packing proof (Levine-Pegden-Smart)
+    using single odometers per circle via Soddy recursion.
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The F-lattice requires building two distinct odometers for each rational point on a hyperbola
-    rather than one, and the non-transitive structure means single odometers cannot decompose correctly
-    across the recursive tree.
+  why_it_failed: The F-lattice requires building two distinct odometers for each rational
+    point on a hyperbola rather than one, and the non-transitive structure means single
+    odometers cannot decompose correctly across the recursive tree.
   span: s:013
-- approach: Standard secant line sweep algorithm for enumerating rational points on the hyperbola H.
+- approach: Standard secant line sweep algorithm for enumerating rational points on
+    the hyperbola H.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The secant line sweep produces odometers without apparent recursive structure, making
-    it impossible to set up the inductive construction needed to prove the characterization.
+  why_it_failed: The secant line sweep produces odometers without apparent recursive
+    structure, making it impossible to set up the inductive construction needed to
+    prove the characterization.
   span: s:014
-- approach: Maximality arguments via connected 0-sets (web of 0s) as used on the square lattice.
+- approach: Maximality arguments via connected 0-sets (web of 0s) as used on the square
+    lattice.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The F-lattice lacks the web-of-0s property that enabled maximality proofs on the square
-    lattice, and no hyperbola odometer is maximal, so maximality is the wrong structural property to target.
+  why_it_failed: The F-lattice lacks the web-of-0s property that enabled maximality
+    proofs on the square lattice, and no hyperbola odometer is maximal, so maximality
+    is the wrong structural property to target.
   span: s:036
-- approach: Using L(n,d)-periodic functions directly without modifying the lattice for parity.
+- approach: Using L(n,d)-periodic functions directly without modifying the lattice
+    for parity.
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: On the non-transitive F-lattice, L(n,d)-periodic functions may have non-L(n,d)-periodic
-    Laplacians unless the period is even, requiring a modified lattice L'(n,d) that doubles along the
-    kernel of M(n,d).
+  why_it_failed: On the non-transitive F-lattice, L(n,d)-periodic functions may have
+    non-L(n,d)-periodic Laplacians unless the period is even, requiring a modified
+    lattice L'(n,d) that doubles along the kernel of M(n,d).
   span: s:017
 operator_interface:
   requires:
-  - A directed periodic planar graph whose edge orientation depends on parity of coordinate sums (non-transitive
-    symmetry)
-  - A target rational point on a conic section parameterized by reduced fractions with tracked parity
-  - A recursive tree structure (Farey-like) over the parameter space with well-defined parent-child mediant
-    relations
+  - A directed periodic planar graph whose edge orientation depends on parity of coordinate
+    sums (non-transitive symmetry)
+  - A target rational point on a conic section parameterized by reduced fractions
+    with tracked parity
+  - A recursive tree structure (Farey-like) over the parameter space with well-defined
+    parent-child mediant relations
   produces:
-  - A dense set of boundary matrices for the superharmonic cone, each certified by a recurrent odometer
-    function
-  - A parity-doubled lattice whose periodic Laplacians are guaranteed periodic (resolving the non-transitivity
-    obstruction)
-  - Binary boundary strings encoding compatibility across the recursive tree, enabling an analogue of
-    the Euclidean algorithm for well-definedness
+  - A dense set of boundary matrices for the superharmonic cone, each certified by
+    a recurrent odometer function
+  - A parity-doubled lattice whose periodic Laplacians are guaranteed periodic (resolving
+    the non-transitivity obstruction)
+  - Binary boundary strings encoding compatibility across the recursive tree, enabling
+    an analogue of the Euclidean algorithm for well-definedness
   conflicts_with:
-  - Generalization to higher-order lattices (k >= 3) requiring simultaneous odometer construction on inequivalent
-    hyperbolas and Kleinian bugs
-  - Any setting where the underlying graph is transitive and admits maximality arguments via connected
-    zero-sets (the recurrence-only proof is strictly weaker)
+  - Generalization to higher-order lattices (k >= 3) requiring simultaneous odometer
+    construction on inequivalent hyperbolas and Kleinian bugs
+  - Any setting where the underlying graph is transitive and admits maximality arguments
+    via connected zero-sets (the recurrence-only proof is strictly weaker)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Recursively decompose a parameter space via a parity-aware mediant tree, constructing
-    paired local solutions at each node that are glued using binary compatibility strings to produce globally
-    consistent functions on a non-transitive structure.
+  abstract_form: 'Recursively decompose a parameter space via a parity-aware mediant
+    tree, constructing paired local solutions at each node that are glued using binary
+    compatibility strings to produce globally consistent functions on a non-transitive
+    structure.
 
     '
-  before_state: 'A directed periodic planar graph with parity-dependent edge orientation (non-transitive),
-    a conic parameter space of rational points, and no known recursive decomposition of the solution space
-    into locally constructible pieces.
+  before_state: 'A directed periodic planar graph with parity-dependent edge orientation
+    (non-transitive), a conic parameter space of rational points, and no known recursive
+    decomposition of the solution space into locally constructible pieces.
 
     '
-  obstacle: 'The non-transitive symmetry prevents periodic Laplacians from being periodic unless the period
-    is doubled along a specific kernel direction; additionally, distant ancestor dependencies in any recursive
-    construction preclude finite-step inductive proofs, and single local solutions cannot decompose correctly
-    across the recursive tree.
+  obstacle: 'The non-transitive symmetry prevents periodic Laplacians from being periodic
+    unless the period is doubled along a specific kernel direction; additionally,
+    distant ancestor dependencies in any recursive construction preclude finite-step
+    inductive proofs, and single local solutions cannot decompose correctly across
+    the recursive tree.
 
     '
-  transformation: '(1) Define a parity-doubled lattice that doubles one generator when the parity of the
-    parameter sum is odd, ensuring periodic Laplacians. (2) Build a parity-aware Farey recursion grouping
-    rationals into odd-even pairs via modified mediants, forming a ternary tree. (3) At each tree node,
-    construct two distinct local solutions (standard and alternate) by combining earlier solutions, tracked
-    by binary boundary strings encoding generation history and gluing compatibility. (4) Prove global
-    recurrence by running an Euclidean-algorithm analogue on the boundary strings to handle distant ancestor
-    dependencies.
+  transformation: '(1) Define a parity-doubled lattice that doubles one generator
+    when the parity of the parameter sum is odd, ensuring periodic Laplacians. (2)
+    Build a parity-aware Farey recursion grouping rationals into odd-even pairs via
+    modified mediants, forming a ternary tree. (3) At each tree node, construct two
+    distinct local solutions (standard and alternate) by combining earlier solutions,
+    tracked by binary boundary strings encoding generation history and gluing compatibility.
+    (4) Prove global recurrence by running an Euclidean-algorithm analogue on the
+    boundary strings to handle distant ancestor dependencies.
 
     '
-  invariant_exploited: 'The parity of coordinate sums is preserved under mediant operations in the Farey-like
-    recursion, allowing a consistent doubling rule; the binary boundary strings encode a finite-state
-    compatibility relation that survives unbounded recursion depth, enabling a well-ordering argument
-    despite the absence of maximality.
+  invariant_exploited: 'The parity of coordinate sums is preserved under mediant operations
+    in the Farey-like recursion, allowing a consistent doubling rule; the binary boundary
+    strings encode a finite-state compatibility relation that survives unbounded recursion
+    depth, enabling a well-ordering argument despite the absence of maximality.
 
     '
-  cost_paid: 'Two local solutions must be constructed and tracked per rational parameter (doubling the
-    construction cost); the lattice must be doubled along one generator for odd-parity cases (increasing
-    the period); the proof requires tracking binary boundary strings across an unbounded recursive tree
-    rather than a finite-step induction; the resulting functions are recurrent but not maximal, yielding
-    a strictly weaker characterization than maximality-based approaches.
+  cost_paid: 'Two local solutions must be constructed and tracked per rational parameter
+    (doubling the construction cost); the lattice must be doubled along one generator
+    for odd-parity cases (increasing the period); the proof requires tracking binary
+    boundary strings across an unbounded recursive tree rather than a finite-step
+    induction; the resulting functions are recurrent but not maximal, yielding a strictly
+    weaker characterization than maximality-based approaches.
 
     '
   preconditions:
-  - The parameter space admits a Farey-like mediant recursion with a well-defined parent-child tree structure
-  - Edge orientation parity is a function of coordinate sums and is preserved under mediant operations
-  - The target conic has a rational parameterization by reduced fractions with computable parity
-  - A binary string alphabet of bounded size suffices to encode all gluing compatibility conditions across
-    the recursive tree
+  - The parameter space admits a Farey-like mediant recursion with a well-defined
+    parent-child tree structure
+  - Edge orientation parity is a function of coordinate sums and is preserved under
+    mediant operations
+  - The target conic has a rational parameterization by reduced fractions with computable
+    parity
+  - A binary string alphabet of bounded size suffices to encode all gluing compatibility
+    conditions across the recursive tree
   failure_modes:
-  - Generalization to higher-order lattices (k >= 3) where the parameter space involves inequivalent hyperbolas
-    and Kleinian bugs, breaking the single-tree recursion
-  - Any setting requiring maximality (not just recurrence) of the constructed functions, since the non-transitive
-    structure lacks the connected zero-set property
-  - Parameter spaces where mediant operations do not preserve the parity invariant, causing the doubling
-    rule to become inconsistent
-  - Binary boundary string alphabets too small to distinguish all necessary gluing conditions at deeper
-    recursion levels
+  - Generalization to higher-order lattices (k >= 3) where the parameter space involves
+    inequivalent hyperbolas and Kleinian bugs, breaking the single-tree recursion
+  - Any setting requiring maximality (not just recurrence) of the constructed functions,
+    since the non-transitive structure lacks the connected zero-set property
+  - Parameter spaces where mediant operations do not preserve the parity invariant,
+    causing the doubling rule to become inconsistent
+  - Binary boundary string alphabets too small to distinguish all necessary gluing
+    conditions at deeper recursion levels
 sources:
 - id: ARXIV-2110.07556
   title: Integer superharmonic matrices on the $F$-lattice
@@ -197,6 +216,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

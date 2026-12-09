@@ -12,139 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 108f556bcb331f39d0f0a2eebb948da9ada8f1e589d81582c23fc85e1af654e7
-one_sentence_insight: OpenMM 8 embeds arbitrary PyTorch machine learning potentials into molecular dynamics
-  via TorchForce and accelerates them with optimized CUDA kernels, achieving a 5.7× speedup that makes
-  hybrid ML/MM simulations practical.
-the_trick: 'A layered architecture separates concerns: OpenMM-Torch provides a generic TorchForce class
-  that wraps any PyTorch model and computes forces via automatic backpropagation, while OpenMM-ML offers
-  a high-level interface for pretrained potentials. The NNPOps module then replaces bottleneck PyTorch
-  operations—symmetry functions, neighbor lists, PME electrostatics—with hand-tuned CUDA kernels, yielding
-  a 5.7× speedup over standard TorchANI.'
-counterfactual: Without the CUDA-optimized NNPOps kernels and the layered TorchForce/OpenMM-ML architecture,
-  MLPs would remain orders of magnitude slower than classical force fields, making production-scale ML/MM
-  simulations of macromolecules entirely impractical. Researchers would continue building custom, unoptimized
-  pipelines with no standardized interface for embedding PyTorch models into mainstream MD workflows.
+one_sentence_insight: OpenMM 8 embeds arbitrary PyTorch machine learning potentials
+  into molecular dynamics via TorchForce and accelerates them with optimized CUDA
+  kernels, achieving a 5.7× speedup that makes hybrid ML/MM simulations practical.
+the_trick: 'A layered architecture separates concerns: OpenMM-Torch provides a generic
+  TorchForce class that wraps any PyTorch model and computes forces via automatic
+  backpropagation, while OpenMM-ML offers a high-level interface for pretrained potentials.
+  The NNPOps module then replaces bottleneck PyTorch operations—symmetry functions,
+  neighbor lists, PME electrostatics—with hand-tuned CUDA kernels, yielding a 5.7×
+  speedup over standard TorchANI.'
+counterfactual: Without the CUDA-optimized NNPOps kernels and the layered TorchForce/OpenMM-ML
+  architecture, MLPs would remain orders of magnitude slower than classical force
+  fields, making production-scale ML/MM simulations of macromolecules entirely impractical.
+  Researchers would continue building custom, unoptimized pipelines with no standardized
+  interface for embedding PyTorch models into mainstream MD workflows.
 enabling_conditions:
-- PyTorch adopted as the standard ML framework with TorchScript compilation support for model portability
-- CUDA-optimized kernels (NNPOps) for bottleneck operations including symmetry functions, neighbor lists,
-  and PME electrostatics
-- Layered software architecture separating generic model integration (OpenMM-Torch) from pretrained potential
-  convenience (OpenMM-ML)
-- Hybrid ML/MM mechanical embedding that restricts expensive MLP evaluation to a small subsystem while
-  the rest uses a classical force field
-- Large training datasets (e.g., SPICE) covering sufficient elements and charge states to train general-purpose
-  pretrained potentials
+- PyTorch adopted as the standard ML framework with TorchScript compilation support
+  for model portability
+- CUDA-optimized kernels (NNPOps) for bottleneck operations including symmetry functions,
+  neighbor lists, and PME electrostatics
+- Layered software architecture separating generic model integration (OpenMM-Torch)
+  from pretrained potential convenience (OpenMM-ML)
+- Hybrid ML/MM mechanical embedding that restricts expensive MLP evaluation to a small
+  subsystem while the rest uses a classical force field
+- Large training datasets (e.g., SPICE) covering sufficient elements and charge states
+  to train general-purpose pretrained potentials
 problem_structure:
-  objects: Atomic configurations (positions, elements, charges) of molecular systems ranging from small
-    molecules to macromolecular assemblies (>134,000 atoms), parameterized by PyTorch neural network models
-    or classical force-field terms.
-  unknown: The potential energy surface and resulting forces on each atom as a function of nuclear positions,
-    at quantum-chemistry-level accuracy but at near-classical computational cost.
-  constraints: 'MLPs must be compilable to TorchScript; pretrained potentials are limited to specific
-    element sets (ANI-2x: 7 elements, ANI-1ccx: 4 elements) and cannot handle charged molecules; hybrid
-    ML/MM uses mechanical embedding only, not electrostatic embedding.'
-  objective: Minimize the wall-clock cost per nanosecond of simulated trajectory while maintaining force
-    accuracy (RMSE in meV/Å) comparable to the quantum chemistry method used for training data.
-  regime: Production-scale molecular dynamics with systems of 50–135,000+ atoms at 2–4 fs timesteps, where
-    MLP cost must be amortized against classical force-field cost for the surrounding environment.
-  invariants: Total system topology (atom identities, bonds) remains fixed during simulation; mechanical
-    embedding boundary between ML and MM regions is user-specified and held constant; energy conservation
-    is maintained by the underlying MD integrator regardless of force source.
+  objects: Atomic configurations (positions, elements, charges) of molecular systems
+    ranging from small molecules to macromolecular assemblies (>134,000 atoms), parameterized
+    by PyTorch neural network models or classical force-field terms.
+  unknown: The potential energy surface and resulting forces on each atom as a function
+    of nuclear positions, at quantum-chemistry-level accuracy but at near-classical
+    computational cost.
+  constraints: 'MLPs must be compilable to TorchScript; pretrained potentials are
+    limited to specific element sets (ANI-2x: 7 elements, ANI-1ccx: 4 elements) and
+    cannot handle charged molecules; hybrid ML/MM uses mechanical embedding only,
+    not electrostatic embedding.'
+  objective: Minimize the wall-clock cost per nanosecond of simulated trajectory while
+    maintaining force accuracy (RMSE in meV/Å) comparable to the quantum chemistry
+    method used for training data.
+  regime: Production-scale molecular dynamics with systems of 50–135,000+ atoms at
+    2–4 fs timesteps, where MLP cost must be amortized against classical force-field
+    cost for the surrounding environment.
+  invariants: Total system topology (atom identities, bonds) remains fixed during
+    simulation; mechanical embedding boundary between ML and MM regions is user-specified
+    and held constant; energy conservation is maintained by the underlying MD integrator
+    regardless of force source.
 failed_attempts:
-- approach: Custom researcher-built MLP simulation pipelines without integration into mainstream MD packages
+- approach: Custom researcher-built MLP simulation pipelines without integration into
+    mainstream MD packages
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: MLPs remained orders of magnitude slower than classical force fields, and custom pipelines
-    lacked the performance optimizations—GPU acceleration, efficient integrators, enhanced sampling—that
-    packages like OpenMM already provided, making them impractical for macromolecular or production-scale
-    simulations.
+  why_it_failed: MLPs remained orders of magnitude slower than classical force fields,
+    and custom pipelines lacked the performance optimizations—GPU acceleration, efficient
+    integrators, enhanced sampling—that packages like OpenMM already provided, making
+    them impractical for macromolecular or production-scale simulations.
   span: s:007
 - approach: Direct use of PyTorch models in MD without a standardized embedding interface
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: No major MD package provided a native way to embed PyTorch models into simulations, so
-    model developers could not easily test architectures in realistic settings and end users could not
-    easily adopt pretrained potentials, despite PyTorch being the standard ML framework in the community.
+  why_it_failed: No major MD package provided a native way to embed PyTorch models
+    into simulations, so model developers could not easily test architectures in realistic
+    settings and end users could not easily adopt pretrained potentials, despite PyTorch
+    being the standard ML framework in the community.
   span: s:010
 - approach: Pretrained MLPs like ANI-1ccx and ANI-2x used as general-purpose potentials
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: ANI-2x supports only seven elements and ANI-1ccx only four, and neither supports charged
-    molecules, severely restricting their applicability to real chemical systems that commonly involve
-    more elements and charged species.
+  why_it_failed: ANI-2x supports only seven elements and ANI-1ccx only four, and neither
+    supports charged molecules, severely restricting their applicability to real chemical
+    systems that commonly involve more elements and charged species.
   span: s:014
 operator_interface:
   requires:
-  - A trained neural network model mapping local structural descriptors to scalar potential energy
-  - A partition of the system into a high-accuracy (ML) subsystem and a low-accuracy (classical) environment
+  - A trained neural network model mapping local structural descriptors to scalar
+    potential energy
+  - A partition of the system into a high-accuracy (ML) subsystem and a low-accuracy
+    (classical) environment
   - GPU hardware with CUDA-capable kernels for the neural inference bottleneck operations
   produces:
-  - Hybrid MD trajectories where the high-accuracy subsystem evolves under a learned potential while the
-    environment evolves under a fast approximate potential, at a total cost within a small constant factor
-    of the fully approximate simulation
-  - A standardized interface allowing arbitrary neural architectures to be swapped in without modifying
-    the simulation engine
+  - Hybrid MD trajectories where the high-accuracy subsystem evolves under a learned
+    potential while the environment evolves under a fast approximate potential, at
+    a total cost within a small constant factor of the fully approximate simulation
+  - A standardized interface allowing arbitrary neural architectures to be swapped
+    in without modifying the simulation engine
   conflicts_with:
-  - Systems where the high-accuracy subsystem is too large relative to the environment, causing the constant-factor
-    overhead to dominate total wall-clock time
-  - Scenarios requiring electrostatic embedding between ML and classical regions (mechanical embedding
-    only)
+  - Systems where the high-accuracy subsystem is too large relative to the environment,
+    causing the constant-factor overhead to dominate total wall-clock time
+  - Scenarios requiring electrostatic embedding between ML and classical regions (mechanical
+    embedding only)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a large computational domain into a high-fidelity subsystem and a low-fidelity
-    environment, evaluate the expensive model only on the small subsystem while the cheap model handles
-    the remainder, and couple both through a shared interface to achieve near-fidelity accuracy at near-cheap
-    cost.
+  abstract_form: 'Partition a large computational domain into a high-fidelity subsystem
+    and a low-fidelity environment, evaluate the expensive model only on the small
+    subsystem while the cheap model handles the remainder, and couple both through
+    a shared interface to achieve near-fidelity accuracy at near-cheap cost.
 
     '
-  before_state: 'A large system whose full high-fidelity simulation is computationally intractable, and
-    a small subsystem requiring higher accuracy than the available fast model can provide.
+  before_state: 'A large system whose full high-fidelity simulation is computationally
+    intractable, and a small subsystem requiring higher accuracy than the available
+    fast model can provide.
 
     '
-  obstacle: 'The high-fidelity model is orders of magnitude slower than the low-fidelity model, making
-    full-domain high-fidelity simulation infeasible; additionally, no standardized interface exists to
-    embed the high-fidelity model into the simulation workflow alongside the low-fidelity model.
+  obstacle: 'The high-fidelity model is orders of magnitude slower than the low-fidelity
+    model, making full-domain high-fidelity simulation infeasible; additionally, no
+    standardized interface exists to embed the high-fidelity model into the simulation
+    workflow alongside the low-fidelity model.
 
     '
-  transformation: '(1) Partition the domain into a small high-accuracy region and a large low-accuracy
-    region. (2) Embed an arbitrary learned model into the simulation engine via a unified force-computation
-    interface (automatic differentiation for forces from a scalar energy model). (3) Apply optimized GPU
-    kernels to the bottleneck operations of the learned model (symmetry functions, neighbor lists, electrostatics)
-    to reduce its per-step cost. (4) Couple the two regions through mechanical embedding, handling boundary
-    interactions automatically.
+  transformation: '(1) Partition the domain into a small high-accuracy region and
+    a large low-accuracy region. (2) Embed an arbitrary learned model into the simulation
+    engine via a unified force-computation interface (automatic differentiation for
+    forces from a scalar energy model). (3) Apply optimized GPU kernels to the bottleneck
+    operations of the learned model (symmetry functions, neighbor lists, electrostatics)
+    to reduce its per-step cost. (4) Couple the two regions through mechanical embedding,
+    handling boundary interactions automatically.
 
     '
-  invariant_exploited: 'Spatial locality of interactions: the high-fidelity model''s accuracy is needed
-    only where the physics is most sensitive (e.g., a reactive site), while the remainder of the system
-    is adequately described by the low-fidelity model, so the total error is dominated by the low-fidelity
-    region''s error, not the partition boundary.
+  invariant_exploited: 'Spatial locality of interactions: the high-fidelity model''s
+    accuracy is needed only where the physics is most sensitive (e.g., a reactive
+    site), while the remainder of the system is adequately described by the low-fidelity
+    model, so the total error is dominated by the low-fidelity region''s error, not
+    the partition boundary.
 
     '
-  cost_paid: 'A constant-factor slowdown (≈2.7× at matched integration step size) relative to a fully
-    low-fidelity simulation, proportional to the ratio of the high-fidelity model''s per-step cost to
-    the low-fidelity model''s per-step cost on the high-accuracy subsystem; additionally, the learned
-    model must be trained on domain-specific data, and the mechanical embedding (without electrostatic
-    embedding) introduces a systematic accuracy gap at the region boundary.
+  cost_paid: 'A constant-factor slowdown (≈2.7× at matched integration step size)
+    relative to a fully low-fidelity simulation, proportional to the ratio of the
+    high-fidelity model''s per-step cost to the low-fidelity model''s per-step cost
+    on the high-accuracy subsystem; additionally, the learned model must be trained
+    on domain-specific data, and the mechanical embedding (without electrostatic embedding)
+    introduces a systematic accuracy gap at the region boundary.
 
     '
   preconditions:
-  - A trained neural network model exists for the high-accuracy subsystem, covering the relevant chemical
-    elements and charge states
-  - The high-accuracy subsystem is small enough relative to the full system that its per-step cost, even
-    after GPU optimization, remains a small constant factor of the total simulation cost
-  - The low-fidelity model provides a reasonable description of the environment far from the high-accuracy
-    subsystem
-  - The neural model is compilable to a portable intermediate representation (e.g., TorchScript) for deployment
-    in the simulation engine
+  - A trained neural network model exists for the high-accuracy subsystem, covering
+    the relevant chemical elements and charge states
+  - The high-accuracy subsystem is small enough relative to the full system that its
+    per-step cost, even after GPU optimization, remains a small constant factor of
+    the total simulation cost
+  - The low-fidelity model provides a reasonable description of the environment far
+    from the high-accuracy subsystem
+  - The neural model is compilable to a portable intermediate representation (e.g.,
+    TorchScript) for deployment in the simulation engine
   failure_modes:
-  - If the high-accuracy subsystem is too large, the constant-factor overhead grows and the simulation
-    becomes slower than a full high-fidelity run, negating the benefit
-  - If the learned model's training distribution does not cover the conformational or chemical space explored
-    during simulation, forces become inaccurate and the trajectory diverges
-  - Mechanical embedding at the region boundary lacks electrostatic polarization transfer, introducing
-    systematic errors when charge redistribution across the boundary is significant
-  - The learned model may not support all elements or charge states present in the subsystem, requiring
-    retraining or substitution
+  - If the high-accuracy subsystem is too large, the constant-factor overhead grows
+    and the simulation becomes slower than a full high-fidelity run, negating the
+    benefit
+  - If the learned model's training distribution does not cover the conformational
+    or chemical space explored during simulation, forces become inaccurate and the
+    trajectory diverges
+  - Mechanical embedding at the region boundary lacks electrostatic polarization transfer,
+    introducing systematic errors when charge redistribution across the boundary is
+    significant
+  - The learned model may not support all elements or charge states present in the
+    subsystem, requiring retraining or substitution
 sources:
 - id: PMC-10846090
   title: 'OpenMM 8: Molecular Dynamics Simulation with Machine Learning Potentials'
@@ -189,6 +210,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

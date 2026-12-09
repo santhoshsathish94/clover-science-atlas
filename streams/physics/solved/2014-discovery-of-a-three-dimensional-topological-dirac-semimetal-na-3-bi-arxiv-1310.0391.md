@@ -12,137 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ef0f9c9b5276a5cf6c751bd5d661692986ca71dd344e0fe47688fee37afcdcba
-one_sentence_insight: Na₃Bi hosts three-dimensional Dirac fermions in its bulk with linear dispersion
-  along all three momentum directions, making it the first experimentally confirmed 3D topological Dirac
-  semimetal.
-the_trick: Photon-energy-dependent ARPES was used to map the full 3D Brillouin zone, proving linear dispersion
-  along k_z (not just k_x, k_y), which distinguishes a genuine 3D Dirac semimetal from a stacked 2D system.
-  In-situ potassium surface doping then destroyed surface states while the bulk Dirac cone persisted unchanged,
-  proving the Dirac fermions are protected by bulk crystal symmetry rather than surface reconstruction
+one_sentence_insight: Na₃Bi hosts three-dimensional Dirac fermions in its bulk with
+  linear dispersion along all three momentum directions, making it the first experimentally
+  confirmed 3D topological Dirac semimetal.
+the_trick: Photon-energy-dependent ARPES was used to map the full 3D Brillouin zone,
+  proving linear dispersion along k_z (not just k_x, k_y), which distinguishes a genuine
+  3D Dirac semimetal from a stacked 2D system. In-situ potassium surface doping then
+  destroyed surface states while the bulk Dirac cone persisted unchanged, proving
+  the Dirac fermions are protected by bulk crystal symmetry rather than surface reconstruction
   artifacts.
-counterfactual: Without k_z-resolved measurements, one could not distinguish a genuine 3D Dirac semimetal
-  from a quasi-2D layered system or a surface-state artifact. Without the K-doping stability test, the
-  observed Dirac cones could have been attributed to surface reconstruction rather than bulk symmetry
-  protection.
+counterfactual: Without k_z-resolved measurements, one could not distinguish a genuine
+  3D Dirac semimetal from a quasi-2D layered system or a surface-state artifact. Without
+  the K-doping stability test, the observed Dirac cones could have been attributed
+  to surface reconstruction rather than bulk symmetry protection.
 enabling_conditions:
-- Na₃Bi crystal structure with stacked Na–(Na/Bi)–Na triple-layer groups rotated by 60 degrees provides
-  the bulk symmetry that protects Dirac points.
-- Photon-energy-dependent ARPES enables access to different k_z slices of the 3D Brillouin zone.
-- In-situ alkali (K) surface doping allows deliberate destruction of surface states to isolate bulk spectral
-  features.
-- Ab initio calculations correctly predict Dirac point locations near Γ, guiding experimental momentum-space
-  targeting.
+- Na₃Bi crystal structure with stacked Na–(Na/Bi)–Na triple-layer groups rotated by
+  60 degrees provides the bulk symmetry that protects Dirac points.
+- Photon-energy-dependent ARPES enables access to different k_z slices of the 3D Brillouin
+  zone.
+- In-situ alkali (K) surface doping allows deliberate destruction of surface states
+  to isolate bulk spectral features.
+- Ab initio calculations correctly predict Dirac point locations near Γ, guiding experimental
+  momentum-space targeting.
 problem_structure:
-  objects: Bulk electronic band structure of a crystalline solid (Na₃Bi), represented as energy dispersion
-    E(k) over the 3D Brillouin zone, with Dirac points as band-touching singularities protected by crystal
-    symmetry.
-  unknown: Whether stable, bulk-protected 3D Dirac fermions with linear dispersion along all three momentum
-    directions exist in a real material, and if so, where in momentum space they reside and what their
-    Fermi velocities are.
-  constraints: Dirac points must be protected by bulk crystal symmetry (not surface effects). Linear dispersion
-    must hold along k_x, k_y, and k_z simultaneously. Surface states (from Na migration or reconstruction)
-    must be distinguished from bulk states. The material must be stable and not require fine-tuning to
-    a quantum critical point.
-  objective: Experimentally confirm the existence of a 3D topological Dirac semimetal phase with stable
-    bulk Dirac fermions, map their dispersion in full 3D momentum space, and verify bulk symmetry protection.
-  regime: Three-dimensional crystalline solid at low temperatures; bulk electronic structure probed via
-    photoemission; relevant energy scale is near the Fermi level where conduction and valence bands touch.
-  invariants: Bulk crystal symmetry (space group) protects the Dirac points; the linear dispersion and
-    Dirac point positions are invariant under surface perturbations that destroy surface states; the anisotropic
-    Fermi velocities (V_x, V_y, V_z) are intrinsic bulk properties.
+  objects: Bulk electronic band structure of a crystalline solid (Na₃Bi), represented
+    as energy dispersion E(k) over the 3D Brillouin zone, with Dirac points as band-touching
+    singularities protected by crystal symmetry.
+  unknown: Whether stable, bulk-protected 3D Dirac fermions with linear dispersion
+    along all three momentum directions exist in a real material, and if so, where
+    in momentum space they reside and what their Fermi velocities are.
+  constraints: Dirac points must be protected by bulk crystal symmetry (not surface
+    effects). Linear dispersion must hold along k_x, k_y, and k_z simultaneously.
+    Surface states (from Na migration or reconstruction) must be distinguished from
+    bulk states. The material must be stable and not require fine-tuning to a quantum
+    critical point.
+  objective: Experimentally confirm the existence of a 3D topological Dirac semimetal
+    phase with stable bulk Dirac fermions, map their dispersion in full 3D momentum
+    space, and verify bulk symmetry protection.
+  regime: Three-dimensional crystalline solid at low temperatures; bulk electronic
+    structure probed via photoemission; relevant energy scale is near the Fermi level
+    where conduction and valence bands touch.
+  invariants: Bulk crystal symmetry (space group) protects the Dirac points; the linear
+    dispersion and Dirac point positions are invariant under surface perturbations
+    that destroy surface states; the anisotropic Fermi velocities (V_x, V_y, V_z)
+    are intrinsic bulk properties.
 failed_attempts:
 - approach: Graphene as a 2D Dirac material
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Graphene hosts 2D Dirac fermions confined to a single carbon sheet, which cannot answer
-    the question of whether 3D Dirac fermions with linear dispersion along all three momentum directions
-    exist in a bulk material.
+  why_it_failed: Graphene hosts 2D Dirac fermions confined to a single carbon sheet,
+    which cannot answer the question of whether 3D Dirac fermions with linear dispersion
+    along all three momentum directions exist in a bulk material.
   span: s:004
 - approach: Topological insulators with gapless surface Dirac states
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Topological insulators have a bulk energy gap with Dirac physics living only on the surface,
-    so the observed Dirac cones are surface states rather than bulk states, making it impossible to identify
-    or confirm genuine 3D bulk Dirac fermions.
+  why_it_failed: Topological insulators have a bulk energy gap with Dirac physics
+    living only on the surface, so the observed Dirac cones are surface states rather
+    than bulk states, making it impossible to identify or confirm genuine 3D bulk
+    Dirac fermions.
   span: s:004
-- approach: Accidental realization at quantum critical points of topological phase transitions
+- approach: Accidental realization at quantum critical points of topological phase
+    transitions
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: A 3D TDS could theoretically be reached by tuning a system through a topological phase
-    transition to a quantum critical point, but such accidental realizations are inherently unstable,
-    difficult to control, and do not represent a robust material phase.
+  why_it_failed: A 3D TDS could theoretically be reached by tuning a system through
+    a topological phase transition to a quantum critical point, but such accidental
+    realizations are inherently unstable, difficult to control, and do not represent
+    a robust material phase.
   span: s:005
 operator_interface:
   requires:
-  - A crystalline solid whose bulk band structure is predicted (ab initio) to host protected band-crossing
-    points in 3D momentum space
-  - A tunable external probe (photon energy or equivalent) that continuously selects different momentum-space
-    slices
-  - A controllable surface-modification agent (adsorbate, dopant) that can selectively alter surface states
-    without perturbing bulk symmetry
+  - A crystalline solid whose bulk band structure is predicted (ab initio) to host
+    protected band-crossing points in 3D momentum space
+  - A tunable external probe (photon energy or equivalent) that continuously selects
+    different momentum-space slices
+  - A controllable surface-modification agent (adsorbate, dopant) that can selectively
+    alter surface states without perturbing bulk symmetry
   produces:
-  - Verified 3D linear dispersion along all momentum axes, confirming bulk-protected band-crossing topology
-  - Discrimination between surface-origin and bulk-origin spectral features via differential surface perturbation
-  - Quantitative anisotropy parameters (direction-dependent velocity ratios) of the protected dispersion
+  - Verified 3D linear dispersion along all momentum axes, confirming bulk-protected
+    band-crossing topology
+  - Discrimination between surface-origin and bulk-origin spectral features via differential
+    surface perturbation
+  - Quantitative anisotropy parameters (direction-dependent velocity ratios) of the
+    protected dispersion
   conflicts_with:
-  - Systems where protecting crystal symmetry is spontaneously broken (strain, magnetic order), causing
-    band-crossing points to gap out
-  - Materials where surface states are energetically degenerate with bulk states and cannot be selectively
-    removed by surface doping
-  - Regimes where large anisotropy in one momentum direction makes the dispersion effectively quasi-1D
-    or quasi-2D, invalidating the full-3D Dirac interpretation
+  - Systems where protecting crystal symmetry is spontaneously broken (strain, magnetic
+    order), causing band-crossing points to gap out
+  - Materials where surface states are energetically degenerate with bulk states and
+    cannot be selectively removed by surface doping
+  - Regimes where large anisotropy in one momentum direction makes the dispersion
+    effectively quasi-1D or quasi-2D, invalidating the full-3D Dirac interpretation
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: differential_probe_bulk_surface_separation
-  abstract_form: 'Apply a continuously tunable external probe to reconstruct a full multi-dimensional
-    spectral map, then selectively perturb a boundary subsystem to verify that observed spectral features
-    are protected by bulk symmetry rather than surface artifacts.
+  abstract_form: 'Apply a continuously tunable external probe to reconstruct a full
+    multi-dimensional spectral map, then selectively perturb a boundary subsystem
+    to verify that observed spectral features are protected by bulk symmetry rather
+    than surface artifacts.
 
     '
-  before_state: 'A candidate system predicted to host protected spectral degeneracies in a multi-dimensional
-    parameter space, but where observed spectral features could originate from either bulk topology or
-    boundary/surface effects, and where prior measurements cover only partial parameter-space slices.
+  before_state: 'A candidate system predicted to host protected spectral degeneracies
+    in a multi-dimensional parameter space, but where observed spectral features could
+    originate from either bulk topology or boundary/surface effects, and where prior
+    measurements cover only partial parameter-space slices.
 
     '
-  obstacle: 'Boundary/surface degrees of freedom produce spectral features that are energetically and
-    geometrically degenerate with bulk features, making it impossible to determine whether observed degeneracies
-    are genuinely bulk-protected or are surface artifacts; additionally, fixed-probe measurements access
-    only limited parameter-space slices, leaving higher-dimensional dispersion unverified.
+  obstacle: 'Boundary/surface degrees of freedom produce spectral features that are
+    energetically and geometrically degenerate with bulk features, making it impossible
+    to determine whether observed degeneracies are genuinely bulk-protected or are
+    surface artifacts; additionally, fixed-probe measurements access only limited
+    parameter-space slices, leaving higher-dimensional dispersion unverified.
 
     '
-  transformation: '(1) Sweep a continuously tunable external probe parameter to assemble a complete multi-dimensional
-    spectral map, resolving dispersion along all parameter axes. (2) Deliberately modify the boundary
-    subsystem (e.g., surface doping) to selectively destroy boundary-origin spectral features while preserving
-    bulk symmetry, then re-measure to confirm which features survive.
+  transformation: '(1) Sweep a continuously tunable external probe parameter to assemble
+    a complete multi-dimensional spectral map, resolving dispersion along all parameter
+    axes. (2) Deliberately modify the boundary subsystem (e.g., surface doping) to
+    selectively destroy boundary-origin spectral features while preserving bulk symmetry,
+    then re-measure to confirm which features survive.
 
     '
-  invariant_exploited: 'Bulk crystal symmetry that protects band-crossing degeneracies is insensitive
-    to surface perturbations; therefore, features that persist after boundary modification are guaranteed
-    to be bulk-protected, while features that vanish are surface artifacts.
+  invariant_exploited: 'Bulk crystal symmetry that protects band-crossing degeneracies
+    is insensitive to surface perturbations; therefore, features that persist after
+    boundary modification are guaranteed to be bulk-protected, while features that
+    vanish are surface artifacts.
 
     '
-  cost_paid: 'Requires ab initio prediction to identify candidate parameter-space locations of degeneracies;
-    requires tunable-probe infrastructure to access full parameter space; surface modification may introduce
-    additional spectral complexity; large anisotropy in one direction may complicate transport or interpretation.
+  cost_paid: 'Requires ab initio prediction to identify candidate parameter-space
+    locations of degeneracies; requires tunable-probe infrastructure to access full
+    parameter space; surface modification may introduce additional spectral complexity;
+    large anisotropy in one direction may complicate transport or interpretation.
 
     '
   preconditions:
-  - A theoretical prediction (e.g., first-principles calculation) identifying candidate locations of protected
-    spectral degeneracies in the multi-dimensional parameter space
-  - An external probe with a continuously tunable parameter that selects different sub-slices of the full
-    parameter space
-  - A controllable surface/boundary modification agent that can selectively alter boundary states without
-    breaking bulk symmetry
-  - The protecting symmetry must be a bulk crystal symmetry, not an accidental fine-tuned condition
+  - A theoretical prediction (e.g., first-principles calculation) identifying candidate
+    locations of protected spectral degeneracies in the multi-dimensional parameter
+    space
+  - An external probe with a continuously tunable parameter that selects different
+    sub-slices of the full parameter space
+  - A controllable surface/boundary modification agent that can selectively alter
+    boundary states without breaking bulk symmetry
+  - The protecting symmetry must be a bulk crystal symmetry, not an accidental fine-tuned
+    condition
   failure_modes:
-  - If the protecting symmetry is broken by external strain, field, or doping, the degeneracy gaps out
-    and the bulk-protected feature disappears
-  - If surface and bulk states are energetically overlapping and cannot be selectively removed, the differential
-    test is inconclusive
-  - If the probe cannot access sufficient parameter-space coverage (e.g., limited photon-energy range),
-    the full multi-dimensional dispersion remains unverified
-  - If the degeneracy is accidental (at a quantum critical point) rather than symmetry-protected, it is
-    unstable under any perturbation and the bulk-protection conclusion is invalid
+  - If the protecting symmetry is broken by external strain, field, or doping, the
+    degeneracy gaps out and the bulk-protected feature disappears
+  - If surface and bulk states are energetically overlapping and cannot be selectively
+    removed, the differential test is inconclusive
+  - If the probe cannot access sufficient parameter-space coverage (e.g., limited
+    photon-energy range), the full multi-dimensional dispersion remains unverified
+  - If the degeneracy is accidental (at a quantum critical point) rather than symmetry-protected,
+    it is unstable under any perturbation and the bulk-protection conclusion is invalid
 sources:
 - id: ARXIV-1310.0391
   title: Discovery of a Three-Dimensional Topological Dirac Semimetal, Na 3 Bi
@@ -189,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

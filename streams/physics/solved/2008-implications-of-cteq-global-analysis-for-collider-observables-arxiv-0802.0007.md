@@ -12,124 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 69ae8864fa1180fe5b9bb89bf9db03d25df9f011c3b52f1fcc1ac37756f965e2
-one_sentence_insight: A geometric correlation-angle formalism maps how precisely measured standard-candle
-  cross sections constrain uncertainties in other collider observables via Hessian eigenvector gradients.
-the_trick: Project the Hessian tolerance hypersphere onto a two-dimensional plane spanned by the gradient
-  vectors of two observables, yielding a tolerance ellipse whose orientation angle cos φ directly quantifies
-  whether measuring one observable shrinks the PDF uncertainty on the other. When |cos φ| ≈ 1 the observables
-  are tightly linked and ratio uncertainties are suppressed; when cos φ ≈ 0 they are independent.
-counterfactual: Without the correlation-angle projection, each LHC observable's PDF uncertainty would
-  require a full independent global re-fit to propagate, which is infeasible during early LHC runs when
-  luminosity is known only to 10–20%. Inter-observable constraint information would remain inaccessible.
+one_sentence_insight: A geometric correlation-angle formalism maps how precisely measured
+  standard-candle cross sections constrain uncertainties in other collider observables
+  via Hessian eigenvector gradients.
+the_trick: Project the Hessian tolerance hypersphere onto a two-dimensional plane
+  spanned by the gradient vectors of two observables, yielding a tolerance ellipse
+  whose orientation angle cos φ directly quantifies whether measuring one observable
+  shrinks the PDF uncertainty on the other. When |cos φ| ≈ 1 the observables are tightly
+  linked and ratio uncertainties are suppressed; when cos φ ≈ 0 they are independent.
+counterfactual: Without the correlation-angle projection, each LHC observable's PDF
+  uncertainty would require a full independent global re-fit to propagate, which is
+  infeasible during early LHC runs when luminosity is known only to 10–20%. Inter-observable
+  constraint information would remain inaccessible.
 enabling_conditions:
-- Hessian eigenvector PDF sets providing symmetric ± displacements for finite-difference gradient computation
-- Quadratic approximation of χ² within the tolerance hypersphere being valid for the observable pairs
-  considered
-- Availability of precise Tevatron W and Z cross-section data to anchor the standard-candle gradients
-- ACOT/SACOT general-mass scheme correctly incorporating heavy-quark mass effects into PDF evolution
+- Hessian eigenvector PDF sets providing symmetric ± displacements for finite-difference
+  gradient computation
+- Quadratic approximation of χ² within the tolerance hypersphere being valid for the
+  observable pairs considered
+- Availability of precise Tevatron W and Z cross-section data to anchor the standard-candle
+  gradients
+- ACOT/SACOT general-mass scheme correctly incorporating heavy-quark mass effects
+  into PDF evolution
 problem_structure:
-  objects: Parton distribution functions parameterized at an initial scale μ₀, collider cross-section
-    observables X(a⃗) as functions of N PDF parameters, Hessian eigenvector sets (± directions), gradient
-    vectors ∇X and ∇Y in PDF parameter space, and tolerance hyperspheres of radius T.
-  unknown: The inter-observable correlation angle cos φ between any two collider cross sections, and the
-    resulting PDF uncertainty on ratios and derived observables.
-  constraints: PDF parameters must remain within the tolerance hypersphere consistent with global DIS
-    data at ~90% c.l.; the χ² surface is approximated as quadratic; gradients are computed via symmetric
-    finite differences over 2N eigenvector sets.
-  objective: Quantify how much a measurement of one observable reduces PDF uncertainty on another, and
-    identify which observables serve as effective standard candles for constraining others.
-  regime: Early LHC run era with 10–20% luminosity uncertainty; Tevatron precision data available; transition
-    from zero-mass to general-mass factorization schemes.
-  invariants: The tolerance hypersphere radius T and the eigenvector directions are fixed by the global
-    fit; the central cross-section values and their first-order gradients in eigenvector space fully determine
-    the tolerance ellipse geometry.
+  objects: Parton distribution functions parameterized at an initial scale μ₀, collider
+    cross-section observables X(a⃗) as functions of N PDF parameters, Hessian eigenvector
+    sets (± directions), gradient vectors ∇X and ∇Y in PDF parameter space, and tolerance
+    hyperspheres of radius T.
+  unknown: The inter-observable correlation angle cos φ between any two collider cross
+    sections, and the resulting PDF uncertainty on ratios and derived observables.
+  constraints: PDF parameters must remain within the tolerance hypersphere consistent
+    with global DIS data at ~90% c.l.; the χ² surface is approximated as quadratic;
+    gradients are computed via symmetric finite differences over 2N eigenvector sets.
+  objective: Quantify how much a measurement of one observable reduces PDF uncertainty
+    on another, and identify which observables serve as effective standard candles
+    for constraining others.
+  regime: Early LHC run era with 10–20% luminosity uncertainty; Tevatron precision
+    data available; transition from zero-mass to general-mass factorization schemes.
+  invariants: The tolerance hypersphere radius T and the eigenvector directions are
+    fixed by the global fit; the central cross-section values and their first-order
+    gradients in eigenvector space fully determine the tolerance ellipse geometry.
 failed_attempts:
 - approach: Zero-mass variable flavor number scheme (CTEQ6.1, CTEQ6.5)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Neglecting heavy-quark mass effects in partonic cross sections suppressed light-quark
-    PDFs at small x (x ≲ 10⁻³), leading to systematically lower predicted W and Z cross sections that
-    could not be reconciled with Tevatron data without a scheme change.
+  why_it_failed: Neglecting heavy-quark mass effects in partonic cross sections suppressed
+    light-quark PDFs at small x (x ≲ 10⁻³), leading to systematically lower predicted
+    W and Z cross sections that could not be reconciled with Tevatron data without
+    a scheme change.
   span: s:022
 - approach: Strangeness ansatz s(x) ∝ ū(x) + d̄(x)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Imposing a fixed proportionality between the strange sea and light antiquark seas artificially
-    constrained the strangeness sector, an ansatz rendered unnecessary once dimuon DIS data (νA → μ⁺μ⁻X)
-    directly probed the s → c transition and could independently constrain s(x).
+  why_it_failed: Imposing a fixed proportionality between the strange sea and light
+    antiquark seas artificially constrained the strangeness sector, an ansatz rendered
+    unnecessary once dimuon DIS data (νA → μ⁺μ⁻X) directly probed the s → c transition
+    and could independently constrain s(x).
   span: s:025
 - approach: Hessian eigenvector method without inter-observable correlation analysis
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The standard Hessian method yielded per-observable PDF uncertainties but provided no
-    framework to quantify how much measuring one observable would reduce uncertainty in a different observable,
-    leaving inter-observable correlations entirely uncharacterized.
+  why_it_failed: The standard Hessian method yielded per-observable PDF uncertainties
+    but provided no framework to quantify how much measuring one observable would
+    reduce uncertainty in a different observable, leaving inter-observable correlations
+    entirely uncharacterized.
   span: s:006
 operator_interface:
   requires:
-  - A fitted parameter set with a well-defined tolerance hypersphere (Hessian eigenvector basis) in N-dimensional
-    parameter space
-  - Each target observable must be a differentiable function of the parameters, with computable gradients
-    via finite-difference eigenvector displacements
+  - A fitted parameter set with a well-defined tolerance hypersphere (Hessian eigenvector
+    basis) in N-dimensional parameter space
+  - Each target observable must be a differentiable function of the parameters, with
+    computable gradients via finite-difference eigenvector displacements
   produces:
-  - A pairwise correlation angle cos(phi) in [-1, 1] quantifying how tightly measuring observable X constrains
-    uncertainty on observable Y
-  - A tolerance ellipse in the 2D gradient plane giving the full joint uncertainty geometry for any observable
-    pair
+  - A pairwise correlation angle cos(phi) in [-1, 1] quantifying how tightly measuring
+    observable X constrains uncertainty on observable Y
+  - A tolerance ellipse in the 2D gradient plane giving the full joint uncertainty
+    geometry for any observable pair
   - Suppressed uncertainty on ratios f = X/Y when cos(phi) is near ±1
   conflicts_with:
-  - Observables with strongly nonlinear or non-monotonic dependence on eigenvector directions, where the
-    quadratic chi-squared approximation breaks down
-  - Parameter subspaces where the tolerance hypersphere is not well-approximated by a quadratic surface
-    (e.g., strongly asymmetric or multi-modal posteriors)
+  - Observables with strongly nonlinear or non-monotonic dependence on eigenvector
+    directions, where the quadratic chi-squared approximation breaks down
+  - Parameter subspaces where the tolerance hypersphere is not well-approximated by
+    a quadratic surface (e.g., strongly asymmetric or multi-modal posteriors)
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Project a high-dimensional tolerance hypersphere in parameter space onto a 2D plane
-    spanned by two observable gradient vectors, yielding a tolerance ellipse whose orientation angle encodes
-    the degree of uncertainty correlation between the two observables.
+  abstract_form: 'Project a high-dimensional tolerance hypersphere in parameter space
+    onto a 2D plane spanned by two observable gradient vectors, yielding a tolerance
+    ellipse whose orientation angle encodes the degree of uncertainty correlation
+    between the two observables.
 
     '
-  before_state: 'An N-dimensional parameter space with a tolerance hypersphere defined by a Hessian eigenvector
-    basis, and two scalar observables X and Y each depending on all N parameters, with per-observable
-    uncertainties known but inter-observable correlations unknown.
+  before_state: 'An N-dimensional parameter space with a tolerance hypersphere defined
+    by a Hessian eigenvector basis, and two scalar observables X and Y each depending
+    on all N parameters, with per-observable uncertainties known but inter-observable
+    correlations unknown.
 
     '
-  obstacle: 'The full N-dimensional uncertainty ellipsoid cannot be visualized or exploited pairwise;
-    without a low-dimensional projection, quantifying how much a measurement of one observable constrains
-    another requires intractable full re-fits for each observable pair.
+  obstacle: 'The full N-dimensional uncertainty ellipsoid cannot be visualized or
+    exploited pairwise; without a low-dimensional projection, quantifying how much
+    a measurement of one observable constrains another requires intractable full re-fits
+    for each observable pair.
 
     '
-  transformation: 'Compute gradient vectors ∇X and ∇Y in the N-dimensional eigenvector parameter space
-    via finite-difference eigenvector PDFs, then orthogonally project the tolerance hypersphere onto the
-    2D plane spanned by these two gradients, producing a parametric tolerance ellipse with orientation
-    angle cos(phi) = ⟨∇X, ∇Y⟩ / (‖∇X‖ ‖∇Y‖).
+  transformation: 'Compute gradient vectors ∇X and ∇Y in the N-dimensional eigenvector
+    parameter space via finite-difference eigenvector PDFs, then orthogonally project
+    the tolerance hypersphere onto the 2D plane spanned by these two gradients, producing
+    a parametric tolerance ellipse with orientation angle cos(phi) = ⟨∇X, ∇Y⟩ / (‖∇X‖
+    ‖∇Y‖).
 
     '
-  invariant_exploited: 'The quadratic approximation of chi-squared near the best-fit point makes the tolerance
-    surface an ellipsoid; the inner product of gradient vectors in this space is invariant under the eigenvector
-    basis choice and directly determines the ellipse orientation, reducing an N-dimensional correlation
-    structure to a single scalar angle.
+  invariant_exploited: 'The quadratic approximation of chi-squared near the best-fit
+    point makes the tolerance surface an ellipsoid; the inner product of gradient
+    vectors in this space is invariant under the eigenvector basis choice and directly
+    determines the ellipse orientation, reducing an N-dimensional correlation structure
+    to a single scalar angle.
 
     '
-  cost_paid: 'Requires 2N eigenvector PDF evaluations per observable pair (finite-difference gradients);
-    the quadratic approximation introduces error when the true chi-squared surface deviates from ellipsoidal;
-    the projection discards all information about correlations mediated through parameters orthogonal
-    to the two-gradient plane.
+  cost_paid: 'Requires 2N eigenvector PDF evaluations per observable pair (finite-difference
+    gradients); the quadratic approximation introduces error when the true chi-squared
+    surface deviates from ellipsoidal; the projection discards all information about
+    correlations mediated through parameters orthogonal to the two-gradient plane.
 
     '
   preconditions:
-  - A well-converged global fit yielding a positive-definite Hessian with a complete set of eigenvectors
-    spanning the relevant parameter subspace
-  - Each observable must be approximately linear (or at least monotonic) in the eigenvector directions
-    within the tolerance hypersphere radius
-  - The chi-squared tolerance surface must be well-approximated by a quadratic (ellipsoidal) form
+  - A well-converged global fit yielding a positive-definite Hessian with a complete
+    set of eigenvectors spanning the relevant parameter subspace
+  - Each observable must be approximately linear (or at least monotonic) in the eigenvector
+    directions within the tolerance hypersphere radius
+  - The chi-squared tolerance surface must be well-approximated by a quadratic (ellipsoidal)
+    form
   failure_modes:
-  - Non-monotonic or strongly nonlinear observable dependence on eigenvector directions causes the finite-difference
-    gradient to misrepresent the true local sensitivity, corrupting cos(phi)
-  - When the tolerance hypersphere is not ellipsoidal (e.g., due to strongly non-Gaussian likelihoods),
-    the projected ellipse is only an approximation and may underestimate or overestimate correlations
-  - If two observables have nearly parallel or nearly orthogonal gradients, the projection becomes numerically
-    ill-conditioned or the correlation angle becomes uninformative, respectively
+  - Non-monotonic or strongly nonlinear observable dependence on eigenvector directions
+    causes the finite-difference gradient to misrepresent the true local sensitivity,
+    corrupting cos(phi)
+  - When the tolerance hypersphere is not ellipsoidal (e.g., due to strongly non-Gaussian
+    likelihoods), the projected ellipse is only an approximation and may underestimate
+    or overestimate correlations
+  - If two observables have nearly parallel or nearly orthogonal gradients, the projection
+    becomes numerically ill-conditioned or the correlation angle becomes uninformative,
+    respectively
 sources:
 - id: ARXIV-0802.0007
   title: Implications of CTEQ global analysis for collider observables
@@ -173,6 +193,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

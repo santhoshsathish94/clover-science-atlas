@@ -12,70 +12,79 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 37144a0cc48deaab8a368e46619474f8e724b94d27c7d5a3f5fb3279614f33be
-one_sentence_insight: A directed network of integrators reaches average-consensus under the linear protocol
-  if and only if the digraph is balanced, with convergence speed set by the mirror graph's Fiedler eigenvalue.
-the_trick: Introduce the mirror graph operation, which rescales a directed adjacency matrix by the left
-  eigenvector of the Laplacian to produce an undirected, balanced graph whose Laplacian has real non-negative
-  eigenvalues and a well-defined Fiedler eigenvalue. Then express the disagreement dynamics in terms of
-  the disagreement vector δ = x − w·1, which evolves under the mirror Laplacian, allowing a standard quadratic
-  Lyapunov function to certify exponential decay at a rate governed by λ₂ of the mirror graph.
-counterfactual: Without the mirror graph construction, the directed Laplacian has complex eigenvalues
-  and an indefinite quadratic form, so no standard Lyapunov argument applies and convergence speed cannot
-  be bounded spectrally. Without the balanced-graph condition, a strongly connected digraph still reaches
-  consensus but to a weighted average determined by the left eigenvector, so average-consensus silently
-  fails.
+one_sentence_insight: A directed network of integrators reaches average-consensus
+  under the linear protocol if and only if the digraph is balanced, with convergence
+  speed set by the mirror graph's Fiedler eigenvalue.
+the_trick: Introduce the mirror graph operation, which rescales a directed adjacency
+  matrix by the left eigenvector of the Laplacian to produce an undirected, balanced
+  graph whose Laplacian has real non-negative eigenvalues and a well-defined Fiedler
+  eigenvalue. Then express the disagreement dynamics in terms of the disagreement
+  vector δ = x − w·1, which evolves under the mirror Laplacian, allowing a standard
+  quadratic Lyapunov function to certify exponential decay at a rate governed by λ₂
+  of the mirror graph.
+counterfactual: Without the mirror graph construction, the directed Laplacian has
+  complex eigenvalues and an indefinite quadratic form, so no standard Lyapunov argument
+  applies and convergence speed cannot be bounded spectrally. Without the balanced-graph
+  condition, a strongly connected digraph still reaches consensus but to a weighted
+  average determined by the left eigenvector, so average-consensus silently fails.
 enabling_conditions:
-- The digraph must be strongly connected so that the Laplacian has a simple zero eigenvalue and all other
-  eigenvalues have positive real part.
-- The digraph must be balanced (equal in-degree and out-degree at every node) for the consensus value
-  to equal the arithmetic mean of initial conditions.
-- For switching topologies, all admissible topologies must share the same left eigenvector (i.e., all
-  balanced with the same weight distribution).
-- For time-delayed networks, the delay must remain below a bound inversely proportional to the largest
-  eigenvalue of the Laplacian.
+- The digraph must be strongly connected so that the Laplacian has a simple zero eigenvalue
+  and all other eigenvalues have positive real part.
+- The digraph must be balanced (equal in-degree and out-degree at every node) for
+  the consensus value to equal the arithmetic mean of initial conditions.
+- For switching topologies, all admissible topologies must share the same left eigenvector
+  (i.e., all balanced with the same weight distribution).
+- For time-delayed networks, the delay must remain below a bound inversely proportional
+  to the largest eigenvalue of the Laplacian.
 problem_structure:
-  objects: A directed graph (digraph) whose nodes are dynamic integrator agents exchanging scalar states
-    over weighted edges; the graph Laplacian L = D − A, its right eigenvector (all-ones), its left eigenvector
-    w, and the mirror graph constructed by rescaling adjacency weights by w.
-  unknown: Whether the distributed protocol drives all agent states to a common value, and whether that
-    value equals the arithmetic average of initial conditions; additionally, the exponential convergence
-    rate as a function of the mirror graph spectrum.
-  constraints: Information flows only along directed edges (one-way communication); the graph may switch
-    among a finite set of topologies; communication may suffer bounded time-delays; each agent uses only
-    local neighbor information.
-  objective: Prove necessary and sufficient conditions for average-consensus (balanced digraph), establish
-    exponential convergence rate via the Fiedler eigenvalue of the mirror Laplacian, and characterize
-    the maximum tolerable time-delay.
-  regime: Continuous-time linear consensus over finite directed graphs with fixed or switching topology
-    and bounded communication delays; no asymptotic or large-sample regime—the problem is exact for any
-    finite n.
-  invariants: The weighted sum wᵀx(t) is conserved under the linear protocol for any strongly connected
-    digraph; when the graph is balanced, the arithmetic mean (1/n)Σxᵢ(t) is conserved; the disagreement
-    vector δ = x − w·1 satisfies δᵀδ that is non-increasing under the mirror Laplacian dynamics.
+  objects: A directed graph (digraph) whose nodes are dynamic integrator agents exchanging
+    scalar states over weighted edges; the graph Laplacian L = D − A, its right eigenvector
+    (all-ones), its left eigenvector w, and the mirror graph constructed by rescaling
+    adjacency weights by w.
+  unknown: Whether the distributed protocol drives all agent states to a common value,
+    and whether that value equals the arithmetic average of initial conditions; additionally,
+    the exponential convergence rate as a function of the mirror graph spectrum.
+  constraints: Information flows only along directed edges (one-way communication);
+    the graph may switch among a finite set of topologies; communication may suffer
+    bounded time-delays; each agent uses only local neighbor information.
+  objective: Prove necessary and sufficient conditions for average-consensus (balanced
+    digraph), establish exponential convergence rate via the Fiedler eigenvalue of
+    the mirror Laplacian, and characterize the maximum tolerable time-delay.
+  regime: Continuous-time linear consensus over finite directed graphs with fixed
+    or switching topology and bounded communication delays; no asymptotic or large-sample
+    regime—the problem is exact for any finite n.
+  invariants: The weighted sum wᵀx(t) is conserved under the linear protocol for any
+    strongly connected digraph; when the graph is balanced, the arithmetic mean (1/n)Σxᵢ(t)
+    is conserved; the disagreement vector δ = x − w·1 satisfies δᵀδ that is non-increasing
+    under the mirror Laplacian dynamics.
 failed_attempts:
-- approach: Standard Lyapunov analysis using the undirected graph Laplacian's positive semidefiniteness
-    and real eigenvalues applied directly to directed graphs.
+- approach: Standard Lyapunov analysis using the undirected graph Laplacian's positive
+    semidefiniteness and real eigenvalues applied directly to directed graphs.
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: For a digraph the Laplacian L can have complex eigenvalues and its quadratic form xᵀLx
-    is sign-indefinite, so the standard Lyapunov function V = xᵀLx is not a valid descent function and
-    the usual spectral convergence argument breaks down completely.
+  why_it_failed: For a digraph the Laplacian L can have complex eigenvalues and its
+    quadratic form xᵀLx is sign-indefinite, so the standard Lyapunov function V =
+    xᵀLx is not a valid descent function and the usual spectral convergence argument
+    breaks down completely.
   span: s:024
-- approach: Relying on strong connectivity alone to guarantee average-consensus in directed networks.
+- approach: Relying on strong connectivity alone to guarantee average-consensus in
+    directed networks.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A strongly connected but unbalanced digraph does reach consensus, but the decision value
-    is a weighted average determined by the left eigenvector of L rather than the arithmetic mean; a concrete
-    three-node counterexample shows the consensus value differs from the average, proving strong connectivity
-    is insufficient for average-consensus.
+  why_it_failed: A strongly connected but unbalanced digraph does reach consensus,
+    but the decision value is a weighted average determined by the left eigenvector
+    of L rather than the arithmetic mean; a concrete three-node counterexample shows
+    the consensus value differs from the average, proving strong connectivity is insufficient
+    for average-consensus.
   span: s:032
-- approach: Applying the Fiedler eigenvalue (algebraic connectivity) as a convergence-speed metric for
-    directed graphs.
+- approach: Applying the Fiedler eigenvalue (algebraic connectivity) as a convergence-speed
+    metric for directed graphs.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The notion of algebraic connectivity was defined only for undirected graphs where the
-    Laplacian is positive semidefinite with real eigenvalues; for directed graphs no analogous spectral
-    quantity existed, leaving no handle on convergence speed.
+  why_it_failed: The notion of algebraic connectivity was defined only for undirected
+    graphs where the Laplacian is positive semidefinite with real eigenvalues; for
+    directed graphs no analogous spectral quantity existed, leaving no handle on convergence
+    speed.
   span: s:027
 operator_interface:
   requires:
@@ -84,67 +93,76 @@ operator_interface:
   - Local neighbor-to-neighbor exchange of scalar or vector states (no global broadcast)
   produces:
   - Asymptotic agreement of all node states to a single consensus value
-  - A provable convergence rate governed by the Fiedler eigenvalue of the mirror-graph Laplacian
-  - Average-consensus guarantee when the digraph is balanced (in-degree equals out-degree at every node)
+  - A provable convergence rate governed by the Fiedler eigenvalue of the mirror-graph
+    Laplacian
+  - Average-consensus guarantee when the digraph is balanced (in-degree equals out-degree
+    at every node)
   conflicts_with:
-  - Unbalanced digraphs where the left eigenvector is non-uniform (average-consensus silently fails)
+  - Unbalanced digraphs where the left eigenvector is non-uniform (average-consensus
+    silently fails)
   - Disconnected digraphs where consensus is unreachable across components
   - Switching topologies whose members do not share the same left eigenvector
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A directed-graph Laplacian is symmetrized via a mirror-graph construction weighted by
-    the left eigenvector of the original Laplacian, transforming a system with complex-spectrum dynamics
-    into one governed by a real-symmetric positive-semidefinite operator whose spectral gap controls exponential
-    decay of the disagreement vector.
+  abstract_form: 'A directed-graph Laplacian is symmetrized via a mirror-graph construction
+    weighted by the left eigenvector of the original Laplacian, transforming a system
+    with complex-spectrum dynamics into one governed by a real-symmetric positive-semidefinite
+    operator whose spectral gap controls exponential decay of the disagreement vector.
 
     '
-  before_state: 'A network of integrators coupled through a directed graph whose Laplacian L has complex
-    eigenvalues, sign-indefinite quadratic form, and no well-defined algebraic connectivity; the consensus
-    value is a weighted average determined by the left eigenvector w of L, not necessarily the arithmetic
-    mean.
+  before_state: 'A network of integrators coupled through a directed graph whose Laplacian
+    L has complex eigenvalues, sign-indefinite quadratic form, and no well-defined
+    algebraic connectivity; the consensus value is a weighted average determined by
+    the left eigenvector w of L, not necessarily the arithmetic mean.
 
     '
-  obstacle: 'The Laplacian of a directed graph lacks the spectral guarantees (real non-negative eigenvalues,
-    orthogonal eigenspaces, positive semidefiniteness) that hold for undirected graphs, so standard Lyapunov
-    and eigenvalue-based convergence arguments break down; moreover, strong connectivity alone does not
-    guarantee that the consensus value equals the average of initial conditions.
+  obstacle: 'The Laplacian of a directed graph lacks the spectral guarantees (real
+    non-negative eigenvalues, orthogonal eigenspaces, positive semidefiniteness) that
+    hold for undirected graphs, so standard Lyapunov and eigenvalue-based convergence
+    arguments break down; moreover, strong connectivity alone does not guarantee that
+    the consensus value equals the average of initial conditions.
 
     '
-  transformation: '(1) Extract the positive left eigenvector w of L for eigenvalue zero. (2) Construct
-    the mirror adjacency â_ij = a_ij / w_i, yielding a mirror graph that is always undirected and balanced.
-    (3) Define the disagreement vector δ = x − w(1ᵀx) and show it evolves as δ̇ = −L̂δ where L̂ is the
-    Laplacian of the mirror graph. (4) Since L̂ is a valid undirected-graph Laplacian, its eigenvalues
+  transformation: '(1) Extract the positive left eigenvector w of L for eigenvalue
+    zero. (2) Construct the mirror adjacency â_ij = a_ij / w_i, yielding a mirror
+    graph that is always undirected and balanced. (3) Define the disagreement vector
+    δ = x − w(1ᵀx) and show it evolves as δ̇ = −L̂δ where L̂ is the Laplacian of the
+    mirror graph. (4) Since L̂ is a valid undirected-graph Laplacian, its eigenvalues
     are real and non-negative, and ‖δ‖ decays at rate λ₂(L̂).
 
     '
-  invariant_exploited: 'The left eigenvector w of L for eigenvalue zero is strictly positive (by strong
-    connectivity and Perron-Frobenius), enabling the rescaling â_ij = a_ij / w_i to produce a symmetric
-    adjacency matrix; the resulting mirror graph is always balanced, so its Laplacian is positive semidefinite
-    with real spectrum—a property absent in the original directed Laplacian.
+  invariant_exploited: 'The left eigenvector w of L for eigenvalue zero is strictly
+    positive (by strong connectivity and Perron-Frobenius), enabling the rescaling
+    â_ij = a_ij / w_i to produce a symmetric adjacency matrix; the resulting mirror
+    graph is always balanced, so its Laplacian is positive semidefinite with real
+    spectrum—a property absent in the original directed Laplacian.
 
     '
-  cost_paid: 'Requires global knowledge of the left eigenvector w (or at least the ability to compute
-    it from local degree information in balanced graphs); for time-delayed networks, the maximum tolerable
-    delay is inversely proportional to the largest eigenvalue of L, creating a convergence-speed vs. delay-robustness
-    tradeoff; for switching topologies, all topologies must share the same left eigenvector.
+  cost_paid: 'Requires global knowledge of the left eigenvector w (or at least the
+    ability to compute it from local degree information in balanced graphs); for time-delayed
+    networks, the maximum tolerable delay is inversely proportional to the largest
+    eigenvalue of L, creating a convergence-speed vs. delay-robustness tradeoff; for
+    switching topologies, all topologies must share the same left eigenvector.
 
     '
   preconditions:
-  - The directed graph must be strongly connected (ensures simple zero eigenvalue and positive left eigenvector)
-  - For average-consensus specifically, the digraph must be balanced (in-degree equals out-degree at every
-    node)
-  - For switching topologies, all admissible topologies must be balanced with the same left eigenvector
+  - The directed graph must be strongly connected (ensures simple zero eigenvalue
+    and positive left eigenvector)
+  - For average-consensus specifically, the digraph must be balanced (in-degree equals
+    out-degree at every node)
+  - For switching topologies, all admissible topologies must be balanced with the
+    same left eigenvector
   failure_modes:
-  - If the digraph is not strongly connected, consensus is not guaranteed globally; only within strongly
-    connected components
-  - If the digraph is unbalanced, the consensus value is a weighted average (not the arithmetic mean),
-    so average-consensus silently fails
-  - If switching topologies do not share the same left eigenvector, the invariant quantity is lost between
-    switches and convergence to a single value is not guaranteed
-  - For time-delayed communication, excessive delay relative to the spectral gap destabilizes the consensus
-    dynamics
+  - If the digraph is not strongly connected, consensus is not guaranteed globally;
+    only within strongly connected components
+  - If the digraph is unbalanced, the consensus value is a weighted average (not the
+    arithmetic mean), so average-consensus silently fails
+  - If switching topologies do not share the same left eigenvector, the invariant
+    quantity is lost between switches and convergence to a single value is not guaranteed
+  - For time-delayed communication, excessive delay relative to the spectral gap destabilizes
+    the consensus dynamics
 sources:
 - id: W2107396783
   title: Consensus Problems in Networks of Agents With Switching Topology and Time-Delays
@@ -191,6 +209,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

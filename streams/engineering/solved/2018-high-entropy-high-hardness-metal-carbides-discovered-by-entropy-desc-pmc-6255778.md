@@ -12,131 +12,148 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 0f2f0d2a2ea24f98c5b77c4d4b7c9323814a32f0860a19366ec92b4603223f6b
-one_sentence_insight: The inverse standard deviation of zero-temperature DFT formation enthalpies across
-  random supercell configurations predicts which five-metal carbide compositions form single-phase high-entropy
-  solids.
-the_trick: Instead of computing full finite-temperature free energies, the authors generate 49 random
-  10-atom-cell configurations per composition, compute only their zero-temperature DFT formation enthalpies,
-  and take the standard deviation σ of that energy spectrum. The descriptor EFA = 1/σ captures configurational
-  entropy propensity because a narrow energy spread means many metastable configurations are thermally
-  accessible, promoting single-phase disorder at synthesis temperature.
-counterfactual: Without EFA, screening 56 five-metal carbide compositions would require prohibitively
-  expensive Monte Carlo or nested-sampling entropy calculations, or depend on CALPHAD databases that lack
-  experimental thermodynamic data for these novel systems.
+one_sentence_insight: The inverse standard deviation of zero-temperature DFT formation
+  enthalpies across random supercell configurations predicts which five-metal carbide
+  compositions form single-phase high-entropy solids.
+the_trick: Instead of computing full finite-temperature free energies, the authors
+  generate 49 random 10-atom-cell configurations per composition, compute only their
+  zero-temperature DFT formation enthalpies, and take the standard deviation σ of
+  that energy spectrum. The descriptor EFA = 1/σ captures configurational entropy
+  propensity because a narrow energy spread means many metastable configurations are
+  thermally accessible, promoting single-phase disorder at synthesis temperature.
+counterfactual: Without EFA, screening 56 five-metal carbide compositions would require
+  prohibitively expensive Monte Carlo or nested-sampling entropy calculations, or
+  depend on CALPHAD databases that lack experimental thermodynamic data for these
+  novel systems.
 enabling_conditions:
 - Rock-salt parent lattice (Fm-3m,
-- AFLOW-POCC Hermite normal form superlattice generation enables systematic enumeration of distinct 10-atom-cell
-  configurations
-- VASP DFT with PBE-GGA and dense k-point meshes yields reliable zero-temperature formation enthalpies
-  at tractable cost
-- Eight candidate refractory metals (Hf, Nb, Mo, Ta, Ti, V, W, Zr) span a chemically coherent set with
-  compatible atomic radii and electronic structure
-- Ball milling and spark plasma sintering at 2200 °C provide a uniform experimental protocol enabling
-  fair XRD comparison across compositions
+- AFLOW-POCC Hermite normal form superlattice generation enables systematic enumeration
+  of distinct 10-atom-cell configurations
+- VASP DFT with PBE-GGA and dense k-point meshes yields reliable zero-temperature
+  formation enthalpies at tractable cost
+- Eight candidate refractory metals (Hf, Nb, Mo, Ta, Ti, V, W, Zr) span a chemically
+  coherent set with compatible atomic radii and electronic structure
+- Ball milling and spark plasma sintering at 2200 °C provide a uniform experimental
+  protocol enabling fair XRD comparison across compositions
 problem_structure:
-  objects: Five-metal carbide compositions drawn from eight candidate transition metals on a rock-salt
-    lattice, each represented by an ensemble of 49 random 10-atom-cell supercell configurations with associated
-    zero-temperature DFT formation enthalpies.
-  unknown: A scalar ranking (EFA = 1/σ) for each of 56 five-metal compositions that predicts whether the
-    composition will form a homogeneous single-phase high-entropy carbide at synthesis temperature.
-  constraints: 'Each configuration must be a distinct symmetry-inequivalent arrangement of five cations
-    on the rock-salt cation sublattice with carbon at full occupancy; formation enthalpies are zero-temperature
-    values; the parent lattice is fixed as rock-salt (Fm-3m, #225).'
-  objective: Maximize predictive accuracy of single-phase formation by finding a cheap, computable descriptor
-    that correlates with experimental phase homogeneity (measured via lattice distortion ε from Williamson–Hall
-    XRD analysis).
-  regime: Finite-temperature configurational disorder in equimolar or near-equimolar five-component refractory
-    metal carbides at synthesis temperatures near 2200 °C, screened computationally at T = 0 K.
-  invariants: 'The rock-salt parent lattice symmetry (Fm-3m, #225) and the number of configurations per
-    composition (49) are held fixed; the DFT functional (PBE-GGA) and computational parameters are uniform
-    across all compositions, ensuring EFA values are directly comparable.'
+  objects: Five-metal carbide compositions drawn from eight candidate transition metals
+    on a rock-salt lattice, each represented by an ensemble of 49 random 10-atom-cell
+    supercell configurations with associated zero-temperature DFT formation enthalpies.
+  unknown: A scalar ranking (EFA = 1/σ) for each of 56 five-metal compositions that
+    predicts whether the composition will form a homogeneous single-phase high-entropy
+    carbide at synthesis temperature.
+  constraints: 'Each configuration must be a distinct symmetry-inequivalent arrangement
+    of five cations on the rock-salt cation sublattice with carbon at full occupancy;
+    formation enthalpies are zero-temperature values; the parent lattice is fixed
+    as rock-salt (Fm-3m, #225).'
+  objective: Maximize predictive accuracy of single-phase formation by finding a cheap,
+    computable descriptor that correlates with experimental phase homogeneity (measured
+    via lattice distortion ε from Williamson–Hall XRD analysis).
+  regime: Finite-temperature configurational disorder in equimolar or near-equimolar
+    five-component refractory metal carbides at synthesis temperatures near 2200 °C,
+    screened computationally at T = 0 K.
+  invariants: 'The rock-salt parent lattice symmetry (Fm-3m, #225) and the number
+    of configurations per composition (49) are held fixed; the DFT functional (PBE-GGA)
+    and computational parameters are uniform across all compositions, ensuring EFA
+    values are directly comparable.'
 failed_attempts:
-- approach: Monte Carlo with Wang-Landau sampling or nested sampling for full free-energy computation
+- approach: Monte Carlo with Wang-Landau sampling or nested sampling for full free-energy
+    computation
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Configurational entropy requires sampling the full density of states above the ground
-    state, which scales exponentially with system size and composition complexity, making it computationally
-    infeasible for screening 56 distinct five-metal compositions.
+  why_it_failed: Configurational entropy requires sampling the full density of states
+    above the ground state, which scales exponentially with system size and composition
+    complexity, making it computationally infeasible for screening 56 distinct five-metal
+    compositions.
   span: s:005
 - approach: CALPHAD thermodynamic modeling
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: CALPHAD depends critically on the availability of sufficient experimental thermodynamic
-    data, which does not exist for novel high-entropy carbide compositions that have never been synthesized
-    or characterized.
+  why_it_failed: CALPHAD depends critically on the availability of sufficient experimental
+    thermodynamic data, which does not exist for novel high-entropy carbide compositions
+    that have never been synthesized or characterized.
   span: s:005
 operator_interface:
   requires:
-  - A discrete set of candidate configurations sampled from a known parent lattice with known site-occupancy
-    probabilities
-  - A scalar energy functional (formation enthalpy or equivalent) computable per configuration at zero
-    temperature
-  - A combinatorial candidate space large enough that exhaustive entropy evaluation is infeasible
+  - A discrete set of candidate configurations sampled from a known parent lattice
+    with known site-occupancy probabilities
+  - A scalar energy functional (formation enthalpy or equivalent) computable per configuration
+    at zero temperature
+  - A combinatorial candidate space large enough that exhaustive entropy evaluation
+    is infeasible
   produces:
-  - A scalar ranking descriptor (inverse spectral width) that orders candidates by propensity to form
-    homogeneous single-phase disordered structures at finite temperature
-  - A cheap surrogate for full free-energy or density-of-states computation, requiring only zero-temperature
-    energies
+  - A scalar ranking descriptor (inverse spectral width) that orders candidates by
+    propensity to form homogeneous single-phase disordered structures at finite temperature
+  - A cheap surrogate for full free-energy or density-of-states computation, requiring
+    only zero-temperature energies
   conflicts_with:
-  - Systems where the parent lattice assumption is invalid or where sublattice disorder on non-primary
-    sites dominates phase stability
-  - Systems where the energy landscape is multi-modal with distinct basins not captured by a single parent
-    lattice sampling
-  - Compositions where configurational entropy is not the dominant stabilizing mechanism (e.g., electronic
-    or magnetic ordering drives phase selection)
+  - Systems where the parent lattice assumption is invalid or where sublattice disorder
+    on non-primary sites dominates phase stability
+  - Systems where the energy landscape is multi-modal with distinct basins not captured
+    by a single parent lattice sampling
+  - Compositions where configurational entropy is not the dominant stabilizing mechanism
+    (e.g., electronic or magnetic ordering drives phase selection)
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Sample N random configurations from a combinatorial candidate space, compute a scalar
-    energy for each, and use the inverse of the energy distribution''s standard deviation as a cheap surrogate
-    for the propensity of the system to remain disordered at finite temperature.
+  abstract_form: 'Sample N random configurations from a combinatorial candidate space,
+    compute a scalar energy for each, and use the inverse of the energy distribution''s
+    standard deviation as a cheap surrogate for the propensity of the system to remain
+    disordered at finite temperature.
 
     '
-  before_state: 'A large combinatorial space of M candidate compositions, each admitting exponentially
-    many microstates on a known parent lattice, with no tractable method to compute finite-temperature
-    free energies or configurational entropies.
+  before_state: 'A large combinatorial space of M candidate compositions, each admitting
+    exponentially many microstates on a known parent lattice, with no tractable method
+    to compute finite-temperature free energies or configurational entropies.
 
     '
-  obstacle: 'Exact configurational entropy requires sampling the full density of states above the ground
-    state, which scales exponentially with system size and composition complexity; experimental thermodynamic
-    databases are absent for novel compositions, blocking CALPHAD-style approaches.
+  obstacle: 'Exact configurational entropy requires sampling the full density of states
+    above the ground state, which scales exponentially with system size and composition
+    complexity; experimental thermodynamic databases are absent for novel compositions,
+    blocking CALPHAD-style approaches.
 
     '
-  transformation: 'For each candidate composition, generate N random configurations on the parent lattice,
-    compute zero-temperature formation energies {H_i}, calculate σ = std({H_i}), and rank by EFA = 1/σ.
-    Narrow spectral width (high EFA) implies low energy cost to access metastable configurations, promoting
-    configurational randomness at synthesis temperature.
+  transformation: 'For each candidate composition, generate N random configurations
+    on the parent lattice, compute zero-temperature formation energies {H_i}, calculate
+    σ = std({H_i}), and rank by EFA = 1/σ. Narrow spectral width (high EFA) implies
+    low energy cost to access metastable configurations, promoting configurational
+    randomness at synthesis temperature.
 
     '
-  invariant_exploited: 'The width of the zero-temperature energy spectrum of random configurations serves
-    as a proxy for the density of accessible states near the ground state; a narrow spectrum implies a
-    high density of low-energy metastable states, which at finite temperature maps to entropic stabilization
-    of disorder—a concentration-of-measure argument linking spectral dispersion to configurational accessibility.
+  invariant_exploited: 'The width of the zero-temperature energy spectrum of random
+    configurations serves as a proxy for the density of accessible states near the
+    ground state; a narrow spectrum implies a high density of low-energy metastable
+    states, which at finite temperature maps to entropic stabilization of disorder—a
+    concentration-of-measure argument linking spectral dispersion to configurational
+    accessibility.
 
     '
-  cost_paid: 'N DFT single-point calculations per candidate composition (N = 49 in the source), plus combinatorial
-    enumeration of random supercell configurations; the descriptor is a zero-temperature proxy and does
-    not capture vibrational, electronic, or finite-temperature entropic contributions beyond the spectral-width
-    heuristic.
+  cost_paid: 'N DFT single-point calculations per candidate composition (N = 49 in
+    the source), plus combinatorial enumeration of random supercell configurations;
+    the descriptor is a zero-temperature proxy and does not capture vibrational, electronic,
+    or finite-temperature entropic contributions beyond the spectral-width heuristic.
 
     '
   preconditions:
-  - A single parent lattice structure with known site symmetries and occupancy constraints must be identifiable
-    for all candidate compositions
-  - The scalar energy functional must be computable at zero temperature with controlled numerical error
-    (e.g., DFT with consistent settings)
-  - The number of sampled configurations N must be large enough for the standard deviation to converge
-    as a stable statistic
-  - Configurational entropy must be the dominant or a significant stabilizing mechanism for single-phase
-    formation
+  - A single parent lattice structure with known site symmetries and occupancy constraints
+    must be identifiable for all candidate compositions
+  - The scalar energy functional must be computable at zero temperature with controlled
+    numerical error (e.g., DFT with consistent settings)
+  - The number of sampled configurations N must be large enough for the standard deviation
+    to converge as a stable statistic
+  - Configurational entropy must be the dominant or a significant stabilizing mechanism
+    for single-phase formation
   failure_modes:
-  - If the parent lattice assumption is wrong (e.g., multiple competing parent structures exist), the
-    sampled configurations miss the true low-energy manifold and σ becomes uninformative
-  - If phase stability is driven by non-configurational mechanisms (electronic, magnetic, covalent bonding
-    order), the spectral width of random configurations does not capture the relevant physics
-  - The descriptor is a relative ranking tool, not an absolute predictor; it cannot distinguish between
-    compositions that are both marginally stable without experimental calibration
-  - Carbon or interstitial sublattice disorder, if significant, is not captured when only primary-site
-    occupancies are randomized
+  - If the parent lattice assumption is wrong (e.g., multiple competing parent structures
+    exist), the sampled configurations miss the true low-energy manifold and σ becomes
+    uninformative
+  - If phase stability is driven by non-configurational mechanisms (electronic, magnetic,
+    covalent bonding order), the spectral width of random configurations does not
+    capture the relevant physics
+  - The descriptor is a relative ranking tool, not an absolute predictor; it cannot
+    distinguish between compositions that are both marginally stable without experimental
+    calibration
+  - Carbon or interstitial sublattice disorder, if significant, is not captured when
+    only primary-site occupancies are randomized
 sources:
 - id: PMC-6255778
   title: High-entropy high-hardness metal carbides discovered by entropy descriptors
@@ -181,6 +198,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,132 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9b1b4ac0029d115150d5645b49342c31fa8ba8b13784cad9d0d094525dedf66c
-one_sentence_insight: A hybrid classifier built from the convex hull of candidate classifiers in ROC space
-  guarantees performance at least as good as the best known classifier under any cost or class-distribution
-  scenario.
-the_trick: Plot all candidate classifiers in ROC space (false-positive rate vs. true-positive rate) and
-  compute their convex hull; only hull vertices can ever be optimal under some cost/class-distribution
-  combination, so all interior or dominated points are discarded. A single runtime parameter then selects
-  the hull vertex whose local slope matches the current operating condition, guaranteeing minimum expected
-  cost without needing to know costs or distributions at design time.
-counterfactual: Without the convex hull, a system builder must commit to a single classifier at design
-  time, but costs and class distributions are usually imprecise and change dynamically, making any single
-  commitment brittle and suboptimal under many realistic operating conditions.
+one_sentence_insight: A hybrid classifier built from the convex hull of candidate
+  classifiers in ROC space guarantees performance at least as good as the best known
+  classifier under any cost or class-distribution scenario.
+the_trick: Plot all candidate classifiers in ROC space (false-positive rate vs. true-positive
+  rate) and compute their convex hull; only hull vertices can ever be optimal under
+  some cost/class-distribution combination, so all interior or dominated points are
+  discarded. A single runtime parameter then selects the hull vertex whose local slope
+  matches the current operating condition, guaranteeing minimum expected cost without
+  needing to know costs or distributions at design time.
+counterfactual: Without the convex hull, a system builder must commit to a single
+  classifier at design time, but costs and class distributions are usually imprecise
+  and change dynamically, making any single commitment brittle and suboptimal under
+  many realistic operating conditions.
 enabling_conditions:
-- Candidate classifiers are plottable as points in a two-dimensional ROC space (FP rate, TP rate)
-- The evaluation metric is monotone non-decreasing in TP rate and monotone non-increasing in FP rate
-- The convex hull is piecewise-linear and concave-down, so its slope is monotonically non-increasing,
-  enabling a single runtime knob to select the optimal vertex
+- Candidate classifiers are plottable as points in a two-dimensional ROC space (FP
+  rate, TP rate)
+- The evaluation metric is monotone non-decreasing in TP rate and monotone non-increasing
+  in FP rate
+- The convex hull is piecewise-linear and concave-down, so its slope is monotonically
+  non-increasing, enabling a single runtime knob to select the optimal vertex
 - New classifiers can be added incrementally to the hull without full recomputation
 problem_structure:
-  objects: A finite set of candidate classifiers, each represented as a point (FP rate, TP rate) in ROC
-    space; continuous-output classifiers yield full ROC curves parameterized by threshold.
-  unknown: The subset of classifiers that are potentially optimal under some unknown cost ratio and class-distribution
-    combination, and the runtime parameter value that selects the optimal one for the actual conditions.
-  constraints: The evaluation metric must satisfy ∂f/∂TP ≥ 0 and ∂f/∂FP ≤ 0; constraints (if any) must
-    have non-positive slope in ROC space; the candidate set is fixed at build time.
-  objective: Identify the convex hull vertices (potentially optimal classifiers) and construct a hybrid
-    that achieves minimum expected cost (or maximum metric value) for any operating condition, matching
-    or exceeding the best known classifier.
-  regime: Finite candidate sets in a two-dimensional ROC plane; no asymptotic assumptions on sample size
-    or classifier count; the method is exact for any fixed set of candidate classifiers.
-  invariants: The northwest convex hull boundary is concave-down with monotonically non-increasing slope;
-    any linear objective over ROC space is maximized at a hull vertex; adding a classifier either extends
-    the hull or is discarded, preserving the hull's optimality guarantee.
+  objects: A finite set of candidate classifiers, each represented as a point (FP
+    rate, TP rate) in ROC space; continuous-output classifiers yield full ROC curves
+    parameterized by threshold.
+  unknown: The subset of classifiers that are potentially optimal under some unknown
+    cost ratio and class-distribution combination, and the runtime parameter value
+    that selects the optimal one for the actual conditions.
+  constraints: The evaluation metric must satisfy ∂f/∂TP ≥ 0 and ∂f/∂FP ≤ 0; constraints
+    (if any) must have non-positive slope in ROC space; the candidate set is fixed
+    at build time.
+  objective: Identify the convex hull vertices (potentially optimal classifiers) and
+    construct a hybrid that achieves minimum expected cost (or maximum metric value)
+    for any operating condition, matching or exceeding the best known classifier.
+  regime: Finite candidate sets in a two-dimensional ROC plane; no asymptotic assumptions
+    on sample size or classifier count; the method is exact for any fixed set of candidate
+    classifiers.
+  invariants: The northwest convex hull boundary is concave-down with monotonically
+    non-increasing slope; any linear objective over ROC space is maximized at a hull
+    vertex; adding a classifier either extends the hull or is discarded, preserving
+    the hull's optimality guarantee.
 failed_attempts:
-- approach: Commit to a single best classifier at design time under assumed cost and distribution conditions
+- approach: Commit to a single best classifier at design time under assumed cost and
+    distribution conditions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Costs and benefits are usually not known precisely, and target class distributions are
-    often known only approximately, so committing to one classifier at design time is brittle because
-    the true operating conditions may differ from or change relative to those assumed.
+  why_it_failed: Costs and benefits are usually not known precisely, and target class
+    distributions are often known only approximately, so committing to one classifier
+    at design time is brittle because the true operating conditions may differ from
+    or change relative to those assumed.
   span: s:003
 - approach: Standard ROC graph visualization for comparing and selecting classifiers
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: An ROC graph is a valuable visualization technique but does a poor job of aiding the
-    choice of classifiers; only when one classifier clearly dominates another over the entire performance
-    space can it be declared better, leaving most comparisons ambiguous.
+  why_it_failed: An ROC graph is a valuable visualization technique but does a poor
+    job of aiding the choice of classifiers; only when one classifier clearly dominates
+    another over the entire performance space can it be declared better, leaving most
+    comparisons ambiguous.
   span: s:006
-- approach: Storing all candidate classifiers and tuning by comparing them on the fly under different
-    conditions
+- approach: Storing all candidate classifiers and tuning by comparing them on the
+    fly under different conditions
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Storing all classifiers is not feasible, and tuning the system by comparing classifiers
-    on the fly under different conditions is not feasible, making exhaustive search over the candidate
-    set impractical at runtime.
+  why_it_failed: Storing all classifiers is not feasible, and tuning the system by
+    comparing classifiers on the fly under different conditions is not feasible, making
+    exhaustive search over the candidate set impractical at runtime.
   span: s:012
 - approach: Cost-sensitive learning techniques from the existing literature
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Several dozen articles suggest techniques for cost-sensitive learning, but few studies
-    evaluate and compare them, and the literature provides even less guidance in situations where distributions
-    are imprecise or can change.
+  why_it_failed: Several dozen articles suggest techniques for cost-sensitive learning,
+    but few studies evaluate and compare them, and the literature provides even less
+    guidance in situations where distributions are imprecise or can change.
   span: s:005
 operator_interface:
   requires:
-  - A finite set of candidate solvers, each evaluable as a point in a 2-D performance plane (one axis
-    monotone-increasing in utility, the other monotone-decreasing)
-  - The evaluation metric must satisfy monotonicity — non-decreasing in the beneficial axis and non-increasing
-    in the costly axis
+  - A finite set of candidate solvers, each evaluable as a point in a 2-D performance
+    plane (one axis monotone-increasing in utility, the other monotone-decreasing)
+  - The evaluation metric must satisfy monotonicity — non-decreasing in the beneficial
+    axis and non-increasing in the costly axis
   - Candidate solvers must be fixed at build time (or incrementally addable)
   produces:
-  - A piecewise-linear concave boundary (the convex hull) whose vertices are the only potentially optimal
-    solvers
-  - A single runtime parameter that selects the optimal vertex for any admissible cost/utility ratio,
-    guaranteeing performance at least as good as any known candidate
-  - A provable dominance guarantee — for any monotone metric, a hull vertex achieves at least the metric
-    value of any candidate solver
+  - A piecewise-linear concave boundary (the convex hull) whose vertices are the only
+    potentially optimal solvers
+  - A single runtime parameter that selects the optimal vertex for any admissible
+    cost/utility ratio, guaranteeing performance at least as good as any known candidate
+  - A provable dominance guarantee — for any monotone metric, a hull vertex achieves
+    at least the metric value of any candidate solver
   conflicts_with:
-  - Constraints that would allow an interior (non-hull) point to score higher than any hull vertex
-  - Domains where the performance plane is not 2-D or the metric violates the monotonicity condition
+  - Constraints that would allow an interior (non-hull) point to score higher than
+    any hull vertex
+  - Domains where the performance plane is not 2-D or the metric violates the monotonicity
+    condition
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'Compute the convex hull of a finite set of candidate solutions in a 2-D performance
-    plane; the hull vertices form the unique subset that is optimal under some admissible linear objective,
-    and a single runtime parameter selects the correct vertex for any cost/utility ratio.
+  abstract_form: 'Compute the convex hull of a finite set of candidate solutions in
+    a 2-D performance plane; the hull vertices form the unique subset that is optimal
+    under some admissible linear objective, and a single runtime parameter selects
+    the correct vertex for any cost/utility ratio.
 
     '
-  before_state: 'A finite set of candidate solvers, each characterized by a point in a 2-D performance
-    plane (beneficial rate vs. costly rate), with no knowledge of which candidate is optimal because the
-    operating cost ratio and target distribution are imprecise or dynamic.
+  before_state: 'A finite set of candidate solvers, each characterized by a point
+    in a 2-D performance plane (beneficial rate vs. costly rate), with no knowledge
+    of which candidate is optimal because the operating cost ratio and target distribution
+    are imprecise or dynamic.
 
     '
-  obstacle: 'No single candidate is guaranteed optimal across all possible cost/utility ratios; committing
-    to one candidate at design time is brittle when conditions are uncertain or change between design
-    and deployment.
+  obstacle: 'No single candidate is guaranteed optimal across all possible cost/utility
+    ratios; committing to one candidate at design time is brittle when conditions
+    are uncertain or change between design and deployment.
 
     '
-  transformation: '(1) Plot all candidates in the 2-D performance plane. (2) Compute the northwest convex
-    hull of the plotted points. (3) Discard all non-hull candidates (they are dominated under every admissible
-    linear objective). (4) The remaining hull vertices, connected by a piecewise-linear concave boundary,
-    are parameterized by a single runtime knob whose value matches the slope of the iso-performance line,
-    selecting the optimal vertex for any admissible cost ratio.
+  transformation: '(1) Plot all candidates in the 2-D performance plane. (2) Compute
+    the northwest convex hull of the plotted points. (3) Discard all non-hull candidates
+    (they are dominated under every admissible linear objective). (4) The remaining
+    hull vertices, connected by a piecewise-linear concave boundary, are parameterized
+    by a single runtime knob whose value matches the slope of the iso-performance
+    line, selecting the optimal vertex for any admissible cost ratio.
 
     '
-  invariant_exploited: 'Linear separation / convexity: for any linear objective with non-negative slope
-    in the performance plane, the optimum over a bounded set lies on the convex hull boundary. The piecewise-linear
-    concavity of the hull ensures the local slope is monotonically non-increasing, so a single scalar
-    parameter suffices to sweep all admissible objectives.
+  invariant_exploited: 'Linear separation / convexity: for any linear objective with
+    non-negative slope in the performance plane, the optimum over a bounded set lies
+    on the convex hull boundary. The piecewise-linear concavity of the hull ensures
+    the local slope is monotonically non-increasing, so a single scalar parameter
+    suffices to sweep all admissible objectives.
 
     '
-  cost_paid: 'O(n log n) to compute the convex hull of n candidate points; storage of at most n hull vertices;
-    runtime classification cost equal to that of the selected component solver (no overhead beyond a single
-    parameter lookup).
+  cost_paid: 'O(n log n) to compute the convex hull of n candidate points; storage
+    of at most n hull vertices; runtime classification cost equal to that of the selected
+    component solver (no overhead beyond a single parameter lookup).
 
     '
   preconditions:
-  - Candidates are representable as points in a 2-D plane where one axis is monotone-increasing in utility
-    and the other is monotone-decreasing in utility
-  - The evaluation metric satisfies monotonicity — non-decreasing in the beneficial axis, non-increasing
-    in the costly axis
+  - Candidates are representable as points in a 2-D plane where one axis is monotone-increasing
+    in utility and the other is monotone-decreasing in utility
+  - The evaluation metric satisfies monotonicity — non-decreasing in the beneficial
+    axis, non-increasing in the costly axis
   - The candidate set is finite and fixed (or incrementally extensible) at build time
   failure_modes:
-  - Arbitrarily constrained optimizations where a non-hull interior point could outperform all hull vertices
-    under the constraint
-  - Metrics that violate the monotonicity condition (e.g., non-monotone or non-separable performance functions)
-  - If a fundamentally new candidate solver is added after hull construction, the hull must be incrementally
-    recomputed
+  - Arbitrarily constrained optimizations where a non-hull interior point could outperform
+    all hull vertices under the constraint
+  - Metrics that violate the monotonicity condition (e.g., non-monotone or non-separable
+    performance functions)
+  - If a fundamentally new candidate solver is added after hull construction, the
+    hull must be incrementally recomputed
 sources:
 - id: W2096942889
   title: Robust Classification for Imprecise Environments
@@ -183,6 +202,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

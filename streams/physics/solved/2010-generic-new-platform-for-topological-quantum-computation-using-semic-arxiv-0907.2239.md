@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-0907.2239
 kind: solved_problem
-title: Generic New Platform for Topological Quantum Computation Using Semiconductor Heterostructures
+title: Generic New Platform for Topological Quantum Computation Using Semiconductor
+  Heterostructures
 year: 2010
 streams:
 - physics
@@ -12,137 +13,158 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: bf5f195c08915315058077be7770d6ed71cf8ba32a79de5bd4ddeec14526c191
-one_sentence_insight: A spin-orbit-coupled semiconductor thin film proximity-coupled to a superconductor
-  and a magnetic insulator hosts Majorana zero modes in its vortices, enabling topological quantum computation
-  from ordinary materials.
-the_trick: By proximity-coupling a magnetic insulator to a spin-orbit-coupled semiconductor film and an
-  s-wave superconductor, the Zeeman splitting is tuned so that |Vz| > |mu|, lifting the spin degeneracy
-  and leaving a single spin-orbit-split band crossing the Fermi level. This single-band regime exactly
-  mimics the surface state of a topological insulator but arises from far more accessible, experimentally
-  standard ingredients. The resulting effective Hamiltonian supports a unique non-degenerate zero-energy
+one_sentence_insight: A spin-orbit-coupled semiconductor thin film proximity-coupled
+  to a superconductor and a magnetic insulator hosts Majorana zero modes in its vortices,
+  enabling topological quantum computation from ordinary materials.
+the_trick: By proximity-coupling a magnetic insulator to a spin-orbit-coupled semiconductor
+  film and an s-wave superconductor, the Zeeman splitting is tuned so that |Vz| >
+  |mu|, lifting the spin degeneracy and leaving a single spin-orbit-split band crossing
+  the Fermi level. This single-band regime exactly mimics the surface state of a topological
+  insulator but arises from far more accessible, experimentally standard ingredients.
+  The resulting effective Hamiltonian supports a unique non-degenerate zero-energy
   Majorana bound state in each vortex core.
-counterfactual: Without the Zeeman splitting exceeding the chemical potential, two spin-orbit-split Fermi
-  surfaces remain and the zero-energy vortex state becomes spin-degenerate, destroying the non-Abelian
-  statistics. The mutual statistics of vortex-fermion composites become trivial, eliminating the topological
-  qubit entirely.
+counterfactual: Without the Zeeman splitting exceeding the chemical potential, two
+  spin-orbit-split Fermi surfaces remain and the zero-energy vortex state becomes
+  spin-degenerate, destroying the non-Abelian statistics. The mutual statistics of
+  vortex-fermion composites become trivial, eliminating the topological qubit entirely.
 enabling_conditions:
-- Strong spin-orbit coupling in the semiconductor film (e.g., InAs with alpha ~ 50 meV·Å)
+- Strong spin-orbit coupling in the semiconductor film (e.g., InAs with alpha ~ 50
+  meV·Å)
 - Proximity-induced s-wave superconductivity with gap Delta_0 ~ 0.5 meV
-- Proximity-induced Zeeman splitting V_z ~ 1 meV from a magnetic insulator (e.g., EuO)
+- Proximity-induced Zeeman splitting V_z ~ 1 meV from a magnetic insulator (e.g.,
+  EuO)
 - '{''Topological regime condition satisfied'': ''(mu^2 + Delta_0^2) < V_z^2''}'
-- Vortex core size (~20 nm) large enough to isolate the zero mode from excited bound states
+- Vortex core size (~20 nm) large enough to isolate the zero mode from excited bound
+  states
 problem_structure:
-  objects: A two-dimensional electron gas in a thin semiconductor film described by a four-component Nambu
-    spinor (u_up, u_down, v_down, -v_up)^T, coupled to spin-orbit field, Zeeman field, and spatially varying
-    s-wave pairing Delta_0(r) around a vortex.
-  unknown: Whether a unique non-degenerate zero-energy Majorana bound state (gamma = gamma^dagger) exists
-    in the m=0 angular momentum vortex channel, and the phase boundary separating trivial from topological
-    superconducting phases.
-  constraints: Particle-hole symmetry of the BdG equations forces zero-energy solutions to come in conjugate
-    pairs unless they are self-conjugate, which can only occur in the m=0 channel. The BdG matrix is real
-    in that channel, reducing the spinor to a 2x2 problem. Regularity at the origin and decay at infinity
-    impose boundary-matching conditions on Bessel-function solutions.
-  objective: Identify the parameter regime (mu, Delta_0, V_z) where a single Majorana zero mode exists
-    per vortex, confirming non-Abelian statistics, and locate the topological quantum phase transition
-    at Delta_0c = sqrt(V_z^2 - mu^2).
-  regime: Two-dimensional, zero-temperature mean-field BdG regime with a single vortex; parameters on
-    the meV energy scale; temperature scale ~0.1 K set by vortex-core level spacing.
-  invariants: Particle-hole symmetry of the BdG spectrum; the topological invariant distinguishing trivial
-    from non-trivial phases changes only when the bulk gap closes at Delta_0c; the Majorana self-conjugacy
-    condition gamma = gamma^dagger is preserved throughout the topological phase.
+  objects: A two-dimensional electron gas in a thin semiconductor film described by
+    a four-component Nambu spinor (u_up, u_down, v_down, -v_up)^T, coupled to spin-orbit
+    field, Zeeman field, and spatially varying s-wave pairing Delta_0(r) around a
+    vortex.
+  unknown: Whether a unique non-degenerate zero-energy Majorana bound state (gamma
+    = gamma^dagger) exists in the m=0 angular momentum vortex channel, and the phase
+    boundary separating trivial from topological superconducting phases.
+  constraints: Particle-hole symmetry of the BdG equations forces zero-energy solutions
+    to come in conjugate pairs unless they are self-conjugate, which can only occur
+    in the m=0 channel. The BdG matrix is real in that channel, reducing the spinor
+    to a 2x2 problem. Regularity at the origin and decay at infinity impose boundary-matching
+    conditions on Bessel-function solutions.
+  objective: Identify the parameter regime (mu, Delta_0, V_z) where a single Majorana
+    zero mode exists per vortex, confirming non-Abelian statistics, and locate the
+    topological quantum phase transition at Delta_0c = sqrt(V_z^2 - mu^2).
+  regime: Two-dimensional, zero-temperature mean-field BdG regime with a single vortex;
+    parameters on the meV energy scale; temperature scale ~0.1 K set by vortex-core
+    level spacing.
+  invariants: Particle-hole symmetry of the BdG spectrum; the topological invariant
+    distinguishing trivial from non-trivial phases changes only when the bulk gap
+    closes at Delta_0c; the Majorana self-conjugacy condition gamma = gamma^dagger
+    is preserved throughout the topological phase.
 failed_attempts:
-- approach: Quenching spin degeneracy by applying a strong external magnetic field or using spin-less
-    atomic systems
+- approach: Quenching spin degeneracy by applying a strong external magnetic field
+    or using spin-less atomic systems
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: While quenching spin degeneracy is possible in principle, applying sufficiently strong
-    magnetic fields or engineering spin-less atomic systems is practically very difficult in real solid-state
-    materials, making this route inaccessible for a scalable TQC platform.
+  why_it_failed: While quenching spin degeneracy is possible in principle, applying
+    sufficiently strong magnetic fields or engineering spin-less atomic systems is
+    practically very difficult in real solid-state materials, making this route inaccessible
+    for a scalable TQC platform.
   span: s:004
-- approach: Fu-Kane proposal placing a strong topological insulator surface in proximity to an s-wave
-    superconductor
+- approach: Fu-Kane proposal placing a strong topological insulator surface in proximity
+    to an s-wave superconductor
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Fu-Kane proposal does support a non-degenerate Majorana fermion in the vortex core,
-    but it requires exotic topological insulator materials whose availability and quality are limiting
-    factors, and the key bottleneck was finding a system whose most natural excitations follow non-Abelian
-    statistics using only experimentally well-established ingredients.
+  why_it_failed: The Fu-Kane proposal does support a non-degenerate Majorana fermion
+    in the vortex core, but it requires exotic topological insulator materials whose
+    availability and quality are limiting factors, and the key bottleneck was finding
+    a system whose most natural excitations follow non-Abelian statistics using only
+    experimentally well-established ingredients.
   span: s:004
 - approach: Relying on the nu=5/2 fractional quantum Hall state as a topological qubit
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The nu=5/2 state was proposed as a topological qubit, but the non-Abelian statistics
-    remained a theoretical conjecture awaiting experimental verification, leaving the fundamental observable
-    — braiding-induced unitary transformations — unconfirmed.
+  why_it_failed: The nu=5/2 state was proposed as a topological qubit, but the non-Abelian
+    statistics remained a theoretical conjecture awaiting experimental verification,
+    leaving the fundamental observable — braiding-induced unitary transformations
+    — unconfirmed.
   span: s:003
 operator_interface:
   requires:
-  - A two-component fermionic system with spin-orbit coupling and proximity-induced pairing already present
-  - A tunable symmetry-breaking field (Zeeman-type) whose magnitude can exceed the chemical potential
-  - A pairing channel with definite angular momentum structure admitting a vortex defect
+  - A two-component fermionic system with spin-orbit coupling and proximity-induced
+    pairing already present
+  - A tunable symmetry-breaking field (Zeeman-type) whose magnitude can exceed the
+    chemical potential
+  - A pairing channel with definite angular momentum structure admitting a vortex
+    defect
   produces:
-  - A unique non-degenerate zero-energy self-conjugate excitation localized at a topological defect, robust
-    to local perturbations within the topological phase
-  - A bulk-boundary correspondence guaranteeing the defect mode exists whenever the topological invariant
-    is non-trivial
+  - A unique non-degenerate zero-energy self-conjugate excitation localized at a topological
+    defect, robust to local perturbations within the topological phase
+  - A bulk-boundary correspondence guaranteeing the defect mode exists whenever the
+    topological invariant is non-trivial
   conflicts_with:
-  - When the symmetry-breaking field magnitude falls below the combined chemical-potential-plus-gap threshold,
-    the zero mode becomes degenerate and non-Abelian character is lost
-  - When spin-orbit coupling is too weak relative to other energy scales, the single-band approximation
-    breaks down and two Fermi surfaces persist
+  - When the symmetry-breaking field magnitude falls below the combined chemical-potential-plus-gap
+    threshold, the zero mode becomes degenerate and non-Abelian character is lost
+  - When spin-orbit coupling is too weak relative to other energy scales, the single-band
+    approximation breaks down and two Fermi surfaces persist
 operator_card:
   operator_class: symmetry_annihilation
-  abstract_form: 'A controlled symmetry-breaking field is applied to a degenerate fermionic system with
-    spin-orbit coupling and induced pairing, annihilating one spin sector from the low-energy spectrum
-    and leaving a single effective band that hosts a self-conjugate zero-energy defect mode.
+  abstract_form: 'A controlled symmetry-breaking field is applied to a degenerate
+    fermionic system with spin-orbit coupling and induced pairing, annihilating one
+    spin sector from the low-energy spectrum and leaving a single effective band that
+    hosts a self-conjugate zero-energy defect mode.
 
     '
-  before_state: 'A spin-degenerate fermionic system with spin-orbit coupling, proximity-induced pairing,
-    and time-reversal symmetry intact, yielding two spin-orbit-split bands crossing the Fermi level and
-    a two-fold degenerate zero-energy defect excitation.
+  before_state: 'A spin-degenerate fermionic system with spin-orbit coupling, proximity-induced
+    pairing, and time-reversal symmetry intact, yielding two spin-orbit-split bands
+    crossing the Fermi level and a two-fold degenerate zero-energy defect excitation.
 
     '
-  obstacle: 'Spin degeneracy of the zero-energy bound state at a topological defect prevents the excitation
-    from being self-conjugate (gamma = gamma-dagger), destroying the non-Abelian exchange statistics required
-    for topological protection.
+  obstacle: 'Spin degeneracy of the zero-energy bound state at a topological defect
+    prevents the excitation from being self-conjugate (gamma = gamma-dagger), destroying
+    the non-Abelian exchange statistics required for topological protection.
 
     '
-  transformation: 'Apply a Zeeman-type symmetry-breaking field with magnitude |V_z| exceeding the chemical
-    potential |mu|, lifting the spin degeneracy so that only a single spin-orbit-split band crosses the
-    Fermi level; in the BdG Nambu formalism, the particle-hole symmetry constraint in the m=0 angular
-    momentum channel forces the zero-energy solution to satisfy a self-conjugacy condition, reducing the
-    four-component spinor to an effective two-component spinor and yielding a unique non-degenerate Majorana
-    solution.
+  transformation: 'Apply a Zeeman-type symmetry-breaking field with magnitude |V_z|
+    exceeding the chemical potential |mu|, lifting the spin degeneracy so that only
+    a single spin-orbit-split band crosses the Fermi level; in the BdG Nambu formalism,
+    the particle-hole symmetry constraint in the m=0 angular momentum channel forces
+    the zero-energy solution to satisfy a self-conjugacy condition, reducing the four-component
+    spinor to an effective two-component spinor and yielding a unique non-degenerate
+    Majorana solution.
 
     '
-  invariant_exploited: 'Particle-hole symmetry of the Bogoliubov-de Gennes equations combined with the
-    reality of the BdG matrix in the m=0 angular momentum channel: the anti-unitary constraint i*sigma_y*tau_y*Psi*
-    = i*lambda*Psi forces the zero-energy eigenstate to be its own charge-conjugate, which is the algebraic
-    condition for a self-conjugate (Majorana) excitation.
+  invariant_exploited: 'Particle-hole symmetry of the Bogoliubov-de Gennes equations
+    combined with the reality of the BdG matrix in the m=0 angular momentum channel:
+    the anti-unitary constraint i*sigma_y*tau_y*Psi* = i*lambda*Psi forces the zero-energy
+    eigenstate to be its own charge-conjugate, which is the algebraic condition for
+    a self-conjugate (Majorana) excitation.
 
     '
-  cost_paid: 'Time-reversal symmetry is explicitly broken by the external magnetic exchange field; the
-    topological phase occupies a finite window in parameter space (mu^2 + Delta^2 < V_z^2) requiring precise
-    tuning of three coupled material parameters; the quasiparticle gap is bounded by the induced pairing
-    scale, limiting the operating temperature.
+  cost_paid: 'Time-reversal symmetry is explicitly broken by the external magnetic
+    exchange field; the topological phase occupies a finite window in parameter space
+    (mu^2 + Delta^2 < V_z^2) requiring precise tuning of three coupled material parameters;
+    the quasiparticle gap is bounded by the induced pairing scale, limiting the operating
+    temperature.
 
     '
   preconditions:
-  - Spin-orbit coupling strength must be large enough to produce band splitting resolvable at the Fermi
-    energy
+  - Spin-orbit coupling strength must be large enough to produce band splitting resolvable
+    at the Fermi energy
   - Proximity-induced s-wave pairing must be present with a gap Delta_0 > 0
-  - The symmetry-breaking field must satisfy |V_z| > |mu| to enter the topological regime
+  - The symmetry-breaking field must satisfy |V_z| > |mu| to enter the topological
+    regime
   - A vortex or topological defect must be present to localize the zero-energy mode
   failure_modes:
-  - When mu^2 + Delta_0^2 > V_z^2, two bands cross the Fermi level, the zero mode becomes degenerate,
-    and non-Abelian statistics are destroyed
-  - When spin-orbit coupling is negligible, the single-band reduction fails and the system reverts to
-    a conventional spin-degenerate superconductor with no protected defect mode
-  - When the induced pairing gap vanishes, the BdG particle-hole structure collapses and no zero-energy
-    bound state can form at the defect
+  - When mu^2 + Delta_0^2 > V_z^2, two bands cross the Fermi level, the zero mode
+    becomes degenerate, and non-Abelian statistics are destroyed
+  - When spin-orbit coupling is negligible, the single-band reduction fails and the
+    system reverts to a conventional spin-degenerate superconductor with no protected
+    defect mode
+  - When the induced pairing gap vanishes, the BdG particle-hole structure collapses
+    and no zero-energy bound state can form at the defect
 sources:
 - id: ARXIV-0907.2239
-  title: Generic New Platform for Topological Quantum Computation Using Semiconductor Heterostructures
+  title: Generic New Platform for Topological Quantum Computation Using Semiconductor
+    Heterostructures
   url: https://doi.org/10.1103/physrevlett.104.040502
 solves:
 - P-generic-new-platform-for-topological-quantum-computation
@@ -184,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

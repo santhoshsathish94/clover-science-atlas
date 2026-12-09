@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-7449521
 kind: solved_problem
-title: Molecular understanding of sulphuric acid–amine particle nucleation in the atmosphere
+title: Molecular understanding of sulphuric acid–amine particle nucleation in the
+  atmosphere
 year: 2013
 streams:
 - earth-climate
@@ -12,158 +13,180 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: 9a0a4e5679c5e3408fde9a93f5cb60f27d21a3b4bca1655202f75fc1b4ad512a
-one_sentence_insight: Dimethylamine at just 3–5 parts per trillion by volume boosts sulphuric acid–water
-  nucleation rates by over a thousand-fold compared to ammonia, matching atmospheric observations.
-the_trick: The CLOUD chamber at CERN provided an ultra-clean, precisely controlled environment where trace
-  amine concentrations at atmospherically relevant levels (a few p.p.t.v.) could be introduced alongside
-  sulphuric acid and water without confounding contaminants. This allowed direct measurement of amine
-  ternary nucleation for the first time, revealing that each acid molecule in a growing cluster is stabilized
-  by one or two base molecules, and that acid–amine pairs bind far more tightly than acid–ammonia pairs.
-counterfactual: Without the CLOUD chamber's ability to suppress contaminant vapours to technological limits
-  and precisely control sulphuric acid, temperature, humidity, and ion concentrations, amine effects at
-  a few p.p.t.v. would have been indistinguishable from background noise, making it impossible to isolate
-  amine ternary nucleation from confounding signals.
+one_sentence_insight: Dimethylamine at just 3–5 parts per trillion by volume boosts
+  sulphuric acid–water nucleation rates by over a thousand-fold compared to ammonia,
+  matching atmospheric observations.
+the_trick: The CLOUD chamber at CERN provided an ultra-clean, precisely controlled
+  environment where trace amine concentrations at atmospherically relevant levels
+  (a few p.p.t.v.) could be introduced alongside sulphuric acid and water without
+  confounding contaminants. This allowed direct measurement of amine ternary nucleation
+  for the first time, revealing that each acid molecule in a growing cluster is stabilized
+  by one or two base molecules, and that acid–amine pairs bind far more tightly than
+  acid–ammonia pairs.
+counterfactual: Without the CLOUD chamber's ability to suppress contaminant vapours
+  to technological limits and precisely control sulphuric acid, temperature, humidity,
+  and ion concentrations, amine effects at a few p.p.t.v. would have been indistinguishable
+  from background noise, making it impossible to isolate amine ternary nucleation
+  from confounding signals.
 enabling_conditions:
-- Ultra-clean 26 m³ stainless steel CLOUD chamber with temperature control to ±0.01 K and precisely adjustable
-  H₂SO₄ via UV photolysis
-- Ability to introduce trace dimethylamine at atmospherically relevant concentrations (3–5 p.p.t.v.) without
-  contamination
-- Precise sulphuric acid measurement by CIMS with known run-to-run relative uncertainty of ±10%
-- Quantum chemistry calculations of cluster binding energies feeding the ACDC dynamical model with no
-  fitted parameters
+- Ultra-clean 26 m³ stainless steel CLOUD chamber with temperature control to ±0.01
+  K and precisely adjustable H₂SO₄ via UV photolysis
+- Ability to introduce trace dimethylamine at atmospherically relevant concentrations
+  (3–5 p.p.t.v.) without contamination
+- Precise sulphuric acid measurement by CIMS with known run-to-run relative uncertainty
+  of ±10%
+- Quantum chemistry calculations of cluster binding energies feeding the ACDC dynamical
+  model with no fitted parameters
 problem_structure:
-  objects: Trace atmospheric vapours (H₂SO₄, H₂O, NH₃ or DMA) forming molecular clusters that grow into
-    aerosol particles; nucleation rate J as a function of vapour concentrations, temperature, humidity,
-    and ion environment.
-  unknown: Whether amines at atmospherically relevant concentrations (a few p.p.t.v.) can drive nucleation
-    rates sufficient to explain observed boundary-layer particle formation, and the functional dependence
-    of J on [H₂SO₄] and base concentration.
-  constraints: Binary H₂SO₄–H₂O nucleation is negligible at boundary-layer acid concentrations (10⁶–3×10⁷
-    cm⁻³). A third species (base) is required to stabilize embryonic clusters and suppress evaporation.
-    Amine concentrations are limited to a few p.p.t.v. in the real atmosphere.
-  objective: Determine whether amine ternary nucleation rates match observed atmospheric nucleation rates,
-    and identify the power-law scaling exponent n in J ∝ [H₂SO₄]ⁿ for each base scenario.
-  regime: 'Atmospheric boundary layer conditions: daytime H₂SO₄ concentrations of 10⁶–3×10⁷ cm⁻³, temperatures
-    ~295 K, trace base vapours at sub-p.p.t.v. to tens-of-p.p.t.v. levels, with and without galactic cosmic
-    ray ionization.'
-  invariants: Each additional sulphuric acid molecule in a cluster requires one (or occasionally two)
-    base molecules for stabilization. The acid–base binding mechanism is conserved across neutral and
-    ion-induced pathways. Nucleation becomes H₂SO₄-limited above ~5 p.p.t.v. DMA regardless of further
-    amine addition.
+  objects: Trace atmospheric vapours (H₂SO₄, H₂O, NH₃ or DMA) forming molecular clusters
+    that grow into aerosol particles; nucleation rate J as a function of vapour concentrations,
+    temperature, humidity, and ion environment.
+  unknown: Whether amines at atmospherically relevant concentrations (a few p.p.t.v.)
+    can drive nucleation rates sufficient to explain observed boundary-layer particle
+    formation, and the functional dependence of J on [H₂SO₄] and base concentration.
+  constraints: Binary H₂SO₄–H₂O nucleation is negligible at boundary-layer acid concentrations
+    (10⁶–3×10⁷ cm⁻³). A third species (base) is required to stabilize embryonic clusters
+    and suppress evaporation. Amine concentrations are limited to a few p.p.t.v. in
+    the real atmosphere.
+  objective: Determine whether amine ternary nucleation rates match observed atmospheric
+    nucleation rates, and identify the power-law scaling exponent n in J ∝ [H₂SO₄]ⁿ
+    for each base scenario.
+  regime: 'Atmospheric boundary layer conditions: daytime H₂SO₄ concentrations of
+    10⁶–3×10⁷ cm⁻³, temperatures ~295 K, trace base vapours at sub-p.p.t.v. to tens-of-p.p.t.v.
+    levels, with and without galactic cosmic ray ionization.'
+  invariants: Each additional sulphuric acid molecule in a cluster requires one (or
+    occasionally two) base molecules for stabilization. The acid–base binding mechanism
+    is conserved across neutral and ion-induced pathways. Nucleation becomes H₂SO₄-limited
+    above ~5 p.p.t.v. DMA regardless of further amine addition.
 failed_attempts:
 - approach: Binary homogeneous nucleation of H₂SO₄–H₂O alone
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: At boundary-layer sulphuric acid concentrations of 10⁶–3×10⁷ cm⁻³, binary nucleation
-    produces negligible particle formation rates, far below what is observed, because the cluster evaporation
-    rate is too high without a stabilizing third species.
+  why_it_failed: At boundary-layer sulphuric acid concentrations of 10⁶–3×10⁷ cm⁻³,
+    binary nucleation produces negligible particle formation rates, far below what
+    is observed, because the cluster evaporation rate is too high without a stabilizing
+    third species.
   span: s:005
 - approach: Ammonia ternary nucleation (H₂SO₄–H₂O–NH₃)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Ammonia at atmospherically available concentrations cannot account for the particle formation
-    rates observed in the boundary layer; the acid–ammonia binding is too weak compared to acid–amine
-    binding to stabilize clusters at the required rates.
+  why_it_failed: Ammonia at atmospherically available concentrations cannot account
+    for the particle formation rates observed in the boundary layer; the acid–ammonia
+    binding is too weak compared to acid–amine binding to stabilize clusters at the
+    required rates.
   span: s:003
-- approach: Laminar flow tube experiments detecting high dimer concentrations attributed to a stabilizing
-    contaminant
+- approach: Laminar flow tube experiments detecting high dimer concentrations attributed
+    to a stabilizing contaminant
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Unexpectedly high dimer concentrations were measured and attributed to a stabilizing
-    contaminant, but the contaminant was never identified or measured, leaving the mechanism unconfirmed
-    and confounded by uncontrolled background vapours.
+  why_it_failed: Unexpectedly high dimer concentrations were measured and attributed
+    to a stabilizing contaminant, but the contaminant was never identified or measured,
+    leaving the mechanism unconfirmed and confounded by uncontrolled background vapours.
   span: s:022
-- approach: Laboratory experiments measuring amine-enhanced dimer formation at high amine mixing ratios
+- approach: Laboratory experiments measuring amine-enhanced dimer formation at high
+    amine mixing ratios
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: High dimer formation rates were observed only at amine mixing ratios of about 1 part
-    per billion by volume and above—orders of magnitude above actual atmospheric levels—so the results
-    could not be extrapolated to explain real-world nucleation.
+  why_it_failed: High dimer formation rates were observed only at amine mixing ratios
+    of about 1 part per billion by volume and above—orders of magnitude above actual
+    atmospheric levels—so the results could not be extrapolated to explain real-world
+    nucleation.
   span: s:022
 operator_interface:
   requires:
-  - A trace-species candidate whose binding affinity to a critical nucleus-forming pair is hypothesized
-    to exceed that of the known stabilizer
-  - An experimental environment capable of suppressing background contaminants to sub-ppb levels while
-    precisely controlling concentrations of the primary vapor and candidate trace species independently
-  - A parameter-free or first-principles dynamical model of cluster formation and evaporation to validate
-    mechanistic interpretation
+  - A trace-species candidate whose binding affinity to a critical nucleus-forming
+    pair is hypothesized to exceed that of the known stabilizer
+  - An experimental environment capable of suppressing background contaminants to
+    sub-ppb levels while precisely controlling concentrations of the primary vapor
+    and candidate trace species independently
+  - A parameter-free or first-principles dynamical model of cluster formation and
+    evaporation to validate mechanistic interpretation
   produces:
-  - Quantified nucleation-rate enhancement as a function of trace-species concentration, including saturation
-    threshold and power-law scaling exponent
-  - Mechanistic cluster-growth pathway (sequential pair-accretion sequence) validated against ab initio
-    binding energies
-  - Identification of the rate-limiting species (primary vapor vs. trace stabilizer) at atmospheric concentrations
+  - Quantified nucleation-rate enhancement as a function of trace-species concentration,
+    including saturation threshold and power-law scaling exponent
+  - Mechanistic cluster-growth pathway (sequential pair-accretion sequence) validated
+    against ab initio binding energies
+  - Identification of the rate-limiting species (primary vapor vs. trace stabilizer)
+    at atmospheric concentrations
   conflicts_with:
-  - When the trace species is chemically reactive on timescales comparable to nucleation, its effective
-    concentration becomes spatially and temporally heterogeneous, invalidating the uniform-concentration
-    assumption
-  - When multiple trace species compete for binding to the same nucleus, the single-species saturation
-    analysis underestimates the total stabilizer requirement
+  - When the trace species is chemically reactive on timescales comparable to nucleation,
+    its effective concentration becomes spatially and temporally heterogeneous, invalidating
+    the uniform-concentration assumption
+  - When multiple trace species compete for binding to the same nucleus, the single-species
+    saturation analysis underestimates the total stabilizer requirement
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Introduce a trace quantity of a candidate stabilizing agent into a precisely controlled
-    binary system, scan its concentration to identify a saturation threshold beyond which the primary
-    vapor becomes rate-limiting, and validate the resulting cluster-growth pathway against a parameter-free
-    first-principles dynamical model.
+  abstract_form: 'Introduce a trace quantity of a candidate stabilizing agent into
+    a precisely controlled binary system, scan its concentration to identify a saturation
+    threshold beyond which the primary vapor becomes rate-limiting, and validate the
+    resulting cluster-growth pathway against a parameter-free first-principles dynamical
+    model.
 
     '
-  before_state: 'A binary system (primary vapor + carrier) whose self-nucleation rate is orders of magnitude
-    below observed rates; a candidate trace stabilizer is hypothesized but its effect at atmospherically
-    relevant concentrations has never been isolated from confounding backgrounds.
+  before_state: 'A binary system (primary vapor + carrier) whose self-nucleation rate
+    is orders of magnitude below observed rates; a candidate trace stabilizer is hypothesized
+    but its effect at atmospherically relevant concentrations has never been isolated
+    from confounding backgrounds.
 
     '
-  obstacle: 'The candidate trace species operates at concentrations (parts-per-trillion) far below conventional
-    detection thresholds in non-idealized environments, making it impossible to distinguish its genuine
-    stabilizing effect from contaminant artifacts; prior experiments either used concentrations orders
-    of magnitude above ambient relevance or could not rule out unidentified stabilizing contaminants.
+  obstacle: 'The candidate trace species operates at concentrations (parts-per-trillion)
+    far below conventional detection thresholds in non-idealized environments, making
+    it impossible to distinguish its genuine stabilizing effect from contaminant artifacts;
+    prior experiments either used concentrations orders of magnitude above ambient
+    relevance or could not rule out unidentified stabilizing contaminants.
 
     '
-  transformation: '(1) Construct an ultra-clean environment where contaminant vapors are suppressed to
-    technological limits and all relevant vapor concentrations are independently and precisely controlled.
-    (2) Introduce the candidate trace species at systematically varied concentrations spanning the atmospherically
-    relevant range. (3) Measure the nucleation rate as a function of both primary-vapor and trace-species
-    concentration. (4) Identify the saturation concentration of the trace species above which further
-    addition yields negligible rate increase, revealing the primary vapor as the new rate-limiting species.
-    (5) Validate the observed cluster-growth sequence against a parameter-free dynamical model built from
-    first-principles binding energies.
+  transformation: '(1) Construct an ultra-clean environment where contaminant vapors
+    are suppressed to technological limits and all relevant vapor concentrations are
+    independently and precisely controlled. (2) Introduce the candidate trace species
+    at systematically varied concentrations spanning the atmospherically relevant
+    range. (3) Measure the nucleation rate as a function of both primary-vapor and
+    trace-species concentration. (4) Identify the saturation concentration of the
+    trace species above which further addition yields negligible rate increase, revealing
+    the primary vapor as the new rate-limiting species. (5) Validate the observed
+    cluster-growth sequence against a parameter-free dynamical model built from first-principles
+    binding energies.
 
     '
-  invariant_exploited: 'Sequential pair-accretion stoichiometry: each nucleus-forming molecule is stabilized
-    by exactly one (or two) stabilizer molecules, so the cluster growth pathway is determined by the binding-energy
-    hierarchy and the relative concentrations, not by stochastic branching. This makes the saturation
-    threshold a direct readout of the kinetic limit imposed by the primary vapor.
+  invariant_exploited: 'Sequential pair-accretion stoichiometry: each nucleus-forming
+    molecule is stabilized by exactly one (or two) stabilizer molecules, so the cluster
+    growth pathway is determined by the binding-energy hierarchy and the relative
+    concentrations, not by stochastic branching. This makes the saturation threshold
+    a direct readout of the kinetic limit imposed by the primary vapor.
 
     '
-  cost_paid: 'Requires an ultra-clean, large-volume controlled environment (high capital and operational
-    cost); the trace species must be chemically stable on the experimental timescale (reactive species
-    lose validity); the parameter-free model is limited to small cluster sizes (≤4+4 molecules), so extrapolation
-    to larger clusters introduces uncertainty; the trace species'' atmospheric lifetime is finite and
-    source-dependent, so the measured enhancement applies only locally.
+  cost_paid: 'Requires an ultra-clean, large-volume controlled environment (high capital
+    and operational cost); the trace species must be chemically stable on the experimental
+    timescale (reactive species lose validity); the parameter-free model is limited
+    to small cluster sizes (≤4+4 molecules), so extrapolation to larger clusters introduces
+    uncertainty; the trace species'' atmospheric lifetime is finite and source-dependent,
+    so the measured enhancement applies only locally.
 
     '
   preconditions:
-  - The candidate trace species binds more strongly to the primary-vapor cluster than the previously assumed
-    stabilizer does (stronger acid–base or equivalent interaction)
-  - The candidate trace species can be maintained at a known, uniform concentration in the controlled
-    environment
-  - The primary-vapor concentration can be independently tuned over a range that spans the regime where
-    nucleation transitions from negligible to observable
-  - A first-principles (no fitted parameters) cluster-dynamics model is available or constructible for
-    mechanistic validation
+  - The candidate trace species binds more strongly to the primary-vapor cluster than
+    the previously assumed stabilizer does (stronger acid–base or equivalent interaction)
+  - The candidate trace species can be maintained at a known, uniform concentration
+    in the controlled environment
+  - The primary-vapor concentration can be independently tuned over a range that spans
+    the regime where nucleation transitions from negligible to observable
+  - A first-principles (no fitted parameters) cluster-dynamics model is available
+    or constructible for mechanistic validation
   failure_modes:
-  - If the trace species is chemically reactive with a lifetime shorter than the nucleation timescale,
-    its effective concentration decays spatially and the saturation analysis breaks down
-  - If multiple competing trace species are present simultaneously, the single-species saturation curve
-    is confounded and the rate-limiting identification becomes ambiguous
-  - If the binding-energy hierarchy is non-monotonic (e.g., a second stabilizer binds more strongly than
-    the first), the assumed sequential pair-accretion pathway may not hold, invalidating the stoichiometric
-    interpretation
-  - At very low primary-vapor concentrations, ion-induced or wall-mediated nucleation channels may dominate,
-    masking the trace-species effect entirely
+  - If the trace species is chemically reactive with a lifetime shorter than the nucleation
+    timescale, its effective concentration decays spatially and the saturation analysis
+    breaks down
+  - If multiple competing trace species are present simultaneously, the single-species
+    saturation curve is confounded and the rate-limiting identification becomes ambiguous
+  - If the binding-energy hierarchy is non-monotonic (e.g., a second stabilizer binds
+    more strongly than the first), the assumed sequential pair-accretion pathway may
+    not hold, invalidating the stoichiometric interpretation
+  - At very low primary-vapor concentrations, ion-induced or wall-mediated nucleation
+    channels may dominate, masking the trace-species effect entirely
 sources:
 - id: PMC-7449521
-  title: Molecular understanding of sulphuric acid–amine particle nucleation in the atmosphere
+  title: Molecular understanding of sulphuric acid–amine particle nucleation in the
+    atmosphere
   url: https://doi.org/10.1038/nature12663
 solves:
 - P-molecular-understanding-of-sulphuric-acid-amine-particle
@@ -206,6 +229,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

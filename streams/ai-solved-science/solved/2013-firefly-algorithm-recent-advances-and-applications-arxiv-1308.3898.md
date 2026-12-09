@@ -12,129 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: cc01e10e9d62eed33284cbede888c20eec09aed6e6ffbc57518de2491dd577f8
-one_sentence_insight: Firefly flashing brightness drives distance-decaying attraction that automatically
-  subdivides a population into subgroups swarming each mode simultaneously.
-the_trick: The light-absorption coefficient γ controls the average inter-group distance (1/√γ), enabling
-  the population to spontaneously decompose into independent subgroups around different optima without
-  any explicit clustering logic. A cooling randomization parameter α_t = α₀δ^t (with δ = 0.95–0.97) transitions
-  the swarm from broad exploration to focused exploitation over iterations.
-counterfactual: Setting γ = 0 eliminates the distance-dependent subdivision mechanism entirely, collapsing
-  FA into a variant of particle swarm optimisation that cannot simultaneously locate multiple optima in
-  multimodal landscapes. Without automatic subgroup decomposition, the algorithm must search modes sequentially,
-  incurring excessive computational cost.
+one_sentence_insight: Firefly flashing brightness drives distance-decaying attraction
+  that automatically subdivides a population into subgroups swarming each mode simultaneously.
+the_trick: The light-absorption coefficient γ controls the average inter-group distance
+  (1/√γ), enabling the population to spontaneously decompose into independent subgroups
+  around different optima without any explicit clustering logic. A cooling randomization
+  parameter α_t = α₀δ^t (with δ = 0.95–0.97) transitions the swarm from broad exploration
+  to focused exploitation over iterations.
+counterfactual: Setting γ = 0 eliminates the distance-dependent subdivision mechanism
+  entirely, collapsing FA into a variant of particle swarm optimisation that cannot
+  simultaneously locate multiple optima in multimodal landscapes. Without automatic
+  subgroup decomposition, the algorithm must search modes sequentially, incurring
+  excessive computational cost.
 enabling_conditions:
-- Brightness is monotonically mapped to objective function value so that brighter fireflies are genuinely
-  better solutions
-- Attractiveness decays exponentially with distance (β = β₀e^(-γr²)) so that only nearby fireflies form
-  tight subgroups
-- The absorption coefficient γ is set relative to problem scale L (γ = 1/√L) to match subgroup spacing
-  to landscape structure
-- Randomization parameter α_t cools from α₀ = 0.01L with δ = 0.95–0.97 to balance exploration and exploitation
-  over iterations
-- Population size n = 25–40 is sufficient for spontaneous subdivision while keeping computational complexity
-  O(n²t) tractable
+- Brightness is monotonically mapped to objective function value so that brighter
+  fireflies are genuinely better solutions
+- Attractiveness decays exponentially with distance (β = β₀e^(-γr²)) so that only
+  nearby fireflies form tight subgroups
+- The absorption coefficient γ is set relative to problem scale L (γ = 1/√L) to match
+  subgroup spacing to landscape structure
+- Randomization parameter α_t cools from α₀ = 0.01L with δ = 0.95–0.97 to balance
+  exploration and exploitation over iterations
+- Population size n = 25–40 is sufficient for spontaneous subdivision while keeping
+  computational complexity O(n²t) tractable
 problem_structure:
-  objects: A population of n candidate solutions (fireflies) in a d-dimensional continuous search space,
-    each characterized by a position vector and a brightness value derived from the objective function.
-  unknown: The global optimum (or set of global optima) of a highly nonlinear, multimodal objective function
-    in d dimensions.
-  constraints: Fireflies are unisex (any firefly can attract any other regardless of sex). Attractiveness
-    is proportional to brightness and decreases with distance. Brightness is determined solely by the
-    objective function landscape value.
-  objective: Minimize (or maximize) a multimodal objective function to a target accuracy (e.g., 10⁻⁵)
-    while minimizing the total number of function evaluations.
-  regime: Multimodal landscapes in moderate to high dimensions (d up to 256+), where the number of local
-    optima grows and sequential search becomes computationally prohibitive.
-  invariants: Each firefly's brightness is a deterministic function of its position via the objective
-    function. The attraction formula β = β₀e^(-γr²) is always non-negative and monotonically decreasing
-    in distance. The cooling schedule α_t = α₀δ^t is monotonically decreasing.
+  objects: A population of n candidate solutions (fireflies) in a d-dimensional continuous
+    search space, each characterized by a position vector and a brightness value derived
+    from the objective function.
+  unknown: The global optimum (or set of global optima) of a highly nonlinear, multimodal
+    objective function in d dimensions.
+  constraints: Fireflies are unisex (any firefly can attract any other regardless
+    of sex). Attractiveness is proportional to brightness and decreases with distance.
+    Brightness is determined solely by the objective function landscape value.
+  objective: Minimize (or maximize) a multimodal objective function to a target accuracy
+    (e.g., 10⁻⁵) while minimizing the total number of function evaluations.
+  regime: Multimodal landscapes in moderate to high dimensions (d up to 256+), where
+    the number of local optima grows and sequential search becomes computationally
+    prohibitive.
+  invariants: Each firefly's brightness is a deterministic function of its position
+    via the objective function. The attraction formula β = β₀e^(-γr²) is always non-negative
+    and monotonically decreasing in distance. The cooling schedule α_t = α₀δ^t is
+    monotonically decreasing.
 failed_attempts:
 - approach: Genetic Algorithms (GA) for global optimisation
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: GA required 25412 ± 1237 function evaluations on De Jong's function with d = 256 dimensions
-    to achieve 10⁻⁵ accuracy, making it computationally expensive compared to FA's 5657 ± 730 evaluations.
+  why_it_failed: GA required 25412 ± 1237 function evaluations on De Jong's function
+    with d = 256 dimensions to achieve 10⁻⁵ accuracy, making it computationally expensive
+    compared to FA's 5657 ± 730 evaluations.
   span: s:022
 - approach: Particle Swarm Optimisation (PSO) for global optimisation
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: PSO required 17040 ± 1123 function evaluations on De Jong's function (d = 256) to reach
-    10⁻⁵ accuracy, roughly three times more than FA, because it lacked automatic population subdivision
-    for multimodal landscapes.
+  why_it_failed: PSO required 17040 ± 1123 function evaluations on De Jong's function
+    (d = 256) to reach 10⁻⁵ accuracy, roughly three times more than FA, because it
+    lacked automatic population subdivision for multimodal landscapes.
   span: s:022
 - approach: Existing swarm intelligence algorithms without automatic population subdivision
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These algorithms treated multimodal landscapes as single-search problems, unable to automatically
-    decompose a population into subgroups that independently swarm around different modes, leading to
-    premature convergence on local optima or excessive sequential search cost.
+  why_it_failed: These algorithms treated multimodal landscapes as single-search problems,
+    unable to automatically decompose a population into subgroups that independently
+    swarm around different modes, leading to premature convergence on local optima
+    or excessive sequential search cost.
   span: s:020
 - approach: Intermittent search strategies for exploration-exploitation balance
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Intermittent search theory provided optimal exploration-exploitation ratios only for
-    2D cases with no general results for higher dimensions, and its predictions for iteration counts diverged
-    from actual FA behaviour in d ≥ 3.
+  why_it_failed: Intermittent search theory provided optimal exploration-exploitation
+    ratios only for 2D cases with no general results for higher dimensions, and its
+    predictions for iteration counts diverged from actual FA behaviour in d ≥ 3.
   span: s:033
 operator_interface:
   requires:
-  - A scalar objective function mapping candidate solutions to real-valued brightness (fitness) scores
-  - A bounded search space of characteristic scale L enabling parameterization of gamma = 1/sqrt(L)
-  - A population of candidate solutions (fireflies) initialized within the search domain
+  - A scalar objective function mapping candidate solutions to real-valued brightness
+    (fitness) scores
+  - A bounded search space of characteristic scale L enabling parameterization of
+    gamma = 1/sqrt(L)
+  - A population of candidate solutions (fireflies) initialized within the search
+    domain
   produces:
-  - A set of converged subgroups, each localized near a distinct mode of the objective landscape
+  - A set of converged subgroups, each localized near a distinct mode of the objective
+    landscape
   - An implicit clustering of the search space without explicit partition logic
   conflicts_with:
-  - Objective landscapes where brightness is non-monotone with quality (e.g., noisy or deceptive fitness)
-  - Problems requiring exact global optimality guarantees (stochastic convergence only)
+  - Objective landscapes where brightness is non-monotone with quality (e.g., noisy
+    or deceptive fitness)
+  - Problems requiring exact global optimality guarantees (stochastic convergence
+    only)
 operator_card:
   operator_class: evolutionary_or_program_search
-  abstract_form: 'A population of agents is coupled via a distance-decaying attractive force proportional
-    to a scalar quality signal, causing spontaneous subgroup formation around distinct optima while annealed
-    random noise transitions the system from global exploration to local exploitation.
+  abstract_form: 'A population of agents is coupled via a distance-decaying attractive
+    force proportional to a scalar quality signal, causing spontaneous subgroup formation
+    around distinct optima while annealed random noise transitions the system from
+    global exploration to local exploitation.
 
     '
-  before_state: 'A population of N candidate solutions distributed over a multimodal search space with
-    multiple local optima, no prior knowledge of mode locations or landscape structure.
+  before_state: 'A population of N candidate solutions distributed over a multimodal
+    search space with multiple local optima, no prior knowledge of mode locations
+    or landscape structure.
 
     '
-  obstacle: 'Without automatic population decomposition, a single-search strategy either converges prematurely
-    to one local optimum or must search sequentially, incurring exponential cost in dimensionality; existing
-    swarm methods lack a mechanism for simultaneous multi-mode exploration.
+  obstacle: 'Without automatic population decomposition, a single-search strategy
+    either converges prematurely to one local optimum or must search sequentially,
+    incurring exponential cost in dimensionality; existing swarm methods lack a mechanism
+    for simultaneous multi-mode exploration.
 
     '
-  transformation: 'Each agent updates its position by (1) moving toward brighter agents with force beta_0
-    * exp(-gamma * r^2), where r is pairwise distance and brightness maps to objective value, and (2)
-    adding annealed random displacement alpha_0 * delta^t * epsilon. The exponential distance decay with
-    coefficient gamma causes agents beyond ~1/sqrt(gamma) to effectively decouple, automatically partitioning
+  transformation: 'Each agent updates its position by (1) moving toward brighter agents
+    with force beta_0 * exp(-gamma * r^2), where r is pairwise distance and brightness
+    maps to objective value, and (2) adding annealed random displacement alpha_0 *
+    delta^t * epsilon. The exponential distance decay with coefficient gamma causes
+    agents beyond ~1/sqrt(gamma) to effectively decouple, automatically partitioning
     the population into subgroups around distinct modes.
 
     '
-  invariant_exploited: 'The exponential distance-decay kernel exp(-gamma * r^2) creates a natural length
-    scale 1/sqrt(gamma) that acts as an implicit clustering radius, enabling spontaneous population subdivision
-    without explicit clustering logic; the annealing schedule delta^t monotonically shifts the exploration-exploitation
+  invariant_exploited: 'The exponential distance-decay kernel exp(-gamma * r^2) creates
+    a natural length scale 1/sqrt(gamma) that acts as an implicit clustering radius,
+    enabling spontaneous population subdivision without explicit clustering logic;
+    the annealing schedule delta^t monotonically shifts the exploration-exploitation
     balance.
 
     '
-  cost_paid: 'O(n^2 * t) pairwise distance evaluations per iteration (quadratic in population size); parameter
-    tuning of gamma relative to problem scale L; stochastic convergence with no deterministic optimality
-    guarantee; exponential scaling of required iterations with dimensionality d for certain landscape
-    classes.
+  cost_paid: 'O(n^2 * t) pairwise distance evaluations per iteration (quadratic in
+    population size); parameter tuning of gamma relative to problem scale L; stochastic
+    convergence with no deterministic optimality guarantee; exponential scaling of
+    required iterations with dimensionality d for certain landscape classes.
 
     '
   preconditions:
-  - Objective function is evaluable as a scalar brightness/fitness value for each candidate
-  - Search space has a known or estimable characteristic scale L for setting gamma = 1/sqrt(L)
+  - Objective function is evaluable as a scalar brightness/fitness value for each
+    candidate
+  - Search space has a known or estimable characteristic scale L for setting gamma
+    = 1/sqrt(L)
   - Population size n is chosen in range 25-40 for tractable O(n^2) cost
-  - Annealing parameters alpha_0 = 0.01*L and delta in [0.95, 0.97] are set to balance exploration-exploitation
+  - Annealing parameters alpha_0 = 0.01*L and delta in [0.95, 0.97] are set to balance
+    exploration-exploitation
   failure_modes:
-  - Setting gamma = 0 eliminates subdivision, collapsing the operator into a PSO-like variant that cannot
-    locate multiple optima simultaneously
-  - In very high dimensions (d >> 10), required iterations grow exponentially, making convergence impractical
-  - If the objective landscape is deceptive (brightness inversely correlated with quality), attraction
-    pulls agents toward worse solutions
-  - Optimal exploration-exploitation ratio Q ~ 0.2 is theoretically grounded only for 2D; higher-dimensional
-    extrapolation may fail
+  - Setting gamma = 0 eliminates subdivision, collapsing the operator into a PSO-like
+    variant that cannot locate multiple optima simultaneously
+  - In very high dimensions (d >> 10), required iterations grow exponentially, making
+    convergence impractical
+  - If the objective landscape is deceptive (brightness inversely correlated with
+    quality), attraction pulls agents toward worse solutions
+  - Optimal exploration-exploitation ratio Q ~ 0.2 is theoretically grounded only
+    for 2D; higher-dimensional extrapolation may fail
 sources:
 - id: ARXIV-1308.3898
   title: 'Firefly algorithm: recent advances and applications'
@@ -151,9 +173,9 @@ breaks_obstacle:
 depends_on:
 - id: ARXIV-1003.1409
   span: s:007
-  reason: This paper is the original Firefly Algorithm paper by Yang (2010) that introduced the three
-    idealized rules, attractiveness formula, and subdivision mechanism; the 2013 survey explicitly builds
-    on and extends it.
+  reason: This paper is the original Firefly Algorithm paper by Yang (2010) that introduced
+    the three idealized rules, attractiveness formula, and subdivision mechanism;
+    the 2013 survey explicitly builds on and extends it.
 combines_with: []
 provenance:
   memory_snapshot_sha: c020e3ccb1c8
@@ -185,6 +207,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-7612213
 kind: solved_problem
-title: Accurate prediction of protein structures and interactions using a three-track neural network
+title: Accurate prediction of protein structures and interactions using a three-track
+  neural network
 year: 2021
 streams:
 - biology-genetics
@@ -12,148 +13,170 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 6b8e803f3de3d86e0eebe1371213b97bb040ca5ec3d299b13ba8ffc8d6968cac
-one_sentence_insight: Simultaneously reasoning at 1D sequence, 2D distance map, and 3D coordinate levels
-  in a three-track network extracts sequence–structure relationships more effectively than processing
-  only two representations sequentially.
-the_trick: A third parallel processing track operating on 3D backbone coordinates is added alongside the
-  existing 1D sequence and 2D distance-map tracks, with bidirectional connections between all three tracks.
-  Information flows back and forth between tracks during representation learning, allowing the network
-  to collectively reason about relationships within and between sequences, distances, and coordinates
-  simultaneously rather than deferring 3D reasoning until after 1D and 2D processing is complete.
-counterfactual: Without the third 3D coordinate track, reasoning about atomic coordinates happens only
-  after 1D and 2D processing is finished, which prevents the network from tightly coupling sequence, residue-residue
-  distances, orientations, and coordinates during the critical representation-learning phase. Two-track
-  attention models performed considerably better than earlier methods but still fell short of three-track
-  performance on CASP14 targets.
+one_sentence_insight: Simultaneously reasoning at 1D sequence, 2D distance map, and
+  3D coordinate levels in a three-track network extracts sequence–structure relationships
+  more effectively than processing only two representations sequentially.
+the_trick: A third parallel processing track operating on 3D backbone coordinates
+  is added alongside the existing 1D sequence and 2D distance-map tracks, with bidirectional
+  connections between all three tracks. Information flows back and forth between tracks
+  during representation learning, allowing the network to collectively reason about
+  relationships within and between sequences, distances, and coordinates simultaneously
+  rather than deferring 3D reasoning until after 1D and 2D processing is complete.
+counterfactual: Without the third 3D coordinate track, reasoning about atomic coordinates
+  happens only after 1D and 2D processing is finished, which prevents the network
+  from tightly coupling sequence, residue-residue distances, orientations, and coordinates
+  during the critical representation-learning phase. Two-track attention models performed
+  considerably better than earlier methods but still fell short of three-track performance
+  on CASP14 targets.
 enabling_conditions:
-- Multiple sequence alignments (MSAs) from large protein sequence databases providing evolutionary co-evolution
-  signal at the 1D level
-- Attention mechanisms applied at all three representation levels (1D, 2D, 3D) to capture long-range interactions
-- Bidirectional cross-track connections allowing iterative refinement of all three representations in
-  parallel
-- Sufficient GPU memory to train and run three parallel tracks with attention (24G TITAN RTX class hardware)
-- Known PDB structural database to supply evolutionary templates and co-evolution statistics
+- Multiple sequence alignments (MSAs) from large protein sequence databases providing
+  evolutionary co-evolution signal at the 1D level
+- Attention mechanisms applied at all three representation levels (1D, 2D, 3D) to
+  capture long-range interactions
+- Bidirectional cross-track connections allowing iterative refinement of all three
+  representations in parallel
+- Sufficient GPU memory to train and run three parallel tracks with attention (24G
+  TITAN RTX class hardware)
+- Known PDB structural database to supply evolutionary templates and co-evolution
+  statistics
 problem_structure:
-  objects: Amino acid sequences, multiple sequence alignments (MSAs), residue-residue distance maps (2D
-    matrices), and 3D backbone atomic coordinates (N × 3 × 3 tensors for N residues).
-  unknown: The three-dimensional backbone coordinates of a protein (or multi-chain complex) given only
-    its amino acid sequence and evolutionary alignment information.
-  constraints: Physical chain connectivity and bond geometry must be satisfied; residue-residue distances
-    must be consistent with known physical contact ranges; multi-chain complexes must respect inter-chain
-    interface geometry; predictions must generalize to sequences with no close structural homologs in
-    the PDB.
-  objective: Minimize the distance between predicted and experimentally determined backbone coordinates,
-    measured by metrics such as Cα-RMSD and GDT-TS scores, across single-chain and multi-chain protein
-    targets.
-  regime: Large-N regime (proteins of hundreds of residues), sparse-template regime (few or no close homologs
-    in PDB), and blind prediction regime (no experimental structure available at inference time).
-  invariants: Co-evolutionary couplings between residue positions are conserved across homologs; backbone
-    bond lengths and angles are physically constrained; distance maps must be triangle-inequality consistent
-    with embeddable 3D coordinates.
+  objects: Amino acid sequences, multiple sequence alignments (MSAs), residue-residue
+    distance maps (2D matrices), and 3D backbone atomic coordinates (N × 3 × 3 tensors
+    for N residues).
+  unknown: The three-dimensional backbone coordinates of a protein (or multi-chain
+    complex) given only its amino acid sequence and evolutionary alignment information.
+  constraints: Physical chain connectivity and bond geometry must be satisfied; residue-residue
+    distances must be consistent with known physical contact ranges; multi-chain complexes
+    must respect inter-chain interface geometry; predictions must generalize to sequences
+    with no close structural homologs in the PDB.
+  objective: Minimize the distance between predicted and experimentally determined
+    backbone coordinates, measured by metrics such as Cα-RMSD and GDT-TS scores, across
+    single-chain and multi-chain protein targets.
+  regime: Large-N regime (proteins of hundreds of residues), sparse-template regime
+    (few or no close homologs in PDB), and blind prediction regime (no experimental
+    structure available at inference time).
+  invariants: Co-evolutionary couplings between residue positions are conserved across
+    homologs; backbone bond lengths and angles are physically constrained; distance
+    maps must be triangle-inequality consistent with embeddable 3D coordinates.
 failed_attempts:
-- approach: Sequential two-track processing (1D MSA then 2D distance map, deferring 3D coordinates)
+- approach: Sequential two-track processing (1D MSA then 2D distance map, deferring
+    3D coordinates)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior two-track approaches processed 1D sequence alignment and 2D distance matrix information
-    in parallel but deferred reasoning about 3D atomic coordinates until after the 1D and 2D processing
-    was complete, meaning the network could not simultaneously reason about relationships within and between
-    sequences, distances, and coordinates during the critical representation-learning phase.
+  why_it_failed: Prior two-track approaches processed 1D sequence alignment and 2D
+    distance matrix information in parallel but deferred reasoning about 3D atomic
+    coordinates until after the 1D and 2D processing was complete, meaning the network
+    could not simultaneously reason about relationships within and between sequences,
+    distances, and coordinates during the critical representation-learning phase.
   span: s:005
 - approach: Two-track attention-based architectures (improved trRosetta variants)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The two-track model with attention-based architectures for the 1D and 2D tracks performed
-    considerably better than trRosetta but still fell short of AlphaFold2 on CASP14 targets, indicating
-    that two-track reasoning was insufficient to fully capture sequence–structure relationships.
+  why_it_failed: The two-track model with attention-based architectures for the 1D
+    and 2D tracks performed considerably better than trRosetta but still fell short
+    of AlphaFold2 on CASP14 targets, indicating that two-track reasoning was insufficient
+    to fully capture sequence–structure relationships.
   span: s:004
-- approach: Traditional rigid-body docking of individually modeled subunits for protein complexes
+- approach: Traditional rigid-body docking of individually modeled subunits for protein
+    complexes
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Building accurate models of multi-chain protein–protein complexes from sequence information
-    alone traditionally required modeling individual subunits followed by rigid-body docking, a slow and
-    error-prone pipeline that accumulated errors at each stage.
+  why_it_failed: Building accurate models of multi-chain protein–protein complexes
+    from sequence information alone traditionally required modeling individual subunits
+    followed by rigid-body docking, a slow and error-prone pipeline that accumulated
+    errors at each stage.
   span: s:021
 - approach: Hardware-limited model scaling for three-track processing
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Hardware memory limitations constrained the size of models that could be trained, particularly
-    when extending to three-dimensional coordinate processing, and RoseTTAFold used only the top 1000
-    sequences due to memory limitations, which may explain why performance on CASP14 targets was still
-    not as good as AlphaFold2.
+  why_it_failed: Hardware memory limitations constrained the size of models that could
+    be trained, particularly when extending to three-dimensional coordinate processing,
+    and RoseTTAFold used only the top 1000 sequences due to memory limitations, which
+    may explain why performance on CASP14 targets was still not as good as AlphaFold2.
   span: s:006
 operator_interface:
   requires:
-  - Multiple sequence alignments (or equivalent evolutionary co-evolution features) available as 1D input
-    representation
-  - A learnable 2D pairwise-distance representation initialized or parameterized from the 1D track
-  - A 3D coordinate representation (backbone or equivalent geometric frame) that can be iteratively refined
+  - Multiple sequence alignments (or equivalent evolutionary co-evolution features)
+    available as 1D input representation
+  - A learnable 2D pairwise-distance representation initialized or parameterized from
+    the 1D track
+  - A 3D coordinate representation (backbone or equivalent geometric frame) that can
+    be iteratively refined
   - Sufficient GPU memory to hold all three tracks simultaneously during forward pass
   produces:
-  - A 3D structural prediction refined through simultaneous multi-level reasoning across sequence, pairwise-distance,
-    and coordinate representations
-  - Single-pass inference output (no iterative sampling or multi-day optimization required)
+  - A 3D structural prediction refined through simultaneous multi-level reasoning
+    across sequence, pairwise-distance, and coordinate representations
+  - Single-pass inference output (no iterative sampling or multi-day optimization
+    required)
   - Multi-chain complex predictions from sequence alone without explicit subunit docking
   conflicts_with:
-  - When hardware memory constraints force truncation of the 1D track (e.g., limiting MSA depth), the
-    cross-track attention degrades toward a two-track model and loses the simultaneous-reasoning advantage
-  - When the target has no evolutionary signal (orphan sequences), the 1D track provides no useful co-evolution
-    features, starving the cross-attention mechanism
+  - When hardware memory constraints force truncation of the 1D track (e.g., limiting
+    MSA depth), the cross-track attention degrades toward a two-track model and loses
+    the simultaneous-reasoning advantage
+  - When the target has no evolutionary signal (orphan sequences), the 1D track provides
+    no useful co-evolution features, starving the cross-attention mechanism
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A multi-track neural architecture partitions a structured prediction problem into parallel
-    processing tracks at distinct representational scales (1D, 2D, 3D), with bidirectional cross-track
-    attention enabling simultaneous iterative refinement across all scales rather than sequential pipeline
-    processing.
+  abstract_form: 'A multi-track neural architecture partitions a structured prediction
+    problem into parallel processing tracks at distinct representational scales (1D,
+    2D, 3D), with bidirectional cross-track attention enabling simultaneous iterative
+    refinement across all scales rather than sequential pipeline processing.
 
     '
-  before_state: 'A prediction problem where relevant information is distributed across multiple representational
-    scales (sequential/alignment-level, pairwise/relational-level, and geometric/coordinate-level), and
-    prior architectures process these scales sequentially—deferring the finest-scale reasoning until coarser
-    scales are fully resolved.
+  before_state: 'A prediction problem where relevant information is distributed across
+    multiple representational scales (sequential/alignment-level, pairwise/relational-level,
+    and geometric/coordinate-level), and prior architectures process these scales
+    sequentially—deferring the finest-scale reasoning until coarser scales are fully
+    resolved.
 
     '
-  obstacle: 'Sequential processing of representational scales creates a bottleneck: the network cannot
-    simultaneously reason about relationships within and between scales during the critical representation-learning
-    phase, because the finest-scale representation is only constructed after coarser scales are finalized,
-    preventing tight coupling across scales.
+  obstacle: 'Sequential processing of representational scales creates a bottleneck:
+    the network cannot simultaneously reason about relationships within and between
+    scales during the critical representation-learning phase, because the finest-scale
+    representation is only constructed after coarser scales are finalized, preventing
+    tight coupling across scales.
 
     '
-  transformation: 'Construct three parallel processing tracks operating at 1D (sequence/alignment), 2D
-    (pairwise distance/relational), and 3D (coordinate/geometric) representations, each employing attention
-    mechanisms. Connect all tracks with bidirectional information flow so that each track''s representation
-    is iteratively updated by attending to the other two tracks, enabling collective multi-scale reasoning
-    in a single forward pass.
+  transformation: 'Construct three parallel processing tracks operating at 1D (sequence/alignment),
+    2D (pairwise distance/relational), and 3D (coordinate/geometric) representations,
+    each employing attention mechanisms. Connect all tracks with bidirectional information
+    flow so that each track''s representation is iteratively updated by attending
+    to the other two tracks, enabling collective multi-scale reasoning in a single
+    forward pass.
 
     '
-  invariant_exploited: 'The structural correspondence between representations at different scales (e.g.,
-    residue-residue distances in 2D are geometrically determined by 3D coordinates; co-evolution signals
-    in 1D correlate with spatial proximity in 3D) allows cross-track attention to propagate constraints
-    across scales, effectively enforcing consistency without requiring explicit geometric or physical
-    constraints.
+  invariant_exploited: 'The structural correspondence between representations at different
+    scales (e.g., residue-residue distances in 2D are geometrically determined by
+    3D coordinates; co-evolution signals in 1D correlate with spatial proximity in
+    3D) allows cross-track attention to propagate constraints across scales, effectively
+    enforcing consistency without requiring explicit geometric or physical constraints.
 
     '
-  cost_paid: 'Triple the memory footprint compared to a two-track model (three parallel tracks plus cross-attention
-    weight matrices), constraining MSA depth to ~1000 sequences on available hardware; inference still
-    requires ~1.5 hours per target on a single GPU, and accuracy remains below the best-performing system
-    that uses larger models and more compute.
+  cost_paid: 'Triple the memory footprint compared to a two-track model (three parallel
+    tracks plus cross-attention weight matrices), constraining MSA depth to ~1000
+    sequences on available hardware; inference still requires ~1.5 hours per target
+    on a single GPU, and accuracy remains below the best-performing system that uses
+    larger models and more compute.
 
     '
   preconditions:
-  - At least two distinct representational scales with known structural correspondence must be identifiable
-    for the problem domain
-  - A source of co-evolutionary or relational signal must be available to populate the coarsest track
-    (1D)
-  - Hardware must support simultaneous storage and gradient computation across all tracks
+  - At least two distinct representational scales with known structural correspondence
+    must be identifiable for the problem domain
+  - A source of co-evolutionary or relational signal must be available to populate
+    the coarsest track (1D)
+  - Hardware must support simultaneous storage and gradient computation across all
+    tracks
   failure_modes:
-  - When memory constraints force aggressive truncation of the coarsest track's input (e.g., MSA depth),
-    the three-track advantage collapses toward two-track performance
-  - When no meaningful signal exists at one of the tracks (e.g., no evolutionary homologs for the 1D track),
-    cross-attention propagates noise rather than useful constraints
-  - The accuracy predictor cannot reliably distinguish improved iterative-refinement outputs from single-pass
-    predictions, limiting the benefit of the refinement loop
+  - When memory constraints force aggressive truncation of the coarsest track's input
+    (e.g., MSA depth), the three-track advantage collapses toward two-track performance
+  - When no meaningful signal exists at one of the tracks (e.g., no evolutionary homologs
+    for the 1D track), cross-attention propagates noise rather than useful constraints
+  - The accuracy predictor cannot reliably distinguish improved iterative-refinement
+    outputs from single-pass predictions, limiting the benefit of the refinement loop
 sources:
 - id: PMC-7612213
-  title: Accurate prediction of protein structures and interactions using a three-track neural network
+  title: Accurate prediction of protein structures and interactions using a three-track
+    neural network
   url: https://doi.org/10.1126/science.abj8754
 solves:
 - P-accurate-prediction-of-protein-structures-and-interactio
@@ -195,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

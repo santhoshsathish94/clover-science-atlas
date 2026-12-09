@@ -12,129 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: a5b4ffd7dff12c64f4ac2bcd5a0b8b1ce0c51cff05b3bf7058970866c17b93aa
-one_sentence_insight: Linear mixed-effects models unify fixed and random effects into one framework, but
-  inconsistent reporting across 400 papers threatens future synthesis of psychological findings.
-the_trick: Simultaneously estimate fixed effects (the experimental manipulations of interest) and random
-  effects (variance attributable to participants, items, or other sampling units) within a single model,
-  thereby accounting for correlated observations in repeated-measures designs without aggregating data.
-  Random intercepts capture baseline differences between sampling units while random slopes capture unit-specific
-  sensitivity to experimental conditions, and the variance-covariance structure ties them together.
-counterfactual: Without jointly modeling fixed and random effects, researchers must aggregate data into
-  means and apply ANOVA, which either ignores item-level variation (producing the language-as-fixed-effect
-  fallacy) or ignores participant-level variation, leading to inflated Type I error rates and spurious
-  experimental conclusions.
+one_sentence_insight: Linear mixed-effects models unify fixed and random effects into
+  one framework, but inconsistent reporting across 400 papers threatens future synthesis
+  of psychological findings.
+the_trick: Simultaneously estimate fixed effects (the experimental manipulations of
+  interest) and random effects (variance attributable to participants, items, or other
+  sampling units) within a single model, thereby accounting for correlated observations
+  in repeated-measures designs without aggregating data. Random intercepts capture
+  baseline differences between sampling units while random slopes capture unit-specific
+  sensitivity to experimental conditions, and the variance-covariance structure ties
+  them together.
+counterfactual: Without jointly modeling fixed and random effects, researchers must
+  aggregate data into means and apply ANOVA, which either ignores item-level variation
+  (producing the language-as-fixed-effect fallacy) or ignores participant-level variation,
+  leading to inflated Type I error rates and spurious experimental conclusions.
 enabling_conditions:
-- Repeated-measures or multi-stage sampling design where observations are correlated within participants
-  or items
-- Ability to estimate variance components for random intercepts and random slopes simultaneously
-- Adoption of a standardized reporting format for complete model outputs including all variance components,
-  correlations, and fixed-effect estimates
+- Repeated-measures or multi-stage sampling design where observations are correlated
+  within participants or items
+- Ability to estimate variance components for random intercepts and random slopes
+  simultaneously
+- Adoption of a standardized reporting format for complete model outputs including
+  all variance components, correlations, and fixed-effect estimates
 problem_structure:
-  objects: Observational data indexed by participants and items (or other sampling units), each observation
-    carrying a continuous or binary outcome, a set of fixed-effect predictors (experimental conditions,
-    continuous covariates), and membership labels identifying the sampling unit.
-  unknown: The fixed-effect coefficients (population-level experimental effects) and the variance-covariance
-    parameters governing random intercepts, random slopes, and their correlations across sampling units.
-  constraints: Observations within the same participant or item are correlated and must not be treated
-    as independent; random intercepts must sum to zero by construction; the variance-covariance structure
-    must be positive semi-definite; model choices at each analytic decision point are not unique, creating
-    a garden of forking paths.
-  objective: Unbiased estimation of fixed effects while correctly partitioning variance into sampling-unit-level
-    and residual components, achieving proper Type I error control and enabling reproducible, synthesizable
-    reporting.
-  regime: Finite-sample regime typical of psychological experiments with moderate numbers of participants
-    and items (tens to hundreds), where asymptotic approximations for variance components may be unreliable
-    and where the ratio of observations to parameters is not large.
-  invariants: The grand mean across all observations is preserved; random intercept deviations sum to
-    zero; the total variance decomposes additively into random-effect variance and residual variance;
-    fixed-effect estimates are invariant to the parameterization of the random-effects structure when
-    the model is correctly specified.
+  objects: Observational data indexed by participants and items (or other sampling
+    units), each observation carrying a continuous or binary outcome, a set of fixed-effect
+    predictors (experimental conditions, continuous covariates), and membership labels
+    identifying the sampling unit.
+  unknown: The fixed-effect coefficients (population-level experimental effects) and
+    the variance-covariance parameters governing random intercepts, random slopes,
+    and their correlations across sampling units.
+  constraints: Observations within the same participant or item are correlated and
+    must not be treated as independent; random intercepts must sum to zero by construction;
+    the variance-covariance structure must be positive semi-definite; model choices
+    at each analytic decision point are not unique, creating a garden of forking paths.
+  objective: Unbiased estimation of fixed effects while correctly partitioning variance
+    into sampling-unit-level and residual components, achieving proper Type I error
+    control and enabling reproducible, synthesizable reporting.
+  regime: Finite-sample regime typical of psychological experiments with moderate
+    numbers of participants and items (tens to hundreds), where asymptotic approximations
+    for variance components may be unreliable and where the ratio of observations
+    to parameters is not large.
+  invariants: The grand mean across all observations is preserved; random intercept
+    deviations sum to zero; the total variance decomposes additively into random-effect
+    variance and residual variance; fixed-effect estimates are invariant to the parameterization
+    of the random-effects structure when the model is correctly specified.
 failed_attempts:
-- approach: By-participants ANOVA (F1 analysis) — averaging over items and comparing participant means
+- approach: By-participants ANOVA (F1 analysis) — averaging over items and comparing
+    participant means
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Aggregating over items and ignoring random variation among stimulus items means significant
-    effects may be driven by uncontrolled item-level variation rather than genuine experimental effects,
-    a problem termed the language-as-fixed-effect fallacy.
+  why_it_failed: Aggregating over items and ignoring random variation among stimulus
+    items means significant effects may be driven by uncontrolled item-level variation
+    rather than genuine experimental effects, a problem termed the language-as-fixed-effect
+    fallacy.
   span: s:029
-- approach: By-items ANOVA (F2 analysis) — averaging over participants and comparing item means
+- approach: By-items ANOVA (F2 analysis) — averaging over participants and comparing
+    item means
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: By-items regression analyses fail to account for random between-participants differences,
-    reversing the confounding problem of F1 analyses and leaving participant-level variance unmodeled.
+  why_it_failed: By-items regression analyses fail to account for random between-participants
+    differences, reversing the confounding problem of F1 analyses and leaving participant-level
+    variance unmodeled.
   span: s:031
 - approach: Quasi-F ratio (minF') combining F1 and F2 analyses
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: While minF' achieves good Type I error control, it cannot naturally handle continuous
-    predictors and cannot model complex random-effects structures such as random slopes or correlated
-    variance components across conditions.
+  why_it_failed: While minF' achieves good Type I error control, it cannot naturally
+    handle continuous predictors and cannot model complex random-effects structures
+    such as random slopes or correlated variance components across conditions.
   span: s:031
 operator_interface:
   requires:
-  - Observations are grouped by at least one sampling unit (participant, item, cluster) inducing within-group
-    correlation
-  - A fixed-effects design matrix is specified for the experimental manipulations of interest
-  - Random-effects structure (intercepts and/or slopes) is specified for each grouping factor
+  - Observations are grouped by at least one sampling unit (participant, item, cluster)
+    inducing within-group correlation
+  - A fixed-effects design matrix is specified for the experimental manipulations
+    of interest
+  - Random-effects structure (intercepts and/or slopes) is specified for each grouping
+    factor
   - Sufficient observations per grouping unit to estimate unit-level variance components
   produces:
-  - Simultaneous fixed-effect estimates and variance-component estimates for all grouping factors
+  - Simultaneous fixed-effect estimates and variance-component estimates for all grouping
+    factors
   - Variance-covariance structure of random slopes and intercepts across conditions
   - Standardized reporting template enabling downstream meta-analytic synthesis
   conflicts_with:
   - Grouping factors with too few levels to reliably estimate variance components
-  - Designs where all grouping-factor levels are exhaustively sampled (no random sampling assumption)
-  - Situations where the random-effects distribution is severely non-Gaussian without transformation
+  - Designs where all grouping-factor levels are exhaustively sampled (no random sampling
+    assumption)
+  - Situations where the random-effects distribution is severely non-Gaussian without
+    transformation
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Decompose total variance into a fixed-effects signal subspace and a random-effects nuisance
-    subspace per grouping factor, estimating both simultaneously so that fixed-effect inference is orthogonalized
-    against unit-level heterogeneity without discarding within-unit observations.
+  abstract_form: 'Decompose total variance into a fixed-effects signal subspace and
+    a random-effects nuisance subspace per grouping factor, estimating both simultaneously
+    so that fixed-effect inference is orthogonalized against unit-level heterogeneity
+    without discarding within-unit observations.
 
     '
-  before_state: 'A dataset of correlated observations indexed by multiple grouping factors (e.g., repeated
-    measures within units), where between-unit variability acts as a confounding nuisance and prior approaches
-    either aggregate away within-unit information or treat unit effects as fixed parameters consuming
-    degrees of freedom.
+  before_state: 'A dataset of correlated observations indexed by multiple grouping
+    factors (e.g., repeated measures within units), where between-unit variability
+    acts as a confounding nuisance and prior approaches either aggregate away within-unit
+    information or treat unit effects as fixed parameters consuming degrees of freedom.
 
     '
-  obstacle: 'When observations are correlated within sampling units, ignoring unit-level random variation
-    inflates Type I error (the language-as-fixed-effect fallacy); aggregating to unit means to remove
-    correlation destroys within-unit information and cannot naturally handle continuous predictors or
-    complex crossed random-effects structures.
+  obstacle: 'When observations are correlated within sampling units, ignoring unit-level
+    random variation inflates Type I error (the language-as-fixed-effect fallacy);
+    aggregating to unit means to remove correlation destroys within-unit information
+    and cannot naturally handle continuous predictors or complex crossed random-effects
+    structures.
 
     '
-  transformation: 'Augment the fixed-effects linear predictor with unit-specific random intercepts and/or
-    random slopes drawn from a common distribution, then jointly estimate fixed-effect coefficients and
-    variance-covariance components of the random effects via (RE)ML, thereby partialling out unit-level
-    nuisance variance while retaining all observations at the individual-trial level.
+  transformation: 'Augment the fixed-effects linear predictor with unit-specific random
+    intercepts and/or random slopes drawn from a common distribution, then jointly
+    estimate fixed-effect coefficients and variance-covariance components of the random
+    effects via (RE)ML, thereby partialling out unit-level nuisance variance while
+    retaining all observations at the individual-trial level.
 
     '
-  invariant_exploited: 'Orthogonal decomposition of total variance into between-unit and within-unit components;
-    the random-effects distribution absorbs unit-level heterogeneity so that fixed-effect estimates are
-    invariant to which particular units were sampled (generalizability across the sampling frame).
+  invariant_exploited: 'Orthogonal decomposition of total variance into between-unit
+    and within-unit components; the random-effects distribution absorbs unit-level
+    heterogeneity so that fixed-effect estimates are invariant to which particular
+    units were sampled (generalizability across the sampling frame).
 
     '
-  cost_paid: 'Estimation of additional variance-covariance parameters (one or more per grouping factor),
-    increasing model complexity and computational cost; risk of overfitting when grouping factors have
-    few levels; reliance on distributional assumptions (typically Gaussian random effects) whose violation
-    inflates standard errors.
+  cost_paid: 'Estimation of additional variance-covariance parameters (one or more
+    per grouping factor), increasing model complexity and computational cost; risk
+    of overfitting when grouping factors have few levels; reliance on distributional
+    assumptions (typically Gaussian random effects) whose violation inflates standard
+    errors.
 
     '
   preconditions:
   - At least one grouping factor with a random sample of levels (not exhaustive enumeration)
-  - Sufficient observations per grouping level to identify unit-level variance (rule of thumb ≥ 5–6 levels,
-    more for slopes)
-  - Correctly specified random-effects structure matching the sampling design (crossed vs. nested)
+  - Sufficient observations per grouping level to identify unit-level variance (rule
+    of thumb ≥ 5–6 levels, more for slopes)
+  - Correctly specified random-effects structure matching the sampling design (crossed
+    vs. nested)
   - Conditional independence of observations given random and fixed effects
   failure_modes:
-  - Singular fit when the random-effects structure is over-parameterized relative to the data (e.g., maximal
-    random structure with few levels)
-  - Biased variance-component estimates when the Gaussian random-effects assumption is severely violated
-  - Garden-of-forking-paths multiplicity: different defensible choices of random-effects structure yield
-      materially different fixed-effect inferences, undermining reproducibility without standardized reporting
-  - Computational non-convergence for complex crossed structures with large datasets or near-boundary
-    variance estimates
+  - Singular fit when the random-effects structure is over-parameterized relative
+    to the data (e.g., maximal random structure with few levels)
+  - Biased variance-component estimates when the Gaussian random-effects assumption
+    is severely violated
+  - Garden-of-forking-paths multiplicity: different defensible choices of random-effects
+      structure yield materially different fixed-effect inferences, undermining reproducibility
+      without standardized reporting
+  - Computational non-convergence for complex crossed structures with large datasets
+    or near-boundary variance estimates
 sources:
 - id: W2920871702
   title: Best practice guidance for linear mixed-effects models in psychological science
@@ -181,6 +205,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

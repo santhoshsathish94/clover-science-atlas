@@ -12,121 +12,143 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: 55b9aa4d3c8593133cd62412dd8d230643e37d830079fedd6a2f562795be6eb4
-one_sentence_insight: The CNS learns novel force fields by composing an internal model represented in
-  joint-torque coordinates, not end-point force coordinates.
-the_trick: Train subjects in a velocity-dependent force field via a robot manipulandum, then remove the
-  field and observe aftereffect trajectories that reveal the internal model's structure. Test generalization
-  across different workspace positions to determine whether the model is encoded in end-point or joint
-  coordinates.
-counterfactual: Without the field-removal and workspace-transfer tests, the curved hook trajectories and
-  aftereffects would remain unexplained, with no way to predict trajectory shape upon field removal or
-  distinguish joint-torque from end-point-force encoding.
+one_sentence_insight: The CNS learns novel force fields by composing an internal model
+  represented in joint-torque coordinates, not end-point force coordinates.
+the_trick: Train subjects in a velocity-dependent force field via a robot manipulandum,
+  then remove the field and observe aftereffect trajectories that reveal the internal
+  model's structure. Test generalization across different workspace positions to determine
+  whether the model is encoded in end-point or joint coordinates.
+counterfactual: Without the field-removal and workspace-transfer tests, the curved
+  hook trajectories and aftereffects would remain unexplained, with no way to predict
+  trajectory shape upon field removal or distinguish joint-torque from end-point-force
+  encoding.
 enabling_conditions:
-- Robot manipulandum capable of imposing precise velocity-dependent force fields at 100 Hz sampling
+- Robot manipulandum capable of imposing precise velocity-dependent force fields at
+  100 Hz sampling
 - Ability to remove the force field abruptly and observe aftereffect trajectories
-- Multiple workspace positions available to test spatial generalization of the learned model
+- Multiple workspace positions available to test spatial generalization of the learned
+  model
 - Sufficient practice trials (1000+) to allow internal-model composition to stabilize
 problem_structure:
-  objects: Velocity-dependent force field f = B·ẋ imposed on a hand-held end-effector; hand trajectories
-    in 2D workspace; joint-torque commands; 2×2 coupling matrix B mapping hand velocity to force.
-  unknown: The coordinate system (joint-torque vs. end-point force) in which the CNS encodes its internal
-    model of the force-field dynamics, and the temporal profile of internal-model composition during practice.
-  constraints: Force field is strictly linear in velocity (f = B·ẋ); movements are planar reaching; the
-    visuomotor transformation chain from retinocentric to shoulder-centered coordinates must be traversed;
-    feedback corrections are confounded with feedforward compensation unless separated by field-removal
+  objects: Velocity-dependent force field f = B·ẋ imposed on a hand-held end-effector;
+    hand trajectories in 2D workspace; joint-torque commands; 2×2 coupling matrix
+    B mapping hand velocity to force.
+  unknown: The coordinate system (joint-torque vs. end-point force) in which the CNS
+    encodes its internal model of the force-field dynamics, and the temporal profile
+    of internal-model composition during practice.
+  constraints: Force field is strictly linear in velocity (f = B·ẋ); movements are
+    planar reaching; the visuomotor transformation chain from retinocentric to shoulder-centered
+    coordinates must be traversed; feedback corrections are confounded with feedforward
+    compensation unless separated by field-removal tests.
+  objective: Identify the neural representation of the learned dynamics by decomposing
+    aftereffect trajectories into feedforward internal-model predictions versus feedback
+    corrections, and determine the coordinate frame of encoding via spatial generalization
     tests.
-  objective: Identify the neural representation of the learned dynamics by decomposing aftereffect trajectories
-    into feedforward internal-model predictions versus feedback corrections, and determine the coordinate
-    frame of encoding via spatial generalization tests.
-  regime: Single-trial reaching movements in a 2D horizontal plane with moderate-to-high force-field gains;
-    practice spans hundreds to thousands of trials; workspace positions are discrete (left vs. right)
-    rather than continuous.
-  invariants: The kinematic plan for straight-line reaching is preserved across force-field conditions;
-    the force field is time-invariant during each training block; the minimum-jerk velocity profile emerges
-    as practice converges regardless of field parameters.
+  regime: Single-trial reaching movements in a 2D horizontal plane with moderate-to-high
+    force-field gains; practice spans hundreds to thousands of trials; workspace positions
+    are discrete (left vs. right) rather than continuous.
+  invariants: The kinematic plan for straight-line reaching is preserved across force-field
+    conditions; the force field is time-invariant during each training block; the
+    minimum-jerk velocity profile emerges as practice converges regardless of field
+    parameters.
 failed_attempts:
-- approach: Explicit reprogramming based on proprioceptive error detection to explain the corrective hook
-    in early trajectories
+- approach: Explicit reprogramming based on proprioceptive error detection to explain
+    the corrective hook in early trajectories
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without a method to separate feedforward internal-model compensation from feedback corrections,
-    it was impossible to determine whether the hook arose from explicit reprogramming or was a byproduct
-    of a robust single-program controller, leaving both hypotheses equally viable.
+  why_it_failed: Without a method to separate feedforward internal-model compensation
+    from feedback corrections, it was impossible to determine whether the hook arose
+    from explicit reprogramming or was a byproduct of a robust single-program controller,
+    leaving both hypotheses equally viable.
   span: s:007
-- approach: Inferring the coordinate system of the internal model from trajectory data alone
+- approach: Inferring the coordinate system of the internal model from trajectory
+    data alone
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Trajectory data during field exposure conflates the kinematic plan with the dynamic compensation,
-    making it impossible to determine whether the model is encoded in end-point or joint coordinates without
-    a carefully designed generalization test across different workspace positions.
+  why_it_failed: Trajectory data during field exposure conflates the kinematic plan
+    with the dynamic compensation, making it impossible to determine whether the model
+    is encoded in end-point or joint coordinates without a carefully designed generalization
+    test across different workspace positions.
   span: s:011
 operator_interface:
   requires:
-  - A controllable external perturbation whose functional form is known and parametrically defined (e.g.,
-    linear in a state variable)
-  - A measurable output trajectory or signal that reflects the system's internal compensation state
-  - At least two distinct operating contexts (e.g., spatial positions) at which the same perturbation
-    can be applied to disambiguate representation coordinates
+  - A controllable external perturbation whose functional form is known and parametrically
+    defined (e.g., linear in a state variable)
+  - A measurable output trajectory or signal that reflects the system's internal compensation
+    state
+  - At least two distinct operating contexts (e.g., spatial positions) at which the
+    same perturbation can be applied to disambiguate representation coordinates
   produces:
-  - A verified internal model whose coordinate basis (joint-torque vs. end-point) is identified via differential
-    generalization patterns
-  - Quantitative evidence that feedforward compensation (not feedback correction) accounts for learned
-    adaptation, via aftereffect magnitude and trajectory shape
+  - A verified internal model whose coordinate basis (joint-torque vs. end-point)
+    is identified via differential generalization patterns
+  - Quantitative evidence that feedforward compensation (not feedback correction)
+    accounts for learned adaptation, via aftereffect magnitude and trajectory shape
   conflicts_with:
-  - Perturbation is position-dependent or time-varying rather than state-dependent and stationary
-  - Task requires online feedback corrections rather than feedforward compensation (aftereffect probe
-    becomes uninformative)
-  - Only a single operating context is available, making coordinate-basis disambiguation impossible
+  - Perturbation is position-dependent or time-varying rather than state-dependent
+    and stationary
+  - Task requires online feedback corrections rather than feedforward compensation
+    (aftereffect probe becomes uninformative)
+  - Only a single operating context is available, making coordinate-basis disambiguation
+    impossible
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A system adapting to a known external perturbation is probed by removing the perturbation
-    and testing generalization across distinct operating contexts, revealing the coordinate basis in which
-    the learned internal compensation model is encoded.
+  abstract_form: 'A system adapting to a known external perturbation is probed by
+    removing the perturbation and testing generalization across distinct operating
+    contexts, revealing the coordinate basis in which the learned internal compensation
+    model is encoded.
 
     '
-  before_state: 'A control system operates under an external perturbation whose functional form is known;
-    the system''s internal representation of the compensation is unknown and could reside in any of several
-    candidate coordinate bases.
+  before_state: 'A control system operates under an external perturbation whose functional
+    form is known; the system''s internal representation of the compensation is unknown
+    and could reside in any of several candidate coordinate bases.
 
     '
-  obstacle: 'The internal compensatory model is latent—observable only through its behavioral consequences
-    (trajectory deviations)—and cannot be directly read out; moreover, multiple candidate coordinate representations
-    are observationally equivalent under a single operating context, creating an identifiability ambiguity.
+  obstacle: 'The internal compensatory model is latent—observable only through its
+    behavioral consequences (trajectory deviations)—and cannot be directly read out;
+    moreover, multiple candidate coordinate representations are observationally equivalent
+    under a single operating context, creating an identifiability ambiguity.
 
     '
-  transformation: '(1) Expose the system to a parametrically known perturbation long enough for adaptation
-    to converge. (2) Remove the perturbation and measure aftereffect trajectories to confirm an internal
-    model exists. (3) Re-expose the system to the same perturbation at a different operating context and
-    compare aftereffect patterns; the coordinate basis in which aftereffects generalize (or fail to generalize)
+  transformation: '(1) Expose the system to a parametrically known perturbation long
+    enough for adaptation to converge. (2) Remove the perturbation and measure aftereffect
+    trajectories to confirm an internal model exists. (3) Re-expose the system to
+    the same perturbation at a different operating context and compare aftereffect
+    patterns; the coordinate basis in which aftereffects generalize (or fail to generalize)
     identifies the representation in which the internal model is encoded.
 
     '
-  invariant_exploited: 'The linear superposition structure of the perturbation (force is a linear function
-    of a state variable) ensures that the compensatory model is also linear in that variable, so aftereffect
-    direction and magnitude are predictable from the perturbation matrix; the coordinate transform between
-    candidate bases is bijective and dimension-preserving, so generalization failure in one basis is diagnostic
-    of encoding in the other.
+  invariant_exploited: 'The linear superposition structure of the perturbation (force
+    is a linear function of a state variable) ensures that the compensatory model
+    is also linear in that variable, so aftereffect direction and magnitude are predictable
+    from the perturbation matrix; the coordinate transform between candidate bases
+    is bijective and dimension-preserving, so generalization failure in one basis
+    is diagnostic of encoding in the other.
 
     '
-  cost_paid: 'Requires extensive practice trials (1000+) for the internal model to converge; requires
-    at least two distinct operating contexts to disambiguate coordinate bases; assumes the perturbation
-    is stationary and state-dependent (not position- or time-varying).
+  cost_paid: 'Requires extensive practice trials (1000+) for the internal model to
+    converge; requires at least two distinct operating contexts to disambiguate coordinate
+    bases; assumes the perturbation is stationary and state-dependent (not position-
+    or time-varying).
 
     '
   preconditions:
-  - External perturbation is a known, stationary, linear function of a measurable state variable
-  - System output trajectories are measurable with sufficient resolution to detect aftereffect deviations
-  - At least two distinct operating contexts exist where the same perturbation can be applied
+  - External perturbation is a known, stationary, linear function of a measurable
+    state variable
+  - System output trajectories are measurable with sufficient resolution to detect
+    aftereffect deviations
+  - At least two distinct operating contexts exist where the same perturbation can
+    be applied
   failure_modes:
-  - Perturbation is nonlinear, position-dependent, or time-varying, violating the linear-superposition
-    assumption needed to predict aftereffects
-  - Only one operating context is available, leaving the coordinate-basis ambiguity unresolved
-  - The system relies on online feedback corrections rather than feedforward compensation, so aftereffects
-    do not reveal an internal model
-  - The task requires non-smooth trajectories (e.g., obstacle avoidance), invalidating the smoothness
-    criterion used to interpret trajectory convergence
+  - Perturbation is nonlinear, position-dependent, or time-varying, violating the
+    linear-superposition assumption needed to predict aftereffects
+  - Only one operating context is available, leaving the coordinate-basis ambiguity
+    unresolved
+  - The system relies on online feedback corrections rather than feedforward compensation,
+    so aftereffects do not reveal an internal model
+  - The task requires non-smooth trajectories (e.g., obstacle avoidance), invalidating
+    the smoothness criterion used to interpret trajectory convergence
 sources:
 - id: W1922715780
   title: Adaptive representation of dynamics during learning of a motor task
@@ -172,6 +194,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

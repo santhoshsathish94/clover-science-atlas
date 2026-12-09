@@ -12,143 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2d013eeeddda290a3bc3c41372798b3fb111721b1c2417ae08d17943345d8223
-one_sentence_insight: Training machine-learning interatomic potentials on 118 million far-from-equilibrium
-  DFT structures eliminates the systematic softening bias that degrades predictions for defects, surfaces,
-  and thermal transport.
-the_trick: Deliberately sample far-from-equilibrium atomic configurations using three complementary strategies—Boltzmann-rattled
-  structures, ab initio molecular dynamics trajectories, and rattled relaxations—across most of the periodic
-  table, so the training distribution covers the full potential energy surface rather than clustering
-  around relaxed minima. This broad coverage corrects the compressed label distributions that cause models
-  to underpredict energies, forces, and phonon frequencies at all derivative orders.
-counterfactual: Without non-equilibrium diversity, models trained only on relaxation trajectories exhibit
-  systematic underprediction of energies, forces, and phonon frequencies at zeroth, first, and second
-  derivative orders, degrading predictions for defects, surfaces, and thermal transport. The softening
-  bias propagates through all orders, making models unreliable for any configuration far from equilibrium.
+one_sentence_insight: Training machine-learning interatomic potentials on 118 million
+  far-from-equilibrium DFT structures eliminates the systematic softening bias that
+  degrades predictions for defects, surfaces, and thermal transport.
+the_trick: Deliberately sample far-from-equilibrium atomic configurations using three
+  complementary strategies—Boltzmann-rattled structures, ab initio molecular dynamics
+  trajectories, and rattled relaxations—across most of the periodic table, so the
+  training distribution covers the full potential energy surface rather than clustering
+  around relaxed minima. This broad coverage corrects the compressed label distributions
+  that cause models to underpredict energies, forces, and phonon frequencies at all
+  derivative orders.
+counterfactual: Without non-equilibrium diversity, models trained only on relaxation
+  trajectories exhibit systematic underprediction of energies, forces, and phonon
+  frequencies at zeroth, first, and second derivative orders, degrading predictions
+  for defects, surfaces, and thermal transport. The softening bias propagates through
+  all orders, making models unreliable for any configuration far from equilibrium.
 enabling_conditions:
-- Massive scale of 118 million single-point DFT calculations spanning diverse chemistries across most
-  of the periodic table
-- Three complementary non-equilibrium sampling strategies (Boltzmann-rattled, AIMD, rattled relaxations)
-  producing notably wider force and stress distributions
-- DFT labeling with PBE and PBE+U functionals aligned with Materials Project convergence criteria
-- Pretraining on diverse OMat24 followed by fine-tuning on MPtrj/sAlex to align DFT settings
-- EquiformerV2 and eSEN architectures capable of learning from the broad potential energy surface
+- Massive scale of 118 million single-point DFT calculations spanning diverse chemistries
+  across most of the periodic table
+- Three complementary non-equilibrium sampling strategies (Boltzmann-rattled, AIMD,
+  rattled relaxations) producing notably wider force and stress distributions
+- DFT labeling with PBE and PBE+U functionals aligned with Materials Project convergence
+  criteria
+- Pretraining on diverse OMat24 followed by fine-tuning on MPtrj/sAlex to align DFT
+  settings
+- EquiformerV2 and eSEN architectures capable of learning from the broad potential
+  energy surface
 problem_structure:
-  objects: Atomic configurations (positions, lattice vectors, species) mapped to DFT-computed energy,
-    forces, and cell stress tensors; machine-learning interatomic potentials parameterized as equivariant
-    neural networks operating on graph representations of crystal structures.
-  unknown: A mapping from atomic configuration to potential energy surface (energy, forces, stress) that
-    generalizes across the full range of atomic displacements, not just near-equilibrium geometries.
-  constraints: Training data must cover the full potential energy surface including far-from-equilibrium
-    configurations; DFT labels use PBE/PBE+U functionals with specific convergence criteria; magnetic
-    ordering initialized as ferromagnetic; only periodic bulk structures included (no defects, surfaces,
-    or lower-dimensional structures).
-  objective: Minimize systematic softening bias across zeroth-order (energy), first-order (force slope),
-    and second-order (phonon frequency) derivative orders while maximizing stability prediction accuracy
-    (F1 score, energy-above-hull MAE) on Matbench Discovery.
-  regime: Large-scale regime with 118 million training structures spanning most of the periodic table;
-    evaluation on high-energy non-equilibrium states (WBM dataset) and phonon calculations (MDR dataset);
-    Matbench Discovery leaderboard for stability prediction.
-  invariants: Crystal symmetry and periodicity of bulk structures; conservation of energy and forces under
-    atomic displacement; consistency of DFT functional settings (PBE/PBE+U) across the dataset; equivariance
-    of model architecture under rotation and translation.
+  objects: Atomic configurations (positions, lattice vectors, species) mapped to DFT-computed
+    energy, forces, and cell stress tensors; machine-learning interatomic potentials
+    parameterized as equivariant neural networks operating on graph representations
+    of crystal structures.
+  unknown: A mapping from atomic configuration to potential energy surface (energy,
+    forces, stress) that generalizes across the full range of atomic displacements,
+    not just near-equilibrium geometries.
+  constraints: Training data must cover the full potential energy surface including
+    far-from-equilibrium configurations; DFT labels use PBE/PBE+U functionals with
+    specific convergence criteria; magnetic ordering initialized as ferromagnetic;
+    only periodic bulk structures included (no defects, surfaces, or lower-dimensional
+    structures).
+  objective: Minimize systematic softening bias across zeroth-order (energy), first-order
+    (force slope), and second-order (phonon frequency) derivative orders while maximizing
+    stability prediction accuracy (F1 score, energy-above-hull MAE) on Matbench Discovery.
+  regime: Large-scale regime with 118 million training structures spanning most of
+    the periodic table; evaluation on high-energy non-equilibrium states (WBM dataset)
+    and phonon calculations (MDR dataset); Matbench Discovery leaderboard for stability
+    prediction.
+  invariants: Crystal symmetry and periodicity of bulk structures; conservation of
+    energy and forces under atomic displacement; consistency of DFT functional settings
+    (PBE/PBE+U) across the dataset; equivariance of model architecture under rotation
+    and translation.
 failed_attempts:
 - approach: Training MLIPs on Materials Project Trajectory (MPtrj) dataset alone
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: MPtrj is built from relaxed or near-equilibrium structures, so its label distributions
-    for energy, forces, and stress are compressed toward low-energy basins, causing models to systematically
-    underpredict the magnitude of forces and energies when atoms are displaced far from minima.
+  why_it_failed: MPtrj is built from relaxed or near-equilibrium structures, so its
+    label distributions for energy, forces, and stress are compressed toward low-energy
+    basins, causing models to systematically underpredict the magnitude of forces
+    and energies when atoms are displaced far from minima.
   span: s:009
 - approach: Training MLIPs on Alexandria dataset alone
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Alexandria contains predominantly near-equilibrium structures, limiting the compositional
-    and local-environment diversity that models could learn, and causing poor extrapolation to configurations
-    far from equilibrium.
+  why_it_failed: Alexandria contains predominantly near-equilibrium structures, limiting
+    the compositional and local-environment diversity that models could learn, and
+    causing poor extrapolation to configurations far from equilibrium.
   span: s:004
 - approach: Training MLIPs on smaller open datasets (Materials Project, OQMD, AFLOW)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior open datasets were orders of magnitude smaller in single-point calculation count,
-    limiting the compositional and local-environment diversity that models could learn, and models could
-    not generalize to defect, surface, and interface environments that matter most for practical materials
-    design.
+  why_it_failed: Prior open datasets were orders of magnitude smaller in single-point
+    calculation count, limiting the compositional and local-environment diversity
+    that models could learn, and models could not generalize to defect, surface, and
+    interface environments that matter most for practical materials design.
   span: s:006
-- approach: Fine-tuning pretrained models on relaxation-only data (MPtrj) without OMat24 pretraining
+- approach: Fine-tuning pretrained models on relaxation-only data (MPtrj) without
+    OMat24 pretraining
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Fine-tuning on relaxation-only data reintroduces some second-order softening, as seen
-    in the eSEN OAM model's phonon regression, because the relaxation trajectories do not cover the full
-    potential energy surface.
+  why_it_failed: Fine-tuning on relaxation-only data reintroduces some second-order
+    softening, as seen in the eSEN OAM model's phonon regression, because the relaxation
+    trajectories do not cover the full potential energy surface.
   span: s:035
 operator_interface:
   requires:
   - A broad-composition input structure set spanning most of the periodic table
-  - A differentiable equivariant model architecture capable of learning scalar and tensor interatomic
-    interactions
+  - A differentiable equivariant model architecture capable of learning scalar and
+    tensor interatomic interactions
   - A ground-truth labeling oracle (e.g., first-principles energy/force/stress computation)
   - A secondary fine-tuning dataset aligned to the target DFT functional setting
   produces:
-  - A calibrated interatomic potential with near-zero softening across zeroth-, first-, and second-order
-    derivative parity plots
-  - State-of-the-art stability-prediction F1 and energy-above-hull MAE on held-out benchmarks
-  - A training distribution covering the full potential energy surface rather than a narrow equilibrium
-    basin
+  - A calibrated interatomic potential with near-zero softening across zeroth-, first-,
+    and second-order derivative parity plots
+  - State-of-the-art stability-prediction F1 and energy-above-hull MAE on held-out
+    benchmarks
+  - A training distribution covering the full potential energy surface rather than
+    a narrow equilibrium basin
   conflicts_with:
-  - Strongly correlated electron systems (d/f-orbital magnetism) where the underlying labeling functional
-    (PBE/PBE+U) itself carries large systematic errors
-  - Lower-dimensional or defect-containing structures absent from the bulk-only training distribution
-  - Fine-tuning stages that revert to near-equilibrium-only data, reintroducing second-order softening
+  - Strongly correlated electron systems (d/f-orbital magnetism) where the underlying
+    labeling functional (PBE/PBE+U) itself carries large systematic errors
+  - Lower-dimensional or defect-containing structures absent from the bulk-only training
+    distribution
+  - Fine-tuning stages that revert to near-equilibrium-only data, reintroducing second-order
+    softening
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: distribution_broadening_for_bias_elimination
-  abstract_form: 'Deliberately expanding a training distribution to include far-from-equilibrium samples
-    across a broad input domain eliminates a systematic underprediction bias that arises when a learned
-    function is calibrated only on a narrow, low-energy submanifold.
+  abstract_form: 'Deliberately expanding a training distribution to include far-from-equilibrium
+    samples across a broad input domain eliminates a systematic underprediction bias
+    that arises when a learned function is calibrated only on a narrow, low-energy
+    submanifold.
 
     '
-  before_state: 'A learned function (regressor) calibrated on a narrow distribution concentrated near
-    equilibrium minima, producing systematically compressed predictions (slope < 1) when evaluated on
-    configurations far from those minima.
+  before_state: 'A learned function (regressor) calibrated on a narrow distribution
+    concentrated near equilibrium minima, producing systematically compressed predictions
+    (slope < 1) when evaluated on configurations far from those minima.
 
     '
-  obstacle: 'The training distribution''s support is too narrow to cover the full input domain, causing
-    the learned function to regress toward the mean of the low-energy basin and underpredict magnitudes
-    at higher energies, forces, and curvatures—a bias that propagates and amplifies across derivative
-    orders.
+  obstacle: 'The training distribution''s support is too narrow to cover the full
+    input domain, causing the learned function to regress toward the mean of the low-energy
+    basin and underpredict magnitudes at higher energies, forces, and curvatures—a
+    bias that propagates and amplifies across derivative orders.
 
     '
-  transformation: 'Augment the training set with configurations sampled far from equilibrium (via stochastic
-    perturbation, dynamical trajectories, and perturbed relaxations) across a broad compositional domain,
-    then pretrain the model on this enriched distribution and fine-tune on the original narrower distribution
-    to align with target functional settings.
+  transformation: 'Augment the training set with configurations sampled far from equilibrium
+    (via stochastic perturbation, dynamical trajectories, and perturbed relaxations)
+    across a broad compositional domain, then pretrain the model on this enriched
+    distribution and fine-tune on the original narrower distribution to align with
+    target functional settings.
 
     '
-  invariant_exploited: 'The parity-plot slope (least-squares fit through the origin) serves as a diagnostic
-    invariant: a well-calibrated model yields slope = 1 at all derivative orders, while a distributionally
-    narrow model yields slope < 1; broadening the training support drives this slope toward unity.
+  invariant_exploited: 'The parity-plot slope (least-squares fit through the origin)
+    serves as a diagnostic invariant: a well-calibrated model yields slope = 1 at
+    all derivative orders, while a distributionally narrow model yields slope < 1;
+    broadening the training support drives this slope toward unity.
 
     '
-  cost_paid: 'Computational cost of generating and labeling ~118 million additional first-principles calculations
-    spanning most of the periodic table, plus the cost of a two-stage pretrain-then-finetune training
-    pipeline rather than single-stage training.
+  cost_paid: 'Computational cost of generating and labeling ~118 million additional
+    first-principles calculations spanning most of the periodic table, plus the cost
+    of a two-stage pretrain-then-finetune training pipeline rather than single-stage
+    training.
 
     '
   preconditions:
-  - A labeling oracle exists that can produce ground-truth labels for arbitrary (non-equilibrium) configurations
-    at acceptable cost
-  - The input domain is broad enough that equilibrium-only sampling leaves large regions of configuration
-    space uncovered
-  - A model architecture exists that can exploit the broader distribution without catastrophic capacity
-    dilution
+  - A labeling oracle exists that can produce ground-truth labels for arbitrary (non-equilibrium)
+    configurations at acceptable cost
+  - The input domain is broad enough that equilibrium-only sampling leaves large regions
+    of configuration space uncovered
+  - A model architecture exists that can exploit the broader distribution without
+    catastrophic capacity dilution
   failure_modes:
-  - If the labeling oracle itself has systematic errors (e.g., approximate exchange-correlation functionals
-    for correlated systems), the broadened distribution propagates those errors rather than eliminating
-    them
-  - If the fine-tuning stage reverts to a narrow distribution, second-order softening can re-emerge despite
-    broad pretraining
-  - If the input domain includes structural motifs (surfaces, defects, low-dimensional geometries) entirely
-    absent from the training set, the model still extrapolates poorly outside the covered domain
+  - If the labeling oracle itself has systematic errors (e.g., approximate exchange-correlation
+    functionals for correlated systems), the broadened distribution propagates those
+    errors rather than eliminating them
+  - If the fine-tuning stage reverts to a narrow distribution, second-order softening
+    can re-emerge despite broad pretraining
+  - If the input domain includes structural motifs (surfaces, defects, low-dimensional
+    geometries) entirely absent from the training set, the model still extrapolates
+    poorly outside the covered domain
 sources:
 - id: ARXIV-2410.12771
   title: The Open Materials 2024 (OMat24) inorganic materials dataset and models
@@ -194,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

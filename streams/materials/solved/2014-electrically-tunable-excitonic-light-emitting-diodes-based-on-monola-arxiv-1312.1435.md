@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1312.1435
 kind: solved_problem
-title: Electrically tunable excitonic light-emitting diodes based on monolayer WSe2 p–n junctions
+title: Electrically tunable excitonic light-emitting diodes based on monolayer WSe2
+  p–n junctions
 year: 2014
 streams:
 - materials
@@ -12,133 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8470589f12ab25e3606cf16d9fb79190e28acf7014411db3b7523250c664ee62
-one_sentence_insight: Split palladium back gates under thin hBN independently dope opposite regions of
-  monolayer WSe₂ into n-type and p-type, enabling bright excitonic LEDs at 1000× lower current and 10×
-  narrower linewidth than MoS₂.
-the_trick: Two palladium back gates patterned beneath a thin hexagonal boron nitride dielectric are set
-  to opposite voltages (Vg1 = −Vg2 = 8 V), electrostatically doping one side of a single monolayer WSe₂
-  flake n-type and the other p-type to form a lateral p–n junction. Under forward bias, electrons and
-  holes are injected toward each other across this junction and recombine radiatively through tightly
-  bound valley excitons, producing sharp electroluminescence. The gates also overlap the source and drain
-  contacts to reduce Schottky barriers, ensuring efficient carrier injection.
-counterfactual: Without the high optical quality of WSe₂ combined with the effective BN-gated split-contact
-  geometry, the device would suffer the same poor electroluminescence efficiency and broad linewidths
-  (≈50 meV) seen in monolayer MoS₂ devices, requiring injection currents three orders of magnitude larger.
+one_sentence_insight: Split palladium back gates under thin hBN independently dope
+  opposite regions of monolayer WSe₂ into n-type and p-type, enabling bright excitonic
+  LEDs at 1000× lower current and 10× narrower linewidth than MoS₂.
+the_trick: Two palladium back gates patterned beneath a thin hexagonal boron nitride
+  dielectric are set to opposite voltages (Vg1 = −Vg2 = 8 V), electrostatically doping
+  one side of a single monolayer WSe₂ flake n-type and the other p-type to form a
+  lateral p–n junction. Under forward bias, electrons and holes are injected toward
+  each other across this junction and recombine radiatively through tightly bound
+  valley excitons, producing sharp electroluminescence. The gates also overlap the
+  source and drain contacts to reduce Schottky barriers, ensuring efficient carrier
+  injection.
+counterfactual: Without the high optical quality of WSe₂ combined with the effective
+  BN-gated split-contact geometry, the device would suffer the same poor electroluminescence
+  efficiency and broad linewidths (≈50 meV) seen in monolayer MoS₂ devices, requiring
+  injection currents three orders of magnitude larger.
 enabling_conditions:
-- High optical quality of monolayer WSe₂ crystals preserving sharp excitonic spectral features
+- High optical quality of monolayer WSe₂ crystals preserving sharp excitonic spectral
+  features
 - Thin hexagonal boron nitride flake serving as both mechanical support and gate dielectric
-- Palladium split back gates patterned beneath the hBN to independently dope opposite regions
-- Gate contacts overlapping source and drain to reduce Schottky barriers for efficient injection
-- Strong electron-hole interactions in 2D TMDs producing large exciton binding energies suitable for radiative
-  recombination
+- Palladium split back gates patterned beneath the hBN to independently dope opposite
+  regions
+- Gate contacts overlapping source and drain to reduce Schottky barriers for efficient
+  injection
+- Strong electron-hole interactions in 2D TMDs producing large exciton binding energies
+  suitable for radiative recombination
 problem_structure:
-  objects: Monolayer WSe₂ flake on hBN/SiO₂/Si with palladium source, drain, and two split back gates;
-    electrostatically defined lateral p–n junction; valley excitons in ±K valleys (neutral exciton X⁰,
-    trions X⁻, X⁺, impurity-bound XI).
-  unknown: The gate-voltage configuration and material stack that simultaneously achieves efficient radiative
-    electron-hole recombination and spectrally sharp electroluminescence in a monolayer semiconductor.
-  constraints: Monolayer thickness enforces strong carrier confinement and reduced dielectric screening,
-    yielding large exciton binding energies. Carrier type is controlled solely by electrostatic gating
-    through hBN. Schottky barriers at metal-semiconductor contacts limit injection efficiency. Perpendicular
-    electric field variation across the junction shifts trion energies, broadening spectral features.
-  objective: Maximize electroluminescence efficiency (photon emission rate per injected carrier) and minimize
-    EL linewidth while operating at the lowest possible injection current.
-  regime: Two-dimensional monolayer semiconductor at room temperature and low injection currents (200
-    pA to 35 nA); atomically thin limit where exciton binding energies dominate over thermal dissociation.
-  invariants: Valley exciton formation in ±K valleys is confirmed by EL-PL spectral matching. Total photon
-    emission rate scales with injection current. The neutral exciton X⁰ linewidth (5 meV) is field-insensitive
-    and represents the intrinsic spectral resolution limit of the material.
+  objects: Monolayer WSe₂ flake on hBN/SiO₂/Si with palladium source, drain, and two
+    split back gates; electrostatically defined lateral p–n junction; valley excitons
+    in ±K valleys (neutral exciton X⁰, trions X⁻, X⁺, impurity-bound XI).
+  unknown: The gate-voltage configuration and material stack that simultaneously achieves
+    efficient radiative electron-hole recombination and spectrally sharp electroluminescence
+    in a monolayer semiconductor.
+  constraints: Monolayer thickness enforces strong carrier confinement and reduced
+    dielectric screening, yielding large exciton binding energies. Carrier type is
+    controlled solely by electrostatic gating through hBN. Schottky barriers at metal-semiconductor
+    contacts limit injection efficiency. Perpendicular electric field variation across
+    the junction shifts trion energies, broadening spectral features.
+  objective: Maximize electroluminescence efficiency (photon emission rate per injected
+    carrier) and minimize EL linewidth while operating at the lowest possible injection
+    current.
+  regime: Two-dimensional monolayer semiconductor at room temperature and low injection
+    currents (200 pA to 35 nA); atomically thin limit where exciton binding energies
+    dominate over thermal dissociation.
+  invariants: Valley exciton formation in ±K valleys is confirmed by EL-PL spectral
+    matching. Total photon emission rate scales with injection current. The neutral
+    exciton X⁰ linewidth (5 meV) is field-insensitive and represents the intrinsic
+    spectral resolution limit of the material.
 failed_attempts:
 - approach: Electroluminescence from monolayer MoS₂ p–n junction devices
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: MoS₂ devices suffered from poor optical quality of the crystal and ineffective metal-semiconductor
-    contacts, producing broad EL spectra and requiring injection currents three orders of magnitude larger
-    than the WSe₂ approach, leaving linewidths an order of magnitude broader than 5 meV.
+  why_it_failed: MoS₂ devices suffered from poor optical quality of the crystal and
+    ineffective metal-semiconductor contacts, producing broad EL spectra and requiring
+    injection currents three orders of magnitude larger than the WSe₂ approach, leaving
+    linewidths an order of magnitude broader than 5 meV.
   span: s:002
-- approach: Exploiting tightly bound excitons in monolayer TMDs without solving both crystal quality and
-    carrier injection simultaneously
+- approach: Exploiting tightly bound excitons in monolayer TMDs without solving both
+    crystal quality and carrier injection simultaneously
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Although large exciton binding energies in monolayer TMDs make them promising for light
-    emission, exploiting these excitons demands both high crystal quality to keep spectral features sharp
-    and effective electrostatic control to inject carriers; MoS₂ devices could not satisfy either requirement,
-    leaving EL linewidths an order of magnitude broader than the neutral-exciton linewidth demonstrated
+  why_it_failed: Although large exciton binding energies in monolayer TMDs make them
+    promising for light emission, exploiting these excitons demands both high crystal
+    quality to keep spectral features sharp and effective electrostatic control to
+    inject carriers; MoS₂ devices could not satisfy either requirement, leaving EL
+    linewidths an order of magnitude broader than the neutral-exciton linewidth demonstrated
     in WSe₂.
   span: s:003
 operator_interface:
   requires:
-  - A material system supporting tightly bound quasi-particle excitations (large binding energy relative
-    to thermal energy)
-  - A thin dielectric layer compatible with independent multi-gate electrostatic patterning beneath the
-    active region
-  - Ability to independently dope spatially separated regions of a single layer into opposite carrier
-    types via gate voltages
-  - Source/drain contacts geometrically overlapping with gate electrodes to reduce Schottky barriers
+  - A material system supporting tightly bound quasi-particle excitations (large binding
+    energy relative to thermal energy)
+  - A thin dielectric layer compatible with independent multi-gate electrostatic patterning
+    beneath the active region
+  - Ability to independently dope spatially separated regions of a single layer into
+    opposite carrier types via gate voltages
+  - Source/drain contacts geometrically overlapping with gate electrodes to reduce
+    Schottky barriers
   produces:
   - A laterally defined p–n junction with electrostatically tunable carrier injection
-  - Sharp spectral emission lines from quasi-particle recombination at sub-nanoampere injection currents
-  - Sequential spectral tuning from impurity-bound to neutral quasi-particle emission as a function of
-    bias
+  - Sharp spectral emission lines from quasi-particle recombination at sub-nanoampere
+    injection currents
+  - Sequential spectral tuning from impurity-bound to neutral quasi-particle emission
+    as a function of bias
   conflicts_with:
-  - Material systems with weak quasi-particle binding energies where thermal broadening dominates
-  - Geometries where the perpendicular electric field varies strongly across the junction, smearing field-sensitive
-    spectral features
-  - Contacts that cannot be independently gated, preventing electrostatic definition of the junction
+  - Material systems with weak quasi-particle binding energies where thermal broadening
+    dominates
+  - Geometries where the perpendicular electric field varies strongly across the junction,
+    smearing field-sensitive spectral features
+  - Contacts that cannot be independently gated, preventing electrostatic definition
+    of the junction
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Confining charge carriers to an atomically thin layer enhances quasi-particle binding
-    through reduced dielectric screening, then applying spatially resolved electrostatic gating within
-    that confined layer creates a lateral junction enabling low-threshold radiative recombination.
+  abstract_form: 'Confining charge carriers to an atomically thin layer enhances quasi-particle
+    binding through reduced dielectric screening, then applying spatially resolved
+    electrostatic gating within that confined layer creates a lateral junction enabling
+    low-threshold radiative recombination.
 
     '
-  before_state: 'A bulk or poorly contacted material system where quasi-particle binding is weak, spectral
-    features are broad, and carrier injection requires high currents through ineffective contacts.
+  before_state: 'A bulk or poorly contacted material system where quasi-particle binding
+    is weak, spectral features are broad, and carrier injection requires high currents
+    through ineffective contacts.
 
     '
-  obstacle: 'Two compounding barriers: (1) insufficient quasi-particle binding energy and optical quality
-    to produce spectrally sharp emission, and (2) ineffective contacts that prevent efficient carrier
-    injection into the active region, yielding broad, low-efficiency emission.
+  obstacle: 'Two compounding barriers: (1) insufficient quasi-particle binding energy
+    and optical quality to produce spectrally sharp emission, and (2) ineffective
+    contacts that prevent efficient carrier injection into the active region, yielding
+    broad, low-efficiency emission.
 
     '
-  transformation: '(a) Confine the active material to a monolayer thickness on a thin dielectric, exploiting
-    reduced screening to maximize quasi-particle binding energy and spectral sharpness. (b) Pattern independent
-    split gates beneath the dielectric to electrostatically dope opposite regions into n-type and p-type,
-    creating a lateral junction with gate-overlapping contacts that minimize Schottky barriers. (c) Apply
-    forward bias to inject opposite carriers toward each other across the junction for radiative recombination.
+  transformation: '(a) Confine the active material to a monolayer thickness on a thin
+    dielectric, exploiting reduced screening to maximize quasi-particle binding energy
+    and spectral sharpness. (b) Pattern independent split gates beneath the dielectric
+    to electrostatically dope opposite regions into n-type and p-type, creating a
+    lateral junction with gate-overlapping contacts that minimize Schottky barriers.
+    (c) Apply forward bias to inject opposite carriers toward each other across the
+    junction for radiative recombination.
 
     '
-  invariant_exploited: 'The inverse dielectric screening scaling in 2D: reducing dimensionality from bulk
-    to monolayer increases quasi-particle binding energy by suppressing the dielectric constant, making
-    excitons robust at room temperature. The gate-overlap geometry exploits electrostatic superposition
-    to independently control carrier type in adjacent regions of a single continuous layer.
+  invariant_exploited: 'The inverse dielectric screening scaling in 2D: reducing dimensionality
+    from bulk to monolayer increases quasi-particle binding energy by suppressing
+    the dielectric constant, making excitons robust at room temperature. The gate-overlap
+    geometry exploits electrostatic superposition to independently control carrier
+    type in adjacent regions of a single continuous layer.
 
     '
-  cost_paid: 'Requires atomically thin crystal transfer onto pre-patterned multi-gate dielectric stacks;
-    overall external quantum efficiency remains low (~1 photon per 10⁴ injected pairs); valley-polarized
-    emission is lost because both valleys are equally populated in the lateral junction geometry; field-dependent
-    spectral features (e.g., trions) are broadened by the spatially varying perpendicular field across
-    the junction.
+  cost_paid: 'Requires atomically thin crystal transfer onto pre-patterned multi-gate
+    dielectric stacks; overall external quantum efficiency remains low (~1 photon
+    per 10⁴ injected pairs); valley-polarized emission is lost because both valleys
+    are equally populated in the lateral junction geometry; field-dependent spectral
+    features (e.g., trions) are broadened by the spatially varying perpendicular field
+    across the junction.
 
     '
   preconditions:
-  - Material must support tightly bound quasi-particles with binding energy exceeding thermal energy at
-    operating temperature
-  - A thin dielectric (band-insulating) layer must be available that supports independent multi-gate electrostatic
-    patterning
-  - Source/drain contacts must be geometrically co-located with gate electrodes to reduce injection barriers
-  - Gate voltages must be sufficient to independently dope adjacent regions into opposite carrier types
-    (ambipolar transport confirmed)
+  - Material must support tightly bound quasi-particles with binding energy exceeding
+    thermal energy at operating temperature
+  - A thin dielectric (band-insulating) layer must be available that supports independent
+    multi-gate electrostatic patterning
+  - Source/drain contacts must be geometrically co-located with gate electrodes to
+    reduce injection barriers
+  - Gate voltages must be sufficient to independently dope adjacent regions into opposite
+    carrier types (ambipolar transport confirmed)
   failure_modes:
-  - If the material has weak quasi-particle binding (e.g., poor optical quality or strong dielectric screening),
-    spectral features remain broad regardless of gating
-  - If the perpendicular electric field varies significantly across the junction, field-sensitive spectral
-    lines are smeared and only field-insensitive features remain sharp
-  - If contact resistance is too high, injection efficiency remains poor despite correct junction formation
-  - If gate dielectric is too thick or leaky, independent electrostatic doping of adjacent regions fails
+  - If the material has weak quasi-particle binding (e.g., poor optical quality or
+    strong dielectric screening), spectral features remain broad regardless of gating
+  - If the perpendicular electric field varies significantly across the junction,
+    field-sensitive spectral lines are smeared and only field-insensitive features
+    remain sharp
+  - If contact resistance is too high, injection efficiency remains poor despite correct
+    junction formation
+  - If gate dielectric is too thick or leaky, independent electrostatic doping of
+    adjacent regions fails
 sources:
 - id: ARXIV-1312.1435
-  title: Electrically tunable excitonic light-emitting diodes based on monolayer WSe2 p–n junctions
+  title: Electrically tunable excitonic light-emitting diodes based on monolayer WSe2
+    p–n junctions
   url: https://doi.org/10.1038/nnano.2014.26
 solves:
 - P-electrically-tunable-excitonic-light-emitting-diodes-bas
@@ -181,6 +211,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

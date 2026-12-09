@@ -12,134 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: bb080f018776a9c2f77ed33a4cd50670a2e67b79de5a65d38b9fd946b0303256
-one_sentence_insight: Habit persistence in consumption preferences decouples risk aversion from the intertemporal
-  elasticity of substitution, resolving the implausibly high risk-aversion coefficient needed to explain
-  the equity premium.
-the_trick: Constantinides replaces time-separable utility with a habit-augmented utility function where
-  satisfaction depends on consumption relative to a subsistence level built from past consumption, introducing
-  adjacent complementarity. This structural change drives a wedge between the relative risk aversion coefficient
-  and the intertemporal elasticity of substitution, allowing their product to fall well below one instead
-  of being forced to equal exactly one, which in turn permits a plausible RRA coefficient of 2–9 rather
-  than the implausible 10.2.
-counterfactual: Without habit persistence (b = 0), time-separable preferences force s · RRA = 1 identically,
-  which compels an RRA coefficient of about 10.2 — far above any empirically plausible range — and the
-  model cannot simultaneously match the observed equity premium and consumption statistics.
+one_sentence_insight: Habit persistence in consumption preferences decouples risk
+  aversion from the intertemporal elasticity of substitution, resolving the implausibly
+  high risk-aversion coefficient needed to explain the equity premium.
+the_trick: Constantinides replaces time-separable utility with a habit-augmented utility
+  function where satisfaction depends on consumption relative to a subsistence level
+  built from past consumption, introducing adjacent complementarity. This structural
+  change drives a wedge between the relative risk aversion coefficient and the intertemporal
+  elasticity of substitution, allowing their product to fall well below one instead
+  of being forced to equal exactly one, which in turn permits a plausible RRA coefficient
+  of 2–9 rather than the implausible 10.2.
+counterfactual: Without habit persistence (b = 0), time-separable preferences force
+  s · RRA = 1 identically, which compels an RRA coefficient of about 10.2 — far above
+  any empirically plausible range — and the model cannot simultaneously match the
+  observed equity premium and consumption statistics.
 enabling_conditions:
-- Habit stock x(t) is constructed from a weighted average of past consumption, creating adjacent complementarity
-  in the utility function.
-- The state variable y(t) = x(t)/[c(t) - x(t)] admits a stationary probability distribution (Theorem 2),
-  enabling computation of unconditional moments of consumption growth.
-- Closed-form optimal consumption and investment policies exist under conditions (5)–(11), making the
-  model analytically tractable.
-- The subsistence rate of consumption is calibrated at roughly 80 percent of recent past consumption,
-  consistent with independent empirical estimates.
+- Habit stock x(t) is constructed from a weighted average of past consumption, creating
+  adjacent complementarity in the utility function.
+- The state variable y(t) = x(t)/[c(t) - x(t)] admits a stationary probability distribution
+  (Theorem 2), enabling computation of unconditional moments of consumption growth.
+- Closed-form optimal consumption and investment policies exist under conditions (5)–(11),
+  making the model analytically tractable.
+- The subsistence rate of consumption is calibrated at roughly 80 percent of recent
+  past consumption, consistent with independent empirical estimates.
 problem_structure:
-  objects: A representative consumer with habit-augmented utility (c - x)^γ / γ, a risky technology with
-    drift μ and volatility σ, a riskless asset with rate r, and a habit stock x(t) built from past consumption
-    via a decay parameter b.
-  unknown: The pair (subjective discount rate, relative risk aversion coefficient) that simultaneously
-    matches the observed mean equity premium and the mean and variance of per-capita consumption growth.
-  constraints: Consumption must be nonnegative (c(t) ≥ 0), investment fraction must lie in [0, 1], and
-    the closed-form solutions require conditions (5)–(11) including nonbinding constraints. The endowment
-    process is calibrated to 1889–1978 U.S. data.
-  objective: Find preference parameters (γ, discount rate, habit parameters α and b) that generate an
-    equity premium and riskless rate consistent with observed data while keeping RRA in a plausible range.
-  regime: Annual U.S. macroeconomic data from 1889–1978 (90 years), continuous-time neoclassical growth
-    framework with rational expectations and a single representative agent.
-  invariants: The unconditional mean annual consumption growth rate is .018 and the unconditional standard
-    deviation is .036 across all calibrated habit parameter combinations, matching observed data regardless
-    of the specific (α, b) pair chosen.
+  objects: A representative consumer with habit-augmented utility (c - x)^γ / γ, a
+    risky technology with drift μ and volatility σ, a riskless asset with rate r,
+    and a habit stock x(t) built from past consumption via a decay parameter b.
+  unknown: The pair (subjective discount rate, relative risk aversion coefficient)
+    that simultaneously matches the observed mean equity premium and the mean and
+    variance of per-capita consumption growth.
+  constraints: Consumption must be nonnegative (c(t) ≥ 0), investment fraction must
+    lie in [0, 1], and the closed-form solutions require conditions (5)–(11) including
+    nonbinding constraints. The endowment process is calibrated to 1889–1978 U.S.
+    data.
+  objective: Find preference parameters (γ, discount rate, habit parameters α and
+    b) that generate an equity premium and riskless rate consistent with observed
+    data while keeping RRA in a plausible range.
+  regime: Annual U.S. macroeconomic data from 1889–1978 (90 years), continuous-time
+    neoclassical growth framework with rational expectations and a single representative
+    agent.
+  invariants: The unconditional mean annual consumption growth rate is .018 and the
+    unconditional standard deviation is .036 across all calibrated habit parameter
+    combinations, matching observed data regardless of the specific (α, b) pair chosen.
 failed_attempts:
 - approach: Time-separable von Neumann-Morgenstern preferences (Mehra-Prescott baseline)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Time-separable utility forces the product of the intertemporal elasticity of substitution
-    and the RRA coefficient to equal exactly one, which compels an RRA of about 10.2 — implausibly high
-    — making it impossible to simultaneously match the observed equity premium and riskless rate.
+  why_it_failed: Time-separable utility forces the product of the intertemporal elasticity
+    of substitution and the RRA coefficient to equal exactly one, which compels an
+    RRA of about 10.2 — implausibly high — making it impossible to simultaneously
+    match the observed equity premium and riskless rate.
   span: s:010
-- approach: Euler equation restriction testing (Hansen-Singleton, Ferson, Grossman et al.)
+- approach: Euler equation restriction testing (Hansen-Singleton, Ferson, Grossman
+    et al.)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These studies rejected the Euler equation implied by the time-separable model, but because
-    the model forces s · RRA = 1, the rejections conflated failure of the Euler equation with failure
-    of the s · RRA = 1 restriction, leaving the source of the misspecification unidentified.
+  why_it_failed: These studies rejected the Euler equation implied by the time-separable
+    model, but because the model forces s · RRA = 1, the rejections conflated failure
+    of the Euler equation with failure of the s · RRA = 1 restriction, leaving the
+    source of the misspecification unidentified.
   span: s:012
-- approach: Hall (1988) argument that rejections of the Euler equation are rejections of s · RRA = 1
+- approach: Hall (1988) argument that rejections of the Euler equation are rejections
+    of s · RRA = 1
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Hall correctly diagnosed that the time-separable model's forced identity s · RRA = 1
-    was the binding constraint, but did not propose a preference structure that could relax this identity
-    while preserving tractability and empirical fit.
+  why_it_failed: Hall correctly diagnosed that the time-separable model's forced identity
+    s · RRA = 1 was the binding constraint, but did not propose a preference structure
+    that could relax this identity while preserving tractability and empirical fit.
   span: s:012
 operator_interface:
   requires:
-  - A dynamic optimization problem whose objective is time-separable and whose calibration forces a structural
-    parameter into an implausible range
-  - A scalar state variable (habit stock) that depends on the history of the control variable and enters
-    the utility function as a reference point
-  - Closed-form or tractable solution to the consumer/firm problem under the augmented objective (existence,
-    uniqueness, and admissibility conditions must hold)
+  - A dynamic optimization problem whose objective is time-separable and whose calibration
+    forces a structural parameter into an implausible range
+  - A scalar state variable (habit stock) that depends on the history of the control
+    variable and enters the utility function as a reference point
+  - Closed-form or tractable solution to the consumer/firm problem under the augmented
+    objective (existence, uniqueness, and admissibility conditions must hold)
   produces:
-  - A decoupling of two structural parameters that were previously locked to a fixed product, enabling
-    independent calibration to match two distinct empirical moments simultaneously
-  - A stationary distribution for the ratio state variable, yielding computable unconditional moments
-    of the growth rate
+  - A decoupling of two structural parameters that were previously locked to a fixed
+    product, enabling independent calibration to match two distinct empirical moments
+    simultaneously
+  - A stationary distribution for the ratio state variable, yielding computable unconditional
+    moments of the growth rate
   conflicts_with:
-  - When a second opposing mechanism (e.g., durability of goods) acts on the same lag structure with opposite
-    sign, partially or fully canceling the transformation's effect on the Euler equation coefficients
+  - When a second opposing mechanism (e.g., durability of goods) acts on the same
+    lag structure with opposite sign, partially or fully canceling the transformation's
+    effect on the Euler equation coefficients
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Introduce a history-dependent reference point subtracted from the current state inside
-    the objective function, thereby decoupling two structural parameters that were previously locked to
-    a fixed product by the separability constraint.
+  abstract_form: 'Introduce a history-dependent reference point subtracted from the
+    current state inside the objective function, thereby decoupling two structural
+    parameters that were previously locked to a fixed product by the separability
+    constraint.
 
     '
-  before_state: 'A dynamic optimization problem with a time-separable objective in which two free structural
-    parameters (a curvature parameter and an elasticity parameter) are algebraically constrained so that
-    their product equals exactly one, leaving only a single degree of freedom to match two independent
-    empirical moments.
+  before_state: 'A dynamic optimization problem with a time-separable objective in
+    which two free structural parameters (a curvature parameter and an elasticity
+    parameter) are algebraically constrained so that their product equals exactly
+    one, leaving only a single degree of freedom to match two independent empirical
+    moments.
 
     '
-  obstacle: 'The separability constraint rigidly ties two structural parameters together, forcing at least
-    one of them into an empirically implausible range when the model is calibrated to match two distinct
-    observed moments simultaneously; no admissible parameter pair in the original parameterization can
-    reconcile both moments.
+  obstacle: 'The separability constraint rigidly ties two structural parameters together,
+    forcing at least one of them into an empirically implausible range when the model
+    is calibrated to match two distinct observed moments simultaneously; no admissible
+    parameter pair in the original parameterization can reconcile both moments.
 
     '
-  transformation: 'Augment the objective by subtracting a weighted average of the history of the control
-    variable from the current control variable before applying the utility transform, then re-derive the
-    optimal policy and the stationary distribution of the resulting ratio state variable; this reparameterization
-    breaks the rigid product constraint and creates a free parameter (the habit weight) that controls
+  transformation: 'Augment the objective by subtracting a weighted average of the
+    history of the control variable from the current control variable before applying
+    the utility transform, then re-derive the optimal policy and the stationary distribution
+    of the resulting ratio state variable; this reparameterization breaks the rigid
+    product constraint and creates a free parameter (the habit weight) that controls
     the degree of decoupling.
 
     '
-  invariant_exploited: 'The ratio state variable y(t) = x(t)/[c(t) − x(t)] admits a stationary probability
-    distribution with a single mode under the augmented dynamics, which makes unconditional moments of
-    the growth rate computable in closed form despite the path-dependence introduced by the history-dependent
-    reference point.
+  invariant_exploited: 'The ratio state variable y(t) = x(t)/[c(t) − x(t)] admits
+    a stationary probability distribution with a single mode under the augmented dynamics,
+    which makes unconditional moments of the growth rate computable in closed form
+    despite the path-dependence introduced by the history-dependent reference point.
 
     '
-  cost_paid: 'The closed-form solution requires a set of regularity and admissibility conditions (existence,
-    uniqueness, nonbinding constraints) to hold; the habit weight introduces an additional free parameter
-    that must be calibrated, and the unconditional moments must be computed by numerical integration over
-    the stationary density of the ratio state variable rather than in closed algebraic form.
+  cost_paid: 'The closed-form solution requires a set of regularity and admissibility
+    conditions (existence, uniqueness, nonbinding constraints) to hold; the habit
+    weight introduces an additional free parameter that must be calibrated, and the
+    unconditional moments must be computed by numerical integration over the stationary
+    density of the ratio state variable rather than in closed algebraic form.
 
     '
   preconditions:
-  - The original model must have a time-separable objective with a single curvature parameter whose product
-    with the elasticity parameter is algebraically pinned to one.
-  - The history-dependent reference point must enter the objective as a simple subtraction from the current
-    state, preserving tractability of the Hamilton-Jacobi-Bellman equation.
-  - The augmented state space must remain low-dimensional enough that the ratio state variable admits
-    a stationary distribution with computable moments.
+  - The original model must have a time-separable objective with a single curvature
+    parameter whose product with the elasticity parameter is algebraically pinned
+    to one.
+  - The history-dependent reference point must enter the objective as a simple subtraction
+    from the current state, preserving tractability of the Hamilton-Jacobi-Bellman
+    equation.
+  - The augmented state space must remain low-dimensional enough that the ratio state
+    variable admits a stationary distribution with computable moments.
   failure_modes:
-  - A second mechanism acting on the same dynamic structure with an opposing sign (e.g., a complementary
-    lag effect that reverses the sign of the Euler equation coefficients) can partially or fully cancel
-    the decoupling, restoring the original rigidity or overcorrecting.
-  - If the habit weight is calibrated to an extreme value, the ratio state variable may fail to admit
-    a stationary distribution, breaking the moment-computation step.
-  - The reparameterization does not help when the empirical moments to be matched are themselves functions
-    of the habit parameters in a way that reintroduces the original over-identification problem.
+  - A second mechanism acting on the same dynamic structure with an opposing sign
+    (e.g., a complementary lag effect that reverses the sign of the Euler equation
+    coefficients) can partially or fully cancel the decoupling, restoring the original
+    rigidity or overcorrecting.
+  - If the habit weight is calibrated to an extreme value, the ratio state variable
+    may fail to admit a stationary distribution, breaking the moment-computation step.
+  - The reparameterization does not help when the empirical moments to be matched
+    are themselves functions of the habit parameters in a way that reintroduces the
+    original over-identification problem.
 sources:
 - id: W2096136442
   title: 'Habit Formation: A Resolution of the Equity Premium Puzzle'
@@ -186,6 +206,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

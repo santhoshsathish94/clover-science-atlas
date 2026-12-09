@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2098645122
 kind: solved_problem
-title: 'Advanced Control Architectures for Intelligent Microgrids—Part II: Power Quality, Energy Storage,
-  and AC/DC Microgrids'
+title: 'Advanced Control Architectures for Intelligent Microgrids—Part II: Power Quality,
+  Energy Storage, and AC/DC Microgrids'
 year: 2012
 streams:
 - engineering
@@ -13,143 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 51c1af5604dde305e65396c358c3c04b4f9271b037aad443bce06c9ac93c8ee0
-one_sentence_insight: Local droop laws on each converter's conductance, frequency, or DC voltage let distributed
-  generators share power-quality compensation and storage duties without any communication link.
-the_trick: Map every cooperative task—harmonic compensation, unbalance compensation, storage dispatch,
-  AC/DC sharing—onto a local droop variable whose set-point shifts with a sensed network quantity (harmonic
-  voltage, negative-sequence voltage, frequency, or DC voltage). Because the droop coefficient is chosen
-  inversely proportional to each unit's rated capacity, the steady-state operating point automatically
-  allocates total compensation or power in proportion to ratings, so no inter-unit communication is needed.
-counterfactual: Without these coordinated droop laws, compensation current and storage power would have
-  to be allocated by oversized DG units, higher source ratings, or dedicated communication links, which
-  defeats autonomous islanded operation and inflates conversion cost.
+one_sentence_insight: Local droop laws on each converter's conductance, frequency,
+  or DC voltage let distributed generators share power-quality compensation and storage
+  duties without any communication link.
+the_trick: Map every cooperative task—harmonic compensation, unbalance compensation,
+  storage dispatch, AC/DC sharing—onto a local droop variable whose set-point shifts
+  with a sensed network quantity (harmonic voltage, negative-sequence voltage, frequency,
+  or DC voltage). Because the droop coefficient is chosen inversely proportional to
+  each unit's rated capacity, the steady-state operating point automatically allocates
+  total compensation or power in proportion to ratings, so no inter-unit communication
+  is needed.
+counterfactual: Without these coordinated droop laws, compensation current and storage
+  power would have to be allocated by oversized DG units, higher source ratings, or
+  dedicated communication links, which defeats autonomous islanded operation and inflates
+  conversion cost.
 enabling_conditions:
-- Each DG connects through a power-electronic interface converter capable of independent current injection
-  at harmonic and negative-sequence frequencies.
-- DG rated capacities are known and droop coefficients can be set inversely proportional to those ratings.
-- Network frequency (or DC voltage) is measurable locally and shifts monotonically with aggregate power
-  imbalance.
-- Line impedances are high enough in islanded mode that voltage distortion and unbalance are genuinely
-  present and require compensation.
+- Each DG connects through a power-electronic interface converter capable of independent
+  current injection at harmonic and negative-sequence frequencies.
+- DG rated capacities are known and droop coefficients can be set inversely proportional
+  to those ratings.
+- Network frequency (or DC voltage) is measurable locally and shifts monotonically
+  with aggregate power imbalance.
+- Line impedances are high enough in islanded mode that voltage distortion and unbalance
+  are genuinely present and require compensation.
 problem_structure:
-  objects: Distributed generators, energy storage systems, and loads connected through power-electronic
-    interface converters; sequence-domain voltage and current phasors (positive-sequence, negative-sequence,
-    harmonic); droop coefficients, conductances, and rated power capacities.
-  unknown: The steady-state allocation of harmonic compensation current, negative-sequence compensation
-    current, active storage power, and AC/DC inter-link power among all DGs such that each unit's share
-    is proportional to its rated capacity.
-  constraints: No inter-unit communication is available; each DG acts only on locally sensed quantities
-    (voltage, frequency, DC voltage). DG current ratings are finite, so compensation current must not
-    crowd out active and reactive power supply. International power-quality standards impose hard harmonic
-    and unbalance limits.
-  objective: Cooperative sharing of compensation power and storage power in proportion to rated capacity,
-    achieved autonomously through local droop equilibrium, while keeping voltage distortion and unbalance
-    within standards.
-  regime: Islanded or grid-connected low-voltage microgrids with high line impedance, deep renewable penetration,
-    and mixed single-phase and three-phase loads; both fundamental-frequency and harmonic-frequency operating
-    bands.
-  invariants: Total harmonic compensation power equals the sum of individual DG harmonic contributions;
-    total negative-sequence reactive power equals the sum of individual DG negative-sequence contributions;
-    active power balance (generation minus load) is maintained at every instant through storage response.
+  objects: Distributed generators, energy storage systems, and loads connected through
+    power-electronic interface converters; sequence-domain voltage and current phasors
+    (positive-sequence, negative-sequence, harmonic); droop coefficients, conductances,
+    and rated power capacities.
+  unknown: The steady-state allocation of harmonic compensation current, negative-sequence
+    compensation current, active storage power, and AC/DC inter-link power among all
+    DGs such that each unit's share is proportional to its rated capacity.
+  constraints: No inter-unit communication is available; each DG acts only on locally
+    sensed quantities (voltage, frequency, DC voltage). DG current ratings are finite,
+    so compensation current must not crowd out active and reactive power supply. International
+    power-quality standards impose hard harmonic and unbalance limits.
+  objective: Cooperative sharing of compensation power and storage power in proportion
+    to rated capacity, achieved autonomously through local droop equilibrium, while
+    keeping voltage distortion and unbalance within standards.
+  regime: Islanded or grid-connected low-voltage microgrids with high line impedance,
+    deep renewable penetration, and mixed single-phase and three-phase loads; both
+    fundamental-frequency and harmonic-frequency operating bands.
+  invariants: Total harmonic compensation power equals the sum of individual DG harmonic
+    contributions; total negative-sequence reactive power equals the sum of individual
+    DG negative-sequence contributions; active power balance (generation minus load)
+    is maintained at every instant through storage response.
 failed_attempts:
 - approach: Oversizing DG units to handle worst-case compensation current alone
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: When voltage is highly unbalanced and distorted, the required compensation current is
-    very large, forcing each DG to be oversized or causing compensation to interfere with normal active
-    and reactive power supply [s:006].
+  why_it_failed: When voltage is highly unbalanced and distorted, the required compensation
+    current is very large, forcing each DG to be oversized or causing compensation
+    to interfere with normal active and reactive power supply [s:006].
   span: s:006
-- approach: Treating AC and DC microgrids as fully independent networks with no interlinking converter
-    control
+- approach: Treating AC and DC microgrids as fully independent networks with no interlinking
+    converter control
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Independent AC and DC operation defeats the purpose of linking the two sub-microgrids
-    and requires much higher source ratings because energy cannot be shared across the boundary [s:020].
+  why_it_failed: Independent AC and DC operation defeats the purpose of linking the
+    two sub-microgrids and requires much higher source ratings because energy cannot
+    be shared across the boundary [s:020].
   span: s:020
-- approach: Placing distributed storages under the same droop rules as sources without separate autonomy
-    logic
+- approach: Placing distributed storages under the same droop rules as sources without
+    separate autonomy logic
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Many discussions focused on source power sharing without treating storages as autonomous
-    entities, so storages placed separately from sources lacked control rules distinct enough to achieve
-    rightful autonomy [s:017].
+  why_it_failed: Many discussions focused on source power sharing without treating
+    storages as autonomous entities, so storages placed separately from sources lacked
+    control rules distinct enough to achieve rightful autonomy [s:017].
   span: s:017
-- approach: Relying on communication links to coordinate compensation current allocation among DGs
+- approach: Relying on communication links to coordinate compensation current allocation
+    among DGs
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without these coordinated droop laws, compensation would depend on stronger communication
-    links, which weakens autonomous operation and increases conversion or capacity burden [s:006][s:020].
+  why_it_failed: Without these coordinated droop laws, compensation would depend on
+    stronger communication links, which weakens autonomous operation and increases
+    conversion or capacity burden [s:006][s:020].
   span: s:013
 operator_interface:
   requires:
-  - A set of N heterogeneous agents, each with a measurable local output and a known rated capacity
-  - A shared scalar or vector consensus variable (e.g., frequency, voltage magnitude) that monotonically
-    encodes aggregate supply-demand imbalance
-  - Each agent can independently adjust its contribution through a local control law driven by the consensus
-    variable
+  - A set of N heterogeneous agents, each with a measurable local output and a known
+    rated capacity
+  - A shared scalar or vector consensus variable (e.g., frequency, voltage magnitude)
+    that monotonically encodes aggregate supply-demand imbalance
+  - Each agent can independently adjust its contribution through a local control law
+    driven by the consensus variable
   produces:
-  - Proportional allocation of aggregate compensation or supply among agents in proportion to rated capacity,
-    without inter-agent communication
-  - Steady-state equilibrium where each agent's contribution equals its rated capacity times the common
-    droop product
+  - Proportional allocation of aggregate compensation or supply among agents in proportion
+    to rated capacity, without inter-agent communication
+  - Steady-state equilibrium where each agent's contribution equals its rated capacity
+    times the common droop product
   conflicts_with:
-  - When agents are homogeneous in capacity, proportional sharing degenerates to equal sharing and the
-    droop coefficient loses its discriminating role
-  - When the consensus variable is noisy or oscillatory, the droop law amplifies transient errors and
-    may drive agents to incorrect steady-state allocations
+  - When agents are homogeneous in capacity, proportional sharing degenerates to equal
+    sharing and the droop coefficient loses its discriminating role
+  - When the consensus variable is noisy or oscillatory, the droop law amplifies transient
+    errors and may drive agents to incorrect steady-state allocations
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'Each of N heterogeneous agents maps a locally sensed shared scalar error signal through
-    a gain inversely proportional to its rated capacity, producing a contribution that at equilibrium
-    equals the common droop product divided by the agent-specific gain, thereby achieving capacity-proportional
-    aggregate allocation without communication.
+  abstract_form: 'Each of N heterogeneous agents maps a locally sensed shared scalar
+    error signal through a gain inversely proportional to its rated capacity, producing
+    a contribution that at equilibrium equals the common droop product divided by
+    the agent-specific gain, thereby achieving capacity-proportional aggregate allocation
+    without communication.
 
     '
-  before_state: 'N agents with heterogeneous rated capacities face a shared aggregate demand or disturbance;
-    no agent knows the global demand or the contributions of other agents; each agent can only sense a
-    local proxy variable (e.g., a system-wide scalar) that reflects the aggregate imbalance.
+  before_state: 'N agents with heterogeneous rated capacities face a shared aggregate
+    demand or disturbance; no agent knows the global demand or the contributions of
+    other agents; each agent can only sense a local proxy variable (e.g., a system-wide
+    scalar) that reflects the aggregate imbalance.
 
     '
-  obstacle: 'Allocating a shared aggregate task among heterogeneous agents in proportion to capacity,
-    without inter-agent communication, requires a mechanism that converts a single local measurement into
-    a globally consistent proportional split.
+  obstacle: 'Allocating a shared aggregate task among heterogeneous agents in proportion
+    to capacity, without inter-agent communication, requires a mechanism that converts
+    a single local measurement into a globally consistent proportional split.
 
     '
-  transformation: 'Assign each agent i a droop coefficient b_i = 1 / c_i (inverse of rated capacity c_i).
-    Each agent adjusts its output x_i until the local consensus variable satisfies b_i · x_i = Δ (a common
-    steady-state droop product). At equilibrium, x_i = Δ · c_i, so the share x_i / Σ x_j = c_i / Σ c_j,
-    achieving exact proportional allocation.
+  transformation: 'Assign each agent i a droop coefficient b_i = 1 / c_i (inverse
+    of rated capacity c_i). Each agent adjusts its output x_i until the local consensus
+    variable satisfies b_i · x_i = Δ (a common steady-state droop product). At equilibrium,
+    x_i = Δ · c_i, so the share x_i / Σ x_j = c_i / Σ c_j, achieving exact proportional
+    allocation.
 
     '
-  invariant_exploited: 'The algebraic identity that if every agent''s output times its inverse-capacity
-    gain equals the same scalar at equilibrium, then each agent''s output is necessarily proportional
-    to its capacity — a fixed-point property of the droop law that requires no coordination protocol.
+  invariant_exploited: 'The algebraic identity that if every agent''s output times
+    its inverse-capacity gain equals the same scalar at equilibrium, then each agent''s
+    output is necessarily proportional to its capacity — a fixed-point property of
+    the droop law that requires no coordination protocol.
 
     '
-  cost_paid: 'Steady-state deviation of the consensus variable from its nominal value (the droop product
-    Δ is nonzero at equilibrium, so the shared variable is not perfectly regulated); transient overshoot
-    proportional to the inverse of the droop gain; requires each agent to have accurate local knowledge
-    of its own rated capacity.
+  cost_paid: 'Steady-state deviation of the consensus variable from its nominal value
+    (the droop product Δ is nonzero at equilibrium, so the shared variable is not
+    perfectly regulated); transient overshoot proportional to the inverse of the droop
+    gain; requires each agent to have accurate local knowledge of its own rated capacity.
 
     '
   preconditions:
-  - Each agent has a well-defined, measurable rated capacity used to set its droop coefficient
-  - The shared consensus variable is measurable by every agent and responds monotonically to aggregate
-    imbalance
-  - Agent dynamics are fast enough relative to the disturbance timescale that the quasi-steady-state droop
-    equilibrium is reached
-  - The aggregate demand or disturbance is within the total rated capacity of all agents combined
+  - Each agent has a well-defined, measurable rated capacity used to set its droop
+    coefficient
+  - The shared consensus variable is measurable by every agent and responds monotonically
+    to aggregate imbalance
+  - Agent dynamics are fast enough relative to the disturbance timescale that the
+    quasi-steady-state droop equilibrium is reached
+  - The aggregate demand or disturbance is within the total rated capacity of all
+    agents combined
   failure_modes:
-  - If the consensus variable is non-monotonic or multi-valued (e.g., frequency oscillations crossing
-    multiple droop thresholds), agents may converge to incorrect or unstable allocations
-  - If an agent's actual available capacity deviates from its rated capacity (e.g., storage depletion),
-    the proportional guarantee breaks because the droop coefficient is fixed at the rated value
-  - If communication delays or sensor noise corrupt the consensus variable, the steady-state droop product
-    differs across agents, destroying the proportionality invariant
+  - If the consensus variable is non-monotonic or multi-valued (e.g., frequency oscillations
+    crossing multiple droop thresholds), agents may converge to incorrect or unstable
+    allocations
+  - If an agent's actual available capacity deviates from its rated capacity (e.g.,
+    storage depletion), the proportional guarantee breaks because the droop coefficient
+    is fixed at the rated value
+  - If communication delays or sensor noise corrupt the consensus variable, the steady-state
+    droop product differs across agents, destroying the proportionality invariant
 sources:
 - id: W2098645122
-  title: 'Advanced Control Architectures for Intelligent Microgrids—Part II: Power Quality, Energy Storage,
-    and AC/DC Microgrids'
+  title: 'Advanced Control Architectures for Intelligent Microgrids—Part II: Power
+    Quality, Energy Storage, and AC/DC Microgrids'
   url: https://doi.org/10.1109/tie.2012.2196889
 solves:
 - P-advanced-control-architectures-for-intelligent-microgrid
@@ -190,6 +209,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

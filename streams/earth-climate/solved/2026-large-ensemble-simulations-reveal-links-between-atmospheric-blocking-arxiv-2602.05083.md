@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2602.05083
 kind: solved_problem
-title: Large-Ensemble Simulations Reveal Links Between Atmospheric Blocking Frequency and Sea Surface
-  Temperature Variability
+title: Large-Ensemble Simulations Reveal Links Between Atmospheric Blocking Frequency
+  and Sea Surface Temperature Variability
 year: 2026
 streams:
 - earth-climate
@@ -13,146 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: fdd95f94595431a69d7ed4bc8430600c91b58ed1ddf89244e747bf99377cb639
-one_sentence_insight: Deep-learning GCM emulators make 100-member large-ensemble simulations computationally
-  affordable, averaging out chaotic atmospheric noise to reveal a robust SST-forced signal in midlatitude
-  blocking frequency.
-the_trick: Two deep-learning-based GCMs (DLESYM and NGCM) reproduce blocking climatology at a fraction
-  of the cost of traditional high-resolution models—1.2 and 6 hours versus 200 hours per 100-year simulation—making
-  100-member ensembles feasible. Averaging over 100 members reduces the standard error of internal atmospheric
-  noise by a factor of √20 relative to a 5-member ensemble, pushing the weak SST-forced signal above the
-  detection threshold.
-counterfactual: Without the computational economy of DL emulators, only ~5-member ensembles are affordable
-  with high-resolution GCMs, and the resulting signal-to-noise ratio (~0.09) is far too low to detect
-  any SST–blocking teleconnection. Prior 5- and 10-member experiments indeed found no significant correlations
-  with reanalysis blocking data.
+one_sentence_insight: Deep-learning GCM emulators make 100-member large-ensemble simulations
+  computationally affordable, averaging out chaotic atmospheric noise to reveal a
+  robust SST-forced signal in midlatitude blocking frequency.
+the_trick: Two deep-learning-based GCMs (DLESYM and NGCM) reproduce blocking climatology
+  at a fraction of the cost of traditional high-resolution models—1.2 and 6 hours
+  versus 200 hours per 100-year simulation—making 100-member ensembles feasible. Averaging
+  over 100 members reduces the standard error of internal atmospheric noise by a factor
+  of √20 relative to a 5-member ensemble, pushing the weak SST-forced signal above
+  the detection threshold.
+counterfactual: Without the computational economy of DL emulators, only ~5-member
+  ensembles are affordable with high-resolution GCMs, and the resulting signal-to-noise
+  ratio (~0.09) is far too low to detect any SST–blocking teleconnection. Prior 5-
+  and 10-member experiments indeed found no significant correlations with reanalysis
+  blocking data.
 enabling_conditions:
-- Deep-learning GCM emulators (DLESYM, NGCM) that reproduce blocking climatology at ~100× lower computational
-  cost than traditional high-resolution GCMs
-- Availability of observed HadISST SST and sea-ice concentration boundary conditions spanning 1900–2020
-  for AMIP-style forcing
-- A gradient-based blocking index robust to baseline climatology shifts, enabling consistent detection
-  across models and eras
-- Independent reanalysis datasets (20CRv3, ERA5) with overlapping periods for out-of-sample validation
+- Deep-learning GCM emulators (DLESYM, NGCM) that reproduce blocking climatology at
+  ~100× lower computational cost than traditional high-resolution GCMs
+- Availability of observed HadISST SST and sea-ice concentration boundary conditions
+  spanning 1900–2020 for AMIP-style forcing
+- A gradient-based blocking index robust to baseline climatology shifts, enabling
+  consistent detection across models and eras
+- Independent reanalysis datasets (20CRv3, ERA5) with overlapping periods for out-of-sample
+  validation
 problem_structure:
-  objects: Midlatitude atmospheric blocking frequency fields (fraction of days per grid point), sea surface
-    temperature anomaly fields, ensemble members of GCM simulations sharing identical SST boundary conditions
-    but differing atmospheric initial states, and reanalysis reference fields (20CRv3, ERA5).
-  unknown: The boundary-forced component of blocking frequency variability—specifically, the teleconnection
-    patterns linking global SST anomalies to regional blocking frequency changes on seasonal-to-centennial
-    timescales.
-  constraints: Internal atmospheric variability (σ ≈ 0.50 in fraction-of-days units) dominates the weak
-    SST-forced signal (μ ≈ 0.02), creating a severe signal-to-noise problem. Ensemble averaging reduces
-    noise as σ/√N, but N is capped by computational cost. Blocking detection requires high spatial resolution
-    to capture quasi-stationary high-pressure dynamics.
-  objective: Maximize the temporal correlation between ensemble-mean simulated blocking frequency and
-    reanalysis blocking frequency, thereby isolating the SST-forced signal from internal noise.
-  regime: Large-ensemble regime (N → 100) where ensemble-mean standard error drops below the signal magnitude;
-    centennial timescale (1900–2020) with observed SST forcing; midlatitude winter (DJF) where blocking
-    is most active and signal-to-noise is highest.
-  invariants: SST boundary conditions are held identical across all ensemble members; the blocking index
-    definition (gradient-based on 500 hPa geopotential height) is fixed across models; the physical relationship
-    between SST forcing and blocking response is assumed stationary over the study period.
+  objects: Midlatitude atmospheric blocking frequency fields (fraction of days per
+    grid point), sea surface temperature anomaly fields, ensemble members of GCM simulations
+    sharing identical SST boundary conditions but differing atmospheric initial states,
+    and reanalysis reference fields (20CRv3, ERA5).
+  unknown: The boundary-forced component of blocking frequency variability—specifically,
+    the teleconnection patterns linking global SST anomalies to regional blocking
+    frequency changes on seasonal-to-centennial timescales.
+  constraints: Internal atmospheric variability (σ ≈ 0.50 in fraction-of-days units)
+    dominates the weak SST-forced signal (μ ≈ 0.02), creating a severe signal-to-noise
+    problem. Ensemble averaging reduces noise as σ/√N, but N is capped by computational
+    cost. Blocking detection requires high spatial resolution to capture quasi-stationary
+    high-pressure dynamics.
+  objective: Maximize the temporal correlation between ensemble-mean simulated blocking
+    frequency and reanalysis blocking frequency, thereby isolating the SST-forced
+    signal from internal noise.
+  regime: Large-ensemble regime (N → 100) where ensemble-mean standard error drops
+    below the signal magnitude; centennial timescale (1900–2020) with observed SST
+    forcing; midlatitude winter (DJF) where blocking is most active and signal-to-noise
+    is highest.
+  invariants: SST boundary conditions are held identical across all ensemble members;
+    the blocking index definition (gradient-based on 500 hPa geopotential height)
+    is fixed across models; the physical relationship between SST forcing and blocking
+    response is assumed stationary over the study period.
 failed_attempts:
 - approach: 5-member HiRAM large-ensemble simulations at ~50 km resolution
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The high computational cost of HiRAM (540 CPUs, 200 hours per 100-year run) limited ensembles
-    to ~5 members, yielding a standard error of ~0.224 and a signal-to-noise ratio of ~0.089—far below
-    the detection threshold. The 5-member ensemble spread failed to encompass observed variability, and
-    correlations with reanalysis were too low to identify any SST–blocking link.
+  why_it_failed: The high computational cost of HiRAM (540 CPUs, 200 hours per 100-year
+    run) limited ensembles to ~5 members, yielding a standard error of ~0.224 and
+    a signal-to-noise ratio of ~0.089—far below the detection threshold. The 5-member
+    ensemble spread failed to encompass observed variability, and correlations with
+    reanalysis were too low to identify any SST–blocking link.
   span: s:009
 - approach: 10-member ERA-20CM prescribed-SST experiments
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Even with 10 members, internal atmospheric noise was not adequately averaged out, and
-    no correlation was found between ensemble-mean Greenland blocking and reanalysis data, leaving the
-    boundary-forced signal undetected.
+  why_it_failed: Even with 10 members, internal atmospheric noise was not adequately
+    averaged out, and no correlation was found between ensemble-mean Greenland blocking
+    and reanalysis data, leaving the boundary-forced signal undetected.
   span: s:016
-- approach: Prescribed-SST experiments comparing blocking frequency across AMO and PDO phases
+- approach: Prescribed-SST experiments comparing blocking frequency across AMO and
+    PDO phases
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Studies using prescribed-SST experiments found no significant differences in blocking
-    frequency between different phases of the AMO or PDO, likely because insufficient ensemble size left
-    internal variability confounding the boundary-forced signal, making it statistically indistinguishable
-    from noise.
+  why_it_failed: Studies using prescribed-SST experiments found no significant differences
+    in blocking frequency between different phases of the AMO or PDO, likely because
+    insufficient ensemble size left internal variability confounding the boundary-forced
+    signal, making it statistically indistinguishable from noise.
   span: s:007
 operator_interface:
   requires:
-  - A noisy observable whose weak forced signal is buried under high-variance internal noise
-  - A cheap surrogate simulator that reproduces the target statistic at a fraction of the cost of the
-    high-fidelity model
-  - Ability to vary initial conditions while holding boundary forcing fixed across ensemble members
-  - A known or estimable noise-to-signal variance ratio to determine minimum ensemble size
+  - A noisy observable whose weak forced signal is buried under high-variance internal
+    noise
+  - A cheap surrogate simulator that reproduces the target statistic at a fraction
+    of the cost of the high-fidelity model
+  - Ability to vary initial conditions while holding boundary forcing fixed across
+    ensemble members
+  - A known or estimable noise-to-signal variance ratio to determine minimum ensemble
+    size
   produces:
-  - An ensemble-mean estimate whose standard error scales as sigma/sqrt(N), isolating the boundary-forced
-    component
-  - A detectable signal-to-noise ratio that grows as sqrt(N), enabling extraction of weak teleconnections
-    previously below significance thresholds
-  - A validated surrogate whose climatological statistics match or exceed those of the high-fidelity reference
-    model
+  - An ensemble-mean estimate whose standard error scales as sigma/sqrt(N), isolating
+    the boundary-forced component
+  - A detectable signal-to-noise ratio that grows as sqrt(N), enabling extraction
+    of weak teleconnections previously below significance thresholds
+  - A validated surrogate whose climatological statistics match or exceed those of
+    the high-fidelity reference model
   conflicts_with:
-  - When the surrogate model's systematic bias exceeds the magnitude of the forced signal being extracted
-  - When the target phenomenon is dominated by internal dynamics rather than boundary forcing, making
-    ensemble averaging uninformative
-  - When the training data period overlaps the evaluation period without out-of-sample validation, risking
-    inflated skill
+  - When the surrogate model's systematic bias exceeds the magnitude of the forced
+    signal being extracted
+  - When the target phenomenon is dominated by internal dynamics rather than boundary
+    forcing, making ensemble averaging uninformative
+  - When the training data period overlaps the evaluation period without out-of-sample
+    validation, risking inflated skill
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Replace a small number of expensive stochastic realizations with a large number of cheap
-    stochastic realizations, exploiting the sqrt(N) concentration of the ensemble mean to suppress additive
-    internal noise and reveal a weak deterministic boundary-forced signal.
+  abstract_form: 'Replace a small number of expensive stochastic realizations with
+    a large number of cheap stochastic realizations, exploiting the sqrt(N) concentration
+    of the ensemble mean to suppress additive internal noise and reveal a weak deterministic
+    boundary-forced signal.
 
     '
-  before_state: 'A noisy observable decomposable into a weak deterministic mean component (forced by slow
-    boundary conditions) plus a large-variance stochastic internal component, observed through a small
-    ensemble (N small) whose ensemble-mean standard error is too large to resolve the mean.
+  before_state: 'A noisy observable decomposable into a weak deterministic mean component
+    (forced by slow boundary conditions) plus a large-variance stochastic internal
+    component, observed through a small ensemble (N small) whose ensemble-mean standard
+    error is too large to resolve the mean.
 
     '
-  obstacle: 'The signal-to-noise ratio of the ensemble mean scales as mu*sqrt(N)/sigma; when the per-member
-    noise variance sigma^2 is large relative to the forced signal mu^2, and N is capped by computational
-    cost, the ensemble-mean estimate remains indistinguishable from zero, making the forced signal undetectable
-    regardless of analytical sophistication.
+  obstacle: 'The signal-to-noise ratio of the ensemble mean scales as mu*sqrt(N)/sigma;
+    when the per-member noise variance sigma^2 is large relative to the forced signal
+    mu^2, and N is capped by computational cost, the ensemble-mean estimate remains
+    indistinguishable from zero, making the forced signal undetectable regardless
+    of analytical sophistication.
 
     '
-  transformation: 'Substitute a high-fidelity but computationally expensive simulator with a low-cost
-    surrogate that reproduces the target statistic, then increase ensemble size N by the cost savings
-    ratio (e.g., from N=5 to N=100), so that the ensemble-mean standard error sigma/sqrt(N) drops below
-    the forced signal magnitude, yielding a detectable signal-to-noise ratio.
+  transformation: 'Substitute a high-fidelity but computationally expensive simulator
+    with a low-cost surrogate that reproduces the target statistic, then increase
+    ensemble size N by the cost savings ratio (e.g., from N=5 to N=100), so that the
+    ensemble-mean standard error sigma/sqrt(N) drops below the forced signal magnitude,
+    yielding a detectable signal-to-noise ratio.
 
     '
-  invariant_exploited: 'The law of large numbers / central limit theorem: for independent draws from a
-    distribution with finite variance, the sample mean concentrates around the true mean at rate 1/sqrt(N),
-    so the forced component (common to all members) is preserved while the internal noise (independent
-    across members) cancels.
+  invariant_exploited: 'The law of large numbers / central limit theorem: for independent
+    draws from a distribution with finite variance, the sample mean concentrates around
+    the true mean at rate 1/sqrt(N), so the forced component (common to all members)
+    is preserved while the internal noise (independent across members) cancels.
 
     '
-  cost_paid: 'Surrogate model fidelity risk: the cheap emulator may introduce systematic biases not present
-    in the high-fidelity model, requiring out-of-sample validation against independent reference data;
-    additionally, the surrogate may not capture all physical processes, limiting the scope of extractable
-    signals to those driven by the prescribed boundary conditions.
+  cost_paid: 'Surrogate model fidelity risk: the cheap emulator may introduce systematic
+    biases not present in the high-fidelity model, requiring out-of-sample validation
+    against independent reference data; additionally, the surrogate may not capture
+    all physical processes, limiting the scope of extractable signals to those driven
+    by the prescribed boundary conditions.
 
     '
   preconditions:
-  - The forced signal must be additive and common across ensemble members (i.e., invariant to initial-condition
-    perturbations)
-  - Internal noise must be approximately independent across ensemble members and have finite variance
-  - A surrogate model must exist that reproduces the target statistic with acceptable fidelity at a cost
-    low enough to permit a large ensemble
-  - The ensemble size N must satisfy N > (sigma/mu)^2 for the signal to be detectable at a given confidence
-    level
+  - The forced signal must be additive and common across ensemble members (i.e., invariant
+    to initial-condition perturbations)
+  - Internal noise must be approximately independent across ensemble members and have
+    finite variance
+  - A surrogate model must exist that reproduces the target statistic with acceptable
+    fidelity at a cost low enough to permit a large ensemble
+  - The ensemble size N must satisfy N > (sigma/mu)^2 for the signal to be detectable
+    at a given confidence level
   failure_modes:
-  - Surrogate model systematic bias exceeds the forced signal magnitude, producing a false detection
-  - Internal noise is not independent across members (e.g., shared model physics errors create correlated
-    noise that does not cancel with N)
-  - The forced signal is non-additive or state-dependent, violating the simple mean-plus-noise decomposition
-  - Ensemble size is insufficient (N too small) for the given signal-to-noise ratio, leaving the signal
-    undetectable
-  - The target phenomenon is dominated by internal dynamics rather than boundary forcing, so ensemble
-    averaging removes the phenomenon of interest along with the noise
+  - Surrogate model systematic bias exceeds the forced signal magnitude, producing
+    a false detection
+  - Internal noise is not independent across members (e.g., shared model physics errors
+    create correlated noise that does not cancel with N)
+  - The forced signal is non-additive or state-dependent, violating the simple mean-plus-noise
+    decomposition
+  - Ensemble size is insufficient (N too small) for the given signal-to-noise ratio,
+    leaving the signal undetectable
+  - The target phenomenon is dominated by internal dynamics rather than boundary forcing,
+    so ensemble averaging removes the phenomenon of interest along with the noise
 sources:
 - id: ARXIV-2602.05083
-  title: Large-Ensemble Simulations Reveal Links Between Atmospheric Blocking Frequency and Sea Surface
-    Temperature Variability
+  title: Large-Ensemble Simulations Reveal Links Between Atmospheric Blocking Frequency
+    and Sea Surface Temperature Variability
   url: https://arxiv.org/abs/2602.05083
 solves:
 - P-large-ensemble-simulations-reveal-links-between-atmosphe
@@ -194,6 +216,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

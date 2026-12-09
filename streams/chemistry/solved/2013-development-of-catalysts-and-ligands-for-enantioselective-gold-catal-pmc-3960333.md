@@ -12,157 +12,180 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c36a82517b570a0818fd432508c7fff18e4ed0af1115b883ee9d3059b5db1f08
-one_sentence_insight: Gold(I)'s linear two-coordinate geometry places the reactive center far from any
-  ligand-bound chiral source, so enantiocontrol demands building a steric wall around gold or relocating
-  chirality to an outer-sphere counterion.
-the_trick: 'Three complementary strategies were developed: bis(phosphine)digold(I) dinuclear complexes
-  use the second gold center and its ligand environment to project steric bulk beyond the linear coordination
-  sphere; chiral phosphate counterions (e.g., TRIP phosphate) move the chirality source to an outer-sphere
-  position close to the reacting substrate, enabling enantiocontrol even with achiral ligands; and mononuclear
-  phosphite/phosphoramidite ligands with bulky 3,3′-substituents (e.g., 1-pyrenyl groups on a BINOL backbone)
-  physically enclose the gold center within a chiral pocket.'
-counterfactual: Without these strategies, early bis(phosphine)digold(I) complexes achieved 94% ee for
-  only one substrate in enyne alkoxycyclization, with all other substrates giving under 60% ee, and no
-  broadly applicable enantioselective gold catalysis existed for cycloadditions, carbocyclizations, or
-  hydrofunctionalizations.
+one_sentence_insight: Gold(I)'s linear two-coordinate geometry places the reactive
+  center far from any ligand-bound chiral source, so enantiocontrol demands building
+  a steric wall around gold or relocating chirality to an outer-sphere counterion.
+the_trick: 'Three complementary strategies were developed: bis(phosphine)digold(I)
+  dinuclear complexes use the second gold center and its ligand environment to project
+  steric bulk beyond the linear coordination sphere; chiral phosphate counterions
+  (e.g., TRIP phosphate) move the chirality source to an outer-sphere position close
+  to the reacting substrate, enabling enantiocontrol even with achiral ligands; and
+  mononuclear phosphite/phosphoramidite ligands with bulky 3,3′-substituents (e.g.,
+  1-pyrenyl groups on a BINOL backbone) physically enclose the gold center within
+  a chiral pocket.'
+counterfactual: Without these strategies, early bis(phosphine)digold(I) complexes
+  achieved 94% ee for only one substrate in enyne alkoxycyclization, with all other
+  substrates giving under 60% ee, and no broadly applicable enantioselective gold
+  catalysis existed for cycloadditions, carbocyclizations, or hydrofunctionalizations.
 enabling_conditions:
-- Gold(I) must remain in a cationic, carbophilic Lewis-acid state to activate C–C multiple bonds under
-  mild conditions.
-- The chiral environment must project steric bulk into the plane perpendicular to the linear Au(I) coordination
-  axis, not merely along it.
-- Weakly coordinating or tunable counterions must be compatible with the solvent polarity to maintain
-  tight ion-pairing between the chiral anion and the cationic gold species.
-- Ligand backbone (BINOL, H₈-BINOL) must support bulky 3,3′-substituents that can physically enclose the
-  gold center in a C₃-symmetric or axially chiral pocket.
+- Gold(I) must remain in a cationic, carbophilic Lewis-acid state to activate C–C
+  multiple bonds under mild conditions.
+- The chiral environment must project steric bulk into the plane perpendicular to
+  the linear Au(I) coordination axis, not merely along it.
+- Weakly coordinating or tunable counterions must be compatible with the solvent polarity
+  to maintain tight ion-pairing between the chiral anion and the cationic gold species.
+- Ligand backbone (BINOL, H₈-BINOL) must support bulky 3,3′-substituents that can
+  physically enclose the gold center in a C₃-symmetric or axially chiral pocket.
 problem_structure:
-  objects: Cationic linear two-coordinate Au(I) complexes bearing phosphine, phosphite, or phosphoramidite
-    ligands, optionally paired with chiral counterions (phosphates, benzoates) or embedded in dinuclear
-    bis(phosphine)digold(I) frameworks.
-  unknown: The enantiomeric excess (ee) of the product formed during gold-catalyzed transformations of
-    C–C multiple bonds (cycloadditions, cyclizations, hydrofunctionalizations).
-  constraints: Gold(I) is restricted to linear two-coordinate geometry, placing the reactive center at
-    a fixed distance from any ligand-bound chiral element; steric bulk must be projected perpendicular
-    to the coordination axis to differentiate enantiotopic faces of the substrate.
-  objective: Maximize enantioselectivity (ee) across diverse gold-catalyzed reaction classes by designing
-    ligand and counterion architectures that create an effective chiral environment around the linear
-    gold center.
-  regime: Homogeneous catalytic regime with mild conditions; air- and moisture-tolerant Au(I) carbophilic
-    Lewis acid catalysis operating on alkyne-, allene-, and enyne-containing substrates.
-  invariants: The linear two-coordinate geometry of Au(I) is invariant and cannot be changed; the carbophilic
-    Lewis acidity of cationic Au(I) is conserved across all strategies; the fundamental distance between
-    the reactive gold center and any ligand-bound chiral source remains large.
+  objects: Cationic linear two-coordinate Au(I) complexes bearing phosphine, phosphite,
+    or phosphoramidite ligands, optionally paired with chiral counterions (phosphates,
+    benzoates) or embedded in dinuclear bis(phosphine)digold(I) frameworks.
+  unknown: The enantiomeric excess (ee) of the product formed during gold-catalyzed
+    transformations of C–C multiple bonds (cycloadditions, cyclizations, hydrofunctionalizations).
+  constraints: Gold(I) is restricted to linear two-coordinate geometry, placing the
+    reactive center at a fixed distance from any ligand-bound chiral element; steric
+    bulk must be projected perpendicular to the coordination axis to differentiate
+    enantiotopic faces of the substrate.
+  objective: Maximize enantioselectivity (ee) across diverse gold-catalyzed reaction
+    classes by designing ligand and counterion architectures that create an effective
+    chiral environment around the linear gold center.
+  regime: Homogeneous catalytic regime with mild conditions; air- and moisture-tolerant
+    Au(I) carbophilic Lewis acid catalysis operating on alkyne-, allene-, and enyne-containing
+    substrates.
+  invariants: The linear two-coordinate geometry of Au(I) is invariant and cannot
+    be changed; the carbophilic Lewis acidity of cationic Au(I) is conserved across
+    all strategies; the fundamental distance between the reactive gold center and
+    any ligand-bound chiral source remains large.
 failed_attempts:
-- approach: Bis(phosphine)digold(I) dichloride precatalysts from axially chiral scaffolds applied broadly
-    across reaction types
+- approach: Bis(phosphine)digold(I) dichloride precatalysts from axially chiral scaffolds
+    applied broadly across reaction types
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These complexes achieved 94% ee for only one enyne alkoxycyclization substrate, but all
-    other substrates gave under 60% ee, demonstrating that the dinuclear scaffold could not generically
-    enclose diverse substrates in a sufficiently chiral environment.
+  why_it_failed: These complexes achieved 94% ee for only one enyne alkoxycyclization
+    substrate, but all other substrates gave under 60% ee, demonstrating that the
+    dinuclear scaffold could not generically enclose diverse substrates in a sufficiently
+    chiral environment.
   span: s:005
-- approach: 2:1 silver salt activator to bisphosphine gold precatalyst for allene hydroamination
+- approach: 2:1 silver salt activator to bisphosphine gold precatalyst for allene
+    hydroamination
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The excess silver salt stripped both ligands to generate a dicationic complex that exhibited
-    essentially no enantioselectivity, because the fully stripped gold center lacked any chiral steric
-    environment.
+  why_it_failed: The excess silver salt stripped both ligands to generate a dicationic
+    complex that exhibited essentially no enantioselectivity, because the fully stripped
+    gold center lacked any chiral steric environment.
   span: s:010
-- approach: BINOL-derived mononuclear phosphoramidite gold(I) complexes for general enantioselective catalysis
+- approach: BINOL-derived mononuclear phosphoramidite gold(I) complexes for general
+    enantioselective catalysis
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These early phosphoramidite ligands catalyzed reactions with poor enantioselectivity
-    because their substituents projected outward rather than enclosing the gold center, failing to create
-    a chiral pocket around the linear two-coordinate metal.
+  why_it_failed: These early phosphoramidite ligands catalyzed reactions with poor
+    enantioselectivity because their substituents projected outward rather than enclosing
+    the gold center, failing to create a chiral pocket around the linear two-coordinate
+    metal.
   span: s:020
 - approach: NHC carbene ligands for enantioselective gold catalysis
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: NHC ligands failed to deliver high enantioselectivity because their bulky substituents
-    project outward from the gold center rather than wrapping around it, leaving the reactive site inadequately
-    shielded by chiral steric bulk.
+  why_it_failed: NHC ligands failed to deliver high enantioselectivity because their
+    bulky substituents project outward from the gold center rather than wrapping around
+    it, leaving the reactive site inadequately shielded by chiral steric bulk.
   span: s:029
 operator_interface:
   requires:
-  - A reactive center with minimal coordination number (≤2) that geometrically isolates it from ligand-bound
-    chirality sources
-  - At least one tunable non-covalent interaction site (counterion, outer-sphere, or second metal) available
-    to project a chiral environment toward the reactive center
-  - A substrate whose transition-state geometry permits differentiation by an external or multi-center
-    steric wall rather than direct ligand coordination
+  - A reactive center with minimal coordination number (≤2) that geometrically isolates
+    it from ligand-bound chirality sources
+  - At least one tunable non-covalent interaction site (counterion, outer-sphere,
+    or second metal) available to project a chiral environment toward the reactive
+    center
+  - A substrate whose transition-state geometry permits differentiation by an external
+    or multi-center steric wall rather than direct ligand coordination
   produces:
-  - Enantioselective catalytic activity (up to 94% ee) at a geometrically constrained reactive center,
-    achieved by relocating or augmenting the chiral environment beyond the primary coordination sphere
-  - A matched/mismatched dual-chirality framework where two independent chiral elements (ligand and counterion)
-    combine cooperatively or cancel
+  - Enantioselective catalytic activity (up to 94% ee) at a geometrically constrained
+    reactive center, achieved by relocating or augmenting the chiral environment beyond
+    the primary coordination sphere
+  - A matched/mismatched dual-chirality framework where two independent chiral elements
+    (ligand and counterion) combine cooperatively or cancel
   conflicts_with:
-  - Reaction classes requiring higher oxidation states (Au(II), Au(III)) where enantioselective catalysis
-    remains unrealized
-  - Substrates with high conformational flexibility that escape the steric enclosure provided by bulky
-    substituents
-  - Reactions where the reactive intermediate geometry is incompatible with the fixed steric wall (e.g.,
-    certain carbocyclization modes)
+  - Reaction classes requiring higher oxidation states (Au(II), Au(III)) where enantioselective
+    catalysis remains unrealized
+  - Substrates with high conformational flexibility that escape the steric enclosure
+    provided by bulky substituents
+  - Reactions where the reactive intermediate geometry is incompatible with the fixed
+    steric wall (e.g., certain carbocyclization modes)
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'When a reactive center''s low coordination number geometrically isolates it from direct
-    ligand-based chirality, enantiocontrol is achieved by designing multiple complementary strategies—outer-sphere
-    chiral counterions, dinuclear metal cooperativity, or bulky substituents that wrap around rather than
-    project from the coordination sphere—each relocating or augmenting the chiral environment to a position
-    where it can differentially interact with enantiotopic transition states.
+  abstract_form: 'When a reactive center''s low coordination number geometrically
+    isolates it from direct ligand-based chirality, enantiocontrol is achieved by
+    designing multiple complementary strategies—outer-sphere chiral counterions, dinuclear
+    metal cooperativity, or bulky substituents that wrap around rather than project
+    from the coordination sphere—each relocating or augmenting the chiral environment
+    to a position where it can differentially interact with enantiotopic transition
+    states.
 
     '
-  before_state: 'A reactive center with linear two-coordinate geometry that places the active site far
-    from any chirality source on a directly bound ligand, making enantioinduction intrinsically difficult;
-    early attempts with a single chiral ligand strategy achieve high selectivity for only one substrate
-    class and fail (<60% ee) for all others.
+  before_state: 'A reactive center with linear two-coordinate geometry that places
+    the active site far from any chirality source on a directly bound ligand, making
+    enantioinduction intrinsically difficult; early attempts with a single chiral
+    ligand strategy achieve high selectivity for only one substrate class and fail
+    (<60% ee) for all others.
 
     '
-  obstacle: 'The linear two-coordinate geometry of the reactive center provides only two binding vectors,
-    preventing any single ligand from projecting sufficient steric bulk uniformly around the reactive
-    site; chirality on the ligand is geometrically decoupled from the trajectory of substrate approach,
-    so enantiofacial discrimination cannot be achieved by conventional chiral-ligand design alone.
+  obstacle: 'The linear two-coordinate geometry of the reactive center provides only
+    two binding vectors, preventing any single ligand from projecting sufficient steric
+    bulk uniformly around the reactive site; chirality on the ligand is geometrically
+    decoupled from the trajectory of substrate approach, so enantiofacial discrimination
+    cannot be achieved by conventional chiral-ligand design alone.
 
     '
-  transformation: 'Deploy three complementary mechanism-design strategies: (1) dinuclear metal cooperativity,
-    where a second metal center and its ligand environment exert steric influence beyond the linear coordination
-    sphere; (2) outer-sphere chiral counterion relocation, moving the chirality source to a non-coordinating
-    anion that forms a tight ion pair near the reactive center; (3) steric-enclosure ligand redesign,
-    replacing outward-projecting substituents with bulky groups (e.g., 3,3′-pyrenyl) that wrap around
-    the coordination sphere. Additionally, exploit matched/mismatched pairing of two independent chiral
-    elements (ligand + counterion) for cooperative or canceling stereochemical induction.
+  transformation: 'Deploy three complementary mechanism-design strategies: (1) dinuclear
+    metal cooperativity, where a second metal center and its ligand environment exert
+    steric influence beyond the linear coordination sphere; (2) outer-sphere chiral
+    counterion relocation, moving the chirality source to a non-coordinating anion
+    that forms a tight ion pair near the reactive center; (3) steric-enclosure ligand
+    redesign, replacing outward-projecting substituents with bulky groups (e.g., 3,3′-pyrenyl)
+    that wrap around the coordination sphere. Additionally, exploit matched/mismatched
+    pairing of two independent chiral elements (ligand + counterion) for cooperative
+    or canceling stereochemical induction.
 
     '
-  invariant_exploited: 'The non-covalent ion-pair interaction between a cationic reactive center and a
-    chiral counterion preserves the chiral information transfer even when the primary coordination sphere
-    is geometrically constrained; additionally, the multiplicative/additive relationship between two independent
-    chiral elements (ligand and counterion) allows their stereochemical biases to reinforce (matched)
-    or cancel (mismatched), providing a controllable dual-chirality game-theoretic design space.
+  invariant_exploited: 'The non-covalent ion-pair interaction between a cationic reactive
+    center and a chiral counterion preserves the chiral information transfer even
+    when the primary coordination sphere is geometrically constrained; additionally,
+    the multiplicative/additive relationship between two independent chiral elements
+    (ligand and counterion) allows their stereochemical biases to reinforce (matched)
+    or cancel (mismatched), providing a controllable dual-chirality game-theoretic
+    design space.
 
     '
-  cost_paid: 'Requires extensive empirical ligand/counterion optimization across multiple synthetic rounds;
-    each strategy is reaction-class-specific (no single ligand solves all transformations); bulky substituents
-    increase molecular weight and synthetic complexity; matched/mismatched pairing requires synthesis
-    and screening of both enantiomeric combinations; outer-sphere counterion strategy requires low-polarity
+  cost_paid: 'Requires extensive empirical ligand/counterion optimization across multiple
+    synthetic rounds; each strategy is reaction-class-specific (no single ligand solves
+    all transformations); bulky substituents increase molecular weight and synthetic
+    complexity; matched/mismatched pairing requires synthesis and screening of both
+    enantiomeric combinations; outer-sphere counterion strategy requires low-polarity
     solvents to maintain tight ion pairing.
 
     '
   preconditions:
-  - The reactive center must be cationic or capable of forming a tight ion pair with a chiral counterion
-    (for strategy 2)
-  - The substrate transition state must have a geometry accessible to differentiation by an external steric
-    wall or second metal center
-  - The reaction solvent must be compatible with ion-pair integrity (low polarity for counterion strategies)
-  - The substrate must not be so conformationally flexible that it escapes the designed steric enclosure
+  - The reactive center must be cationic or capable of forming a tight ion pair with
+    a chiral counterion (for strategy 2)
+  - The substrate transition state must have a geometry accessible to differentiation
+    by an external steric wall or second metal center
+  - The reaction solvent must be compatible with ion-pair integrity (low polarity
+    for counterion strategies)
+  - The substrate must not be so conformationally flexible that it escapes the designed
+    steric enclosure
   failure_modes:
-  - Carbocyclization reactions remain challenging for both cyclization mode and enantioselectivity, as
-    the steric enclosure does not adequately differentiate competing ring-closure geometries
-  - Intermolecular variants of enantioselective reactions show slower development and remain especially
-    rare
-  - Enantioselective catalysis relying on higher oxidation states (Au(II), Au(III)) is unrealized; the
-    strategies are specific to the linear d¹⁰ configuration
-  - Phosphite ligand steric enclosure fails for substrates with high conformational flexibility (e.g.,
-    sulfonamide-tethered substrates)
-  - NHC carbene ligands project substituents outward rather than around the metal center, so steric-enclosure
-    strategy does not transfer to NHC-based systems
+  - Carbocyclization reactions remain challenging for both cyclization mode and enantioselectivity,
+    as the steric enclosure does not adequately differentiate competing ring-closure
+    geometries
+  - Intermolecular variants of enantioselective reactions show slower development
+    and remain especially rare
+  - Enantioselective catalysis relying on higher oxidation states (Au(II), Au(III))
+    is unrealized; the strategies are specific to the linear d¹⁰ configuration
+  - Phosphite ligand steric enclosure fails for substrates with high conformational
+    flexibility (e.g., sulfonamide-tethered substrates)
+  - NHC carbene ligands project substituents outward rather than around the metal
+    center, so steric-enclosure strategy does not transfer to NHC-based systems
 sources:
 - id: PMC-3960333
   title: Development of Catalysts and Ligands for Enantioselective Gold Catalysis
@@ -206,6 +229,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

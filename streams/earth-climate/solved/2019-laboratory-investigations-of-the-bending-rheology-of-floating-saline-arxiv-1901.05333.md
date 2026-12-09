@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1901.05333
 kind: solved_problem
-title: Laboratory investigations of the bending rheology of floating saline ice, and physical mechanisms
-  of wave damping, in the HSVA ice tank
+title: Laboratory investigations of the bending rheology of floating saline ice, and
+  physical mechanisms of wave damping, in the HSVA ice tank
 year: 2019
 streams:
 - earth-climate
@@ -13,154 +13,175 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: fe6c55dc106d60b0a8076709054787a00c8acba57060fbae184d85c67000565e
-one_sentence_insight: Cyclic motion of floating ice and the formation of non-through cracks during wave
-  action both significantly increase wave damping in ice-covered water.
-the_trick: The experimenters ran paired tests—fixed versus cyclically moving ice, and intact versus cracked
-  ice—while simultaneously measuring wave amplitudes, in-plane strains, water velocities, and acoustic
-  emissions, so each damping mechanism could be isolated by controlled comparison. The accidental discovery
-  of a non-through crack forming along the flood boundary during the seventh test, combined with visual
-  observation of brine being pumped through that crack under bending pressure gradients, revealed a previously
-  undocumented energy dissipation pathway.
-counterfactual: Without the controlled paired-test design, the enhanced damping from cyclic ice motion
-  and from crack-induced brine pumping would have been confounded with other wave-ice interaction effects
-  and gone unobserved. Without the simultaneous multi-sensor array, the crack formation event would not
-  have been detected or linked to the measured damping increase.
+one_sentence_insight: Cyclic motion of floating ice and the formation of non-through
+  cracks during wave action both significantly increase wave damping in ice-covered
+  water.
+the_trick: The experimenters ran paired tests—fixed versus cyclically moving ice,
+  and intact versus cracked ice—while simultaneously measuring wave amplitudes, in-plane
+  strains, water velocities, and acoustic emissions, so each damping mechanism could
+  be isolated by controlled comparison. The accidental discovery of a non-through
+  crack forming along the flood boundary during the seventh test, combined with visual
+  observation of brine being pumped through that crack under bending pressure gradients,
+  revealed a previously undocumented energy dissipation pathway.
+counterfactual: Without the controlled paired-test design, the enhanced damping from
+  cyclic ice motion and from crack-induced brine pumping would have been confounded
+  with other wave-ice interaction effects and gone unobserved. Without the simultaneous
+  multi-sensor array, the crack formation event would not have been detected or linked
+  to the measured damping increase.
 enabling_conditions:
-- Dense simultaneous sensor array (Qualisys 200 Hz, ADV 64 Hz, ADCP 8 Hz, FBG 40 Hz, acoustic emission
-  crystals) enabling multi-observable isolation
-- Paired test design with fixed versus cyclically moving ice at controlled amplitude (~1 m) to isolate
-  motion-induced damping
-- Controlled model ice growth with known salinity (2.8–3.2 ppt) and daily mechanical characterization
-  (elastic modulus, flexural strength) to anchor similarity parameters
-- Reproducible tank environment (HSVA LIMB) allowing 61 tests across two thickness groups (3 cm, 5 cm)
-  with systematic variation of frequency and boundary conditions
+- Dense simultaneous sensor array (Qualisys 200 Hz, ADV 64 Hz, ADCP 8 Hz, FBG 40 Hz,
+  acoustic emission crystals) enabling multi-observable isolation
+- Paired test design with fixed versus cyclically moving ice at controlled amplitude
+  (~1 m) to isolate motion-induced damping
+- Controlled model ice growth with known salinity (2.8–3.2 ppt) and daily mechanical
+  characterization (elastic modulus, flexural strength) to anchor similarity parameters
+- Reproducible tank environment (HSVA LIMB) allowing 61 tests across two thickness
+  groups (3 cm, 5 cm) with systematic variation of frequency and boundary conditions
 problem_structure:
-  objects: Floating saline ice plates of controlled thickness (3–5 cm model scale) subjected to flexural-gravity
-    waves; the physical state includes ice displacement field, in-plane strain field, water velocity field
-    beneath the ice, crack geometry (through vs. non-through), and brine distribution within the ice column.
-  unknown: The dominant physical mechanisms of wave energy dissipation in the marginal ice zone, quantified
-    as the reduction of wave amplitude with distance, and the relative contributions of viscous bending,
-    boundary-layer friction, brine pumping through cracks, and cyclic ice motion.
-  constraints: Froude number similarity (2.2–5.7 in tests) restricts valid scaling to wind waves near
-    0.2 Hz in thick ice; α_fg similarity requires frequencies ≥ 0.1 Hz in relatively thick ice; hydrostatic
-    pressure similarity is not fulfilled (σ_f ratio ≈ 3 while thickness ratio > 10); ADV/ADCP data quality
-    limited by low seeding density and sidelobe interference.
-  objective: Identify and quantify which physical damping mechanisms dominate under given ice thickness,
-    wave frequency, and boundary conditions, and determine how each mechanism scales from model to full-scale
-    Arctic conditions.
-  regime: Thin first-year saline ice (3–5 cm model, up to 4 m full-scale) in the marginal ice zone, wave
-    periods 5–20 s (0.05–0.2 Hz field, 0.7–1 Hz model), where flexural rigidity D is small enough that
-    gravity-wave dispersion dominates (Dk⁴ ≪ 1 for f < 0.7 Hz at 3 cm thickness).
-  invariants: Ice elastic modulus and flexural strength are measured daily and remain stable within a
-    test group; water depth is fixed at 2.5 m; wave maker frequency and amplitude are controlled inputs;
-    model ice salinity (2.8–3.2 ppt) and microstructure (seeded granular surface crystals, columnar bottom
-    crystals, 200–500 μm air bubbles) are consistent across tests.
+  objects: Floating saline ice plates of controlled thickness (3–5 cm model scale)
+    subjected to flexural-gravity waves; the physical state includes ice displacement
+    field, in-plane strain field, water velocity field beneath the ice, crack geometry
+    (through vs. non-through), and brine distribution within the ice column.
+  unknown: The dominant physical mechanisms of wave energy dissipation in the marginal
+    ice zone, quantified as the reduction of wave amplitude with distance, and the
+    relative contributions of viscous bending, boundary-layer friction, brine pumping
+    through cracks, and cyclic ice motion.
+  constraints: Froude number similarity (2.2–5.7 in tests) restricts valid scaling
+    to wind waves near 0.2 Hz in thick ice; α_fg similarity requires frequencies ≥
+    0.1 Hz in relatively thick ice; hydrostatic pressure similarity is not fulfilled
+    (σ_f ratio ≈ 3 while thickness ratio > 10); ADV/ADCP data quality limited by low
+    seeding density and sidelobe interference.
+  objective: Identify and quantify which physical damping mechanisms dominate under
+    given ice thickness, wave frequency, and boundary conditions, and determine how
+    each mechanism scales from model to full-scale Arctic conditions.
+  regime: Thin first-year saline ice (3–5 cm model, up to 4 m full-scale) in the marginal
+    ice zone, wave periods 5–20 s (0.05–0.2 Hz field, 0.7–1 Hz model), where flexural
+    rigidity D is small enough that gravity-wave dispersion dominates (Dk⁴ ≪ 1 for
+    f < 0.7 Hz at 3 cm thickness).
+  invariants: Ice elastic modulus and flexural strength are measured daily and remain
+    stable within a test group; water depth is fixed at 2.5 m; wave maker frequency
+    and amplitude are controlled inputs; model ice salinity (2.8–3.2 ppt) and microstructure
+    (seeded granular surface crystals, columnar bottom crystals, 200–500 μm air bubbles)
+    are consistent across tests.
 failed_attempts:
 - approach: Field observations of wave-ice interaction in the marginal ice zone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Field observations in the MIZ combine wave effects with bathymetry, shoreline, and island
-    effects, leading to diffraction, refraction, and reflection of waves with complicated configurations
-    that make it impossible to isolate individual damping mechanisms.
+  why_it_failed: Field observations in the MIZ combine wave effects with bathymetry,
+    shoreline, and island effects, leading to diffraction, refraction, and reflection
+    of waves with complicated configurations that make it impossible to isolate individual
+    damping mechanisms.
   span: s:006
-- approach: Uniaxial loading tests on sea ice at constant temperature to characterize rheology
+- approach: Uniaxial loading tests on sea ice at constant temperature to characterize
+    rheology
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Sea ice rheology was well-investigated for uniaxial loading at constant temperature,
-    but these tests did not capture the dynamic bending, cyclic motion, or crack-induced brine pumping
-    processes that dominate wave damping in the field.
+  why_it_failed: Sea ice rheology was well-investigated for uniaxial loading at constant
+    temperature, but these tests did not capture the dynamic bending, cyclic motion,
+    or crack-induced brine pumping processes that dominate wave damping in the field.
   span: s:007
-- approach: In-situ bending experiments on floating ice beams and full-scale cyclic loading of Antarctic
-    cantilever beams
+- approach: In-situ bending experiments on floating ice beams and full-scale cyclic
+    loading of Antarctic cantilever beams
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior in-situ experiments on bending of floating ice beams and full-scale cyclic loading
-    tests on 2 m thick Antarctic ice cantilever beams lacked the simultaneous multi-sensor measurement
-    capability needed to resolve the interplay between ice deformation, water velocity, acoustic emissions,
-    and crack formation during wave propagation.
+  why_it_failed: Prior in-situ experiments on bending of floating ice beams and full-scale
+    cyclic loading tests on 2 m thick Antarctic ice cantilever beams lacked the simultaneous
+    multi-sensor measurement capability needed to resolve the interplay between ice
+    deformation, water velocity, acoustic emissions, and crack formation during wave
+    propagation.
   span: s:008
 operator_interface:
   requires:
-  - A physical system with multiple concurrent dissipation channels that are confounded in uncontrolled
-    observations
-  - Ability to independently vary at least two experimental conditions (e.g., boundary mobility, structural
-    integrity) while holding others fixed
-  - Simultaneous measurement of multiple conjugate physical quantities (deformation, velocity, acoustic
-    emission) at sufficient temporal resolution
-  - A dimensionless parameter set (e.g., Froude number, elasticity-to-gravity ratio) that can be computed
-    to assess similarity between model and target regime
+  - A physical system with multiple concurrent dissipation channels that are confounded
+    in uncontrolled observations
+  - Ability to independently vary at least two experimental conditions (e.g., boundary
+    mobility, structural integrity) while holding others fixed
+  - Simultaneous measurement of multiple conjugate physical quantities (deformation,
+    velocity, acoustic emission) at sufficient temporal resolution
+  - A dimensionless parameter set (e.g., Froude number, elasticity-to-gravity ratio)
+    that can be computed to assess similarity between model and target regime
   produces:
-  - Isolated contribution of each independently varied condition to the total dissipation rate
-  - Spectral signatures (peak reduction, harmonic suppression, spectral broadening) diagnostic of specific
-    damping mechanisms
-  - Dimensionless similarity criteria bounding the regime where model results transfer to full-scale conditions
+  - Isolated contribution of each independently varied condition to the total dissipation
+    rate
+  - Spectral signatures (peak reduction, harmonic suppression, spectral broadening)
+    diagnostic of specific damping mechanisms
+  - Dimensionless similarity criteria bounding the regime where model results transfer
+    to full-scale conditions
   conflicts_with:
-  - Systems where the two conditions cannot be independently controlled (e.g., crack formation is irreversible
-    and co-occurs with other changes)
-  - Regimes where dimensionless similarity parameters cannot be matched between model and target (e.g.,
-    Froude or elasticity ratios out of range)
-  - Sensor bandwidth or spatial resolution insufficient to resolve the fastest dissipation process
+  - Systems where the two conditions cannot be independently controlled (e.g., crack
+    formation is irreversible and co-occurs with other changes)
+  - Regimes where dimensionless similarity parameters cannot be matched between model
+    and target (e.g., Froude or elasticity ratios out of range)
+  - Sensor bandwidth or spatial resolution insufficient to resolve the fastest dissipation
+    process
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a confounded multi-mechanism dissipation problem into independently controlled
-    sub-experiments, each isolating one mechanism by varying a single condition while measuring all conjugate
-    observables simultaneously, then reassemble the isolated contributions into a complete mechanistic
-    picture validated through spectral comparison and dimensionless similarity analysis.
+  abstract_form: 'Decompose a confounded multi-mechanism dissipation problem into
+    independently controlled sub-experiments, each isolating one mechanism by varying
+    a single condition while measuring all conjugate observables simultaneously, then
+    reassemble the isolated contributions into a complete mechanistic picture validated
+    through spectral comparison and dimensionless similarity analysis.
 
     '
-  before_state: 'A physical system exhibiting multiple concurrent energy-dissipation channels whose individual
-    contributions are inseparable in uncontrolled or field observations due to overlapping spatial, temporal,
-    and spectral signatures.
+  before_state: 'A physical system exhibiting multiple concurrent energy-dissipation
+    channels whose individual contributions are inseparable in uncontrolled or field
+    observations due to overlapping spatial, temporal, and spectral signatures.
 
     '
-  obstacle: 'Field or uncontrolled observations superimpose multiple dissipation mechanisms (viscous,
-    anelastic, structural, fluid-mediated) with bathymetric, boundary, and geometric confounders, making
-    it impossible to attribute measured attenuation to any single process or to determine which mechanism
-    dominates under which conditions.
+  obstacle: 'Field or uncontrolled observations superimpose multiple dissipation mechanisms
+    (viscous, anelastic, structural, fluid-mediated) with bathymetric, boundary, and
+    geometric confounders, making it impossible to attribute measured attenuation
+    to any single process or to determine which mechanism dominates under which conditions.
 
     '
-  transformation: '(1) Enumerate candidate dissipation mechanisms and identify independent control parameters
-    for each (e.g., boundary mobility, structural integrity). (2) Design paired experiments where each
-    control parameter is toggled while all others are held fixed. (3) Deploy simultaneous multi-channel
-    sensing to capture all conjugate physical quantities at sufficient resolution. (4) Apply spectral
-    analysis (Fourier decomposition) to each paired dataset to extract mechanism-specific spectral signatures
-    (peak reduction, harmonic suppression, spectral broadening). (5) Compute dimensionless similarity
-    parameters to bound the regime where controlled results transfer to the target uncontrolled regime.
+  transformation: '(1) Enumerate candidate dissipation mechanisms and identify independent
+    control parameters for each (e.g., boundary mobility, structural integrity). (2)
+    Design paired experiments where each control parameter is toggled while all others
+    are held fixed. (3) Deploy simultaneous multi-channel sensing to capture all conjugate
+    physical quantities at sufficient resolution. (4) Apply spectral analysis (Fourier
+    decomposition) to each paired dataset to extract mechanism-specific spectral signatures
+    (peak reduction, harmonic suppression, spectral broadening). (5) Compute dimensionless
+    similarity parameters to bound the regime where controlled results transfer to
+    the target uncontrolled regime.
 
     '
-  invariant_exploited: 'The additivity of energy dissipation rates from independent mechanisms under linear
-    or weakly nonlinear response, allowing each mechanism''s contribution to be isolated by toggling its
-    associated control parameter while the total dissipation is measured as a superposition.
+  invariant_exploited: 'The additivity of energy dissipation rates from independent
+    mechanisms under linear or weakly nonlinear response, allowing each mechanism''s
+    contribution to be isolated by toggling its associated control parameter while
+    the total dissipation is measured as a superposition.
 
     '
-  cost_paid: 'Significant experimental overhead from deploying dense multi-sensor arrays and running many
-    paired tests; limited scalability to full-scale conditions when dimensionless similarity parameters
-    (Froude number, elasticity-to-gravity ratio) cannot be matched between model and target; irreversibility
-    of some mechanisms (e.g., crack formation) prevents clean re-isolation once triggered.
+  cost_paid: 'Significant experimental overhead from deploying dense multi-sensor
+    arrays and running many paired tests; limited scalability to full-scale conditions
+    when dimensionless similarity parameters (Froude number, elasticity-to-gravity
+    ratio) cannot be matched between model and target; irreversibility of some mechanisms
+    (e.g., crack formation) prevents clean re-isolation once triggered.
 
     '
   preconditions:
-  - At least two dissipation mechanisms must be independently controllable via distinct experimental parameters
-  - The system response must be approximately linear or weakly nonlinear so that dissipation contributions
-    are additive
-  - Sensor bandwidth and spatial density must resolve all candidate mechanisms' characteristic frequencies
-    and length scales
-  - A dimensionless parameter set must exist that can be computed for both model and target regimes to
-    assess transferability
+  - At least two dissipation mechanisms must be independently controllable via distinct
+    experimental parameters
+  - The system response must be approximately linear or weakly nonlinear so that dissipation
+    contributions are additive
+  - Sensor bandwidth and spatial density must resolve all candidate mechanisms' characteristic
+    frequencies and length scales
+  - A dimensionless parameter set must exist that can be computed for both model and
+    target regimes to assess transferability
   failure_modes:
-  - When mechanisms are coupled through irreversible state changes (e.g., crack formation permanently
-    alters boundary conditions), clean isolation of individual contributions becomes impossible after
-    the first trigger event
-  - When dimensionless similarity parameters cannot be matched between model and target (e.g., Froude
-    number mismatch), quantitative transfer of damping rates is invalid
-  - When sensor resolution is insufficient to resolve the fastest or smallest-scale dissipation process,
-    that mechanism remains undetected and its contribution is misattributed
-  - When the system is strongly nonlinear, dissipation contributions are non-additive and the paired-comparison
-    logic breaks down
+  - When mechanisms are coupled through irreversible state changes (e.g., crack formation
+    permanently alters boundary conditions), clean isolation of individual contributions
+    becomes impossible after the first trigger event
+  - When dimensionless similarity parameters cannot be matched between model and target
+    (e.g., Froude number mismatch), quantitative transfer of damping rates is invalid
+  - When sensor resolution is insufficient to resolve the fastest or smallest-scale
+    dissipation process, that mechanism remains undetected and its contribution is
+    misattributed
+  - When the system is strongly nonlinear, dissipation contributions are non-additive
+    and the paired-comparison logic breaks down
 sources:
 - id: ARXIV-1901.05333
-  title: Laboratory investigations of the bending rheology of floating saline ice, and physical mechanisms
-    of wave damping, in the HSVA ice tank
+  title: Laboratory investigations of the bending rheology of floating saline ice,
+    and physical mechanisms of wave damping, in the HSVA ice tank
   url: https://arxiv.org/abs/1901.05333
 solves:
 - P-laboratory-investigations-of-the-bending-rheology-of-flo
@@ -204,6 +225,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

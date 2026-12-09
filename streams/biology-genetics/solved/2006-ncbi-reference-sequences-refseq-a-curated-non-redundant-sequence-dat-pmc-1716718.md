@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-1716718
 kind: solved_problem
-title: 'NCBI reference sequences (RefSeq): a curated non-redundant sequence database of genomes, transcripts
-  and proteins'
+title: 'NCBI reference sequences (RefSeq): a curated non-redundant sequence database
+  of genomes, transcripts and proteins'
 year: 2006
 streams:
 - biology-genetics
@@ -13,119 +13,137 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8bd3877d0e12d86579bbb48734e0d0f8d647a4f9cbc569825bce2c6cb8ba742e
-one_sentence_insight: RefSeq replaces chaotic, redundant GenBank submissions with a curated, non-redundant
-  collection of sequences that serves as a stable annotation standard across thousands of organisms.
-the_trick: RefSeq synthesizes multiple independent GenBank submissions for the same biological molecule
-  into a single curated record, merging names, annotations, and cross-references while applying layered
-  quality control—computational validation, automated quality tests, and manual curation by NCBI staff.
-  The non-redundancy constraint forces one authoritative record per distinct molecule, and the curation-status
-  hierarchy (model, predicted, provisional, inferred, validated, reviewed) transparently communicates
+one_sentence_insight: RefSeq replaces chaotic, redundant GenBank submissions with
+  a curated, non-redundant collection of sequences that serves as a stable annotation
+  standard across thousands of organisms.
+the_trick: RefSeq synthesizes multiple independent GenBank submissions for the same
+  biological molecule into a single curated record, merging names, annotations, and
+  cross-references while applying layered quality control—computational validation,
+  automated quality tests, and manual curation by NCBI staff. The non-redundancy constraint
+  forces one authoritative record per distinct molecule, and the curation-status hierarchy
+  (model, predicted, provisional, inferred, validated, reviewed) transparently communicates
   confidence.
-counterfactual: Without RefSeq's curated synthesis, researchers would face redundant, inconsistently named
-  records for the same molecules, making cross-organism comparison and stable genome annotation impossible.
-  The lack of a single authoritative reference would prevent reliable integration of sequence, genetic,
-  and functional information across the community.
+counterfactual: Without RefSeq's curated synthesis, researchers would face redundant,
+  inconsistently named records for the same molecules, making cross-organism comparison
+  and stable genome annotation impossible. The lack of a single authoritative reference
+  would prevent reliable integration of sequence, genetic, and functional information
+  across the community.
 enabling_conditions:
-- Existence of GenBank as a comprehensive archival repository providing raw sequence submissions from
-  multiple groups
+- Existence of GenBank as a comprehensive archival repository providing raw sequence
+  submissions from multiple groups
 - NCBI staff capacity for manual curation and automated quality-testing infrastructure
 - Collaboration with scientific community groups to keep records updated and annotated
 - ASN.1 format standard enabling structured feature annotation and cross-referencing
-- CCDS project providing a core set of consistently annotated human and mouse protein-coding regions
+- CCDS project providing a core set of consistently annotated human and mouse protein-coding
+  regions
 problem_structure:
-  objects: Nucleotide and protein sequence records from multiple independent submissions, each carrying
-    names, feature annotations, and quality metadata, spanning thousands of organisms (prokaryotes, eukaryotes,
-    viruses).
-  unknown: A single non-redundant, curated record per distinct biological molecule that synthesizes the
-    best available sequence, annotation, and naming from all source submissions.
-  constraints: Records must maintain accurate nucleotide-to-protein correspondence, valid ASN.1 format,
-    and non-redundancy per organism/strain/haplotype. Alternatively spliced transcripts and alternate
-    haplotypes may appear multiple times. Curation status must be explicitly annotated.
-  objective: Produce a stable, high-quality, non-redundant reference collection that enables consistent
-    genome annotation and cross-organism sequence comparison.
-  regime: Large-scale genomic data regime with thousands of organisms and millions of protein records,
-    where redundancy and annotation inconsistency scale with the number of contributing groups and sequencing
-    technologies.
-  invariants: Each distinct biological molecule maps to exactly one RefSeq record (non-redundancy). Nucleotide-to-protein
-    correspondence is preserved. Curation status is always explicitly assigned. Cross-references to source
-    GenBank records are maintained.
+  objects: Nucleotide and protein sequence records from multiple independent submissions,
+    each carrying names, feature annotations, and quality metadata, spanning thousands
+    of organisms (prokaryotes, eukaryotes, viruses).
+  unknown: A single non-redundant, curated record per distinct biological molecule
+    that synthesizes the best available sequence, annotation, and naming from all
+    source submissions.
+  constraints: Records must maintain accurate nucleotide-to-protein correspondence,
+    valid ASN.1 format, and non-redundancy per organism/strain/haplotype. Alternatively
+    spliced transcripts and alternate haplotypes may appear multiple times. Curation
+    status must be explicitly annotated.
+  objective: Produce a stable, high-quality, non-redundant reference collection that
+    enables consistent genome annotation and cross-organism sequence comparison.
+  regime: Large-scale genomic data regime with thousands of organisms and millions
+    of protein records, where redundancy and annotation inconsistency scale with the
+    number of contributing groups and sequencing technologies.
+  invariants: Each distinct biological molecule maps to exactly one RefSeq record
+    (non-redundancy). Nucleotide-to-protein correspondence is preserved. Curation
+    status is always explicitly assigned. Cross-references to source GenBank records
+    are maintained.
 failed_attempts:
-- approach: Relying on GenBank as a comprehensive archival repository without curation or synthesis
+- approach: Relying on GenBank as a comprehensive archival repository without curation
+    or synthesis
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: GenBank records represented individual submissions rather than a synthesis, so the same
-    molecule appeared multiple times with diverse names and inconsistent annotations from different groups,
-    making it impossible to identify a single authoritative record or reliably compare sequences across
-    organisms.
+  why_it_failed: GenBank records represented individual submissions rather than a
+    synthesis, so the same molecule appeared multiple times with diverse names and
+    inconsistent annotations from different groups, making it impossible to identify
+    a single authoritative record or reliably compare sequences across organisms.
   span: s:004
-- approach: Using raw GenBank submissions directly for cross-species genome annotation and integration
+- approach: Using raw GenBank submissions directly for cross-species genome annotation
+    and integration
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: GenBank lacked quality control mechanisms and standardized annotation, so researchers
-    could not reliably compare sequences or integrate genetic information across different organisms and
-    studies because the necessary curated, explicitly linked nucleotide and protein representations did
-    not exist.
+  why_it_failed: GenBank lacked quality control mechanisms and standardized annotation,
+    so researchers could not reliably compare sequences or integrate genetic information
+    across different organisms and studies because the necessary curated, explicitly
+    linked nucleotide and protein representations did not exist.
   span: s:005
 operator_interface:
   requires:
-  - Multiple heterogeneous submissions of the same underlying entity from independent sources
+  - Multiple heterogeneous submissions of the same underlying entity from independent
+    sources
   - A quality or completeness metric applicable to each submission
   - A canonical naming or identifier scheme to unify divergent labels
   produces:
-  - A single non-redundant curated record per distinct entity with merged annotations and cross-references
-    to all source records
+  - A single non-redundant curated record per distinct entity with merged annotations
+    and cross-references to all source records
   - A curation-status label stratifying confidence level of each output record
   conflicts_with:
-  - When entities are genuinely distinct but share near-identical representations (e.g., rare polymorphisms,
-    alternative haplotypes), forcing synthesis may erase biologically meaningful variation
+  - When entities are genuinely distinct but share near-identical representations
+    (e.g., rare polymorphisms, alternative haplotypes), forcing synthesis may erase
+    biologically meaningful variation
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Multiple redundant, inconsistently annotated submissions of the same underlying entity
-    are synthesized into a single curated, non-redundant canonical record with merged metadata, unified
-    identifiers, and stratified quality labels, reducing a chaotic many-to-one mapping problem to a stable
-    single-source-of-truth interface.
+  abstract_form: 'Multiple redundant, inconsistently annotated submissions of the
+    same underlying entity are synthesized into a single curated, non-redundant canonical
+    record with merged metadata, unified identifiers, and stratified quality labels,
+    reducing a chaotic many-to-one mapping problem to a stable single-source-of-truth
+    interface.
 
     '
-  before_state: 'N independent submissions of the same entity exist, each with divergent names, partial
-    or inconsistent annotations, and varying quality levels, with no canonical representation or cross-linking.
+  before_state: 'N independent submissions of the same entity exist, each with divergent
+    names, partial or inconsistent annotations, and varying quality levels, with no
+    canonical representation or cross-linking.
 
     '
-  obstacle: 'The same underlying entity is represented redundantly across submissions with inconsistent
-    metadata, making direct comparison, integration, or annotation impossible without a unifying synthesis
-    step.
+  obstacle: 'The same underlying entity is represented redundantly across submissions
+    with inconsistent metadata, making direct comparison, integration, or annotation
+    impossible without a unifying synthesis step.
 
     '
-  transformation: 'Identify all submissions corresponding to the same entity, select or synthesize the
-    highest-quality representation, merge annotations across sources, assign a canonical identifier, and
-    attach cross-references to all original submissions with a curation-status label reflecting confidence.
+  transformation: 'Identify all submissions corresponding to the same entity, select
+    or synthesize the highest-quality representation, merge annotations across sources,
+    assign a canonical identifier, and attach cross-references to all original submissions
+    with a curation-status label reflecting confidence.
 
     '
-  invariant_exploited: 'The underlying entity is unique and well-defined (e.g., a distinct biological
-    molecule for a given organism/strain/haplotype), so all submissions are noisy or partial observations
-    of a single ground truth that can be identified and synthesized.
+  invariant_exploited: 'The underlying entity is unique and well-defined (e.g., a
+    distinct biological molecule for a given organism/strain/haplotype), so all submissions
+    are noisy or partial observations of a single ground truth that can be identified
+    and synthesized.
 
     '
-  cost_paid: 'Requires manual or automated curation effort proportional to the number of distinct entities;
-    introduces a latency gap between submission and canonical record availability; curation-status stratification
-    adds metadata overhead.
+  cost_paid: 'Requires manual or automated curation effort proportional to the number
+    of distinct entities; introduces a latency gap between submission and canonical
+    record availability; curation-status stratification adds metadata overhead.
 
     '
   preconditions:
-  - A well-defined notion of entity identity exists (so that redundant submissions can be recognized as
-    referring to the same entity)
-  - A quality or completeness metric is available to rank or select among competing submissions
+  - A well-defined notion of entity identity exists (so that redundant submissions
+    can be recognized as referring to the same entity)
+  - A quality or completeness metric is available to rank or select among competing
+    submissions
   - A canonical naming or identifier scheme is established for the output records
   failure_modes:
-  - When genuinely distinct entities share near-identical representations (e.g., rare polymorphisms, alternative
-    haplotypes), forced synthesis may incorrectly merge them, erasing meaningful variation
-  - When no quality metric or ground-truth signal exists to disambiguate submissions, the synthesis step
-    cannot reliably select or rank representations
-  - When the underlying entity itself is ambiguous or contested (e.g., incomplete assemblies with known
-    gaps), the canonical record may propagate errors rather than resolve them
+  - When genuinely distinct entities share near-identical representations (e.g., rare
+    polymorphisms, alternative haplotypes), forced synthesis may incorrectly merge
+    them, erasing meaningful variation
+  - When no quality metric or ground-truth signal exists to disambiguate submissions,
+    the synthesis step cannot reliably select or rank representations
+  - When the underlying entity itself is ambiguous or contested (e.g., incomplete
+    assemblies with known gaps), the canonical record may propagate errors rather
+    than resolve them
 sources:
 - id: PMC-1716718
-  title: 'NCBI reference sequences (RefSeq): a curated non-redundant sequence database of genomes, transcripts
-    and proteins'
+  title: 'NCBI reference sequences (RefSeq): a curated non-redundant sequence database
+    of genomes, transcripts and proteins'
   url: https://doi.org/10.1093/nar/gkl842
 solves:
 - P-ncbi-reference-sequences-refseq-a-curated-non-redundant-
@@ -168,6 +186,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

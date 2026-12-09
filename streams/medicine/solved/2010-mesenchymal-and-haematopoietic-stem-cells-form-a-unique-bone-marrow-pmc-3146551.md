@@ -12,134 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d4cbb7ca1558e01957c87867ee78a8c98933c0bf12a16deb6660b047f1927616
-one_sentence_insight: Nestin-expressing mesenchymal stem cells are the essential bone-marrow niche cells
-  that physically anchor and maintain haematopoietic stem cells, unifying conflicting niche models.
-the_trick: A nestin-GFP transgenic reporter allowed clean isolation of a rare (0.08%) perivascular stromal
-  population from all other bone-marrow cells by FACS, revealing these cells express HSC-maintenance genes
-  at 50–700-fold higher levels than any other stromal subset. Selective ablation of this population via
-  a Nes-creERT2/iDTR system then proved causally that nestin+ cells are required for HSC retention and
-  homing, collapsing the debate between osteoblastic and perivascular niche models into a single MSC–HSC
-  pairing.
-counterfactual: Without the nestin-GFP reporter to cleanly separate MSCs from other stromal cells, investigators
-  could not have purified the critical niche population for either molecular characterization or targeted
-  depletion, leaving the niche identity unresolved and causal perturbation impossible.
+one_sentence_insight: Nestin-expressing mesenchymal stem cells are the essential bone-marrow
+  niche cells that physically anchor and maintain haematopoietic stem cells, unifying
+  conflicting niche models.
+the_trick: A nestin-GFP transgenic reporter allowed clean isolation of a rare (0.08%)
+  perivascular stromal population from all other bone-marrow cells by FACS, revealing
+  these cells express HSC-maintenance genes at 50–700-fold higher levels than any
+  other stromal subset. Selective ablation of this population via a Nes-creERT2/iDTR
+  system then proved causally that nestin+ cells are required for HSC retention and
+  homing, collapsing the debate between osteoblastic and perivascular niche models
+  into a single MSC–HSC pairing.
+counterfactual: Without the nestin-GFP reporter to cleanly separate MSCs from other
+  stromal cells, investigators could not have purified the critical niche population
+  for either molecular characterization or targeted depletion, leaving the niche identity
+  unresolved and causal perturbation impossible.
 enabling_conditions:
-- Nestin-GFP transgenic reporter enabling FACS-based purification of rare perivascular stromal cells
-- Nes-creERT2/iDTR inducible ablation system for selective causal depletion of nestin+ cells
-- Multiparameter immunophenotyping (CD45, CD31, CD34, VE-cadherin, CD150, CD48, Lin) to distinguish stromal
-  from haematopoietic and endothelial compartments
-- Quantitative spatial co-localization analysis of HSCs relative to Nes-GFP+ cells in femoral sections
-- In vitro CFU-F and mesensphere assays to validate multipotency and self-renewal of the isolated population
+- Nestin-GFP transgenic reporter enabling FACS-based purification of rare perivascular
+  stromal cells
+- Nes-creERT2/iDTR inducible ablation system for selective causal depletion of nestin+
+  cells
+- Multiparameter immunophenotyping (CD45, CD31, CD34, VE-cadherin, CD150, CD48, Lin)
+  to distinguish stromal from haematopoietic and endothelial compartments
+- Quantitative spatial co-localization analysis of HSCs relative to Nes-GFP+ cells
+  in femoral sections
+- In vitro CFU-F and mesensphere assays to validate multipotency and self-renewal
+  of the isolated population
 problem_structure:
-  objects: Bone-marrow stromal cell populations (osteoblasts, endothelial cells, perivascular reticular
-    cells, nestin+ MSCs), haematopoietic stem cells (CD150+CD48−Lin−), sympathetic nerve fibres, and their
-    spatial and molecular interactions within the bone-marrow microenvironment.
-  unknown: The identity of the single cell population functionally required for HSC anchoring, molecular
-    maintenance, and retention in bone marrow, and the molecular signature by which it sustains HSCs.
-  constraints: Candidate niche cells must be spatially adjacent to HSCs, express HSC-maintenance factors
-    (Cxcl12, Kitl, Il7, Vcam1), respond to sympathetic nervous system signals, and be experimentally separable
-    from other stromal subsets for loss-of-function testing.
-  objective: Identify a single, experimentally tractable cell population whose selective depletion causes
-    measurable HSC loss, thereby establishing it as the essential niche cell.
-  regime: Steady-state adult bone marrow homeostasis with acute pharmacological perturbation (tamoxifen/diphtheria
-    toxin) and physiological hormonal/neural challenge (PTH, G-CSF, β3-AR agonists).
-  invariants: HSCs require physical proximity to niche cells for retention; niche cell identity must remain
-    stable under steady-state conditions; sympathetic nervous system tone inversely regulates HSC-maintenance
-    gene expression in niche cells.
+  objects: Bone-marrow stromal cell populations (osteoblasts, endothelial cells, perivascular
+    reticular cells, nestin+ MSCs), haematopoietic stem cells (CD150+CD48−Lin−), sympathetic
+    nerve fibres, and their spatial and molecular interactions within the bone-marrow
+    microenvironment.
+  unknown: The identity of the single cell population functionally required for HSC
+    anchoring, molecular maintenance, and retention in bone marrow, and the molecular
+    signature by which it sustains HSCs.
+  constraints: Candidate niche cells must be spatially adjacent to HSCs, express HSC-maintenance
+    factors (Cxcl12, Kitl, Il7, Vcam1), respond to sympathetic nervous system signals,
+    and be experimentally separable from other stromal subsets for loss-of-function
+    testing.
+  objective: Identify a single, experimentally tractable cell population whose selective
+    depletion causes measurable HSC loss, thereby establishing it as the essential
+    niche cell.
+  regime: Steady-state adult bone marrow homeostasis with acute pharmacological perturbation
+    (tamoxifen/diphtheria toxin) and physiological hormonal/neural challenge (PTH,
+    G-CSF, β3-AR agonists).
+  invariants: HSCs require physical proximity to niche cells for retention; niche
+    cell identity must remain stable under steady-state conditions; sympathetic nervous
+    system tone inversely regulates HSC-maintenance gene expression in niche cells.
 failed_attempts:
-- approach: Osteoblast-targeted depletion or expansion to test whether osteolineage cells constitute the
-    HSC niche
+- approach: Osteoblast-targeted depletion or expansion to test whether osteolineage
+    cells constitute the HSC niche
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Selective osteoblast depletion or expansion did not acutely reduce HSC numbers, indicating
-    osteoblasts alone were insufficient to explain niche function, but the failure could not distinguish
-    whether osteoblasts were irrelevant or merely redundant with another unidentified population.
+  why_it_failed: Selective osteoblast depletion or expansion did not acutely reduce
+    HSC numbers, indicating osteoblasts alone were insufficient to explain niche function,
+    but the failure could not distinguish whether osteoblasts were irrelevant or merely
+    redundant with another unidentified population.
   span: s:003
-- approach: Perivascular reticular cell hypothesis based on CXCL12 expression without a purification marker
+- approach: Perivascular reticular cell hypothesis based on CXCL12 expression without
+    a purification marker
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Perivascular reticular cells expressing high CXCL12 were recognized as niche candidates,
-    but no genetic or surface marker existed to isolate them from other stromal cells, making both definitive
-    molecular characterization and causal loss-of-function experiments impossible.
+  why_it_failed: Perivascular reticular cells expressing high CXCL12 were recognized
+    as niche candidates, but no genetic or surface marker existed to isolate them
+    from other stromal cells, making both definitive molecular characterization and
+    causal loss-of-function experiments impossible.
   span: s:003
-- approach: Neuro-reticular complex structural description without molecular characterization of innervated
-    stromal cells
+- approach: Neuro-reticular complex structural description without molecular characterization
+    of innervated stromal cells
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Sympathetic fibres were shown to connect to adventitial reticular cells via gap junctions,
-    but the specific stromal cells innervated by the SNS had not been molecularly characterized, leaving
-    it unclear which population mediated neural control of HSC retention.
+  why_it_failed: Sympathetic fibres were shown to connect to adventitial reticular
+    cells via gap junctions, but the specific stromal cells innervated by the SNS
+    had not been molecularly characterized, leaving it unclear which population mediated
+    neural control of HSC retention.
   span: s:004
 operator_interface:
   requires:
-  - A transgenic or surface marker that cleanly distinguishes the target subpopulation from all other
-    cells in the heterogeneous mixture
-  - A selective ablation or perturbation tool (e.g., inducible toxin-receptor system) targeted to the
-    same marker
-  - Spatial or molecular readouts capable of detecting functional dependence between the isolated population
-    and the dependent population
+  - A transgenic or surface marker that cleanly distinguishes the target subpopulation
+    from all other cells in the heterogeneous mixture
+  - A selective ablation or perturbation tool (e.g., inducible toxin-receptor system)
+    targeted to the same marker
+  - Spatial or molecular readouts capable of detecting functional dependence between
+    the isolated population and the dependent population
   produces:
-  - Causal identification of a single cell type as necessary for maintenance of a dependent population
-  - Quantitative fold-enrichment signature distinguishing the critical population from all others
+  - Causal identification of a single cell type as necessary for maintenance of a
+    dependent population
+  - Quantitative fold-enrichment signature distinguishing the critical population
+    from all others
   - Spatial co-localization metric linking the two populations at sub-tissue resolution
   conflicts_with:
-  - When the target population is functionally redundant with other populations, single-population ablation
-    may produce only partial phenocopy
-  - When the ablation method itself disrupts the tissue architecture (e.g., irradiation), the measured
-    defect may overstate the physiological contribution
+  - When the target population is functionally redundant with other populations, single-population
+    ablation may produce only partial phenocopy
+  - When the ablation method itself disrupts the tissue architecture (e.g., irradiation),
+    the measured defect may overstate the physiological contribution
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A genetically encoded reporter isolates a previously indistinguishable subpopulation
-    from a heterogeneous mixture; selective ablation of that subpopulation via a matched inducible system
-    establishes causal necessity for a dependent population''s maintenance.
+  abstract_form: 'A genetically encoded reporter isolates a previously indistinguishable
+    subpopulation from a heterogeneous mixture; selective ablation of that subpopulation
+    via a matched inducible system establishes causal necessity for a dependent population''s
+    maintenance.
 
     '
-  before_state: 'A heterogeneous cell mixture in which multiple candidate subpopulations are spatially
-    and molecularly intermingled, with no clean marker to separate functionally distinct types; the identity
-    of the element causally responsible for maintaining a dependent population is unknown.
+  before_state: 'A heterogeneous cell mixture in which multiple candidate subpopulations
+    are spatially and molecularly intermingled, with no clean marker to separate functionally
+    distinct types; the identity of the element causally responsible for maintaining
+    a dependent population is unknown.
 
     '
-  obstacle: 'Candidate subpopulations cannot be cleanly separated by available markers, so neither definitive
-    identification nor targeted perturbation is possible; prior depletion attempts on the wrong candidate
-    yield null results, leaving the true causal element hidden within the mixture.
+  obstacle: 'Candidate subpopulations cannot be cleanly separated by available markers,
+    so neither definitive identification nor targeted perturbation is possible; prior
+    depletion attempts on the wrong candidate yield null results, leaving the true
+    causal element hidden within the mixture.
 
     '
-  transformation: '(1) Deploy a transgenic reporter whose promoter is selectively active in the candidate
-    subpopulation, enabling fluorescent isolation by FACS. (2) Validate the isolated population by functional
-    assays (colony formation, multipotent differentiation, serial transplantation). (3) Quantify spatial
-    co-localization with the dependent population. (4) Quantify molecular enrichment of maintenance factors
-    (50–700-fold). (5) Build a matched inducible ablation construct under the same promoter and apply
-    a selective toxin to eliminate the population, measuring the dependent population''s response.
+  transformation: '(1) Deploy a transgenic reporter whose promoter is selectively
+    active in the candidate subpopulation, enabling fluorescent isolation by FACS.
+    (2) Validate the isolated population by functional assays (colony formation, multipotent
+    differentiation, serial transplantation). (3) Quantify spatial co-localization
+    with the dependent population. (4) Quantify molecular enrichment of maintenance
+    factors (50–700-fold). (5) Build a matched inducible ablation construct under
+    the same promoter and apply a selective toxin to eliminate the population, measuring
+    the dependent population''s response.
 
     '
-  invariant_exploited: 'The promoter driving the reporter is expressed in a single, spatially coherent
-    subpopulation that is both necessary and sufficient to maintain the dependent population; this one-to-one
-    correspondence between reporter+ cells and functional niche cells is the invariant that makes isolation,
-    identification, and ablation all target the same entity.
+  invariant_exploited: 'The promoter driving the reporter is expressed in a single,
+    spatially coherent subpopulation that is both necessary and sufficient to maintain
+    the dependent population; this one-to-one correspondence between reporter+ cells
+    and functional niche cells is the invariant that makes isolation, identification,
+    and ablation all target the same entity.
 
     '
-  cost_paid: 'Reporter expression may not perfectly recapitulate endogenous promoter activity (leaky or
-    incomplete expression); ablation is never 100% complete (here ~93% depletion, leaving residual cells);
-    the ablation perturbation itself may disrupt tissue architecture, inflating the measured defect; lineage-tracing
-    requires long chase periods (months) to detect slow-turnover derivatives.
+  cost_paid: 'Reporter expression may not perfectly recapitulate endogenous promoter
+    activity (leaky or incomplete expression); ablation is never 100% complete (here
+    ~93% depletion, leaving residual cells); the ablation perturbation itself may
+    disrupt tissue architecture, inflating the measured defect; lineage-tracing requires
+    long chase periods (months) to detect slow-turnover derivatives.
 
     '
   preconditions:
-  - A promoter or surface marker exists that is selectively and robustly expressed in exactly the candidate
-    subpopulation of interest
-  - The candidate subpopulation is rare enough that its isolation yields a pure sample (here ~0.08% of
-    nucleated cells)
-  - An inducible ablation system (e.g., creERT2/iDTR) can be placed under the same promoter control
-  - The dependent population has a quantifiable readout (cell number, homing efficiency, gene expression)
+  - A promoter or surface marker exists that is selectively and robustly expressed
+    in exactly the candidate subpopulation of interest
+  - The candidate subpopulation is rare enough that its isolation yields a pure sample
+    (here ~0.08% of nucleated cells)
+  - An inducible ablation system (e.g., creERT2/iDTR) can be placed under the same
+    promoter control
+  - The dependent population has a quantifiable readout (cell number, homing efficiency,
+    gene expression)
   failure_modes:
-  - If the promoter is expressed in multiple functionally distinct subpopulations, ablation conflates
-    their contributions and causal attribution fails
-  - If the dependent population is maintained redundantly by multiple independent sources, single-population
-    ablation produces only partial loss and underestimates the true niche complexity
-  - If the reporter construct silences or alters the endogenous gene's function, the isolated cells may
-    behave abnormally (reporter artifact)
-  - If the ablation method causes non-specific tissue damage (e.g., irradiation), the measured phenotype
-    cannot be attributed solely to loss of the target population
+  - If the promoter is expressed in multiple functionally distinct subpopulations,
+    ablation conflates their contributions and causal attribution fails
+  - If the dependent population is maintained redundantly by multiple independent
+    sources, single-population ablation produces only partial loss and underestimates
+    the true niche complexity
+  - If the reporter construct silences or alters the endogenous gene's function, the
+    isolated cells may behave abnormally (reporter artifact)
+  - If the ablation method causes non-specific tissue damage (e.g., irradiation),
+    the measured phenotype cannot be attributed solely to loss of the target population
 sources:
 - id: PMC-3146551
   title: Mesenchymal and haematopoietic stem cells form a unique bone marrow niche
@@ -187,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

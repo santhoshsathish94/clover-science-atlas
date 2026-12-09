@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5811599
 kind: solved_problem
-title: 21st Century drought-related fires counteract the decline of Amazon deforestation carbon emissions
+title: 21st Century drought-related fires counteract the decline of Amazon deforestation
+  carbon emissions
 year: 2018
 streams:
 - earth-climate
@@ -12,146 +13,169 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 4b1eef9205fab7a8ec4206540e50dff20cd2a79a858a48139a8fbb58455c77ae
-one_sentence_insight: Drought-driven oceanic forcing now ignites forest fires independently of deforestation,
-  making fire carbon emissions rival deforestation emissions and undermining policy-based accounting.
-the_trick: The authors decoupled fire-related carbon emissions from deforestation-related emissions by
-  correlating oceanic-mode indices (AMO, MEI, PDO) with satellite rainfall deficits and MOPITT CO columns,
-  showing that drought severity—not cleared area—drives fire counts. They then mapped burned area by land-cover
-  type, proving that 95% of CO variance traces to forest burning (old-growth plus secondary) rather than
-  pasture or deforestation fires.
-counterfactual: Without separating forest-fire emissions from deforestation emissions, Brazil's UNFCCC
-  inventories systematically undercount total carbon losses by omitting a source statistically comparable
-  in magnitude to deforestation itself. The growing decoupling between fire counts and deforestation area
-  would remain invisible to policy-relevant monitoring.
+one_sentence_insight: Drought-driven oceanic forcing now ignites forest fires independently
+  of deforestation, making fire carbon emissions rival deforestation emissions and
+  undermining policy-based accounting.
+the_trick: The authors decoupled fire-related carbon emissions from deforestation-related
+  emissions by correlating oceanic-mode indices (AMO, MEI, PDO) with satellite rainfall
+  deficits and MOPITT CO columns, showing that drought severity—not cleared area—drives
+  fire counts. They then mapped burned area by land-cover type, proving that 95% of
+  CO variance traces to forest burning (old-growth plus secondary) rather than pasture
+  or deforestation fires.
+counterfactual: Without separating forest-fire emissions from deforestation emissions,
+  Brazil's UNFCCC inventories systematically undercount total carbon losses by omitting
+  a source statistically comparable in magnitude to deforestation itself. The growing
+  decoupling between fire counts and deforestation area would remain invisible to
+  policy-relevant monitoring.
 enabling_conditions:
-- Thirteen years of co-located satellite data spanning oceanic SST indices, TRMM rainfall, MODIS active
-  fire detections, and MOPITT CO total columns
-- Pixel-level burned-area classification by land-cover type (forest, secondary forest, pasture) enabling
-  source attribution of CO signals
-- MCWD water-deficit metric computable from fixed evapotranspiration threshold applied to TRMM rainfall
-  time series
+- Thirteen years of co-located satellite data spanning oceanic SST indices, TRMM rainfall,
+  MODIS active fire detections, and MOPITT CO total columns
+- Pixel-level burned-area classification by land-cover type (forest, secondary forest,
+  pasture) enabling source attribution of CO signals
+- MCWD water-deficit metric computable from fixed evapotranspiration threshold applied
+  to TRMM rainfall time series
 problem_structure:
-  objects: Spatially explicit pixel-level time series of oceanic SST anomaly indices (MEI, PDO, AMO),
-    satellite rainfall (TRMM), Maximum Cumulative Water Deficit (MCWD), MODIS active fire counts, MOPITT
-    CO total-column concentrations, annual deforestation area (PRODES), and burned-area classifications
-    by land-cover type.
-  unknown: The partition of total fire-related carbon emissions into deforestation-driven versus drought-driven
-    (non-deforestation) components, and whether the latter can independently rival or exceed the former.
-  constraints: Deforestation area is monitored only above a 6.5 ha detection threshold; burned-area classification
-    covers only 2008–2012; MCWD uses a fixed 100 mm/month evapotranspiration threshold without local soil
-    or vegetation adaptation; oceanic modes are correlated with each other and with regional climate variability.
-  objective: Demonstrate that gross carbon emissions from forest fires in standing biomass are statistically
-    indistinguishable from deforestation emissions, and that this gap widens under drought conditions
-    driven by concurrent positive oceanic phases.
-  regime: Regional (Brazilian Amazon biome, ~5.2 million km²), multi-year (2003–2015), with interannual
-    drought episodes (2005, 2010, 2015) as critical regime-shift points where fire-deforestation coupling
-    breaks down.
-  invariants: The physical coupling between oceanic SST anomalies and Amazonian rainfall deficits via
-    Hadley/Walker circulation; the stoichiometric relationship between burned biomass carbon content and
-    emitted CO; the monotonic relationship between MCWD severity and fire probability in water-stressed
-    tropical forest.
+  objects: Spatially explicit pixel-level time series of oceanic SST anomaly indices
+    (MEI, PDO, AMO), satellite rainfall (TRMM), Maximum Cumulative Water Deficit (MCWD),
+    MODIS active fire counts, MOPITT CO total-column concentrations, annual deforestation
+    area (PRODES), and burned-area classifications by land-cover type.
+  unknown: The partition of total fire-related carbon emissions into deforestation-driven
+    versus drought-driven (non-deforestation) components, and whether the latter can
+    independently rival or exceed the former.
+  constraints: Deforestation area is monitored only above a 6.5 ha detection threshold;
+    burned-area classification covers only 2008–2012; MCWD uses a fixed 100 mm/month
+    evapotranspiration threshold without local soil or vegetation adaptation; oceanic
+    modes are correlated with each other and with regional climate variability.
+  objective: Demonstrate that gross carbon emissions from forest fires in standing
+    biomass are statistically indistinguishable from deforestation emissions, and
+    that this gap widens under drought conditions driven by concurrent positive oceanic
+    phases.
+  regime: Regional (Brazilian Amazon biome, ~5.2 million km²), multi-year (2003–2015),
+    with interannual drought episodes (2005, 2010, 2015) as critical regime-shift
+    points where fire-deforestation coupling breaks down.
+  invariants: The physical coupling between oceanic SST anomalies and Amazonian rainfall
+    deficits via Hadley/Walker circulation; the stoichiometric relationship between
+    burned biomass carbon content and emitted CO; the monotonic relationship between
+    MCWD severity and fire probability in water-stressed tropical forest.
 failed_attempts:
-- approach: Deforestation-area-based emission inventories using PRODES satellite monitoring as sole proxy
-    for total carbon loss
+- approach: Deforestation-area-based emission inventories using PRODES satellite monitoring
+    as sole proxy for total carbon loss
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Deforestation-based inventories assumed fire emissions tracked cleared area, but the
-    correlation degraded from 84% of fire detections pre-PPCDAm to only 47% during 2004–2015, because
-    fires increasingly burned standing forest and secondary vegetation not captured by deforestation monitoring
-    [s:020][s:032].
+  why_it_failed: Deforestation-based inventories assumed fire emissions tracked cleared
+    area, but the correlation degraded from 84% of fire detections pre-PPCDAm to only
+    47% during 2004–2015, because fires increasingly burned standing forest and secondary
+    vegetation not captured by deforestation monitoring [s:020][s:032].
   span: s:020
-- approach: National carbon accounting that excluded non-deforestation fire emissions entirely
+- approach: National carbon accounting that excluded non-deforestation fire emissions
+    entirely
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Existing inventories captured only direct forest-clearing emissions and had no observable
-    for drought-induced fires in standing biomass, creating a blind spot where MOPITT CO columns showed
-    no declining trend despite reported CO₂ reductions [s:002][s:021][s:036].
+  why_it_failed: Existing inventories captured only direct forest-clearing emissions
+    and had no observable for drought-induced fires in standing biomass, creating
+    a blind spot where MOPITT CO columns showed no declining trend despite reported
+    CO₂ reductions [s:002][s:021][s:036].
   span: s:021
-- approach: Reliance on PRODES deforestation monitoring that could not detect repeated clearing and burning
-    of secondary vegetation
+- approach: Reliance on PRODES deforestation monitoring that could not detect repeated
+    clearing and burning of secondary vegetation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Secondary vegetation—which suppressed 25% (38,000 km²) of total secondary forest area
-    from 2008 to 2012 through repeated burning—was entirely invisible to PRODES, leaving a major emission
-    pathway unquantified [s:033].
+  why_it_failed: Secondary vegetation—which suppressed 25% (38,000 km²) of total secondary
+    forest area from 2008 to 2012 through repeated burning—was entirely invisible
+    to PRODES, leaving a major emission pathway unquantified [s:033].
   span: s:033
 operator_interface:
   requires:
-  - A historical accounting system whose proxy metric (e.g., policy-tracked area) was once tightly coupled
-    to the true output (e.g., emissions) but whose coupling strength has degraded over time
-  - At least two independent observational streams measuring different facets of the same underlying quantity
-    (e.g., atmospheric tracer concentration and land-cover-classified burned area)
-  - A mechanistic driver model linking external forcing (e.g., oceanic indices) to the unmeasured emission
-    pathway
+  - A historical accounting system whose proxy metric (e.g., policy-tracked area)
+    was once tightly coupled to the true output (e.g., emissions) but whose coupling
+    strength has degraded over time
+  - At least two independent observational streams measuring different facets of the
+    same underlying quantity (e.g., atmospheric tracer concentration and land-cover-classified
+    burned area)
+  - A mechanistic driver model linking external forcing (e.g., oceanic indices) to
+    the unmeasured emission pathway
   produces:
-  - A quantified emission gap between the proxy-based inventory and the true total, with uncertainty bounds
-  - A decomposition of total emissions into policy-attributable and driver-attributable components
-  - A projection that the proxy-based inventory will systematically underestimate total output under continued
-    driver intensification
+  - A quantified emission gap between the proxy-based inventory and the true total,
+    with uncertainty bounds
+  - A decomposition of total emissions into policy-attributable and driver-attributable
+    components
+  - A projection that the proxy-based inventory will systematically underestimate
+    total output under continued driver intensification
   conflicts_with:
-  - When the proxy metric and the true output remain tightly coupled (R² near 1 with no temporal degradation),
-    the decoupling operator finds no gap and adds no information
-  - When the independent observational streams are themselves correlated through a shared confound rather
-    than measuring orthogonal facets, the convergence argument collapses
+  - When the proxy metric and the true output remain tightly coupled (R² near 1 with
+    no temporal degradation), the decoupling operator finds no gap and adds no information
+  - When the independent observational streams are themselves correlated through a
+    shared confound rather than measuring orthogonal facets, the convergence argument
+    collapses
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a historically coupled proxy-output relationship into two independent sub-sources
-    by demonstrating that a second, mechanistically distinct driver produces the same observable signal
-    without passing through the proxy, then quantify the resulting accounting gap via convergence of multiple
-    independent measurement streams.
+  abstract_form: 'Decompose a historically coupled proxy-output relationship into
+    two independent sub-sources by demonstrating that a second, mechanistically distinct
+    driver produces the same observable signal without passing through the proxy,
+    then quantify the resulting accounting gap via convergence of multiple independent
+    measurement streams.
 
     '
-  before_state: 'A single proxy metric (tracked by policy or monitoring) is assumed to be a sufficient
-    statistic for total system output; the proxy-output coupling was historically strong (R² ≈ 0.84) but
-    has degraded over time (R² ≈ 0.47) without the accounting framework being updated.
+  before_state: 'A single proxy metric (tracked by policy or monitoring) is assumed
+    to be a sufficient statistic for total system output; the proxy-output coupling
+    was historically strong (R² ≈ 0.84) but has degraded over time (R² ≈ 0.47) without
+    the accounting framework being updated.
 
     '
-  obstacle: 'The proxy-output coupling degrades as an independent driver escalates, but the accounting
-    framework remains locked to the proxy, creating a systematic blind spot: emissions from the untracked
-    pathway are invisible to the inventory despite being detectable in an independent observational stream
-    (atmospheric tracer concentration shows no declining trend).
+  obstacle: 'The proxy-output coupling degrades as an independent driver escalates,
+    but the accounting framework remains locked to the proxy, creating a systematic
+    blind spot: emissions from the untracked pathway are invisible to the inventory
+    despite being detectable in an independent observational stream (atmospheric tracer
+    concentration shows no declining trend).
 
     '
-  transformation: '(1) Identify a mechanistic driver (external forcing indices) that independently modulates
-    the untracked emission pathway. (2) Demonstrate that a direct observational tracer (atmospheric composition)
-    tracks the driver rather than the proxy. (3) Classify the observable signal by source type to attribute
-    variance: regression of tracer signal on source-type-specific area shows that the untracked pathway
-    explains the dominant fraction of variance (95%). (4) Quantify the emission gap as the ratio of untracked
-    to tracked emissions, with interannual uncertainty.
+  transformation: '(1) Identify a mechanistic driver (external forcing indices) that
+    independently modulates the untracked emission pathway. (2) Demonstrate that a
+    direct observational tracer (atmospheric composition) tracks the driver rather
+    than the proxy. (3) Classify the observable signal by source type to attribute
+    variance: regression of tracer signal on source-type-specific area shows that
+    the untracked pathway explains the dominant fraction of variance (95%). (4) Quantify
+    the emission gap as the ratio of untracked to tracked emissions, with interannual
+    uncertainty.
 
     '
-  invariant_exploited: 'Orthogonality of emission pathways: the mechanistic driver (oceanic forcing →
-    water deficit → fire in standing biomass) operates on a fuel pool that is disjoint from the proxy-tracked
-    pool (formally cleared land), so the two sub-source signals are additive and separable in the observational
-    tracer.
+  invariant_exploited: 'Orthogonality of emission pathways: the mechanistic driver
+    (oceanic forcing → water deficit → fire in standing biomass) operates on a fuel
+    pool that is disjoint from the proxy-tracked pool (formally cleared land), so
+    the two sub-source signals are additive and separable in the observational tracer.
 
     '
-  cost_paid: 'Requires three independent observational datasets (satellite rainfall, atmospheric tracer,
-    land-cover-classified burned area) with sufficient temporal overlap; burned-area classification may
-    cover only a sub-period, limiting full-time-series attribution; the mechanistic driver model (e.g.,
-    fixed evapotranspiration threshold for water deficit) introduces a simplifying assumption that may
-    not hold under local heterogeneity.
+  cost_paid: 'Requires three independent observational datasets (satellite rainfall,
+    atmospheric tracer, land-cover-classified burned area) with sufficient temporal
+    overlap; burned-area classification may cover only a sub-period, limiting full-time-series
+    attribution; the mechanistic driver model (e.g., fixed evapotranspiration threshold
+    for water deficit) introduces a simplifying assumption that may not hold under
+    local heterogeneity.
 
     '
   preconditions:
-  - The proxy-output coupling must have been historically strong enough to justify proxy-based accounting
-    (R² > 0.7 in the baseline period)
-  - At least one independent observational stream must exist that measures total system output without
-    routing through the proxy
-  - A mechanistic driver must be identifiable that can independently activate the untracked emission pathway
-  - The two emission pathways must be separable by source type in at least one observational dataset
+  - The proxy-output coupling must have been historically strong enough to justify
+    proxy-based accounting (R² > 0.7 in the baseline period)
+  - At least one independent observational stream must exist that measures total system
+    output without routing through the proxy
+  - A mechanistic driver must be identifiable that can independently activate the
+    untracked emission pathway
+  - The two emission pathways must be separable by source type in at least one observational
+    dataset
   failure_modes:
-  - If the independent driver does not intensify (e.g., climate scenario does not produce predicted forcing),
-    the untracked pathway remains negligible and the accounting gap is within noise
-  - If the observational tracer is itself confounded by the proxy pathway (e.g., both pathways emit the
-    same tracer in proportions that prevent separation), the convergence argument cannot distinguish the
-    two sources
-  - If the proxy metric's detection threshold excludes a growing fraction of the tracked pathway (e.g.,
-    small-clearing events below spatial resolution), the proxy-based baseline itself becomes unreliable,
-    compounding the blind spot
+  - If the independent driver does not intensify (e.g., climate scenario does not
+    produce predicted forcing), the untracked pathway remains negligible and the accounting
+    gap is within noise
+  - If the observational tracer is itself confounded by the proxy pathway (e.g., both
+    pathways emit the same tracer in proportions that prevent separation), the convergence
+    argument cannot distinguish the two sources
+  - If the proxy metric's detection threshold excludes a growing fraction of the tracked
+    pathway (e.g., small-clearing events below spatial resolution), the proxy-based
+    baseline itself becomes unreliable, compounding the blind spot
 sources:
 - id: PMC-5811599
-  title: 21st Century drought-related fires counteract the decline of Amazon deforestation carbon emissions
+  title: 21st Century drought-related fires counteract the decline of Amazon deforestation
+    carbon emissions
   url: https://doi.org/10.1038/s41467-017-02771-y
 solves:
 - P-21st-century-drought-related-fires-counteract-the-declin
@@ -195,6 +219,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

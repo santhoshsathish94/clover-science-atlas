@@ -12,134 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a19fcad633188ac571dc48e41c95f7b6f6e501275bd8e108a315b2c8ad5fbc7f
-one_sentence_insight: Splitting a mixed-integer non-convex joint UAV trajectory and communication design
-  into three alternating blocks and applying successive convex approximation to each yields a provably
-  convergent max-min fairness algorithm.
-the_trick: The non-convex rate function is convex with respect to the squared distance between UAV and
-  user, so a first-order Taylor expansion of this convex function produces a tight global lower bound
-  at any local operating point, converting the trajectory sub-problem into a convex program. Similarly,
-  the power sub-problem's rate is expressed as a difference of concave functions whose subtracted part
-  is upper-bounded by its Taylor expansion, again yielding convexity. Block coordinate descent alternates
-  scheduling (LP), trajectory (SCA), and power (SCA) until the non-decreasing, upper-bounded objective
-  converges.
-counterfactual: Without the SCA lower-bound construction, both the trajectory and power sub-problems remain
-  non-convex and NP-hard with no tractable solver. Without the block-coordinate-decomposition partition,
-  the binary scheduling variables and continuous trajectory/power variables cannot be decoupled, leaving
-  the full mixed-integer problem intractable.
+one_sentence_insight: Splitting a mixed-integer non-convex joint UAV trajectory and
+  communication design into three alternating blocks and applying successive convex
+  approximation to each yields a provably convergent max-min fairness algorithm.
+the_trick: The non-convex rate function is convex with respect to the squared distance
+  between UAV and user, so a first-order Taylor expansion of this convex function
+  produces a tight global lower bound at any local operating point, converting the
+  trajectory sub-problem into a convex program. Similarly, the power sub-problem's
+  rate is expressed as a difference of concave functions whose subtracted part is
+  upper-bounded by its Taylor expansion, again yielding convexity. Block coordinate
+  descent alternates scheduling (LP), trajectory (SCA), and power (SCA) until the
+  non-decreasing, upper-bounded objective converges.
+counterfactual: Without the SCA lower-bound construction, both the trajectory and
+  power sub-problems remain non-convex and NP-hard with no tractable solver. Without
+  the block-coordinate-decomposition partition, the binary scheduling variables and
+  continuous trajectory/power variables cannot be decoupled, leaving the full mixed-integer
+  problem intractable.
 enabling_conditions:
-- Line-of-sight channel model where the rate depends on squared distance in a convex reciprocal form
+- Line-of-sight channel model where the rate depends on squared distance in a convex
+  reciprocal form
 - Fixed UAV altitude reducing the 3D trajectory to a 2D optimization
-- TDMA scheduling structure allowing per-slot binary assignment decoupled from continuous variables
-- Block coordinate descent framework guaranteeing monotone non-decreasing objective with upper bound
-- Circle-packing initialization providing a feasible starting trajectory near a good basin
+- TDMA scheduling structure allowing per-slot binary assignment decoupled from continuous
+  variables
+- Block coordinate descent framework guaranteeing monotone non-decreasing objective
+  with upper bound
+- Circle-packing initialization providing a feasible starting trajectory near a good
+  basin
 problem_structure:
-  objects: Binary user-scheduling/association matrix A (which UAV serves which user per time slot), continuous
-    UAV trajectory matrix Q (horizontal positions over N slots), continuous transmit power matrix P, and
-    ground user positions W.
-  unknown: Joint optimal scheduling A, trajectories Q, and powers P that maximize the minimum average
-    user throughput across all K ground users.
-  constraints: Each UAV serves at most one user per slot; each user is served by at most one UAV; UAVs
-    must satisfy periodicity (return to start), maximum speed V_max, inter-UAV collision avoidance at
-    minimum distance d_min, and per-UAV maximum transmit power.
-  objective: Maximize the minimum average rate (max-min fairness) across all ground users over the mission
-    period T discretized into N slots.
-  regime: Finite-horizon discrete-time multi-UAV downlink with LoS-dominant channels, shared frequency
-    band, and TDMA scheduling over a bounded 2D area.
-  invariants: UAV periodicity constraint (each UAV returns to its starting position by end of period);
-    total number of time slots N and period T are fixed; altitude H is constant; the relaxed objective
-    value is non-decreasing across iterations and upper-bounded.
+  objects: Binary user-scheduling/association matrix A (which UAV serves which user
+    per time slot), continuous UAV trajectory matrix Q (horizontal positions over
+    N slots), continuous transmit power matrix P, and ground user positions W.
+  unknown: Joint optimal scheduling A, trajectories Q, and powers P that maximize
+    the minimum average user throughput across all K ground users.
+  constraints: Each UAV serves at most one user per slot; each user is served by at
+    most one UAV; UAVs must satisfy periodicity (return to start), maximum speed V_max,
+    inter-UAV collision avoidance at minimum distance d_min, and per-UAV maximum transmit
+    power.
+  objective: Maximize the minimum average rate (max-min fairness) across all ground
+    users over the mission period T discretized into N slots.
+  regime: Finite-horizon discrete-time multi-UAV downlink with LoS-dominant channels,
+    shared frequency band, and TDMA scheduling over a bounded 2D area.
+  invariants: UAV periodicity constraint (each UAV returns to its starting position
+    by end of period); total number of time slots N and period T are fixed; altitude
+    H is constant; the relaxed objective value is non-decreasing across iterations
+    and upper-bounded.
 failed_attempts:
-- approach: Static UAV placement optimizing altitude or horizontal positions as a fixed deployment problem
+- approach: Static UAV placement optimizing altitude or horizontal positions as a
+    fixed deployment problem
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Static placement ignores the mobility advantage that could dynamically shorten communication
-    distances and mitigate interference, limiting achievable throughput compared to trajectory optimization.
+  why_it_failed: Static placement ignores the mobility advantage that could dynamically
+    shorten communication distances and mitigate interference, limiting achievable
+    throughput compared to trajectory optimization.
   span: s:004
 - approach: Single-UAV trajectory design for point-to-point or relay scenarios
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Single-UAV designs cannot handle multi-user scheduling, co-channel interference, or the
-    throughput-access-delay tradeoff inherent in multi-UAV multi-user systems.
+  why_it_failed: Single-UAV designs cannot handle multi-user scheduling, co-channel
+    interference, or the throughput-access-delay tradeoff inherent in multi-UAV multi-user
+    systems.
   span: s:005
 - approach: Direct joint optimization of all variables without decomposition
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The joint coupling of binary scheduling, continuous trajectories, and continuous powers
-    creates a mixed-integer non-convex program where optimizing any one variable set changes the optimal
-    solution of the others, and no standard method efficiently solves this combined difficulty.
+  why_it_failed: The joint coupling of binary scheduling, continuous trajectories,
+    and continuous powers creates a mixed-integer non-convex program where optimizing
+    any one variable set changes the optimal solution of the others, and no standard
+    method efficiently solves this combined difficulty.
   span: s:021
 operator_interface:
   requires:
-  - A mixed-integer non-convex objective that can be partitioned into alternating blocks where fixing
-    all but one block yields a tractable sub-problem
-  - At least one non-convex sub-block whose non-convexity arises from a convex function of a reparameterized
-    variable (e.g., a ratio 1/u where u > 0), enabling a first-order Taylor lower bound
+  - A mixed-integer non-convex objective that can be partitioned into alternating
+    blocks where fixing all but one block yields a tractable sub-problem
+  - At least one non-convex sub-block whose non-convexity arises from a convex function
+    of a reparameterized variable (e.g., a ratio 1/u where u > 0), enabling a first-order
+    Taylor lower bound
   - A monotonically non-decreasing, upper-bounded scalar objective across iterations
   produces:
-  - A locally optimal solution to the relaxed (continuous) problem with a provable convergence guarantee
-    (monotone + bounded)
-  - A feasible binary solution recovered by sub-slot rounding at controlled granularity cost
+  - A locally optimal solution to the relaxed (continuous) problem with a provable
+    convergence guarantee (monotone + bounded)
+  - A feasible binary solution recovered by sub-slot rounding at controlled granularity
+    cost
   conflicts_with:
   - Problems requiring global optimality guarantees (SCA yields only local optima)
-  - Sub-blocks where the non-convexity is not expressible as a convex function of a reparameterized variable,
-    preventing tight Taylor lower bounds
-  - Highly non-stationary or adversarial environments where fixed initialization and deterministic alternating
-    updates cannot track optima
+  - Sub-blocks where the non-convexity is not expressible as a convex function of
+    a reparameterized variable, preventing tight Taylor lower bounds
+  - Highly non-stationary or adversarial environments where fixed initialization and
+    deterministic alternating updates cannot track optima
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a coupled mixed-integer non-convex optimization into three alternating sub-problems
-    (one discrete, two continuous), relax the discrete block to continuous, and solve each continuous
-    sub-block by constructing a tight first-order Taylor lower bound on the non-convex component (exploiting
-    convexity in a reparameterized variable), iterating until monotone convergence.
+  abstract_form: 'Decompose a coupled mixed-integer non-convex optimization into three
+    alternating sub-problems (one discrete, two continuous), relax the discrete block
+    to continuous, and solve each continuous sub-block by constructing a tight first-order
+    Taylor lower bound on the non-convex component (exploiting convexity in a reparameterized
+    variable), iterating until monotone convergence.
 
     '
-  before_state: 'A joint optimization over discrete assignment variables and continuous decision variables,
-    coupled through a non-convex objective whose non-convexity arises from a ratio involving squared distances
-    (or norms) in the denominator of a rate/quality function.
+  before_state: 'A joint optimization over discrete assignment variables and continuous
+    decision variables, coupled through a non-convex objective whose non-convexity
+    arises from a ratio involving squared distances (or norms) in the denominator
+    of a rate/quality function.
 
     '
-  obstacle: 'The simultaneous presence of (1) binary combinatorial constraints making the problem mixed-integer
-    and (2) non-convexity from squared-distance terms in SINR denominators prevents any single convex
-    solver from handling the full problem; no standard method decouples both difficulties.
+  obstacle: 'The simultaneous presence of (1) binary combinatorial constraints making
+    the problem mixed-integer and (2) non-convexity from squared-distance terms in
+    SINR denominators prevents any single convex solver from handling the full problem;
+    no standard method decouples both difficulties.
 
     '
-  transformation: '(a) Relax binary variables to [0,1] continuous, yielding an upper-bound problem. (b)
-    Partition variables into three blocks and apply block coordinate descent. (c) For each continuous
-    sub-block, identify a reparameterized variable (e.g., squared distance) in which the non-convex rate
-    function is convex, then replace the rate by its first-order Taylor expansion at the current iterate—producing
-    a globally valid lower bound that is tight at the current point—reducing each sub-block to a convex
-    program. (d) Iterate until the objective stops increasing. (e) Round relaxed discrete variables via
-    sub-slot refinement.
+  transformation: '(a) Relax binary variables to [0,1] continuous, yielding an upper-bound
+    problem. (b) Partition variables into three blocks and apply block coordinate
+    descent. (c) For each continuous sub-block, identify a reparameterized variable
+    (e.g., squared distance) in which the non-convex rate function is convex, then
+    replace the rate by its first-order Taylor expansion at the current iterate—producing
+    a globally valid lower bound that is tight at the current point—reducing each
+    sub-block to a convex program. (d) Iterate until the objective stops increasing.
+    (e) Round relaxed discrete variables via sub-slot refinement.
 
     '
-  invariant_exploited: 'Convexity of 1/u for u > 0: the non-convex rate denominator is a convex function
-    of the squared-distance variable, so its first-order Taylor expansion is a global lower bound that
-    is exact at the linearization point, guaranteeing monotone non-decreasing objective updates.
+  invariant_exploited: 'Convexity of 1/u for u > 0: the non-convex rate denominator
+    is a convex function of the squared-distance variable, so its first-order Taylor
+    expansion is a global lower bound that is exact at the linearization point, guaranteeing
+    monotone non-decreasing objective updates.
 
     '
-  cost_paid: 'Only local optimality (not global) is guaranteed; convergence rate depends on initialization
-    quality; the sub-slot rounding for binary recovery introduces a granularity loss proportional to 1/τ;
-    each iteration requires solving three convex programs (LP + two CVX problems), incurring O(N) convex
-    solves per outer iteration.
+  cost_paid: 'Only local optimality (not global) is guaranteed; convergence rate depends
+    on initialization quality; the sub-slot rounding for binary recovery introduces
+    a granularity loss proportional to 1/τ; each iteration requires solving three
+    convex programs (LP + two CVX problems), incurring O(N) convex solves per outer
+    iteration.
 
     '
   preconditions:
-  - The non-convex sub-objective must be expressible as a convex function of some reparameterized variable
-    (enabling a tight Taylor lower bound)
-  - The overall objective must be upper-bounded and non-decreasing under the alternating update rule
-  - Sub-problems with all-but-one variable block fixed must be solvable in closed form or by a standard
-    convex solver
+  - The non-convex sub-objective must be expressible as a convex function of some
+    reparameterized variable (enabling a tight Taylor lower bound)
+  - The overall objective must be upper-bounded and non-decreasing under the alternating
+    update rule
+  - Sub-problems with all-but-one variable block fixed must be solvable in closed
+    form or by a standard convex solver
   failure_modes:
-  - If the non-convexity cannot be captured as convexity in any reparameterized variable, the Taylor lower
-    bound is not globally valid and monotonicity breaks
-  - Poor initialization can trap the algorithm in a bad local optimum with no escape mechanism
-  - The continuous relaxation of binary variables may yield fractional solutions far from any feasible
-    binary assignment, making sub-slot rounding suboptimal
-  - The method assumes a fixed channel model; model mismatch (e.g., non-LoS fading) invalidates the convexity
-    structure of the rate function
+  - If the non-convexity cannot be captured as convexity in any reparameterized variable,
+    the Taylor lower bound is not globally valid and monotonicity breaks
+  - Poor initialization can trap the algorithm in a bad local optimum with no escape
+    mechanism
+  - The continuous relaxation of binary variables may yield fractional solutions far
+    from any feasible binary assignment, making sub-slot rounding suboptimal
+  - The method assumes a fixed channel model; model mismatch (e.g., non-LoS fading)
+    invalidates the convexity structure of the rate function
 sources:
 - id: ARXIV-1705.02723
-  title: Joint Trajectory and Communication Design for Multi-UAV Enabled Wireless Networks
+  title: Joint Trajectory and Communication Design for Multi-UAV Enabled Wireless
+    Networks
   url: https://doi.org/10.1109/twc.2017.2789293
 solves:
 - P-joint-trajectory-and-communication-design-for-multi-uav-
@@ -182,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,155 +12,178 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b590724990d6ca1fadb68bac4279112df61332a90c431604cd8bdaed11d7f90c
-one_sentence_insight: The negative IVOL-return puzzle is actually two opposing forces—strong negative
-  IVOL effect among overpriced stocks and weaker positive effect among underpriced stocks—driven by arbitrage
-  asymmetry.
-the_trick: Construct a composite mispricing proxy by averaging each stock's percentile rank across 11
-  return anomalies, then sort stocks independently on this proxy and on IVOL to form 25 intersection portfolios.
-  This reveals that the IVOL-return relation flips sign depending on whether a stock is relatively overpriced
-  or underpriced, exposing the asymmetry mechanism that a single-mechanism explanation had masked.
-counterfactual: Without the mispricing split, the overall negative IVOL-return relation appears as a monolithic
-  puzzle with no clean theoretical explanation. If arbitrage asymmetry did not exist—meaning shorting
-  capital equaled long capital—the negative and positive IVOL effects would cancel symmetrically and the
-  net relation would be far weaker or absent.
+one_sentence_insight: The negative IVOL-return puzzle is actually two opposing forces—strong
+  negative IVOL effect among overpriced stocks and weaker positive effect among underpriced
+  stocks—driven by arbitrage asymmetry.
+the_trick: Construct a composite mispricing proxy by averaging each stock's percentile
+  rank across 11 return anomalies, then sort stocks independently on this proxy and
+  on IVOL to form 25 intersection portfolios. This reveals that the IVOL-return relation
+  flips sign depending on whether a stock is relatively overpriced or underpriced,
+  exposing the asymmetry mechanism that a single-mechanism explanation had masked.
+counterfactual: Without the mispricing split, the overall negative IVOL-return relation
+  appears as a monolithic puzzle with no clean theoretical explanation. If arbitrage
+  asymmetry did not exist—meaning shorting capital equaled long capital—the negative
+  and positive IVOL effects would cancel symmetrically and the net relation would
+  be far weaker or absent.
 enabling_conditions:
-- A composite anomaly ranking across 11 return anomalies provides a continuous relative mispricing proxy
-  at the stock level
-- Independent double sorts on mispricing and IVOL (5×5 = 25 portfolios) allow the sign flip to be observed
-  within each mispricing quintile
-- Two dimensions of arbitrage asymmetry are identified—investor-level (long capital exceeds short capital)
-  and stock-level (shorting ease varies)—and both are empirically measurable
-- The Baker-Wurgler sentiment index provides an exogenous time-varying amplifier to test the model's dynamic
-  predictions
+- A composite anomaly ranking across 11 return anomalies provides a continuous relative
+  mispricing proxy at the stock level
+- Independent double sorts on mispricing and IVOL (5×5 = 25 portfolios) allow the
+  sign flip to be observed within each mispricing quintile
+- Two dimensions of arbitrage asymmetry are identified—investor-level (long capital
+  exceeds short capital) and stock-level (shorting ease varies)—and both are empirically
+  measurable
+- The Baker-Wurgler sentiment index provides an exogenous time-varying amplifier to
+  test the model's dynamic predictions
 problem_structure:
-  objects: Individual stock returns, idiosyncratic volatility (residual variance after Fama-French three-factor
-    adjustment), a composite mispricing score built from 11 anomaly percentile ranks, and equilibrium
-    alpha equations parameterized by constrained (M) and unconstrained (H) arbitrage capital pools.
-  unknown: The conditional sign and magnitude of the IVOL-return slope as a function of the direction
-    and degree of mispricing, and whether a single unconditional IVOL effect exists or is fully explained
-    by the mispricing-conditional model.
-  constraints: IVOL is diversifiable and therefore unpriced under classical theory; arbitrage capital
-    is asymmetric (H < M + H); shorting impediments vary across stocks; the mispricing proxy captures
-    only relative, not absolute, mispricing; arbitrageurs must be able to neutralize systematic exposure
-    for IVOL to be the relevant risk measure.
-  objective: Identify and quantify the heterogeneous IVOL-return relation conditional on mispricing direction,
-    and demonstrate that the mispricing-conditional model fully accounts for the aggregate IVOL effect
-    (standalone IVOL slope becomes insignificant).
-  regime: Cross-sectional U.S. equity market at monthly frequency; large-cap universe where shorting is
-    feasible but constrained; sample period where 11 anomalies survive Fama-French three-factor adjustment.
-  invariants: The ratio alpha_overpriced / alpha_underpriced equals (M + H) / H, a structural identity
-    from the equilibrium model; the asymmetry direction (negative IVOL effect stronger than positive)
-    is invariant to the specific quintile cutpoints; the composite mispricing proxy's improvement in long-short
-    spread is dominated by the short leg (57 of 61 basis points).
+  objects: Individual stock returns, idiosyncratic volatility (residual variance after
+    Fama-French three-factor adjustment), a composite mispricing score built from
+    11 anomaly percentile ranks, and equilibrium alpha equations parameterized by
+    constrained (M) and unconstrained (H) arbitrage capital pools.
+  unknown: The conditional sign and magnitude of the IVOL-return slope as a function
+    of the direction and degree of mispricing, and whether a single unconditional
+    IVOL effect exists or is fully explained by the mispricing-conditional model.
+  constraints: IVOL is diversifiable and therefore unpriced under classical theory;
+    arbitrage capital is asymmetric (H < M + H); shorting impediments vary across
+    stocks; the mispricing proxy captures only relative, not absolute, mispricing;
+    arbitrageurs must be able to neutralize systematic exposure for IVOL to be the
+    relevant risk measure.
+  objective: Identify and quantify the heterogeneous IVOL-return relation conditional
+    on mispricing direction, and demonstrate that the mispricing-conditional model
+    fully accounts for the aggregate IVOL effect (standalone IVOL slope becomes insignificant).
+  regime: Cross-sectional U.S. equity market at monthly frequency; large-cap universe
+    where shorting is feasible but constrained; sample period where 11 anomalies survive
+    Fama-French three-factor adjustment.
+  invariants: The ratio alpha_overpriced / alpha_underpriced equals (M + H) / H, a
+    structural identity from the equilibrium model; the asymmetry direction (negative
+    IVOL effect stronger than positive) is invariant to the specific quintile cutpoints;
+    the composite mispricing proxy's improvement in long-short spread is dominated
+    by the short leg (57 of 61 basis points).
 failed_attempts:
 - approach: Unified risk-factor explanation (missing risk factor)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A single missing risk factor cannot explain why the IVOL effect switches sign when moving
-    from overpriced to underpriced stocks, because a risk-based mechanism would produce a uniform pricing
-    effect across all stocks regardless of mispricing direction.
+  why_it_failed: A single missing risk factor cannot explain why the IVOL effect switches
+    sign when moving from overpriced to underpriced stocks, because a risk-based mechanism
+    would produce a uniform pricing effect across all stocks regardless of mispricing
+    direction.
   span: s:016
-- approach: Lottery-preference or investor-sentiment explanation (preference for skewed payoffs)
+- approach: Lottery-preference or investor-sentiment explanation (preference for skewed
+    payoffs)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A general preference for lottery-like payoffs predicts a uniform negative IVOL effect
-    but cannot account for the positive IVOL-return relation observed among underpriced stocks, which
-    moves in the opposite direction.
+  why_it_failed: A general preference for lottery-like payoffs predicts a uniform
+    negative IVOL effect but cannot account for the positive IVOL-return relation
+    observed among underpriced stocks, which moves in the opposite direction.
   span: s:016
 - approach: General arbitrage-cost story (uniform friction)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without a direct proxy for the degree of mispricing at the stock level, it was impossible
-    to disentangle whether the negative IVOL effect was uniform or conditional on the direction of mispricing,
-    making any single-mechanism explanation intractable.
+  why_it_failed: Without a direct proxy for the degree of mispricing at the stock
+    level, it was impossible to disentangle whether the negative IVOL effect was uniform
+    or conditional on the direction of mispricing, making any single-mechanism explanation
+    intractable.
   span: s:010
 - approach: Cao and Han (2014) sign-flip observation without asymmetry mechanism
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Cao and Han documented the sign flip of the IVOL effect across overpriced and underpriced
-    stocks but lacked a theoretical asymmetry mechanism to explain why the flip occurs, leaving the pattern
-    descriptive rather than explanatory.
+  why_it_failed: Cao and Han documented the sign flip of the IVOL effect across overpriced
+    and underpriced stocks but lacked a theoretical asymmetry mechanism to explain
+    why the flip occurs, leaving the pattern descriptive rather than explanatory.
   span: s:015
 operator_interface:
   requires:
-  - A heterogeneous population of units whose aggregate metric appears as a single uniform effect but
-    may decompose into opposing sub-effects
-  - At least two independent conditioning variables (one capturing direction of deviation, one capturing
-    the magnitude of residual risk) to form a cross-sorted grid
-  - An asymmetric constraint structure where one side of the market or system faces tighter frictions
-    than the other
-  - A set of multiple anomaly or signal variables whose percentile ranks can be averaged into a composite
-    ordering
+  - A heterogeneous population of units whose aggregate metric appears as a single
+    uniform effect but may decompose into opposing sub-effects
+  - At least two independent conditioning variables (one capturing direction of deviation,
+    one capturing the magnitude of residual risk) to form a cross-sorted grid
+  - An asymmetric constraint structure where one side of the market or system faces
+    tighter frictions than the other
+  - A set of multiple anomaly or signal variables whose percentile ranks can be averaged
+    into a composite ordering
   produces:
-  - A sign-conditional decomposition revealing that the aggregate effect is a net of opposing sub-effects
-    with different magnitudes
-  - A composite continuous mispricing (or deviation) score per unit from multi-signal percentile averaging
-  - Quantitative asymmetry ratio between the two sub-effects, attributable to the constraint differential
+  - A sign-conditional decomposition revealing that the aggregate effect is a net
+    of opposing sub-effects with different magnitudes
+  - A composite continuous mispricing (or deviation) score per unit from multi-signal
+    percentile averaging
+  - Quantitative asymmetry ratio between the two sub-effects, attributable to the
+    constraint differential
   conflicts_with:
-  - When the conditioning variable captures only relative deviation, units in the "correctly priced" group
-    may still be absolutely mispriced, weakening the predicted sign flip
-  - When the residual risk measure is not the binding constraint for arbitrageurs (e.g., systematic risk
-    dominates), the mechanism does not activate
-  - When the multiple anomaly signals are themselves driven by a common risk factor rather than independent
-    mispricing, the composite proxy loses interpretability
+  - When the conditioning variable captures only relative deviation, units in the
+    "correctly priced" group may still be absolutely mispriced, weakening the predicted
+    sign flip
+  - When the residual risk measure is not the binding constraint for arbitrageurs
+    (e.g., systematic risk dominates), the mechanism does not activate
+  - When the multiple anomaly signals are themselves driven by a common risk factor
+    rather than independent mispricing, the composite proxy loses interpretability
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose an apparently monolithic aggregate effect into two opposing sub-effects by
-    conditioning on a composite multi-signal percentile ranking, then attribute the asymmetry in sub-effect
-    magnitudes to a structural constraint imbalance between the two sides of the population.
+  abstract_form: 'Decompose an apparently monolithic aggregate effect into two opposing
+    sub-effects by conditioning on a composite multi-signal percentile ranking, then
+    attribute the asymmetry in sub-effect magnitudes to a structural constraint imbalance
+    between the two sides of the population.
 
     '
-  before_state: 'A population of units exhibits a single aggregate metric (e.g., a negative average relation
-    between a risk measure and a performance measure) that resists explanation by any single mechanism,
-    because the aggregate appears to be a uniform effect with no clean theoretical account.
+  before_state: 'A population of units exhibits a single aggregate metric (e.g., a
+    negative average relation between a risk measure and a performance measure) that
+    resists explanation by any single mechanism, because the aggregate appears to
+    be a uniform effect with no clean theoretical account.
 
     '
-  obstacle: 'The aggregate effect conflates two heterogeneous sub-populations whose individual responses
-    to the risk measure have opposite signs and different magnitudes; without a direct proxy for the direction
-    and degree of deviation at the unit level, any single-mechanism explanation must simultaneously accommodate
-    both sub-effects, which is intractable.
+  obstacle: 'The aggregate effect conflates two heterogeneous sub-populations whose
+    individual responses to the risk measure have opposite signs and different magnitudes;
+    without a direct proxy for the direction and degree of deviation at the unit level,
+    any single-mechanism explanation must simultaneously accommodate both sub-effects,
+    which is intractable.
 
     '
-  transformation: '(1) Construct a composite deviation score per unit by averaging its percentile rank
-    across K independent anomaly signals, each oriented so that higher scores indicate greater deviation
-    in one direction. (2) Sort units independently on this composite score and on the risk measure, forming
-    a K×J grid of sub-populations. (3) Within each sub-population, measure the risk-return slope. (4)
-    Observe that the slope flips sign across the composite score dimension and that its magnitude is asymmetric,
-    with the steeper slope occurring on the side facing the tighter constraint. (5) Attribute the asymmetry
-    to the ratio of effective constraint capital on the two sides.
+  transformation: '(1) Construct a composite deviation score per unit by averaging
+    its percentile rank across K independent anomaly signals, each oriented so that
+    higher scores indicate greater deviation in one direction. (2) Sort units independently
+    on this composite score and on the risk measure, forming a K×J grid of sub-populations.
+    (3) Within each sub-population, measure the risk-return slope. (4) Observe that
+    the slope flips sign across the composite score dimension and that its magnitude
+    is asymmetric, with the steeper slope occurring on the side facing the tighter
+    constraint. (5) Attribute the asymmetry to the ratio of effective constraint capital
+    on the two sides.
 
     '
-  invariant_exploited: 'The algebraic identity that equilibrium response magnitude is inversely proportional
-    to the effective constraint capital available on each side: when one side has strictly less constraint
-    capital (H < M + H), the response is amplified by the factor (M + H)/H, producing a predictable asymmetry
-    ratio that is invariant to the specific mispricing magnitude.
+  invariant_exploited: 'The algebraic identity that equilibrium response magnitude
+    is inversely proportional to the effective constraint capital available on each
+    side: when one side has strictly less constraint capital (H < M + H), the response
+    is amplified by the factor (M + H)/H, producing a predictable asymmetry ratio
+    that is invariant to the specific mispricing magnitude.
 
     '
-  cost_paid: 'Requires construction and validation of a composite multi-signal ranking (K anomaly signals
-    must be individually justified and mutually non-redundant); the composite proxy captures only relative
-    deviation, not absolute deviation, so boundary units near the median of the composite score may be
-    misclassified; the double-sort introduces additional portfolio-level noise and reduces per-cell sample
-    size.
+  cost_paid: 'Requires construction and validation of a composite multi-signal ranking
+    (K anomaly signals must be individually justified and mutually non-redundant);
+    the composite proxy captures only relative deviation, not absolute deviation,
+    so boundary units near the median of the composite score may be misclassified;
+    the double-sort introduces additional portfolio-level noise and reduces per-cell
+    sample size.
 
     '
   preconditions:
-  - At least two structurally distinct sub-populations exist whose response to the risk measure has opposite
-    signs
-  - An asymmetric constraint exists such that one sub-population faces a strictly tighter friction (e.g.,
-    capital, information, or regulatory) than the other
-  - Multiple independent anomaly or deviation signals are available to construct a robust composite ranking
-  - The risk measure is the binding constraint for the arbitrageurs or agents whose behavior drives the
-    effect (not merely correlated with it)
+  - At least two structurally distinct sub-populations exist whose response to the
+    risk measure has opposite signs
+  - An asymmetric constraint exists such that one sub-population faces a strictly
+    tighter friction (e.g., capital, information, or regulatory) than the other
+  - Multiple independent anomaly or deviation signals are available to construct a
+    robust composite ranking
+  - The risk measure is the binding constraint for the arbitrageurs or agents whose
+    behavior drives the effect (not merely correlated with it)
   failure_modes:
-  - If the composite anomaly ranking is driven by a common risk factor rather than genuine deviation,
-    the conditioning variable loses its interpretability and the sign flip may reflect risk rather than
-    the hypothesized asymmetry
-  - If the constraint asymmetry vanishes (both sides face equal frictions), the two sub-effects become
-    symmetric and cancel, leaving no net aggregate effect to decompose
-  - During extreme system-wide deviations, the "correctly priced" sub-population may itself be absolutely
-    mispriced, causing the predicted weaker sub-effect to reverse or vanish
-  - If the risk measure is not the binding constraint (e.g., agents cannot hedge the relevant exposure),
-    a different risk measure should replace it and the original decomposition becomes invalid
+  - If the composite anomaly ranking is driven by a common risk factor rather than
+    genuine deviation, the conditioning variable loses its interpretability and the
+    sign flip may reflect risk rather than the hypothesized asymmetry
+  - If the constraint asymmetry vanishes (both sides face equal frictions), the two
+    sub-effects become symmetric and cancel, leaving no net aggregate effect to decompose
+  - During extreme system-wide deviations, the "correctly priced" sub-population may
+    itself be absolutely mispriced, causing the predicted weaker sub-effect to reverse
+    or vanish
+  - If the risk measure is not the binding constraint (e.g., agents cannot hedge the
+    relevant exposure), a different risk measure should replace it and the original
+    decomposition becomes invalid
 sources:
 - id: W3125984145
   title: Arbitrage Asymmetry and the Idiosyncratic Volatility Puzzle
@@ -207,6 +230,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

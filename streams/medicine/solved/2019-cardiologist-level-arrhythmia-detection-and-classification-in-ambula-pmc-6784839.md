@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6784839
 kind: solved_problem
-title: Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms using
-  a deep neural network
+title: Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms
+  using a deep neural network
 year: 2019
 streams:
 - medicine
@@ -13,142 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 98e059e030452de7b48b0f6bc5a15432f45828ea3052a893008754a2628944bf
-one_sentence_insight: A 34-layer residual convolutional network classifies 12 ECG rhythm classes from
-  raw single-lead data at cardiologist-beating accuracy (F1 0.837 vs 0.780).
-the_trick: Instead of a multi-step pipeline with hand-engineered feature extraction and separate classification
-  stages, the network ingests raw ECG samples at 200 Hz and directly outputs diagnostic probabilities
-  for all 12 rhythm classes every 256 samples, learning all relevant features end-to-end. This is made
-  possible by a deep residual architecture (16 residual blocks with shortcut connections) trained on a
-  dataset two orders of magnitude larger than prior efforts (91,232 records from 53,877 patients).
-counterfactual: Without end-to-end deep learning on a large dataset, prior approaches were constrained
-  to narrow diagnostic tasks using small databases like MIT-BIH Physionet, and shallow or pipeline-fragmented
-  architectures could not learn comprehensive shared features across a broad range of rhythm classes from
-  raw signal data.
+one_sentence_insight: A 34-layer residual convolutional network classifies 12 ECG
+  rhythm classes from raw single-lead data at cardiologist-beating accuracy (F1 0.837
+  vs 0.780).
+the_trick: Instead of a multi-step pipeline with hand-engineered feature extraction
+  and separate classification stages, the network ingests raw ECG samples at 200 Hz
+  and directly outputs diagnostic probabilities for all 12 rhythm classes every 256
+  samples, learning all relevant features end-to-end. This is made possible by a deep
+  residual architecture (16 residual blocks with shortcut connections) trained on
+  a dataset two orders of magnitude larger than prior efforts (91,232 records from
+  53,877 patients).
+counterfactual: Without end-to-end deep learning on a large dataset, prior approaches
+  were constrained to narrow diagnostic tasks using small databases like MIT-BIH Physionet,
+  and shallow or pipeline-fragmented architectures could not learn comprehensive shared
+  features across a broad range of rhythm classes from raw signal data.
 enabling_conditions:
-- Large-scale dataset of 91,232 single-lead ECG records from 53,877 patients (orders of magnitude larger
-  than prior datasets)
-- Residual (shortcut) connections enabling optimization of a 34-layer deep network without degradation
-- End-to-end architecture accepting raw signal with no hand-crafted feature engineering or class-specific
-  heuristics
-- Gold-standard consensus annotation by board-certified cardiologists for rigorous evaluation
-- Adam optimizer with development-set early stopping for stable training of the deep architecture
+- Large-scale dataset of 91,232 single-lead ECG records from 53,877 patients (orders
+  of magnitude larger than prior datasets)
+- Residual (shortcut) connections enabling optimization of a 34-layer deep network
+  without degradation
+- End-to-end architecture accepting raw signal with no hand-crafted feature engineering
+  or class-specific heuristics
+- Gold-standard consensus annotation by board-certified cardiologists for rigorous
+  evaluation
+- Adam optimizer with development-set early stopping for stable training of the deep
+  architecture
 problem_structure:
-  objects: Raw single-lead ambulatory ECG time-series sampled at 200 Hz (modified Lead II), segmented
-    into 256-sample windows (~1.28 seconds each), with each window labeled across 12 clinically important
-    rhythm classes.
-  unknown: A mapping from raw ECG waveform segments to a probability distribution over 12 arrhythmia classes
-    (including normal, atrial fibrillation/flutter, atrial tachycardia, bradycardia, AV block, PVC, SVT,
-    VT, and others) that matches or exceeds board-certified cardiologist consensus.
-  constraints: Input is strictly single-lead (not 12-lead), sampled at 200 Hz, with no auxiliary patient
-    metadata or hand-engineered features permitted. Training labels come from certified ECG technicians
-    while test labels come from cardiologist consensus committees, introducing a systematic label-source
-    shift. Inter-annotator agreement among cardiologists is only 72.8%, bounding achievable accuracy.
-  objective: Maximize set-level F1 score (harmonic mean of precision and sensitivity) averaged across
-    all 12 rhythm classes, subject to achieving sequence-level AUC comparable to or exceeding the consensus
-    cardiologist committee.
-  regime: Large-sample regime with ~91K training records from ~54K patients, far exceeding the ~1K-record
-    MIT-BIH standard; evaluation on 328 held-out records from 328 unique patients with disjoint patient
-    sets across train/dev/test splits.
-  invariants: Each 256-sample window is classified independently at inference; the 12-class label space
-    is fixed and clinically defined; the residual block structure preserves signal dimensionality through
-    shortcut connections; the harmonic-mean F1 metric is symmetric in precision and sensitivity.
+  objects: Raw single-lead ambulatory ECG time-series sampled at 200 Hz (modified
+    Lead II), segmented into 256-sample windows (~1.28 seconds each), with each window
+    labeled across 12 clinically important rhythm classes.
+  unknown: A mapping from raw ECG waveform segments to a probability distribution
+    over 12 arrhythmia classes (including normal, atrial fibrillation/flutter, atrial
+    tachycardia, bradycardia, AV block, PVC, SVT, VT, and others) that matches or
+    exceeds board-certified cardiologist consensus.
+  constraints: Input is strictly single-lead (not 12-lead), sampled at 200 Hz, with
+    no auxiliary patient metadata or hand-engineered features permitted. Training
+    labels come from certified ECG technicians while test labels come from cardiologist
+    consensus committees, introducing a systematic label-source shift. Inter-annotator
+    agreement among cardiologists is only 72.8%, bounding achievable accuracy.
+  objective: Maximize set-level F1 score (harmonic mean of precision and sensitivity)
+    averaged across all 12 rhythm classes, subject to achieving sequence-level AUC
+    comparable to or exceeding the consensus cardiologist committee.
+  regime: Large-sample regime with ~91K training records from ~54K patients, far exceeding
+    the ~1K-record MIT-BIH standard; evaluation on 328 held-out records from 328 unique
+    patients with disjoint patient sets across train/dev/test splits.
+  invariants: Each 256-sample window is classified independently at inference; the
+    12-class label space is fixed and clinically defined; the residual block structure
+    preserves signal dimensionality through shortcut connections; the harmonic-mean
+    F1 metric is symmetric in precision and sensitivity.
 failed_attempts:
-- approach: Multi-step pipeline with hand-engineered feature extraction, feature selection, and separate
-    classification stages
+- approach: Multi-step pipeline with hand-engineered feature extraction, feature selection,
+    and separate classification stages
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The standard pipeline relied on hand-crafted heuristics at each step for specific rhythms,
-    which could not learn comprehensive shared features across a broad range of rhythm classes from raw
-    signal data, limiting generalization to narrow diagnostic tasks.
+  why_it_failed: The standard pipeline relied on hand-crafted heuristics at each step
+    for specific rhythms, which could not learn comprehensive shared features across
+    a broad range of rhythm classes from raw signal data, limiting generalization
+    to narrow diagnostic tasks.
   span: s:012
-- approach: Shallow artificial neural networks applied to ECG interpretation (early attempts ~20 years
-    prior)
+- approach: Shallow artificial neural networks applied to ECG interpretation (early
+    attempts ~20 years prior)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Early neural network approaches were constrained by algorithmic and computational limitations
-    to only several layers, insufficient to capture the complex morphological and temporal patterns across
-    12 diverse rhythm classes from raw ECG signals.
+  why_it_failed: Early neural network approaches were constrained by algorithmic and
+    computational limitations to only several layers, insufficient to capture the
+    complex morphological and temporal patterns across 12 diverse rhythm classes from
+    raw ECG signals.
   span: s:013
-- approach: Deeper DNNs used only for individual pipeline steps (feature extraction or classification)
-    rather than end-to-end
+- approach: Deeper DNNs used only for individual pipeline steps (feature extraction
+    or classification) rather than end-to-end
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: More recent studies employed deeper networks but used DNNs only for certain pipeline
-    steps such as feature extraction or classification, not end-to-end, preventing the network from jointly
-    optimizing feature learning and classification across all rhythm classes.
+  why_it_failed: More recent studies employed deeper networks but used DNNs only for
+    certain pipeline steps such as feature extraction or classification, not end-to-end,
+    preventing the network from jointly optimizing feature learning and classification
+    across all rhythm classes.
   span: s:013
 - approach: Training on small datasets like MIT-BIH Physionet database
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Most prior efforts used the small MIT-BIH Physionet database with limited patients and
-    rhythm episodes, which lacked the sample size needed to train a deep architecture capable of comprehensive
-    multi-class arrhythmia detection at clinical scale.
+  why_it_failed: Most prior efforts used the small MIT-BIH Physionet database with
+    limited patients and rhythm episodes, which lacked the sample size needed to train
+    a deep architecture capable of comprehensive multi-class arrhythmia detection
+    at clinical scale.
   span: s:005
 operator_interface:
   requires:
   - Raw sequential signal data at fixed sampling rate with no hand-engineered features
-  - Large-scale labeled training dataset (orders of magnitude larger than prior task-specific datasets)
+  - Large-scale labeled training dataset (orders of magnitude larger than prior task-specific
+    datasets)
   - Multi-class diagnostic label space with consensus-annotated ground truth
   produces:
-  - Per-timestep multi-class diagnostic probability vector over K classes from raw signal input
-  - Cardiologist-level or above classification performance (AUC, sensitivity, F1) across all classes simultaneously
+  - Per-timestep multi-class diagnostic probability vector over K classes from raw
+    signal input
+  - Cardiologist-level or above classification performance (AUC, sensitivity, F1)
+    across all classes simultaneously
   conflicts_with:
-  - Tasks requiring only a small number of training examples per class (insufficient data for end-to-end
-    learning)
-  - Domains where hand-crafted features encode known physics or invariants that a learned representation
-    cannot recover from limited data
+  - Tasks requiring only a small number of training examples per class (insufficient
+    data for end-to-end learning)
+  - Domains where hand-crafted features encode known physics or invariants that a
+    learned representation cannot recover from limited data
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'A deep residual convolutional network amortizes the entire pipeline of signal preprocessing,
-    feature extraction, feature selection, and classification into a single end-to-end learned mapping
-    from raw sequential input to multi-class posterior probabilities, eliminating hand-engineered intermediate
-    representations.
+  abstract_form: 'A deep residual convolutional network amortizes the entire pipeline
+    of signal preprocessing, feature extraction, feature selection, and classification
+    into a single end-to-end learned mapping from raw sequential input to multi-class
+    posterior probabilities, eliminating hand-engineered intermediate representations.
 
     '
-  before_state: 'A multi-step diagnostic pipeline where each stage (preprocessing, feature extraction,
-    feature selection, classification) is hand-engineered with domain-specific heuristics, constraining
-    the system to narrow task-specific solutions that cannot generalize across a broad label space.
+  before_state: 'A multi-step diagnostic pipeline where each stage (preprocessing,
+    feature extraction, feature selection, classification) is hand-engineered with
+    domain-specific heuristics, constraining the system to narrow task-specific solutions
+    that cannot generalize across a broad label space.
 
     '
-  obstacle: 'Shallow or pipeline-fragmented architectures cannot learn comprehensive shared features across
-    a broad set of output classes from raw input, and prior datasets are too small to train deep end-to-end
-    models, creating a compounding data-architecture bottleneck.
+  obstacle: 'Shallow or pipeline-fragmented architectures cannot learn comprehensive
+    shared features across a broad set of output classes from raw input, and prior
+    datasets are too small to train deep end-to-end models, creating a compounding
+    data-architecture bottleneck.
 
     '
-  transformation: 'Replace the fragmented multi-step pipeline with a single deep residual convolutional
-    network (16 residual blocks, 2 conv layers each, pre-activation BN + ReLU, shortcut connections) that
-    maps raw sequential samples directly to a K-class probability vector at every fixed-length output
-    window, trained end-to-end via stochastic gradient descent with Adam and development-set early stopping.
+  transformation: 'Replace the fragmented multi-step pipeline with a single deep residual
+    convolutional network (16 residual blocks, 2 conv layers each, pre-activation
+    BN + ReLU, shortcut connections) that maps raw sequential samples directly to
+    a K-class probability vector at every fixed-length output window, trained end-to-end
+    via stochastic gradient descent with Adam and development-set early stopping.
 
     '
-  invariant_exploited: 'Residual (identity) shortcut connections enable optimization of very deep networks
-    by allowing gradient flow through identity paths, making it feasible to train 34-layer architectures
-    that learn hierarchical feature representations without vanishing gradients.
+  invariant_exploited: 'Residual (identity) shortcut connections enable optimization
+    of very deep networks by allowing gradient flow through identity paths, making
+    it feasible to train 34-layer architectures that learn hierarchical feature representations
+    without vanishing gradients.
 
     '
-  cost_paid: 'Requires orders-of-magnitude more labeled training data than hand-engineered pipelines;
-    sacrifices interpretability of intermediate features; limited to the signal modality and sampling
-    rate seen during training; generalization to new label spaces requires retraining without architectural
-    changes.
+  cost_paid: 'Requires orders-of-magnitude more labeled training data than hand-engineered
+    pipelines; sacrifices interpretability of intermediate features; limited to the
+    signal modality and sampling rate seen during training; generalization to new
+    label spaces requires retraining without architectural changes.
 
     '
   preconditions:
-  - Raw sequential signal available at fixed sampling rate with sufficient temporal resolution
+  - Raw sequential signal available at fixed sampling rate with sufficient temporal
+    resolution
   - Large-scale labeled dataset with disjoint patient/subject splits for train/dev/test
-  - Multi-class label space broad enough to justify amortized end-to-end learning over pipeline decomposition
+  - Multi-class label space broad enough to justify amortized end-to-end learning
+    over pipeline decomposition
   - Consensus-annotated ground truth for evaluation (inter-annotator agreement quantified)
   failure_modes:
-  - Performance degrades on signal modalities or sampling rates outside the training distribution
-  - Rare or clinically ambiguous classes where inter-expert agreement is low yield irreducible error indistinguishable
-    from model error
-  - Systematic label-quality mismatch between training annotations (technician-level) and evaluation annotations
-    (expert-level) can depress measured performance
-  - Single-lead or single-modality input limits discriminability for classes requiring multi-lead or multi-modal
-    information
+  - Performance degrades on signal modalities or sampling rates outside the training
+    distribution
+  - Rare or clinically ambiguous classes where inter-expert agreement is low yield
+    irreducible error indistinguishable from model error
+  - Systematic label-quality mismatch between training annotations (technician-level)
+    and evaluation annotations (expert-level) can depress measured performance
+  - Single-lead or single-modality input limits discriminability for classes requiring
+    multi-lead or multi-modal information
 sources:
 - id: PMC-6784839
-  title: Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms using
-    a deep neural network
+  title: Cardiologist-level arrhythmia detection and classification in ambulatory
+    electrocardiograms using a deep neural network
   url: https://doi.org/10.1038/s41591-018-0268-3
 solves:
 - P-cardiologist-level-arrhythmia-detection-and-classificati
@@ -190,6 +213,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

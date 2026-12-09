@@ -12,164 +12,191 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 98434e33e22432a9de14bd7fae84a834dbadb4ba23a1d93413510374e1a4f25a
-one_sentence_insight: Advanced Virgo achieves tenfold strain sensitivity improvement by systematically
-  attacking every noise source within fixed 3 km vacuum infrastructure.
-the_trick: A CO₂-laser-based Thermal Compensation System projects tailored heating patterns onto dedicated
-  compensation plates and ring heaters, correcting thermally induced wavefront aberrations in marginally
-  stable recycling cavities. This reduces sideband coupling losses by at least a factor of 10³ (to ~2
-  nm RMS), enabling stable cavity control at 700 kW circulating power. Combined with 42 kg test masses,
-  ultra-low-loss optics below 75 ppm round-trip loss, and revised monolithic suspensions, every subsystem
+one_sentence_insight: Advanced Virgo achieves tenfold strain sensitivity improvement
+  by systematically attacking every noise source within fixed 3 km vacuum infrastructure.
+the_trick: A CO₂-laser-based Thermal Compensation System projects tailored heating
+  patterns onto dedicated compensation plates and ring heaters, correcting thermally
+  induced wavefront aberrations in marginally stable recycling cavities. This reduces
+  sideband coupling losses by at least a factor of 10³ (to ~2 nm RMS), enabling stable
+  cavity control at 700 kW circulating power. Combined with 42 kg test masses, ultra-low-loss
+  optics below 75 ppm round-trip loss, and revised monolithic suspensions, every subsystem
   noise source is pushed below 0.1× the design sensitivity curve.
-counterfactual: Without the Thermal Compensation System, uncompensated thermal lensing at second-generation
-  power levels would cause approximately 50% sideband coupling losses (RMS ~125 nm), making stable recycling-cavity
-  control impossible and preventing the detector from reaching design sensitivity.
+counterfactual: Without the Thermal Compensation System, uncompensated thermal lensing
+  at second-generation power levels would cause approximately 50% sideband coupling
+  losses (RMS ~125 nm), making stable recycling-cavity control impossible and preventing
+  the detector from reaching design sensitivity.
 enabling_conditions:
 - Existing 3 km vacuum enclosure and infrastructure reused without excavation
 - Ultra-low-absorption fused silica optics polished to better than 0.5 nm RMS flatness
 - 42 kg test masses doubling initial Virgo mass to suppress radiation-pressure noise
-- CO₂ laser scanning systems available for precise thermal actuation on compensation plates
-- Hartmann wavefront sensors providing shot-to-shot reproducibility of λ/1450 at 820 nm
+- CO₂ laser scanning systems available for precise thermal actuation on compensation
+  plates
+- Hartmann wavefront sensors providing shot-to-shot reproducibility of λ/1450 at 820
+  nm
 - Revised monolithic suspension upper-clamp design eliminating violin-mode dissipation
 problem_structure:
-  objects: 3 km Fabry-Pérot Michelson interferometer with dual-recycled topology, 42 kg fused-silica test
-    masses, ~12 m marginally stable recycling cavities, monolithic fiber suspensions, thermal compensation
-    plates, and ring heaters.
-  unknown: Achievable strain sensitivity curve (1/√Hz vs frequency) across 10 Hz–10 kHz band, and the
-    set of subsystem parameters (optical losses, thermal aberrations, suspension Q factors, coating noise)
-    that collectively minimize it.
-  constraints: Fixed 3 km arm length and 12 m recycling cavity lengths; round-trip cavity losses below
-    75 ppm; all technical noise strains below 0.1× design curve; vertical suspension bouncing frequency
-    below 10 Hz; coating flatness better than 0.5 nm RMS; total residual optical path length RMS below
-    0.35 nm for spatial frequencies under 40 m⁻¹.
-  objective: Minimize strain noise spectral density across the detection band to maximize inspiral range
-    (~140 Mpc for BNS, ~1 Gpc for 30 M⊙ BBH) and detection rate.
-  regime: High-circulating-power regime (700 kW) with marginally stable recycling cavities where thermal
-    lensing and mode degeneracy dominate; sensitivity limited by coating Brownian noise, substrate thermal
-    noise, and quantum shot noise in the 100–300 Hz band.
-  invariants: Arm cavity length fixed at 3 km; test-mass substrate material (fused silica) and beam splitter
-    material (Suprasil 3001) unchanged; vacuum enclosure geometry preserved; gravitational-wave strain
-    signal imprinted on differential arm length is the conserved target observable.
+  objects: 3 km Fabry-Pérot Michelson interferometer with dual-recycled topology,
+    42 kg fused-silica test masses, ~12 m marginally stable recycling cavities, monolithic
+    fiber suspensions, thermal compensation plates, and ring heaters.
+  unknown: Achievable strain sensitivity curve (1/√Hz vs frequency) across 10 Hz–10
+    kHz band, and the set of subsystem parameters (optical losses, thermal aberrations,
+    suspension Q factors, coating noise) that collectively minimize it.
+  constraints: Fixed 3 km arm length and 12 m recycling cavity lengths; round-trip
+    cavity losses below 75 ppm; all technical noise strains below 0.1× design curve;
+    vertical suspension bouncing frequency below 10 Hz; coating flatness better than
+    0.5 nm RMS; total residual optical path length RMS below 0.35 nm for spatial frequencies
+    under 40 m⁻¹.
+  objective: Minimize strain noise spectral density across the detection band to maximize
+    inspiral range (~140 Mpc for BNS, ~1 Gpc for 30 M⊙ BBH) and detection rate.
+  regime: High-circulating-power regime (700 kW) with marginally stable recycling
+    cavities where thermal lensing and mode degeneracy dominate; sensitivity limited
+    by coating Brownian noise, substrate thermal noise, and quantum shot noise in
+    the 100–300 Hz band.
+  invariants: Arm cavity length fixed at 3 km; test-mass substrate material (fused
+    silica) and beam splitter material (Suprasil 3001) unchanged; vacuum enclosure
+    geometry preserved; gravitational-wave strain signal imprinted on differential
+    arm length is the conserved target observable.
 failed_attempts:
-- approach: Uncompensated thermal lensing in recycling-cavity optics at second-generation power levels
+- approach: Uncompensated thermal lensing in recycling-cavity optics at second-generation
+    power levels
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: At power levels rising from 20 kW to 700 kW, thermal lensing in optics crossed by the
-    probe beam produces uncompensated aberrations causing approximately 50% sideband coupling losses (RMS
-    ~125 nm), which destabilizes recycling-cavity control and prevents reaching design sensitivity.
+  why_it_failed: At power levels rising from 20 kW to 700 kW, thermal lensing in optics
+    crossed by the probe beam produces uncompensated aberrations causing approximately
+    50% sideband coupling losses (RMS ~125 nm), which destabilizes recycling-cavity
+    control and prevents reaching design sensitivity.
   span: s:016
 - approach: Compact 12 m recycling cavities without aberration management
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The short 12 m recycling cavity lengths, forced by existing vacuum infrastructure, create
-    a large increase in round-trip Gouy phase from 2 cm to 5 cm beam sizes, which increases mode degeneracy
-    and makes the cavities extremely sensitive to optical aberrations and thermal effects.
+  why_it_failed: The short 12 m recycling cavity lengths, forced by existing vacuum
+    infrastructure, create a large increase in round-trip Gouy phase from 2 cm to
+    5 cm beam sizes, which increases mode degeneracy and makes the cavities extremely
+    sensitive to optical aberrations and thermal effects.
   span: s:013
 - approach: Initial Virgo monolithic suspension with original upper-clamp fiber design
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The initial Virgo monolithic suspension suffered from violin-mode Q factors about a factor
-    of 10 lower than expected, traced to extra dissipation in the upper clamp design of the 0.3 mm diameter
-    glass fibers, degrading suspension thermal noise performance.
+  why_it_failed: The initial Virgo monolithic suspension suffered from violin-mode
+    Q factors about a factor of 10 lower than expected, traced to extra dissipation
+    in the upper clamp design of the 0.3 mm diameter glass fibers, degrading suspension
+    thermal noise performance.
   span: s:023
 - approach: Standard coating and substrate materials without ultra-low-loss optimization
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Coating thermal noise and substrate Brownian noise set fundamental sensitivity floors
-    that demanded ultra-low-absorption fused silica and state-of-the-art polishing reaching flatness better
-    than 0.5 nm RMS, exceeding what standard optical fabrication could deliver.
+  why_it_failed: Coating thermal noise and substrate Brownian noise set fundamental
+    sensitivity floors that demanded ultra-low-absorption fused silica and state-of-the-art
+    polishing reaching flatness better than 0.5 nm RMS, exceeding what standard optical
+    fabrication could deliver.
   span: s:015
 operator_interface:
   requires:
-  - A compact-geometry resonant cavity whose round-trip Gouy phase shift creates high mode degeneracy,
-    amplifying sensitivity to wavefront aberrations
-  - A high-power circulating field that induces thermally-driven refractive-index distortions in optical
-    elements
-  - A mechanical suspension system whose resonant modes fall within or near the measurement bandwidth
+  - A compact-geometry resonant cavity whose round-trip Gouy phase shift creates high
+    mode degeneracy, amplifying sensitivity to wavefront aberrations
+  - A high-power circulating field that induces thermally-driven refractive-index
+    distortions in optical elements
+  - A mechanical suspension system whose resonant modes fall within or near the measurement
+    bandwidth
   produces:
-  - A differential strain measurement channel with sub-design-noise technical-noise floor across a target
-    frequency band
-  - A stable multi-pass optical topology with corrected wavefronts achieving reproducible mode-matching
-    to within λ/1450
-  - A mechanically isolated test-mass platform with suppressed pendulum and violin-mode thermal noise
-    below the measurement band edge
+  - A differential strain measurement channel with sub-design-noise technical-noise
+    floor across a target frequency band
+  - A stable multi-pass optical topology with corrected wavefronts achieving reproducible
+    mode-matching to within λ/1450
+  - A mechanically isolated test-mass platform with suppressed pendulum and violin-mode
+    thermal noise below the measurement band edge
   conflicts_with:
-  - When cavity round-trip loss exceeds ~1% of the recycling-mirror transmission, power-recycling gain
-    collapses and the differential sensing contrast is lost
-  - When suspension resonance frequencies are pushed above the measurement band edge, vertical-to-horizontal
-    coupling leakage (at ~10⁻³ with no dilution) injects noise directly into the signal band
+  - When cavity round-trip loss exceeds ~1% of the recycling-mirror transmission,
+    power-recycling gain collapses and the differential sensing contrast is lost
+  - When suspension resonance frequencies are pushed above the measurement band edge,
+    vertical-to-horizontal coupling leakage (at ~10⁻³ with no dilution) injects noise
+    directly into the signal band
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'A differential interferometric topology with resonant cavities achieves order-of-magnitude
-    sensitivity improvement by simultaneously suppressing every technical noise source through heavier
-    inertial elements, ultra-low-loss reflective surfaces, monolithic low-dissipation suspensions, and
-    active wavefront-compensation feedback, all within a fixed geometric envelope.
+  abstract_form: 'A differential interferometric topology with resonant cavities achieves
+    order-of-magnitude sensitivity improvement by simultaneously suppressing every
+    technical noise source through heavier inertial elements, ultra-low-loss reflective
+    surfaces, monolithic low-dissipation suspensions, and active wavefront-compensation
+    feedback, all within a fixed geometric envelope.
 
     '
-  before_state: 'A differential sensing system operating at baseline sensitivity within a fixed spatial
-    footprint, where multiple correlated noise sources (thermal lensing, mechanical resonance leakage,
-    surface Brownian motion, radiation-pressure fluctuations) each contribute strain noise comparable
-    to or exceeding the target sensitivity floor.
+  before_state: 'A differential sensing system operating at baseline sensitivity within
+    a fixed spatial footprint, where multiple correlated noise sources (thermal lensing,
+    mechanical resonance leakage, surface Brownian motion, radiation-pressure fluctuations)
+    each contribute strain noise comparable to or exceeding the target sensitivity
+    floor.
 
     '
-  obstacle: 'The compact cavity geometry (constrained by fixed infrastructure) increases round-trip Gouy
-    phase, amplifying mode degeneracy and making the system extremely sensitive to thermally induced wavefront
-    aberrations that cause ~50% sideband coupling losses at elevated power levels; simultaneously, mechanical
-    suspension dissipation produces resonance Q-factors an order of magnitude below design expectations,
+  obstacle: 'The compact cavity geometry (constrained by fixed infrastructure) increases
+    round-trip Gouy phase, amplifying mode degeneracy and making the system extremely
+    sensitive to thermally induced wavefront aberrations that cause ~50% sideband
+    coupling losses at elevated power levels; simultaneously, mechanical suspension
+    dissipation produces resonance Q-factors an order of magnitude below design expectations,
     leaking noise into the measurement band.
 
     '
-  transformation: '(1) Scale inertial mass of test elements by ~2× to suppress radiation-pressure back-action
-    proportionally. (2) Reduce surface roughness and absorption of all reflective elements to push round-trip
-    loss below 75 ppm, ensuring cavity finesse remains high enough for power-recycling gain to exceed
-    190×. (3) Apply a closed-loop thermal compensation system using spatially patterned heating (CO₂ laser
-    scanning + ring resistive heaters) to pre-correct thermally induced wavefront distortions, reducing
-    residual optical path error RMS from ~125 nm to ~0.35 nm for spatial frequencies below 40 m⁻¹. (4)
-    Redesign monolithic suspension clamping geometry to eliminate parasitic dissipation channels, raising
-    violin-mode Q by ~10× while keeping the pendulum resonance below the measurement band edge. (5) Employ
-    asymmetric cavity radii of curvature to trade beam-size clipping losses against coating thermal noise
-    across the two end mirrors.
+  transformation: '(1) Scale inertial mass of test elements by ~2× to suppress radiation-pressure
+    back-action proportionally. (2) Reduce surface roughness and absorption of all
+    reflective elements to push round-trip loss below 75 ppm, ensuring cavity finesse
+    remains high enough for power-recycling gain to exceed 190×. (3) Apply a closed-loop
+    thermal compensation system using spatially patterned heating (CO₂ laser scanning
+    + ring resistive heaters) to pre-correct thermally induced wavefront distortions,
+    reducing residual optical path error RMS from ~125 nm to ~0.35 nm for spatial
+    frequencies below 40 m⁻¹. (4) Redesign monolithic suspension clamping geometry
+    to eliminate parasitic dissipation channels, raising violin-mode Q by ~10× while
+    keeping the pendulum resonance below the measurement band edge. (5) Employ asymmetric
+    cavity radii of curvature to trade beam-size clipping losses against coating thermal
+    noise across the two end mirrors.
 
     '
-  invariant_exploited: 'The differential (common-mode-rejecting) nature of the Michelson topology: any
-    noise source that couples symmetrically to both arms is rejected, while the gravitational-wave signal
-    (differential arm-length change) is preserved and amplified by the cavity finesse. The power-recycling
-    gain formula G = (1+r)/(1−r) is exploited under the constraint that round-trip loss ≪ (1−r²), ensuring
-    that ultra-low-loss optics are a necessary precondition for the recycling topology to function.
+  invariant_exploited: 'The differential (common-mode-rejecting) nature of the Michelson
+    topology: any noise source that couples symmetrically to both arms is rejected,
+    while the gravitational-wave signal (differential arm-length change) is preserved
+    and amplified by the cavity finesse. The power-recycling gain formula G = (1+r)/(1−r)
+    is exploited under the constraint that round-trip loss ≪ (1−r²), ensuring that
+    ultra-low-loss optics are a necessary precondition for the recycling topology
+    to function.
 
     '
-  cost_paid: '(1) Doubling test-mass mass increases seismic isolation requirements and suspension design
-    complexity. (2) The thermal compensation system adds a dedicated CO₂ laser scanning subsystem, dedicated
-    compensation plates, and real-time Hartmann wavefront sensing with feedback actuation — significant
-    added hardware and control complexity. (3) Ultra-low-loss coating requirements (total round-trip loss
-    < 75 ppm) demand state-of-the-art polishing (surface flatness < 0.5 nm RMS) and specialized fused-silica
-    substrates, increasing fabrication cost and yield risk. (4) The marginally stable recycling cavity
-    geometry, while enabling compactness, sacrifices alignment tolerance and makes the system inherently
-    more sensitive to residual aberrations, requiring continuous active correction rather than passive
-    stability.
+  cost_paid: '(1) Doubling test-mass mass increases seismic isolation requirements
+    and suspension design complexity. (2) The thermal compensation system adds a dedicated
+    CO₂ laser scanning subsystem, dedicated compensation plates, and real-time Hartmann
+    wavefront sensing with feedback actuation — significant added hardware and control
+    complexity. (3) Ultra-low-loss coating requirements (total round-trip loss < 75
+    ppm) demand state-of-the-art polishing (surface flatness < 0.5 nm RMS) and specialized
+    fused-silica substrates, increasing fabrication cost and yield risk. (4) The marginally
+    stable recycling cavity geometry, while enabling compactness, sacrifices alignment
+    tolerance and makes the system inherently more sensitive to residual aberrations,
+    requiring continuous active correction rather than passive stability.
 
     '
   preconditions:
-  - A fixed-length differential interferometer baseline (≥ km scale) with vacuum enclosure already in
-    place
+  - A fixed-length differential interferometer baseline (≥ km scale) with vacuum enclosure
+    already in place
   - High-power laser source available for injection into a power-recycled cavity topology
-  - Test masses heavy enough that radiation-pressure noise is subdominant at target sensitivity (mass
-    × frequency² scaling)
-  - Optical coatings with absorption and scatter losses below ~75 ppm round-trip per cavity
-  - Suspension pendulum resonance frequency below the lower edge of the measurement band (e.g., < 10 Hz)
-  - Thermal lensing in intracavity optics is measurable and correctable via spatially resolved heating
-    actuators
+  - Test masses heavy enough that radiation-pressure noise is subdominant at target
+    sensitivity (mass × frequency² scaling)
+  - Optical coatings with absorption and scatter losses below ~75 ppm round-trip per
+    cavity
+  - Suspension pendulum resonance frequency below the lower edge of the measurement
+    band (e.g., < 10 Hz)
+  - Thermal lensing in intracavity optics is measurable and correctable via spatially
+    resolved heating actuators
   failure_modes:
-  - If round-trip cavity loss exceeds ~1% of recycling-mirror transmission, power-recycling gain collapses
-    and the differential signal contrast is destroyed
-  - If thermal compensation cannot reduce wavefront error below the mode-matching tolerance (set by cavity
-    finesse and Gouy phase), sideband coupling losses remain high and recycling cavities cannot be locked
-    stably
-  - If suspension violin-mode Q remains low due to parasitic clamp dissipation, mechanical resonances
-    leak noise into the measurement band with no dilution factor for vertical-to-horizontal coupling (~10⁻³)
-  - If the beam splitter material exhibits optical striations or birefringence, scattered and polarization-coupled
-    light introduces a noise floor that cannot be removed by differential rejection
-  - The marginally stable recycling cavity geometry has no passive alignment stability; loss of active
-    thermal or alignment control causes rapid degradation of mode-matching and signal contrast
+  - If round-trip cavity loss exceeds ~1% of recycling-mirror transmission, power-recycling
+    gain collapses and the differential signal contrast is destroyed
+  - If thermal compensation cannot reduce wavefront error below the mode-matching
+    tolerance (set by cavity finesse and Gouy phase), sideband coupling losses remain
+    high and recycling cavities cannot be locked stably
+  - If suspension violin-mode Q remains low due to parasitic clamp dissipation, mechanical
+    resonances leak noise into the measurement band with no dilution factor for vertical-to-horizontal
+    coupling (~10⁻³)
+  - If the beam splitter material exhibits optical striations or birefringence, scattered
+    and polarization-coupled light introduces a noise floor that cannot be removed
+    by differential rejection
+  - The marginally stable recycling cavity geometry has no passive alignment stability;
+    loss of active thermal or alignment control causes rapid degradation of mode-matching
+    and signal contrast
 sources:
 - id: W1994870116
   title: 'Advanced Virgo: a second-generation interferometric gravitational wave detector'
@@ -214,6 +241,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

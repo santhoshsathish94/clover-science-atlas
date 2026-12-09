@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2303.09379
 kind: solved_problem
-title: Remote gate control of topological transitions in moiré superlattices via cavity vacuum fields
+title: Remote gate control of topological transitions in moiré superlattices via cavity
+  vacuum fields
 year: 2023
 streams:
 - materials
@@ -12,155 +13,176 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d64eacaa97a9062da536ff5ec7fdaedb0f979bb4a846c613e45364dd7443679b
-one_sentence_insight: Two moiré superlattices sharing a THz cavity can exchange virtual photons, letting
-  one's gate voltage remotely drive a topological band inversion in the other without electronic contact.
-the_trick: A Schrieffer-Wolff transformation eliminates the direct linear light-matter coupling to first
-  order, leaving a second-order cavity-mediated interaction that pairs quasiparticle transitions in moiré
-  1 with those in moiré 2 via virtual photon exchange. Mean-field decoupling of this bilinear interaction
-  converts it into an effective mass term on each moiré that is tunable by the other's interlayer bias,
-  so sweeping the bias on moiré 2 closes and reopens the gap of moiré 1 at a critical value, flipping
-  its Chern number.
-counterfactual: Without the cavity, each moiré superlattice is electronically isolated and its topology
-  is fixed solely by its own interlayer bias; embedding a single moiré in the cavity alone produces negligible
-  change to its electronic structure. The nonlocal cavity-mediated channel is therefore essential—removing
-  it eliminates any mechanism for remote topological control.
+one_sentence_insight: Two moiré superlattices sharing a THz cavity can exchange virtual
+  photons, letting one's gate voltage remotely drive a topological band inversion
+  in the other without electronic contact.
+the_trick: A Schrieffer-Wolff transformation eliminates the direct linear light-matter
+  coupling to first order, leaving a second-order cavity-mediated interaction that
+  pairs quasiparticle transitions in moiré 1 with those in moiré 2 via virtual photon
+  exchange. Mean-field decoupling of this bilinear interaction converts it into an
+  effective mass term on each moiré that is tunable by the other's interlayer bias,
+  so sweeping the bias on moiré 2 closes and reopens the gap of moiré 1 at a critical
+  value, flipping its Chern number.
+counterfactual: Without the cavity, each moiré superlattice is electronically isolated
+  and its topology is fixed solely by its own interlayer bias; embedding a single
+  moiré in the cavity alone produces negligible change to its electronic structure.
+  The nonlocal cavity-mediated channel is therefore essential—removing it eliminates
+  any mechanism for remote topological control.
 enabling_conditions:
-- Two mesoscopic moiré superlattices embedded in a common split-ring THz resonator with deep subwavelength
-  mode confinement
-- Broken out-of-plane mirror symmetry in twisted TMD bilayers, providing nonzero diagonal matrix elements
-  that seed the cavity field expectation
-- Strong dielectric screening of Coulomb interactions so that direct electrostatic effects do not compete
-  with or obscure the cavity-mediated coupling
-- Weak light-matter coupling regime (chi ≈ 0.17 meV) where the Schrieffer-Wolff second-order expansion
-  is valid and the linear coupling can be perturbatively eliminated
+- Two mesoscopic moiré superlattices embedded in a common split-ring THz resonator
+  with deep subwavelength mode confinement
+- Broken out-of-plane mirror symmetry in twisted TMD bilayers, providing nonzero diagonal
+  matrix elements that seed the cavity field expectation
+- Strong dielectric screening of Coulomb interactions so that direct electrostatic
+  effects do not compete with or obscure the cavity-mediated coupling
+- Weak light-matter coupling regime (chi ≈ 0.17 meV) where the Schrieffer-Wolff second-order
+  expansion is valid and the linear coupling can be perturbatively eliminated
 problem_structure:
-  objects: Two mesoscopic Haldane-type tight-binding moiré superlattices (21×21 and 10×10 sites) coupled
-    to a shared split-ring THz cavity photon mode via Peierls substitution; density and transition operators
-    on each moiré lattice.
-  unknown: The effective single-particle Hamiltonian for moiré 1 as a function of moiré 2's interlayer
-    bias V₂, specifically the self-consistent gap parameter Δ₁ₖ and the resulting Chern number as V₂ is
-    swept.
-  constraints: The linear light-matter coupling must be eliminable via a unitary (Schrieffer-Wolff) transformation,
-    requiring weak coupling; out-of-plane mirror symmetry must be broken for diagonal matrix elements
-    to be nonzero; Coulomb interactions must be strongly screened by a dielectric substrate.
-  objective: Demonstrate that tuning V₂ on moiré 2 drives a topological phase transition (Chern number
-    0 → 1) in moiré 1 through cavity-mediated virtual photon exchange, establishing remote gate control
-    of topology.
-  regime: Mesoscopic (finite-size moiré lattices well below thermodynamic limit), deep subwavelength cavity
-    confinement, weak light-matter coupling, single-valley approximation, mean-field treatment of inter-moiré
-    interaction.
-  invariants: Total fermion number on each moiré sublattice; the cavity photon energy ħω = 8.1 meV; the
-    coupling strength χ = 0.17 meV; the Haldane next-nearest-neighbor phase (2π/3); Chern number quantization
-    of each moiré's bands.
+  objects: Two mesoscopic Haldane-type tight-binding moiré superlattices (21×21 and
+    10×10 sites) coupled to a shared split-ring THz cavity photon mode via Peierls
+    substitution; density and transition operators on each moiré lattice.
+  unknown: The effective single-particle Hamiltonian for moiré 1 as a function of
+    moiré 2's interlayer bias V₂, specifically the self-consistent gap parameter Δ₁ₖ
+    and the resulting Chern number as V₂ is swept.
+  constraints: The linear light-matter coupling must be eliminable via a unitary (Schrieffer-Wolff)
+    transformation, requiring weak coupling; out-of-plane mirror symmetry must be
+    broken for diagonal matrix elements to be nonzero; Coulomb interactions must be
+    strongly screened by a dielectric substrate.
+  objective: Demonstrate that tuning V₂ on moiré 2 drives a topological phase transition
+    (Chern number 0 → 1) in moiré 1 through cavity-mediated virtual photon exchange,
+    establishing remote gate control of topology.
+  regime: Mesoscopic (finite-size moiré lattices well below thermodynamic limit),
+    deep subwavelength cavity confinement, weak light-matter coupling, single-valley
+    approximation, mean-field treatment of inter-moiré interaction.
+  invariants: Total fermion number on each moiré sublattice; the cavity photon energy
+    ħω = 8.1 meV; the coupling strength χ = 0.17 meV; the Haldane next-nearest-neighbor
+    phase (2π/3); Chern number quantization of each moiré's bands.
 failed_attempts:
-- approach: Thermodynamic-limit cavity QED treating matter as a bulk-averaged macroscopic body
+- approach: Thermodynamic-limit cavity QED treating matter as a bulk-averaged macroscopic
+    body
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: In the thermodynamic limit the cavity mode is delocalized but the matter response is
-    bulk-averaged, leaving no spatially resolved handle for remote control of topology in a specific subsystem.
+  why_it_failed: In the thermodynamic limit the cavity mode is delocalized but the
+    matter response is bulk-averaged, leaving no spatially resolved handle for remote
+    control of topology in a specific subsystem.
   span: s:007
-- approach: Noting nonlocal virtual-photon interactions without exploiting them for mesoscopic topology
-    control
+- approach: Noting nonlocal virtual-photon interactions without exploiting them for
+    mesoscopic topology control
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The nonlocal character of virtual-photon-mediated interactions had been noted but nobody
-    identified a mesoscopic matter platform with tunable band topology that could serve as the observable
-    channel for remote control.
+  why_it_failed: The nonlocal character of virtual-photon-mediated interactions had
+    been noted but nobody identified a mesoscopic matter platform with tunable band
+    topology that could serve as the observable channel for remote control.
   span: s:006
 - approach: Single-moiré cavity embedding without a second moiré subsystem
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Embedding a single moiré superlattice in the cavity produces negligible change to its
-    electronic structure because there is no second subsystem whose bias can seed a nonzero cavity field
-    expectation, so the nonlocal channel cannot activate.
+  why_it_failed: Embedding a single moiré superlattice in the cavity produces negligible
+    change to its electronic structure because there is no second subsystem whose
+    bias can seed a nonzero cavity field expectation, so the nonlocal channel cannot
+    activate.
   span: s:020
 operator_interface:
   requires:
-  - Two subsystems each with tunable internal parameters (e.g., bias, coupling) that can independently
-    set their transition energies
-  - A shared mediating bosonic mode (cavity photon) with mode energy and coupling strength to both subsystems
-  - A symmetry-breaking mechanism in at least one subsystem that yields nonzero diagonal matrix elements
-    for the mediating mode
-  - Weak-to-moderate light-matter coupling regime where perturbative (second-order) elimination is valid
-  - Screening or decoupling of direct inter-subsystem interactions so the mediating channel dominates
+  - Two subsystems each with tunable internal parameters (e.g., bias, coupling) that
+    can independently set their transition energies
+  - A shared mediating bosonic mode (cavity photon) with mode energy and coupling
+    strength to both subsystems
+  - A symmetry-breaking mechanism in at least one subsystem that yields nonzero diagonal
+    matrix elements for the mediating mode
+  - Weak-to-moderate light-matter coupling regime where perturbative (second-order)
+    elimination is valid
+  - Screening or decoupling of direct inter-subsystem interactions so the mediating
+    channel dominates
   produces:
-  - A tunable effective single-particle Hamiltonian for subsystem A whose parameters (mass term, gap)
-    depend on subsystem B's control parameter via the mediating mode
-  - A remote topological phase transition in subsystem A driven by subsystem B's bias, with no direct
-    electronic contact
-  - A self-consistent gap equation whose solution reveals critical control-parameter values at which topology
-    changes
+  - A tunable effective single-particle Hamiltonian for subsystem A whose parameters
+    (mass term, gap) depend on subsystem B's control parameter via the mediating mode
+  - A remote topological phase transition in subsystem A driven by subsystem B's bias,
+    with no direct electronic contact
+  - A self-consistent gap equation whose solution reveals critical control-parameter
+    values at which topology changes
   conflicts_with:
-  - If the symmetry-breaking mechanism is absent, diagonal matrix elements vanish and the mediating interaction
-    becomes zero
-  - If direct inter-subsystem interactions (e.g., unscreened Coulomb) are stronger than the mediating
-    coupling, they obscure the remote channel
-  - If the coupling strength is too large, the perturbative Schrieffer-Wolff expansion breaks down and
-    the second-order approximation is invalid
-  - If subsystem transition energies are far detuned from the mediating mode energy, the effective interaction
-    strength becomes negligibly small
+  - If the symmetry-breaking mechanism is absent, diagonal matrix elements vanish
+    and the mediating interaction becomes zero
+  - If direct inter-subsystem interactions (e.g., unscreened Coulomb) are stronger
+    than the mediating coupling, they obscure the remote channel
+  - If the coupling strength is too large, the perturbative Schrieffer-Wolff expansion
+    breaks down and the second-order approximation is invalid
+  - If subsystem transition energies are far detuned from the mediating mode energy,
+    the effective interaction strength becomes negligibly small
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'A unitary (Schrieffer-Wolff) transformation eliminates a linear coupling term between
-    two subsystems and a shared mediating mode to first order, leaving a second-order effective bilinear
-    interaction between the subsystems; subsequent mean-field decoupling of this bilinear term converts
-    it into a tunable single-particle parameter on each subsystem controlled by the other''s external
+  abstract_form: 'A unitary (Schrieffer-Wolff) transformation eliminates a linear
+    coupling term between two subsystems and a shared mediating mode to first order,
+    leaving a second-order effective bilinear interaction between the subsystems;
+    subsequent mean-field decoupling of this bilinear term converts it into a tunable
+    single-particle parameter on each subsystem controlled by the other''s external
     bias.
 
     '
-  before_state: 'Two subsystems, each with tunable internal parameters and discrete transition structure,
-    coupled linearly to a shared mediating bosonic mode but with no direct interaction between them; each
-    subsystem''s topological or spectral properties are fixed by its own local parameters alone.
+  before_state: 'Two subsystems, each with tunable internal parameters and discrete
+    transition structure, coupled linearly to a shared mediating bosonic mode but
+    with no direct interaction between them; each subsystem''s topological or spectral
+    properties are fixed by its own local parameters alone.
 
     '
-  obstacle: 'The linear light-matter (or system-mode) coupling terms prevent a clean separation of subsystem
-    dynamics; direct inter-subsystem control is impossible without a mediating channel, and the mediating
-    mode''s linear coupling to each subsystem does not by itself transmit information between them.
+  obstacle: 'The linear light-matter (or system-mode) coupling terms prevent a clean
+    separation of subsystem dynamics; direct inter-subsystem control is impossible
+    without a mediating channel, and the mediating mode''s linear coupling to each
+    subsystem does not by itself transmit information between them.
 
     '
-  transformation: 'Apply a unitary transformation e^S that cancels the linear coupling to first order
-    (orthogonalizing out the mediating mode''s direct influence), yielding a second-order effective Hamiltonian
-    proportional to the coupling squared that pairs transitions in subsystem A with transitions in subsystem
-    B via virtual quanta of the mediating mode; then perform mean-field factorization of the resulting
-    bilinear operators to produce an effective single-particle Hamiltonian for each subsystem whose parameters
-    depend on the other subsystem''s expectation values.
+  transformation: 'Apply a unitary transformation e^S that cancels the linear coupling
+    to first order (orthogonalizing out the mediating mode''s direct influence), yielding
+    a second-order effective Hamiltonian proportional to the coupling squared that
+    pairs transitions in subsystem A with transitions in subsystem B via virtual quanta
+    of the mediating mode; then perform mean-field factorization of the resulting
+    bilinear operators to produce an effective single-particle Hamiltonian for each
+    subsystem whose parameters depend on the other subsystem''s expectation values.
 
     '
-  invariant_exploited: 'The energy-denominator structure of second-order perturbation theory: the effective
-    interaction strength is governed by (ΔE_A ± ħω_med)^{-1}, so the sign and magnitude of the mediated
-    coupling are controlled by the detuning between subsystem transition energies and the mediating mode
-    energy; additionally, a broken symmetry in at least one subsystem ensures nonzero diagonal matrix
-    elements that seed the mean-field feedback loop.
+  invariant_exploited: 'The energy-denominator structure of second-order perturbation
+    theory: the effective interaction strength is governed by (ΔE_A ± ħω_med)^{-1},
+    so the sign and magnitude of the mediated coupling are controlled by the detuning
+    between subsystem transition energies and the mediating mode energy; additionally,
+    a broken symmetry in at least one subsystem ensures nonzero diagonal matrix elements
+    that seed the mean-field feedback loop.
 
     '
-  cost_paid: 'Perturbative truncation at second order (validity requires coupling strength ≪ mediating
-    mode energy and detuning); mean-field approximation that neglects quantum fluctuations and correlations
-    beyond the factorization; reliance on a specific symmetry-breaking mechanism whose absence kills the
-    effect; finite subsystem size required for the mean-field self-consistency to produce a well-defined
+  cost_paid: 'Perturbative truncation at second order (validity requires coupling
+    strength ≪ mediating mode energy and detuning); mean-field approximation that
+    neglects quantum fluctuations and correlations beyond the factorization; reliance
+    on a specific symmetry-breaking mechanism whose absence kills the effect; finite
+    subsystem size required for the mean-field self-consistency to produce a well-defined
     gap equation.
 
     '
   preconditions:
-  - Two subsystems with independently tunable internal parameters that set their transition energies
-  - A shared mediating bosonic mode with known energy and coupling strength to both subsystems
-  - At least one subsystem possesses a broken symmetry yielding nonzero diagonal matrix elements for the
-    mediating mode
-  - Coupling strength is in the weak-to-moderate regime so that second-order perturbation theory converges
-  - Direct inter-subsystem interactions are screened or negligible compared to the mediating channel
+  - Two subsystems with independently tunable internal parameters that set their transition
+    energies
+  - A shared mediating bosonic mode with known energy and coupling strength to both
+    subsystems
+  - At least one subsystem possesses a broken symmetry yielding nonzero diagonal matrix
+    elements for the mediating mode
+  - Coupling strength is in the weak-to-moderate regime so that second-order perturbation
+    theory converges
+  - Direct inter-subsystem interactions are screened or negligible compared to the
+    mediating channel
   failure_modes:
-  - Symmetry-restoring conditions cause diagonal matrix elements to vanish, killing the mean-field feedback
-    and reducing the effective interaction to zero
-  - Coupling strength too large invalidates the second-order Schrieffer-Wolff expansion, requiring nonperturbative
-    treatment
-  - Large detuning between subsystem transition energies and the mediating mode energy suppresses the
-    effective interaction as (ΔE ± ħω)^{-1} → 0
-  - Competing direct interactions (e.g., unscreened Coulomb) overwhelm the mediating channel and obscure
-    the remote control mechanism
-  - Mean-field approximation breaks down when quantum fluctuations or correlations become significant
-    at larger subsystem sizes or stronger effective couplings
+  - Symmetry-restoring conditions cause diagonal matrix elements to vanish, killing
+    the mean-field feedback and reducing the effective interaction to zero
+  - Coupling strength too large invalidates the second-order Schrieffer-Wolff expansion,
+    requiring nonperturbative treatment
+  - Large detuning between subsystem transition energies and the mediating mode energy
+    suppresses the effective interaction as (ΔE ± ħω)^{-1} → 0
+  - Competing direct interactions (e.g., unscreened Coulomb) overwhelm the mediating
+    channel and obscure the remote control mechanism
+  - Mean-field approximation breaks down when quantum fluctuations or correlations
+    become significant at larger subsystem sizes or stronger effective couplings
 sources:
 - id: ARXIV-2303.09379
-  title: Remote gate control of topological transitions in moiré superlattices via cavity vacuum fields
+  title: Remote gate control of topological transitions in moiré superlattices via
+    cavity vacuum fields
   url: https://arxiv.org/abs/2303.09379
 solves:
 - P-remote-gate-control-of-topological-transitions-in-moir-s
@@ -203,6 +225,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

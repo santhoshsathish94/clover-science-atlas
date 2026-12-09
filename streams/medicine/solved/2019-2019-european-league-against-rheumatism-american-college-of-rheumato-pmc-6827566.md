@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6827566
 kind: solved_problem
-title: 2019 European League Against Rheumatism/American College of Rheumatology Classification Criteria
-  for Systemic Lupus Erythematosus
+title: 2019 European League Against Rheumatism/American College of Rheumatology Classification
+  Criteria for Systemic Lupus Erythematosus
 year: 2019
 streams:
 - medicine
@@ -13,149 +13,169 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0b37f177aba7839edb5536cfe888ef942c39b556f5f6ff86fb4c55b2f743b4b6
-one_sentence_insight: Replacing a flat unweighted checklist with an ANA entry gate plus hierarchically
-  weighted additive criteria lets a single high-weight finding cross the threshold alone, achieving both
-  high sensitivity and high specificity simultaneously.
-the_trick: The developers separated ANA testing (very high sensitivity, low specificity) into a binary
-  entry gate, freeing the remaining ten criteria to carry differential weights from 2 to 10 based on expert
-  pairwise comparisons. Domain clustering ensures only the highest-scoring item per domain counts, preventing
-  double-counting of correlated manifestations while allowing a single dominant finding like proliferative
-  nephritis (10 points) to classify a patient independently.
-counterfactual: Without the ANA entry gate, ANA would compete on equal footing with highly specific antibodies
-  like anti-dsDNA, forcing either a sensitivity collapse or a specificity collapse. Without differential
-  weighting, a minor finding like oral ulcers would carry the same diagnostic power as biopsy-proven lupus
-  nephritis, making it impossible to reflect true clinical reasoning about which manifestations signal
-  SLE.
+one_sentence_insight: Replacing a flat unweighted checklist with an ANA entry gate
+  plus hierarchically weighted additive criteria lets a single high-weight finding
+  cross the threshold alone, achieving both high sensitivity and high specificity
+  simultaneously.
+the_trick: The developers separated ANA testing (very high sensitivity, low specificity)
+  into a binary entry gate, freeing the remaining ten criteria to carry differential
+  weights from 2 to 10 based on expert pairwise comparisons. Domain clustering ensures
+  only the highest-scoring item per domain counts, preventing double-counting of correlated
+  manifestations while allowing a single dominant finding like proliferative nephritis
+  (10 points) to classify a patient independently.
+counterfactual: Without the ANA entry gate, ANA would compete on equal footing with
+  highly specific antibodies like anti-dsDNA, forcing either a sensitivity collapse
+  or a specificity collapse. Without differential weighting, a minor finding like
+  oral ulcers would carry the same diagnostic power as biopsy-proven lupus nephritis,
+  making it impossible to reflect true clinical reasoning about which manifestations
+  signal SLE.
 enabling_conditions:
-- Large international multi-center derivation and validation cohorts (501+500 derivation, 1270 validation)
-  with triple-adjudicated diagnoses
-- Rigorous 4-phase methodology combining Delphi consensus, nominal group technique, multi-criteria decision
-  analysis, and independent validation
-- Availability of HEp-2 immunofluorescence as a standardized ANA assay with validated sensitivity (97.8%)
-- Correlation analysis confirming within-domain clustering of manifestations (r=0.22–0.33) to justify
-  domain-maximum scoring
+- Large international multi-center derivation and validation cohorts (501+500 derivation,
+  1270 validation) with triple-adjudicated diagnoses
+- Rigorous 4-phase methodology combining Delphi consensus, nominal group technique,
+  multi-criteria decision analysis, and independent validation
+- Availability of HEp-2 immunofluorescence as a standardized ANA assay with validated
+  sensitivity (97.8%)
+- Correlation analysis confirming within-domain clustering of manifestations (r=0.22–0.33)
+  to justify domain-maximum scoring
 problem_structure:
-  objects: A set of clinical and immunological criteria (manifestations, lab findings, autoantibodies)
-    each associated with a binary presence/absence state and a real-valued diagnostic weight.
-  unknown: A classification function mapping a patient's criterion profile to a binary SLE label, parameterized
-    by a threshold T and per-criterion weights w_i.
-  constraints: ANA positivity is obligatory (entry gate). Only the highest-weight criterion per domain
-    counts (domain-maximum constraint). Weights are integers from 2 to 10. The threshold must be reachable
-    by a single maximum-weight criterion.
-  objective: Maximize sensitivity and specificity simultaneously across diverse populations including
-    early-onset disease, subject to the structural constraint that no criterion is unweighted.
-  regime: Large-sample epidemiological regime with internationally diverse cohorts spanning early and
-    established disease, validated against triple-adjudicated gold-standard diagnoses.
-  invariants: ANA sensitivity remains ~97.8% across cohorts. Domain correlation structure is stable enough
-    to justify clustering. The threshold-to-maximum ratio stays below 0.25, ensuring the system is permissive
-    without being trivially satisfied.
+  objects: A set of clinical and immunological criteria (manifestations, lab findings,
+    autoantibodies) each associated with a binary presence/absence state and a real-valued
+    diagnostic weight.
+  unknown: A classification function mapping a patient's criterion profile to a binary
+    SLE label, parameterized by a threshold T and per-criterion weights w_i.
+  constraints: ANA positivity is obligatory (entry gate). Only the highest-weight
+    criterion per domain counts (domain-maximum constraint). Weights are integers
+    from 2 to 10. The threshold must be reachable by a single maximum-weight criterion.
+  objective: Maximize sensitivity and specificity simultaneously across diverse populations
+    including early-onset disease, subject to the structural constraint that no criterion
+    is unweighted.
+  regime: Large-sample epidemiological regime with internationally diverse cohorts
+    spanning early and established disease, validated against triple-adjudicated gold-standard
+    diagnoses.
+  invariants: ANA sensitivity remains ~97.8% across cohorts. Domain correlation structure
+    is stable enough to justify clustering. The threshold-to-maximum ratio stays below
+    0.25, ensuring the system is permissive without being trivially satisfied.
 failed_attempts:
 - approach: 1997 ACR flat checklist (11 unweighted criteria, count ≥4)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The flat unweighted structure treated all criteria equally, so a minor finding like oral
-    ulcers carried the same weight as biopsy-proven lupus nephritis, yielding only 82.8% sensitivity while
-    maintaining 93.4% specificity—missing too many true SLE patients.
+  why_it_failed: The flat unweighted structure treated all criteria equally, so a
+    minor finding like oral ulcers carried the same weight as biopsy-proven lupus
+    nephritis, yielding only 82.8% sensitivity while maintaining 93.4% specificity—missing
+    too many true SLE patients.
   span: s:003
-- approach: 2012 SLICC criteria (17 unweighted criteria, count ≥4 with alternative classification paths)
+- approach: 2012 SLICC criteria (17 unweighted criteria, count ≥4 with alternative
+    classification paths)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Adding more criteria boosted sensitivity to 96.7% but dropped specificity to 83.7% because
-    the flat structure still could not differentiate high-weight from low-weight findings, allowing non-specific
-    manifestations to accumulate and falsely classify patients.
+  why_it_failed: Adding more criteria boosted sensitivity to 96.7% but dropped specificity
+    to 83.7% because the flat structure still could not differentiate high-weight
+    from low-weight findings, allowing non-specific manifestations to accumulate and
+    falsely classify patients.
   span: s:006
-- approach: Treating ANA as a classification criterion on equal footing with anti-dsDNA or anti-Sm
+- approach: Treating ANA as a classification criterion on equal footing with anti-dsDNA
+    or anti-Sm
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: ANA has very high sensitivity (97.8%) but limited specificity, while anti-dsDNA and anti-Sm
-    are highly specific but less sensitive; treating them identically conflates a screening signal with
-    a diagnostic signal, degrading the overall discriminative power of the criteria set.
+  why_it_failed: ANA has very high sensitivity (97.8%) but limited specificity, while
+    anti-dsDNA and anti-Sm are highly specific but less sensitive; treating them identically
+    conflates a screening signal with a diagnostic signal, degrading the overall discriminative
+    power of the criteria set.
   span: s:034
 operator_interface:
   requires:
-  - A heterogeneous set of binary indicators with known but unequal diagnostic informativeness (high-sensitivity/low-specificity
-    vs low-sensitivity/high-specificity)
-  - A measurable correlation structure among indicators sufficient to justify domain clustering (within-domain
-    correlation > 0)
-  - An expert or data-driven pairwise-comparison mechanism to assign relative weights to each indicator
-  - A high-sensitivity screening gate (entry criterion) that can be validated as near-universally present
-    in true positives
+  - A heterogeneous set of binary indicators with known but unequal diagnostic informativeness
+    (high-sensitivity/low-specificity vs low-sensitivity/high-specificity)
+  - A measurable correlation structure among indicators sufficient to justify domain
+    clustering (within-domain correlation > 0)
+  - An expert or data-driven pairwise-comparison mechanism to assign relative weights
+    to each indicator
+  - A high-sensitivity screening gate (entry criterion) that can be validated as near-universally
+    present in true positives
   produces:
-  - A scalar classification score where each domain contributes at most its maximum-weight item, preventing
-    double-counting of correlated features
-  - A tunable threshold on the additive score that simultaneously improves sensitivity and specificity
-    relative to any flat-count baseline
-  - A graded severity proxy (score magnitude above threshold) enabling sub-threshold and supra-threshold
-    stratification
+  - A scalar classification score where each domain contributes at most its maximum-weight
+    item, preventing double-counting of correlated features
+  - A tunable threshold on the additive score that simultaneously improves sensitivity
+    and specificity relative to any flat-count baseline
+  - A graded severity proxy (score magnitude above threshold) enabling sub-threshold
+    and supra-threshold stratification
   conflicts_with:
-  - Populations where the obligatory entry criterion has materially lower sensitivity (e.g., a true-positive
-    subgroup that is systematically negative on the gate test)
-  - Domains where within-domain indicators are near-independent, making the max-per-domain rule discard
-    genuine additive information
-  - Settings requiring individual-criterion diagnosis rather than group-level classification (criteria
-    are not designed for individual treatment decisions)
+  - Populations where the obligatory entry criterion has materially lower sensitivity
+    (e.g., a true-positive subgroup that is systematically negative on the gate test)
+  - Domains where within-domain indicators are near-independent, making the max-per-domain
+    rule discard genuine additive information
+  - Settings requiring individual-criterion diagnosis rather than group-level classification
+    (criteria are not designed for individual treatment decisions)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a flat unweighted checklist over heterogeneous binary indicators with a two-gate
-    architecture: (1) a high-sensitivity obligatory entry criterion that partitions the input space, then
-    (2) a hierarchically clustered, differentially weighted additive scoring function over domain-grouped
-    indicators with a single threshold, reducing a multi-label classification problem to a scalar threshold
+  abstract_form: 'Replace a flat unweighted checklist over heterogeneous binary indicators
+    with a two-gate architecture: (1) a high-sensitivity obligatory entry criterion
+    that partitions the input space, then (2) a hierarchically clustered, differentially
+    weighted additive scoring function over domain-grouped indicators with a single
+    threshold, reducing a multi-label classification problem to a scalar threshold
     test.
 
     '
-  before_state: 'A set of N binary indicators of unequal diagnostic informativeness, scored by a flat
-    rule "count ≥ K of N" where every indicator carries equal weight and correlated indicators within
-    the same conceptual domain are counted independently.
+  before_state: 'A set of N binary indicators of unequal diagnostic informativeness,
+    scored by a flat rule "count ≥ K of N" where every indicator carries equal weight
+    and correlated indicators within the same conceptual domain are counted independently.
 
     '
-  obstacle: 'Equal-weight flat scoring cannot simultaneously maximize sensitivity and specificity because
-    low-specificity indicators inflate false positives when counted alongside high-specificity indicators,
-    while correlated within-domain indicators are double-counted, and a single high-specificity finding
-    cannot compensate for absence of lower-specificity ones.
+  obstacle: 'Equal-weight flat scoring cannot simultaneously maximize sensitivity
+    and specificity because low-specificity indicators inflate false positives when
+    counted alongside high-specificity indicators, while correlated within-domain
+    indicators are double-counted, and a single high-specificity finding cannot compensate
+    for absence of lower-specificity ones.
 
     '
-  transformation: '(1) Identify the single highest-sensitivity indicator and promote it to a binary entry
-    gate, removing it from the additive score. (2) Cluster remaining indicators into domains by within-domain
-    correlation. (3) Assign each domain''s representative indicator a weight via pairwise expert comparison
-    (producing a graded weight scale). (4) Score each subject as the sum of the maximum-weight indicator
-    per domain. (5) Classify by threshold on the additive score.
+  transformation: '(1) Identify the single highest-sensitivity indicator and promote
+    it to a binary entry gate, removing it from the additive score. (2) Cluster remaining
+    indicators into domains by within-domain correlation. (3) Assign each domain''s
+    representative indicator a weight via pairwise expert comparison (producing a
+    graded weight scale). (4) Score each subject as the sum of the maximum-weight
+    indicator per domain. (5) Classify by threshold on the additive score.
 
     '
-  invariant_exploited: 'Within-domain positive correlation among indicators (r > 0) justifies that only
-    the strongest per-domain signal is informative, making the max-per-domain aggregation a valid proxy
-    for the domain''s contribution without double-counting; additionally, the entry-gate indicator''s
-    near-universal sensitivity (≥97%) ensures it partitions true positives with negligible loss.
+  invariant_exploited: 'Within-domain positive correlation among indicators (r > 0)
+    justifies that only the strongest per-domain signal is informative, making the
+    max-per-domain aggregation a valid proxy for the domain''s contribution without
+    double-counting; additionally, the entry-gate indicator''s near-universal sensitivity
+    (≥97%) ensures it partitions true positives with negligible loss.
 
     '
-  cost_paid: '(1) Complete exclusion of the small true-positive subgroup that is negative on the entry
-    criterion (≈0.4–0.7% of cases). (2) Loss of within-domain additive information when multiple correlated
-    indicators are present but only the max is counted. (3) Weight assignment depends on expert pairwise
-    comparisons, introducing subjectivity that must be validated empirically. (4) The threshold is a single
-    global cut-point, potentially suboptimal for populations with different prior probabilities or disease
-    severity distributions.
+  cost_paid: '(1) Complete exclusion of the small true-positive subgroup that is negative
+    on the entry criterion (≈0.4–0.7% of cases). (2) Loss of within-domain additive
+    information when multiple correlated indicators are present but only the max is
+    counted. (3) Weight assignment depends on expert pairwise comparisons, introducing
+    subjectivity that must be validated empirically. (4) The threshold is a single
+    global cut-point, potentially suboptimal for populations with different prior
+    probabilities or disease severity distributions.
 
     '
   preconditions:
-  - At least one indicator exists with sensitivity high enough (≥95%) to serve as a near-universal entry
-    gate without unacceptable false-negative loss
-  - Remaining indicators exhibit non-trivial within-domain correlation (r > 0) justifying clustering
-  - A pairwise-comparison or equivalent weighting mechanism is available to assign relative importance
-    to each domain's representative indicator
-  - A derivation cohort with adjudicated ground truth is available to calibrate the threshold and refine
-    weights via ROC analysis
+  - At least one indicator exists with sensitivity high enough (≥95%) to serve as
+    a near-universal entry gate without unacceptable false-negative loss
+  - Remaining indicators exhibit non-trivial within-domain correlation (r > 0) justifying
+    clustering
+  - A pairwise-comparison or equivalent weighting mechanism is available to assign
+    relative importance to each domain's representative indicator
+  - A derivation cohort with adjudicated ground truth is available to calibrate the
+    threshold and refine weights via ROC analysis
   failure_modes:
-  - Entry-criterion sensitivity drops below ~95% in the target population, causing systematic exclusion
-    of true positives (e.g., a disease subgroup with a distinct seronegative phenotype)
-  - Within-domain indicators are actually independent (r ≈ 0), so the max-per-domain rule discards genuine
-    additive evidence and reduces sensitivity
-  - Expert pairwise comparisons are inconsistent or unstable across panels, producing non-replicable weight
-    assignments
-  - The threshold is calibrated on a cohort with different disease prevalence or composition than the
-    deployment population, degrading positive or negative predictive value
+  - Entry-criterion sensitivity drops below ~95% in the target population, causing
+    systematic exclusion of true positives (e.g., a disease subgroup with a distinct
+    seronegative phenotype)
+  - Within-domain indicators are actually independent (r ≈ 0), so the max-per-domain
+    rule discards genuine additive evidence and reduces sensitivity
+  - Expert pairwise comparisons are inconsistent or unstable across panels, producing
+    non-replicable weight assignments
+  - The threshold is calibrated on a cohort with different disease prevalence or composition
+    than the deployment population, degrading positive or negative predictive value
 sources:
 - id: PMC-6827566
-  title: 2019 European League Against Rheumatism/American College of Rheumatology Classification Criteria
-    for Systemic Lupus Erythematosus
+  title: 2019 European League Against Rheumatism/American College of Rheumatology
+    Classification Criteria for Systemic Lupus Erythematosus
   url: https://doi.org/10.1002/art.40930
 solves:
 - P-2019-european-league-against-rheumatism-american-college
@@ -198,6 +218,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

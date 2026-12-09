@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2124610638
 kind: solved_problem
-title: 'Protocol for the development of the Master Chemical Mechanism, MCM v3 (Part A): tropospheric degradation
-  of non-aromatic volatile organic compounds'
+title: 'Protocol for the development of the Master Chemical Mechanism, MCM v3 (Part
+  A): tropospheric degradation of non-aromatic volatile organic compounds'
 year: 2003
 streams:
 - earth-climate
@@ -13,170 +13,196 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: eac08dbb0bfd25f61037ca6a644980af9e60291b81c19d790e72be4c81e34ba0
-one_sentence_insight: A rule-based protocol generates fully explicit, compound-specific VOC degradation
-  mechanisms algorithmically from molecular structure alone, replacing unmanageable case-by-case kinetic
-  assembly.
-the_trick: 'Three parameterized strategies replace bespoke data: structure-activity relationships estimate
-  initial OH attack rates and product branching from molecular structure, generic rate coefficients (e.g.,
-  carbon-number-dependent fits) cover radical-radical reactions, and a pseudo-unimolecular lumping of
-  all ~900 RO₂ + RO₂ cross-reactions into a single collective loss term collapses combinatorial explosion
+one_sentence_insight: A rule-based protocol generates fully explicit, compound-specific
+  VOC degradation mechanisms algorithmically from molecular structure alone, replacing
+  unmanageable case-by-case kinetic assembly.
+the_trick: 'Three parameterized strategies replace bespoke data: structure-activity
+  relationships estimate initial OH attack rates and product branching from molecular
+  structure, generic rate coefficients (e.g., carbon-number-dependent fits) cover
+  radical-radical reactions, and a pseudo-unimolecular lumping of all ~900 RO₂ + RO₂
+  cross-reactions into a single collective loss term collapses combinatorial explosion
   into tractable computation.'
-counterfactual: Without the protocol, each of the hundreds of emitted VOCs would require manually assembled
-  kinetic and mechanistic data, and the ~900 distinct peroxy radicals would demand explicit pairwise cross-reactions,
-  making a fully explicit mechanism computationally intractable and practically impossible to construct
-  or validate.
+counterfactual: Without the protocol, each of the hundreds of emitted VOCs would require
+  manually assembled kinetic and mechanistic data, and the ~900 distinct peroxy radicals
+  would demand explicit pairwise cross-reactions, making a fully explicit mechanism
+  computationally intractable and practically impossible to construct or validate.
 enabling_conditions:
-- Structure-activity relationship methods (Atkinson SAR, Peeters SAR, group reactivity) exist and are
-  validated for estimating OH rate coefficients and product distributions from molecular structure alone.
-- Two decades of scattered laboratory kinetic data for radical-radical reactions can be summarized into
-  generic parameterized rate expressions (e.g., carbon-number-dependent fits for RO₂ + HO₂).
-- Photolysis rate coefficients can be parameterized as smooth functions of solar zenith angle, enabling
-  diurnally resolved simulations without species-specific quantum yield tables for every wavelength.
-- The degradation chemistry proceeds iteratively through well-defined radical families (RO₂, RO, carbonyls),
-  allowing recursive rule application until full mineralization to CO₂.
+- Structure-activity relationship methods (Atkinson SAR, Peeters SAR, group reactivity)
+  exist and are validated for estimating OH rate coefficients and product distributions
+  from molecular structure alone.
+- Two decades of scattered laboratory kinetic data for radical-radical reactions can
+  be summarized into generic parameterized rate expressions (e.g., carbon-number-dependent
+  fits for RO₂ + HO₂).
+- Photolysis rate coefficients can be parameterized as smooth functions of solar zenith
+  angle, enabling diurnally resolved simulations without species-specific quantum
+  yield tables for every wavelength.
+- The degradation chemistry proceeds iteratively through well-defined radical families
+  (RO₂, RO, carbonyls), allowing recursive rule application until full mineralization
+  to CO₂.
 problem_structure:
-  objects: Volatile organic compounds (non-aromatic VOCs), organic radicals (R•), peroxy radicals (RO₂),
-    alkoxy radicals (RO), carbonyl intermediates, NOₓ species (NO, NO₂, NO₃), HOₓ species (OH, HO₂), and
-    photolysis fields parameterized by solar zenith angle.
-  unknown: The complete set of degradation reactions, rate coefficients, and product branching ratios
-    for any given non-aromatic VOC, plus the resulting ozone formation potential (POCP) as a function
-    of VOC identity and NOₓ regime.
-  constraints: Every VOC must degrade to CO₂ through a finite cascade of first-, second-, and higher-generation
-    intermediates; all rate coefficients must be physically reasonable (positive, within known kinetic
-    ranges); the mechanism must remain computationally tractable despite ~900 distinct RO₂ species; product
-    branching must respect molecular structure and radical stability rules.
-  objective: Generate a fully explicit, compound-specific degradation mechanism that accurately predicts
-    ozone and secondary pollutant formation, validated against chamber and field observations, and compute
-    POCP values for policy-relevant VOC ranking.
-  regime: Tropospheric conditions (280–300 K, 0.7–1.0 atm), daytime photochemistry with diurnally varying
-    photolysis, spanning low-NOₓ (ozone-initiated) to high-NOₓ (NOₓ-dependent) regimes, for VOCs ranging
-    from C₁ to C₁₀+ with varying degrees of unsaturation and functionalization.
-  invariants: Carbon conservation through the degradation cascade (all carbon eventually mineralized to
-    CO₂); radical chain continuity (OH consumed and regenerated in propagation cycles); NOₓ cycling between
-    NO, NO₂, and reservoir species (PAN, HNO₃, alkyl nitrates); photolysis rates scale deterministically
-    with solar zenith angle.
+  objects: Volatile organic compounds (non-aromatic VOCs), organic radicals (R•),
+    peroxy radicals (RO₂), alkoxy radicals (RO), carbonyl intermediates, NOₓ species
+    (NO, NO₂, NO₃), HOₓ species (OH, HO₂), and photolysis fields parameterized by
+    solar zenith angle.
+  unknown: The complete set of degradation reactions, rate coefficients, and product
+    branching ratios for any given non-aromatic VOC, plus the resulting ozone formation
+    potential (POCP) as a function of VOC identity and NOₓ regime.
+  constraints: Every VOC must degrade to CO₂ through a finite cascade of first-, second-,
+    and higher-generation intermediates; all rate coefficients must be physically
+    reasonable (positive, within known kinetic ranges); the mechanism must remain
+    computationally tractable despite ~900 distinct RO₂ species; product branching
+    must respect molecular structure and radical stability rules.
+  objective: Generate a fully explicit, compound-specific degradation mechanism that
+    accurately predicts ozone and secondary pollutant formation, validated against
+    chamber and field observations, and compute POCP values for policy-relevant VOC
+    ranking.
+  regime: Tropospheric conditions (280–300 K, 0.7–1.0 atm), daytime photochemistry
+    with diurnally varying photolysis, spanning low-NOₓ (ozone-initiated) to high-NOₓ
+    (NOₓ-dependent) regimes, for VOCs ranging from C₁ to C₁₀+ with varying degrees
+    of unsaturation and functionalization.
+  invariants: Carbon conservation through the degradation cascade (all carbon eventually
+    mineralized to CO₂); radical chain continuity (OH consumed and regenerated in
+    propagation cycles); NOₓ cycling between NO, NO₂, and reservoir species (PAN,
+    HNO₃, alkyl nitrates); photolysis rates scale deterministically with solar zenith
+    angle.
 failed_attempts:
-- approach: Fully explicit mechanism with all pairwise RO₂ + RO₂ cross-reactions enumerated individually
+- approach: Fully explicit mechanism with all pairwise RO₂ + RO₂ cross-reactions enumerated
+    individually
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Approximately 900 distinct RO₂ radicals arise in a detailed mechanism, and representing
-    every possible cross-reaction between them explicitly produces an unmanageably large number of reactions,
-    making a fully explicit mechanism impractical without strategic simplification.
+  why_it_failed: Approximately 900 distinct RO₂ radicals arise in a detailed mechanism,
+    and representing every possible cross-reaction between them explicitly produces
+    an unmanageably large number of reactions, making a fully explicit mechanism impractical
+    without strategic simplification.
   span: s:009
-- approach: Compound-by-compound manual assembly of kinetic and mechanistic data from scattered laboratory
-    studies
+- approach: Compound-by-compound manual assembly of kinetic and mechanistic data from
+    scattered laboratory studies
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Kinetic and mechanistic data for VOC degradation had accumulated over two decades but
-    were scattered across numerous laboratory studies and reviews, with no unified framework to convert
-    this data into a coherent, predictive mechanism for any arbitrary VOC.
+  why_it_failed: Kinetic and mechanistic data for VOC degradation had accumulated
+    over two decades but were scattered across numerous laboratory studies and reviews,
+    with no unified framework to convert this data into a coherent, predictive mechanism
+    for any arbitrary VOC.
   span: s:002
-- approach: Lumped VOC degradation schemes (e.g., Carbon Bond IV style) applied uniformly across all VOC
-    species
+- approach: Lumped VOC degradation schemes (e.g., Carbon Bond IV style) applied uniformly
+    across all VOC species
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Each emitted VOC degrades by a unique mechanism determined by its reactivity and molecular
-    structure, so the relative contributions of different VOCs to ozone formation vary substantially from
-    one compound to another, making it impossible to use a single generic degradation scheme.
+  why_it_failed: Each emitted VOC degrades by a unique mechanism determined by its
+    reactivity and molecular structure, so the relative contributions of different
+    VOCs to ozone formation vary substantially from one compound to another, making
+    it impossible to use a single generic degradation scheme.
   span: s:002
-- approach: Rigorous application of degradation rules for larger VOCs (e.g., α-pinene) without strategic
-    simplification of isomeric branching
+- approach: Rigorous application of degradation rules for larger VOCs (e.g., α-pinene)
+    without strategic simplification of isomeric branching
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: OH-initiated oxidation of a single terpene like α-pinene generates complex hydroxy-substituted
-    radicals that can isomerize before O₂ addition, producing multiple isomeric RO₂ radicals whose subsequent
-    chemistry branches extensively, leading to an unmanageably large number of reactions.
+  why_it_failed: OH-initiated oxidation of a single terpene like α-pinene generates
+    complex hydroxy-substituted radicals that can isomerize before O₂ addition, producing
+    multiple isomeric RO₂ radicals whose subsequent chemistry branches extensively,
+    leading to an unmanageably large number of reactions.
   span: s:008
 operator_interface:
   requires:
-  - A discrete object whose structure (molecular graph or equivalent) determines local reactivity at each
-    site
-  - A library of structure-activity rules mapping local substructures to rate coefficients and product
-    branching ratios
+  - A discrete object whose structure (molecular graph or equivalent) determines local
+    reactivity at each site
+  - A library of structure-activity rules mapping local substructures to rate coefficients
+    and product branching ratios
   - A closure scheme for pairwise interactions among a large set of intermediate species
-  - A parameterized photolysis or external-driving function of a single geometric variable (e.g., solar
-    zenith angle)
+  - A parameterized photolysis or external-driving function of a single geometric
+    variable (e.g., solar zenith angle)
   produces:
-  - A fully explicit, compound-specific iterative reaction network generated algorithmically from structure
-    alone
-  - Lumped pseudo-unimolecular loss terms replacing O(N²) bimolecular cross-reactions among N intermediate
-    species
-  - Diurnally resolved concentration trajectories for all intermediates and terminal products
+  - A fully explicit, compound-specific iterative reaction network generated algorithmically
+    from structure alone
+  - Lumped pseudo-unimolecular loss terms replacing O(N²) bimolecular cross-reactions
+    among N intermediate species
+  - Diurnally resolved concentration trajectories for all intermediates and terminal
+    products
   conflicts_with:
-  - When species-specific kinetic data is available and must be preserved exactly rather than approximated
-    by generic rules
-  - When the number of distinct intermediate species is small enough that explicit pairwise treatment
-    is cheaper than lumping
-  - When the structure-activity rules have not been calibrated for the relevant structural class
+  - When species-specific kinetic data is available and must be preserved exactly
+    rather than approximated by generic rules
+  - When the number of distinct intermediate species is small enough that explicit
+    pairwise treatment is cheaper than lumping
+  - When the structure-activity rules have not been calibrated for the relevant structural
+    class
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A rule-based generative protocol that maps any input object''s structural description
-    to a complete, explicit iterative reaction network by composing local structure-activity rules, generic
-    rate parameterizations, and a lumped closure for pairwise interactions, thereby reducing the problem
-    of constructing a bespoke mechanism for each input into a single algorithmic pipeline applicable to
-    all inputs.
+  abstract_form: 'A rule-based generative protocol that maps any input object''s structural
+    description to a complete, explicit iterative reaction network by composing local
+    structure-activity rules, generic rate parameterizations, and a lumped closure
+    for pairwise interactions, thereby reducing the problem of constructing a bespoke
+    mechanism for each input into a single algorithmic pipeline applicable to all
+    inputs.
 
     '
-  before_state: 'A large set of distinct input objects, each requiring its own hand-assembled kinetic
-    and mechanistic description, with no shared generative procedure; the number of pairwise interactions
-    among intermediate species grows combinatorially with object complexity.
+  before_state: 'A large set of distinct input objects, each requiring its own hand-assembled
+    kinetic and mechanistic description, with no shared generative procedure; the
+    number of pairwise interactions among intermediate species grows combinatorially
+    with object complexity.
 
     '
-  obstacle: 'Combinatorial explosion: rigorous enumeration of all reactions for larger inputs yields an
-    unmanageably large number of species and pairwise interactions (~900 distinct intermediates, O(N²)
-    cross-reactions), and compound-specific kinetic data is too sparse or absent to assign individually,
-    making bespoke mechanism construction infeasible at scale.
+  obstacle: 'Combinatorial explosion: rigorous enumeration of all reactions for larger
+    inputs yields an unmanageably large number of species and pairwise interactions
+    (~900 distinct intermediates, O(N²) cross-reactions), and compound-specific kinetic
+    data is too sparse or absent to assign individually, making bespoke mechanism
+    construction infeasible at scale.
 
     '
-  transformation: 'Three-layer reduction: (1) Replace per-object kinetic data with structure-activity
-    rules that map local substructures to rate coefficients and product branching ratios, enabling algorithmic
-    generation of the initial reaction step for any input. (2) Replace species-specific radical-radical
-    rate coefficients with generic parameterized functions of a single structural descriptor (e.g., carbon
-    number). (3) Collapse O(N²) pairwise interactions among N intermediates into a single lumped pseudo-unimolecular
-    loss term proportional to the sum of all intermediate concentrations, reducing the network to O(N)
-    reaction channels per intermediate.
+  transformation: 'Three-layer reduction: (1) Replace per-object kinetic data with
+    structure-activity rules that map local substructures to rate coefficients and
+    product branching ratios, enabling algorithmic generation of the initial reaction
+    step for any input. (2) Replace species-specific radical-radical rate coefficients
+    with generic parameterized functions of a single structural descriptor (e.g.,
+    carbon number). (3) Collapse O(N²) pairwise interactions among N intermediates
+    into a single lumped pseudo-unimolecular loss term proportional to the sum of
+    all intermediate concentrations, reducing the network to O(N) reaction channels
+    per intermediate.
 
     '
-  invariant_exploited: 'Locality of reactivity: the dominant reaction pathway and rate for a given site
-    depend only on the local structural environment (functional group adjacency), not on the global molecular
-    identity, enabling decomposition into reusable substructure rules. Additionally, the mean-field approximation
-    that the aggregate concentration of all intermediates governs the lumped loss rate exploits the fact
-    that individual pairwise rate coefficients vary within a narrow range relative to the combinatorial
-    count.
+  invariant_exploited: 'Locality of reactivity: the dominant reaction pathway and
+    rate for a given site depend only on the local structural environment (functional
+    group adjacency), not on the global molecular identity, enabling decomposition
+    into reusable substructure rules. Additionally, the mean-field approximation that
+    the aggregate concentration of all intermediates governs the lumped loss rate
+    exploits the fact that individual pairwise rate coefficients vary within a narrow
+    range relative to the combinatorial count.
 
     '
-  cost_paid: '(1) Structure-activity rules introduce systematic approximation error in initial rate coefficients
-    and branching ratios compared to direct measurement. (2) Generic rate parameterizations sacrifice
-    species-specific accuracy for tractability. (3) The lumped pseudo-unimolecular closure for pairwise
-    interactions discards all information about which specific pairs react, introducing error proportional
-    to the variance of pairwise rate coefficients. (4) The mechanism remains large (hundreds of species
-    per input) and requires numerical integration, though it is O(N) rather than O(N²) in interaction
-    terms.
+  cost_paid: '(1) Structure-activity rules introduce systematic approximation error
+    in initial rate coefficients and branching ratios compared to direct measurement.
+    (2) Generic rate parameterizations sacrifice species-specific accuracy for tractability.
+    (3) The lumped pseudo-unimolecular closure for pairwise interactions discards
+    all information about which specific pairs react, introducing error proportional
+    to the variance of pairwise rate coefficients. (4) The mechanism remains large
+    (hundreds of species per input) and requires numerical integration, though it
+    is O(N) rather than O(N²) in interaction terms.
 
     '
   preconditions:
-  - The input object's structure must be decomposable into local substructures whose reactivity is approximately
-    independent of global context.
-  - A sufficiently calibrated library of structure-activity rules must exist for the relevant structural
-    classes.
-  - Pairwise interaction rate coefficients among intermediates must vary within a bounded range so that
-    a mean-field lumping introduces acceptable error.
-  - The iterative degradation must terminate (all carbon mineralized or a known terminal product reached)
-    within a finite number of steps.
+  - The input object's structure must be decomposable into local substructures whose
+    reactivity is approximately independent of global context.
+  - A sufficiently calibrated library of structure-activity rules must exist for the
+    relevant structural classes.
+  - Pairwise interaction rate coefficients among intermediates must vary within a
+    bounded range so that a mean-field lumping introduces acceptable error.
+  - The iterative degradation must terminate (all carbon mineralized or a known terminal
+    product reached) within a finite number of steps.
   failure_modes:
-  - When reactivity is strongly non-local (e.g., intramolecular hydrogen shifts, ring-closure reactions
-    sensitive to global topology), local structure-activity rules fail to capture the dominant pathway.
-  - When a small subset of pairwise interactions dominates the overall rate (e.g., one specific RO₂ +
-    RO₂ channel is orders of magnitude faster), the mean-field lumping obscures the controlling pathway.
-  - When the structural classes of new inputs fall outside the calibrated rule library, extrapolation
-    produces unreliable rate coefficients and branching ratios.
-  - When the system operates in a regime where the lumped approximation breaks down (e.g., very low total
-    intermediate concentration where individual pairwise reactions become resolvable), the closure introduces
-    uncontrolled error.
+  - When reactivity is strongly non-local (e.g., intramolecular hydrogen shifts, ring-closure
+    reactions sensitive to global topology), local structure-activity rules fail to
+    capture the dominant pathway.
+  - When a small subset of pairwise interactions dominates the overall rate (e.g.,
+    one specific RO₂ + RO₂ channel is orders of magnitude faster), the mean-field
+    lumping obscures the controlling pathway.
+  - When the structural classes of new inputs fall outside the calibrated rule library,
+    extrapolation produces unreliable rate coefficients and branching ratios.
+  - When the system operates in a regime where the lumped approximation breaks down
+    (e.g., very low total intermediate concentration where individual pairwise reactions
+    become resolvable), the closure introduces uncontrolled error.
 sources:
 - id: W2124610638
-  title: 'Protocol for the development of the Master Chemical Mechanism, MCM v3 (Part A): tropospheric
-    degradation of non-aromatic volatile organic compounds'
+  title: 'Protocol for the development of the Master Chemical Mechanism, MCM v3 (Part
+    A): tropospheric degradation of non-aromatic volatile organic compounds'
   url: https://doi.org/10.5194/acp-3-161-2003
 solves:
 - P-protocol-for-the-development-of-the-master-chemical-mech
@@ -220,6 +246,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

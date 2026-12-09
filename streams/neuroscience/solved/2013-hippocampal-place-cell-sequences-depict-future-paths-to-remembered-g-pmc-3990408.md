@@ -12,147 +12,169 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 18b94b3999a159ef705f7c177e31e11f1a906b1a8c5f392cf780570307eb97b9
-one_sentence_insight: Hippocampal place-cell sequences during brief immobility encode spatial trajectories
-  biased toward a remembered goal, predicting the rat's immediate future path even for novel start-goal
-  pairs.
-the_trick: The experiment separates trajectory events by initiation location—away-events (started away
-  from HOME) versus home-events (started at HOME)—then quantifies angular displacement between decoded
-  replay trajectories and the rat's actual future versus past paths. This dissociation reveals that away-events
-  align significantly with future paths rather than past paths, proving goal-directed planning rather
-  than simple initiation bias or past-path replay.
-counterfactual: Without the open-field 36-well design with a daily-changing HOME location, there would
-  be no way to dissociate goal-directed trajectory events from simple initiation bias or past-path replay,
-  since a linear track or fixed-goal arena cannot test whether replay flexibly selects novel start-goal
-  combinations.
+one_sentence_insight: Hippocampal place-cell sequences during brief immobility encode
+  spatial trajectories biased toward a remembered goal, predicting the rat's immediate
+  future path even for novel start-goal pairs.
+the_trick: The experiment separates trajectory events by initiation location—away-events
+  (started away from HOME) versus home-events (started at HOME)—then quantifies angular
+  displacement between decoded replay trajectories and the rat's actual future versus
+  past paths. This dissociation reveals that away-events align significantly with
+  future paths rather than past paths, proving goal-directed planning rather than
+  simple initiation bias or past-path replay.
+counterfactual: Without the open-field 36-well design with a daily-changing HOME location,
+  there would be no way to dissociate goal-directed trajectory events from simple
+  initiation bias or past-path replay, since a linear track or fixed-goal arena cannot
+  test whether replay flexibly selects novel start-goal combinations.
 enabling_conditions:
-- Open-field arena with 36 reward wells and a daily-changing HOME location forcing flexible goal representations
-- High-density simultaneous recording of 100–250 CA1 place cells per rat enabling population-level Bayesian
-  decoding at 20 ms resolution
-- Immobility-triggered event detection separating replay from theta-frequency running activity
-- Angular displacement metric comparing decoded trajectories against both future and past behavioral paths
+- Open-field arena with 36 reward wells and a daily-changing HOME location forcing
+  flexible goal representations
+- High-density simultaneous recording of 100–250 CA1 place cells per rat enabling
+  population-level Bayesian decoding at 20 ms resolution
+- Immobility-triggered event detection separating replay from theta-frequency running
+  activity
+- Angular displacement metric comparing decoded trajectories against both future and
+  past behavioral paths
 problem_structure:
-  objects: Simultaneously recorded hippocampal place-cell population spike trains, decoded spatial trajectories
-    (position estimates from Bayesian population decoding), behavioral paths (actual rat movement trajectories),
-    and goal locations (HOME well, RANDOM wells) in a 2D open-field arena.
-  unknown: Whether hippocampal sequence events during immobility encode goal-directed future trajectories
-    rather than merely replaying past paths or reflecting initiation-location bias.
-  constraints: Events must occur during immobility (velocity < 5 cm/s); trajectory events require fewer
-    than 10 steps or start-to-end distance less than 40 cm to be eliminated; decoding uses a memory-less
-    uniform prior Bayesian algorithm with 20 ms sliding windows; HOME location changes daily to prevent
-    trial-to-trial predictability.
-  objective: Demonstrate that decoded trajectory events are significantly biased toward the rat's actual
-    future path (not past path) and toward the remembered HOME goal, even for novel start-goal combinations
-    never previously experienced.
-  regime: Well-trained rats navigating a familiar 2 m × 2 m arena over multiple daily sessions; dorsal
-    hippocampal CA1 recordings during brief immobility events interspersed with active foraging and goal-directed
-    travel.
-  invariants: Place-cell spatial firing fields remain stable across sessions; the HOME location is known
-    and predictable within a session but changes daily; the angular displacement metric is rotation- and
-    scale-invariant after normalization; trajectory events are defined by population spiking peaks during
-    immobility regardless of behavioral context.
+  objects: Simultaneously recorded hippocampal place-cell population spike trains,
+    decoded spatial trajectories (position estimates from Bayesian population decoding),
+    behavioral paths (actual rat movement trajectories), and goal locations (HOME
+    well, RANDOM wells) in a 2D open-field arena.
+  unknown: Whether hippocampal sequence events during immobility encode goal-directed
+    future trajectories rather than merely replaying past paths or reflecting initiation-location
+    bias.
+  constraints: Events must occur during immobility (velocity < 5 cm/s); trajectory
+    events require fewer than 10 steps or start-to-end distance less than 40 cm to
+    be eliminated; decoding uses a memory-less uniform prior Bayesian algorithm with
+    20 ms sliding windows; HOME location changes daily to prevent trial-to-trial predictability.
+  objective: Demonstrate that decoded trajectory events are significantly biased toward
+    the rat's actual future path (not past path) and toward the remembered HOME goal,
+    even for novel start-goal combinations never previously experienced.
+  regime: Well-trained rats navigating a familiar 2 m × 2 m arena over multiple daily
+    sessions; dorsal hippocampal CA1 recordings during brief immobility events interspersed
+    with active foraging and goal-directed travel.
+  invariants: Place-cell spatial firing fields remain stable across sessions; the
+    HOME location is known and predictable within a session but changes daily; the
+    angular displacement metric is rotation- and scale-invariant after normalization;
+    trajectory events are defined by population spiking peaks during immobility regardless
+    of behavioral context.
 failed_attempts:
 - approach: Theta-sequence hypothesis based on phase precession
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Place cells systematically represent positions other than the current location through
-    phase precession relative to theta oscillations, but theta sequences occur during running and cannot
-    be isolated as goal-directed planning events during immobility or decision points.
+  why_it_failed: Place cells systematically represent positions other than the current
+    location through phase precession relative to theta oscillations, but theta sequences
+    occur during running and cannot be isolated as goal-directed planning events during
+    immobility or decision points.
   span: s:004
 - approach: Sleep replay studies in linearly constrained environments
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Replay had primarily been studied in linearly constrained environments such as linear
-    tracks, making it impossible to determine whether sequences could flexibly encode novel trajectories
-    to goals in open space or whether they merely replayed recently traversed paths.
+  why_it_failed: Replay had primarily been studied in linearly constrained environments
+    such as linear tracks, making it impossible to determine whether sequences could
+    flexibly encode novel trajectories to goals in open space or whether they merely
+    replayed recently traversed paths.
   span: s:002
 - approach: Choice-point sweep observations
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Place cell activity appeared to sweep ahead of an animal at a choice point, suggesting
-    a role in evaluating alternatives, but this lacked the spatial resolution and task design needed to
-    dissociate goal-directed planning from simple past-path replay or initiation bias.
+  why_it_failed: Place cell activity appeared to sweep ahead of an animal at a choice
+    point, suggesting a role in evaluating alternatives, but this lacked the spatial
+    resolution and task design needed to dissociate goal-directed planning from simple
+    past-path replay or initiation bias.
   span: s:004
 operator_interface:
   requires:
-  - A spatially distributed arena with multiple distinguishable goal states and at least one goal that
-    varies across trials to prevent initiation-bias confounds
-  - Simultaneous high-density population recordings from enough units (≥100) to support probabilistic
-    position decoding at fine temporal resolution (≤20 ms windows)
-  - A behavioral task that alternates between goal-directed and non-goal-directed phases, enabling separation
-    of goal-relevant from goal-irrelevant trajectory events
-  - Known ground-truth spatial position trajectories (past and future) against which decoded event trajectories
-    can be compared
+  - A spatially distributed arena with multiple distinguishable goal states and at
+    least one goal that varies across trials to prevent initiation-bias confounds
+  - Simultaneous high-density population recordings from enough units (≥100) to support
+    probabilistic position decoding at fine temporal resolution (≤20 ms windows)
+  - A behavioral task that alternates between goal-directed and non-goal-directed
+    phases, enabling separation of goal-relevant from goal-irrelevant trajectory events
+  - Known ground-truth spatial position trajectories (past and future) against which
+    decoded event trajectories can be compared
   produces:
-  - Goal-directed trajectory events identified as population-spike sequences during immobility whose decoded
-    spatial paths are statistically aligned with future behavioral paths rather than past paths
-  - Quantitative angular-displacement metric distinguishing future-path prediction from past-path replay
-    for each event
+  - Goal-directed trajectory events identified as population-spike sequences during
+    immobility whose decoded spatial paths are statistically aligned with future behavioral
+    paths rather than past paths
+  - Quantitative angular-displacement metric distinguishing future-path prediction
+    from past-path replay for each event
   - Evidence of flexible planning over novel start-goal combinations in familiar terrain
   conflicts_with:
-  - Environments with only one or two fixed goal locations where initiation bias cannot be dissociated
-    from goal-directed planning
-  - Populations too sparse for Bayesian decoding (below ~50 well-localized units) to reconstruct position
-    at sub-100 ms resolution
-  - Tasks requiring continuous online trajectory updating during non-goal-directed phases, where predictive
-    alignment degrades
+  - Environments with only one or two fixed goal locations where initiation bias cannot
+    be dissociated from goal-directed planning
+  - Populations too sparse for Bayesian decoding (below ~50 well-localized units)
+    to reconstruct position at sub-100 ms resolution
+  - Tasks requiring continuous online trajectory updating during non-goal-directed
+    phases, where predictive alignment degrades
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: goal_directed_trajectory_prediction_via_angular_alignment
-  abstract_form: 'During quiescent periods, a population of spatially localized neural units is decoded
-    via a memory-less Bayesian estimator into a sequence of position estimates; these decoded trajectories
-    are then compared against both past and future behavioral paths using a normalized angular-displacement
-    metric, and events are partitioned by initiation location to isolate goal-directed prediction from
+  abstract_form: 'During quiescent periods, a population of spatially localized neural
+    units is decoded via a memory-less Bayesian estimator into a sequence of position
+    estimates; these decoded trajectories are then compared against both past and
+    future behavioral paths using a normalized angular-displacement metric, and events
+    are partitioned by initiation location to isolate goal-directed prediction from
     initiation bias.
 
     '
-  before_state: 'A population of spatially tuned units fires stochastically during brief immobility bouts,
-    producing spike trains that encode compressed spatial sequences but whose goal-relevance is ambiguous—each
-    sequence could reflect past-path replay, random reactivation, or goal-directed planning.
+  before_state: 'A population of spatially tuned units fires stochastically during
+    brief immobility bouts, producing spike trains that encode compressed spatial
+    sequences but whose goal-relevance is ambiguous—each sequence could reflect past-path
+    replay, random reactivation, or goal-directed planning.
 
     '
-  obstacle: 'In open environments with multiple potential goals, decoded trajectory events cannot be attributed
-    to goal-directed planning versus past-path replay or initiation-location bias, because (a) linear
-    or single-goal arenas lack the combinatorial diversity to dissociate these hypotheses, and (b) events
-    initiated at the goal location are confounded by residual positional bias.
+  obstacle: 'In open environments with multiple potential goals, decoded trajectory
+    events cannot be attributed to goal-directed planning versus past-path replay
+    or initiation-location bias, because (a) linear or single-goal arenas lack the
+    combinatorial diversity to dissociate these hypotheses, and (b) events initiated
+    at the goal location are confounded by residual positional bias.
 
     '
-  transformation: '(1) Detect candidate events as population-spiking peaks during immobility. (2) Decode
-    each event into a position trajectory via a uniform-prior Bayesian decoder operating on 20 ms sliding
-    windows. (3) Partition events by initiation location (at-goal vs. away-from-goal). (4) For each event,
-    compute normalized angular displacement between the decoded trajectory and both the actual future
-    and past behavioral paths using concentric-ring intersection geometry. (5) Test whether away-from-goal
-    events are statistically concentrated near zero angular displacement to the future path relative to
-    the past path.
+  transformation: '(1) Detect candidate events as population-spiking peaks during
+    immobility. (2) Decode each event into a position trajectory via a uniform-prior
+    Bayesian decoder operating on 20 ms sliding windows. (3) Partition events by initiation
+    location (at-goal vs. away-from-goal). (4) For each event, compute normalized
+    angular displacement between the decoded trajectory and both the actual future
+    and past behavioral paths using concentric-ring intersection geometry. (5) Test
+    whether away-from-goal events are statistically concentrated near zero angular
+    displacement to the future path relative to the past path.
 
     '
-  invariant_exploited: 'The angular-displacement metric is invariant to trajectory speed and temporal
-    scaling—it measures only directional agreement between decoded and actual paths on a unit circle—allowing
-    fair comparison across events of different durations and speeds. The partition by initiation location
-    exploits the asymmetry that events starting away from the goal cannot be explained by initiation bias,
+  invariant_exploited: 'The angular-displacement metric is invariant to trajectory
+    speed and temporal scaling—it measures only directional agreement between decoded
+    and actual paths on a unit circle—allowing fair comparison across events of different
+    durations and speeds. The partition by initiation location exploits the asymmetry
+    that events starting away from the goal cannot be explained by initiation bias,
     isolating genuine goal-directed content.
 
     '
-  cost_paid: 'Requires high-density simultaneous recordings (100–250+ units) for reliable Bayesian decoding;
-    requires a task design with sufficient goal diversity (≥36 distinguishable locations with daily-varying
-    goal) to prevent confounds; requires immobility periods long enough to contain decodable sequences;
-    angular-displacement metric loses temporal ordering information within the trajectory and is sensitive
+  cost_paid: 'Requires high-density simultaneous recordings (100–250+ units) for reliable
+    Bayesian decoding; requires a task design with sufficient goal diversity (≥36
+    distinguishable locations with daily-varying goal) to prevent confounds; requires
+    immobility periods long enough to contain decodable sequences; angular-displacement
+    metric loses temporal ordering information within the trajectory and is sensitive
     to decoder spatial resolution.
 
     '
   preconditions:
-  - At least 100 simultaneously recorded spatially localized units with well-defined place fields
-  - An open arena with multiple distinguishable goal locations, at least one of which varies across trials
+  - At least 100 simultaneously recorded spatially localized units with well-defined
+    place fields
+  - An open arena with multiple distinguishable goal locations, at least one of which
+    varies across trials
   - Behavioral ground-truth trajectories available for both past and future paths
-  - Immobility detection threshold set to cleanly separate replay events from locomotion-driven activity
+  - Immobility detection threshold set to cleanly separate replay events from locomotion-driven
+    activity
   failure_modes:
-  - When the animal continuously updates its planned trajectory during non-goal-directed behavior, predictive
-    alignment degrades because the future path is not stable at the time of the event
-  - If the population is too sparse or place fields are unstable, Bayesian decoding produces noisy trajectories
-    that fail angular-displacement significance tests
-  - In single-goal or linear-track environments, initiation bias and past-path replay cannot be dissociated
-    from goal-directed planning, rendering the angular-displacement comparison uninformative
-  - The method is correlational; it cannot establish causal necessity of the decoded events for goal-directed
-    behavior without perturbation experiments
+  - When the animal continuously updates its planned trajectory during non-goal-directed
+    behavior, predictive alignment degrades because the future path is not stable
+    at the time of the event
+  - If the population is too sparse or place fields are unstable, Bayesian decoding
+    produces noisy trajectories that fail angular-displacement significance tests
+  - In single-goal or linear-track environments, initiation bias and past-path replay
+    cannot be dissociated from goal-directed planning, rendering the angular-displacement
+    comparison uninformative
+  - The method is correlational; it cannot establish causal necessity of the decoded
+    events for goal-directed behavior without perturbation experiments
 sources:
 - id: PMC-3990408
   title: Hippocampal place-cell sequences depict future paths to remembered goals
@@ -199,6 +221,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

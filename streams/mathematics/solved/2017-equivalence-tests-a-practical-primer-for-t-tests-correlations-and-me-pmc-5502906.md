@@ -12,140 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e8f3b8c4d6151770dedab73ad1e628b2f12e3342b5859dc683279a6a0dd31679
-one_sentence_insight: The Two One-Sided Tests (TOST) procedure lets researchers statistically reject effects
-  large enough to matter, providing evidence for the absence of a meaningful effect rather than merely
-  failing to detect one.
-the_trick: TOST inverts standard hypothesis testing by placing the null hypothesis on the presence of
-  a large effect (beyond pre-specified equivalence bounds Δ_L and Δ_U) rather than on zero, then rejecting
-  that null only when the observed data are surprisingly small. Two one-sided tests are performed—one
-  against each bound—and equivalence is declared only when both reject, which is equivalent to checking
-  whether the 90% confidence interval falls entirely within the bounds. This shifts the inferential burden
-  from proving an effect exists to proving it is too small to matter.
-counterfactual: Without TOST, researchers incorrectly interpret non-significant p-values (p > .05) as
-  evidence of "no effect," when in reality the result may simply reflect low statistical power or a sample
-  too small to detect anything. This conflates absence of evidence with evidence of absence, leaving a
-  gap in the scientific toolkit for concluding that meaningful effects are truly missing.
+one_sentence_insight: The Two One-Sided Tests (TOST) procedure lets researchers statistically
+  reject effects large enough to matter, providing evidence for the absence of a meaningful
+  effect rather than merely failing to detect one.
+the_trick: TOST inverts standard hypothesis testing by placing the null hypothesis
+  on the presence of a large effect (beyond pre-specified equivalence bounds Δ_L and
+  Δ_U) rather than on zero, then rejecting that null only when the observed data are
+  surprisingly small. Two one-sided tests are performed—one against each bound—and
+  equivalence is declared only when both reject, which is equivalent to checking whether
+  the 90% confidence interval falls entirely within the bounds. This shifts the inferential
+  burden from proving an effect exists to proving it is too small to matter.
+counterfactual: Without TOST, researchers incorrectly interpret non-significant p-values
+  (p > .05) as evidence of "no effect," when in reality the result may simply reflect
+  low statistical power or a sample too small to detect anything. This conflates absence
+  of evidence with evidence of absence, leaving a gap in the scientific toolkit for
+  concluding that meaningful effects are truly missing.
 enabling_conditions:
-- Pre-specified Smallest Effect Size of Interest (SESOI) to define equivalence bounds before data collection
-- Availability of accessible software (e.g., TOSTER R package, spreadsheet) to perform tests and power
-  analyses
-- Standardized effect sizes (e.g., Cohen's d) that allow cross-study comparability regardless of raw measurement
-  scales
-- Adequate sample size to achieve sufficient power for equivalence testing, which requires more participants
-  than traditional null testing
+- Pre-specified Smallest Effect Size of Interest (SESOI) to define equivalence bounds
+  before data collection
+- Availability of accessible software (e.g., TOSTER R package, spreadsheet) to perform
+  tests and power analyses
+- Standardized effect sizes (e.g., Cohen's d) that allow cross-study comparability
+  regardless of raw measurement scales
+- Adequate sample size to achieve sufficient power for equivalence testing, which
+  requires more participants than traditional null testing
 problem_structure:
-  objects: Observed effect sizes (mean differences, correlations), equivalence bounds (Δ_L, Δ_U) derived
-    from SESOI, standard errors, confidence intervals, and test statistics (t-values) for two one-sided
-    comparisons.
-  unknown: Whether the true population effect size falls within a pre-specified equivalence interval,
-    i.e., whether effects large enough to be practically meaningful can be rejected.
-  constraints: Equivalence bounds must be set a priori based on theoretical or practical relevance; the
-    test requires slightly larger samples than traditional NHST; rejecting large effects does not prove
-    the effect is exactly zero, only that it is small enough to be practically irrelevant.
-  objective: Statistically reject the hypothesis that the true effect is more extreme than the equivalence
-    bounds, thereby supporting the conclusion that any real effect is too small to matter.
-  regime: Finite-sample regime with known or estimable variance; power requirements scale inversely with
-    bound width—narrow bounds near zero demand very large samples (e.g., 1,713 per group for d = 0.1).
-  invariants: The equivalence bounds Δ_L and Δ_U remain fixed once set a priori; the 90% confidence interval
-    equivalence to the two one-sided tests at α = .05 is invariant; the logical structure of rejecting
-    a null of "large effect" rather than "zero effect" is preserved across t-tests, correlations, and
-    meta-analyses.
+  objects: Observed effect sizes (mean differences, correlations), equivalence bounds
+    (Δ_L, Δ_U) derived from SESOI, standard errors, confidence intervals, and test
+    statistics (t-values) for two one-sided comparisons.
+  unknown: Whether the true population effect size falls within a pre-specified equivalence
+    interval, i.e., whether effects large enough to be practically meaningful can
+    be rejected.
+  constraints: Equivalence bounds must be set a priori based on theoretical or practical
+    relevance; the test requires slightly larger samples than traditional NHST; rejecting
+    large effects does not prove the effect is exactly zero, only that it is small
+    enough to be practically irrelevant.
+  objective: Statistically reject the hypothesis that the true effect is more extreme
+    than the equivalence bounds, thereby supporting the conclusion that any real effect
+    is too small to matter.
+  regime: Finite-sample regime with known or estimable variance; power requirements
+    scale inversely with bound width—narrow bounds near zero demand very large samples
+    (e.g., 1,713 per group for d = 0.1).
+  invariants: The equivalence bounds Δ_L and Δ_U remain fixed once set a priori; the
+    90% confidence interval equivalence to the two one-sided tests at α = .05 is invariant;
+    the logical structure of rejecting a null of "large effect" rather than "zero
+    effect" is preserved across t-tests, correlations, and meta-analyses.
 failed_attempts:
-- approach: Reliance on traditional Null Hypothesis Significance Testing (NHST) to conclude absence of
-    effects
+- approach: Reliance on traditional Null Hypothesis Significance Testing (NHST) to
+    conclude absence of effects
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Standard NHST cannot statistically support the hypothesis that a true effect is exactly
-    zero; a non-significant p-value only indicates the data are not surprising under the null, which conflates
-    lack of power with genuine absence of effect.
+  why_it_failed: Standard NHST cannot statistically support the hypothesis that a
+    true effect is exactly zero; a non-significant p-value only indicates the data
+    are not surprising under the null, which conflates lack of power with genuine
+    absence of effect.
   span: s:002
-- approach: Manual inspection and informal claims of "no effect" based on nonsignificant results
+- approach: Manual inspection and informal claims of "no effect" based on nonsignificant
+    results
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Researchers in fields like social psychology routinely used the phrase "no effect" whenever
-    p > .05, but with small samples nonsignificant results are hardly indicative of true absence, and
-    with huge samples trivial effects can be significant yet practically irrelevant.
+  why_it_failed: Researchers in fields like social psychology routinely used the phrase
+    "no effect" whenever p > .05, but with small samples nonsignificant results are
+    hardly indicative of true absence, and with huge samples trivial effects can be
+    significant yet practically irrelevant.
   span: s:004
-- approach: Early attempts to import equivalence testing from pharmacokinetics into psychology
+- approach: Early attempts to import equivalence testing from pharmacokinetics into
+    psychology
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Equivalence bounds in pharmacokinetics were defined in raw scores rather than standardized
-    effect sizes, making them unintuitive for psychologists who need cross-study comparability; additionally,
-    no accessible software existed and no single resource covered power analyses for common designs like
-    t-tests, correlations, and meta-analyses.
+  why_it_failed: Equivalence bounds in pharmacokinetics were defined in raw scores
+    rather than standardized effect sizes, making them unintuitive for psychologists
+    who need cross-study comparability; additionally, no accessible software existed
+    and no single resource covered power analyses for common designs like t-tests,
+    correlations, and meta-analyses.
   span: s:006
-- approach: Reliance on hypothesis significance tests without specifying effect sizes under the alternative
-    hypothesis
+- approach: Reliance on hypothesis significance tests without specifying effect sizes
+    under the alternative hypothesis
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Traditional significance testing only aims to reject a null effect and does not require
-    researchers to think about what effect size under the alternative hypothesis would be worthwhile,
-    leading to imprecise hypotheses and an inability to distinguish "no effect" from "no evidence of an
-    effect."
+  why_it_failed: Traditional significance testing only aims to reject a null effect
+    and does not require researchers to think about what effect size under the alternative
+    hypothesis would be worthwhile, leading to imprecise hypotheses and an inability
+    to distinguish "no effect" from "no evidence of an effect."
   span: s:005
 operator_interface:
   requires:
-  - A pre-specified equivalence bound (SESOI) defining the maximum effect size considered practically
-    meaningful
-  - A test statistic whose sampling distribution under the boundary null is known or approximable (e.g.,
-    t-distribution with computable df)
-  - Sufficient sample size to achieve adequate power against the equivalence boundary (not merely against
-    zero)
+  - A pre-specified equivalence bound (SESOI) defining the maximum effect size considered
+    practically meaningful
+  - A test statistic whose sampling distribution under the boundary null is known
+    or approximable (e.g., t-distribution with computable df)
+  - Sufficient sample size to achieve adequate power against the equivalence boundary
+    (not merely against zero)
   produces:
-  - A binary equivalence verdict (reject or fail to reject the boundary nulls) certifying that the true
-    effect lies within the equivalence interval with (1 − α) confidence
-  - '{''A confidence-interval containment certificate'': ''the (1 − 2α) CI falls entirely within the equivalence
-    bounds''}'
+  - A binary equivalence verdict (reject or fail to reject the boundary nulls) certifying
+    that the true effect lies within the equivalence interval with (1 − α) confidence
+  - '{''A confidence-interval containment certificate'': ''the (1 − 2α) CI falls entirely
+    within the equivalence bounds''}'
   conflicts_with:
-  - Post-hoc or arbitrarily wide equivalence bounds that are not grounded in a pre-registered SESOI
-  - Designs where confounds or poor experimental control could mask true effects, yielding false equivalence
+  - Post-hoc or arbitrarily wide equivalence bounds that are not grounded in a pre-registered
+    SESOI
+  - Designs where confounds or poor experimental control could mask true effects,
+    yielding false equivalence
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce the problem of supporting "absence of a meaningful effect" to two standard one-sided
-    hypothesis tests against pre-specified boundary nulls, rejecting each null only when the observed
-    statistic is surprisingly small relative to the boundary.
+  abstract_form: 'Reduce the problem of supporting "absence of a meaningful effect"
+    to two standard one-sided hypothesis tests against pre-specified boundary nulls,
+    rejecting each null only when the observed statistic is surprisingly small relative
+    to the boundary.
 
     '
-  before_state: 'A test statistic computed under a point-null hypothesis (effect = 0) yields a p-value;
-    the researcher must decide whether a non-significant result constitutes evidence of absence, but standard
-    NHST cannot formally support the null — it can only fail to reject it.
+  before_state: 'A test statistic computed under a point-null hypothesis (effect =
+    0) yields a p-value; the researcher must decide whether a non-significant result
+    constitutes evidence of absence, but standard NHST cannot formally support the
+    null — it can only fail to reject it.
 
     '
-  obstacle: 'The logical asymmetry of NHST: a non-significant p-value is equally consistent with a true
-    zero effect and with a true non-zero effect that the test lacked power to detect, making it impossible
-    to distinguish "no effect" from "no evidence of an effect."
+  obstacle: 'The logical asymmetry of NHST: a non-significant p-value is equally consistent
+    with a true zero effect and with a true non-zero effect that the test lacked power
+    to detect, making it impossible to distinguish "no effect" from "no evidence of
+    an effect."
 
     '
-  transformation: 'Invert the hypothesis-testing logic by replacing the point-null (effect = 0) with a
-    composite null (|effect| ≥ Δ), then perform two one-sided tests — one against the lower bound Δ_L
-    and one against the upper bound Δ_U — each using the standard test statistic shifted by the boundary
-    value rather than by zero. Equivalence is declared only when both boundary nulls are rejected at level
-    α, which is equivalent to the (1 − 2α) confidence interval falling entirely within [Δ_L, Δ_U].
+  transformation: 'Invert the hypothesis-testing logic by replacing the point-null
+    (effect = 0) with a composite null (|effect| ≥ Δ), then perform two one-sided
+    tests — one against the lower bound Δ_L and one against the upper bound Δ_U —
+    each using the standard test statistic shifted by the boundary value rather than
+    by zero. Equivalence is declared only when both boundary nulls are rejected at
+    level α, which is equivalent to the (1 − 2α) confidence interval falling entirely
+    within [Δ_L, Δ_U].
 
     '
-  invariant_exploited: 'The duality between confidence intervals and hypothesis tests: a (1 − 2α) CI that
-    excludes both equivalence bounds is logically equivalent to rejecting both one-sided boundary nulls
-    at level α, allowing the two-test procedure to inherit the exact sampling distribution of the original
-    statistic without requiring a new distributional theory.
+  invariant_exploited: 'The duality between confidence intervals and hypothesis tests:
+    a (1 − 2α) CI that excludes both equivalence bounds is logically equivalent to
+    rejecting both one-sided boundary nulls at level α, allowing the two-test procedure
+    to inherit the exact sampling distribution of the original statistic without requiring
+    a new distributional theory.
 
     '
-  cost_paid: 'Increased sample size requirement relative to standard NHST: achieving 80% power to reject
-    an effect of moderate magnitude demands substantially more observations than a traditional test; narrow
-    equivalence bounds (close to zero) drive required N toward impracticality (e.g., N ≈ 1,700 per group
-    for d = 0.1).
+  cost_paid: 'Increased sample size requirement relative to standard NHST: achieving
+    80% power to reject an effect of moderate magnitude demands substantially more
+    observations than a traditional test; narrow equivalence bounds (close to zero)
+    drive required N toward impracticality (e.g., N ≈ 1,700 per group for d = 0.1).
 
     '
   preconditions:
   - A pre-specified SESOI defining equivalence bounds Δ_L and Δ_U before data collection
-  - A known or approximable sampling distribution for the test statistic under the boundary null (e.g.,
-    central t-distribution)
-  - Sufficient statistical power to reject the boundary nulls (not merely the point null)
+  - A known or approximable sampling distribution for the test statistic under the
+    boundary null (e.g., central t-distribution)
+  - Sufficient statistical power to reject the boundary nulls (not merely the point
+    null)
   failure_modes:
-  - Post-hoc or arbitrarily wide equivalence bounds collapse the test into a rubber stamp for any observed
-    effect
-  - Confounded or poorly controlled designs can suppress true effects, producing false equivalence verdicts
-  - Standardized effect sizes (e.g., Cohen's d) can be misleading when the pooled standard deviation varies
-    across studies, making the same raw difference appear equivalent in one context and not in another
+  - Post-hoc or arbitrarily wide equivalence bounds collapse the test into a rubber
+    stamp for any observed effect
+  - Confounded or poorly controlled designs can suppress true effects, producing false
+    equivalence verdicts
+  - Standardized effect sizes (e.g., Cohen's d) can be misleading when the pooled
+    standard deviation varies across studies, making the same raw difference appear
+    equivalent in one context and not in another
 sources:
 - id: PMC-5502906
   title: 'Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses'
@@ -188,6 +211,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

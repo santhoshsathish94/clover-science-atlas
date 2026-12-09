@@ -12,159 +12,179 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: ddd80cce081ae474d1e532b28f5b2c5969471544bc294314f6d69023da43641e
-one_sentence_insight: A global river-plastic flux map can be built from three geospatial layers—population
-  density, mismanaged-waste rates, and monthly runoff—calibrated against just 30 field observations.
-the_trick: Instead of requiring direct measurements on every river, the authors accumulate mismanaged
-  plastic waste mass along natural drainage networks derived from satellite topography, then scale the
-  accumulated mass by a power-law function of monthly catchment runoff, yielding the single parametric
-  equation M_out = k · M_mpw · R^a. The two free parameters k and a are fitted by log-linear regression
-  on a sparse set of 30 field records from 13 rivers, achieving r² = 0.93.
-counterfactual: 'Without the runoff exponent a, the model would miss the dominant seasonal signal: over
-  74.5% of global river plastic input occurs between May and October, driven by monsoon rainfall pulses
-  that amplify plastic mobilization by orders of magnitude between wet and dry months. A linear or constant
-  scaling would collapse all temporal dynamics into a single annual average.'
+one_sentence_insight: A global river-plastic flux map can be built from three geospatial
+  layers—population density, mismanaged-waste rates, and monthly runoff—calibrated
+  against just 30 field observations.
+the_trick: Instead of requiring direct measurements on every river, the authors accumulate
+  mismanaged plastic waste mass along natural drainage networks derived from satellite
+  topography, then scale the accumulated mass by a power-law function of monthly catchment
+  runoff, yielding the single parametric equation M_out = k · M_mpw · R^a. The two
+  free parameters k and a are fitted by log-linear regression on a sparse set of 30
+  field records from 13 rivers, achieving r² = 0.93.
+counterfactual: 'Without the runoff exponent a, the model would miss the dominant
+  seasonal signal: over 74.5% of global river plastic input occurs between May and
+  October, driven by monsoon rainfall pulses that amplify plastic mobilization by
+  orders of magnitude between wet and dry months. A linear or constant scaling would
+  collapse all temporal dynamics into a single annual average.'
 enabling_conditions:
-- Global gridded population density and per-capita waste generation rates available for 182 countries
-- Satellite-derived digital elevation model enabling flow-accumulation routing of waste mass through natural
-  drainage networks
-- GLDAS/NOAH land surface model providing monthly catchment runoff at quarter-degree resolution with validated
-  seasonal timing
-- A sparse but geographically distributed set of 30 field observations from 13 rivers sufficient to calibrate
-  two free parameters
-- Artificial barriers (dams ≥ 15 m or reservoir capacity > 3 million m³) identifiable from geospatial
-  databases to act as complete sinks
+- Global gridded population density and per-capita waste generation rates available
+  for 182 countries
+- Satellite-derived digital elevation model enabling flow-accumulation routing of
+  waste mass through natural drainage networks
+- GLDAS/NOAH land surface model providing monthly catchment runoff at quarter-degree
+  resolution with validated seasonal timing
+- A sparse but geographically distributed set of 30 field observations from 13 rivers
+  sufficient to calibrate two free parameters
+- Artificial barriers (dams ≥ 15 m or reservoir capacity > 3 million m³) identifiable
+  from geospatial databases to act as complete sinks
 problem_structure:
-  objects: A global grid of catchment-level mismanaged plastic waste mass (tonnes/year), a directed drainage
-    network derived from topography, monthly catchment runoff fields (mm/day), and a sparse calibration
-    dataset of 30 heterogeneous field observations converted to mass flux.
-  unknown: The daily plastic mass flux M_out at each river mouth as a function of upstream accumulated
-    mismanaged waste mass M_mpw and monthly runoff R, plus the global annual total and its seasonal distribution.
-  constraints: Waste mass must accumulate only along natural drainage paths downstream of artificial barriers,
-    which act as complete sinks. The parametric form is a power law with two free parameters. Calibration
-    data are heterogeneous in units, sampling design, and spatial coverage, requiring standardization
-    of micro-to-macro ratios and particle masses.
-  objective: Produce a globally comparable, spatially resolved, seasonally resolved estimate of riverine
-    plastic mass flux to the ocean by fitting a two-parameter power-law model to sparse field data and
-    extrapolating across all 40,760 watersheds.
-  regime: Global scale with quarter-degree spatial resolution and monthly temporal resolution; calibration
-    regime is data-sparse (30 observations from 13 rivers) relative to the 40,760 catchments being predicted.
-  invariants: Total mismanaged plastic waste generated per catchment is conserved along drainage paths
-    (modulo dam interception). The power-law exponent a > 1 is invariant across the calibration dataset,
-    encoding a superlinear amplification of runoff on plastic mobilization.
+  objects: A global grid of catchment-level mismanaged plastic waste mass (tonnes/year),
+    a directed drainage network derived from topography, monthly catchment runoff
+    fields (mm/day), and a sparse calibration dataset of 30 heterogeneous field observations
+    converted to mass flux.
+  unknown: The daily plastic mass flux M_out at each river mouth as a function of
+    upstream accumulated mismanaged waste mass M_mpw and monthly runoff R, plus the
+    global annual total and its seasonal distribution.
+  constraints: Waste mass must accumulate only along natural drainage paths downstream
+    of artificial barriers, which act as complete sinks. The parametric form is a
+    power law with two free parameters. Calibration data are heterogeneous in units,
+    sampling design, and spatial coverage, requiring standardization of micro-to-macro
+    ratios and particle masses.
+  objective: Produce a globally comparable, spatially resolved, seasonally resolved
+    estimate of riverine plastic mass flux to the ocean by fitting a two-parameter
+    power-law model to sparse field data and extrapolating across all 40,760 watersheds.
+  regime: Global scale with quarter-degree spatial resolution and monthly temporal
+    resolution; calibration regime is data-sparse (30 observations from 13 rivers)
+    relative to the 40,760 catchments being predicted.
+  invariants: Total mismanaged plastic waste generated per catchment is conserved
+    along drainage paths (modulo dam interception). The power-law exponent a > 1 is
+    invariant across the calibration dataset, encoding a superlinear amplification
+    of runoff on plastic mobilization.
 failed_attempts:
-- approach: Direct extrapolation of local freshwater micro-plastic concentration measurements to global
-    scale
+- approach: Direct extrapolation of local freshwater micro-plastic concentration measurements
+    to global scale
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior studies varied substantially in sampling design, devices, and reported units, and
-    observed plastic concentrations differed by several orders of magnitude between rivers, making direct
-    extrapolation to a global scale impossible without a mechanistic transport model linking waste generation,
-    drainage topology, and hydrology.
+  why_it_failed: Prior studies varied substantially in sampling design, devices, and
+    reported units, and observed plastic concentrations differed by several orders
+    of magnitude between rivers, making direct extrapolation to a global scale impossible
+    without a mechanistic transport model linking waste generation, drainage topology,
+    and hydrology.
   span: s:005
 - approach: Single-point or single-time measurements at fixed river locations
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: A study in California found up to three orders of magnitude differences between plastic
-    concentrations measured at different time periods at the same location, implying that runoff plays
-    an important role in transport but that single-point measurements cannot capture temporal dynamics
-    needed for a seasonally resolved global estimate.
+  why_it_failed: A study in California found up to three orders of magnitude differences
+    between plastic concentrations measured at different time periods at the same
+    location, implying that runoff plays an important role in transport but that single-point
+    measurements cannot capture temporal dynamics needed for a seasonally resolved
+    global estimate.
   span: s:006
-- approach: Local statistical correlations between surface plastic concentration and population density
-    or urbanization
+- approach: Local statistical correlations between surface plastic concentration and
+    population density or urbanization
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Surface plastic concentrations showed statistically significant correlation with human
-    population densities and proportion of urban development, but these correlations were local and could
-    not be scaled globally without a mechanistic transport model that accounts for drainage networks,
-    barriers, and hydrological seasonality.
+  why_it_failed: Surface plastic concentrations showed statistically significant correlation
+    with human population densities and proportion of urban development, but these
+    correlations were local and could not be scaled globally without a mechanistic
+    transport model that accounts for drainage networks, barriers, and hydrological
+    seasonality.
   span: s:007
 operator_interface:
   requires:
-  - A directed acyclic drainage network derived from a topographic elevation model with defined flow-accumulation
-    paths
-  - A spatially gridded source-mass field (mass per unit area per unit time) co-registered to the same
-    grid as the drainage network
-  - A spatially gridded hydrological driver field (e.g., runoff, discharge) on the same grid and temporal
-    resolution
-  - A sparse set of field observations with standardized units, covering enough of the driver range to
-    calibrate a power-law exponent
+  - A directed acyclic drainage network derived from a topographic elevation model
+    with defined flow-accumulation paths
+  - A spatially gridded source-mass field (mass per unit area per unit time) co-registered
+    to the same grid as the drainage network
+  - A spatially gridded hydrological driver field (e.g., runoff, discharge) on the
+    same grid and temporal resolution
+  - A sparse set of field observations with standardized units, covering enough of
+    the driver range to calibrate a power-law exponent
   - A barrier/sink mask identifying locations where accumulation is truncated
   produces:
-  - A spatially resolved, temporally resolved mass-flux estimate at every outlet node of the drainage
-    network
-  - A global aggregate flux with bounded uncertainty range from parameter sensitivity analysis
-  - A calibrated power-law relationship (coefficient and exponent) transferable to unobserved catchments
-    sharing the same driver-response structure
+  - A spatially resolved, temporally resolved mass-flux estimate at every outlet node
+    of the drainage network
+  - A global aggregate flux with bounded uncertainty range from parameter sensitivity
+    analysis
+  - A calibrated power-law relationship (coefficient and exponent) transferable to
+    unobserved catchments sharing the same driver-response structure
   conflicts_with:
   - Catchments where the barrier-sink assumption is invalid (partial retention, remobilization)
-  - Source-mass fields dominated by non-surface or non-buoyant transport pathways not captured by the
-    surface-runoff driver
-  - Calibration datasets too small or too spatially clustered to constrain the power-law exponent reliably
+  - Source-mass fields dominated by non-surface or non-buoyant transport pathways
+    not captured by the surface-runoff driver
+  - Calibration datasets too small or too spatially clustered to constrain the power-law
+    exponent reliably
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a globally heterogeneous, unit-inconsistent, sparsely observed flux-estimation
-    problem to a single parametric power-law equation by accumulating a gridded source field along a topographic
-    drainage network, modulating by a hydrological driver raised to a calibrated exponent, and fitting
-    two free parameters to a small standardized calibration set.
+  abstract_form: 'Reduce a globally heterogeneous, unit-inconsistent, sparsely observed
+    flux-estimation problem to a single parametric power-law equation by accumulating
+    a gridded source field along a topographic drainage network, modulating by a hydrological
+    driver raised to a calibrated exponent, and fitting two free parameters to a small
+    standardized calibration set.
 
     '
-  before_state: 'A set of local, methodologically inconsistent field observations of a scalar quantity
-    (e.g., concentration in mixed units) scattered across a heterogeneous domain, with no mechanistic
-    transport model linking upstream source generation to downstream flux, and no way to extrapolate to
-    unobserved locations.
+  before_state: 'A set of local, methodologically inconsistent field observations
+    of a scalar quantity (e.g., concentration in mixed units) scattered across a heterogeneous
+    domain, with no mechanistic transport model linking upstream source generation
+    to downstream flux, and no way to extrapolate to unobserved locations.
 
     '
-  obstacle: 'Direct global extrapolation is blocked by three compounding barriers: (1) observations use
-    incompatible units and sampling designs, (2) observed values span orders of magnitude driven by unmeasured
-    covariates, and (3) single-point measurements cannot capture temporal dynamics, making any static
-    scaling law appear to fail.
+  obstacle: 'Direct global extrapolation is blocked by three compounding barriers:
+    (1) observations use incompatible units and sampling designs, (2) observed values
+    span orders of magnitude driven by unmeasured covariates, and (3) single-point
+    measurements cannot capture temporal dynamics, making any static scaling law appear
+    to fail.
 
     '
-  transformation: '(a) Convert heterogeneous observations to a common mass-flux unit via a standardization
-    layer (numerical-to-mass conversion, depth-discharge regression). (b) Accumulate a gridded source-mass
-    field along a topographic flow network, truncating at barrier nodes treated as complete sinks, yielding
-    a catchment-integrated upstream mass. (c) Fit a two-parameter power law M_out = k · M_source · R^a
-    by log-linear regression on the standardized calibration set, where R is a gridded hydrological driver.
-    (d) Apply the fitted equation to all catchments to produce a spatially and temporally resolved flux
-    field.
+  transformation: '(a) Convert heterogeneous observations to a common mass-flux unit
+    via a standardization layer (numerical-to-mass conversion, depth-discharge regression).
+    (b) Accumulate a gridded source-mass field along a topographic flow network, truncating
+    at barrier nodes treated as complete sinks, yielding a catchment-integrated upstream
+    mass. (c) Fit a two-parameter power law M_out = k · M_source · R^a by log-linear
+    regression on the standardized calibration set, where R is a gridded hydrological
+    driver. (d) Apply the fitted equation to all catchments to produce a spatially
+    and temporally resolved flux field.
 
     '
-  invariant_exploited: 'The power-law scaling exponent a > 1 captures a superlinear driver-response relationship
-    that is invariant across catchments once source mass is correctly accumulated along the drainage topology;
-    the drainage network itself provides a natural conservation-of-path invariant (mass flows downhill
-    along defined paths, never laterally).
+  invariant_exploited: 'The power-law scaling exponent a > 1 captures a superlinear
+    driver-response relationship that is invariant across catchments once source mass
+    is correctly accumulated along the drainage topology; the drainage network itself
+    provides a natural conservation-of-path invariant (mass flows downhill along defined
+    paths, never laterally).
 
     '
-  cost_paid: '(1) Calibration relies on only ~30 observations from ~13 rivers, so the fitted exponent
-    carries wide uncertainty bounds (sensitivity analysis spans ~2× in total flux). (2) The barrier-as-complete-sink
-    assumption discards all mass upstream of dams without accounting for partial leakage or remobilization.
-    (3) The power-law form assumes a single universal exponent, ignoring catchment-specific fragmentation
-    rates, sink processes, or source-type heterogeneity. (4) Surface-only transport is assumed, neglecting
-    buoyant or non-buoyant subsurface pathways.
+  cost_paid: '(1) Calibration relies on only ~30 observations from ~13 rivers, so
+    the fitted exponent carries wide uncertainty bounds (sensitivity analysis spans
+    ~2× in total flux). (2) The barrier-as-complete-sink assumption discards all mass
+    upstream of dams without accounting for partial leakage or remobilization. (3)
+    The power-law form assumes a single universal exponent, ignoring catchment-specific
+    fragmentation rates, sink processes, or source-type heterogeneity. (4) Surface-only
+    transport is assumed, neglecting buoyant or non-buoyant subsurface pathways.
 
     '
   preconditions:
-  - A digital elevation model sufficient to derive a topologically correct drainage network with flow-accumulation
-    paths
-  - A spatially resolved source-generation field (mass per area per time) available at global or continental
-    scale
-  - A hydrological driver field (runoff or discharge) with sufficient temporal resolution to capture seasonal
-    dynamics
+  - A digital elevation model sufficient to derive a topologically correct drainage
+    network with flow-accumulation paths
+  - A spatially resolved source-generation field (mass per area per time) available
+    at global or continental scale
+  - A hydrological driver field (runoff or discharge) with sufficient temporal resolution
+    to capture seasonal dynamics
   - A barrier/sink inventory identifying locations where accumulation should be truncated
-  - A minimum of ~10–30 standardized field observations spanning the range of the hydrological driver
-    to constrain two free parameters
+  - A minimum of ~10–30 standardized field observations spanning the range of the
+    hydrological driver to constrain two free parameters
   failure_modes:
-  - If the drainage network is topologically incorrect (e.g., flat deltas, artificial channels), accumulated
-    mass is routed to wrong outlets
-  - If the barrier-sink assumption is violated (partial retention, episodic remobilization), upstream
-    mass is systematically undercounted at downstream outlets
-  - If the calibration set is too small or spatially clustered, the power-law exponent is poorly constrained
-    and extrapolation to unobserved climate zones is unreliable
-  - If the dominant transport pathway is not surface-water-mediated (e.g., wind-blown, subsurface, direct
-    marine dumping), the hydrological driver R is irrelevant and the power law collapses
-  - If source composition varies dramatically across catchments (e.g., primary microplastics vs. fragmented
-    macroplastics), the standardization conversion factor introduces catchment-specific bias not captured
-    by the global sensitivity analysis
+  - If the drainage network is topologically incorrect (e.g., flat deltas, artificial
+    channels), accumulated mass is routed to wrong outlets
+  - If the barrier-sink assumption is violated (partial retention, episodic remobilization),
+    upstream mass is systematically undercounted at downstream outlets
+  - If the calibration set is too small or spatially clustered, the power-law exponent
+    is poorly constrained and extrapolation to unobserved climate zones is unreliable
+  - If the dominant transport pathway is not surface-water-mediated (e.g., wind-blown,
+    subsurface, direct marine dumping), the hydrological driver R is irrelevant and
+    the power law collapses
+  - If source composition varies dramatically across catchments (e.g., primary microplastics
+    vs. fragmented macroplastics), the standardization conversion factor introduces
+    catchment-specific bias not captured by the global sensitivity analysis
 sources:
 - id: PMC-5467230
   title: River plastic emissions to the world’s oceans
@@ -214,6 +234,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

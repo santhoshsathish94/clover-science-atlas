@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1911.03858
 kind: solved_problem
-title: 'Arıkan meets Shannon: Polar codes with near-optimal convergence to channel capacity'
+title: 'Arıkan meets Shannon: Polar codes with near-optimal convergence to channel
+  capacity'
 year: 2019
 streams:
 - computer-science
@@ -12,144 +13,170 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 4083b84f8350a8566bd7dcd51a60e8090e9e6228a7c57497d6fc272bc53bd74f
-one_sentence_insight: Replacing Arıkan's single fixed 2×2 kernel with a per-channel searched ℓ×ℓ kernel
-  achieves near-optimal ℓ^{-1/2} polarization scaling for all BMS channels, yielding a constructive Shannon
-  theorem.
-the_trick: 'The key mechanism is a two-pillar construction: first, a kernel-search algorithm that, for
-  each intermediate channel in the polarization tree, brute-force tests invertible ℓ×ℓ kernels until one
-  satisfies a sharp polarization stop-condition (bit-channels above ℓ·H(W) + ℓ^{1/2}·log³ℓ have entropy
-  ≤ ℓ^{-(logℓ)/4}, those below have entropy ≥ 1 − ℓ^{-(logℓ)/20}). Second, a strong converse for random
-  linear codes on BSCs proves that at rates Ω(ℓ^{-1/2}) above capacity, a random ℓ×ℓ kernel leaves every
-  message bit almost completely unpredictable (conditional entropy ≥ 1 − ℓ^{-O(logℓ)}), which connects
-  Arıkan bit-channel entropy to a random-code decoding problem and guarantees the multiplicative decrease
-  of the polarization potential g_α(h) = (h(1−h))^α drops to ℓ^{-1/2+5α}, essentially the optimal ℓ^{-1/2}
-  scaling.'
-counterfactual: Without the multi-kernel search and the strong converse, one cannot guarantee that a random
-  ℓ×ℓ kernel polarizes every BMS channel sharply enough; prior to this work, near-optimal scaling was
-  known only for the erasure channel via a simple linear-algebra argument, leaving general BMS channels
-  stuck with the slow 2×2 kernel's suboptimal exponent.
+one_sentence_insight: Replacing Arıkan's single fixed 2×2 kernel with a per-channel
+  searched ℓ×ℓ kernel achieves near-optimal ℓ^{-1/2} polarization scaling for all
+  BMS channels, yielding a constructive Shannon theorem.
+the_trick: 'The key mechanism is a two-pillar construction: first, a kernel-search
+  algorithm that, for each intermediate channel in the polarization tree, brute-force
+  tests invertible ℓ×ℓ kernels until one satisfies a sharp polarization stop-condition
+  (bit-channels above ℓ·H(W) + ℓ^{1/2}·log³ℓ have entropy ≤ ℓ^{-(logℓ)/4}, those below
+  have entropy ≥ 1 − ℓ^{-(logℓ)/20}). Second, a strong converse for random linear
+  codes on BSCs proves that at rates Ω(ℓ^{-1/2}) above capacity, a random ℓ×ℓ kernel
+  leaves every message bit almost completely unpredictable (conditional entropy ≥
+  1 − ℓ^{-O(logℓ)}), which connects Arıkan bit-channel entropy to a random-code decoding
+  problem and guarantees the multiplicative decrease of the polarization potential
+  g_α(h) = (h(1−h))^α drops to ℓ^{-1/2+5α}, essentially the optimal ℓ^{-1/2} scaling.'
+counterfactual: Without the multi-kernel search and the strong converse, one cannot
+  guarantee that a random ℓ×ℓ kernel polarizes every BMS channel sharply enough; prior
+  to this work, near-optimal scaling was known only for the erasure channel via a
+  simple linear-algebra argument, leaving general BMS channels stuck with the slow
+  2×2 kernel's suboptimal exponent.
 enabling_conditions:
-- ℓ must be an even power of 2 with logℓ ≥ 11/α and logℓ/(loglogℓ+2) ≥ 3/α, making the kernel search feasible
-  only for large ℓ
-- The strong converse for random linear codes must hold in the non-asymptotic regime for all code lengths
-  above an absolute constant, at rates Ω(ℓ^{-1/2}) above capacity
-- Degraded channel approximations with output alphabet capped at Q = poly(N) must keep per-kernel evaluation
-  polynomial while tracking approximation error Δ ≤ ℓ^{-logℓ}
-- The channel must be a BMS channel (binary-input, memoryless, symmetric) so that the zero-input reduction
-  and typical-set concentration arguments apply
+- ℓ must be an even power of 2 with logℓ ≥ 11/α and logℓ/(loglogℓ+2) ≥ 3/α, making
+  the kernel search feasible only for large ℓ
+- The strong converse for random linear codes must hold in the non-asymptotic regime
+  for all code lengths above an absolute constant, at rates Ω(ℓ^{-1/2}) above capacity
+- Degraded channel approximations with output alphabet capped at Q = poly(N) must
+  keep per-kernel evaluation polynomial while tracking approximation error Δ ≤ ℓ^{-logℓ}
+- The channel must be a BMS channel (binary-input, memoryless, symmetric) so that
+  the zero-input reduction and typical-set concentration arguments apply
 problem_structure:
-  objects: Binary memoryless symmetric (BMS) channels W, binary linear codes parameterized by invertible
-    kernels K over GF(2), Arıkan bit-channels (synthesized sub-channels from recursive channel combining/splitting),
-    polarization potential functions g_α(h) = (h(1−h))^α, and random ℓ×ℓ generator matrices G.
-  unknown: The tightest achievable scaling exponent β in block length N = O(1/δ^β) for constructive codes
-    of rate I(W) − δ on arbitrary BMS channels, where δ is the gap to capacity.
-  constraints: Codes must be binary linear with quasi-linear encoding/decoding complexity; kernels must
-    be invertible over GF(2); the channel is BMS (symmetric, memoryless, binary input); the strong converse
-    requires rates Ω(ℓ^{-1/2}) above capacity; ℓ must be an even power of 2 with logarithmic constraints
-    tied to α.
-  objective: Prove that the multiplicative decrease of the polarization potential per ℓ×ℓ kernel step
-    is bounded by ℓ^{-1/2+5α}, which is essentially the optimal ℓ^{-1/2} scaling, thereby constructing
-    codes with block length O(1/δ^{2+α}) and rate I(W) − δ.
-  regime: Non-asymptotic finite-blocklength regime for each polarization step (kernel size ℓ), combined
-    with the asymptotic N → ∞ regime of recursive polarization; the gap δ → 0 is the asymptotic parameter
-    governing block length growth.
-  invariants: The symmetric capacity I(W) of a BMS channel is preserved under the polarization transform;
-    the total mutual information across all ℓ bit-channels equals ℓ·I(W) (information conservation); the
-    potential function g_α is a concave function of h(1−h) that monotonically decreases under polarization.
+  objects: Binary memoryless symmetric (BMS) channels W, binary linear codes parameterized
+    by invertible kernels K over GF(2), Arıkan bit-channels (synthesized sub-channels
+    from recursive channel combining/splitting), polarization potential functions
+    g_α(h) = (h(1−h))^α, and random ℓ×ℓ generator matrices G.
+  unknown: The tightest achievable scaling exponent β in block length N = O(1/δ^β)
+    for constructive codes of rate I(W) − δ on arbitrary BMS channels, where δ is
+    the gap to capacity.
+  constraints: Codes must be binary linear with quasi-linear encoding/decoding complexity;
+    kernels must be invertible over GF(2); the channel is BMS (symmetric, memoryless,
+    binary input); the strong converse requires rates Ω(ℓ^{-1/2}) above capacity;
+    ℓ must be an even power of 2 with logarithmic constraints tied to α.
+  objective: Prove that the multiplicative decrease of the polarization potential
+    per ℓ×ℓ kernel step is bounded by ℓ^{-1/2+5α}, which is essentially the optimal
+    ℓ^{-1/2} scaling, thereby constructing codes with block length O(1/δ^{2+α}) and
+    rate I(W) − δ.
+  regime: Non-asymptotic finite-blocklength regime for each polarization step (kernel
+    size ℓ), combined with the asymptotic N → ∞ regime of recursive polarization;
+    the gap δ → 0 is the asymptotic parameter governing block length growth.
+  invariants: The symmetric capacity I(W) of a BMS channel is preserved under the
+    polarization transform; the total mutual information across all ℓ bit-channels
+    equals ℓ·I(W) (information conservation); the potential function g_α is a concave
+    function of h(1−h) that monotonically decreases under polarization.
 failed_attempts:
-- approach: Arıkan's original single 2×2 kernel A₂ = [[1,0],[1,1]] applied recursively for all BMS channels
+- approach: Arıkan's original single 2×2 kernel A₂ = [[1,0],[1,1]] applied recursively
+    for all BMS channels
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The 2×2 kernel yields a multiplicative decrease in polarization that is too slow for
-    general BMS channels, resulting in a scaling exponent worse than the optimal O(1/δ²) dependence on
-    the gap δ; near-optimal scaling was known only for the erasure channel.
+  why_it_failed: The 2×2 kernel yields a multiplicative decrease in polarization that
+    is too slow for general BMS channels, resulting in a scaling exponent worse than
+    the optimal O(1/δ²) dependence on the gap δ; near-optimal scaling was known only
+    for the erasure channel.
   span: s:022
-- approach: Simply using larger fixed kernels without a search or strong converse guarantee
+- approach: Simply using larger fixed kernels without a search or strong converse
+    guarantee
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without proving that a random ℓ×ℓ kernel produces a sharp transition (almost all bit-channels
-    nearly noiseless or nearly useless with only ~ℓ^{1/2} in the middle), one cannot guarantee that larger
-    kernels polarize every BMS channel sharply enough; the sharp transition for general BMS channels required
-    a strong converse for random linear codes that did not previously exist.
+  why_it_failed: Without proving that a random ℓ×ℓ kernel produces a sharp transition
+    (almost all bit-channels nearly noiseless or nearly useless with only ~ℓ^{1/2}
+    in the middle), one cannot guarantee that larger kernels polarize every BMS channel
+    sharply enough; the sharp transition for general BMS channels required a strong
+    converse for random linear codes that did not previously exist.
   span: s:038
-- approach: Linear-algebra argument on observed bits (erasure-channel-specific sharp transition proof)
+- approach: Linear-algebra argument on observed bits (erasure-channel-specific sharp
+    transition proof)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The simple linear-algebra argument that established sharp polarization for the erasure
-    channel does not extend to general BMS channels, where the proof required a fundamentally different
-    tool—the strong converse for random linear codes showing that at rates slightly above capacity, even
-    a single message bit remains almost completely unpredictable.
+  why_it_failed: The simple linear-algebra argument that established sharp polarization
+    for the erasure channel does not extend to general BMS channels, where the proof
+    required a fundamentally different tool—the strong converse for random linear
+    codes showing that at rates slightly above capacity, even a single message bit
+    remains almost completely unpredictable.
   span: s:042
 operator_interface:
   requires:
-  - A channel or noisy function with bounded output alphabet (or a degraded approximation capping alphabet
-    size at poly(N))
-  - A target gap δ > 0 and a tunable exponent α controlling the potential-function sharpness
-  - Kernel size ℓ that is an even power of 2 with log ℓ ≥ 11/α (computationally expensive for small α)
+  - A channel or noisy function with bounded output alphabet (or a degraded approximation
+    capping alphabet size at poly(N))
+  - A target gap δ > 0 and a tunable exponent α controlling the potential-function
+    sharpness
+  - Kernel size ℓ that is an even power of 2 with log ℓ ≥ 11/α (computationally expensive
+    for small α)
   produces:
-  - Binary linear codes of block length O(1/δ^{2+α}) and rate I(W) − δ with quasi-linear encoding/decoding
-    complexity
-  - A constructive proof that block length scales as O(1/δ²) (Shannon-optimal exponent) for all BMS channels
-  - Per-level kernel assignments and sub-channel entropies forming a recursive polarization tree
+  - Binary linear codes of block length O(1/δ^{2+α}) and rate I(W) − δ with quasi-linear
+    encoding/decoding complexity
+  - A constructive proof that block length scales as O(1/δ²) (Shannon-optimal exponent)
+    for all BMS channels
+  - Per-level kernel assignments and sub-channel entropies forming a recursive polarization
+    tree
   conflicts_with:
-  - Channels whose entropy is extremely close to 0 or 1 (falls back to tensor powers of the 2×2 kernel)
-  - Regimes requiring polynomially small error probability (achieves only inverse sub-exponential exp(−N^α))
-  - Practical deployment at small α where ℓ becomes astronomically large, making brute-force kernel search
-    infeasible
+  - Channels whose entropy is extremely close to 0 or 1 (falls back to tensor powers
+    of the 2×2 kernel)
+  - Regimes requiring polynomially small error probability (achieves only inverse
+    sub-exponential exp(−N^α))
+  - Practical deployment at small α where ℓ becomes astronomically large, making brute-force
+    kernel search infeasible
 operator_card:
   operator_class: error_correction_or_channel_polarization
-  abstract_form: 'A recursive splitting operator partitions a noisy channel into ℓ sub-channels via a
-    searched local kernel, driving each sub-channel''s potential function g_α(h) = (h(1−h))^α toward 0
-    or 1 at a multiplicative rate of ℓ^{−1/2+5α} per level, achieving near-optimal constructive convergence
-    to channel capacity.
+  abstract_form: 'A recursive splitting operator partitions a noisy channel into ℓ
+    sub-channels via a searched local kernel, driving each sub-channel''s potential
+    function g_α(h) = (h(1−h))^α toward 0 or 1 at a multiplicative rate of ℓ^{−1/2+5α}
+    per level, achieving near-optimal constructive convergence to channel capacity.
 
     '
-  before_state: 'A single noisy channel W with capacity I(W) < 1 and a target rate R = I(W) − δ, where
-    δ > 0 is the desired gap to capacity. No efficient encoding or decoding scheme is known that achieves
-    block length O(1/δ²).
+  before_state: 'A single noisy channel W with capacity I(W) < 1 and a target rate
+    R = I(W) − δ, where δ > 0 is the desired gap to capacity. No efficient encoding
+    or decoding scheme is known that achieves block length O(1/δ²).
 
     '
-  obstacle: 'A single fixed 2×2 kernel produces a multiplicative decrease in polarization potential that
-    is too slow for general channels (scaling worse than the optimal ℓ^{−1/2}). Simply enlarging the kernel
-    without proving a sharp transition (strong converse) for random linear codes leaves the scaling exponent
-    uncontrolled.
+  obstacle: 'A single fixed 2×2 kernel produces a multiplicative decrease in polarization
+    potential that is too slow for general channels (scaling worse than the optimal
+    ℓ^{−1/2}). Simply enlarging the kernel without proving a sharp transition (strong
+    converse) for random linear codes leaves the scaling exponent uncontrolled.
 
     '
-  transformation: '(1) Search over all invertible ℓ×ℓ kernels over GF(2) for one satisfying a polarization
-    stop-condition on bit-channel entropies. (2) Prove via a strong converse for random linear codes (concentration
-    of conditional entropy on a typical set) that a random kernel satisfies the stop-condition with high
-    probability. (3) Recursively apply per-level searched kernels in a polarization tree, capping output
-    alphabet size at poly(N) via degraded approximation, to achieve multiplicative potential decrease
-    of ℓ^{−1/2+5α} per level.
+  transformation: '(1) Search over all invertible ℓ×ℓ kernels over GF(2) for one satisfying
+    a polarization stop-condition on bit-channel entropies. (2) Prove via a strong
+    converse for random linear codes (concentration of conditional entropy on a typical
+    set) that a random kernel satisfies the stop-condition with high probability.
+    (3) Recursively apply per-level searched kernels in a polarization tree, capping
+    output alphabet size at poly(N) via degraded approximation, to achieve multiplicative
+    potential decrease of ℓ^{−1/2+5α} per level.
 
     '
-  invariant_exploited: 'The linearity of the random linear code over GF(2) combined with the additive
-    structure of BMS channels allows reduction to zero-input transmission, where concentration inequalities
-    (Chebyshev + union bound on weight-tail events) force the conditional entropy of each undecoded bit
-    to concentrate near 0 or 1, establishing a sharp polarization transition.
+  invariant_exploited: 'The linearity of the random linear code over GF(2) combined
+    with the additive structure of BMS channels allows reduction to zero-input transmission,
+    where concentration inequalities (Chebyshev + union bound on weight-tail events)
+    force the conditional entropy of each undecoded bit to concentrate near 0 or 1,
+    establishing a sharp polarization transition.
 
     '
-  cost_paid: 'Brute-force search over all invertible ℓ×ℓ kernels (exponential in ℓ²); degraded channel
-    approximation introduces error Δ ≤ ℓ^{−log ℓ} per level that must be tracked through the recursive
-    tree; final error probability is inverse sub-exponential exp(−N^α) rather than polynomial; ℓ must
-    be astronomically large for small α (e.g., log ℓ ≥ 1100 for α = 0.01).
+  cost_paid: 'Brute-force search over all invertible ℓ×ℓ kernels (exponential in ℓ²);
+    degraded channel approximation introduces error Δ ≤ ℓ^{−log ℓ} per level that
+    must be tracked through the recursive tree; final error probability is inverse
+    sub-exponential exp(−N^α) rather than polynomial; ℓ must be astronomically large
+    for small α (e.g., log ℓ ≥ 1100 for α = 0.01).
 
     '
   preconditions:
-  - Channel is a BMS channel (binary-input, memoryless, symmetric) with bounded or approximable output
-    alphabet
-  - Kernel size ℓ is an even power of 2 with log ℓ ≥ 11/α and log ℓ / (log log ℓ + 2) ≥ 3/α
-  - Target operating rate is Ω(ℓ^{−1/2}) above capacity (required for the strong converse to hold)
+  - Channel is a BMS channel (binary-input, memoryless, symmetric) with bounded or
+    approximable output alphabet
+  - Kernel size ℓ is an even power of 2 with log ℓ ≥ 11/α and log ℓ / (log log ℓ +
+    2) ≥ 3/α
+  - Target operating rate is Ω(ℓ^{−1/2}) above capacity (required for the strong converse
+    to hold)
   failure_modes:
-  - Channel entropy extremely close to 0 or 1 causes the kernel search to degenerate; falls back to tensor
-    powers of the 2×2 kernel relying on suction-at-the-ends
-  - For small α, the required ℓ is so large that brute-force kernel search is computationally infeasible
-  - Approximation error from output-alphabet capping accumulates through deep recursion levels, potentially
-    degrading the polarization rate
-  - Does not achieve polynomially small error probability; only inverse sub-exponential decay is guaranteed
+  - Channel entropy extremely close to 0 or 1 causes the kernel search to degenerate;
+    falls back to tensor powers of the 2×2 kernel relying on suction-at-the-ends
+  - For small α, the required ℓ is so large that brute-force kernel search is computationally
+    infeasible
+  - Approximation error from output-alphabet capping accumulates through deep recursion
+    levels, potentially degrading the polarization rate
+  - Does not achieve polynomially small error probability; only inverse sub-exponential
+    decay is guaranteed
 sources:
 - id: ARXIV-1911.03858
-  title: 'Arıkan meets Shannon: Polar codes with near-optimal convergence to channel capacity'
+  title: 'Arıkan meets Shannon: Polar codes with near-optimal convergence to channel
+    capacity'
   url: https://arxiv.org/abs/1911.03858
 solves:
 - P-ar-kan-meets-shannon-polar-codes-with-near-optimal-conve
@@ -194,6 +221,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

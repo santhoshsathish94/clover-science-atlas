@@ -12,148 +12,171 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 18df5089c3fe1bd067e139a2c4e32c6263118c0729c0d4245811b18bbe67c921
-one_sentence_insight: Global glacier mass loss accelerated by roughly 30% between 2000–2004 and 2015–2018,
-  driven by atmospheric warming rather than precipitation change.
-the_trick: Co-register heterogeneous satellite DEMs (ASTER, ArcticDEM, REMA) to a common TanDEM-X reference
-  using basin-hopping optimization over ice-free terrain, then fill temporal gaps with Gaussian-process
-  interpolation whose error model is calibrated on empirical variance from ice-free ground. Independent
-  laser altimetry from 25 million ICESat/IceBridge measurements validates the interpolated field, and
-  a seven-scale spherical variogram captures spatial error correlations up to 500 km, making the global
-  acceleration signal statistically resolvable.
-counterfactual: Without multi-source DEM co-registration and GP interpolation, the global record would
-  remain a patchwork of sparse regional studies with unquantified inter-source biases, making it impossible
-  to detect the temporal acceleration or attribute it to temperature versus precipitation at planetary
-  scale.
+one_sentence_insight: Global glacier mass loss accelerated by roughly 30% between
+  2000–2004 and 2015–2018, driven by atmospheric warming rather than precipitation
+  change.
+the_trick: Co-register heterogeneous satellite DEMs (ASTER, ArcticDEM, REMA) to a
+  common TanDEM-X reference using basin-hopping optimization over ice-free terrain,
+  then fill temporal gaps with Gaussian-process interpolation whose error model is
+  calibrated on empirical variance from ice-free ground. Independent laser altimetry
+  from 25 million ICESat/IceBridge measurements validates the interpolated field,
+  and a seven-scale spherical variogram captures spatial error correlations up to
+  500 km, making the global acceleration signal statistically resolvable.
+counterfactual: Without multi-source DEM co-registration and GP interpolation, the
+  global record would remain a patchwork of sparse regional studies with unquantified
+  inter-source biases, making it impossible to detect the temporal acceleration or
+  attribute it to temperature versus precipitation at planetary scale.
 enabling_conditions:
-- Multiple overlapping satellite DEM sources (ASTER, ArcticDEM, REMA, TanDEM-X) with sufficient temporal
-  coverage from 2000 to 2019
-- A stable reference DEM (TanDEM-X) with enough ice-free terrain for robust co-registration via basin-hopping
-  optimization
-- Independent high-precision laser altimetry (ICESat, IceBridge) for bias-free validation of interpolated
-  elevation-change fields
-- Empirical variance calibration from ice-free terrain pixels (up to 10,000 per terrain category per 1°×1°
-  tile) to condition the GP error model
-- Region-specific density conversion factors to translate volume change into mass change with quantified
-  uncertainty
+- Multiple overlapping satellite DEM sources (ASTER, ArcticDEM, REMA, TanDEM-X) with
+  sufficient temporal coverage from 2000 to 2019
+- A stable reference DEM (TanDEM-X) with enough ice-free terrain for robust co-registration
+  via basin-hopping optimization
+- Independent high-precision laser altimetry (ICESat, IceBridge) for bias-free validation
+  of interpolated elevation-change fields
+- Empirical variance calibration from ice-free terrain pixels (up to 10,000 per terrain
+  category per 1°×1° tile) to condition the GP error model
+- Region-specific density conversion factors to translate volume change into mass
+  change with quantified uncertainty
 problem_structure:
-  objects: Pixel-level elevation-change time series over ~500 million glacier pixels at 100 m resolution,
-    derived from heterogeneous satellite DEM pairs (optical stereo, photogrammetric, laser altimetric)
-    co-registered to a common reference frame.
-  unknown: Continuous, bias-corrected global glacier mass-change rate (in Gt yr⁻¹) as a function of time
-    (2000–2019), region, and elevation band, including its temporal acceleration and uncertainty budget.
-  constraints: Each pixel has on average only 39 observations over 20 years, leaving large temporal gaps.
-    DEM sources differ in noise characteristics, resolution (2–15 m), and temporal coverage. Radar penetration
-    into ice/firn introduces systematic thinning bias. Spatial error correlations extend up to 500 km.
-    Density conversion from volume to mass varies by region and glacier type.
-  objective: Minimize total uncertainty in global mass-change rate while resolving temporal acceleration,
-    by maximizing spatial coverage (99.9% of glacier area), eliminating inter-source biases, and quantifying
-    long-range spatial correlations in the error model.
-  regime: Planetary-scale, 20-year observational window with ~500 million spatial pixels, sparse temporal
-    sampling per pixel, and heterogeneous multi-instrument data fusion under realistic noise and coverage
-    gaps.
-  invariants: Glacier outlines from the Randolph Glacier Inventory (RGI) are fixed. Elevation change is
-    measured relative to a co-registered reference frame. Regional mass budgets are summed under the assumption
-    of inter-region independence. Density conversion factors are region-specific constants.
+  objects: Pixel-level elevation-change time series over ~500 million glacier pixels
+    at 100 m resolution, derived from heterogeneous satellite DEM pairs (optical stereo,
+    photogrammetric, laser altimetric) co-registered to a common reference frame.
+  unknown: Continuous, bias-corrected global glacier mass-change rate (in Gt yr⁻¹)
+    as a function of time (2000–2019), region, and elevation band, including its temporal
+    acceleration and uncertainty budget.
+  constraints: Each pixel has on average only 39 observations over 20 years, leaving
+    large temporal gaps. DEM sources differ in noise characteristics, resolution (2–15
+    m), and temporal coverage. Radar penetration into ice/firn introduces systematic
+    thinning bias. Spatial error correlations extend up to 500 km. Density conversion
+    from volume to mass varies by region and glacier type.
+  objective: Minimize total uncertainty in global mass-change rate while resolving
+    temporal acceleration, by maximizing spatial coverage (99.9% of glacier area),
+    eliminating inter-source biases, and quantifying long-range spatial correlations
+    in the error model.
+  regime: Planetary-scale, 20-year observational window with ~500 million spatial
+    pixels, sparse temporal sampling per pixel, and heterogeneous multi-instrument
+    data fusion under realistic noise and coverage gaps.
+  invariants: Glacier outlines from the Randolph Glacier Inventory (RGI) are fixed.
+    Elevation change is measured relative to a co-registered reference frame. Regional
+    mass budgets are summed under the assumption of inter-region independence. Density
+    conversion factors are region-specific constants.
 failed_attempts:
-- approach: Direct differencing of heterogeneous DEM sources (ASTER, ArcticDEM, REMA) without co-registration
-    to a common reference
+- approach: Direct differencing of heterogeneous DEM sources (ASTER, ArcticDEM, REMA)
+    without co-registration to a common reference
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Each DEM source carries different noise characteristics, spatial resolutions, and temporal
-    coverage, so direct differencing conflates genuine elevation change with inter-source systematic offsets,
-    making it impossible to separate signal from instrument bias without careful co-registration.
+  why_it_failed: Each DEM source carries different noise characteristics, spatial
+    resolutions, and temporal coverage, so direct differencing conflates genuine elevation
+    change with inter-source systematic offsets, making it impossible to separate
+    signal from instrument bias without careful co-registration.
   span: s:013
-- approach: Naive interpolation of temporal gaps in sparse pixel-level elevation-change observations
+- approach: Naive interpolation of temporal gaps in sparse pixel-level elevation-change
+    observations
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: With only 39 observations per pixel on average over 20 years, large temporal gaps remain,
-    and naive interpolation fills them with unquantified biases because it does not account for long-range
-    spatial correlations (up to 500 km) or condition the error model on empirical noise from ice-free
-    terrain.
+  why_it_failed: With only 39 observations per pixel on average over 20 years, large
+    temporal gaps remain, and naive interpolation fills them with unquantified biases
+    because it does not account for long-range spatial correlations (up to 500 km)
+    or condition the error model on empirical noise from ice-free terrain.
   span: s:016
-- approach: X-band interferometric radar (TanDEM-X) for elevation-change measurement without penetration-bias
-    correction
+- approach: X-band interferometric radar (TanDEM-X) for elevation-change measurement
+    without penetration-bias correction
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Radar signals penetrate into ice and firn, producing artificially thin elevation-change
-    estimates that systematically underestimate mass loss by −0.23 ± 0.08 m w.e. yr⁻¹ in some regions,
-    as demonstrated by a factor-of-two discrepancy with optical/laser methods for South America.
+  why_it_failed: Radar signals penetrate into ice and firn, producing artificially
+    thin elevation-change estimates that systematically underestimate mass loss by
+    −0.23 ± 0.08 m w.e. yr⁻¹ in some regions, as demonstrated by a factor-of-two discrepancy
+    with optical/laser methods for South America.
   span: s:006
 operator_interface:
   requires:
-  - Multiple heterogeneous measurement sources with known per-source noise characteristics and temporal
-    coverage maps
-  - A stable reference dataset (or consensus baseline) to which all sources can be co-registered
-  - Sufficient ice-free or invariant terrain pixels per spatial tile to estimate empirical noise variance
+  - Multiple heterogeneous measurement sources with known per-source noise characteristics
+    and temporal coverage maps
+  - A stable reference dataset (or consensus baseline) to which all sources can be
+    co-registered
+  - Sufficient ice-free or invariant terrain pixels per spatial tile to estimate empirical
+    noise variance
   - An independent high-precision measurement subset for bias validation
   produces:
-  - Continuous spatiotemporal field of change at uniform resolution with quantified per-pixel uncertainty
-  - Spatial variogram models capturing noise at all relevant correlation lengths (local to regional)
-  - Bias-corrected time series validated against independent observations with no residual temporal or
-    spatial bias
+  - Continuous spatiotemporal field of change at uniform resolution with quantified
+    per-pixel uncertainty
+  - Spatial variogram models capturing noise at all relevant correlation lengths (local
+    to regional)
+  - Bias-corrected time series validated against independent observations with no
+    residual temporal or spatial bias
   conflicts_with:
   - Regions where no stable reference dataset exists for co-registration
-  - Domains where the measured quantity has non-stationary spatial statistics violating variogram model
-    assumptions
-  - Cases where the dominant error source is a systematic penetration or opacity bias not correctable
-    by co-registration alone
+  - Domains where the measured quantity has non-stationary spatial statistics violating
+    variogram model assumptions
+  - Cases where the dominant error source is a systematic penetration or opacity bias
+    not correctable by co-registration alone
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Fuse heterogeneous, multi-resolution, temporally sparse measurements into a single continuous
-    field by co-registering each source to a common reference, interpolating gaps with a stochastic process
-    conditioned on empirically estimated noise, and propagating uncertainty through a multi-scale variogram
-    hierarchy.
+  abstract_form: 'Fuse heterogeneous, multi-resolution, temporally sparse measurements
+    into a single continuous field by co-registering each source to a common reference,
+    interpolating gaps with a stochastic process conditioned on empirically estimated
+    noise, and propagating uncertainty through a multi-scale variogram hierarchy.
 
     '
-  before_state: 'A collection of noisy, heterogeneous measurements of a changing quantity, each source
-    covering different spatial subsets and time windows, with unknown inter-source biases and large temporal
-    gaps per spatial location (average ~39 observations over 20 years).
+  before_state: 'A collection of noisy, heterogeneous measurements of a changing quantity,
+    each source covering different spatial subsets and time windows, with unknown
+    inter-source biases and large temporal gaps per spatial location (average ~39
+    observations over 20 years).
 
     '
-  obstacle: 'Direct pairwise differencing of heterogeneous sources is corrupted by source-specific biases
-    (jitter, penetration depth, resolution mismatch); naive interpolation of sparse temporal coverage
-    introduces unquantified long-range spatial correlations (up to 500 km) that inflate global uncertainty
-    beyond the signal magnitude, making temporal acceleration undetectable.
+  obstacle: 'Direct pairwise differencing of heterogeneous sources is corrupted by
+    source-specific biases (jitter, penetration depth, resolution mismatch); naive
+    interpolation of sparse temporal coverage introduces unquantified long-range spatial
+    correlations (up to 500 km) that inflate global uncertainty beyond the signal
+    magnitude, making temporal acceleration undetectable.
 
     '
-  transformation: '(1) Co-register all sources to a single reference via basin-hopping optimization over
-    alignment parameters, maximizing invariant-terrain overlap. (2) Compute pixel-level differences at
-    uniform resolution. (3) Fill temporal gaps using Gaussian-process interpolation with error variance
-    conditioned on empirical ice-free-terrain NMAD per spatial tile. (4) Fit a hierarchy of spherical
-    variogram models (0.15 km to 500 km) to capture noise at each spatial scale. (5) Propagate uncertainty
-    via quadrature sum of elevation-change and area-change variance terms. (6) Validate against an independent
-    high-precision measurement subset.
+  transformation: '(1) Co-register all sources to a single reference via basin-hopping
+    optimization over alignment parameters, maximizing invariant-terrain overlap.
+    (2) Compute pixel-level differences at uniform resolution. (3) Fill temporal gaps
+    using Gaussian-process interpolation with error variance conditioned on empirical
+    ice-free-terrain NMAD per spatial tile. (4) Fit a hierarchy of spherical variogram
+    models (0.15 km to 500 km) to capture noise at each spatial scale. (5) Propagate
+    uncertainty via quadrature sum of elevation-change and area-change variance terms.
+    (6) Validate against an independent high-precision measurement subset.
 
     '
-  invariant_exploited: 'The assumption that measurement noise on invariant (ice-free) terrain is statistically
-    representative of noise on the target surface within the same sensor and terrain category, enabling
-    empirical calibration of the GP error model without ground truth on the target domain.
+  invariant_exploited: 'The assumption that measurement noise on invariant (ice-free)
+    terrain is statistically representative of noise on the target surface within
+    the same sensor and terrain category, enabling empirical calibration of the GP
+    error model without ground truth on the target domain.
 
     '
-  cost_paid: '(1) Co-registration to a single reference imposes that reference''s systematic biases (e.g.,
-    radar penetration) onto all co-registered sources. (2) GP interpolation introduces long-range spatial
-    correlations (up to 500 km) that must be explicitly modeled in the variogram, inflating regional uncertainty.
-    (3) Density conversion from volume to mass adds a region-dependent multiplicative uncertainty not
-    captured by the elevation-change pipeline. (4) Quadrature summation of regional uncertainties assumes
-    inter-region independence, which may overestimate global uncertainty if density errors are correlated
-    within regions.
+  cost_paid: '(1) Co-registration to a single reference imposes that reference''s
+    systematic biases (e.g., radar penetration) onto all co-registered sources. (2)
+    GP interpolation introduces long-range spatial correlations (up to 500 km) that
+    must be explicitly modeled in the variogram, inflating regional uncertainty. (3)
+    Density conversion from volume to mass adds a region-dependent multiplicative
+    uncertainty not captured by the elevation-change pipeline. (4) Quadrature summation
+    of regional uncertainties assumes inter-region independence, which may overestimate
+    global uncertainty if density errors are correlated within regions.
 
     '
   preconditions:
-  - At least one reference dataset with low systematic bias and broad spatial coverage exists
-  - Sufficient invariant-terrain pixels per spatial tile (≥10,000 per terrain category per 1°×1° tile)
-    to estimate empirical noise variance robustly
-  - An independent high-precision measurement subset spanning a different time window for bias validation
-  - The measured quantity changes slowly enough relative to observation cadence that GP interpolation
-    between observations is valid
+  - At least one reference dataset with low systematic bias and broad spatial coverage
+    exists
+  - Sufficient invariant-terrain pixels per spatial tile (≥10,000 per terrain category
+    per 1°×1° tile) to estimate empirical noise variance robustly
+  - An independent high-precision measurement subset spanning a different time window
+    for bias validation
+  - The measured quantity changes slowly enough relative to observation cadence that
+    GP interpolation between observations is valid
   failure_modes:
-  - No stable reference dataset exists, making co-registration impossible and inter-source biases uncorrectable
-  - The target surface has non-stationary spatial statistics (e.g., localized extreme change) that violate
-    variogram model assumptions, causing interpolation to smooth away real signal
-  - A systematic penetration or opacity bias in the reference propagates undetected into all co-registered
-    sources, producing a coherent offset invisible to internal validation
-  - Temporal gaps exceed the GP correlation length, causing interpolated values to revert to the prior
-    mean and erase real transient change
+  - No stable reference dataset exists, making co-registration impossible and inter-source
+    biases uncorrectable
+  - The target surface has non-stationary spatial statistics (e.g., localized extreme
+    change) that violate variogram model assumptions, causing interpolation to smooth
+    away real signal
+  - A systematic penetration or opacity bias in the reference propagates undetected
+    into all co-registered sources, producing a coherent offset invisible to internal
+    validation
+  - Temporal gaps exceed the GP correlation length, causing interpolated values to
+    revert to the prior mean and erase real transient change
 sources:
 - id: W3157632309
   title: Accelerated global glacier mass loss in the early twenty-first century
@@ -203,6 +226,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

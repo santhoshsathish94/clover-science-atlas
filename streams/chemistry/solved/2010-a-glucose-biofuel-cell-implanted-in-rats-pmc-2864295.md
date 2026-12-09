@@ -13,142 +13,164 @@ source_tier: A
 license: cc-by
 source_sha256: 2b2b5e75251eb941c10604a2187419862b69c2534f2fe904f46af165fe3e1c33
 one_sentence_insight: Mechanically confining enzymes and redox mediators inside dialysis-membrane-sealed
-  electrode discs—rather than covalently wiring them—enabled the first implantable glucose biofuel cell
-  to operate in living rat tissue.
-the_trick: Instead of covalently binding enzymes to the electrode surface (which locks you into a narrow
-  set of enzymes incompatible with the body's chloride-rich, pH-7.2 extracellular fluid), the team compacted
-  graphite particles, enzymes, and redox mediators into small discs and sealed each disc inside a dialysis
-  membrane with a specific molecular-weight cut-off. This mechanical confinement decouples enzyme choice
-  from electrode chemistry, allowing freely soluble mediators and ECF-compatible enzymes like glucose
-  oxidase at the anode and polyphenol oxidase at the cathode to function together in vivo.
-counterfactual: Without mechanical confinement, enzymes must be covalently wired to the electrode, restricting
-  the system to enzymes that tolerate the electrode's surface chemistry and pH—none of which work efficiently
-  in the chloride- and urate-rich, pH-7.2 extracellular fluid. The entire class of glucose biofuel cells
-  would remain locked to in vitro operation in optimized buffers, never implantable in a living organism.
+  electrode discs—rather than covalently wiring them—enabled the first implantable
+  glucose biofuel cell to operate in living rat tissue.
+the_trick: Instead of covalently binding enzymes to the electrode surface (which locks
+  you into a narrow set of enzymes incompatible with the body's chloride-rich, pH-7.2
+  extracellular fluid), the team compacted graphite particles, enzymes, and redox
+  mediators into small discs and sealed each disc inside a dialysis membrane with
+  a specific molecular-weight cut-off. This mechanical confinement decouples enzyme
+  choice from electrode chemistry, allowing freely soluble mediators and ECF-compatible
+  enzymes like glucose oxidase at the anode and polyphenol oxidase at the cathode
+  to function together in vivo.
+counterfactual: Without mechanical confinement, enzymes must be covalently wired to
+  the electrode, restricting the system to enzymes that tolerate the electrode's surface
+  chemistry and pH—none of which work efficiently in the chloride- and urate-rich,
+  pH-7.2 extracellular fluid. The entire class of glucose biofuel cells would remain
+  locked to in vitro operation in optimized buffers, never implantable in a living
+  organism.
 enabling_conditions:
-- Dialysis membranes with tunable molecular-weight cut-offs (100 g/mol for mediator retention, 6–8 kG/mol
-  for glucose and O₂ influx)
-- Availability of polyphenol oxidase (PPO) as a cathode enzyme that functions at pH 7.2 without chloride
-  inhibition
-- Mechanically stable composite electrode discs (graphite + enzyme + mediator compressed to 0.133 mL)
-  with reliable electrical contact via platinum wire and conductive adhesive
-- Biocompatible retroperitoneal implantation site in a freely moving animal model permitting continuous
-  ECF perfusion
+- Dialysis membranes with tunable molecular-weight cut-offs (100 g/mol for mediator
+  retention, 6–8 kG/mol for glucose and O₂ influx)
+- Availability of polyphenol oxidase (PPO) as a cathode enzyme that functions at pH
+  7.2 without chloride inhibition
+- Mechanically stable composite electrode discs (graphite + enzyme + mediator compressed
+  to 0.133 mL) with reliable electrical contact via platinum wire and conductive adhesive
+- Biocompatible retroperitoneal implantation site in a freely moving animal model
+  permitting continuous ECF perfusion
 problem_structure:
-  objects: 'Enzyme-catalyzed electrochemical half-cells (anode: glucose oxidase + ubiquinone/ubiquinol;
-    cathode: polyphenol oxidase + quinone/quinhydrone), each confined in a dialysis membrane with a specific
-    molecular-weight cut-off, immersed in extracellular fluid containing glucose (~5 mM), dissolved O₂,
-    chloride, and urate.'
-  unknown: Whether a glucose biofuel cell can sustain useful electrical power output (µW range) in vivo
-    inside a freely moving animal, and for how long, given the hostile ionic composition and pH of extracellular
-    fluid.
-  constraints: Enzymes must function at pH ~7.2 in the presence of inhibitory chloride and urate anions;
-    glucose concentration is limited to ~5 mM (physiological); total device volume must be small enough
-    for implantation; membrane cut-offs must retain mediators while admitting glucose and O₂; no surgical
-    replacement of the power source is acceptable.
-  objective: Maximize sustained power density (µW/mL) and operational lifetime in vivo while maintaining
-    biocompatibility and zero surgical replacement.
-  regime: Physiological extracellular fluid at pH 7.2, 37 °C, with ~5 mM glucose and ~0.15 M NaCl; sub-milliwatt
-    power regime (µW to tens of µW); implantation in soft tissue over days to months.
-  invariants: Each mole of glucose oxidized provides exactly two moles of electrons (Faraday's law); the
-    anode and cathode redox couples must be regenerated cyclically; the dialysis membrane cut-offs must
-    remain stable over the device lifetime; total charge output is bounded by glucose supply rate from
-    ECF.
+  objects: 'Enzyme-catalyzed electrochemical half-cells (anode: glucose oxidase +
+    ubiquinone/ubiquinol; cathode: polyphenol oxidase + quinone/quinhydrone), each
+    confined in a dialysis membrane with a specific molecular-weight cut-off, immersed
+    in extracellular fluid containing glucose (~5 mM), dissolved O₂, chloride, and
+    urate.'
+  unknown: Whether a glucose biofuel cell can sustain useful electrical power output
+    (µW range) in vivo inside a freely moving animal, and for how long, given the
+    hostile ionic composition and pH of extracellular fluid.
+  constraints: Enzymes must function at pH ~7.2 in the presence of inhibitory chloride
+    and urate anions; glucose concentration is limited to ~5 mM (physiological); total
+    device volume must be small enough for implantation; membrane cut-offs must retain
+    mediators while admitting glucose and O₂; no surgical replacement of the power
+    source is acceptable.
+  objective: Maximize sustained power density (µW/mL) and operational lifetime in
+    vivo while maintaining biocompatibility and zero surgical replacement.
+  regime: Physiological extracellular fluid at pH 7.2, 37 °C, with ~5 mM glucose and
+    ~0.15 M NaCl; sub-milliwatt power regime (µW to tens of µW); implantation in soft
+    tissue over days to months.
+  invariants: Each mole of glucose oxidized provides exactly two moles of electrons
+    (Faraday's law); the anode and cathode redox couples must be regenerated cyclically;
+    the dialysis membrane cut-offs must remain stable over the device lifetime; total
+    charge output is bounded by glucose supply rate from ECF.
 failed_attempts:
-- approach: Covalent binding of enzymes and redox mediators directly to the electrode surface
+- approach: Covalent binding of enzymes and redox mediators directly to the electrode
+    surface
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Covalent wiring locked the system into a narrow set of enzyme-mediator combinations;
-    the enzymes classically used (laccase, bilirubin oxidase) were inhibited by chloride and urate anions
-    in ECF and could not function at pH 7.2, making the entire covalent approach non-implantable.
+  why_it_failed: Covalent wiring locked the system into a narrow set of enzyme-mediator
+    combinations; the enzymes classically used (laccase, bilirubin oxidase) were inhibited
+    by chloride and urate anions in ECF and could not function at pH 7.2, making the
+    entire covalent approach non-implantable.
   span: s:006
 - approach: Abiotic (non-enzymatic) glucose oxidation pioneered in the 1970s
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Power density from abiotic glucose oxidation was far too low to be useful for any implanted
-    device, leading to abandonment of the approach before enzymatic methods matured.
+  why_it_failed: Power density from abiotic glucose oxidation was far too low to be
+    useful for any implanted device, leading to abandonment of the approach before
+    enzymatic methods matured.
   span: s:004
 - approach: High-glucose enzymatic GBFCs (e.g., Sony's 80 mL device)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The most powerful enzymatic GBFCs required 400 mM glucose—80 times the physiological
-    5 mM concentration found in ECF—making them fundamentally incompatible with in vivo operation in any
-    realistic glucose regime.
+  why_it_failed: The most powerful enzymatic GBFCs required 400 mM glucose—80 times
+    the physiological 5 mM concentration found in ECF—making them fundamentally incompatible
+    with in vivo operation in any realistic glucose regime.
   span: s:004
-- approach: Alternative energy harvesting via Seebeck thermoelectric effect, vibrations, or body movements
+- approach: Alternative energy harvesting via Seebeck thermoelectric effect, vibrations,
+    or body movements
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches could not deliver the sustained, reliable microwatt-level power needed
-    for implanted medical devices like a robotized artificial urinary sphincter requiring ~200 µW.
+  why_it_failed: These approaches could not deliver the sustained, reliable microwatt-level
+    power needed for implanted medical devices like a robotized artificial urinary
+    sphincter requiring ~200 µW.
   span: s:002
 operator_interface:
   requires:
   - A reactive substrate freely available in the surrounding medium at known concentration
   - A medium whose inhibitory species (ions, pH extremes) can be excluded by molecular-weight-selective
     semi-permeable barriers
-  - At least two catalytic species whose optimal operating conditions (pH, ionic tolerance) are mutually
-    incompatible under direct covalent coupling
-  - A redox mediator pair with suitable redox potential and solubility for the target medium
+  - At least two catalytic species whose optimal operating conditions (pH, ionic tolerance)
+    are mutually incompatible under direct covalent coupling
+  - A redox mediator pair with suitable redox potential and solubility for the target
+    medium
   produces:
-  - Sustained electrochemical power output from a chemically hostile, ion-rich medium without enzyme denaturation
-    or inhibitor poisoning
-  - Modular exchangeability of catalytic components without redesigning the electrode-electrolyte interface
-  - Selective molecular influx (substrate and oxidant) while retaining catalysts and mediators behind
-    size-selective membranes
+  - Sustained electrochemical power output from a chemically hostile, ion-rich medium
+    without enzyme denaturation or inhibitor poisoning
+  - Modular exchangeability of catalytic components without redesigning the electrode-electrolyte
+    interface
+  - Selective molecular influx (substrate and oxidant) while retaining catalysts and
+    mediators behind size-selective membranes
   conflicts_with:
   - Medium lacking the required substrate or oxidant at sufficient concentration
-  - Applications requiring power densities exceeding what diffusive substrate influx through a semi-permeable
-    membrane can sustain
-  - Scenarios where the membrane's molecular-weight cut-off cannot simultaneously retain all mediators
-    and admit all substrates
+  - Applications requiring power densities exceeding what diffusive substrate influx
+    through a semi-permeable membrane can sustain
+  - Scenarios where the membrane's molecular-weight cut-off cannot simultaneously
+    retain all mediators and admit all substrates
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Replace covalent anchoring of reactive components to a fixed interface with physical
-    confinement inside a selectively permeable enclosure, decoupling component identity from interfacial
-    chemistry and permitting free exchange of components while maintaining spatial containment.
+  abstract_form: 'Replace covalent anchoring of reactive components to a fixed interface
+    with physical confinement inside a selectively permeable enclosure, decoupling
+    component identity from interfacial chemistry and permitting free exchange of
+    components while maintaining spatial containment.
 
     '
-  before_state: 'Reactive components are covalently bound to a fixed interface, locking them into a narrow
-    set of compatible partners and exposing them directly to a hostile surrounding medium that inhibits
-    or denatures them.
+  before_state: 'Reactive components are covalently bound to a fixed interface, locking
+    them into a narrow set of compatible partners and exposing them directly to a
+    hostile surrounding medium that inhibits or denatures them.
 
     '
-  obstacle: 'The surrounding medium contains inhibitory species (competitive inhibitors, extreme pH, high
-    ionic strength) that poison or denature the covalently anchored components, and the covalent linkage
-    prevents substitution of more compatible alternatives without redesigning the entire interface.
+  obstacle: 'The surrounding medium contains inhibitory species (competitive inhibitors,
+    extreme pH, high ionic strength) that poison or denature the covalently anchored
+    components, and the covalent linkage prevents substitution of more compatible
+    alternatives without redesigning the entire interface.
 
     '
-  transformation: 'Mechanically compact reactive components into discrete composite units and seal each
-    unit inside a selectively permeable membrane whose molecular-weight cut-off retains the components
-    while admitting only substrate and oxidant molecules from the hostile medium, thereby creating a chemically
-    buffered microenvironment at each interface.
+  transformation: 'Mechanically compact reactive components into discrete composite
+    units and seal each unit inside a selectively permeable membrane whose molecular-weight
+    cut-off retains the components while admitting only substrate and oxidant molecules
+    from the hostile medium, thereby creating a chemically buffered microenvironment
+    at each interface.
 
     '
-  invariant_exploited: 'Molecular-size selectivity of semi-permeable barriers: substrate and oxidant molecules
-    are small enough to diffuse through, while larger catalyst and mediator molecules are retained, preserving
-    the redox cycle without direct exposure to inhibitory species.
+  invariant_exploited: 'Molecular-size selectivity of semi-permeable barriers: substrate
+    and oxidant molecules are small enough to diffuse through, while larger catalyst
+    and mediator molecules are retained, preserving the redox cycle without direct
+    exposure to inhibitory species.
 
     '
-  cost_paid: 'Diffusive mass-transport limitation through the membrane caps maximum power density; additional
-    volume is consumed by membrane packaging; membrane fouling and biofouling impose a finite operational
-    lifetime; voltage drifts over time due to gradual mediator leakage or electrode degradation.
+  cost_paid: 'Diffusive mass-transport limitation through the membrane caps maximum
+    power density; additional volume is consumed by membrane packaging; membrane fouling
+    and biofouling impose a finite operational lifetime; voltage drifts over time
+    due to gradual mediator leakage or electrode degradation.
 
     '
   preconditions:
-  - Substrate and oxidant must be small enough to permeate the outer membrane's molecular-weight cut-off
-  - Catalyst and mediator molecules must be larger than the inner membrane's cut-off to prevent leakage
-  - The surrounding medium must supply substrate and oxidant at concentrations sufficient to sustain the
-    reaction rate through diffusive influx
-  - At least one catalytic species must exist that is functionally active in the hostile medium (unlike
-    the covalently anchored alternatives)
+  - Substrate and oxidant must be small enough to permeate the outer membrane's molecular-weight
+    cut-off
+  - Catalyst and mediator molecules must be larger than the inner membrane's cut-off
+    to prevent leakage
+  - The surrounding medium must supply substrate and oxidant at concentrations sufficient
+    to sustain the reaction rate through diffusive influx
+  - At least one catalytic species must exist that is functionally active in the hostile
+    medium (unlike the covalently anchored alternatives)
   failure_modes:
   - Membrane cut-off too permissive, allowing mediator leakage and loss of redox cycling
   - Membrane cut-off too restrictive, blocking substrate influx and starving the reaction
-  - Substrate depletion in the local microenvironment below the Michaelis-Menten saturation threshold,
-    collapsing current output
-  - Long-term biofouling or protein adsorption on the membrane surface reducing diffusive flux
-  - Voltage decline over time due to gradual electrode passivation or enzyme denaturation within the confined
-    volume
+  - Substrate depletion in the local microenvironment below the Michaelis-Menten saturation
+    threshold, collapsing current output
+  - Long-term biofouling or protein adsorption on the membrane surface reducing diffusive
+    flux
+  - Voltage decline over time due to gradual electrode passivation or enzyme denaturation
+    within the confined volume
 sources:
 - id: PMC-2864295
   title: A Glucose BioFuel Cell Implanted in Rats
@@ -191,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

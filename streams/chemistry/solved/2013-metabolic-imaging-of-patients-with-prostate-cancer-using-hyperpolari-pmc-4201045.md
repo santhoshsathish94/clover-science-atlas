@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4201045
 kind: solved_problem
-title: Metabolic Imaging of Patients with Prostate Cancer Using Hyperpolarized [1- 13 C]Pyruvate
+title: Metabolic Imaging of Patients with Prostate Cancer Using Hyperpolarized [1-
+  13 C]Pyruvate
 year: 2013
 streams:
 - chemistry
@@ -12,140 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f143277ea2ca27e403bdce332d84dcc7e365ff80dff11b0d7ecc91242324b7e1
-one_sentence_insight: Hyperpolarized [1-¹³C]pyruvate injection with rapid ¹³C MR spectroscopic imaging
-  noninvasively maps elevated lactate production in living prostate tumors in real time.
-the_trick: Dynamic nuclear polarization at near-absolute-zero temperature amplifies the ¹³C MR signal
-  by over 10,000-fold, converting an otherwise undetectable thermal-equilibrium signal into one strong
-  enough for spatially resolved spectroscopy. The hyperpolarized agent is dissolved, quality-checked,
-  and injected within roughly 68 seconds before the transient polarization decays, while purpose-built
-  radiofrequency coils and echo-planar pulse sequences capture metabolic conversion data in 8–12 seconds.
-counterfactual: Without hyperpolarization, the natural thermal polarization of ¹³C at clinical field strengths
-  is so low that endogenous metabolite concentrations produce no detectable signal, making real-time metabolic
-  mapping impossible. Conventional ¹H MRSI requires 10–20 minutes of acquisition with poor spatial resolution,
-  far too slow to exploit the transient polarization window.
+one_sentence_insight: Hyperpolarized [1-¹³C]pyruvate injection with rapid ¹³C MR spectroscopic
+  imaging noninvasively maps elevated lactate production in living prostate tumors
+  in real time.
+the_trick: Dynamic nuclear polarization at near-absolute-zero temperature amplifies
+  the ¹³C MR signal by over 10,000-fold, converting an otherwise undetectable thermal-equilibrium
+  signal into one strong enough for spatially resolved spectroscopy. The hyperpolarized
+  agent is dissolved, quality-checked, and injected within roughly 68 seconds before
+  the transient polarization decays, while purpose-built radiofrequency coils and
+  echo-planar pulse sequences capture metabolic conversion data in 8–12 seconds.
+counterfactual: Without hyperpolarization, the natural thermal polarization of ¹³C
+  at clinical field strengths is so low that endogenous metabolite concentrations
+  produce no detectable signal, making real-time metabolic mapping impossible. Conventional
+  ¹H MRSI requires 10–20 minutes of acquisition with poor spatial resolution, far
+  too slow to exploit the transient polarization window.
 enabling_conditions:
-- Dynamic nuclear polarization achieving 10,000- to 100,000-fold signal enhancement with average polarization
-  of 17.8%
-- Rapid dissolution-to-injection pipeline completing within ~68 seconds (dissolution 17.8 s, QC 13.1 s,
-  delivery 21.8 s, injection 14.9 s)
-- Specialized bore-insertable clamshell ¹³C transmit coil and custom ¹H/¹³C endorectal receive coil
-- Echo-planar pulse sequences capable of acquiring spatially localized ¹³C spectra in 8–12 seconds
-- Rigorous QC criteria (polarization ≥15%, pH 6.7–8.0, temperature 25–37°C, residual EPA ≤3.0 μg)
+- Dynamic nuclear polarization achieving 10,000- to 100,000-fold signal enhancement
+  with average polarization of 17.8%
+- Rapid dissolution-to-injection pipeline completing within ~68 seconds (dissolution
+  17.8 s, QC 13.1 s, delivery 21.8 s, injection 14.9 s)
+- Specialized bore-insertable clamshell ¹³C transmit coil and custom ¹H/¹³C endorectal
+  receive coil
+- Echo-planar pulse sequences capable of acquiring spatially localized ¹³C spectra
+  in 8–12 seconds
+- Rigorous QC criteria (polarization ≥15%, pH 6.7–8.0, temperature 25–37°C, residual
+  EPA ≤3.0 μg)
 problem_structure:
-  objects: Hyperpolarized [1-¹³C]pyruvate molecules dissolved in physiological saline, injected intravenously;
-    spatially resolved ¹³C nuclear spin ensembles in tumor and healthy prostate tissue; lactate dehydrogenase
-    enzyme catalyzing pyruvate-to-lactate conversion.
-  unknown: Spatial map of the pyruvate-to-lactate conversion rate constant (k) within the prostate, distinguishing
-    tumor regions from healthy tissue.
-  constraints: Transient polarization decays with T₁ (~29 s for pyruvate, ~25 s for lactate), imposing
-    a hard time window of roughly 60–90 seconds post-injection. Signal-to-noise ratio scales with remaining
-    polarization, limiting usable acquisition to 8–12 seconds per spatial encoding. Two-compartment kinetic
-    model governs the pyruvate-to-lactate signal evolution.
-  objective: Maximize spatial and spectral resolution of the ¹³C metabolic signal within the polarization
-    lifetime to reliably discriminate tumor from healthy tissue based on elevated lactate production.
-  regime: Clinical 3-Tesla magnetic field, human prostate volume (~20–40 cm³), transient hyperpolarization
-    regime where signal decays exponentially with T₁ on the order of tens of seconds.
-  invariants: Total ¹³C magnetization decays monotonically via T₁ relaxation; the two-compartment kinetic
-    model (pyruvate → lactate) is linear in the hyperpolarized regime; chemical shift separation between
-    pyruvate (173 ppm) and lactate (185 ppm) is fixed and field-independent.
+  objects: Hyperpolarized [1-¹³C]pyruvate molecules dissolved in physiological saline,
+    injected intravenously; spatially resolved ¹³C nuclear spin ensembles in tumor
+    and healthy prostate tissue; lactate dehydrogenase enzyme catalyzing pyruvate-to-lactate
+    conversion.
+  unknown: Spatial map of the pyruvate-to-lactate conversion rate constant (k) within
+    the prostate, distinguishing tumor regions from healthy tissue.
+  constraints: Transient polarization decays with T₁ (~29 s for pyruvate, ~25 s for
+    lactate), imposing a hard time window of roughly 60–90 seconds post-injection.
+    Signal-to-noise ratio scales with remaining polarization, limiting usable acquisition
+    to 8–12 seconds per spatial encoding. Two-compartment kinetic model governs the
+    pyruvate-to-lactate signal evolution.
+  objective: Maximize spatial and spectral resolution of the ¹³C metabolic signal
+    within the polarization lifetime to reliably discriminate tumor from healthy tissue
+    based on elevated lactate production.
+  regime: Clinical 3-Tesla magnetic field, human prostate volume (~20–40 cm³), transient
+    hyperpolarization regime where signal decays exponentially with T₁ on the order
+    of tens of seconds.
+  invariants: Total ¹³C magnetization decays monotonically via T₁ relaxation; the
+    two-compartment kinetic model (pyruvate → lactate) is linear in the hyperpolarized
+    regime; chemical shift separation between pyruvate (173 ppm) and lactate (185
+    ppm) is fixed and field-independent.
 failed_attempts:
 - approach: Conventional proton magnetic resonance spectroscopic imaging (¹H MRSI)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: ¹H MRSI suffers from inherently low spatial resolution and requires 10 to 20 minutes
-    of acquisition time, which is incompatible with the rapid signal decay window of hyperpolarized agents
-    and insufficient to resolve metabolic heterogeneity within the prostate at the needed sensitivity.
+  why_it_failed: ¹H MRSI suffers from inherently low spatial resolution and requires
+    10 to 20 minutes of acquisition time, which is incompatible with the rapid signal
+    decay window of hyperpolarized agents and insufficient to resolve metabolic heterogeneity
+    within the prostate at the needed sensitivity.
   span: s:004
 - approach: ¹⁸F-FDG positron emission tomography (PET)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: ¹⁸F-FDG PET inadequately evaluates prostate cancer aggressiveness because of relatively
-    low tumor uptake and confounding signal from radiotracer collection in the bladder, making it impossible
-    to reliably distinguish indolent from aggressive disease.
+  why_it_failed: ¹⁸F-FDG PET inadequately evaluates prostate cancer aggressiveness
+    because of relatively low tumor uptake and confounding signal from radiotracer
+    collection in the bladder, making it impossible to reliably distinguish indolent
+    from aggressive disease.
   span: s:004
 - approach: Direct ¹³C MR detection at thermal equilibrium (no hyperpolarization)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The extremely low natural thermal polarization of ¹³C nuclei at clinical magnetic field
-    strengths makes ¹³C MR signal detection essentially impossible at the concentrations of endogenous
-    metabolites, placing the problem in a regime where the signal is orders of magnitude below the noise
-    floor.
+  why_it_failed: The extremely low natural thermal polarization of ¹³C nuclei at clinical
+    magnetic field strengths makes ¹³C MR signal detection essentially impossible
+    at the concentrations of endogenous metabolites, placing the problem in a regime
+    where the signal is orders of magnitude below the noise floor.
   span: s:005
 operator_interface:
   requires:
-  - A target nucleus whose natural thermal polarization at the operating field is orders of magnitude
-    below the detection threshold
-  - A physical or chemical process that converts the labeled substrate into a spectrally resolvable product
-    at a measurable rate
-  - A transient amplification mechanism whose signal decays on a timescale T₁, imposing a hard deadline
-    from preparation to acquisition
-  - Spatially localized acquisition capable of completing within a small fraction of T₁
+  - A target nucleus whose natural thermal polarization at the operating field is
+    orders of magnitude below the detection threshold
+  - A physical or chemical process that converts the labeled substrate into a spectrally
+    resolvable product at a measurable rate
+  - A transient amplification mechanism whose signal decays on a timescale T₁, imposing
+    a hard deadline from preparation to acquisition
+  - Spatially localized acquisition capable of completing within a small fraction
+    of T₁
   produces:
-  - Spatially resolved, time-resolved rate constants for enzymatic conversion of substrate to product
-    in vivo
-  - Quantitative product-to-substrate ratios that discriminate pathological from healthy tissue regions
+  - Spatially resolved, time-resolved rate constants for enzymatic conversion of substrate
+    to product in vivo
+  - Quantitative product-to-substrate ratios that discriminate pathological from healthy
+    tissue regions
   conflicts_with:
-  - When the metabolic conversion rate is too slow relative to T₁ decay, the product signal never accumulates
-    above noise before polarization vanishes
-  - When the target tissue is deep or small relative to the coil sensitivity profile, SNR in the region
-    of interest falls below the quantification threshold
-  - When multiple metabolic pathways produce spectrally overlapping products, deconvolution becomes ill-conditioned
-    without additional constraints
+  - When the metabolic conversion rate is too slow relative to T₁ decay, the product
+    signal never accumulates above noise before polarization vanishes
+  - When the target tissue is deep or small relative to the coil sensitivity profile,
+    SNR in the region of interest falls below the quantification threshold
+  - When multiple metabolic pathways produce spectrally overlapping products, deconvolution
+    becomes ill-conditioned without additional constraints
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: transient_signal_amplification_with_deadline_acquisition
-  abstract_form: 'Amplify a weak observable signal by orders of magnitude through a non-equilibrium preparation
-    step, then acquire spatially resolved data within a strict temporal window set by the decay time of
-    the amplified state, extracting kinetic rate constants from the time evolution of the amplified signal.
+  abstract_form: 'Amplify a weak observable signal by orders of magnitude through
+    a non-equilibrium preparation step, then acquire spatially resolved data within
+    a strict temporal window set by the decay time of the amplified state, extracting
+    kinetic rate constants from the time evolution of the amplified signal.
 
     '
-  before_state: 'A target observable exists at a concentration and signal strength far below the detection
-    threshold of the measurement apparatus at the operating field strength; no prior method can resolve
-    its spatial distribution or temporal dynamics in a living system.
+  before_state: 'A target observable exists at a concentration and signal strength
+    far below the detection threshold of the measurement apparatus at the operating
+    field strength; no prior method can resolve its spatial distribution or temporal
+    dynamics in a living system.
 
     '
-  obstacle: 'The natural signal strength is intrinsically too low for detection at the relevant spatial
-    and temporal resolution, and the only available amplification mechanism produces a transient state
-    whose signal decays exponentially, creating a hard deadline between preparation and measurement that
-    is incompatible with conventional slow acquisition protocols.
+  obstacle: 'The natural signal strength is intrinsically too low for detection at
+    the relevant spatial and temporal resolution, and the only available amplification
+    mechanism produces a transient state whose signal decays exponentially, creating
+    a hard deadline between preparation and measurement that is incompatible with
+    conventional slow acquisition protocols.
 
     '
-  transformation: '(1) Apply a non-equilibrium polarization transfer (e.g., from a high-magnetic-moment
-    reservoir to the target nucleus) to boost the signal by 10³–10⁵×; (2) rapidly deliver the amplified
-    state to the target region; (3) acquire spatially localized spectra in a time window short compared
-    to the decay constant T₁; (4) fit a compartmental kinetic model to the time-resolved signal to extract
-    conversion rate constants.
+  transformation: '(1) Apply a non-equilibrium polarization transfer (e.g., from a
+    high-magnetic-moment reservoir to the target nucleus) to boost the signal by 10³–10⁵×;
+    (2) rapidly deliver the amplified state to the target region; (3) acquire spatially
+    localized spectra in a time window short compared to the decay constant T₁; (4)
+    fit a compartmental kinetic model to the time-resolved signal to extract conversion
+    rate constants.
 
     '
-  invariant_exploited: 'The exponential decay law of the non-equilibrium state provides a known, predictable
-    temporal envelope (T₁), allowing the ratio of product-to-substrate signal at any time within the window
-    to be decoupled from absolute polarization level and to reflect only the underlying enzymatic rate
-    constant.
+  invariant_exploited: 'The exponential decay law of the non-equilibrium state provides
+    a known, predictable temporal envelope (T₁), allowing the ratio of product-to-substrate
+    signal at any time within the window to be decoupled from absolute polarization
+    level and to reflect only the underlying enzymatic rate constant.
 
     '
-  cost_paid: 'A hard temporal deadline (signal decays with T₁ ≈ 25–35 s), requiring sub-T₁ acquisition
-    (8–12 s per spatial map); complex and fragile preparation pipeline with non-trivial failure rate (2
-    of 33 preparations failed); limited spatial coverage per acquisition due to the short window; SNR
-    degrades at later time points, constraining the usable observation window.
+  cost_paid: 'A hard temporal deadline (signal decays with T₁ ≈ 25–35 s), requiring
+    sub-T₁ acquisition (8–12 s per spatial map); complex and fragile preparation pipeline
+    with non-trivial failure rate (2 of 33 preparations failed); limited spatial coverage
+    per acquisition due to the short window; SNR degrades at later time points, constraining
+    the usable observation window.
 
     '
   preconditions:
-  - A labeled substrate exists whose metabolic product is spectrally resolvable from the substrate
-  - A non-equilibrium amplification mechanism with a known and sufficiently long decay constant T₁ is
-    available
-  - The delivery and acquisition pipeline can be completed within a small fraction of T₁
-  - The enzymatic conversion rate is fast enough to produce a measurable product signal within the acquisition
-    window
+  - A labeled substrate exists whose metabolic product is spectrally resolvable from
+    the substrate
+  - A non-equilibrium amplification mechanism with a known and sufficiently long decay
+    constant T₁ is available
+  - The delivery and acquisition pipeline can be completed within a small fraction
+    of T₁
+  - The enzymatic conversion rate is fast enough to produce a measurable product signal
+    within the acquisition window
   failure_modes:
-  - If the conversion rate is too slow relative to T₁, the product signal never rises above noise before
-    the amplified state decays
-  - If the preparation pipeline fails or delivery is delayed beyond ~T₁, the signal is lost entirely
-  - If the target region is outside the sensitive volume of the specialized receiver coil, no spatially
-    resolved data can be obtained
-  - If spectral overlap between substrate and product peaks is too severe, kinetic fitting becomes ill-conditioned
+  - If the conversion rate is too slow relative to T₁, the product signal never rises
+    above noise before the amplified state decays
+  - If the preparation pipeline fails or delivery is delayed beyond ~T₁, the signal
+    is lost entirely
+  - If the target region is outside the sensitive volume of the specialized receiver
+    coil, no spatially resolved data can be obtained
+  - If spectral overlap between substrate and product peaks is too severe, kinetic
+    fitting becomes ill-conditioned
 sources:
 - id: PMC-4201045
-  title: Metabolic Imaging of Patients with Prostate Cancer Using Hyperpolarized [1- 13 C]Pyruvate
+  title: Metabolic Imaging of Patients with Prostate Cancer Using Hyperpolarized [1-
+    13 C]Pyruvate
   url: https://doi.org/10.1126/scitranslmed.3006070
 solves:
 - P-metabolic-imaging-of-patients-with-prostate-cancer-using
@@ -188,6 +214,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

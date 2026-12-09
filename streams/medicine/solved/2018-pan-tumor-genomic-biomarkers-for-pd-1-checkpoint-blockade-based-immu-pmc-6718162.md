@@ -12,136 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 766d8d0dbc61faf386be0301f6f8527f07cd3ee7c37fb37c31dfe52d38099eb1
-one_sentence_insight: Tumor mutational burden and a T cell–inflamed gene expression profile are independent
-  biomarkers whose joint four-quadrant stratification predicts pembrolizumab response far better than
-  either alone.
+one_sentence_insight: Tumor mutational burden and a T cell–inflamed gene expression
+  profile are independent biomarkers whose joint four-quadrant stratification predicts
+  pembrolizumab response far better than either alone.
 the_trick: 'The authors orthogonally binarize two distinct axes of tumor immunobiology—neoantigenicity
-  (TMB) and T cell inflammation (GEP)—and demonstrate their near-zero statistical correlation (Spearman
-  r = 0.221 pan-tumor, r = −0.020 in HNSCC) means each captures a non-redundant dimension of response.
-  Cross-tabulating patients into four quadrants reveals a super-additive interaction: double-positive
-  patients achieve 37–57% objective response rates while double-negative patients achieve 0–9%, a gap
-  no single biomarker could produce.'
-counterfactual: Had TMB and GEP been highly correlated, a single biomarker would have sufficed and the
-  four-quadrant stratification would have added no predictive information beyond what one axis already
-  provided. Without their demonstrated independence, the framework would collapse into a redundant single-axis
-  classifier unable to identify the distinct resistance mechanisms operating in each subgroup.
+  (TMB) and T cell inflammation (GEP)—and demonstrate their near-zero statistical
+  correlation (Spearman r = 0.221 pan-tumor, r = −0.020 in HNSCC) means each captures
+  a non-redundant dimension of response. Cross-tabulating patients into four quadrants
+  reveals a super-additive interaction: double-positive patients achieve 37–57% objective
+  response rates while double-negative patients achieve 0–9%, a gap no single biomarker
+  could produce.'
+counterfactual: Had TMB and GEP been highly correlated, a single biomarker would have
+  sufficed and the four-quadrant stratification would have added no predictive information
+  beyond what one axis already provided. Without their demonstrated independence,
+  the framework would collapse into a redundant single-axis classifier unable to identify
+  the distinct resistance mechanisms operating in each subgroup.
 enabling_conditions:
-- Whole-exome sequencing of matched tumor and germline DNA enabling accurate TMB computation via MuTect
-  and dbSNP/COSMIC filtering
-- NanoString nCounter targeted profiling of 18 inflammatory genes spanning antigen presentation, chemokine
-  expression, cytolytic activity, and adaptive immune resistance
-- Large multi-cohort clinical trial data (>300 patients across 22 tumor types from four KEYNOTE trials)
-  providing statistical power for multivariate independence testing
-- TCGA database (n = 6384 tumors) enabling post-hoc resistance biology mapping within each biomarker-defined
-  quadrant
+- Whole-exome sequencing of matched tumor and germline DNA enabling accurate TMB computation
+  via MuTect and dbSNP/COSMIC filtering
+- NanoString nCounter targeted profiling of 18 inflammatory genes spanning antigen
+  presentation, chemokine expression, cytolytic activity, and adaptive immune resistance
+- Large multi-cohort clinical trial data (>300 patients across 22 tumor types from
+  four KEYNOTE trials) providing statistical power for multivariate independence testing
+- TCGA database (n = 6384 tumors) enabling post-hoc resistance biology mapping within
+  each biomarker-defined quadrant
 problem_structure:
-  objects: 'Two scalar biomarker measurements per patient: TMB (count of somatic nonsynonymous SNVs per
-    exome) and GEP (weighted sum of normalized expression across 18 inflammatory genes), each binarized
-    at a threshold to yield a 2×2 categorical assignment.'
-  unknown: The joint probability of objective response as a function of (TMB status, GEP status), and
-    whether the two biomarkers contribute independently or redundantly to that probability.
-  constraints: TMB and GEP must be measured from pretreatment FFPE tissue; thresholds must be fixed a
-    priori (Youden Index for TMB, fixed cutoff −0.318 for GEP); biomarkers must be statistically independent
-    to provide complementary information; response must be evaluated as best overall response (BOR) per
-    RECIST criteria.
-  objective: Determine whether a dual-biomarker four-quadrant stratification yields higher and more discriminating
-    response prediction than either biomarker alone, and identify targetable resistance biology specific
-    to each quadrant.
-  regime: Pan-tumor clinical trial regime with >300 patients across 22 tumor types, validated in HNSCC
-    and melanoma sub-cohorts, with TCGA-scale (n = 6384) extension for resistance mapping.
-  invariants: The low Spearman correlation between TMB and GEP (r = 0.221 pan-tumor) is invariant across
-    cohorts; both biomarkers retain independent significance in multivariate logistic models; the super-additive
-    interaction pattern (double-positive > single-positive > double-negative) holds across all evaluated
-    cohorts.
+  objects: 'Two scalar biomarker measurements per patient: TMB (count of somatic nonsynonymous
+    SNVs per exome) and GEP (weighted sum of normalized expression across 18 inflammatory
+    genes), each binarized at a threshold to yield a 2×2 categorical assignment.'
+  unknown: The joint probability of objective response as a function of (TMB status,
+    GEP status), and whether the two biomarkers contribute independently or redundantly
+    to that probability.
+  constraints: TMB and GEP must be measured from pretreatment FFPE tissue; thresholds
+    must be fixed a priori (Youden Index for TMB, fixed cutoff −0.318 for GEP); biomarkers
+    must be statistically independent to provide complementary information; response
+    must be evaluated as best overall response (BOR) per RECIST criteria.
+  objective: Determine whether a dual-biomarker four-quadrant stratification yields
+    higher and more discriminating response prediction than either biomarker alone,
+    and identify targetable resistance biology specific to each quadrant.
+  regime: Pan-tumor clinical trial regime with >300 patients across 22 tumor types,
+    validated in HNSCC and melanoma sub-cohorts, with TCGA-scale (n = 6384) extension
+    for resistance mapping.
+  invariants: The low Spearman correlation between TMB and GEP (r = 0.221 pan-tumor)
+    is invariant across cohorts; both biomarkers retain independent significance in
+    multivariate logistic models; the super-additive interaction pattern (double-positive
+    > single-positive > double-negative) holds across all evaluated cohorts.
 failed_attempts:
-- approach: Single-biomarker approaches using only TMB or only PD-L1 expression to predict immunotherapy
-    response
+- approach: Single-biomarker approaches using only TMB or only PD-L1 expression to
+    predict immunotherapy response
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Single-biomarker approaches left large patient populations unclassified because a patient
-    with high TMB but a cold immune microenvironment would be predicted to respond yet might not, since
-    T cells are physically excluded or suppressed by stromal and myeloid factors; conversely, a patient
-    with a T cell–inflamed microenvironment but low neoantigen burden has T cells present but nothing
-    for them to recognize.
+  why_it_failed: Single-biomarker approaches left large patient populations unclassified
+    because a patient with high TMB but a cold immune microenvironment would be predicted
+    to respond yet might not, since T cells are physically excluded or suppressed
+    by stromal and myeloid factors; conversely, a patient with a T cell–inflamed microenvironment
+    but low neoantigen burden has T cells present but nothing for them to recognize.
   span: s:007
-- approach: Treating TMB and inflammatory markers (PD-L1, GEP) as interchangeable or hierarchically ordered
-    biomarkers
+- approach: Treating TMB and inflammatory markers (PD-L1, GEP) as interchangeable
+    or hierarchically ordered biomarkers
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior biomarker efforts treated TMB and inflammatory markers as interchangeable without
-    testing whether they captured distinct biology, leaving the specific resistance mechanisms operating
-    in each biomarker-defined subgroup unidentified and preventing rational design of combination immunotherapy
-    regimens for distinct tumor immunobiology subtypes.
+  why_it_failed: Prior biomarker efforts treated TMB and inflammatory markers as interchangeable
+    without testing whether they captured distinct biology, leaving the specific resistance
+    mechanisms operating in each biomarker-defined subgroup unidentified and preventing
+    rational design of combination immunotherapy regimens for distinct tumor immunobiology
+    subtypes.
   span: s:002
 operator_interface:
   requires:
-  - Two continuous biomarker measurements from the same specimen, each quantifying a distinct mechanistic
-    axis of the target pathway
-  - Demonstrated low statistical correlation (|Spearman r| < ~0.3) between the two axes in the target
-    population
-  - A validated binarization threshold (e.g., Youden Index) for each axis yielding reproducible high/low
-    calls
-  - A clinical endpoint with sufficient event rate to estimate quadrant-specific response probabilities
+  - Two continuous biomarker measurements from the same specimen, each quantifying
+    a distinct mechanistic axis of the target pathway
+  - Demonstrated low statistical correlation (|Spearman r| < ~0.3) between the two
+    axes in the target population
+  - A validated binarization threshold (e.g., Youden Index) for each axis yielding
+    reproducible high/low calls
+  - A clinical endpoint with sufficient event rate to estimate quadrant-specific response
+    probabilities
   produces:
-  - A 2×2 quadrant stratification with quadrant-specific response rates and a super-additive interaction
-    contrast confirming complementarity
+  - A 2×2 quadrant stratification with quadrant-specific response rates and a super-additive
+    interaction contrast confirming complementarity
   - Independent multivariate significance for each axis, proving non-redundancy
-  - A subgroup-resolved resistance map identifying distinct escape mechanisms per quadrant
+  - A subgroup-resolved resistance map identifying distinct escape mechanisms per
+    quadrant
   conflicts_with:
-  - When the two candidate biomarkers are highly correlated (|r| > ~0.5), the quadrants collapse and the
-    framework adds no information beyond a single marker
-  - When one axis loses multivariate significance in a specific subpopulation (e.g., TMB in melanoma,
-    P = 0.1644), the quadrant structure degrades to a single-axis stratification
+  - When the two candidate biomarkers are highly correlated (|r| > ~0.5), the quadrants
+    collapse and the framework adds no information beyond a single marker
+  - When one axis loses multivariate significance in a specific subpopulation (e.g.,
+    TMB in melanoma, P = 0.1644), the quadrant structure degrades to a single-axis
+    stratification
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Two low-correlated continuous predictors are independently binarized and cross-tabulated
-    into a 2×2 quadrant grid, exploiting their statistical independence to partition a heterogeneous population
-    into four non-redundant strata whose joint response rates are super-additive relative to single-axis
-    predictions.
+  abstract_form: 'Two low-correlated continuous predictors are independently binarized
+    and cross-tabulated into a 2×2 quadrant grid, exploiting their statistical independence
+    to partition a heterogeneous population into four non-redundant strata whose joint
+    response rates are super-additive relative to single-axis predictions.
 
     '
-  before_state: 'A heterogeneous population characterized by a single composite biomarker score that conflates
-    two distinct mechanistic axes, leaving large subpopulations unclassified and resistance mechanisms
-    invisible.
+  before_state: 'A heterogeneous population characterized by a single composite biomarker
+    score that conflates two distinct mechanistic axes, leaving large subpopulations
+    unclassified and resistance mechanisms invisible.
 
     '
-  obstacle: 'A single biomarker captures only one facet of a multi-factor response phenotype; patients
-    high on one axis but low on the other are misclassified, and the dominant resistance mechanism differs
-    by subgroup but is averaged away in any marginal analysis.
+  obstacle: 'A single biomarker captures only one facet of a multi-factor response
+    phenotype; patients high on one axis but low on the other are misclassified, and
+    the dominant resistance mechanism differs by subgroup but is averaged away in
+    any marginal analysis.
 
     '
-  transformation: '(1) Measure two candidate axes from the same specimen using orthogonal assays. (2)
-    Confirm low Spearman correlation between axes. (3) Binarize each axis at a validated threshold. (4)
-    Cross-tabulate into four quadrants. (5) Estimate quadrant-specific response rates and verify super-additive
-    interaction contrast (r_11 − r_01 − r_10 + r_00 > 0). (6) Validate independent multivariate significance
+  transformation: '(1) Measure two candidate axes from the same specimen using orthogonal
+    assays. (2) Confirm low Spearman correlation between axes. (3) Binarize each axis
+    at a validated threshold. (4) Cross-tabulate into four quadrants. (5) Estimate
+    quadrant-specific response rates and verify super-additive interaction contrast
+    (r_11 − r_01 − r_10 + r_00 > 0). (6) Validate independent multivariate significance
     of each axis.
 
     '
-  invariant_exploited: 'Statistical independence (low correlation) of the two axes ensures that conditioning
-    on one axis does not absorb the predictive signal of the other, so each retains independent multivariate
-    significance and the interaction contrast is positive (super-additive synergy).
+  invariant_exploited: 'Statistical independence (low correlation) of the two axes
+    ensures that conditioning on one axis does not absorb the predictive signal of
+    the other, so each retains independent multivariate significance and the interaction
+    contrast is positive (super-additive synergy).
 
     '
-  cost_paid: 'Requires two independent assays per specimen (increased measurement cost and bioinformatic
-    complexity); binarization discards continuous information within each axis; quadrant sample sizes
-    shrink by ~4× relative to a single-axis split, reducing per-quadrant statistical power; optimal thresholds
-    may be cohort-dependent and require external calibration.
+  cost_paid: 'Requires two independent assays per specimen (increased measurement
+    cost and bioinformatic complexity); binarization discards continuous information
+    within each axis; quadrant sample sizes shrink by ~4× relative to a single-axis
+    split, reducing per-quadrant statistical power; optimal thresholds may be cohort-dependent
+    and require external calibration.
 
     '
   preconditions:
-  - Two candidate biomarkers must each have a plausible independent mechanistic link to the response pathway
-  - The two biomarkers must exhibit low pairwise correlation in the target population (|r| < ~0.3)
+  - Two candidate biomarkers must each have a plausible independent mechanistic link
+    to the response pathway
+  - The two biomarkers must exhibit low pairwise correlation in the target population
+    (|r| < ~0.3)
   - Each biomarker must have a validated, reproducible binarization threshold
-  - Sufficient per-quadrant sample size to estimate response rates with acceptable confidence intervals
+  - Sufficient per-quadrant sample size to estimate response rates with acceptable
+    confidence intervals
   failure_modes:
-  - If the two axes are highly correlated, the four quadrants collapse toward two populated cells and
-    the framework degenerates to single-biomarker stratification
-  - If one axis loses predictive power in a subpopulation (context-dependent irrelevance), the quadrant
-    structure provides no additional discrimination over the remaining axis
-  - If the interaction is sub-additive or null, the quadrant framework adds complexity without improving
-    patient selection over a single composite score
-  - Threshold instability across cohorts or assay platforms can shift patients between quadrants, degrading
-    reproducibility
+  - If the two axes are highly correlated, the four quadrants collapse toward two
+    populated cells and the framework degenerates to single-biomarker stratification
+  - If one axis loses predictive power in a subpopulation (context-dependent irrelevance),
+    the quadrant structure provides no additional discrimination over the remaining
+    axis
+  - If the interaction is sub-additive or null, the quadrant framework adds complexity
+    without improving patient selection over a single composite score
+  - Threshold instability across cohorts or assay platforms can shift patients between
+    quadrants, degrading reproducibility
 sources:
 - id: PMC-6718162
   title: Pan-tumor genomic biomarkers for PD-1 checkpoint blockade–based immunotherapy
@@ -185,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

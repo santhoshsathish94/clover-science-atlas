@@ -12,129 +12,141 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f06683965f3eb2bdbd6ae41d2a8fa3f130ef3af6c823bafd99dac973e230d276
-one_sentence_insight: The Dzyaloshinskii-Moriya interaction at heavy-metal/ferromagnet/oxide interfaces
-  stabilizes chiral Néel domain walls whose fixed chirality lets the spin Hall effect drive them with
-  anomalously high efficiency, reversing direction between Pt and Ta underlayers.
-the_trick: By fabricating nominally identical stacks that differ only in the heavy-metal underlayer—Pt
-  versus Ta, whose spin Hall angles are large and of opposite sign—the team showed that current-driven
-  domain wall motion reverses direction between the two systems. This reversal proves the walls must be
-  Néel-type with a specific chirality set by the DMI, not Bloch-type as previously assumed, because only
-  a fixed-chirality Néel wall couples to the spin Hall torque in a way that flips sign with the spin Hall
-  angle.
-counterfactual: Without the DMI stabilizing chiral Néel walls, the spin Hall effect alone cannot directly
-  drive magnetostatically-preferred Bloch domain walls, and current-driven domain wall motion in these
-  ultrathin structures would remain unexplained. The Pt/Ta direction-reversal experiment—the key diagnostic—would
-  have no theoretical framework to interpret.
+one_sentence_insight: The Dzyaloshinskii-Moriya interaction at heavy-metal/ferromagnet/oxide
+  interfaces stabilizes chiral Néel domain walls whose fixed chirality lets the spin
+  Hall effect drive them with anomalously high efficiency, reversing direction between
+  Pt and Ta underlayers.
+the_trick: By fabricating nominally identical stacks that differ only in the heavy-metal
+  underlayer—Pt versus Ta, whose spin Hall angles are large and of opposite sign—the
+  team showed that current-driven domain wall motion reverses direction between the
+  two systems. This reversal proves the walls must be Néel-type with a specific chirality
+  set by the DMI, not Bloch-type as previously assumed, because only a fixed-chirality
+  Néel wall couples to the spin Hall torque in a way that flips sign with the spin
+  Hall angle.
+counterfactual: Without the DMI stabilizing chiral Néel walls, the spin Hall effect
+  alone cannot directly drive magnetostatically-preferred Bloch domain walls, and
+  current-driven domain wall motion in these ultrathin structures would remain unexplained.
+  The Pt/Ta direction-reversal experiment—the key diagnostic—would have no theoretical
+  framework to interpret.
 enabling_conditions:
-- Heavy-metal underlayer with large spin Hall angle (Pt or Ta) adjacent to ultrathin ferromagnetic CoFe
-  layer
-- Oxide capping layer (MgO) breaking inversion symmetry to generate Dzyaloshinskii-Moriya interaction
-  at the interface
-- Perpendicular magnetic anisotropy sufficient to maintain out-of-plane magnetization in the ultrathin
-  ferromagnet
-- Opposite-sign spin Hall angles between Pt (+0.06) and Ta (−0.25) enabling the critical direction-reversal
-  comparison
+- Heavy-metal underlayer with large spin Hall angle (Pt or Ta) adjacent to ultrathin
+  ferromagnetic CoFe layer
+- Oxide capping layer (MgO) breaking inversion symmetry to generate Dzyaloshinskii-Moriya
+  interaction at the interface
+- Perpendicular magnetic anisotropy sufficient to maintain out-of-plane magnetization
+  in the ultrathin ferromagnet
+- Opposite-sign spin Hall angles between Pt (+0.06) and Ta (−0.25) enabling the critical
+  direction-reversal comparison
 problem_structure:
-  objects: Ultrathin ferromagnetic domain walls in heavy-metal/ferromagnet/oxide multilayer stacks, spin
-    Hall currents in the heavy-metal underlayer, Dzyaloshinskii-Moriya interfacial interaction, and magnetoelectric
-    torques (Slonczewski-like and field-like).
-  unknown: The chirality and type (Néel vs. Bloch) of domain walls stabilized at the interface, and the
-    mechanism and direction of current-driven domain wall motion.
-  constraints: Domain walls must satisfy magnetostatic energy minimization (favoring Bloch walls in bulk)
-    but interfacial DMI breaks this symmetry; spin Hall angles of Pt and Ta have opposite signs; semiclassical
-    transport predicts vanishingly small spin-polarized current in sub-nanometer Co layers; walls must
-    be rigid and chirality-fixed for efficient torque coupling.
-  objective: Identify the domain wall type and chirality, determine the torque mechanism responsible for
-    current-driven motion, and explain the anomalously high efficiency and direction-dependent reversal
-    between Pt and Ta underlayers.
-  regime: Ultrathin ferromagnetic layers (CoFe < 1 nm) in heavy-metal/ferromagnet/oxide multilayers at
-    room temperature, with perpendicular magnetic anisotropy and interfacial DMI on the order of 0.5 mJ/m².
+  objects: Ultrathin ferromagnetic domain walls in heavy-metal/ferromagnet/oxide multilayer
+    stacks, spin Hall currents in the heavy-metal underlayer, Dzyaloshinskii-Moriya
+    interfacial interaction, and magnetoelectric torques (Slonczewski-like and field-like).
+  unknown: The chirality and type (Néel vs. Bloch) of domain walls stabilized at the
+    interface, and the mechanism and direction of current-driven domain wall motion.
+  constraints: Domain walls must satisfy magnetostatic energy minimization (favoring
+    Bloch walls in bulk) but interfacial DMI breaks this symmetry; spin Hall angles
+    of Pt and Ta have opposite signs; semiclassical transport predicts vanishingly
+    small spin-polarized current in sub-nanometer Co layers; walls must be rigid and
+    chirality-fixed for efficient torque coupling.
+  objective: Identify the domain wall type and chirality, determine the torque mechanism
+    responsible for current-driven motion, and explain the anomalously high efficiency
+    and direction-dependent reversal between Pt and Ta underlayers.
+  regime: Ultrathin ferromagnetic layers (CoFe < 1 nm) in heavy-metal/ferromagnet/oxide
+    multilayers at room temperature, with perpendicular magnetic anisotropy and interfacial
+    DMI on the order of 0.5 mJ/m².
   invariants: The DMI sign (and hence Néel wall chirality) is fixed by the heavy-metal/ferromagnet/oxide
-    interface stacking order and is common to both Pt and Ta stacks; the spin Hall angle sign is an intrinsic
-    material property that reverses between Pt and Ta; domain wall motion direction is independent of
-    magnetization sense across the wall.
+    interface stacking order and is common to both Pt and Ta stacks; the spin Hall
+    angle sign is an intrinsic material property that reverses between Pt and Ta;
+    domain wall motion direction is independent of magnetization sense across the
+    wall.
 failed_attempts:
-- approach: Rashba effective field stabilizing Bloch domain walls against deformation, permitting high-speed
-    motion via conventional spin-transfer torque
+- approach: Rashba effective field stabilizing Bloch domain walls against deformation,
+    permitting high-speed motion via conventional spin-transfer torque
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The Rashba model could not explain why domain wall motion is absent in symmetric Pt/Co/Pt
-    stacks where Rashba fields should still exist, why semiclassical transport predicts vanishingly small
-    spin-polarized current in ultrathin Co, or why domain walls move against electron flow—opposite to
-    spin-transfer torque action. The Rashba field lacks the correct symmetry to drive domain walls directly.
+  why_it_failed: The Rashba model could not explain why domain wall motion is absent
+    in symmetric Pt/Co/Pt stacks where Rashba fields should still exist, why semiclassical
+    transport predicts vanishingly small spin-polarized current in ultrathin Co, or
+    why domain walls move against electron flow—opposite to spin-transfer torque action.
+    The Rashba field lacks the correct symmetry to drive domain walls directly.
   span: s:003
-- approach: Field-like torque from Rashba interaction mediating Bloch wall dynamics in Pt/CoFe/MgO
+- approach: Field-like torque from Rashba interaction mediating Bloch wall dynamics
+    in Pt/CoFe/MgO
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: In Pt/CoFe/MgO the field-like torque was vanishingly small, making it impossible to explain
-    the observed domain wall dynamics through Rashba-mediated Bloch wall motion via conventional spin-transfer
-    torque mechanisms.
+  why_it_failed: In Pt/CoFe/MgO the field-like torque was vanishingly small, making
+    it impossible to explain the observed domain wall dynamics through Rashba-mediated
+    Bloch wall motion via conventional spin-transfer torque mechanisms.
   span: s:008
 operator_interface:
   requires:
-  - A pair of nominally identical systems differing only in one interface parameter whose response has
-    known opposite sign
-  - A boundary interaction term that breaks continuous rotational symmetry and selects a discrete internal
-    orientation
-  - An external drive whose coupling to the selected orientation is antisymmetric under sign reversal
-    of the interface parameter
+  - A pair of nominally identical systems differing only in one interface parameter
+    whose response has known opposite sign
+  - A boundary interaction term that breaks continuous rotational symmetry and selects
+    a discrete internal orientation
+  - An external drive whose coupling to the selected orientation is antisymmetric
+    under sign reversal of the interface parameter
   produces:
-  - A uniquely determined discrete internal state (chirality) inferred from the sign-reversal of the driven
-    response
-  - Quantitative torque efficiency calibrated by the differential measurement between the two interface
-    variants
+  - A uniquely determined discrete internal state (chirality) inferred from the sign-reversal
+    of the driven response
+  - Quantitative torque efficiency calibrated by the differential measurement between
+    the two interface variants
   conflicts_with:
-  - When both interface variants produce the same-sign response, the differential identification fails
-    and the internal state remains degenerate
-  - When the boundary interaction is too weak to overcome competing symmetry-breaking terms, the discrete
-    selection is lost
+  - When both interface variants produce the same-sign response, the differential
+    identification fails and the internal state remains degenerate
+  - When the boundary interaction is too weak to overcome competing symmetry-breaking
+    terms, the discrete selection is lost
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'Two nominally identical systems are fabricated differing only in one interface parameter
-    whose coupling has known opposite sign; the sign-reversal of the driven observable uniquely identifies
-    a discrete internal state that is otherwise degenerate and unmeasurable in a single system.
+  abstract_form: 'Two nominally identical systems are fabricated differing only in
+    one interface parameter whose coupling has known opposite sign; the sign-reversal
+    of the driven observable uniquely identifies a discrete internal state that is
+    otherwise degenerate and unmeasurable in a single system.
 
     '
-  before_state: 'A single system whose internal discrete state (chirality) is unknown and whose driven
-    response is consistent with multiple competing models; no single-system measurement can break the
-    degeneracy.
+  before_state: 'A single system whose internal discrete state (chirality) is unknown
+    and whose driven response is consistent with multiple competing models; no single-system
+    measurement can break the degeneracy.
 
     '
-  obstacle: 'The driven observable in a single system is equally consistent with multiple internal-state
-    assignments (e.g., Bloch vs. Néel chirality), and the competing models predict qualitatively different
-    dynamics that cannot be distinguished without a symmetry-breaking differential probe.
+  obstacle: 'The driven observable in a single system is equally consistent with multiple
+    internal-state assignments (e.g., Bloch vs. Néel chirality), and the competing
+    models predict qualitatively different dynamics that cannot be distinguished without
+    a symmetry-breaking differential probe.
 
     '
-  transformation: 'Construct a second system identical in every respect except for one interface parameter
-    whose coupling constant has opposite sign; measure the driven response in both; the sign-reversal
-    of the response uniquely assigns the internal discrete state and rules out models whose symmetry does
-    not permit sign-reversal.
+  transformation: 'Construct a second system identical in every respect except for
+    one interface parameter whose coupling constant has opposite sign; measure the
+    driven response in both; the sign-reversal of the response uniquely assigns the
+    internal discrete state and rules out models whose symmetry does not permit sign-reversal.
 
     '
-  invariant_exploited: 'The antisymmetry of the interface coupling under sign reversal of the heavy-element
-    spin Hall angle: any mechanism whose response is odd in this parameter is isolated from mechanisms
-    whose response is even, providing a clean differential filter.
+  invariant_exploited: 'The antisymmetry of the interface coupling under sign reversal
+    of the heavy-element spin Hall angle: any mechanism whose response is odd in this
+    parameter is isolated from mechanisms whose response is even, providing a clean
+    differential filter.
 
     '
-  cost_paid: 'Requires fabrication and characterization of two separate samples with controlled interface
-    variation; quantitative extraction of the interface coupling constant (spin Hall angle) for each variant
-    adds measurement overhead; the differential argument is valid only if all other parameters are truly
-    matched.
+  cost_paid: 'Requires fabrication and characterization of two separate samples with
+    controlled interface variation; quantitative extraction of the interface coupling
+    constant (spin Hall angle) for each variant adds measurement overhead; the differential
+    argument is valid only if all other parameters are truly matched.
 
     '
   preconditions:
-  - The interface parameter must have a known or independently measurable coupling of opposite sign between
-    the two variants
-  - The competing models must predict different symmetry under sign reversal of the interface parameter
-  - The boundary interaction selecting the discrete state must be strong enough to dominate competing
-    symmetry-breaking terms
+  - The interface parameter must have a known or independently measurable coupling
+    of opposite sign between the two variants
+  - The competing models must predict different symmetry under sign reversal of the
+    interface parameter
+  - The boundary interaction selecting the discrete state must be strong enough to
+    dominate competing symmetry-breaking terms
   failure_modes:
-  - If both variants yield the same-sign response, the differential identification collapses and the internal
-    state remains ambiguous
-  - If uncontrolled fabrication differences between the two samples introduce spurious asymmetries, the
-    sign-reversal argument is confounded
-  - At very large external driving fields, the discrete internal state may be dynamically switched, invalidating
-    the quasi-static identification
+  - If both variants yield the same-sign response, the differential identification
+    collapses and the internal state remains ambiguous
+  - If uncontrolled fabrication differences between the two samples introduce spurious
+    asymmetries, the sign-reversal argument is confounded
+  - At very large external driving fields, the discrete internal state may be dynamically
+    switched, invalidating the quasi-static identification
 sources:
 - id: ARXIV-1302.2257
   title: Current-driven dynamics of chiral ferromagnetic domain walls
@@ -179,6 +191,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

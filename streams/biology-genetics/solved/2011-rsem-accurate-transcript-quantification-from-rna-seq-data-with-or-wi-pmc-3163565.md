@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3163565
 kind: solved_problem
-title: 'RSEM: accurate transcript quantification from RNA-Seq data with or without a reference genome'
+title: 'RSEM: accurate transcript quantification from RNA-Seq data with or without
+  a reference genome'
 year: 2011
 streams:
 - biology-genetics
@@ -12,147 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 58a0227d5d673e39f190570b5b1a4107f9e577a54459fe6dcda7ee0624c38e00
-one_sentence_insight: RSEM treats ambiguous multi-mapping RNA-Seq reads as latent variables and resolves
-  them via Expectation-Maximization, yielding accurate transcript abundances without a reference genome.
-the_trick: Instead of discarding reads that map to multiple transcripts or forcing a single best alignment,
-  RSEM lets the aligner report all valid alignments and then runs an EM loop that probabilistically distributes
-  each ambiguous read's credit across candidate transcripts, weighted by current abundance estimates.
-  This generative model of read production—extended with fragment-length distributions, read start position
-  distributions, and quality scores—converges to maximum-likelihood abundance estimates at both isoform
-  and gene levels.
-counterfactual: Without the EM-based multiread rescue, methods relying on simpler fractional allocation
-  (like Cufflinks' single-iteration rescue) or discarding multireads entirely produce dramatically higher
-  error rates—Cufflinks shows a 10% error fraction of 46.6% for gene-level SE estimates versus RSEM's
-  14.1%. Simple counting of uniquely-mapping reads alone throws away data and generates biased estimates
-  when mappability is not accounted for.
+one_sentence_insight: RSEM treats ambiguous multi-mapping RNA-Seq reads as latent
+  variables and resolves them via Expectation-Maximization, yielding accurate transcript
+  abundances without a reference genome.
+the_trick: Instead of discarding reads that map to multiple transcripts or forcing
+  a single best alignment, RSEM lets the aligner report all valid alignments and then
+  runs an EM loop that probabilistically distributes each ambiguous read's credit
+  across candidate transcripts, weighted by current abundance estimates. This generative
+  model of read production—extended with fragment-length distributions, read start
+  position distributions, and quality scores—converges to maximum-likelihood abundance
+  estimates at both isoform and gene levels.
+counterfactual: Without the EM-based multiread rescue, methods relying on simpler
+  fractional allocation (like Cufflinks' single-iteration rescue) or discarding multireads
+  entirely produce dramatically higher error rates—Cufflinks shows a 10% error fraction
+  of 46.6% for gene-level SE estimates versus RSEM's 14.1%. Simple counting of uniquely-mapping
+  reads alone throws away data and generates biased estimates when mappability is
+  not accounted for.
 enabling_conditions:
-- Aligner must be configured to report all valid alignments (not just the single best hit) within a seed
-  region
-- A set of reference transcript sequences (from genome, de novo assembly, or EST database) must be available
-- The generative read-production model must account for fragment length distribution and read start position
-  distribution to match the experimental protocol
-- EM iterations must converge to a fixed point where responsibilities are self-consistent with current
-  abundance estimates
+- Aligner must be configured to report all valid alignments (not just the single best
+  hit) within a seed region
+- A set of reference transcript sequences (from genome, de novo assembly, or EST database)
+  must be available
+- The generative read-production model must account for fragment length distribution
+  and read start position distribution to match the experimental protocol
+- EM iterations must converge to a fixed point where responsibilities are self-consistent
+  with current abundance estimates
 problem_structure:
-  objects: A set of reference transcript sequences, a collection of short reads (single-end or paired-end),
-    and a read-to-transcript alignment matrix recording all valid mappings for each read.
-  unknown: The relative abundance (fraction) of each transcript and gene in the sample, represented as
-    a probability vector θ over transcripts summing to one.
-  constraints: Each read may map to multiple transcripts (multireads), abundances must be non-negative
-    and sum to one, and the read-generation process follows a known or estimable probabilistic model conditioned
-    on transcript sequence, fragment length, and read start position.
-  objective: Maximum-likelihood (or posterior-mean) estimation of transcript and gene abundances that
-    minimizes percent error relative to ground truth, with credible intervals capturing both sampling
-    noise and mapping ambiguity.
-  regime: Millions of short reads (typically 20M+ fragments) from a complex transcriptome with hundreds
-    of thousands of candidate transcripts, where a large fraction of reads are multireads due to shared
-    exons and isoform overlap.
-  invariants: Abundance estimates sum to one across all transcripts; expected fragment counts are proportional
-    to true molar concentrations scaled by effective transcript length; the EM fixed point satisfies self-consistency
-    between responsibilities and abundances.
+  objects: A set of reference transcript sequences, a collection of short reads (single-end
+    or paired-end), and a read-to-transcript alignment matrix recording all valid
+    mappings for each read.
+  unknown: The relative abundance (fraction) of each transcript and gene in the sample,
+    represented as a probability vector θ over transcripts summing to one.
+  constraints: Each read may map to multiple transcripts (multireads), abundances
+    must be non-negative and sum to one, and the read-generation process follows a
+    known or estimable probabilistic model conditioned on transcript sequence, fragment
+    length, and read start position.
+  objective: Maximum-likelihood (or posterior-mean) estimation of transcript and gene
+    abundances that minimizes percent error relative to ground truth, with credible
+    intervals capturing both sampling noise and mapping ambiguity.
+  regime: Millions of short reads (typically 20M+ fragments) from a complex transcriptome
+    with hundreds of thousands of candidate transcripts, where a large fraction of
+    reads are multireads due to shared exons and isoform overlap.
+  invariants: Abundance estimates sum to one across all transcripts; expected fragment
+    counts are proportional to true molar concentrations scaled by effective transcript
+    length; the EM fixed point satisfies self-consistency between responsibilities
+    and abundances.
 failed_attempts:
 - approach: Simple counting of uniquely-mapping reads only
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Discarding reads that map to multiple genes or isoforms throws away substantial data
-    and produces biased estimates when mappability is not accounted for, generating incorrect estimates
-    for alternatively-spliced genes and failing to extend to isoform-level quantification.
+  why_it_failed: Discarding reads that map to multiple genes or isoforms throws away
+    substantial data and produces biased estimates when mappability is not accounted
+    for, generating incorrect estimates for alternatively-spliced genes and failing
+    to extend to isoform-level quantification.
   span: s:007
 - approach: Cufflinks fractional-allocation rescue of multireads
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Cufflinks' rescue strategy for multireads was roughly equivalent to only one iteration
-    of the EM algorithm, leaving substantial residual bias in abundance estimates and producing a 10%
-    error fraction of 46.6% for gene-level SE estimates.
+  why_it_failed: Cufflinks' rescue strategy for multireads was roughly equivalent
+    to only one iteration of the EM algorithm, leaving substantial residual bias in
+    abundance estimates and producing a 10% error fraction of 46.6% for gene-level
+    SE estimates.
   span: s:031
 - approach: Genome-level alignment methods (Cufflinks, rQuant)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Alignment of spliced and polyadenylated eukaryotic reads to a genome is inherently challenging,
-    and these methods suffered from the difficulty of genome-level alignment while still failing to properly
-    handle reads mapping to multiple genes.
+  why_it_failed: Alignment of spliced and polyadenylated eukaryotic reads to a genome
+    is inherently challenging, and these methods suffered from the difficulty of genome-level
+    alignment while still failing to properly handle reads mapping to multiple genes.
   span: s:011
 - approach: IsoEM for multiread handling
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: IsoEM addressed multireads but could not model non-uniform read start position distributions
-    (such as 3'-biased protocols), could not compute credibility intervals, and required a reference genome,
-    limiting its applicability.
+  why_it_failed: IsoEM addressed multireads but could not model non-uniform read start
+    position distributions (such as 3'-biased protocols), could not compute credibility
+    intervals, and required a reference genome, limiting its applicability.
   span: s:008
 operator_interface:
   requires:
-  - A finite set of candidate source sequences (transcripts, genes, or components) with known membership
-    overlaps
-  - A read/observation set where each observation maps to one or more candidate sources via a known or
-    computable mapping matrix
-  - An aligner or mapping procedure configured to report all valid assignments rather than a single best
-    hit
+  - A finite set of candidate source sequences (transcripts, genes, or components)
+    with known membership overlaps
+  - A read/observation set where each observation maps to one or more candidate sources
+    via a known or computable mapping matrix
+  - An aligner or mapping procedure configured to report all valid assignments rather
+    than a single best hit
   produces:
-  - Maximum-likelihood abundance estimates for each candidate source, with ambiguous observations probabilistically
-    distributed
-  - Posterior mean estimates and credibility intervals (via Bayesian extension) capturing both sampling
-    noise and mapping ambiguity
-  - Two complementary abundance measures (expected fragment counts and transcript fractions) compatible
-    with downstream differential expression tools
+  - Maximum-likelihood abundance estimates for each candidate source, with ambiguous
+    observations probabilistically distributed
+  - Posterior mean estimates and credibility intervals (via Bayesian extension) capturing
+    both sampling noise and mapping ambiguity
+  - Two complementary abundance measures (expected fragment counts and transcript
+    fractions) compatible with downstream differential expression tools
   conflicts_with:
-  - When sequence-specific bias (e.g., non-uniform priming) is strong and unmodeled, abundance estimates
-    degrade relative to bias-corrected methods
-  - When the candidate set is extremely large and highly overlapping, EM convergence may be slow or to
-    poor local optima
+  - When sequence-specific bias (e.g., non-uniform priming) is strong and unmodeled,
+    abundance estimates degrade relative to bias-corrected methods
+  - When the candidate set is extremely large and highly overlapping, EM convergence
+    may be slow or to poor local optima
 operator_card:
   operator_class: fixed_point_or_contraction
-  abstract_form: 'An iterative Expectation-Maximization procedure resolves ambiguous credit assignment
-    across overlapping candidate sources by treating each observation''s source as a latent variable,
-    computing soft responsibilities in the E-step, updating abundance estimates in the M-step, and converging
-    to a fixed point of the likelihood surface.
+  abstract_form: 'An iterative Expectation-Maximization procedure resolves ambiguous
+    credit assignment across overlapping candidate sources by treating each observation''s
+    source as a latent variable, computing soft responsibilities in the E-step, updating
+    abundance estimates in the M-step, and converging to a fixed point of the likelihood
+    surface.
 
     '
-  before_state: 'A set of observations, each of which may map to multiple candidate sources, with no principled
-    way to distribute credit; naive counting either discards ambiguous observations (losing data) or assigns
-    them uniformly (introducing bias proportional to overlap structure).
+  before_state: 'A set of observations, each of which may map to multiple candidate
+    sources, with no principled way to distribute credit; naive counting either discards
+    ambiguous observations (losing data) or assigns them uniformly (introducing bias
+    proportional to overlap structure).
 
     '
-  obstacle: 'Observations that map to multiple candidate sources create an identifiability problem: the
-    true source is unobserved, and any deterministic assignment rule (best-hit, fractional split) introduces
-    systematic bias that compounds with overlap density, making abundance estimates unreliable for overlapping
-    candidates.
+  obstacle: 'Observations that map to multiple candidate sources create an identifiability
+    problem: the true source is unobserved, and any deterministic assignment rule
+    (best-hit, fractional split) introduces systematic bias that compounds with overlap
+    density, making abundance estimates unreliable for overlapping candidates.
 
     '
-  transformation: 'Model observations as generated from a mixture over candidate sources with unknown
-    mixing weights (abundances). Initialize weights uniformly. Iterate: (E-step) compute each observation''s
-    posterior responsibility for each candidate source proportional to current weight times mapping likelihood;
-    (M-step) update each candidate''s weight as the average responsibility across all observations. Repeat
-    until the weight vector is a fixed point (convergence to maximum likelihood). Optionally extend to
-    a Bayesian version via Gibbs sampling to obtain posterior means and credible intervals.
+  transformation: 'Model observations as generated from a mixture over candidate sources
+    with unknown mixing weights (abundances). Initialize weights uniformly. Iterate:
+    (E-step) compute each observation''s posterior responsibility for each candidate
+    source proportional to current weight times mapping likelihood; (M-step) update
+    each candidate''s weight as the average responsibility across all observations.
+    Repeat until the weight vector is a fixed point (convergence to maximum likelihood).
+    Optionally extend to a Bayesian version via Gibbs sampling to obtain posterior
+    means and credible intervals.
 
     '
-  invariant_exploited: 'The EM algorithm is a coordinate-ascent contraction on the observed-data likelihood:
-    each M-step increases the likelihood, and the fixed point satisfies the self-consistency condition
-    that responsibilities are consistent with the abundance estimates that generated them, guaranteeing
-    convergence to a local maximum of the likelihood surface.
+  invariant_exploited: 'The EM algorithm is a coordinate-ascent contraction on the
+    observed-data likelihood: each M-step increases the likelihood, and the fixed
+    point satisfies the self-consistency condition that responsibilities are consistent
+    with the abundance estimates that generated them, guaranteeing convergence to
+    a local maximum of the likelihood surface.
 
     '
-  cost_paid: 'Iterative computation (multiple EM passes over all observations), requiring storage of the
-    full observation-to-candidate mapping matrix; convergence to local (not global) optima; no built-in
-    correction for sequence-specific generation biases unless explicitly modeled; Bayesian extension adds
-    Gibbs sampling cost.
+  cost_paid: 'Iterative computation (multiple EM passes over all observations), requiring
+    storage of the full observation-to-candidate mapping matrix; convergence to local
+    (not global) optima; no built-in correction for sequence-specific generation biases
+    unless explicitly modeled; Bayesian extension adds Gibbs sampling cost.
 
     '
   preconditions:
-  - A finite, enumerable set of candidate sources with known overlap structure (mapping matrix)
-  - Observations generated by a mixture model where each observation originates from exactly one candidate
-    source (or is a noisy sample thereof)
-  - Sufficient observation count relative to candidate set size for identifiability of the mixing weights
+  - A finite, enumerable set of candidate sources with known overlap structure (mapping
+    matrix)
+  - Observations generated by a mixture model where each observation originates from
+    exactly one candidate source (or is a noisy sample thereof)
+  - Sufficient observation count relative to candidate set size for identifiability
+    of the mixing weights
   failure_modes:
-  - EM converges to a local optimum when the likelihood surface is multimodal (highly overlapping candidates
-    with similar sequences)
-  - Unmodeled systematic biases in the observation generation process (e.g., position-dependent or sequence-dependent
-    biases) cause the fixed point to be a biased estimate of true abundances
-  - When candidate sources are nearly identical (very high overlap), responsibilities become nearly uniform
-    and the abundance estimates lose discriminative power
+  - EM converges to a local optimum when the likelihood surface is multimodal (highly
+    overlapping candidates with similar sequences)
+  - Unmodeled systematic biases in the observation generation process (e.g., position-dependent
+    or sequence-dependent biases) cause the fixed point to be a biased estimate of
+    true abundances
+  - When candidate sources are nearly identical (very high overlap), responsibilities
+    become nearly uniform and the abundance estimates lose discriminative power
 sources:
 - id: PMC-3163565
-  title: 'RSEM: accurate transcript quantification from RNA-Seq data with or without a reference genome'
+  title: 'RSEM: accurate transcript quantification from RNA-Seq data with or without
+    a reference genome'
   url: https://doi.org/10.1186/1471-2105-12-323
 solves:
 - P-rsem-accurate-transcript-quantification-from-rna-seq-dat
@@ -195,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

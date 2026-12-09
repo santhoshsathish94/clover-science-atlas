@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6778852
 kind: solved_problem
-title: 'Macromolecular structure determination using X-rays, neutrons and electrons: recent developments
-  in Phenix'
+title: 'Macromolecular structure determination using X-rays, neutrons and electrons:
+  recent developments in Phenix'
 year: 2019
 streams:
 - biology-genetics
@@ -13,168 +13,190 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 925739fb88858c462fe778b43349f5ace6c9dde69f0f3d506ffddd948bb55cb8
-one_sentence_insight: Phenix unifies X-ray, neutron, and cryo-EM structure determination into a single
-  automated pipeline that shares core algorithms while dispatching modality-specific tools at each stage.
-the_trick: Rather than building separate software for each experimental modality, Phenix shares core algorithms—maximum-likelihood
-  phasing, density modification, real-space refinement—across all modalities but dispatches modality-specific
-  tools at each pipeline stage. This lets the entire workflow from data triage through refinement run
-  automatically without the user leaving the environment, eliminating manual data shuttling between incompatible
-  programs.
-counterfactual: Without automated, integrated pipelines, structure determination would require stitching
-  together incompatible programs at every step, making low-resolution cryo-EM model building practically
-  infeasible for non-specialists. Error propagation between disconnected stages would compound, and modality-specific
-  data pathologies like twinning or radiation damage would go undetected until they thwarted solution
+one_sentence_insight: Phenix unifies X-ray, neutron, and cryo-EM structure determination
+  into a single automated pipeline that shares core algorithms while dispatching modality-specific
+  tools at each stage.
+the_trick: Rather than building separate software for each experimental modality,
+  Phenix shares core algorithms—maximum-likelihood phasing, density modification,
+  real-space refinement—across all modalities but dispatches modality-specific tools
+  at each pipeline stage. This lets the entire workflow from data triage through refinement
+  run automatically without the user leaving the environment, eliminating manual data
+  shuttling between incompatible programs.
+counterfactual: Without automated, integrated pipelines, structure determination would
+  require stitching together incompatible programs at every step, making low-resolution
+  cryo-EM model building practically infeasible for non-specialists. Error propagation
+  between disconnected stages would compound, and modality-specific data pathologies
+  like twinning or radiation damage would go undetected until they thwarted solution
   entirely.
 enabling_conditions:
-- Shared maximum-likelihood framework that generalizes across X-ray, neutron, and electron diffraction
-- Automated data triage (Xtriage, Mtriage) that detects pathologies like twinning, tNCS, and resolution
-  limits before downstream stages
-- Comprehensive restraint libraries (CCP4 monomer library, conformation-dependent libraries, eLBOW-generated
-  ligand restraints) enabling automated refinement without manual parameterization
-- Density modification algorithms that differ by modality—phase manipulation for crystallography, amplitude
-  sharpening for cryo-EM—unified under one interface
-- Fully automated experimental phasing pipeline (AutoSol) chaining substructure location, phase estimation,
-  density modification, and preliminary model building
+- Shared maximum-likelihood framework that generalizes across X-ray, neutron, and
+  electron diffraction
+- Automated data triage (Xtriage, Mtriage) that detects pathologies like twinning,
+  tNCS, and resolution limits before downstream stages
+- Comprehensive restraint libraries (CCP4 monomer library, conformation-dependent
+  libraries, eLBOW-generated ligand restraints) enabling automated refinement without
+  manual parameterization
+- Density modification algorithms that differ by modality—phase manipulation for crystallography,
+  amplitude sharpening for cryo-EM—unified under one interface
+- Fully automated experimental phasing pipeline (AutoSol) chaining substructure location,
+  phase estimation, density modification, and preliminary model building
 problem_structure:
-  objects: Measured diffraction intensities or microscopy maps (amplitudes, sometimes phases), atomic
-    coordinate models (positions, B-factors, occupancies), and electron-density maps on a 3D grid.
-  unknown: The full 3D atomic model—positions of all atoms in a macromolecule—recovered from indirect
-    measurements that lose or blur phase information.
-  constraints: Measured intensities encode amplitudes but lose phase information (the phase problem).
-    Crystallographic data suffer from twinning and translational noncrystallographic symmetry. Cryo-EM
-    maps are blurred by radiation damage and sample heterogeneity. The number of model parameters far
-    exceeds experimental constraints, requiring stereochemical restraints.
-  objective: Minimize a combined target function T = T_data + w_restraints × T_restraints, balancing fit
-    to experimental data against stereochemical restraints on bond lengths, angles, dihedrals, planarity,
-    chirality, and ADP coupling.
-  regime: Resolution ranges from sub-atomic (below 1 Å, data over-determine the model) to low-resolution
-    cryo-EM (4–5 Å or worse, where chain tracing is difficult). Molecular replacement requires homologue
-    sequence identity above 25–30% and Cα RMSD below 2.0 Å. Cryo-EM automated model building requires
-    4.5 Å or better.
-  invariants: Stereochemical geometry (bond lengths, angles, chirality) is conserved via restraints. Crystallographic
-    intensities are fixed while phases are modified during density modification. Cryo-EM phases are fixed
-    while Fourier amplitudes are sharpened. The refinement target function's balance between data fit
-    and restraints must be tuned according to resolution.
+  objects: Measured diffraction intensities or microscopy maps (amplitudes, sometimes
+    phases), atomic coordinate models (positions, B-factors, occupancies), and electron-density
+    maps on a 3D grid.
+  unknown: The full 3D atomic model—positions of all atoms in a macromolecule—recovered
+    from indirect measurements that lose or blur phase information.
+  constraints: Measured intensities encode amplitudes but lose phase information (the
+    phase problem). Crystallographic data suffer from twinning and translational noncrystallographic
+    symmetry. Cryo-EM maps are blurred by radiation damage and sample heterogeneity.
+    The number of model parameters far exceeds experimental constraints, requiring
+    stereochemical restraints.
+  objective: Minimize a combined target function T = T_data + w_restraints × T_restraints,
+    balancing fit to experimental data against stereochemical restraints on bond lengths,
+    angles, dihedrals, planarity, chirality, and ADP coupling.
+  regime: Resolution ranges from sub-atomic (below 1 Å, data over-determine the model)
+    to low-resolution cryo-EM (4–5 Å or worse, where chain tracing is difficult).
+    Molecular replacement requires homologue sequence identity above 25–30% and Cα
+    RMSD below 2.0 Å. Cryo-EM automated model building requires 4.5 Å or better.
+  invariants: Stereochemical geometry (bond lengths, angles, chirality) is conserved
+    via restraints. Crystallographic intensities are fixed while phases are modified
+    during density modification. Cryo-EM phases are fixed while Fourier amplitudes
+    are sharpened. The refinement target function's balance between data fit and restraints
+    must be tuned according to resolution.
 failed_attempts:
-- approach: Manual shuttling of data between separate, incompatible software packages at each pipeline
-    stage
+- approach: Manual shuttling of data between separate, incompatible software packages
+    at each pipeline stage
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Each stage of structure determination relied on separate, often incompatible software
-    packages, forcing users to manually shuttle data between programs—a repetitive, time-consuming, and
-    error-prone process that compounded errors across stages.
+  why_it_failed: Each stage of structure determination relied on separate, often incompatible
+    software packages, forcing users to manually shuttle data between programs—a repetitive,
+    time-consuming, and error-prone process that compounded errors across stages.
   span: s:013
-- approach: Manual experimental phasing for X-ray crystallography (substructure location, phase propagation,
-    density modification as disconnected steps)
+- approach: Manual experimental phasing for X-ray crystallography (substructure location,
+    phase propagation, density modification as disconnected steps)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Experimental phasing required locating anomalous substructures and then propagating phases
-    through density modification, a multi-step process that was difficult to automate because each step
-    depended on the output quality of the previous one.
+  why_it_failed: Experimental phasing required locating anomalous substructures and
+    then propagating phases through density modification, a multi-step process that
+    was difficult to automate because each step depended on the output quality of
+    the previous one.
   span: s:025
 - approach: Manual interpretation of low-resolution cryo-EM maps for model building
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Cryo-EM maps lacked high-resolution contrast due to amplitude decay from radiation damage
-    and sample motion, and manual interpretation of low-resolution maps was both slow and error-prone,
-    making chain tracing practically infeasible.
+  why_it_failed: Cryo-EM maps lacked high-resolution contrast due to amplitude decay
+    from radiation damage and sample motion, and manual interpretation of low-resolution
+    maps was both slow and error-prone, making chain tracing practically infeasible.
   span: s:031
-- approach: Molecular replacement with distant homologues (sequence identity below 25–30% or Cα RMSD above
-    2.0 Å)
+- approach: Molecular replacement with distant homologues (sequence identity below
+    25–30% or Cα RMSD above 2.0 Å)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Molecular replacement struggled when homologue sequence identity dropped below 25–30%
-    or Cα RMSD exceeded 2.0 Å, because the signal-to-noise in the rotation/translation search became too
-    weak to identify the correct solution.
+  why_it_failed: Molecular replacement struggled when homologue sequence identity
+    dropped below 25–30% or Cα RMSD exceeded 2.0 Å, because the signal-to-noise in
+    the rotation/translation search became too weak to identify the correct solution.
   span: s:027
-- approach: Failure to detect data anomalies (twinning, tNCS) before attempting structure solution
+- approach: Failure to detect data anomalies (twinning, tNCS) before attempting structure
+    solution
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Data anomalies such as twinning or tNCS, if not detected early, can corrupt diffraction
-    statistics and thwart structure solution entirely, potentially requiring new experiments rather than
-    computational fixes.
+  why_it_failed: Data anomalies such as twinning or tNCS, if not detected early, can
+    corrupt diffraction statistics and thwart structure solution entirely, potentially
+    requiring new experiments rather than computational fixes.
   span: s:017
 operator_interface:
   requires:
-  - Raw experimental measurements (amplitudes or densities) from a single modality with known noise characteristics
-  - A prior structural model or anomalous-scattering signal sufficient to initiate phase recovery or shape-matching
-  - Stereochemical restraint library (ideal bond lengths, angles, dihedrals) parameterized for the relevant
-    polymer chemistry
-  - Automated data-quality triage capable of detecting pathologies (twinning, translational NCS, map artifacts)
-    before downstream stages
+  - Raw experimental measurements (amplitudes or densities) from a single modality
+    with known noise characteristics
+  - A prior structural model or anomalous-scattering signal sufficient to initiate
+    phase recovery or shape-matching
+  - Stereochemical restraint library (ideal bond lengths, angles, dihedrals) parameterized
+    for the relevant polymer chemistry
+  - Automated data-quality triage capable of detecting pathologies (twinning, translational
+    NCS, map artifacts) before downstream stages
   produces:
   - Refined atomic-coordinate model with validated stereochemistry and data-fit metrics
-  - Improved electron-density or potential map with enhanced interpretability (sharpened or density-modified)
-  - Per-stage quality diagnostics (resolution estimates, phase-error metrics, restraint RMSDs) enabling
-    automated go/no-go decisions
+  - Improved electron-density or potential map with enhanced interpretability (sharpened
+    or density-modified)
+  - Per-stage quality diagnostics (resolution estimates, phase-error metrics, restraint
+    RMSDs) enabling automated go/no-go decisions
   conflicts_with:
-  - Input data where structural pathologies (e.g., severe twinning, extreme heterogeneity) are undetected
-    by the triage stage, causing error propagation through all downstream steps
-  - Map resolution below the automated model-building cutoff (~4.5 Å for cryo-EM), where chain-tracing
-    signal-to-noise is insufficient for reliable de novo building
-  - Homologue sequence identity below ~25–30% for molecular replacement, where rotation/translation search
-    signal becomes indistinguishable from noise
+  - Input data where structural pathologies (e.g., severe twinning, extreme heterogeneity)
+    are undetected by the triage stage, causing error propagation through all downstream
+    steps
+  - Map resolution below the automated model-building cutoff (~4.5 Å for cryo-EM),
+    where chain-tracing signal-to-noise is insufficient for reliable de novo building
+  - Homologue sequence identity below ~25–30% for molecular replacement, where rotation/translation
+    search signal becomes indistinguishable from noise
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous inverse problem—where measurements retain amplitude but lose or degrade
-    phase information—is reduced to a unified automated pipeline by sharing core optimization, restraint,
-    and validation algorithms across modalities while dispatching modality-specific operators at each
-    stage boundary.
+  abstract_form: 'A heterogeneous inverse problem—where measurements retain amplitude
+    but lose or degrade phase information—is reduced to a unified automated pipeline
+    by sharing core optimization, restraint, and validation algorithms across modalities
+    while dispatching modality-specific operators at each stage boundary.
 
     '
-  before_state: 'A set of experimental measurements (diffraction intensities, microscopy densities) from
-    one of several acquisition modalities, each with distinct noise physics, resolution limits, and data
-    pathologies, plus a fragmented landscape of incompatible single-purpose tools requiring manual data
-    shuttling between stages.
+  before_state: 'A set of experimental measurements (diffraction intensities, microscopy
+    densities) from one of several acquisition modalities, each with distinct noise
+    physics, resolution limits, and data pathologies, plus a fragmented landscape
+    of incompatible single-purpose tools requiring manual data shuttling between stages.
 
     '
-  obstacle: 'The measured data encode only amplitude information (phase is lost in diffraction) or are
-    degraded by modality-specific artifacts (radiation damage, sample heterogeneity, twinning), and the
-    number of model parameters far exceeds experimental constraints, making any single-step inversion
-    impossible and manual pipeline stitching error-prone and infeasible at low resolution.
+  obstacle: 'The measured data encode only amplitude information (phase is lost in
+    diffraction) or are degraded by modality-specific artifacts (radiation damage,
+    sample heterogeneity, twinning), and the number of model parameters far exceeds
+    experimental constraints, making any single-step inversion impossible and manual
+    pipeline stitching error-prone and infeasible at low resolution.
 
     '
-  transformation: '(1) Automated triage detects data pathologies and estimates quality metrics; (2) phase
-    recovery is performed via maximum-likelihood search (molecular replacement) or anomalous-substructure
-    location followed by density modification; (3) maps are improved by manipulating the complementary
-    domain variable (phases for diffraction, amplitudes for microscopy); (4) atomic models are built by
-    iterative chain-tracing with secondary-structure restraints; (5) refinement minimizes a composite
-    target T = T_data + w × T_restraints, where T_restraints is a quadratic penalty pulling coordinates
-    toward ideal stereochemistry; (6) validation metrics gate each stage transition.
+  transformation: '(1) Automated triage detects data pathologies and estimates quality
+    metrics; (2) phase recovery is performed via maximum-likelihood search (molecular
+    replacement) or anomalous-substructure location followed by density modification;
+    (3) maps are improved by manipulating the complementary domain variable (phases
+    for diffraction, amplitudes for microscopy); (4) atomic models are built by iterative
+    chain-tracing with secondary-structure restraints; (5) refinement minimizes a
+    composite target T = T_data + w × T_restraints, where T_restraints is a quadratic
+    penalty pulling coordinates toward ideal stereochemistry; (6) validation metrics
+    gate each stage transition.
 
     '
-  invariant_exploited: 'The quadratic restraint penalty T = w(d_obs − d0)² has a linear restoring gradient
-    2w(d_obs − d0) that vanishes exactly at the target value, providing a smooth, differentiable energy
-    landscape amenable to gradient-based optimization; additionally, the complementarity between amplitude
-    and phase domains (fix one, manipulate the other) is invariant across all diffraction and microscopy
-    modalities.
+  invariant_exploited: 'The quadratic restraint penalty T = w(d_obs − d0)² has a linear
+    restoring gradient 2w(d_obs − d0) that vanishes exactly at the target value, providing
+    a smooth, differentiable energy landscape amenable to gradient-based optimization;
+    additionally, the complementarity between amplitude and phase domains (fix one,
+    manipulate the other) is invariant across all diffraction and microscopy modalities.
 
     '
-  cost_paid: 'Computational cost of multi-stage automated pipelines (six-dimensional rotation/translation
-    searches, iterative density modification cycles, per-ligand restraint generation); resolution-dependent
-    tuning of the restraint weight w; hard resolution cutoff for automated model building (~4.5 Å); requirement
-    for sufficiently similar prior models in molecular replacement (sequence identity > 25–30%).
+  cost_paid: 'Computational cost of multi-stage automated pipelines (six-dimensional
+    rotation/translation searches, iterative density modification cycles, per-ligand
+    restraint generation); resolution-dependent tuning of the restraint weight w;
+    hard resolution cutoff for automated model building (~4.5 Å); requirement for
+    sufficiently similar prior models in molecular replacement (sequence identity
+    > 25–30%).
 
     '
   preconditions:
-  - Experimental data must pass automated triage (no undetected twinning, tNCS, or severe artifacts)
-  - A prior structural model with sufficient similarity (for molecular replacement) or a measurable anomalous
-    signal (for experimental phasing) must exist
-  - Stereochemical restraint libraries must cover all polymer and ligand types present in the target
-  - Map resolution must exceed the automated model-building threshold for de novo building
+  - Experimental data must pass automated triage (no undetected twinning, tNCS, or
+    severe artifacts)
+  - A prior structural model with sufficient similarity (for molecular replacement)
+    or a measurable anomalous signal (for experimental phasing) must exist
+  - Stereochemical restraint libraries must cover all polymer and ligand types present
+    in the target
+  - Map resolution must exceed the automated model-building threshold for de novo
+    building
   failure_modes:
-  - Undetected data pathologies (twinning, tNCS) corrupt diffraction statistics and thwart phase recovery,
-    requiring re-collection of data
-  - Below the resolution cutoff, automated chain-tracing produces unreliable or untraceable models due
-    to insufficient map contrast
-  - When homologue structural divergence exceeds ~2.0 Å Cα RMSD, molecular replacement search signal drops
-    below noise and fails
-  - Mis-tuned restraint weight w at extreme resolutions (very high or very low) either over-constrains
-    the model or under-constrains it, degrading refinement quality
+  - Undetected data pathologies (twinning, tNCS) corrupt diffraction statistics and
+    thwart phase recovery, requiring re-collection of data
+  - Below the resolution cutoff, automated chain-tracing produces unreliable or untraceable
+    models due to insufficient map contrast
+  - When homologue structural divergence exceeds ~2.0 Å Cα RMSD, molecular replacement
+    search signal drops below noise and fails
+  - Mis-tuned restraint weight w at extreme resolutions (very high or very low) either
+    over-constrains the model or under-constrains it, degrading refinement quality
 sources:
 - id: PMC-6778852
-  title: 'Macromolecular structure determination using X-rays, neutrons and electrons: recent developments
-    in Phenix'
+  title: 'Macromolecular structure determination using X-rays, neutrons and electrons:
+    recent developments in Phenix'
   url: https://doi.org/10.1107/s2059798319011471
 solves:
 - P-macromolecular-structure-determination-using-x-rays-neut
@@ -218,6 +240,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

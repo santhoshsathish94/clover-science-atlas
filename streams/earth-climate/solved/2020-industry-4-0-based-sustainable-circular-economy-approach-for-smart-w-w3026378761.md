@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W3026378761
 kind: solved_problem
-title: 'Industry 4.0 based sustainable circular economy approach for smart waste management system to
-  achieve sustainable development goals: A case study of Indonesia'
+title: 'Industry 4.0 based sustainable circular economy approach for smart waste management
+  system to achieve sustainable development goals: A case study of Indonesia'
 year: 2020
 streams:
 - earth-climate
@@ -13,147 +13,169 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: fa37318d709d5a41ba2c1b013bd13ab11c0b5782cab41005ca1f549729174c51
-one_sentence_insight: Indonesia's urban waste systems failed because no integrated, technology-enabled
-  framework connected governance, economy, social factors, environment, and technology into a single diagnostic
-  and upgrade pathway.
-the_trick: The authors designed a five-dimension maturity scoring rubric—Governance, Economy, Social,
-  Environmental, Technological—each with specific sub-dimension features scored on a five-stage scale
-  from Traditional (30–42) to Smart (86–102), yielding a total maximum of 102. They then applied this
-  rubric via structured field assessment across four cities, producing per-dimension gap profiles that
-  pinpointed exactly which sub-dimensions (e.g., ICT adoption, community participation) were dragging
+one_sentence_insight: Indonesia's urban waste systems failed because no integrated,
+  technology-enabled framework connected governance, economy, social factors, environment,
+  and technology into a single diagnostic and upgrade pathway.
+the_trick: The authors designed a five-dimension maturity scoring rubric—Governance,
+  Economy, Social, Environmental, Technological—each with specific sub-dimension features
+  scored on a five-stage scale from Traditional (30–42) to Smart (86–102), yielding
+  a total maximum of 102. They then applied this rubric via structured field assessment
+  across four cities, producing per-dimension gap profiles that pinpointed exactly
+  which sub-dimensions (e.g., ICT adoption, community participation) were dragging
   overall performance down and prescribed targeted IoT/ICT upgrade paths accordingly.
-counterfactual: Without the multi-dimensional maturity framework, city officials would lack a diagnostic
-  baseline to identify which specific sub-dimensions are underperforming, leaving waste systems stuck
-  at Traditional or Common maturity indefinitely with no actionable upgrade roadmap.
+counterfactual: Without the multi-dimensional maturity framework, city officials would
+  lack a diagnostic baseline to identify which specific sub-dimensions are underperforming,
+  leaving waste systems stuck at Traditional or Common maturity indefinitely with
+  no actionable upgrade roadmap.
 enabling_conditions:
-- Direct field observation and semi-structured questionnaires across four Indonesian cities with 78 respondents
-  including government personnel, scavengers, and recycling industries
-- Two years of sustained field research providing longitudinal grounding for maturity scores
-- Pre-existing smart city program participation in the studied cities enabling ICT/IoT infrastructure
-  readiness
-- Defined sub-dimension features per dimension with fixed additive scoring ranges enabling quantitative
-  gap identification
+- Direct field observation and semi-structured questionnaires across four Indonesian
+  cities with 78 respondents including government personnel, scavengers, and recycling
+  industries
+- Two years of sustained field research providing longitudinal grounding for maturity
+  scores
+- Pre-existing smart city program participation in the studied cities enabling ICT/IoT
+  infrastructure readiness
+- Defined sub-dimension features per dimension with fixed additive scoring ranges
+  enabling quantitative gap identification
 problem_structure:
-  objects: A multi-dimensional waste management system decomposed into five scored dimensions (Governance,
-    Economy, Social, Environmental, Technological), each containing sub-dimension features such as ICT
-    use, community participation channels, cost affordability, job opportunities, treatment technology,
-    and automation level.
-  unknown: The maturity stage (Traditional, Common, Organised, Integrated, or Smart) of each city's waste
-    management system and the specific sub-dimension gaps preventing advancement to the next stage.
-  constraints: Fixed dimension maximum scores (Governance 15, Economic 21, Social 30, Environmental 21,
-    Technological 15) summing to 102; maturity bands are contiguous and non-overlapping; waste composition
-    is approximately 74% organic; annual waste growth rate is 2–4%; landfill capacity is finite and city-specific;
-    informal scavenger labour is a structural feature of the studied cities.
-  objective: Classify each city's waste management maturity level and identify the minimum set of sub-dimension
-    upgrades (via ICT/IoT integration) needed to advance to the next maturity stage.
-  regime: Municipal-level urban waste management in developing-country cities with mixed formal/informal
-    labour, high organic waste fractions, and limited existing digital infrastructure; assessed through
-    structured field surveys rather than continuous sensor data.
-  invariants: The five-dimension decomposition and their relative weightings remain fixed across all assessed
-    cities; the additive scoring structure and maturity band boundaries are invariant; waste composition
-    profile (dominated by organic fraction) and the presence of informal waste workers are consistent
-    structural features across the studied urban contexts.
+  objects: A multi-dimensional waste management system decomposed into five scored
+    dimensions (Governance, Economy, Social, Environmental, Technological), each containing
+    sub-dimension features such as ICT use, community participation channels, cost
+    affordability, job opportunities, treatment technology, and automation level.
+  unknown: The maturity stage (Traditional, Common, Organised, Integrated, or Smart)
+    of each city's waste management system and the specific sub-dimension gaps preventing
+    advancement to the next stage.
+  constraints: Fixed dimension maximum scores (Governance 15, Economic 21, Social
+    30, Environmental 21, Technological 15) summing to 102; maturity bands are contiguous
+    and non-overlapping; waste composition is approximately 74% organic; annual waste
+    growth rate is 2–4%; landfill capacity is finite and city-specific; informal scavenger
+    labour is a structural feature of the studied cities.
+  objective: Classify each city's waste management maturity level and identify the
+    minimum set of sub-dimension upgrades (via ICT/IoT integration) needed to advance
+    to the next maturity stage.
+  regime: Municipal-level urban waste management in developing-country cities with
+    mixed formal/informal labour, high organic waste fractions, and limited existing
+    digital infrastructure; assessed through structured field surveys rather than
+    continuous sensor data.
+  invariants: The five-dimension decomposition and their relative weightings remain
+    fixed across all assessed cities; the additive scoring structure and maturity
+    band boundaries are invariant; waste composition profile (dominated by organic
+    fraction) and the presence of informal waste workers are consistent structural
+    features across the studied urban contexts.
 failed_attempts:
-- approach: Fragmented individual city waste management without cross-dimensional integration
+- approach: Fragmented individual city waste management without cross-dimensional
+    integration
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Each city managed collection, transportation, processing, and landfill independently
-    without any unified diagnostic connecting governance, economy, social factors, environment, and technology,
-    making it impossible to identify which specific sub-dimensions were the binding constraints on system
-    performance.
+  why_it_failed: Each city managed collection, transportation, processing, and landfill
+    independently without any unified diagnostic connecting governance, economy, social
+    factors, environment, and technology, making it impossible to identify which specific
+    sub-dimensions were the binding constraints on system performance.
   span: s:027
-- approach: Landfill-dependent waste disposal without capacity monitoring or treatment diversification
+- approach: Landfill-dependent waste disposal without capacity monitoring or treatment
+    diversification
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Semarang's TPA at Jatibarang had only 9 years of remaining capacity across 46.44 ha with
-    just 23.22 ha usable, and Magelang City had no waste disposal centre at all, meaning the landfill-only
-    approach was approaching a hard capacity ceiling with no alternative treatment pathway in place.
+  why_it_failed: Semarang's TPA at Jatibarang had only 9 years of remaining capacity
+    across 46.44 ha with just 23.22 ha usable, and Magelang City had no waste disposal
+    centre at all, meaning the landfill-only approach was approaching a hard capacity
+    ceiling with no alternative treatment pathway in place.
   span: s:014
-- approach: Manual waste management without ICT/IoT sensing, data integration, or real-time tracking
+- approach: Manual waste management without ICT/IoT sensing, data integration, or
+    real-time tracking
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The existing waste management system could not identify specific characteristics, types,
-    and amounts of municipal waste at final collection centres, nor provide sufficient, accessible, reliable,
-    accurate, or timely information for applying appropriate treatment technologies, leaving operators
-    blind to waste stream composition in real time.
+  why_it_failed: The existing waste management system could not identify specific
+    characteristics, types, and amounts of municipal waste at final collection centres,
+    nor provide sufficient, accessible, reliable, accurate, or timely information
+    for applying appropriate treatment technologies, leaving operators blind to waste
+    stream composition in real time.
   span: s:005
-- approach: Community-based waste efforts without structured awareness or participation channels
+- approach: Community-based waste efforts without structured awareness or participation
+    channels
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Yogyakarta employed about 430 labourers plus 500 scavengers at its final disposal centre
-    but suffered from lack of community awareness, meaning the social dimension confounded overall system
-    performance—high labour input did not translate to effective waste management because community participation
-    mechanisms were absent.
+  why_it_failed: Yogyakarta employed about 430 labourers plus 500 scavengers at its
+    final disposal centre but suffered from lack of community awareness, meaning the
+    social dimension confounded overall system performance—high labour input did not
+    translate to effective waste management because community participation mechanisms
+    were absent.
   span: s:018
 operator_interface:
   requires:
-  - A multi-dimensional system decomposable into ≥3 independent sub-dimensions with measurable sub-indicators
+  - A multi-dimensional system decomposable into ≥3 independent sub-dimensions with
+    measurable sub-indicators
   - A bounded ordinal scale per sub-dimension with pre-calibrated stage thresholds
-  - Field-accessible assessment targets (respondents, observable infrastructure) for scoring
+  - Field-accessible assessment targets (respondents, observable infrastructure) for
+    scoring
   produces:
   - A scalar total score mapping to a discrete maturity stage per assessed entity
   - Per-dimension gap profiles identifying which sub-dimensions are below stage thresholds
   - A ranked upgrade pathway from current stage to next target stage
   conflicts_with:
-  - Systems where sub-dimensions are strongly coupled and cannot be scored independently without double-counting
-  - Contexts where fixed dimension weights are inappropriate (e.g., governance-dominated vs. technology-dominated
-    regimes)
+  - Systems where sub-dimensions are strongly coupled and cannot be scored independently
+    without double-counting
+  - Contexts where fixed dimension weights are inappropriate (e.g., governance-dominated
+    vs. technology-dominated regimes)
   - Dynamic systems where sub-dimension scores change faster than the assessment cadence
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: multi_axis_maturity_rubric_diagnosis
-  abstract_form: 'Decompose a complex system state into K independent scored axes, map each axis onto
-    a bounded ordinal scale, sum to a total score, and classify the system into a discrete maturity stage
-    whose boundaries reveal which axes are the binding constraints for advancement.
+  abstract_form: 'Decompose a complex system state into K independent scored axes,
+    map each axis onto a bounded ordinal scale, sum to a total score, and classify
+    the system into a discrete maturity stage whose boundaries reveal which axes are
+    the binding constraints for advancement.
 
     '
-  before_state: 'A complex system with multiple interacting sub-components whose overall performance is
-    assessed only qualitatively or through a single aggregate metric, making it impossible to identify
-    which specific sub-components are bottlenecks.
+  before_state: 'A complex system with multiple interacting sub-components whose overall
+    performance is assessed only qualitatively or through a single aggregate metric,
+    making it impossible to identify which specific sub-components are bottlenecks.
 
     '
-  obstacle: 'Fragmented, siloed assessment across dimensions prevents identification of the specific sub-dimensions
-    dragging overall performance, leaving the system stuck at a low maturity stage with no actionable
-    upgrade path.
+  obstacle: 'Fragmented, siloed assessment across dimensions prevents identification
+    of the specific sub-dimensions dragging overall performance, leaving the system
+    stuck at a low maturity stage with no actionable upgrade path.
 
     '
-  transformation: '(1) Partition the system into K orthogonal sub-dimensions with pre-defined sub-indicators.
-    (2) Assign each sub-indicator a bounded integer score. (3) Sum sub-indicator scores within each dimension,
-    then across dimensions to yield a total scalar score. (4) Map the total score onto N ordered maturity
-    stages via fixed thresholds. (5) Report per-dimension scores to produce a gap profile highlighting
-    the lowest-scoring axes relative to the next stage boundary.
+  transformation: '(1) Partition the system into K orthogonal sub-dimensions with
+    pre-defined sub-indicators. (2) Assign each sub-indicator a bounded integer score.
+    (3) Sum sub-indicator scores within each dimension, then across dimensions to
+    yield a total scalar score. (4) Map the total score onto N ordered maturity stages
+    via fixed thresholds. (5) Report per-dimension scores to produce a gap profile
+    highlighting the lowest-scoring axes relative to the next stage boundary.
 
     '
-  invariant_exploited: 'Additive separability of sub-dimension scores: the total score is a simple sum,
-    so each dimension''s contribution is independently visible and the gap profile is obtained by marginal
-    inspection without recomputation.
+  invariant_exploited: 'Additive separability of sub-dimension scores: the total score
+    is a simple sum, so each dimension''s contribution is independently visible and
+    the gap profile is obtained by marginal inspection without recomputation.
 
     '
-  cost_paid: 'Fixed dimension weights (max scores per axis) must be chosen a priori and may not generalize
-    across contexts; the additive assumption ignores cross-dimension interactions and coupling effects;
-    assessment requires field data collection (respondents, observation) whose cost scales with the number
-    of assessed entities and sub-indicators.
+  cost_paid: 'Fixed dimension weights (max scores per axis) must be chosen a priori
+    and may not generalize across contexts; the additive assumption ignores cross-dimension
+    interactions and coupling effects; assessment requires field data collection (respondents,
+    observation) whose cost scales with the number of assessed entities and sub-indicators.
 
     '
   preconditions:
-  - The system can be meaningfully partitioned into ≥3 sub-dimensions that are approximately independent
-    for scoring purposes
+  - The system can be meaningfully partitioned into ≥3 sub-dimensions that are approximately
+    independent for scoring purposes
   - Each sub-dimension admits a bounded ordinal scale with interpretable stage thresholds
   - Field-accessible assessment targets exist for collecting sub-indicator scores
-  - The system's performance is expected to improve monotonically with higher maturity stage scores
+  - The system's performance is expected to improve monotonically with higher maturity
+    stage scores
   failure_modes:
-  - Fixed dimension weights do not generalize to contexts where a different dimension should dominate
-    (e.g., governance-heavy vs. technology-heavy regimes)
-  - Additive scoring masks strong cross-dimension couplings where improvement in one axis is blocked by
-    a deficiency in another
-  - Static thresholds fail to track dynamic systems where sub-dimension scores drift faster than the assessment
-    cadence
-  - Context-specific assumptions (e.g., waste composition profiles, informal labour structures) limit
-    transferability to structurally different domains
+  - Fixed dimension weights do not generalize to contexts where a different dimension
+    should dominate (e.g., governance-heavy vs. technology-heavy regimes)
+  - Additive scoring masks strong cross-dimension couplings where improvement in one
+    axis is blocked by a deficiency in another
+  - Static thresholds fail to track dynamic systems where sub-dimension scores drift
+    faster than the assessment cadence
+  - Context-specific assumptions (e.g., waste composition profiles, informal labour
+    structures) limit transferability to structurally different domains
 sources:
 - id: W3026378761
-  title: 'Industry 4.0 based sustainable circular economy approach for smart waste management system to
-    achieve sustainable development goals: A case study of Indonesia'
+  title: 'Industry 4.0 based sustainable circular economy approach for smart waste
+    management system to achieve sustainable development goals: A case study of Indonesia'
   url: https://doi.org/10.1016/j.jclepro.2020.122263
 solves:
 - P-industry-4-0-based-sustainable-circular-economy-approach
@@ -197,6 +219,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4481139
 kind: solved_problem
-title: Highly Parallel Genome-wide Expression Profiling of Individual Cells Using Nanoliter Droplets
+title: Highly Parallel Genome-wide Expression Profiling of Individual Cells Using
+  Nanoliter Droplets
 year: 2015
 streams:
 - biology-genetics
@@ -12,145 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: af42751270e094f9290395f1ea2c82cf05072393ff023df9279a95009b619d86
-one_sentence_insight: Drop-Seq profiles thousands of individual cells simultaneously by isolating each
-  cell in a nanoliter droplet with a uniquely barcoded bead, then sequencing all transcripts together
-  while retaining each transcript's cell-of-origin identity.
-the_trick: A split-and-pool DNA synthesis strategy on microparticles generates up to 4¹² = 16,777,216
-  distinct 12-bp cell barcodes, each bead carrying oligo-dT primers that capture polyadenylated mRNAs
-  inside droplets. This converts every bead into a STAMP (Single-cell Transcriptome Attached to Microparticle)
-  that retains full cell-of-origin identity through pooled amplification, allowing thousands of cells'
+one_sentence_insight: Drop-Seq profiles thousands of individual cells simultaneously
+  by isolating each cell in a nanoliter droplet with a uniquely barcoded bead, then
+  sequencing all transcripts together while retaining each transcript's cell-of-origin
+  identity.
+the_trick: A split-and-pool DNA synthesis strategy on microparticles generates up
+  to 4¹² = 16,777,216 distinct 12-bp cell barcodes, each bead carrying oligo-dT primers
+  that capture polyadenylated mRNAs inside droplets. This converts every bead into
+  a STAMP (Single-cell Transcriptome Attached to Microparticle) that retains full
+  cell-of-origin identity through pooled amplification, allowing thousands of cells'
   transcriptomes to be sequenced in a single reaction.
-counterfactual: Without droplet compartmentalization and bead-based barcoding, profiling thousands of
-  cells would require flow sorting or microfluidics to isolate each cell individually and amplify its
-  transcriptome separately—a process limited to hundreds or a few thousand cells, making large-scale tissue
-  atlas construction impractical.
+counterfactual: Without droplet compartmentalization and bead-based barcoding, profiling
+  thousands of cells would require flow sorting or microfluidics to isolate each cell
+  individually and amplify its transcriptome separately—a process limited to hundreds
+  or a few thousand cells, making large-scale tissue atlas construction impractical.
 enabling_conditions:
-- Split-and-pool synthesis produces a combinatorial barcode space (4^n) vastly exceeding the number of
-  cells to be profiled
-- Microfluidic co-flow device generates >100,000 nanoliter droplets per minute with controlled occupancy
-  (zero or one cell and zero or one bead per droplet)
-- Oligo-dT primers on beads capture polyadenylated mRNAs within intact droplets, covalently linking transcript
-  identity to cell barcode before any pooling
-- Unique Molecular Identifiers (UMIs) enable digital counting of transcripts, avoiding PCR amplification
-  bias in quantification
-- High-capacity parallel sequencing provides sufficient throughput to read millions of pooled STAMP molecules
-  in a single run
+- Split-and-pool synthesis produces a combinatorial barcode space (4^n) vastly exceeding
+  the number of cells to be profiled
+- Microfluidic co-flow device generates >100,000 nanoliter droplets per minute with
+  controlled occupancy (zero or one cell and zero or one bead per droplet)
+- Oligo-dT primers on beads capture polyadenylated mRNAs within intact droplets, covalently
+  linking transcript identity to cell barcode before any pooling
+- Unique Molecular Identifiers (UMIs) enable digital counting of transcripts, avoiding
+  PCR amplification bias in quantification
+- High-capacity parallel sequencing provides sufficient throughput to read millions
+  of pooled STAMP molecules in a single run
 problem_structure:
-  objects: Individual cells suspended in solution, each carrying a distinct transcriptional profile (a
-    vector of mRNA abundances across thousands of genes). Barcoded microparticles carrying oligo-dT primers.
-    Nanoliter aqueous droplets serving as compartmentalized reaction vessels.
-  unknown: The full transcriptome (gene-expression vector) of each individual cell within a heterogeneous
-    tissue population, plus the mapping of cells to transcriptionally distinct clusters or types.
-  constraints: Each cell must be physically isolated before its mRNAs are captured, so that pooled sequencing
-    does not destroy cell-of-origin information. Droplet occupancy must be controlled so that most droplets
-    contain zero or one cell. Barcode space must exceed cell count to avoid collisions. Ambient RNA from
-    damaged cells introduces contamination.
-  objective: Maximize the number of cells profiled per experiment while maintaining single-cell resolution,
-    transcript capture fidelity, and digital quantification accuracy, enabling discovery of rare and unknown
-    cell types in complex tissues.
-  regime: Thousands to tens of thousands of cells per experiment, each contributing ~10,000–50,000 captured
-    mRNA transcripts from ~5,000–7,000 genes, with a capture rate of ~12–13% of total cellular mRNA.
-  invariants: Each bead carries a unique, fixed barcode sequence identical across all its oligo primers.
-    Each captured transcript retains the barcode of its cell of origin through all downstream processing.
-    UMI counts provide a digital, amplification-independent measure of transcript abundance per gene per
-    cell.
+  objects: Individual cells suspended in solution, each carrying a distinct transcriptional
+    profile (a vector of mRNA abundances across thousands of genes). Barcoded microparticles
+    carrying oligo-dT primers. Nanoliter aqueous droplets serving as compartmentalized
+    reaction vessels.
+  unknown: The full transcriptome (gene-expression vector) of each individual cell
+    within a heterogeneous tissue population, plus the mapping of cells to transcriptionally
+    distinct clusters or types.
+  constraints: Each cell must be physically isolated before its mRNAs are captured,
+    so that pooled sequencing does not destroy cell-of-origin information. Droplet
+    occupancy must be controlled so that most droplets contain zero or one cell. Barcode
+    space must exceed cell count to avoid collisions. Ambient RNA from damaged cells
+    introduces contamination.
+  objective: Maximize the number of cells profiled per experiment while maintaining
+    single-cell resolution, transcript capture fidelity, and digital quantification
+    accuracy, enabling discovery of rare and unknown cell types in complex tissues.
+  regime: Thousands to tens of thousands of cells per experiment, each contributing
+    ~10,000–50,000 captured mRNA transcripts from ~5,000–7,000 genes, with a capture
+    rate of ~12–13% of total cellular mRNA.
+  invariants: Each bead carries a unique, fixed barcode sequence identical across
+    all its oligo primers. Each captured transcript retains the barcode of its cell
+    of origin through all downstream processing. UMI counts provide a digital, amplification-independent
+    measure of transcript abundance per gene per cell.
 failed_attempts:
 - approach: Per-cell library preparation after flow sorting or microfluidic isolation
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Each cell required its own separate library preparation step, making the process prohibitively
-    slow and expensive at scale—practically limited to hundreds or, with automation, a few thousand cells,
-    far short of the thousands needed to discover rare cell types in complex tissues.
+  why_it_failed: Each cell required its own separate library preparation step, making
+    the process prohibitively slow and expensive at scale—practically limited to hundreds
+    or, with automation, a few thousand cells, far short of the thousands needed to
+    discover rare cell types in complex tissues.
   span: s:004
 - approach: Pooling all transcripts without retaining cell-of-origin molecular memory
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without a molecular memory of which cell each mRNA came from, pooling all transcripts
-    into a single sequencing reaction would destroy cell-of-origin information, making it impossible to
-    reconstruct individual cell transcriptomes from bulk sequencing data.
+  why_it_failed: Without a molecular memory of which cell each mRNA came from, pooling
+    all transcripts into a single sequencing reaction would destroy cell-of-origin
+    information, making it impossible to reconstruct individual cell transcriptomes
+    from bulk sequencing data.
   span: s:005
 operator_interface:
   requires:
-  - A population of N distinguishable items, each bearing a unique molecular tag from a combinatorial
-    library of size K >> N
-  - A compartmentalization medium (e.g., immiscible biphasic system) enabling isolation of individual
-    items into discrete volumes at scale
-  - A capture mechanism on each tag that binds target molecules co-localized with the tag within the same
-    compartment
-  - A downstream pooled amplification and readout protocol that preserves tag-to-item association through
-    bulk processing
+  - A population of N distinguishable items, each bearing a unique molecular tag from
+    a combinatorial library of size K >> N
+  - A compartmentalization medium (e.g., immiscible biphasic system) enabling isolation
+    of individual items into discrete volumes at scale
+  - A capture mechanism on each tag that binds target molecules co-localized with
+    the tag within the same compartment
+  - A downstream pooled amplification and readout protocol that preserves tag-to-item
+    association through bulk processing
   produces:
-  - A digital count matrix (items × features) where each column retains full molecular identity of its
-    source item, with per-item counts digitally enumerated via unique molecular identifiers
-  - Scalable throughput of O(10^4–10^6) items profiled in a single pooled reaction at sub-dollar per-item
-    cost
+  - A digital count matrix (items × features) where each column retains full molecular
+    identity of its source item, with per-item counts digitally enumerated via unique
+    molecular identifiers
+  - Scalable throughput of O(10^4–10^6) items profiled in a single pooled reaction
+    at sub-dollar per-item cost
   conflicts_with:
-  - When compartment volume is too large relative to item count, multi-item co-encapsulation (doublets)
-    corrupts per-item identity
-  - When ambient free-floating target molecules contaminate the compartment medium, they bind to all tags
-    indiscriminately, destroying item-specificity
-  - When the combinatorial barcode library size K is insufficient relative to N, barcode collisions merge
-    distinct items
+  - When compartment volume is too large relative to item count, multi-item co-encapsulation
+    (doublets) corrupts per-item identity
+  - When ambient free-floating target molecules contaminate the compartment medium,
+    they bind to all tags indiscriminately, destroying item-specificity
+  - When the combinatorial barcode library size K is insufficient relative to N, barcode
+    collisions merge distinct items
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a many-to-one pooled processing problem into a set of parallel single-item problems
-    by combinatorially tagging each item, co-compartmentalizing it with its tag in a discrete volume,
-    and then pooling all compartments for bulk amplification while retaining per-item identity through
-    the tag.
+  abstract_form: 'Reduce a many-to-one pooled processing problem into a set of parallel
+    single-item problems by combinatorially tagging each item, co-compartmentalizing
+    it with its tag in a discrete volume, and then pooling all compartments for bulk
+    amplification while retaining per-item identity through the tag.
 
     '
-  before_state: 'A heterogeneous population of N items, each associated with a vector of measurable features,
-    where the only known method of feature extraction requires per-item isolation and individual processing—yielding
-    O(N) sequential operations that do not scale.
+  before_state: 'A heterogeneous population of N items, each associated with a vector
+    of measurable features, where the only known method of feature extraction requires
+    per-item isolation and individual processing—yielding O(N) sequential operations
+    that do not scale.
 
     '
-  obstacle: 'Two coupled obstructions: (1) a scaling barrier—per-item isolation and processing is linear
-    in N and becomes prohibitively slow/expensive beyond ~10^3 items; (2) an identity-loss barrier—pooling
-    all items into a single bulk reaction destroys the mapping from measured features back to their source
-    item.
+  obstacle: 'Two coupled obstructions: (1) a scaling barrier—per-item isolation and
+    processing is linear in N and becomes prohibitively slow/expensive beyond ~10^3
+    items; (2) an identity-loss barrier—pooling all items into a single bulk reaction
+    destroys the mapping from measured features back to their source item.
 
     '
-  transformation: '(a) Assign each item a unique molecular tag from a combinatorial library of size K
-    = b^n (b bases, n split-and-pool cycles), where K >> N. (b) Co-encapsulate each item with exactly
-    one tagged capture agent into a discrete compartment (droplet), exploiting Poisson statistics to ensure
-    zero-or-one items per compartment. (c) Release and bind target molecules onto the capture agent within
-    the compartment. (d) Break compartments, pool all tagged capture agents, and amplify/sequence in bulk.
-    (e) Digitally enumerate per-item feature counts by grouping reads by tag and deduplicating via unique
-    molecular identifiers.
+  transformation: '(a) Assign each item a unique molecular tag from a combinatorial
+    library of size K = b^n (b bases, n split-and-pool cycles), where K >> N. (b)
+    Co-encapsulate each item with exactly one tagged capture agent into a discrete
+    compartment (droplet), exploiting Poisson statistics to ensure zero-or-one items
+    per compartment. (c) Release and bind target molecules onto the capture agent
+    within the compartment. (d) Break compartments, pool all tagged capture agents,
+    and amplify/sequence in bulk. (e) Digitally enumerate per-item feature counts
+    by grouping reads by tag and deduplicating via unique molecular identifiers.
 
     '
-  invariant_exploited: 'The combinatorial split-and-pool construction guarantees that each capture agent
-    carries a unique b^n-length tag (algebraic identity: n rounds of 4-way splitting yield exactly 4^n
-    distinct sequences). The Poisson co-encapsulation statistic guarantees that, at appropriate dilution,
-    the probability of multi-item compartments is negligible, preserving a one-to-one mapping between
-    compartments and items.
+  invariant_exploited: 'The combinatorial split-and-pool construction guarantees that
+    each capture agent carries a unique b^n-length tag (algebraic identity: n rounds
+    of 4-way splitting yield exactly 4^n distinct sequences). The Poisson co-encapsulation
+    statistic guarantees that, at appropriate dilution, the probability of multi-item
+    compartments is negligible, preserving a one-to-one mapping between compartments
+    and items.
 
     '
-  cost_paid: '(1) Capture efficiency is low (~10–13% of available transcripts are captured per cell),
-    requiring deeper sequencing to compensate. (2) Doublet rate scales with item concentration, introducing
-    ~0.4–11% impurity depending on loading density. (3) GC-biased under-representation of certain feature
-    classes. (4) Ambient free molecules in the suspension contaminate all compartments, adding a background
+  cost_paid: '(1) Capture efficiency is low (~10–13% of available transcripts are
+    captured per cell), requiring deeper sequencing to compensate. (2) Doublet rate
+    scales with item concentration, introducing ~0.4–11% impurity depending on loading
+    density. (3) GC-biased under-representation of certain feature classes. (4) Ambient
+    free molecules in the suspension contaminate all compartments, adding a background
     floor to per-item measurements.
 
     '
   preconditions:
-  - Items must be individually distinguishable as discrete physical entities (not a continuous field)
-  - Target molecules must be bindable by a capture moiety on the tag within the compartment volume
+  - Items must be individually distinguishable as discrete physical entities (not
+    a continuous field)
+  - Target molecules must be bindable by a capture moiety on the tag within the compartment
+    volume
   - Combinatorial barcode space K must satisfy K >> N to avoid tag collisions
-  - Compartment volume and item concentration must be tuned so that Poisson probability of multi-item
-    compartments is acceptably low
+  - Compartment volume and item concentration must be tuned so that Poisson probability
+    of multi-item compartments is acceptably low
   failure_modes:
-  - High item concentration increases doublet rate, merging two items' feature vectors into one corrupted
-    vector
-  - Ambient free-floating target molecules (from damaged items) bind to all tags, creating a uniform background
-    that obscures low-abundance features
-  - If the combinatorial synthesis has errors (incomplete coupling, truncations), tag diversity drops
-    below K, causing collisions
-  - Feature classes with extreme physicochemical properties (e.g., very high or low GC content) are systematically
-    under- or over-represented, biasing the output matrix
+  - High item concentration increases doublet rate, merging two items' feature vectors
+    into one corrupted vector
+  - Ambient free-floating target molecules (from damaged items) bind to all tags,
+    creating a uniform background that obscures low-abundance features
+  - If the combinatorial synthesis has errors (incomplete coupling, truncations),
+    tag diversity drops below K, causing collisions
+  - Feature classes with extreme physicochemical properties (e.g., very high or low
+    GC content) are systematically under- or over-represented, biasing the output
+    matrix
 sources:
 - id: PMC-4481139
-  title: Highly Parallel Genome-wide Expression Profiling of Individual Cells Using Nanoliter Droplets
+  title: Highly Parallel Genome-wide Expression Profiling of Individual Cells Using
+    Nanoliter Droplets
   url: https://doi.org/10.1016/j.cell.2015.05.002
 solves:
 - P-highly-parallel-genome-wide-expression-profiling-of-indi
@@ -193,6 +211,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

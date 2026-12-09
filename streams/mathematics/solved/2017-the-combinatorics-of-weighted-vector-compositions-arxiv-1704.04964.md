@@ -12,121 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: de59c08c533c8724ce9ccafdeef962d400bb9475f5b8eacbf688afc4c2cf5faf
-one_sentence_insight: Encoding weighted vector compositions into a multivariate generating function unlocks
-  Lucas-type congruences, parity rules, and divisibility results via Frobenius factorization modulo primes.
-the_trick: Express the weight function f as a multivariate power series F(x), so that F(x)^k generates
-  all k-part vector compositions weighted by products of f-values. Then exploit the Frobenius endomorphism
-  identity F(x)^p ≡ F(x^p) (mod p) to factor F(x)^k into a product of simpler generating functions, reducing
-  congruence questions to products of smaller binomial coefficients.
-counterfactual: Without the generating-function representation, each congruence would require direct combinatorial
-  casework on multi-dimensional compositions, which does not scale because the vector structure destroys
-  the fixed-order linear recurrence framework that scalar methods rely on.
+one_sentence_insight: Encoding weighted vector compositions into a multivariate generating
+  function unlocks Lucas-type congruences, parity rules, and divisibility results
+  via Frobenius factorization modulo primes.
+the_trick: Express the weight function f as a multivariate power series F(x), so that
+  F(x)^k generates all k-part vector compositions weighted by products of f-values.
+  Then exploit the Frobenius endomorphism identity F(x)^p ≡ F(x^p) (mod p) to factor
+  F(x)^k into a product of simpler generating functions, reducing congruence questions
+  to products of smaller binomial coefficients.
+counterfactual: Without the generating-function representation, each congruence would
+  require direct combinatorial casework on multi-dimensional compositions, which does
+  not scale because the vector structure destroys the fixed-order linear recurrence
+  framework that scalar methods rely on.
 enabling_conditions:
-- The weight function f is encoded into a multivariate generating function F(x) whose k-th power directly
-  yields the extended binomial coefficients.
-- The Frobenius endomorphism provides a clean factorization modulo p, enabling Lucas-type theorems in
-  the vector setting.
-- Cyclic group actions on p-part compositions give fixed-point counting arguments that independently confirm
-  mod-p congruences.
+- The weight function f is encoded into a multivariate generating function F(x) whose
+  k-th power directly yields the extended binomial coefficients.
+- The Frobenius endomorphism provides a clean factorization modulo p, enabling Lucas-type
+  theorems in the vector setting.
+- Cyclic group actions on p-part compositions give fixed-point counting arguments
+  that independently confirm mod-p congruences.
 problem_structure:
-  objects: Ordered k-tuples of vector parts (m_1, ..., m_k) in N^N summing to a target vector ℓ, each
-    part carrying a weight f(m) ∈ ℕ, and the cumulative sums c_f(ℓ) over all k.
-  unknown: Congruence properties (parity, mod p, mod p²) of the extended binomial coefficients and their
-    cumulative sums, plus recurrence relations and identities generalizing classical binomial theorems.
-  constraints: 'Parts are vectors in ℕ^N (not scalars), weights are arbitrary functions f: ℕ^N → ℕ, and
-    the multi-dimensional structure breaks fixed-order linear recurrences when N > 1.'
-  objective: Prove closed-form congruence rules (Lucas-type, parity, Glaisher-type) and convolution identities
-    for weighted vector compositions that generalize classical binomial coefficient theorems.
-  regime: Arbitrary dimension N ≥ 1, arbitrary prime modulus p, and arbitrary weight function f; the critical
-    difficulty arises when N > 1 where scalar recurrence methods fail.
-  invariants: The generating function F(x)^k encodes all composition weights; the Frobenius identity F(x)^p
-    ≡ F(x^p) (mod p) is invariant under the choice of f; Vandermonde convolution preserves the multiplicative
-    structure across part splits.
+  objects: Ordered k-tuples of vector parts (m_1, ..., m_k) in N^N summing to a target
+    vector ℓ, each part carrying a weight f(m) ∈ ℕ, and the cumulative sums c_f(ℓ)
+    over all k.
+  unknown: Congruence properties (parity, mod p, mod p²) of the extended binomial
+    coefficients and their cumulative sums, plus recurrence relations and identities
+    generalizing classical binomial theorems.
+  constraints: 'Parts are vectors in ℕ^N (not scalars), weights are arbitrary functions
+    f: ℕ^N → ℕ, and the multi-dimensional structure breaks fixed-order linear recurrences
+    when N > 1.'
+  objective: Prove closed-form congruence rules (Lucas-type, parity, Glaisher-type)
+    and convolution identities for weighted vector compositions that generalize classical
+    binomial coefficient theorems.
+  regime: Arbitrary dimension N ≥ 1, arbitrary prime modulus p, and arbitrary weight
+    function f; the critical difficulty arises when N > 1 where scalar recurrence
+    methods fail.
+  invariants: The generating function F(x)^k encodes all composition weights; the
+    Frobenius identity F(x)^p ≡ F(x^p) (mod p) is invariant under the choice of f;
+    Vandermonde convolution preserves the multiplicative structure across part splits.
 failed_attempts:
 - approach: Scalar fixed-order linear recurrence via bijection τ from ℕ^N to ℕ
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Projecting ℕ^N onto ℕ via a bijection τ does not generally yield a fixed-order linear
-    recurrence for the reindexed cumulative sums, because τ maps different integers to arbitrary points
-    in ℕ^N, destroying the recurrence structure that scalar congruence theorems depend on.
+  why_it_failed: Projecting ℕ^N onto ℕ via a bijection τ does not generally yield
+    a fixed-order linear recurrence for the reindexed cumulative sums, because τ maps
+    different integers to arbitrary points in ℕ^N, destroying the recurrence structure
+    that scalar congruence theorems depend on.
   span: s:020
 - approach: Direct combinatorial casework on compositions for each congruence
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Without the generating-function representation, proving each congruence requires direct
-    combinatorial casework on compositions, which does not scale to the multi-dimensional vector setting
-    where part sizes are vectors and weights are arbitrary functions.
+  why_it_failed: Without the generating-function representation, proving each congruence
+    requires direct combinatorial casework on compositions, which does not scale to
+    the multi-dimensional vector setting where part sizes are vectors and weights
+    are arbitrary functions.
   span: s:027
-- approach: Extending scalar binomial congruence proofs (Lucas, Granville, Babbage-type) to vectors
+- approach: Extending scalar binomial congruence proofs (Lucas, Granville, Babbage-type)
+    to vectors
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing congruence results for ordinary binomial coefficients modulo p and p² relied
-    on scalar divisibility properties of binomial(p, n) that do not immediately extend to multi-dimensional
-    weight functions, leaving no direct vector generalization.
+  why_it_failed: Existing congruence results for ordinary binomial coefficients modulo
+    p and p² relied on scalar divisibility properties of binomial(p, n) that do not
+    immediately extend to multi-dimensional weight functions, leaving no direct vector
+    generalization.
   span: s:008
 operator_interface:
   requires:
-  - A weight function f defined on a discrete multi-dimensional lattice N^N with values in N
+  - A weight function f defined on a discrete multi-dimensional lattice N^N with values
+    in N
   - A formal power series F(x) = sum f(s) x^s with well-defined coefficient extraction
   - A prime modulus p for modular congruence results
   produces:
-  - Closed-form or recursive congruence relations for weighted composition counts modulo p and p^2
-  - A Lucas-type digit-expansion theorem reducing mod-p computation to base-p digits of k and ell
+  - Closed-form or recursive congruence relations for weighted composition counts
+    modulo p and p^2
+  - A Lucas-type digit-expansion theorem reducing mod-p computation to base-p digits
+    of k and ell
   - Parity and divisibility rules derived from Vandermonde convolution
   conflicts_with:
-  - When N > 1, cumulative sums c_f(ell) do not satisfy fixed-order linear recurrences, so scalar recurrence-based
-    congruence theorems (e.g., linear-recurrence periodicity) do not apply
-  - Glaisher-type congruences require p ≡ 1 (mod m_i) for every component m_i, which may fail for arbitrary
-    primes
+  - When N > 1, cumulative sums c_f(ell) do not satisfy fixed-order linear recurrences,
+    so scalar recurrence-based congruence theorems (e.g., linear-recurrence periodicity)
+    do not apply
+  - Glaisher-type congruences require p ≡ 1 (mod m_i) for every component m_i, which
+    may fail for arbitrary primes
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Encode a multi-dimensional weighted composition count as the coefficient extraction
-    of a k-th power of a multivariate generating function, then exploit the Frobenius endomorphism modulo
-    p to factor that power into a product of generating functions evaluated at p^j-scaled arguments, reducing
-    a single high-power congruence to a product of low-power congruences indexed by base-p digits.
+  abstract_form: 'Encode a multi-dimensional weighted composition count as the coefficient
+    extraction of a k-th power of a multivariate generating function, then exploit
+    the Frobenius endomorphism modulo p to factor that power into a product of generating
+    functions evaluated at p^j-scaled arguments, reducing a single high-power congruence
+    to a product of low-power congruences indexed by base-p digits.
 
     '
-  before_state: 'A combinatorial count defined as a sum over all ordered k-tuples of multi-dimensional
-    parts summing to a target vector, each part weighted by an arbitrary function f, with no known modular
-    structure or recurrence.
+  before_state: 'A combinatorial count defined as a sum over all ordered k-tuples
+    of multi-dimensional parts summing to a target vector, each part weighted by an
+    arbitrary function f, with no known modular structure or recurrence.
 
     '
-  obstacle: 'In multi-dimensional indexing (N > 1), projecting to a single dimension destroys any fixed-order
-    linear recurrence, so scalar congruence theorems for binomial coefficients (Lucas, Granville) cannot
-    be applied directly; direct combinatorial casework does not scale with dimensionality.
+  obstacle: 'In multi-dimensional indexing (N > 1), projecting to a single dimension
+    destroys any fixed-order linear recurrence, so scalar congruence theorems for
+    binomial coefficients (Lucas, Granville) cannot be applied directly; direct combinatorial
+    casework does not scale with dimensionality.
 
     '
-  transformation: '(1) Encode the weight function into a multivariate generating function F(x). (2) Express
-    the k-th power F(x)^k whose coefficients are the desired counts. (3) Apply the Frobenius identity
-    F(x)^p ≡ F(x^p) (mod p) to factor F(x)^k = prod_j F(x^{p^j})^{k_j} where k = sum k_j p^j. (4) Extract
-    coefficients digit-by-digit, reducing the problem to products of smaller-instance counts. (5) For
-    prime-power moduli, apply a cyclic group action on p-part compositions and count fixed points.
+  transformation: '(1) Encode the weight function into a multivariate generating function
+    F(x). (2) Express the k-th power F(x)^k whose coefficients are the desired counts.
+    (3) Apply the Frobenius identity F(x)^p ≡ F(x^p) (mod p) to factor F(x)^k = prod_j
+    F(x^{p^j})^{k_j} where k = sum k_j p^j. (4) Extract coefficients digit-by-digit,
+    reducing the problem to products of smaller-instance counts. (5) For prime-power
+    moduli, apply a cyclic group action on p-part compositions and count fixed points.
 
     '
-  invariant_exploited: 'The Frobenius endomorphism in characteristic p: (sum a_s x^s)^p ≡ sum a_s x^{ps}
-    (mod p), which is the algebraic identity that makes the multiscale digit decomposition possible. Additionally,
-    the cyclic group action of order p on p-tuples with the fixed-point congruence |S| ≡ |Fix(g)| (mod
-    p) provides an independent combinatorial route to the same mod-p result.
+  invariant_exploited: 'The Frobenius endomorphism in characteristic p: (sum a_s x^s)^p
+    ≡ sum a_s x^{ps} (mod p), which is the algebraic identity that makes the multiscale
+    digit decomposition possible. Additionally, the cyclic group action of order p
+    on p-tuples with the fixed-point congruence |S| ≡ |Fix(g)| (mod p) provides an
+    independent combinatorial route to the same mod-p result.
 
     '
-  cost_paid: 'The generating function F(x) is a formal power series in N variables; coefficient extraction
-    requires enumerating vector compositions or performing multivariate convolution, which grows combinatorially
-    with k and N. The Lucas-type factorization requires base-p digit decomposition of both k and ell,
-    adding O(log_p k) factors.
+  cost_paid: 'The generating function F(x) is a formal power series in N variables;
+    coefficient extraction requires enumerating vector compositions or performing
+    multivariate convolution, which grows combinatorially with k and N. The Lucas-type
+    factorization requires base-p digit decomposition of both k and ell, adding O(log_p
+    k) factors.
 
     '
   preconditions:
-  - The weight function f maps from a discrete lattice to non-negative integers (so that F(x) has non-negative
-    integer coefficients)
+  - The weight function f maps from a discrete lattice to non-negative integers (so
+    that F(x) has non-negative integer coefficients)
   - The modulus p is prime (for Frobenius and group-action arguments)
   - The target vector ell lies in the lattice N^N (non-negative integer components)
   failure_modes:
-  - Cumulative sums c_f(ell) over all k do not admit fixed-order linear recurrences when N > 1, so periodicity-based
-    congruence methods fail
-  - Glaisher-type higher-power congruences require p ≡ 1 (mod m_i) for all components, which is a restrictive
-    number-theoretic condition
-  - The Frobenius factorization gives mod-p results but does not automatically lift to mod p^2 without
-    additional Granville-type corrections
+  - Cumulative sums c_f(ell) over all k do not admit fixed-order linear recurrences
+    when N > 1, so periodicity-based congruence methods fail
+  - Glaisher-type higher-power congruences require p ≡ 1 (mod m_i) for all components,
+    which is a restrictive number-theoretic condition
+  - The Frobenius factorization gives mod-p results but does not automatically lift
+    to mod p^2 without additional Granville-type corrections
 sources:
 - id: ARXIV-1704.04964
   title: The Combinatorics of Weighted Vector Compositions
@@ -173,6 +194,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

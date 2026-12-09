@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-5820737
 kind: solved_problem
-title: Diagnostic Assessment of Deep Learning Algorithms for Detection of Lymph Node Metastases in Women
-  With Breast Cancer
+title: Diagnostic Assessment of Deep Learning Algorithms for Detection of Lymph Node
+  Metastases in Women With Breast Cancer
 year: 2017
 streams:
 - ai-solved-science
@@ -13,130 +13,154 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 8c1c26689f01780409f0b291dce9f6d17ef08968346b778d3974ca3857a29ecd
-one_sentence_insight: Deep learning algorithms detect lymph node metastases in breast cancer whole-slide
-  images with AUC 0.994, significantly outperforming 11 time-constrained pathologists (mean AUC 0.810).
-the_trick: A large-scale open challenge (CAMELYON16) provided 270 standardized training whole-slide images
-  with ground truth verified by immunohistochemical staining and an independent 129-slide test set, enabling
-  32 algorithm teams to develop and benchmark deep learning solutions. The challenge included a direct
-  head-to-head comparison protocol against 11 pathologists working under a simulated 2-hour time-constrained
-  diagnostic session, producing rigorous evidence that deep learning surpasses human performance under
-  realistic clinical pressure.
-counterfactual: Without the open challenge format with standardized training/test data and a direct pathologist
-  comparison protocol, there would be no rigorous head-to-head evidence that deep learning algorithms
-  surpass time-constrained human diagnostic performance in surgical pathology. Algorithm developers would
-  lack a shared benchmark to systematically compare approaches, and claims of superhuman accuracy would
-  remain unverified.
+one_sentence_insight: Deep learning algorithms detect lymph node metastases in breast
+  cancer whole-slide images with AUC 0.994, significantly outperforming 11 time-constrained
+  pathologists (mean AUC 0.810).
+the_trick: A large-scale open challenge (CAMELYON16) provided 270 standardized training
+  whole-slide images with ground truth verified by immunohistochemical staining and
+  an independent 129-slide test set, enabling 32 algorithm teams to develop and benchmark
+  deep learning solutions. The challenge included a direct head-to-head comparison
+  protocol against 11 pathologists working under a simulated 2-hour time-constrained
+  diagnostic session, producing rigorous evidence that deep learning surpasses human
+  performance under realistic clinical pressure.
+counterfactual: Without the open challenge format with standardized training/test
+  data and a direct pathologist comparison protocol, there would be no rigorous head-to-head
+  evidence that deep learning algorithms surpass time-constrained human diagnostic
+  performance in surgical pathology. Algorithm developers would lack a shared benchmark
+  to systematically compare approaches, and claims of superhuman accuracy would remain
+  unverified.
 enabling_conditions:
-- Large standardized open dataset of 270 training whole-slide images from 2 Dutch centers with ground
-  truth verified by immunohistochemical staining
-- Independent held-out test set of 129 whole-slide images preventing overfitting to training data
-- Dual evaluation tasks covering both lesion-level detection and whole-slide image classification
-- Realistic pathologist comparison protocol with 11 pathologists under 2-hour time constraint and 1 expert
-  without time constraint
-- Open-source evaluation codes (Python and Matlab) and publicly available image data enabling full reproducibility
+- Large standardized open dataset of 270 training whole-slide images from 2 Dutch
+  centers with ground truth verified by immunohistochemical staining
+- Independent held-out test set of 129 whole-slide images preventing overfitting to
+  training data
+- Dual evaluation tasks covering both lesion-level detection and whole-slide image
+  classification
+- Realistic pathologist comparison protocol with 11 pathologists under 2-hour time
+  constraint and 1 expert without time constraint
+- Open-source evaluation codes (Python and Matlab) and publicly available image data
+  enabling full reproducibility
 problem_structure:
-  objects: Gigapixel-resolution hematoxylin and eosin-stained whole-slide images of axillary lymph node
-    tissue sections, each containing thousands of metastatic and non-metastatic lesion regions at multiple
-    scales.
-  unknown: A binary classification map assigning each whole-slide image (and each spatial region within
-    it) to metastatic or non-metastatic, with calibrated diagnostic confidence scores.
-  constraints: Whole-slide images are gigapixel-scale, far exceeding standard image sizes; ground truth
-    is verified only by immunohistochemical staining; pathologists operate under a 2-hour time constraint
-    simulating routine clinical workflow; training data comes from only 2 centers with fixed staining
-    and scanning protocols.
-  objective: Maximize the Area Under the Receiver Operating Characteristic curve (AUC) for whole-slide
-    image classification while minimizing false-positives per normal slide at the lesion level.
-  regime: Surgical pathology diagnostic regime with gigapixel-resolution tissue sections, a finite labeled
-    training set of 270 slides, and an independent test set of 129 slides evaluated under simulated clinical
-    time pressure.
-  invariants: Ground truth labels are fixed by immunohistochemical verification; the test set is independent
-    of training data; the diagnostic confidence scale is ordinal (5-point from definitely normal to definitely
-    tumor); AUC is threshold-independent and invariant to class imbalance in ranking quality.
+  objects: Gigapixel-resolution hematoxylin and eosin-stained whole-slide images of
+    axillary lymph node tissue sections, each containing thousands of metastatic and
+    non-metastatic lesion regions at multiple scales.
+  unknown: A binary classification map assigning each whole-slide image (and each
+    spatial region within it) to metastatic or non-metastatic, with calibrated diagnostic
+    confidence scores.
+  constraints: Whole-slide images are gigapixel-scale, far exceeding standard image
+    sizes; ground truth is verified only by immunohistochemical staining; pathologists
+    operate under a 2-hour time constraint simulating routine clinical workflow; training
+    data comes from only 2 centers with fixed staining and scanning protocols.
+  objective: Maximize the Area Under the Receiver Operating Characteristic curve (AUC)
+    for whole-slide image classification while minimizing false-positives per normal
+    slide at the lesion level.
+  regime: Surgical pathology diagnostic regime with gigapixel-resolution tissue sections,
+    a finite labeled training set of 270 slides, and an independent test set of 129
+    slides evaluated under simulated clinical time pressure.
+  invariants: Ground truth labels are fixed by immunohistochemical verification; the
+    test set is independent of training data; the diagnostic confidence scale is ordinal
+    (5-point from definitely normal to definitely tumor); AUC is threshold-independent
+    and invariant to class imbalance in ranking quality.
 failed_attempts:
 - approach: Ad-hoc algorithm development without a shared standardized benchmark dataset
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Before CAMELYON16, there was no large-scale standardized open benchmark comparing deep
-    learning algorithms directly against pathologists on whole-slide images, so algorithm developers could
-    not systematically compare approaches or validate against a common ground truth.
+  why_it_failed: Before CAMELYON16, there was no large-scale standardized open benchmark
+    comparing deep learning algorithms directly against pathologists on whole-slide
+    images, so algorithm developers could not systematically compare approaches or
+    validate against a common ground truth.
   span: s:017
-- approach: Direct processing of full gigapixel-resolution whole-slide images without scale decomposition
+- approach: Direct processing of full gigapixel-resolution whole-slide images without
+    scale decomposition
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Whole-slide pathology images are enormous, requiring algorithms to process gigapixel-resolution
-    tissue sections rather than small patches, making direct computation infeasible without multi-scale
-    or patch-based decomposition strategies.
+  why_it_failed: Whole-slide pathology images are enormous, requiring algorithms to
+    process gigapixel-resolution tissue sections rather than small patches, making
+    direct computation infeasible without multi-scale or patch-based decomposition
+    strategies.
   span: s:018
-- approach: Evaluation of algorithms without realistic diagnostic simulation against human pathologists
+- approach: Evaluation of algorithms without realistic diagnostic simulation against
+    human pathologists
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior evaluations lacked a realistic diagnostic simulation — pathologists had not been
-    compared under time constraints mimicking routine workflow, so there was no observable baseline for
-    whether algorithm performance translated to clinical utility.
+  why_it_failed: Prior evaluations lacked a realistic diagnostic simulation — pathologists
+    had not been compared under time constraints mimicking routine workflow, so there
+    was no observable baseline for whether algorithm performance translated to clinical
+    utility.
   span: s:018
 operator_interface:
   requires:
   - A large labeled training corpus with ground-truth verified by an orthogonal assay
   - An independent held-out test set disjoint from training data
   - A standardized evaluation metric (e.g., AUC) enabling cross-system comparison
-  - A simulated or real deployment scenario with realistic constraints (e.g., time pressure)
+  - A simulated or real deployment scenario with realistic constraints (e.g., time
+    pressure)
   produces:
-  - A ranked performance comparison between automated algorithms and human experts under controlled conditions
+  - A ranked performance comparison between automated algorithms and human experts
+    under controlled conditions
   - Quantified discrimination scores (AUC with confidence intervals) for each system
-  - Evidence of whether automated systems meet or exceed human performance under specified constraints
+  - Evidence of whether automated systems meet or exceed human performance under specified
+    constraints
   conflicts_with:
-  - When training data distribution diverges from deployment distribution (domain shift)
+  - When training data distribution diverges from deployment distribution (domain
+    shift)
   - When ground-truth labels are noisy or inconsistently verified
-  - When the evaluation scenario does not reflect real-world constraints (e.g., no time pressure)
+  - When the evaluation scenario does not reflect real-world constraints (e.g., no
+    time pressure)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A standardized open benchmark with shared training data, independent test set, and a
-    direct human-vs-algorithm comparison protocol reduces an uncontrolled multi-system evaluation problem
-    to a single ranked leaderboard under controlled conditions.
+  abstract_form: 'A standardized open benchmark with shared training data, independent
+    test set, and a direct human-vs-algorithm comparison protocol reduces an uncontrolled
+    multi-system evaluation problem to a single ranked leaderboard under controlled
+    conditions.
 
     '
-  before_state: 'Multiple algorithm teams and human experts each claim diagnostic capability on a complex
-    perceptual task, but no shared dataset, no independent test set, and no controlled comparison protocol
-    exist; claims are unverifiable and incomparable.
+  before_state: 'Multiple algorithm teams and human experts each claim diagnostic
+    capability on a complex perceptual task, but no shared dataset, no independent
+    test set, and no controlled comparison protocol exist; claims are unverifiable
+    and incomparable.
 
     '
-  obstacle: 'The absence of a standardized evaluation framework prevents any rigorous head-to-head comparison
-    between automated and human performance; each system is evaluated on different data with different
-    ground truth, making cross-system ranking impossible.
+  obstacle: 'The absence of a standardized evaluation framework prevents any rigorous
+    head-to-head comparison between automated and human performance; each system is
+    evaluated on different data with different ground truth, making cross-system ranking
+    impossible.
 
     '
-  transformation: 'Construct a shared open training corpus with orthogonal ground-truth verification,
-    hold out an independent test set, define a fixed evaluation metric, and run human experts under a
-    simulated deployment scenario with realistic constraints; then rank all systems on the held-out test
-    set using the fixed metric.
+  transformation: 'Construct a shared open training corpus with orthogonal ground-truth
+    verification, hold out an independent test set, define a fixed evaluation metric,
+    and run human experts under a simulated deployment scenario with realistic constraints;
+    then rank all systems on the held-out test set using the fixed metric.
 
     '
-  invariant_exploited: 'The independence of the held-out test set from training data ensures that performance
-    scores reflect genuine generalization rather than overfitting, providing a valid basis for cross-system
-    ranking.
+  invariant_exploited: 'The independence of the held-out test set from training data
+    ensures that performance scores reflect genuine generalization rather than overfitting,
+    providing a valid basis for cross-system ranking.
 
     '
-  cost_paid: 'Significant upfront cost in curating, labeling, and verifying a large training corpus; computational
-    cost of running multiple algorithm teams; organizational cost of coordinating a competition and running
-    a controlled human evaluation session.
+  cost_paid: 'Significant upfront cost in curating, labeling, and verifying a large
+    training corpus; computational cost of running multiple algorithm teams; organizational
+    cost of coordinating a competition and running a controlled human evaluation session.
 
     '
   preconditions:
-  - A perceptual or classification task with verifiable ground truth obtainable via an orthogonal method
+  - A perceptual or classification task with verifiable ground truth obtainable via
+    an orthogonal method
   - Sufficient labeled examples to train and test multiple independent systems
   - Human experts available to participate in a controlled evaluation session
   - A fixed, quantitative evaluation metric agreed upon a priori
   failure_modes:
-  - Training data distribution does not represent deployment distribution, so benchmark scores do not
-    transfer
+  - Training data distribution does not represent deployment distribution, so benchmark
+    scores do not transfer
   - Ground-truth labels are systematically biased or noisy, invalidating the ranking
-  - The simulated evaluation scenario omits critical real-world constraints, producing misleading performance
-    estimates
-  - The task is too open-ended or multi-faceted to be captured by a single scalar metric
+  - The simulated evaluation scenario omits critical real-world constraints, producing
+    misleading performance estimates
+  - The task is too open-ended or multi-faceted to be captured by a single scalar
+    metric
 sources:
 - id: PMC-5820737
-  title: Diagnostic Assessment of Deep Learning Algorithms for Detection of Lymph Node Metastases in Women
-    With Breast Cancer
+  title: Diagnostic Assessment of Deep Learning Algorithms for Detection of Lymph
+    Node Metastases in Women With Breast Cancer
   url: https://doi.org/10.1001/jama.2017.14585
 solves:
 - P-diagnostic-assessment-of-deep-learning-algorithms-for-de
@@ -177,6 +201,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

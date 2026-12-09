@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2410.04423
 kind: solved_problem
-title: Flexible framework of computing binding free energy using the energy representation theory of solution
+title: Flexible framework of computing binding free energy using the energy representation
+  theory of solution
 year: 2024
 streams:
 - chemistry
@@ -12,146 +13,166 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 6b06a425f193dfb1331caf9a88c924d8b95ba85d577cf25c8b7d4bf405236686
-one_sentence_insight: Binding free energy can be computed from endpoint-state simulations alone by decomposing
-  it into solvation free energies via a thermodynamic cycle, with an overlapped-reference filter fixing
-  non-overlapping energy distributions.
-the_trick: When the host changes conformation upon binding, the solute–solvent interaction-energy distributions
-  from the solution and reference systems fail to overlap, causing the ER free-energy functional's logarithmic
-  integrand to diverge. The authors introduce an "overlapped reference" (OR) state filtered by a Heaviside-step
-  characteristic function that restricts sampling to configurations where the reference distribution is
-  nonzero, thereby eliminating the problematic energy region and restoring a finite, well-defined free-energy
-  integral.
-counterfactual: Without the OR-state filter, the ER functional encounters energy bins where the solution
-  distribution is nonzero but the reference distribution is zero, making the logarithmic integrand diverge
-  to negative infinity and rendering the computed binding free energy meaningless.
+one_sentence_insight: Binding free energy can be computed from endpoint-state simulations
+  alone by decomposing it into solvation free energies via a thermodynamic cycle,
+  with an overlapped-reference filter fixing non-overlapping energy distributions.
+the_trick: When the host changes conformation upon binding, the solute–solvent interaction-energy
+  distributions from the solution and reference systems fail to overlap, causing the
+  ER free-energy functional's logarithmic integrand to diverge. The authors introduce
+  an "overlapped reference" (OR) state filtered by a Heaviside-step characteristic
+  function that restricts sampling to configurations where the reference distribution
+  is nonzero, thereby eliminating the problematic energy region and restoring a finite,
+  well-defined free-energy integral.
+counterfactual: Without the OR-state filter, the ER functional encounters energy bins
+  where the solution distribution is nonzero but the reference distribution is zero,
+  making the logarithmic integrand diverge to negative infinity and rendering the
+  computed binding free energy meaningless.
 enabling_conditions:
-- The binding free energy must be decomposable into solvation free energies of the guest in bound and
-  dissociated states via a thermodynamic cycle.
-- Solute–solvent pair interaction energy must serve as a valid one-dimensional reaction coordinate for
-  the ER theory of solution.
-- Endpoint-state MD simulations (solution and reference systems) must adequately sample the relevant interaction-energy
-  distributions.
-- The bound-complex criterion Theta_B must be well-defined to separate bound from dissociated configurations.
+- The binding free energy must be decomposable into solvation free energies of the
+  guest in bound and dissociated states via a thermodynamic cycle.
+- Solute–solvent pair interaction energy must serve as a valid one-dimensional reaction
+  coordinate for the ER theory of solution.
+- Endpoint-state MD simulations (solution and reference systems) must adequately sample
+  the relevant interaction-energy distributions.
+- The bound-complex criterion Theta_B must be well-defined to separate bound from
+  dissociated configurations.
 problem_structure:
-  objects: Host molecule H, guest molecule G, bound complex B, solvent species alpha, solute–solvent pair
-    interaction energies epsilon, energy-distribution functions rho_sol and rho_ref, Heaviside-step characteristic
-    functions Theta_B and Theta_OR, standard-state correction term.
-  unknown: The standard binding free energy Delta G° for the equilibrium H + G ⇌ B, computed as the difference
-    of solvation free energies plus a standard-state correction.
-  constraints: The ER free-energy functional requires overlapping support between solution and reference
-    energy distributions; non-overlap causes logarithmic divergence. The host may undergo conformational
-    change (apo vs. holo), breaking distribution overlap. Energy bin width must be fine enough to resolve
-    distribution features (0.05 kcal/mol used in practice).
-  objective: Compute an accurate and precise binding free energy Delta G° from endpoint-state MD simulations
-    without alchemical intermediate pathways, while maintaining finite and well-defined ER integrals.
-  regime: Condensed-phase molecular solvation at finite temperature; applies to dilute host–guest systems
-    in explicit solvent where solute–solvent interaction energies can be histogrammed into distributions.
-  invariants: The thermodynamic cycle decomposition Delta G° = Delta mu_G^B - Delta mu_G^D + Delta G_corr°
-    is exact regardless of the method used to compute each solvation free energy. The total number of
-    solvent species and the pair-decomposable form of solute–solvent interaction energy are preserved
-    across states.
+  objects: Host molecule H, guest molecule G, bound complex B, solvent species alpha,
+    solute–solvent pair interaction energies epsilon, energy-distribution functions
+    rho_sol and rho_ref, Heaviside-step characteristic functions Theta_B and Theta_OR,
+    standard-state correction term.
+  unknown: The standard binding free energy Delta G° for the equilibrium H + G ⇌ B,
+    computed as the difference of solvation free energies plus a standard-state correction.
+  constraints: The ER free-energy functional requires overlapping support between
+    solution and reference energy distributions; non-overlap causes logarithmic divergence.
+    The host may undergo conformational change (apo vs. holo), breaking distribution
+    overlap. Energy bin width must be fine enough to resolve distribution features
+    (0.05 kcal/mol used in practice).
+  objective: Compute an accurate and precise binding free energy Delta G° from endpoint-state
+    MD simulations without alchemical intermediate pathways, while maintaining finite
+    and well-defined ER integrals.
+  regime: Condensed-phase molecular solvation at finite temperature; applies to dilute
+    host–guest systems in explicit solvent where solute–solvent interaction energies
+    can be histogrammed into distributions.
+  invariants: The thermodynamic cycle decomposition Delta G° = Delta mu_G^B - Delta
+    mu_G^D + Delta G_corr° is exact regardless of the method used to compute each
+    solvation free energy. The total number of solvent species and the pair-decomposable
+    form of solute–solvent interaction energy are preserved across states.
 failed_attempts:
-- approach: Thermodynamic integration (TI), free-energy perturbation (FEP), and Bennett acceptance ratio
-    (BAR) via double-annihilation scheme
+- approach: Thermodynamic integration (TI), free-energy perturbation (FEP), and Bennett
+    acceptance ratio (BAR) via double-annihilation scheme
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: These exact methods require extensive MD sampling along an alchemical pathway of many
-    intermediate lambda-states connecting the two endpoint states; for the CD–aspirin system, BAR/H-REMD
-    with 24 intermediate states demanded 2400 ns for the dissociated state and 85500 ns for the bound
-    state, making the approach computationally prohibitive.
+  why_it_failed: These exact methods require extensive MD sampling along an alchemical
+    pathway of many intermediate lambda-states connecting the two endpoint states;
+    for the CD–aspirin system, BAR/H-REMD with 24 intermediate states demanded 2400
+    ns for the dissociated state and 85500 ns for the bound state, making the approach
+    computationally prohibitive.
   span: s:005
-- approach: Standard ER theory of solution applied directly to host–guest binding with conformational
-    change
+- approach: Standard ER theory of solution applied directly to host–guest binding
+    with conformational change
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: When the host undergoes a structural change upon binding, the solute–solvent interaction-energy
-    distributions from the solution and reference systems fail to overlap, creating a domain where the
-    ER free-energy functional's logarithmic integrand is undefined because rho_ref equals zero where rho_sol
-    is nonzero.
+  why_it_failed: When the host undergoes a structural change upon binding, the solute–solvent
+    interaction-energy distributions from the solution and reference systems fail
+    to overlap, creating a domain where the ER free-energy functional's logarithmic
+    integrand is undefined because rho_ref equals zero where rho_sol is nonzero.
   span: s:015
 operator_interface:
   requires:
-  - Endpoint-state MD trajectories for both solution and reference systems (no alchemical intermediates
-    needed)
-  - A one-dimensional scalar reaction coordinate (e.g., pair interaction energy) onto which solute-solvent
-    configurations can be projected
-  - Ability to define a binary bound/unbound criterion function Theta_B to partition configurations
-  - Sufficient sampling density in the energy-distribution bins to resolve distribution features at the
-    chosen bin width
+  - Endpoint-state MD trajectories for both solution and reference systems (no alchemical
+    intermediates needed)
+  - A one-dimensional scalar reaction coordinate (e.g., pair interaction energy) onto
+    which solute-solvent configurations can be projected
+  - Ability to define a binary bound/unbound criterion function Theta_B to partition
+    configurations
+  - Sufficient sampling density in the energy-distribution bins to resolve distribution
+    features at the chosen bin width
   produces:
-  - A finite binding free energy Delta G decomposed into solvation free-energy differences plus a standard-state
-    correction
-  - Guaranteed finiteness of the logarithmic integrand via the OR-state support filter, even when raw
-    distributions do not overlap
+  - A finite binding free energy Delta G decomposed into solvation free-energy differences
+    plus a standard-state correction
+  - Guaranteed finiteness of the logarithmic integrand via the OR-state support filter,
+    even when raw distributions do not overlap
   - Endpoint-only computational cost scaling (no lambda-window proliferation)
   conflicts_with:
-  - When the OR-state filter removes too many solution-state configurations, degrading statistics in the
-    filtered energy distribution below usable sampling density
-  - When the bound-complex criterion Theta_B is ambiguous or ill-defined for the given system geometry
-  - When the scalar projection onto the one-dimensional reaction coordinate loses critical multi-dimensional
-    correlations, making the ER functional inaccurate regardless of overlap
+  - When the OR-state filter removes too many solution-state configurations, degrading
+    statistics in the filtered energy distribution below usable sampling density
+  - When the bound-complex criterion Theta_B is ambiguous or ill-defined for the given
+    system geometry
+  - When the scalar projection onto the one-dimensional reaction coordinate loses
+    critical multi-dimensional correlations, making the ER functional inaccurate regardless
+    of overlap
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A binding free energy between two states is reduced to a difference of solvation free
-    energies—each computed from endpoint-state distributions via a logarithmic ratio functional—by constructing
-    a thermodynamic cycle that eliminates the need for any intermediate coupling pathway, with a Heaviside-step
-    support filter applied to the reference distribution to guarantee integrand finiteness when the two
-    distributions have non-overlapping support.
+  abstract_form: 'A binding free energy between two states is reduced to a difference
+    of solvation free energies—each computed from endpoint-state distributions via
+    a logarithmic ratio functional—by constructing a thermodynamic cycle that eliminates
+    the need for any intermediate coupling pathway, with a Heaviside-step support
+    filter applied to the reference distribution to guarantee integrand finiteness
+    when the two distributions have non-overlapping support.
 
     '
-  before_state: 'Two endpoint states (bound complex and dissociated components) each sampled by MD, yielding
-    solute-solvent interaction-energy distributions rho_sol(epsilon) and rho_ref(epsilon) that may have
-    non-overlapping support due to structural rearrangement of one component upon binding.
+  before_state: 'Two endpoint states (bound complex and dissociated components) each
+    sampled by MD, yielding solute-solvent interaction-energy distributions rho_sol(epsilon)
+    and rho_ref(epsilon) that may have non-overlapping support due to structural rearrangement
+    of one component upon binding.
 
     '
-  obstacle: '(1) Standard exact free-energy methods require extensive sampling along an alchemical coupling
-    pathway of intermediate states, which is computationally prohibitive. (2) The endpoint-only ER functional''s
-    logarithmic integrand diverges wherever rho_sol > 0 but rho_ref = 0, a condition triggered when one
-    component undergoes conformational change upon binding.
+  obstacle: '(1) Standard exact free-energy methods require extensive sampling along
+    an alchemical coupling pathway of intermediate states, which is computationally
+    prohibitive. (2) The endpoint-only ER functional''s logarithmic integrand diverges
+    wherever rho_sol > 0 but rho_ref = 0, a condition triggered when one component
+    undergoes conformational change upon binding.
 
     '
-  transformation: '(a) Decompose the binding free energy via a thermodynamic cycle into solvation free
-    energies of one component in the bound and dissociated environments plus a standard-state correction.
-    (b) Evaluate each solvation free energy using the ER functional Delta_mu = integral rho_sol(epsilon)
-    log[rho_sol(epsilon)/rho_ref(epsilon)] d epsilon from endpoint-state MD alone. (c) Introduce an overlapped-reference
-    (OR) state by applying a Heaviside-step characteristic function Theta_OR that restricts solution-state
-    sampling to configurations where rho_ref(epsilon) > 0, eliminating the divergent domain.
+  transformation: '(a) Decompose the binding free energy via a thermodynamic cycle
+    into solvation free energies of one component in the bound and dissociated environments
+    plus a standard-state correction. (b) Evaluate each solvation free energy using
+    the ER functional Delta_mu = integral rho_sol(epsilon) log[rho_sol(epsilon)/rho_ref(epsilon)]
+    d epsilon from endpoint-state MD alone. (c) Introduce an overlapped-reference
+    (OR) state by applying a Heaviside-step characteristic function Theta_OR that
+    restricts solution-state sampling to configurations where rho_ref(epsilon) > 0,
+    eliminating the divergent domain.
 
     '
-  invariant_exploited: 'Thermodynamic state-function path independence: the binding free energy is a state
-    function, so it can be computed from any thermodynamic cycle connecting the same endpoints, not just
-    the alchemical one. The logarithmic ratio structure of the ER functional is well-defined wherever
-    both distributions have overlapping support.
+  invariant_exploited: 'Thermodynamic state-function path independence: the binding
+    free energy is a state function, so it can be computed from any thermodynamic
+    cycle connecting the same endpoints, not just the alchemical one. The logarithmic
+    ratio structure of the ER functional is well-defined wherever both distributions
+    have overlapping support.
 
     '
-  cost_paid: '(1) The OR-state filter discards configurations from the solution-state ensemble, reducing
-    effective sample size and degrading distribution statistics. (2) The standard-state correction Delta
-    G_corr requires test-particle insertion, adding a separate computation. (3) The one-dimensional energy
-    projection may lose multi-dimensional correlation information, introducing an approximation relative
+  cost_paid: '(1) The OR-state filter discards configurations from the solution-state
+    ensemble, reducing effective sample size and degrading distribution statistics.
+    (2) The standard-state correction Delta G_corr requires test-particle insertion,
+    adding a separate computation. (3) The one-dimensional energy projection may lose
+    multi-dimensional correlation information, introducing an approximation relative
     to full-dimensional methods.
 
     '
   preconditions:
-  - Endpoint-state MD simulations must adequately sample both solution and reference systems to produce
-    converged energy distributions
-  - A one-dimensional scalar reaction coordinate must capture the dominant solute-solvent interaction
-    physics
-  - The bound-complex criterion Theta_B must be unambiguously definable for the system geometry
-  - Energy bin width must be fine enough to resolve distribution features (convergence with respect to
-    bin width must be verified)
+  - Endpoint-state MD simulations must adequately sample both solution and reference
+    systems to produce converged energy distributions
+  - A one-dimensional scalar reaction coordinate must capture the dominant solute-solvent
+    interaction physics
+  - The bound-complex criterion Theta_B must be unambiguously definable for the system
+    geometry
+  - Energy bin width must be fine enough to resolve distribution features (convergence
+    with respect to bin width must be verified)
   failure_modes:
-  - The OR-state filter removes too many configurations, leaving insufficient statistics in the filtered
-    rho_sol distribution for a reliable free-energy estimate
-  - The bound-complex criterion Theta_B is ambiguous (e.g., for weakly bound or highly flexible complexes),
-    making Delta G_corr ill-defined
-  - The one-dimensional energy projection is insufficient to capture solvation physics, causing systematic
-    error in the ER functional regardless of overlap quality
-  - The thermodynamic cycle decomposition assumes ideal-solution behavior for the standard-state correction;
-    deviations at high concentration or strong cooperativity break this assumption
+  - The OR-state filter removes too many configurations, leaving insufficient statistics
+    in the filtered rho_sol distribution for a reliable free-energy estimate
+  - The bound-complex criterion Theta_B is ambiguous (e.g., for weakly bound or highly
+    flexible complexes), making Delta G_corr ill-defined
+  - The one-dimensional energy projection is insufficient to capture solvation physics,
+    causing systematic error in the ER functional regardless of overlap quality
+  - The thermodynamic cycle decomposition assumes ideal-solution behavior for the
+    standard-state correction; deviations at high concentration or strong cooperativity
+    break this assumption
 sources:
 - id: ARXIV-2410.04423
-  title: Flexible framework of computing binding free energy using the energy representation theory of
-    solution
+  title: Flexible framework of computing binding free energy using the energy representation
+    theory of solution
   url: https://arxiv.org/abs/2410.04423
 solves:
 - P-flexible-framework-of-computing-binding-free-energy-usin
@@ -194,6 +215,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

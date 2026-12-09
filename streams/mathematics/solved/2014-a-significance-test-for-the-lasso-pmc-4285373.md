@@ -12,134 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ad353a1e6a93c0b5f0ef624533e1a3509860307bd249410458d2897973e22c53
-one_sentence_insight: The covariance test statistic, built from the difference in lasso fitted values
-  with and without the newly entering variable, has an exact Exp(1) asymptotic null distribution under
-  the null that all truly active variables.
-the_trick: Lasso shrinkage simultaneously deflates the fitted values by exactly the right amount to counterbalance
-  the stochastic inflation caused by adaptively selecting the maximum over all candidate variables. This
-  precise cancellation between shrinkage and adaptivity yields a tractable Exp(1) null distribution for
-  the covariance statistic, avoiding the need for resampling or data splitting.
-counterfactual: Without this balance, one would be forced to use standard chi-squared tests on adaptively
-  chosen variables, which are far too liberal—the type I error would be much larger than the nominal level.
-  There seems to be no direct way to carry out significance tests designed for fixed linear models in
-  an adaptive setting.
+one_sentence_insight: The covariance test statistic, built from the difference in
+  lasso fitted values with and without the newly entering variable, has an exact Exp(1)
+  asymptotic null distribution under the null that all truly active variables.
+the_trick: Lasso shrinkage simultaneously deflates the fitted values by exactly the
+  right amount to counterbalance the stochastic inflation caused by adaptively selecting
+  the maximum over all candidate variables. This precise cancellation between shrinkage
+  and adaptivity yields a tractable Exp(1) null distribution for the covariance statistic,
+  avoiding the need for resampling or data splitting.
+counterfactual: Without this balance, one would be forced to use standard chi-squared
+  tests on adaptively chosen variables, which are far too liberal—the type I error
+  would be much larger than the nominal level. There seems to be no direct way to
+  carry out significance tests designed for fixed linear models in an adaptive setting.
 enabling_conditions:
-- The lasso solution is a continuous, piecewise linear function of λ with well-defined knots where variables
-  enter or leave the active set.
-- The covariance statistic is evaluated at the next knot λ_{k+1}, comparing fitted values with and without
-  the newly entering variable.
-- For orthogonal X, the correction factor C equals 1 exactly, simplifying T_k to λ_k(λ_k − λ_{k+1})/σ².
-- Under the global null, |X_j^T y|/σ are i.i.d. χ₁ variates whose order statistics determine the knots.
-- Extreme value theory applied to the χ₁ distribution yields Exp(1) convergence for the top order statistic
-  gap.
-- For general X, discrete-time Gaussian process theory extends the result under technical regularity conditions.
+- The lasso solution is a continuous, piecewise linear function of λ with well-defined
+  knots where variables enter or leave the active set.
+- The covariance statistic is evaluated at the next knot λ_{k+1}, comparing fitted
+  values with and without the newly entering variable.
+- For orthogonal X, the correction factor C equals 1 exactly, simplifying T_k to λ_k(λ_k
+  − λ_{k+1})/σ².
+- Under the global null, |X_j^T y|/σ are i.i.d. χ₁ variates whose order statistics
+  determine the knots.
+- Extreme value theory applied to the χ₁ distribution yields Exp(1) convergence for
+  the top order statistic gap.
+- For general X, discrete-time Gaussian process theory extends the result under technical
+  regularity conditions.
 problem_structure:
-  objects: A sparse linear regression model y = Xβ* + ε with n observations and p predictors (possibly
-    p > n), the lasso path of piecewise-linear solutions indexed by tuning parameter λ, and the sequence
-    of knots at which variables enter or leave the active set.
-  unknown: The asymptotic null distribution of the covariance test statistic T_k at each knot of the lasso
-    path, and whether a variable entering at step k is genuinely significant.
-  constraints: The variable entering at each step is chosen adaptively (greedily) rather than fixed in
-    advance, invalidating standard fixed-variable null distributions. The test must use the full dataset
-    without resampling or data splitting. For general X, technical regularity conditions on the predictor
-    matrix and generative model are required.
-  objective: Construct a significance test statistic with a simple, exact asymptotic null distribution
-    (Exp(1)) for adaptively chosen variables in the lasso path.
-  regime: High-dimensional asymptotic regime allowing p > n, with n observations and p predictors. The
-    first-step result requires only weak assumptions; general steps require technical conditions on X
-    and the generative model.
-  invariants: The lasso solution is continuous and piecewise linear in λ. The covariance statistic T_k
-    admits an explicit knot-form representation λ_k(λ_k − λ_{k+1})/σ² times a correction factor. Under
-    orthogonal X, the correction factor equals 1 exactly. The Exp(1) null distribution holds conditionally
-    on the active set containing all truly active variables.
+  objects: A sparse linear regression model y = Xβ* + ε with n observations and p
+    predictors (possibly p > n), the lasso path of piecewise-linear solutions indexed
+    by tuning parameter λ, and the sequence of knots at which variables enter or leave
+    the active set.
+  unknown: The asymptotic null distribution of the covariance test statistic T_k at
+    each knot of the lasso path, and whether a variable entering at step k is genuinely
+    significant.
+  constraints: The variable entering at each step is chosen adaptively (greedily)
+    rather than fixed in advance, invalidating standard fixed-variable null distributions.
+    The test must use the full dataset without resampling or data splitting. For general
+    X, technical regularity conditions on the predictor matrix and generative model
+    are required.
+  objective: Construct a significance test statistic with a simple, exact asymptotic
+    null distribution (Exp(1)) for adaptively chosen variables in the lasso path.
+  regime: High-dimensional asymptotic regime allowing p > n, with n observations and
+    p predictors. The first-step result requires only weak assumptions; general steps
+    require technical conditions on X and the generative model.
+  invariants: The lasso solution is continuous and piecewise linear in λ. The covariance
+    statistic T_k admits an explicit knot-form representation λ_k(λ_k − λ_{k+1})/σ²
+    times a correction factor. Under orthogonal X, the correction factor equals 1
+    exactly. The Exp(1) null distribution holds conditionally on the active set containing
+    all truly active variables.
 failed_attempts:
-- approach: Standard chi-squared test for nested linear models applied to adaptively chosen variables
+- approach: Standard chi-squared test for nested linear models applied to adaptively
+    chosen variables
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The standard chi-squared test assumes the variable being tested is fixed in advance,
-    but when the variable is chosen adaptively the maximum possible drop in RSS over all candidate variables
-    is stochastically much larger than under the null hypothesis for any single fixed variable, making
-    the test far too liberal with type I error much larger than the nominal level.
+  why_it_failed: The standard chi-squared test assumes the variable being tested is
+    fixed in advance, but when the variable is chosen adaptively the maximum possible
+    drop in RSS over all candidate variables is stochastically much larger than under
+    the null hypothesis for any single fixed variable, making the test far too liberal
+    with type I error much larger than the nominal level.
   span: s:008
 - approach: Resampling or data splitting approaches for lasso inference
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Existing approaches for lasso inference rely on resampling or data splitting, which are
-    computationally expensive and conceptually distinct from a direct test statistic, and generically
-    the usual inferential constructs like p-values and confidence intervals do not exist for lasso estimates.
+  why_it_failed: Existing approaches for lasso inference rely on resampling or data
+    splitting, which are computationally expensive and conceptually distinct from
+    a direct test statistic, and generically the usual inferential constructs like
+    p-values and confidence intervals do not exist for lasso estimates.
   span: s:005
 operator_interface:
   requires:
-  - A continuous piecewise-linear solution path parameterized by a scalar tuning parameter with discrete
-    knots at variable entry/exit events
-  - A shrinkage penalty whose magnitude counterbalances the stochastic inflation caused by adaptive selection
-  - An inner-product statistic computable from the difference of two fitted-value vectors at adjacent
-    knots
-  - For steps beyond the first, regularity conditions on the predictor matrix and generative model
+  - A continuous piecewise-linear solution path parameterized by a scalar tuning parameter
+    with discrete knots at variable entry/exit events
+  - A shrinkage penalty whose magnitude counterbalances the stochastic inflation caused
+    by adaptive selection
+  - An inner-product statistic computable from the difference of two fitted-value
+    vectors at adjacent knots
+  - For steps beyond the first, regularity conditions on the predictor matrix and
+    generative model
   produces:
-  - An exact asymptotic Exp(1) null distribution for the test statistic at each knot under the conditional
-    null
+  - An exact asymptotic Exp(1) null distribution for the test statistic at each knot
+    under the conditional null
   - A p-value for each variable entry event without resampling or data splitting
   - Progressive conservatism (Exp(1/k) at step k under global null) favoring parsimony
   conflicts_with:
-  - When the conditional null (all truly active variables already in the current model) is violated at
-    the step being tested
-  - When variables leave the active set between adjacent knots, requiring a correction factor C ≠ 1 that
-    complicates the null distribution
-  - When the predictor matrix violates regularity conditions needed for the Gaussian-process extension
-    beyond orthogonal designs
+  - When the conditional null (all truly active variables already in the current model)
+    is violated at the step being tested
+  - When variables leave the active set between adjacent knots, requiring a correction
+    factor C ≠ 1 that complicates the null distribution
+  - When the predictor matrix violates regularity conditions needed for the Gaussian-process
+    extension beyond orthogonal designs
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'A covariance statistic formed as the inner product of the response with the difference
-    of two fitted-value vectors (full vs. reduced model at the same tuning level) yields an exact Exp(1)
-    null distribution by exploiting a cancellation between adaptive inflation and shrinkage deflation.
+  abstract_form: 'A covariance statistic formed as the inner product of the response
+    with the difference of two fitted-value vectors (full vs. reduced model at the
+    same tuning level) yields an exact Exp(1) null distribution by exploiting a cancellation
+    between adaptive inflation and shrinkage deflation.
 
     '
-  before_state: 'A sequence of adaptively selected variables entering a regularized model path, where
-    each entry event is a candidate for significance testing but no fixed-variable null distribution applies
-    because the selection is data-dependent.
+  before_state: 'A sequence of adaptively selected variables entering a regularized
+    model path, where each entry event is a candidate for significance testing but
+    no fixed-variable null distribution applies because the selection is data-dependent.
 
     '
-  obstacle: 'Adaptive selection causes the maximum drop in residual sum of squares over all candidate
-    variables to be stochastically much larger than under any single fixed-variable null, rendering standard
-    chi-squared tests far too liberal (type I error ≫ nominal level).
+  obstacle: 'Adaptive selection causes the maximum drop in residual sum of squares
+    over all candidate variables to be stochastically much larger than under any single
+    fixed-variable null, rendering standard chi-squared tests far too liberal (type
+    I error ≫ nominal level).
 
     '
-  transformation: 'Construct T_k = ⟨y, ŷ(A∪{j}, λ_{k+1}) − ŷ(A, λ_{k+1})⟩, the inner product of the response
-    with the difference in fitted values between the full and reduced models evaluated at the next knot.
-    The shrinkage penalty deflates the fitted values by exactly the amount needed to cancel the adaptive
-    inflation in the RSS drop, yielding a tractable Exp(1) asymptotic null.
+  transformation: 'Construct T_k = ⟨y, ŷ(A∪{j}, λ_{k+1}) − ŷ(A, λ_{k+1})⟩, the inner
+    product of the response with the difference in fitted values between the full
+    and reduced models evaluated at the next knot. The shrinkage penalty deflates
+    the fitted values by exactly the amount needed to cancel the adaptive inflation
+    in the RSS drop, yielding a tractable Exp(1) asymptotic null.
 
     '
-  invariant_exploited: 'The lasso shrinkage operator introduces a deterministic deflation of fitted values
-    that is proportional to the tuning parameter gap (λ_k − λ_{k+1}), which exactly counterbalances the
-    stochastic inflation from taking the maximum over p adaptive candidates; for orthogonal designs this
-    reduces to extreme-value theory on χ₁ order statistics.
+  invariant_exploited: 'The lasso shrinkage operator introduces a deterministic deflation
+    of fitted values that is proportional to the tuning parameter gap (λ_k − λ_{k+1}),
+    which exactly counterbalances the stochastic inflation from taking the maximum
+    over p adaptive candidates; for orthogonal designs this reduces to extreme-value
+    theory on χ₁ order statistics.
 
     '
-  cost_paid: 'Beyond the first step, the test is conditional on a random event (the current active set
-    containing the true support), requiring technical regularity conditions on the predictor matrix; the
-    correction factor C ≠ 1 when variables exit the active set introduces additional complexity; the test
-    is per-entry-event, not per-variable, so a variable entering multiple times is tested multiple times.
+  cost_paid: 'Beyond the first step, the test is conditional on a random event (the
+    current active set containing the true support), requiring technical regularity
+    conditions on the predictor matrix; the correction factor C ≠ 1 when variables
+    exit the active set introduces additional complexity; the test is per-entry-event,
+    not per-variable, so a variable entering multiple times is tested multiple times.
 
     '
   preconditions:
-  - A continuous piecewise-linear regularization path with well-defined knots at variable entry events
-  - A shrinkage penalty whose magnitude scales with the tuning parameter to provide the counterbalancing
-    deflation
-  - For steps beyond the first, regularity conditions on the predictor matrix and generative model (still
-    allowing p > n)
-  - The conditional null that all truly active variables are contained in the current model at the step
-    being tested
+  - A continuous piecewise-linear regularization path with well-defined knots at variable
+    entry events
+  - A shrinkage penalty whose magnitude scales with the tuning parameter to provide
+    the counterbalancing deflation
+  - For steps beyond the first, regularity conditions on the predictor matrix and
+    generative model (still allowing p > n)
+  - The conditional null that all truly active variables are contained in the current
+    model at the step being tested
   failure_modes:
-  - When the conditional null is violated (a truly active variable is missing from the current model),
-    the Exp(1) distribution does not hold
-  - When variables leave the active set between adjacent knots, the correction factor C deviates from
-    1 and the simple Exp(1) null is perturbed
-  - For general (non-orthogonal) predictor matrices, technical regularity conditions on X may fail, breaking
-    the Gaussian-process convergence argument
-  - The test is inherently sequential and conditional; it does not provide simultaneous confidence over
-    all path steps without additional multiplicity correction
+  - When the conditional null is violated (a truly active variable is missing from
+    the current model), the Exp(1) distribution does not hold
+  - When variables leave the active set between adjacent knots, the correction factor
+    C deviates from 1 and the simple Exp(1) null is perturbed
+  - For general (non-orthogonal) predictor matrices, technical regularity conditions
+    on X may fail, breaking the Gaussian-process convergence argument
+  - The test is inherently sequential and conditional; it does not provide simultaneous
+    confidence over all path steps without additional multiplicity correction
 sources:
 - id: PMC-4285373
   title: A significance test for the lasso
@@ -185,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

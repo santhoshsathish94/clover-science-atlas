@@ -12,118 +12,140 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 00b23e60c73b6cdc3dbc987756bd760c47c29dcd32756d94c21601751a753f40
-one_sentence_insight: Encoding AI planning actions as typed functions between resource states lets you
-  machine-check plan correctness and extract executable code from the same proof.
-the_trick: By treating plan pre- and post-conditions as types and plans as proof terms under a Curry-Howard
-  correspondence, the logic collapses verification and execution into a single artifact. A proof that
-  a plan transforms state Pre to state Post is simultaneously a program that executes that plan, eliminating
-  the traditional gap between checking and deploying.
-counterfactual: Without the resource-logic framing that enforces valid-state consistency and separates
-  constraints from state, plans could pass lightweight checks while harboring contradictory or unsound
-  state transitions. There would be no unified system certifying correctness by construction rather than
-  post-hoc inspection.
+one_sentence_insight: Encoding AI planning actions as typed functions between resource
+  states lets you machine-check plan correctness and extract executable code from
+  the same proof.
+the_trick: By treating plan pre- and post-conditions as types and plans as proof terms
+  under a Curry-Howard correspondence, the logic collapses verification and execution
+  into a single artifact. A proof that a plan transforms state Pre to state Post is
+  simultaneously a program that executes that plan, eliminating the traditional gap
+  between checking and deploying.
+counterfactual: Without the resource-logic framing that enforces valid-state consistency
+  and separates constraints from state, plans could pass lightweight checks while
+  harboring contradictory or unsound state transitions. There would be no unified
+  system certifying correctness by construction rather than post-hoc inspection.
 enabling_conditions:
-- Curry-Howard correspondence linking proofs to programs, enabling extraction of executable code from
-  verified plans
-- Resource-logic state validity constraint preventing contradictory formula maps (no atom with both +
-  and − polarity)
+- Curry-Howard correspondence linking proofs to programs, enabling extraction of executable
+  code from verified plans
+- Resource-logic state validity constraint preventing contradictory formula maps (no
+  atom with both + and − polarity)
 - Separating-composition operator (*) enabling local reasoning via a frame rule
-- Agda formalisation providing machine-checked soundness relative to possible-world semantics
-- Subtyping on states (S ⊑ S') allowing states to grow monotonically, supporting incremental plan construction
+- Agda formalisation providing machine-checked soundness relative to possible-world
+  semantics
+- Subtyping on states (S ⊑ S') allowing states to grow monotonically, supporting incremental
+  plan construction
 problem_structure:
-  objects: Symbolic states built from formula maps (A ↦ + or A ↦ −) combined via separating composition;
-    domain actions encoded as typed axioms with pre/post-condition states and constraint lists.
-  unknown: A plan (proof term) that transforms a given initial state into a goal state under a specified
-    domain context.
-  constraints: State validity requires no atomic formula appearing with both positive and negative polarity;
-    domain axioms impose equality/inequality constraints on arguments; subtyping enforces monotonic state
-    growth.
-  objective: Construct a typed proof term inhabiting the judgement Γ ⊢ {Pre} ⇝ {Post} | f, certifying
-    plan correctness by construction and extracting it as executable code.
-  regime: Deterministic symbolic planning with first-order predicates; no numerical functions, conditionals,
-    or disjunctive goals in the current formulation.
-  invariants: State consistency (no contradictory formula maps) is preserved across all plan steps; the
-    separating-composition structure ensures local reasoning does not leak across disjoint state fragments.
+  objects: Symbolic states built from formula maps (A ↦ + or A ↦ −) combined via separating
+    composition; domain actions encoded as typed axioms with pre/post-condition states
+    and constraint lists.
+  unknown: A plan (proof term) that transforms a given initial state into a goal state
+    under a specified domain context.
+  constraints: State validity requires no atomic formula appearing with both positive
+    and negative polarity; domain axioms impose equality/inequality constraints on
+    arguments; subtyping enforces monotonic state growth.
+  objective: Construct a typed proof term inhabiting the judgement Γ ⊢ {Pre} ⇝ {Post}
+    | f, certifying plan correctness by construction and extracting it as executable
+    code.
+  regime: Deterministic symbolic planning with first-order predicates; no numerical
+    functions, conditionals, or disjunctive goals in the current formulation.
+  invariants: State consistency (no contradictory formula maps) is preserved across
+    all plan steps; the separating-composition structure ensures local reasoning does
+    not leak across disjoint state fragments.
 failed_attempts:
-- approach: Lightweight plan validators (e.g., VAL) checking preconditions, termination, and goal satisfaction
+- approach: Lightweight plan validators (e.g., VAL) checking preconditions, termination,
+    and goal satisfaction
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: VAL performs practical checks but offers no formal semantics and cannot certify plan
-    correctness relative to a domain model in a way that scales to dependent-type reasoning or machine-checked
-    verification.
+  why_it_failed: VAL performs practical checks but offers no formal semantics and
+    cannot certify plan correctness relative to a domain model in a way that scales
+    to dependent-type reasoning or machine-checked verification.
   span: s:016
-- approach: Split verification into separate domain-model verification and plan verification threads
+- approach: Split verification into separate domain-model verification and plan verification
+    threads
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Verifying one aspect in isolation still leaves bugs in the other, and no unified formal
-    system simultaneously handles state consistency, action pre/post-conditions, constraint management,
-    and plan composition under a single sound logic.
+  why_it_failed: Verifying one aspect in isolation still leaves bugs in the other,
+    and no unified formal system simultaneously handles state consistency, action
+    pre/post-conditions, constraint management, and plan composition under a single
+    sound logic.
   span: s:019
 - approach: Formalisation of planning algorithms themselves (e.g., UCPOP)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing formalisations only covered certain implementation aspects of specific planners,
-    and the complexity of modern planners—with efficiency as a primary concern—further complicated full
-    verification.
+  why_it_failed: Existing formalisations only covered certain implementation aspects
+    of specific planners, and the complexity of modern planners—with efficiency as
+    a primary concern—further complicated full verification.
   span: s:015
 operator_interface:
   requires:
-  - A domain context Γ encoding each action as a typed axiom with pre-condition state, post-condition
-    state, and constraint list
-  - States expressed as formula maps (A ↦ +/−) combined via a separating-composition operator, with a
-    validity constraint forbidding contradictory polarity on any atomic formula
-  - Plans expressible as sequential compositions of actions within the logic's first-order predicate and
-    equality/inequality constraint language
+  - A domain context Γ encoding each action as a typed axiom with pre-condition state,
+    post-condition state, and constraint list
+  - States expressed as formula maps (A ↦ +/−) combined via a separating-composition
+    operator, with a validity constraint forbidding contradictory polarity on any
+    atomic formula
+  - Plans expressible as sequential compositions of actions within the logic's first-order
+    predicate and equality/inequality constraint language
   produces:
-  - A typed proof term f inhabiting judgement Γ ⊢ {Pre} ⇝ {Post}, certifying plan correctness by construction
-  - An executable program (e.g., Haskell or byte code) extracted via Curry-Howard correspondence, inheriting
-    the full soundness proof
-  - A machine-checked soundness guarantee relative to possible-world semantics, formalised in a proof
-    assistant (Agda)
+  - A typed proof term f inhabiting judgement Γ ⊢ {Pre} ⇝ {Post}, certifying plan
+    correctness by construction
+  - An executable program (e.g., Haskell or byte code) extracted via Curry-Howard
+    correspondence, inheriting the full soundness proof
+  - A machine-checked soundness guarantee relative to possible-world semantics, formalised
+    in a proof assistant (Agda)
   conflicts_with:
-  - Domains requiring numerical functions, conditionals, or disjunctive goals outside the PCP syntax
-  - Concurrent or temporal planning scenarios not yet formalised within the current logic
-  - Cases where the domain model itself is incorrect (plan correctness is relative to a sound domain specification)
+  - Domains requiring numerical functions, conditionals, or disjunctive goals outside
+    the PCP syntax
+  - Concurrent or temporal planning scenarios not yet formalised within the current
+    logic
+  - Cases where the domain model itself is incorrect (plan correctness is relative
+    to a sound domain specification)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a sequential transformation problem to a typed function between resource states,
-    so that constructing a proof of type correctness simultaneously certifies and executes the transformation.
+  abstract_form: 'Reduce a sequential transformation problem to a typed function between
+    resource states, so that constructing a proof of type correctness simultaneously
+    certifies and executes the transformation.
 
     '
-  before_state: 'A planning problem with an initial state, a goal state, and a set of action axioms, where
-    correctness of any candidate plan can only be checked post-hoc by a lightweight validator with no
-    formal semantics.
+  before_state: 'A planning problem with an initial state, a goal state, and a set
+    of action axioms, where correctness of any candidate plan can only be checked
+    post-hoc by a lightweight validator with no formal semantics.
 
     '
-  obstacle: 'No unified formal system simultaneously enforces state consistency, action pre/post-condition
-    satisfaction, constraint management, and plan composition under a single sound logic with executable
-    semantics—leaving a persistent gap between verification and deployment.
+  obstacle: 'No unified formal system simultaneously enforces state consistency, action
+    pre/post-condition satisfaction, constraint management, and plan composition under
+    a single sound logic with executable semantics—leaving a persistent gap between
+    verification and deployment.
 
     '
-  transformation: 'Encode each action as a typed judgement Γ ⊢ {Pre} ⇝ {Post} | α, build states from formula
-    maps under a validity constraint (no contradictory polarity), compose plans via a sequencing rule,
-    and exploit the Curry-Howard correspondence so that the proof term is itself the executable plan.
+  transformation: 'Encode each action as a typed judgement Γ ⊢ {Pre} ⇝ {Post} | α,
+    build states from formula maps under a validity constraint (no contradictory polarity),
+    compose plans via a sequencing rule, and exploit the Curry-Howard correspondence
+    so that the proof term is itself the executable plan.
 
     '
-  invariant_exploited: 'The Curry-Howard isomorphism between typed lambda calculus and intuitionistic
-    logic: a proof of a type is a program of that type, so verification and execution are the same object.
+  invariant_exploited: 'The Curry-Howard isomorphism between typed lambda calculus
+    and intuitionistic logic: a proof of a type is a program of that type, so verification
+    and execution are the same object.
 
     '
-  cost_paid: 'Restriction to deterministic, first-order, sequential planning within the PCP syntax; no
-    support for numerical functions, conditionals, disjunctive goals, or concurrency; the domain model
-    must be independently verified.
+  cost_paid: 'Restriction to deterministic, first-order, sequential planning within
+    the PCP syntax; no support for numerical functions, conditionals, disjunctive
+    goals, or concurrency; the domain model must be independently verified.
 
     '
   preconditions:
-  - Each action axiom is expressible with first-order predicates and equality/inequality constraints
-  - States are representable as formula maps with a separating-composition operator and a validity constraint
+  - Each action axiom is expressible with first-order predicates and equality/inequality
+    constraints
+  - States are representable as formula maps with a separating-composition operator
+    and a validity constraint
   - The domain model (action pre/post-conditions) is itself correct
   failure_modes:
-  - Plans requiring numerical computation, branching conditionals, or disjunctive goals fall outside the
-    typed syntax and cannot be expressed
-  - Concurrent or temporal action interactions are not captured by the current sequential composition
-    rule
-  - If the domain axioms are unsound, the extracted plan inherits the unsoundness despite being type-correct
+  - Plans requiring numerical computation, branching conditionals, or disjunctive
+    goals fall outside the typed syntax and cannot be expressed
+  - Concurrent or temporal action interactions are not captured by the current sequential
+    composition rule
+  - If the domain axioms are unsound, the extracted plan inherits the unsoundness
+    despite being type-correct
 sources:
 - id: ARXIV-2008.04165
   title: 'Proof-Carrying Plans: a Resource Logic for AI Planning'
@@ -170,6 +192,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

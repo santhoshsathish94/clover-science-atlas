@@ -12,153 +12,171 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: 85fd5204aa684455658323af46aa4ffa4f0443275b12effbf1d24df553ae67cb
-one_sentence_insight: TLA packs sequential tactile frames into a single spatial grid image so a frozen
-  vision encoder and a fine-tuned language model can generate contact-rich robot actions from touch and
-  language.
-the_trick: Eight left and right fingertip tactile frames captured at four timestamps are arranged into
-  a 3×3 grid with a white filler image, resized to 616×616, and fed through a frozen ViT whose 1936 output
-  tokens are compressed by an MLP into a single token. This temporal-to-spatial compression lets the vision
-  encoder extract tactile features without any temporal modeling, while a separate integer-scaling trick
-  converts continuous robot actions into whole numbers that Qwen2's tokenizer can represent without overwriting
-  rare tokens.
-counterfactual: Without the composite tactile representation, the frozen ViT cannot extract meaningful
-  tactile features from a sequence of frames, and the policy degrades toward task-specific imitation learning
-  that fails on unseen clearances and peg geometries. Without the integer action-target scaling, Qwen2's
-  numeric tokenizer would encode each decimal digit individually, making direct numeric token prediction
+one_sentence_insight: TLA packs sequential tactile frames into a single spatial grid
+  image so a frozen vision encoder and a fine-tuned language model can generate contact-rich
+  robot actions from touch and language.
+the_trick: Eight left and right fingertip tactile frames captured at four timestamps
+  are arranged into a 3×3 grid with a white filler image, resized to 616×616, and
+  fed through a frozen ViT whose 1936 output tokens are compressed by an MLP into
+  a single token. This temporal-to-spatial compression lets the vision encoder extract
+  tactile features without any temporal modeling, while a separate integer-scaling
+  trick converts continuous robot actions into whole numbers that Qwen2's tokenizer
+  can represent without overwriting rare tokens.
+counterfactual: Without the composite tactile representation, the frozen ViT cannot
+  extract meaningful tactile features from a sequence of frames, and the policy degrades
+  toward task-specific imitation learning that fails on unseen clearances and peg
+  geometries. Without the integer action-target scaling, Qwen2's numeric tokenizer
+  would encode each decimal digit individually, making direct numeric token prediction
   unreliable.
 enabling_conditions:
-- A curated tactile-action instruction dataset of 24k pairs linking tactile image sequences to robot adjustment
-  actions for peg-in-hole assembly
-- A frozen Qwen2-VL vision encoder whose pretrained patch-level features transfer to tactile images without
-  temporal fine-tuning
-- LoRA fine-tuning of Qwen2 7B with next-token prediction loss on ground-truth integer-scaled action tokens
-- Action clipping and a fixed scale ratio (δ = 1 mm) to stabilize the mapping from continuous pose errors
-  to discrete integer targets
+- A curated tactile-action instruction dataset of 24k pairs linking tactile image
+  sequences to robot adjustment actions for peg-in-hole assembly
+- A frozen Qwen2-VL vision encoder whose pretrained patch-level features transfer
+  to tactile images without temporal fine-tuning
+- LoRA fine-tuning of Qwen2 7B with next-token prediction loss on ground-truth integer-scaled
+  action tokens
+- Action clipping and a fixed scale ratio (δ = 1 mm) to stabilize the mapping from
+  continuous pose errors to discrete integer targets
 problem_structure:
-  objects: Sequential tactile image pairs (left and right fingertip) captured at four timestamps during
-    contact-rich peg-in-hole assembly, paired with language instruction tokens and continuous 3-dimensional
-    robot adjustment actions (Δx, Δy, Δrz).
-  unknown: A mapping from tactile observation sequences plus a language task description to a 3-dimensional
-    robot action vector that reduces peg-hole pose misalignment.
-  constraints: Tactile images are 2D and represent information parallel to the gripper well but poorly
-    represent information perpendicular to it. Actions are clipped to improve stability. The tactile encoder
-    is frozen, so all adaptation must flow through the language model. Qwen2's tokenizer encodes numbers
-    digit-by-digit, constraining the action-target representation to integers.
-  objective: Minimize L1 distance between predicted and ground-truth robot actions while maximizing goal
-    convergence rate (correct Δx, Δy, Δrz) and assembly success rate across seen and unseen peg-hole clearances
-    and geometries.
-  regime: Contact-rich fine assembly with sub-millimeter clearances (down to 1.0 mm), random initial misalignment
-    in x, y, and z-rotation, and generalization to out-of-distribution peg shapes and clearances not seen
-    during training.
-  invariants: Each tactile observation consists of exactly eight images (left and right fingertips at
-    four timestamps). The composite grid layout (3×3 with one white filler) is fixed. The scale ratio
-    and clipping bounds are constant across training and inference, preserving the deterministic algebraic
-    identity between raw and integer-scaled actions.
+  objects: Sequential tactile image pairs (left and right fingertip) captured at four
+    timestamps during contact-rich peg-in-hole assembly, paired with language instruction
+    tokens and continuous 3-dimensional robot adjustment actions (Δx, Δy, Δrz).
+  unknown: A mapping from tactile observation sequences plus a language task description
+    to a 3-dimensional robot action vector that reduces peg-hole pose misalignment.
+  constraints: Tactile images are 2D and represent information parallel to the gripper
+    well but poorly represent information perpendicular to it. Actions are clipped
+    to improve stability. The tactile encoder is frozen, so all adaptation must flow
+    through the language model. Qwen2's tokenizer encodes numbers digit-by-digit,
+    constraining the action-target representation to integers.
+  objective: Minimize L1 distance between predicted and ground-truth robot actions
+    while maximizing goal convergence rate (correct Δx, Δy, Δrz) and assembly success
+    rate across seen and unseen peg-hole clearances and geometries.
+  regime: Contact-rich fine assembly with sub-millimeter clearances (down to 1.0 mm),
+    random initial misalignment in x, y, and z-rotation, and generalization to out-of-distribution
+    peg shapes and clearances not seen during training.
+  invariants: Each tactile observation consists of exactly eight images (left and
+    right fingertips at four timestamps). The composite grid layout (3×3 with one
+    white filler) is fixed. The scale ratio and clipping bounds are constant across
+    training and inference, preserving the deterministic algebraic identity between
+    raw and integer-scaled actions.
 failed_attempts:
-- approach: Vision-language-action models (RT-2, RoboFlamingo, OpenVLA, GR-1, GR-2, RDT-1B, PI)
+- approach: Vision-language-action models (RT-2, RoboFlamingo, OpenVLA, GR-1, GR-2,
+    RDT-1B, PI)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These models rely exclusively on visual input and lack tactile sensing, limiting them
-    to simple push, pull, and grasp-and-place tasks where visual perception suffices and contact-rich
-    feedback is unnecessary.
+  why_it_failed: These models rely exclusively on visual input and lack tactile sensing,
+    limiting them to simple push, pull, and grasp-and-place tasks where visual perception
+    suffices and contact-rich feedback is unnecessary.
   span: s:010
-- approach: Tactile-language models that exclude robotic actions or treat tactile as supplementary
+- approach: Tactile-language models that exclude robotic actions or treat tactile
+    as supplementary
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing tactile-language work either omitted robot action generation entirely, treated
-    tactile signals as a secondary modality, or focused only on perception and pick-and-place grasping,
-    leaving the problem of contact-rich policy training unaddressed.
+  why_it_failed: Existing tactile-language work either omitted robot action generation
+    entirely, treated tactile signals as a secondary modality, or focused only on
+    perception and pick-and-place grasping, leaving the problem of contact-rich policy
+    training unaddressed.
   span: s:005
-- approach: Direct numeric token prediction of continuous robot actions via Qwen2's native tokenizer
+- approach: Direct numeric token prediction of continuous robot actions via Qwen2's
+    native tokenizer
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Qwen2's tokenizer encodes each digit of a number individually, so robot actions containing
-    many decimal places produce long, fragile token sequences that the language model struggles to predict
-    accurately without integer scaling.
+  why_it_failed: Qwen2's tokenizer encodes each digit of a number individually, so
+    robot actions containing many decimal places produce long, fragile token sequences
+    that the language model struggles to predict accurately without integer scaling.
   span: s:022
 operator_interface:
   requires:
-  - Sequential tactile observations available as a fixed-length temporal window of 2D sensor frames from
-    multiple sensing sites
-  - A frozen pretrained vision encoder (ViT) with fixed patch-size tokenization that cannot natively process
-    temporal sequences
-  - A pretrained autoregressive language model with integer-token numerical encoding (not subword-decimal)
-  - Ground-truth continuous action targets that can be linearly rescaled and rounded to integers without
-    information loss below the quantization threshold
+  - Sequential tactile observations available as a fixed-length temporal window of
+    2D sensor frames from multiple sensing sites
+  - A frozen pretrained vision encoder (ViT) with fixed patch-size tokenization that
+    cannot natively process temporal sequences
+  - A pretrained autoregressive language model with integer-token numerical encoding
+    (not subword-decimal)
+  - Ground-truth continuous action targets that can be linearly rescaled and rounded
+    to integers without information loss below the quantization threshold
   produces:
-  - A single composite token encoding the full temporal tactile history, compatible with the frozen vision
-    encoder's token vocabulary
-  - Discrete integer action tokens predictable by next-token prediction in the language model, de-tokenizable
-    to continuous commands at inference
-  - Language-conditioned policy output mapping tactile observations plus instruction text to executable
-    action sequences
+  - A single composite token encoding the full temporal tactile history, compatible
+    with the frozen vision encoder's token vocabulary
+  - Discrete integer action tokens predictable by next-token prediction in the language
+    model, de-tokenizable to continuous commands at inference
+  - Language-conditioned policy output mapping tactile observations plus instruction
+    text to executable action sequences
   conflicts_with:
-  - Tasks requiring sub-quantization-resolution action precision where the scaling-and-rounding step discards
-    critical information
-  - Sensing modalities where information is predominantly perpendicular to the sensor array plane (2D
-    tactile images poorly represent out-of-plane geometry)
-  - Domains where the frozen vision encoder's inductive biases (natural-image statistics) are misaligned
-    with the tactile sensor's noise and feature distribution
+  - Tasks requiring sub-quantization-resolution action precision where the scaling-and-rounding
+    step discards critical information
+  - Sensing modalities where information is predominantly perpendicular to the sensor
+    array plane (2D tactile images poorly represent out-of-plane geometry)
+  - Domains where the frozen vision encoder's inductive biases (natural-image statistics)
+    are misaligned with the tactile sensor's noise and feature distribution
 operator_card:
   operator_class: dimensional_lifting
-  abstract_form: 'A fixed-length temporal sequence of low-dimensional sensor frames is lifted into a single
-    spatial composite image, encoded by a frozen vision encoder into a compressed token, and paired with
-    a language-conditioned autoregressive model that maps continuous actions to discrete integer tokens
-    via linear rescaling and rounding.
+  abstract_form: 'A fixed-length temporal sequence of low-dimensional sensor frames
+    is lifted into a single spatial composite image, encoded by a frozen vision encoder
+    into a compressed token, and paired with a language-conditioned autoregressive
+    model that maps continuous actions to discrete integer tokens via linear rescaling
+    and rounding.
 
     '
-  before_state: 'A temporal stream of 2D sensor observations from multiple sensing sites, a language instruction,
-    and a continuous action space that must be mapped to actions; no existing representation bridges the
-    temporal sensor stream to the frozen encoder''s spatial input format or the language model''s discrete
-    token output format.
+  before_state: 'A temporal stream of 2D sensor observations from multiple sensing
+    sites, a language instruction, and a continuous action space that must be mapped
+    to actions; no existing representation bridges the temporal sensor stream to the
+    frozen encoder''s spatial input format or the language model''s discrete token
+    output format.
 
     '
-  obstacle: 'Two structural incompatibilities block direct solution: (1) the frozen vision encoder expects
-    a single spatial image but receives a temporal sequence of sensor frames, and (2) the autoregressive
-    language model''s tokenizer encodes numbers digit-by-digit, making direct prediction of continuous-valued
-    actions with many decimals unreliable.
+  obstacle: 'Two structural incompatibilities block direct solution: (1) the frozen
+    vision encoder expects a single spatial image but receives a temporal sequence
+    of sensor frames, and (2) the autoregressive language model''s tokenizer encodes
+    numbers digit-by-digit, making direct prediction of continuous-valued actions
+    with many decimals unreliable.
 
     '
-  transformation: 'Temporal-to-spatial lifting: N_t timestamps × N_sites sensor frames are arranged into
-    a fixed-grid composite 2D image (adding a spatial dimension to encode time), resized to the encoder''s
-    expected resolution, and passed through the frozen ViT; an MLP then compresses the resulting patch-token
-    grid to a single token. Simultaneously, continuous action targets are linearly rescaled by a fixed
-    ratio and rounded to integers, converting the action prediction problem into integer next-token prediction
-    compatible with the language model''s numerical tokenizer.
+  transformation: 'Temporal-to-spatial lifting: N_t timestamps × N_sites sensor frames
+    are arranged into a fixed-grid composite 2D image (adding a spatial dimension
+    to encode time), resized to the encoder''s expected resolution, and passed through
+    the frozen ViT; an MLP then compresses the resulting patch-token grid to a single
+    token. Simultaneously, continuous action targets are linearly rescaled by a fixed
+    ratio and rounded to integers, converting the action prediction problem into integer
+    next-token prediction compatible with the language model''s numerical tokenizer.
 
     '
-  invariant_exploited: 'The frozen ViT''s patch-based tokenization is invariant to the semantic content
-    of the image grid, so arranging temporal frames spatially preserves all per-frame information within
-    the encoder''s receptive field; the integer-token encoding exploits the language model''s digit-by-digit
-    numerical tokenizer, which represents any integer exactly without subword fragmentation.
+  invariant_exploited: 'The frozen ViT''s patch-based tokenization is invariant to
+    the semantic content of the image grid, so arranging temporal frames spatially
+    preserves all per-frame information within the encoder''s receptive field; the
+    integer-token encoding exploits the language model''s digit-by-digit numerical
+    tokenizer, which represents any integer exactly without subword fragmentation.
 
     '
-  cost_paid: '(1) Temporal resolution is capped at the fixed grid size (N_t timestamps); longer histories
-    require larger grids or multiple composite images, increasing token count. (2) Action precision is
-    quantized to the inverse of the scaling ratio; sub-quantization corrections are lost. (3) The frozen
-    encoder cannot be adapted to tactile-specific features, limiting representational capacity for out-of-distribution
-    sensor geometries. (4) The composite grid wastes spatial real estate on filler images when the number
-    of sensing sites does not fill the grid.
+  cost_paid: '(1) Temporal resolution is capped at the fixed grid size (N_t timestamps);
+    longer histories require larger grids or multiple composite images, increasing
+    token count. (2) Action precision is quantized to the inverse of the scaling ratio;
+    sub-quantization corrections are lost. (3) The frozen encoder cannot be adapted
+    to tactile-specific features, limiting representational capacity for out-of-distribution
+    sensor geometries. (4) The composite grid wastes spatial real estate on filler
+    images when the number of sensing sites does not fill the grid.
 
     '
   preconditions:
-  - Tactile observations are available as a fixed-length window of 2D frames from a small number of sensing
-    sites
-  - A pretrained vision encoder with fixed patch-size tokenization exists and its features are sufficient
-    (or near-sufficient) for the tactile modality
-  - Continuous action targets can be linearly rescaled to integers within the language model's numerical
-    vocabulary without unacceptable precision loss
-  - A language-conditioned instruction dataset pairing sensor observations with action labels exists for
-    fine-tuning
+  - Tactile observations are available as a fixed-length window of 2D frames from
+    a small number of sensing sites
+  - A pretrained vision encoder with fixed patch-size tokenization exists and its
+    features are sufficient (or near-sufficient) for the tactile modality
+  - Continuous action targets can be linearly rescaled to integers within the language
+    model's numerical vocabulary without unacceptable precision loss
+  - A language-conditioned instruction dataset pairing sensor observations with action
+    labels exists for fine-tuning
   failure_modes:
-  - When critical task information lies in a dimension orthogonal to the 2D sensor plane, the composite
-    spatial encoding cannot represent it, causing systematic action errors along that axis
-  - When the required action precision is finer than the quantization step (1/scale ratio), rounding errors
-    accumulate and degrade task success below acceptable thresholds
-  - When the frozen vision encoder's pretrained features are poorly aligned with the tactile sensor's
-    noise structure or feature distribution, the single compressed token loses discriminative information
-  - When the temporal window length must vary per task or episode, the fixed-grid composite encoding cannot
-    adapt without architectural changes
+  - When critical task information lies in a dimension orthogonal to the 2D sensor
+    plane, the composite spatial encoding cannot represent it, causing systematic
+    action errors along that axis
+  - When the required action precision is finer than the quantization step (1/scale
+    ratio), rounding errors accumulate and degrade task success below acceptable thresholds
+  - When the frozen vision encoder's pretrained features are poorly aligned with the
+    tactile sensor's noise structure or feature distribution, the single compressed
+    token loses discriminative information
+  - When the temporal window length must vary per task or episode, the fixed-grid
+    composite encoding cannot adapt without architectural changes
 sources:
 - id: ARXIV-2503.08548
   title: 'TLA: tactile-language-action model for contact-rich manipulation'
@@ -207,6 +225,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3005957
 kind: solved_problem
-title: Dissociable Roles of Prelimbic and Infralimbic Cortices, Ventral Hippocampus, and Basolateral Amygdala
-  in the Expression and Extinction of Conditioned Fear
+title: Dissociable Roles of Prelimbic and Infralimbic Cortices, Ventral Hippocampus,
+  and Basolateral Amygdala in the Expression and Extinction of Conditioned Fear
 year: 2010
 streams:
 - neuroscience
@@ -13,133 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0f2b607596e15cd640f5f309a633243cebc7703cb3d674fe844cae67440fef38
-one_sentence_insight: Prelimbic cortex drives fear expression while infralimbic cortex drives extinction
-  memory, and both require shared input from amygdala and ventral hippocampus.
-the_trick: By using angled cannula placement and carefully titrated low doses of muscimol, the researchers
-  selectively inactivated either prelimbic or infralimbic cortex without drug spreading to the other subregion.
-  This anatomical precision allowed the two subregions' opposing roles—PL promoting fear expression and
-  IL promoting extinction—to be measured independently rather than averaged together.
-counterfactual: Without subregion-targeted infusions, simultaneous silencing of PL and IL would cancel
-  their opposing contributions, producing contradictory results that depend on which subregion dominates
-  drug spread. The field's conflicting reports of impaired versus facilitated extinction after vmPFC inactivation
-  would persist unresolved.
+one_sentence_insight: Prelimbic cortex drives fear expression while infralimbic cortex
+  drives extinction memory, and both require shared input from amygdala and ventral
+  hippocampus.
+the_trick: By using angled cannula placement and carefully titrated low doses of muscimol,
+  the researchers selectively inactivated either prelimbic or infralimbic cortex without
+  drug spreading to the other subregion. This anatomical precision allowed the two
+  subregions' opposing roles—PL promoting fear expression and IL promoting extinction—to
+  be measured independently rather than averaged together.
+counterfactual: Without subregion-targeted infusions, simultaneous silencing of PL
+  and IL would cancel their opposing contributions, producing contradictory results
+  that depend on which subregion dominates drug spread. The field's conflicting reports
+  of impaired versus facilitated extinction after vmPFC inactivation would persist
+  unresolved.
 enabling_conditions:
 - Angled cannula placement for IL to avoid overlying PL cortex
 - Low-dose muscimol (0.11 nmol/0.2 µl per side) restricting spread to target structure
-- Separate measurement windows for fear expression (start of extinction) and extinction memory (next-day
-  drug-free retrieval)
+- Separate measurement windows for fear expression (start of extinction) and extinction
+  memory (next-day drug-free retrieval)
 - Histological verification of cannula placements via Nissl-stained sections
 - Auditory fear conditioning paradigm isolating tone-cued fear from context fear
 problem_structure:
-  objects: Four bilaterally symmetric neural structures (PL, IL, BLA, vHPC) each capable of being selectively
-    inactivated via targeted muscimol infusion, plus two behavioral readouts (freezing during extinction
-    training, freezing during drug-free retrieval).
-  unknown: The necessity mapping from each brain region to each of two independent processes (fear expression
-    and extinction memory consolidation), specifically which regions are necessary for which process.
-  constraints: PL and IL are adjacent subregions of vmPFC with overlapping anatomical boundaries, making
-    selective inactivation difficult. Drug spread must be restricted to target tissue. Post-training inactivation
-    must be distinguished from during-training inactivation to isolate consolidation from acquisition.
-  objective: Establish a clean dissociation showing which brain regions are necessary for fear expression
-    versus extinction memory, resolving prior contradictions in the literature.
-  regime: In vivo rodent auditory fear conditioning and extinction paradigm with bilateral microinfusions;
-    standard laboratory conditions with male Sprague-Dawley rats.
-  invariants: Freezing behavior is the conserved readout across all conditions. The BLA serves as a common
-    final output node receiving convergent input from PL, IL, and vHPC. Extinction memory is measured
-    on a drug-free retrieval test the following day, ensuring no acute pharmacological confound on retrieval.
+  objects: Four bilaterally symmetric neural structures (PL, IL, BLA, vHPC) each capable
+    of being selectively inactivated via targeted muscimol infusion, plus two behavioral
+    readouts (freezing during extinction training, freezing during drug-free retrieval).
+  unknown: The necessity mapping from each brain region to each of two independent
+    processes (fear expression and extinction memory consolidation), specifically
+    which regions are necessary for which process.
+  constraints: PL and IL are adjacent subregions of vmPFC with overlapping anatomical
+    boundaries, making selective inactivation difficult. Drug spread must be restricted
+    to target tissue. Post-training inactivation must be distinguished from during-training
+    inactivation to isolate consolidation from acquisition.
+  objective: Establish a clean dissociation showing which brain regions are necessary
+    for fear expression versus extinction memory, resolving prior contradictions in
+    the literature.
+  regime: In vivo rodent auditory fear conditioning and extinction paradigm with bilateral
+    microinfusions; standard laboratory conditions with male Sprague-Dawley rats.
+  invariants: Freezing behavior is the conserved readout across all conditions. The
+    BLA serves as a common final output node receiving convergent input from PL, IL,
+    and vHPC. Extinction memory is measured on a drug-free retrieval test the following
+    day, ensuring no acute pharmacological confound on retrieval.
 failed_attempts:
 - approach: Midline or large-volume muscimol/TTX infusions into vmPFC
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Simultaneously silenced both PL and IL, which have opposing influences on fear expression,
-    producing contradictory results depending on which subregion dominated drug spread and making it impossible
-    to attribute effects to either subregion.
+  why_it_failed: Simultaneously silenced both PL and IL, which have opposing influences
+    on fear expression, producing contradictory results depending on which subregion
+    dominated drug spread and making it impossible to attribute effects to either
+    subregion.
   span: s:004
 - approach: Pharmacological blockade of BLA to test extinction memory necessity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior lesion studies were complicated by possible recovery of function from other structures,
-    making it impossible to determine whether BLA activity was truly necessary for extinction memory or
-    whether compensatory circuits masked the deficit.
+  why_it_failed: Prior lesion studies were complicated by possible recovery of function
+    from other structures, making it impossible to determine whether BLA activity
+    was truly necessary for extinction memory or whether compensatory circuits masked
+    the deficit.
   span: s:031
-- approach: Ventral hippocampus studies without distinguishing tone versus context fear
+- approach: Ventral hippocampus studies without distinguishing tone versus context
+    fear
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior work had not separated vHPC's known role in context fear from its potential role
-    in auditory conditioned fear, leaving its specific contribution to extinction of tone-cued fear ambiguous.
+  why_it_failed: Prior work had not separated vHPC's known role in context fear from
+    its potential role in auditory conditioned fear, leaving its specific contribution
+    to extinction of tone-cued fear ambiguous.
   span: s:030
 operator_interface:
   requires:
-  - A composite system containing at least two spatially adjacent sub-components with opposing functional
-    contributions to the same measurable output
-  - A selective perturbation agent whose spatial spread can be titrated below the inter-component boundary
-    distance
-  - A behavioral or functional readout that can be independently measured at distinct temporal phases
-    (e.g., expression vs. memory retrieval)
-  - Histological or equivalent verification that perturbation spread remained within the intended sub-component
-    boundary
+  - A composite system containing at least two spatially adjacent sub-components with
+    opposing functional contributions to the same measurable output
+  - A selective perturbation agent whose spatial spread can be titrated below the
+    inter-component boundary distance
+  - A behavioral or functional readout that can be independently measured at distinct
+    temporal phases (e.g., expression vs. memory retrieval)
+  - Histological or equivalent verification that perturbation spread remained within
+    the intended sub-component boundary
   produces:
-  - A dissociated necessity map assigning each sub-component to a distinct functional process, with shared
-    vs. exclusive contributions identified
-  - Resolution of contradictory prior findings caused by simultaneous perturbation of opposing sub-components
+  - A dissociated necessity map assigning each sub-component to a distinct functional
+    process, with shared vs. exclusive contributions identified
+  - Resolution of contradictory prior findings caused by simultaneous perturbation
+    of opposing sub-components
   conflicts_with:
-  - Sub-components whose functional boundary is smaller than the minimum achievable perturbation spread
-  - Systems where sub-components have redundant (not opposing) contributions, making selective perturbation
-    unnecessary
-  - Situations where the perturbation agent has off-target pharmacological actions that confound temporal-phase-specific
-    effects
+  - Sub-components whose functional boundary is smaller than the minimum achievable
+    perturbation spread
+  - Systems where sub-components have redundant (not opposing) contributions, making
+    selective perturbation unnecessary
+  - Situations where the perturbation agent has off-target pharmacological actions
+    that confound temporal-phase-specific effects
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively inactivate spatially adjacent sub-components of a composite system using
-    titrated low-dose perturbation confined to each sub-component, then measure functional output across
-    distinct temporal phases to dissociate opposing contributions that were conflated under broad perturbation.
+  abstract_form: 'Selectively inactivate spatially adjacent sub-components of a composite
+    system using titrated low-dose perturbation confined to each sub-component, then
+    measure functional output across distinct temporal phases to dissociate opposing
+    contributions that were conflated under broad perturbation.
 
     '
-  before_state: 'A composite system with at least two spatially adjacent sub-components (A, B) that exert
-    opposing influences on the same output measure. Prior broad perturbation silenced both simultaneously,
-    yielding contradictory or null results because the net effect depended on which sub-component dominated
-    drug spread.
+  before_state: 'A composite system with at least two spatially adjacent sub-components
+    (A, B) that exert opposing influences on the same output measure. Prior broad
+    perturbation silenced both simultaneously, yielding contradictory or null results
+    because the net effect depended on which sub-component dominated drug spread.
 
     '
-  obstacle: 'Spatial overlap of functionally antagonistic sub-components within a single anatomical region
-    causes any broad perturbation to produce sign-cancelled or sign-ambiguous output, making it impossible
-    to assign necessity to either sub-component for any given process.
+  obstacle: 'Spatial overlap of functionally antagonistic sub-components within a
+    single anatomical region causes any broad perturbation to produce sign-cancelled
+    or sign-ambiguous output, making it impossible to assign necessity to either sub-component
+    for any given process.
 
     '
-  transformation: 'Apply a titrated low-dose selective perturbation agent confined to one sub-component
-    at a time (via angled cannula geometry and volume-restricted infusion), measure the functional output
-    at multiple temporal phases (initial expression, within-session acquisition, next-day retrieval),
-    and compare across sub-components to identify which sub-component is necessary for which process.
+  transformation: 'Apply a titrated low-dose selective perturbation agent confined
+    to one sub-component at a time (via angled cannula geometry and volume-restricted
+    infusion), measure the functional output at multiple temporal phases (initial
+    expression, within-session acquisition, next-day retrieval), and compare across
+    sub-components to identify which sub-component is necessary for which process.
 
     '
-  invariant_exploited: 'The functional opposition (sign cancellation) between sub-components: when both
-    are active they cancel, but when one is selectively removed the remaining sub-component''s contribution
-    becomes visible as a directional shift in output, revealing its necessity for the specific process.
+  invariant_exploited: 'The functional opposition (sign cancellation) between sub-components:
+    when both are active they cancel, but when one is selectively removed the remaining
+    sub-component''s contribution becomes visible as a directional shift in output,
+    revealing its necessity for the specific process.
 
     '
-  cost_paid: 'Requires precise anatomical targeting (angled cannula placement, histological verification),
-    careful dose titration to restrict spread below inter-boundary distance, and a two-phase experimental
-    design (perturbation during training + drug-free retrieval test next day) doubling the number of experimental
-    conditions per sub-component.
+  cost_paid: 'Requires precise anatomical targeting (angled cannula placement, histological
+    verification), careful dose titration to restrict spread below inter-boundary
+    distance, and a two-phase experimental design (perturbation during training +
+    drug-free retrieval test next day) doubling the number of experimental conditions
+    per sub-component.
 
     '
   preconditions:
-  - At least two spatially adjacent sub-components with opposing functional signs on the same output
-  - Perturbation agent spread can be restricted below the inter-sub-component boundary distance
-  - Functional output is measurable at distinct temporal phases that dissociate different underlying processes
+  - At least two spatially adjacent sub-components with opposing functional signs
+    on the same output
+  - Perturbation agent spread can be restricted below the inter-sub-component boundary
+    distance
+  - Functional output is measurable at distinct temporal phases that dissociate different
+    underlying processes
   - Histological verification of perturbation confinement is feasible
   failure_modes:
-  - If perturbation spread exceeds the sub-component boundary, opposing contributions re-conflate and
-    the dissociation is lost
-  - If sub-components have redundant rather than opposing contributions, selective perturbation of one
-    reveals nothing about the other
-  - If the perturbation agent has off-target pharmacological actions (e.g., blocking consolidation processes
-    that the agent's primary mechanism does not), temporal-phase-specific effects are confounded
-  - If the functional output measure is insensitive to the specific process (e.g., too coarse to detect
-    within-session vs. between-session effects), the dissociation may be missed
+  - If perturbation spread exceeds the sub-component boundary, opposing contributions
+    re-conflate and the dissociation is lost
+  - If sub-components have redundant rather than opposing contributions, selective
+    perturbation of one reveals nothing about the other
+  - If the perturbation agent has off-target pharmacological actions (e.g., blocking
+    consolidation processes that the agent's primary mechanism does not), temporal-phase-specific
+    effects are confounded
+  - If the functional output measure is insensitive to the specific process (e.g.,
+    too coarse to detect within-session vs. between-session effects), the dissociation
+    may be missed
 sources:
 - id: PMC-3005957
-  title: Dissociable Roles of Prelimbic and Infralimbic Cortices, Ventral Hippocampus, and Basolateral
-    Amygdala in the Expression and Extinction of Conditioned Fear
+  title: Dissociable Roles of Prelimbic and Infralimbic Cortices, Ventral Hippocampus,
+    and Basolateral Amygdala in the Expression and Extinction of Conditioned Fear
   url: https://doi.org/10.1038/npp.2010.184
 solves:
 - P-dissociable-roles-of-prelimbic-and-infralimbic-cortices-
@@ -179,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

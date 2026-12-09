@@ -12,150 +12,176 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 95605d557d99b8e00369dacc711e0e59a11422be8892e6f6549654573080073a
-one_sentence_insight: Uncertainty in environmental modelling must be treated as a structured, ongoing
-  concern woven through every stage of the modelling process rather than bolted on as an afterthought.
-the_trick: Decompose uncertainty along three orthogonal axes—source (context, input, model structure,
-  parameter, technical), type, and nature (epistemic vs. stochastic variability)—and map fourteen distinct
-  assessment methodologies onto the resulting matrix so that no source is silently ignored. The five-step
-  modelling process framework mandates that uncertainty assessment begins at problem definition and continues
-  through scenario simulation, with structured dialogue platforms at each stage preventing early-identified
-  sources from being forgotten.
-counterfactual: Without this framework, modellers continue performing end-of-pipe uncertainty analysis
-  after calibration and validation, which fails to inform problem framing, misallocates structural error
-  to parameters, and prevents robust integration of model results into water management decisions.
+one_sentence_insight: Uncertainty in environmental modelling must be treated as a
+  structured, ongoing concern woven through every stage of the modelling process rather
+  than bolted on as an afterthought.
+the_trick: Decompose uncertainty along three orthogonal axes—source (context, input,
+  model structure, parameter, technical), type, and nature (epistemic vs. stochastic
+  variability)—and map fourteen distinct assessment methodologies onto the resulting
+  matrix so that no source is silently ignored. The five-step modelling process framework
+  mandates that uncertainty assessment begins at problem definition and continues
+  through scenario simulation, with structured dialogue platforms at each stage preventing
+  early-identified sources from being forgotten.
+counterfactual: Without this framework, modellers continue performing end-of-pipe
+  uncertainty analysis after calibration and validation, which fails to inform problem
+  framing, misallocates structural error to parameters, and prevents robust integration
+  of model results into water management decisions.
 enabling_conditions:
-- A shared taxonomy of uncertainty sources (context, input, structure, parameter, technical) and natures
-  (epistemic vs. stochastic) exists and is adopted by all stakeholders.
-- Multiple complementary assessment methodologies are available and mapped to specific source-type-nature
-  combinations in the matrix.
-- Structured dialogue platforms (internal and external reviews) are institutionalised at each modelling
-  stage.
-- The modelling process is explicitly coupled to the broader water management decision process across
-  identification, design, implementation, and evaluation phases.
+- A shared taxonomy of uncertainty sources (context, input, structure, parameter,
+  technical) and natures (epistemic vs. stochastic) exists and is adopted by all stakeholders.
+- Multiple complementary assessment methodologies are available and mapped to specific
+  source-type-nature combinations in the matrix.
+- Structured dialogue platforms (internal and external reviews) are institutionalised
+  at each modelling stage.
+- The modelling process is explicitly coupled to the broader water management decision
+  process across identification, design, implementation, and evaluation phases.
 problem_structure:
-  objects: Environmental simulation models (e.g., water quality, hydrological) coupled to management decision
-    processes; each model has a problem definition, input data, conceptual structure, parameter set, and
-    numerical implementation.
-  unknown: The full uncertainty landscape—its sources, magnitudes, types, and reducibility—across every
-    stage of the modelling process, and the confidence bounds on model predictions used for decision support.
-  constraints: Uncertainty sources are orthogonal along three axes (source, type, nature); no single methodology
-    covers all matrix cells; error propagation validity requires Gaussian inputs, sigma/mu < 0.3, and
-    negligible covariance; local sensitivity analysis is valid only in linear or near-hyperplane output
-    regimes.
-  objective: Systematic identification, classification, and quantification of all uncertainty sources
-    at every modelling stage, with method selection matched to each source-type-nature combination, so
-    that model-based decisions carry explicit confidence bounds.
-  regime: Applied environmental modelling under regulatory frameworks (e.g., Water Framework Directive)
-    where models are calibrated on historical data and applied to future scenarios; uncertainty spans
-    epistemic gaps and irreducible natural variability simultaneously.
-  invariants: The five uncertainty sources (context, input, structure, parameter, technical) are exhaustive
-    and mutually exclusive; the epistemic-vs-stochastic distinction is preserved regardless of modelling
-    stage; structural error cannot be fully compensated by parameter uncertainty alone.
+  objects: Environmental simulation models (e.g., water quality, hydrological) coupled
+    to management decision processes; each model has a problem definition, input data,
+    conceptual structure, parameter set, and numerical implementation.
+  unknown: The full uncertainty landscape—its sources, magnitudes, types, and reducibility—across
+    every stage of the modelling process, and the confidence bounds on model predictions
+    used for decision support.
+  constraints: Uncertainty sources are orthogonal along three axes (source, type,
+    nature); no single methodology covers all matrix cells; error propagation validity
+    requires Gaussian inputs, sigma/mu < 0.3, and negligible covariance; local sensitivity
+    analysis is valid only in linear or near-hyperplane output regimes.
+  objective: Systematic identification, classification, and quantification of all
+    uncertainty sources at every modelling stage, with method selection matched to
+    each source-type-nature combination, so that model-based decisions carry explicit
+    confidence bounds.
+  regime: Applied environmental modelling under regulatory frameworks (e.g., Water
+    Framework Directive) where models are calibrated on historical data and applied
+    to future scenarios; uncertainty spans epistemic gaps and irreducible natural
+    variability simultaneously.
+  invariants: The five uncertainty sources (context, input, structure, parameter,
+    technical) are exhaustive and mutually exclusive; the epistemic-vs-stochastic
+    distinction is preserved regardless of modelling stage; structural error cannot
+    be fully compensated by parameter uncertainty alone.
 failed_attempts:
-- approach: End-of-pipe uncertainty analysis performed only after model calibration and validation
+- approach: End-of-pipe uncertainty analysis performed only after model calibration
+    and validation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Uncertainties arising from problem framing, context assumptions, and input data were
-    never propagated forward into the modelling workflow because assessment was deferred until after model
-    set-up was complete, leaving early-stage uncertainty sources unexamined and unquantified.
+  why_it_failed: Uncertainties arising from problem framing, context assumptions,
+    and input data were never propagated forward into the modelling workflow because
+    assessment was deferred until after model set-up was complete, leaving early-stage
+    uncertainty sources unexamined and unquantified.
   span: s:003
-- approach: Conflation of model structure error with parameter uncertainty via standard inverse modelling
+- approach: Conflation of model structure error with parameter uncertainty via standard
+    inverse modelling
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Standard inverse modelling calibrates a single model structure, so structural errors
-    are wrongly allocated to parameter uncertainties, and these inflated parameter uncertainties fail
-    to compensate for structural error when the model is applied beyond calibration conditions.
+  why_it_failed: Standard inverse modelling calibrates a single model structure, so
+    structural errors are wrongly allocated to parameter uncertainties, and these
+    inflated parameter uncertainties fail to compensate for structural error when
+    the model is applied beyond calibration conditions.
   span: s:009
 - approach: Single-methodology uncertainty assessment without a coverage matrix
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: No single methodology covered all cells of the uncertainty source-type matrix, yet practitioners
-    lacked guidance on which suite of methods to select for each combination of source, type, and nature,
-    leaving gaps in systematic coverage.
+  why_it_failed: No single methodology covered all cells of the uncertainty source-type
+    matrix, yet practitioners lacked guidance on which suite of methods to select
+    for each combination of source, type, and nature, leaving gaps in systematic coverage.
   span: s:013
-- approach: Ad hoc dialogue without structured uncertainty platforms across modelling stages
+- approach: Ad hoc dialogue without structured uncertainty platforms across modelling
+    stages
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The absence of a structured dialogue platform meant that early-identified uncertainty
-    sources were forgotten by the time quantitative simulations were run at the end of the study, breaking
-    continuity between problem framing and final results.
+  why_it_failed: The absence of a structured dialogue platform meant that early-identified
+    uncertainty sources were forgotten by the time quantitative simulations were run
+    at the end of the study, breaking continuity between problem framing and final
+    results.
   span: s:012
 operator_interface:
   requires:
-  - A multi-stage sequential process with identifiable stages from problem definition through final output
-  - A taxonomy of at least two orthogonal axes along which uncertainty sources can be classified (e.g.,
-    source × type × nature)
-  - A catalogue of complementary assessment methodologies, each covering a distinct subset of the taxonomy
-    cells
-  - A dialogue platform (review cycle) connecting all process stakeholders at each stage
+  - A multi-stage sequential process with identifiable stages from problem definition
+    through final output
+  - A taxonomy of at least two orthogonal axes along which uncertainty sources can
+    be classified (e.g., source × type × nature)
+  - A catalogue of complementary assessment methodologies, each covering a distinct
+    subset of the taxonomy cells
+  - A dialogue platform (review cycle) connecting all process stakeholders at each
+    stage
   produces:
-  - A complete coverage map ensuring no uncertainty source is silently ignored at any process stage
-  - A stage-by-stage uncertainty register with each entry tagged by source, type, and nature
-  - A matched methodology suite selected per taxonomy cell, with applicability and validity conditions
-    annotated
+  - A complete coverage map ensuring no uncertainty source is silently ignored at
+    any process stage
+  - A stage-by-stage uncertainty register with each entry tagged by source, type,
+    and nature
+  - A matched methodology suite selected per taxonomy cell, with applicability and
+    validity conditions annotated
   conflicts_with:
-  - Single-methodology regimes where one technique is forced to cover all uncertainty sources
-  - Contexts where the process is a single-step computation with no intermediate stages to interleave
-    assessment
-  - Domains where uncertainty sources cannot be decomposed along orthogonal axes (non-separable uncertainty)
+  - Single-methodology regimes where one technique is forced to cover all uncertainty
+    sources
+  - Contexts where the process is a single-step computation with no intermediate stages
+    to interleave assessment
+  - Domains where uncertainty sources cannot be decomposed along orthogonal axes (non-separable
+    uncertainty)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a monolithic uncertainty assessment problem into a multi-dimensional taxonomy
-    (source × type × nature), map each resulting cell to a complementary methodology from a curated catalogue,
-    and interleave the assessments across all stages of a sequential process so that no source is silently
-    dropped.
+  abstract_form: 'Decompose a monolithic uncertainty assessment problem into a multi-dimensional
+    taxonomy (source × type × nature), map each resulting cell to a complementary
+    methodology from a curated catalogue, and interleave the assessments across all
+    stages of a sequential process so that no source is silently dropped.
 
     '
-  before_state: 'A sequential multi-stage process whose outputs carry unquantified uncertainty; uncertainty
-    assessment is deferred to a single terminal step after all stages complete, and no shared vocabulary
-    exists among stakeholders to discuss uncertainty types or origins.
+  before_state: 'A sequential multi-stage process whose outputs carry unquantified
+    uncertainty; uncertainty assessment is deferred to a single terminal step after
+    all stages complete, and no shared vocabulary exists among stakeholders to discuss
+    uncertainty types or origins.
 
     '
-  obstacle: 'Deferring uncertainty analysis to a single terminal stage causes (a) early-stage sources
-    (problem framing, context assumptions) to be forgotten before quantitative work begins, (b) structural
-    error to be misattributed to parameter uncertainty when a single model structure is calibrated, and
-    (c) no guidance exists for selecting which of many available methods applies to which source-type
-    combination.
+  obstacle: 'Deferring uncertainty analysis to a single terminal stage causes (a)
+    early-stage sources (problem framing, context assumptions) to be forgotten before
+    quantitative work begins, (b) structural error to be misattributed to parameter
+    uncertainty when a single model structure is calibrated, and (c) no guidance exists
+    for selecting which of many available methods applies to which source-type combination.
 
     '
-  transformation: '(1) Construct a taxonomy matrix with axes for source (context, input, structural, parameter,
-    technical), type, and nature (epistemic vs. stochastic). (2) At each process stage, identify and tag
-    all active uncertainty sources into matrix cells. (3) For each occupied cell, select a complementary
-    methodology from a pre-curated catalogue matched to that cell''s properties. (4) Propagate assessed
-    uncertainties forward through subsequent stages. (5) Use the matrix as a shared dialogue platform
-    at review checkpoints to prevent source amnesia.
+  transformation: '(1) Construct a taxonomy matrix with axes for source (context,
+    input, structural, parameter, technical), type, and nature (epistemic vs. stochastic).
+    (2) At each process stage, identify and tag all active uncertainty sources into
+    matrix cells. (3) For each occupied cell, select a complementary methodology from
+    a pre-curated catalogue matched to that cell''s properties. (4) Propagate assessed
+    uncertainties forward through subsequent stages. (5) Use the matrix as a shared
+    dialogue platform at review checkpoints to prevent source amnesia.
 
     '
-  invariant_exploited: 'Orthogonal decomposition of the uncertainty space: the source, type, and nature
-    axes are constructed to be mutually independent, so that every uncertainty instance maps to exactly
-    one cell and no cell is double-counted or left unassigned. Complementary coverage: the catalogue is
-    designed so that the union of applicable methods spans all matrix cells, guaranteeing complete coverage
+  invariant_exploited: 'Orthogonal decomposition of the uncertainty space: the source,
+    type, and nature axes are constructed to be mutually independent, so that every
+    uncertainty instance maps to exactly one cell and no cell is double-counted or
+    left unassigned. Complementary coverage: the catalogue is designed so that the
+    union of applicable methods spans all matrix cells, guaranteeing complete coverage
     without requiring any single method to be universally valid.
 
     '
-  cost_paid: 'Requires expert judgement to populate the taxonomy at each stage (qualitative effort). The
-    matrix itself yields mainly qualitative insight and must be supplemented by quantitative methods for
-    each selected cell. The complementary-method approach multiplies the number of assessments needed
-    compared to a single-method approach. No single method covers all cells, so the practitioner must
-    manage a suite of methods with different validity conditions.
+  cost_paid: 'Requires expert judgement to populate the taxonomy at each stage (qualitative
+    effort). The matrix itself yields mainly qualitative insight and must be supplemented
+    by quantitative methods for each selected cell. The complementary-method approach
+    multiplies the number of assessments needed compared to a single-method approach.
+    No single method covers all cells, so the practitioner must manage a suite of
+    methods with different validity conditions.
 
     '
   preconditions:
   - The process under analysis must be decomposable into identifiable sequential stages
-  - Uncertainty sources must be separable along at least two orthogonal classification axes
-  - A sufficiently diverse catalogue of assessment methodologies must exist to cover all taxonomy cells
+  - Uncertainty sources must be separable along at least two orthogonal classification
+    axes
+  - A sufficiently diverse catalogue of assessment methodologies must exist to cover
+    all taxonomy cells
   - Stakeholders must have a shared review/dialogue mechanism at each stage
   failure_modes:
-  - When uncertainty sources are non-separable (strongly coupled), the orthogonal decomposition loses
-    information and cells overlap
-  - When the process is a single-step computation, stage-interleaved assessment provides no benefit over
-    terminal analysis
-  - When the methodology catalogue has gaps (uncovered cells), those cells remain silently unassessed
-    despite the framework's completeness claim
-  - When structural error is large, parameter-level uncertainty estimates become inflated and fail to
-    compensate for structural bias under extrapolation beyond calibration conditions
-  - When expert judgement dominates taxonomy population, the resulting assessment is qualitative and may
-    miss dominant quantitative uncertainty sources
+  - When uncertainty sources are non-separable (strongly coupled), the orthogonal
+    decomposition loses information and cells overlap
+  - When the process is a single-step computation, stage-interleaved assessment provides
+    no benefit over terminal analysis
+  - When the methodology catalogue has gaps (uncovered cells), those cells remain
+    silently unassessed despite the framework's completeness claim
+  - When structural error is large, parameter-level uncertainty estimates become inflated
+    and fail to compensate for structural bias under extrapolation beyond calibration
+    conditions
+  - When expert judgement dominates taxonomy population, the resulting assessment
+    is qualitative and may miss dominant quantitative uncertainty sources
 sources:
 - id: W2158662288
   title: Uncertainty in the environmental modelling process – A framework and guidance
@@ -202,6 +228,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,127 +12,148 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 80d10d44dca19356ec1fdbd17cd975f0a13c3ebd06b23defa43196211df4ee07
-one_sentence_insight: Radial averaging operators with precise epsilon-scaled norm bounds bridge 3D stochastic
-  Navier-Stokes on a thin spherical shell to 2D stochastic Navier-Stokes on the sphere as shell thickness
-  vanishes.
-the_trick: Three coupled operators—radial average M_eps, radial lift R_eps, and their composition M-hat—decompose
-  any 3D shell field into a radially constant part and a zero-radial-average remainder, each controlled
-  by epsilon-explicit norm and derivative bounds. The identity M_eps composed with R_eps equals the identity
-  on the sphere guarantees the remainder carries no mean, so the averaged field satisfies closed a priori
-  energy estimates uniform in epsilon, enabling tightness and passage to the singular limit in the stochastic
-  setting.
-counterfactual: Without the epsilon-scaled operator bounds, the nonlinear term in 3D cannot be controlled
-  uniformly as the shell volume shrinks, and the a priori estimates blow up, making it impossible to extract
-  a convergent subsequence of martingale solutions. One would lack any handle on the stochastic forcing
-  term after dimension reduction.
+one_sentence_insight: Radial averaging operators with precise epsilon-scaled norm
+  bounds bridge 3D stochastic Navier-Stokes on a thin spherical shell to 2D stochastic
+  Navier-Stokes on the sphere as shell thickness vanishes.
+the_trick: Three coupled operators—radial average M_eps, radial lift R_eps, and their
+  composition M-hat—decompose any 3D shell field into a radially constant part and
+  a zero-radial-average remainder, each controlled by epsilon-explicit norm and derivative
+  bounds. The identity M_eps composed with R_eps equals the identity on the sphere
+  guarantees the remainder carries no mean, so the averaged field satisfies closed
+  a priori energy estimates uniform in epsilon, enabling tightness and passage to
+  the singular limit in the stochastic setting.
+counterfactual: Without the epsilon-scaled operator bounds, the nonlinear term in
+  3D cannot be controlled uniformly as the shell volume shrinks, and the a priori
+  estimates blow up, making it impossible to extract a convergent subsequence of martingale
+  solutions. One would lack any handle on the stochastic forcing term after dimension
+  reduction.
 enabling_conditions:
-- Thin-shell geometry with thickness epsilon in (0, 1/2) so the shell volume scales linearly with epsilon
-- Free boundary conditions (u dot n = 0 and curl u cross n = 0) preserving the curl-based energy structure
-  on the shell
-- Incompressibility constraint (divergence-free velocity fields) maintained throughout the dimension reduction
-- Existence of martingale solutions for 3D SNSE on thin shells established in a companion paper
-- Precise cancellation in the radial second derivative of the lift operator R_eps yielding a sharp Laplacian
-  bound
+- Thin-shell geometry with thickness epsilon in (0, 1/2) so the shell volume scales
+  linearly with epsilon
+- Free boundary conditions (u dot n = 0 and curl u cross n = 0) preserving the curl-based
+  energy structure on the shell
+- Incompressibility constraint (divergence-free velocity fields) maintained throughout
+  the dimension reduction
+- Existence of martingale solutions for 3D SNSE on thin shells established in a companion
+  paper
+- Precise cancellation in the radial second derivative of the lift operator R_eps
+  yielding a sharp Laplacian bound
 problem_structure:
-  objects: Incompressible velocity fields on a thin spherical shell Q_eps in R^3 and on the 2-sphere S^2,
-    stochastic forcing terms, averaging and lift operators between function spaces on these domains, and
-    martingale solutions of stochastic Navier-Stokes equations.
-  unknown: A martingale solution of the 2D stochastic Navier-Stokes equations on S^2 obtained as the limit
-    of radially averaged 3D martingale solutions on Q_eps as epsilon approaches zero.
-  constraints: Free boundary conditions on the shell (normal velocity vanishes, tangential curl vanishes),
-    divergence-free constraint, shell thickness epsilon in (0, 1/2), stochastic forcing modeled as a cylindrical
-    Wiener process, and all operator norm bounds must be uniform in epsilon.
-  objective: Prove weak convergence (tightness plus identification of the limit) of the law of radially
-    averaged 3D solutions to the law of a martingale solution of the 2D spherical SNSE.
-  regime: Singular thin-domain limit epsilon to 0 with fixed viscosity and fixed stochastic forcing amplitude,
-    reducing a 3D problem to a 2D problem on a curved surface.
-  invariants: The composition identity M_eps composed with R_eps equals the identity on L^2(S^2), the
-    zero-radial-average property of the normal component N-hat, and the exact operator norm of R_eps equaling
-    sqrt(epsilon).
+  objects: Incompressible velocity fields on a thin spherical shell Q_eps in R^3 and
+    on the 2-sphere S^2, stochastic forcing terms, averaging and lift operators between
+    function spaces on these domains, and martingale solutions of stochastic Navier-Stokes
+    equations.
+  unknown: A martingale solution of the 2D stochastic Navier-Stokes equations on S^2
+    obtained as the limit of radially averaged 3D martingale solutions on Q_eps as
+    epsilon approaches zero.
+  constraints: Free boundary conditions on the shell (normal velocity vanishes, tangential
+    curl vanishes), divergence-free constraint, shell thickness epsilon in (0, 1/2),
+    stochastic forcing modeled as a cylindrical Wiener process, and all operator norm
+    bounds must be uniform in epsilon.
+  objective: Prove weak convergence (tightness plus identification of the limit) of
+    the law of radially averaged 3D solutions to the law of a martingale solution
+    of the 2D spherical SNSE.
+  regime: Singular thin-domain limit epsilon to 0 with fixed viscosity and fixed stochastic
+    forcing amplitude, reducing a 3D problem to a 2D problem on a curved surface.
+  invariants: The composition identity M_eps composed with R_eps equals the identity
+    on L^2(S^2), the zero-radial-average property of the normal component N-hat, and
+    the exact operator norm of R_eps equaling sqrt(epsilon).
 failed_attempts:
-- approach: Deterministic thin-domain convergence via Raugel-Sell and Temam-Ziane framework
+- approach: Deterministic thin-domain convergence via Raugel-Sell and Temam-Ziane
+    framework
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior work established global existence and convergence for deterministic Navier-Stokes
-    on thin domains under periodic or Dirichlet boundary conditions, but the stochastic setting introduces
-    fundamentally new difficulties including tightness arguments for martingale solutions and the need
-    for uniform-in-epsilon a priori estimates that account for random forcing, which the deterministic
-    framework does not provide.
+  why_it_failed: Prior work established global existence and convergence for deterministic
+    Navier-Stokes on thin domains under periodic or Dirichlet boundary conditions,
+    but the stochastic setting introduces fundamentally new difficulties including
+    tightness arguments for martingale solutions and the need for uniform-in-epsilon
+    a priori estimates that account for random forcing, which the deterministic framework
+    does not provide.
   span: s:003
 - approach: Direct energy estimates on the 3D shell without averaging operators
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The nonlinear term (u dot nabla)u in 3D scales unfavorably as the shell thickness epsilon
-    shrinks because the shell volume scales with epsilon while the sphere does not, and without epsilon-scaled
-    operator bounds one cannot close the a priori estimates needed to pass to the singular limit in the
-    stochastic setting.
+  why_it_failed: The nonlinear term (u dot nabla)u in 3D scales unfavorably as the
+    shell thickness epsilon shrinks because the shell volume scales with epsilon while
+    the sphere does not, and without epsilon-scaled operator bounds one cannot close
+    the a priori estimates needed to pass to the singular limit in the stochastic
+    setting.
   span: s:028
 operator_interface:
   requires:
-  - A thin-domain geometry parameterized by a small thickness parameter ε ∈ (0, 1/2) with a well-defined
-    base manifold and fiber direction
-  - Function spaces on the thin domain equipped with boundary conditions compatible with curl-based or
-    divergence-free energy structure
-  - A stochastic or deterministic evolution equation whose solution lives in an L²-based energy space
-    on the thin domain
+  - A thin-domain geometry parameterized by a small thickness parameter ε ∈ (0, 1/2)
+    with a well-defined base manifold and fiber direction
+  - Function spaces on the thin domain equipped with boundary conditions compatible
+    with curl-based or divergence-free energy structure
+  - A stochastic or deterministic evolution equation whose solution lives in an L²-based
+    energy space on the thin domain
   produces:
   - ε-uniform a priori energy estimates for the radially averaged field
   - Tightness of the family of (martingale) solutions indexed by ε
-  - Convergence of the averaged solution to a solution of the reduced-dimensional equation on the base
-    manifold as ε → 0
+  - Convergence of the averaged solution to a solution of the reduced-dimensional
+    equation on the base manifold as ε → 0
   conflicts_with:
   - Compressible flow regimes where the incompressibility constraint is dropped
-  - Boundary conditions incompatible with the curl-based energy structure (e.g., Dirichlet without modification)
+  - Boundary conditions incompatible with the curl-based energy structure (e.g., Dirichlet
+    without modification)
   - Shell thickness ε not in (0, 1/2), where the norm bounds lose their ε-scaling
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'A pair of averaging and lifting operators between a thin fiber-bundle domain and its
-    base manifold, together with their composition, projects functions from the higher-dimensional thin
-    domain onto the lower-dimensional base while providing ε-uniform norm and derivative bounds that enable
-    passage to the singular limit ε → 0.
+  abstract_form: 'A pair of averaging and lifting operators between a thin fiber-bundle
+    domain and its base manifold, together with their composition, projects functions
+    from the higher-dimensional thin domain onto the lower-dimensional base while
+    providing ε-uniform norm and derivative bounds that enable passage to the singular
+    limit ε → 0.
 
     '
-  before_state: 'A function (or solution field) defined on a thin domain Q_ε of thickness ε over a base
-    manifold M, evolving under a nonlinear PDE in dimension d+1, with no uniform-in-ε control on the nonlinear
-    term.
+  before_state: 'A function (or solution field) defined on a thin domain Q_ε of thickness
+    ε over a base manifold M, evolving under a nonlinear PDE in dimension d+1, with
+    no uniform-in-ε control on the nonlinear term.
 
     '
-  obstacle: 'The nonlinear term in the (d+1)-dimensional equation cannot be controlled uniformly in ε
-    because the domain volume scales with ε while the base manifold does not, preventing direct passage
-    to the limit ε → 0.
+  obstacle: 'The nonlinear term in the (d+1)-dimensional equation cannot be controlled
+    uniformly in ε because the domain volume scales with ε while the base manifold
+    does not, preventing direct passage to the limit ε → 0.
 
     '
-  transformation: 'Construct M_ε (radial average from Q_ε to M with weight r), R_ε (radial lift from M
-    to Q_ε by dividing by |y|), and their composition M̂_ε = R_ε ∘ M_ε (projection onto the radially constant
-    profile). The normal component N̂_ε = Id − M̂_ε has zero radial average by the identity M_ε ∘ R_ε
-    = Id_M.
+  transformation: 'Construct M_ε (radial average from Q_ε to M with weight r), R_ε
+    (radial lift from M to Q_ε by dividing by |y|), and their composition M̂_ε = R_ε
+    ∘ M_ε (projection onto the radially constant profile). The normal component N̂_ε
+    = Id − M̂_ε has zero radial average by the identity M_ε ∘ R_ε = Id_M.
 
     '
-  invariant_exploited: 'The algebraic identity M_ε ∘ R_ε = Id_M (the lift followed by the average recovers
-    the original function exactly), which forces the normal component to have zero radial average and
-    enables precise ε-scaled norm bounds: ‖M_ε ψ‖²_{L²(M)} ≤ ε⁻¹‖ψ‖²_{L²(Q_ε)}, ‖R_ε‖² = ε, and derivative
-    bounds ‖∇R_ε ψ‖^p ≤ Cε‖ψ‖^p_{W^{1,p}}.
+  invariant_exploited: 'The algebraic identity M_ε ∘ R_ε = Id_M (the lift followed
+    by the average recovers the original function exactly), which forces the normal
+    component to have zero radial average and enables precise ε-scaled norm bounds:
+    ‖M_ε ψ‖²_{L²(M)} ≤ ε⁻¹‖ψ‖²_{L²(Q_ε)}, ‖R_ε‖² = ε, and derivative bounds ‖∇R_ε
+    ψ‖^p ≤ Cε‖ψ‖^p_{W^{1,p}}.
 
     '
-  cost_paid: 'The averaging discards all radial variation of the field (the normal component N̂_ε ψ is
-    treated as a fluctuation controlled only in an averaged sense); the resulting convergence is weak
-    (martingale solutions, not pathwise), requiring uniqueness of the limiting equation for strong convergence;
-    the framework is restricted to incompressible flows with specific boundary conditions.
+  cost_paid: 'The averaging discards all radial variation of the field (the normal
+    component N̂_ε ψ is treated as a fluctuation controlled only in an averaged sense);
+    the resulting convergence is weak (martingale solutions, not pathwise), requiring
+    uniqueness of the limiting equation for strong convergence; the framework is restricted
+    to incompressible flows with specific boundary conditions.
 
     '
   preconditions:
-  - The domain must be a thin shell/fiber bundle with a well-defined radial coordinate and base manifold
-  - Boundary conditions must be compatible with the curl-based or divergence-free energy structure on
-    the thin domain
-  - The shell thickness ε must satisfy ε ∈ (0, 1/2) for the norm bounds to hold with correct ε-scaling
-  - The evolution equation must admit a priori energy estimates in the relevant Sobolev spaces
+  - The domain must be a thin shell/fiber bundle with a well-defined radial coordinate
+    and base manifold
+  - Boundary conditions must be compatible with the curl-based or divergence-free
+    energy structure on the thin domain
+  - The shell thickness ε must satisfy ε ∈ (0, 1/2) for the norm bounds to hold with
+    correct ε-scaling
+  - The evolution equation must admit a priori energy estimates in the relevant Sobolev
+    spaces
   failure_modes:
-  - Compressible flows where density variation breaks the incompressibility-based energy structure
-  - Boundary conditions (e.g., Dirichlet) that are incompatible with the free-boundary curl-based energy
-    estimates used in the operator bounds
-  - Shell thickness ε ≥ 1/2 where the geometric bounds on the Laplacian of the lift operator fail
-  - Nonlinearities whose growth rate exceeds what the ε-scaled norm bounds can absorb in the a priori
-    estimates
+  - Compressible flows where density variation breaks the incompressibility-based
+    energy structure
+  - Boundary conditions (e.g., Dirichlet) that are incompatible with the free-boundary
+    curl-based energy estimates used in the operator bounds
+  - Shell thickness ε ≥ 1/2 where the geometric bounds on the Laplacian of the lift
+    operator fail
+  - Nonlinearities whose growth rate exceeds what the ε-scaled norm bounds can absorb
+    in the a priori estimates
 sources:
 - id: ARXIV-2002.08873
   title: Stochastic Navier-Stokes equations on a thin spherical domain
@@ -179,6 +200,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

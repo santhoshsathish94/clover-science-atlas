@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2207.05944
 kind: solved_problem
-title: Wafer-scale epitaxial growth of the thickness-controllable van der Waals ferromagnet CrTe2 for
-  reliable magnetic memory applications
+title: Wafer-scale epitaxial growth of the thickness-controllable van der Waals ferromagnet
+  CrTe2 for reliable magnetic memory applications
 year: 2022
 streams:
 - materials
@@ -13,135 +13,155 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f094cd637a5bdc22c79ed92d56994ca4686643396852bc886ca3143242d00451
-one_sentence_insight: Dangling-bond-free sapphire enables wafer-scale layer-by-layer MBE growth of CrTe₂
-  whose thickness tunes anomalous Hall polarity and cuts switching power by 54%.
-the_trick: The Al₂O₃(0001) surface has no dangling bonds, giving a perfectly uniform surface energy that
-  promotes van der Waals epitaxial growth from the very first monolayer rather than edge-induced island
-  nucleation. Combined with MBE's low-energy, non-equilibrium deposition, this guarantees atomically controlled
-  layer-by-layer thickness across the entire 2-inch wafer. The Coulomb interaction at the CrTe₂/Al₂O₃
-  interface then acts as a tunable knob on Berry curvature, flipping anomalous Hall polarity at 5 ML and
-  enabling thickness-dependent spin-orbit-torque optimization.
-counterfactual: Without the uniform dangling-bond-free substrate, CVD growth follows Wulff construction
-  and produces self-limited triangular or hexagonal islands with edge-induced nucleation, making continuous
-  wafer-scale films and precise thickness control impossible. Layer-dependent electronic and magnetic
-  properties would remain inaccessible for device engineering.
+one_sentence_insight: Dangling-bond-free sapphire enables wafer-scale layer-by-layer
+  MBE growth of CrTe₂ whose thickness tunes anomalous Hall polarity and cuts switching
+  power by 54%.
+the_trick: The Al₂O₃(0001) surface has no dangling bonds, giving a perfectly uniform
+  surface energy that promotes van der Waals epitaxial growth from the very first
+  monolayer rather than edge-induced island nucleation. Combined with MBE's low-energy,
+  non-equilibrium deposition, this guarantees atomically controlled layer-by-layer
+  thickness across the entire 2-inch wafer. The Coulomb interaction at the CrTe₂/Al₂O₃
+  interface then acts as a tunable knob on Berry curvature, flipping anomalous Hall
+  polarity at 5 ML and enabling thickness-dependent spin-orbit-torque optimization.
+counterfactual: Without the uniform dangling-bond-free substrate, CVD growth follows
+  Wulff construction and produces self-limited triangular or hexagonal islands with
+  edge-induced nucleation, making continuous wafer-scale films and precise thickness
+  control impossible. Layer-dependent electronic and magnetic properties would remain
+  inaccessible for device engineering.
 enabling_conditions:
-- Dangling-bond-free Al₂O₃(0001) sapphire providing uniform surface energy for vdW epitaxy from the first
-  layer
-- MBE non-equilibrium growth dynamics enabling atomically controlled layer-by-layer deposition at low
-  temperature (100 °C)
+- Dangling-bond-free Al₂O₃(0001) sapphire providing uniform surface energy for vdW
+  epitaxy from the first layer
+- MBE non-equilibrium growth dynamics enabling atomically controlled layer-by-layer
+  deposition at low temperature (100 °C)
 - Weak CrTe₂–Al₂O₃ bonding energy preserving vdW gap and single-crystalline registry
-- In-situ capability to grow Bi₂Te₃/CrTe₂ heterostructures with atomically sharp interfaces in the same
-  MBE chamber
+- In-situ capability to grow Bi₂Te₃/CrTe₂ heterostructures with atomically sharp interfaces
+  in the same MBE chamber
 problem_structure:
-  objects: Two-dimensional van der Waals ferromagnetic thin films (1T-CrTe₂) grown epitaxially on crystalline
-    sapphire substrates, characterized by monolayer count, in-plane and out-of-plane lattice constants,
-    crystalline quality (rocking curve FWHM), and magnetic hysteresis properties.
-  unknown: The mapping from film thickness (in monolayers) to anomalous Hall polarity, coercive field,
-    and spin-orbit-torque critical switching current, plus the growth conditions that yield wafer-scale
-    single-crystalline layer-by-layer morphology.
-  constraints: Growth must be wafer-scale (≥2 inch), layer-by-layer (no self-limited islands), single-crystalline
-    (narrow rocking curve), and compatible with in-situ heterostructure integration. Substrate surface
-    energy must be uniform (no dangling bonds) to avoid edge-induced nucleation. Growth temperature constrained
-    to ~100 °C for vdW epitaxy.
-  objective: Minimize spin-orbit-torque switching power by optimizing CrTe₂ thickness while maintaining
-    reliable ferromagnetic switching with low device-to-device variation and high endurance.
-  regime: Ultrathin 2D ferromagnetic film regime (5–21 monolayers) on 2-inch wafers, measured at cryogenic
-    to intermediate temperatures (1.5–300 K for magnetism, 120 K for SOT switching).
-  invariants: Out-of-plane lattice parameter c = 6.10 Å and in-plane lattice constant a = 3.84 Å are fixed
-    by the 1T-CrTe₂ crystal structure. Rocking curve FWHM of 0.037° ± 0.001° is invariant across the wafer,
-    confirming uniform crystalline quality. The 1T phase and perpendicular magnetic anisotropy are preserved
-    regardless of thickness.
+  objects: Two-dimensional van der Waals ferromagnetic thin films (1T-CrTe₂) grown
+    epitaxially on crystalline sapphire substrates, characterized by monolayer count,
+    in-plane and out-of-plane lattice constants, crystalline quality (rocking curve
+    FWHM), and magnetic hysteresis properties.
+  unknown: The mapping from film thickness (in monolayers) to anomalous Hall polarity,
+    coercive field, and spin-orbit-torque critical switching current, plus the growth
+    conditions that yield wafer-scale single-crystalline layer-by-layer morphology.
+  constraints: Growth must be wafer-scale (≥2 inch), layer-by-layer (no self-limited
+    islands), single-crystalline (narrow rocking curve), and compatible with in-situ
+    heterostructure integration. Substrate surface energy must be uniform (no dangling
+    bonds) to avoid edge-induced nucleation. Growth temperature constrained to ~100
+    °C for vdW epitaxy.
+  objective: Minimize spin-orbit-torque switching power by optimizing CrTe₂ thickness
+    while maintaining reliable ferromagnetic switching with low device-to-device variation
+    and high endurance.
+  regime: Ultrathin 2D ferromagnetic film regime (5–21 monolayers) on 2-inch wafers,
+    measured at cryogenic to intermediate temperatures (1.5–300 K for magnetism, 120
+    K for SOT switching).
+  invariants: Out-of-plane lattice parameter c = 6.10 Å and in-plane lattice constant
+    a = 3.84 Å are fixed by the 1T-CrTe₂ crystal structure. Rocking curve FWHM of
+    0.037° ± 0.001° is invariant across the wafer, confirming uniform crystalline
+    quality. The 1T phase and perpendicular magnetic anisotropy are preserved regardless
+    of thickness.
 failed_attempts:
 - approach: Mechanical and electrochemical exfoliation (top-down)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Top-down exfoliation yields only a few flakes of uncontrolled size and thickness, making
-    wafer-level manufacturing impossible and preventing any systematic study of thickness-dependent properties.
+  why_it_failed: Top-down exfoliation yields only a few flakes of uncontrolled size
+    and thickness, making wafer-level manufacturing impossible and preventing any
+    systematic study of thickness-dependent properties.
   span: s:006
 - approach: Chemical vapor deposition under equilibrium growth conditions
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: CVD growth follows Wulff construction under equilibrium conditions, producing self-limited
-    triangular or hexagonal islands via edge-induced nucleation rather than continuous films, and the
-    inherently high growth rate makes precise layer-by-layer thickness control extremely difficult.
+  why_it_failed: CVD growth follows Wulff construction under equilibrium conditions,
+    producing self-limited triangular or hexagonal islands via edge-induced nucleation
+    rather than continuous films, and the inherently high growth rate makes precise
+    layer-by-layer thickness control extremely difficult.
   span: s:007
 operator_interface:
   requires:
-  - A substrate surface with uniform surface energy distribution (no dangling bonds or equivalent chemical
-    heterogeneity)
-  - A deposition technique operating far from thermodynamic equilibrium (low rate, non-equilibrium flux)
-  - A material system whose bulk bonding is intrinsically layered (vdW or equivalent) so that weak substrate-film
-    bonding preserves in-plane crystallinity
+  - A substrate surface with uniform surface energy distribution (no dangling bonds
+    or equivalent chemical heterogeneity)
+  - A deposition technique operating far from thermodynamic equilibrium (low rate,
+    non-equilibrium flux)
+  - A material system whose bulk bonding is intrinsically layered (vdW or equivalent)
+    so that weak substrate-film bonding preserves in-plane crystallinity
   produces:
   - Wafer-scale single-crystalline thin films with monolayer-precise thickness control
   - Atomically smooth morphology confirmed by layer-counting interference fringes
-  - Thickness as a continuous tuning knob for electronic/magnetic response (e.g., Berry curvature sign,
-    coercive field)
+  - Thickness as a continuous tuning knob for electronic/magnetic response (e.g.,
+    Berry curvature sign, coercive field)
   conflicts_with:
-  - Substrates with dangling bonds or heterogeneous surface energy cause edge-induced nucleation and island
-    growth, destroying thickness control
-  - Equilibrium (high-rate) growth conditions override layer-by-layer kinetics and produce self-limited
-    morphologies regardless of substrate uniformity
-  - Substrate-film bonding that is too strong breaks the vdW epitaxial condition and introduces strain-driven
-    defects or interdiffusion
+  - Substrates with dangling bonds or heterogeneous surface energy cause edge-induced
+    nucleation and island growth, destroying thickness control
+  - Equilibrium (high-rate) growth conditions override layer-by-layer kinetics and
+    produce self-limited morphologies regardless of substrate uniformity
+  - Substrate-film bonding that is too strong breaks the vdW epitaxial condition and
+    introduces strain-driven defects or interdiffusion
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Confining a bulk quasi-2D material into atomically precise monolayer-resolved thin films
-    on a chemically inert, uniformly-terminated template surface, where the number of confined layers
-    becomes a continuous control parameter for the emergent electronic ground state.
+  abstract_form: 'Confining a bulk quasi-2D material into atomically precise monolayer-resolved
+    thin films on a chemically inert, uniformly-terminated template surface, where
+    the number of confined layers becomes a continuous control parameter for the emergent
+    electronic ground state.
 
     '
-  before_state: 'A bulk quasi-layered material accessible only as randomly-sized exfoliated flakes (uncontrolled
-    thickness, no scalability) or as equilibrium-grown islands with edge-induced nucleation (self-limited
-    morphology, no thickness precision across a wafer).
+  before_state: 'A bulk quasi-layered material accessible only as randomly-sized exfoliated
+    flakes (uncontrolled thickness, no scalability) or as equilibrium-grown islands
+    with edge-induced nucleation (self-limited morphology, no thickness precision
+    across a wafer).
 
     '
-  obstacle: 'Equilibrium growth thermodynamics enforce Wulff-shaped self-limited islands via edge-induced
-    nucleation, and high deposition rates prevent monolayer-resolved control; top-down methods cannot
-    scale beyond isolated small flakes. The result is an inability to produce wafer-scale films of defined
-    layer count, which is the prerequisite for exploiting layer-dependent physical properties.
+  obstacle: 'Equilibrium growth thermodynamics enforce Wulff-shaped self-limited islands
+    via edge-induced nucleation, and high deposition rates prevent monolayer-resolved
+    control; top-down methods cannot scale beyond isolated small flakes. The result
+    is an inability to produce wafer-scale films of defined layer count, which is
+    the prerequisite for exploiting layer-dependent physical properties.
 
     '
-  transformation: 'Replace equilibrium chemical growth with non-equilibrium physical vapor deposition
-    (low-energy atomic/molecular beams) onto a substrate whose surface presents a uniform energy landscape
-    (no dangling bonds, weak film-substrate bonding). This enforces van der Waals epitaxy from the first
-    monolayer, yielding layer-by-layer growth where each deposited monolayer is crystallographically registered
-    and the total film thickness is set deterministically by deposition time/flux.
+  transformation: 'Replace equilibrium chemical growth with non-equilibrium physical
+    vapor deposition (low-energy atomic/molecular beams) onto a substrate whose surface
+    presents a uniform energy landscape (no dangling bonds, weak film-substrate bonding).
+    This enforces van der Waals epitaxy from the first monolayer, yielding layer-by-layer
+    growth where each deposited monolayer is crystallographically registered and the
+    total film thickness is set deterministically by deposition time/flux.
 
     '
-  invariant_exploited: 'The uniform surface energy of a dangling-bond-free substrate surface is invariant
-    across the wafer, guaranteeing that nucleation is thermodynamically equivalent at every surface site
-    and that growth proceeds layer-by-layer rather than island-by-island; additionally, the weak interfacial
-    bonding energy preserves the intrinsic in-plane lattice of the confined material (no strain transfer).
+  invariant_exploited: 'The uniform surface energy of a dangling-bond-free substrate
+    surface is invariant across the wafer, guaranteeing that nucleation is thermodynamically
+    equivalent at every surface site and that growth proceeds layer-by-layer rather
+    than island-by-island; additionally, the weak interfacial bonding energy preserves
+    the intrinsic in-plane lattice of the confined material (no strain transfer).
 
     '
-  cost_paid: 'Low growth temperature (~100 °C) and slow MBE flux rates limit throughput compared to CVD;
-    the method requires ultra-high vacuum and specialized equipment (Knudsen cells, RHEED monitoring);
-    the uniform-surface-energy condition is substrate-specific and does not transfer generically to arbitrary
-    substrates without re-establishing the dangling-bond-free condition.
+  cost_paid: 'Low growth temperature (~100 °C) and slow MBE flux rates limit throughput
+    compared to CVD; the method requires ultra-high vacuum and specialized equipment
+    (Knudsen cells, RHEED monitoring); the uniform-surface-energy condition is substrate-specific
+    and does not transfer generically to arbitrary substrates without re-establishing
+    the dangling-bond-free condition.
 
     '
   preconditions:
-  - Substrate surface must be dangling-bond-free with spatially uniform surface energy (e.g., terminated
-    ionic oxide)
-  - Film material must have intrinsically layered (vdW) bulk bonding so that weak substrate coupling preserves
-    in-plane crystallinity
-  - Deposition must operate in a non-equilibrium regime (low flux, controlled temperature) to sustain
-    layer-by-layer kinetics
+  - Substrate surface must be dangling-bond-free with spatially uniform surface energy
+    (e.g., terminated ionic oxide)
+  - Film material must have intrinsically layered (vdW) bulk bonding so that weak
+    substrate coupling preserves in-plane crystallinity
+  - Deposition must operate in a non-equilibrium regime (low flux, controlled temperature)
+    to sustain layer-by-layer kinetics
   failure_modes:
-  - If the substrate surface has dangling bonds or chemical heterogeneity, nucleation becomes site-selective
-    and edge-induced island growth re-emerges, destroying thickness uniformity
-  - If deposition rate is too high (equilibrium-like), layer-by-layer growth is overridden and 3D islanding
-    occurs regardless of substrate quality
-  - If substrate-film bonding is too strong, strain transfer breaks the vdW epitaxial condition, introducing
-    defects and interdiffusion that degrade the confined electronic structure
-  - The thickness-dependent property tuning (e.g., Berry curvature sign reversal) is interface-specific
-    and may not transfer to different substrate terminations without re-characterization
+  - If the substrate surface has dangling bonds or chemical heterogeneity, nucleation
+    becomes site-selective and edge-induced island growth re-emerges, destroying thickness
+    uniformity
+  - If deposition rate is too high (equilibrium-like), layer-by-layer growth is overridden
+    and 3D islanding occurs regardless of substrate quality
+  - If substrate-film bonding is too strong, strain transfer breaks the vdW epitaxial
+    condition, introducing defects and interdiffusion that degrade the confined electronic
+    structure
+  - The thickness-dependent property tuning (e.g., Berry curvature sign reversal)
+    is interface-specific and may not transfer to different substrate terminations
+    without re-characterization
 sources:
 - id: ARXIV-2207.05944
-  title: Wafer-scale epitaxial growth of the thickness-controllable van der Waals ferromagnet CrTe2 for
-    reliable magnetic memory applications
+  title: Wafer-scale epitaxial growth of the thickness-controllable van der Waals
+    ferromagnet CrTe2 for reliable magnetic memory applications
   url: https://arxiv.org/abs/2207.05944
 solves:
 - P-wafer-scale-epitaxial-growth-of-the-thickness-controllab
@@ -185,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

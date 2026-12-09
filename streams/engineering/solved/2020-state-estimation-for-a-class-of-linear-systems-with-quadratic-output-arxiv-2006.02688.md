@@ -12,125 +12,146 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: cffc7a67ea9138ce86b3ef96fd75d4f09f4cb46b53577fe72f0070e6b48fb75d
-one_sentence_insight: Appending successive Lie derivatives of a quadratic output as auxiliary states converts
-  a nonlinear estimation problem into a state-affine system with a linear output that a Kalman-type observer
-  can handle globally.
-the_trick: Successive differentiation of the quadratic output y = ½xᵀCx generates a chain of Lie derivatives
-  whose coefficient matrices satisfy a recursion C_{i+1} = C_i A + AᵀC_i that terminates at C_m = 0 for
-  nilpotent or skew-symmetric A. Appending these derivatives as extra states yields an extended state-affine
-  system with a linear output, whose observability reduces to explicit persistence-of-excitation conditions
-  on the input and its derivatives up to order m−1.
-counterfactual: Without the immersion augmentation, the quadratic output y = x² cannot distinguish x₀
-  from −x₀ under zero input, making global state estimation impossible with any observer. The sign ambiguity
-  persists because no finite-dimensional linear-output system can be constructed to break it.
+one_sentence_insight: Appending successive Lie derivatives of a quadratic output as
+  auxiliary states converts a nonlinear estimation problem into a state-affine system
+  with a linear output that a Kalman-type observer can handle globally.
+the_trick: Successive differentiation of the quadratic output y = ½xᵀCx generates
+  a chain of Lie derivatives whose coefficient matrices satisfy a recursion C_{i+1}
+  = C_i A + AᵀC_i that terminates at C_m = 0 for nilpotent or skew-symmetric A. Appending
+  these derivatives as extra states yields an extended state-affine system with a
+  linear output, whose observability reduces to explicit persistence-of-excitation
+  conditions on the input and its derivatives up to order m−1.
+counterfactual: Without the immersion augmentation, the quadratic output y = x² cannot
+  distinguish x₀ from −x₀ under zero input, making global state estimation impossible
+  with any observer. The sign ambiguity persists because no finite-dimensional linear-output
+  system can be constructed to break it.
 enabling_conditions:
-- The Lie-derivative recursion C_{i+1} = C_i A + AᵀC_i must terminate at C_m = 0 for some finite m, which
-  holds when A is nilpotent or skew-symmetric with appropriate spectral properties.
-- The input u(t) and its derivatives up to order m−1 must be bounded and persistently exciting, ensuring
-  the extended system is uniformly observable.
-- The input matrix B must actually reach the quadratic nonlinearity, i.e., BᵀC_r ≠ 0 for at least some
-  r, so the input can break the sign ambiguity.
+- The Lie-derivative recursion C_{i+1} = C_i A + AᵀC_i must terminate at C_m = 0 for
+  some finite m, which holds when A is nilpotent or skew-symmetric with appropriate
+  spectral properties.
+- The input u(t) and its derivatives up to order m−1 must be bounded and persistently
+  exciting, ensuring the extended system is uniformly observable.
+- The input matrix B must actually reach the quadratic nonlinearity, i.e., BᵀC_r ≠
+  0 for at least some r, so the input can break the sign ambiguity.
 problem_structure:
-  objects: A linear time-invariant system ẋ = Ax + Bu with state x ∈ ℝⁿ, input u(t) ∈ ℝᵖ, and a scalar
-    quadratic output y = ½xᵀCx where C is a symmetric matrix. The augmented state ξ = (z₁, …, z_m, x)
-    ∈ ℝ^{m+n} lives in an extended space where z_i are iterated Lie derivatives of the output.
-  unknown: The full state vector x(t) ∈ ℝⁿ, to be reconstructed globally from a single scalar quadratic
-    measurement y(t) over time.
-  constraints: The quadratic output creates a fundamental sign ambiguity (x vs. −x) that only sufficiently
-    rich inputs can break. Observability is input-dependent, not a fixed algebraic property. The Lie-derivative
-    chain must terminate (C_m = 0) for the immersion to be finite-dimensional.
-  objective: Establish explicit, checkable persistence-of-excitation conditions on u(t) and its derivatives
-    that guarantee global exponential convergence of a Kalman-type observer for the full state.
-  regime: Finite-dimensional continuous-time deterministic setting with a single scalar quadratic output;
-    the immersion dimension m is determined by the nilpotency index of the recursion on C.
-  invariants: The recursion C_{i+1} = C_i A + AᵀC_i preserves symmetry of C_i. The extended system matrix
-    has a fixed block-shift-plus-input structure 𝒜(u) = [[S_m, U(t)], [0, A]], making the observability
-    Gramian computable via the (2,2)-block transition matrix.
+  objects: A linear time-invariant system ẋ = Ax + Bu with state x ∈ ℝⁿ, input u(t)
+    ∈ ℝᵖ, and a scalar quadratic output y = ½xᵀCx where C is a symmetric matrix. The
+    augmented state ξ = (z₁, …, z_m, x) ∈ ℝ^{m+n} lives in an extended space where
+    z_i are iterated Lie derivatives of the output.
+  unknown: The full state vector x(t) ∈ ℝⁿ, to be reconstructed globally from a single
+    scalar quadratic measurement y(t) over time.
+  constraints: The quadratic output creates a fundamental sign ambiguity (x vs. −x)
+    that only sufficiently rich inputs can break. Observability is input-dependent,
+    not a fixed algebraic property. The Lie-derivative chain must terminate (C_m =
+    0) for the immersion to be finite-dimensional.
+  objective: Establish explicit, checkable persistence-of-excitation conditions on
+    u(t) and its derivatives that guarantee global exponential convergence of a Kalman-type
+    observer for the full state.
+  regime: Finite-dimensional continuous-time deterministic setting with a single scalar
+    quadratic output; the immersion dimension m is determined by the nilpotency index
+    of the recursion on C.
+  invariants: The recursion C_{i+1} = C_i A + AᵀC_i preserves symmetry of C_i. The
+    extended system matrix has a fixed block-shift-plus-input structure 𝒜(u) = [[S_m,
+    U(t)], [0, A]], making the observability Gramian computable via the (2,2)-block
+    transition matrix.
 failed_attempts:
 - approach: Observability rank conditions applied directly to the nonlinear system
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Classical observability rank conditions for nonlinear systems produce conditions that
-    are inherently local and tightly coupled to the input signal, offering no systematic recipe for observer
-    design and no explicit verifiable input conditions for global observability.
+  why_it_failed: Classical observability rank conditions for nonlinear systems produce
+    conditions that are inherently local and tightly coupled to the input signal,
+    offering no systematic recipe for observer design and no explicit verifiable input
+    conditions for global observability.
   span: s:006
 - approach: PDE-based immersion methods to find a linear-output representation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: PDE-based immersion approaches require solving partial differential equations to find
-    the immersion map, which is analytically intractable for general quadratic-output systems and provides
-    no explicit input conditions guaranteeing global observability.
+  why_it_failed: PDE-based immersion approaches require solving partial differential
+    equations to find the immersion map, which is analytically intractable for general
+    quadratic-output systems and provides no explicit input conditions guaranteeing
+    global observability.
   span: s:007
 - approach: Observation-space methods for nonlinear observer synthesis
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior observer designs for nonlinear systems yield only local results tied to rank conditions
-    that depend on the input, and none provide explicit easily verifiable input conditions guaranteeing
-    global observability from a single scalar quadratic measurement.
+  why_it_failed: Prior observer designs for nonlinear systems yield only local results
+    tied to rank conditions that depend on the input, and none provide explicit easily
+    verifiable input conditions guaranteeing global observability from a single scalar
+    quadratic measurement.
   span: s:008
 operator_interface:
   requires:
-  - A linear drift matrix A whose iterated Lie-derivative sequence C_{i+1} = C_i A + A^T C_i terminates
-    at C_m = 0 for finite m (e.g., nilpotent or skew-symmetric A)
+  - A linear drift matrix A whose iterated Lie-derivative sequence C_{i+1} = C_i A
+    + A^T C_i terminates at C_m = 0 for finite m (e.g., nilpotent or skew-symmetric
+    A)
   - A scalar quadratic output y = (1/2) x^T C x with known C
   - An input u(t) whose derivatives up to order m-1 are bounded and persistently exciting
-  - Input coupling B such that B^T C_r != 0 for at least one r (input must reach the nonlinearity)
+  - Input coupling B such that B^T C_r != 0 for at least one r (input must reach the
+    nonlinearity)
   produces:
-  - An extended state-affine system of dimension m+n with a linear output, amenable to standard Kalman-type
-    observer design
+  - An extended state-affine system of dimension m+n with a linear output, amenable
+    to standard Kalman-type observer design
   - Global exponential convergence of the state estimate under PE conditions on u(t)
-  - Explicit, checkable PE conditions on u(t) and its derivatives guaranteeing uniform observability
+  - Explicit, checkable PE conditions on u(t) and its derivatives guaranteeing uniform
+    observability
   conflicts_with:
   - Systems where C_m != 0 for all m (no finite immersion exists)
   - Zero or non-persistently-exciting input (sign ambiguity is never broken)
   - Multiple quadratic outputs without a joint immersion strategy (open problem)
 operator_card:
   operator_class: dimensional_lifting
-  abstract_form: 'Augment a system with a quadratic output into a higher-dimensional state-affine system
-    with a linear output by appending successive Lie derivatives as auxiliary states, reducing nonlinear
-    observability to linear observability under explicit input richness conditions.
+  abstract_form: 'Augment a system with a quadratic output into a higher-dimensional
+    state-affine system with a linear output by appending successive Lie derivatives
+    as auxiliary states, reducing nonlinear observability to linear observability
+    under explicit input richness conditions.
 
     '
-  before_state: 'A linear time-invariant system with a scalar quadratic output whose observability is
-    inherently local and input-dependent, with a fundamental sign ambiguity (x vs. -x) under zero input.
+  before_state: 'A linear time-invariant system with a scalar quadratic output whose
+    observability is inherently local and input-dependent, with a fundamental sign
+    ambiguity (x vs. -x) under zero input.
 
     '
-  obstacle: 'The quadratic output creates a non-invertible measurement map that cannot globally distinguish
-    states; classical observability rank conditions are input-dependent and yield no systematic observer
-    synthesis recipe, and PDE-based immersion methods are intractable.
+  obstacle: 'The quadratic output creates a non-invertible measurement map that cannot
+    globally distinguish states; classical observability rank conditions are input-dependent
+    and yield no systematic observer synthesis recipe, and PDE-based immersion methods
+    are intractable.
 
     '
-  transformation: 'Successively differentiate the quadratic output along the drift vector field to generate
-    a finite chain of Lie derivatives (recursive matrix sequence C_{i+1} = C_i A + A^T C_i terminating
-    at C_m = 0), then append these m derivatives as auxiliary states to form an extended state of dimension
-    m+n with a block-shift-plus-input structure and a linear output.
+  transformation: 'Successively differentiate the quadratic output along the drift
+    vector field to generate a finite chain of Lie derivatives (recursive matrix sequence
+    C_{i+1} = C_i A + A^T C_i terminating at C_m = 0), then append these m derivatives
+    as auxiliary states to form an extended state of dimension m+n with a block-shift-plus-input
+    structure and a linear output.
 
     '
-  invariant_exploited: 'The nilpotency or spectral termination of the recursive Lie-derivative matrix
-    sequence (C_m = 0), which guarantees the immersion is finite-dimensional and the extended system has
-    a tractable block-triangular structure enabling explicit observability Gramian computation.
+  invariant_exploited: 'The nilpotency or spectral termination of the recursive Lie-derivative
+    matrix sequence (C_m = 0), which guarantees the immersion is finite-dimensional
+    and the extended system has a tractable block-triangular structure enabling explicit
+    observability Gramian computation.
 
     '
-  cost_paid: 'State dimension increases from n to m+n; PE conditions on the input become increasingly
-    demanding with higher m (requiring bounded and persistently exciting derivatives up to order m-1);
-    the method is restricted to systems where the Lie-derivative chain terminates in finite steps.
+  cost_paid: 'State dimension increases from n to m+n; PE conditions on the input
+    become increasingly demanding with higher m (requiring bounded and persistently
+    exciting derivatives up to order m-1); the method is restricted to systems where
+    the Lie-derivative chain terminates in finite steps.
 
     '
   preconditions:
-  - The recursive Lie-derivative matrix sequence C_{i+1} = C_i A + A^T C_i must terminate at C_m = 0 for
-    some finite m
-  - The input u(t) and its derivatives up to order m-1 must be bounded and persistently exciting
-  - The input coupling matrix B must satisfy B^T C_r != 0 for at least one r (the input must reach the
-    quadratic nonlinearity)
+  - The recursive Lie-derivative matrix sequence C_{i+1} = C_i A + A^T C_i must terminate
+    at C_m = 0 for some finite m
+  - The input u(t) and its derivatives up to order m-1 must be bounded and persistently
+    exciting
+  - The input coupling matrix B must satisfy B^T C_r != 0 for at least one r (the
+    input must reach the quadratic nonlinearity)
   failure_modes:
-  - If C_m != 0 for all m (e.g., A has eigenvalues causing non-terminating Lie derivatives), no finite-dimensional
-    immersion exists
-  - If the input is identically zero or fails PE conditions, the extended system is never uniformly observable
-    and the sign ambiguity persists
-  - If B^T C_r = 0 for all r, the input cannot excite the quadratic nonlinearity and observability is
-    structurally impossible
-  - Extension to multiple simultaneous quadratic outputs remains unsolved and would require a joint immersion
-    not covered by this operator
+  - If C_m != 0 for all m (e.g., A has eigenvalues causing non-terminating Lie derivatives),
+    no finite-dimensional immersion exists
+  - If the input is identically zero or fails PE conditions, the extended system is
+    never uniformly observable and the sign ambiguity persists
+  - If B^T C_r = 0 for all r, the input cannot excite the quadratic nonlinearity and
+    observability is structurally impossible
+  - Extension to multiple simultaneous quadratic outputs remains unsolved and would
+    require a joint immersion not covered by this operator
 sources:
 - id: ARXIV-2006.02688
   title: State Estimation for a Class of Linear Systems with Quadratic Output
@@ -178,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

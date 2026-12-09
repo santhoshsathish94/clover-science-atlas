@@ -12,131 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: c1056c520ff59c66f9a2b229f6b3d7710f9adc7a2be6823a5012c2e4d8a035b7
-one_sentence_insight: Ultra-long nanopore reads spanning up to 882 kb resolve centromeric satellite arrays
-  and segmental duplications that short reads cannot, doubling assembly NG50 to 6.4 Mbp.
-the_trick: Careful DNA extraction—especially combining a transposase-based rapid library kit with classical
-  purification designed to minimize shearing—produces ultra-long nanopore reads whose length alone bridges
-  repetitive loci. Adding just 5× coverage of these ultra-long reads on top of a standard 30× assembly
-  more than doubles the NG50 from 3 Mbp to 6.4 Mbp and resolves the MHC locus into a single contig, because
+one_sentence_insight: Ultra-long nanopore reads spanning up to 882 kb resolve centromeric
+  satellite arrays and segmental duplications that short reads cannot, doubling assembly
+  NG50 to 6.4 Mbp.
+the_trick: Careful DNA extraction—especially combining a transposase-based rapid library
+  kit with classical purification designed to minimize shearing—produces ultra-long
+  nanopore reads whose length alone bridges repetitive loci. Adding just 5× coverage
+  of these ultra-long reads on top of a standard 30× assembly more than doubles the
+  NG50 from 3 Mbp to 6.4 Mbp and resolves the MHC locus into a single contig, because
   read length relative to repeat size is the binding constraint, not coverage depth.
-counterfactual: Without ultra-long reads, a 50× PacBio assembly with average read length 4.5 kb achieves
-  only an NG50 of 0.9 Mbp and splits the MHC into multiple contigs, leaving centromeric and highly repetitive
-  regions permanently unresolved. Even newer PacBio assemblies with mean read lengths above 10 kb, subsampled
-  to 35× coverage, yield an NG50 of only 5.7 Mbp with the MHC still fragmented.
+counterfactual: Without ultra-long reads, a 50× PacBio assembly with average read
+  length 4.5 kb achieves only an NG50 of 0.9 Mbp and splits the MHC into multiple
+  contigs, leaving centromeric and highly repetitive regions permanently unresolved.
+  Even newer PacBio assemblies with mean read lengths above 10 kb, subsampled to 35×
+  coverage, yield an NG50 of only 5.7 Mbp with the MHC still fragmented.
 enabling_conditions:
-- DNA extraction methods that mitigate shearing to preserve ultra-long fragments (DIN > 7)
+- DNA extraction methods that mitigate shearing to preserve ultra-long fragments (DIN
+  > 7)
 - Transposase-based rapid library kit combined with careful classical purification
 - Canu assembler capable of handling nanopore error profiles at scale
-- Signal-based polishing and Illumina short-read correction to achieve 99.96% assembly accuracy post-assembly
-- Multi-laboratory collaboration enabling 39 flow cells of MinION sequencing for sufficient total coverage
+- Signal-based polishing and Illumina short-read correction to achieve 99.96% assembly
+  accuracy post-assembly
+- Multi-laboratory collaboration enabling 39 flow cells of MinION sequencing for sufficient
+  total coverage
 problem_structure:
-  objects: A linear genome of approximately 3.1 Gb composed of unique sequences, interspersed repeats,
-    segmental duplications up to 1.7 Mbp, and centromeric tandem satellite arrays of 3–10 Mb. Reads are
-    single-molecule nanopore sequences of variable length (up to 882 kb aligned) with elevated error rates
-    relative to short-read platforms.
-  unknown: The contiguous nucleotide sequence of the full haploid human genome, including regions embedded
-    in long tandem repeats and near-identical segmental duplications where unique anchoring sequence is
-    absent within read length.
-  constraints: Repetitive elements (satellite arrays 3–10 Mb, segmental duplications up to 1.7 Mbp) constitute
-    at least 50% of the genome. Reads must span the full extent of each repeat to anchor unique flanking
-    sequence on both sides. Nanopore reads carry higher per-base error rates than Illumina reads, requiring
-    post-assembly polishing. Assembly must handle GC% bias and diverse repeat families.
-  objective: Maximize contig NG50 (contiguity) while maintaining assembly identity accuracy, such that
-    repetitive loci like centromeric satellite arrays and the MHC are resolved into single contiguous
-    sequences rather than fragmented across multiple contigs.
-  regime: Whole-genome de novo assembly at 30× standard coverage plus 5× ultra-long coverage (~35× total),
-    operating in a regime where read N50 (~10.6 kb standard, up to 882 kb ultra-long) is comparable to
-    or exceeds the largest repetitive structures in the genome.
-  invariants: The haploid genome size (~3.1 Gb) and the physical positions of unique anchor sequences
-    flanking repeats are fixed properties of the underlying DNA. The total number of distinct repeat families
-    and their tandem copy numbers are conserved structural features that any assembly must reproduce.
+  objects: A linear genome of approximately 3.1 Gb composed of unique sequences, interspersed
+    repeats, segmental duplications up to 1.7 Mbp, and centromeric tandem satellite
+    arrays of 3–10 Mb. Reads are single-molecule nanopore sequences of variable length
+    (up to 882 kb aligned) with elevated error rates relative to short-read platforms.
+  unknown: The contiguous nucleotide sequence of the full haploid human genome, including
+    regions embedded in long tandem repeats and near-identical segmental duplications
+    where unique anchoring sequence is absent within read length.
+  constraints: Repetitive elements (satellite arrays 3–10 Mb, segmental duplications
+    up to 1.7 Mbp) constitute at least 50% of the genome. Reads must span the full
+    extent of each repeat to anchor unique flanking sequence on both sides. Nanopore
+    reads carry higher per-base error rates than Illumina reads, requiring post-assembly
+    polishing. Assembly must handle GC% bias and diverse repeat families.
+  objective: Maximize contig NG50 (contiguity) while maintaining assembly identity
+    accuracy, such that repetitive loci like centromeric satellite arrays and the
+    MHC are resolved into single contiguous sequences rather than fragmented across
+    multiple contigs.
+  regime: Whole-genome de novo assembly at 30× standard coverage plus 5× ultra-long
+    coverage (~35× total), operating in a regime where read N50 (~10.6 kb standard,
+    up to 882 kb ultra-long) is comparable to or exceeds the largest repetitive structures
+    in the genome.
+  invariants: The haploid genome size (~3.1 Gb) and the physical positions of unique
+    anchor sequences flanking repeats are fixed properties of the underlying DNA.
+    The total number of distinct repeat families and their tandem copy numbers are
+    conserved structural features that any assembly must reproduce.
 failed_attempts:
 - approach: Short-read Illumina sequencing for de novo genome assembly
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Illumina reads are too short to span repetitive elements such as centromeric satellite
-    arrays or segmental duplications, so they cannot reconstruct contiguous assemblies across these regions,
-    restricting the ability to detect complex structural variation and fully characterize the genome.
+  why_it_failed: Illumina reads are too short to span repetitive elements such as
+    centromeric satellite arrays or segmental duplications, so they cannot reconstruct
+    contiguous assemblies across these regions, restricting the ability to detect
+    complex structural variation and fully characterize the genome.
   span: s:001
 - approach: 50× PacBio assembly of GM12878 with average read length 4.5 kb
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The average read length of 4.5 kb fell far below the size of centromeric tandem repeats
-    (3–10 Mb) and segmental duplications (up to 1.7 Mbp), yielding an NG50 of only 0.9 Mbp and leaving
-    repetitive regions permanently unresolved.
+  why_it_failed: The average read length of 4.5 kb fell far below the size of centromeric
+    tandem repeats (3–10 Mb) and segmental duplications (up to 1.7 Mbp), yielding
+    an NG50 of only 0.9 Mbp and leaving repetitive regions permanently unresolved.
   span: s:005
-- approach: Newer PacBio assemblies with mean read lengths greater than 10 kb, subsampled to 35× coverage
+- approach: Newer PacBio assemblies with mean read lengths greater than 10 kb, subsampled
+    to 35× coverage
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Despite higher average read lengths and a simplified haploid genome, the assembly achieved
-    only an NG50 of 5.7 Mbp with the MHC split into more than two contigs, making it less contiguous than
-    the nanopore ultra-long-read assembly because read length still fell short of the largest repeat structures.
+  why_it_failed: Despite higher average read lengths and a simplified haploid genome,
+    the assembly achieved only an NG50 of 5.7 Mbp with the MHC split into more than
+    two contigs, making it less contiguous than the nanopore ultra-long-read assembly
+    because read length still fell short of the largest repeat structures.
   span: s:005
 operator_interface:
   requires:
-  - A fragmented decomposition of a large structured domain into contiguously ordered segments
-  - An observation channel whose maximum observation span can be tuned upward by adjusting a physical
-    or procedural parameter
-  - Unique anchorable landmarks flanking each repetitive or ambiguous region, so that long observations
-    can bridge them
+  - A fragmented decomposition of a large structured domain into contiguously ordered
+    segments
+  - An observation channel whose maximum observation span can be tuned upward by adjusting
+    a physical or procedural parameter
+  - Unique anchorable landmarks flanking each repetitive or ambiguous region, so that
+    long observations can bridge them
   produces:
-  - A contiguous decomposition in which each repetitive region is fully spanned by at least one observation,
-    yielding a single assembled segment per locus
-  - A contiguity metric (NG50) that scales super-linearly with observation length once observation length
-    exceeds the dominant obstacle span
+  - A contiguous decomposition in which each repetitive region is fully spanned by
+    at least one observation, yielding a single assembled segment per locus
+  - A contiguity metric (NG50) that scales super-linearly with observation length
+    once observation length exceeds the dominant obstacle span
   conflicts_with:
-  - When the maximum observation span remains below the largest obstacle span, the operator provides no
-    contiguity gain over shorter observations
-  - When the observation channel has high per-unit noise, assembly accuracy degrades and requires a secondary
-    high-accuracy correction pass
+  - When the maximum observation span remains below the largest obstacle span, the
+    operator provides no contiguity gain over shorter observations
+  - When the observation channel has high per-unit noise, assembly accuracy degrades
+    and requires a secondary high-accuracy correction pass
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Increasing the maximum observation span beyond the dominant obstacle span in a fragmented
-    decomposition allows each obstacle to be bridged by a single observation anchored in unique flanking
-    context, converting a fragmented multi-piece reconstruction into a single contiguous piece per locus.
+  abstract_form: 'Increasing the maximum observation span beyond the dominant obstacle
+    span in a fragmented decomposition allows each obstacle to be bridged by a single
+    observation anchored in unique flanking context, converting a fragmented multi-piece
+    reconstruction into a single contiguous piece per locus.
 
     '
-  before_state: 'A large structured domain decomposed into many segments, where a significant fraction
-    of segments are repetitive or ambiguous and cannot be uniquely ordered or placed by observations whose
-    span is shorter than the obstacle.
+  before_state: 'A large structured domain decomposed into many segments, where a
+    significant fraction of segments are repetitive or ambiguous and cannot be uniquely
+    ordered or placed by observations whose span is shorter than the obstacle.
 
     '
-  obstacle: 'The dominant obstacle span (e.g., tandem repeats, duplicated regions) exceeds the maximum
-    observation span, so no single observation can simultaneously anchor both flanks of the obstacle,
-    leaving it permanently fragmented regardless of coverage depth.
+  obstacle: 'The dominant obstacle span (e.g., tandem repeats, duplicated regions)
+    exceeds the maximum observation span, so no single observation can simultaneously
+    anchor both flanks of the obstacle, leaving it permanently fragmented regardless
+    of coverage depth.
 
     '
-  transformation: 'Tune a physical or procedural parameter of the observation channel to increase the
-    maximum observation span so that it exceeds the dominant obstacle span; then apply a decomposition
-    algorithm that uses each long observation to bridge and uniquely place the obstacle by its flanking
-    unique anchors, merging previously fragmented sub-segments into one contiguous segment per locus.
+  transformation: 'Tune a physical or procedural parameter of the observation channel
+    to increase the maximum observation span so that it exceeds the dominant obstacle
+    span; then apply a decomposition algorithm that uses each long observation to
+    bridge and uniquely place the obstacle by its flanking unique anchors, merging
+    previously fragmented sub-segments into one contiguous segment per locus.
 
     '
-  invariant_exploited: 'Uniqueness of flanking sequence: each repetitive or ambiguous region is flanked
-    by sufficiently unique context that a single observation spanning the full obstacle plus its flanks
-    provides a unique placement, making the obstacle''s internal structure irrelevant to contiguity.
+  invariant_exploited: 'Uniqueness of flanking sequence: each repetitive or ambiguous
+    region is flanked by sufficiently unique context that a single observation spanning
+    the full obstacle plus its flanks provides a unique placement, making the obstacle''s
+    internal structure irrelevant to contiguity.
 
     '
-  cost_paid: 'Higher per-observation noise (lower base-level accuracy) requiring a secondary high-accuracy
-    correction pass; slower assembly computation (roughly fourfold slower than shorter-span observations
-    at equivalent coverage); careful physical preparation to minimize fragmentation during observation
-    generation, which reduces yield uniformity.
+  cost_paid: 'Higher per-observation noise (lower base-level accuracy) requiring a
+    secondary high-accuracy correction pass; slower assembly computation (roughly
+    fourfold slower than shorter-span observations at equivalent coverage); careful
+    physical preparation to minimize fragmentation during observation generation,
+    which reduces yield uniformity.
 
     '
   preconditions:
-  - The observation channel's maximum span must be tunable and capable of exceeding the dominant obstacle
-    span in the domain
-  - Unique anchorable landmarks must exist flanking each obstacle, so that a bridging observation yields
-    a unique placement
-  - A decomposition algorithm must exist that can exploit variable-length observations and merge sub-segments
-    when a bridging observation is found
+  - The observation channel's maximum span must be tunable and capable of exceeding
+    the dominant obstacle span in the domain
+  - Unique anchorable landmarks must exist flanking each obstacle, so that a bridging
+    observation yields a unique placement
+  - A decomposition algorithm must exist that can exploit variable-length observations
+    and merge sub-segments when a bridging observation is found
   failure_modes:
-  - When the maximum observation span remains below the largest obstacle span, increasing coverage depth
-    does not improve contiguity; the obstacle remains permanently fragmented
-  - When per-observation noise is too high, the bridging observation cannot be reliably aligned, and the
-    assembly accuracy degrades below acceptable thresholds without a secondary correction
-  - When the domain lacks unique flanking landmarks around obstacles (e.g., perfectly periodic repeats
-    with no unique boundary), even a bridging observation cannot be uniquely placed
+  - When the maximum observation span remains below the largest obstacle span, increasing
+    coverage depth does not improve contiguity; the obstacle remains permanently fragmented
+  - When per-observation noise is too high, the bridging observation cannot be reliably
+    aligned, and the assembly accuracy degrades below acceptable thresholds without
+    a secondary correction
+  - When the domain lacks unique flanking landmarks around obstacles (e.g., perfectly
+    periodic repeats with no unique boundary), even a bridging observation cannot
+    be uniquely placed
 sources:
 - id: PMC-5889714
   title: Nanopore sequencing and assembly of a human genome with ultra-long reads
@@ -181,6 +202,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: cellular_in_vitro
 ---
 
 ## 0. One-Sentence Insight & The Trick

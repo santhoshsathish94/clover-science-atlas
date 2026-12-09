@@ -12,125 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 99efa44fb56ed72fc51b9ec1c415e6ed441b918512a6908177038795723655e8
-one_sentence_insight: UniProt tames exponential protein-sequence redundancy by clustering near-identical
-  proteomes, keeping one reference per cluster, and collecting all unique strain sequences into pan proteomes.
-the_trick: Rather than curating every strain individually, UniProt clusters highly similar proteomes,
-  selects one representative per cluster as a reference proteome, and builds a pan proteome capturing
-  all unique sequences from the remaining strains. This dual-curation architecture—expert Swiss-Prot plus
-  rule-based TrEMBL—scales annotation quality to over 60 million sequences while PRM removes 47 million
-  redundant entries.
-counterfactual: Without PRM and pan proteomes, UniProtKB would have continued its exponential growth trajectory,
-  peaking at 90 million sequences with 4080 redundant Staphylococcus aureus proteomes alone, making search,
-  curation, and meaningful biological interpretation practically impossible.
+one_sentence_insight: UniProt tames exponential protein-sequence redundancy by clustering
+  near-identical proteomes, keeping one reference per cluster, and collecting all
+  unique strain sequences into pan proteomes.
+the_trick: Rather than curating every strain individually, UniProt clusters highly
+  similar proteomes, selects one representative per cluster as a reference proteome,
+  and builds a pan proteome capturing all unique sequences from the remaining strains.
+  This dual-curation architecture—expert Swiss-Prot plus rule-based TrEMBL—scales
+  annotation quality to over 60 million sequences while PRM removes 47 million redundant
+  entries.
+counterfactual: Without PRM and pan proteomes, UniProtKB would have continued its
+  exponential growth trajectory, peaking at 90 million sequences with 4080 redundant
+  Staphylococcus aureus proteomes alone, making search, curation, and meaningful biological
+  interpretation practically impossible.
 enabling_conditions:
-- Pairwise sequence alignment infrastructure capable of comparing full proteome sets at scale
-- Community consultation and computational clustering heuristics for reference proteome selection
-- InterPro classification system providing shared domain annotations for automatic rule-based annotation
-- Dual-curation architecture separating expert manual annotation (Swiss-Prot) from automated annotation
-  (TrEMBL via UniRule and SAAS)
-- Retention layer (UniParc) preserving all sequences even after removal from the main knowledgebase
+- Pairwise sequence alignment infrastructure capable of comparing full proteome sets
+  at scale
+- Community consultation and computational clustering heuristics for reference proteome
+  selection
+- InterPro classification system providing shared domain annotations for automatic
+  rule-based annotation
+- Dual-curation architecture separating expert manual annotation (Swiss-Prot) from
+  automated annotation (TrEMBL via UniRule and SAAS)
+- Retention layer (UniParc) preserving all sequences even after removal from the main
+  knowledgebase
 problem_structure:
-  objects: Sets of protein sequences grouped by taxonomic species, each proteome being a collection of
-    amino-acid sequences from a single strain; pairwise similarity matrices between proteome sequence
-    sets.
-  unknown: A minimal non-redundant representative set of proteomes that preserves full taxonomic diversity,
-    plus a mapping from each representative to its pan proteome of unique strain-level sequences.
-  constraints: Every submitted genome from INSDC, Ensembl, and RefSeq must be accounted for; taxonomic
-    diversity must not be lost; expert curation capacity is fixed and cannot scale linearly with sequence
-    volume; automatic annotation quality depends on Swiss-Prot rule coverage.
-  objective: Minimize total sequence count in the main knowledgebase while maximizing coverage of unique
-    biological sequences accessible on demand, subject to curation quality thresholds.
-  regime: Exponential-growth regime where high-throughput sequencing produces proteomes at accelerating
-    rates, with bacterial species contributing thousands of near-identical strains.
-  invariants: Each unique protein sequence is preserved in UniParc regardless of removal from UniProtKB;
-    reference proteome selection maintains coverage of the tree of life; InterPro domain classifications
-    remain stable across redundant proteomes.
+  objects: Sets of protein sequences grouped by taxonomic species, each proteome being
+    a collection of amino-acid sequences from a single strain; pairwise similarity
+    matrices between proteome sequence sets.
+  unknown: A minimal non-redundant representative set of proteomes that preserves
+    full taxonomic diversity, plus a mapping from each representative to its pan proteome
+    of unique strain-level sequences.
+  constraints: Every submitted genome from INSDC, Ensembl, and RefSeq must be accounted
+    for; taxonomic diversity must not be lost; expert curation capacity is fixed and
+    cannot scale linearly with sequence volume; automatic annotation quality depends
+    on Swiss-Prot rule coverage.
+  objective: Minimize total sequence count in the main knowledgebase while maximizing
+    coverage of unique biological sequences accessible on demand, subject to curation
+    quality thresholds.
+  regime: Exponential-growth regime where high-throughput sequencing produces proteomes
+    at accelerating rates, with bacterial species contributing thousands of near-identical
+    strains.
+  invariants: Each unique protein sequence is preserved in UniParc regardless of removal
+    from UniProtKB; reference proteome selection maintains coverage of the tree of
+    life; InterPro domain classifications remain stable across redundant proteomes.
 failed_attempts:
-- approach: Unrestricted ingestion of all genome submissions from INSDC, Ensembl, and RefSeq without redundancy
-    filtering
+- approach: Unrestricted ingestion of all genome submissions from INSDC, Ensembl,
+    and RefSeq without redundancy filtering
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The database ingested every genome submission, causing exponential bloat as sequencing
-    many closely related strains of the same organism—such as 4080 Staphylococcus aureus proteomes contributing
-    10.88 million proteins—added massive redundancy without proportional biological insight.
+  why_it_failed: The database ingested every genome submission, causing exponential
+    bloat as sequencing many closely related strains of the same organism—such as
+    4080 Staphylococcus aureus proteomes contributing 10.88 million proteins—added
+    massive redundancy without proportional biological insight.
   span: s:006
-- approach: Sole reliance on expert manual curation in Swiss-Prot to maintain annotation quality at scale
+- approach: Sole reliance on expert manual curation in Swiss-Prot to maintain annotation
+    quality at scale
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Expert curation could only cover about 550,000 sequences from over 210,000 fully curated
-    publications, leaving the vast majority of 60 million TrEMBL sequences annotated only by automated
-    systems, with curators struggling to identify which protein a paper referred to due to missing species
-    or strain information.
+  why_it_failed: Expert curation could only cover about 550,000 sequences from over
+    210,000 fully curated publications, leaving the vast majority of 60 million TrEMBL
+    sequences annotated only by automated systems, with curators struggling to identify
+    which protein a paper referred to due to missing species or strain information.
   span: s:014
 operator_interface:
   requires:
-  - A large collection of near-duplicate items generated by independent sources, each item belonging to
-    a known taxonomic or categorical group
+  - A large collection of near-duplicate items generated by independent sources, each
+    item belonging to a known taxonomic or categorical group
   - A computable pairwise similarity metric between items within each group
   - A tunable similarity threshold that controls aggressiveness of redundancy removal
   - A secondary archive (lossless, non-queryable) to retain removed items for completeness
   produces:
-  - A non-redundant core set of representative items per group, each annotated at a quality tier proportional
-    to available curation effort
-  - A supplementary pan-set capturing all unique items from non-representative members of each group,
-    queryable on demand
+  - A non-redundant core set of representative items per group, each annotated at
+    a quality tier proportional to available curation effort
+  - A supplementary pan-set capturing all unique items from non-representative members
+    of each group, queryable on demand
   - Flattened growth trajectory from exponential to manageable scale
   conflicts_with:
-  - When genuine within-group diversity is the primary object of study and the similarity threshold is
-    set too aggressively, representative selection discards biologically or structurally distinct variants
-  - When the secondary archive is unavailable or the removed items are needed for downstream re-analysis,
-    information is effectively lost from the primary queryable layer
+  - When genuine within-group diversity is the primary object of study and the similarity
+    threshold is set too aggressively, representative selection discards biologically
+    or structurally distinct variants
+  - When the secondary archive is unavailable or the removed items are needed for
+    downstream re-analysis, information is effectively lost from the primary queryable
+    layer
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a massively redundant collection into equivalence classes by pairwise similarity,
-    select one representative per class for a lean primary index, and union all remaining unique elements
-    into a secondary pan-set, thereby decomposing an intractably large search space into a clean core
-    plus on-demand diversity layers.
+  abstract_form: 'Partition a massively redundant collection into equivalence classes
+    by pairwise similarity, select one representative per class for a lean primary
+    index, and union all remaining unique elements into a secondary pan-set, thereby
+    decomposing an intractably large search space into a clean core plus on-demand
+    diversity layers.
 
     '
-  before_state: 'A monolithic collection of items whose count grows exponentially due to near-duplicate
-    submissions from multiple sources, with no systematic deduplication, making search, annotation, and
-    interpretation infeasible.
+  before_state: 'A monolithic collection of items whose count grows exponentially
+    due to near-duplicate submissions from multiple sources, with no systematic deduplication,
+    making search, annotation, and interpretation infeasible.
 
     '
-  obstacle: 'Exponential accumulation of near-identical items within groups overwhelms both storage and
-    human/automated annotation capacity, while naive deduplication risks discarding genuine within-group
-    diversity.
+  obstacle: 'Exponential accumulation of near-identical items within groups overwhelms
+    both storage and human/automated annotation capacity, while naive deduplication
+    risks discarding genuine within-group diversity.
 
     '
-  transformation: '(1) Compute pairwise similarity within each group; (2) flag items exceeding a similarity
-    threshold against all peers as redundant and demote them to a lossless secondary archive; (3) select
-    one representative per group via annotation-score heuristics or community input; (4) construct a pan-set
-    by unioning all unique items from non-representative group members; (5) apply a dual-tier annotation
+  transformation: '(1) Compute pairwise similarity within each group; (2) flag items
+    exceeding a similarity threshold against all peers as redundant and demote them
+    to a lossless secondary archive; (3) select one representative per group via annotation-score
+    heuristics or community input; (4) construct a pan-set by unioning all unique
+    items from non-representative group members; (5) apply a dual-tier annotation
     pipeline—expert-curated for the representative core, rule-based for the remainder.
 
     '
-  invariant_exploited: 'Near-duplicate items within a group share a high pairwise similarity relation
-    that is approximately transitive at the chosen threshold, allowing equivalence-class partitioning;
-    the pan-set union preserves the full multiset of unique elements, so no information is destroyed—only
-    reorganized across tiers.
+  invariant_exploited: 'Near-duplicate items within a group share a high pairwise
+    similarity relation that is approximately transitive at the chosen threshold,
+    allowing equivalence-class partitioning; the pan-set union preserves the full
+    multiset of unique elements, so no information is destroyed—only reorganized across
+    tiers.
 
     '
-  cost_paid: 'O(n²) pairwise comparisons within each group (mitigated by group-level partitioning); a
-    threshold hyperparameter that trades redundancy removal against diversity loss; annotation quality
-    degrades for taxonomic groups with sparse expert curation because automated rules inherit the coverage
-    limits of the expert tier.
+  cost_paid: 'O(n²) pairwise comparisons within each group (mitigated by group-level
+    partitioning); a threshold hyperparameter that trades redundancy removal against
+    diversity loss; annotation quality degrades for taxonomic groups with sparse expert
+    curation because automated rules inherit the coverage limits of the expert tier.
 
     '
   preconditions:
-  - Items must be groupable into discrete categories (e.g., taxonomic species) within which pairwise similarity
-    is meaningful
+  - Items must be groupable into discrete categories (e.g., taxonomic species) within
+    which pairwise similarity is meaningful
   - A computable pairwise similarity or alignment metric must exist for the item type
   - A secondary lossless archive must be available to retain demoted items
   - A quality signal (e.g., annotation score) must exist to rank candidate representatives
   failure_modes:
-  - If the similarity threshold is too low, genuinely distinct variants are collapsed into a single representative,
-    losing biologically meaningful diversity
-  - If the threshold is too high, redundancy persists and the database continues to bloat
-  - Automated annotation quality is bounded by the coverage and quality of the expert-curated tier, so
-    underrepresented groups receive systematically lower-quality annotations
-  - Items that cannot be reliably mapped to a canonical reference (e.g., due to assembly errors or gaps)
-    may be incorrectly classified as redundant or non-redundant
+  - If the similarity threshold is too low, genuinely distinct variants are collapsed
+    into a single representative, losing biologically meaningful diversity
+  - If the threshold is too high, redundancy persists and the database continues to
+    bloat
+  - Automated annotation quality is bounded by the coverage and quality of the expert-curated
+    tier, so underrepresented groups receive systematically lower-quality annotations
+  - Items that cannot be reliably mapped to a canonical reference (e.g., due to assembly
+    errors or gaps) may be incorrectly classified as redundant or non-redundant
 sources:
 - id: PMC-5210571
   title: 'UniProt: the universal protein knowledgebase'
@@ -177,6 +196,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

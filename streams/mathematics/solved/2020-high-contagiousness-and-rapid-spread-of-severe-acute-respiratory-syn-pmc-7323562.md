@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-7323562
 kind: solved_problem
-title: High Contagiousness and Rapid Spread of Severe Acute Respiratory Syndrome Coronavirus 2
+title: High Contagiousness and Rapid Spread of Severe Acute Respiratory Syndrome Coronavirus
+  2
 year: 2020
 streams:
 - mathematics
@@ -12,139 +13,164 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 91a4674926f8e08a275b22a521ba207f26dd9422f112dec947d2abcb2f06ca81
-one_sentence_insight: By modeling travelers leaving Wuhan as random samples from an exponentially growing
-  infected population, researchers back-calculated a doubling time of 2.3–3.3 days and R₀ of 5.7, bypassing
-  collapsed local reporting.
-the_trick: The authors treated the arrival times of the first confirmed cases in 26 provinces outside
-  Hubei as "sentinel events" sampled from an exponentially growing infected population in Wuhan, then
-  used high-resolution Baidu Migration travel-volume data to compute the probability of each arrival date
-  given the assumed growth rate. Fitting these 26 first-arrival dates yielded the exponential growth rate
-  r ≈ 0.29/day without ever relying on Wuhan's own compromised case counts.
-counterfactual: Without the outward-looking first-arrival model, any fit to Wuhan's internal case curve
-  would inherit the non-stationary reporting bias from overwhelmed hospitals and scarce diagnostic reagents,
-  producing a gross underestimation of the growth rate (previously 0.1–0.14/day). The travel-export signal
-  would be the only clean observable left, and discarding it would leave no independent pathway to the
+one_sentence_insight: By modeling travelers leaving Wuhan as random samples from an
+  exponentially growing infected population, researchers back-calculated a doubling
+  time of 2.3–3.3 days and R₀ of 5.7, bypassing collapsed local reporting.
+the_trick: The authors treated the arrival times of the first confirmed cases in 26
+  provinces outside Hubei as "sentinel events" sampled from an exponentially growing
+  infected population in Wuhan, then used high-resolution Baidu Migration travel-volume
+  data to compute the probability of each arrival date given the assumed growth rate.
+  Fitting these 26 first-arrival dates yielded the exponential growth rate r ≈ 0.29/day
+  without ever relying on Wuhan's own compromised case counts.
+counterfactual: Without the outward-looking first-arrival model, any fit to Wuhan's
+  internal case curve would inherit the non-stationary reporting bias from overwhelmed
+  hospitals and scarce diagnostic reagents, producing a gross underestimation of the
+  growth rate (previously 0.1–0.14/day). The travel-export signal would be the only
+  clean observable left, and discarding it would leave no independent pathway to the
   true epidemic dynamics.
 enabling_conditions:
-- High-resolution domestic travel data (Baidu Migration) available to quantify daily traveler volumes
-  from Wuhan to each province.
-- Individual case reports from 26 provinces outside Hubei with reliable symptom-onset and arrival timestamps.
-- Exponential growth regime still in effect at the time of export, so that arrival-time distribution encodes
-  the growth rate.
-- Travel screening not yet severe enough to systematically filter infected individuals before departure.
+- High-resolution domestic travel data (Baidu Migration) available to quantify daily
+  traveler volumes from Wuhan to each province.
+- Individual case reports from 26 provinces outside Hubei with reliable symptom-onset
+  and arrival timestamps.
+- Exponential growth regime still in effect at the time of export, so that arrival-time
+  distribution encodes the growth rate.
+- Travel screening not yet severe enough to systematically filter infected individuals
+  before departure.
 problem_structure:
-  objects: A set of 26 destination provinces, each with a first-confirmed-case arrival date; daily traveler
-    volumes from Wuhan to each province (Baidu Migration); an exponentially growing infected population
-    I*(t) = N₀·e^{r(t−t₀)} in the source city; incubation-period and serial-interval distributions estimated
-    from individual case reports.
-  unknown: The exponential growth rate r of the infected population in Wuhan (and equivalently the basic
-    reproductive number R₀ derived from r and the serial interval).
-  constraints: Wuhan's internal case-count data is non-stationary and unreliable due to overwhelmed healthcare
-    and shifting case definitions; the relationship between true infections and reported cases in the
-    epicenter is unknown and time-varying; travel probability from Wuhan must be exogenous to infection
-    status (no systematic screening of infected travelers).
-  objective: Identify the growth rate r (and R₀) by maximizing the likelihood of observing the 26 first-arrival
-    dates given the travel volumes and the assumed exponential source population, then cross-validate
-    against an independent death-time-series signal.
-  regime: Early exponential-growth phase of an epidemic with no interventions, limited case counts, and
-    high uncertainty in surveillance intensity; the model operates in a short time window (roughly 3–4
-    weeks) where exponential approximation holds and stochastic noise in individual arrivals is averaged
-    over 26 independent sentinel provinces.
-  invariants: The exponential growth rate r is assumed constant over the fitting window; the incubation
-    period (≈4.2 days) and serial interval (≈7–8 days) are treated as fixed biological parameters; the
-    travel probability from Wuhan to each province is assumed independent of infection status.
+  objects: A set of 26 destination provinces, each with a first-confirmed-case arrival
+    date; daily traveler volumes from Wuhan to each province (Baidu Migration); an
+    exponentially growing infected population I*(t) = N₀·e^{r(t−t₀)} in the source
+    city; incubation-period and serial-interval distributions estimated from individual
+    case reports.
+  unknown: The exponential growth rate r of the infected population in Wuhan (and
+    equivalently the basic reproductive number R₀ derived from r and the serial interval).
+  constraints: Wuhan's internal case-count data is non-stationary and unreliable due
+    to overwhelmed healthcare and shifting case definitions; the relationship between
+    true infections and reported cases in the epicenter is unknown and time-varying;
+    travel probability from Wuhan must be exogenous to infection status (no systematic
+    screening of infected travelers).
+  objective: Identify the growth rate r (and R₀) by maximizing the likelihood of observing
+    the 26 first-arrival dates given the travel volumes and the assumed exponential
+    source population, then cross-validate against an independent death-time-series
+    signal.
+  regime: Early exponential-growth phase of an epidemic with no interventions, limited
+    case counts, and high uncertainty in surveillance intensity; the model operates
+    in a short time window (roughly 3–4 weeks) where exponential approximation holds
+    and stochastic noise in individual arrivals is averaged over 26 independent sentinel
+    provinces.
+  invariants: The exponential growth rate r is assumed constant over the fitting window;
+    the incubation period (≈4.2 days) and serial interval (≈7–8 days) are treated
+    as fixed biological parameters; the travel probability from Wuhan to each province
+    is assumed independent of infection status.
 failed_attempts:
-- approach: Direct fitting of early Wuhan case-count data before January 4 to estimate the exponential
-    growth rate.
+- approach: Direct fitting of early Wuhan case-count data before January 4 to estimate
+    the exponential growth rate.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Early case counts from Wuhan could not distinguish reservoir spillover events from sustained
-    human-to-human transmission chains, and the low surveillance intensity at the outbreak's start meant
-    the reported case curve conflated the biological growth rate with administrative reporting failure,
-    making the true growth rate unidentifiable from that data alone.
+  why_it_failed: Early case counts from Wuhan could not distinguish reservoir spillover
+    events from sustained human-to-human transmission chains, and the low surveillance
+    intensity at the outbreak's start meant the reported case curve conflated the
+    biological growth rate with administrative reporting failure, making the true
+    growth rate unidentifiable from that data alone.
   span: s:004
-- approach: Fitting the epidemic curve based on symptom onset after January 4 using Wuhan's confirmed
-    case counts.
+- approach: Fitting the epidemic curve based on symptom onset after January 4 using
+    Wuhan's confirmed case counts.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: By late January the healthcare system was overwhelmed and case definitions were in flux,
-    so the relationship between actual infections and reported cases became non-stationary; any model
-    fit to this curve would inherit these biases and be unable to separate the virus's biological growth
-    rate from the collapse of the reporting infrastructure.
+  why_it_failed: By late January the healthcare system was overwhelmed and case definitions
+    were in flux, so the relationship between actual infections and reported cases
+    became non-stationary; any model fit to this curve would inherit these biases
+    and be unable to separate the virus's biological growth rate from the collapse
+    of the reporting infrastructure.
   span: s:005
 operator_interface:
   requires:
   - A source population growing exponentially at an unknown rate r(t)
-  - An outward flow of individuals from the source to multiple independent observation sinks
-  - Timestamped first-arrival events at each sink, plus a known or estimable flow-rate kernel per sink
+  - An outward flow of individuals from the source to multiple independent observation
+    sinks
+  - Timestamped first-arrival events at each sink, plus a known or estimable flow-rate
+    kernel per sink
   - A parametric growth model (e.g., exponential) assumed for the source population
   produces:
-  - Posterior estimate of the source growth rate r and derived quantities (doubling time, R_0)
-  - Confidence intervals on the growth rate robust to uniform undercounting at the source
+  - Posterior estimate of the source growth rate r and derived quantities (doubling
+    time, R_0)
+  - Confidence intervals on the growth rate robust to uniform undercounting at the
+    source
   conflicts_with:
-  - When the outward flow is systematically filtered (e.g., screening removes infected individuals before
-    departure), decoupling arrival times from source prevalence
-  - When the source population does not follow the assumed parametric growth form (e.g., already in a
-    saturation phase)
+  - When the outward flow is systematically filtered (e.g., screening removes infected
+    individuals before departure), decoupling arrival times from source prevalence
+  - When the source population does not follow the assumed parametric growth form
+    (e.g., already in a saturation phase)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: sentinel_outflow_backcalculation
-  abstract_form: 'Infer the unobservable exponential growth rate of a hidden source population by treating
-    timestamped first-arrival events at multiple independent observation sinks as random samples from
-    the source, weighted by known flow-rate kernels, and fitting the arrival-time likelihood to recover
-    the source growth parameter.
+  abstract_form: 'Infer the unobservable exponential growth rate of a hidden source
+    population by treating timestamped first-arrival events at multiple independent
+    observation sinks as random samples from the source, weighted by known flow-rate
+    kernels, and fitting the arrival-time likelihood to recover the source growth
+    parameter.
 
     '
-  before_state: 'A source population growing at an unknown rate r, with direct observation of its internal
-    state corrupted or unavailable (e.g., overwhelmed reporting infrastructure, non-stationary detection
-    probability). Multiple independent sinks receive individuals from the source at known relative flow
-    rates, and each sink records the timestamp of its first confirmed arrival.
+  before_state: 'A source population growing at an unknown rate r, with direct observation
+    of its internal state corrupted or unavailable (e.g., overwhelmed reporting infrastructure,
+    non-stationary detection probability). Multiple independent sinks receive individuals
+    from the source at known relative flow rates, and each sink records the timestamp
+    of its first confirmed arrival.
 
     '
-  obstacle: 'The direct observation channel from the source is non-stationary and unreliable—the mapping
-    from true state to reported state changes over time due to infrastructure collapse, shifting definitions,
-    or suppressed detection—making any direct fit to source-internal data inherit unresolvable confounds
-    between the true signal and the observation-process failure.
+  obstacle: 'The direct observation channel from the source is non-stationary and
+    unreliable—the mapping from true state to reported state changes over time due
+    to infrastructure collapse, shifting definitions, or suppressed detection—making
+    any direct fit to source-internal data inherit unresolvable confounds between
+    the true signal and the observation-process failure.
 
     '
-  transformation: 'Reframe the inference problem from "fit the source''s own corrupted time series" to
-    "fit the arrival-time distribution of first events at N independent sinks." Model each sink''s first-arrival
-    likelihood as proportional to the integral of (source exponential density) × (flow kernel) over the
-    incubation/latency window, then jointly maximize the product of 26 sink likelihoods to solve for r.
+  transformation: 'Reframe the inference problem from "fit the source''s own corrupted
+    time series" to "fit the arrival-time distribution of first events at N independent
+    sinks." Model each sink''s first-arrival likelihood as proportional to the integral
+    of (source exponential density) × (flow kernel) over the incubation/latency window,
+    then jointly maximize the product of 26 sink likelihoods to solve for r.
 
     '
-  invariant_exploited: 'The exponential growth identity: if the source density is proportional to exp(r·t),
-    then the probability that a traveler departs on day t and arrives at a given sink is a deterministic
-    function of r and the known flow kernel, independent of the absolute scale of the source population.
-    The arrival-time distribution at each sink is therefore a sufficient statistic for r, invariant to
-    the unknown normalization constant.
+  invariant_exploited: 'The exponential growth identity: if the source density is
+    proportional to exp(r·t), then the probability that a traveler departs on day
+    t and arrives at a given sink is a deterministic function of r and the known flow
+    kernel, independent of the absolute scale of the source population. The arrival-time
+    distribution at each sink is therefore a sufficient statistic for r, invariant
+    to the unknown normalization constant.
 
     '
-  cost_paid: '(1) Requires high-resolution inter-population flow data (e.g., mobility records) that may
-    not capture all traveler subpopulations equally; (2) assumes the flow kernel is stationary over the
-    observation window; (3) sensitive to incubation-period misspecification, which shifts the inferred
-    start time t_0 but leaves r relatively robust; (4) only identifies the growth rate, not the absolute
-    population size at the source.
+  cost_paid: '(1) Requires high-resolution inter-population flow data (e.g., mobility
+    records) that may not capture all traveler subpopulations equally; (2) assumes
+    the flow kernel is stationary over the observation window; (3) sensitive to incubation-period
+    misspecification, which shifts the inferred start time t_0 but leaves r relatively
+    robust; (4) only identifies the growth rate, not the absolute population size
+    at the source.
 
     '
   preconditions:
   - Source population is in an exponential-growth phase (not yet saturated or declining)
-  - Outward flow from source to each sink is measurable or estimable with known relative volumes
-  - Each sink has at least one confirmed first-arrival event within the observation window
-  - The observation process at each sink is reliable enough to timestamp first arrivals accurately
+  - Outward flow from source to each sink is measurable or estimable with known relative
+    volumes
+  - Each sink has at least one confirmed first-arrival event within the observation
+    window
+  - The observation process at each sink is reliable enough to timestamp first arrivals
+    accurately
   - Incubation or latency period is estimable from individual-level case reports
   failure_modes:
-  - Systematic screening or filtering at the source removes infected individuals before departure, decoupling
-    arrival times from true source prevalence
-  - Source population exits exponential phase (saturation, intervention, or stochastic fade-out), violating
-    the parametric growth assumption
-  - Flow data underrepresents a subpopulation (e.g., asymptomatic carriers without mobile-phone traces),
-    biasing the flow kernel
-  - Too few sinks with first-arrival events, leading to high variance in the likelihood surface and unstable
-    r estimates
+  - Systematic screening or filtering at the source removes infected individuals before
+    departure, decoupling arrival times from true source prevalence
+  - Source population exits exponential phase (saturation, intervention, or stochastic
+    fade-out), violating the parametric growth assumption
+  - Flow data underrepresents a subpopulation (e.g., asymptomatic carriers without
+    mobile-phone traces), biasing the flow kernel
+  - Too few sinks with first-arrival events, leading to high variance in the likelihood
+    surface and unstable r estimates
 sources:
 - id: PMC-7323562
-  title: High Contagiousness and Rapid Spread of Severe Acute Respiratory Syndrome Coronavirus 2
+  title: High Contagiousness and Rapid Spread of Severe Acute Respiratory Syndrome
+    Coronavirus 2
   url: https://doi.org/10.3201/eid2607.200282
 solves:
 - P-high-contagiousness-and-rapid-spread-of-severe-acute-res
@@ -185,6 +211,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

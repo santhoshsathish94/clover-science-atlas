@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3811142
 kind: solved_problem
-title: An improved framework for confound regression and filtering for control of motion artifact in the
-  preprocessing of resting-state functional connectivity data
+title: An improved framework for confound regression and filtering for control of
+  motion artifact in the preprocessing of resting-state functional connectivity data
 year: 2012
 streams:
 - neuroscience
@@ -13,137 +13,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5a7f1b2fbf9bd921bc843c49d13ed32d47ea5ce95e1a7e5c4fe10834f5257e41
-one_sentence_insight: Escalating motion-parameter regression to 36 terms with tailored band-pass filtering
-  substantially attenuates head-motion artifact in resting-state functional connectivity data.
-the_trick: Expand the confound regressor set from 6 rigid-body parameters to 36 by adding temporal derivatives
-  (capturing delayed BOLD response), quadratic terms (removing motion sign and modeling nonlinearities),
-  and white-matter/CSF/global-signal regressors, then apply spike regression at a 0.25 mm relative RMS
-  displacement threshold (+2 S.D.). The quadratic terms are critical because they effectively remove the
-  sign of motion parameters, capturing the nonlinear relationship between head displacement and BOLD signal
-  change that a purely linear model misses.
-counterfactual: Without the expanded regression and filtering, head motion systematically enhances short-range
-  connectivity and diminishes long-distance connectivity among brain network nodes, producing spurious
-  topological distortions that confound developmental and clinical inferences about brain organization.
+one_sentence_insight: Escalating motion-parameter regression to 36 terms with tailored
+  band-pass filtering substantially attenuates head-motion artifact in resting-state
+  functional connectivity data.
+the_trick: Expand the confound regressor set from 6 rigid-body parameters to 36 by
+  adding temporal derivatives (capturing delayed BOLD response), quadratic terms (removing
+  motion sign and modeling nonlinearities), and white-matter/CSF/global-signal regressors,
+  then apply spike regression at a 0.25 mm relative RMS displacement threshold (+2
+  S.D.). The quadratic terms are critical because they effectively remove the sign
+  of motion parameters, capturing the nonlinear relationship between head displacement
+  and BOLD signal change that a purely linear model misses.
+counterfactual: Without the expanded regression and filtering, head motion systematically
+  enhances short-range connectivity and diminishes long-distance connectivity among
+  brain network nodes, producing spurious topological distortions that confound developmental
+  and clinical inferences about brain organization.
 enabling_conditions:
-- Voxelwise displacement timeseries are highly correlated across the brain (mean r=0.89; S.D. 0.092),
-  justifying whole-brain parameter models rather than region-specific corrections.
-- Motion is relatively nonspecific across BOLD frequencies, meaning filtering alone cannot selectively
-  remove motion and must be combined with regression.
-- Global signal regression is included, which transforms the motion-connectivity relationship into the
-  characteristic pattern of enhanced short-range and diminished long-range connectivity.
+- Voxelwise displacement timeseries are highly correlated across the brain (mean r=0.89;
+  S.D. 0.092), justifying whole-brain parameter models rather than region-specific
+  corrections.
+- Motion is relatively nonspecific across BOLD frequencies, meaning filtering alone
+  cannot selectively remove motion and must be combined with regression.
+- Global signal regression is included, which transforms the motion-connectivity relationship
+  into the characteristic pattern of enhanced short-range and diminished long-range
+  connectivity.
 problem_structure:
-  objects: BOLD fMRI timeseries (T × V matrix of blood-oxygen-level-dependent signal across T repetitions
-    and V voxels), rigid-body head-motion parameter timeseries (6 parameters per TR), and derived regressors
-    (temporal derivatives, quadratic terms, WM/CSF/global signal).
-  unknown: The residual BOLD timeseries after projecting out motion-related variance, and the resulting
-    functional connectivity matrix free of motion-induced topological distortion.
-  constraints: Motion is biophysically constrained by head and neck anatomy—rotations pivot around the
-    neck, so displacement varies spatially across voxels. Motion is spectrally nonspecific across BOLD
-    frequencies. Data quantity versus data quality tradeoff limits aggressive spike removal in short acquisitions.
-  objective: Maximize the proportion of BOLD variance explained by motion parameters (best whole-brain
-    regression fit) while retaining sufficient clean data for reliable connectivity estimation.
-  regime: Adolescent and young-adult resting-state fMRI samples (ages 8–23) with typical short acquisitions
-    (~6 minutes), moderate motion levels (mean relative displacement ~0.20 mm after gross-motion exclusion).
-  invariants: The projection (hat) matrix P = X(X'X)⁻¹X' guarantees that residuals are orthogonal to all
-    regressors in X. Adding regressors monotonically increases explained variance (rank of P increases).
-    The spatial correlation structure of displacement timeseries (mean r=0.89) is a stable property across
-    subjects.
+  objects: BOLD fMRI timeseries (T × V matrix of blood-oxygen-level-dependent signal
+    across T repetitions and V voxels), rigid-body head-motion parameter timeseries
+    (6 parameters per TR), and derived regressors (temporal derivatives, quadratic
+    terms, WM/CSF/global signal).
+  unknown: The residual BOLD timeseries after projecting out motion-related variance,
+    and the resulting functional connectivity matrix free of motion-induced topological
+    distortion.
+  constraints: Motion is biophysically constrained by head and neck anatomy—rotations
+    pivot around the neck, so displacement varies spatially across voxels. Motion
+    is spectrally nonspecific across BOLD frequencies. Data quantity versus data quality
+    tradeoff limits aggressive spike removal in short acquisitions.
+  objective: Maximize the proportion of BOLD variance explained by motion parameters
+    (best whole-brain regression fit) while retaining sufficient clean data for reliable
+    connectivity estimation.
+  regime: Adolescent and young-adult resting-state fMRI samples (ages 8–23) with typical
+    short acquisitions (~6 minutes), moderate motion levels (mean relative displacement
+    ~0.20 mm after gross-motion exclusion).
+  invariants: The projection (hat) matrix P = X(X'X)⁻¹X' guarantees that residuals
+    are orthogonal to all regressors in X. Adding regressors monotonically increases
+    explained variance (rank of P increases). The spatial correlation structure of
+    displacement timeseries (mean r=0.89) is a stable property across subjects.
 failed_attempts:
 - approach: Six-parameter rigid-body motion regression
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The six rigid-body parameters assume motion affects all brain regions equally, but motion
-    is biophysically constrained by head and neck anatomy so that voxels at the edge of the brain experience
-    more displacement than voxels near the pivot point, leaving substantial unexplained variance in regions
-    like the insula.
+  why_it_failed: The six rigid-body parameters assume motion affects all brain regions
+    equally, but motion is biophysically constrained by head and neck anatomy so that
+    voxels at the edge of the brain experience more displacement than voxels near
+    the pivot point, leaving substantial unexplained variance in regions like the
+    insula.
   span: s:006
 - approach: Simple spike removal (scrubbing) with concatenation of adjacent timepoints
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Excising motion spikes and concatenating adjacent timepoints risks propagating artifacts
-    during band-pass filtering, and motion often occurs in long epochs beyond one isolated volume, limiting
-    the marginal benefit of simple spike removal.
+  why_it_failed: Excising motion spikes and concatenating adjacent timepoints risks
+    propagating artifacts during band-pass filtering, and motion often occurs in long
+    epochs beyond one isolated volume, limiting the marginal benefit of simple spike
+    removal.
   span: s:004
 - approach: No systematic comparison of confound regression and filtering approaches
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: There was substantial heterogeneity across studies in how confound regression and filtering
-    were implemented, and no prior study had systematically examined the effect of differing approaches,
-    leaving the field unable to identify which preprocessing choices best controlled motion artifact.
+  why_it_failed: There was substantial heterogeneity across studies in how confound
+    regression and filtering were implemented, and no prior study had systematically
+    examined the effect of differing approaches, leaving the field unable to identify
+    which preprocessing choices best controlled motion artifact.
   span: s:002
 operator_interface:
   requires:
-  - A noisy signal y observed alongside a known nuisance regressor matrix X whose column space overlaps
-    the nuisance subspace
-  - Nuisance regressors must be linearly independent (or near-independent) so that the projection P =
-    X(X'X)^{-1}X' is well-conditioned
-  - Nuisance timeseries must be at least partially correlated across spatial channels to justify a shared
-    regressor set
+  - A noisy signal y observed alongside a known nuisance regressor matrix X whose
+    column space overlaps the nuisance subspace
+  - Nuisance regressors must be linearly independent (or near-independent) so that
+    the projection P = X(X'X)^{-1}X' is well-conditioned
+  - Nuisance timeseries must be at least partially correlated across spatial channels
+    to justify a shared regressor set
   produces:
-  - Residual signal r = (I - P)y orthogonal to the column space of X, guaranteeing zero projection of
-    nuisance onto output
+  - Residual signal r = (I - P)y orthogonal to the column space of X, guaranteeing
+    zero projection of nuisance onto output
   - Attenuated nuisance-driven covariance in downstream pairwise correlation estimates
   conflicts_with:
-  - When the nuisance subspace is collinear with the signal subspace, residualization removes signal variance
-    (variance inflation by 1/sin^2(theta) Frisch–Waugh–Lovell factor)
-  - When the number of nuisance regressors approaches the number of timepoints, residual degrees of freedom
-    vanish and variance estimates become unstable
+  - When the nuisance subspace is collinear with the signal subspace, residualization
+    removes signal variance (variance inflation by 1/sin^2(theta) Frisch–Waugh–Lovell
+    factor)
+  - When the number of nuisance regressors approaches the number of timepoints, residual
+    degrees of freedom vanish and variance estimates become unstable
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Project a noisy signal onto the orthogonal complement of an expanded nuisance regressor
-    subspace (linear + derivative + quadratic basis functions) via OLS residualization, then regress out
-    identified outlier spikes, to cancel structured confound variance while preserving signal.
+  abstract_form: 'Project a noisy signal onto the orthogonal complement of an expanded
+    nuisance regressor subspace (linear + derivative + quadratic basis functions)
+    via OLS residualization, then regress out identified outlier spikes, to cancel
+    structured confound variance while preserving signal.
 
     '
-  before_state: 'A multichannel observed signal y contaminated by a spatially heterogeneous but temporally
-    correlated nuisance process whose influence on each channel varies in amplitude, delay, and sign.
+  before_state: 'A multichannel observed signal y contaminated by a spatially heterogeneous
+    but temporally correlated nuisance process whose influence on each channel varies
+    in amplitude, delay, and sign.
 
     '
-  obstacle: 'The nuisance process is not captured by a minimal (linear-only) regressor set because its
-    effect is nonlinear (quadratic terms needed), delayed (temporal derivatives needed), and spatially
-    non-uniform (different channels require different weighting), leaving substantial residual confound
-    variance after simple projection.
+  obstacle: 'The nuisance process is not captured by a minimal (linear-only) regressor
+    set because its effect is nonlinear (quadratic terms needed), delayed (temporal
+    derivatives needed), and spatially non-uniform (different channels require different
+    weighting), leaving substantial residual confound variance after simple projection.
 
     '
-  transformation: '(1) Expand the nuisance design matrix X to include linear terms, temporal derivatives,
-    and quadratic terms of each nuisance parameter, plus auxiliary nuisance channels. (2) Compute the
-    projection matrix P = X(X''X)^{-1}X'' and form residual r = (I - P)y. (3) Identify outlier timepoints
-    exceeding a threshold on a nuisance summary statistic and add spike regressors to X, re-projecting
-    to remove residual spike variance.
+  transformation: '(1) Expand the nuisance design matrix X to include linear terms,
+    temporal derivatives, and quadratic terms of each nuisance parameter, plus auxiliary
+    nuisance channels. (2) Compute the projection matrix P = X(X''X)^{-1}X'' and form
+    residual r = (I - P)y. (3) Identify outlier timepoints exceeding a threshold on
+    a nuisance summary statistic and add spike regressors to X, re-projecting to remove
+    residual spike variance.
 
     '
-  invariant_exploited: 'The nuisance timeseries are highly correlated across channels (mean r = 0.89),
-    so a single shared regressor set spans most of the nuisance subspace; additionally, the OLS projection
-    guarantees exact orthogonality of the residual to the regressor column space (X'' r = 0), ensuring
-    zero net nuisance contribution in the output.
+  invariant_exploited: 'The nuisance timeseries are highly correlated across channels
+    (mean r = 0.89), so a single shared regressor set spans most of the nuisance subspace;
+    additionally, the OLS projection guarantees exact orthogonality of the residual
+    to the regressor column space (X'' r = 0), ensuring zero net nuisance contribution
+    in the output.
 
     '
-  cost_paid: 'Degrees-of-freedom loss: each added regressor column consumes one degree of freedom from
-    the residual, reducing effective sample size; aggressive spike thresholds can discard a large fraction
-    of timepoints (data-quantity vs data-quality tradeoff); variance inflation occurs for any signal component
-    collinear with the expanded nuisance subspace, scaling as 1/sin^2(theta) where theta is the angle
+  cost_paid: 'Degrees-of-freedom loss: each added regressor column consumes one degree
+    of freedom from the residual, reducing effective sample size; aggressive spike
+    thresholds can discard a large fraction of timepoints (data-quantity vs data-quality
+    tradeoff); variance inflation occurs for any signal component collinear with the
+    expanded nuisance subspace, scaling as 1/sin^2(theta) where theta is the angle
     between signal and nuisance subspaces.
 
     '
   preconditions:
   - Nuisance parameters are measurable or estimable at each timepoint
-  - Nuisance timeseries exhibit sufficient cross-channel correlation to justify a shared regressor model
-  - Number of timepoints substantially exceeds the number of regressors (rule of thumb: at least 10x)
-  - Signal of interest is not fully collinear with the nuisance subspace (nonzero sin^2(theta) for signal
-    components)
+  - Nuisance timeseries exhibit sufficient cross-channel correlation to justify a
+    shared regressor model
+  - Number of timepoints substantially exceeds the number of regressors (rule of thumb: at
+      least 10x)
+  - Signal of interest is not fully collinear with the nuisance subspace (nonzero
+    sin^2(theta) for signal components)
   failure_modes:
-  - Regions where the nuisance process is poorly explained by the shared regressor set (e.g., pivot-adjacent
-    regions with low variance explained) retain residual confound variance
-  - Overly aggressive spike thresholds (>40 regressors) lead to complete exclusion of high-nuisance samples,
-    introducing selection bias
-  - When nuisance and signal are highly collinear, residualization removes genuine signal variance alongside
-    nuisance, attenuating true effects
-  - Band-pass filtering applied after spike removal can propagate artifacts across the concatenated timepoints
-    if spike boundaries are not handled with sufficient guard intervals
+  - Regions where the nuisance process is poorly explained by the shared regressor
+    set (e.g., pivot-adjacent regions with low variance explained) retain residual
+    confound variance
+  - Overly aggressive spike thresholds (>40 regressors) lead to complete exclusion
+    of high-nuisance samples, introducing selection bias
+  - When nuisance and signal are highly collinear, residualization removes genuine
+    signal variance alongside nuisance, attenuating true effects
+  - Band-pass filtering applied after spike removal can propagate artifacts across
+    the concatenated timepoints if spike boundaries are not handled with sufficient
+    guard intervals
 sources:
 - id: PMC-3811142
-  title: An improved framework for confound regression and filtering for control of motion artifact in
-    the preprocessing of resting-state functional connectivity data
+  title: An improved framework for confound regression and filtering for control of
+    motion artifact in the preprocessing of resting-state functional connectivity
+    data
   url: https://doi.org/10.1016/j.neuroimage.2012.08.052
 solves:
 - P-an-improved-framework-for-confound-regression-and-filter
@@ -187,6 +211,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

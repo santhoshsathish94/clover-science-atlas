@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-2916661
 kind: solved_problem
-title: 'Efficacy and Safety of Exercise Training in Patients With Chronic Heart Failure: HF-ACTION Randomized
-  Controlled Trial'
+title: 'Efficacy and Safety of Exercise Training in Patients With Chronic Heart Failure:
+  HF-ACTION Randomized Controlled Trial'
 year: 2009
 streams:
 - medicine
@@ -13,153 +13,172 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d9cff58b5be463022a6e715e5d89c8565a29bfceaf543c5ca927189b06daf889
-one_sentence_insight: Structured aerobic exercise added to optimal medical therapy in 2331 heart failure
-  patients was safe but yielded only a borderline nonsignificant mortality-hospitalization benefit that
-  became significant after covariate adjustment.
-the_trick: The trial used a large, adequately powered multicenter design with blinded endpoint adjudication
-  and a protocol-specified covariate-adjustment strategy that selected only the most highly prognostic
-  baseline variables (all with P < .001) via treatment-blinded stepwise selection. Adjusting for duration
-  of cardiopulmonary exercise test, LVEF, Beck Depression Inventory II score, and history of atrial fibrillation
-  or flutter sharpened the comparison between like-risk patients, shifting the primary endpoint from HR
-  0.93 (P = .13) to HR 0.89 (P = .03).
-counterfactual: Without the covariate adjustment for the four highly prognostic baseline factors, both
-  the primary composite endpoint and the cardiovascular mortality or heart failure hospitalization endpoint
-  would have remained nonsignificant, leaving exercise training with no demonstrated clinical benefit
-  in this landmark trial.
+one_sentence_insight: Structured aerobic exercise added to optimal medical therapy
+  in 2331 heart failure patients was safe but yielded only a borderline nonsignificant
+  mortality-hospitalization benefit that became significant after covariate adjustment.
+the_trick: The trial used a large, adequately powered multicenter design with blinded
+  endpoint adjudication and a protocol-specified covariate-adjustment strategy that
+  selected only the most highly prognostic baseline variables (all with P < .001)
+  via treatment-blinded stepwise selection. Adjusting for duration of cardiopulmonary
+  exercise test, LVEF, Beck Depression Inventory II score, and history of atrial fibrillation
+  or flutter sharpened the comparison between like-risk patients, shifting the primary
+  endpoint from HR 0.93 (P = .13) to HR 0.89 (P = .03).
+counterfactual: Without the covariate adjustment for the four highly prognostic baseline
+  factors, both the primary composite endpoint and the cardiovascular mortality or
+  heart failure hospitalization endpoint would have remained nonsignificant, leaving
+  exercise training with no demonstrated clinical benefit in this landmark trial.
 enabling_conditions:
-- Large sample size (2331 patients) providing 90% power to detect an 11% reduction in the 2-year primary
-  endpoint rate
-- Blinded clinical endpoint committee adjudication of deaths and cardiovascular hospitalizations despite
-  unblinded behavioral intervention
-- Protocol-specified treatment-blinded stepwise covariate selection retaining only variables with P <
-  .001 prognostic value
-- Baseline cardiopulmonary exercise testing to screen for arrhythmias, ischemia, and to establish safe
-  training heart rate ranges
-- Guideline-based medical therapy optimization in both arms (95% on β-blocker and ACE inhibitor/ARB, 45%
-  with ICD or biventricular pacemaker)
-- Structured adherence monitoring with biweekly calls for the first 9 months and provided home exercise
-  equipment
+- Large sample size (2331 patients) providing 90% power to detect an 11% reduction
+  in the 2-year primary endpoint rate
+- Blinded clinical endpoint committee adjudication of deaths and cardiovascular hospitalizations
+  despite unblinded behavioral intervention
+- Protocol-specified treatment-blinded stepwise covariate selection retaining only
+  variables with P < .001 prognostic value
+- Baseline cardiopulmonary exercise testing to screen for arrhythmias, ischemia, and
+  to establish safe training heart rate ranges
+- Guideline-based medical therapy optimization in both arms (95% on β-blocker and
+  ACE inhibitor/ARB, 45% with ICD or biventricular pacemaker)
+- Structured adherence monitoring with biweekly calls for the first 9 months and provided
+  home exercise equipment
 problem_structure:
-  objects: Time-to-event outcomes (all-cause mortality, all-cause hospitalization, cardiovascular mortality,
-    heart failure hospitalization) in a randomized cohort of 2331 medically stable outpatients with chronic
-    heart failure and reduced ejection fraction (median LVEF 25%).
-  unknown: The hazard ratio for the composite of all-cause mortality or all-cause hospitalization comparing
-    structured exercise training plus usual care versus usual care alone, and whether covariate adjustment
-    meaningfully changes the estimate.
-  constraints: Patients must have NYHA class II–IV symptoms despite at least 6 weeks of optimal heart
-    failure therapy; the intervention is inherently unblinded (behavioral), requiring blinded endpoint
-    adjudication; covariate adjustment must be pre-specified and treatment-blinded to avoid post-hoc cherry-picking;
-    adherence declines over time, attenuating the effective dose.
-  objective: Determine whether structured aerobic exercise training reduces the rate of all-cause mortality
-    or all-cause hospitalization compared to usual care alone, with secondary interest in cardiovascular-specific
-    endpoints.
-  regime: Large-sample randomized controlled trial regime (N = 2331) with median follow-up of approximately
-    2.5 years, powered to detect an 11% relative risk reduction at 90% power for a time-to-event composite
-    endpoint.
-  invariants: Both arms receive guideline-based medical therapy; randomization is 1:1; endpoint adjudication
-    is blinded to treatment assignment; the covariate-adjustment model is selected via treatment-blinded
-    stepwise procedure retaining only P < .001 predictors.
+  objects: Time-to-event outcomes (all-cause mortality, all-cause hospitalization,
+    cardiovascular mortality, heart failure hospitalization) in a randomized cohort
+    of 2331 medically stable outpatients with chronic heart failure and reduced ejection
+    fraction (median LVEF 25%).
+  unknown: The hazard ratio for the composite of all-cause mortality or all-cause
+    hospitalization comparing structured exercise training plus usual care versus
+    usual care alone, and whether covariate adjustment meaningfully changes the estimate.
+  constraints: Patients must have NYHA class II–IV symptoms despite at least 6 weeks
+    of optimal heart failure therapy; the intervention is inherently unblinded (behavioral),
+    requiring blinded endpoint adjudication; covariate adjustment must be pre-specified
+    and treatment-blinded to avoid post-hoc cherry-picking; adherence declines over
+    time, attenuating the effective dose.
+  objective: Determine whether structured aerobic exercise training reduces the rate
+    of all-cause mortality or all-cause hospitalization compared to usual care alone,
+    with secondary interest in cardiovascular-specific endpoints.
+  regime: Large-sample randomized controlled trial regime (N = 2331) with median follow-up
+    of approximately 2.5 years, powered to detect an 11% relative risk reduction at
+    90% power for a time-to-event composite endpoint.
+  invariants: Both arms receive guideline-based medical therapy; randomization is
+    1:1; endpoint adjudication is blinded to treatment assignment; the covariate-adjustment
+    model is selected via treatment-blinded stepwise procedure retaining only P <
+    .001 predictors.
 failed_attempts:
-- approach: Small single-center trials of exercise training in heart failure without adequate control
-    groups
+- approach: Small single-center trials of exercise training in heart failure without
+    adequate control groups
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Previous studies were relatively small single-center trials that lacked adequate statistical
-    power to evaluate mortality and morbidity endpoints and often lacked an adequate control group, making
-    it impossible to distinguish a true treatment effect from confounding or chance.
+  why_it_failed: Previous studies were relatively small single-center trials that
+    lacked adequate statistical power to evaluate mortality and morbidity endpoints
+    and often lacked an adequate control group, making it impossible to distinguish
+    a true treatment effect from confounding or chance.
   span: s:008
 - approach: Meta-analyses pooling results from underpowered individual trials
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Two recent meta-analyses suggested improved survival and decreased hospitalizations,
-    but these pooled results from underpowered individual trials could not substitute for a large randomized
-    controlled trial because the individual studies lacked the sample sizes needed to detect clinically
-    meaningful differences in hard endpoints.
+  why_it_failed: Two recent meta-analyses suggested improved survival and decreased
+    hospitalizations, but these pooled results from underpowered individual trials
+    could not substitute for a large randomized controlled trial because the individual
+    studies lacked the sample sizes needed to detect clinically meaningful differences
+    in hard endpoints.
   span: s:006
-- approach: Clinical reluctance to prescribe exercise due to safety concerns in fragile heart failure
-    populations
+- approach: Clinical reluctance to prescribe exercise due to safety concerns in fragile
+    heart failure populations
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Heart failure patients face a 100-fold increased risk for myocardial infarction and 50-fold
-    increased risk of sudden death when sedentary exercisers initiate training, and no large trial had
-    provided robust safety data to counteract this perceptual barrier, leaving clinicians unable to make
-    an evidence-based risk-benefit judgment.
+  why_it_failed: Heart failure patients face a 100-fold increased risk for myocardial
+    infarction and 50-fold increased risk of sudden death when sedentary exercisers
+    initiate training, and no large trial had provided robust safety data to counteract
+    this perceptual barrier, leaving clinicians unable to make an evidence-based risk-benefit
+    judgment.
   span: s:007
 operator_interface:
   requires:
-  - A large randomized controlled trial with adequate power to detect clinically meaningful differences
-    in hard endpoints
-  - A set of baseline covariates with strong prognostic value (P < .001) identifiable via treatment-blinded
-    selection
+  - A large randomized controlled trial with adequate power to detect clinically meaningful
+    differences in hard endpoints
+  - A set of baseline covariates with strong prognostic value (P < .001) identifiable
+    via treatment-blinded selection
   - Blinded endpoint adjudication to reduce ascertainment bias in an unblinded intervention
   - Stable baseline medical therapy applied uniformly across arms
   produces:
-  - A covariate-adjusted hazard ratio with sharpened comparison between like-risk patients
-  - Safety verification that the intervention does not produce excess adverse events relative to control
+  - A covariate-adjusted hazard ratio with sharpened comparison between like-risk
+    patients
+  - Safety verification that the intervention does not produce excess adverse events
+    relative to control
   conflicts_with:
-  - When adherence to the intervention declines substantially over follow-up, attenuating the treatment
-    stimulus
-  - When contamination (control-arm adoption of the intervention) is high, diluting the observed effect
-  - When the covariate-adjusted significance is the sole basis for claiming benefit, the result is fragile
-    and may not replicate without adjustment
+  - When adherence to the intervention declines substantially over follow-up, attenuating
+    the treatment stimulus
+  - When contamination (control-arm adoption of the intervention) is high, diluting
+    the observed effect
+  - When the covariate-adjusted significance is the sole basis for claiming benefit,
+    the result is fragile and may not replicate without adjustment
 operator_card:
   operator_class: partialling_out
-  abstract_form: 'Residualize a noisy treatment-effect estimate on a small set of highly prognostic baseline
-    covariates selected via treatment-blinded stepwise procedure, reducing residual variance in the outcome
-    model and sharpening the treatment contrast between like-risk units.
+  abstract_form: 'Residualize a noisy treatment-effect estimate on a small set of
+    highly prognostic baseline covariates selected via treatment-blinded stepwise
+    procedure, reducing residual variance in the outcome model and sharpening the
+    treatment contrast between like-risk units.
 
     '
-  before_state: 'A large randomized trial yields a borderline-nonsignificant hazard ratio (HR ≈ 0.93,
-    P = .13) for the primary composite endpoint, with substantial unexplained heterogeneity in baseline
-    risk across participants that inflates residual variance in the survival model.
+  before_state: 'A large randomized trial yields a borderline-nonsignificant hazard
+    ratio (HR ≈ 0.93, P = .13) for the primary composite endpoint, with substantial
+    unexplained heterogeneity in baseline risk across participants that inflates residual
+    variance in the survival model.
 
     '
-  obstacle: 'Residual confounding by strongly predictive baseline covariates (e.g., disease severity,
-    psychological state, comorbidity history) adds noise to the treatment-arm contrast, preventing detection
-    of a modest but real treatment effect even with adequate sample size.
+  obstacle: 'Residual confounding by strongly predictive baseline covariates (e.g.,
+    disease severity, psychological state, comorbidity history) adds noise to the
+    treatment-arm contrast, preventing detection of a modest but real treatment effect
+    even with adequate sample size.
 
     '
-  transformation: 'Identify the subset of baseline covariates with the strongest prognostic signal (all
-    P < .001) via a treatment-blinded stepwise selection procedure, then include these covariates in the
-    Cox proportional-hazards model, effectively partialling out their contribution to outcome variance
-    and isolating the treatment-specific hazard ratio.
+  transformation: 'Identify the subset of baseline covariates with the strongest prognostic
+    signal (all P < .001) via a treatment-blinded stepwise selection procedure, then
+    include these covariates in the Cox proportional-hazards model, effectively partialling
+    out their contribution to outcome variance and isolating the treatment-specific
+    hazard ratio.
 
     '
-  invariant_exploited: 'Frisch–Waugh–Lovell theorem: in a linear (or proportional-hazards) model, the
-    coefficient on the treatment variable is invariant to which other covariates are included, but the
-    residual variance—and hence the standard error and statistical power—depends on how much outcome variance
-    is explained by the included covariates.
+  invariant_exploited: 'Frisch–Waugh–Lovell theorem: in a linear (or proportional-hazards)
+    model, the coefficient on the treatment variable is invariant to which other covariates
+    are included, but the residual variance—and hence the standard error and statistical
+    power—depends on how much outcome variance is explained by the included covariates.
 
     '
-  cost_paid: 'Variance inflation proportional to 1/(1 − R²_partial) for each partialled-out covariate;
-    in this case the four selected covariates were strongly prognostic so variance reduction dominated,
-    but if covariates were only weakly prognostic the adjustment would inflate variance and risk false-positive
-    findings. Additionally, post-hoc covariate adjustment shifts the epistemic burden: the unadjusted
-    result remains the conservative primary estimate, and the adjusted result requires justification that
-    covariate selection was blinded and prespecified.
+  cost_paid: 'Variance inflation proportional to 1/(1 − R²_partial) for each partialled-out
+    covariate; in this case the four selected covariates were strongly prognostic
+    so variance reduction dominated, but if covariates were only weakly prognostic
+    the adjustment would inflate variance and risk false-positive findings. Additionally,
+    post-hoc covariate adjustment shifts the epistemic burden: the unadjusted result
+    remains the conservative primary estimate, and the adjusted result requires justification
+    that covariate selection was blinded and prespecified.
 
     '
   preconditions:
-  - A sufficiently large sample to support multivariable adjustment without overfitting (events-per-covariate
-    ratio adequate)
-  - Baseline covariates must be measured before randomization or treatment assignment to avoid post-treatment
-    conditioning
-  - Covariate selection must be blinded to treatment assignment to prevent selection bias
-  - The intervention must be safe enough to administer at scale so that the trial is adequately powered
+  - A sufficiently large sample to support multivariable adjustment without overfitting
+    (events-per-covariate ratio adequate)
+  - Baseline covariates must be measured before randomization or treatment assignment
+    to avoid post-treatment conditioning
+  - Covariate selection must be blinded to treatment assignment to prevent selection
+    bias
+  - The intervention must be safe enough to administer at scale so that the trial
+    is adequately powered
   failure_modes:
-  - If adherence to the intervention declines substantially over follow-up, the effective dose received
-    is lower than prescribed, attenuating the true treatment effect toward the null regardless of covariate
-    adjustment
-  - If contamination is high (control arm adopts the intervention), the contrast between arms narrows
-    and the adjusted HR may still be nonsignificant
-  - If the selected covariates are only weakly prognostic, the variance inflation from partialling out
-    can widen confidence intervals and produce spurious significance through model misspecification
-  - If covariate selection is not blinded or is post-hoc without prespecification, the adjusted result
-    is vulnerable to data-dredging bias and should be treated as hypothesis-generating only
+  - If adherence to the intervention declines substantially over follow-up, the effective
+    dose received is lower than prescribed, attenuating the true treatment effect
+    toward the null regardless of covariate adjustment
+  - If contamination is high (control arm adopts the intervention), the contrast between
+    arms narrows and the adjusted HR may still be nonsignificant
+  - If the selected covariates are only weakly prognostic, the variance inflation
+    from partialling out can widen confidence intervals and produce spurious significance
+    through model misspecification
+  - If covariate selection is not blinded or is post-hoc without prespecification,
+    the adjusted result is vulnerable to data-dredging bias and should be treated
+    as hypothesis-generating only
 sources:
 - id: PMC-2916661
-  title: 'Efficacy and Safety of Exercise Training in Patients With Chronic Heart Failure: HF-ACTION Randomized
-    Controlled Trial'
+  title: 'Efficacy and Safety of Exercise Training in Patients With Chronic Heart
+    Failure: HF-ACTION Randomized Controlled Trial'
   url: https://doi.org/10.1001/jama.2009.454
 solves:
 - P-efficacy-and-safety-of-exercise-training-in-patients-wit
@@ -203,6 +222,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

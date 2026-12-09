@@ -12,138 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: e427f3ffb583fd582b7f76c54482dd036f9e099c43854ccf48eb2756f787be9a
-one_sentence_insight: Proksee unifies bacterial genome assembly, annotation, and visualization into a
-  single interactive circular map so researchers never leave one context to interpret results.
-the_trick: A custom tool framework called Prokan, described via YAML manifests and wrapped in Conda or
-  Docker, lets any third-party bioinformatics tool run as either a server-based or client-based job through
-  a Sidekiq + Redis distributed queue. Every tool's output is immediately rendered as a layer on the same
-  CGView.js interactive circular genome map, so users add, compare, and evaluate analyses sequentially
-  without switching tools or reconciling incompatible file formats.
-counterfactual: Without the map-centric integration, a researcher must run SPAdes, Prokka, BLAST, and
-  other tools independently, manually reconcile their heterogeneous outputs, and rely on static viewers
-  like BRIG or CGView Server that cannot zoom to individual base pairs or sequentially layer new analysis
-  tracks onto an existing genome view.
+one_sentence_insight: Proksee unifies bacterial genome assembly, annotation, and visualization
+  into a single interactive circular map so researchers never leave one context to
+  interpret results.
+the_trick: A custom tool framework called Prokan, described via YAML manifests and
+  wrapped in Conda or Docker, lets any third-party bioinformatics tool run as either
+  a server-based or client-based job through a Sidekiq + Redis distributed queue.
+  Every tool's output is immediately rendered as a layer on the same CGView.js interactive
+  circular genome map, so users add, compare, and evaluate analyses sequentially without
+  switching tools or reconciling incompatible file formats.
+counterfactual: Without the map-centric integration, a researcher must run SPAdes,
+  Prokka, BLAST, and other tools independently, manually reconcile their heterogeneous
+  outputs, and rely on static viewers like BRIG or CGView Server that cannot zoom
+  to individual base pairs or sequentially layer new analysis tracks onto an existing
+  genome view.
 enabling_conditions:
-- CGView.js provides a browser-native interactive circular map with zoom-to-base-pair resolution and a
-  JSON-based feature schema that accepts arbitrary annotation layers.
-- Prokan's YAML-described tool manifests abstract Conda and Docker packaging so third-party tools run
-  uniformly on distributed worker servers without custom integration code.
-- Sidekiq + Redis job queues separate initial map creation from subsequent analysis jobs, preventing long-running
-  tools from blocking the visualization frontend.
-- A Snakemake-generated reference database of 117 species provides assembly quality benchmarks, with NCBI
-  exclusion criteria as a fallback for unlisted species.
+- CGView.js provides a browser-native interactive circular map with zoom-to-base-pair
+  resolution and a JSON-based feature schema that accepts arbitrary annotation layers.
+- Prokan's YAML-described tool manifests abstract Conda and Docker packaging so third-party
+  tools run uniformly on distributed worker servers without custom integration code.
+- Sidekiq + Redis job queues separate initial map creation from subsequent analysis
+  jobs, preventing long-running tools from blocking the visualization frontend.
+- A Snakemake-generated reference database of 117 species provides assembly quality
+  benchmarks, with NCBI exclusion criteria as a fallback for unlisted species.
 problem_structure:
-  objects: Bacterial genome assemblies represented as sets of contigs (ordered nucleotide sequences),
-    annotated features (CDS, rRNA, tRNA, etc.), and derived analysis results (BLAST hits, GC skew, resistance
-    gene calls).
-  unknown: The coherent biological interpretation of a genome—gene locations, evolutionary relationships,
-    virulence and resistance determinants—encoded as a unified, navigable map rather than scattered file
-    outputs.
-  constraints: Input formats are heterogeneous (FASTQ, FASTA, GenBank, NCBI accessions, JSON archives);
-    upload caps are 1 GB for reads and 10 million bases for contigs; assembly is restricted to Illumina
-    short reads; each tool has its own parameter space, operating environment, and output schema.
-  objective: Minimize the number of context switches, format conversions, and manual reconciliation steps
-    a researcher needs to go from raw sequencing data to an integrated, interactive genome map with layered
-    analysis results.
-  regime: Routine high-throughput bacterial genomics where genome sizes range from ~500 kb to ~10 Mb,
-    contig counts from 1 to thousands, and the number of available analysis tools continues to grow.
-  invariants: Total genome length equals the sum of contig lengths; feature coordinates are 1-based inclusive
-    within their parent contig; N50 and L50 are monotone functions of the sorted contig-length distribution;
-    map JSON is a deterministic function of the genome and annotation state.
+  objects: Bacterial genome assemblies represented as sets of contigs (ordered nucleotide
+    sequences), annotated features (CDS, rRNA, tRNA, etc.), and derived analysis results
+    (BLAST hits, GC skew, resistance gene calls).
+  unknown: The coherent biological interpretation of a genome—gene locations, evolutionary
+    relationships, virulence and resistance determinants—encoded as a unified, navigable
+    map rather than scattered file outputs.
+  constraints: Input formats are heterogeneous (FASTQ, FASTA, GenBank, NCBI accessions,
+    JSON archives); upload caps are 1 GB for reads and 10 million bases for contigs;
+    assembly is restricted to Illumina short reads; each tool has its own parameter
+    space, operating environment, and output schema.
+  objective: Minimize the number of context switches, format conversions, and manual
+    reconciliation steps a researcher needs to go from raw sequencing data to an integrated,
+    interactive genome map with layered analysis results.
+  regime: Routine high-throughput bacterial genomics where genome sizes range from
+    ~500 kb to ~10 Mb, contig counts from 1 to thousands, and the number of available
+    analysis tools continues to grow.
+  invariants: Total genome length equals the sum of contig lengths; feature coordinates
+    are 1-based inclusive within their parent contig; N50 and L50 are monotone functions
+    of the sorted contig-length distribution; map JSON is a deterministic function
+    of the genome and annotation state.
 failed_attempts:
 - approach: BRIG (Blast Ring Image Generator), a GUI wrapper around CGView
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: BRIG produced only static circular maps with no ability to rapidly zoom to the DNA level
-    or to sequentially add and evaluate new analysis results in context, forcing researchers to regenerate
-    the entire map for each additional analysis layer.
+  why_it_failed: BRIG produced only static circular maps with no ability to rapidly
+    zoom to the DNA level or to sequentially add and evaluate new analysis results
+    in context, forcing researchers to regenerate the entire map for each additional
+    analysis layer.
   span: s:031
 - approach: CGView Server, the original web-based static map generator
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: CGView Server generated static maps that could not be interactively explored at base-pair
-    resolution and did not support layering multiple analysis outputs onto a single view, leaving researchers
-    to manually compare results across separate static images.
+  why_it_failed: CGView Server generated static maps that could not be interactively
+    explored at base-pair resolution and did not support layering multiple analysis
+    outputs onto a single view, leaving researchers to manually compare results across
+    separate static images.
   span: s:033
-- approach: BV-BRC (BioSource Virtual Brain Resource Center), separate web services for assembly, annotation,
-    and comparison
+- approach: BV-BRC (BioSource Virtual Brain Resource Center), separate web services
+    for assembly, annotation, and comparison
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: BV-BRC provided individual web-based services for assembly, annotation, and comparison
-    but did not unify them into a single interactive map-centric workflow, so researchers still had to
-    move between separate service pages and reconcile outputs by hand.
+  why_it_failed: BV-BRC provided individual web-based services for assembly, annotation,
+    and comparison but did not unify them into a single interactive map-centric workflow,
+    so researchers still had to move between separate service pages and reconcile
+    outputs by hand.
   span: s:033
-- approach: Running SPAdes, Prokka, BLAST, and other tools independently in separate environments
+- approach: Running SPAdes, Prokka, BLAST, and other tools independently in separate
+    environments
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The abundance of available tools, each with different capabilities, limitations, operating
-    environments, and complex analysis parameters, overwhelmed researchers who lacked specialized training,
-    and integrating their heterogeneous outputs into a coherent picture required manual effort that scaled
-    poorly with the number of analyses.
+  why_it_failed: The abundance of available tools, each with different capabilities,
+    limitations, operating environments, and complex analysis parameters, overwhelmed
+    researchers who lacked specialized training, and integrating their heterogeneous
+    outputs into a coherent picture required manual effort that scaled poorly with
+    the number of analyses.
   span: s:006
 operator_interface:
   requires:
-  - A set of heterogeneous analysis tools, each describable via a declarative schema (YAML) with defined
-    inputs, outputs, and execution environment (Conda/Docker)
-  - A shared coordinate system (circular or linear map) onto which all tool outputs can be projected as
-    layered tracks
-  - A distributed job queue capable of separating initial-rendering tasks from subsequent analysis tasks
-    to avoid blocking the primary view
+  - A set of heterogeneous analysis tools, each describable via a declarative schema
+    (YAML) with defined inputs, outputs, and execution environment (Conda/Docker)
+  - A shared coordinate system (circular or linear map) onto which all tool outputs
+    can be projected as layered tracks
+  - A distributed job queue capable of separating initial-rendering tasks from subsequent
+    analysis tasks to avoid blocking the primary view
   produces:
-  - A single interactive visualization where results from multiple independent tools are sequentially
-    layered, zoomable to base-pair resolution, and comparable side-by-side on the same coordinate frame
-  - Structured report cards per tool output with options to promote features onto the shared map
+  - A single interactive visualization where results from multiple independent tools
+    are sequentially layered, zoomable to base-pair resolution, and comparable side-by-side
+    on the same coordinate frame
+  - Structured report cards per tool output with options to promote features onto
+    the shared map
   conflicts_with:
   - Input data exceeding the upload cap (1 GB for reads, 10M bases for contigs)
-  - Tool dependencies incompatible with the Conda/Docker packaging environments supported by the framework
-  - Sequencing technologies not covered by the implemented assembly pipeline (e.g., long-read-only inputs
-    without a corresponding assembler)
+  - Tool dependencies incompatible with the Conda/Docker packaging environments supported
+    by the framework
+  - Sequencing technologies not covered by the implemented assembly pipeline (e.g.,
+    long-read-only inputs without a corresponding assembler)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous pipeline of N independent computational tools, each with its own interface,
-    environment, and output schema, is reduced to a single unified interactive interface by wrapping each
-    tool in a declarative schema and projecting all outputs onto one shared coordinate system with layered
-    tracks.
+  abstract_form: 'A heterogeneous pipeline of N independent computational tools, each
+    with its own interface, environment, and output schema, is reduced to a single
+    unified interactive interface by wrapping each tool in a declarative schema and
+    projecting all outputs onto one shared coordinate system with layered tracks.
 
     '
-  before_state: 'N independent tools (assembly, annotation, analysis, visualization) each requiring separate
-    invocation, parameter configuration, environment setup, and output interpretation, with no shared
-    coordinate frame for comparing results.
+  before_state: 'N independent tools (assembly, annotation, analysis, visualization)
+    each requiring separate invocation, parameter configuration, environment setup,
+    and output interpretation, with no shared coordinate frame for comparing results.
 
     '
-  obstacle: 'The combinatorial explosion of tool interfaces, parameter spaces, and output formats creates
-    an integration barrier that overwhelms users; static visualization tools cannot sequentially layer
-    or interactively explore results from multiple tools on a single view.
+  obstacle: 'The combinatorial explosion of tool interfaces, parameter spaces, and
+    output formats creates an integration barrier that overwhelms users; static visualization
+    tools cannot sequentially layer or interactively explore results from multiple
+    tools on a single view.
 
     '
-  transformation: 'Each tool is described via a declarative schema (YAML) specifying inputs, outputs,
-    and execution environment; a distributed job queue orchestrates execution; all outputs are projected
-    onto a shared interactive coordinate system (circular/linear map) as layered, zoomable tracks, reducing
-    N tool interfaces to one unified interactive view.
+  transformation: 'Each tool is described via a declarative schema (YAML) specifying
+    inputs, outputs, and execution environment; a distributed job queue orchestrates
+    execution; all outputs are projected onto a shared interactive coordinate system
+    (circular/linear map) as layered, zoomable tracks, reducing N tool interfaces
+    to one unified interactive view.
 
     '
-  invariant_exploited: 'All tool outputs share a common underlying coordinate system (genomic positions),
-    enabling lossless projection of heterogeneous results onto a single spatial frame without information
-    loss.
+  invariant_exploited: 'All tool outputs share a common underlying coordinate system
+    (genomic positions), enabling lossless projection of heterogeneous results onto
+    a single spatial frame without information loss.
 
     '
-  cost_paid: 'Infrastructure cost of maintaining distributed worker servers, job queues (Redis/Sidekiq),
-    and Conda/Docker packaging for each tool; upload size caps (1 GB reads, 10M bases contigs); dependency
-    on packaging environment stability for third-party tool compatibility.
+  cost_paid: 'Infrastructure cost of maintaining distributed worker servers, job queues
+    (Redis/Sidekiq), and Conda/Docker packaging for each tool; upload size caps (1
+    GB reads, 10M bases contigs); dependency on packaging environment stability for
+    third-party tool compatibility.
 
     '
   preconditions:
-  - Each tool must be wrappable in a declarative schema with well-defined inputs and outputs
+  - Each tool must be wrappable in a declarative schema with well-defined inputs and
+    outputs
   - A shared coordinate system must exist onto which all tool outputs can be mapped
-  - A distributed job queue must be available to manage concurrent tool execution without blocking the
-    primary visualization
+  - A distributed job queue must be available to manage concurrent tool execution
+    without blocking the primary visualization
   failure_modes:
   - Input data exceeds upload size limits, preventing ingestion
-  - Third-party tool dependencies break within the Conda/Docker packaging environment, causing execution
-    failure
-  - Sequencing technology not supported by the implemented assembly pipeline, blocking initial map generation
-  - Shared coordinate system is insufficient to represent a tool's output (e.g., non-spatial results like
-    phylogenetic trees), requiring out-of-map interpretation
+  - Third-party tool dependencies break within the Conda/Docker packaging environment,
+    causing execution failure
+  - Sequencing technology not supported by the implemented assembly pipeline, blocking
+    initial map generation
+  - Shared coordinate system is insufficient to represent a tool's output (e.g., non-spatial
+    results like phylogenetic trees), requiring out-of-map interpretation
 sources:
 - id: PMC-10320063
   title: 'Proksee: in-depth characterization and visualization of bacterial genomes'
@@ -189,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

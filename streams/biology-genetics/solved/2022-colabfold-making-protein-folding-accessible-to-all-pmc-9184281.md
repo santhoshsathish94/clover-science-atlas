@@ -12,136 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e57d1b7e9409749284bf62e2b326fe1e0e633e69efd919470cdd3321dcb86948
-one_sentence_insight: ColabFold replaces slow profile-HMM homology searches with the fast MMseqs2 engine
-  and compresses environmental databases, achieving near-equivalent accuracy at roughly 90-fold speed-up.
-the_trick: The bottleneck in protein structure prediction was not the neural network but the MSA generation
-  step, which dominated run time; ColabFold swaps in MMseqs2 for homology search and merges BFD/MGnify
-  databases from 2.5 billion down to 513 million sequences, cutting RAM from ~517 GB to 84 GB. A cluster-consensus
-  expansion strategy searches only 29.3 million UniRef30 consensus sequences instead of 277.5 million
-  full UniRef100 sequences, yielding a ~9.5-fold search-space reduction, while JAX model reuse via length-sorted
-  padding and early stopping at pLDDT ≥ 85 eliminates redundant compilation and inference.
-counterfactual: Without MMseqs2's speed and the database compression, researchers would need over 2 TB
-  of storage and multi-hour search times per protein, locking them out of state-of-the-art structure prediction
-  and making batch proteome-scale work infeasible on a single GPU.
+one_sentence_insight: ColabFold replaces slow profile-HMM homology searches with the
+  fast MMseqs2 engine and compresses environmental databases, achieving near-equivalent
+  accuracy at roughly 90-fold speed-up.
+the_trick: The bottleneck in protein structure prediction was not the neural network
+  but the MSA generation step, which dominated run time; ColabFold swaps in MMseqs2
+  for homology search and merges BFD/MGnify databases from 2.5 billion down to 513
+  million sequences, cutting RAM from ~517 GB to 84 GB. A cluster-consensus expansion
+  strategy searches only 29.3 million UniRef30 consensus sequences instead of 277.5
+  million full UniRef100 sequences, yielding a ~9.5-fold search-space reduction, while
+  JAX model reuse via length-sorted padding and early stopping at pLDDT ≥ 85 eliminates
+  redundant compilation and inference.
+counterfactual: Without MMseqs2's speed and the database compression, researchers
+  would need over 2 TB of storage and multi-hour search times per protein, locking
+  them out of state-of-the-art structure prediction and making batch proteome-scale
+  work infeasible on a single GPU.
 enabling_conditions:
-- MMseqs2 provides 40–60-fold faster homology search than HMMer/HHblits while maintaining prediction quality
-- BFD and MGnify databases can be merged and compressed to 513 million sequences fitting in 84 GB RAM
-- UniRef30 cluster-consensus sequences (29.3M) serve as a compact proxy for full UniRef100 (277.5M) during
-  initial search rounds
-- JAX-compiled models can be reused across sequences of similar length by padding inputs by 10% and sorting
-  by length
-- Early stopping at pLDDT ≥ 85 sacrifices only ~1 point of average confidence for massive throughput gains
+- MMseqs2 provides 40–60-fold faster homology search than HMMer/HHblits while maintaining
+  prediction quality
+- BFD and MGnify databases can be merged and compressed to 513 million sequences fitting
+  in 84 GB RAM
+- UniRef30 cluster-consensus sequences (29.3M) serve as a compact proxy for full UniRef100
+  (277.5M) during initial search rounds
+- JAX-compiled models can be reused across sequences of similar length by padding
+  inputs by 10% and sorting by length
+- Early stopping at pLDDT ≥ 85 sacrifices only ~1 point of average confidence for
+  massive throughput gains
 problem_structure:
-  objects: Protein amino acid sequences, multiple sequence alignments (MSAs) built from environmental
-    databases (UniRef, BFD, MGnify), profile HMMs, and deep neural network models (AlphaFold2 JAX-compiled).
-  unknown: The three-dimensional structure (atomic coordinates) of a protein given its amino acid sequence,
-    mediated through MSA-derived evolutionary features.
-  constraints: MSA generation must search billions of environmental sequences; databases require >2 TB
-    storage and ~517 GB RAM in raw form; JAX models recompile for each new sequence length (~7 min overhead);
-    GPU memory limits constrain batch size and sequence length.
-  objective: Maximize prediction accuracy (TM-score, GDT_TS) while minimizing wall-clock time and hardware
-    requirements per prediction, enabling accessible proteome-scale structure prediction.
-  regime: Proteome-scale batch prediction on single-GPU workstations with limited RAM, targeting proteins
-    of ~1,000 residues or fewer, operating in the regime where MSA generation dominates total runtime.
-  invariants: The evolutionary coupling signal encoded in MSAs is the primary determinant of prediction
-    accuracy; MSA diversity across sequence-identity buckets is necessary for correct contact prediction;
-    the neural network architecture and weights remain fixed — only the input pipeline changes.
+  objects: Protein amino acid sequences, multiple sequence alignments (MSAs) built
+    from environmental databases (UniRef, BFD, MGnify), profile HMMs, and deep neural
+    network models (AlphaFold2 JAX-compiled).
+  unknown: The three-dimensional structure (atomic coordinates) of a protein given
+    its amino acid sequence, mediated through MSA-derived evolutionary features.
+  constraints: MSA generation must search billions of environmental sequences; databases
+    require >2 TB storage and ~517 GB RAM in raw form; JAX models recompile for each
+    new sequence length (~7 min overhead); GPU memory limits constrain batch size
+    and sequence length.
+  objective: Maximize prediction accuracy (TM-score, GDT_TS) while minimizing wall-clock
+    time and hardware requirements per prediction, enabling accessible proteome-scale
+    structure prediction.
+  regime: Proteome-scale batch prediction on single-GPU workstations with limited
+    RAM, targeting proteins of ~1,000 residues or fewer, operating in the regime where
+    MSA generation dominates total runtime.
+  invariants: The evolutionary coupling signal encoded in MSAs is the primary determinant
+    of prediction accuracy; MSA diversity across sequence-identity buckets is necessary
+    for correct contact prediction; the neural network architecture and weights remain
+    fixed — only the input pipeline changes.
 failed_attempts:
-- approach: AlphaFold2 default pipeline using HMMer and HHblits for homology search against full environmental
-    databases
+- approach: AlphaFold2 default pipeline using HMMer and HHblits for homology search
+    against full environmental databases
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Searching billions of metagenomic and transcriptomic proteins with sensitive profile
-    HMM methods took hours per protein and required over 2 TB of storage, making the MSA generation step
-    the dominant bottleneck rather than neural network inference.
+  why_it_failed: Searching billions of metagenomic and transcriptomic proteins with
+    sensitive profile HMM methods took hours per protein and required over 2 TB of
+    storage, making the MSA generation step the dominant bottleneck rather than neural
+    network inference.
   span: s:004
-- approach: AlphaFold-Colab notebook searching only against UniRef90 and an eightfold-reduced environmental
-    database
+- approach: AlphaFold-Colab notebook searching only against UniRef90 and an eightfold-reduced
+    environmental database
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The reduced database produced less accurate predictions while still requiring long search
-    times, failing to achieve both accessibility and accuracy simultaneously.
+  why_it_failed: The reduced database produced less accurate predictions while still
+    requiring long search times, failing to achieve both accessibility and accuracy
+    simultaneously.
   span: s:005
 - approach: Raw BFD and MGnify environmental databases loaded without compression
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The combined BFD and MGnify databases required approximately 517 GB of RAM for headers
-    and sequences alone, making them impractical for most research setups.
+  why_it_failed: The combined BFD and MGnify databases required approximately 517
+    GB of RAM for headers and sequences alone, making them impractical for most research
+    setups.
   span: s:028
 - approach: AlphaFold2 JAX-compiled models recompiling for every new sequence length
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Each new sequence length triggered a full JAX recompilation costing approximately 7 minutes
-    per prediction when no templates were used, wasting significant compute on redundant compilation.
+  why_it_failed: Each new sequence length triggered a full JAX recompilation costing
+    approximately 7 minutes per prediction when no templates were used, wasting significant
+    compute on redundant compilation.
   span: s:039
 operator_interface:
   requires:
-  - A large reference database of related items (≥10^8) searchable by sequence/profile similarity
-  - A downstream inference model that accepts reduced-size feature sets (e.g., MSA-derived profiles)
+  - A large reference database of related items (≥10^8) searchable by sequence/profile
+    similarity
+  - A downstream inference model that accepts reduced-size feature sets (e.g., MSA-derived
+    profiles)
   - Ability to sort or pad queries by a length-like parameter to amortize compilation
   produces:
-  - A compact, diversity-filtered feature set (MSA) of bounded size suitable for downstream inference
-  - A throughput-optimized inference pipeline with amortized compilation cost and optional early termination
+  - A compact, diversity-filtered feature set (MSA) of bounded size suitable for downstream
+    inference
+  - A throughput-optimized inference pipeline with amortized compilation cost and
+    optional early termination
   conflicts_with:
   - Targets where critical homologs fall below the diversity-bucket filter threshold
-  - Downstream models requiring exhaustive (unfiltered) feature sets for correctness guarantees
+  - Downstream models requiring exhaustive (unfiltered) feature sets for correctness
+    guarantees
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Replace an exhaustive search over a massive reference set with a hierarchical strategy
-    — cluster-consensus pre-filtering, diversity-bucketed subset selection, and length-sorted batch amortization
-    — that reduces the effective search and inference cost by orders of magnitude while bounding the information
-    loss to a controlled, empirically small fraction.
+  abstract_form: 'Replace an exhaustive search over a massive reference set with a
+    hierarchical strategy — cluster-consensus pre-filtering, diversity-bucketed subset
+    selection, and length-sorted batch amortization — that reduces the effective search
+    and inference cost by orders of magnitude while bounding the information loss
+    to a controlled, empirically small fraction.
 
     '
-  before_state: 'A single query must be matched against a reference database of ~10^9 elements using a
-    sensitive profile-search method; the full database requires ~500 GB RAM; each query-length change
-    triggers a ~7-minute recompilation of the downstream inference model; total wall-clock time per query
-    is dominated by search, not inference.
+  before_state: 'A single query must be matched against a reference database of ~10^9
+    elements using a sensitive profile-search method; the full database requires ~500
+    GB RAM; each query-length change triggers a ~7-minute recompilation of the downstream
+    inference model; total wall-clock time per query is dominated by search, not inference.
 
     '
-  obstacle: 'The reference database is too large to search exhaustively within acceptable time or memory
-    budgets, and the downstream model recompiles for every distinct input dimension, compounding the per-query
-    cost; naive subsampling of the database degrades downstream accuracy unpredictably.
+  obstacle: 'The reference database is too large to search exhaustively within acceptable
+    time or memory budgets, and the downstream model recompiles for every distinct
+    input dimension, compounding the per-query cost; naive subsampling of the database
+    degrades downstream accuracy unpredictably.
 
     '
-  transformation: 'Three-stage divide-and-conquer: (1) Search only cluster-consensus representatives (~10%
-    of full set), then expand hits to full cluster members — a ~N/C-fold search-space reduction. (2) Merge
-    and compress the reference database by assigning elements to clusters at a similarity threshold and
-    retaining only the most diverse representatives per identity bucket, reducing size ~5× and RAM ~6×.
-    (3) For inference, pad inputs to a common length, sort by length, compile one model and swap weights,
-    and halt early when a confidence threshold is met — amortizing compilation and skipping redundant
-    inference passes.
+  transformation: 'Three-stage divide-and-conquer: (1) Search only cluster-consensus
+    representatives (~10% of full set), then expand hits to full cluster members —
+    a ~N/C-fold search-space reduction. (2) Merge and compress the reference database
+    by assigning elements to clusters at a similarity threshold and retaining only
+    the most diverse representatives per identity bucket, reducing size ~5× and RAM
+    ~6×. (3) For inference, pad inputs to a common length, sort by length, compile
+    one model and swap weights, and halt early when a confidence threshold is met
+    — amortizing compilation and skipping redundant inference passes.
 
     '
-  invariant_exploited: 'Cluster-consensus sequences preserve the profile-HMM signal needed for downstream
-    hit detection; diversity-bucketed selection preserves coverage across the full similarity spectrum
-    (0.0–1.0 identity), ensuring that no similarity regime is entirely discarded; padding is a lossless
-    extension that does not alter the learned function within the original support.
+  invariant_exploited: 'Cluster-consensus sequences preserve the profile-HMM signal
+    needed for downstream hit detection; diversity-bucketed selection preserves coverage
+    across the full similarity spectrum (0.0–1.0 identity), ensuring that no similarity
+    regime is entirely discarded; padding is a lossless extension that does not alter
+    the learned function within the original support.
 
     '
-  cost_paid: '~5× reduction in database size and ~6× reduction in RAM at the cost of discarding ~80% of
-    reference sequences; ~10× search-space reduction at the cost of relying on cluster representatives
-    as proxies; early stopping sacrifices ~1 point of average confidence score; diversity filtering can
-    discard rare but critical homologs for specific targets (observed TM-score drop from 0.872 to 0.457
+  cost_paid: '~5× reduction in database size and ~6× reduction in RAM at the cost
+    of discarding ~80% of reference sequences; ~10× search-space reduction at the
+    cost of relying on cluster representatives as proxies; early stopping sacrifices
+    ~1 point of average confidence score; diversity filtering can discard rare but
+    critical homologs for specific targets (observed TM-score drop from 0.872 to 0.457
     on one CASP14 target).
 
     '
   preconditions:
-  - The reference database admits a meaningful clustering at a chosen similarity threshold (e.g., >30%
-    identity, 90% coverage)
-  - The downstream model's accuracy is robust to moderate reductions in input feature diversity (empirically
-    verified)
+  - The reference database admits a meaningful clustering at a chosen similarity threshold
+    (e.g., >30% identity, 90% coverage)
+  - The downstream model's accuracy is robust to moderate reductions in input feature
+    diversity (empirically verified)
   - Queries can be grouped by a length-like parameter to amortize compilation
-  - A confidence metric is available to enable early stopping without unbounded accuracy loss
+  - A confidence metric is available to enable early stopping without unbounded accuracy
+    loss
   failure_modes:
-  - When the critical homolog for a target is a singleton outside any retained cluster representative,
-    the diversity filter discards it and downstream accuracy collapses for that target
-  - When the downstream model is highly sensitive to exact input dimension (no padding tolerance), the
-    compilation-amortization strategy fails
-  - When the reference database lacks cluster structure (e.g., highly divergent families), cluster-consensus
-    pre-filtering loses too much signal
-  - ? When the expanded database introduces noise from irrelevant sources, accuracy can degrade relative
-      to a smaller, more focused database (observed
+  - When the critical homolog for a target is a singleton outside any retained cluster
+    representative, the diversity filter discards it and downstream accuracy collapses
+    for that target
+  - When the downstream model is highly sensitive to exact input dimension (no padding
+    tolerance), the compilation-amortization strategy fails
+  - When the reference database lacks cluster structure (e.g., highly divergent families),
+    cluster-consensus pre-filtering loses too much signal
+  - ? When the expanded database introduces noise from irrelevant sources, accuracy
+      can degrade relative to a smaller, more focused database (observed
     : 0.818 vs 0.826 TM-score)
 sources:
 - id: PMC-9184281
@@ -189,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

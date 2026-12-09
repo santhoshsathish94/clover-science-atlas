@@ -12,15 +12,19 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6b4ef39b103155b9cf3aa4fd619743debf6e6b98807396acb89f83e74756d881
-one_sentence_insight: Optically reactivating a sparse, activity-tagged population of dentate gyrus neurons
-  is sufficient to trigger the full behavioral output of the specific fear memory those neurons encoded.
-the_trick: Couple a tetracycline-responsive ChR2 construct to the c-fos promoter in transgenic mice so
-  that only neurons active during fear conditioning express the light-sensitive ion channel, then reactivate
-  those exact cells with blue light in a novel context to evoke memory recall. The doxycycline gate ensures
-  expression is silenced outside the learning window, confining the optogenetic tool to the sparse engram.
-counterfactual: Without activity-dependent labeling, light would activate arbitrary DG cells unrelated
-  to the fear memory, producing no freezing — as confirmed by no-shock and EYFP-only control groups that
-  underwent identical procedures but showed chance-level responses.
+one_sentence_insight: Optically reactivating a sparse, activity-tagged population
+  of dentate gyrus neurons is sufficient to trigger the full behavioral output of
+  the specific fear memory those neurons encoded.
+the_trick: Couple a tetracycline-responsive ChR2 construct to the c-fos promoter in
+  transgenic mice so that only neurons active during fear conditioning express the
+  light-sensitive ion channel, then reactivate those exact cells with blue light in
+  a novel context to evoke memory recall. The doxycycline gate ensures expression
+  is silenced outside the learning window, confining the optogenetic tool to the sparse
+  engram.
+counterfactual: Without activity-dependent labeling, light would activate arbitrary
+  DG cells unrelated to the fear memory, producing no freezing — as confirmed by no-shock
+  and EYFP-only control groups that underwent identical procedures but showed chance-level
+  responses.
 enabling_conditions:
 - c-fos-tTA transgenic mice providing activity-dependent transcriptional gating
 - Doxycycline-inducible TRE switch to restrict ChR2 expression to the learning window
@@ -28,112 +32,129 @@ enabling_conditions:
 - Chronic optical fiber implant enabling in vivo light delivery in a novel context
 - Sparse engram property of DG granule cells (2–4% recruitment per context)
 problem_structure:
-  objects: A sparse population of dentate gyrus granule cells (2–4% of total) tagged during a defined
-    learning window, each either member or non-member of the fear-encoding engram set.
-  unknown: Whether optogenetic reactivation of the tagged set is sufficient to produce the behavioral
-    output (freezing) of the encoded memory, as opposed to merely being necessary.
-  constraints: Only cells active during fear conditioning can be labeled; background activity during the
-    off-Dox window introduces noise by labeling non-fear cells; ChR2 expression decays over ~30 days;
-    hippocampal engrams are contextual, not modality-specific.
-  objective: Demonstrate causal sufficiency — that light-driven activation of the engram alone reproduces
-    the full memory-associated behavior in a novel context.
-  regime: In vivo rodent hippocampal circuit level; sparse-coding regime where engram cells are a small
-    minority of the local population; single-session conditioning with multi-day testing windows.
-  invariants: The engram set is context-specific and non-overlapping across distinct contexts; freezing
-    is the invariant behavioral readout; the set-membership relationship between labeled cells and the
-    fear engram is fixed at conditioning time.
+  objects: A sparse population of dentate gyrus granule cells (2–4% of total) tagged
+    during a defined learning window, each either member or non-member of the fear-encoding
+    engram set.
+  unknown: Whether optogenetic reactivation of the tagged set is sufficient to produce
+    the behavioral output (freezing) of the encoded memory, as opposed to merely being
+    necessary.
+  constraints: Only cells active during fear conditioning can be labeled; background
+    activity during the off-Dox window introduces noise by labeling non-fear cells;
+    ChR2 expression decays over ~30 days; hippocampal engrams are contextual, not
+    modality-specific.
+  objective: Demonstrate causal sufficiency — that light-driven activation of the
+    engram alone reproduces the full memory-associated behavior in a novel context.
+  regime: In vivo rodent hippocampal circuit level; sparse-coding regime where engram
+    cells are a small minority of the local population; single-session conditioning
+    with multi-day testing windows.
+  invariants: The engram set is context-specific and non-overlapping across distinct
+    contexts; freezing is the invariant behavioral readout; the set-membership relationship
+    between labeled cells and the fear engram is fixed at conditioning time.
 failed_attempts:
-- approach: Broad expression of ChR2 in all dentate gyrus neurons without activity-dependent gating.
+- approach: Broad expression of ChR2 in all dentate gyrus neurons without activity-dependent
+    gating.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Broad opsin expression activates irrelevant cells alongside the sparse engram, making
-    it impossible to attribute any behavioral response to the specific memory-encoding population rather
-    than to random co-activation of non-engram cells.
+  why_it_failed: Broad opsin expression activates irrelevant cells alongside the sparse
+    engram, making it impossible to attribute any behavioral response to the specific
+    memory-encoding population rather than to random co-activation of non-engram cells.
   span: s:004
-- approach: Ablation or pharmacological inactivation of tagged engram populations to test memory necessity.
+- approach: Ablation or pharmacological inactivation of tagged engram populations
+    to test memory necessity.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior studies demonstrated necessity by erasing the memory response when tagged cells
-    were destroyed or silenced, but necessity alone cannot establish sufficiency — the critical missing
-    observable was whether activating those same cells could drive the memory output.
+  why_it_failed: Prior studies demonstrated necessity by erasing the memory response
+    when tagged cells were destroyed or silenced, but necessity alone cannot establish
+    sufficiency — the critical missing observable was whether activating those same
+    cells could drive the memory output.
   span: s:002
-- approach: Constitutive (non-inducible) opsin expression driven directly by the c-fos promoter without
-    a doxycycline gate.
+- approach: Constitutive (non-inducible) opsin expression driven directly by the c-fos
+    promoter without a doxycycline gate.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without the doxycycline pharmacological switch, c-fos promoter activity cannot be temporally
-    gated, so ChR2 expression would persist in any cell that fires at any time, contaminating the engram
-    label with cells active outside the fear-conditioning window.
+  why_it_failed: Without the doxycycline pharmacological switch, c-fos promoter activity
+    cannot be temporally gated, so ChR2 expression would persist in any cell that
+    fires at any time, contaminating the engram label with cells active outside the
+    fear-conditioning window.
   span: s:005
 operator_interface:
   requires:
-  - A sparse, identifiable subset of elements within a larger population that can be selectively tagged
-    during an encoding event via an activity-gated molecular switch
-  - An external actuation mechanism (e.g., optical, chemical) that can selectively perturb only the tagged
-    subset without affecting untagged elements
-  - A pharmacological or environmental gate that confines the tagging window to a defined temporal interval
-  - A measurable behavioral or functional output that can be attributed to the perturbed subset
+  - A sparse, identifiable subset of elements within a larger population that can
+    be selectively tagged during an encoding event via an activity-gated molecular
+    switch
+  - An external actuation mechanism (e.g., optical, chemical) that can selectively
+    perturb only the tagged subset without affecting untagged elements
+  - A pharmacological or environmental gate that confines the tagging window to a
+    defined temporal interval
+  - A measurable behavioral or functional output that can be attributed to the perturbed
+    subset
   produces:
-  - Causal sufficiency proof that the tagged subset alone can drive a specific output, distinguishing
-    it from mere necessity
-  - A reproducible, context-specific mapping from a tagged element set to a functional readout, validated
-    by negative controls
+  - Causal sufficiency proof that the tagged subset alone can drive a specific output,
+    distinguishing it from mere necessity
+  - A reproducible, context-specific mapping from a tagged element set to a functional
+    readout, validated by negative controls
   conflicts_with:
-  - When tagging is non-selective (constitutive expression), activating arbitrary elements produces no
-    specific output
-  - When the actuation window exceeds the persistence of the molecular tag, the tagged set becomes stale
-    and the mapping degrades
-  - When parallel redundant pathways exist downstream, activating one tagged subset may be insufficient
-    to produce the full output if other pathways compensate
+  - When tagging is non-selective (constitutive expression), activating arbitrary
+    elements produces no specific output
+  - When the actuation window exceeds the persistence of the molecular tag, the tagged
+    set becomes stale and the mapping degrades
+  - When parallel redundant pathways exist downstream, activating one tagged subset
+    may be insufficient to produce the full output if other pathways compensate
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively tag a sparse, activity-correlated subset of a larger population via a gated
-    molecular switch during an encoding event, then externally actuate only the tagged subset to demonstrate
-    causal sufficiency for a specific output.
+  abstract_form: 'Selectively tag a sparse, activity-correlated subset of a larger
+    population via a gated molecular switch during an encoding event, then externally
+    actuate only the tagged subset to demonstrate causal sufficiency for a specific
+    output.
 
     '
-  before_state: 'A large population of elements where a sparse subset is hypothesized to encode a specific
-    memory or function, but only correlational or necessity evidence exists (e.g., ablation reduces output).
+  before_state: 'A large population of elements where a sparse subset is hypothesized
+    to encode a specific memory or function, but only correlational or necessity evidence
+    exists (e.g., ablation reduces output).
 
     '
-  obstacle: 'Necessity of a subset does not imply sufficiency; broad actuation of the full population
-    activates irrelevant elements and produces no specific output, leaving the causal link between the
-    sparse subset and the output unproven.
+  obstacle: 'Necessity of a subset does not imply sufficiency; broad actuation of
+    the full population activates irrelevant elements and produces no specific output,
+    leaving the causal link between the sparse subset and the output unproven.
 
     '
-  transformation: 'Couple an activity-gated promoter to a transgene encoding an external actuator (e.g.,
-    light-sensitive ion channel) behind a pharmacological switch, so that only elements active during
-    a defined window express the actuator; then selectively actuate the tagged subset to test whether
-    it alone drives the target output.
+  transformation: 'Couple an activity-gated promoter to a transgene encoding an external
+    actuator (e.g., light-sensitive ion channel) behind a pharmacological switch,
+    so that only elements active during a defined window express the actuator; then
+    selectively actuate the tagged subset to test whether it alone drives the target
+    output.
 
     '
-  invariant_exploited: 'Sparsity and set-membership: the tagged subset is a strict, non-overlapping subset
-    of the population, and the output is a deterministic function of whether the actuated set intersects
-    the encoding set — enabling a clean set-membership sufficiency test.
+  invariant_exploited: 'Sparsity and set-membership: the tagged subset is a strict,
+    non-overlapping subset of the population, and the output is a deterministic function
+    of whether the actuated set intersects the encoding set — enabling a clean set-membership
+    sufficiency test.
 
     '
-  cost_paid: 'Background activity during the off-gate period introduces noise by labeling non-target elements,
-    diluting the signal-to-noise ratio of the evoked output; the molecular tag has a finite temporal window
-    (days, not permanent), limiting the experimental timeframe.
+  cost_paid: 'Background activity during the off-gate period introduces noise by labeling
+    non-target elements, diluting the signal-to-noise ratio of the evoked output;
+    the molecular tag has a finite temporal window (days, not permanent), limiting
+    the experimental timeframe.
 
     '
   preconditions:
-  - A sparse, activity-dependent molecular marker exists for the target population (e.g., immediate early
-    gene expression)
-  - A pharmacological gate (e.g., inducible repressor) can temporally restrict transgene expression to
-    a defined window
-  - An external actuation modality (e.g., optogenetics) can selectively perturb only the tagged subset
-    with spatial and temporal precision
-  - A quantifiable, context-specific output readout exists that can distinguish target from non-target
-    activation
+  - A sparse, activity-dependent molecular marker exists for the target population
+    (e.g., immediate early gene expression)
+  - A pharmacological gate (e.g., inducible repressor) can temporally restrict transgene
+    expression to a defined window
+  - An external actuation modality (e.g., optogenetics) can selectively perturb only
+    the tagged subset with spatial and temporal precision
+  - A quantifiable, context-specific output readout exists that can distinguish target
+    from non-target activation
   failure_modes:
-  - Non-selective (constitutive) expression activates the full population, destroying subset specificity
-    and yielding no differential output
-  - Excessive off-gate duration causes background labeling of non-target elements, reducing evoked output
-    magnitude
-  - Redundant parallel pathways downstream of the tagged subset can compensate, making the tagged subset
-    appear insufficient even when it is part of the encoding circuit
-  - Tag persistence decays over time, closing the experimental window and preventing late-stage actuation
+  - Non-selective (constitutive) expression activates the full population, destroying
+    subset specificity and yielding no differential output
+  - Excessive off-gate duration causes background labeling of non-target elements,
+    reducing evoked output magnitude
+  - Redundant parallel pathways downstream of the tagged subset can compensate, making
+    the tagged subset appear insufficient even when it is part of the encoding circuit
+  - Tag persistence decays over time, closing the experimental window and preventing
+    late-stage actuation
 sources:
 - id: PMC-3331914
   title: Optogenetic stimulation of a hippocampal engram activates fear memory recall
@@ -177,6 +198,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

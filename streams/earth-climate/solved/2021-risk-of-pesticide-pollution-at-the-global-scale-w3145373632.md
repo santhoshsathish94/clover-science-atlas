@@ -12,146 +12,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7724d46db1367d71cea53a21212d10573a026d065de887c2100e5d716fb01175
-one_sentence_insight: A hierarchical risk-aggregation pipeline coupling a global crop-specific pesticide
-  database with compartmental fate models mapped worldwide pollution risk for 92 active ingredients across
-  168 countries.
-the_trick: 'The authors built a three-layer pipeline: first, PEST-CHEMGRIDS supplied georeferenced, crop-specific
-  annual application rates for 95 active ingredients at 5 arc-minute resolution; second, a spatially explicit
-  environmental model predicted concentrations in four compartments (groundwater, surface water, soil,
-  atmosphere) using globally gridded soil, hydrological, and climate covariates; third, a hierarchical
-  aggregation scheme computed risk quotients per active ingredient, summed them within each compartment,
-  log-transformed the sum into a "risk point," and took the maximum across compartments as the final risk
-  score.'
-counterfactual: Without PEST-CHEMGRIDS providing crop-specific, georeferenced application rates covering
-  ~84% of global pesticide mass, the spatially explicit fate model would have had no input data to parameterize
-  predicted environmental concentrations at any grid cell, making continent-scale risk mapping impossible.
+one_sentence_insight: A hierarchical risk-aggregation pipeline coupling a global crop-specific
+  pesticide database with compartmental fate models mapped worldwide pollution risk
+  for 92 active ingredients across 168 countries.
+the_trick: 'The authors built a three-layer pipeline: first, PEST-CHEMGRIDS supplied
+  georeferenced, crop-specific annual application rates for 95 active ingredients
+  at 5 arc-minute resolution; second, a spatially explicit environmental model predicted
+  concentrations in four compartments (groundwater, surface water, soil, atmosphere)
+  using globally gridded soil, hydrological, and climate covariates; third, a hierarchical
+  aggregation scheme computed risk quotients per active ingredient, summed them within
+  each compartment, log-transformed the sum into a "risk point," and took the maximum
+  across compartments as the final risk score.'
+counterfactual: Without PEST-CHEMGRIDS providing crop-specific, georeferenced application
+  rates covering ~84% of global pesticide mass, the spatially explicit fate model
+  would have had no input data to parameterize predicted environmental concentrations
+  at any grid cell, making continent-scale risk mapping impossible.
 enabling_conditions:
-- PEST-CHEMGRIDS database supplying crop-specific georeferenced annual application rates for 95 active
-  ingredients on 175 crops at 5 arc-minute resolution
-- Globally gridded environmental covariate layers (soil porosity, bulk density, field capacity, organic
-  carbon, water table depth, net recharge, rainfall, evapotranspiration, temperature, slope)
-- Ecotoxicological PNEC values available for all 92 active ingredients from unified databases
-- Hierarchical risk-aggregation scheme (PURE decision-support system) enabling mixture risk quantification
-  via log-transformed summed risk quotients
+- PEST-CHEMGRIDS database supplying crop-specific georeferenced annual application
+  rates for 95 active ingredients on 175 crops at 5 arc-minute resolution
+- Globally gridded environmental covariate layers (soil porosity, bulk density, field
+  capacity, organic carbon, water table depth, net recharge, rainfall, evapotranspiration,
+  temperature, slope)
+- Ecotoxicological PNEC values available for all 92 active ingredients from unified
+  databases
+- Hierarchical risk-aggregation scheme (PURE decision-support system) enabling mixture
+  risk quantification via log-transformed summed risk quotients
 problem_structure:
-  objects: 92 active ingredients, each with physicochemical properties (degradation rate, volatility,
-    adsorption coefficient) and ecotoxicological endpoints (PNEC), applied across 175 crop types on a
-    global 5 arc-minute grid (~10 km × 10 km cells) spanning 168 countries.
-  unknown: A per-grid-cell risk score (RS) representing the maximum log-transformed sum of risk quotients
-    across four environmental compartments, plus a certainty index quantifying confidence in each cell's
-    risk classification.
-  constraints: Each grid cell contains multiple crops receiving multiple active ingredients, so application
-    rates cannot be reduced to a single scalar per cell; PECs refer to conditions immediately after a
-    single annual application (no chronic accumulation); risk quotients must be aggregated across mixtures
-    within compartments before cross-compartment comparison.
-  objective: Map the global geography of pesticide pollution risk by computing a risk score per grid cell
-    and classifying cells into negligible, low, medium, or high risk categories, then overlaying risk
-    maps with biodiversity data.
-  regime: Global scale at 5 arc-minute spatial resolution (~10 km × 10 km at the equator), annual application
-    frequency, covering ~84% of global pesticide mass in 2015 across 168 countries.
-  invariants: Risk quotient is always PEC/PNEC (dimensionless); risk points are log₁₀ of summed risk quotients
-    within a compartment; the final risk score is the maximum risk point across all four compartments;
-    risk classification thresholds are fixed (RS ≤ 0 negligible, 0 < RS ≤ 1 low, 1 < RS ≤ 3 medium, RS
-    > 3 high).
+  objects: 92 active ingredients, each with physicochemical properties (degradation
+    rate, volatility, adsorption coefficient) and ecotoxicological endpoints (PNEC),
+    applied across 175 crop types on a global 5 arc-minute grid (~10 km × 10 km cells)
+    spanning 168 countries.
+  unknown: A per-grid-cell risk score (RS) representing the maximum log-transformed
+    sum of risk quotients across four environmental compartments, plus a certainty
+    index quantifying confidence in each cell's risk classification.
+  constraints: Each grid cell contains multiple crops receiving multiple active ingredients,
+    so application rates cannot be reduced to a single scalar per cell; PECs refer
+    to conditions immediately after a single annual application (no chronic accumulation);
+    risk quotients must be aggregated across mixtures within compartments before cross-compartment
+    comparison.
+  objective: Map the global geography of pesticide pollution risk by computing a risk
+    score per grid cell and classifying cells into negligible, low, medium, or high
+    risk categories, then overlaying risk maps with biodiversity data.
+  regime: Global scale at 5 arc-minute spatial resolution (~10 km × 10 km at the equator),
+    annual application frequency, covering ~84% of global pesticide mass in 2015 across
+    168 countries.
+  invariants: Risk quotient is always PEC/PNEC (dimensionless); risk points are log₁₀
+    of summed risk quotients within a compartment; the final risk score is the maximum
+    risk point across all four compartments; risk classification thresholds are fixed
+    (RS ≤ 0 negligible, 0 < RS ≤ 1 low, 1 < RS ≤ 3 medium, RS > 3 high).
 failed_attempts:
-- approach: Local or regional pesticide risk assessments without global georeferenced application data
+- approach: Local or regional pesticide risk assessments without global georeferenced
+    application data
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior to this work, no comprehensive georeferenced crop-specific global database of pesticide
-    application rates existed, making it impossible to extend risk assessments beyond isolated catchment
-    or regional scales to planetary coverage.
+  why_it_failed: Prior to this work, no comprehensive georeferenced crop-specific
+    global database of pesticide application rates existed, making it impossible to
+    extend risk assessments beyond isolated catchment or regional scales to planetary
+    coverage.
   span: s:009
-- approach: Single application rate assignment per grid cell ignoring multi-crop, multi-AI heterogeneity
+- approach: Single application rate assignment per grid cell ignoring multi-crop,
+    multi-AI heterogeneity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Each grid cell of agricultural land typically consists of multiple crop types receiving
-    applications of multiple active ingredients, making it impossible to assign a single application rate
-    to a location without losing critical mixture information.
+  why_it_failed: Each grid cell of agricultural land typically consists of multiple
+    crop types receiving applications of multiple active ingredients, making it impossible
+    to assign a single application rate to a location without losing critical mixture
+    information.
   span: s:002
-- approach: Global PEC modelling without spatially explicit soil, hydrological, and atmospheric parameterization
+- approach: Global PEC modelling without spatially explicit soil, hydrological, and
+    atmospheric parameterization
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without spatially explicit data on soil properties, groundwater characteristics, and
-    AI physicochemical properties, predictive environmental concentration models could not be parameterized
-    globally across all agricultural grid cells.
+  why_it_failed: Without spatially explicit data on soil properties, groundwater characteristics,
+    and AI physicochemical properties, predictive environmental concentration models
+    could not be parameterized globally across all agricultural grid cells.
   span: s:010
 - approach: Unified risk-quotient calculation from scattered ecotoxicological databases
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The ecotoxicological properties needed to derive Predicted No-Effect Concentrations for
-    all relevant active ingredients were scattered across disparate databases, preventing a unified risk-quotient
-    calculation at planetary scale.
+  why_it_failed: The ecotoxicological properties needed to derive Predicted No-Effect
+    Concentrations for all relevant active ingredients were scattered across disparate
+    databases, preventing a unified risk-quotient calculation at planetary scale.
   span: s:011
 operator_interface:
   requires:
-  - Georeferenced, crop-specific application-rate grid covering the target active ingredients
-  - Spatially explicit environmental covariate layers (soil, hydrological, climatic) at compatible resolution
-  - Physicochemical property table and ecotoxicological threshold (PNEC) for each active ingredient
+  - Georeferenced, crop-specific application-rate grid covering the target active
+    ingredients
+  - Spatially explicit environmental covariate layers (soil, hydrological, climatic)
+    at compatible resolution
+  - Physicochemical property table and ecotoxicological threshold (PNEC) for each
+    active ingredient
   - Defined compartment set with per-compartment fate-model parameterizations
   produces:
   - Per-grid-cell risk score (log-transformed max-across-compartment summed risk quotient)
   - Risk-class classification (negligible / low / medium / high) per cell
   - Certainty index quantifying classification confidence per cell
   conflicts_with:
-  - Chronic accumulation scenarios where single-application PEC assumption underestimates long-term build-up
+  - Chronic accumulation scenarios where single-application PEC assumption underestimates
+    long-term build-up
   - Field-scale heterogeneity below the 5 arc-minute grid resolution
-  - Systems where human-health exposure pathways (air, food, trade) must be included in the risk metric
+  - Systems where human-health exposure pathways (air, food, trade) must be included
+    in the risk metric
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A heterogeneous multi-component risk field is decomposed into per-component, per-compartment
-    risk quotients, aggregated within each compartment by summation and logarithmic compression, then
-    reduced to a single scalar score by taking the maximum across compartments, enabling global-scale
-    mapping from locally parameterized inputs.
+  abstract_form: 'A heterogeneous multi-component risk field is decomposed into per-component,
+    per-compartment risk quotients, aggregated within each compartment by summation
+    and logarithmic compression, then reduced to a single scalar score by taking the
+    maximum across compartments, enabling global-scale mapping from locally parameterized
+    inputs.
 
     '
-  before_state: 'A set of N active ingredients applied across M spatial grid cells, each cell characterized
-    by heterogeneous environmental covariates (soil, hydrology, climate) and each ingredient having distinct
-    physicochemical and ecotoxicological properties; no unified scalar risk metric exists at the global
-    scale.
+  before_state: 'A set of N active ingredients applied across M spatial grid cells,
+    each cell characterized by heterogeneous environmental covariates (soil, hydrology,
+    climate) and each ingredient having distinct physicochemical and ecotoxicological
+    properties; no unified scalar risk metric exists at the global scale.
 
     '
-  obstacle: 'The combinatorial explosion of ingredient × compartment × grid-cell combinations, coupled
-    with the absence of a single comprehensive input database, prevents direct computation of a global
-    risk surface; additionally, mixtures of multiple ingredients in the same cell require a principled
-    aggregation rule that neither double-counts nor cancels contributions.
+  obstacle: 'The combinatorial explosion of ingredient × compartment × grid-cell combinations,
+    coupled with the absence of a single comprehensive input database, prevents direct
+    computation of a global risk surface; additionally, mixtures of multiple ingredients
+    in the same cell require a principled aggregation rule that neither double-counts
+    nor cancels contributions.
 
     '
-  transformation: '(1) For each (ingredient, compartment, cell) triple, compute a risk quotient RQ = predicted_concentration
-    / no_effect_threshold. (2) Within each compartment, sum all RQs to capture mixture effects. (3) Log-transform
-    the sum to compress the dynamic range into a "risk point." (4) Take the maximum risk point across
-    compartments as the cell-level risk score. (5) Classify the score into discrete risk bands.
+  transformation: '(1) For each (ingredient, compartment, cell) triple, compute a
+    risk quotient RQ = predicted_concentration / no_effect_threshold. (2) Within each
+    compartment, sum all RQs to capture mixture effects. (3) Log-transform the sum
+    to compress the dynamic range into a "risk point." (4) Take the maximum risk point
+    across compartments as the cell-level risk score. (5) Classify the score into
+    discrete risk bands.
 
     '
-  invariant_exploited: 'Additivity of risk quotients within a compartment (concentration-addition assumption
-    for mixtures) and the monotonicity of the logarithm, which preserves ordering while compressing scale,
-    allowing a single scalar to rank cells regardless of which compartment dominates.
+  invariant_exploited: 'Additivity of risk quotients within a compartment (concentration-addition
+    assumption for mixtures) and the monotonicity of the logarithm, which preserves
+    ordering while compressing scale, allowing a single scalar to rank cells regardless
+    of which compartment dominates.
 
     '
-  cost_paid: '(a) The concentration-addition assumption ignores synergistic or antagonistic interactions
-    between ingredients. (b) The single-application PEC assumption neglects chronic accumulation over
-    multiple years. (c) The 5 arc-minute grid resolution (~10 km) averages over field-scale heterogeneity.
-    (d) The log-transform compresses high-RQ differences, potentially masking extreme tail risks. (e)
-    Coverage is limited to ~84% of global pesticide mass (95 of all AIs).
+  cost_paid: '(a) The concentration-addition assumption ignores synergistic or antagonistic
+    interactions between ingredients. (b) The single-application PEC assumption neglects
+    chronic accumulation over multiple years. (c) The 5 arc-minute grid resolution
+    (~10 km) averages over field-scale heterogeneity. (d) The log-transform compresses
+    high-RQ differences, potentially masking extreme tail risks. (e) Coverage is limited
+    to ~84% of global pesticide mass (95 of all AIs).
 
     '
   preconditions:
-  - A georeferenced application-rate database covering the dominant active ingredients and crops for the
-    target region
-  - Spatially explicit environmental covariate layers (soil properties, hydrology, climate) at resolution
-    compatible with the application grid
-  - Ecotoxicological thresholds (PNEC) available for each active ingredient in each relevant compartment
-  - Compartment-specific fate models parameterizable from the available covariate layers
+  - A georeferenced application-rate database covering the dominant active ingredients
+    and crops for the target region
+  - Spatially explicit environmental covariate layers (soil properties, hydrology,
+    climate) at resolution compatible with the application grid
+  - Ecotoxicological thresholds (PNEC) available for each active ingredient in each
+    relevant compartment
+  - Compartment-specific fate models parameterizable from the available covariate
+    layers
   failure_modes:
-  - Chronic accumulation: repeated annual applications cause build-up not captured by single-event PEC
-      estimates
-  - Sub-grid heterogeneity: field-scale variation in application rate or soil type is averaged away at
-      coarse resolution
-  - Mixture interaction: synergistic or antagonistic effects between ingredients violate the concentration-addition
-      assumption
-  - Missing ingredients: active ingredients outside the application database are invisible to the risk
-      surface
-  - Compartment coupling: cross-compartment transport (e.g., volatilization then deposition) is not fully
-      captured by independent per-compartment calculations
+  - Chronic accumulation: repeated annual applications cause build-up not captured
+      by single-event PEC estimates
+  - Sub-grid heterogeneity: field-scale variation in application rate or soil type
+      is averaged away at coarse resolution
+  - Mixture interaction: synergistic or antagonistic effects between ingredients violate
+      the concentration-addition assumption
+  - Missing ingredients: active ingredients outside the application database are invisible
+      to the risk surface
+  - Compartment coupling: cross-compartment transport (e.g., volatilization then deposition)
+      is not fully captured by independent per-compartment calculations
 sources:
 - id: W3145373632
   title: Risk of pesticide pollution at the global scale
@@ -197,6 +222,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

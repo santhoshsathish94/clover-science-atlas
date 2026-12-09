@@ -12,139 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f0c1538c98749488c082c8b9d29b9b120a400127a080bfe04ebf196eaf0a5642
-one_sentence_insight: Prefrontal cortex selects task-relevant inputs through context-dependent relaxation
-  dynamics along a line attractor, not by early filtering.
-the_trick: A trained recurrent network reveals that selection occurs via a context-dependent selection
-  vector orthogonal to irrelevant inputs, causing relaxation dynamics that reverse movement along the
-  line attractor caused by irrelevant pulses while preserving relevant ones. The same sensory input produces
-  opposite effects depending on which context-defined selection vector governs the relaxation geometry.
-counterfactual: Without the line attractor and selection vector mechanism, PFC would need to gate irrelevant
-  sensory inputs before they reach the integration stage, but recordings show irrelevant inputs produce
-  comparable neural deflections regardless of context, directly contradicting early gating.
+one_sentence_insight: Prefrontal cortex selects task-relevant inputs through context-dependent
+  relaxation dynamics along a line attractor, not by early filtering.
+the_trick: A trained recurrent network reveals that selection occurs via a context-dependent
+  selection vector orthogonal to irrelevant inputs, causing relaxation dynamics that
+  reverse movement along the line attractor caused by irrelevant pulses while preserving
+  relevant ones. The same sensory input produces opposite effects depending on which
+  context-defined selection vector governs the relaxation geometry.
+counterfactual: Without the line attractor and selection vector mechanism, PFC would
+  need to gate irrelevant sensory inputs before they reach the integration stage,
+  but recordings show irrelevant inputs produce comparable neural deflections regardless
+  of context, directly contradicting early gating.
 enabling_conditions:
 - Recurrent network with nonlinear neurons capable of forming approximate line attractors
 - Contextual input signal that reorients the selection vector between contexts
 - Low-dimensional population readout via linear weighted sum over neuron responses
 - Fixed points approximately arranged along two lines separated along a context axis
 problem_structure:
-  objects: Population neural activity patterns represented as trajectories in a high-dimensional state
-    space, projected onto a low-dimensional subspace spanned by choice, motion-evidence, color-evidence,
-    and context axes.
-  unknown: The dynamical mechanism by which identical sensory stimuli produce different behavioral responses
-    depending on task context, specifically how relevant inputs are selected for integration while irrelevant
-    ones are suppressed.
-  constraints: Context switches must occur rapidly; axis directions for choice, motion, and color are
-    context-invariant; trajectories must separate along a distinct context axis; irrelevant inputs cannot
-    be fully gated before reaching PFC.
-  objective: Identify the population-level dynamical mechanism that explains context-dependent integration
-    of sensory evidence in prefrontal cortex.
-  regime: Perceptual decision-making with two simultaneous evidence streams (motion and color) under two
-    instructed contexts, analyzed via population recordings and trained recurrent network models.
-  invariants: Choice, motion, and color axis directions remain fixed across contexts; only the context
-    axis and selection vector orientation change between contexts.
+  objects: Population neural activity patterns represented as trajectories in a high-dimensional
+    state space, projected onto a low-dimensional subspace spanned by choice, motion-evidence,
+    color-evidence, and context axes.
+  unknown: The dynamical mechanism by which identical sensory stimuli produce different
+    behavioral responses depending on task context, specifically how relevant inputs
+    are selected for integration while irrelevant ones are suppressed.
+  constraints: Context switches must occur rapidly; axis directions for choice, motion,
+    and color are context-invariant; trajectories must separate along a distinct context
+    axis; irrelevant inputs cannot be fully gated before reaching PFC.
+  objective: Identify the population-level dynamical mechanism that explains context-dependent
+    integration of sensory evidence in prefrontal cortex.
+  regime: Perceptual decision-making with two simultaneous evidence streams (motion
+    and color) under two instructed contexts, analyzed via population recordings and
+    trained recurrent network models.
+  invariants: Choice, motion, and color axis directions remain fixed across contexts;
+    only the context axis and selection vector orientation change between contexts.
 failed_attempts:
-- approach: Early selection model — filtering irrelevant inputs before they reach PFC
+- approach: Early selection model — filtering irrelevant inputs before they reach
+    PFC
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Recorded PFC responses showed that irrelevant motion of high coherence elicited a larger
-    deflection along the motion axis than relevant motion of intermediate coherence, yet the former had
-    almost no behavioral effect while the latter had a large effect, making it impossible to attribute
-    context-dependence to pre-PFC gating.
+  why_it_failed: Recorded PFC responses showed that irrelevant motion of high coherence
+    elicited a larger deflection along the motion axis than relevant motion of intermediate
+    coherence, yet the former had almost no behavioral effect while the latter had
+    a large effect, making it impossible to attribute context-dependence to pre-PFC
+    gating.
   span: s:017
-- approach: Direct activation model — relevant input directly elicits a choice-like activation pattern
-    in PFC
+- approach: Direct activation model — relevant input directly elicits a choice-like
+    activation pattern in PFC
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The actual momentary motion input was represented along a direction with little overlap
-    with the choice axis, producing curved trajectories that differed markedly from the straight trajectories
-    predicted by this model.
+  why_it_failed: The actual momentary motion input was represented along a direction
+    with little overlap with the choice axis, producing curved trajectories that differed
+    markedly from the straight trajectories predicted by this model.
   span: s:017
 - approach: Variable choice axes that change direction across contexts
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Data lent little support for variable choice axes; context had no substantial effect
-    on the direction of choice, motion, and color axes, contradicting the assumption that axes themselves
-    reorient across contexts.
+  why_it_failed: Data lent little support for variable choice axes; context had no
+    substantial effect on the direction of choice, motion, and color axes, contradicting
+    the assumption that axes themselves reorient across contexts.
   span: s:018
 operator_interface:
   requires:
-  - A recurrent dynamical system whose fixed points are approximately arranged along a continuous low-dimensional
-    manifold (line attractor)
-  - A context signal that reorients a selection vector orthogonal to the relevant input subspace
-  - Input signals that can be decomposed into components parallel and orthogonal to the selection vector
-    in the ambient state space
-  - Relaxation dynamics that contract toward the line attractor along directions orthogonal to the selection
-    vector
+  - A recurrent dynamical system whose fixed points are approximately arranged along
+    a continuous low-dimensional manifold (line attractor)
+  - A context signal that reorients a selection vector orthogonal to the relevant
+    input subspace
+  - Input signals that can be decomposed into components parallel and orthogonal to
+    the selection vector in the ambient state space
+  - Relaxation dynamics that contract toward the line attractor along directions orthogonal
+    to the selection vector
   produces:
-  - Context-gated integration where identical inputs produce persistent accumulation along the attractor
-    in one context and transient reversal in another
-  - A selection vector whose orientation is context-dependent and orthogonal to the irrelevant input direction
-  - Trajectories in state space that separate by context along a dedicated context axis while sharing
-    a common choice axis
+  - Context-gated integration where identical inputs produce persistent accumulation
+    along the attractor in one context and transient reversal in another
+  - A selection vector whose orientation is context-dependent and orthogonal to the
+    irrelevant input direction
+  - Trajectories in state space that separate by context along a dedicated context
+    axis while sharing a common choice axis
   conflicts_with:
-  - Contexts requiring a rotation of the choice axis itself (the operator assumes a fixed choice axis
-    across contexts)
-  - Systems where irrelevant inputs are fully gated before reaching the integrator (the operator requires
-    irrelevant inputs to arrive and be reversed by relaxation)
-  - Tasks demanding exact (not approximate) line attractors, where drift along the manifold would accumulate
-    error
+  - Contexts requiring a rotation of the choice axis itself (the operator assumes
+    a fixed choice axis across contexts)
+  - Systems where irrelevant inputs are fully gated before reaching the integrator
+    (the operator requires irrelevant inputs to arrive and be reversed by relaxation)
+  - Tasks demanding exact (not approximate) line attractors, where drift along the
+    manifold would accumulate error
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'A recurrent dynamical system with a continuous line-attractor fixed-point manifold and
-    a context-dependent selection vector exploits orthogonal relaxation dynamics to selectively integrate
-    relevant inputs along the attractor while reversing irrelevant inputs, achieving context-gated accumulation
-    without early filtering.
+  abstract_form: 'A recurrent dynamical system with a continuous line-attractor fixed-point
+    manifold and a context-dependent selection vector exploits orthogonal relaxation
+    dynamics to selectively integrate relevant inputs along the attractor while reversing
+    irrelevant inputs, achieving context-gated accumulation without early filtering.
 
     '
-  before_state: 'A recurrent system receiving multiple simultaneous input streams, where identical inputs
-    must produce different integrated outcomes depending on a contextual control signal, and where the
-    naive expectation is that irrelevant inputs must be filtered before integration.
+  before_state: 'A recurrent system receiving multiple simultaneous input streams,
+    where identical inputs must produce different integrated outcomes depending on
+    a contextual control signal, and where the naive expectation is that irrelevant
+    inputs must be filtered before integration.
 
     '
-  obstacle: 'The early-selection hypothesis requires that irrelevant inputs be gated before reaching the
-    integrator, but empirical observations show irrelevant inputs produce comparable neural deflections
-    regardless of context, and the magnitude of any reduction is too small to account for behavioral effects—meaning
-    the system cannot rely on pre-integration filtering.
+  obstacle: 'The early-selection hypothesis requires that irrelevant inputs be gated
+    before reaching the integrator, but empirical observations show irrelevant inputs
+    produce comparable neural deflections regardless of context, and the magnitude
+    of any reduction is too small to account for behavioral effects—meaning the system
+    cannot rely on pre-integration filtering.
 
     '
-  transformation: 'The system''s fixed points are arranged along an approximate line attractor (a continuous
-    manifold of marginally stable states along a choice axis). Context reorients a selection vector **s**
-    such that relaxation dynamics contract toward the attractor along directions orthogonal to **s**.
-    Relevant inputs, orthogonal to **s**, project onto the choice axis and are integrated persistently;
-    irrelevant inputs, parallel to **s**, are reversed by relaxation and leave no persistent trace.
+  transformation: 'The system''s fixed points are arranged along an approximate line
+    attractor (a continuous manifold of marginally stable states along a choice axis).
+    Context reorients a selection vector **s** such that relaxation dynamics contract
+    toward the attractor along directions orthogonal to **s**. Relevant inputs, orthogonal
+    to **s**, project onto the choice axis and are integrated persistently; irrelevant
+    inputs, parallel to **s**, are reversed by relaxation and leave no persistent
+    trace.
 
     '
-  invariant_exploited: 'Orthogonality between the selection vector and the relevant input direction: the
-    relaxation path is always orthogonal to **s**, so inputs parallel to **s** are annihilated by contraction
-    while inputs orthogonal to **s** survive and accumulate along the line attractor. The choice axis
-    direction is invariant across contexts; only the selection vector orientation changes.
+  invariant_exploited: 'Orthogonality between the selection vector and the relevant
+    input direction: the relaxation path is always orthogonal to **s**, so inputs
+    parallel to **s** are annihilated by contraction while inputs orthogonal to **s**
+    survive and accumulate along the line attractor. The choice axis direction is
+    invariant across contexts; only the selection vector orientation changes.
 
     '
-  cost_paid: 'The line attractor is approximate, not exact—responses along the manifold drift over time,
-    limiting integration duration. The mechanism requires a dedicated context axis in state space, consuming
-    representational capacity. Relaxation is not instantaneous: transient arcs away from the choice axis
-    during stimulus presentation mean the system does not achieve perfect linear integration of inputs
-    in real time.
+  cost_paid: 'The line attractor is approximate, not exact—responses along the manifold
+    drift over time, limiting integration duration. The mechanism requires a dedicated
+    context axis in state space, consuming representational capacity. Relaxation is
+    not instantaneous: transient arcs away from the choice axis during stimulus presentation
+    mean the system does not achieve perfect linear integration of inputs in real
+    time.
 
     '
   preconditions:
-  - The recurrent system must possess a continuous or quasi-continuous manifold of fixed points (line
-    attractor) along at least one dimension
-  - A context signal must exist that can reorient the selection vector between distinct input subspaces
-  - Input dimensions must be separable into relevant and irrelevant subspaces relative to the selection
-    vector
-  - Relaxation dynamics must contract toward the line attractor on a timescale compatible with the integration
-    window
+  - The recurrent system must possess a continuous or quasi-continuous manifold of
+    fixed points (line attractor) along at least one dimension
+  - A context signal must exist that can reorient the selection vector between distinct
+    input subspaces
+  - Input dimensions must be separable into relevant and irrelevant subspaces relative
+    to the selection vector
+  - Relaxation dynamics must contract toward the line attractor on a timescale compatible
+    with the integration window
   failure_modes:
-  - If the line attractor is not sufficiently flat (i.e., has significant curvature or restoring force
-    along the manifold), accumulated evidence drifts back, corrupting integration
-  - If the selection vector does not cleanly separate relevant from irrelevant inputs (partial overlap),
-    integration leaks—irrelevant inputs produce spurious accumulation proportional to their projection
-    onto the choice axis
-  - If contexts require a rotation of the choice axis itself rather than just reorientation of the selection
-    vector, the fixed-axis assumption breaks and the mechanism cannot explain the behavior
-  - Scalability to very large numbers of input dimensions may degrade orthogonality of the selection vector
-    to all irrelevant subspaces simultaneously
+  - If the line attractor is not sufficiently flat (i.e., has significant curvature
+    or restoring force along the manifold), accumulated evidence drifts back, corrupting
+    integration
+  - If the selection vector does not cleanly separate relevant from irrelevant inputs
+    (partial overlap), integration leaks—irrelevant inputs produce spurious accumulation
+    proportional to their projection onto the choice axis
+  - If contexts require a rotation of the choice axis itself rather than just reorientation
+    of the selection vector, the fixed-axis assumption breaks and the mechanism cannot
+    explain the behavior
+  - Scalability to very large numbers of input dimensions may degrade orthogonality
+    of the selection vector to all irrelevant subspaces simultaneously
 sources:
 - id: PMC-4121670
   title: Context-dependent computation by recurrent dynamics in prefrontal cortex
@@ -190,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2055948489
 kind: solved_problem
-title: Proton-Mediated Chemistry and Catalysis in a Self-Assembled Supramolecular Host
+title: Proton-Mediated Chemistry and Catalysis in a Self-Assembled Supramolecular
+  Host
 year: 2009
 streams:
 - chemistry
@@ -12,137 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2d1b7a317c8433ac6c1e16db176db81fc5aeab2f245916e36bdf5cd39243c5aa
-one_sentence_insight: A self-assembled gallium host cavity stabilizes protonated intermediates by up to
-  4.5 pKₐ units, enabling acid-catalyzed hydrolysis reactions to proceed with up to 3900-fold acceleration
-  even in basic solution.
-the_trick: Encapsulation inside the polyanionic [Ga4L6]12- cavity raises the effective basicity of cationic
-  guests, so a protonated transition state that is thermodynamically inaccessible at high pH in bulk solution
-  becomes stabilized inside the hydrophobic cavity. This allows reactions requiring monocationic intermediates
-  to proceed under basic conditions by shifting the mechanism from A-1 to A-SE2 or A-2 pathways. The product
-  is designed to be anionic (formate), which cannot rebind to the polyanionic host, avoiding product inhibition.
-counterfactual: Without the host cavity's thermodynamic stabilization of protonated species, orthoformates
-  and acetals remain stable in neutral or basic solution and cannot undergo hydrolysis without strong
-  external Brønsted or Lewis acid catalysts. Prior supramolecular hosts demonstrated binding but never
-  translated protonated-guest stabilization into catalytic rate acceleration.
+one_sentence_insight: A self-assembled gallium host cavity stabilizes protonated intermediates
+  by up to 4.5 pKₐ units, enabling acid-catalyzed hydrolysis reactions to proceed
+  with up to 3900-fold acceleration even in basic solution.
+the_trick: Encapsulation inside the polyanionic [Ga4L6]12- cavity raises the effective
+  basicity of cationic guests, so a protonated transition state that is thermodynamically
+  inaccessible at high pH in bulk solution becomes stabilized inside the hydrophobic
+  cavity. This allows reactions requiring monocationic intermediates to proceed under
+  basic conditions by shifting the mechanism from A-1 to A-SE2 or A-2 pathways. The
+  product is designed to be anionic (formate), which cannot rebind to the polyanionic
+  host, avoiding product inhibition.
+counterfactual: Without the host cavity's thermodynamic stabilization of protonated
+  species, orthoformates and acetals remain stable in neutral or basic solution and
+  cannot undergo hydrolysis without strong external Brønsted or Lewis acid catalysts.
+  Prior supramolecular hosts demonstrated binding but never translated protonated-guest
+  stabilization into catalytic rate acceleration.
 enabling_conditions:
-- Substrates whose protonated intermediates are small enough to enter the cavity and whose products are
-  anionic to avoid product inhibition
-- A polyanionic host cavity ([Ga4L6]12-) capable of thermodynamically stabilizing cationic guests by up
-  to 4.5 pKₐ units
-- Michaelis-Menten saturation kinetics achievable through fast host-guest pre-equilibrium binding
+- Substrates whose protonated intermediates are small enough to enter the cavity and
+  whose products are anionic to avoid product inhibition
+- A polyanionic host cavity ([Ga4L6]12-) capable of thermodynamically stabilizing
+  cationic guests by up to 4.5 pKₐ units
+- Michaelis-Menten saturation kinetics achievable through fast host-guest pre-equilibrium
+  binding
 problem_structure:
-  objects: A self-assembled supramolecular host cage ([Ga4L6]12-), neutral orthoformate or acetal substrate
-    molecules, protonated cationic intermediates and transition states, and anionic hydrolysis products
-    (formate).
-  unknown: The catalytic rate acceleration factor (kcat/kuncat) and catalytic proficiency ((kcat/KM)/kuncat)
-    achievable by cavity-mediated stabilization of protonated transition states under basic conditions.
-  constraints: Substrate must fit inside the cavity (steric limit); product must not rebind to the polyanionic
-    host (coulombic repulsion requirement); catalysis requires first-order dependence on both [H+] and
-    [host]; mechanism inside the cavity differs from bulk solution.
-  objective: Demonstrate that thermodynamic stabilization of protonated intermediates inside a supramolecular
-    cavity translates into measurable catalytic rate acceleration for hydrolysis reactions proceeding
-    through monocationic transition states.
-  regime: Dilute aqueous solution at neutral to basic pH, with host-guest binding in the saturation regime
-    where Michaelis-Menten kinetics apply.
-  invariants: The host cage [Ga4L6]12- retains its 12- charge throughout the catalytic cycle; the cavity
-    volume and binding affinity set the steric and thermodynamic boundaries; the rate law remains first-order
-    in [H+] and [host] at saturation.
+  objects: A self-assembled supramolecular host cage ([Ga4L6]12-), neutral orthoformate
+    or acetal substrate molecules, protonated cationic intermediates and transition
+    states, and anionic hydrolysis products (formate).
+  unknown: The catalytic rate acceleration factor (kcat/kuncat) and catalytic proficiency
+    ((kcat/KM)/kuncat) achievable by cavity-mediated stabilization of protonated transition
+    states under basic conditions.
+  constraints: Substrate must fit inside the cavity (steric limit); product must not
+    rebind to the polyanionic host (coulombic repulsion requirement); catalysis requires
+    first-order dependence on both [H+] and [host]; mechanism inside the cavity differs
+    from bulk solution.
+  objective: Demonstrate that thermodynamic stabilization of protonated intermediates
+    inside a supramolecular cavity translates into measurable catalytic rate acceleration
+    for hydrolysis reactions proceeding through monocationic transition states.
+  regime: Dilute aqueous solution at neutral to basic pH, with host-guest binding
+    in the saturation regime where Michaelis-Menten kinetics apply.
+  invariants: The host cage [Ga4L6]12- retains its 12- charge throughout the catalytic
+    cycle; the cavity volume and binding affinity set the steric and thermodynamic
+    boundaries; the rate law remains first-order in [H+] and [host] at saturation.
 failed_attempts:
-- approach: Bulk acid-catalyzed hydrolysis of orthoformates and acetals under strongly acidic conditions
+- approach: Bulk acid-catalyzed hydrolysis of orthoformates and acetals under strongly
+    acidic conditions
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Acid-catalyzed reactions such as orthoformate and acetal hydrolysis require protonated
-    intermediates that are only accessible under strongly acidic conditions; in bulk solution at neutral
-    or basic pH these substrates are stable and unreactive because the protonated transition state is
-    thermodynamically disfavored.
+  why_it_failed: Acid-catalyzed reactions such as orthoformate and acetal hydrolysis
+    require protonated intermediates that are only accessible under strongly acidic
+    conditions; in bulk solution at neutral or basic pH these substrates are stable
+    and unreactive because the protonated transition state is thermodynamically disfavored.
   span: s:018
-- approach: Supramolecular encapsulation of cationic guests in cucurbiturils and functionalized cyclodextrins
-    without catalytic translation
+- approach: Supramolecular encapsulation of cationic guests in cucurbiturils and functionalized
+    cyclodextrins without catalytic translation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior supramolecular work demonstrated encapsulation of cationic guests and shifts in
-    effective basicity of up to 4 pKₐ units, but had not translated this stabilization into catalytic
-    rate acceleration for reactions proceeding through protonated intermediates.
+  why_it_failed: Prior supramolecular work demonstrated encapsulation of cationic
+    guests and shifts in effective basicity of up to 4 pKₐ units, but had not translated
+    this stabilization into catalytic rate acceleration for reactions proceeding through
+    protonated intermediates.
   span: s:015
-- approach: Selection of substrates whose protonated intermediates could be stabilized without product
-    inhibition
+- approach: Selection of substrates whose protonated intermediates could be stabilized
+    without product inhibition
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The bottleneck was identifying substrates whose protonated intermediates could be stabilized
-    by the host cavity and whose products would not inhibit catalysis by re-binding to the polyanionic
-    host.
+  why_it_failed: The bottleneck was identifying substrates whose protonated intermediates
+    could be stabilized by the host cavity and whose products would not inhibit catalysis
+    by re-binding to the polyanionic host.
   span: s:018
 operator_interface:
   requires:
-  - A confined cavity with complementary electrostatic potential (net opposite charge to the target intermediate)
-    and hydrophobic interior
-  - A substrate whose reactive intermediate carries a net charge stabilized by the cavity's electrostatic
-    environment
-  - A product species that is electrostatically repelled by the cavity to prevent product inhibition (turnover
-    requirement)
-  - Substrate dimensions below the cavity cutoff so that encapsulation is sterically feasible
+  - A confined cavity with complementary electrostatic potential (net opposite charge
+    to the target intermediate) and hydrophobic interior
+  - A substrate whose reactive intermediate carries a net charge stabilized by the
+    cavity's electrostatic environment
+  - A product species that is electrostatically repelled by the cavity to prevent
+    product inhibition (turnover requirement)
+  - Substrate dimensions below the cavity cutoff so that encapsulation is sterically
+    feasible
   produces:
-  - Thermodynamic stabilization of a charged reactive intermediate by up to ~4.5 pKₐ units, enabling its
-    population at bulk conditions where it is otherwise negligible
-  - A mechanistic pathway switch (e.g., from unimolecular to bimolecular rate-limiting step) driven by
-    altered solvation and confinement inside the cavity
-  - Michaelis-Menten saturable kinetics with catalytic proficiency (kcat/KM)/kuncat up to ~10⁴ M⁻¹
+  - Thermodynamic stabilization of a charged reactive intermediate by up to ~4.5 pKₐ
+    units, enabling its population at bulk conditions where it is otherwise negligible
+  - A mechanistic pathway switch (e.g., from unimolecular to bimolecular rate-limiting
+    step) driven by altered solvation and confinement inside the cavity
+  - Michaelis-Menten saturable kinetics with catalytic proficiency (kcat/KM)/kuncat
+    up to ~10⁴ M⁻¹
   conflicts_with:
-  - Substrates exceeding the cavity steric cutoff cannot be encapsulated and remain unreacted
-  - Products that co-bind with similar affinity to the cavity cause product inhibition and stall turnover
-  - Bulk conditions where competing cations occupy the cavity at concentrations sufficient to competitively
-    inhibit substrate binding
+  - Substrates exceeding the cavity steric cutoff cannot be encapsulated and remain
+    unreacted
+  - Products that co-bind with similar affinity to the cavity cause product inhibition
+    and stall turnover
+  - Bulk conditions where competing cations occupy the cavity at concentrations sufficient
+    to competitively inhibit substrate binding
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'A confined microenvironment with complementary electrostatics selectively stabilizes
-    a charged reactive intermediate, lowering its effective free energy by several orders of magnitude
-    relative to bulk, thereby opening a reaction channel that is thermodynamically forbidden in the unconfined
-    phase.
+  abstract_form: 'A confined microenvironment with complementary electrostatics selectively
+    stabilizes a charged reactive intermediate, lowering its effective free energy
+    by several orders of magnitude relative to bulk, thereby opening a reaction channel
+    that is thermodynamically forbidden in the unconfined phase.
 
     '
-  before_state: 'A neutral substrate in bulk solution where the reactive charged intermediate is thermodynamically
-    disfavored (effective pKₐ shifted far below accessible bulk conditions), rendering the reaction pathway
-    kinetically inaccessible.
+  before_state: 'A neutral substrate in bulk solution where the reactive charged intermediate
+    is thermodynamically disfavored (effective pKₐ shifted far below accessible bulk
+    conditions), rendering the reaction pathway kinetically inaccessible.
 
     '
-  obstacle: 'The charged transition-state or intermediate required for the reaction pathway has a free
-    energy too high to be populated under the target conditions; in bulk, the activation barrier is prohibitive
-    because solvation and entropy penalize charge localization without compensating stabilization.
+  obstacle: 'The charged transition-state or intermediate required for the reaction
+    pathway has a free energy too high to be populated under the target conditions;
+    in bulk, the activation barrier is prohibitive because solvation and entropy penalize
+    charge localization without compensating stabilization.
 
     '
-  transformation: 'Encapsulation of the neutral substrate inside a confined cavity whose electrostatic
-    potential and desolvation environment selectively stabilize the charged intermediate relative to the
-    neutral ground state, shifting the effective pKₐ by up to ~4.5 units and reducing the activation barrier
-    for protonation to a thermally accessible level.
+  transformation: 'Encapsulation of the neutral substrate inside a confined cavity
+    whose electrostatic potential and desolvation environment selectively stabilize
+    the charged intermediate relative to the neutral ground state, shifting the effective
+    pKₐ by up to ~4.5 units and reducing the activation barrier for protonation to
+    a thermally accessible level.
 
     '
-  invariant_exploited: 'Differential electrostatic stabilization: the cavity''s net charge and hydrophobic
-    interior lower the free energy of a charged species by a fixed amount independent of bulk pH, creating
-    a confinement-localized free-energy offset that is invariant to bulk proton concentration.
+  invariant_exploited: 'Differential electrostatic stabilization: the cavity''s net
+    charge and hydrophobic interior lower the free energy of a charged species by
+    a fixed amount independent of bulk pH, creating a confinement-localized free-energy
+    offset that is invariant to bulk proton concentration.
 
     '
-  cost_paid: 'Substrate must fit within the cavity steric cutoff (size-selective); product must be electrostatically
-    repelled to ensure turnover; catalytic rate is bounded by the host-guest binding affinity (KM) and
-    the cavity''s maximum electrostatic stabilization (~4.5 pKₐ units); competing cations can competitively
-    inhibit.
+  cost_paid: 'Substrate must fit within the cavity steric cutoff (size-selective);
+    product must be electrostatically repelled to ensure turnover; catalytic rate
+    is bounded by the host-guest binding affinity (KM) and the cavity''s maximum electrostatic
+    stabilization (~4.5 pKₐ units); competing cations can competitively inhibit.
 
     '
   preconditions:
-  - A confined cavity with a net electrostatic potential complementary to the target charged intermediate
-    exists and is pre-formed
-  - The substrate is neutral in its ground state and becomes charged upon protonation or activation
+  - A confined cavity with a net electrostatic potential complementary to the target
+    charged intermediate exists and is pre-formed
+  - The substrate is neutral in its ground state and becomes charged upon protonation
+    or activation
   - The substrate's steric dimensions are below the cavity cutoff for encapsulation
-  - The reaction product is either neutral or electrostatically repelled by the cavity to prevent product
-    inhibition
+  - The reaction product is either neutral or electrostatically repelled by the cavity
+    to prevent product inhibition
   failure_modes:
   - Substrates exceeding the cavity steric cutoff are excluded and remain unreacted
-  - Products with binding affinity comparable to the substrate occupy the cavity and inhibit turnover
-  - High concentrations of competing cations competitively displace the substrate from the cavity
-  - Mechanistic extrapolation from bulk to cavity is invalid because confinement alters the rate-limiting
-    step (e.g., A-1 to A-SE2 or A-2)
+  - Products with binding affinity comparable to the substrate occupy the cavity and
+    inhibit turnover
+  - High concentrations of competing cations competitively displace the substrate
+    from the cavity
+  - Mechanistic extrapolation from bulk to cavity is invalid because confinement alters
+    the rate-limiting step (e.g., A-1 to A-SE2 or A-2)
 sources:
 - id: W2055948489
-  title: Proton-Mediated Chemistry and Catalysis in a Self-Assembled Supramolecular Host
+  title: Proton-Mediated Chemistry and Catalysis in a Self-Assembled Supramolecular
+    Host
   url: https://doi.org/10.1021/ar900118t
 solves:
 - P-proton-mediated-chemistry-and-catalysis-in-a-self-assemb
@@ -182,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1906.01407
 kind: solved_problem
-title: 'RL4health: Crowdsourcing Reinforcement Learning for Knee Replacement Pathway Optimization'
+title: 'RL4health: Crowdsourcing Reinforcement Learning for Knee Replacement Pathway
+  Optimization'
 year: 2019
 streams:
 - ai-solved-science
@@ -12,146 +13,172 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: aa326dfdb4e9f8d4e2b384be1073ef932b1163f09b861637ca473fba576b5c6a
-one_sentence_insight: Spectral clustering compresses an astronomically large clinical state space into
-  tractable clusters where kernel-based value iteration finds cost-optimal physician-group policies.
-the_trick: The empirical transition matrix between clinical states admits a low-rank decomposition, so
-  singular value thresholding extracts k Markov features that define a natural partition of states into
-  clusters. A block kernel built from this partition enables kernel-weighted averaging of transitions
-  and costs, collapsing the MDP to a small enough size for standard value iteration to converge.
-counterfactual: Without spectral state compression, the Bellman equation must operate over approximately
-  10^64 raw states and 597 actions, making transition estimation and value iteration completely intractable.
-  Even the reformulated state space of 600+ unique states remains too large for direct kernel estimation
-  without the low-rank partition.
+one_sentence_insight: Spectral clustering compresses an astronomically large clinical
+  state space into tractable clusters where kernel-based value iteration finds cost-optimal
+  physician-group policies.
+the_trick: The empirical transition matrix between clinical states admits a low-rank
+  decomposition, so singular value thresholding extracts k Markov features that define
+  a natural partition of states into clusters. A block kernel built from this partition
+  enables kernel-weighted averaging of transitions and costs, collapsing the MDP to
+  a small enough size for standard value iteration to converge.
+counterfactual: Without spectral state compression, the Bellman equation must operate
+  over approximately 10^64 raw states and 597 actions, making transition estimation
+  and value iteration completely intractable. Even the reformulated state space of
+  600+ unique states remains too large for direct kernel estimation without the low-rank
+  partition.
 enabling_conditions:
 - Low-rank structure in the empirical transition matrix (spectral gap exists)
 - Episodes are complete claims records from successful treatments
 - Physician groups can be partitioned by identical average cost per episode
-- Sufficient observational data to estimate empirical transition frequencies between state pairs
+- Sufficient observational data to estimate empirical transition frequencies between
+  state pairs
 problem_structure:
-  objects: A finite-state Markov decision process M = (S, A, P, C) where S is the set of clinical states
-    (diagnosis-inpatient-count pairs), A is the set of physician-group actions, P is the transition kernel,
-    and C is the cost function. The empirical transition matrix F is a frequency matrix estimated from
-    consecutive claim pairs across observed episodes.
-  unknown: 'The optimal policy pi*: S -> A mapping each clinical state to the physician group whose prescription
-    distribution minimizes expected total episode cost, and the corresponding optimal value function V*.'
-  constraints: The episode terminates at an absorbing recovery state. Each claim carries exactly one diagnosis
-    and one procedure. The raw state space is 138^30 ~ 10^64 with 597 actions, requiring dimensionality
-    reduction. Transition probabilities are unknown and must be estimated from finite observational data.
-  objective: Minimize expected total episode cost (sum of per-claim costs from onset to recovery) by selecting
-    the optimal physician group at each compressed state.
-  regime: Finite-sample regime with approximately 200 patients, 200 episodes, and 6000 claims. The method
-    operates in a moderate-data regime where empirical transition estimates are noisy but the low-rank
-    spectral structure provides denoising through dimensionality reduction.
-  invariants: 'The absorbing terminal state (recovery) has zero cost and self-transitions with probability
-    one. The kernel partition preserves transition behavior similarity: states in the same cluster have
-    statistically similar next-state distributions under all actions.'
+  objects: A finite-state Markov decision process M = (S, A, P, C) where S is the
+    set of clinical states (diagnosis-inpatient-count pairs), A is the set of physician-group
+    actions, P is the transition kernel, and C is the cost function. The empirical
+    transition matrix F is a frequency matrix estimated from consecutive claim pairs
+    across observed episodes.
+  unknown: 'The optimal policy pi*: S -> A mapping each clinical state to the physician
+    group whose prescription distribution minimizes expected total episode cost, and
+    the corresponding optimal value function V*.'
+  constraints: The episode terminates at an absorbing recovery state. Each claim carries
+    exactly one diagnosis and one procedure. The raw state space is 138^30 ~ 10^64
+    with 597 actions, requiring dimensionality reduction. Transition probabilities
+    are unknown and must be estimated from finite observational data.
+  objective: Minimize expected total episode cost (sum of per-claim costs from onset
+    to recovery) by selecting the optimal physician group at each compressed state.
+  regime: Finite-sample regime with approximately 200 patients, 200 episodes, and
+    6000 claims. The method operates in a moderate-data regime where empirical transition
+    estimates are noisy but the low-rank spectral structure provides denoising through
+    dimensionality reduction.
+  invariants: 'The absorbing terminal state (recovery) has zero cost and self-transitions
+    with probability one. The kernel partition preserves transition behavior similarity:
+    states in the same cluster have statistically similar next-state distributions
+    under all actions.'
 failed_attempts:
-- approach: Conventional machine learning for prediction or classification of clinical outcomes
+- approach: Conventional machine learning for prediction or classification of clinical
+    outcomes
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior ML studies on knee replacement focused only on prediction or classification at
-    individual decision points, never optimizing the full sequential clinical decision process, so they
-    lacked generalizability and global optimization across the entire treatment pathway.
+  why_it_failed: Prior ML studies on knee replacement focused only on prediction or
+    classification at individual decision points, never optimizing the full sequential
+    clinical decision process, so they lacked generalizability and global optimization
+    across the entire treatment pathway.
   span: s:003
-- approach: Existing reinforcement learning in healthcare restricted to single-dimensional dosages or
-    small action spaces
+- approach: Existing reinforcement learning in healthcare restricted to single-dimensional
+    dosages or small action spaces
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Existing RL-in-healthcare work on sepsis, heparin dosing, and HIV therapy restricted
-    decisions to single-dimensional dosages or a small number of choices, which avoided the combinatorial
-    explosion but could not handle the full multi-dimensional clinical pathway with 138 diagnosis categories
-    and 597 prescriptions.
+  why_it_failed: Existing RL-in-healthcare work on sepsis, heparin dosing, and HIV
+    therapy restricted decisions to single-dimensional dosages or a small number of
+    choices, which avoided the combinatorial explosion but could not handle the full
+    multi-dimensional clinical pathway with 138 diagnosis categories and 597 prescriptions.
   span: s:015
-- approach: Direct application of Bellman equation on raw or reformulated state space without compression
+- approach: Direct application of Bellman equation on raw or reformulated state space
+    without compression
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Even after reformulating the state as (most recent diagnosis, inpatient count), the resulting
-    600+ unique states combined with 597 actions produce a transition matrix too large for reliable empirical
-    estimation and value iteration without further spectral compression.
+  why_it_failed: Even after reformulating the state as (most recent diagnosis, inpatient
+    count), the resulting 600+ unique states combined with 597 actions produce a transition
+    matrix too large for reliable empirical estimation and value iteration without
+    further spectral compression.
   span: s:027
 operator_interface:
   requires:
-  - A sequential decision process with a finite (though possibly enormous) discrete state space and a
-    finite action set
-  - Observed empirical transition trajectories (episode-level state-action-next-state tuples) sufficient
-    to estimate a transition frequency matrix
-  - A low-rank or near-low-rank structure in the normalized transition matrix (spectral gap or rapid singular
-    value decay)
+  - A sequential decision process with a finite (though possibly enormous) discrete
+    state space and a finite action set
+  - Observed empirical transition trajectories (episode-level state-action-next-state
+    tuples) sufficient to estimate a transition frequency matrix
+  - A low-rank or near-low-rank structure in the normalized transition matrix (spectral
+    gap or rapid singular value decay)
   - A terminal or absorbing state so that value iteration converges
   produces:
-  - A compressed MDP with a tractable number of abstract states where exact value iteration is feasible
-  - A kernel matrix K(s1,s2) encoding state similarity via cluster co-membership, enabling kernel-weighted
-    transition and cost estimation
-  - An optimal policy over the compressed state space that can be lifted back to the original state space
-    via cluster membership
+  - A compressed MDP with a tractable number of abstract states where exact value
+    iteration is feasible
+  - A kernel matrix K(s1,s2) encoding state similarity via cluster co-membership,
+    enabling kernel-weighted transition and cost estimation
+  - An optimal policy over the compressed state space that can be lifted back to the
+    original state space via cluster membership
   conflicts_with:
-  - Transition structures that are genuinely full-rank with no exploitable spectral gap, causing spectral
-    compression to discard critical dynamics
-  - Domains where episodes are incomplete or censored, violating the assumption of full observed trajectories
-    from successful completions
-  - Action spaces where the cost-equivalence grouping assumption (identical average cost per group) does
-    not hold
+  - Transition structures that are genuinely full-rank with no exploitable spectral
+    gap, causing spectral compression to discard critical dynamics
+  - Domains where episodes are incomplete or censored, violating the assumption of
+    full observed trajectories from successful completions
+  - Action spaces where the cost-equivalence grouping assumption (identical average
+    cost per group) does not hold
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Compress an exponentially large discrete state space into a tractable number of abstract
-    states by extracting top-k spectral features from the empirical transition matrix via singular value
-    thresholding, partitioning states by k-means on those features, and solving the resulting low-dimensional
-    dynamic program by kernel-weighted value iteration.
+  abstract_form: 'Compress an exponentially large discrete state space into a tractable
+    number of abstract states by extracting top-k spectral features from the empirical
+    transition matrix via singular value thresholding, partitioning states by k-means
+    on those features, and solving the resulting low-dimensional dynamic program by
+    kernel-weighted value iteration.
 
     '
-  before_state: 'A sequential decision process with a raw state space of cardinality ~10^N (e.g., 138^30
-    ≈ 10^64), a large action set (hundreds of actions), and an empirical transition frequency matrix estimated
-    from observed trajectories. The Bellman equation is intractable at this scale because transition probabilities
+  before_state: 'A sequential decision process with a raw state space of cardinality
+    ~10^N (e.g., 138^30 ≈ 10^64), a large action set (hundreds of actions), and an
+    empirical transition frequency matrix estimated from observed trajectories. The
+    Bellman equation is intractable at this scale because transition probabilities
     are unknown and the state space exceeds any feasible tabular representation.
 
     '
-  obstacle: 'The Bellman optimality equation requires enumerating or approximating value functions over
-    all states, but the state space grows exponentially with episode length and per-step categorical breadth,
-    making exact or even approximate dynamic programming computationally infeasible without dimensionality
-    reduction.
+  obstacle: 'The Bellman optimality equation requires enumerating or approximating
+    value functions over all states, but the state space grows exponentially with
+    episode length and per-step categorical breadth, making exact or even approximate
+    dynamic programming computationally infeasible without dimensionality reduction.
 
     '
-  transformation: '(1) Reformulate the state to a decision-relevant summary (most recent category + visit
-    count), reducing raw states from 10^64 to ~600. (2) Compute the empirical transition frequency matrix
-    from consecutive state pairs, normalize rows, and apply SVD with singular value thresholding to extract
-    the top-k right singular vectors (Markov features). (3) Run k-means on the Markov features to partition
-    states into k clusters with similar transition behavior. (4) Construct a block kernel K(s1,s2) = 1[same
-    cluster]. (5) Estimate compressed transition and cost matrices via kernel-weighted averaging over
-    observed trajectories. (6) Solve the compressed MDP by value iteration and lift the optimal policy
-    back to original states via cluster membership.
+  transformation: '(1) Reformulate the state to a decision-relevant summary (most
+    recent category + visit count), reducing raw states from 10^64 to ~600. (2) Compute
+    the empirical transition frequency matrix from consecutive state pairs, normalize
+    rows, and apply SVD with singular value thresholding to extract the top-k right
+    singular vectors (Markov features). (3) Run k-means on the Markov features to
+    partition states into k clusters with similar transition behavior. (4) Construct
+    a block kernel K(s1,s2) = 1[same cluster]. (5) Estimate compressed transition
+    and cost matrices via kernel-weighted averaging over observed trajectories. (6)
+    Solve the compressed MDP by value iteration and lift the optimal policy back to
+    original states via cluster membership.
 
     '
-  invariant_exploited: 'The normalized transition matrix admits a low-rank decomposition P(X''|X) ≈ Σ_z
-    P(X''|Z=z) P(Z=z|X), meaning that states with similar transition behavior span a low-dimensional subspace
-    of the state space. Singular value thresholding isolates this subspace, and the resulting spectral
-    embedding preserves the transition-relevant geometry while discarding high-frequency noise dimensions.
+  invariant_exploited: 'The normalized transition matrix admits a low-rank decomposition
+    P(X''|X) ≈ Σ_z P(X''|Z=z) P(Z=z|X), meaning that states with similar transition
+    behavior span a low-dimensional subspace of the state space. Singular value thresholding
+    isolates this subspace, and the resulting spectral embedding preserves the transition-relevant
+    geometry while discarding high-frequency noise dimensions.
 
     '
-  cost_paid: '(1) Approximation error from compressing ~600 states into k clusters — too few clusters
-    lose resolution, too many overfit to noise. (2) The low-rank assumption may fail if the true transition
-    structure is genuinely high-rank with no spectral gap. (3) The action-space reduction assumes cost-equivalence
-    within physician groups, which may not hold. (4) The method requires complete observed trajectories
-    from successful episodes and cannot directly handle censored or failed episodes.
+  cost_paid: '(1) Approximation error from compressing ~600 states into k clusters
+    — too few clusters lose resolution, too many overfit to noise. (2) The low-rank
+    assumption may fail if the true transition structure is genuinely high-rank with
+    no spectral gap. (3) The action-space reduction assumes cost-equivalence within
+    physician groups, which may not hold. (4) The method requires complete observed
+    trajectories from successful episodes and cannot directly handle censored or failed
+    episodes.
 
     '
   preconditions:
-  - The sequential process has a finite discrete state space with observed empirical transition trajectories
-  - The normalized transition matrix exhibits rapid singular value decay (low-rank or near-low-rank structure)
+  - The sequential process has a finite discrete state space with observed empirical
+    transition trajectories
+  - The normalized transition matrix exhibits rapid singular value decay (low-rank
+    or near-low-rank structure)
   - A terminal or absorbing state exists so that value iteration converges
   - Episodes are complete records from successful completions (no censoring)
-  - The action space can be reduced to a manageable set via cost-equivalence grouping or similar aggregation
+  - The action space can be reduced to a manageable set via cost-equivalence grouping
+    or similar aggregation
   failure_modes:
-  - If the transition matrix is genuinely full-rank with no spectral gap, spectral compression discards
-    critical dynamics and the compressed MDP is a poor approximation
-  - If the number of clusters k is poorly chosen, the compressed MDP either loses too much resolution
-    (underfitting) or overfits to noise in the empirical transition estimates
-  - If episodes are incomplete or censored, the empirical transition matrix is biased and the extracted
-    spectral features are unreliable
-  - If the cost-equivalence assumption for action grouping is violated, the reduced action space introduces
-    systematic bias in the optimal policy
+  - If the transition matrix is genuinely full-rank with no spectral gap, spectral
+    compression discards critical dynamics and the compressed MDP is a poor approximation
+  - If the number of clusters k is poorly chosen, the compressed MDP either loses
+    too much resolution (underfitting) or overfits to noise in the empirical transition
+    estimates
+  - If episodes are incomplete or censored, the empirical transition matrix is biased
+    and the extracted spectral features are unreliable
+  - If the cost-equivalence assumption for action grouping is violated, the reduced
+    action space introduces systematic bias in the optimal policy
 sources:
 - id: ARXIV-1906.01407
-  title: 'RL4health: Crowdsourcing Reinforcement Learning for Knee Replacement Pathway Optimization'
+  title: 'RL4health: Crowdsourcing Reinforcement Learning for Knee Replacement Pathway
+    Optimization'
   url: https://arxiv.org/abs/1906.01407
 solves:
 - P-rl4health-crowdsourcing-reinforcement-learning-for-knee-
@@ -196,6 +223,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

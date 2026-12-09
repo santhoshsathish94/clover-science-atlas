@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2611.00223
 kind: solved_problem
-title: Intermolecular and Interfacial Origins of Layering in a Near-Isotropic Organic Glass Former
+title: Intermolecular and Interfacial Origins of Layering in a Near-Isotropic Organic
+  Glass Former
 year: 2026
 streams:
 - chemistry
@@ -12,140 +13,155 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: abf6ef38e3ba0a67879d4c276210a670cf956e5f7741d03241b175ed222e189e
-one_sentence_insight: Surface layering in vapor-deposited near-spherical organic glass films arises purely
-  from center-of-mass density ordering, not from any molecular shape or orientational change.
+one_sentence_insight: Surface layering in vapor-deposited near-spherical organic glass
+  films arises purely from center-of-mass density ordering, not from any molecular
+  shape or orientational change.
 the_trick: Decompose the simulated structure factor into three independent contributions—single-molecule,
-  center-of-mass, and intermolecular-interaction—revealing that only the center-of-mass term carries the
-  anisotropic layering peak while the other two are nearly identical between layered and unlayered films.
-  Confirm this by showing that a featureless one-site isotropic Morse liquid, which contains zero shape
-  information, reproduces the same surface layering signature.
-counterfactual: Without the decomposition, one would incorrectly attribute layering to orientational or
-  conformational ordering (as is true for elongated molecules), leading to wrong predictions about how
-  molecular design affects film stability. The coarse-grained Morse validation would also be impossible
-  without first establishing that shape is irrelevant, since the Morse model deliberately strips all shape
-  information.
+  center-of-mass, and intermolecular-interaction—revealing that only the center-of-mass
+  term carries the anisotropic layering peak while the other two are nearly identical
+  between layered and unlayered films. Confirm this by showing that a featureless
+  one-site isotropic Morse liquid, which contains zero shape information, reproduces
+  the same surface layering signature.
+counterfactual: Without the decomposition, one would incorrectly attribute layering
+  to orientational or conformational ordering (as is true for elongated molecules),
+  leading to wrong predictions about how molecular design affects film stability.
+  The coarse-grained Morse validation would also be impossible without first establishing
+  that shape is irrelevant, since the Morse model deliberately strips all shape information.
 enabling_conditions:
-- Availability of all-atom MD simulations that can generate both layered and unlayered configurations
-  of the same molecule via umbrella sampling
-- Analytical decomposition of the structure factor into single-molecule, center-of-mass, and intermolecular-interaction
-  parts enabling isolation of the layering origin
-- Near-spherical molecular geometry (αA) where orientational ordering is absent, making the center-of-mass
-  hypothesis testable
-- Coarse-grained one-site isotropic Morse liquid model simple enough to serve as a null hypothesis for
-  molecular shape
+- Availability of all-atom MD simulations that can generate both layered and unlayered
+  configurations of the same molecule via umbrella sampling
+- Analytical decomposition of the structure factor into single-molecule, center-of-mass,
+  and intermolecular-interaction parts enabling isolation of the layering origin
+- Near-spherical molecular geometry (αA) where orientational ordering is absent, making
+  the center-of-mass hypothesis testable
+- Coarse-grained one-site isotropic Morse liquid model simple enough to serve as a
+  null hypothesis for molecular shape
 problem_structure:
-  objects: Vapor-deposited thin films of near-spherical organic molecules (αA), characterized by grazing-incidence
-    wide-angle X-ray scattering (GIWAXS) structure factors, all-atom molecular dynamics trajectories,
-    and coarse-grained isotropic particle simulations in slab geometry with a free surface.
-  unknown: The microscopic physical origin of the low-angle layering peak observed in GIWAXS patterns
-    of PVD films—specifically, whether it arises from molecular shape/orientation or from center-of-mass
-    density ordering at the free surface.
+  objects: Vapor-deposited thin films of near-spherical organic molecules (αA), characterized
+    by grazing-incidence wide-angle X-ray scattering (GIWAXS) structure factors, all-atom
+    molecular dynamics trajectories, and coarse-grained isotropic particle simulations
+    in slab geometry with a free surface.
+  unknown: The microscopic physical origin of the low-angle layering peak observed
+    in GIWAXS patterns of PVD films—specifically, whether it arises from molecular
+    shape/orientation or from center-of-mass density ordering at the free surface.
   constraints: The molecule αA is near-spherical (equal length and width) and photoluminescence-isotropic,
-    ruling out orientational ordering as a trivial explanation. The layering peak appears at q_z ≈ 0.5–0.6
-    Å⁻¹, corresponding to a spacing of ~10–12 Å matching the molecular dimension. Simulated T_g (~500
-    K) exceeds experimental T_g, requiring temperature compensation in MD.
-  objective: Identify which structural contribution (single-molecule conformation, center-of-mass ordering,
-    or intermolecular interaction) is responsible for the anisotropic layering peak, and determine whether
-    molecular shape is necessary for layering to occur.
-  regime: Physical vapor deposition near T_dep ≈ 0.8 T_g, producing kinetically stable amorphous organic
-    glass films at the nanoscale with surface-induced structural anisotropy.
-  invariants: Single-molecule conformation and intermolecular interaction structure factors remain unchanged
-    between layered and unlayered configurations; the isotropic halo at q ≈ 1.1–1.4 Å⁻¹ (π–π stacking
-    distance) is present in both; layering intensity decays exponentially with temperature while bulk
-    structure remains temperature-independent.
+    ruling out orientational ordering as a trivial explanation. The layering peak
+    appears at q_z ≈ 0.5–0.6 Å⁻¹, corresponding to a spacing of ~10–12 Å matching
+    the molecular dimension. Simulated T_g (~500 K) exceeds experimental T_g, requiring
+    temperature compensation in MD.
+  objective: Identify which structural contribution (single-molecule conformation,
+    center-of-mass ordering, or intermolecular interaction) is responsible for the
+    anisotropic layering peak, and determine whether molecular shape is necessary
+    for layering to occur.
+  regime: Physical vapor deposition near T_dep ≈ 0.8 T_g, producing kinetically stable
+    amorphous organic glass films at the nanoscale with surface-induced structural
+    anisotropy.
+  invariants: Single-molecule conformation and intermolecular interaction structure
+    factors remain unchanged between layered and unlayered configurations; the isotropic
+    halo at q ≈ 1.1–1.4 Å⁻¹ (π–π stacking distance) is present in both; layering intensity
+    decays exponentially with temperature while bulk structure remains temperature-independent.
 failed_attempts:
-- approach: Attribution of layering to orientational or conformational ordering based on analogy with
-    nonspherical molecules
+- approach: Attribution of layering to orientational or conformational ordering based
+    on analogy with nonspherical molecules
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: For highly anisotropic molecules, layering is naturally coupled to orientational ordering,
-    leading to the intuitive but incorrect assumption that layering in any molecule must involve conformational
-    or orientational rearrangement; for near-spherical αA, the single-molecule structure factor shows
-    no anisotropic signal, disproving this attribution.
+  why_it_failed: For highly anisotropic molecules, layering is naturally coupled to
+    orientational ordering, leading to the intuitive but incorrect assumption that
+    layering in any molecule must involve conformational or orientational rearrangement;
+    for near-spherical αA, the single-molecule structure factor shows no anisotropic
+    signal, disproving this attribution.
   span: s:017
 - approach: Explaining enhanced glass stability solely through increased surface mobility
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Greater surface diffusion does not necessarily lead to more stable glasses, as observed
-    in αA and polymeric glasses, so mobility alone was insufficient to explain the structural and thermodynamic
-    consequences of vapor deposition.
+  why_it_failed: Greater surface diffusion does not necessarily lead to more stable
+    glasses, as observed in αA and polymeric glasses, so mobility alone was insufficient
+    to explain the structural and thermodynamic consequences of vapor deposition.
   span: s:024
-- approach: Coarse-grained bead-spring models with a small number of beads to approximate molecular shape
+- approach: Coarse-grained bead-spring models with a small number of beads to approximate
+    molecular shape
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing coarse-graining approaches used a small number of beads to approximate molecular
-    shape, which inherently embeds shape anisotropy into the model and therefore cannot test whether shape
-    matters at all for layering.
+  why_it_failed: Existing coarse-graining approaches used a small number of beads
+    to approximate molecular shape, which inherently embeds shape anisotropy into
+    the model and therefore cannot test whether shape matters at all for layering.
   span: s:018
 operator_interface:
   requires:
-  - A many-body system whose total structural signal can be additively decomposed into single-unit, center-of-mass,
-    and inter-unit-interaction parts
-  - A free surface or interface that breaks translational symmetry along one axis, enabling layering to
-    manifest as a density-wave peak
-  - Access to a simplified isotropic model (zero shape information) to serve as a null hypothesis for
-    shape-dependence
+  - A many-body system whose total structural signal can be additively decomposed
+    into single-unit, center-of-mass, and inter-unit-interaction parts
+  - A free surface or interface that breaks translational symmetry along one axis,
+    enabling layering to manifest as a density-wave peak
+  - Access to a simplified isotropic model (zero shape information) to serve as a
+    null hypothesis for shape-dependence
   produces:
-  - Attribution of a structural ordering peak to a specific decomposition channel (e.g., center-of-mass
-    vs. orientation)
-  - A validated minimal model that reproduces the ordering phenomenon without shape anisotropy, proving
-    generality
+  - Attribution of a structural ordering peak to a specific decomposition channel
+    (e.g., center-of-mass vs. orientation)
+  - A validated minimal model that reproduces the ordering phenomenon without shape
+    anisotropy, proving generality
   conflicts_with:
-  - Systems where ordering is intrinsically driven by directional or anisotropic inter-unit interactions
-    (e.g., hydrogen-bonded networks, liquid crystals with strong orientational order)
-  - Cases where the decomposition is non-additive due to strong many-body coupling between shape and position
-    degrees of freedom
+  - Systems where ordering is intrinsically driven by directional or anisotropic inter-unit
+    interactions (e.g., hydrogen-bonded networks, liquid crystals with strong orientational
+    order)
+  - Cases where the decomposition is non-additive due to strong many-body coupling
+    between shape and position degrees of freedom
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a composite structural signal into additive single-unit, center-of-mass, and
-    inter-unit-interaction channels, then validate the dominant channel by reproducing the signal with
-    a minimal isotropic model stripped of all shape information.
+  abstract_form: 'Decompose a composite structural signal into additive single-unit,
+    center-of-mass, and inter-unit-interaction channels, then validate the dominant
+    channel by reproducing the signal with a minimal isotropic model stripped of all
+    shape information.
 
     '
-  before_state: 'A many-body system exhibiting a structural ordering peak (e.g., layering) whose microscopic
-    origin is ambiguous—could arise from unit-level conformational/orientational ordering, center-of-mass
-    density waves, or inter-unit interaction patterns.
+  before_state: 'A many-body system exhibiting a structural ordering peak (e.g., layering)
+    whose microscopic origin is ambiguous—could arise from unit-level conformational/orientational
+    ordering, center-of-mass density waves, or inter-unit interaction patterns.
 
     '
-  obstacle: 'The composite signal conflates multiple structural contributions, and prior coarse-graining
-    approaches embed shape anisotropy into the reduced model, making it impossible to test whether shape
-    is causally necessary for the observed ordering.
+  obstacle: 'The composite signal conflates multiple structural contributions, and
+    prior coarse-graining approaches embed shape anisotropy into the reduced model,
+    making it impossible to test whether shape is causally necessary for the observed
+    ordering.
 
     '
-  transformation: '(1) Additively decompose the total structure factor into single-unit, center-of-mass,
-    and inter-unit-interaction parts; (2) identify which channel carries the ordering peak; (3) construct
-    a minimal isotropic model with zero shape information that reproduces the ordering, confirming the
-    phenomenon is a general equilibrium effect at a free surface independent of unit shape.
+  transformation: '(1) Additively decompose the total structure factor into single-unit,
+    center-of-mass, and inter-unit-interaction parts; (2) identify which channel carries
+    the ordering peak; (3) construct a minimal isotropic model with zero shape information
+    that reproduces the ordering, confirming the phenomenon is a general equilibrium
+    effect at a free surface independent of unit shape.
 
     '
-  invariant_exploited: 'Additive separability of the structure factor into single-unit, center-of-mass,
-    and interaction terms; the invariance of single-unit and interaction structure factors across ordered
-    and disordered configurations, isolating center-of-mass ordering as the sole driver.
+  invariant_exploited: 'Additive separability of the structure factor into single-unit,
+    center-of-mass, and interaction terms; the invariance of single-unit and interaction
+    structure factors across ordered and disordered configurations, isolating center-of-mass
+    ordering as the sole driver.
 
     '
-  cost_paid: 'Requires all-atom (or high-resolution) simulations to perform the decomposition accurately;
-    the isotropic coarse-grained model sacrifices chemical specificity and quantitative peak positions
-    (e.g., ~14% layer-spacing error, overly repulsive short-range interactions) for qualitative mechanistic
-    proof.
+  cost_paid: 'Requires all-atom (or high-resolution) simulations to perform the decomposition
+    accurately; the isotropic coarse-grained model sacrifices chemical specificity
+    and quantitative peak positions (e.g., ~14% layer-spacing error, overly repulsive
+    short-range interactions) for qualitative mechanistic proof.
 
     '
   preconditions:
-  - The system must possess a free surface or interface that breaks translational symmetry along one axis
-  - The total structural signal must be additively decomposable into single-unit, center-of-mass, and
-    inter-unit-interaction contributions
-  - A simplified isotropic interaction model (e.g., one-site Morse potential) must be available to serve
-    as a shape-free null hypothesis
+  - The system must possess a free surface or interface that breaks translational
+    symmetry along one axis
+  - The total structural signal must be additively decomposable into single-unit,
+    center-of-mass, and inter-unit-interaction contributions
+  - A simplified isotropic interaction model (e.g., one-site Morse potential) must
+    be available to serve as a shape-free null hypothesis
   failure_modes:
-  - When ordering is driven by directional inter-unit interactions (e.g., hydrogen bonding, dipolar alignment),
-    the center-of-mass channel will not carry the ordering peak and the isotropic model will fail to reproduce
-    it
-  - When many-body coupling between shape and position is strong and non-additive, the decomposition loses
-    physical meaning
-  - At very high temperatures where thermal fluctuations destroy surface layering, the ordering peak vanishes
-    and the decomposition cannot identify a dominant channel
+  - When ordering is driven by directional inter-unit interactions (e.g., hydrogen
+    bonding, dipolar alignment), the center-of-mass channel will not carry the ordering
+    peak and the isotropic model will fail to reproduce it
+  - When many-body coupling between shape and position is strong and non-additive,
+    the decomposition loses physical meaning
+  - At very high temperatures where thermal fluctuations destroy surface layering,
+    the ordering peak vanishes and the decomposition cannot identify a dominant channel
 sources:
 - id: ARXIV-2611.00223
-  title: Intermolecular and Interfacial Origins of Layering in a Near-Isotropic Organic Glass Former
+  title: Intermolecular and Interfacial Origins of Layering in a Near-Isotropic Organic
+    Glass Former
   url: https://arxiv.org/abs/2611.00223
 solves:
 - P-intermolecular-and-interfacial-origins-of-layering-in-a-
@@ -188,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

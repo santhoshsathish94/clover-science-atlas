@@ -12,100 +12,120 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 769a63007e81b780ce950d219b7904f6d2b3fc4bde99a37a45acbd7e27631f2a
-one_sentence_insight: Passive surveillance undercounts malaria by up to 1,000-fold, but endemicity-stratified
-  attack rates overlaid on gridded population maps reveal the true burden is roughly 515 million cases
-  per year.
-the_trick: Replace passive national reporting with active case-detection epidemiological data stratified
-  by three endemicity classes (hypo, meso, hyper/holo), then multiply class-specific median attack rates
-  by population-at-risk extracted from a GIS overlay of the endemicity map and modern gridded population
-  projections. Urban areas above one million are reclassified one risk class lower to account for transmission
-  suppression.
-counterfactual: Without endemicity-stratified active-detection rates, global burden remains underestimated
-  by up to 200% outside Africa, leaving policymakers blind to where risk actually exists and misdirecting
-  intervention resources away from the populations that need them most.
+one_sentence_insight: Passive surveillance undercounts malaria by up to 1,000-fold,
+  but endemicity-stratified attack rates overlaid on gridded population maps reveal
+  the true burden is roughly 515 million cases per year.
+the_trick: Replace passive national reporting with active case-detection epidemiological
+  data stratified by three endemicity classes (hypo, meso, hyper/holo), then multiply
+  class-specific median attack rates by population-at-risk extracted from a GIS overlay
+  of the endemicity map and modern gridded population projections. Urban areas above
+  one million are reclassified one risk class lower to account for transmission suppression.
+counterfactual: Without endemicity-stratified active-detection rates, global burden
+  remains underestimated by up to 200% outside Africa, leaving policymakers blind
+  to where risk actually exists and misdirecting intervention resources away from
+  the populations that need them most.
 enabling_conditions:
-- 83 independent active case-detection studies meeting strict criteria (post-1985, microscopic confirmation,
-  all-age coverage)
-- A global malaria endemicity map (1968 baseline) that can be updated with modern population projections
-- GIS framework capable of overlaying population-at-risk grids with region-specific attack rates
+- 83 independent active case-detection studies meeting strict criteria (post-1985,
+  microscopic confirmation, all-age coverage)
+- A global malaria endemicity map (1968 baseline) that can be updated with modern
+  population projections
+- GIS framework capable of overlaying population-at-risk grids with region-specific
+  attack rates
 - Urbanization adjustment rule for cities above 1 million population
-- Consistent endemicity classification scheme (hypo <10%, meso 11–50%, hyper/holo ≥50% prevalence)
+- Consistent endemicity classification scheme (hypo <10%, meso 11–50%, hyper/holo
+  ≥50% prevalence)
 problem_structure:
-  objects: Spatially gridded population distributions, discrete endemicity classes (hypo/meso/hyper-holo),
-    class-specific annual clinical attack rates per 1,000 population, and a geographic endemicity map
-    partitioning land area into risk zones.
-  unknown: The total number of annual clinical P. falciparum episodes globally and by region, as a spatially
-    explicit map of burden.
-  constraints: Attack rates must come from active detection (not passive reporting); endemicity classes
-    are discrete thresholds on prevalence; urban areas >1M are forced one class lower; only P. falciparum
-    morbidity is counted, excluding P. vivax and mortality.
-  objective: Produce a conservative, reproducible, spatially explicit estimate of global clinical malaria
-    burden that corrects for systematic undercounting in passive surveillance systems.
-  regime: Global scale circa 2002, relying on a 1968 endemicity map updated with 2002 population projections;
-    heterogeneous study quality across regions with wide interquartile ranges in attack rates.
-  invariants: Each person belongs to exactly one endemicity class at a given time; attack rates are medians
-    across studies within each class; the product of population-at-risk and attack rate is additive across
-    classes and regions.
+  objects: Spatially gridded population distributions, discrete endemicity classes
+    (hypo/meso/hyper-holo), class-specific annual clinical attack rates per 1,000
+    population, and a geographic endemicity map partitioning land area into risk zones.
+  unknown: The total number of annual clinical P. falciparum episodes globally and
+    by region, as a spatially explicit map of burden.
+  constraints: Attack rates must come from active detection (not passive reporting);
+    endemicity classes are discrete thresholds on prevalence; urban areas >1M are
+    forced one class lower; only P. falciparum morbidity is counted, excluding P.
+    vivax and mortality.
+  objective: Produce a conservative, reproducible, spatially explicit estimate of
+    global clinical malaria burden that corrects for systematic undercounting in passive
+    surveillance systems.
+  regime: Global scale circa 2002, relying on a 1968 endemicity map updated with 2002
+    population projections; heterogeneous study quality across regions with wide interquartile
+    ranges in attack rates.
+  invariants: Each person belongs to exactly one endemicity class at a given time;
+    attack rates are medians across studies within each class; the product of population-at-risk
+    and attack rate is additive across classes and regions.
 failed_attempts:
 - approach: Passive national disease notification reporting from health facilities
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Passive reporting assumed every case presented to a facility and every facility reported,
-    but in many regions health systems were weak or incomplete, leading to undercounting ranging from
-    3-fold in Brazil to 1,000-fold in Pakistan.
+  why_it_failed: Passive reporting assumed every case presented to a facility and
+    every facility reported, but in many regions health systems were weak or incomplete,
+    leading to undercounting ranging from 3-fold in Brazil to 1,000-fold in Pakistan.
   span: s:003
-- approach: WHO national statistics without defining populations at risk under varying transmission intensities
+- approach: WHO national statistics without defining populations at risk under varying
+    transmission intensities
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Outside Africa, WHO used national statistics without stratifying by endemicity class,
-    making it impossible to link epidemiological risk data to population distributions and producing estimates
-    less than half the true burden.
+  why_it_failed: Outside Africa, WHO used national statistics without stratifying
+    by endemicity class, making it impossible to link epidemiological risk data to
+    population distributions and producing estimates less than half the true burden.
   span: s:005
 - approach: Older maps without urbanization or modern demographic adjustments
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior maps did not account for urbanization or modern demographic shifts, and there was
-    no consistent method to synthesize fragmented epidemiological studies with spatial population data
-    into a unified reproducible model.
+  why_it_failed: Prior maps did not account for urbanization or modern demographic
+    shifts, and there was no consistent method to synthesize fragmented epidemiological
+    studies with spatial population data into a unified reproducible model.
   span: s:012
 operator_interface:
   requires:
   - A spatial partition of the domain into discrete strata (classes) with known boundaries
-  - Empirically measured per-stratum event rates from active-detection samples meeting quality criteria
-  - A population distribution map (gridded or tabular) aligned to the same spatial partition
+  - Empirically measured per-stratum event rates from active-detection samples meeting
+    quality criteria
+  - A population distribution map (gridded or tabular) aligned to the same spatial
+    partition
   - A calibration or adjustment rule for known systematic biases (e.g., urbanization)
   produces:
-  - Spatially explicit, stratum-decomposed aggregate event counts with conservative uncertainty bounds
+  - Spatially explicit, stratum-decomposed aggregate event counts with conservative
+    uncertainty bounds
   - A reproducible total-burden estimate decomposable by region and stratum
   conflicts_with:
   - When stratum boundaries are stale or misaligned with current population distributions
-  - When per-stratum event rates have extremely wide interquartile ranges (heterogeneity swamps the median)
-  - When the underlying process is non-stationary (seasonal, climate-driven) and static rates are applied
+  - When per-stratum event rates have extremely wide interquartile ranges (heterogeneity
+    swamps the median)
+  - When the underlying process is non-stationary (seasonal, climate-driven) and static
+    rates are applied
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a heterogeneous domain into discrete strata, estimate per-stratum event rates
-    from
+  abstract_form: 'Partition a heterogeneous domain into discrete strata, estimate
+    per-stratum event rates from
 
-    active-detection samples, overlay those rates onto a population distribution map, and sum
+    active-detection samples, overlay those rates onto a population distribution map,
+    and sum
 
-    stratum-level products to yield a global aggregate with conservative uncertainty bounds.
+    stratum-level products to yield a global aggregate with conservative uncertainty
+    bounds.
 
     '
-  before_state: 'A heterogeneous domain with incomplete, passive reporting that systematically undercounts
+  before_state: 'A heterogeneous domain with incomplete, passive reporting that systematically
+    undercounts
 
-    events by orders of magnitude in unobserved regions; no unified method exists to link
+    events by orders of magnitude in unobserved regions; no unified method exists
+    to link
 
     fragmented local measurements to a global aggregate.
 
     '
-  obstacle: 'Passive observation channels are structurally incomplete—the fraction of true events
+  obstacle: 'Passive observation channels are structurally incomplete—the fraction
+    of true events
 
-    reaching the reporting system varies by orders of magnitude across sub-regions, making
+    reaching the reporting system varies by orders of magnitude across sub-regions,
+    making
 
     direct aggregation meaningless and global totals underestimated by up to 1,000-fold.
 
     '
-  transformation: '(1) Classify each sub-region into a discrete stratum based on a measurable covariate.
+  transformation: '(1) Classify each sub-region into a discrete stratum based on a
+    measurable covariate.
 
     (2) From active-detection samples within each stratum, compute a robust central-tendency
 
@@ -118,15 +138,16 @@ operator_card:
     (5) Apply conservative quantile selection to bound uncertainty.
 
     '
-  invariant_exploited: 'Additivity of event counts across disjoint strata: the total is the exact sum
-    of
+  invariant_exploited: 'Additivity of event counts across disjoint strata: the total
+    is the exact sum of
 
     stratum-level contributions, so no interaction terms are needed—only per-stratum
 
     rates and population counts must be correct.
 
     '
-  cost_paid: 'Coarse stratification discards within-stratum heterogeneity; reliance on a static
+  cost_paid: 'Coarse stratification discards within-stratum heterogeneity; reliance
+    on a static
 
     spatial map introduces temporal drift error; median-based rates from heterogeneous
 
@@ -136,17 +157,23 @@ operator_card:
 
     '
   preconditions:
-  - A spatial partition (strata) of the domain exists or can be constructed from a measurable covariate
-  - Active-detection samples exist for each stratum meeting minimum quality and recency criteria
-  - A population distribution map is available and spatially aligned to the stratum partition
-  - Events are additive across disjoint strata (no double-counting or cross-stratum spillover)
+  - A spatial partition (strata) of the domain exists or can be constructed from a
+    measurable covariate
+  - Active-detection samples exist for each stratum meeting minimum quality and recency
+    criteria
+  - A population distribution map is available and spatially aligned to the stratum
+    partition
+  - Events are additive across disjoint strata (no double-counting or cross-stratum
+    spillover)
   failure_modes:
-  - Stratum boundaries become stale relative to current conditions, misallocating population to wrong
-    risk classes
+  - Stratum boundaries become stale relative to current conditions, misallocating
+    population to wrong risk classes
   - Per-stratum rate estimates have extremely wide IQRs, making the median unrepresentative
-  - The underlying process is non-stationary (seasonal, climate-driven), so static annual rates are invalid
+  - The underlying process is non-stationary (seasonal, climate-driven), so static
+    annual rates are invalid
   - Population distribution map is outdated or misaligned, compounding spatial error
-  - A relevant sub-population or sub-stratum is entirely absent from the active-detection sample base
+  - A relevant sub-population or sub-stratum is entirely absent from the active-detection
+    sample base
 sources:
 - id: PMC-3128492
   title: The global distribution of clinical episodes of Plasmodium falciparum malaria
@@ -193,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

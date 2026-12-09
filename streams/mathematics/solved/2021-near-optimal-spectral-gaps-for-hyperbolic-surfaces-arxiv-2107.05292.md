@@ -12,155 +12,178 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 5244948636528b55197423fdc8f2057f2d168d99e104ecd52240ac4ac80b4857
-one_sentence_insight: A uniformly random degree-n cover of a finite-area non-compact hyperbolic surface
-  has no new eigenvalues of the Laplacian below 1/4 minus epsilon, with probability tending to one.
-the_trick: Build a parametrix (approximate resolvent) by patching a cuspidal parametrix with an interior
-  parametrix obtained by averaging the hyperbolic-plane resolvent kernel over the Fuchsian group with
-  a radial cutoff, then unitarily conjugate the error operator into a tensor form sum over group elements
-  of compact coefficient operators tensored with permutation matrices, so that the Bordenave–Collins random-operator
-  norm bound applies. Use the Selberg transform to make the resulting deterministic norm arbitrarily small
-  by choosing the cutoff radius large, which forces the full error below 1 and guarantees invertibility.
-counterfactual: Without the radial cutoff and Selberg-transform norm control, the averaged resolvent kernel
-  would not converge and the deterministic norm could not be made small. Without the tensor decomposition
-  into compact operators tensored with permutations, the Bordenave–Collins theorem could not be applied
-  because its bound requires fixed-dimension matrices, not infinite-dimensional operators.
+one_sentence_insight: A uniformly random degree-n cover of a finite-area non-compact
+  hyperbolic surface has no new eigenvalues of the Laplacian below 1/4 minus epsilon,
+  with probability tending to one.
+the_trick: Build a parametrix (approximate resolvent) by patching a cuspidal parametrix
+  with an interior parametrix obtained by averaging the hyperbolic-plane resolvent
+  kernel over the Fuchsian group with a radial cutoff, then unitarily conjugate the
+  error operator into a tensor form sum over group elements of compact coefficient
+  operators tensored with permutation matrices, so that the Bordenave–Collins random-operator
+  norm bound applies. Use the Selberg transform to make the resulting deterministic
+  norm arbitrarily small by choosing the cutoff radius large, which forces the full
+  error below 1 and guarantees invertibility.
+counterfactual: Without the radial cutoff and Selberg-transform norm control, the
+  averaged resolvent kernel would not converge and the deterministic norm could not
+  be made small. Without the tensor decomposition into compact operators tensored
+  with permutations, the Bordenave–Collins theorem could not be applied because its
+  bound requires fixed-dimension matrices, not infinite-dimensional operators.
 enabling_conditions:
-- The fundamental group Gamma is a free group (torsion-free discrete subgroup of PSL_2(R)), which gives
-  the free-like structure needed for Bordenave–Collins random-operator concentration.
-- The surface has cusps, allowing a cuspidal parametrix whose error is deterministically bounded by 1/5
-  independent of the random cover.
-- The resolvent kernel on the hyperbolic plane is self-adjoint with a real-valued radial kernel, enabling
-  Selberg-transform norm control.
-- Compact coefficient operators can be approximated by finite-rank operators, bridging the gap to Bordenave–Collins
-  which requires fixed-dimension matrices.
+- The fundamental group Gamma is a free group (torsion-free discrete subgroup of PSL_2(R)),
+  which gives the free-like structure needed for Bordenave–Collins random-operator
+  concentration.
+- The surface has cusps, allowing a cuspidal parametrix whose error is deterministically
+  bounded by 1/5 independent of the random cover.
+- The resolvent kernel on the hyperbolic plane is self-adjoint with a real-valued
+  radial kernel, enabling Selberg-transform norm control.
+- Compact coefficient operators can be approximated by finite-rank operators, bridging
+  the gap to Bordenave–Collins which requires fixed-dimension matrices.
 problem_structure:
-  objects: Finite-area non-compact hyperbolic surface X with fundamental group Gamma, its Laplacian Delta_X
-    on L^2(X), uniformly random degree-n Riemannian covers X_phi parameterized by homomorphisms phi from
-    Gamma to S_n, and the resolvent (Delta_{X_phi} - s(1-s))^{-1} restricted to the new L^2 space orthogonal
-    to lifts from X.
-  unknown: Whether new eigenvalues of the Laplacian on X_phi appear in the interval [0, 1/4 - epsilon)
-    beyond those inherited from X, and whether the spectral gap of X_phi approaches 1/4 as n grows.
-  constraints: The cover must be a genuine degree-n Riemannian covering (connected asymptotically almost
-    surely by Dixon's theorem). The fundamental group must be free. The new L^2 space must be isolated
-    from the lifted spectrum. The error operator norm must be strictly less than 1 for invertibility.
-  objective: Prove that with probability tending to 1 as n approaches infinity, no new eigenvalues of
-    the Laplacian appear in [0, 1/4 - epsilon), establishing a near-optimal spectral gap.
-  regime: Asymptotic regime n approaching infinity for fixed base surface X; degree n of the random cover
-    grows while the base geometry and epsilon remain fixed.
-  invariants: The cuspidal error norm is deterministically bounded by 1/5 for any phi. The Selberg-transform
-    norm of the conjugated operator on L^2(H) depends only on the cutoff radius T, not on the random cover.
-    The spectrum of X is fixed and its eigenvalues lift to every cover.
+  objects: Finite-area non-compact hyperbolic surface X with fundamental group Gamma,
+    its Laplacian Delta_X on L^2(X), uniformly random degree-n Riemannian covers X_phi
+    parameterized by homomorphisms phi from Gamma to S_n, and the resolvent (Delta_{X_phi}
+    - s(1-s))^{-1} restricted to the new L^2 space orthogonal to lifts from X.
+  unknown: Whether new eigenvalues of the Laplacian on X_phi appear in the interval
+    [0, 1/4 - epsilon) beyond those inherited from X, and whether the spectral gap
+    of X_phi approaches 1/4 as n grows.
+  constraints: The cover must be a genuine degree-n Riemannian covering (connected
+    asymptotically almost surely by Dixon's theorem). The fundamental group must be
+    free. The new L^2 space must be isolated from the lifted spectrum. The error operator
+    norm must be strictly less than 1 for invertibility.
+  objective: Prove that with probability tending to 1 as n approaches infinity, no
+    new eigenvalues of the Laplacian appear in [0, 1/4 - epsilon), establishing a
+    near-optimal spectral gap.
+  regime: Asymptotic regime n approaching infinity for fixed base surface X; degree
+    n of the random cover grows while the base geometry and epsilon remain fixed.
+  invariants: The cuspidal error norm is deterministically bounded by 1/5 for any
+    phi. The Selberg-transform norm of the conjugated operator on L^2(H) depends only
+    on the cutoff radius T, not on the random cover. The spectrum of X is fixed and
+    its eigenvalues lift to every cover.
 failed_attempts:
 - approach: Transfer-operator methods for closed hyperbolic surfaces
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Transfer-operator methods for closed hyperbolic surfaces are stuck at a spectral gap
-    of 3/16 minus epsilon because they cannot separate simple from non-simple closed geodesics finely
-    enough, a limitation tracing back to Broder and Shamir in the graph setting.
+  why_it_failed: Transfer-operator methods for closed hyperbolic surfaces are stuck
+    at a spectral gap of 3/16 minus epsilon because they cannot separate simple from
+    non-simple closed geodesics finely enough, a limitation tracing back to Broder
+    and Shamir in the graph setting.
   span: s:016
 - approach: Arithmetic constructions (Selberg, Luo–Rudnick–Sarnak, Kim–Shahidi, Kim–Sarnak)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Arithmetic constructions achieved spectral gaps approaching but never reaching 1/4, with
-    the best reaching approximately 0.23804 (Kim–Sarnak at 975/4096), falling short of the target 1/4
-    barrier.
+  why_it_failed: Arithmetic constructions achieved spectral gaps approaching but never
+    reaching 1/4, with the best reaching approximately 0.23804 (Kim–Sarnak at 975/4096),
+    falling short of the target 1/4 barrier.
   span: s:018
 operator_interface:
   requires:
-  - A discrete group acting on a symmetric space with a fundamental domain of finite volume
-  - A family of random homomorphisms from the group to symmetric groups parameterizing covers
-  - A resolvent kernel on the symmetric space that can be averaged over group elements with a radial cutoff
-    to yield a bounded operator
-  - A deterministic parametrix for boundary/cusp contributions with a uniform norm bound independent of
-    the random data
-  - Coefficient operators in the tensor decomposition that are compact (hence approximable by finite-rank)
-  produces:
-  - A spectral gap bound for random covers approaching the theoretical maximum with probability tending
-    to one
-  - A norm bound on the error operator valid uniformly over a continuous parameter range via net-to-continuum
-    interpolation
-  - A probabilistic guarantee that no new eigenvalues appear below a threshold in the spectrum of random
+  - A discrete group acting on a symmetric space with a fundamental domain of finite
+    volume
+  - A family of random homomorphisms from the group to symmetric groups parameterizing
     covers
+  - A resolvent kernel on the symmetric space that can be averaged over group elements
+    with a radial cutoff to yield a bounded operator
+  - A deterministic parametrix for boundary/cusp contributions with a uniform norm
+    bound independent of the random data
+  - Coefficient operators in the tensor decomposition that are compact (hence approximable
+    by finite-rank)
+  produces:
+  - A spectral gap bound for random covers approaching the theoretical maximum with
+    probability tending to one
+  - A norm bound on the error operator valid uniformly over a continuous parameter
+    range via net-to-continuum interpolation
+  - A probabilistic guarantee that no new eigenvalues appear below a threshold in
+    the spectrum of random covers
   conflicts_with:
-  - Geometries where the cusp/boundary parametrix does not admit a uniform deterministic norm bound
-  - Groups with torsion, where random homomorphisms do not generate free-like structures needed for the
-    random-operator bound
-  - Settings where the conjugated operator on the symmetric space is not self-adjoint, breaking the Selberg-transform
-    norm control
-  - Compact base spaces where the fundamental domain is the whole space and no radial cutoff localization
-    is available
+  - Geometries where the cusp/boundary parametrix does not admit a uniform deterministic
+    norm bound
+  - Groups with torsion, where random homomorphisms do not generate free-like structures
+    needed for the random-operator bound
+  - Settings where the conjugated operator on the symmetric space is not self-adjoint,
+    breaking the Selberg-transform norm control
+  - Compact base spaces where the fundamental domain is the whole space and no radial
+    cutoff localization is available
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'A random algebraic substitution (random group homomorphism into a symmetric group) is
-    applied to a tensor-decomposed error operator whose coefficient operators are compact; concentration
-    of measure on the symmetric group forces the random operator norm to be bounded by the norm of the
-    corresponding operator under the regular representation, which is then made small by a deterministic
-    analytic estimate (radial cutoff + integral-transform norm control), yielding a spectral gap with
-    high probability.
+  abstract_form: 'A random algebraic substitution (random group homomorphism into
+    a symmetric group) is applied to a tensor-decomposed error operator whose coefficient
+    operators are compact; concentration of measure on the symmetric group forces
+    the random operator norm to be bounded by the norm of the corresponding operator
+    under the regular representation, which is then made small by a deterministic
+    analytic estimate (radial cutoff + integral-transform norm control), yielding
+    a spectral gap with high probability.
 
     '
-  before_state: 'A base system with a known spectral structure (eigenvalues below a threshold) and a discrete
-    symmetry group acting on a space; random covers of the base are parameterized by random homomorphisms
-    into symmetric groups, and the resolvent of the Laplacian on the cover decomposes into inherited and
-    new parts.
+  before_state: 'A base system with a known spectral structure (eigenvalues below
+    a threshold) and a discrete symmetry group acting on a space; random covers of
+    the base are parameterized by random homomorphisms into symmetric groups, and
+    the resolvent of the Laplacian on the cover decomposes into inherited and new
+    parts.
 
     '
-  obstacle: 'The error operator for new eigenvalues is a sum over infinitely many group elements tensored
-    with compact (infinite-dimensional) coefficient operators, so standard random-matrix norm concentration
-    does not apply; additionally, the averaged resolvent kernel over the group does not converge without
-    regularization, and prior deterministic approaches are stuck at a spectral barrier corresponding to
-    inability to control all group elements simultaneously.
+  obstacle: 'The error operator for new eigenvalues is a sum over infinitely many
+    group elements tensored with compact (infinite-dimensional) coefficient operators,
+    so standard random-matrix norm concentration does not apply; additionally, the
+    averaged resolvent kernel over the group does not converge without regularization,
+    and prior deterministic approaches are stuck at a spectral barrier corresponding
+    to inability to control all group elements simultaneously.
 
     '
-  transformation: '(1) Construct a parametrix as the sum of a deterministic boundary parametrix (uniformly
-    bounded) and an interior parametrix obtained by averaging the resolvent kernel over the group with
-    a radial cutoff at radius T. (2) Unitarily conjugate the interior error operator into a tensor form
-    sum_gamma a_gamma(s) tensor phi(gamma), where a_gamma(s) are compact operators and phi is the random
-    homomorphism. (3) Approximate compact coefficients by finite-rank operators and apply a random-operator
-    norm concentration bound (Bordenave-Collins type) to replace the random representation by the regular
-    representation. (4) Control the regular-representation norm via an integral transform (Selberg transform)
-    applied to a self-adjoint radial operator, made arbitrarily small by increasing T. (5) Pass from a
-    fine net of parameter values to a continuum via a deviation estimate.
+  transformation: '(1) Construct a parametrix as the sum of a deterministic boundary
+    parametrix (uniformly bounded) and an interior parametrix obtained by averaging
+    the resolvent kernel over the group with a radial cutoff at radius T. (2) Unitarily
+    conjugate the interior error operator into a tensor form sum_gamma a_gamma(s)
+    tensor phi(gamma), where a_gamma(s) are compact operators and phi is the random
+    homomorphism. (3) Approximate compact coefficients by finite-rank operators and
+    apply a random-operator norm concentration bound (Bordenave-Collins type) to replace
+    the random representation by the regular representation. (4) Control the regular-representation
+    norm via an integral transform (Selberg transform) applied to a self-adjoint radial
+    operator, made arbitrarily small by increasing T. (5) Pass from a fine net of
+    parameter values to a continuum via a deviation estimate.
 
     '
-  invariant_exploited: 'The unitary equivalence between the cover Laplacian and a V_n^0-valued automorphic
-    operator; the tensor decomposition that separates group-element-dependent random permutations from
-    deterministic compact coefficients; the self-adjointness of the conjugated operator on the symmetric
-    space enabling integral-transform norm estimation; and the concentration of random permutation matrix
-    norms near the regular-representation norm (a manifestation of approximate freeness of large random
-    permutations).
+  invariant_exploited: 'The unitary equivalence between the cover Laplacian and a
+    V_n^0-valued automorphic operator; the tensor decomposition that separates group-element-dependent
+    random permutations from deterministic compact coefficients; the self-adjointness
+    of the conjugated operator on the symmetric space enabling integral-transform
+    norm estimation; and the concentration of random permutation matrix norms near
+    the regular-representation norm (a manifestation of approximate freeness of large
+    random permutations).
 
     '
-  cost_paid: 'A radial cutoff at radius T is introduced to ensure convergence of the averaged kernel,
-    requiring T to be taken large enough to make the Selberg-transform norm small; compact coefficient
-    operators must be approximated by finite-rank truncations (introducing an epsilon error absorbed into
-    the concentration bound); a fine net of parameter values must be constructed and a deviation lemma
-    proved to interpolate between net points; the cuspidal parametrix contributes a deterministic norm
-    cost of 1/5 that must be compensated by the interior parametrix.
+  cost_paid: 'A radial cutoff at radius T is introduced to ensure convergence of the
+    averaged kernel, requiring T to be taken large enough to make the Selberg-transform
+    norm small; compact coefficient operators must be approximated by finite-rank
+    truncations (introducing an epsilon error absorbed into the concentration bound);
+    a fine net of parameter values must be constructed and a deviation lemma proved
+    to interpolate between net points; the cuspidal parametrix contributes a deterministic
+    norm cost of 1/5 that must be compensated by the interior parametrix.
 
     '
   preconditions:
-  - The symmetry group must be torsion-free and discrete, acting properly on a space with a fundamental
-    domain of finite volume
-  - The resolvent kernel on the symmetric space must be known in closed form or be sufficiently regular
-    to allow group-averaging with a radial cutoff
-  - The boundary/cusp geometry must admit a model parametrix with a deterministic norm bound uniform in
-    the random data
-  - The coefficient operators in the tensor decomposition must be compact (or approximable by finite-rank
-    operators)
-  - The random homomorphisms must be chosen uniformly from a space where concentration of operator norms
-    applies (e.g., symmetric groups with the uniform measure)
+  - The symmetry group must be torsion-free and discrete, acting properly on a space
+    with a fundamental domain of finite volume
+  - The resolvent kernel on the symmetric space must be known in closed form or be
+    sufficiently regular to allow group-averaging with a radial cutoff
+  - The boundary/cusp geometry must admit a model parametrix with a deterministic
+    norm bound uniform in the random data
+  - The coefficient operators in the tensor decomposition must be compact (or approximable
+    by finite-rank operators)
+  - The random homomorphisms must be chosen uniformly from a space where concentration
+    of operator norms applies (e.g., symmetric groups with the uniform measure)
   failure_modes:
-  - If the group has torsion elements, random homomorphisms may not generate free-like structures, breaking
-    the concentration bound
-  - If the cusp/boundary geometry is non-standard, the deterministic cuspidal parametrix bound may fail,
-    leaving an uncontrolled error contribution
-  - If the conjugated operator on the symmetric space is not self-adjoint, the integral-transform norm
-    control does not apply
-  - If the coefficient operators are not compact (e.g., in settings with continuous spectrum contributions
-    that cannot be localized), the finite-rank approximation step fails
-  - The method does not extend to compact base spaces where the entire space is the fundamental domain
-    and no radial localization is available, leaving the spectral barrier unresolved
+  - If the group has torsion elements, random homomorphisms may not generate free-like
+    structures, breaking the concentration bound
+  - If the cusp/boundary geometry is non-standard, the deterministic cuspidal parametrix
+    bound may fail, leaving an uncontrolled error contribution
+  - If the conjugated operator on the symmetric space is not self-adjoint, the integral-transform
+    norm control does not apply
+  - If the coefficient operators are not compact (e.g., in settings with continuous
+    spectrum contributions that cannot be localized), the finite-rank approximation
+    step fails
+  - The method does not extend to compact base spaces where the entire space is the
+    fundamental domain and no radial localization is available, leaving the spectral
+    barrier unresolved
 sources:
 - id: ARXIV-2107.05292
   title: Near optimal spectral gaps for hyperbolic surfaces
@@ -209,6 +232,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

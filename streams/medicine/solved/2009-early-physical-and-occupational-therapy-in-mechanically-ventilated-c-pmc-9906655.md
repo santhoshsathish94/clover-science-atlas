@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-9906655
 kind: solved_problem
-title: 'Early physical and occupational therapy in mechanically ventilated, critically ill patients: a
-  randomised controlled trial'
+title: 'Early physical and occupational therapy in mechanically ventilated, critically
+  ill patients: a randomised controlled trial'
 year: 2009
 streams:
 - medicine
@@ -13,124 +13,148 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9f5f27635d43e14bdde32a0b3fc162b34ac110b117c2a9f953f252259498c02d
-one_sentence_insight: Synchronizing daily sedation interruption with early physical therapy in ventilated
-  ICU patients nearly doubled independent functional recovery at discharge.
-the_trick: The intervention paired two known elements—daily awakening via sedation interruption and progressive
-  physical/occupational therapy—into a single synchronized protocol applied during the first 72 hours
-  of mechanical ventilation, a window no prior trial targeted. By ensuring patients were awake enough
-  to participate while still acutely ill, the protocol prevented the rapid deconditioning that otherwise
+one_sentence_insight: Synchronizing daily sedation interruption with early physical
+  therapy in ventilated ICU patients nearly doubled independent functional recovery
+  at discharge.
+the_trick: The intervention paired two known elements—daily awakening via sedation
+  interruption and progressive physical/occupational therapy—into a single synchronized
+  protocol applied during the first 72 hours of mechanical ventilation, a window no
+  prior trial targeted. By ensuring patients were awake enough to participate while
+  still acutely ill, the protocol prevented the rapid deconditioning that otherwise
   sets in during prolonged sedation.
-counterfactual: Without the synchronized awakening-and-mobilization protocol, patients remained sedated
-  and immobile for days, accumulating ICU-acquired weakness and delirium that are associated with major
-  disability and protracted rehabilitation. Prior observational work showed therapy was feasible only
-  in post-acute settings, leaving the critical acute window unaddressed.
+counterfactual: Without the synchronized awakening-and-mobilization protocol, patients
+  remained sedated and immobile for days, accumulating ICU-acquired weakness and delirium
+  that are associated with major disability and protracted rehabilitation. Prior observational
+  work showed therapy was feasible only in post-acute settings, leaving the critical
+  acute window unaddressed.
 enabling_conditions:
 - Daily interruption of sedation to achieve sufficient arousal for therapy participation
-- Enrollment within 72 hours of mechanical ventilation initiation before deconditioning sets in
+- Enrollment within 72 hours of mechanical ventilation initiation before deconditioning
+  sets in
 - Dedicated physical and occupational therapist coordination with ICU care team
-- Continuous safety monitoring with explicit hemodynamic and respiratory thresholds to gate therapy sessions
+- Continuous safety monitoring with explicit hemodynamic and respiratory thresholds
+  to gate therapy sessions
 - Blinded outcome assessment to reduce measurement bias
 problem_structure:
-  objects: Mechanically ventilated critically ill patients, sedation protocols, physical and occupational
-    therapy sessions, functional status milestones (ADLs, ambulation), ventilator days, delirium episodes.
-  unknown: Causal effect of early combined therapy on return to independent functional status at hospital
-    discharge, quantified as an odds ratio with confidence interval.
-  constraints: Patients must tolerate mechanical ventilation; therapy gated by safety thresholds (MAP,
-    HR, SpO2); sedation must be interruptible; randomization to intervention vs standard care; intention-to-treat
-    analysis over 104 patients.
-  objective: Maximize probability of independent functional status at discharge while minimizing delirium
-    duration and ventilator days.
-  regime: Small-sample randomized controlled trial (n=104) in acute ICU setting; powered to detect a 30%
-    absolute difference with 80% power.
-  invariants: Underlying critical illness severity, mechanical ventilation status, and hospital mortality
-    are not altered by the intervention; the protocol changes only the timing and presence of therapeutic
-    mobilization.
+  objects: Mechanically ventilated critically ill patients, sedation protocols, physical
+    and occupational therapy sessions, functional status milestones (ADLs, ambulation),
+    ventilator days, delirium episodes.
+  unknown: Causal effect of early combined therapy on return to independent functional
+    status at hospital discharge, quantified as an odds ratio with confidence interval.
+  constraints: Patients must tolerate mechanical ventilation; therapy gated by safety
+    thresholds (MAP, HR, SpO2); sedation must be interruptible; randomization to intervention
+    vs standard care; intention-to-treat analysis over 104 patients.
+  objective: Maximize probability of independent functional status at discharge while
+    minimizing delirium duration and ventilator days.
+  regime: Small-sample randomized controlled trial (n=104) in acute ICU setting; powered
+    to detect a 30% absolute difference with 80% power.
+  invariants: Underlying critical illness severity, mechanical ventilation status,
+    and hospital mortality are not altered by the intervention; the protocol changes
+    only the timing and presence of therapeutic mobilization.
 failed_attempts:
-- approach: Observational studies of physical therapy in post-acute respiratory ICU settings
+- approach: Observational studies of physical therapy in post-acute respiratory ICU
+    settings
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These studies demonstrated feasibility and safety of physical therapy but were limited
-    to patients already transferred to a dedicated respiratory ICU, meaning they addressed only the post-acute
-    phase and never intervened during the earliest days of critical illness when deconditioning begins.
+  why_it_failed: These studies demonstrated feasibility and safety of physical therapy
+    but were limited to patients already transferred to a dedicated respiratory ICU,
+    meaning they addressed only the post-acute phase and never intervened during the
+    earliest days of critical illness when deconditioning begins.
   span: s:006
-- approach: Prospective non-randomised cohort study by Morris and colleagues using an early mobilisation
-    team
+- approach: Prospective non-randomised cohort study by Morris and colleagues using
+    an early mobilisation team
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Although the study increased physical therapy services for medical ICU patients with
-    respiratory failure, it was not a randomised controlled trial, so causal attribution of outcomes to
-    the intervention could not be established due to confounding by indication and selection effects.
+  why_it_failed: Although the study increased physical therapy services for medical
+    ICU patients with respiratory failure, it was not a randomised controlled trial,
+    so causal attribution of outcomes to the intervention could not be established
+    due to confounding by indication and selection effects.
   span: s:006
 - approach: Standard ICU care with therapy only as ordered by the primary care team
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Neither site routinely provided physical therapy for patients on mechanical ventilation
-    for less than two weeks, nor had dedicated physiotherapists for such practice, meaning the therapeutic
-    signal was effectively absent during the critical acute window.
+  why_it_failed: Neither site routinely provided physical therapy for patients on
+    mechanical ventilation for less than two weeks, nor had dedicated physiotherapists
+    for such practice, meaning the therapeutic signal was effectively absent during
+    the critical acute window.
   span: s:010
 operator_interface:
   requires:
-  - A system held in a chronically suppressed or quiescent state by an external inhibitory agent
-  - A progressive, tolerance-gated stimulus protocol that can be scheduled in synchrony with periodic
-    removal of the inhibitory agent
+  - A system held in a chronically suppressed or quiescent state by an external inhibitory
+    agent
+  - A progressive, tolerance-gated stimulus protocol that can be scheduled in synchrony
+    with periodic removal of the inhibitory agent
   - Safety thresholds defining boundaries within which stimulus delivery is permitted
   produces:
-  - Accelerated return to independent functional capacity at discharge relative to standard care
+  - Accelerated return to independent functional capacity at discharge relative to
+    standard care
   - Reduced duration of secondary cognitive or systemic dysfunction (e.g., delirium)
   - Increased time spent in a functional (e.g., ventilator-free) state
   conflicts_with:
-  - Systems where the inhibitory agent is essential for physiological stability and cannot be safely interrupted
-  - Systems where progressive stimulus exceeds tolerance thresholds before deconditioning reversal can
-    occur
+  - Systems where the inhibitory agent is essential for physiological stability and
+    cannot be safely interrupted
+  - Systems where progressive stimulus exceeds tolerance thresholds before deconditioning
+    reversal can occur
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: synchronized_disinhibition_and_graduated_stimulus
-  abstract_form: 'Periodically interrupt an external inhibitory agent to restore system responsiveness,
-    then apply a graduated, tolerance-gated stimulus protocol in synchrony with each disinhibition window,
-    reversing progressive degradation that accumulates during continuous suppression.
+  abstract_form: 'Periodically interrupt an external inhibitory agent to restore system
+    responsiveness, then apply a graduated, tolerance-gated stimulus protocol in synchrony
+    with each disinhibition window, reversing progressive degradation that accumulates
+    during continuous suppression.
 
     '
-  before_state: 'A system held in a chronically suppressed state by continuous external inhibition, with
-    progressive degradation (deconditioning, cognitive decline) accumulating over time due to absence
-    of activating stimulus.
+  before_state: 'A system held in a chronically suppressed state by continuous external
+    inhibition, with progressive degradation (deconditioning, cognitive decline) accumulating
+    over time due to absence of activating stimulus.
 
     '
-  obstacle: 'The inhibitory agent necessary for system stability simultaneously prevents the activating
-    stimulus needed to reverse degradation; prior interventions addressed degradation only after suppression
-    ended, by which point irreversible structural or functional loss had occurred.
+  obstacle: 'The inhibitory agent necessary for system stability simultaneously prevents
+    the activating stimulus needed to reverse degradation; prior interventions addressed
+    degradation only after suppression ended, by which point irreversible structural
+    or functional loss had occurred.
 
     '
-  transformation: '(1) Introduce periodic, scheduled interruption of the external inhibitory agent to
-    create discrete windows of restored responsiveness. (2) Within each window, deliver a graduated stimulus
-    protocol that begins at minimal intensity and escalates only as system tolerance is confirmed. (3)
-    Synchronize stimulus delivery with disinhibition windows so that each window is fully utilized for
+  transformation: '(1) Introduce periodic, scheduled interruption of the external
+    inhibitory agent to create discrete windows of restored responsiveness. (2) Within
+    each window, deliver a graduated stimulus protocol that begins at minimal intensity
+    and escalates only as system tolerance is confirmed. (3) Synchronize stimulus
+    delivery with disinhibition windows so that each window is fully utilized for
     activating input.
 
     '
-  invariant_exploited: 'The degradation process is reversible if activating stimulus is applied before
-    a critical threshold of structural or functional loss is reached; periodic removal of inhibition creates
-    sufficient responsiveness windows for stimulus to engage.
+  invariant_exploited: 'The degradation process is reversible if activating stimulus
+    is applied before a critical threshold of structural or functional loss is reached;
+    periodic removal of inhibition creates sufficient responsiveness windows for stimulus
+    to engage.
 
     '
-  cost_paid: 'Requires continuous safety monitoring during stimulus delivery; approximately 4% of sessions
-    discontinued due to instability; temporary removal of inhibition introduces brief periods of system
-    vulnerability; effect on primary outcome delayed by approximately 2 weeks.
+  cost_paid: 'Requires continuous safety monitoring during stimulus delivery; approximately
+    4% of sessions discontinued due to instability; temporary removal of inhibition
+    introduces brief periods of system vulnerability; effect on primary outcome delayed
+    by approximately 2 weeks.
 
     '
   preconditions:
-  - System must be in a suppressible state where the inhibitory agent can be safely and periodically interrupted
-  - A graduated stimulus protocol with defined intensity levels and tolerance criteria must be available
-  - Safety thresholds (physiological or systemic boundaries) must be defined to gate stimulus delivery
+  - System must be in a suppressible state where the inhibitory agent can be safely
+    and periodically interrupted
+  - A graduated stimulus protocol with defined intensity levels and tolerance criteria
+    must be available
+  - Safety thresholds (physiological or systemic boundaries) must be defined to gate
+    stimulus delivery
   - Intervention must begin before irreversible degradation threshold is reached
   failure_modes:
   - Inhibitory agent cannot be safely interrupted without destabilizing the system
-  - System tolerance to graduated stimulus is exceeded before degradation reversal can occur
-  - Intervention initiated after irreversible degradation threshold has been crossed, yielding no benefit
-  - Safety thresholds too restrictive, preventing sufficient stimulus delivery to achieve measurable effect
+  - System tolerance to graduated stimulus is exceeded before degradation reversal
+    can occur
+  - Intervention initiated after irreversible degradation threshold has been crossed,
+    yielding no benefit
+  - Safety thresholds too restrictive, preventing sufficient stimulus delivery to
+    achieve measurable effect
 sources:
 - id: PMC-9906655
-  title: 'Early physical and occupational therapy in mechanically ventilated, critically ill patients:
-    a randomised controlled trial'
+  title: 'Early physical and occupational therapy in mechanically ventilated, critically
+    ill patients: a randomised controlled trial'
   url: https://doi.org/10.1016/s0140-6736(09)60658-9
 solves:
 - P-early-physical-and-occupational-therapy-in-mechanically-
@@ -170,6 +194,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

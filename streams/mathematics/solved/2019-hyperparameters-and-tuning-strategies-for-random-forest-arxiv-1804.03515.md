@@ -12,135 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 1e178e9de19d784c1dbab98a047915dcc41ca6d8961cd0491c7ae397fbc21544
-one_sentence_insight: Random forest needs little tuning, yet sequential model-based optimization of a
-  few key hyperparameters yields a measurable average AUC gain of 0.010 across 38 datasets.
-the_trick: Sequential model-based optimization (SMBO) builds a probabilistic surrogate of the hyperparameter-to-performance
-  surface and iteratively selects promising configurations, reusing information from every past evaluation
-  rather than searching blindly. Pairing SMBO with out-of-bag predictions as the evaluation oracle makes
-  each candidate assessment nearly free, enabling hundreds of configurations to be explored at a fraction
-  of cross-validation cost.
-counterfactual: Without SMBO, users fall back on fixed defaults like mtry = sqrt(p), which are reasonable
-  but leave roughly 0.03 AUC on the table for some datasets. Without OOB evaluation, each hyperparameter
-  candidate requires expensive k-fold cross-validation, making even modest search budgets computationally
-  prohibitive.
+one_sentence_insight: Random forest needs little tuning, yet sequential model-based
+  optimization of a few key hyperparameters yields a measurable average AUC gain of
+  0.010 across 38 datasets.
+the_trick: Sequential model-based optimization (SMBO) builds a probabilistic surrogate
+  of the hyperparameter-to-performance surface and iteratively selects promising configurations,
+  reusing information from every past evaluation rather than searching blindly. Pairing
+  SMBO with out-of-bag predictions as the evaluation oracle makes each candidate assessment
+  nearly free, enabling hundreds of configurations to be explored at a fraction of
+  cross-validation cost.
+counterfactual: Without SMBO, users fall back on fixed defaults like mtry = sqrt(p),
+  which are reasonable but leave roughly 0.03 AUC on the table for some datasets.
+  Without OOB evaluation, each hyperparameter candidate requires expensive k-fold
+  cross-validation, making even modest search budgets computationally prohibitive.
 enabling_conditions:
-- Out-of-bag predictions provide a fast and reliable performance proxy for most datasets, eliminating
-  the need for costly cross-validation during search.
-- The hyperparameter space is low-dimensional enough (mtry, sample size, node size, replace) that a surrogate
-  model can learn the performance surface from a modest number of evaluations.
-- Random forest's built-in diversity mechanism (random feature subsampling per split) creates a smooth
-  enough performance landscape that SMBO's surrogate model can navigate effectively.
+- Out-of-bag predictions provide a fast and reliable performance proxy for most datasets,
+  eliminating the need for costly cross-validation during search.
+- The hyperparameter space is low-dimensional enough (mtry, sample size, node size,
+  replace) that a surrogate model can learn the performance surface from a modest
+  number of evaluations.
+- Random forest's built-in diversity mechanism (random feature subsampling per split)
+  creates a smooth enough performance landscape that SMBO's surrogate model can navigate
+  effectively.
 problem_structure:
-  objects: A random forest ensemble defined by a vector of discrete and continuous hyperparameters (mtry,
-    sample size, node size, number of trees, sampling scheme, splitting rule) evaluated on a fixed dataset
-    with p predictor variables.
-  unknown: The hyperparameter configuration that maximizes a chosen performance measure (e.g., AUC, Brier
-    score) for a given dataset.
-  constraints: Each hyperparameter interacts with dataset-specific properties—number of relevant predictors,
-    noise level, variable scale—making a universal optimal setting impossible. The number of trees is
-    not a tuning parameter; higher values are monotonically preferable.
-  objective: Maximize predictive performance (measured by AUC, Brier score, or log-loss) by selecting
-    the best hyperparameter configuration within a bounded search space.
-  regime: Finite-sample regime with moderate to high-dimensional feature spaces; the number of trees is
-    assumed large enough for convergence, so the problem is purely about the remaining tunable parameters.
-  invariants: 'The diversity-strength trade-off is invariant: lowering mtry always increases tree diversity
-    (higher variable exclusion probability) but weakens individual trees, regardless of dataset. Out-of-bag
-    error is a consistent estimator of generalization error under standard RF assumptions.'
+  objects: A random forest ensemble defined by a vector of discrete and continuous
+    hyperparameters (mtry, sample size, node size, number of trees, sampling scheme,
+    splitting rule) evaluated on a fixed dataset with p predictor variables.
+  unknown: The hyperparameter configuration that maximizes a chosen performance measure
+    (e.g., AUC, Brier score) for a given dataset.
+  constraints: Each hyperparameter interacts with dataset-specific properties—number
+    of relevant predictors, noise level, variable scale—making a universal optimal
+    setting impossible. The number of trees is not a tuning parameter; higher values
+    are monotonically preferable.
+  objective: Maximize predictive performance (measured by AUC, Brier score, or log-loss)
+    by selecting the best hyperparameter configuration within a bounded search space.
+  regime: Finite-sample regime with moderate to high-dimensional feature spaces; the
+    number of trees is assumed large enough for convergence, so the problem is purely
+    about the remaining tunable parameters.
+  invariants: 'The diversity-strength trade-off is invariant: lowering mtry always
+    increases tree diversity (higher variable exclusion probability) but weakens individual
+    trees, regardless of dataset. Out-of-bag error is a consistent estimator of generalization
+    error under standard RF assumptions.'
 failed_attempts:
 - approach: Fixed default hyperparameters (e.g., mtry = sqrt(p) for classification)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The optimal value of each hyperparameter is confounded with dataset-specific properties
-    such as the number of relevant predictor variables, noise level, and variable scale, so no single
-    default can be identified as universally optimal.
+  why_it_failed: The optimal value of each hyperparameter is confounded with dataset-specific
+    properties such as the number of relevant predictor variables, noise level, and
+    variable scale, so no single default can be identified as universally optimal.
   span: s:011
 - approach: Exhaustive grid search over all hyperparameter combinations
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Grid search evaluates every combination in a discrete parameter space, which becomes
-    computationally expensive as the number of hyperparameters and their ranges grow, and it does not
-    reuse information from previously evaluated configurations.
+  why_it_failed: Grid search evaluates every combination in a discrete parameter space,
+    which becomes computationally expensive as the number of hyperparameters and their
+    ranges grow, and it does not reuse information from previously evaluated configurations.
   span: s:042
 - approach: Random search over hyperparameter space
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Random search samples configurations independently without leveraging results from already-evaluated
-    configurations, so it cannot build a model of the performance surface to guide future candidates toward
-    promising regions.
+  why_it_failed: Random search samples configurations independently without leveraging
+    results from already-evaluated configurations, so it cannot build a model of the
+    performance surface to guide future candidates toward promising regions.
   span: s:042
 - approach: Literature-based general trends for hyperparameter selection
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The literature provided only general trends rather than actionable, dataset-specific
-    guidance, leaving practitioners unable to translate recommendations into concrete parameter values
-    for their particular problem.
+  why_it_failed: The literature provided only general trends rather than actionable,
+    dataset-specific guidance, leaving practitioners unable to translate recommendations
+    into concrete parameter values for their particular problem.
   span: s:035
 operator_interface:
   requires:
   - A stochastic ensemble learner with tunable per-component structural hyperparameters
-  - A held-out or internal evaluation signal (e.g., out-of-bag predictions) that is a reliable proxy for
-    generalization performance
-  - A bounded, low-dimensional discrete/continuous hyperparameter search space (typically 2–4 tunable
-    parameters)
+  - A held-out or internal evaluation signal (e.g., out-of-bag predictions) that is
+    a reliable proxy for generalization performance
+  - A bounded, low-dimensional discrete/continuous hyperparameter search space (typically
+    2–4 tunable parameters)
   produces:
-  - A dataset-adapted hyperparameter configuration yielding modest but measurable performance gain over
-    defaults
-  - A surrogate performance model over the hyperparameter surface enabling sequential candidate selection
+  - A dataset-adapted hyperparameter configuration yielding modest but measurable
+    performance gain over defaults
+  - A surrogate performance model over the hyperparameter surface enabling sequential
+    candidate selection
   conflicts_with:
-  - Datasets too small for reliable internal evaluation signal (OOB estimates become biased)
-  - Hyperparameter landscapes with strong non-stationarity or multi-modal ridges that defeat low-dimensional
-    surrogate models
+  - Datasets too small for reliable internal evaluation signal (OOB estimates become
+    biased)
+  - Hyperparameter landscapes with strong non-stationarity or multi-modal ridges that
+    defeat low-dimensional surrogate models
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a high-cost black-box hyperparameter search over a stochastic ensemble learner
-    to a sequential surrogate-model optimization loop, using a cheap internal evaluation signal to iteratively
-    select promising configurations without exhaustive grid enumeration.
+  abstract_form: 'Reduce a high-cost black-box hyperparameter search over a stochastic
+    ensemble learner to a sequential surrogate-model optimization loop, using a cheap
+    internal evaluation signal to iteratively select promising configurations without
+    exhaustive grid enumeration.
 
     '
-  before_state: 'A stochastic ensemble learner with multiple interacting structural hyperparameters, each
-    influencing a diversity-vs-strength trade-off, and no principled method to select values beyond generic
-    defaults. The search space is combinatorial and each evaluation is expensive.
+  before_state: 'A stochastic ensemble learner with multiple interacting structural
+    hyperparameters, each influencing a diversity-vs-strength trade-off, and no principled
+    method to select values beyond generic defaults. The search space is combinatorial
+    and each evaluation is expensive.
 
     '
-  obstacle: 'Exhaustive grid search over interacting hyperparameters is computationally prohibitive; random
-    search does not exploit information from previously evaluated configurations; and dataset-specific
-    interactions (e.g., number of relevant variables, noise level) make any single default suboptimal
-    by an unknown but non-trivial margin.
+  obstacle: 'Exhaustive grid search over interacting hyperparameters is computationally
+    prohibitive; random search does not exploit information from previously evaluated
+    configurations; and dataset-specific interactions (e.g., number of relevant variables,
+    noise level) make any single default suboptimal by an unknown but non-trivial
+    margin.
 
     '
-  transformation: '(1) Identify the small set of hyperparameters that measurably affect performance (typically
-    2–4). (2) Select a fast, reliable internal evaluation proxy (e.g., out-of-bag predictions). (3) Apply
-    sequential model-based optimization: fit a probabilistic surrogate over the hyperparameter-to-performance
-    mapping, acquire the next candidate by maximizing an acquisition function, evaluate, and update—repeating
-    until a budget or convergence criterion is met.
+  transformation: '(1) Identify the small set of hyperparameters that measurably affect
+    performance (typically 2–4). (2) Select a fast, reliable internal evaluation proxy
+    (e.g., out-of-bag predictions). (3) Apply sequential model-based optimization:
+    fit a probabilistic surrogate over the hyperparameter-to-performance mapping,
+    acquire the next candidate by maximizing an acquisition function, evaluate, and
+    update—repeating until a budget or convergence criterion is met.
 
     '
-  invariant_exploited: 'The ensemble learner''s internal held-out signal (out-of-bag predictions) provides
-    an unbiased, zero-extra-cost evaluation proxy, eliminating the need for expensive external cross-validation
-    at each search step. The low effective dimensionality of the tunable subspace (2–4 parameters) makes
-    the surrogate model tractable.
+  invariant_exploited: 'The ensemble learner''s internal held-out signal (out-of-bag
+    predictions) provides an unbiased, zero-extra-cost evaluation proxy, eliminating
+    the need for expensive external cross-validation at each search step. The low
+    effective dimensionality of the tunable subspace (2–4 parameters) makes the surrogate
+    model tractable.
 
     '
-  cost_paid: 'Sequential surrogate-model fitting and acquisition overhead (typically tens to hundreds
-    of ensemble evaluations); modest average performance gain (~0.01 AUC) that may not justify tuning
-    cost when misclassification costs are low; surrogate model can mislead on rugged or non-stationary
-    performance surfaces.
+  cost_paid: 'Sequential surrogate-model fitting and acquisition overhead (typically
+    tens to hundreds of ensemble evaluations); modest average performance gain (~0.01
+    AUC) that may not justify tuning cost when misclassification costs are low; surrogate
+    model can mislead on rugged or non-stationary performance surfaces.
 
     '
   preconditions:
-  - The learner must expose a reliable internal held-out evaluation signal (e.g., OOB predictions) with
-    acceptable bias for the dataset size and dimensionality
-  - The tunable hyperparameter subspace must be low-dimensional (2–4 parameters) so the surrogate model
-    remains informative
-  - The performance surface over the tunable subspace must be at least moderately smooth or unimodal for
-    the surrogate to guide search effectively
+  - The learner must expose a reliable internal held-out evaluation signal (e.g.,
+    OOB predictions) with acceptable bias for the dataset size and dimensionality
+  - The tunable hyperparameter subspace must be low-dimensional (2–4 parameters) so
+    the surrogate model remains informative
+  - The performance surface over the tunable subspace must be at least moderately
+    smooth or unimodal for the surrogate to guide search effectively
   failure_modes:
-  - On very small datasets with many predictors, the internal evaluation signal becomes biased, causing
-    the surrogate to optimize toward misleading configurations
-  - When the learner is inherently insensitive to hyperparameter variation (flat performance surface),
-    the search wastes budget for negligible gain
-  - When the performance surface is highly multi-modal or non-stationary, a low-dimensional surrogate
-    model fails to capture the landscape and selects poor candidates
+  - On very small datasets with many predictors, the internal evaluation signal becomes
+    biased, causing the surrogate to optimize toward misleading configurations
+  - When the learner is inherently insensitive to hyperparameter variation (flat performance
+    surface), the search wastes budget for negligible gain
+  - When the performance surface is highly multi-modal or non-stationary, a low-dimensional
+    surrogate model fails to capture the landscape and selects poor candidates
 sources:
 - id: ARXIV-1804.03515
   title: Hyperparameters and tuning strategies for random forest
@@ -185,6 +199,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1902.04049
 kind: solved_problem
-title: 'MultiResUNet : Rethinking the U-Net architecture for multimodal biomedical image segmentation'
+title: 'MultiResUNet : Rethinking the U-Net architecture for multimodal biomedical
+  image segmentation'
 year: 2019
 streams:
 - computer-science
@@ -12,133 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6b500c616488fc053c202a7d87d31f21f19e60a9ec30c90a79e4ffa24a6e8b84
-one_sentence_insight: Replacing fixed 3×3 convolution pairs with factorized multi-kernel MultiRes blocks
-  and adding Res paths on skip connections closes both the multi-scale and semantic-gap deficiencies in
-  U-Net.
-the_trick: Each pair of 3×3 convolutions in U-Net is replaced by a MultiRes block that factorizes larger
-  receptive fields (5×5, 7×7) into a succession of three 3×3 convolutions with gradually increasing filter
-  counts (⌊W/6⌋, ⌊W/3⌋, ⌊W/2⌋), avoiding the quadratic memory cost of parallel large kernels. Plain skip
-  connections are replaced by Res paths—chains of 4, 3, 2, 1 convolutional blocks applied to encoder features
-  before concatenation with decoder features—progressively reducing the semantic gap between low-level
-  and high-level representations.
-counterfactual: Without MultiRes blocks the network cannot simultaneously capture fine and coarse spatial
-  features needed for objects varying in scale, and without Res paths the raw concatenation of shallow
-  encoder features with deeply processed decoder features creates a semantic discrepancy that degrades
-  segmentation, especially at the outermost skip connections.
+one_sentence_insight: Replacing fixed 3×3 convolution pairs with factorized multi-kernel
+  MultiRes blocks and adding Res paths on skip connections closes both the multi-scale
+  and semantic-gap deficiencies in U-Net.
+the_trick: Each pair of 3×3 convolutions in U-Net is replaced by a MultiRes block
+  that factorizes larger receptive fields (5×5, 7×7) into a succession of three 3×3
+  convolutions with gradually increasing filter counts (⌊W/6⌋, ⌊W/3⌋, ⌊W/2⌋), avoiding
+  the quadratic memory cost of parallel large kernels. Plain skip connections are
+  replaced by Res paths—chains of 4, 3, 2, 1 convolutional blocks applied to encoder
+  features before concatenation with decoder features—progressively reducing the semantic
+  gap between low-level and high-level representations.
+counterfactual: Without MultiRes blocks the network cannot simultaneously capture
+  fine and coarse spatial features needed for objects varying in scale, and without
+  Res paths the raw concatenation of shallow encoder features with deeply processed
+  decoder features creates a semantic discrepancy that degrades segmentation, especially
+  at the outermost skip connections.
 enabling_conditions:
-- Objects of interest vary substantially in scale across and within images (e.g., skin lesions, cells,
-  polyps).
-- Encoder-decoder architecture with skip connections is used, creating inherent semantic gap between encoder
-  and decoder feature levels.
-- Memory budget constrains the use of parallel large-kernel convolutions, necessitating factorization.
-- Sufficient labeled training data exists to train the additional Res path parameters (though still scarce
-  relative to general vision).
+- Objects of interest vary substantially in scale across and within images (e.g.,
+  skin lesions, cells, polyps).
+- Encoder-decoder architecture with skip connections is used, creating inherent semantic
+  gap between encoder and decoder feature levels.
+- Memory budget constrains the use of parallel large-kernel convolutions, necessitating
+  factorization.
+- Sufficient labeled training data exists to train the additional Res path parameters
+  (though still scarce relative to general vision).
 problem_structure:
-  objects: Multimodal medical images (2D fluorescence, electron microscopy, dermoscopy, colonoscopy; 3D
-    MRI volumes) and their pixel-level segmentation maps.
-  unknown: A binary (or multi-class) segmentation map assigning each pixel to foreground (region of interest)
-    or background.
-  constraints: Fixed encoder-decoder topology with skip connections; convolutional filters must respect
-    memory limits; output must be a spatially aligned map in [0,1] thresholded at 0.5.
-  objective: Maximize Jaccard Index (intersection over union) between predicted and ground-truth segmentation
-    masks, trained by minimizing binary cross-entropy loss.
-  regime: Small-data regime typical of biomedical imaging (tens to thousands of labeled images); objects
-    span multiple scales within the same dataset; 2D and 3D volumetric inputs.
-  invariants: Spatial resolution hierarchy is preserved through pooling/unpooling; skip connections maintain
-    spatial correspondence between encoder and decoder levels; total parameter count is kept comparable
-    to baseline U-Net.
+  objects: Multimodal medical images (2D fluorescence, electron microscopy, dermoscopy,
+    colonoscopy; 3D MRI volumes) and their pixel-level segmentation maps.
+  unknown: A binary (or multi-class) segmentation map assigning each pixel to foreground
+    (region of interest) or background.
+  constraints: Fixed encoder-decoder topology with skip connections; convolutional
+    filters must respect memory limits; output must be a spatially aligned map in
+    [0,1] thresholded at 0.5.
+  objective: Maximize Jaccard Index (intersection over union) between predicted and
+    ground-truth segmentation masks, trained by minimizing binary cross-entropy loss.
+  regime: Small-data regime typical of biomedical imaging (tens to thousands of labeled
+    images); objects span multiple scales within the same dataset; 2D and 3D volumetric
+    inputs.
+  invariants: Spatial resolution hierarchy is preserved through pooling/unpooling;
+    skip connections maintain spatial correspondence between encoder and decoder levels;
+    total parameter count is kept comparable to baseline U-Net.
 failed_attempts:
-- approach: Classical U-Net with fixed pairs of 3×3 convolutions at each encoder/decoder level
+- approach: Classical U-Net with fixed pairs of 3×3 convolutions at each encoder/decoder
+    level
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The fixed receptive field of stacked 3×3 convolutions (effectively equivalent to a single
-    5×5) cannot simultaneously capture fine-grained and coarse-grained spatial features, which is critical
-    when medical objects vary dramatically in scale within the same dataset.
+  why_it_failed: The fixed receptive field of stacked 3×3 convolutions (effectively
+    equivalent to a single 5×5) cannot simultaneously capture fine-grained and coarse-grained
+    spatial features, which is critical when medical objects vary dramatically in
+    scale within the same dataset.
   span: s:017
-- approach: Inception-style parallel multi-kernel convolutions (3×3, 5×5, 7×7 side by side)
+- approach: Inception-style parallel multi-kernel convolutions (3×3, 5×5, 7×7 side
+    by side)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Adding parallel convolutions with equal filter counts causes a quadratic effect on memory
-    because consecutive layers with the same width propagate memory excessively, making the approach infeasible
-    for deep networks.
+  why_it_failed: Adding parallel convolutions with equal filter counts causes a quadratic
+    effect on memory because consecutive layers with the same width propagate memory
+    excessively, making the approach infeasible for deep networks.
   span: s:018
-- approach: Plain skip connections concatenating raw encoder features directly with decoder features
+- approach: Plain skip connections concatenating raw encoder features directly with
+    decoder features
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The outermost skip connections bridge shallow low-level encoder features with deeply
-    processed high-level decoder features, creating a semantic gap that causes discrepancy throughout
-    learning and degrades prediction quality.
+  why_it_failed: The outermost skip connections bridge shallow low-level encoder features
+    with deeply processed high-level decoder features, creating a semantic gap that
+    causes discrepancy throughout learning and degrades prediction quality.
   span: s:022
 operator_interface:
   requires:
-  - A hierarchical encoder-decoder architecture with skip connections bridging encoder and decoder at
-    multiple levels
-  - Input features representable as spatially localized signals where multi-scale context is beneficial
-  - A tunable width parameter α controlling filter-count scaling relative to a baseline architecture
+  - A hierarchical encoder-decoder architecture with skip connections bridging encoder
+    and decoder at multiple levels
+  - Input features representable as spatially localized signals where multi-scale
+    context is beneficial
+  - A tunable width parameter α controlling filter-count scaling relative to a baseline
+    architecture
   produces:
-  - Multi-scale feature representations approximating multiple receptive field sizes via factorized successive
-    convolutions with geometrically increasing filter counts
-  - Semantically aligned encoder-decoder skip features via progressive non-linear transformation chains
-    whose depth decreases with skip proximity
+  - Multi-scale feature representations approximating multiple receptive field sizes
+    via factorized successive convolutions with geometrically increasing filter counts
+  - Semantically aligned encoder-decoder skip features via progressive non-linear
+    transformation chains whose depth decreases with skip proximity
   conflicts_with:
-  - Tasks where all objects of interest share a uniform scale, making multi-scale factorization overhead
-    unjustified
-  - Architectures where skip connections are absent or where encoder and decoder operate at identical
-    abstraction levels
+  - Tasks where all objects of interest share a uniform scale, making multi-scale
+    factorization overhead unjustified
+  - Architectures where skip connections are absent or where encoder and decoder operate
+    at identical abstraction levels
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Replace fixed-receptive-field processing blocks in a hierarchical encoder-decoder with
-    factorized multi-scale blocks (successive small-kernel operations with geometrically increasing widths
-    approximating larger receptive fields) and replace raw skip connections with progressive non-linear
-    transformation chains that align abstraction levels across the hierarchy.
+  abstract_form: 'Replace fixed-receptive-field processing blocks in a hierarchical
+    encoder-decoder with factorized multi-scale blocks (successive small-kernel operations
+    with geometrically increasing widths approximating larger receptive fields) and
+    replace raw skip connections with progressive non-linear transformation chains
+    that align abstraction levels across the hierarchy.
 
     '
-  before_state: 'A hierarchical encoder-decoder network where each processing block has a fixed receptive
-    field determined by a single kernel size, and skip connections concatenate encoder features directly
-    with decoder features at mismatched levels of abstraction.
+  before_state: 'A hierarchical encoder-decoder network where each processing block
+    has a fixed receptive field determined by a single kernel size, and skip connections
+    concatenate encoder features directly with decoder features at mismatched levels
+    of abstraction.
 
     '
-  obstacle: 'Two coupled obstructions: (1) the fixed receptive field cannot simultaneously capture features
-    at multiple spatial scales, and naively adding parallel large-kernel branches causes quadratic memory
-    growth; (2) skip connections merge low-level encoder features with deeply processed decoder features,
-    creating a semantic gap that degrades output quality, most severely at the outermost connections.
+  obstacle: 'Two coupled obstructions: (1) the fixed receptive field cannot simultaneously
+    capture features at multiple spatial scales, and naively adding parallel large-kernel
+    branches causes quadratic memory growth; (2) skip connections merge low-level
+    encoder features with deeply processed decoder features, creating a semantic gap
+    that degrades output quality, most severely at the outermost connections.
 
     '
-  transformation: '(A) Factorize each processing block into a succession of three small-kernel operations
-    with geometrically increasing filter counts ⌊W/6⌋, ⌊W/3⌋, ⌊W/2⌋ (W = α·U), whose cumulative receptive
-    fields approximate three distinct larger kernel sizes without parallel branches; add a 1×1 residual
-    connection within each block. (B) Replace each raw skip connection with a chain of n convolutional
-    blocks (n decreasing from outermost to innermost skip), applying progressive non-linear transformations
-    that raise encoder feature abstraction to match decoder abstraction before concatenation.
+  transformation: '(A) Factorize each processing block into a succession of three
+    small-kernel operations with geometrically increasing filter counts ⌊W/6⌋, ⌊W/3⌋,
+    ⌊W/2⌋ (W = α·U), whose cumulative receptive fields approximate three distinct
+    larger kernel sizes without parallel branches; add a 1×1 residual connection within
+    each block. (B) Replace each raw skip connection with a chain of n convolutional
+    blocks (n decreasing from outermost to innermost skip), applying progressive non-linear
+    transformations that raise encoder feature abstraction to match decoder abstraction
+    before concatenation.
 
     '
-  invariant_exploited: 'Compositional receptive-field expansion: stacking k successive 3×3 convolutions
-    yields an effective receptive field of (2k+1)×(2k+1), allowing factorized small-kernel chains to approximate
-    arbitrary odd-sized kernels. Geometric filter scaling ensures intermediate tensor dimensions remain
-    sub-quadratic, preserving memory tractability.
+  invariant_exploited: 'Compositional receptive-field expansion: stacking k successive
+    3×3 convolutions yields an effective receptive field of (2k+1)×(2k+1), allowing
+    factorized small-kernel chains to approximate arbitrary odd-sized kernels. Geometric
+    filter scaling ensures intermediate tensor dimensions remain sub-quadratic, preserving
+    memory tractability.
 
     '
-  cost_paid: 'Increased depth per processing block (three successive convolutions instead of two), adding
-    latency; the width multiplier α > 1 increases per-layer filter counts, though total parameter count
-    is kept comparable to the baseline by the geometric scaling schedule. The Res paths add additional
-    convolutional blocks along skip connections, increasing total network depth and training time.
+  cost_paid: 'Increased depth per processing block (three successive convolutions
+    instead of two), adding latency; the width multiplier α > 1 increases per-layer
+    filter counts, though total parameter count is kept comparable to the baseline
+    by the geometric scaling schedule. The Res paths add additional convolutional
+    blocks along skip connections, increasing total network depth and training time.
 
     '
   preconditions:
-  - A hierarchical encoder-decoder architecture with at least two skip-connection levels
-  - Input signals where objects of interest vary in spatial scale, making multi-scale context extraction
-    beneficial
-  - Sufficient training data to optimize the increased network depth without severe overfitting
+  - A hierarchical encoder-decoder architecture with at least two skip-connection
+    levels
+  - Input signals where objects of interest vary in spatial scale, making multi-scale
+    context extraction beneficial
+  - Sufficient training data to optimize the increased network depth without severe
+    overfitting
   failure_modes:
-  - On inputs with uniform-scale objects, the multi-scale factorization adds computational cost without
-    proportional accuracy gain
-  - If the semantic gap between encoder and decoder features is already small (e.g., shallow architectures),
-    the Res path transformations add unnecessary depth and may introduce optimization difficulty
-  - The geometric filter scaling schedule (⌊W/6⌋, ⌊W/3⌋, ⌊W/2⌋) is a heuristic; for extreme width parameters
-    α, the floor operations may produce degenerate filter counts at the smallest scale
+  - On inputs with uniform-scale objects, the multi-scale factorization adds computational
+    cost without proportional accuracy gain
+  - If the semantic gap between encoder and decoder features is already small (e.g.,
+    shallow architectures), the Res path transformations add unnecessary depth and
+    may introduce optimization difficulty
+  - The geometric filter scaling schedule (⌊W/6⌋, ⌊W/3⌋, ⌊W/2⌋) is a heuristic; for
+    extreme width parameters α, the floor operations may produce degenerate filter
+    counts at the smallest scale
 sources:
 - id: ARXIV-1902.04049
-  title: 'MultiResUNet : Rethinking the U-Net architecture for multimodal biomedical image segmentation'
+  title: 'MultiResUNet : Rethinking the U-Net architecture for multimodal biomedical
+    image segmentation'
   url: https://doi.org/10.1016/j.neunet.2019.08.025
 solves:
 - P-multiresunet-rethinking-the-u-net-architecture-for-multi
@@ -180,6 +204,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

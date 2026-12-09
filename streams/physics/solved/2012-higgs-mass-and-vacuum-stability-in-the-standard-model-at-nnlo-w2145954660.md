@@ -12,137 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: a49b310f14838c6a7ec07720387b0ca78d9c4dd87f4a853405c866467a2a2abe
-one_sentence_insight: The measured Higgs mass of 125–126 GeV falls below the NNLO-corrected absolute vacuum
-  stability bound of 129.4 ± 1.8 GeV, meaning the Standard Model vacuum is metastable rather than truly
-  stable.
-the_trick: The dominant missing piece was the two-loop threshold correction Δλ(μ) at the weak scale, driven
-  by QCD (y_t⁴ g_s²) and top-Yukawa (y_t⁶) interactions, which are large at low energies and had never
-  been fully computed. By working in the gauge-less limit (setting electroweak gauge couplings to zero),
-  the full two-loop SM calculation collapses to a manageable set of diagrams, with subleading terms recovered
-  via asymptotic expansion in the large top mass.
-counterfactual: Without these two-loop threshold corrections the stability bound on M_h would be systematically
-  underestimated, potentially misidentifying the SM vacuum as absolutely stable when it is in fact only
-  metastable. The near-coincidence between the measured Higgs mass and the stability boundary would remain
-  unresolvable at the precision needed to draw a firm conclusion.
+one_sentence_insight: The measured Higgs mass of 125–126 GeV falls below the NNLO-corrected
+  absolute vacuum stability bound of 129.4 ± 1.8 GeV, meaning the Standard Model vacuum
+  is metastable rather than truly stable.
+the_trick: The dominant missing piece was the two-loop threshold correction Δλ(μ)
+  at the weak scale, driven by QCD (y_t⁴ g_s²) and top-Yukawa (y_t⁶) interactions,
+  which are large at low energies and had never been fully computed. By working in
+  the gauge-less limit (setting electroweak gauge couplings to zero), the full two-loop
+  SM calculation collapses to a manageable set of diagrams, with subleading terms
+  recovered via asymptotic expansion in the large top mass.
+counterfactual: Without these two-loop threshold corrections the stability bound on
+  M_h would be systematically underestimated, potentially misidentifying the SM vacuum
+  as absolutely stable when it is in fact only metastable. The near-coincidence between
+  the measured Higgs mass and the stability boundary would remain unresolvable at
+  the precision needed to draw a firm conclusion.
 enabling_conditions:
-- Top-quark Yukawa coupling y_t is large enough (~1) that y_t⁶ and y_t⁴ g_s² terms dominate all other
-  two-loop contributions, making a hierarchy-based truncation reliable.
-- The gauge-less limit (g = g' = 0) is an excellent approximation at leading two-loop order because electroweak
-  gauge couplings are small compared to y_t and g_s at the weak scale.
-- Three-loop renormalization-group equations for λ are already known, so the threshold-corrected λ(μ)
-  can be evolved reliably up to the Planck scale.
-- Precise experimental inputs for M_t (173.1 ± 0.7 GeV) and α_s(M_Z) (0.1184 ± 0.0007) are available to
-  propagate uncertainties into the stability bound.
+- Top-quark Yukawa coupling y_t is large enough (~1) that y_t⁶ and y_t⁴ g_s² terms
+  dominate all other two-loop contributions, making a hierarchy-based truncation reliable.
+- The gauge-less limit (g = g' = 0) is an excellent approximation at leading two-loop
+  order because electroweak gauge couplings are small compared to y_t and g_s at the
+  weak scale.
+- Three-loop renormalization-group equations for λ are already known, so the threshold-corrected
+  λ(μ) can be evolved reliably up to the Planck scale.
+- Precise experimental inputs for M_t (173.1 ± 0.7 GeV) and α_s(M_Z) (0.1184 ± 0.0007)
+  are available to propagate uncertainties into the stability bound.
 problem_structure:
-  objects: The Higgs quartic coupling λ(μ) as a running renormalized parameter, the pole Higgs mass M_h,
-    the top-quark mass M_t, the strong coupling α_s, the Fermi constant G_μ, and the effective potential
-    V_eff(φ) whose curvature at the origin sets the vacuum structure.
-  unknown: The precise numerical lower bound on M_h for absolute vacuum stability of the Standard Model
-    up to the Planck scale, including all NNLO threshold corrections to λ.
-  constraints: λ must remain positive from the weak scale to the Planck scale for absolute stability;
-    the matching between the pole mass and the MS-bar coupling must be exact to two-loop order; tadpole
-    cancellation and renormalization conditions must be simultaneously satisfied; the SM is assumed valid
-    up to the Planck scale with no new physics.
-  objective: Determine whether λ(μ) crosses zero at any scale between the electroweak and Planck scales,
-    and if so, compute the minimum M_h that keeps λ > 0 everywhere.
-  regime: Energy scales from the electroweak scale (~100 GeV) up to the Planck scale (~10¹⁹ GeV); perturbative
-    regime where α_s, y_t, and λ all remain small enough for loop expansion to converge.
-  invariants: The Fermi constant G_μ and the physical pole mass M_h are fixed observables; the relation
-    λ = G_μ M_h² / √2 + Δλ(μ) must hold at every matching scale; the sign of λ at the Planck scale is
-    the ultimate stability indicator.
+  objects: The Higgs quartic coupling λ(μ) as a running renormalized parameter, the
+    pole Higgs mass M_h, the top-quark mass M_t, the strong coupling α_s, the Fermi
+    constant G_μ, and the effective potential V_eff(φ) whose curvature at the origin
+    sets the vacuum structure.
+  unknown: The precise numerical lower bound on M_h for absolute vacuum stability
+    of the Standard Model up to the Planck scale, including all NNLO threshold corrections
+    to λ.
+  constraints: λ must remain positive from the weak scale to the Planck scale for
+    absolute stability; the matching between the pole mass and the MS-bar coupling
+    must be exact to two-loop order; tadpole cancellation and renormalization conditions
+    must be simultaneously satisfied; the SM is assumed valid up to the Planck scale
+    with no new physics.
+  objective: Determine whether λ(μ) crosses zero at any scale between the electroweak
+    and Planck scales, and if so, compute the minimum M_h that keeps λ > 0 everywhere.
+  regime: Energy scales from the electroweak scale (~100 GeV) up to the Planck scale
+    (~10¹⁹ GeV); perturbative regime where α_s, y_t, and λ all remain small enough
+    for loop expansion to converge.
+  invariants: The Fermi constant G_μ and the physical pole mass M_h are fixed observables;
+    the relation λ = G_μ M_h² / √2 + Δλ(μ) must hold at every matching scale; the
+    sign of λ at the Planck scale is the ultimate stability indicator.
 failed_attempts:
-- approach: Incomplete two-loop matching between the pole Higgs mass and the MS-bar quartic coupling λ(μ),
-    with only partial QCD and top-Yukawa threshold corrections computed.
+- approach: Incomplete two-loop matching between the pole Higgs mass and the MS-bar
+    quartic coupling λ(μ), with only partial QCD and top-Yukawa threshold corrections
+    computed.
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The full SM two-loop computation is quite cumbersome due to the large number of diagrams
-    and the need to handle both QCD and electroweak sectors simultaneously, leaving the dominant y_t⁶
-    and y_t⁴ g_s² threshold corrections uncomputed at the weak scale where these couplings are sizable.
+  why_it_failed: The full SM two-loop computation is quite cumbersome due to the large
+    number of diagrams and the need to handle both QCD and electroweak sectors simultaneously,
+    leaving the dominant y_t⁶ and y_t⁴ g_s² threshold corrections uncomputed at the
+    weak scale where these couplings are sizable.
   span: s:003
-- approach: Prior NLO-level vacuum stability analysis using only one-loop threshold corrections to λ.
+- approach: Prior NLO-level vacuum stability analysis using only one-loop threshold
+    corrections to λ.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The two-loop threshold corrections Δλ(μ) are sizable at low energy because the top Yukawa
-    and strong couplings are large there, so omitting them introduces a systematic underestimate of the
-    stability bound that shifts the conclusion about vacuum stability.
+  why_it_failed: The two-loop threshold corrections Δλ(μ) are sizable at low energy
+    because the top Yukawa and strong couplings are large there, so omitting them
+    introduces a systematic underestimate of the stability bound that shifts the conclusion
+    about vacuum stability.
   span: s:004
 operator_interface:
   requires:
-  - A coupling constant whose sign at a high reference scale determines qualitative system behavior (stability
-    boundary)
-  - A perturbative expansion in which a dominant sub-sector (large-coupling or large-mass channel) can
-    be isolated from subdominant sectors
-  - A known tree-level relation connecting an observable mass to the running coupling plus threshold corrections
-  - A calculable RG evolution (beta function) to high scales from the matched low-scale coupling
+  - A coupling constant whose sign at a high reference scale determines qualitative
+    system behavior (stability boundary)
+  - A perturbative expansion in which a dominant sub-sector (large-coupling or large-mass
+    channel) can be isolated from subdominant sectors
+  - A known tree-level relation connecting an observable mass to the running coupling
+    plus threshold corrections
+  - A calculable RG evolution (beta function) to high scales from the matched low-scale
+    coupling
   produces:
-  - A scale-matched effective coupling at the low scale incorporating all dominant threshold corrections
-    up to the computed loop order
-  - A rigorous stability or metastability boundary in the observable-mass parameter space, with quantified
-    theoretical and parametric uncertainty bands
-  - A sign determination of the running coupling at the high reference scale, classifying the vacuum phase
+  - A scale-matched effective coupling at the low scale incorporating all dominant
+    threshold corrections up to the computed loop order
+  - A rigorous stability or metastability boundary in the observable-mass parameter
+    space, with quantified theoretical and parametric uncertainty bands
+  - A sign determination of the running coupling at the high reference scale, classifying
+    the vacuum phase
   conflicts_with:
-  - New physics at intermediate scales modifies the RG beta function, invalidating the extrapolated high-scale
-    coupling sign
-  - The perturbative hierarchy breaks down when subdominant contributions are comparable to leading ones
-    (no clean separation of scales)
-  - Non-perturbative effects dominate at the high scale, rendering the RG-evolved coupling unreliable
+  - New physics at intermediate scales modifies the RG beta function, invalidating
+    the extrapolated high-scale coupling sign
+  - The perturbative hierarchy breaks down when subdominant contributions are comparable
+    to leading ones (no clean separation of scales)
+  - Non-perturbative effects dominate at the high scale, rendering the RG-evolved
+    coupling unreliable
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'Compute dominant higher-loop threshold corrections that bridge a bare tree-level coupling
-    to a physical observable mass, then evolve the matched coupling via RG equations to a high reference
-    scale to determine the sign of the coupling and hence the qualitative stability of the system.
+  abstract_form: 'Compute dominant higher-loop threshold corrections that bridge a
+    bare tree-level coupling to a physical observable mass, then evolve the matched
+    coupling via RG equations to a high reference scale to determine the sign of the
+    coupling and hence the qualitative stability of the system.
 
     '
-  before_state: 'A coupling constant defined at tree level from a physical observable mass, with unknown
-    higher-order corrections; the sign of the coupling at a high reference scale (and thus the system''s
-    stability phase) is undetermined because the tree-level relation between observable mass and running
-    coupling is incomplete.
+  before_state: 'A coupling constant defined at tree level from a physical observable
+    mass, with unknown higher-order corrections; the sign of the coupling at a high
+    reference scale (and thus the system''s stability phase) is undetermined because
+    the tree-level relation between observable mass and running coupling is incomplete.
 
     '
-  obstacle: 'The dominant higher-loop threshold corrections (proportional to the largest coupling or mass
-    to the highest available power) are uncomputed, causing a systematic bias in the matched coupling
-    that shifts the inferred stability boundary, potentially misclassifying a metastable phase as absolutely
-    stable.
+  obstacle: 'The dominant higher-loop threshold corrections (proportional to the largest
+    coupling or mass to the highest available power) are uncomputed, causing a systematic
+    bias in the matched coupling that shifts the inferred stability boundary, potentially
+    misclassifying a metastable phase as absolutely stable.
 
     '
-  transformation: '(1) Identify the dominant perturbative sector by power-counting in the large mass/coupling
-    ratio, isolating the leading contributions at each loop order. (2) Compute the leading threshold corrections
-    in a simplified limit (e.g., gauge-less limit) where the full problem reduces to a tractable subset
-    of diagrams. (3) Match the corrected coupling to the renormalized scheme at the low scale. (4) Evolve
-    the matched coupling to the high reference scale via multi-loop RG equations. (5) Determine the stability
-    boundary by solving the condition that the coupling and its beta function simultaneously vanish at
-    the boundary scale.
+  transformation: '(1) Identify the dominant perturbative sector by power-counting
+    in the large mass/coupling ratio, isolating the leading contributions at each
+    loop order. (2) Compute the leading threshold corrections in a simplified limit
+    (e.g., gauge-less limit) where the full problem reduces to a tractable subset
+    of diagrams. (3) Match the corrected coupling to the renormalized scheme at the
+    low scale. (4) Evolve the matched coupling to the high reference scale via multi-loop
+    RG equations. (5) Determine the stability boundary by solving the condition that
+    the coupling and its beta function simultaneously vanish at the boundary scale.
 
     '
-  invariant_exploited: 'The renormalization group invariance of physical observables: the pole mass is
-    scale-independent, so all scale dependence in the running coupling must cancel against the threshold
-    corrections, enabling a consistent matching between the low-scale effective theory and the high-scale
-    evolution.
+  invariant_exploited: 'The renormalization group invariance of physical observables:
+    the pole mass is scale-independent, so all scale dependence in the running coupling
+    must cancel against the threshold corrections, enabling a consistent matching
+    between the low-scale effective theory and the high-scale evolution.
 
     '
-  cost_paid: 'Computation of a large number of multi-loop Feynman diagrams (two-loop vacuum and self-energy
-    topologies in the full theory, simplified by working in a restricted limit); residual theoretical
-    uncertainty from uncomputed subleading terms estimated by varying the matching scale; perturbative
-    convergence assumed but not guaranteed at the high scale where the coupling may become large.
+  cost_paid: 'Computation of a large number of multi-loop Feynman diagrams (two-loop
+    vacuum and self-energy topologies in the full theory, simplified by working in
+    a restricted limit); residual theoretical uncertainty from uncomputed subleading
+    terms estimated by varying the matching scale; perturbative convergence assumed
+    but not guaranteed at the high scale where the coupling may become large.
 
     '
   preconditions:
-  - A perturbative expansion parameter exists and is small enough at the low scale for the threshold correction
-    to converge
-  - A clear hierarchy of contributions exists (one sector dominates), enabling a simplified computation
-    in a restricted limit
-  - The RG beta function is known to sufficient loop order for reliable evolution to the high reference
-    scale
-  - The physical observable (pole mass) is well-defined and measurable with quantified uncertainty
+  - A perturbative expansion parameter exists and is small enough at the low scale
+    for the threshold correction to converge
+  - A clear hierarchy of contributions exists (one sector dominates), enabling a simplified
+    computation in a restricted limit
+  - The RG beta function is known to sufficient loop order for reliable evolution
+    to the high reference scale
+  - The physical observable (pole mass) is well-defined and measurable with quantified
+    uncertainty
   failure_modes:
-  - New physics at intermediate scales modifies the RG evolution, invalidating the extrapolated high-scale
-    coupling sign and stability conclusion
-  - The perturbative hierarchy breaks down when subdominant contributions become comparable to leading
-    ones, requiring a full (unreduced) computation
-  - Non-perturbative effects dominate at the high reference scale, making the RG-evolved coupling unreliable
-    for stability determination
-  - The matching scale variation introduces a theoretical uncertainty that, when combined with parametric
-    uncertainties, makes the stability boundary indeterminate at the precision of the observable mass
+  - New physics at intermediate scales modifies the RG evolution, invalidating the
+    extrapolated high-scale coupling sign and stability conclusion
+  - The perturbative hierarchy breaks down when subdominant contributions become comparable
+    to leading ones, requiring a full (unreduced) computation
+  - Non-perturbative effects dominate at the high reference scale, making the RG-evolved
+    coupling unreliable for stability determination
+  - The matching scale variation introduces a theoretical uncertainty that, when combined
+    with parametric uncertainties, makes the stability boundary indeterminate at the
+    precision of the observable mass
 sources:
 - id: W2145954660
   title: Higgs mass and vacuum stability in the Standard Model at NNLO
@@ -186,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

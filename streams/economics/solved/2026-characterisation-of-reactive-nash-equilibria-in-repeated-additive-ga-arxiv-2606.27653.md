@@ -12,105 +12,125 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 39f3cef6a6595d5c3983123a6c76f8d0940b31c4b6dc1efb49ce7220a9cdf437
-one_sentence_insight: Every symmetric reactive Nash equilibrium in repeated additive games is indexed
-  by a non-empty action subset whose defining conditions are purely linear, eliminating all matrix computations.
-the_trick: The self-payoff π(p,p) is rewritten as a convex combination of payoffs against pure unconditional
-  strategies, with coefficients given by the stationary-distribution marginal frequencies, so the Nash
-  condition reduces to checking which actions can carry positive weight. This decomposition replaces the
-  intractable computation of a |A|²×|A|² transition matrix with a handful of linear equalities and inequalities
+one_sentence_insight: Every symmetric reactive Nash equilibrium in repeated additive
+  games is indexed by a non-empty action subset whose defining conditions are purely
+  linear, eliminating all matrix computations.
+the_trick: The self-payoff π(p,p) is rewritten as a convex combination of payoffs
+  against pure unconditional strategies, with coefficients given by the stationary-distribution
+  marginal frequencies, so the Nash condition reduces to checking which actions can
+  carry positive weight. This decomposition replaces the intractable computation of
+  a |A|²×|A|² transition matrix with a handful of linear equalities and inequalities
   in the strategy parameters.
-counterfactual: Without the convex-combination decomposition, verifying Nash equilibrium would require
-  explicitly computing the stationary distribution of a |A|²×|A|² transition matrix for every candidate
-  strategy, making characterisation intractable for games with more than two actions. Prior work was therefore
-  confined to two-action games or restricted strategy subclasses where self-payoff computation happened
-  to be easy.
+counterfactual: Without the convex-combination decomposition, verifying Nash equilibrium
+  would require explicitly computing the stationary distribution of a |A|²×|A|² transition
+  matrix for every candidate strategy, making characterisation intractable for games
+  with more than two actions. Prior work was therefore confined to two-action games
+  or restricted strategy subclasses where self-payoff computation happened to be easy.
 enabling_conditions:
-- Additive payoff structure where each player's stage payoff decomposes into a sum of one-player terms
-  depending only on their own action
-- Reactive (memory-1) strategy class where conditioning is only on the opponent's last action
-- Best-response reduction to pure unconditional strategies, valid specifically in additive games
-- Linearity of unconditional payoffs in the strategy parameters, enabling convex-combination arguments
+- Additive payoff structure where each player's stage payoff decomposes into a sum
+  of one-player terms depending only on their own action
+- Reactive (memory-1) strategy class where conditioning is only on the opponent's
+  last action
+- Best-response reduction to pure unconditional strategies, valid specifically in
+  additive games
+- Linearity of unconditional payoffs in the strategy parameters, enabling convex-combination
+  arguments
 problem_structure:
-  objects: Reactive strategies p mapping opponent's last action to a probability distribution over own
-    actions; repeated additive stage games with finite action set A; stationary distributions over action
-    pairs; pure unconditional strategies (always play a fixed action).
-  unknown: Complete characterisation of all symmetric reactive Nash equilibria, partitioned into disjoint
-    classes indexed by non-empty subsets S of the action set, with each class defined by linear conditions
-    on strategy parameters.
-  constraints: Payoffs must be additive (decomposable into one-player terms); strategies are memory-1
-    reactive; equilibrium is symmetric (both players use the same strategy); deviations are restricted
-    to pure unconditional strategies by the additivity-reactivity reduction.
-  objective: Identify all reactive strategies p satisfying π(p,p) ≥ π(All a, p) for every action a, expressed
-    as a finite set of linear equalities and inequalities in the entries of p, with no self-payoff matrix
-    computation required.
-  regime: Finite action sets of arbitrary size in infinitely repeated games with discount factor approaching
-    one; the characterisation is exact and non-asymptotic, holding for any finite |A|.
-  invariants: The marginal action frequencies of the stationary distribution are invariant under replacement
-    of any memory-n opponent by an unconditional strategy with the same frequencies (Lemma 1); the convex-combination
-    structure of unconditional payoffs is preserved across all reactive strategies (Lemma 2); the minimal
-    support set S is a class invariant that partitions the equilibrium set into disjoint families.
+  objects: Reactive strategies p mapping opponent's last action to a probability distribution
+    over own actions; repeated additive stage games with finite action set A; stationary
+    distributions over action pairs; pure unconditional strategies (always play a
+    fixed action).
+  unknown: Complete characterisation of all symmetric reactive Nash equilibria, partitioned
+    into disjoint classes indexed by non-empty subsets S of the action set, with each
+    class defined by linear conditions on strategy parameters.
+  constraints: Payoffs must be additive (decomposable into one-player terms); strategies
+    are memory-1 reactive; equilibrium is symmetric (both players use the same strategy);
+    deviations are restricted to pure unconditional strategies by the additivity-reactivity
+    reduction.
+  objective: Identify all reactive strategies p satisfying π(p,p) ≥ π(All a, p) for
+    every action a, expressed as a finite set of linear equalities and inequalities
+    in the entries of p, with no self-payoff matrix computation required.
+  regime: Finite action sets of arbitrary size in infinitely repeated games with discount
+    factor approaching one; the characterisation is exact and non-asymptotic, holding
+    for any finite |A|.
+  invariants: The marginal action frequencies of the stationary distribution are invariant
+    under replacement of any memory-n opponent by an unconditional strategy with the
+    same frequencies (Lemma 1); the convex-combination structure of unconditional
+    payoffs is preserved across all reactive strategies (Lemma 2); the minimal support
+    set S is a class invariant that partitions the equilibrium set into disjoint families.
 failed_attempts:
 - approach: Direct stationary-distribution computation for self-payoff verification
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Verifying whether a strategy is a Nash equilibrium requires computing the self-payoff
-    π(p,p), which demands the stationary distribution of a |A|²×|A|² transition matrix, a computation
-    whose cost scales combinatorially with the number of actions and becomes intractable beyond two-action
-    games.
+  why_it_failed: Verifying whether a strategy is a Nash equilibrium requires computing
+    the self-payoff π(p,p), which demands the stationary distribution of a |A|²×|A|²
+    transition matrix, a computation whose cost scales combinatorially with the number
+    of actions and becomes intractable beyond two-action games.
   span: s:017
-- approach: Restriction to two-action games or special strategy subclasses with easy self-payoff computation
+- approach: Restriction to two-action games or special strategy subclasses with easy
+    self-payoff computation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior characterisations were largely confined to two-action games such as the repeated
-    prisoner's dilemma or to restricted strategy subclasses where self-payoff computation was tractable,
-    leaving social dilemmas with three or more actions entirely uncharacterised.
+  why_it_failed: Prior characterisations were largely confined to two-action games
+    such as the repeated prisoner's dilemma or to restricted strategy subclasses where
+    self-payoff computation was tractable, leaving social dilemmas with three or more
+    actions entirely uncharacterised.
   span: s:006
 operator_interface:
   requires:
-  - Payoff function decomposes additively into one-player terms (payoff = own-action term + opponent-action
-    term)
-  - '{''Strategy space is reactive (memory-1'': "conditions only on opponent''s last action)"}'
+  - Payoff function decomposes additively into one-player terms (payoff = own-action
+    term + opponent-action term)
+  - '{''Strategy space is reactive (memory-1'': "conditions only on opponent''s last
+    action)"}'
   - Finite action set with known stage-game payoff decomposition
   produces:
-  - Complete enumeration of all reactive Nash equilibrium classes indexed by non-empty action subsets
-    S
-  - Linear equality/inequality feasibility conditions per class (no matrix computation needed)
+  - Complete enumeration of all reactive Nash equilibrium classes indexed by non-empty
+    action subsets S
+  - Linear equality/inequality feasibility conditions per class (no matrix computation
+    needed)
   - Game-independent upper bound on degrees of freedom per equilibrium class
   conflicts_with:
-  - Payoff depends on joint action-pair frequencies (non-additive games invalidate unconditional replacement)
-  - Strategy class extends beyond memory-1 reactive (higher memory breaks the best-response reduction)
+  - Payoff depends on joint action-pair frequencies (non-additive games invalidate
+    unconditional replacement)
+  - Strategy class extends beyond memory-1 reactive (higher memory breaks the best-response
+    reduction)
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A repeated interaction with additive payoffs and reactive strategies is fully characterised
-    by partitioning the action set into support subsets, reducing equilibrium verification to linear feasibility
-    conditions on strategy parameters without computing stationary distributions.
+  abstract_form: 'A repeated interaction with additive payoffs and reactive strategies
+    is fully characterised by partitioning the action set into support subsets, reducing
+    equilibrium verification to linear feasibility conditions on strategy parameters
+    without computing stationary distributions.
 
     '
-  before_state: 'A repeated game with finite actions, additive payoff structure, and reactive (memory-1)
-    strategy space, where verifying Nash equilibrium requires computing the stationary distribution of
-    a quadratic-size transition matrix for every candidate strategy.
+  before_state: 'A repeated game with finite actions, additive payoff structure, and
+    reactive (memory-1) strategy space, where verifying Nash equilibrium requires
+    computing the stationary distribution of a quadratic-size transition matrix for
+    every candidate strategy.
 
     '
-  obstacle: 'The self-payoff term (payoff of a strategy against itself) requires computing the stationary
-    distribution of a |A|^2 × |A|^2 transition matrix, making exhaustive equilibrium characterisation
-    intractable for games with more than two actions.
+  obstacle: 'The self-payoff term (payoff of a strategy against itself) requires computing
+    the stationary distribution of a |A|^2 × |A|^2 transition matrix, making exhaustive
+    equilibrium characterisation intractable for games with more than two actions.
 
     '
-  transformation: 'Replace any opponent strategy with an unconditional strategy having the same marginal
-    action frequencies (valid by additivity + reactivity), express the self-payoff as a convex combination
-    of pure-unconditional payoffs weighted by stationary-distribution marginals, then invoke the convex-combination
-    argument to force all actions with positive weight to achieve the maximum unconditional payoff—converting
-    the equilibrium condition into linear equalities/inequalities indexed by a support subset S.
+  transformation: 'Replace any opponent strategy with an unconditional strategy having
+    the same marginal action frequencies (valid by additivity + reactivity), express
+    the self-payoff as a convex combination of pure-unconditional payoffs weighted
+    by stationary-distribution marginals, then invoke the convex-combination argument
+    to force all actions with positive weight to achieve the maximum unconditional
+    payoff—converting the equilibrium condition into linear equalities/inequalities
+    indexed by a support subset S.
 
     '
-  invariant_exploited: 'Additivity of payoffs ensures that long-run average payoffs depend only on marginal
-    action frequencies, not on temporal correlations; this makes unconditional replacement payoff-equivalent
-    and enables the convex-combination decomposition of self-payoff.
+  invariant_exploited: 'Additivity of payoffs ensures that long-run average payoffs
+    depend only on marginal action frequencies, not on temporal correlations; this
+    makes unconditional replacement payoff-equivalent and enables the convex-combination
+    decomposition of self-payoff.
 
     '
-  cost_paid: 'Restriction to additive games and memory-1 reactive strategies; enumeration over all 2^|A|
-    - 1 non-empty subsets S (exponential in action-set size, though each subset yields a tractable linear
-    program).
+  cost_paid: 'Restriction to additive games and memory-1 reactive strategies; enumeration
+    over all 2^|A| - 1 non-empty subsets S (exponential in action-set size, though
+    each subset yields a tractable linear program).
 
     '
   preconditions:
@@ -118,8 +138,10 @@ operator_card:
   - Strategy class is reactive (memory-1)
   - Action set is finite
   failure_modes:
-  - Non-additive payoffs (e.g., coordination games) invalidate the unconditional replacement lemma
-  - Memory-n strategies (n > 1) break the reduction of best responses to pure unconditional strategies
+  - Non-additive payoffs (e.g., coordination games) invalidate the unconditional replacement
+    lemma
+  - Memory-n strategies (n > 1) break the reduction of best responses to pure unconditional
+    strategies
   - Infinite action sets prevent enumeration over subsets S
 sources:
 - id: ARXIV-2606.27653
@@ -166,6 +188,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

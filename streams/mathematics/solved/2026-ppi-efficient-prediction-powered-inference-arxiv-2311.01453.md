@@ -12,65 +12,78 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4b6c6a9029e43369a4af2103e1feb43d27e6f5250befd7b45b1210b91c81d82b
-one_sentence_insight: PPI++ replaces an intractable grid-search over the parameter space with a single
-  convex optimization whose asymptotic normality yields closed-form confidence intervals, while a tuning
-  parameter λ guarantees the method never underperforms classical inference.
-the_trick: The rectified loss L^PP_λ(θ) is proven convex in θ for λ ∈ [0,1], so the point estimate can
-  be found by one-shot convex minimization instead of testing every candidate θ on a grid. A data-driven
-  plug-in estimate of λ interpolates between full prediction reliance (λ≈1) and classical inference (λ≈0),
-  automatically shrinking toward zero when the predictor is poor so that intervals are never worse than
-  labeled-data-only intervals.
-counterfactual: Without the convexity reformulation, confidence intervals still require gridding the entire
-  parameter space and testing each point individually—inexact and computationally infeasible beyond two
-  or three dimensions. Without the λ-tuning parameter, a poor predictor injects noise into the rectifier
-  term, making intervals wider than those from classical inference alone.
+one_sentence_insight: PPI++ replaces an intractable grid-search over the parameter
+  space with a single convex optimization whose asymptotic normality yields closed-form
+  confidence intervals, while a tuning parameter λ guarantees the method never underperforms
+  classical inference.
+the_trick: The rectified loss L^PP_λ(θ) is proven convex in θ for λ ∈ [0,1], so the
+  point estimate can be found by one-shot convex minimization instead of testing every
+  candidate θ on a grid. A data-driven plug-in estimate of λ interpolates between
+  full prediction reliance (λ≈1) and classical inference (λ≈0), automatically shrinking
+  toward zero when the predictor is poor so that intervals are never worse than labeled-data-only
+  intervals.
+counterfactual: Without the convexity reformulation, confidence intervals still require
+  gridding the entire parameter space and testing each point individually—inexact
+  and computationally infeasible beyond two or three dimensions. Without the λ-tuning
+  parameter, a poor predictor injects noise into the rectifier term, making intervals
+  wider than those from classical inference alone.
 enabling_conditions:
-- The population loss L(θ) is convex (or the rectified loss is convex for λ ∈ [0,1]), enabling single-shot
-  optimization.
-- The loss function is sufficiently smooth (differentiable at θ* with probability 1, locally Lipschitz)
-  to guarantee asymptotic normality of the estimator.
-- Labeled and unlabeled feature distributions share the same marginal P_X, so the rectifier term is unbiased.
-- The ratio n/N converges to a constant r as sample sizes grow, enabling consistent variance estimation.
+- The population loss L(θ) is convex (or the rectified loss is convex for λ ∈ [0,1]),
+  enabling single-shot optimization.
+- The loss function is sufficiently smooth (differentiable at θ* with probability
+  1, locally Lipschitz) to guarantee asymptotic normality of the estimator.
+- Labeled and unlabeled feature distributions share the same marginal P_X, so the
+  rectifier term is unbiased.
+- The ratio n/N converges to a constant r as sample sizes grow, enabling consistent
+  variance estimation.
 problem_structure:
-  objects: A d-dimensional parameter θ* defined as the minimizer of a population loss L(θ); n labeled
-    observations (X_i, Y_i); N unlabeled observations X̃_i; a black-box predictor f mapping X to Ŷ; a
-    convex loss function ℓ_θ(x, y).
-  unknown: The true parameter θ* ∈ ℝ^d and valid confidence intervals for each coordinate of θ*.
-  constraints: The predictor f is a fixed black box with no distributional assumptions; labeled and unlabeled
-    features must share the same marginal distribution P_X; the loss must be convex for the optimization
-    to work; the estimator must satisfy asymptotic normality under smoothness conditions.
-  objective: Construct a point estimate θ̂^PP_λ that is asymptotically normal and a plug-in Wald confidence
-    interval whose width is provably no worse than classical inference and strictly better when predictions
-    are informative.
-  regime: Asymptotic regime where both n and N grow with n/N → r; finite-sample validity relies on consistent
-    variance estimation; the method targets any dimension d but computational tractability of the convex
-    optimization is the key advantage over grid-based methods.
-  invariants: The rectified loss L^PP_λ(θ) remains unbiased for any λ ∈ [0,1] because E[ℓ_θ(X, f(X))]
-    equals the population loss evaluated on unlabeled data; the convexity of the rectified loss is preserved
-    for λ ∈ [0,1]; the asymptotic equivalence between PPI++ intervals and idealized testing-based confidence
-    sets holds under stochastic smoothness.
+  objects: A d-dimensional parameter θ* defined as the minimizer of a population loss
+    L(θ); n labeled observations (X_i, Y_i); N unlabeled observations X̃_i; a black-box
+    predictor f mapping X to Ŷ; a convex loss function ℓ_θ(x, y).
+  unknown: The true parameter θ* ∈ ℝ^d and valid confidence intervals for each coordinate
+    of θ*.
+  constraints: The predictor f is a fixed black box with no distributional assumptions;
+    labeled and unlabeled features must share the same marginal distribution P_X;
+    the loss must be convex for the optimization to work; the estimator must satisfy
+    asymptotic normality under smoothness conditions.
+  objective: Construct a point estimate θ̂^PP_λ that is asymptotically normal and
+    a plug-in Wald confidence interval whose width is provably no worse than classical
+    inference and strictly better when predictions are informative.
+  regime: Asymptotic regime where both n and N grow with n/N → r; finite-sample validity
+    relies on consistent variance estimation; the method targets any dimension d but
+    computational tractability of the convex optimization is the key advantage over
+    grid-based methods.
+  invariants: The rectified loss L^PP_λ(θ) remains unbiased for any λ ∈ [0,1] because
+    E[ℓ_θ(X, f(X))] equals the population loss evaluated on unlabeled data; the convexity
+    of the rectified loss is preserved for λ ∈ [0,1]; the asymptotic equivalence between
+    PPI++ intervals and idealized testing-based confidence sets holds under stochastic
+    smoothness.
 failed_attempts:
-- approach: Grid-search hypothesis testing over the full parameter space (original PPI)
+- approach: Grid-search hypothesis testing over the full parameter space (original
+    PPI)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The original PPI constructs confidence sets by searching through all possible values
-    of θ and performing a hypothesis test at each candidate point; for GLM coefficients there is no closed-form
-    shortcut, so the parameter space must be discretized and every grid point tested individually, which
-    explodes combinatorially in high dimensions and becomes both inexact and intractable.
+  why_it_failed: The original PPI constructs confidence sets by searching through
+    all possible values of θ and performing a hypothesis test at each candidate point;
+    for GLM coefficients there is no closed-form shortcut, so the parameter space
+    must be discretized and every grid point tested individually, which explodes combinatorially
+    in high dimensions and becomes both inexact and intractable.
   span: s:007
 - approach: Fixed λ=1 full prediction reliance (original PPI)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The original PPI implicitly uses λ=1, placing full weight on the rectifier term; when
-    the predictive model f is inaccurate, the rectifier adds noise that inflates interval width, making
-    PPI intervals worse than those computed from labeled data alone.
+  why_it_failed: The original PPI implicitly uses λ=1, placing full weight on the
+    rectifier term; when the predictive model f is inaccurate, the rectifier adds
+    noise that inflates interval width, making PPI intervals worse than those computed
+    from labeled data alone.
   span: s:005
-- approach: Implicit multiplicity correction over the full parameter vector (original PPI)
+- approach: Implicit multiplicity correction over the full parameter vector (original
+    PPI)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The original PPI requires a multiplicity correction over the entire parameter vector
-    when inferring a single coordinate, which unnecessarily inflates confidence intervals beyond what
-    is needed for coordinate-wise inference.
+  why_it_failed: The original PPI requires a multiplicity correction over the entire
+    parameter vector when inferring a single coordinate, which unnecessarily inflates
+    confidence intervals beyond what is needed for coordinate-wise inference.
   span: s:009
 operator_interface:
   requires:
@@ -78,65 +91,75 @@ operator_interface:
   - A fixed black-box predictor f with no distributional assumptions on f
   - Shared feature distribution P_X between labeled and unlabeled samples
   - Labeled sample size n >= 1 and unlabeled sample size N >= n
-  - Smooth enough loss (differentiable at theta*, locally Lipschitz) for asymptotic normality
+  - Smooth enough loss (differentiable at theta*, locally Lipschitz) for asymptotic
+    normality
   produces:
   - Point estimate theta_hat_PP_lambda that is consistent and asymptotically normal
-  - Coordinate-wise Wald confidence intervals with variance at most that of classical inference
-  - Data-driven lambda_hat that adapts to predictor quality (lambda_hat -> 0 when f is poor)
+  - Coordinate-wise Wald confidence intervals with variance at most that of classical
+    inference
+  - Data-driven lambda_hat that adapts to predictor quality (lambda_hat -> 0 when
+    f is poor)
   conflicts_with:
   - Non-convex loss with non-compact parameter space (consistency not guaranteed)
   - Mismatched feature distributions between labeled and unlabeled sets
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Construct a convex rectified loss by subtracting a scaled noisy surrogate from the empirical
-    loss and adding back its known expectation, then minimize in one shot and form Wald intervals, with
-    a data-driven scaling parameter that automatically shrinks toward zero when the surrogate is uninformative.
+  abstract_form: 'Construct a convex rectified loss by subtracting a scaled noisy
+    surrogate from the empirical loss and adding back its known expectation, then
+    minimize in one shot and form Wald intervals, with a data-driven scaling parameter
+    that automatically shrinks toward zero when the surrogate is uninformative.
 
     '
-  before_state: 'A d-dimensional parameter theta* defined as the minimizer of a population loss, n labeled
-    observations, N unlabeled observations, and a black-box predictor f whose quality is unknown. Computing
-    confidence intervals for theta* requires searching over the entire parameter space via hypothesis
-    testing at each candidate point.
+  before_state: 'A d-dimensional parameter theta* defined as the minimizer of a population
+    loss, n labeled observations, N unlabeled observations, and a black-box predictor
+    f whose quality is unknown. Computing confidence intervals for theta* requires
+    searching over the entire parameter space via hypothesis testing at each candidate
+    point.
 
     '
-  obstacle: 'The confidence-set construction requires gridding the full d-dimensional parameter space
-    and testing each point individually—computationally intractable beyond 2–3 dimensions. Additionally,
-    when the predictor f is inaccurate, the rectifier term adds noise, potentially making intervals wider
-    than those from labeled data alone.
+  obstacle: 'The confidence-set construction requires gridding the full d-dimensional
+    parameter space and testing each point individually—computationally intractable
+    beyond 2–3 dimensions. Additionally, when the predictor f is inaccurate, the rectifier
+    term adds noise, potentially making intervals wider than those from labeled data
+    alone.
 
     '
-  transformation: '(1) Form the rectified loss L^PP_lambda(theta) = L_n(theta) - lambda * L_tilde^f_N(theta)
-    + lambda * L^f(theta), which is unbiased for any lambda in [0,1] and convex in theta. (2) Minimize
-    in a single convex optimization to obtain theta_hat_PP_lambda. (3) Establish asymptotic normality
-    with covariance Sigma^lambda and form plug-in Wald intervals. (4) Choose lambda_hat by minimizing
-    the asymptotic variance (power tuning), so lambda_hat -> 0 recovers classical inference and lambda_hat
+  transformation: '(1) Form the rectified loss L^PP_lambda(theta) = L_n(theta) - lambda
+    * L_tilde^f_N(theta) + lambda * L^f(theta), which is unbiased for any lambda in
+    [0,1] and convex in theta. (2) Minimize in a single convex optimization to obtain
+    theta_hat_PP_lambda. (3) Establish asymptotic normality with covariance Sigma^lambda
+    and form plug-in Wald intervals. (4) Choose lambda_hat by minimizing the asymptotic
+    variance (power tuning), so lambda_hat -> 0 recovers classical inference and lambda_hat
     -> 1 exploits informative predictions.
 
     '
-  invariant_exploited: 'The algebraic identity E[ell_theta(X, f(X))] = E[ell_theta(X_tilde, f(X_tilde))]
-    = L^f(theta) ensures the rectified loss is unbiased for any lambda; convexity of the component losses
-    for lambda in [0,1] guarantees a unique global minimum reachable by a single optimization pass.
+  invariant_exploited: 'The algebraic identity E[ell_theta(X, f(X))] = E[ell_theta(X_tilde,
+    f(X_tilde))] = L^f(theta) ensures the rectified loss is unbiased for any lambda;
+    convexity of the component losses for lambda in [0,1] guarantees a unique global
+    minimum reachable by a single optimization pass.
 
     '
-  cost_paid: 'One convex optimization (cheap for GLMs), consistent estimation of the asymptotic covariance
-    matrix Sigma^lambda from empirical covariances on both labeled and unlabeled data, and a one-dimensional
-    search over lambda for power tuning. Requires storing N unlabeled predictions.
+  cost_paid: 'One convex optimization (cheap for GLMs), consistent estimation of the
+    asymptotic covariance matrix Sigma^lambda from empirical covariances on both labeled
+    and unlabeled data, and a one-dimensional search over lambda for power tuning.
+    Requires storing N unlabeled predictions.
 
     '
   preconditions:
   - Population loss L(theta) is convex in theta (or convex for lambda in [0,1])
   - Parameter space Theta is compact or the loss has a unique minimum
   - Labeled and unlabeled samples share the same feature distribution P_X
-  - Loss is smooth enough (differentiable at theta* with probability 1, locally Lipschitz) for asymptotic
-    normality
+  - Loss is smooth enough (differentiable at theta* with probability 1, locally Lipschitz)
+    for asymptotic normality
   - Predictor f is a fixed black box (no distributional assumptions on f needed)
   failure_modes:
   - Non-convex loss with non-compact Theta breaks consistency of the point estimate
-  - Mismatched feature distributions between labeled and unlabeled sets invalidate the unbiasedness identity
-  - Systematic bias in f correlated with the loss gradient inflates rectifier variance (mitigated by lambda_hat
-    shrinking toward 0)
-  - N too small relative to n makes the unlabeled contribution negligible, offering no efficiency gain
-    over classical inference
+  - Mismatched feature distributions between labeled and unlabeled sets invalidate
+    the unbiasedness identity
+  - Systematic bias in f correlated with the loss gradient inflates rectifier variance
+    (mitigated by lambda_hat shrinking toward 0)
+  - N too small relative to n makes the unlabeled contribution negligible, offering
+    no efficiency gain over classical inference
 sources:
 - id: ARXIV-2311.01453
   title: 'PPI++: Efficient prediction-powered inference'
@@ -183,6 +206,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

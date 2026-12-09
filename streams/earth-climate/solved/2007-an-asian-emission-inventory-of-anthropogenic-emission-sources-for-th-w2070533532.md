@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2070533532
 kind: solved_problem
-title: An Asian emission inventory of anthropogenic emission sources for the period 1980–2020
+title: An Asian emission inventory of anthropogenic emission sources for the period
+  1980–2020
 year: 2007
 streams:
 - earth-climate
@@ -12,141 +13,166 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: 924c1e4aae878787fa2342dbe93375a470ed406667a4fedcd9071099e66cf856
-one_sentence_insight: REAS v1.1 built the first comprehensive gridded Asian emission inventory by disaggregating
-  national fuel data to sub-national levels and applying fuel- and country-specific emission factors.
-the_trick: The key mechanism was splitting national fuel-consumption totals into province or state level—using
-  China's Energy Statistical Yearbook for 30 provinces and RAINSAsia for India's 20 states—then multiplying
-  each sub-national fuel quantity by a fuel-type-specific emission factor that varied by country and sector.
-  This captured dramatic internal shifts (e.g., China's 1996–2000 coal decrease) and 32-fold differences
-  in SO₂ emission factors between countries that uniform averages erased.
-counterfactual: Without sub-national disaggregation, China's coal consumption trend during 1996–2000 would
-  have been invisible at the national level, and uniform emission factors would have produced systematic
-  biases exceeding 16000 kt y⁻¹ in SO₂ estimates for China alone.
+one_sentence_insight: REAS v1.1 built the first comprehensive gridded Asian emission
+  inventory by disaggregating national fuel data to sub-national levels and applying
+  fuel- and country-specific emission factors.
+the_trick: The key mechanism was splitting national fuel-consumption totals into province
+  or state level—using China's Energy Statistical Yearbook for 30 provinces and RAINSAsia
+  for India's 20 states—then multiplying each sub-national fuel quantity by a fuel-type-specific
+  emission factor that varied by country and sector. This captured dramatic internal
+  shifts (e.g., China's 1996–2000 coal decrease) and 32-fold differences in SO₂ emission
+  factors between countries that uniform averages erased.
+counterfactual: Without sub-national disaggregation, China's coal consumption trend
+  during 1996–2000 would have been invisible at the national level, and uniform emission
+  factors would have produced systematic biases exceeding 16000 kt y⁻¹ in SO₂ estimates
+  for China alone.
 enabling_conditions:
-- Availability of sub-national fuel-consumption statistics (CESY for China's 30 provinces, RAINSAsia for
-  India's 20 states)
-- Fuel-type-specific emission factors compiled per country and sector for each chemical species
-- Satellite validation data (GOME tropospheric NO₂ columns) to verify sub-national disaggregation trends
-- GDP and sector-indicator time series for temporal scaling of non-combustion and non-energy emissions
+- Availability of sub-national fuel-consumption statistics (CESY for China's 30 provinces,
+  RAINSAsia for India's 20 states)
+- Fuel-type-specific emission factors compiled per country and sector for each chemical
+  species
+- Satellite validation data (GOME tropospheric NO₂ columns) to verify sub-national
+  disaggregation trends
+- GDP and sector-indicator time series for temporal scaling of non-combustion and
+  non-energy emissions
 problem_structure:
-  objects: Fuel-consumption activity data (PJ) indexed by region, sector, and fuel type (coal, oil, biofuel,
-    others); emission factors (g/GJ) indexed by species, fuel type, and country; temporal scaling indicators
-    (GDP, production volumes).
-  unknown: Gridded (1°×1°) annual emissions of eight species (SO₂, NOₓ, CO, BC, OC, NMVOC, NH₃, CH₄) across
-    24 Asian countries for 1980–2020, disaggregated to sub-national resolution where data permit.
-  constraints: Emissions must be additive across fuels and sectors (E = Σ A_f × EF_f); emission factors
-    are static within the historical period (1980–2003); sub-national data exist only for China, India,
-    Japan, South Korea, and Pakistan; future projections require scenario assumptions about control-technology
-    adoption.
-  objective: Produce a consistent, validated, multi-species emission inventory that reconciles discrepancies
-    across prior inventories and supports air-quality and climate policy projections under reference,
-    present-policy, and future-policy scenarios.
-  regime: Rapidly industrializing economies (China, India) with heterogeneous fuel mixes, spanning 40
-    years of dramatic land-use and energy-system change, at 1°×1° spatial resolution.
-  invariants: Total emissions decompose additively by fuel type and sector; fuel consumption totals at
-    national level are conserved under sub-national disaggregation; emission factors are bounded by combustion
-    technology and fuel sulfur/ash content.
+  objects: Fuel-consumption activity data (PJ) indexed by region, sector, and fuel
+    type (coal, oil, biofuel, others); emission factors (g/GJ) indexed by species,
+    fuel type, and country; temporal scaling indicators (GDP, production volumes).
+  unknown: Gridded (1°×1°) annual emissions of eight species (SO₂, NOₓ, CO, BC, OC,
+    NMVOC, NH₃, CH₄) across 24 Asian countries for 1980–2020, disaggregated to sub-national
+    resolution where data permit.
+  constraints: Emissions must be additive across fuels and sectors (E = Σ A_f × EF_f);
+    emission factors are static within the historical period (1980–2003); sub-national
+    data exist only for China, India, Japan, South Korea, and Pakistan; future projections
+    require scenario assumptions about control-technology adoption.
+  objective: Produce a consistent, validated, multi-species emission inventory that
+    reconciles discrepancies across prior inventories and supports air-quality and
+    climate policy projections under reference, present-policy, and future-policy
+    scenarios.
+  regime: Rapidly industrializing economies (China, India) with heterogeneous fuel
+    mixes, spanning 40 years of dramatic land-use and energy-system change, at 1°×1°
+    spatial resolution.
+  invariants: Total emissions decompose additively by fuel type and sector; fuel consumption
+    totals at national level are conserved under sub-national disaggregation; emission
+    factors are bounded by combustion technology and fuel sulfur/ash content.
 failed_attempts:
-- approach: National-level IEA Energy Balance data applied with uniform global or regional emission factors
+- approach: National-level IEA Energy Balance data applied with uniform global or
+    regional emission factors
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: National-level IEA data masked dramatic internal shifts such as China's coal consumption
-    decrease during 1996–2000, and uniform emission factors could not capture the 32-fold difference in
-    coal SO₂ factors between China (833.6 g/GJ) and Japan (26.2 g/GJ), leading to systematic biases exceeding
-    16000 kt y⁻¹ in China's SO₂ estimates.
+  why_it_failed: National-level IEA data masked dramatic internal shifts such as China's
+    coal consumption decrease during 1996–2000, and uniform emission factors could
+    not capture the 32-fold difference in coal SO₂ factors between China (833.6 g/GJ)
+    and Japan (26.2 g/GJ), leading to systematic biases exceeding 16000 kt y⁻¹ in
+    China's SO₂ estimates.
   span: s:005
-- approach: Prior inventories (TRACE-P, IIASA, EDGAR 3.2) using single national averages without sub-national
-    resolution
+- approach: Prior inventories (TRACE-P, IIASA, EDGAR 3.2) using single national averages
+    without sub-national resolution
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without sub-national fuel disaggregation, these inventories produced China SO₂ estimates
-    ranging from 20303 to 34197 kt y⁻¹ for 2000—a spread of over 16000 kt y⁻¹—because they could not distinguish
-    emission contributions from different provinces with vastly different fuel mixes and control technologies.
+  why_it_failed: Without sub-national fuel disaggregation, these inventories produced
+    China SO₂ estimates ranging from 20303 to 34197 kt y⁻¹ for 2000—a spread of over
+    16000 kt y⁻¹—because they could not distinguish emission contributions from different
+    provinces with vastly different fuel mixes and control technologies.
   span: s:010
-- approach: Uniform emission factors applied across all countries and sectors without fuel-type differentiation
+- approach: Uniform emission factors applied across all countries and sectors without
+    fuel-type differentiation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A single global or regional average emission factor could not represent the wide variation
-    in combustion technology, fuel quality, and control-device penetration across countries and sectors,
-    producing systematic biases in SO₂, BC, and OC estimates that diverged substantially from satellite
-    observations and national statistics.
+  why_it_failed: A single global or regional average emission factor could not represent
+    the wide variation in combustion technology, fuel quality, and control-device
+    penetration across countries and sectors, producing systematic biases in SO₂,
+    BC, and OC estimates that diverged substantially from satellite observations and
+    national statistics.
   span: s:006
 operator_interface:
   requires:
-  - National-level aggregate activity totals (e.g., fuel consumption in energy units) partitionable to
-    sub-national units via an auxiliary statistical source
-  - A lookup table of unit-specific emission factors indexed by (species, fuel-type, sub-national-region,
-    sector)
-  - A temporal scaling indicator (activity time series, production volume, or GDP) for each sector to
-    extend the base year across the full time horizon
+  - National-level aggregate activity totals (e.g., fuel consumption in energy units)
+    partitionable to sub-national units via an auxiliary statistical source
+  - A lookup table of unit-specific emission factors indexed by (species, fuel-type,
+    sub-national-region, sector)
+  - A temporal scaling indicator (activity time series, production volume, or GDP)
+    for each sector to extend the base year across the full time horizon
   produces:
-  - A gridded multi-species emission inventory at sub-national resolution with consistent units, validated
-    against independent satellite or cross-inventory observations
-  - '{''Additive decomposition guarantee'': ''total emissions equal the sum of per-(region, sector, fuel-type)
-    contributions, enabling bottom-up reconciliation''}'
+  - A gridded multi-species emission inventory at sub-national resolution with consistent
+    units, validated against independent satellite or cross-inventory observations
+  - '{''Additive decomposition guarantee'': ''total emissions equal the sum of per-(region,
+    sector, fuel-type) contributions, enabling bottom-up reconciliation''}'
   conflicts_with:
-  - When sub-national activity data are unavailable or unreliable, the disaggregation step collapses to
-    national averages and reintroduces the heterogeneity bias the operator was designed to remove
-  - When emission factors vary within the base period (e.g., rapid technology turnover), static factors
-    produce systematic temporal drift that cannot be corrected by scaling alone
+  - When sub-national activity data are unavailable or unreliable, the disaggregation
+    step collapses to national averages and reintroduces the heterogeneity bias the
+    operator was designed to remove
+  - When emission factors vary within the base period (e.g., rapid technology turnover),
+    static factors produce systematic temporal drift that cannot be corrected by scaling
+    alone
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a spatially aggregated quantity into sub-regional components by distributing
-    national totals via auxiliary sub-national data, then apply locally calibrated unit-specific conversion
-    factors and re-aggregate, exploiting additive separability across sub-units.
+  abstract_form: 'Decompose a spatially aggregated quantity into sub-regional components
+    by distributing national totals via auxiliary sub-national data, then apply locally
+    calibrated unit-specific conversion factors and re-aggregate, exploiting additive
+    separability across sub-units.
 
     '
-  before_state: 'A single national aggregate activity total per sector and fuel type, with no sub-national
-    resolution; a single uniform conversion factor per species applied globally or regionally; temporal
-    extrapolation from a single base year using a single indicator.
+  before_state: 'A single national aggregate activity total per sector and fuel type,
+    with no sub-national resolution; a single uniform conversion factor per species
+    applied globally or regionally; temporal extrapolation from a single base year
+    using a single indicator.
 
     '
-  obstacle: 'National aggregates mask dramatic sub-national heterogeneity in activity intensity and conversion
-    efficiency (e.g., a 32-fold spread in a key conversion factor across sub-units), causing uniform-factor
-    estimates to be systematically biased in both over- and under-emitting sub-regions simultaneously,
-    with errors that do not cancel upon aggregation.
+  obstacle: 'National aggregates mask dramatic sub-national heterogeneity in activity
+    intensity and conversion efficiency (e.g., a 32-fold spread in a key conversion
+    factor across sub-units), causing uniform-factor estimates to be systematically
+    biased in both over- and under-emitting sub-regions simultaneously, with errors
+    that do not cancel upon aggregation.
 
     '
-  transformation: '(1) Disaggregate each national activity total into sub-national shares using an auxiliary
-    statistical source (e.g., provincial yearbook, regional model). (2) Apply a distinct conversion factor
-    for each (sub-region, fuel-type, species) tuple drawn from a compiled lookup table. (3) Scale temporally
-    using sector-appropriate indicators (activity time series for combustion, production for non-combustion,
-    GDP for other sectors). (4) Sum across sub-units, fuels, and sectors to recover the total, guaranteeing
-    additive consistency.
+  transformation: '(1) Disaggregate each national activity total into sub-national
+    shares using an auxiliary statistical source (e.g., provincial yearbook, regional
+    model). (2) Apply a distinct conversion factor for each (sub-region, fuel-type,
+    species) tuple drawn from a compiled lookup table. (3) Scale temporally using
+    sector-appropriate indicators (activity time series for combustion, production
+    for non-combustion, GDP for other sectors). (4) Sum across sub-units, fuels, and
+    sectors to recover the total, guaranteeing additive consistency.
 
     '
-  invariant_exploited: 'Additive separability of emissions across sub-regions, fuel types, and sectors:
-    E_total = Σ_i Σ_f (A_{i,f} × EF_{i,f}), which holds exactly when each sub-unit''s contribution is
-    computed independently with its own factor, allowing the decomposition to be verified by re-aggregation.
+  invariant_exploited: 'Additive separability of emissions across sub-regions, fuel
+    types, and sectors: E_total = Σ_i Σ_f (A_{i,f} × EF_{i,f}), which holds exactly
+    when each sub-unit''s contribution is computed independently with its own factor,
+    allowing the decomposition to be verified by re-aggregation.
 
     '
-  cost_paid: 'Requires access to sub-national statistical sources (auxiliary datasets) that may not exist
-    for all regions; static emission factors within the base period cannot capture intra-period technology
-    change, introducing temporal drift; NMVOC and other species with sparse base-year data require extrapolation,
-    adding uncertainty for earlier years.
+  cost_paid: 'Requires access to sub-national statistical sources (auxiliary datasets)
+    that may not exist for all regions; static emission factors within the base period
+    cannot capture intra-period technology change, introducing temporal drift; NMVOC
+    and other species with sparse base-year data require extrapolation, adding uncertainty
+    for earlier years.
 
     '
   preconditions:
-  - Sub-national activity data (or a proxy distribution key) must be available for the dominant emitting
-    sub-regions; without it, disaggregation degenerates to uniform national averaging.
-  - Emission factors must be compiled at sufficient granularity (species × fuel × sub-region × sector)
-    to capture the dominant heterogeneity; if the factor table is too coarse, the disaggregation adds
-    spatial resolution without reducing bias.
-  - The additive decomposition must hold (no cross-boundary transport or chemical coupling within the
-    inventory step itself); if nonlinear interactions between sub-units matter, post-hoc aggregation introduces
-    error.
+  - Sub-national activity data (or a proxy distribution key) must be available for
+    the dominant emitting sub-regions; without it, disaggregation degenerates to uniform
+    national averaging.
+  - Emission factors must be compiled at sufficient granularity (species × fuel ×
+    sub-region × sector) to capture the dominant heterogeneity; if the factor table
+    is too coarse, the disaggregation adds spatial resolution without reducing bias.
+  - The additive decomposition must hold (no cross-boundary transport or chemical
+    coupling within the inventory step itself); if nonlinear interactions between
+    sub-units matter, post-hoc aggregation introduces error.
   failure_modes:
-  - When sub-national data are absent for a major emitter, the operator silently reverts to national-average
-    factors, reintroducing the very bias it was designed to eliminate (silent degradation, not a crash).
-  - When emission factors change rapidly within the base period (e.g., installation of controls mid-period),
-    static factors produce a temporal trend that is an artifact of the base-year snapshot rather than
-    real activity change.
-  - When the auxiliary distribution key (e.g., provincial yearbook) is itself biased or inconsistent with
-    the national total, the disaggregation redistributes error across sub-units without correcting the
-    aggregate, creating a false sense of resolution.
+  - When sub-national data are absent for a major emitter, the operator silently reverts
+    to national-average factors, reintroducing the very bias it was designed to eliminate
+    (silent degradation, not a crash).
+  - When emission factors change rapidly within the base period (e.g., installation
+    of controls mid-period), static factors produce a temporal trend that is an artifact
+    of the base-year snapshot rather than real activity change.
+  - When the auxiliary distribution key (e.g., provincial yearbook) is itself biased
+    or inconsistent with the national total, the disaggregation redistributes error
+    across sub-units without correcting the aggregate, creating a false sense of resolution.
 sources:
 - id: W2070533532
-  title: An Asian emission inventory of anthropogenic emission sources for the period 1980–2020
+  title: An Asian emission inventory of anthropogenic emission sources for the period
+    1980–2020
   url: https://doi.org/10.5194/acp-7-4419-2007
 solves:
 - P-an-asian-emission-inventory-of-anthropogenic-emission-so
@@ -191,6 +217,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

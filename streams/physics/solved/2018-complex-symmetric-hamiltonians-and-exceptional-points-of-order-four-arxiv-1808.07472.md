@@ -12,139 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 443a73eb94df164a17c953dbbd97c975a5e200550cf462a19cc624b58c18d2a3
-one_sentence_insight: A systematic algebraic recipe using tridiagonal complex symmetric matrices produces
-  closed-form Hamiltonians with four-fold and five-fold exceptional points, replacing intractable numerical
-  searches with exact solutions.
-the_trick: Restrict the Hamiltonian to a tridiagonal complex symmetric form with only three real parameters
-  (A, B, z), which collapses the secular equation into a quadratic in x = E² solvable in closed form.
-  Then locate EP4 by requiring simultaneous vanishing of the prefactor and the discriminant of that quadratic
-  — two algebraic equations in two unknowns that yield exact parameter solutions.
-counterfactual: Without the tridiagonal complex-symmetric restriction, the secular polynomial for N ≥
-  4 becomes a high-degree equation in the spectral parameter whose discriminant cannot be factored algebraically,
-  forcing exhaustive numerical search with no guarantee of finding all EP solutions.
+one_sentence_insight: A systematic algebraic recipe using tridiagonal complex symmetric
+  matrices produces closed-form Hamiltonians with four-fold and five-fold exceptional
+  points, replacing intractable numerical searches with exact solutions.
+the_trick: Restrict the Hamiltonian to a tridiagonal complex symmetric form with only
+  three real parameters (A, B, z), which collapses the secular equation into a quadratic
+  in x = E² solvable in closed form. Then locate EP4 by requiring simultaneous vanishing
+  of the prefactor and the discriminant of that quadratic — two algebraic equations
+  in two unknowns that yield exact parameter solutions.
+counterfactual: Without the tridiagonal complex-symmetric restriction, the secular
+  polynomial for N ≥ 4 becomes a high-degree equation in the spectral parameter whose
+  discriminant cannot be factored algebraically, forcing exhaustive numerical search
+  with no guarantee of finding all EP solutions.
 enabling_conditions:
-- Tridiagonal structure (H_mn = 0 for |m-n| >= 2) reduces parameter count to three real numbers
-- Complex symmetry (H_mn = H_nm*) ensures the characteristic polynomial factors as a quadratic in x =
-  E²
-- Simultaneous vanishing of prefactor and discriminant converts EP location into a solvable two-equation
-  algebraic system
+- Tridiagonal structure (H_mn = 0 for |m-n| >= 2) reduces parameter count to three
+  real numbers
+- Complex symmetry (H_mn = H_nm*) ensures the characteristic polynomial factors as
+  a quadratic in x = E²
+- Simultaneous vanishing of prefactor and discriminant converts EP location into a
+  solvable two-equation algebraic system
 problem_structure:
-  objects: Finite-dimensional tridiagonal complex symmetric N×N matrices H(γ) parameterized by real couplings
-    A, B and a scale z ≥ 0, representing non-Hermitian quantum or classical-wave systems.
-  unknown: Parameter values (A, B, z) at which K eigenvalues and eigenvectors simultaneously coalesce
-    (exceptional points of order K = 4 or 5), plus the explicit Hamiltonian matrix and Jordan-block transition
-    matrix at those points.
-  constraints: H must be complex symmetric (H = H^T, not H = H†), tridiagonal, and finite-dimensional;
-    EP4 requires the characteristic polynomial to be λ⁴ (all eigenvalues and eigenvectors merge into a
-    single Jordan block of size 4).
-  objective: Identify all parameter combinations yielding EP4 or EP5 degeneracies in closed algebraic
-    form, and construct explicit benchmark Hamiltonians whose spectra transition between real and complex
-    regions.
-  regime: Finite-dimensional (N = 4, 5) non-Hermitian quantum or classical-wave systems at exact parameter
-    degeneracy points; not an asymptotic or continuum limit.
-  invariants: The trace of H vanishes (ensuring the characteristic polynomial is even in E for this construction);
-    the discriminant of the secular quadratic in x = E² is the key algebraic invariant whose vanishing
-    signals eigenvalue coalescence.
+  objects: Finite-dimensional tridiagonal complex symmetric N×N matrices H(γ) parameterized
+    by real couplings A, B and a scale z ≥ 0, representing non-Hermitian quantum or
+    classical-wave systems.
+  unknown: Parameter values (A, B, z) at which K eigenvalues and eigenvectors simultaneously
+    coalesce (exceptional points of order K = 4 or 5), plus the explicit Hamiltonian
+    matrix and Jordan-block transition matrix at those points.
+  constraints: H must be complex symmetric (H = H^T, not H = H†), tridiagonal, and
+    finite-dimensional; EP4 requires the characteristic polynomial to be λ⁴ (all eigenvalues
+    and eigenvectors merge into a single Jordan block of size 4).
+  objective: Identify all parameter combinations yielding EP4 or EP5 degeneracies
+    in closed algebraic form, and construct explicit benchmark Hamiltonians whose
+    spectra transition between real and complex regions.
+  regime: Finite-dimensional (N = 4, 5) non-Hermitian quantum or classical-wave systems
+    at exact parameter degeneracy points; not an asymptotic or continuum limit.
+  invariants: The trace of H vanishes (ensuring the characteristic polynomial is even
+    in E for this construction); the discriminant of the secular quadratic in x =
+    E² is the key algebraic invariant whose vanishing signals eigenvalue coalescence.
 failed_attempts:
-- approach: Bose-Hubbard model of Graefe et al. — a specific parameter family yielding EP of order K =
-    N only at isolated parameter choices (B = 3z, A = 4z for N = 4).
+- approach: Bose-Hubbard model of Graefe et al. — a specific parameter family yielding
+    EP of order K = N only at isolated parameter choices (B = 3z, A = 4z for N = 4).
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The Bose-Hubbard construction produced EP solutions only at specific fine-tuned parameter
-    values, leaving no systematic method to enumerate all EP solutions or discover new ones beyond the
-    single known family for N ≥ 4.
+  why_it_failed: The Bose-Hubbard construction produced EP solutions only at specific
+    fine-tuned parameter values, leaving no systematic method to enumerate all EP
+    solutions or discover new ones beyond the single known family for N ≥ 4.
   span: s:014
-- approach: Numerical search for EP singularities via simultaneous vanishing of the discriminant and its
-    prefactor in high-degree secular polynomials.
+- approach: Numerical search for EP singularities via simultaneous vanishing of the
+    discriminant and its prefactor in high-degree secular polynomials.
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: For N ≥ 4 the secular equation becomes a high-degree polynomial in the spectral parameter,
-    and locating EPs requires solving a system of algebraic equations in multiple unknowns that resists
-    closed-form solution without structural restrictions.
+  why_it_failed: For N ≥ 4 the secular equation becomes a high-degree polynomial in
+    the spectral parameter, and locating EPs requires solving a system of algebraic
+    equations in multiple unknowns that resists closed-form solution without structural
+    restrictions.
   span: s:034
-- approach: Experimental realization of EP3 via carefully tuned coupled waveguides (Demange et al. and
-    similar setups).
+- approach: Experimental realization of EP3 via carefully tuned coupled waveguides
+    (Demange et al. and similar setups).
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Extending beyond K = 2 to K = 3 already required sophisticated experimental equipment
-    and careful parameter tuning, and no new EP4 solutions beyond the Bose-Hubbard family had been identified
-    analytically.
+  why_it_failed: Extending beyond K = 2 to K = 3 already required sophisticated experimental
+    equipment and careful parameter tuning, and no new EP4 solutions beyond the Bose-Hubbard
+    family had been identified analytically.
   span: s:029
 operator_interface:
   requires:
-  - A finite-dimensional operator family parameterized by a small number of real or complex parameters
-  - A tridiagonal or banded structural constraint reducing the characteristic polynomial to a solvable
-    degree
-  - The ability to express the characteristic polynomial as a composition of lower-degree algebraic equations
-    in the spectral parameter
+  - A finite-dimensional operator family parameterized by a small number of real or
+    complex parameters
+  - A tridiagonal or banded structural constraint reducing the characteristic polynomial
+    to a solvable degree
+  - The ability to express the characteristic polynomial as a composition of lower-degree
+    algebraic equations in the spectral parameter
   produces:
-  - Closed-form parameter loci where eigenvalues and eigenvectors simultaneously coalesce to a specified
-    order K
+  - Closed-form parameter loci where eigenvalues and eigenvectors simultaneously coalesce
+    to a specified order K
   - Explicit Jordan-block transition matrices at each identified degeneracy point
   - A partition of parameter space into real-spectrum and complex-spectrum regions
   conflicts_with:
-  - Systems whose characteristic polynomial cannot be reduced to a solvable algebraic form under the chosen
-    structural restriction
-  - Parameter spaces where the discriminant and prefactor share degenerate solution branches that cannot
-    be algebraically separated
+  - Systems whose characteristic polynomial cannot be reduced to a solvable algebraic
+    form under the chosen structural restriction
+  - Parameter spaces where the discriminant and prefactor share degenerate solution
+    branches that cannot be algebraically separated
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a high-dimensional spectral degeneracy search to a tractable algebraic system
-    by restricting the operator family to a sparse structural ansatz with few free parameters, then locate
-    simultaneous eigenvalue coalescence by solving the coupled vanishing conditions of a factored secular
-    polynomial.
+  abstract_form: 'Reduce a high-dimensional spectral degeneracy search to a tractable
+    algebraic system by restricting the operator family to a sparse structural ansatz
+    with few free parameters, then locate simultaneous eigenvalue coalescence by solving
+    the coupled vanishing conditions of a factored secular polynomial.
 
     '
-  before_state: 'A parameterized family of non-self-adjoint finite-dimensional operators whose characteristic
-    polynomial is a high-degree algebraic equation in the spectral variable, with degeneracy loci (points
-    where eigenvalues and eigenvectors merge) that cannot be located by direct numerical enumeration or
-    by known single-parameter families.
+  before_state: 'A parameterized family of non-self-adjoint finite-dimensional operators
+    whose characteristic polynomial is a high-degree algebraic equation in the spectral
+    variable, with degeneracy loci (points where eigenvalues and eigenvectors merge)
+    that cannot be located by direct numerical enumeration or by known single-parameter
+    families.
 
     '
-  obstacle: 'For operator dimension N >= 4, the secular equation becomes a polynomial of degree N in the
-    spectral parameter; locating points of K-fold eigenvalue coalescence requires simultaneous vanishing
-    of the discriminant and its square-root prefactor, yielding a coupled system of algebraic equations
-    in multiple unknowns that resists closed-form solution without structural simplification.
+  obstacle: 'For operator dimension N >= 4, the secular equation becomes a polynomial
+    of degree N in the spectral parameter; locating points of K-fold eigenvalue coalescence
+    requires simultaneous vanishing of the discriminant and its square-root prefactor,
+    yielding a coupled system of algebraic equations in multiple unknowns that resists
+    closed-form solution without structural simplification.
 
     '
-  transformation: '(1) Impose a tridiagonal complex-symmetric structural constraint on the operator matrix,
-    reducing the number of independent parameters to a small set. (2) Compute the characteristic polynomial
-    in closed form, exploiting the sparsity pattern to obtain a polynomial of manageable degree (e.g.,
-    quadratic in x = E^2 for N=4). (3) Factor the solution into a prefactor and a discriminant term. (4)
-    Solve the simultaneous system {prefactor = 0, discriminant = 0} algebraically to enumerate all parameter
-    combinations yielding K-fold degeneracy. (5) Substitute each solution back to obtain explicit operator
-    matrices and their Jordan-block representations at the degeneracy point.
+  transformation: '(1) Impose a tridiagonal complex-symmetric structural constraint
+    on the operator matrix, reducing the number of independent parameters to a small
+    set. (2) Compute the characteristic polynomial in closed form, exploiting the
+    sparsity pattern to obtain a polynomial of manageable degree (e.g., quadratic
+    in x = E^2 for N=4). (3) Factor the solution into a prefactor and a discriminant
+    term. (4) Solve the simultaneous system {prefactor = 0, discriminant = 0} algebraically
+    to enumerate all parameter combinations yielding K-fold degeneracy. (5) Substitute
+    each solution back to obtain explicit operator matrices and their Jordan-block
+    representations at the degeneracy point.
 
     '
-  invariant_exploited: 'The tridiagonal sparsity pattern combined with complex symmetry (H_{mn} = H_{nm}^*)
-    constrains the characteristic polynomial to a form where the spectral parameter enters through a single
-    composite variable (e.g., x = E^2), making the polynomial solvable in closed form and its discriminant
-    factorable into two algebraic conditions whose simultaneous vanishing is equivalent to K-fold spectral
-    coalescence.
+  invariant_exploited: 'The tridiagonal sparsity pattern combined with complex symmetry
+    (H_{mn} = H_{nm}^*) constrains the characteristic polynomial to a form where the
+    spectral parameter enters through a single composite variable (e.g., x = E^2),
+    making the polynomial solvable in closed form and its discriminant factorable
+    into two algebraic conditions whose simultaneous vanishing is equivalent to K-fold
+    spectral coalescence.
 
     '
-  cost_paid: 'The structural restriction to tridiagonal form excludes operator families with longer-range
-    couplings; the algebraic solution of the coupled prefactor-discriminant system is exact but may yield
-    multiple solution branches requiring physical discrimination; for N >= 5 the polynomial degree grows
-    and the algebraic system becomes increasingly complex, limiting the method to moderate dimensions.
+  cost_paid: 'The structural restriction to tridiagonal form excludes operator families
+    with longer-range couplings; the algebraic solution of the coupled prefactor-discriminant
+    system is exact but may yield multiple solution branches requiring physical discrimination;
+    for N >= 5 the polynomial degree grows and the algebraic system becomes increasingly
+    complex, limiting the method to moderate dimensions.
 
     '
   preconditions:
-  - The operator family must be expressible as a finite-dimensional matrix with a tridiagonal or banded
-    sparsity pattern under complex symmetry
-  - The number of free parameters must be small enough (typically <= 3) that the coupled algebraic system
-    remains analytically solvable
-  - The characteristic polynomial must be reducible to a polynomial in a single composite spectral variable
-    of degree low enough for closed-form root extraction
+  - The operator family must be expressible as a finite-dimensional matrix with a
+    tridiagonal or banded sparsity pattern under complex symmetry
+  - The number of free parameters must be small enough (typically <= 3) that the coupled
+    algebraic system remains analytically solvable
+  - The characteristic polynomial must be reducible to a polynomial in a single composite
+    spectral variable of degree low enough for closed-form root extraction
   failure_modes:
-  - If the operator family cannot be cast into a tridiagonal complex-symmetric form, the secular polynomial
-    remains intractable for N >= 4
-  - If the discriminant and prefactor share a degenerate solution branch, the algebraic system may yield
-    spurious or incomplete degeneracy loci
-  - For N >= 6, the characteristic polynomial degree exceeds the Abel-Ruffini bound for general radical
-    solutions, requiring numerical or case-specific algebraic methods
-  - The method identifies parameter loci of exact degeneracy but does not guarantee that the degeneracy
-    is robust under perturbation or physically realizable without fine-tuning
+  - If the operator family cannot be cast into a tridiagonal complex-symmetric form,
+    the secular polynomial remains intractable for N >= 4
+  - If the discriminant and prefactor share a degenerate solution branch, the algebraic
+    system may yield spurious or incomplete degeneracy loci
+  - For N >= 6, the characteristic polynomial degree exceeds the Abel-Ruffini bound
+    for general radical solutions, requiring numerical or case-specific algebraic
+    methods
+  - The method identifies parameter loci of exact degeneracy but does not guarantee
+    that the degeneracy is robust under perturbation or physically realizable without
+    fine-tuning
 sources:
 - id: ARXIV-1808.07472
   title: Complex symmetric Hamiltonians and exceptional points of order four and five
@@ -189,6 +203,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2006.03300
 kind: solved_problem
-title: The values of zeta functions composed by the Hurwitz and periodic zeta functions at integers
+title: The values of zeta functions composed by the Hurwitz and periodic zeta functions
+  at integers
 year: 2020
 streams:
 - mathematics
@@ -12,130 +13,150 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 15713c869f1342f35eef0116cb0c1d1b5cbabf852da24611c2bc8aeed97e4579
-one_sentence_insight: Symmetrized Hurwitz–periodic zeta combinations pair via functional equations, yielding
-  closed-form integer evaluations as rational or trigonometric-polynomial expressions.
-the_trick: Construct symmetrized sums and differences (Z, P, Y, O) of the Hurwitz and periodic zeta functions
-  so that their functional equations map each pair onto each other, closing the loop between negative
-  and positive integers. Evaluate at negative integers using Bernoulli polynomials and Yamamoto's formula,
-  then transport to positive integers via the pairing functional equations, expanding trigonometric sums
-  via de Moivre's identity into polynomials in cos(2π/q) and sin(2π/q) with rational coefficients.
-counterfactual: Without the functional equations pairing Z with P and Y with O, one could only evaluate
-  at negative integers where Bernoulli polynomials suffice, but the positive-integer side would remain
-  completely opaque with no closed forms available.
-enabling_conditions:
-- Bernoulli polynomial formula ζ(-n,a) = -B_{n+1}(a)/(n+1) gives closed forms at negative integers for
-  the Hurwitz side.
-- Functional equations pair Z(1-s,a) ↔ P(s,a) and Y(1-s,a) ↔ O(s,a) with explicit Gamma and trigonometric
-  factors, enabling transport between negative and positive integers.
-- Symmetry B_n(1-a) = (-1)^n B_n(a) of Bernoulli polynomials simplifies the symmetrized combinations at
-  negative integers.
-- Multiplicative decomposition Li_s(e^{2πir/q}) = q^{-s} Σ e^{2πirm/q} ζ(s,m/q) connects periodic zeta
-  to Hurwitz zeta at rational arguments.
-- de Moivre's identity expands trigonometric sums into polynomials in cos(2π/q) and sin(2π/q) with rational
+one_sentence_insight: Symmetrized Hurwitz–periodic zeta combinations pair via functional
+  equations, yielding closed-form integer evaluations as rational or trigonometric-polynomial
+  expressions.
+the_trick: Construct symmetrized sums and differences (Z, P, Y, O) of the Hurwitz
+  and periodic zeta functions so that their functional equations map each pair onto
+  each other, closing the loop between negative and positive integers. Evaluate at
+  negative integers using Bernoulli polynomials and Yamamoto's formula, then transport
+  to positive integers via the pairing functional equations, expanding trigonometric
+  sums via de Moivre's identity into polynomials in cos(2π/q) and sin(2π/q) with rational
   coefficients.
-- Generalized Euler polynomials E_{c,n}(t) with c = -exp(2πia) and Yamamoto's formula handle the irrational-a
-  case.
+counterfactual: Without the functional equations pairing Z with P and Y with O, one
+  could only evaluate at negative integers where Bernoulli polynomials suffice, but
+  the positive-integer side would remain completely opaque with no closed forms available.
+enabling_conditions:
+- Bernoulli polynomial formula ζ(-n,a) = -B_{n+1}(a)/(n+1) gives closed forms at negative
+  integers for the Hurwitz side.
+- Functional equations pair Z(1-s,a) ↔ P(s,a) and Y(1-s,a) ↔ O(s,a) with explicit
+  Gamma and trigonometric factors, enabling transport between negative and positive
+  integers.
+- Symmetry B_n(1-a) = (-1)^n B_n(a) of Bernoulli polynomials simplifies the symmetrized
+  combinations at negative integers.
+- Multiplicative decomposition Li_s(e^{2πir/q}) = q^{-s} Σ e^{2πirm/q} ζ(s,m/q) connects
+  periodic zeta to Hurwitz zeta at rational arguments.
+- de Moivre's identity expands trigonometric sums into polynomials in cos(2π/q) and
+  sin(2π/q) with rational coefficients.
+- Generalized Euler polynomials E_{c,n}(t) with c = -exp(2πia) and Yamamoto's formula
+  handle the irrational-a case.
 problem_structure:
-  objects: Hurwitz zeta function ζ(s,a), periodic zeta function Li_s(e^{2πia}), and their symmetrized
-    combinations Z(s,a), P(s,a), Y(s,a), O(s,a), Q(s,a), X(s,a). Bernoulli polynomials B_n(t), generalized
-    Euler polynomials E_{c,n}(t), Stirling numbers, Gamma function, and trigonometric fields Q[cos(2π/q),
-    sin(2π/q)].
-  unknown: Explicit closed-form evaluations of Z, P, Y, O, Q, X at all integers (positive and negative),
-    and characterization of when these functions vanish identically in a.
-  constraints: Parameter a lies in (0,1). Rational a = r/q yields values in Q[cos(2π/q), sin(2π/q)]; irrational
-    a yields values as rational functions of exp(2πia). Functional equations require -s ∉ {-1,0} ∪ 2ℕ
-    to avoid poles of Γ(s) and zeros of cos(πs/2). Zero-location theorems hold only in restricted ranges
-    of a.
-  objective: Prove that all integer values of the symmetrized combinations are either rational numbers
-    or polynomials/rational functions with rational coefficients in cos(2π/q), sin(2π/q), or exp(2πia),
-    and characterize identically vanishing cases.
-  regime: All integer arguments s ∈ ℤ (both positive and negative), with a ∈ (0,1) split into rational
-    (r/q) and irrational subcases.
-  invariants: The functional equation pairing Z(1-s,a) ↔ P(s,a) and Y(1-s,a) ↔ O(s,a) is exact and preserves
-    the algebraic structure of the coefficient field. The symmetry B_n(1-a) = (-1)^n B_n(a) is invariant
-    under the symmetrization. The integral ∫₀¹ P(s,a)² da = ζ(2s)/2 is a conserved quantity used to prove
-    non-vanishing.
+  objects: Hurwitz zeta function ζ(s,a), periodic zeta function Li_s(e^{2πia}), and
+    their symmetrized combinations Z(s,a), P(s,a), Y(s,a), O(s,a), Q(s,a), X(s,a).
+    Bernoulli polynomials B_n(t), generalized Euler polynomials E_{c,n}(t), Stirling
+    numbers, Gamma function, and trigonometric fields Q[cos(2π/q), sin(2π/q)].
+  unknown: Explicit closed-form evaluations of Z, P, Y, O, Q, X at all integers (positive
+    and negative), and characterization of when these functions vanish identically
+    in a.
+  constraints: Parameter a lies in (0,1). Rational a = r/q yields values in Q[cos(2π/q),
+    sin(2π/q)]; irrational a yields values as rational functions of exp(2πia). Functional
+    equations require -s ∉ {-1,0} ∪ 2ℕ to avoid poles of Γ(s) and zeros of cos(πs/2).
+    Zero-location theorems hold only in restricted ranges of a.
+  objective: Prove that all integer values of the symmetrized combinations are either
+    rational numbers or polynomials/rational functions with rational coefficients
+    in cos(2π/q), sin(2π/q), or exp(2πia), and characterize identically vanishing
+    cases.
+  regime: All integer arguments s ∈ ℤ (both positive and negative), with a ∈ (0,1)
+    split into rational (r/q) and irrational subcases.
+  invariants: The functional equation pairing Z(1-s,a) ↔ P(s,a) and Y(1-s,a) ↔ O(s,a)
+    is exact and preserves the algebraic structure of the coefficient field. The symmetry
+    B_n(1-a) = (-1)^n B_n(a) is invariant under the symmetrization. The integral ∫₀¹
+    P(s,a)² da = ζ(2s)/2 is a conserved quantity used to prove non-vanishing.
 failed_attempts:
-- approach: Direct evaluation of ζ(s,a) or Li_s(e^{2πia}) individually at positive integers without symmetrization.
+- approach: Direct evaluation of ζ(s,a) or Li_s(e^{2πia}) individually at positive
+    integers without symmetrization.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Neither ζ(n,a) nor Li_n(e^{2πia}) admits a standalone closed form at positive integers
-    in terms of elementary constants; their individual functional equations mix the two functions, so
-    working with either alone cannot close the loop.
+  why_it_failed: Neither ζ(n,a) nor Li_n(e^{2πia}) admits a standalone closed form
+    at positive integers in terms of elementary constants; their individual functional
+    equations mix the two functions, so working with either alone cannot close the
+    loop.
   span: s:008
-- approach: Using only Bernoulli polynomial evaluations at negative integers without functional equations
-    to reach positive integers.
+- approach: Using only Bernoulli polynomial evaluations at negative integers without
+    functional equations to reach positive integers.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Bernoulli polynomials give ζ(-n,a) = -B_{n+1}(a)/(n+1) at negative integers, but without
-    the functional equations pairing Z and P, there is no mechanism to transport these results to positive
-    integers, leaving the positive-integer side completely opaque.
+  why_it_failed: Bernoulli polynomials give ζ(-n,a) = -B_{n+1}(a)/(n+1) at negative
+    integers, but without the functional equations pairing Z and P, there is no mechanism
+    to transport these results to positive integers, leaving the positive-integer
+    side completely opaque.
   span: s:024
 operator_interface:
   requires:
-  - A pair of dual functions whose functional equations map each into the other (closed pairing under
-    s ↔ 1−s)
-  - Closed-form evaluation available on at least one side of the pairing (e.g., negative integers via
-    polynomial basis)
-  - A symmetry or involution in the parameter a that allows decomposition into symmetric and antisymmetric
-    combinations
+  - A pair of dual functions whose functional equations map each into the other (closed
+    pairing under s ↔ 1−s)
+  - Closed-form evaluation available on at least one side of the pairing (e.g., negative
+    integers via polynomial basis)
+  - A symmetry or involution in the parameter a that allows decomposition into symmetric
+    and antisymmetric combinations
   produces:
-  - Closed-form evaluations at all integers for both members of the dual pair, expressed in a specified
-    algebraic number field (rational, or polynomial/rational in trigonometric or exponential generators)
-  - Characterization of identically vanishing cases via integral-norm non-vanishing extended by functional
-    equation
+  - Closed-form evaluations at all integers for both members of the dual pair, expressed
+    in a specified algebraic number field (rational, or polynomial/rational in trigonometric
+    or exponential generators)
+  - Characterization of identically vanishing cases via integral-norm non-vanishing
+    extended by functional equation
   conflicts_with:
-  - Parameter a outside the fundamental domain where symmetry B_n(1−a) = (−1)^n B_n(a) holds
-  - Zero-location claims requiring restricted ranges of a where additional real zeros appear
+  - Parameter a outside the fundamental domain where symmetry B_n(1−a) = (−1)^n B_n(a)
+    holds
+  - Zero-location claims requiring restricted ranges of a where additional real zeros
+    appear
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Construct symmetric and antisymmetric combinations of a dual function pair so that their
-    functional equations close under s ↔ 1−s, enabling evaluation on one half-line to be transported to
-    the other via the pairing.
+  abstract_form: 'Construct symmetric and antisymmetric combinations of a dual function
+    pair so that their functional equations close under s ↔ 1−s, enabling evaluation
+    on one half-line to be transported to the other via the pairing.
 
     '
-  before_state: 'Two functions F(s) and G(s) individually lacking closed-form evaluations at positive
-    integers, with functional equations that express F(1−s) in terms of G(s) and vice versa, but no standalone
-    formula for either at either half-line.
+  before_state: 'Two functions F(s) and G(s) individually lacking closed-form evaluations
+    at positive integers, with functional equations that express F(1−s) in terms of
+    G(s) and vice versa, but no standalone formula for either at either half-line.
 
     '
-  obstacle: 'The functional equations mix the two functions, so evaluating either at positive integers
-    requires knowing the other at negative integers, and vice versa—neither can be evaluated in isolation,
-    creating a circular dependency with no entry point.
+  obstacle: 'The functional equations mix the two functions, so evaluating either
+    at positive integers requires knowing the other at negative integers, and vice
+    versa—neither can be evaluated in isolation, creating a circular dependency with
+    no entry point.
 
     '
-  transformation: 'Form symmetric/antisymmetric linear combinations (F+G, F−G) that inherit clean functional
-    equations pairing them with each other; evaluate one side at negative integers via a polynomial-basis
-    formula; apply the functional equation to transport results to positive integers; expand resulting
-    trigonometric sums via de Moivre''s identity into a specified algebraic number field.
+  transformation: 'Form symmetric/antisymmetric linear combinations (F+G, F−G) that
+    inherit clean functional equations pairing them with each other; evaluate one
+    side at negative integers via a polynomial-basis formula; apply the functional
+    equation to transport results to positive integers; expand resulting trigonometric
+    sums via de Moivre''s identity into a specified algebraic number field.
 
     '
-  invariant_exploited: 'The involution symmetry a ↔ 1−a combined with the parity property B_n(1−a) = (−1)^n
-    B_n(a) of the polynomial basis, which causes symmetric combinations to select only even or odd parity
-    terms, collapsing the evaluation to a single polynomial expression.
+  invariant_exploited: 'The involution symmetry a ↔ 1−a combined with the parity property
+    B_n(1−a) = (−1)^n B_n(a) of the polynomial basis, which causes symmetric combinations
+    to select only even or odd parity terms, collapsing the evaluation to a single
+    polynomial expression.
 
     '
-  cost_paid: 'Requires the dual-pair structure to exist (not all function pairs satisfy closed functional
-    equations); for irrational parameters, must invoke generalized polynomial families with transcendental
-    generators, losing rationality; zero-location results require restricting the parameter to sub-intervals
-    where extraneous zeros are excluded.
+  cost_paid: 'Requires the dual-pair structure to exist (not all function pairs satisfy
+    closed functional equations); for irrational parameters, must invoke generalized
+    polynomial families with transcendental generators, losing rationality; zero-location
+    results require restricting the parameter to sub-intervals where extraneous zeros
+    are excluded.
 
     '
   preconditions:
-  - Existence of a dual pair with closed functional equations under s ↔ 1−s involving explicit Gamma and
-    trigonometric factors
-  - Availability of a polynomial-basis closed form on at least one side of the pairing (negative integers)
+  - Existence of a dual pair with closed functional equations under s ↔ 1−s involving
+    explicit Gamma and trigonometric factors
+  - Availability of a polynomial-basis closed form on at least one side of the pairing
+    (negative integers)
   - Parameter confined to the fundamental domain where the involution symmetry holds
   failure_modes:
-  - No closed functional equation pairing exists between the two functions (pairing does not close)
-  - No polynomial-basis formula available on either side to serve as the entry point for transport
-  - Parameter a lies outside the restricted sub-interval required for zero-location theorems, admitting
-    extraneous real zeros
-  - Gamma-function poles or trigonometric zeros at specific s values create singularities that block the
-    transport step
+  - No closed functional equation pairing exists between the two functions (pairing
+    does not close)
+  - No polynomial-basis formula available on either side to serve as the entry point
+    for transport
+  - Parameter a lies outside the restricted sub-interval required for zero-location
+    theorems, admitting extraneous real zeros
+  - Gamma-function poles or trigonometric zeros at specific s values create singularities
+    that block the transport step
 sources:
 - id: ARXIV-2006.03300
-  title: The values of zeta functions composed by the Hurwitz and periodic zeta functions at integers
+  title: The values of zeta functions composed by the Hurwitz and periodic zeta functions
+    at integers
   url: https://arxiv.org/abs/2006.03300
 solves:
 - P-the-values-of-zeta-functions-composed-by-the-hurwitz-and
@@ -178,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

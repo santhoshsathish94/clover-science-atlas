@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2111.13395
 kind: solved_problem
-title: 'Phonon dynamics and thermal conductivity of PtSe2 thin films: Impact of crystallinity and film
-  thickness on heat dissipation'
+title: 'Phonon dynamics and thermal conductivity of PtSe2 thin films: Impact of crystallinity
+  and film thickness on heat dissipation'
 year: 2021
 streams:
 - materials
@@ -13,145 +13,171 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 4a7d33d16baeede27a48b23e8a70814e28be5b4a1a056944ef786a125af580aa
-one_sentence_insight: Polycrystalline PtSe₂ films above 12 nm lose 35% of cross-plane thermal conductivity
-  because grain boundaries scatter the long-mean-free-path phonons that carry most heat.
-the_trick: 'The authors combine frequency-domain thermoreflectance across a wide 20 kHz–40 MHz window
-  with low-frequency Raman layer-breathing-mode spectroscopy and ASOPS coherent phonon measurements, then
-  anchor everything with DFT-BTE calculations. The key mechanism is a two-window fitting protocol: kz
-  is extracted from the low-frequency range (20 kHz–1 MHz) where interfacial conductances have negligible
-  influence, then kz is held fixed while G₁ and G₂ are fitted from the high-frequency range (1 MHz–40
+one_sentence_insight: Polycrystalline PtSe₂ films above 12 nm lose 35% of cross-plane
+  thermal conductivity because grain boundaries scatter the long-mean-free-path phonons
+  that carry most heat.
+the_trick: 'The authors combine frequency-domain thermoreflectance across a wide 20
+  kHz–40 MHz window with low-frequency Raman layer-breathing-mode spectroscopy and
+  ASOPS coherent phonon measurements, then anchor everything with DFT-BTE calculations.
+  The key mechanism is a two-window fitting protocol: kz is extracted from the low-frequency
+  range (20 kHz–1 MHz) where interfacial conductances have negligible influence, then
+  kz is held fixed while G₁ and G₂ are fitted from the high-frequency range (1 MHz–40
   MHz), cleanly decoupling intrinsic conductivity from interface resistance.'
-counterfactual: Without the frequency-split fitting protocol, kz would be confounded by interfacial thermal
-  resistances G₁ and G₂, making it impossible to isolate the 35% grain-boundary-induced reduction in polycrystalline
-  films from interface effects. Without coherent phonon spectroscopy and DFT-BTE, the ballistic-to-diffusive
-  transition at ~12 nm could not be attributed specifically to grain-boundary scattering of long-MFP phonons.
+counterfactual: Without the frequency-split fitting protocol, kz would be confounded
+  by interfacial thermal resistances G₁ and G₂, making it impossible to isolate the
+  35% grain-boundary-induced reduction in polycrystalline films from interface effects.
+  Without coherent phonon spectroscopy and DFT-BTE, the ballistic-to-diffusive transition
+  at ~12 nm could not be attributed specifically to grain-boundary scattering of long-MFP
+  phonons.
 enabling_conditions:
-- Wide frequency-range FDTR (20 kHz–40 MHz) enabling frequency-dependent sensitivity separation of kz
-  from G₁ and G₂
-- Controlled wedge growth of both crystalline (MBE on ZnO) and polycrystalline (sputtered + selenized)
-  PtSe₂ spanning 0.6–24 nm thickness
-- Low-frequency Raman layer-breathing-mode spectroscopy providing independent elastic constants (K⊥, C₃₃)
-  for cross-validation
-- ASOPS pump-probe coherent phonon spectroscopy measuring phonon lifetimes (1–8 ps) to identify boundary-limited
-  scattering
-- DFT-BTE calculations providing phonon mean-free-path distributions (up to 200 nm) confirming long-MFP
-  phonon dominance
+- Wide frequency-range FDTR (20 kHz–40 MHz) enabling frequency-dependent sensitivity
+  separation of kz from G₁ and G₂
+- Controlled wedge growth of both crystalline (MBE on ZnO) and polycrystalline (sputtered
+  + selenized) PtSe₂ spanning 0.6–24 nm thickness
+- Low-frequency Raman layer-breathing-mode spectroscopy providing independent elastic
+  constants (K⊥, C₃₃) for cross-validation
+- ASOPS pump-probe coherent phonon spectroscopy measuring phonon lifetimes (1–8 ps)
+  to identify boundary-limited scattering
+- DFT-BTE calculations providing phonon mean-free-path distributions (up to 200 nm)
+  confirming long-MFP phonon dominance
 problem_structure:
-  objects: Layered 2D crystalline films (PtSe₂) characterized by thickness (0.6–24 nm), crystallinity
-    (single-crystal vs polycrystalline), interlayer force constants, phonon dispersions, and mean-free-path
-    distributions.
-  unknown: Cross-plane thermal conductivity kz as a function of film thickness and crystallinity, interfacial
-    thermal conductances G₁ and G₂, phonon lifetimes, and the ballistic-to-diffusive transition thickness.
-  constraints: kz must be disentangled from G₁, G₂, and anisotropy ratio α = kr/kz simultaneously; FDTR
-    phase signal has low sensitivity to G₂ and frequency-dependent sensitivity to G₁; thin films (t <
-    2–3 nm) require combined interface treatment; phonon MFPs span 1–200 nm requiring mode-resolved analysis.
-  objective: Extract intrinsic cross-plane thermal conductivity kz(t) for each crystallinity, identify
-    the thickness at which ballistic-to-diffusive transition occurs, and quantify the fractional conductivity
-    loss due to grain-boundary scattering.
-  regime: Nanoscale thin-film regime (0.6–24 nm) where phonon mean free paths (1–200 nm) are comparable
-    to or exceed film thickness, placing transport in the quasi-ballistic to diffusive crossover.
-  invariants: Bulk kz = 4.6 ± 0.7 W m⁻¹ K⁻¹, anisotropy ratio α = 9, interlayer breathing force constant
-    K⊥ = 6.0 × 10¹⁹ N m⁻³, elastic constant C₃₃ = 31.8 GPa, bulk sound velocity vLA = 1873 m s⁻¹, and
-    Ziman roughness parameter η = 0.82 nm remain fixed across thicknesses for a given crystallinity.
+  objects: Layered 2D crystalline films (PtSe₂) characterized by thickness (0.6–24
+    nm), crystallinity (single-crystal vs polycrystalline), interlayer force constants,
+    phonon dispersions, and mean-free-path distributions.
+  unknown: Cross-plane thermal conductivity kz as a function of film thickness and
+    crystallinity, interfacial thermal conductances G₁ and G₂, phonon lifetimes, and
+    the ballistic-to-diffusive transition thickness.
+  constraints: kz must be disentangled from G₁, G₂, and anisotropy ratio α = kr/kz
+    simultaneously; FDTR phase signal has low sensitivity to G₂ and frequency-dependent
+    sensitivity to G₁; thin films (t < 2–3 nm) require combined interface treatment;
+    phonon MFPs span 1–200 nm requiring mode-resolved analysis.
+  objective: Extract intrinsic cross-plane thermal conductivity kz(t) for each crystallinity,
+    identify the thickness at which ballistic-to-diffusive transition occurs, and
+    quantify the fractional conductivity loss due to grain-boundary scattering.
+  regime: Nanoscale thin-film regime (0.6–24 nm) where phonon mean free paths (1–200
+    nm) are comparable to or exceed film thickness, placing transport in the quasi-ballistic
+    to diffusive crossover.
+  invariants: Bulk kz = 4.6 ± 0.7 W m⁻¹ K⁻¹, anisotropy ratio α = 9, interlayer breathing
+    force constant K⊥ = 6.0 × 10¹⁹ N m⁻³, elastic constant C₃₃ = 31.8 GPa, bulk sound
+    velocity vLA = 1873 m s⁻¹, and Ziman roughness parameter η = 0.82 nm remain fixed
+    across thicknesses for a given crystallinity.
 failed_attempts:
-- approach: Single-frequency-window FDTR fitting without separating kz from interfacial conductances
+- approach: Single-frequency-window FDTR fitting without separating kz from interfacial
+    conductances
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Extracting kz simultaneously with G₁, G₂, and anisotropy ratio α from a single frequency
-    window leads to confounded parameters because the FDTR phase signal has low sensitivity to G₂ and
-    only becomes sensitive to G₁ at high frequencies, making it impossible to uniquely determine kz without
-    exploiting the frequency-dependent sensitivity structure.
+  why_it_failed: Extracting kz simultaneously with G₁, G₂, and anisotropy ratio α
+    from a single frequency window leads to confounded parameters because the FDTR
+    phase signal has low sensitivity to G₂ and only becomes sensitive to G₁ at high
+    frequencies, making it impossible to uniquely determine kz without exploiting
+    the frequency-dependent sensitivity structure.
   span: s:027
 - approach: Prior experimental studies of PtSe₂ thermal properties (limited and few)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior experimental studies of PtSe₂ thermal properties were few and limited, leaving
-    a gap in understanding cross-plane phonon dynamics across thickness and crystallinity, so the key
-    observables—kz(t), phonon MFP distributions, and grain-boundary scattering rates—had never been measured.
+  why_it_failed: Prior experimental studies of PtSe₂ thermal properties were few and
+    limited, leaving a gap in understanding cross-plane phonon dynamics across thickness
+    and crystallinity, so the key observables—kz(t), phonon MFP distributions, and
+    grain-boundary scattering rates—had never been measured.
   span: s:006
-- approach: Simplified kinetic-theory estimate of single effective mean free path Λz ~ 5 nm
+- approach: Simplified kinetic-theory estimate of single effective mean free path
+    Λz ~ 5 nm
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The simplified kinetic-theory estimate Λz ~ 5 nm underestimates the true MFP distribution
-    (1–200 nm from DFT-BTE) because averaging over all phonon modes masks the dominant contribution of
-    long-MFP phonons that carry ~60% of bulk cross-plane thermal conductivity.
+  why_it_failed: The simplified kinetic-theory estimate Λz ~ 5 nm underestimates the
+    true MFP distribution (1–200 nm from DFT-BTE) because averaging over all phonon
+    modes masks the dominant contribution of long-MFP phonons that carry ~60% of bulk
+    cross-plane thermal conductivity.
   span: s:038
 operator_interface:
   requires:
-  - A layered thin-film system with thickness spanning the ballistic-to-diffusive transition length scale
-  - Access to a broadband modulation-frequency probe (decade-spanning) to separate bulk from interface
-    thermal response
-  - Independent structural characterization (crystallinity, layer count) to anchor the phonon-dispersion
-    model
-  - Known or independently measurable interlayer force constants or elastic constants for the material
+  - A layered thin-film system with thickness spanning the ballistic-to-diffusive
+    transition length scale
+  - Access to a broadband modulation-frequency probe (decade-spanning) to separate
+    bulk from interface thermal response
+  - Independent structural characterization (crystallinity, layer count) to anchor
+    the phonon-dispersion model
+  - Known or independently measurable interlayer force constants or elastic constants
+    for the material
   produces:
-  - Intrinsic cross-plane thermal conductivity kz decoupled from interfacial thermal conductances G1 and
-    G2
+  - Intrinsic cross-plane thermal conductivity kz decoupled from interfacial thermal
+    conductances G1 and G2
   - Thickness-dependent ballistic-to-diffusive transition length scale
   - Phonon mean-free-path distribution validated against transport measurements
   - Interlayer force constant and bulk sound velocity from spectroscopic fitting
   conflicts_with:
-  - Films thinner than ~2-3 nm where interface resistance dominates and kz cannot be decoupled from G1/G2
-  - Systems where the thermal anisotropy ratio cannot be independently constrained, leading to kz-G1-G2
-    degeneracy
-  - Amorphous or highly disordered films where phonon MFPs are shorter than the interlayer spacing, invalidating
-    the phonon-gas picture
+  - Films thinner than ~2-3 nm where interface resistance dominates and kz cannot
+    be decoupled from G1/G2
+  - Systems where the thermal anisotropy ratio cannot be independently constrained,
+    leading to kz-G1-G2 degeneracy
+  - Amorphous or highly disordered films where phonon MFPs are shorter than the interlayer
+    spacing, invalidating the phonon-gas picture
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A broadband probe signal whose sensitivity to multiple coupled unknown parameters varies
-    systematically with modulation frequency is partitioned into disjoint frequency windows, each window
-    isolating a subset of parameters by exploiting the frequency-dependent sensitivity structure, enabling
-    sequential extraction of otherwise degenerate quantities.
+  abstract_form: 'A broadband probe signal whose sensitivity to multiple coupled unknown
+    parameters varies systematically with modulation frequency is partitioned into
+    disjoint frequency windows, each window isolating a subset of parameters by exploiting
+    the frequency-dependent sensitivity structure, enabling sequential extraction
+    of otherwise degenerate quantities.
 
     '
-  before_state: 'A multilayer physical system with several coupled transport parameters (bulk conductivity,
-    two interface conductances, anisotropy ratio) that jointly determine a single measured response signal,
-    making direct global fitting ill-conditioned due to parameter degeneracy.
+  before_state: 'A multilayer physical system with several coupled transport parameters
+    (bulk conductivity, two interface conductances, anisotropy ratio) that jointly
+    determine a single measured response signal, making direct global fitting ill-conditioned
+    due to parameter degeneracy.
 
     '
-  obstacle: 'The measured response signal has low sensitivity to some parameters in certain frequency
-    ranges and high sensitivity to others, but no single frequency window is simultaneously sensitive
-    to all parameters with sufficient independence to resolve them via global fitting.
+  obstacle: 'The measured response signal has low sensitivity to some parameters in
+    certain frequency ranges and high sensitivity to others, but no single frequency
+    window is simultaneously sensitive to all parameters with sufficient independence
+    to resolve them via global fitting.
 
     '
-  transformation: 'Partition the frequency axis into windows where each window''s sensitivity matrix is
-    dominated by a distinct subset of parameters; fit the most-sensitive parameter in its high-sensitivity
-    window first, then fix it and fit the next parameter in its window, cascading until all parameters
-    are resolved. Cross-validate with an independent spectroscopic or computational method operating at
-    a different physical scale.
+  transformation: 'Partition the frequency axis into windows where each window''s
+    sensitivity matrix is dominated by a distinct subset of parameters; fit the most-sensitive
+    parameter in its high-sensitivity window first, then fix it and fit the next parameter
+    in its window, cascading until all parameters are resolved. Cross-validate with
+    an independent spectroscopic or computational method operating at a different
+    physical scale.
 
     '
-  invariant_exploited: 'The frequency-dependent sensitivity of the thermal wave to each transport parameter
-    is governed by the ratio of thermal diffusion length to film thickness and interface resistance; this
-    ratio varies monotonically with frequency, creating natural separation windows where one parameter
-    dominates the phase response while others are negligible.
+  invariant_exploited: 'The frequency-dependent sensitivity of the thermal wave to
+    each transport parameter is governed by the ratio of thermal diffusion length
+    to film thickness and interface resistance; this ratio varies monotonically with
+    frequency, creating natural separation windows where one parameter dominates the
+    phase response while others are negligible.
 
     '
-  cost_paid: 'Requires broadband instrumentation spanning several decades in modulation frequency; assumes
-    the multilayer heat-diffusion model is valid across the entire frequency range; sequential fitting
-    propagates uncertainty from the first window into subsequent windows; the simplified kinetic-theory
-    MFP estimate underestimates the true distribution by averaging over all phonon modes.
+  cost_paid: 'Requires broadband instrumentation spanning several decades in modulation
+    frequency; assumes the multilayer heat-diffusion model is valid across the entire
+    frequency range; sequential fitting propagates uncertainty from the first window
+    into subsequent windows; the simplified kinetic-theory MFP estimate underestimates
+    the true distribution by averaging over all phonon modes.
 
     '
   preconditions:
-  - A physical model with multiple coupled parameters whose sensitivities to a measured signal vary systematically
-    with a tunable experimental knob (frequency, energy, length scale)
-  - At least one parameter must be identifiable in a frequency/energy window where its sensitivity is
-    high and others are negligible
-  - The forward model must be computationally tractable for fitting across the full parameter space
-  - An independent measurement or simulation at a different scale must exist to validate the extracted
-    parameters
+  - A physical model with multiple coupled parameters whose sensitivities to a measured
+    signal vary systematically with a tunable experimental knob (frequency, energy,
+    length scale)
+  - At least one parameter must be identifiable in a frequency/energy window where
+    its sensitivity is high and others are negligible
+  - The forward model must be computationally tractable for fitting across the full
+    parameter space
+  - An independent measurement or simulation at a different scale must exist to validate
+    the extracted parameters
   failure_modes:
-  - When film thickness is below the intrinsic length scale of the dominant carriers, interface effects
-    dominate all frequency windows and no clean separation exists
-  - When two parameters have overlapping sensitivity profiles across all accessible frequency ranges,
-    the sequential fitting becomes ill-conditioned and results are model-dependent
-  - When the carrier mean-free-path distribution is extremely broad (spanning orders of magnitude), a
-    single effective-MFP approximation breaks down and mode-resolved treatment is required
+  - When film thickness is below the intrinsic length scale of the dominant carriers,
+    interface effects dominate all frequency windows and no clean separation exists
+  - When two parameters have overlapping sensitivity profiles across all accessible
+    frequency ranges, the sequential fitting becomes ill-conditioned and results are
+    model-dependent
+  - When the carrier mean-free-path distribution is extremely broad (spanning orders
+    of magnitude), a single effective-MFP approximation breaks down and mode-resolved
+    treatment is required
 sources:
 - id: ARXIV-2111.13395
-  title: 'Phonon dynamics and thermal conductivity of PtSe2 thin films: Impact of crystallinity and film
-    thickness on heat dissipation'
+  title: 'Phonon dynamics and thermal conductivity of PtSe2 thin films: Impact of
+    crystallinity and film thickness on heat dissipation'
   url: https://arxiv.org/abs/2111.13395
 solves:
 - P-phonon-dynamics-and-thermal-conductivity-of-ptse2-thin-f
@@ -196,6 +222,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

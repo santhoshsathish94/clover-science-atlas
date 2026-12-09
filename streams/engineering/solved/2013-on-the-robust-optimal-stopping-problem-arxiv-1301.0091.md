@@ -12,123 +12,145 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 2db956966691244c8d7d6ac3305679cfbda4c8472e0177e53343ce3257204213
-one_sentence_insight: The upper Snell envelope is a supermartingale under a nonlinear expectation and
-  becomes a martingale when it meets the reward, identifying the optimal stopping time.
-the_trick: The authors bypass the absence of measurable selection by constructing a countable dense subset
-  of stopping times to approximate strategies, which yields a dynamic programming principle (DPP). This
-  DPP is then strengthened to hold at random horizons, establishing path continuity of the upper Snell
-  envelope and its supermartingale property under the nonlinear expectation, from which the martingale
+one_sentence_insight: The upper Snell envelope is a supermartingale under a nonlinear
+  expectation and becomes a martingale when it meets the reward, identifying the optimal
+  stopping time.
+the_trick: The authors bypass the absence of measurable selection by constructing
+  a countable dense subset of stopping times to approximate strategies, which yields
+  a dynamic programming principle (DPP). This DPP is then strengthened to hold at
+  random horizons, establishing path continuity of the upper Snell envelope and its
+  supermartingale property under the nonlinear expectation, from which the martingale
   property up to the meeting time follows.
-counterfactual: Without the weak stability under pasting assumption on the probability class, no dynamic
-  programming principle can be established, and the construction of approximate controller strategies
-  collapses entirely. The entire supermartingale-to-martingale argument for identifying the optimal stopping
-  time becomes unavailable.
+counterfactual: Without the weak stability under pasting assumption on the probability
+  class, no dynamic programming principle can be established, and the construction
+  of approximate controller strategies collapses entirely. The entire supermartingale-to-martingale
+  argument for identifying the optimal stopping time becomes unavailable.
 enabling_conditions:
 - Weak stability under pasting of the probability class P(t,omega)
-- Reward process Y is an F-adapted RCLL process satisfying a one-sided uniform continuity condition
+- Reward process Y is an F-adapted RCLL process satisfying a one-sided uniform continuity
+  condition
 - Canonical space of continuous paths with path concatenation structure
-- Existence of regular conditional probability distributions for conditioning on path segments
+- Existence of regular conditional probability distributions for conditioning on path
+  segments
 problem_structure:
-  objects: A non-dominated set P of mutually singular probability measures on the canonical space of continuous
-    paths, an adapted RCLL reward process Y, the upper Snell envelope Z-bar, and the nonlinear expectation
-    E-under defined as an infimum over P.
-  unknown: The optimal stopping time tau* achieving the game value sup_tau inf_P E_P[Y_tau] = inf_P sup_tau
-    E_P[Y_tau], and the supermartingale/martingale decomposition of Z-bar under the nonlinear expectation.
-  constraints: The probability set P admits no dominating measure, so dominated convergence is unavailable.
-    No measurable selection theorem exists for stopping strategies. The reward process must satisfy one-sided
-    uniform continuity. The probability class must satisfy weak stability under pasting.
-  objective: Prove that the game has a value (the sup-inf equals the inf-sup) and that the first time
-    Z-bar meets Y is an optimal stopping time, via establishing Z-bar as a nonlinear supermartingale that
-    becomes a martingale at the meeting time.
-  regime: Continuous-time, path-dependent setting with mutually singular (non-dominated) probability measures
-    on canonical path space, where Markov and viscosity-solution methods do not apply.
-  invariants: The game value is invariant under the order of sup and inf (the minimax equality holds).
-    The upper Snell envelope Z-bar dominates Y pointwise and equals Y at the optimal stopping boundary.
-    The nonlinear expectation E-under preserves the supermartingale structure of Z-bar.
+  objects: A non-dominated set P of mutually singular probability measures on the
+    canonical space of continuous paths, an adapted RCLL reward process Y, the upper
+    Snell envelope Z-bar, and the nonlinear expectation E-under defined as an infimum
+    over P.
+  unknown: The optimal stopping time tau* achieving the game value sup_tau inf_P E_P[Y_tau]
+    = inf_P sup_tau E_P[Y_tau], and the supermartingale/martingale decomposition of
+    Z-bar under the nonlinear expectation.
+  constraints: The probability set P admits no dominating measure, so dominated convergence
+    is unavailable. No measurable selection theorem exists for stopping strategies.
+    The reward process must satisfy one-sided uniform continuity. The probability
+    class must satisfy weak stability under pasting.
+  objective: Prove that the game has a value (the sup-inf equals the inf-sup) and
+    that the first time Z-bar meets Y is an optimal stopping time, via establishing
+    Z-bar as a nonlinear supermartingale that becomes a martingale at the meeting
+    time.
+  regime: Continuous-time, path-dependent setting with mutually singular (non-dominated)
+    probability measures on canonical path space, where Markov and viscosity-solution
+    methods do not apply.
+  invariants: The game value is invariant under the order of sup and inf (the minimax
+    equality holds). The upper Snell envelope Z-bar dominates Y pointwise and equals
+    Y at the optimal stopping boundary. The nonlinear expectation E-under preserves
+    the supermartingale structure of Z-bar.
 failed_attempts:
-- approach: Classical martingale approach to Snell envelopes via dominated convergence (El Karoui method)
+- approach: Classical martingale approach to Snell envelopes via dominated convergence
+    (El Karoui method)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Since the probability set P admits no dominating measure, there is no dominated convergence
-    theorem for the nonlinear expectation, so the classical martingale approach to Snell envelopes fails
-    entirely.
+  why_it_failed: Since the probability set P admits no dominating measure, there is
+    no dominated convergence theorem for the nonlinear expectation, so the classical
+    martingale approach to Snell envelopes fails entirely.
   span: s:008
-- approach: Measurable selection theorem for stopping strategies to prove the dynamic programming principle
+- approach: Measurable selection theorem for stopping strategies to prove the dynamic
+    programming principle
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: No measurable selection theorem exists for stopping strategies in this non-dominated,
-    path-dependent setting, which blocks the standard route to proving a dynamic programming principle.
+  why_it_failed: No measurable selection theorem exists for stopping strategies in
+    this non-dominated, path-dependent setting, which blocks the standard route to
+    proving a dynamic programming principle.
   span: s:008
 - approach: Local viscosity-solution comparison approach for game values
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The local viscosity-solution comparison approach used in prior work for game values does
-    not apply in this path-dependent setting, limiting it to Markov or one-dimensional state-variable
-    cases.
+  why_it_failed: The local viscosity-solution comparison approach used in prior work
+    for game values does not apply in this path-dependent setting, limiting it to
+    Markov or one-dimensional state-variable cases.
   span: s:008
 operator_interface:
   requires:
-  - A set of mutually singular probability measures with weak stability under pasting (path concatenation
-    closure)
+  - A set of mutually singular probability measures with weak stability under pasting
+    (path concatenation closure)
   - An adapted RCLL reward process satisfying one-sided uniform continuity
-  - A canonical path space admitting r.c.p.d. construction and truncation/concatenation maps
+  - A canonical path space admitting r.c.p.d. construction and truncation/concatenation
+    maps
   produces:
   - A game value (sup-inf = inf-sup) for the zero-sum stopping problem
-  - An optimal stopping time characterized as the first hitting time of the reward by the upper Snell
-    envelope
+  - An optimal stopping time characterized as the first hitting time of the reward
+    by the upper Snell envelope
   - A nonlinear-expectation supermartingale decomposition of the envelope
   conflicts_with:
-  - Probability sets dominated by a single reference measure (classical dominated convergence restores
-    standard Snell envelope theory, making the nonlinear machinery redundant)
-  - Reward processes lacking one-sided uniform continuity (path continuity of the envelope cannot be established)
+  - Probability sets dominated by a single reference measure (classical dominated
+    convergence restores standard Snell envelope theory, making the nonlinear machinery
+    redundant)
+  - Reward processes lacking one-sided uniform continuity (path continuity of the
+    envelope cannot be established)
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A zero-sum stopping game between a maximizer and an adversarial measure-selector is
-    shown to have a value by proving that the upper envelope of the reward process is a nonlinear-expectation
-    supermartingale that becomes a martingale upon meeting the reward, with the optimal stopping time
-    given by the first such meeting.
+  abstract_form: 'A zero-sum stopping game between a maximizer and an adversarial
+    measure-selector is shown to have a value by proving that the upper envelope of
+    the reward process is a nonlinear-expectation supermartingale that becomes a martingale
+    upon meeting the reward, with the optimal stopping time given by the first such
+    meeting.
 
     '
-  before_state: 'A reward process adapted to a filtration on a canonical path space, evaluated under a
-    non-dominated family of mutually singular probability measures, with no single reference measure available.
+  before_state: 'A reward process adapted to a filtration on a canonical path space,
+    evaluated under a non-dominated family of mutually singular probability measures,
+    with no single reference measure available.
 
     '
-  obstacle: 'The absence of a dominating measure eliminates dominated convergence, blocking the classical
-    Snell envelope martingale argument; additionally, no measurable selection theorem exists for the stopping
-    strategies, preventing a direct dynamic programming proof; and viscosity-solution comparison methods
-    fail in the path-dependent (non-Markov) setting.
+  obstacle: 'The absence of a dominating measure eliminates dominated convergence,
+    blocking the classical Snell envelope martingale argument; additionally, no measurable
+    selection theorem exists for the stopping strategies, preventing a direct dynamic
+    programming proof; and viscosity-solution comparison methods fail in the path-dependent
+    (non-Markov) setting.
 
     '
-  transformation: 'Construct a dynamic programming principle via a countable dense subset of stopping
-    times to approximate measurable selection, then upgrade the super-side of the DPP to random horizons
-    to establish the nonlinear-expectation supermartingale property of the upper envelope, and finally
-    show the envelope becomes a martingale up to the first time it meets the reward.
+  transformation: 'Construct a dynamic programming principle via a countable dense
+    subset of stopping times to approximate measurable selection, then upgrade the
+    super-side of the DPP to random horizons to establish the nonlinear-expectation
+    supermartingale property of the upper envelope, and finally show the envelope
+    becomes a martingale up to the first time it meets the reward.
 
     '
-  invariant_exploited: 'Weak stability under pasting of the probability class (closure under path concatenation
-    at stopping times) provides the structural invariance that makes the dynamic programming principle
-    and r.c.p.d. conditioning possible, even without a dominating measure.
+  invariant_exploited: 'Weak stability under pasting of the probability class (closure
+    under path concatenation at stopping times) provides the structural invariance
+    that makes the dynamic programming principle and r.c.p.d. conditioning possible,
+    even without a dominating measure.
 
     '
-  cost_paid: 'The reward process must satisfy a one-sided uniform continuity condition; the probability
-    class must satisfy weak stability under pasting (strictly weaker than prior stability conditions but
-    still a nontrivial structural constraint); the countable dense approximation introduces an approximation
-    layer in the DPP proof.
+  cost_paid: 'The reward process must satisfy a one-sided uniform continuity condition;
+    the probability class must satisfy weak stability under pasting (strictly weaker
+    than prior stability conditions but still a nontrivial structural constraint);
+    the countable dense approximation introduces an approximation layer in the DPP
+    proof.
 
     '
   preconditions:
-  - The set of probability measures admits r.c.p.d. construction on the canonical path space with path
-    concatenation maps
+  - The set of probability measures admits r.c.p.d. construction on the canonical
+    path space with path concatenation maps
   - The reward process is adapted and RCLL with one-sided uniform continuity
   - The probability class satisfies weak stability under pasting at stopping times
   failure_modes:
-  - If the probability set is dominated by a single measure, dominated convergence restores classical
-    methods and the nonlinear envelope machinery is unnecessary (not a breakdown per se, but a degeneration
-    to a simpler regime)
-  - If weak stability under pasting fails, no dynamic programming principle can be established and the
-    approximate strategy construction collapses entirely
-  - If the reward process lacks one-sided uniform continuity, path continuity of the upper envelope cannot
-    be guaranteed, breaking the martingale-to-meeting-time characterization
+  - If the probability set is dominated by a single measure, dominated convergence
+    restores classical methods and the nonlinear envelope machinery is unnecessary
+    (not a breakdown per se, but a degeneration to a simpler regime)
+  - If weak stability under pasting fails, no dynamic programming principle can be
+    established and the approximate strategy construction collapses entirely
+  - If the reward process lacks one-sided uniform continuity, path continuity of the
+    upper envelope cannot be guaranteed, breaking the martingale-to-meeting-time characterization
 sources:
 - id: ARXIV-1301.0091
   title: On the Robust Optimal Stopping Problem
@@ -175,6 +197,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

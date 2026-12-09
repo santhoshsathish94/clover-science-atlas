@@ -12,132 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9bdc98a2c06f072f62018e84d4abcd8735323d3d7bfefd36ff80eeac3dc3b70d
-one_sentence_insight: Strickland and Parsons built the first shipboard-ready seawater analysis handbook
-  by selecting only field-proven methods and redesigning each for speed, precision, and rough-weather
-  operability.
-the_trick: Rather than cataloguing every published analytical method, they cherry-picked only those procedures
-  they and their colleagues had actually tested at sea and found reliable, then heavily modified each
-  one—prioritizing light absorptiometry over delicate gravimetric or titrimetric work—so that a spectrophotometer
-  like the Beckman DU could deliver adequate precision even in rough weather. They further standardized
-  apparatus (automatic pipettes, horizontal-spin centrifuges, specific UV lamp geometries) and expressed
-  all precision as 2σ to give a uniform statistical framework across every method.
-counterfactual: Without this curated, field-tested approach, marine chemists would have lacked a single
-  authoritative reference with adequate sensitivity and precision for most studies of marine ecology,
-  and institutions where marine chemistry was not of major importance would have had no dependable analytical
-  framework at all.
+one_sentence_insight: Strickland and Parsons built the first shipboard-ready seawater
+  analysis handbook by selecting only field-proven methods and redesigning each for
+  speed, precision, and rough-weather operability.
+the_trick: Rather than cataloguing every published analytical method, they cherry-picked
+  only those procedures they and their colleagues had actually tested at sea and found
+  reliable, then heavily modified each one—prioritizing light absorptiometry over
+  delicate gravimetric or titrimetric work—so that a spectrophotometer like the Beckman
+  DU could deliver adequate precision even in rough weather. They further standardized
+  apparatus (automatic pipettes, horizontal-spin centrifuges, specific UV lamp geometries)
+  and expressed all precision as 2σ to give a uniform statistical framework across
+  every method.
+counterfactual: Without this curated, field-tested approach, marine chemists would
+  have lacked a single authoritative reference with adequate sensitivity and precision
+  for most studies of marine ecology, and institutions where marine chemistry was
+  not of major importance would have had no dependable analytical framework at all.
 enabling_conditions:
-- A decade of collaborative testing by the authors and colleagues in both laboratory and open-sea conditions
-- Availability of robust shipboard spectrophotometers (e.g., Beckman DU) that function reliably in rough
-  weather
-- Standardized practical apparatus—automatic pipettes, horizontal-spin centrifuges, specified UV lamp
-  geometries—tailored to shipboard constraints
-- A uniform precision convention (2σ, 95% confidence) applied across all methods for comparability
-- Willingness to greatly modify original published procedures rather than reproduce them verbatim
+- A decade of collaborative testing by the authors and colleagues in both laboratory
+  and open-sea conditions
+- Availability of robust shipboard spectrophotometers (e.g., Beckman DU) that function
+  reliably in rough weather
+- Standardized practical apparatus—automatic pipettes, horizontal-spin centrifuges,
+  specified UV lamp geometries—tailored to shipboard constraints
+- A uniform precision convention (2σ, 95% confidence) applied across all methods for
+  comparability
+- Willingness to greatly modify original published procedures rather than reproduce
+  them verbatim
 problem_structure:
-  objects: Chemical constituents of seawater—salinity, dissolved oxygen, carbonate and sulphide systems,
-    inorganic micronutrients, soluble organic matter, particulate materials, and photosynthetic pigments—each
-    requiring a specific analytical procedure.
-  unknown: Concentrations of each chemical species in seawater samples, with quantified precision (2σ)
-    suitable for marine ecological studies.
-  constraints: Methods must operate on a moving vessel with limited laboratory infrastructure; delicate
-    weighing, precise titration, evaporation, and fuming are impractical at sea; sample handling must
-    avoid temperature excursions beyond a few degrees of in-situ euphotic-zone temperature; repeated freezing
-    and thawing in polyethylene containers degrades several micronutrient measurements.
-  objective: Maximize the number of seawater constituents measurable with adequate sensitivity and precision
-    under real shipboard conditions, using the simplest and fastest reliable procedure for each.
-  regime: 'Open-ocean field regime of the 1960s–1970s: shipboard laboratories with basic glassware, centrifuges,
-    and spectrophotometers, no climate-controlled bench, and non-specialist personnel.'
-  invariants: Precision is always reported as 2σ (95% confidence limit); systematic errors are minimized
-    but not claimed to be zero; each method's validity is bounded by its original field-testing conditions
-    and specified apparatus.
+  objects: Chemical constituents of seawater—salinity, dissolved oxygen, carbonate
+    and sulphide systems, inorganic micronutrients, soluble organic matter, particulate
+    materials, and photosynthetic pigments—each requiring a specific analytical procedure.
+  unknown: Concentrations of each chemical species in seawater samples, with quantified
+    precision (2σ) suitable for marine ecological studies.
+  constraints: Methods must operate on a moving vessel with limited laboratory infrastructure;
+    delicate weighing, precise titration, evaporation, and fuming are impractical
+    at sea; sample handling must avoid temperature excursions beyond a few degrees
+    of in-situ euphotic-zone temperature; repeated freezing and thawing in polyethylene
+    containers degrades several micronutrient measurements.
+  objective: Maximize the number of seawater constituents measurable with adequate
+    sensitivity and precision under real shipboard conditions, using the simplest
+    and fastest reliable procedure for each.
+  regime: 'Open-ocean field regime of the 1960s–1970s: shipboard laboratories with
+    basic glassware, centrifuges, and spectrophotometers, no climate-controlled bench,
+    and non-specialist personnel.'
+  invariants: Precision is always reported as 2σ (95% confidence limit); systematic
+    errors are minimized but not claimed to be zero; each method's validity is bounded
+    by its original field-testing conditions and specified apparatus.
 failed_attempts:
 - approach: Land-based laboratory analytical methods applied directly at sea
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Existing analytical methods were designed for stable land-based laboratories and broke
-    down under shipboard conditions—delicate weighing, precise titration, evaporation, and fuming operations
-    could not be reliably performed on a moving vessel, causing loss of precision or complete inoperability.
+  why_it_failed: Existing analytical methods were designed for stable land-based laboratories
+    and broke down under shipboard conditions—delicate weighing, precise titration,
+    evaporation, and fuming operations could not be reliably performed on a moving
+    vessel, causing loss of precision or complete inoperability.
   span: s:012
-- approach: Compiling all published methods into a single compendium without field testing
+- approach: Compiling all published methods into a single compendium without field
+    testing
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Methods taken directly from the literature often required great modification to achieve
-    acceptable speed, precision, or operational simplicity for marine work, and a mere catalogue without
-    curation could not guarantee adequate sensitivity and precision for marine ecological studies.
+  why_it_failed: Methods taken directly from the literature often required great modification
+    to achieve acceptable speed, precision, or operational simplicity for marine work,
+    and a mere catalogue without curation could not guarantee adequate sensitivity
+    and precision for marine ecological studies.
   span: s:008
 - approach: Relying on the original manual editions (1960 and 1965) as ongoing references
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Both the first edition (Bulletin No. 125, 1960) and the second edition (1965) went out
-    of print, leaving researchers without working instructions, and the revised 1968 handbook itself went
-    out of print by 1971, creating a persistent gap in authoritative reference material.
+  why_it_failed: Both the first edition (Bulletin No. 125, 1960) and the second edition
+    (1965) went out of print, leaving researchers without working instructions, and
+    the revised 1968 handbook itself went out of print by 1971, creating a persistent
+    gap in authoritative reference material.
   span: s:004
 operator_interface:
   requires:
-  - A heterogeneous set of candidate analytical procedures, each validated in controlled conditions but
-    untested under target operational constraints
-  - A well-defined target measurement environment whose physical constraints (motion, temperature range,
-    infrastructure limits) are characterized
-  - A uniform statistical convention for expressing measurement precision across all procedures
+  - A heterogeneous set of candidate analytical procedures, each validated in controlled
+    conditions but untested under target operational constraints
+  - A well-defined target measurement environment whose physical constraints (motion,
+    temperature range, infrastructure limits) are characterized
+  - A uniform statistical convention for expressing measurement precision across all
+    procedures
   produces:
-  - A single consolidated procedural reference where every method is field-proven, constraint-adapted,
-    and expressed under a common precision metric
-  - Guaranteed adequate sensitivity and precision for the target application domain, verified by repeated
-    operational use
+  - A single consolidated procedural reference where every method is field-proven,
+    constraint-adapted, and expressed under a common precision metric
+  - Guaranteed adequate sensitivity and precision for the target application domain,
+    verified by repeated operational use
   conflicts_with:
-  - Target domain requires ultra-high-precision or geodetic-grade accuracy beyond the handbook's 2σ tolerance
-  - Instrument substitutions are made without re-validating each method's precision characteristics against
-    the original apparatus specifications
+  - Target domain requires ultra-high-precision or geodetic-grade accuracy beyond
+    the handbook's 2σ tolerance
+  - Instrument substitutions are made without re-validating each method's precision
+    characteristics against the original apparatus specifications
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous collection of domain-specific procedures is reduced to a single unified
-    operational interface by selecting only those procedures validated under target constraints, adapting
-    each to those constraints, and expressing all outputs under a common precision metric.
+  abstract_form: 'A heterogeneous collection of domain-specific procedures is reduced
+    to a single unified operational interface by selecting only those procedures validated
+    under target constraints, adapting each to those constraints, and expressing all
+    outputs under a common precision metric.
 
     '
-  before_state: 'A fragmented landscape of candidate procedures, each individually validated in controlled
-    (non-target) conditions but lacking cross-procedure consistency, operational robustness under target
-    constraints, and a shared precision reporting convention.
+  before_state: 'A fragmented landscape of candidate procedures, each individually
+    validated in controlled (non-target) conditions but lacking cross-procedure consistency,
+    operational robustness under target constraints, and a shared precision reporting
+    convention.
 
     '
-  obstacle: 'Existing procedures are designed for idealized (static, well-resourced) conditions and cannot
-    be reliably executed under the target environment''s physical constraints; moreover, no single reference
-    consolidates field-proven variants, leaving practitioners to independently discover which modifications
-    are necessary.
+  obstacle: 'Existing procedures are designed for idealized (static, well-resourced)
+    conditions and cannot be reliably executed under the target environment''s physical
+    constraints; moreover, no single reference consolidates field-proven variants,
+    leaving practitioners to independently discover which modifications are necessary.
 
     '
-  transformation: '(1) Filter the candidate set to retain only procedures with demonstrated reliability
-    under target constraints. (2) For each retained procedure, apply constraint-driven modification (substituting
-    robust measurement modalities for fragile ones, specifying apparatus matched to constraints). (3)
-    Project all procedure outputs onto a uniform precision scale (e.g., 2σ / 95% confidence). (4) Consolidate
-    into a single procedural reference with iterative revision cycles.
+  transformation: '(1) Filter the candidate set to retain only procedures with demonstrated
+    reliability under target constraints. (2) For each retained procedure, apply constraint-driven
+    modification (substituting robust measurement modalities for fragile ones, specifying
+    apparatus matched to constraints). (3) Project all procedure outputs onto a uniform
+    precision scale (e.g., 2σ / 95% confidence). (4) Consolidate into a single procedural
+    reference with iterative revision cycles.
 
     '
-  invariant_exploited: 'The Gaussian confidence-interval identity (2σ ≈ 95% coverage) provides a dimensionless,
-    procedure-independent precision metric that is invariant to the specific measurement modality, enabling
-    uniform comparison across heterogeneous analytical methods.
+  invariant_exploited: 'The Gaussian confidence-interval identity (2σ ≈ 95% coverage)
+    provides a dimensionless, procedure-independent precision metric that is invariant
+    to the specific measurement modality, enabling uniform comparison across heterogeneous
+    analytical methods.
 
     '
-  cost_paid: 'Each procedure must undergo empirical field-testing under target constraints before inclusion;
-    instrument-specific precision calibrations must be re-validated whenever apparatus is substituted;
-    the selection process discards potentially superior methods that have not yet been field-tested, trading
-    completeness for operational reliability.
+  cost_paid: 'Each procedure must undergo empirical field-testing under target constraints
+    before inclusion; instrument-specific precision calibrations must be re-validated
+    whenever apparatus is substituted; the selection process discards potentially
+    superior methods that have not yet been field-tested, trading completeness for
+    operational reliability.
 
     '
   preconditions:
-  - Target operational constraints (motion, temperature, infrastructure) are well-characterized and stable
-    enough to guide method selection
-  - A sufficient number of candidate procedures exist for each measurement target to allow selection of
-    field-proven variants
-  - The target application's required precision is within the 2σ tolerance achievable by constraint-adapted
-    methods
+  - Target operational constraints (motion, temperature, infrastructure) are well-characterized
+    and stable enough to guide method selection
+  - A sufficient number of candidate procedures exist for each measurement target
+    to allow selection of field-proven variants
+  - The target application's required precision is within the 2σ tolerance achievable
+    by constraint-adapted methods
   failure_modes:
-  - If the target environment changes materially (e.g., new instrument generation), previously validated
-    precision characteristics become invalid and require full re-validation
-  - If a measurement target has no field-proven procedure variant, the unified interface has a gap that
-    cannot be filled by importing an untested method without first adapting and validating it
-  - Systematic errors common to the selection/adaptation process (e.g., shared bias in the validating
-    laboratory) propagate undetected into the unified reference
+  - If the target environment changes materially (e.g., new instrument generation),
+    previously validated precision characteristics become invalid and require full
+    re-validation
+  - If a measurement target has no field-proven procedure variant, the unified interface
+    has a gap that cannot be filled by importing an untested method without first
+    adapting and validating it
+  - Systematic errors common to the selection/adaptation process (e.g., shared bias
+    in the validating laboratory) propagate undetected into the unified reference
 sources:
 - id: W1491619236
   title: A practical hand-book of seawater analysis
@@ -185,6 +206,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

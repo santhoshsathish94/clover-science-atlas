@@ -12,136 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: bff32daf4bebb53d9d05e083c4b76c5d72361a3115dbbc887372735bef31b7d6
-one_sentence_insight: A multiscale convolutional network fed a Laplacian pyramid of raw pixels produces
-  dense per-pixel feature vectors that capture texture, shape, and context at every scale simultaneously.
-the_trick: Build a Laplacian pyramid of the input image so each scale isolates a different spatial frequency
-  band, then pass every scale through a shared 3-stage convolutional pipeline (filter bank → non-linearity
-  → feature pooling). Concatenate the coarser-scale feature maps—upsampled to the finest resolution—so
-  each pixel's final feature vector encodes a large contextual window while retaining fine-grained detail
-  from the top pyramid level.
-counterfactual: Without the multiscale concatenation, a single-scale network lacks wide contextual windows
-  and cannot simultaneously represent fine texture and broad scene-level context, yielding dramatically
-  worse accuracy as shown in the paper's single-scale versus multi-scale comparison.
+one_sentence_insight: A multiscale convolutional network fed a Laplacian pyramid of
+  raw pixels produces dense per-pixel feature vectors that capture texture, shape,
+  and context at every scale simultaneously.
+the_trick: Build a Laplacian pyramid of the input image so each scale isolates a different
+  spatial frequency band, then pass every scale through a shared 3-stage convolutional
+  pipeline (filter bank → non-linearity → feature pooling). Concatenate the coarser-scale
+  feature maps—upsampled to the finest resolution—so each pixel's final feature vector
+  encodes a large contextual window while retaining fine-grained detail from the top
+  pyramid level.
+counterfactual: Without the multiscale concatenation, a single-scale network lacks
+  wide contextual windows and cannot simultaneously represent fine texture and broad
+  scene-level context, yielding dramatically worse accuracy as shown in the paper's
+  single-scale versus multi-scale comparison.
 enabling_conditions:
 - Raw pixel-level labeled training data available for end-to-end supervised learning
 - Laplacian pyramid decomposition provides a clean multi-scale input representation
-- Post-processing (superpixel cover or CRF) compensates for the network's imprecise boundary localization
-- Cross-entropy loss with hard target vectors enables straightforward gradient-based training of the convolutional
-  stack
+- Post-processing (superpixel cover or CRF) compensates for the network's imprecise
+  boundary localization
+- Cross-entropy loss with hard target vectors enables straightforward gradient-based
+  training of the convolutional stack
 problem_structure:
-  objects: Digital images represented as grids of pixels; multi-scale feature maps produced by convolutional
-    filter banks at each pyramid level; segmentation trees (hierarchical superpixel decompositions) whose
-    nodes are connected image components.
-  unknown: A per-pixel categorical label assigning each pixel to one of K object or scene classes, plus
-    an optimal segmentation cover that selects the best observation level for each region.
-  constraints: Objects and regions span vastly different spatial scales within the same scene; the learned
-    representation alone does not produce clean region boundaries; pixel-level annotations are required
-    for training; overfitting occurs rapidly on large-label datasets.
-  objective: Maximize pixel accuracy and class accuracy on scene labeling benchmarks by learning a discriminative
-    dense feature representation from raw pixels and selecting an optimal segmentation cover via minimum-entropy-cost
-    component selection.
-  regime: Dense pixel prediction with a fixed, moderate number of classes (33–170); finite labeled training
-    sets where overfitting is a practical concern; images where object scales range from single pixels
-    to full-frame coverage.
-  invariants: Each pixel's feature vector is a concatenation of pooled activations from all pyramid scales,
-    preserving both local texture (finest scale) and global context (coarsest scale); the optimal cover
-    selects components by entropy cost, ensuring each region is observed at its most homogeneous level.
+  objects: Digital images represented as grids of pixels; multi-scale feature maps
+    produced by convolutional filter banks at each pyramid level; segmentation trees
+    (hierarchical superpixel decompositions) whose nodes are connected image components.
+  unknown: A per-pixel categorical label assigning each pixel to one of K object or
+    scene classes, plus an optimal segmentation cover that selects the best observation
+    level for each region.
+  constraints: Objects and regions span vastly different spatial scales within the
+    same scene; the learned representation alone does not produce clean region boundaries;
+    pixel-level annotations are required for training; overfitting occurs rapidly
+    on large-label datasets.
+  objective: Maximize pixel accuracy and class accuracy on scene labeling benchmarks
+    by learning a discriminative dense feature representation from raw pixels and
+    selecting an optimal segmentation cover via minimum-entropy-cost component selection.
+  regime: Dense pixel prediction with a fixed, moderate number of classes (33–170);
+    finite labeled training sets where overfitting is a practical concern; images
+    where object scales range from single pixels to full-frame coverage.
+  invariants: Each pixel's feature vector is a concatenation of pooled activations
+    from all pyramid scales, preserving both local texture (finest scale) and global
+    context (coarsest scale); the optimal cover selects components by entropy cost,
+    ensuring each region is observed at its most homogeneous level.
 failed_attempts:
-- approach: Engineered hand-crafted features (e.g., SIFT descriptors) designed for specific tasks
+- approach: Engineered hand-crafted features (e.g., SIFT descriptors) designed for
+    specific tasks
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Hand-designed features could not generalize across diverse scene categories and yielded
-    inferior results compared to high-capacity learned features extracted directly from raw pixels by
-    the convolutional network.
+  why_it_failed: Hand-designed features could not generalize across diverse scene
+    categories and yielded inferior results compared to high-capacity learned features
+    extracted directly from raw pixels by the convolutional network.
   span: s:013
 - approach: Single-scale convolutional networks without multi-scale feature concatenation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A single-resolution network lacked wide contextual windows, making it impossible to capture
-    both fine-grained texture and broad scene-level context simultaneously, which the paper demonstrates
-    through a dramatic accuracy drop in single-scale versus multi-scale results.
+  why_it_failed: A single-resolution network lacked wide contextual windows, making
+    it impossible to capture both fine-grained texture and broad scene-level context
+    simultaneously, which the paper demonstrates through a dramatic accuracy drop
+    in single-scale versus multi-scale results.
   span: s:013
 - approach: Fixed-level superpixel segmentation at a single arbitrary granularity
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: An object or object part is easily classified once segmented at the right level, but
-    arbitrary fixed-level segmentations typically decompose the image into segments that are too small
-    or, more rarely, too large, imposing a granularity that is suboptimal for different object sizes within
-    the same scene.
+  why_it_failed: An object or object part is easily classified once segmented at the
+    right level, but arbitrary fixed-level segmentations typically decompose the image
+    into segments that are too small or, more rarely, too large, imposing a granularity
+    that is suboptimal for different object sizes within the same scene.
   span: s:007
 operator_interface:
   requires:
-  - A signal decomposable into a multi-scale pyramid (e.g., Laplacian or Gaussian) with at least 2 resolution
-    levels
-  - A hierarchical segmentation family (nested or multi-level partition) over the same domain as the signal
-  - Per-element labeled training data sufficient to train a multi-stage convolutional feature extractor
-    without severe overfitting
+  - A signal decomposable into a multi-scale pyramid (e.g., Laplacian or Gaussian)
+    with at least 2 resolution levels
+  - A hierarchical segmentation family (nested or multi-level partition) over the
+    same domain as the signal
+  - Per-element labeled training data sufficient to train a multi-stage convolutional
+    feature extractor without severe overfitting
   produces:
-  - A dense per-element feature vector encoding context at multiple spatial scales, suitable for downstream
-    element-wise classification
-  - A segmentation cover in which each region is assigned the label from the scale at which its internal
-    class distribution is most coherent (lowest entropy)
+  - A dense per-element feature vector encoding context at multiple spatial scales,
+    suitable for downstream element-wise classification
+  - A segmentation cover in which each region is assigned the label from the scale
+    at which its internal class distribution is most coherent (lowest entropy)
   conflicts_with:
-  - Joint end-to-end training of the feature extractor and the post-processing cover selector, which overfits
-    and degrades test accuracy
-  - Regimes where the number of target classes is very large relative to available labeled data, causing
-    overfitting before the multi-scale representation can be fully leveraged
+  - Joint end-to-end training of the feature extractor and the post-processing cover
+    selector, which overfits and degrades test accuracy
+  - Regimes where the number of target classes is very large relative to available
+    labeled data, causing overfitting before the multi-scale representation can be
+    fully leveraged
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose an input signal into a multi-resolution pyramid, extract scale-specific feature
-    maps at each level via a shared-architecture nonlinear encoder, concatenate upsampled maps into a
-    single dense representation per element, then select for each element the partition component from
-    a family of hierarchical segmentations that minimizes an internal-coherence cost (entropy), yielding
-    a cover where each region is labeled at its optimal observation scale.
+  abstract_form: 'Decompose an input signal into a multi-resolution pyramid, extract
+    scale-specific feature maps at each level via a shared-architecture nonlinear
+    encoder, concatenate upsampled maps into a single dense representation per element,
+    then select for each element the partition component from a family of hierarchical
+    segmentations that minimizes an internal-coherence cost (entropy), yielding a
+    cover where each region is labeled at its optimal observation scale.
 
     '
-  before_state: 'A raw signal (image) with structures spanning a wide range of scales, and a single-scale
-    representation that cannot simultaneously capture fine-grained local detail and broad contextual information.
+  before_state: 'A raw signal (image) with structures spanning a wide range of scales,
+    and a single-scale representation that cannot simultaneously capture fine-grained
+    local detail and broad contextual information.
 
     '
-  obstacle: 'A fixed observation level imposes an arbitrary granularity: structures smaller than the window
-    are missed, structures larger than the window lose context. No single resolution captures both local
-    texture and global scene layout, and the correct scale varies spatially within the same input.
+  obstacle: 'A fixed observation level imposes an arbitrary granularity: structures
+    smaller than the window are missed, structures larger than the window lose context.
+    No single resolution captures both local texture and global scene layout, and
+    the correct scale varies spatially within the same input.
 
     '
-  transformation: '(1) Build a Laplacian pyramid of the input, producing L resolution levels. (2) Pass
-    each level through a K-stage convolutional encoder (filter bank → nonlinearity → pooling) to obtain
-    scale-specific feature maps. (3) Upsample coarser maps to the finest resolution and concatenate, so
-    each element''s feature vector spans a context window whose effective radius grows with the number
-    of levels. (4) Compute a family of hierarchical segmentations of the input domain. (5) For each element,
-    traverse its root-to-leaf path in the segmentation tree and select the component with minimal entropy
-    cost (class-distribution coherence), producing an optimal cover that assigns each region the label
-    from its best scale.
+  transformation: '(1) Build a Laplacian pyramid of the input, producing L resolution
+    levels. (2) Pass each level through a K-stage convolutional encoder (filter bank
+    → nonlinearity → pooling) to obtain scale-specific feature maps. (3) Upsample
+    coarser maps to the finest resolution and concatenate, so each element''s feature
+    vector spans a context window whose effective radius grows with the number of
+    levels. (4) Compute a family of hierarchical segmentations of the input domain.
+    (5) For each element, traverse its root-to-leaf path in the segmentation tree
+    and select the component with minimal entropy cost (class-distribution coherence),
+    producing an optimal cover that assigns each region the label from its best scale.
 
     '
-  invariant_exploited: 'Scale-space coherence: the class distribution within a correctly-sized region
-    is more concentrated (lower entropy) than within a region that merges multiple classes or fragments
-    a single class. This entropy minimum along the segmentation tree identifies the observation level
-    at which each region is best explained, without requiring a globally fixed scale.
+  invariant_exploited: 'Scale-space coherence: the class distribution within a correctly-sized
+    region is more concentrated (lower entropy) than within a region that merges multiple
+    classes or fragments a single class. This entropy minimum along the segmentation
+    tree identifies the observation level at which each region is best explained,
+    without requiring a globally fixed scale.
 
     '
-  cost_paid: 'L-fold increase in encoder computation (one forward pass per pyramid level); upsampling
-    and concatenation inflate feature-vector dimensionality by a factor proportional to the number of
-    levels; the entropy-based cover selection requires computing and comparing class distributions across
-    all segmentation levels, adding post-processing overhead; the approach cannot be jointly end-to-end
-    optimized with the cover selector without overfitting.
+  cost_paid: 'L-fold increase in encoder computation (one forward pass per pyramid
+    level); upsampling and concatenation inflate feature-vector dimensionality by
+    a factor proportional to the number of levels; the entropy-based cover selection
+    requires computing and comparing class distributions across all segmentation levels,
+    adding post-processing overhead; the approach cannot be jointly end-to-end optimized
+    with the cover selector without overfitting.
 
     '
   preconditions:
-  - The input signal admits a meaningful multi-resolution decomposition (e.g., spatial image pyramid)
-  - A family of nested or multi-level segmentations of the input domain is available or computable
-  - Sufficient per-element labeled training data exists to train the multi-stage encoder without severe
-    overfitting
+  - The input signal admits a meaningful multi-resolution decomposition (e.g., spatial
+    image pyramid)
+  - A family of nested or multi-level segmentations of the input domain is available
+    or computable
+  - Sufficient per-element labeled training data exists to train the multi-stage encoder
+    without severe overfitting
   - The number of target classes is moderate relative to available training data
   failure_modes:
-  - When the class count is large relative to labeled data, the encoder overfits before the multi-scale
-    representation is fully exploited, degrading test accuracy
-  - Joint end-to-end training of the encoder and the entropy-based cover selector overfits, yielding lower
-    test accuracy than the decoupled pipeline
-  - If the segmentation family does not contain a level at which each region is internally coherent, the
-    entropy-minimal selection picks a suboptimal scale, producing mislabeled regions
-  - The method requires pixel-level (or element-level) labeled data; weakly or sparsely labeled inputs
-    are insufficient for training the encoder
+  - When the class count is large relative to labeled data, the encoder overfits before
+    the multi-scale representation is fully exploited, degrading test accuracy
+  - Joint end-to-end training of the encoder and the entropy-based cover selector
+    overfits, yielding lower test accuracy than the decoupled pipeline
+  - If the segmentation family does not contain a level at which each region is internally
+    coherent, the entropy-minimal selection picks a suboptimal scale, producing mislabeled
+    regions
+  - The method requires pixel-level (or element-level) labeled data; weakly or sparsely
+    labeled inputs are insufficient for training the encoder
 sources:
 - id: W2022508996
   title: Learning Hierarchical Features for Scene Labeling
@@ -185,6 +205,7 @@ provenance:
     exec_on: eng-11
     box: BoxC
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

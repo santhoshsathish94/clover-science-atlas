@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-2844949
 kind: solved_problem
-title: 'The impact of advance care planning on end of life care in elderly patients: randomised controlled
-  trial'
+title: 'The impact of advance care planning on end of life care in elderly patients:
+  randomised controlled trial'
 year: 2010
 streams:
 - medicine
@@ -13,146 +13,166 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: e39ebdda47191f7cd3f11c1114d4302a6caaea940d185fffb9c4f340544f0e70
-one_sentence_insight: Trained non-medical facilitators guiding elderly patients through structured advance
-  care planning tripled the rate at which end-of-life wishes were known and respected (86% vs 30%) and
-  significantly reduced bereaved family distress.
-the_trick: Deploy trained non-medical staff (nurses, allied health workers) as dedicated facilitators
-  who conduct patient-centred, values-based discussions over multiple sessions with family involvement,
-  bypassing the bottleneck of limited physician time. Pair these facilitated conversations with systematic
-  documentation, legal surrogate appointment, and concurrent doctor education so that wishes are both
-  articulated and clinically actionable.
-counterfactual: Without facilitated advance care planning, only 30% of deceased patients' end-of-life
-  wishes were known and followed, and bereaved families suffered significantly higher rates of post-traumatic
-  stress, depression, and anxiety. Simply completing advance directive forms without facilitated discussion
-  failed to improve actual care quality or outcomes.
+one_sentence_insight: Trained non-medical facilitators guiding elderly patients through
+  structured advance care planning tripled the rate at which end-of-life wishes were
+  known and respected (86% vs 30%) and significantly reduced bereaved family distress.
+the_trick: Deploy trained non-medical staff (nurses, allied health workers) as dedicated
+  facilitators who conduct patient-centred, values-based discussions over multiple
+  sessions with family involvement, bypassing the bottleneck of limited physician
+  time. Pair these facilitated conversations with systematic documentation, legal
+  surrogate appointment, and concurrent doctor education so that wishes are both articulated
+  and clinically actionable.
+counterfactual: Without facilitated advance care planning, only 30% of deceased patients'
+  end-of-life wishes were known and followed, and bereaved families suffered significantly
+  higher rates of post-traumatic stress, depression, and anxiety. Simply completing
+  advance directive forms without facilitated discussion failed to improve actual
+  care quality or outcomes.
 enabling_conditions:
-- Availability of trained non-medical facilitators (nurses or allied health workers) with time, competence,
-  and confidence to conduct advance care planning discussions
-- Organisational commitment and policy support through a structured model (Respecting Patient Choices)
-  with correct documentation pathways
-- Treating physician collaboration to ensure patients understand their illness, prognosis, and realistic
-  treatment options
-- Family involvement, which strongly correlated with complete documentation (P<0.001) and reinforced surrogate
-  appointment
-- Relevant legislation enabling legal surrogate appointment to give documented wishes binding clinical
-  authority
+- Availability of trained non-medical facilitators (nurses or allied health workers)
+  with time, competence, and confidence to conduct advance care planning discussions
+- Organisational commitment and policy support through a structured model (Respecting
+  Patient Choices) with correct documentation pathways
+- Treating physician collaboration to ensure patients understand their illness, prognosis,
+  and realistic treatment options
+- Family involvement, which strongly correlated with complete documentation (P<0.001)
+  and reinforced surrogate appointment
+- Relevant legislation enabling legal surrogate appointment to give documented wishes
+  binding clinical authority
 problem_structure:
-  objects: Elderly inpatients (aged 80+) with limited hospital stay, their end-of-life treatment wishes,
-    appointed surrogates, formal advance care documentation, and bereaved family members as outcome subjects.
-  unknown: The causal effect of facilitated advance care planning on the proportion of deceased patients
-    whose end-of-life wishes are known and respected, and on secondary outcomes of family stress, anxiety,
-    and depression.
-  constraints: Patients must be competent, English-speaking, aged 80+, and expected to remain in hospital
-    long enough for multi-session planning; death must occur within six months for primary outcome assessment;
-    single-centre setting limits generalisability.
-  objective: Maximise the proportion of deceased patients whose end-of-life wishes are known and clinically
-    followed, while minimising bereaved family psychological morbidity (stress, anxiety, depression).
-  regime: 'Small-sample early-termination regime: trial stopped after seven months due to excess deaths,
-    yielding only 56 deaths (29 intervention, 27 control) from 309 enrolled patients, limiting statistical
-    power for secondary outcomes.'
-  invariants: The relationship between family involvement and documentation completeness; the structural
-    requirement that patients lose decision-making capacity before death, making pre-emptive planning
-    the only window for wish articulation.
+  objects: Elderly inpatients (aged 80+) with limited hospital stay, their end-of-life
+    treatment wishes, appointed surrogates, formal advance care documentation, and
+    bereaved family members as outcome subjects.
+  unknown: The causal effect of facilitated advance care planning on the proportion
+    of deceased patients whose end-of-life wishes are known and respected, and on
+    secondary outcomes of family stress, anxiety, and depression.
+  constraints: Patients must be competent, English-speaking, aged 80+, and expected
+    to remain in hospital long enough for multi-session planning; death must occur
+    within six months for primary outcome assessment; single-centre setting limits
+    generalisability.
+  objective: Maximise the proportion of deceased patients whose end-of-life wishes
+    are known and clinically followed, while minimising bereaved family psychological
+    morbidity (stress, anxiety, depression).
+  regime: 'Small-sample early-termination regime: trial stopped after seven months
+    due to excess deaths, yielding only 56 deaths (29 intervention, 27 control) from
+    309 enrolled patients, limiting statistical power for secondary outcomes.'
+  invariants: The relationship between family involvement and documentation completeness;
+    the structural requirement that patients lose decision-making capacity before
+    death, making pre-emptive planning the only window for wish articulation.
 failed_attempts:
-- approach: Focus on improving completion rates of formal advance directive documents without facilitated
-    discussion
+- approach: Focus on improving completion rates of formal advance directive documents
+    without facilitated discussion
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior focus had been on improving completion rates of formal advance directives, but
-    this did not necessarily improve actual medical care or end-of-life outcomes because documentation
-    alone did not ensure patients understood their situation or that clinicians acted on the recorded
-    wishes.
+  why_it_failed: Prior focus had been on improving completion rates of formal advance
+    directives, but this did not necessarily improve actual medical care or end-of-life
+    outcomes because documentation alone did not ensure patients understood their
+    situation or that clinicians acted on the recorded wishes.
   span: s:007
 - approach: Relying solely on physicians to conduct advance care planning discussions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Relying solely on physicians was limited by doctor time constraints, lack of trained
-    staff with competence and confidence to discuss advance care planning, and insufficient organisational
-    commitment and policy support to make the process systematically available to patients.
+  why_it_failed: Relying solely on physicians was limited by doctor time constraints,
+    lack of trained staff with competence and confidence to discuss advance care planning,
+    and insufficient organisational commitment and policy support to make the process
+    systematically available to patients.
   span: s:040
-- approach: Simple documentation without facilitated discussion of goals, values, and realistic outcomes
+- approach: Simple documentation without facilitated discussion of goals, values,
+    and realistic outcomes
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Patients often poorly understood medical care including cardiopulmonary resuscitation
-    and overestimated their probabilities of survival, making simple documentation insufficient without
-    facilitated discussion to align patient expectations with clinical reality.
+  why_it_failed: Patients often poorly understood medical care including cardiopulmonary
+    resuscitation and overestimated their probabilities of survival, making simple
+    documentation insufficient without facilitated discussion to align patient expectations
+    with clinical reality.
   span: s:041
 operator_interface:
   requires:
-  - A population with a high probability of losing decision-making capacity before the critical decision
-    point
-  - Availability of trained non-specialist facilitators with sufficient time to conduct structured multi-session
-    dialogues
-  - A legal or organisational framework enabling formal documentation and recognition of designated surrogates
-  - Sufficient engagement window (minimum contact time) between facilitator and target population
+  - A population with a high probability of losing decision-making capacity before
+    the critical decision point
+  - Availability of trained non-specialist facilitators with sufficient time to conduct
+    structured multi-session dialogues
+  - A legal or organisational framework enabling formal documentation and recognition
+    of designated surrogates
+  - Sufficient engagement window (minimum contact time) between facilitator and target
+    population
   produces:
-  - A verified, documented record of decision-maker preferences accessible to future decision-makers at
-    the critical juncture
-  - Measurable reduction in post-decision stress, anxiety, and depression among affected stakeholders
+  - A verified, documented record of decision-maker preferences accessible to future
+    decision-makers at the critical juncture
+  - Measurable reduction in post-decision stress, anxiety, and depression among affected
+    stakeholders
   - Quantified increase in concordance between expressed wishes and actual care delivered
   conflicts_with:
-  - Populations lacking family or social support networks, where facilitation success rates drop significantly
-  - Settings where trained facilitators are unavailable or where organisational policy does not support
-    the intervention model
-  - Populations with very short engagement windows that preclude multi-session structured dialogue
+  - Populations lacking family or social support networks, where facilitation success
+    rates drop significantly
+  - Settings where trained facilitators are unavailable or where organisational policy
+    does not support the intervention model
+  - Populations with very short engagement windows that preclude multi-session structured
+    dialogue
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a single high-stakes decision under uncertainty into a structured multi-session
-    dialogue mediated by a dedicated non-specialist facilitator, producing a persistent, accessible preference
-    record that decouples the timing of preference elicitation from the timing of decision execution.
+  abstract_form: 'Decompose a single high-stakes decision under uncertainty into a
+    structured multi-session dialogue mediated by a dedicated non-specialist facilitator,
+    producing a persistent, accessible preference record that decouples the timing
+    of preference elicitation from the timing of decision execution.
 
     '
-  before_state: 'A population faces a critical decision point at which a significant fraction of members
-    have already lost decision-making capacity; their preferences are undocumented, inaccessible, and
-    unknown to the agents who must act on their behalf, leading to high rates of discordant outcomes and
-    downstream harm to stakeholders.
+  before_state: 'A population faces a critical decision point at which a significant
+    fraction of members have already lost decision-making capacity; their preferences
+    are undocumented, inaccessible, and unknown to the agents who must act on their
+    behalf, leading to high rates of discordant outcomes and downstream harm to stakeholders.
 
     '
-  obstacle: 'The agents responsible for executing decisions (specialist practitioners) lack the time,
-    training, and confidence to conduct the deep, values-based dialogues needed to elicit genuine preferences;
-    meanwhile, the target population lacks the framework and support to articulate and formally record
-    their own wishes, creating a persistent information gap between preference-holders and decision-executors.
+  obstacle: 'The agents responsible for executing decisions (specialist practitioners)
+    lack the time, training, and confidence to conduct the deep, values-based dialogues
+    needed to elicit genuine preferences; meanwhile, the target population lacks the
+    framework and support to articulate and formally record their own wishes, creating
+    a persistent information gap between preference-holders and decision-executors.
 
     '
-  transformation: 'Introduce a dedicated facilitation layer staffed by trained non-specialist agents who
-    conduct structured, multi-session, patient-centred dialogues (covering goals, values, surrogate designation,
-    and documentation) in collaboration with specialist practitioners; systematically file resulting preference
-    records so they are retrievable at the critical decision point; and leverage legal frameworks to enable
-    formal surrogate appointment.
+  transformation: 'Introduce a dedicated facilitation layer staffed by trained non-specialist
+    agents who conduct structured, multi-session, patient-centred dialogues (covering
+    goals, values, surrogate designation, and documentation) in collaboration with
+    specialist practitioners; systematically file resulting preference records so
+    they are retrievable at the critical decision point; and leverage legal frameworks
+    to enable formal surrogate appointment.
 
     '
-  invariant_exploited: 'Temporal decoupling of preference elicitation from decision execution: by moving
-    the information-gathering step earlier in time and persisting it as an accessible record, the operator
-    converts a problem of real-time communication under capacity loss into a problem of asynchronous information
-    retrieval, which is structurally solvable.
+  invariant_exploited: 'Temporal decoupling of preference elicitation from decision
+    execution: by moving the information-gathering step earlier in time and persisting
+    it as an accessible record, the operator converts a problem of real-time communication
+    under capacity loss into a problem of asynchronous information retrieval, which
+    is structurally solvable.
 
     '
-  cost_paid: 'Requires dedicated trained personnel (non-specialist facilitators) with sufficient time
-    per engagement (median ~60 minutes over 1–3 sessions); requires organisational infrastructure for
-    systematic documentation and retrieval; requires a legal or policy framework enabling surrogate recognition;
-    excludes populations that cannot engage for the minimum required duration.
+  cost_paid: 'Requires dedicated trained personnel (non-specialist facilitators) with
+    sufficient time per engagement (median ~60 minutes over 1–3 sessions); requires
+    organisational infrastructure for systematic documentation and retrieval; requires
+    a legal or policy framework enabling surrogate recognition; excludes populations
+    that cannot engage for the minimum required duration.
 
     '
   preconditions:
-  - Target population must be reachable and competent to participate in structured dialogue before the
-    critical decision point
+  - Target population must be reachable and competent to participate in structured
+    dialogue before the critical decision point
   - Trained facilitators must be available with sufficient time allocation per patient
-  - An organisational or legal mechanism must exist to formally record and recognise preference documentation
-    and surrogate appointments
-  - Engagement window must be long enough to accommodate at least one structured multi-session dialogue
+  - An organisational or legal mechanism must exist to formally record and recognise
+    preference documentation and surrogate appointments
+  - Engagement window must be long enough to accommodate at least one structured multi-session
+    dialogue
   failure_modes:
-  - Patients without family or social support networks show significantly lower documentation success,
-    reducing downstream concordance
-  - If facilitator availability or training quality is insufficient, the structured dialogue component
-    degrades to ad-hoc conversation and loses its systematic advantage
-  - The operator improves concordance between wishes and care but does not guarantee that expressed wishes
-    are clinically appropriate or that outcomes improve in absolute terms
-  - Single-site or homogeneous-population validation may not generalise to settings with different cultural,
-    legal, or organisational contexts
+  - Patients without family or social support networks show significantly lower documentation
+    success, reducing downstream concordance
+  - If facilitator availability or training quality is insufficient, the structured
+    dialogue component degrades to ad-hoc conversation and loses its systematic advantage
+  - The operator improves concordance between wishes and care but does not guarantee
+    that expressed wishes are clinically appropriate or that outcomes improve in absolute
+    terms
+  - Single-site or homogeneous-population validation may not generalise to settings
+    with different cultural, legal, or organisational contexts
 sources:
 - id: PMC-2844949
-  title: 'The impact of advance care planning on end of life care in elderly patients: randomised controlled
-    trial'
+  title: 'The impact of advance care planning on end of life care in elderly patients:
+    randomised controlled trial'
   url: https://doi.org/10.1136/bmj.c1345
 solves:
 - P-the-impact-of-advance-care-planning-on-end-of-life-care-
@@ -194,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

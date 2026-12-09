@@ -12,144 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b5d08a3968837a0df99ee07d73ff50907d244bb5c8513d624ca68986b716131b
-one_sentence_insight: Graphene's optical visibility is governed by thin-film interference in a tri-layer
-  stack, and choosing the right filter wavelength for a given SiO₂ thickness maximizes contrast.
-the_trick: Model the graphene/SiO₂/Si stack as a tri-layer Fresnel reflector, computing reflected intensity
-  as a function of wavelength and SiO₂ thickness via phase shifts Φ₁ = 2πn₁d₁/λ and Φ₂ = 2πn₂d₂/λ. This
-  yields a contrast map over wavelength and thickness, so experimenters can select a narrow-bandpass filter
-  that maximizes contrast for any given SiO₂ thickness rather than relying on a single fixed 300 nm benchmark.
-counterfactual: Without the wavelength-thickness mapping, experimenters remain locked to a single SiO₂
-  thickness where even a 5% deviation (300 nm → 315 nm) significantly lowers contrast, making graphene
-  detection fragile and lab-dependent. There is no way to systematically optimize substrate choice or
-  extend detection to non-standard substrates.
+one_sentence_insight: Graphene's optical visibility is governed by thin-film interference
+  in a tri-layer stack, and choosing the right filter wavelength for a given SiO₂
+  thickness maximizes contrast.
+the_trick: Model the graphene/SiO₂/Si stack as a tri-layer Fresnel reflector, computing
+  reflected intensity as a function of wavelength and SiO₂ thickness via phase shifts
+  Φ₁ = 2πn₁d₁/λ and Φ₂ = 2πn₂d₂/λ. This yields a contrast map over wavelength and
+  thickness, so experimenters can select a narrow-bandpass filter that maximizes contrast
+  for any given SiO₂ thickness rather than relying on a single fixed 300 nm benchmark.
+counterfactual: Without the wavelength-thickness mapping, experimenters remain locked
+  to a single SiO₂ thickness where even a 5% deviation (300 nm → 315 nm) significantly
+  lowers contrast, making graphene detection fragile and lab-dependent. There is no
+  way to systematically optimize substrate choice or extend detection to non-standard
+  substrates.
 enabling_conditions:
-- Graphene's complex refractive index (both real part n₁ and extinction coefficient k₁) must be known
-  and wavelength-resolved; setting k₁ = 0 destroys even qualitative agreement with experiment.
-- SiO₂ and Si complex refractive indices must be accurately characterized across the visible spectrum
-  to compute interference correctly.
-- Narrow-bandpass filters (not white light) are available to isolate specific wavelengths for contrast
-  optimization.
-- The tri-layer geometry (air / graphene / SiO₂ / Si) is flat and uniform at optical wavelengths, so normal-incidence
-  Fresnel theory applies.
+- Graphene's complex refractive index (both real part n₁ and extinction coefficient
+  k₁) must be known and wavelength-resolved; setting k₁ = 0 destroys even qualitative
+  agreement with experiment.
+- SiO₂ and Si complex refractive indices must be accurately characterized across the
+  visible spectrum to compute interference correctly.
+- Narrow-bandpass filters (not white light) are available to isolate specific wavelengths
+  for contrast optimization.
+- The tri-layer geometry (air / graphene / SiO₂ / Si) is flat and uniform at optical
+  wavelengths, so normal-incidence Fresnel theory applies.
 problem_structure:
-  objects: 'A tri-layer optical stack: graphene thin film (d₁ ≈ 0.34 nm, complex refractive index n₁(λ)),
-    SiO₂ dielectric layer (thickness d₂, real refractive index n₂(λ)), and semi-infinite Si substrate
-    (complex refractive index n₃(λ)), illuminated by monochromatic light of wavelength λ at normal incidence.'
-  unknown: The optical contrast C(λ, d₂) — the relative reflected-intensity difference with and without
-    graphene — as a function of illumination wavelength and SiO₂ thickness, and the optimal filter wavelength
-    for any given d₂.
-  constraints: Normal-incidence approximation; graphene modeled as a uniform thin film of fixed thickness
-    d₁ = 0.34 nm; SiO₂ and Si optical constants are wavelength-dependent but fixed; the system is lossy
-    (graphene's extinction coefficient k₁ ≠ 0 is essential for correct interference).
-  objective: Maximize optical contrast C between graphene-covered and bare substrate regions to enable
-    reliable visual identification of monolayer graphene flakes under an optical microscope.
-  regime: Sub-nanometer film on a sub-micron dielectric on a bulk substrate — thin-film interference regime
-    where the graphene layer is far thinner than the optical wavelength but its complex index produces
-    measurable phase and amplitude changes.
-  invariants: The phase-shift formulas Φ₁ = 2πn₁d₁/λ and Φ₂ = 2πn₂d₂/λ are exact consequences of Maxwell's
-    equations for a stratified medium; the Fresnel boundary conditions and the linear scaling of phase
-    with thickness and inverse wavelength are invariant across all substrate choices.
+  objects: 'A tri-layer optical stack: graphene thin film (d₁ ≈ 0.34 nm, complex refractive
+    index n₁(λ)), SiO₂ dielectric layer (thickness d₂, real refractive index n₂(λ)),
+    and semi-infinite Si substrate (complex refractive index n₃(λ)), illuminated by
+    monochromatic light of wavelength λ at normal incidence.'
+  unknown: The optical contrast C(λ, d₂) — the relative reflected-intensity difference
+    with and without graphene — as a function of illumination wavelength and SiO₂
+    thickness, and the optimal filter wavelength for any given d₂.
+  constraints: Normal-incidence approximation; graphene modeled as a uniform thin
+    film of fixed thickness d₁ = 0.34 nm; SiO₂ and Si optical constants are wavelength-dependent
+    but fixed; the system is lossy (graphene's extinction coefficient k₁ ≠ 0 is essential
+    for correct interference).
+  objective: Maximize optical contrast C between graphene-covered and bare substrate
+    regions to enable reliable visual identification of monolayer graphene flakes
+    under an optical microscope.
+  regime: Sub-nanometer film on a sub-micron dielectric on a bulk substrate — thin-film
+    interference regime where the graphene layer is far thinner than the optical wavelength
+    but its complex index produces measurable phase and amplitude changes.
+  invariants: The phase-shift formulas Φ₁ = 2πn₁d₁/λ and Φ₂ = 2πn₂d₂/λ are exact consequences
+    of Maxwell's equations for a stratified medium; the Fresnel boundary conditions
+    and the linear scaling of phase with thickness and inverse wavelength are invariant
+    across all substrate choices.
 failed_attempts:
 - approach: Empirical white-light optical microscopy on a fixed 300 nm SiO₂ substrate
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The standard approach relied purely on empirical observation with no quantitative model
-    linking SiO₂ thickness, wavelength, and contrast, so a mere 5% thickness change (300 nm → 315 nm)
-    could significantly lower contrast with no way to predict or correct for it.
+  why_it_failed: The standard approach relied purely on empirical observation with
+    no quantitative model linking SiO₂ thickness, wavelength, and contrast, so a mere
+    5% thickness change (300 nm → 315 nm) could significantly lower contrast with
+    no way to predict or correct for it.
   span: s:004
 - approach: Raman microscopy for monolayer identification
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Raman microscopy could distinguish monolayers from thicker flakes but had not been automated
-    for high-throughput crystallite search across the millions of flakes produced by mechanical cleavage.
+  why_it_failed: Raman microscopy could distinguish monolayers from thicker flakes
+    but had not been automated for high-throughput crystallite search across the millions
+    of flakes produced by mechanical cleavage.
   span: s:003
 - approach: Atomic-force, scanning-tunneling, and electron microscopy
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These high-resolution techniques were too slow for high-throughput screening and lacked
-    clear monolayer-vs-thick-flake signatures at the scale needed to search through millions of graphitic
-    flakes.
+  why_it_failed: These high-resolution techniques were too slow for high-throughput
+    screening and lacked clear monolayer-vs-thick-flake signatures at the scale needed
+    to search through millions of graphitic flakes.
   span: s:003
 - approach: Attributing lab-to-lab visibility differences to camera quality
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The community attributed dramatic variability in graphene visibility between laboratories
-    to different camera quality rather than recognizing the underlying interference physics, leaving no
-    first-principles model of contrast formation.
+  why_it_failed: The community attributed dramatic variability in graphene visibility
+    between laboratories to different camera quality rather than recognizing the underlying
+    interference physics, leaving no first-principles model of contrast formation.
   span: s:004
 operator_interface:
   requires:
-  - A tri-layer planar stack (target film / dielectric spacer / semi-infinite substrate) with known wavelength-dependent
-    complex refractive indices for all layers
-  - Normal-incidence (or near-normal) illumination geometry with controllable narrow-bandpass spectral
-    filtering
-  - Target film thickness much smaller than the dielectric spacer thickness (d₁ ≪ d₂) so that the film
-    acts as a thin perturbation on the interference condition
+  - A tri-layer planar stack (target film / dielectric spacer / semi-infinite substrate)
+    with known wavelength-dependent complex refractive indices for all layers
+  - Normal-incidence (or near-normal) illumination geometry with controllable narrow-bandpass
+    spectral filtering
+  - Target film thickness much smaller than the dielectric spacer thickness (d₁ ≪
+    d₂) so that the film acts as a thin perturbation on the interference condition
   produces:
-  - A contrast-vs-wavelength-vs-spacer-thickness map enabling optimal filter selection for maximum visibility
-    of the target film on any given spacer thickness
-  - Quantitative layer-counting capability via discrete contrast plateaus for successive monolayers
+  - A contrast-vs-wavelength-vs-spacer-thickness map enabling optimal filter selection
+    for maximum visibility of the target film on any given spacer thickness
+  - Quantitative layer-counting capability via discrete contrast plateaus for successive
+    monolayers
   conflicts_with:
-  - Dielectric spacer thickness in forbidden interference zones (e.g., near quarter-wave cancellation
-    conditions) where no wavelength yields sufficient contrast
-  - Substrate or film geometries that violate the flat tri-layer assumption (rough surfaces, non-uniform
-    film thickness, oblique incidence beyond model calibration)
+  - Dielectric spacer thickness in forbidden interference zones (e.g., near quarter-wave
+    cancellation conditions) where no wavelength yields sufficient contrast
+  - Substrate or film geometries that violate the flat tri-layer assumption (rough
+    surfaces, non-uniform film thickness, oblique incidence beyond model calibration)
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'Model a thin-film tri-layer stack via Fresnel reflection theory to compute the differential
-    reflected intensity (contrast) between the presence and absence of an ultrathin target layer, then
-    select the illumination wavelength that maximizes this contrast for a given spacer thickness, converting
-    a sub-resolution detection problem into a tunable interference-optimization procedure.
+  abstract_form: 'Model a thin-film tri-layer stack via Fresnel reflection theory
+    to compute the differential reflected intensity (contrast) between the presence
+    and absence of an ultrathin target layer, then select the illumination wavelength
+    that maximizes this contrast for a given spacer thickness, converting a sub-resolution
+    detection problem into a tunable interference-optimization procedure.
 
     '
-  before_state: 'An ultrathin target layer (thickness ≪ optical wavelengths) deposited on a dielectric
-    spacer of unknown or variable thickness atop a reflective substrate, where the target''s direct optical
-    signature under broadband illumination is below the perceptual or detection threshold and detection
-    reliability varies unpredictably with spacer thickness.
+  before_state: 'An ultrathin target layer (thickness ≪ optical wavelengths) deposited
+    on a dielectric spacer of unknown or variable thickness atop a reflective substrate,
+    where the target''s direct optical signature under broadband illumination is below
+    the perceptual or detection threshold and detection reliability varies unpredictably
+    with spacer thickness.
 
     '
-  obstacle: 'The target layer is far below the diffraction limit and its intrinsic optical signature is
-    a few percent of incident intensity; the interference contrast between target-present and target-absent
-    states oscillates strongly with spacer thickness and wavelength, so a fixed illumination condition
-    works only at one specific spacer thickness, and a small deviation (e.g., 5%) can drop contrast below
-    detectability with no predictive model to correct for it.
+  obstacle: 'The target layer is far below the diffraction limit and its intrinsic
+    optical signature is a few percent of incident intensity; the interference contrast
+    between target-present and target-absent states oscillates strongly with spacer
+    thickness and wavelength, so a fixed illumination condition works only at one
+    specific spacer thickness, and a small deviation (e.g., 5%) can drop contrast
+    below detectability with no predictive model to correct for it.
 
     '
-  transformation: 'Compute the full complex Fresnel reflection coefficients for the tri-layer system (air
-    / target / dielectric / substrate) as a function of wavelength and spacer thickness, define contrast
-    C as the relative intensity difference with and without the target layer, generate a two-dimensional
-    contrast map over (λ, d_spacer), and select the wavelength that maximizes C for the actual spacer
-    thickness in use.
+  transformation: 'Compute the full complex Fresnel reflection coefficients for the
+    tri-layer system (air / target / dielectric / substrate) as a function of wavelength
+    and spacer thickness, define contrast C as the relative intensity difference with
+    and without the target layer, generate a two-dimensional contrast map over (λ,
+    d_spacer), and select the wavelength that maximizes C for the actual spacer thickness
+    in use.
 
     '
-  invariant_exploited: 'The phase accumulated through the dielectric spacer, Φ₂ = 2πn₂d₂/λ, scales linearly
-    with thickness and inversely with wavelength, creating a deterministic interference condition; the
-    target layer''s complex refractive index (real and imaginary parts) shifts the interference condition
-    by a calculable amount, so the contrast is a deterministic function of (λ, d₂) rather than a random
+  invariant_exploited: 'The phase accumulated through the dielectric spacer, Φ₂ =
+    2πn₂d₂/λ, scales linearly with thickness and inversely with wavelength, creating
+    a deterministic interference condition; the target layer''s complex refractive
+    index (real and imaginary parts) shifts the interference condition by a calculable
+    amount, so the contrast is a deterministic function of (λ, d₂) rather than a random
     variable.
 
     '
-  cost_paid: 'Requires accurate wavelength-dependent complex refractive indices for all three layers (especially
-    the imaginary part of the target layer, without which even qualitative agreement fails); assumes normal
-    incidence and flat uniform geometry; contrast vanishes in forbidden thickness zones (e.g., near quarter-wave
-    cancellation); slight systematic overestimation of contrast due to high-NA angular spread not captured
-    by the normal-incidence model.
+  cost_paid: 'Requires accurate wavelength-dependent complex refractive indices for
+    all three layers (especially the imaginary part of the target layer, without which
+    even qualitative agreement fails); assumes normal incidence and flat uniform geometry;
+    contrast vanishes in forbidden thickness zones (e.g., near quarter-wave cancellation);
+    slight systematic overestimation of contrast due to high-NA angular spread not
+    captured by the normal-incidence model.
 
     '
   preconditions:
-  - Known wavelength-dependent complex refractive indices n(λ) for all layers in the stack
-  - Target layer thickness much smaller than the dielectric spacer thickness (d₁ ≪ d₂)
+  - Known wavelength-dependent complex refractive indices n(λ) for all layers in the
+    stack
+  - Target layer thickness much smaller than the dielectric spacer thickness (d₁ ≪
+    d₂)
   - Ability to select narrow-bandpass illumination filters matched to the spacer thickness
   - Flat, laterally uniform tri-layer geometry over the observation area
   failure_modes:
-  - Dielectric spacer thickness falls in a forbidden interference zone where no wavelength yields sufficient
-    contrast (e.g., ≈150 nm or below ≈30 nm for SiO₂/Si)
-  - Target layer's extinction coefficient (imaginary part of refractive index) is unknown or incorrect,
-    destroying even qualitative contrast prediction
-  - Illumination deviates significantly from normal incidence (high numerical aperture) causing systematic
-    contrast overestimation
-  - Substrate or spacer material optical constants are not accurately known across the relevant wavelength
-    range
+  - Dielectric spacer thickness falls in a forbidden interference zone where no wavelength
+    yields sufficient contrast (e.g., ≈150 nm or below ≈30 nm for SiO₂/Si)
+  - Target layer's extinction coefficient (imaginary part of refractive index) is
+    unknown or incorrect, destroying even qualitative contrast prediction
+  - Illumination deviates significantly from normal incidence (high numerical aperture)
+    causing systematic contrast overestimation
+  - Substrate or spacer material optical constants are not accurately known across
+    the relevant wavelength range
 sources:
 - id: ARXIV-0705.0259
   title: Making graphene visible
@@ -163,8 +182,9 @@ breaks_obstacle:
 depends_on:
 - id: ARXIV-0803.3718
   span: s:009
-  reason: The complex refractive index n₁(λ) of the monolayer used in the Fresnel tri-layer model is derived
-    from πα ≈ 2.3% universal absorption set by the fine structure constant, as established in that paper.
+  reason: The complex refractive index n₁(λ) of the monolayer used in the Fresnel
+    tri-layer model is derived from πα ≈ 2.3% universal absorption set by the fine
+    structure constant, as established in that paper.
 combines_with: []
 provenance:
   memory_snapshot_sha: '151989329825'
@@ -196,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

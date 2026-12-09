@@ -12,121 +12,139 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 836bf72bad4330831976338c864b4ceb118eeeb1fec60c1018bde21073ca6d7b
-one_sentence_insight: FastJet reduces jet clustering from O(N²) to O(N ln N) by factorising the distance
-  measure into momentum and geometry parts, then using Delaunay triangulation to find nearest neighbours
-  efficiently.
-the_trick: For any particle i, the smallest pairwise distance d_ij is achieved by choosing j that minimises
-  the angular separation ΔR_ij on the y–φ cylinder — i.e., i's geometrical nearest neighbour — because
-  the geometric constraint guarantees that spatially close particles are also close in the full distance
-  measure. This factorisation lets FastJet delegate the neighbour search to CGAL's Delaunay triangulation,
+one_sentence_insight: FastJet reduces jet clustering from O(N²) to O(N ln N) by factorising
+  the distance measure into momentum and geometry parts, then using Delaunay triangulation
+  to find nearest neighbours efficiently.
+the_trick: For any particle i, the smallest pairwise distance d_ij is achieved by
+  choosing j that minimises the angular separation ΔR_ij on the y–φ cylinder — i.e.,
+  i's geometrical nearest neighbour — because the geometric constraint guarantees
+  that spatially close particles are also close in the full distance measure. This
+  factorisation lets FastJet delegate the neighbour search to CGAL's Delaunay triangulation,
   which operates on a much smaller candidate set than brute-force all-pairs comparison.
-counterfactual: Without the geometric factorisation, every clustering step requires O(N²) distance comparisons,
-  making total clustering cost O(N³) and rendering high-multiplicity events (N ≳ 30,000) computationally
-  prohibitive for real-time experimental use.
+counterfactual: Without the geometric factorisation, every clustering step requires
+  O(N²) distance comparisons, making total clustering cost O(N³) and rendering high-multiplicity
+  events (N ≳ 30,000) computationally prohibitive for real-time experimental use.
 enabling_conditions:
-- The distance measure d_ij factorises into a momentum-dependent prefactor and a purely geometric ΔR_ij²
-  term, so minimising d_ij reduces to a nearest-neighbour search on the y–φ cylinder.
-- CGAL's Delaunay triangulation library provides efficient O(N ln N) construction and incremental update
-  of the nearest-neighbour structure on the y–φ plane.
-- The geometric constraint that if i is close to k and j is close to k then i and j are also geometrically
-  close, bounding the candidate set for each particle's nearest neighbour.
+- The distance measure d_ij factorises into a momentum-dependent prefactor and a purely
+  geometric ΔR_ij² term, so minimising d_ij reduces to a nearest-neighbour search
+  on the y–φ cylinder.
+- CGAL's Delaunay triangulation library provides efficient O(N ln N) construction
+  and incremental update of the nearest-neighbour structure on the y–φ plane.
+- The geometric constraint that if i is close to k and j is close to k then i and
+  j are also geometrically close, bounding the candidate set for each particle's nearest
+  neighbour.
 problem_structure:
-  objects: Sets of stable particles from high-energy collider events, each characterised by four-momentum
-    (pT, y, φ), to be grouped into jets via sequential pairwise recombination.
-  unknown: The correct clustering sequence — which pairs to recombine and when to declare a jet — for
-    a given algorithm definition (distance measure, radius R, stopping criterion).
-  constraints: Particles live on a (y, φ) cylinder with periodic φ; the distance measure d_ij must respect
-    the algorithm's momentum-geometry factorisation; recombination must conserve four-momentum; the algorithm
-    must be infrared-and-collinear safe.
-  objective: Identify the pair (i, j) or beam-i with the globally smallest distance at each step, then
-    recombine or declare a jet, repeating until all distances exceed the cut.
-  regime: High-multiplicity collider events with N ranging from hundreds to tens of thousands of particles
-    per event, requiring real-time or near-real-time processing.
-  invariants: Total four-momentum is conserved under recombination; the number of pseudo-jets decreases
-    by one per clustering step; the Delaunay tessellation on the y–φ plane remains valid after each recombination
-    update.
+  objects: Sets of stable particles from high-energy collider events, each characterised
+    by four-momentum (pT, y, φ), to be grouped into jets via sequential pairwise recombination.
+  unknown: The correct clustering sequence — which pairs to recombine and when to
+    declare a jet — for a given algorithm definition (distance measure, radius R,
+    stopping criterion).
+  constraints: Particles live on a (y, φ) cylinder with periodic φ; the distance measure
+    d_ij must respect the algorithm's momentum-geometry factorisation; recombination
+    must conserve four-momentum; the algorithm must be infrared-and-collinear safe.
+  objective: Identify the pair (i, j) or beam-i with the globally smallest distance
+    at each step, then recombine or declare a jet, repeating until all distances exceed
+    the cut.
+  regime: High-multiplicity collider events with N ranging from hundreds to tens of
+    thousands of particles per event, requiring real-time or near-real-time processing.
+  invariants: Total four-momentum is conserved under recombination; the number of
+    pseudo-jets decreases by one per clustering step; the Delaunay tessellation on
+    the y–φ plane remains valid after each recombination update.
 failed_attempts:
 - approach: Brute-force all-pairs nearest-neighbour search at each clustering step
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: A naive implementation requires O(N²) distance comparisons per clustering step, leading
-    to O(N³) total cost, which becomes computationally prohibitive for the high-multiplicity events produced
-    at modern colliders.
+  why_it_failed: A naive implementation requires O(N²) distance comparisons per clustering
+    step, leading to O(N³) total cost, which becomes computationally prohibitive for
+    the high-multiplicity events produced at modern colliders.
   span: s:004
-- approach: Experiment-specific cone algorithm implementations with ad-hoc split–merge and seed-threshold
-    procedures
+- approach: Experiment-specific cone algorithm implementations with ad-hoc split–merge
+    and seed-threshold procedures
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Cone algorithms suffered from conceptual ambiguities — such as how to handle particles
-    found in multiple stable cones, whether to use iterative or exhaustive seed search, and how to apply
-    split–merge — and these were scattered across experiment-specific codes with no standardised interface,
-    making results non-comparable and implementations fragile.
+  why_it_failed: Cone algorithms suffered from conceptual ambiguities — such as how
+    to handle particles found in multiple stable cones, whether to use iterative or
+    exhaustive seed search, and how to apply split–merge — and these were scattered
+    across experiment-specific codes with no standardised interface, making results
+    non-comparable and implementations fragile.
   span: s:003
 operator_interface:
   requires:
-  - A set of N items each carrying a scalar weight and a position in a bounded metric space
-  - A well-defined pairwise distance function that factorises into a weight-dependent prefactor and a
-    geometry-dependent term
-  - A stopping criterion (threshold or target count) on the iterative pairwise merging process
+  - A set of N items each carrying a scalar weight and a position in a bounded metric
+    space
+  - A well-defined pairwise distance function that factorises into a weight-dependent
+    prefactor and a geometry-dependent term
+  - A stopping criterion (threshold or target count) on the iterative pairwise merging
+    process
   produces:
-  - A hierarchical clustering partition of the input set into groups, with expected O(N ln N) construction
-    cost
-  - A nested tree structure encoding merge order, enabling extraction at arbitrary granularity
+  - A hierarchical clustering partition of the input set into groups, with expected
+    O(N ln N) construction cost
+  - A nested tree structure encoding merge order, enabling extraction at arbitrary
+    granularity
   conflicts_with:
-  - Distance measures that do not factorise into weight × geometry (e.g., entangled momentum-geometry
-    metrics)
+  - Distance measures that do not factorise into weight × geometry (e.g., entangled
+    momentum-geometry metrics)
   - Regimes where Delaunay triangulation overhead dominates (very low N)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'An iterative pairwise-merging process over N weighted items in a metric space is reduced
-    to a sequence of nearest-neighbour queries in a lower-dimensional geometric projection, exploiting
-    the factorisation of the pairwise distance into a weight prefactor and a geometric term so that the
-    geometrically nearest neighbour is always the distance-minimising candidate, thereby reducing per-step
-    search from O(N) to O(1) amortised via Delaunay triangulation and achieving O(N ln N) total cost.
+  abstract_form: 'An iterative pairwise-merging process over N weighted items in a
+    metric space is reduced to a sequence of nearest-neighbour queries in a lower-dimensional
+    geometric projection, exploiting the factorisation of the pairwise distance into
+    a weight prefactor and a geometric term so that the geometrically nearest neighbour
+    is always the distance-minimising candidate, thereby reducing per-step search
+    from O(N) to O(1) amortised via Delaunay triangulation and achieving O(N ln N)
+    total cost.
 
     '
-  before_state: 'A set of N items, each with a scalar weight and a coordinate in a bounded metric space,
-    together with a pairwise distance function coupling weight and geometry. The goal is to iteratively
-    merge the closest pair until a stopping criterion is met.
+  before_state: 'A set of N items, each with a scalar weight and a coordinate in a
+    bounded metric space, together with a pairwise distance function coupling weight
+    and geometry. The goal is to iteratively merge the closest pair until a stopping
+    criterion is met.
 
     '
-  obstacle: 'At each of up to N merging steps, identifying the globally closest pair requires comparing
-    O(N^2) distances, yielding O(N^3) total cost — computationally prohibitive for large N.
+  obstacle: 'At each of up to N merging steps, identifying the globally closest pair
+    requires comparing O(N^2) distances, yielding O(N^3) total cost — computationally
+    prohibitive for large N.
 
     '
-  transformation: 'Factorise the pairwise distance d(i,j) = f(w_i, w_j) · g(x_i, x_j) into a weight-dependent
-    prefactor and a geometry-only term. Observe that for each item i, the candidate j minimising d(i,j)
-    is found by locating i''s nearest neighbour in the geometry-only metric g (via Delaunay triangulation
-    on the projected coordinates), reducing the candidate set from N to O(1) per item. After each merge,
-    update the triangulation. Repeat until the stopping criterion is satisfied.
+  transformation: 'Factorise the pairwise distance d(i,j) = f(w_i, w_j) · g(x_i, x_j)
+    into a weight-dependent prefactor and a geometry-only term. Observe that for each
+    item i, the candidate j minimising d(i,j) is found by locating i''s nearest neighbour
+    in the geometry-only metric g (via Delaunay triangulation on the projected coordinates),
+    reducing the candidate set from N to O(1) per item. After each merge, update the
+    triangulation. Repeat until the stopping criterion is satisfied.
 
     '
-  invariant_exploited: 'The multiplicative factorisation of the distance measure: if the geometry-only
-    term g(x_i, x_j) is minimised, then d(i,j) is minimised for fixed weight prefactor structure. This
-    is valid because the weight prefactor is monotone in each weight, so the nearest neighbour in g-space
-    is guaranteed to be a candidate for the global minimum of d — the geometric constraint that spatial
+  invariant_exploited: 'The multiplicative factorisation of the distance measure:
+    if the geometry-only term g(x_i, x_j) is minimised, then d(i,j) is minimised for
+    fixed weight prefactor structure. This is valid because the weight prefactor is
+    monotone in each weight, so the nearest neighbour in g-space is guaranteed to
+    be a candidate for the global minimum of d — the geometric constraint that spatial
     proximity implies distance-measure proximity.
 
     '
-  cost_paid: 'Delaunay triangulation construction and incremental update cost (O(N ln N) amortised in
-    fixed low dimension); overhead of the geometric data structure dominates at low N, making brute-force
-    O(N^2) preferable below a crossover multiplicity (~30000 in the source domain). The factorisation
-    restricts applicability to distance measures that decompose into weight × geometry.
+  cost_paid: 'Delaunay triangulation construction and incremental update cost (O(N
+    ln N) amortised in fixed low dimension); overhead of the geometric data structure
+    dominates at low N, making brute-force O(N^2) preferable below a crossover multiplicity
+    (~30000 in the source domain). The factorisation restricts applicability to distance
+    measures that decompose into weight × geometry.
 
     '
   preconditions:
-  - The pairwise distance function must factorise into a weight-dependent prefactor and a geometry-only
-    term (g depends only on projected coordinates).
-  - The geometry-only metric must be embeddable in a low-dimensional bounded space suitable for Delaunay
-    triangulation.
-  - The weight prefactor must be monotone in each item's weight so that geometric nearest-neighbour implies
-    distance-measure nearest-neighbour candidacy.
+  - The pairwise distance function must factorise into a weight-dependent prefactor
+    and a geometry-only term (g depends only on projected coordinates).
+  - The geometry-only metric must be embeddable in a low-dimensional bounded space
+    suitable for Delaunay triangulation.
+  - The weight prefactor must be monotone in each item's weight so that geometric
+    nearest-neighbour implies distance-measure nearest-neighbour candidacy.
   failure_modes:
-  - Distance measures that entangle weight and geometry non-multiplicatively (e.g., additive coupling)
-    break the factorisation, invalidating the nearest-neighbour reduction.
-  - At very low N, Delaunay construction and update overhead exceeds brute-force cost, negating the speedup.
-  - If the geometric projection is high-dimensional or unbounded, Delaunay triangulation becomes expensive
-    (curse of dimensionality), degrading to near-brute-force performance.
+  - Distance measures that entangle weight and geometry non-multiplicatively (e.g.,
+    additive coupling) break the factorisation, invalidating the nearest-neighbour
+    reduction.
+  - At very low N, Delaunay construction and update overhead exceeds brute-force cost,
+    negating the speedup.
+  - If the geometric projection is high-dimensional or unbounded, Delaunay triangulation
+    becomes expensive (curse of dimensionality), degrading to near-brute-force performance.
 sources:
 - id: W2165037242
   title: FastJet user manual
@@ -170,6 +188,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

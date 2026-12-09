@@ -12,64 +12,73 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: cf79f26ffcd659b5bb8a0a41117d3052791648604f52be31561f851e40d1e755
-one_sentence_insight: Adding a fixed angular margin penalty directly in the arc-cosine domain on a normalized
-  hypersphere produces face embeddings that are both compact within classes and well-separated across
-  classes.
-the_trick: After ℓ₂-normalizing both the feature embedding and class-center weights, compute the target
-  angle via arccos, add a constant margin m to that angle, then recover the penalized logit via cosine
-  and scale by a fixed factor s before softmax. This additive margin on the geodesic angle is smooth and
-  monotone, unlike multiplicative margins, so training converges stably without auxiliary losses.
-counterfactual: Without the additive angular margin, the standard softmax loss yields features that are
-  separable for closed-set classification but lack the discriminative margins needed for open-set face
-  recognition, causing ambiguous decision boundaries between nearest classes.
+one_sentence_insight: Adding a fixed angular margin penalty directly in the arc-cosine
+  domain on a normalized hypersphere produces face embeddings that are both compact
+  within classes and well-separated across classes.
+the_trick: After ℓ₂-normalizing both the feature embedding and class-center weights,
+  compute the target angle via arccos, add a constant margin m to that angle, then
+  recover the penalized logit via cosine and scale by a fixed factor s before softmax.
+  This additive margin on the geodesic angle is smooth and monotone, unlike multiplicative
+  margins, so training converges stably without auxiliary losses.
+counterfactual: Without the additive angular margin, the standard softmax loss yields
+  features that are separable for closed-set classification but lack the discriminative
+  margins needed for open-set face recognition, causing ambiguous decision boundaries
+  between nearest classes.
 enabling_conditions:
-- Both feature vectors and class-center weight vectors are ℓ₂-normalized so predictions depend only on
-  angular geometry on a hypersphere.
-- A fixed feature scale s (e.g., 64) is applied to keep logit magnitudes in a range where softmax gradients
-  are informative.
-- The angular margin m is a small constant (e.g., 0.5 radians) that is added linearly, preserving a smooth
-  and monotone target logit curve.
-- For noisy large-scale datasets, K sub-centers per identity with max-pooling allow noisy samples to form
-  non-dominant sub-classes without corrupting the dominant clean sub-class.
+- Both feature vectors and class-center weight vectors are ℓ₂-normalized so predictions
+  depend only on angular geometry on a hypersphere.
+- A fixed feature scale s (e.g., 64) is applied to keep logit magnitudes in a range
+  where softmax gradients are informative.
+- The angular margin m is a small constant (e.g., 0.5 radians) that is added linearly,
+  preserving a smooth and monotone target logit curve.
+- For noisy large-scale datasets, K sub-centers per identity with max-pooling allow
+  noisy samples to form non-dominant sub-classes without corrupting the dominant clean
+  sub-class.
 problem_structure:
-  objects: A deep convolutional neural network mapping face images to 512-dimensional embedding vectors
-    on a unit hypersphere, with learned class-center weight vectors also constrained to unit norm.
-  unknown: The optimal feature embedding map that minimizes intra-class angular distance and maximizes
-    inter-class angular distance across potentially millions of identities.
-  constraints: Training data may contain massive label noise (up to ~50% mislabeled samples in web-collected
-    datasets). Features and weights are constrained to the unit hypersphere. The number of identities
-    can reach hundreds of thousands, requiring parallelizable computation.
-  objective: Minimize a cross-entropy loss over a modified softmax whose target logit incorporates an
-    additive angular margin penalty, thereby maximizing the angular margin between the true class and
-    all other classes.
-  regime: Large-scale open-set recognition with millions of training images spanning hundreds of thousands
-    of identities, under severe label noise conditions typical of web-scraped datasets.
-  invariants: The ℓ₂ norm of both features and class centers is fixed at 1, so all geometry reduces to
-    angular relationships on a hypersphere of radius s. The additive margin m is constant across all training
-    iterations and all classes, preserving a uniform geometric penalty.
+  objects: A deep convolutional neural network mapping face images to 512-dimensional
+    embedding vectors on a unit hypersphere, with learned class-center weight vectors
+    also constrained to unit norm.
+  unknown: The optimal feature embedding map that minimizes intra-class angular distance
+    and maximizes inter-class angular distance across potentially millions of identities.
+  constraints: Training data may contain massive label noise (up to ~50% mislabeled
+    samples in web-collected datasets). Features and weights are constrained to the
+    unit hypersphere. The number of identities can reach hundreds of thousands, requiring
+    parallelizable computation.
+  objective: Minimize a cross-entropy loss over a modified softmax whose target logit
+    incorporates an additive angular margin penalty, thereby maximizing the angular
+    margin between the true class and all other classes.
+  regime: Large-scale open-set recognition with millions of training images spanning
+    hundreds of thousands of identities, under severe label noise conditions typical
+    of web-scraped datasets.
+  invariants: The ℓ₂ norm of both features and class centers is fixed at 1, so all
+    geometry reduces to angular relationships on a hypersphere of radius s. The additive
+    margin m is constant across all training iterations and all classes, preserving
+    a uniform geometric penalty.
 failed_attempts:
 - approach: Triplet loss with Euclidean margin sampling
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Triplet loss requires enumerating or sampling local sample-to-sample triplets within
-    mini-batches, which suffers from a combinatorial explosion in the number of possible triplets for
-    large-scale datasets, forcing reliance on heuristic sampling strategies and converging slowly because
-    too many examples are ignored.
+  why_it_failed: Triplet loss requires enumerating or sampling local sample-to-sample
+    triplets within mini-batches, which suffers from a combinatorial explosion in
+    the number of possible triplets for large-scale datasets, forcing reliance on
+    heuristic sampling strategies and converging slowly because too many examples
+    are ignored.
   span: s:015
 - approach: SphereFace multiplicative angular margin
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The integer-based multiplicative angular margin in SphereFace makes the target logit
-    curve very precipitous (nonlinear and steep), which hinders convergence and forces the use of a hybrid
-    loss with standard softmax plus an annealing optimization strategy to avoid divergence at the beginning
-    of training.
+  why_it_failed: The integer-based multiplicative angular margin in SphereFace makes
+    the target logit curve very precipitous (nonlinear and steep), which hinders convergence
+    and forces the use of a hybrid loss with standard softmax plus an annealing optimization
+    strategy to avoid divergence at the beginning of training.
   span: s:005
 - approach: Prior re-weighting and piece-wise loss functions for noise robustness
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Prior re-weighting methods are highly susceptible to the quality of the initial model,
-    and piece-wise loss functions contain many hand-designed hyper-parameters, making them fragile and
-    difficult to tune for large-scale noisy datasets.
+  why_it_failed: Prior re-weighting methods are highly susceptible to the quality
+    of the initial model, and piece-wise loss functions contain many hand-designed
+    hyper-parameters, making them fragile and difficult to tune for large-scale noisy
+    datasets.
   span: s:018
 operator_interface:
   requires:
@@ -78,69 +87,80 @@ operator_interface:
   - A fixed additive angular margin m ∈ (0, π) applied to the target geodesic angle
   produces:
   - Discriminative embeddings with enforced geodesic margin on normalized hypersphere
-  - Smooth, stable target-logit curve enabling standalone convergence without hybrid loss
-  - (With sub-center extension) Automatic soft partitioning of samples into dominant clean and non-dominant
-    noisy sub-classes via max-pooling
+  - Smooth, stable target-logit curve enabling standalone convergence without hybrid
+    loss
+  - (With sub-center extension) Automatic soft partitioning of samples into dominant
+    clean and non-dominant noisy sub-classes via max-pooling
   conflicts_with:
-  - When training data contains massive label noise and sub-center extension is omitted, noisy samples
-    generate large wrong loss impairing convergence
-  - When sub-center count K is too large relative to per-identity sample count, empty sub-centers degrade
-    the partition
+  - When training data contains massive label noise and sub-center extension is omitted,
+    noisy samples generate large wrong loss impairing convergence
+  - When sub-center count K is too large relative to per-identity sample count, empty
+    sub-centers degrade the partition
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: constrained_manifold_margin_enforcement
-  abstract_form: 'Map a similarity score from the raw cosine domain into a penalized angular domain by
-    adding a fixed additive margin to the arccos-transformed target angle, then recover the penalized
-    logit via cosine and re-scale, thereby converting a standard classification objective into a geodesic-margin-maximizing
-    objective on a normalized hypersphere.
+  abstract_form: 'Map a similarity score from the raw cosine domain into a penalized
+    angular domain by adding a fixed additive margin to the arccos-transformed target
+    angle, then recover the penalized logit via cosine and re-scale, thereby converting
+    a standard classification objective into a geodesic-margin-maximizing objective
+    on a normalized hypersphere.
 
     '
-  before_state: 'A set of unit-norm feature embeddings and unit-norm class-center weight vectors whose
-    pairwise cosine similarities feed a standard softmax cross-entropy loss; the learned representation
-    is separable for closed-set classification but lacks explicit inter-class margin and intra-class compactness.
+  before_state: 'A set of unit-norm feature embeddings and unit-norm class-center
+    weight vectors whose pairwise cosine similarities feed a standard softmax cross-entropy
+    loss; the learned representation is separable for closed-set classification but
+    lacks explicit inter-class margin and intra-class compactness.
 
     '
-  obstacle: 'Multiplicative angular margin penalties (e.g., integer-based multiplicative factors on the
-    cosine) produce a precipitous target-logit curve that destabilizes optimization, requiring hybrid
-    loss functions or annealing schedules to avoid divergence; additive margin in the angular domain avoids
-    this but requires the arccos–add–cos pipeline to be well-defined and numerically stable.
+  obstacle: 'Multiplicative angular margin penalties (e.g., integer-based multiplicative
+    factors on the cosine) produce a precipitous target-logit curve that destabilizes
+    optimization, requiring hybrid loss functions or annealing schedules to avoid
+    divergence; additive margin in the angular domain avoids this but requires the
+    arccos–add–cos pipeline to be well-defined and numerically stable.
 
     '
-  transformation: '(1) ℓ₂-normalize both feature vector x and class-center weight W to unit norm, re-scaling
-    x by a fixed scalar s. (2) Compute θ_y = arccos(W_yᵀ x) for the target class. (3) Add a fixed angular
-    margin m to obtain θ_y + m. (4) Recover the penalized logit as s · cos(θ_y + m). (5) Pass all logits
-    through standard softmax cross-entropy. Optionally, replicate each class center into K sub-centers
-    and apply max-pooling over sub-center similarities so that each sample attaches to its nearest sub-center,
-    automatically isolating noisy samples into non-dominant sub-centers.
+  transformation: '(1) ℓ₂-normalize both feature vector x and class-center weight
+    W to unit norm, re-scaling x by a fixed scalar s. (2) Compute θ_y = arccos(W_yᵀ
+    x) for the target class. (3) Add a fixed angular margin m to obtain θ_y + m. (4)
+    Recover the penalized logit as s · cos(θ_y + m). (5) Pass all logits through standard
+    softmax cross-entropy. Optionally, replicate each class center into K sub-centers
+    and apply max-pooling over sub-center similarities so that each sample attaches
+    to its nearest sub-center, automatically isolating noisy samples into non-dominant
+    sub-centers.
 
     '
-  invariant_exploited: 'The geodesic (great-circle) distance on the unit hypersphere equals the arccos
-    of the inner product of two unit vectors; adding a constant to this angle is equivalent to enforcing
-    a constant geodesic margin, which is the natural Riemannian distance on the constraint manifold and
-    yields a linear, smooth penalty in the angular domain rather than a nonlinear penalty in the cosine
+  invariant_exploited: 'The geodesic (great-circle) distance on the unit hypersphere
+    equals the arccos of the inner product of two unit vectors; adding a constant
+    to this angle is equivalent to enforcing a constant geodesic margin, which is
+    the natural Riemannian distance on the constraint manifold and yields a linear,
+    smooth penalty in the angular domain rather than a nonlinear penalty in the cosine
     domain.
 
     '
-  cost_paid: 'One arccos evaluation and one cosine evaluation per sample per forward pass (negligible
-    relative to the backbone network); the sub-center extension multiplies the weight matrix by K, increasing
-    memory and compute linearly in K; the additive margin m and sub-center count K are hyperparameters
-    requiring tuning; sub-center isolation with K > 1 sacrifices some intra-class compactness by pushing
-    hard clean samples into non-dominant sub-centers (≈4.28% of hard clean samples misassigned on MS1MV0).
+  cost_paid: 'One arccos evaluation and one cosine evaluation per sample per forward
+    pass (negligible relative to the backbone network); the sub-center extension multiplies
+    the weight matrix by K, increasing memory and compute linearly in K; the additive
+    margin m and sub-center count K are hyperparameters requiring tuning; sub-center
+    isolation with K > 1 sacrifices some intra-class compactness by pushing hard clean
+    samples into non-dominant sub-centers (≈4.28% of hard clean samples misassigned
+    on MS1MV0).
 
     '
   preconditions:
   - Feature and weight vectors must be ℓ₂-normalizable (non-zero vectors)
   - The angular margin m must satisfy m ∈ (0, π) to keep cos(θ + m) well-defined
-  - For sub-center extension, each identity must have enough samples to populate K sub-centers meaningfully
+  - For sub-center extension, each identity must have enough samples to populate K
+    sub-centers meaningfully
   failure_modes:
-  - Without sub-center extension, massive label noise (≈50% corrupted samples) generates large erroneous
-    gradients that impair model training
-  - Sub-center count K too large for identities with few samples creates empty sub-centers, degrading
-    the noise-isolation mechanism
-  - Sub-center extension with K > 1 reduces intra-class compactness by isolating hard-but-clean samples
-    into non-dominant sub-centers
-  - The arccos function has unbounded gradient near ±1, which can cause numerical instability if features
-    and weights are not properly normalized or if the margin pushes θ + m beyond [0, π]
+  - Without sub-center extension, massive label noise (≈50% corrupted samples) generates
+    large erroneous gradients that impair model training
+  - Sub-center count K too large for identities with few samples creates empty sub-centers,
+    degrading the noise-isolation mechanism
+  - Sub-center extension with K > 1 reduces intra-class compactness by isolating hard-but-clean
+    samples into non-dominant sub-centers
+  - The arccos function has unbounded gradient near ±1, which can cause numerical
+    instability if features and weights are not properly normalized or if the margin
+    pushes θ + m beyond [0, π]
 sources:
 - id: ARXIV-1801.07698
   title: 'ArcFace: Additive Angular Margin Loss for Deep Face Recognition'
@@ -185,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

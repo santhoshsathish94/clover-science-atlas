@@ -12,148 +12,172 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f757e93427c0b4e2ea2e82d2a0a7dc4b6ebae0573aaf72d5172ed34583a07f23
-one_sentence_insight: Alzheimer's biomarkers follow a fixed temporal cascade—amyloid plateaus early while
-  neurodegeneration markers accelerate with symptoms—separating initiating pathology from proximate cognitive
-  cause.
-the_trick: The authors mapped five validated biomarkers onto a continuous sigmoid-shaped timeline, showing
-  that amyloid markers saturate long before symptoms while neurodegeneration markers are still accelerating
-  when cognition declines. This biphasic staging separates the initiating pathology (Aβ plaques) from
-  the proximate cause of cognitive loss (tau, FDG-PET, MRI atrophy), giving each biomarker a distinct
-  temporal role. The result is a principled framework for choosing which biomarkers serve as trial inclusion
+one_sentence_insight: Alzheimer's biomarkers follow a fixed temporal cascade—amyloid
+  plateaus early while neurodegeneration markers accelerate with symptoms—separating
+  initiating pathology from proximate cognitive cause.
+the_trick: The authors mapped five validated biomarkers onto a continuous sigmoid-shaped
+  timeline, showing that amyloid markers saturate long before symptoms while neurodegeneration
+  markers are still accelerating when cognition declines. This biphasic staging separates
+  the initiating pathology (Aβ plaques) from the proximate cause of cognitive loss
+  (tau, FDG-PET, MRI atrophy), giving each biomarker a distinct temporal role. The
+  result is a principled framework for choosing which biomarkers serve as trial inclusion
   criteria versus outcome measures.
-counterfactual: Without the temporal ordering, clinical trial designers would lack a principled way to
-  select patients by disease stage or choose which biomarkers to use as inclusion criteria versus outcome
-  measures, making disease-modifying therapy trials essentially unguided.
+counterfactual: Without the temporal ordering, clinical trial designers would lack
+  a principled way to select patients by disease stage or choose which biomarkers
+  to use as inclusion criteria versus outcome measures, making disease-modifying therapy
+  trials essentially unguided.
 enabling_conditions:
-- Multiple validated biomarkers existed by mid-2000s (CSF Aβ42, CSF tau, FDG-PET, amyloid PET, structural
-  MRI) each anchored to a distinct pathological process
-- Genetic evidence from autosomal-dominant AD (APP, PS1, PS2 mutations) established Aβ as the initiating
-  event common to all forms
-- Longitudinal data showed 20–40% of cognitively normal elderly already have significant Aβ deposition,
-  proving amyloid precedes symptoms
-- MRI atrophy rates and PiB retention rates showed fundamentally different dynamic ranges across clinical
-  groups, motivating a non-binary staging model
+- Multiple validated biomarkers existed by mid-2000s (CSF Aβ42, CSF tau, FDG-PET,
+  amyloid PET, structural MRI) each anchored to a distinct pathological process
+- Genetic evidence from autosomal-dominant AD (APP, PS1, PS2 mutations) established
+  Aβ as the initiating event common to all forms
+- Longitudinal data showed 20–40% of cognitively normal elderly already have significant
+  Aβ deposition, proving amyloid precedes symptoms
+- MRI atrophy rates and PiB retention rates showed fundamentally different dynamic
+  ranges across clinical groups, motivating a non-binary staging model
 problem_structure:
-  objects: Five validated biomarkers (CSF Aβ42, CSF tau, FDG-PET uptake, amyloid PET PiB retention, structural
-    MRI atrophy), each anchored to a specific pathological process (plaque deposition, neuronal injury,
-    synaptic dysfunction, cerebral atrophy).
-  unknown: The temporal ordering and functional shape (sigmoid trajectory parameters) of each biomarker's
-    abnormality relative to clinical disease stage, from preclinical through mild cognitive impairment
-    to dementia.
-  constraints: Biomarkers must become abnormal in a fixed temporal order; amyloid markers plateau before
-    symptoms emerge; neurodegeneration markers correlate with symptom severity; MRI is last to become
-    abnormal but retains closest relationship with cognition; all trajectories are non-linear (sigmoid),
-    not static or linear.
-  objective: Construct a unified hypothetical staging model that integrates temporal biomarker dynamics
-    with clinical stage, enabling rational selection of inclusion criteria and outcome measures for disease-modifying
-    therapy trials.
-  regime: Pre-symptomatic through late-stage clinical Alzheimer's disease across the full spectrum from
-    cognitively normal aging to severe dementia, spanning decades of preclinical pathology.
-  invariants: The final pathological picture (plaques, neurofibrillary tangles, atrophy) is identical
-    between early-onset and late-onset AD; all autosomal-dominant forms converge on Aβ cleavage pathways;
-    biomarker ordering is fixed regardless of individual variation in onset timing.
+  objects: Five validated biomarkers (CSF Aβ42, CSF tau, FDG-PET uptake, amyloid PET
+    PiB retention, structural MRI atrophy), each anchored to a specific pathological
+    process (plaque deposition, neuronal injury, synaptic dysfunction, cerebral atrophy).
+  unknown: The temporal ordering and functional shape (sigmoid trajectory parameters)
+    of each biomarker's abnormality relative to clinical disease stage, from preclinical
+    through mild cognitive impairment to dementia.
+  constraints: Biomarkers must become abnormal in a fixed temporal order; amyloid
+    markers plateau before symptoms emerge; neurodegeneration markers correlate with
+    symptom severity; MRI is last to become abnormal but retains closest relationship
+    with cognition; all trajectories are non-linear (sigmoid), not static or linear.
+  objective: Construct a unified hypothetical staging model that integrates temporal
+    biomarker dynamics with clinical stage, enabling rational selection of inclusion
+    criteria and outcome measures for disease-modifying therapy trials.
+  regime: Pre-symptomatic through late-stage clinical Alzheimer's disease across the
+    full spectrum from cognitively normal aging to severe dementia, spanning decades
+    of preclinical pathology.
+  invariants: The final pathological picture (plaques, neurofibrillary tangles, atrophy)
+    is identical between early-onset and late-onset AD; all autosomal-dominant forms
+    converge on Aβ cleavage pathways; biomarker ordering is fixed regardless of individual
+    variation in onset timing.
 failed_attempts:
-- approach: Compartmentalised binary model treating AD as pathology-present-or-absent (dementia vs. normal)
+- approach: Compartmentalised binary model treating AD as pathology-present-or-absent
+    (dementia vs. normal)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The binary switch model treated AD as a discontinuous state change rather than a continuous
-    cascade, obscuring the reality that pathological changes begin decades before symptoms and that both
-    pathology and clinical decline occur gradually.
+  why_it_failed: The binary switch model treated AD as a discontinuous state change
+    rather than a continuous cascade, obscuring the reality that pathological changes
+    begin decades before symptoms and that both pathology and clinical decline occur
+    gradually.
   span: s:003
-- approach: Autopsy-based histological staging (e.g., Braak staging) used to infer in-life biomarker relationships
+- approach: Autopsy-based histological staging (e.g., Braak staging) used to infer
+    in-life biomarker relationships
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Autopsy studies cannot provide clinical–histological correlations during life when pathological
-    changes actually occur, making it impossible to isolate relationships between time-dependent histological
-    changes and their clinical consequences in living patients.
+  why_it_failed: Autopsy studies cannot provide clinical–histological correlations
+    during life when pathological changes actually occur, making it impossible to
+    isolate relationships between time-dependent histological changes and their clinical
+    consequences in living patients.
   span: s:026
 - approach: Simple linear model of biomarker progression over disease course
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Observations contradicted a linear model—20–40% of cognitively normal elderly already
-    have significant Aβ deposition, MRI atrophy rates differ dramatically across groups while PiB retention
-    barely differs, showing different biomarkers have fundamentally different dynamic ranges that a single
-    linear framework cannot reconcile.
+  why_it_failed: Observations contradicted a linear model—20–40% of cognitively normal
+    elderly already have significant Aβ deposition, MRI atrophy rates differ dramatically
+    across groups while PiB retention barely differs, showing different biomarkers
+    have fundamentally different dynamic ranges that a single linear framework cannot
+    reconcile.
   span: s:021
 operator_interface:
   requires:
-  - Multiple measurable indicators of the same latent process, each anchored to a distinct mechanistic
-    sub-process
-  - At least one indicator whose rate-of-change profile is demonstrably non-linear (sigmoidal) with a
-    stage-dependent inflection point
-  - A clinical or functional severity axis against which indicator trajectories can be temporally ordered
-  - Longitudinal or cross-sectional data spanning pre-onset through post-onset stages for each indicator
+  - Multiple measurable indicators of the same latent process, each anchored to a
+    distinct mechanistic sub-process
+  - At least one indicator whose rate-of-change profile is demonstrably non-linear
+    (sigmoidal) with a stage-dependent inflection point
+  - A clinical or functional severity axis against which indicator trajectories can
+    be temporally ordered
+  - Longitudinal or cross-sectional data spanning pre-onset through post-onset stages
+    for each indicator
   produces:
-  - A temporally ordered staging schema assigning each indicator to a specific phase (early-initiating,
-    mid-progressive, late-convergent) of the latent process
-  - A principled partition of indicators into inclusion-criterion role (early plateaued) versus outcome-measure
-    role (late dynamic) for interventional trial design
-  - A continuous severity coordinate replacing a binary diagnostic label, enabling stage-stratified analysis
+  - A temporally ordered staging schema assigning each indicator to a specific phase
+    (early-initiating, mid-progressive, late-convergent) of the latent process
+  - A principled partition of indicators into inclusion-criterion role (early plateaued)
+    versus outcome-measure role (late dynamic) for interventional trial design
+  - A continuous severity coordinate replacing a binary diagnostic label, enabling
+    stage-stratified analysis
   conflicts_with:
-  - When two indicators' temporal ordering is empirically indistinguishable (overlapping confidence bands),
-    the staging assignment is arbitrary and the model cannot resolve their sequence
-  - When a critical mechanistic sub-process has no validated measurable indicator, the staging timeline
-    has a blind interval and downstream ordering may be incorrect
-  - When an indicator's trajectory is non-monotonic or multi-phasic, a single sigmoid parameterization
-    per indicator is insufficient
+  - When two indicators' temporal ordering is empirically indistinguishable (overlapping
+    confidence bands), the staging assignment is arbitrary and the model cannot resolve
+    their sequence
+  - When a critical mechanistic sub-process has no validated measurable indicator,
+    the staging timeline has a blind interval and downstream ordering may be incorrect
+  - When an indicator's trajectory is non-monotonic or multi-phasic, a single sigmoid
+    parameterization per indicator is insufficient
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: sigmoidal_temporal_cascade_staging
-  abstract_form: 'Map multiple noisy indicators of a single latent process onto a shared continuous timeline
-    by assigning each indicator a distinct sigmoid trajectory with a stage-specific inflection point,
-    thereby converting a binary diagnostic label into an ordered multi-phase staging schema.
+  abstract_form: 'Map multiple noisy indicators of a single latent process onto a
+    shared continuous timeline by assigning each indicator a distinct sigmoid trajectory
+    with a stage-specific inflection point, thereby converting a binary diagnostic
+    label into an ordered multi-phase staging schema.
 
     '
-  before_state: 'A latent process unfolds over time, producing multiple observable indicators that each
-    become abnormal at different, unknown times. The system is classified only as "present" or "absent"
-    (binary), and the temporal relationships among indicators are uncharacterized.
+  before_state: 'A latent process unfolds over time, producing multiple observable
+    indicators that each become abnormal at different, unknown times. The system is
+    classified only as "present" or "absent" (binary), and the temporal relationships
+    among indicators are uncharacterized.
 
     '
-  obstacle: 'Multiple indicators of the same latent process are treated as interchangeable or simultaneous,
-    but each actually follows a non-linear (sigmoidal) trajectory with a different inflection point. The
-    binary classification discards the continuous temporal structure, making it impossible to distinguish
-    the initiating sub-process from the proximate cause of observable decline.
+  obstacle: 'Multiple indicators of the same latent process are treated as interchangeable
+    or simultaneous, but each actually follows a non-linear (sigmoidal) trajectory
+    with a different inflection point. The binary classification discards the continuous
+    temporal structure, making it impossible to distinguish the initiating sub-process
+    from the proximate cause of observable decline.
 
     '
-  transformation: '(1) Identify a set of validated indicators, each anchored to a distinct mechanistic
-    sub-process. (2) For each indicator, establish empirically that its rate-of-change follows a sigmoid
-    in latent time with a characteristic inflection point. (3) Order the indicators along the latent timeline
-    by their inflection points, yielding a cascade: early indicators plateau before mid-stage indicators
-    become dynamic, which in turn plateau before late indicators peak. (4) Partition indicators by cascade
-    position into inclusion-criterion role (early, plateaued) and outcome-measure role (late, dynamic).
+  transformation: '(1) Identify a set of validated indicators, each anchored to a
+    distinct mechanistic sub-process. (2) For each indicator, establish empirically
+    that its rate-of-change follows a sigmoid in latent time with a characteristic
+    inflection point. (3) Order the indicators along the latent timeline by their
+    inflection points, yielding a cascade: early indicators plateau before mid-stage
+    indicators become dynamic, which in turn plateau before late indicators peak.
+    (4) Partition indicators by cascade position into inclusion-criterion role (early,
+    plateaued) and outcome-measure role (late, dynamic).
 
     '
-  invariant_exploited: 'The sigmoid function''s monotonicity and boundedness guarantee that each indicator
-    has a unique inflection point where its rate of change is maximal (slope = kL/4) and that the rate
-    approaches zero at both asymptotes, ensuring a well-defined temporal ordering of indicators with no
-    ambiguity in plateau regions.
+  invariant_exploited: 'The sigmoid function''s monotonicity and boundedness guarantee
+    that each indicator has a unique inflection point where its rate of change is
+    maximal (slope = kL/4) and that the rate approaches zero at both asymptotes, ensuring
+    a well-defined temporal ordering of indicators with no ambiguity in plateau regions.
 
     '
-  cost_paid: 'The model is explicitly hypothetical: the sigmoid parameterization is assumed rather than
-    derived from first principles, and the temporal ordering between indicators with overlapping evidence
-    is superimposed rather than empirically resolved. Indicators lacking validated measurements (e.g.,
-    toxic oligomeric species) are excluded, creating blind intervals in the cascade. The model also cannot
-    accommodate non-monotonic or multi-phasic indicator trajectories without extension.
+  cost_paid: 'The model is explicitly hypothetical: the sigmoid parameterization is
+    assumed rather than derived from first principles, and the temporal ordering between
+    indicators with overlapping evidence is superimposed rather than empirically resolved.
+    Indicators lacking validated measurements (e.g., toxic oligomeric species) are
+    excluded, creating blind intervals in the cascade. The model also cannot accommodate
+    non-monotonic or multi-phasic indicator trajectories without extension.
 
     '
   preconditions:
-  - At least two validated indicators exist for the same latent process, each tied to a distinct mechanistic
-    sub-process
-  - Each indicator's rate-of-change is empirically non-linear and approximately sigmoidal in latent time
-  - A clinical or functional severity axis exists to anchor the latent timeline to observable outcomes
-  - The latent process is progressive (monotone in at least one indicator) rather than cyclic or self-limiting
+  - At least two validated indicators exist for the same latent process, each tied
+    to a distinct mechanistic sub-process
+  - Each indicator's rate-of-change is empirically non-linear and approximately sigmoidal
+    in latent time
+  - A clinical or functional severity axis exists to anchor the latent timeline to
+    observable outcomes
+  - The latent process is progressive (monotone in at least one indicator) rather
+    than cyclic or self-limiting
   failure_modes:
-  - Two indicators have empirically indistinguishable inflection points, making their cascade ordering
-    arbitrary and potentially misleading for trial design
-  - A mechanistically critical sub-process has no validated indicator, leaving a gap in the cascade that
-    may cause incorrect ordering of adjacent indicators
-  - An indicator exhibits non-monotonic or multi-phasic dynamics (e.g., early acceleration then deceleration
-    then re-acceleration), violating the single-sigmoid assumption
-  - Genetic or environmental factors cause indicator trajectories to decouple from the canonical cascade
-    ordering in a subpopulation, invalidating the universal staging schema for that subgroup
+  - Two indicators have empirically indistinguishable inflection points, making their
+    cascade ordering arbitrary and potentially misleading for trial design
+  - A mechanistically critical sub-process has no validated indicator, leaving a gap
+    in the cascade that may cause incorrect ordering of adjacent indicators
+  - An indicator exhibits non-monotonic or multi-phasic dynamics (e.g., early acceleration
+    then deceleration then re-acceleration), violating the single-sigmoid assumption
+  - Genetic or environmental factors cause indicator trajectories to decouple from
+    the canonical cascade ordering in a subpopulation, invalidating the universal
+    staging schema for that subgroup
 sources:
 - id: PMC-2819840
-  title: Hypothetical model of dynamic biomarkers of the Alzheimer's pathological cascade
+  title: Hypothetical model of dynamic biomarkers of the Alzheimer's pathological
+    cascade
   url: https://doi.org/10.1016/s1474-4422(09)70299-6
 solves:
 - P-hypothetical-model-of-dynamic-biomarkers-of-the-alzheime
@@ -193,6 +217,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

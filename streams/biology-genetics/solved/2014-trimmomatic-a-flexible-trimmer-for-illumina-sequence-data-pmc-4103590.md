@@ -12,132 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 61e84d29d7a91fc8149c294a59a147e23d8e7e6527b7b42d705f8221c65c6c39
-one_sentence_insight: Trimmomatic combines pair-aware palindrome-mode adapter detection with an adaptive
-  maximum-information quality filter to cleanly preprocess Illumina reads while preserving read pairing.
-the_trick: In palindrome mode, adapter sequences are prepended to their respective reads, and the combined
-  sequences from a read pair are aligned against each other via global alignment scoring, so a high-scoring
-  alignment simultaneously confirms reverse-complementarity of the valid portions and identifies adapter
-  contamination in the remaining portions. This longer effective alignment length enables detection of
-  even a single adapter base with low false-positive rate.
-counterfactual: Without palindrome mode, short partial adapter sequences at read ends—which inherently
-  cannot meet the minimum overlap requirement of simple mode—would remain undetected, contaminating downstream
-  alignment and assembly steps.
+one_sentence_insight: Trimmomatic combines pair-aware palindrome-mode adapter detection
+  with an adaptive maximum-information quality filter to cleanly preprocess Illumina
+  reads while preserving read pairing.
+the_trick: In palindrome mode, adapter sequences are prepended to their respective
+  reads, and the combined sequences from a read pair are aligned against each other
+  via global alignment scoring, so a high-scoring alignment simultaneously confirms
+  reverse-complementarity of the valid portions and identifies adapter contamination
+  in the remaining portions. This longer effective alignment length enables detection
+  of even a single adapter base with low false-positive rate.
+counterfactual: Without palindrome mode, short partial adapter sequences at read ends—which
+  inherently cannot meet the minimum overlap requirement of simple mode—would remain
+  undetected, contaminating downstream alignment and assembly steps.
 enabling_conditions:
-- Paired-end sequencing data with positional relationship between forward and reverse reads
+- Paired-end sequencing data with positional relationship between forward and reverse
+  reads
 - Known adapter sequences supplied by the user for both simple and palindrome modes
-- Per-base quality scores available in FASTQ format to drive the maximum-information error-rate model
-- Computationally modest seed-based encoding (4-bit per base, 64-bit integer) enabling fast approximate
-  matching at NGS data scale
+- Per-base quality scores available in FASTQ format to drive the maximum-information
+  error-rate model
+- Computationally modest seed-based encoding (4-bit per base, 64-bit integer) enabling
+  fast approximate matching at NGS data scale
 problem_structure:
-  objects: Paired-end FASTQ reads (forward and reverse nucleotide sequences with per-base quality scores),
-    user-supplied adapter sequences, and a pipeline of ordered processing steps (adapter removal, sliding-window
-    or sliding-window-trimming, leading/trailing cut, quality cropping, maximum-information filtering).
-  unknown: The optimal trimming position along each read (or read pair) at which to cut contaminating
-    adapter bases and low-quality tails, while maximizing retained high-quality sequence.
-  constraints: Positional pairing between forward and reverse reads must be preserved; processing steps
-    must be composable in user-defined order; palindrome mode requires that valid portions of the pair
-    are exact reverse complements; adapter detection must tolerate sequencing errors within a user-specified
-    mismatch distance.
-  objective: Maximize the information content of retained reads by jointly optimizing retained length
-    (coverage), per-base error probability, and a length-threshold factor, subject to complete removal
-    of adapter contamination.
-  regime: Large-scale NGS preprocessing where millions of read pairs must be processed with modest per-read
-    computational overhead; read lengths typically 50–300 bases with adapter fragments as short as 1 base.
-  invariants: The positional correspondence between forward and reverse reads in paired files; the reverse-complement
-    relationship between valid portions of a read pair in palindrome mode; the deterministic mapping from
-    4-bit base encoding to popcount-based mismatch count (popcount equals exactly twice the number of
-    differing bases).
+  objects: Paired-end FASTQ reads (forward and reverse nucleotide sequences with per-base
+    quality scores), user-supplied adapter sequences, and a pipeline of ordered processing
+    steps (adapter removal, sliding-window or sliding-window-trimming, leading/trailing
+    cut, quality cropping, maximum-information filtering).
+  unknown: The optimal trimming position along each read (or read pair) at which to
+    cut contaminating adapter bases and low-quality tails, while maximizing retained
+    high-quality sequence.
+  constraints: Positional pairing between forward and reverse reads must be preserved;
+    processing steps must be composable in user-defined order; palindrome mode requires
+    that valid portions of the pair are exact reverse complements; adapter detection
+    must tolerate sequencing errors within a user-specified mismatch distance.
+  objective: Maximize the information content of retained reads by jointly optimizing
+    retained length (coverage), per-base error probability, and a length-threshold
+    factor, subject to complete removal of adapter contamination.
+  regime: Large-scale NGS preprocessing where millions of read pairs must be processed
+    with modest per-read computational overhead; read lengths typically 50–300 bases
+    with adapter fragments as short as 1 base.
+  invariants: The positional correspondence between forward and reverse reads in paired
+    files; the reverse-complement relationship between valid portions of a read pair
+    in palindrome mode; the deterministic mapping from 4-bit base encoding to popcount-based
+    mismatch count (popcount equals exactly twice the number of differing bases).
 failed_attempts:
 - approach: Shell pipeline chaining multiple single-purpose preprocessing tools
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The connection between corresponding reads in paired files would typically be lost during
-    pipeline chaining, requiring an additional reconciliation step to store singleton reads separately,
-    and processing steps could not assess the read pair as a unit.
+  why_it_failed: The connection between corresponding reads in paired files would
+    typically be lost during pipeline chaining, requiring an additional reconciliation
+    step to store singleton reads separately, and processing steps could not assess
+    the read pair as a unit.
   span: s:006
-- approach: Executing a series of tools in succession with intermediate files at each step
+- approach: Executing a series of tools in succession with intermediate files at each
+    step
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Creating intermediate files at each pipeline step introduced non-trivial I/O overhead
-    given the enormous data size, and every tool in the chain still needed pair-awareness built in individually,
-    which most lacked.
+  why_it_failed: Creating intermediate files at each pipeline step introduced non-trivial
+    I/O overhead given the enormous data size, and every tool in the chain still needed
+    pair-awareness built in individually, which most lacked.
   span: s:007
-- approach: Existing standalone NGS preprocessing tools not designed for paired-end data
+- approach: Existing standalone NGS preprocessing tools not designed for paired-end
+    data
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Most existing tools were not designed to work on paired-end data and could not offer
-    the desired flexibility of user-defined, repeatable processing step ordering, leaving no single tool
-    or combination that simultaneously delivered flexibility, correct paired-end handling, and high performance.
+  why_it_failed: Most existing tools were not designed to work on paired-end data
+    and could not offer the desired flexibility of user-defined, repeatable processing
+    step ordering, leaving no single tool or combination that simultaneously delivered
+    flexibility, correct paired-end handling, and high performance.
   span: s:008
 operator_interface:
   requires:
   - Input elements are organized into correlated pairs with a known positional relationship
   - A reference set of contaminating subsequences is supplied by the user
   - Per-element confidence or quality scores are available for each position
-  - A strictness or tolerance parameter is specified to balance retention against purity
+  - A strictness or tolerance parameter is specified to balance retention against
+    purity
   produces:
-  - Cleaned output elements with contaminating subsequences removed and quality-adaptive trimming applied
+  - Cleaned output elements with contaminating subsequences removed and quality-adaptive
+    trimming applied
   - Preserved pairing structure with correctly separated paired and singleton outputs
-  - A deterministic, order-flexible processing pipeline with no intermediate file creation
+  - A deterministic, order-flexible processing pipeline with no intermediate file
+    creation
   conflicts_with:
   - Input elements lack pairing structure (palindrome mode becomes inapplicable)
-  - Contamination is defined by positional barcodes rather than known subsequence identity
-  - The strictness parameter is left untuned, yielding suboptimal coverage-vs-error tradeoff
+  - Contamination is defined by positional barcodes rather than known subsequence
+    identity
+  - The strictness parameter is left untuned, yielding suboptimal coverage-vs-error
+    tradeoff
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A composable pipeline of interchangeable filtering steps is unified under a single pair-aware
-    execution context, where each step can operate on individual elements or on correlated element pairs,
-    and a novel detection mode exploits the reverse-complement symmetry between paired elements to identify
-    short contaminating subsequences that are individually undetectable.
+  abstract_form: 'A composable pipeline of interchangeable filtering steps is unified
+    under a single pair-aware execution context, where each step can operate on individual
+    elements or on correlated element pairs, and a novel detection mode exploits the
+    reverse-complement symmetry between paired elements to identify short contaminating
+    subsequences that are individually undetectable.
 
     '
-  before_state: 'A stream of sequential single-purpose filters, each operating on isolated elements, with
-    no mechanism to maintain or exploit correlations between paired elements; contaminating subsequences
-    shorter than a minimum overlap threshold are structurally invisible to any single-element detector.
+  before_state: 'A stream of sequential single-purpose filters, each operating on
+    isolated elements, with no mechanism to maintain or exploit correlations between
+    paired elements; contaminating subsequences shorter than a minimum overlap threshold
+    are structurally invisible to any single-element detector.
 
     '
-  obstacle: 'Composing multiple single-purpose filters in sequence loses the positional and structural
-    correlation between paired elements, forces intermediate materialization at each stage, and cannot
-    jointly assess a pair as a unit—making it impossible to detect short partial contaminants that lack
-    sufficient individual signal for standalone identification.
+  obstacle: 'Composing multiple single-purpose filters in sequence loses the positional
+    and structural correlation between paired elements, forces intermediate materialization
+    at each stage, and cannot jointly assess a pair as a unit—making it impossible
+    to detect short partial contaminants that lack sufficient individual signal for
+    standalone identification.
 
     '
-  transformation: '(1) All processing steps are unified into a single pipeline that maintains pair-awareness
-    throughout, eliminating intermediate file creation. (2) A palindrome detection mode prepends known
-    contaminant references to each element of a correlated pair, then aligns the two augmented sequences
-    against each other via global alignment scoring, so that a high-scoring alignment simultaneously confirms
-    reverse-complement symmetry of the valid portions and identifies the contaminant portions. (3) A multi-factor
-    adaptive threshold combines a logistic length score, a linear coverage score, and a probabilistic
-    error-rate score into a single trimming decision that tightens along the element length.
+  transformation: '(1) All processing steps are unified into a single pipeline that
+    maintains pair-awareness throughout, eliminating intermediate file creation. (2)
+    A palindrome detection mode prepends known contaminant references to each element
+    of a correlated pair, then aligns the two augmented sequences against each other
+    via global alignment scoring, so that a high-scoring alignment simultaneously
+    confirms reverse-complement symmetry of the valid portions and identifies the
+    contaminant portions. (3) A multi-factor adaptive threshold combines a logistic
+    length score, a linear coverage score, and a probabilistic error-rate score into
+    a single trimming decision that tightens along the element length.
 
     '
-  invariant_exploited: 'The reverse-complement (or more abstractly, the known algebraic duality) between
-    paired elements: if two elements are correlated by a fixed transformation, then prepending known reference
-    sequences and aligning the augmented pair converts a short-overlap detection problem into a longer
-    global alignment problem, amplifying the signal-to-noise ratio of contaminant identification.
+  invariant_exploited: 'The reverse-complement (or more abstractly, the known algebraic
+    duality) between paired elements: if two elements are correlated by a fixed transformation,
+    then prepending known reference sequences and aligning the augmented pair converts
+    a short-overlap detection problem into a longer global alignment problem, amplifying
+    the signal-to-noise ratio of contaminant identification.
 
     '
-  cost_paid: 'Palindrome mode requires paired input and is restricted to one specific contaminant topology
-    (read-through); the multi-factor threshold introduces a user-tunable strictness parameter that must
-    be calibrated per application; seed-based detection uses a fixed seed length that bounds the minimum
-    detectable mismatch window.
+  cost_paid: 'Palindrome mode requires paired input and is restricted to one specific
+    contaminant topology (read-through); the multi-factor threshold introduces a user-tunable
+    strictness parameter that must be calibrated per application; seed-based detection
+    uses a fixed seed length that bounds the minimum detectable mismatch window.
 
     '
   preconditions:
-  - Elements are organized into correlated pairs with a known structural relationship (e.g., reverse-complement
-    symmetry)
+  - Elements are organized into correlated pairs with a known structural relationship
+    (e.g., reverse-complement symmetry)
   - A finite, known set of contaminant reference subsequences is available
   - Per-position confidence or quality metadata accompanies each element
   - A strictness or tolerance parameter is specified for the adaptive threshold
   failure_modes:
-  - When input elements are unpaired, the palindrome detection mode is inapplicable and only the weaker
-    single-element detection remains
-  - When contamination is defined by positional or structural barcodes rather than known subsequence identity,
-    neither detection mode applies
-  - When the strictness parameter is poorly calibrated, the adaptive threshold either over-trims (losing
-    valid data) or under-trims (retaining noise)
-  - The seed-based detection uses a fixed-length seed, so contaminants shorter than the seed length or
-    with very high divergence cannot be detected by that mode alone
+  - When input elements are unpaired, the palindrome detection mode is inapplicable
+    and only the weaker single-element detection remains
+  - When contamination is defined by positional or structural barcodes rather than
+    known subsequence identity, neither detection mode applies
+  - When the strictness parameter is poorly calibrated, the adaptive threshold either
+    over-trims (losing valid data) or under-trims (retaining noise)
+  - The seed-based detection uses a fixed-length seed, so contaminants shorter than
+    the seed length or with very high divergence cannot be detected by that mode alone
 sources:
 - id: PMC-4103590
   title: 'Trimmomatic: a flexible trimmer for Illumina sequence data'
@@ -183,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

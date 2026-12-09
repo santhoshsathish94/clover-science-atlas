@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1905.09079
 kind: solved_problem
-title: Mobile obstacles accelerates and inhibits the bundle formation in two-patch colloidal particle
+title: Mobile obstacles accelerates and inhibits the bundle formation in two-patch
+  colloidal particle
 year: 2019
 streams:
 - chemistry
@@ -12,137 +13,160 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: ef9d139a0b88884031e638ba424f0c3458aed3431837302e2c62f0b974981db3
-one_sentence_insight: Mobile obstacles with isotropic attraction to bundle-forming particles but hard-sphere
-  repulsion among themselves inhibit bundles by saturating particle valencies.
-the_trick: Introduce a third particle type (M particles) with a 90° isotropic square-well patch that binds
-  to bundle-forming B particles, capping their available bonding sites. Crucially, M particles repel each
-  other via hard-sphere forces, preventing them from clustering into their own network and instead forcing
-  them to individually decorate B-particle surfaces, exhausting valencies that would otherwise drive chain-to-bundle
+one_sentence_insight: Mobile obstacles with isotropic attraction to bundle-forming
+  particles but hard-sphere repulsion among themselves inhibit bundles by saturating
+  particle valencies.
+the_trick: Introduce a third particle type (M particles) with a 90° isotropic square-well
+  patch that binds to bundle-forming B particles, capping their available bonding
+  sites. Crucially, M particles repel each other via hard-sphere forces, preventing
+  them from clustering into their own network and instead forcing them to individually
+  decorate B-particle surfaces, exhausting valencies that would otherwise drive chain-to-bundle
   transitions.
-counterfactual: Without hard-sphere repulsion among M particles, they self-cluster into networks that
-  reduce excluded volume for B particles, actually accelerating bundle formation rather than inhibiting
-  it. Without the specific isotropic attraction between M and B particles, obstacles merely slow aggregation
-  through passive geometric hindrance, nearly independent of obstacle concentration.
+counterfactual: Without hard-sphere repulsion among M particles, they self-cluster
+  into networks that reduce excluded volume for B particles, actually accelerating
+  bundle formation rather than inhibiting it. Without the specific isotropic attraction
+  between M and B particles, obstacles merely slow aggregation through passive geometric
+  hindrance, nearly independent of obstacle concentration.
 enabling_conditions:
-- M particles must have isotropic square-well attraction (ω = 90°) toward B particles to bind and saturate
-  their patches
-- M particles must exhibit hard-sphere repulsion among themselves to prevent self-clustering and ensure
-  individual valency capping
-- Obstacle concentration C_O must be sufficiently high (e.g., 0.5) to meaningfully block a large fraction
-  of B-particle patches
+- M particles must have isotropic square-well attraction (ω = 90°) toward B particles
+  to bind and saturate their patches
+- M particles must exhibit hard-sphere repulsion among themselves to prevent self-clustering
+  and ensure individual valency capping
+- Obstacle concentration C_O must be sufficiently high (e.g., 0.5) to meaningfully
+  block a large fraction of B-particle patches
 problem_structure:
-  objects: Two-patch colloidal B particles with anisotropic square-well attractions (patch width ω, depth
-    B_att) that self-assemble into chains and bundles; mobile M obstacle particles with isotropic patches
-    (ω = 90°) that bind B particles; immobile I obstacles with hard-sphere repulsion only.
-  unknown: The specific combination of intra-particle and inter-particle interaction rules for obstacles
-    that reliably inhibits the chain-to-bundle transition, quantified by the reduction factor in mean
-    non-patchy-particle contacts ⟨Z_NPI⟩.
-  constraints: B particles have fixed valency 2 (two patches of angular width ω ≤ 22.5°); M particles
-    must simultaneously attract B particles and repel each other; system is confined in a cubic box (L
-    = 50σ) with periodic boundaries; patch anisotropy governs whether chains or bundles form.
-  objective: Identify obstacle interaction rules that maximally inhibit bundle formation (minimize ⟨Z_NPI⟩
-    growth over time) and match experimentally observed inhibition factors.
-  regime: Colloidal suspension at moderate attraction strength (B_att ≥ 6) where chain-to-bundle transition
-    is kinetically accessible; obstacle fractions C_O up to 0.5; reduced times t/t₀ up to 1800.
-  invariants: Total particle number is conserved; each B particle has exactly 2 patches (valency 2); each
-    M particle has exactly 2 patches; hard-sphere core diameter σ is fixed for all particle types.
+  objects: Two-patch colloidal B particles with anisotropic square-well attractions
+    (patch width ω, depth B_att) that self-assemble into chains and bundles; mobile
+    M obstacle particles with isotropic patches (ω = 90°) that bind B particles; immobile
+    I obstacles with hard-sphere repulsion only.
+  unknown: The specific combination of intra-particle and inter-particle interaction
+    rules for obstacles that reliably inhibits the chain-to-bundle transition, quantified
+    by the reduction factor in mean non-patchy-particle contacts ⟨Z_NPI⟩.
+  constraints: B particles have fixed valency 2 (two patches of angular width ω ≤
+    22.5°); M particles must simultaneously attract B particles and repel each other;
+    system is confined in a cubic box (L = 50σ) with periodic boundaries; patch anisotropy
+    governs whether chains or bundles form.
+  objective: Identify obstacle interaction rules that maximally inhibit bundle formation
+    (minimize ⟨Z_NPI⟩ growth over time) and match experimentally observed inhibition
+    factors.
+  regime: Colloidal suspension at moderate attraction strength (B_att ≥ 6) where chain-to-bundle
+    transition is kinetically accessible; obstacle fractions C_O up to 0.5; reduced
+    times t/t₀ up to 1800.
+  invariants: Total particle number is conserved; each B particle has exactly 2 patches
+    (valency 2); each M particle has exactly 2 patches; hard-sphere core diameter
+    σ is fixed for all particle types.
 failed_attempts:
-- approach: Immobile hard-sphere obstacles (I particles) that only sterically hinder B particles
+- approach: Immobile hard-sphere obstacles (I particles) that only sterically hinder
+    B particles
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Immobile obstacles slow bundle kinetics through excluded-volume effects, but the slowdown
-    is nearly independent of obstacle fraction, indicating passive geometric hindrance rather than a targeted
-    inhibition mechanism that could be tuned or optimized.
+  why_it_failed: Immobile obstacles slow bundle kinetics through excluded-volume effects,
+    but the slowdown is nearly independent of obstacle fraction, indicating passive
+    geometric hindrance rather than a targeted inhibition mechanism that could be
+    tuned or optimized.
   span: s:013
-- approach: Mobile obstacles with inter-particle attraction and hard-sphere repulsion toward B particles
+- approach: Mobile obstacles with inter-particle attraction and hard-sphere repulsion
+    toward B particles
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Mobile obstacles with inter-particle attraction form their own clusters, which reduces
-    the excluded volume experienced by B particles and actually accelerates bundle formation slightly
-    rather than inhibiting it, representing a regime reversal of the intended effect.
+  why_it_failed: Mobile obstacles with inter-particle attraction form their own clusters,
+    which reduces the excluded volume experienced by B particles and actually accelerates
+    bundle formation slightly rather than inhibiting it, representing a regime reversal
+    of the intended effect.
   span: s:016
-- approach: Experimental inhibitors (small molecules, vitamins, metal chelators, nanoparticles) applied
-    to protein fibrillization
+- approach: Experimental inhibitors (small molecules, vitamins, metal chelators, nanoparticles)
+    applied to protein fibrillization
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Experimental inhibitors interact in a non-specific manner with bundle-forming particles,
-    making it impossible to identify which specific interaction rules—attraction, repulsion, mobility,
-    patch geometry—actually govern suppression of bundle formation.
+  why_it_failed: Experimental inhibitors interact in a non-specific manner with bundle-forming
+    particles, making it impossible to identify which specific interaction rules—attraction,
+    repulsion, mobility, patch geometry—actually govern suppression of bundle formation.
   span: s:005
 operator_interface:
   requires:
   - A target population of agents with finite valency (bounded binding sites per agent)
-  - A secondary agent population whose intra-species interaction is hard-sphere repulsive (preventing
-    secondary network formation)
-  - A cross-species binding interaction with angular or geometric selectivity sufficient to saturate target
-    valencies
-  - Obstacle-to-target concentration ratio C_O large enough that blocked_fraction approaches the inhibition
-    threshold
+  - A secondary agent population whose intra-species interaction is hard-sphere repulsive
+    (preventing secondary network formation)
+  - A cross-species binding interaction with angular or geometric selectivity sufficient
+    to saturate target valencies
+  - Obstacle-to-target concentration ratio C_O large enough that blocked_fraction
+    approaches the inhibition threshold
   produces:
-  - Suppression of higher-order assembly (bundle/fibre) formation by capping target valency
-  - Quantitative reduction factor in non-patchy-interaction metric proportional to blocked patch fraction
+  - Suppression of higher-order assembly (bundle/fibre) formation by capping target
+    valency
+  - Quantitative reduction factor in non-patchy-interaction metric proportional to
+    blocked patch fraction
   - Preservation of primary (linear/chain) assembly up to the valency-saturation threshold
   conflicts_with:
-  - If secondary agents exhibit inter-species attraction, they form their own networks and accelerate
-    rather than inhibit target assembly
-  - If secondary agents only sterically repel (no binding), the effect reduces to weak geometric slowing
-    nearly independent of concentration
-  - If C_O is too low, insufficient valency is blocked and bundle nucleation proceeds unimpeded
+  - If secondary agents exhibit inter-species attraction, they form their own networks
+    and accelerate rather than inhibit target assembly
+  - If secondary agents only sterically repel (no binding), the effect reduces to
+    weak geometric slowing nearly independent of concentration
+  - If C_O is too low, insufficient valency is blocked and bundle nucleation proceeds
+    unimpeded
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Introduce a secondary agent population that selectively binds to and saturates the finite
-    binding sites of target agents while repelling its own kind, thereby capping target valency and preventing
-    higher-order assembly without merely slowing kinetics through passive geometric hindrance.
+  abstract_form: 'Introduce a secondary agent population that selectively binds to
+    and saturates the finite binding sites of target agents while repelling its own
+    kind, thereby capping target valency and preventing higher-order assembly without
+    merely slowing kinetics through passive geometric hindrance.
 
     '
-  before_state: 'A population of agents each possessing a finite number of binding sites (valency V),
-    free to form multi-directional bonds with each other, leading to uncontrolled higher-order cluster
-    (bundle/fibre) nucleation and growth over time.
+  before_state: 'A population of agents each possessing a finite number of binding
+    sites (valency V), free to form multi-directional bonds with each other, leading
+    to uncontrolled higher-order cluster (bundle/fibre) nucleation and growth over
+    time.
 
     '
-  obstacle: 'The target agents'' binding sites are consumed by same-species bonds that drive uncontrolled
-    higher-order assembly; passive steric exclusion (immobile or non-binding obstacles) slows kinetics
-    only weakly and nearly independent of obstacle concentration, failing to selectively suppress the
-    assembly transition.
+  obstacle: 'The target agents'' binding sites are consumed by same-species bonds
+    that drive uncontrolled higher-order assembly; passive steric exclusion (immobile
+    or non-binding obstacles) slows kinetics only weakly and nearly independent of
+    obstacle concentration, failing to selectively suppress the assembly transition.
 
     '
-  transformation: 'Add a secondary mobile agent population with (i) isotropic or wide-angular binding
-    affinity to target agents'' patches, (ii) hard-sphere self-repulsion preventing secondary network
-    formation, and (iii) sufficient concentration to saturate a controlled fraction of target valencies.
-    Each secondary agent binds up to V secondary-agent slots on target agents, converting free target
-    patches into blocked patches and raising the kinetic barrier for bundle nucleation.
+  transformation: 'Add a secondary mobile agent population with (i) isotropic or wide-angular
+    binding affinity to target agents'' patches, (ii) hard-sphere self-repulsion preventing
+    secondary network formation, and (iii) sufficient concentration to saturate a
+    controlled fraction of target valencies. Each secondary agent binds up to V secondary-agent
+    slots on target agents, converting free target patches into blocked patches and
+    raising the kinetic barrier for bundle nucleation.
 
     '
-  invariant_exploited: 'Valency conservation: the total number of binding sites on target agents is fixed
-    (N_target × V); each bound secondary agent permanently consumes one or more of these sites, so the
-    fraction of free target patches decreases linearly with obstacle concentration, directly suppressing
-    the probability of multi-patch bundle nucleation.
+  invariant_exploited: 'Valency conservation: the total number of binding sites on
+    target agents is fixed (N_target × V); each bound secondary agent permanently
+    consumes one or more of these sites, so the fraction of free target patches decreases
+    linearly with obstacle concentration, directly suppressing the probability of
+    multi-patch bundle nucleation.
 
     '
-  cost_paid: 'Requires a third particle/agent species with specific interaction rules (cross-species binding
-    + self-repulsion); the secondary agents are permanently consumed in blocking target bonds (no catalytic
-    turnover); quantitative inhibition scales with C_O but is bounded by the ratio of secondary-agent
-    valency to target-agent valency.
+  cost_paid: 'Requires a third particle/agent species with specific interaction rules
+    (cross-species binding + self-repulsion); the secondary agents are permanently
+    consumed in blocking target bonds (no catalytic turnover); quantitative inhibition
+    scales with C_O but is bounded by the ratio of secondary-agent valency to target-agent
+    valency.
 
     '
   preconditions:
   - Target agents must have finite, countable valency (binding sites per agent)
-  - Secondary agents must bind to target agents via a selective interaction (not merely steric exclusion)
-  - Secondary agents must exhibit hard-sphere or equivalent self-repulsion to prevent their own network
-    formation
-  - Obstacle-to-target concentration ratio must be non-negligible relative to the valency ratio
+  - Secondary agents must bind to target agents via a selective interaction (not merely
+    steric exclusion)
+  - Secondary agents must exhibit hard-sphere or equivalent self-repulsion to prevent
+    their own network formation
+  - Obstacle-to-target concentration ratio must be non-negligible relative to the
+    valency ratio
   failure_modes:
-  - If secondary agents attract each other, they form competing networks that reduce excluded volume around
-    targets and accelerate rather than inhibit assembly
-  - If secondary agents only sterically repel without binding, the inhibition degenerates to weak geometric
-    slowing nearly independent of concentration
-  - If secondary-agent valency is much lower than target-agent valency, a large C_O is needed for meaningful
-    valency saturation, potentially impractical
-  - If binding is reversible with fast off-rates, secondary agents detach and free patches are regenerated,
-    reducing steady-state inhibition
+  - If secondary agents attract each other, they form competing networks that reduce
+    excluded volume around targets and accelerate rather than inhibit assembly
+  - If secondary agents only sterically repel without binding, the inhibition degenerates
+    to weak geometric slowing nearly independent of concentration
+  - If secondary-agent valency is much lower than target-agent valency, a large C_O
+    is needed for meaningful valency saturation, potentially impractical
+  - If binding is reversible with fast off-rates, secondary agents detach and free
+    patches are regenerated, reducing steady-state inhibition
 sources:
 - id: ARXIV-1905.09079
-  title: Mobile obstacles accelerates and inhibits the bundle formation in two-patch colloidal particle
+  title: Mobile obstacles accelerates and inhibits the bundle formation in two-patch
+    colloidal particle
   url: https://arxiv.org/abs/1905.09079
 solves:
 - P-mobile-obstacles-accelerates-and-inhibits-the-bundle-for
@@ -183,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,130 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 92c86fc3c401b7a6d2bffd276c82eecd3b7d288f4e08764e7eed2903ab31ce47
-one_sentence_insight: The full joint distribution of transmission eigenvalues through a chaotic mesoscopic
-  conductor maps exactly onto a one-dimensional log-gas with logarithmic repulsion and a geometry-dependent
-  confining potential.
-the_trick: Treat the scattering matrix as a random matrix drawn from a symmetry-constrained circular ensemble,
-  then apply a polar decomposition that separates transmission eigenvalues from unitary degrees of freedom.
-  Integrating out the unitary matrices yields a joint eigenvalue distribution identical to a Coulomb gas
-  Gibbs measure, so all transport statistics reduce to classical log-gas equilibrium calculations.
-counterfactual: Without the scattering-matrix ensemble mapping, computing the full distribution P({T_n})—not
-  just its low-order moments—would require intractable direct Hamiltonian averaging over chaotic eigenstates,
-  leaving only perturbative moment expansions accessible.
+one_sentence_insight: The full joint distribution of transmission eigenvalues through
+  a chaotic mesoscopic conductor maps exactly onto a one-dimensional log-gas with
+  logarithmic repulsion and a geometry-dependent confining potential.
+the_trick: Treat the scattering matrix as a random matrix drawn from a symmetry-constrained
+  circular ensemble, then apply a polar decomposition that separates transmission
+  eigenvalues from unitary degrees of freedom. Integrating out the unitary matrices
+  yields a joint eigenvalue distribution identical to a Coulomb gas Gibbs measure,
+  so all transport statistics reduce to classical log-gas equilibrium calculations.
+counterfactual: Without the scattering-matrix ensemble mapping, computing the full
+  distribution P({T_n})—not just its low-order moments—would require intractable direct
+  Hamiltonian averaging over chaotic eigenstates, leaving only perturbative moment
+  expansions accessible.
 enabling_conditions:
-- The conductor is phase-coherent and chaotic (or disordered) so that the scattering matrix is well-approximated
-  by a random matrix from a symmetry-class ensemble.
-- Time-reversal and spin-rotation symmetries classify the ensemble into one of three Dyson indices (beta
-  = 1, 2, 4), fixing the eigenvalue repulsion exponent.
-- The system is connected to exactly two electron reservoirs, making the Landauer-Büttiker conductance
-  a simple sum over transmission eigenvalues.
-- The invariant (Haar) measure on the unitary group factorizes cleanly under polar decomposition, allowing
-  unitary degrees of freedom to be integrated out analytically.
+- The conductor is phase-coherent and chaotic (or disordered) so that the scattering
+  matrix is well-approximated by a random matrix from a symmetry-class ensemble.
+- Time-reversal and spin-rotation symmetries classify the ensemble into one of three
+  Dyson indices (beta = 1, 2, 4), fixing the eigenvalue repulsion exponent.
+- The system is connected to exactly two electron reservoirs, making the Landauer-Büttiker
+  conductance a simple sum over transmission eigenvalues.
+- The invariant (Haar) measure on the unitary group factorizes cleanly under polar
+  decomposition, allowing unitary degrees of freedom to be integrated out analytically.
 problem_structure:
-  objects: Scattering matrix S drawn from a symmetry-constrained random-matrix ensemble; transmission
-    eigenvalues T_n in [0,1]; unitary matrices U, V, U', V' from polar decomposition; Dyson index beta
-    encoding symmetry class.
-  unknown: The full joint probability distribution P({T_n}) of transmission eigenvalues, and all linear-statistic
-    observables (conductance, its fluctuations, weak-localization corrections, shot noise) derived from
-    it.
-  constraints: Unitarity of S (probability conservation); symmetry constraints (orthogonal, unitary, or
-    symplectic) fixing beta; eigenvalues confined to [0,1]; for tunnel barriers the Poisson kernel replaces
-    the uniform circular ensemble.
-  objective: Derive the exact joint eigenvalue distribution as a log-gas Gibbs measure, then extract large-N
-    density and variance of linear statistics to compute all transport observables in closed form.
-  regime: Mesoscopic regime where the sample dimension is comparable to or smaller than the phase-coherence
-    length; for disordered wires, the localized-to-diffusive crossover regime governed by the DMPK equation;
-    large-N limit for universal fluctuation results.
-  invariants: The Dyson symmetry index beta is conserved (set by time-reversal and spin-rotation symmetries);
-    total number of open channels N is fixed; the Haar measure on the unitary group is invariant under
-    unitary conjugation; the log-gas coupling constant beta controls the eigenvalue repulsion strength
-    universally.
+  objects: Scattering matrix S drawn from a symmetry-constrained random-matrix ensemble;
+    transmission eigenvalues T_n in [0,1]; unitary matrices U, V, U', V' from polar
+    decomposition; Dyson index beta encoding symmetry class.
+  unknown: The full joint probability distribution P({T_n}) of transmission eigenvalues,
+    and all linear-statistic observables (conductance, its fluctuations, weak-localization
+    corrections, shot noise) derived from it.
+  constraints: Unitarity of S (probability conservation); symmetry constraints (orthogonal,
+    unitary, or symplectic) fixing beta; eigenvalues confined to [0,1]; for tunnel
+    barriers the Poisson kernel replaces the uniform circular ensemble.
+  objective: Derive the exact joint eigenvalue distribution as a log-gas Gibbs measure,
+    then extract large-N density and variance of linear statistics to compute all
+    transport observables in closed form.
+  regime: Mesoscopic regime where the sample dimension is comparable to or smaller
+    than the phase-coherence length; for disordered wires, the localized-to-diffusive
+    crossover regime governed by the DMPK equation; large-N limit for universal fluctuation
+    results.
+  invariants: The Dyson symmetry index beta is conserved (set by time-reversal and
+    spin-rotation symmetries); total number of open channels N is fixed; the Haar
+    measure on the unitary group is invariant under unitary conjugation; the log-gas
+    coupling constant beta controls the eigenvalue repulsion strength universally.
 failed_attempts:
-- approach: Direct Hamiltonian ensemble averaging (Verbaarschot-Weidenmüller-Zirnbauer 1985; Iida-Weidenmüller-Zuk
-    1990)
+- approach: Direct Hamiltonian ensemble averaging (Verbaarschot-Weidenmüller-Zirnbauer
+    1985; Iida-Weidenmüller-Zuk 1990)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: This approach computes correlators of scattering matrix elements and low-order conductance
-    moments directly from the Hamiltonian ensemble, but it cannot access the full joint distribution function
-    P({T_n}), leaving the complete statistical structure of transmission eigenvalues out of reach.
+  why_it_failed: This approach computes correlators of scattering matrix elements
+    and low-order conductance moments directly from the Hamiltonian ensemble, but
+    it cannot access the full joint distribution function P({T_n}), leaving the complete
+    statistical structure of transmission eigenvalues out of reach.
   span: s:014
 - approach: Efetov's supersymmetric nonlinear sigma-model field theory (1982, 1983)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The supersymmetric method provides a field-theoretic route to disorder averaging but
-    is technically formidable, requiring Grassmann and commuting replica variables, and does not naturally
-    expose the log-gas structure that makes the full distribution analytically tractable.
+  why_it_failed: The supersymmetric method provides a field-theoretic route to disorder
+    averaging but is technically formidable, requiring Grassmann and commuting replica
+    variables, and does not naturally expose the log-gas structure that makes the
+    full distribution analytically tractable.
   span: s:014
 operator_interface:
   requires:
-  - A system whose observable reduces to a sum of eigenvalues of a positive-definite matrix in [0,1]
-  - A symmetry class (beta = 1, 2, 4) identifiable from discrete symmetries of the underlying problem
-  - A scattering or transfer matrix whose statistical ensemble is either uniform (circular) or governed
-    by a known kernel (e.g., Poisson)
+  - A system whose observable reduces to a sum of eigenvalues of a positive-definite
+    matrix in [0,1]
+  - A symmetry class (beta = 1, 2, 4) identifiable from discrete symmetries of the
+    underlying problem
+  - A scattering or transfer matrix whose statistical ensemble is either uniform (circular)
+    or governed by a known kernel (e.g., Poisson)
   produces:
-  - Full joint probability distribution of eigenvalues as a log-gas with tunable pair repulsion exponent
-    beta and confining potential
-  - All moments and linear-statistic variances of additive observables via the large-N equilibrium density
-  - Universal fluctuation magnitudes independent of microscopic disorder parameters in the appropriate
-    scaling limit
+  - Full joint probability distribution of eigenvalues as a log-gas with tunable pair
+    repulsion exponent beta and confining potential
+  - All moments and linear-statistic variances of additive observables via the large-N
+    equilibrium density
+  - Universal fluctuation magnitudes independent of microscopic disorder parameters
+    in the appropriate scaling limit
   conflicts_with:
-  - Geometries where the system length is comparable to or smaller than the transverse dimension (breaks
-    1D scattering-matrix factorization)
-  - Problems where eigenvalue correlations at three or more distinct external parameters are needed (Markov/Brownian-motion
-    model fails)
-  - Systems where the scattering matrix ensemble is not symmetry-constrained or lacks a known invariant
-    measure
+  - Geometries where the system length is comparable to or smaller than the transverse
+    dimension (breaks 1D scattering-matrix factorization)
+  - Problems where eigenvalue correlations at three or more distinct external parameters
+    are needed (Markov/Brownian-motion model fails)
+  - Systems where the scattering matrix ensemble is not symmetry-constrained or lacks
+    a known invariant measure
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: ensemble_to_effective_model_mapping
-  abstract_form: 'Map a high-dimensional random-matrix scattering problem onto an equivalent one-dimensional
-    classical log-gas of repelling particles, where the pair interaction is logarithmic and the confining
-    potential encodes all system-specific information, reducing the full joint eigenvalue distribution
-    to a solvable equilibrium problem.
+  abstract_form: 'Map a high-dimensional random-matrix scattering problem onto an
+    equivalent one-dimensional classical log-gas of repelling particles, where the
+    pair interaction is logarithmic and the confining potential encodes all system-specific
+    information, reducing the full joint eigenvalue distribution to a solvable equilibrium
+    problem.
 
     '
-  before_state: 'A random matrix drawn from a symmetry-constrained ensemble on a compact group, with coupled
-    matrix elements whose joint distribution is intractable to compute directly from the underlying Hamiltonian
-    or microscopic model.
+  before_state: 'A random matrix drawn from a symmetry-constrained ensemble on a compact
+    group, with coupled matrix elements whose joint distribution is intractable to
+    compute directly from the underlying Hamiltonian or microscopic model.
 
     '
-  obstacle: 'Direct averaging over chaotic eigenstates of the Hamiltonian yields only low-order moments;
-    the full joint distribution of eigenvalues cannot be obtained because the matrix elements are coupled
-    through the unitarity constraint and the high-dimensional integration over the group manifold does
-    not factorize.
+  obstacle: 'Direct averaging over chaotic eigenstates of the Hamiltonian yields only
+    low-order moments; the full joint distribution of eigenvalues cannot be obtained
+    because the matrix elements are coupled through the unitarity constraint and the
+    high-dimensional integration over the group manifold does not factorize.
 
     '
-  transformation: 'Apply polar decomposition to separate eigenvalues from unitary degrees of freedom,
-    integrate out the unitary matrices using the invariant (Haar) measure, then perform a bijective change
-    of variables mapping eigenvalues to particle positions in a 1D log-gas with pair potential -ln|lambda
-    - lambda''| and a confining potential determined by the ensemble parameters.
+  transformation: 'Apply polar decomposition to separate eigenvalues from unitary
+    degrees of freedom, integrate out the unitary matrices using the invariant (Haar)
+    measure, then perform a bijective change of variables mapping eigenvalues to particle
+    positions in a 1D log-gas with pair potential -ln|lambda - lambda''| and a confining
+    potential determined by the ensemble parameters.
 
     '
-  invariant_exploited: 'The invariance of the ensemble measure under group multiplication (Haar measure)
-    allows exact factorization of the joint distribution into eigenvalue and unitary parts; the resulting
-    eigenvalue repulsion exponent beta is fixed by the discrete symmetry class (time-reversal and spin-rotation
-    symmetries).
+  invariant_exploited: 'The invariance of the ensemble measure under group multiplication
+    (Haar measure) allows exact factorization of the joint distribution into eigenvalue
+    and unitary parts; the resulting eigenvalue repulsion exponent beta is fixed by
+    the discrete symmetry class (time-reversal and spin-rotation symmetries).
 
     '
-  cost_paid: 'The mapping is exact only within the assumed ensemble; for systems with tunnel barriers
-    the circular ensemble must be replaced by a Poisson kernel, and for finite-length wires a length-dependent
-    evolution equation (DMPK) must supplement the static distribution. The large-N equilibrium approximation
-    for the density is asymptotic.
+  cost_paid: 'The mapping is exact only within the assumed ensemble; for systems with
+    tunnel barriers the circular ensemble must be replaced by a Poisson kernel, and
+    for finite-length wires a length-dependent evolution equation (DMPK) must supplement
+    the static distribution. The large-N equilibrium approximation for the density
+    is asymptotic.
 
     '
   preconditions:
-  - The observable of interest must be expressible as a linear statistic of eigenvalues of a positive-definite
-    matrix in [0,1]
-  - The random matrix must belong to a symmetry-constrained ensemble with a known invariant measure (circular
-    ensemble or Poisson kernel)
-  - The system must be effectively one-dimensional in its scattering geometry (length >> transverse dimension)
+  - The observable of interest must be expressible as a linear statistic of eigenvalues
+    of a positive-definite matrix in [0,1]
+  - The random matrix must belong to a symmetry-constrained ensemble with a known
+    invariant measure (circular ensemble or Poisson kernel)
+  - The system must be effectively one-dimensional in its scattering geometry (length
+    >> transverse dimension)
   failure_modes:
-  - In thin-film or bulk geometries where length is comparable to width, the 1D scattering-matrix factorization
-    breaks down and the log-gas mapping does not apply
-  - When correlations at three or more distinct values of an external parameter (e.g., magnetic field)
-    are required, the Markovian Brownian-motion model for level correlations fails
-  - For strongly interacting systems where the single-particle scattering matrix is not the relevant object,
-    the entire RMT framework does not apply
+  - In thin-film or bulk geometries where length is comparable to width, the 1D scattering-matrix
+    factorization breaks down and the log-gas mapping does not apply
+  - When correlations at three or more distinct values of an external parameter (e.g.,
+    magnetic field) are required, the Markovian Brownian-motion model for level correlations
+    fails
+  - For strongly interacting systems where the single-particle scattering matrix is
+    not the relevant object, the entire RMT framework does not apply
 sources:
 - id: W2092583264
   title: Random-matrix theory of quantum transport
@@ -182,6 +196,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

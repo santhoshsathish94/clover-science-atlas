@@ -12,147 +12,168 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: b39420510c7fd093d2d92fa0ff7d48e6c7ef1c0479aad88ce1edcca40e395a4e
-one_sentence_insight: Quantum shell effects in the valence-electron gas compete with geometric packing
-  for small supported sodium clusters, producing structural and thermodynamic signatures a classical potential
-  cannot reproduce.
-the_trick: Replace the classical Gupta interatomic potential with an ab initio density-functional (Kohn-Sham)
-  treatment of intracluster interactions while keeping the surface as an idealized smooth plane with a
-  tunable Lennard-Jones 9/3 external potential. Then run basin-hopping global optimization and thermodynamic
-  MD directly at the DFT level, using a two-stage strategy that seeds expensive KS searches from fast
-  SMA candidate structures.
-counterfactual: Without the quantum treatment, the classical SMA potential yields purely geometric triangular-lattice
-  packing with sawtooth dissociation energies driven by nearest-neighbor bond counting, missing the consistent
-  odd-even oscillation and shell-closure signatures that arise from fermionic electron shells. Structural
-  isomers found only by the quantum potential energy surface are never discovered by classical search
-  even after 10⁵–10⁶ hops.
+one_sentence_insight: Quantum shell effects in the valence-electron gas compete with
+  geometric packing for small supported sodium clusters, producing structural and
+  thermodynamic signatures a classical potential cannot reproduce.
+the_trick: Replace the classical Gupta interatomic potential with an ab initio density-functional
+  (Kohn-Sham) treatment of intracluster interactions while keeping the surface as
+  an idealized smooth plane with a tunable Lennard-Jones 9/3 external potential. Then
+  run basin-hopping global optimization and thermodynamic MD directly at the DFT level,
+  using a two-stage strategy that seeds expensive KS searches from fast SMA candidate
+  structures.
+counterfactual: Without the quantum treatment, the classical SMA potential yields
+  purely geometric triangular-lattice packing with sawtooth dissociation energies
+  driven by nearest-neighbor bond counting, missing the consistent odd-even oscillation
+  and shell-closure signatures that arise from fermionic electron shells. Structural
+  isomers found only by the quantum potential energy surface are never discovered
+  by classical search even after 10⁵–10⁶ hops.
 enabling_conditions:
-- Two-stage basin-hopping strategy that seeds expensive KS-soft searches from fast SMA candidate structures,
-  making DFT-level global optimization tractable for N = 4–22.
-- Idealized smooth-plane surface model with a single tunable parameter (LJ well depth ε) that cleanly
-  separates cluster-surface interaction strength from intracluster quantum effects.
-- Isokinetic Born-Oppenheimer MD with slow-heating protocol and canonical multiple-histogram fitting to
-  extract density of states and specific heat at the DFT level.
+- Two-stage basin-hopping strategy that seeds expensive KS-soft searches from fast
+  SMA candidate structures, making DFT-level global optimization tractable for N =
+  4–22.
+- Idealized smooth-plane surface model with a single tunable parameter (LJ well depth
+  ε) that cleanly separates cluster-surface interaction strength from intracluster
+  quantum effects.
+- Isokinetic Born-Oppenheimer MD with slow-heating protocol and canonical multiple-histogram
+  fitting to extract density of states and specific heat at the DFT level.
 problem_structure:
-  objects: Small sodium clusters (N = 4–22 atoms) supported on an idealized flat surface, modeled as interacting
-    ions whose intracluster bonding is treated either classically (Gupta SMA) or quantum-mechanically
-    (KS-LDA/GGA with pseudopotentials). The surface is a Lennard-Jones 9/3 external potential with tunable
-    well depth ε.
-  unknown: Ground-state geometries, dissociation energies, specific-heat curves, and melting behavior
-    of supported Na clusters as functions of cluster size N and surface coupling strength ε, and how quantum
-    shell effects reshape the potential-energy surface relative to classical geometric packing.
-  constraints: Clusters are constrained near the LJ minimum at distance σ = 0.3 nm above the surface.
-    Intracluster interactions must respect fermionic spin-pairing symmetry (odd-N clusters have unpaired
-    spin). The surface is structureless and rigid; only vertical and lateral cluster degrees of freedom
-    are active.
-  objective: Identify ground-state structures and thermodynamic signatures (dissociation-energy sawtooth
-    phase, specific-heat peaks, melting transitions) and determine whether quantum shell closures or geometric
-    packing dominates as a function of N and ε.
-  regime: Small-cluster regime (N = 4–22), near-degenerate potential-energy surfaces with many local minima,
-    finite-temperature thermodynamics below and above the melting transition, and tunable cluster-surface
-    coupling from free (ε = 0) to strongly bound (ε = 0.5 eV).
-  invariants: Total number of atoms N is conserved during structural optimization and MD. Spin-pairing
-    parity (even vs. odd N) is a topological invariant that determines the quantum dissociation-energy
-    sawtooth phase regardless of geometry. The surface interaction well depth ε is held fixed within each
-    simulation series.
+  objects: Small sodium clusters (N = 4–22 atoms) supported on an idealized flat surface,
+    modeled as interacting ions whose intracluster bonding is treated either classically
+    (Gupta SMA) or quantum-mechanically (KS-LDA/GGA with pseudopotentials). The surface
+    is a Lennard-Jones 9/3 external potential with tunable well depth ε.
+  unknown: Ground-state geometries, dissociation energies, specific-heat curves, and
+    melting behavior of supported Na clusters as functions of cluster size N and surface
+    coupling strength ε, and how quantum shell effects reshape the potential-energy
+    surface relative to classical geometric packing.
+  constraints: Clusters are constrained near the LJ minimum at distance σ = 0.3 nm
+    above the surface. Intracluster interactions must respect fermionic spin-pairing
+    symmetry (odd-N clusters have unpaired spin). The surface is structureless and
+    rigid; only vertical and lateral cluster degrees of freedom are active.
+  objective: Identify ground-state structures and thermodynamic signatures (dissociation-energy
+    sawtooth phase, specific-heat peaks, melting transitions) and determine whether
+    quantum shell closures or geometric packing dominates as a function of N and ε.
+  regime: Small-cluster regime (N = 4–22), near-degenerate potential-energy surfaces
+    with many local minima, finite-temperature thermodynamics below and above the
+    melting transition, and tunable cluster-surface coupling from free (ε = 0) to
+    strongly bound (ε = 0.5 eV).
+  invariants: Total number of atoms N is conserved during structural optimization
+    and MD. Spin-pairing parity (even vs. odd N) is a topological invariant that determines
+    the quantum dissociation-energy sawtooth phase regardless of geometry. The surface
+    interaction well depth ε is held fixed within each simulation series.
 failed_attempts:
-- approach: Classical molecular dynamics with parametric interatomic potentials (Lennard-Jones or Morse-type)
-    for thermodynamic properties of supported clusters
+- approach: Classical molecular dynamics with parametric interatomic potentials (Lennard-Jones
+    or Morse-type) for thermodynamic properties of supported clusters
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These classical approaches capture geometric packing effects but completely miss the
-    fermionic shell structure of the valence-electron gas, which is particularly pronounced at small cluster
-    sizes, making them incapable of reproducing odd-even dissociation-energy oscillations or shell-closure
-    signatures.
+  why_it_failed: These classical approaches capture geometric packing effects but
+    completely miss the fermionic shell structure of the valence-electron gas, which
+    is particularly pronounced at small cluster sizes, making them incapable of reproducing
+    odd-even dissociation-energy oscillations or shell-closure signatures.
   span: s:009
-- approach: SMA (second-moment approximation) Gupta potential for global optimization of supported Na
-    clusters
+- approach: SMA (second-moment approximation) Gupta potential for global optimization
+    of supported Na clusters
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The SMA Gupta potential favors purely geometrical packing on a triangular lattice, producing
-    dissociation-energy sawtooth patterns driven by nearest-neighbor bond counting rather than electronic
-    shell closures, and its potential-energy surface never reveals structural isomers that the quantum
-    treatment identifies as ground states.
+  why_it_failed: The SMA Gupta potential favors purely geometrical packing on a triangular
+    lattice, producing dissociation-energy sawtooth patterns driven by nearest-neighbor
+    bond counting rather than electronic shell closures, and its potential-energy
+    surface never reveals structural isomers that the quantum treatment identifies
+    as ground states.
   span: s:021
-- approach: Direct DFT-based thermodynamic simulations at large cluster sizes (hundreds of atoms)
+- approach: Direct DFT-based thermodynamic simulations at large cluster sizes (hundreds
+    of atoms)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: DFT-based thermodynamic simulations are orders of magnitude more expensive than classical
-    MD, making them computationally infeasible for the large clusters (hundreds of atoms) studied in prior
-    work, though they had been successfully applied to smaller free clusters.
+  why_it_failed: DFT-based thermodynamic simulations are orders of magnitude more
+    expensive than classical MD, making them computationally infeasible for the large
+    clusters (hundreds of atoms) studied in prior work, though they had been successfully
+    applied to smaller free clusters.
   span: s:009
 operator_interface:
   requires:
-  - A many-body system whose ground-state energy landscape is shaped by quantum shell structure (fermionic
-    or bosonic) that a classical pairwise potential cannot reproduce
-  - A tunable external parameter (e.g., coupling strength to an environment) that can be swept to drive
-    structural or thermodynamic transitions
-  - A two-stage optimization pipeline where a fast approximate model seeds a slow high-fidelity model
-    (funnel structure in configuration space)
+  - A many-body system whose ground-state energy landscape is shaped by quantum shell
+    structure (fermionic or bosonic) that a classical pairwise potential cannot reproduce
+  - A tunable external parameter (e.g., coupling strength to an environment) that
+    can be swept to drive structural or thermodynamic transitions
+  - A two-stage optimization pipeline where a fast approximate model seeds a slow
+    high-fidelity model (funnel structure in configuration space)
   produces:
-  - Quantum-shell-resolved ground-state structures and dissociation energies with correct odd-even parity
-    signatures
-  - Specific-heat curves and melting transitions that reflect electronic shell closures rather than purely
-    geometric magic numbers
+  - Quantum-shell-resolved ground-state structures and dissociation energies with
+    correct odd-even parity signatures
+  - Specific-heat curves and melting transitions that reflect electronic shell closures
+    rather than purely geometric magic numbers
   - Structural phase diagrams as a function of the tunable external parameter
   conflicts_with:
-  - System sizes where DFT cost scales prohibitively (beyond ~20–30 atoms for routine thermodynamic MD)
-  - Systems where the external environment cannot be idealized as a smooth featureless potential (e.g.,
-    strongly corrugated or chemically reactive surfaces)
+  - System sizes where DFT cost scales prohibitively (beyond ~20–30 atoms for routine
+    thermodynamic MD)
+  - Systems where the external environment cannot be idealized as a smooth featureless
+    potential (e.g., strongly corrugated or chemically reactive surfaces)
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Replace a classical pairwise energy model with a quantum-mechanical variational energy
-    functional for intra-body interactions while retaining a tunable external confining potential, then
-    perform multi-stage basin-hopping global optimization and thermodynamic sampling at the quantum level
-    to resolve shell-structure-driven phenomena invisible to the classical model.
+  abstract_form: 'Replace a classical pairwise energy model with a quantum-mechanical
+    variational energy functional for intra-body interactions while retaining a tunable
+    external confining potential, then perform multi-stage basin-hopping global optimization
+    and thermodynamic sampling at the quantum level to resolve shell-structure-driven
+    phenomena invisible to the classical model.
 
     '
-  before_state: 'A many-body system of N interacting units whose ground-state energy landscape is governed
-    by a classical pairwise potential that captures geometric packing but is blind to quantum shell structure
-    (fermionic level filling, spin pairing, shell closures).
+  before_state: 'A many-body system of N interacting units whose ground-state energy
+    landscape is governed by a classical pairwise potential that captures geometric
+    packing but is blind to quantum shell structure (fermionic level filling, spin
+    pairing, shell closures).
 
     '
-  obstacle: 'The classical potential produces a sawtooth in stability vs. size driven by nearest-neighbor
-    bond counting whose phase can flip between consecutive sizes, and it never discovers structural isomers
-    that exist only because of quantum shell effects—both the global-optimization search and the thermodynamic
-    sampling are qualitatively wrong.
+  obstacle: 'The classical potential produces a sawtooth in stability vs. size driven
+    by nearest-neighbor bond counting whose phase can flip between consecutive sizes,
+    and it never discovers structural isomers that exist only because of quantum shell
+    effects—both the global-optimization search and the thermodynamic sampling are
+    qualitatively wrong.
 
     '
-  transformation: '(1) Substitute the classical intra-body potential with a quantum variational energy
-    functional (Kohn-Sham DFT or a phenomenological quantum model). (2) Retain a tunable external potential
-    (parameterized by well depth ε) to control confinement. (3) Run a two-stage basin-hopping search:
-    fast classical stage generates candidate geometries, then quantum stage refines and discovers new
-    minima. (4) Perform quantum-level thermodynamic MD with slow heating and multiple-histogram reweighting
-    to extract the density of states and specific heat.
+  transformation: '(1) Substitute the classical intra-body potential with a quantum
+    variational energy functional (Kohn-Sham DFT or a phenomenological quantum model).
+    (2) Retain a tunable external potential (parameterized by well depth ε) to control
+    confinement. (3) Run a two-stage basin-hopping search: fast classical stage generates
+    candidate geometries, then quantum stage refines and discovers new minima. (4)
+    Perform quantum-level thermodynamic MD with slow heating and multiple-histogram
+    reweighting to extract the density of states and specific heat.
 
     '
-  invariant_exploited: 'Fermionic spin-pairing parity: even-N systems have all electrons paired (singlet
-    ground state, higher dissociation energy), odd-N systems have one unpaired electron (lower dissociation
-    energy). This parity is a topological consequence of the on-site pairing symmetry of the fermionic
-    shell structure and is invariant under geometric rearrangement—unlike bond-counting sawtooth whose
+  invariant_exploited: 'Fermionic spin-pairing parity: even-N systems have all electrons
+    paired (singlet ground state, higher dissociation energy), odd-N systems have
+    one unpaired electron (lower dissociation energy). This parity is a topological
+    consequence of the on-site pairing symmetry of the fermionic shell structure and
+    is invariant under geometric rearrangement—unlike bond-counting sawtooth whose
     phase depends on lattice geometry.
 
     '
-  cost_paid: 'DFT-level energy evaluations are 10³–10⁵× more expensive per step than classical potential
-    evaluations; basin-hopping is limited to ~500–1000 quantum hops (vs. 10⁵–10⁶ classical hops); thermodynamic
-    MD is restricted to small N (≤22 atoms) and short trajectories; the external surface is idealized
-    as a smooth featureless potential, neglecting surface corrugation and chemical reactivity.
+  cost_paid: 'DFT-level energy evaluations are 10³–10⁵× more expensive per step than
+    classical potential evaluations; basin-hopping is limited to ~500–1000 quantum
+    hops (vs. 10⁵–10⁶ classical hops); thermodynamic MD is restricted to small N (≤22
+    atoms) and short trajectories; the external surface is idealized as a smooth featureless
+    potential, neglecting surface corrugation and chemical reactivity.
 
     '
   preconditions:
-  - The system's key physics involves quantum shell structure (discrete electronic levels with fermionic
-    filling) that dominates over classical geometric packing at the relevant length scale
-  - A fast approximate model exists that can pre-screen candidate configurations to seed the expensive
-    quantum search (funnel structure)
-  - The external environment can be modeled as a smooth, tunable potential without losing essential physics
-  - Cluster or system size is small enough that quantum-level MD thermodynamics is computationally feasible
+  - The system's key physics involves quantum shell structure (discrete electronic
+    levels with fermionic filling) that dominates over classical geometric packing
+    at the relevant length scale
+  - A fast approximate model exists that can pre-screen candidate configurations to
+    seed the expensive quantum search (funnel structure)
+  - The external environment can be modeled as a smooth, tunable potential without
+    losing essential physics
+  - Cluster or system size is small enough that quantum-level MD thermodynamics is
+    computationally feasible
   failure_modes:
-  - At large system sizes the DFT cost becomes prohibitive and the quantum thermodynamic sampling is infeasible
-  - When the external environment is strongly corrugated or chemically reactive, the smooth-potential
-    approximation breaks down and misses surface-specific binding sites
-  - At certain sizes the quantum shell-closure signatures are weak or ambiguous (e.g., near sub-shell
-    fillings), making the quantum vs. geometric distinction inconclusive
-  - The two-stage funnel can miss quantum-only minima if the classical pre-screening stage never generates
-    geometries close enough to the quantum basin of attraction
+  - At large system sizes the DFT cost becomes prohibitive and the quantum thermodynamic
+    sampling is infeasible
+  - When the external environment is strongly corrugated or chemically reactive, the
+    smooth-potential approximation breaks down and misses surface-specific binding
+    sites
+  - At certain sizes the quantum shell-closure signatures are weak or ambiguous (e.g.,
+    near sub-shell fillings), making the quantum vs. geometric distinction inconclusive
+  - The two-stage funnel can miss quantum-only minima if the classical pre-screening
+    stage never generates geometries close enough to the quantum basin of attraction
 sources:
 - id: ARXIV-1210.0462
   title: 'Metallic clusters on a model surface: quantum versus geometric effects'
@@ -202,6 +223,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

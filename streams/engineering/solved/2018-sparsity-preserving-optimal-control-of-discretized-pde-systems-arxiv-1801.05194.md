@@ -12,152 +12,173 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: bf8cff23122824f2add4fa6aa0062a579fda47ceadd9aecf7893fc88c2330768
-one_sentence_insight: The exact solutions of generalized Lyapunov equations for discretized PDE descriptor
-  models have predictable banded sparsity patterns computable from system matrices alone.
-the_trick: Vectorize the generalized Lyapunov equation into a large linear system Mz = p, then formally
-  expand M⁻¹ as a truncated Neumann-type series (M^T M)^w M^T p to predict which entries of the solution
-  matrix are dominant—without ever forming or inverting M explicitly. The resulting a priori banded pattern
-  is then used to reduce the n²-variable solve to a small least-squares or gradient-projection problem
+one_sentence_insight: The exact solutions of generalized Lyapunov equations for discretized
+  PDE descriptor models have predictable banded sparsity patterns computable from
+  system matrices alone.
+the_trick: Vectorize the generalized Lyapunov equation into a large linear system
+  Mz = p, then formally expand M⁻¹ as a truncated Neumann-type series (M^T M)^w M^T
+  p to predict which entries of the solution matrix are dominant—without ever forming
+  or inverting M explicitly. The resulting a priori banded pattern is then used to
+  reduce the n²-variable solve to a small least-squares or gradient-projection problem
   operating only on the predicted non-zero entries.
-counterfactual: Without the a priori pattern prediction, one must solve the full n²-dimensional vectorized
-  Lyapunov equation or use dense O(n³) Riccati solvers, which are computationally infeasible for large-scale
-  FE/FD models with state dimensions in the tens or hundreds of thousands.
+counterfactual: Without the a priori pattern prediction, one must solve the full n²-dimensional
+  vectorized Lyapunov equation or use dense O(n³) Riccati solvers, which are computationally
+  infeasible for large-scale FE/FD models with state dimensions in the tens or hundreds
+  of thousands.
 enabling_conditions:
-- System matrices E and A are sparse and banded after appropriate node reordering (inherent to FE/FD discretization
-  of PDEs).
-- The condition number of the vectorized system matrix M is moderate, ensuring rapid decay of solution
-  entries away from the band.
-- The right-hand side P is sparse or structured (e.g., diagonal), keeping the forcing vector p simple.
-- The descriptor matrix E is invertible (or admits a sparse approximate inverse) so that the standard-to-generalized
-  transformation is tractable.
+- System matrices E and A are sparse and banded after appropriate node reordering
+  (inherent to FE/FD discretization of PDEs).
+- The condition number of the vectorized system matrix M is moderate, ensuring rapid
+  decay of solution entries away from the band.
+- The right-hand side P is sparse or structured (e.g., diagonal), keeping the forcing
+  vector p simple.
+- The descriptor matrix E is invertible (or admits a sparse approximate inverse) so
+  that the standard-to-generalized transformation is tractable.
 problem_structure:
-  objects: Descriptor state-space model E dx/dt = A x + B u arising from finite-element or finite-difference
-    discretization of PDEs, with sparse banded system matrices E, A of dimension n (tens to hundreds of
-    thousands), input matrix B, and a quadratic cost weighting P.
-  unknown: The banded approximate solution matrix Z_k of the generalized Lyapunov equation E^T Z A_bar
-    + A_bar^T Z E = P_k at each Newton iteration, and the resulting feedback gain F_k for the LQ optimal
-    control law.
-  constraints: E and A are sparse and banded; the solution Z must be symmetric positive semi-definite;
-    the sparsity pattern of Z must be determined a priori from M and p without solving the full system;
-    the descriptor form (singular or non-identity E) must be preserved throughout.
-  objective: Compute a sparse banded approximation of the generalized Riccati solution that captures all
-    dominant entries, minimizing computational cost (sub-O(n³) time and sub-O(n²) memory) while preserving
-    control-relevant accuracy.
-  regime: Large-scale finite-dimensional regime where n ranges from tens of thousands to hundreds of thousands
-    (typical of 2D/3D PDE discretizations), with moderate condition numbers of the vectorized system matrix.
-  invariants: The banded sparsity structure of E and A is preserved under node reordering; the decay rate
-    of solution entries away from the band is governed by the condition number of M; the a priori pattern
-    is invariant to the specific right-hand side magnitude (depends only on structure).
+  objects: Descriptor state-space model E dx/dt = A x + B u arising from finite-element
+    or finite-difference discretization of PDEs, with sparse banded system matrices
+    E, A of dimension n (tens to hundreds of thousands), input matrix B, and a quadratic
+    cost weighting P.
+  unknown: The banded approximate solution matrix Z_k of the generalized Lyapunov
+    equation E^T Z A_bar + A_bar^T Z E = P_k at each Newton iteration, and the resulting
+    feedback gain F_k for the LQ optimal control law.
+  constraints: E and A are sparse and banded; the solution Z must be symmetric positive
+    semi-definite; the sparsity pattern of Z must be determined a priori from M and
+    p without solving the full system; the descriptor form (singular or non-identity
+    E) must be preserved throughout.
+  objective: Compute a sparse banded approximation of the generalized Riccati solution
+    that captures all dominant entries, minimizing computational cost (sub-O(n³) time
+    and sub-O(n²) memory) while preserving control-relevant accuracy.
+  regime: Large-scale finite-dimensional regime where n ranges from tens of thousands
+    to hundreds of thousands (typical of 2D/3D PDE discretizations), with moderate
+    condition numbers of the vectorized system matrix.
+  invariants: The banded sparsity structure of E and A is preserved under node reordering;
+    the decay rate of solution entries away from the band is governed by the condition
+    number of M; the a priori pattern is invariant to the specific right-hand side
+    magnitude (depends only on structure).
 failed_attempts:
 - approach: Classical dense Lyapunov and Riccati solvers (e.g., Bartels-Stewart, Hammarling)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Classical solvers scale as O(n³) in time and O(n²) in memory, making them computationally
-    infeasible for large-scale descriptor systems with state dimensions in the tens or hundreds of thousands
-    arising from PDE discretization.
+  why_it_failed: Classical solvers scale as O(n³) in time and O(n²) in memory, making
+    them computationally infeasible for large-scale descriptor systems with state
+    dimensions in the tens or hundreds of thousands arising from PDE discretization.
   span: s:008
 - approach: ADMM-based and low-rank factorization approaches for sparse control
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: ADMM-based and low-rank factorization methods also carry O(n³) complexity and are infeasible
-    for large-scale systems; low-rank factorization additionally requires the number of inputs and outputs
-    to be small relative to n, which is not always the case.
+  why_it_failed: ADMM-based and low-rank factorization methods also carry O(n³) complexity
+    and are infeasible for large-scale systems; low-rank factorization additionally
+    requires the number of inputs and outputs to be small relative to n, which is
+    not always the case.
   span: s:009
-- approach: Methods restricted to narrow system classes (strings of subsystems, decomposable systems)
+- approach: Methods restricted to narrow system classes (strings of subsystems, decomposable
+    systems)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Lower-complexity methods exist but are restricted to narrow system classes such as strings
-    of subsystems or decomposable systems, which do not cover the general descriptor state-space models
-    arising from arbitrary PDE discretizations.
+  why_it_failed: Lower-complexity methods exist but are restricted to narrow system
+    classes such as strings of subsystems or decomposable systems, which do not cover
+    the general descriptor state-space models arising from arbitrary PDE discretizations.
   span: s:009
-- approach: Prior work on non-generalized Lyapunov equations with symmetric banded matrices
+- approach: Prior work on non-generalized Lyapunov equations with symmetric banded
+    matrices
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Earlier localization results for non-generalized Lyapunov equations with symmetric banded
-    matrices did not extend to descriptor models with non-symmetric matrices or to generalized Lyapunov
-    and generalized Riccati equations.
+  why_it_failed: Earlier localization results for non-generalized Lyapunov equations
+    with symmetric banded matrices did not extend to descriptor models with non-symmetric
+    matrices or to generalized Lyapunov and generalized Riccati equations.
   span: s:012
 - approach: Infinite-dimensional operator-theoretic approaches to spatial decay
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Operator-theoretic approaches to spatial decay do not account for the influence of condition
-    numbers and do not provide efficient finite-dimensional computation methods applicable to large-scale
-    discretized systems.
+  why_it_failed: Operator-theoretic approaches to spatial decay do not account for
+    the influence of condition numbers and do not provide efficient finite-dimensional
+    computation methods applicable to large-scale discretized systems.
   span: s:011
 operator_interface:
   requires:
   - System matrices E and A are sparse and banded (or banded after node reordering)
-  - Condition number of the Kronecker-sum system matrix M is moderate (not severely ill-conditioned)
+  - Condition number of the Kronecker-sum system matrix M is moderate (not severely
+    ill-conditioned)
   - Right-hand side matrix P has known or structured sparsity
   - State dimension n is large enough that O(n^3) dense solvers are infeasible
   produces:
-  - A banded approximate solution to the generalized Lyapunov/Riccati equation with O(n * b) memory where
-    b is the bandwidth
+  - A banded approximate solution to the generalized Lyapunov/Riccati equation with
+    O(n * b) memory where b is the bandwidth
   - A sparse banded feedback gain matrix suitable for distributed real-time implementation
-  - An a priori sparsity pattern computable from system matrices alone without solving the equation
+  - An a priori sparsity pattern computable from system matrices alone without solving
+    the equation
   conflicts_with:
   - Severely ill-conditioned system matrices where the predicted pattern becomes dense
-  - Non-symmetric, non-diagonalizable matrices where Faber-polynomial initialization lacks theoretical
-    decay guarantees
-  - Problems where dense low-rank factorization of the solution is already cheap (few inputs/outputs relative
-    to n)
+  - Non-symmetric, non-diagonalizable matrices where Faber-polynomial initialization
+    lacks theoretical decay guarantees
+  - Problems where dense low-rank factorization of the solution is already cheap (few
+    inputs/outputs relative to n)
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'A truncated Neumann-type series expansion of the formal inverse of a Kronecker-sum linear
-    system predicts the dominant sparsity pattern of the exact solution a priori; the full linear system
-    is then projected onto this predicted pattern and solved as a small reduced least-squares or gradient-projection
-    problem, reducing an O(n^2)-variable solve to O(n * b) work.
+  abstract_form: 'A truncated Neumann-type series expansion of the formal inverse
+    of a Kronecker-sum linear system predicts the dominant sparsity pattern of the
+    exact solution a priori; the full linear system is then projected onto this predicted
+    pattern and solved as a small reduced least-squares or gradient-projection problem,
+    reducing an O(n^2)-variable solve to O(n * b) work.
 
     '
-  before_state: 'A large-scale descriptor state-space model (E, A, B) from PDE discretization, with sparse
-    banded system matrices but a dense, unstructured optimal-control (Riccati/Lyapunov) solution of dimension
-    n^2 that cannot be computed by classical O(n^3) solvers.
+  before_state: 'A large-scale descriptor state-space model (E, A, B) from PDE discretization,
+    with sparse banded system matrices but a dense, unstructured optimal-control (Riccati/Lyapunov)
+    solution of dimension n^2 that cannot be computed by classical O(n^3) solvers.
 
     '
-  obstacle: 'The exact solution of the generalized Lyapunov equation, when vectorized, is a dense n^2-dimensional
-    vector; classical dense solvers require O(n^3) time and O(n^2) memory, which is infeasible for large
-    n, and no a priori structural information about which entries of the solution are dominant is available
-    without solving the full system.
+  obstacle: 'The exact solution of the generalized Lyapunov equation, when vectorized,
+    is a dense n^2-dimensional vector; classical dense solvers require O(n^3) time
+    and O(n^2) memory, which is infeasible for large n, and no a priori structural
+    information about which entries of the solution are dominant is available without
+    solving the full system.
 
     '
-  transformation: '(1) Vectorize the generalized Lyapunov equation into M z = p via Kronecker-sum linearization.
-    (2) Expand M^{-1} as a truncated series sum_{i=0}^{w} (M^T M)^i M^T p, binarize element-wise to extract
-    a banded a priori sparsity pattern Z_underline. (3) Eliminate zero-pattern columns from M to form
-    a reduced system M_1 of dimension n_1 << n^2. (4) Solve the reduced system by CGLS (least-squares)
-    or by gradient projection initialized from a Faber-polynomial approximation of the matrix exponential.
-    (5) Embed the approximate Lyapunov solve inside an inexact Newton iteration for the generalized Riccati
-    equation.
+  transformation: '(1) Vectorize the generalized Lyapunov equation into M z = p via
+    Kronecker-sum linearization. (2) Expand M^{-1} as a truncated series sum_{i=0}^{w}
+    (M^T M)^i M^T p, binarize element-wise to extract a banded a priori sparsity pattern
+    Z_underline. (3) Eliminate zero-pattern columns from M to form a reduced system
+    M_1 of dimension n_1 << n^2. (4) Solve the reduced system by CGLS (least-squares)
+    or by gradient projection initialized from a Faber-polynomial approximation of
+    the matrix exponential. (5) Embed the approximate Lyapunov solve inside an inexact
+    Newton iteration for the generalized Riccati equation.
 
     '
-  invariant_exploited: 'The decay rate of entries in M^{-1} p is governed by the condition number of M:
-    for well-conditioned, banded system matrices, entries decay rapidly away from the diagonal, so a truncated
-    Neumann-type series captures the dominant support of the solution without forming M^{-1} explicitly.
-    This exploits the algebraic identity that the solution of a Sylvester/Lyapunov equation inherits the
-    banded locality of its coefficient matrices when the spectrum is well-separated from zero.
+  invariant_exploited: 'The decay rate of entries in M^{-1} p is governed by the condition
+    number of M: for well-conditioned, banded system matrices, entries decay rapidly
+    away from the diagonal, so a truncated Neumann-type series captures the dominant
+    support of the solution without forming M^{-1} explicitly. This exploits the algebraic
+    identity that the solution of a Sylvester/Lyapunov equation inherits the banded
+    locality of its coefficient matrices when the spectrum is well-separated from
+    zero.
 
     '
-  cost_paid: 'The a priori pattern prediction requires w matrix-vector products with M^T M (each O(nnz(M))),
-    which is cheap for sparse banded M but grows with w for slowly decaying solutions. The approximation
-    is not exact—the reduced solve recovers only the dominant entries within the predicted pattern, introducing
-    a controlled approximation error. The Faber-polynomial initialization requires a sparse approximate
+  cost_paid: 'The a priori pattern prediction requires w matrix-vector products with
+    M^T M (each O(nnz(M))), which is cheap for sparse banded M but grows with w for
+    slowly decaying solutions. The approximation is not exact—the reduced solve recovers
+    only the dominant entries within the predicted pattern, introducing a controlled
+    approximation error. The Faber-polynomial initialization requires a sparse approximate
     inverse of E and diagonalizability of a derived matrix for theoretical guarantees.
 
     '
   preconditions:
-  - System matrices E and A are sparse and banded (or reducible to banded form by node reordering)
-  - The condition number of the Kronecker-sum matrix M = A^T kron E^T + E^T kron A^T is moderate, ensuring
-    rapid decay of solution entries
+  - System matrices E and A are sparse and banded (or reducible to banded form by
+    node reordering)
+  - The condition number of the Kronecker-sum matrix M = A^T kron E^T + E^T kron A^T
+    is moderate, ensuring rapid decay of solution entries
   - The right-hand side P has known structure (e.g., diagonal or banded)
-  - The number of Newton iterations is limited or the pattern is fixed early to prevent fill-in growth
+  - The number of Newton iterations is limited or the pattern is fixed early to prevent
+    fill-in growth
   failure_modes:
-  - Ill-conditioned M causes slow decay of solution entries, making the predicted pattern dense and eliminating
-    computational savings
-  - Fill-in of the predicted pattern grows across Newton iterations as the iterate-dependent matrix A_bar
-    becomes denser, eventually requiring pattern freezing
-  - For non-diagonalizable or highly non-normal matrices, the Faber-polynomial initialization loses its
-    off-diagonal decay guarantee
-  - The gradient projection method converges only to the constrained projection, not to the global optimum
-    of the original unconstrained problem
+  - Ill-conditioned M causes slow decay of solution entries, making the predicted
+    pattern dense and eliminating computational savings
+  - Fill-in of the predicted pattern grows across Newton iterations as the iterate-dependent
+    matrix A_bar becomes denser, eventually requiring pattern freezing
+  - For non-diagonalizable or highly non-normal matrices, the Faber-polynomial initialization
+    loses its off-diagonal decay guarantee
+  - The gradient projection method converges only to the constrained projection, not
+    to the global optimum of the original unconstrained problem
 sources:
 - id: ARXIV-1801.05194
   title: Sparsity Preserving Optimal Control of Discretized PDE Systems
@@ -207,6 +228,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

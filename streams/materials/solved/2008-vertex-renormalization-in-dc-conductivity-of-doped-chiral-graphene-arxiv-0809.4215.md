@@ -12,154 +12,175 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 9234d99b2f17e16693626bbafad76877a117b954fe392836aeb87916fb1f1d62
-one_sentence_insight: The chiral sublattice matrix structure of graphene's current vertex replaces the
-  momentum-direction dependence of ordinary metals, generating the (1−cosθ) transport suppression factor
-  through quantum vertex corrections.
-the_trick: The authors decompose the renormalized current vertex Ĵ into Pauli-matrix components via a
-  dimensionless matrix function Λ̂, showing that the sublattice (chiral) matrix structure plays the same
-  role as the momentum-direction dependence j ∝ k/|k| in ordinary metals. By working in the original sublattice
-  basis rather than the eigenband basis, they track both diagonal and off-diagonal self-energy and vertex
-  components simultaneously, recovering the Boltzmann (1−cosθ) suppression factor from the interplay of
-  these matrix channels.
-counterfactual: Without retaining the full chiral matrix structure—treating graphene as a simple isotropic
-  Fermi liquid with a scalar current vertex—the vertex corrections fail to generate the (1−cosθ) suppression
-  of forward scattering, and the distinction between transport and quasiparticle scattering rates is lost.
-  This yields incorrect temperature dependence of the DC resistivity and undermines the justification
-  for Boltzmann transport theory in graphene.
+one_sentence_insight: The chiral sublattice matrix structure of graphene's current
+  vertex replaces the momentum-direction dependence of ordinary metals, generating
+  the (1−cosθ) transport suppression factor through quantum vertex corrections.
+the_trick: The authors decompose the renormalized current vertex Ĵ into Pauli-matrix
+  components via a dimensionless matrix function Λ̂, showing that the sublattice (chiral)
+  matrix structure plays the same role as the momentum-direction dependence j ∝ k/|k|
+  in ordinary metals. By working in the original sublattice basis rather than the
+  eigenband basis, they track both diagonal and off-diagonal self-energy and vertex
+  components simultaneously, recovering the Boltzmann (1−cosθ) suppression factor
+  from the interplay of these matrix channels.
+counterfactual: Without retaining the full chiral matrix structure—treating graphene
+  as a simple isotropic Fermi liquid with a scalar current vertex—the vertex corrections
+  fail to generate the (1−cosθ) suppression of forward scattering, and the distinction
+  between transport and quasiparticle scattering rates is lost. This yields incorrect
+  temperature dependence of the DC resistivity and undermines the justification for
+  Boltzmann transport theory in graphene.
 enabling_conditions:
-- Large chemical potential regime |μ| ≫ ω_max so that electron-phonon scattering is confined to a narrow
-  shell around the Fermi surface
-- '|μ| ≫ Γ_qp so that the Fermi-surface approximation for the Eliashberg function projection is valid'
-- Working in the sublattice (A,B) basis rather than the eigenband basis, preserving the 2×2 chiral matrix
-  structure of Green's functions, self-energies, and vertex corrections
-- Long-wavelength acoustic phonon coupling g_q ∝ Î (identity in sublattice space), which simplifies the
-  matrix algebra without destroying the chiral structure
+- Large chemical potential regime |μ| ≫ ω_max so that electron-phonon scattering is
+  confined to a narrow shell around the Fermi surface
+- '|μ| ≫ Γ_qp so that the Fermi-surface approximation for the Eliashberg function
+  projection is valid'
+- Working in the sublattice (A,B) basis rather than the eigenband basis, preserving
+  the 2×2 chiral matrix structure of Green's functions, self-energies, and vertex
+  corrections
+- Long-wavelength acoustic phonon coupling g_q ∝ Î (identity in sublattice space),
+  which simplifies the matrix algebra without destroying the chiral structure
 problem_structure:
-  objects: 2×2 sublattice-space Green's functions, self-energies, and current vertex operators; Pauli-matrix
-    decomposition into {Î, σ̂_x, σ̂_y} with scalar angular coefficients; electron-phonon Eliashberg function
-    projected onto angular momentum channels α²F₀ and α²F₁.
-  unknown: The renormalized transport scattering rate Γ_tr as a function of scattering angle θ, and whether
-    it reproduces the semiclassical Boltzmann (1−cosθ) suppression factor from a full quantum Kubo-formula
-    calculation.
-  constraints: The bare current operator ĵ(k) = ev_F σ̂ is momentum-independent (constant 2×2 matrix in
-    sublattice space), so the standard mechanism for generating angular factors from directional current
-    dependence is absent. The velocity operator does not commute with the Hamiltonian, complicating the
-    semiclassical picture. Chirality forbids exact backscattering (θ = π).
-  objective: Prove that the full quantum vertex-corrected Kubo conductivity reproduces the Boltzmann transport
-    result with the (1−cosθ) factor in the large-μ regime, thereby justifying semiclassical transport
-    theory for doped graphene.
-  regime: Doped graphene with |μ| ≫ ω_max = 2ℏv_s k_F and |μ| ≫ Γ_qp; long-wavelength acoustic phonon
-    scattering; temperatures and frequencies small compared to chemical potential.
-  invariants: Total quasiparticle scattering rate Γ_qp = Γ_I + Γ_off = 2K₀ + 2K₁ decomposes into diagonal
-    and off-diagonal Eliashberg projections. The off-diagonal self-energy generates a (1+cosθ) factor
-    encoding chirality-forbidden backscattering. The product (1+cosθ)(1−cosθ) = sin²θ vanishes at both
-    θ=0 and θ=π.
+  objects: 2×2 sublattice-space Green's functions, self-energies, and current vertex
+    operators; Pauli-matrix decomposition into {Î, σ̂_x, σ̂_y} with scalar angular
+    coefficients; electron-phonon Eliashberg function projected onto angular momentum
+    channels α²F₀ and α²F₁.
+  unknown: The renormalized transport scattering rate Γ_tr as a function of scattering
+    angle θ, and whether it reproduces the semiclassical Boltzmann (1−cosθ) suppression
+    factor from a full quantum Kubo-formula calculation.
+  constraints: The bare current operator ĵ(k) = ev_F σ̂ is momentum-independent (constant
+    2×2 matrix in sublattice space), so the standard mechanism for generating angular
+    factors from directional current dependence is absent. The velocity operator does
+    not commute with the Hamiltonian, complicating the semiclassical picture. Chirality
+    forbids exact backscattering (θ = π).
+  objective: Prove that the full quantum vertex-corrected Kubo conductivity reproduces
+    the Boltzmann transport result with the (1−cosθ) factor in the large-μ regime,
+    thereby justifying semiclassical transport theory for doped graphene.
+  regime: Doped graphene with |μ| ≫ ω_max = 2ℏv_s k_F and |μ| ≫ Γ_qp; long-wavelength
+    acoustic phonon scattering; temperatures and frequencies small compared to chemical
+    potential.
+  invariants: Total quasiparticle scattering rate Γ_qp = Γ_I + Γ_off = 2K₀ + 2K₁ decomposes
+    into diagonal and off-diagonal Eliashberg projections. The off-diagonal self-energy
+    generates a (1+cosθ) factor encoding chirality-forbidden backscattering. The product
+    (1+cosθ)(1−cosθ) = sin²θ vanishes at both θ=0 and θ=π.
 failed_attempts:
-- approach: Standard quantum derivation of Boltzmann transport relying on proportionality between renormalized
-    current vertex J and momentum k, as holds in isotropic Fermi liquids
+- approach: Standard quantum derivation of Boltzmann transport relying on proportionality
+    between renormalized current vertex J and momentum k, as holds in isotropic Fermi
+    liquids
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The standard derivation assumes the current vertex is proportional to k/|k|, which holds
-    in isotropic metals but fails in graphene because the bare current operator is a constant 2×2 matrix
-    in sublattice space, completely independent of momentum direction. Without this directional dependence,
-    the standard mechanism for generating the (1−cosθ) angular factor in the transport rate is absent,
-    and the quantum-to-Boltzmann correspondence cannot be established.
+  why_it_failed: The standard derivation assumes the current vertex is proportional
+    to k/|k|, which holds in isotropic metals but fails in graphene because the bare
+    current operator is a constant 2×2 matrix in sublattice space, completely independent
+    of momentum direction. Without this directional dependence, the standard mechanism
+    for generating the (1−cosθ) angular factor in the transport rate is absent, and
+    the quantum-to-Boltzmann correspondence cannot be established.
   span: s:007
-- approach: Boltzmann transport theory applied directly to graphene without quantum justification, assuming
-    the semiclassical distribution function shifts rigidly in momentum space
+- approach: Boltzmann transport theory applied directly to graphene without quantum
+    justification, assuming the semiclassical distribution function shifts rigidly
+    in momentum space
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The velocity operator v̂_k does not commute with the Hamiltonian Ĥ_k = ℏv_F k·σ̂, which
-    raises fundamental doubts about the applicability of Boltzmann theory where one assumes the distribution
-    function shifts rigidly in momentum space. Without a rigorous quantum many-body derivation confirming
-    that vertex corrections reproduce the Boltzmann result, the semiclassical approach remains unjustified
-    for chiral band structures.
+  why_it_failed: The velocity operator v̂_k does not commute with the Hamiltonian
+    Ĥ_k = ℏv_F k·σ̂, which raises fundamental doubts about the applicability of Boltzmann
+    theory where one assumes the distribution function shifts rigidly in momentum
+    space. Without a rigorous quantum many-body derivation confirming that vertex
+    corrections reproduce the Boltzmann result, the semiclassical approach remains
+    unjustified for chiral band structures.
   span: s:006
-- approach: Working in the eigenband basis rather than the sublattice basis for the quantum calculation
+- approach: Working in the eigenband basis rather than the sublattice basis for the
+    quantum calculation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Working in the eigenband basis obscures the 2×2 chiral matrix structure of the self-energy
-    and vertex corrections, making it impossible to track the diagonal and off-diagonal components that
-    carry distinct angular dependencies through cosφ and sinφ factors. The off-diagonal self-energy component
-    is essential for generating the cosθ factor from chirality, and without it the connection to Boltzmann
-    transport theory is lost.
+  why_it_failed: Working in the eigenband basis obscures the 2×2 chiral matrix structure
+    of the self-energy and vertex corrections, making it impossible to track the diagonal
+    and off-diagonal components that carry distinct angular dependencies through cosφ
+    and sinφ factors. The off-diagonal self-energy component is essential for generating
+    the cosθ factor from chirality, and without it the connection to Boltzmann transport
+    theory is lost.
   span: s:013
 operator_interface:
   requires:
-  - A two-component internal (sublattice/band) degree of freedom whose coupling to external perturbations
-    is matrix-valued in that internal space
-  - A conserved or near-conserved chiral/pseudospin symmetry that constrains the matrix structure of self-energy
-    and vertex corrections
-  - A large-Fermi-sea or high-doping regime where scattering is confined to a narrow shell around the
-    Fermi surface, enabling angular-momentum projection
+  - A two-component internal (sublattice/band) degree of freedom whose coupling to
+    external perturbations is matrix-valued in that internal space
+  - A conserved or near-conserved chiral/pseudospin symmetry that constrains the matrix
+    structure of self-energy and vertex corrections
+  - A large-Fermi-sea or high-doping regime where scattering is confined to a narrow
+    shell around the Fermi surface, enabling angular-momentum projection
   produces:
-  - A transport scattering rate decomposed into isotropic and angular-harmonic contributions, with the
-    correct (1 - cos theta) forward-scattering suppression factor emerging from internal-space matrix
-    structure rather than momentum-direction dependence
-  - A rigorous justification of the semiclassical Boltzmann transport equation for systems with momentum-independent
-    current operators
+  - A transport scattering rate decomposed into isotropic and angular-harmonic contributions,
+    with the correct (1 - cos theta) forward-scattering suppression factor emerging
+    from internal-space matrix structure rather than momentum-direction dependence
+  - A rigorous justification of the semiclassical Boltzmann transport equation for
+    systems with momentum-independent current operators
   conflicts_with:
-  - Near the charge-neutrality (Dirac) point where the Fermi surface vanishes and the narrow-shell approximation
-    breaks down
-  - Systems where the internal-space matrix structure is trivial (scalar current vertex), making the decomposition
-    redundant
+  - Near the charge-neutrality (Dirac) point where the Fermi surface vanishes and
+    the narrow-shell approximation breaks down
+  - Systems where the internal-space matrix structure is trivial (scalar current vertex),
+    making the decomposition redundant
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'Decompose a matrix-valued response function in a two-dimensional internal (sublattice)
-    space into a complete basis of identity and traceless Hermitian generators, then project onto angular-momentum
-    harmonics to extract scalar transport coefficients from the interplay of diagonal and off-diagonal
-    matrix components.
+  abstract_form: 'Decompose a matrix-valued response function in a two-dimensional
+    internal (sublattice) space into a complete basis of identity and traceless Hermitian
+    generators, then project onto angular-momentum harmonics to extract scalar transport
+    coefficients from the interplay of diagonal and off-diagonal matrix components.
 
     '
-  before_state: 'A quantum transport problem where the current operator is a constant matrix in internal
-    space (momentum-independent), the self-energy and vertex corrections are full matrices in that internal
-    space, and the standard mechanism for generating angular-dependent transport scattering (momentum-direction
-    dependence of the current) is absent.
+  before_state: 'A quantum transport problem where the current operator is a constant
+    matrix in internal space (momentum-independent), the self-energy and vertex corrections
+    are full matrices in that internal space, and the standard mechanism for generating
+    angular-dependent transport scattering (momentum-direction dependence of the current)
+    is absent.
 
     '
-  obstacle: 'The bare current operator carries no angular information because it is a constant matrix
-    in internal space; without a mechanism to generate the (1 - cos theta) forward-scattering suppression
-    factor, the quantum Kubo calculation cannot reproduce the semiclassical Boltzmann transport result,
-    and the distinction between quasiparticle and transport scattering rates is lost.
+  obstacle: 'The bare current operator carries no angular information because it is
+    a constant matrix in internal space; without a mechanism to generate the (1 -
+    cos theta) forward-scattering suppression factor, the quantum Kubo calculation
+    cannot reproduce the semiclassical Boltzmann transport result, and the distinction
+    between quasiparticle and transport scattering rates is lost.
 
     '
-  transformation: '(1) Expand all matrix-valued quantities (Green''s functions, self-energies, vertex
-    functions) in the complete Pauli-matrix basis {I, sigma_x, sigma_y} with scalar coefficients carrying
-    angular-phase factors cos(phi) and sin(phi). (2) Project the electron-phonon coupling onto angular-momentum
-    channels alpha^2 F_0 (isotropic) and alpha^2 F_1 (first harmonic). (3) Identify that the off-diagonal
-    matrix components of the vertex function, not the momentum direction, generate the (1 - cos theta)
-    transport suppression factor, recovering the Boltzmann correspondence.
+  transformation: '(1) Expand all matrix-valued quantities (Green''s functions, self-energies,
+    vertex functions) in the complete Pauli-matrix basis {I, sigma_x, sigma_y} with
+    scalar coefficients carrying angular-phase factors cos(phi) and sin(phi). (2)
+    Project the electron-phonon coupling onto angular-momentum channels alpha^2 F_0
+    (isotropic) and alpha^2 F_1 (first harmonic). (3) Identify that the off-diagonal
+    matrix components of the vertex function, not the momentum direction, generate
+    the (1 - cos theta) transport suppression factor, recovering the Boltzmann correspondence.
 
     '
-  invariant_exploited: 'The chiral (pseudospin) symmetry of the two-dimensional internal space enforces
-    a rigid algebraic relationship between diagonal and off-diagonal matrix components of the self-energy
-    and vertex function: the off-diagonal part carries exactly one unit of angular momentum (cos phi,
-    sin phi), which under angular integration produces the (1 + cos theta) factor in the quasiparticle
-    rate and, combined with the vertex structure, yields (1 - cos theta) in the transport rate.
+  invariant_exploited: 'The chiral (pseudospin) symmetry of the two-dimensional internal
+    space enforces a rigid algebraic relationship between diagonal and off-diagonal
+    matrix components of the self-energy and vertex function: the off-diagonal part
+    carries exactly one unit of angular momentum (cos phi, sin phi), which under angular
+    integration produces the (1 + cos theta) factor in the quasiparticle rate and,
+    combined with the vertex structure, yields (1 - cos theta) in the transport rate.
 
     '
-  cost_paid: 'The full matrix structure must be tracked through all diagrammatic orders (self-energy,
-    vertex, current-current response), requiring decomposition into three Pauli components and angular-momentum
-    projection at each stage; the analytical result is restricted to the large-chemical-potential regime
-    where the Fermi-surface approximation for the Eliashberg function is valid.
+  cost_paid: 'The full matrix structure must be tracked through all diagrammatic orders
+    (self-energy, vertex, current-current response), requiring decomposition into
+    three Pauli components and angular-momentum projection at each stage; the analytical
+    result is restricted to the large-chemical-potential regime where the Fermi-surface
+    approximation for the Eliashberg function is valid.
 
     '
   preconditions:
-  - The system has a two-dimensional internal (sublattice or pseudospin) space with a chiral or pseudospin
-    symmetry constraining the matrix structure
-  - The current operator is momentum-independent but matrix-valued in the internal space (non-trivial
-    Pauli structure)
-  - The chemical potential is large compared to the characteristic boson energy and the quasiparticle
-    scattering rate, so that scattering is confined to a narrow shell around the Fermi surface
+  - The system has a two-dimensional internal (sublattice or pseudospin) space with
+    a chiral or pseudospin symmetry constraining the matrix structure
+  - The current operator is momentum-independent but matrix-valued in the internal
+    space (non-trivial Pauli structure)
+  - The chemical potential is large compared to the characteristic boson energy and
+    the quasiparticle scattering rate, so that scattering is confined to a narrow
+    shell around the Fermi surface
   failure_modes:
-  - Near the charge-neutrality point (mu -> 0) where the Fermi surface vanishes, the narrow-shell approximation
-    and angular-momentum projection break down
-  - If the internal-space symmetry is strongly broken (e.g., large sublattice asymmetry gap), the clean
-    separation into angular-momentum harmonics becomes approximate and higher harmonics contribute
-  - If the current operator is scalar in internal space (no Pauli structure), the decomposition is trivial
-    and the operator provides no additional insight beyond the standard isotropic-metal treatment
+  - Near the charge-neutrality point (mu -> 0) where the Fermi surface vanishes, the
+    narrow-shell approximation and angular-momentum projection break down
+  - If the internal-space symmetry is strongly broken (e.g., large sublattice asymmetry
+    gap), the clean separation into angular-momentum harmonics becomes approximate
+    and higher harmonics contribute
+  - If the current operator is scalar in internal space (no Pauli structure), the
+    decomposition is trivial and the operator provides no additional insight beyond
+    the standard isotropic-metal treatment
 sources:
 - id: ARXIV-0809.4215
   title: Vertex renormalization in dc conductivity of doped chiral graphene
@@ -205,6 +226,7 @@ provenance:
     exec_on: eng-11
     box: BoxC
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

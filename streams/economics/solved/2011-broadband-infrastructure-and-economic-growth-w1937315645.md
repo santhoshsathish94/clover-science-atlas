@@ -12,146 +12,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b5351197edf02b787fe8905c02896c593368ac06308c270639a03dc7675b29c6
-one_sentence_insight: A 10 percentage-point rise in broadband penetration causally raises annual per-capita
-  GDP growth by 0.9 to 1.5 percentage points, identified via infrastructure instruments.
-the_trick: Most broadband standards (ADSL, VDSL) physically run on the copper wire of the pre-existing
-  voice-telephony network or the coaxial cable of the cable-TV network, so these legacy penetration rates
-  predict maximum broadband saturation without being correlated with contemporaneous growth shocks. The
-  authors fit a logistic diffusion curve whose country-specific saturation level is a linear function
-  of those two instruments, then feed the predicted (counterfactual) penetration rates into growth regressions,
-  severing the endogeneity link between actual adoption and unobserved growth determinants.
-counterfactual: Without the instrument, reverse causality (richer countries adopt broadband faster) and
-  omitted variables (state intervention, regulatory reform, common trends) would bias OLS estimates downward,
-  as confirmed by IV coefficients exceeding OLS estimates. The causal effect of broadband on growth would
-  remain unidentified.
+one_sentence_insight: A 10 percentage-point rise in broadband penetration causally
+  raises annual per-capita GDP growth by 0.9 to 1.5 percentage points, identified
+  via infrastructure instruments.
+the_trick: Most broadband standards (ADSL, VDSL) physically run on the copper wire
+  of the pre-existing voice-telephony network or the coaxial cable of the cable-TV
+  network, so these legacy penetration rates predict maximum broadband saturation
+  without being correlated with contemporaneous growth shocks. The authors fit a logistic
+  diffusion curve whose country-specific saturation level is a linear function of
+  those two instruments, then feed the predicted (counterfactual) penetration rates
+  into growth regressions, severing the endogeneity link between actual adoption and
+  unobserved growth determinants.
+counterfactual: Without the instrument, reverse causality (richer countries adopt
+  broadband faster) and omitted variables (state intervention, regulatory reform,
+  common trends) would bias OLS estimates downward, as confirmed by IV coefficients
+  exceeding OLS estimates. The causal effect of broadband on growth would remain unidentified.
 enabling_conditions:
-- Broadband standards (ADSL, VDSL) physically depend on pre-existing copper voice-telephony or coaxial
-  cable-TV infrastructure between the distribution frame and the household.
-- Pre-existing voice-telephony and cable-TV penetration rates are measured before broadband emergence,
-  making them predetermined and uncorrelated with contemporaneous growth shocks.
-- Broadband diffusion follows a logistic S-curve whose saturation level is predictable from the instruments,
-  enabling a non-linear first stage.
-- Panel of OECD countries with complete data over 1996–2007 provides sufficient cross-country and time
-  variation for identification.
+- Broadband standards (ADSL, VDSL) physically depend on pre-existing copper voice-telephony
+  or coaxial cable-TV infrastructure between the distribution frame and the household.
+- Pre-existing voice-telephony and cable-TV penetration rates are measured before
+  broadband emergence, making them predetermined and uncorrelated with contemporaneous
+  growth shocks.
+- Broadband diffusion follows a logistic S-curve whose saturation level is predictable
+  from the instruments, enabling a non-linear first stage.
+- Panel of OECD countries with complete data over 1996–2007 provides sufficient cross-country
+  and time variation for identification.
 problem_structure:
-  objects: Panel of OECD countries observed over 1996–2007, with broadband penetration rates, GDP per
-    capita, physical capital, human capital, and pre-existing voice-telephony and cable-TV penetration
-    rates as inputs. A logistic diffusion function maps country-specific saturation levels to time-varying
-    penetration rates.
-  unknown: The causal effect of broadband penetration on per-capita GDP growth (the coefficient on predicted
-    broadband penetration in a growth regression), net of reverse causality and omitted-variable bias.
-  constraints: 'Broadband adoption is endogenous: wealthier countries invest faster, and unobserved factors
-    (state stimulus, regulatory reform) simultaneously drive both broadband uptake and growth. The instruments
-    must satisfy the exclusion restriction—predicting broadband but not other contemporaneous technologies
-    like mobile telephony or computers.'
-  objective: Identify and estimate the causal growth return to broadband penetration using a two-stage
-    instrumental-variable strategy that breaks the endogeneity link between actual adoption and unobserved
-    growth determinants.
-  regime: Cross-country panel of 20–25 OECD countries over 1996–2007, a period of rapid broadband emergence
-    following the dot-com era, where broadband is still in its S-curve adoption phase and has not yet
-    saturated.
-  invariants: 'Pre-existing voice-telephony and cable-TV penetration rates are fixed before broadband
-    emergence and do not respond to broadband-driven growth. The logistic diffusion shape (S-curve with
-    saturation, speed, and inflexion point) is stable across countries. The exclusion restriction holds:
-    instruments predict broadband but not mobile telephony or computer diffusion.'
+  objects: Panel of OECD countries observed over 1996–2007, with broadband penetration
+    rates, GDP per capita, physical capital, human capital, and pre-existing voice-telephony
+    and cable-TV penetration rates as inputs. A logistic diffusion function maps country-specific
+    saturation levels to time-varying penetration rates.
+  unknown: The causal effect of broadband penetration on per-capita GDP growth (the
+    coefficient on predicted broadband penetration in a growth regression), net of
+    reverse causality and omitted-variable bias.
+  constraints: 'Broadband adoption is endogenous: wealthier countries invest faster,
+    and unobserved factors (state stimulus, regulatory reform) simultaneously drive
+    both broadband uptake and growth. The instruments must satisfy the exclusion restriction—predicting
+    broadband but not other contemporaneous technologies like mobile telephony or
+    computers.'
+  objective: Identify and estimate the causal growth return to broadband penetration
+    using a two-stage instrumental-variable strategy that breaks the endogeneity link
+    between actual adoption and unobserved growth determinants.
+  regime: Cross-country panel of 20–25 OECD countries over 1996–2007, a period of
+    rapid broadband emergence following the dot-com era, where broadband is still
+    in its S-curve adoption phase and has not yet saturated.
+  invariants: 'Pre-existing voice-telephony and cable-TV penetration rates are fixed
+    before broadband emergence and do not respond to broadband-driven growth. The
+    logistic diffusion shape (S-curve with saturation, speed, and inflexion point)
+    is stable across countries. The exclusion restriction holds: instruments predict
+    broadband but not mobile telephony or computer diffusion.'
 failed_attempts:
 - approach: Aschauer (1989) public infrastructure investment regressions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Found large effects of public infrastructure on productivity but the estimates were criticized
-    as upward biased due to common time trends, reverse causality, omitted variables, and simultaneity,
-    making them impossible to interpret as causal.
+  why_it_failed: Found large effects of public infrastructure on productivity but
+    the estimates were criticized as upward biased due to common time trends, reverse
+    causality, omitted variables, and simultaneity, making them impossible to interpret
+    as causal.
   span: s:010
 - approach: Fernald (1999) road infrastructure productivity analysis
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Showed that investment in road infrastructure can only explain one-off, unrepeatable
-    shifts in productivity levels, not permanent shifts in productivity growth rates, limiting its ability
-    to account for sustained economic growth effects.
+  why_it_failed: Showed that investment in road infrastructure can only explain one-off,
+    unrepeatable shifts in productivity levels, not permanent shifts in productivity
+    growth rates, limiting its ability to account for sustained economic growth effects.
   span: s:010
 - approach: Röller and Waverman (2001) voice telecommunications infrastructure study
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Analyzed voice telecommunications infrastructure but could not address the distinct growth
-    effects of modern high-speed internet, leaving the broadband-specific causal question unanswered.
+  why_it_failed: Analyzed voice telecommunications infrastructure but could not address
+    the distinct growth effects of modern high-speed internet, leaving the broadband-specific
+    causal question unanswered.
   span: s:010
 - approach: Prior broadband studies without instrumental-variable identification
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Lacked an empirical strategy to identify the causal role of broadband, meaning their
-    results could not be interpreted as causal effects because broadband adoption is endogenous to economic
-    development and unobserved factors drive both adoption and growth simultaneously.
+  why_it_failed: Lacked an empirical strategy to identify the causal role of broadband,
+    meaning their results could not be interpreted as causal effects because broadband
+    adoption is endogenous to economic development and unobserved factors drive both
+    adoption and growth simultaneously.
   span: s:012
 operator_interface:
   requires:
-  - A panel dataset with a treatment variable whose adoption is endogenous to the outcome
-  - At least one exogenous instrument that predicts treatment intensity but is uncorrelated with outcome
-    shocks (exclusion restriction)
-  - A parametric or semi-parametric first-stage model linking the instrument to the endogenous treatment
-  - Temporal or cross-sectional variation sufficient to identify the instrument's effect separately from
-    confounders
+  - A panel dataset with a treatment variable whose adoption is endogenous to the
+    outcome
+  - At least one exogenous instrument that predicts treatment intensity but is uncorrelated
+    with outcome shocks (exclusion restriction)
+  - A parametric or semi-parametric first-stage model linking the instrument to the
+    endogenous treatment
+  - Temporal or cross-sectional variation sufficient to identify the instrument's
+    effect separately from confounders
   produces:
-  - Consistent causal estimate of treatment effect on outcome, free from reverse-causality and omitted-variable
-    bias
-  - Counterfactual treatment levels determined solely by exogenous variation, usable in downstream policy
-    simulations
+  - Consistent causal estimate of treatment effect on outcome, free from reverse-causality
+    and omitted-variable bias
+  - Counterfactual treatment levels determined solely by exogenous variation, usable
+    in downstream policy simulations
   conflicts_with:
-  - Context where the instrument's physical or structural link to the treatment is absent or weak (e.g.,
-    treatment delivered via a fundamentally different medium)
-  - Setting where the treatment adoption curve is non-monotonic or multi-modal, violating the single-saturation
-    logistic assumption
-  - Domain where the exclusion restriction fails because the instrument also directly affects the outcome
-    through a contemporaneous channel
+  - Context where the instrument's physical or structural link to the treatment is
+    absent or weak (e.g., treatment delivered via a fundamentally different medium)
+  - Setting where the treatment adoption curve is non-monotonic or multi-modal, violating
+    the single-saturation logistic assumption
+  - Domain where the exclusion restriction fails because the instrument also directly
+    affects the outcome through a contemporaneous channel
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Replace an endogenous regressor with its projection onto an exogenous instrument (predicted
-    by a first-stage structural model), then estimate the outcome equation on the projected values to
-    recover a consistent causal parameter.
+  abstract_form: 'Replace an endogenous regressor with its projection onto an exogenous
+    instrument (predicted by a first-stage structural model), then estimate the outcome
+    equation on the projected values to recover a consistent causal parameter.
 
     '
-  before_state: 'A bivariate system where a treatment variable X and an outcome variable Y are jointly
-    determined: X influences Y, but unobserved confounders U also drive both X and Y, creating a non-zero
-    covariance between X and the structural error term (E[XU] ≠ 0).
+  before_state: 'A bivariate system where a treatment variable X and an outcome variable
+    Y are jointly determined: X influences Y, but unobserved confounders U also drive
+    both X and Y, creating a non-zero covariance between X and the structural error
+    term (E[XU] ≠ 0).
 
     '
-  obstacle: 'Endogeneity: the treatment variable is correlated with omitted confounders and/or is itself
-    caused by the outcome (reverse causality), so OLS or direct regression yields a biased and inconsistent
-    estimate of the causal effect.
+  obstacle: 'Endogeneity: the treatment variable is correlated with omitted confounders
+    and/or is itself caused by the outcome (reverse causality), so OLS or direct regression
+    yields a biased and inconsistent estimate of the causal effect.
 
     '
-  transformation: '(1) Identify an instrument Z that is (a) correlated with X through a known structural
-    channel (relevance) and (b) uncorrelated with U (exclusion). (2) Fit a first-stage model expressing
-    X as a function of Z, producing fitted values X̂ = f(Z). (3) Replace X with X̂ in the second-stage
-    outcome regression, breaking the X–U correlation. (4) Estimate the causal coefficient from the second
+  transformation: '(1) Identify an instrument Z that is (a) correlated with X through
+    a known structural channel (relevance) and (b) uncorrelated with U (exclusion).
+    (2) Fit a first-stage model expressing X as a function of Z, producing fitted
+    values X̂ = f(Z). (3) Replace X with X̂ in the second-stage outcome regression,
+    breaking the X–U correlation. (4) Estimate the causal coefficient from the second
     stage.
 
     '
-  invariant_exploited: 'Orthogonality of the instrument to the structural error: Z ⊥ U (exclusion restriction).
-    The instrument''s predictive power on X is preserved (relevance), but its zero covariance with U ensures
-    that the second-stage estimator is free from the endogeneity bias that contaminates direct regression.
+  invariant_exploited: 'Orthogonality of the instrument to the structural error: Z
+    ⊥ U (exclusion restriction). The instrument''s predictive power on X is preserved
+    (relevance), but its zero covariance with U ensures that the second-stage estimator
+    is free from the endogeneity bias that contaminates direct regression.
 
     '
-  cost_paid: 'Variance inflation proportional to 1/R² of the first stage (weak-instrument problem): the
-    weaker the instrument''s predictive power, the larger the standard errors. Additionally, the estimate
-    is local to the instrument''s variation (LATE interpretation), not a global average treatment effect,
-    and the exclusion restriction is untestable and must be argued from domain knowledge.
+  cost_paid: 'Variance inflation proportional to 1/R² of the first stage (weak-instrument
+    problem): the weaker the instrument''s predictive power, the larger the standard
+    errors. Additionally, the estimate is local to the instrument''s variation (LATE
+    interpretation), not a global average treatment effect, and the exclusion restriction
+    is untestable and must be argued from domain knowledge.
 
     '
   preconditions:
-  - At least one valid instrument exists whose structural link to the treatment is physically or theoretically
-    grounded
-  - The first-stage relationship between instrument and treatment is strong enough (F-statistic > 10)
-    to avoid weak-instrument bias
-  - The exclusion restriction holds: the instrument affects the outcome only through the treatment channel
-  - The functional form of the first stage (e.g., logistic saturation curve) adequately captures the treatment
-    diffusion or adoption process
+  - At least one valid instrument exists whose structural link to the treatment is
+    physically or theoretically grounded
+  - The first-stage relationship between instrument and treatment is strong enough
+    (F-statistic > 10) to avoid weak-instrument bias
+  - The exclusion restriction holds: the instrument affects the outcome only through
+      the treatment channel
+  - The functional form of the first stage (e.g., logistic saturation curve) adequately
+    captures the treatment diffusion or adoption process
   failure_modes:
-  - Weak instrument (low first-stage F-statistic) inflates variance and biases IV toward OLS
-  - Invalid exclusion restriction (instrument directly affects outcome) reintroduces bias of unknown sign
-  - Non-linear or heterogeneous treatment effects are averaged into a single LATE, masking distributional
-    heterogeneity
-  - Instrument loses relevance when the treatment's delivery mechanism changes (e.g., new infrastructure
-    bypasses the old physical channel)
+  - Weak instrument (low first-stage F-statistic) inflates variance and biases IV
+    toward OLS
+  - Invalid exclusion restriction (instrument directly affects outcome) reintroduces
+    bias of unknown sign
+  - Non-linear or heterogeneous treatment effects are averaged into a single LATE,
+    masking distributional heterogeneity
+  - Instrument loses relevance when the treatment's delivery mechanism changes (e.g.,
+    new infrastructure bypasses the old physical channel)
 sources:
 - id: W1937315645
   title: Broadband Infrastructure and Economic Growth
@@ -199,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

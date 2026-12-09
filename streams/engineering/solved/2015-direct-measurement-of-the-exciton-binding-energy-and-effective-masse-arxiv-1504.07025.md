@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1504.07025
 kind: solved_problem
-title: Direct measurement of the exciton binding energy and effective masses for charge carriers in organic–inorganic
-  tri-halide perovskites
+title: Direct measurement of the exciton binding energy and effective masses for charge
+  carriers in organic–inorganic tri-halide perovskites
 year: 2015
 streams:
 - engineering
@@ -13,147 +13,172 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e257f4ddf1606f5e1b76a609cc73254680e9b11db402a6bdd949ebc99ed089bd
-one_sentence_insight: Ultra-high magnetic fields reconstruct hydrogenic exciton levels, making the 2p
-  transition observable and enabling a global fit that independently pins binding energy and effective
-  mass.
-the_trick: Apply magnetic fields up to 150 T so the cyclotron energy exceeds the exciton binding energy,
-  which reconstructs the hydrogenic level structure and makes the otherwise forbidden 2p transition allowed.
-  Then perform a global fit using full numerical scaling of excitonic levels via γ = ħω_c / 2R*, simultaneously
-  fitting both excitonic and free-carrier Landau transitions across the full field range, so that R* is
-  constrained by the 2s transition and m* by the high-field Landau level slopes—two parameters dominated
-  by very different parts of the data.
-counterfactual: Without high-field access, only the 1s state is observable at low field, providing a single
-  constraint for two unknowns (R* and m*), which yields inflated binding energies of 37–50 meV because
-  the two parameters cannot be independently separated. The low-field approximation and poor resolution
-  compound this identifiability failure.
+one_sentence_insight: Ultra-high magnetic fields reconstruct hydrogenic exciton levels,
+  making the 2p transition observable and enabling a global fit that independently
+  pins binding energy and effective mass.
+the_trick: Apply magnetic fields up to 150 T so the cyclotron energy exceeds the exciton
+  binding energy, which reconstructs the hydrogenic level structure and makes the
+  otherwise forbidden 2p transition allowed. Then perform a global fit using full
+  numerical scaling of excitonic levels via γ = ħω_c / 2R*, simultaneously fitting
+  both excitonic and free-carrier Landau transitions across the full field range,
+  so that R* is constrained by the 2s transition and m* by the high-field Landau level
+  slopes—two parameters dominated by very different parts of the data.
+counterfactual: Without high-field access, only the 1s state is observable at low
+  field, providing a single constraint for two unknowns (R* and m*), which yields
+  inflated binding energies of 37–50 meV because the two parameters cannot be independently
+  separated. The low-field approximation and poor resolution compound this identifiability
+  failure.
 enabling_conditions:
-- Access to pulsed magnetic fields up to 65 T (long-pulse) and 150 T (fast-pulse) in Faraday configuration
-- High-quality ~300-nm polycrystalline CH₃NH₃PbI₃ film measured at 2 K to minimize thermal broadening
-- Availability of full numerical scaling calculations (Makado–Magill) for hydrogenic levels in high magnetic
-  fields
-- Simultaneous observability of both excitonic transitions (1s, 2s, 2p) and free-carrier Landau level
-  transitions across the field range
+- Access to pulsed magnetic fields up to 65 T (long-pulse) and 150 T (fast-pulse)
+  in Faraday configuration
+- High-quality ~300-nm polycrystalline CH₃NH₃PbI₃ film measured at 2 K to minimize
+  thermal broadening
+- Availability of full numerical scaling calculations (Makado–Magill) for hydrogenic
+  levels in high magnetic fields
+- Simultaneous observability of both excitonic transitions (1s, 2s, 2p) and free-carrier
+  Landau level transitions across the field range
 problem_structure:
-  objects: Hydrogen-like exciton states (1s, 2s, 2p) bound to a band edge in a direct-gap semiconductor,
-    free-carrier inter-band Landau level transitions between van Hove singularities, and the dimensionless
-    scaling parameter γ = ħω_c / 2R* governing the magnetic-field reconstruction of the exciton spectrum.
-  unknown: 'Two coupled scalar parameters: the exciton binding energy R* and the reduced effective mass
-    m* (from which individual electron and hole effective masses follow).'
-  constraints: No analytical solution exists for the hydrogen atom in a high magnetic field, requiring
-    full numerical calculations. At low fields the 2p transition is forbidden by selection rules, leaving
-    only the 1s state as a single observable for two unknowns. The reduced mass enters via 1/m* = 1/m*_e
-    + 1/m*_h, coupling the two carrier masses.
-  objective: Simultaneously identify R* and m* by fitting a global numerical model to all observed excitonic
-    and free-carrier transition energies across the full magnetic field range (0–150 T), exploiting the
-    fact that different transitions constrain different parameters.
-  regime: Low-temperature (2 K) orthorhombic phase of a direct-gap organic–inorganic perovskite in ultra-high
-    magnetic fields (0–150 T), where the cyclotron energy ħω_c becomes comparable to or exceeds R*, entering
-    the regime where hydrogenic levels are strongly reconstructed.
-  invariants: The band gap E_g, the reduced effective mass m*, and the exciton binding energy R* are temperature-
-    and field-independent material constants (within a given crystallographic phase). The Landau level
-    separation scales linearly with B/m*, providing a field-independent constraint on m*.
+  objects: Hydrogen-like exciton states (1s, 2s, 2p) bound to a band edge in a direct-gap
+    semiconductor, free-carrier inter-band Landau level transitions between van Hove
+    singularities, and the dimensionless scaling parameter γ = ħω_c / 2R* governing
+    the magnetic-field reconstruction of the exciton spectrum.
+  unknown: 'Two coupled scalar parameters: the exciton binding energy R* and the reduced
+    effective mass m* (from which individual electron and hole effective masses follow).'
+  constraints: No analytical solution exists for the hydrogen atom in a high magnetic
+    field, requiring full numerical calculations. At low fields the 2p transition
+    is forbidden by selection rules, leaving only the 1s state as a single observable
+    for two unknowns. The reduced mass enters via 1/m* = 1/m*_e + 1/m*_h, coupling
+    the two carrier masses.
+  objective: Simultaneously identify R* and m* by fitting a global numerical model
+    to all observed excitonic and free-carrier transition energies across the full
+    magnetic field range (0–150 T), exploiting the fact that different transitions
+    constrain different parameters.
+  regime: Low-temperature (2 K) orthorhombic phase of a direct-gap organic–inorganic
+    perovskite in ultra-high magnetic fields (0–150 T), where the cyclotron energy
+    ħω_c becomes comparable to or exceeds R*, entering the regime where hydrogenic
+    levels are strongly reconstructed.
+  invariants: The band gap E_g, the reduced effective mass m*, and the exciton binding
+    energy R* are temperature- and field-independent material constants (within a
+    given crystallographic phase). The Landau level separation scales linearly with
+    B/m*, providing a field-independent constraint on m*.
 failed_attempts:
 - approach: Photoluminescence-based measurements of exciton binding energy
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Previous photoluminescence-based measurements could not make an accurate direct spectroscopic
-    determination of R* because the technique lacked the resolution and independent constraints needed
-    to separate the binding energy from other spectral features.
+  why_it_failed: Previous photoluminescence-based measurements could not make an accurate
+    direct spectroscopic determination of R* because the technique lacked the resolution
+    and independent constraints needed to separate the binding energy from other spectral
+    features.
   span: s:005
 - approach: Low-field magneto-absorption fitting of only the 1s exciton state
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Earlier spectroscopic values of 30–50 meV were deduced by fitting only the 1s state without
-    an independent measurement of the effective mass, using only a low magnetic field approximation and
-    with much poorer experimental resolution, leaving two unknowns underdetermined by a single observable.
+  why_it_failed: Earlier spectroscopic values of 30–50 meV were deduced by fitting
+    only the 1s state without an independent measurement of the effective mass, using
+    only a low magnetic field approximation and with much poorer experimental resolution,
+    leaving two unknowns underdetermined by a single observable.
   span: s:014
 - approach: Analytical extraction of exciton parameters from magnetic field dependence
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: No analytical solution exists for the hydrogen atom in a high magnetic field, so extracting
-    accurate values from the magnetic field dependence of transition energies requires full numerical
-    calculations that were not previously applied to this problem.
+  why_it_failed: No analytical solution exists for the hydrogen atom in a high magnetic
+    field, so extracting accurate values from the magnetic field dependence of transition
+    energies requires full numerical calculations that were not previously applied
+    to this problem.
   span: s:011
 operator_interface:
   requires:
-  - A two-parameter spectral model (binding energy R* and reduced effective mass m*) whose low-field observables
-    depend on only one combined parameter, making the system underdetermined at low coupling strength.
-  - A tunable external control parameter (field, strain, pressure) that can be driven far enough to break
-    the degeneracy and reveal a second independent spectral feature.
-  - A numerical scaling function (no closed-form solution) that maps the dimensionless coupling ratio
-    γ to the full spectrum of transition energies.
-  - Access to both bound-state and continuum (free-carrier) transitions in the same spectral window for
-    simultaneous fitting.
+  - A two-parameter spectral model (binding energy R* and reduced effective mass m*)
+    whose low-field observables depend on only one combined parameter, making the
+    system underdetermined at low coupling strength.
+  - A tunable external control parameter (field, strain, pressure) that can be driven
+    far enough to break the degeneracy and reveal a second independent spectral feature.
+  - A numerical scaling function (no closed-form solution) that maps the dimensionless
+    coupling ratio γ to the full spectrum of transition energies.
+  - Access to both bound-state and continuum (free-carrier) transitions in the same
+    spectral window for simultaneous fitting.
   produces:
-  - Two independently constrained physical parameters (R* and m*) from a single global fit, each dominated
-    by a distinct region of the data.
-  - A validated hydrogenic (or non-hydrogenic) energy-level assignment across the full coupling range.
+  - Two independently constrained physical parameters (R* and m*) from a single global
+    fit, each dominated by a distinct region of the data.
+  - A validated hydrogenic (or non-hydrogenic) energy-level assignment across the
+    full coupling range.
   conflicts_with:
-  - Systems where spectral lines are too broadened (e.g., across a structural phase transition) to resolve
-    individual transitions, collapsing the independent constraints back into one.
-  - Systems where the binding energy is so large that the cyclotron energy never exceeds it within the
-    accessible parameter range, leaving the second transition permanently forbidden.
+  - Systems where spectral lines are too broadened (e.g., across a structural phase
+    transition) to resolve individual transitions, collapsing the independent constraints
+    back into one.
+  - Systems where the binding energy is so large that the cyclotron energy never exceeds
+    it within the accessible parameter range, leaving the second transition permanently
+    forbidden.
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: external_field_degeneracy_breaking_global_fit
-  abstract_form: 'Drive a two-parameter spectral system into a regime where a previously forbidden or
-    degenerate transition becomes observable, then perform a global fit across the full parameter range
-    using a numerical scaling function to independently resolve both parameters from spectrally distinct
-    regions of the data.
+  abstract_form: 'Drive a two-parameter spectral system into a regime where a previously
+    forbidden or degenerate transition becomes observable, then perform a global fit
+    across the full parameter range using a numerical scaling function to independently
+    resolve both parameters from spectrally distinct regions of the data.
 
     '
-  before_state: 'A two-parameter physical system (binding energy R* and reduced mass m*) whose spectral
-    observables at low external field depend on only a single combined combination of the two parameters,
-    rendering the system underdetermined from spectroscopy alone.
+  before_state: 'A two-parameter physical system (binding energy R* and reduced mass
+    m*) whose spectral observables at low external field depend on only a single combined
+    combination of the two parameters, rendering the system underdetermined from spectroscopy
+    alone.
 
     '
-  obstacle: 'At low external field strength, a key transition is symmetry-forbidden (selection-rule suppressed),
-    leaving only one observable constraint for two unknowns; no analytical solution exists for the full
-    field-dependent spectrum, and low-field approximations cannot separate the two parameters, yielding
-    inflated or degenerate estimates.
+  obstacle: 'At low external field strength, a key transition is symmetry-forbidden
+    (selection-rule suppressed), leaving only one observable constraint for two unknowns;
+    no analytical solution exists for the full field-dependent spectrum, and low-field
+    approximations cannot separate the two parameters, yielding inflated or degenerate
+    estimates.
 
     '
-  transformation: 'Apply an external control parameter (magnetic field) far beyond the regime where the
-    forbidden transition becomes allowed (cyclotron energy exceeds binding energy, ħω_c > R*), reconstructing
-    the full level structure. Then perform a simultaneous global fit of all observed transitions—both
-    bound-state and continuum—using a dimensionless scaling function γ = ħω_c / 2R* evaluated numerically,
-    so that each parameter is constrained by a distinct, non-overlapping region of the data.
+  transformation: 'Apply an external control parameter (magnetic field) far beyond
+    the regime where the forbidden transition becomes allowed (cyclotron energy exceeds
+    binding energy, ħω_c > R*), reconstructing the full level structure. Then perform
+    a simultaneous global fit of all observed transitions—both bound-state and continuum—using
+    a dimensionless scaling function γ = ħω_c / 2R* evaluated numerically, so that
+    each parameter is constrained by a distinct, non-overlapping region of the data.
 
     '
-  invariant_exploited: 'The hydrogenic scaling structure: all transition energies are universal functions
-    of the single dimensionless parameter γ, meaning that once γ is scanned over a wide range, the spectral
-    positions of different transitions (1s, 2s, 2p, Landau levels) become sensitive to R* and m* in orthogonal
-    ways—the 2s/1s separation constrains R* while the Landau-level slope constrains m*—breaking the degeneracy
-    without requiring additional independent measurements.
+  invariant_exploited: 'The hydrogenic scaling structure: all transition energies
+    are universal functions of the single dimensionless parameter γ, meaning that
+    once γ is scanned over a wide range, the spectral positions of different transitions
+    (1s, 2s, 2p, Landau levels) become sensitive to R* and m* in orthogonal ways—the
+    2s/1s separation constrains R* while the Landau-level slope constrains m*—breaking
+    the degeneracy without requiring additional independent measurements.
 
     '
-  cost_paid: 'Requires access to extreme external field strengths (up to 150 T pulsed), cryogenic temperatures
-    (~2 K), and full numerical (non-analytical) computation of the energy-level scaling function; the
-    fit is sensitive to spectral broadening and phase transitions that can obscure individual transition
-    assignments.
+  cost_paid: 'Requires access to extreme external field strengths (up to 150 T pulsed),
+    cryogenic temperatures (~2 K), and full numerical (non-analytical) computation
+    of the energy-level scaling function; the fit is sensitive to spectral broadening
+    and phase transitions that can obscure individual transition assignments.
 
     '
   preconditions:
-  - The system must exhibit hydrogen-like bound states whose energy levels follow a known scaling function
-    of a dimensionless coupling parameter.
-  - An external control parameter must exist that can be tuned to make previously forbidden transitions
-    observable within experimentally accessible ranges.
-  - Both bound-state and continuum transitions must be spectrally resolvable in the same measurement window.
-  - The spectral linewidth must be narrow enough (low temperature, high crystalline quality) to resolve
-    individual transitions across the full field range.
+  - The system must exhibit hydrogen-like bound states whose energy levels follow
+    a known scaling function of a dimensionless coupling parameter.
+  - An external control parameter must exist that can be tuned to make previously
+    forbidden transitions observable within experimentally accessible ranges.
+  - Both bound-state and continuum transitions must be spectrally resolvable in the
+    same measurement window.
+  - The spectral linewidth must be narrow enough (low temperature, high crystalline
+    quality) to resolve individual transitions across the full field range.
   failure_modes:
-  - If spectral broadening (from phase transitions, disorder, or temperature) exceeds the transition spacing,
-    individual lines merge and the independent constraints collapse.
-  - If the binding energy is so large that the accessible field range never satisfies ħω_c > R*, the forbidden
-    transition remains unobservable and the system stays underdetermined.
-  - If the system is non-hydrogenic (e.g., due to dielectric screening or effective-dimensionality changes),
-    the assumed scaling function is wrong and the global fit yields biased parameters.
-  - If the two parameters are not sufficiently decoupled across the data range (e.g., narrow field window),
-    the fit becomes ill-conditioned and parameter uncertainties blow up.
+  - If spectral broadening (from phase transitions, disorder, or temperature) exceeds
+    the transition spacing, individual lines merge and the independent constraints
+    collapse.
+  - If the binding energy is so large that the accessible field range never satisfies
+    ħω_c > R*, the forbidden transition remains unobservable and the system stays
+    underdetermined.
+  - If the system is non-hydrogenic (e.g., due to dielectric screening or effective-dimensionality
+    changes), the assumed scaling function is wrong and the global fit yields biased
+    parameters.
+  - If the two parameters are not sufficiently decoupled across the data range (e.g.,
+    narrow field window), the fit becomes ill-conditioned and parameter uncertainties
+    blow up.
 sources:
 - id: ARXIV-1504.07025
-  title: Direct measurement of the exciton binding energy and effective masses for charge carriers in
-    organic–inorganic tri-halide perovskites
+  title: Direct measurement of the exciton binding energy and effective masses for
+    charge carriers in organic–inorganic tri-halide perovskites
   url: https://doi.org/10.1038/nphys3357
 solves:
 - P-direct-measurement-of-the-exciton-binding-energy-and-eff
@@ -197,6 +222,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

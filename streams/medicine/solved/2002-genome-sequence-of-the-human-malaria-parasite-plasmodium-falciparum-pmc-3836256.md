@@ -12,135 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5e4f31c3c57f906018684075c4565dda1eb49138fc19d9180e3a8bbddb6881b8
-one_sentence_insight: The 22.8-megabase P. falciparum genome encodes about 5,300 genes, is extremely A+T-rich,
-  and reveals the parasite's heavy investment in immune evasion over basic metabolism.
-the_trick: By physically separating chromosomes on pulsed-field gels and constructing small-insert (1–3
-  kb) shotgun libraries from each resolved chromosome, the team bypassed the need for large-insert E.
-  coli libraries that the extreme A+T content made impossible to build. Gaps between contigs were closed
-  using YAC clone sequences, STSs, microsatellite markers, and HAPPY mapping data to order and join the
-  shotgun assemblies into a near-complete genome.
-counterfactual: Without this strategy, the systematic identification of 551 apicoplast-targeted proteins,
-  208 immune-evasion genes, and parasite-specific metabolic pathways (type II fatty-acid synthesis, mevalonate-independent
-  isoprenoid biosynthesis) would have remained impossible, leaving drug-target and vaccine discovery without
-  a molecular foundation.
+one_sentence_insight: The 22.8-megabase P. falciparum genome encodes about 5,300 genes,
+  is extremely A+T-rich, and reveals the parasite's heavy investment in immune evasion
+  over basic metabolism.
+the_trick: By physically separating chromosomes on pulsed-field gels and constructing
+  small-insert (1–3 kb) shotgun libraries from each resolved chromosome, the team
+  bypassed the need for large-insert E. coli libraries that the extreme A+T content
+  made impossible to build. Gaps between contigs were closed using YAC clone sequences,
+  STSs, microsatellite markers, and HAPPY mapping data to order and join the shotgun
+  assemblies into a near-complete genome.
+counterfactual: Without this strategy, the systematic identification of 551 apicoplast-targeted
+  proteins, 208 immune-evasion genes, and parasite-specific metabolic pathways (type
+  II fatty-acid synthesis, mevalonate-independent isoprenoid biosynthesis) would have
+  remained impossible, leaving drug-target and vaccine discovery without a molecular
+  foundation.
 enabling_conditions:
-- Pulsed-field gel electrophoresis capable of resolving 11 of 14 P. falciparum chromosomes individually
-- Small-insert (1–3 kb) shotgun library construction that avoids E. coli cloning of A+T-rich large inserts
-- Availability of YAC contigs, STSs, microsatellite markers, and HAPPY mapping for contig ordering and
-  gap closure
-- High-resolution LC-MS/MS proteomics and EST data for independent validation of gene predictions
+- Pulsed-field gel electrophoresis capable of resolving 11 of 14 P. falciparum chromosomes
+  individually
+- Small-insert (1–3 kb) shotgun library construction that avoids E. coli cloning of
+  A+T-rich large inserts
+- Availability of YAC contigs, STSs, microsatellite markers, and HAPPY mapping for
+  contig ordering and gap closure
+- High-resolution LC-MS/MS proteomics and EST data for independent validation of gene
+  predictions
 problem_structure:
-  objects: A 22.8 Mb nuclear genome distributed across 14 chromosomes (0.643–3.29 Mb each), composed of
-    ~5,300 protein-encoding genes, introns, intergenic regions, and subtelomeric blocks, with 80.6% overall
-    A+T nucleotide composition.
-  unknown: The complete nucleotide sequence of all 14 chromosomes, the full gene inventory (~5,300 genes),
-    their genomic coordinates, intron-exon structures, and functional annotations across the parasite's
-    life cycle.
-  constraints: Extreme A+T richness (80.6% genome-wide, ~90% in introns/intergenic regions) prevents construction
-    of high-quality large-insert libraries in E. coli. Only 2 of 14 chromosomes (8% of genome) were previously
-    published. Three chromosomes (6, 7, 8) cannot be resolved on pulsed-field gels. Subtelomeric regions
-    exhibit extensive size polymorphism and recombination between clones.
-  objective: Produce a near-complete, annotated genome sequence sufficient to identify all protein-encoding
-    genes, reconstruct metabolic pathways, map drug-targetable pathways, and catalog immune-evasion gene
-    families.
-  regime: Whole-genome shotgun sequencing at the scale of a 22.8 Mb genome with ~80% A+T content, using
-    early-2000s Sanger sequencing technology and limited computational assembly resources.
-  invariants: The 14-chromosome karyotype is stable across the 3D7 strain. Gene density averages ~1 gene
-    per 4,338 bp. The A+T composition is a fixed genomic property that cannot be circumvented by library
-    preparation alone. The subtelomeric blocks (SB-1 through SB-5) are structurally conserved despite
-    size polymorphism.
+  objects: A 22.8 Mb nuclear genome distributed across 14 chromosomes (0.643–3.29
+    Mb each), composed of ~5,300 protein-encoding genes, introns, intergenic regions,
+    and subtelomeric blocks, with 80.6% overall A+T nucleotide composition.
+  unknown: The complete nucleotide sequence of all 14 chromosomes, the full gene inventory
+    (~5,300 genes), their genomic coordinates, intron-exon structures, and functional
+    annotations across the parasite's life cycle.
+  constraints: Extreme A+T richness (80.6% genome-wide, ~90% in introns/intergenic
+    regions) prevents construction of high-quality large-insert libraries in E. coli.
+    Only 2 of 14 chromosomes (8% of genome) were previously published. Three chromosomes
+    (6, 7, 8) cannot be resolved on pulsed-field gels. Subtelomeric regions exhibit
+    extensive size polymorphism and recombination between clones.
+  objective: Produce a near-complete, annotated genome sequence sufficient to identify
+    all protein-encoding genes, reconstruct metabolic pathways, map drug-targetable
+    pathways, and catalog immune-evasion gene families.
+  regime: Whole-genome shotgun sequencing at the scale of a 22.8 Mb genome with ~80%
+    A+T content, using early-2000s Sanger sequencing technology and limited computational
+    assembly resources.
+  invariants: The 14-chromosome karyotype is stable across the 3D7 strain. Gene density
+    averages ~1 gene per 4,338 bp. The A+T composition is a fixed genomic property
+    that cannot be circumvented by library preparation alone. The subtelomeric blocks
+    (SB-1 through SB-5) are structurally conserved despite size polymorphism.
 failed_attempts:
-- approach: Standard clone-by-clone (hierarchical) sequencing using large-insert BAC or YAC libraries
-    in E. coli
+- approach: Standard clone-by-clone (hierarchical) sequencing using large-insert BAC
+    or YAC libraries in E. coli
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The extreme A+T richness of the P. falciparum genome (80.6% overall, ~90% in introns
-    and intergenic regions) made it impossible to construct high-quality large-insert libraries of P.
-    falciparum DNA in E. coli, ruling out the standard clone-by-clone strategy entirely.
+  why_it_failed: The extreme A+T richness of the P. falciparum genome (80.6% overall,
+    ~90% in introns and intergenic regions) made it impossible to construct high-quality
+    large-insert libraries of P. falciparum DNA in E. coli, ruling out the standard
+    clone-by-clone strategy entirely.
   span: s:005
 - approach: Whole-genome shotgun sequencing (unguided, without chromosome separation)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: A whole-genome shotgun strategy was not feasible or cost-effective with the sequencing
-    technology available at the beginning of the project, as the computational and financial resources
-    required for unguided assembly of a 22.8 Mb genome at that time were prohibitive.
+  why_it_failed: A whole-genome shotgun strategy was not feasible or cost-effective
+    with the sequencing technology available at the beginning of the project, as the
+    computational and financial resources required for unguided assembly of a 22.8
+    Mb genome at that time were prohibitive.
   span: s:005
 - approach: Biochemical study restricted to the intra-erythrocytic life-cycle stage
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Biochemical studies had been restricted primarily to the intra-erythrocytic stage owing
-    to the difficulty of obtaining suitable quantities of parasite material from other life-cycle stages,
-    meaning the full metabolic potential of the organism remained unknown and many pathway components
-    could not be observed.
+  why_it_failed: Biochemical studies had been restricted primarily to the intra-erythrocytic
+    stage owing to the difficulty of obtaining suitable quantities of parasite material
+    from other life-cycle stages, meaning the full metabolic potential of the organism
+    remained unknown and many pathway components could not be observed.
   span: s:024
 operator_interface:
   requires:
-  - A composite target whose sub-units can be physically separated by a measurable property (e.g., size)
-    into manageable chunks
-  - A set of independent low-resolution positional markers (scaffolds) spanning the full composite to
-    order and orient local assemblies
-  - Small-insert library construction compatible with the target's base composition (bypassing large-insert
-    cloning)
+  - A composite target whose sub-units can be physically separated by a measurable
+    property (e.g., size) into manageable chunks
+  - A set of independent low-resolution positional markers (scaffolds) spanning the
+    full composite to order and orient local assemblies
+  - Small-insert library construction compatible with the target's base composition
+    (bypassing large-insert cloning)
   produces:
-  - A near-complete ordered assembly of the full composite, with each sub-unit assembled independently
-    and then linked by scaffold markers
+  - A near-complete ordered assembly of the full composite, with each sub-unit assembled
+    independently and then linked by scaffold markers
   - Quantitative coverage and gap statistics per sub-unit, enabling targeted gap-closure
   conflicts_with:
-  - Sub-units too similar in the separating property to resolve physically (unresolvable chunks must be
-    co-assembled, degrading resolution)
-  - Insufficient or absent scaffold markers spanning adjacent sub-units, leaving unordered gaps between
-    independently assembled chunks
+  - Sub-units too similar in the separating property to resolve physically (unresolvable
+    chunks must be co-assembled, degrading resolution)
+  - Insufficient or absent scaffold markers spanning adjacent sub-units, leaving unordered
+    gaps between independently assembled chunks
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A composite object is partitioned into physically separable sub-units along a measurable
-    axis; each sub-unit is independently decomposed into small overlapping fragments, locally assembled,
-    and then globally reassembled using low-resolution positional markers that span sub-unit boundaries.
+  abstract_form: 'A composite object is partitioned into physically separable sub-units
+    along a measurable axis; each sub-unit is independently decomposed into small
+    overlapping fragments, locally assembled, and then globally reassembled using
+    low-resolution positional markers that span sub-unit boundaries.
 
     '
-  before_state: 'A monolithic composite object too large or compositionally hostile for direct whole-object
-    decomposition, with no viable large-scale fragment library constructible in a standard host system.
+  before_state: 'A monolithic composite object too large or compositionally hostile
+    for direct whole-object decomposition, with no viable large-scale fragment library
+    constructible in a standard host system.
 
     '
-  obstacle: 'The composite''s extreme compositional bias (e.g., highly skewed constituent ratios) prevents
-    construction of large-insert libraries in a standard host, and the composite''s total size exceeds
-    the feasible search space for brute-force whole-object decomposition with available resources.
+  obstacle: 'The composite''s extreme compositional bias (e.g., highly skewed constituent
+    ratios) prevents construction of large-insert libraries in a standard host, and
+    the composite''s total size exceeds the feasible search space for brute-force
+    whole-object decomposition with available resources.
 
     '
-  transformation: '(1) Physically partition the composite into sub-units along a measurable physical axis
-    (e.g., size via pulsed-field separation). (2) For each sub-unit, shear into small overlapping fragments
-    and construct a local decomposition library compatible with the sub-unit''s composition. (3) Assemble
-    each sub-unit''s fragments into local contiguous sequences. (4) Use independent low-resolution positional
-    markers (scaffolds) to order, orient, and link local assemblies across sub-unit boundaries, closing
-    gaps at multiple resolution scales.
+  transformation: '(1) Physically partition the composite into sub-units along a measurable
+    physical axis (e.g., size via pulsed-field separation). (2) For each sub-unit,
+    shear into small overlapping fragments and construct a local decomposition library
+    compatible with the sub-unit''s composition. (3) Assemble each sub-unit''s fragments
+    into local contiguous sequences. (4) Use independent low-resolution positional
+    markers (scaffolds) to order, orient, and link local assemblies across sub-unit
+    boundaries, closing gaps at multiple resolution scales.
 
     '
-  invariant_exploited: 'Sub-units are physically distinguishable along the separation axis (size), so
-    each can be processed in isolation without cross-contamination; the compositional bias that blocks
-    large-insert cloning does not affect small-insert (1–3 kb) library construction, decoupling the decomposition
-    granularity from the cloning constraint.
+  invariant_exploited: 'Sub-units are physically distinguishable along the separation
+    axis (size), so each can be processed in isolation without cross-contamination;
+    the compositional bias that blocks large-insert cloning does not affect small-insert
+    (1–3 kb) library construction, decoupling the decomposition granularity from the
+    cloning constraint.
 
     '
-  cost_paid: 'Sub-units that cannot be physically resolved along the separation axis must be co-assembled
-    as a single group, losing per-sub-unit resolution; scaffold markers provide ordering but not base-level
-    resolution, requiring additional gap-closure effort; the multi-scale assembly pipeline demands integration
-    of heterogeneous data types (local shotgun, scaffold, marker) increasing computational and experimental
+  cost_paid: 'Sub-units that cannot be physically resolved along the separation axis
+    must be co-assembled as a single group, losing per-sub-unit resolution; scaffold
+    markers provide ordering but not base-level resolution, requiring additional gap-closure
+    effort; the multi-scale assembly pipeline demands integration of heterogeneous
+    data types (local shotgun, scaffold, marker) increasing computational and experimental
     overhead.
 
     '
   preconditions:
-  - The composite must be physically separable into sub-units along at least one measurable axis (e.g.,
-    molecular size)
-  - Small overlapping fragments must be constructible from each sub-unit despite the composite's overall
-    compositional bias
-  - A set of independent positional markers must exist that span sub-unit boundaries to enable global
-    ordering
+  - The composite must be physically separable into sub-units along at least one measurable
+    axis (e.g., molecular size)
+  - Small overlapping fragments must be constructible from each sub-unit despite the
+    composite's overall compositional bias
+  - A set of independent positional markers must exist that span sub-unit boundaries
+    to enable global ordering
   failure_modes:
-  - Sub-units too similar in the separation property to resolve physically, forcing co-assembly and degrading
-    local resolution
-  - Insufficient scaffold markers spanning adjacent sub-units, leaving unordered or unlinked gaps between
-    independently assembled chunks
-  - Regions of extreme compositional bias or repetitive structure within sub-units that defeat even small-insert
-    library construction or local assembly
+  - Sub-units too similar in the separation property to resolve physically, forcing
+    co-assembly and degrading local resolution
+  - Insufficient scaffold markers spanning adjacent sub-units, leaving unordered or
+    unlinked gaps between independently assembled chunks
+  - Regions of extreme compositional bias or repetitive structure within sub-units
+    that defeat even small-insert library construction or local assembly
 sources:
 - id: PMC-3836256
   title: Genome sequence of the human malaria parasite Plasmodium falciparum
@@ -186,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

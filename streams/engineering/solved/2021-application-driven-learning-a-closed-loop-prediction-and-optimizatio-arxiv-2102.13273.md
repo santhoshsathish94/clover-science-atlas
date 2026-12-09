@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2102.13273
 kind: solved_problem
-title: 'Application-Driven Learning: A Closed-Loop Prediction and Optimization Approach Applied to Dynamic
-  Reserves and Demand Forecasting'
+title: 'Application-Driven Learning: A Closed-Loop Prediction and Optimization Approach
+  Applied to Dynamic Reserves and Demand Forecasting'
 year: 2021
 streams:
 - engineering
@@ -13,145 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 10e8d8ef1b4e7f1ce7ff18d7ad562b6c675a0e31536b01b2376ffb1c54ba73db
-one_sentence_insight: The best point forecast for a decision-making application is the one that minimizes
-  the actual downstream cost, not the one that minimizes statistical prediction error.
-the_trick: Replace the statistical loss function in the forecasting step with the application's own cost
-  function, creating a bilevel optimization where the upper level picks forecast parameters and the lower
-  level solves the planning problem given that forecast. The planning model and the assessment model can
-  differ, so the method improves the forecast without requiring any change to the existing dispatch model.
-counterfactual: Without closing the loop, operators resort to ad hoc upward biasing of load forecasts
-  and empirically-tuned reserve rules that lack technical formalism, leaving significant cost savings
-  on the table. The asymmetry between over- and under-prediction costs is never captured, so the forecast
-  remains statistically optimal but decision-suboptimal.
+one_sentence_insight: The best point forecast for a decision-making application is
+  the one that minimizes the actual downstream cost, not the one that minimizes statistical
+  prediction error.
+the_trick: Replace the statistical loss function in the forecasting step with the
+  application's own cost function, creating a bilevel optimization where the upper
+  level picks forecast parameters and the lower level solves the planning problem
+  given that forecast. The planning model and the assessment model can differ, so
+  the method improves the forecast without requiring any change to the existing dispatch
+  model.
+counterfactual: Without closing the loop, operators resort to ad hoc upward biasing
+  of load forecasts and empirically-tuned reserve rules that lack technical formalism,
+  leaving significant cost savings on the table. The asymmetry between over- and under-prediction
+  costs is never captured, so the forecast remains statistically optimal but decision-suboptimal.
 enabling_conditions:
-- Uncertainty enters the planning problem only on the right-hand side of the linear program, giving polyhedral
-  value functions amenable to exact KKT-based methods.
-- The planning model G_p is held fixed; only the forecast parameters θ are optimized, so the existing
-  dispatch framework need not change.
-- Per-sample decomposition is possible because there is no coupling between time-steps for fixed θ, enabling
-  parallel computation.
-- The lower-level solution is unique (achievable by small perturbations to eliminate dual degeneracy),
-  which is required for convergence proofs.
+- Uncertainty enters the planning problem only on the right-hand side of the linear
+  program, giving polyhedral value functions amenable to exact KKT-based methods.
+- The planning model G_p is held fixed; only the forecast parameters θ are optimized,
+  so the existing dispatch framework need not change.
+- Per-sample decomposition is possible because there is no coupling between time-steps
+  for fixed θ, enabling parallel computation.
+- The lower-level solution is unique (achievable by small perturbations to eliminate
+  dual degeneracy), which is required for convergence proofs.
 problem_structure:
-  objects: A point forecast map Ψ(θ, x_t) parameterized by θ; a two-stage linear planning problem G_p(z,
-    ŷ_t) with first-stage decision z and recourse Q_p; an assessment cost G_a(z*, y_t) that may use a
-    different model than G_p.
-  unknown: The forecast parameter vector θ that minimizes average assessment cost over the sample, i.e.,
-    θ* = argmin_θ (1/T) Σ G_a(z_t*(θ), y_t).
-  constraints: The planning model G_p is fixed and must remain a linear program with right-hand-side uncertainty.
-    The lower-level solution must be unique for convergence. The dispatch model itself cannot be changed.
-  objective: Minimize the expected downstream application cost (assessment cost) by choosing forecast
-    parameters, rather than minimizing statistical prediction error.
-  regime: Finite-sample regime with polyhedral value functions; asymptotic convergence guaranteed as sample
-    size T grows, under uniqueness of the lower-level solution.
-  invariants: The planning problem structure (linear program with RHS uncertainty) is invariant across
-    samples and across the bilevel optimization. The polyhedral structure of the objective functions is
-    preserved, enabling exact solution methods.
+  objects: A point forecast map Ψ(θ, x_t) parameterized by θ; a two-stage linear planning
+    problem G_p(z, ŷ_t) with first-stage decision z and recourse Q_p; an assessment
+    cost G_a(z*, y_t) that may use a different model than G_p.
+  unknown: The forecast parameter vector θ that minimizes average assessment cost
+    over the sample, i.e., θ* = argmin_θ (1/T) Σ G_a(z_t*(θ), y_t).
+  constraints: The planning model G_p is fixed and must remain a linear program with
+    right-hand-side uncertainty. The lower-level solution must be unique for convergence.
+    The dispatch model itself cannot be changed.
+  objective: Minimize the expected downstream application cost (assessment cost) by
+    choosing forecast parameters, rather than minimizing statistical prediction error.
+  regime: Finite-sample regime with polyhedral value functions; asymptotic convergence
+    guaranteed as sample size T grows, under uniqueness of the lower-level solution.
+  invariants: The planning problem structure (linear program with RHS uncertainty)
+    is invariant across samples and across the bilevel optimization. The polyhedral
+    structure of the objective functions is preserved, enabling exact solution methods.
 failed_attempts:
 - approach: Least-squares (or symmetric statistical loss) forecasting
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Classical least-squares estimators treat over- and under-prediction symmetrically, but
-    downstream costs are highly asymmetric (e.g., under-scheduling costs $100/MWh while over-scheduling
-    costs $0/MWh), so the statistically optimal forecast is systematically suboptimal for the decision
-    pipeline.
+  why_it_failed: Classical least-squares estimators treat over- and under-prediction
+    symmetrically, but downstream costs are highly asymmetric (e.g., under-scheduling
+    costs $100/MWh while over-scheduling costs $0/MWh), so the statistically optimal
+    forecast is systematically suboptimal for the decision pipeline.
   span: s:013
 - approach: Stochastic programming with sample average approximations
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Stochastic programming could capture distributions in principle, but tractability requires
-    sample average approximations that make solutions sample-dependent, which stakeholders in regulated
-    power markets reject on transparency grounds.
+  why_it_failed: Stochastic programming could capture distributions in principle,
+    but tractability requires sample average approximations that make solutions sample-dependent,
+    which stakeholders in regulated power markets reject on transparency grounds.
   span: s:010
 - approach: Existing predict-then-optimize or smart predict-then-optimize methods
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior predict-then-optimize methods either change the optimization model itself or assume
-    the planning and assessment cost functions are identical, which is unrealistic when planning uses
-    a simplified zonal model while assessment uses a detailed nodal model.
+  why_it_failed: Prior predict-then-optimize methods either change the optimization
+    model itself or assume the planning and assessment cost functions are identical,
+    which is unrealistic when planning uses a simplified zonal model while assessment
+    uses a detailed nodal model.
   span: s:014
 - approach: Ad hoc upward biasing and empirically-tuned reserve rules
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Operators worldwide compensate for forecast-decision misalignment with hand-tuned upward
-    biasing of hour-ahead forecasts and exceptional dispatches of gas-fired units, but these practices
-    lack any formal optimization grounding, preventing agents from internalizing them and leaving cost
-    savings on the table.
+  why_it_failed: Operators worldwide compensate for forecast-decision misalignment
+    with hand-tuned upward biasing of hour-ahead forecasts and exceptional dispatches
+    of gas-fired units, but these practices lack any formal optimization grounding,
+    preventing agents from internalizing them and leaving cost savings on the table.
   span: s:007
 operator_interface:
   requires:
-  - A parameterized point-forecast model Ψ(θ, x) mapping features to a scalar or vector prediction
-  - A fixed lower-level planning problem G_p(z, ŷ) that is a linear program with uncertainty on the right-hand
-    side only
+  - A parameterized point-forecast model Ψ(θ, x) mapping features to a scalar or vector
+    prediction
+  - A fixed lower-level planning problem G_p(z, ŷ) that is a linear program with uncertainty
+    on the right-hand side only
   - A separate assessment cost G_a(z*, y) that may differ structurally from G_p
   - Compact feasible set for the upper-level parameter θ
   produces:
-  - A point-forecast parameter θ* that minimizes expected downstream application cost rather than statistical
-    prediction error
-  - Asymptotic convergence guarantee of θ_T to the best estimator under uniqueness of the lower-level
-    solution
+  - A point-forecast parameter θ* that minimizes expected downstream application cost
+    rather than statistical prediction error
+  - Asymptotic convergence guarantee of θ_T to the best estimator under uniqueness
+    of the lower-level solution
   - Per-sample decomposability enabling parallel computation of the lower level
   conflicts_with:
-  - When the lower-level planning problem has objective-function uncertainty (not just RHS uncertainty),
-    the polyhedral value-function structure is lost and KKT-based exact methods fail
-  - When the lower-level solution is non-unique (dual degeneracy without perturbation), the convergence
-    guarantee does not hold
-  - When the planning model G_p itself must change (e.g., switching from deterministic to stochastic dispatch),
-    the bilevel framework's fixed-lower-level assumption is violated
+  - When the lower-level planning problem has objective-function uncertainty (not
+    just RHS uncertainty), the polyhedral value-function structure is lost and KKT-based
+    exact methods fail
+  - When the lower-level solution is non-unique (dual degeneracy without perturbation),
+    the convergence guarantee does not hold
+  - When the planning model G_p itself must change (e.g., switching from deterministic
+    to stochastic dispatch), the bilevel framework's fixed-lower-level assumption
+    is violated
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a statistical loss function in an estimation step with the downstream application''s
-    own cost function by formulating a bilevel optimization where the upper level selects estimator parameters
-    to minimize realized decision cost and the lower level solves a fixed planning problem given the estimate,
-    thereby unifying prediction and decision-making into a single closed-loop objective.
+  abstract_form: 'Replace a statistical loss function in an estimation step with the
+    downstream application''s own cost function by formulating a bilevel optimization
+    where the upper level selects estimator parameters to minimize realized decision
+    cost and the lower level solves a fixed planning problem given the estimate, thereby
+    unifying prediction and decision-making into a single closed-loop objective.
 
     '
-  before_state: 'A two-stage pipeline where an estimator is trained by minimizing a symmetric statistical
-    loss (e.g., least squares) and its output is fed into a separate optimization-based decision problem,
-    with no information flow from the decision cost back to the estimator.
+  before_state: 'A two-stage pipeline where an estimator is trained by minimizing
+    a symmetric statistical loss (e.g., least squares) and its output is fed into
+    a separate optimization-based decision problem, with no information flow from
+    the decision cost back to the estimator.
 
     '
-  obstacle: 'The statistical loss treats all prediction errors symmetrically, but the downstream decision
-    cost is typically asymmetric (e.g., under-prediction costs $100/unit while over-prediction costs $0/unit),
-    so the statistically optimal estimate is systematically suboptimal for the actual decision cost; changing
-    the decision framework itself is often infeasible due to institutional or regulatory constraints.
+  obstacle: 'The statistical loss treats all prediction errors symmetrically, but
+    the downstream decision cost is typically asymmetric (e.g., under-prediction costs
+    $100/unit while over-prediction costs $0/unit), so the statistically optimal estimate
+    is systematically suboptimal for the actual decision cost; changing the decision
+    framework itself is often infeasible due to institutional or regulatory constraints.
 
     '
-  transformation: 'Formulate a bilevel program: the upper level minimizes the average assessment cost
-    G_a(z*(θ), y) over estimator parameters θ, where z*(θ) is the solution to a fixed lower-level planning
-    problem G_p(z, Ψ(θ, x)) for each sample independently; exploit the polyhedral structure of the value
-    functions (arising from RHS-only uncertainty in the lower-level LP) to derive exact KKT-based solution
+  transformation: 'Formulate a bilevel program: the upper level minimizes the average
+    assessment cost G_a(z*(θ), y) over estimator parameters θ, where z*(θ) is the
+    solution to a fixed lower-level planning problem G_p(z, Ψ(θ, x)) for each sample
+    independently; exploit the polyhedral structure of the value functions (arising
+    from RHS-only uncertainty in the lower-level LP) to derive exact KKT-based solution
     methods and convergence proofs.
 
     '
-  invariant_exploited: 'The polyhedral structure of the lower-level LP value function when uncertainty
-    appears only on the right-hand side, which guarantees piecewise-linearity and enables exact KKT substitution
-    and asymptotic convergence under uniqueness of the lower-level solution.
+  invariant_exploited: 'The polyhedral structure of the lower-level LP value function
+    when uncertainty appears only on the right-hand side, which guarantees piecewise-linearity
+    and enables exact KKT substitution and asymptotic convergence under uniqueness
+    of the lower-level solution.
 
     '
-  cost_paid: 'Solving a bilevel optimization is computationally harder than a single-level statistical
-    fit; the exact KKT-based method may fail on very large instances, requiring a scalable heuristic that
-    trades exactness for tractability; a uniqueness assumption on the lower-level solution must be enforced
-    via small perturbations to cost vectors.
+  cost_paid: 'Solving a bilevel optimization is computationally harder than a single-level
+    statistical fit; the exact KKT-based method may fail on very large instances,
+    requiring a scalable heuristic that trades exactness for tractability; a uniqueness
+    assumption on the lower-level solution must be enforced via small perturbations
+    to cost vectors.
 
     '
   preconditions:
-  - The lower-level planning problem must be a linear program with uncertainty only on the right-hand
-    side (polyhedral value function structure)
+  - The lower-level planning problem must be a linear program with uncertainty only
+    on the right-hand side (polyhedral value function structure)
   - The planning model G_p must remain fixed (not co-optimized)
-  - The assessment cost G_a must be computable given the planning decision and realized data
+  - The assessment cost G_a must be computable given the planning decision and realized
+    data
   - The feasible set of upper-level parameters must be compact
   failure_modes:
-  - If the lower-level problem has objective-function uncertainty or is a quadratic program, the polyhedral
-    value-function structure breaks and KKT-based exact methods fail
-  - If the lower-level solution is non-unique (dual degeneracy) and no perturbation is applied, the convergence
-    guarantee is void
-  - If the planning model G_p itself needs to change (e.g., switching dispatch paradigms), the bilevel
-    framework's fixed-lower-level assumption is violated and the method does not apply
+  - If the lower-level problem has objective-function uncertainty or is a quadratic
+    program, the polyhedral value-function structure breaks and KKT-based exact methods
+    fail
+  - If the lower-level solution is non-unique (dual degeneracy) and no perturbation
+    is applied, the convergence guarantee is void
+  - If the planning model G_p itself needs to change (e.g., switching dispatch paradigms),
+    the bilevel framework's fixed-lower-level assumption is violated and the method
+    does not apply
 sources:
 - id: ARXIV-2102.13273
-  title: 'Application-Driven Learning: A Closed-Loop Prediction and Optimization Approach Applied to Dynamic
-    Reserves and Demand Forecasting'
+  title: 'Application-Driven Learning: A Closed-Loop Prediction and Optimization Approach
+    Applied to Dynamic Reserves and Demand Forecasting'
   url: https://arxiv.org/abs/2102.13273
 solves:
 - P-application-driven-learning-a-closed-loop-prediction-and
@@ -195,6 +212,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

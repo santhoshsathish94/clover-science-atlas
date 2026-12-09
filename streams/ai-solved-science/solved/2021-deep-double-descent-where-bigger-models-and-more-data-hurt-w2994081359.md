@@ -12,140 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8b65888123722ad7f6079c548c2e18e40eae8fa69b0410f98fda0452c650b8c5
-one_sentence_insight: Bigger models can first hurt then help test performance, with a sharp peak at the
-  interpolation threshold where model capacity just barely matches training data size.
-the_trick: Define Effective Model Complexity (EMC) as the maximum number of training samples a procedure
-  can fit to near-zero error, then predict that atypical non-monotonic behavior (double descent) occurs
-  precisely when EMC is comparable to n. This single measurable quantity unifies model-wise, epoch-wise,
-  and sample-wise double descent under one testable hypothesis, replacing the classical bias-variance
-  trade-off's monotonic prediction.
-counterfactual: Without EMC, one might attribute double descent solely to label noise or lack of early
-  stopping, missing that the phenomenon persists even with optimal early stopping and zero label noise.
-  The architecture-agnostic, optimizer-agnostic nature of the peak would remain unexplained, leaving practitioners
-  without a predictive tool for when scaling hurts.
+one_sentence_insight: Bigger models can first hurt then help test performance, with
+  a sharp peak at the interpolation threshold where model capacity just barely matches
+  training data size.
+the_trick: Define Effective Model Complexity (EMC) as the maximum number of training
+  samples a procedure can fit to near-zero error, then predict that atypical non-monotonic
+  behavior (double descent) occurs precisely when EMC is comparable to n. This single
+  measurable quantity unifies model-wise, epoch-wise, and sample-wise double descent
+  under one testable hypothesis, replacing the classical bias-variance trade-off's
+  monotonic prediction.
+counterfactual: Without EMC, one might attribute double descent solely to label noise
+  or lack of early stopping, missing that the phenomenon persists even with optimal
+  early stopping and zero label noise. The architecture-agnostic, optimizer-agnostic
+  nature of the peak would remain unexplained, leaving practitioners without a predictive
+  tool for when scaling hurts.
 enabling_conditions:
-- Continuous parameterization of model size (width scaling factor k or embedding dimension d_model) enabling
-  fine-grained sweeps across the interpolation threshold
-- Fixed optimizer hyperparameters across all model sizes so that performance differences reflect capacity,
-  not tuning artifacts
-- Access to sufficiently large datasets to probe both underparameterized and overparameterized regimes
-  on the same task
-- Training to completion (or tracking epoch-wise error) rather than relying on early stopping alone, which
-  can mask the phenomenon
+- Continuous parameterization of model size (width scaling factor k or embedding dimension
+  d_model) enabling fine-grained sweeps across the interpolation threshold
+- Fixed optimizer hyperparameters across all model sizes so that performance differences
+  reflect capacity, not tuning artifacts
+- Access to sufficiently large datasets to probe both underparameterized and overparameterized
+  regimes on the same task
+- Training to completion (or tracking epoch-wise error) rather than relying on early
+  stopping alone, which can mask the phenomenon
 problem_structure:
-  objects: Training procedure T mapping a dataset S of n samples drawn from distribution D to a learned
-    model; model complexity parameterized by a continuous scaling knob (width k, embedding dimension,
-    or training epochs); test error as a function of model size, epoch count, or sample count.
-  unknown: The shape of the test-error curve as a function of model complexity (or training time or sample
-    size), specifically whether and where it exhibits non-monotonic peaks, and a single complexity measure
-    that predicts when such peaks occur.
-  constraints: Training error must be driven to near-zero (epsilon-close) for the interpolation threshold
-    to be meaningful; the model class must be rich enough to interpolate at large enough complexity; results
-    must hold across architectures (ResNets, CNNs, transformers, random Fourier features), datasets, noise
-    levels, and optimizers.
-  objective: Identify a unified, measurable complexity quantity (EMC) whose relationship to n predicts
-    the onset of atypical (non-monotonic) test-error behavior, replacing the classical monotonic bias-variance
-    prediction.
-  regime: Finite-sample, finite-model regime where model complexity is comparable to sample size (EMC
-    ≈ n); not the asymptotic limits of infinite width or infinite data where random matrix theory applies.
-  invariants: The interpolation threshold (EMC = n) is the universal locus of the test-error peak regardless
-    of which complexity knob is varied (model width, training epochs, or sample count); the phenomenon
-    is invariant to architecture family, optimizer choice, and noise level.
+  objects: Training procedure T mapping a dataset S of n samples drawn from distribution
+    D to a learned model; model complexity parameterized by a continuous scaling knob
+    (width k, embedding dimension, or training epochs); test error as a function of
+    model size, epoch count, or sample count.
+  unknown: The shape of the test-error curve as a function of model complexity (or
+    training time or sample size), specifically whether and where it exhibits non-monotonic
+    peaks, and a single complexity measure that predicts when such peaks occur.
+  constraints: Training error must be driven to near-zero (epsilon-close) for the
+    interpolation threshold to be meaningful; the model class must be rich enough
+    to interpolate at large enough complexity; results must hold across architectures
+    (ResNets, CNNs, transformers, random Fourier features), datasets, noise levels,
+    and optimizers.
+  objective: Identify a unified, measurable complexity quantity (EMC) whose relationship
+    to n predicts the onset of atypical (non-monotonic) test-error behavior, replacing
+    the classical monotonic bias-variance prediction.
+  regime: Finite-sample, finite-model regime where model complexity is comparable
+    to sample size (EMC ≈ n); not the asymptotic limits of infinite width or infinite
+    data where random matrix theory applies.
+  invariants: The interpolation threshold (EMC = n) is the universal locus of the
+    test-error peak regardless of which complexity knob is varied (model width, training
+    epochs, or sample count); the phenomenon is invariant to architecture family,
+    optimizer choice, and noise level.
 failed_attempts:
-- approach: Random matrix theory applied to linear least squares regression in asymptotic limits (Belkin
-    et al. 2018, Opper 1995/2001, Advani & Saxe 2017, Spigler et al. 2018, Geiger et al. 2019)
+- approach: Random matrix theory applied to linear least squares regression in asymptotic
+    limits (Belkin et al. 2018, Opper 1995/2001, Advani & Saxe 2017, Spigler et al.
+    2018, Geiger et al. 2019)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These analyses were restricted to tractable settings like linear least squares with Gaussian
-    inputs or Fourier series on a circle, using asymptotic limits that cannot account for the rich behavior
-    of modern deep networks trained with SGD or Adam on real datasets with label noise, data augmentation,
-    and finite training runs.
+  why_it_failed: These analyses were restricted to tractable settings like linear
+    least squares with Gaussian inputs or Fourier series on a circle, using asymptotic
+    limits that cannot account for the rich behavior of modern deep networks trained
+    with SGD or Adam on real datasets with label noise, data augmentation, and finite
+    training runs.
   span: s:008
 - approach: Attributing double descent solely to label noise or lack of early stopping
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Model-wise double descent persists even with optimal early stopping and zero label noise
-    (e.g., ResNets on CIFAR-100), meaning the phenomenon is not fully explained by overfitting or noise
-    alone; no prior framework provided a practical, measurable quantity capturing how close a training
-    procedure is to the interpolation threshold across diverse architectures.
+  why_it_failed: Model-wise double descent persists even with optimal early stopping
+    and zero label noise (e.g., ResNets on CIFAR-100), meaning the phenomenon is not
+    fully explained by overfitting or noise alone; no prior framework provided a practical,
+    measurable quantity capturing how close a training procedure is to the interpolation
+    threshold across diverse architectures.
   span: s:016
-- approach: Classical bias-variance trade-off as the governing framework for model complexity selection
+- approach: Classical bias-variance trade-off as the governing framework for model
+    complexity selection
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The classical framework predicts monotonic degradation of test error past the overfitting
-    point due to variance dominance, but modern neural networks with millions of parameters routinely
-    outperform smaller models, directly contradicting this prediction with no theoretical reconciliation.
+  why_it_failed: The classical framework predicts monotonic degradation of test error
+    past the overfitting point due to variance dominance, but modern neural networks
+    with millions of parameters routinely outperform smaller models, directly contradicting
+    this prediction with no theoretical reconciliation.
   span: s:004
 operator_interface:
   requires:
-  - A continuously parameterizable family of hypothesis spaces indexed by a single complexity knob (width,
-    depth, epochs, or sample count)
-  - A measurable training-error criterion ε below which a model is deemed to have "interpolated" the data
-  - Sufficient samples n to sweep the complexity parameter across the regime EMC ≈ n
+  - A continuously parameterizable family of hypothesis spaces indexed by a single
+    complexity knob (width, depth, epochs, or sample count)
+  - A measurable training-error criterion ε below which a model is deemed to have
+    "interpolated" the data
+  - Sufficient samples n to sweep the complexity parameter across the regime EMC ≈
+    n
   produces:
-  - A predicted location of the test-error peak (the interpolation threshold) in complexity space
-  - A unified explanation for non-monotonic test-error curves across model-size, epoch, and sample-size
-    axes
-  - '{''A diagnostic criterion'': ''atypical generalization behavior is expected iff EMC(complexity) ≈
-    n''}'
+  - A predicted location of the test-error peak (the interpolation threshold) in complexity
+    space
+  - A unified explanation for non-monotonic test-error curves across model-size, epoch,
+    and sample-size axes
+  - '{''A diagnostic criterion'': ''atypical generalization behavior is expected iff
+    EMC(complexity) ≈ n''}'
   conflicts_with:
-  - Optimal early stopping that prevents training error from reaching ε, thereby keeping EMC < n and suppressing
-    the peak
-  - Settings where the width of the critical interval around the threshold is too narrow to resolve experimentally
+  - Optimal early stopping that prevents training error from reaching ε, thereby keeping
+    EMC < n and suppressing the peak
+  - Settings where the width of the critical interval around the threshold is too
+    narrow to resolve experimentally
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: complexity_threshold_phase_diagram
-  abstract_form: 'Define a scalar complexity measure (EMC) for a training procedure, sweep a continuous
-    complexity parameter across the regime where this measure equals the sample count n, and observe that
-    test error exhibits a non-monotonic peak at that threshold, with improvement on both sides—replacing
-    the classical monotonic bias-variance trade-off with a three-phase complexity landscape.
+  abstract_form: 'Define a scalar complexity measure (EMC) for a training procedure,
+    sweep a continuous complexity parameter across the regime where this measure equals
+    the sample count n, and observe that test error exhibits a non-monotonic peak
+    at that threshold, with improvement on both sides—replacing the classical monotonic
+    bias-variance trade-off with a three-phase complexity landscape.
 
     '
-  before_state: 'A learning system with a tunable complexity parameter κ (model width, training epochs,
-    or sample count) and a fixed sample size n, where classical theory predicts test error decreases then
-    monotonically increases as κ grows past the point where bias equals variance.
+  before_state: 'A learning system with a tunable complexity parameter κ (model width,
+    training epochs, or sample count) and a fixed sample size n, where classical theory
+    predicts test error decreases then monotonically increases as κ grows past the
+    point where bias equals variance.
 
     '
-  obstacle: 'Classical bias-variance decomposition assumes a single monotonic trade-off, but empirical
-    test-error curves for overparameterized systems show a second descent after the interpolation threshold,
-    creating a regime where increasing complexity improves rather than degrades generalization—an obstruction
-    to any theory that assumes variance strictly dominates past the optimal complexity.
+  obstacle: 'Classical bias-variance decomposition assumes a single monotonic trade-off,
+    but empirical test-error curves for overparameterized systems show a second descent
+    after the interpolation threshold, creating a regime where increasing complexity
+    improves rather than degrades generalization—an obstruction to any theory that
+    assumes variance strictly dominates past the optimal complexity.
 
     '
-  transformation: 'Introduce EMC(κ) = max{n'' : training error on n'' samples ≤ ε} as a measurable complexity
-    proxy; identify the critical interval where EMC(κ) ≈ n; demonstrate that test error peaks within this
-    interval and decreases on both sides, unifying model-wise, epoch-wise, and sample-wise non-monotonicity
-    under one threshold hypothesis.
+  transformation: 'Introduce EMC(κ) = max{n'' : training error on n'' samples ≤ ε}
+    as a measurable complexity proxy; identify the critical interval where EMC(κ)
+    ≈ n; demonstrate that test error peaks within this interval and decreases on both
+    sides, unifying model-wise, epoch-wise, and sample-wise non-monotonicity under
+    one threshold hypothesis.
 
     '
-  invariant_exploited: 'The interpolation threshold (EMC = n) acts as a phase boundary: below it the system
-    is underparameterized (training error > ε, bias-dominated), above it the system is overparameterized
-    (training error ≈ 0, implicit regularization dominates). The peak is invariant to architecture family,
-    optimizer, dataset, and noise level, suggesting a universal phase transition tied to the rank of the
+  invariant_exploited: 'The interpolation threshold (EMC = n) acts as a phase boundary:
+    below it the system is underparameterized (training error > ε, bias-dominated),
+    above it the system is overparameterized (training error ≈ 0, implicit regularization
+    dominates). The peak is invariant to architecture family, optimizer, dataset,
+    and noise level, suggesting a universal phase transition tied to the rank of the
     empirical feature matrix relative to n.
 
     '
-  cost_paid: 'Requires exhaustive sweeps over the complexity parameter at fixed optimizer settings (no
-    per-configuration tuning), which is computationally expensive; the exact width of the critical interval
-    remains distribution- and procedure-dependent and is not analytically characterized; the EMC itself
-    is not directly computable for arbitrary deep networks and must be approximated by training-error
-    thresholds.
+  cost_paid: 'Requires exhaustive sweeps over the complexity parameter at fixed optimizer
+    settings (no per-configuration tuning), which is computationally expensive; the
+    exact width of the critical interval remains distribution- and procedure-dependent
+    and is not analytically characterized; the EMC itself is not directly computable
+    for arbitrary deep networks and must be approximated by training-error thresholds.
 
     '
   preconditions:
-  - The hypothesis space must admit a continuous complexity parameterization (e.g., layer widths, embedding
-    dimensions, or training duration).
-  - The training procedure must be capable of driving training error to near-zero ε given sufficient complexity
-    (interpolation must be achievable).
-  - The sample size n must be fixed while the complexity parameter is swept, or vice versa, to isolate
-    the threshold.
+  - The hypothesis space must admit a continuous complexity parameterization (e.g.,
+    layer widths, embedding dimensions, or training duration).
+  - The training procedure must be capable of driving training error to near-zero
+    ε given sufficient complexity (interpolation must be achievable).
+  - The sample size n must be fixed while the complexity parameter is swept, or vice
+    versa, to isolate the threshold.
   failure_modes:
-  - Optimal early stopping prevents the system from reaching the interpolation threshold, collapsing the
-    double-descent curve back to classical single-descent behavior.
-  - If the complexity parameter cannot be varied continuously (e.g., discrete architecture jumps), the
-    critical interval may be unresolvable.
-  - In regimes where the feature matrix rank saturates well below n regardless of parameter count, the
-    threshold EMC ≈ n is never crossed and the second descent does not appear.
+  - Optimal early stopping prevents the system from reaching the interpolation threshold,
+    collapsing the double-descent curve back to classical single-descent behavior.
+  - If the complexity parameter cannot be varied continuously (e.g., discrete architecture
+    jumps), the critical interval may be unresolvable.
+  - In regimes where the feature matrix rank saturates well below n regardless of
+    parameter count, the threshold EMC ≈ n is never crossed and the second descent
+    does not appear.
 sources:
 - id: W2994081359
   title: 'Deep double descent: where bigger models and more data hurt*'
@@ -189,6 +211,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

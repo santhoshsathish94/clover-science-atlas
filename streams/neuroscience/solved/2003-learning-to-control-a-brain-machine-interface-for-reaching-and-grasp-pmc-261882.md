@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-261882
 kind: solved_problem
-title: Learning to Control a Brain–Machine Interface for Reaching and Grasping by Primates
+title: Learning to Control a Brain–Machine Interface for Reaching and Grasping by
+  Primates
 year: 2003
 streams:
 - neuroscience
@@ -12,152 +13,184 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: ba0a4f84e5f31f269ceb1ab458c17caec834bf9617bfa89e67166d402346f2a1
-one_sentence_insight: Multiple parallel linear decoders mapping large cortical ensembles to distinct motor
-  variables simultaneously enable real-time closed-loop control of a multi-degree-of-freedom robot arm.
-the_trick: Instead of extracting a single motor parameter, the system runs several independent linear
-  regression models in parallel—each mapping a different ensemble of neuronal firing rates to a separate
-  motor variable such as hand position, velocity, gripping force, or EMG. Large populations (typically
-  more than 30 neurons per cortical area, drawn from five areas) are required because individual neurons
-  encode multiple motor parameters simultaneously, so no small subset can disentangle them.
-counterfactual: Without large ensembles and multi-parameter parallel decoding, the BMI collapses to single-degree-of-freedom
-  cursor control, unable to reproduce the coordinated reach-and-grasp behavior that demands simultaneous
-  position, velocity, and force extraction. Progressive neuron loss would also push decoding accuracy
-  below usable thresholds since acceptable prediction requires more than 30 neurons per area.
+one_sentence_insight: Multiple parallel linear decoders mapping large cortical ensembles
+  to distinct motor variables simultaneously enable real-time closed-loop control
+  of a multi-degree-of-freedom robot arm.
+the_trick: Instead of extracting a single motor parameter, the system runs several
+  independent linear regression models in parallel—each mapping a different ensemble
+  of neuronal firing rates to a separate motor variable such as hand position, velocity,
+  gripping force, or EMG. Large populations (typically more than 30 neurons per cortical
+  area, drawn from five areas) are required because individual neurons encode multiple
+  motor parameters simultaneously, so no small subset can disentangle them.
+counterfactual: Without large ensembles and multi-parameter parallel decoding, the
+  BMI collapses to single-degree-of-freedom cursor control, unable to reproduce the
+  coordinated reach-and-grasp behavior that demands simultaneous position, velocity,
+  and force extraction. Progressive neuron loss would also push decoding accuracy
+  below usable thresholds since acceptable prediction requires more than 30 neurons
+  per area.
 enabling_conditions:
 - Chronic multi-area electrode arrays sampling from M1, PMd, SMA, PP, and S1 simultaneously
-- Large stable neuronal ensembles (up to 90 single units plus 95 multiunits per animal) maintained over
-  weeks to months
-- 30-minute pole-control training period to fit and freeze linear model coefficients before switching
-  to brain control
-- Robot controller issuing velocity commands every 60–90 ms with position-error correction to compensate
-  for arm dynamics
-- Continuous visual feedback stabilizing model predictions over sessions exceeding one hour
+- Large stable neuronal ensembles (up to 90 single units plus 95 multiunits per animal)
+  maintained over weeks to months
+- 30-minute pole-control training period to fit and freeze linear model coefficients
+  before switching to brain control
+- Robot controller issuing velocity commands every 60–90 ms with position-error correction
+  to compensate for arm dynamics
+- Continuous visual feedback stabilizing model predictions over sessions exceeding
+  one hour
 problem_structure:
-  objects: Vectors of neuronal firing rates from five cortical areas (M1, PMd, SMA, PP, S1), each neuron
-    contributing a scalar rate per time bin; motor parameter vectors (hand position, velocity, gripping
-    force, EMG) as continuous real-valued targets.
-  unknown: A linear mapping (weight vector w and bias b) from N-dimensional firing-rate space to each
-    of several motor variables simultaneously, such that predicted kinematics track intended kinematics
-    in closed loop.
-  constraints: Each neuron encodes multiple motor parameters simultaneously, creating a many-to-many mapping
-    that cannot be decomposed into single-parameter channels. Model coefficients must remain frozen during
-    brain control, so the mapping must be stable over long sessions. The robot arm introduces intrinsic
-    dynamics and latency between neural intent and physical movement.
-  objective: Maximize the fraction of motor-parameter variance explained (R²) by the linear decoder while
-    maintaining real-time closed-loop stability with the robot actuator.
-  regime: Finite-sample regime with tens to hundreds of simultaneously recorded neurons per area, real-time
-    operation at 60–90 ms control intervals, and sessions lasting over one hour with chronic implant stability.
-  invariants: Neuronal ensemble membership remains stable across sessions for weeks to months; the linear
-    relationship between firing rates and motor parameters holds approximately within a session but drifts
-    as cortical tuning reorganizes during prolonged brain control.
+  objects: Vectors of neuronal firing rates from five cortical areas (M1, PMd, SMA,
+    PP, S1), each neuron contributing a scalar rate per time bin; motor parameter
+    vectors (hand position, velocity, gripping force, EMG) as continuous real-valued
+    targets.
+  unknown: A linear mapping (weight vector w and bias b) from N-dimensional firing-rate
+    space to each of several motor variables simultaneously, such that predicted kinematics
+    track intended kinematics in closed loop.
+  constraints: Each neuron encodes multiple motor parameters simultaneously, creating
+    a many-to-many mapping that cannot be decomposed into single-parameter channels.
+    Model coefficients must remain frozen during brain control, so the mapping must
+    be stable over long sessions. The robot arm introduces intrinsic dynamics and
+    latency between neural intent and physical movement.
+  objective: Maximize the fraction of motor-parameter variance explained (R²) by the
+    linear decoder while maintaining real-time closed-loop stability with the robot
+    actuator.
+  regime: Finite-sample regime with tens to hundreds of simultaneously recorded neurons
+    per area, real-time operation at 60–90 ms control intervals, and sessions lasting
+    over one hour with chronic implant stability.
+  invariants: Neuronal ensemble membership remains stable across sessions for weeks
+    to months; the linear relationship between firing rates and motor parameters holds
+    approximately within a session but drifts as cortical tuning reorganizes during
+    prolonged brain control.
 failed_attempts:
 - approach: Single-parameter BMI extraction (one motor variable per decoder)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Earlier BMI research extracted only a single motor parameter from brain activity, which
-    limited devices to simple cursor movements rather than complex multi-joint behaviors like coordinated
-    reaching and grasping.
+  why_it_failed: Earlier BMI research extracted only a single motor parameter from
+    brain activity, which limited devices to simple cursor movements rather than complex
+    multi-joint behaviors like coordinated reaching and grasping.
   span: s:008
 - approach: Small-ensemble decoding (8–30 single units)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: There was considerable disagreement about whether small (eight to thirty) or substantially
-    larger numbers of single units were necessary, and neuron-dropping analysis later showed that more
-    than 30 randomly sampled neurons were typically required for acceptable prediction because single
-    neurons encode multiple motor parameters simultaneously.
+  why_it_failed: There was considerable disagreement about whether small (eight to
+    thirty) or substantially larger numbers of single units were necessary, and neuron-dropping
+    analysis later showed that more than 30 randomly sampled neurons were typically
+    required for acceptable prediction because single neurons encode multiple motor
+    parameters simultaneously.
   span: s:007
 - approach: Single-area recording (M1 only)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The distributed nature of motor planning across frontal and parietal cortical areas meant
-    that sampling from a single region like M1 alone was insufficient to capture the full repertoire of
-    hand position, velocity, and gripping force signals needed for multi-degree-of-freedom control.
+  why_it_failed: The distributed nature of motor planning across frontal and parietal
+    cortical areas meant that sampling from a single region like M1 alone was insufficient
+    to capture the full repertoire of hand position, velocity, and gripping force
+    signals needed for multi-degree-of-freedom control.
   span: s:008
 - approach: Open-loop BMI without continuous visual feedback
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior open-loop BMI experiments in owl monkeys did not test whether model predictions
-    remained stable over long recording sessions with continuous visual feedback, leaving it unknown whether
-    frozen linear decoders could sustain real-time closed-loop control.
+  why_it_failed: Prior open-loop BMI experiments in owl monkeys did not test whether
+    model predictions remained stable over long recording sessions with continuous
+    visual feedback, leaving it unknown whether frozen linear decoders could sustain
+    real-time closed-loop control.
   span: s:020
 - approach: Naive robot integration without dynamics compensation
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The interposition of a robot arm with intrinsic dynamics into the control loop introduced
-    a lag between intended and actual movement that degraded performance unless the decoding algorithm
-    and robot controller were carefully tuned with position-error correction at each command interval.
+  why_it_failed: The interposition of a robot arm with intrinsic dynamics into the
+    control loop introduced a lag between intended and actual movement that degraded
+    performance unless the decoding algorithm and robot controller were carefully
+    tuned with position-error correction at each command interval.
   span: s:019
 operator_interface:
   requires:
-  - A high-dimensional input signal (≥30 channels) sampled from a distributed source spanning multiple
-    functional regions
-  - A training phase with known ground-truth target variables to fit linear model coefficients
-  - A stable input channel set over the operational timescale (no catastrophic channel dropout)
+  - A high-dimensional input signal (≥30 channels) sampled from a distributed source
+    spanning multiple functional regions
+  - A training phase with known ground-truth target variables to fit linear model
+    coefficients
+  - A stable input channel set over the operational timescale (no catastrophic channel
+    dropout)
   - A continuous feedback loop with latency below the timescale of target-signal dynamics
   produces:
-  - Multiple simultaneous real-time estimates of distinct continuous target variables from a shared high-dimensional
-    input
-  - Frozen-coefficient decoders that sustain closed-loop control without retraining during a session
-  - Quantified minimum ensemble size for acceptable prediction fidelity per target variable
+  - Multiple simultaneous real-time estimates of distinct continuous target variables
+    from a shared high-dimensional input
+  - Frozen-coefficient decoders that sustain closed-loop control without retraining
+    during a session
+  - Quantified minimum ensemble size for acceptable prediction fidelity per target
+    variable
   conflicts_with:
-  - Input channel statistics drift non-stationarily during operation (frozen coefficients become suboptimal)
-  - Available input channels fall below the minimum ensemble threshold for any target variable
-  - Target variables are non-linearly related to the input signal in ways a linear model cannot capture
+  - Input channel statistics drift non-stationarily during operation (frozen coefficients
+    become suboptimal)
+  - Available input channels fall below the minimum ensemble threshold for any target
+    variable
+  - Target variables are non-linearly related to the input signal in ways a linear
+    model cannot capture
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a multi-dimensional output estimation problem into K parallel linear regressions,
-    each mapping a shared high-dimensional input ensemble to one output dimension, then recombine the
-    K independent estimates into a coordinated multi-degree-of-freedom control signal.
+  abstract_form: 'Decompose a multi-dimensional output estimation problem into K parallel
+    linear regressions, each mapping a shared high-dimensional input ensemble to one
+    output dimension, then recombine the K independent estimates into a coordinated
+    multi-degree-of-freedom control signal.
 
     '
-  before_state: 'A high-dimensional input signal (N channels from multiple distributed sources) must be
-    mapped to M distinct continuous output variables, but only single-output decoding has been demonstrated,
-    and the input channels are known to carry overlapping information about multiple outputs simultaneously.
+  before_state: 'A high-dimensional input signal (N channels from multiple distributed
+    sources) must be mapped to M distinct continuous output variables, but only single-output
+    decoding has been demonstrated, and the input channels are known to carry overlapping
+    information about multiple outputs simultaneously.
 
     '
-  obstacle: 'Single-output linear decoders cannot capture the joint information carried by a distributed
-    ensemble; extracting one output at a time ignores cross-output correlations in the input, and the
-    interposition of a dynamic actuator between decoder output and target introduces a lag that degrades
-    closed-loop stability.
+  obstacle: 'Single-output linear decoders cannot capture the joint information carried
+    by a distributed ensemble; extracting one output at a time ignores cross-output
+    correlations in the input, and the interposition of a dynamic actuator between
+    decoder output and target introduces a lag that degrades closed-loop stability.
 
     '
-  transformation: '(1) Fit K independent linear models w_k, b_k (k = 1..M) in parallel, each mapping the
-    same N-dimensional input vector r to a distinct scalar output y_k via ŷ_k = w_k^T r + b_k. (2) Freeze
-    all coefficients after a training phase. (3) Feed frozen predictions into a velocity-command controller
-    that issues corrective commands at a fixed interval, compensating for position errors from prior commands
+  transformation: '(1) Fit K independent linear models w_k, b_k (k = 1..M) in parallel,
+    each mapping the same N-dimensional input vector r to a distinct scalar output
+    y_k via ŷ_k = w_k^T r + b_k. (2) Freeze all coefficients after a training phase.
+    (3) Feed frozen predictions into a velocity-command controller that issues corrective
+    commands at a fixed interval, compensating for position errors from prior commands
     to smooth actuator dynamics.
 
     '
-  invariant_exploited: 'Each output variable is approximately a linear projection of the ensemble firing
-    rates; the linear-Gaussian structure ensures that least-squares fitting recovers the optimal projection,
-    and that predictions from K parallel models remain statistically independent given the shared input.
+  invariant_exploited: 'Each output variable is approximately a linear projection
+    of the ensemble firing rates; the linear-Gaussian structure ensures that least-squares
+    fitting recovers the optimal projection, and that predictions from K parallel
+    models remain statistically independent given the shared input.
 
     '
-  cost_paid: 'Requires a large input ensemble (≥30 channels per source region) to achieve acceptable per-output
-    prediction accuracy; single channels are ~17–20% less informative than ensemble averages. Training
-    requires a dedicated calibration phase (≈30 min) with known ground-truth targets. Frozen coefficients
-    cannot adapt to non-stationary input drift without retraining.
+  cost_paid: 'Requires a large input ensemble (≥30 channels per source region) to
+    achieve acceptable per-output prediction accuracy; single channels are ~17–20%
+    less informative than ensemble averages. Training requires a dedicated calibration
+    phase (≈30 min) with known ground-truth targets. Frozen coefficients cannot adapt
+    to non-stationary input drift without retraining.
 
     '
   preconditions:
-  - Input ensemble size N ≥ 30 channels per source region for acceptable prediction fidelity
-  - Each output variable is approximately linearly related to the input ensemble (R² > 0.6 achievable)
-  - A calibration phase with simultaneous input recording and ground-truth output measurement is available
-  - Input channel statistics remain approximately stationary over the operational session
-  - Actuator dynamics are compensable by a velocity-command controller with correction interval shorter
-    than the target-signal timescale
+  - Input ensemble size N ≥ 30 channels per source region for acceptable prediction
+    fidelity
+  - Each output variable is approximately linearly related to the input ensemble (R²
+    > 0.6 achievable)
+  - A calibration phase with simultaneous input recording and ground-truth output
+    measurement is available
+  - Input channel statistics remain approximately stationary over the operational
+    session
+  - Actuator dynamics are compensable by a velocity-command controller with correction
+    interval shorter than the target-signal timescale
   failure_modes:
-  - Progressive channel dropout (e.g., neuron loss) reduces effective ensemble size below the minimum
-    threshold, degrading all K outputs simultaneously
-  - Non-stationary drift in input channel statistics causes frozen coefficients to become suboptimal,
-    requiring retraining
-  - If any output variable has a strongly non-linear relationship to the input ensemble, the linear model
-    underperforms and the parallel decomposition provides no compensatory benefit for that output
-  - Actuator latency exceeding the controller correction interval destabilizes closed-loop performance
-    despite accurate decoding
+  - Progressive channel dropout (e.g., neuron loss) reduces effective ensemble size
+    below the minimum threshold, degrading all K outputs simultaneously
+  - Non-stationary drift in input channel statistics causes frozen coefficients to
+    become suboptimal, requiring retraining
+  - If any output variable has a strongly non-linear relationship to the input ensemble,
+    the linear model underperforms and the parallel decomposition provides no compensatory
+    benefit for that output
+  - Actuator latency exceeding the controller correction interval destabilizes closed-loop
+    performance despite accurate decoding
 sources:
 - id: PMC-261882
-  title: Learning to Control a Brain–Machine Interface for Reaching and Grasping by Primates
+  title: Learning to Control a Brain–Machine Interface for Reaching and Grasping by
+    Primates
   url: https://doi.org/10.1371/journal.pbio.0000042
 solves:
 - P-learning-to-control-a-brain-machine-interface-for-reachi
@@ -201,6 +234,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

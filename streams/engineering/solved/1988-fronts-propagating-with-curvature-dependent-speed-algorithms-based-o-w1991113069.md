@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W1991113069
 kind: solved_problem
-title: 'Fronts propagating with curvature-dependent speed: Algorithms based on Hamilton-Jacobi formulations'
+title: 'Fronts propagating with curvature-dependent speed: Algorithms based on Hamilton-Jacobi
+  formulations'
 year: 1988
 streams:
 - engineering
@@ -12,136 +13,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b03d142bc68e0b1b23beea1a2493d6cf049f292141bdaf98275a28c2d317623a
-one_sentence_insight: Embedding a moving front as a level set of a higher-dimensional function converts
-  curvature-dependent front motion into a Hamilton-Jacobi PDE solvable by mature monotone schemes.
-the_trick: Define a Lipschitz continuous level-set function φ(x, y, t) whose zero-level set traces the
-  front, so the front is never explicitly parameterized or tracked on a mesh. The embedding function φ
-  evolves on a fixed Cartesian grid according to a Hamilton-Jacobi equation φ_t + F(κ)|∇φ| = 0, which
-  naturally handles topological changes—merging, breaking, cusp formation—because the grid does not care
-  about the front's connectivity. This lets the entire toolkit of hyperbolic conservation laws (monotone
-  schemes, entropy conditions, upwind methods) apply directly to a geometric surface-motion problem.
-counterfactual: 'Without the level-set embedding, marker-particle methods suffer inherent linear ill-posedness:
-  particles cluster where curvature builds, forcing ad-hoc regridding whose diffusion error dominates
-  the real curvature effects under study, and topological changes require bespoke surgery on the boundary
-  representation.'
+one_sentence_insight: Embedding a moving front as a level set of a higher-dimensional
+  function converts curvature-dependent front motion into a Hamilton-Jacobi PDE solvable
+  by mature monotone schemes.
+the_trick: Define a Lipschitz continuous level-set function φ(x, y, t) whose zero-level
+  set traces the front, so the front is never explicitly parameterized or tracked
+  on a mesh. The embedding function φ evolves on a fixed Cartesian grid according
+  to a Hamilton-Jacobi equation φ_t + F(κ)|∇φ| = 0, which naturally handles topological
+  changes—merging, breaking, cusp formation—because the grid does not care about the
+  front's connectivity. This lets the entire toolkit of hyperbolic conservation laws
+  (monotone schemes, entropy conditions, upwind methods) apply directly to a geometric
+  surface-motion problem.
+counterfactual: 'Without the level-set embedding, marker-particle methods suffer inherent
+  linear ill-posedness: particles cluster where curvature builds, forcing ad-hoc regridding
+  whose diffusion error dominates the real curvature effects under study, and topological
+  changes require bespoke surgery on the boundary representation.'
 enabling_conditions:
-- The front speed F(κ) must satisfy F(0) ≠ 0 so the Hamilton-Jacobi formulation with second-order right-hand-side
-  is well-posed.
-- The Crandall-Lions viscosity-solution theory must apply to select the unique entropy-satisfying weak
-  solution.
-- The front must be representable as a level set of a Lipschitz continuous function on a fixed Cartesian
-  grid.
+- The front speed F(κ) must satisfy F(0) ≠ 0 so the Hamilton-Jacobi formulation with
+  second-order right-hand-side is well-posed.
+- The Crandall-Lions viscosity-solution theory must apply to select the unique entropy-satisfying
+  weak solution.
+- The front must be representable as a level set of a Lipschitz continuous function
+  on a fixed Cartesian grid.
 problem_structure:
-  objects: A moving curve or hypersurface Γ(t) in ℝᴺ whose normal velocity depends on local curvature
-    κ, plus an embedding level-set function φ(x, t) defined on a fixed Cartesian grid.
-  unknown: The time-evolving position and topology of the front Γ(t), equivalently the level-set function
-    φ(x, t) at all future times.
-  constraints: The front must move along its normal direction; speed is a prescribed function of curvature
-    F(κ); the solution must satisfy the Crandall-Lions entropy (viscosity) condition to select the physically
-    correct weak solution at shocks and cusps.
-  objective: Compute the unique viscosity solution of the Hamilton-Jacobi equation φ_t + F(κ)|∇φ| = 0,
-    capturing correct front topology changes and curvature-driven motion in any number of space dimensions.
-  regime: Arbitrary spatial dimension N ≥ 1; arbitrary curvature-dependent speed functions; large-deformation
-    regime where fronts undergo topological merging, breaking, and cusp formation.
-  invariants: The signed distance property |∇φ| near the front is preserved by the eikonal constraint;
-    the entropy condition guarantees characteristics flow into shocks (not out), ensuring once-burnt regions
-    remain burnt.
+  objects: A moving curve or hypersurface Γ(t) in ℝᴺ whose normal velocity depends
+    on local curvature κ, plus an embedding level-set function φ(x, t) defined on
+    a fixed Cartesian grid.
+  unknown: The time-evolving position and topology of the front Γ(t), equivalently
+    the level-set function φ(x, t) at all future times.
+  constraints: The front must move along its normal direction; speed is a prescribed
+    function of curvature F(κ); the solution must satisfy the Crandall-Lions entropy
+    (viscosity) condition to select the physically correct weak solution at shocks
+    and cusps.
+  objective: Compute the unique viscosity solution of the Hamilton-Jacobi equation
+    φ_t + F(κ)|∇φ| = 0, capturing correct front topology changes and curvature-driven
+    motion in any number of space dimensions.
+  regime: Arbitrary spatial dimension N ≥ 1; arbitrary curvature-dependent speed functions;
+    large-deformation regime where fronts undergo topological merging, breaking, and
+    cusp formation.
+  invariants: The signed distance property |∇φ| near the front is preserved by the
+    eikonal constraint; the entropy condition guarantees characteristics flow into
+    shocks (not out), ensuring once-burnt regions remain burnt.
 failed_attempts:
-- approach: 'Marker-point parameterization: the front is parameterized by marker points whose positions
-    are updated in time via the geometric motion law.'
+- approach: 'Marker-point parameterization: the front is parameterized by marker points
+    whose positions are updated in time via the geometric motion law.'
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: For large complex motion, marker particles cluster together in regions where curvature
-    builds, causing numerical instability unless a regridding technique is employed—but the regridding
-    mechanism introduces an error term resembling diffusion that dominates the real curvature effects
-    being studied, and topological changes like merging require ad-hoc surgery on the boundary representation.
+  why_it_failed: For large complex motion, marker particles cluster together in regions
+    where curvature builds, causing numerical instability unless a regridding technique
+    is employed—but the regridding mechanism introduces an error term resembling diffusion
+    that dominates the real curvature effects being studied, and topological changes
+    like merging require ad-hoc surgery on the boundary representation.
   span: s:010
-- approach: Cell-based or marker-particle methods that handle topology easily but represent the front
-    as a boundary without sufficient resolution to compute curvature.
+- approach: Cell-based or marker-particle methods that handle topology easily but
+    represent the front as a boundary without sufficient resolution to compute curvature.
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: These methods cannot compute the curvature of the front from their boundary representation,
-    and in Appendix A the authors demonstrate that any marker-particle discretization without regridding
-    encounters inherent linear ill-posedness, making curvature-dependent speed laws impossible to evaluate
-    accurately.
+  why_it_failed: These methods cannot compute the curvature of the front from their
+    boundary representation, and in Appendix A the authors demonstrate that any marker-particle
+    discretization without regridding encounters inherent linear ill-posedness, making
+    curvature-dependent speed laws impossible to evaluate accurately.
   span: s:011
 operator_interface:
   requires:
-  - A moving interface whose normal velocity is a well-defined function of local geometric invariants
-    (e.g., curvature)
-  - The speed function F evaluated at zero curvature must be nonzero (F(0) ≠ 0) for the viscosity right-hand-side
-    to be well-posed
-  - A fixed Cartesian embedding grid of sufficient resolution to resolve the front at all relevant scales
+  - A moving interface whose normal velocity is a well-defined function of local geometric
+    invariants (e.g., curvature)
+  - The speed function F evaluated at zero curvature must be nonzero (F(0) ≠ 0) for
+    the viscosity right-hand-side to be well-posed
+  - A fixed Cartesian embedding grid of sufficient resolution to resolve the front
+    at all relevant scales
   produces:
-  - A Lipschitz continuous embedding function φ on a fixed grid whose level set traces the front, evolving
-    without explicit surface parameterization
-  - A unique entropy-satisfying viscosity solution selected by monotone schemes, guaranteeing no spurious
-    oscillations at cusps or merging points
-  - Natural handling of arbitrary topological changes (merging, breaking, cusp formation) in any number
-    of spatial dimensions
+  - A Lipschitz continuous embedding function φ on a fixed grid whose level set traces
+    the front, evolving without explicit surface parameterization
+  - A unique entropy-satisfying viscosity solution selected by monotone schemes, guaranteeing
+    no spurious oscillations at cusps or merging points
+  - Natural handling of arbitrary topological changes (merging, breaking, cusp formation)
+    in any number of spatial dimensions
   conflicts_with:
-  - When the speed function vanishes at zero curvature (F(0) = 0), the Hamilton-Jacobi viscosity formulation
-    loses well-posedness
-  - When explicit Lagrangian tracking of individual front markers is required (e.g., material-point history),
-    the implicit embedding discards identity information
-  - When the embedding grid resolution is insufficient to capture sub-grid curvature features, the viscosity
-    regularization smears the true geometric effect
+  - When the speed function vanishes at zero curvature (F(0) = 0), the Hamilton-Jacobi
+    viscosity formulation loses well-posedness
+  - When explicit Lagrangian tracking of individual front markers is required (e.g.,
+    material-point history), the implicit embedding discards identity information
+  - When the embedding grid resolution is insufficient to capture sub-grid curvature
+    features, the viscosity regularization smears the true geometric effect
 operator_card:
   operator_class: dimensional_lifting
-  abstract_form: 'Re-express a moving boundary whose normal velocity depends on local differential geometry
-    as the zero level set of a higher-dimensional scalar function evolving under a Hamilton-Jacobi PDE,
-    thereby replacing explicit surface tracking with implicit function evolution on a fixed grid.
+  abstract_form: 'Re-express a moving boundary whose normal velocity depends on local
+    differential geometry as the zero level set of a higher-dimensional scalar function
+    evolving under a Hamilton-Jacobi PDE, thereby replacing explicit surface tracking
+    with implicit function evolution on a fixed grid.
 
     '
-  before_state: 'A moving interface in ℝⁿ parameterized by explicit marker points or a boundary representation,
-    where the normal velocity at each point depends on local curvature, and the interface topology may
-    change over time (merging, splitting, cusp formation).
+  before_state: 'A moving interface in ℝⁿ parameterized by explicit marker points
+    or a boundary representation, where the normal velocity at each point depends
+    on local curvature, and the interface topology may change over time (merging,
+    splitting, cusp formation).
 
     '
-  obstacle: 'Explicit parameterization of the interface breaks down under large motion: marker points
-    cluster where curvature concentrates, forcing ad-hoc regridding whose numerical diffusion overwhelms
-    the genuine curvature-dependent dynamics; topological changes require bespoke surgery on the boundary
-    representation; and some discretizations cannot compute curvature from their representation at all.
+  obstacle: 'Explicit parameterization of the interface breaks down under large motion:
+    marker points cluster where curvature concentrates, forcing ad-hoc regridding
+    whose numerical diffusion overwhelms the genuine curvature-dependent dynamics;
+    topological changes require bespoke surgery on the boundary representation; and
+    some discretizations cannot compute curvature from their representation at all.
 
     '
-  transformation: 'Embed the d-dimensional interface as a level set {x : φ(x, t) = c} of a (d+1)-dimensional
-    Lipschitz continuous function φ on a fixed Cartesian grid, then derive and solve the Hamilton-Jacobi
-    equation φ_t + F(κ(∇φ, ∇²φ))|∇φ| = 0 using monotone (entropy-satisfying) finite-difference schemes,
-    where κ is expressed as a differential operator on φ.
+  transformation: 'Embed the d-dimensional interface as a level set {x : φ(x, t) =
+    c} of a (d+1)-dimensional Lipschitz continuous function φ on a fixed Cartesian
+    grid, then derive and solve the Hamilton-Jacobi equation φ_t + F(κ(∇φ, ∇²φ))|∇φ|
+    = 0 using monotone (entropy-satisfying) finite-difference schemes, where κ is
+    expressed as a differential operator on φ.
 
     '
-  invariant_exploited: 'The Crandall-Lions viscosity-solution theory guarantees that monotone schemes
-    converge to the unique entropy solution of the Hamilton-Jacobi equation, which is equivalent to Oleinik''s
-    condition for convex conservation laws; this uniqueness holds even when the solution develops shocks
-    (cusps) and the front ceases to be a graph, because the embedding function φ remains single-valued
+  invariant_exploited: 'The Crandall-Lions viscosity-solution theory guarantees that
+    monotone schemes converge to the unique entropy solution of the Hamilton-Jacobi
+    equation, which is equivalent to Oleinik''s condition for convex conservation
+    laws; this uniqueness holds even when the solution develops shocks (cusps) and
+    the front ceases to be a graph, because the embedding function φ remains single-valued
     on the fixed grid.
 
     '
-  cost_paid: 'One additional spatial dimension is consumed by the embedding function (a (d+1)-variable
-    function on a fixed grid replaces a d-dimensional surface), increasing storage and computational cost
-    by roughly a factor of the grid extent in the embedding direction; the viscosity regularization introduces
-    a small parabolic smoothing whose magnitude must be controlled to avoid over-diffusing the true curvature
-    signal.
+  cost_paid: 'One additional spatial dimension is consumed by the embedding function
+    (a (d+1)-variable function on a fixed grid replaces a d-dimensional surface),
+    increasing storage and computational cost by roughly a factor of the grid extent
+    in the embedding direction; the viscosity regularization introduces a small parabolic
+    smoothing whose magnitude must be controlled to avoid over-diffusing the true
+    curvature signal.
 
     '
   preconditions:
-  - The interface normal velocity must be expressible as a function of local geometric invariants (curvature
-    and its derivatives) computable from the gradient and Hessian of the embedding function
-  - The speed function must satisfy F(0) ≠ 0 so that the Hamilton-Jacobi equation with viscosity right-hand-side
-    is well-posed
-  - The fixed embedding grid must resolve the front at all relevant spatial and temporal scales
+  - The interface normal velocity must be expressible as a function of local geometric
+    invariants (curvature and its derivatives) computable from the gradient and Hessian
+    of the embedding function
+  - The speed function must satisfy F(0) ≠ 0 so that the Hamilton-Jacobi equation
+    with viscosity right-hand-side is well-posed
+  - The fixed embedding grid must resolve the front at all relevant spatial and temporal
+    scales
   failure_modes:
-  - When F(0) = 0 the viscosity right-hand-side degenerates and the Hamilton-Jacobi formulation loses
-    well-posedness
-  - When the embedding grid is too coarse relative to curvature radii, the viscosity term over-smooths
-    and the computed front speed deviates from the true curvature-dependent law
-  - When explicit material-point identity or Lagrangian history along the front is required, the implicit
-    level-set representation discards this information
-  - For very high-order accuracy, the ENO or WENO interpolant construction adds significant algorithmic
-    complexity beyond the simple first-order monotone scheme
+  - When F(0) = 0 the viscosity right-hand-side degenerates and the Hamilton-Jacobi
+    formulation loses well-posedness
+  - When the embedding grid is too coarse relative to curvature radii, the viscosity
+    term over-smooths and the computed front speed deviates from the true curvature-dependent
+    law
+  - When explicit material-point identity or Lagrangian history along the front is
+    required, the implicit level-set representation discards this information
+  - For very high-order accuracy, the ENO or WENO interpolant construction adds significant
+    algorithmic complexity beyond the simple first-order monotone scheme
 sources:
 - id: W1991113069
-  title: 'Fronts propagating with curvature-dependent speed: Algorithms based on Hamilton-Jacobi formulations'
+  title: 'Fronts propagating with curvature-dependent speed: Algorithms based on Hamilton-Jacobi
+    formulations'
   url: https://doi.org/10.1016/0021-9991(88)90002-2
 solves:
 - P-fronts-propagating-with-curvature-dependent-speed-algori
@@ -185,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

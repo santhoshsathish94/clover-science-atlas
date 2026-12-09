@@ -12,125 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c39fa1773b4315fbf689c1ba39290493cce9a7d1d56ea5a3c681b265511a1246
-one_sentence_insight: 3D Slicer solved the bench-to-clinic translation gap for quantitative imaging by
-  decoupling data, visualization, and processing into a modular MVC architecture with a permissive license.
-the_trick: The platform separates data organization (Model via MRML scene nodes), visualization (View
-  via Qt/VTK displayable managers), and processing logic (Controller) into decoupled layers that communicate
-  through event-driven MRML scene changes. This enables independent module development, reproducible scene
-  serialization to XML, and headless batch execution without any GUI dependency.
-counterfactual: Without the layered architecture and permissive BSD-style licensing, each QIN team would
-  have had to rebuild DICOM I/O, visualization, registration, and segmentation infrastructure from scratch,
-  and validated research tools could not be freely redistributed to industry partners for FDA-cleared
-  product development.
+one_sentence_insight: 3D Slicer solved the bench-to-clinic translation gap for quantitative
+  imaging by decoupling data, visualization, and processing into a modular MVC architecture
+  with a permissive license.
+the_trick: The platform separates data organization (Model via MRML scene nodes),
+  visualization (View via Qt/VTK displayable managers), and processing logic (Controller)
+  into decoupled layers that communicate through event-driven MRML scene changes.
+  This enables independent module development, reproducible scene serialization to
+  XML, and headless batch execution without any GUI dependency.
+counterfactual: Without the layered architecture and permissive BSD-style licensing,
+  each QIN team would have had to rebuild DICOM I/O, visualization, registration,
+  and segmentation infrastructure from scratch, and validated research tools could
+  not be freely redistributed to industry partners for FDA-cleared product development.
 enabling_conditions:
 - Free open-source BSD-style license permitting academic and commercial redistribution
-- Mature foundation libraries (VTK, ITK, CTK, Qt) providing graphics, registration, DICOM, and GUI abstractions
+- Mature foundation libraries (VTK, ITK, CTK, Qt) providing graphics, registration,
+  DICOM, and GUI abstractions
 - MRML scene serialization enabling reproducible and shareable analysis provenance
 - Python scripting layer exposing C++ core APIs for rapid prototyping
 - Cross-platform binary distribution for Windows, Mac OS X, and Linux (32/64-bit)
 - Community of 80+ authorized developers with automated daily testing via CDash
 problem_structure:
-  objects: Multi-modal 3D/4D medical image volumes (DICOM), spatial transforms, label maps for segmentation,
-    fiducial landmarks, and processing parameter sets organized as typed scene nodes.
-  unknown: Quantitative imaging biomarkers — measurable maps of treatment response, anatomical correspondences,
-    and tissue properties derived from multimodal volumetric data.
-  constraints: Software must be cross-platform, freely redistributable under permissive licensing, extensible
-    by non-expert end users, reproducible across sites, and capable of evolving from engineering prototype
-    through multi-site clinical validation to commercial medical device.
-  objective: Provide a single unified platform covering the full biomarker lifecycle — from early algorithm
-    prototyping through validated clinical research to FDA-cleared product development — without requiring
-    each team to rebuild core infrastructure.
-  regime: Clinical research and translational medicine regime where multimodal volumetric imaging data
-    must be processed, analyzed, and validated across multiple institutions under regulatory scrutiny.
-  invariants: MRML scene tree structure (exactly N−1 edges, no cycles, single root) guarantees deterministic
-    serialization and restoration of full analysis state, preserving reproducibility across sessions and
-    sites.
+  objects: Multi-modal 3D/4D medical image volumes (DICOM), spatial transforms, label
+    maps for segmentation, fiducial landmarks, and processing parameter sets organized
+    as typed scene nodes.
+  unknown: Quantitative imaging biomarkers — measurable maps of treatment response,
+    anatomical correspondences, and tissue properties derived from multimodal volumetric
+    data.
+  constraints: Software must be cross-platform, freely redistributable under permissive
+    licensing, extensible by non-expert end users, reproducible across sites, and
+    capable of evolving from engineering prototype through multi-site clinical validation
+    to commercial medical device.
+  objective: Provide a single unified platform covering the full biomarker lifecycle
+    — from early algorithm prototyping through validated clinical research to FDA-cleared
+    product development — without requiring each team to rebuild core infrastructure.
+  regime: Clinical research and translational medicine regime where multimodal volumetric
+    imaging data must be processed, analyzed, and validated across multiple institutions
+    under regulatory scrutiny.
+  invariants: MRML scene tree structure (exactly N−1 edges, no cycles, single root)
+    guarantees deterministic serialization and restoration of full analysis state,
+    preserving reproducibility across sessions and sites.
 failed_attempts:
 - approach: Commercial radiology workstations (AW Workstation, syngo.via, PMOD, MimVista)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These workstations provided clinically oriented tools but were typically not affordable
-    by academic researchers, not extensible by end users, and not designed for prototyping new algorithms,
-    blocking the open development cycle needed for biomarker translation.
+  why_it_failed: These workstations provided clinically oriented tools but were typically
+    not affordable by academic researchers, not extensible by end users, and not designed
+    for prototyping new algorithms, blocking the open development cycle needed for
+    biomarker translation.
   span: s:006
 - approach: General-purpose open-source tools (ImageJ, MIPAV, OsiriX)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: ImageJ focused on two-dimensional analysis, MIPAV was Java-based but less extensible
-    for 3D volumetric workflows, and OsiriX was primarily a DICOM viewer rather than a full analysis platform,
-    none covering the multimodal 3D/4D pipeline requirements.
+  why_it_failed: ImageJ focused on two-dimensional analysis, MIPAV was Java-based
+    but less extensible for 3D volumetric workflows, and OsiriX was primarily a DICOM
+    viewer rather than a full analysis platform, none covering the multimodal 3D/4D
+    pipeline requirements.
   span: s:007
-- approach: Task-specific open-source packages (ITK-Snap, DtiStudio, FreeSurfer, FSL, SPM)
+- approach: Task-specific open-source packages (ITK-Snap, DtiStudio, FreeSurfer, FSL,
+    SPM)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These packages addressed single domains — segmentation only, diffusion tensor only, or
-    neuroimaging only — and could not provide a unified environment for multimodal, multi-step quantitative
-    imaging pipelines spanning the full biomarker lifecycle.
+  why_it_failed: These packages addressed single domains — segmentation only, diffusion
+    tensor only, or neuroimaging only — and could not provide a unified environment
+    for multimodal, multi-step quantitative imaging pipelines spanning the full biomarker
+    lifecycle.
   span: s:007
 operator_interface:
   requires:
-  - A heterogeneous set of domain-specific processing tasks that share a common data representation (volumetric
-    or structured-node graph)
-  - A need for reproducible, serializable analysis provenance across independently developed modules
-  - Permissive redistribution licensing when output must flow to downstream commercial or regulatory pipelines
+  - A heterogeneous set of domain-specific processing tasks that share a common data
+    representation (volumetric or structured-node graph)
+  - A need for reproducible, serializable analysis provenance across independently
+    developed modules
+  - Permissive redistribution licensing when output must flow to downstream commercial
+    or regulatory pipelines
   produces:
-  - A modular platform where each processing module reads/writes a shared scene graph (DAG of typed nodes)
-    and communicates via event-driven notifications, enabling headless batch execution and deterministic
-    state serialization
-  - A scripting-accessible API layer that exposes the full platform capability to rapid-prototyping languages
-    without C++-level development
+  - A modular platform where each processing module reads/writes a shared scene graph
+    (DAG of typed nodes) and communicates via event-driven notifications, enabling
+    headless batch execution and deterministic state serialization
+  - A scripting-accessible API layer that exposes the full platform capability to
+    rapid-prototyping languages without C++-level development
   conflicts_with:
-  - Input data modalities that are fundamentally non-volumetric (e.g., sequential video, freehand sensor
-    streams) without custom module development
-  - Contexts requiring a single monolithic validated pipeline where modular extensibility introduces unacceptable
-    complexity or non-determinism
+  - Input data modalities that are fundamentally non-volumetric (e.g., sequential
+    video, freehand sensor streams) without custom module development
+  - Contexts requiring a single monolithic validated pipeline where modular extensibility
+    introduces unacceptable complexity or non-determinism
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce N heterogeneous domain-specific processing tasks to a single modular platform
-    by factoring the system into decoupled layers (data model, visualization, computation logic) connected
-    through a shared serializable scene graph and event-driven communication bus.
+  abstract_form: 'Reduce N heterogeneous domain-specific processing tasks to a single
+    modular platform by factoring the system into decoupled layers (data model, visualization,
+    computation logic) connected through a shared serializable scene graph and event-driven
+    communication bus.
 
     '
-  before_state: 'N independent domain-specific toolchains, each with its own data I/O, visualization,
-    and processing stack; no shared representation for analysis provenance; no mechanism for cross-tool
-    reproducibility or headless execution.
+  before_state: 'N independent domain-specific toolchains, each with its own data
+    I/O, visualization, and processing stack; no shared representation for analysis
+    provenance; no mechanism for cross-tool reproducibility or headless execution.
 
     '
-  obstacle: 'Fragmented toolchain integration gap — each tool addresses a single task domain, cannot compose
-    with others, and lacks a unified data model, making end-to-end reproducible pipelines impossible without
-    rebuilding shared infrastructure per tool.
+  obstacle: 'Fragmented toolchain integration gap — each tool addresses a single task
+    domain, cannot compose with others, and lacks a unified data model, making end-to-end
+    reproducible pipelines impossible without rebuilding shared infrastructure per
+    tool.
 
     '
-  transformation: 'Introduce a layered MVC architecture with (1) a typed-node DAG scene graph as the single
-    source of truth for all data and parameters, (2) event-driven decoupling of computation logic from
-    visualization, and (3) a scripting API layer that wraps the core, reducing each new task to a module
-    that reads/writes scene nodes rather than a standalone application.
+  transformation: 'Introduce a layered MVC architecture with (1) a typed-node DAG
+    scene graph as the single source of truth for all data and parameters, (2) event-driven
+    decoupling of computation logic from visualization, and (3) a scripting API layer
+    that wraps the core, reducing each new task to a module that reads/writes scene
+    nodes rather than a standalone application.
 
     '
-  invariant_exploited: 'Tree-structured DAG invariant — the scene graph maintains exactly N−1 edges with
-    no cycles and a single root, guaranteeing deterministic serialization, restoration, and event propagation
-    order.
+  invariant_exploited: 'Tree-structured DAG invariant — the scene graph maintains
+    exactly N−1 edges with no cycles and a single root, guaranteeing deterministic
+    serialization, restoration, and event propagation order.
 
     '
-  cost_paid: 'Architectural complexity from coordinating three event systems (scene graph, visualization
-    toolkit, GUI framework); steep developer learning curve; overhead of scene-graph indirection for simple
-    single-step tasks; platform assumes volumetric data model, requiring custom extensions for non-volumetric
-    modalities.
+  cost_paid: 'Architectural complexity from coordinating three event systems (scene
+    graph, visualization toolkit, GUI framework); steep developer learning curve;
+    overhead of scene-graph indirection for simple single-step tasks; platform assumes
+    volumetric data model, requiring custom extensions for non-volumetric modalities.
 
     '
   preconditions:
-  - Tasks share a common structured data representation (volumetric grid or typed-node graph) amenable
-    to DAG serialization
-  - Multiple independent development teams or communities must contribute modules (otherwise a monolithic
-    tool suffices)
-  - Permissive licensing is required if downstream redistribution or commercial adoption is intended
+  - Tasks share a common structured data representation (volumetric grid or typed-node
+    graph) amenable to DAG serialization
+  - Multiple independent development teams or communities must contribute modules
+    (otherwise a monolithic tool suffices)
+  - Permissive licensing is required if downstream redistribution or commercial adoption
+    is intended
   failure_modes:
-  - Non-volumetric or streaming data modalities (e.g., endoscopic video, freehand ultrasound) fall outside
-    the scene-graph abstraction without custom module development
-  - Event-driven complexity between scene graph, visualization, and GUI layers creates a steep learning
-    curve that can deter rapid single-task prototyping
-  - Platform does not carry regulatory certification; any clinical deployment requires independent validation
-    of the full pipeline built on top of it
+  - Non-volumetric or streaming data modalities (e.g., endoscopic video, freehand
+    ultrasound) fall outside the scene-graph abstraction without custom module development
+  - Event-driven complexity between scene graph, visualization, and GUI layers creates
+    a steep learning curve that can deter rapid single-task prototyping
+  - Platform does not carry regulatory certification; any clinical deployment requires
+    independent validation of the full pipeline built on top of it
 sources:
 - id: PMC-3466397
   title: 3D Slicer as an image computing platform for the Quantitative Imaging Network
@@ -174,6 +191,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

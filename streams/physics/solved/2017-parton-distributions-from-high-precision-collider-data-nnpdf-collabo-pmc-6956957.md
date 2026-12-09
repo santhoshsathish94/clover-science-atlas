@@ -12,131 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: a7fc0fcb683dfe2f1280c7a70d72d2c20a223ddc2925236b1d37abd350104d97
-one_sentence_insight: Treating charm quarks as a free, data-driven PDF alongside light quarks and gluons
-  eliminates theoretical bias and enables percent-level parton distribution precision.
-the_trick: NNPDF3.1 parametrizes the charm PDF as an independent free function determined directly from
-  data, rather than generating it entirely perturbatively from gluons and light quarks. This converts
-  what was previously an external systematic uncertainty (charm mass scheme) into a standard PDF uncertainty
-  absorbed into the error budget. The approach uses the FONLL matched scheme to consistently handle massive
-  charm contributions alongside the fitted intrinsic charm boundary condition.
-counterfactual: Without independent charm parametrization, PDF determinations retain a systematic bias
-  from the perturbative-only assumption that forces charm to vanish at the input scale, and charm-mass
-  uncertainties remain external to the PDF error budget rather than being absorbed into it.
+one_sentence_insight: Treating charm quarks as a free, data-driven PDF alongside light
+  quarks and gluons eliminates theoretical bias and enables percent-level parton distribution
+  precision.
+the_trick: NNPDF3.1 parametrizes the charm PDF as an independent free function determined
+  directly from data, rather than generating it entirely perturbatively from gluons
+  and light quarks. This converts what was previously an external systematic uncertainty
+  (charm mass scheme) into a standard PDF uncertainty absorbed into the error budget.
+  The approach uses the FONLL matched scheme to consistently handle massive charm
+  contributions alongside the fitted intrinsic charm boundary condition.
+counterfactual: Without independent charm parametrization, PDF determinations retain
+  a systematic bias from the perturbative-only assumption that forces charm to vanish
+  at the input scale, and charm-mass uncertainties remain external to the PDF error
+  budget rather than being absorbed into it.
 enabling_conditions:
-- Vastly expanded experimental dataset exceeding 4,000 data points from DIS, Tevatron, and LHC experiments
-  with permille-level uncorrelated uncertainties
+- Vastly expanded experimental dataset exceeding 4,000 data points from DIS, Tevatron,
+  and LHC experiments with permille-level uncorrelated uncertainties
 - NNLO QCD accuracy available for theoretical predictions with controlled PDF dependence
-- FONLL matched general-mass variable-flavor number scheme enabling consistent massive charm treatment
+- FONLL matched general-mass variable-flavor number scheme enabling consistent massive
+  charm treatment
 - Closure test methodology validating statistical consistency of the extraction procedure
-- Compressed Monte Carlo replica technique (100 replicas) preserving full statistical information at reduced
-  computational cost
+- Compressed Monte Carlo replica technique (100 replicas) preserving full statistical
+  information at reduced computational cost
 problem_structure:
-  objects: Parton distribution functions (PDFs) for eight parton species (up, down, strange, charm, antiparquenics,
-    gluon) as functions of momentum fraction x and factorization scale Q², evolved via DGLAP splitting
-    functions.
-  unknown: The eight independent PDFs and their uncertainties, parametrized as Monte Carlo replicas or
-    Hessian eigenvector sets at LO, NLO, and NNLO accuracy.
-  constraints: PDFs must reproduce experimental cross-sections within uncertainties; kinematic cuts exclude
-    regions where perturbative QCD is unreliable (Q² < 1 GeV², W < 3.5 GeV); correlated systematic uncertainties
-    must be properly propagated; NNLO K-factors must remain smooth and stable.
-  objective: Achieve percent-level PDF precision validated through closure tests, with theoretical uncertainties
-    controlled to match permille-level experimental uncertainties.
-  regime: NNLO perturbative QCD regime with combined DIS, Tevatron, and LHC data spanning a wide kinematic
-    range in Q², x, and rapidity.
-  invariants: Momentum sum rule (PDFs integrate to total momentum); DGLAP evolution consistency across
-    scales; statistical consistency verified by closure tests; smooth behavior of NNLO correction factors
-    across phase space.
+  objects: Parton distribution functions (PDFs) for eight parton species (up, down,
+    strange, charm, antiparquenics, gluon) as functions of momentum fraction x and
+    factorization scale Q², evolved via DGLAP splitting functions.
+  unknown: The eight independent PDFs and their uncertainties, parametrized as Monte
+    Carlo replicas or Hessian eigenvector sets at LO, NLO, and NNLO accuracy.
+  constraints: PDFs must reproduce experimental cross-sections within uncertainties;
+    kinematic cuts exclude regions where perturbative QCD is unreliable (Q² < 1 GeV²,
+    W < 3.5 GeV); correlated systematic uncertainties must be properly propagated;
+    NNLO K-factors must remain smooth and stable.
+  objective: Achieve percent-level PDF precision validated through closure tests,
+    with theoretical uncertainties controlled to match permille-level experimental
+    uncertainties.
+  regime: NNLO perturbative QCD regime with combined DIS, Tevatron, and LHC data spanning
+    a wide kinematic range in Q², x, and rapidity.
+  invariants: Momentum sum rule (PDFs integrate to total momentum); DGLAP evolution
+    consistency across scales; statistical consistency verified by closure tests;
+    smooth behavior of NNLO correction factors across phase space.
 failed_attempts:
-- approach: Perturbative-only charm generation from gluons and light quarks (zero charm PDF at input scale)
+- approach: Perturbative-only charm generation from gluons and light quarks (zero
+    charm PDF at input scale)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Assuming charm is generated entirely perturbatively forces the charm PDF to vanish at
-    the input scale, introducing a theoretical bias that cannot be absorbed into standard PDF uncertainties
-    and leaves charm-mass scheme dependence as an uncontrolled external systematic.
+  why_it_failed: Assuming charm is generated entirely perturbatively forces the charm
+    PDF to vanish at the input scale, introducing a theoretical bias that cannot be
+    absorbed into standard PDF uncertainties and leaves charm-mass scheme dependence
+    as an uncontrolled external systematic.
   span: s:007
-- approach: Previous PDF sets (NNPDF3.0) without sufficient data precision for percent-level accuracy
+- approach: Previous PDF sets (NNPDF3.0) without sufficient data precision for percent-level
+    accuracy
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: NNPDF3.0 operated at uncertainty levels above the percent threshold needed for next-generation
-    LHC precision physics, lacking both the data volume and theoretical accuracy (NNLO with controlled
-    systematics) required for Higgs coupling determinations and new physics searches.
+  why_it_failed: NNPDF3.0 operated at uncertainty levels above the percent threshold
+    needed for next-generation LHC precision physics, lacking both the data volume
+    and theoretical accuracy (NNLO with controlled systematics) required for Higgs
+    coupling determinations and new physics searches.
   span: s:004
 operator_interface:
   requires:
-  - A multi-component latent function space where at least one component is conventionally assumed to
-    vanish at the boundary scale and must be promoted to a free degree of freedom
-  - A perturbative evolution kernel connecting the boundary scale to the observation scale, with known
-    splitting/transition functions
-  - Experimental datasets spanning multiple kinematic regimes with permille-level uncorrelated uncertainties
-    and correlated systematic nuisance parameters
-  - A flexible enough parametrization (e.g., neural network or basis expansion) to represent all free
-    components without imposing a priori functional form bias
+  - A multi-component latent function space where at least one component is conventionally
+    assumed to vanish at the boundary scale and must be promoted to a free degree
+    of freedom
+  - A perturbative evolution kernel connecting the boundary scale to the observation
+    scale, with known splitting/transition functions
+  - Experimental datasets spanning multiple kinematic regimes with permille-level
+    uncorrelated uncertainties and correlated systematic nuisance parameters
+  - A flexible enough parametrization (e.g., neural network or basis expansion) to
+    represent all free components without imposing a priori functional form bias
   produces:
-  - A set of N+1 independent latent functions (vs. N in the conventional scheme) each determined from
-    data with quantified uncertainty, free from boundary-condition bias
-  - Monte Carlo replica sets whose statistical properties converge to those of much larger ensembles,
-    enabling downstream error propagation at reduced computational cost
+  - A set of N+1 independent latent functions (vs. N in the conventional scheme) each
+    determined from data with quantified uncertainty, free from boundary-condition
+    bias
+  - Monte Carlo replica sets whose statistical properties converge to those of much
+    larger ensembles, enabling downstream error propagation at reduced computational
+    cost
   - Closure-test-validated statistical consistency guarantees for the extraction methodology
   conflicts_with:
-  - Kinematic regions where the perturbative expansion parameter is not small enough for the evolution
-    kernel to be reliable (e.g., low invariant mass or low momentum transfer)
-  - Datasets with unexplained systematic tensions across sub-regions that cannot be resolved by kinematic
-    cuts alone
-  - Scenarios where the promoted component's mass scale is so large that its intrinsic contribution is
-    negligible, making the extra free parameter a source of overfitting rather than bias removal
+  - Kinematic regions where the perturbative expansion parameter is not small enough
+    for the evolution kernel to be reliable (e.g., low invariant mass or low momentum
+    transfer)
+  - Datasets with unexplained systematic tensions across sub-regions that cannot be
+    resolved by kinematic cuts alone
+  - Scenarios where the promoted component's mass scale is so large that its intrinsic
+    contribution is negligible, making the extra free parameter a source of overfitting
+    rather than bias removal
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: boundary_condition_promotion
-  abstract_form: 'Promote a component assumed to vanish at a boundary scale to an independently fitted
-    free function, expanding the latent function space dimension by one and absorbing prior structural
-    assumptions into data-driven uncertainty.
+  abstract_form: 'Promote a component assumed to vanish at a boundary scale to an
+    independently fitted free function, expanding the latent function space dimension
+    by one and absorbing prior structural assumptions into data-driven uncertainty.
 
     '
-  before_state: 'A latent function space of N components where one component is constrained to vanish
-    at the input/boundary scale by a theoretical assumption (e.g., perturbative generation only), yielding
-    N free parameters and a systematic bias proportional to the assumed boundary condition.
+  before_state: 'A latent function space of N components where one component is constrained
+    to vanish at the input/boundary scale by a theoretical assumption (e.g., perturbative
+    generation only), yielding N free parameters and a systematic bias proportional
+    to the assumed boundary condition.
 
     '
-  obstacle: 'The assumption that a specific component vanishes at the boundary introduces a structural
-    bias that cannot be absorbed into the statistical error budget, because the error parametrization
-    does not include a degree of freedom for the boundary value.
+  obstacle: 'The assumption that a specific component vanishes at the boundary introduces
+    a structural bias that cannot be absorbed into the statistical error budget, because
+    the error parametrization does not include a degree of freedom for the boundary
+    value.
 
     '
-  transformation: 'Replace the hard boundary condition (component = 0 at scale Q_0) with a free functional
-    parametrization c(x, Q_0) = f_theta(x), increasing the latent dimension from N to N+1, then fit all
-    N+1 components simultaneously to data via the evolution kernel that maps boundary-scale functions
-    to observable-scale predictions.
+  transformation: 'Replace the hard boundary condition (component = 0 at scale Q_0)
+    with a free functional parametrization c(x, Q_0) = f_theta(x), increasing the
+    latent dimension from N to N+1, then fit all N+1 components simultaneously to
+    data via the evolution kernel that maps boundary-scale functions to observable-scale
+    predictions.
 
     '
-  invariant_exploited: 'The evolution kernel (e.g., DGLAP-type splitting functions) is linear in the input
-    functions, so promoting a component from zero to a free function does not break the linearity of the
-    forward map; the data constrain the promoted component through its distinct kinematic signatures in
-    observables.
+  invariant_exploited: 'The evolution kernel (e.g., DGLAP-type splitting functions)
+    is linear in the input functions, so promoting a component from zero to a free
+    function does not break the linearity of the forward map; the data constrain the
+    promoted component through its distinct kinematic signatures in observables.
 
     '
-  cost_paid: 'One additional free function (increased parametrization complexity), requiring more data
-    points and tighter kinematic cuts to avoid overfitting; the promoted component''s uncertainty becomes
-    correlated with all other components through the shared fit, and the extra degrees of freedom demand
-    closure tests to verify no methodology-induced bias.
+  cost_paid: 'One additional free function (increased parametrization complexity),
+    requiring more data points and tighter kinematic cuts to avoid overfitting; the
+    promoted component''s uncertainty becomes correlated with all other components
+    through the shared fit, and the extra degrees of freedom demand closure tests
+    to verify no methodology-induced bias.
 
     '
   preconditions:
-  - A known linear (or perturbatively linear) evolution kernel connecting the boundary scale to observable
-    scales
-  - Sufficient experimental data across kinematic regimes to constrain the promoted component independently
-    of the others
-  - A flexible parametrization capable of representing the promoted component without imposing a restrictive
-    functional form
-  - The ability to apply kinematic cuts removing data where perturbative reliability breaks down
+  - A known linear (or perturbatively linear) evolution kernel connecting the boundary
+    scale to observable scales
+  - Sufficient experimental data across kinematic regimes to constrain the promoted
+    component independently of the others
+  - A flexible parametrization capable of representing the promoted component without
+    imposing a restrictive functional form
+  - The ability to apply kinematic cuts removing data where perturbative reliability
+    breaks down
   failure_modes:
-  - If the promoted component's true contribution is negligible, the extra degrees of freedom introduce
-    noise rather than removing bias, degrading precision of other components
-  - If data lack kinematic coverage sensitive to the promoted component, the fit is unconstrained and
-    returns an arbitrary boundary value
-  - If the evolution kernel is unreliable in the relevant kinematic region (e.g., expansion parameter
-    not small), the promoted component absorbs kernel errors, producing spurious structure
-  - If unexplained systematic tensions exist across data subsets, the promoted component may absorb inconsistent
-    systematics, masking rather than resolving the tension
+  - If the promoted component's true contribution is negligible, the extra degrees
+    of freedom introduce noise rather than removing bias, degrading precision of other
+    components
+  - If data lack kinematic coverage sensitive to the promoted component, the fit is
+    unconstrained and returns an arbitrary boundary value
+  - If the evolution kernel is unreliable in the relevant kinematic region (e.g.,
+    expansion parameter not small), the promoted component absorbs kernel errors,
+    producing spurious structure
+  - If unexplained systematic tensions exist across data subsets, the promoted component
+    may absorb inconsistent systematics, masking rather than resolving the tension
 sources:
 - id: PMC-6956957
   title: 'Parton distributions from high-precision collider data: NNPDF Collaboration'
@@ -181,6 +203,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

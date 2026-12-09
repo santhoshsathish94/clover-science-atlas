@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1705.03415
 kind: solved_problem
-title: 3-D Placement of an Unmanned Aerial Vehicle Base Station (UAV-BS) for Energy-Efficient Maximal
-  Coverage
+title: 3-D Placement of an Unmanned Aerial Vehicle Base Station (UAV-BS) for Energy-Efficient
+  Maximal Coverage
 year: 2017
 streams:
 - engineering
@@ -13,138 +13,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 53c7f42312dffc39a221941e741ebb232a2cdaf6b036f9cf2bd5c8b29e99524a
-one_sentence_insight: The optimal UAV elevation angle depends only on the environment, not user positions,
-  so vertical and horizontal placement can be solved independently without losing optimality.
-the_trick: After computing the altitude h₁ that maximizes coverage radius R₁ at the environment-determined
-  optimal elevation angle θ_opt, the algorithm solves a minimum-enclosing-circle SOCP to shrink the radius
-  from R₁ to R₂ while covering the same users, then lowers the altitude to h* = max(h_min, R₂ tan θ_opt)
-  to reduce path loss and transmit power. This two-phase decoupling transforms a coupled 3-D MINLP into
-  a clean vertical optimization followed by a convex horizontal sub-problem.
-counterfactual: Without the decoupling and power-shrinking step, a UAV-BS transmitting at full power at
-  a random horizontal placement covers only 22 users at 30 dBm, whereas the proposed method covers 70
-  users at just 25.5 dBm. The excess transmit power is pure waste that drains the battery by up to 16%
-  of UAV flight time.
+one_sentence_insight: The optimal UAV elevation angle depends only on the environment,
+  not user positions, so vertical and horizontal placement can be solved independently
+  without losing optimality.
+the_trick: After computing the altitude h₁ that maximizes coverage radius R₁ at the
+  environment-determined optimal elevation angle θ_opt, the algorithm solves a minimum-enclosing-circle
+  SOCP to shrink the radius from R₁ to R₂ while covering the same users, then lowers
+  the altitude to h* = max(h_min, R₂ tan θ_opt) to reduce path loss and transmit power.
+  This two-phase decoupling transforms a coupled 3-D MINLP into a clean vertical optimization
+  followed by a convex horizontal sub-problem.
+counterfactual: Without the decoupling and power-shrinking step, a UAV-BS transmitting
+  at full power at a random horizontal placement covers only 22 users at 30 dBm, whereas
+  the proposed method covers 70 users at just 25.5 dBm. The excess transmit power
+  is pure waste that drains the battery by up to 16% of UAV flight time.
 enabling_conditions:
-- The optimal elevation angle θ_opt is a function of environment constants (path-loss exponents, LoS/NLoS
-  probabilities) only, not user locations, which makes the vertical-horizontal decoupling lossless.
-- The air-to-ground channel follows a probabilistic LoS/NLoS path-loss model whose coverage region is
-  a circular disk on the ground plane for any fixed altitude, giving a clean geometric structure.
-- User locations are known a priori, allowing the horizontal placement to be formulated as a deterministic
-  circle-placement optimization.
+- The optimal elevation angle θ_opt is a function of environment constants (path-loss
+  exponents, LoS/NLoS probabilities) only, not user locations, which makes the vertical-horizontal
+  decoupling lossless.
+- The air-to-ground channel follows a probabilistic LoS/NLoS path-loss model whose
+  coverage region is a circular disk on the ground plane for any fixed altitude, giving
+  a clean geometric structure.
+- User locations are known a priori, allowing the horizontal placement to be formulated
+  as a deterministic circle-placement optimization.
 problem_structure:
-  objects: A single UAV-mounted base station positioned in 3-D space (altitude h, horizontal coordinates
-    x_D, y_D), a set of ground users at known 2-D positions, and a probabilistic LoS/NLoS air-to-ground
-    channel model parameterized by environment constants.
-  unknown: The optimal 3-D placement (h*, x_D*, y_D*) and minimum transmit power P_t that maximize the
-    number of covered users subject to a minimum received-power QoS threshold.
-  constraints: Each covered user must satisfy path loss L(h, r_i) ≤ L_th (equivalently received power
-    ≥ P_min). Altitude is bounded below by h_min. Coverage geometry is a circular disk of radius R(h)
-    on the ground for any fixed h. Binary user-coverage indicators u_i ∈ {0,1}.
-  objective: Maximize the count of covered users while minimizing transmit power P_t = P_min + L(h*, R₂),
-    subject to QoS for all covered users.
-  regime: Finite deterministic user set in a bounded 2-D area (e.g., 3 km × 3 km) with mean (non-fading)
-    path loss; single UAV-BS; suburban to high-rise urban environments with distinct θ_opt values.
-  invariants: The optimal elevation angle θ_opt = arctan(h/r) at maximum coverage radius is invariant
-    to user distribution—it depends solely on environment parameters a, b, η_LoS, η_NLoS. The coverage
-    region at any fixed altitude is always a circular disk, preserving the enclosing-circle structure.
+  objects: A single UAV-mounted base station positioned in 3-D space (altitude h,
+    horizontal coordinates x_D, y_D), a set of ground users at known 2-D positions,
+    and a probabilistic LoS/NLoS air-to-ground channel model parameterized by environment
+    constants.
+  unknown: The optimal 3-D placement (h*, x_D*, y_D*) and minimum transmit power P_t
+    that maximize the number of covered users subject to a minimum received-power
+    QoS threshold.
+  constraints: Each covered user must satisfy path loss L(h, r_i) ≤ L_th (equivalently
+    received power ≥ P_min). Altitude is bounded below by h_min. Coverage geometry
+    is a circular disk of radius R(h) on the ground for any fixed h. Binary user-coverage
+    indicators u_i ∈ {0,1}.
+  objective: Maximize the count of covered users while minimizing transmit power P_t
+    = P_min + L(h*, R₂), subject to QoS for all covered users.
+  regime: Finite deterministic user set in a bounded 2-D area (e.g., 3 km × 3 km)
+    with mean (non-fading) path loss; single UAV-BS; suburban to high-rise urban environments
+    with distinct θ_opt values.
+  invariants: The optimal elevation angle θ_opt = arctan(h/r) at maximum coverage
+    radius is invariant to user distribution—it depends solely on environment parameters
+    a, b, η_LoS, η_NLoS. The coverage region at any fixed altitude is always a circular
+    disk, preserving the enclosing-circle structure.
 failed_attempts:
-- approach: Full-power MINLP formulation assuming UAV-BS transmits at maximum power and optimizing only
-    placement
+- approach: Full-power MINLP formulation assuming UAV-BS transmits at maximum power
+    and optimizing only placement
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior formulations treated placement as a quadratically-constrained MINLP with full-power
-    transmission assumed, which ignored the energy-efficiency dimension entirely and wasted excess power
-    when users were clustered in a small region.
+  why_it_failed: Prior formulations treated placement as a quadratically-constrained
+    MINLP with full-power transmission assumed, which ignored the energy-efficiency
+    dimension entirely and wasted excess power when users were clustered in a small
+    region.
   span: s:005
-- approach: Heuristic methods such as particle swarm optimization for UAV location search
+- approach: Heuristic methods such as particle swarm optimization for UAV location
+    search
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Heuristic methods like particle swarm optimization suboptimally find UAV locations without
-    any guarantee of energy efficiency, and the coupled 3-D search space remains high-dimensional and
-    non-convex with no clean geometric interpretation.
+  why_it_failed: Heuristic methods like particle swarm optimization suboptimally find
+    UAV locations without any guarantee of energy efficiency, and the coupled 3-D
+    search space remains high-dimensional and non-convex with no clean geometric interpretation.
   span: s:008
 - approach: Joint vertical-horizontal optimization in a single coupled MINLP
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Jointly optimizing altitude and horizontal position in a single MINLP is computationally
-    hard and obscures the structural insight that the optimal elevation angle depends only on environment
-    parameters, leaving the problem as a high-dimensional non-convex search.
+  why_it_failed: Jointly optimizing altitude and horizontal position in a single MINLP
+    is computationally hard and obscures the structural insight that the optimal elevation
+    angle depends only on environment parameters, leaving the problem as a high-dimensional
+    non-convex search.
   span: s:016
 operator_interface:
   requires:
-  - A deterministic mean path-loss function L(h, r) parameterized by environment constants only (no user-specific
-    channel parameters)
+  - A deterministic mean path-loss function L(h, r) parameterized by environment constants
+    only (no user-specific channel parameters)
   - Known discrete point-set of target locations on a 2-D plane
-  - A coverage threshold L_th that induces a circular disk of fixed radius R at any given altitude h
+  - A coverage threshold L_th that induces a circular disk of fixed radius R at any
+    given altitude h
   - A minimum feasible altitude h_min (or equivalent constraint)
   produces:
-  - A decoupled optimal altitude h* and horizontal center (x_D, y_D) with provably minimal transmit power
-    P_t for the covered user set
-  - A shrunken coverage radius R_2 <= R_1 enclosing the same covered set, enabling power reduction
+  - A decoupled optimal altitude h* and horizontal center (x_D, y_D) with provably
+    minimal transmit power P_t for the covered user set
+  - A shrunken coverage radius R_2 <= R_1 enclosing the same covered set, enabling
+    power reduction
   conflicts_with:
-  - Path-loss model depends on user-specific parameters (re-couples vertical and horizontal optimization)
-  - Fading or stochastic channel realizations invalidate the deterministic mean path-loss disk geometry
-  - Multiple co-located agents with overlapping coverage regions (single-agent assumption violated)
+  - Path-loss model depends on user-specific parameters (re-couples vertical and horizontal
+    optimization)
+  - Fading or stochastic channel realizations invalidate the deterministic mean path-loss
+    disk geometry
+  - Multiple co-located agents with overlapping coverage regions (single-agent assumption
+    violated)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A coupled multi-dimensional optimization is decoupled into independent sub-problems
-    by identifying a parameter that is invariant across one sub-problem''s decision variables, then each
-    sub-problem is solved sequentially with a post-hoc shrinkage step that tightens the solution of the
-    first sub-problem using the output of the second.
+  abstract_form: 'A coupled multi-dimensional optimization is decoupled into independent
+    sub-problems by identifying a parameter that is invariant across one sub-problem''s
+    decision variables, then each sub-problem is solved sequentially with a post-hoc
+    shrinkage step that tightens the solution of the first sub-problem using the output
+    of the second.
 
     '
-  before_state: 'A joint optimization over a multi-dimensional decision vector (altitude + horizontal
-    coordinates) coupled through a non-convex objective, where all dimensions must be chosen simultaneously
-    and no structural decomposition is apparent.
+  before_state: 'A joint optimization over a multi-dimensional decision vector (altitude
+    + horizontal coordinates) coupled through a non-convex objective, where all dimensions
+    must be chosen simultaneously and no structural decomposition is apparent.
 
     '
-  obstacle: 'The joint optimization is a high-dimensional non-convex problem (MINLP) whose dimensions
-    are coupled through a nonlinear objective, making direct solution computationally hard and obscuring
-    any exploitable structure.
+  obstacle: 'The joint optimization is a high-dimensional non-convex problem (MINLP)
+    whose dimensions are coupled through a nonlinear objective, making direct solution
+    computationally hard and obscuring any exploitable structure.
 
     '
-  transformation: '(1) Identify that the optimal value of one sub-problem''s key parameter (elevation
-    angle) is a function of environment constants only, independent of the other sub-problem''s variables
-    (user positions), thereby decoupling the joint problem into a vertical and a horizontal sub-problem.
-    (2) Solve the vertical sub-problem in closed form via a single-variable stationarity condition. (3)
-    Solve the horizontal sub-problem as a circle-placement optimization. (4) Apply a post-hoc shrinkage:
-    solve a minimum-enclosing-circle problem on the covered set to reduce the radius, then recompute the
-    vertical parameter at the reduced radius to lower cost.
+  transformation: '(1) Identify that the optimal value of one sub-problem''s key parameter
+    (elevation angle) is a function of environment constants only, independent of
+    the other sub-problem''s variables (user positions), thereby decoupling the joint
+    problem into a vertical and a horizontal sub-problem. (2) Solve the vertical sub-problem
+    in closed form via a single-variable stationarity condition. (3) Solve the horizontal
+    sub-problem as a circle-placement optimization. (4) Apply a post-hoc shrinkage:
+    solve a minimum-enclosing-circle problem on the covered set to reduce the radius,
+    then recompute the vertical parameter at the reduced radius to lower cost.
 
     '
-  invariant_exploited: 'The optimal elevation angle θ_opt is a function solely of environment constants
-    (path-loss exponents, LoS/NLoS probabilities, carrier frequency) and is invariant to user positions.
-    This invariance is the algebraic identity that makes the decoupling lossless: ∂R/∂θ = 0 yields θ_opt
-    independent of the horizontal decision variables.
+  invariant_exploited: 'The optimal elevation angle θ_opt is a function solely of
+    environment constants (path-loss exponents, LoS/NLoS probabilities, carrier frequency)
+    and is invariant to user positions. This invariance is the algebraic identity
+    that makes the decoupling lossless: ∂R/∂θ = 0 yields θ_opt independent of the
+    horizontal decision variables.
 
     '
-  cost_paid: 'The horizontal sub-problem remains a mixed-integer program (NP-hard in general), solved
-    here via branch-and-bound (MOSEK). The decoupling is exact only under the mean (non-fading) path-loss
-    model; stochastic channel effects would break the circular-disk coverage geometry and re-couple the
-    sub-problems. The post-hoc shrinkage step adds one SOCP solve but is polynomial-time.
+  cost_paid: 'The horizontal sub-problem remains a mixed-integer program (NP-hard
+    in general), solved here via branch-and-bound (MOSEK). The decoupling is exact
+    only under the mean (non-fading) path-loss model; stochastic channel effects would
+    break the circular-disk coverage geometry and re-couple the sub-problems. The
+    post-hoc shrinkage step adds one SOCP solve but is polynomial-time.
 
     '
   preconditions:
-  - The path-loss function L(h, r) must be deterministic and depend only on altitude h and horizontal
-    distance r through environment-level constants, not on user-specific channel state.
-  - The coverage region at any fixed altitude must be a disk (circular symmetry in the horizontal plane),
-    which holds when path loss is a monotone function of radial distance.
-  - The stationarity condition ∂R/∂θ = 0 must have a unique solution (unimodal R(θ)), which holds for
-    the standard two-slope LoS/NLoS path-loss model.
+  - The path-loss function L(h, r) must be deterministic and depend only on altitude
+    h and horizontal distance r through environment-level constants, not on user-specific
+    channel state.
+  - The coverage region at any fixed altitude must be a disk (circular symmetry in
+    the horizontal plane), which holds when path loss is a monotone function of radial
+    distance.
+  - The stationarity condition ∂R/∂θ = 0 must have a unique solution (unimodal R(θ)),
+    which holds for the standard two-slope LoS/NLoS path-loss model.
   - User positions must be known deterministically (no uncertainty in the point set).
   failure_modes:
-  - If the path-loss model incorporates user-specific parameters (e.g., per-user fading, interference),
-    θ_opt becomes user-dependent and the decoupling is no longer lossless.
-  - If the coverage region is non-circular (e.g., terrain-shadowed or directionally dependent), the disk-geometry
-    and enclosing-circle shrinkage steps break down.
-  - If R(θ) is not unimodal (e.g., multi-slope or oscillatory path-loss profiles), the stationarity condition
-    may yield multiple or no stationary points, invalidating the closed-form vertical solution.
-  - With multiple co-located agents, the single-disk coverage assumption fails and the problem becomes
-    a multi-center facility-location problem outside this operator's scope.
+  - If the path-loss model incorporates user-specific parameters (e.g., per-user fading,
+    interference), θ_opt becomes user-dependent and the decoupling is no longer lossless.
+  - If the coverage region is non-circular (e.g., terrain-shadowed or directionally
+    dependent), the disk-geometry and enclosing-circle shrinkage steps break down.
+  - If R(θ) is not unimodal (e.g., multi-slope or oscillatory path-loss profiles),
+    the stationarity condition may yield multiple or no stationary points, invalidating
+    the closed-form vertical solution.
+  - With multiple co-located agents, the single-disk coverage assumption fails and
+    the problem becomes a multi-center facility-location problem outside this operator's
+    scope.
 sources:
 - id: ARXIV-1705.03415
-  title: 3-D Placement of an Unmanned Aerial Vehicle Base Station (UAV-BS) for Energy-Efficient Maximal
-    Coverage
+  title: 3-D Placement of an Unmanned Aerial Vehicle Base Station (UAV-BS) for Energy-Efficient
+    Maximal Coverage
   url: https://doi.org/10.1109/lwc.2017.2700840
 solves:
 - P-3-d-placement-of-an-unmanned-aerial-vehicle-base-station
@@ -187,6 +212,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

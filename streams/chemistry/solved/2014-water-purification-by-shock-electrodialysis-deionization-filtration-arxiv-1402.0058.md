@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1402.0058
 kind: solved_problem
-title: 'Water Purification by Shock Electrodialysis: Deionization, Filtration, Separation, and Disinfection'
+title: 'Water Purification by Shock Electrodialysis: Deionization, Filtration, Separation,
+  and Disinfection'
 year: 2014
 streams:
 - chemistry
@@ -12,143 +13,158 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f9b58832f5946aed5d022a8d505478620a6ae6d9a45f0b5f2688f72addda2b91
-one_sentence_insight: A charged porous frit between electrodes sustains an over-limiting deionization
-  shock wave that simultaneously desalinates, filters, disinfects, and separates ions by charge sign in
-  one device.
-the_trick: Surface charge on the silica frit's internal pore walls enables electro-osmotic flow that carries
-  positive ions beyond the classical diffusion-limited current, producing a propagating deionization shock
-  wave through micron-scale pores. This single shock front sterically excludes large particles, generates
-  electric fields strong enough to kill bacteria, and electrophoretically sorts ions by charge sign—all
+one_sentence_insight: A charged porous frit between electrodes sustains an over-limiting
+  deionization shock wave that simultaneously desalinates, filters, disinfects, and
+  separates ions by charge sign in one device.
+the_trick: Surface charge on the silica frit's internal pore walls enables electro-osmotic
+  flow that carries positive ions beyond the classical diffusion-limited current,
+  producing a propagating deionization shock wave through micron-scale pores. This
+  single shock front sterically excludes large particles, generates electric fields
+  strong enough to kill bacteria, and electrophoretically sorts ions by charge sign—all
   within the same compact geometry.
-counterfactual: Without the charged porous medium, the device would behave like conventional electrodialysis,
-  stalling at the diffusion-limited current with no mechanism to propagate a depletion zone, filter particulates,
-  or separate ions by charge sign.
+counterfactual: Without the charged porous medium, the device would behave like conventional
+  electrodialysis, stalling at the diffusion-limited current with no mechanism to
+  propagate a depletion zone, filter particulates, or separate ions by charge sign.
 enabling_conditions:
-- Negatively charged silica glass frit with pore diameters (500–700 nm) small enough for steric exclusion
-  yet large enough to sustain electro-osmotic flow
-- Nafion cation-exchange membrane maintaining unidirectional ion-selective transport at the cathode interface
-- Applied voltage sufficient to drive over-limiting current via surface conduction and electro-osmotic
-  advection
-- Copper electrodes in CuSO₄ reservoir enabling controlled electrochemical boundary conditions for shock
-  propagation
+- Negatively charged silica glass frit with pore diameters (500–700 nm) small enough
+  for steric exclusion yet large enough to sustain electro-osmotic flow
+- Nafion cation-exchange membrane maintaining unidirectional ion-selective transport
+  at the cathode interface
+- Applied voltage sufficient to drive over-limiting current via surface conduction
+  and electro-osmotic advection
+- Copper electrodes in CuSO₄ reservoir enabling controlled electrochemical boundary
+  conditions for shock propagation
 problem_structure:
-  objects: Ionic solution (CuSO₄ or analogous salt), charged porous dielectric medium (silica frit with
-    surface charge), ion-selective membrane (Nafion), electrode pair (anode/cathode), and suspended charged
-    or neutral solutes (dyes, bacteria, particles).
-  unknown: Spatial and temporal profile of the deionization shock front through the porous medium, including
-    local ion concentration, electric field enhancement, and resulting transport fluxes for each solute
-    species.
-  constraints: Ion concentration near the ion-selective element cannot drop below zero (classical diffusion
-    limit); pore geometry imposes steric exclusion threshold; surface charge density on frit walls sets
-    the maximum over-limiting current; applied voltage and flow rate bound the electrophoretic-to-advective
-    flux ratio.
-  objective: Maximize simultaneous purification performance—desalination rate, particle rejection, bacterial
-    inactivation, and charge-based selectivity—within a single compact device operating at low applied
-    voltage.
-  regime: Microfluidic-to-mesoscopic scale (millimeter-length frit, micron-scale pores) with strong concentration
-    gradients where electrophoresis dominates over diffusiophoresis; over-limiting current regime sustained
-    by surface conduction.
-  invariants: Total ionic current continuity across the device; conservation of charge sign for each solute
-    species; steric exclusion threshold fixed by pore diameter; surface charge density on frit walls remains
-    constant under applied field.
+  objects: Ionic solution (CuSO₄ or analogous salt), charged porous dielectric medium
+    (silica frit with surface charge), ion-selective membrane (Nafion), electrode
+    pair (anode/cathode), and suspended charged or neutral solutes (dyes, bacteria,
+    particles).
+  unknown: Spatial and temporal profile of the deionization shock front through the
+    porous medium, including local ion concentration, electric field enhancement,
+    and resulting transport fluxes for each solute species.
+  constraints: Ion concentration near the ion-selective element cannot drop below
+    zero (classical diffusion limit); pore geometry imposes steric exclusion threshold;
+    surface charge density on frit walls sets the maximum over-limiting current; applied
+    voltage and flow rate bound the electrophoretic-to-advective flux ratio.
+  objective: Maximize simultaneous purification performance—desalination rate, particle
+    rejection, bacterial inactivation, and charge-based selectivity—within a single
+    compact device operating at low applied voltage.
+  regime: Microfluidic-to-mesoscopic scale (millimeter-length frit, micron-scale pores)
+    with strong concentration gradients where electrophoresis dominates over diffusiophoresis;
+    over-limiting current regime sustained by surface conduction.
+  invariants: Total ionic current continuity across the device; conservation of charge
+    sign for each solute species; steric exclusion threshold fixed by pore diameter;
+    surface charge density on frit walls remains constant under applied field.
 failed_attempts:
 - approach: Conventional electrodialysis with flat ion-exchange membranes
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: As ion concentration near the ion-selective membrane approaches zero, ion transport reaches
-    the classical diffusion-limited current and cannot increase further, capping the depletion rate and
-    preventing any propagating shock front.
+  why_it_failed: As ion concentration near the ion-selective membrane approaches zero,
+    ion transport reaches the classical diffusion-limited current and cannot increase
+    further, capping the depletion rate and preventing any propagating shock front.
   span: s:003
 - approach: Microfluidic ion concentration polarization (ICP) desalination devices
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: These devices require fabricating many parallel microfluidic channels to achieve meaningful
-    throughput, making them extremely difficult to scale to practical high-flow water treatment volumes.
+  why_it_failed: These devices require fabricating many parallel microfluidic channels
+    to achieve meaningful throughput, making them extremely difficult to scale to
+    practical high-flow water treatment volumes.
   span: s:004
-- approach: Prior microfluidic ICP devices treating the depletion zone as a universal virtual barrier
+- approach: Prior microfluidic ICP devices treating the depletion zone as a universal
+    virtual barrier
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior work attributed the depletion zone's blocking effect entirely to diffusiophoresis,
-    concluding it repelled all charged species regardless of sign, which masked the dominant electrophoretic
-    mechanism that actually enables charge-sign-dependent separation.
+  why_it_failed: Prior work attributed the depletion zone's blocking effect entirely
+    to diffusiophoresis, concluding it repelled all charged species regardless of
+    sign, which masked the dominant electrophoretic mechanism that actually enables
+    charge-sign-dependent separation.
   span: s:016
 - approach: Conventional electrodialysis for particle filtration
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Conventional ED uses open channels between flat membranes with no porous medium, so there
-    is no steric exclusion mechanism and no way to filter micron-scale particulates from the feedwater.
+  why_it_failed: Conventional ED uses open channels between flat membranes with no
+    porous medium, so there is no steric exclusion mechanism and no way to filter
+    micron-scale particulates from the feedwater.
   span: s:010
 operator_interface:
   requires:
-  - A charged porous medium whose internal surface charge density is sufficient to sustain electro-osmotic
-    flow under the applied field
-  - An ion-selective boundary element to establish a unidirectional ion depletion front
-  - A feed solution with ionic conductivity high enough to support measurable current through the porous
-    medium
+  - A charged porous medium whose internal surface charge density is sufficient to
+    sustain electro-osmotic flow under the applied field
+  - An ion-selective boundary element to establish a unidirectional ion depletion
+    front
+  - A feed solution with ionic conductivity high enough to support measurable current
+    through the porous medium
   produces:
-  - A propagating deionization shock wave creating a well-defined ion-depleted zone on one side
+  - A propagating deionization shock wave creating a well-defined ion-depleted zone
+    on one side
   - Simultaneous steric exclusion of particles exceeding the pore diameter
-  - Charge-sign-dependent separation with enhancement ratio > 1 for co-sign species and < 1 for counter-sign
-    species at the outlet
+  - Charge-sign-dependent separation with enhancement ratio > 1 for co-sign species
+    and < 1 for counter-sign species at the outlet
   conflicts_with:
-  - Solutions where surface charge on the porous medium is insufficient to sustain over-limiting current
-    via electro-osmotic flow
-  - Electrochemical conditions that trigger parasitic water electrolysis instead of the intended ion-selective
-    redox, preventing shock formation
+  - Solutions where surface charge on the porous medium is insufficient to sustain
+    over-limiting current via electro-osmotic flow
+  - Electrochemical conditions that trigger parasitic water electrolysis instead of
+    the intended ion-selective redox, preventing shock formation
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A charged porous medium placed at an ion-selective boundary converts a single applied
-    field into a self-propagating depletion shock wave that simultaneously performs size-exclusion filtration,
-    charge-sign-based separation, and field-driven inactivation, unifying three or more distinct purification
-    task schemas into one device.
+  abstract_form: 'A charged porous medium placed at an ion-selective boundary converts
+    a single applied field into a self-propagating depletion shock wave that simultaneously
+    performs size-exclusion filtration, charge-sign-based separation, and field-driven
+    inactivation, unifying three or more distinct purification task schemas into one
+    device.
 
     '
-  before_state: 'A mixed-species solution containing dissolved ions of varying charge sign, particulates
-    of varying size, and viable biological entities, requiring sequential multi-stage processing to separate
-    each class.
+  before_state: 'A mixed-species solution containing dissolved ions of varying charge
+    sign, particulates of varying size, and viable biological entities, requiring
+    sequential multi-stage processing to separate each class.
 
     '
-  obstacle: 'Classical transport through an ion-selective boundary stalls at a diffusion-limited current
-    ceiling, capping the depletion rate; conventional flat-membrane geometries lack any inherent particle-filtration
-    mechanism; and prior microfluidic devices reported that the depletion zone acts as a virtual barrier
-    to all charged species regardless of sign, precluding charge-based separation.
+  obstacle: 'Classical transport through an ion-selective boundary stalls at a diffusion-limited
+    current ceiling, capping the depletion rate; conventional flat-membrane geometries
+    lack any inherent particle-filtration mechanism; and prior microfluidic devices
+    reported that the depletion zone acts as a virtual barrier to all charged species
+    regardless of sign, precluding charge-based separation.
 
     '
-  transformation: 'Surface charge on the internal walls of a micron-scale porous medium enables electro-osmotic
-    flow that carries ions beyond the classical diffusion limit, producing an over-limiting current that
-    propagates a sharp deionization shock wave through the medium. The same shock front simultaneously
-    sterically excludes oversized particles, generates enhanced local electric fields that drive electrophoretic
-    separation by charge sign, and inactivates biological entities.
+  transformation: 'Surface charge on the internal walls of a micron-scale porous medium
+    enables electro-osmotic flow that carries ions beyond the classical diffusion
+    limit, producing an over-limiting current that propagates a sharp deionization
+    shock wave through the medium. The same shock front simultaneously sterically
+    excludes oversized particles, generates enhanced local electric fields that drive
+    electrophoretic separation by charge sign, and inactivates biological entities.
 
     '
-  invariant_exploited: 'Electrophoresis dominates over diffusiophoresis in large concentration gradients:
-    the electrophoretic drift velocity scales linearly with charge sign and local field enhancement, while
-    advective flow is sign-independent, so the ratio of electrophoretic to advective flux provides a charge-sign-selective
-    separation invariant.
+  invariant_exploited: 'Electrophoresis dominates over diffusiophoresis in large concentration
+    gradients: the electrophoretic drift velocity scales linearly with charge sign
+    and local field enhancement, while advective flow is sign-independent, so the
+    ratio of electrophoretic to advective flux provides a charge-sign-selective separation
+    invariant.
 
     '
-  cost_paid: 'Requires a charged porous medium with sufficient surface charge density; operates at moderate
-    voltage; achieves deionization but at lower throughput than high-pressure reverse osmosis for bulk
-    desalination; individual sub-resolution nanoparticles may pass through pores undetected.
+  cost_paid: 'Requires a charged porous medium with sufficient surface charge density;
+    operates at moderate voltage; achieves deionization but at lower throughput than
+    high-pressure reverse osmosis for bulk desalination; individual sub-resolution
+    nanoparticles may pass through pores undetected.
 
     '
   preconditions:
-  - Porous medium must carry sufficient internal surface charge to sustain electro-osmotic over-limiting
-    current
-  - Applied field must be compatible with the medium-electrolyte interface to avoid parasitic electrolysis
-    that prevents shock formation
-  - Feed solution must contain enough ionic conductivity to support measurable current through the porous
-    medium
+  - Porous medium must carry sufficient internal surface charge to sustain electro-osmotic
+    over-limiting current
+  - Applied field must be compatible with the medium-electrolyte interface to avoid
+    parasitic electrolysis that prevents shock formation
+  - Feed solution must contain enough ionic conductivity to support measurable current
+    through the porous medium
   failure_modes:
-  - Surface charge on the porous medium is insufficient to sustain over-limiting current, causing the
-    device to revert to classical diffusion-limited behavior
-  - Parasitic water electrolysis at the electrodes (e.g., incompatible salt-electrode pairing) prevents
-    shock wave formation
-  - Particles smaller than the pore diameter pass through unfiltered, defeating steric exclusion for sub-pore-scale
-    contaminants
+  - Surface charge on the porous medium is insufficient to sustain over-limiting current,
+    causing the device to revert to classical diffusion-limited behavior
+  - Parasitic water electrolysis at the electrodes (e.g., incompatible salt-electrode
+    pairing) prevents shock wave formation
+  - Particles smaller than the pore diameter pass through unfiltered, defeating steric
+    exclusion for sub-pore-scale contaminants
 sources:
 - id: ARXIV-1402.0058
-  title: 'Water Purification by Shock Electrodialysis: Deionization, Filtration, Separation, and Disinfection'
+  title: 'Water Purification by Shock Electrodialysis: Deionization, Filtration, Separation,
+    and Disinfection'
   url: https://arxiv.org/abs/1402.0058
 solves:
 - P-water-purification-by-shock-electrodialysis-deionization
@@ -192,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

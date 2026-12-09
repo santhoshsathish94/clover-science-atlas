@@ -12,139 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5420ede1ab11fb5096228d7a8dad14525c2ed2a1ea0847508ac9184951467562
-one_sentence_insight: In a Heterogeneous Agent New Keynesian model, indirect general equilibrium effects
-  via labor income dwarf direct intertemporal substitution in driving monetary policy transmission.
-the_trick: Build a model with two assets of different liquidity—a liquid account and an illiquid account
-  with transaction costs—alongside an idiosyncratic earnings process generating leptokurtic income changes.
-  This structure produces empirically realistic wealth distributions and high marginal propensities to
-  consume among "wealthy hand-to-mouth" households, making the indirect income channel dominate the direct
-  interest rate channel.
-counterfactual: Without heterogeneous agents and the liquidity structure, monetary policy transmission
-  collapses almost entirely into the direct intertemporal substitution channel, as in RANK models where
-  95.5 percent of the consumption response comes from that channel.
+one_sentence_insight: In a Heterogeneous Agent New Keynesian model, indirect general
+  equilibrium effects via labor income dwarf direct intertemporal substitution in
+  driving monetary policy transmission.
+the_trick: Build a model with two assets of different liquidity—a liquid account and
+  an illiquid account with transaction costs—alongside an idiosyncratic earnings process
+  generating leptokurtic income changes. This structure produces empirically realistic
+  wealth distributions and high marginal propensities to consume among "wealthy hand-to-mouth"
+  households, making the indirect income channel dominate the direct interest rate
+  channel.
+counterfactual: Without heterogeneous agents and the liquidity structure, monetary
+  policy transmission collapses almost entirely into the direct intertemporal substitution
+  channel, as in RANK models where 95.5 percent of the consumption response comes
+  from that channel.
 enabling_conditions:
-- Two assets with different degrees of liquidity (liquid account and illiquid account with transaction
-  costs)
-- Idiosyncratic earnings process generating leptokurtic distribution of annual earnings changes consistent
-  with Guvenen et al. (2015)
-- Transaction cost function with linear component creating inaction region and convex component ensuring
-  finite deposit rates
+- Two assets with different degrees of liquidity (liquid account and illiquid account
+  with transaction costs)
+- Idiosyncratic earnings process generating leptokurtic distribution of annual earnings
+  changes consistent with Guvenen et al. (2015)
+- Transaction cost function with linear component creating inaction region and convex
+  component ensuring finite deposit rates
 - Calibration jointly matching earnings, liquid wealth, and illiquid wealth distributions
-- Standard New Keynesian supply side with Rotemberg price stickiness and Taylor rule monetary authority
+- Standard New Keynesian supply side with Rotemberg price stickiness and Taylor rule
+  monetary authority
 problem_structure:
-  objects: A continuum of heterogeneous households indexed by liquid asset holdings b, illiquid asset
-    holdings a, and idiosyncratic labor productivity z, operating within a New Keynesian general equilibrium
-    framework with sticky prices and a Taylor rule monetary authority.
-  unknown: The relative magnitude and decomposition of direct (intertemporal substitution) versus indirect
-    (general equilibrium labor income) channels of monetary policy transmission to aggregate consumption.
-  constraints: Households face a borrowing limit on liquid assets and pay transaction costs for depositing
-    into or withdrawing from the illiquid account. The transaction cost function has a linear component
-    generating an inaction region and a convex component ensuring finite deposit rates. The model must
-    simultaneously match household wealth distributions, marginal propensities to consume, and observed
-    monetary policy transmission strength.
-  objective: Quantitatively decompose the consumption response to an interest rate change into direct
-    and indirect general equilibrium components and determine which channel dominates under heterogeneous
-    versus representative agent assumptions.
-  regime: Steady-state perturbation regime around a deterministic transition following a one-time monetary
-    policy shock, with mean-reverting interest rate path r_t = rho + exp(-eta*t)*(r_0 - rho).
-  invariants: The additive decomposition of the consumption response into direct and indirect components
-    is exact within the perturbation framework. The shares of direct and indirect effects sum to one.
-    In RANK models, the relative importance depends only on the discount rate rho and mean-reversion rate
-    eta.
+  objects: A continuum of heterogeneous households indexed by liquid asset holdings
+    b, illiquid asset holdings a, and idiosyncratic labor productivity z, operating
+    within a New Keynesian general equilibrium framework with sticky prices and a
+    Taylor rule monetary authority.
+  unknown: The relative magnitude and decomposition of direct (intertemporal substitution)
+    versus indirect (general equilibrium labor income) channels of monetary policy
+    transmission to aggregate consumption.
+  constraints: Households face a borrowing limit on liquid assets and pay transaction
+    costs for depositing into or withdrawing from the illiquid account. The transaction
+    cost function has a linear component generating an inaction region and a convex
+    component ensuring finite deposit rates. The model must simultaneously match household
+    wealth distributions, marginal propensities to consume, and observed monetary
+    policy transmission strength.
+  objective: Quantitatively decompose the consumption response to an interest rate
+    change into direct and indirect general equilibrium components and determine which
+    channel dominates under heterogeneous versus representative agent assumptions.
+  regime: Steady-state perturbation regime around a deterministic transition following
+    a one-time monetary policy shock, with mean-reverting interest rate path r_t =
+    rho + exp(-eta*t)*(r_0 - rho).
+  invariants: The additive decomposition of the consumption response into direct and
+    indirect components is exact within the perturbation framework. The shares of
+    direct and indirect effects sum to one. In RANK models, the relative importance
+    depends only on the discount rate rho and mean-reversion rate eta.
 failed_attempts:
 - approach: Representative Agent New Keynesian (RANK) models
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: RANK models treated all households as identical, so the consumption response to an interest
-    rate cut was driven almost entirely by intertemporal substitution, with 95.5 percent of the response
-    coming from the direct channel in Smets-Wouters (2007). With a single representative household, there
-    was no distribution of marginal propensities to consume, and the indirect general equilibrium channel
-    through labor demand was quantitatively unimportant.
+  why_it_failed: RANK models treated all households as identical, so the consumption
+    response to an interest rate cut was driven almost entirely by intertemporal substitution,
+    with 95.5 percent of the response coming from the direct channel in Smets-Wouters
+    (2007). With a single representative household, there was no distribution of marginal
+    propensities to consume, and the indirect general equilibrium channel through
+    labor demand was quantitatively unimportant.
   span: s:003
 - approach: Spender-saver models of Campbell and Mankiw (1989, 1991)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These models partially addressed heterogeneity by splitting households into spenders
-    who consume all income and savers who substitute intertemporally, but they still featured highly responsive
-    savers and did not capture the realistic distribution of wealth and liquidity constraints observed
-    in micro data.
+  why_it_failed: These models partially addressed heterogeneity by splitting households
+    into spenders who consume all income and savers who substitute intertemporally,
+    but they still featured highly responsive savers and did not capture the realistic
+    distribution of wealth and liquidity constraints observed in micro data.
   span: s:009
 operator_interface:
   requires:
-  - A population of heterogeneous agents indexed by at least two state variables (e.g., liquid and illiquid
-    holdings) with a non-degenerate joint distribution
-  - An additive decomposition of the aggregate response into a direct channel (dependent on a single scalar
-    policy parameter) and an indirect channel (dependent on a general-equilibrium feedback variable)
-  - A transaction-cost or friction structure that generates an inaction region, producing a sub-population
-    with high marginal propensity to consume out of the feedback variable
+  - A population of heterogeneous agents indexed by at least two state variables (e.g.,
+    liquid and illiquid holdings) with a non-degenerate joint distribution
+  - An additive decomposition of the aggregate response into a direct channel (dependent
+    on a single scalar policy parameter) and an indirect channel (dependent on a general-equilibrium
+    feedback variable)
+  - A transaction-cost or friction structure that generates an inaction region, producing
+    a sub-population with high marginal propensity to consume out of the feedback
+    variable
   produces:
-  - A quantitative decomposition showing the indirect (feedback-driven) channel dominates the direct (parameter-driven)
-    channel in aggregate response, inverting the RANK baseline
-  - A calibrated joint distribution of agent states consistent with observed empirical moments (wealth
-    distribution, income dynamics)
+  - A quantitative decomposition showing the indirect (feedback-driven) channel dominates
+    the direct (parameter-driven) channel in aggregate response, inverting the RANK
+    baseline
+  - A calibrated joint distribution of agent states consistent with observed empirical
+    moments (wealth distribution, income dynamics)
   conflicts_with:
-  - Supply-side structure that weakens the mapping from aggregate demand to agent-level income (severs
-    the indirect channel)
-  - Agent populations with homogeneous marginal propensities to consume (collapses back to representative-agent
-    dominance of the direct channel)
+  - Supply-side structure that weakens the mapping from aggregate demand to agent-level
+    income (severs the indirect channel)
+  - Agent populations with homogeneous marginal propensities to consume (collapses
+    back to representative-agent dominance of the direct channel)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a single-agent decision framework with a heterogeneous-agent framework featuring
-    multiple state variables and a friction-induced inaction region, then decompose the aggregate response
-    into a direct parameter-driven channel and an indirect feedback-driven channel, demonstrating that
-    the indirect channel dominates when a sub-population has high marginal propensity to consume out of
-    the feedback variable but low sensitivity to the direct parameter.
+  abstract_form: 'Replace a single-agent decision framework with a heterogeneous-agent
+    framework featuring multiple state variables and a friction-induced inaction region,
+    then decompose the aggregate response into a direct parameter-driven channel and
+    an indirect feedback-driven channel, demonstrating that the indirect channel dominates
+    when a sub-population has high marginal propensity to consume out of the feedback
+    variable but low sensitivity to the direct parameter.
 
     '
-  before_state: 'A single-agent (representative) decision framework where all agents are identical, the
-    aggregate response to a policy perturbation is driven almost entirely by one direct intertemporal-substitution
-    channel, and no distribution of behavioral responses exists across agents.
+  before_state: 'A single-agent (representative) decision framework where all agents
+    are identical, the aggregate response to a policy perturbation is driven almost
+    entirely by one direct intertemporal-substitution channel, and no distribution
+    of behavioral responses exists across agents.
 
     '
-  obstacle: 'The representative-agent aggregation collapses all heterogeneity into a single behavioral
-    parameter, making the indirect general-equilibrium feedback channel quantitatively negligible regardless
-    of empirical evidence of vast heterogeneity in agent states and responses.
+  obstacle: 'The representative-agent aggregation collapses all heterogeneity into
+    a single behavioral parameter, making the indirect general-equilibrium feedback
+    channel quantitatively negligible regardless of empirical evidence of vast heterogeneity
+    in agent states and responses.
 
     '
-  transformation: '(1) Introduce a continuum of agents indexed by multiple state variables (liquid holdings,
-    illiquid holdings, idiosyncratic productivity). (2) Impose a transaction-cost structure with a linear
-    component generating an inaction region and a convex component ensuring finite deposit rates, so that
-    many agents hold near-zero liquid wealth and behave as high-MPC consumers. (3) Decompose the aggregate
-    consumption response additively into a direct intertemporal-substitution term and an indirect labor-income-feedback
-    term. (4) Show that the high-MPC sub-population amplifies the indirect channel while the direct channel
-    remains small due to the kink in individual budget constraints.
+  transformation: '(1) Introduce a continuum of agents indexed by multiple state variables
+    (liquid holdings, illiquid holdings, idiosyncratic productivity). (2) Impose a
+    transaction-cost structure with a linear component generating an inaction region
+    and a convex component ensuring finite deposit rates, so that many agents hold
+    near-zero liquid wealth and behave as high-MPC consumers. (3) Decompose the aggregate
+    consumption response additively into a direct intertemporal-substitution term
+    and an indirect labor-income-feedback term. (4) Show that the high-MPC sub-population
+    amplifies the indirect channel while the direct channel remains small due to the
+    kink in individual budget constraints.
 
     '
-  invariant_exploited: 'Additive separability of the consumption response into direct and indirect components
-    (exact within the perturbation framework around steady state), combined with the structural fact that
-    agents in the inaction region have near-zero sensitivity to the direct policy parameter but high sensitivity
-    to income changes.
+  invariant_exploited: 'Additive separability of the consumption response into direct
+    and indirect components (exact within the perturbation framework around steady
+    state), combined with the structural fact that agents in the inaction region have
+    near-zero sensitivity to the direct policy parameter but high sensitivity to income
+    changes.
 
     '
-  cost_paid: 'Computational complexity of solving a high-dimensional heterogeneous-agent model (continuum
-    of agents with multi-dimensional state space) instead of a single representative agent; calibration
-    burden of matching joint distributions of multiple state variables; sensitivity of quantitative decomposition
-    to transaction-cost parameters and income-process specification.
+  cost_paid: 'Computational complexity of solving a high-dimensional heterogeneous-agent
+    model (continuum of agents with multi-dimensional state space) instead of a single
+    representative agent; calibration burden of matching joint distributions of multiple
+    state variables; sensitivity of quantitative decomposition to transaction-cost
+    parameters and income-process specification.
 
     '
   preconditions:
-  - Agent population must exhibit sufficient heterogeneity in at least two state variables to generate
-    a non-degenerate joint distribution
-  - A friction or transaction-cost structure must exist that creates an inaction region, producing a sub-population
-    with high marginal propensity to consume out of income
-  - The general-equilibrium feedback variable (e.g., aggregate labor demand) must be meaningfully responsive
-    to the policy perturbation
-  - The additive decomposition of direct and indirect effects must be valid within the model's perturbation
-    framework
+  - Agent population must exhibit sufficient heterogeneity in at least two state variables
+    to generate a non-degenerate joint distribution
+  - A friction or transaction-cost structure must exist that creates an inaction region,
+    producing a sub-population with high marginal propensity to consume out of income
+  - The general-equilibrium feedback variable (e.g., aggregate labor demand) must
+    be meaningfully responsive to the policy perturbation
+  - The additive decomposition of direct and indirect effects must be valid within
+    the model's perturbation framework
   failure_modes:
-  - If the supply-side structure weakens the mapping from aggregate demand to agent-level income, the
-    indirect channel is severed and the decomposition reverts to direct-channel dominance
-  - If the transaction-cost parameters are calibrated such that no meaningful inaction region exists,
-    all agents become interest-rate-sensitive and the model collapses toward representative-agent behavior
-  - If aggregate uncertainty is introduced (precautionary savings motive), the deterministic transition
-    assumption breaks and the clean additive decomposition may no longer hold
-  - If the income process lacks leptokurtic features, the wealth distribution fails to match empirical
-    moments and the high-MPC sub-population is too small to amplify the indirect channel
+  - If the supply-side structure weakens the mapping from aggregate demand to agent-level
+    income, the indirect channel is severed and the decomposition reverts to direct-channel
+    dominance
+  - If the transaction-cost parameters are calibrated such that no meaningful inaction
+    region exists, all agents become interest-rate-sensitive and the model collapses
+    toward representative-agent behavior
+  - If aggregate uncertainty is introduced (precautionary savings motive), the deterministic
+    transition assumption breaks and the clean additive decomposition may no longer
+    hold
+  - If the income process lacks leptokurtic features, the wealth distribution fails
+    to match empirical moments and the high-MPC sub-population is too small to amplify
+    the indirect channel
 sources:
 - id: W2253894436
   title: Monetary Policy According to HANK
@@ -188,6 +211,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

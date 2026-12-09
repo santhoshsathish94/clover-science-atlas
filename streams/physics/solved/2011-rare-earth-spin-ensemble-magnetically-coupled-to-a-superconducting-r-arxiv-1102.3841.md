@@ -12,142 +12,170 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: bf56bd15f8d342f2e7ecb4ee39a52c168079a036cefd39fce8da904dd18180ff
-one_sentence_insight: A dilute erbium spin ensemble magnetically coupled to a superconducting resonator
-  achieves collective coupling strong enough to bridge microwave and optical quantum domains.
-the_trick: Erbium-167 ions possess a large unquenched orbital angular momentum yielding a magnetic moment
-  of roughly 7 Bohr magnetons, which gives a spin tuning rate of about 200 GHz per Tesla. This enormous
-  tuning rate lets the spin transitions be swept into resonance with GHz superconducting resonators at
-  bias fields as low as 55 mT, well within the superconducting operating window. Combined with the collective
-  sqrt(N) enhancement from the spin ensemble, the coupling strength exceeds the resonator decay rate,
-  pushing the system into the strong-coupling regime.
-counterfactual: Without the large unquenched orbital moment of Er³⁺, one would need prohibitively high
-  magnetic fields to tune spin transitions into the microwave range, destroying superconductivity in the
-  resonator. Without the collective sqrt(N) enhancement, single-spin coupling would be far too weak to
-  overcome resonator losses, making quantum state transfer impossible.
+one_sentence_insight: A dilute erbium spin ensemble magnetically coupled to a superconducting
+  resonator achieves collective coupling strong enough to bridge microwave and optical
+  quantum domains.
+the_trick: Erbium-167 ions possess a large unquenched orbital angular momentum yielding
+  a magnetic moment of roughly 7 Bohr magnetons, which gives a spin tuning rate of
+  about 200 GHz per Tesla. This enormous tuning rate lets the spin transitions be
+  swept into resonance with GHz superconducting resonators at bias fields as low as
+  55 mT, well within the superconducting operating window. Combined with the collective
+  sqrt(N) enhancement from the spin ensemble, the coupling strength exceeds the resonator
+  decay rate, pushing the system into the strong-coupling regime.
+counterfactual: Without the large unquenched orbital moment of Er³⁺, one would need
+  prohibitively high magnetic fields to tune spin transitions into the microwave range,
+  destroying superconductivity in the resonator. Without the collective sqrt(N) enhancement,
+  single-spin coupling would be far too weak to overcome resonator losses, making
+  quantum state transfer impossible.
 enabling_conditions:
-- Er³⁺ unquenched orbital moment (~7 μB) providing ~200 GHz/T spin tuning rate compatible with superconducting
-  field limits
-- High-Q superconducting coplanar resonator (Q ≈ 32000) to minimize photon loss rate κ
-- Precise crystal orientation (θ=90°, φ=−60°) to maximize g-factor and align spin transitions with the
-  resonator mode
-- Dilute doping (0.02% Er³⁺ in Y₂SiO₅) to maintain spin coherence while enabling collective coupling
-- Er³⁺ intrinsic telecom C-band optical transition (1.54 μm) for eventual fiber-network compatibility
+- Er³⁺ unquenched orbital moment (~7 μB) providing ~200 GHz/T spin tuning rate compatible
+  with superconducting field limits
+- High-Q superconducting coplanar resonator (Q ≈ 32000) to minimize photon loss rate
+  κ
+- Precise crystal orientation (θ=90°, φ=−60°) to maximize g-factor and align spin
+  transitions with the resonator mode
+- Dilute doping (0.02% Er³⁺ in Y₂SiO₅) to maintain spin coherence while enabling collective
+  coupling
+- Er³⁺ intrinsic telecom C-band optical transition (1.54 μm) for eventual fiber-network
+  compatibility
 problem_structure:
-  objects: A dilute paramagnetic spin ensemble (Er³⁺:Y₂SiO₅) magnetically coupled to a superconducting
-    coplanar-waveguide resonator, described by the Tavis-Cummings Hamiltonian with electronic Zeeman,
-    hyperfine, nuclear quadrupole, and nuclear Zeeman terms.
-  unknown: The collective spin-resonator coupling strength v, the effective spin linewidth Γ*, and the
-    cooperativity C = v²/(κΓ*), which together determine whether strong coupling and a viable hybrid quantum
-    interface are achievable.
-  constraints: The bias magnetic field must remain below ~100 mT to preserve superconductivity of the
-    Nb resonator. The spin ensemble linewidth Γ* must be narrow enough relative to v for meaningful coupling.
-    Crystal misalignment must stay below ~0.4° to avoid inhomogeneous broadening. The probe power must
-    remain at the single-photon level (~1 fW) to stay in the linear-response regime.
-  objective: Maximize the cooperativity C = v²/(κΓ*) to demonstrate strong magnetic coupling between the
-    spin ensemble and the resonator, enabling coherent microwave-optical transduction.
-  regime: Dilute-spin, low-temperature (0.3–1.5 K), low-field (≤55 mT), single-photon-probe, linear-response
-    regime where the Tavis-Cummings dispersive approximation holds and collective coupling scales as sqrt(N).
-  invariants: Total spin number N in the ensemble is fixed by doping concentration and crystal volume.
-    The resonator frequency ω₀ and intrinsic quality factor Q are set by geometry and fabrication. The
-    g-factor anisotropy is fixed by crystal orientation relative to the magnetic field. The hyperfine
-    structure of ¹⁶⁷Er (I = 7/2) provides a fixed spectral fingerprint.
+  objects: A dilute paramagnetic spin ensemble (Er³⁺:Y₂SiO₅) magnetically coupled
+    to a superconducting coplanar-waveguide resonator, described by the Tavis-Cummings
+    Hamiltonian with electronic Zeeman, hyperfine, nuclear quadrupole, and nuclear
+    Zeeman terms.
+  unknown: The collective spin-resonator coupling strength v, the effective spin linewidth
+    Γ*, and the cooperativity C = v²/(κΓ*), which together determine whether strong
+    coupling and a viable hybrid quantum interface are achievable.
+  constraints: The bias magnetic field must remain below ~100 mT to preserve superconductivity
+    of the Nb resonator. The spin ensemble linewidth Γ* must be narrow enough relative
+    to v for meaningful coupling. Crystal misalignment must stay below ~0.4° to avoid
+    inhomogeneous broadening. The probe power must remain at the single-photon level
+    (~1 fW) to stay in the linear-response regime.
+  objective: Maximize the cooperativity C = v²/(κΓ*) to demonstrate strong magnetic
+    coupling between the spin ensemble and the resonator, enabling coherent microwave-optical
+    transduction.
+  regime: Dilute-spin, low-temperature (0.3–1.5 K), low-field (≤55 mT), single-photon-probe,
+    linear-response regime where the Tavis-Cummings dispersive approximation holds
+    and collective coupling scales as sqrt(N).
+  invariants: Total spin number N in the ensemble is fixed by doping concentration
+    and crystal volume. The resonator frequency ω₀ and intrinsic quality factor Q
+    are set by geometry and fabrication. The g-factor anisotropy is fixed by crystal
+    orientation relative to the magnetic field. The hyperfine structure of ¹⁶⁷Er (I
+    = 7/2) provides a fixed spectral fingerprint.
 failed_attempts:
-- approach: Standard paramagnetic spin ensembles with small magnetic moments integrated with superconducting
-    circuits
+- approach: Standard paramagnetic spin ensembles with small magnetic moments integrated
+    with superconducting circuits
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Ions with small magnetic moments require very high bias magnetic fields to tune their
-    spin transitions into the GHz microwave range, which exceeds the critical field of superconducting
-    materials and destroys the resonator's superconductivity or demands prohibitively complex magnetic
-    shielding.
+  why_it_failed: Ions with small magnetic moments require very high bias magnetic
+    fields to tune their spin transitions into the GHz microwave range, which exceeds
+    the critical field of superconducting materials and destroys the resonator's superconductivity
+    or demands prohibitively complex magnetic shielding.
   span: s:011
-- approach: Direct microwave-to-optical frequency conversion without a shared matter interface
+- approach: Direct microwave-to-optical frequency conversion without a shared matter
+    interface
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The vast frequency mismatch between microwave photons (~GHz) and optical photons (~hundreds
-    of THz) makes direct coupling impossible; no material or mechanism existed that simultaneously couples
-    to both frequency regimes to enable reversible quantum state transfer.
+  why_it_failed: The vast frequency mismatch between microwave photons (~GHz) and
+    optical photons (~hundreds of THz) makes direct coupling impossible; no material
+    or mechanism existed that simultaneously couples to both frequency regimes to
+    enable reversible quantum state transfer.
   span: s:005
-- approach: Single-spin coupling to superconducting resonators without collective enhancement
+- approach: Single-spin coupling to superconducting resonators without collective
+    enhancement
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The single-spin coupling strength to a resonator is orders of magnitude too weak to overcome
-    the resonator decay rate κ, making the cooperativity C ≪ 1 and preventing any observable strong-coupling
-    effect without the sqrt(N) collective enhancement provided by a macroscopic spin ensemble.
+  why_it_failed: The single-spin coupling strength to a resonator is orders of magnitude
+    too weak to overcome the resonator decay rate κ, making the cooperativity C ≪
+    1 and preventing any observable strong-coupling effect without the sqrt(N) collective
+    enhancement provided by a macroscopic spin ensemble.
   span: s:007
 operator_interface:
   requires:
-  - A dilute spin ensemble with a large unquenched orbital moment yielding a high magnetic tuning rate
-    (GHz/T) compatible with low bias fields
-  - A high-Q superconducting resonator whose decay rate kappa is well below the collective coupling strength
-    v (cooperativity C > 1)
-  - Precise crystallographic orientation to maximize the g-factor projection along the applied field
-  - Spin ensemble linewidth Gamma* and collective coupling v extractable from dispersive Lorentzian fitting
-    of transmission spectra
+  - A dilute spin ensemble with a large unquenched orbital moment yielding a high
+    magnetic tuning rate (GHz/T) compatible with low bias fields
+  - A high-Q superconducting resonator whose decay rate kappa is well below the collective
+    coupling strength v (cooperativity C > 1)
+  - Precise crystallographic orientation to maximize the g-factor projection along
+    the applied field
+  - Spin ensemble linewidth Gamma* and collective coupling v extractable from dispersive
+    Lorentzian fitting of transmission spectra
   produces:
-  - A hybrid quantum interface with verified avoided level crossings between spin transitions and a resonator
-    mode, enabling reversible microwave-optical state transfer
-  - Quantified cooperativity C = v^2 / (kappa * Gamma*) confirming strong coupling regime
-  - Temperature-dependent coupling strength following tanh(hbar*omega_0 / 2*k_B*T), certifying spin-ensemble
-    origin
+  - A hybrid quantum interface with verified avoided level crossings between spin
+    transitions and a resonator mode, enabling reversible microwave-optical state
+    transfer
+  - Quantified cooperativity C = v^2 / (kappa * Gamma*) confirming strong coupling
+    regime
+  - Temperature-dependent coupling strength following tanh(hbar*omega_0 / 2*k_B*T),
+    certifying spin-ensemble origin
   conflicts_with:
-  - High excitation photon numbers (>10^5) where linear Tavis-Cummings response breaks down
-  - Crystal misalignment beyond ~0.4 degrees causing inhomogeneous broadening that swamps the coupling
-  - Spin linewidth Gamma* exceeding collective coupling v, preventing normal-mode splitting even at C
-    > 1
+  - High excitation photon numbers (>10^5) where linear Tavis-Cummings response breaks
+    down
+  - Crystal misalignment beyond ~0.4 degrees causing inhomogeneous broadening that
+    swamps the coupling
+  - Spin linewidth Gamma* exceeding collective coupling v, preventing normal-mode
+    splitting even at C > 1
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A dilute ensemble of N two-level quantum emitters with large individual coupling constants
-    is collectively coupled to a single high-Q resonant mode, reducing a cross-domain transduction problem
-    (incompatible frequency regimes) to a single hybridized quantum system whose eigenfrequencies are
-    tunable via an external control parameter.
+  abstract_form: 'A dilute ensemble of N two-level quantum emitters with large individual
+    coupling constants is collectively coupled to a single high-Q resonant mode, reducing
+    a cross-domain transduction problem (incompatible frequency regimes) to a single
+    hybridized quantum system whose eigenfrequencies are tunable via an external control
+    parameter.
 
     '
-  before_state: 'Two quantum subsystems operating in disjoint frequency domains (microwave and optical)
-    with no direct coupling pathway; each subsystem individually satisfies its own coherence requirements
-    but cannot exchange quantum states.
+  before_state: 'Two quantum subsystems operating in disjoint frequency domains (microwave
+    and optical) with no direct coupling pathway; each subsystem individually satisfies
+    its own coherence requirements but cannot exchange quantum states.
 
     '
-  obstacle: 'The vast frequency mismatch between the two domains prevents direct state transfer, and standard
-    emitters lack sufficient magnetic moment to tune transitions into the shared resonator''s frequency
-    range at bias fields compatible with one subsystem''s operating constraints.
+  obstacle: 'The vast frequency mismatch between the two domains prevents direct state
+    transfer, and standard emitters lack sufficient magnetic moment to tune transitions
+    into the shared resonator''s frequency range at bias fields compatible with one
+    subsystem''s operating constraints.
 
     '
-  transformation: 'Select an emitter species with a large unquenched angular momentum (high magnetic moment),
-    orient its host crystal to maximize the coupling g-factor projection, and exploit sqrt(N) collective
-    enhancement of the ensemble-resonator coupling so that the hybridized system''s coupling strength
-    exceeds both subsystem decay rates, creating avoided level crossings that mediate bidirectional state
+  transformation: 'Select an emitter species with a large unquenched angular momentum
+    (high magnetic moment), orient its host crystal to maximize the coupling g-factor
+    projection, and exploit sqrt(N) collective enhancement of the ensemble-resonator
+    coupling so that the hybridized system''s coupling strength exceeds both subsystem
+    decay rates, creating avoided level crossings that mediate bidirectional state
     transfer.
 
     '
-  invariant_exploited: 'The collective coupling strength scales as sqrt(N) times the single-emitter coupling,
-    exploiting the permutation symmetry of identical emitters coupled to a common photonic mode (Tavis-Cummings
-    symmetry). The dispersive frequency shift formula preserves the sign and magnitude relationship between
-    detuning and coupling strength, enabling parameter extraction from transmission spectroscopy.
+  invariant_exploited: 'The collective coupling strength scales as sqrt(N) times the
+    single-emitter coupling, exploiting the permutation symmetry of identical emitters
+    coupled to a common photonic mode (Tavis-Cummings symmetry). The dispersive frequency
+    shift formula preserves the sign and magnitude relationship between detuning and
+    coupling strength, enabling parameter extraction from transmission spectroscopy.
 
     '
-  cost_paid: 'Requires cryogenic temperatures (sub-Kelvin) to maintain spin polarization; precise crystallographic
-    alignment (sub-degree tolerance); dilute doping to avoid inhomogeneous broadening; the spin ensemble
-    linewidth Gamma* remains finite and inhomogeneous, limiting the regime where normal-mode splitting
-    is observable (v > Gamma* not achieved).
+  cost_paid: 'Requires cryogenic temperatures (sub-Kelvin) to maintain spin polarization;
+    precise crystallographic alignment (sub-degree tolerance); dilute doping to avoid
+    inhomogeneous broadening; the spin ensemble linewidth Gamma* remains finite and
+    inhomogeneous, limiting the regime where normal-mode splitting is observable (v
+    > Gamma* not achieved).
 
     '
   preconditions:
-  - Emitter species possesses a large unquenched orbital moment yielding a magnetic tuning rate high enough
-    to reach target frequencies at low bias fields
-  - Host crystal can be grown or doped at sufficient dilution to maintain narrow inhomogeneous linewidth
-  - A high-Q resonator exists at the target frequency with decay rate kappa sufficiently small relative
-    to achievable collective coupling
-  - External magnetic field can be applied with precise angular control relative to crystal axes
+  - Emitter species possesses a large unquenched orbital moment yielding a magnetic
+    tuning rate high enough to reach target frequencies at low bias fields
+  - Host crystal can be grown or doped at sufficient dilution to maintain narrow inhomogeneous
+    linewidth
+  - A high-Q resonator exists at the target frequency with decay rate kappa sufficiently
+    small relative to achievable collective coupling
+  - External magnetic field can be applied with precise angular control relative to
+    crystal axes
   failure_modes:
-  - High excitation photon numbers drive the system beyond the linear-response Tavis-Cummings regime,
-    invalidating the dispersive shift model
-  - Crystal misalignment beyond sub-degree tolerance lifts degeneracy of magnetic sublevels, broadening
-    the spin linewidth beyond the coupling strength
-  - Forbidden transitions (e.g., quadrupole-allowed) introduce spurious spectral features that complicate
-    parameter extraction
-  - If the spin ensemble linewidth Gamma* exceeds the collective coupling v, normal-mode splitting is
-    unobservable even when cooperativity C > 1, restricting the system to the dispersive regime only
+  - High excitation photon numbers drive the system beyond the linear-response Tavis-Cummings
+    regime, invalidating the dispersive shift model
+  - Crystal misalignment beyond sub-degree tolerance lifts degeneracy of magnetic
+    sublevels, broadening the spin linewidth beyond the coupling strength
+  - Forbidden transitions (e.g., quadrupole-allowed) introduce spurious spectral features
+    that complicate parameter extraction
+  - If the spin ensemble linewidth Gamma* exceeds the collective coupling v, normal-mode
+    splitting is unobservable even when cooperativity C > 1, restricting the system
+    to the dispersive regime only
 sources:
 - id: ARXIV-1102.3841
   title: Rare earth spin ensemble magnetically coupled to a superconducting resonator
@@ -194,6 +222,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

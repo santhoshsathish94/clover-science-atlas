@@ -12,128 +12,145 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 991b8e637aca51cf3697b5eec0a2ecf02dd7d98a99a108e417498cae67483c3f
-one_sentence_insight: Applying weak in-plane biaxial strain of at least 6% to monolayer black phosphorus
-  flips the sign of momentum-squared coefficients in the pairing correlation, converting s-wave symmetry
-  into d-wave and p-wave into f-wave.
-the_trick: The strain-dependent coefficients in the low-energy Hamiltonian renormalize the effective mass
-  terms Omega and Lambda in the anomalous Green's function, and when sufficient strain drives these coefficients
-  negative, the angular momentum character of the pairing symmetry changes. By mapping the full strain
-  parameter space, the authors identified a critical biaxial threshold of ~6% where sign crossovers occur,
-  well within the mechanical stability limit of BP (~40%).
-counterfactual: Without the strain-tunable parameters beta_ij and nu_ij in the Hamiltonian, the coefficients
-  Omega and Lambda remain permanently positive, freezing the pairing symmetry class and making external
-  control impossible. The symmetry class would be immutable once the material is fabricated.
+one_sentence_insight: Applying weak in-plane biaxial strain of at least 6% to monolayer
+  black phosphorus flips the sign of momentum-squared coefficients in the pairing
+  correlation, converting s-wave symmetry into d-wave and p-wave into f-wave.
+the_trick: The strain-dependent coefficients in the low-energy Hamiltonian renormalize
+  the effective mass terms Omega and Lambda in the anomalous Green's function, and
+  when sufficient strain drives these coefficients negative, the angular momentum
+  character of the pairing symmetry changes. By mapping the full strain parameter
+  space, the authors identified a critical biaxial threshold of ~6% where sign crossovers
+  occur, well within the mechanical stability limit of BP (~40%).
+counterfactual: Without the strain-tunable parameters beta_ij and nu_ij in the Hamiltonian,
+  the coefficients Omega and Lambda remain permanently positive, freezing the pairing
+  symmetry class and making external control impossible. The symmetry class would
+  be immutable once the material is fabricated.
 enabling_conditions:
-- Low-energy effective Hamiltonian of MBP must include strain-dependent terms (alpha_i, beta_ij, gamma_j,
-  nu_ij) coupled to applied strain epsilon_ii
-- Band parameters must be extracted from first-principles (DFT) calculations to ground the strain response
-  quantitatively
-- Phonon-mediated intervalley spin-singlet pairing must be the dominant pairing mechanism for the anomalous
-  Green's function formalism to apply
-- Applied strain must remain below the mechanical failure limit of BP (~40%) to avoid structural phase
-  transition
-- Interaction potential V(k,k') must be approximately momentum-independent so strain effects enter only
-  through band renormalization
+- Low-energy effective Hamiltonian of MBP must include strain-dependent terms (alpha_i,
+  beta_ij, gamma_j, nu_ij) coupled to applied strain epsilon_ii
+- Band parameters must be extracted from first-principles (DFT) calculations to ground
+  the strain response quantitatively
+- Phonon-mediated intervalley spin-singlet pairing must be the dominant pairing mechanism
+  for the anomalous Green's function formalism to apply
+- Applied strain must remain below the mechanical failure limit of BP (~40%) to avoid
+  structural phase transition
+- Interaction potential V(k,k') must be approximately momentum-independent so strain
+  effects enter only through band renormalization
 problem_structure:
-  objects: Low-energy effective Hamiltonian of strained monolayer black phosphorus with strain-coupled
-    pseudospin matrices; anomalous Green's function f_up-down^AB in Nambu particle-hole space; momentum-dependent
-    pairing correlation with effective coefficients Omega_x, Omega_y, Lambda_x, Lambda_y multiplying k_x^2
-    and k_y^2.
-  unknown: The mapping from applied biaxial strain (epsilon_xx, epsilon_yy) to the symmetry class of the
-    superconducting order parameter — specifically, the strain thresholds at which s-wave converts to
-    d-wave and p-wave converts to f-wave.
-  constraints: Spin-singlet intervalley pairing symmetry; orthorhombic crystal symmetry of MBP; strain
-    must stay below ~40% mechanical failure limit; band parameters fixed by first-principles calculations;
-    interaction potential assumed momentum-independent.
-  objective: Identify the critical strain values and sign-change conditions on Omega and Lambda coefficients
-    that trigger symmetry crossovers in the pairing correlation function.
-  regime: Two-dimensional monolayer limit with low-energy effective band model near the gap; phonon-mediated
-    pairing regime; strain magnitudes up to ~15% biaxial; first Matsubara frequency evaluation for symmetry
-    classification.
-  invariants: Total spin of the Cooper pair (spin-singlet); intervalley pairing structure (valley A to
-    valley B); orthorhombic lattice symmetry class under strain; number of bands in the low-energy model.
+  objects: Low-energy effective Hamiltonian of strained monolayer black phosphorus
+    with strain-coupled pseudospin matrices; anomalous Green's function f_up-down^AB
+    in Nambu particle-hole space; momentum-dependent pairing correlation with effective
+    coefficients Omega_x, Omega_y, Lambda_x, Lambda_y multiplying k_x^2 and k_y^2.
+  unknown: The mapping from applied biaxial strain (epsilon_xx, epsilon_yy) to the
+    symmetry class of the superconducting order parameter — specifically, the strain
+    thresholds at which s-wave converts to d-wave and p-wave converts to f-wave.
+  constraints: Spin-singlet intervalley pairing symmetry; orthorhombic crystal symmetry
+    of MBP; strain must stay below ~40% mechanical failure limit; band parameters
+    fixed by first-principles calculations; interaction potential assumed momentum-independent.
+  objective: Identify the critical strain values and sign-change conditions on Omega
+    and Lambda coefficients that trigger symmetry crossovers in the pairing correlation
+    function.
+  regime: Two-dimensional monolayer limit with low-energy effective band model near
+    the gap; phonon-mediated pairing regime; strain magnitudes up to ~15% biaxial;
+    first Matsubara frequency evaluation for symmetry classification.
+  invariants: Total spin of the Cooper pair (spin-singlet); intervalley pairing structure
+    (valley A to valley B); orthorhombic lattice symmetry class under strain; number
+    of bands in the low-energy model.
 failed_attempts:
-- approach: Theoretical description of superconducting phase in BP under pressure without addressing active
-    control or switching of pairing symmetry class
+- approach: Theoretical description of superconducting phase in BP under pressure
+    without addressing active control or switching of pairing symmetry class
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Previous works described the superconducting phase under pressure but did not connect
-    strain-dependent renormalization of band parameters to sign changes in the momentum-dependent pairing
-    correlation, leaving the symmetry class appearing immutable once the material was fabricated.
+  why_it_failed: Previous works described the superconducting phase under pressure
+    but did not connect strain-dependent renormalization of band parameters to sign
+    changes in the momentum-dependent pairing correlation, leaving the symmetry class
+    appearing immutable once the material was fabricated.
   span: s:005
-- approach: Assuming pairing symmetry in MBP is fixed by crystal structure and intrinsic band parameters
-    alone
+- approach: Assuming pairing symmetry in MBP is fixed by crystal structure and intrinsic
+    band parameters alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The pairing symmetry was assumed to be an intrinsic property determined solely by crystal
-    structure, with no recognition that strain-coupled coefficients beta_ij and nu_ij in the Hamiltonian
-    could be tuned externally to change the symmetry class.
+  why_it_failed: The pairing symmetry was assumed to be an intrinsic property determined
+    solely by crystal structure, with no recognition that strain-coupled coefficients
+    beta_ij and nu_ij in the Hamiltonian could be tuned externally to change the symmetry
+    class.
   span: s:006
 operator_interface:
   requires:
-  - A low-energy effective Hamiltonian whose band parameters contain at least one externally tunable coefficient
-    that multiplies a momentum-squared term in the pairing correlation denominator
-  - The tunable external field must be able to drive at least one such coefficient through zero (sign
-    change) within the material's mechanical or structural stability window
-  - The pairing interaction potential must remain approximately momentum-independent over the relevant
-    strain range so that symmetry changes originate solely from band renormalization
+  - A low-energy effective Hamiltonian whose band parameters contain at least one
+    externally tunable coefficient that multiplies a momentum-squared term in the
+    pairing correlation denominator
+  - The tunable external field must be able to drive at least one such coefficient
+    through zero (sign change) within the material's mechanical or structural stability
+    window
+  - The pairing interaction potential must remain approximately momentum-independent
+    over the relevant strain range so that symmetry changes originate solely from
+    band renormalization
   produces:
-  - A discrete classification of the pairing symmetry (s-wave, p-wave, d-wave, f-wave, etc.) determined
-    by the sign structure of effective momentum-squared coefficients in the anomalous Green's function
-  - A continuous phase diagram mapping the external control parameter to symmetry crossover boundaries
+  - A discrete classification of the pairing symmetry (s-wave, p-wave, d-wave, f-wave,
+    etc.) determined by the sign structure of effective momentum-squared coefficients
+    in the anomalous Green's function
+  - A continuous phase diagram mapping the external control parameter to symmetry
+    crossover boundaries
   conflicts_with:
-  - If the external perturbation induces a structural phase transition before the coefficient sign change
-    threshold is reached, the low-energy Hamiltonian itself becomes invalid
-  - If the interaction potential acquires strong momentum dependence under strain, the mapping from coefficient
-    signs to symmetry class is no longer reliable
+  - If the external perturbation induces a structural phase transition before the
+    coefficient sign change threshold is reached, the low-energy Hamiltonian itself
+    becomes invalid
+  - If the interaction potential acquires strong momentum dependence under strain,
+    the mapping from coefficient signs to symmetry class is no longer reliable
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'An external control parameter continuously renormalizes the coefficients of momentum-squared
-    terms in a correlation function''s denominator; when sufficient renormalization flips the sign of
-    one or more coefficients, the angular-momentum character of the correlation''s symmetry class changes
-    discretely.
+  abstract_form: 'An external control parameter continuously renormalizes the coefficients
+    of momentum-squared terms in a correlation function''s denominator; when sufficient
+    renormalization flips the sign of one or more coefficients, the angular-momentum
+    character of the correlation''s symmetry class changes discretely.
 
     '
-  before_state: 'A correlation function whose denominator is a positive-definite quadratic form in momentum
-    variables, yielding a single, isotropic symmetry class (all coefficients same sign).
+  before_state: 'A correlation function whose denominator is a positive-definite quadratic
+    form in momentum variables, yielding a single, isotropic symmetry class (all coefficients
+    same sign).
 
     '
-  obstacle: 'The symmetry class of the correlation function is rigidly determined by the sign structure
-    of its momentum-dependent coefficients, which are fixed by intrinsic parameters alone; no external
-    knob exists to alter these signs, so the symmetry class appears immutable.
+  obstacle: 'The symmetry class of the correlation function is rigidly determined
+    by the sign structure of its momentum-dependent coefficients, which are fixed
+    by intrinsic parameters alone; no external knob exists to alter these signs, so
+    the symmetry class appears immutable.
 
     '
-  transformation: 'Introduce an external control parameter that couples linearly to the band-structure
-    coefficients, thereby renormalizing the effective mass terms in the correlation denominator; as the
-    control parameter increases past a critical threshold, one or more coefficients cross zero and change
-    sign, converting the quadratic form from positive-definite to indefinite and thereby changing the
-    symmetry class.
+  transformation: 'Introduce an external control parameter that couples linearly to
+    the band-structure coefficients, thereby renormalizing the effective mass terms
+    in the correlation denominator; as the control parameter increases past a critical
+    threshold, one or more coefficients cross zero and change sign, converting the
+    quadratic form from positive-definite to indefinite and thereby changing the symmetry
+    class.
 
     '
-  invariant_exploited: 'The discrete classification of symmetry by the sign pattern of quadratic-form
-    coefficients: a positive-definite form yields one symmetry class, while an indefinite form (mixed
-    signs) yields a different, higher-angular-momentum symmetry class with nodes in momentum space.
+  invariant_exploited: 'The discrete classification of symmetry by the sign pattern
+    of quadratic-form coefficients: a positive-definite form yields one symmetry class,
+    while an indefinite form (mixed signs) yields a different, higher-angular-momentum
+    symmetry class with nodes in momentum space.
 
     '
-  cost_paid: 'The external control parameter must be large enough to drive coefficient sign changes, which
-    may approach or exceed the material''s mechanical stability limit; additionally, the assumption of
-    momentum-independent interaction must hold, and band parameters must be accurately known from first-principles
-    input.
+  cost_paid: 'The external control parameter must be large enough to drive coefficient
+    sign changes, which may approach or exceed the material''s mechanical stability
+    limit; additionally, the assumption of momentum-independent interaction must hold,
+    and band parameters must be accurately known from first-principles input.
 
     '
   preconditions:
-  - The low-energy Hamiltonian must contain strain-coupled (or field-coupled) coefficients that multiply
-    momentum-squared terms in the pairing correlation
-  - The sign-change threshold of the critical coefficient must lie within the material's structural stability
-    window
-  - The interaction kernel must remain approximately momentum-independent under the applied external perturbation
+  - The low-energy Hamiltonian must contain strain-coupled (or field-coupled) coefficients
+    that multiply momentum-squared terms in the pairing correlation
+  - The sign-change threshold of the critical coefficient must lie within the material's
+    structural stability window
+  - The interaction kernel must remain approximately momentum-independent under the
+    applied external perturbation
   failure_modes:
-  - The external perturbation triggers a structural phase transition before the coefficient sign-change
-    threshold is reached, invalidating the effective Hamiltonian
-  - The interaction potential develops strong momentum dependence under strain, decoupling the symmetry
-    change from the simple coefficient-sign criterion
-  - First-principles band parameters shift significantly under different computational methods, moving
-    the threshold outside the experimentally accessible strain range
+  - The external perturbation triggers a structural phase transition before the coefficient
+    sign-change threshold is reached, invalidating the effective Hamiltonian
+  - The interaction potential develops strong momentum dependence under strain, decoupling
+    the symmetry change from the simple coefficient-sign criterion
+  - First-principles band parameters shift significantly under different computational
+    methods, moving the threshold outside the experimentally accessible strain range
 sources:
 - id: ARXIV-1903.02560
   title: Control of superconducting pairing symmetries in monolayer black phosphorus
@@ -177,6 +194,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

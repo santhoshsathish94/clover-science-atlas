@@ -12,143 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 401de89d0c15cebf0ac3e5ad7e0b08e18af119e966bcffacbb5c6aaecdfd6e72
-one_sentence_insight: Unlabeled human insulin in plasma can be precisely quantified by its ability to
-  competitively displace radioiodinated tracer from specific antibodies, with a bound-to-free ratio read
-  off a standard curve.
-the_trick: 'Yalow and Berson exploited competitive antigen-antibody binding: a fixed amount of ¹³¹I-labeled
-  beef insulin is incubated with guinea pig anti-beef insulin antibodies alongside an unknown plasma sample
-  containing unlabeled human insulin. The unlabeled insulin displaces the tracer from antibody sites,
-  and chromatoelectrophoresis on paper strips cleanly separates antibody-bound radioactivity from free
-  radioactivity. The B/F ratio is then an inverse, monotone function of unknown insulin concentration,
+one_sentence_insight: Unlabeled human insulin in plasma can be precisely quantified
+  by its ability to competitively displace radioiodinated tracer from specific antibodies,
+  with a bound-to-free ratio read off a standard curve.
+the_trick: 'Yalow and Berson exploited competitive antigen-antibody binding: a fixed
+  amount of ¹³¹I-labeled beef insulin is incubated with guinea pig anti-beef insulin
+  antibodies alongside an unknown plasma sample containing unlabeled human insulin.
+  The unlabeled insulin displaces the tracer from antibody sites, and chromatoelectrophoresis
+  on paper strips cleanly separates antibody-bound radioactivity from free radioactivity.
+  The B/F ratio is then an inverse, monotone function of unknown insulin concentration,
   readable against a standard curve.'
-counterfactual: Without competitive displacement and clean physical separation of bound from free tracer,
-  investigators would remain dependent on biological effect assays that cannot distinguish true insulin
-  from plasma inhibitors or mimics, yielding fasting insulin estimates scattered across two orders of
-  magnitude (40 to 4,600 µU/ml).
+counterfactual: Without competitive displacement and clean physical separation of
+  bound from free tracer, investigators would remain dependent on biological effect
+  assays that cannot distinguish true insulin from plasma inhibitors or mimics, yielding
+  fasting insulin estimates scattered across two orders of magnitude (40 to 4,600
+  µU/ml).
 enabling_conditions:
-- Guinea pig anti-beef insulin antibodies bind human insulin with sufficient affinity for competitive
-  displacement
-- Radioiodination of beef insulin with ¹³¹I provides a detectable tracer whose binding can be physically
-  separated from free label
-- Chromatoelectrophoresis on paper strips achieves complete separation of antibody-bound from free ¹³¹I-insulin,
-  unlike partial salt fractionation
-- Cysteine in the incubation buffer protects endogenous insulin from radiation-induced destruction during
-  assay
-- Cellulose powder purification removes damaged iodinated components before use, ensuring tracer integrity
+- Guinea pig anti-beef insulin antibodies bind human insulin with sufficient affinity
+  for competitive displacement
+- Radioiodination of beef insulin with ¹³¹I provides a detectable tracer whose binding
+  can be physically separated from free label
+- Chromatoelectrophoresis on paper strips achieves complete separation of antibody-bound
+  from free ¹³¹I-insulin, unlike partial salt fractionation
+- Cysteine in the incubation buffer protects endogenous insulin from radiation-induced
+  destruction during assay
+- Cellulose powder purification removes damaged iodinated components before use, ensuring
+  tracer integrity
 problem_structure:
-  objects: A fixed pool of specific antibodies (guinea pig anti-beef insulin), a fixed quantity of radiolabeled
-    tracer (¹³¹I-insulin), and variable concentrations of unlabeled antigen (human insulin) in an unknown
-    plasma sample.
-  unknown: The concentration of endogenous unlabeled human insulin in a plasma sample, expressed in µU/ml,
-    with a detection floor near 1 µU/ml.
-  constraints: The tracer and antibody concentrations are held fixed across all tubes; only the unlabeled
-    insulin concentration varies. The B/F ratio must be measured after complete physical separation of
-    bound from free label. Endogenous insulin must be protected from radiation damage during incubation.
-  objective: Map the measured B/F ratio of an unknown sample to an insulin concentration via interpolation
-    on a log-linear standard curve, achieving specificity (no cross-reactivity with plasma inhibitors)
-    and sensitivity (sub-µU/ml detection).
-  regime: Physiological plasma insulin concentrations spanning roughly 10 to 22,000 µU/ml, with the assay
-    most reliable in the mid-range of the standard curve where the B/F response is monotone and log-linear.
-  invariants: Total antibody binding capacity is constant across tubes; the relationship between log(concentration)
-    and B/F ratio is monotone decreasing and reproducible across assay batches; recovery of added insulin
-    is near 100%.
+  objects: A fixed pool of specific antibodies (guinea pig anti-beef insulin), a fixed
+    quantity of radiolabeled tracer (¹³¹I-insulin), and variable concentrations of
+    unlabeled antigen (human insulin) in an unknown plasma sample.
+  unknown: The concentration of endogenous unlabeled human insulin in a plasma sample,
+    expressed in µU/ml, with a detection floor near 1 µU/ml.
+  constraints: The tracer and antibody concentrations are held fixed across all tubes;
+    only the unlabeled insulin concentration varies. The B/F ratio must be measured
+    after complete physical separation of bound from free label. Endogenous insulin
+    must be protected from radiation damage during incubation.
+  objective: Map the measured B/F ratio of an unknown sample to an insulin concentration
+    via interpolation on a log-linear standard curve, achieving specificity (no cross-reactivity
+    with plasma inhibitors) and sensitivity (sub-µU/ml detection).
+  regime: Physiological plasma insulin concentrations spanning roughly 10 to 22,000
+    µU/ml, with the assay most reliable in the mid-range of the standard curve where
+    the B/F response is monotone and log-linear.
+  invariants: Total antibody binding capacity is constant across tubes; the relationship
+    between log(concentration) and B/F ratio is monotone decreasing and reproducible
+    across assay batches; recovery of added insulin is near 100%.
 failed_attempts:
 - approach: Biological effect assays using rat hemidiaphragms or epididymal fat pads
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These assays measured insulin by its biological effect on glucose metabolism, but plasma
-    contains inhibitors that block insulin action and other substances that mimic its metabolic effects,
-    making it impossible to distinguish true insulin activity from interference and producing wildly inconsistent
-    estimates.
+  why_it_failed: These assays measured insulin by its biological effect on glucose
+    metabolism, but plasma contains inhibitors that block insulin action and other
+    substances that mimic its metabolic effects, making it impossible to distinguish
+    true insulin activity from interference and producing wildly inconsistent estimates.
   span: s:001
 - approach: Salt fractionation for separating antibody-bound from free insulin
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Salt fractionation achieved only partial separation of bound from free insulin, which
-    limited the sensitivity of the assay and prevented reliable quantification at physiological concentrations.
+  why_it_failed: Salt fractionation achieved only partial separation of bound from
+    free insulin, which limited the sensitivity of the assay and prevented reliable
+    quantification at physiological concentrations.
   span: s:014
 - approach: Hemolysis of sensitized red blood cells
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: This method had a detection limit around 0.1 µg (2.8 mU), which was orders of magnitude
-    too high for the physiological plasma insulin concentrations that needed to be measured.
+  why_it_failed: This method had a detection limit around 0.1 µg (2.8 mU), which was
+    orders of magnitude too high for the physiological plasma insulin concentrations
+    that needed to be measured.
   span: s:015
 - approach: Skin whealing responses for insulin detection
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Skin whealing responses had a lower limit of detection at 200 µU/ml, far above the physiologically
-    relevant fasting insulin levels, rendering them useless for measuring endogenous plasma insulin.
+  why_it_failed: Skin whealing responses had a lower limit of detection at 200 µU/ml,
+    far above the physiologically relevant fasting insulin levels, rendering them
+    useless for measuring endogenous plasma insulin.
   span: s:015
 - approach: Human anti-insulin sera for antigen-antibody binding assays
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Human anti-insulin sera reacted too weakly with human insulin to be useful for assay
-    purposes, lacking the binding affinity needed for sensitive competitive displacement.
+  why_it_failed: Human anti-insulin sera reacted too weakly with human insulin to
+    be useful for assay purposes, lacking the binding affinity needed for sensitive
+    competitive displacement.
   span: s:014
 operator_interface:
   requires:
-  - A high-affinity binder that cross-reacts with the target analyte and a labeled analogue of that analyte
-  - A physical separation mechanism that cleanly resolves bound from free labeled tracer
-  - A monotone dose-response relationship between unlabeled analyte concentration and the B/F ratio
+  - A high-affinity binder that cross-reacts with the target analyte and a labeled
+    analogue of that analyte
+  - A physical separation mechanism that cleanly resolves bound from free labeled
+    tracer
+  - A monotone dose-response relationship between unlabeled analyte concentration
+    and the B/F ratio
   - A set of calibration standards spanning the expected concentration range
   produces:
-  - Quantitative concentration of an unlabeled analyte in a complex matrix via competitive displacement
-    and log-linear interpolation on a standard curve
-  - Detection limits approaching sub-unit concentrations when separation efficiency is high
+  - Quantitative concentration of an unlabeled analyte in a complex matrix via competitive
+    displacement and log-linear interpolation on a standard curve
+  - Detection limits approaching sub-unit concentrations when separation efficiency
+    is high
   conflicts_with:
-  - When endogenous matrix components degrade the analyte during incubation, causing underestimation unless
-    parallel controls correct for degradation
-  - When analyte concentration falls below the assay's lower detection bound, random B/F variation produces
-    high relative error
+  - When endogenous matrix components degrade the analyte during incubation, causing
+    underestimation unless parallel controls correct for degradation
+  - When analyte concentration falls below the assay's lower detection bound, random
+    B/F variation produces high relative error
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'A labeled analogue of a target competes with an unlabeled target for a finite set of
-    specific binding sites; physical separation of bound from free label yields a ratio that is a monotone,
-    invertible function of unlabeled target concentration, enabling quantitative readout via calibration
-    interpolation.
+  abstract_form: 'A labeled analogue of a target competes with an unlabeled target
+    for a finite set of specific binding sites; physical separation of bound from
+    free label yields a ratio that is a monotone, invertible function of unlabeled
+    target concentration, enabling quantitative readout via calibration interpolation.
 
     '
-  before_state: 'A complex mixture containing an unknown concentration of a target molecule alongside
-    interfering substances that produce the same observable effect as the target, making direct quantification
-    impossible.
+  before_state: 'A complex mixture containing an unknown concentration of a target
+    molecule alongside interfering substances that produce the same observable effect
+    as the target, making direct quantification impossible.
 
     '
-  obstacle: 'The observable readout (biological effect) is non-specific: multiple substances in the mixture
-    produce the same signal as the target, and no physical separation of bound from free signal exists
-    at sufficient resolution to extract a quantitative relationship.
+  obstacle: 'The observable readout (biological effect) is non-specific: multiple
+    substances in the mixture produce the same signal as the target, and no physical
+    separation of bound from free signal exists at sufficient resolution to extract
+    a quantitative relationship.
 
     '
-  transformation: 'Introduce a high-affinity binder selective for the target''s molecular identity (not
-    its functional effect) and a labeled analogue; allow competitive equilibrium between labeled and unlabeled
-    target for the binder; physically separate bound from free label; compute the B/F ratio and invert
-    it through a log-linear standard curve to recover concentration.
+  transformation: 'Introduce a high-affinity binder selective for the target''s molecular
+    identity (not its functional effect) and a labeled analogue; allow competitive
+    equilibrium between labeled and unlabeled target for the binder; physically separate
+    bound from free label; compute the B/F ratio and invert it through a log-linear
+    standard curve to recover concentration.
 
     '
-  invariant_exploited: 'The binder discriminates by molecular identity rather than biological function,
-    so non-specific effectors in the matrix cannot displace the labeled tracer; the B/F ratio is a monotone
-    decreasing function of unlabeled concentration, guaranteeing a unique inverse on the standard curve.
+  invariant_exploited: 'The binder discriminates by molecular identity rather than
+    biological function, so non-specific effectors in the matrix cannot displace the
+    labeled tracer; the B/F ratio is a monotone decreasing function of unlabeled concentration,
+    guaranteeing a unique inverse on the standard curve.
 
     '
-  cost_paid: 'Requires a labeled tracer that must be periodically replenished (radioactive decay or degradation);
-    requires careful control of incubation conditions to prevent analyte degradation during the assay;
-    sensitivity is bounded below by stochastic variation in the B/F ratio at low concentrations.
+  cost_paid: 'Requires a labeled tracer that must be periodically replenished (radioactive
+    decay or degradation); requires careful control of incubation conditions to prevent
+    analyte degradation during the assay; sensitivity is bounded below by stochastic
+    variation in the B/F ratio at low concentrations.
 
     '
   preconditions:
-  - A binder exists with sufficient affinity and cross-reactivity for both the labeled analogue and the
-    unlabeled target
-  - A physical separation method achieves near-complete resolution of bound from free label
-  - The standard curve is monotone and well-characterized over the expected concentration range
-  - Analyte stability is maintained during incubation or degradation is correctable via parallel controls
+  - A binder exists with sufficient affinity and cross-reactivity for both the labeled
+    analogue and the unlabeled target
+  - A physical separation method achieves near-complete resolution of bound from free
+    label
+  - The standard curve is monotone and well-characterized over the expected concentration
+    range
+  - Analyte stability is maintained during incubation or degradation is correctable
+    via parallel controls
   failure_modes:
-  - Endogenous matrix factors degrade the analyte during incubation, causing systematic underestimation
-    unless corrected by parallel controls without the degrading agent
-  - At concentrations near the lower detection limit, stochastic variation in the B/F ratio dominates,
-    producing high relative error
-  - If the binder's specificity is incomplete, structurally similar molecules in the matrix cross-react
-    and inflate the apparent concentration
-  - If physical separation is incomplete (partial bound-free overlap), the B/F ratio is compressed toward
-    unity, reducing dynamic range and sensitivity
+  - Endogenous matrix factors degrade the analyte during incubation, causing systematic
+    underestimation unless corrected by parallel controls without the degrading agent
+  - At concentrations near the lower detection limit, stochastic variation in the
+    B/F ratio dominates, producing high relative error
+  - If the binder's specificity is incomplete, structurally similar molecules in the
+    matrix cross-react and inflate the apparent concentration
+  - If physical separation is incomplete (partial bound-free overlap), the B/F ratio
+    is compressed toward unity, reducing dynamic range and sensitivity
 sources:
 - id: PMC-441860
   title: IMMUNOASSAY OF ENDOGENOUS PLASMA INSULIN IN MAN
@@ -194,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

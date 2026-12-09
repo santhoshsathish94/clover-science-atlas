@@ -12,128 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8059bd1d34aa978319bc18bf700bd451a903cfa1ce04012622223249c9e40e1a
-one_sentence_insight: Mutations in TARDBP, the gene encoding TDP-43, cause both familial and sporadic
-  ALS by increasing protein fragmentation and neural toxicity.
-the_trick: The authors combined classical genetic linkage analysis in a large multiplex ALS family (kindred
-  ALS85) with systematic exon-by-exon sequencing of TARDBP across large case-control cohorts, then validated
-  functional impact using heterologous expression in CHO cells and in vivo chick embryo electroporation.
-  This three-tier strategy moved from genetic association to mechanistic proof, anchoring rare missense
+one_sentence_insight: Mutations in TARDBP, the gene encoding TDP-43, cause both familial
+  and sporadic ALS by increasing protein fragmentation and neural toxicity.
+the_trick: The authors combined classical genetic linkage analysis in a large multiplex
+  ALS family (kindred ALS85) with systematic exon-by-exon sequencing of TARDBP across
+  large case-control cohorts, then validated functional impact using heterologous
+  expression in CHO cells and in vivo chick embryo electroporation. This three-tier
+  strategy moved from genetic association to mechanistic proof, anchoring rare missense
   mutations as pathogenic through segregation, linkage, and functional toxicity assays.
-counterfactual: Without the large kindred ALS85 providing robust linkage to the TARDBP locus on chromosome
-  1p36, the rare missense mutations found in sporadic cases could not have been confidently classified
-  as pathogenic rather than benign polymorphisms. The statistical power to distinguish causal mutations
-  from background variation would have been insufficient.
+counterfactual: Without the large kindred ALS85 providing robust linkage to the TARDBP
+  locus on chromosome 1p36, the rare missense mutations found in sporadic cases could
+  not have been confidently classified as pathogenic rather than benign polymorphisms.
+  The statistical power to distinguish causal mutations from background variation
+  would have been insufficient.
 enabling_conditions:
-- A large multiplex ALS family (kindred ALS85) with strong genome-wide linkage to the TARDBP locus on
-  chromosome 1p36
-- Systematic exon-by-exon sequencing of TARDBP across sufficiently large case-control cohorts (526 cases,
-  1262 controls)
-- Functional validation platforms (CHO cell heterologous expression and chick embryo electroporation)
-  capable of detecting fragmentation and toxicity phenotypes
-- Prior exclusion of known ALS-causing mutations (SOD1, VAPB, ANG, Dynactin, CHMP2B) to isolate novel
-  genetic causes
+- A large multiplex ALS family (kindred ALS85) with strong genome-wide linkage to
+  the TARDBP locus on chromosome 1p36
+- Systematic exon-by-exon sequencing of TARDBP across sufficiently large case-control
+  cohorts (526 cases, 1262 controls)
+- Functional validation platforms (CHO cell heterologous expression and chick embryo
+  electroporation) capable of detecting fragmentation and toxicity phenotypes
+- Prior exclusion of known ALS-causing mutations (SOD1, VAPB, ANG, Dynactin, CHMP2B)
+  to isolate novel genetic causes
 problem_structure:
-  objects: Protein-coding gene TARDBP (six exons), its encoded protein TDP-43, missense point mutations
-    at specific amino acid positions (M337V, Q331K, G294A), ubiquitinated inclusions in motor neurons,
-    and linkage intervals on chromosome 1p36.
-  unknown: Whether specific missense mutations in TARDBP are pathogenic causes of ALS (familial or sporadic),
-    and whether TDP-43 misaccumulation is a core pathophysiological mechanism.
-  constraints: Mutations must segregate with disease in affected kindreds, fall within phylogenetically
-    conserved regions, be absent from unaffected controls, and produce a measurable functional phenotype
-    (increased fragmentation, neural toxicity). Autosomal dominant inheritance pattern for familial cases.
-  objective: Establish TARDBP mutations as a novel genetic cause of ALS by demonstrating statistical association
-    (case-control enrichment), genetic linkage, segregation, and functional pathogenicity.
-  regime: 'Rare variant discovery regime: mutations are extremely rare (3/526 cases, 0/1262 controls),
-    requiring large cohorts and multiplex families to achieve statistical power. The problem lives at
-    the boundary between population genetics and molecular biology.'
-  invariants: TDP-43 is the major protein component of ubiquitinated inclusions in ALS motor neurons;
-    nuclear TDP-43 loss accompanies cytoplasmic inclusion formation; the C-terminal region of TDP-43 is
-    highly phylogenetically conserved across species.
+  objects: Protein-coding gene TARDBP (six exons), its encoded protein TDP-43, missense
+    point mutations at specific amino acid positions (M337V, Q331K, G294A), ubiquitinated
+    inclusions in motor neurons, and linkage intervals on chromosome 1p36.
+  unknown: Whether specific missense mutations in TARDBP are pathogenic causes of
+    ALS (familial or sporadic), and whether TDP-43 misaccumulation is a core pathophysiological
+    mechanism.
+  constraints: Mutations must segregate with disease in affected kindreds, fall within
+    phylogenetically conserved regions, be absent from unaffected controls, and produce
+    a measurable functional phenotype (increased fragmentation, neural toxicity).
+    Autosomal dominant inheritance pattern for familial cases.
+  objective: Establish TARDBP mutations as a novel genetic cause of ALS by demonstrating
+    statistical association (case-control enrichment), genetic linkage, segregation,
+    and functional pathogenicity.
+  regime: 'Rare variant discovery regime: mutations are extremely rare (3/526 cases,
+    0/1262 controls), requiring large cohorts and multiplex families to achieve statistical
+    power. The problem lives at the boundary between population genetics and molecular
+    biology.'
+  invariants: TDP-43 is the major protein component of ubiquitinated inclusions in
+    ALS motor neurons; nuclear TDP-43 loss accompanies cytoplasmic inclusion formation;
+    the C-terminal region of TDP-43 is highly phylogenetically conserved across species.
 failed_attempts:
-- approach: Three prior studies attempting to identify TARDBP mutations in FTLD and ALS cohorts without
-    a large linked kindred for validation.
+- approach: Three prior studies attempting to identify TARDBP mutations in FTLD and
+    ALS cohorts without a large linked kindred for validation.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Three studies failed to identify TARDBP mutations in FTLD and ALS cohorts, likely because
-    the mutations were extremely rare and the cohorts were insufficiently powered or selected, and without
-    a large multiplex family providing robust linkage to the TARDBP locus, candidate mutations could not
-    be confidently classified as pathogenic versus benign polymorphisms.
+  why_it_failed: Three studies failed to identify TARDBP mutations in FTLD and ALS
+    cohorts, likely because the mutations were extremely rare and the cohorts were
+    insufficiently powered or selected, and without a large multiplex family providing
+    robust linkage to the TARDBP locus, candidate mutations could not be confidently
+    classified as pathogenic versus benign polymorphisms.
   span: s:012
-- approach: Reliance on linkage signals to chromosomes 9p and 9q in families with ALS-FTLD phenotypic
-    overlap without identifying the causal gene.
+- approach: Reliance on linkage signals to chromosomes 9p and 9q in families with
+    ALS-FTLD phenotypic overlap without identifying the causal gene.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Although linkage signals pointed to chromosomes 9p and 9q in families with ALS-FTLD phenotypic
-    overlap, no pathogenic mutations in TARDBP had been found, leaving the hypothesis that cleavage and
-    cytoplasmic sequestration of TDP-43 caused neurodegeneration untestable without a genetic anchor.
+  why_it_failed: Although linkage signals pointed to chromosomes 9p and 9q in families
+    with ALS-FTLD phenotypic overlap, no pathogenic mutations in TARDBP had been found,
+    leaving the hypothesis that cleavage and cytoplasmic sequestration of TDP-43 caused
+    neurodegeneration untestable without a genetic anchor.
   span: s:003
 operator_interface:
   requires:
-  - A candidate molecular entity already identified as central to a pathological structure or process
-  - A large multiplex pedigree with strong enough linkage signal to anchor the candidate locus
-  - A sufficiently large case-control cohort to distinguish pathogenic variants from benign polymorphisms
-  - A heterologous or in-vivo expression system capable of testing functional consequences of candidate
-    variants
+  - A candidate molecular entity already identified as central to a pathological structure
+    or process
+  - A large multiplex pedigree with strong enough linkage signal to anchor the candidate
+    locus
+  - A sufficiently large case-control cohort to distinguish pathogenic variants from
+    benign polymorphisms
+  - A heterologous or in-vivo expression system capable of testing functional consequences
+    of candidate variants
   produces:
-  - Causal attribution of a specific molecular entity to a disease phenotype via convergent genetic +
-    functional evidence
-  - A validated mutation-toxicity pipeline transferable to other rare-variant neurodegenerative mechanisms
+  - Causal attribution of a specific molecular entity to a disease phenotype via convergent
+    genetic + functional evidence
+  - A validated mutation-toxicity pipeline transferable to other rare-variant neurodegenerative
+    mechanisms
   conflicts_with:
-  - When the candidate locus has no linkage signal in any available pedigree, segregation-based validation
-    is impossible
-  - When the causal variant is extremely rare (<0.1% allele frequency) and cohort sizes are below the
-    power threshold, association tests yield false negatives
+  - When the candidate locus has no linkage signal in any available pedigree, segregation-based
+    validation is impossible
+  - When the causal variant is extremely rare (<0.1% allele frequency) and cohort
+    sizes are below the power threshold, association tests yield false negatives
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Converge three independent evidence tiers — pedigree segregation, population-level statistical
-    association, and functional perturbation — onto a single candidate entity to elevate a correlational
-    observation (protein found in pathological aggregates) into a causal attribution (mutations in the
-    encoding gene produce the phenotype).
+  abstract_form: 'Converge three independent evidence tiers — pedigree segregation,
+    population-level statistical association, and functional perturbation — onto a
+    single candidate entity to elevate a correlational observation (protein found
+    in pathological aggregates) into a causal attribution (mutations in the encoding
+    gene produce the phenotype).
 
     '
-  before_state: 'A pathological structure (ubiquitinated inclusions) is known to contain a specific molecular
-    entity, but no mutations in the gene encoding that entity have been identified despite prior screening
-    attempts; the entity remains a correlational marker, not a proven causal agent.
+  before_state: 'A pathological structure (ubiquitinated inclusions) is known to contain
+    a specific molecular entity, but no mutations in the gene encoding that entity
+    have been identified despite prior screening attempts; the entity remains a correlational
+    marker, not a proven causal agent.
 
     '
-  obstacle: 'Rare causal variants cannot be distinguished from benign polymorphisms without (a) a large
-    pedigree providing linkage to the candidate locus and (b) a sufficiently powered case-control cohort;
-    prior cohorts were underpowered or lacked a segregating family, leaving the candidate unanchored.
+  obstacle: 'Rare causal variants cannot be distinguished from benign polymorphisms
+    without (a) a large pedigree providing linkage to the candidate locus and (b)
+    a sufficiently powered case-control cohort; prior cohorts were underpowered or
+    lacked a segregating family, leaving the candidate unanchored.
 
     '
-  transformation: '(1) Systematically exclude known causal loci from a large multiplex pedigree to isolate
-    a novel segregating variant at the candidate locus. (2) Confirm locus linkage via genome-wide multipoint
-    LOD scoring. (3) Screen all coding exons in independent case and control cohorts to discover additional
-    rare variants and compute exact association statistics. (4) Express wild-type and mutant forms in
-    a heterologous system and an in-vivo model to demonstrate a consistent gain-of-toxicity phenotype
-    (increased fragmentation, apoptosis).
+  transformation: '(1) Systematically exclude known causal loci from a large multiplex
+    pedigree to isolate a novel segregating variant at the candidate locus. (2) Confirm
+    locus linkage via genome-wide multipoint LOD scoring. (3) Screen all coding exons
+    in independent case and control cohorts to discover additional rare variants and
+    compute exact association statistics. (4) Express wild-type and mutant forms in
+    a heterologous system and an in-vivo model to demonstrate a consistent gain-of-toxicity
+    phenotype (increased fragmentation, apoptosis).
 
     '
-  invariant_exploited: 'Phylogenetic conservation of the mutated residue region serves as an invariant
-    filter: residues conserved across species are more likely to be functionally critical, reducing the
-    multiple-testing burden when classifying rare missense variants.
+  invariant_exploited: 'Phylogenetic conservation of the mutated residue region serves
+    as an invariant filter: residues conserved across species are more likely to be
+    functionally critical, reducing the multiple-testing burden when classifying rare
+    missense variants.
 
     '
-  cost_paid: 'Requires a large multiplex pedigree (≥4 affected across ≥2 generations) and hundreds of
-    sporadic cases plus >1000 controls to achieve adequate statistical power for rare-variant detection;
-    functional validation requires transgenic or electroporation models that may not fully recapitulate
-    the human cellular context.
+  cost_paid: 'Requires a large multiplex pedigree (≥4 affected across ≥2 generations)
+    and hundreds of sporadic cases plus >1000 controls to achieve adequate statistical
+    power for rare-variant detection; functional validation requires transgenic or
+    electroporation models that may not fully recapitulate the human cellular context.
 
     '
   preconditions:
-  - A candidate molecular entity already identified as a major component of a known pathological structure
+  - A candidate molecular entity already identified as a major component of a known
+    pathological structure
   - Access to a large multiplex family with the phenotype of interest
   - Known causal loci that can be excluded to enrich for novel causes
-  - A heterologous expression system and an in-vivo model capable of detecting toxicity phenotypes
+  - A heterologous expression system and an in-vivo model capable of detecting toxicity
+    phenotypes
   failure_modes:
-  - If no large pedigree with linkage to the candidate locus exists, rare variants found in sporadic cases
-    cannot be confidently classified as pathogenic versus benign
-  - If the causal variant frequency is below the detection threshold of the cohort size, the association
-    test will be underpowered and yield false-negative results
-  - If the functional assay system does not recapitulate the relevant cellular context (e.g., wrong cell
-    type, wrong isoform), the toxicity phenotype may not translate to the human disease
-  - Multiple prior negative studies may indicate the variant class is genuinely rare or absent, making
-    the entire candidate locus a dead end regardless of methodology
+  - If no large pedigree with linkage to the candidate locus exists, rare variants
+    found in sporadic cases cannot be confidently classified as pathogenic versus
+    benign
+  - If the causal variant frequency is below the detection threshold of the cohort
+    size, the association test will be underpowered and yield false-negative results
+  - If the functional assay system does not recapitulate the relevant cellular context
+    (e.g., wrong cell type, wrong isoform), the toxicity phenotype may not translate
+    to the human disease
+  - Multiple prior negative studies may indicate the variant class is genuinely rare
+    or absent, making the entire candidate locus a dead end regardless of methodology
 sources:
 - id: PMC-7116650
   title: TDP-43 Mutations in Familial and Sporadic Amyotrophic Lateral Sclerosis
@@ -181,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

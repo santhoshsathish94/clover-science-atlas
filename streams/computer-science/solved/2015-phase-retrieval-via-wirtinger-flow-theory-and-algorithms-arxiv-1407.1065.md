@@ -12,116 +12,136 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 136363e2d0587927f3b57a2fde99ba4dfd4916ba496155c13594d108dee83186
-one_sentence_insight: A spectral initialization followed by adaptive-step gradient descent on a non-convex
-  quadratic loss provably recovers a complex signal from magnitude-only measurements at a geometric rate.
-the_trick: Replace the Gerchberg–Saxton projection loop with a Wirtinger-derivative gradient update on
-  the non-convex quadratic loss f(z) = (1/4m) Σ_r (|a_r* z|² − y_r)², where each step uses all measurements
-  simultaneously. Seed the iteration with a spectral initialization (leading eigenvector of Σ_r y_r a_r
-  a_r*) so the iterate starts close enough to the true signal, and grow the step size adaptively from
-  small to large as the iterate approaches the solution, taming noisy early gradients.
-counterfactual: Without the spectral initialization, the non-convex objective has many stationary points
-  and no guarantee of converging to the true signal. Without the adaptive step-size schedule, the noisy
-  gradient estimate far from the solution would destabilize early iterations and prevent convergence.
+one_sentence_insight: A spectral initialization followed by adaptive-step gradient
+  descent on a non-convex quadratic loss provably recovers a complex signal from magnitude-only
+  measurements at a geometric rate.
+the_trick: Replace the Gerchberg–Saxton projection loop with a Wirtinger-derivative
+  gradient update on the non-convex quadratic loss f(z) = (1/4m) Σ_r (|a_r* z|² −
+  y_r)², where each step uses all measurements simultaneously. Seed the iteration
+  with a spectral initialization (leading eigenvector of Σ_r y_r a_r a_r*) so the
+  iterate starts close enough to the true signal, and grow the step size adaptively
+  from small to large as the iterate approaches the solution, taming noisy early gradients.
+counterfactual: Without the spectral initialization, the non-convex objective has
+  many stationary points and no guarantee of converging to the true signal. Without
+  the adaptive step-size schedule, the noisy gradient estimate far from the solution
+  would destabilize early iterations and prevent convergence.
 enabling_conditions:
 - At least c₀ · n log n Gaussian (or coded diffraction) measurements are available.
-- The spectral initialization satisfies min‖z₀ ± x‖ ≤ (1/8)‖x‖, which holds with high probability under
-  the sampling condition.
-- The measurement vectors a_r are drawn from a Gaussian (or suitably structured coded-diffraction) ensemble
-  enabling the moment calculation E[Y] = m(I + 2xx*).
+- The spectral initialization satisfies min‖z₀ ± x‖ ≤ (1/8)‖x‖, which holds with high
+  probability under the sampling condition.
+- The measurement vectors a_r are drawn from a Gaussian (or suitably structured coded-diffraction)
+  ensemble enabling the moment calculation E[Y] = m(I + 2xx*).
 problem_structure:
-  objects: A complex-valued signal x ∈ ℂⁿ and m measurement vectors a_r ∈ ℂⁿ, each producing a scalar
-    magnitude-only observation y_r = |⟨a_r, x⟩|².
-  unknown: The complex signal x ∈ ℂⁿ, recoverable only up to a global phase (or sign in the real case).
-  constraints: Phase information is lost in every measurement; at least 2n quadratic measurements are
-    information-theoretically necessary, and injectivity of the measurement map is known for m ≥ 4n.
-  objective: Minimize the non-convex quadratic loss f(z) = (1/4m) Σ_r (|a_r* z|² − y_r)² and prove geometric
-    convergence to the true signal up to global phase.
-  regime: High-dimensional regime with m ≥ c₀ · n log n random Gaussian measurements; sample complexity
-    is within a logarithmic factor of the information-theoretic lower bound of 2n.
-  invariants: The global phase (or sign) of the signal is an inherent ambiguity of phaseless measurements;
-    the loss function value at the true signal is zero.
+  objects: A complex-valued signal x ∈ ℂⁿ and m measurement vectors a_r ∈ ℂⁿ, each
+    producing a scalar magnitude-only observation y_r = |⟨a_r, x⟩|².
+  unknown: The complex signal x ∈ ℂⁿ, recoverable only up to a global phase (or sign
+    in the real case).
+  constraints: Phase information is lost in every measurement; at least 2n quadratic
+    measurements are information-theoretically necessary, and injectivity of the measurement
+    map is known for m ≥ 4n.
+  objective: Minimize the non-convex quadratic loss f(z) = (1/4m) Σ_r (|a_r* z|² −
+    y_r)² and prove geometric convergence to the true signal up to global phase.
+  regime: High-dimensional regime with m ≥ c₀ · n log n random Gaussian measurements;
+    sample complexity is within a logarithmic factor of the information-theoretic
+    lower bound of 2n.
+  invariants: The global phase (or sign) of the signal is an inherent ambiguity of
+    phaseless measurements; the loss function value at the true signal is zero.
 failed_attempts:
 - approach: Gerchberg–Saxton error-reduction algorithm and its generalizations
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The data-domain projection step is not a projection onto a convex set, so there is no
-    convergence guarantee and no known convergence rate; additionally, there is no principled way to initialize
-    the procedure to yield accurate final estimates.
+  why_it_failed: The data-domain projection step is not a projection onto a convex
+    set, so there is no convergence guarantee and no known convergence rate; additionally,
+    there is no principled way to initialize the procedure to yield accurate final
+    estimates.
   span: s:005
 - approach: PhaseLift (semi-definite program relaxation)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: SDP relaxations can provide exact solutions but require solving a semi-definite program,
-    which is computationally heavier than the gradient-based approach proposed by Wirtinger Flow.
+  why_it_failed: SDP relaxations can provide exact solutions but require solving a
+    semi-definite program, which is computationally heavier than the gradient-based
+    approach proposed by Wirtinger Flow.
   span: s:006
 - approach: AltMinPhase (alternating minimization with sample partitioning)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: AltMinPhase requires partitioning samples into disjoint blocks and using each block only
-    once, which is impractical in real applications where all data should be reused at every iteration;
-    each iteration also requires solving a least-squares subproblem, adding computational overhead.
+  why_it_failed: AltMinPhase requires partitioning samples into disjoint blocks and
+    using each block only once, which is impractical in real applications where all
+    data should be reused at every iteration; each iteration also requires solving
+    a least-squares subproblem, adding computational overhead.
   span: s:029
 operator_interface:
   requires:
-  - Magnitude-only quadratic measurements y_r = |<a_r, x>|^2 with known sampling vectors a_r
-  - Measurement vectors drawn from a sub-Gaussian (or coded-diffraction) ensemble with m >= c_0 * n *
-    log(n) samples
+  - Magnitude-only quadratic measurements y_r = |<a_r, x>|^2 with known sampling vectors
+    a_r
+  - Measurement vectors drawn from a sub-Gaussian (or coded-diffraction) ensemble
+    with m >= c_0 * n * log(n) samples
   - Signal dimension n known or estimable to set spectral initialization threshold
   produces:
-  - Complex signal estimate z within epsilon of true x (up to global phase) in O(n log(1/epsilon)) iterations
-  - Geometric convergence guarantee with high probability 1 - 13*exp(-gamma*n) - m*exp(-1.5*m) - 8/n^2
+  - Complex signal estimate z within epsilon of true x (up to global phase) in O(n
+    log(1/epsilon)) iterations
+  - Geometric convergence guarantee with high probability 1 - 13*exp(-gamma*n) - m*exp(-1.5*m)
+    - 8/n^2
   conflicts_with:
-  - Measurement count m below O(n) where spectral initialization fails to correlate with true signal
-  - Non-Gaussian measurement models without verified concentration of the spectral initialization matrix
+  - Measurement count m below O(n) where spectral initialization fails to correlate
+    with true signal
+  - Non-Gaussian measurement models without verified concentration of the spectral
+    initialization matrix
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'A spectral initialization followed by adaptive-step-size gradient descent on a non-convex
-    quartic loss provably recovers a signal from magnitude-only quadratic measurements at a geometric
-    rate.
+  abstract_form: 'A spectral initialization followed by adaptive-step-size gradient
+    descent on a non-convex quartic loss provably recovers a signal from magnitude-only
+    quadratic measurements at a geometric rate.
 
     '
-  before_state: 'A complex signal x in C^n is unknown; only magnitude-squared measurements y_r = |<a_r,
-    x>|^2 are observed, with all phase information lost, making the recovery problem a non-convex quadratic
-    feasibility task with many stationary points.
+  before_state: 'A complex signal x in C^n is unknown; only magnitude-squared measurements
+    y_r = |<a_r, x>|^2 are observed, with all phase information lost, making the recovery
+    problem a non-convex quadratic feasibility task with many stationary points.
 
     '
-  obstacle: 'The loss landscape is non-convex (degree-four polynomial) with exponentially many local minima
-    and saddle points; deciding local optimality is NP-hard, and prior projection-based methods (Gerchberg–Saxton)
-    lack any convergence guarantee because the data-constraint set is non-convex.
+  obstacle: 'The loss landscape is non-convex (degree-four polynomial) with exponentially
+    many local minima and saddle points; deciding local optimality is NP-hard, and
+    prior projection-based methods (Gerchberg–Saxton) lack any convergence guarantee
+    because the data-constraint set is non-convex.
 
     '
-  transformation: '(1) Construct a weighted second-moment matrix Y = sum_r y_r a_r a_r^* and extract its
-    leading eigenvector as a spectral seed z_0 correlated with x. (2) Run gradient descent on the non-convex
-    Wirtinger-flow loss f(z) = (1/4m) sum_r (|a_r^* z|^2 - y_r)^2 with an adaptive step-size schedule
-    mu_tau that starts small and grows as the iterate approaches the solution, yielding z_{tau+1} = z_tau
+  transformation: '(1) Construct a weighted second-moment matrix Y = sum_r y_r a_r
+    a_r^* and extract its leading eigenvector as a spectral seed z_0 correlated with
+    x. (2) Run gradient descent on the non-convex Wirtinger-flow loss f(z) = (1/4m)
+    sum_r (|a_r^* z|^2 - y_r)^2 with an adaptive step-size schedule mu_tau that starts
+    small and grows as the iterate approaches the solution, yielding z_{tau+1} = z_tau
     + mu_{tau+1} grad f(z_tau).
 
     '
-  invariant_exploited: 'The expected second-moment matrix E[Y] = m(I + 2 x x^*) shares the true signal
-    x as its leading eigenvector, so the spectral initialization lands within a constant relative distance
-    of x with high probability when m is sufficiently large; the quartic loss gradient is then a descent
-    direction in a neighborhood of the global basin, enabling geometric contraction.
+  invariant_exploited: 'The expected second-moment matrix E[Y] = m(I + 2 x x^*) shares
+    the true signal x as its leading eigenvector, so the spectral initialization lands
+    within a constant relative distance of x with high probability when m is sufficiently
+    large; the quartic loss gradient is then a descent direction in a neighborhood
+    of the global basin, enabling geometric contraction.
 
     '
-  cost_paid: 'O(m n^2 log(1/epsilon)) total computation dominated by matrix-vector products per iteration;
-    requires O(n log n) measurements (a logarithmic factor above the information-theoretic minimum of
-    2n); recovery is only up to global phase/sign; the adaptive step-size schedule introduces hyperparameters
-    (tau_0, mu_max) tuned to the problem scale.
+  cost_paid: 'O(m n^2 log(1/epsilon)) total computation dominated by matrix-vector
+    products per iteration; requires O(n log n) measurements (a logarithmic factor
+    above the information-theoretic minimum of 2n); recovery is only up to global
+    phase/sign; the adaptive step-size schedule introduces hyperparameters (tau_0,
+    mu_max) tuned to the problem scale.
 
     '
   preconditions:
-  - Measurement vectors a_r drawn from a sub-Gaussian or coded-diffraction ensemble with m >= c_0 * n
-    * log(n) samples
-  - Spectral initialization satisfies min(||z_0 - x||, ||z_0 + x||) <= (1/8)||x||, which holds with high
-    probability under the sampling condition
+  - Measurement vectors a_r drawn from a sub-Gaussian or coded-diffraction ensemble
+    with m >= c_0 * n * log(n) samples
+  - Spectral initialization satisfies min(||z_0 - x||, ||z_0 + x||) <= (1/8)||x||,
+    which holds with high probability under the sampling condition
   - Signal is recoverable only up to global phase (or global sign in the real case)
   failure_modes:
-  - When m is below O(n log n), the spectral initialization matrix Y does not concentrate and z_0 becomes
-    uncorrelated with x, causing the gradient flow to converge to a spurious stationary point
-  - For measurement models far from Gaussian/coded-diffraction without verified moment concentration,
-    the spectral initialization guarantee breaks down
-  - The adaptive step-size schedule parameters (tau_0, mu_max) are problem-dependent; mis-specification
-    can cause divergence or stagnation far from the theoretical regime
+  - When m is below O(n log n), the spectral initialization matrix Y does not concentrate
+    and z_0 becomes uncorrelated with x, causing the gradient flow to converge to
+    a spurious stationary point
+  - For measurement models far from Gaussian/coded-diffraction without verified moment
+    concentration, the spectral initialization guarantee breaks down
+  - The adaptive step-size schedule parameters (tau_0, mu_max) are problem-dependent;
+    mis-specification can cause divergence or stagnation far from the theoretical
+    regime
 sources:
 - id: ARXIV-1407.1065
   title: 'Phase Retrieval via Wirtinger Flow: Theory and Algorithms'
@@ -166,6 +186,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

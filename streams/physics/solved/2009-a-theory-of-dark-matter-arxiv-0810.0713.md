@@ -12,142 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c582b562ee5692d8f7e94eee7a07391c1ed6cc7fbb0d9eb5d91644746e791a1e
-one_sentence_insight: A light force carrier in the dark sector boosts present-day dark matter annihilation
-  via Sommerfeld enhancement at low velocities while leaving the early-universe freeze-out cross section
-  unchanged.
-the_trick: The Sommerfeld enhancement from a new light force carrier only activates at low relative velocities
-  (v ≪ 0.3c), which occur in the galactic halo today but not during freeze-out when dark matter decouples
-  at v ~ 0.3c. This velocity-dependent switch decouples the relic abundance (set by the standard thermal
-  cross section) from the present-day annihilation rate (boosted by O(100) or more), while the force carrier's
-  low mass kinematically forbids hadronic decays, naturally producing a leptophilic spectrum.
-counterfactual: Without the velocity-selective Sommerfeld enhancement, boosting the annihilation cross
-  section to match cosmic-ray data would require a non-thermal over-abundance or violate the thermal relic
-  constraint, and no natural mechanism exists to suppress hadronic channels while enhancing leptonic ones.
+one_sentence_insight: A light force carrier in the dark sector boosts present-day
+  dark matter annihilation via Sommerfeld enhancement at low velocities while leaving
+  the early-universe freeze-out cross section unchanged.
+the_trick: The Sommerfeld enhancement from a new light force carrier only activates
+  at low relative velocities (v ≪ 0.3c), which occur in the galactic halo today but
+  not during freeze-out when dark matter decouples at v ~ 0.3c. This velocity-dependent
+  switch decouples the relic abundance (set by the standard thermal cross section)
+  from the present-day annihilation rate (boosted by O(100) or more), while the force
+  carrier's low mass kinematically forbids hadronic decays, naturally producing a
+  leptophilic spectrum.
+counterfactual: Without the velocity-selective Sommerfeld enhancement, boosting the
+  annihilation cross section to match cosmic-ray data would require a non-thermal
+  over-abundance or violate the thermal relic constraint, and no natural mechanism
+  exists to suppress hadronic channels while enhancing leptonic ones.
 enabling_conditions:
-- A new force carrier phi with mass m_phi ~ GeV and coupling lambda to dark matter chi of mass M_chi ~
-  500-800 GeV
-- Dark matter decouples at v ~ 0.3c where the Sommerfeld enhancement is negligible (epsilon_v >> 1), preserving
-  the thermal relic abundance
-- The force carrier mass is below the hadronic threshold (~250 MeV for scalars, ~GeV for vectors), kinematically
-  forbidding hadronic decays
-- Small mixing of phi with the Standard Model (via Higgs mixing or kinetic mixing) allows phi to decay
-  preferentially into leptons
+- A new force carrier phi with mass m_phi ~ GeV and coupling lambda to dark matter
+  chi of mass M_chi ~ 500-800 GeV
+- Dark matter decouples at v ~ 0.3c where the Sommerfeld enhancement is negligible
+  (epsilon_v >> 1), preserving the thermal relic abundance
+- The force carrier mass is below the hadronic threshold (~250 MeV for scalars, ~GeV
+  for vectors), kinematically forbidding hadronic decays
+- Small mixing of phi with the Standard Model (via Higgs mixing or kinetic mixing)
+  allows phi to decay preferentially into leptons
 problem_structure:
-  objects: Dark matter particle chi (mass M_chi ~ 500-800 GeV), a new dark-sector force carrier phi (mass
-    m_phi ~ GeV), Yukawa potential V(r) = -alpha exp(-m_phi r)/r, radial Schrödinger equation for the
-    s-wave wave function, Maxwell-Boltzmann velocity distribution truncated at galactic escape velocity.
-  unknown: The present-day annihilation cross section sigma*v as a function of halo velocity, the resulting
-    positron and electron energy spectra, and the relic abundance consistency.
-  constraints: Thermal relic abundance must match WMAP/PLANCK observations (sigma_freezeout ~ alpha^2
-    / M_chi^2). PAMELA antiproton limits and diffuse galactic gamma-ray bounds tightly constrain hadronic
-    annihilation modes. Direct detection bounds (CDMS, XENON) exclude unsuppressed nuclear recoil cross
-    sections by ~6 orders of magnitude. Big bang nucleosynthesis and WMAP constrain the number of relativistic
+  objects: Dark matter particle chi (mass M_chi ~ 500-800 GeV), a new dark-sector
+    force carrier phi (mass m_phi ~ GeV), Yukawa potential V(r) = -alpha exp(-m_phi
+    r)/r, radial Schrödinger equation for the s-wave wave function, Maxwell-Boltzmann
+    velocity distribution truncated at galactic escape velocity.
+  unknown: The present-day annihilation cross section sigma*v as a function of halo
+    velocity, the resulting positron and electron energy spectra, and the relic abundance
+    consistency.
+  constraints: Thermal relic abundance must match WMAP/PLANCK observations (sigma_freezeout
+    ~ alpha^2 / M_chi^2). PAMELA antiproton limits and diffuse galactic gamma-ray
+    bounds tightly constrain hadronic annihilation modes. Direct detection bounds
+    (CDMS, XENON) exclude unsuppressed nuclear recoil cross sections by ~6 orders
+    of magnitude. Big bang nucleosynthesis and WMAP constrain the number of relativistic
     degrees of freedom.
-  objective: Simultaneously explain the PAMELA positron excess, ATIC electron excess, WMAP haze, and EGRET
-    gamma-ray hints while preserving the observed thermal relic abundance and evading direct-detection
-    and antiproton constraints.
-  regime: Non-relativistic dark matter in the galactic halo (v ~ 10^-3 c) for present-day annihilation;
-    relativistic freeze-out regime (v ~ 0.3 c) for relic abundance; Coulomb-limit and Yukawa-limit Sommerfeld
-    enhancement with dimensionless parameters epsilon_v = alpha/v and epsilon_phi = m_phi/(alpha m_chi).
-  invariants: The thermal relic abundance (set at freeze-out) is invariant under the Sommerfeld enhancement
-    because the enhancement is negligible at freeze-out velocities. The Sommerfeld enhancement saturates
-    at low velocity (S ~ 1/epsilon_phi) once the de Broglie wavelength exceeds the interaction range,
-    preventing runaway annihilation.
+  objective: Simultaneously explain the PAMELA positron excess, ATIC electron excess,
+    WMAP haze, and EGRET gamma-ray hints while preserving the observed thermal relic
+    abundance and evading direct-detection and antiproton constraints.
+  regime: Non-relativistic dark matter in the galactic halo (v ~ 10^-3 c) for present-day
+    annihilation; relativistic freeze-out regime (v ~ 0.3 c) for relic abundance;
+    Coulomb-limit and Yukawa-limit Sommerfeld enhancement with dimensionless parameters
+    epsilon_v = alpha/v and epsilon_phi = m_phi/(alpha m_chi).
+  invariants: The thermal relic abundance (set at freeze-out) is invariant under the
+    Sommerfeld enhancement because the enhancement is negligible at freeze-out velocities.
+    The Sommerfeld enhancement saturates at low velocity (S ~ 1/epsilon_phi) once
+    the de Broglie wavelength exceeds the interaction range, preventing runaway annihilation.
 failed_attempts:
 - approach: Standard thermal WIMP s-wave annihilation with weak-scale cross section
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The thermal WIMP cross section provides an approximate upper limit on the present-day
-    annihilation signal, falling short by factors of O(100) or more of what is needed to explain the PAMELA
-    and ATIC excesses.
+  why_it_failed: The thermal WIMP cross section provides an approximate upper limit
+    on the present-day annihilation signal, falling short by factors of O(100) or
+    more of what is needed to explain the PAMELA and ATIC excesses.
   span: s:010
-- approach: Standard annihilation channels via Z bosons, W bosons, Higgs bosons, or heavy quarks
+- approach: Standard annihilation channels via Z bosons, W bosons, Higgs bosons, or
+    heavy quarks
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Standard annihilation channels produce the wrong lepton spectra — Z bosons produce very
-    few hard leptons, W bosons produce hard leptons but many more soft leptons through hadronic showers,
-    and Higgs bosons and heavy quarks produce even softer spectra — making it impossible to match the
-    observed hard positron and electron excesses.
+  why_it_failed: Standard annihilation channels produce the wrong lepton spectra —
+    Z bosons produce very few hard leptons, W bosons produce hard leptons but many
+    more soft leptons through hadronic showers, and Higgs bosons and heavy quarks
+    produce even softer spectra — making it impossible to match the observed hard
+    positron and electron excesses.
   span: s:011
 - approach: Enhancing leptonic annihilation through hadronic channels
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Limits from diffuse galactic gamma rays and PAMELA antiproton measurements tightly constrain
-    hadronic annihilation modes, so the dominant source of leptons cannot arise through hadronic channels
-    without violating these observational bounds.
+  why_it_failed: Limits from diffuse galactic gamma rays and PAMELA antiproton measurements
+    tightly constrain hadronic annihilation modes, so the dominant source of leptons
+    cannot arise through hadronic channels without violating these observational bounds.
   span: s:012
 operator_interface:
   requires:
-  - A two-body interaction channel mediated by a force carrier whose Compton wavelength exceeds the inverse
-    product of coupling and constituent mass (lambda_compton > 1/(alpha * M))
-  - A wide separation between the interaction velocity at freeze-out (v ~ 0.3c) and the interaction velocity
-    at observation (v ~ 10^{-3}c)
-  - A kinematic threshold on the force-carrier mass below the lightest hadronic state to suppress competing
-    decay channels
+  - A two-body interaction channel mediated by a force carrier whose Compton wavelength
+    exceeds the inverse product of coupling and constituent mass (lambda_compton >
+    1/(alpha * M))
+  - A wide separation between the interaction velocity at freeze-out (v ~ 0.3c) and
+    the interaction velocity at observation (v ~ 10^{-3}c)
+  - A kinematic threshold on the force-carrier mass below the lightest hadronic state
+    to suppress competing decay channels
   produces:
-  - A velocity-dependent amplification factor S(v) that is O(1) at high velocity and O(1/epsilon_phi)
-    at low velocity, decoupling the early-universe annihilation rate from the present-day annihilation
-    rate
-  - A force-carrier mass scale fixed by the observed spectral cutoff energy of the excess signal
+  - A velocity-dependent amplification factor S(v) that is O(1) at high velocity and
+    O(1/epsilon_phi) at low velocity, decoupling the early-universe annihilation rate
+    from the present-day annihilation rate
+  - A force-carrier mass scale fixed by the observed spectral cutoff energy of the
+    excess signal
   conflicts_with:
-  - Direct-detection nuclear-recoil bounds exclude the required charge-coupling strength unless the interacting
-    constituents are split by a mass gap exceeding the momentum transfer
-  - If the force carrier is too light, BBN and CMB constraints on relativistic degrees of freedom are
-    violated
+  - Direct-detection nuclear-recoil bounds exclude the required charge-coupling strength
+    unless the interacting constituents are split by a mass gap exceeding the momentum
+    transfer
+  - If the force carrier is too light, BBN and CMB constraints on relativistic degrees
+    of freedom are violated
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A single interaction mediated by a light force carrier produces a scale-separated response:
-    negligible at high relative velocity (where the de Broglie wavelength is shorter than the interaction
-    range) and strongly amplified at low relative velocity (where the wave function is distorted by the
-    Yukawa potential), thereby decoupling two distinct observational epochs that share the same underlying
+  abstract_form: 'A single interaction mediated by a light force carrier produces
+    a scale-separated response: negligible at high relative velocity (where the de
+    Broglie wavelength is shorter than the interaction range) and strongly amplified
+    at low relative velocity (where the wave function is distorted by the Yukawa potential),
+    thereby decoupling two distinct observational epochs that share the same underlying
     dynamics.
 
     '
-  before_state: 'A two-body annihilation process whose cross section is fixed at a single thermal value,
-    unable to simultaneously satisfy a high-rate present-day signal and a low-rate early-universe constraint.
+  before_state: 'A two-body annihilation process whose cross section is fixed at a
+    single thermal value, unable to simultaneously satisfy a high-rate present-day
+    signal and a low-rate early-universe constraint.
 
     '
-  obstacle: 'The required cross section for the present-day signal exceeds the thermal upper bound by
-    O(100), while any uniform boost would over-deplete the population in the early epoch; additionally,
-    the dominant annihilation channels produce the wrong spectral shape and violate independent hadronic
-    constraints.
+  obstacle: 'The required cross section for the present-day signal exceeds the thermal
+    upper bound by O(100), while any uniform boost would over-deplete the population
+    in the early epoch; additionally, the dominant annihilation channels produce the
+    wrong spectral shape and violate independent hadronic constraints.
 
     '
-  transformation: 'Introduce a light force carrier with mass m_phi such that the dimensionless ratio epsilon_phi
-    = m_phi / (alpha * M) sets a velocity threshold. Solve the radial Schrödinger equation with a Yukawa
-    potential to obtain the enhancement factor S(v) as a function of two dimensionless parameters (epsilon_v
-    = alpha/v, epsilon_phi). The enhancement is negligible at freeze-out velocity (epsilon_v >> 1, S ~
-    1) and saturates at S ~ 1/epsilon_phi at low velocity, splitting the problem into two independent
-    scales governed by one mechanism.
+  transformation: 'Introduce a light force carrier with mass m_phi such that the dimensionless
+    ratio epsilon_phi = m_phi / (alpha * M) sets a velocity threshold. Solve the radial
+    Schrödinger equation with a Yukawa potential to obtain the enhancement factor
+    S(v) as a function of two dimensionless parameters (epsilon_v = alpha/v, epsilon_phi).
+    The enhancement is negligible at freeze-out velocity (epsilon_v >> 1, S ~ 1) and
+    saturates at S ~ 1/epsilon_phi at low velocity, splitting the problem into two
+    independent scales governed by one mechanism.
 
     '
-  invariant_exploited: 'The ratio of the force carrier''s interaction range (1/m_phi) to the de Broglie
-    wavelength (1/(Mv)) is the single dimensionless control parameter: when the de Broglie wavelength
-    exceeds the interaction range, the wave function is fully distorted and S saturates; when it is shorter,
-    the interaction is point-like and S ~ 1.
+  invariant_exploited: 'The ratio of the force carrier''s interaction range (1/m_phi)
+    to the de Broglie wavelength (1/(Mv)) is the single dimensionless control parameter:
+    when the de Broglie wavelength exceeds the interaction range, the wave function
+    is fully distorted and S saturates; when it is shorter, the interaction is point-like
+    and S ~ 1.
 
     '
-  cost_paid: 'Requires a new force-carrier species with a constrained mass window (below hadronic threshold,
-    above BBN bound); direct-detection cross sections are enhanced by the same coupling and are excluded
-    by 6 orders of magnitude unless a mass-splitting mechanism is added; numerical solution of the radial
-    Schrödinger equation is needed beyond the analytic Coulomb limit.
+  cost_paid: 'Requires a new force-carrier species with a constrained mass window
+    (below hadronic threshold, above BBN bound); direct-detection cross sections are
+    enhanced by the same coupling and are excluded by 6 orders of magnitude unless
+    a mass-splitting mechanism is added; numerical solution of the radial Schrödinger
+    equation is needed beyond the analytic Coulomb limit.
 
     '
   preconditions:
-  - The force-carrier mass must satisfy m_phi < alpha * M so that the Compton wavelength exceeds the interaction
-    length scale
-  - The velocity at the early epoch must satisfy v_freeze-out >> alpha (in natural units), ensuring S
-    ~ 1 at decoupling
-  - The force carrier must have a mass below the lightest hadronic state to kinematically forbid hadronic
-    decays
+  - The force-carrier mass must satisfy m_phi < alpha * M so that the Compton wavelength
+    exceeds the interaction length scale
+  - The velocity at the early epoch must satisfy v_freeze-out >> alpha (in natural
+    units), ensuring S ~ 1 at decoupling
+  - The force carrier must have a mass below the lightest hadronic state to kinematically
+    forbid hadronic decays
   failure_modes:
-  - If the force carrier couples to both sectors with unsuppressed strength, direct-detection bounds are
-    violated by many orders of magnitude
-  - If the force carrier is too light (constrained by BBN and CMB N_eff bounds), the model is excluded
-  - If the velocity distribution at the observation epoch overlaps significantly with the freeze-out velocity,
-    the enhancement also boosts the early-universe rate and over-depletes the population
-  - Resonant enhancement at specific velocities (where epsilon_phi matches a bound-state pole) can cause
-    over-annihilation in sub-regions of the velocity distribution, breaking the uniform enhancement assumption
+  - If the force carrier couples to both sectors with unsuppressed strength, direct-detection
+    bounds are violated by many orders of magnitude
+  - If the force carrier is too light (constrained by BBN and CMB N_eff bounds), the
+    model is excluded
+  - If the velocity distribution at the observation epoch overlaps significantly with
+    the freeze-out velocity, the enhancement also boosts the early-universe rate and
+    over-depletes the population
+  - Resonant enhancement at specific velocities (where epsilon_phi matches a bound-state
+    pole) can cause over-annihilation in sub-regions of the velocity distribution,
+    breaking the uniform enhancement assumption
 sources:
 - id: ARXIV-0810.0713
   title: A theory of dark matter
@@ -193,6 +213,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

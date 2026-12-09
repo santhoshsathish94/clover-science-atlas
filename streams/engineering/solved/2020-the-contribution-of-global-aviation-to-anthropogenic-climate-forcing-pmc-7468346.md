@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-7468346
 kind: solved_problem
-title: The contribution of global aviation to anthropogenic climate forcing for 2000 to 2018
+title: The contribution of global aviation to anthropogenic climate forcing for 2000
+  to 2018
 year: 2020
 streams:
 - engineering
@@ -12,152 +13,174 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4c88af44efbbc806a8673bbc75170770932da37010cecd72bde497f75e3f0a30
-one_sentence_insight: Global aviation's net warming is dominated by non-CO₂ effects, with contrail cirrus
-  the single largest contributor, and only a normalized cross-study aggregation framework can sum all
-  terms coherently.
-the_trick: Every published ERF or RF estimate from individual modeling studies is converted to a common
-  sensitivity metric — per unit emission for chemical terms, per unit flight distance for contrail cirrus
-  — then scaled by consistent emission indices and fuel-use time series for each target year. All normalized
-  terms are combined via Monte-Carlo sampling with appropriate uncertainty distributions to yield a self-consistent
-  net ERF.
-counterfactual: Without the normalization framework, individual studies used incompatible emission inventories,
-  flight-track integration methods, and emission indices, making it impossible to sum terms into a coherent
-  net forcing estimate. Each forcing term would remain an isolated number with no way to aggregate them.
+one_sentence_insight: Global aviation's net warming is dominated by non-CO₂ effects,
+  with contrail cirrus the single largest contributor, and only a normalized cross-study
+  aggregation framework can sum all terms coherently.
+the_trick: Every published ERF or RF estimate from individual modeling studies is
+  converted to a common sensitivity metric — per unit emission for chemical terms,
+  per unit flight distance for contrail cirrus — then scaled by consistent emission
+  indices and fuel-use time series for each target year. All normalized terms are
+  combined via Monte-Carlo sampling with appropriate uncertainty distributions to
+  yield a self-consistent net ERF.
+counterfactual: Without the normalization framework, individual studies used incompatible
+  emission inventories, flight-track integration methods, and emission indices, making
+  it impossible to sum terms into a coherent net forcing estimate. Each forcing term
+  would remain an isolated number with no way to aggregate them.
 enabling_conditions:
-- Standardized emission indices (CO₂ at 3.16 kg/kg fuel, NOₓ at 15.14 g/kg fuel, etc.) applied uniformly
-  across all terms
+- Standardized emission indices (CO₂ at 3.16 kg/kg fuel, NOₓ at 15.14 g/kg fuel, etc.)
+  applied uniformly across all terms
 - Consistent global fuel-use time series from IEA and IATA covering 2000–2018
-- Ensemble of 20+ studies per forcing term providing normalized sensitivities with quantified inter-model
-  spread
-- Monte-Carlo framework with appropriate distribution families (lognormal for most terms, normal for CO₂
-  and contrail cirrus)
-- Transient correction factors and ERF/RF efficacy ratios to convert heterogeneous published RF values
-  to comparable ERF values
+- Ensemble of 20+ studies per forcing term providing normalized sensitivities with
+  quantified inter-model spread
+- Monte-Carlo framework with appropriate distribution families (lognormal for most
+  terms, normal for CO₂ and contrail cirrus)
+- Transient correction factors and ERF/RF efficacy ratios to convert heterogeneous
+  published RF values to comparable ERF values
 problem_structure:
-  objects: Individual effective radiative forcing (ERF) terms — each a scalar or distribution — representing
-    distinct physical mechanisms (CO₂ accumulation, NOₓ-driven ozone and methane changes, contrail cirrus
-    cloudiness, stratospheric water vapor, soot and sulfate aerosols). Each term is parameterized as a
-    sensitivity (mW m⁻² per Tg emitted or per flight-distance unit) multiplied by an annual emission or
-    distance metric.
-  unknown: The net effective radiative forcing of global aviation for each target year (2000, 2005, 2018),
-    decomposed into component terms with quantified uncertainty ranges, and the relative contribution
-    of CO₂ versus non-CO₂ effects.
-  constraints: All component estimates must share a common emission inventory, emission-index set, and
-    temporal resolution. NOₓ components must account for transient corrections and efficacy assumptions.
-    Contrail cirrus must be corrected for frequency-band radiative transfer underestimation. Aerosol-cloud
-    interaction terms have no best estimates and remain unquantified.
-  objective: Produce a self-consistent, additive decomposition of total aviation ERF into component terms
-    with 90% likelihood ranges, enabling comparison across years and identification of dominant forcing
-    mechanisms.
-  regime: Historical period 2000–2018 of rapidly growing civil aviation; global-scale annual-mean forcing;
-    mid-troposphere-to-stratosphere emission regime where NOₓ chemistry and contrail formation are active.
-  invariants: 'Total fuel burn and emission indices are conserved across all forcing terms for a given
-    year. The additive decomposition identity holds: net ERF equals the sum of all component ERFs. CO₂
-    ERF/RF ratio is assumed unity. Aviation-specific efficacies for NOₓ components are assumed equal to
-    ERF/RF ratios.'
+  objects: Individual effective radiative forcing (ERF) terms — each a scalar or distribution
+    — representing distinct physical mechanisms (CO₂ accumulation, NOₓ-driven ozone
+    and methane changes, contrail cirrus cloudiness, stratospheric water vapor, soot
+    and sulfate aerosols). Each term is parameterized as a sensitivity (mW m⁻² per
+    Tg emitted or per flight-distance unit) multiplied by an annual emission or distance
+    metric.
+  unknown: The net effective radiative forcing of global aviation for each target
+    year (2000, 2005, 2018), decomposed into component terms with quantified uncertainty
+    ranges, and the relative contribution of CO₂ versus non-CO₂ effects.
+  constraints: All component estimates must share a common emission inventory, emission-index
+    set, and temporal resolution. NOₓ components must account for transient corrections
+    and efficacy assumptions. Contrail cirrus must be corrected for frequency-band
+    radiative transfer underestimation. Aerosol-cloud interaction terms have no best
+    estimates and remain unquantified.
+  objective: Produce a self-consistent, additive decomposition of total aviation ERF
+    into component terms with 90% likelihood ranges, enabling comparison across years
+    and identification of dominant forcing mechanisms.
+  regime: Historical period 2000–2018 of rapidly growing civil aviation; global-scale
+    annual-mean forcing; mid-troposphere-to-stratosphere emission regime where NOₓ
+    chemistry and contrail formation are active.
+  invariants: 'Total fuel burn and emission indices are conserved across all forcing
+    terms for a given year. The additive decomposition identity holds: net ERF equals
+    the sum of all component ERFs. CO₂ ERF/RF ratio is assumed unity. Aviation-specific
+    efficacies for NOₓ components are assumed equal to ERF/RF ratios.'
 failed_attempts:
-- approach: Single-model or single-term assessment of individual forcing mechanisms in isolation
+- approach: Single-model or single-term assessment of individual forcing mechanisms
+    in isolation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Published studies generally focused on one or a few ERF terms in isolation, using incompatible
-    assumptions about emissions inventories, cloudiness effects, and aviation operations, making cross-study
-    comparison and aggregation into a net forcing estimate impossible.
+  why_it_failed: Published studies generally focused on one or a few ERF terms in
+    isolation, using incompatible assumptions about emissions inventories, cloudiness
+    effects, and aviation operations, making cross-study comparison and aggregation
+    into a net forcing estimate impossible.
   span: s:007
-- approach: Satellite-based observation of linear contrails as proxy for contrail cirrus forcing
+- approach: Satellite-based observation of linear contrails as proxy for contrail
+    cirrus forcing
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Earlier assessments only had satellite observations of linear contrails, but contrail
-    cirrus requires simulating the full life cycle from persistent linear contrails through spreading
-    and interaction with natural cirrus, which satellites cannot directly observe.
+  why_it_failed: Earlier assessments only had satellite observations of linear contrails,
+    but contrail cirrus requires simulating the full life cycle from persistent linear
+    contrails through spreading and interaction with natural cirrus, which satellites
+    cannot directly observe.
   span: s:008
-- approach: Partial NOₓ assessment limited to short-term ozone increase and methane decrease only
+- approach: Partial NOₓ assessment limited to short-term ozone increase and methane
+    decrease only
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: NOₓ effects had expanded to include long-term ozone decrease and stratospheric water
-    vapor reduction, but no study had combined all four components with proper transient corrections and
-    aviation-specific efficacies into a single net NOₓ ERF.
+  why_it_failed: NOₓ effects had expanded to include long-term ozone decrease and
+    stratospheric water vapor reduction, but no study had combined all four components
+    with proper transient corrections and aviation-specific efficacies into a single
+    net NOₓ ERF.
   span: s:009
-- approach: Attempting to quantify aerosol-cloud interaction effects from aviation emissions
+- approach: Attempting to quantify aerosol-cloud interaction effects from aviation
+    emissions
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Aerosol-cloud interaction effects had no best estimates available at all, as the relevant
-    microphysical and macrophysical processes were not sufficiently constrained by observations or models
-    to produce quantitative forcing values.
+  why_it_failed: Aerosol-cloud interaction effects had no best estimates available
+    at all, as the relevant microphysical and macrophysical processes were not sufficiently
+    constrained by observations or models to produce quantitative forcing values.
   span: s:010
 operator_interface:
   requires:
-  - A set of heterogeneous sub-estimates, each expressible as a scalar sensitivity (effect per unit driver)
-    with an associated uncertainty distribution
-  - A common driver time-series (e.g., annual emission or activity metric) to scale normalized sensitivities
-    to target years
-  - Known or assumed distributional families (lognormal, normal) for each sub-estimate's uncertainty
+  - A set of heterogeneous sub-estimates, each expressible as a scalar sensitivity
+    (effect per unit driver) with an associated uncertainty distribution
+  - A common driver time-series (e.g., annual emission or activity metric) to scale
+    normalized sensitivities to target years
+  - Known or assumed distributional families (lognormal, normal) for each sub-estimate's
+    uncertainty
   produces:
-  - A single net aggregate estimate with a Monte-Carlo-derived confidence interval, decomposable into
-    per-component contributions
-  - Per-component sensitivity values in a shared unit system, enabling cross-study comparison and future
-    re-scaling
+  - A single net aggregate estimate with a Monte-Carlo-derived confidence interval,
+    decomposable into per-component contributions
+  - Per-component sensitivity values in a shared unit system, enabling cross-study
+    comparison and future re-scaling
   conflicts_with:
-  - When sub-estimates are not additive (e.g., nonlinear interaction terms between components are significant)
-  - When a dominant sub-estimate lacks any quantitative sensitivity (e.g., aerosol-cloud interaction with
-    no best estimate)
-  - When the assumed distributional family for a sub-estimate is wrong, biasing the aggregate confidence
-    interval
+  - When sub-estimates are not additive (e.g., nonlinear interaction terms between
+    components are significant)
+  - When a dominant sub-estimate lacks any quantitative sensitivity (e.g., aerosol-cloud
+    interaction with no best estimate)
+  - When the assumed distributional family for a sub-estimate is wrong, biasing the
+    aggregate confidence interval
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Heterogeneous sub-estimates, each originally expressed in incompatible units and model
-    frameworks, are normalized to a common per-unit-driver sensitivity, then aggregated via Monte-Carlo
-    sampling of their respective uncertainty distributions to yield a single net estimate with decomposable
-    confidence bounds.
+  abstract_form: 'Heterogeneous sub-estimates, each originally expressed in incompatible
+    units and model frameworks, are normalized to a common per-unit-driver sensitivity,
+    then aggregated via Monte-Carlo sampling of their respective uncertainty distributions
+    to yield a single net estimate with decomposable confidence bounds.
 
     '
-  before_state: 'A collection of N sub-estimates, each produced by a different model or study, expressed
-    in incompatible units (different emission inventories, different normalization bases, different temporal
-    resolutions), with no shared scale on which to sum or compare them.
+  before_state: 'A collection of N sub-estimates, each produced by a different model
+    or study, expressed in incompatible units (different emission inventories, different
+    normalization bases, different temporal resolutions), with no shared scale on
+    which to sum or compare them.
 
     '
-  obstacle: 'The sub-estimates cannot be directly summed because each uses a different normalization basis
-    (per-unit-emission vs. per-unit-distance vs. absolute), different underlying driver inventories, and
-    different temporal integration methods, making cross-study aggregation structurally impossible without
-    a common conversion layer.
+  obstacle: 'The sub-estimates cannot be directly summed because each uses a different
+    normalization basis (per-unit-emission vs. per-unit-distance vs. absolute), different
+    underlying driver inventories, and different temporal integration methods, making
+    cross-study aggregation structurally impossible without a common conversion layer.
 
     '
-  transformation: '(1) Convert each sub-estimate to a scalar sensitivity in a shared unit (effect per
-    unit of a common driver metric). (2) Apply transient correction factors and scaling factors where
-    sub-estimates were computed under different baseline conditions. (3) Assign an uncertainty distribution
-    to each normalized sensitivity. (4) Sample all sensitivities jointly via Monte-Carlo, multiply by
-    the common driver time-series, and sum to produce a net aggregate with confidence intervals.
+  transformation: '(1) Convert each sub-estimate to a scalar sensitivity in a shared
+    unit (effect per unit of a common driver metric). (2) Apply transient correction
+    factors and scaling factors where sub-estimates were computed under different
+    baseline conditions. (3) Assign an uncertainty distribution to each normalized
+    sensitivity. (4) Sample all sensitivities jointly via Monte-Carlo, multiply by
+    the common driver time-series, and sum to produce a net aggregate with confidence
+    intervals.
 
     '
-  invariant_exploited: 'Additive decomposition of the aggregate into independent sub-terms, each of which
-    is approximately linear in its driver (i.e., the effect scales proportionally with the driver quantity),
-    allowing normalization to a per-unit-driver sensitivity that is invariant to the specific model or
-    study that produced it.
+  invariant_exploited: 'Additive decomposition of the aggregate into independent sub-terms,
+    each of which is approximately linear in its driver (i.e., the effect scales proportionally
+    with the driver quantity), allowing normalization to a per-unit-driver sensitivity
+    that is invariant to the specific model or study that produced it.
 
     '
-  cost_paid: 'Each sub-estimate must be re-expressible as a linear sensitivity (non-additive or strongly
-    nonlinear sub-effects are lost); the Monte-Carlo aggregation assumes statistical independence of sub-estimate
-    uncertainties (correlated errors between sub-estimates are not captured); transient correction factors
-    introduce additional uncertainty not present in any single sub-study.
+  cost_paid: 'Each sub-estimate must be re-expressible as a linear sensitivity (non-additive
+    or strongly nonlinear sub-effects are lost); the Monte-Carlo aggregation assumes
+    statistical independence of sub-estimate uncertainties (correlated errors between
+    sub-estimates are not captured); transient correction factors introduce additional
+    uncertainty not present in any single sub-study.
 
     '
   preconditions:
-  - Each sub-estimate can be expressed as a scalar sensitivity (effect per unit driver) with quantifiable
-    uncertainty
-  - A common driver time-series exists for all sub-estimates (e.g., annual global emission totals)
-  - Sub-effects are approximately additive (no dominant nonlinear cross-terms between sub-estimates)
-  - Distributional families for each sub-estimate's uncertainty are known or reasonably assumed
+  - Each sub-estimate can be expressed as a scalar sensitivity (effect per unit driver)
+    with quantifiable uncertainty
+  - A common driver time-series exists for all sub-estimates (e.g., annual global
+    emission totals)
+  - Sub-effects are approximately additive (no dominant nonlinear cross-terms between
+    sub-estimates)
+  - Distributional families for each sub-estimate's uncertainty are known or reasonably
+    assumed
   failure_modes:
-  - A sub-estimate has no quantitative sensitivity available (e.g., a term for which only qualitative
-    evidence exists), leaving a gap in the aggregate
-  - The additivity assumption breaks because two sub-estimates share a nonlinear interaction channel (e.g.,
-    chemical coupling between sub-effects)
-  - The transient correction factor is itself highly uncertain, propagating large error into the normalized
-    sensitivity
-  - The assumed distributional family (e.g., lognormal vs. normal) is incorrect for a dominant sub-estimate,
-    distorting the aggregate confidence interval
+  - A sub-estimate has no quantitative sensitivity available (e.g., a term for which
+    only qualitative evidence exists), leaving a gap in the aggregate
+  - The additivity assumption breaks because two sub-estimates share a nonlinear interaction
+    channel (e.g., chemical coupling between sub-effects)
+  - The transient correction factor is itself highly uncertain, propagating large
+    error into the normalized sensitivity
+  - The assumed distributional family (e.g., lognormal vs. normal) is incorrect for
+    a dominant sub-estimate, distorting the aggregate confidence interval
 sources:
 - id: PMC-7468346
-  title: The contribution of global aviation to anthropogenic climate forcing for 2000 to 2018
+  title: The contribution of global aviation to anthropogenic climate forcing for
+    2000 to 2018
   url: https://doi.org/10.1016/j.atmosenv.2020.117834
 solves:
 - P-the-contribution-of-global-aviation-to-anthropogenic-cli
@@ -201,6 +224,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

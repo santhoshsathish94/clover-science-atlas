@@ -12,130 +12,146 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6fcd8ee9fa7e287b464be5fac44a55d7242371a94195d1a8b420714d320f7ec5
-one_sentence_insight: Training simple alignment models first and bootstrapping their parameters into progressively
-  complex fertility models dramatically reduces alignment error compared to training any single model
-  alone.
-the_trick: A log-linear mixture (Model 6) combines the HMM, which captures locality in the source language,
-  with Model 4, which captures locality in the target language, into a single probability. All models
-  are then trained in a fixed bootstrapping succession—Model 1 → HMM → Model 3 → Model 4 → Model 5 → Model
-  6—so each model's learned parameters initialize the next, more complex one, avoiding poor local optima.
-counterfactual: Without the bootstrapping schedule, training Model 4 directly from scratch on Verbmobil
-  34K yields 7.7% AER instead of 5.7%, and starting from Model 2 instead of HMM degrades fertility-model
-  bootstrapping significantly.
+one_sentence_insight: Training simple alignment models first and bootstrapping their
+  parameters into progressively complex fertility models dramatically reduces alignment
+  error compared to training any single model alone.
+the_trick: A log-linear mixture (Model 6) combines the HMM, which captures locality
+  in the source language, with Model 4, which captures locality in the target language,
+  into a single probability. All models are then trained in a fixed bootstrapping
+  succession—Model 1 → HMM → Model 3 → Model 4 → Model 5 → Model 6—so each model's
+  learned parameters initialize the next, more complex one, avoiding poor local optima.
+counterfactual: Without the bootstrapping schedule, training Model 4 directly from
+  scratch on Verbmobil 34K yields 7.7% AER instead of 5.7%, and starting from Model
+  2 instead of HMM degrades fertility-model bootstrapping significantly.
 enabling_conditions:
 - Parallel training corpus with manually produced reference alignments for evaluation
-- Exact Viterbi algorithm available for Model 1 and HMM (no fertility), enabling fast and reliable initialization
+- Exact Viterbi algorithm available for Model 1 and HMM (no fertility), enabling fast
+  and reliable initialization
 - Smoothing of both alignment and fertility parameters to prevent overfitting
-- Pegging (adding neighborhood alignments) to improve fertility model training beyond the Viterbi alignment
-- Modification of the empty-word fertility term (replacing φ₀! with J^φ₀) to prevent deficiency-driven
-  EM degradation
+- Pegging (adding neighborhood alignments) to improve fertility model training beyond
+  the Viterbi alignment
+- Modification of the empty-word fertility term (replacing φ₀! with J^φ₀) to prevent
+  deficiency-driven EM degradation
 problem_structure:
-  objects: A pair of sentences (source of length J, target of length I) from a parallel corpus, and a
-    formal alignment A ⊆ {(j,i)} mapping source positions to target positions (or to the empty word).
-  unknown: The parameter vector θ of the probabilistic model p_θ(f, a | e), specifically the lexicon probabilities,
-    alignment (position) probabilities, and fertility probabilities.
-  constraints: Each source word maps to at most one target word (or the empty word). Alignment probabilities
-    must sum to 1 over valid target positions for each conditioning position. Fertility distributions
-    must sum to 1 over possible fertility values.
-  objective: Maximize the likelihood of the parallel corpus (or minimize alignment error rate AER against
-    a reference alignment) by estimating θ via EM iterations.
-  regime: Finite parallel corpora ranging from 0.5K to 1.47M sentence pairs; discrete word-level alignment
-    with no continuous parameters.
-  invariants: The alignment probability distribution normalizes to 1 for each conditioning position. The
-    Viterbi alignment is a deterministic function of the model parameters. The deficiency fraction (words
-    aligned to empty) must remain bounded to avoid EM degradation.
+  objects: A pair of sentences (source of length J, target of length I) from a parallel
+    corpus, and a formal alignment A ⊆ {(j,i)} mapping source positions to target
+    positions (or to the empty word).
+  unknown: The parameter vector θ of the probabilistic model p_θ(f, a | e), specifically
+    the lexicon probabilities, alignment (position) probabilities, and fertility probabilities.
+  constraints: Each source word maps to at most one target word (or the empty word).
+    Alignment probabilities must sum to 1 over valid target positions for each conditioning
+    position. Fertility distributions must sum to 1 over possible fertility values.
+  objective: Maximize the likelihood of the parallel corpus (or minimize alignment
+    error rate AER against a reference alignment) by estimating θ via EM iterations.
+  regime: Finite parallel corpora ranging from 0.5K to 1.47M sentence pairs; discrete
+    word-level alignment with no continuous parameters.
+  invariants: The alignment probability distribution normalizes to 1 for each conditioning
+    position. The Viterbi alignment is a deterministic function of the model parameters.
+    The deficiency fraction (words aligned to empty) must remain bounded to avoid
+    EM degradation.
 failed_attempts:
 - approach: Heuristic Dice coefficient with competitive linking (Dice+C)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Purely co-occurrence-based methods lack a principled probabilistic foundation and plateau
-    around 20–34% AER regardless of training data size, unable to capture the structural regularities
-    that statistical models learn.
+  why_it_failed: Purely co-occurrence-based methods lack a principled probabilistic
+    foundation and plateau around 20–34% AER regardless of training data size, unable
+    to capture the structural regularities that statistical models learn.
   span: s:018
 - approach: Training Models 3 and 4 (fertility-based) directly from scratch via EM
   operator_class: prior_statistical
   failure_class: ill_conditioning
-  why_it_failed: 'Deficient fertility models suffer progressive degradation during EM: reducing the amount
-    of deficiency increases likelihood, so EM exploits this by dumping more and more words into the empty-word
-    alignment, degrading alignment quality with each iteration.'
+  why_it_failed: 'Deficient fertility models suffer progressive degradation during
+    EM: reducing the amount of deficiency increases likelihood, so EM exploits this
+    by dumping more and more words into the empty-word alignment, degrading alignment
+    quality with each iteration.'
   span: s:013
 - approach: Training complex models without bootstrapping initialization
   operator_class: prior_statistical
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Training a complex model from scratch without good initialization leads to poor local
-    optima, and the HMM alone, while better than Model 2, still misses the target-language locality that
-    Model 4 captures.
+  why_it_failed: Training a complex model from scratch without good initialization
+    leads to poor local optima, and the HMM alone, while better than Model 2, still
+    misses the target-language locality that Model 4 captures.
   span: s:010
 operator_interface:
   requires:
-  - A hierarchy of generative models ordered by increasing structural complexity (each strictly subsumes
-    the previous)
-  - A parallel training corpus with sufficient density to estimate parameters at each complexity level
-  - An iterative parameter-estimation procedure (e.g., EM) whose likelihood surface has exploitable local
-    optima reachable from simpler-model initialization
+  - A hierarchy of generative models ordered by increasing structural complexity (each
+    strictly subsumes the previous)
+  - A parallel training corpus with sufficient density to estimate parameters at each
+    complexity level
+  - An iterative parameter-estimation procedure (e.g., EM) whose likelihood surface
+    has exploitable local optima reachable from simpler-model initialization
   produces:
-  - A composite model capturing complementary structural dependencies (e.g., source-side and target-side
-    locality) via log-linear mixture, with parameters initialized from a bootstrapped chain
-  - Monotonically decreasing alignment error rate along the bootstrapping chain, provided each simpler
-    model is adequately trained before initialization
+  - A composite model capturing complementary structural dependencies (e.g., source-side
+    and target-side locality) via log-linear mixture, with parameters initialized
+    from a bootstrapped chain
+  - Monotonically decreasing alignment error rate along the bootstrapping chain, provided
+    each simpler model is adequately trained before initialization
   conflicts_with:
-  - When the simpler models in the chain are themselves deficient (e.g., progressive absorption of elements
-    into a null category), bootstrapping propagates the deficiency rather than resolving it
-  - When the computational budget cannot afford the full bootstrapping chain, skipping intermediate models
-    degrades the final model to near-scratch-training quality
+  - When the simpler models in the chain are themselves deficient (e.g., progressive
+    absorption of elements into a null category), bootstrapping propagates the deficiency
+    rather than resolving it
+  - When the computational budget cannot afford the full bootstrapping chain, skipping
+    intermediate models degrades the final model to near-scratch-training quality
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A hierarchy of increasingly complex generative models is trained in strict succession,
-    each model''s converged parameters initializing the next, while a log-linear mixture of complementary
-    sub-models captures structural dependencies that no single sub-model encodes alone.
+  abstract_form: 'A hierarchy of increasingly complex generative models is trained
+    in strict succession, each model''s converged parameters initializing the next,
+    while a log-linear mixture of complementary sub-models captures structural dependencies
+    that no single sub-model encodes alone.
 
     '
-  before_state: 'A single complex generative model with a high-dimensional parameter space and a likelihood
-    surface riddled with poor local optima; iterative estimation from random or uniform initialization
-    converges to a degenerate solution where most probability mass collapses onto a null or trivial assignment.
+  before_state: 'A single complex generative model with a high-dimensional parameter
+    space and a likelihood surface riddled with poor local optima; iterative estimation
+    from random or uniform initialization converges to a degenerate solution where
+    most probability mass collapses onto a null or trivial assignment.
 
     '
-  obstacle: 'The complex model''s likelihood surface admits a degenerate attractor: iterative estimation
-    (EM) monotonically increases likelihood by absorbing more elements into a null category, progressively
-    destroying the informative structure the model is meant to recover. Training from scratch lands in
-    this attractor before meaningful structure can be learned.
+  obstacle: 'The complex model''s likelihood surface admits a degenerate attractor:
+    iterative estimation (EM) monotonically increases likelihood by absorbing more
+    elements into a null category, progressively destroying the informative structure
+    the model is meant to recover. Training from scratch lands in this attractor before
+    meaningful structure can be learned.
 
     '
-  transformation: '(1) Order models by structural complexity so each is a strict generalization of its
-    predecessor. (2) Train each model to convergence via iterative estimation, using the predecessor''s
-    parameters as initialization. (3) Replace the most complex model with a log-linear mixture of two
-    complementary sub-models, each capturing a different axis of structure, so their product encodes dependencies
-    neither captures alone. (4) Regularize the null-category term to prevent degenerate absorption.
+  transformation: '(1) Order models by structural complexity so each is a strict generalization
+    of its predecessor. (2) Train each model to convergence via iterative estimation,
+    using the predecessor''s parameters as initialization. (3) Replace the most complex
+    model with a log-linear mixture of two complementary sub-models, each capturing
+    a different axis of structure, so their product encodes dependencies neither captures
+    alone. (4) Regularize the null-category term to prevent degenerate absorption.
 
     '
-  invariant_exploited: 'The simpler sub-models'' parameter spaces are low-dimensional enough that their
-    likelihood surfaces are well-behaved (few local optima, no degenerate attractor under regularization),
-    providing a reliable basin of attraction from which the more complex model''s EM iterations can escape
-    the null-collapse attractor.
+  invariant_exploited: 'The simpler sub-models'' parameter spaces are low-dimensional
+    enough that their likelihood surfaces are well-behaved (few local optima, no degenerate
+    attractor under regularization), providing a reliable basin of attraction from
+    which the more complex model''s EM iterations can escape the null-collapse attractor.
 
     '
-  cost_paid: 'Sequential training of K models (K × EM iterations) instead of a single model; the bootstrapping
-    chain must be fully executed—skipping intermediate steps forfeits the initialization benefit. Smoothing
-    and pegging add further per-iteration compute overhead (up to ~12× in the source paper).
+  cost_paid: 'Sequential training of K models (K × EM iterations) instead of a single
+    model; the bootstrapping chain must be fully executed—skipping intermediate steps
+    forfeits the initialization benefit. Smoothing and pegging add further per-iteration
+    compute overhead (up to ~12× in the source paper).
 
     '
   preconditions:
-  - A strict complexity ordering exists among candidate models (each model's parameter space strictly
-    contains the previous model's)
-  - The simpler models' likelihood surfaces are well-behaved under iterative estimation (no degenerate
-    attractor)
-  - The null-category probability term is regularized to prevent progressive absorption of elements into
-    the null assignment
-  - Sufficient training data exists at each complexity level to estimate parameters without overfitting
+  - A strict complexity ordering exists among candidate models (each model's parameter
+    space strictly contains the previous model's)
+  - The simpler models' likelihood surfaces are well-behaved under iterative estimation
+    (no degenerate attractor)
+  - The null-category probability term is regularized to prevent progressive absorption
+    of elements into the null assignment
+  - Sufficient training data exists at each complexity level to estimate parameters
+    without overfitting
   failure_modes:
-  - If the simpler models are themselves deficient (null-category collapse), bootstrapping propagates
-    the deficiency into the complex model
-  - If the bootstrapping chain is truncated (intermediate models skipped), the final model's initialization
-    is too poor to escape the degenerate attractor
-  - If the two sub-models in the log-linear mixture capture redundant rather than complementary structure,
-    the mixture adds parameters without adding expressive power
-  - Computational cost of the full chain may be prohibitive when each model requires many EM iterations
-    on large datasets
+  - If the simpler models are themselves deficient (null-category collapse), bootstrapping
+    propagates the deficiency into the complex model
+  - If the bootstrapping chain is truncated (intermediate models skipped), the final
+    model's initialization is too poor to escape the degenerate attractor
+  - If the two sub-models in the log-linear mixture capture redundant rather than
+    complementary structure, the mixture adds parameters without adding expressive
+    power
+  - Computational cost of the full chain may be prohibitive when each model requires
+    many EM iterations on large datasets
 sources:
 - id: W2156985047
   title: A Systematic Comparison of Various Statistical Alignment Models
@@ -183,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

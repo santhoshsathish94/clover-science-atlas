@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1907.02531
 kind: solved_problem
-title: Transfer learning enhanced physics informed neural network for phase-field modeling of fracture
+title: Transfer learning enhanced physics informed neural network for phase-field
+  modeling of fracture
 year: 2019
 streams:
 - engineering
@@ -12,158 +13,178 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 338baad31b317517cd2b0cfe6bb80deb105b9fb4718d3f38bd954312be440ffa
-one_sentence_insight: Replacing the PDE residual with the variational energy as the PINN loss and enforcing
-  Dirichlet boundary conditions exactly through output modification yields faster, more robust fracture
-  simulation.
-the_trick: The network output is modified so that Dirichlet boundary conditions are satisfied identically
-  by construction, converting a constrained optimization into an unconstrained one and eliminating the
-  penalty-parameter tuning bottleneck entirely. Additionally, transfer learning re-trains only the last
-  network layer at each load step while freezing all preceding layers, dramatically accelerating sequential
-  fracture propagation simulation.
-counterfactual: Without exact boundary enforcement, a penalty parameter must be manually tuned to balance
-  boundary loss against interior residual loss, and these two terms conflict during optimization, making
-  training tedious and fragile. Without transfer learning, the full network must be retrained from scratch
-  at every load increment, making sequential fracture simulation computationally prohibitive.
+one_sentence_insight: Replacing the PDE residual with the variational energy as the
+  PINN loss and enforcing Dirichlet boundary conditions exactly through output modification
+  yields faster, more robust fracture simulation.
+the_trick: The network output is modified so that Dirichlet boundary conditions are
+  satisfied identically by construction, converting a constrained optimization into
+  an unconstrained one and eliminating the penalty-parameter tuning bottleneck entirely.
+  Additionally, transfer learning re-trains only the last network layer at each load
+  step while freezing all preceding layers, dramatically accelerating sequential fracture
+  propagation simulation.
+counterfactual: Without exact boundary enforcement, a penalty parameter must be manually
+  tuned to balance boundary loss against interior residual loss, and these two terms
+  conflict during optimization, making training tedious and fragile. Without transfer
+  learning, the full network must be retrained from scratch at every load increment,
+  making sequential fracture simulation computationally prohibitive.
 enabling_conditions:
-- Dirichlet boundary conditions can be expressed as a correction function that vanishes on the boundary,
-  allowing exact enforcement by output modification.
-- The governing physics admits a variational (energy) formulation whose derivatives are lower-order than
-  the strong-form PDE residual.
-- Automatic differentiation provides exact derivatives of the network output with respect to its parameters
-  without manual derivation.
-- NURBS-based geometry representation and quad/oct-tree local refinement concentrate integration points
-  near the crack path where the solution is non-smooth.
-- Sequential load stepping produces solutions that change gradually, so frozen earlier layers provide
-  a useful warm start for the next increment.
+- Dirichlet boundary conditions can be expressed as a correction function that vanishes
+  on the boundary, allowing exact enforcement by output modification.
+- The governing physics admits a variational (energy) formulation whose derivatives
+  are lower-order than the strong-form PDE residual.
+- Automatic differentiation provides exact derivatives of the network output with
+  respect to its parameters without manual derivation.
+- NURBS-based geometry representation and quad/oct-tree local refinement concentrate
+  integration points near the crack path where the solution is non-smooth.
+- Sequential load stepping produces solutions that change gradually, so frozen earlier
+  layers provide a useful warm start for the next increment.
 problem_structure:
-  objects: A coupled system of partial differential equations governing linear elasticity (displacement
-    field u) and phase-field fracture (damage scalar field phi), where phi=0 is undamaged and phi=1 is
-    fully cracked material, linked through a total variational energy functional combining elastic strain
-    energy and fracture energy.
-  unknown: The displacement field u(x) and the phase-field damage field phi(x) at each load increment,
-    obtained by minimizing the total variational energy E over the domain.
-  constraints: Dirichlet boundary conditions (prescribed displacements) must be satisfied exactly; damage
-    must be monotonically non-decreasing (no crack healing), enforced via a strain-history functional
-    H(x,t); the length-scale parameter l0 controls the diffuse crack zone width.
-  objective: Minimize the total variational energy E = Psi_e (elastic strain energy) + Psi_c (fracture
-    energy) over the network parameters theta, subject to exact boundary conditions and monotonic damage
-    evolution.
-  regime: Quasi-static brittle fracture under displacement-controlled loading, small-data regime where
-    experimental or simulation data is expensive to acquire, with sequential load increments requiring
-    repeated network training.
-  invariants: The Dirichlet boundary values are invariant by construction (enforced identically). The
-    strain-history functional ensures damage never decreases. The total energy E decreases monotonically
-    at each minimization step within the staggered scheme.
+  objects: A coupled system of partial differential equations governing linear elasticity
+    (displacement field u) and phase-field fracture (damage scalar field phi), where
+    phi=0 is undamaged and phi=1 is fully cracked material, linked through a total
+    variational energy functional combining elastic strain energy and fracture energy.
+  unknown: The displacement field u(x) and the phase-field damage field phi(x) at
+    each load increment, obtained by minimizing the total variational energy E over
+    the domain.
+  constraints: Dirichlet boundary conditions (prescribed displacements) must be satisfied
+    exactly; damage must be monotonically non-decreasing (no crack healing), enforced
+    via a strain-history functional H(x,t); the length-scale parameter l0 controls
+    the diffuse crack zone width.
+  objective: Minimize the total variational energy E = Psi_e (elastic strain energy)
+    + Psi_c (fracture energy) over the network parameters theta, subject to exact
+    boundary conditions and monotonic damage evolution.
+  regime: Quasi-static brittle fracture under displacement-controlled loading, small-data
+    regime where experimental or simulation data is expensive to acquire, with sequential
+    load increments requiring repeated network training.
+  invariants: The Dirichlet boundary values are invariant by construction (enforced
+    identically). The strain-history functional ensures damage never decreases. The
+    total energy E decreases monotonically at each minimization step within the staggered
+    scheme.
 failed_attempts:
 - approach: Standard PINN with PDE residual as loss function
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Minimizing the strong-form PDE residual requires computing higher-order derivatives of
-    the network output, which makes training slower and less stable compared to the variational energy
-    formulation that involves only lower-order derivatives.
+  why_it_failed: Minimizing the strong-form PDE residual requires computing higher-order
+    derivatives of the network output, which makes training slower and less stable
+    compared to the variational energy formulation that involves only lower-order
+    derivatives.
   span: s:002
 - approach: Penalty-based boundary condition enforcement in standard PINNs
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The boundary loss term and the interior residual loss term are often conflicting in nature,
-    and the penalty parameter must be modulated manually, which is tedious and time-consuming, leading
-    to fragile and unreliable training.
+  why_it_failed: The boundary loss term and the interior residual loss term are often
+    conflicting in nature, and the penalty parameter must be modulated manually, which
+    is tedious and time-consuming, leading to fragile and unreliable training.
   span: s:007
 - approach: Monte Carlo or trapezoidal integration over the full domain
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Standard PINN integration schemes require a large number of integration points spread
-    over the entire domain to achieve accuracy, increasing computational cost, whereas element-level Gauss-Legendre
-    quadrature with local refinement concentrates points where they are needed.
+  why_it_failed: Standard PINN integration schemes require a large number of integration
+    points spread over the entire domain to achieve accuracy, increasing computational
+    cost, whereas element-level Gauss-Legendre quadrature with local refinement concentrates
+    points where they are needed.
   span: s:006
 - approach: Full network retraining at every load or displacement step
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: For fracture propagation, the network must be retrained at every load step from scratch,
-    which can make the algorithm computationally prohibitive without the acceleration provided by transfer
-    learning across load increments.
+  why_it_failed: For fracture propagation, the network must be retrained at every
+    load step from scratch, which can make the algorithm computationally prohibitive
+    without the acceleration provided by transfer learning across load increments.
   span: s:009
 operator_interface:
   requires:
-  - A variational (energy) formulation whose functional involves only first-order derivatives of the unknown
-    field(s)
-  - Dirichlet boundary conditions expressible via a correction function that vanishes on the constrained
-    boundary
-  - A sequential or incremental loading protocol where consecutive solutions are close in parameter space
-    (enabling warm-start)
-  - Domain decomposable into elements amenable to local refinement (e.g., NURBS patches or quad/oct-tree)
+  - A variational (energy) formulation whose functional involves only first-order
+    derivatives of the unknown field(s)
+  - Dirichlet boundary conditions expressible via a correction function that vanishes
+    on the constrained boundary
+  - A sequential or incremental loading protocol where consecutive solutions are close
+    in parameter space (enabling warm-start)
+  - Domain decomposable into elements amenable to local refinement (e.g., NURBS patches
+    or quad/oct-tree)
   produces:
-  - An unconstrained optimization objective (no penalty parameter) whose minimizer satisfies Dirichlet
-    BCs identically
-  - A warm-started parameter initialization for each subsequent load step, reducing per-step training
-    cost
-  - Field approximations with exact boundary satisfaction and element-level quadrature accuracy
+  - An unconstrained optimization objective (no penalty parameter) whose minimizer
+    satisfies Dirichlet BCs identically
+  - A warm-started parameter initialization for each subsequent load step, reducing
+    per-step training cost
+  - Field approximations with exact boundary satisfaction and element-level quadrature
+    accuracy
   conflicts_with:
-  - Problems where the variational principle involves higher-than-first-order derivatives (energy formulation
-    loses its derivative-order advantage)
-  - Non-incremental or path-dependent problems where consecutive solutions are far apart in parameter
-    space (transfer-learning warm start becomes ineffective or misleading)
-  - Geometries that cannot be represented by the chosen element decomposition (e.g., highly irregular
-    boundaries incompatible with NURBS or quad/oct-tree patches)
+  - Problems where the variational principle involves higher-than-first-order derivatives
+    (energy formulation loses its derivative-order advantage)
+  - Non-incremental or path-dependent problems where consecutive solutions are far
+    apart in parameter space (transfer-learning warm start becomes ineffective or
+    misleading)
+  - Geometries that cannot be represented by the chosen element decomposition (e.g.,
+    highly irregular boundaries incompatible with NURBS or quad/oct-tree patches)
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Replace a residual-based objective (requiring higher-order derivatives of a parameterized
-    trial function) with the equivalent variational energy functional (involving only first-order derivatives),
-    enforce hard constraints identically by modifying the trial function with a constraint-satisfying
-    correction, and accelerate sequential solves by freezing all but the final layer of the parameterized
-    function across increments.
+  abstract_form: 'Replace a residual-based objective (requiring higher-order derivatives
+    of a parameterized trial function) with the equivalent variational energy functional
+    (involving only first-order derivatives), enforce hard constraints identically
+    by modifying the trial function with a constraint-satisfying correction, and accelerate
+    sequential solves by freezing all but the final layer of the parameterized function
+    across increments.
 
     '
-  before_state: 'A parameterized trial function trained to minimize a PDE residual loss, with boundary
-    conditions imposed as a soft penalty term whose weight must be manually tuned; each new loading or
-    parameter step requires full retraining of all network parameters from scratch.
+  before_state: 'A parameterized trial function trained to minimize a PDE residual
+    loss, with boundary conditions imposed as a soft penalty term whose weight must
+    be manually tuned; each new loading or parameter step requires full retraining
+    of all network parameters from scratch.
 
     '
-  obstacle: 'The residual-based loss demands higher-order automatic differentiation (increasing per-iteration
-    cost), the penalty-based boundary enforcement introduces a conflicting loss term with a fragile hyperparameter,
-    and sequential retraining from scratch makes incremental simulation computationally prohibitive.
+  obstacle: 'The residual-based loss demands higher-order automatic differentiation
+    (increasing per-iteration cost), the penalty-based boundary enforcement introduces
+    a conflicting loss term with a fragile hyperparameter, and sequential retraining
+    from scratch makes incremental simulation computationally prohibitive.
 
     '
-  transformation: '(1) Replace the PDE-residual loss with the total variational energy, reducing derivative
-    order. (2) Modify the network output as u_tilde = u_D + B * N(x; theta), where B vanishes on the constrained
-    boundary, so that boundary conditions hold identically and the penalty term is eliminated. (3) At
-    each incremental step, freeze all layers except the last and retrain only the final layer''s weights
+  transformation: '(1) Replace the PDE-residual loss with the total variational energy,
+    reducing derivative order. (2) Modify the network output as u_tilde = u_D + B
+    * N(x; theta), where B vanishes on the constrained boundary, so that boundary
+    conditions hold identically and the penalty term is eliminated. (3) At each incremental
+    step, freeze all layers except the last and retrain only the final layer''s weights
     and biases, using the previous solution as a warm start.
 
     '
-  invariant_exploited: 'The variational principle guarantees that the energy minimizer coincides with
-    the weak-form PDE solution (shifting to first-order derivatives without changing the solution set);
-    the algebraic identity B|_boundary = 0 ensures that the correction function alone determines the boundary
-    value regardless of network parameters, making constraint satisfaction exact and parameter-independent.
+  invariant_exploited: 'The variational principle guarantees that the energy minimizer
+    coincides with the weak-form PDE solution (shifting to first-order derivatives
+    without changing the solution set); the algebraic identity B|_boundary = 0 ensures
+    that the correction function alone determines the boundary value regardless of
+    network parameters, making constraint satisfaction exact and parameter-independent.
 
     '
-  cost_paid: 'Requires a known variational (energy) formulation — not all PDEs admit one with only first-order
-    derivatives; the constraint correction function B must be constructed analytically for the given geometry;
-    local mesh refinement (quad/oct-tree) adds implementation complexity; the staggered energy-splitting
-    scheme carries no self-consistency guarantee and may require many alternation cycles; the strain-history
+  cost_paid: 'Requires a known variational (energy) formulation — not all PDEs admit
+    one with only first-order derivatives; the constraint correction function B must
+    be constructed analytically for the given geometry; local mesh refinement (quad/oct-tree)
+    adds implementation complexity; the staggered energy-splitting scheme carries
+    no self-consistency guarantee and may require many alternation cycles; the strain-history
     variable must be manually tracked to prevent unphysical reversals.
 
     '
   preconditions:
-  - The governing equations admit a variational (energy) principle involving only first-order spatial
-    derivatives of the unknown fields
-  - Dirichlet boundary conditions are expressible through a correction function that equals the prescribed
-    value on the boundary and vanishes in the interior
-  - The problem is solved incrementally (e.g., displacement-controlled loading) with sufficiently small
-    steps so that consecutive solutions are close in function space
-  - The domain can be decomposed into elements supporting local refinement and element-level Gauss quadrature
+  - The governing equations admit a variational (energy) principle involving only
+    first-order spatial derivatives of the unknown fields
+  - Dirichlet boundary conditions are expressible through a correction function that
+    equals the prescribed value on the boundary and vanishes in the interior
+  - The problem is solved incrementally (e.g., displacement-controlled loading) with
+    sufficiently small steps so that consecutive solutions are close in function space
+  - The domain can be decomposed into elements supporting local refinement and element-level
+    Gauss quadrature
   failure_modes:
-  - No variational principle exists or the energy functional involves higher-order derivatives, negating
-    the derivative-order advantage
-  - Boundary geometry is too complex for the correction function B to be constructed in closed form
-  - Large or non-monotonic load increments cause the frozen-layer warm start to diverge from the true
-    solution, degrading accuracy
-  - The staggered (alternating) energy minimization fails to converge or converges to a non-physical local
-    minimum, especially near crack nucleation events
-  - The strain-history function is not properly updated, permitting unphysical crack healing (damage decrease)
+  - No variational principle exists or the energy functional involves higher-order
+    derivatives, negating the derivative-order advantage
+  - Boundary geometry is too complex for the correction function B to be constructed
+    in closed form
+  - Large or non-monotonic load increments cause the frozen-layer warm start to diverge
+    from the true solution, degrading accuracy
+  - The staggered (alternating) energy minimization fails to converge or converges
+    to a non-physical local minimum, especially near crack nucleation events
+  - The strain-history function is not properly updated, permitting unphysical crack
+    healing (damage decrease)
 sources:
 - id: ARXIV-1907.02531
-  title: Transfer learning enhanced physics informed neural network for phase-field modeling of fracture
+  title: Transfer learning enhanced physics informed neural network for phase-field
+    modeling of fracture
   url: https://doi.org/10.1016/j.tafmec.2019.102447
 solves:
 - P-transfer-learning-enhanced-physics-informed-neural-netwo
@@ -209,6 +230,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

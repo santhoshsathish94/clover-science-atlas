@@ -12,144 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: dc56d44c42bba322060cbd2ca03e4520361ebbccdeaefe8f57410320a4ec69c7
-one_sentence_insight: Non-covalent interactions leave a unique low-density, low-gradient signature in
-  the electron density that can be mapped as continuous real-space surfaces and color-coded by interaction
-  type.
-the_trick: Plot the reduced density gradient s against electron density ρ; non-covalent interaction regions
-  appear as distinctive low-s, low-ρ spikes separate from covalent bonds (high ρ, low s) and density tails
-  (low ρ, high s). Then color those spikes by sign(λ₂)ρ, where λ₂ is the second-smallest Hessian eigenvalue
-  of the density, which immediately separates attractive interactions (negative) from steric repulsion
+one_sentence_insight: Non-covalent interactions leave a unique low-density, low-gradient
+  signature in the electron density that can be mapped as continuous real-space surfaces
+  and color-coded by interaction type.
+the_trick: Plot the reduced density gradient s against electron density ρ; non-covalent
+  interaction regions appear as distinctive low-s, low-ρ spikes separate from covalent
+  bonds (high ρ, low s) and density tails (low ρ, high s). Then color those spikes
+  by sign(λ₂)ρ, where λ₂ is the second-smallest Hessian eigenvalue of the density,
+  which immediately separates attractive interactions (negative) from steric repulsion
   (positive) and weak dispersion (near zero).
-counterfactual: Without the reduced-density-gradient-plus-sign(λ₂) coloring, non-covalent interactions
-  remain hidden inside voids of the covalent bonding network, visible only as discrete distance-dependent
-  atom-pair contacts with no unified real-space visualization. Pairwise methods like AIM become prohibitively
-  expensive for large systems and obscure non-local van der Waals interactions among thousands of bond
+counterfactual: Without the reduced-density-gradient-plus-sign(λ₂) coloring, non-covalent
+  interactions remain hidden inside voids of the covalent bonding network, visible
+  only as discrete distance-dependent atom-pair contacts with no unified real-space
+  visualization. Pairwise methods like AIM become prohibitively expensive for large
+  systems and obscure non-local van der Waals interactions among thousands of bond
   paths.
 enabling_conditions:
-- The reduced density gradient s is small in non-covalent interaction regions but large in density tails,
-  providing a geometric filter that isolates these regions from bulk density.
-- The sign of the second Hessian eigenvalue λ₂ of the electron density distinguishes attractive (λ₂ <
-  0) from repulsive (λ₂ > 0) low-density regions, resolving the ambiguity that density magnitude alone
-  cannot.
-- Promolecular densities built from summed exponential atomic densities approximate self-consistent densities
-  well enough for large systems, requiring only atomic coordinates as input.
+- The reduced density gradient s is small in non-covalent interaction regions but
+  large in density tails, providing a geometric filter that isolates these regions
+  from bulk density.
+- The sign of the second Hessian eigenvalue λ₂ of the electron density distinguishes
+  attractive (λ₂ < 0) from repulsive (λ₂ > 0) low-density regions, resolving the ambiguity
+  that density magnitude alone cannot.
+- Promolecular densities built from summed exponential atomic densities approximate
+  self-consistent densities well enough for large systems, requiring only atomic coordinates
+  as input.
 problem_structure:
-  objects: Electron density ρ(r), its gradient ∇ρ(r), the reduced density gradient s(r), and the Hessian
-    eigenvalues λ₁ ≤ λ₂ ≤ λ₃ of ρ at each point in three-dimensional real space.
-  unknown: The continuous real-space regions where non-covalent interactions occur and their classification
-    as attractive, repulsive, or weak dispersion.
-  constraints: Non-covalent interaction regions must simultaneously have low density and low reduced density
-    gradient; density alone cannot distinguish attractive from repulsive contacts; the method must scale
-    to large systems (proteins, DNA) where full quantum calculations are infeasible.
-  objective: Identify and visualize all types of non-covalent interactions—hydrogen bonds, van der Waals,
-    steric repulsion, dipole-dipole—as a single unified real-space map with interaction-type discrimination.
-  regime: Equilibrium or near-equilibrium molecular geometries; breaks down under significant compression
-    where density at low-gradient regions shifts toward covalent-bond densities.
-  invariants: The Laplacian decomposition ∇²ρ = λ₁ + λ₂ + λ₃ holds at every point; sign(λ₂)ρ provides
-    a consistent classification invariant across interaction types; promolecular and self-consistent densities
-    yield qualitatively equivalent interaction maps.
+  objects: Electron density ρ(r), its gradient ∇ρ(r), the reduced density gradient
+    s(r), and the Hessian eigenvalues λ₁ ≤ λ₂ ≤ λ₃ of ρ at each point in three-dimensional
+    real space.
+  unknown: The continuous real-space regions where non-covalent interactions occur
+    and their classification as attractive, repulsive, or weak dispersion.
+  constraints: Non-covalent interaction regions must simultaneously have low density
+    and low reduced density gradient; density alone cannot distinguish attractive
+    from repulsive contacts; the method must scale to large systems (proteins, DNA)
+    where full quantum calculations are infeasible.
+  objective: Identify and visualize all types of non-covalent interactions—hydrogen
+    bonds, van der Waals, steric repulsion, dipole-dipole—as a single unified real-space
+    map with interaction-type discrimination.
+  regime: Equilibrium or near-equilibrium molecular geometries; breaks down under
+    significant compression where density at low-gradient regions shifts toward covalent-bond
+    densities.
+  invariants: The Laplacian decomposition ∇²ρ = λ₁ + λ₂ + λ₃ holds at every point;
+    sign(λ₂)ρ provides a consistent classification invariant across interaction types;
+    promolecular and self-consistent densities yield qualitatively equivalent interaction
+    maps.
 failed_attempts:
-- approach: Atoms-in-Molecules (AIM) theory for detecting weak interactions via low-density critical points
-    and bond paths
+- approach: Atoms-in-Molecules (AIM) theory for detecting weak interactions via low-density
+    critical points and bond paths
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: AIM depicted all interactions as local pairwise contacts along bond paths; in large systems
-    the vast number of bond paths obscured non-local van der Waals interactions, and the calculations
-    became prohibitively expensive.
+  why_it_failed: AIM depicted all interactions as local pairwise contacts along bond
+    paths; in large systems the vast number of bond paths obscured non-local van der
+    Waals interactions, and the calculations became prohibitively expensive.
   span: s:030
 - approach: Electron Localization Function (ELF) for visualizing chemical bonding
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: ELF showed covalent bonds, lone pairs, and shell structure but did not reveal intermolecular
-    non-covalent interactions between molecules such as two benzene rings, leaving an entire class of
-    interactions invisible.
+  why_it_failed: ELF showed covalent bonds, lone pairs, and shell structure but did
+    not reveal intermolecular non-covalent interactions between molecules such as
+    two benzene rings, leaving an entire class of interactions invisible.
   span: s:029
 - approach: Distance-dependent atom-pair contact analysis (classical geometric criteria)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Non-covalent interactions were shown only as discrete distance-dependent contacts between
-    atom pairs, generally without consideration of hydrogen atoms, offering no unified picture of the
-    broad continuous surfaces over which these interactions actually operate.
+  why_it_failed: Non-covalent interactions were shown only as discrete distance-dependent
+    contacts between atom pairs, generally without consideration of hydrogen atoms,
+    offering no unified picture of the broad continuous surfaces over which these
+    interactions actually operate.
   span: s:004
 - approach: Grid-based classical force-field calculations for van der Waals interactions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Existing methods each addressed only a subset of non-covalent interaction types—hydrogen
-    bonds from geometry, van der Waals from force fields—with no single framework that simultaneously
-    captured hydrogen bonding, dispersion, dipole-dipole, and steric repulsion.
+  why_it_failed: Existing methods each addressed only a subset of non-covalent interaction
+    types—hydrogen bonds from geometry, van der Waals from force fields—with no single
+    framework that simultaneously captured hydrogen bonding, dispersion, dipole-dipole,
+    and steric repulsion.
   span: s:004
 operator_interface:
   requires:
-  - A scalar field ρ defined over a spatial domain with computable gradient ∇ρ and Hessian eigenvalues
-    λ₁ ≤ λ₂ ≤ λ₃
-  - A threshold pair (s_cut, ρ_cut) chosen to isolate the low-density, low-gradient regime from covalent-bond
-    and density-tail regimes
-  - Input geometry at or near equilibrium (compressed geometries shift the low-s density regime toward
-    covalent densities)
+  - A scalar field ρ defined over a spatial domain with computable gradient ∇ρ and
+    Hessian eigenvalues λ₁ ≤ λ₂ ≤ λ₃
+  - A threshold pair (s_cut, ρ_cut) chosen to isolate the low-density, low-gradient
+    regime from covalent-bond and density-tail regimes
+  - Input geometry at or near equilibrium (compressed geometries shift the low-s density
+    regime toward covalent densities)
   produces:
-  - A continuous real-space isosurface map partitioned into three interaction-type regions (strongly attractive,
-    weak/dispersive, repulsive) via sign(λ₂)·ρ coloring
-  - A 2D scatter signature (s vs ρ) where each interaction type occupies a distinct spike location, enabling
-    quantitative comparison across systems
+  - A continuous real-space isosurface map partitioned into three interaction-type
+    regions (strongly attractive, weak/dispersive, repulsive) via sign(λ₂)·ρ coloring
+  - A 2D scatter signature (s vs ρ) where each interaction type occupies a distinct
+    spike location, enabling quantitative comparison across systems
   conflicts_with:
-  - Geometries far from equilibrium where density compression causes λ₂ to remain negative despite repulsive
-    character, misclassifying steric clashes as attractive
-  - Systems where the scalar field ρ is not available or not differentiable (e.g., purely discrete or
-    discontinuous fields)
+  - Geometries far from equilibrium where density compression causes λ₂ to remain
+    negative despite repulsive character, misclassifying steric clashes as attractive
+  - Systems where the scalar field ρ is not available or not differentiable (e.g.,
+    purely discrete or discontinuous fields)
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'Classify and visualize interaction regions in a scalar field by computing the reduced
-    gradient s from (ρ, ∇ρ), isolating low-s/low-ρ regions via thresholding, then partitioning those regions
-    into distinct categories by the sign of the second-smallest Hessian eigenvalue λ₂ weighted by ρ.
+  abstract_form: 'Classify and visualize interaction regions in a scalar field by
+    computing the reduced gradient s from (ρ, ∇ρ), isolating low-s/low-ρ regions via
+    thresholding, then partitioning those regions into distinct categories by the
+    sign of the second-smallest Hessian eigenvalue λ₂ weighted by ρ.
 
     '
-  before_state: 'A scalar field ρ over a spatial domain whose gradient and Hessian are computable, containing
-    regions of varying interaction character (strongly attractive, weakly dispersive, repulsive) that
-    are all embedded in a low-density, low-gradient regime and indistinguishable by density magnitude
-    alone.
+  before_state: 'A scalar field ρ over a spatial domain whose gradient and Hessian
+    are computable, containing regions of varying interaction character (strongly
+    attractive, weakly dispersive, repulsive) that are all embedded in a low-density,
+    low-gradient regime and indistinguishable by density magnitude alone.
 
     '
-  obstacle: 'The scalar field''s density magnitude ρ and gradient magnitude |∇ρ| jointly identify candidate
-    interaction regions (low ρ, low s) but cannot discriminate between attractive and repulsive sub-regions
-    within that candidate set; existing pairwise or topology-based methods either miss non-local interactions
-    or scale prohibitively with system size.
+  obstacle: 'The scalar field''s density magnitude ρ and gradient magnitude |∇ρ| jointly
+    identify candidate interaction regions (low ρ, low s) but cannot discriminate
+    between attractive and repulsive sub-regions within that candidate set; existing
+    pairwise or topology-based methods either miss non-local interactions or scale
+    prohibitively with system size.
 
     '
-  transformation: '(1) Compute s = |∇ρ| / (2(3π²)^(1/3) ρ^(4/3)) from the scalar field and its gradient.
-    (2) Threshold to isosurfaces at s = s_cut with ρ < ρ_cut to isolate candidate interaction regions.
-    (3) Compute Hessian eigenvalues λ₁ ≤ λ₂ ≤ λ₃ of ρ at each point. (4) Color each point by sign(λ₂)·ρ,
-    mapping negative values to attractive, near-zero to dispersive, and positive to repulsive interaction
+  transformation: '(1) Compute s = |∇ρ| / (2(3π²)^(1/3) ρ^(4/3)) from the scalar field
+    and its gradient. (2) Threshold to isosurfaces at s = s_cut with ρ < ρ_cut to
+    isolate candidate interaction regions. (3) Compute Hessian eigenvalues λ₁ ≤ λ₂
+    ≤ λ₃ of ρ at each point. (4) Color each point by sign(λ₂)·ρ, mapping negative
+    values to attractive, near-zero to dispersive, and positive to repulsive interaction
     types.
 
     '
-  invariant_exploited: 'The sign of the second-smallest Hessian eigenvalue λ₂ of the scalar field is invariant
-    under the choice of electronic structure method (DFT vs. post-HF) and remains a robust topological
-    classifier of interaction character: λ₂ < 0 signals density accumulation (attractive), λ₂ > 0 signals
-    density depletion (repulsive), and λ₂ ≈ 0 signals weak dispersion—exploiting the fact that the Hessian
+  invariant_exploited: 'The sign of the second-smallest Hessian eigenvalue λ₂ of the
+    scalar field is invariant under the choice of electronic structure method (DFT
+    vs. post-HF) and remains a robust topological classifier of interaction character:
+    λ₂ < 0 signals density accumulation (attractive), λ₂ > 0 signals density depletion
+    (repulsive), and λ₂ ≈ 0 signals weak dispersion—exploiting the fact that the Hessian
     signature is insensitive to the energy decomposition of the underlying physics.
 
     '
-  cost_paid: 'Requires computation of the full Hessian (second derivatives) of the scalar field at every
-    grid point, adding O(N_grid) second-derivative evaluations; when promolecular densities are used,
-    accuracy degrades at ring centers and regions of non-bonded atomic overlap where the superposition
-    approximation breaks down; the method assumes near-equilibrium geometry and fails when compression
-    shifts the low-s regime into covalent density values.
+  cost_paid: 'Requires computation of the full Hessian (second derivatives) of the
+    scalar field at every grid point, adding O(N_grid) second-derivative evaluations;
+    when promolecular densities are used, accuracy degrades at ring centers and regions
+    of non-bonded atomic overlap where the superposition approximation breaks down;
+    the method assumes near-equilibrium geometry and fails when compression shifts
+    the low-s regime into covalent density values.
 
     '
   preconditions:
-  - Scalar field ρ must be smooth and twice-differentiable over the spatial domain (or well-approximated
-    by a promolecular superposition)
-  - A threshold pair (s_cut, ρ_cut) must be chosen to separate interaction regions from both covalent-bond
-    (high ρ, low s) and density-tail (low ρ, high s) regimes
-  - Geometry must be at or near equilibrium; compressed geometries cause misclassification of repulsive
-    contacts as attractive
+  - Scalar field ρ must be smooth and twice-differentiable over the spatial domain
+    (or well-approximated by a promolecular superposition)
+  - A threshold pair (s_cut, ρ_cut) must be chosen to separate interaction regions
+    from both covalent-bond (high ρ, low s) and density-tail (low ρ, high s) regimes
+  - Geometry must be at or near equilibrium; compressed geometries cause misclassification
+    of repulsive contacts as attractive
   failure_modes:
-  - Under geometric compression, density at low-s regions shifts toward covalent densities and λ₂ remains
-    negative despite repulsive character, causing attractive misclassification of steric clashes
-  - Promolecular density approximation introduces quantitative errors at ring centers and regions of significant
-    non-bonded atomic overlap
-  - The three-way classification (attractive / dispersive / repulsive) is a coarse partition; intermediate
-    interaction characters near sign(λ₂) ≈ 0 are ambiguous
+  - Under geometric compression, density at low-s regions shifts toward covalent densities
+    and λ₂ remains negative despite repulsive character, causing attractive misclassification
+    of steric clashes
+  - Promolecular density approximation introduces quantitative errors at ring centers
+    and regions of significant non-bonded atomic overlap
+  - The three-way classification (attractive / dispersive / repulsive) is a coarse
+    partition; intermediate interaction characters near sign(λ₂) ≈ 0 are ambiguous
 sources:
 - id: PMC-2864795
   title: Revealing Noncovalent Interactions
@@ -196,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

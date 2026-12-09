@@ -12,113 +12,126 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 401ebe2704c84952fc22abd927da867308e8bf7286484e91023f7fd81920dc20
-one_sentence_insight: The ellipsoid method converts any polynomial-time separation oracle into a polynomial-time
-  convex optimizer by iteratively shrinking a circumscribing ellipsoid, unlocking polynomial algorithms
-  for matching, matroid intersection, and submodular minimization without enumerating exponentially many
-  facets.
-the_trick: Instead of listing all constraints of a polytope, the method maintains a sequence of ellipsoids
-  each guaranteed to contain the feasible region, and at each step cuts the current ellipsoid with a separating
-  hyperplane to produce the smallest enclosing half-ellipsoid. The volume shrinks deterministically by
-  a factor of at least e^{-1/(2n²)} per iteration, so after O(n² log(R/ε)) steps the ellipsoid centre
-  is within ε of the optimum. This geometric volume-shrinking argument makes weak separation and weak
-  optimization polynomially equivalent, so any problem with a polynomial-time separation oracle automatically
-  admits a polynomial-time optimizer.
-counterfactual: Without the geometric volume-shrinking argument, combinatorialists would have remained
-  dependent on ad-hoc combinatorial algorithms (like Edmonds' matching algorithm) for each individual
-  problem, with no unified polynomial-time framework. The exponential number of facet inequalities would
-  continue to block any LP-based approach, since formulating the LP itself would require exponential space
-  and time.
+one_sentence_insight: The ellipsoid method converts any polynomial-time separation
+  oracle into a polynomial-time convex optimizer by iteratively shrinking a circumscribing
+  ellipsoid, unlocking polynomial algorithms for matching, matroid intersection, and
+  submodular minimization without enumerating exponentially many facets.
+the_trick: Instead of listing all constraints of a polytope, the method maintains
+  a sequence of ellipsoids each guaranteed to contain the feasible region, and at
+  each step cuts the current ellipsoid with a separating hyperplane to produce the
+  smallest enclosing half-ellipsoid. The volume shrinks deterministically by a factor
+  of at least e^{-1/(2n²)} per iteration, so after O(n² log(R/ε)) steps the ellipsoid
+  centre is within ε of the optimum. This geometric volume-shrinking argument makes
+  weak separation and weak optimization polynomially equivalent, so any problem with
+  a polynomial-time separation oracle automatically admits a polynomial-time optimizer.
+counterfactual: Without the geometric volume-shrinking argument, combinatorialists
+  would have remained dependent on ad-hoc combinatorial algorithms (like Edmonds'
+  matching algorithm) for each individual problem, with no unified polynomial-time
+  framework. The exponential number of facet inequalities would continue to block
+  any LP-based approach, since formulating the LP itself would require exponential
+  space and time.
 enabling_conditions:
-- A polynomial-time separation oracle exists for the convex body (given a point, decide membership or
-  return a separating hyperplane).
-- An explicit inscribed ball S(a₀, r) ⊆ K is known, providing a lower bound on the body's size relative
-  to the circumscribing ball S(a₀, R).
-- The convex body is rational (for exact vertex recovery from ε-approximate solutions via Theorem 3.6).
+- A polynomial-time separation oracle exists for the convex body (given a point, decide
+  membership or return a separating hyperplane).
+- An explicit inscribed ball S(a₀, r) ⊆ K is known, providing a lower bound on the
+  body's size relative to the circumscribing ball S(a₀, R).
+- The convex body is rational (for exact vertex recovery from ε-approximate solutions
+  via Theorem 3.6).
 problem_structure:
-  objects: A convex body K ⊂ ℝⁿ described implicitly by a separation oracle, a sequence of circumscribing
-    ellipsoids E₀ ⊃ E₁ ⊃ …, separating hyperplanes, and a linear objective vector c.
-  unknown: The ε-approximate maximizer of cᵀx over K (weak optimization), or equivalently a decision of
-    membership y ∈ K with a separating hyperplane when y ∉ K (weak separation).
-  constraints: K must satisfy S(a₀, r) ⊆ K ⊆ S(a₀, R) for known centre a₀ and radii r, R; the separation
-    oracle must run in polynomial time; all iterates A_k must remain positive definite (guaranteed by
-    rounding correction).
-  objective: Prove that weak separation and weak optimization are polynomially equivalent (Theorem 3.1),
-    and that the ellipsoid method achieves ε-optimality in O(n² log(R/r) + n² log(R/ε)) iterations.
-  regime: Finite-dimensional (n-dimensional) convex bodies with rational or near-rational structure; polynomial-time
-    regime in n, log(R/r), and log(1/ε).
-  invariants: Each ellipsoid E_k always contains the feasible region K intersected with all previously
-    found feasible points (Lemma 2.3); all shape matrices A_k remain positive definite with eigenvalue
-    lower bound R²/2^{4k+n²} (Lemma 2.1); volume decreases by at least e^{-1/(2n²)} per step (Lemma 2.2).
+  objects: A convex body K ⊂ ℝⁿ described implicitly by a separation oracle, a sequence
+    of circumscribing ellipsoids E₀ ⊃ E₁ ⊃ …, separating hyperplanes, and a linear
+    objective vector c.
+  unknown: The ε-approximate maximizer of cᵀx over K (weak optimization), or equivalently
+    a decision of membership y ∈ K with a separating hyperplane when y ∉ K (weak separation).
+  constraints: K must satisfy S(a₀, r) ⊆ K ⊆ S(a₀, R) for known centre a₀ and radii
+    r, R; the separation oracle must run in polynomial time; all iterates A_k must
+    remain positive definite (guaranteed by rounding correction).
+  objective: Prove that weak separation and weak optimization are polynomially equivalent
+    (Theorem 3.1), and that the ellipsoid method achieves ε-optimality in O(n² log(R/r)
+    + n² log(R/ε)) iterations.
+  regime: Finite-dimensional (n-dimensional) convex bodies with rational or near-rational
+    structure; polynomial-time regime in n, log(R/r), and log(1/ε).
+  invariants: Each ellipsoid E_k always contains the feasible region K intersected
+    with all previously found feasible points (Lemma 2.3); all shape matrices A_k
+    remain positive definite with eigenvalue lower bound R²/2^{4k+n²} (Lemma 2.1);
+    volume decreases by at least e^{-1/(2n²)} per step (Lemma 2.2).
 failed_attempts:
 - approach: Explicit facet enumeration of the polytope for LP formulation
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The number of inequalities describing polytopes like Edmonds' matching polytope is exponential
-    in n, making it impossible to even formulate the linear program in polynomial space or time.
+  why_it_failed: The number of inequalities describing polytopes like Edmonds' matching
+    polytope is exponential in n, making it impossible to even formulate the linear
+    program in polynomial space or time.
   span: s:002
 - approach: Ad-hoc combinatorial algorithms (Edmonds' matching, Lucchesi's directed-cut)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing efficient combinatorial algorithms were ad-hoc constructions tied to specific
-    problem structures and could not be generalized into a unified polynomial-time framework for all convex
-    optimization problems.
+  why_it_failed: Existing efficient combinatorial algorithms were ad-hoc constructions
+    tied to specific problem structures and could not be generalized into a unified
+    polynomial-time framework for all convex optimization problems.
   span: s:002
-- approach: Direct application of linear programming without a polynomial-time LP solver
+- approach: Direct application of linear programming without a polynomial-time LP
+    solver
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: No algorithm solving linear programming in polynomial worst-case time was known before
-    Khachiyan's 1979 publication, so even if the polytope were explicitly described, there was no efficient
-    way to solve the resulting LP.
+  why_it_failed: No algorithm solving linear programming in polynomial worst-case
+    time was known before Khachiyan's 1979 publication, so even if the polytope were
+    explicitly described, there was no efficient way to solve the resulting LP.
   span: s:001
 operator_interface:
   requires:
-  - A convex body K ⊆ ℝⁿ with a known inscribed ball S(a₀, r) ⊆ K and circumscribing ball S(a₀, R) ⊇ K
-  - A polynomial-time separation oracle that, given any point x, either confirms x ∈ K or returns a separating
-    hyperplane cᵀx = cᵀx_k
-  - Rationality or bounded precision of the problem data (so that ε-approximate solutions can be rounded
-    to exact optima)
+  - A convex body K ⊆ ℝⁿ with a known inscribed ball S(a₀, r) ⊆ K and circumscribing
+    ball S(a₀, R) ⊇ K
+  - A polynomial-time separation oracle that, given any point x, either confirms x
+    ∈ K or returns a separating hyperplane cᵀx = cᵀx_k
+  - Rationality or bounded precision of the problem data (so that ε-approximate solutions
+    can be rounded to exact optima)
   produces:
-  - An ε-approximate optimizer for any linear objective over K in O(n² log(R/r) + n² log(R/ε)) oracle
-    calls
-  - A polynomial-time equivalence between weak separation and weak optimization for the class of convex
-    bodies admitting polynomial separation oracles
+  - An ε-approximate optimizer for any linear objective over K in O(n² log(R/r) +
+    n² log(R/ε)) oracle calls
+  - A polynomial-time equivalence between weak separation and weak optimization for
+    the class of convex bodies admitting polynomial separation oracles
   conflicts_with:
-  - No known inscribed ball (cannot distinguish bodies differing by < 1/2 in optimal value)
-  - No polynomial-time separation oracle exists for the problem (e.g., problems lacking a known facet
-    characterization)
+  - No known inscribed ball (cannot distinguish bodies differing by < 1/2 in optimal
+    value)
+  - No polynomial-time separation oracle exists for the problem (e.g., problems lacking
+    a known facet characterization)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Iteratively shrink a circumscribing ellipsoid by cutting it with a separating hyperplane
-    returned by an oracle, reducing any problem expressible as optimization over a convex body with a
-    polynomial-time separation oracle to a polynomial-time algorithm without enumerating the body''s boundary
-    facets.
+  abstract_form: 'Iteratively shrink a circumscribing ellipsoid by cutting it with
+    a separating hyperplane returned by an oracle, reducing any problem expressible
+    as optimization over a convex body with a polynomial-time separation oracle to
+    a polynomial-time algorithm without enumerating the body''s boundary facets.
 
     '
-  before_state: 'A convex body K ⊆ ℝⁿ whose boundary is described by an exponential (or unknown) number
-    of linear inequalities, with a known inscribed and circumscribing ball, and access only to a membership-or-hyperplane
-    oracle.
+  before_state: 'A convex body K ⊆ ℝⁿ whose boundary is described by an exponential
+    (or unknown) number of linear inequalities, with a known inscribed and circumscribing
+    ball, and access only to a membership-or-hyperplane oracle.
 
     '
-  obstacle: 'The exponential number of facet inequalities makes explicit LP formulation infeasible in
-    polynomial space or time, and no single algorithm existed that could convert a separation oracle into
-    an optimizer across diverse problem classes.
+  obstacle: 'The exponential number of facet inequalities makes explicit LP formulation
+    infeasible in polynomial space or time, and no single algorithm existed that could
+    convert a separation oracle into an optimizer across diverse problem classes.
 
     '
-  transformation: 'At each iteration, construct the minimum-volume ellipsoid containing the feasible half
-    of the current ellipsoid (cut by the oracle''s separating hyperplane), apply a rounding correction
-    for numerical stability, and repeat; the volume contracts by a factor of at least e^{−1/(2n²)} per
-    step, guaranteeing convergence to ε-optimality in O(n² log(R/ε)) steps.
+  transformation: 'At each iteration, construct the minimum-volume ellipsoid containing
+    the feasible half of the current ellipsoid (cut by the oracle''s separating hyperplane),
+    apply a rounding correction for numerical stability, and repeat; the volume contracts
+    by a factor of at least e^{−1/(2n²)} per step, guaranteeing convergence to ε-optimality
+    in O(n² log(R/ε)) steps.
 
     '
-  invariant_exploited: 'The geometric volume-decay identity μ(E_{k+1})/μ(E_k) ≤ e^{−1/(2n²)} for the minimum-volume
-    half-ellipsoid update, combined with the positive-definiteness preservation under rounding (Lemma
-    2.1) and the containment invariant E_k ⊃ K_k (Lemma 2.3).
+  invariant_exploited: 'The geometric volume-decay identity μ(E_{k+1})/μ(E_k) ≤ e^{−1/(2n²)}
+    for the minimum-volume half-ellipsoid update, combined with the positive-definiteness
+    preservation under rounding (Lemma 2.1) and the containment invariant E_k ⊃ K_k
+    (Lemma 2.3).
 
     '
-  cost_paid: 'O(n² log(R/ε)) oracle calls per optimization (polynomial but with a large n² constant);
-    numerical precision degrades exponentially in n due to the volume-shrinking rate, requiring careful
-    rounding analysis; the method yields only ε-approximate solutions (exact recovery requires rationality
-    and additional rounding).
+  cost_paid: 'O(n² log(R/ε)) oracle calls per optimization (polynomial but with a
+    large n² constant); numerical precision degrades exponentially in n due to the
+    volume-shrinking rate, requiring careful rounding analysis; the method yields
+    only ε-approximate solutions (exact recovery requires rationality and additional
+    rounding).
 
     '
   preconditions:
@@ -126,12 +139,12 @@ operator_card:
   - Known rational bounds r and R such that S(a₀, r) ⊆ K ⊆ S(a₀, R)
   - The dimension n is polynomially bounded in the input size
   failure_modes:
-  - No inscribed ball is known, making it impossible to certify ε-optimality or even distinguish near-optimal
-    from suboptimal bodies
-  - No polynomial-time separation oracle is available (e.g., problems with unknown facet characterizations
-    such as maximum independent set in certain graph classes)
-  - Numerical instability in high dimensions where the rounding correction accumulates and the positive-definiteness
-    guarantee degrades beyond usable precision
+  - No inscribed ball is known, making it impossible to certify ε-optimality or even
+    distinguish near-optimal from suboptimal bodies
+  - No polynomial-time separation oracle is available (e.g., problems with unknown
+    facet characterizations such as maximum independent set in certain graph classes)
+  - Numerical instability in high dimensions where the rounding correction accumulates
+    and the positive-definiteness guarantee degrades beyond usable precision
 sources:
 - id: W2012329067
   title: The ellipsoid method and its consequences in combinatorial optimization
@@ -177,6 +190,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

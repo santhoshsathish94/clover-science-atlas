@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6410712
 kind: solved_problem
-title: 'Catalytic Enantioselective Construction of Quaternary Stereocenters: Assembly of Key Building
-  Blocks for the Synthesis of Biologically Active Molecules'
+title: 'Catalytic Enantioselective Construction of Quaternary Stereocenters: Assembly
+  of Key Building Blocks for the Synthesis of Biologically Active Molecules'
 year: 2015
 streams:
 - chemistry
@@ -13,149 +13,170 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f90b9630fb8a10352744abeb946130768c59f8d543184a71cceff0dd3273e726
-one_sentence_insight: Three orthogonal catalytic strategies invert reaction polarity or use prochiral
-  enolate intermediates so that chiral catalysts control facial selectivity, building all-carbon quaternary
-  stereocenters from simple precursors.
-the_trick: Rather than attacking a fully substituted quaternary carbon directly, each method redefines
-  the reactive polarity—using 3-halooxindoles as electrophiles, arylboronic acids as transmetalating agents,
-  or pre-formed prochiral enolates as nucleophiles—so the chiral catalyst only needs to differentiate
-  two enantiotopic faces at a bond-forming step. This sidesteps the steric and regiochemical impossibility
-  of controlling selectivity at a carbon already bearing four substituents.
-counterfactual: Without these polarity-inversion and prochiral-enolate strategies, quaternary stereocenters
-  in top pharmaceuticals remain exclusively natural-product-derived, and no drug in the top 200 by US
-  retail sales has a quaternary center constructed by chemical synthesis.
+one_sentence_insight: Three orthogonal catalytic strategies invert reaction polarity
+  or use prochiral enolate intermediates so that chiral catalysts control facial selectivity,
+  building all-carbon quaternary stereocenters from simple precursors.
+the_trick: Rather than attacking a fully substituted quaternary carbon directly, each
+  method redefines the reactive polarity—using 3-halooxindoles as electrophiles, arylboronic
+  acids as transmetalating agents, or pre-formed prochiral enolates as nucleophiles—so
+  the chiral catalyst only needs to differentiate two enantiotopic faces at a bond-forming
+  step. This sidesteps the steric and regiochemical impossibility of controlling selectivity
+  at a carbon already bearing four substituents.
+counterfactual: Without these polarity-inversion and prochiral-enolate strategies,
+  quaternary stereocenters in top pharmaceuticals remain exclusively natural-product-derived,
+  and no drug in the top 200 by US retail sales has a quaternary center constructed
+  by chemical synthesis.
 enabling_conditions:
-- Chiral Cu•BOX catalyst with weakly coordinating SbF6 counterion for alkylation of 3-halooxindoles
-- Pd/PyOx precatalyst tolerant of air and moisture, with synergistic water and ammonium hexafluorophosphate
-  additive for scale-up
-- Pre-formed regiochemically defined enolate substrates (silyl enol ethers, enol carbonates, beta-ketoesters)
-  eliminating positional selectivity problems
-- Chiral PHOX and N-arylphosphoramidite ligands providing tunable steric and electronic differentiation
-  of enantiotopic faces
+- Chiral Cu•BOX catalyst with weakly coordinating SbF6 counterion for alkylation of
+  3-halooxindoles
+- Pd/PyOx precatalyst tolerant of air and moisture, with synergistic water and ammonium
+  hexafluorophosphate additive for scale-up
+- Pre-formed regiochemically defined enolate substrates (silyl enol ethers, enol carbonates,
+  beta-ketoesters) eliminating positional selectivity problems
+- Chiral PHOX and N-arylphosphoramidite ligands providing tunable steric and electronic
+  differentiation of enantiotopic faces
 problem_structure:
-  objects: Simple molecular scaffolds (oxindoles, cyclic enones, ketone-derived enolates) bearing a prochiral
-    or electrophilic carbon adjacent to a potential quaternary center, plus chiral organometallic catalysts
-    (Cu, Pd, Ir) with bidentate or tridentate ligands.
-  unknown: The three-dimensional arrangement (R or S configuration) at a newly formed all-carbon quaternary
-    stereocenter, encoded as enantiomeric excess and diastereomeric ratio of the product.
-  constraints: The target carbon must bear four distinct carbon substituents; the scaffold must be simple
-    enough for rigorous SAR studies; the method must avoid co-formation of adjacent stereocenters that
-    complicate structure-activity analysis; reagents must tolerate standard laboratory conditions.
-  objective: Maximize enantioselectivity (ee) and yield for quaternary stereocenter formation while maintaining
-    broad functional group tolerance and substrate generality across multiple scaffold types.
-  regime: Catalytic asymmetric synthesis at stoichiometric to gram scale (up to 22 mmol demonstrated),
-    within standard solution-phase organic reaction conditions.
-  invariants: The molecular scaffold connectivity is preserved; the quaternary carbon is formed in a single
-    bond-forming event; the chiral catalyst is regenerated catalytically; atom balance is maintained across
-    the transformation.
+  objects: Simple molecular scaffolds (oxindoles, cyclic enones, ketone-derived enolates)
+    bearing a prochiral or electrophilic carbon adjacent to a potential quaternary
+    center, plus chiral organometallic catalysts (Cu, Pd, Ir) with bidentate or tridentate
+    ligands.
+  unknown: The three-dimensional arrangement (R or S configuration) at a newly formed
+    all-carbon quaternary stereocenter, encoded as enantiomeric excess and diastereomeric
+    ratio of the product.
+  constraints: The target carbon must bear four distinct carbon substituents; the
+    scaffold must be simple enough for rigorous SAR studies; the method must avoid
+    co-formation of adjacent stereocenters that complicate structure-activity analysis;
+    reagents must tolerate standard laboratory conditions.
+  objective: Maximize enantioselectivity (ee) and yield for quaternary stereocenter
+    formation while maintaining broad functional group tolerance and substrate generality
+    across multiple scaffold types.
+  regime: Catalytic asymmetric synthesis at stoichiometric to gram scale (up to 22
+    mmol demonstrated), within standard solution-phase organic reaction conditions.
+  invariants: The molecular scaffold connectivity is preserved; the quaternary carbon
+    is formed in a single bond-forming event; the chiral catalyst is regenerated catalytically;
+    atom balance is maintained across the transformation.
 failed_attempts:
-- approach: Claisen rearrangement and Diels-Alder reaction for quaternary stereocenter construction
+- approach: Claisen rearrangement and Diels-Alder reaction for quaternary stereocenter
+    construction
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: These reactions form the quaternary center alongside additional nearby stereocenters,
-    introducing unnecessary stereochemical complexity that obscures structure-activity relationship studies
-    and makes systematic drug optimization impractical.
+  why_it_failed: These reactions form the quaternary center alongside additional nearby
+    stereocenters, introducing unnecessary stereochemical complexity that obscures
+    structure-activity relationship studies and makes systematic drug optimization
+    impractical.
   span: s:006
-- approach: Copper-catalyzed conjugate addition using diorganozinc, triorganoaluminum, or organomagnesium
-    nucleophiles
+- approach: Copper-catalyzed conjugate addition using diorganozinc, triorganoaluminum,
+    or organomagnesium nucleophiles
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These organometallic nucleophiles are air- and moisture-sensitive and demand strictly
-    anhydrous conditions, making the method incompatible with standard laboratory practice and difficult
-    to scale beyond small quantities.
+  why_it_failed: These organometallic nucleophiles are air- and moisture-sensitive
+    and demand strictly anhydrous conditions, making the method incompatible with
+    standard laboratory practice and difficult to scale beyond small quantities.
   span: s:011
 - approach: Rhodium-catalyzed conjugate addition using air-stable organoboron reagents
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Although organoboron reagents are air-stable, relatively few examples achieved quaternary
-    stereocenter formation, indicating the method lacked sufficient generality across substrate classes.
+  why_it_failed: Although organoboron reagents are air-stable, relatively few examples
+    achieved quaternary stereocenter formation, indicating the method lacked sufficient
+    generality across substrate classes.
   span: s:011
-- approach: Classical enolate alkylation with blocking groups or electron-withdrawing group strategies
-    for positional selectivity
+- approach: Classical enolate alkylation with blocking groups or electron-withdrawing
+    group strategies for positional selectivity
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Deprotonation of nonsymmetrical ketones at multiple similarly acidic alpha-protons led
-    to intractable mixtures of positional isomers, and classical workarounds required additional functional
-    groups that needed removal or manipulation, reducing overall efficiency.
+  why_it_failed: Deprotonation of nonsymmetrical ketones at multiple similarly acidic
+    alpha-protons led to intractable mixtures of positional isomers, and classical
+    workarounds required additional functional groups that needed removal or manipulation,
+    reducing overall efficiency.
   span: s:018
 operator_interface:
   requires:
-  - A prochiral or enantiotopic-face-bearing intermediate accessible from a simple precursor
-  - A chiral catalyst or ligand environment capable of differentiating enantiotopic faces at the bond-forming
-    step
-  - A pre-formed or in-situ-generated regiochemically defined reactive intermediate (e.g., masked enolate,
-    prochiral electrophile)
+  - A prochiral or enantiotopic-face-bearing intermediate accessible from a simple
+    precursor
+  - A chiral catalyst or ligand environment capable of differentiating enantiotopic
+    faces at the bond-forming step
+  - A pre-formed or in-situ-generated regiochemically defined reactive intermediate
+    (e.g., masked enolate, prochiral electrophile)
   produces:
-  - A single stereodefined quaternary carbon center with controlled absolute configuration in a simple
-    molecular scaffold
-  - Enantioenriched product from racemic or achiral starting material via catalyst-controlled facial selectivity
+  - A single stereodefined quaternary carbon center with controlled absolute configuration
+    in a simple molecular scaffold
+  - Enantioenriched product from racemic or achiral starting material via catalyst-controlled
+    facial selectivity
   conflicts_with:
-  - Substrates lacking a prochiral or enantiotopic-face intermediate (no facial selectivity handle)
-  - Extension from benzylic-type to purely alkyl quaternary centers where steric/electronic differentiation
-    fails
-  - Substrates requiring deprotonation at multiple similarly acidic sites without a pre-formed regiochemically
-    defined intermediate
+  - Substrates lacking a prochiral or enantiotopic-face intermediate (no facial selectivity
+    handle)
+  - Extension from benzylic-type to purely alkyl quaternary centers where steric/electronic
+    differentiation fails
+  - Substrates requiring deprotonation at multiple similarly acidic sites without
+    a pre-formed regiochemically defined intermediate
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Three distinct catalytic strategies each reduce the problem of enantioselective construction
-    of a single stereodefined four-coordinate carbon center to a bond-forming step on a prochiral or enantiotopic-face-bearing
-    intermediate, where a chiral catalyst controls facial selectivity—thereby unifying three different
-    task schemas (electrophilic alkylation, conjugate addition, allylic alkylation) under one design principle.
+  abstract_form: 'Three distinct catalytic strategies each reduce the problem of enantioselective
+    construction of a single stereodefined four-coordinate carbon center to a bond-forming
+    step on a prochiral or enantiotopic-face-bearing intermediate, where a chiral
+    catalyst controls facial selectivity—thereby unifying three different task schemas
+    (electrophilic alkylation, conjugate addition, allylic alkylation) under one design
+    principle.
 
     '
-  before_state: 'A simple molecular precursor lacking stereodefined four-carbon-substituted centers, with
-    either (a) a prochiral electrophilic site, (b) a conjugate-acceptor β-carbon bearing one substituent,
-    or (c) a prochiral enolate with enantiotopic faces.
+  before_state: 'A simple molecular precursor lacking stereodefined four-carbon-substituted
+    centers, with either (a) a prochiral electrophilic site, (b) a conjugate-acceptor
+    β-carbon bearing one substituent, or (c) a prochiral enolate with enantiotopic
+    faces.
 
     '
-  obstacle: 'Direct construction of a single quaternary stereocenter in a simple scaffold is blocked by
-    three coupled barriers: (1) traditional reactions co-form multiple stereocenters, obscuring structure–activity
-    relationships; (2) deprotonation of nonsymmetrical substrates at multiple similarly acidic sites yields
-    intractable positional-isomer mixtures; (3) available organometallic nucleophiles for conjugate addition
-    are air/moisture-sensitive, limiting generality.
+  obstacle: 'Direct construction of a single quaternary stereocenter in a simple scaffold
+    is blocked by three coupled barriers: (1) traditional reactions co-form multiple
+    stereocenters, obscuring structure–activity relationships; (2) deprotonation of
+    nonsymmetrical substrates at multiple similarly acidic sites yields intractable
+    positional-isomer mixtures; (3) available organometallic nucleophiles for conjugate
+    addition are air/moisture-sensitive, limiting generality.
 
     '
-  transformation: 'Each strategy inverts the reactive polarity or employs a pre-formed regiochemically
-    defined prochiral intermediate so that the stereodetermining step occurs at a single bond-forming
-    event under chiral-catalyst facial control: (a) Cu-chiral-ligand-mediated alkylation of a prochiral
-    electrophilic intermediate; (b) Pd-chiral-ligand-mediated transmetalation and conjugate insertion
-    into an aryl–metal bond on a β-substituted acceptor; (c) Pd-chiral-ligand-mediated oxidative addition/decarboxylation
-    to a prochiral enolate followed by reductive elimination.
+  transformation: 'Each strategy inverts the reactive polarity or employs a pre-formed
+    regiochemically defined prochiral intermediate so that the stereodetermining step
+    occurs at a single bond-forming event under chiral-catalyst facial control: (a)
+    Cu-chiral-ligand-mediated alkylation of a prochiral electrophilic intermediate;
+    (b) Pd-chiral-ligand-mediated transmetalation and conjugate insertion into an
+    aryl–metal bond on a β-substituted acceptor; (c) Pd-chiral-ligand-mediated oxidative
+    addition/decarboxylation to a prochiral enolate followed by reductive elimination.
 
     '
-  invariant_exploited: 'The enantiotopic-face distinction of a prochiral intermediate is preserved through
-    the catalytic cycle and amplified by differential steric interactions with the chiral ligand environment
-    at the transition state, converting a facial selectivity problem into a high-fidelity stereochemical
-    outcome.
+  invariant_exploited: 'The enantiotopic-face distinction of a prochiral intermediate
+    is preserved through the catalytic cycle and amplified by differential steric
+    interactions with the chiral ligand environment at the transition state, converting
+    a facial selectivity problem into a high-fidelity stereochemical outcome.
 
     '
-  cost_paid: 'Each method requires a specialized precursor or pre-formed intermediate (e.g., 3-halooxindole,
-    silyl enol ether, enol carbonate, β-substituted enone), adding synthetic overhead; the allylic alkylation
-    route requires an extra step to generate the masked enolate; scale-up of the conjugate addition demands
-    synergistic additives (water + salt); and extension from benzylic to purely alkyl quaternary centers
-    remains unresolved.
+  cost_paid: 'Each method requires a specialized precursor or pre-formed intermediate
+    (e.g., 3-halooxindole, silyl enol ether, enol carbonate, β-substituted enone),
+    adding synthetic overhead; the allylic alkylation route requires an extra step
+    to generate the masked enolate; scale-up of the conjugate addition demands synergistic
+    additives (water + salt); and extension from benzylic to purely alkyl quaternary
+    centers remains unresolved.
 
     '
   preconditions:
-  - A prochiral or enantiotopic-face-bearing intermediate must be accessible from a simple, non-racemic-or-racemic
-    precursor
-  - A chiral catalyst/ligand pair must provide sufficient steric differentiation of enantiotopic faces
-    at the bond-forming transition state
-  - The reactive site must be pre-organized (masked enolate, activated electrophile, or conjugate acceptor)
-    to avoid positional-isomer ambiguity
+  - A prochiral or enantiotopic-face-bearing intermediate must be accessible from
+    a simple, non-racemic-or-racemic precursor
+  - A chiral catalyst/ligand pair must provide sufficient steric differentiation of
+    enantiotopic faces at the bond-forming transition state
+  - The reactive site must be pre-organized (masked enolate, activated electrophile,
+    or conjugate acceptor) to avoid positional-isomer ambiguity
   failure_modes:
-  - Substrates lacking a prochiral or enantiotopic-face handle provide no facial-selectivity entry point
-    for the catalyst
-  - Extension from benzylic-type to purely alkyl quaternary centers causes steric/electronic differentiation
-    to collapse, yielding low enantioselectivity
-  - Substrates requiring deprotonation at multiple similarly acidic sites without a pre-formed regiochemically
-    defined intermediate produce intractable positional-isomer mixtures
-  - N-methylated variants of the oxindole electrophile fail under standard conditions, indicating narrow
-    substrate scope for the alkylation pathway
+  - Substrates lacking a prochiral or enantiotopic-face handle provide no facial-selectivity
+    entry point for the catalyst
+  - Extension from benzylic-type to purely alkyl quaternary centers causes steric/electronic
+    differentiation to collapse, yielding low enantioselectivity
+  - Substrates requiring deprotonation at multiple similarly acidic sites without
+    a pre-formed regiochemically defined intermediate produce intractable positional-isomer
+    mixtures
+  - N-methylated variants of the oxindole electrophile fail under standard conditions,
+    indicating narrow substrate scope for the alkylation pathway
 sources:
 - id: PMC-6410712
-  title: 'Catalytic Enantioselective Construction of Quaternary Stereocenters: Assembly of Key Building
-    Blocks for the Synthesis of Biologically Active Molecules'
+  title: 'Catalytic Enantioselective Construction of Quaternary Stereocenters: Assembly
+    of Key Building Blocks for the Synthesis of Biologically Active Molecules'
   url: https://doi.org/10.1021/ar5004658
 solves:
 - P-catalytic-enantioselective-construction-of-quaternary-st
@@ -199,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,126 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: 42674cca6b901d7850243a15a48b805b382860c19c0f4af1845742fee6a256a2
-one_sentence_insight: CDD curators assign accurate functional labels to proteins by grouping them under
-  Subfamily Domain Architectures (SDAs) — concise strings of subfamily-level domain model accessions —
-  rather than relying on superfamily-collapsed architectures alone.
-the_trick: SPARCLE defines a Subfamily Domain Architecture as the ordered string of domain model accessions
-  that provide the most concise annotation on a protein, preserving subfamily-level specificity that superfamily
-  collapsing destroys. Curators then assign validated names and functional labels to over 6,500 such SDA
-  keys, with supporting evidence recorded for each, and surface these labels directly in CD-Search results
+one_sentence_insight: CDD curators assign accurate functional labels to proteins by
+  grouping them under Subfamily Domain Architectures (SDAs) — concise strings of subfamily-level
+  domain model accessions — rather than relying on superfamily-collapsed architectures
+  alone.
+the_trick: SPARCLE defines a Subfamily Domain Architecture as the ordered string of
+  domain model accessions that provide the most concise annotation on a protein, preserving
+  subfamily-level specificity that superfamily collapsing destroys. Curators then
+  assign validated names and functional labels to over 6,500 such SDA keys, with supporting
+  evidence recorded for each, and surface these labels directly in CD-Search results
   and a dedicated Entrez database.
-counterfactual: Without SDA-based grouping, proteins sharing the same superfamily-level architecture would
-  be lumped together even when functionally very diverse, and curators would have no systematic way to
-  attach validated functional labels to architecture-level clusters. Millions of annotated sequences would
-  remain without clear functional characterization.
+counterfactual: Without SDA-based grouping, proteins sharing the same superfamily-level
+  architecture would be lumped together even when functionally very diverse, and curators
+  would have no systematic way to attach validated functional labels to architecture-level
+  clusters. Millions of annotated sequences would remain without clear functional
+  characterization.
 enabling_conditions:
-- CDD maintains a redundant collection of 48,963 subfamily-level domain models (v3.15) sourced from Pfam,
-  SMART, COGs, TIGRFAMs, NCBI Protein Clusters, and in-house curation, providing fine-grained resolution
-  that superfamily collapsing destroys.
-- CDD is integrated into NCBI's Entrez search and retrieval system, cross-linked with Entrez/protein,
-  Entrez/Gene, MMDB, BioSystems, PubMed, and PubChem, enabling infrastructure-level surfacing of SDA labels.
-- Curators can manually assign and validate functional labels for SDAs, recording brief characterizations
-  and supporting evidence for each of the 6,500+ labeled architectures.
-- InterPro at EMBL-EBI integrates over 1,000 CDD domain signatures, supplementing its own sequence annotation
-  with CDD's subfamily-specific models and functional site annotations.
+- CDD maintains a redundant collection of 48,963 subfamily-level domain models (v3.15)
+  sourced from Pfam, SMART, COGs, TIGRFAMs, NCBI Protein Clusters, and in-house curation,
+  providing fine-grained resolution that superfamily collapsing destroys.
+- CDD is integrated into NCBI's Entrez search and retrieval system, cross-linked with
+  Entrez/protein, Entrez/Gene, MMDB, BioSystems, PubMed, and PubChem, enabling infrastructure-level
+  surfacing of SDA labels.
+- Curators can manually assign and validate functional labels for SDAs, recording
+  brief characterizations and supporting evidence for each of the 6,500+ labeled architectures.
+- InterPro at EMBL-EBI integrates over 1,000 CDD domain signatures, supplementing
+  its own sequence annotation with CDD's subfamily-specific models and functional
+  site annotations.
 problem_structure:
-  objects: Protein sequences annotated by sets of domain model accessions from a redundant curated collection
-    (CDD v3.15, 48,963 models). Each protein maps to an ordered string of subfamily-level domain model
-    accessions constituting its Subfamily Domain Architecture (SDA).
-  unknown: A mapping from each SDA key to a validated functional name and label, with supporting evidence,
-    such that proteins sharing the same architecture receive consistent and accurate functional characterization.
-  constraints: CDD is a redundant collection of domain models; superfamily-level collapse merges functionally
-    diverse subfamilies into indistinguishable groups. SDA keys must be deterministic (sorted, space-joined
-    accessions). Functional labels must be curator-validated with recorded evidence. Current curation
-    focuses on bacterial architectures; eukaryotic and viral architectures are underrepresented.
-  objective: Maximize functional resolution of protein classification by operating at the subfamily model
-    level rather than the superfamily level, producing actionable and validated functional annotations
-    for architecture-level clusters.
-  regime: Large-scale annotation regime covering approximately 250 million sequences in Entrez/protein
-    (~80% of proteins excluding environmental sampling), with 96% coverage of structure-derived sequences
-    over 30 residues.
-  invariants: Two proteins sharing the same set of subfamily domain model accessions always map to the
-    same SDA key regardless of input order. The SDA string is a deterministic, ordered concatenation of
-    sorted domain model accessions. Functional site annotations (29,991 on 10,605 of 12,805 curated models)
-    remain tied to individual domain models within the architecture.
+  objects: Protein sequences annotated by sets of domain model accessions from a redundant
+    curated collection (CDD v3.15, 48,963 models). Each protein maps to an ordered
+    string of subfamily-level domain model accessions constituting its Subfamily Domain
+    Architecture (SDA).
+  unknown: A mapping from each SDA key to a validated functional name and label, with
+    supporting evidence, such that proteins sharing the same architecture receive
+    consistent and accurate functional characterization.
+  constraints: CDD is a redundant collection of domain models; superfamily-level collapse
+    merges functionally diverse subfamilies into indistinguishable groups. SDA keys
+    must be deterministic (sorted, space-joined accessions). Functional labels must
+    be curator-validated with recorded evidence. Current curation focuses on bacterial
+    architectures; eukaryotic and viral architectures are underrepresented.
+  objective: Maximize functional resolution of protein classification by operating
+    at the subfamily model level rather than the superfamily level, producing actionable
+    and validated functional annotations for architecture-level clusters.
+  regime: Large-scale annotation regime covering approximately 250 million sequences
+    in Entrez/protein (~80% of proteins excluding environmental sampling), with 96%
+    coverage of structure-derived sequences over 30 residues.
+  invariants: Two proteins sharing the same set of subfamily domain model accessions
+    always map to the same SDA key regardless of input order. The SDA string is a
+    deterministic, ordered concatenation of sorted domain model accessions. Functional
+    site annotations (29,991 on 10,605 of 12,805 curated models) remain tied to individual
+    domain models within the architecture.
 failed_attempts:
-- approach: CDART (Conserved Domain Architecture Retrieval Tool) — grouping proteins by domain architecture
-    at the superfamily level
+- approach: CDART (Conserved Domain Architecture Retrieval Tool) — grouping proteins
+    by domain architecture at the superfamily level
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: CDART collapsed CDD's redundant domain models into domain superfamilies for defining
-    architectures, which meant that architectures defined on superfamily footprints could summarize sets
-    of proteins that are functionally very diverse under a single architecture label, losing the ability
-    to distinguish subfamilies with distinct biological roles.
+  why_it_failed: CDART collapsed CDD's redundant domain models into domain superfamilies
+    for defining architectures, which meant that architectures defined on superfamily
+    footprints could summarize sets of proteins that are functionally very diverse
+    under a single architecture label, losing the ability to distinguish subfamilies
+    with distinct biological roles.
   span: s:008
 operator_interface:
   requires:
-  - A redundant collection of fine-grained classification models (subfamily-level) over a shared annotation
-    namespace
-  - A deterministic canonicalization function mapping each item to a sorted, ordered key string from its
-    matched model accessions
-  - A curated label assignment process capable of annotating each distinct key with validated functional
-    metadata
+  - A redundant collection of fine-grained classification models (subfamily-level)
+    over a shared annotation namespace
+  - A deterministic canonicalization function mapping each item to a sorted, ordered
+    key string from its matched model accessions
+  - A curated label assignment process capable of annotating each distinct key with
+    validated functional metadata
   produces:
-  - A deterministic composite key per item that uniquely identifies its finest-grained classification
-    context
-  - Curated functional labels attached to each distinct key, with supporting evidence records
+  - A deterministic composite key per item that uniquely identifies its finest-grained
+    classification context
+  - Curated functional labels attached to each distinct key, with supporting evidence
+    records
   - A queryable index enabling retrieval of all items sharing a given composite key
   conflicts_with:
-  - When the underlying model collection lacks fine-grained subfamily models, distinct keys collapse and
-    functional resolution is lost
-  - When the model namespace is incomplete for a given domain of items, coverage gaps produce unannotated
-    or misassigned keys
+  - When the underlying model collection lacks fine-grained subfamily models, distinct
+    keys collapse and functional resolution is lost
+  - When the model namespace is incomplete for a given domain of items, coverage gaps
+    produce unannotated or misassigned keys
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a coarse-grained classification key (obtained by collapsing fine-grained model
-    identifiers into superordinate groups) with a deterministic composite key formed by the sorted concatenation
-    of the finest-grained model identifiers matched to each item, then attach curated labels to each distinct
-    composite key.
+  abstract_form: 'Replace a coarse-grained classification key (obtained by collapsing
+    fine-grained model identifiers into superordinate groups) with a deterministic
+    composite key formed by the sorted concatenation of the finest-grained model identifiers
+    matched to each item, then attach curated labels to each distinct composite key.
 
     '
-  before_state: 'A redundant collection of fine-grained classification models over a shared namespace,
-    where items are annotated by individual model matches but no systematic method exists to assign validated
-    labels to items based on their combined fine-grained match profile.
+  before_state: 'A redundant collection of fine-grained classification models over
+    a shared namespace, where items are annotated by individual model matches but
+    no systematic method exists to assign validated labels to items based on their
+    combined fine-grained match profile.
 
     '
-  obstacle: 'Collapsing fine-grained model identifiers into superordinate groups to form classification
-    keys destroys subfamily-level specificity, causing functionally diverse items to be lumped under a
-    single coarse label.
+  obstacle: 'Collapsing fine-grained model identifiers into superordinate groups to
+    form classification keys destroys subfamily-level specificity, causing functionally
+    diverse items to be lumped under a single coarse label.
 
     '
-  transformation: 'For each item, collect the set of finest-grained model accessions providing the most
-    concise annotation, sort them deterministically, and concatenate into a composite key string. Items
-    sharing the same composite key form a classification cluster. Curators then assign validated functional
-    labels to each distinct composite key, reducing the annotation problem from per-item to per-key.
+  transformation: 'For each item, collect the set of finest-grained model accessions
+    providing the most concise annotation, sort them deterministically, and concatenate
+    into a composite key string. Items sharing the same composite key form a classification
+    cluster. Curators then assign validated functional labels to each distinct composite
+    key, reducing the annotation problem from per-item to per-key.
 
     '
-  invariant_exploited: 'The deterministic ordering and set-equality of fine-grained model accessions is
-    invariant under input annotation order: two items annotated by the same set of fine-grained models
-    always produce the same composite key, regardless of the order in which models were matched.
+  invariant_exploited: 'The deterministic ordering and set-equality of fine-grained
+    model accessions is invariant under input annotation order: two items annotated
+    by the same set of fine-grained models always produce the same composite key,
+    regardless of the order in which models were matched.
 
     '
-  cost_paid: 'Curatorial labor scales with the number of distinct composite keys (6,500+ in the source),
-    and coverage is limited by the granularity of the underlying model collection — where fine-grained
-    models are absent, distinct keys cannot be formed and functional resolution degrades to the superfamily
-    level.
+  cost_paid: 'Curatorial labor scales with the number of distinct composite keys (6,500+
+    in the source), and coverage is limited by the granularity of the underlying model
+    collection — where fine-grained models are absent, distinct keys cannot be formed
+    and functional resolution degrades to the superfamily level.
 
     '
   preconditions:
-  - A redundant collection of fine-grained classification models exists over a shared namespace
+  - A redundant collection of fine-grained classification models exists over a shared
+    namespace
   - Each item can be annotated by one or more model accessions from that namespace
   - A deterministic canonicalization (sorting) of accession sets is well-defined
   - Curatorial resources are available to label each distinct composite key
   failure_modes:
-  - When the model collection lacks fine-grained subfamily models for a given region, distinct functional
-    groups collapse to the same composite key and cannot be separated
-  - When the model namespace is incomplete for certain item populations (e.g., underrepresented taxonomic
-    or structural domains), composite keys are unannotated or sparsely covered
-  - Automated label assignment without curation validation risks propagating incorrect functional annotations
-    at scale
+  - When the model collection lacks fine-grained subfamily models for a given region,
+    distinct functional groups collapse to the same composite key and cannot be separated
+  - When the model namespace is incomplete for certain item populations (e.g., underrepresented
+    taxonomic or structural domains), composite keys are unannotated or sparsely covered
+  - Automated label assignment without curation validation risks propagating incorrect
+    functional annotations at scale
 sources:
 - id: PMC-5210587
-  title: 'CDD/SPARCLE: functional classification of proteins via subfamily domain architectures'
+  title: 'CDD/SPARCLE: functional classification of proteins via subfamily domain
+    architectures'
   url: https://doi.org/10.1093/nar/gkw1129
 solves:
 - P-cdd-sparcle-functional-classification-of-proteins-via-su
@@ -142,8 +158,9 @@ breaks_obstacle:
 depends_on:
 - id: PMC-3013737
   span: s:008
-  reason: SPARCLE explicitly builds on CDD's redundant domain model collection and its superfamily clustering;
-    the superfamily collapse is the obstacle SPARCLE overcomes by retaining subfamily-level accessions.
+  reason: SPARCLE explicitly builds on CDD's redundant domain model collection and
+    its superfamily clustering; the superfamily collapse is the obstacle SPARCLE overcomes
+    by retaining subfamily-level accessions.
 combines_with: []
 provenance:
   memory_snapshot_sha: 12c64d2faf31
@@ -175,6 +192,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

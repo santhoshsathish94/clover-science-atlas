@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3196245
 kind: solved_problem
-title: The Cochrane Collaboration's tool for assessing risk of bias in randomised trials
+title: The Cochrane Collaboration's tool for assessing risk of bias in randomised
+  trials
 year: 2011
 streams:
 - medicine
@@ -12,154 +13,179 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 6254d84986e039ce03289175ae3f4b85e7a7e717086bfcdb8af8865888240331
-one_sentence_insight: The Cochrane risk of bias tool replaces opaque quality scores with transparent domain-by-domain
-  judgments, each backed by explicit free-text justification, so readers can audit exactly why a trial
-  result may or may not be.
-the_trick: Decompose the monolithic concept of "trial quality" into six named bias domains—selection,
-  performance, detection, attrition, reporting, and other—each assessed independently with a three-level
-  judgment (low, high, unclear) accompanied by a mandatory free-text "support for judgment" field containing
-  verbatim quotes from the trial report. This separates internal validity from reporting quality, precision,
-  and generalisability, and deliberately refuses to collapse everything into a single summary score, making
-  every bias assessment auditable and inspectable.
-counterfactual: Without the domain decomposition and transparent justification requirement, reviewers
-  fall back on heterogeneous quality scales that conflate reporting quality with trial conduct and assign
-  arbitrary weights, producing score-to-effect associations that are inconsistent and unpredictable across
-  reviews.
+one_sentence_insight: The Cochrane risk of bias tool replaces opaque quality scores
+  with transparent domain-by-domain judgments, each backed by explicit free-text justification,
+  so readers can audit exactly why a trial result may or may not be.
+the_trick: Decompose the monolithic concept of "trial quality" into six named bias
+  domains—selection, performance, detection, attrition, reporting, and other—each
+  assessed independently with a three-level judgment (low, high, unclear) accompanied
+  by a mandatory free-text "support for judgment" field containing verbatim quotes
+  from the trial report. This separates internal validity from reporting quality,
+  precision, and generalisability, and deliberately refuses to collapse everything
+  into a single summary score, making every bias assessment auditable and inspectable.
+counterfactual: Without the domain decomposition and transparent justification requirement,
+  reviewers fall back on heterogeneous quality scales that conflate reporting quality
+  with trial conduct and assign arbitrary weights, producing score-to-effect associations
+  that are inconsistent and unpredictable across reviews.
 enabling_conditions:
-- Consensus agreement among statisticians, epidemiologists, and review authors at a 2005 workshop on the
-  principles underlying bias assessment
-- Explicit separation of internal validity (risk of bias) from external validity, precision, and reporting
-  quality
-- Mandatory free-text "support for judgment" field paired with each domain rating to make reasoning auditable
-- Three-level judgment scale (low, high, unclear) that acknowledges genuine uncertainty rather than forcing
-  false precision
-- Outcome-specific assessment allowing different bias ratings for different outcomes within the same trial
-- Structured summary-judgment guidance (Table 3) mapping domain-level ratings to overall trial risk
+- Consensus agreement among statisticians, epidemiologists, and review authors at
+  a 2005 workshop on the principles underlying bias assessment
+- Explicit separation of internal validity (risk of bias) from external validity,
+  precision, and reporting quality
+- Mandatory free-text "support for judgment" field paired with each domain rating
+  to make reasoning auditable
+- Three-level judgment scale (low, high, unclear) that acknowledges genuine uncertainty
+  rather than forcing false precision
+- Outcome-specific assessment allowing different bias ratings for different outcomes
+  within the same trial
+- Structured summary-judgment guidance (Table 3) mapping domain-level ratings to overall
+  trial risk
 problem_structure:
-  objects: Individual randomised controlled trials, each characterised by a vector of design, conduct,
-    analysis, and reporting features (random sequence generation, allocation concealment, blinding, completeness
-    of outcome data, selective reporting, other sources of bias).
-  unknown: The risk of material bias (low, high, or unclear) for each trial across each of six named domains,
-    and the overall risk of bias for each trial or body of evidence.
-  constraints: It is usually impossible to know the true extent to which biases have actually affected
-    a trial's results; judgments must rely on reported characteristics and available evidence; some domains
-    (e.g., blinding) may be inapplicable or outcome-specific; inter-rater agreement is inherently limited
-    for complex judgments.
-  objective: Produce transparent, auditable, domain-specific bias judgments that inform whether a trial's
-    results should be trusted, weighted, or excluded in meta-analysis—without conflating bias with reporting
-    quality or sample size.
-  regime: Systematic reviews aggregating multiple randomised trials in healthcare; applies at the level
-    of individual trial assessment within evidence synthesis, not at the level of deriving new causal
-    estimates.
-  invariants: Randomisation remains the gold standard for balancing prognostic factors; bias is defined
-    as any systematic deviation from the true intervention effect regardless of direction; internal validity
-    is conceptually distinct from external validity, precision, and reporting quality.
+  objects: Individual randomised controlled trials, each characterised by a vector
+    of design, conduct, analysis, and reporting features (random sequence generation,
+    allocation concealment, blinding, completeness of outcome data, selective reporting,
+    other sources of bias).
+  unknown: The risk of material bias (low, high, or unclear) for each trial across
+    each of six named domains, and the overall risk of bias for each trial or body
+    of evidence.
+  constraints: It is usually impossible to know the true extent to which biases have
+    actually affected a trial's results; judgments must rely on reported characteristics
+    and available evidence; some domains (e.g., blinding) may be inapplicable or outcome-specific;
+    inter-rater agreement is inherently limited for complex judgments.
+  objective: Produce transparent, auditable, domain-specific bias judgments that inform
+    whether a trial's results should be trusted, weighted, or excluded in meta-analysis—without
+    conflating bias with reporting quality or sample size.
+  regime: Systematic reviews aggregating multiple randomised trials in healthcare;
+    applies at the level of individual trial assessment within evidence synthesis,
+    not at the level of deriving new causal estimates.
+  invariants: Randomisation remains the gold standard for balancing prognostic factors;
+    bias is defined as any systematic deviation from the true intervention effect
+    regardless of direction; internal validity is conceptually distinct from external
+    validity, precision, and reporting quality.
 failed_attempts:
-- approach: Heterogeneous quality scales and scoring systems that collapsed trial quality into a single
-    numeric score
+- approach: Heterogeneous quality scales and scoring systems that collapsed trial
+    quality into a single numeric score
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These scales conflated reporting quality with trial conduct, assigned arbitrary and difficult-to-justify
-    weights to different items, and produced associations between scale scores and intervention effect
-    estimates that were inconsistent and unpredictable—meaning a high score did not reliably indicate
-    a trustworthy result.
+  why_it_failed: These scales conflated reporting quality with trial conduct, assigned
+    arbitrary and difficult-to-justify weights to different items, and produced associations
+    between scale scores and intervention effect estimates that were inconsistent
+    and unpredictable—meaning a high score did not reliably indicate a trustworthy
+    result.
   span: s:010
 - approach: Checklists that equated poor reporting with poor conduct (or vice versa)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Quality of reporting is not the same as risk of bias; a trial may be poorly described
-    yet well conducted, or superbly described yet fundamentally flawed, so any method that treats reporting
-    completeness as a proxy for methodological soundness introduces confounding between two distinct constructs.
+  why_it_failed: Quality of reporting is not the same as risk of bias; a trial may
+    be poorly described yet well conducted, or superbly described yet fundamentally
+    flawed, so any method that treats reporting completeness as a proxy for methodological
+    soundness introduces confounding between two distinct constructs.
   span: s:012
-- approach: Patchwork of different Cochrane checklists applied inconsistently across reviews
+- approach: Patchwork of different Cochrane checklists applied inconsistently across
+    reviews
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The collaboration used a patchwork of different checklists and scales, creating inconsistency
-    across reviews and failing to provide a single principled framework that could capture the distinct
-    mechanisms by which bias enters a trial.
+  why_it_failed: The collaboration used a patchwork of different checklists and scales,
+    creating inconsistency across reviews and failing to provide a single principled
+    framework that could capture the distinct mechanisms by which bias enters a trial.
   span: s:004
 operator_interface:
   requires:
-  - A composite evaluand decomposable into a finite set of named, mechanistically distinct sub-domains
-  - Each sub-domain must have an independently assessable observable signal (not merely a reported characteristic)
-  - A three-level ordinal scale (low / high / unclear) is sufficient to capture genuine uncertainty without
-    false precision
-  - Free-text justification channel available alongside each sub-domain judgment to preserve auditability
+  - A composite evaluand decomposable into a finite set of named, mechanistically
+    distinct sub-domains
+  - Each sub-domain must have an independently assessable observable signal (not merely
+    a reported characteristic)
+  - A three-level ordinal scale (low / high / unclear) is sufficient to capture genuine
+    uncertainty without false precision
+  - Free-text justification channel available alongside each sub-domain judgment to
+    preserve auditability
   produces:
-  - A transparent, domain-resolved judgment profile replacing a single opaque scalar score
-  - A deterministic summary rule mapping per-domain ordinal ratings to an overall ordinal rating (any-high-dominates,
-    all-low-conjunctive, else-unclear)
-  - Outcome-specific risk stratification where bias mechanisms vary by target variable within the same
-    evaluand
+  - A transparent, domain-resolved judgment profile replacing a single opaque scalar
+    score
+  - A deterministic summary rule mapping per-domain ordinal ratings to an overall
+    ordinal rating (any-high-dominates, all-low-conjunctive, else-unclear)
+  - Outcome-specific risk stratification where bias mechanisms vary by target variable
+    within the same evaluand
   conflicts_with:
-  - When sub-domains are not mechanistically independent and shared latent confounds couple judgments
-    across domains
-  - When the evaluand cannot be decomposed into named sub-domains (holistic or emergent properties)
-  - When inter-rater agreement on individual sub-domain judgments falls below acceptable thresholds (e.g.,
-    kappa < 0.2)
-  - When downstream consumers require a single scalar ranking rather than a multi-dimensional judgment
-    profile
+  - When sub-domains are not mechanistically independent and shared latent confounds
+    couple judgments across domains
+  - When the evaluand cannot be decomposed into named sub-domains (holistic or emergent
+    properties)
+  - When inter-rater agreement on individual sub-domain judgments falls below acceptable
+    thresholds (e.g., kappa < 0.2)
+  - When downstream consumers require a single scalar ranking rather than a multi-dimensional
+    judgment profile
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a single opaque scalar quality score over a composite evaluand with a transparent,
-    domain-decomposed judgment profile in which each sub-domain receives an independent ordinal rating
-    accompanied by explicit justification, and a deterministic aggregation rule maps the profile to an
-    overall ordinal assessment without collapsing it back to a scalar.
+  abstract_form: 'Replace a single opaque scalar quality score over a composite evaluand
+    with a transparent, domain-decomposed judgment profile in which each sub-domain
+    receives an independent ordinal rating accompanied by explicit justification,
+    and a deterministic aggregation rule maps the profile to an overall ordinal assessment
+    without collapsing it back to a scalar.
 
     '
-  before_state: 'A composite evaluand is assessed via heterogeneous quality scales that conflate distinct
-    constructs (e.g., reporting quality with conduct validity), assign arbitrary or unjustifiable weights
-    to sub-items, and collapse the result into a single scalar score whose relationship to the evaluand''s
-    true reliability is inconsistent and unpredictable.
+  before_state: 'A composite evaluand is assessed via heterogeneous quality scales
+    that conflate distinct constructs (e.g., reporting quality with conduct validity),
+    assign arbitrary or unjustifiable weights to sub-items, and collapse the result
+    into a single scalar score whose relationship to the evaluand''s true reliability
+    is inconsistent and unpredictable.
 
     '
-  obstacle: 'The scalar aggregation conflates mechanistically independent sources of distortion, making
-    it impossible to determine which specific sub-domain drives a given assessment; arbitrary weighting
-    introduces unjustifiable sensitivity to item selection; and the absence of explicit justification
-    renders the assessment unauditable and non-reproducible across assessors.
+  obstacle: 'The scalar aggregation conflates mechanistically independent sources
+    of distortion, making it impossible to determine which specific sub-domain drives
+    a given assessment; arbitrary weighting introduces unjustifiable sensitivity to
+    item selection; and the absence of explicit justification renders the assessment
+    unauditable and non-reproducible across assessors.
 
     '
-  transformation: '(1) Decompose the composite evaluand into a finite set of named, mechanistically distinct
-    sub-domains, each targeting a specific distortion mechanism. (2) For each sub-domain, require two
-    outputs: a free-text justification grounded in observable evidence, and a three-level ordinal judgment
-    (low / high / unclear) that explicitly encodes uncertainty. (3) Allow sub-domain-level assessment
-    to be outcome-specific when the distortion mechanism varies by target variable. (4) Apply a deterministic
-    summary rule: if any sub-domain is rated high, the overall rating is high; if all are low, the overall
-    is low; otherwise unclear—avoiding any weighted scalar collapse.
+  transformation: '(1) Decompose the composite evaluand into a finite set of named,
+    mechanistically distinct sub-domains, each targeting a specific distortion mechanism.
+    (2) For each sub-domain, require two outputs: a free-text justification grounded
+    in observable evidence, and a three-level ordinal judgment (low / high / unclear)
+    that explicitly encodes uncertainty. (3) Allow sub-domain-level assessment to
+    be outcome-specific when the distortion mechanism varies by target variable. (4)
+    Apply a deterministic summary rule: if any sub-domain is rated high, the overall
+    rating is high; if all are low, the overall is low; otherwise unclear—avoiding
+    any weighted scalar collapse.
 
     '
-  invariant_exploited: 'Mechanistic independence of distortion sub-domains: each sub-domain targets a
-    distinct causal pathway by which bias can enter, so judgments on one sub-domain are (approximately)
-    invariant to the state of others; this justifies decomposed assessment and a dominance-based (not
-    additive) aggregation rule.
+  invariant_exploited: 'Mechanistic independence of distortion sub-domains: each sub-domain
+    targets a distinct causal pathway by which bias can enter, so judgments on one
+    sub-domain are (approximately) invariant to the state of others; this justifies
+    decomposed assessment and a dominance-based (not additive) aggregation rule.
 
     '
-  cost_paid: 'Increased assessment time per evaluand (typically 10–20+ minutes vs. minutes for scalar
-    scales); reduced inter-rater agreement on sub-domains requiring empirical inference from incomplete
-    evidence (kappa as low as 0.13 for the hardest sub-domain); loss of a single scalar ranking that downstream
-    consumers may expect; deliberate trade-off of ease-of-scoring for validity-of-assessment.
+  cost_paid: 'Increased assessment time per evaluand (typically 10–20+ minutes vs.
+    minutes for scalar scales); reduced inter-rater agreement on sub-domains requiring
+    empirical inference from incomplete evidence (kappa as low as 0.13 for the hardest
+    sub-domain); loss of a single scalar ranking that downstream consumers may expect;
+    deliberate trade-off of ease-of-scoring for validity-of-assessment.
 
     '
   preconditions:
-  - The composite evaluand admits decomposition into a finite set of mechanistically distinct, named sub-domains
-  - Each sub-domain has at least partially observable evidence independent of the evaluand's own self-report
-  - A three-level ordinal scale (including an explicit "unclear" level) is sufficient to represent assessor
-    uncertainty
-  - Downstream consumers accept a multi-dimensional judgment profile rather than requiring a single scalar
-    ranking
+  - The composite evaluand admits decomposition into a finite set of mechanistically
+    distinct, named sub-domains
+  - Each sub-domain has at least partially observable evidence independent of the
+    evaluand's own self-report
+  - A three-level ordinal scale (including an explicit "unclear" level) is sufficient
+    to represent assessor uncertainty
+  - Downstream consumers accept a multi-dimensional judgment profile rather than requiring
+    a single scalar ranking
   failure_modes:
-  - When sub-domains are coupled by shared latent confounds, the independence assumption breaks and per-domain
-    judgments become non-additive in unpredictable ways
-  - When observable evidence for a sub-domain is systematically absent, the "unclear" rating proliferates
-    and the summary rule degenerates to "unclear" for nearly all evaluands, reducing discriminative power
-  - When inter-rater disagreement on individual sub-domains exceeds acceptable thresholds, the judgment
-    profile becomes assessor-dependent and non-reproducible
-  - When the evaluand's distortion mechanisms are emergent or holistic and cannot be cleanly partitioned
-    into named sub-domains, the decomposition itself introduces artificial boundaries that misrepresent
-    the true risk structure
+  - When sub-domains are coupled by shared latent confounds, the independence assumption
+    breaks and per-domain judgments become non-additive in unpredictable ways
+  - When observable evidence for a sub-domain is systematically absent, the "unclear"
+    rating proliferates and the summary rule degenerates to "unclear" for nearly all
+    evaluands, reducing discriminative power
+  - When inter-rater disagreement on individual sub-domains exceeds acceptable thresholds,
+    the judgment profile becomes assessor-dependent and non-reproducible
+  - When the evaluand's distortion mechanisms are emergent or holistic and cannot
+    be cleanly partitioned into named sub-domains, the decomposition itself introduces
+    artificial boundaries that misrepresent the true risk structure
 sources:
 - id: PMC-3196245
-  title: The Cochrane Collaboration's tool for assessing risk of bias in randomised trials
+  title: The Cochrane Collaboration's tool for assessing risk of bias in randomised
+    trials
   url: https://doi.org/10.1136/bmj.d5928
 solves:
 - P-the-cochrane-collaboration-s-tool-for-assessing-risk-of-
@@ -205,6 +231,7 @@ provenance:
     exec_on: eng-19
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

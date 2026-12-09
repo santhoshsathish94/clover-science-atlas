@@ -12,143 +12,165 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 79463a460ed249277997396406b28d68ae43a68aef38f101117480cb9b1a5e06
-one_sentence_insight: Water's thermal conductivity maximum is thermodynamically caused by its isothermal
-  compressibility minimum, a connection that generalizes to all tetrahedral liquids.
-the_trick: Rewrite the Bridgman equation in thermodynamic variables so that density and adiabatic index
-  appear as monotonic factors, leaving the compressibility β_T as the sole driver of any extremum in thermal
-  conductivity. Then systematically vary tetrahedrality (via the Stillinger-Weber φ parameter) across
-  a spectrum of water models to test whether removing the β_T minimum also removes the TCM—models that
-  reproduce both extrema are confirmed, models that lack both are ruled out.
-counterfactual: Without the Bridgman equation as a diagnostic lens, there is no principled way to predict
-  which thermodynamic quantity drives the TCM, and without a tunable tetrahedrality parameter, one cannot
-  causally test whether tetrahedral order is necessary for the TCM to exist.
+one_sentence_insight: Water's thermal conductivity maximum is thermodynamically caused
+  by its isothermal compressibility minimum, a connection that generalizes to all
+  tetrahedral liquids.
+the_trick: Rewrite the Bridgman equation in thermodynamic variables so that density
+  and adiabatic index appear as monotonic factors, leaving the compressibility β_T
+  as the sole driver of any extremum in thermal conductivity. Then systematically
+  vary tetrahedrality (via the Stillinger-Weber φ parameter) across a spectrum of
+  water models to test whether removing the β_T minimum also removes the TCM—models
+  that reproduce both extrema are confirmed, models that lack both are ruled out.
+counterfactual: Without the Bridgman equation as a diagnostic lens, there is no principled
+  way to predict which thermodynamic quantity drives the TCM, and without a tunable
+  tetrahedrality parameter, one cannot causally test whether tetrahedral order is
+  necessary for the TCM to exist.
 enabling_conditions:
-- Bridgman equation expresses thermal conductivity in terms of ρ, γ, β_T, and M, allowing separation of
-  monotonic and extremal drivers.
-- Stillinger-Weber potential provides a continuous tetrahedrality parameter φ spanning simple-liquid to
-  highly-tetrahedral regimes.
-- Diverse suite of water models (rigid, polarizable, reactive, coarse-grained) enables cross-validation
-  of the β_T–TCM correlation.
-- Equilibrium and non-equilibrium MD simulations provide both thermodynamic quantities (β_T, ρ, γ) and
-  thermal conductivity λ(T) simultaneously.
+- Bridgman equation expresses thermal conductivity in terms of ρ, γ, β_T, and M, allowing
+  separation of monotonic and extremal drivers.
+- Stillinger-Weber potential provides a continuous tetrahedrality parameter φ spanning
+  simple-liquid to highly-tetrahedral regimes.
+- Diverse suite of water models (rigid, polarizable, reactive, coarse-grained) enables
+  cross-validation of the β_T–TCM correlation.
+- Equilibrium and non-equilibrium MD simulations provide both thermodynamic quantities
+  (β_T, ρ, γ) and thermal conductivity λ(T) simultaneously.
 problem_structure:
-  objects: 'Temperature-dependent thermodynamic fields: isothermal compressibility β_T(T), density ρ(T),
-    adiabatic index γ(T), speed of sound c_S(T), and thermal conductivity λ(T) for a liquid modeled by
-    pairwise-interacting particles with tunable tetrahedrality.'
-  unknown: The physical origin of the thermal conductivity maximum (TCM) at constant pressure—specifically,
-    which thermodynamic quantity's extremum causes the TCM and whether that origin is universal across
-    tetrahedral liquids.
-  constraints: Density ρ(T) and adiabatic index γ(T) vary monotonically in the relevant temperature range;
-    only β_T exhibits a minimum. The Bridgman equation relates λ_B to (ρ γ³ / M⁴ β_T³)^{1/6}. Tetrahedrality
-    φ is a continuous tunable parameter in the SW potential.
-  objective: Identify the thermodynamic driver of the TCM, establish its universality across tetrahedral
-    liquids, and map the phase diagram of TCM behavior as a function of tetrahedrality.
-  regime: Liquid phase at near-standard to moderate pressures (~10 bar), temperatures spanning 200–500
-    K, covering both atomistic force fields and coarse-grained models of tetrahedral and simple liquids.
-  invariants: The ordering of extrema T_max(λ) > T_max(c_S) > T_min(β_S) > T_max(λ_B) > T_min(β_T) > T_max(ρ)
-    is preserved across all models that reproduce the TCM, confirming a single shared thermodynamic origin.
+  objects: 'Temperature-dependent thermodynamic fields: isothermal compressibility
+    β_T(T), density ρ(T), adiabatic index γ(T), speed of sound c_S(T), and thermal
+    conductivity λ(T) for a liquid modeled by pairwise-interacting particles with
+    tunable tetrahedrality.'
+  unknown: The physical origin of the thermal conductivity maximum (TCM) at constant
+    pressure—specifically, which thermodynamic quantity's extremum causes the TCM
+    and whether that origin is universal across tetrahedral liquids.
+  constraints: Density ρ(T) and adiabatic index γ(T) vary monotonically in the relevant
+    temperature range; only β_T exhibits a minimum. The Bridgman equation relates
+    λ_B to (ρ γ³ / M⁴ β_T³)^{1/6}. Tetrahedrality φ is a continuous tunable parameter
+    in the SW potential.
+  objective: Identify the thermodynamic driver of the TCM, establish its universality
+    across tetrahedral liquids, and map the phase diagram of TCM behavior as a function
+    of tetrahedrality.
+  regime: Liquid phase at near-standard to moderate pressures (~10 bar), temperatures
+    spanning 200–500 K, covering both atomistic force fields and coarse-grained models
+    of tetrahedral and simple liquids.
+  invariants: The ordering of extrema T_max(λ) > T_max(c_S) > T_min(β_S) > T_max(λ_B)
+    > T_min(β_T) > T_max(ρ) is preserved across all models that reproduce the TCM,
+    confirming a single shared thermodynamic origin.
 failed_attempts:
 - approach: Direct Green-Kubo computation of thermal conductivity across water models
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior Green-Kubo studies reported TCM for TIP4P/2005 and SPC/E but with wildly inconsistent
-    λ values (as low as 0.2 W K⁻¹ m⁻¹ at 240–250 K versus 0.8–0.9 W K⁻¹ m⁻¹ from other GK predictions
-    using the same models), making quantitative predictions of T_max(λ) unreliable.
+  why_it_failed: Prior Green-Kubo studies reported TCM for TIP4P/2005 and SPC/E but
+    with wildly inconsistent λ values (as low as 0.2 W K⁻¹ m⁻¹ at 240–250 K versus
+    0.8–0.9 W K⁻¹ m⁻¹ from other GK predictions using the same models), making quantitative
+    predictions of T_max(λ) unreliable.
   span: s:016
-- approach: Building a water model that lacks the compressibility minimum to test causality
+- approach: Building a water model that lacks the compressibility minimum to test
+    causality
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: It is extremely difficult to build an accurate water model that does not reproduce the
-    compressibility minimum, because the minimum reflects crucial orientational correlations and tetrahedral
-    order intrinsic to liquid water, so no model existed to serve as a negative control.
+  why_it_failed: It is extremely difficult to build an accurate water model that does
+    not reproduce the compressibility minimum, because the minimum reflects crucial
+    orientational correlations and tetrahedral order intrinsic to liquid water, so
+    no model existed to serve as a negative control.
   span: s:007
-- approach: Bridgman equation as a direct quantitative predictor of thermal conductivity magnitude
+- approach: Bridgman equation as a direct quantitative predictor of thermal conductivity
+    magnitude
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The Bridgman equation underestimates TC by ~10–40% for atomistic force fields (~180%
-    for mW) at 300 K and breaks down entirely at high temperatures, so it cannot serve as a standalone
-    quantitative predictor even though it correctly identifies the origin of extrema.
+  why_it_failed: The Bridgman equation underestimates TC by ~10–40% for atomistic
+    force fields (~180% for mW) at 300 K and breaks down entirely at high temperatures,
+    so it cannot serve as a standalone quantitative predictor even though it correctly
+    identifies the origin of extrema.
   span: s:006
-- approach: Molecular dynamics simulation of thermal conductivity without addressing heat-flux formulation
-    challenges
+- approach: Molecular dynamics simulation of thermal conductivity without addressing
+    heat-flux formulation challenges
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Computing thermal conductivity from simulations is challenging due to the microscopic
-    formulation of the heat flux and the presence of coupling effects, and the TCM had seldom been reported
-    in simulation studies because of these difficulties.
+  why_it_failed: Computing thermal conductivity from simulations is challenging due
+    to the microscopic formulation of the heat flux and the presence of coupling effects,
+    and the TCM had seldom been reported in simulation studies because of these difficulties.
   span: s:007
 operator_interface:
   requires:
-  - A target observable expressible as a product of factors, at least one of which is monotonic in the
-    control parameter and at least one of which may exhibit an extremum
-  - Ability to independently compute or simulate each factor across the control-parameter range
-  - A tunable structural parameter (e.g., interaction strength, order parameter) that smoothly interpolates
-    between regimes with and without the target extremum
-  produces:
-  - Causal attribution of the extremum in the composite observable to the specific factor exhibiting the
+  - A target observable expressible as a product of factors, at least one of which
+    is monotonic in the control parameter and at least one of which may exhibit an
     extremum
-  - A phase-diagram-style regime map in the tunable-parameter space delineating where the extremum exists,
-    vanishes, or changes character
-  - Ordering constraints on the temperatures of co-occurring extrema in the factor set
+  - Ability to independently compute or simulate each factor across the control-parameter
+    range
+  - A tunable structural parameter (e.g., interaction strength, order parameter) that
+    smoothly interpolates between regimes with and without the target extremum
+  produces:
+  - Causal attribution of the extremum in the composite observable to the specific
+    factor exhibiting the extremum
+  - A phase-diagram-style regime map in the tunable-parameter space delineating where
+    the extremum exists, vanishes, or changes character
+  - Ordering constraints on the temperatures of co-occurring extrema in the factor
+    set
   conflicts_with:
-  - Systems where the target extremum arises from a mechanism outside the decomposed factor set (e.g.,
-    additional transport channels not captured by the Bridgman variables)
-  - Regimes where monotonic factors are non-monotonic, destroying the attribution logic
-  - Coarse-grained models that omit degrees of freedom contributing to the extremum-bearing factor
+  - Systems where the target extremum arises from a mechanism outside the decomposed
+    factor set (e.g., additional transport channels not captured by the Bridgman variables)
+  - Regimes where monotonic factors are non-monotonic, destroying the attribution
+    logic
+  - Coarse-grained models that omit degrees of freedom contributing to the extremum-bearing
+    factor
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a composite observable into a product of factors, identify which factors are
-    monotonic and which may be extremal in the control parameter, attribute any extremum in the composite
-    to the extremal factor, and validate by smoothly tuning a structural order parameter to interpolate
-    between regimes with and without the extremum.
+  abstract_form: 'Decompose a composite observable into a product of factors, identify
+    which factors are monotonic and which may be extremal in the control parameter,
+    attribute any extremum in the composite to the extremal factor, and validate by
+    smoothly tuning a structural order parameter to interpolate between regimes with
+    and without the extremum.
 
     '
-  before_state: 'A composite observable exhibits an anomalous extremum (maximum or minimum) as a function
-    of a control parameter, but the microscopic origin of the extremum is unknown; multiple candidate
-    factors contribute multiplicatively, and no controlled way exists to isolate which factor drives the
-    anomaly.
+  before_state: 'A composite observable exhibits an anomalous extremum (maximum or
+    minimum) as a function of a control parameter, but the microscopic origin of the
+    extremum is unknown; multiple candidate factors contribute multiplicatively, and
+    no controlled way exists to isolate which factor drives the anomaly.
 
     '
-  obstacle: 'The composite observable''s extremum is confounded by monotonic factors that shift its location
-    but cannot create or destroy it; without a model or parameter that eliminates the candidate extremal
-    factor, one cannot perform the necessary counterfactual test (remove the candidate → does the extremum
-    vanish?).
+  obstacle: 'The composite observable''s extremum is confounded by monotonic factors
+    that shift its location but cannot create or destroy it; without a model or parameter
+    that eliminates the candidate extremal factor, one cannot perform the necessary
+    counterfactual test (remove the candidate → does the extremum vanish?).
 
     '
-  transformation: '(1) Express the observable as a product of factors via a known scaling relation. (2)
-    Classify each factor as monotonic or potentially extremal in the control parameter. (3) Argue that
-    extrema in the composite can only originate from extremal factors. (4) Survey a set of models or parameter
-    values, correlating presence/absence of the composite extremum with presence/absence of the candidate
-    factor extremum. (5) Introduce a continuous structural order parameter that smoothly interpolates
-    between regimes, mapping out a regime diagram of extremum existence.
+  transformation: '(1) Express the observable as a product of factors via a known
+    scaling relation. (2) Classify each factor as monotonic or potentially extremal
+    in the control parameter. (3) Argue that extrema in the composite can only originate
+    from extremal factors. (4) Survey a set of models or parameter values, correlating
+    presence/absence of the composite extremum with presence/absence of the candidate
+    factor extremum. (5) Introduce a continuous structural order parameter that smoothly
+    interpolates between regimes, mapping out a regime diagram of extremum existence.
 
     '
-  invariant_exploited: 'Monotonic factors in a product cannot create or destroy an extremum—they only
-    shift its location; therefore the existence (not position) of an extremum in the composite is invariantly
-    tied to the existence of an extremum in the non-monotonic factor.
+  invariant_exploited: 'Monotonic factors in a product cannot create or destroy an
+    extremum—they only shift its location; therefore the existence (not position)
+    of an extremum in the composite is invariantly tied to the existence of an extremum
+    in the non-monotonic factor.
 
     '
-  cost_paid: 'Requires accurate computation of each factor independently (often expensive simulations);
-    the scaling relation used for decomposition may underestimate absolute magnitudes (10–40% error observed);
-    coarse-grained models may omit degrees of freedom bearing the extremum, requiring multiple model families
-    for validation.
+  cost_paid: 'Requires accurate computation of each factor independently (often expensive
+    simulations); the scaling relation used for decomposition may underestimate absolute
+    magnitudes (10–40% error observed); coarse-grained models may omit degrees of
+    freedom bearing the extremum, requiring multiple model families for validation.
 
     '
   preconditions:
-  - The composite observable must be expressible as a product (or sum) of factors that are individually
-    computable or simulable
-  - At least one factor must be monotonic in the control parameter over the relevant range
-  - A structural order parameter must exist that smoothly tunes the system between regimes with and without
-    the target extremum
+  - The composite observable must be expressible as a product (or sum) of factors
+    that are individually computable or simulable
+  - At least one factor must be monotonic in the control parameter over the relevant
+    range
+  - A structural order parameter must exist that smoothly tunes the system between
+    regimes with and without the target extremum
   failure_modes:
-  - The extremum arises from a mechanism outside the decomposed factor set (e.g., an additional transport
-    channel), so the attribution is wrong or incomplete
-  - A factor assumed monotonic is in fact non-monotonic in a sub-range, creating spurious extrema in the
-    composite
-  - The scaling relation used for decomposition breaks down in certain regimes (e.g., high-temperature
-    limit), invalidating the factor analysis
-  - The structural order parameter does not cleanly separate the relevant microscopic mechanism, producing
-    ambiguous regime boundaries
+  - The extremum arises from a mechanism outside the decomposed factor set (e.g.,
+    an additional transport channel), so the attribution is wrong or incomplete
+  - A factor assumed monotonic is in fact non-monotonic in a sub-range, creating spurious
+    extrema in the composite
+  - The scaling relation used for decomposition breaks down in certain regimes (e.g.,
+    high-temperature limit), invalidating the factor analysis
+  - The structural order parameter does not cleanly separate the relevant microscopic
+    mechanism, producing ambiguous regime boundaries
 sources:
 - id: ARXIV-2404.17650
   title: Thermodynamic Origin of Water's Thermal Conductivity Maximum
@@ -195,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,138 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 426fbe57ee1d928cc1c54bca2a9c13189ed88c36db481d904201e36b15ff5f17
-one_sentence_insight: DMRG tames exponentially large quantum many-body Hilbert spaces by keeping only
-  the block eigenstates that carry the most entanglement, measured by dominant reduced-density-matrix
-  eigenvalues.
-the_trick: Build the quantum system one site at a time, compute the reduced density matrix of each block
-  by tracing out the environment, and retain only the M_S eigenstates with the largest eigenvalues w_alpha.
-  The discarded weight epsilon_rho = 1 - sum(w_alpha) directly bounds the error in local observables like
-  energy and magnetization, giving a controlled polynomial-cost approximation whose accuracy is governed
-  by the entanglement spectrum.
-counterfactual: Without density-matrix truncation, one would face the exponential wall of exact diagonalization,
-  making strongly correlated one-dimensional chains beyond a few dozen sites intractable. There would
-  be no principled criterion for choosing which block states matter, so any fixed-size basis would either
-  lose critical correlations or become computationally hopeless.
+one_sentence_insight: DMRG tames exponentially large quantum many-body Hilbert spaces
+  by keeping only the block eigenstates that carry the most entanglement, measured
+  by dominant reduced-density-matrix eigenvalues.
+the_trick: Build the quantum system one site at a time, compute the reduced density
+  matrix of each block by tracing out the environment, and retain only the M_S eigenstates
+  with the largest eigenvalues w_alpha. The discarded weight epsilon_rho = 1 - sum(w_alpha)
+  directly bounds the error in local observables like energy and magnetization, giving
+  a controlled polynomial-cost approximation whose accuracy is governed by the entanglement
+  spectrum.
+counterfactual: Without density-matrix truncation, one would face the exponential
+  wall of exact diagonalization, making strongly correlated one-dimensional chains
+  beyond a few dozen sites intractable. There would be no principled criterion for
+  choosing which block states matter, so any fixed-size basis would either lose critical
+  correlations or become computationally hopeless.
 enabling_conditions:
-- One-dimensional or quasi-one-dimensional geometry where entanglement entropy obeys an area law (bounded
-  or logarithmically growing), keeping the required number of states M manageable
-- Gapped or near-critical systems where density-matrix eigenvalues decay exponentially or at least polynomially,
-  so a modest M captures most of the weight
-- Conserved quantum numbers (particle number, magnetization, parity) that decompose the Hilbert space
-  into smaller symmetry sectors
-- Availability of a good initial guess from the previous DMRG step to accelerate iterative diagonalization
+- One-dimensional or quasi-one-dimensional geometry where entanglement entropy obeys
+  an area law (bounded or logarithmically growing), keeping the required number of
+  states M manageable
+- Gapped or near-critical systems where density-matrix eigenvalues decay exponentially
+  or at least polynomially, so a modest M captures most of the weight
+- Conserved quantum numbers (particle number, magnetization, parity) that decompose
+  the Hilbert space into smaller symmetry sectors
+- Availability of a good initial guess from the previous DMRG step to accelerate iterative
+  diagonalization
 problem_structure:
-  objects: A one-dimensional lattice of N_site quantum sites, each with d local states (e.g., 4 for the
-    Hubbard model). The global state is a vector in a tensor-product Hilbert space of dimension d^N_site.
-    Blocks of contiguous sites are described by reduced bases of M_S states, and local operators act on
-    individual sites.
-  unknown: The low-energy eigenstates (ground state and low-lying excitations) of the many-body Hamiltonian,
-    along with expectation values of local observables such as energy, magnetization, and correlation
-    functions.
-  constraints: The full Hilbert space grows as d^N_site, which is astronomically large for moderate N_site.
-    The method must work in real space with a linear block-growth prescription, adding one site at a time.
-    Conserved quantum numbers must be respected. The truncation must preserve system-environment entanglement
-    as much as possible.
-  objective: Approximate the ground state (and low-lying excitations) of a strongly correlated quantum
-    many-body Hamiltonian to controlled accuracy, with the error bounded by the discarded density-matrix
-    weight epsilon_rho, while keeping computational cost polynomial in system size.
-  regime: One-dimensional strongly correlated quantum lattice models (Hubbard, Heisenberg, and similar
-    tight-binding chains) at arbitrary filling and coupling, in the thermodynamic or large-finite-size
-    limit. Performance degrades at criticality (gapless systems) and breaks down for two-dimensional systems
-    where entanglement entropy grows extensively.
-  invariants: The reduced density matrices of system and environment share the same eigenvalue spectrum
-    (Schmidt decomposition). The trace of each reduced density matrix equals one. The discarded weight
-    epsilon_rho = 1 - sum of kept eigenvalues is the fundamental error measure. Conserved quantum numbers
-    (total particle number, total spin, parity) remain fixed throughout the algorithm.
+  objects: A one-dimensional lattice of N_site quantum sites, each with d local states
+    (e.g., 4 for the Hubbard model). The global state is a vector in a tensor-product
+    Hilbert space of dimension d^N_site. Blocks of contiguous sites are described
+    by reduced bases of M_S states, and local operators act on individual sites.
+  unknown: The low-energy eigenstates (ground state and low-lying excitations) of
+    the many-body Hamiltonian, along with expectation values of local observables
+    such as energy, magnetization, and correlation functions.
+  constraints: The full Hilbert space grows as d^N_site, which is astronomically large
+    for moderate N_site. The method must work in real space with a linear block-growth
+    prescription, adding one site at a time. Conserved quantum numbers must be respected.
+    The truncation must preserve system-environment entanglement as much as possible.
+  objective: Approximate the ground state (and low-lying excitations) of a strongly
+    correlated quantum many-body Hamiltonian to controlled accuracy, with the error
+    bounded by the discarded density-matrix weight epsilon_rho, while keeping computational
+    cost polynomial in system size.
+  regime: One-dimensional strongly correlated quantum lattice models (Hubbard, Heisenberg,
+    and similar tight-binding chains) at arbitrary filling and coupling, in the thermodynamic
+    or large-finite-size limit. Performance degrades at criticality (gapless systems)
+    and breaks down for two-dimensional systems where entanglement entropy grows extensively.
+  invariants: The reduced density matrices of system and environment share the same
+    eigenvalue spectrum (Schmidt decomposition). The trace of each reduced density
+    matrix equals one. The discarded weight epsilon_rho = 1 - sum of kept eigenvalues
+    is the fundamental error measure. Conserved quantum numbers (total particle number,
+    total spin, parity) remain fixed throughout the algorithm.
 failed_attempts:
 - approach: Exact diagonalization of the full many-body Hamiltonian
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The Hilbert space dimension grows as 4^N_site for a one-dimensional chain with four local
-    states per site, which becomes astronomically large for even moderate chain lengths, making exact
-    solution hopeless beyond a few dozen sites.
+  why_it_failed: The Hilbert space dimension grows as 4^N_site for a one-dimensional
+    chain with four local states per site, which becomes astronomically large for
+    even moderate chain lengths, making exact solution hopeless beyond a few dozen
+    sites.
   span: s:002
-- approach: Standard real-space renormalization group (RG) with energy-cutoff block decimation
+- approach: Standard real-space renormalization group (RG) with energy-cutoff block
+    decimation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Traditional RG methods rely on an ultraviolet or infrared energy cutoff in the degrees
-    of freedom and use exponentially fast block doubling, which lacks a principled criterion for selecting
-    which block states are most important for describing the full system in its thermodynamic-limit environment.
+  why_it_failed: Traditional RG methods rely on an ultraviolet or infrared energy
+    cutoff in the degrees of freedom and use exponentially fast block doubling, which
+    lacks a principled criterion for selecting which block states are most important
+    for describing the full system in its thermodynamic-limit environment.
   span: s:004
 - approach: Linear block growth without density-matrix truncation criterion
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Even with linear single-site growth, the Hilbert space at each step scales as M_S times
-    d_local, and without a principled way to choose which M_S block states to keep, the method would either
-    lose critical information about the environment or become intractable.
+  why_it_failed: Even with linear single-site growth, the Hilbert space at each step
+    scales as M_S times d_local, and without a principled way to choose which M_S
+    block states to keep, the method would either lose critical information about
+    the environment or become intractable.
   span: s:005
 operator_interface:
   requires:
-  - A tensor-product or block-product state space admitting a bipartition into system and environment
-  - A Hamiltonian or cost operator expressible on the combined system-plus-environment space
+  - A tensor-product or block-product state space admitting a bipartition into system
+    and environment
+  - A Hamiltonian or cost operator expressible on the combined system-plus-environment
+    space
   - A tunable truncation dimension M_S controlling the retained subspace size
   - A ground-state or low-energy target accessible via variational minimization
   produces:
-  - A truncated low-dimensional basis {|m_S>} spanning the dominant entanglement subspace of the system
-    block
+  - A truncated low-dimensional basis {|m_S>} spanning the dominant entanglement subspace
+    of the system block
   - A quantitative error bound epsilon_rho = 1 - sum(w_alpha) on local observables
-  - A polynomial-cost approximate ground state whose accuracy is governed by the entanglement spectrum
-    decay profile
+  - A polynomial-cost approximate ground state whose accuracy is governed by the entanglement
+    spectrum decay profile
   conflicts_with:
-  - Systems whose entanglement spectrum decays polynomially or not at all (critical/gapless systems in
-    the thermodynamic limit)
-  - Spatial dimensionalities >= 2 where required bond dimension grows exponentially with system size
-  - Problems where the relevant physics resides in states with small density-matrix eigenvalues (low entanglement
-    with environment)
+  - Systems whose entanglement spectrum decays polynomially or not at all (critical/gapless
+    systems in the thermodynamic limit)
+  - Spatial dimensionalities >= 2 where required bond dimension grows exponentially
+    with system size
+  - Problems where the relevant physics resides in states with small density-matrix
+    eigenvalues (low entanglement with environment)
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Project an exponentially large bipartite state space onto the low-rank subspace spanned
-    by the dominant eigenvectors of the reduced density matrix, retaining only states that carry the most
-    entanglement with the traced-out environment.
+  abstract_form: 'Project an exponentially large bipartite state space onto the low-rank
+    subspace spanned by the dominant eigenvectors of the reduced density matrix, retaining
+    only states that carry the most entanglement with the traced-out environment.
 
     '
-  before_state: 'A bipartite quantum (or tensor) system with a Hilbert space whose dimension grows exponentially
-    with subsystem size, represented in an untruncated product basis of system and environment blocks.
+  before_state: 'A bipartite quantum (or tensor) system with a Hilbert space whose
+    dimension grows exponentially with subsystem size, represented in an untruncated
+    product basis of system and environment blocks.
 
     '
-  obstacle: 'The full Hilbert space dimension scales as d^L for L subsystems of local dimension d, making
-    exact diagonalization or full variational optimization intractable beyond modest L; no principled
-    criterion existed for which block states to retain in a linear-growth real-space scheme.
+  obstacle: 'The full Hilbert space dimension scales as d^L for L subsystems of local
+    dimension d, making exact diagonalization or full variational optimization intractable
+    beyond modest L; no principled criterion existed for which block states to retain
+    in a linear-growth real-space scheme.
 
     '
-  transformation: '(1) Construct the Hamiltonian on the combined system-plus-environment superblock in
-    the product basis. (2) Diagonalize to obtain the ground state |psi>. (3) Trace out the environment
-    to form the reduced density matrix rho_S = Tr_E(|psi><psi|). (4) Eigendecompose rho_S and retain only
-    the M_S eigenstates with largest eigenvalues w_alpha, discarding weight epsilon_rho = 1 - sum_{alpha=1}^{M_S}
-    w_alpha. (5) Repeat via back-and-forth sweeps to refine the basis at every block size.
+  transformation: '(1) Construct the Hamiltonian on the combined system-plus-environment
+    superblock in the product basis. (2) Diagonalize to obtain the ground state |psi>.
+    (3) Trace out the environment to form the reduced density matrix rho_S = Tr_E(|psi><psi|).
+    (4) Eigendecompose rho_S and retain only the M_S eigenstates with largest eigenvalues
+    w_alpha, discarding weight epsilon_rho = 1 - sum_{alpha=1}^{M_S} w_alpha. (5)
+    Repeat via back-and-forth sweeps to refine the basis at every block size.
 
     '
-  invariant_exploited: 'Schmidt decomposition guarantees that the system and environment reduced density
-    matrices share the same eigenvalue spectrum {w_alpha}; the discarded weight epsilon_rho directly bounds
-    the error in any local observable, providing a rigorous, computable error control for the truncation.
+  invariant_exploited: 'Schmidt decomposition guarantees that the system and environment
+    reduced density matrices share the same eigenvalue spectrum {w_alpha}; the discarded
+    weight epsilon_rho directly bounds the error in any local observable, providing
+    a rigorous, computable error control for the truncation.
 
     '
-  cost_paid: 'Approximation error bounded by epsilon_rho (discarded density-matrix weight); computational
-    cost O(M_S^3 * d_local) per sweep step for diagonalization and O(M_S^3) per operator update; required
-    bond dimension M_S grows exponentially with system size for gapless (critical) systems and for spatial
-    dimension >= 2, recovering exponential cost in those regimes.
+  cost_paid: 'Approximation error bounded by epsilon_rho (discarded density-matrix
+    weight); computational cost O(M_S^3 * d_local) per sweep step for diagonalization
+    and O(M_S^3) per operator update; required bond dimension M_S grows exponentially
+    with system size for gapless (critical) systems and for spatial dimension >= 2,
+    recovering exponential cost in those regimes.
 
     '
   preconditions:
-  - The state space admits a linear (one-site-at-a-time) bipartition into system and environment blocks
-  - The target state has an entanglement spectrum whose eigenvalues decay rapidly enough that a modest
-    M_S captures the relevant physics (satisfied for gapped 1D systems)
-  - Local observables of interest are few-site operators whose expectation values are bounded by the discarded
-    weight
-  - A variational ground-state search (e.g., Lanczos, DMRG sweep) is available on the combined superblock
+  - The state space admits a linear (one-site-at-a-time) bipartition into system and
+    environment blocks
+  - The target state has an entanglement spectrum whose eigenvalues decay rapidly
+    enough that a modest M_S captures the relevant physics (satisfied for gapped 1D
+    systems)
+  - Local observables of interest are few-site operators whose expectation values
+    are bounded by the discarded weight
+  - A variational ground-state search (e.g., Lanczos, DMRG sweep) is available on
+    the combined superblock
   failure_modes:
-  - At quantum criticality the entanglement entropy S_L ~ (c/6) log L diverges with block length, requiring
-    M_S to grow polynomially or faster, degrading accuracy by orders of magnitude
-  - In spatial dimension >= 2 the entanglement across a bipartition scales with boundary area, forcing
-    M_S to grow exponentially with system width
-  - Metastable states near first-order phase transitions can trap the iterative sweep in local minima
-  - Momentum is not a good quantum number in real-space truncation, preventing exploitation of translational
-    symmetry in the truncated basis
+  - At quantum criticality the entanglement entropy S_L ~ (c/6) log L diverges with
+    block length, requiring M_S to grow polynomially or faster, degrading accuracy
+    by orders of magnitude
+  - In spatial dimension >= 2 the entanglement across a bipartition scales with boundary
+    area, forcing M_S to grow exponentially with system width
+  - Metastable states near first-order phase transitions can trap the iterative sweep
+    in local minima
+  - Momentum is not a good quantum number in real-space truncation, preventing exploitation
+    of translational symmetry in the truncated basis
 sources:
 - id: W2154815292
   title: The density-matrix renormalization group
@@ -190,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

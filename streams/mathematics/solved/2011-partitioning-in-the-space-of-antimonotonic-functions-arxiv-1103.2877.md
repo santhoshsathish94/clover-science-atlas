@@ -12,117 +12,133 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 31181cb22ddb33b552291bca2aa7a3109dfe9a4a24e219c6db2000854f8cacf6
-one_sentence_insight: Antimonotonic function spaces on a finite set decompose into disjoint intervals
-  built from lower-dimensional pieces via join and external product operators, enabling recursive enumeration.
-the_trick: Introduce an external product operator × that combines antimonotonic functions from disjoint
-  blocks into a well-defined upper boundary, then pair it with the join operator ∨ to form closed intervals
-  [∨{κ_S}, ×{κ_S}] that partition the full space without overlap or gaps. Because the blocks are disjoint,
-  projection conditions that would otherwise create empty intervals never arise, so every interval is
-  nonempty and the partition is exact.
-counterfactual: Without the external product ×, there is no algebraic operation to construct a well-defined
-  upper boundary from lower-dimensional antimonotonic pieces, so the interval decomposition collapses
-  entirely. Any attempt to use overlapping blocks instead of a partition produces empty intervals where
-  projection mismatch conditions destroy the partition property.
+one_sentence_insight: Antimonotonic function spaces on a finite set decompose into
+  disjoint intervals built from lower-dimensional pieces via join and external product
+  operators, enabling recursive enumeration.
+the_trick: Introduce an external product operator × that combines antimonotonic functions
+  from disjoint blocks into a well-defined upper boundary, then pair it with the join
+  operator ∨ to form closed intervals [∨{κ_S}, ×{κ_S}] that partition the full space
+  without overlap or gaps. Because the blocks are disjoint, projection conditions
+  that would otherwise create empty intervals never arise, so every interval is nonempty
+  and the partition is exact.
+counterfactual: Without the external product ×, there is no algebraic operation to
+  construct a well-defined upper boundary from lower-dimensional antimonotonic pieces,
+  so the interval decomposition collapses entirely. Any attempt to use overlapping
+  blocks instead of a partition produces empty intervals where projection mismatch
+  conditions destroy the partition property.
 enabling_conditions:
-- The partition σ of N must consist of pairwise disjoint blocks, eliminating projection-mismatch conditions
-  that create empty intervals.
-- The external product × must be associative, commutative, and idempotent with a neutral element so it
-  composes cleanly across multiple blocks.
-- The descent property must guarantee that sub-intervals are strictly smaller, ensuring recursive termination.
+- The partition σ of N must consist of pairwise disjoint blocks, eliminating projection-mismatch
+  conditions that create empty intervals.
+- The external product × must be associative, commutative, and idempotent with a neutral
+  element so it composes cleanly across multiple blocks.
+- The descent property must guarantee that sub-intervals are strictly smaller, ensuring
+  recursive termination.
 problem_structure:
-  objects: Antimonotonic functions on a finite set N, equivalently antichains of subsets of N, partially
-    ordered by the containment relation α ≤ β iff every set in α is contained in some set in β.
-  unknown: Exact cardinality |AMT(n)| (the Dedekind number) and a complete enumeration of all antichains
-    on N.
-  constraints: Antichains on N cannot be naively factored into antichains on smaller subsets without losing
-    interaction information between elements; overlapping block decompositions produce empty intervals
-    due to projection mismatch conditions.
-  objective: A recursive partition of the antimonotonic function space into disjoint intervals, yielding
-    exact counting formulas and an enumeration algorithm linear in output size.
-  regime: Finite combinatorics on sets of size n where Dedekind numbers grow doubly-exponentially; exact
-    values known only for n ≤ 8.
-  invariants: The join ∨ and external product × operators preserve projections onto each disjoint block
-    independently, guaranteeing that distinct families {κ_S} produce disjoint intervals regardless of
-    the choice of partition σ.
+  objects: Antimonotonic functions on a finite set N, equivalently antichains of subsets
+    of N, partially ordered by the containment relation α ≤ β iff every set in α is
+    contained in some set in β.
+  unknown: Exact cardinality |AMT(n)| (the Dedekind number) and a complete enumeration
+    of all antichains on N.
+  constraints: Antichains on N cannot be naively factored into antichains on smaller
+    subsets without losing interaction information between elements; overlapping block
+    decompositions produce empty intervals due to projection mismatch conditions.
+  objective: A recursive partition of the antimonotonic function space into disjoint
+    intervals, yielding exact counting formulas and an enumeration algorithm linear
+    in output size.
+  regime: Finite combinatorics on sets of size n where Dedekind numbers grow doubly-exponentially;
+    exact values known only for n ≤ 8.
+  invariants: The join ∨ and external product × operators preserve projections onto
+    each disjoint block independently, guaranteeing that distinct families {κ_S} produce
+    disjoint intervals regardless of the choice of partition σ.
 failed_attempts:
-- approach: Asymptotic and entropy-based bounding (Kleitman 1969, Kleitman–Markowsky 1975, Korshunov 1981,
-    Kahn 2002)
+- approach: Asymptotic and entropy-based bounding (Kleitman 1969, Kleitman–Markowsky
+    1975, Korshunov 1981, Kahn 2002)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These approaches yield asymptotic upper bounds like (1+O((log n)/n))·C(n,⌊n/2⌋) but provide
-    no recursive algebraic structure for exact counting or enumeration, leaving the Dedekind number problem
-    unresolved for exact values.
+  why_it_failed: These approaches yield asymptotic upper bounds like (1+O((log n)/n))·C(n,⌊n/2⌋)
+    but provide no recursive algebraic structure for exact counting or enumeration,
+    leaving the Dedekind number problem unresolved for exact values.
   span: s:013
 - approach: Naive decomposition using overlapping subsets of N
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: When two blocks S₁ and S₂ overlap, the projection mismatch condition π_{S₁∩S₂}(κ_{S₁})
-    ≠ π_{S₁∩S₂}(κ_{S₂}) can make intervals empty, destroying the partition property entirely.
+  why_it_failed: When two blocks S₁ and S₂ overlap, the projection mismatch condition
+    π_{S₁∩S₂}(κ_{S₁}) ≠ π_{S₁∩S₂}(κ_{S₂}) can make intervals empty, destroying the
+    partition property entirely.
   span: s:003
 - approach: Decomposition without an external product operator
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Without an algebraic operator that cleanly separates contributions from disjoint subsets
-    while preserving antichain structure, any decomposition produces overlapping or empty intervals, making
-    recursive counting impossible.
+  why_it_failed: Without an algebraic operator that cleanly separates contributions
+    from disjoint subsets while preserving antichain structure, any decomposition
+    produces overlapping or empty intervals, making recursive counting impossible.
   span: s:004
 operator_interface:
   requires:
   - A partially ordered set with well-defined join (sup) and meet (inf) operations
   - A projection operator mapping elements to sub-domains while preserving order
   - A partition of the domain into disjoint blocks (not overlapping subsets)
-  - An external product operator that combines sub-domain elements into a well-defined upper boundary
+  - An external product operator that combines sub-domain elements into a well-defined
+    upper boundary
   produces:
   - A disjoint partition of the original poset into intervals [join, external_product]
   - A recursive enumeration scheme whose complexity is linear in output size
   - Counting recursion formulas for the cardinality of the poset
   conflicts_with:
-  - Overlapping partition blocks produce empty intervals, destroying the partition property
-  - Nested (non-antimonotonic) collection of subsets causes degeneracy where one block's choice constrains
-    another's to a single value
+  - Overlapping partition blocks produce empty intervals, destroying the partition
+    property
+  - Nested (non-antimonotonic) collection of subsets causes degeneracy where one block's
+    choice constrains another's to a single value
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A partially ordered set is partitioned into disjoint intervals by decomposing the domain
-    into disjoint blocks, forming lower-bound elements via join and upper-bound elements via an external
-    product of lower-dimensional pieces, then recursing on sub-intervals.
+  abstract_form: 'A partially ordered set is partitioned into disjoint intervals by
+    decomposing the domain into disjoint blocks, forming lower-bound elements via
+    join and upper-bound elements via an external product of lower-dimensional pieces,
+    then recursing on sub-intervals.
 
     '
-  before_state: 'A large partially ordered set (lattice of antichain-type functions) on a domain N with
-    no simple product structure, making direct enumeration or counting intractable.
+  before_state: 'A large partially ordered set (lattice of antichain-type functions)
+    on a domain N with no simple product structure, making direct enumeration or counting
+    intractable.
 
     '
-  obstacle: 'The poset lacks a natural factorization: any attempt to split contributions from overlapping
-    sub-domains produces empty or overlapping intervals because interaction conditions between sub-domain
-    projections can collapse the decomposition.
+  obstacle: 'The poset lacks a natural factorization: any attempt to split contributions
+    from overlapping sub-domains produces empty or overlapping intervals because interaction
+    conditions between sub-domain projections can collapse the decomposition.
 
     '
-  transformation: 'Choose a partition σ of the domain into disjoint blocks. For each tuple of lower-dimensional
-    elements, form the interval [∨{κ_S}, ×{κ_S}] where ∨ is the join (least upper bound) and × is the
-    external product (largest element whose projections are bounded by the given pieces). These intervals
-    are nonempty and pairwise disjoint, partitioning the full poset. Recurse on sub-intervals by further
-    splitting on disjoint subsets where projections differ.
+  transformation: 'Choose a partition σ of the domain into disjoint blocks. For each
+    tuple of lower-dimensional elements, form the interval [∨{κ_S}, ×{κ_S}] where
+    ∨ is the join (least upper bound) and × is the external product (largest element
+    whose projections are bounded by the given pieces). These intervals are nonempty
+    and pairwise disjoint, partitioning the full poset. Recurse on sub-intervals by
+    further splitting on disjoint subsets where projections differ.
 
     '
-  invariant_exploited: 'The join and external product operators respect projections onto each block independently,
-    guaranteeing that distinct tuples of block-elements yield disjoint intervals (orthogonality of the
-    coordinate system).
+  invariant_exploited: 'The join and external product operators respect projections
+    onto each block independently, guaranteeing that distinct tuples of block-elements
+    yield disjoint intervals (orthogonality of the coordinate system).
 
     '
-  cost_paid: 'Enumeration complexity is |sp(ω)| × output_size, which is essentially linear in output but
-    the output itself is double-exponential in domain size (Dedekind-number growth).
+  cost_paid: 'Enumeration complexity is |sp(ω)| × output_size, which is essentially
+    linear in output but the output itself is double-exponential in domain size (Dedekind-number
+    growth).
 
     '
   preconditions:
   - The domain must be partitioned into pairwise disjoint blocks (no overlaps allowed)
   - The poset must admit well-defined join, meet, and projection operations
-  - The external product must be associative, commutative, and idempotent with a neutral element
-  - A descent property must hold ensuring sub-intervals are strictly smaller than the parent
+  - The external product must be associative, commutative, and idempotent with a neutral
+    element
+  - A descent property must hold ensuring sub-intervals are strictly smaller than
+    the parent
   failure_modes:
-  - Overlapping partition blocks cause projection-mismatch conditions that produce empty intervals, destroying
-    the partition
-  - Non-disjoint (nested) block collections cause degeneracy where one block's element has no freedom
-    once another is chosen
-  - The decomposition does not extend to non-lattice structures lacking join/meet operations
+  - Overlapping partition blocks cause projection-mismatch conditions that produce
+    empty intervals, destroying the partition
+  - Non-disjoint (nested) block collections cause degeneracy where one block's element
+    has no freedom once another is chosen
+  - The decomposition does not extend to non-lattice structures lacking join/meet
+    operations
 sources:
 - id: ARXIV-1103.2877
   title: Partitioning in the space of antimonotonic functions
@@ -168,6 +184,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

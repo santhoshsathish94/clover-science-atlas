@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-2724746
 kind: solved_problem
-title: Metabolomic profiles delineate potential role for sarcosine in prostate cancer progression
+title: Metabolomic profiles delineate potential role for sarcosine in prostate cancer
+  progression
 year: 2009
 streams:
 - biology-genetics
@@ -12,151 +13,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0a31fa38dd33392c71b0a99b0e3641041e4159a9ae3c95ce3f87d71fecee1932
-one_sentence_insight: Sarcosine, a simple N-methyl derivative of glycine, is progressively elevated in
-  prostate cancer tissue and urine during metastasis and undetectable in benign prostate.
-the_trick: The team combined unbiased high-throughput LC/GC-MS metabolomic profiling across 262 clinical
-  samples spanning tissue, urine, and plasma with targeted isotope-dilution GC/MS validation in an independent
-  cohort, then used RNAi-mediated knockdown of GNMT and SARDH to causally link the sarcosine metabolic
-  pathway to cell invasion. The tissue-first discovery strategy was essential because liquid biopsies
-  alone produced prohibitively high false-discovery rates.
-counterfactual: Without the unbiased tissue-level metabolomic screen, sarcosine would never have surfaced
-  as a candidate biomarker, since plasma and urine profiling alone yielded FDRs of 99% and 64% respectively.
-  The causal mechanistic link to invasion via GNMT/SARDH knockdown would also remain unestablished without
-  the RNAi experiments.
+one_sentence_insight: Sarcosine, a simple N-methyl derivative of glycine, is progressively
+  elevated in prostate cancer tissue and urine during metastasis and undetectable
+  in benign prostate.
+the_trick: The team combined unbiased high-throughput LC/GC-MS metabolomic profiling
+  across 262 clinical samples spanning tissue, urine, and plasma with targeted isotope-dilution
+  GC/MS validation in an independent cohort, then used RNAi-mediated knockdown of
+  GNMT and SARDH to causally link the sarcosine metabolic pathway to cell invasion.
+  The tissue-first discovery strategy was essential because liquid biopsies alone
+  produced prohibitively high false-discovery rates.
+counterfactual: Without the unbiased tissue-level metabolomic screen, sarcosine would
+  never have surfaced as a candidate biomarker, since plasma and urine profiling alone
+  yielded FDRs of 99% and 64% respectively. The causal mechanistic link to invasion
+  via GNMT/SARDH knockdown would also remain unestablished without the RNAi experiments.
 enabling_conditions:
-- Unbiased high-throughput LC/GC-MS metabolomic profiling capable of quantifying 1126 metabolites across
-  diverse biospecimen types
-- Tissue-level discovery strategy that overcomes the noise floor of liquid biopsies (plasma and urine)
-- Isotope-dilution GC/MS with femtomole-level sensitivity (LOD = 10 fmol) for targeted validation in independent
-  cohorts
-- RNAi knockdown tools for GNMT and SARDH to establish causal (not merely correlative) links between sarcosine
-  metabolism and cell invasion
-- ChIP-seq capability to map AR and ERG transcriptional regulation of the sarcosine pathway enzymes
+- Unbiased high-throughput LC/GC-MS metabolomic profiling capable of quantifying 1126
+  metabolites across diverse biospecimen types
+- Tissue-level discovery strategy that overcomes the noise floor of liquid biopsies
+  (plasma and urine)
+- Isotope-dilution GC/MS with femtomole-level sensitivity (LOD = 10 fmol) for targeted
+  validation in independent cohorts
+- RNAi knockdown tools for GNMT and SARDH to establish causal (not merely correlative)
+  links between sarcosine metabolism and cell invasion
+- ChIP-seq capability to map AR and ERG transcriptional regulation of the sarcosine
+  pathway enzymes
 problem_structure:
-  objects: Metabolite concentration profiles (1126 quantified metabolites) measured across three biospecimen
-    compartments (tissue, urine, plasma) from 262 clinical samples spanning benign prostate, localized
-    cancer, and metastatic disease.
-  unknown: The set of metabolic signatures (specific metabolites and their enzymatic pathways) that robustly
-    distinguish benign prostate tissue from cancerous and metastatic states, and whether any identified
-    metabolite plays a causal role in invasion.
-  constraints: Only 10.6% of metabolites are shared across biospecimen types, creating a severe cross-compartment
-    identifiability problem. Liquid biopsies (plasma, urine) suffer from high noise floors that inflate
-    false-discovery rates. Even negative needle biopsies do not reliably rule out cancer due to sampling
-    variability.
-  objective: Identify a minimal set of metabolites with progressive, statistically robust elevation across
-    the benign-to-metastatic disease axis, validate them in independent cohorts, and establish mechanistic
-    causation for their role in cancer cell invasion.
-  regime: Clinical metabolomics regime with small-to-moderate sample sizes (42 tissue samples in discovery,
-    89 in validation), high-dimensional metabolite space (626–1126 features), and noisy liquid biospecimens
-    requiring tissue-first anchoring.
-  invariants: Sarcosine is undetectable in benign prostate tissue across all samples; the GNMT-to-SARDH
-    enzymatic axis governs sarcosine steady-state concentration; AR and ERG transcription factors directly
-    regulate GNMT and SARDH promoters, coupling androgen/ETS signaling to sarcosine metabolism.
+  objects: Metabolite concentration profiles (1126 quantified metabolites) measured
+    across three biospecimen compartments (tissue, urine, plasma) from 262 clinical
+    samples spanning benign prostate, localized cancer, and metastatic disease.
+  unknown: The set of metabolic signatures (specific metabolites and their enzymatic
+    pathways) that robustly distinguish benign prostate tissue from cancerous and
+    metastatic states, and whether any identified metabolite plays a causal role in
+    invasion.
+  constraints: Only 10.6% of metabolites are shared across biospecimen types, creating
+    a severe cross-compartment identifiability problem. Liquid biopsies (plasma, urine)
+    suffer from high noise floors that inflate false-discovery rates. Even negative
+    needle biopsies do not reliably rule out cancer due to sampling variability.
+  objective: Identify a minimal set of metabolites with progressive, statistically
+    robust elevation across the benign-to-metastatic disease axis, validate them in
+    independent cohorts, and establish mechanistic causation for their role in cancer
+    cell invasion.
+  regime: Clinical metabolomics regime with small-to-moderate sample sizes (42 tissue
+    samples in discovery, 89 in validation), high-dimensional metabolite space (626–1126
+    features), and noisy liquid biospecimens requiring tissue-first anchoring.
+  invariants: Sarcosine is undetectable in benign prostate tissue across all samples;
+    the GNMT-to-SARDH enzymatic axis governs sarcosine steady-state concentration;
+    AR and ERG transcription factors directly regulate GNMT and SARDH promoters, coupling
+    androgen/ETS signaling to sarcosine metabolism.
 failed_attempts:
-- approach: Unbiased metabolomic profiling of plasma samples to distinguish biopsy-positive from biopsy-negative
-    individuals
+- approach: Unbiased metabolomic profiling of plasma samples to distinguish biopsy-positive
+    from biopsy-negative individuals
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Only 19 of 478 metabolites (4%) showed differential expression at Wilcoxon P < 0.05,
-    but the false discovery rate was 99%, meaning nearly all detected differences were likely false positives,
-    rendering plasma profiling useless for biomarker discovery without a tissue-first anchor.
+  why_it_failed: Only 19 of 478 metabolites (4%) showed differential expression at
+    Wilcoxon P < 0.05, but the false discovery rate was 99%, meaning nearly all detected
+    differences were likely false positives, rendering plasma profiling useless for
+    biomarker discovery without a tissue-first anchor.
   span: s:004
-- approach: Unbiased metabolomic profiling of urine samples to distinguish biopsy-positive from biopsy-negative
-    individuals
+- approach: Unbiased metabolomic profiling of urine samples to distinguish biopsy-positive
+    from biopsy-negative individuals
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Only 34 of 583 metabolites (6%) showed differential expression at Wilcoxon P < 0.05,
-    with a false discovery rate of 64%, which is still prohibitively high for reliable biomarker identification
-    from urine alone.
+  why_it_failed: Only 34 of 583 metabolites (6%) showed differential expression at
+    Wilcoxon P < 0.05, with a false discovery rate of 64%, which is still prohibitively
+    high for reliable biomarker identification from urine alone.
   span: s:004
 operator_interface:
   requires:
-  - A high-dimensional candidate feature space (≥100 measurable features) with at least three ordered
-    disease-state classes
-  - A low-noise high-signal compartment (tissue) where differential features can be reliably detected
-    despite high per-feature variance in liquid compartments
-  - An independent validation cohort with sufficient sample size to confirm candidate features at conventional
-    significance thresholds
-  - A mechanistic perturbation tool (e.g., RNAi, chemical inhibitor) to test causal contribution of candidate
-    features to the phenotype
+  - A high-dimensional candidate feature space (≥100 measurable features) with at
+    least three ordered disease-state classes
+  - A low-noise high-signal compartment (tissue) where differential features can be
+    reliably detected despite high per-feature variance in liquid compartments
+  - An independent validation cohort with sufficient sample size to confirm candidate
+    features at conventional significance thresholds
+  - A mechanistic perturbation tool (e.g., RNAi, chemical inhibitor) to test causal
+    contribution of candidate features to the phenotype
   produces:
-  - A shortlist of differential features (metabolites, proteins, etc.) with progressive elevation across
-    ordered disease states, validated in an independent cohort
-  - A causal link between at least one candidate feature and the phenotype via targeted perturbation,
-    converting correlation into mechanistic evidence
-  - A non-invasive detection channel (liquid biopsy) with quantified but modest diagnostic accuracy (AUC
-    ~0.7), establishing proof-of-concept rather than clinical utility
+  - A shortlist of differential features (metabolites, proteins, etc.) with progressive
+    elevation across ordered disease states, validated in an independent cohort
+  - A causal link between at least one candidate feature and the phenotype via targeted
+    perturbation, converting correlation into mechanistic evidence
+  - A non-invasive detection channel (liquid biopsy) with quantified but modest diagnostic
+    accuracy (AUC ~0.7), establishing proof-of-concept rather than clinical utility
   conflicts_with:
-  - When the high-signal compartment (tissue) is inaccessible and only high-noise compartments (plasma,
-    urine) are available, the initial screen yields prohibitively high FDR (>60%) and no robust candidates
-    emerge
-  - When the candidate feature is not causally linked to the phenotype but merely co-expressed, the perturbation
-    step fails to reproduce the phenotype change, breaking the causal chain
+  - When the high-signal compartment (tissue) is inaccessible and only high-noise
+    compartments (plasma, urine) are available, the initial screen yields prohibitively
+    high FDR (>60%) and no robust candidates emerge
+  - When the candidate feature is not causally linked to the phenotype but merely
+    co-expressed, the perturbation step fails to reproduce the phenotype change, breaking
+    the causal chain
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'An unbiased high-throughput screen across a high-dimensional feature space in a low-noise
-    compartment identifies a shortlist of differential features with progressive elevation across ordered
-    states; each candidate is then causally tested via targeted perturbation of its upstream regulator,
-    converting statistical association into mechanistic evidence while accepting degraded signal-to-noise
+  abstract_form: 'An unbiased high-throughput screen across a high-dimensional feature
+    space in a low-noise compartment identifies a shortlist of differential features
+    with progressive elevation across ordered states; each candidate is then causally
+    tested via targeted perturbation of its upstream regulator, converting statistical
+    association into mechanistic evidence while accepting degraded signal-to-noise
     in more accessible but noisier compartments.
 
     '
-  before_state: 'A complex multi-state system (≥3 ordered classes) characterized by a high-dimensional
-    feature space (≥100 measurable features) where global profiling reveals many features but none individually
-    robust enough to discriminate states, especially in accessible but noisy compartments (liquid biopsies
-    with FDR >60%).
+  before_state: 'A complex multi-state system (≥3 ordered classes) characterized by
+    a high-dimensional feature space (≥100 measurable features) where global profiling
+    reveals many features but none individually robust enough to discriminate states,
+    especially in accessible but noisy compartments (liquid biopsies with FDR >60%).
 
     '
-  obstacle: 'The signal-to-noise ratio in accessible compartments is too low for direct biomarker discovery:
-    per-feature variance across replicates is high relative to the inter-state difference, yielding prohibitively
-    high false discovery rates (>60%) that prevent reliable candidate identification without a higher-signal
+  obstacle: 'The signal-to-noise ratio in accessible compartments is too low for direct
+    biomarker discovery: per-feature variance across replicates is high relative to
+    the inter-state difference, yielding prohibitively high false discovery rates
+    (>60%) that prevent reliable candidate identification without a higher-signal
     discovery compartment.
 
     '
-  transformation: '(1) Perform unbiased profiling in a low-noise, high-signal compartment to identify
-    a shortlist of features with progressive elevation across ordered states. (2) Apply pathway enrichment
-    to narrow candidates by functional coherence. (3) Validate each candidate in an independent cohort
-    using targeted high-sensitivity quantification. (4) Establish causality by targeted perturbation of
-    the candidate''s upstream regulator and measuring both the candidate''s level and the phenotype. (5)
-    Confirm transcriptional regulation of the perturbed regulator by known upstream signaling factors.
+  transformation: '(1) Perform unbiased profiling in a low-noise, high-signal compartment
+    to identify a shortlist of features with progressive elevation across ordered
+    states. (2) Apply pathway enrichment to narrow candidates by functional coherence.
+    (3) Validate each candidate in an independent cohort using targeted high-sensitivity
+    quantification. (4) Establish causality by targeted perturbation of the candidate''s
+    upstream regulator and measuring both the candidate''s level and the phenotype.
+    (5) Confirm transcriptional regulation of the perturbed regulator by known upstream
+    signaling factors.
 
     '
-  invariant_exploited: 'The monotonic ordering of the disease-state axis: a feature that increases monotonically
-    from the healthy to the most severe state is more likely to reflect a genuine biological gradient
-    than a random fluctuation, even when individual pairwise comparisons are noisy. The steady-state balance
-    equation for the candidate feature (production rate / consumption rate) provides a mechanistic invariant
-    that perturbation experiments can test directionally.
+  invariant_exploited: 'The monotonic ordering of the disease-state axis: a feature
+    that increases monotonically from the healthy to the most severe state is more
+    likely to reflect a genuine biological gradient than a random fluctuation, even
+    when individual pairwise comparisons are noisy. The steady-state balance equation
+    for the candidate feature (production rate / consumption rate) provides a mechanistic
+    invariant that perturbation experiments can test directionally.
 
     '
-  cost_paid: '(1) Tissue-level profiling requires invasive sampling, limiting cohort size and precluding
-    longitudinal tracking. (2) The unbiased screen over ~600 features with modest sample sizes (n≈42)
-    yields many uncharacterized features (432/626 unidentified), consuming analytical resources. (3) The
-    causal perturbation step is cell-line-based and may not recapitulate in-vivo complexity. (4) The non-invasive
-    detection channel inherits the noise of the liquid compartment, yielding modest diagnostic accuracy
-    (AUC ~0.7) rather than clinical-grade sensitivity.
+  cost_paid: '(1) Tissue-level profiling requires invasive sampling, limiting cohort
+    size and precluding longitudinal tracking. (2) The unbiased screen over ~600 features
+    with modest sample sizes (n≈42) yields many uncharacterized features (432/626
+    unidentified), consuming analytical resources. (3) The causal perturbation step
+    is cell-line-based and may not recapitulate in-vivo complexity. (4) The non-invasive
+    detection channel inherits the noise of the liquid compartment, yielding modest
+    diagnostic accuracy (AUC ~0.7) rather than clinical-grade sensitivity.
 
     '
   preconditions:
-  - At least one compartment (e.g., tissue) exists where the inter-state signal exceeds per-feature noise
-    by a detectable margin (z-scores spanning >10)
-  - The candidate feature is mechanistically linked to the phenotype via a known enzymatic or regulatory
-    pathway that can be perturbed
-  - An independent validation cohort of sufficient size (n≥50) is available to confirm the candidate at
-    conventional significance thresholds
-  - The ordered disease-state axis (healthy → localized → metastatic) is clinically well-defined so that
-    monotonicity can be assessed
+  - At least one compartment (e.g., tissue) exists where the inter-state signal exceeds
+    per-feature noise by a detectable margin (z-scores spanning >10)
+  - The candidate feature is mechanistically linked to the phenotype via a known enzymatic
+    or regulatory pathway that can be perturbed
+  - An independent validation cohort of sufficient size (n≥50) is available to confirm
+    the candidate at conventional significance thresholds
+  - The ordered disease-state axis (healthy → localized → metastatic) is clinically
+    well-defined so that monotonicity can be assessed
   failure_modes:
-  - If only high-noise compartments are accessible (no tissue), the initial screen yields FDR >60% and
-    no robust candidates emerge, blocking the entire pipeline at step 1
-  - If the candidate feature is a bystander co-expressed with the phenotype but not causally involved,
-    the perturbation step fails to alter the phenotype, breaking the causal chain at step 4
-  - If the ordered disease-state axis is ambiguous or the intermediate state is heterogeneous, the monotonicity
-    criterion becomes unreliable and the shortlist is contaminated with false positives
-  - If the non-invasive compartment has fundamentally different feature composition (only ~10% overlap
-    with tissue), the validated tissue biomarker may not transfer to the liquid biopsy at all
+  - If only high-noise compartments are accessible (no tissue), the initial screen
+    yields FDR >60% and no robust candidates emerge, blocking the entire pipeline
+    at step 1
+  - If the candidate feature is a bystander co-expressed with the phenotype but not
+    causally involved, the perturbation step fails to alter the phenotype, breaking
+    the causal chain at step 4
+  - If the ordered disease-state axis is ambiguous or the intermediate state is heterogeneous,
+    the monotonicity criterion becomes unreliable and the shortlist is contaminated
+    with false positives
+  - If the non-invasive compartment has fundamentally different feature composition
+    (only ~10% overlap with tissue), the validated tissue biomarker may not transfer
+    to the liquid biopsy at all
 sources:
 - id: PMC-2724746
-  title: Metabolomic profiles delineate potential role for sarcosine in prostate cancer progression
+  title: Metabolomic profiles delineate potential role for sarcosine in prostate cancer
+    progression
   url: https://doi.org/10.1038/nature07762
 solves:
 - P-metabolomic-profiles-delineate-potential-role-for-sarcos
@@ -197,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: cellular_in_vitro
 ---
 
 ## 0. One-Sentence Insight & The Trick

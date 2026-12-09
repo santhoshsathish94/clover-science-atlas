@@ -12,89 +12,98 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6d175e94be0a6d167624286ea88569792cb160a998357c78c51c3e034e54b9e4
-one_sentence_insight: An ultralight boson with de Broglie wavelength ~1 kpc replaces cold dark matter,
-  generating quantum pressure that sets a minimum halo size and cures sub-galactic small-scale structure
-  problems without baryonic fine-tuning.
-the_trick: Map the ultralight scalar field onto the Schrödinger–Poisson system via the Madelung transform,
-  so that quantum pressure provides a physical resistance to compression below a de Broglie scale. This
-  yields a soliton ground state with a maximum central density and a minimum halo radius derived from
-  first principles, both matching observed dwarf spheroidal properties for m ~ 10⁻²² eV.
-counterfactual: Without quantum pressure, cold dark matter predicts a halo mass function dn/dM ∝ M⁻²,
-  producing thousands of invisible sub-halos below 10⁸·⁵ M☉ that are inconsistent with observed galaxy
-  counts and stellar mass functions. No baryonic feedback model fully resolves all sub-galactic tensions
-  simultaneously.
+one_sentence_insight: An ultralight boson with de Broglie wavelength ~1 kpc replaces
+  cold dark matter, generating quantum pressure that sets a minimum halo size and
+  cures sub-galactic small-scale structure problems without baryonic fine-tuning.
+the_trick: Map the ultralight scalar field onto the Schrödinger–Poisson system via
+  the Madelung transform, so that quantum pressure provides a physical resistance
+  to compression below a de Broglie scale. This yields a soliton ground state with
+  a maximum central density and a minimum halo radius derived from first principles,
+  both matching observed dwarf spheroidal properties for m ~ 10⁻²² eV.
+counterfactual: Without quantum pressure, cold dark matter predicts a halo mass function
+  dn/dM ∝ M⁻², producing thousands of invisible sub-halos below 10⁸·⁵ M☉ that are
+  inconsistent with observed galaxy counts and stellar mass functions. No baryonic
+  feedback model fully resolves all sub-galactic tensions simultaneously.
 enabling_conditions:
-- Periodic scalar fields with approximate shift symmetry arise naturally in string-derived particle physics
-  with decay constant F ~ 10¹⁷ GeV, yielding m ~ 10⁻²² eV from instanton effects.
-- The misalignment mechanism produces a cosmological abundance Ω ~ 1, making the particle a viable dark
-  matter candidate without fine-tuning.
-- Self-interactions are negligible on galactic scales (> ~1 pc), so halos are governed by pure Schrödinger–Poisson
-  dynamics with quantum pressure as the sole non-gravitational force.
-- Conventional dark matter searches cannot detect such light, weakly coupled bosons, so the hypothesis
-  must be tested purely through astrophysical and cosmological observations.
+- Periodic scalar fields with approximate shift symmetry arise naturally in string-derived
+  particle physics with decay constant F ~ 10¹⁷ GeV, yielding m ~ 10⁻²² eV from instanton
+  effects.
+- The misalignment mechanism produces a cosmological abundance Ω ~ 1, making the particle
+  a viable dark matter candidate without fine-tuning.
+- Self-interactions are negligible on galactic scales (> ~1 pc), so halos are governed
+  by pure Schrödinger–Poisson dynamics with quantum pressure as the sole non-gravitational
+  force.
+- Conventional dark matter searches cannot detect such light, weakly coupled bosons,
+  so the hypothesis must be tested purely through astrophysical and cosmological observations.
 problem_structure:
-  objects: A complex ultralight scalar field ψ of mass m ~ 10⁻²² eV minimally coupled to gravity, mapped
-    via the Madelung transform to a Schrödinger field with a quantum pressure term. Dark matter halos
-    are described as soliton-plus-excited-state configurations of this field.
-  unknown: The particle mass m and the resulting minimum halo mass, maximum central density, and suppressed
-    sub-halo abundance function dn(M_h) at sub-galactic scales.
-  constraints: The scalar field has an approximate shift symmetry φ → φ + C broken only by instanton effects
-    with action S ~ 2π/α_G. The field must yield Ω ~ 1 today via the misalignment mechanism. Quantum pressure
-    forbids halos smaller than r ≳ ℏ²/(GMm²). Self-interactions are negligible above ~1 pc.
-  objective: Identify a particle mass and halo structure model that simultaneously matches the observed
-    stellar mass function, resolves the sub-halo over-abundance problem, and reproduces the central densities
-    and half-light radii of Local Group dwarf spheroidals.
-  regime: Galactic and sub-galactic scales (≲ 10 kpc) where CDM fails; particle masses m ~ 10⁻²²–10⁻²¹
-    eV; halo masses 10⁷–10¹² M☉; non-relativistic, self-gravitating scalar field in the Schrödinger–Newton
-    regime.
-  invariants: Total dark matter energy density scales as ρ ∝ R⁻³ (cold-matter-like after oscillation onset).
-    The soliton ground state has a maximum central density set by quantum pressure. The approximate shift
-    symmetry of the scalar field is preserved except for instanton-generated potential terms.
+  objects: A complex ultralight scalar field ψ of mass m ~ 10⁻²² eV minimally coupled
+    to gravity, mapped via the Madelung transform to a Schrödinger field with a quantum
+    pressure term. Dark matter halos are described as soliton-plus-excited-state configurations
+    of this field.
+  unknown: The particle mass m and the resulting minimum halo mass, maximum central
+    density, and suppressed sub-halo abundance function dn(M_h) at sub-galactic scales.
+  constraints: The scalar field has an approximate shift symmetry φ → φ + C broken
+    only by instanton effects with action S ~ 2π/α_G. The field must yield Ω ~ 1 today
+    via the misalignment mechanism. Quantum pressure forbids halos smaller than r
+    ≳ ℏ²/(GMm²). Self-interactions are negligible above ~1 pc.
+  objective: Identify a particle mass and halo structure model that simultaneously
+    matches the observed stellar mass function, resolves the sub-halo over-abundance
+    problem, and reproduces the central densities and half-light radii of Local Group
+    dwarf spheroidals.
+  regime: Galactic and sub-galactic scales (≲ 10 kpc) where CDM fails; particle masses
+    m ~ 10⁻²²–10⁻²¹ eV; halo masses 10⁷–10¹² M☉; non-relativistic, self-gravitating
+    scalar field in the Schrödinger–Newton regime.
+  invariants: Total dark matter energy density scales as ρ ∝ R⁻³ (cold-matter-like
+    after oscillation onset). The soliton ground state has a maximum central density
+    set by quantum pressure. The approximate shift symmetry of the scalar field is
+    preserved except for instanton-generated potential terms.
 failed_attempts:
 - approach: Warm dark matter (WDM) with thermal velocity dispersion and free-streaming
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: WDM suppresses small-scale structure through free-streaming, but its finite phase-space
-    density produces only small central cores, which are insufficient to match the observed structural
-    properties of dwarf spheroidal galaxies.
+  why_it_failed: WDM suppresses small-scale structure through free-streaming, but
+    its finite phase-space density produces only small central cores, which are insufficient
+    to match the observed structural properties of dwarf spheroidal galaxies.
   span: s:006
-- approach: Baryonic feedback models (star formation, supernova feedback, black-hole feedback) invoked
-    to suppress sub-halo formation in CDM
+- approach: Baryonic feedback models (star formation, supernova feedback, black-hole
+    feedback) invoked to suppress sub-halo formation in CDM
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Attributing sub-halo absence to baryonic suppression requires fine-tuned feedback models,
-    and no single baryonic model fully resolves all sub-galactic anomalies simultaneously, leaving the
-    CDM small-scale crisis unresolved.
+  why_it_failed: Attributing sub-halo absence to baryonic suppression requires fine-tuned
+    feedback models, and no single baryonic model fully resolves all sub-galactic
+    anomalies simultaneously, leaving the CDM small-scale crisis unresolved.
   span: s:002
 - approach: Conventional WIMP or QCD axion laboratory dark matter searches
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: All published experimental dark matter searches would have failed to detect the extremely
-    light bosons proposed here, because such particles are far too light and couple far too weakly to
-    ordinary matter for conventional detection strategies, making the hypothesis untestable by laboratory
-    experiments alone.
+  why_it_failed: All published experimental dark matter searches would have failed
+    to detect the extremely light bosons proposed here, because such particles are
+    far too light and couple far too weakly to ordinary matter for conventional detection
+    strategies, making the hypothesis untestable by laboratory experiments alone.
   span: s:008
 operator_interface:
   requires:
-  - A self-gravitating many-body system whose small-scale structure is over-dense relative to observed
-    constraints
-  - A constituent particle whose de Broglie wavelength is comparable to the scale of interest (macroscopic
-    quantum coherence)
+  - A self-gravitating many-body system whose small-scale structure is over-dense
+    relative to observed constraints
+  - A constituent particle whose de Broglie wavelength is comparable to the scale
+    of interest (macroscopic quantum coherence)
   - A gravitational potential that can be coupled to a scalar-field Schrödinger equation
   produces:
-  - A minimum halo/core radius set by quantum pressure, eliminating substructure below a computable mass
-    threshold
+  - A minimum halo/core radius set by quantum pressure, eliminating substructure below
+    a computable mass threshold
   - A maximum central density bound derived from the ground-state soliton solution
-  - A suppressed halo mass function dn/dM at low masses, matching observed galaxy counts
+  - A suppressed halo mass function dn/dM at low masses, matching observed galaxy
+    counts
   conflicts_with:
-  - Systems where self-interactions of the field dominate over quantum pressure (a^2 >> epsilon regime),
-    invalidating the pure Schrödinger-Poisson mapping
-  - Scales where relativistic corrections or post-Newtonian effects become significant, breaking the non-relativistic
-    Schrödinger approximation
+  - Systems where self-interactions of the field dominate over quantum pressure (a^2
+    >> epsilon regime), invalidating the pure Schrödinger-Poisson mapping
+  - Scales where relativistic corrections or post-Newtonian effects become significant,
+    breaking the non-relativistic Schrödinger approximation
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: quantum_coherence_scale_generation
-  abstract_form: 'Map a classical many-body gravitational system of ultralight bosons onto a
+  abstract_form: 'Map a classical many-body gravitational system of ultralight bosons
+    onto a
 
     nonlinear Schrödinger–Poisson equation via a Madelung (polar) decomposition,
 
@@ -103,7 +112,8 @@ operator_card:
     pressure gradient term that sets a minimum length scale from first principles.
 
     '
-  before_state: 'A collisionless classical fluid of point masses interacting only via gravity,
+  before_state: 'A collisionless classical fluid of point masses interacting only
+    via gravity,
 
     producing unbounded density cusps and a power-law substructure hierarchy
 
@@ -121,7 +131,8 @@ operator_card:
     to observation.
 
     '
-  transformation: 'Rewrite the classical Klein–Gordon (or many-body Schrödinger) field as ψ = √ρ · e^{iθ},
+  transformation: 'Rewrite the classical Klein–Gordon (or many-body Schrödinger) field
+    as ψ = √ρ · e^{iθ},
 
     split into a Madelung continuity equation and an Euler-like equation with an
 
@@ -136,7 +147,8 @@ operator_card:
     minimum mass for gravitational binding.
 
     '
-  invariant_exploited: 'The approximate shift symmetry φ → φ + C of the ultralight scalar field,
+  invariant_exploited: 'The approximate shift symmetry φ → φ + C of the ultralight
+    scalar field,
 
     broken only by instanton effects with action S ~ 2π/α_G, protects the
 
@@ -147,7 +159,8 @@ operator_card:
     astrophysical (kpc) scales.
 
     '
-  cost_paid: '(1) All substructure below the quantum Jeans mass M_J ~ 10^7 (m/10^{-22} eV)^{-3/2} M_⊙
+  cost_paid: '(1) All substructure below the quantum Jeans mass M_J ~ 10^7 (m/10^{-22}
+    eV)^{-3/2} M_⊙
 
     is permanently erased—any real small-scale structure at those masses cannot be
 
@@ -165,21 +178,23 @@ operator_card:
 
     '
   preconditions:
-  - The constituent particle must be ultralight (de Broglie wavelength ~ kpc) so that quantum pressure
-    operates on astrophysical scales
-  - Self-interactions of the field must be subdominant to gravity on the scales of interest (a² << ε regime)
-  - The field must behave as cold dark matter on large scales (oscillation onset when H ~ m, giving ρ
-    ∝ R^{-3})
-  - The system must be well-described by non-relativistic dynamics (v << c within halos)
+  - The constituent particle must be ultralight (de Broglie wavelength ~ kpc) so that
+    quantum pressure operates on astrophysical scales
+  - Self-interactions of the field must be subdominant to gravity on the scales of
+    interest (a² << ε regime)
+  - The field must behave as cold dark matter on large scales (oscillation onset when
+    H ~ m, giving ρ ∝ R^{-3})
+  - The system must be well-described by non-relativistic dynamics (v << c within
+    halos)
   failure_modes:
-  - If the particle mass is too large, the de Broglie wavelength drops below sub-galactic scales and the
-    model reduces to standard CDM with no suppression
-  - If self-interactions become dominant (high-density cores), the pure Schrödinger-Poisson mapping breaks
-    and soliton structure is altered
-  - At high redshift, delayed structure formation relative to CDM may conflict with Lyman-α forest or
-    CMB observables if the mass is mistuned
-  - The soliton is not absolutely stable in the full scalar-field-plus-gravity system, though its decay
-    timescale far exceeds the Hubble time
+  - If the particle mass is too large, the de Broglie wavelength drops below sub-galactic
+    scales and the model reduces to standard CDM with no suppression
+  - If self-interactions become dominant (high-density cores), the pure Schrödinger-Poisson
+    mapping breaks and soliton structure is altered
+  - At high redshift, delayed structure formation relative to CDM may conflict with
+    Lyman-α forest or CMB observables if the mass is mistuned
+  - The soliton is not absolutely stable in the full scalar-field-plus-gravity system,
+    though its decay timescale far exceeds the Hubble time
 sources:
 - id: ARXIV-1610.08297
   title: Ultralight scalars as cosmological dark matter
@@ -226,6 +241,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

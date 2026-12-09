@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3287066
 kind: solved_problem
-title: The targeted delivery of multicomponent cargos to cancer cells by nanoporous particle-supported
-  lipid bilayers
+title: The targeted delivery of multicomponent cargos to cancer cells by nanoporous
+  particle-supported lipid bilayers
 year: 2011
 streams:
 - materials
@@ -13,161 +13,184 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 31169d1abf3c66c190488105c00f56bebe852c7ae5dd11507d77667a5b1fd179
-one_sentence_insight: Fusing a fluid lipid bilayer onto a nanoporous silica core creates a protocell that
-  simultaneously solves cargo capacity, targeting specificity, and colloidal stability—three properties
-  that individually defeat conventional liposomes.
-the_trick: The nanoporous silica core provides over 1000 m²/g of internal surface area for drug loading
-  by simple immersion, while the supported lipid bilayer on its exterior maintains long-range fluidity
-  (gel-to-fluid transition temperature suppressed by 6 °C) that enables multivalent recruitment of targeting
-  peptides at very low densities, yielding sub-nanomolar dissociation constants for hepatocellular carcinoma
-  cells. The bilayer also seals cargo inside the pores, preventing premature leakage that plagues free
-  liposomes.
-counterfactual: Without the nanoporous core, a similarly-sized liposome loaded via an ammonium phosphate
-  gradient holds roughly 1000-fold less doxorubicin and leaks 90% of its payload within 72 hours at 37
-  °C, making selective high-potency cancer cell killing impossible. Without the fluid supported bilayer,
-  targeting peptides cannot cluster multivalently on the surface, and binding affinity drops by 10–200-fold.
+one_sentence_insight: Fusing a fluid lipid bilayer onto a nanoporous silica core creates
+  a protocell that simultaneously solves cargo capacity, targeting specificity, and
+  colloidal stability—three properties that individually defeat conventional liposomes.
+the_trick: The nanoporous silica core provides over 1000 m²/g of internal surface
+  area for drug loading by simple immersion, while the supported lipid bilayer on
+  its exterior maintains long-range fluidity (gel-to-fluid transition temperature
+  suppressed by 6 °C) that enables multivalent recruitment of targeting peptides at
+  very low densities, yielding sub-nanomolar dissociation constants for hepatocellular
+  carcinoma cells. The bilayer also seals cargo inside the pores, preventing premature
+  leakage that plagues free liposomes.
+counterfactual: Without the nanoporous core, a similarly-sized liposome loaded via
+  an ammonium phosphate gradient holds roughly 1000-fold less doxorubicin and leaks
+  90% of its payload within 72 hours at 37 °C, making selective high-potency cancer
+  cell killing impossible. Without the fluid supported bilayer, targeting peptides
+  cannot cluster multivalently on the surface, and binding affinity drops by 10–200-fold.
 enabling_conditions:
-- Nanoporous silica core with isotropic worm-like porosity exceeding 1000 m²/g internal surface area
-- Particle diameter controlled to 100–150 nm via differential centrifugation or size-exclusion chromatography
-- Supported lipid bilayer composition (DOPC/DOPE/cholesterol/PEG-2000 PE) optimized to suppress non-specific
-  serum-protein adsorption
-- Nanoporous support suppresses bilayer fluctuations and reduces gel-to-fluid transition temperature by
-  6 °C, maintaining long-range lipid mobility
-- Heterobifunctional PEG-24 spacer arm enabling conjugation of targeting and fusogenic peptides to phosphatidylethanolamine
-  lipids on the SLB exterior
-- Histidine-rich fusogenic peptide (H5WYG) that protonates at endosomal pH ~5.0 to destabilize the SLB
-  and release cargo
+- Nanoporous silica core with isotropic worm-like porosity exceeding 1000 m²/g internal
+  surface area
+- Particle diameter controlled to 100–150 nm via differential centrifugation or size-exclusion
+  chromatography
+- Supported lipid bilayer composition (DOPC/DOPE/cholesterol/PEG-2000 PE) optimized
+  to suppress non-specific serum-protein adsorption
+- Nanoporous support suppresses bilayer fluctuations and reduces gel-to-fluid transition
+  temperature by 6 °C, maintaining long-range lipid mobility
+- Heterobifunctional PEG-24 spacer arm enabling conjugation of targeting and fusogenic
+  peptides to phosphatidylethanolamine lipids on the SLB exterior
+- Histidine-rich fusogenic peptide (H5WYG) that protonates at endosomal pH ~5.0 to
+  destabilize the SLB and release cargo
 problem_structure:
-  objects: Spherical nanoporous silica particles (100–150 nm) with isotropic worm-like porosity, coated
-    by a supported lipid bilayer (~4 nm thick) composed of fluid-phase phospholipids, cholesterol, and
-    PEG-lipids, with peptide ligands conjugated to the outer bilayer leaflet via PEG spacer arms.
-  unknown: A single nanocarrier construct that simultaneously maximizes internal cargo capacity, achieves
-    sub-nanomolar binding affinity to target cancer cells at low ligand density, and maintains colloidal
-    and payload stability in physiological fluids long enough to complete receptor-mediated endocytosis
-    and intracellular release.
-  constraints: Particle size must remain in the 100–150 nm range for efficient endocytosis; bilayer must
-    remain fluid at 37 °C to permit multivalent peptide clustering; cargo must be sealed against premature
-    leakage in serum; targeting ligand density must be low enough to avoid non-specific binding yet high
-    enough to achieve multivalent avidity; endosomal escape must be triggered by pH drop without destabilizing
-    the carrier in circulation.
-  objective: Maximize the product of (cargo loading capacity × target-cell binding affinity × circulation
-    stability) in a single construct, such that selective cytotoxicity against drug-resistant cancer cells
-    is achieved at concentrations sparing normal hepatocytes.
-  regime: Nanoscale colloidal regime (100–150 nm particles) in physiological ionic strength and serum-containing
-    media at 37 °C, with receptor densities on target cell surfaces in the range accessible by multivalent
-    peptide presentation at sub-wt% ligand densities.
-  invariants: Total encapsulated cargo mass per particle is conserved until endosomal acidification triggers
-    release; bilayer fluidity (lateral lipid diffusion coefficient) is maintained by the nanoporous support's
-    suppression of large-scale fluctuations; peptide-to-lipid conjugation ratio on the SLB exterior is
-    fixed after functionalization; particle diameter distribution remains narrow after size-selection.
+  objects: Spherical nanoporous silica particles (100–150 nm) with isotropic worm-like
+    porosity, coated by a supported lipid bilayer (~4 nm thick) composed of fluid-phase
+    phospholipids, cholesterol, and PEG-lipids, with peptide ligands conjugated to
+    the outer bilayer leaflet via PEG spacer arms.
+  unknown: A single nanocarrier construct that simultaneously maximizes internal cargo
+    capacity, achieves sub-nanomolar binding affinity to target cancer cells at low
+    ligand density, and maintains colloidal and payload stability in physiological
+    fluids long enough to complete receptor-mediated endocytosis and intracellular
+    release.
+  constraints: Particle size must remain in the 100–150 nm range for efficient endocytosis;
+    bilayer must remain fluid at 37 °C to permit multivalent peptide clustering; cargo
+    must be sealed against premature leakage in serum; targeting ligand density must
+    be low enough to avoid non-specific binding yet high enough to achieve multivalent
+    avidity; endosomal escape must be triggered by pH drop without destabilizing the
+    carrier in circulation.
+  objective: Maximize the product of (cargo loading capacity × target-cell binding
+    affinity × circulation stability) in a single construct, such that selective cytotoxicity
+    against drug-resistant cancer cells is achieved at concentrations sparing normal
+    hepatocytes.
+  regime: Nanoscale colloidal regime (100–150 nm particles) in physiological ionic
+    strength and serum-containing media at 37 °C, with receptor densities on target
+    cell surfaces in the range accessible by multivalent peptide presentation at sub-wt%
+    ligand densities.
+  invariants: Total encapsulated cargo mass per particle is conserved until endosomal
+    acidification triggers release; bilayer fluidity (lateral lipid diffusion coefficient)
+    is maintained by the nanoporous support's suppression of large-scale fluctuations;
+    peptide-to-lipid conjugation ratio on the SLB exterior is fixed after functionalization;
+    particle diameter distribution remains narrow after size-selection.
 failed_attempts:
-- approach: Conventional liposomes loaded via internal aqueous volume or ammonium sulfate gradient
+- approach: Conventional liposomes loaded via internal aqueous volume or ammonium
+    sulfate gradient
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Liposomes rely on internal aqueous volume for drug loading, which is inherently small
-    relative to particle size, capping absolute cargo capacity and making it impossible to load chemically
-    disparate agents simultaneously; DOPC liposomes release 90% of encapsulated doxorubicin within 72
-    hours at 37 °C in simulated body fluid.
+  why_it_failed: Liposomes rely on internal aqueous volume for drug loading, which
+    is inherently small relative to particle size, capping absolute cargo capacity
+    and making it impossible to load chemically disparate agents simultaneously; DOPC
+    liposomes release 90% of encapsulated doxorubicin within 72 hours at 37 °C in
+    simulated body fluid.
   span: s:004
 - approach: Passive targeting via the enhanced permeability and retention (EPR) effect
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Passive EPR-based accumulation does not work for all tumors and is ineffective against
-    blood cancers; it does not trigger receptor-mediated endocytosis, so nanocarriers can be expelled
-    back out of cells, inducing multidrug resistance.
+  why_it_failed: Passive EPR-based accumulation does not work for all tumors and is
+    ineffective against blood cancers; it does not trigger receptor-mediated endocytosis,
+    so nanocarriers can be expelled back out of cells, inducing multidrug resistance.
   span: s:003
 - approach: Liposomes displaying targeting peptides at fixed surface densities
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The relatively rigid or fluctuating liposomal bilayer cannot efficiently recruit and
-    cluster receptors; DOPC liposomes show Kd values for hepatocellular carcinoma that are 10–200 times
-    greater than those of comparable protocells at the same peptide density, preventing high-affinity
-    multivalent binding at low ligand densities.
+  why_it_failed: The relatively rigid or fluctuating liposomal bilayer cannot efficiently
+    recruit and cluster receptors; DOPC liposomes show Kd values for hepatocellular
+    carcinoma that are 10–200 times greater than those of comparable protocells at
+    the same peptide density, preventing high-affinity multivalent binding at low
+    ligand densities.
   span: s:007
 - approach: Conventional chemotherapy without selective delivery
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Conventional chemotherapy lacks selectivity, causing non-specific toxicity to normal
-    tissues and preventing the dose escalation needed to eradicate malignant cells; there is no mechanism
-    to distinguish malignant from healthy cells.
+  why_it_failed: Conventional chemotherapy lacks selectivity, causing non-specific
+    toxicity to normal tissues and preventing the dose escalation needed to eradicate
+    malignant cells; there is no mechanism to distinguish malignant from healthy cells.
   span: s:003
 operator_interface:
   requires:
-  - A rigid porous scaffold with internal surface area >> external geometric surface area (ratio > 100x)
-  - Amphiphilic molecules capable of spontaneous fusion onto the scaffold exterior to form a continuous
-    bilayer
-  - A target-cell receptor whose binding affinity is enhanced by multivalent presentation on a fluid (not
-    rigid) surface
+  - A rigid porous scaffold with internal surface area >> external geometric surface
+    area (ratio > 100x)
+  - Amphiphilic molecules capable of spontaneous fusion onto the scaffold exterior
+    to form a continuous bilayer
+  - A target-cell receptor whose binding affinity is enhanced by multivalent presentation
+    on a fluid (not rigid) surface
   - An acidic-compartment trigger (pH < 6) to activate cargo release after internalization
   produces:
-  - A stable colloidal carrier with >1000x cargo capacity over volume-limited equivalents of the same
-    outer diameter
-  - Sub-nanomolar specific binding affinity at very low ligand surface density (<=0.02 wt%)
+  - A stable colloidal carrier with >1000x cargo capacity over volume-limited equivalents
+    of the same outer diameter
+  - Sub-nanomolar specific binding affinity at very low ligand surface density (<=0.02
+    wt%)
   - '>90% bioactive cargo release upon exposure to acidic endosomal conditions'
   conflicts_with:
   - Target cell types lacking the specific receptor recognized by the displayed ligand
-  - Scaffolds whose pore geometry induces bilayer rigidity (gel phase), abolishing multivalent ligand
-    recruitment
+  - Scaffolds whose pore geometry induces bilayer rigidity (gel phase), abolishing
+    multivalent ligand recruitment
   - Cargo molecules that leach through nanopores before bilayer sealing is complete
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Confine a high-capacity functional payload within a nano-porous rigid scaffold, then
-    coat the scaffold exterior with a fluid thin-film membrane that decouples payload retention from surface-mediated
-    recognition, enabling simultaneous high loading, selective binding, and triggered release.
+  abstract_form: 'Confine a high-capacity functional payload within a nano-porous
+    rigid scaffold, then coat the scaffold exterior with a fluid thin-film membrane
+    that decouples payload retention from surface-mediated recognition, enabling simultaneous
+    high loading, selective binding, and triggered release.
 
     '
-  before_state: 'A volume-limited carrier whose cargo capacity scales with enclosed internal volume (proportional
-    to r^3), whose surface ligands are immobilized on a rigid or fluctuating membrane yielding poor multivalent
-    affinity, and whose membrane integrity degrades in physiological media causing premature payload leakage.
+  before_state: 'A volume-limited carrier whose cargo capacity scales with enclosed
+    internal volume (proportional to r^3), whose surface ligands are immobilized on
+    a rigid or fluctuating membrane yielding poor multivalent affinity, and whose
+    membrane integrity degrades in physiological media causing premature payload leakage.
 
     '
-  obstacle: 'Three coupled constraints—cargo capacity, targeting specificity at low ligand density, and
-    colloidal stability—cannot be satisfied simultaneously by a single homogeneous membrane vesicle: increasing
-    surface area for ligand display thins the membrane and increases leakage, while increasing internal
-    volume for cargo raises particle size and reduces cellular uptake efficiency.
+  obstacle: 'Three coupled constraints—cargo capacity, targeting specificity at low
+    ligand density, and colloidal stability—cannot be satisfied simultaneously by
+    a single homogeneous membrane vesicle: increasing surface area for ligand display
+    thins the membrane and increases leakage, while increasing internal volume for
+    cargo raises particle size and reduces cellular uptake efficiency.
 
     '
-  transformation: 'Replace the single hollow membrane vesicle with a two-component architecture: (1) a
-    rigid nanoporous core that decouples internal surface area from external particle diameter, providing
-    >1000 m^2/g of cargo adsorption sites; (2) a supported lipid bilayer fused onto the core exterior,
-    whose fluidity is enhanced by the underlying porous (not solid) substrate, permitting long-range lateral
-    mobility of surface-conjugated ligands for multivalent receptor engagement.
+  transformation: 'Replace the single hollow membrane vesicle with a two-component
+    architecture: (1) a rigid nanoporous core that decouples internal surface area
+    from external particle diameter, providing >1000 m^2/g of cargo adsorption sites;
+    (2) a supported lipid bilayer fused onto the core exterior, whose fluidity is
+    enhanced by the underlying porous (not solid) substrate, permitting long-range
+    lateral mobility of surface-conjugated ligands for multivalent receptor engagement.
 
     '
-  invariant_exploited: 'The isotropic worm-like nanopore geometry of the scaffold suppresses large-scale
-    bilayer undulations while preserving in-plane lipid diffusion, reducing the gel-to-fluid transition
-    temperature by ~6 C relative to a flat solid substrate—thus maintaining the fluid phase at physiological
-    temperature where multivalent avidity is maximized.
+  invariant_exploited: 'The isotropic worm-like nanopore geometry of the scaffold
+    suppresses large-scale bilayer undulations while preserving in-plane lipid diffusion,
+    reducing the gel-to-fluid transition temperature by ~6 C relative to a flat solid
+    substrate—thus maintaining the fluid phase at physiological temperature where
+    multivalent avidity is maximized.
 
     '
-  cost_paid: 'Requires precise size-selection of the scaffold (narrow 100–150 nm distribution) to balance
-    cargo capacity against endocytic efficiency; requires a two-step assembly (core synthesis then liposome
-    fusion) rather than single-step vesicle formation; targeting ligand must be matched to a specific
-    receptor on the target cell type, limiting universality.
+  cost_paid: 'Requires precise size-selection of the scaffold (narrow 100–150 nm distribution)
+    to balance cargo capacity against endocytic efficiency; requires a two-step assembly
+    (core synthesis then liposome fusion) rather than single-step vesicle formation;
+    targeting ligand must be matched to a specific receptor on the target cell type,
+    limiting universality.
 
     '
   preconditions:
-  - Scaffold must possess isotropic nanoporosity with specific surface area > 500 m^2/g to achieve meaningful
-    cargo loading
-  - Scaffold external diameter must be in the range amenable to receptor-mediated endocytosis (50–200
-    nm)
-  - Bilayer-forming lipids must fuse spontaneously onto the scaffold surface without denaturing the adsorbed
-    cargo
-  - Target cell must express a receptor for the displayed ligand at sufficient density to enable multivalent
-    binding
+  - Scaffold must possess isotropic nanoporosity with specific surface area > 500
+    m^2/g to achieve meaningful cargo loading
+  - Scaffold external diameter must be in the range amenable to receptor-mediated
+    endocytosis (50–200 nm)
+  - Bilayer-forming lipids must fuse spontaneously onto the scaffold surface without
+    denaturing the adsorbed cargo
+  - Target cell must express a receptor for the displayed ligand at sufficient density
+    to enable multivalent binding
   failure_modes:
-  - If scaffold pores are too large or non-isotropic, the supported bilayer ruptures or fails to form
-    continuously, causing cargo leakage
-  - If the scaffold substrate is non-porous (solid silica), bilayer fluidity is suppressed, ligand mobility
-    is lost, and multivalent affinity drops by 10–200x
-  - If the targeting ligand's receptor is absent or downregulated on target cells, binding reverts to
-    non-specific EPR accumulation, which is ineffective against blood-borne malignancies
-  - If the endosomal escape trigger (pH-sensitive fusogenic peptide) is absent or non-functional, cargo
-    remains trapped in endosomes and is degraded rather than released into the cytosol
+  - If scaffold pores are too large or non-isotropic, the supported bilayer ruptures
+    or fails to form continuously, causing cargo leakage
+  - If the scaffold substrate is non-porous (solid silica), bilayer fluidity is suppressed,
+    ligand mobility is lost, and multivalent affinity drops by 10–200x
+  - If the targeting ligand's receptor is absent or downregulated on target cells,
+    binding reverts to non-specific EPR accumulation, which is ineffective against
+    blood-borne malignancies
+  - If the endosomal escape trigger (pH-sensitive fusogenic peptide) is absent or
+    non-functional, cargo remains trapped in endosomes and is degraded rather than
+    released into the cytosol
 sources:
 - id: PMC-3287066
-  title: The targeted delivery of multicomponent cargos to cancer cells by nanoporous particle-supported
-    lipid bilayers
+  title: The targeted delivery of multicomponent cargos to cancer cells by nanoporous
+    particle-supported lipid bilayers
   url: https://doi.org/10.1038/nmat2992
 solves:
 - P-the-targeted-delivery-of-multicomponent-cargos-to-cancer
@@ -214,6 +237,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

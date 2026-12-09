@@ -12,147 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: a4eafdd18b155da85be6c9aa512dc591af7848cc1fbb97676973b61fcc007f7e
-one_sentence_insight: Reformulating Friedel-pair intensities as quotients or differences refined as restraints
-  alongside all structural parameters yields Flack parameters with far higher precision than conventional
-  twin-factor refinement.
-the_trick: By expressing the observed quotient Q_obs(h) as a linear function of (1 − 2x) through structural
-  parameters coded as restraints in TOPAS-Academic or CRYSTALS, the Flack parameter x is allowed to correlate
-  with atomic coordinates, displacement parameters, and occupancies during full-matrix least-squares refinement.
-  This simultaneous correlation captures dependencies that post-refinement methods miss, dramatically
+one_sentence_insight: Reformulating Friedel-pair intensities as quotients or differences
+  refined as restraints alongside all structural parameters yields Flack parameters
+  with far higher precision than conventional twin-factor refinement.
+the_trick: By expressing the observed quotient Q_obs(h) as a linear function of (1
+  − 2x) through structural parameters coded as restraints in TOPAS-Academic or CRYSTALS,
+  the Flack parameter x is allowed to correlate with atomic coordinates, displacement
+  parameters, and occupancies during full-matrix least-squares refinement. This simultaneous
+  correlation captures dependencies that post-refinement methods miss, dramatically
   tightening standard uncertainties.
-counterfactual: Without this reformulation, conventional refinement of x as a twin scale factor yields
-  standard uncertainties ranging from 0.15 to 0.77, which is insufficient to establish absolute structure
-  for any compound with Friedif_stat ≤ 36. The reduced χ² of conventional results was only 0.031, indicating
-  uncertainties are overestimated by a factor of 5.5.
+counterfactual: Without this reformulation, conventional refinement of x as a twin
+  scale factor yields standard uncertainties ranging from 0.15 to 0.77, which is insufficient
+  to establish absolute structure for any compound with Friedif_stat ≤ 36. The reduced
+  χ² of conventional results was only 0.031, indicating uncertainties are overestimated
+  by a factor of 5.5.
 enabling_conditions:
-- Both Friedel-pair intensities must exceed three times their uncertainties to avoid spurious quotients
-  from weak data.
-- The model quotient must be expressible as a linear function of (1 − 2x) in terms of structural parameters,
-  enabling full-matrix least-squares correlation.
-- Systematic errors between Friedel pairs must be small relative to overall systematic error for approximate
-  cancellation to hold.
-- Outlier data points with |D_obs(h)| greater than twice the maximum |D_single| must be identified and
-  excluded.
+- Both Friedel-pair intensities must exceed three times their uncertainties to avoid
+  spurious quotients from weak data.
+- The model quotient must be expressible as a linear function of (1 − 2x) in terms
+  of structural parameters, enabling full-matrix least-squares correlation.
+- Systematic errors between Friedel pairs must be small relative to overall systematic
+  error for approximate cancellation to hold.
+- Outlier data points with |D_obs(h)| greater than twice the maximum |D_single| must
+  be identified and excluded.
 problem_structure:
-  objects: Friedel pairs of reflection intensities I(h) and I(−h) from a non-centrosymmetric crystal,
-    their computed quotients Q_obs(h) or differences D_obs(h), and the full set of structural parameters
-    (atomic coordinates, displacement parameters, occupancies) parameterizing the crystal model.
-  unknown: The Flack parameter x, representing the fraction of the inverted structure present in the crystal,
-    where x = 0 means the model has the correct absolute structure and x = 1 means all of the crystal
-    is inverted. Its standard uncertainty must be below 0.1.
-  constraints: Resonant (anomalous) scattering effects are extremely small for light-atom compounds (C,
-    N, O only) at commonly available X-ray energies. Friedif_stat values in the range 9–36 produce conventional
-    standard uncertainties between 0.8 and 0.2. The quotient model must remain linear in x for the restraint
-    formulation to work.
-  objective: Minimize the standard uncertainty of the Flack parameter x while maintaining accuracy, enabling
-    confident determination of absolute structure (u(x) < 0.1) for light-atom compounds.
-  regime: Light-atom crystallography regime with no element heavier than oxygen, Friedif_stat ≤ 36 for
-    Cu Kα radiation, where resonant scattering signal is weak relative to measurement noise.
-  invariants: The linear relationship Q_model(h) = (1 − 2x) × Q_single(h) is exact by construction. The
-    gradient of a Q-plot of Q_obs(h) against Q_single(h) through the origin equals (1 − 2x), providing
-    a direct post-refinement estimate independent of the restraint formulation.
+  objects: Friedel pairs of reflection intensities I(h) and I(−h) from a non-centrosymmetric
+    crystal, their computed quotients Q_obs(h) or differences D_obs(h), and the full
+    set of structural parameters (atomic coordinates, displacement parameters, occupancies)
+    parameterizing the crystal model.
+  unknown: The Flack parameter x, representing the fraction of the inverted structure
+    present in the crystal, where x = 0 means the model has the correct absolute structure
+    and x = 1 means all of the crystal is inverted. Its standard uncertainty must
+    be below 0.1.
+  constraints: Resonant (anomalous) scattering effects are extremely small for light-atom
+    compounds (C, N, O only) at commonly available X-ray energies. Friedif_stat values
+    in the range 9–36 produce conventional standard uncertainties between 0.8 and
+    0.2. The quotient model must remain linear in x for the restraint formulation
+    to work.
+  objective: Minimize the standard uncertainty of the Flack parameter x while maintaining
+    accuracy, enabling confident determination of absolute structure (u(x) < 0.1)
+    for light-atom compounds.
+  regime: Light-atom crystallography regime with no element heavier than oxygen, Friedif_stat
+    ≤ 36 for Cu Kα radiation, where resonant scattering signal is weak relative to
+    measurement noise.
+  invariants: The linear relationship Q_model(h) = (1 − 2x) × Q_single(h) is exact
+    by construction. The gradient of a Q-plot of Q_obs(h) against Q_single(h) through
+    the origin equals (1 − 2x), providing a direct post-refinement estimate independent
+    of the restraint formulation.
 failed_attempts:
 - approach: Hooft Bayesian post-refinement method
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The Hooft method does not formally allow the Flack parameter x to correlate with other
-    structural parameters during refinement, which theoretically compromises the standard uncertainties
-    obtained because confounding between x and coordinates or displacement parameters is ignored.
+  why_it_failed: The Hooft method does not formally allow the Flack parameter x to
+    correlate with other structural parameters during refinement, which theoretically
+    compromises the standard uncertainties obtained because confounding between x
+    and coordinates or displacement parameters is ignored.
   span: s:011
 - approach: Reweighting methods that up-weight data sensitive to the Flack parameter
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Up-weighting Flack-sensitive data magnifies errors in intensity measurements, producing
-    values of x that are precise but inaccurate — one structure saw the Flack parameter shift from 0.35
-    (12) to 0.02 (14) after removing just two poorly measured data points, demonstrating extreme sensitivity
-    to outliers.
+  why_it_failed: Up-weighting Flack-sensitive data magnifies errors in intensity measurements,
+    producing values of x that are precise but inaccurate — one structure saw the
+    Flack parameter shift from 0.35 (12) to 0.02 (14) after removing just two poorly
+    measured data points, demonstrating extreme sensitivity to outliers.
   span: s:011
 - approach: Aspherical scattering factors
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Aspherical scattering factors improve precision, but in most tested examples the improvement
-    was too small to enable sufficiently precise absolute structure determination for light-atom compounds,
-    leaving standard uncertainties still above the 0.1 threshold needed for confident conclusions.
+  why_it_failed: Aspherical scattering factors improve precision, but in most tested
+    examples the improvement was too small to enable sufficiently precise absolute
+    structure determination for light-atom compounds, leaving standard uncertainties
+    still above the 0.1 threshold needed for confident conclusions.
   span: s:011
 - approach: Conventional twin-factor refinement of x as a simple scale factor
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Conventional least-squares refinement treats x as a simple twin scale factor decoupled
-    from structural parameters, yielding pessimistic uncertainty estimates — the reduced χ² from conventional
-    results was only 0.031, suggesting uncertainties are overestimated by a factor of 5.5, and standard
-    uncertainties ranged from 0.15 to 0.77.
+  why_it_failed: Conventional least-squares refinement treats x as a simple twin scale
+    factor decoupled from structural parameters, yielding pessimistic uncertainty
+    estimates — the reduced χ² from conventional results was only 0.031, suggesting
+    uncertainties are overestimated by a factor of 5.5, and standard uncertainties
+    ranged from 0.15 to 0.77.
   span: s:029
 operator_interface:
   requires:
-  - Paired observations indexed by a sign-reversal (inversion) symmetry, each with an associated measurement
-    uncertainty
-  - A forward model expressible as a linear function of a single scalar mixing parameter multiplied by
-    a known per-observation sensitivity
-  - Simultaneous access to symmetry-averaged and symmetry-difference data for joint refinement
+  - Paired observations indexed by a sign-reversal (inversion) symmetry, each with
+    an associated measurement uncertainty
+  - A forward model expressible as a linear function of a single scalar mixing parameter
+    multiplied by a known per-observation sensitivity
+  - Simultaneous access to symmetry-averaged and symmetry-difference data for joint
+    refinement
   produces:
-  - A scalar mixing parameter with standard uncertainty reduced by a factor of 5–10× compared to post-hoc
-    or decoupled estimation
-  - A linear diagnostic plot (observed vs. single-observation sensitivity) whose gradient through the
-    origin yields an independent estimate of the mixing parameter
+  - A scalar mixing parameter with standard uncertainty reduced by a factor of 5–10×
+    compared to post-hoc or decoupled estimation
+  - A linear diagnostic plot (observed vs. single-observation sensitivity) whose gradient
+    through the origin yields an independent estimate of the mixing parameter
   conflicts_with:
-  - When the symmetry-difference signal is below the measurement noise floor (extremely low sensitivity
-    regime), the linear model degenerates and the parameter becomes unresolvable
-  - When systematic errors between paired observations are not approximately equal, the quotient cancellation
-    assumption fails and the estimator becomes biased
+  - When the symmetry-difference signal is below the measurement noise floor (extremely
+    low sensitivity regime), the linear model degenerates and the parameter becomes
+    unresolvable
+  - When systematic errors between paired observations are not approximately equal,
+    the quotient cancellation assumption fails and the estimator becomes biased
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Reformulate paired observations as normalized quotients or differences that are linear
-    in a single scalar mixing parameter, then refine this parameter simultaneously with all structural
-    parameters via joint least-squares restraints rather than estimating it post hoc.
+  abstract_form: 'Reformulate paired observations as normalized quotients or differences
+    that are linear in a single scalar mixing parameter, then refine this parameter
+    simultaneously with all structural parameters via joint least-squares restraints
+    rather than estimating it post hoc.
 
     '
-  before_state: 'A set of paired observations indexed by a sign-reversal symmetry, each carrying a small
-    anomalous signal proportional to a scalar mixing parameter x, where conventional refinement treats
-    x as a decoupled scale factor estimated independently of the remaining parameters.
+  before_state: 'A set of paired observations indexed by a sign-reversal symmetry,
+    each carrying a small anomalous signal proportional to a scalar mixing parameter
+    x, where conventional refinement treats x as a decoupled scale factor estimated
+    independently of the remaining parameters.
 
     '
-  obstacle: 'The scalar mixing parameter x is estimated post hoc or as a decoupled scale factor, preventing
-    it from correlating with the remaining structural parameters during refinement; this yields standard
-    uncertainties inflated by a factor of ~5× (reduced χ² ≈ 0.03), insufficient to resolve x when the
-    per-observation signal is weak.
+  obstacle: 'The scalar mixing parameter x is estimated post hoc or as a decoupled
+    scale factor, preventing it from correlating with the remaining structural parameters
+    during refinement; this yields standard uncertainties inflated by a factor of
+    ~5× (reduced χ² ≈ 0.03), insufficient to resolve x when the per-observation signal
+    is weak.
 
     '
-  transformation: '(1) Express each paired observation as a normalized quotient Q_obs(h) = (I(h) − I(−h))
-    / (I(h) + I(−h)) or difference D_obs(h), canceling common systematic errors. (2) Write the model quotient
-    as Q_model(h) = (1 − 2x) × Q_single(h), which is linear in x. (3) Encode Q_obs(h) as restraints in
-    a joint full-matrix least-squares refinement alongside symmetry-averaged intensities, allowing x to
-    refine simultaneously with all structural parameters (coordinates, displacement parameters, occupancies).
+  transformation: '(1) Express each paired observation as a normalized quotient Q_obs(h)
+    = (I(h) − I(−h)) / (I(h) + I(−h)) or difference D_obs(h), canceling common systematic
+    errors. (2) Write the model quotient as Q_model(h) = (1 − 2x) × Q_single(h), which
+    is linear in x. (3) Encode Q_obs(h) as restraints in a joint full-matrix least-squares
+    refinement alongside symmetry-averaged intensities, allowing x to refine simultaneously
+    with all structural parameters (coordinates, displacement parameters, occupancies).
 
     '
-  invariant_exploited: 'Exact linearity of the model quotient in (1 − 2x): the ratio Q_model / Q_single
-    is independent of all structural parameters, so a weighted least-squares fit through the origin recovers
-    the gradient (1 − 2x) directly, and the simultaneous refinement captures all cross-correlations between
-    x and structural parameters that post-hoc methods miss.
+  invariant_exploited: 'Exact linearity of the model quotient in (1 − 2x): the ratio
+    Q_model / Q_single is independent of all structural parameters, so a weighted
+    least-squares fit through the origin recovers the gradient (1 − 2x) directly,
+    and the simultaneous refinement captures all cross-correlations between x and
+    structural parameters that post-hoc methods miss.
 
     '
-  cost_paid: 'Outlier sensitivity: quotient values from weak or noisy paired observations can dominate
-    the restraint weights, requiring explicit outlier elimination (|D_obs| > 2 × max|D_single|) and iterative
-    weight rescaling by 1/χ² after initial cycles; additionally, the approximate cancellation of systematic
-    errors between Friedel pairs is only valid when the differential systematic error is small relative
-    to the overall systematic error.
+  cost_paid: 'Outlier sensitivity: quotient values from weak or noisy paired observations
+    can dominate the restraint weights, requiring explicit outlier elimination (|D_obs|
+    > 2 × max|D_single|) and iterative weight rescaling by 1/χ² after initial cycles;
+    additionally, the approximate cancellation of systematic errors between Friedel
+    pairs is only valid when the differential systematic error is small relative to
+    the overall systematic error.
 
     '
   preconditions:
-  - Paired observations exist under a sign-reversal (inversion) symmetry with measurable uncertainties
-    on each member
-  - The forward model for each paired observation is linear in the scalar mixing parameter (1 − 2x) ×
-    sensitivity(h)
-  - Systematic errors between paired observations are approximately equal (differential systematic error
-    ≪ overall systematic error)
-  - Per-observation signal-to-noise is sufficient that quotients are not dominated by noise (both intensities
-    exceed ~3× their uncertainties)
+  - Paired observations exist under a sign-reversal (inversion) symmetry with measurable
+    uncertainties on each member
+  - The forward model for each paired observation is linear in the scalar mixing parameter
+    (1 − 2x) × sensitivity(h)
+  - Systematic errors between paired observations are approximately equal (differential
+    systematic error ≪ overall systematic error)
+  - Per-observation signal-to-noise is sufficient that quotients are not dominated
+    by noise (both intensities exceed ~3× their uncertainties)
   failure_modes:
-  - When the per-observation anomalous signal is extremely weak relative to noise (very low sensitivity
-    regime), the quotient restraints carry no information and x remains imprecise
-  - When differential systematic errors between paired observations are large, the quotient cancellation
-    assumption breaks and x becomes biased
-  - When outlier observations are not removed, a small number of high-leverage data points can shift x
-    by amounts exceeding its standard uncertainty
+  - When the per-observation anomalous signal is extremely weak relative to noise
+    (very low sensitivity regime), the quotient restraints carry no information and
+    x remains imprecise
+  - When differential systematic errors between paired observations are large, the
+    quotient cancellation assumption breaks and x becomes biased
+  - When outlier observations are not removed, a small number of high-leverage data
+    points can shift x by amounts exceeding its standard uncertainty
 sources:
 - id: PMC-3661305
   title: Use of intensity quotients and differences in absolute structure refinement
@@ -197,6 +217,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

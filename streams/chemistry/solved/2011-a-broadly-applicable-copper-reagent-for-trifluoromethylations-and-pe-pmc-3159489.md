@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3159489
 kind: solved_problem
-title: A Broadly Applicable Copper Reagent for Trifluoromethylations and Perfluoroalkylations of Aryl
-  Iodides and Bromides
+title: A Broadly Applicable Copper Reagent for Trifluoromethylations and Perfluoroalkylations
+  of Aryl Iodides and Bromides
 year: 2011
 streams:
 - chemistry
@@ -13,135 +13,154 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 107457db74e812436a27188f6fe4d45800b9249b921e889a8e92910c0e77b342
-one_sentence_insight: Isolating the phenanthroline-ligated trifluoromethylcopper(I) complex as a bench-stable
-  solid enables room-temperature trifluoromethylation of aryl halides across all electronic classes.
-the_trick: Pre-forming the discrete [(phen)CuCF₃] complex from [CuOᵗBu]₄, phenanthroline, and TMSCF₃ before
-  introducing the aryl halide ensures the reactive Cu–CF₃ species reaches full stoichiometric concentration
-  rather than relying on a low steady-state catalytic intermediate. This eliminates competing nucleophilic
-  addition of free CF₃⁻ to carbonyl electrophiles and guarantees clean cross-coupling selectivity.
-counterfactual: Without pre-formation of the isolated complex, catalytic CuI/phen with TMSCF₃ causes CF₃⁻
-  to add nucleophilically to aldehyde and ketone carbonyls, producing trifluoromethyl carbinols instead
-  of the desired trifluoromethylarene. Catalytic turnover yields less than half the product compared to
-  stoichiometric reactions of the isolated complex.
+one_sentence_insight: Isolating the phenanthroline-ligated trifluoromethylcopper(I)
+  complex as a bench-stable solid enables room-temperature trifluoromethylation of
+  aryl halides across all electronic classes.
+the_trick: Pre-forming the discrete [(phen)CuCF₃] complex from [CuOᵗBu]₄, phenanthroline,
+  and TMSCF₃ before introducing the aryl halide ensures the reactive Cu–CF₃ species
+  reaches full stoichiometric concentration rather than relying on a low steady-state
+  catalytic intermediate. This eliminates competing nucleophilic addition of free
+  CF₃⁻ to carbonyl electrophiles and guarantees clean cross-coupling selectivity.
+counterfactual: Without pre-formation of the isolated complex, catalytic CuI/phen
+  with TMSCF₃ causes CF₃⁻ to add nucleophilically to aldehyde and ketone carbonyls,
+  producing trifluoromethyl carbinols instead of the desired trifluoromethylarene.
+  Catalytic turnover yields less than half the product compared to stoichiometric
+  reactions of the isolated complex.
 enabling_conditions:
 - Pre-formation of stoichiometric [(phen)CuCF₃] complex before aryl halide addition
 - Phenanthroline ligand to stabilize the Cu–CF₃ bond as an isolable solid
-- Copper alkoxide ([CuOᵗBu]₄ or CuCl/KOᵗBu) as the copper source enabling clean transmetalation with TMSCF₃
+- Copper alkoxide ([CuOᵗBu]₄ or CuCl/KOᵗBu) as the copper source enabling clean transmetalation
+  with TMSCF₃
 - DMF solvent providing sufficient polarity to sustain the ionic intermediates
-- Anhydrous, oxygen-free handling during reagent assembly (though isolated complex tolerates brief air
-  exposure)
+- Anhydrous, oxygen-free handling during reagent assembly (though isolated complex
+  tolerates brief air exposure)
 problem_structure:
-  objects: Aryl halides (iodides and bromides) bearing diverse electronic and steric substituents; trifluoromethylcopper(I)
-    phenanthroline complexes as the reactive perfluoroalkyl-transfer agent.
-  unknown: The identity and reactivity of the discrete copper–perfluoroalkyl intermediate that mediates
-    C–CF₃ bond formation with aryl electrophiles under mild conditions.
-  constraints: The Cu–CF₃ intermediate must be sufficiently stable to isolate and handle yet sufficiently
-    reactive to undergo oxidative addition or σ-bond interaction with the aryl halide. Free CF₃⁻ must
-    be avoided because it acts as a nucleophile toward carbonyls. The reaction must tolerate protic and
-    electrophilic functional groups without protecting groups.
-  objective: Achieve high-yield, room-temperature trifluoromethylation of aryl iodides across electron-rich,
-    electron-neutral, and electron-poor substrates with broad functional-group tolerance.
-  regime: Stoichiometric organocopper chemistry at room temperature to 50 °C in polar aprotic solvent
-    (DMF); not a catalytic cycle but a stoichiometric transformation requiring 1.5–2.0 equivalents of
-    the copper reagent per aryl halide.
-  invariants: The Cu–CF₃ bond persists intact during storage under nitrogen for over one month. The reaction
-    proceeds without free aryl radical intermediates (confirmed by radical-clock exclusion). The phenanthroline
-    ligand remains bound to copper throughout the transformation.
+  objects: Aryl halides (iodides and bromides) bearing diverse electronic and steric
+    substituents; trifluoromethylcopper(I) phenanthroline complexes as the reactive
+    perfluoroalkyl-transfer agent.
+  unknown: The identity and reactivity of the discrete copper–perfluoroalkyl intermediate
+    that mediates C–CF₃ bond formation with aryl electrophiles under mild conditions.
+  constraints: The Cu–CF₃ intermediate must be sufficiently stable to isolate and
+    handle yet sufficiently reactive to undergo oxidative addition or σ-bond interaction
+    with the aryl halide. Free CF₃⁻ must be avoided because it acts as a nucleophile
+    toward carbonyls. The reaction must tolerate protic and electrophilic functional
+    groups without protecting groups.
+  objective: Achieve high-yield, room-temperature trifluoromethylation of aryl iodides
+    across electron-rich, electron-neutral, and electron-poor substrates with broad
+    functional-group tolerance.
+  regime: Stoichiometric organocopper chemistry at room temperature to 50 °C in polar
+    aprotic solvent (DMF); not a catalytic cycle but a stoichiometric transformation
+    requiring 1.5–2.0 equivalents of the copper reagent per aryl halide.
+  invariants: The Cu–CF₃ bond persists intact during storage under nitrogen for over
+    one month. The reaction proceeds without free aryl radical intermediates (confirmed
+    by radical-clock exclusion). The phenanthroline ligand remains bound to copper
+    throughout the transformation.
 failed_attempts:
 - approach: Catalytic CuI/phenanthroline with TMSCF₃ (Amii-type catalytic trifluoromethylation)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The proposed catalytic intermediate [(phen)CuCF₃] had never been generated or detected
-    as a discrete species, and under catalytic conditions the Cu–CF₃ intermediate never accumulated to
-    a useful steady-state concentration, yielding less than half the product compared to stoichiometric
-    reactions of the isolated complex.
+  why_it_failed: The proposed catalytic intermediate [(phen)CuCF₃] had never been
+    generated or detected as a discrete species, and under catalytic conditions the
+    Cu–CF₃ intermediate never accumulated to a useful steady-state concentration,
+    yielding less than half the product compared to stoichiometric reactions of the
+    isolated complex.
   span: s:003
-- approach: Catalytic CuI/phen with TMSCF₃ applied to substrates bearing carbonyl groups
+- approach: Catalytic CuI/phen with TMSCF₃ applied to substrates bearing carbonyl
+    groups
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Free CF₃⁻ released under catalytic turnover conditions acted as a nucleophile, adding
-    to aldehyde and ketone carbonyls to produce trifluoromethyl carbinols and mixtures of byproducts instead
-    of the desired cross-coupled trifluoromethylarene.
+  why_it_failed: Free CF₃⁻ released under catalytic turnover conditions acted as a
+    nucleophile, adding to aldehyde and ketone carbonyls to produce trifluoromethyl
+    carbinols and mixtures of byproducts instead of the desired cross-coupled trifluoromethylarene.
   span: s:011
-- approach: Superstoichiometric copper and ligand under catalytic conditions for electron-neutral substrates
+- approach: Superstoichiometric copper and ligand under catalytic conditions for electron-neutral
+    substrates
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Even with excess copper and ligand, catalytic conditions gave only modest yields from
-    4-butyl iodobenzene, and electron-rich aryl iodides gave no product at all, because the reactive Cu–CF₃
-    species could not be driven to sufficient concentration without pre-formation as an isolated complex.
+  why_it_failed: Even with excess copper and ligand, catalytic conditions gave only
+    modest yields from 4-butyl iodobenzene, and electron-rich aryl iodides gave no
+    product at all, because the reactive Cu–CF₃ species could not be driven to sufficient
+    concentration without pre-formation as an isolated complex.
   span: s:003
 operator_interface:
   requires:
-  - A reactive intermediate that can be synthesized as a discrete, isolable, bench-stable species via
-    a stoichiometric precursor route
-  - A substrate bearing a leaving group compatible with the isolated intermediate's reactivity window
-    (e.g., aryl iodide for Cu–CF₃)
+  - A reactive intermediate that can be synthesized as a discrete, isolable, bench-stable
+    species via a stoichiometric precursor route
+  - A substrate bearing a leaving group compatible with the isolated intermediate's
+    reactivity window (e.g., aryl iodide for Cu–CF₃)
   - Aprotic, oxygen-free solvent environment during intermediate generation and reaction
   produces:
-  - A coupled product formed via a non-radical, stoichiometric pathway with broad functional-group tolerance
-    and no protecting-group requirements
-  - A bench-stable reagent form of the intermediate that tolerates brief air exposure and long-term storage
-    under inert atmosphere
+  - A coupled product formed via a non-radical, stoichiometric pathway with broad
+    functional-group tolerance and no protecting-group requirements
+  - A bench-stable reagent form of the intermediate that tolerates brief air exposure
+    and long-term storage under inert atmosphere
   conflicts_with:
-  - Substrates requiring catalytic turnover (steady-state concentration of the intermediate is insufficient
-    for high yield)
-  - Substrates with leaving groups too weak for the isolated intermediate's reactivity (e.g., aryl bromides
-    require elevated temperature)
-  - Conditions where free-anion side reactions (nucleophilic addition to carbonyls) must be avoided but
-    catalytic in-situ generation is attempted
+  - Substrates requiring catalytic turnover (steady-state concentration of the intermediate
+    is insufficient for high yield)
+  - Substrates with leaving groups too weak for the isolated intermediate's reactivity
+    (e.g., aryl bromides require elevated temperature)
+  - Conditions where free-anion side reactions (nucleophilic addition to carbonyls)
+    must be avoided but catalytic in-situ generation is attempted
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: stoichiometric_intermediate_isolation
-  abstract_form: 'Pre-forming and isolating a reactive intermediate as a pure, stable solid—rather than
-    generating it catalytically in situ—decouples its accumulation from its reactivity, enabling transformation
-    of substrates that fail under catalytic turnover conditions.
+  abstract_form: 'Pre-forming and isolating a reactive intermediate as a pure, stable
+    solid—rather than generating it catalytically in situ—decouples its accumulation
+    from its reactivity, enabling transformation of substrates that fail under catalytic
+    turnover conditions.
 
     '
-  before_state: 'A reactive intermediate exists only as a transient, low-concentration species under catalytic
-    conditions; competing side reactions (e.g., free-anion nucleophilic addition) dominate because the
-    intermediate never reaches a useful steady-state concentration.
+  before_state: 'A reactive intermediate exists only as a transient, low-concentration
+    species under catalytic conditions; competing side reactions (e.g., free-anion
+    nucleophilic addition) dominate because the intermediate never reaches a useful
+    steady-state concentration.
 
     '
-  obstacle: 'The catalytic generation pathway cannot sustain a high enough steady-state concentration
-    of the active intermediate before it is consumed by side reactions or decomposes, leading to low yields
-    and product mixtures even with superstoichiometric catalyst loading.
+  obstacle: 'The catalytic generation pathway cannot sustain a high enough steady-state
+    concentration of the active intermediate before it is consumed by side reactions
+    or decomposes, leading to low yields and product mixtures even with superstoichiometric
+    catalyst loading.
 
     '
-  transformation: 'Synthesize the active intermediate stoichiometrically from a dedicated precursor, isolate
-    it as a bench-stable pure solid, and use it directly (at 1.5–3 equiv) to react with the target substrate,
-    bypassing the catalytic generation step entirely.
+  transformation: 'Synthesize the active intermediate stoichiometrically from a dedicated
+    precursor, isolate it as a bench-stable pure solid, and use it directly (at 1.5–3
+    equiv) to react with the target substrate, bypassing the catalytic generation
+    step entirely.
 
     '
-  invariant_exploited: 'The intrinsic reactivity of the intermediate toward the target substrate is sufficient
-    for high-yield coupling; the bottleneck is purely kinetic (concentration/accumulation), not thermodynamic
-    or mechanistic. Isolating the intermediate removes the kinetic bottleneck without altering the reaction
-    manifold.
+  invariant_exploited: 'The intrinsic reactivity of the intermediate toward the target
+    substrate is sufficient for high-yield coupling; the bottleneck is purely kinetic
+    (concentration/accumulation), not thermodynamic or mechanistic. Isolating the
+    intermediate removes the kinetic bottleneck without altering the reaction manifold.
 
     '
-  cost_paid: 'Stoichiometric (not catalytic) loading of the intermediate (1.5–3 equiv), requiring dedicated
-    synthesis of the precursor complex and sacrificing atom economy; the in situ variant partially recovers
-    cost but still requires superstoichiometric reagent equivalents and oxygen-free handling during generation.
+  cost_paid: 'Stoichiometric (not catalytic) loading of the intermediate (1.5–3 equiv),
+    requiring dedicated synthesis of the precursor complex and sacrificing atom economy;
+    the in situ variant partially recovers cost but still requires superstoichiometric
+    reagent equivalents and oxygen-free handling during generation.
 
     '
   preconditions:
-  - The reactive intermediate must be synthesizable as a discrete, isolable solid from a stoichiometric
-    precursor reaction
-  - The isolated intermediate must be sufficiently stable (bench-stable under inert atmosphere) to permit
-    purification, storage, and weighing
-  - The target substrate must be reactive with the isolated intermediate under mild conditions (no radical
-    pathway required)
-  - The competing side-reaction pathway must be suppressible by eliminating free-anion or low-molecular-weight
-    catalytic species from solution
+  - The reactive intermediate must be synthesizable as a discrete, isolable solid
+    from a stoichiometric precursor reaction
+  - The isolated intermediate must be sufficiently stable (bench-stable under inert
+    atmosphere) to permit purification, storage, and weighing
+  - The target substrate must be reactive with the isolated intermediate under mild
+    conditions (no radical pathway required)
+  - The competing side-reaction pathway must be suppressible by eliminating free-anion
+    or low-molecular-weight catalytic species from solution
   failure_modes:
-  - Substrates with weaker leaving groups require elevated temperatures, narrowing the mildness advantage
-  - Catalytic turnover remains unachieved; the method is inherently stoichiometric and cannot be scaled
-    to catalytic cycles without resolving the steady-state accumulation problem
-  - In situ generation variants are sensitive to oxygen exposure during reagent addition, causing partial
-    decomposition (color change indicating degradation)
+  - Substrates with weaker leaving groups require elevated temperatures, narrowing
+    the mildness advantage
+  - Catalytic turnover remains unachieved; the method is inherently stoichiometric
+    and cannot be scaled to catalytic cycles without resolving the steady-state accumulation
+    problem
+  - In situ generation variants are sensitive to oxygen exposure during reagent addition,
+    causing partial decomposition (color change indicating degradation)
 sources:
 - id: PMC-3159489
-  title: A Broadly Applicable Copper Reagent for Trifluoromethylations and Perfluoroalkylations of Aryl
-    Iodides and Bromides
+  title: A Broadly Applicable Copper Reagent for Trifluoromethylations and Perfluoroalkylations
+    of Aryl Iodides and Bromides
   url: https://doi.org/10.1002/anie.201100633
 solves:
 - P-a-broadly-applicable-copper-reagent-for-trifluoromethyla
@@ -182,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

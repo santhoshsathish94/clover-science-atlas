@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1107.5428
 kind: solved_problem
-title: 'Homogenization of a stochastic nonlinear reaction-diffusion equation with a large reaction term:
-  the almost periodic framework'
+title: 'Homogenization of a stochastic nonlinear reaction-diffusion equation with
+  a large reaction term: the almost periodic framework'
 year: 2011
 streams:
 - mathematics
@@ -13,116 +13,140 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 2ac7ea8137b6d60837c66ba85ab6e4e07e53de46d632ac1e5ebe03b4b3338389
-one_sentence_insight: Solutions of a stochastic nonlinear reaction-diffusion equation with large reaction
-  term converge to a stochastic convection-diffusion equation under Besicovitch almost periodic coefficients.
-the_trick: Decompose the large reaction term g into its spatial mean M_y(g) and a zero-mean fluctuation,
-  then solve the auxiliary cell problem Δ_y R = g − M_y(g) in the Besicovitch almost periodic setting
-  to obtain a corrector R. This corrector absorbs the fast-scale fluctuation and converts the reaction
-  term into a convection (drift) term in the homogenized equation, while the Gelfand transform maps almost
-  periodic functions onto continuous functions on the Bohr compactification K, replacing the compact periodic
-  cell used in classical homogenization.
-counterfactual: Without the almost periodic framework, the Gelfand transform and the compact group K are
-  unavailable, so the two-scale convergence analysis cannot proceed; restricting to periodic coefficients
-  would collapse the theory since all prior SPDE homogenization results existed only in the periodic setting.
+one_sentence_insight: Solutions of a stochastic nonlinear reaction-diffusion equation
+  with large reaction term converge to a stochastic convection-diffusion equation
+  under Besicovitch almost periodic coefficients.
+the_trick: Decompose the large reaction term g into its spatial mean M_y(g) and a
+  zero-mean fluctuation, then solve the auxiliary cell problem Δ_y R = g − M_y(g)
+  in the Besicovitch almost periodic setting to obtain a corrector R. This corrector
+  absorbs the fast-scale fluctuation and converts the reaction term into a convection
+  (drift) term in the homogenized equation, while the Gelfand transform maps almost
+  periodic functions onto continuous functions on the Bohr compactification K, replacing
+  the compact periodic cell used in classical homogenization.
+counterfactual: Without the almost periodic framework, the Gelfand transform and the
+  compact group K are unavailable, so the two-scale convergence analysis cannot proceed;
+  restricting to periodic coefficients would collapse the theory since all prior SPDE
+  homogenization results existed only in the periodic setting.
 enabling_conditions:
-- Coefficients a, g, and M are Besicovitch almost periodic in both space and time variables
-- The reaction term is scaled by 1/ε (large reaction regime) so it survives in the limit
-- The Gelfand transform G is an isometric *-isomorphism from AP(R^N) onto C(K), extending to Besicovitch
-  spaces via L^p(K)
-- The cell problem Δ_y R = g − M_y(g) admits a unique almost periodic corrector R with M_y(R) = 0
-- Tightness of the family {u_ε} is established in the appropriate stochastic function space
+- Coefficients a, g, and M are Besicovitch almost periodic in both space and time
+  variables
+- The reaction term is scaled by 1/ε (large reaction regime) so it survives in the
+  limit
+- The Gelfand transform G is an isometric *-isomorphism from AP(R^N) onto C(K), extending
+  to Besicovitch spaces via L^p(K)
+- The cell problem Δ_y R = g − M_y(g) admits a unique almost periodic corrector R
+  with M_y(R) = 0
+- Tightness of the family {u_ε} is established in the appropriate stochastic function
+  space
 problem_structure:
-  objects: A stochastic nonlinear reaction-diffusion PDE with rapidly oscillating coefficients a(x/ε,
-    t/ε²), a large reaction term g(x/ε, t/ε², u_ε) scaled by 1/ε, and a multiplicative noise term M(x/ε,
-    t/ε², u_ε) driven by a Wiener process W, posed on a domain Q_T with Dirichlet boundary conditions.
-  unknown: The homogenized (effective) equation that the family of solutions u_ε converges to in probability
-    as ε → 0, including its explicitly computed effective diffusion, convection, and noise coefficients.
-  constraints: Coefficients must be Besicovitch almost periodic in both fast spatial variable y = x/ε
-    and fast temporal variable s = t/ε²; Dirichlet boundary conditions; initial data u⁰ given; reaction
-    term must be large (order 1/ε); convergence is in probability, not almost surely.
-  objective: Identify and prove convergence to a stochastic nonlinear convection-diffusion equation whose
-    convection term arises from the mean of the reaction nonlinearity and the corrector R.
-  regime: Asymptotic regime ε → 0 with coefficients oscillating on fast spatial scale x/ε and fast temporal
-    scale t/ε², within the Besicovitch almost periodic function class.
-  invariants: The mean value M_y(g) of the reaction term over the fast variable is preserved and directly
-    contributes to the convection coefficient; the corrector R satisfies M_y(R) = 0 by construction; the
-    Besicovitch seminorm and mean value operator are translation-invariant.
+  objects: A stochastic nonlinear reaction-diffusion PDE with rapidly oscillating
+    coefficients a(x/ε, t/ε²), a large reaction term g(x/ε, t/ε², u_ε) scaled by 1/ε,
+    and a multiplicative noise term M(x/ε, t/ε², u_ε) driven by a Wiener process W,
+    posed on a domain Q_T with Dirichlet boundary conditions.
+  unknown: The homogenized (effective) equation that the family of solutions u_ε converges
+    to in probability as ε → 0, including its explicitly computed effective diffusion,
+    convection, and noise coefficients.
+  constraints: Coefficients must be Besicovitch almost periodic in both fast spatial
+    variable y = x/ε and fast temporal variable s = t/ε²; Dirichlet boundary conditions;
+    initial data u⁰ given; reaction term must be large (order 1/ε); convergence is
+    in probability, not almost surely.
+  objective: Identify and prove convergence to a stochastic nonlinear convection-diffusion
+    equation whose convection term arises from the mean of the reaction nonlinearity
+    and the corrector R.
+  regime: Asymptotic regime ε → 0 with coefficients oscillating on fast spatial scale
+    x/ε and fast temporal scale t/ε², within the Besicovitch almost periodic function
+    class.
+  invariants: The mean value M_y(g) of the reaction term over the fast variable is
+    preserved and directly contributes to the convection coefficient; the corrector
+    R satisfies M_y(R) = 0 by construction; the Besicovitch seminorm and mean value
+    operator are translation-invariant.
 failed_attempts:
 - approach: Periodic homogenization of SPDEs (Bensoussan, Ichihara, Wang)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: All existing results for SPDE homogenization were confined to periodic coefficients only,
-    which is too restrictive because many physical phenomena involve coefficients that are not exactly
-    periodic but exhibit quasi-periodic or almost periodic oscillations in space and time.
+  why_it_failed: All existing results for SPDE homogenization were confined to periodic
+    coefficients only, which is too restrictive because many physical phenomena involve
+    coefficients that are not exactly periodic but exhibit quasi-periodic or almost
+    periodic oscillations in space and time.
   span: s:005
 operator_interface:
   requires:
-  - Coefficients must be Besicovitch almost periodic in both fast spatial and temporal variables (not
-    merely ergodic or random)
+  - Coefficients must be Besicovitch almost periodic in both fast spatial and temporal
+    variables (not merely ergodic or random)
   - Reaction term must be scaled as O(1/ε) so it survives the homogenization limit
   - A well-defined mean value functional M_y must exist on the Besicovitch space B_AP^p
   produces:
-  - Effective stochastic nonlinear convection-diffusion equation with explicitly computed drift and diffusion
-    coefficients
-  - Corrector function R solving the cell problem Δ_y R = g − M_y(g) in the almost periodic class
-  - Convergence in probability of the oscillating solution family to the homogenized solution
+  - Effective stochastic nonlinear convection-diffusion equation with explicitly computed
+    drift and diffusion coefficients
+  - Corrector function R solving the cell problem Δ_y R = g − M_y(g) in the almost
+    periodic class
+  - Convergence in probability of the oscillating solution family to the homogenized
+    solution
   conflicts_with:
-  - Coefficients lacking almost periodic structure (e.g., purely random or ergodic without quasi-periodicity)
-    where the Bohr compactification and Gelfand transform are unavailable
-  - Reaction term not scaled by 1/ε, in which case it vanishes in the limit and no convection term emerges
+  - Coefficients lacking almost periodic structure (e.g., purely random or ergodic
+    without quasi-periodicity) where the Bohr compactification and Gelfand transform
+    are unavailable
+  - Reaction term not scaled by 1/ε, in which case it vanishes in the limit and no
+    convection term emerges
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a rapidly oscillating coefficient into its mean and a zero-mean fluctuation,
-    absorb the fluctuation into a corrector solving a cell problem on a compactified fast-variable space,
-    and pass to the homogenized limit via two-scale convergence on the compact group, yielding an effective
-    equation with modified drift-diffusion structure.
+  abstract_form: 'Decompose a rapidly oscillating coefficient into its mean and a
+    zero-mean fluctuation, absorb the fluctuation into a corrector solving a cell
+    problem on a compactified fast-variable space, and pass to the homogenized limit
+    via two-scale convergence on the compact group, yielding an effective equation
+    with modified drift-diffusion structure.
 
     '
-  before_state: 'A stochastic nonlinear evolution equation whose coefficients oscillate rapidly in both
-    space and time at scale ε, with a large (order 1/ε) nonlinear reaction term, posed on a domain with
-    fixed boundary conditions.
+  before_state: 'A stochastic nonlinear evolution equation whose coefficients oscillate
+    rapidly in both space and time at scale ε, with a large (order 1/ε) nonlinear
+    reaction term, posed on a domain with fixed boundary conditions.
 
     '
-  obstacle: 'The rapid oscillations prevent direct passage to the ε→0 limit; classical periodic homogenization
-    tools (compact periodic cell) do not apply when coefficients are only almost periodic, and the large
-    reaction term generates a nontrivial effective drift that cannot be captured by pure diffusion.
+  obstacle: 'The rapid oscillations prevent direct passage to the ε→0 limit; classical
+    periodic homogenization tools (compact periodic cell) do not apply when coefficients
+    are only almost periodic, and the large reaction term generates a nontrivial effective
+    drift that cannot be captured by pure diffusion.
 
     '
-  transformation: '(1) Map almost periodic coefficients isometrically onto continuous functions on the
-    Bohr compactification K via the Gelfand transform G. (2) Decompose the large reaction term g into
-    its mean M_y(g) and zero-mean fluctuation g − M_y(g). (3) Solve the cell problem Δ_y R = g − M_y(g)
-    for a unique zero-mean corrector R in the Besicovitch almost periodic class. (4) Apply Σ-convergence
-    for stochastic processes to identify the homogenized convection-diffusion limit with effective coefficients
-    built from M_y and R.
+  transformation: '(1) Map almost periodic coefficients isometrically onto continuous
+    functions on the Bohr compactification K via the Gelfand transform G. (2) Decompose
+    the large reaction term g into its mean M_y(g) and zero-mean fluctuation g − M_y(g).
+    (3) Solve the cell problem Δ_y R = g − M_y(g) for a unique zero-mean corrector
+    R in the Besicovitch almost periodic class. (4) Apply Σ-convergence for stochastic
+    processes to identify the homogenized convection-diffusion limit with effective
+    coefficients built from M_y and R.
 
     '
-  invariant_exploited: 'Translation invariance of the mean value functional M on Besicovitch spaces, combined
-    with the isometric *-isomorphism property of the Gelfand transform onto C(K), ensures that the cell
-    problem is well-posed and that the corrector R inherits almost periodic regularity from the coefficients.
+  invariant_exploited: 'Translation invariance of the mean value functional M on Besicovitch
+    spaces, combined with the isometric *-isomorphism property of the Gelfand transform
+    onto C(K), ensures that the cell problem is well-posed and that the corrector
+    R inherits almost periodic regularity from the coefficients.
 
     '
-  cost_paid: 'Construction of the Bohr compactification K and extension of the Gelfand transform to L^p(K);
-    solving the auxiliary cell problem in the Besicovitch class; establishing tightness of the solution
-    family in the stochastic topology; convergence is only in probability, not almost surely.
+  cost_paid: 'Construction of the Bohr compactification K and extension of the Gelfand
+    transform to L^p(K); solving the auxiliary cell problem in the Besicovitch class;
+    establishing tightness of the solution family in the stochastic topology; convergence
+    is only in probability, not almost surely.
 
     '
   preconditions:
-  - Coefficients belong to Besicovitch almost periodic class B_AP^p in both fast spatial and temporal
-    variables
+  - Coefficients belong to Besicovitch almost periodic class B_AP^p in both fast spatial
+    and temporal variables
   - Reaction term is scaled as O(1/ε) to survive the homogenization limit
-  - The Laplacian in the fast variable admits a unique zero-mean almost periodic solution to the cell
-    problem (guaranteed by hypoellipticity on R^N)
+  - The Laplacian in the fast variable admits a unique zero-mean almost periodic solution
+    to the cell problem (guaranteed by hypoellipticity on R^N)
   failure_modes:
-  - Coefficients are merely ergodic or random without almost periodic structure, so the Bohr compactification
-    and Gelfand transform are unavailable
-  - Reaction term is not large (not scaled by 1/ε), causing it to vanish in the limit and eliminating
-    the convection term
-  - Cell problem Δ_y R = g − M_y(g) has no solution in the Besicovitch almost periodic class (e.g., if
-    g − M_y(g) is not in the range of the Laplacian on the relevant function space)
+  - Coefficients are merely ergodic or random without almost periodic structure, so
+    the Bohr compactification and Gelfand transform are unavailable
+  - Reaction term is not large (not scaled by 1/ε), causing it to vanish in the limit
+    and eliminating the convection term
+  - Cell problem Δ_y R = g − M_y(g) has no solution in the Besicovitch almost periodic
+    class (e.g., if g − M_y(g) is not in the range of the Laplacian on the relevant
+    function space)
 sources:
 - id: ARXIV-1107.5428
-  title: 'Homogenization of a stochastic nonlinear reaction-diffusion equation with a large reaction term:
-    the almost periodic framework'
+  title: 'Homogenization of a stochastic nonlinear reaction-diffusion equation with
+    a large reaction term: the almost periodic framework'
   url: https://arxiv.org/abs/1107.5428
 solves:
 - P-homogenization-of-a-stochastic-nonlinear-reaction-diffus
@@ -166,6 +190,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

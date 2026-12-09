@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W1969139249
 kind: solved_problem
-title: 'Putting Things in Even Better Order: The Advantages of Canonical Correspondence Analysis'
+title: 'Putting Things in Even Better Order: The Advantages of Canonical Correspondence
+  Analysis'
 year: 1993
 streams:
 - earth-climate
@@ -12,128 +13,151 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: d3b8cd4527164eee29cda9c32bc71b8423333f6e834519441892918fb082c9ba
-one_sentence_insight: Canonical Correspondence Analysis constrains ordination axes to measured environmental
-  gradients, making site and species ordering robust under noise, skew, collinearity, and unbalanced sampling.
-the_trick: CCA uses measured environmental variables as linear constraints on site scores during the iterative
-  weighted-averaging algorithm, so the resulting ordination axes are directly interpretable as environmental
-  gradients rather than indirect post-hoc reconstructions. Species scores are computed as weighted averages
-  of site scores, and site scores are simultaneously constrained via multiple regression onto environmental
-  variables, anchoring the entire ordination to real-world gradient measurements at every iteration.
-counterfactual: Without environmental constraints, Detrended Correspondence Analysis produces substantial
-  warpage of the site grid under high noise levels (e.g., noise = 1000) and unbalanced sampling designs,
-  whereas CCA's LC scores remain practically unchanged under the same conditions. DCA's post-hoc detrending
-  cannot recover true secondary gradients when a dominant gradient is omitted, leaving no trace of the
+one_sentence_insight: Canonical Correspondence Analysis constrains ordination axes
+  to measured environmental gradients, making site and species ordering robust under
+  noise, skew, collinearity, and unbalanced sampling.
+the_trick: CCA uses measured environmental variables as linear constraints on site
+  scores during the iterative weighted-averaging algorithm, so the resulting ordination
+  axes are directly interpretable as environmental gradients rather than indirect
+  post-hoc reconstructions. Species scores are computed as weighted averages of site
+  scores, and site scores are simultaneously constrained via multiple regression onto
+  environmental variables, anchoring the entire ordination to real-world gradient
+  measurements at every iteration.
+counterfactual: Without environmental constraints, Detrended Correspondence Analysis
+  produces substantial warpage of the site grid under high noise levels (e.g., noise
+  = 1000) and unbalanced sampling designs, whereas CCA's LC scores remain practically
+  unchanged under the same conditions. DCA's post-hoc detrending cannot recover true
+  secondary gradients when a dominant gradient is omitted, leaving no trace of the
   real structure.
 enabling_conditions:
-- Measured environmental variables are available to constrain the ordination during iteration
+- Measured environmental variables are available to constrain the ordination during
+  iteration
 - Species exhibit unimodal (Gaussian-like) responses along environmental gradients
-- Abundance data may contain quantitative noise proportional to the square root of abundance
+- Abundance data may contain quantitative noise proportional to the square root of
+  abundance
 - Environmental variables may be highly collinear or nonorthogonal
-- Sites may be located objectively (preferably randomly) with respect to the environment for valid permutation
-  tests
+- Sites may be located objectively (preferably randomly) with respect to the environment
+  for valid permutation tests
 problem_structure:
-  objects: A site-by-species abundance matrix (communities sampled across sites), a matrix of measured
-    environmental variables per site, and derived site scores and species scores on ordination axes.
-  unknown: Site scores (LC scores) and species scores that simultaneously order sites and species along
-    interpretable environmental gradients.
-  constraints: Site scores must be linear combinations of measured environmental variables; species scores
-    are weighted averages of site scores weighted by abundance; the algorithm must converge under iterative
-    weighted averaging; noise in abundance data is proportional to the square root of abundance.
-  objective: Recover ordination axes that faithfully represent true environmental gradients, with species
-    scores serving as maximum-likelihood estimates of species modes along those gradients.
-  regime: Finite-sample community ecology with typically tens to hundreds of sites and species; tested
-    under skewed distributions, high noise, collinear predictors, and unbalanced (complex) coenospaces.
-  invariants: The weighted-average identity linking site scores to species scores and vice versa; the
-    linear-constraint relationship between LC site scores and environmental variables; convergence of
-    the iterative algorithm to a stable fixed point.
+  objects: A site-by-species abundance matrix (communities sampled across sites),
+    a matrix of measured environmental variables per site, and derived site scores
+    and species scores on ordination axes.
+  unknown: Site scores (LC scores) and species scores that simultaneously order sites
+    and species along interpretable environmental gradients.
+  constraints: Site scores must be linear combinations of measured environmental variables;
+    species scores are weighted averages of site scores weighted by abundance; the
+    algorithm must converge under iterative weighted averaging; noise in abundance
+    data is proportional to the square root of abundance.
+  objective: Recover ordination axes that faithfully represent true environmental
+    gradients, with species scores serving as maximum-likelihood estimates of species
+    modes along those gradients.
+  regime: Finite-sample community ecology with typically tens to hundreds of sites
+    and species; tested under skewed distributions, high noise, collinear predictors,
+    and unbalanced (complex) coenospaces.
+  invariants: The weighted-average identity linking site scores to species scores
+    and vice versa; the linear-constraint relationship between LC site scores and
+    environmental variables; convergence of the iterative algorithm to a stable fixed
+    point.
 failed_attempts:
-- approach: Detrended Correspondence Analysis (DCA) — post-hoc detrending and rescaling of unconstrained
-    ordination
+- approach: Detrended Correspondence Analysis (DCA) — post-hoc detrending and rescaling
+    of unconstrained ordination
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: DCA applies detrending steps after an unconstrained ordination, giving it no direct access
-    to measured environmental variables during the ordering process; this indirect approach makes DCA
-    vulnerable to substantial grid warpage under high noise (noise = 1000), distortion from unbalanced
-    sampling designs, and inability to isolate secondary gradients when a dominant gradient is omitted.
+  why_it_failed: DCA applies detrending steps after an unconstrained ordination, giving
+    it no direct access to measured environmental variables during the ordering process;
+    this indirect approach makes DCA vulnerable to substantial grid warpage under
+    high noise (noise = 1000), distortion from unbalanced sampling designs, and inability
+    to isolate secondary gradients when a dominant gradient is omitted.
   span: s:003
 - approach: Plain Correspondence Analysis (CA) without detrending
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: CA suffers from the arch artifact and edge effects that DCA was designed to correct;
-    without any detrending or environmental constraints, CA produces distorted ordination axes that do
-    not cleanly represent true environmental gradients.
+  why_it_failed: CA suffers from the arch artifact and edge effects that DCA was designed
+    to correct; without any detrending or environmental constraints, CA produces distorted
+    ordination axes that do not cleanly represent true environmental gradients.
   span: s:002
 operator_interface:
   requires:
-  - A non-negative abundance or count matrix (sites × features) with known row and column marginals
-  - A set of measured external covariates (environmental variables) available for every site
+  - A non-negative abundance or count matrix (sites × features) with known row and
+    column marginals
+  - A set of measured external covariates (environmental variables) available for
+    every site
   - Features exhibiting unimodal (nonlinear) response along latent gradients
-  - Sites sampled objectively (preferably randomly) with respect to covariates for valid inference
+  - Sites sampled objectively (preferably randomly) with respect to covariates for
+    valid inference
   produces:
-  - Site scores (LC scores) that are linear combinations of measured covariates, directly interpretable
-    as gradients
+  - Site scores (LC scores) that are linear combinations of measured covariates, directly
+    interpretable as gradients
   - Feature scores as weighted-average estimates of feature optima along those gradients
   - Partial-ordination output isolating a target gradient by residualizing out covariables
   conflicts_with:
-  - Multidimensional latent spaces (≥3 dominant gradients) combined with high noise or unbalanced designs
-    simultaneously
-  - Sites not sampled objectively with respect to covariates (invalidates permutation inference)
+  - Multidimensional latent spaces (≥3 dominant gradients) combined with high noise
+    or unbalanced designs simultaneously
+  - Sites not sampled objectively with respect to covariates (invalidates permutation
+    inference)
   - Feature optima falling outside the observed covariate range (extrapolation regime)
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'An iterative weighted-averaging algorithm in which one set of scores is constrained
-    at each iteration to be a linear combination of known external covariates, while the complementary
-    set of scores is updated as abundance-weighted averages of the first set, converging to a fixed point
-    that directly parameterizes latent gradients by measured variables.
+  abstract_form: 'An iterative weighted-averaging algorithm in which one set of scores
+    is constrained at each iteration to be a linear combination of known external
+    covariates, while the complementary set of scores is updated as abundance-weighted
+    averages of the first set, converging to a fixed point that directly parameterizes
+    latent gradients by measured variables.
 
     '
-  before_state: 'A non-negative matrix of site × feature abundances with unknown latent ordering, plus
-    a set of measured covariates per site; no direct mapping from covariates to a stable low-dimensional
-    ordering exists.
+  before_state: 'A non-negative matrix of site × feature abundances with unknown latent
+    ordering, plus a set of measured covariates per site; no direct mapping from covariates
+    to a stable low-dimensional ordering exists.
 
     '
-  obstacle: 'Unconstrained iterative ordination (e.g., correspondence analysis) produces indirect axes
-    that are post-hoc detrended; under high noise, unbalanced designs, or collinear covariates, the indirect
-    axes warp and lose interpretability because the algorithm has no access to measured covariates during
-    the ordering step.
+  obstacle: 'Unconstrained iterative ordination (e.g., correspondence analysis) produces
+    indirect axes that are post-hoc detrended; under high noise, unbalanced designs,
+    or collinear covariates, the indirect axes warp and lose interpretability because
+    the algorithm has no access to measured covariates during the ordering step.
 
     '
-  transformation: 'At each iteration: (1) compute feature scores as abundance-weighted averages of current
-    site scores; (2) compute new unconstrained site scores as abundance-weighted averages of feature scores;
-    (3) project site scores onto the column space of measured covariates via multiple regression to obtain
-    constrained (LC) site scores; (4) repeat until convergence. Partial variant: regress out covariables
+  transformation: 'At each iteration: (1) compute feature scores as abundance-weighted
+    averages of current site scores; (2) compute new unconstrained site scores as
+    abundance-weighted averages of feature scores; (3) project site scores onto the
+    column space of measured covariates via multiple regression to obtain constrained
+    (LC) site scores; (4) repeat until convergence. Partial variant: regress out covariables
     from site scores before ordination to isolate a target gradient.
 
     '
-  invariant_exploited: 'The weighted-average identity (site score = Σ y_jk s_k / Σ y_jk) is a fixed-point
-    condition that, when coupled with a linear constraint onto covariate space, anchors the ordination
-    to measured gradients and makes the solution robust to noise and design imbalance because the constraint
-    acts as a regularizer on the iterative map.
+  invariant_exploited: 'The weighted-average identity (site score = Σ y_jk s_k / Σ
+    y_jk) is a fixed-point condition that, when coupled with a linear constraint onto
+    covariate space, anchors the ordination to measured gradients and makes the solution
+    robust to noise and design imbalance because the constraint acts as a regularizer
+    on the iterative map.
 
     '
-  cost_paid: 'Iterative convergence cost (repeated matrix-vector products until threshold); reliance on
-    correctly specified linear constraints (misspecified covariates bias LC scores); partial-ordination
-    residualization incurs variance inflation proportional to 1/(1 − R²) of the covariables regressed
-    out (Frisch–Waugh–Lovell).
+  cost_paid: 'Iterative convergence cost (repeated matrix-vector products until threshold);
+    reliance on correctly specified linear constraints (misspecified covariates bias
+    LC scores); partial-ordination residualization incurs variance inflation proportional
+    to 1/(1 − R²) of the covariables regressed out (Frisch–Waugh–Lovell).
 
     '
   preconditions:
   - Abundance matrix is non-negative with meaningful row/column marginals
-  - Measured covariates are available for every site and are linearly related to the dominant latent gradient
+  - Measured covariates are available for every site and are linearly related to the
+    dominant latent gradient
   - Features exhibit unimodal response along at least one latent gradient
-  - Number of covariates is less than the number of sites (otherwise constraint is vacuous)
+  - Number of covariates is less than the number of sites (otherwise constraint is
+    vacuous)
   failure_modes:
-  - When ≥3 dominant latent gradients interact with high noise and unbalanced designs simultaneously,
-    convergence to a meaningful fixed point is unverified
-  - When sites are not sampled objectively with respect to covariates, permutation-based significance
-    tests are invalid
-  - When true feature optima lie outside the observed covariate range, weighted-average estimates are
-    extrapolations with no data support
-  - When covariates are highly collinear, the linear constraint is ill-conditioned and LC scores become
-    unstable (though CCA degrades more gracefully than unconstrained methods)
+  - When ≥3 dominant latent gradients interact with high noise and unbalanced designs
+    simultaneously, convergence to a meaningful fixed point is unverified
+  - When sites are not sampled objectively with respect to covariates, permutation-based
+    significance tests are invalid
+  - When true feature optima lie outside the observed covariate range, weighted-average
+    estimates are extrapolations with no data support
+  - When covariates are highly collinear, the linear constraint is ill-conditioned
+    and LC scores become unstable (though CCA degrades more gracefully than unconstrained
+    methods)
 sources:
 - id: W1969139249
-  title: 'Putting Things in Even Better Order: The Advantages of Canonical Correspondence Analysis'
+  title: 'Putting Things in Even Better Order: The Advantages of Canonical Correspondence
+    Analysis'
   url: https://doi.org/10.2307/1939575
 solves:
 - P-putting-things-in-even-better-order-the-advantages-of-ca
@@ -178,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

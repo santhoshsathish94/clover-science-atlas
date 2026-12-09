@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-2952648
 kind: solved_problem
-title: Biocompatibility, Biodistribution, and Drug‐Delivery Efficiency of Mesoporous Silica Nanoparticles
-  for Cancer Therapy in Animals
+title: Biocompatibility, Biodistribution, and Drug‐Delivery Efficiency of Mesoporous
+  Silica Nanoparticles for Cancer Therapy in Animals
 year: 2010
 streams:
 - materials
@@ -13,156 +13,175 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a94e0357f448bf7161e9f5c36df8bf477fac4d0f126bf13ac5795e3c03c04a2a
-one_sentence_insight: Mesoporous silica nanoparticles of ≈100–130 nm exploit leaky tumor vasculature to
-  preferentially accumulate in tumors, are biocompatible at 50 mg kg⁻¹, and are ≈95% renally excreted.
-the_trick: Encapsulate a chemotherapeutic drug (camptothecin) inside a mesoporous silica matrix to prevent
-  premature release and degradation in circulation, then rely on the enhanced permeability and retention
-  (EPR) effect—leaky tumor vasculature—to passively concentrate the drug-laden particles at the tumor
-  site. Fluorescent labeling (FITC) embedded in the silica framework enables real-time tracking of particle
-  biodistribution without altering drug-loading capacity.
-counterfactual: Without the MSN carrier, free camptothecin in DMSO suppressed tumors to ≈14% of control
-  but caused severe systemic toxicity including elevated liver enzymes, hypoalbuminemia, and tail necrosis
-  in treated mice. Without the EPR-driven passive targeting, nanoparticles would distribute non-selectively
-  across organs, diluting tumor drug concentration below therapeutic thresholds.
+one_sentence_insight: Mesoporous silica nanoparticles of ≈100–130 nm exploit leaky
+  tumor vasculature to preferentially accumulate in tumors, are biocompatible at 50
+  mg kg⁻¹, and are ≈95% renally excreted.
+the_trick: Encapsulate a chemotherapeutic drug (camptothecin) inside a mesoporous
+  silica matrix to prevent premature release and degradation in circulation, then
+  rely on the enhanced permeability and retention (EPR) effect—leaky tumor vasculature—to
+  passively concentrate the drug-laden particles at the tumor site. Fluorescent labeling
+  (FITC) embedded in the silica framework enables real-time tracking of particle biodistribution
+  without altering drug-loading capacity.
+counterfactual: Without the MSN carrier, free camptothecin in DMSO suppressed tumors
+  to ≈14% of control but caused severe systemic toxicity including elevated liver
+  enzymes, hypoalbuminemia, and tail necrosis in treated mice. Without the EPR-driven
+  passive targeting, nanoparticles would distribute non-selectively across organs,
+  diluting tumor drug concentration below therapeutic thresholds.
 enabling_conditions:
-- Particle diameter ≈100–130 nm small enough to extravasate through leaky tumor vasculature yet large
-  enough to avoid rapid renal filtration in circulation
-- Mesoporous silica matrix with ≈2 nm pores providing high surface area for drug encapsulation and stable
-  retention in aqueous environments
-- Biocompatible silica framework that is fully degraded and cleared as silicic acid via renal excretion
-  (≈95% within days)
-- Fluorescent label (FITC) co-condensed into the silica framework enabling non-invasive real-time tracking
-  of particle distribution in live animals
+- Particle diameter ≈100–130 nm small enough to extravasate through leaky tumor vasculature
+  yet large enough to avoid rapid renal filtration in circulation
+- Mesoporous silica matrix with ≈2 nm pores providing high surface area for drug encapsulation
+  and stable retention in aqueous environments
+- Biocompatible silica framework that is fully degraded and cleared as silicic acid
+  via renal excretion (≈95% within days)
+- Fluorescent label (FITC) co-condensed into the silica framework enabling non-invasive
+  real-time tracking of particle distribution in live animals
 problem_structure:
-  objects: Mesoporous silica nanoparticles (≈100–130 nm diameter, ≈2 nm pores, hexagonal array) loaded
-    with a chemotherapeutic payload (camptothecin, ≈29 nmol per mg MSN) and optionally conjugated with
-    targeting ligands (folic acid).
-  unknown: The maximum tolerated dose, full biodistribution map (organ-level Si concentrations over time),
-    excretion fraction and route, and in vivo tumor-suppression efficacy of drug-loaded MSNs in a solid-tumor
-    animal model.
-  constraints: Particles must remain intact in circulation to prevent premature drug release; particle
-    size must balance EPR-mediated tumor extravasation against renal clearance threshold; biocompatibility
-    must hold across acute (14-day) and subacute (2-month) exposure windows; all administered silicon
-    must be accounted for by excretion mass balance.
-  objective: Demonstrate that MSNs are biocompatible at a defined dose, are predominantly renally cleared,
-    preferentially accumulate in tumors via EPR, and suppress established solid-tumor growth in vivo more
-    effectively and safely than free drug.
-  regime: In vivo murine xenograft regime at ≈50 mg kg⁻¹ i.v. dosing; single-dose and repeated-dose acute/subacute
-    windows (hours to 68 days); nanoscale (100 nm) particle regime where EPR effect dominates over active
-    targeting.
-  invariants: Total administered silicon mass is conserved and recoverable via excretion mass balance
-    (urine + feces ≈ 95%); particle size and pore structure remain stable during drug loading and in physiological
-    conditions; drug encapsulation prevents leakage in aqueous circulation medium.
+  objects: Mesoporous silica nanoparticles (≈100–130 nm diameter, ≈2 nm pores, hexagonal
+    array) loaded with a chemotherapeutic payload (camptothecin, ≈29 nmol per mg MSN)
+    and optionally conjugated with targeting ligands (folic acid).
+  unknown: The maximum tolerated dose, full biodistribution map (organ-level Si concentrations
+    over time), excretion fraction and route, and in vivo tumor-suppression efficacy
+    of drug-loaded MSNs in a solid-tumor animal model.
+  constraints: Particles must remain intact in circulation to prevent premature drug
+    release; particle size must balance EPR-mediated tumor extravasation against renal
+    clearance threshold; biocompatibility must hold across acute (14-day) and subacute
+    (2-month) exposure windows; all administered silicon must be accounted for by
+    excretion mass balance.
+  objective: Demonstrate that MSNs are biocompatible at a defined dose, are predominantly
+    renally cleared, preferentially accumulate in tumors via EPR, and suppress established
+    solid-tumor growth in vivo more effectively and safely than free drug.
+  regime: In vivo murine xenograft regime at ≈50 mg kg⁻¹ i.v. dosing; single-dose
+    and repeated-dose acute/subacute windows (hours to 68 days); nanoscale (100 nm)
+    particle regime where EPR effect dominates over active targeting.
+  invariants: Total administered silicon mass is conserved and recoverable via excretion
+    mass balance (urine + feces ≈ 95%); particle size and pore structure remain stable
+    during drug loading and in physiological conditions; drug encapsulation prevents
+    leakage in aqueous circulation medium.
 failed_attempts:
-- approach: In vitro-only demonstration of MSN drug loading and cancer cell killing in cultured lines
+- approach: In vitro-only demonstration of MSN drug loading and cancer cell killing
+    in cultured lines
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior MSN research was confined almost entirely to in vitro cell-culture demonstrations;
-    pharmacokinetics, clearance pathways, tissue penetration barriers, and whole-animal tumor-suppression
-    efficacy were entirely unmeasured, making it impossible to determine whether in vitro success would
-    translate to living organisms.
+  why_it_failed: Prior MSN research was confined almost entirely to in vitro cell-culture
+    demonstrations; pharmacokinetics, clearance pathways, tissue penetration barriers,
+    and whole-animal tumor-suppression efficacy were entirely unmeasured, making it
+    impossible to determine whether in vitro success would translate to living organisms.
   span: s:007
-- approach: Single high-dose intraperitoneal toxicity test (Hudson et al., 1.2 g kg⁻¹ MSNs in SV129 mice)
+- approach: Single high-dose intraperitoneal toxicity test (Hudson et al., 1.2 g kg⁻¹
+    MSNs in SV129 mice)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Hudson et al. reported lethality at 1.2 g kg⁻¹ but safety at 40 mg kg⁻¹, yet no systematic
-    dose-ranging or long-term toxicity study existed, leaving the maximum tolerated dose, safe dosing
-    window, and excretion pathways completely unmapped for rational in vivo trial design.
+  why_it_failed: Hudson et al. reported lethality at 1.2 g kg⁻¹ but safety at 40 mg
+    kg⁻¹, yet no systematic dose-ranging or long-term toxicity study existed, leaving
+    the maximum tolerated dose, safe dosing window, and excretion pathways completely
+    unmapped for rational in vivo trial design.
   span: s:005
-- approach: Assumption that EPR-mediated nanoparticle tumor accumulation would occur without direct biodistribution
-    measurement
+- approach: Assumption that EPR-mediated nanoparticle tumor accumulation would occur
+    without direct biodistribution measurement
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without biodistribution data, researchers could not confirm whether nanoparticles actually
-    reached tumors in sufficient quantities via the EPR effect or any targeting mechanism, nor distinguish
-    tumor accumulation from non-specific organ sequestration.
+  why_it_failed: Without biodistribution data, researchers could not confirm whether
+    nanoparticles actually reached tumors in sufficient quantities via the EPR effect
+    or any targeting mechanism, nor distinguish tumor accumulation from non-specific
+    organ sequestration.
   span: s:006
 operator_interface:
   requires:
-  - A therapeutic payload that is chemically stable when encapsulated within a nanoporous solid matrix
-  - A target tissue exhibiting naturally leaky vasculature (or equivalent passive accumulation mechanism)
-    at the particle size scale
-  - A biocompatible carrier material whose elemental composition is quantifiable by an independent analytical
-    method (e.g., ICP-MS) for biodistribution tracking
+  - A therapeutic payload that is chemically stable when encapsulated within a nanoporous
+    solid matrix
+  - A target tissue exhibiting naturally leaky vasculature (or equivalent passive
+    accumulation mechanism) at the particle size scale
+  - A biocompatible carrier material whose elemental composition is quantifiable by
+    an independent analytical method (e.g., ICP-MS) for biodistribution tracking
   - A dose window established by systematic dose-ranging to avoid acute toxicity
   produces:
-  - Preferential accumulation of encapsulated payload at target tissue via passive vascular permeability
-  - Quantifiable clearance pathway with measured excretion fraction over a defined observation window
-  - Tumor growth suppression exceeding that of free payload at equivalent or lower systemic toxicity
+  - Preferential accumulation of encapsulated payload at target tissue via passive
+    vascular permeability
+  - Quantifiable clearance pathway with measured excretion fraction over a defined
+    observation window
+  - Tumor growth suppression exceeding that of free payload at equivalent or lower
+    systemic toxicity
   conflicts_with:
-  - Target tissues with intact vasculature (no EPR effect) where passive accumulation is negligible
+  - Target tissues with intact vasculature (no EPR effect) where passive accumulation
+    is negligible
   - Payloads that leach prematurely from the nanoporous matrix in physiological conditions
-  - Observation windows shorter than the full clearance timescale, leaving long-term organ retention unquantified
+  - Observation windows shorter than the full clearance timescale, leaving long-term
+    organ retention unquantified
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: passive_targeted_encapsulation_delivery
-  abstract_form: 'Encapsulate an active payload within a biocompatible nanoporous carrier whose size is
-    tuned to exploit a naturally occurring structural asymmetry in the target tissue''s vasculature, achieving
-    selective concentration at the target while minimizing off-target exposure and enabling quantifiable
-    clearance.
+  abstract_form: 'Encapsulate an active payload within a biocompatible nanoporous
+    carrier whose size is tuned to exploit a naturally occurring structural asymmetry
+    in the target tissue''s vasculature, achieving selective concentration at the
+    target while minimizing off-target exposure and enabling quantifiable clearance.
 
     '
-  before_state: 'A free active payload that distributes non-selectively throughout a system, causing toxic
-    off-target effects at doses required for therapeutic efficacy, with no mechanism for preferential
-    accumulation at a specific site.
+  before_state: 'A free active payload that distributes non-selectively throughout
+    a system, causing toxic off-target effects at doses required for therapeutic efficacy,
+    with no mechanism for preferential accumulation at a specific site.
 
     '
-  obstacle: 'The payload cannot distinguish target from non-target tissue in its free form; systemic distribution
-    forces a trade-off between sub-therapeutic dosing (insufficient efficacy) and therapeutic dosing (unacceptable
-    toxicity). Additionally, the carrier''s in vivo fate—biodistribution, persistence, and clearance—is
-    entirely uncharacterized, preventing rational dose selection.
+  obstacle: 'The payload cannot distinguish target from non-target tissue in its free
+    form; systemic distribution forces a trade-off between sub-therapeutic dosing
+    (insufficient efficacy) and therapeutic dosing (unacceptable toxicity). Additionally,
+    the carrier''s in vivo fate—biodistribution, persistence, and clearance—is entirely
+    uncharacterized, preventing rational dose selection.
 
     '
-  transformation: '(1) Encapsulate the payload inside a nanoporous solid matrix of controlled particle
-    size to prevent premature release and shield non-target tissue. (2) Exploit a naturally occurring
-    structural asymmetry (leaky vasculature at target sites) to achieve passive selective accumulation
-    without active targeting ligands. (3) Systematically map biodistribution and clearance using an independently
-    quantifiable carrier element to establish safe dosing windows and confirm excretion pathways.
+  transformation: '(1) Encapsulate the payload inside a nanoporous solid matrix of
+    controlled particle size to prevent premature release and shield non-target tissue.
+    (2) Exploit a naturally occurring structural asymmetry (leaky vasculature at target
+    sites) to achieve passive selective accumulation without active targeting ligands.
+    (3) Systematically map biodistribution and clearance using an independently quantifiable
+    carrier element to establish safe dosing windows and confirm excretion pathways.
 
     '
-  invariant_exploited: 'Structural asymmetry in target-tissue vasculature (enhanced permeability and retention):
-    the physical gap size in pathological vasculature preferentially admits nanoparticles of a specific
-    size range while excluding them from healthy vasculature, providing a passive selectivity filter without
-    molecular recognition.
+  invariant_exploited: 'Structural asymmetry in target-tissue vasculature (enhanced
+    permeability and retention): the physical gap size in pathological vasculature
+    preferentially admits nanoparticles of a specific size range while excluding them
+    from healthy vasculature, providing a passive selectivity filter without molecular
+    recognition.
 
     '
-  cost_paid: '- Loss of payload bioavailability relative to free drug (encapsulation reduces effective
-    concentration at target).
+  cost_paid: '- Loss of payload bioavailability relative to free drug (encapsulation
+    reduces effective concentration at target).
 
-    - Reliance on a passive mechanism whose selectivity is variable across tumor types and heterogeneous
-    within a single tumor.
+    - Reliance on a passive mechanism whose selectivity is variable across tumor types
+    and heterogeneous within a single tumor.
 
-    - Extended characterization burden: systematic dose-ranging, multi-modal biodistribution tracking
-    (fluorescence + elemental quantification), and multi-route excretion measurement are required before
-    efficacy can be assessed.
+    - Extended characterization burden: systematic dose-ranging, multi-modal biodistribution
+    tracking (fluorescence + elemental quantification), and multi-route excretion
+    measurement are required before efficacy can be assessed.
 
-    - Observation-window limitation: clearance fractions measured over a finite window cannot rule out
-    long-term organ retention.
+    - Observation-window limitation: clearance fractions measured over a finite window
+    cannot rule out long-term organ retention.
 
     '
   preconditions:
-  - Target tissue must exhibit a naturally occurring structural asymmetry (e.g., leaky vasculature) at
-    the relevant length scale for passive accumulation.
-  - Carrier material must be biocompatible at the working dose and its elemental composition must be independently
-    quantifiable for tracking.
-  - Payload must remain stably encapsulated under physiological conditions (pH, ionic strength, shear)
-    for the duration of transit to the target.
-  - Particle size must fall within the range admitted by the target tissue's structural asymmetry and
-    excluded from healthy tissue.
+  - Target tissue must exhibit a naturally occurring structural asymmetry (e.g., leaky
+    vasculature) at the relevant length scale for passive accumulation.
+  - Carrier material must be biocompatible at the working dose and its elemental composition
+    must be independently quantifiable for tracking.
+  - Payload must remain stably encapsulated under physiological conditions (pH, ionic
+    strength, shear) for the duration of transit to the target.
+  - Particle size must fall within the range admitted by the target tissue's structural
+    asymmetry and excluded from healthy tissue.
   failure_modes:
-  - Target tissue lacks the required structural asymmetry (e.g., intact vasculature), eliminating passive
-    selectivity and causing non-specific distribution.
-  - Payload leaks prematurely from the carrier matrix before reaching the target, reproducing the original
-    toxicity problem.
-  - Particle size is outside the admission window of the target's structural asymmetry, preventing accumulation.
-  - Carrier material accumulates in non-clearance organs beyond the observation window, causing unmeasured
-    long-term toxicity.
-  - Heterogeneous tumor vasculature results in non-uniform payload distribution within the target, leaving
-    untreated sub-regions.
+  - Target tissue lacks the required structural asymmetry (e.g., intact vasculature),
+    eliminating passive selectivity and causing non-specific distribution.
+  - Payload leaks prematurely from the carrier matrix before reaching the target,
+    reproducing the original toxicity problem.
+  - Particle size is outside the admission window of the target's structural asymmetry,
+    preventing accumulation.
+  - Carrier material accumulates in non-clearance organs beyond the observation window,
+    causing unmeasured long-term toxicity.
+  - Heterogeneous tumor vasculature results in non-uniform payload distribution within
+    the target, leaving untreated sub-regions.
 sources:
 - id: PMC-2952648
-  title: Biocompatibility, Biodistribution, and Drug‐Delivery Efficiency of Mesoporous Silica Nanoparticles
-    for Cancer Therapy in Animals
+  title: Biocompatibility, Biodistribution, and Drug‐Delivery Efficiency of Mesoporous
+    Silica Nanoparticles for Cancer Therapy in Animals
   url: https://doi.org/10.1002/smll.201000538
 solves:
 - P-biocompatibility-biodistribution-and-drug-delivery-effic
@@ -205,6 +224,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

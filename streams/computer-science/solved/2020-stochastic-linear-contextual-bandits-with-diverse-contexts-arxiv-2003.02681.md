@@ -12,125 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: fc1ceeb7f58ed62bb20bc296f35bd00e699c1f20aedd10456199894d46f9301d
-one_sentence_insight: When feature vectors under each arm's optimal contexts span the full parameter space,
-  exploitation alone provides enough information to achieve constant cumulative regret.
-the_trick: Reformulate reward estimation as a constrained optimization that expresses the current feature
-  vector as a linear combination of previously observed feature vectors, selecting the representation
-  with minimum estimation uncertainty. This bypasses explicit parameter estimation entirely, letting the
-  learner infer rewards directly from past observations whose feature vectors already span the space.
-counterfactual: Without the diversity assumption, arms whose feature vectors lie in a lower-dimensional
-  subspace force the learner to rely on dummy contexts, keeping estimation bias permanently nonzero and
-  reverting regret to logarithmic scaling. Sub-optimal arms indistinguishable from optimal ones under
-  all observed contexts would require persistent exploration.
+one_sentence_insight: When feature vectors under each arm's optimal contexts span
+  the full parameter space, exploitation alone provides enough information to achieve
+  constant cumulative regret.
+the_trick: Reformulate reward estimation as a constrained optimization that expresses
+  the current feature vector as a linear combination of previously observed feature
+  vectors, selecting the representation with minimum estimation uncertainty. This
+  bypasses explicit parameter estimation entirely, letting the learner infer rewards
+  directly from past observations whose feature vectors already span the space.
+counterfactual: Without the diversity assumption, arms whose feature vectors lie in
+  a lower-dimensional subspace force the learner to rely on dummy contexts, keeping
+  estimation bias permanently nonzero and reverting regret to logarithmic scaling.
+  Sub-optimal arms indistinguishable from optimal ones under all observed contexts
+  would require persistent exploration.
 enabling_conditions:
-- 'Assumption 1.5 (Diverse Contexts): for every arm, feature vectors under its optimal contexts span R^d,
-  i.e., lambda_min of the conditional second-moment matrix is strictly positive.'
-- 'Assumption 1.2 (Minimum Gap): a strictly positive reward gap Delta separates the best arm from all
-  sub-optimal arms under every context.'
-- 'Assumption 1.4 (i.i.d. or ergodic contexts): contexts are drawn independently from a fixed distribution,
-  or at minimum favorable subsets recur with sufficient frequency.'
-- Finite context set or bounded context distribution so that the number of distinct feature vectors per
-  arm remains manageable.
+- 'Assumption 1.5 (Diverse Contexts): for every arm, feature vectors under its optimal
+  contexts span R^d, i.e., lambda_min of the conditional second-moment matrix is strictly
+  positive.'
+- 'Assumption 1.2 (Minimum Gap): a strictly positive reward gap Delta separates the
+  best arm from all sub-optimal arms under every context.'
+- 'Assumption 1.4 (i.i.d. or ergodic contexts): contexts are drawn independently from
+  a fixed distribution, or at minimum favorable subsets recur with sufficient frequency.'
+- Finite context set or bounded context distribution so that the number of distinct
+  feature vectors per arm remains manageable.
 problem_structure:
-  objects: 'K arms, each with an unknown d-dimensional parameter vector theta(a). A context c_t arrives
-    stochastically at each round, mapped to a d-dimensional feature vector x(a, c_t) per arm. Reward is
-    linear in features: r(a, c) = theta(a)^T x(a, c) plus sub-Gaussian noise.'
-  unknown: The optimal arm selection policy minimizing cumulative regret R_T, defined as the gap between
-    the best-arm reward and the learner's realized reward over T rounds.
-  constraints: Rewards are noisy linear functions of known feature vectors. Contexts arrive i.i.d. from
-    a fixed distribution. The learner must balance exploration and exploitation without knowing theta(a).
-    Feature vectors under optimal contexts must span R^d (diversity condition).
-  objective: Minimize cumulative regret R_T = sum of (best-arm reward minus realized reward) over T rounds,
-    ideally achieving a bound independent of T.
-  regime: Finite-horizon T rounds with d-dimensional features and K arms. The constant-regret regime applies
-    when context diversity and reward gap are fixed; the bound scales with K, d, number of contexts n,
-    and Delta^{-2} but not with T.
-  invariants: The feature matrix X_t(a) augmented with d dummy unit vectors always has full rank d, guaranteeing
-    the constrained optimization is always feasible. The minimum eigenvalue of the conditional covariance
-    under optimal contexts is a fixed positive constant lambda_0 that does not degrade over time.
+  objects: 'K arms, each with an unknown d-dimensional parameter vector theta(a).
+    A context c_t arrives stochastically at each round, mapped to a d-dimensional
+    feature vector x(a, c_t) per arm. Reward is linear in features: r(a, c) = theta(a)^T
+    x(a, c) plus sub-Gaussian noise.'
+  unknown: The optimal arm selection policy minimizing cumulative regret R_T, defined
+    as the gap between the best-arm reward and the learner's realized reward over
+    T rounds.
+  constraints: Rewards are noisy linear functions of known feature vectors. Contexts
+    arrive i.i.d. from a fixed distribution. The learner must balance exploration
+    and exploitation without knowing theta(a). Feature vectors under optimal contexts
+    must span R^d (diversity condition).
+  objective: Minimize cumulative regret R_T = sum of (best-arm reward minus realized
+    reward) over T rounds, ideally achieving a bound independent of T.
+  regime: Finite-horizon T rounds with d-dimensional features and K arms. The constant-regret
+    regime applies when context diversity and reward gap are fixed; the bound scales
+    with K, d, number of contexts n, and Delta^{-2} but not with T.
+  invariants: The feature matrix X_t(a) augmented with d dummy unit vectors always
+    has full rank d, guaranteeing the constrained optimization is always feasible.
+    The minimum eigenvalue of the conditional covariance under optimal contexts is
+    a fixed positive constant lambda_0 that does not degrade over time.
 failed_attempts:
 - approach: LinUCB and similar UCB algorithms treating contexts as passive side information
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods estimate the parameter vector theta(a) globally across all contexts, passively
-    reacting to incoming contexts without exploiting their geometric structure. This forces frequent exploration
-    of sub-optimal arms to pin down parameters, yielding worst-case regret bounds of O(sqrt(T)) or O(log
-    T) that ignore any exploitable context diversity.
+  why_it_failed: These methods estimate the parameter vector theta(a) globally across
+    all contexts, passively reacting to incoming contexts without exploiting their
+    geometric structure. This forces frequent exploration of sub-optimal arms to pin
+    down parameters, yielding worst-case regret bounds of O(sqrt(T)) or O(log T) that
+    ignore any exploitable context diversity.
   span: s:004
 - approach: Worst-case regret analysis ignoring context geometry
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior regret bounds treated contexts as structureless, producing bounds that scale logarithmically
-    with T even when real-world context diversity (e.g., diverse user profiles) could accelerate learning.
-    No prior work formalized context diversity as a geometric condition or connected it to regret acceleration.
+  why_it_failed: Prior regret bounds treated contexts as structureless, producing
+    bounds that scale logarithmically with T even when real-world context diversity
+    (e.g., diverse user profiles) could accelerate learning. No prior work formalized
+    context diversity as a geometric condition or connected it to regret acceleration.
   span: s:008
 operator_interface:
   requires:
-  - Feature vectors for each arm under its favorable contexts must span the full ambient space (minimum
-    eigenvalue of conditional second-moment matrix strictly positive)
-  - A known lower bound on the reward gap between optimal and sub-optimal arms (Delta > 0)
-  - Contexts drawn i.i.d. (or ergodic with favorable-subset recurrence) from a known or estimable distribution
+  - Feature vectors for each arm under its favorable contexts must span the full ambient
+    space (minimum eigenvalue of conditional second-moment matrix strictly positive)
+  - A known lower bound on the reward gap between optimal and sub-optimal arms (Delta
+    > 0)
+  - Contexts drawn i.i.d. (or ergodic with favorable-subset recurrence) from a known
+    or estimable distribution
   - Reward function is linear in a known d-dimensional feature map per arm
   produces:
   - Constant (T-independent) expected cumulative regret under diverse contexts
-  - Per-round reward estimates and confidence widths derived from a minimum-uncertainty linear-combination
-    representation without explicit global parameter estimation
+  - Per-round reward estimates and confidence widths derived from a minimum-uncertainty
+    linear-combination representation without explicit global parameter estimation
   conflicts_with:
-  - Contexts confined to a lower-dimensional subspace for any arm (lambda_min = 0), causing dummy-basis
-    dominance and reversion to logarithmic regret
+  - Contexts confined to a lower-dimensional subspace for any arm (lambda_min = 0),
+    causing dummy-basis dominance and reversion to logarithmic regret
   - Vanishing reward gaps (Delta -> 0) causing the regret bound to diverge
-  - Non-linear reward structure in the feature map (linearity is required for the constrained representation
-    to be exact)
+  - Non-linear reward structure in the feature map (linearity is required for the
+    constrained representation to be exact)
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Reformulate a sequential estimation problem as a constrained minimum-uncertainty optimization:
-    express each new observation as a linear combination of past observations (plus dummy basis vectors
-    ensuring full rank), then select the representation minimizing a quadratic uncertainty form, thereby
-    bypassing explicit global parameter estimation and achieving constant regret when past observations
-    span the ambient space.
+  abstract_form: 'Reformulate a sequential estimation problem as a constrained minimum-uncertainty
+    optimization: express each new observation as a linear combination of past observations
+    (plus dummy basis vectors ensuring full rank), then select the representation
+    minimizing a quadratic uncertainty form, thereby bypassing explicit global parameter
+    estimation and achieving constant regret when past observations span the ambient
+    space.
 
     '
-  before_state: 'A sequential decision system with K arms, each associated with an unknown d-dimensional
-    parameter vector, facing stochastically arriving contexts whose feature vectors may vary. The learner
-    must balance exploration and exploitation to minimize cumulative regret.
+  before_state: 'A sequential decision system with K arms, each associated with an
+    unknown d-dimensional parameter vector, facing stochastically arriving contexts
+    whose feature vectors may vary. The learner must balance exploration and exploitation
+    to minimize cumulative regret.
 
     '
-  obstacle: 'Global parameter estimation forces the learner to explore sub-optimal arms frequently to
-    pin down parameters, even when exploitation under favorable contexts already provides sufficient information
-    to identify the optimal arm—yielding logarithmic regret that ignores exploitable context diversity.
+  obstacle: 'Global parameter estimation forces the learner to explore sub-optimal
+    arms frequently to pin down parameters, even when exploitation under favorable
+    contexts already provides sufficient information to identify the optimal arm—yielding
+    logarithmic regret that ignores exploitable context diversity.
 
     '
-  transformation: 'At each round, for each arm, solve min_beta beta^T N_t^{-1} beta subject to X_t beta
-    = x_new, where X_t stacks all previously observed feature vectors plus d dummy unit vectors (ensuring
-    full rank), and N_t is the diagonal count/weight matrix. The solution beta = N_t X_t^T (X_t N_t X_t^T)^{-1}
-    x_new yields a reward estimate r_hat = s^T N_t^{-1} beta and uncertainty sigma = sqrt(beta^T N_t^{-1}
-    beta), selecting the arm maximizing r_hat + alpha * sigma.
+  transformation: 'At each round, for each arm, solve min_beta beta^T N_t^{-1} beta
+    subject to X_t beta = x_new, where X_t stacks all previously observed feature
+    vectors plus d dummy unit vectors (ensuring full rank), and N_t is the diagonal
+    count/weight matrix. The solution beta = N_t X_t^T (X_t N_t X_t^T)^{-1} x_new
+    yields a reward estimate r_hat = s^T N_t^{-1} beta and uncertainty sigma = sqrt(beta^T
+    N_t^{-1} beta), selecting the arm maximizing r_hat + alpha * sigma.
 
     '
-  invariant_exploited: 'When feature vectors under an arm''s favorable contexts span R^d (lambda_min >
-    0), the minimum-uncertainty representation concentrates weight on real observations rather than dummy
-    vectors, causing the estimation bias to vanish geometrically—converting the exploration-exploitation
-    tradeoff from logarithmic to constant regret.
+  invariant_exploited: 'When feature vectors under an arm''s favorable contexts span
+    R^d (lambda_min > 0), the minimum-uncertainty representation concentrates weight
+    on real observations rather than dummy vectors, causing the estimation bias to
+    vanish geometrically—converting the exploration-exploitation tradeoff from logarithmic
+    to constant regret.
 
     '
-  cost_paid: 'Per-round O(K d^2) computation for solving the constrained optimization across all arms;
-    dependence on Delta^{-2} in the regret bound; requirement of d dummy basis vectors per arm inflating
-    the representation matrix; assumption of linear reward structure in the feature map.
+  cost_paid: 'Per-round O(K d^2) computation for solving the constrained optimization
+    across all arms; dependence on Delta^{-2} in the regret bound; requirement of
+    d dummy basis vectors per arm inflating the representation matrix; assumption
+    of linear reward structure in the feature map.
 
     '
   preconditions:
-  - Feature vectors under each arm's optimal context set span the full d-dimensional space (lambda_min
-    of conditional second-moment matrix > 0)
-  - Minimum reward gap Delta between optimal and sub-optimal arms is bounded away from zero
+  - Feature vectors under each arm's optimal context set span the full d-dimensional
+    space (lambda_min of conditional second-moment matrix > 0)
+  - Minimum reward gap Delta between optimal and sub-optimal arms is bounded away
+    from zero
   - Contexts are i.i.d. or ergodic with favorable subsets recurring sufficiently often
   - Reward is linear in a known d-dimensional feature representation per arm
   failure_modes:
-  - If feature vectors for any arm lie in a lower-dimensional subspace (lambda_min = 0), dummy vectors
-    dominate the representation and regret reverts to O(log T)
-  - If the reward gap Delta vanishes, the Delta^{-2} factor in the regret bound diverges, eliminating
-    any constant-regret guarantee
-  - If the reward function is non-linear in the feature map, the constrained linear representation introduces
-    unbounded approximation bias
+  - If feature vectors for any arm lie in a lower-dimensional subspace (lambda_min
+    = 0), dummy vectors dominate the representation and regret reverts to O(log T)
+  - If the reward gap Delta vanishes, the Delta^{-2} factor in the regret bound diverges,
+    eliminating any constant-regret guarantee
+  - If the reward function is non-linear in the feature map, the constrained linear
+    representation introduces unbounded approximation bias
 sources:
 - id: ARXIV-2003.02681
   title: Stochastic Linear Contextual Bandits with Diverse Contexts
@@ -176,6 +195,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

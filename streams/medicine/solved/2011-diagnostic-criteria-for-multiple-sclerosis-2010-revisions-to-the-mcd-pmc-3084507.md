@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3084507
 kind: solved_problem
-title: 'Diagnostic criteria for multiple sclerosis: 2010 Revisions to the McDonald criteria'
+title: 'Diagnostic criteria for multiple sclerosis: 2010 Revisions to the McDonald
+  criteria'
 year: 2011
 streams:
 - medicine
@@ -12,141 +13,164 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: a9feb9fc3f91f5c02ad597cb41c5bc8dd08e690d7182334ccc848796f552cb27
-one_sentence_insight: A single MRI showing both gadolinium-enhancing and non-enhancing lesions can simultaneously
-  prove dissemination in space and time, eliminating follow-up scans for MS diagnosis.
-the_trick: Replace the complex Barkhof/Tintoré lesion-counting DIS rule with a simpler MAGNIMS criterion
-  requiring at least one T2 lesion in at least two of four characteristic CNS locations, and recognize
-  that simultaneous enhancing and non-enhancing lesions on one baseline scan are highly specific for future
-  clinical activity, thereby substituting for a temporally separated follow-up scan. This collapses two
-  separate imaging requirements into a single examination.
-counterfactual: Without the single-scan DIT substitution, clinicians must order a baseline MRI at least
-  30 days after onset and then a separate follow-up scan, adding cost, delay, and patient burden without
-  improving diagnostic specificity. Without the simplified DIS rule, non-imaging specialists cannot reliably
-  apply the Barkhof/Tintoré criteria, leading to inconsistent diagnoses across centers.
+one_sentence_insight: A single MRI showing both gadolinium-enhancing and non-enhancing
+  lesions can simultaneously prove dissemination in space and time, eliminating follow-up
+  scans for MS diagnosis.
+the_trick: Replace the complex Barkhof/Tintoré lesion-counting DIS rule with a simpler
+  MAGNIMS criterion requiring at least one T2 lesion in at least two of four characteristic
+  CNS locations, and recognize that simultaneous enhancing and non-enhancing lesions
+  on one baseline scan are highly specific for future clinical activity, thereby substituting
+  for a temporally separated follow-up scan. This collapses two separate imaging requirements
+  into a single examination.
+counterfactual: Without the single-scan DIT substitution, clinicians must order a
+  baseline MRI at least 30 days after onset and then a separate follow-up scan, adding
+  cost, delay, and patient burden without improving diagnostic specificity. Without
+  the simplified DIS rule, non-imaging specialists cannot reliably apply the Barkhof/Tintoré
+  criteria, leading to inconsistent diagnoses across centers.
 enabling_conditions:
-- MAGNIMS multicenter data demonstrating simplified DIS criteria are slightly more sensitive than Barkhof/Tintoré
-  without compromising specificity in 282 CIS patients
-- Confirmation that simultaneous gadolinium-enhancing and non-enhancing lesions on a single MRI are highly
-  specific for predicting clinically definite MS
-- Validation that abandoning the 30-day baseline MRI timing requirement does not compromise specificity
-- AQP4 autoantibody testing available to exclude neuromyelitis optica before applying MS criteria in at-risk
-  populations
+- MAGNIMS multicenter data demonstrating simplified DIS criteria are slightly more
+  sensitive than Barkhof/Tintoré without compromising specificity in 282 CIS patients
+- Confirmation that simultaneous gadolinium-enhancing and non-enhancing lesions on
+  a single MRI are highly specific for predicting clinically definite MS
+- Validation that abandoning the 30-day baseline MRI timing requirement does not compromise
+  specificity
+- AQP4 autoantibody testing available to exclude neuromyelitis optica before applying
+  MS criteria in at-risk populations
 problem_structure:
-  objects: CNS lesion locations (periventricular, juxtacortical, infratentorial, spinal cord), T2-weighted
-    MRI signal, gadolinium-enhancement status, CSF oligoclonal bands, clinical attack history, and patient
-    demographic/population context.
-  unknown: Whether a patient with clinically isolated syndrome meets the combined threshold for dissemination
-    in space AND dissemination in time, thereby confirming a diagnosis of multiple sclerosis.
-  constraints: Lesions in the symptomatic region must be excluded for brainstem or spinal cord presentations.
-    NMO must be excluded before applying MS criteria. ADEM-like pediatric presentations (under age 11)
-    require special handling. CSF findings cannot further liberalize the simplified MRI requirements.
-  objective: Maximize sensitivity and specificity of MS diagnosis while minimizing the number of required
-    imaging examinations and improving applicability across diverse populations.
-  regime: Adult Caucasian CIS populations at MS centers; extension to pediatric, Asian, and Latin American
-    populations remains unvalidated prospectively.
-  invariants: The core concepts of establishing diagnosis via clinical grounds alone or through integration
-    of clinical and MRI findings remain valid. The four characteristic CNS locations for DIS are fixed.
-    The requirement to exclude alternative diagnoses is unchanged.
+  objects: CNS lesion locations (periventricular, juxtacortical, infratentorial, spinal
+    cord), T2-weighted MRI signal, gadolinium-enhancement status, CSF oligoclonal
+    bands, clinical attack history, and patient demographic/population context.
+  unknown: Whether a patient with clinically isolated syndrome meets the combined
+    threshold for dissemination in space AND dissemination in time, thereby confirming
+    a diagnosis of multiple sclerosis.
+  constraints: Lesions in the symptomatic region must be excluded for brainstem or
+    spinal cord presentations. NMO must be excluded before applying MS criteria. ADEM-like
+    pediatric presentations (under age 11) require special handling. CSF findings
+    cannot further liberalize the simplified MRI requirements.
+  objective: Maximize sensitivity and specificity of MS diagnosis while minimizing
+    the number of required imaging examinations and improving applicability across
+    diverse populations.
+  regime: Adult Caucasian CIS populations at MS centers; extension to pediatric, Asian,
+    and Latin American populations remains unvalidated prospectively.
+  invariants: The core concepts of establishing diagnosis via clinical grounds alone
+    or through integration of clinical and MRI findings remain valid. The four characteristic
+    CNS locations for DIS are fixed. The requirement to exclude alternative diagnoses
+    is unchanged.
 failed_attempts:
-- approach: Barkhof/Tintoré DIS criteria requiring complex lesion-counting rules across multiple MRI features
+- approach: Barkhof/Tintoré DIS criteria requiring complex lesion-counting rules across
+    multiple MRI features
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Barkhof/Tintoré criteria demanded complex lesion-counting rules that non-imaging
-    specialists could not reliably reproduce in routine clinical practice, limiting consistent application
-    across centers.
+  why_it_failed: The Barkhof/Tintoré criteria demanded complex lesion-counting rules
+    that non-imaging specialists could not reliably reproduce in routine clinical
+    practice, limiting consistent application across centers.
   span: s:010
-- approach: 2005 DIT requirement mandating a new T2 lesion on a scan compared to a baseline MRI performed
-    at least 30 days after the initial clinical event
+- approach: 2005 DIT requirement mandating a new T2 lesion on a scan compared to a
+    baseline MRI performed at least 30 days after the initial clinical event
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The 30-day baseline MRI requirement forced clinicians to postpone the first MRI and then
-    perform a second scan, adding cost and delay without improving specificity, making the criterion impractical
-    in real clinical settings.
+  why_it_failed: The 30-day baseline MRI requirement forced clinicians to postpone
+    the first MRI and then perform a second scan, adding cost and delay without improving
+    specificity, making the criterion impractical in real clinical settings.
   span: s:012
-- approach: Applying McDonald Criteria derived from adult Caucasian European and North American data to
-    pediatric, Asian, and Latin American populations
+- approach: Applying McDonald Criteria derived from adult Caucasian European and North
+    American data to pediatric, Asian, and Latin American populations
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The criteria were developed almost entirely from adult Caucasian data, leaving their
-    validity in other populations untested; in Asia especially, high prevalence of NMO with AQP4 autoantibodies
-    and longitudinally extensive spinal cord lesions created diagnostic confusion with MS.
+  why_it_failed: The criteria were developed almost entirely from adult Caucasian
+    data, leaving their validity in other populations untested; in Asia especially,
+    high prevalence of NMO with AQP4 autoantibodies and longitudinally extensive spinal
+    cord lesions created diagnostic confusion with MS.
   span: s:018
 operator_interface:
   requires:
-  - A multi-region binary observation vector indicating presence/absence of signal in each of at least
-    4 characteristic sub-regions
-  - A simultaneous dual-state signal (e.g., two distinguishable lesion types observable in a single acquisition
-    pass)
-  - Exclusion of confounded sub-populations where the base-rate of the alternative diagnosis is high relative
-    to the target
+  - A multi-region binary observation vector indicating presence/absence of signal
+    in each of at least 4 characteristic sub-regions
+  - A simultaneous dual-state signal (e.g., two distinguishable lesion types observable
+    in a single acquisition pass)
+  - Exclusion of confounded sub-populations where the base-rate of the alternative
+    diagnosis is high relative to the target
   produces:
-  - A boolean conjunction of two independent dissemination tests (spatial and temporal) sufficient to
-    confirm a definite diagnosis from a single observation session
-  - A simplified decision rule replacing a complex multi-threshold counting procedure with a minimum-of-2-of-4
-    region rule
+  - A boolean conjunction of two independent dissemination tests (spatial and temporal)
+    sufficient to confirm a definite diagnosis from a single observation session
+  - A simplified decision rule replacing a complex multi-threshold counting procedure
+    with a minimum-of-2-of-4 region rule
   conflicts_with:
-  - Populations where the alternative diagnosis has high prevalence and imperfect exclusion assay sensitivity
-  - Sub-populations with atypical presentation morphology (e.g., monophasic inflammatory events in young
-    subjects) where distinguishing features are not absolutely discriminatory
+  - Populations where the alternative diagnosis has high prevalence and imperfect
+    exclusion assay sensitivity
+  - Sub-populations with atypical presentation morphology (e.g., monophasic inflammatory
+    events in young subjects) where distinguishing features are not absolutely discriminatory
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a complex multi-threshold diagnostic counting procedure with a simplified minimum-of-k-of-n
-    region rule, and substitute a single-observation dual-state test for a multi-session temporal requirement,
-    thereby reducing a two-axis confirmation problem to a single-session conjunction of two independent
-    boolean predicates.
+  abstract_form: 'Replace a complex multi-threshold diagnostic counting procedure
+    with a simplified minimum-of-k-of-n region rule, and substitute a single-observation
+    dual-state test for a multi-session temporal requirement, thereby reducing a two-axis
+    confirmation problem to a single-session conjunction of two independent boolean
+    predicates.
 
     '
-  before_state: 'A diagnostic confirmation problem requiring (a) complex lesion-counting rules across
-    multiple sub-regions that non-specialists cannot reliably reproduce, and (b) a mandatory second observation
-    session separated by a fixed temporal delay from the first, creating a multi-step confirmation pipeline
-    with high cost and delay.
+  before_state: 'A diagnostic confirmation problem requiring (a) complex lesion-counting
+    rules across multiple sub-regions that non-specialists cannot reliably reproduce,
+    and (b) a mandatory second observation session separated by a fixed temporal delay
+    from the first, creating a multi-step confirmation pipeline with high cost and
+    delay.
 
     '
-  obstacle: 'The original confirmation rules demanded complex multi-threshold counting that non-specialists
-    could not reliably apply, and required a temporally separated second observation session whose added
-    cost and delay did not improve specificity, while the rules were validated only on a narrow demographic
-    subset leaving applicability to other populations untested.
+  obstacle: 'The original confirmation rules demanded complex multi-threshold counting
+    that non-specialists could not reliably apply, and required a temporally separated
+    second observation session whose added cost and delay did not improve specificity,
+    while the rules were validated only on a narrow demographic subset leaving applicability
+    to other populations untested.
 
     '
-  transformation: '(1) Replace the complex multi-threshold spatial rule with a simplified minimum-of-2-of-4
-    characteristic-region rule (count distinct regions with at least one signal, require >= 2). (2) Replace
-    the mandatory delayed second observation with a single-session dual-state test: if two distinguishable
-    signal types (e.g., active and inactive) are simultaneously present in one acquisition, temporal dissemination
-    is inferred without a follow-up session. (3) Add a mandatory exclusion assay for the highest-prevalence
-    confounded alternative diagnosis before applying the simplified rules.
+  transformation: '(1) Replace the complex multi-threshold spatial rule with a simplified
+    minimum-of-2-of-4 characteristic-region rule (count distinct regions with at least
+    one signal, require >= 2). (2) Replace the mandatory delayed second observation
+    with a single-session dual-state test: if two distinguishable signal types (e.g.,
+    active and inactive) are simultaneously present in one acquisition, temporal dissemination
+    is inferred without a follow-up session. (3) Add a mandatory exclusion assay for
+    the highest-prevalence confounded alternative diagnosis before applying the simplified
+    rules.
 
     '
-  invariant_exploited: 'The simultaneous presence of two distinguishable signal states (active vs. inactive)
-    in a single observation is a sufficient proxy for temporal separation of events, exploiting the fact
-    that the co-occurrence of both states implies at least two distinct time points of occurrence without
-    requiring explicit temporal sampling.
+  invariant_exploited: 'The simultaneous presence of two distinguishable signal states
+    (active vs. inactive) in a single observation is a sufficient proxy for temporal
+    separation of events, exploiting the fact that the co-occurrence of both states
+    implies at least two distinct time points of occurrence without requiring explicit
+    temporal sampling.
 
     '
-  cost_paid: 'The simplified 2-of-4 region rule trades a small amount of specificity for substantially
-    improved sensitivity and usability; the single-scan DIT substitution has not been validated in all
-    populations (pediatric, Asian, Latin American), so a residual risk of misclassification exists in
-    untested sub-populations; the exclusion assay for the confounded alternative has imperfect sensitivity,
-    leaving a gap.
+  cost_paid: 'The simplified 2-of-4 region rule trades a small amount of specificity
+    for substantially improved sensitivity and usability; the single-scan DIT substitution
+    has not been validated in all populations (pediatric, Asian, Latin American),
+    so a residual risk of misclassification exists in untested sub-populations; the
+    exclusion assay for the confounded alternative has imperfect sensitivity, leaving
+    a gap.
 
     '
   preconditions:
-  - The observation system must support detection of at least two distinguishable signal states in a single
-    acquisition pass
-  - The target sub-regions must be well-defined and independently scorable (at least 4 distinct regions)
-  - The confounded alternative diagnosis must be identifiable via a specific exclusion assay with acceptable
-    sensitivity for the target population
-  - The patient population must be typical of the validation cohort (adult, non-ADEM-like presentation)
+  - The observation system must support detection of at least two distinguishable
+    signal states in a single acquisition pass
+  - The target sub-regions must be well-defined and independently scorable (at least
+    4 distinct regions)
+  - The confounded alternative diagnosis must be identifiable via a specific exclusion
+    assay with acceptable sensitivity for the target population
+  - The patient population must be typical of the validation cohort (adult, non-ADEM-like
+    presentation)
   failure_modes:
-  - In populations where the confounded alternative diagnosis has high prevalence and the exclusion assay
-    has imperfect sensitivity, the simplified rules may produce false-positive diagnoses
-  - In sub-populations with atypical presentation morphology (e.g., young subjects with monophasic inflammatory
-    events), the distinguishing features between the target and alternative conditions are not absolutely
-    discriminatory, invalidating the simplified rules
-  - The simplified rules have not been prospectively validated in all target populations, so sensitivity
-    and specificity in untested groups remain uncertain
+  - In populations where the confounded alternative diagnosis has high prevalence
+    and the exclusion assay has imperfect sensitivity, the simplified rules may produce
+    false-positive diagnoses
+  - In sub-populations with atypical presentation morphology (e.g., young subjects
+    with monophasic inflammatory events), the distinguishing features between the
+    target and alternative conditions are not absolutely discriminatory, invalidating
+    the simplified rules
+  - The simplified rules have not been prospectively validated in all target populations,
+    so sensitivity and specificity in untested groups remain uncertain
 sources:
 - id: PMC-3084507
-  title: 'Diagnostic criteria for multiple sclerosis: 2010 Revisions to the McDonald criteria'
+  title: 'Diagnostic criteria for multiple sclerosis: 2010 Revisions to the McDonald
+    criteria'
   url: https://doi.org/10.1002/ana.22366
 solves:
 - P-diagnostic-criteria-for-multiple-sclerosis-2010-revision
@@ -189,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

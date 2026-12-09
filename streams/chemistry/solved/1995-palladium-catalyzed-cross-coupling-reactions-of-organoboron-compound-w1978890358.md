@@ -12,150 +12,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 99c9a0f1324b41be06804124e49777124ddf43b95fb8251bcb70b57ac133fd4b
-one_sentence_insight: A negatively charged base activates inert organoboron compounds by forming "ate"
-  complexes or alkoxo-palladium intermediates, unlocking transmetalation and completing the Pd(0)/Pd(II)
-  cross-coupling catalytic cycle.
-the_trick: 'The base is not a mere proton scavenger; it coordinates to boron to enhance nucleophilicity
-  of the organic group, or it converts the palladium(II) halide into a more reactive (alkoxo)/(hydroxo)palladium(II)
-  species that readily accepts the organic group from boron. Two complementary pathways exist: Pathway
-  A forms a boronate anion [RB(OH)₃]⁻ whose organic group becomes nucleophilic enough to transfer to Pd(II),
-  while Pathway B converts Pd(II)–X into Pd(II)–OR, enabling an Sₑ2(coord) transmetalation where the alkoxy
-  ligand coordinates to boron at the rate-determining step.'
-counterfactual: Without base activation, organoboron compounds remain inert to Pd(II) halides such as
-  PdCl₂ or PdCl₂(PPh₃)₂, and no cross-coupling product forms—only head-to-tail "abnormal" coupling via
-  a Heck-type pathway is observed under neutral conditions with weak bases like Et₃N, yielding a 90:10
-  product ratio favoring the undesired pathway.
+one_sentence_insight: A negatively charged base activates inert organoboron compounds
+  by forming "ate" complexes or alkoxo-palladium intermediates, unlocking transmetalation
+  and completing the Pd(0)/Pd(II) cross-coupling catalytic cycle.
+the_trick: 'The base is not a mere proton scavenger; it coordinates to boron to enhance
+  nucleophilicity of the organic group, or it converts the palladium(II) halide into
+  a more reactive (alkoxo)/(hydroxo)palladium(II) species that readily accepts the
+  organic group from boron. Two complementary pathways exist: Pathway A forms a boronate
+  anion [RB(OH)₃]⁻ whose organic group becomes nucleophilic enough to transfer to
+  Pd(II), while Pathway B converts Pd(II)–X into Pd(II)–OR, enabling an Sₑ2(coord)
+  transmetalation where the alkoxy ligand coordinates to boron at the rate-determining
+  step.'
+counterfactual: Without base activation, organoboron compounds remain inert to Pd(II)
+  halides such as PdCl₂ or PdCl₂(PPh₃)₂, and no cross-coupling product forms—only
+  head-to-tail "abnormal" coupling via a Heck-type pathway is observed under neutral
+  conditions with weak bases like Et₃N, yielding a 90:10 product ratio favoring the
+  undesired pathway.
 enabling_conditions:
-- A negatively charged base (NaOH, Na₂CO₃, K₃PO₄, or alkoxides) with pH above the pKₐ of the boronic acid
-  (~8.8 for phenylboronic acid) to generate the active boronate anion
-- A palladium(0) catalyst (e.g., Pd(PPh₃)₄) capable of oxidative addition into Ar–X bonds and regeneration
-  through reductive elimination
-- An aryl or alkenyl halide or triflate substrate that undergoes oxidative addition with retention of
-  configuration
-- A phosphine-ligated Pd environment that supports cis-diorganopalladium(II) intermediates for reductive
-  elimination
+- A negatively charged base (NaOH, Na₂CO₃, K₃PO₄, or alkoxides) with pH above the
+  pKₐ of the boronic acid (~8.8 for phenylboronic acid) to generate the active boronate
+  anion
+- A palladium(0) catalyst (e.g., Pd(PPh₃)₄) capable of oxidative addition into Ar–X
+  bonds and regeneration through reductive elimination
+- An aryl or alkenyl halide or triflate substrate that undergoes oxidative addition
+  with retention of configuration
+- A phosphine-ligated Pd environment that supports cis-diorganopalladium(II) intermediates
+  for reductive elimination
 problem_structure:
-  objects: Organoboron compounds (boronic acids, esters, trialkylboranes), organopalladium(II) halide
-    or alkoxo complexes, Pd(0) catalyst with phosphine ligands, and a negatively charged base (hydroxide,
-    carbonate, alkoxide).
-  unknown: The reaction pathway and mechanism by which the organic group on boron transfers to palladium(II)
-    within the catalytic cycle, and the conditions under which normal cross-coupling outcompetes abnormal
-    Heck-type coupling.
-  constraints: Organic groups on boron are weakly nucleophilic due to the electrophilic character of boron;
-    transmetalation must proceed through a base-activated pathway; stereochemistry at sp² carbon for organoboron
-    transmetalation is unestablished; coupling reactions remain limited to primary alkylboranes.
-  objective: Close the full Pd(0)/Pd(II) catalytic cycle—oxidative addition, transmetalation, reductive
-    elimination—to produce the desired cross-coupled product R–Ar selectively and in high yield.
-  regime: Mildly basic aqueous or mixed-solvent conditions (pH 9.5–11.7 optimal for boronic acids with
-    pKₐ ~8.8); transition-metal catalytic regime with Pd concentrations typically 1–10 mol%; ambient to
-    moderate temperatures.
-  invariants: Oxidative addition proceeds with complete retention of configuration for alkenyl halides;
-    the Pd(0)/Pd(II) redox couple is conserved across the catalytic cycle; the pKₐ of phenylboronic acid
-    (8.8) is a fixed thermodynamic constant governing boronate anion fraction via Henderson–Hasselbalch
-    equilibrium.
+  objects: Organoboron compounds (boronic acids, esters, trialkylboranes), organopalladium(II)
+    halide or alkoxo complexes, Pd(0) catalyst with phosphine ligands, and a negatively
+    charged base (hydroxide, carbonate, alkoxide).
+  unknown: The reaction pathway and mechanism by which the organic group on boron
+    transfers to palladium(II) within the catalytic cycle, and the conditions under
+    which normal cross-coupling outcompetes abnormal Heck-type coupling.
+  constraints: Organic groups on boron are weakly nucleophilic due to the electrophilic
+    character of boron; transmetalation must proceed through a base-activated pathway;
+    stereochemistry at sp² carbon for organoboron transmetalation is unestablished;
+    coupling reactions remain limited to primary alkylboranes.
+  objective: Close the full Pd(0)/Pd(II) catalytic cycle—oxidative addition, transmetalation,
+    reductive elimination—to produce the desired cross-coupled product R–Ar selectively
+    and in high yield.
+  regime: Mildly basic aqueous or mixed-solvent conditions (pH 9.5–11.7 optimal for
+    boronic acids with pKₐ ~8.8); transition-metal catalytic regime with Pd concentrations
+    typically 1–10 mol%; ambient to moderate temperatures.
+  invariants: Oxidative addition proceeds with complete retention of configuration
+    for alkenyl halides; the Pd(0)/Pd(II) redox couple is conserved across the catalytic
+    cycle; the pKₐ of phenylboronic acid (8.8) is a fixed thermodynamic constant governing
+    boronate anion fraction via Henderson–Hasselbalch equilibrium.
 failed_attempts:
-- approach: Direct transmetalation of organoboron compounds to organopalladium(II) halides without base
-    activation
+- approach: Direct transmetalation of organoboron compounds to organopalladium(II)
+    halides without base activation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Organoboron compounds are quite unlikely to participate in the catalytic cycle because
-    they are inert to organopalladium(II) halides such as PdCl₂, PdCl₂(PPh₃)₂, or PhPdI(PPh₃)₂; the organic
-    groups bound to boron are too weakly nucleophilic to transfer without base activation.
+  why_it_failed: Organoboron compounds are quite unlikely to participate in the catalytic
+    cycle because they are inert to organopalladium(II) halides such as PdCl₂, PdCl₂(PPh₃)₂,
+    or PhPdI(PPh₃)₂; the organic groups bound to boron are too weakly nucleophilic
+    to transfer without base activation.
   span: s:027
 - approach: Cross-coupling using weak base Et₃N under neutral conditions with Pd(PPh₃)₄
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Without a sufficiently strong base, the reaction of 1-hexenylboronic acid with PhI under
-    Pd(PPh₃)₄/Et₃N yields almost exclusively the abnormal head-to-tail product (90%) via a Heck-type addition–elimination
-    mechanism rather than the desired normal cross-coupling product.
+  why_it_failed: Without a sufficiently strong base, the reaction of 1-hexenylboronic
+    acid with PhI under Pd(PPh₃)₄/Et₃N yields almost exclusively the abnormal head-to-tail
+    product (90%) via a Heck-type addition–elimination mechanism rather than the desired
+    normal cross-coupling product.
   span: s:030
-- approach: Transmetalation of organoboron to other metals (Hg, Ag, Cu, Sn) and extrapolating the same
-    principle to palladium
+- approach: Transmetalation of organoboron to other metals (Hg, Ag, Cu, Sn) and extrapolating
+    the same principle to palladium
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Transmetalation to other metals works, but only with specific bases and ligands, and
-    the same principle had not been demonstrated for palladium; the conditions and mechanisms are metal-specific
-    and cannot be directly transferred.
+  why_it_failed: Transmetalation to other metals works, but only with specific bases
+    and ligands, and the same principle had not been demonstrated for palladium; the
+    conditions and mechanisms are metal-specific and cannot be directly transferred.
   span: s:009
 operator_interface:
   requires:
-  - A donor-bound group whose intrinsic nucleophilicity is below the threshold for direct transfer to
-    the acceptor center
-  - A catalytic cycle with at least one step (here transmetalation) that is kinetically gated by the donor's
-    low reactivity
-  - A tunable external activator (base, pH, or ligand) whose speciation equilibrium can shift the donor
-    into a reactive form
-  - A well-defined pKₐ or activation threshold separating inactive and active speciation regimes
+  - A donor-bound group whose intrinsic nucleophilicity is below the threshold for
+    direct transfer to the acceptor center
+  - A catalytic cycle with at least one step (here transmetalation) that is kinetically
+    gated by the donor's low reactivity
+  - A tunable external activator (base, pH, or ligand) whose speciation equilibrium
+    can shift the donor into a reactive form
+  - A well-defined pKₐ or activation threshold separating inactive and active speciation
+    regimes
   produces:
-  - A reactive intermediate (activated donor or activated acceptor) capable of group transfer within the
-    catalytic cycle
+  - A reactive intermediate (activated donor or activated acceptor) capable of group
+    transfer within the catalytic cycle
   - Closed catalytic turnover with retention of the catalyst oxidation-state cycling
-  - pH- or activator-concentration-dependent rate control over the rate-limiting transfer step
+  - pH- or activator-concentration-dependent rate control over the rate-limiting transfer
+    step
   conflicts_with:
-  - Conditions where the external activator is too weak or absent, causing the reaction to divert to a
-    competing mechanistic pathway (e.g., Heck-type insertion) rather than the desired transfer
-  - Substrates where the activated form is sterically or electronically incompatible with the acceptor
-    center
-  - Systems where the relative contribution of competing activation pathways is indeterminate, preventing
-    rational optimization
+  - Conditions where the external activator is too weak or absent, causing the reaction
+    to divert to a competing mechanistic pathway (e.g., Heck-type insertion) rather
+    than the desired transfer
+  - Substrates where the activated form is sterically or electronically incompatible
+    with the acceptor center
+  - Systems where the relative contribution of competing activation pathways is indeterminate,
+    preventing rational optimization
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A weakly reactive donor species is selectively activated by an external chemical-potential
-    shift (base coordination or acceptor-ligand substitution) that converts it into a nucleophilic or
-    electrophilic form, enabling a group-transfer step that is otherwise kinetically forbidden, thereby
-    closing a catalytic cycle.
+  abstract_form: 'A weakly reactive donor species is selectively activated by an external
+    chemical-potential shift (base coordination or acceptor-ligand substitution) that
+    converts it into a nucleophilic or electrophilic form, enabling a group-transfer
+    step that is otherwise kinetically forbidden, thereby closing a catalytic cycle.
 
     '
-  before_state: 'A donor-bound functional group with intrinsically low nucleophilicity (or electrophilicity)
-    that cannot transfer to the acceptor center under neutral conditions; the catalytic cycle is open
-    at the transfer step.
+  before_state: 'A donor-bound functional group with intrinsically low nucleophilicity
+    (or electrophilicity) that cannot transfer to the acceptor center under neutral
+    conditions; the catalytic cycle is open at the transfer step.
 
     '
-  obstacle: 'The donor group''s electronic structure renders it inert to direct transfer to the acceptor
-    center; under neutral conditions the reaction diverts to a competing mechanistic pathway (e.g., insertion–elimination)
-    rather than the desired cross-transfer, producing the wrong product with high selectivity.
+  obstacle: 'The donor group''s electronic structure renders it inert to direct transfer
+    to the acceptor center; under neutral conditions the reaction diverts to a competing
+    mechanistic pathway (e.g., insertion–elimination) rather than the desired cross-transfer,
+    producing the wrong product with high selectivity.
 
     '
-  transformation: 'An external activator (negatively charged base or ligand-exchange agent) coordinates
-    to either the donor atom or the acceptor center, forming a charged or heteroatom-bridged intermediate
-    that raises the donor group''s electron density (or lowers the acceptor''s steric/electronic barrier)
-    to a level where group transfer becomes kinetically accessible. The activation is speciation-dependent:
-    the fraction of activated species follows a sigmoidal function of the activator''s chemical potential
-    (e.g., pH relative to a characteristic pKₐ).
+  transformation: 'An external activator (negatively charged base or ligand-exchange
+    agent) coordinates to either the donor atom or the acceptor center, forming a
+    charged or heteroatom-bridged intermediate that raises the donor group''s electron
+    density (or lowers the acceptor''s steric/electronic barrier) to a level where
+    group transfer becomes kinetically accessible. The activation is speciation-dependent:
+    the fraction of activated species follows a sigmoidal function of the activator''s
+    chemical potential (e.g., pH relative to a characteristic pKₐ).
 
     '
-  invariant_exploited: 'The acid–base equilibrium (or ligand-exchange equilibrium) that governs the fraction
-    of donor in its activated form is a sharp, tunable function of the external activator concentration,
-    allowing the reactive and inert populations to be separated by orders of magnitude (e.g., ~67% active
-    at pH 9.5 vs. ~5% at pH 7.5 for pKₐ = 8.8). The catalytic cycle''s other steps (oxidative addition,
+  invariant_exploited: 'The acid–base equilibrium (or ligand-exchange equilibrium)
+    that governs the fraction of donor in its activated form is a sharp, tunable function
+    of the external activator concentration, allowing the reactive and inert populations
+    to be separated by orders of magnitude (e.g., ~67% active at pH 9.5 vs. ~5% at
+    pH 7.5 for pKₐ = 8.8). The catalytic cycle''s other steps (oxidative addition,
     reductive elimination) are invariant under this activation and proceed independently.
 
     '
-  cost_paid: 'A stoichiometric or excess amount of external activator (base) is consumed or required to
-    maintain the activated speciation; the pH or activator concentration must be carefully controlled
-    to avoid deactivation or side reactions; the exact relative contribution of competing activation pathways
-    (donor-side vs. acceptor-side) may be indeterminate, limiting rational optimization.
+  cost_paid: 'A stoichiometric or excess amount of external activator (base) is consumed
+    or required to maintain the activated speciation; the pH or activator concentration
+    must be carefully controlled to avoid deactivation or side reactions; the exact
+    relative contribution of competing activation pathways (donor-side vs. acceptor-side)
+    may be indeterminate, limiting rational optimization.
 
     '
   preconditions:
-  - The donor group must have a well-defined acid–base or coordination equilibrium with a characteristic
-    pKₐ (or binding constant) that separates inactive and active regimes
-  - The acceptor center must be capable of accepting the transferred group once the donor is activated
-    (i.e., the acceptor's electrophilicity is sufficient)
-  - The competing mechanistic pathway (e.g., insertion–elimination) must be suppressible by the same activation
-    conditions (e.g., by using a stronger base or a specific ligand set)
-  - The activated form must be sufficiently long-lived to undergo the desired transfer before reverting
-    or decomposing
+  - The donor group must have a well-defined acid–base or coordination equilibrium
+    with a characteristic pKₐ (or binding constant) that separates inactive and active
+    regimes
+  - The acceptor center must be capable of accepting the transferred group once the
+    donor is activated (i.e., the acceptor's electrophilicity is sufficient)
+  - The competing mechanistic pathway (e.g., insertion–elimination) must be suppressible
+    by the same activation conditions (e.g., by using a stronger base or a specific
+    ligand set)
+  - The activated form must be sufficiently long-lived to undergo the desired transfer
+    before reverting or decomposing
   failure_modes:
-  - If the external activator is too weak or absent, the donor remains inert and the reaction diverts
-    to a competing pathway with poor selectivity (e.g., 90:10 abnormal product ratio under neutral conditions)
-  - If the substrate's steric or electronic properties prevent formation of the activated intermediate
-    (e.g., secondary/tertiary alkylboranes are untested), no transfer occurs
-  - If the relative contributions of competing activation pathways (donor-side ate complex vs. acceptor-side
-    alkoxo intermediate) are indeterminate, the system cannot be rationally optimized and may fail under
-    conditions where one pathway dominates unexpectedly
-  - If the product's regiochemistry or chemoselectivity is sensitive to the activation conditions (e.g.,
-    unsymmetrical internal alkynes), the operator may produce mixtures rather than a single clean product
+  - If the external activator is too weak or absent, the donor remains inert and the
+    reaction diverts to a competing pathway with poor selectivity (e.g., 90:10 abnormal
+    product ratio under neutral conditions)
+  - If the substrate's steric or electronic properties prevent formation of the activated
+    intermediate (e.g., secondary/tertiary alkylboranes are untested), no transfer
+    occurs
+  - If the relative contributions of competing activation pathways (donor-side ate
+    complex vs. acceptor-side alkoxo intermediate) are indeterminate, the system cannot
+    be rationally optimized and may fail under conditions where one pathway dominates
+    unexpectedly
+  - If the product's regiochemistry or chemoselectivity is sensitive to the activation
+    conditions (e.g., unsymmetrical internal alkynes), the operator may produce mixtures
+    rather than a single clean product
 sources:
 - id: W1978890358
   title: Palladium-Catalyzed Cross-Coupling Reactions of Organoboron Compounds
@@ -202,6 +223,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

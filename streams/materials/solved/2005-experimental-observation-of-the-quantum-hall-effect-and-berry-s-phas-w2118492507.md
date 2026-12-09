@@ -12,115 +12,132 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 77f43d3ec93234ec3043a602c182fbe63e146ca5afbb5457c3a87fd5c524d10a
-one_sentence_insight: Graphene's quantum Hall plateaus quantize at half-integer multiples of 4e²/h because
-  a zero-energy Landau level and Berry's phase of 0.5 arise from Dirac-cone topology.
-the_trick: Exfoliate single-layer graphene from Kish graphite onto degenerately doped silicon with 300
-  nm SiO₂, using interference colour shifts cross-correlated with AFM to identify monolayer flakes, achieving
-  mobilities exceeding 10⁴ cm²/Vs. This pushes the sample into the magnetic quantum limit where Landau-level
-  spacing far exceeds Zeeman splitting, making the anomalous half-integer plateaus cleanly resolvable.
-counterfactual: Without mobility above 10⁴ cm²/Vs, disorder broadening smears adjacent Landau levels together,
-  washing out the quantized plateaus in R_xy and the vanishing minima in R_xx. Previous few-layer graphite
-  specimens exhibited magneto-oscillations but never resolved the quantum Hall effect itself.
+one_sentence_insight: Graphene's quantum Hall plateaus quantize at half-integer multiples
+  of 4e²/h because a zero-energy Landau level and Berry's phase of 0.5 arise from
+  Dirac-cone topology.
+the_trick: Exfoliate single-layer graphene from Kish graphite onto degenerately doped
+  silicon with 300 nm SiO₂, using interference colour shifts cross-correlated with
+  AFM to identify monolayer flakes, achieving mobilities exceeding 10⁴ cm²/Vs. This
+  pushes the sample into the magnetic quantum limit where Landau-level spacing far
+  exceeds Zeeman splitting, making the anomalous half-integer plateaus cleanly resolvable.
+counterfactual: Without mobility above 10⁴ cm²/Vs, disorder broadening smears adjacent
+  Landau levels together, washing out the quantized plateaus in R_xy and the vanishing
+  minima in R_xx. Previous few-layer graphite specimens exhibited magneto-oscillations
+  but never resolved the quantum Hall effect itself.
 enabling_conditions:
 - Carrier mobility exceeding 10⁴ cm²/Vs across the full gate-voltage range
 - Degenerately doped Si substrate with 300 nm SiO₂ serving as both back gate and dielectric
-- Temperatures down to 30 mK to resolve plateaus with quantization better than 1 part in 10⁴
-- Preservation of sublattice symmetry to keep the n=0 Landau level pinned at zero energy
-- Magnetic fields sufficient to enter the quantum limit (|n| < 104 at B = 10 T) where Landau-level spacing
-  dominates Zeeman splitting
+- Temperatures down to 30 mK to resolve plateaus with quantization better than 1 part
+  in 10⁴
+- Preservation of sublattice symmetry to keep the n=0 Landau level pinned at zero
+  energy
+- Magnetic fields sufficient to enter the quantum limit (|n| < 104 at B = 10 T) where
+  Landau-level spacing dominates Zeeman splitting
 problem_structure:
-  objects: Two-dimensional massless Dirac fermions in a single atomic carbon layer, subjected to a perpendicular
-    magnetic field B and a tunable gate voltage V_g that sets the Fermi energy E_F relative to the Dirac
-    point.
-  unknown: The quantized values of the Hall conductance σ_xy (equivalently R_xy) as a function of filling
-    factor ν, and the Berry's phase β encoded in the Shubnikov–de Haas oscillation phase.
-  constraints: Linear dispersion E = ℏv_F|k| near the Dirac point enforces electron-hole symmetry and
-    vanishing effective mass. Sublattice symmetry pins the n=0 Landau level at E₀ = 0. Four-fold degeneracy
-    (spin × valley) holds only when Landau-level spacing exceeds Zeeman splitting.
-  objective: Observe and verify the half-integer filling-factor sequence ν = ±4(n + ½) in the quantum
-    Hall resistance plateaus and extract Berry's phase β ≈ 0.5 from the SdH fan-diagram intercept.
-  regime: Two-dimensional, magnetic quantum limit (ℏω_c ≫ k_BT and ℏω_c ≫ Zeeman energy), low disorder
-    (μ > 10⁴ cm²/Vs), temperatures below 30 mK, single-layer graphene only.
-  invariants: Electron-hole symmetry of the Dirac spectrum (time-reversal invariance), four-fold spin-valley
-    degeneracy in the quantum limit, Berry's phase β = 0.5 fixed by the π phase winding of the Dirac cone,
-    and the zero-energy n=0 Landau level protected by sublattice symmetry.
+  objects: Two-dimensional massless Dirac fermions in a single atomic carbon layer,
+    subjected to a perpendicular magnetic field B and a tunable gate voltage V_g that
+    sets the Fermi energy E_F relative to the Dirac point.
+  unknown: The quantized values of the Hall conductance σ_xy (equivalently R_xy) as
+    a function of filling factor ν, and the Berry's phase β encoded in the Shubnikov–de
+    Haas oscillation phase.
+  constraints: Linear dispersion E = ℏv_F|k| near the Dirac point enforces electron-hole
+    symmetry and vanishing effective mass. Sublattice symmetry pins the n=0 Landau
+    level at E₀ = 0. Four-fold degeneracy (spin × valley) holds only when Landau-level
+    spacing exceeds Zeeman splitting.
+  objective: Observe and verify the half-integer filling-factor sequence ν = ±4(n
+    + ½) in the quantum Hall resistance plateaus and extract Berry's phase β ≈ 0.5
+    from the SdH fan-diagram intercept.
+  regime: Two-dimensional, magnetic quantum limit (ℏω_c ≫ k_BT and ℏω_c ≫ Zeeman energy),
+    low disorder (μ > 10⁴ cm²/Vs), temperatures below 30 mK, single-layer graphene
+    only.
+  invariants: Electron-hole symmetry of the Dirac spectrum (time-reversal invariance),
+    four-fold spin-valley degeneracy in the quantum limit, Berry's phase β = 0.5 fixed
+    by the π phase winding of the Dirac cone, and the zero-energy n=0 Landau level
+    protected by sublattice symmetry.
 failed_attempts:
 - approach: Magneto-transport measurements on mesoscopic few-layer graphite specimens
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Few-layer graphite samples had insufficient mobility and retained residual three-dimensional
-    character, so disorder broadening smeared Landau levels together and interlayer coupling disrupted
-    purely 2D Dirac-cone physics, preventing resolution of the quantum Hall plateaus despite observing
-    magneto-oscillations.
+  why_it_failed: Few-layer graphite samples had insufficient mobility and retained
+    residual three-dimensional character, so disorder broadening smeared Landau levels
+    together and interlayer coupling disrupted purely 2D Dirac-cone physics, preventing
+    resolution of the quantum Hall plateaus despite observing magneto-oscillations.
   span: s:006
 operator_interface:
   requires:
-  - A two-dimensional confined system with a linearly dispersing (Dirac-cone) energy-momentum relation
-    and a symmetry-protected zero-energy mode
-  - Carrier mobility high enough that the quantizing-field energy scale (ℏv_F√(eB)) exceeds the disorder
-    broadening Γ, i.e. ω_c τ ≫ 1
-  - A tunable gate or chemical-potential knob to sweep the Fermi level across discrete spectral levels
+  - A two-dimensional confined system with a linearly dispersing (Dirac-cone) energy-momentum
+    relation and a symmetry-protected zero-energy mode
+  - Carrier mobility high enough that the quantizing-field energy scale (ℏv_F√(eB))
+    exceeds the disorder broadening Γ, i.e. ω_c τ ≫ 1
+  - A tunable gate or chemical-potential knob to sweep the Fermi level across discrete
+    spectral levels
   produces:
-  - A half-integer quantized transport conductance sequence ν = ±g_s(n + ½) with a shared zero-mode at
-    E = 0
-  - A topological phase invariant (Berry's phase β) extractable from the intercept of an oscillation-index
-    fan diagram
+  - A half-integer quantized transport conductance sequence ν = ±g_s(n + ½) with a
+    shared zero-mode at E = 0
+  - A topological phase invariant (Berry's phase β) extractable from the intercept
+    of an oscillation-index fan diagram
   conflicts_with:
-  - Sublattice (or pseudospin) symmetry breaking that shifts the zero mode away from E = 0, destroying
-    the half-integer offset
-  - Disorder broadening Γ exceeding the Landau-level spacing, which merges adjacent levels and washes
-    out quantized plateaus
+  - Sublattice (or pseudospin) symmetry breaking that shifts the zero mode away from
+    E = 0, destroying the half-integer offset
+  - Disorder broadening Γ exceeding the Landau-level spacing, which merges adjacent
+    levels and washes out quantized plateaus
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Confining charge carriers to a 2D geometry with a linearly dispersing (conical) energy-momentum
-    relation under a perpendicular field produces an anomalous, non-equally-spaced discrete spectrum with
-    a symmetry-protected zero mode, yielding a half-integer-shifted quantization condition and a non-trivial
-    topological phase.
+  abstract_form: 'Confining charge carriers to a 2D geometry with a linearly dispersing
+    (conical) energy-momentum relation under a perpendicular field produces an anomalous,
+    non-equally-spaced discrete spectrum with a symmetry-protected zero mode, yielding
+    a half-integer-shifted quantization condition and a non-trivial topological phase.
 
     '
-  before_state: 'A conventional 2D electron gas with parabolic dispersion under a perpendicular field,
-    producing equally spaced Landau levels and integer-quantized transport plateaus; or a bulk / few-layer
-    system where interlayer coupling disrupts purely 2D spectral topology.
+  before_state: 'A conventional 2D electron gas with parabolic dispersion under a
+    perpendicular field, producing equally spaced Landau levels and integer-quantized
+    transport plateaus; or a bulk / few-layer system where interlayer coupling disrupts
+    purely 2D spectral topology.
 
     '
-  obstacle: 'Disorder broadening smears discrete spectral levels together, and residual dimensionality
-    (interlayer coupling) breaks the topological band structure, preventing resolution of the anomalous
-    quantization condition.
+  obstacle: 'Disorder broadening smears discrete spectral levels together, and residual
+    dimensionality (interlayer coupling) breaks the topological band structure, preventing
+    resolution of the anomalous quantization condition.
 
     '
-  transformation: 'Exfoliate or synthesize a single-atomic-layer film of a material with linear dispersion
-    and sublattice (pseudospin) symmetry, place it on a high-quality insulating substrate, and apply a
-    perpendicular magnetic field so that the Landau-level spacing ℏv_F√(2eB) far exceeds both the Zeeman
-    splitting and the disorder broadening, entering the extreme quantum limit where only the lowest few
-    levels are occupied.
+  transformation: 'Exfoliate or synthesize a single-atomic-layer film of a material
+    with linear dispersion and sublattice (pseudospin) symmetry, place it on a high-quality
+    insulating substrate, and apply a perpendicular magnetic field so that the Landau-level
+    spacing ℏv_F√(2eB) far exceeds both the Zeeman splitting and the disorder broadening,
+    entering the extreme quantum limit where only the lowest few levels are occupied.
 
     '
-  invariant_exploited: 'Sublattice (pseudospin) symmetry pins one Landau level exactly at zero energy
-    regardless of field strength; the resulting Berry''s phase β = ½ shifts the semiclassical quantization
-    condition by a half-integer, producing ν = ±g_s(n + ½) instead of ν = ±g_s·n.
+  invariant_exploited: 'Sublattice (pseudospin) symmetry pins one Landau level exactly
+    at zero energy regardless of field strength; the resulting Berry''s phase β =
+    ½ shifts the semiclassical quantization condition by a half-integer, producing
+    ν = ±g_s(n + ½) instead of ν = ±g_s·n.
 
     '
-  cost_paid: 'Requires ultra-high carrier mobility (μ > 10⁴ cm²/Vs), cryogenic temperatures (T ≪ E_1/k_B),
-    and strong magnetic fields (B up to ~10 T) to resolve individual Landau levels; sublattice symmetry
-    must be preserved, which is fragile against substrate-induced symmetry-breaking potentials.
+  cost_paid: 'Requires ultra-high carrier mobility (μ > 10⁴ cm²/Vs), cryogenic temperatures
+    (T ≪ E_1/k_B), and strong magnetic fields (B up to ~10 T) to resolve individual
+    Landau levels; sublattice symmetry must be preserved, which is fragile against
+    substrate-induced symmetry-breaking potentials.
 
     '
   preconditions:
-  - The confined 2D system must possess a linearly dispersing (Dirac-cone) energy-momentum relation with
-    electron-hole degeneracy at a charge-neutrality point
-  - Sublattice (or pseudospin) symmetry must remain unbroken so that the zero-energy mode is symmetry-protected
-  - Carrier mobility must satisfy ω_c τ ≫ 1 (quantizing energy exceeds disorder broadening) across the
-    full gate-voltage range of interest
+  - The confined 2D system must possess a linearly dispersing (Dirac-cone) energy-momentum
+    relation with electron-hole degeneracy at a charge-neutrality point
+  - Sublattice (or pseudospin) symmetry must remain unbroken so that the zero-energy
+    mode is symmetry-protected
+  - Carrier mobility must satisfy ω_c τ ≫ 1 (quantizing energy exceeds disorder broadening)
+    across the full gate-voltage range of interest
   failure_modes:
-  - Sublattice symmetry breaking (e.g., substrate-induced staggered potential) shifts the zero mode away
-    from E = 0, splitting the half-integer plateau sequence and restoring conventional integer quantization
-  - Disorder broadening Γ exceeding the Landau-level spacing merges adjacent levels, washing out quantized
-    plateaus and leaving only unresolved magneto-oscillations
-  - Residual interlayer coupling in few-layer films disrupts the purely 2D Dirac-cone topology, suppressing
-    the anomalous spectrum
+  - Sublattice symmetry breaking (e.g., substrate-induced staggered potential) shifts
+    the zero mode away from E = 0, splitting the half-integer plateau sequence and
+    restoring conventional integer quantization
+  - Disorder broadening Γ exceeding the Landau-level spacing merges adjacent levels,
+    washing out quantized plateaus and leaving only unresolved magneto-oscillations
+  - Residual interlayer coupling in few-layer films disrupts the purely 2D Dirac-cone
+    topology, suppressing the anomalous spectrum
 sources:
 - id: W2118492507
-  title: Experimental observation of the quantum Hall effect and Berry's phase in graphene
+  title: Experimental observation of the quantum Hall effect and Berry's phase in
+    graphene
   url: https://doi.org/10.1038/nature04235
 solves:
 - P-experimental-observation-of-the-quantum-hall-effect-and-
@@ -163,6 +180,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

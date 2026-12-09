@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2201.07284
 kind: solved_problem
-title: 'TranAD: deep transformer networks for anomaly detection in multivariate time series data'
+title: 'TranAD: deep transformer networks for anomaly detection in multivariate time
+  series data'
 year: 2022
 streams:
 - ai-solved-science
@@ -12,154 +13,173 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 2ab9247cde553b5b2fdfba1a3abd05148432a80726cb66cab223e5716de2352b
-one_sentence_insight: TranAD detects anomalies in multivariate time series by feeding first-pass reconstruction
-  errors back as attention focus scores, amplifying subtle deviations a single-pass model would smooth
-  over.
-the_trick: 'The model runs a two-phase adversarial transformer: in Phase 1, a standard encoder-decoder
-  reconstructs the input and computes per-element L2 reconstruction loss; this loss matrix becomes a "focus
-  score" F that is concatenated back into the input for Phase 2. In Phase 2, the encoder''s self-attention
-  weights are biased toward sub-sequences with high reconstruction error, so the second decoder produces
-  a refined reconstruction that sharpens the anomaly signal rather than averaging it away. An evolving
-  loss weight ε^{-n} gradually shifts training pressure from pure reconstruction to adversarial discrimination
-  as the first-phase reconstructions stabilize.'
-counterfactual: Without the self-conditioning feedback loop, a single-pass transformer encoder-decoder
-  would reconstruct anomalies too faithfully, smoothing over small deviations and making them indistinguishable
-  from normal variation in the reconstruction error. The adversarial Phase 2 exists precisely to prevent
-  this over-smoothing by re-weighting attention toward the spots where Phase 1 struggled most.
+one_sentence_insight: TranAD detects anomalies in multivariate time series by feeding
+  first-pass reconstruction errors back as attention focus scores, amplifying subtle
+  deviations a single-pass model would smooth over.
+the_trick: 'The model runs a two-phase adversarial transformer: in Phase 1, a standard
+  encoder-decoder reconstructs the input and computes per-element L2 reconstruction
+  loss; this loss matrix becomes a "focus score" F that is concatenated back into
+  the input for Phase 2. In Phase 2, the encoder''s self-attention weights are biased
+  toward sub-sequences with high reconstruction error, so the second decoder produces
+  a refined reconstruction that sharpens the anomaly signal rather than averaging
+  it away. An evolving loss weight ε^{-n} gradually shifts training pressure from
+  pure reconstruction to adversarial discrimination as the first-phase reconstructions
+  stabilize.'
+counterfactual: Without the self-conditioning feedback loop, a single-pass transformer
+  encoder-decoder would reconstruct anomalies too faithfully, smoothing over small
+  deviations and making them indistinguishable from normal variation in the reconstruction
+  error. The adversarial Phase 2 exists precisely to prevent this over-smoothing by
+  re-weighting attention toward the spots where Phase 1 struggled most.
 enabling_conditions:
-- Transformer encoder-decoder with masked multi-head self-attention and positional encoding, enabling
-  parallel single-shot inference over the full sequence instead of sequential RNN steps.
-- Two-phase adversarial training with self-conditioning, where Phase 1 L2 loss becomes a focus matrix
-  that re-weights Phase 2 attention.
-- Evolving loss weight ε^{-n} that gradually increases adversarial pressure only after initial reconstructions
-  stabilize, preventing premature adversarial collapse.
-- Model-agnostic meta learning (MAML) for few-shot adaptation when training data is scarce or distributed.
-- Peak Over Threshold (POT) dynamic thresholding via Generalized Pareto Distribution to set anomaly cutoffs
-  without manual tuning.
+- Transformer encoder-decoder with masked multi-head self-attention and positional
+  encoding, enabling parallel single-shot inference over the full sequence instead
+  of sequential RNN steps.
+- Two-phase adversarial training with self-conditioning, where Phase 1 L2 loss becomes
+  a focus matrix that re-weights Phase 2 attention.
+- Evolving loss weight ε^{-n} that gradually increases adversarial pressure only after
+  initial reconstructions stabilize, preventing premature adversarial collapse.
+- Model-agnostic meta learning (MAML) for few-shot adaptation when training data is
+  scarce or distributed.
+- Peak Over Threshold (POT) dynamic thresholding via Generalized Pareto Distribution
+  to set anomaly cutoffs without manual tuning.
 problem_structure:
-  objects: Multivariate time series X ∈ ℝ^{T×m} where T is the number of timestamps and m is the number
-    of sensor dimensions. Each datapoint x_t ∈ ℝ^m is a vector of simultaneous sensor readings. Local
-    contextual windows W ∈ ℝ^{K×m} and full-sequence context C are the transformer inputs.
-  unknown: A binary anomaly label y_t ∈ {0,1} per timestamp (detection) and a per-dimension anomaly label
-    y_t ∈ {0,1}^m (diagnosis), derived from reconstruction deviation scores s_t.
-  constraints: No anomaly labels available during training (fully unsupervised). Data is high-dimensional,
-    volatile, and arrives in real time requiring low-latency inference. Anomalies may be stochastic outliers
-    or temporal trend violations. The model must generalize across sensor modalities without per-sensor
-    tuning.
-  objective: Maximize F1 score for anomaly detection and diagnosis by producing reconstruction errors
-    that sharply separate anomalous timestamps from normal ones, while keeping inference latency low enough
-    for real-time deployment.
-  regime: High-dimensional multivariate time series with long temporal context (hundreds to thousands
-    of timesteps), operating in an unsupervised regime with no labeled anomalies, evaluated on publicly
-    available benchmark datasets (SMD, MSL, SMAP, etc.).
-  invariants: The temporal ordering of the time series is preserved. The reconstruction error distribution
-    under normal data is stationary enough for POT thresholding to be valid. The focus score F computed
-    in Phase 1 is a deterministic function of the Phase 1 reconstruction, ensuring reproducibility.
+  objects: Multivariate time series X ∈ ℝ^{T×m} where T is the number of timestamps
+    and m is the number of sensor dimensions. Each datapoint x_t ∈ ℝ^m is a vector
+    of simultaneous sensor readings. Local contextual windows W ∈ ℝ^{K×m} and full-sequence
+    context C are the transformer inputs.
+  unknown: A binary anomaly label y_t ∈ {0,1} per timestamp (detection) and a per-dimension
+    anomaly label y_t ∈ {0,1}^m (diagnosis), derived from reconstruction deviation
+    scores s_t.
+  constraints: No anomaly labels available during training (fully unsupervised). Data
+    is high-dimensional, volatile, and arrives in real time requiring low-latency
+    inference. Anomalies may be stochastic outliers or temporal trend violations.
+    The model must generalize across sensor modalities without per-sensor tuning.
+  objective: Maximize F1 score for anomaly detection and diagnosis by producing reconstruction
+    errors that sharply separate anomalous timestamps from normal ones, while keeping
+    inference latency low enough for real-time deployment.
+  regime: High-dimensional multivariate time series with long temporal context (hundreds
+    to thousands of timesteps), operating in an unsupervised regime with no labeled
+    anomalies, evaluated on publicly available benchmark datasets (SMD, MSL, SMAP,
+    etc.).
+  invariants: The temporal ordering of the time series is preserved. The reconstruction
+    error distribution under normal data is stationary enough for POT thresholding
+    to be valid. The focus score F computed in Phase 1 is a deterministic function
+    of the Phase 1 reconstruction, ensuring reproducibility.
 failed_attempts:
 - approach: LSTM-based recurrent models (LSTM-NDT, OmniAnomaly, DAGMM)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Recurrent models must complete inference for all previous timestamps sequentially before
-    processing the next one, making them computationally expensive for long sequences. Their sequential
-    dependency chain also degrades over extended contexts, limiting their ability to model long-term temporal
-    patterns in noisy multivariate data.
+  why_it_failed: Recurrent models must complete inference for all previous timestamps
+    sequentially before processing the next one, making them computationally expensive
+    for long sequences. Their sequential dependency chain also degrades over extended
+    contexts, limiting their ability to model long-term temporal patterns in noisy
+    multivariate data.
   span: s:005
 - approach: Simplified autoencoder and attention methods (USAD, GDN)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Methods that abandoned recurrence for speed used simpler architectures with small input
-    windows, sacrificing the ability to capture long-term temporal dependencies. They traded modeling
-    capacity for inference speed without achieving both simultaneously.
+  why_it_failed: Methods that abandoned recurrence for speed used simpler architectures
+    with small input windows, sacrificing the ability to capture long-term temporal
+    dependencies. They traded modeling capacity for inference speed without achieving
+    both simultaneously.
   span: s:014
 - approach: Classical statistical methods (k-Means, SVM, PCA, isolation forest, ARIMA)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Classical methods cannot efficiently capture volatile multivariate time-series patterns
-    because they lack the representational capacity to model complex temporal dependencies across many
-    interacting sensor dimensions.
+  why_it_failed: Classical methods cannot efficiently capture volatile multivariate
+    time-series patterns because they lack the representational capacity to model
+    complex temporal dependencies across many interacting sensor dimensions.
   span: s:009
 - approach: GAN-based approaches (MAD-GAN)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: GAN-based methods added discriminator losses for better anomaly discrimination but remained
-    bottlenecked by their LSTM backbones, inheriting the sequential inference cost and long-range dependency
-    degradation of recurrent architectures.
+  why_it_failed: GAN-based methods added discriminator losses for better anomaly discrimination
+    but remained bottlenecked by their LSTM backbones, inheriting the sequential inference
+    cost and long-range dependency degradation of recurrent architectures.
   span: s:013
 operator_interface:
   requires:
-  - Input is a multivariate sequential signal representable as fixed-length windows with a global context
-    buffer
-  - Anomalies manifest as deviations from a learnable temporal manifold (not entirely outside training
-    distribution)
+  - Input is a multivariate sequential signal representable as fixed-length windows
+    with a global context buffer
+  - Anomalies manifest as deviations from a learnable temporal manifold (not entirely
+    outside training distribution)
   - Two-phase training budget is acceptable (doubles forward passes per training step)
-  - Evolving adversarial loss schedule parameter (epsilon) is tunable to avoid premature adversarial pressure
+  - Evolving adversarial loss schedule parameter (epsilon) is tunable to avoid premature
+    adversarial pressure
   produces:
-  - Per-timestep anomaly scores derived from focused reconstruction error, with a dynamically thresholded
-    binary label
+  - Per-timestep anomaly scores derived from focused reconstruction error, with a
+    dynamically thresholded binary label
   - Per-dimension diagnosis via cross-dimension focus-score correlation
   conflicts_with:
-  - Anomalies that are structurally novel (outside training temporal manifold) and happen to be reconstructed
-    by coincidence
-  - Regimes where adversarial training instability prevents Phase 1 from producing reliable focus scores
+  - Anomalies that are structurally novel (outside training temporal manifold) and
+    happen to be reconstructed by coincidence
+  - Regimes where adversarial training instability prevents Phase 1 from producing
+    reliable focus scores
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: adversarial_self_conditioned_attention_refinement
-  abstract_form: 'A two-phase adversarial transformer where the reconstruction error from a first pass
-    is fed back as a spatial focus matrix that re-weights the attention mechanism in a second pass, amplifying
-    sub-threshold deviations that a single-pass reconstruction would smooth over.
+  abstract_form: 'A two-phase adversarial transformer where the reconstruction error
+    from a first pass is fed back as a spatial focus matrix that re-weights the attention
+    mechanism in a second pass, amplifying sub-threshold deviations that a single-pass
+    reconstruction would smooth over.
 
     '
-  before_state: 'A sequential signal modeled by a single-pass encoder-decoder whose reconstruction error
-    is uniformly distributed across timesteps, causing small deviations to be indistinguishable from normal
-    variance.
+  before_state: 'A sequential signal modeled by a single-pass encoder-decoder whose
+    reconstruction error is uniformly distributed across timesteps, causing small
+    deviations to be indistinguishable from normal variance.
 
     '
-  obstacle: 'Single-pass reconstruction tends to smooth over subtle irregularities because the model has
-    no mechanism to selectively amplify low-magnitude deviations; the signal-to-noise ratio for small
-    anomalies is too low for a fixed threshold to separate them.
+  obstacle: 'Single-pass reconstruction tends to smooth over subtle irregularities
+    because the model has no mechanism to selectively amplify low-magnitude deviations;
+    the signal-to-noise ratio for small anomalies is too low for a fixed threshold
+    to separate them.
 
     '
-  transformation: 'Phase 1 produces an approximate reconstruction; its per-element L2 error matrix F is
-    concatenated to the input and broadcast into the encoder''s attention computation for Phase 2, biasing
-    attention weights toward high-deviation sub-sequences so the second decoder''s output is refined specifically
-    at anomalous locations. An adversarial loss with an evolving weight schedule (epsilon^{-n}) gradually
-    increases pressure on the second decoder to maximize reconstruction error at focused locations, sharpening
-    the contrast between normal and anomalous regions.
+  transformation: 'Phase 1 produces an approximate reconstruction; its per-element
+    L2 error matrix F is concatenated to the input and broadcast into the encoder''s
+    attention computation for Phase 2, biasing attention weights toward high-deviation
+    sub-sequences so the second decoder''s output is refined specifically at anomalous
+    locations. An adversarial loss with an evolving weight schedule (epsilon^{-n})
+    gradually increases pressure on the second decoder to maximize reconstruction
+    error at focused locations, sharpening the contrast between normal and anomalous
+    regions.
 
     '
-  invariant_exploited: 'The softmax attention mechanism is a smooth, differentiable function of its input;
-    injecting a non-negative focus matrix F into the key-query interaction shifts the attention distribution
-    without breaking the probability simplex constraint, allowing selective amplification while preserving
-    the full-sequence context.
+  invariant_exploited: 'The softmax attention mechanism is a smooth, differentiable
+    function of its input; injecting a non-negative focus matrix F into the key-query
+    interaction shifts the attention distribution without breaking the probability
+    simplex constraint, allowing selective amplification while preserving the full-sequence
+    context.
 
     '
-  cost_paid: 'Two full forward passes per training step (doubled compute); adversarial training instability
-    risk requiring careful tuning of the evolving loss weight epsilon; the focus score F is only as reliable
-    as Phase 1''s reconstruction, so early training epochs with poor reconstructions yield noisy focus
-    signals.
+  cost_paid: 'Two full forward passes per training step (doubled compute); adversarial
+    training instability risk requiring careful tuning of the evolving loss weight
+    epsilon; the focus score F is only as reliable as Phase 1''s reconstruction, so
+    early training epochs with poor reconstructions yield noisy focus signals.
 
     '
   preconditions:
-  - Signal is sequential and windowed with sufficient context length for attention to capture long-range
-    dependencies
-  - Anomalies are deviations from a learnable temporal trend (not entirely novel patterns outside the
-    training manifold)
-  - Training data is sufficient for Phase 1 to produce a baseline reconstruction before adversarial pressure
-    is applied
-  - The evolving loss schedule parameter epsilon is set to delay adversarial pressure until Phase 1 reconstructions
-    stabilize
+  - Signal is sequential and windowed with sufficient context length for attention
+    to capture long-range dependencies
+  - Anomalies are deviations from a learnable temporal trend (not entirely novel patterns
+    outside the training manifold)
+  - Training data is sufficient for Phase 1 to produce a baseline reconstruction before
+    adversarial pressure is applied
+  - The evolving loss schedule parameter epsilon is set to delay adversarial pressure
+    until Phase 1 reconstructions stabilize
   failure_modes:
-  - If Phase 1 reconstruction is poor (e.g., under-trained), the focus matrix F is noisy and Phase 2 amplifies
-    noise rather than true anomalies
-  - Truly novel anomaly patterns outside the training distribution's temporal manifold may be reconstructed
-    by coincidence, yielding low focus scores and missed detections
-  - Premature adversarial pressure (epsilon too small) destabilizes training before Phase 1 converges,
-    producing unreliable focus scores throughout
-  - The two-phase doubling of compute may be prohibitive in ultra-low-latency inference settings where
-    even parallel transformer inference is too slow
+  - If Phase 1 reconstruction is poor (e.g., under-trained), the focus matrix F is
+    noisy and Phase 2 amplifies noise rather than true anomalies
+  - Truly novel anomaly patterns outside the training distribution's temporal manifold
+    may be reconstructed by coincidence, yielding low focus scores and missed detections
+  - Premature adversarial pressure (epsilon too small) destabilizes training before
+    Phase 1 converges, producing unreliable focus scores throughout
+  - The two-phase doubling of compute may be prohibitive in ultra-low-latency inference
+    settings where even parallel transformer inference is too slow
 sources:
 - id: ARXIV-2201.07284
-  title: 'TranAD: deep transformer networks for anomaly detection in multivariate time series data'
+  title: 'TranAD: deep transformer networks for anomaly detection in multivariate
+    time series data'
   url: https://doi.org/10.14778/3514061.3514067
 solves:
 - P-tranad-deep-transformer-networks-for-anomaly-detection-i
@@ -202,6 +222,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

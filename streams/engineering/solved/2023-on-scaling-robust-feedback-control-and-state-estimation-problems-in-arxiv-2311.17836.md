@@ -12,137 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: dde1c1ab62c67123425e04429be7dd7f3c057f87ac3dc71ab691df1a0a4c408f
-one_sentence_insight: Replacing Lyapunov-based SDP/LMI formulations with a non-Lyapunov structured optimization
-  approach eliminates the scalability bottleneck and epsilon-shifting sensitivity for robust control in
-  power networks.
-the_trick: Eliminate the algebraic states from the nonlinear DAE model by inverting the closed-loop algebraic
-  block A_aa(F) to obtain an equivalent ODE state-space model, then apply a non-smooth optimization solver
-  (hinfstruct) that directly minimizes the H-infinity norm over structured controller parameters without
-  ever forming LMIs or requiring a Lyapunov function.
-counterfactual: Without the ENODE reduction, CARE-based approaches fail because the state-space matrices
-  depend non-affinely on the controller gain F, and GARE-based approaches face numerical intractability
-  from an indefinite matrix coefficient in the algebraic quadratic equation.
+one_sentence_insight: Replacing Lyapunov-based SDP/LMI formulations with a non-Lyapunov
+  structured optimization approach eliminates the scalability bottleneck and epsilon-shifting
+  sensitivity for robust control in power networks.
+the_trick: Eliminate the algebraic states from the nonlinear DAE model by inverting
+  the closed-loop algebraic block A_aa(F) to obtain an equivalent ODE state-space
+  model, then apply a non-smooth optimization solver (hinfstruct) that directly minimizes
+  the H-infinity norm over structured controller parameters without ever forming LMIs
+  or requiring a Lyapunov function.
+counterfactual: Without the ENODE reduction, CARE-based approaches fail because the
+  state-space matrices depend non-affinely on the controller gain F, and GARE-based
+  approaches face numerical intractability from an indefinite matrix coefficient in
+  the algebraic quadratic equation.
 enabling_conditions:
-- The closed-loop algebraic block A_aa(F) must be invertible (less restrictive than requiring the open-loop
-  A_aa to be invertible)
-- The linearization error h(x,u,w) must remain L2-norm bounded so the NDAE can be collapsed to a linear
-  form
-- The number of inputs (control) or outputs (estimation) must stay below a threshold where non-smooth
-  optimization remains faster than SDP solvers
+- The closed-loop algebraic block A_aa(F) must be invertible (less restrictive than
+  requiring the open-loop A_aa to be invertible)
+- The linearization error h(x,u,w) must remain L2-norm bounded so the NDAE can be
+  collapsed to a linear form
+- The number of inputs (control) or outputs (estimation) must stay below a threshold
+  where non-smooth optimization remains faster than SDP solvers
 problem_structure:
-  objects: A nonlinear differential-algebraic equation (NDAE) system modeling a power network with fourth-order
-    synchronous generator dynamics coupled to algebraic power-flow equations, plus a structured static
-    output feedback gain matrix F with prescribed sparsity pattern S encoding communication topology.
-  unknown: The structured controller gain matrix F (and symmetrically, the estimator gain) that minimizes
-    the H-infinity norm of the closed-loop transfer from disturbances to performance outputs.
-  constraints: F must respect a prescribed sparsity pattern S (decentralized or distributed topology);
-    the H-infinity performance bound ||z||_2^2 < mu^2 ||w||_2^2 must hold for all bounded-energy disturbances;
-    the closed-loop algebraic block A_aa(F) must remain invertible.
-  objective: Minimize the H-infinity norm (worst-case gain from disturbance to performance output) over
-    the free entries of the structured controller gain matrix F.
-  regime: Medium-to-large-scale power network systems (tens to hundreds of buses) where dense SDP solvers
-    become computationally intractable, operating in a regime where the number of inputs/outputs is moderate
-    enough for non-smooth optimization to outperform convex methods.
-  invariants: The sparsity structure S of F is fixed throughout optimization; the algebraic constraint
-    manifold defined by the DAE is preserved through the ENODE reduction; the H-infinity performance level
-    achieved matches the Lyapunov-based optimum.
+  objects: A nonlinear differential-algebraic equation (NDAE) system modeling a power
+    network with fourth-order synchronous generator dynamics coupled to algebraic
+    power-flow equations, plus a structured static output feedback gain matrix F with
+    prescribed sparsity pattern S encoding communication topology.
+  unknown: The structured controller gain matrix F (and symmetrically, the estimator
+    gain) that minimizes the H-infinity norm of the closed-loop transfer from disturbances
+    to performance outputs.
+  constraints: F must respect a prescribed sparsity pattern S (decentralized or distributed
+    topology); the H-infinity performance bound ||z||_2^2 < mu^2 ||w||_2^2 must hold
+    for all bounded-energy disturbances; the closed-loop algebraic block A_aa(F) must
+    remain invertible.
+  objective: Minimize the H-infinity norm (worst-case gain from disturbance to performance
+    output) over the free entries of the structured controller gain matrix F.
+  regime: Medium-to-large-scale power network systems (tens to hundreds of buses)
+    where dense SDP solvers become computationally intractable, operating in a regime
+    where the number of inputs/outputs is moderate enough for non-smooth optimization
+    to outperform convex methods.
+  invariants: The sparsity structure S of F is fixed throughout optimization; the
+    algebraic constraint manifold defined by the DAE is preserved through the ENODE
+    reduction; the H-infinity performance level achieved matches the Lyapunov-based
+    optimum.
 failed_attempts:
 - approach: Lyapunov-based SDP/LMI formulation via Kalman-Popov-Yakubovich Lemma
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Large-scale LMIs are extremely expensive to solve—computing a dense H-infinity controller
-    via MOSEK in YALMIP can take more than 4 hours on a personal computer, and even the faster SDPNAL+
-    solver cannot find a feasible solution for a medium-size power system.
+  why_it_failed: Large-scale LMIs are extremely expensive to solve—computing a dense
+    H-infinity controller via MOSEK in YALMIP can take more than 4 hours on a personal
+    computer, and even the faster SDPNAL+ solver cannot find a feasible solution for
+    a medium-size power system.
   span: s:007
 - approach: Strict LMI feasibility with epsilon I-shifting
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Strict LMI feasibility requires epsilon I-shifting with a bounding scalar epsilon that
-    has no systematic tuning procedure; a poor choice of epsilon degrades both feasibility and sub-optimality,
-    while careful tuning adds excessive computation time.
+  why_it_failed: Strict LMI feasibility requires epsilon I-shifting with a bounding
+    scalar epsilon that has no systematic tuning procedure; a poor choice of epsilon
+    degrades both feasibility and sub-optimality, while careful tuning adds excessive
+    computation time.
   span: s:010
 - approach: Generalized algebraic Riccati equations (GAREs)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: For DAE-modeled power systems the algebraic quadratic equation has an indefinite matrix
-    coefficient, making GARE solving numerically impractical.
+  why_it_failed: For DAE-modeled power systems the algebraic quadratic equation has
+    an indefinite matrix coefficient, making GARE solving numerically impractical.
   span: s:011
 - approach: CARE-based approaches on the ENODE model
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: CARE-based approaches cannot be applied to the ENODE model because the state-space matrices
-    depend non-affinely on the controller gain F, so the standard form A + BK does not hold.
+  why_it_failed: CARE-based approaches cannot be applied to the ENODE model because
+    the state-space matrices depend non-affinely on the controller gain F, so the
+    standard form A + BK does not hold.
   span: s:012
 operator_interface:
   requires:
-  - A DAE system whose algebraic-state block matrix A_aa(F) is invertible at the operating point
-  - Linearization residual h(x,u,w) bounded in L2 norm so the NDAE collapses to a linear form
-  - Controller/estimator gain F with a known sparsity pattern S encoding the communication or measurement
-    topology
+  - A DAE system whose algebraic-state block matrix A_aa(F) is invertible at the operating
+    point
+  - Linearization residual h(x,u,w) bounded in L2 norm so the NDAE collapses to a
+    linear form
+  - Controller/estimator gain F with a known sparsity pattern S encoding the communication
+    or measurement topology
   produces:
-  - A reduced-order ODE state-space model whose matrices depend on F, ready for direct H-infinity norm
-    minimization
-  - A structured (sparse) controller or estimator gain F achieving a certified H-infinity performance
-    bound without any Lyapunov certificate
+  - A reduced-order ODE state-space model whose matrices depend on F, ready for direct
+    H-infinity norm minimization
+  - A structured (sparse) controller or estimator gain F achieving a certified H-infinity
+    performance bound without any Lyapunov certificate
   conflicts_with:
-  - Systems where A_aa(F) becomes singular over the operating envelope (loss of ENODE invertibility)
-  - Regimes where nonlinearities exceed L2-bounded residual assumption (linearization invalid)
-  - Problems with very large numbers of inputs or outputs where non-smooth optimization scalability reverses
+  - Systems where A_aa(F) becomes singular over the operating envelope (loss of ENODE
+    invertibility)
+  - Regimes where nonlinearities exceed L2-bounded residual assumption (linearization
+    invalid)
+  - Problems with very large numbers of inputs or outputs where non-smooth optimization
+    scalability reverses
 operator_card:
   operator_class: problem_reduction_or_unified_interface
   abstract_form: 'Eliminate a set of algebraically constrained variables from a differential-algebraic
-    system by inverting the constrained-state block, reducing the problem to a lower-dimensional ODE whose
-    parameter-dependent matrices can be optimized directly by non-smooth methods, bypassing Lyapunov-based
-    convex formulations entirely.
+    system by inverting the constrained-state block, reducing the problem to a lower-dimensional
+    ODE whose parameter-dependent matrices can be optimized directly by non-smooth
+    methods, bypassing Lyapunov-based convex formulations entirely.
 
     '
-  before_state: 'A differential-algebraic system with coupled dynamic and algebraic state blocks, where
-    the algebraic block matrix depends on the controller/estimator gain F, and the design objective is
-    a structured H-infinity performance criterion over F.
+  before_state: 'A differential-algebraic system with coupled dynamic and algebraic
+    state blocks, where the algebraic block matrix depends on the controller/estimator
+    gain F, and the design objective is a structured H-infinity performance criterion
+    over F.
 
     '
-  obstacle: 'Convex SDP/LMI formulations scale poorly with system dimension and require an ad-hoc epsilon-shifting
-    scalar with no systematic tuning rule; Riccati-based alternatives fail because the closed-loop state-space
-    matrices depend non-affinely on F, and the algebraic quadratic equation carries an indefinite coefficient
-    matrix.
+  obstacle: 'Convex SDP/LMI formulations scale poorly with system dimension and require
+    an ad-hoc epsilon-shifting scalar with no systematic tuning rule; Riccati-based
+    alternatives fail because the closed-loop state-space matrices depend non-affinely
+    on F, and the algebraic quadratic equation carries an indefinite coefficient matrix.
 
     '
-  transformation: '(1) Partition the DAE into dynamic and algebraic blocks; (2) algebraically solve the
-    algebraic equation by inverting A_aa(F) to express algebraic states as a function of dynamic states,
-    inputs, and residuals; (3) substitute back to obtain a reduced ENODE/LODE model whose system matrices
-    are explicit functions of F; (4) feed the reduced model into a non-smooth direct H-infinity optimizer
-    that minimizes the H-infinity norm over the free entries of F subject to the sparsity mask S, without
-    constructing any Lyapunov function or LMI.
+  transformation: '(1) Partition the DAE into dynamic and algebraic blocks; (2) algebraically
+    solve the algebraic equation by inverting A_aa(F) to express algebraic states
+    as a function of dynamic states, inputs, and residuals; (3) substitute back to
+    obtain a reduced ENODE/LODE model whose system matrices are explicit functions
+    of F; (4) feed the reduced model into a non-smooth direct H-infinity optimizer
+    that minimizes the H-infinity norm over the free entries of F subject to the sparsity
+    mask S, without constructing any Lyapunov function or LMI.
 
     '
-  invariant_exploited: 'The algebraic constraint is an implicit linear equation in the algebraic states
-    parameterized by F; its solvability (invertibility of A_aa(F)) is a strictly weaker condition than
-    invertibility of the open-loop algebraic block A_aa, and the Schur-complement structure of the elimination
-    preserves the input-output transfer function exactly, so the H-infinity norm of the reduced model
-    equals that of the full DAE.
+  invariant_exploited: 'The algebraic constraint is an implicit linear equation in
+    the algebraic states parameterized by F; its solvability (invertibility of A_aa(F))
+    is a strictly weaker condition than invertibility of the open-loop algebraic block
+    A_aa, and the Schur-complement structure of the elimination preserves the input-output
+    transfer function exactly, so the H-infinity norm of the reduced model equals
+    that of the full DAE.
 
     '
-  cost_paid: 'The non-smooth optimization is non-convex and may converge to local minima; scalability
-    degrades with a large number of inputs or outputs; the linearization residual must remain L2-bounded,
-    limiting the operating envelope; the ENODE reduction requires A_aa(F) to stay invertible across the
-    operating range.
+  cost_paid: 'The non-smooth optimization is non-convex and may converge to local
+    minima; scalability degrades with a large number of inputs or outputs; the linearization
+    residual must remain L2-bounded, limiting the operating envelope; the ENODE reduction
+    requires A_aa(F) to stay invertible across the operating range.
 
     '
   preconditions:
-  - The algebraic-state block A_aa(F) must be invertible at the operating point and along the solution
-    trajectory
-  - The nonlinear residual h(x,u,w) must be L2-norm bounded so the NDAE can be linearized to LDAE form
+  - The algebraic-state block A_aa(F) must be invertible at the operating point and
+    along the solution trajectory
+  - The nonlinear residual h(x,u,w) must be L2-norm bounded so the NDAE can be linearized
+    to LDAE form
   - The sparsity pattern S of the controller/estimator gain must be specified a priori
   failure_modes:
-  - A_aa(F) becomes singular or near-singular, making the algebraic elimination ill-conditioned or impossible
-  - Nonlinearities grow beyond the L2-bounded residual regime, invalidating the linear DAE reduction
-  - Very high-dimensional input/output channels cause the non-smooth optimizer to lose its speed advantage
-    over SDP methods or fail to converge
-  - The non-convex landscape of the direct H-infinity optimization yields a suboptimal local minimum with
-    no global optimality guarantee
+  - A_aa(F) becomes singular or near-singular, making the algebraic elimination ill-conditioned
+    or impossible
+  - Nonlinearities grow beyond the L2-bounded residual regime, invalidating the linear
+    DAE reduction
+  - Very high-dimensional input/output channels cause the non-smooth optimizer to
+    lose its speed advantage over SDP methods or fail to converge
+  - The non-convex landscape of the direct H-infinity optimization yields a suboptimal
+    local minimum with no global optimality guarantee
 sources:
 - id: ARXIV-2311.17836
-  title: On Scaling Robust Feedback Control and State Estimation Problems in Power Networks
+  title: On Scaling Robust Feedback Control and State Estimation Problems in Power
+    Networks
   url: https://arxiv.org/abs/2311.17836
 solves:
 - P-on-scaling-robust-feedback-control-and-state-estimation-
@@ -184,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

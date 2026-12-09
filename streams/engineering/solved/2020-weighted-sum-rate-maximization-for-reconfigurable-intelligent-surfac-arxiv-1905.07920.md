@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1905.07920
 kind: solved_problem
-title: Weighted Sum-Rate Maximization for Reconfigurable Intelligent Surface Aided Wireless Networks
+title: Weighted Sum-Rate Maximization for Reconfigurable Intelligent Surface Aided
+  Wireless Networks
 year: 2020
 streams:
 - engineering
@@ -12,149 +13,170 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7a472adaae8ed94707d12d14e953de91abfd920b0b6c430328c6d93b2f3914c4
-one_sentence_insight: Decoupling active and passive beamforming via Lagrangian dual transform and fractional
-  programming, then projecting continuous phase-shift solutions onto discrete levels, solves IRS-aided
-  WSR maximization without SDR.
-the_trick: The logarithmic WSR objective is converted into a tractable auxiliary-variable form via a Lagrangian
-  dual transform, and the ratio non-convexity is resolved by a quadratic transform from fractional programming,
-  yielding closed-form updates for both beamforming vectors and auxiliary variables in an alternating
-  loop. For the passive beamforming subproblem, the convex relaxation is solved in closed form and then
-  projected onto the nearest discrete phase-shift level (NPP), sidestepping the O(N⁶) SDR bottleneck entirely.
-counterfactual: Without the dual and fractional-programming transforms, the joint non-convex WSR objective
-  over coupled beamforming matrices remains intractable with no closed-form updates available. Without
-  the NPP projection, discrete phase-shift design would require either heuristic quantization with unpredictable
-  performance loss or O(N⁶) semidefinite relaxation that does not scale to large IRS arrays.
+one_sentence_insight: Decoupling active and passive beamforming via Lagrangian dual
+  transform and fractional programming, then projecting continuous phase-shift solutions
+  onto discrete levels, solves IRS-aided WSR maximization without SDR.
+the_trick: The logarithmic WSR objective is converted into a tractable auxiliary-variable
+  form via a Lagrangian dual transform, and the ratio non-convexity is resolved by
+  a quadratic transform from fractional programming, yielding closed-form updates
+  for both beamforming vectors and auxiliary variables in an alternating loop. For
+  the passive beamforming subproblem, the convex relaxation is solved in closed form
+  and then projected onto the nearest discrete phase-shift level (NPP), sidestepping
+  the O(N⁶) SDR bottleneck entirely.
+counterfactual: Without the dual and fractional-programming transforms, the joint
+  non-convex WSR objective over coupled beamforming matrices remains intractable with
+  no closed-form updates available. Without the NPP projection, discrete phase-shift
+  design would require either heuristic quantization with unpredictable performance
+  loss or O(N⁶) semidefinite relaxation that does not scale to large IRS arrays.
 enabling_conditions:
 - Perfect channel state information (CSI) at both the base station and the IRS
-- The passive beamforming objective f₄(θ) is a concave quadratic function of θ because the matrix U (sum
-  of positive-semidefinite outer products) preserves positive-definiteness
-- The alternating optimization loop is monotonically nondecreasing in objective value, guaranteeing convergence
-- IRS elements share a common phase-shift codebook so that per-element projection onto discrete levels
-  is separable
+- The passive beamforming objective f₄(θ) is a concave quadratic function of θ because
+  the matrix U (sum of positive-semidefinite outer products) preserves positive-definiteness
+- The alternating optimization loop is monotonically nondecreasing in objective value,
+  guaranteeing convergence
+- IRS elements share a common phase-shift codebook so that per-element projection
+  onto discrete levels is separable
 problem_structure:
-  objects: Transmit beamforming matrix W (M×K complex, M BS antennas, K single-antenna users), IRS reflection-coefficient
-    vector θ (N complex entries, N IRS elements), BS-IRS channel matrix G, cascaded BS-IRS-user channel
-    matrices, direct BS-user channel vectors, and auxiliary SINR variables α_k and β_k introduced by the
-    dual and fractional transforms.
-  unknown: The joint active beamforming matrix W and passive reflection-coefficient vector θ that maximize
-    the weighted sum-rate of all users.
-  constraints: BS transmit power budget (sum of squared beamforming norms ≤ P_max); each IRS element modulus
-    bounded by unity (|θ_n| ≤ 1); discrete phase-shift levels are equally spaced points on the unit circle
-    determined by hardware bit-resolution.
-  objective: Maximize the weighted sum-rate (WSR) — a sum of logarithms of SINR ratios — which couples
-    W and θ through the cascaded channel, making the problem non-convex in both variable blocks simultaneously.
-  regime: Finite-dimensional multiuser MISO downlink with potentially massive IRS element count N; the
-    algorithm must scale efficiently with N, ruling out methods whose complexity grows as O(N⁶).
+  objects: Transmit beamforming matrix W (M×K complex, M BS antennas, K single-antenna
+    users), IRS reflection-coefficient vector θ (N complex entries, N IRS elements),
+    BS-IRS channel matrix G, cascaded BS-IRS-user channel matrices, direct BS-user
+    channel vectors, and auxiliary SINR variables α_k and β_k introduced by the dual
+    and fractional transforms.
+  unknown: The joint active beamforming matrix W and passive reflection-coefficient
+    vector θ that maximize the weighted sum-rate of all users.
+  constraints: BS transmit power budget (sum of squared beamforming norms ≤ P_max);
+    each IRS element modulus bounded by unity (|θ_n| ≤ 1); discrete phase-shift levels
+    are equally spaced points on the unit circle determined by hardware bit-resolution.
+  objective: Maximize the weighted sum-rate (WSR) — a sum of logarithms of SINR ratios
+    — which couples W and θ through the cascaded channel, making the problem non-convex
+    in both variable blocks simultaneously.
+  regime: Finite-dimensional multiuser MISO downlink with potentially massive IRS
+    element count N; the algorithm must scale efficiently with N, ruling out methods
+    whose complexity grows as O(N⁶).
   invariants: The objective function value is monotonically nondecreasing across alternating-optimization
-    iterations; the modulus constraint |θ_n| = 1 (or ≤ 1) is preserved at every update; the rank-one structure
-    of the beamforming solution is maintained by closed-form MRC-style updates.
+    iterations; the modulus constraint |θ_n| = 1 (or ≤ 1) is preserved at every update;
+    the rank-one structure of the beamforming solution is maintained by closed-form
+    MRC-style updates.
 failed_attempts:
-- approach: Semidefinite relaxation (SDR) for joint beamforming or passive beamforming design
+- approach: Semidefinite relaxation (SDR) for joint beamforming or passive beamforming
+    design
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: SDR has computational complexity of O(N⁶) because the number of involved variables is
-    quadratic in the number of reflection elements, and extracting a rank-one solution from the SDR optimum
-    is NP-hard in general, making it unscalable for large IRS arrays.
+  why_it_failed: SDR has computational complexity of O(N⁶) because the number of involved
+    variables is quadratic in the number of reflection elements, and extracting a
+    rank-one solution from the SDR optimum is NP-hard in general, making it unscalable
+    for large IRS arrays.
   span: s:008
 - approach: Low-complexity approach exploiting the rank-one BS-IRS channel assumption
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The method relies on a rank-one BS-IRS channel model that does not hold in the general
-    channel model, so it cannot be applied to the broader multiuser MISO downlink scenario addressed in
-    the paper.
+  why_it_failed: The method relies on a rank-one BS-IRS channel model that does not
+    hold in the general channel model, so it cannot be applied to the broader multiuser
+    MISO downlink scenario addressed in the paper.
   span: s:008
-- approach: Heuristic quantization of continuous phase-shift solutions for discrete IRS hardware
+- approach: Heuristic quantization of continuous phase-shift solutions for discrete
+    IRS hardware
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Solving the continuous problem numerically and then heuristically rounding to discrete
-    levels yields unpredictable performance loss because the rounding error is not controlled by any optimality
-    or convergence guarantee.
+  why_it_failed: Solving the continuous problem numerically and then heuristically
+    rounding to discrete levels yields unpredictable performance loss because the
+    rounding error is not controlled by any optimality or convergence guarantee.
   span: s:007
 - approach: Alternating optimization method designed for single-user MISO
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The single-user alternating optimization method could not be directly extended to the
-    multiuser WSR problem because the coupled objective across multiple users introduces inter-user interference
-    terms absent in the single-user case.
+  why_it_failed: The single-user alternating optimization method could not be directly
+    extended to the multiuser WSR problem because the coupled objective across multiple
+    users introduces inter-user interference terms absent in the single-user case.
   span: s:007
 operator_interface:
   requires:
-  - A coupled non-convex objective that factorizes into a sum of concave functions of disjoint variable
-    blocks after an auxiliary-variable lift
-  - A constraint set on at least one block that is either convex or a finite discrete subset of a continuous
-    manifold admitting a nearest-point projection
-  - Closed-form or low-complexity solvability of each block subproblem when the other blocks are held
-    fixed
+  - A coupled non-convex objective that factorizes into a sum of concave functions
+    of disjoint variable blocks after an auxiliary-variable lift
+  - A constraint set on at least one block that is either convex or a finite discrete
+    subset of a continuous manifold admitting a nearest-point projection
+  - Closed-form or low-complexity solvability of each block subproblem when the other
+    blocks are held fixed
   produces:
-  - A monotonically nondecreasing sequence of objective values guaranteeing convergence to a stationary
-    point of the original coupled problem
-  - Per-block closed-form or near-closed-form update rules that avoid semidefinite relaxation or other
-    O(N^6) procedures
+  - A monotonically nondecreasing sequence of objective values guaranteeing convergence
+    to a stationary point of the original coupled problem
+  - Per-block closed-form or near-closed-form update rules that avoid semidefinite
+    relaxation or other O(N^6) procedures
   conflicts_with:
-  - When the coupling between variable blocks cannot be decoupled by any auxiliary-variable lift (e.g.,
-    multiplicative coupling that survives fractional programming)
-  - When the discrete feasible set has no efficient nearest-point projection (e.g., combinatorial or non-Euclidean
-    discrete structures)
-  - When the concave subproblem in a block is itself non-convex after fixing the other blocks, breaking
-    the closed-form solvability precondition
+  - When the coupling between variable blocks cannot be decoupled by any auxiliary-variable
+    lift (e.g., multiplicative coupling that survives fractional programming)
+  - When the discrete feasible set has no efficient nearest-point projection (e.g.,
+    combinatorial or non-Euclidean discrete structures)
+  - When the concave subproblem in a block is itself non-convex after fixing the other
+    blocks, breaking the closed-form solvability precondition
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'A coupled non-convex optimization over two variable blocks is solved by introducing
-    auxiliary variables via a Lagrangian dual transform and a fractional-programming quadratic transform
-    to decouple the blocks, then alternating closed-form block updates with a nearest-point projection
-    onto a discrete feasible set for the passive block.
+  abstract_form: 'A coupled non-convex optimization over two variable blocks is solved
+    by introducing auxiliary variables via a Lagrangian dual transform and a fractional-programming
+    quadratic transform to decouple the blocks, then alternating closed-form block
+    updates with a nearest-point projection onto a discrete feasible set for the passive
+    block.
 
     '
-  before_state: 'A joint optimization problem over two interdependent variable blocks **W** and **Θ**,
-    where the objective is a non-convex function coupling both blocks through logarithmic ratio terms,
-    and at least one block is constrained to a non-convex discrete feasible set.
+  before_state: 'A joint optimization problem over two interdependent variable blocks
+    **W** and **Θ**, where the objective is a non-convex function coupling both blocks
+    through logarithmic ratio terms, and at least one block is constrained to a non-convex
+    discrete feasible set.
 
     '
-  obstacle: 'The non-convex coupling in the objective prevents simultaneous closed-form optimization of
-    both blocks, and the discrete constraint set on one block rules out convex relaxation; existing semidefinite
-    relaxation scales as O(N^6) and is intractable for large problem sizes.
+  obstacle: 'The non-convex coupling in the objective prevents simultaneous closed-form
+    optimization of both blocks, and the discrete constraint set on one block rules
+    out convex relaxation; existing semidefinite relaxation scales as O(N^6) and is
+    intractable for large problem sizes.
 
     '
-  transformation: '(1) Introduce auxiliary SINR variables α via a Lagrangian dual transform to convert
-    the logarithmic coupled objective into a tractable form. (2) Apply a quadratic transform from fractional
-    programming to resolve ratio non-convexity, yielding closed-form updates for each block independently.
-    (3) For the discrete-constrained block, solve the convex relaxation in closed form and project onto
-    the nearest feasible discrete point (NPP), accepting the projection only when the objective is nondecreasing.
+  transformation: '(1) Introduce auxiliary SINR variables α via a Lagrangian dual
+    transform to convert the logarithmic coupled objective into a tractable form.
+    (2) Apply a quadratic transform from fractional programming to resolve ratio non-convexity,
+    yielding closed-form updates for each block independently. (3) For the discrete-constrained
+    block, solve the convex relaxation in closed form and project onto the nearest
+    feasible discrete point (NPP), accepting the projection only when the objective
+    is nondecreasing.
 
     '
-  invariant_exploited: 'The quadratic expansion identity |b + θᴴa|² = |b|² + 2Re(b*θᴴa) + θᴴaaᴴθ, which
-    renders the passive-block subproblem a concave QCQP in θ because aaᴴ is positive semi-definite and
-    the sum over all terms preserves this property; additionally, the monotone nondecreasing objective
-    property of alternating optimization guarantees convergence to a stationary point.
+  invariant_exploited: 'The quadratic expansion identity |b + θᴴa|² = |b|² + 2Re(b*θᴴa)
+    + θᴴaaᴴθ, which renders the passive-block subproblem a concave QCQP in θ because
+    aaᴴ is positive semi-definite and the sum over all terms preserves this property;
+    additionally, the monotone nondecreasing objective property of alternating optimization
+    guarantees convergence to a stationary point.
 
     '
-  cost_paid: 'The NPP projection onto the discrete feasible set sacrifices global optimality (the projected
-    solution is not guaranteed to be a local optimum of the original non-convex problem); the LDD closed-form
-    solution for the convex case still requires O(N³) matrix inversion per iteration; the entire framework
-    assumes perfect knowledge of all channel state information, which is an idealization that may not
-    hold in practice.
+  cost_paid: 'The NPP projection onto the discrete feasible set sacrifices global
+    optimality (the projected solution is not guaranteed to be a local optimum of
+    the original non-convex problem); the LDD closed-form solution for the convex
+    case still requires O(N³) matrix inversion per iteration; the entire framework
+    assumes perfect knowledge of all channel state information, which is an idealization
+    that may not hold in practice.
 
     '
   preconditions:
-  - The coupled objective must be decomposable into concave subproblems in each variable block after the
-    auxiliary-variable lift (Lagrangian dual + fractional programming transforms)
-  - The discrete feasible set must admit an efficient nearest-point projection (e.g., equally spaced points
-    on the unit circle for phase shifters)
-  - Each block subproblem must admit a closed-form or polynomial-time solvable update when the other block
-    is fixed
+  - The coupled objective must be decomposable into concave subproblems in each variable
+    block after the auxiliary-variable lift (Lagrangian dual + fractional programming
+    transforms)
+  - The discrete feasible set must admit an efficient nearest-point projection (e.g.,
+    equally spaced points on the unit circle for phase shifters)
+  - Each block subproblem must admit a closed-form or polynomial-time solvable update
+    when the other block is fixed
   - Perfect channel state information for all links must be available at the optimizer
   failure_modes:
-  - If the auxiliary-variable lift fails to fully decouple the blocks (e.g., residual multiplicative coupling
-    survives the fractional programming transform), the alternating optimization does not yield closed-form
-    updates
-  - If the discrete feasible set is combinatorial or lacks a Euclidean nearest-point projection, the NPP
-    step is undefined or suboptimal
-  - The alternating optimization converges only to a stationary point, not a global optimum; poor initialization
-    can lead to suboptimal solutions
-  - The perfect-CSI assumption is violated in practical settings, degrading performance unpredictably
+  - If the auxiliary-variable lift fails to fully decouple the blocks (e.g., residual
+    multiplicative coupling survives the fractional programming transform), the alternating
+    optimization does not yield closed-form updates
+  - If the discrete feasible set is combinatorial or lacks a Euclidean nearest-point
+    projection, the NPP step is undefined or suboptimal
+  - The alternating optimization converges only to a stationary point, not a global
+    optimum; poor initialization can lead to suboptimal solutions
+  - The perfect-CSI assumption is violated in practical settings, degrading performance
+    unpredictably
 sources:
 - id: ARXIV-1905.07920
-  title: Weighted Sum-Rate Maximization for Reconfigurable Intelligent Surface Aided Wireless Networks
+  title: Weighted Sum-Rate Maximization for Reconfigurable Intelligent Surface Aided
+    Wireless Networks
   url: https://doi.org/10.1109/twc.2020.2970061
 solves:
 - P-weighted-sum-rate-maximization-for-reconfigurable-intell
@@ -199,6 +221,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

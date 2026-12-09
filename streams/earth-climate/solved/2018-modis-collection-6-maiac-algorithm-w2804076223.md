@@ -12,158 +12,181 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 7712f6e8eddfd92651d5f4645f88575d1954bb8ae3de1da1af3f9cda0af248c4
-one_sentence_insight: MAIAC separates atmospheric aerosol signal from surface reflectance by maintaining
-  a persistent per-cell time-series memory of clear-sky reference states, enabling multi-orbit analysis
-  instead of single-scene estimation.
-the_trick: The algorithm stores a "Q memory" for every 1 km grid cell containing reference clear-sky images,
-  spectral BRDF parameters, NDVI, brightness temperatures, and thermal baselines, then uses dual-line
-  spectral regression coefficient updates (b1 on odd months, b2 on even months, each re-initializing over
-  2 months) so that seasonal surface changes never corrupt the minimum-reflectance baseline used for aerosol
-  retrieval. This temporal accumulation lets the algorithm distinguish a persistently bright surface from
-  a transient aerosol event by observing the same cell across many days and orbits.
-counterfactual: Without the Q-memory architecture, MAIAC would be forced into single-scene dark-target
-  retrieval where surface brightness and aerosol signal are inseparable from one snapshot, causing systematic
-  AOD overestimation over bright surfaces and persistent striping artifacts from undetected clouds.
+one_sentence_insight: MAIAC separates atmospheric aerosol signal from surface reflectance
+  by maintaining a persistent per-cell time-series memory of clear-sky reference states,
+  enabling multi-orbit analysis instead of single-scene estimation.
+the_trick: The algorithm stores a "Q memory" for every 1 km grid cell containing reference
+  clear-sky images, spectral BRDF parameters, NDVI, brightness temperatures, and thermal
+  baselines, then uses dual-line spectral regression coefficient updates (b1 on odd
+  months, b2 on even months, each re-initializing over 2 months) so that seasonal
+  surface changes never corrupt the minimum-reflectance baseline used for aerosol
+  retrieval. This temporal accumulation lets the algorithm distinguish a persistently
+  bright surface from a transient aerosol event by observing the same cell across
+  many days and orbits.
+counterfactual: Without the Q-memory architecture, MAIAC would be forced into single-scene
+  dark-target retrieval where surface brightness and aerosol signal are inseparable
+  from one snapshot, causing systematic AOD overestimation over bright surfaces and
+  persistent striping artifacts from undetected clouds.
 enabling_conditions:
-- Persistent multi-orbit observation of the same 1 km grid cell over months to years, building temporal
-  statistics
-- Fixed global 1 km grid with stored per-cell reference states (BRDF, thermal baselines, NDVI) enabling
-  temporal differencing
-- Dual-line SRC update scheme (b1/b2 on alternating months) that decouples seasonal surface change from
-  aerosol baseline
-- Regional aerosol model assignment (8 models) with radiative transfer look-up tables at standard and
-  reduced pressure levels
-- Bright-surface correction at 150×150 km² mesoscale areas using dark-pixel reference AOD to replace biased
-  bright-pixel retrievals
+- Persistent multi-orbit observation of the same 1 km grid cell over months to years,
+  building temporal statistics
+- Fixed global 1 km grid with stored per-cell reference states (BRDF, thermal baselines,
+  NDVI) enabling temporal differencing
+- Dual-line SRC update scheme (b1/b2 on alternating months) that decouples seasonal
+  surface change from aerosol baseline
+- Regional aerosol model assignment (8 models) with radiative transfer look-up tables
+  at standard and reduced pressure levels
+- Bright-surface correction at 150×150 km² mesoscale areas using dark-pixel reference
+  AOD to replace biased bright-pixel retrievals
 problem_structure:
-  objects: Top-of-atmosphere reflectance measured by MODIS across multiple spectral bands (0.47–2.13 µm
-    for aerosol, 4–12 µm for thermal), surface bidirectional reflectance factors, spectral BRDF parameters,
-    aerosol optical depth, column water vapor, and per-cell stored reference states (Q memory).
-  unknown: Aerosol optical depth at 1 km resolution (AOD_0.47), surface spectral BRF at 1 km and 500 m,
-    and cloud/snow flags—all of which are entangled in a single TOA measurement and must be disentangled
-    jointly.
-  constraints: TOA signal is a nonlinear mixture of atmospheric scattering/absorption and surface reflectance;
-    single-scene observations cannot separate the two without prior knowledge of one component. Surface
-    brightness varies by orders of magnitude globally (boreal forest to Sahara). Residual undetected clouds
-    and cloud shadows introduce spatially coherent noise. Sensor calibration degrades over time (Terra
+  objects: Top-of-atmosphere reflectance measured by MODIS across multiple spectral
+    bands (0.47–2.13 µm for aerosol, 4–12 µm for thermal), surface bidirectional reflectance
+    factors, spectral BRDF parameters, aerosol optical depth, column water vapor,
+    and per-cell stored reference states (Q memory).
+  unknown: Aerosol optical depth at 1 km resolution (AOD_0.47), surface spectral BRF
+    at 1 km and 500 m, and cloud/snow flags—all of which are entangled in a single
+    TOA measurement and must be disentangled jointly.
+  constraints: TOA signal is a nonlinear mixture of atmospheric scattering/absorption
+    and surface reflectance; single-scene observations cannot separate the two without
+    prior knowledge of one component. Surface brightness varies by orders of magnitude
+    globally (boreal forest to Sahara). Residual undetected clouds and cloud shadows
+    introduce spatially coherent noise. Sensor calibration degrades over time (Terra
     post-2014).
-  objective: Minimize retrieval error (bias and RMSE) of AOD and surface reflectance relative to AERONET
-    ground truth across all world regions and land cover types, while maximizing cloud/snow detection
-    sensitivity without exceeding sensor noise floors.
-  regime: Global-scale, multi-year (2000–2016+), multi-orbit daily observations at 1 km spatial resolution
-    across all cloud-free land pixels, spanning aerosol optical depths from clean background (~0.03) to
-    heavy biomass burning or dust (>1.5).
-  invariants: Surface reflectance changes slowly over time (seasonal BRDF variation is bounded), while
-    aerosol loading varies rapidly (days to hours). The minimum-reflectance baseline over time converges
-    to the darkest (least aerosol-contaminated) surface state. Thermal contrast between 4 µm and 11 µm
-    bands has a stable surface component that can be stored and subtracted.
+  objective: Minimize retrieval error (bias and RMSE) of AOD and surface reflectance
+    relative to AERONET ground truth across all world regions and land cover types,
+    while maximizing cloud/snow detection sensitivity without exceeding sensor noise
+    floors.
+  regime: Global-scale, multi-year (2000–2016+), multi-orbit daily observations at
+    1 km spatial resolution across all cloud-free land pixels, spanning aerosol optical
+    depths from clean background (~0.03) to heavy biomass burning or dust (>1.5).
+  invariants: Surface reflectance changes slowly over time (seasonal BRDF variation
+    is bounded), while aerosol loading varies rapidly (days to hours). The minimum-reflectance
+    baseline over time converges to the darkest (least aerosol-contaminated) surface
+    state. Thermal contrast between 4 µm and 11 µm bands has a stable surface component
+    that can be stored and subtracted.
 failed_attempts:
 - approach: Single-scene Dark Target aerosol retrieval
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The Dark Target algorithm is prone to overestimating AOD as surface brightness increases
-    because the sensitivity of TOA measurements to aerosol signal decreases over bright surfaces, amplifying
-    the impact of surface-related errors such as gridding artifacts and lagged spectral regression coefficient
-    estimates.
+  why_it_failed: The Dark Target algorithm is prone to overestimating AOD as surface
+    brightness increases because the sensitivity of TOA measurements to aerosol signal
+    decreases over bright surfaces, amplifying the impact of surface-related errors
+    such as gridding artifacts and lagged spectral regression coefficient estimates.
   span: s:011
 - approach: Single-scene retrieval without temporal context (general prior approach)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Single-scene retrieval algorithms lack temporal context and cannot distinguish a persistently
-    bright surface from a transient atmospheric aerosol event because both produce elevated TOA reflectance
-    in a single snapshot, creating a circular dependency where surface reflectance must be estimated from
-    the same observation used to retrieve aerosol.
+  why_it_failed: Single-scene retrieval algorithms lack temporal context and cannot
+    distinguish a persistently bright surface from a transient atmospheric aerosol
+    event because both produce elevated TOA reflectance in a single snapshot, creating
+    a circular dependency where surface reflectance must be estimated from the same
+    observation used to retrieve aerosol.
   span: s:011
 - approach: Thermal contrast cloud detection applied globally
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The thermal contrast method for cloud detection was hard to use globally due to its significant
-    variability from the land surface, because the surface contribution to the 4 µm–11 µm brightness temperature
-    difference varies unpredictably across land cover types.
+  why_it_failed: The thermal contrast method for cloud detection was hard to use globally
+    due to its significant variability from the land surface, because the surface
+    contribution to the 4 µm–11 µm brightness temperature difference varies unpredictably
+    across land cover types.
   span: s:008
 - approach: Residual cloud contamination in gridded AOD products
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Residual undetected clouds and cloud shadows introduce spatially coherent noise that
-    mimics real aerosol gradients, creating persistent striping artifacts visible in gridded AOD products
-    across all major MODIS and VIIRS aerosol algorithms.
+  why_it_failed: Residual undetected clouds and cloud shadows introduce spatially
+    coherent noise that mimics real aerosol gradients, creating persistent striping
+    artifacts visible in gridded AOD products across all major MODIS and VIIRS aerosol
+    algorithms.
   span: s:012
 operator_interface:
   requires:
-  - Repeated observations of the same spatial cell over time with varying geometric or atmospheric conditions
-  - At least one spectral band where the nuisance signal is negligible relative to the target signal (dark-target
-    analogue)
-  - A secondary spectral band whose ratio to the primary band is insensitive to the nuisance signal under
-    contamination
-  - Sufficient temporal density to maintain a running minimum-reflectance baseline per cell
+  - Repeated observations of the same spatial cell over time with varying geometric
+    or atmospheric conditions
+  - At least one spectral band where the nuisance signal is negligible relative to
+    the target signal (dark-target analogue)
+  - A secondary spectral band whose ratio to the primary band is insensitive to the
+    nuisance signal under contamination
+  - Sufficient temporal density to maintain a running minimum-reflectance baseline
+    per cell
   produces:
   - Per-cell nuisance-free estimates of the target quantity at full spatial resolution
   - Persistent per-cell reference state (memory) enabling future temporal analysis
   - Cloud-contamination-resistant baseline updated on a dual-line periodic schedule
   conflicts_with:
-  - Regions where the secondary band is also contaminated by the nuisance signal (e.g., bright surfaces
-    in both bands)
-  - Boundaries between discrete regional parameter assignments where discontinuity exceeds 40–50% of the
-    mean value
-  - Sensor calibration degradation introducing spatially coherent striping not removable by temporal baselines
+  - Regions where the secondary band is also contaminated by the nuisance signal (e.g.,
+    bright surfaces in both bands)
+  - Boundaries between discrete regional parameter assignments where discontinuity
+    exceeds 40–50% of the mean value
+  - Sensor calibration degradation introducing spatially coherent striping not removable
+    by temporal baselines
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Maintain a persistent per-cell memory of clear-sky reference states and spectral parameters,
-    then subtract stored baselines from current observations to isolate the nuisance signal, while dynamically
-    updating the baseline via a dual-line periodic minimum-ratio scheme that prevents seasonal drift from
-    corrupting the reference.
+  abstract_form: 'Maintain a persistent per-cell memory of clear-sky reference states
+    and spectral parameters, then subtract stored baselines from current observations
+    to isolate the nuisance signal, while dynamically updating the baseline via a
+    dual-line periodic minimum-ratio scheme that prevents seasonal drift from corrupting
+    the reference.
 
     '
-  before_state: 'A stream of noisy observations per spatial cell, each observation being a superposition
-    of a persistent surface (or nuisance-free) component and a time-varying contaminant component, with
-    no temporal context available to separate the two from a single snapshot.
+  before_state: 'A stream of noisy observations per spatial cell, each observation
+    being a superposition of a persistent surface (or nuisance-free) component and
+    a time-varying contaminant component, with no temporal context available to separate
+    the two from a single snapshot.
 
     '
-  obstacle: 'Single-snapshot identifiability failure: the contaminant and the persistent component produce
-    indistinguishable elevated signal in any one observation, and the sensitivity to the contaminant decreases
-    over bright (high-albedo) surfaces, amplifying surface-related errors. Residual undetected contamination
-    introduces spatially coherent noise mimicking real gradients.
+  obstacle: 'Single-snapshot identifiability failure: the contaminant and the persistent
+    component produce indistinguishable elevated signal in any one observation, and
+    the sensitivity to the contaminant decreases over bright (high-albedo) surfaces,
+    amplifying surface-related errors. Residual undetected contamination introduces
+    spatially coherent noise mimicking real gradients.
 
     '
-  transformation: '(1) Accumulate a multi-layer per-cell memory storing clear-sky reference images, spectral
-    parameters, and thermal baselines across multiple orbits. (2) Compute atmospheric (nuisance) contrast
-    by subtracting the stored clear-sky baseline from the current observation, isolating the time-varying
-    contaminant. (3) Update the spectral regression coefficient linking two bands via a minimum-ratio
-    technique over time, using two independent estimation lines on alternating periods (odd/even months,
-    2-month re-initialization) to prevent seasonal surface change from corrupting the baseline. (4) Apply
-    uncertainty-binned area-averaging to replace biased estimates in high-uncertainty bins with area-averaged
-    values from trusted low-uncertainty pixels within a mesoscale domain.
+  transformation: '(1) Accumulate a multi-layer per-cell memory storing clear-sky
+    reference images, spectral parameters, and thermal baselines across multiple orbits.
+    (2) Compute atmospheric (nuisance) contrast by subtracting the stored clear-sky
+    baseline from the current observation, isolating the time-varying contaminant.
+    (3) Update the spectral regression coefficient linking two bands via a minimum-ratio
+    technique over time, using two independent estimation lines on alternating periods
+    (odd/even months, 2-month re-initialization) to prevent seasonal surface change
+    from corrupting the baseline. (4) Apply uncertainty-binned area-averaging to replace
+    biased estimates in high-uncertainty bins with area-averaged values from trusted
+    low-uncertainty pixels within a mesoscale domain.
 
     '
-  invariant_exploited: 'Temporal persistence asymmetry: the surface (nuisance-free) component is quasi-stationary
-    over weeks-to-months while the contaminant varies rapidly; additionally, the ratio of two spectral
-    bands is invariant to the contaminant under moderate conditions (residual contamination increases
-    the ratio, making it detectable and rejectable via minimum-ratio selection).
+  invariant_exploited: 'Temporal persistence asymmetry: the surface (nuisance-free)
+    component is quasi-stationary over weeks-to-months while the contaminant varies
+    rapidly; additionally, the ratio of two spectral bands is invariant to the contaminant
+    under moderate conditions (residual contamination increases the ratio, making
+    it detectable and rejectable via minimum-ratio selection).
 
     '
-  cost_paid: 'Requires accumulation of a multi-orbit temporal buffer (latency of weeks to months for baseline
-    initialization); dual-line scheme introduces a 2-month re-initialization lag; bright-surface correction
-    replaces pixel-level estimates with mesoscale averages, sacrificing fine spatial detail for accuracy;
-    regional aerosol model boundaries introduce discontinuities up to 40–50% of the mean value.
+  cost_paid: 'Requires accumulation of a multi-orbit temporal buffer (latency of weeks
+    to months for baseline initialization); dual-line scheme introduces a 2-month
+    re-initialization lag; bright-surface correction replaces pixel-level estimates
+    with mesoscale averages, sacrificing fine spatial detail for accuracy; regional
+    aerosol model boundaries introduce discontinuities up to 40–50% of the mean value.
 
     '
   preconditions:
-  - Repeated observations of the same cell with sufficient temporal density to establish a clear-sky baseline
-  - At least one spectral band pair where the ratio is insensitive to the contaminant under moderate conditions
-  - Surface component is quasi-stationary over the baseline update window (weeks to months)
-  - Spatial heterogeneity within a mesoscale domain is bounded so that area-averaging from trusted pixels
-    is representative
+  - Repeated observations of the same cell with sufficient temporal density to establish
+    a clear-sky baseline
+  - At least one spectral band pair where the ratio is insensitive to the contaminant
+    under moderate conditions
+  - Surface component is quasi-stationary over the baseline update window (weeks to
+    months)
+  - Spatial heterogeneity within a mesoscale domain is bounded so that area-averaging
+    from trusted pixels is representative
   failure_modes:
-  - Over bright surfaces where both spectral bands are contaminated, the minimum-ratio technique loses
-    discriminating power and surface-related errors dominate
-  - At boundaries between discrete regional parameter assignments, discontinuous model switching produces
-    AOD contrast jumps of 40–50%
-  - Sensor calibration degradation introduces spatially coherent striping that temporal baselines cannot
-    remove
-  - Rapid surface changes (e.g., snow onset, flooding) within the 2-month re-initialization window corrupt
-    the baseline before it can adapt
-  - Residual undetected contamination with spatial coherence mimics real gradients, producing persistent
-    striping artifacts
+  - Over bright surfaces where both spectral bands are contaminated, the minimum-ratio
+    technique loses discriminating power and surface-related errors dominate
+  - At boundaries between discrete regional parameter assignments, discontinuous model
+    switching produces AOD contrast jumps of 40–50%
+  - Sensor calibration degradation introduces spatially coherent striping that temporal
+    baselines cannot remove
+  - Rapid surface changes (e.g., snow onset, flooding) within the 2-month re-initialization
+    window corrupt the baseline before it can adapt
+  - Residual undetected contamination with spatial coherence mimics real gradients,
+    producing persistent striping artifacts
 sources:
 - id: W2804076223
   title: MODIS Collection 6 MAIAC algorithm
@@ -211,6 +234,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

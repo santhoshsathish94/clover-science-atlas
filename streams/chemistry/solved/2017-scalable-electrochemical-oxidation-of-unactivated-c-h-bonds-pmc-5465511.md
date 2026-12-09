@@ -12,172 +12,195 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: f6b68db4c1647f82db1ba748575db551e490beea9411c614426a6145b1e03446
-one_sentence_insight: A simple small-molecule redox mediator (quinuclidine) combined with inexpensive
-  carbon and nickel electrodes enables selective electrochemical oxidation of unactivated C–H bonds at
-  scale, replacing exotic and expensive reagents.
-the_trick: The quinuclidine radical cation, generated at only ca. 1.8 V vs Ag/AgCl, is sufficiently reactive
-  to homolytically cleave unactivated C–H bonds that normally require potentials above 3.0 V vs SCE, thereby
-  avoiding oxidative degradation of other functionalities. The key is pairing quinuclidine with HFIP,
-  which together maintain a high enough oxidation potential for the radical cation to engage inert C–H
-  bonds while the low operating voltage spares esters, arenes, ketones, amides, silyl ethers, and free
-  hydroxyl groups.
-counterfactual: Without a mediator, less than 5% oxidation product was observed, confirming that direct
-  anodic oxidation cannot selectively engage unactivated C–H bonds before destroying other groups in the
-  molecule. Adding weaker mediators or switching to Brønsted acids other than HFIP collapses reactivity
-  below the threshold needed for unactivated C–H abstraction.
+one_sentence_insight: A simple small-molecule redox mediator (quinuclidine) combined
+  with inexpensive carbon and nickel electrodes enables selective electrochemical
+  oxidation of unactivated C–H bonds at scale, replacing exotic and expensive reagents.
+the_trick: The quinuclidine radical cation, generated at only ca. 1.8 V vs Ag/AgCl,
+  is sufficiently reactive to homolytically cleave unactivated C–H bonds that normally
+  require potentials above 3.0 V vs SCE, thereby avoiding oxidative degradation of
+  other functionalities. The key is pairing quinuclidine with HFIP, which together
+  maintain a high enough oxidation potential for the radical cation to engage inert
+  C–H bonds while the low operating voltage spares esters, arenes, ketones, amides,
+  silyl ethers, and free hydroxyl groups.
+counterfactual: Without a mediator, less than 5% oxidation product was observed, confirming
+  that direct anodic oxidation cannot selectively engage unactivated C–H bonds before
+  destroying other groups in the molecule. Adding weaker mediators or switching to
+  Brønsted acids other than HFIP collapses reactivity below the threshold needed for
+  unactivated C–H abstraction.
 enabling_conditions:
-- Quinuclidine as redox mediator generating a sufficiently reactive radical cation at ca. 1.8 V vs Ag/AgCl
-- HFIP as essential co-additive sustaining high oxidation potential of the mediator radical cation
+- Quinuclidine as redox mediator generating a sufficiently reactive radical cation
+  at ca. 1.8 V vs Ag/AgCl
+- HFIP as essential co-additive sustaining high oxidation potential of the mediator
+  radical cation
 - Me₄N·BF₄ as electrolyte (lithium perchlorate fails due to Li⁺ chelation with quinuclidine)
 - Atmospheric oxygen as terminal oxidant (no product under argon)
-- Reticulated vitreous carbon anode (~$3) with nickel, copper, or stainless steel cathode
+- Reticulated vitreous carbon anode (~$3) with nickel, copper, or stainless steel
+  cathode
 - Undivided electrochemical cell at room temperature under constant current (25 mA/mmol)
 problem_structure:
-  objects: Unactivated methylene and methine C–H bonds embedded in complex organic molecules containing
-    sensitive functional groups (esters, arenes, ketones, amides, silyl ethers, free hydroxyls).
-  unknown: A selective oxidation product (ketone or alcohol) at a specific unactivated C–H site, with
-    high site-selectivity and yield at scalable quantities.
-  constraints: The substrate contains multiple C–H bonds with similar reactivity; direct anodic oxidation
-    above 3.0 V vs SCE degrades other functionalities and solvents before engaging the target C–H bond.
-    The operating potential must remain below the oxidation threshold of all sensitive groups.
-  objective: Maximize selectivity and yield of C–H oxidation at a specific site while minimizing oxidative
-    degradation of competing functionalities, at gram-to-kilogram scale with low reagent and electricity
-    cost.
-  regime: Millimolar to 50-gram scale, room temperature, constant-current electrolysis in HFIP solvent
-    with atmospheric O₂ as terminal oxidant.
-  invariants: The quinuclidine radical cation is regenerated catalytically; molecular oxygen serves as
-    the stoichiometric oxidant; HFIP is consumed only as a proton/electron acceptor at the cathode to
-    produce H₂; the low anodic potential (~1.8 V) is preserved throughout the reaction to avoid substrate
-    degradation.
+  objects: Unactivated methylene and methine C–H bonds embedded in complex organic
+    molecules containing sensitive functional groups (esters, arenes, ketones, amides,
+    silyl ethers, free hydroxyls).
+  unknown: A selective oxidation product (ketone or alcohol) at a specific unactivated
+    C–H site, with high site-selectivity and yield at scalable quantities.
+  constraints: The substrate contains multiple C–H bonds with similar reactivity;
+    direct anodic oxidation above 3.0 V vs SCE degrades other functionalities and
+    solvents before engaging the target C–H bond. The operating potential must remain
+    below the oxidation threshold of all sensitive groups.
+  objective: Maximize selectivity and yield of C–H oxidation at a specific site while
+    minimizing oxidative degradation of competing functionalities, at gram-to-kilogram
+    scale with low reagent and electricity cost.
+  regime: Millimolar to 50-gram scale, room temperature, constant-current electrolysis
+    in HFIP solvent with atmospheric O₂ as terminal oxidant.
+  invariants: The quinuclidine radical cation is regenerated catalytically; molecular
+    oxygen serves as the stoichiometric oxidant; HFIP is consumed only as a proton/electron
+    acceptor at the cathode to produce H₂; the low anodic potential (~1.8 V) is preserved
+    throughout the reaction to avoid substrate degradation.
 failed_attempts:
 - approach: Direct anodic oxidation without mediator
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Without a mediator, less than 5% oxidation product was observed because direct anodic
-    oxidation at the required potential (above 3.0 V vs SCE) destroys other functionalities before selectively
-    engaging unactivated C–H bonds.
+  why_it_failed: Without a mediator, less than 5% oxidation product was observed because
+    direct anodic oxidation at the required potential (above 3.0 V vs SCE) destroys
+    other functionalities before selectively engaging unactivated C–H bonds.
   span: s:004
 - approach: Aceclidine (B) and DABCO (C) as tertiary amine mediators
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Structurally similar tertiary amines aceclidine and DABCO gave inferior results compared
-    to quinuclidine, indicating that the specific bicyclic scaffold of quinuclidine is critical for achieving
-    sufficient radical cation reactivity.
+  why_it_failed: Structurally similar tertiary amines aceclidine and DABCO gave inferior
+    results compared to quinuclidine, indicating that the specific bicyclic scaffold
+    of quinuclidine is critical for achieving sufficient radical cation reactivity.
   span: s:004
 - approach: TCNHPI (F) as redox mediator
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: TCNHPI, a highly effective mediator for allylic C–H oxidation, failed to afford ketone
-    2 in synthetically useful yields on unactivated C–H bonds, indicating its radical cation is insufficiently
-    reactive for this substrate class.
+  why_it_failed: TCNHPI, a highly effective mediator for allylic C–H oxidation, failed
+    to afford ketone 2 in synthetically useful yields on unactivated C–H bonds, indicating
+    its radical cation is insufficiently reactive for this substrate class.
   span: s:004
 - approach: NMO (D), TEMPO (G), and HOBT (H) as mediators
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: NMO, TEMPO, and HOBT have all proven ineffectual for this transformation, as none generates
-    a radical cation reactive enough to abstract hydrogen from unactivated C–H bonds.
+  why_it_failed: NMO, TEMPO, and HOBT have all proven ineffectual for this transformation,
+    as none generates a radical cation reactive enough to abstract hydrogen from unactivated
+    C–H bonds.
   span: s:004
 - approach: TCNHPI (F) or NHPI (E) combined with 2,6-lutidine as base
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The mixtures of TCNHPI or NHPI with 2,6-lutidine showed lower oxidation potentials, rendering
-    the corresponding radical cations insufficiently reactive to engage unactivated C–H bonds.
+  why_it_failed: The mixtures of TCNHPI or NHPI with 2,6-lutidine showed lower oxidation
+    potentials, rendering the corresponding radical cations insufficiently reactive
+    to engage unactivated C–H bonds.
   span: s:004
 - approach: TFDO (methyl(trifluoromethyl)dioxirane) as stoichiometric oxidant
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The complicated preparation of TFDO deters broad utilization, and at 50 g scale the TFDO
-    precursor cost alone was $9120, making the approach economically unviable for scalable operations.
+  why_it_failed: The complicated preparation of TFDO deters broad utilization, and
+    at 50 g scale the TFDO precursor cost alone was $9120, making the approach economically
+    unviable for scalable operations.
   span: s:002
 - approach: Metal catalyst systems (e.g., Fe(PDP))
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Metal catalyst systems generally lack economic viability owing to their high cost; at
-    50 g scale the Fe(PDP) catalyst alone cost $37,229, far exceeding the electrochemical protocol's total
-    cost of $2517.
+  why_it_failed: Metal catalyst systems generally lack economic viability owing to
+    their high cost; at 50 g scale the Fe(PDP) catalyst alone cost $37,229, far exceeding
+    the electrochemical protocol's total cost of $2517.
   span: s:002
 - approach: Lithium perchlorate as electrolyte
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The use of lithium perchlorate as electrolyte led to virtually no product formation,
-    presumably due to chelation of the lithium cation to the quinuclidine mediator, which deactivates
-    the catalytic cycle.
+  why_it_failed: The use of lithium perchlorate as electrolyte led to virtually no
+    product formation, presumably due to chelation of the lithium cation to the quinuclidine
+    mediator, which deactivates the catalytic cycle.
   span: s:005
 - approach: Brønsted acids other than HFIP (e.g., TFA, acetic acid)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Attempts to use other Brønsted acids such as TFA or acetic acid were unsuccessful, indicating
-    that HFIP's unique combination of high ionizing power and low nucleophilicity is essential for sustaining
-    the mediator's radical cation reactivity.
+  why_it_failed: Attempts to use other Brønsted acids such as TFA or acetic acid were
+    unsuccessful, indicating that HFIP's unique combination of high ionizing power
+    and low nucleophilicity is essential for sustaining the mediator's radical cation
+    reactivity.
   span: s:005
 operator_interface:
   requires:
-  - A substrate bearing at least one abstractable C–H bond whose direct oxidation potential exceeds the
-    solvent/electrolyte anodic window
-  - A redox mediator whose radical cation is thermodynamically capable of homolytic C–H cleavage yet whose
-    parent oxidation potential remains below the substrate degradation threshold
-  - A protic co-solvent or additive that can serve as cathodic electron acceptor (H⁺ reduction to H₂)
-  - A terminal oxidant (molecular O₂ or equivalent) to trap the carbon-centered radical intermediate
+  - A substrate bearing at least one abstractable C–H bond whose direct oxidation
+    potential exceeds the solvent/electrolyte anodic window
+  - A redox mediator whose radical cation is thermodynamically capable of homolytic
+    C–H cleavage yet whose parent oxidation potential remains below the substrate
+    degradation threshold
+  - A protic co-solvent or additive that can serve as cathodic electron acceptor (H⁺
+    reduction to H₂)
+  - A terminal oxidant (molecular O₂ or equivalent) to trap the carbon-centered radical
+    intermediate
   produces:
-  - Selective oxidation product (ketone or alcohol) at a specific C–H site with chemoselectivity preserved
-    across esters, arenes, ketones, amides, silyl ethers, and free hydroxyl groups
-  - Scalable, low-cost electrochemical process with electrode cost ~$3 per run and no stoichiometric heavy-metal
-    or exotic oxidant waste
+  - Selective oxidation product (ketone or alcohol) at a specific C–H site with chemoselectivity
+    preserved across esters, arenes, ketones, amides, silyl ethers, and free hydroxyl
+    groups
+  - Scalable, low-cost electrochemical process with electrode cost ~$3 per run and
+    no stoichiometric heavy-metal or exotic oxidant waste
   conflicts_with:
-  - Substrates bearing multiple olefin motifs where the mediator radical cation adds across C=C instead
-    of abstracting H (TCNHPI-based protocol preferred)
-  - Substrates or additives containing strongly chelating cations (e.g., Li⁺) that coordinate the mediator
-    and suppress its oxidation potential
-  - Systems where direct anodic potentials below the mediator threshold are insufficient to regenerate
-    the active radical cation species
+  - Substrates bearing multiple olefin motifs where the mediator radical cation adds
+    across C=C instead of abstracting H (TCNHPI-based protocol preferred)
+  - Substrates or additives containing strongly chelating cations (e.g., Li⁺) that
+    coordinate the mediator and suppress its oxidation potential
+  - Systems where direct anodic potentials below the mediator threshold are insufficient
+    to regenerate the active radical cation species
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: redox_mediator_potential_shuttle
-  abstract_form: 'A catalytic redox shuttle species, regenerated at a low applied potential, generates
-    a transient high-energy intermediate whose reactivity window is decoupled from the electrode potential,
-    enabling selective transformation of a high-barrier substrate without degrading lower-barrier functionalities.
+  abstract_form: 'A catalytic redox shuttle species, regenerated at a low applied
+    potential, generates a transient high-energy intermediate whose reactivity window
+    is decoupled from the electrode potential, enabling selective transformation of
+    a high-barrier substrate without degrading lower-barrier functionalities.
 
     '
-  before_state: 'A system in which the target transformation requires an activation potential far exceeding
-    the stability window of the surrounding medium and co-present functionalities; direct application
-    of that potential causes indiscriminate degradation.
+  before_state: 'A system in which the target transformation requires an activation
+    potential far exceeding the stability window of the surrounding medium and co-present
+    functionalities; direct application of that potential causes indiscriminate degradation.
 
     '
-  obstacle: 'The activation barrier (oxidation potential) of the desired transformation exceeds the decomposition
-    threshold of the system, making direct single-step activation destructive rather than selective.
+  obstacle: 'The activation barrier (oxidation potential) of the desired transformation
+    exceeds the decomposition threshold of the system, making direct single-step activation
+    destructive rather than selective.
 
     '
-  transformation: 'Introduce a mediator whose parent oxidation potential is low (within the system''s
-    stability window) but whose oxidized form (radical cation) is sufficiently reactive to drive the high-barrier
-    transformation via a secondary chemical step (homolytic bond cleavage), thereby splitting the activation
-    into a low-potential electrochemical regeneration and a high-reactivity chemical turnover.
+  transformation: 'Introduce a mediator whose parent oxidation potential is low (within
+    the system''s stability window) but whose oxidized form (radical cation) is sufficiently
+    reactive to drive the high-barrier transformation via a secondary chemical step
+    (homolytic bond cleavage), thereby splitting the activation into a low-potential
+    electrochemical regeneration and a high-reactivity chemical turnover.
 
     '
-  invariant_exploited: 'Thermodynamic decoupling of electrode potential from chemical reactivity: the
-    mediator''s oxidation potential (governing electrochemical regeneration) and its radical cation''s
-    bond-dissociating power (governing chemical turnover) are independent quantities, allowing both to
-    be simultaneously satisfied even when the target barrier far exceeds the electrode window.
+  invariant_exploited: 'Thermodynamic decoupling of electrode potential from chemical
+    reactivity: the mediator''s oxidation potential (governing electrochemical regeneration)
+    and its radical cation''s bond-dissociating power (governing chemical turnover)
+    are independent quantities, allowing both to be simultaneously satisfied even
+    when the target barrier far exceeds the electrode window.
 
     '
-  cost_paid: 'Requires empirical screening to identify a mediator whose radical cation reactivity matches
-    the target bond strength; selectivity is mediator-dependent and may fail for substrates with competing
-    reactive motifs; requires a protic catholyte and terminal oxidant, adding system complexity.
+  cost_paid: 'Requires empirical screening to identify a mediator whose radical cation
+    reactivity matches the target bond strength; selectivity is mediator-dependent
+    and may fail for substrates with competing reactive motifs; requires a protic
+    catholyte and terminal oxidant, adding system complexity.
 
     '
   preconditions:
-  - A mediator exists whose parent oxidation potential is below the substrate decomposition threshold
-    yet whose radical cation is thermodynamically competent to cleave the target bond
+  - A mediator exists whose parent oxidation potential is below the substrate decomposition
+    threshold yet whose radical cation is thermodynamically competent to cleave the
+    target bond
   - The substrate and products are stable at the low operating potential
-  - A cathodic half-reaction (proton reduction or equivalent) is available to close the electrical circuit
-  - A terminal oxidant is present to trap the carbon-centered radical intermediate and prevent unproductive
-    recombination
+  - A cathodic half-reaction (proton reduction or equivalent) is available to close
+    the electrical circuit
+  - A terminal oxidant is present to trap the carbon-centered radical intermediate
+    and prevent unproductive recombination
   failure_modes:
-  - Mediator chelation or coordination by adventitious cations suppresses its oxidation, halting catalytic
-    turnover
-  - Substrate contains competing reactive motifs (e.g., olefins) that intercept the radical cation via
-    addition rather than H-atom transfer, yielding side products
-  - No viable mediator exists whose reactivity window simultaneously covers the target bond and remains
-    below the degradation threshold (e.g., very strong C–H bonds with no accessible radical cation chemistry)
+  - Mediator chelation or coordination by adventitious cations suppresses its oxidation,
+    halting catalytic turnover
+  - Substrate contains competing reactive motifs (e.g., olefins) that intercept the
+    radical cation via addition rather than H-atom transfer, yielding side products
+  - No viable mediator exists whose reactivity window simultaneously covers the target
+    bond and remains below the degradation threshold (e.g., very strong C–H bonds
+    with no accessible radical cation chemistry)
 sources:
 - id: PMC-5465511
   title: Scalable, Electrochemical Oxidation of Unactivated C–H Bonds
@@ -223,6 +246,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

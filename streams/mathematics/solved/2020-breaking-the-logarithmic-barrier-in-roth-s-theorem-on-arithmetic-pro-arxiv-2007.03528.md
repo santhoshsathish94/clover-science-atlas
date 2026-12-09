@@ -12,146 +12,171 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: c4db6a413d56a3160f9fe1981efe8c4f1dff602628c3c76bf3dda4bca80e72db
-one_sentence_insight: A spectral boosting technique converts Fourier-spectrum structure into density increments,
-  breaking the logarithmic barrier in Roth's theorem to yield a power saving in the exponent.
-the_trick: The proof introduces "spectral boosting," which takes structural information about the Fourier
-  spectrum of a set (dissociativity, additive energy of large-coefficient sets) and amplifies it into
-  a density increment on the set itself. This is layered on top of a density increment strategy with a
-  dichotomy at each step (small vs. large increments relative to a parameter K) and Croot–Sisask almost-periodicity
-  to handle physical-space localization in Bohr sets, allowing the iteration to accumulate a genuine power
-  saving rather than stalling at the logarithmic barrier.
-counterfactual: Without spectral boosting, one remains stuck at the N/(log N)^{1-o(1)} barrier that Sanders,
-  Bloom, Bloom–Sisask, and Schoen each reached by different routes, never achieving a power saving in
-  the exponent. The Bateman–Katz spectral analysis in F_3^n could not be transferred to the integers without
-  this new amplification mechanism.
+one_sentence_insight: A spectral boosting technique converts Fourier-spectrum structure
+  into density increments, breaking the logarithmic barrier in Roth's theorem to yield
+  a power saving in the exponent.
+the_trick: The proof introduces "spectral boosting," which takes structural information
+  about the Fourier spectrum of a set (dissociativity, additive energy of large-coefficient
+  sets) and amplifies it into a density increment on the set itself. This is layered
+  on top of a density increment strategy with a dichotomy at each step (small vs.
+  large increments relative to a parameter K) and Croot–Sisask almost-periodicity
+  to handle physical-space localization in Bohr sets, allowing the iteration to accumulate
+  a genuine power saving rather than stalling at the logarithmic barrier.
+counterfactual: Without spectral boosting, one remains stuck at the N/(log N)^{1-o(1)}
+  barrier that Sanders, Bloom, Bloom–Sisask, and Schoen each reached by different
+  routes, never achieving a power saving in the exponent. The Bateman–Katz spectral
+  analysis in F_3^n could not be transferred to the integers without this new amplification
+  mechanism.
 enabling_conditions:
-- Working in an odd-order finite abelian group Z/N'Z to avoid 2-torsion issues in Fourier analysis
-- Availability of Croot–Sisask almost-periodicity for physical-space localization in Bohr set manipulations
-- Bateman–Katz dissociative set analysis providing the spectral structural input that boosting amplifies
-- Density increment dichotomy parameterized by K = alpha^{-c} enabling controlled iteration with power-saving
-  accumulation
+- Working in an odd-order finite abelian group Z/N'Z to avoid 2-torsion issues in
+  Fourier analysis
+- Availability of Croot–Sisask almost-periodicity for physical-space localization
+  in Bohr set manipulations
+- Bateman–Katz dissociative set analysis providing the spectral structural input that
+  boosting amplifies
+- Density increment dichotomy parameterized by K = alpha^{-c} enabling controlled
+  iteration with power-saving accumulation
 problem_structure:
-  objects: Subsets A of {1,...,N} (or Z/N'Z) characterized by their indicator functions, Fourier spectra
-    (sets of large Fourier coefficients), Bohr sets, and subspaces; three-term arithmetic progressions
-    counted via the trilinear form T(A) = E_{x,d} 1_A(x)1_A(x+d)1_A(x+2d).
-  unknown: The tightest upper bound on |A| for a set A with no non-trivial three-term arithmetic progressions,
-    specifically whether a power saving in the logarithmic exponent is achievable.
-  constraints: A must contain no solutions to x+y=2z with x≠y; the group must have odd order to avoid
-    2-torsion; density is bounded by 1; the argument must iterate without density exceeding 1.
-  objective: Prove that |A| ≪ N/(log N)^{1+c} for some absolute constant c>0, equivalently that T(A) ≥
-    exp(-O(alpha^{-1+c})) for a set of density alpha.
-  regime: Asymptotic regime N→∞ in the integers (or odd-order cyclic groups); the finite field model F_3^n
-    serves as a heuristic guide but the integer case requires Bohr sets and almost-periodicity.
-  invariants: Density alpha = |A|/N is monotonically non-decreasing across iterations; the normalized
-    progression count T(A) equals alpha/N exactly when no non-trivial 3APs exist; each density increment
-    step increases alpha by a controlled multiplicative factor.
+  objects: Subsets A of {1,...,N} (or Z/N'Z) characterized by their indicator functions,
+    Fourier spectra (sets of large Fourier coefficients), Bohr sets, and subspaces;
+    three-term arithmetic progressions counted via the trilinear form T(A) = E_{x,d}
+    1_A(x)1_A(x+d)1_A(x+2d).
+  unknown: The tightest upper bound on |A| for a set A with no non-trivial three-term
+    arithmetic progressions, specifically whether a power saving in the logarithmic
+    exponent is achievable.
+  constraints: A must contain no solutions to x+y=2z with x≠y; the group must have
+    odd order to avoid 2-torsion; density is bounded by 1; the argument must iterate
+    without density exceeding 1.
+  objective: Prove that |A| ≪ N/(log N)^{1+c} for some absolute constant c>0, equivalently
+    that T(A) ≥ exp(-O(alpha^{-1+c})) for a set of density alpha.
+  regime: Asymptotic regime N→∞ in the integers (or odd-order cyclic groups); the
+    finite field model F_3^n serves as a heuristic guide but the integer case requires
+    Bohr sets and almost-periodicity.
+  invariants: Density alpha = |A|/N is monotonically non-decreasing across iterations;
+    the normalized progression count T(A) equals alpha/N exactly when no non-trivial
+    3APs exist; each density increment step increases alpha by a controlled multiplicative
+    factor.
 failed_attempts:
 - approach: Sanders' Bohr set / density increment approach
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Sanders' proof achieved the bound N/(log N)^{5+c} but the density increment per step
-    was too weak to accumulate a power saving in the exponent, stalling at the 1/log N barrier.
+  why_it_failed: Sanders' proof achieved the bound N/(log N)^{5+c} but the density
+    increment per step was too weak to accumulate a power saving in the exponent,
+    stalling at the 1/log N barrier.
   span: s:004
 - approach: Bloom's Fourier-analytic decoupling approach
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Bloom's method improved the exponent but still hit the N/(log N)^{1-o(1)} wall because
-    the Fourier-analytic machinery could not convert spectral structure into sufficiently strong density
-    increments.
+  why_it_failed: Bloom's method improved the exponent but still hit the N/(log N)^{1-o(1)}
+    wall because the Fourier-analytic machinery could not convert spectral structure
+    into sufficiently strong density increments.
   span: s:004
 - approach: Bateman–Katz cap set polynomial/spectral method in F_3^n
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Bateman–Katz spectral analysis worked in the finite field model F_3^n where subspaces
-    replace Bohr sets, but the techniques relied on algebraic structure absent in the integers and could
-    not be successfully transferred.
+  why_it_failed: The Bateman–Katz spectral analysis worked in the finite field model
+    F_3^n where subspaces replace Bohr sets, but the techniques relied on algebraic
+    structure absent in the integers and could not be successfully transferred.
   span: s:010
 - approach: Croot–Lev–Pach and Ellenberg–Gijswijt polynomial method
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The polynomial method gave exponential decay bounds in F_3^n but has not been successfully
-    adapted to the integers, where no analogous polynomial framework exists and Fourier-analytic methods
-    remain the only effective tool.
+  why_it_failed: The polynomial method gave exponential decay bounds in F_3^n but
+    has not been successfully adapted to the integers, where no analogous polynomial
+    framework exists and Fourier-analytic methods remain the only effective tool.
   span: s:011
 - approach: Schoen's hybrid Bateman–Katz + Bloom refinement
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Schoen combined ideas from Bateman–Katz with Bloom's work for a marginal improvement
-    in the exponent, but the o(1) term remained o(1) — no method had ever pushed past the 1/log N barrier
-    to achieve a genuine power saving.
+  why_it_failed: Schoen combined ideas from Bateman–Katz with Bloom's work for a marginal
+    improvement in the exponent, but the o(1) term remained o(1) — no method had ever
+    pushed past the 1/log N barrier to achieve a genuine power saving.
   span: s:005
 operator_interface:
   requires:
   - A set embedded in a finite abelian group of odd order (no 2-torsion)
-  - A Fourier-analytic framework with a well-defined spectrum (large-Fourier-coefficient sets)
+  - A Fourier-analytic framework with a well-defined spectrum (large-Fourier-coefficient
+    sets)
   - A density-increment strategy with a controllable dichotomy parameter K
-  - Almost-periodicity or equivalent physical-space localization tool for Bohr-set manipulation
+  - Almost-periodicity or equivalent physical-space localization tool for Bohr-set
+    manipulation
   produces:
-  - A density increment of strength at least K^{-O(1)} per iteration, accumulating to a power-saving bound
-    after O~(delta^{-1}) iterations
-  - A lower bound on normalized pattern count T(A) >= exp(-O(alpha^{-1+c})) for density-alpha sets
+  - A density increment of strength at least K^{-O(1)} per iteration, accumulating
+    to a power-saving bound after O~(delta^{-1}) iterations
+  - A lower bound on normalized pattern count T(A) >= exp(-O(alpha^{-1+c})) for density-alpha
+    sets
   conflicts_with:
-  - Groups of even order where 2-torsion breaks the Fourier-analytic spectral boosting machinery
-  - Pattern types where polynomial-method bounds in finite-field models cannot be transferred to integer-like
-    groups
+  - Groups of even order where 2-torsion breaks the Fourier-analytic spectral boosting
+    machinery
+  - Pattern types where polynomial-method bounds in finite-field models cannot be
+    transferred to integer-like groups
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A density-increment iteration with a two-scale dichotomy (small vs. large increments
-    relative to a tunable parameter K) and a spectral-boosting subroutine that converts structural information
-    about the frequency-space spectrum of a set into structural information about the set itself, iterating
-    until density approaches 1 or a pattern count lower bound is certified.
+  abstract_form: 'A density-increment iteration with a two-scale dichotomy (small
+    vs. large increments relative to a tunable parameter K) and a spectral-boosting
+    subroutine that converts structural information about the frequency-space spectrum
+    of a set into structural information about the set itself, iterating until density
+    approaches 1 or a pattern count lower bound is certified.
 
     '
-  before_state: 'A set A of density alpha in a finite abelian group of odd order N, with a normalized
-    pattern count T(A) that is small (fewer patterns than expected from random), and a Fourier spectrum
-    Delta_eta(f) exhibiting partial additive structure (dissociativity, additive energy) but no direct
-    density increment on A.
+  before_state: 'A set A of density alpha in a finite abelian group of odd order N,
+    with a normalized pattern count T(A) that is small (fewer patterns than expected
+    from random), and a Fourier spectrum Delta_eta(f) exhibiting partial additive
+    structure (dissociativity, additive energy) but no direct density increment on
+    A.
 
     '
-  obstacle: 'Every prior density-increment or Fourier-analytic approach stalls at a bound of the form
-    N/(log N)^{1-o(1)} because structural information about the frequency-space spectrum cannot be converted
-    into a density increment strong enough to accumulate a power saving in the exponent over many iterations;
-    the o(1) term in the logarithmic exponent is irreducible under existing methods.
+  obstacle: 'Every prior density-increment or Fourier-analytic approach stalls at
+    a bound of the form N/(log N)^{1-o(1)} because structural information about the
+    frequency-space spectrum cannot be converted into a density increment strong enough
+    to accumulate a power saving in the exponent over many iterations; the o(1) term
+    in the logarithmic exponent is irreducible under existing methods.
 
     '
-  transformation: '(1) Embed the problem into a finite abelian group of odd order to eliminate torsion
-    artifacts. (2) At each iteration, dichotomize into a ''small increment'' regime (strength K^{-O(1)})
-    and a ''large increment'' regime (strength K^{O(1)} alpha^{-1}) using a parameter K = alpha^{-c}.
-    (3) Apply spectral boosting: analyze the additive structure of the large-Fourier-coefficient spectrum
-    (dissociative subsets, additive energy), then amplify this into a density increment on A via almost-periodicity
-    and Bohr-set localization. (4) Iterate until density reaches O(1) or a pattern count lower bound is
-    established. (5) Take the contrapositive to convert the lower bound on pattern count into an upper
-    bound on density.
+  transformation: '(1) Embed the problem into a finite abelian group of odd order
+    to eliminate torsion artifacts. (2) At each iteration, dichotomize into a ''small
+    increment'' regime (strength K^{-O(1)}) and a ''large increment'' regime (strength
+    K^{O(1)} alpha^{-1}) using a parameter K = alpha^{-c}. (3) Apply spectral boosting:
+    analyze the additive structure of the large-Fourier-coefficient spectrum (dissociative
+    subsets, additive energy), then amplify this into a density increment on A via
+    almost-periodicity and Bohr-set localization. (4) Iterate until density reaches
+    O(1) or a pattern count lower bound is established. (5) Take the contrapositive
+    to convert the lower bound on pattern count into an upper bound on density.
 
     '
-  invariant_exploited: 'The additive structure of spectra (dissociativity and additive energy of large-Fourier-coefficient
-    sets) is preserved under the density-increment recursion; each iteration either finds many patterns
-    or increases density by a quantifiable amount, and since density is bounded by 1, the process must
-    terminate in O~(delta^{-1}) steps, yielding a multiplicative accumulation of power savings.
+  invariant_exploited: 'The additive structure of spectra (dissociativity and additive
+    energy of large-Fourier-coefficient sets) is preserved under the density-increment
+    recursion; each iteration either finds many patterns or increases density by a
+    quantifiable amount, and since density is bounded by 1, the process must terminate
+    in O~(delta^{-1}) steps, yielding a multiplicative accumulation of power savings.
 
     '
-  cost_paid: 'The constant c in the exponent is astronomically small (estimated ~2^{-2^{2^{1000}}}), making
-    the bound asymptotic but practically vacuous; the method requires odd-order groups (excluding 2-torsion),
-    and the almost-periodicity and Bohr-set machinery adds significant technical overhead compared to
-    the finite-field model where polynomial methods give exponentially better bounds.
+  cost_paid: 'The constant c in the exponent is astronomically small (estimated ~2^{-2^{2^{1000}}}),
+    making the bound asymptotic but practically vacuous; the method requires odd-order
+    groups (excluding 2-torsion), and the almost-periodicity and Bohr-set machinery
+    adds significant technical overhead compared to the finite-field model where polynomial
+    methods give exponentially better bounds.
 
     '
   preconditions:
-  - The ambient group must have odd order (no 2-torsion) to support the Fourier-analytic spectral boosting
-    and dissociative-set analysis
-  - A density-increment framework with a controllable dichotomy parameter must be available
-  - The pattern-counting function T(A) must be expressible via Fourier coefficients (convolution identity)
-  - Almost-periodicity (or equivalent physical-space localization) must be available for Bohr-set manipulation
+  - The ambient group must have odd order (no 2-torsion) to support the Fourier-analytic
+    spectral boosting and dissociative-set analysis
+  - A density-increment framework with a controllable dichotomy parameter must be
+    available
+  - The pattern-counting function T(A) must be expressible via Fourier coefficients
+    (convolution identity)
+  - Almost-periodicity (or equivalent physical-space localization) must be available
+    for Bohr-set manipulation
   failure_modes:
-  - In groups of even order, 2-torsion elements break the spectral boosting and dissociative-set machinery,
-    preventing the density increment from being established
-  - For longer arithmetic progressions (4-term or more) in integer-like groups, the method does not extend
-    because the spectral structure becomes insufficiently controlled
-  - The polynomial-method bounds available in finite-field models (exponential decay) cannot be transferred
-    to integer-like groups, so the method remains suboptimal relative to what is achievable in the model
-    case
-  - The astronomically small constant c means the bound is only meaningful asymptotically and provides
-    no practical threshold for finite N
+  - In groups of even order, 2-torsion elements break the spectral boosting and dissociative-set
+    machinery, preventing the density increment from being established
+  - For longer arithmetic progressions (4-term or more) in integer-like groups, the
+    method does not extend because the spectral structure becomes insufficiently controlled
+  - The polynomial-method bounds available in finite-field models (exponential decay)
+    cannot be transferred to integer-like groups, so the method remains suboptimal
+    relative to what is achievable in the model case
+  - The astronomically small constant c means the bound is only meaningful asymptotically
+    and provides no practical threshold for finite N
 sources:
 - id: ARXIV-2007.03528
   title: Breaking the logarithmic barrier in Roth's theorem on arithmetic progressions
@@ -197,6 +222,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

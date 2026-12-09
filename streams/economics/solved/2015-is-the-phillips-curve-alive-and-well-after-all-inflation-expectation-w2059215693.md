@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2059215693
 kind: solved_problem
-title: Is the Phillips Curve Alive and Well after All? Inflation Expectations and the Missing Disinflation
+title: Is the Phillips Curve Alive and Well after All? Inflation Expectations and
+  the Missing Disinflation
 year: 2015
 streams:
 - economics
@@ -12,124 +13,143 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 663965551d42e0bc9ee284751563b90e0fcf7e7c59f088c6eb20d206a2e4e72e
-one_sentence_insight: The missing disinflation of the Great Recession vanishes when household inflation
-  expectations replace professional forecasters as the proxy for firms' expectations in the Phillips curve.
-the_trick: Replace professional forecasters (SPF) with household forecasts from the Michigan Survey of
-  Consumers as the proxy for firms' inflation expectations in the expectations-augmented Phillips curve.
-  Household expectations rose sharply in 2009–2011 because they tracked oil price increases with a correlation
-  of 0.74, fully accounting for why inflation stayed elevated despite severe unemployment.
-counterfactual: Without the household expectations proxy, the standard Phillips curve using SPF forecasts
-  predicts significant deflation during 2009–2011, leaving the missing disinflation unexplained by any
-  conventional mechanism. The puzzle persists as an apparent breakdown of the core macroeconomic relationship
-  between slack and inflation.
+one_sentence_insight: The missing disinflation of the Great Recession vanishes when
+  household inflation expectations replace professional forecasters as the proxy for
+  firms' expectations in the Phillips curve.
+the_trick: Replace professional forecasters (SPF) with household forecasts from the
+  Michigan Survey of Consumers as the proxy for firms' inflation expectations in the
+  expectations-augmented Phillips curve. Household expectations rose sharply in 2009–2011
+  because they tracked oil price increases with a correlation of 0.74, fully accounting
+  for why inflation stayed elevated despite severe unemployment.
+counterfactual: Without the household expectations proxy, the standard Phillips curve
+  using SPF forecasts predicts significant deflation during 2009–2011, leaving the
+  missing disinflation unexplained by any conventional mechanism. The puzzle persists
+  as an apparent breakdown of the core macroeconomic relationship between slack and
+  inflation.
 enabling_conditions:
-- Small and medium firms lack professional forecasters and form expectations similar to households
-- Household inflation forecasts tracked oil prices with correlation 0.74 (2000–2013) while SPF forecasts
-  had correlation −0.12 with oil prices
+- Small and medium firms lack professional forecasters and form expectations similar
+  to households
+- Household inflation forecasts tracked oil prices with correlation 0.74 (2000–2013)
+  while SPF forecasts had correlation −0.12 with oil prices
 - No direct survey of firm inflation expectations exists, making proxy choice critical
-- The oil price rise was driven by rapid recoveries in developing economies like China, creating a common
-  global factor
+- The oil price rise was driven by rapid recoveries in developing economies like China,
+  creating a common global factor
 problem_structure:
-  objects: Expectations-augmented Phillips curve π_t − E_t π_{t+1} = c + κ·x_t + v_t, where x_t is a real
-    activity measure (unemployment or output gap), E_t π_{t+1} is the expectations proxy, and v_t is a
-    supply-side shock.
-  unknown: The correct proxy for firms' inflation expectations E_t π_{t+1} that makes the Phillips curve
-    fit post-2008 data without unexplained residuals.
-  constraints: The Phillips curve relationship must hold with a stable slope and intercept; the natural
-    rate of unemployment cannot vary implausibly; wage Phillips curves show no missing disinflation, ruling
-    out wage-side explanations.
-  objective: Identify an expectations proxy that eliminates the systematic positive inflation surprises
-    (missing disinflation) observed from Q2 2009 through Q3 2011.
-  regime: Post-Great Recession U.S. and advanced-economy data, approximately 2009–2011, a period of severe
-    economic slack with historically high unemployment yet unexpectedly stable inflation.
-  invariants: The Phillips curve slope κ and intercept c estimated from pre-2008 data remain stable; the
-    structural relationship between real slack and inflation surprises is assumed intact, only the expectations
-    input changes.
+  objects: Expectations-augmented Phillips curve π_t − E_t π_{t+1} = c + κ·x_t + v_t,
+    where x_t is a real activity measure (unemployment or output gap), E_t π_{t+1}
+    is the expectations proxy, and v_t is a supply-side shock.
+  unknown: The correct proxy for firms' inflation expectations E_t π_{t+1} that makes
+    the Phillips curve fit post-2008 data without unexplained residuals.
+  constraints: The Phillips curve relationship must hold with a stable slope and intercept;
+    the natural rate of unemployment cannot vary implausibly; wage Phillips curves
+    show no missing disinflation, ruling out wage-side explanations.
+  objective: Identify an expectations proxy that eliminates the systematic positive
+    inflation surprises (missing disinflation) observed from Q2 2009 through Q3 2011.
+  regime: Post-Great Recession U.S. and advanced-economy data, approximately 2009–2011,
+    a period of severe economic slack with historically high unemployment yet unexpectedly
+    stable inflation.
+  invariants: The Phillips curve slope κ and intercept c estimated from pre-2008 data
+    remain stable; the structural relationship between real slack and inflation surprises
+    is assumed intact, only the expectations input changes.
 failed_attempts:
 - approach: Changes in the natural rate of unemployment (NAIRU)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Even using CBO estimates or back-calculating the natural rate needed to explain inflation,
-    the required variation was implausibly large and contradicted labor market flow evidence showing at
-    most 1–1.5% rise in the natural rate.
+  why_it_failed: Even using CBO estimates or back-calculating the natural rate needed
+    to explain inflation, the required variation was implausibly large and contradicted
+    labor market flow evidence showing at most 1–1.5% rise in the natural rate.
   span: s:019
 - approach: Declining slope of the Phillips curve (structural break in 1985)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Counterfactual simulations using post-1985 slope estimates raised average inflation by
-    approximately 1%, leaving most of the missing disinflation unexplained.
+  why_it_failed: Counterfactual simulations using post-1985 slope estimates raised
+    average inflation by approximately 1%, leaving most of the missing disinflation
+    unexplained.
   span: s:031
 - approach: Unusual wage behavior or marginal cost dynamics
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Wage Phillips curves showed no missing wage disinflation during the Great Recession,
-    ruling out the wage channel as an explanation for the inflation puzzle.
+  why_it_failed: Wage Phillips curves showed no missing wage disinflation during the
+    Great Recession, ruling out the wage channel as an explanation for the inflation
+    puzzle.
   span: s:023
 operator_interface:
   requires:
-  - A predictive model whose output depends on an unobservable latent expectation variable
-  - At least two candidate observable proxies for the latent variable, with differential correlation to
-    a common exogenous driver
-  - A structural relationship (e.g., regression) where substituting one proxy for another changes model
-    fit
+  - A predictive model whose output depends on an unobservable latent expectation
+    variable
+  - At least two candidate observable proxies for the latent variable, with differential
+    correlation to a common exogenous driver
+  - A structural relationship (e.g., regression) where substituting one proxy for
+    another changes model fit
   produces:
-  - A corrected model prediction that resolves a systematic out-of-sample bias by swapping in a better
-    proxy for the latent variable
+  - A corrected model prediction that resolves a systematic out-of-sample bias by
+    swapping in a better proxy for the latent variable
   - Diagnostic evidence (nested regression coefficients) identifying which proxy dominates
   conflicts_with:
   - When the latent variable is directly observable (no proxy needed)
-  - When all candidate proxies are equally correlated with the latent variable (no discriminating power)
-  - When the exogenous driver common to the better proxy is itself endogenous to the model being corrected
+  - When all candidate proxies are equally correlated with the latent variable (no
+    discriminating power)
+  - When the exogenous driver common to the better proxy is itself endogenous to the
+    model being corrected
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Replace a poorly-correlated proxy for an unobservable latent variable with a better-correlated
-    observable proxy, using a nested regression to identify which proxy carries the causal signal, thereby
-    resolving a systematic model misprediction.
+  abstract_form: 'Replace a poorly-correlated proxy for an unobservable latent variable
+    with a better-correlated observable proxy, using a nested regression to identify
+    which proxy carries the causal signal, thereby resolving a systematic model misprediction.
 
     '
-  before_state: 'A structural model depends on an unobservable latent variable Z; a proxy proxy_A is used
-    but is weakly correlated with Z, causing systematic out-of-sample prediction bias (residuals cluster
-    in one direction over a sub-period).
+  before_state: 'A structural model depends on an unobservable latent variable Z;
+    a proxy proxy_A is used but is weakly correlated with Z, causing systematic out-of-sample
+    prediction bias (residuals cluster in one direction over a sub-period).
 
     '
-  obstacle: 'The latent variable Z is unobservable; the available proxy proxy_A has low correlation with
-    Z during a critical sub-period, producing a persistent prediction gap that cannot be closed by adjusting
-    other model parameters (slope, intercept, or latent-rate changes all fail).
+  obstacle: 'The latent variable Z is unobservable; the available proxy proxy_A has
+    low correlation with Z during a critical sub-period, producing a persistent prediction
+    gap that cannot be closed by adjusting other model parameters (slope, intercept,
+    or latent-rate changes all fail).
 
     '
-  transformation: '(1) Identify a candidate proxy proxy_B that is strongly correlated with an exogenous
-    driver X that also influences Z. (2) Estimate a nested model regressing the outcome on both proxy_A
-    and proxy_B simultaneously. (3) If the coefficient on proxy_B dominates (≈1) and proxy_A''s coefficient
-    vanishes (≈0), substitute proxy_B for proxy_A in the structural model. (4) Verify that the systematic
+  transformation: '(1) Identify a candidate proxy proxy_B that is strongly correlated
+    with an exogenous driver X that also influences Z. (2) Estimate a nested model
+    regressing the outcome on both proxy_A and proxy_B simultaneously. (3) If the
+    coefficient on proxy_B dominates (≈1) and proxy_A''s coefficient vanishes (≈0),
+    substitute proxy_B for proxy_A in the structural model. (4) Verify that the systematic
     residual bias disappears.
 
     '
-  invariant_exploited: 'Differential correlation structure: proxy_B shares a high correlation with the
-    exogenous driver X that moves Z, while proxy_A does not; this differential loading acts as an identifying
-    restriction that reveals which proxy tracks the latent variable.
+  invariant_exploited: 'Differential correlation structure: proxy_B shares a high
+    correlation with the exogenous driver X that moves Z, while proxy_A does not;
+    this differential loading acts as an identifying restriction that reveals which
+    proxy tracks the latent variable.
 
     '
-  cost_paid: 'Reliance on an exogenous driver X whose movement is treated as quasi-external; if X is endogenous
-    to the system or its correlation with Z is regime-dependent, the proxy substitution loses validity.
-    Additionally, the better proxy may itself be noisy, introducing measurement error into the structural
-    equation.
+  cost_paid: 'Reliance on an exogenous driver X whose movement is treated as quasi-external;
+    if X is endogenous to the system or its correlation with Z is regime-dependent,
+    the proxy substitution loses validity. Additionally, the better proxy may itself
+    be noisy, introducing measurement error into the structural equation.
 
     '
   preconditions:
-  - An unobservable latent variable enters the structural model and drives systematic prediction errors
-  - At least two observable proxies exist with differential correlation to a common exogenous driver
-  - The exogenous driver's influence on the latent variable is stable over the estimation window
+  - An unobservable latent variable enters the structural model and drives systematic
+    prediction errors
+  - At least two observable proxies exist with differential correlation to a common
+    exogenous driver
+  - The exogenous driver's influence on the latent variable is stable over the estimation
+    window
   - A nested regression framework allows simultaneous comparison of competing proxies
   failure_modes:
-  - The exogenous driver X becomes endogenous or its correlation with Z reverses sign in a different regime
-  - Both proxies are equally (un)correlated with Z, yielding no discriminating power in the nested regression
-  - The latent variable Z is directly observable in a different context, making the proxy substitution
-    unnecessary
-  - The better proxy proxy_B itself contains forward-looking or rational-expectations components that
-    introduce new biases outside the tested sub-period
+  - The exogenous driver X becomes endogenous or its correlation with Z reverses sign
+    in a different regime
+  - Both proxies are equally (un)correlated with Z, yielding no discriminating power
+    in the nested regression
+  - The latent variable Z is directly observable in a different context, making the
+    proxy substitution unnecessary
+  - The better proxy proxy_B itself contains forward-looking or rational-expectations
+    components that introduce new biases outside the tested sub-period
 sources:
 - id: W2059215693
-  title: Is the Phillips Curve Alive and Well after All? Inflation Expectations and the Missing Disinflation
+  title: Is the Phillips Curve Alive and Well after All? Inflation Expectations and
+    the Missing Disinflation
   url: https://doi.org/10.1257/mac.20130306
 solves:
 - P-is-the-phillips-curve-alive-and-well-after-all-inflation
@@ -169,6 +189,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

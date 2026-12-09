@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6886121
 kind: solved_problem
-title: 'Atezolizumab versus docetaxel in patients with previously treated non-small-cell lung cancer (OAK):
-  a phase 3, open-label, multicentre randomised controlled trial'
+title: 'Atezolizumab versus docetaxel in patients with previously treated non-small-cell
+  lung cancer (OAK): a phase 3, open-label, multicentre randomised controlled trial'
 year: 2016
 streams:
 - medicine
@@ -13,133 +13,158 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ed6a384e5a989c89e262adb20b8d165aaa30a957303ec92c86b9553579345a75
-one_sentence_insight: Atezolizumab targeting PD-L1 (not PD-1) extended median overall survival over docetaxel
-  in previously treated NSCLC while sparing PD-L2 signalling and reducing severe toxicity.
-the_trick: By blocking PD-L1 directly rather than PD-1, atezolizumab severs both the PD-L1/PD-1 and PD-L1/B7-1
-  immunosuppressive axes while leaving the PD-L2/PD-1 interaction intact, which may reduce autoimmune
-  collateral damage. This selective blockade reinvigorates suppressed anticancer T-cells to attack tumour
-  cells, producing durable survival benefit even in patients with low or undetectable PD-L1 expression.
-counterfactual: Without PD-L1-selective blockade, the only second-line option remained docetaxel chemotherapy,
-  whose survival gains were offset by grade 3–4 treatment-related adverse events in 43% of patients. Prior
-  PD-1 inhibitors blocked both PD-L1 and PD-L2 interactions, potentially increasing autoimmune toxicity
-  without a clear safety advantage.
+one_sentence_insight: Atezolizumab targeting PD-L1 (not PD-1) extended median overall
+  survival over docetaxel in previously treated NSCLC while sparing PD-L2 signalling
+  and reducing severe toxicity.
+the_trick: By blocking PD-L1 directly rather than PD-1, atezolizumab severs both the
+  PD-L1/PD-1 and PD-L1/B7-1 immunosuppressive axes while leaving the PD-L2/PD-1 interaction
+  intact, which may reduce autoimmune collateral damage. This selective blockade reinvigorates
+  suppressed anticancer T-cells to attack tumour cells, producing durable survival
+  benefit even in patients with low or undetectable PD-L1 expression.
+counterfactual: Without PD-L1-selective blockade, the only second-line option remained
+  docetaxel chemotherapy, whose survival gains were offset by grade 3–4 treatment-related
+  adverse events in 43% of patients. Prior PD-1 inhibitors blocked both PD-L1 and
+  PD-L2 interactions, potentially increasing autoimmune toxicity without a clear safety
+  advantage.
 enabling_conditions:
-- Sufficient statistical power via trial expansion from 850 to 1300 patients and amended coprimary endpoint
-  design
-- PD-L1 expression stratification (TC/IC scoring) enabling subgroup analysis across expression levels
-- Open-label randomised controlled design across 194 centres in 31 countries ensuring generalisability
-- Atezolizumab dosing schedule (1200 mg IV every 3 weeks) sustaining immune activation beyond disease
-  progression
+- Sufficient statistical power via trial expansion from 850 to 1300 patients and amended
+  coprimary endpoint design
+- PD-L1 expression stratification (TC/IC scoring) enabling subgroup analysis across
+  expression levels
+- Open-label randomised controlled design across 194 centres in 31 countries ensuring
+  generalisability
+- Atezolizumab dosing schedule (1200 mg IV every 3 weeks) sustaining immune activation
+  beyond disease progression
 problem_structure:
-  objects: Patients with previously treated advanced NSCLC randomised 1:1 to two treatment arms; PD-L1
-    expression levels scored by tumour cell (TC) and immune cell (IC) staining; monoclonal antibody (atezolizumab)
-    binding to PD-L1 protein; chemotherapy agent (docetaxel) acting via microtubule stabilisation.
-  unknown: The causal effect of PD-L1 blockade versus chemotherapy on overall survival (hazard ratio,
-    median OS), and whether benefit varies across PD-L1 expression strata and histological subtypes.
-  constraints: Patients must have progressed after first-line platinum-based chemotherapy; randomisation
-    is 1:1 open-label; coprimary endpoints must be met in both ITT and PD-L1-positive (TC1/2/3 or IC1/2/3)
-    populations; subgroup analyses are not powered for formal inference.
-  objective: Demonstrate statistically significant overall survival improvement for atezolizumab versus
-    docetaxel in the ITT population and in the PD-L1-positive population, with acceptable safety profile.
-  regime: Phase 3 randomised controlled trial with approximately 850 ITT patients; median follow-up sufficient
-    for late separation of survival curves characteristic of immunotherapy; exponential survival approximation
-    used for toy verification.
-  invariants: Overall survival is the gold-standard endpoint unaffected by post-progression assessment
-    bias; PD-L1 expression is measured at baseline and remains a fixed stratification variable; the PD-L1/PD-1
-    and PD-L1/B7-1 binding interfaces are structurally defined molecular targets.
+  objects: Patients with previously treated advanced NSCLC randomised 1:1 to two treatment
+    arms; PD-L1 expression levels scored by tumour cell (TC) and immune cell (IC)
+    staining; monoclonal antibody (atezolizumab) binding to PD-L1 protein; chemotherapy
+    agent (docetaxel) acting via microtubule stabilisation.
+  unknown: The causal effect of PD-L1 blockade versus chemotherapy on overall survival
+    (hazard ratio, median OS), and whether benefit varies across PD-L1 expression
+    strata and histological subtypes.
+  constraints: Patients must have progressed after first-line platinum-based chemotherapy;
+    randomisation is 1:1 open-label; coprimary endpoints must be met in both ITT and
+    PD-L1-positive (TC1/2/3 or IC1/2/3) populations; subgroup analyses are not powered
+    for formal inference.
+  objective: Demonstrate statistically significant overall survival improvement for
+    atezolizumab versus docetaxel in the ITT population and in the PD-L1-positive
+    population, with acceptable safety profile.
+  regime: Phase 3 randomised controlled trial with approximately 850 ITT patients;
+    median follow-up sufficient for late separation of survival curves characteristic
+    of immunotherapy; exponential survival approximation used for toy verification.
+  invariants: Overall survival is the gold-standard endpoint unaffected by post-progression
+    assessment bias; PD-L1 expression is measured at baseline and remains a fixed
+    stratification variable; the PD-L1/PD-1 and PD-L1/B7-1 binding interfaces are
+    structurally defined molecular targets.
 failed_attempts:
 - approach: Docetaxel chemotherapy as standard second-line treatment
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Docetaxel produced grade 3 or 4 adverse events in 54% of patients and treatment-related
-    grade 3–4 events in 43%, with adverse events leading to discontinuation in 19% of patients, meaning
-    the toxicity burden scaled disproportionately against its modest survival benefit.
+  why_it_failed: Docetaxel produced grade 3 or 4 adverse events in 54% of patients
+    and treatment-related grade 3–4 events in 43%, with adverse events leading to
+    discontinuation in 19% of patients, meaning the toxicity burden scaled disproportionately
+    against its modest survival benefit.
   span: s:042
-- approach: PD-1-targeted inhibitors (nivolumab, pembrolizumab) blocking both PD-L1 and PD-L2 interactions
+- approach: PD-1-targeted inhibitors (nivolumab, pembrolizumab) blocking both PD-L1
+    and PD-L2 interactions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: PD-1 inhibitors block both PD-L1 and PD-L2 interactions with PD-1, making it impossible
-    to isolate whether survival benefit or autoimmune toxicity arises from PD-L1 versus PD-L2 blockade,
-    leaving the mechanistic contribution of each ligand confounded.
+  why_it_failed: PD-1 inhibitors block both PD-L1 and PD-L2 interactions with PD-1,
+    making it impossible to isolate whether survival benefit or autoimmune toxicity
+    arises from PD-L1 versus PD-L2 blockade, leaving the mechanistic contribution
+    of each ligand confounded.
   span: s:006
-- approach: Phase 2 POPLAR study of atezolizumab with insufficient sample size for PD-L1 subgroup inference
+- approach: Phase 2 POPLAR study of atezolizumab with insufficient sample size for
+    PD-L1 subgroup inference
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The POPLAR study suggested survival benefit extended to lower PD-L1 expression levels
-    but required relatively long follow-up because of late separation of survival curves, and its sample
-    size was inadequate to power PD-L1 subgroup analyses, necessitating the OAK trial expansion from 850
-    to 1300 patients.
+  why_it_failed: The POPLAR study suggested survival benefit extended to lower PD-L1
+    expression levels but required relatively long follow-up because of late separation
+    of survival curves, and its sample size was inadequate to power PD-L1 subgroup
+    analyses, necessitating the OAK trial expansion from 850 to 1300 patients.
   span: s:014
 operator_interface:
   requires:
-  - A target node with at least two distinct downstream binding partners (one pathogenic, one homeostatic)
-  - A measurable biomarker stratification axis to define subpopulations for differential benefit
-  - A comparator arm with known toxicity and survival baseline to calibrate net-benefit threshold
+  - A target node with at least two distinct downstream binding partners (one pathogenic,
+    one homeostatic)
+  - A measurable biomarker stratification axis to define subpopulations for differential
+    benefit
+  - A comparator arm with known toxicity and survival baseline to calibrate net-benefit
+    threshold
   produces:
-  - Net survival improvement with reduced severe-adverse-event rate relative to cytotoxic comparator
-  - Sustained response duration exceeding progression-free survival interval (delayed immune-mediated
-    benefit)
-  - Benefit gradient correlated with biomarker expression level but non-zero benefit in biomarker-negative
-    stratum
+  - Net survival improvement with reduced severe-adverse-event rate relative to cytotoxic
+    comparator
+  - Sustained response duration exceeding progression-free survival interval (delayed
+    immune-mediated benefit)
+  - Benefit gradient correlated with biomarker expression level but non-zero benefit
+    in biomarker-negative stratum
   conflicts_with:
   - Subpopulations where the spared partner pathway is the dominant resistance mechanism
-  - Contexts where the pathogenic partner has no alternative ligand (single-partner system eliminates
-    selectivity advantage)
-  - When comparator-arm crossover to the same mechanism class erodes measurable survival separation
+  - Contexts where the pathogenic partner has no alternative ligand (single-partner
+    system eliminates selectivity advantage)
+  - When comparator-arm crossover to the same mechanism class erodes measurable survival
+    separation
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively ablate one ligand in a multi-ligand receptor system to disrupt a pathogenic
-    signalling axis while preserving a homeostatic axis mediated by a spared ligand, thereby decoupling
-    efficacy from systemic toxicity.
+  abstract_form: 'Selectively ablate one ligand in a multi-ligand receptor system
+    to disrupt a pathogenic signalling axis while preserving a homeostatic axis mediated
+    by a spared ligand, thereby decoupling efficacy from systemic toxicity.
 
     '
-  before_state: 'A receptor system with two or more ligands sharing a common downstream receptor; one
-    ligand–receptor axis drives suppression of a desired response, while another ligand–receptor axis
-    maintains homeostatic regulation; broad blockade of the shared receptor eliminates both axes simultaneously.
+  before_state: 'A receptor system with two or more ligands sharing a common downstream
+    receptor; one ligand–receptor axis drives suppression of a desired response, while
+    another ligand–receptor axis maintains homeostatic regulation; broad blockade
+    of the shared receptor eliminates both axes simultaneously.
 
     '
-  obstacle: 'Broad receptor-level inhibition removes both the pathogenic and the homeostatic signalling
-    axes, producing an efficacy–toxicity tradeoff that caps net clinical benefit; no prior intervention
-    selectively removed only the pathogenic axis in a phase 3 setting.
+  obstacle: 'Broad receptor-level inhibition removes both the pathogenic and the homeostatic
+    signalling axes, producing an efficacy–toxicity tradeoff that caps net clinical
+    benefit; no prior intervention selectively removed only the pathogenic axis in
+    a phase 3 setting.
 
     '
-  transformation: 'Apply a selective ligand-blocking agent that sterically occludes one specific ligand
-    from engaging its shared receptor and a secondary co-stimulatory partner, leaving the second ligand–receptor
-    interaction intact; this simultaneously frees two immunosuppressive axes (ligand→shared receptor and
-    ligand→co-stimulatory partner) while preserving one homeostatic axis (spared ligand→shared receptor).
+  transformation: 'Apply a selective ligand-blocking agent that sterically occludes
+    one specific ligand from engaging its shared receptor and a secondary co-stimulatory
+    partner, leaving the second ligand–receptor interaction intact; this simultaneously
+    frees two immunosuppressive axes (ligand→shared receptor and ligand→co-stimulatory
+    partner) while preserving one homeostatic axis (spared ligand→shared receptor).
 
     '
-  invariant_exploited: 'Partial ligand redundancy at the shared receptor: the homeostatic axis remains
-    functional through the spared ligand, so selective ablation of the pathogenic ligand does not collapse
-    the homeostatic axis—an asymmetry in downstream consequence that broad blockade destroys.
+  invariant_exploited: 'Partial ligand redundancy at the shared receptor: the homeostatic
+    axis remains functional through the spared ligand, so selective ablation of the
+    pathogenic ligand does not collapse the homeostatic axis—an asymmetry in downstream
+    consequence that broad blockade destroys.
 
     '
-  cost_paid: 'Benefit in biomarker-negative subpopulations is attenuated (HR closer to 1) and mechanistically
-    unexplained; delayed separation of survival curves requires extended follow-up and larger sample sizes
-    for adequate power; initial tumour-volume increase from immune infiltration can confound progression-based
-    endpoints.
+  cost_paid: 'Benefit in biomarker-negative subpopulations is attenuated (HR closer
+    to 1) and mechanistically unexplained; delayed separation of survival curves requires
+    extended follow-up and larger sample sizes for adequate power; initial tumour-volume
+    increase from immune infiltration can confound progression-based endpoints.
 
     '
   preconditions:
-  - The target ligand must engage at least two distinct downstream partners (one pathogenic, one homeostatic
-    or neutral)
-  - A second ligand must exist that engages the shared receptor via a pathway whose preservation reduces
-    systemic toxicity
-  - The pathogenic axis must be the dominant driver of response suppression in the target population
-  - A validated biomarker assay must exist to stratify the population by target-ligand expression level
+  - The target ligand must engage at least two distinct downstream partners (one pathogenic,
+    one homeostatic or neutral)
+  - A second ligand must exist that engages the shared receptor via a pathway whose
+    preservation reduces systemic toxicity
+  - The pathogenic axis must be the dominant driver of response suppression in the
+    target population
+  - A validated biomarker assay must exist to stratify the population by target-ligand
+    expression level
   failure_modes:
-  - In subpopulations where the spared ligand becomes the dominant resistance mechanism, selective blockade
-    loses efficacy
-  - In systems where the target ligand has no secondary binding partner, the dual-axis release advantage
-    vanishes and selectivity provides no benefit over broad blockade
-  - When the comparator arm receives crossover to the same mechanism class, the measured survival difference
-    is attenuated toward the null
-  - In tumour types where the pathogenic axis is not the primary immune-evasion mechanism, blocking it
-    yields negligible response reinvigoration
+  - In subpopulations where the spared ligand becomes the dominant resistance mechanism,
+    selective blockade loses efficacy
+  - In systems where the target ligand has no secondary binding partner, the dual-axis
+    release advantage vanishes and selectivity provides no benefit over broad blockade
+  - When the comparator arm receives crossover to the same mechanism class, the measured
+    survival difference is attenuated toward the null
+  - In tumour types where the pathogenic axis is not the primary immune-evasion mechanism,
+    blocking it yields negligible response reinvigoration
 sources:
 - id: PMC-6886121
-  title: 'Atezolizumab versus docetaxel in patients with previously treated non-small-cell lung cancer
-    (OAK): a phase 3, open-label, multicentre randomised controlled trial'
+  title: 'Atezolizumab versus docetaxel in patients with previously treated non-small-cell
+    lung cancer (OAK): a phase 3, open-label, multicentre randomised controlled trial'
   url: https://doi.org/10.1016/s0140-6736(16)32517-x
 solves:
 - P-atezolizumab-versus-docetaxel-in-patients-with-previousl
@@ -181,6 +206,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 4
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

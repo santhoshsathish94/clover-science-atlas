@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2116151775
 kind: solved_problem
-title: 'The Short-Run and Long-Run Effects of Behavioral Interventions: Experimental Evidence from Energy
-  Conservation'
+title: 'The Short-Run and Long-Run Effects of Behavioral Interventions: Experimental
+  Evidence from Energy Conservation'
 year: 2014
 streams:
 - earth-climate
@@ -13,130 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5f9f76fe96959577e0fac2257a1d54aeeff8ae40d92b8726128b3c17c4a3a32f
-one_sentence_insight: Social-comparison energy reports produce a large initial savings spike that cycles
-  down but stabilizes at a persistent level decaying only 10–20 percent per year after reports stop, dramatically
-  improving cost-effectiveness.
-the_trick: The authors exploit a staggered randomized rollout (monthly vs. quarterly report delivery)
-  combined with a deliberate discontinuation of reports after two years for some households, creating
-  clean variation in both report timing and post-drop persistence. A difference-in-differences panel regression
-  with weather controls separates the high-frequency "arrival spike" from the stabilized between-report
-  baseline and the slow post-drop decay rate, yielding an empirically grounded decay parameter instead
-  of an assumed zero.
-counterfactual: Without the empirical decay estimates, planners assumed zero persistence after reports
-  stopped, inflating cost-effectiveness estimates by roughly three times (3.31–4.44 cents/kWh versus the
-  observed 0.95–1.49 cents/kWh). This made programs appear far more expensive per unit of energy saved
-  than they actually were, risking cancellation or failure to scale.
+one_sentence_insight: Social-comparison energy reports produce a large initial savings
+  spike that cycles down but stabilizes at a persistent level decaying only 10–20
+  percent per year after reports stop, dramatically improving cost-effectiveness.
+the_trick: The authors exploit a staggered randomized rollout (monthly vs. quarterly
+  report delivery) combined with a deliberate discontinuation of reports after two
+  years for some households, creating clean variation in both report timing and post-drop
+  persistence. A difference-in-differences panel regression with weather controls
+  separates the high-frequency "arrival spike" from the stabilized between-report
+  baseline and the slow post-drop decay rate, yielding an empirically grounded decay
+  parameter instead of an assumed zero.
+counterfactual: Without the empirical decay estimates, planners assumed zero persistence
+  after reports stopped, inflating cost-effectiveness estimates by roughly three times
+  (3.31–4.44 cents/kWh versus the observed 0.95–1.49 cents/kWh). This made programs
+  appear far more expensive per unit of energy saved than they actually were, risking
+  cancellation or failure to scale.
 enabling_conditions:
-- Large-scale randomized experiment with staggered report arrival creating timing variation across millions
-  of households
-- Deliberate discontinuation (drop) of reports for a subset of households after two years, enabling direct
-  observation of post-treatment decay
-- High-frequency panel data on household electricity consumption with weather controls (heating and cooling
-  degrees)
+- Large-scale randomized experiment with staggered report arrival creating timing
+  variation across millions of households
+- Deliberate discontinuation (drop) of reports for a subset of households after two
+  years, enabling direct observation of post-treatment decay
+- High-frequency panel data on household electricity consumption with weather controls
+  (heating and cooling degrees)
 - Sufficient post-drop observation window to estimate a linear decay coefficient
 problem_structure:
-  objects: Household-level daily electricity consumption panels; treatment indicators for report arrival
-    periods and post-arrival periods; post-drop time counter; weather covariates (heating and cooling
-    degree days).
-  unknown: The post-discontinuation decay rate (annual percentage or absolute kWh/day per year) of energy
-    savings induced by social-comparison reports, and the stabilized long-run savings level between report
-    cycles.
-  constraints: Savings exhibit high-frequency cycling (spike on arrival, partial reversion before next
-    report) superimposed on a secular downward trend; decay must be identified separately from cycling;
-    weather confounds must be controlled; outlier households (>300 kWh/day) require robustness checks.
-  objective: Identify the causal decay parameter of post-drop savings to compute lifetime cost-effectiveness
-    (cents per kWh saved) and determine whether the program is cost-justified.
-  regime: Large-N panel regime (millions of households, two-year treatment window plus post-drop observation);
-    linear decay assumed within observed window but extrapolated beyond it.
-  invariants: Randomization ensures treatment assignment is independent of household baseline consumption;
-    weather controls hold climate-driven demand constant; the placebo test confirms no spurious effects
-    in untreated groups at matched report timings.
+  objects: Household-level daily electricity consumption panels; treatment indicators
+    for report arrival periods and post-arrival periods; post-drop time counter; weather
+    covariates (heating and cooling degree days).
+  unknown: The post-discontinuation decay rate (annual percentage or absolute kWh/day
+    per year) of energy savings induced by social-comparison reports, and the stabilized
+    long-run savings level between report cycles.
+  constraints: Savings exhibit high-frequency cycling (spike on arrival, partial reversion
+    before next report) superimposed on a secular downward trend; decay must be identified
+    separately from cycling; weather confounds must be controlled; outlier households
+    (>300 kWh/day) require robustness checks.
+  objective: Identify the causal decay parameter of post-drop savings to compute lifetime
+    cost-effectiveness (cents per kWh saved) and determine whether the program is
+    cost-justified.
+  regime: Large-N panel regime (millions of households, two-year treatment window
+    plus post-drop observation); linear decay assumed within observed window but extrapolated
+    beyond it.
+  invariants: Randomization ensures treatment assignment is independent of household
+    baseline consumption; weather controls hold climate-driven demand constant; the
+    placebo test confirms no spurious effects in untreated groups at matched report
+    timings.
 failed_attempts:
-- approach: Zero-persistence assumption (all savings vanish immediately when reports stop)
+- approach: Zero-persistence assumption (all savings vanish immediately when reports
+    stop)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Previous analyses assumed zero persistence because no longitudinal data tracked household
-    electricity use for years after treatment discontinuation, making it impossible to estimate the decay
-    parameter; this assumption inflated cost-effectiveness estimates by roughly three times.
+  why_it_failed: Previous analyses assumed zero persistence because no longitudinal
+    data tracked household electricity use for years after treatment discontinuation,
+    making it impossible to estimate the decay parameter; this assumption inflated
+    cost-effectiveness estimates by roughly three times.
   span: s:015
-- approach: Taking short-run savings estimates at face value without separating cycling from secular trend
+- approach: Taking short-run savings estimates at face value without separating cycling
+    from secular trend
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: High-frequency action-and-backsliding cycles—where savings spike upon each new report
-    arrival then partially revert before the next report—complicated the signal and made short-run estimates
-    misleading if taken at face value, conflating transient spikes with persistent savings.
+  why_it_failed: High-frequency action-and-backsliding cycles—where savings spike
+    upon each new report arrival then partially revert before the next report—complicated
+    the signal and made short-run estimates misleading if taken at face value, conflating
+    transient spikes with persistent savings.
   span: s:001
 operator_interface:
   requires:
-  - A staggered or randomized treatment-onset schedule creating exogenous timing variation across units
-  - A deliberate discontinuation (drop) phase with a post-treatment observation window long enough to
-    estimate decay
-  - Panel data with sufficient temporal resolution to separate high-frequency cycling from secular trend
-  - A stable confounding baseline (e.g., weather or covariate controls) to isolate the treatment signal
+  - A staggered or randomized treatment-onset schedule creating exogenous timing variation
+    across units
+  - A deliberate discontinuation (drop) phase with a post-treatment observation window
+    long enough to estimate decay
+  - Panel data with sufficient temporal resolution to separate high-frequency cycling
+    from secular trend
+  - A stable confounding baseline (e.g., weather or covariate controls) to isolate
+    the treatment signal
   produces:
-  - A persistent post-treatment savings level with an empirically estimated linear decay rate
-  - Corrected lifetime cost-effectiveness integrating observed persistence rather than assuming zero persistence
+  - A persistent post-treatment savings level with an empirically estimated linear
+    decay rate
+  - Corrected lifetime cost-effectiveness integrating observed persistence rather
+    than assuming zero persistence
   - Separation of arrival-period spike from post-arrival stabilized baseline
   conflicts_with:
-  - Extrapolation far beyond the observed post-drop window where linear decay may not hold
-  - Settings where treatment frequency is uniform (no staggered variation to identify cycling vs. trend)
-  - Populations with heterogeneous decay rates where a single linear coefficient is a poor summary
+  - Extrapolation far beyond the observed post-drop window where linear decay may
+    not hold
+  - Settings where treatment frequency is uniform (no staggered variation to identify
+    cycling vs. trend)
+  - Populations with heterogeneous decay rates where a single linear coefficient is
+    a poor summary
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'A staggered-onset randomized rollout with a deliberate discontinuation phase, analyzed
-    via difference-in-differences panel regression, isolates the causal treatment effect from high-frequency
-    cycling noise and estimates a persistent post-treatment level plus a linear decay rate for corrected
-    lifetime cost-benefit accounting.
+  abstract_form: 'A staggered-onset randomized rollout with a deliberate discontinuation
+    phase, analyzed via difference-in-differences panel regression, isolates the causal
+    treatment effect from high-frequency cycling noise and estimates a persistent
+    post-treatment level plus a linear decay rate for corrected lifetime cost-benefit
+    accounting.
 
     '
-  before_state: 'A population receiving a repeated intervention whose effects are known to spike on arrival
-    and partially revert between arrivals; the long-run secular trend and post-discontinuation decay are
-    unobserved, and planners assume zero persistence after cessation.
+  before_state: 'A population receiving a repeated intervention whose effects are
+    known to spike on arrival and partially revert between arrivals; the long-run
+    secular trend and post-discontinuation decay are unobserved, and planners assume
+    zero persistence after cessation.
 
     '
-  obstacle: 'High-frequency cycling (arrival spikes and inter-arrival reversion) confounds the long-run
-    signal, and the absence of a post-discontinuation observation window makes the decay parameter unidentifiable,
-    leading to a zero-persistence assumption that inflates cost-effectiveness estimates by roughly 3×.
+  obstacle: 'High-frequency cycling (arrival spikes and inter-arrival reversion) confounds
+    the long-run signal, and the absence of a post-discontinuation observation window
+    makes the decay parameter unidentifiable, leading to a zero-persistence assumption
+    that inflates cost-effectiveness estimates by roughly 3×.
 
     '
-  transformation: '(1) Randomize treatment onset timing across units to create staggered variation; (2)
-    estimate a panel regression with arrival-period and post-arrival-period dummies plus covariate controls
-    to decompose cycling from trend; (3) introduce a deliberate drop phase for a subset of units; (4)
-    estimate a linear decay model on the post-drop panel to recover the persistent level and annual decay
-    coefficient; (5) integrate the decay curve over the projected lifetime to recompute cost-effectiveness.
+  transformation: '(1) Randomize treatment onset timing across units to create staggered
+    variation; (2) estimate a panel regression with arrival-period and post-arrival-period
+    dummies plus covariate controls to decompose cycling from trend; (3) introduce
+    a deliberate drop phase for a subset of units; (4) estimate a linear decay model
+    on the post-drop panel to recover the persistent level and annual decay coefficient;
+    (5) integrate the decay curve over the projected lifetime to recompute cost-effectiveness.
 
     '
-  invariant_exploited: 'The exogenous staggered timing of treatment onset serves as a natural instrument:
-    report arrival is randomized and therefore orthogonal to unobserved household heterogeneity, allowing
-    clean separation of the causal arrival spike from the stabilized baseline via within-unit differencing
-    across treatment periods.
+  invariant_exploited: 'The exogenous staggered timing of treatment onset serves as
+    a natural instrument: report arrival is randomized and therefore orthogonal to
+    unobserved household heterogeneity, allowing clean separation of the causal arrival
+    spike from the stabilized baseline via within-unit differencing across treatment
+    periods.
 
     '
-  cost_paid: 'Requires a multi-year panel with a deliberate discontinuation phase (2+ years of treatment
-    followed by 1–2 years of observation), sacrificing short-term program efficiency for long-term identification;
-    the linear decay model is an extrapolation beyond the observed window and may underestimate acceleration
-    of decay.
+  cost_paid: 'Requires a multi-year panel with a deliberate discontinuation phase
+    (2+ years of treatment followed by 1–2 years of observation), sacrificing short-term
+    program efficiency for long-term identification; the linear decay model is an
+    extrapolation beyond the observed window and may underestimate acceleration of
+    decay.
 
     '
   preconditions:
   - Treatment can be randomly assigned to units with staggered onset timing
-  - A deliberate discontinuation phase is feasible (treatment can be ethically and logistically stopped
-    for a subset)
-  - The post-drop observation window is long enough to estimate a non-trivial decay slope
-  - A stable external covariate (e.g., weather) exists to control for time-varying confounders
+  - A deliberate discontinuation phase is feasible (treatment can be ethically and
+    logistically stopped for a subset)
+  - The post-drop observation window is long enough to estimate a non-trivial decay
+    slope
+  - A stable external covariate (e.g., weather) exists to control for time-varying
+    confounders
   failure_modes:
-  - Linear decay extrapolated far beyond the observed window may overstate persistence if true decay is
-    convex or accelerating
-  - Heterogeneous decay rates across subpopulations collapse to a single coefficient, masking subgroup-specific
-    dynamics
-  - If treatment frequency is uniform across all units, the high-frequency cycling cannot be separated
-    from the secular trend
-  - If the discontinuation phase is too short, the decay slope is poorly identified and confidence intervals
-    are wide
+  - Linear decay extrapolated far beyond the observed window may overstate persistence
+    if true decay is convex or accelerating
+  - Heterogeneous decay rates across subpopulations collapse to a single coefficient,
+    masking subgroup-specific dynamics
+  - If treatment frequency is uniform across all units, the high-frequency cycling
+    cannot be separated from the secular trend
+  - If the discontinuation phase is too short, the decay slope is poorly identified
+    and confidence intervals are wide
 sources:
 - id: W2116151775
-  title: 'The Short-Run and Long-Run Effects of Behavioral Interventions: Experimental Evidence from Energy
-    Conservation'
+  title: 'The Short-Run and Long-Run Effects of Behavioral Interventions: Experimental
+    Evidence from Energy Conservation'
   url: https://doi.org/10.1257/aer.104.10.3003
 solves:
 - P-the-short-run-and-long-run-effects-of-behavioral-interve
@@ -179,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

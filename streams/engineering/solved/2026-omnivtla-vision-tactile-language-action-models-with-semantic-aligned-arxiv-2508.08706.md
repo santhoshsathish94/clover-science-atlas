@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2508.08706
 kind: solved_problem
-title: 'OmniVTLA: Vision-Tactile-Language-Action Models With Semantic-Aligned Tactile Sensing'
+title: 'OmniVTLA: Vision-Tactile-Language-Action Models With Semantic-Aligned Tactile
+  Sensing'
 year: 2026
 streams:
 - engineering
@@ -12,144 +13,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 60bd6dc0c1e4c2c184077393f87d530135e9fe8fe7f16c021e7098d50187327d
-one_sentence_insight: Robots fail at contact-rich tasks because tactile signals are treated as low-level
-  noise rather than semantically aligned with vision and language.
-the_trick: OmniVTLA uses a dual-encoder architecture where a dedicated semantically-aligned tactile ViT
-  (SA-ViT) is trained via cross-modal contrastive learning on the ObjTac dataset to ground tactile signals
-  in the same latent space as visual and linguistic concepts. This lets the model "understand" what it
-  feels—material, roughness, hardness—in the context of what it sees and what it is told to do, rather
-  than merely reacting to raw force values.
-counterfactual: Without the semantic alignment objective, the tactile encoder (VTLA-Pre-Tac) underperforms
-  OmniVTLA in both success rate and completion time, confirming that the gains come from the alignment
-  architecture itself rather than simply adding more parameters or raw tactile input.
+one_sentence_insight: Robots fail at contact-rich tasks because tactile signals are
+  treated as low-level noise rather than semantically aligned with vision and language.
+the_trick: OmniVTLA uses a dual-encoder architecture where a dedicated semantically-aligned
+  tactile ViT (SA-ViT) is trained via cross-modal contrastive learning on the ObjTac
+  dataset to ground tactile signals in the same latent space as visual and linguistic
+  concepts. This lets the model "understand" what it feels—material, roughness, hardness—in
+  the context of what it sees and what it is told to do, rather than merely reacting
+  to raw force values.
+counterfactual: Without the semantic alignment objective, the tactile encoder (VTLA-Pre-Tac)
+  underperforms OmniVTLA in both success rate and completion time, confirming that
+  the gains come from the alignment architecture itself rather than simply adding
+  more parameters or raw tactile input.
 enabling_conditions:
-- ObjTac dataset providing 135K tri-modal (text, vision, tactile) samples across 56 objects and 10 categories
-  for cross-modal contrastive training
-- High-resolution tactile sensor (Paxini Gen2) producing rich enough signal to distinguish material properties
-  like roughness and hardness
-- Pre-trained visual backbone (SigLIP) and language backbone (Gemma-2.6B) already available to anchor
-  the alignment targets
-- Tactile data normalizable to int8 and stitchable into image-like tensors compatible with ViT tokenization
-  (256 tokens)
+- ObjTac dataset providing 135K tri-modal (text, vision, tactile) samples across 56
+  objects and 10 categories for cross-modal contrastive training
+- High-resolution tactile sensor (Paxini Gen2) producing rich enough signal to distinguish
+  material properties like roughness and hardness
+- Pre-trained visual backbone (SigLIP) and language backbone (Gemma-2.6B) already
+  available to anchor the alignment targets
+- Tactile data normalizable to int8 and stitchable into image-like tensors compatible
+  with ViT tokenization (256 tokens)
 problem_structure:
-  objects: 'Tri-modal sensory streams: 224×224 RGB images (V), high-resolution tactile maps (T), and natural-language
-    task instructions (L), plus robot joint/gripper action sequences.'
-  unknown: A policy mapping (V, T, L) to action sequences that maximizes task success rate and minimizes
-    completion time in contact-rich manipulation.
-  constraints: Tactile and visual data are inherently heterogeneous in dimensionality, noise structure,
-    and semantic content; tactile signals are only informative during physical contact; sensor characteristics
-    are hardware-specific.
-  objective: Maximize average success rate and minimize completion time across pick-and-place and peg-insertion
-    tasks, including generalization to unseen objects.
-  regime: Contact-rich manipulation regime where vision alone is insufficient (occlusion, soft/deformable
-    objects, material discrimination) and tactile feedback carries discriminative semantic information.
-  invariants: The semantic identity of an object's material properties (e.g., sponge is soft, towel is
-    deformable) remains constant across contact events; the language instruction defines the task goal
-    invariantly regardless of sensory noise.
+  objects: 'Tri-modal sensory streams: 224×224 RGB images (V), high-resolution tactile
+    maps (T), and natural-language task instructions (L), plus robot joint/gripper
+    action sequences.'
+  unknown: A policy mapping (V, T, L) to action sequences that maximizes task success
+    rate and minimizes completion time in contact-rich manipulation.
+  constraints: Tactile and visual data are inherently heterogeneous in dimensionality,
+    noise structure, and semantic content; tactile signals are only informative during
+    physical contact; sensor characteristics are hardware-specific.
+  objective: Maximize average success rate and minimize completion time across pick-and-place
+    and peg-insertion tasks, including generalization to unseen objects.
+  regime: Contact-rich manipulation regime where vision alone is insufficient (occlusion,
+    soft/deformable objects, material discrimination) and tactile feedback carries
+    discriminative semantic information.
+  invariants: The semantic identity of an object's material properties (e.g., sponge
+    is soft, towel is deformable) remains constant across contact events; the language
+    instruction defines the task goal invariantly regardless of sensory noise.
 failed_attempts:
 - approach: Low-level tactile signal processing for grasp stability or slip detection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior work focused on extracting low-level physical signals like force or vibration for
-    immediate control feedback but did not investigate how tactile data changes semantically during interactions,
-    leaving the model unable to reason about material properties in context.
+  why_it_failed: Prior work focused on extracting low-level physical signals like
+    force or vibration for immediate control feedback but did not investigate how
+    tactile data changes semantically during interactions, leaving the model unable
+    to reason about material properties in context.
   span: s:009
 - approach: Octopi — tactile-grounded physical object property understanding
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Octopi modeled physical object properties through tactile understanding but overlooked
-    incorporating these properties into robotic policy learning, so the semantic knowledge never reached
-    the action-generation stage.
+  why_it_failed: Octopi modeled physical object properties through tactile understanding
+    but overlooked incorporating these properties into robotic policy learning, so
+    the semantic knowledge never reached the action-generation stage.
   span: s:009
-- approach: Using standard pre-trained vision encoders (CLIP/SigLIP) directly on tactile data
+- approach: Using standard pre-trained vision encoders (CLIP/SigLIP) directly on tactile
+    data
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Applying pre-trained vision encoders to tactile inputs resulted in comparatively weaker
-    performance on material and hardness classification, revealing inherent distributional differences
-    between visual and visuo-tactile data that a vision encoder cannot bridge without dedicated alignment.
+  why_it_failed: Applying pre-trained vision encoders to tactile inputs resulted in
+    comparatively weaker performance on material and hardness classification, revealing
+    inherent distributional differences between visual and visuo-tactile data that
+    a vision encoder cannot bridge without dedicated alignment.
   span: s:024
-- approach: VTLA-FS — training tactile encoder from scratch without large-scale tactile data
+- approach: VTLA-FS — training tactile encoder from scratch without large-scale tactile
+    data
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Training from scratch without the ObjTac large-scale tactile dataset showed abnormal
-    results likely due to overfitting, demonstrating that the semantic alignment requires substantial
-    tri-modal training data to generalize.
+  why_it_failed: Training from scratch without the ObjTac large-scale tactile dataset
+    showed abnormal results likely due to overfitting, demonstrating that the semantic
+    alignment requires substantial tri-modal training data to generalize.
   span: s:033
 operator_interface:
   requires:
-  - A heterogeneous auxiliary signal modality whose raw feature space is structurally distinct from the
-    primary modality (e.g., non-visual sensor data vs. visual embeddings)
-  - A paired tri-modal dataset (auxiliary signal, primary signal, language) with sufficient coverage of
-    the semantic categories the auxiliary modality must encode
-  - A pre-trained primary-modality encoder (e.g., vision ViT) whose embedding space serves as the alignment
-    anchor
+  - A heterogeneous auxiliary signal modality whose raw feature space is structurally
+    distinct from the primary modality (e.g., non-visual sensor data vs. visual embeddings)
+  - A paired tri-modal dataset (auxiliary signal, primary signal, language) with sufficient
+    coverage of the semantic categories the auxiliary modality must encode
+  - A pre-trained primary-modality encoder (e.g., vision ViT) whose embedding space
+    serves as the alignment anchor
   produces:
-  - A semantically-aligned auxiliary encoder whose embeddings are co-located with primary-modality and
-    language embeddings in a shared latent space
-  - Tokenized auxiliary representations (fixed-length token sequence) that can be concatenated with primary-modality
-    and language tokens for a downstream autoregressive or diffusion backbone
+  - A semantically-aligned auxiliary encoder whose embeddings are co-located with
+    primary-modality and language embeddings in a shared latent space
+  - Tokenized auxiliary representations (fixed-length token sequence) that can be
+    concatenated with primary-modality and language tokens for a downstream autoregressive
+    or diffusion backbone
   conflicts_with:
-  - Architectures that process auxiliary signals only at a low-level control or reflex layer (bypassing
-    semantic embedding)
-  - Settings where the auxiliary modality lacks sufficient paired training data for contrastive alignment
-    (leads to overfitting or degenerate embeddings)
+  - Architectures that process auxiliary signals only at a low-level control or reflex
+    layer (bypassing semantic embedding)
+  - Settings where the auxiliary modality lacks sufficient paired training data for
+    contrastive alignment (leads to overfitting or degenerate embeddings)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Train a dedicated encoder for a heterogeneous auxiliary modality via cross-modal contrastive
-    alignment so that its embeddings occupy the same latent space as a pre-trained primary-modality encoder
-    and a language encoder, then concatenate all tokenized representations into a single sequence for
-    a shared downstream backbone—thereby reducing a multi-modal fusion problem to a unified token-sequence
-    interface.
+  abstract_form: 'Train a dedicated encoder for a heterogeneous auxiliary modality
+    via cross-modal contrastive alignment so that its embeddings occupy the same latent
+    space as a pre-trained primary-modality encoder and a language encoder, then concatenate
+    all tokenized representations into a single sequence for a shared downstream backbone—thereby
+    reducing a multi-modal fusion problem to a unified token-sequence interface.
 
     '
-  before_state: 'A primary-modality encoder produces rich semantic embeddings; an auxiliary-modality signal
-    exists but is either ignored or processed by a low-level heuristic or a naively reused primary encoder
-    that lacks capacity to capture the auxiliary modality''s distinguishing features.
+  before_state: 'A primary-modality encoder produces rich semantic embeddings; an
+    auxiliary-modality signal exists but is either ignored or processed by a low-level
+    heuristic or a naively reused primary encoder that lacks capacity to capture the
+    auxiliary modality''s distinguishing features.
 
     '
-  obstacle: 'The auxiliary modality''s raw feature distribution is structurally heterogeneous from the
-    primary modality, so a pre-trained primary encoder cannot semantically ground auxiliary signals; direct
-    concatenation of raw auxiliary features with primary embeddings yields poor downstream performance
-    because the two representations are not co-located in a shared semantic space.
+  obstacle: 'The auxiliary modality''s raw feature distribution is structurally heterogeneous
+    from the primary modality, so a pre-trained primary encoder cannot semantically
+    ground auxiliary signals; direct concatenation of raw auxiliary features with
+    primary embeddings yields poor downstream performance because the two representations
+    are not co-located in a shared semantic space.
 
     '
-  transformation: '(1) Construct a tri-modal paired dataset spanning auxiliary, primary, and language
-    modalities. (2) Train a dedicated auxiliary encoder (same architecture family as the primary encoder)
-    using a weighted multi-modal contrastive alignment loss that minimizes cross-modal distances between
-    auxiliary, primary, and language embeddings. (3) Tokenize auxiliary inputs through the aligned encoder
-    into fixed-length token sequences. (4) Concatenate auxiliary tokens with primary-modality tokens and
-    language tokens into a single sequence fed to a shared downstream backbone.
+  transformation: '(1) Construct a tri-modal paired dataset spanning auxiliary, primary,
+    and language modalities. (2) Train a dedicated auxiliary encoder (same architecture
+    family as the primary encoder) using a weighted multi-modal contrastive alignment
+    loss that minimizes cross-modal distances between auxiliary, primary, and language
+    embeddings. (3) Tokenize auxiliary inputs through the aligned encoder into fixed-length
+    token sequences. (4) Concatenate auxiliary tokens with primary-modality tokens
+    and language tokens into a single sequence fed to a shared downstream backbone.
 
     '
-  invariant_exploited: 'Shared semantic manifold: distinct modalities that describe the same underlying
-    physical or conceptual properties admit a common latent embedding space where cross-modal distances
-    are meaningful; contrastive alignment on paired samples discovers this shared manifold without requiring
-    explicit correspondence labels.
+  invariant_exploited: 'Shared semantic manifold: distinct modalities that describe
+    the same underlying physical or conceptual properties admit a common latent embedding
+    space where cross-modal distances are meaningful; contrastive alignment on paired
+    samples discovers this shared manifold without requiring explicit correspondence
+    labels.
 
     '
-  cost_paid: 'Requires construction and curation of a large tri-modal paired dataset (135K samples in
-    the source work); adds a dedicated auxiliary encoder and its training loop; alignment hyperparameters
-    (per-pair loss weights) require tuning; the aligned encoder is sensor-specific and does not transfer
-    without re-alignment to a different sensor.
+  cost_paid: 'Requires construction and curation of a large tri-modal paired dataset
+    (135K samples in the source work); adds a dedicated auxiliary encoder and its
+    training loop; alignment hyperparameters (per-pair loss weights) require tuning;
+    the aligned encoder is sensor-specific and does not transfer without re-alignment
+    to a different sensor.
 
     '
   preconditions:
-  - A pre-trained primary-modality encoder with a well-structured embedding space exists and is frozen
-    or fine-tunable
-  - A paired tri-modal dataset (auxiliary, primary, language) covering the semantic categories the auxiliary
-    modality must distinguish is available at sufficient scale
-  - The auxiliary modality can be tokenized into a fixed-length sequence compatible with the downstream
-    backbone's input format
+  - A pre-trained primary-modality encoder with a well-structured embedding space
+    exists and is frozen or fine-tunable
+  - A paired tri-modal dataset (auxiliary, primary, language) covering the semantic
+    categories the auxiliary modality must distinguish is available at sufficient
+    scale
+  - The auxiliary modality can be tokenized into a fixed-length sequence compatible
+    with the downstream backbone's input format
   failure_modes:
-  - Insufficient paired training data causes the auxiliary encoder to overfit or produce degenerate embeddings
-    that collapse to noise
-  - Sensor-specific alignment does not transfer to a different auxiliary sensor without re-training the
-    alignment objective on new paired data
-  - Tasks requiring only single-attempt interaction may not benefit if the auxiliary modality's discriminative
-    signal is only informative during repeated contact or multi-step interaction
+  - Insufficient paired training data causes the auxiliary encoder to overfit or produce
+    degenerate embeddings that collapse to noise
+  - Sensor-specific alignment does not transfer to a different auxiliary sensor without
+    re-training the alignment objective on new paired data
+  - Tasks requiring only single-attempt interaction may not benefit if the auxiliary
+    modality's discriminative signal is only informative during repeated contact or
+    multi-step interaction
 sources:
 - id: ARXIV-2508.08706
-  title: 'OmniVTLA: Vision-Tactile-Language-Action Models With Semantic-Aligned Tactile Sensing'
+  title: 'OmniVTLA: Vision-Tactile-Language-Action Models With Semantic-Aligned Tactile
+    Sensing'
   url: https://doi.org/10.1109/lra.2026.3710060
 solves:
 - P-omnivtla-vision-tactile-language-action-models-with-sema
@@ -190,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

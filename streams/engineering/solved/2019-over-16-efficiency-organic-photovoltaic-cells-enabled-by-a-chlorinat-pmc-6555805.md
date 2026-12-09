@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6555805
 kind: solved_problem
-title: Over 16% efficiency organic photovoltaic cells enabled by a chlorinated acceptor with increased
-  open-circuit voltages
+title: Over 16% efficiency organic photovoltaic cells enabled by a chlorinated acceptor
+  with increased open-circuit voltages
 year: 2019
 streams:
 - engineering
@@ -13,135 +13,161 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 91d62a278384959d961304d3eb83ea17458526f179dfbd9913ab7bb4b5bb3273
-one_sentence_insight: Swapping fluorine for chlorine on a non-fullerene acceptor broadens absorption and
-  raises current while unexpectedly boosting voltage by cutting non-radiative energy loss, yielding 16.5%
-  efficiency.
-the_trick: Chlorination of the BTP backbone narrows the bandgap and red-shifts absorption, which raises
-  short-circuit current, but the expected LUMO downshift that should kill open-circuit voltage is more
-  than offset by a 2.5× increase in electroluminescence quantum efficiency. This higher EQE_EL signals
-  dramatically reduced non-radiative reorganization energy (ΔE₃ drops from 0.230 eV to 0.206 eV), so the
-  voltage loss from the deeper LUMO is overcompensated by the suppressed non-radiative loss, producing
+one_sentence_insight: Swapping fluorine for chlorine on a non-fullerene acceptor broadens
+  absorption and raises current while unexpectedly boosting voltage by cutting non-radiative
+  energy loss, yielding 16.5% efficiency.
+the_trick: Chlorination of the BTP backbone narrows the bandgap and red-shifts absorption,
+  which raises short-circuit current, but the expected LUMO downshift that should
+  kill open-circuit voltage is more than offset by a 2.5× increase in electroluminescence
+  quantum efficiency. This higher EQE_EL signals dramatically reduced non-radiative
+  reorganization energy (ΔE₃ drops from 0.230 eV to 0.206 eV), so the voltage loss
+  from the deeper LUMO is overcompensated by the suppressed non-radiative loss, producing
   a net 33 mV VOC gain alongside a 0.5 mA/cm² JSC gain.
-counterfactual: Without the reduced non-radiative loss, the 100 meV LUMO downshift from chlorination would
-  have dominated the energy-loss budget, driving VOC below the fluorinated counterpart's 0.834 V and yielding
-  a lower overall PCE despite broader absorption — exactly what happened with the earlier IT-4Cl acceptor.
+counterfactual: Without the reduced non-radiative loss, the 100 meV LUMO downshift
+  from chlorination would have dominated the energy-loss budget, driving VOC below
+  the fluorinated counterpart's 0.834 V and yielding a lower overall PCE despite broader
+  absorption — exactly what happened with the earlier IT-4Cl acceptor.
 enabling_conditions:
-- Chlorine's larger atomic radius strengthens intermolecular π–π packing, broadening film-state absorption
-  by an additional 93 nm beyond the solution red-shift.
-- The BTP axisymmetric backbone geometry preserves favorable dipole orientation (0.6882 Debye) and low
-  reorganization energy after chlorination, which is the root cause of reduced ΔE₃.
-- The specific donor–acceptor pairing (PBDB-TF:BTP-4Cl at 1:1 ratio, 100 nm film, 100 °C annealing) enables
-  the morphology needed to realize both improved charge transport and low non-radiative loss simultaneously.
+- Chlorine's larger atomic radius strengthens intermolecular π–π packing, broadening
+  film-state absorption by an additional 93 nm beyond the solution red-shift.
+- The BTP axisymmetric backbone geometry preserves favorable dipole orientation (0.6882
+  Debye) and low reorganization energy after chlorination, which is the root cause
+  of reduced ΔE₃.
+- The specific donor–acceptor pairing (PBDB-TF:BTP-4Cl at 1:1 ratio, 100 nm film,
+  100 °C annealing) enables the morphology needed to realize both improved charge
+  transport and low non-radiative loss simultaneously.
 problem_structure:
-  objects: Non-fullerene small-molecule electron acceptors (BTP-4F, BTP-4Cl) blended with a polymer donor
-    (PBDB-TF) in a bulk-heterojunction thin film; molecular energy levels (HOMO, LUMO), optical absorption
-    spectra, and device-level photovoltaic metrics (JSC, VOC, FF, PCE).
-  unknown: The optimal halogen substitution pattern on the BTP acceptor core that simultaneously maximizes
-    PCE by broadening absorption (raising JSC) without sacrificing VOC through excessive LUMO downshift
-    or non-radiative voltage loss.
-  constraints: Halogenation shifts both HOMO and LUMO downward, with LUMO shifting ~80 meV more than HOMO,
-    which mechanically reduces the donor-HOMO-to-acceptor-LUMO offset that sets the VOC ceiling. Non-radiative
-    loss ΔE₃ is coupled to molecular reorganization energy and cannot be independently tuned without changing
-    the molecular scaffold.
-  objective: Maximize power conversion efficiency (PCE) by jointly optimizing JSC (via broader absorption)
-    and VOC (via minimized total energy loss ΔE = ΔE₁ + ΔE₂ + ΔE₃), subject to the molecular design constraint
-    that halogen choice shifts frontier orbital levels.
-  regime: Small-molecule non-fullerene acceptor OPVs operating near 15–17% PCE, where absorption is already
-    substantial but further spectral broadening trades off against voltage loss through LUMO energetics.
-  invariants: The radiative loss components ΔE₁ (~0.263 eV) and ΔE₂ (~0.065–0.074 eV) remain approximately
-    constant across fluorinated and chlorinated variants; only the non-radiative component ΔE₃ varies
-    significantly with halogen identity.
+  objects: Non-fullerene small-molecule electron acceptors (BTP-4F, BTP-4Cl) blended
+    with a polymer donor (PBDB-TF) in a bulk-heterojunction thin film; molecular energy
+    levels (HOMO, LUMO), optical absorption spectra, and device-level photovoltaic
+    metrics (JSC, VOC, FF, PCE).
+  unknown: The optimal halogen substitution pattern on the BTP acceptor core that
+    simultaneously maximizes PCE by broadening absorption (raising JSC) without sacrificing
+    VOC through excessive LUMO downshift or non-radiative voltage loss.
+  constraints: Halogenation shifts both HOMO and LUMO downward, with LUMO shifting
+    ~80 meV more than HOMO, which mechanically reduces the donor-HOMO-to-acceptor-LUMO
+    offset that sets the VOC ceiling. Non-radiative loss ΔE₃ is coupled to molecular
+    reorganization energy and cannot be independently tuned without changing the molecular
+    scaffold.
+  objective: Maximize power conversion efficiency (PCE) by jointly optimizing JSC
+    (via broader absorption) and VOC (via minimized total energy loss ΔE = ΔE₁ + ΔE₂
+    + ΔE₃), subject to the molecular design constraint that halogen choice shifts
+    frontier orbital levels.
+  regime: Small-molecule non-fullerene acceptor OPVs operating near 15–17% PCE, where
+    absorption is already substantial but further spectral broadening trades off against
+    voltage loss through LUMO energetics.
+  invariants: The radiative loss components ΔE₁ (~0.263 eV) and ΔE₂ (~0.065–0.074
+    eV) remain approximately constant across fluorinated and chlorinated variants;
+    only the non-radiative component ΔE₃ varies significantly with halogen identity.
 failed_attempts:
-- approach: Direct chlorination of IT-series acceptors (IT-4F → IT-4Cl) to broaden absorption
+- approach: Direct chlorination of IT-series acceptors (IT-4F → IT-4Cl) to broaden
+    absorption
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Replacing fluorine with chlorine in IT-4F to form IT-4Cl produced a 40 nm absorption
-    red-shift and increased JSC, but the 100 meV LUMO downshift caused a VOC loss that outweighed the
-    current gain, yielding no net PCE improvement — the chlorination benefit saturated because the voltage
-    penalty grew superlinearly with the LUMO shift.
+  why_it_failed: Replacing fluorine with chlorine in IT-4F to form IT-4Cl produced
+    a 40 nm absorption red-shift and increased JSC, but the 100 meV LUMO downshift
+    caused a VOC loss that outweighed the current gain, yielding no net PCE improvement
+    — the chlorination benefit saturated because the voltage penalty grew superlinearly
+    with the LUMO shift.
   span: s:006
-- approach: Halogenation as a general bandgap-narrowing strategy assuming LUMO downshift is the dominant
-    loss channel
+- approach: Halogenation as a general bandgap-narrowing strategy assuming LUMO downshift
+    is the dominant loss channel
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The established design rule treated LUMO downshift as the sole determinant of VOC loss,
-    ignoring that non-radiative energy loss ΔE₃ — which depends on reorganization energy and is not directly
-    observable from orbital energies alone — could independently compensate or dominate the voltage budget,
-    making the net VOC outcome non-identifiable from LUMO position alone.
+  why_it_failed: The established design rule treated LUMO downshift as the sole determinant
+    of VOC loss, ignoring that non-radiative energy loss ΔE₃ — which depends on reorganization
+    energy and is not directly observable from orbital energies alone — could independently
+    compensate or dominate the voltage budget, making the net VOC outcome non-identifiable
+    from LUMO position alone.
   span: s:028
 operator_interface:
   requires:
-  - A substitutable molecular scaffold with at least two competing substituent sites whose electronic
-    effects on frontier-orbital energies are known to shift in opposite directions relative to a loss
-    channel
-  - A measurable radiative-recombination proxy (e.g., electroluminescence quantum efficiency) that can
-    be used to decompose total energy loss into radiative and non-radiative additive components
-  - A substituent pair where the heavier substituent broadens the absorption spectrum but is expected
-    to downshift the acceptor level and thus reduce the thermodynamic voltage ceiling
+  - A substitutable molecular scaffold with at least two competing substituent sites
+    whose electronic effects on frontier-orbital energies are known to shift in opposite
+    directions relative to a loss channel
+  - A measurable radiative-recombination proxy (e.g., electroluminescence quantum
+    efficiency) that can be used to decompose total energy loss into radiative and
+    non-radiative additive components
+  - A substituent pair where the heavier substituent broadens the absorption spectrum
+    but is expected to downshift the acceptor level and thus reduce the thermodynamic
+    voltage ceiling
   produces:
-  - A molecular variant with simultaneously broadened absorption and reduced non-radiative loss, yielding
-    net improvement in both current and voltage outputs relative to the lighter-substituent baseline
-  - A quantified decomposition of total energy loss into radiative-above-gap, radiative-below-gap, and
-    non-radiative additive terms, enabling targeted further optimization of the dominant loss channel
+  - A molecular variant with simultaneously broadened absorption and reduced non-radiative
+    loss, yielding net improvement in both current and voltage outputs relative to
+    the lighter-substituent baseline
+  - A quantified decomposition of total energy loss into radiative-above-gap, radiative-below-gap,
+    and non-radiative additive terms, enabling targeted further optimization of the
+    dominant loss channel
   conflicts_with:
-  - When the substituent-induced reorganization-energy reduction is insufficient to compensate the frontier-orbital
-    downshift, the voltage penalty dominates and net efficiency drops
-  - When the molecular scaffold's dipole orientation or packing geometry does not support the steric and
-    electronic effects of the heavier substituent, the loss-reduction mechanism fails to activate
+  - When the substituent-induced reorganization-energy reduction is insufficient to
+    compensate the frontier-orbital downshift, the voltage penalty dominates and net
+    efficiency drops
+  - When the molecular scaffold's dipole orientation or packing geometry does not
+    support the steric and electronic effects of the heavier substituent, the loss-reduction
+    mechanism fails to activate
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A targeted single-site substitution on a molecular scaffold is chosen such that the
-    substituent simultaneously broadens the absorption spectrum (increasing current output) and reduces
-    a dominant non-radiative loss channel (increasing voltage output), where the loss reduction more than
-    compensates the expected thermodynamic penalty from the substituent''s electronic effect on frontier-orbital
-    energies.
+  abstract_form: 'A targeted single-site substitution on a molecular scaffold is chosen
+    such that the substituent simultaneously broadens the absorption spectrum (increasing
+    current output) and reduces a dominant non-radiative loss channel (increasing
+    voltage output), where the loss reduction more than compensates the expected thermodynamic
+    penalty from the substituent''s electronic effect on frontier-orbital energies.
 
     '
-  before_state: 'A molecular scaffold with a lighter substituent (e.g., fluorine) whose electronic structure
-    yields a known trade-off: heavier substitution would broaden absorption but lower the acceptor energy
-    level, reducing the maximum achievable voltage output.
+  before_state: 'A molecular scaffold with a lighter substituent (e.g., fluorine)
+    whose electronic structure yields a known trade-off: heavier substitution would
+    broaden absorption but lower the acceptor energy level, reducing the maximum achievable
+    voltage output.
 
     '
-  obstacle: 'The substituent''s electronic effect on frontier-orbital energies monotonically lowers the
-    thermodynamic voltage ceiling, so any gain in current from broader absorption is offset by voltage
-    loss, yielding no net improvement in the target figure of merit.
+  obstacle: 'The substituent''s electronic effect on frontier-orbital energies monotonically
+    lowers the thermodynamic voltage ceiling, so any gain in current from broader
+    absorption is offset by voltage loss, yielding no net improvement in the target
+    figure of merit.
 
     '
-  transformation: 'Replace the lighter substituent with a heavier one that induces a secondary structural/electronic
-    effect (reduced reorganization energy) which suppresses the dominant non-radiative loss channel by
-    a magnitude exceeding the frontier-orbital downshift penalty, thereby inverting the expected trade-off.
+  transformation: 'Replace the lighter substituent with a heavier one that induces
+    a secondary structural/electronic effect (reduced reorganization energy) which
+    suppresses the dominant non-radiative loss channel by a magnitude exceeding the
+    frontier-orbital downshift penalty, thereby inverting the expected trade-off.
 
     '
-  invariant_exploited: 'Additive decomposition of total energy loss into independent radiative and non-radiative
-    components, where the non-radiative component is logarithmically related to a measurable radiative-recombination
-    efficiency — allowing one loss channel to be reduced without affecting the others.
+  invariant_exploited: 'Additive decomposition of total energy loss into independent
+    radiative and non-radiative components, where the non-radiative component is logarithmically
+    related to a measurable radiative-recombination efficiency — allowing one loss
+    channel to be reduced without affecting the others.
 
     '
-  cost_paid: 'The frontier-orbital downshift (~100 meV) is still incurred; the net gain depends on the
-    non-radiative loss reduction (~24 meV) exceeding the effective voltage penalty after accounting for
-    the radiative loss floor. The substitution also imposes formulation constraints (solvent choice, blend-ratio
-    optimization) due to altered intermolecular packing.
+  cost_paid: 'The frontier-orbital downshift (~100 meV) is still incurred; the net
+    gain depends on the non-radiative loss reduction (~24 meV) exceeding the effective
+    voltage penalty after accounting for the radiative loss floor. The substitution
+    also imposes formulation constraints (solvent choice, blend-ratio optimization)
+    due to altered intermolecular packing.
 
     '
   preconditions:
-  - The molecular scaffold must possess a substituent site where the heavier substituent's steric/electronic
-    influence on molecular reorganization energy is significant enough to measurably reduce non-radiative
-    recombination.
-  - The radiative loss components (ΔE₁, ΔE₂) must remain approximately invariant under substitution so
-    that the non-radiative reduction is the dominant driver of the net loss change.
-  - A reliable experimental proxy for radiative recombination efficiency (e.g., EQE_EL) must be measurable
-    to confirm the loss decomposition.
+  - The molecular scaffold must possess a substituent site where the heavier substituent's
+    steric/electronic influence on molecular reorganization energy is significant
+    enough to measurably reduce non-radiative recombination.
+  - The radiative loss components (ΔE₁, ΔE₂) must remain approximately invariant under
+    substitution so that the non-radiative reduction is the dominant driver of the
+    net loss change.
+  - A reliable experimental proxy for radiative recombination efficiency (e.g., EQE_EL)
+    must be measurable to confirm the loss decomposition.
   failure_modes:
-  - If the substituent does not significantly alter reorganization energy, the non-radiative loss remains
-    unchanged and the frontier-orbital downshift dominates, reducing net efficiency.
-  - If the scaffold's geometry or dipole orientation prevents the heavier substituent from inducing favorable
-    packing or electronic coupling, the loss-reduction mechanism does not activate.
-  - If radiative loss components increase under substitution (e.g., due to altered oscillator strength
-    or bandgap narrowing), they may offset the non-radiative gain, canceling the net improvement.
+  - If the substituent does not significantly alter reorganization energy, the non-radiative
+    loss remains unchanged and the frontier-orbital downshift dominates, reducing
+    net efficiency.
+  - If the scaffold's geometry or dipole orientation prevents the heavier substituent
+    from inducing favorable packing or electronic coupling, the loss-reduction mechanism
+    does not activate.
+  - If radiative loss components increase under substitution (e.g., due to altered
+    oscillator strength or bandgap narrowing), they may offset the non-radiative gain,
+    canceling the net improvement.
 sources:
 - id: PMC-6555805
-  title: Over 16% efficiency organic photovoltaic cells enabled by a chlorinated acceptor with increased
-    open-circuit voltages
+  title: Over 16% efficiency organic photovoltaic cells enabled by a chlorinated acceptor
+    with increased open-circuit voltages
   url: https://doi.org/10.1038/s41467-019-10351-5
 solves:
 - P-over-16-efficiency-organic-photovoltaic-cells-enabled-by
@@ -182,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

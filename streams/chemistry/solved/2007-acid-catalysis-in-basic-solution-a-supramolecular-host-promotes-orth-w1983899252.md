@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W1983899252
 kind: solved_problem
-title: 'Acid Catalysis in Basic Solution: A Supramolecular Host Promotes Orthoformate Hydrolysis'
+title: 'Acid Catalysis in Basic Solution: A Supramolecular Host Promotes Orthoformate
+  Hydrolysis'
 year: 2007
 streams:
 - chemistry
@@ -12,139 +13,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3aa9558babf9d963407128941cab520d10b58db677aa5b4caab1ef4fcba3303e
-one_sentence_insight: A highly charged gallium-ligand cage with a hydrophobic cavity uses pure electrostatics
-  to stabilize protonated guests, enabling orthoformate hydrolysis at pH 11 with up to 890-fold acceleration.
-the_trick: The M₄L₆ assembly carries a 12⁻ overall charge from tetraanionic ligands and trivalent Ga³⁺
-  centers, creating a strongly electrostatic interior that thermodynamically stabilizes protonated guests
-  without relying on hydrogen bonding or covalent modification. This charge-rich cavity shifts the effective
-  pKa of encapsulated neutral substrates by enough units to drive mono-protonation even at pH 11, where
-  the substrate would otherwise remain inert. The protonated guest then undergoes rapid hydrolysis inside
+one_sentence_insight: A highly charged gallium-ligand cage with a hydrophobic cavity
+  uses pure electrostatics to stabilize protonated guests, enabling orthoformate hydrolysis
+  at pH 11 with up to 890-fold acceleration.
+the_trick: The M₄L₆ assembly carries a 12⁻ overall charge from tetraanionic ligands
+  and trivalent Ga³⁺ centers, creating a strongly electrostatic interior that thermodynamically
+  stabilizes protonated guests without relying on hydrogen bonding or covalent modification.
+  This charge-rich cavity shifts the effective pKa of encapsulated neutral substrates
+  by enough units to drive mono-protonation even at pH 11, where the substrate would
+  otherwise remain inert. The protonated guest then undergoes rapid hydrolysis inside
   the protected cavity before the product is ejected back to bulk solution.
-counterfactual: Without the cavity's electrostatic stabilization of protonated intermediates, orthoformates
-  remain exceedingly stable in neutral or basic solution and hydrolysis at pH 11 would be kinetically
-  negligible. Any host lacking sufficient internal charge density would fail to shift guest pKa enough
-  to activate the substrate under basic conditions.
+counterfactual: Without the cavity's electrostatic stabilization of protonated intermediates,
+  orthoformates remain exceedingly stable in neutral or basic solution and hydrolysis
+  at pH 11 would be kinetically negligible. Any host lacking sufficient internal charge
+  density would fail to shift guest pKa enough to activate the substrate under basic
+  conditions.
 enabling_conditions:
-- Tetrahedral M₄L₆ assembly with 12⁻ overall charge providing strong electrostatic interior
-- Cavity volume of 300–500 Å³ large enough to encapsulate orthoformate substrates but small enough to
-  exclude bulk water interference
-- Hydrophobic cavity interior that shields protonated guests from bulk hydroxide and favors electrostatic
-  guest stabilization
-- Substrate must be small enough to fit within the cavity and basic enough to be protonated by the electrostatic
-  environment
-- Absence of strongly competing guests (e.g., NEt₄⁺ with ΔG° = −6.20 kcal/mol) that would block the cavity
+- Tetrahedral M₄L₆ assembly with 12⁻ overall charge providing strong electrostatic
+  interior
+- Cavity volume of 300–500 Å³ large enough to encapsulate orthoformate substrates
+  but small enough to exclude bulk water interference
+- Hydrophobic cavity interior that shields protonated guests from bulk hydroxide and
+  favors electrostatic guest stabilization
+- Substrate must be small enough to fit within the cavity and basic enough to be protonated
+  by the electrostatic environment
+- Absence of strongly competing guests (e.g., NEt₄⁺ with ΔG° = −6.20 kcal/mol) that
+  would block the cavity
 problem_structure:
-  objects: 'A supramolecular host-guest system: a tetrahedral M₄L₆ metal-ligand cage (host) and orthoformate
-    ester substrates HC(OR)₃ (guests), plus proton donors (water) and competing cations (inhibitors).'
-  unknown: The effective pKa shift of encapsulated guests and the resulting catalytic rate enhancement
-    for orthoformate hydrolysis under basic conditions (pH 11).
-  constraints: The host cavity is finite (300–500 Å³), charge is purely electrostatic (no H-bonding or
-    covalent activation), substrate must fit sterically, and competing guests with higher binding affinity
-    block catalysis. The system operates far from acidic pH where orthoformates normally hydrolyze.
-  objective: Maximize rate acceleration of orthoformate hydrolysis at basic pH by thermodynamically stabilizing
-    the protonated transition-state-like intermediate within the host cavity, as quantified by kcat/kuncat
-    ratios.
-  regime: Dilute aqueous solution at pH 11.0 and 22 °C, with substrate concentrations spanning saturation
-    and sub-KM regimes, following Michaelis-Menten saturation kinetics.
-  invariants: The host assembly maintains its 12⁻ charge and tetrahedral geometry throughout catalysis;
-    the cavity volume and electrostatic potential are fixed structural properties; the total number of
-    encapsulation events is conserved (one substrate per cavity at a time).
+  objects: 'A supramolecular host-guest system: a tetrahedral M₄L₆ metal-ligand cage
+    (host) and orthoformate ester substrates HC(OR)₃ (guests), plus proton donors
+    (water) and competing cations (inhibitors).'
+  unknown: The effective pKa shift of encapsulated guests and the resulting catalytic
+    rate enhancement for orthoformate hydrolysis under basic conditions (pH 11).
+  constraints: The host cavity is finite (300–500 Å³), charge is purely electrostatic
+    (no H-bonding or covalent activation), substrate must fit sterically, and competing
+    guests with higher binding affinity block catalysis. The system operates far from
+    acidic pH where orthoformates normally hydrolyze.
+  objective: Maximize rate acceleration of orthoformate hydrolysis at basic pH by
+    thermodynamically stabilizing the protonated transition-state-like intermediate
+    within the host cavity, as quantified by kcat/kuncat ratios.
+  regime: Dilute aqueous solution at pH 11.0 and 22 °C, with substrate concentrations
+    spanning saturation and sub-KM regimes, following Michaelis-Menten saturation
+    kinetics.
+  invariants: The host assembly maintains its 12⁻ charge and tetrahedral geometry
+    throughout catalysis; the cavity volume and electrostatic potential are fixed
+    structural properties; the total number of encapsulation events is conserved (one
+    substrate per cavity at a time).
 failed_attempts:
-- approach: Synthetic supramolecular assemblies relying on hydrogen-bonding or ion-dipole interactions
-    for guest inclusion
+- approach: Synthetic supramolecular assemblies relying on hydrogen-bonding or ion-dipole
+    interactions for guest inclusion
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Synthetic hosts with available functional groups achieved only solution-state pKa shifts
-    of up to two pKa units (8–11), far short of the five-to-eight unit shifts that enzymes achieve, because
-    hydrogen-bonding and ion-dipole interactions could not isolate or replicate the purely electrostatic
-    stabilization needed to protonate neutral guests within a cavity.
+  why_it_failed: Synthetic hosts with available functional groups achieved only solution-state
+    pKa shifts of up to two pKa units (8–11), far short of the five-to-eight unit
+    shifts that enzymes achieve, because hydrogen-bonding and ion-dipole interactions
+    could not isolate or replicate the purely electrostatic stabilization needed to
+    protonate neutral guests within a cavity.
   span: s:004
-- approach: Attempts to isolate electrostatic versus covalent interaction contributions to substrate activation
-    in synthetic catalysts
+- approach: Attempts to isolate electrostatic versus covalent interaction contributions
+    to substrate activation in synthetic catalysts
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior synthetic catalysts conflated multiple interaction modes (H-bonding, ion-dipole,
-    covalent) making it impossible to determine whether electrostatic effects alone could drive mono-protonation
-    of neutral guests, and no system had demonstrated cavity-mediated pKa modification of bound substrates.
+  why_it_failed: Prior synthetic catalysts conflated multiple interaction modes (H-bonding,
+    ion-dipole, covalent) making it impossible to determine whether electrostatic
+    effects alone could drive mono-protonation of neutral guests, and no system had
+    demonstrated cavity-mediated pKa modification of bound substrates.
   span: s:003
-- approach: Enzyme-mimetic design using precise hydrogen-bonding networks to replicate natural pKa tuning
+- approach: Enzyme-mimetic design using precise hydrogen-bonding networks to replicate
+    natural pKa tuning
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Enzymes achieve dramatic pKa shifts through precisely positioned hydrogen-bonding networks
-    and electrostatic environments, but mimicking this strategy in synthetic host-guest systems proved
-    extremely challenging because synthetic assemblies lack the atomic-level geometric precision of enzyme
-    active sites.
+  why_it_failed: Enzymes achieve dramatic pKa shifts through precisely positioned
+    hydrogen-bonding networks and electrostatic environments, but mimicking this strategy
+    in synthetic host-guest systems proved extremely challenging because synthetic
+    assemblies lack the atomic-level geometric precision of enzyme active sites.
   span: s:002
 operator_interface:
   requires:
-  - A substrate bearing a basic site whose protonation is thermodynamically accessible via electrostatic
-    stabilization (not requiring covalent or H-bond modification)
-  - A confined cavity with net high charge density and hydrophobic interior capable of excluding bulk
-    solvation
-  - Substrate dimensions compatible with cavity volume (steric fit within confinement boundary)
-  - Bulk solution conditions (e.g., pH) under which the uncatalyzed reaction is kinetically negligible
+  - A substrate bearing a basic site whose protonation is thermodynamically accessible
+    via electrostatic stabilization (not requiring covalent or H-bond modification)
+  - A confined cavity with net high charge density and hydrophobic interior capable
+    of excluding bulk solvation
+  - Substrate dimensions compatible with cavity volume (steric fit within confinement
+    boundary)
+  - Bulk solution conditions (e.g., pH) under which the uncatalyzed reaction is kinetically
+    negligible
   produces:
-  - Effective pKa shift of encapsulated guest enabling protonation-driven reactivity under conditions
-    where bulk protonation is negligible
-  - Michaelis-Menten saturation kinetics with measurable k_cat enhancement (up to ~890-fold) over background
-    rate
-  - Competitive inhibition signature (Eadie-Hofstee y-intercept conservation) confirming cavity-mediated
-    mechanism
+  - Effective pKa shift of encapsulated guest enabling protonation-driven reactivity
+    under conditions where bulk protonation is negligible
+  - Michaelis-Menten saturation kinetics with measurable k_cat enhancement (up to
+    ~890-fold) over background rate
+  - Competitive inhibition signature (Eadie-Hofstee y-intercept conservation) confirming
+    cavity-mediated mechanism
   conflicts_with:
   - Substrate too large for cavity volume (steric exclusion)
-  - Competing guest with higher binding affinity occupies cavity (competitive inhibition blocks catalysis)
-  - Bulk conditions insufficiently basic to drive protonation equilibrium within cavity (thermodynamic
-    driving force absent)
+  - Competing guest with higher binding affinity occupies cavity (competitive inhibition
+    blocks catalysis)
+  - Bulk conditions insufficiently basic to drive protonation equilibrium within cavity
+    (thermodynamic driving force absent)
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'A highly-charged confined cavity selectively stabilizes a protonated intermediate of
-    a bound guest via electrostatic complementarity, shifting the guest''s effective pKa by several units
-    and enabling a reaction pathway that is kinetically inaccessible in the bulk environment.
+  abstract_form: 'A highly-charged confined cavity selectively stabilizes a protonated
+    intermediate of a bound guest via electrostatic complementarity, shifting the
+    guest''s effective pKa by several units and enabling a reaction pathway that is
+    kinetically inaccessible in the bulk environment.
 
     '
-  before_state: 'A neutral substrate in bulk solution at conditions where the reactive protonated form
-    is thermodynamically disfavored; the uncatalyzed reaction rate is negligibly slow because the activation
-    barrier to protonation is prohibitively high in the unconfined environment.
+  before_state: 'A neutral substrate in bulk solution at conditions where the reactive
+    protonated form is thermodynamically disfavored; the uncatalyzed reaction rate
+    is negligibly slow because the activation barrier to protonation is prohibitively
+    high in the unconfined environment.
 
     '
-  obstacle: 'The substrate''s basic site cannot be protonated under the prevailing bulk conditions (e.g.,
-    high pH), and no synthetic host has achieved sufficient pKa perturbation (>2 units) through available
-    non-covalent interactions to shift the protonation equilibrium into the reactive regime.
+  obstacle: 'The substrate''s basic site cannot be protonated under the prevailing
+    bulk conditions (e.g., high pH), and no synthetic host has achieved sufficient
+    pKa perturbation (>2 units) through available non-covalent interactions to shift
+    the protonation equilibrium into the reactive regime.
 
     '
-  transformation: 'Encapsulation of the neutral substrate into a confined, highly-charged cavity whose
-    electrostatic interior thermodynamically stabilizes the protonated (cationic) form of the guest, effectively
-    lowering the free energy of protonation by ~5 kcal/mol and shifting the local pKa by multiple units
-    relative to bulk.
+  transformation: 'Encapsulation of the neutral substrate into a confined, highly-charged
+    cavity whose electrostatic interior thermodynamically stabilizes the protonated
+    (cationic) form of the guest, effectively lowering the free energy of protonation
+    by ~5 kcal/mol and shifting the local pKa by multiple units relative to bulk.
 
     '
-  invariant_exploited: 'Electrostatic potential complementarity: the cavity''s net negative charge creates
-    a localized electrostatic environment that selectively stabilizes positive charge on the guest, exploiting
-    Coulombic energy gain without requiring directional hydrogen bonds or covalent modification—purely
-    charge-driven pKa perturbation.
+  invariant_exploited: 'Electrostatic potential complementarity: the cavity''s net
+    negative charge creates a localized electrostatic environment that selectively
+    stabilizes positive charge on the guest, exploiting Coulombic energy gain without
+    requiring directional hydrogen bonds or covalent modification—purely charge-driven
+    pKa perturbation.
 
     '
-  cost_paid: 'Substrate must sterically fit within the finite cavity volume (300–500 Å³); binding affinity
-    is finite (ΔG° ~ 5 kcal/mol), limiting saturation kinetics; competitive guests with higher affinity
-    can block catalysis; the host assembly itself requires multi-component synthesis and is sensitive
-    to conditions that disrupt metal-ligand coordination.
+  cost_paid: 'Substrate must sterically fit within the finite cavity volume (300–500
+    Å³); binding affinity is finite (ΔG° ~ 5 kcal/mol), limiting saturation kinetics;
+    competitive guests with higher affinity can block catalysis; the host assembly
+    itself requires multi-component synthesis and is sensitive to conditions that
+    disrupt metal-ligand coordination.
 
     '
   preconditions:
-  - Substrate possesses a basic site amenable to protonation (amine, orthoester oxygen, etc.)
+  - Substrate possesses a basic site amenable to protonation (amine, orthoester oxygen,
+    etc.)
   - Cavity volume exceeds substrate van der Waals volume with sufficient complementarity
-  - Cavity carries sufficient net charge to electrostatically stabilize the protonated guest form
-  - Bulk conditions are such that uncatalyzed protonation is thermodynamically or kinetically suppressed
+  - Cavity carries sufficient net charge to electrostatically stabilize the protonated
+    guest form
+  - Bulk conditions are such that uncatalyzed protonation is thermodynamically or
+    kinetically suppressed
   failure_modes:
   - Substrate exceeds cavity volume and cannot be encapsulated (steric exclusion)
-  - A competing guest with higher binding constant occupies the cavity, completely inhibiting catalysis
-  - Bulk proton activity is too low even within the cavity to drive the protonation equilibrium (insufficient
-    thermodynamic driving force)
-  - Host assembly disassembles under reaction conditions (e.g., competing ligands, pH extremes that degrade
-    metal-ligand bonds)
+  - A competing guest with higher binding constant occupies the cavity, completely
+    inhibiting catalysis
+  - Bulk proton activity is too low even within the cavity to drive the protonation
+    equilibrium (insufficient thermodynamic driving force)
+  - Host assembly disassembles under reaction conditions (e.g., competing ligands,
+    pH extremes that degrade metal-ligand bonds)
 sources:
 - id: W1983899252
-  title: 'Acid Catalysis in Basic Solution: A Supramolecular Host Promotes Orthoformate Hydrolysis'
+  title: 'Acid Catalysis in Basic Solution: A Supramolecular Host Promotes Orthoformate
+    Hydrolysis'
   url: https://doi.org/10.1126/science.1138748
 solves:
 - P-acid-catalysis-in-basic-solution-a-supramolecular-host-p
@@ -187,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

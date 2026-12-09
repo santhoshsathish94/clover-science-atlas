@@ -12,136 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: ec76ac82a35fd3a378729b0f661116d02c45c5a8df496c42a622c2c482e7073f
-one_sentence_insight: Wasserstein balls around empirical distributions turn robust hypothesis testing
-  into a tractable, data-driven convex program whose complexity is independent of observation dimension.
-the_trick: Replace the non-convex minimax risk (worst-case type-I and type-II errors over distributional
-  uncertainty sets) with a convex surrogate built from a generating function, then exploit the structural
-  insight that least favorable distributions are supported only on the observed data points. This collapses
-  the infinite-dimensional minimax problem into a finite-dimensional convex program whose size scales
-  with sample count, not observation dimension.
-counterfactual: Without Wasserstein uncertainty sets, robust detectors rely on parametric families like
-  ε-contamination that impose restrictive distributional assumptions and fail in multi-dimensional settings.
-  Without the convex relaxation and LFD support theorem, finding least favorable distributions in multi-dimensional
-  spaces remains computationally intractable.
+one_sentence_insight: Wasserstein balls around empirical distributions turn robust
+  hypothesis testing into a tractable, data-driven convex program whose complexity
+  is independent of observation dimension.
+the_trick: Replace the non-convex minimax risk (worst-case type-I and type-II errors
+  over distributional uncertainty sets) with a convex surrogate built from a generating
+  function, then exploit the structural insight that least favorable distributions
+  are supported only on the observed data points. This collapses the infinite-dimensional
+  minimax problem into a finite-dimensional convex program whose size scales with
+  sample count, not observation dimension.
+counterfactual: Without Wasserstein uncertainty sets, robust detectors rely on parametric
+  families like ε-contamination that impose restrictive distributional assumptions
+  and fail in multi-dimensional settings. Without the convex relaxation and LFD support
+  theorem, finding least favorable distributions in multi-dimensional spaces remains
+  computationally intractable.
 enabling_conditions:
-- Wasserstein metric of order 1 provides a natural, data-driven way to build uncertainty sets around empirical
-  distributions without parametric assumptions.
-- Generating-function convex surrogate yields a tight relaxation whose gap is characterized by an explicit
-  auxiliary function ψ.
-- Least favorable distributions are provably supported on observed data points, enabling finite-dimensional
-  reformulation.
+- Wasserstein metric of order 1 provides a natural, data-driven way to build uncertainty
+  sets around empirical distributions without parametric assumptions.
+- Generating-function convex surrogate yields a tight relaxation whose gap is characterized
+  by an explicit auxiliary function ψ.
+- Least favorable distributions are provably supported on observed data points, enabling
+  finite-dimensional reformulation.
 - Objective function is Lipschitz in ℓ₁ norm, making program complexity nearly sample-size-independent.
 problem_structure:
-  objects: Two probability distributions (null and alternative) on a multi-dimensional observation space,
-    each represented by an empirical distribution and expanded into a Wasserstein ball of radius θ_k.
-    A decision rule (test function) mapping observations to accept/reject.
-  unknown: The optimal decision rule (detector) φ* and the pair of least favorable distributions (LFDs)
-    P₁*, P₂* that jointly minimize worst-case risk.
-  constraints: Each distribution must lie within a Wasserstein ball of prescribed radius around its empirical
-    distribution. The detector must be a measurable function from observations to [0,1]. The Wasserstein
-    constraint translates to linear transport-cost constraints on the LFD mass distribution.
-  objective: Minimize the worst-case (minimax) sum of type-I and type-II error probabilities over all
-    distributions in the respective uncertainty sets, approximated via a convex surrogate with a known
-    relaxation gap.
-  regime: Finite-sample regime with multi-dimensional observations; complexity is independent of dimension
-    d and nearly sample-size-independent when the objective is Lipschitz in ℓ₁ norm.
-  invariants: The relaxation gap ψ(ε) is determined solely by the choice of generating function and is
-    independent of dimension. The LFD support property (mass only on observed data points) is invariant
-    to the dimension of the observation space.
+  objects: Two probability distributions (null and alternative) on a multi-dimensional
+    observation space, each represented by an empirical distribution and expanded
+    into a Wasserstein ball of radius θ_k. A decision rule (test function) mapping
+    observations to accept/reject.
+  unknown: The optimal decision rule (detector) φ* and the pair of least favorable
+    distributions (LFDs) P₁*, P₂* that jointly minimize worst-case risk.
+  constraints: Each distribution must lie within a Wasserstein ball of prescribed
+    radius around its empirical distribution. The detector must be a measurable function
+    from observations to [0,1]. The Wasserstein constraint translates to linear transport-cost
+    constraints on the LFD mass distribution.
+  objective: Minimize the worst-case (minimax) sum of type-I and type-II error probabilities
+    over all distributions in the respective uncertainty sets, approximated via a
+    convex surrogate with a known relaxation gap.
+  regime: Finite-sample regime with multi-dimensional observations; complexity is
+    independent of dimension d and nearly sample-size-independent when the objective
+    is Lipschitz in ℓ₁ norm.
+  invariants: The relaxation gap ψ(ε) is determined solely by the choice of generating
+    function and is independent of dimension. The LFD support property (mass only
+    on observed data points) is invariant to the dimension of the observation space.
 failed_attempts:
 - approach: Parametric uncertainty sets (ε-contamination)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: ε-contamination sets assume specific distributional forms and impose restrictive requirements
-    on the families considered, preventing a data-driven approach that lets the data speak for itself.
+  why_it_failed: ε-contamination sets assume specific distributional forms and impose
+    restrictive requirements on the families considered, preventing a data-driven
+    approach that lets the data speak for itself.
   span: s:013
 - approach: One-dimensional robust detection methods
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior robust detectors were typically limited to one-dimensional settings, leaving multi-dimensional
-    cases as open questions with no efficient computational methods for finding least favorable distributions.
+  why_it_failed: Prior robust detectors were typically limited to one-dimensional
+    settings, leaving multi-dimensional cases as open questions with no efficient
+    computational methods for finding least favorable distributions.
   span: s:005
 - approach: Convex relaxations using exponential loss functions
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Exponential loss functions used in earlier convex relaxations produced larger relaxation
-    gaps compared to the generating-function approach, yielding looser bounds on the true minimax risk.
+  why_it_failed: Exponential loss functions used in earlier convex relaxations produced
+    larger relaxation gaps compared to the generating-function approach, yielding
+    looser bounds on the true minimax risk.
   span: s:013
 - approach: Direct minimax optimization without structural insight into LFDs
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The minimax formulation over infinite-dimensional distribution spaces was intractable
-    without knowing that least favorable distributions are supported on observed data points, which is
-    the key structural insight enabling finite-dimensional reformulation.
+  why_it_failed: The minimax formulation over infinite-dimensional distribution spaces
+    was intractable without knowing that least favorable distributions are supported
+    on observed data points, which is the key structural insight enabling finite-dimensional
+    reformulation.
   span: s:024
 operator_interface:
   requires:
-  - Observed samples from each hypothesis class forming empirical distributions in a metric space with
-    a well-defined order-1 Wasserstein distance
-  - A generating function (convex surrogate) with a known relaxation-gap characterization ψ
+  - Observed samples from each hypothesis class forming empirical distributions in
+    a metric space with a well-defined order-1 Wasserstein distance
+  - A generating function (convex surrogate) with a known relaxation-gap characterization
+    ψ
   - A loss/objective that is Lipschitz in the ℓ₁ norm for dimension-independent complexity
   produces:
-  - A nearly-optimal robust decision rule as the solution of a finite-dimensional convex program whose
-    complexity is independent of observation dimension
-  - Least favorable distributions supported on observed data points, yielding interpretable worst-case
-    distributions
+  - A nearly-optimal robust decision rule as the solution of a finite-dimensional
+    convex program whose complexity is independent of observation dimension
+  - Least favorable distributions supported on observed data points, yielding interpretable
+    worst-case distributions
   - A certified risk bound ψ(ε) relating surrogate risk to true minimax risk ε
   conflicts_with:
-  - Observation spaces with complex geometry where Wasserstein balls fail to capture relevant distributional
-    perturbations
+  - Observation spaces with complex geometry where Wasserstein balls fail to capture
+    relevant distributional perturbations
   - Non-Lipschitz objectives where convex program complexity becomes sample-size-dependent
-  - Settings requiring exact (not safe-approximate) minimax optimality, where the relaxation gap ψ is
-    large
+  - Settings requiring exact (not safe-approximate) minimax optimality, where the
+    relaxation gap ψ is large
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'A non-convex minimax decision problem over distributional uncertainty sets is transformed
-    into a finite-dimensional convex program by (1) replacing indicator losses with a generating-function
-    convex surrogate, (2) proving that least favorable distributions are supported on observed data points,
-    and (3) reformulating the inner maximization as a convex optimization whose dimension is independent
+  abstract_form: 'A non-convex minimax decision problem over distributional uncertainty
+    sets is transformed into a finite-dimensional convex program by (1) replacing
+    indicator losses with a generating-function convex surrogate, (2) proving that
+    least favorable distributions are supported on observed data points, and (3) reformulating
+    the inner maximization as a convex optimization whose dimension is independent
     of the observation space.
 
     '
-  before_state: 'A minimax hypothesis-testing (or decision) problem where the decision-maker faces two
-    uncertainty sets of distributions, each centered on an empirical distribution via a Wasserstein ball,
-    and must find a decision rule minimizing worst-case risk over both sets simultaneously.
+  before_state: 'A minimax hypothesis-testing (or decision) problem where the decision-maker
+    faces two uncertainty sets of distributions, each centered on an empirical distribution
+    via a Wasserstein ball, and must find a decision rule minimizing worst-case risk
+    over both sets simultaneously.
 
     '
-  obstacle: 'The minimax formulation is non-convex in the joint space of decision rules and distributions;
-    parametric uncertainty sets (e.g., ε-contamination) impose restrictive distributional assumptions
-    and fail in multi-dimensional settings; finding least favorable distributions over nonparametric uncertainty
-    sets lacks efficient computational structure.
+  obstacle: 'The minimax formulation is non-convex in the joint space of decision
+    rules and distributions; parametric uncertainty sets (e.g., ε-contamination) impose
+    restrictive distributional assumptions and fail in multi-dimensional settings;
+    finding least favorable distributions over nonparametric uncertainty sets lacks
+    efficient computational structure.
 
     '
-  transformation: 'Replace the indicator loss with a generating function to obtain a convex surrogate
-    risk; prove that the infimum over decision rules and supremum over distributions can be interchanged
-    (minimax theorem); show that least favorable distributions are discrete measures supported on observed
-    data points; reformulate the resulting problem as a finite-dimensional convex program with linear
-    constraints encoding the Wasserstein ball geometry.
+  transformation: 'Replace the indicator loss with a generating function to obtain
+    a convex surrogate risk; prove that the infimum over decision rules and supremum
+    over distributions can be interchanged (minimax theorem); show that least favorable
+    distributions are discrete measures supported on observed data points; reformulate
+    the resulting problem as a finite-dimensional convex program with linear constraints
+    encoding the Wasserstein ball geometry.
 
     '
-  invariant_exploited: 'The Radon-Nikodym derivative structure of the optimal detector for simple hypotheses
-    reduces the decision rule to a function of the likelihood ratio between the two least favorable distributions;
-    the Wasserstein ball constraint admits a dual representation as a linear constraint on transport plans,
-    enabling convexity.
+  invariant_exploited: 'The Radon-Nikodym derivative structure of the optimal detector
+    for simple hypotheses reduces the decision rule to a function of the likelihood
+    ratio between the two least favorable distributions; the Wasserstein ball constraint
+    admits a dual representation as a linear constraint on transport plans, enabling
+    convexity.
 
     '
-  cost_paid: 'A relaxation gap ψ(ε) between the surrogate risk and the true minimax risk (tight for Hellinger,
-    looser for other divergences); the choice of Wasserstein ball radii θ_k requires external calibration;
-    computational cost scales with sample size for non-Lipschitz objectives.
+  cost_paid: 'A relaxation gap ψ(ε) between the surrogate risk and the true minimax
+    risk (tight for Hellinger, looser for other divergences); the choice of Wasserstein
+    ball radii θ_k requires external calibration; computational cost scales with sample
+    size for non-Lipschitz objectives.
 
     '
   preconditions:
-  - Empirical distributions are available from observed samples in a metric space supporting order-1 Wasserstein
-    distance
+  - Empirical distributions are available from observed samples in a metric space
+    supporting order-1 Wasserstein distance
   - A generating function with known relaxation-gap characterization is chosen
-  - The loss/objective is Lipschitz in ℓ₁ norm for dimension-independent complexity guarantees
+  - The loss/objective is Lipschitz in ℓ₁ norm for dimension-independent complexity
+    guarantees
   failure_modes:
-  - Non-Lipschitz objectives cause the convex program complexity to scale with sample size, negating the
-    dimension-independence guarantee
-  - Poorly chosen Wasserstein radii yield either overly conservative or under-protected detectors
-  - Complex observation geometries where Wasserstein balls do not capture the relevant distributional
-    perturbations (e.g., manifold-supported distributions)
-  - Large relaxation gap ψ for divergences far from Hellinger, making the safe approximation suboptimal
+  - Non-Lipschitz objectives cause the convex program complexity to scale with sample
+    size, negating the dimension-independence guarantee
+  - Poorly chosen Wasserstein radii yield either overly conservative or under-protected
+    detectors
+  - Complex observation geometries where Wasserstein balls do not capture the relevant
+    distributional perturbations (e.g., manifold-supported distributions)
+  - Large relaxation gap ψ for divergences far from Hellinger, making the safe approximation
+    suboptimal
 sources:
 - id: ARXIV-1805.10611
   title: Robust Hypothesis Testing Using Wasserstein Uncertainty Sets
@@ -189,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

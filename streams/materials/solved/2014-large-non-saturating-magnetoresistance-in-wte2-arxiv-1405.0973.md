@@ -12,142 +12,166 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 87a264c795bf7effea50b5a4c8b520ddd6e8d79ff706a7c4d71916a16a1863b9
-one_sentence_insight: WTe₂, a non-magnetic layered semimetal with one-dimensional tungsten chains, exhibits
-  a colossal non-saturating magnetoresistance of 452,700% at 4.5 K in 14.7 T.
-the_trick: The distorted orthorhombic crystal structure creates small, compensated electron and hole pockets
-  aligned along the Γ–X direction (the tungsten chain direction), so that when current flows along the
-  *a*-axis and the magnetic field is applied perpendicular to the conducting planes (along *c*), Lorentz-force-driven
-  carrier compensation produces a colossal unsaturating resistance increase. The low-temperature Br₂ vapor
-  transport growth (750 °C → 650 °C gradient) preserves the extremely high crystalline quality (RRR ≈
-  370) needed for the effect to manifest at macroscopic scale.
-counterfactual: If WTe₂ had crystallized in the undistorted hexagonal MoS₂ structure without tungsten
-  chain formation, the electronic structure would lack the one-dimensional anisotropy of the Fermi surface
-  pockets, and the extreme directional dependence of the magnetoresistance — which drops by more than
-  90% when the field is rotated away from the *c*-axis — would not exist.
+one_sentence_insight: WTe₂, a non-magnetic layered semimetal with one-dimensional
+  tungsten chains, exhibits a colossal non-saturating magnetoresistance of 452,700%
+  at 4.5 K in 14.7 T.
+the_trick: The distorted orthorhombic crystal structure creates small, compensated
+  electron and hole pockets aligned along the Γ–X direction (the tungsten chain direction),
+  so that when current flows along the *a*-axis and the magnetic field is applied
+  perpendicular to the conducting planes (along *c*), Lorentz-force-driven carrier
+  compensation produces a colossal unsaturating resistance increase. The low-temperature
+  Br₂ vapor transport growth (750 °C → 650 °C gradient) preserves the extremely high
+  crystalline quality (RRR ≈ 370) needed for the effect to manifest at macroscopic
+  scale.
+counterfactual: If WTe₂ had crystallized in the undistorted hexagonal MoS₂ structure
+  without tungsten chain formation, the electronic structure would lack the one-dimensional
+  anisotropy of the Fermi surface pockets, and the extreme directional dependence
+  of the magnetoresistance — which drops by more than 90% when the field is rotated
+  away from the *c*-axis — would not exist.
 enabling_conditions:
-- Distorted orthorombic crystal structure creating structurally one-dimensional tungsten chains along
-  the a-axis
-- Compensated semimetallic electronic structure with small electron and hole pockets along the Γ–X direction
-- High crystal quality achieved via low-temperature Br₂ vapor transport growth (RRR ≈ 370)
-- Specific measurement geometry with current along a-axis and field along c-axis to maximize the effect
+- Distorted orthorombic crystal structure creating structurally one-dimensional tungsten
+  chains along the a-axis
+- Compensated semimetallic electronic structure with small electron and hole pockets
+  along the Γ–X direction
+- High crystal quality achieved via low-temperature Br₂ vapor transport growth (RRR
+  ≈ 370)
+- Specific measurement geometry with current along a-axis and field along c-axis to
+  maximize the effect
 problem_structure:
-  objects: Layered transition-metal dichalcogenide single crystals (WTe₂) with orthorhombic symmetry,
-    characterized by resistivity tensor components ρ(H) under applied magnetic field H, Fermi surface
-    electron and hole pockets, and crystallographic axes a, b, c.
-  unknown: The magnitude, field dependence, and directional anisotropy of the positive magnetoresistance
-    ratio MR = [ρ(H) − ρ(0)] / ρ(0) as a function of field strength, temperature, and field orientation
-    relative to crystal axes.
-  constraints: Non-magnetic material (no ferromagnetic ordering), semimetallic (not semiconducting), compensated
-    electron-hole pockets required, crystal quality (RRR) must be high enough to avoid defect-dominated
-    scattering, and the effect is maximized only for specific current-field geometries tied to the orthorhombic
-    symmetry.
-  objective: Identify and characterize a non-magnetic material exhibiting positive magnetoresistance orders
-    of magnitude larger than conventional metals or even CMR materials, and determine the scaling law
-    ρ(H)/ρ(0) ∝ H^m and its directional dependence.
-  regime: Low-temperature (0.4–300 K), high-field (up to 45 T), clean crystalline semimetal regime where
-    phonon scattering is suppressed and quantum oscillations (Shubnikov–de Haas) are observable.
-  invariants: Orthorhombic crystal symmetry (no structural phase transition upon cooling), compensated
-    carrier density (electron and hole pockets), one-dimensional chain geometry along the a-axis, and
-    the power-law scaling of MR with field exponent m in distinct field regimes.
+  objects: Layered transition-metal dichalcogenide single crystals (WTe₂) with orthorhombic
+    symmetry, characterized by resistivity tensor components ρ(H) under applied magnetic
+    field H, Fermi surface electron and hole pockets, and crystallographic axes a,
+    b, c.
+  unknown: The magnitude, field dependence, and directional anisotropy of the positive
+    magnetoresistance ratio MR = [ρ(H) − ρ(0)] / ρ(0) as a function of field strength,
+    temperature, and field orientation relative to crystal axes.
+  constraints: Non-magnetic material (no ferromagnetic ordering), semimetallic (not
+    semiconducting), compensated electron-hole pockets required, crystal quality (RRR)
+    must be high enough to avoid defect-dominated scattering, and the effect is maximized
+    only for specific current-field geometries tied to the orthorhombic symmetry.
+  objective: Identify and characterize a non-magnetic material exhibiting positive
+    magnetoresistance orders of magnitude larger than conventional metals or even
+    CMR materials, and determine the scaling law ρ(H)/ρ(0) ∝ H^m and its directional
+    dependence.
+  regime: Low-temperature (0.4–300 K), high-field (up to 45 T), clean crystalline
+    semimetal regime where phonon scattering is suppressed and quantum oscillations
+    (Shubnikov–de Haas) are observable.
+  invariants: Orthorhombic crystal symmetry (no structural phase transition upon cooling),
+    compensated carrier density (electron and hole pockets), one-dimensional chain
+    geometry along the a-axis, and the power-law scaling of MR with field exponent
+    m in distinct field regimes.
 failed_attempts:
-- approach: Relying on magnetic ordering to achieve large positive magnetoresistance (GMR in thin-film
-    metals, CMR in manganese perovskites)
+- approach: Relying on magnetic ordering to achieve large positive magnetoresistance
+    (GMR in thin-film metals, CMR in manganese perovskites)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: GMR and CMR effects require magnetic compounds or thin-film multilayer architectures,
-    which limits their applicability and does not address the goal of finding a non-magnetic material
-    with equally large or larger magnetoresistance.
+  why_it_failed: GMR and CMR effects require magnetic compounds or thin-film multilayer
+    architectures, which limits their applicability and does not address the goal
+    of finding a non-magnetic material with equally large or larger magnetoresistance.
   span: s:003
 - approach: Using high-mobility semiconductors where MR scales as (1 + μH²)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: In single-carrier semiconductors, MR scales quadratically with mobility and field, so
-    only extremely high-mobility samples show relatively large effects, and even then the maximum reported
-    was about 350% in silver chalcogenides — far below what a non-magnetic metal could theoretically achieve.
+  why_it_failed: In single-carrier semiconductors, MR scales quadratically with mobility
+    and field, so only extremely high-mobility samples show relatively large effects,
+    and even then the maximum reported was about 350% in silver chalcogenides — far
+    below what a non-magnetic metal could theoretically achieve.
   span: s:003
-- approach: Assuming large positive MR in non-magnetic metals is fundamentally limited to a few percent
+- approach: Assuming large positive MR in non-magnetic metals is fundamentally limited
+    to a few percent
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The conventional wisdom held that non-magnetic metals could only show a few percent positive
-    MR, overlooking the possibility that a compensated semimetal with one-dimensional Fermi surface topology
-    and extreme crystalline anisotropy could produce an effect orders of magnitude larger.
+  why_it_failed: The conventional wisdom held that non-magnetic metals could only
+    show a few percent positive MR, overlooking the possibility that a compensated
+    semimetal with one-dimensional Fermi surface topology and extreme crystalline
+    anisotropy could produce an effect orders of magnitude larger.
   span: s:005
 operator_interface:
   requires:
-  - A crystalline solid whose band structure hosts compensated electron and hole pockets of comparable
-    density near the Fermi level
-  - A structural distortion that aligns those pockets along a preferred crystallographic axis (quasi-1D
-    chain direction)
-  - High crystalline quality (high residual-resistivity ratio) so that carrier mean free paths exceed
-    the inter-pocket spacing
-  - Anisotropic Fermi-surface geometry enabling directional selectivity of the transport response
+  - A crystalline solid whose band structure hosts compensated electron and hole pockets
+    of comparable density near the Fermi level
+  - A structural distortion that aligns those pockets along a preferred crystallographic
+    axis (quasi-1D chain direction)
+  - High crystalline quality (high residual-resistivity ratio) so that carrier mean
+    free paths exceed the inter-pocket spacing
+  - Anisotropic Fermi-surface geometry enabling directional selectivity of the transport
+    response
   produces:
-  - A large, non-saturating positive magnetoresistance whose magnitude scales as a power law in field
-    strength with exponent > 1
-  - Extreme directional anisotropy in the magnetoresistance, maximal when field is perpendicular to the
-    conducting planes
+  - A large, non-saturating positive magnetoresistance whose magnitude scales as a
+    power law in field strength with exponent > 1
+  - Extreme directional anisotropy in the magnetoresistance, maximal when field is
+    perpendicular to the conducting planes
   - A field-dependent crossover temperature separating phonon-dominated from magnetotransport-dominated
     regimes
   conflicts_with:
-  - If the Fermi level shifts away from the compensated semimetallic crossing point (via doping, strain,
-    or gating), electron-hole balance is broken and the non-saturating regime collapses
-  - If crystal defects reduce the residual-resistivity ratio below a threshold, carrier scattering overwhelms
-    the compensation mechanism
-  - If the structural distortion is absent (undistorted parent structure), the quasi-1D Fermi-surface
-    anisotropy vanishes and directional selectivity is lost
+  - If the Fermi level shifts away from the compensated semimetallic crossing point
+    (via doping, strain, or gating), electron-hole balance is broken and the non-saturating
+    regime collapses
+  - If crystal defects reduce the residual-resistivity ratio below a threshold, carrier
+    scattering overwhelms the compensation mechanism
+  - If the structural distortion is absent (undistorted parent structure), the quasi-1D
+    Fermi-surface anisotropy vanishes and directional selectivity is lost
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: compensated_semimetallic_carrier_cancellation
-  abstract_form: 'A compensated two-carrier system with near-equal densities of opposite-sign charge carriers,
-    arranged in an anisotropic band geometry, produces a super-linear, non-saturating increase in dissipative
-    resistance under an external field applied along the symmetry axis of the anisotropy.
+  abstract_form: 'A compensated two-carrier system with near-equal densities of opposite-sign
+    charge carriers, arranged in an anisotropic band geometry, produces a super-linear,
+    non-saturating increase in dissipative resistance under an external field applied
+    along the symmetry axis of the anisotropy.
 
     '
-  before_state: 'A crystalline solid with a distorted layered structure hosting small, compensated electron
-    and hole Fermi-surface pockets aligned along a preferred axis, yielding low baseline resistivity from
-    balanced carrier contributions.
+  before_state: 'A crystalline solid with a distorted layered structure hosting small,
+    compensated electron and hole Fermi-surface pockets aligned along a preferred
+    axis, yielding low baseline resistivity from balanced carrier contributions.
 
     '
-  obstacle: 'In conventional single-carrier metals, positive magnetoresistance is bounded to a few percent
-    because the Lorentz force deflects carriers into edge states quickly; in semiconductors it scales
-    as (1 + μH²) and requires high mobility. No known non-magnetic, non-semiconducting system achieves
-    orders-of-magnitude larger positive magnetoresistance without magnetic ordering.
+  obstacle: 'In conventional single-carrier metals, positive magnetoresistance is
+    bounded to a few percent because the Lorentz force deflects carriers into edge
+    states quickly; in semiconductors it scales as (1 + μH²) and requires high mobility.
+    No known non-magnetic, non-semiconducting system achieves orders-of-magnitude
+    larger positive magnetoresistance without magnetic ordering.
 
     '
-  transformation: 'Exploit the structural distortion to create a compensated semimetallic band structure
-    with quasi-1D Fermi-surface pockets. Apply an external field perpendicular to the conducting planes
-    so that Lorentz-force-driven open or compensated orbits prevent saturation, yielding a power-law-in-field
-    resistance increase whose exponent exceeds unity.
+  transformation: 'Exploit the structural distortion to create a compensated semimetallic
+    band structure with quasi-1D Fermi-surface pockets. Apply an external field perpendicular
+    to the conducting planes so that Lorentz-force-driven open or compensated orbits
+    prevent saturation, yielding a power-law-in-field resistance increase whose exponent
+    exceeds unity.
 
     '
-  invariant_exploited: 'Exact electron-hole density compensation (n_e ≈ n_h) ensures that the Hall field
-    cancels, forcing the longitudinal resistivity to grow without the usual saturation; the structural
-    anisotropy (quasi-1D chain alignment) locks the compensated pockets along a single crystallographic
-    direction, making the effect maximally directional.
+  invariant_exploited: 'Exact electron-hole density compensation (n_e ≈ n_h) ensures
+    that the Hall field cancels, forcing the longitudinal resistivity to grow without
+    the usual saturation; the structural anisotropy (quasi-1D chain alignment) locks
+    the compensated pockets along a single crystallographic direction, making the
+    effect maximally directional.
 
     '
-  cost_paid: 'Requires ultra-high crystal quality (RRR ≈ 370) achieved through slow, low-temperature vapor-transport
-    growth; the effect is strongly anisotropic (>90% suppression when field is rotated away from the symmetry
-    axis); the exact microscopic mechanism of non-saturation remains unidentified, so predictive control
-    over field-range or temperature-range of the effect is not available.
+  cost_paid: 'Requires ultra-high crystal quality (RRR ≈ 370) achieved through slow,
+    low-temperature vapor-transport growth; the effect is strongly anisotropic (>90%
+    suppression when field is rotated away from the symmetry axis); the exact microscopic
+    mechanism of non-saturation remains unidentified, so predictive control over field-range
+    or temperature-range of the effect is not available.
 
     '
   preconditions:
-  - Compensated semimetallic electronic structure with electron and hole pocket densities within a narrow
-    window of exact balance
-  - Structural distortion producing quasi-1D Fermi-surface anisotropy along a specific crystallographic
-    axis
-  - High crystalline perfection (defect density low enough to sustain long carrier mean free paths)
+  - Compensated semimetallic electronic structure with electron and hole pocket densities
+    within a narrow window of exact balance
+  - Structural distortion producing quasi-1D Fermi-surface anisotropy along a specific
+    crystallographic axis
+  - High crystalline perfection (defect density low enough to sustain long carrier
+    mean free paths)
   - Fermi level pinned near the band-crossing points that define the compensated pockets
   failure_modes:
-  - Fermi-level shift (doping, strain, gating) breaks electron-hole compensation, collapsing the non-saturating
-    regime
-  - Crystal defects or grain boundaries reduce mean free path below the compensation length scale, degrading
-    the effect
-  - Field orientation rotated away from the symmetry axis suppresses the effect by >90%
-  - Elevated growth temperature introduces defects that lower RRR and destroy the magnetoresistance
-  - At very high fields the power-law exponent changes (from ~1.96 to ~1.56), indicating a crossover to
-    a different scattering regime not captured by a single mechanism
+  - Fermi-level shift (doping, strain, gating) breaks electron-hole compensation,
+    collapsing the non-saturating regime
+  - Crystal defects or grain boundaries reduce mean free path below the compensation
+    length scale, degrading the effect
+  - Field orientation rotated away from the symmetry axis suppresses the effect by
+    >90%
+  - Elevated growth temperature introduces defects that lower RRR and destroy the
+    magnetoresistance
+  - At very high fields the power-law exponent changes (from ~1.96 to ~1.56), indicating
+    a crossover to a different scattering regime not captured by a single mechanism
 sources:
 - id: ARXIV-1405.0973
   title: Large, non-saturating magnetoresistance in WTe2
@@ -190,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

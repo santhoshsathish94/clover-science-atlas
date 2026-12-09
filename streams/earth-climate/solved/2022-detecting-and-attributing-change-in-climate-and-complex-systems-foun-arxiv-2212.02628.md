@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2212.02628
 kind: solved_problem
-title: 'Detecting and Attributing Change in Climate and Complex Systems: Foundations, Green''s Functions,
-  and Nonlinear Fingerprints'
+title: 'Detecting and Attributing Change in Climate and Complex Systems: Foundations,
+  Green''s Functions, and Nonlinear Fingerprints'
 year: 2022
 streams:
 - earth-climate
@@ -13,138 +13,153 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 709a19a2f565966393c2cc0142785291e4ea6115178e8a3191c41d5de0382105
-one_sentence_insight: Optimal Fingerprinting in climate detection and attribution is rigorously derivable
-  from linear response theory, where causal Green's functions link forcings to observed signals.
-the_trick: 'Model the climate as a stochastic differential equation with time-dependent forcings, then
-  identify each fingerprint as the convolution of a causal Green''s function with the specific forcing
-  modulation. This grounds the empirical regression weights in physics: in a perfect model the scaling
-  factors must equal one, and second-order Green''s function corrections extend the method to nonlinear
-  interacting forcings.'
-counterfactual: Without the LRT derivation, OFM rests on empirical justification and strong assumptions
-  linking climate change to variability, risking underestimated uncertainties and invalid attribution
-  when forcings interact nonlinearly or the system nears tipping points.
+one_sentence_insight: Optimal Fingerprinting in climate detection and attribution
+  is rigorously derivable from linear response theory, where causal Green's functions
+  link forcings to observed signals.
+the_trick: 'Model the climate as a stochastic differential equation with time-dependent
+  forcings, then identify each fingerprint as the convolution of a causal Green''s
+  function with the specific forcing modulation. This grounds the empirical regression
+  weights in physics: in a perfect model the scaling factors must equal one, and second-order
+  Green''s function corrections extend the method to nonlinear interacting forcings.'
+counterfactual: Without the LRT derivation, OFM rests on empirical justification and
+  strong assumptions linking climate change to variability, risking underestimated
+  uncertainties and invalid attribution when forcings interact nonlinearly or the
+  system nears tipping points.
 enabling_conditions:
-- Climate dynamics are well-approximated by a d-dimensional Itô SDE with additive or multiplicative time-dependent
-  forcings
-- Causal Green's functions can be estimated from ensemble climate model simulations with selective forcing
-  applications
-- The system operates sufficiently far from criticality that the spectral gap remains positive and exponential
-  decay of response holds
-- Linear response theory applies, meaning first-order perturbation in the forcing captures the dominant
-  signal
+- Climate dynamics are well-approximated by a d-dimensional Itô SDE with additive
+  or multiplicative time-dependent forcings
+- Causal Green's functions can be estimated from ensemble climate model simulations
+  with selective forcing applications
+- The system operates sufficiently far from criticality that the spectral gap remains
+  positive and exponential decay of response holds
+- Linear response theory applies, meaning first-order perturbation in the forcing
+  captures the dominant signal
 problem_structure:
-  objects: Multidimensional climate state vector evolving under an Itô SDE; causal Green's functions G^p_Ψ
-    encoding the system's impulse response to forcing p; time-modulated forcings g_p(t); observed anomaly
-    signals Y_k(t); scaling factors β_p; residual noise R_k representing internal variability.
-  unknown: The scaling factors β_p that weight each forcing's fingerprint in explaining the observed climate
-    anomaly, and whether the linear decomposition is sufficient or nonlinear interaction fingerprints
-    are needed.
-  constraints: Fingerprints must be constructed as causal convolutions (Green's function times forcing
-    modulation); in a perfect model scenario β_p must equal unity; the residual R_k must capture only
-    unforced natural variability; the spectral gap γ must remain positive for exponential Green's function
-    decay.
-  objective: Rigorously derive the structural equation of OFM from first principles, estimate β_p with
-    calibrated uncertainties, and detect when nonlinear corrections or tipping-point warnings are necessary.
-  regime: Multiscale stochastic climate system observed over decadal-to-centennial timescales; linear
-    response regime away from criticality, with a nonlinear extension for near-tipping-point scenarios
-    where the spectral gap approaches zero.
-  invariants: Causality of Green's functions (response only follows forcing); unitarity of β_p under perfect
-    model conditions; the decomposition of total response into forced signal plus unforced residual variability.
+  objects: Multidimensional climate state vector evolving under an Itô SDE; causal
+    Green's functions G^p_Ψ encoding the system's impulse response to forcing p; time-modulated
+    forcings g_p(t); observed anomaly signals Y_k(t); scaling factors β_p; residual
+    noise R_k representing internal variability.
+  unknown: The scaling factors β_p that weight each forcing's fingerprint in explaining
+    the observed climate anomaly, and whether the linear decomposition is sufficient
+    or nonlinear interaction fingerprints are needed.
+  constraints: Fingerprints must be constructed as causal convolutions (Green's function
+    times forcing modulation); in a perfect model scenario β_p must equal unity; the
+    residual R_k must capture only unforced natural variability; the spectral gap
+    γ must remain positive for exponential Green's function decay.
+  objective: Rigorously derive the structural equation of OFM from first principles,
+    estimate β_p with calibrated uncertainties, and detect when nonlinear corrections
+    or tipping-point warnings are necessary.
+  regime: Multiscale stochastic climate system observed over decadal-to-centennial
+    timescales; linear response regime away from criticality, with a nonlinear extension
+    for near-tipping-point scenarios where the spectral gap approaches zero.
+  invariants: Causality of Green's functions (response only follows forcing); unitarity
+    of β_p under perfect model conditions; the decomposition of total response into
+    forced signal plus unforced residual variability.
 failed_attempts:
 - approach: Empirical Optimal Fingerprinting Method without physical derivation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The structural equation of OFM lacked a rigorous physical foundation, relying on empirical
-    justification and strong assumptions about the link between climate change and climate variability,
-    which left uncertainty estimates potentially underestimated and attribution vulnerable to confounding
-    when forcings interact.
+  why_it_failed: The structural equation of OFM lacked a rigorous physical foundation,
+    relying on empirical justification and strong assumptions about the link between
+    climate change and climate variability, which left uncertainty estimates potentially
+    underestimated and attribution vulnerable to confounding when forcings interact.
   span: s:010
 - approach: Observations-only-based Detection and Attribution using Pearl causality
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Pearl-causality-based D&A requires interventionist protocols where fingerprints are computed
-    from climate model counterfactuals, but observations-only approaches demand strong untestable assumptions
-    connecting climate change signals to natural variability patterns.
+  why_it_failed: Pearl-causality-based D&A requires interventionist protocols where
+    fingerprints are computed from climate model counterfactuals, but observations-only
+    approaches demand strong untestable assumptions connecting climate change signals
+    to natural variability patterns.
   span: s:008
-- approach: Standard linear OFM applied near tipping points or under strong interacting forcings
+- approach: Standard linear OFM applied near tipping points or under strong interacting
+    forcings
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The linearity hypothesis underpinning standard OFM breaks down when strong forcings interact
-    or the system approaches criticality, where correlations decay sub-exponentially and the spectral
-    gap approaches zero, causing significant biases in attribution.
+  why_it_failed: The linearity hypothesis underpinning standard OFM breaks down when
+    strong forcings interact or the system approaches criticality, where correlations
+    decay sub-exponentially and the spectral gap approaches zero, causing significant
+    biases in attribution.
   span: s:033
 operator_interface:
   requires:
-  - A stochastic dynamical system whose unperturbed statistics are approximately stationary or slowly
-    varying
-  - A known or estimable causal Green's function (or impulse response) for each forcing channel
+  - A stochastic dynamical system whose unperturbed statistics are approximately stationary
+    or slowly varying
+  - A known or estimable causal Green's function (or impulse response) for each forcing
+    channel
   - Forcing modulations that are separable into amplitude × temporal profile per channel
   - Sufficient ensemble size or observation length to resolve the convolution integral
   produces:
-  - A linear (or second-order-corrected) decomposition of observed anomalies into per-forcing fingerprints
-    with interpretable scaling factors
+  - A linear (or second-order-corrected) decomposition of observed anomalies into
+    per-forcing fingerprints with interpretable scaling factors
   - Causal attribution weights whose expected value is unity under a perfect model
   - A residual term isolating unexplained natural variability
   conflicts_with:
-  - Systems near a bifurcation or tipping point where the spectral gap closes and Green's functions decay
-    sub-exponentially
-  - Forcings that interact so strongly that second-order corrections dominate and the linear fingerprint
-    basis is insufficient
-  - Non-stationary internal variability whose statistics drift faster than the forcing response timescale
+  - Systems near a bifurcation or tipping point where the spectral gap closes and
+    Green's functions decay sub-exponentially
+  - Forcings that interact so strongly that second-order corrections dominate and
+    the linear fingerprint basis is insufficient
+  - Non-stationary internal variability whose statistics drift faster than the forcing
+    response timescale
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Decompose an observed anomaly signal into a weighted superposition of causal impulse-response
-    convolutions, each associated with a distinct external forcing channel, thereby converting a regression-based
-    attribution problem into a Green''s-function identification problem grounded in linear (or weakly
-    nonlinear) response theory.
+  abstract_form: 'Decompose an observed anomaly signal into a weighted superposition
+    of causal impulse-response convolutions, each associated with a distinct external
+    forcing channel, thereby converting a regression-based attribution problem into
+    a Green''s-function identification problem grounded in linear (or weakly nonlinear)
+    response theory.
 
     '
-  before_state: 'A multivariate stochastic dynamical system subject to multiple time-varying external
-    forcings, with observed aggregate anomaly signals that mix forced responses and internal variability
-    in an inseparable way.
+  before_state: 'A multivariate stochastic dynamical system subject to multiple time-varying
+    external forcings, with observed aggregate anomaly signals that mix forced responses
+    and internal variability in an inseparable way.
 
     '
-  obstacle: 'The observed signal is a superposition of responses to multiple forcings plus noise; without
-    a causal model linking forcings to responses, any linear regression is empirically motivated but lacks
-    theoretical grounding, and scaling factors have no interpretable physical meaning.
+  obstacle: 'The observed signal is a superposition of responses to multiple forcings
+    plus noise; without a causal model linking forcings to responses, any linear regression
+    is empirically motivated but lacks theoretical grounding, and scaling factors
+    have no interpretable physical meaning.
 
     '
-  transformation: 'Model the system as an Itô SDE with additive time-dependent forcing terms; apply linear
-    response theory to express the first-order correction to any observable as the convolution of a causal
-    Green''s function with the forcing modulation; extend to second order by introducing pairwise Green''s
-    functions that capture interaction fingerprints; perform regression of the observed anomaly onto these
+  transformation: 'Model the system as an Itô SDE with additive time-dependent forcing
+    terms; apply linear response theory to express the first-order correction to any
+    observable as the convolution of a causal Green''s function with the forcing modulation;
+    extend to second order by introducing pairwise Green''s functions that capture
+    interaction fingerprints; perform regression of the observed anomaly onto these
     physically derived basis functions.
 
     '
-  invariant_exploited: 'Causality of the response (Green''s function vanishes for negative time lag) and
-    the superposition principle of linear response, which guarantees that the first-order correction to
-    ensemble averages is additive across independent forcing channels.
+  invariant_exploited: 'Causality of the response (Green''s function vanishes for
+    negative time lag) and the superposition principle of linear response, which guarantees
+    that the first-order correction to ensemble averages is additive across independent
+    forcing channels.
 
     '
-  cost_paid: 'Requires estimation or simulation of Green''s functions (impulse-response experiments or
-    lagged-correlation integrals); second-order extension doubles the number of basis functions quadratically
-    in the number of forcing channels; accuracy degrades as the system approaches criticality where the
-    spectral gap closes.
+  cost_paid: 'Requires estimation or simulation of Green''s functions (impulse-response
+    experiments or lagged-correlation integrals); second-order extension doubles the
+    number of basis functions quadratically in the number of forcing channels; accuracy
+    degrades as the system approaches criticality where the spectral gap closes.
 
     '
   preconditions:
-  - The unperturbed system must possess a well-defined stationary (or quasi-stationary) statistical state
-    around which linear response is expanded
-  - Each forcing channel must have a distinguishable temporal modulation profile so that its Green's-function
-    convolution is linearly independent from others
-  - The system must be sufficiently far from bifurcation points that the spectral gap remains positive
-    and Green's functions decay exponentially
+  - The unperturbed system must possess a well-defined stationary (or quasi-stationary)
+    statistical state around which linear response is expanded
+  - Each forcing channel must have a distinguishable temporal modulation profile so
+    that its Green's-function convolution is linearly independent from others
+  - The system must be sufficiently far from bifurcation points that the spectral
+    gap remains positive and Green's functions decay exponentially
   failure_modes:
-  - Near a tipping point the spectral gap approaches zero, Green's functions decay sub-exponentially,
-    and the linear-response expansion diverges or becomes non-integrable
-  - When two forcing channels share nearly collinear temporal profiles, the fingerprint basis becomes
-    ill-conditioned and scaling factors lose identifiability
-  - Strongly nonlinear interactions between forcings generate higher-order response terms that are not
-    captured by the linear fingerprint basis, producing systematic attribution bias
+  - Near a tipping point the spectral gap approaches zero, Green's functions decay
+    sub-exponentially, and the linear-response expansion diverges or becomes non-integrable
+  - When two forcing channels share nearly collinear temporal profiles, the fingerprint
+    basis becomes ill-conditioned and scaling factors lose identifiability
+  - Strongly nonlinear interactions between forcings generate higher-order response
+    terms that are not captured by the linear fingerprint basis, producing systematic
+    attribution bias
 sources:
 - id: ARXIV-2212.02628
-  title: 'Detecting and Attributing Change in Climate and Complex Systems: Foundations, Green''s Functions,
-    and Nonlinear Fingerprints'
+  title: 'Detecting and Attributing Change in Climate and Complex Systems: Foundations,
+    Green''s Functions, and Nonlinear Fingerprints'
   url: https://arxiv.org/abs/2212.02628
 solves:
 - P-detecting-and-attributing-change-in-climate-and-complex-
@@ -187,6 +202,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

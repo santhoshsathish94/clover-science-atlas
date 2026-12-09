@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3120982
 kind: solved_problem
-title: Optimal caliper widths for propensity‐score matching when estimating differences in means and differences
-  in proportions in observational studies
+title: Optimal caliper widths for propensity‐score matching when estimating differences
+  in means and differences in proportions in observational studies
 year: 2011
 streams:
 - mathematics
@@ -13,144 +13,164 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e85b6c07e8052b54978e19b788e1a61001aa3c4100e6605d1b1f47e6ea33070f
-one_sentence_insight: The optimal caliper width for propensity-score matching depends on outcome type
-  and covariate distribution, with narrower calipers minimizing MSE for binary outcomes and wider ones
-  for continuous outcomes.
-the_trick: Match on the logit of the propensity score rather than the raw score, because the logit is
-  more likely to be normally distributed, and scale the caliper width by the standard deviation of the
-  logit within each treatment group. This normalization makes the caliper parameter γ dimensionless and
-  comparable across covariate structures, enabling systematic Monte Carlo optimization of the bias-variance
-  trade-off rather than ad hoc selection.
-counterfactual: Without this systematic calibration, researchers would continue choosing caliper widths
-  ad hoc without substantive theory, leading to suboptimal bias-variance trade-offs and potentially incorrect
-  type I error rates and confidence-interval coverage.
+one_sentence_insight: The optimal caliper width for propensity-score matching depends
+  on outcome type and covariate distribution, with narrower calipers minimizing MSE
+  for binary outcomes and wider ones for continuous outcomes.
+the_trick: Match on the logit of the propensity score rather than the raw score, because
+  the logit is more likely to be normally distributed, and scale the caliper width
+  by the standard deviation of the logit within each treatment group. This normalization
+  makes the caliper parameter γ dimensionless and comparable across covariate structures,
+  enabling systematic Monte Carlo optimization of the bias-variance trade-off rather
+  than ad hoc selection.
+counterfactual: Without this systematic calibration, researchers would continue choosing
+  caliper widths ad hoc without substantive theory, leading to suboptimal bias-variance
+  trade-offs and potentially incorrect type I error rates and confidence-interval
+  coverage.
 enabling_conditions:
-- Logit transformation of propensity scores yields approximately normal distributions within treatment
-  groups
-- Caliper width is expressed as a multiple of the within-group standard deviation of the logit, making
-  it scale-free
-- Extensive Monte Carlo simulation (1000 datasets × 10000 subjects) across diverse covariate structures
-  provides empirical MSE and coverage surfaces
-- Multiple performance metrics (bias, MSE, coverage, type I error) are evaluated simultaneously rather
-  than bias alone
+- Logit transformation of propensity scores yields approximately normal distributions
+  within treatment groups
+- Caliper width is expressed as a multiple of the within-group standard deviation
+  of the logit, making it scale-free
+- Extensive Monte Carlo simulation (1000 datasets × 10000 subjects) across diverse
+  covariate structures provides empirical MSE and coverage surfaces
+- Multiple performance metrics (bias, MSE, coverage, type I error) are evaluated simultaneously
+  rather than bias alone
 problem_structure:
-  objects: Propensity scores estimated via logistic regression from baseline covariates; matched pairs
-    of treated and untreated subjects; binary or continuous outcome variables; covariate vectors of mixed
-    types (continuous, binary, correlated).
-  unknown: The optimal caliper width parameter γ (expressed as a multiple of the within-group standard
-    deviation of the logit-propensity score) that minimizes mean squared error of the estimated treatment
-    effect.
-  constraints: Caliper width must balance bias reduction (narrower calipers reduce confounding bias) against
-    variance inflation (narrower calipers discard more subjects and increase sampling variability). Confidence-interval
-    coverage must remain near 0.95 and type I error near 0.05. Matching is restricted to pairs whose logit-propensity-score
+  objects: Propensity scores estimated via logistic regression from baseline covariates;
+    matched pairs of treated and untreated subjects; binary or continuous outcome
+    variables; covariate vectors of mixed types (continuous, binary, correlated).
+  unknown: The optimal caliper width parameter γ (expressed as a multiple of the within-group
+    standard deviation of the logit-propensity score) that minimizes mean squared
+    error of the estimated treatment effect.
+  constraints: Caliper width must balance bias reduction (narrower calipers reduce
+    confounding bias) against variance inflation (narrower calipers discard more subjects
+    and increase sampling variability). Confidence-interval coverage must remain near
+    0.95 and type I error near 0.05. Matching is restricted to pairs whose logit-propensity-score
     difference does not exceed γ × SD.
-  objective: Minimize mean squared error of the estimated risk difference (binary outcomes) or difference
-    in means (continuous outcomes) while maintaining approximately correct coverage and type I error rates.
-  regime: Finite-sample regime with large cohorts (10,000 subjects per simulated dataset), moderate numbers
-    of covariates (up to 10), and treatment effects ranging from null to moderate; evaluated via Monte
-    Carlo simulation rather than asymptotic theory.
-  invariants: The propensity score is estimated from the same covariate set regardless of caliper width;
-    the matching procedure is greedy nearest-neighbor within the caliper; the standard deviation of the
-    logit-propensity score within each treatment group serves as the fixed scaling unit across all γ values.
+  objective: Minimize mean squared error of the estimated risk difference (binary
+    outcomes) or difference in means (continuous outcomes) while maintaining approximately
+    correct coverage and type I error rates.
+  regime: Finite-sample regime with large cohorts (10,000 subjects per simulated dataset),
+    moderate numbers of covariates (up to 10), and treatment effects ranging from
+    null to moderate; evaluated via Monte Carlo simulation rather than asymptotic
+    theory.
+  invariants: The propensity score is estimated from the same covariate set regardless
+    of caliper width; the matching procedure is greedy nearest-neighbor within the
+    caliper; the standard deviation of the logit-propensity score within each treatment
+    group serves as the fixed scaling unit across all γ values.
 failed_attempts:
 - approach: Cochran and Rubin single-confounder linear bias-reduction analysis
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Cochran and Rubin examined matching only in a simplified setting with a continuous response
-    linearly related to a dichotomous exposure and a single continuous confounding variable, finding that
-    specific caliper values eliminated specific percentages of bias, but this framework could not address
-    multiple covariates of different types, different outcome types, or the full bias-variance trade-off.
+  why_it_failed: Cochran and Rubin examined matching only in a simplified setting
+    with a continuous response linearly related to a dichotomous exposure and a single
+    continuous confounding variable, finding that specific caliper values eliminated
+    specific percentages of bias, but this framework could not address multiple covariates
+    of different types, different outcome types, or the full bias-variance trade-off.
   span: s:040
 - approach: Rosenbaum and Rubin bias-only caliper analysis
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior work by Rosenbaum and Rubin focused exclusively on the impact of caliper width
-    on reduction in bias, leaving critical questions about mean squared error, confidence-interval coverage
-    rates, and type I error rates entirely unanswered.
+  why_it_failed: Prior work by Rosenbaum and Rubin focused exclusively on the impact
+    of caliper width on reduction in bias, leaving critical questions about mean squared
+    error, confidence-interval coverage rates, and type I error rates entirely unanswered.
   span: s:041
 - approach: Ad hoc caliper selection in applied studies
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Recent reviews documented that a wide choice of calipers had been used in applied applications
-    with the choice appearing to be ad hoc and not based on substantive theory, meaning researchers had
-    no principled way to know whether their chosen caliper produced acceptable bias-variance trade-offs.
+  why_it_failed: Recent reviews documented that a wide choice of calipers had been
+    used in applied applications with the choice appearing to be ad hoc and not based
+    on substantive theory, meaning researchers had no principled way to know whether
+    their chosen caliper produced acceptable bias-variance trade-offs.
   span: s:040
 operator_interface:
   requires:
-  - A scalar matching score whose logit is approximately normally distributed within each treatment group
-  - A known or estimable standard deviation of the logit within each group to scale the caliper
-  - A continuous covariate present in the confounding set (binary-only covariates render caliper choice
-    negligible)
-  - A target estimand (risk difference or mean difference) whose outcome type determines the optimal caliper
-    range
+  - A scalar matching score whose logit is approximately normally distributed within
+    each treatment group
+  - A known or estimable standard deviation of the logit within each group to scale
+    the caliper
+  - A continuous covariate present in the confounding set (binary-only covariates
+    render caliper choice negligible)
+  - A target estimand (risk difference or mean difference) whose outcome type determines
+    the optimal caliper range
   produces:
-  - A data-driven caliper width multiplier γ that minimizes MSE while maintaining nominal coverage and
-    type-I error rates
-  - A matched-pair structure with quantified bias-variance trade-off for downstream effect estimation
+  - A data-driven caliper width multiplier γ that minimizes MSE while maintaining
+    nominal coverage and type-I error rates
+  - A matched-pair structure with quantified bias-variance trade-off for downstream
+    effect estimation
   conflicts_with:
-  - Settings where all covariates are binary (caliper width has negligible impact, making optimization
-    moot)
-  - Settings where the propensity-score logit is far from normally distributed (scaling by SD becomes
-    misleading)
-  - Settings with covariate distributions or effect sizes outside the simulated ranges (optimal γ may
-    not transfer)
+  - Settings where all covariates are binary (caliper width has negligible impact,
+    making optimization moot)
+  - Settings where the propensity-score logit is far from normally distributed (scaling
+    by SD becomes misleading)
+  - Settings with covariate distributions or effect sizes outside the simulated ranges
+    (optimal γ may not transfer)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: sd_scaled_threshold_optimization
-  abstract_form: 'A scalar matching score is transformed via a logit map into a space where its within-group
-    distribution is approximately Gaussian, then a caliper threshold is set as a multiple of the within-group
-    standard deviation, with the optimal multiplier determined by minimizing mean squared error over a
-    grid of candidate values evaluated via Monte Carlo simulation.
+  abstract_form: 'A scalar matching score is transformed via a logit map into a space
+    where its within-group distribution is approximately Gaussian, then a caliper
+    threshold is set as a multiple of the within-group standard deviation, with the
+    optimal multiplier determined by minimizing mean squared error over a grid of
+    candidate values evaluated via Monte Carlo simulation.
 
     '
-  before_state: 'A set of units characterized by a scalar matching score on an unbounded scale, with no
-    principled criterion for selecting the maximum allowed distance between matched pairs; the choice
-    of threshold is arbitrary and uncalibrated to the score''s distribution or the downstream estimand''s
-    variance-bias profile.
+  before_state: 'A set of units characterized by a scalar matching score on an unbounded
+    scale, with no principled criterion for selecting the maximum allowed distance
+    between matched pairs; the choice of threshold is arbitrary and uncalibrated to
+    the score''s distribution or the downstream estimand''s variance-bias profile.
 
     '
-  obstacle: 'The matching score''s raw scale is non-Gaussian and heterogeneous across treatment groups,
-    so any fixed absolute threshold is either too permissive (high residual bias) or too restrictive (high
-    variance from unmatched units); prior approaches considered only bias reduction, ignoring the MSE
-    trade-off entirely.
+  obstacle: 'The matching score''s raw scale is non-Gaussian and heterogeneous across
+    treatment groups, so any fixed absolute threshold is either too permissive (high
+    residual bias) or too restrictive (high variance from unmatched units); prior
+    approaches considered only bias reduction, ignoring the MSE trade-off entirely.
 
     '
-  transformation: '(1) Apply the logit transform to the scalar matching score to obtain an approximately
-    Gaussian variable within each group. (2) Compute the within-group standard deviation of the transformed
-    score. (3) Define the caliper as γ × SD_within_group, where γ is selected from a pre-computed grid
-    by minimizing MSE across simulated datasets spanning diverse covariate structures and outcome types.
+  transformation: '(1) Apply the logit transform to the scalar matching score to obtain
+    an approximately Gaussian variable within each group. (2) Compute the within-group
+    standard deviation of the transformed score. (3) Define the caliper as γ × SD_within_group,
+    where γ is selected from a pre-computed grid by minimizing MSE across simulated
+    datasets spanning diverse covariate structures and outcome types.
 
     '
-  invariant_exploited: 'The logit transform approximately normalizes a bounded scalar score, making the
-    within-group standard deviation a meaningful and comparable scale parameter; the MSE decomposition
-    (bias² + variance) as a function of caliper width admits a unique minimum that depends on covariate
-    continuity and outcome type.
+  invariant_exploited: 'The logit transform approximately normalizes a bounded scalar
+    score, making the within-group standard deviation a meaningful and comparable
+    scale parameter; the MSE decomposition (bias² + variance) as a function of caliper
+    width admits a unique minimum that depends on covariate continuity and outcome
+    type.
 
     '
-  cost_paid: 'Extensive Monte Carlo simulation (1,000 replications × 10,000 subjects × 50 caliper widths
-    × multiple covariate scenarios) requiring ~60 days CPU time per scenario; the resulting optimal γ
-    ranges are approximate and calibrated to specific covariate structures, limiting generalizability
-    to unseen data-generating processes.
+  cost_paid: 'Extensive Monte Carlo simulation (1,000 replications × 10,000 subjects
+    × 50 caliper widths × multiple covariate scenarios) requiring ~60 days CPU time
+    per scenario; the resulting optimal γ ranges are approximate and calibrated to
+    specific covariate structures, limiting generalizability to unseen data-generating
+    processes.
 
     '
   preconditions:
   - The scalar matching score must be bounded in (0,1) so the logit transform is well-defined
-  - The logit of the score must be approximately normally distributed within each treatment group
-  - At least one continuous covariate must be present for the caliper optimization to matter
-  - The propensity score model must be correctly specified (or approximately so) for the logit to be meaningful
+  - The logit of the score must be approximately normally distributed within each
+    treatment group
+  - At least one continuous covariate must be present for the caliper optimization
+    to matter
+  - The propensity score model must be correctly specified (or approximately so) for
+    the logit to be meaningful
   failure_modes:
-  - When all covariates are binary, the logit distribution is discrete/multimodal and SD-scaling loses
-    its Gaussian justification; caliper choice becomes negligible regardless of γ
-  - When the propensity score model is severely misspecified, the logit is not approximately Gaussian
-    and the SD-based caliper is miscalibrated
-  - Optimal γ values derived from specific covariate structures (e.g., independent normals) may not transfer
-    to strongly correlated or high-dimensional covariate settings
-  - The MSE-optimal γ may sacrifice coverage or inflate type-I error if the true effect size is far from
-    those simulated
+  - When all covariates are binary, the logit distribution is discrete/multimodal
+    and SD-scaling loses its Gaussian justification; caliper choice becomes negligible
+    regardless of γ
+  - When the propensity score model is severely misspecified, the logit is not approximately
+    Gaussian and the SD-based caliper is miscalibrated
+  - Optimal γ values derived from specific covariate structures (e.g., independent
+    normals) may not transfer to strongly correlated or high-dimensional covariate
+    settings
+  - The MSE-optimal γ may sacrifice coverage or inflate type-I error if the true effect
+    size is far from those simulated
 sources:
 - id: PMC-3120982
-  title: Optimal caliper widths for propensity‐score matching when estimating differences in means and
-    differences in proportions in observational studies
+  title: Optimal caliper widths for propensity‐score matching when estimating differences
+    in means and differences in proportions in observational studies
   url: https://doi.org/10.1002/pst.433
 solves:
 - P-optimal-caliper-widths-for-propensity-score-matching-whe
@@ -193,6 +213,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

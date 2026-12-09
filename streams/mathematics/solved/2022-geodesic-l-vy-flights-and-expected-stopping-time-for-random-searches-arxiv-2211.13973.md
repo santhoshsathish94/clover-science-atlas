@@ -12,139 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: bf5eefb76cd2d9f6429da0f914cba221533a8a10f1e1f84f4339d57541139e33
-one_sentence_insight: The generator of an isotropic pure-jump Lévy process on a closed Riemannian manifold
-  decomposes into classical pseudodifferential operators whose structure is governed by geodesic dynamics.
-the_trick: Instead of attacking the principal-value integral defining the generator directly—which requires
-  controlling the exponential map beyond the injectivity radius—the authors exploit the dynamical systems
-  structure of geodesic flow to split the generator into a leading fractional-Laplacian pseudodifferential
-  operator plus a lower-order smoothing remainder. This decomposition immediately yields Fredholm mapping
-  properties, a discrete spectrum, and an explicit Green's function, which together give the narrow-capture
+one_sentence_insight: The generator of an isotropic pure-jump Lévy process on a closed
+  Riemannian manifold decomposes into classical pseudodifferential operators whose
+  structure is governed by geodesic dynamics.
+the_trick: Instead of attacking the principal-value integral defining the generator
+  directly—which requires controlling the exponential map beyond the injectivity radius—the
+  authors exploit the dynamical systems structure of geodesic flow to split the generator
+  into a leading fractional-Laplacian pseudodifferential operator plus a lower-order
+  smoothing remainder. This decomposition immediately yields Fredholm mapping properties,
+  a discrete spectrum, and an explicit Green's function, which together give the narrow-capture
   asymptotics.
-counterfactual: Without the dynamical-systems decomposition, one cannot establish the Fredholm property
-  of the generator or compute its Green's function, leaving the expected stopping time problem completely
-  open even for flat geometries. Prior mapping-property results required a leading Laplacian term, so
-  the pure-jump case remained untouched.
+counterfactual: Without the dynamical-systems decomposition, one cannot establish
+  the Fredholm property of the generator or compute its Green's function, leaving
+  the expected stopping time problem completely open even for flat geometries. Prior
+  mapping-property results required a leading Laplacian term, so the pure-jump case
+  remained untouched.
 enabling_conditions:
-- The manifold is closed (compact without boundary), ensuring discrete spectrum and finite volume.
-- The Lévy measure is isotropic and pure-jump (no diffusion component), matching the fractional Laplacian
-  on flat space.
-- Geodesic flow structure (absence or presence of conjugate points) controls the pseudodifferential decomposition—Anosov
-  manifolds admit a clean split, while the sphere requires an antipodal correction term.
-- The stability index alpha lies in (0,1), placing the process in the regime where the Lévy measure is
-  genuinely singular.
+- The manifold is closed (compact without boundary), ensuring discrete spectrum and
+  finite volume.
+- The Lévy measure is isotropic and pure-jump (no diffusion component), matching the
+  fractional Laplacian on flat space.
+- Geodesic flow structure (absence or presence of conjugate points) controls the pseudodifferential
+  decomposition—Anosov manifolds admit a clean split, while the sphere requires an
+  antipodal correction term.
+- The stability index alpha lies in (0,1), placing the process in the regime where
+  the Lévy measure is genuinely singular.
 problem_structure:
-  objects: A closed Riemannian manifold M of dimension n, an isotropic pure-jump Lévy process X_t on M
-    with stability index alpha in (0,1), a small geodesic ball B_epsilon(p_0) of radius epsilon centered
-    at a target point p_0, and the infinitesimal generator A defined via a principal-value integral involving
-    the exponential map.
-  unknown: The asymptotic behavior of u_epsilon(p) = E[tau_epsilon | X_0 = p] as epsilon approaches zero,
-    where tau_epsilon is the first hitting time of B_epsilon(p_0), including the leading-order scaling
-    exponent and the explicit constant.
-  constraints: The generator A is a non-local pseudodifferential operator whose kernel involves the exponential
-    map, making direct analysis difficult beyond the injectivity radius. The process is pure-jump (no
-    diffusion), so A is dominated by the singular Lévy measure. The manifold may have conjugate points
-    (sphere) or none (Anosov), fundamentally altering the operator structure.
-  objective: Prove Fredholm mapping properties of A on Sobolev spaces, establish a spectral gap with one-dimensional
-    null-space (constants), construct the Green's function, and derive explicit narrow-capture asymptotics
-    for the expected stopping time.
-  regime: Small-target asymptotic regime epsilon to 0 on a closed Riemannian manifold of dimension n with
-    stability index alpha in (0,1). The scaling exponent of the average stopping time is (n - 2*alpha),
-    which is positive when alpha < n/2.
-  invariants: The generator A is non-positive with kernel equal to constants (conservation of probability).
-    The Dirichlet form identity ensures uniqueness of equilibrium. The principal symbol of the leading
-    term is -|eta|_g^{2alpha}, matching the fractional Laplacian in local coordinates.
+  objects: A closed Riemannian manifold M of dimension n, an isotropic pure-jump Lévy
+    process X_t on M with stability index alpha in (0,1), a small geodesic ball B_epsilon(p_0)
+    of radius epsilon centered at a target point p_0, and the infinitesimal generator
+    A defined via a principal-value integral involving the exponential map.
+  unknown: The asymptotic behavior of u_epsilon(p) = E[tau_epsilon | X_0 = p] as epsilon
+    approaches zero, where tau_epsilon is the first hitting time of B_epsilon(p_0),
+    including the leading-order scaling exponent and the explicit constant.
+  constraints: The generator A is a non-local pseudodifferential operator whose kernel
+    involves the exponential map, making direct analysis difficult beyond the injectivity
+    radius. The process is pure-jump (no diffusion), so A is dominated by the singular
+    Lévy measure. The manifold may have conjugate points (sphere) or none (Anosov),
+    fundamentally altering the operator structure.
+  objective: Prove Fredholm mapping properties of A on Sobolev spaces, establish a
+    spectral gap with one-dimensional null-space (constants), construct the Green's
+    function, and derive explicit narrow-capture asymptotics for the expected stopping
+    time.
+  regime: Small-target asymptotic regime epsilon to 0 on a closed Riemannian manifold
+    of dimension n with stability index alpha in (0,1). The scaling exponent of the
+    average stopping time is (n - 2*alpha), which is positive when alpha < n/2.
+  invariants: The generator A is non-positive with kernel equal to constants (conservation
+    of probability). The Dirichlet form identity ensures uniqueness of equilibrium.
+    The principal symbol of the leading term is -|eta|_g^{2alpha}, matching the fractional
+    Laplacian in local coordinates.
 failed_attempts:
-- approach: Direct analysis of the principal-value integral defining the generator via the exponential
-    map
+- approach: Direct analysis of the principal-value integral defining the generator
+    via the exponential map
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Controlling the exponential map beyond the injectivity radius on a general Riemannian
-    manifold is extremely difficult, and the geometric complexity introduced by curvature prevents a direct
-    pseudodifferential analysis of the generator.
+  why_it_failed: Controlling the exponential map beyond the injectivity radius on
+    a general Riemannian manifold is extremely difficult, and the geometric complexity
+    introduced by curvature prevents a direct pseudodifferential analysis of the generator.
   span: s:014
-- approach: Prior mapping-property results for pseudodifferential operators requiring a leading Laplacian
-    term
+- approach: Prior mapping-property results for pseudodifferential operators requiring
+    a leading Laplacian term
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Existing mapping-property theory required a leading Laplacian term (a > 0 in the symbol
-    decomposition), leaving the pure-jump case (a = 0) completely untouched and without any analytic control
-    of the generator.
+  why_it_failed: Existing mapping-property theory required a leading Laplacian term
+    (a > 0 in the symbol decomposition), leaving the pure-jump case (a = 0) completely
+    untouched and without any analytic control of the generator.
   span: s:014
-- approach: Identification of the generator with the fractional Laplacian as in Euclidean space
+- approach: Identification of the generator with the fractional Laplacian as in Euclidean
+    space
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: On curved manifolds the exponential map introduces geometric complexity that breaks the
-    direct identification with the fractional Laplacian, preventing the Euclidean pseudodifferential machinery
-    from applying.
+  why_it_failed: On curved manifolds the exponential map introduces geometric complexity
+    that breaks the direct identification with the fractional Laplacian, preventing
+    the Euclidean pseudodifferential machinery from applying.
   span: s:023
 operator_interface:
   requires:
-  - A closed Riemannian manifold with a well-defined geodesic flow and injectivity radius
-  - An isotropic pure-jump Lévy measure with stability index alpha in (0,1) and known normalization C(n,alpha)
-  - The target set is a geodesic ball of radius epsilon approaching zero (narrow-capture regime)
+  - A closed Riemannian manifold with a well-defined geodesic flow and injectivity
+    radius
+  - An isotropic pure-jump Lévy measure with stability index alpha in (0,1) and known
+    normalization C(n,alpha)
+  - The target set is a geodesic ball of radius epsilon approaching zero (narrow-capture
+    regime)
   produces:
   - A classical pseudodifferential decomposition of the generator into a leading fractional-Laplacian
     term plus a smoothing remainder (or antipodal correction)
-  - Fredholm mapping properties and a discrete spectrum with one-dimensional null-space (constants)
-  - An explicit Green's function yielding narrow-capture asymptotics for expected stopping time
+  - Fredholm mapping properties and a discrete spectrum with one-dimensional null-space
+    (constants)
+  - An explicit Green's function yielding narrow-capture asymptotics for expected
+    stopping time
   conflicts_with:
-  - Manifolds with conjugate points (non-Anosov, non-sphere) where geodesic focusing prevents a clean
-    pseudodifferential split
-  - Non-isotropic or non-radial Lévy measures that break the rotational symmetry of the tangent-space
-    measure
-  - Target sets that are not small geodesic balls (extended or fractal targets require different asymptotic
-    analysis)
+  - Manifolds with conjugate points (non-Anosov, non-sphere) where geodesic focusing
+    prevents a clean pseudodifferential split
+  - Non-isotropic or non-radial Lévy measures that break the rotational symmetry of
+    the tangent-space measure
+  - Target sets that are not small geodesic balls (extended or fractal targets require
+    different asymptotic analysis)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A non-local integral operator defined via a principal-value integral over a nonlinear
-    exponential map is decomposed, by exploiting the underlying dynamical-systems structure of the space,
-    into a leading-order pseudodifferential operator with known symbol plus a lower-order remainder whose
-    mapping properties are tractable.
+  abstract_form: 'A non-local integral operator defined via a principal-value integral
+    over a nonlinear exponential map is decomposed, by exploiting the underlying dynamical-systems
+    structure of the space, into a leading-order pseudodifferential operator with
+    known symbol plus a lower-order remainder whose mapping properties are tractable.
 
     '
-  before_state: 'A pure-jump isotropic stochastic process on a curved space, whose infinitesimal generator
-    is defined as a principal-value integral involving the exponential map—a non-local operator with no
-    closed-form symbol and no direct spectral theory.
+  before_state: 'A pure-jump isotropic stochastic process on a curved space, whose
+    infinitesimal generator is defined as a principal-value integral involving the
+    exponential map—a non-local operator with no closed-form symbol and no direct
+    spectral theory.
 
     '
-  obstacle: 'The principal-value integral couples all scales through the exponential map; beyond the injectivity
-    radius, geodesic focusing and conjugate points introduce singularities that prevent direct pseudodifferential
-    analysis, and prior mapping-property results required a leading local (diffusive) term that is absent
-    in the pure-jump regime.
+  obstacle: 'The principal-value integral couples all scales through the exponential
+    map; beyond the injectivity radius, geodesic focusing and conjugate points introduce
+    singularities that prevent direct pseudodifferential analysis, and prior mapping-property
+    results required a leading local (diffusive) term that is absent in the pure-jump
+    regime.
 
     '
-  transformation: 'Exploit the dynamical structure of geodesic flow to split the generator into (i) a
-    leading pseudodifferential operator of order 2*alpha whose principal symbol is determined by the metric,
-    and (ii) a lower-order smoothing remainder (or, on spaces with conjugate points, an additional non-local
-    correction term involving a symmetry of the space). This split is then analyzed scale-by-scale: the
-    leading term is handled by fractional Sobolev theory, the remainder by compact perturbation arguments.
+  transformation: 'Exploit the dynamical structure of geodesic flow to split the generator
+    into (i) a leading pseudodifferential operator of order 2*alpha whose principal
+    symbol is determined by the metric, and (ii) a lower-order smoothing remainder
+    (or, on spaces with conjugate points, an additional non-local correction term
+    involving a symmetry of the space). This split is then analyzed scale-by-scale:
+    the leading term is handled by fractional Sobolev theory, the remainder by compact
+    perturbation arguments.
 
     '
-  invariant_exploited: 'The absence (or controlled presence) of conjugate points along geodesics—equivalently,
-    the hyperbolicity or symmetry of the geodesic flow—ensures that the exponential map is sufficiently
-    regular to admit a pseudodifferential decomposition with a clean symbol calculus.
+  invariant_exploited: 'The absence (or controlled presence) of conjugate points along
+    geodesics—equivalently, the hyperbolicity or symmetry of the geodesic flow—ensures
+    that the exponential map is sufficiently regular to admit a pseudodifferential
+    decomposition with a clean symbol calculus.
 
     '
-  cost_paid: 'The decomposition is geometry-dependent: each manifold class (flat, sphere, Anosov) requires
-    a separate analysis of the remainder term, and on spaces with conjugate points the remainder is not
-    smoothing but a genuinely non-local Fourier-integral-operator correction that can cause singular blowup
-    in the solution at specific points.
+  cost_paid: 'The decomposition is geometry-dependent: each manifold class (flat,
+    sphere, Anosov) requires a separate analysis of the remainder term, and on spaces
+    with conjugate points the remainder is not smoothing but a genuinely non-local
+    Fourier-integral-operator correction that can cause singular blowup in the solution
+    at specific points.
 
     '
   preconditions:
-  - The space is a closed Riemannian manifold (compact, no boundary) so that the spectrum is discrete
-  - The Lévy measure is isotropic and radially symmetric in each tangent space with power-law tail of
-    index alpha in (0,1)
-  - The geodesic flow has enough structure (flat, constant curvature, or Anosov) to permit a pseudodifferential
-    split
+  - The space is a closed Riemannian manifold (compact, no boundary) so that the spectrum
+    is discrete
+  - The Lévy measure is isotropic and radially symmetric in each tangent space with
+    power-law tail of index alpha in (0,1)
+  - The geodesic flow has enough structure (flat, constant curvature, or Anosov) to
+    permit a pseudodifferential split
   failure_modes:
-  - On manifolds with uncontrolled conjugate points (neither constant curvature nor Anosov), the geodesic
-    flow lacks the hyperbolicity needed for a clean symbol split, and the remainder may not be a smoothing
-    operator
-  - For non-isotropic or non-power-law Lévy measures, the principal symbol is not a pure power of the
-    cotangent norm, breaking the fractional-Sobolev framework
-  - The narrow-capture asymptotics require the target radius to vanish; for finite-radius targets the
-    Green's function evaluation does not simplify and the asymptotic expansion breaks down
+  - On manifolds with uncontrolled conjugate points (neither constant curvature nor
+    Anosov), the geodesic flow lacks the hyperbolicity needed for a clean symbol split,
+    and the remainder may not be a smoothing operator
+  - For non-isotropic or non-power-law Lévy measures, the principal symbol is not
+    a pure power of the cotangent norm, breaking the fractional-Sobolev framework
+  - The narrow-capture asymptotics require the target radius to vanish; for finite-radius
+    targets the Green's function evaluation does not simplify and the asymptotic expansion
+    breaks down
 sources:
 - id: ARXIV-2211.13973
   title: Geodesic Lévy flights and expected stopping time for random searches
@@ -192,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

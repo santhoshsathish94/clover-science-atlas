@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3786581
 kind: solved_problem
-title: 'Multi-ethnic reference values for spirometry for the 3–95-yr age range: the global lung function
-  2012 equations'
+title: 'Multi-ethnic reference values for spirometry for the 3–95-yr age range: the
+  global lung function 2012 equations'
 year: 2012
 streams:
 - medicine
@@ -13,146 +13,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: fd307d3a88dacfa9a44d9e105acd528bfa73a31b7c6b1276a8db936c6bb9c07d
-one_sentence_insight: A massive multi-ethnic dataset of 97,759 healthy non-smokers from 33 countries,
-  modeled with the LMS method, yields globally applicable spirometric reference equations spanning ages
-  3–95.
-the_trick: The LMS (Lambda-Mu-Sigma) method within GAMLSS simultaneously models the mean, coefficient
-  of variation, and skewness of spirometric indices as smooth spline functions of age and height, capturing
-  the complex non-linear growth and changing variability across the entire lifespan. This allows derivation
-  of age-specific lower limits of normal from the 5th centile of the fitted distribution rather than relying
+one_sentence_insight: A massive multi-ethnic dataset of 97,759 healthy non-smokers
+  from 33 countries, modeled with the LMS method, yields globally applicable spirometric
+  reference equations spanning ages 3–95.
+the_trick: The LMS (Lambda-Mu-Sigma) method within GAMLSS simultaneously models the
+  mean, coefficient of variation, and skewness of spirometric indices as smooth spline
+  functions of age and height, capturing the complex non-linear growth and changing
+  variability across the entire lifespan. This allows derivation of age-specific lower
+  limits of normal from the 5th centile of the fitted distribution rather than relying
   on static percentage thresholds like 80% of predicted.
-counterfactual: Without the LMS framework, simple linear or static-percentage models cannot capture the
-  age-dependent skewness and changing scatter of lung function data, producing inaccurate LLNs especially
-  in childhood and old age. Without the multi-ethnic collation, reference values remain restricted to
-  Caucasian-centric equations that misclassify obstruction in underrepresented populations.
+counterfactual: Without the LMS framework, simple linear or static-percentage models
+  cannot capture the age-dependent skewness and changing scatter of lung function
+  data, producing inaccurate LLNs especially in childhood and old age. Without the
+  multi-ethnic collation, reference values remain restricted to Caucasian-centric
+  equations that misclassify obstruction in underrepresented populations.
 enabling_conditions:
-- Large-scale collation of 97,759 healthy non-smoker records from 72 centres across 33 countries
-- Availability of GAMLSS software implementing the LMS method with spline-based distributional modeling
-- Standardized spirometry protocols and shared quality-filtering criteria enabling cross-centre data pooling
-- Identification of four major ethnic groups with statistically coherent residual distributions
+- Large-scale collation of 97,759 healthy non-smoker records from 72 centres across
+  33 countries
+- Availability of GAMLSS software implementing the LMS method with spline-based distributional
+  modeling
+- Standardized spirometry protocols and shared quality-filtering criteria enabling
+  cross-centre data pooling
+- Identification of four major ethnic groups with statistically coherent residual
+  distributions
 problem_structure:
-  objects: Spirometric indices (FEV1, FVC, FEV1/FVC) as functions of age, height, sex, and ethnicity,
-    observed in healthy non-smoking individuals across a 3–95 year age range.
-  unknown: Continuous prediction equations (mean, coefficient of variation, skewness as smooth functions
-    of age and height) and the resulting age-specific lower limits of normal for each spirometric index
-    across ethnic groups.
-  constraints: Data must come from healthy non-smokers with verified ethnicity, adequate forced expiratory
-    time, and no suspected respiratory disease; ethnic groups must show statistical coherence in residuals;
-    the model must remain continuous from age 3 to 95.
-  objective: Derive globally applicable, age-specific reference prediction equations and LLNs that minimize
-    misclassification of airway obstruction across diverse populations and the full lifespan.
-  regime: Large-sample epidemiological regime (n ≈ 10^5) spanning paediatric to geriatric ages, with heterogeneous
-    multi-ethnic subpopulations requiring proportional adjustment rather than separate small-sample equations.
-  invariants: FEV1 scales as a power law of height (exponent ~2.22 for males); FEV1/FVC ratio shows proportional
-    ethnic differences; the coefficient of variation of the collated dataset falls within the range of
-    individual contributing studies, confirming collation consistency.
+  objects: Spirometric indices (FEV1, FVC, FEV1/FVC) as functions of age, height,
+    sex, and ethnicity, observed in healthy non-smoking individuals across a 3–95
+    year age range.
+  unknown: Continuous prediction equations (mean, coefficient of variation, skewness
+    as smooth functions of age and height) and the resulting age-specific lower limits
+    of normal for each spirometric index across ethnic groups.
+  constraints: Data must come from healthy non-smokers with verified ethnicity, adequate
+    forced expiratory time, and no suspected respiratory disease; ethnic groups must
+    show statistical coherence in residuals; the model must remain continuous from
+    age 3 to 95.
+  objective: Derive globally applicable, age-specific reference prediction equations
+    and LLNs that minimize misclassification of airway obstruction across diverse
+    populations and the full lifespan.
+  regime: Large-sample epidemiological regime (n ≈ 10^5) spanning paediatric to geriatric
+    ages, with heterogeneous multi-ethnic subpopulations requiring proportional adjustment
+    rather than separate small-sample equations.
+  invariants: FEV1 scales as a power law of height (exponent ~2.22 for males); FEV1/FVC
+    ratio shows proportional ethnic differences; the coefficient of variation of the
+    collated dataset falls within the range of individual contributing studies, confirming
+    collation consistency.
 failed_attempts:
 - approach: Small-sample, single-centre reference equations for limited populations
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Previous studies relied on small sample sizes that lacked the statistical power to detect
-    subtle ethnic differences or derive accurate lower limits of normal, and their results could not be
-    combined across geographic or ethnic groups due to methodological inconsistencies.
+  why_it_failed: Previous studies relied on small sample sizes that lacked the statistical
+    power to detect subtle ethnic differences or derive accurate lower limits of normal,
+    and their results could not be combined across geographic or ethnic groups due
+    to methodological inconsistencies.
   span: s:005
-- approach: Simple linear or static-percentage prediction models (e.g., fixed 80% of predicted as LLN)
+- approach: Simple linear or static-percentage prediction models (e.g., fixed 80%
+    of predicted as LLN)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Simple linear models failed to capture the skewness and changing variability (coefficient
-    of variation) inherent in biological lung function data across childhood growth, adulthood, and ageing,
-    making static percentage thresholds inaccurate at different ages.
+  why_it_failed: Simple linear models failed to capture the skewness and changing
+    variability (coefficient of variation) inherent in biological lung function data
+    across childhood growth, adulthood, and ageing, making static percentage thresholds
+    inaccurate at different ages.
   span: s:006
 - approach: Ethnicity-specific equations limited primarily to Caucasian populations
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Existing publications related primarily to Caucasians and did not cover the rest of the
-    world or diverse ethnic groups adequately, leaving the majority of the global population without appropriate
-    reference standards.
+  why_it_failed: Existing publications related primarily to Caucasians and did not
+    cover the rest of the world or diverse ethnic groups adequately, leaving the majority
+    of the global population without appropriate reference standards.
   span: s:007
 operator_interface:
   requires:
-  - A large, multi-site dataset of healthy baseline observations spanning the full domain of the covariate
-    (age) with sufficient per-age-bin sample size
-  - A continuous covariate (e.g., a scaling variable like height) that enters the prediction as a power-law
-    or log-linear term
-  - Ability to partition the population into discrete sub-groups whose distributional residuals are statistically
-    homogeneous within each group
+  - A large, multi-site dataset of healthy baseline observations spanning the full
+    domain of the covariate (age) with sufficient per-age-bin sample size
+  - A continuous covariate (e.g., a scaling variable like height) that enters the
+    prediction as a power-law or log-linear term
+  - Ability to partition the population into discrete sub-groups whose distributional
+    residuals are statistically homogeneous within each group
   produces:
-  - A continuous, age-specific prediction equation parameterized by three smooth spline functions (location,
-    scale, shape) of the covariates
-  - Age-dependent lower/upper limits of normal derived from the fitted centile of the LMS distribution,
-    replacing static percentage thresholds
-  - A composite reference equation for unrepresented sub-groups via averaging of group-specific adjustments
+  - A continuous, age-specific prediction equation parameterized by three smooth spline
+    functions (location, scale, shape) of the covariates
+  - Age-dependent lower/upper limits of normal derived from the fitted centile of
+    the LMS distribution, replacing static percentage thresholds
+  - A composite reference equation for unrepresented sub-groups via averaging of group-specific
+    adjustments
   conflicts_with:
-  - Populations whose physiological distribution is too heterogeneous to assign to any defined sub-group
-    (e.g., high within-group variance)
-  - Covariate ranges outside the training domain (extrapolation beyond age 3–95 or height range)
-  - Input covariates with high measurement error (e.g., height misreported by >1 cm), where the power-law
-    exponent amplifies the error
+  - Populations whose physiological distribution is too heterogeneous to assign to
+    any defined sub-group (e.g., high within-group variance)
+  - Covariate ranges outside the training domain (extrapolation beyond age 3–95 or
+    height range)
+  - Input covariates with high measurement error (e.g., height misreported by >1 cm),
+    where the power-law exponent amplifies the error
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous, multi-site observational dataset is reduced to a unified parametric
-    prediction interface by fitting three smooth spline functions (location, coefficient of variation,
-    skewness) of covariates within a generalized additive model for location, scale, and shape (GAMLSS)
-    framework, then partitioning the population into discrete sub-groups whose distributional residuals
-    are homogeneous, and finally averaging sub-group adjustments to produce a composite reference for
+  abstract_form: 'A heterogeneous, multi-site observational dataset is reduced to
+    a unified parametric prediction interface by fitting three smooth spline functions
+    (location, coefficient of variation, skewness) of covariates within a generalized
+    additive model for location, scale, and shape (GAMLSS) framework, then partitioning
+    the population into discrete sub-groups whose distributional residuals are homogeneous,
+    and finally averaging sub-group adjustments to produce a composite reference for
     unrepresented populations.
 
     '
-  before_state: 'A collection of small, ethnically fragmented, and methodologically inconsistent observational
-    datasets, each covering only a narrow age or population range, with no unified statistical model capable
-    of capturing the non-linear, age-dependent changes in mean, variance, and skewness of the target variable.
+  before_state: 'A collection of small, ethnically fragmented, and methodologically
+    inconsistent observational datasets, each covering only a narrow age or population
+    range, with no unified statistical model capable of capturing the non-linear,
+    age-dependent changes in mean, variance, and skewness of the target variable.
 
     '
-  obstacle: 'No single existing dataset or statistical model spans the full covariate domain (e.g., entire
-    age range) with sufficient sample size to reliably estimate distributional parameters; simple linear
-    or static-threshold models fail to capture the changing skewness and coefficient of variation inherent
-    in the biological or physical quantity across the domain.
+  obstacle: 'No single existing dataset or statistical model spans the full covariate
+    domain (e.g., entire age range) with sufficient sample size to reliably estimate
+    distributional parameters; simple linear or static-threshold models fail to capture
+    the changing skewness and coefficient of variation inherent in the biological
+    or physical quantity across the domain.
 
     '
-  transformation: '(1) Collate and filter heterogeneous datasets into a single pooled sample with shared
-    quality criteria. (2) Partition the population into discrete sub-groups based on origin and statistical
-    homogeneity of residuals. (3) Within each sub-group, fit the LMS method: model the conditional distribution
-    of the target as a Box-Cox power transformation whose parameters (lambda for skewness, mu for location,
-    sigma for scale) are smooth spline functions of the covariates (age, a scaling variable). (4) Derive
-    centile-based thresholds (e.g., 5th centile) from the fitted LMS distribution at each covariate value,
-    replacing static percentage cutoffs. (5) For unrepresented sub-groups, derive a composite equation
-    by averaging the sub-group-specific intercept adjustments.
+  transformation: '(1) Collate and filter heterogeneous datasets into a single pooled
+    sample with shared quality criteria. (2) Partition the population into discrete
+    sub-groups based on origin and statistical homogeneity of residuals. (3) Within
+    each sub-group, fit the LMS method: model the conditional distribution of the
+    target as a Box-Cox power transformation whose parameters (lambda for skewness,
+    mu for location, sigma for scale) are smooth spline functions of the covariates
+    (age, a scaling variable). (4) Derive centile-based thresholds (e.g., 5th centile)
+    from the fitted LMS distribution at each covariate value, replacing static percentage
+    cutoffs. (5) For unrepresented sub-groups, derive a composite equation by averaging
+    the sub-group-specific intercept adjustments.
 
     '
-  invariant_exploited: 'The conditional distribution of the target variable, after a Box-Cox power transformation
-    parameterized by age-dependent lambda, mu, and sigma, is approximately Gaussian at every covariate
-    value; this allows a single smooth parametric family to capture the full age-dependent shift in location,
+  invariant_exploited: 'The conditional distribution of the target variable, after
+    a Box-Cox power transformation parameterized by age-dependent lambda, mu, and
+    sigma, is approximately Gaussian at every covariate value; this allows a single
+    smooth parametric family to capture the full age-dependent shift in location,
     spread, and skewness without requiring separate models per age bin.
 
     '
-  cost_paid: 'Requires a very large pooled dataset (order 10^5 records) from many sites to achieve sufficient
-    per-age-bin sample size for stable spline fitting; sub-group partitioning is approximate and may exclude
-    heterogeneous populations; the composite "Other" equation for unrepresented groups is a provisional
-    average that may not reflect specific physiological differences; input covariate measurement errors
-    are amplified by the power-law exponent (e.g., ~2.2x for height).
+  cost_paid: 'Requires a very large pooled dataset (order 10^5 records) from many
+    sites to achieve sufficient per-age-bin sample size for stable spline fitting;
+    sub-group partitioning is approximate and may exclude heterogeneous populations;
+    the composite "Other" equation for unrepresented groups is a provisional average
+    that may not reflect specific physiological differences; input covariate measurement
+    errors are amplified by the power-law exponent (e.g., ~2.2x for height).
 
     '
   preconditions:
-  - The target variable's conditional distribution must be well-approximated by a Box-Cox power-of-Gaussian
-    family at each covariate value
-  - A continuous scaling covariate (e.g., height) must exist that enters the prediction as a power-law
-    or log-linear relationship with the target
-  - The population must be partitionable into sub-groups whose within-group distributional residuals are
-    statistically homogeneous
-  - Sufficient sample size per age bin to support stable estimation of three smooth spline functions
+  - The target variable's conditional distribution must be well-approximated by a
+    Box-Cox power-of-Gaussian family at each covariate value
+  - A continuous scaling covariate (e.g., height) must exist that enters the prediction
+    as a power-law or log-linear relationship with the target
+  - The population must be partitionable into sub-groups whose within-group distributional
+    residuals are statistically homogeneous
+  - Sufficient sample size per age bin to support stable estimation of three smooth
+    spline functions
   failure_modes:
-  - Populations with high within-group heterogeneity cannot be cleanly assigned to any sub-group, degrading
-    the composite equation's accuracy
-  - Extrapolation beyond the observed covariate range (e.g., age < 3 or > 95) produces unreliable predictions
-    due to spline boundary effects
-  - High measurement error in the scaling covariate is amplified by the power-law exponent, leading to
-    significant prediction bias
-  - If the conditional distribution is multi-modal or has covariate-dependent shape changes not captured
-    by the three-spline LMS parameterization, the fitted centiles will be systematically biased
+  - Populations with high within-group heterogeneity cannot be cleanly assigned to
+    any sub-group, degrading the composite equation's accuracy
+  - Extrapolation beyond the observed covariate range (e.g., age < 3 or > 95) produces
+    unreliable predictions due to spline boundary effects
+  - High measurement error in the scaling covariate is amplified by the power-law
+    exponent, leading to significant prediction bias
+  - If the conditional distribution is multi-modal or has covariate-dependent shape
+    changes not captured by the three-spline LMS parameterization, the fitted centiles
+    will be systematically biased
 sources:
 - id: PMC-3786581
-  title: 'Multi-ethnic reference values for spirometry for the 3–95-yr age range: the global lung function
-    2012 equations'
+  title: 'Multi-ethnic reference values for spirometry for the 3–95-yr age range:
+    the global lung function 2012 equations'
   url: https://doi.org/10.1183/09031936.00080312
 solves:
 - P-multi-ethnic-reference-values-for-spirometry-for-the-3-9
@@ -196,6 +221,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

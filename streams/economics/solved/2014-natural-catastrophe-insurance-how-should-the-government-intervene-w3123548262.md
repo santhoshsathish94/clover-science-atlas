@@ -12,130 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: efbcdf6c60eda637507221d1266617594dff8d4f5d984360af5fc75a189c6b20
-one_sentence_insight: Government-provided catastrophe insurance with an unlimited guarantee dominates
-  limited-liability private insurance because it converts a risky, insolvency-contingent indemnity into
-  a certain payoff via equal risk-sharing.
-the_trick: The authors endogenize the insurer's insolvency probability as a function of premium, capital,
-  and the correlated loss distribution, rather than treating it as a fixed external parameter. This allows
-  them to show that the unlimited-guarantee payoff distribution is a mean-preserving spread reduction
-  of the limited-liability distribution, so by Rothschild-Stiglitz logic all risk-averse agents strictly
-  prefer the government program.
-counterfactual: Without endogenizing insolvency probability, the model cannot capture how premium and
-  capital decisions interact with solvency, making it impossible to compare private and government insurance
-  on equal footing. The free market then fails to provide the efficient level of catastrophe coverage,
-  and risk-averse policyholders cannot express their willingness to pay for solvency-enhancing terms.
+one_sentence_insight: Government-provided catastrophe insurance with an unlimited
+  guarantee dominates limited-liability private insurance because it converts a risky,
+  insolvency-contingent indemnity into a certain payoff via equal risk-sharing.
+the_trick: The authors endogenize the insurer's insolvency probability as a function
+  of premium, capital, and the correlated loss distribution, rather than treating
+  it as a fixed external parameter. This allows them to show that the unlimited-guarantee
+  payoff distribution is a mean-preserving spread reduction of the limited-liability
+  distribution, so by Rothschild-Stiglitz logic all risk-averse agents strictly prefer
+  the government program.
+counterfactual: Without endogenizing insolvency probability, the model cannot capture
+  how premium and capital decisions interact with solvency, making it impossible to
+  compare private and government insurance on equal footing. The free market then
+  fails to provide the efficient level of catastrophe coverage, and risk-averse policyholders
+  cannot express their willingness to pay for solvency-enhancing terms.
 enabling_conditions:
-- Common-shock correlation model parameterized by δ that monotonically proxies within-correlation of losses
-- Endogenous insolvency threshold x̄ = c/l linking capital, loss severity, and solvency probability
-- Concave (risk-averse) utility enabling mean-preserving-spread comparisons between guarantee regimes
-- Unified expected-utility framework allowing direct welfare comparison of limited-liability vs unlimited-guarantee
-  lotteries
+- Common-shock correlation model parameterized by δ that monotonically proxies within-correlation
+  of losses
+- Endogenous insolvency threshold x̄ = c/l linking capital, loss severity, and solvency
+  probability
+- Concave (risk-averse) utility enabling mean-preserving-spread comparisons between
+  guarantee regimes
+- Unified expected-utility framework allowing direct welfare comparison of limited-liability
+  vs unlimited-guarantee lotteries
 problem_structure:
-  objects: A monopolistic insurer choosing premium α and capital c per capita; n identical risk-averse
-    policyholders each facing loss l with probability p; a correlated loss distribution governed by common-shock
-    parameter δ; a government guarantee mechanism imposing tax T(X) on policyholders when insolvency occurs.
-  unknown: The optimal premium α* and capital c that maximize policyholder expected utility under each
-    guarantee regime, and the resulting insolvency probability 1 − F(x̄) as a function of (α, c, p, δ).
-  constraints: Insolvency threshold x̄ = c/l caps indemnity under limited liability; insurer participation
-    requires Π(c, α, p, δ) > 0; policyholders are risk-averse (concave utility); losses are correlated
-    through a common-shock parameter δ ∈ [0,1].
-  objective: Prove that the unlimited-guarantee payoff lottery is a mean-preserving spread reduction of
-    the limited-liability lottery (Proposition 4), establishing strict preference for government insurance
-    by all risk-averse agents.
-  regime: Finite-population single-region (or two-region) model with a continuous claim-share distribution;
-    no asymptotic regime—results hold for all parameter values satisfying participation constraints.
-  invariants: The mean indemnity is preserved across guarantee regimes (mean-preserving property); the
-    insolvency threshold x̄ = c/l is invariant to the guarantee regime; δ is a monotonic proxy for within-correlation
-    (Proposition 7).
+  objects: A monopolistic insurer choosing premium α and capital c per capita; n identical
+    risk-averse policyholders each facing loss l with probability p; a correlated
+    loss distribution governed by common-shock parameter δ; a government guarantee
+    mechanism imposing tax T(X) on policyholders when insolvency occurs.
+  unknown: The optimal premium α* and capital c that maximize policyholder expected
+    utility under each guarantee regime, and the resulting insolvency probability
+    1 − F(x̄) as a function of (α, c, p, δ).
+  constraints: Insolvency threshold x̄ = c/l caps indemnity under limited liability;
+    insurer participation requires Π(c, α, p, δ) > 0; policyholders are risk-averse
+    (concave utility); losses are correlated through a common-shock parameter δ ∈
+    [0,1].
+  objective: Prove that the unlimited-guarantee payoff lottery is a mean-preserving
+    spread reduction of the limited-liability lottery (Proposition 4), establishing
+    strict preference for government insurance by all risk-averse agents.
+  regime: Finite-population single-region (or two-region) model with a continuous
+    claim-share distribution; no asymptotic regime—results hold for all parameter
+    values satisfying participation constraints.
+  invariants: The mean indemnity is preserved across guarantee regimes (mean-preserving
+    property); the insolvency threshold x̄ = c/l is invariant to the guarantee regime;
+    δ is a monotonic proxy for within-correlation (Proposition 7).
 failed_attempts:
 - approach: Doherty and Schlesinger (1990) — exogenous insolvency probability model
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The insolvency probability was treated as exogenous—fixed independently of premiums and
-    capital—making it impossible to study how pricing and capital decisions interact with solvency or
-    to compare guarantee regimes on a unified footing.
+  why_it_failed: The insolvency probability was treated as exogenous—fixed independently
+    of premiums and capital—making it impossible to study how pricing and capital
+    decisions interact with solvency or to compare guarantee regimes on a unified
+    footing.
   span: s:006
-- approach: Tapiero et al. (1986) — Poisson claims process with premium-dependent default
+- approach: Tapiero et al. (1986) — Poisson claims process with premium-dependent
+    default
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Default risk depended on the premium, but claims followed a Poisson process that prevented
-    two or more claims occurring simultaneously—the very feature that defines a catastrophe and drives
-    correlated insolvency.
+  why_it_failed: Default risk depended on the premium, but claims followed a Poisson
+    process that prevented two or more claims occurring simultaneously—the very feature
+    that defines a catastrophe and drives correlated insolvency.
   span: s:006
 - approach: General lack of unified expected-utility comparison framework
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No existing framework jointly endogenized insolvency probability with premium, capital,
-    and correlated losses, nor compared limited-liability private insurance to a government program with
-    unlimited guarantee in a single expected-utility setting.
+  why_it_failed: No existing framework jointly endogenized insolvency probability
+    with premium, capital, and correlated losses, nor compared limited-liability private
+    insurance to a government program with unlimited guarantee in a single expected-utility
+    setting.
   span: s:007
 operator_interface:
   requires:
-  - A risk distribution over aggregate claims with a well-defined insolvency threshold dependent on capital
-    and premium
+  - A risk distribution over aggregate claims with a well-defined insolvency threshold
+    dependent on capital and premium
   - Risk-averse agents with concave utility functions over indemnity payoffs
   - A common-shock or correlated-loss structure parameterized by a mixing weight δ
   produces:
-  - A strict preference ordering (via mean-preserving-spread reduction) of guaranteed-payoff lotteries
-    over limited-liability lotteries for all concave-utility agents
-  - Endogenous comparative statics linking premium, capital, and correlation to insolvency probability
-    and welfare
-  - Nash equilibrium premium structure in multi-region pooling games with cross-region externalities
+  - A strict preference ordering (via mean-preserving-spread reduction) of guaranteed-payoff
+    lotteries over limited-liability lotteries for all concave-utility agents
+  - Endogenous comparative statics linking premium, capital, and correlation to insolvency
+    probability and welfare
+  - Nash equilibrium premium structure in multi-region pooling games with cross-region
+    externalities
   conflicts_with:
-  - When heterogeneous risk types within a region violate the identical-preferences assumption
-  - When moral hazard from absent regulatory frameworks (e.g., building codes) invalidates the exogenous
-    loss distribution
-  - When one region's risk is so high that no feasible premium sustains insurer participation, collapsing
-    the pooling equilibrium
+  - When heterogeneous risk types within a region violate the identical-preferences
+    assumption
+  - When moral hazard from absent regulatory frameworks (e.g., building codes) invalidates
+    the exogenous loss distribution
+  - When one region's risk is so high that no feasible premium sustains insurer participation,
+    collapsing the pooling equilibrium
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A mechanism replaces a risky, solvency-contingent payoff distribution with a guaranteed
-    payoff by pooling negative externalities via a tax-transfer rule, then proves the new lottery is a
-    mean-preserving-spread reduction of the original, yielding strict preference for all risk-averse agents.
+  abstract_form: 'A mechanism replaces a risky, solvency-contingent payoff distribution
+    with a guaranteed payoff by pooling negative externalities via a tax-transfer
+    rule, then proves the new lottery is a mean-preserving-spread reduction of the
+    original, yielding strict preference for all risk-averse agents.
 
     '
-  before_state: 'A monopolistic intermediary offers coverage with limited liability: payoffs to agents
-    are a lottery over full indemnity (solvent state) and capped indemnity (insolvent state), where insolvency
-    probability is endogenous to premium, capital, and a correlated loss distribution.
+  before_state: 'A monopolistic intermediary offers coverage with limited liability:
+    payoffs to agents are a lottery over full indemnity (solvent state) and capped
+    indemnity (insolvent state), where insolvency probability is endogenous to premium,
+    capital, and a correlated loss distribution.
 
     '
-  obstacle: 'The insolvency-contingent payoff lottery is more dispersed than the certain-payoff lottery
-    at the same mean, so risk-averse agents cannot achieve full risk-sharing; moreover, the negative pecuniary
-    externality of insolvency is borne asymmetrically, and no prior model jointly endogenized insolvency
-    probability with pricing and capital under correlated losses.
+  obstacle: 'The insolvency-contingent payoff lottery is more dispersed than the certain-payoff
+    lottery at the same mean, so risk-averse agents cannot achieve full risk-sharing;
+    moreover, the negative pecuniary externality of insolvency is borne asymmetrically,
+    and no prior model jointly endogenized insolvency probability with pricing and
+    capital under correlated losses.
 
     '
-  transformation: 'Introduce a government-backed unlimited guarantee that taxes all agents equally in
-    the insolvency state to cover the shortfall, converting the risky indemnity lottery into a certain
-    payoff minus a state-contingent tax; prove via Rothschild-Stiglitz that the new lottery is a mean-preserving-spread
-    reduction of the old one.
+  transformation: 'Introduce a government-backed unlimited guarantee that taxes all
+    agents equally in the insolvency state to cover the shortfall, converting the
+    risky indemnity lottery into a certain payoff minus a state-contingent tax; prove
+    via Rothschild-Stiglitz that the new lottery is a mean-preserving-spread reduction
+    of the old one.
 
     '
-  invariant_exploited: 'The mean-preserving-spread (concave-dominance) ordering: two lotteries with the
-    same mean where one is less dispersed are ranked identically by all concave-utility agents, so reducing
-    dispersion strictly improves welfare without changing expected cost.
+  invariant_exploited: 'The mean-preserving-spread (concave-dominance) ordering: two
+    lotteries with the same mean where one is less dispersed are ranked identically
+    by all concave-utility agents, so reducing dispersion strictly improves welfare
+    without changing expected cost.
 
     '
-  cost_paid: 'The tax mechanism imposes a state-contingent burden on all agents (including non-victims
-    in the insolvency state), creating a moral-hazard and time-inconsistency risk that the model assumes
-    away; in multi-region extensions, cross-region pooling introduces strategic premium interactions and
-    potential multiplicity of Nash equilibria.
+  cost_paid: 'The tax mechanism imposes a state-contingent burden on all agents (including
+    non-victims in the insolvency state), creating a moral-hazard and time-inconsistency
+    risk that the model assumes away; in multi-region extensions, cross-region pooling
+    introduces strategic premium interactions and potential multiplicity of Nash equilibria.
 
     '
   preconditions:
   - Agents share identical concave utility functions over wealth
-  - The loss distribution admits a common-shock parameterization with a monotonic correlation proxy δ
-  - The insurer's insolvency threshold is well-defined as a function of capital and loss severity
-  - A central authority can commit to and enforce the tax-transfer rule without strategic default
+  - The loss distribution admits a common-shock parameterization with a monotonic
+    correlation proxy δ
+  - The insurer's insolvency threshold is well-defined as a function of capital and
+    loss severity
+  - A central authority can commit to and enforce the tax-transfer rule without strategic
+    default
   failure_modes:
-  - Heterogeneous risk types within a region break the identical-preferences assumption, invalidating
-    the single-threshold pooling structure
-  - Absent regulatory frameworks (building codes, land-use rules) induce moral hazard that endogenizes
-    the loss distribution, collapsing the exogenous-correlation assumption
-  - In multi-region games, if one region's risk is so high that no feasible premium sustains participation,
-    the pooling equilibrium fails to exist
-  - The mean-preserving-spread argument requires the guarantee to be truly unlimited; partial guarantees
-    reintroduce residual dispersion and may not dominate the limited-liability lottery
+  - Heterogeneous risk types within a region break the identical-preferences assumption,
+    invalidating the single-threshold pooling structure
+  - Absent regulatory frameworks (building codes, land-use rules) induce moral hazard
+    that endogenizes the loss distribution, collapsing the exogenous-correlation assumption
+  - In multi-region games, if one region's risk is so high that no feasible premium
+    sustains participation, the pooling equilibrium fails to exist
+  - The mean-preserving-spread argument requires the guarantee to be truly unlimited;
+    partial guarantees reintroduce residual dispersion and may not dominate the limited-liability
+    lottery
 sources:
 - id: W3123548262
   title: 'Natural catastrophe insurance: How should the government intervene?'
@@ -182,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

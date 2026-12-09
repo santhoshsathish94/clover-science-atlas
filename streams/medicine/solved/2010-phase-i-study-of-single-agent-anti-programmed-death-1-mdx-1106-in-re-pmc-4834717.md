@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4834717
 kind: solved_problem
-title: 'Phase I Study of Single-Agent Anti–Programmed Death-1 (MDX-1106) in Refractory Solid Tumors: Safety,
-  Clinical Activity, Pharmacodynamics, and Immunologic Correlates'
+title: 'Phase I Study of Single-Agent Anti–Programmed Death-1 (MDX-1106) in Refractory
+  Solid Tumors: Safety, Clinical Activity, Pharmacodynamics, and Immunologic Correlates'
 year: 2010
 streams:
 - medicine
@@ -13,138 +13,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2139d4f6ded5472d5cb68dde577b1a4a7007bd78a38756206281d6e4e5d429f4
-one_sentence_insight: Blocking the PD-1 inhibitory checkpoint on activated T cells with a fully human
-  IgG4 antibody is safe in heavily pretreated cancer patients and produces durable tumor regressions.
-the_trick: Rather than trying to boost T cell numbers or affinity, the investigators simply blocked an
-  existing inhibitory signal—PD-1 engagement by its ligand B7-H1—thereby reinvigorating T cells already
-  present in the tumor microenvironment. This released the "brakes" on endogenous antitumor immunity without
-  triggering the severe autoimmune toxicity seen with CTLA-4 blockade, because PD-1 knockout mice show
-  only modest late-onset autoimmunity unlike the early lethality of CTLA-4 knockouts.
-counterfactual: Without PD-1 blockade, these 39 patients with treatment-refractory disease (median four
-  prior therapies) had no remaining standard options and no mechanism to convert a fully immunosuppressive
-  tumor microenvironment into one permissive for immune-mediated tumor regression. Without the safety
-  advantage of PD-1 over CTLA-4 targeting, the dose-escalation would have been constrained by unacceptable
-  autoimmune toxicity, preventing the sustained >70% receptor occupancy needed for durable responses.
+one_sentence_insight: Blocking the PD-1 inhibitory checkpoint on activated T cells
+  with a fully human IgG4 antibody is safe in heavily pretreated cancer patients and
+  produces durable tumor regressions.
+the_trick: Rather than trying to boost T cell numbers or affinity, the investigators
+  simply blocked an existing inhibitory signal—PD-1 engagement by its ligand B7-H1—thereby
+  reinvigorating T cells already present in the tumor microenvironment. This released
+  the "brakes" on endogenous antitumor immunity without triggering the severe autoimmune
+  toxicity seen with CTLA-4 blockade, because PD-1 knockout mice show only modest
+  late-onset autoimmunity unlike the early lethality of CTLA-4 knockouts.
+counterfactual: Without PD-1 blockade, these 39 patients with treatment-refractory
+  disease (median four prior therapies) had no remaining standard options and no mechanism
+  to convert a fully immunosuppressive tumor microenvironment into one permissive
+  for immune-mediated tumor regression. Without the safety advantage of PD-1 over
+  CTLA-4 targeting, the dose-escalation would have been constrained by unacceptable
+  autoimmune toxicity, preventing the sustained >70% receptor occupancy needed for
+  durable responses.
 enabling_conditions:
-- PD-1 is expressed on antigen-activated and exhausted T cells within the tumor microenvironment, providing
-  a pre-existing but suppressed antitumor T cell population to reinvigorate.
-- B7-H1, the predominant PD-1 ligand, is highly upregulated in many human tumors, confirming the PD-1:B7-H1
-  axis is actively exploited by tumors to suppress immunity.
-- PD-1 knockout mice show only modest late-onset strain- and organ-specific autoimmunity (not early lethality),
-  establishing a preclinical safety margin for therapeutic blockade.
-- MDX-1106 IgG4 with S228P hinge mutation minimizes complement-mediated and cellular cytolytic functions,
-  preventing antibody-mediated destruction of PD-1-expressing T cells.
-- Sustained >70% PD-1 receptor occupancy on circulating T cells is achievable with a single infusion despite
-  a serum half-life of only 12–20 days, enabling durable checkpoint release.
+- PD-1 is expressed on antigen-activated and exhausted T cells within the tumor microenvironment,
+  providing a pre-existing but suppressed antitumor T cell population to reinvigorate.
+- B7-H1, the predominant PD-1 ligand, is highly upregulated in many human tumors,
+  confirming the PD-1:B7-H1 axis is actively exploited by tumors to suppress immunity.
+- PD-1 knockout mice show only modest late-onset strain- and organ-specific autoimmunity
+  (not early lethality), establishing a preclinical safety margin for therapeutic
+  blockade.
+- MDX-1106 IgG4 with S228P hinge mutation minimizes complement-mediated and cellular
+  cytolytic functions, preventing antibody-mediated destruction of PD-1-expressing
+  T cells.
+- Sustained >70% PD-1 receptor occupancy on circulating T cells is achievable with
+  a single infusion despite a serum half-life of only 12–20 days, enabling durable
+  checkpoint release.
 problem_structure:
-  objects: A fully human IgG4 monoclonal antibody (MDX-1106) targeting the PD-1 inhibitory receptor on
-    T lymphocytes; the PD-1:B7-H1 and PD-1:B7-DC ligand-receptor pairs; circulating CD3+ and CD8+ T cell
-    subsets; tumor-infiltrating lymphocytes; tumor cells expressing B7-H1 on their surface.
-  unknown: The maximum tolerated dose, safety profile (dose-limiting toxicities, autoimmune events), pharmacodynamic
-    receptor occupancy duration, and clinical objective response rate of single-agent PD-1 blockade in
-    heavily pretreated patients with solid tumors.
-  constraints: Patients must be refractory to all standard therapies (median four prior regimens). The
-    antibody must not deplete PD-1+ T cells (IgG4 S228P hinge chosen to avoid ADCC/CDC). Receptor occupancy
-    must exceed ~70% to achieve functional checkpoint blockade. Toxicity must remain below the threshold
-    seen with anti-CTLA-4 therapy.
-  objective: Demonstrate that a single infusion of anti-PD-1 antibody is safe (no dose-limiting toxicity),
-    achieves sustained PD-1 receptor occupancy, and produces durable tumor regressions in treatment-refractory
-    cancers, thereby validating PD-1 as a therapeutic immune checkpoint target.
-  regime: Phase I dose-escalation in heavily pretreated (median four prior therapies) patients with advanced
-    metastatic solid tumors; small sample (N=39) not powered for efficacy; single-agent monotherapy without
-    combination partners.
-  invariants: PD-1 expression on activated and exhausted tumor-infiltrating T cells is conserved across
-    tumor types. The PD-1:B7-H1 interaction is the dominant inhibitory axis exploited by tumors. Tumor
-    B7-H1 membranous expression correlates with response, identifying a biomarker-enriched subpopulation.
+  objects: A fully human IgG4 monoclonal antibody (MDX-1106) targeting the PD-1 inhibitory
+    receptor on T lymphocytes; the PD-1:B7-H1 and PD-1:B7-DC ligand-receptor pairs;
+    circulating CD3+ and CD8+ T cell subsets; tumor-infiltrating lymphocytes; tumor
+    cells expressing B7-H1 on their surface.
+  unknown: The maximum tolerated dose, safety profile (dose-limiting toxicities, autoimmune
+    events), pharmacodynamic receptor occupancy duration, and clinical objective response
+    rate of single-agent PD-1 blockade in heavily pretreated patients with solid tumors.
+  constraints: Patients must be refractory to all standard therapies (median four
+    prior regimens). The antibody must not deplete PD-1+ T cells (IgG4 S228P hinge
+    chosen to avoid ADCC/CDC). Receptor occupancy must exceed ~70% to achieve functional
+    checkpoint blockade. Toxicity must remain below the threshold seen with anti-CTLA-4
+    therapy.
+  objective: Demonstrate that a single infusion of anti-PD-1 antibody is safe (no
+    dose-limiting toxicity), achieves sustained PD-1 receptor occupancy, and produces
+    durable tumor regressions in treatment-refractory cancers, thereby validating
+    PD-1 as a therapeutic immune checkpoint target.
+  regime: Phase I dose-escalation in heavily pretreated (median four prior therapies)
+    patients with advanced metastatic solid tumors; small sample (N=39) not powered
+    for efficacy; single-agent monotherapy without combination partners.
+  invariants: PD-1 expression on activated and exhausted tumor-infiltrating T cells
+    is conserved across tumor types. The PD-1:B7-H1 interaction is the dominant inhibitory
+    axis exploited by tumors. Tumor B7-H1 membranous expression correlates with response,
+    identifying a biomarker-enriched subpopulation.
 failed_attempts:
-- approach: Cancer vaccine strategies designed to actively boost endogenous antitumor T cell responses
+- approach: Cancer vaccine strategies designed to actively boost endogenous antitumor
+    T cell responses
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Active immunotherapeutic strategies such as cancer vaccines had been far less successful
-    than passive immunotherapies like monoclonal antibodies directed against tumor or vascular cell surface
-    molecules, failing to generate sufficient antitumor T cell responses in advanced cancer patients.
+  why_it_failed: Active immunotherapeutic strategies such as cancer vaccines had been
+    far less successful than passive immunotherapies like monoclonal antibodies directed
+    against tumor or vascular cell surface molecules, failing to generate sufficient
+    antitumor T cell responses in advanced cancer patients.
   span: s:005
 - approach: Anti-CTLA-4 inhibitory checkpoint blockade
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Anti-CTLA-4 therapy produced objective tumor regressions including durable complete responses,
-    but was associated with a significant frequency of severe autoimmune toxicities, as anticipated from
-    the uncontrolled lymphoproliferation observed in CTLA-4 null mice, making it unsuitable as a broadly
-    safe monotherapy.
+  why_it_failed: Anti-CTLA-4 therapy produced objective tumor regressions including
+    durable complete responses, but was associated with a significant frequency of
+    severe autoimmune toxicities, as anticipated from the uncontrolled lymphoproliferation
+    observed in CTLA-4 null mice, making it unsuitable as a broadly safe monotherapy.
   span: s:006
 operator_interface:
   requires:
-  - A target-bound inhibitory receptor expressed on effector cells within the lesion microenvironment
-  - A high-affinity blocking agent (KD ≪ physiological ligand concentration) that sterically occludes
-    both known ligand-binding interfaces
-  - Sustained receptor occupancy (>70%) achievable with a single or limited number of administrations
-  - Pre-existing tissue-resident effector cells specific to the target system (not requiring de novo recruitment)
+  - A target-bound inhibitory receptor expressed on effector cells within the lesion
+    microenvironment
+  - A high-affinity blocking agent (KD ≪ physiological ligand concentration) that
+    sterically occludes both known ligand-binding interfaces
+  - Sustained receptor occupancy (>70%) achievable with a single or limited number
+    of administrations
+  - Pre-existing tissue-resident effector cells specific to the target system (not
+    requiring de novo recruitment)
   produces:
-  - Reinvigoration of pre-existing effector cells at the target site, converting an immunosuppressive
-    microenvironment to a permissive one
-  - Durable regression of established structures via endogenous effector mechanisms rather than exogenous
-    cytotoxicity
-  - Biomarker-stratifiable response signal (ligand expression on target structures predicts responder
-    status)
+  - Reinvigoration of pre-existing effector cells at the target site, converting an
+    immunosuppressive microenvironment to a permissive one
+  - Durable regression of established structures via endogenous effector mechanisms
+    rather than exogenous cytotoxicity
+  - Biomarker-stratifiable response signal (ligand expression on target structures
+    predicts responder status)
   conflicts_with:
-  - Target structures lacking expression of the cognate ligand for the blocked receptor (no response observed
-    when ligand is absent)
-  - Systems where effector cells have been depleted or exhausted beyond reinvigoration capacity
-  - Contexts requiring rapid cytoreduction (single-agent checkpoint blockade acts too slowly for acute
-    crises)
+  - Target structures lacking expression of the cognate ligand for the blocked receptor
+    (no response observed when ligand is absent)
+  - Systems where effector cells have been depleted or exhausted beyond reinvigoration
+    capacity
+  - Contexts requiring rapid cytoreduction (single-agent checkpoint blockade acts
+    too slowly for acute crises)
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively block a single inhibitory receptor–ligand interaction on effector elements
-    within a target system, releasing endogenous corrective activity without adding exogenous effector
-    mass.
+  abstract_form: 'Selectively block a single inhibitory receptor–ligand interaction
+    on effector elements within a target system, releasing endogenous corrective activity
+    without adding exogenous effector mass.
 
     '
-  before_state: 'A target system (e.g., a structured mass) is embedded in a microenvironment where pre-existing
-    effector elements are present but held in a suppressed state by an active inhibitory receptor–ligand
-    signal, preventing them from acting on the target despite retained specificity.
+  before_state: 'A target system (e.g., a structured mass) is embedded in a microenvironment
+    where pre-existing effector elements are present but held in a suppressed state
+    by an active inhibitory receptor–ligand signal, preventing them from acting on
+    the target despite retained specificity.
 
     '
-  obstacle: 'The system''s own regulatory architecture contains a high-affinity inhibitory checkpoint
-    that suppresses effector activity; prior attempts to boost effector quantity or affinity (e.g., activating
-    signals, vaccines) failed because the dominant bottleneck is the inhibitory signal, not effector insufficiency.
+  obstacle: 'The system''s own regulatory architecture contains a high-affinity inhibitory
+    checkpoint that suppresses effector activity; prior attempts to boost effector
+    quantity or affinity (e.g., activating signals, vaccines) failed because the dominant
+    bottleneck is the inhibitory signal, not effector insufficiency.
 
     '
-  transformation: 'Apply a high-affinity blocking agent that occupies the inhibitory receptor, sterically
-    occluding its ligand-binding interface(s), thereby removing the suppressive signal from pre-existing
-    effector elements without depleting them or triggering the broader systemic activation that would
-    result from blocking a more broadly acting regulatory node.
+  transformation: 'Apply a high-affinity blocking agent that occupies the inhibitory
+    receptor, sterically occluding its ligand-binding interface(s), thereby removing
+    the suppressive signal from pre-existing effector elements without depleting them
+    or triggering the broader systemic activation that would result from blocking
+    a more broadly acting regulatory node.
 
     '
-  invariant_exploited: 'The inhibitory pathway is selectively upregulated at the target site (ligand overexpression
-    on target structures) and the inhibitory receptor is restricted to antigen-experienced effector cells,
-    creating a spatial and cellular selectivity that spares systemic homeostatic regulation mediated by
-    parallel inhibitory pathways.
+  invariant_exploited: 'The inhibitory pathway is selectively upregulated at the target
+    site (ligand overexpression on target structures) and the inhibitory receptor
+    is restricted to antigen-experienced effector cells, creating a spatial and cellular
+    selectivity that spares systemic homeostatic regulation mediated by parallel inhibitory
+    pathways.
 
     '
-  cost_paid: 'Loss of one layer of peripheral tolerance (autoimmune risk, though lower than blocking a
-    more broadly acting checkpoint); requirement for sustained receptor occupancy over months; inability
-    to achieve rapid cytoreduction; dependence on pre-existing effector specificity (no de novo clonal
-    expansion guaranteed).
+  cost_paid: 'Loss of one layer of peripheral tolerance (autoimmune risk, though lower
+    than blocking a more broadly acting checkpoint); requirement for sustained receptor
+    occupancy over months; inability to achieve rapid cytoreduction; dependence on
+    pre-existing effector specificity (no de novo clonal expansion guaranteed).
 
     '
   preconditions:
-  - Inhibitory receptor is expressed on effector cells physically present at the target site
-  - Target structures express the cognate ligand at sufficient density to engage the receptor
-  - Effector cells retain functional specificity for target antigens (not terminally exhausted beyond
-    reinvigoration)
-  - Blocking agent achieves and sustains high receptor occupancy (>70%) with acceptable selectivity relative
-    to parallel inhibitory pathways
+  - Inhibitory receptor is expressed on effector cells physically present at the target
+    site
+  - Target structures express the cognate ligand at sufficient density to engage the
+    receptor
+  - Effector cells retain functional specificity for target antigens (not terminally
+    exhausted beyond reinvigoration)
+  - Blocking agent achieves and sustains high receptor occupancy (>70%) with acceptable
+    selectivity relative to parallel inhibitory pathways
   failure_modes:
-  - Target structures do not express the cognate ligand, leaving the inhibitory axis unengaged and no
-    reinvigoration triggered
-  - Effector cells are depleted or exhausted beyond the capacity of checkpoint release to restore function
-  - Parallel inhibitory pathways compensate, re-suppressing effectors despite single-node blockade
-  - Autoimmune toxicity from loss of peripheral tolerance becomes dose-limiting when occupancy is extended
-    to multidose regimens
+  - Target structures do not express the cognate ligand, leaving the inhibitory axis
+    unengaged and no reinvigoration triggered
+  - Effector cells are depleted or exhausted beyond the capacity of checkpoint release
+    to restore function
+  - Parallel inhibitory pathways compensate, re-suppressing effectors despite single-node
+    blockade
+  - Autoimmune toxicity from loss of peripheral tolerance becomes dose-limiting when
+    occupancy is extended to multidose regimens
 sources:
 - id: PMC-4834717
-  title: 'Phase I Study of Single-Agent Anti–Programmed Death-1 (MDX-1106) in Refractory Solid Tumors:
-    Safety, Clinical Activity, Pharmacodynamics, and Immunologic Correlates'
+  title: 'Phase I Study of Single-Agent Anti–Programmed Death-1 (MDX-1106) in Refractory
+    Solid Tumors: Safety, Clinical Activity, Pharmacodynamics, and Immunologic Correlates'
   url: https://doi.org/10.1200/jco.2009.26.7609
 solves:
 - P-phase-i-study-of-single-agent-anti-programmed-death-1-md
@@ -184,6 +209,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

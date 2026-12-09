@@ -12,155 +12,176 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: b6eb708e8ff104e25338531c35dcafed5028ea3d20ca879e2556b357c0c4ace6
-one_sentence_insight: Néel explained ferrites' low saturation magnetization and curved susceptibility
-  by splitting magnetic ions into two oppositely-aligned sublattices whose moments partially cancel.
-the_trick: Generalize Weiss's single molecular-field coefficient to three distinct coefficients (α, β,
-  and inter-sublattice coupling ε) for two crystallographically inequivalent sublattices A and B, then
-  eliminate the internal molecular fields to obtain a generalized susceptibility that is a hyperbola in
-  1/χ versus T rather than a straight line. The topology of this hyperbola in the (α, β) plane—partitioned
-  by αβ = 1 and λ(α+1) = μ(β+1)—classifies every possible magnetic ordering, including ferrimagnetism,
-  antiferromagnetism, and compensation points.
-counterfactual: Without the two-sublattice framework, one must resort to ad hoc superposition of a temperature-independent
-  paramagnetism onto a Weiss law, which has no theoretical justification from the 3d⁵ Fe³⁺ ion and offers
-  no mechanism for spontaneous magnetization below the Curie point.
+one_sentence_insight: Néel explained ferrites' low saturation magnetization and curved
+  susceptibility by splitting magnetic ions into two oppositely-aligned sublattices
+  whose moments partially cancel.
+the_trick: Generalize Weiss's single molecular-field coefficient to three distinct
+  coefficients (α, β, and inter-sublattice coupling ε) for two crystallographically
+  inequivalent sublattices A and B, then eliminate the internal molecular fields to
+  obtain a generalized susceptibility that is a hyperbola in 1/χ versus T rather than
+  a straight line. The topology of this hyperbola in the (α, β) plane—partitioned
+  by αβ = 1 and λ(α+1) = μ(β+1)—classifies every possible magnetic ordering, including
+  ferrimagnetism, antiferromagnetism, and compensation points.
+counterfactual: Without the two-sublattice framework, one must resort to ad hoc superposition
+  of a temperature-independent paramagnetism onto a Weiss law, which has no theoretical
+  justification from the 3d⁵ Fe³⁺ ion and offers no mechanism for spontaneous magnetization
+  below the Curie point.
 enabling_conditions:
-- Crystallographic evidence (Barth & Posnjak) that spinels possess two distinct cation sites (tetrahedral
-  A and octahedral B) with different ion species
-- All iron in ferrites exists exclusively as Fe³⁺ (3d⁵, 5 μ_B), so each sublattice moment is well-defined
-  and identical in magnitude per ion
-- Nearest-neighbor Heisenberg exchange dominates, making three pairwise integrals (A_aa, A_bb, A_ab) sufficient
-  to characterize all interactions
-- Brillouin-function molecular-field approximation is valid away from the ordering temperature for quantitative
-  susceptibility fitting
+- Crystallographic evidence (Barth & Posnjak) that spinels possess two distinct cation
+  sites (tetrahedral A and octahedral B) with different ion species
+- All iron in ferrites exists exclusively as Fe³⁺ (3d⁵, 5 μ_B), so each sublattice
+  moment is well-defined and identical in magnitude per ion
+- Nearest-neighbor Heisenberg exchange dominates, making three pairwise integrals
+  (A_aa, A_bb, A_ab) sufficient to characterize all interactions
+- Brillouin-function molecular-field approximation is valid away from the ordering
+  temperature for quantitative susceptibility fitting
 problem_structure:
-  objects: Two interpenetrating sublattices A and B of magnetic ions (Fe³⁺ and divalent M²⁺) with proportions
-    λ and μ, each carrying moment g·j·μ_B, coupled by three Heisenberg exchange integrals A_aa, A_bb,
-    A_ab mapped to dimensionless parameters α, β, and coupling sign ε.
-  unknown: The macroscopic magnetization J(T, H) as a function of temperature and applied field, and equivalently
-    the paramagnetic susceptibility χ(T) above the ordering temperature, including the location of the
-    ordering Curie point θ_p and asymptotic Curie point θ_a.
-  constraints: Sublattice magnetizations are coupled through molecular-field equations (eqs. 10–11) with
-    Brillouin-function arguments; the net magnetization is the weighted difference J = λJ_as − μJ_bs;
-    all three molecular-field coefficients may independently be positive or negative, giving a four-region
-    phase diagram in (α, β) space.
-  objective: Derive a closed-form susceptibility law χ(T) that simultaneously reproduces (a) the curved
-    1/χ vs. T plot above the Curie point, (b) the anomalously low saturation magnetization below it, and
-    (c) the existence of compensation temperatures, using only the three molecular-field parameters and
-    sublattice proportions.
-  regime: Paramagnetic regime above the ordering temperature (for susceptibility fitting) and ordered
-    regime below θ_p (for spontaneous magnetization); mean-field / molecular-field approximation; nearest-neighbor
-    exchange only; classical or leading-order Brillouin treatment.
-  invariants: Total number of magnetic ions is conserved (λ + μ fixed by stoichiometry); each ion carries
-    a fixed moment determined by its 3d⁵ configuration; the sign of the inter-sublattice coupling ε is
-    fixed by the crystal structure (ε = −1 for antiparallel alignment in ferrites).
+  objects: Two interpenetrating sublattices A and B of magnetic ions (Fe³⁺ and divalent
+    M²⁺) with proportions λ and μ, each carrying moment g·j·μ_B, coupled by three
+    Heisenberg exchange integrals A_aa, A_bb, A_ab mapped to dimensionless parameters
+    α, β, and coupling sign ε.
+  unknown: The macroscopic magnetization J(T, H) as a function of temperature and
+    applied field, and equivalently the paramagnetic susceptibility χ(T) above the
+    ordering temperature, including the location of the ordering Curie point θ_p and
+    asymptotic Curie point θ_a.
+  constraints: Sublattice magnetizations are coupled through molecular-field equations
+    (eqs. 10–11) with Brillouin-function arguments; the net magnetization is the weighted
+    difference J = λJ_as − μJ_bs; all three molecular-field coefficients may independently
+    be positive or negative, giving a four-region phase diagram in (α, β) space.
+  objective: Derive a closed-form susceptibility law χ(T) that simultaneously reproduces
+    (a) the curved 1/χ vs. T plot above the Curie point, (b) the anomalously low saturation
+    magnetization below it, and (c) the existence of compensation temperatures, using
+    only the three molecular-field parameters and sublattice proportions.
+  regime: Paramagnetic regime above the ordering temperature (for susceptibility fitting)
+    and ordered regime below θ_p (for spontaneous magnetization); mean-field / molecular-field
+    approximation; nearest-neighbor exchange only; classical or leading-order Brillouin
+    treatment.
+  invariants: Total number of magnetic ions is conserved (λ + μ fixed by stoichiometry);
+    each ion carries a fixed moment determined by its 3d⁵ configuration; the sign
+    of the inter-sublattice coupling ε is fixed by the crystal structure (ε = −1 for
+    antiparallel alignment in ferrites).
 failed_attempts:
-- approach: 'Serres''s superposition model: add a temperature-independent paramagnetic contribution (equal
-    to Fe₂O₃''s) on top of a standard Weiss-law paramagnetism to account for the curved 1/χ vs. T plot.'
+- approach: 'Serres''s superposition model: add a temperature-independent paramagnetic
+    contribution (equal to Fe₂O₃''s) on top of a standard Weiss-law paramagnetism
+    to account for the curved 1/χ vs. T plot.'
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The ad hoc temperature-independent paramagnetism has no theoretical justification because
-    the 3d⁵ Fe³⁺ ion has a well-defined moment that cannot produce a temperature-independent contribution,
-    and the model offers no mechanism whatsoever for the spontaneous magnetization observed below the
-    Curie point.
+  why_it_failed: The ad hoc temperature-independent paramagnetism has no theoretical
+    justification because the 3d⁵ Fe³⁺ ion has a well-defined moment that cannot produce
+    a temperature-independent contribution, and the model offers no mechanism whatsoever
+    for the spontaneous magnetization observed below the Curie point.
   span: s:004
-- approach: Single-sublattice Weiss molecular-field model applied to ferrites, treating all magnetic ions
-    as equivalent.
+- approach: Single-sublattice Weiss molecular-field model applied to ferrites, treating
+    all magnetic ions as equivalent.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Crystallographic data from Barth and Posnjak showed that spinels have an inverted structure
-    with trivalent ions on tetrahedral A sites and divalent/trivalent ions sharing octahedral B sites,
-    making the single-sublattice assumption structurally inapplicable since the two site groups are magnetically
-    inequivalent.
+  why_it_failed: Crystallographic data from Barth and Posnjak showed that spinels
+    have an inverted structure with trivalent ions on tetrahedral A sites and divalent/trivalent
+    ions sharing octahedral B sites, making the single-sublattice assumption structurally
+    inapplicable since the two site groups are magnetically inequivalent.
   span: s:005
 operator_interface:
   requires:
-  - A system whose constituents partition into two or more crystallographically distinct sublattices with
-    different local environments or occupancies
-  - Each sublattice must carry a well-defined local moment expressible via a known single-site function
-    (e.g., Brillouin function)
-  - Pairwise exchange coupling constants between all sublattice pairs must be parameterizable (at minimum,
-    three coefficients for two sublattices)
+  - A system whose constituents partition into two or more crystallographically distinct
+    sublattices with different local environments or occupancies
+  - Each sublattice must carry a well-defined local moment expressible via a known
+    single-site function (e.g., Brillouin function)
+  - Pairwise exchange coupling constants between all sublattice pairs must be parameterizable
+    (at minimum, three coefficients for two sublattices)
   produces:
-  - A generalized susceptibility law (hyperbolic in inverse-susceptibility vs. temperature) that reduces
-    to the classical single-coefficient linear law only under a specific symmetry condition on sublattice
-    proportions and coupling parameters
-  - A phase-diagram topology in coupling-parameter space partitioned by critical boundaries that classifies
-    all emergent ordered phases (ferromagnetic, ferrimagnetic, antiferromagnetic, compensated)
-  - A net macroscopic moment equal to the weighted difference of opposing sublattice moments, explaining
-    anomalously reduced saturation values
+  - A generalized susceptibility law (hyperbolic in inverse-susceptibility vs. temperature)
+    that reduces to the classical single-coefficient linear law only under a specific
+    symmetry condition on sublattice proportions and coupling parameters
+  - A phase-diagram topology in coupling-parameter space partitioned by critical boundaries
+    that classifies all emergent ordered phases (ferromagnetic, ferrimagnetic, antiferromagnetic,
+    compensated)
+  - A net macroscopic moment equal to the weighted difference of opposing sublattice
+    moments, explaining anomalously reduced saturation values
   conflicts_with:
-  - When only nearest-neighbor interactions are assumed but next-nearest-neighbor or long-range dipolar
-    couplings are significant, the three-coefficient parameterization is insufficient
-  - When sublattice cation disorder is composition- or temperature-dependent beyond simple statistical
-    mixing, the fixed proportions and coupling constants lose predictive validity
-  - Near the ordering critical temperature, the mean-field Brillouin-function treatment of continuous
-    classical vectors becomes inaccurate due to neglected quantum fluctuations and short-range correlations
+  - When only nearest-neighbor interactions are assumed but next-nearest-neighbor
+    or long-range dipolar couplings are significant, the three-coefficient parameterization
+    is insufficient
+  - When sublattice cation disorder is composition- or temperature-dependent beyond
+    simple statistical mixing, the fixed proportions and coupling constants lose predictive
+    validity
+  - Near the ordering critical temperature, the mean-field Brillouin-function treatment
+    of continuous classical vectors becomes inaccurate due to neglected quantum fluctuations
+    and short-range correlations
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: sublattice_antisymmetric_decomposition
-  abstract_form: 'Decompose a homogeneous interacting system into two or more structurally distinct sub-populations
-    with opposing local order parameters, introduce pairwise coupling coefficients between sub-populations,
-    and derive a generalized response law whose topology in coupling-parameter space classifies all emergent
-    ordered phases including those with net moment equal to the arithmetic difference of opposing sublattice
-    moments.
+  abstract_form: 'Decompose a homogeneous interacting system into two or more structurally
+    distinct sub-populations with opposing local order parameters, introduce pairwise
+    coupling coefficients between sub-populations, and derive a generalized response
+    law whose topology in coupling-parameter space classifies all emergent ordered
+    phases including those with net moment equal to the arithmetic difference of opposing
+    sublattice moments.
 
     '
-  before_state: 'A system of interacting constituents assumed to occupy a single homogeneous sublattice,
-    modeled by a single-coefficient mean-field approximation that predicts a linear inverse-susceptibility-vs-temperature
-    law and a saturation moment proportional to the full constituent moment.
+  before_state: 'A system of interacting constituents assumed to occupy a single homogeneous
+    sublattice, modeled by a single-coefficient mean-field approximation that predicts
+    a linear inverse-susceptibility-vs-temperature law and a saturation moment proportional
+    to the full constituent moment.
 
     '
-  obstacle: 'The single-sublattice mean-field model cannot simultaneously explain (a) a measured saturation
-    moment far below the per-constituent prediction and (b) a nonlinear (hyperbolic) inverse-susceptibility
-    curve, because it enforces all constituents to be equivalent and coupled by a single interaction parameter,
+  obstacle: 'The single-sublattice mean-field model cannot simultaneously explain
+    (a) a measured saturation moment far below the per-constituent prediction and
+    (b) a nonlinear (hyperbolic) inverse-susceptibility curve, because it enforces
+    all constituents to be equivalent and coupled by a single interaction parameter,
     leaving no degrees of freedom to produce opposing partial moments or curved response.
 
     '
-  transformation: '(1) Partition constituents into two crystallographically distinct sub-populations A
-    and B with proportions λ and μ. (2) Replace the single molecular-field coefficient with three pairwise
-    coefficients (α for A–A, β for B–B, and inter-sublattice coupling sign ε for A–B). (3) Write coupled
-    self-consistent equations for each sublattice''s local order parameter via a single-site function
-    evaluated at the sum of the external field and its own sublattice molecular field. (4) Eliminate the
-    internal molecular fields to obtain a generalized susceptibility law that is a hyperbola in the inverse-susceptibility
-    plane, with critical boundaries αβ = 1 and λ(α+1) = μ(β+1) partitioning the (α, β) parameter plane
-    into topologically distinct regions. (5) Compute the net macroscopic moment as the weighted difference
+  transformation: '(1) Partition constituents into two crystallographically distinct
+    sub-populations A and B with proportions λ and μ. (2) Replace the single molecular-field
+    coefficient with three pairwise coefficients (α for A–A, β for B–B, and inter-sublattice
+    coupling sign ε for A–B). (3) Write coupled self-consistent equations for each
+    sublattice''s local order parameter via a single-site function evaluated at the
+    sum of the external field and its own sublattice molecular field. (4) Eliminate
+    the internal molecular fields to obtain a generalized susceptibility law that
+    is a hyperbola in the inverse-susceptibility plane, with critical boundaries αβ
+    = 1 and λ(α+1) = μ(β+1) partitioning the (α, β) parameter plane into topologically
+    distinct regions. (5) Compute the net macroscopic moment as the weighted difference
     λJ_A − μJ_B of the two sublattice order parameters.
 
     '
-  invariant_exploited: 'The algebraic identity that the generalized susceptibility reduces to the classical
-    linear law if and only if λ(α+1) = μ(β+1), i.e., when the sublattice-weighted coupling asymmetry vanishes;
-    and the topological partition of the (α, β) plane by the hyperbola αβ = 1, which separates ordered
-    from paramagnetic phases and determines the sign of the ordering temperature.
+  invariant_exploited: 'The algebraic identity that the generalized susceptibility
+    reduces to the classical linear law if and only if λ(α+1) = μ(β+1), i.e., when
+    the sublattice-weighted coupling asymmetry vanishes; and the topological partition
+    of the (α, β) plane by the hyperbola αβ = 1, which separates ordered from paramagnetic
+    phases and determines the sign of the ordering temperature.
 
     '
-  cost_paid: '(1) Three coupling parameters replace one, increasing the fitting burden from one to three
-    unknowns per material. (2) The mean-field approximation remains uncontrolled—no rigorous calculation
-    of the interaction effect is performed, and quantum fluctuations and short-range correlations are
-    neglected. (3) Only nearest-neighbor exchange is included; longer-range interactions and dipolar couplings
-    are omitted. (4) The Brillouin-function treatment of sublattice moments as continuous classical vectors
-    becomes inaccurate near the ordering critical point.
+  cost_paid: '(1) Three coupling parameters replace one, increasing the fitting burden
+    from one to three unknowns per material. (2) The mean-field approximation remains
+    uncontrolled—no rigorous calculation of the interaction effect is performed, and
+    quantum fluctuations and short-range correlations are neglected. (3) Only nearest-neighbor
+    exchange is included; longer-range interactions and dipolar couplings are omitted.
+    (4) The Brillouin-function treatment of sublattice moments as continuous classical
+    vectors becomes inaccurate near the ordering critical point.
 
     '
   preconditions:
-  - Constituents must partition into two or more crystallographically distinct sub-populations with measurably
-    different local environments or site occupancies
-  - Each sub-population must carry a well-defined local moment expressible via a known single-site statistical-mechanical
-    function
-  - Pairwise interaction strengths between all sub-population pairs must be parameterizable (at least
-    three coefficients for two sub-populations)
-  - The sub-population proportions must be fixed (or at least slowly varying) over the temperature range
-    of interest
+  - Constituents must partition into two or more crystallographically distinct sub-populations
+    with measurably different local environments or site occupancies
+  - Each sub-population must carry a well-defined local moment expressible via a known
+    single-site statistical-mechanical function
+  - Pairwise interaction strengths between all sub-population pairs must be parameterizable
+    (at least three coefficients for two sub-populations)
+  - The sub-population proportions must be fixed (or at least slowly varying) over
+    the temperature range of interest
   failure_modes:
-  - If next-nearest-neighbor or long-range interactions are significant, the three-coefficient nearest-neighbor
-    parameterization is structurally insufficient and the generalized susceptibility law loses quantitative
-    accuracy
-  - If sub-population disorder becomes composition- or temperature-dependent beyond simple statistical
-    mixing, the fixed proportions and coupling constants become invalid, destroying predictive power
-  - Near the ordering critical temperature, the mean-field continuous-vector approximation breaks down
-    due to neglected quantum fluctuations and short-range correlations, requiring extension beyond the
-    Brillouin-function framework
-  - If only one sub-population exists (λ = 1, μ = 0), the framework degenerates to the classical single-coefficient
-    model and cannot produce the hyperbolic susceptibility or reduced net moment
+  - If next-nearest-neighbor or long-range interactions are significant, the three-coefficient
+    nearest-neighbor parameterization is structurally insufficient and the generalized
+    susceptibility law loses quantitative accuracy
+  - If sub-population disorder becomes composition- or temperature-dependent beyond
+    simple statistical mixing, the fixed proportions and coupling constants become
+    invalid, destroying predictive power
+  - Near the ordering critical temperature, the mean-field continuous-vector approximation
+    breaks down due to neglected quantum fluctuations and short-range correlations,
+    requiring extension beyond the Brillouin-function framework
+  - If only one sub-population exists (λ = 1, μ = 0), the framework degenerates to
+    the classical single-coefficient model and cannot produce the hyperbolic susceptibility
+    or reduced net moment
 sources:
 - id: W2608873142
   title: Propriétés magnétiques des ferrites ; ferrimagnétisme et antiferromagnétisme
@@ -205,6 +226,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

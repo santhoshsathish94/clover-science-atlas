@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6667459
 kind: solved_problem
-title: A high-speed search engine pLink 2 with systematic evaluation for proteome-scale identification
-  of cross-linked peptides
+title: A high-speed search engine pLink 2 with systematic evaluation for proteome-scale
+  identification of cross-linked peptides
 year: 2019
 streams:
 - chemistry
@@ -13,139 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: ba2b610129bd47995b30564f53757f98a715b936c319df156deb5976b2bf658a
-one_sentence_insight: pLink 2 achieves ~40× speedup over pLink 1 for proteome-scale cross-linked peptide
-  identification by exploiting asymmetric fragmentation to reduce the search space via a two-stage open
-  search with fragment indexing.
-the_trick: Of the two linked peptides in a cross-linked pair, one (the α-peptide) usually fragments better
-  than the other (the β-peptide); pLink 2 retrieves only the top-5 α-peptide candidates from a fragment
-  index, then deduces the β-peptide mass from the precursor mass and retrieves β-peptide candidates from
-  a peptide index, reducing coarse-scoring by a factor of 100.
-counterfactual: Without the fragment index bottleneck-breaking, the quadratic n-square search space of
-  O(MN²) would make proteome-scale cross-linking identification computationally intractable, as demonstrated
-  by pLink 1 failing to finish searches against worm or human entrapment databases within one week on
-  a single computer.
+one_sentence_insight: pLink 2 achieves ~40× speedup over pLink 1 for proteome-scale
+  cross-linked peptide identification by exploiting asymmetric fragmentation to reduce
+  the search space via a two-stage open search with fragment indexing.
+the_trick: Of the two linked peptides in a cross-linked pair, one (the α-peptide)
+  usually fragments better than the other (the β-peptide); pLink 2 retrieves only
+  the top-5 α-peptide candidates from a fragment index, then deduces the β-peptide
+  mass from the precursor mass and retrieves β-peptide candidates from a peptide index,
+  reducing coarse-scoring by a factor of 100.
+counterfactual: Without the fragment index bottleneck-breaking, the quadratic n-square
+  search space of O(MN²) would make proteome-scale cross-linking identification computationally
+  intractable, as demonstrated by pLink 1 failing to finish searches against worm
+  or human entrapment databases within one week on a single computer.
 enabling_conditions:
-- Asymmetric fragmentation behavior where one peptide (α) consistently produces more informative fragment
-  ions than the other (β)
-- Fragment index enabling rapid retrieval of α-peptide candidates by querying MS2 peaks against precomputed
-  b and y ion masses
-- Peptide index enabling rapid retrieval of β-peptide candidates by deduced mass subtraction from precursor
-- Semi-supervised learning re-ranking (Percolator-like) applied per cross-link group to control FDR across
-  heterogeneous PSM categories
+- Asymmetric fragmentation behavior where one peptide (α) consistently produces more
+  informative fragment ions than the other (β)
+- Fragment index enabling rapid retrieval of α-peptide candidates by querying MS2
+  peaks against precomputed b and y ion masses
+- Peptide index enabling rapid retrieval of β-peptide candidates by deduced mass subtraction
+  from precursor
+- Semi-supervised learning re-ranking (Percolator-like) applied per cross-link group
+  to control FDR across heterogeneous PSM categories
 problem_structure:
-  objects: MS2 spectra (observed fragment-ion peak lists), precursor masses, candidate peptide sequences
-    from a protein database, cross-linker mass offsets, and b/y fragment ion masses.
-  unknown: The correct pair of peptides (α, β) linked by a known cross-linker that explains each observed
-    MS2 spectrum, along with their linkage positions.
-  constraints: The precursor mass must equal α_mass + β_mass + crosslinker_mass; the α-peptide must produce
-    at least two matched fragment ions in the MS2 spectrum; the search space is O(N²) peptide pairs against
-    M spectra.
-  objective: Maximize sensitivity (recall of true cross-linked peptide pairs) while maintaining precision
-    (low false-discovery rate) at proteome scale within feasible computation time.
-  regime: 'Proteome-scale: M spectra matched against O(N²) candidate peptide pairs from databases of 10⁵–10⁶
-    sequences, where exhaustive search is computationally intractable.'
-  invariants: The algebraic identity precursor_mass = α_mass + β_mass + crosslinker_mass is exact; the
-    α-peptide consistently fragments more informatively than the β-peptide, enabling asymmetric two-stage
-    retrieval.
+  objects: MS2 spectra (observed fragment-ion peak lists), precursor masses, candidate
+    peptide sequences from a protein database, cross-linker mass offsets, and b/y
+    fragment ion masses.
+  unknown: The correct pair of peptides (α, β) linked by a known cross-linker that
+    explains each observed MS2 spectrum, along with their linkage positions.
+  constraints: The precursor mass must equal α_mass + β_mass + crosslinker_mass; the
+    α-peptide must produce at least two matched fragment ions in the MS2 spectrum;
+    the search space is O(N²) peptide pairs against M spectra.
+  objective: Maximize sensitivity (recall of true cross-linked peptide pairs) while
+    maintaining precision (low false-discovery rate) at proteome scale within feasible
+    computation time.
+  regime: 'Proteome-scale: M spectra matched against O(N²) candidate peptide pairs
+    from databases of 10⁵–10⁶ sequences, where exhaustive search is computationally
+    intractable.'
+  invariants: The algebraic identity precursor_mass = α_mass + β_mass + crosslinker_mass
+    is exact; the α-peptide consistently fragments more informatively than the β-peptide,
+    enabling asymmetric two-stage retrieval.
 failed_attempts:
-- approach: pLink 1 open search strategy keeping top-500 α-candidates and top-500 β-candidates separately
+- approach: pLink 1 open search strategy keeping top-500 α-candidates and top-500
+    β-candidates separately
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: pLink 1 kept top-500 α-candidates and top-500 β-candidates separately, creating a much
-    larger fine-scoring search space than necessary, and could not finish searches against worm or human
-    entrapment databases within one week on a single computer.
+  why_it_failed: pLink 1 kept top-500 α-candidates and top-500 β-candidates separately,
+    creating a much larger fine-scoring search space than necessary, and could not
+    finish searches against worm or human entrapment databases within one week on
+    a single computer.
   span: s:026
 - approach: Kojak joint top-250 candidate retention for both α- and β-peptides together
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Kojak's approach lost β-peptide candidates because only 84.0% of correct β-peptides ranked
-    within its top-250 cutoff, causing sensitivity to drop to ~57% with large entrapment databases.
+  why_it_failed: Kojak's approach lost β-peptide candidates because only 84.0% of
+    correct β-peptides ranked within its top-250 cutoff, causing sensitivity to drop
+    to ~57% with large entrapment databases.
   span: s:025
 - approach: Exhaustive search (xQuest)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: xQuest threw a division-by-zero exception when attempting exhaustive search at proteome
-    scale, crashing entirely.
+  why_it_failed: xQuest threw a division-by-zero exception when attempting exhaustive
+    search at proteome scale, crashing entirely.
   span: s:016
 - approach: Exhaustive search (Xilmass)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Xilmass threw an out-of-memory error after 5 hours with 32 GB memory when attempting
-    exhaustive search at proteome scale.
+  why_it_failed: Xilmass threw an out-of-memory error after 5 hours with 32 GB memory
+    when attempting exhaustive search at proteome scale.
   span: s:018
 operator_interface:
   requires:
-  - A composite entity whose two constituents fragment asymmetrically (one dominates spectral evidence)
-  - An exact additive conservation law linking precursor mass to constituent masses plus a known linker
-    constant
-  - A pre-built index mapping observed spectral fragments to candidate constituent identities
+  - A composite entity whose two constituents fragment asymmetrically (one dominates
+    spectral evidence)
+  - An exact additive conservation law linking precursor mass to constituent masses
+    plus a known linker constant
+  - A pre-built index mapping observed spectral fragments to candidate constituent
+    identities
   - A precursor mass measurement accurate enough for algebraic complement deduction
   produces:
-  - A ranked shortlist of composite candidates from a two-stage retrieval (top-K first constituent → deduced
-    second constituent mass → index lookup)
+  - A ranked shortlist of composite candidates from a two-stage retrieval (top-K first
+    constituent → deduced second constituent mass → index lookup)
   - Coarse-scoring workload reduced by ~100× relative to exhaustive pairwise enumeration
   - Per-group re-ranked PSM list with calibrated FDR estimates
   conflicts_with:
-  - Symmetric fragmentation where both constituents produce comparable spectral evidence (α/β asymmetry
-    assumption fails)
-  - Precursor mass errors large enough that deduced complement mass falls outside peptide-index tolerance
-  - Search spaces where the correct first constituent falls outside the top-K coarse-score cutoff (sensitivity
-    ceiling)
+  - Symmetric fragmentation where both constituents produce comparable spectral evidence
+    (α/β asymmetry assumption fails)
+  - Precursor mass errors large enough that deduced complement mass falls outside
+    peptide-index tolerance
+  - Search spaces where the correct first constituent falls outside the top-K coarse-score
+    cutoff (sensitivity ceiling)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a quadratic composite-identification problem into two sequential linear-scale
-    retrievals by exploiting asymmetric evidence distribution between constituents and an exact additive
-    conservation law to deduce the second constituent from the first.
+  abstract_form: 'Decompose a quadratic composite-identification problem into two
+    sequential linear-scale retrievals by exploiting asymmetric evidence distribution
+    between constituents and an exact additive conservation law to deduce the second
+    constituent from the first.
 
     '
-  before_state: 'M observed spectra must each be matched against O(N²) possible composite pairs, yielding
-    O(MN²) exhaustive search complexity that is computationally intractable at proteome scale.
+  before_state: 'M observed spectra must each be matched against O(N²) possible composite
+    pairs, yielding O(MN²) exhaustive search complexity that is computationally intractable
+    at proteome scale.
 
     '
-  obstacle: 'The pairwise search space grows quadratically with database size; prior open-search strategies
-    reduced the problem to two independent linear searches but still coarse-scored hundreds of candidates
-    per constituent, leaving a bottleneck of O(N) coarse scorings per spectrum that did not scale.
+  obstacle: 'The pairwise search space grows quadratically with database size; prior
+    open-search strategies reduced the problem to two independent linear searches
+    but still coarse-scored hundreds of candidates per constituent, leaving a bottleneck
+    of O(N) coarse scorings per spectrum that did not scale.
 
     '
-  transformation: '(1) Retrieve top-K candidates for the dominant-evidence constituent from a pre-built
-    fragment index (linear in N, filtered to K ≪ N). (2) For each of the K candidates, deduce the complementary
-    constituent''s mass via exact subtraction from the precursor using the known linker constant. (3)
-    Retrieve complementary candidates from a peptide index using the deduced mass. (4) Fine-score only
-    the K × L resulting pairs, reducing coarse-scoring by a factor of ~N/K.
+  transformation: '(1) Retrieve top-K candidates for the dominant-evidence constituent
+    from a pre-built fragment index (linear in N, filtered to K ≪ N). (2) For each
+    of the K candidates, deduce the complementary constituent''s mass via exact subtraction
+    from the precursor using the known linker constant. (3) Retrieve complementary
+    candidates from a peptide index using the deduced mass. (4) Fine-score only the
+    K × L resulting pairs, reducing coarse-scoring by a factor of ~N/K.
 
     '
-  invariant_exploited: 'Exact additive mass conservation: precursor_mass = α_mass + β_mass + linker_mass,
-    enabling algebraic deduction of β_mass from α_mass without spectral evidence for β.
+  invariant_exploited: 'Exact additive mass conservation: precursor_mass = α_mass
+    + β_mass + linker_mass, enabling algebraic deduction of β_mass from α_mass without
+    spectral evidence for β.
 
     '
-  cost_paid: 'Sensitivity ceiling set by the probability that the correct dominant constituent ranks within
-    top-K coarse-score cutoff (98.8% for α-peptides); complementary constituent retrieval degrades with
-    database size (84.0% within top-250 for large entrapment databases); fragment index construction cost
-    is O(N) upfront.
+  cost_paid: 'Sensitivity ceiling set by the probability that the correct dominant
+    constituent ranks within top-K coarse-score cutoff (98.8% for α-peptides); complementary
+    constituent retrieval degrades with database size (84.0% within top-250 for large
+    entrapment databases); fragment index construction cost is O(N) upfront.
 
     '
   preconditions:
-  - One constituent of each composite pair must produce significantly more spectral fragment evidence
-    than the other (asymmetric fragmentation)
-  - An exact additive relationship must hold between precursor mass, constituent masses, and linker mass
-    (no unaccounted mass offsets)
-  - A pre-built index must exist that maps observed spectral fragments to candidate constituent identities
-    (fragment index) and constituent masses to identities (peptide index)
-  - Precursor mass measurement error must be small relative to the mass differences between candidate
-    constituents
+  - One constituent of each composite pair must produce significantly more spectral
+    fragment evidence than the other (asymmetric fragmentation)
+  - An exact additive relationship must hold between precursor mass, constituent masses,
+    and linker mass (no unaccounted mass offsets)
+  - A pre-built index must exist that maps observed spectral fragments to candidate
+    constituent identities (fragment index) and constituent masses to identities (peptide
+    index)
+  - Precursor mass measurement error must be small relative to the mass differences
+    between candidate constituents
   failure_modes:
-  - Symmetric fragmentation where both constituents produce comparable evidence causes the dominant-constituent
-    assumption to fail, degrading retrieval to random selection
-  - Large precursor mass errors propagate through the algebraic deduction, causing the deduced complement
-    mass to miss the correct candidate in the peptide index
-  - Very large search databases push the correct dominant constituent below the top-K cutoff, creating
-    an irreducible sensitivity ceiling
-  - Linker mass uncertainty or unexpected post-translational modifications on the linker break the exact
-    additive identity
+  - Symmetric fragmentation where both constituents produce comparable evidence causes
+    the dominant-constituent assumption to fail, degrading retrieval to random selection
+  - Large precursor mass errors propagate through the algebraic deduction, causing
+    the deduced complement mass to miss the correct candidate in the peptide index
+  - Very large search databases push the correct dominant constituent below the top-K
+    cutoff, creating an irreducible sensitivity ceiling
+  - Linker mass uncertainty or unexpected post-translational modifications on the
+    linker break the exact additive identity
 sources:
 - id: PMC-6667459
-  title: A high-speed search engine pLink 2 with systematic evaluation for proteome-scale identification
-    of cross-linked peptides
+  title: A high-speed search engine pLink 2 with systematic evaluation for proteome-scale
+    identification of cross-linked peptides
   url: https://doi.org/10.1038/s41467-019-11337-z
 solves:
 - P-a-high-speed-search-engine-plink-2-with-systematic-evalu
@@ -188,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

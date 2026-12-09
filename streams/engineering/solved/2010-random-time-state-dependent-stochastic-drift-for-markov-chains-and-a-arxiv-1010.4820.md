@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1010.4820
 kind: solved_problem
-title: Random-Time, State-Dependent Stochastic Drift for Markov Chains and Application to Stochastic Stabilization
-  Over Erasure Channels
+title: Random-Time, State-Dependent Stochastic Drift for Markov Chains and Application
+  to Stochastic Stabilization Over Erasure Channels
 year: 2010
 streams:
 - engineering
@@ -13,70 +13,79 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d328b3e354db2d1f086b0a4ec46efbfd7764950e4cfaddbde8a4f0c10d111e07
-one_sentence_insight: Stability of a Markov chain sampled only at random, state-dependent stopping times
-  can be certified by a single Lyapunov drift inequality evaluated at those stopping times rather than
-  at every step.
-the_trick: 'Couple two inequalities at the stopping times: a multi-step drift bound showing the Lyapunov
-  function decreases in expectation between consecutive stopping times, and a companion bound limiting
-  the expected cumulative cost accumulated during each inter-stopping interval. Together these two conditions
-  yield positive Harris recurrence and finite steady-state moments without requiring any per-step contraction.'
-counterfactual: Without the random-time drift framework, proving stability for systems with intermittent,
-  data-rate-limited feedback—such as control over erasure channels—would demand deterministic per-step
-  contraction, which is impossible when the controller receives no information for random intervals.
+one_sentence_insight: Stability of a Markov chain sampled only at random, state-dependent
+  stopping times can be certified by a single Lyapunov drift inequality evaluated
+  at those stopping times rather than at every step.
+the_trick: 'Couple two inequalities at the stopping times: a multi-step drift bound
+  showing the Lyapunov function decreases in expectation between consecutive stopping
+  times, and a companion bound limiting the expected cumulative cost accumulated during
+  each inter-stopping interval. Together these two conditions yield positive Harris
+  recurrence and finite steady-state moments without requiring any per-step contraction.'
+counterfactual: Without the random-time drift framework, proving stability for systems
+  with intermittent, data-rate-limited feedback—such as control over erasure channels—would
+  demand deterministic per-step contraction, which is impossible when the controller
+  receives no information for random intervals.
 enabling_conditions:
-- The Markov chain must be φ-irreducible and aperiodic for the strongest conclusions (positive Harris
-  recurrence, unique invariant measure, strong law of large numbers).
-- A Lyapunov function V and a positive function δ bounded away from zero outside a small set C must exist
-  such that the conditional expected drift at each stopping time is negative up to a bounded term on C.
-- The expected cumulative cost between consecutive stopping times must be bounded by δ evaluated at the
-  current stopping-time state, linking inter-sampling duration to drift magnitude.
-- For Feller chains without irreducibility, only existence of at least one invariant probability measure
-  with bounded π(f) is guaranteed, not uniqueness.
+- The Markov chain must be φ-irreducible and aperiodic for the strongest conclusions
+  (positive Harris recurrence, unique invariant measure, strong law of large numbers).
+- A Lyapunov function V and a positive function δ bounded away from zero outside a
+  small set C must exist such that the conditional expected drift at each stopping
+  time is negative up to a bounded term on C.
+- The expected cumulative cost between consecutive stopping times must be bounded
+  by δ evaluated at the current stopping-time state, linking inter-sampling duration
+  to drift magnitude.
+- For Feller chains without irreducibility, only existence of at least one invariant
+  probability measure with bounded π(f) is guaranteed, not uniqueness.
 problem_structure:
-  objects: A discrete-time Markov chain φ observed at an increasing sequence of random, state-dependent
-    stopping times {τ_i}. A Lyapunov function V mapping states to positive reals, a cost function f mapping
-    states to [1,∞), and a small set C. In the application, the objects are a scalar LTI plant with open-loop
-    unstable dynamics, an adaptive quantizer with variable bin size, and a memoryless erasure channel
-    with finite capacity p.
-  unknown: The minimum data rate (channel capacity p) that guarantees closed-loop stability and finite
-    second moments of the plant state. More abstractly, sufficient conditions for positive Harris recurrence
-    and finite π(f) under random-time sampling.
-  constraints: The plant has |a| ≥ 1 (open-loop unstable) and b ≠ 0, driven by i.i.d. Gaussian noise.
-    The channel is memoryless with erasure probability 1−p. The quantizer bin size Δ_t adapts based on
-    past channel outputs. Stopping times are genuinely random and state-dependent, not deterministic functions
-    of the state alone.
-  objective: Prove positive Harris recurrence of the closed-loop Markov chain and establish finite steady-state
-    moments (in particular the second moment of the plant state), then identify the tight data-rate threshold
-    separating stability from instability.
-  regime: Discrete-time stochastic control over a finite-capacity erasure channel in steady state (asymptotic
-    time-average regime). The result is non-asymptotic in the sense of holding for any initial condition,
-    but the stability conclusions are about long-run behavior.
-  invariants: The Lyapunov function V decreases in conditional expectation at each stopping time (up to
-    a bounded term on the small set C). The expected inter-stopping-time cost is bounded by the drift
-    magnitude δ, creating a self-consistent loop between sampling frequency and state contraction.
+  objects: A discrete-time Markov chain φ observed at an increasing sequence of random,
+    state-dependent stopping times {τ_i}. A Lyapunov function V mapping states to
+    positive reals, a cost function f mapping states to [1,∞), and a small set C.
+    In the application, the objects are a scalar LTI plant with open-loop unstable
+    dynamics, an adaptive quantizer with variable bin size, and a memoryless erasure
+    channel with finite capacity p.
+  unknown: The minimum data rate (channel capacity p) that guarantees closed-loop
+    stability and finite second moments of the plant state. More abstractly, sufficient
+    conditions for positive Harris recurrence and finite π(f) under random-time sampling.
+  constraints: The plant has |a| ≥ 1 (open-loop unstable) and b ≠ 0, driven by i.i.d.
+    Gaussian noise. The channel is memoryless with erasure probability 1−p. The quantizer
+    bin size Δ_t adapts based on past channel outputs. Stopping times are genuinely
+    random and state-dependent, not deterministic functions of the state alone.
+  objective: Prove positive Harris recurrence of the closed-loop Markov chain and
+    establish finite steady-state moments (in particular the second moment of the
+    plant state), then identify the tight data-rate threshold separating stability
+    from instability.
+  regime: Discrete-time stochastic control over a finite-capacity erasure channel
+    in steady state (asymptotic time-average regime). The result is non-asymptotic
+    in the sense of holding for any initial condition, but the stability conclusions
+    are about long-run behavior.
+  invariants: The Lyapunov function V decreases in conditional expectation at each
+    stopping time (up to a bounded term on the small set C). The expected inter-stopping-time
+    cost is bounded by the drift magnitude δ, creating a self-consistent loop between
+    sampling frequency and state contraction.
 failed_attempts:
-- approach: Prior state-dependent drift criteria assuming deterministic stopping times of the form τ_{i+1}
-    = τ_i + n(φ(τ_i))
+- approach: Prior state-dependent drift criteria assuming deterministic stopping times
+    of the form τ_{i+1} = τ_i + n(φ(τ_i))
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The restriction to stopping times that are fixed deterministic functions of the current
-    state is too rigid for networked control applications where the timing of information arrival is genuinely
-    random, depending on channel availability, erasures, or variable-length decoding.
+  why_it_failed: The restriction to stopping times that are fixed deterministic functions
+    of the current state is too rigid for networked control applications where the
+    timing of information arrival is genuinely random, depending on channel availability,
+    erasures, or variable-length decoding.
   span: s:021
-- approach: Parallel random-time drift results in prior literature with more restrictive conditions on
-    stopping times
+- approach: Parallel random-time drift results in prior literature with more restrictive
+    conditions on stopping times
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing random-time drift results imposed stronger conditions on the stopping times
-    than what is actually needed, leaving a gap for applications like erasure-channel control where the
-    stopping-time structure is inherently looser.
+  why_it_failed: Existing random-time drift results imposed stronger conditions on
+    the stopping times than what is actually needed, leaving a gap for applications
+    like erasure-channel control where the stopping-time structure is inherently looser.
   span: s:021
 - approach: Existing stability results without finite steady-state moment bounds
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior results established stability but did not address existence of finite steady-state
-    moments such as the second moment, which is essential for characterizing the quality of stabilization
-    beyond mere stability.
+  why_it_failed: Prior results established stability but did not address existence
+    of finite steady-state moments such as the second moment, which is essential for
+    characterizing the quality of stabilization beyond mere stability.
   span: s:009
 operator_interface:
   requires:
@@ -89,64 +98,73 @@ operator_interface:
   - Finite steady-state moment pi(f) < infinity
   - Strong law of large numbers for time averages converging to pi(g)
   conflicts_with:
-  - Chains lacking phi-irreducibility or aperiodicity (only weaker invariant-measure existence holds)
-  - Stopping times that are deterministic and state-independent (reduces to trivial one-step drift)
+  - Chains lacking phi-irreducibility or aperiodicity (only weaker invariant-measure
+    existence holds)
+  - Stopping times that are deterministic and state-independent (reduces to trivial
+    one-step drift)
   - Systems where inter-stopping-time cost is unbounded relative to drift magnitude
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'Certify stability and finite steady-state moments of a stochastic process observed only
-    at random, state-dependent stopping times by coupling a multi-step Lyapunov drift inequality at those
-    stopping times with a companion bound on the expected inter-stopping-time cost.
+  abstract_form: 'Certify stability and finite steady-state moments of a stochastic
+    process observed only at random, state-dependent stopping times by coupling a
+    multi-step Lyapunov drift inequality at those stopping times with a companion
+    bound on the expected inter-stopping-time cost.
 
     '
-  before_state: 'A Markov chain whose state is observed only at random, state-dependent stopping times,
-    with no guarantee of per-step contraction or deterministic observation schedule.
+  before_state: 'A Markov chain whose state is observed only at random, state-dependent
+    stopping times, with no guarantee of per-step contraction or deterministic observation
+    schedule.
 
     '
-  obstacle: 'Prior drift criteria require either deterministic per-step contraction or stopping times
-    of the rigid form tau_{i+1} = tau_i + n(state), which cannot accommodate genuinely random observation
-    intervals (e.g., erasure channels, variable-length decoding), and no prior criterion simultaneously
-    guarantees both recurrence and finite steady-state moments under random sampling.
+  obstacle: 'Prior drift criteria require either deterministic per-step contraction
+    or stopping times of the rigid form tau_{i+1} = tau_i + n(state), which cannot
+    accommodate genuinely random observation intervals (e.g., erasure channels, variable-length
+    decoding), and no prior criterion simultaneously guarantees both recurrence and
+    finite steady-state moments under random sampling.
 
     '
-  transformation: 'Introduce two coupled inequalities evaluated at stopping times: (1) a Lyapunov drift
-    bound E[V(phi_{tau_{z+1}}) | F_{tau_z}] <= V(phi_{tau_z}) - delta(phi_{tau_z}) + b*1_C, and (2) a
-    cumulative cost bound E[sum_{k=tau_z}^{tau_{z+1}-1} f(phi_k) | F_{tau_z}] <= delta(phi_{tau_z}), linking
-    inter-sampling duration to drift magnitude, then invoke irreducibility and aperiodicity to conclude
-    positive Harris recurrence and pi(f) < infinity.
+  transformation: 'Introduce two coupled inequalities evaluated at stopping times:
+    (1) a Lyapunov drift bound E[V(phi_{tau_{z+1}}) | F_{tau_z}] <= V(phi_{tau_z})
+    - delta(phi_{tau_z}) + b*1_C, and (2) a cumulative cost bound E[sum_{k=tau_z}^{tau_{z+1}-1}
+    f(phi_k) | F_{tau_z}] <= delta(phi_{tau_z}), linking inter-sampling duration to
+    drift magnitude, then invoke irreducibility and aperiodicity to conclude positive
+    Harris recurrence and pi(f) < infinity.
 
     '
-  invariant_exploited: 'The conditional-expectation tower property applied across random stopping times:
-    the multi-step drift telescopes over the filtration, and the cost bound absorbs the accumulated intermediate-state
-    contributions, so the net drift per stopping interval remains negative without requiring per-step
-    contraction.
+  invariant_exploited: 'The conditional-expectation tower property applied across
+    random stopping times: the multi-step drift telescopes over the filtration, and
+    the cost bound absorbs the accumulated intermediate-state contributions, so the
+    net drift per stopping interval remains negative without requiring per-step contraction.
 
     '
-  cost_paid: 'Requires explicit construction of both a Lyapunov function V and a companion cost function
-    f with a verified coupling inequality; the information-rate threshold for the application is tight
-    up to one additional symbol compared to known necessary conditions.
+  cost_paid: 'Requires explicit construction of both a Lyapunov function V and a companion
+    cost function f with a verified coupling inequality; the information-rate threshold
+    for the application is tight up to one additional symbol compared to known necessary
+    conditions.
 
     '
   preconditions:
-  - The chain must be phi-irreducible and aperiodic for the strongest conclusions (unique invariant measure,
-    LLN)
-  - The stopping times must be genuinely random or state-dependent (not deterministic and state-independent)
-  - A small set C must exist in the Nummelin-splitting sense (or be compact for Feller chains)
-  - The expected inter-stopping-time cost must be bounded by the drift magnitude delta at each stopping
-    time
+  - The chain must be phi-irreducible and aperiodic for the strongest conclusions
+    (unique invariant measure, LLN)
+  - The stopping times must be genuinely random or state-dependent (not deterministic
+    and state-independent)
+  - A small set C must exist in the Nummelin-splitting sense (or be compact for Feller
+    chains)
+  - The expected inter-stopping-time cost must be bounded by the drift magnitude delta
+    at each stopping time
   failure_modes:
-  - If the chain is not phi-irreducible, only existence of at least one invariant probability measure
-    is guaranteed; uniqueness is lost
-  - If stopping times are deterministic and state-independent, the framework reduces to standard one-step
-    drift and offers no advantage
-  - If the inter-stopping-time cost grows faster than the drift magnitude, the coupled inequality fails
-    and no moment bound follows
-  - In the erasure-channel application, if channel capacity falls below the critical threshold (log|a|
-    plus correction), the closed-loop system becomes unstable
+  - If the chain is not phi-irreducible, only existence of at least one invariant
+    probability measure is guaranteed; uniqueness is lost
+  - If stopping times are deterministic and state-independent, the framework reduces
+    to standard one-step drift and offers no advantage
+  - If the inter-stopping-time cost grows faster than the drift magnitude, the coupled
+    inequality fails and no moment bound follows
+  - In the erasure-channel application, if channel capacity falls below the critical
+    threshold (log|a| plus correction), the closed-loop system becomes unstable
 sources:
 - id: ARXIV-1010.4820
-  title: Random-Time, State-Dependent Stochastic Drift for Markov Chains and Application to Stochastic
-    Stabilization Over Erasure Channels
+  title: Random-Time, State-Dependent Stochastic Drift for Markov Chains and Application
+    to Stochastic Stabilization Over Erasure Channels
   url: https://arxiv.org/abs/1010.4820
 solves:
 - P-random-time-state-dependent-stochastic-drift-for-markov-
@@ -190,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

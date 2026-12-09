@@ -12,56 +12,65 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 9ed9ca49a7097fece31cb2444852479ef9cc6696237b4328367ba7ad62a7adad
-one_sentence_insight: The block-model rate function is already lower semi-continuous, so the regularization
-  step is unnecessary and the LDP extends to arbitrary real block ratios.
-the_trick: Prove that the rate function J_{α,p} is lower semi-continuous on the cut-distance topology
-  by exploiting compactness of k-coloured graphons, which guarantees the infimum over weakly isomorphic
-  copies behaves well under limits. Once lsc is established without regularization, the block-model LDP
-  extends from integer to real-valued block ratios, and the step-graphon LDP follows by contracting over
-  the simplex of block-ratio vectors.
-counterfactual: Without the lsc proof, one must work with the regularized rate function (J_{α,p})_lsc,
-  which obscures the explicit formula and blocks extension to non-integer block ratios. The step-graphon
-  LDP at speed n² would remain inaccessible because the contraction argument requires the unregularized
-  rate function.
+one_sentence_insight: The block-model rate function is already lower semi-continuous,
+  so the regularization step is unnecessary and the LDP extends to arbitrary real
+  block ratios.
+the_trick: Prove that the rate function J_{α,p} is lower semi-continuous on the cut-distance
+  topology by exploiting compactness of k-coloured graphons, which guarantees the
+  infimum over weakly isomorphic copies behaves well under limits. Once lsc is established
+  without regularization, the block-model LDP extends from integer to real-valued
+  block ratios, and the step-graphon LDP follows by contracting over the simplex of
+  block-ratio vectors.
+counterfactual: Without the lsc proof, one must work with the regularized rate function
+  (J_{α,p})_lsc, which obscures the explicit formula and blocks extension to non-integer
+  block ratios. The step-graphon LDP at speed n² would remain inaccessible because
+  the contraction argument requires the unregularized rate function.
 enabling_conditions:
 - Compactness of k-coloured graphons under the cut-distance topology
 - Block ratios converge as a_{n,i}/n → α_i for real α_i
 - The graphon W is a k-step graphon with finitely many parts
 problem_structure:
-  objects: Graphons (equivalence classes of graph functions on [0,1]² under measure-preserving maps),
-    block-model random graphs G(n, α, p) with k blocks and edge-probability matrix p, rate functions J_{α,p}
-    and R_p defined via relative entropy integrals over graphon blocks.
-  unknown: Whether the rate function J_{α,p} is lower semi-continuous without regularization, and the
-    resulting large deviation rate function for random W-graphs at speed n².
-  constraints: Block ratios must converge (a_{n,i}/n → α_i); the graphon W must be a k-step function;
-    the topology is the cut-distance δ_□ on the quotient space W̃ of graphons under weak isomorphism.
-  objective: Establish a large deviation principle with an explicit, unregularized rate function for block-model
-    and step-graphon random graph sequences, then contract over block-ratio vectors to obtain the step-graphon
-    rate function.
-  regime: Dense random graph regime with speed n² (number of edges scales quadratically in vertex count),
-    finite number of blocks k, and block proportions converging to fixed real values.
-  invariants: The cut-distance topology on W̃, the relative entropy kernel h_p(ρ) = ρ log(ρ/p) + (1-ρ)
-    log((1-ρ)/(1-p)), and the partition structure of [0,1] into intervals of prescribed lengths α_i /
-    ‖α‖₁.
+  objects: Graphons (equivalence classes of graph functions on [0,1]² under measure-preserving
+    maps), block-model random graphs G(n, α, p) with k blocks and edge-probability
+    matrix p, rate functions J_{α,p} and R_p defined via relative entropy integrals
+    over graphon blocks.
+  unknown: Whether the rate function J_{α,p} is lower semi-continuous without regularization,
+    and the resulting large deviation rate function for random W-graphs at speed n².
+  constraints: Block ratios must converge (a_{n,i}/n → α_i); the graphon W must be
+    a k-step function; the topology is the cut-distance δ_□ on the quotient space
+    W̃ of graphons under weak isomorphism.
+  objective: Establish a large deviation principle with an explicit, unregularized
+    rate function for block-model and step-graphon random graph sequences, then contract
+    over block-ratio vectors to obtain the step-graphon rate function.
+  regime: Dense random graph regime with speed n² (number of edges scales quadratically
+    in vertex count), finite number of blocks k, and block proportions converging
+    to fixed real values.
+  invariants: The cut-distance topology on W̃, the relative entropy kernel h_p(ρ)
+    = ρ log(ρ/p) + (1-ρ) log((1-ρ)/(1-p)), and the partition structure of [0,1] into
+    intervals of prescribed lengths α_i / ‖α‖₁.
 failed_attempts:
-- approach: Borgs, Chayes, Gaudio, Petti and Sen block-model LDP restricted to integer block ratios with
-    regularized rate function
+- approach: Borgs, Chayes, Gaudio, Petti and Sen block-model LDP restricted to integer
+    block ratios with regularized rate function
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The original proof could only handle integer block ratios α ∈ ℕᵏ and required taking
-    the lower semi-continuous regularization (J_{α,p})_lsc because the authors could not prove J_{α,p}
-    itself was lsc, leaving the explicit formula obscured and the extension to real ratios blocked.
+  why_it_failed: The original proof could only handle integer block ratios α ∈ ℕᵏ
+    and required taking the lower semi-continuous regularization (J_{α,p})_lsc because
+    the authors could not prove J_{α,p} itself was lsc, leaving the explicit formula
+    obscured and the extension to real ratios blocked.
   span: s:015
-- approach: Independent graphon LDP proof via k-coloured graphons (Chatterjee-Varadhan method extended)
+- approach: Independent graphon LDP proof via k-coloured graphons (Chatterjee-Varadhan
+    method extended)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The authors initially proved the graphon LDP independently via k-coloured graphons but
-    found the proof long and sharing many steps with the Borgs et al. approach, making it a redundant
-    and unwieldy path rather than a clean derivation from the strengthened block-model LDP.
+  why_it_failed: The authors initially proved the graphon LDP independently via k-coloured
+    graphons but found the proof long and sharing many steps with the Borgs et al.
+    approach, making it a redundant and unwieldy path rather than a clean derivation
+    from the strengthened block-model LDP.
   span: s:028
 operator_interface:
   requires:
-  - A compact metric space of structured objects (e.g., k-coloured graphons under cut-distance)
+  - A compact metric space of structured objects (e.g., k-coloured graphons under
+    cut-distance)
   - A rate function defined as an infimum over equivalence classes in that space
   - A parameter vector converging to a limit on a compact simplex
   produces:
@@ -69,53 +78,56 @@ operator_interface:
   - An LDP at arbitrary (real-valued) scaling ratios, not just integer ones
   - A contracted rate function via optimization over a compact parameter set
   conflicts_with:
-  - Non-compact or unboundedly-many-colour object spaces where the infimum may fail lsc
+  - Non-compact or unboundedly-many-colour object spaces where the infimum may fail
+    lsc
   - Parameter ratios that do not converge (no limiting alpha exists)
   - Non-step (general) graphons where the contraction over block ratios is not applicable
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Prove that a rate function defined as an infimum over equivalence classes in a compact
-    metric space is already lower semi-continuous, eliminating the need for explicit regularization, then
-    contract over a compact parameter simplex to obtain a simplified large deviation principle at arbitrary
-    scaling ratios.
+  abstract_form: 'Prove that a rate function defined as an infimum over equivalence
+    classes in a compact metric space is already lower semi-continuous, eliminating
+    the need for explicit regularization, then contract over a compact parameter simplex
+    to obtain a simplified large deviation principle at arbitrary scaling ratios.
 
     '
-  before_state: 'A rate function J defined as an infimum over weakly isomorphic copies of an object in
-    a quotient space, where lower semi-continuity is not established and the parameter domain is restricted
-    to integer-valued ratios.
+  before_state: 'A rate function J defined as an infimum over weakly isomorphic copies
+    of an object in a quotient space, where lower semi-continuity is not established
+    and the parameter domain is restricted to integer-valued ratios.
 
     '
-  obstacle: 'Without compactness of the underlying coloured-object space, the infimum over equivalence
-    classes may fail to be lower semi-continuous, forcing use of the lsc regularization (J)_lsc and restricting
-    the LDP to integer block ratios.
+  obstacle: 'Without compactness of the underlying coloured-object space, the infimum
+    over equivalence classes may fail to be lower semi-continuous, forcing use of
+    the lsc regularization (J)_lsc and restricting the LDP to integer block ratios.
 
     '
-  transformation: 'Exploit compactness of the k-coloured object space under the cut-distance metric to
-    prove J is already lsc (removing regularization), extend the parameter domain from integer to real-valued
-    ratios via a convergence condition, and apply the contraction principle to optimize J over the simplex
-    of block-ratio vectors.
+  transformation: 'Exploit compactness of the k-coloured object space under the cut-distance
+    metric to prove J is already lsc (removing regularization), extend the parameter
+    domain from integer to real-valued ratios via a convergence condition, and apply
+    the contraction principle to optimize J over the simplex of block-ratio vectors.
 
     '
-  invariant_exploited: 'Compactness of k-coloured graphons under the cut-distance topology ensures that
-    infima over equivalence classes preserve lower semi-continuity; the contraction principle preserves
-    lsc under infima over compact index sets.
+  invariant_exploited: 'Compactness of k-coloured graphons under the cut-distance
+    topology ensures that infima over equivalence classes preserve lower semi-continuity;
+    the contraction principle preserves lsc under infima over compact index sets.
 
     '
-  cost_paid: 'Requires establishing compactness of the specific coloured-object space (a non-trivial topological
-    result); the contraction step requires the parameter simplex to be compact, which holds for fixed
-    k but fails if k grows with n.
+  cost_paid: 'Requires establishing compactness of the specific coloured-object space
+    (a non-trivial topological result); the contraction step requires the parameter
+    simplex to be compact, which holds for fixed k but fails if k grows with n.
 
     '
   preconditions:
   - The space of k-coloured objects is compact under the relevant metric topology
-  - The rate function is expressible as an infimum over equivalence classes in that space
+  - The rate function is expressible as an infimum over equivalence classes in that
+    space
   - Block-ratio parameters converge to a limit on the simplex
   - The object has a fixed finite number of structural components (k is fixed)
   failure_modes:
-  - Unboundedly many colours or components cause loss of compactness, breaking the lsc argument
+  - Unboundedly many colours or components cause loss of compactness, breaking the
+    lsc argument
   - Non-convergent parameter ratios prevent application of the extended LDP
-  - For general (non-step) objects, the contraction over block ratios is not available and the speed-n^2
-    LDP remains open
+  - For general (non-step) objects, the contraction over block ratios is not available
+    and the speed-n^2 LDP remains open
 sources:
 - id: ARXIV-2101.07025
   title: Large Deviation Principles for Block and Step Graphon Random Graph Models
@@ -161,6 +173,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

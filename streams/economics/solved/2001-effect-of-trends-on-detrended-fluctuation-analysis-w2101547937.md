@@ -12,133 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b36b1d6313829c3dacfdb397bb9fa50e1f18db1831fc09c042a458f5e5e9e9b5
-one_sentence_insight: When uncorrelated noise and a trend are combined, their DFA fluctuation functions
-  add in quadrature, producing predictable crossovers whose scale depends on the trend's parameters.
-the_trick: The authors prove that for two uncorrelated signals f(i) and g(i), the detrended fluctuation
-  functions satisfy F_{f+g}(n) = √(F_f(n)² + F_g(n)²), a superposition law that reduces the combined noise-plus-trend
-  problem to studying each component separately. This allows closed-form derivation of crossover scales
-  where the trend's contribution overtakes the noise, and exact identification of which DFA order ℓ filters
-  which polynomial trend type.
-counterfactual: Without the superposition law, every empirical DFA study on real data containing trends
-  would be uninterpretable, because one could not disentangle whether a measured scaling exponent reflected
-  genuine long-range correlations or was an artifact of a superimposed trend. Researchers would lack any
-  analytical tool to predict crossover locations or determine whether observed scaling regions reflected
+one_sentence_insight: When uncorrelated noise and a trend are combined, their DFA
+  fluctuation functions add in quadrature, producing predictable crossovers whose
+  scale depends on the trend's parameters.
+the_trick: The authors prove that for two uncorrelated signals f(i) and g(i), the
+  detrended fluctuation functions satisfy F_{f+g}(n) = √(F_f(n)² + F_g(n)²), a superposition
+  law that reduces the combined noise-plus-trend problem to studying each component
+  separately. This allows closed-form derivation of crossover scales where the trend's
+  contribution overtakes the noise, and exact identification of which DFA order ℓ
+  filters which polynomial trend type.
+counterfactual: Without the superposition law, every empirical DFA study on real data
+  containing trends would be uninterpretable, because one could not disentangle whether
+  a measured scaling exponent reflected genuine long-range correlations or was an
+  artifact of a superimposed trend. Researchers would lack any analytical tool to
+  predict crossover locations or determine whether observed scaling regions reflected
   noise or trend.
 enabling_conditions:
-- Noise and trend must be uncorrelated (statistically independent) for the quadrature superposition law
-  to hold exactly.
-- DFA detrending uses least-squares polynomial fitting, which is a linear operation, enabling the additive
-  decomposition of detrended residuals within each box.
-- Signals are analyzed in the box-size scaling regime where power-law behavior of F(n) is well-defined
-  and crossovers are resolvable.
+- Noise and trend must be uncorrelated (statistically independent) for the quadrature
+  superposition law to hold exactly.
+- DFA detrending uses least-squares polynomial fitting, which is a linear operation,
+  enabling the additive decomposition of detrended residuals within each box.
+- Signals are analyzed in the box-size scaling regime where power-law behavior of
+  F(n) is well-defined and crossovers are resolvable.
 problem_structure:
-  objects: 'Discrete-time noisy signals with long-range power-law correlations (exponent α), superimposed
-    with deterministic trends of three types: linear (slope A_L), sinusoidal (period T, amplitude A_S),
-    and power-law (exponent λ). DFA fluctuation functions F(n) computed at box size n for DFA order ℓ.'
-  unknown: The functional form of the combined rms fluctuation function F_{noise+trend}(n), the crossover
-    scales nˣ where trend dominates noise, and the effective scaling exponent α_λ in each regime as a
-    function of trend type, trend parameters, and DFA order ℓ.
-  constraints: The superposition law requires noise and trend to be uncorrelated. DFA-ℓ perfectly removes
-    polynomial trends of order strictly less than ℓ. The fluctuation function must be computed over non-overlapping
-    boxes of size n within a signal of length N_max.
-  objective: Derive analytical formulas for F(n) of noise-plus-trend combinations, identify crossover
-    scales and effective exponents, and establish which DFA order reliably filters which trend types.
-  regime: Finite-length signals (N_max up to ~10⁶ samples) analyzed across box sizes n from a few points
-    up to N_max/4, in the scaling regime where power-law behavior of F(n) is observable.
-  invariants: For pure linear trends under DFA-1, the exponent α_L = 2 is independent of slope A_L and
-    signal length N_max. The prefactor k₀ in F_L(n) = k₀ A_L n² is independent of N_max and n. DFA-ℓ always
-    yields zero fluctuation for polynomial trends of order < ℓ.
+  objects: 'Discrete-time noisy signals with long-range power-law correlations (exponent
+    α), superimposed with deterministic trends of three types: linear (slope A_L),
+    sinusoidal (period T, amplitude A_S), and power-law (exponent λ). DFA fluctuation
+    functions F(n) computed at box size n for DFA order ℓ.'
+  unknown: The functional form of the combined rms fluctuation function F_{noise+trend}(n),
+    the crossover scales nˣ where trend dominates noise, and the effective scaling
+    exponent α_λ in each regime as a function of trend type, trend parameters, and
+    DFA order ℓ.
+  constraints: The superposition law requires noise and trend to be uncorrelated.
+    DFA-ℓ perfectly removes polynomial trends of order strictly less than ℓ. The fluctuation
+    function must be computed over non-overlapping boxes of size n within a signal
+    of length N_max.
+  objective: Derive analytical formulas for F(n) of noise-plus-trend combinations,
+    identify crossover scales and effective exponents, and establish which DFA order
+    reliably filters which trend types.
+  regime: Finite-length signals (N_max up to ~10⁶ samples) analyzed across box sizes
+    n from a few points up to N_max/4, in the scaling regime where power-law behavior
+    of F(n) is observable.
+  invariants: For pure linear trends under DFA-1, the exponent α_L = 2 is independent
+    of slope A_L and signal length N_max. The prefactor k₀ in F_L(n) = k₀ A_L n² is
+    independent of N_max and n. DFA-ℓ always yields zero fluctuation for polynomial
+    trends of order < ℓ.
 failed_attempts:
-- approach: Direct empirical application of DFA to real data containing trends without analytical characterization
-    of trend-noise interaction.
+- approach: Direct empirical application of DFA to real data containing trends without
+    analytical characterization of trend-noise interaction.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Researchers lacked analytical formulas for how the rms fluctuation function F(n) behaves
-    when noise and trend are combined, making it impossible to predict crossover locations or determine
-    whether observed scaling regions reflected genuine noise correlations or trend artifacts.
+  why_it_failed: Researchers lacked analytical formulas for how the rms fluctuation
+    function F(n) behaves when noise and trend are combined, making it impossible
+    to predict crossover locations or determine whether observed scaling regions reflected
+    genuine noise correlations or trend artifacts.
   span: s:002
-- approach: Attempting to interpret DFA scaling exponents on noisy signals with superimposed trends by
-    assuming the trend is negligible or can be ignored.
+- approach: Attempting to interpret DFA scaling exponents on noisy signals with superimposed
+    trends by assuming the trend is negligible or can be ignored.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
   why_it_failed: The interaction between DFA order ℓ and trend type was uncharacterized—practitioners
-    did not know which DFA order would reliably filter which trend types, leading to spurious crossovers
-    or misleading exponent values that could not be attributed to either noise or trend.
+    did not know which DFA order would reliably filter which trend types, leading
+    to spurious crossovers or misleading exponent values that could not be attributed
+    to either noise or trend.
   span: s:005
 operator_interface:
   requires:
-  - A one-dimensional signal decomposable into an uncorrelated noise component and a trend component (linear,
-    periodic, or power-law)
-  - A sliding-window detrending procedure of order ℓ applied to the cumulative-sum representation of the
-    signal
-  - Knowledge of the trend type (polynomial order, period, or power-law exponent) to select the appropriate
-    DFA order ℓ
+  - A one-dimensional signal decomposable into an uncorrelated noise component and
+    a trend component (linear, periodic, or power-law)
+  - A sliding-window detrending procedure of order ℓ applied to the cumulative-sum
+    representation of the signal
+  - Knowledge of the trend type (polynomial order, period, or power-law exponent)
+    to select the appropriate DFA order ℓ
   produces:
-  - A closed-form superposition law F_{f+g}(n) = √(F_f(n)² + F_g(n)²) for the combined rms fluctuation
-    of uncorrelated components
-  - Predicted crossover scales nˣ as power-law functions of trend amplitude, period, or exponent, enabling
-    disambiguation of noise scaling from trend artifacts
-  - Exact annihilation of polynomial trends of order < ℓ by DFA-ℓ, recovering the pure noise scaling exponent
+  - A closed-form superposition law F_{f+g}(n) = √(F_f(n)² + F_g(n)²) for the combined
+    rms fluctuation of uncorrelated components
+  - Predicted crossover scales nˣ as power-law functions of trend amplitude, period,
+    or exponent, enabling disambiguation of noise scaling from trend artifacts
+  - Exact annihilation of polynomial trends of order < ℓ by DFA-ℓ, recovering the
+    pure noise scaling exponent
   conflicts_with:
-  - When the trend is intrinsically correlated with the noise component, the quadrature superposition
-    law fails because the cross-term does not vanish
-  - When the trend power-law exponent λ > ℓ − 0.5, the effective exponent saturates at ℓ+1 regardless
-    of the true trend exponent, making distinct strong trends indistinguishable
+  - When the trend is intrinsically correlated with the noise component, the quadrature
+    superposition law fails because the cross-term does not vanish
+  - When the trend power-law exponent λ > ℓ − 0.5, the effective exponent saturates
+    at ℓ+1 regardless of the true trend exponent, making distinct strong trends indistinguishable
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'A local polynomial detrending operator applied within sliding windows annihilates nuisance
-    components of order below the detrending degree, while a quadrature superposition law decomposes the
-    combined fluctuation function of uncorrelated additive signals into independent contributions, enabling
-    identification of crossover scales where nuisance dominance transitions to signal dominance.
+  abstract_form: 'A local polynomial detrending operator applied within sliding windows
+    annihilates nuisance components of order below the detrending degree, while a
+    quadrature superposition law decomposes the combined fluctuation function of uncorrelated
+    additive signals into independent contributions, enabling identification of crossover
+    scales where nuisance dominance transitions to signal dominance.
 
     '
-  before_state: 'A one-dimensional signal composed of a correlated noise component with scaling exponent
-    α and a superimposed trend component (linear, periodic, or power-law), whose combined fluctuation
-    function F_{f+g}(n) is observed but whose individual contributions are inseparable.
+  before_state: 'A one-dimensional signal composed of a correlated noise component
+    with scaling exponent α and a superimposed trend component (linear, periodic,
+    or power-law), whose combined fluctuation function F_{f+g}(n) is observed but
+    whose individual contributions are inseparable.
 
     '
-  obstacle: 'The trend component contaminates the fluctuation function at all scales, producing spurious
-    scaling exponents or crossovers that cannot be attributed to either the noise or the trend without
-    an analytical decomposition law; the interaction between detrending order and trend type is uncharacterized.
+  obstacle: 'The trend component contaminates the fluctuation function at all scales,
+    producing spurious scaling exponents or crossovers that cannot be attributed to
+    either the noise or the trend without an analytical decomposition law; the interaction
+    between detrending order and trend type is uncharacterized.
 
     '
-  transformation: '(1) Apply order-ℓ local polynomial detrending to the cumulative-sum representation
-    within windows of size n, which exactly annihilates any polynomial trend of degree < ℓ. (2) For uncorrelated
-    additive signals f and g, exploit the linearity of least-squares detrending to show Y_{f+g} = Y_f
-    + Y_g within each box, yielding F_{f+g}(n) = √(F_f(n)² + F_g(n)²). (3) Derive closed-form fluctuation
-    functions for each trend type and compute crossover scales where trend and noise contributions are
-    equal.
+  transformation: '(1) Apply order-ℓ local polynomial detrending to the cumulative-sum
+    representation within windows of size n, which exactly annihilates any polynomial
+    trend of degree < ℓ. (2) For uncorrelated additive signals f and g, exploit the
+    linearity of least-squares detrending to show Y_{f+g} = Y_f + Y_g within each
+    box, yielding F_{f+g}(n) = √(F_f(n)² + F_g(n)²). (3) Derive closed-form fluctuation
+    functions for each trend type and compute crossover scales where trend and noise
+    contributions are equal.
 
     '
-  invariant_exploited: 'Linearity of the least-squares detrending operator: the detrended residual of
-    a sum equals the sum of detrended residuals for uncorrelated components, so the squared fluctuation
-    functions add in quadrature (Pythagorean decomposition in the residual space). Additionally, polynomial
-    annihilation: a degree-ℓ local fit removes any polynomial of degree < ℓ exactly, zeroing the trend''s
-    residual contribution.
+  invariant_exploited: 'Linearity of the least-squares detrending operator: the detrended
+    residual of a sum equals the sum of detrended residuals for uncorrelated components,
+    so the squared fluctuation functions add in quadrature (Pythagorean decomposition
+    in the residual space). Additionally, polynomial annihilation: a degree-ℓ local
+    fit removes any polynomial of degree < ℓ exactly, zeroing the trend''s residual
+    contribution.
 
     '
-  cost_paid: 'For trends not fully annihilated by the chosen detrending order, the residual trend contribution
-    introduces a scale-dependent bias in the measured exponent, with crossover location depending on the
-    ratio of trend amplitude to noise amplitude raised to a power determined by α. For strong power-law
-    trends (λ > ℓ − 0.5), the effective exponent saturates, paying an identifiability cost: distinct trend
-    exponents become indistinguishable. The superposition law requires uncorrelatedness; correlated trend-noise
-    interactions violate the quadrature rule and require explicit filtering.
+  cost_paid: 'For trends not fully annihilated by the chosen detrending order, the
+    residual trend contribution introduces a scale-dependent bias in the measured
+    exponent, with crossover location depending on the ratio of trend amplitude to
+    noise amplitude raised to a power determined by α. For strong power-law trends
+    (λ > ℓ − 0.5), the effective exponent saturates, paying an identifiability cost:
+    distinct trend exponents become indistinguishable. The superposition law requires
+    uncorrelatedness; correlated trend-noise interactions violate the quadrature rule
+    and require explicit filtering.
 
     '
   preconditions:
-  - The signal must be decomposable into an additive noise component and a trend component that are uncorrelated
-    (or the correlation must be negligible at the scales of interest)
-  - The detrending order ℓ must be chosen relative to the known or hypothesized trend type (ℓ > polynomial
-    degree for annihilation)
-  - The signal length N must be sufficiently large relative to the maximum box size n for stable fluctuation
-    estimates
+  - The signal must be decomposable into an additive noise component and a trend component
+    that are uncorrelated (or the correlation must be negligible at the scales of
+    interest)
+  - The detrending order ℓ must be chosen relative to the known or hypothesized trend
+    type (ℓ > polynomial degree for annihilation)
+  - The signal length N must be sufficiently large relative to the maximum box size
+    n for stable fluctuation estimates
   failure_modes:
-  - When the trend is intrinsically generated by the same dynamics as the noise (correlated trend-noise),
-    the quadrature superposition law fails because the cross-term in the squared residual does not vanish
-  - When the trend exponent λ exceeds ℓ − 0.5, the effective scaling exponent saturates at ℓ + 1, making
-    it impossible to distinguish different strong power-law trends from the fluctuation function alone
-  - For integer-order polynomial trends of degree ≥ ℓ (e.g., quadratic trend under DFA-1), the fluctuation
-    function depends on signal length N_max, breaking scale-invariance and preventing clean exponent extraction
+  - When the trend is intrinsically generated by the same dynamics as the noise (correlated
+    trend-noise), the quadrature superposition law fails because the cross-term in
+    the squared residual does not vanish
+  - When the trend exponent λ exceeds ℓ − 0.5, the effective scaling exponent saturates
+    at ℓ + 1, making it impossible to distinguish different strong power-law trends
+    from the fluctuation function alone
+  - For integer-order polynomial trends of degree ≥ ℓ (e.g., quadratic trend under
+    DFA-1), the fluctuation function depends on signal length N_max, breaking scale-invariance
+    and preventing clean exponent extraction
 sources:
 - id: W2101547937
   title: Effect of trends on detrended fluctuation analysis
@@ -183,6 +206,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

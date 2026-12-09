@@ -12,163 +12,182 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 1024a055fe288dbdfc1517711b53589375a330b1302219b9feaee7419520d33e
-one_sentence_insight: Black-box machine learning controllers (BO and DDPG) outperform a classic piecewise-linearized
-  PI controller on power maximization and load mitigation for a wind turbine in Region 2.5 without requiring
-  an analytical turbine model.
-the_trick: 'Reformulate the control-law design as a black-box optimization problem: prescribe a parametric
-  policy (linear matrix for BO, neural networks for DDPG), simulate the turbine in a BEM-coupled environment,
-  and let cumulative reward drive parameter updates. This bypasses the need for linearization or model-based
-  gain tuning entirely, allowing the controller to capture nonlinear aerodynamic couplings that a piecewise-linearized
-  model misses.'
-counterfactual: Without the model-free optimization loop, the PI controller—whose gains are derived from
-  a linearized model via ROSCO—leaves approximately 22% less extracted power than DDPG in the TSR-tracking
-  test case and produces far higher blade-root loads, with a 54% reduction achievable by DDPG in the load-mitigation
+one_sentence_insight: Black-box machine learning controllers (BO and DDPG) outperform
+  a classic piecewise-linearized PI controller on power maximization and load mitigation
+  for a wind turbine in Region 2.5 without requiring an analytical turbine model.
+the_trick: 'Reformulate the control-law design as a black-box optimization problem:
+  prescribe a parametric policy (linear matrix for BO, neural networks for DDPG),
+  simulate the turbine in a BEM-coupled environment, and let cumulative reward drive
+  parameter updates. This bypasses the need for linearization or model-based gain
+  tuning entirely, allowing the controller to capture nonlinear aerodynamic couplings
+  that a piecewise-linearized model misses.'
+counterfactual: Without the model-free optimization loop, the PI controller—whose
+  gains are derived from a linearized model via ROSCO—leaves approximately 22% less
+  extracted power than DDPG in the TSR-tracking test case and produces far higher
+  blade-root loads, with a 54% reduction achievable by DDPG in the load-mitigation
   case.
 enabling_conditions:
-- BEM-coupled simulation environment (CCBlade + AeroDyn) providing high-fidelity nonlinear turbine dynamics
-  as the training ground
-- Parametric policy structure (linear map for BO, actor-critic networks for DDPG) that reduces the control
-  search to a tractable optimization
-- Well-defined scalar reward functions that encode each objective (TSR tracking or load mitigation) separately,
-  enabling isolated comparison
-- TurbSim-generated turbulent wind fields with controlled mean speed and noise level to provide realistic
-  stochastic inflow during training
+- BEM-coupled simulation environment (CCBlade + AeroDyn) providing high-fidelity nonlinear
+  turbine dynamics as the training ground
+- Parametric policy structure (linear map for BO, actor-critic networks for DDPG)
+  that reduces the control search to a tractable optimization
+- Well-defined scalar reward functions that encode each objective (TSR tracking or
+  load mitigation) separately, enabling isolated comparison
+- TurbSim-generated turbulent wind fields with controlled mean speed and noise level
+  to provide realistic stochastic inflow during training
 problem_structure:
-  objects: A wind-turbine rotor (NREL 5-MW, radius 63 m) governed by a first-order rotational dynamics
-    equation with aerodynamic torque computed via Blade Element Momentum theory; a stochastic wind field
-    (mean speed plus white noise); a control policy mapping states to actions; and structural load outputs
-    from AeroDyn.
-  unknown: The optimal control policy π mapping state (free-stream wind speed u∞, rotor angular velocity
-    ω) to actions (blade pitch angle β, generator torque τ_g) that maximizes a scalar reward over each
-    episode.
-  constraints: The turbine operates in Region 2.5 (between cut-in and rated wind speed), where only generator
-    torque is the primary actuator and pitch is held near fine; the optimal tip-speed ratio is fixed at
-    λ* = 7.55; the power coefficient peaks at C_P,max = 0.482; and the controller must function under
-    turbulent, non-uniform inflow without access to a closed-form analytical model.
-  objective: Maximize extracted generator power while tracking the optimal tip-speed ratio (Test Case
-    A), or minimize blade-root and thrust loads while maintaining acceptable power (Test Case B)—two competing
-    objectives evaluated separately.
-  regime: Sub-rated wind speeds (Region 2.5) with turbulent inflow at mean speed 10.5 m/s; training over
-    40 episodes of 100 s each (4000 s total physical time) at a simulation time step of 0.025 s; rigid-blade,
-    uniform-inflow approximation.
-  invariants: Rotor radius (63 m), rated power (5 MW at 11.4 m/s), optimal tip-speed ratio (7.55), peak
-    power coefficient (0.482), gear ratio, and total rotor inertia are fixed physical constants; the aerodynamic
-    torque function C_Q(λ, β) is determined by BEM and does not change across episodes.
+  objects: A wind-turbine rotor (NREL 5-MW, radius 63 m) governed by a first-order
+    rotational dynamics equation with aerodynamic torque computed via Blade Element
+    Momentum theory; a stochastic wind field (mean speed plus white noise); a control
+    policy mapping states to actions; and structural load outputs from AeroDyn.
+  unknown: The optimal control policy π mapping state (free-stream wind speed u∞,
+    rotor angular velocity ω) to actions (blade pitch angle β, generator torque τ_g)
+    that maximizes a scalar reward over each episode.
+  constraints: The turbine operates in Region 2.5 (between cut-in and rated wind speed),
+    where only generator torque is the primary actuator and pitch is held near fine;
+    the optimal tip-speed ratio is fixed at λ* = 7.55; the power coefficient peaks
+    at C_P,max = 0.482; and the controller must function under turbulent, non-uniform
+    inflow without access to a closed-form analytical model.
+  objective: Maximize extracted generator power while tracking the optimal tip-speed
+    ratio (Test Case A), or minimize blade-root and thrust loads while maintaining
+    acceptable power (Test Case B)—two competing objectives evaluated separately.
+  regime: Sub-rated wind speeds (Region 2.5) with turbulent inflow at mean speed 10.5
+    m/s; training over 40 episodes of 100 s each (4000 s total physical time) at a
+    simulation time step of 0.025 s; rigid-blade, uniform-inflow approximation.
+  invariants: Rotor radius (63 m), rated power (5 MW at 11.4 m/s), optimal tip-speed
+    ratio (7.55), peak power coefficient (0.482), gear ratio, and total rotor inertia
+    are fixed physical constants; the aerodynamic torque function C_Q(λ, β) is determined
+    by BEM and does not change across episodes.
 failed_attempts:
 - approach: Piecewise-linearized PI controller with gains derived from ROSCO
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The PI controller derives its gains from a linearized model around a single operating
-    point, assuming rigid blades and uniform inflow—assumptions the authors call "rather restrictive"—and
-    therefore cannot exploit the nonlinear coupling between tip-speed ratio, pitch angle, and aerodynamic
-    torque that varies across the operating envelope.
+  why_it_failed: The PI controller derives its gains from a linearized model around
+    a single operating point, assuming rigid blades and uniform inflow—assumptions
+    the authors call "rather restrictive"—and therefore cannot exploit the nonlinear
+    coupling between tip-speed ratio, pitch angle, and aerodynamic torque that varies
+    across the operating envelope.
   span: s:012
 - approach: Manual retuning of the PI controller for multi-objective trade-off
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The PI controller is tuned for a single objective at a time and cannot natively handle
-    the multi-objective trade-off between power maximization and load reduction without manual retuning,
-    making it structurally incapable of balancing competing goals in a single policy.
+  why_it_failed: The PI controller is tuned for a single objective at a time and cannot
+    natively handle the multi-objective trade-off between power maximization and load
+    reduction without manual retuning, making it structurally incapable of balancing
+    competing goals in a single policy.
   span: s:020
 - approach: Model-based controller inheriting simplifications of the linearized model
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Any model-based controller inherits the simplifications of the model it linearizes, and
-    the real turbine dynamics captured through BEM simulations with CCBlade and AeroDyn violate those
-    simplifications under realistic turbulent inflow, causing performance degradation away from the linearization
-    point.
+  why_it_failed: Any model-based controller inherits the simplifications of the model
+    it linearizes, and the real turbine dynamics captured through BEM simulations
+    with CCBlade and AeroDyn violate those simplifications under realistic turbulent
+    inflow, causing performance degradation away from the linearization point.
   span: s:005
 operator_interface:
   requires:
-  - A differentiable or simulatable environment that returns scalar reward from state-action pairs
+  - A differentiable or simulatable environment that returns scalar reward from state-action
+    pairs
   - A parametric policy family (linear map or neural network) with tunable weights
   - A scalarizable multi-objective reward function encoding competing goals
   - Sufficient episode budget for the chosen policy class to converge
   produces:
-  - A closed-loop control policy mapping states to actions that optimizes the prescribed reward without
-    an explicit analytical model
-  - Quantitative performance margins (power gain, load reduction) relative to a model-based baseline
+  - A closed-loop control policy mapping states to actions that optimizes the prescribed
+    reward without an explicit analytical model
+  - Quantitative performance margins (power gain, load reduction) relative to a model-based
+    baseline
   conflicts_with:
-  - Environments where reward signal is too sparse or delayed for credit assignment within the training
-    budget
-  - Safety-critical deployments where policy must satisfy hard constraints not expressible in the reward
-  - Regimes requiring real-time inference with latency budgets incompatible with neural-network evaluation
+  - Environments where reward signal is too sparse or delayed for credit assignment
+    within the training budget
+  - Safety-critical deployments where policy must satisfy hard constraints not expressible
+    in the reward
+  - Regimes requiring real-time inference with latency budgets incompatible with neural-network
+    evaluation
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reformulate a model-based control design problem into a black-box sequential optimization
-    over a parametric policy,
+  abstract_form: 'Reformulate a model-based control design problem into a black-box
+    sequential optimization over a parametric policy,
 
-    unifying two distinct task schemas (power maximization and load mitigation) under a single reward-driven
-    training loop
+    unifying two distinct task schemas (power maximization and load mitigation) under
+    a single reward-driven training loop
 
     that requires no analytical model of the system dynamics.
 
     '
-  before_state: 'A controller whose gains are derived by linearizing a nonlinear system around a fixed
-    operating point, yielding a
+  before_state: 'A controller whose gains are derived by linearizing a nonlinear system
+    around a fixed operating point, yielding a
 
-    piecewise-linear policy that cannot adapt to nonlinear couplings or stochastic disturbances across
-    the operating envelope.
-
-    '
-  obstacle: 'The linearization assumption is structurally restrictive: it discards nonlinear state-action
-    couplings and
-
-    multi-objective trade-offs, and any model-based controller inherits the simplifications of the model
-    it linearizes,
-
-    making it impossible to simultaneously optimize competing objectives without manual retuning.
+    piecewise-linear policy that cannot adapt to nonlinear couplings or stochastic
+    disturbances across the operating envelope.
 
     '
-  transformation: 'Prescribe a parametric policy (linear weight matrix or neural-network actor-critic),
-    embed it in a high-fidelity
+  obstacle: 'The linearization assumption is structurally restrictive: it discards
+    nonlinear state-action couplings and
 
-    simulator, define a scalar reward encoding the competing objectives, and iteratively update policy
-    parameters via
+    multi-objective trade-offs, and any model-based controller inherits the simplifications
+    of the model it linearizes,
 
-    surrogate-based Bayesian optimization or deterministic policy gradient to maximize cumulative reward—thereby
+    making it impossible to simultaneously optimize competing objectives without manual
+    retuning.
 
-    reducing two distinct control-design tasks (gain scheduling and multi-objective trade-off) to a unified
+    '
+  transformation: 'Prescribe a parametric policy (linear weight matrix or neural-network
+    actor-critic), embed it in a high-fidelity
+
+    simulator, define a scalar reward encoding the competing objectives, and iteratively
+    update policy parameters via
+
+    surrogate-based Bayesian optimization or deterministic policy gradient to maximize
+    cumulative reward—thereby
+
+    reducing two distinct control-design tasks (gain scheduling and multi-objective
+    trade-off) to a unified
 
     reward-maximization interface over a black-box simulator.
 
     '
-  invariant_exploited: 'The existence of a well-defined scalar reward function whose optimum corresponds
-    to a Pareto-improving policy,
+  invariant_exploited: 'The existence of a well-defined scalar reward function whose
+    optimum corresponds to a Pareto-improving policy,
 
-    combined with the smoothness of the reward landscape (exploited by the GP surrogate in BO) or the
-    deterministic
+    combined with the smoothness of the reward landscape (exploited by the GP surrogate
+    in BO) or the deterministic
 
-    policy gradient theorem (exploited by DDPG), allowing gradient-free or gradient-based search to converge
-    without
+    policy gradient theorem (exploited by DDPG), allowing gradient-free or gradient-based
+    search to converge without
 
     requiring an explicit analytical model of the dynamics.
 
     '
-  cost_paid: 'Training cost of thousands of simulator interactions per episode (40 episodes × 4000 steps);
-    sample inefficiency
+  cost_paid: 'Training cost of thousands of simulator interactions per episode (40
+    episodes × 4000 steps); sample inefficiency
 
-    of the higher-capacity policy (neural-network DDPG does not necessarily outperform a simpler linear
-    policy within
+    of the higher-capacity policy (neural-network DDPG does not necessarily outperform
+    a simpler linear policy within
 
-    a short training window); loss of analytical interpretability of the resulting control law; and dependence
-    on
+    a short training window); loss of analytical interpretability of the resulting
+    control law; and dependence on
 
     simulator fidelity for transfer to physical systems.
 
     '
   preconditions:
-  - A simulatable environment (even if high-fidelity) that can generate state-action-reward trajectories
+  - A simulatable environment (even if high-fidelity) that can generate state-action-reward
+    trajectories
   - A parametric policy family expressive enough to represent near-optimal behaviour
-  - A reward function that scalarizes the competing objectives in a way aligned with the true design goal
+  - A reward function that scalarizes the competing objectives in a way aligned with
+    the true design goal
   - Sufficient episode budget relative to the policy parameter count for convergence
   failure_modes:
-  - Sparse or delayed reward signals prevent credit assignment within the available training budget
-  - Poor state-space sampling in certain operating regions leads to unexplained or suboptimal policy behaviour
-  - Hard safety constraints not encoded in the reward are violated by the unconstrained optimizer
-  - Higher-capacity policies (neural networks) are sample-inefficient and underperform simpler policies
-    when training budget is limited
-  - Simulator-to-reality gap causes the optimized policy to degrade on the physical system
+  - Sparse or delayed reward signals prevent credit assignment within the available
+    training budget
+  - Poor state-space sampling in certain operating regions leads to unexplained or
+    suboptimal policy behaviour
+  - Hard safety constraints not encoded in the reward are violated by the unconstrained
+    optimizer
+  - Higher-capacity policies (neural networks) are sample-inefficient and underperform
+    simpler policies when training budget is limited
+  - Simulator-to-reality gap causes the optimized policy to degrade on the physical
+    system
 sources:
 - id: ARXIV-2207.06206
   title: Control of a Wind-Turbine via Machine Learning techniques
@@ -216,6 +235,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4154346
 kind: solved_problem
-title: ICA-based artefact removal and accelerated fMRI acquisition for improved resting state network
-  imaging
+title: ICA-based artefact removal and accelerated fMRI acquisition for improved resting
+  state network imaging
 year: 2014
 streams:
 - neuroscience
@@ -13,150 +13,180 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 251f2d4d53e3d8cd32301d224c3f85386e444f52e46fe12cff98559a9621e20f
-one_sentence_insight: Automated ICA-based classification with FIX combined with soft regression-based
-  removal cleans resting-state fMRI data while preserving genuine network signal.
-the_trick: Decompose 4D fMRI data via spatial ICA into independent components, then classify each as signal
-  or noise using over 180 spatial and temporal features fed into a hierarchical fusion classifier (KNN,
-  SVM, decision trees). Crucially, remove only the unique variance attributable to noise components via
-  multiple regression rather than all shared variance, preserving signal that overlaps with noise components.
-counterfactual: Without ICA-based cleaning, head motion and physiological noise (cardiac ≈1 Hz, respiratory
-  ≈0.3 Hz aliased into lower frequencies) produce misleading connectivity estimates that simple bandpass
-  filtering cannot correct. Without soft cleanup specifically, aggressive regression of all noise-component
-  variance strips genuine resting-state network signal alongside artefacts.
+one_sentence_insight: Automated ICA-based classification with FIX combined with soft
+  regression-based removal cleans resting-state fMRI data while preserving genuine
+  network signal.
+the_trick: Decompose 4D fMRI data via spatial ICA into independent components, then
+  classify each as signal or noise using over 180 spatial and temporal features fed
+  into a hierarchical fusion classifier (KNN, SVM, decision trees). Crucially, remove
+  only the unique variance attributable to noise components via multiple regression
+  rather than all shared variance, preserving signal that overlaps with noise components.
+counterfactual: Without ICA-based cleaning, head motion and physiological noise (cardiac
+  ≈1 Hz, respiratory ≈0.3 Hz aliased into lower frequencies) produce misleading connectivity
+  estimates that simple bandpass filtering cannot correct. Without soft cleanup specifically,
+  aggressive regression of all noise-component variance strips genuine resting-state
+  network signal alongside artefacts.
 enabling_conditions:
-- Spatial ICA (MELODIC) with automatic dimensionality estimation to decompose 4D data into separable components
-- Expert-hand-labelled training data sufficient to train a hierarchical fusion classifier achieving 95–99%
-  accuracy
-- Over 180 spatial and temporal features per component capturing grey-matter fraction, spectral power
-  distribution, and motion correlation
-- Multiple regression framework allowing isolation of unique bad-component variance from shared variance
+- Spatial ICA (MELODIC) with automatic dimensionality estimation to decompose 4D data
+  into separable components
+- Expert-hand-labelled training data sufficient to train a hierarchical fusion classifier
+  achieving 95–99% accuracy
+- Over 180 spatial and temporal features per component capturing grey-matter fraction,
+  spectral power distribution, and motion correlation
+- Multiple regression framework allowing isolation of unique bad-component variance
+  from shared variance
 problem_structure:
-  objects: 4D fMRI data matrix (voxels × timepoints), spatial ICA component maps and their timeseries,
-    motion confound regressors, spectral power distributions, and a binary signal/noise label per component.
-  unknown: The true underlying resting-state network timeseries for each voxel, disentangled from artefactual
-    contributions (motion, physiology, hardware) that share spatial and spectral overlap.
-  constraints: Artefacts overlap spatially and spectrally with genuine networks; noise components share
-    variance with signal components; aliased physiological frequencies at standard TR (2–3 s) fall into
-    the signal band; temporal degrees of freedom are finite and limited relative to component dimensionality.
-  objective: Maximize contrast-to-noise ratio of recovered resting-state networks while minimizing loss
-    of genuine signal, validated by spatial correlation and power-spectrum fidelity against group-ICA
-    templates.
-  regime: Single-session resting-state fMRI with standard TR (2–3 s) or accelerated multiband acquisition;
-    component dimensionality d=30 to d=100; sample sizes of hundreds of timepoints per session.
-  invariants: Genuine resting-state networks exhibit consistent spatial templates across subjects (group-level
-    reproducibility); thermal noise floor is estimable from the high-frequency spectral tail; motion parameters
-    are independently measurable from rigid-body realignment.
+  objects: 4D fMRI data matrix (voxels × timepoints), spatial ICA component maps and
+    their timeseries, motion confound regressors, spectral power distributions, and
+    a binary signal/noise label per component.
+  unknown: The true underlying resting-state network timeseries for each voxel, disentangled
+    from artefactual contributions (motion, physiology, hardware) that share spatial
+    and spectral overlap.
+  constraints: Artefacts overlap spatially and spectrally with genuine networks; noise
+    components share variance with signal components; aliased physiological frequencies
+    at standard TR (2–3 s) fall into the signal band; temporal degrees of freedom
+    are finite and limited relative to component dimensionality.
+  objective: Maximize contrast-to-noise ratio of recovered resting-state networks
+    while minimizing loss of genuine signal, validated by spatial correlation and
+    power-spectrum fidelity against group-ICA templates.
+  regime: Single-session resting-state fMRI with standard TR (2–3 s) or accelerated
+    multiband acquisition; component dimensionality d=30 to d=100; sample sizes of
+    hundreds of timepoints per session.
+  invariants: Genuine resting-state networks exhibit consistent spatial templates
+    across subjects (group-level reproducibility); thermal noise floor is estimable
+    from the high-frequency spectral tail; motion parameters are independently measurable
+    from rigid-body realignment.
 failed_attempts:
 - approach: External physiological recording (RETROICOR, RVT regression)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These methods require concurrent monitoring hardware (pulse oximeter, respiratory belt)
-    that is often unavailable, and even when available they cannot capture all artefact types such as
-    spin-history or hardware timing instabilities.
+  why_it_failed: These methods require concurrent monitoring hardware (pulse oximeter,
+    respiratory belt) that is often unavailable, and even when available they cannot
+    capture all artefact types such as spin-history or hardware timing instabilities.
   span: s:005
 - approach: Simple temporal bandpass filtering (0.01–0.08 Hz)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Bandpass filtering removes primary cardiac and respiration frequencies only if TR is
-    short enough; at standard TR of 2–3 s, aliased lower-frequency components fall within the signal band
-    and cannot be removed by frequency-domain filtering alone.
+  why_it_failed: Bandpass filtering removes primary cardiac and respiration frequencies
+    only if TR is short enough; at standard TR of 2–3 s, aliased lower-frequency components
+    fall within the signal band and cannot be removed by frequency-domain filtering
+    alone.
   span: s:006
 - approach: Rigid-body motion correction alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Rigid-body realignment corrects bulk head position but leaves residual spin-history artefacts
-    where magnetization history creates spatially extended signal changes that correlate with motion but
-    are not removable by affine registration.
+  why_it_failed: Rigid-body realignment corrects bulk head position but leaves residual
+    spin-history artefacts where magnetization history creates spatially extended
+    signal changes that correlate with motion but are not removable by affine registration.
   span: s:006
 - approach: Manual ICA component classification by expert raters
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Manual classification is time-consuming, operator-dependent, and requires expert knowledge,
-    making it impractical for large-scale studies; earlier automated approaches used limited feature sets
-    that could not capture the full spatial and temporal signature of artefactual components.
+  why_it_failed: Manual classification is time-consuming, operator-dependent, and
+    requires expert knowledge, making it impractical for large-scale studies; earlier
+    automated approaches used limited feature sets that could not capture the full
+    spatial and temporal signature of artefactual components.
   span: s:007
 - approach: Aggressive regression removing all variance from noise components
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Noise components share variance with genuine signal components; regressing out all variance
-    attributable to noise components also strips genuine resting-state network signal, degrading contrast-to-noise
-    ratio rather than improving it.
+  why_it_failed: Noise components share variance with genuine signal components; regressing
+    out all variance attributable to noise components also strips genuine resting-state
+    network signal, degrading contrast-to-noise ratio rather than improving it.
   span: s:022
 operator_interface:
   requires:
-  - A linear superposition model where observed signal is a mixture of separable latent components
-  - A labelled training set sufficient to train a multi-feature hierarchical classifier on component-level
-    features
-  - A known or estimable nuisance regressor space (motion confounds, physiological covariates)
-  - Sufficient temporal degrees of freedom relative to the number of components to be estimated
+  - A linear superposition model where observed signal is a mixture of separable latent
+    components
+  - A labelled training set sufficient to train a multi-feature hierarchical classifier
+    on component-level features
+  - A known or estimable nuisance regressor space (motion confounds, physiological
+    covariates)
+  - Sufficient temporal degrees of freedom relative to the number of components to
+    be estimated
   produces:
-  - A cleaned signal estimate retaining only unique variance attributable to classified-good components
-  - Preservation of shared variance between good and bad components (soft-cleanup guarantee)
-  - Component-level binary labels (signal vs. noise) with quantified classification accuracy
+  - A cleaned signal estimate retaining only unique variance attributable to classified-good
+    components
+  - Preservation of shared variance between good and bad components (soft-cleanup
+    guarantee)
+  - Component-level binary labels (signal vs. noise) with quantified classification
+    accuracy
   conflicts_with:
-  - When nuisance and signal components share substantial variance, soft cleanup remains lossy
-  - When temporal degrees of freedom are insufficient for high-dimensional regression, the unique-variance
-    estimate becomes unstable
-  - When artefactual processes are too weak for single-session decomposition, they persist undetected
+  - When nuisance and signal components share substantial variance, soft cleanup remains
+    lossy
+  - When temporal degrees of freedom are insufficient for high-dimensional regression,
+    the unique-variance estimate becomes unstable
+  - When artefactual processes are too weak for single-session decomposition, they
+    persist undetected
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Decompose a noisy observation into latent components via a linear unmixing transform,
-    classify each component as signal or nuisance using a multi-feature supervised classifier, then remove
-    only the unique variance of nuisance components (after projecting out known confounds from both data
-    and component timeseries) rather than all variance they share with signal components.
+  abstract_form: 'Decompose a noisy observation into latent components via a linear
+    unmixing transform, classify each component as signal or nuisance using a multi-feature
+    supervised classifier, then remove only the unique variance of nuisance components
+    (after projecting out known confounds from both data and component timeseries)
+    rather than all variance they share with signal components.
 
     '
-  before_state: 'A high-dimensional observation matrix Y formed as a linear mixture of latent components,
-    where nuisance components spectrally and spatially overlap with signal components, and known confound
-    regressors C_m are present in both data and component space.
+  before_state: 'A high-dimensional observation matrix Y formed as a linear mixture
+    of latent components, where nuisance components spectrally and spatially overlap
+    with signal components, and known confound regressors C_m are present in both
+    data and component space.
 
     '
-  obstacle: 'Naive removal of all variance attributable to nuisance components (aggressive regression)
-    also strips genuine signal variance shared with those components, because nuisance and signal components
-    are not orthogonal in the observed data space.
+  obstacle: 'Naive removal of all variance attributable to nuisance components (aggressive
+    regression) also strips genuine signal variance shared with those components,
+    because nuisance and signal components are not orthogonal in the observed data
+    space.
 
     '
-  transformation: '(1) Apply a linear unmixing transform (ICA) to decompose Y into K latent component
-    timeseries. (2) Extract a high-dimensional feature vector per component and feed into a hierarchical
-    fusion classifier to assign binary signal/noise labels. (3) Regress known confounds C_m from both
-    Y and all component timeseries to obtain residual data Y_m and residual components ICA_m. (4) Estimate
-    the full contribution of all components to Y_m via multiple regression. (5) Isolate the unique variance
-    of nuisance-labeled components by subtracting the contribution attributable to signal-labeled components.
-    (6) Remove only that unique nuisance contribution from Y_m, preserving shared variance.
+  transformation: '(1) Apply a linear unmixing transform (ICA) to decompose Y into
+    K latent component timeseries. (2) Extract a high-dimensional feature vector per
+    component and feed into a hierarchical fusion classifier to assign binary signal/noise
+    labels. (3) Regress known confounds C_m from both Y and all component timeseries
+    to obtain residual data Y_m and residual components ICA_m. (4) Estimate the full
+    contribution of all components to Y_m via multiple regression. (5) Isolate the
+    unique variance of nuisance-labeled components by subtracting the contribution
+    attributable to signal-labeled components. (6) Remove only that unique nuisance
+    contribution from Y_m, preserving shared variance.
 
     '
-  invariant_exploited: 'When regressors are orthogonal (or after confound projection), the multiple-regression
-    coefficient for a subset of regressors equals the simple projection onto that subset; thus unique-variance
-    removal is algebraically equivalent to subtracting only the nuisance-component contribution that cannot
-    be explained by signal components.
+  invariant_exploited: 'When regressors are orthogonal (or after confound projection),
+    the multiple-regression coefficient for a subset of regressors equals the simple
+    projection onto that subset; thus unique-variance removal is algebraically equivalent
+    to subtracting only the nuisance-component contribution that cannot be explained
+    by signal components.
 
     '
-  cost_paid: '(1) Computational cost of ICA decomposition scaling with data dimensionality and number
-    of components. (2) Supervised training cost requiring expert-labelled component data. (3) Residual
-    signal loss when nuisance and signal components share substantial variance even after soft cleanup.
-    (4) Loss of temporal degrees of freedom proportional to the number of regressed confounds and retained
-    components.
+  cost_paid: '(1) Computational cost of ICA decomposition scaling with data dimensionality
+    and number of components. (2) Supervised training cost requiring expert-labelled
+    component data. (3) Residual signal loss when nuisance and signal components share
+    substantial variance even after soft cleanup. (4) Loss of temporal degrees of
+    freedom proportional to the number of regressed confounds and retained components.
 
     '
   preconditions:
-  - Observation model is approximately linear (observed data is a superposition of separable latent sources)
-  - A labelled training corpus exists to train the component classifier with sufficient feature diversity
-  - Known confound regressors are available and linearly separable from signal in the component space
-  - Temporal sample size exceeds the total number of estimated parameters (components + confounds) by
-    a sufficient margin
+  - Observation model is approximately linear (observed data is a superposition of
+    separable latent sources)
+  - A labelled training corpus exists to train the component classifier with sufficient
+    feature diversity
+  - Known confound regressors are available and linearly separable from signal in
+    the component space
+  - Temporal sample size exceeds the total number of estimated parameters (components
+    + confounds) by a sufficient margin
   failure_modes:
-  - When nuisance and signal components are highly collinear, unique-variance estimation becomes unstable
-    and soft cleanup approaches aggressive cleanup in practice
-  - When the number of components approaches the temporal degrees of freedom, the multiple-regression
-    step is underdetermined and the unique-variance estimate is unreliable
-  - When artefactual processes are below the detection threshold of the decomposition, they remain unclassified
-    and persist in the cleaned output
-  - When the classifier's feature space does not capture the distinguishing characteristics of a particular
-    artefact type, misclassification propagates into the cleanup step
+  - When nuisance and signal components are highly collinear, unique-variance estimation
+    becomes unstable and soft cleanup approaches aggressive cleanup in practice
+  - When the number of components approaches the temporal degrees of freedom, the
+    multiple-regression step is underdetermined and the unique-variance estimate is
+    unreliable
+  - When artefactual processes are below the detection threshold of the decomposition,
+    they remain unclassified and persist in the cleaned output
+  - When the classifier's feature space does not capture the distinguishing characteristics
+    of a particular artefact type, misclassification propagates into the cleanup step
 sources:
 - id: PMC-4154346
-  title: ICA-based artefact removal and accelerated fMRI acquisition for improved resting state network
-    imaging
+  title: ICA-based artefact removal and accelerated fMRI acquisition for improved
+    resting state network imaging
   url: https://doi.org/10.1016/j.neuroimage.2014.03.034
 solves:
 - P-ica-based-artefact-removal-and-accelerated-fmri-acquisit
@@ -199,6 +229,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

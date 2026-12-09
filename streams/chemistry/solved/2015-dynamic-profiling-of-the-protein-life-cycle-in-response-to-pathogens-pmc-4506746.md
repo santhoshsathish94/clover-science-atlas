@@ -12,151 +12,169 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8fa54eddd74b69da48b94a037444f8cc5a8c7d096c18ef2d61ab8989d7763054
-one_sentence_insight: mRNA abundance changes dominate most dynamic protein fold changes, while preexisting
-  proteome remodeling through synthesis and degradation accounts for over half of absolute protein molecule
-  changes.
-the_trick: The authors combine a modified pulsed-SILAC labeling scheme with RNA-Seq to simultaneously
-  measure mRNA dynamics, newly synthesized protein (heavy label), and preexisting protein (medium-heavy
-  label) over time in LPS-stimulated dendritic cells. They fit an ODE model (dP/dt = T·R − D·P) per gene
-  using an empirical Bayes strategy that shares information across genes to prevent overfitting of noisy
-  mass-spectrometry data, thereby deconvolving per-mRNA translation rates from protein degradation rates
+one_sentence_insight: mRNA abundance changes dominate most dynamic protein fold changes,
+  while preexisting proteome remodeling through synthesis and degradation accounts
+  for over half of absolute protein molecule changes.
+the_trick: The authors combine a modified pulsed-SILAC labeling scheme with RNA-Seq
+  to simultaneously measure mRNA dynamics, newly synthesized protein (heavy label),
+  and preexisting protein (medium-heavy label) over time in LPS-stimulated dendritic
+  cells. They fit an ODE model (dP/dt = T·R − D·P) per gene using an empirical Bayes
+  strategy that shares information across genes to prevent overfitting of noisy mass-spectrometry
+  data, thereby deconvolving per-mRNA translation rates from protein degradation rates
   at each time point.
-counterfactual: Without deconvolving interdependencies of the data and comprehensively accounting for
-  experimental measurement errors, prior studies could not determine how changes in each individual process—mRNA
-  abundance, translation rate, and protein degradation—contribute to differential protein expression during
-  dynamic responses.
+counterfactual: Without deconvolving interdependencies of the data and comprehensively
+  accounting for experimental measurement errors, prior studies could not determine
+  how changes in each individual process—mRNA abundance, translation rate, and protein
+  degradation—contribute to differential protein expression during dynamic responses.
 enabling_conditions:
-- Modified pulsed-SILAC with three labeling states (medium-heavy, heavy) enabling simultaneous tracking
-  of newly synthesized and preexisting protein pools over time
-- Empirical Bayes shrinkage strategy that shares information across genes to regularize noisy MS-based
-  rate estimates and prevent overfitting
-- Temporal resolution via multiple time points post-LPS stimulation allowing ODE fitting of time-varying
-  translation and degradation rates
-- High-quality RNA-Seq data providing mRNA abundance trajectories as a known input to the ODE model
+- Modified pulsed-SILAC with three labeling states (medium-heavy, heavy) enabling
+  simultaneous tracking of newly synthesized and preexisting protein pools over time
+- Empirical Bayes shrinkage strategy that shares information across genes to regularize
+  noisy MS-based rate estimates and prevent overfitting
+- Temporal resolution via multiple time points post-LPS stimulation allowing ODE fitting
+  of time-varying translation and degradation rates
+- High-quality RNA-Seq data providing mRNA abundance trajectories as a known input
+  to the ODE model
 problem_structure:
-  objects: Per-gene protein abundance trajectories P(t), mRNA abundance trajectories R(t), per-mRNA translation
-    rates T(t), and protein degradation rates D(t) for ~3,147 genes in mouse bone-marrow-derived dendritic
-    cells, measured via pulsed-SILAC mass spectrometry and RNA-Seq.
-  unknown: The relative and absolute contributions of mRNA abundance changes, per-mRNA translation rate
-    changes, and protein degradation rate changes to observed protein expression fold changes at each
-    time point during an immune stimulation response.
-  constraints: Mass-spectrometry measurements are noisy and subject to false positives/negatives; the
-    ODE model assumes linear changes in translation and degradation rates over the observation window;
-    empirical Bayes shrinkage introduces conservative bias (low false positives but potential false negatives);
-    data are from post-mitotic cells so dilution by cell division is absent.
-  objective: Quantitatively decompose the variance in protein expression levels and fold changes into
-    additive contributions from mRNA abundance, translation rate, and degradation rate, and identify which
-    proteins and functional categories are regulated primarily through each process.
-  regime: Dynamic (non-steady-state) response regime in post-mitotic mammalian cells (dendritic cells)
-    over approximately 24 hours following TLR stimulation, with proteome-wide scale (~3,000+ genes).
-  invariants: The steady-state identity P_ss = T·R / D holds at equilibrium; total protein pool is partitioned
-    into newly synthesized (heavy-labeled) and preexisting (medium-heavy-labeled) fractions whose decay
-    kinetics reflect degradation rates; mRNA and protein measurements are linked through the same per-gene
-    ODE structure.
+  objects: Per-gene protein abundance trajectories P(t), mRNA abundance trajectories
+    R(t), per-mRNA translation rates T(t), and protein degradation rates D(t) for
+    ~3,147 genes in mouse bone-marrow-derived dendritic cells, measured via pulsed-SILAC
+    mass spectrometry and RNA-Seq.
+  unknown: The relative and absolute contributions of mRNA abundance changes, per-mRNA
+    translation rate changes, and protein degradation rate changes to observed protein
+    expression fold changes at each time point during an immune stimulation response.
+  constraints: Mass-spectrometry measurements are noisy and subject to false positives/negatives;
+    the ODE model assumes linear changes in translation and degradation rates over
+    the observation window; empirical Bayes shrinkage introduces conservative bias
+    (low false positives but potential false negatives); data are from post-mitotic
+    cells so dilution by cell division is absent.
+  objective: Quantitatively decompose the variance in protein expression levels and
+    fold changes into additive contributions from mRNA abundance, translation rate,
+    and degradation rate, and identify which proteins and functional categories are
+    regulated primarily through each process.
+  regime: Dynamic (non-steady-state) response regime in post-mitotic mammalian cells
+    (dendritic cells) over approximately 24 hours following TLR stimulation, with
+    proteome-wide scale (~3,000+ genes).
+  invariants: The steady-state identity P_ss = T·R / D holds at equilibrium; total
+    protein pool is partitioned into newly synthesized (heavy-labeled) and preexisting
+    (medium-heavy-labeled) fractions whose decay kinetics reflect degradation rates;
+    mRNA and protein measurements are linked through the same per-gene ODE structure.
 failed_attempts:
-- approach: Steady-state comparison of mRNA and protein abundances across species or conditions
+- approach: Steady-state comparison of mRNA and protein abundances across species
+    or conditions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Comparing steady-state mRNA and protein abundances revealed considerable discrepancy
-    but could not disentangle the specific contributions of translation rate changes versus protein degradation
-    rate changes, because at steady state the three variables are confounded in the single ratio P = T·R/D.
+  why_it_failed: Comparing steady-state mRNA and protein abundances revealed considerable
+    discrepancy but could not disentangle the specific contributions of translation
+    rate changes versus protein degradation rate changes, because at steady state
+    the three variables are confounded in the single ratio P = T·R/D.
   span: s:003
-- approach: Metabolic pulse labeling in asynchronously proliferating mammalian cell lines (e.g., NIH3T3
-    fibroblasts)
+- approach: Metabolic pulse labeling in asynchronously proliferating mammalian cell
+    lines (e.g., NIH3T3 fibroblasts)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: That study was conducted in proliferating cells rather than post-mitotic cells like dendritic
-    cells and did not address dynamic responses, so its conclusions about the relative contributions of
-    synthesis versus degradation could not be extrapolated to immune-stimulation contexts where protein
-    turnover is the primary regulatory lever.
+  why_it_failed: That study was conducted in proliferating cells rather than post-mitotic
+    cells like dendritic cells and did not address dynamic responses, so its conclusions
+    about the relative contributions of synthesis versus degradation could not be
+    extrapolated to immune-stimulation contexts where protein turnover is the primary
+    regulatory lever.
   span: s:003
-- approach: Model-free analysis of raw H/L and M/L ratios from dynamic pulsed-SILAC data
+- approach: Model-free analysis of raw H/L and M/L ratios from dynamic pulsed-SILAC
+    data
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Raw H/L and M/L ratios from pulsed-SILAC experiments confound per-mRNA protein production
-    rates and protein degradation rates, making it impossible to separately identify each process without
-    fitting a proper ODE model that accounts for mRNA dynamics and temporal decay.
+  why_it_failed: Raw H/L and M/L ratios from pulsed-SILAC experiments confound per-mRNA
+    protein production rates and protein degradation rates, making it impossible to
+    separately identify each process without fitting a proper ODE model that accounts
+    for mRNA dynamics and temporal decay.
   span: s:027
-- approach: Prior studies that did not comprehensively account for experimental measurement errors or
-    deconvolve interdependencies of the data
+- approach: Prior studies that did not comprehensively account for experimental measurement
+    errors or deconvolve interdependencies of the data
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: None of the prior studies comprehensively accounted for experimental measurement errors,
-    nor had they de-convolved interdependencies of the data, leaving the quantitative contributions of
-    mRNA abundance, translation, and degradation to dynamic protein expression changes undetermined.
+  why_it_failed: None of the prior studies comprehensively accounted for experimental
+    measurement errors, nor had they de-convolved interdependencies of the data, leaving
+    the quantitative contributions of mRNA abundance, translation, and degradation
+    to dynamic protein expression changes undetermined.
   span: s:004
 operator_interface:
   requires:
-  - Time-resolved observations of at least two labeled pools (newly synthesized vs. pre-existing) plus
-    an independent driver signal, sampled at multiple time points
-  - A parametric ODE model linking observed driver to labeled-pool dynamics with identifiable production
-    and decay rate parameters
-  - Sufficient replicate measurements to enable cross-unit information sharing for shrinkage estimation
+  - Time-resolved observations of at least two labeled pools (newly synthesized vs.
+    pre-existing) plus an independent driver signal, sampled at multiple time points
+  - A parametric ODE model linking observed driver to labeled-pool dynamics with identifiable
+    production and decay rate parameters
+  - Sufficient replicate measurements to enable cross-unit information sharing for
+    shrinkage estimation
   produces:
-  - Per-unit time-varyed production and decay rate estimates with quantified variance contributions to
-    observed fold changes
-  - A variance-decomposition attributing observed output changes to driver-level vs. rate-level regulation
+  - Per-unit time-varyed production and decay rate estimates with quantified variance
+    contributions to observed fold changes
+  - A variance-decomposition attributing observed output changes to driver-level vs.
+    rate-level regulation
   conflicts_with:
-  - Systems where production and decay rates are strongly collinear across units, making them jointly
-    unidentifiable without shrinkage
-  - Systems where the driver signal is absent or constant, collapsing the production term and leaving
-    only degradation identifiable
+  - Systems where production and decay rates are strongly collinear across units,
+    making them jointly unidentifiable without shrinkage
+  - Systems where the driver signal is absent or constant, collapsing the production
+    term and leaving only degradation identifiable
 operator_card:
   operator_class: empirical_bayes_shrinkage
-  abstract_form: 'Fit a per-unit ODE model to noisy multi-timepoint observations of two labeled pools
-    driven by an independent signal, using hierarchical shrinkage to regularize per-unit rate parameters
-    by borrowing information across units, then decompose observed output changes into contributions from
-    the driver and from each rate parameter.
+  abstract_form: 'Fit a per-unit ODE model to noisy multi-timepoint observations of
+    two labeled pools driven by an independent signal, using hierarchical shrinkage
+    to regularize per-unit rate parameters by borrowing information across units,
+    then decompose observed output changes into contributions from the driver and
+    from each rate parameter.
 
     '
-  before_state: 'A set of N units, each observed at multiple time points, yielding noisy measurements
-    of two labeled pools (new vs. pre-existing) and an independent driver signal. Per-unit production
-    and decay rates are confounded in raw pool ratios and cannot be individually identified from noisy
-    data without regularization.
+  before_state: 'A set of N units, each observed at multiple time points, yielding
+    noisy measurements of two labeled pools (new vs. pre-existing) and an independent
+    driver signal. Per-unit production and decay rates are confounded in raw pool
+    ratios and cannot be individually identified from noisy data without regularization.
 
     '
-  obstacle: 'Raw pool-ratio measurements conflate production and decay into a single observable, and per-unit
-    noise is high enough that unregularized fitting overfits, making it impossible to disentangle the
-    individual contributions of the driver signal, production rate, and decay rate to observed output
-    changes.
+  obstacle: 'Raw pool-ratio measurements conflate production and decay into a single
+    observable, and per-unit noise is high enough that unregularized fitting overfits,
+    making it impossible to disentangle the individual contributions of the driver
+    signal, production rate, and decay rate to observed output changes.
 
     '
-  transformation: '(1) Specify a per-unit ODE with a production term (driver × per-unit production rate)
-    and a decay term (per-unit decay rate × pool abundance). (2) Fit all rate parameters simultaneously
-    via an empirical Bayes strategy that shrinks noisy per-unit estimates toward a shared prior, borrowing
-    strength across units. (3) Decompose the variance of observed output fold changes into additive contributions
+  transformation: '(1) Specify a per-unit ODE with a production term (driver × per-unit
+    production rate) and a decay term (per-unit decay rate × pool abundance). (2)
+    Fit all rate parameters simultaneously via an empirical Bayes strategy that shrinks
+    noisy per-unit estimates toward a shared prior, borrowing strength across units.
+    (3) Decompose the variance of observed output fold changes into additive contributions
     from the driver, production rates, and decay rates using the fitted parameters.
 
     '
   invariant_exploited: 'The steady-state algebraic identity P_ss = T·R / D (production-to-degradation
-    ratio) provides a closed-form anchor that links the ODE parameters to observable pool ratios, enabling
-    identifiability of T and D separately when combined with temporal dynamics of the driver R(t) and
-    two labeled pools.
+    ratio) provides a closed-form anchor that links the ODE parameters to observable
+    pool ratios, enabling identifiability of T and D separately when combined with
+    temporal dynamics of the driver R(t) and two labeled pools.
 
     '
-  cost_paid: 'Empirical Bayes shrinkage introduces a bias-variance tradeoff: it suppresses false positives
-    but inflates false negatives, systematically underestimating the contribution of rate changes for
-    units whose true rates deviate strongly from the population mean. The ODE fitting also assumes linear
-    (or piecewise-linear) time dependence of rates, which is an approximation to potentially sigmoidal
-    kinetics.
+  cost_paid: 'Empirical Bayes shrinkage introduces a bias-variance tradeoff: it suppresses
+    false positives but inflates false negatives, systematically underestimating the
+    contribution of rate changes for units whose true rates deviate strongly from
+    the population mean. The ODE fitting also assumes linear (or piecewise-linear)
+    time dependence of rates, which is an approximation to potentially sigmoidal kinetics.
 
     '
   preconditions:
-  - Two distinguishable labeled pools (e.g., isotopically distinct) must be measurable at each time point
-    so that newly synthesized vs. pre-existing molecules can be tracked independently
-  - The independent driver signal (e.g., mRNA abundance) must vary sufficiently over the observation window
-    to provide leverage for separating production from decay
-  - A population of units (genes, species, etc.) must exist with shared statistical structure to enable
-    cross-unit shrinkage; a single unit provides no borrowing strength
+  - Two distinguishable labeled pools (e.g., isotopically distinct) must be measurable
+    at each time point so that newly synthesized vs. pre-existing molecules can be
+    tracked independently
+  - The independent driver signal (e.g., mRNA abundance) must vary sufficiently over
+    the observation window to provide leverage for separating production from decay
+  - A population of units (genes, species, etc.) must exist with shared statistical
+    structure to enable cross-unit shrinkage; a single unit provides no borrowing
+    strength
   failure_modes:
-  - If production and decay rates are highly correlated across units, shrinkage cannot break the collinearity
-    and both rates remain jointly unidentifiable
-  - If the driver signal is constant or near-constant over the observation window, the production term
-    is unresolvable from the decay term
-  - If the true rate dynamics are strongly nonlinear (e.g., sigmoidal switches), the linear-rate ODE assumption
-    introduces systematic bias in estimated contributions
-  - If the number of units is too small, empirical Bayes shrinkage has insufficient data to estimate the
-    shared prior, degrading to unregularized (overfit) estimation
+  - If production and decay rates are highly correlated across units, shrinkage cannot
+    break the collinearity and both rates remain jointly unidentifiable
+  - If the driver signal is constant or near-constant over the observation window,
+    the production term is unresolvable from the decay term
+  - If the true rate dynamics are strongly nonlinear (e.g., sigmoidal switches), the
+    linear-rate ODE assumption introduces systematic bias in estimated contributions
+  - If the number of units is too small, empirical Bayes shrinkage has insufficient
+    data to estimate the shared prior, degrading to unregularized (overfit) estimation
 sources:
 - id: PMC-4506746
   title: Dynamic profiling of the protein life cycle in response to pathogens
@@ -200,6 +218,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

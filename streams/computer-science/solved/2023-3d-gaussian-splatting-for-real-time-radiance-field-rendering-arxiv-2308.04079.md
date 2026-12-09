@@ -12,138 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 9b5bc29d4e64f0a3e8f268b2023a7d4e2f085e375d3eaccc6addbac394237a02
-one_sentence_insight: Replace continuous volumetric radiance fields with explicit anisotropic 3D Gaussians
-  projected to 2D and blended via α-compositing, achieving NeRF-quality rendering at real-time speeds.
-the_trick: Decompose each Gaussian's covariance into a scaling vector and a rotation quaternion so that
-  gradient descent freely optimizes shape while always producing valid positive semi-definite matrices.
-  Interleave this optimization with adaptive density control that clones or splits Gaussians based on
-  view-space positional gradients, allowing the scene representation to grow and refine where under-reconstructed.
-counterfactual: Without the explicit discrete Gaussian representation, the system would still require
-  expensive stochastic sampling along rays for rendering, introducing noise and computational cost that
-  prevents real-time display rates. Without the covariance decomposition, gradient updates could produce
-  invalid (non-positive-semidefinite) covariance matrices, breaking the probability distribution.
+one_sentence_insight: Replace continuous volumetric radiance fields with explicit
+  anisotropic 3D Gaussians projected to 2D and blended via α-compositing, achieving
+  NeRF-quality rendering at real-time speeds.
+the_trick: Decompose each Gaussian's covariance into a scaling vector and a rotation
+  quaternion so that gradient descent freely optimizes shape while always producing
+  valid positive semi-definite matrices. Interleave this optimization with adaptive
+  density control that clones or splits Gaussians based on view-space positional gradients,
+  allowing the scene representation to grow and refine where under-reconstructed.
+counterfactual: Without the explicit discrete Gaussian representation, the system
+  would still require expensive stochastic sampling along rays for rendering, introducing
+  noise and computational cost that prevents real-time display rates. Without the
+  covariance decomposition, gradient updates could produce invalid (non-positive-semidefinite)
+  covariance matrices, breaking the probability distribution.
 enabling_conditions:
 - Sparse Structure-from-Motion point cloud available as initialization
 - Known camera calibration from SfM pipeline
 - Tile-based rasterizer enabling visibility-aware α-blending with efficient backpropagation
 - Static scene assumption allowing fixed set of Gaussians to represent all views
 problem_structure:
-  objects: A set of anisotropic 3D Gaussians, each parameterized by position, covariance (decomposed into
-    scaling and rotation), opacity, and spherical harmonics coefficients for view-dependent color.
-  unknown: The optimal set of Gaussian parameters (positions, covariances, opacities, SH coefficients)
-    that minimizes photometric reconstruction error across all input views.
-  constraints: Each covariance matrix must remain positive semi-definite; Gaussians must project to 2D
-    via a differentiable projective transformation; blending must respect depth ordering for correct visibility.
-  objective: Minimize a combined L1 photometric loss and D-SSIM structural similarity loss between rendered
-    and ground-truth images across all training viewpoints.
-  regime: Finite set of calibrated input views of a static scene; rendering at 1080p resolution targeting
-    ≥ 30 fps on consumer GPU hardware.
-  invariants: The covariance decomposition Σ = R S S^T R^T guarantees positive semi-definiteness for any
-    scaling vector and unit quaternion; α-blending preserves the physical compositing model regardless
-    of Gaussian count.
+  objects: A set of anisotropic 3D Gaussians, each parameterized by position, covariance
+    (decomposed into scaling and rotation), opacity, and spherical harmonics coefficients
+    for view-dependent color.
+  unknown: The optimal set of Gaussian parameters (positions, covariances, opacities,
+    SH coefficients) that minimizes photometric reconstruction error across all input
+    views.
+  constraints: Each covariance matrix must remain positive semi-definite; Gaussians
+    must project to 2D via a differentiable projective transformation; blending must
+    respect depth ordering for correct visibility.
+  objective: Minimize a combined L1 photometric loss and D-SSIM structural similarity
+    loss between rendered and ground-truth images across all training viewpoints.
+  regime: Finite set of calibrated input views of a static scene; rendering at 1080p
+    resolution targeting ≥ 30 fps on consumer GPU hardware.
+  invariants: The covariance decomposition Σ = R S S^T R^T guarantees positive semi-definiteness
+    for any scaling vector and unit quaternion; α-blending preserves the physical
+    compositing model regardless of Gaussian count.
 failed_attempts:
 - approach: Point-based rendering dependent on Multi-View Stereo geometry
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Point-based methods inherited MVS artifacts such as over-reconstruction in featureless
-    areas and thin structures, limiting their ability to represent complete unbounded scenes with high
-    visual fidelity.
+  why_it_failed: Point-based methods inherited MVS artifacts such as over-reconstruction
+    in featureless areas and thin structures, limiting their ability to represent
+    complete unbounded scenes with high visual fidelity.
   span: s:017
 - approach: Neural point-based approaches using CNNs for rendering
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Neural point-based methods added features and used CNNs for rendering, but this caused
-    temporal flickering and still required MVS input, preventing clean gradient-based optimization of
-    scene geometry.
+  why_it_failed: Neural point-based methods added features and used CNNs for rendering,
+    but this caused temporal flickering and still required MVS input, preventing clean
+    gradient-based optimization of scene geometry.
   span: s:011
 - approach: Previous splatting methods like Pulsar with order-independent blending
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Pulsar achieved fast rasterization but used order-independent blending that did not respect
-    visibility ordering, and could not backpropagate gradients on all splats contributing to a pixel,
-    limiting optimization quality.
+  why_it_failed: Pulsar achieved fast rasterization but used order-independent blending
+    that did not respect visibility ordering, and could not backpropagate gradients
+    on all splats contributing to a pixel, limiting optimization quality.
   span: s:020
-- approach: Continuous volumetric representations (NeRF, InstantNGP) with stochastic sampling
+- approach: Continuous volumetric representations (NeRF, InstantNGP) with stochastic
+    sampling
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Continuous volumetric methods require expensive stochastic sampling along rays during
-    rendering, which is computationally costly and can produce noise, making real-time rendering at 1080p
-    infeasible despite optimization flexibility.
+  why_it_failed: Continuous volumetric methods require expensive stochastic sampling
+    along rays during rendering, which is computationally costly and can produce noise,
+    making real-time rendering at 1080p infeasible despite optimization flexibility.
   span: s:019
 operator_interface:
   requires:
-  - A scene representable as a set of discrete primitives with learnable geometric and appearance parameters
-  - A differentiable projection from primitive space to image space (camera model with known calibration)
-  - A loss function that is differentiable with respect to primitive parameters (e.g., L1 + SSIM on rendered
-    images)
-  - An initialization strategy providing approximate primitive placement (e.g., sparse point cloud)
+  - A scene representable as a set of discrete primitives with learnable geometric
+    and appearance parameters
+  - A differentiable projection from primitive space to image space (camera model
+    with known calibration)
+  - A loss function that is differentiable with respect to primitive parameters (e.g.,
+    L1 + SSIM on rendered images)
+  - An initialization strategy providing approximate primitive placement (e.g., sparse
+    point cloud)
   produces:
-  - A set of explicit discrete primitives whose projection and blending can be rasterized in real time
-    at display resolution
-  - A positive-semi-definite covariance parameterization that remains valid under unconstrained gradient
-    descent
+  - A set of explicit discrete primitives whose projection and blending can be rasterized
+    in real time at display resolution
+  - A positive-semi-definite covariance parameterization that remains valid under
+    unconstrained gradient descent
   - Adaptive primitive density that tracks scene complexity without manual tuning
   conflicts_with:
   - Dynamic or time-varying scenes (primitives are static; no temporal coherence mechanism)
   - Scenes lacking any initial sparse geometry for primitive initialization
-  - Representations requiring continuous-domain queries at arbitrary resolution without discretization
-    artifacts
+  - Representations requiring continuous-domain queries at arbitrary resolution without
+    discretization artifacts
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: adaptive_discretization_with_structural_parameterization
-  abstract_form: 'Replace a continuous implicit function queried by expensive stochastic sampling with
-    an explicit set of parameterized discrete primitives whose covariance is decomposed into scale and
-    rotation factors, enabling unconstrained gradient optimization while guaranteeing valid positive-semi-definite
-    shape, and interleave this optimization with adaptive density control to match primitive count to
-    scene complexity.
+  abstract_form: 'Replace a continuous implicit function queried by expensive stochastic
+    sampling with an explicit set of parameterized discrete primitives whose covariance
+    is decomposed into scale and rotation factors, enabling unconstrained gradient
+    optimization while guaranteeing valid positive-semi-definite shape, and interleave
+    this optimization with adaptive density control to match primitive count to scene
+    complexity.
 
     '
-  before_state: 'A scene is encoded as a continuous volumetric function evaluated by stochastic sampling
-    along rays, requiring many function evaluations per output pixel; or as a discrete point set that
-    renders fast but cannot create, destroy, or deform geometry during optimization.
+  before_state: 'A scene is encoded as a continuous volumetric function evaluated
+    by stochastic sampling along rays, requiring many function evaluations per output
+    pixel; or as a discrete point set that renders fast but cannot create, destroy,
+    or deform geometry during optimization.
 
     '
-  obstacle: 'Continuous representations achieve optimization flexibility but incur prohibitive sampling
-    cost at rendering time; discrete representations render fast but lack the geometric degrees of freedom
-    to adapt primitive density and shape during gradient-based optimization, and naive blending of discrete
-    primitives ignores visibility ordering.
+  obstacle: 'Continuous representations achieve optimization flexibility but incur
+    prohibitive sampling cost at rendering time; discrete representations render fast
+    but lack the geometric degrees of freedom to adapt primitive density and shape
+    during gradient-based optimization, and naive blending of discrete primitives
+    ignores visibility ordering.
 
     '
-  transformation: '(1) Discretize the scene into explicit primitives, each carrying a position, a covariance
-    decomposed as Σ = R S Sᵀ Rᵀ (rotation quaternion × diagonal scaling), opacity, and view-dependent
-    appearance coefficients. (2) Project each primitive to image space via a differentiable projection
-    and blend in depth order using α-compositing. (3) Optimize all parameters by gradient descent on a
-    combined perceptual loss. (4) Every N iterations, densify by cloning under-reconstructed primitives
-    or splitting high-variance ones, and prune low-opacity primitives, adapting primitive count to local
-    scene complexity.
+  transformation: '(1) Discretize the scene into explicit primitives, each carrying
+    a position, a covariance decomposed as Σ = R S Sᵀ Rᵀ (rotation quaternion × diagonal
+    scaling), opacity, and view-dependent appearance coefficients. (2) Project each
+    primitive to image space via a differentiable projection and blend in depth order
+    using α-compositing. (3) Optimize all parameters by gradient descent on a combined
+    perceptual loss. (4) Every N iterations, densify by cloning under-reconstructed
+    primitives or splitting high-variance ones, and prune low-opacity primitives,
+    adapting primitive count to local scene complexity.
 
     '
-  invariant_exploited: 'The decomposition Σ = R S Sᵀ Rᵀ guarantees that the covariance is always positive
-    semi-definite for any real-valued scaling vector and unit quaternion, so unconstrained gradient descent
-    on the factor parameters never produces invalid geometry — the PSD constraint is satisfied by construction
-    rather than by projection or penalty.
+  invariant_exploited: 'The decomposition Σ = R S Sᵀ Rᵀ guarantees that the covariance
+    is always positive semi-definite for any real-valued scaling vector and unit quaternion,
+    so unconstrained gradient descent on the factor parameters never produces invalid
+    geometry — the PSD constraint is satisfied by construction rather than by projection
+    or penalty.
 
     '
-  cost_paid: 'Memory scales with the number of primitives (tens of thousands to millions), which can exceed
-    fixed-grid methods for very large scenes; the tile-based rasterizer requires pre-sorting primitives
-    per tile per frame; the method assumes static scenes and calibrated cameras, excluding dynamic or
-    uncalibrated settings without extension.
+  cost_paid: 'Memory scales with the number of primitives (tens of thousands to millions),
+    which can exceed fixed-grid methods for very large scenes; the tile-based rasterizer
+    requires pre-sorting primitives per tile per frame; the method assumes static
+    scenes and calibrated cameras, excluding dynamic or uncalibrated settings without
+    extension.
 
     '
   preconditions:
-  - A sparse but approximately correct initial point set exists to seed primitive positions and initial
-    covariance scales
+  - A sparse but approximately correct initial point set exists to seed primitive
+    positions and initial covariance scales
   - Camera parameters (intrinsics and extrinsics) are known or recoverable via structure-from-motion
   - The scene is static over the capture period (no moving objects or lighting changes)
-  - A differentiable rasterization or projection pipeline is available to compute per-pixel losses
+  - A differentiable rasterization or projection pipeline is available to compute
+    per-pixel losses
   failure_modes:
-  - Floaters near input cameras can cause unjustified density increases, requiring periodic opacity resets
-    to suppress
-  - Highly dynamic scenes violate the static-primitive assumption, causing ghosting and artifacts
-  - Scenes with extreme scale variation or very thin structures may require impractically many primitives
-    to resolve, hitting memory limits
-  - Without sufficient initial coverage from the sparse point set, large regions may remain under-reconstructed
-    and never densify
+  - Floaters near input cameras can cause unjustified density increases, requiring
+    periodic opacity resets to suppress
+  - Highly dynamic scenes violate the static-primitive assumption, causing ghosting
+    and artifacts
+  - Scenes with extreme scale variation or very thin structures may require impractically
+    many primitives to resolve, hitting memory limits
+  - Without sufficient initial coverage from the sparse point set, large regions may
+    remain under-reconstructed and never densify
 sources:
 - id: ARXIV-2308.04079
   title: 3D Gaussian Splatting for Real-Time Radiance Field Rendering
@@ -191,6 +209,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

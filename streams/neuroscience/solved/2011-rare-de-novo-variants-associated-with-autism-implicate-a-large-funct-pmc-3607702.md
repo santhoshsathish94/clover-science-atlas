@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3607702
 kind: solved_problem
-title: Rare De Novo Variants Associated with Autism Implicate a Large Functional Network of Genes Involved
-  in Formation and Function of Synapses
+title: Rare De Novo Variants Associated with Autism Implicate a Large Functional Network
+  of Genes Involved in Formation and Function of Synapses
 year: 2011
 streams:
 - neuroscience
@@ -13,144 +13,160 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 76c952603aa8be8792439f097c7f49625bb5dadc410c7a3a588a4ccbae3893c7
-one_sentence_insight: Rare de novo CNVs in autism, individually too weak to reach significance, collectively
-  implicate a large functional gene network centered on synapse development.
-the_trick: Build a background likelihood network where every pair of human genes is scored by the probability
-  they share a genetic phenotype (not a molecular interaction), then run a greedy cluster search over
-  genes hit by de novo CNVs and evaluate significance against randomized genomic regions matched for gene
-  count or genomic length.
-counterfactual: Without the network-based aggregation, each rare CNV is unique and individually non-significant;
-  a gene-by-gene or pathway-by-pathway approach would miss the convergent signal entirely, because the
-  ~433 genes from 47 CNV regions are scattered across dozens of loci with no single gene recurring.
+one_sentence_insight: Rare de novo CNVs in autism, individually too weak to reach
+  significance, collectively implicate a large functional gene network centered on
+  synapse development.
+the_trick: Build a background likelihood network where every pair of human genes is
+  scored by the probability they share a genetic phenotype (not a molecular interaction),
+  then run a greedy cluster search over genes hit by de novo CNVs and evaluate significance
+  against randomized genomic regions matched for gene count or genomic length.
+counterfactual: Without the network-based aggregation, each rare CNV is unique and
+  individually non-significant; a gene-by-gene or pathway-by-pathway approach would
+  miss the convergent signal entirely, because the ~433 genes from 47 CNV regions
+  are scattered across dozens of loci with no single gene recurring.
 enabling_conditions:
-- A comprehensive background phenotype-likelihood network built from naive Bayesian integration of GO,
-  KEGG, InterPro, protein-protein interactions, BLAST homology, and co-evolutionary measures with no bias
-  toward autism genes
-- A sufficiently large de novo CNV dataset (75 CNVs from Levy et al.) intersecting 433 genes to provide
-  enough material for cluster search
-- A randomization framework using 10,000 genomic regions matched for gene count or genomic length to calibrate
-  global significance
-- A de-weighting heuristic that prevents large CNVs from dominating cluster scores by allowing at most
-  one or two genes per CNV region
+- A comprehensive background phenotype-likelihood network built from naive Bayesian
+  integration of GO, KEGG, InterPro, protein-protein interactions, BLAST homology,
+  and co-evolutionary measures with no bias toward autism genes
+- A sufficiently large de novo CNV dataset (75 CNVs from Levy et al.) intersecting
+  433 genes to provide enough material for cluster search
+- A randomization framework using 10,000 genomic regions matched for gene count or
+  genomic length to calibrate global significance
+- A de-weighting heuristic that prevents large CNVs from dominating cluster scores
+  by allowing at most one or two genes per CNV region
 problem_structure:
-  objects: A weighted undirected graph whose nodes are human genes and whose edge weights are log-likelihood
-    ratios of co-participating in the same genetic phenotype; a set of de novo CNV regions, each containing
-    a variable number of genes; candidate gene clusters formed by selecting at most one or two genes per
-    CNV region.
-  unknown: Whether the genes hit by de novo CNVs form a statistically significant interconnected functional
-    network, and which specific genes contribute most strongly to that network.
-  constraints: Each CNV region contributes at most one (or two) genes to any cluster to prevent large
-    structural variants from dominating; cluster scores must be evaluated against appropriately matched
-    random genomic regions; the background network must be built without bias toward autism-related genes.
-  objective: Maximize the de-weighted sum of log-likelihood-based edges between all gene pairs within
-    a cluster, then determine whether the best cluster score exceeds what is expected by chance under
-    randomization controls.
-  regime: Rare-variant regime where individual genetic events are unique and individually non-significant,
-    requiring aggregate network-level analysis across dozens of loci to detect convergent signal.
-  invariants: The background phenotype-likelihood network is fixed and unbiased; the de novo CNV set is
-    fixed; cluster significance is invariant to the specific randomization seed because it is evaluated
-    against a distribution of 10,000 random regions.
+  objects: A weighted undirected graph whose nodes are human genes and whose edge
+    weights are log-likelihood ratios of co-participating in the same genetic phenotype;
+    a set of de novo CNV regions, each containing a variable number of genes; candidate
+    gene clusters formed by selecting at most one or two genes per CNV region.
+  unknown: Whether the genes hit by de novo CNVs form a statistically significant
+    interconnected functional network, and which specific genes contribute most strongly
+    to that network.
+  constraints: Each CNV region contributes at most one (or two) genes to any cluster
+    to prevent large structural variants from dominating; cluster scores must be evaluated
+    against appropriately matched random genomic regions; the background network must
+    be built without bias toward autism-related genes.
+  objective: Maximize the de-weighted sum of log-likelihood-based edges between all
+    gene pairs within a cluster, then determine whether the best cluster score exceeds
+    what is expected by chance under randomization controls.
+  regime: Rare-variant regime where individual genetic events are unique and individually
+    non-significant, requiring aggregate network-level analysis across dozens of loci
+    to detect convergent signal.
+  invariants: The background phenotype-likelihood network is fixed and unbiased; the
+    de novo CNV set is fixed; cluster significance is invariant to the specific randomization
+    seed because it is evaluated against a distribution of 10,000 random regions.
 failed_attempts:
 - approach: Molecular interaction network or predefined functional pathway analysis
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous network-based methods used molecular interaction networks or predefined functional
-    pathways, which could not capture the likelihood that two genes participate in the same genetic phenotype
-    — a distinct concept from sharing a cellular function.
+  why_it_failed: Previous network-based methods used molecular interaction networks
+    or predefined functional pathways, which could not capture the likelihood that
+    two genes participate in the same genetic phenotype — a distinct concept from
+    sharing a cellular function.
   span: s:010
 - approach: GWAS-based association studies for common polymorphisms
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: GWAS studies explained only a small fraction of disease heritability, and agreement between
-    published findings remained poor, leaving rare mutations and structural genomic variations as a significant
-    source of missing heritability that GWAS could not address.
+  why_it_failed: GWAS studies explained only a small fraction of disease heritability,
+    and agreement between published findings remained poor, leaving rare mutations
+    and structural genomic variations as a significant source of missing heritability
+    that GWAS could not address.
   span: s:004
 - approach: Gene-by-gene or pathway-by-pathway analysis of rare CNVs
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The vast majority of observed rare genetic events are unique, so each rare variant by
-    itself is not statistically significant; the ~433 genes from 47 CNV regions are scattered across dozens
-    of loci with no single gene recurring, making individual-gene or single-pathway analysis powerless.
+  why_it_failed: The vast majority of observed rare genetic events are unique, so
+    each rare variant by itself is not statistically significant; the ~433 genes from
+    47 CNV regions are scattered across dozens of loci with no single gene recurring,
+    making individual-gene or single-pathway analysis powerless.
   span: s:006
 operator_interface:
   requires:
-  - A set of individually sub-threshold elements, each belonging to at least one of several disjoint source
-    regions
-  - A precomputed pairwise background likelihood network over all elements, built from domain-agnostic
-    evidence channels with no bias toward the target phenotype
-  - A randomization scheme capable of generating matched null distributions (matched for element count
-    or spatial extent)
+  - A set of individually sub-threshold elements, each belonging to at least one of
+    several disjoint source regions
+  - A precomputed pairwise background likelihood network over all elements, built
+    from domain-agnostic evidence channels with no bias toward the target phenotype
+  - A randomization scheme capable of generating matched null distributions (matched
+    for element count or spatial extent)
   produces:
-  - A statistically significant cluster of elements whose aggregate pairwise connectivity exceeds randomized
-    null expectations
-  - Per-element contribution scores quantifying each element's marginal role in high-scoring clusters
-  - A global p-value calibrated against the minimum-score distribution of randomized clusters
-  conflicts_with:
-  - Background likelihood network is biased or incomplete toward the target phenotype, inflating false-positive
+  - A statistically significant cluster of elements whose aggregate pairwise connectivity
+    exceeds randomized null expectations
+  - Per-element contribution scores quantifying each element's marginal role in high-scoring
     clusters
-  - Source element set is too small to achieve statistical power after multiple-testing correction across
-    cluster sizes
-  - Elements are not partitionable into disjoint source regions (one-to-many mapping breaks the per-region
-    cap heuristic)
+  - A global p-value calibrated against the minimum-score distribution of randomized
+    clusters
+  conflicts_with:
+  - Background likelihood network is biased or incomplete toward the target phenotype,
+    inflating false-positive clusters
+  - Source element set is too small to achieve statistical power after multiple-testing
+    correction across cluster sizes
+  - Elements are not partitionable into disjoint source regions (one-to-many mapping
+    breaks the per-region cap heuristic)
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Aggregate individually sub-threshold elements scattered across disjoint source regions
-    into a statistically significant cluster by scoring all pairwise connections on a precomputed background
-    likelihood network and evaluating cluster significance against a matched randomization null.
+  abstract_form: 'Aggregate individually sub-threshold elements scattered across disjoint
+    source regions into a statistically significant cluster by scoring all pairwise
+    connections on a precomputed background likelihood network and evaluating cluster
+    significance against a matched randomization null.
 
     '
-  before_state: 'A collection of elements, each individually below any significance threshold, distributed
-    across many disjoint source regions with no single element recurring; a precomputed pairwise background
-    likelihood network connecting all elements based on domain-agnostic evidence channels.
+  before_state: 'A collection of elements, each individually below any significance
+    threshold, distributed across many disjoint source regions with no single element
+    recurring; a precomputed pairwise background likelihood network connecting all
+    elements based on domain-agnostic evidence channels.
 
     '
-  obstacle: 'Each element is individually non-significant and unique to its source region, so element-by-element
-    or predefined-group-by-group analysis cannot detect the convergent signal; the combinatorial space
-    of possible clusters is exponential and uncalibrated against an appropriate null.
+  obstacle: 'Each element is individually non-significant and unique to its source
+    region, so element-by-element or predefined-group-by-group analysis cannot detect
+    the convergent signal; the combinatorial space of possible clusters is exponential
+    and uncalibrated against an appropriate null.
 
     '
-  transformation: '(1) Map each element to its source region on the background likelihood network, capping
-    at most k elements per region to prevent large regions from dominating. (2) Run a greedy search from
-    every seed element, iteratively adding the element that maximally increases the de-weighted cluster
-    score (strongest edge per element at full weight, weaker edges linearly down-weighted). (3) Evaluate
-    global significance by re-running the identical greedy search on 10,000 randomized source regions
-    matched for element count or spatial extent, comparing the minimum local p-value from real data to
-    the distribution of minimum local p-values from random data. (4) Quantify per-element contribution
-    via MCMC sampling of score-weighted versus uniform cluster distributions.
+  transformation: '(1) Map each element to its source region on the background likelihood
+    network, capping at most k elements per region to prevent large regions from dominating.
+    (2) Run a greedy search from every seed element, iteratively adding the element
+    that maximally increases the de-weighted cluster score (strongest edge per element
+    at full weight, weaker edges linearly down-weighted). (3) Evaluate global significance
+    by re-running the identical greedy search on 10,000 randomized source regions
+    matched for element count or spatial extent, comparing the minimum local p-value
+    from real data to the distribution of minimum local p-values from random data.
+    (4) Quantify per-element contribution via MCMC sampling of score-weighted versus
+    uniform cluster distributions.
 
     '
-  invariant_exploited: 'The concentration of measure on the background likelihood network: although individual
-    elements carry negligible signal, the aggregate pairwise connectivity of a coherent subset concentrates
-    at values far exceeding the randomization null, making the cluster detectable even when no single
-    element is.
+  invariant_exploited: 'The concentration of measure on the background likelihood
+    network: although individual elements carry negligible signal, the aggregate pairwise
+    connectivity of a coherent subset concentrates at values far exceeding the randomization
+    null, making the cluster detectable even when no single element is.
 
     '
-  cost_paid: 'Requires a precomputed all-pairs background likelihood network (O(N^2) in the number of
-    elements); the greedy search is a heuristic (not guaranteed globally optimal); the de-weighting scheme
-    introduces a tunable hyperparameter; the randomization null requires 10,000+ replicates for stable
-    p-value calibration; MCMC contribution scoring requires millions of samples.
+  cost_paid: 'Requires a precomputed all-pairs background likelihood network (O(N^2)
+    in the number of elements); the greedy search is a heuristic (not guaranteed globally
+    optimal); the de-weighting scheme introduces a tunable hyperparameter; the randomization
+    null requires 10,000+ replicates for stable p-value calibration; MCMC contribution
+    scoring requires millions of samples.
 
     '
   preconditions:
-  - Elements must be mappable to a precomputed pairwise background likelihood network built from unbiased,
-    domain-agnostic evidence channels
-  - Elements must be partitionable into disjoint source regions so that a per-region cap can prevent any
-    single region from dominating cluster formation
-  - A randomization scheme must exist that can generate matched null distributions preserving element
-    count or spatial extent
+  - Elements must be mappable to a precomputed pairwise background likelihood network
+    built from unbiased, domain-agnostic evidence channels
+  - Elements must be partitionable into disjoint source regions so that a per-region
+    cap can prevent any single region from dominating cluster formation
+  - A randomization scheme must exist that can generate matched null distributions
+    preserving element count or spatial extent
   failure_modes:
-  - Background likelihood network is biased toward the target phenotype, producing spuriously significant
-    clusters that reflect the bias rather than true convergence
-  - Source element set is too small, leaving insufficient statistical power after multiple-testing correction
-    across cluster sizes
-  - Greedy search converges to a locally optimal cluster that misses the globally optimal cluster in a
-    rugged likelihood landscape
-  - De novo CNV dataset contains too few events relative to background noise, yielding no cluster below
-    the global significance threshold
+  - Background likelihood network is biased toward the target phenotype, producing
+    spuriously significant clusters that reflect the bias rather than true convergence
+  - Source element set is too small, leaving insufficient statistical power after
+    multiple-testing correction across cluster sizes
+  - Greedy search converges to a locally optimal cluster that misses the globally
+    optimal cluster in a rugged likelihood landscape
+  - De novo CNV dataset contains too few events relative to background noise, yielding
+    no cluster below the global significance threshold
 sources:
 - id: PMC-3607702
-  title: Rare De Novo Variants Associated with Autism Implicate a Large Functional Network of Genes Involved
-    in Formation and Function of Synapses
+  title: Rare De Novo Variants Associated with Autism Implicate a Large Functional
+    Network of Genes Involved in Formation and Function of Synapses
   url: https://doi.org/10.1016/j.neuron.2011.05.021
 solves:
 - P-rare-de-novo-variants-associated-with-autism-implicate-a
@@ -191,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

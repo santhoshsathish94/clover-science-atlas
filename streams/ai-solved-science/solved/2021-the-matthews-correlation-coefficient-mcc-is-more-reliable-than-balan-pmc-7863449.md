@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-7863449
 kind: solved_problem
-title: The Matthews correlation coefficient (MCC) is more reliable than balanced accuracy, bookmaker informedness,
-  and markedness in two-class confusion matrix evaluation
+title: The Matthews correlation coefficient (MCC) is more reliable than balanced accuracy,
+  bookmaker informedness, and markedness in two-class confusion matrix evaluation
 year: 2021
 streams:
 - ai-solved-science
@@ -13,134 +13,158 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: f87310d6fc10ddd70ebf9427abe9e467f3d55f40fc5aef4c7fe45cf9d95f9f3b
-one_sentence_insight: MCC is the geometric mean of bookmaker informedness and markedness, making it the
-  only single-value confusion matrix metric that penalizes classifiers excelling on just one class.
-the_trick: By reparameterizing every confusion matrix entry in terms of sample size N, prevalence ϕ, TPR,
-  and TNR, the authors derive exact algebraic identities linking MCC, BM, and MK—most critically MCC =
-  √(BM × MK). This identity proves MCC can only score high when both classifier discrimination (BM) and
-  prediction marking quality (MK) are simultaneously high, exposing the blind spots of metrics that depend
-  on only one dimension.
-counterfactual: Without the geometric-mean identity, practitioners would continue using BA or BM alone,
-  which ignore prevalence and prediction bias, leading to near-perfect scores for classifiers that are
-  catastrophically useless on the minority class (e.g., UC2 where BA = 0.9 but MCC = +0.027).
+one_sentence_insight: MCC is the geometric mean of bookmaker informedness and markedness,
+  making it the only single-value confusion matrix metric that penalizes classifiers
+  excelling on just one class.
+the_trick: By reparameterizing every confusion matrix entry in terms of sample size
+  N, prevalence ϕ, TPR, and TNR, the authors derive exact algebraic identities linking
+  MCC, BM, and MK—most critically MCC = √(BM × MK). This identity proves MCC can only
+  score high when both classifier discrimination (BM) and prediction marking quality
+  (MK) are simultaneously high, exposing the blind spots of metrics that depend on
+  only one dimension.
+counterfactual: Without the geometric-mean identity, practitioners would continue
+  using BA or BM alone, which ignore prevalence and prediction bias, leading to near-perfect
+  scores for classifiers that are catastrophically useless on the minority class (e.g.,
+  UC2 where BA = 0.9 but MCC = +0.027).
 enabling_conditions:
-- Exact algebraic reparameterization of all four confusion matrix cells (TP, TN, FP, FN) in terms of N,
-  ϕ, TPR, and TNR
+- Exact algebraic reparameterization of all four confusion matrix cells (TP, TN, FP,
+  FN) in terms of N, ϕ, TPR, and TNR
 - Derivation of closed-form relationships between MCC, BM, and MK from that reparameterization
-- Availability of large-scale simulated confusion matrices (~8 million) to validate metric disagreements
-  across regimes
+- Availability of large-scale simulated confusion matrices (~8 million) to validate
+  metric disagreements across regimes
 problem_structure:
-  objects: Two-class confusion matrices (TP, TN, FP, FN), derived rates (TPR, TNR, PPV, NPV), dataset
-    prevalence ϕ, prediction bias β, and single-value summary metrics (MCC, BA, BM, MK, accuracy, F1).
-  unknown: Which single-value metric most faithfully reflects true classifier quality across all four
-    confusion matrix categories simultaneously, without generating misleading conclusions under class
-    imbalance or asymmetric performance.
-  constraints: All metrics must reduce three relevant dimensions (prevalence ϕ, TPR, TNR) to one number,
-    inherently losing information; no metric can match the full confusion matrix; metrics must handle
-    extreme class imbalance and asymmetric per-class performance without sign flips or inflated scores.
-  objective: Identify and prove that MCC is the most reliable single-value summary statistic for two-class
-    confusion matrices by demonstrating it captures all four categories and equals the geometric mean
-    of BM and MK.
-  regime: Finite-sample regime with arbitrary class distributions; validated across ~8 million simulated
-    confusion matrices of 40,000 samples each spanning the full range of prevalence, TPR, and TNR values.
-  invariants: MCC and BM always share the same sign (Equation 21); MCC equals the geometric mean of BM
-    and MK (Equation 26); BA and BM carry equivalent information differing only by affine rescaling; all
-    four confusion matrix cells are fully determined by N, ϕ, TPR, and TNR.
+  objects: Two-class confusion matrices (TP, TN, FP, FN), derived rates (TPR, TNR,
+    PPV, NPV), dataset prevalence ϕ, prediction bias β, and single-value summary metrics
+    (MCC, BA, BM, MK, accuracy, F1).
+  unknown: Which single-value metric most faithfully reflects true classifier quality
+    across all four confusion matrix categories simultaneously, without generating
+    misleading conclusions under class imbalance or asymmetric performance.
+  constraints: All metrics must reduce three relevant dimensions (prevalence ϕ, TPR,
+    TNR) to one number, inherently losing information; no metric can match the full
+    confusion matrix; metrics must handle extreme class imbalance and asymmetric per-class
+    performance without sign flips or inflated scores.
+  objective: Identify and prove that MCC is the most reliable single-value summary
+    statistic for two-class confusion matrices by demonstrating it captures all four
+    categories and equals the geometric mean of BM and MK.
+  regime: Finite-sample regime with arbitrary class distributions; validated across
+    ~8 million simulated confusion matrices of 40,000 samples each spanning the full
+    range of prevalence, TPR, and TNR values.
+  invariants: MCC and BM always share the same sign (Equation 21); MCC equals the
+    geometric mean of BM and MK (Equation 26); BA and BM carry equivalent information
+    differing only by affine rescaling; all four confusion matrix cells are fully
+    determined by N, ϕ, TPR, and TNR.
 failed_attempts:
 - approach: Balanced Accuracy (BA) as a single-value classifier quality metric
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: BA depends exclusively on TPR and TNR, making it completely independent of dataset prevalence
-    ϕ and prediction bias β; this means BA reports near-perfect scores even when a classifier catastrophically
-    fails on the minority class, as demonstrated in UC2 where BA = 0.9 but NPV = 0.001.
+  why_it_failed: BA depends exclusively on TPR and TNR, making it completely independent
+    of dataset prevalence ϕ and prediction bias β; this means BA reports near-perfect
+    scores even when a classifier catastrophically fails on the minority class, as
+    demonstrated in UC2 where BA = 0.9 but NPV = 0.001.
   span: s:024
 - approach: Bookmaker Informedness (BM) as a standalone evaluation metric
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: BM contains information equivalent to BA (differing only in value range) and also depends
-    solely on TPR and TNR, ignoring prevalence and prediction quality; in UC1, BM = 0.94 suggested excellent
-    performance while MCC = 0.136 correctly indicated poor correlation due to extreme class imbalance.
+  why_it_failed: BM contains information equivalent to BA (differing only in value
+    range) and also depends solely on TPR and TNR, ignoring prevalence and prediction
+    quality; in UC1, BM = 0.94 suggested excellent performance while MCC = 0.136 correctly
+    indicated poor correlation due to extreme class imbalance.
   span: s:023
 - approach: Markedness (MK) as a standalone evaluation metric
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: MK depends on PPV and NPV and is even more strongly biased by class and prediction imbalance
-    than MCC, making it unreliable as a sole summary statistic when prediction distributions are skewed.
+  why_it_failed: MK depends on PPV and NPV and is even more strongly biased by class
+    and prediction imbalance than MCC, making it unreliable as a sole summary statistic
+    when prediction distributions are skewed.
   span: s:026
-- approach: Reducing three relevant dimensions (prevalence, TPR, TNR) into any single number
+- approach: Reducing three relevant dimensions (prevalence, TPR, TNR) into any single
+    number
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Any single-value metric inherently loses information because the confusion matrix has
-    more degrees of freedom than one number can capture; no metric can be as informative as the complete
-    confusion matrix, yet practitioners need a summary that does not mislead.
+  why_it_failed: Any single-value metric inherently loses information because the
+    confusion matrix has more degrees of freedom than one number can capture; no metric
+    can be as informative as the complete confusion matrix, yet practitioners need
+    a summary that does not mislead.
   span: s:021
 operator_interface:
   requires:
-  - A two-class evaluation scenario reducible to a 2×2 contingency table (four cells TP, TN, FP, FN)
-  - All four cells must be non-degenerate (no entire row or column of zeros) unless extended by convention
-  - Prevalence ϕ of the test set must be representative of the target population for the metric to be
-    externally valid
+  - A two-class evaluation scenario reducible to a 2×2 contingency table (four cells
+    TP, TN, FP, FN)
+  - All four cells must be non-degenerate (no entire row or column of zeros) unless
+    extended by convention
+  - Prevalence ϕ of the test set must be representative of the target population for
+    the metric to be externally valid
   produces:
-  - A single scalar in [-1, +1] that is provably the geometric mean of two complementary sub-metrics (informedness
-    and marking quality)
-  - A sign-agreement guarantee with one sub-metric (BM) while additionally encoding sensitivity to dataset
-    prevalence and prediction bias
+  - A single scalar in [-1, +1] that is provably the geometric mean of two complementary
+    sub-metrics (informedness and marking quality)
+  - A sign-agreement guarantee with one sub-metric (BM) while additionally encoding
+    sensitivity to dataset prevalence and prediction bias
   conflicts_with:
-  - When test-set prevalence ϕ is arbitrary or unrepresentative of the deployment population, the metric
-    conflates classifier quality with dataset composition
-  - When a whole row or column of the contingency table is zero, the denominator vanishes and the metric
-    is undefined without extension
+  - When test-set prevalence ϕ is arbitrary or unrepresentative of the deployment
+    population, the metric conflates classifier quality with dataset composition
+  - When a whole row or column of the contingency table is zero, the denominator vanishes
+    and the metric is undefined without extension
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Unify three independently defined scalar evaluation metrics (each reducing a 2×2 contingency
-    table to one number) into a single metric that equals the geometric mean of two complementary sub-metrics,
-    thereby reducing the evaluation problem to a conjunction of two orthogonal quality axes.
+  abstract_form: 'Unify three independently defined scalar evaluation metrics (each
+    reducing a 2×2 contingency table to one number) into a single metric that equals
+    the geometric mean of two complementary sub-metrics, thereby reducing the evaluation
+    problem to a conjunction of two orthogonal quality axes.
 
     '
-  before_state: 'Three separate scalar metrics (A, B, C) each attempt to summarize a four-cell contingency
-    table into one number, but each depends on a different subset of the underlying parameters (TPR, TNR,
-    PPV, NPV, prevalence ϕ, prediction bias β), leading to contradictory rankings of classifiers.
+  before_state: 'Three separate scalar metrics (A, B, C) each attempt to summarize
+    a four-cell contingency table into one number, but each depends on a different
+    subset of the underlying parameters (TPR, TNR, PPV, NPV, prevalence ϕ, prediction
+    bias β), leading to contradictory rankings of classifiers.
 
     '
-  obstacle: 'Each individual metric discards information by depending on only a subset of the relevant
-    dimensions; specifically, metrics A and B are invariant to prevalence ϕ and prediction bias β, so
-    they cannot detect when a classifier excels on one class but catastrophically fails on the other,
-    producing misleadingly high scores under class imbalance.
+  obstacle: 'Each individual metric discards information by depending on only a subset
+    of the relevant dimensions; specifically, metrics A and B are invariant to prevalence
+    ϕ and prediction bias β, so they cannot detect when a classifier excels on one
+    class but catastrophically fails on the other, producing misleadingly high scores
+    under class imbalance.
 
     '
-  transformation: 'Reparameterize all four contingency-table cells in terms of (N, ϕ, TPR, TNR), then
-    derive exact algebraic identities showing that metric C = √(A × B) (geometric mean of two complementary
-    sub-metrics) and that sign(C) = sign(A) always holds, while C additionally encodes sensitivity to
-    ϕ and β that A and B discard.
+  transformation: 'Reparameterize all four contingency-table cells in terms of (N,
+    ϕ, TPR, TNR), then derive exact algebraic identities showing that metric C = √(A
+    × B) (geometric mean of two complementary sub-metrics) and that sign(C) = sign(A)
+    always holds, while C additionally encodes sensitivity to ϕ and β that A and B
+    discard.
 
     '
-  invariant_exploited: 'The geometric-mean identity MCC = √(BM × MK) is an exact algebraic consequence
-    of the reparameterization; it guarantees that the unified metric is high only when both sub-metrics
-    are simultaneously high, exploiting the multiplicative structure of the correlation coefficient formula
-    applied to a binary contingency table.
+  invariant_exploited: 'The geometric-mean identity MCC = √(BM × MK) is an exact algebraic
+    consequence of the reparameterization; it guarantees that the unified metric is
+    high only when both sub-metrics are simultaneously high, exploiting the multiplicative
+    structure of the correlation coefficient formula applied to a binary contingency
+    table.
 
     '
-  cost_paid: 'The unified metric loses prevalence-independence: it is no longer a pure classifier-quality
-    descriptor but a joint classifier-plus-dataset descriptor, so its value changes with ϕ even if the
-    classifier is unchanged; this is the price of capturing all four contingency cells in one scalar.
+  cost_paid: 'The unified metric loses prevalence-independence: it is no longer a
+    pure classifier-quality descriptor but a joint classifier-plus-dataset descriptor,
+    so its value changes with ϕ even if the classifier is unchanged; this is the price
+    of capturing all four contingency cells in one scalar.
 
     '
   preconditions:
-  - The evaluation scenario is strictly binary (two classes) with a well-defined 2×2 contingency table
-  - All four cells (TP, TN, FP, FN) are nonzero, or a mathematical extension handles degenerate rows/columns
+  - The evaluation scenario is strictly binary (two classes) with a well-defined 2×2
+    contingency table
+  - All four cells (TP, TN, FP, FN) are nonzero, or a mathematical extension handles
+    degenerate rows/columns
   - The test-set prevalence ϕ is intended to reflect the deployment population prevalence
   failure_modes:
-  - When ϕ is unrepresentative of the target population, the metric conflates dataset composition with
-    classifier quality and cannot be interpreted as a standalone classifier score
-  - When one class is entirely absent from predictions (entire row or column zero), the denominator vanishes
-    and the metric is undefined without ad-hoc extension
-  - Medium values of the unified metric cannot be interpreted on the same scale as medium values of either
-    sub-metric alone, because the geometric mean compresses the range asymmetrically depending on which
-    sub-metric is low
+  - When ϕ is unrepresentative of the target population, the metric conflates dataset
+    composition with classifier quality and cannot be interpreted as a standalone
+    classifier score
+  - When one class is entirely absent from predictions (entire row or column zero),
+    the denominator vanishes and the metric is undefined without ad-hoc extension
+  - Medium values of the unified metric cannot be interpreted on the same scale as
+    medium values of either sub-metric alone, because the geometric mean compresses
+    the range asymmetrically depending on which sub-metric is low
 sources:
 - id: PMC-7863449
-  title: The Matthews correlation coefficient (MCC) is more reliable than balanced accuracy, bookmaker
-    informedness, and markedness in two-class confusion matrix evaluation
+  title: The Matthews correlation coefficient (MCC) is more reliable than balanced
+    accuracy, bookmaker informedness, and markedness in two-class confusion matrix
+    evaluation
   url: https://doi.org/10.1186/s13040-021-00244-z
 solves:
 - P-the-matthews-correlation-coefficient-mcc-is-more-reliabl
@@ -182,6 +206,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

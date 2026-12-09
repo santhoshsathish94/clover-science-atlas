@@ -12,119 +12,133 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 8a59a9c3f26325aa40ab16b27fffc7b13ff429eb8fcb2efba42f8a58169145f7
-one_sentence_insight: Multiplying each natural-orbital contribution to global correlation indices by its
-  squared amplitude produces real-space local functions that pinpoint where dynamic versus nondynamic
-  correlation dominates.
-the_trick: The global dynamic and nondynamic correlation indices are sums over spin-natural orbitals,
-  each term weighted by a function of the occupation number. By multiplying every per-orbital term by
-  the squared amplitude of its parent natural orbital, the sum becomes a spatially resolved function of
-  position r. Integrating these local functions over all space recovers the original global scalars exactly,
-  preserving both the DC/NDC separation and per-orbital decomposability.
-counterfactual: Without the localization step, one is left with single global scalars that cannot distinguish
-  whether nondynamic correlation concentrates at a bond-breaking site or dynamic correlation spreads along
-  a pi-system. Prior global indices and Grimme's finite-temperature DFT measure both lack the mechanism
-  to project orbital-sum expressions into real space while retaining the DC/NDC split.
+one_sentence_insight: Multiplying each natural-orbital contribution to global correlation
+  indices by its squared amplitude produces real-space local functions that pinpoint
+  where dynamic versus nondynamic correlation dominates.
+the_trick: The global dynamic and nondynamic correlation indices are sums over spin-natural
+  orbitals, each term weighted by a function of the occupation number. By multiplying
+  every per-orbital term by the squared amplitude of its parent natural orbital, the
+  sum becomes a spatially resolved function of position r. Integrating these local
+  functions over all space recovers the original global scalars exactly, preserving
+  both the DC/NDC separation and per-orbital decomposability.
+counterfactual: Without the localization step, one is left with single global scalars
+  that cannot distinguish whether nondynamic correlation concentrates at a bond-breaking
+  site or dynamic correlation spreads along a pi-system. Prior global indices and
+  Grimme's finite-temperature DFT measure both lack the mechanism to project orbital-sum
+  expressions into real space while retaining the DC/NDC split.
 enabling_conditions:
-- Access to natural orbitals and their occupation numbers from a correlated wavefunction method (FCI,
-  CASSCF, UHF/UNO, DMFT, or fractional-occupancy DFT)
-- Occupation numbers must be fractional (non-idempotent density matrix); closed-shell HF with integer
-  occupations yields trivially zero indices
-- The global indices must be expressible as sums of per-orbital terms so that each term can be independently
-  weighted by a spatial density
+- Access to natural orbitals and their occupation numbers from a correlated wavefunction
+  method (FCI, CASSCF, UHF/UNO, DMFT, or fractional-occupancy DFT)
+- Occupation numbers must be fractional (non-idempotent density matrix); closed-shell
+  HF with integer occupations yields trivially zero indices
+- The global indices must be expressible as sums of per-orbital terms so that each
+  term can be independently weighted by a spatial density
 problem_structure:
-  objects: Spin-natural orbitals and their occupation numbers from a correlated electronic wavefunction;
-    the two-particle reduced density matrix (2-RDM) decomposed into dynamic and nondynamic parts; real-space
-    scalar fields over Cartesian coordinates.
-  unknown: Real-space scalar functions I_D(r) and I_ND(r) that spatially resolve the dynamic and nondynamic
-    contributions to electron correlation, recovering the global indices upon integration.
-  constraints: Integration over all space must exactly reproduce the global scalars I_D and I_ND. The
-    decomposition must preserve the separation between dynamic and nondynamic correlation. The descriptors
-    must be decomposable into individual orbital contributions. Only orbitals and occupation numbers are
-    required as input.
-  objective: Construct spatially resolved, orbitally decomposable local descriptors of dynamic and nondynamic
-    electron correlation that are method-agnostic and integrate back to known global indices.
-  regime: Electronic structure of molecular systems described by correlated wavefunctions with fractional
-    natural-orbital occupations; applicable across FCI, CASSCF, UHF/UNO, and density-matrix-based methods.
-  invariants: The integral of I_D(r) over all space equals the global I_D; the integral of I_ND(r) over
-    all space equals the global I_ND. Fully occupied or empty orbitals (n=0 or n=1) contribute zero to
-    both indices, ensuring idempotent densities yield vanishing correlation measures.
+  objects: Spin-natural orbitals and their occupation numbers from a correlated electronic
+    wavefunction; the two-particle reduced density matrix (2-RDM) decomposed into
+    dynamic and nondynamic parts; real-space scalar fields over Cartesian coordinates.
+  unknown: Real-space scalar functions I_D(r) and I_ND(r) that spatially resolve the
+    dynamic and nondynamic contributions to electron correlation, recovering the global
+    indices upon integration.
+  constraints: Integration over all space must exactly reproduce the global scalars
+    I_D and I_ND. The decomposition must preserve the separation between dynamic and
+    nondynamic correlation. The descriptors must be decomposable into individual orbital
+    contributions. Only orbitals and occupation numbers are required as input.
+  objective: Construct spatially resolved, orbitally decomposable local descriptors
+    of dynamic and nondynamic electron correlation that are method-agnostic and integrate
+    back to known global indices.
+  regime: Electronic structure of molecular systems described by correlated wavefunctions
+    with fractional natural-orbital occupations; applicable across FCI, CASSCF, UHF/UNO,
+    and density-matrix-based methods.
+  invariants: The integral of I_D(r) over all space equals the global I_D; the integral
+    of I_ND(r) over all space equals the global I_ND. Fully occupied or empty orbitals
+    (n=0 or n=1) contribute zero to both indices, ensuring idempotent densities yield
+    vanishing correlation measures.
 failed_attempts:
-- approach: Global scalar correlation indices (I_T, I_D, I_ND) from 2-RDM decomposition by Ramos-Córdoba
-    et al.
+- approach: Global scalar correlation indices (I_T, I_D, I_ND) from 2-RDM decomposition
+    by Ramos-Córdoba et al.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These indices yield a single number for the entire system and cannot identify which regions
-    of Cartesian space are dominated by dynamic versus nondynamic correlation, making them useless for
-    guiding spatially resolved method selection.
+  why_it_failed: These indices yield a single number for the entire system and cannot
+    identify which regions of Cartesian space are dominated by dynamic versus nondynamic
+    correlation, making them useless for guiding spatially resolved method selection.
   span: s:006
-- approach: Grimme's local NDC measure in finite-temperature DFT using fractional occupancies
+- approach: Grimme's local NDC measure in finite-temperature DFT using fractional
+    occupancies
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Grimme's measure uses fractional occupancies to detect nondynamic correlation locally
-    but does not separate dynamic from nondynamic correlation, so it cannot distinguish the two regimes
-    in different spatial regions.
+  why_it_failed: Grimme's measure uses fractional occupancies to detect nondynamic
+    correlation locally but does not separate dynamic from nondynamic correlation,
+    so it cannot distinguish the two regimes in different spatial regions.
   span: s:006
 operator_interface:
   requires:
-  - A set of orthonormal orbitals with associated occupation numbers in [0, 1] (fractional occupations
-    required; idempotent densities yield trivial zero)
-  - Each orbital must have a well-defined spatial amplitude function whose squared modulus is integrable
-    over the domain
+  - A set of orthonormal orbitals with associated occupation numbers in [0, 1] (fractional
+    occupations required; idempotent densities yield trivial zero)
+  - Each orbital must have a well-defined spatial amplitude function whose squared
+    modulus is integrable over the domain
   produces:
-  - A pair of non-negative real-space scalar fields whose spatial integrals exactly recover the global
-    scalar indices
-  - Per-orbital decomposition of each field, enabling attribution of local contributions to individual
-    orbitals
+  - A pair of non-negative real-space scalar fields whose spatial integrals exactly
+    recover the global scalar indices
+  - Per-orbital decomposition of each field, enabling attribution of local contributions
+    to individual orbitals
   conflicts_with:
-  - Closed-shell Hartree-Fock or any idempotent density where all occupations are 0 or 1 (both indices
-    vanish identically)
-  - Systems where the underlying wavefunction quality is insufficient to yield meaningful fractional occupation
-    numbers
+  - Closed-shell Hartree-Fock or any idempotent density where all occupations are
+    0 or 1 (both indices vanish identically)
+  - Systems where the underlying wavefunction quality is insufficient to yield meaningful
+    fractional occupation numbers
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'Distribute a sum-of-terms scalar functional into a spatially resolved field by weighting
-    each term''s scalar coefficient with its parent basis function''s probability density, then recover
-    the original scalar by integrating the field over the domain.
+  abstract_form: 'Distribute a sum-of-terms scalar functional into a spatially resolved
+    field by weighting each term''s scalar coefficient with its parent basis function''s
+    probability density, then recover the original scalar by integrating the field
+    over the domain.
 
     '
-  before_state: 'A global scalar index expressed as a sum over discrete modes, where each mode carries
-    a scalar weight determined by a function of its occupation parameter and a spatial basis function.
+  before_state: 'A global scalar index expressed as a sum over discrete modes, where
+    each mode carries a scalar weight determined by a function of its occupation parameter
+    and a spatial basis function.
 
     '
-  obstacle: 'The scalar index provides a single aggregate number with no spatial resolution; there is
-    no mechanism to project a mode-sum expression into a real-space field while preserving per-mode attribution
-    and the algebraic decomposition of the original sum.
+  obstacle: 'The scalar index provides a single aggregate number with no spatial resolution;
+    there is no mechanism to project a mode-sum expression into a real-space field
+    while preserving per-mode attribution and the algebraic decomposition of the original
+    sum.
 
     '
-  transformation: 'Multiply each mode''s scalar weight (a function of its occupation number) by the squared
-    modulus of its spatial basis function to produce a per-mode spatial density; sum these densities to
-    form the local field. Integration of the field over the full domain recovers the original global scalar
-    by orthonormality of the basis.
+  transformation: 'Multiply each mode''s scalar weight (a function of its occupation
+    number) by the squared modulus of its spatial basis function to produce a per-mode
+    spatial density; sum these densities to form the local field. Integration of the
+    field over the full domain recovers the original global scalar by orthonormality
+    of the basis.
 
     '
-  invariant_exploited: 'Orthonormality of the underlying basis functions ensures that integrating the
-    squared amplitude of each mode over the domain yields unity, so the integral of the constructed field
-    exactly equals the sum of scalar weights, preserving the global value.
+  invariant_exploited: 'Orthonormality of the underlying basis functions ensures that
+    integrating the squared amplitude of each mode over the domain yields unity, so
+    the integral of the constructed field exactly equals the sum of scalar weights,
+    preserving the global value.
 
     '
-  cost_paid: 'Requires access to both occupation numbers and spatial orbital amplitudes; the resulting
-    fields are basis-set dependent and inherit any approximation error in the underlying orbitals.
+  cost_paid: 'Requires access to both occupation numbers and spatial orbital amplitudes;
+    the resulting fields are basis-set dependent and inherit any approximation error
+    in the underlying orbitals.
 
     '
   preconditions:
   - Occupation numbers must be fractional (strictly in (0,1) for nonzero contribution)
-  - Basis functions must be orthonormal and normalizable so that their squared amplitudes integrate to
-    unity
-  - The global scalar must be expressible as a sum of per-mode terms each depending only on that mode's
-    occupation number
+  - Basis functions must be orthonormal and normalizable so that their squared amplitudes
+    integrate to unity
+  - The global scalar must be expressible as a sum of per-mode terms each depending
+    only on that mode's occupation number
   failure_modes:
-  - Idempotent densities (all occupations 0 or 1) cause all weights to vanish, yielding identically zero
-    fields
-  - Non-orthonormal or non-normalized basis functions break the integration-recovery identity
-  - Poor-quality approximate orbitals produce misleading spatial distributions even if the global scalar
-    is approximately correct
+  - Idempotent densities (all occupations 0 or 1) cause all weights to vanish, yielding
+    identically zero fields
+  - Non-orthonormal or non-normalized basis functions break the integration-recovery
+    identity
+  - Poor-quality approximate orbitals produce misleading spatial distributions even
+    if the global scalar is approximately correct
 sources:
 - id: ARXIV-1905.03101
   title: Local descriptors of dynamic and nondynamic correlation
@@ -168,6 +182,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

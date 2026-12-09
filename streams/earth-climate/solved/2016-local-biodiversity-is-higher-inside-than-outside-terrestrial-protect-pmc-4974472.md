@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4974472
 kind: solved_problem
-title: Local biodiversity is higher inside than outside terrestrial protected areas worldwide
+title: Local biodiversity is higher inside than outside terrestrial protected areas
+  worldwide
 year: 2016
 streams:
 - earth-climate
@@ -12,141 +13,163 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: b1c3373c6189efa55397f63c1c7eaf32acd39573cd2c9f5fc2e2d0784cca5341
-one_sentence_insight: Protected areas hold 10.6% more species and 14.5% more individuals than unprotected
-  sites, but most of this advantage traces to location rather than protection itself.
-the_trick: The authors used primary site-level data with geographic coordinates from 156 studies (13,669
-  species, 1,939 inside and 4,592 outside sites) rather than pre-computed effect sizes, enabling direct
-  intersection with the World Database on Protected Areas. They then controlled for confounding variables
-  (elevation, slope, agricultural suitability) and stratified by land-use type, isolating the protection
-  effect from the location bias that plagues simpler comparisons.
-counterfactual: Without land-use stratification and confounding-variable controls, one cannot distinguish
-  whether protection genuinely benefits biodiversity or whether protected areas simply sit in less-disturbed
-  locations; the matched-sites analysis showed no significant protection effect once land use was held
-  constant, except for young and small protected areas.
+one_sentence_insight: Protected areas hold 10.6% more species and 14.5% more individuals
+  than unprotected sites, but most of this advantage traces to location rather than
+  protection itself.
+the_trick: The authors used primary site-level data with geographic coordinates from
+  156 studies (13,669 species, 1,939 inside and 4,592 outside sites) rather than pre-computed
+  effect sizes, enabling direct intersection with the World Database on Protected
+  Areas. They then controlled for confounding variables (elevation, slope, agricultural
+  suitability) and stratified by land-use type, isolating the protection effect from
+  the location bias that plagues simpler comparisons.
+counterfactual: Without land-use stratification and confounding-variable controls,
+  one cannot distinguish whether protection genuinely benefits biodiversity or whether
+  protected areas simply sit in less-disturbed locations; the matched-sites analysis
+  showed no significant protection effect once land use was held constant, except
+  for young and small protected areas.
 enabling_conditions:
-- Primary site-level data with geographic coordinates (not just effect sizes from prior meta-analyses)
+- Primary site-level data with geographic coordinates (not just effect sizes from
+  prior meta-analyses)
 - Intersection of sample-site coordinates with the World Database on Protected Areas
-- Availability of covariate layers (elevation, derived slope, agricultural suitability) fully independent
-  of protected-area presence
+- Availability of covariate layers (elevation, derived slope, agricultural suitability)
+  fully independent of protected-area presence
 - Land-use classification for each sample site enabling stratified and matched comparisons
-- Sufficient sample size (156 studies, 13,669 species, 6,531 sites) to power interaction tests across
-  land-use types
+- Sufficient sample size (156 studies, 13,669 species, 6,531 sites) to power interaction
+  tests across land-use types
 problem_structure:
-  objects: Paired sets of biodiversity sample sites (inside vs. outside 359 terrestrial protected areas),
-    each characterized by species presence/abundance records, geographic coordinates, land-use type, and
-    covariate values (elevation, slope, agricultural suitability).
-  unknown: The causal effect of protection status on four biodiversity measures (species richness, total
-    abundance, rarefied richness, endemicity), and the global effectiveness fraction e of the protected-area
-    network.
-  constraints: Confounding variables (elevation, slope, agricultural suitability) must be controlled;
-    land-use type must be held constant in matched comparisons; protection effects must be tested within
-    eight land-use strata via interaction terms; covariates must be independent of protected-area presence.
-  objective: Determine whether protection per se increases biodiversity beyond location-driven differences,
-    and quantify the global effectiveness of the protected-area network at retaining species richness
-    and abundance relative to pristine conditions.
-  regime: Global-scale terrestrial biodiversity across all latitudinal zones, taxonomic groups, and eight
-    land-use types, with sample sizes ranging from individual studies to a pooled database of 156 studies
-    spanning 359 protected areas.
-  invariants: The identity 1 − r = a·i + (1 − a)·o linking global biodiversity loss r, protected fraction
-    a, and inside/outside biodiversity proportions i and o; the effectiveness formula e = 1 − (1 − i)/(1
-    − o) derived from this identity.
+  objects: Paired sets of biodiversity sample sites (inside vs. outside 359 terrestrial
+    protected areas), each characterized by species presence/abundance records, geographic
+    coordinates, land-use type, and covariate values (elevation, slope, agricultural
+    suitability).
+  unknown: The causal effect of protection status on four biodiversity measures (species
+    richness, total abundance, rarefied richness, endemicity), and the global effectiveness
+    fraction e of the protected-area network.
+  constraints: Confounding variables (elevation, slope, agricultural suitability)
+    must be controlled; land-use type must be held constant in matched comparisons;
+    protection effects must be tested within eight land-use strata via interaction
+    terms; covariates must be independent of protected-area presence.
+  objective: Determine whether protection per se increases biodiversity beyond location-driven
+    differences, and quantify the global effectiveness of the protected-area network
+    at retaining species richness and abundance relative to pristine conditions.
+  regime: Global-scale terrestrial biodiversity across all latitudinal zones, taxonomic
+    groups, and eight land-use types, with sample sizes ranging from individual studies
+    to a pooled database of 156 studies spanning 359 protected areas.
+  invariants: The identity 1 − r = a·i + (1 − a)·o linking global biodiversity loss
+    r, protected fraction a, and inside/outside biodiversity proportions i and o;
+    the effectiveness formula e = 1 − (1 − i)/(1 − o) derived from this identity.
 failed_attempts:
-- approach: Meta-analysis using pre-computed effect sizes (Geldmann et al., 42 studies; Coetzee et al.,
-    86 studies)
+- approach: Meta-analysis using pre-computed effect sizes (Geldmann et al., 42 studies;
+    Coetzee et al., 86 studies)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These meta-analyses used effect sizes rather than primary data, which constrained the
-    biodiversity measures considered and lacked geographic coordinates for individual sample sites and
-    data on specific land-use types, making it impossible to account for confounding factors such as whether
-    protected areas were simply sited in less-disturbed locations.
+  why_it_failed: These meta-analyses used effect sizes rather than primary data, which
+    constrained the biodiversity measures considered and lacked geographic coordinates
+    for individual sample sites and data on specific land-use types, making it impossible
+    to account for confounding factors such as whether protected areas were simply
+    sited in less-disturbed locations.
   span: s:007
 - approach: Spatial comparison of inside vs. outside sites without land-use stratification
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without geographic coordinates, researchers could not intersect sample sites with the
-    World Database on Protected Areas to create proper inside/outside comparisons, and without land-use
-    data they could not determine whether protection offers benefits beyond those attributable to reduced
-    land-use change, leaving the apparent success of protected areas potentially caused entirely by their
-    location rather than protection per se.
+  why_it_failed: Without geographic coordinates, researchers could not intersect sample
+    sites with the World Database on Protected Areas to create proper inside/outside
+    comparisons, and without land-use data they could not determine whether protection
+    offers benefits beyond those attributable to reduced land-use change, leaving
+    the apparent success of protected areas potentially caused entirely by their location
+    rather than protection per se.
   span: s:008
 operator_interface:
   requires:
-  - Primary site-level observations with geographic coordinates (not pre-computed effect sizes)
-  - A binary treatment-boundary dataset enabling inside/outside classification via spatial intersection
-  - At least three covariates fully independent of treatment assignment for confounder control
-  - A categorical stratification variable with sufficient within-stratum sample sizes for interaction
-    testing
+  - Primary site-level observations with geographic coordinates (not pre-computed
+    effect sizes)
+  - A binary treatment-boundary dataset enabling inside/outside classification via
+    spatial intersection
+  - At least three covariates fully independent of treatment assignment for confounder
+    control
+  - A categorical stratification variable with sufficient within-stratum sample sizes
+    for interaction testing
   produces:
-  - Treatment effect decomposed into location-bias component and residual protection-specific component
+  - Treatment effect decomposed into location-bias component and residual protection-specific
+    component
   - Stratified effect estimates revealing whether treatment effect is uniform or context-dependent
-  - Proportional effectiveness metric e = 1 − (1−i)/(1−o) decomposable into area-weighted global average
+  - Proportional effectiveness metric e = 1 − (1−i)/(1−o) decomposable into area-weighted
+    global average
   conflicts_with:
-  - When treatment assignment is fully determined by observed covariates (no residual variation to identify
-    effect)
+  - When treatment assignment is fully determined by observed covariates (no residual
+    variation to identify effect)
   - When within-stratum sample sizes are too small for stable interaction-term estimation
-  - When the treatment boundary is unmeasurable or lacks spatial resolution for site-level classification
+  - When the treatment boundary is unmeasurable or lacks spatial resolution for site-level
+    classification
 operator_card:
   operator_class: partialling_out
-  abstract_form: 'Residualize a binary treatment effect on a set of confounding covariates and a categorical
-    stratification variable, then test whether the treatment coefficient remains significant within each
-    stratum and in a matched-subset analysis where strata are held constant across treatment and control.
+  abstract_form: 'Residualize a binary treatment effect on a set of confounding covariates
+    and a categorical stratification variable, then test whether the treatment coefficient
+    remains significant within each stratum and in a matched-subset analysis where
+    strata are held constant across treatment and control.
 
     '
-  before_state: 'A binary treatment indicator (inside vs. outside a boundary) and a continuous outcome
-    measured at spatially located sites, where treatment assignment is correlated with unobserved site
-    quality (location bias), and prior analyses used only aggregated effect sizes without site-level covariates
-    or coordinates.
+  before_state: 'A binary treatment indicator (inside vs. outside a boundary) and
+    a continuous outcome measured at spatially located sites, where treatment assignment
+    is correlated with unobserved site quality (location bias), and prior analyses
+    used only aggregated effect sizes without site-level covariates or coordinates.
 
     '
-  obstacle: 'Treatment assignment is confounded by site-selection bias: treated sites were non-randomly
-    chosen and tend to differ in elevation, slope, and land suitability, so the raw treatment-outcome
-    association conflates the treatment effect with pre-existing location differences; aggregated effect
-    sizes from prior meta-analyses lack the granularity to condition on site-level confounders or stratify
-    by land-use category.
+  obstacle: 'Treatment assignment is confounded by site-selection bias: treated sites
+    were non-randomly chosen and tend to differ in elevation, slope, and land suitability,
+    so the raw treatment-outcome association conflates the treatment effect with pre-existing
+    location differences; aggregated effect sizes from prior meta-analyses lack the
+    granularity to condition on site-level confounders or stratify by land-use category.
 
     '
-  transformation: '(1) Assemble primary site-level data with coordinates and intersect with a treatment-boundary
-    polygon to classify each site as treated or control. (2) Include covariates independent of treatment
-    assignment in a mixed-effects model to partial out location bias. (3) Introduce a categorical stratification
-    variable and test treatment × stratum interaction terms. (4) Restrict to a matched subset where strata
-    are identical across treatment and control boundaries and re-estimate. (5) Decompose the residual
-    treatment effect into a proportional effectiveness metric via e = 1 − (1−i)/(1−o).
+  transformation: '(1) Assemble primary site-level data with coordinates and intersect
+    with a treatment-boundary polygon to classify each site as treated or control.
+    (2) Include covariates independent of treatment assignment in a mixed-effects
+    model to partial out location bias. (3) Introduce a categorical stratification
+    variable and test treatment × stratum interaction terms. (4) Restrict to a matched
+    subset where strata are identical across treatment and control boundaries and
+    re-estimate. (5) Decompose the residual treatment effect into a proportional effectiveness
+    metric via e = 1 − (1−i)/(1−o).
 
     '
-  invariant_exploited: 'Conditional independence: given the confounding covariates and the stratification
-    variable, the residual treatment coefficient isolates the treatment-specific contribution; the proportional
-    decomposition identity 1−r = a·i + (1−a)·o allows area-weighted aggregation of stratum-level effects
-    into a single global effectiveness scalar.
+  invariant_exploited: 'Conditional independence: given the confounding covariates
+    and the stratification variable, the residual treatment coefficient isolates the
+    treatment-specific contribution; the proportional decomposition identity 1−r =
+    a·i + (1−a)·o allows area-weighted aggregation of stratum-level effects into a
+    single global effectiveness scalar.
 
     '
-  cost_paid: 'Frisch–Waugh–Lovell variance inflation from conditioning on covariates correlated with treatment
-    assignment; matched-subset analysis discards unmatched sites, reducing effective sample size; wide
-    confidence intervals on the effectiveness metric (e.g., 95% CI spanning 2–81%) reflect residual uncertainty
-    after partialling; stratification into multiple categories multiplies interaction parameters and demands
-    larger within-stratum samples.
+  cost_paid: 'Frisch–Waugh–Lovell variance inflation from conditioning on covariates
+    correlated with treatment assignment; matched-subset analysis discards unmatched
+    sites, reducing effective sample size; wide confidence intervals on the effectiveness
+    metric (e.g., 95% CI spanning 2–81%) reflect residual uncertainty after partialling;
+    stratification into multiple categories multiplies interaction parameters and
+    demands larger within-stratum samples.
 
     '
   preconditions:
-  - Site-level observations must carry geographic coordinates enabling spatial intersection with a treatment-boundary
-    dataset
-  - Confounding covariates must be measurable at site level and chosen to be independent of treatment
-    assignment by construction
-  - A categorical stratification variable must exist with sufficient within-stratum observations in both
-    treatment and control groups
-  - The treatment boundary must be spatially well-defined (polygon or equivalent) to enable unambiguous
-    inside/outside classification
+  - Site-level observations must carry geographic coordinates enabling spatial intersection
+    with a treatment-boundary dataset
+  - Confounding covariates must be measurable at site level and chosen to be independent
+    of treatment assignment by construction
+  - A categorical stratification variable must exist with sufficient within-stratum
+    observations in both treatment and control groups
+  - The treatment boundary must be spatially well-defined (polygon or equivalent)
+    to enable unambiguous inside/outside classification
   failure_modes:
-  - When treatment assignment is fully explained by observed covariates, the residual treatment coefficient
-    is zero by construction and the method cannot distinguish protection from location
-  - When within-stratum sample sizes are too small, interaction tests lack power and matched-subset analysis
-    becomes unstable
-  - When the outcome of interest is not captured by the measured metrics (e.g., beta diversity, migratory
-    connectivity), the method underestimates the true treatment effect
-  - When confounding covariates are themselves post-treatment variables, conditioning on them introduces
-    collider bias rather than removing confounding
+  - When treatment assignment is fully explained by observed covariates, the residual
+    treatment coefficient is zero by construction and the method cannot distinguish
+    protection from location
+  - When within-stratum sample sizes are too small, interaction tests lack power and
+    matched-subset analysis becomes unstable
+  - When the outcome of interest is not captured by the measured metrics (e.g., beta
+    diversity, migratory connectivity), the method underestimates the true treatment
+    effect
+  - When confounding covariates are themselves post-treatment variables, conditioning
+    on them introduces collider bias rather than removing confounding
 sources:
 - id: PMC-4974472
-  title: Local biodiversity is higher inside than outside terrestrial protected areas worldwide
+  title: Local biodiversity is higher inside than outside terrestrial protected areas
+    worldwide
   url: https://doi.org/10.1038/ncomms12306
 solves:
 - P-local-biodiversity-is-higher-inside-than-outside-terrest
@@ -193,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

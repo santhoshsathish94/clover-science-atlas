@@ -12,140 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4832ecaeef2dcd1969bbff8cb5eba529562af561e392c4a1dfdce37ef1c7bd8f
-one_sentence_insight: Global push factors dominated capital flows during the 2007–08 crisis, but country-specific
-  pull factors became dominant in the post-crisis recovery, with effect signs reversing between regimes.
-the_trick: Estimate a factor model where all coefficients on common global factors are allowed to differ
-  between a non-crisis regime and a crisis regime via a crisis-dummy interaction term, then decompose
-  the variance of capital flows into push versus pull contributions. This cleanly identifies which set
-  of drivers dominates in each period and captures the systematic sign reversals—such as risk shocks triggering
+one_sentence_insight: Global push factors dominated capital flows during the 2007–08
+  crisis, but country-specific pull factors became dominant in the post-crisis recovery,
+  with effect signs reversing between regimes.
+the_trick: Estimate a factor model where all coefficients on common global factors
+  are allowed to differ between a non-crisis regime and a crisis regime via a crisis-dummy
+  interaction term, then decompose the variance of capital flows into push versus
+  pull contributions. This cleanly identifies which set of drivers dominates in each
+  period and captures the systematic sign reversals—such as risk shocks triggering
   inflows pre-crisis but outflows during the crisis—that static models miss entirely.
-counterfactual: Without the regime-switching factor model, one would conflate the flight-to-safety reversal
-  with a single static relationship, missing that countries with large negative risk coefficients pre-crisis
-  had the most positive coefficients during the crisis. The dominant drivers of capital flows would be
-  misattributed, and the critical role of domestic institutions in mediating global shocks during recovery
-  would remain invisible.
+counterfactual: Without the regime-switching factor model, one would conflate the
+  flight-to-safety reversal with a single static relationship, missing that countries
+  with large negative risk coefficients pre-crisis had the most positive coefficients
+  during the crisis. The dominant drivers of capital flows would be misattributed,
+  and the critical role of domestic institutions in mediating global shocks during
+  recovery would remain invisible.
 enabling_conditions:
-- High-frequency weekly portfolio capital flow data for 50 economies assembled from fund-level records
-  with outlier cleaning rules
-- A rich set of country-level determinants (trade openness, financial openness, institutional quality,
-  macro fundamentals) interacted with common shocks
-- A clearly defined crisis dummy period (August 2007–March 2009) enabling regime-specific coefficient
-  estimation
-- Seven common factors with generally small cross-correlations, allowing clean identification of push
-  versus pull contributions
+- High-frequency weekly portfolio capital flow data for 50 economies assembled from
+  fund-level records with outlier cleaning rules
+- A rich set of country-level determinants (trade openness, financial openness, institutional
+  quality, macro fundamentals) interacted with common shocks
+- A clearly defined crisis dummy period (August 2007–March 2009) enabling regime-specific
+  coefficient estimation
+- Seven common factors with generally small cross-correlations, allowing clean identification
+  of push versus pull contributions
 problem_structure:
-  objects: Weekly net portfolio capital flows to 50 economies, a vector of common global factors (liquidity,
-    risk, equity returns, macro news, crisis-event dummies), and a matrix of country-specific determinants
-    (institutional quality, trade/financial openness, macro fundamentals).
-  unknown: The regime-varying coefficients on each common factor (non-crisis baseline and crisis increment)
-    and the relative variance contributions of push versus pull factors in each regime.
-  constraints: Coefficients must be allowed to differ between crisis and non-crisis regimes; country-level
-    determinants interact multiplicatively with common shocks; the US is excluded from estimation because
-    most common shocks are US variables; fund-level data must exclude small funds and extreme weekly flows
-    to avoid outlier distortion.
-  objective: Identify and quantify the relative importance of push versus pull factors in explaining cross-country
-    capital flow dynamics across two distinct regimes, capturing sign reversals and heterogeneity.
-  regime: Weekly-frequency panel data spanning 2005–2010 across 50 economies, with a binary regime split
-    at the 2007–08 financial crisis window.
-  invariants: The strong negative correlation between non-crisis and crisis parameters across all common
-    and idiosyncratic shocks is systematic across countries, confirming a robust regime-switching pattern
-    rather than a single-country artifact.
+  objects: Weekly net portfolio capital flows to 50 economies, a vector of common
+    global factors (liquidity, risk, equity returns, macro news, crisis-event dummies),
+    and a matrix of country-specific determinants (institutional quality, trade/financial
+    openness, macro fundamentals).
+  unknown: The regime-varying coefficients on each common factor (non-crisis baseline
+    and crisis increment) and the relative variance contributions of push versus pull
+    factors in each regime.
+  constraints: Coefficients must be allowed to differ between crisis and non-crisis
+    regimes; country-level determinants interact multiplicatively with common shocks;
+    the US is excluded from estimation because most common shocks are US variables;
+    fund-level data must exclude small funds and extreme weekly flows to avoid outlier
+    distortion.
+  objective: Identify and quantify the relative importance of push versus pull factors
+    in explaining cross-country capital flow dynamics across two distinct regimes,
+    capturing sign reversals and heterogeneity.
+  regime: Weekly-frequency panel data spanning 2005–2010 across 50 economies, with
+    a binary regime split at the 2007–08 financial crisis window.
+  invariants: The strong negative correlation between non-crisis and crisis parameters
+    across all common and idiosyncratic shocks is systematic across countries, confirming
+    a robust regime-switching pattern rather than a single-country artifact.
 failed_attempts:
-- approach: Contagion defined as transmission of shocks above and beyond domestic fundamentals and common
-    shocks
+- approach: Contagion defined as transmission of shocks above and beyond domestic
+    fundamentals and common shocks
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: This framing did not cleanly separate push from pull factors, making it impossible to
-    disentangle whether capital flow movements were driven by global conditions or country-specific fundamentals.
+  why_it_failed: This framing did not cleanly separate push from pull factors, making
+    it impossible to disentangle whether capital flow movements were driven by global
+    conditions or country-specific fundamentals.
   span: s:012
 - approach: Static factor models assuming constant coefficients across all time periods
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Capital flow dynamics exhibited sign reversals during the crisis—risk increases triggered
-    inflows into EMEs pre-crisis but outflows during the crisis—and static models with constant coefficients
-    could not capture this regime-dependent reversal.
+  why_it_failed: Capital flow dynamics exhibited sign reversals during the crisis—risk
+    increases triggered inflows into EMEs pre-crisis but outflows during the crisis—and
+    static models with constant coefficients could not capture this regime-dependent
+    reversal.
   span: s:010
 - approach: Monthly-frequency data analysis of capital flow determinants
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Monthly-frequency data made it harder to identify the effect of specific shocks and important
-    crisis events cleanly, obscuring the precise timing and magnitude of regime transitions.
+  why_it_failed: Monthly-frequency data made it harder to identify the effect of specific
+    shocks and important crisis events cleanly, obscuring the precise timing and magnitude
+    of regime transitions.
   span: s:013
-- approach: One-size-fits-push model attributing all capital flow variation to global factors alone
+- approach: One-size-fits-push model attributing all capital flow variation to global
+    factors alone
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The high cross-country heterogeneity—especially among EMEs during the height of the crisis—meant
-    that a uniform model missed the critical role of domestic institutions, country risk, and macroeconomic
-    fundamentals in mediating the impact of global shocks.
+  why_it_failed: The high cross-country heterogeneity—especially among EMEs during
+    the height of the crisis—meant that a uniform model missed the critical role of
+    domestic institutions, country risk, and macroeconomic fundamentals in mediating
+    the impact of global shocks.
   span: s:015
 operator_interface:
   requires:
-  - A panel of unit-level outcomes driven by a shared set of common factors and unit-specific covariates
-  - A clearly defined regime indicator (binary or multi-state) partitioning the time axis into distinct
-    periods
+  - A panel of unit-level outcomes driven by a shared set of common factors and unit-specific
+    covariates
+  - A clearly defined regime indicator (binary or multi-state) partitioning the time
+    axis into distinct periods
   - Common factors that are approximately mutually uncorrelated (or have been orthogonalized)
-  - Unit-level determinants that interact with common factors to generate cross-unit heterogeneity
+  - Unit-level determinants that interact with common factors to generate cross-unit
+    heterogeneity
   produces:
-  - Regime-specific coefficient estimates whose signs and magnitudes may differ across regimes
-  - Variance decomposition attributing outcome variation to common-factor versus unit-specific contributions
-    per regime
+  - Regime-specific coefficient estimates whose signs and magnitudes may differ across
+    regimes
+  - Variance decomposition attributing outcome variation to common-factor versus unit-specific
+    contributions per regime
   - Detection of sign-reversal patterns in coefficients across regimes
   conflicts_with:
-  - Regimes that are not cleanly separable (gradual transitions or overlapping regime boundaries)
-  - Common factors that are highly collinear, making individual factor attribution unstable
+  - Regimes that are not cleanly separable (gradual transitions or overlapping regime
+    boundaries)
+  - Common factors that are highly collinear, making individual factor attribution
+    unstable
   - Units for which the regime dummy is constant (no within-unit regime variation)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: regime_switching_factor_decomposition
-  abstract_form: 'Estimate a factor model in which all coefficients on common factors are allowed to differ
-    between a baseline regime and an alternate regime via a regime-dummy interaction, then decompose outcome
-    variance into common-factor and unit-specific contributions per regime to identify which driver class
-    dominates in each period.
+  abstract_form: 'Estimate a factor model in which all coefficients on common factors
+    are allowed to differ between a baseline regime and an alternate regime via a
+    regime-dummy interaction, then decompose outcome variance into common-factor and
+    unit-specific contributions per regime to identify which driver class dominates
+    in each period.
 
     '
-  before_state: 'A panel of unit-level outcomes influenced by a set of shared exogenous factors and unit-specific
-    covariates, where the relationship between factors and outcomes is assumed (or previously estimated)
-    to be constant across all time periods, masking potential sign reversals or magnitude shifts during
-    distinct regimes.
+  before_state: 'A panel of unit-level outcomes influenced by a set of shared exogenous
+    factors and unit-specific covariates, where the relationship between factors and
+    outcomes is assumed (or previously estimated) to be constant across all time periods,
+    masking potential sign reversals or magnitude shifts during distinct regimes.
 
     '
-  obstacle: 'Static-coefficient models conflate regime-specific effects into a single average, making
-    it impossible to detect sign reversals in factor loadings across regimes or to cleanly attribute outcome
-    variance to common versus unit-specific drivers when the dominant driver class changes between regimes.
+  obstacle: 'Static-coefficient models conflate regime-specific effects into a single
+    average, making it impossible to detect sign reversals in factor loadings across
+    regimes or to cleanly attribute outcome variance to common versus unit-specific
+    drivers when the dominant driver class changes between regimes.
 
     '
-  transformation: 'Augment a standard factor model with a regime-dummy interaction term so that each coefficient
-    decomposes into a baseline-regime component and a regime-increment component (total regime effect
-    = baseline + increment). Interact unit-level determinants with common factors to capture cross-unit
-    heterogeneity in factor loadings. Perform variance decomposition of outcomes into contributions from
-    common factors and unit-specific determinants, computed separately for each regime.
+  transformation: 'Augment a standard factor model with a regime-dummy interaction
+    term so that each coefficient decomposes into a baseline-regime component and
+    a regime-increment component (total regime effect = baseline + increment). Interact
+    unit-level determinants with common factors to capture cross-unit heterogeneity
+    in factor loadings. Perform variance decomposition of outcomes into contributions
+    from common factors and unit-specific determinants, computed separately for each
+    regime.
 
     '
-  invariant_exploited: 'Additive separability of regime effects: the total coefficient in the alternate
-    regime equals the baseline coefficient plus the regime increment, allowing clean decomposition and
-    sign-reversal detection. Near-orthogonality of common factors ensures that variance contributions
-    are approximately additive and attributable.
+  invariant_exploited: 'Additive separability of regime effects: the total coefficient
+    in the alternate regime equals the baseline coefficient plus the regime increment,
+    allowing clean decomposition and sign-reversal detection. Near-orthogonality of
+    common factors ensures that variance contributions are approximately additive
+    and attributable.
 
     '
-  cost_paid: 'Additional degrees of freedom from regime-specific coefficients (doubles the number of factor
-    loadings per unit); sensitivity to regime-boundary definition; exclusion of units that are sources
-    of common factors (to avoid endogeneity); sample-selection bias from data-cleaning thresholds applied
-    to unit-level observations.
+  cost_paid: 'Additional degrees of freedom from regime-specific coefficients (doubles
+    the number of factor loadings per unit); sensitivity to regime-boundary definition;
+    exclusion of units that are sources of common factors (to avoid endogeneity);
+    sample-selection bias from data-cleaning thresholds applied to unit-level observations.
 
     '
   preconditions:
   - A binary or discrete regime indicator with clearly bounded temporal boundaries
   - Common factors that are approximately uncorrelated with each other (low multicollinearity)
-  - Sufficient within-unit time variation across both regimes to identify regime-specific coefficients
+  - Sufficient within-unit time variation across both regimes to identify regime-specific
+    coefficients
   - Unit-level determinants that are time-varying or interactable with common factors
   failure_modes:
-  - Gradual or ambiguous regime boundaries cause misclassification and attenuate regime-specific coefficient
+  - Gradual or ambiguous regime boundaries cause misclassification and attenuate regime-specific
+    coefficient estimates
+  - Highly collinear common factors make individual factor attribution unstable and
+    variance decomposition non-unique
+  - Units that are themselves sources of common shocks (endogeneity) bias factor coefficient
     estimates
-  - Highly collinear common factors make individual factor attribution unstable and variance decomposition
-    non-unique
-  - Units that are themselves sources of common shocks (endogeneity) bias factor coefficient estimates
-  - If the regime dummy captures too narrow a window, the regime-increment coefficient has high variance
-    and may not be statistically distinguishable from zero
+  - If the regime dummy captures too narrow a window, the regime-increment coefficient
+    has high variance and may not be statistically distinguishable from zero
 sources:
 - id: W3122665146
   title: Capital flows, push versus pull factors and the global financial crisis
@@ -190,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,157 +12,177 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 1a9577d27875f6671b696411d09f3fed2a1cedf9ae9d0c76378934c9240aaef0
-one_sentence_insight: Femtosecond laser pulses driving hot-electron spin currents across a spin-valve
-  produce sub-picosecond spin-transfer torque pulses that excite coherent magnons above 1 THz in a noncollinear
-  ferromagnet.
-the_trick: Combine superdiffusive spin-transport theory—which yields the temporal profile of laser-generated
-  hot-electron spin currents—with atomistic spin-dynamics simulations of the Landau-Lifshitz-Gilbert equation
-  that include long-range exchange interactions up to the sixth neighbor shell, with parameters derived
-  from ab initio Green's-function calculations. This coupling lets the short spin-current pulse act as
-  a broadband torque that selectively excites discrete standing-wave magnon modes whose frequencies are
-  quantitatively predicted by a Kittel formula extended to include q⁴ exchange corrections.
-counterfactual: Without the sub-500 fs spin-current pulse duration, the torque is too slow to excite magnons
-  above roughly 1 THz. Without exchange interactions beyond nearest neighbors, a q²-only dispersion fit
-  yields an inflated effective exchange constant of 7.90 meV instead of the correct 5.72 meV, producing
-  clear spectral errors above 5 THz.
+one_sentence_insight: Femtosecond laser pulses driving hot-electron spin currents
+  across a spin-valve produce sub-picosecond spin-transfer torque pulses that excite
+  coherent magnons above 1 THz in a noncollinear ferromagnet.
+the_trick: Combine superdiffusive spin-transport theory—which yields the temporal
+  profile of laser-generated hot-electron spin currents—with atomistic spin-dynamics
+  simulations of the Landau-Lifshitz-Gilbert equation that include long-range exchange
+  interactions up to the sixth neighbor shell, with parameters derived from ab initio
+  Green's-function calculations. This coupling lets the short spin-current pulse act
+  as a broadband torque that selectively excites discrete standing-wave magnon modes
+  whose frequencies are quantitatively predicted by a Kittel formula extended to include
+  q⁴ exchange corrections.
+counterfactual: Without the sub-500 fs spin-current pulse duration, the torque is
+  too slow to excite magnons above roughly 1 THz. Without exchange interactions beyond
+  nearest neighbors, a q²-only dispersion fit yields an inflated effective exchange
+  constant of 7.90 meV instead of the correct 5.72 meV, producing clear spectral errors
+  above 5 THz.
 enabling_conditions:
-- Noncollinear (perpendicular) magnetization alignment between FM1 and FM2 so the transverse spin current
-  is fully absorbed and converted into a damping-like spin-transfer torque.
-- Ab initio-derived exchange parameters for bcc Fe up to the 6th neighbor shell, computed via the Liechtenstein
-  formula from Green's functions.
-- Thin FM2 layer (d₂ ≈ 7.2 nm) that confines spin waves to discrete standing-wave modes with quantized
-  q_z = πn/d₂.
-- Femtosecond laser pulse (Δ ≈ 40 fs) generating a spin current with ~500 fs duration, short enough to
-  spectrally reach THz frequencies.
-- Uniaxial anisotropy constants (k_z = −0.267 meV, k_x = 0.00697 meV) known from experiments to anchor
-  the Kittel formula.
+- Noncollinear (perpendicular) magnetization alignment between FM1 and FM2 so the
+  transverse spin current is fully absorbed and converted into a damping-like spin-transfer
+  torque.
+- Ab initio-derived exchange parameters for bcc Fe up to the 6th neighbor shell, computed
+  via the Liechtenstein formula from Green's functions.
+- Thin FM2 layer (d₂ ≈ 7.2 nm) that confines spin waves to discrete standing-wave
+  modes with quantized q_z = πn/d₂.
+- Femtosecond laser pulse (Δ ≈ 40 fs) generating a spin current with ~500 fs duration,
+  short enough to spectrally reach THz frequencies.
+- Uniaxial anisotropy constants (k_z = −0.267 meV, k_x = 0.00697 meV) known from experiments
+  to anchor the Kittel formula.
 problem_structure:
-  objects: A ferromagnetic/nonmagnetic/ferromagnetic spin-valve stack (FM1–Cu spacer–FM2) with noncollinear
-    magnetizations, subjected to a femtosecond Gaussian laser pulse. The dynamical objects are the atomistic
-    spin moments in FM2 governed by the stochastic LLG equation with long-range exchange, and the spin
-    current j_s(t) propagating through the Cu spacer computed via superdiffusive transport.
-  unknown: The set of magnon frequencies and mode amplitudes excited in FM2, their dependence on film
-    thickness d₂ and spin-current penetration depth λ_STT, and the temporal evolution of the magnetization
-    profile.
-  constraints: Standing-wave quantization q_z = πn/d₂ from thin-film boundary conditions. Exchange interactions
-    must include at least up to the 6th neighbor shell for bcc Fe. Spin-current duration is bounded by
-    superdiffusive transport timescale (~500 fs). Full absorption of transverse spin current in FM2 is
-    assumed.
-  objective: Predict quantitatively which magnon modes are excited, their peak frequencies, and how mode
-    amplitudes depend on film thickness and spin-current penetration depth, validated against analytical
-    Kittel dispersion with q⁴ corrections.
-  regime: Sub-picosecond timescale, nanometer-length-scale thin-film ferromagnets (bcc Fe), frequencies
-    from GHz up to beyond 5 THz, with exchange stiffness requiring multi-shell (up to 6th neighbor) treatment.
-  invariants: The FMR mode frequency (n = 0, q_z = 0) is independent of film thickness. Total spin angular
-    momentum transferred from the spin current to FM2 magnetization is conserved within the absorption
-    assumption. The exchange parameters J_eff are material-intrinsic and thickness-independent.
+  objects: A ferromagnetic/nonmagnetic/ferromagnetic spin-valve stack (FM1–Cu spacer–FM2)
+    with noncollinear magnetizations, subjected to a femtosecond Gaussian laser pulse.
+    The dynamical objects are the atomistic spin moments in FM2 governed by the stochastic
+    LLG equation with long-range exchange, and the spin current j_s(t) propagating
+    through the Cu spacer computed via superdiffusive transport.
+  unknown: The set of magnon frequencies and mode amplitudes excited in FM2, their
+    dependence on film thickness d₂ and spin-current penetration depth λ_STT, and
+    the temporal evolution of the magnetization profile.
+  constraints: Standing-wave quantization q_z = πn/d₂ from thin-film boundary conditions.
+    Exchange interactions must include at least up to the 6th neighbor shell for bcc
+    Fe. Spin-current duration is bounded by superdiffusive transport timescale (~500
+    fs). Full absorption of transverse spin current in FM2 is assumed.
+  objective: Predict quantitatively which magnon modes are excited, their peak frequencies,
+    and how mode amplitudes depend on film thickness and spin-current penetration
+    depth, validated against analytical Kittel dispersion with q⁴ corrections.
+  regime: Sub-picosecond timescale, nanometer-length-scale thin-film ferromagnets
+    (bcc Fe), frequencies from GHz up to beyond 5 THz, with exchange stiffness requiring
+    multi-shell (up to 6th neighbor) treatment.
+  invariants: The FMR mode frequency (n = 0, q_z = 0) is independent of film thickness.
+    Total spin angular momentum transferred from the spin current to FM2 magnetization
+    is conserved within the absorption assumption. The exchange parameters J_eff are
+    material-intrinsic and thickness-independent.
 failed_attempts:
-- approach: Superdiffusive spin-transport theory used in isolation to describe hot-electron generation
-    and propagation
+- approach: Superdiffusive spin-transport theory used in isolation to describe hot-electron
+    generation and propagation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Superdiffusive spin-transport theory described the generation and propagation of laser-excited
-    hot electrons with spin- and energy-dependent velocities and lifetimes, but it did not address the
-    resulting magnetization dynamics in the target ferromagnet, leaving the magnon excitation spectrum
-    entirely uncomputed.
+  why_it_failed: Superdiffusive spin-transport theory described the generation and
+    propagation of laser-excited hot electrons with spin- and energy-dependent velocities
+    and lifetimes, but it did not address the resulting magnetization dynamics in
+    the target ferromagnet, leaving the magnon excitation spectrum entirely uncomputed.
   span: s:004
-- approach: Atomistic spin-dynamics simulations restricted to nearest-neighbor exchange interactions only
+- approach: Atomistic spin-dynamics simulations restricted to nearest-neighbor exchange
+    interactions only
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior atomistic simulations used only nearest-neighbor exchange, which is insufficient
-    for bcc iron where exchange interactions are long-range and can alternate in sign with interatomic
-    distance; a q²-only dispersion fit yields an effective exchange constant of 7.90 meV that strongly
-    deviates from the correct q⁴-inclusive value of 5.72 meV, producing clear errors at frequencies above
-    5 THz.
+  why_it_failed: Prior atomistic simulations used only nearest-neighbor exchange,
+    which is insufficient for bcc iron where exchange interactions are long-range
+    and can alternate in sign with interatomic distance; a q²-only dispersion fit
+    yields an effective exchange constant of 7.90 meV that strongly deviates from
+    the correct q⁴-inclusive value of 5.72 meV, producing clear errors at frequencies
+    above 5 THz.
   span: s:018
 operator_interface:
   requires:
-  - A thin-film layer of finite thickness supporting discrete standing-wave modes under boundary-quantized
-    wavevector condition q_n = pi*n/d
-  - An impulsive external drive whose temporal duration is shorter than the inverse of the target excitation
-    frequency (tau_drive << 1/f_target)
-  - A multi-shell coupling kernel with at least two distinct interaction ranges so that the dispersion
-    departs measurably from a pure quadratic form
-  - A finite penetration depth of the drive into the medium, acting as a spectral low-pass filter on mode
-    excitation amplitude
+  - A thin-film layer of finite thickness supporting discrete standing-wave modes
+    under boundary-quantized wavevector condition q_n = pi*n/d
+  - An impulsive external drive whose temporal duration is shorter than the inverse
+    of the target excitation frequency (tau_drive << 1/f_target)
+  - A multi-shell coupling kernel with at least two distinct interaction ranges so
+    that the dispersion departs measurably from a pure quadratic form
+  - A finite penetration depth of the drive into the medium, acting as a spectral
+    low-pass filter on mode excitation amplitude
   produces:
-  - A discrete spectrum of standing-wave eigenfrequencies indexed by mode number n, each analytically
-    predictable from a generalized dispersion relation including higher-order wavevector corrections
-  - A monotonic frequency ordering in mode index n, guaranteed when both terms under the dispersion square-root
-    remain positive
-  - '{''A thickness-dependent mode density'': ''thicker films support more resolvable modes within a fixed
-    frequency window''}'
-  - A bound on the drive penetration depth inferred from the maximum excited mode number
+  - A discrete spectrum of standing-wave eigenfrequencies indexed by mode number n,
+    each analytically predictable from a generalized dispersion relation including
+    higher-order wavevector corrections
+  - A monotonic frequency ordering in mode index n, guaranteed when both terms under
+    the dispersion square-root remain positive
+  - '{''A thickness-dependent mode density'': ''thicker films support more resolvable
+    modes within a fixed frequency window''}'
+  - A bound on the drive penetration depth inferred from the maximum excited mode
+    number
   conflicts_with:
-  - When nonlinear mode-mode scattering introduces additional damping beyond linear dissipation, predicted
-    mode lifetimes are overestimated
-  - When the drive penetration depth far exceeds half the shortest excited wavelength, higher-order modes
-    are suppressed and the spectrum appears artificially truncated
-  - When the coupling kernel is dominated by a single interaction range, the higher-order dispersion correction
-    vanishes and the generalized formula degenerates to the simpler quadratic form, losing predictive
-    power at high wavevectors
+  - When nonlinear mode-mode scattering introduces additional damping beyond linear
+    dissipation, predicted mode lifetimes are overestimated
+  - When the drive penetration depth far exceeds half the shortest excited wavelength,
+    higher-order modes are suppressed and the spectrum appears artificially truncated
+  - When the coupling kernel is dominated by a single interaction range, the higher-order
+    dispersion correction vanishes and the generalized formula degenerates to the
+    simpler quadratic form, losing predictive power at high wavevectors
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'A finite-duration impulsive drive applied to a spatially confined medium excites discrete
-    standing-wave modes whose frequencies are determined by a generalized dispersion relation incorporating
-    multi-range coupling corrections, with the drive''s penetration depth acting as a spectral low-pass
-    filter on mode excitation.
+  abstract_form: 'A finite-duration impulsive drive applied to a spatially confined
+    medium excites discrete standing-wave modes whose frequencies are determined by
+    a generalized dispersion relation incorporating multi-range coupling corrections,
+    with the drive''s penetration depth acting as a spectral low-pass filter on mode
+    excitation.
 
     '
-  before_state: 'A spatially extended medium with multi-range coupling interactions, initially in a uniform
-    or near-equilibrium configuration, and an external drive with sub-feature-duration temporal profile
-    impinging on one boundary with finite penetration depth.
+  before_state: 'A spatially extended medium with multi-range coupling interactions,
+    initially in a uniform or near-equilibrium configuration, and an external drive
+    with sub-feature-duration temporal profile impinging on one boundary with finite
+    penetration depth.
 
     '
-  obstacle: 'A drive whose temporal profile is too short to resolve individual eigenmodes via adiabatic
-    sweeping, combined with a coupling kernel whose long-range components cause the dispersion to deviate
-    from a simple quadratic form, making single-range approximations yield qualitatively wrong mode frequencies
-    at higher wavevectors.
+  obstacle: 'A drive whose temporal profile is too short to resolve individual eigenmodes
+    via adiabatic sweeping, combined with a coupling kernel whose long-range components
+    cause the dispersion to deviate from a simple quadratic form, making single-range
+    approximations yield qualitatively wrong mode frequencies at higher wavevectors.
 
     '
-  transformation: '(1) Confine the medium to a finite thickness d, imposing boundary-quantized wavevectors
-    q_n = pi*n/d that discretize the continuous dispersion into a countable mode spectrum. (2) Apply the
-    impulsive drive as a short-duration torque or force at one boundary, injecting energy across a broad
-    frequency band. (3) Compute mode frequencies via a generalized dispersion relation that sums multi-range
-    coupling contributions with cosine corrections up to a truncation order in q, replacing the naive
-    single-range quadratic approximation. (4) Weight each mode''s excitation amplitude by the overlap
-    integral between the drive''s penetration profile and the mode''s spatial envelope, producing a low-pass
-    spectral filter that suppresses modes whose wavelength is shorter than twice the penetration depth.
+  transformation: '(1) Confine the medium to a finite thickness d, imposing boundary-quantized
+    wavevectors q_n = pi*n/d that discretize the continuous dispersion into a countable
+    mode spectrum. (2) Apply the impulsive drive as a short-duration torque or force
+    at one boundary, injecting energy across a broad frequency band. (3) Compute mode
+    frequencies via a generalized dispersion relation that sums multi-range coupling
+    contributions with cosine corrections up to a truncation order in q, replacing
+    the naive single-range quadratic approximation. (4) Weight each mode''s excitation
+    amplitude by the overlap integral between the drive''s penetration profile and
+    the mode''s spatial envelope, producing a low-pass spectral filter that suppresses
+    modes whose wavelength is shorter than twice the penetration depth.
 
     '
-  invariant_exploited: 'The boundary-quantized wavevector condition q_n = pi*n/d is an exact consequence
-    of the standing-wave boundary conditions on a confined domain; the generalized dispersion relation
-    preserves the factorized square-root structure sqrt(A(q)*B(q)) even when A and B each receive multi-range
-    corrections, guaranteeing real positive frequencies whenever both factors remain positive; the penetration-depth
-    filter exploits the orthogonality between the exponentially decaying drive profile and higher-order
-    mode envelopes to suppress their overlap integrals.
+  invariant_exploited: 'The boundary-quantized wavevector condition q_n = pi*n/d is
+    an exact consequence of the standing-wave boundary conditions on a confined domain;
+    the generalized dispersion relation preserves the factorized square-root structure
+    sqrt(A(q)*B(q)) even when A and B each receive multi-range corrections, guaranteeing
+    real positive frequencies whenever both factors remain positive; the penetration-depth
+    filter exploits the orthogonality between the exponentially decaying drive profile
+    and higher-order mode envelopes to suppress their overlap integrals.
 
     '
-  cost_paid: 'Computing multi-range coupling parameters from first-principles (or fitting them) for each
-    interaction shell up to a cutoff radius; truncating the dispersion expansion at finite order in q
-    introduces residual errors at the highest wavevectors; the linearized mode analysis neglects nonlinear
-    mode-mode scattering, overestimating high-frequency mode lifetimes; the finite penetration depth must
+  cost_paid: 'Computing multi-range coupling parameters from first-principles (or
+    fitting them) for each interaction shell up to a cutoff radius; truncating the
+    dispersion expansion at finite order in q introduces residual errors at the highest
+    wavevectors; the linearized mode analysis neglects nonlinear mode-mode scattering,
+    overestimating high-frequency mode lifetimes; the finite penetration depth must
     be independently characterized or bounded, adding a fitting parameter.
 
     '
   preconditions:
-  - The medium supports well-defined propagating modes with a dispersion relation derivable from a local
-    or semi-local coupling Hamiltonian
-  - The drive duration is much shorter than the inverse of the highest target mode frequency (ensuring
-    broadband spectral content)
-  - The confinement thickness is large enough relative to the coupling range that multiple modes fall
-    within the accessible frequency window
-  - The drive penetration depth is known or bounded, so the low-pass filter cutoff can be estimated
+  - The medium supports well-defined propagating modes with a dispersion relation
+    derivable from a local or semi-local coupling Hamiltonian
+  - The drive duration is much shorter than the inverse of the highest target mode
+    frequency (ensuring broadband spectral content)
+  - The confinement thickness is large enough relative to the coupling range that
+    multiple modes fall within the accessible frequency window
+  - The drive penetration depth is known or bounded, so the low-pass filter cutoff
+    can be estimated
   failure_modes:
-  - Nonlinear mode-mode scattering introduces additional damping not captured by the linear dispersion,
-    causing predicted high-frequency mode amplitudes to exceed observed values
-  - Truncating the dispersion expansion at too low an order in q yields inflated effective coupling constants
-    and incorrect frequencies at high wavevectors
-  - If the confinement thickness is too small, only the lowest few modes are supported and the spectrum
-    cannot discriminate between competing dispersion models
-  - If the drive penetration depth is comparable to or larger than the film thickness, the low-pass filter
-    becomes ineffective and all modes are excited with similar amplitude, eliminating the spectral selectivity
-    that encodes penetration-depth information
+  - Nonlinear mode-mode scattering introduces additional damping not captured by the
+    linear dispersion, causing predicted high-frequency mode amplitudes to exceed
+    observed values
+  - Truncating the dispersion expansion at too low an order in q yields inflated effective
+    coupling constants and incorrect frequencies at high wavevectors
+  - If the confinement thickness is too small, only the lowest few modes are supported
+    and the spectrum cannot discriminate between competing dispersion models
+  - If the drive penetration depth is comparable to or larger than the film thickness,
+    the low-pass filter becomes ineffective and all modes are excited with similar
+    amplitude, eliminating the spectral selectivity that encodes penetration-depth
+    information
 sources:
 - id: ARXIV-1910.09412
   title: High-frequency magnon excitation due to femtosecond spin-transfer torques
@@ -210,6 +230,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

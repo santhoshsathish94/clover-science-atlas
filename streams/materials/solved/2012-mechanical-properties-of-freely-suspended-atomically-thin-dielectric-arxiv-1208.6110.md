@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1208.6110
 kind: solved_problem
-title: Mechanical properties of freely suspended atomically thin dielectric layers of mica
+title: Mechanical properties of freely suspended atomically thin dielectric layers
+  of mica
 year: 2012
 streams:
 - materials
@@ -12,136 +13,161 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f0408b2d3d1161b7315179bb7d8665d42183d729c256a958624829e7e9655aa0
-one_sentence_insight: Measuring spring constants across mica flakes of varying thickness decouples Young's
-  modulus from pre-tension, revealing that atomically thin mica retains bulk-level stiffness of 202 GPa.
-the_trick: By fabricating suspended mica sheets spanning 2–14 layers and measuring each one's effective
-  spring constant, the authors exploited the fact that bending rigidity scales as t³ while pre-tension
-  contributes a thickness-independent term to the spring constant. Fitting k_eff versus thickness across
-  many flakes separates the two contributions algebraically, yielding E and T independently without needing
+one_sentence_insight: Measuring spring constants across mica flakes of varying thickness
+  decouples Young's modulus from pre-tension, revealing that atomically thin mica
+  retains bulk-level stiffness of 202 GPa.
+the_trick: By fabricating suspended mica sheets spanning 2–14 layers and measuring
+  each one's effective spring constant, the authors exploited the fact that bending
+  rigidity scales as t³ while pre-tension contributes a thickness-independent term
+  to the spring constant. Fitting k_eff versus thickness across many flakes separates
+  the two contributions algebraically, yielding E and T independently without needing
   spatially resolved deformation mapping on any single flake.
-counterfactual: Without varying flake thickness, a single force-deformation curve yields only one slope
-  that entangles bending stiffness and pre-tension into one inseparable number, leaving both E and T unknown.
-  The intrinsic stiffness of ultrathin mica would remain unquantified, making it impossible to judge whether
-  exfoliation degraded the material.
+counterfactual: Without varying flake thickness, a single force-deformation curve
+  yields only one slope that entangles bending stiffness and pre-tension into one
+  inseparable number, leaving both E and T unknown. The intrinsic stiffness of ultrathin
+  mica would remain unquantified, making it impossible to judge whether exfoliation
+  degraded the material.
 enabling_conditions:
-- Clean exfoliation via PDMS stamps avoiding adhesive contamination or lithographic defect introduction
-- Reliable layer identification through quantitative optical contrast (negative contrast below 20 nm on
-  285 nm SiO₂) confirmed by AFM thickness profiling
-- Availability of pre-patterned substrates with sub-micron holes to suspend flakes of controlled radius
-- Sufficient sample diversity (27 flakes, 2–14 layers) to span the thickness range where bending and tension
-  terms differ in scaling
-- AFM cantilever stiffness calibrated against hard SiO₂ substrate for quantitative force measurement
+- Clean exfoliation via PDMS stamps avoiding adhesive contamination or lithographic
+  defect introduction
+- Reliable layer identification through quantitative optical contrast (negative contrast
+  below 20 nm on 285 nm SiO₂) confirmed by AFM thickness profiling
+- Availability of pre-patterned substrates with sub-micron holes to suspend flakes
+  of controlled radius
+- Sufficient sample diversity (27 flakes, 2–14 layers) to span the thickness range
+  where bending and tension terms differ in scaling
+- AFM cantilever stiffness calibrated against hard SiO₂ substrate for quantitative
+  force measurement
 problem_structure:
-  objects: Freely suspended circular atomically thin dielectric membranes (muscovite mica, 2–14 layers,
-    radius ~0.5–1 µm, thickness 2–14 nm) clamped at their edges over micrometer-scale holes, probed by
-    AFM tip at center.
-  unknown: 'Two scalar material parameters per membrane: Young''s modulus E (intrinsic stiffness) and
-    pre-tension T (initial in-plane stress), plus the breaking force σ_max as a secondary quantity.'
-  constraints: Each membrane is clamped at its circular boundary; deformation is axisymmetric under central
-    point load; the force-deformation relation couples E (through t³ bending rigidity) and T (through
-    linear membrane stretching) into a single observable k_eff; Poisson's ratio ν is assumed known (0.25);
-    sheets must be wrinkle-free and uniform in thickness.
-  objective: Independently identify E and T from the thickness-dependence of k_eff across multiple flakes,
-    then validate by fitting individual non-linear F(δ) curves for thin sheets.
-  regime: Nanoscale membrane regime (thickness 2–14 nm, radius 0.5–1 µm) where the ratio t/R < 0.02, placing
-    thin sheets in a membrane-dominated (tension) regime and thick sheets in a plate-dominated (bending)
-    regime.
-  invariants: Interlayer spacing of mica is fixed at ~1 nm; Poisson's ratio ν = 0.25 is treated as constant;
-    E and T are assumed thickness-independent across 2–14 layers (verified empirically); the geometric
-    prefactors C₁ and C₂ depend only on boundary conditions and ν.
+  objects: Freely suspended circular atomically thin dielectric membranes (muscovite
+    mica, 2–14 layers, radius ~0.5–1 µm, thickness 2–14 nm) clamped at their edges
+    over micrometer-scale holes, probed by AFM tip at center.
+  unknown: 'Two scalar material parameters per membrane: Young''s modulus E (intrinsic
+    stiffness) and pre-tension T (initial in-plane stress), plus the breaking force
+    σ_max as a secondary quantity.'
+  constraints: Each membrane is clamped at its circular boundary; deformation is axisymmetric
+    under central point load; the force-deformation relation couples E (through t³
+    bending rigidity) and T (through linear membrane stretching) into a single observable
+    k_eff; Poisson's ratio ν is assumed known (0.25); sheets must be wrinkle-free
+    and uniform in thickness.
+  objective: Independently identify E and T from the thickness-dependence of k_eff
+    across multiple flakes, then validate by fitting individual non-linear F(δ) curves
+    for thin sheets.
+  regime: Nanoscale membrane regime (thickness 2–14 nm, radius 0.5–1 µm) where the
+    ratio t/R < 0.02, placing thin sheets in a membrane-dominated (tension) regime
+    and thick sheets in a plate-dominated (bending) regime.
+  invariants: Interlayer spacing of mica is fixed at ~1 nm; Poisson's ratio ν = 0.25
+    is treated as constant; E and T are assumed thickness-independent across 2–14
+    layers (verified empirically); the geometric prefactors C₁ and C₂ depend only
+    on boundary conditions and ν.
 failed_attempts:
 - approach: Single-membrane force-deformation slope measurement
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A single F(δ) curve at the center of a suspended membrane yields only an effective spring
-    constant k_eff that entangles bending rigidity (proportional to E·t³) and pre-tension T into one inseparable
-    slope, making it impossible to extract either parameter independently.
+  why_it_failed: A single F(δ) curve at the center of a suspended membrane yields
+    only an effective spring constant k_eff that entangles bending rigidity (proportional
+    to E·t³) and pre-tension T into one inseparable slope, making it impossible to
+    extract either parameter independently.
   span: s:015
 - approach: Raman spectroscopy for layer counting
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Raman spectroscopy, routinely used to determine layer number in graphene, cannot determine
-    layer count in mica because mica lacks the characteristic Raman-active layer-breathing modes that
-    make graphene layer identification straightforward.
+  why_it_failed: Raman spectroscopy, routinely used to determine layer number in graphene,
+    cannot determine layer count in mica because mica lacks the characteristic Raman-active
+    layer-breathing modes that make graphene layer identification straightforward.
   span: s:011
 - approach: Standard Scotch-tape mechanical exfoliation
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Scotch-tape exfoliation leaves adhesive residue on the mica surface, and lithographic
-    resists or electron-beam processing introduce lattice defects, both of which contaminate or degrade
-    the mechanical properties being measured.
+  why_it_failed: Scotch-tape exfoliation leaves adhesive residue on the mica surface,
+    and lithographic resists or electron-beam processing introduce lattice defects,
+    both of which contaminate or degrade the mechanical properties being measured.
   span: s:007
 operator_interface:
   requires:
-  - A suspended thin-film sample whose thickness is independently determinable (via AFM step height, optical
-    contrast, or equivalent)
-  - A measurable force-versus-deflection response at a central point load with sub-nN force resolution
-  - '{''A sample set spanning a sufficient range of thicknesses (at least two distinct thickness regimes'':
-    ''bending-dominated and membrane-dominated)''}'
+  - A suspended thin-film sample whose thickness is independently determinable (via
+    AFM step height, optical contrast, or equivalent)
+  - A measurable force-versus-deflection response at a central point load with sub-nN
+    force resolution
+  - '{''A sample set spanning a sufficient range of thicknesses (at least two distinct
+    thickness regimes'': ''bending-dominated and membrane-dominated)''}'
   - Known or independently measured Poisson's ratio for the material
   produces:
   - Decoupled Young's modulus E (from thickness-dependent bending term ∝ t³)
   - Decoupled pre-tension T (from thickness-independent membrane term)
-  - Per-flake nonlinear force-deformation fits yielding individual E and T for membrane-dominated sheets
-  - Breaking force / ultimate tensile strength estimate from failure point in F(δ) traces
+  - Per-flake nonlinear force-deformation fits yielding individual E and T for membrane-dominated
+    sheets
+  - Breaking force / ultimate tensile strength estimate from failure point in F(δ)
+    traces
   conflicts_with:
-  - Samples with wrinkles, folds, or non-uniform thickness violate the uniform-clamped-plate assumption
-  - Sheets thicker than ~14 layers where bending term dominates may not access the membrane regime needed
-    to isolate T
-  - Materials whose optical contrast does not vary monotonically with layer count prevent reliable thickness
-    assignment
+  - Samples with wrinkles, folds, or non-uniform thickness violate the uniform-clamped-plate
+    assumption
+  - Sheets thicker than ~14 layers where bending term dominates may not access the
+    membrane regime needed to isolate T
+  - Materials whose optical contrast does not vary monotonically with layer count
+    prevent reliable thickness assignment
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decouple two entangled physical parameters from a single observable by exploiting their
-    distinct scaling exponents with respect to a controlled geometric variable, then fitting the multi-scale
-    response across a population spanning that variable.
+  abstract_form: 'Decouple two entangled physical parameters from a single observable
+    by exploiting their distinct scaling exponents with respect to a controlled geometric
+    variable, then fitting the multi-scale response across a population spanning that
+    variable.
 
     '
-  before_state: 'A population of suspended thin structures of varying thickness, each yielding a single
-    force-versus-deflection curve whose slope conflates a bending-rigidity contribution (scaling as t³)
-    and a tension contribution (independent of t) into one inseparable effective spring constant.
+  before_state: 'A population of suspended thin structures of varying thickness, each
+    yielding a single force-versus-deflection curve whose slope conflates a bending-rigidity
+    contribution (scaling as t³) and a tension contribution (independent of t) into
+    one inseparable effective spring constant.
 
     '
-  obstacle: 'A single measurement at one thickness produces one scalar slope that is a sum of two unknowns
-    with different thickness dependencies, making the system underdetermined; no spectral or spatially
-    resolved technique is available to separate the two contributions within one sample.
+  obstacle: 'A single measurement at one thickness produces one scalar slope that
+    is a sum of two unknowns with different thickness dependencies, making the system
+    underdetermined; no spectral or spatially resolved technique is available to separate
+    the two contributions within one sample.
 
     '
-  transformation: 'Measure the effective spring constant across a population of samples spanning a range
-    of thicknesses; fit the thickness dependence to the two-term model (bending ∝ t³, tension ∝ t⁰) to
-    independently resolve both parameters. For membrane-dominated thin samples, additionally fit the full
-    nonlinear cubic force-deformation relation to extract per-sample values, then cross-validate against
-    the global thickness-scaling fit.
+  transformation: 'Measure the effective spring constant across a population of samples
+    spanning a range of thicknesses; fit the thickness dependence to the two-term
+    model (bending ∝ t³, tension ∝ t⁰) to independently resolve both parameters. For
+    membrane-dominated thin samples, additionally fit the full nonlinear cubic force-deformation
+    relation to extract per-sample values, then cross-validate against the global
+    thickness-scaling fit.
 
     '
-  invariant_exploited: 'The algebraic separation of scaling exponents: bending rigidity scales as t³ while
-    pre-tension is thickness-independent, so their contributions to the effective stiffness occupy orthogonal
-    directions in thickness-space, enabling unique decomposition via multi-thickness regression.
+  invariant_exploited: 'The algebraic separation of scaling exponents: bending rigidity
+    scales as t³ while pre-tension is thickness-independent, so their contributions
+    to the effective stiffness occupy orthogonal directions in thickness-space, enabling
+    unique decomposition via multi-thickness regression.
 
     '
-  cost_paid: 'Requires a statistically sufficient population of samples spanning multiple thickness regimes
-    (27 flakes in the source work); assumes E and T are thickness-independent over the measured range;
-    neglects discrete-layer corrections to bending rigidity (justified as <1% for t/R < 0.02); requires
-    clean, wrinkle-free, uniform-thickness samples.
+  cost_paid: 'Requires a statistically sufficient population of samples spanning multiple
+    thickness regimes (27 flakes in the source work); assumes E and T are thickness-independent
+    over the measured range; neglects discrete-layer corrections to bending rigidity
+    (justified as <1% for t/R < 0.02); requires clean, wrinkle-free, uniform-thickness
+    samples.
 
     '
   preconditions:
-  - A geometric parameter (thickness) exists that differentially scales the two entangled contributions
-  - The functional form of the combined response (plate-bending + membrane-stretching) is known analytically
+  - A geometric parameter (thickness) exists that differentially scales the two entangled
+    contributions
+  - The functional form of the combined response (plate-bending + membrane-stretching)
+    is known analytically
   - Layer count or thickness can be independently verified for each sample
-  - Samples are free of defects, wrinkles, and contamination that would violate continuum mechanics assumptions
+  - Samples are free of defects, wrinkles, and contamination that would violate continuum
+    mechanics assumptions
   failure_modes:
-  - If all samples fall within a single thickness regime (all bending-dominated or all membrane-dominated),
-    the two parameters remain entangled and cannot be separated
-  - If E or T varies with thickness (e.g., due to defect accumulation or interface effects), the global
-    fit yields biased average values
-  - Wrinkled or non-uniform samples violate the clamped circular plate boundary condition, invalidating
-    the analytical force-deformation relation
-  - At extreme thinness (single-layer limit), discrete atomic structure invalidates continuum plate theory
-    and the t³ scaling law
+  - If all samples fall within a single thickness regime (all bending-dominated or
+    all membrane-dominated), the two parameters remain entangled and cannot be separated
+  - If E or T varies with thickness (e.g., due to defect accumulation or interface
+    effects), the global fit yields biased average values
+  - Wrinkled or non-uniform samples violate the clamped circular plate boundary condition,
+    invalidating the analytical force-deformation relation
+  - At extreme thinness (single-layer limit), discrete atomic structure invalidates
+    continuum plate theory and the t³ scaling law
 sources:
 - id: ARXIV-1208.6110
-  title: Mechanical properties of freely suspended atomically thin dielectric layers of mica
+  title: Mechanical properties of freely suspended atomically thin dielectric layers
+    of mica
   url: https://arxiv.org/abs/1208.6110
 solves:
 - P-mechanical-properties-of-freely-suspended-atomically-thi
@@ -187,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

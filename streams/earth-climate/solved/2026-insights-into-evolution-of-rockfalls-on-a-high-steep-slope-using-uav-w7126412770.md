@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W7126412770
 kind: solved_problem
-title: Insights into evolution of rockfalls on a high-steep slope using UAV photogrammetry and cone complementary-based
-  3D-DDA
+title: Insights into evolution of rockfalls on a high-steep slope using UAV photogrammetry
+  and cone complementary-based 3D-DDA
 year: 2026
 streams:
 - earth-climate
@@ -13,116 +13,134 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0896c09820d0a86275c778f8e5ecda49cbc6b1bf95895bae55d64684925d14e4
-one_sentence_insight: Reformulating 3D rockfall contact mechanics as a cone complementarity problem eliminates
-  arbitrary spring stiffness and non-convergent iterations, yielding stable and accurate trajectory predictions.
-the_trick: The Coulomb friction law is mapped onto a cone complementarity problem where contact forces
-  and gaps satisfy orthogonality conditions, converting the contact search into a constrained optimization
-  problem. This is solved via a spectral projected gradient algorithm that requires no empirical contact
-  spring stiffness parameters, ensuring rigorous convergence at every time step.
-counterfactual: Without this reformulation, simulations depend on arbitrary contact spring stiffness selection
-  and open-close iterations that do not always converge, leading to numerical instability or unphysical
-  block penetration in complex slope geometries.
+one_sentence_insight: Reformulating 3D rockfall contact mechanics as a cone complementarity
+  problem eliminates arbitrary spring stiffness and non-convergent iterations, yielding
+  stable and accurate trajectory predictions.
+the_trick: The Coulomb friction law is mapped onto a cone complementarity problem
+  where contact forces and gaps satisfy orthogonality conditions, converting the contact
+  search into a constrained optimization problem. This is solved via a spectral projected
+  gradient algorithm that requires no empirical contact spring stiffness parameters,
+  ensuring rigorous convergence at every time step.
+counterfactual: Without this reformulation, simulations depend on arbitrary contact
+  spring stiffness selection and open-close iterations that do not always converge,
+  leading to numerical instability or unphysical block penetration in complex slope
+  geometries.
 enabling_conditions:
-- High-resolution 3D terrain model from UAV photogrammetry (2.3 cm/pixel GSD) to define block vertices
-  and faces accurately.
-- Existence of a spectral projected gradient algorithm capable of solving the friction cone constraints
-  efficiently at each time step.
+- High-resolution 3D terrain model from UAV photogrammetry (2.3 cm/pixel GSD) to define
+  block vertices and faces accurately.
+- Existence of a spectral projected gradient algorithm capable of solving the friction
+  cone constraints efficiently at each time step.
 problem_structure:
-  objects: 3D polyhedral rock blocks, irregular slope terrain mesh, contact interfaces defined by vertices
-    and faces, and contact force vectors.
-  unknown: Time-dependent block displacements, velocities, contact forces, and kinetic energy dissipation
-    during rockfall trajectories.
-  constraints: Non-penetration conditions (gaps must be non-negative), Coulomb friction limits (forces
-    within friction cones), and orthogonality conditions between forces and gaps.
-  objective: Minimize the quadratic function of contact forces subject to friction cone constraints to
-    determine the equilibrium state at each time step.
-  regime: High-steep slope environments with complex 3D block geometries undergoing large displacements,
-    sliding, bouncing, and rolling motions.
-  invariants: Conservation of momentum during collisions, energy dissipation governed strictly by contact
-    friction (assuming elastic blocks), and geometric compatibility of block contacts.
+  objects: 3D polyhedral rock blocks, irregular slope terrain mesh, contact interfaces
+    defined by vertices and faces, and contact force vectors.
+  unknown: Time-dependent block displacements, velocities, contact forces, and kinetic
+    energy dissipation during rockfall trajectories.
+  constraints: Non-penetration conditions (gaps must be non-negative), Coulomb friction
+    limits (forces within friction cones), and orthogonality conditions between forces
+    and gaps.
+  objective: Minimize the quadratic function of contact forces subject to friction
+    cone constraints to determine the equilibrium state at each time step.
+  regime: High-steep slope environments with complex 3D block geometries undergoing
+    large displacements, sliding, bouncing, and rolling motions.
+  invariants: Conservation of momentum during collisions, energy dissipation governed
+    strictly by contact friction (assuming elastic blocks), and geometric compatibility
+    of block contacts.
 failed_attempts:
 - approach: Classical 3D-DDA using contact springs
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: For general polyhedra, there is no strict theory to guide the selection of contact spring
-    stiffness, which significantly affects results and introduces arbitrary parameters.
+  why_it_failed: For general polyhedra, there is no strict theory to guide the selection
+    of contact spring stiffness, which significantly affects results and introduces
+    arbitrary parameters.
   span: s:010
 - approach: Open-close iteration process for contact state determination
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The iterative process used to achieve appropriate contact states does not always converge,
-    causing numerical failures during complex simulations.
+  why_it_failed: The iterative process used to achieve appropriate contact states
+    does not always converge, causing numerical failures during complex simulations.
   span: s:010
 operator_interface:
   requires:
   - A polyhedral or polyhedralizable domain with well-defined contact faces and vertices
-  - Coulomb friction law expressible as a dual-cone complementarity condition (P ∈ K* ⊥ G ∈ K)
-  - A globally assembled stiffness matrix K linking displacements to contact forces via a transform matrix
-    H
+  - Coulomb friction law expressible as a dual-cone complementarity condition (P ∈
+    K* ⊥ G ∈ K)
+  - A globally assembled stiffness matrix K linking displacements to contact forces
+    via a transform matrix H
   - A convex feasible set defined by friction-cone constraints on contact forces
   produces:
-  - A unique contact-force solution satisfying complementarity without empirical spring parameters
-  - Guaranteed convergence of the spectral projected gradient solver on the convex sub-problem
-  - Physically consistent contact states (open, sliding, sticking) determined by cone orthogonality
+  - A unique contact-force solution satisfying complementarity without empirical spring
+    parameters
+  - Guaranteed convergence of the spectral projected gradient solver on the convex
+    sub-problem
+  - Physically consistent contact states (open, sliding, sticking) determined by cone
+    orthogonality
   conflicts_with:
-  - Systems requiring inelastic or plastic energy dissipation beyond contact friction (formulation assumes
-    fully elastic blocks)
-  - Contact geometries where the friction cone cannot be expressed in dual-cone form (e.g., non-associative
-    or velocity-dependent friction laws)
-  - Problems where the global stiffness matrix K is singular or ill-conditioned due to unconstrained rigid-body
-    modes
+  - Systems requiring inelastic or plastic energy dissipation beyond contact friction
+    (formulation assumes fully elastic blocks)
+  - Contact geometries where the friction cone cannot be expressed in dual-cone form
+    (e.g., non-associative or velocity-dependent friction laws)
+  - Problems where the global stiffness matrix K is singular or ill-conditioned due
+    to unconstrained rigid-body modes
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'Reformulate a complementarity contact problem—where forces and gaps satisfy a dual-cone
-    orthogonality condition—into a constrained convex optimization (minimize a quadratic objective over
-    a convex cone), eliminating iterative open-close heuristics and arbitrary penalty parameters.
+  abstract_form: 'Reformulate a complementarity contact problem—where forces and gaps
+    satisfy a dual-cone orthogonality condition—into a constrained convex optimization
+    (minimize a quadratic objective over a convex cone), eliminating iterative open-close
+    heuristics and arbitrary penalty parameters.
 
     '
-  before_state: 'A mechanical system of interacting polyhedral bodies whose contact interactions are modeled
-    via penalty springs with empirically chosen stiffness parameters, requiring iterative open-close loops
-    to determine contact states, with no guarantee of convergence.
+  before_state: 'A mechanical system of interacting polyhedral bodies whose contact
+    interactions are modeled via penalty springs with empirically chosen stiffness
+    parameters, requiring iterative open-close loops to determine contact states,
+    with no guarantee of convergence.
 
     '
-  obstacle: 'The contact state (open vs. closed vs. sliding) is governed by a non-smooth complementarity
-    condition (force-gap orthogonality on a friction cone) that cannot be resolved by smooth penalty methods
-    without introducing arbitrary stiffness parameters whose selection lacks a rigorous theoretical basis,
-    and iterative open-close schemes that do not always converge.
+  obstacle: 'The contact state (open vs. closed vs. sliding) is governed by a non-smooth
+    complementarity condition (force-gap orthogonality on a friction cone) that cannot
+    be resolved by smooth penalty methods without introducing arbitrary stiffness
+    parameters whose selection lacks a rigorous theoretical basis, and iterative open-close
+    schemes that do not always converge.
 
     '
-  transformation: 'Map the Coulomb friction law onto a cone complementarity problem P ∈ K* ⊥ G ∈ K, then
-    recast the contact sub-problem as minimizing f(P) = ½ PᵀNP − Pᵀb subject to convex friction-cone constraints,
-    solved by a spectral projected gradient algorithm that enforces complementarity exactly without penalty
-    springs.
+  transformation: 'Map the Coulomb friction law onto a cone complementarity problem
+    P ∈ K* ⊥ G ∈ K, then recast the contact sub-problem as minimizing f(P) = ½ PᵀNP
+    − Pᵀb subject to convex friction-cone constraints, solved by a spectral projected
+    gradient algorithm that enforces complementarity exactly without penalty springs.
 
     '
-  invariant_exploited: 'The complementarity (orthogonality) identity pⱼ · gⱼ = 0, which encodes the physical
-    law that contact forces act only when gaps are closed and tangential forces remain within the friction
-    cone boundary—this is an exact algebraic identity, not an approximation.
+  invariant_exploited: 'The complementarity (orthogonality) identity pⱼ · gⱼ = 0,
+    which encodes the physical law that contact forces act only when gaps are closed
+    and tangential forces remain within the friction cone boundary—this is an exact
+    algebraic identity, not an approximation.
 
     '
-  cost_paid: 'The quadratic program must be solved at each time step via iterative projected-gradient
-    descent, adding per-step computational cost; the formulation assumes fully elastic block behavior,
-    so energy dissipation is limited to contact friction and does not capture inelastic deformation or
-    plastic energy loss during collisions.
+  cost_paid: 'The quadratic program must be solved at each time step via iterative
+    projected-gradient descent, adding per-step computational cost; the formulation
+    assumes fully elastic block behavior, so energy dissipation is limited to contact
+    friction and does not capture inelastic deformation or plastic energy loss during
+    collisions.
 
     '
   preconditions:
-  - Contact interactions must be expressible via a dual-cone (friction cone) complementarity structure
-  - The global stiffness matrix must be positive semi-definite on the constrained subspace (N positive
-    semi-definite)
-  - Block geometry must be representable as polyhedra with identifiable contact faces and vertices
-  - Friction coefficients must be constant or piecewise-constant within each contact event
+  - Contact interactions must be expressible via a dual-cone (friction cone) complementarity
+    structure
+  - The global stiffness matrix must be positive semi-definite on the constrained
+    subspace (N positive semi-definite)
+  - Block geometry must be representable as polyhedra with identifiable contact faces
+    and vertices
+  - Friction coefficients must be constant or piecewise-constant within each contact
+    event
   failure_modes:
-  - Inelastic or plastic deformation within blocks is not captured; energy dissipation is underestimated
-    when materials undergo permanent deformation during collisions
-  - If the friction cone is non-convex (e.g., velocity-dependent or rate-dependent friction), the convex
-    optimization formulation no longer applies
-  - Spectral projected gradient convergence degrades when the feasible cone is very narrow or the problem
-    is highly ill-conditioned, leading to slow or stalled iterations
+  - Inelastic or plastic deformation within blocks is not captured; energy dissipation
+    is underestimated when materials undergo permanent deformation during collisions
+  - If the friction cone is non-convex (e.g., velocity-dependent or rate-dependent
+    friction), the convex optimization formulation no longer applies
+  - Spectral projected gradient convergence degrades when the feasible cone is very
+    narrow or the problem is highly ill-conditioned, leading to slow or stalled iterations
 sources:
 - id: W7126412770
-  title: Insights into evolution of rockfalls on a high-steep slope using UAV photogrammetry and cone
-    complementary-based 3D-DDA
+  title: Insights into evolution of rockfalls on a high-steep slope using UAV photogrammetry
+    and cone complementary-based 3D-DDA
   url: https://doi.org/10.1139/cgj-2025-0745
 solves:
 - P-insights-into-evolution-of-rockfalls-on-a-high-steep-slo
@@ -165,6 +183,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

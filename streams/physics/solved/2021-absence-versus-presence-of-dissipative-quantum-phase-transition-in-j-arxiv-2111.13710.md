@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2111.13710
 kind: solved_problem
-title: Absence versus Presence of Dissipative Quantum Phase Transition in Josephson Junctions
+title: Absence versus Presence of Dissipative Quantum Phase Transition in Josephson
+  Junctions
 year: 2021
 streams:
 - physics
@@ -12,130 +13,149 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 1729ce03b18fb2dc81daa256876f537d6e95715cde83301a42520680dcc17b47
-one_sentence_insight: A previously discarded capacitance term causes nonmonotonic RG flows that suppress
-  the insulating phase, eliminating the predicted dissipative quantum phase transition in transmon-regime
-  Josephson junctions.
-the_trick: The authors apply a unitary transformation to the resistively shunted Josephson junction Hamiltonian
-  that explicitly retains a frequency-dependent suppression factor encoding the "dangerously irrelevant"
-  capacitive coupling, rather than discarding it as irrelevant. This allows both NRG and FRG to capture
-  the nonperturbative growth of the capacitive term at low energies, revealing that the Josephson coupling
-  can grow even in the high-dissipation regime when charging energy is large, producing a reentrant superconducting
-  phase.
-counterfactual: Without retaining the capacitive term, the model reduces to the boundary sine-Gordon form
-  where the phase transition sits rigidly at the quantum resistance regardless of the Josephson-to-charging
-  energy ratio, missing the reentrant superconducting behavior entirely.
+one_sentence_insight: A previously discarded capacitance term causes nonmonotonic
+  RG flows that suppress the insulating phase, eliminating the predicted dissipative
+  quantum phase transition in transmon-regime Josephson junctions.
+the_trick: The authors apply a unitary transformation to the resistively shunted Josephson
+  junction Hamiltonian that explicitly retains a frequency-dependent suppression factor
+  encoding the "dangerously irrelevant" capacitive coupling, rather than discarding
+  it as irrelevant. This allows both NRG and FRG to capture the nonperturbative growth
+  of the capacitive term at low energies, revealing that the Josephson coupling can
+  grow even in the high-dissipation regime when charging energy is large, producing
+  a reentrant superconducting phase.
+counterfactual: Without retaining the capacitive term, the model reduces to the boundary
+  sine-Gordon form where the phase transition sits rigidly at the quantum resistance
+  regardless of the Josephson-to-charging energy ratio, missing the reentrant superconducting
+  behavior entirely.
 enabling_conditions:
-- Wideband condition E_C << hbar*W must hold so the cutoff-dependent capacitive term is active and invalidates
-  naive level truncation.
-- Both NRG and FRG must be applied in tandem—NRG for nonperturbative mobility flows and FRG for analytical
-  flow equations—to cross-validate the nonmonotonic renormalization.
-- The unitary transformation must be applied before any RG step so the frequency-dependent suppression
-  factor f_nu(x) is embedded in the Hamiltonian from the start.
+- Wideband condition E_C << hbar*W must hold so the cutoff-dependent capacitive term
+  is active and invalidates naive level truncation.
+- Both NRG and FRG must be applied in tandem—NRG for nonperturbative mobility flows
+  and FRG for analytical flow equations—to cross-validate the nonmonotonic renormalization.
+- The unitary transformation must be applied before any RG step so the frequency-dependent
+  suppression factor f_nu(x) is embedded in the Hamiltonian from the start.
 problem_structure:
-  objects: Resistively shunted Josephson junction Hamiltonian with charging energy E_C, Josephson coupling
-    E_J, dimensionless dissipation alpha = R_Q/R, and a bath of harmonic oscillators representing the
-    resistive environment.
-  unknown: The phase boundary (critical dissipation alpha_c) as a function of E_J/E_C, and whether a true
-    dissipative quantum phase transition exists or is absent in the transmon regime.
-  constraints: Zero temperature; wideband condition E_C << hbar*W; the Josephson term is a cosine of a
-    phase operator; the dissipative bath is ohmic with spectral density proportional to alpha.
-  objective: Determine whether the dc phase mobility mu flows to zero (superconducting) or remains nonzero
-    (insulating) under RG, and map the resulting phase diagram in (alpha, E_J/E_C) space.
-  regime: Wideband transmon regime where E_C is much smaller than the bath bandwidth W, corresponding
-    to experimentally accessible superconducting qubit parameters.
-  invariants: The dimensionless dissipation alpha is fixed by the external resistor; the total charge-parity
-    symmetry of the junction constrains the operator content; the RG flow preserves the structure of the
-    transformed Hamiltonian under the unitary map.
+  objects: Resistively shunted Josephson junction Hamiltonian with charging energy
+    E_C, Josephson coupling E_J, dimensionless dissipation alpha = R_Q/R, and a bath
+    of harmonic oscillators representing the resistive environment.
+  unknown: The phase boundary (critical dissipation alpha_c) as a function of E_J/E_C,
+    and whether a true dissipative quantum phase transition exists or is absent in
+    the transmon regime.
+  constraints: Zero temperature; wideband condition E_C << hbar*W; the Josephson term
+    is a cosine of a phase operator; the dissipative bath is ohmic with spectral density
+    proportional to alpha.
+  objective: Determine whether the dc phase mobility mu flows to zero (superconducting)
+    or remains nonzero (insulating) under RG, and map the resulting phase diagram
+    in (alpha, E_J/E_C) space.
+  regime: Wideband transmon regime where E_C is much smaller than the bath bandwidth
+    W, corresponding to experimentally accessible superconducting qubit parameters.
+  invariants: The dimensionless dissipation alpha is fixed by the external resistor;
+    the total charge-parity symmetry of the junction constrains the operator content;
+    the RG flow preserves the structure of the transformed Hamiltonian under the unitary
+    map.
 failed_attempts:
 - approach: Boundary sine-Gordon model with capacitive term nu set to zero
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior work assumed the capacitive term nu proportional to 1/E_C was an irrelevant operator
-    in the RG sense and safely discarded it, reducing the model to the boundary sine-Gordon form; this
-    missed that nu is "dangerously irrelevant"—irrelevant at the UV scale but becoming relevant at low
-    energies through nonperturbative renormalization, which fundamentally changes the phase diagram.
+  why_it_failed: Prior work assumed the capacitive term nu proportional to 1/E_C was
+    an irrelevant operator in the RG sense and safely discarded it, reducing the model
+    to the boundary sine-Gordon form; this missed that nu is "dangerously irrelevant"—irrelevant
+    at the UV scale but becoming relevant at low energies through nonperturbative
+    renormalization, which fundamentally changes the phase diagram.
   span: s:013
 - approach: Perturbative renormalization group analysis with dimensional counting
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Standard perturbative RG analyses implicitly discarded the capacitance term based on
-    dimensional counting, concluding it vanishes at low energies; this led to the incorrect prediction
-    that the phase boundary is a vertical line at alpha=1 independent of E_J/E_C, failing to capture the
-    reentrant superconducting behavior in the high-resistance regime.
+  why_it_failed: Standard perturbative RG analyses implicitly discarded the capacitance
+    term based on dimensional counting, concluding it vanishes at low energies; this
+    led to the incorrect prediction that the phase boundary is a vertical line at
+    alpha=1 independent of E_J/E_C, failing to capture the reentrant superconducting
+    behavior in the high-resistance regime.
   span: s:008
 operator_interface:
   requires:
-  - A quantum many-body or impurity model with a continuous dissipative bath coupled to a discrete degree
-    of freedom
-  - A dimensionless coupling parameter that controls the bath strength relative to a quantum scale
+  - A quantum many-body or impurity model with a continuous dissipative bath coupled
+    to a discrete degree of freedom
+  - A dimensionless coupling parameter that controls the bath strength relative to
+    a quantum scale
   - A separation of energy scales (UV cutoff vs. low-energy physics) enabling RG treatment
-  - At least one coupling constant whose relevance under RG flow is ambiguous by naive dimensional analysis
+  - At least one coupling constant whose relevance under RG flow is ambiguous by naive
+    dimensional analysis
   produces:
-  - A corrected phase diagram in the full parameter space (not just the dissipation axis)
-  - Identification of dangerously irrelevant operators that alter IR fixed points despite vanishing at
-    tree level
-  - Nonmonotonic RG flow trajectories that can reverse phase assignment at intermediate scales
+  - A corrected phase diagram in the full parameter space (not just the dissipation
+    axis)
+  - Identification of dangerously irrelevant operators that alter IR fixed points
+    despite vanishing at tree level
+  - Nonmonotonic RG flow trajectories that can reverse phase assignment at intermediate
+    scales
   conflicts_with:
-  - Systems where the wideband condition is violated (cutoff energy below the charging scale), restoring
-    the naive monotonic RG prediction
-  - Models where the dangerous operator is genuinely irrelevant (no nonperturbative growth at low energies)
+  - Systems where the wideband condition is violated (cutoff energy below the charging
+    scale), restoring the naive monotonic RG prediction
+  - Models where the dangerous operator is genuinely irrelevant (no nonperturbative
+    growth at low energies)
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'Apply a nonperturbative renormalization group to a quantum impurity-bath system, retaining
-    a coupling term previously discarded by dimensional counting as irrelevant, and discover that its
-    nonperturbative growth under coarse-graining reverses the RG flow direction, producing a nonmonotonic
-    trajectory that changes the phase assignment predicted by the naive (truncated) RG.
+  abstract_form: 'Apply a nonperturbative renormalization group to a quantum impurity-bath
+    system, retaining a coupling term previously discarded by dimensional counting
+    as irrelevant, and discover that its nonperturbative growth under coarse-graining
+    reverses the RG flow direction, producing a nonmonotonic trajectory that changes
+    the phase assignment predicted by the naive (truncated) RG.
 
     '
-  before_state: 'A quantum system coupled to a dissipative environment, characterized by a dimensionless
-    coupling parameter and a secondary coupling whose relevance is ambiguous under naive dimensional analysis;
-    the naive RG predicts a sharp phase boundary at a fixed critical coupling, independent of the secondary
-    parameter.
+  before_state: 'A quantum system coupled to a dissipative environment, characterized
+    by a dimensionless coupling parameter and a secondary coupling whose relevance
+    is ambiguous under naive dimensional analysis; the naive RG predicts a sharp phase
+    boundary at a fixed critical coupling, independent of the secondary parameter.
 
     '
-  obstacle: 'A coupling term that is irrelevant at the ultraviolet fixed point by dimensional counting
-    is nonetheless "dangerously irrelevant"—its nonperturbative renormalization at intermediate energy
-    scales feeds back into the primary coupling''s flow equation, reversing the sign of the beta function
-    and creating a reentrant flow toward a different fixed point than the naive RG predicts.
+  obstacle: 'A coupling term that is irrelevant at the ultraviolet fixed point by
+    dimensional counting is nonetheless "dangerously irrelevant"—its nonperturbative
+    renormalization at intermediate energy scales feeds back into the primary coupling''s
+    flow equation, reversing the sign of the beta function and creating a reentrant
+    flow toward a different fixed point than the naive RG predicts.
 
     '
-  transformation: '(1) Apply a unitary transformation to the Hamiltonian that makes the dangerous coupling
-    explicit in the transformed operators. (2) Run a nonperturbative RG (NRG or FRG) that tracks the coupled
-    flow of both the primary and dangerous couplings simultaneously. (3) Identify the bifurcation in the
-    flow diagram where the dangerous coupling''s growth flips the sign of the primary coupling''s beta
+  transformation: '(1) Apply a unitary transformation to the Hamiltonian that makes
+    the dangerous coupling explicit in the transformed operators. (2) Run a nonperturbative
+    RG (NRG or FRG) that tracks the coupled flow of both the primary and dangerous
+    couplings simultaneously. (3) Identify the bifurcation in the flow diagram where
+    the dangerous coupling''s growth flips the sign of the primary coupling''s beta
     function, separating two distinct IR phases.
 
     '
-  invariant_exploited: 'The algebraic structure of the RG beta-function equations: even when the dangerous
-    coupling has negative scaling dimension (irrelevant at the UV fixed point), its nonlinear feedback
-    into the primary coupling''s flow equation can dominate at intermediate scales, exploiting the competition
-    between linear and nonlinear terms in the coupled ODE system.
+  invariant_exploited: 'The algebraic structure of the RG beta-function equations:
+    even when the dangerous coupling has negative scaling dimension (irrelevant at
+    the UV fixed point), its nonlinear feedback into the primary coupling''s flow
+    equation can dominate at intermediate scales, exploiting the competition between
+    linear and nonlinear terms in the coupled ODE system.
 
     '
-  cost_paid: 'Requires solving coupled nonlinear RG flow equations (either numerically via NRG with logarithmic
-    discretization or analytically via FRG with truncation), which is substantially more expensive than
-    the single-parameter RG of the naive theory; additionally requires identifying and retaining the dangerous
-    operator, which is invisible to perturbative dimensional analysis.
+  cost_paid: 'Requires solving coupled nonlinear RG flow equations (either numerically
+    via NRG with logarithmic discretization or analytically via FRG with truncation),
+    which is substantially more expensive than the single-parameter RG of the naive
+    theory; additionally requires identifying and retaining the dangerous operator,
+    which is invisible to perturbative dimensional analysis.
 
     '
   preconditions:
-  - The system must have a clear separation between a UV cutoff scale and the low-energy scale of interest
-    (wideband condition).
-  - The dangerous coupling must be expressible as a well-defined operator in the Hamiltonian after a suitable
-    unitary or canonical transformation.
-  - The RG flow must be tractable (either numerically or via controlled truncation) in the coupled space
-    of relevant and dangerously irrelevant operators.
+  - The system must have a clear separation between a UV cutoff scale and the low-energy
+    scale of interest (wideband condition).
+  - The dangerous coupling must be expressible as a well-defined operator in the Hamiltonian
+    after a suitable unitary or canonical transformation.
+  - The RG flow must be tractable (either numerically or via controlled truncation)
+    in the coupled space of relevant and dangerously irrelevant operators.
   failure_modes:
-  - If the UV cutoff is comparable to or smaller than the energy scale of the dangerous coupling, the
-    dangerous operator becomes a boundary condition rather than a flow parameter, and the naive monotonic
-    RG is restored.
-  - If the dangerous coupling is truly irrelevant (no nonperturbative growth), the nonmonotonic flow does
-    not materialize and the original phase boundary is correct.
-  - The FRG truncation may miss higher-order feedback terms if the dangerous coupling grows too strongly,
-    requiring benchmarking against NRG or exact methods.
+  - If the UV cutoff is comparable to or smaller than the energy scale of the dangerous
+    coupling, the dangerous operator becomes a boundary condition rather than a flow
+    parameter, and the naive monotonic RG is restored.
+  - If the dangerous coupling is truly irrelevant (no nonperturbative growth), the
+    nonmonotonic flow does not materialize and the original phase boundary is correct.
+  - The FRG truncation may miss higher-order feedback terms if the dangerous coupling
+    grows too strongly, requiring benchmarking against NRG or exact methods.
 sources:
 - id: ARXIV-2111.13710
-  title: Absence versus Presence of Dissipative Quantum Phase Transition in Josephson Junctions
+  title: Absence versus Presence of Dissipative Quantum Phase Transition in Josephson
+    Junctions
   url: https://arxiv.org/abs/2111.13710
 solves:
 - P-absence-versus-presence-of-dissipative-quantum-phase-tra
@@ -179,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

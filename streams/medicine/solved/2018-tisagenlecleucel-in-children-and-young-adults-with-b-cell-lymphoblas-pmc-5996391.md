@@ -12,149 +12,172 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ad213f999f2f76bb371d9ecfa0492758020026cf871e94eb43f997b090b8bb6b
-one_sentence_insight: A single infusion of autologous anti-CD19 CAR T cells with a 4-1BB costimulatory
-  domain achieves 81% MRD-negative remission in heavily pretreated pediatric relapsed B-cell ALL.
-the_trick: Lentiviral transduction of the patient's own T cells with a chimeric antigen receptor containing
-  a CD3-zeta activation domain plus a 4-1BB costimulatory domain enables robust in-vivo multi-log expansion
-  that is completely decoupled from the infused dose (r² < 0.001). This dose-independence allows a global
-  cryopreserved supply chain across 25 centers in 11 countries, and the 4-1BB domain sustains CAR T-cell
-  persistence for a median of 168 days (up to 617 days), enabling durable remission rather than a mere
-  bridge to transplant.
-counterfactual: Without the 4-1BB costimulatory domain — as in the CD28-domain CAR T-cell product KTE-C19
-  — CAR T cells became undetectable beyond 68 days, forcing most patients to serve as a bridge to allogeneic
-  transplantation rather than achieving durable remission from the CAR infusion alone. The dose-expansion
-  coupling would also reintroduce manufacturing bottlenecks that prevent scalable global distribution.
+one_sentence_insight: A single infusion of autologous anti-CD19 CAR T cells with a
+  4-1BB costimulatory domain achieves 81% MRD-negative remission in heavily pretreated
+  pediatric relapsed B-cell ALL.
+the_trick: Lentiviral transduction of the patient's own T cells with a chimeric antigen
+  receptor containing a CD3-zeta activation domain plus a 4-1BB costimulatory domain
+  enables robust in-vivo multi-log expansion that is completely decoupled from the
+  infused dose (r² < 0.001). This dose-independence allows a global cryopreserved
+  supply chain across 25 centers in 11 countries, and the 4-1BB domain sustains CAR
+  T-cell persistence for a median of 168 days (up to 617 days), enabling durable remission
+  rather than a mere bridge to transplant.
+counterfactual: Without the 4-1BB costimulatory domain — as in the CD28-domain CAR
+  T-cell product KTE-C19 — CAR T cells became undetectable beyond 68 days, forcing
+  most patients to serve as a bridge to allogeneic transplantation rather than achieving
+  durable remission from the CAR infusion alone. The dose-expansion coupling would
+  also reintroduce manufacturing bottlenecks that prevent scalable global distribution.
 enabling_conditions:
-- Lentiviral vector efficiently transduces autologous T cells ex vivo with a CD3-zeta plus 4-1BB CAR construct
-- Lymphodepleting chemotherapy (fludarabine-cyclophosphamide) creates immunological space for CAR T-cell
-  expansion
-- Cryopreservation and global distribution of leukapheresis product maintains viability and potency across
-  25 centers in 11 countries
-- Tocilizumab (IL-6 receptor antagonist) available for management of cytokine release syndrome
+- Lentiviral vector efficiently transduces autologous T cells ex vivo with a CD3-zeta
+  plus 4-1BB CAR construct
+- Lymphodepleting chemotherapy (fludarabine-cyclophosphamide) creates immunological
+  space for CAR T-cell expansion
+- Cryopreservation and global distribution of leukapheresis product maintains viability
+  and potency across 25 centers in 11 countries
+- Tocilizumab (IL-6 receptor antagonist) available for management of cytokine release
+  syndrome
 - CD19 antigen retained on leukemic B cells as a consistent target across patients
 problem_structure:
-  objects: Autologous T cells transduced with a lentiviral CAR construct (CD3-zeta + 4-1BB domains); leukemic
-    B-cell blasts expressing CD19; lymphodepleting chemotherapy agents; cytokine milieu (IL-6 and others)
-    mediating toxicity.
-  unknown: Whether a single infusion of cryopreserved, globally distributed CAR T cells achieves a durable
-    MRD-negative complete remission rate exceeding the pre-specified 20% null threshold, and whether CAR
-    T-cell persistence correlates with remission duration.
-  constraints: Patients are heavily pretreated (median 3 prior therapies, range 1-8) with high marrow
-    blast burden (median 74%); 61% have already relapsed after allogeneic transplant; all prior salvage
-    options are exhausted; CD19 must be expressed on target cells; lymphodepletion is required to create
-    space for engraftment.
-  objective: Maximize overall remission rate (complete remission or CR with incomplete hematologic recovery)
-    with MRD negativity, while maintaining manageable toxicity and demonstrating feasibility of a multicenter
-    global supply chain.
-  regime: Phase 2 single-cohort, heavily pretreated pediatric and young adult population (n=75) across
-    25 academic centers in 11 countries, with median follow-up of 13.1 months — a multicenter generalization
-    regime testing whether single-center results scale.
-  invariants: CD19 expression on leukemic blasts serves as the target antigen invariant; B-cell aplasia
-    in responders serves as a pharmacodynamic marker of ongoing CAR T-cell surveillance; the dose-expansion
-    relationship (or lack thereof) is invariant across a 2-log dose range.
+  objects: Autologous T cells transduced with a lentiviral CAR construct (CD3-zeta
+    + 4-1BB domains); leukemic B-cell blasts expressing CD19; lymphodepleting chemotherapy
+    agents; cytokine milieu (IL-6 and others) mediating toxicity.
+  unknown: Whether a single infusion of cryopreserved, globally distributed CAR T
+    cells achieves a durable MRD-negative complete remission rate exceeding the pre-specified
+    20% null threshold, and whether CAR T-cell persistence correlates with remission
+    duration.
+  constraints: Patients are heavily pretreated (median 3 prior therapies, range 1-8)
+    with high marrow blast burden (median 74%); 61% have already relapsed after allogeneic
+    transplant; all prior salvage options are exhausted; CD19 must be expressed on
+    target cells; lymphodepletion is required to create space for engraftment.
+  objective: Maximize overall remission rate (complete remission or CR with incomplete
+    hematologic recovery) with MRD negativity, while maintaining manageable toxicity
+    and demonstrating feasibility of a multicenter global supply chain.
+  regime: Phase 2 single-cohort, heavily pretreated pediatric and young adult population
+    (n=75) across 25 academic centers in 11 countries, with median follow-up of 13.1
+    months — a multicenter generalization regime testing whether single-center results
+    scale.
+  invariants: CD19 expression on leukemic blasts serves as the target antigen invariant;
+    B-cell aplasia in responders serves as a pharmacodynamic marker of ongoing CAR
+    T-cell surveillance; the dose-expansion relationship (or lack thereof) is invariant
+    across a 2-log dose range.
 failed_attempts:
 - approach: Conventional salvage chemotherapy (e.g., clofarabine)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Clofarabine achieved only a 20% response rate with a median overall survival of 13 weeks,
-    leaving the vast majority of relapsed or refractory patients without effective therapeutic options
-    in the heavily pretreated regime.
+  why_it_failed: Clofarabine achieved only a 20% response rate with a median overall
+    survival of 13 weeks, leaving the vast majority of relapsed or refractory patients
+    without effective therapeutic options in the heavily pretreated regime.
   span: s:029
 - approach: Bispecific antibody blinatumomab
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Blinatumomab achieved a 39% complete remission rate but only 20% MRD negativity and a
-    median overall survival of 7.5 months, indicating that the depth and durability of response were insufficient
-    for durable disease control in this population.
+  why_it_failed: Blinatumomab achieved a 39% complete remission rate but only 20%
+    MRD negativity and a median overall survival of 7.5 months, indicating that the
+    depth and durability of response were insufficient for durable disease control
+    in this population.
   span: s:029
 - approach: CD28-domain CAR T-cell product (KTE-C19)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: CAR T cells bearing the CD28 costimulatory domain showed persistence of only 68 days,
-    meaning patients could not achieve durable remission from the CAR infusion alone and instead required
-    allogeneic transplantation as a bridge, defeating the goal of a standalone cellular therapy.
+  why_it_failed: CAR T cells bearing the CD28 costimulatory domain showed persistence
+    of only 68 days, meaning patients could not achieve durable remission from the
+    CAR infusion alone and instead required allogeneic transplantation as a bridge,
+    defeating the goal of a standalone cellular therapy.
   span: s:030
 - approach: Single-center anti-CD19 CAR T-cell therapy (CHOP/UPenn)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior promising results came exclusively from a single academic center with on-site manufacture,
-    making it impossible to determine whether central manufacture, cryopreservation, and global distribution
-    could reproduce those efficacy and safety results at scale across diverse clinical sites.
+  why_it_failed: Prior promising results came exclusively from a single academic center
+    with on-site manufacture, making it impossible to determine whether central manufacture,
+    cryopreservation, and global distribution could reproduce those efficacy and safety
+    results at scale across diverse clinical sites.
   span: s:031
 operator_interface:
   requires:
-  - A stably expressed surface antigen on the target population that is essential to the target but dispensable
-    for the host
-  - Autologous effector cells capable of ex vivo genetic modification and subsequent in-vivo proliferation
-  - Prior immunosuppressive conditioning to create niche space for effector-cell engraftment and expansion
-  - A costimulatory domain conferring dose-independent proliferative capacity (decoupling input dose from
-    output magnitude)
+  - A stably expressed surface antigen on the target population that is essential
+    to the target but dispensable for the host
+  - Autologous effector cells capable of ex vivo genetic modification and subsequent
+    in-vivo proliferation
+  - Prior immunosuppressive conditioning to create niche space for effector-cell engraftment
+    and expansion
+  - A costimulatory domain conferring dose-independent proliferative capacity (decoupling
+    input dose from output magnitude)
   produces:
-  - A self-amplifying, persisting effector-cell population achieving deep (undetectable-target) clearance
-    of the target population
-  - A pharmacodynamic surrogate (loss of target-marker-positive cells) confirming ongoing effector surveillance
+  - A self-amplifying, persisting effector-cell population achieving deep (undetectable-target)
+    clearance of the target population
+  - A pharmacodynamic surrogate (loss of target-marker-positive cells) confirming
+    ongoing effector surveillance
   - A global cryopreserved supply chain decoupled from single-site manufacture
   conflicts_with:
-  - Target antigen loss or downregulation (antigen escape) enabling relapse despite persistent effector
-    cells
-  - Excessive effector-cell activation causing unmanageable systemic inflammatory cascade
-  - Prolonged effector-cell aplasia causing extended immunodeficiency window with opportunistic infection
-    risk
+  - Target antigen loss or downregulation (antigen escape) enabling relapse despite
+    persistent effector cells
+  - Excessive effector-cell activation causing unmanageable systemic inflammatory
+    cascade
+  - Prolonged effector-cell aplasia causing extended immunodeficiency window with
+    opportunistic infection risk
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Genetically re-engineer a host''s own effector population with a synthetic receptor
-    (activation domain + costimulatory domain) that redirects it to recognize and eliminate a specific
-    target population, then reinfuse the expanded population to achieve dose-independent, self-amplifying,
-    persistent target clearance.
+  abstract_form: 'Genetically re-engineer a host''s own effector population with a
+    synthetic receptor (activation domain + costimulatory domain) that redirects it
+    to recognize and eliminate a specific target population, then reinfuse the expanded
+    population to achieve dose-independent, self-amplifying, persistent target clearance.
 
     '
-  before_state: 'A target population has become refractory to all prior interventions; the host''s endogenous
-    effector cells exist but cannot recognize or eliminate the target due to absent or subdominant recognition
-    machinery.
+  before_state: 'A target population has become refractory to all prior interventions;
+    the host''s endogenous effector cells exist but cannot recognize or eliminate
+    the target due to absent or subdominant recognition machinery.
 
     '
-  obstacle: 'The target population is invisible or indistinguishable to the host''s native effector system,
-    and prior non-specific interventions have been exhausted; additionally, any effector population expanded
-    ex vivo must survive reinfusion, proliferate in vivo independent of input dose, and persist long enough
-    to achieve durable clearance rather than serving only as a bridge to an external intervention.
+  obstacle: 'The target population is invisible or indistinguishable to the host''s
+    native effector system, and prior non-specific interventions have been exhausted;
+    additionally, any effector population expanded ex vivo must survive reinfusion,
+    proliferate in vivo independent of input dose, and persist long enough to achieve
+    durable clearance rather than serving only as a bridge to an external intervention.
 
     '
-  transformation: 'Ex vivo, transduce autologous effector cells with a vector encoding a chimeric receptor
-    composed of (1) a recognition domain specific to a stably expressed target antigen and (2) a costimulatory
-    signaling domain that drives dose-independent multi-log in-vivo expansion. After lymphodepleting conditioning
-    to clear competing host lymphocytes, reinfuse the engineered cells as a single cryopreserved dose.
-    The costimulatory domain ensures that expansion magnitude is decoupled from input dose (r² ≈ 0 between
-    dose and expansion), enabling a standardized global supply chain.
+  transformation: 'Ex vivo, transduce autologous effector cells with a vector encoding
+    a chimeric receptor composed of (1) a recognition domain specific to a stably
+    expressed target antigen and (2) a costimulatory signaling domain that drives
+    dose-independent multi-log in-vivo expansion. After lymphodepleting conditioning
+    to clear competing host lymphocytes, reinfuse the engineered cells as a single
+    cryopreserved dose. The costimulatory domain ensures that expansion magnitude
+    is decoupled from input dose (r² ≈ 0 between dose and expansion), enabling a standardized
+    global supply chain.
 
     '
-  invariant_exploited: 'The target antigen is stably and constitutively expressed on the target population
-    but absent from all other host cell types, creating a clean binary recognition boundary. The costimulatory
-    domain exploits the host''s own antigen-driven proliferative feedback loop, converting a single infusion
-    into a self-amplifying population whose steady-state size is governed by in-vivo antigen availability
-    rather than input dose.
+  invariant_exploited: 'The target antigen is stably and constitutively expressed
+    on the target population but absent from all other host cell types, creating a
+    clean binary recognition boundary. The costimulatory domain exploits the host''s
+    own antigen-driven proliferative feedback loop, converting a single infusion into
+    a self-amplifying population whose steady-state size is governed by in-vivo antigen
+    availability rather than input dose.
 
     '
-  cost_paid: 'Requires lymphodepleting chemotherapy (immunosuppression cost), ex vivo genetic engineering
-    and cryopreserved manufacturing infrastructure, and incurs a substantial acute systemic inflammatory
-    response (cytokine release syndrome in ~77% of subjects) plus prolonged cytopenias (~37% beyond day
-    28) as collateral damage of massive in-vivo effector expansion.
+  cost_paid: 'Requires lymphodepleting chemotherapy (immunosuppression cost), ex vivo
+    genetic engineering and cryopreserved manufacturing infrastructure, and incurs
+    a substantial acute systemic inflammatory response (cytokine release syndrome
+    in ~77% of subjects) plus prolonged cytopenias (~37% beyond day 28) as collateral
+    damage of massive in-vivo effector expansion.
 
     '
   preconditions:
-  - Target population expresses a single, stable, essential surface antigen absent from critical healthy
-    tissue
+  - Target population expresses a single, stable, essential surface antigen absent
+    from critical healthy tissue
   - Host effector cells are viable for collection, ex vivo transduction, and reinfusion
-  - Lymphodepleting conditioning is feasible and does not eliminate the effector-cell niche before reinfusion
-  - Costimulatory domain selection provides sufficient in-vivo persistence (unlike activation-only or
-    short-persistence costimulatory domains)
+  - Lymphodepleting conditioning is feasible and does not eliminate the effector-cell
+    niche before reinfusion
+  - Costimulatory domain selection provides sufficient in-vivo persistence (unlike
+    activation-only or short-persistence costimulatory domains)
   failure_modes:
-  - Target population undergoes antigen loss or lineage switching (antigen escape), rendering the engineered
-    receptor blind and permitting relapse despite persistent effector cells
-  - Effector-cell expansion is insufficient or too transient to achieve deep clearance, reverting to a
-    bridge-to-transplant role
-  - Systemic inflammatory cascade exceeds management capacity (e.g., refractory cytokine release syndrome
-    or neurotoxicity with cerebral edema)
-  - Prolonged immunodeficiency from sustained effector-cell surveillance enables fatal opportunistic infections
+  - Target population undergoes antigen loss or lineage switching (antigen escape),
+    rendering the engineered receptor blind and permitting relapse despite persistent
+    effector cells
+  - Effector-cell expansion is insufficient or too transient to achieve deep clearance,
+    reverting to a bridge-to-transplant role
+  - Systemic inflammatory cascade exceeds management capacity (e.g., refractory cytokine
+    release syndrome or neurotoxicity with cerebral edema)
+  - Prolonged immunodeficiency from sustained effector-cell surveillance enables fatal
+    opportunistic infections
 sources:
 - id: PMC-5996391
   title: Tisagenlecleucel in Children and Young Adults with B-Cell Lymphoblastic Leukemia
@@ -200,6 +223,7 @@ provenance:
     exec_on: eng-08
     box: BoxC
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

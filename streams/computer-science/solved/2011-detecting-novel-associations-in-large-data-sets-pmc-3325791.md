@@ -12,129 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 472e86c040130f618bd5a343f7011b7293f72e8abafaf74a437a427c0a23d44c
-one_sentence_insight: MIC captures any association type by searching all grid partitions of a scatterplot
-  and normalizing mutual information, yielding a fair score between 0 and 1.
-the_trick: MIC draws grids of varying resolution on the scatterplot, computes the mutual information induced
-  by each grid, normalizes by log min{x,y}, and takes the maximum over all grids whose cell count stays
-  below a budget B = n^0.6. This normalization and maximization over grid dimensions is what makes the
-  score both general (captures any functional or non-functional relationship) and equitable (noisy linear
-  and noisy sinusoidal relationships with the same R² receive similar scores).
-counterfactual: Without grid-based normalization, raw mutual information estimators assign wildly different
-  scores to equally noisy relationships of different types—for example, 3.65 to a noiseless line but only
-  0.59 to a noiseless sinusoid—making fair comparison across relationship types impossible.
+one_sentence_insight: MIC captures any association type by searching all grid partitions
+  of a scatterplot and normalizing mutual information, yielding a fair score between
+  0 and 1.
+the_trick: MIC draws grids of varying resolution on the scatterplot, computes the
+  mutual information induced by each grid, normalizes by log min{x,y}, and takes the
+  maximum over all grids whose cell count stays below a budget B = n^0.6. This normalization
+  and maximization over grid dimensions is what makes the score both general (captures
+  any functional or non-functional relationship) and equitable (noisy linear and noisy
+  sinusoidal relationships with the same R² receive similar scores).
+counterfactual: Without grid-based normalization, raw mutual information estimators
+  assign wildly different scores to equally noisy relationships of different types—for
+  example, 3.65 to a noiseless line but only 0.59 to a noiseless sinusoid—making fair
+  comparison across relationship types impossible.
 enabling_conditions:
-- A grid-based partitioning scheme that can encapsulate arbitrary relationship shapes on a scatterplot
-- A normalization by log min{x,y} that maps all grid scores into the [0,1] range for fair cross-dimension
-  comparison
-- A resolution budget B = n^0.6 that keeps computation tractable while allowing sufficiently fine grids
+- A grid-based partitioning scheme that can encapsulate arbitrary relationship shapes
+  on a scatterplot
+- A normalization by log min{x,y} that maps all grid scores into the [0,1] range for
+  fair cross-dimension comparison
+- A resolution budget B = n^0.6 that keeps computation tractable while allowing sufficiently
+  fine grids
 - A dynamic programming algorithm that approximates the optimal grid search efficiently
 problem_structure:
-  objects: Pairs of real-valued variables from a dataset of n observations, scatterplots of those pairs,
-    grid partitions of the scatterplot domain, and the mutual information induced by each grid partition.
-  unknown: A single scalar statistic per variable pair that simultaneously satisfies generality (detects
-    all relationship types) and equitability (scores equally noisy relationships of different types equally).
-  constraints: The statistic must be symmetric, invariant under order-preserving axis transformations,
-    bounded in [0,1], and computable within a grid budget B = n^0.6 to remain tractable on large datasets.
-  objective: Maximize normalized mutual information over all grid resolutions (x,y) with xy < B, producing
-    a score that approaches R² for noisy functional relationships and equals 1 for noiseless deterministic
-    relationships.
-  regime: Finite-sample regime with n observations per variable pair, grid resolution scaling as n^0.6,
-    applied to high-dimensional datasets with tens of thousands of variable pairs.
-  invariants: MIC is symmetric in its two variables, invariant under any order-preserving transformation
-    of either axis, and always falls between 0 and 1 regardless of grid resolution or data distribution.
+  objects: Pairs of real-valued variables from a dataset of n observations, scatterplots
+    of those pairs, grid partitions of the scatterplot domain, and the mutual information
+    induced by each grid partition.
+  unknown: A single scalar statistic per variable pair that simultaneously satisfies
+    generality (detects all relationship types) and equitability (scores equally noisy
+    relationships of different types equally).
+  constraints: The statistic must be symmetric, invariant under order-preserving axis
+    transformations, bounded in [0,1], and computable within a grid budget B = n^0.6
+    to remain tractable on large datasets.
+  objective: Maximize normalized mutual information over all grid resolutions (x,y)
+    with xy < B, producing a score that approaches R² for noisy functional relationships
+    and equals 1 for noiseless deterministic relationships.
+  regime: Finite-sample regime with n observations per variable pair, grid resolution
+    scaling as n^0.6, applied to high-dimensional datasets with tens of thousands
+    of variable pairs.
+  invariants: MIC is symmetric in its two variables, invariant under any order-preserving
+    transformation of either axis, and always falls between 0 and 1 regardless of
+    grid resolution or data distribution.
 failed_attempts:
 - approach: Splines and regression estimators
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods are equitable across functional relationships but are not general—they
-    fail to detect many simple and important types of relationships that are not functional, such as superpositions
-    or non-monotonic associations.
+  why_it_failed: These methods are equitable across functional relationships but are
+    not general—they fail to detect many simple and important types of relationships
+    that are not functional, such as superpositions or non-monotonic associations.
   span: s:016
 - approach: Kraskov et al. mutual information estimator
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: At sample size 250, it assigns a score of 3.65 to a noiseless line but only 0.59 to a
-    noiseless sinusoid, and gives equivalent scores to a very noisy line (R²=0.35) and a much cleaner
-    sinusoid (R²=0.80), showing a strong preference for certain function types even at identical noise
-    levels.
+  why_it_failed: At sample size 250, it assigns a score of 3.65 to a noiseless line
+    but only 0.59 to a noiseless sinusoid, and gives equivalent scores to a very noisy
+    line (R²=0.35) and a much cleaner sinusoid (R²=0.80), showing a strong preference
+    for certain function types even at identical noise levels.
   span: s:017
-- approach: Maximal correlation, principal curve methods, distance correlation, and Spearman rank correlation
+- approach: Maximal correlation, principal curve methods, distance correlation, and
+    Spearman rank correlation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods detect broader classes of relationships than regression-based approaches
-    but are not equitable even in the basic case of functional relationships, making them impractical
-    for ranked data exploration where different relationship types compete.
+  why_it_failed: These methods detect broader classes of relationships than regression-based
+    approaches but are not equitable even in the basic case of functional relationships,
+    making them impractical for ranked data exploration where different relationship
+    types compete.
   span: s:017
 operator_interface:
   requires:
-  - A bivariate dataset of n real-valued pairs (x_i, y_i) with n sufficiently large for the grid budget
-    B = n^0.6 to admit meaningful resolutions
+  - A bivariate dataset of n real-valued pairs (x_i, y_i) with n sufficiently large
+    for the grid budget B = n^0.6 to admit meaningful resolutions
   - Variables must be continuous or ordinal so that grid binning on both axes is well-defined
-  - A computational budget allowing O(n^2) dynamic-programming grid search per resolution pair (x, y)
+  - A computational budget allowing O(n^2) dynamic-programming grid search per resolution
+    pair (x, y)
   produces:
-  - A symmetric scalar score in [0, 1] that is invariant under order-preserving axis transformations
-  - A characteristic matrix M whose entries m_{x,y} encode resolution-dependent normalized mutual information,
-    enabling visualization of association structure across grid scales
-  - Derived statistics (e.g., MAS for monotonicity, MIC − ρ² for non-linearity) characterizing association
-    type beyond mere detection
+  - A symmetric scalar score in [0, 1] that is invariant under order-preserving axis
+    transformations
+  - A characteristic matrix M whose entries m_{x,y} encode resolution-dependent normalized
+    mutual information, enabling visualization of association structure across grid
+    scales
+  - Derived statistics (e.g., MAS for monotonicity, MIC − ρ² for non-linearity) characterizing
+    association type beyond mere detection
   conflicts_with:
-  - When n is too small for B = n^0.6 to yield grids finer than 2×2, the score degenerates and cannot
-    distinguish relationship types
-  - When the relationship is non-functional and highly localized (e.g., a single outlier cluster), grid-based
-    mutual information may miss it due to coarse resolution at the budget cap
+  - When n is too small for B = n^0.6 to yield grids finer than 2×2, the score degenerates
+    and cannot distinguish relationship types
+  - When the relationship is non-functional and highly localized (e.g., a single outlier
+    cluster), grid-based mutual information may miss it due to coarse resolution at
+    the budget cap
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A bivariate association score is computed by exhaustively searching over all grid partitions
-    of a scatterplot at multiple resolutions, normalizing the induced mutual information at each resolution
-    by log min{x, y}, and taking the maximum over all grids within a sub-polynomial cell-count budget,
-    yielding a single scalar in [0, 1] that is simultaneously general across relationship types and equitable
-    in scoring.
+  abstract_form: 'A bivariate association score is computed by exhaustively searching
+    over all grid partitions of a scatterplot at multiple resolutions, normalizing
+    the induced mutual information at each resolution by log min{x, y}, and taking
+    the maximum over all grids within a sub-polynomial cell-count budget, yielding
+    a single scalar in [0, 1] that is simultaneously general across relationship types
+    and equitable in scoring.
 
     '
-  before_state: 'A set of n paired observations (x_i, y_i) with no known parametric relationship model;
-    the space of possible associations includes linear, nonlinear, functional, non-functional, monotonic,
-    periodic, and superposed forms, and no single existing statistic captures all of these while scoring
-    equally noisy relationships of different types comparably.
+  before_state: 'A set of n paired observations (x_i, y_i) with no known parametric
+    relationship model; the space of possible associations includes linear, nonlinear,
+    functional, non-functional, monotonic, periodic, and superposed forms, and no
+    single existing statistic captures all of these while scoring equally noisy relationships
+    of different types comparably.
 
     '
-  obstacle: 'Existing association statistics either fail generality (capturing only specific function
-    classes such as linear or monotonic) or fail equitability (assigning wildly different scores to equally
-    noisy relationships of different functional forms, e.g., scoring a noiseless line at 3.65 but a noiseless
-    sinusoid at 0.59 under the same estimator), making it impossible to fairly rank heterogeneous associations
+  obstacle: 'Existing association statistics either fail generality (capturing only
+    specific function classes such as linear or monotonic) or fail equitability (assigning
+    wildly different scores to equally noisy relationships of different functional
+    forms, e.g., scoring a noiseless line at 3.65 but a noiseless sinusoid at 0.59
+    under the same estimator), making it impossible to fairly rank heterogeneous associations
     in high-dimensional exploratory analysis.
 
     '
-  transformation: 'For each resolution pair (x, y) with xy < B = n^0.6, find the x-by-y grid partition
-    of the scatterplot that maximizes induced mutual information I_G; normalize to m_{x,y} = max{I_G}
-    / log min{x, y}; assemble the characteristic matrix M; extract MIC = max m_{x,y} over all valid (x,
-    y). A dynamic-programming algorithm approximates the optimal grid search efficiently.
+  transformation: 'For each resolution pair (x, y) with xy < B = n^0.6, find the x-by-y
+    grid partition of the scatterplot that maximizes induced mutual information I_G;
+    normalize to m_{x,y} = max{I_G} / log min{x, y}; assemble the characteristic matrix
+    M; extract MIC = max m_{x,y} over all valid (x, y). A dynamic-programming algorithm
+    approximates the optimal grid search efficiently.
 
     '
-  invariant_exploited: 'Order-preserving invariance of the scatterplot grid structure: any monotone reparameterization
-    of either axis maps grids to grids without changing cell occupancy counts, so the normalized mutual
-    information—and hence MIC—is invariant under order-preserving transformations of both variables.
+  invariant_exploited: 'Order-preserving invariance of the scatterplot grid structure:
+    any monotone reparameterization of either axis maps grids to grids without changing
+    cell occupancy counts, so the normalized mutual information—and hence MIC—is invariant
+    under order-preserving transformations of both variables.
 
     '
-  cost_paid: 'Computational cost of O(n^2) dynamic-programming grid search per resolution pair, with O(n^2
-    · B) total work where B = n^0.6; the DP approximates the true MIC over a restricted subset of grids,
-    so the score is an approximation rather than an exhaustive optimum; no closed-form distributional
-    guarantee for the null distribution of MIC under independence at finite n.
+  cost_paid: 'Computational cost of O(n^2) dynamic-programming grid search per resolution
+    pair, with O(n^2 · B) total work where B = n^0.6; the DP approximates the true
+    MIC over a restricted subset of grids, so the score is an approximation rather
+    than an exhaustive optimum; no closed-form distributional guarantee for the null
+    distribution of MIC under independence at finite n.
 
     '
   preconditions:
-  - Sample size n must be large enough that B = n^0.6 exceeds a minimal threshold (practically n ≳ 100)
-    for grid resolution to be informative
+  - Sample size n must be large enough that B = n^0.6 exceeds a minimal threshold
+    (practically n ≳ 100) for grid resolution to be informative
   - Both variables must be real-valued (or ordinal) so that axis binning is meaningful
-  - The relationship, if present, must be capturable by some grid partition at resolution below the budget
-    cap (i.e., not infinitely fine structure)
+  - The relationship, if present, must be capturable by some grid partition at resolution
+    below the budget cap (i.e., not infinitely fine structure)
   failure_modes:
-  - At very small n, the budget B = n^0.6 is too coarse, collapsing all resolutions to trivial grids and
-    destroying discriminative power
-  - Highly localized or sparse non-functional associations (e.g., a single anomalous cluster) may fall
-    below the resolution threshold and be missed
-  - The DP approximation may miss the true optimal grid for pathological data distributions, yielding
-    a slightly suboptimal MIC
-  - MIC detects association but does not distinguish correlation from causation or provide directionality
+  - At very small n, the budget B = n^0.6 is too coarse, collapsing all resolutions
+    to trivial grids and destroying discriminative power
+  - Highly localized or sparse non-functional associations (e.g., a single anomalous
+    cluster) may fall below the resolution threshold and be missed
+  - The DP approximation may miss the true optimal grid for pathological data distributions,
+    yielding a slightly suboptimal MIC
+  - MIC detects association but does not distinguish correlation from causation or
+    provide directionality
 sources:
 - id: PMC-3325791
   title: Detecting Novel Associations in Large Data Sets
@@ -178,6 +201,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

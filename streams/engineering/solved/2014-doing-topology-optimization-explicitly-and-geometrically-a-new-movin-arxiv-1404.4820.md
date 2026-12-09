@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1404.4820
 kind: solved_problem
-title: Doing Topology Optimization Explicitly and Geometrically—A New Moving Morphable Components Based
-  Framework
+title: Doing Topology Optimization Explicitly and Geometrically—A New Moving Morphable
+  Components Based Framework
 year: 2014
 streams:
 - engineering
@@ -13,135 +13,154 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 749c0ae1f84b6c69e198e3d1a32e4fe0a87fcecd9e4de7320af4a1fe10361672
-one_sentence_insight: Replacing millions of pixel densities with a handful of explicit geometric parameters
-  per rectangular component lets topology optimization converge fast and produce clean black-and-white
-  designs.
-the_trick: Each structural component is parameterized by a small set of explicit geometric variables—center
-  position, length, width, and rotation angle—so the optimizer manipulates shapes directly rather than
-  element densities. Topology changes emerge naturally when components overlap, merge, or vanish inside
-  one another, eliminating the need for penalization schemes or grey-element cleanup.
-counterfactual: Without explicit component parameterization, the designer remains trapped in a pixel-based
-  framework where mesh refinement explodes the variable count beyond 30,000 and grey intermediate densities
-  persist, preventing rapid convergence and producing designs disconnected from CAD workflows.
+one_sentence_insight: Replacing millions of pixel densities with a handful of explicit
+  geometric parameters per rectangular component lets topology optimization converge
+  fast and produce clean black-and-white designs.
+the_trick: Each structural component is parameterized by a small set of explicit geometric
+  variables—center position, length, width, and rotation angle—so the optimizer manipulates
+  shapes directly rather than element densities. Topology changes emerge naturally
+  when components overlap, merge, or vanish inside one another, eliminating the need
+  for penalization schemes or grey-element cleanup.
+counterfactual: Without explicit component parameterization, the designer remains
+  trapped in a pixel-based framework where mesh refinement explodes the variable count
+  beyond 30,000 and grey intermediate densities persist, preventing rapid convergence
+  and producing designs disconnected from CAD workflows.
 enabling_conditions:
-- Extended Finite Element Method (XFEM) on a fixed background mesh so that structural boundaries described
-  by level-set functions are handled without global remeshing.
-- Self-adjoint property of compliance minimization, which makes adjoint sensitivities with respect to
-  geometric parameters straightforward to compute.
-- Use of weak-material background to maintain mechanical interactions between components before they merge
-  into the final structure.
+- Extended Finite Element Method (XFEM) on a fixed background mesh so that structural
+  boundaries described by level-set functions are handled without global remeshing.
+- Self-adjoint property of compliance minimization, which makes adjoint sensitivities
+  with respect to geometric parameters straightforward to compute.
+- Use of weak-material background to maintain mechanical interactions between components
+  before they merge into the final structure.
 problem_structure:
-  objects: A bounded 2D design domain discretized by a fixed uniform bilinear quadrilateral finite-element
-    mesh, populated by a finite set of rectangular components each described by explicit level-set functions.
-  unknown: The geometric parameters of each component—center coordinates, length, width, and rotation
-    angle—which collectively determine the material layout and topology of the final structure.
-  constraints: A prescribed volume fraction of material must be respected; the structure must remain connected
-    and mechanically viable under the applied loads and boundary conditions.
-  objective: Minimize structural compliance (maximize stiffness) subject to the volume constraint, using
-    the Method of Moving Asymptotes as the optimizer.
-  regime: 2D linear-elastic plane-stress regime with moderate mesh resolution; the method targets problems
-    where pixel-based approaches suffer from tens of thousands of design variables.
-  invariants: Total material volume is conserved at the constraint boundary; the union of all component
-    regions defines the structural topology, and components that fully overlap are absorbed without changing
-    the physical domain.
+  objects: A bounded 2D design domain discretized by a fixed uniform bilinear quadrilateral
+    finite-element mesh, populated by a finite set of rectangular components each
+    described by explicit level-set functions.
+  unknown: The geometric parameters of each component—center coordinates, length,
+    width, and rotation angle—which collectively determine the material layout and
+    topology of the final structure.
+  constraints: A prescribed volume fraction of material must be respected; the structure
+    must remain connected and mechanically viable under the applied loads and boundary
+    conditions.
+  objective: Minimize structural compliance (maximize stiffness) subject to the volume
+    constraint, using the Method of Moving Asymptotes as the optimizer.
+  regime: 2D linear-elastic plane-stress regime with moderate mesh resolution; the
+    method targets problems where pixel-based approaches suffer from tens of thousands
+    of design variables.
+  invariants: Total material volume is conserved at the constraint boundary; the union
+    of all component regions defines the structural topology, and components that
+    fully overlap are absorbed without changing the physical domain.
 failed_attempts:
 - approach: Variable-density SIMP (Solid Isotropic Material with Penalization) method
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Filling the entire design domain with element-wise density variables causes the number
-    of design variables to scale with mesh resolution, reaching tens of thousands or even one million
-    for fine meshes, which overwhelms optimization algorithms and produces persistent grey elements that
-    slow convergence.
+  why_it_failed: Filling the entire design domain with element-wise density variables
+    causes the number of design variables to scale with mesh resolution, reaching
+    tens of thousands or even one million for fine meshes, which overwhelms optimization
+    algorithms and produces persistent grey elements that slow convergence.
   span: s:005
 - approach: Node-based level-set method
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Discretizing the domain into finite elements and using nodal values of a level-set function
-    as design variables suffers from the same dimensional explosion as pixel-based methods, and its implicit
-    geometry representation is incompatible with explicit CAD modeling systems used in downstream design.
+  why_it_failed: Discretizing the domain into finite elements and using nodal values
+    of a level-set function as design variables suffers from the same dimensional
+    explosion as pixel-based methods, and its implicit geometry representation is
+    incompatible with explicit CAD modeling systems used in downstream design.
   span: s:005
 operator_interface:
   requires:
-  - A design domain where the feasible region can be covered by a finite union of parametric primitive
-    shapes (rectangles, ellipsoids, etc.)
-  - A fixed background mesh (or grid) on which field equations are solved independently of geometry boundaries
-  - An objective functional whose sensitivity to geometric parameters can be computed via a self-adjoint
-    or adjoint field problem
-  - A volume or resource constraint expressible as a smooth function of the geometric parameters
+  - A design domain where the feasible region can be covered by a finite union of
+    parametric primitive shapes (rectangles, ellipsoids, etc.)
+  - A fixed background mesh (or grid) on which field equations are solved independently
+    of geometry boundaries
+  - An objective functional whose sensitivity to geometric parameters can be computed
+    via a self-adjoint or adjoint field problem
+  - A volume or resource constraint expressible as a smooth function of the geometric
+    parameters
   produces:
   - A pure black-and-white (binary) material layout with no intermediate-density artifacts
-  - A compact parameterization of the optimal topology using O(10^1–10^2) design variables instead of
-    O(10^4–10^6)
-  - An explicit geometric representation directly consumable by downstream CAD or manufacturing pipelines
+  - A compact parameterization of the optimal topology using O(10^1–10^2) design variables
+    instead of O(10^4–10^6)
+  - An explicit geometric representation directly consumable by downstream CAD or
+    manufacturing pipelines
   conflicts_with:
-  - Problems requiring sub-element-resolution boundary features finer than the primitive shape vocabulary
-  - Topologies whose optimal connectivity demands more components than the chosen finite set can represent
-  - Scenarios where a small parameter perturbation causes a discontinuous topology change, destabilizing
-    gradient-based optimizers
+  - Problems requiring sub-element-resolution boundary features finer than the primitive
+    shape vocabulary
+  - Topologies whose optimal connectivity demands more components than the chosen
+    finite set can represent
+  - Scenarios where a small parameter perturbation causes a discontinuous topology
+    change, destabilizing gradient-based optimizers
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: dimension_collapsing_reparameterization
-  abstract_form: 'Replace a high-dimensional element-wise density field (one variable per discretization
-    cell) with a low-dimensional parametric representation in which a finite set of explicit geometric
-    primitives—each described by a small number of continuous shape parameters—collectively define the
-    feasible region as their union, so that topology change is achieved by primitive overlap and merging
-    rather than by penalized material deletion.
+  abstract_form: 'Replace a high-dimensional element-wise density field (one variable
+    per discretization cell) with a low-dimensional parametric representation in which
+    a finite set of explicit geometric primitives—each described by a small number
+    of continuous shape parameters—collectively define the feasible region as their
+    union, so that topology change is achieved by primitive overlap and merging rather
+    than by penalized material deletion.
 
     '
-  before_state: 'A design domain discretized into N cells, each carrying a continuous density variable
-    in [0,1], yielding O(N) design variables that grow with mesh refinement; intermediate densities (grey
-    elements) persist and require penalization schemes to approach a binary solution.
+  before_state: 'A design domain discretized into N cells, each carrying a continuous
+    density variable in [0,1], yielding O(N) design variables that grow with mesh
+    refinement; intermediate densities (grey elements) persist and require penalization
+    schemes to approach a binary solution.
 
     '
-  obstacle: 'The curse of dimensionality: as mesh resolution increases, the number of design variables
-    explodes beyond the tractability of gradient-based optimizers, while intermediate-density artifacts
-    slow or prevent convergence to a clean binary layout.
+  obstacle: 'The curse of dimensionality: as mesh resolution increases, the number
+    of design variables explodes beyond the tractability of gradient-based optimizers,
+    while intermediate-density artifacts slow or prevent convergence to a clean binary
+    layout.
 
     '
-  transformation: 'Reparameterize the design space from element-wise densities to a finite set of explicit
-    geometric primitives, each defined by a small tuple of continuous parameters (position, extent, orientation).
-    The material region is the union of all primitive regions, each described by its own signed-distance
-    or level-set function. Topology change occurs when primitives overlap, merge, or vanish under another
-    primitive''s coverage, eliminating the need for density penalization.
+  transformation: 'Reparameterize the design space from element-wise densities to
+    a finite set of explicit geometric primitives, each defined by a small tuple of
+    continuous parameters (position, extent, orientation). The material region is
+    the union of all primitive regions, each described by its own signed-distance
+    or level-set function. Topology change occurs when primitives overlap, merge,
+    or vanish under another primitive''s coverage, eliminating the need for density
+    penalization.
 
     '
-  invariant_exploited: 'The union-of-sets representation is invariant under refinement of the background
-    analysis mesh: the geometric description remains exact and low-dimensional regardless of mesh density,
-    because the primitives are defined by continuous parameters, not by cell indices. The self-adjoint
-    property of compliance-type objectives further allows sensitivities to be computed from a single field
-    solve.
+  invariant_exploited: 'The union-of-sets representation is invariant under refinement
+    of the background analysis mesh: the geometric description remains exact and low-dimensional
+    regardless of mesh density, because the primitives are defined by continuous parameters,
+    not by cell indices. The self-adjoint property of compliance-type objectives further
+    allows sensitivities to be computed from a single field solve.
 
     '
-  cost_paid: '(1) The finite set of primitives limits the topological complexity of the representable
-    design space—optimal solutions requiring more distinct features than the number of primitives cannot
-    be captured. (2) A small change in a primitive''s parameters can cause a discrete jump in topology
-    (a component merging or splitting), requiring small optimization step sizes and potentially slowing
-    convergence. (3) A weak-material background is needed to mediate interactions between primitives before
-    the final structure emerges. (4) Extension to 3D requires additional primitive types and parameter
-    dimensions not addressed in the base formulation.
+  cost_paid: '(1) The finite set of primitives limits the topological complexity of
+    the representable design space—optimal solutions requiring more distinct features
+    than the number of primitives cannot be captured. (2) A small change in a primitive''s
+    parameters can cause a discrete jump in topology (a component merging or splitting),
+    requiring small optimization step sizes and potentially slowing convergence. (3)
+    A weak-material background is needed to mediate interactions between primitives
+    before the final structure emerges. (4) Extension to 3D requires additional primitive
+    types and parameter dimensions not addressed in the base formulation.
 
     '
   preconditions:
-  - The design domain must be coverable by a finite union of the chosen primitive shape family
-  - The governing field equations must be solvable on a fixed background mesh with boundary handling (e.g.,
-    XFEM enrichment)
-  - The objective must admit an adjoint or self-adjoint sensitivity computation with respect to geometric
-    parameters
-  - The number of primitives must be chosen a priori or adaptively, bounding the achievable topological
-    complexity
+  - The design domain must be coverable by a finite union of the chosen primitive
+    shape family
+  - The governing field equations must be solvable on a fixed background mesh with
+    boundary handling (e.g., XFEM enrichment)
+  - The objective must admit an adjoint or self-adjoint sensitivity computation with
+    respect to geometric parameters
+  - The number of primitives must be chosen a priori or adaptively, bounding the achievable
+    topological complexity
   failure_modes:
-  - Optimal topology requires more distinct connected components or features than the finite primitive
-    set can represent, leading to suboptimal designs
-  - Discontinuous topology changes (merging/splitting of primitives) create non-smooth objective landscapes
-    that stall gradient-based optimizers
-  - Initial placement of primitives strongly influences the converged topology, creating sensitivity to
-    initialization
-  - Sub-primitive-scale geometric features (e.g., thin hinges, fillets) cannot be resolved by the primitive
-    vocabulary
+  - Optimal topology requires more distinct connected components or features than
+    the finite primitive set can represent, leading to suboptimal designs
+  - Discontinuous topology changes (merging/splitting of primitives) create non-smooth
+    objective landscapes that stall gradient-based optimizers
+  - Initial placement of primitives strongly influences the converged topology, creating
+    sensitivity to initialization
+  - Sub-primitive-scale geometric features (e.g., thin hinges, fillets) cannot be
+    resolved by the primitive vocabulary
 sources:
 - id: ARXIV-1404.4820
-  title: Doing Topology Optimization Explicitly and Geometrically—A New Moving Morphable Components Based
-    Framework
+  title: Doing Topology Optimization Explicitly and Geometrically—A New Moving Morphable
+    Components Based Framework
   url: https://doi.org/10.1115/1.4027609
 solves:
 - P-doing-topology-optimization-explicitly-and-geometrically
@@ -184,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

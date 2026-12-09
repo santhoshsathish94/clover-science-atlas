@@ -12,124 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 99bfd755d949b29956f9d8fc6d60ee5e9b7b54e44ac950b10e685a5a828e1b4d
-one_sentence_insight: Cooper and Herskovits showed that the joint probability of a network structure and
-  a database factors into a closed-form product of local factorial-based scoring terms, enabling efficient
-  structure search.
-the_trick: By assuming a uniform prior over conditional probabilities and conditional independence of
-  data cases, the high-dimensional integral over continuous parameters collapses into a tractable product
-  of factorials of observed count statistics. This decomposition lets each node's parent set be scored
-  independently, reducing the global structure search to a greedy local procedure (K2) that runs in polynomial
+one_sentence_insight: Cooper and Herskovits showed that the joint probability of a
+  network structure and a database factors into a closed-form product of local factorial-based
+  scoring terms, enabling efficient structure search.
+the_trick: By assuming a uniform prior over conditional probabilities and conditional
+  independence of data cases, the high-dimensional integral over continuous parameters
+  collapses into a tractable product of factorials of observed count statistics. This
+  decomposition lets each node's parent set be scored independently, reducing the
+  global structure search to a greedy local procedure (K2) that runs in polynomial
   time given a fixed node ordering.
-counterfactual: Without the Bayesian decomposition and uniform-prior assumption, scoring any single candidate
-  structure would require integrating over the full continuous parameter space, making even individual
-  evaluations intractable for moderate-sized networks.
+counterfactual: Without the Bayesian decomposition and uniform-prior assumption, scoring
+  any single candidate structure would require integrating over the full continuous
+  parameter space, making even individual evaluations intractable for moderate-sized
+  networks.
 enabling_conditions:
 - All variables in the domain are captured by the network (Assumption 1)
-- Cases are conditionally independent given the structure and parameters (Assumption 2)
+- Cases are conditionally independent given the structure and parameters (Assumption
+  2)
 - No missing values in the database (Assumption 3, with extension provided)
 - Uniform prior over conditional probabilities given the structure (Assumption 4)
 problem_structure:
-  objects: A directed acyclic graph (DAG) B_s over n discrete variables, augmented by conditional probability
-    parameters B_e, forming a belief network B = (B_s, B_e). A database D of m cases, each specifying
-    values for all variables.
-  unknown: The most probable network structure B_s given the database D, i.e., argmax_{B_s} P(B_s | D),
-    and the conditional probability parameters θ_ijk for each variable given each parent configuration.
-  constraints: The structure must be a DAG (no cycles). Each variable has at most u parents (user-specified
-    bound). A fixed node ordering is imposed for the greedy search. Variables are discrete with known
-    finite value sets.
-  objective: Maximize the posterior probability P(B_s | D) over all candidate DAG structures, equivalently
-    maximize the joint P(B_s, D) under uniform structure priors.
-  regime: Finite-sample regime with discrete variables; the number of database cases m must be large relative
-    to the number of parent configurations q_i · r_i for each node to yield reliable count statistics.
-  invariants: The local score g(i, π_i) decomposes additively over parent configurations. The Bayes estimator
-    (N_ijk + 1)/(N_ij + r_i) always sums to 1 across all values of a variable for any fixed parent configuration,
-    preserving probability normalization.
+  objects: A directed acyclic graph (DAG) B_s over n discrete variables, augmented
+    by conditional probability parameters B_e, forming a belief network B = (B_s,
+    B_e). A database D of m cases, each specifying values for all variables.
+  unknown: The most probable network structure B_s given the database D, i.e., argmax_{B_s}
+    P(B_s | D), and the conditional probability parameters θ_ijk for each variable
+    given each parent configuration.
+  constraints: The structure must be a DAG (no cycles). Each variable has at most
+    u parents (user-specified bound). A fixed node ordering is imposed for the greedy
+    search. Variables are discrete with known finite value sets.
+  objective: Maximize the posterior probability P(B_s | D) over all candidate DAG
+    structures, equivalently maximize the joint P(B_s, D) under uniform structure
+    priors.
+  regime: Finite-sample regime with discrete variables; the number of database cases
+    m must be large relative to the number of parent configurations q_i · r_i for
+    each node to yield reliable count statistics.
+  invariants: The local score g(i, π_i) decomposes additively over parent configurations.
+    The Bayes estimator (N_ijk + 1)/(N_ij + r_i) always sums to 1 across all values
+    of a variable for any fixed parent configuration, preserving probability normalization.
 failed_attempts:
 - approach: Exhaustive enumeration of all candidate DAG structures
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The space of possible DAG structures over n variables grows as 2^(n(n-1)/2), making exhaustive
-    enumeration infeasible even for moderate n, as the number of candidate structures explodes combinatorially.
+  why_it_failed: The space of possible DAG structures over n variables grows as 2^(n(n-1)/2),
+    making exhaustive enumeration infeasible even for moderate n, as the number of
+    candidate structures explodes combinatorially.
   span: s:012
-- approach: Direct computation of P(B_s, D) by integrating over continuous parameters B_e
+- approach: Direct computation of P(B_s, D) by integrating over continuous parameters
+    B_e
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Computing the joint probability naively requires evaluating a high-dimensional integral
-    over the continuous conditional-probability parameter space (equation 3), which is computationally
-    intractable for any non-trivial network size.
+  why_it_failed: Computing the joint probability naively requires evaluating a high-dimensional
+    integral over the continuous conditional-probability parameter space (equation
+    3), which is computationally intractable for any non-trivial network size.
   span: s:006
 - approach: Prior progress on belief-network theory and inference given known structure
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Researchers had developed the formal theory of belief networks and efficient inference
-    algorithms given a known structure, but lacked a principled scoring function to identify which structure
-    best explains the data, leaving the structure-learning problem unsolved.
+  why_it_failed: Researchers had developed the formal theory of belief networks and
+    efficient inference algorithms given a known structure, but lacked a principled
+    scoring function to identify which structure best explains the data, leaving the
+    structure-learning problem unsolved.
   span: s:004
 operator_interface:
   requires:
-  - A finite discrete dataset of conditionally independent cases over a fixed variable set
+  - A finite discrete dataset of conditionally independent cases over a fixed variable
+    set
   - A specified node ordering and an upper bound on parent-set cardinality
   - A uniform (or Dirichlet-conjugate) prior over the continuous parameter space
   produces:
-  - A closed-form polynomial-time-computable score for any candidate structure decomposable into per-variable
-    local terms
+  - A closed-form polynomial-time-computable score for any candidate structure decomposable
+    into per-variable local terms
   - A Laplace-smoothed posterior estimator for each conditional probability parameter
   conflicts_with:
   - Continuous or mixed-type variables without discretization or parametric extension
-  - Problems where the globally optimal structure is required (greedy search yields only local optima)
-  - Settings where the node ordering is unknown or highly contested (ordering strongly biases the greedy
-    result)
+  - Problems where the globally optimal structure is required (greedy search yields
+    only local optima)
+  - Settings where the node ordering is unknown or highly contested (ordering strongly
+    biases the greedy result)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A joint score over a combinatorial structure and continuous parameters is reduced to
-    a closed-form product of local per-component scoring terms by exploiting a conjugate prior that collapses
-    a high-dimensional integral into a ratio of factorials, enabling greedy search over the combinatorial
-    space in polynomial time.
+  abstract_form: 'A joint score over a combinatorial structure and continuous parameters
+    is reduced to a closed-form product of local per-component scoring terms by exploiting
+    a conjugate prior that collapses a high-dimensional integral into a ratio of factorials,
+    enabling greedy search over the combinatorial space in polynomial time.
 
     '
-  before_state: 'A combinatorial search space of size exponential in the number of components, each candidate
-    augmented by a continuous parameter vector whose marginal likelihood requires a high-dimensional integral
-    over the parameter space.
+  before_state: 'A combinatorial search space of size exponential in the number of
+    components, each candidate augmented by a continuous parameter vector whose marginal
+    likelihood requires a high-dimensional integral over the parameter space.
 
     '
-  obstacle: 'The joint probability of a candidate structure and observed data involves an intractable
-    integral over a continuous parameter space of growing dimension, and the number of candidate structures
-    grows super-exponentially, making exhaustive evaluation infeasible.
+  obstacle: 'The joint probability of a candidate structure and observed data involves
+    an intractable integral over a continuous parameter space of growing dimension,
+    and the number of candidate structures grows super-exponentially, making exhaustive
+    evaluation infeasible.
 
     '
-  transformation: 'Impose a conjugate prior (uniform over the simplex) on the continuous parameters so
-    that the integral over the parameter space collapses analytically into a product of local factorial-ratio
-    terms, one per component and per local configuration. This decomposes the global score into a sum
-    of independent per-component scores, each computable in closed form from count statistics alone. Then
-    apply greedy sequential search over the combinatorial structure using the local score as the evaluation
-    function.
+  transformation: 'Impose a conjugate prior (uniform over the simplex) on the continuous
+    parameters so that the integral over the parameter space collapses analytically
+    into a product of local factorial-ratio terms, one per component and per local
+    configuration. This decomposes the global score into a sum of independent per-component
+    scores, each computable in closed form from count statistics alone. Then apply
+    greedy sequential search over the combinatorial structure using the local score
+    as the evaluation function.
 
     '
-  invariant_exploited: 'The conjugacy between the multinomial likelihood and the Dirichlet (uniform) prior
-    guarantees that the parameter-space integral factorizes exactly into local terms, eliminating the
-    need for numerical integration or approximation over the continuous parameters.
+  invariant_exploited: 'The conjugacy between the multinomial likelihood and the Dirichlet
+    (uniform) prior guarantees that the parameter-space integral factorizes exactly
+    into local terms, eliminating the need for numerical integration or approximation
+    over the continuous parameters.
 
     '
-  cost_paid: '(1) The uniform-prior assumption is a strong modeling commitment that may not reflect true
-    prior knowledge; (2) greedy search over the combinatorial structure is sensitive to node ordering
-    and can converge to local optima, paying a search-quality cost for polynomial-time tractability; (3)
-    the decomposition into local terms is exact only under the stated independence and completeness assumptions,
-    so model misspecification propagates without correction.
+  cost_paid: '(1) The uniform-prior assumption is a strong modeling commitment that
+    may not reflect true prior knowledge; (2) greedy search over the combinatorial
+    structure is sensitive to node ordering and can converge to local optima, paying
+    a search-quality cost for polynomial-time tractability; (3) the decomposition
+    into local terms is exact only under the stated independence and completeness
+    assumptions, so model misspecification propagates without correction.
 
     '
   preconditions:
   - Variables are discrete with a known finite value set
   - Cases are conditionally independent given the structure and parameters
-  - A conjugate prior (uniform or Dirichlet) is acceptable over the continuous parameter space
-  - A node ordering (or ordering heuristic) is available to enable greedy sequential search
+  - A conjugate prior (uniform or Dirichlet) is acceptable over the continuous parameter
+    space
+  - A node ordering (or ordering heuristic) is available to enable greedy sequential
+    search
   failure_modes:
-  - Greedy search converges to a local optimum in the combinatorial structure space, especially when the
-    node ordering is poor
-  - The uniform-prior assumption is violated, biasing the closed-form score and the resulting structure
-    selection
-  - Continuous or mixed-type variables require discretization or parametric extension, breaking the exact
-    factorial collapse
-  - Missing data handled by substitution introduces additional approximation error in the count statistics
+  - Greedy search converges to a local optimum in the combinatorial structure space,
+    especially when the node ordering is poor
+  - The uniform-prior assumption is violated, biasing the closed-form score and the
+    resulting structure selection
+  - Continuous or mixed-type variables require discretization or parametric extension,
+    breaking the exact factorial collapse
+  - Missing data handled by substitution introduces additional approximation error
+    in the count statistics
 sources:
 - id: W2008906462
   title: A Bayesian Method for the Induction of Probabilistic Networks from Data
@@ -173,6 +191,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

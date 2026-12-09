@@ -12,118 +12,135 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 0033b0ab4a01e1ba52ad7ca41fac04798fcc141e13dbc522f9e80ad1b977dcee
-one_sentence_insight: Any Laurent series solving a linear iterative functional equation with a rational
-  substitution map is either rational or differentially transcendental, with no intermediate D-finite
-  case.
-the_trick: The proof uses Becker's classification of rational maps R for which a rational conjugacy m(t)
-  exists with R(m(t)) = m(t^d), reducing those exceptional cases to already-solved Mahler equations. For
-  all remaining R, the authors show that solutions of the iterative logarithmic equation y(R(t)) = R'(t)·y(t)
-  are differentially transcendental over ℂ(t), providing a Galois-theoretic backbone that forces the original
-  solution into a rigid rational-or-transcendental dichotomy.
-counterfactual: Without the differential Galois-theoretic machinery, one would need to rule out D-finiteness
-  via coefficient asymptotics or singularity analysis, which fails for many combinatorially natural generating
-  functions whose asymptotics are too regular or whose singularity structure is opaque.
+one_sentence_insight: Any Laurent series solving a linear iterative functional equation
+  with a rational substitution map is either rational or differentially transcendental,
+  with no intermediate D-finite case.
+the_trick: The proof uses Becker's classification of rational maps R for which a rational
+  conjugacy m(t) exists with R(m(t)) = m(t^d), reducing those exceptional cases to
+  already-solved Mahler equations. For all remaining R, the authors show that solutions
+  of the iterative logarithmic equation y(R(t)) = R'(t)·y(t) are differentially transcendental
+  over ℂ(t), providing a Galois-theoretic backbone that forces the original solution
+  into a rigid rational-or-transcendental dichotomy.
+counterfactual: Without the differential Galois-theoretic machinery, one would need
+  to rule out D-finiteness via coefficient asymptotics or singularity analysis, which
+  fails for many combinatorially natural generating functions whose asymptotics are
+  too regular or whose singularity structure is opaque.
 enabling_conditions:
 - R(t) ∈ ℂ(t) with R(0) = 0 and R'(0) ∈ {0, 1, roots of unity}
 - No iterate R^{∘n} equals the identity map
-- Becker's classification available to identify and reduce exceptional Mahler-type conjugacies
-- Differential transcendence of iterative logarithmic equation solutions established for non-exceptional
-  R
+- Becker's classification available to identify and reduce exceptional Mahler-type
+  conjugacies
+- Differential transcendence of iterative logarithmic equation solutions established
+  for non-exceptional R
 problem_structure:
-  objects: Laurent series f ∈ ℂ((t)) and rational substitution maps R(t) ∈ ℂ(t) with R(0) = 0, along with
-    rational coefficient functions a(t), b(t) ∈ ℂ(t) defining the iterative functional equation f(R(t))
-    = a(t)·f(t) + b(t).
-  unknown: Whether a given solution f is rational (or algebraic in the multiplicative case) or differentially
-    transcendental over ℂ(t)—i.e., which side of the dichotomy it falls on.
-  constraints: 'R must satisfy condition (ℛ): R(0) = 0, R''(0) ∈ {0, 1, roots of unity}, and no iterate
-    of R equals the identity. The equation must be linear in f (no nonlinear terms in f itself).'
-  objective: 'Prove a dichotomy theorem: every solution f is either rational (or algebraic) or differentially
-    transcendental, ruling out intermediate D-finite behavior.'
-  regime: Formal power series / Laurent series regime over ℂ; no asymptotic or analytic continuation assumptions
-    needed—the result is purely algebraic-differential.
-  invariants: The differential transcendence degree of the field extension ℂ(t) ⊂ ℂ⟨f⟩ is either 0 (rational/algebraic)
-    or maximal (transcendental); the iterative logarithmic equation's solution space provides a Galois-theoretic
-    invariant preserved under composition with R.
+  objects: Laurent series f ∈ ℂ((t)) and rational substitution maps R(t) ∈ ℂ(t) with
+    R(0) = 0, along with rational coefficient functions a(t), b(t) ∈ ℂ(t) defining
+    the iterative functional equation f(R(t)) = a(t)·f(t) + b(t).
+  unknown: Whether a given solution f is rational (or algebraic in the multiplicative
+    case) or differentially transcendental over ℂ(t)—i.e., which side of the dichotomy
+    it falls on.
+  constraints: 'R must satisfy condition (ℛ): R(0) = 0, R''(0) ∈ {0, 1, roots of unity},
+    and no iterate of R equals the identity. The equation must be linear in f (no
+    nonlinear terms in f itself).'
+  objective: 'Prove a dichotomy theorem: every solution f is either rational (or algebraic)
+    or differentially transcendental, ruling out intermediate D-finite behavior.'
+  regime: Formal power series / Laurent series regime over ℂ; no asymptotic or analytic
+    continuation assumptions needed—the result is purely algebraic-differential.
+  invariants: The differential transcendence degree of the field extension ℂ(t) ⊂
+    ℂ⟨f⟩ is either 0 (rational/algebraic) or maximal (transcendental); the iterative
+    logarithmic equation's solution space provides a Galois-theoretic invariant preserved
+    under composition with R.
 failed_attempts:
 - approach: Mahler method applied only to R(t) = t^d (d ≥ 2)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Mahler method relies on the specific multiplicative structure of t^d and cannot be
-    adapted to general rational substitution maps R(t) that do not have this power-map form.
+  why_it_failed: The Mahler method relies on the specific multiplicative structure
+    of t^d and cannot be adapted to general rational substitution maps R(t) that do
+    not have this power-map form.
   span: s:037
 - approach: q-difference Galois theory applied only to R(t) = qt
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The q-difference framework is tailored to the linear scaling map R(t) = qt and provides
-    no machinery for handling rational maps with R'(0) equal to zero or a root of unity that are not simple
-    scalings.
+  why_it_failed: The q-difference framework is tailored to the linear scaling map
+    R(t) = qt and provides no machinery for handling rational maps with R'(0) equal
+    to zero or a root of unity that are not simple scalings.
   span: s:037
 - approach: Möbius-specific techniques applied only to R(t) = t/(t+1)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Möbius case was handled by ad hoc methods exploiting the specific group structure
-    of Möbius transformations, leaving all other rational R satisfying (ℛ) completely untouched.
+  why_it_failed: The Möbius case was handled by ad hoc methods exploiting the specific
+    group structure of Möbius transformations, leaving all other rational R satisfying
+    (ℛ) completely untouched.
   span: s:038
 - approach: Coefficient asymptotics and singularity analysis to rule out D-finiteness
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Many combinatorially natural generating functions have asymptotics that are too regular
-    or singularity structures that are too opaque for coefficient-based methods to distinguish D-finite
-    from transcendental behavior.
+  why_it_failed: Many combinatorially natural generating functions have asymptotics
+    that are too regular or singularity structures that are too opaque for coefficient-based
+    methods to distinguish D-finite from transcendental behavior.
   span: s:006
 operator_interface:
   requires:
-  - A formal power series or Laurent series f in C((t)) satisfying a linear iterative functional equation
-    f(R(t)) = a(t)f(t) + b(t)
-  - The substitution map R(t) is a rational function with R(0) = 0 and R'(0) in {0, 1, roots of unity}
+  - A formal power series or Laurent series f in C((t)) satisfying a linear iterative
+    functional equation f(R(t)) = a(t)f(t) + b(t)
+  - The substitution map R(t) is a rational function with R(0) = 0 and R'(0) in {0,
+    1, roots of unity}
   - No finite iterate R^{∘n} equals the identity map
   produces:
-  - A rigid dichotomy — the solution f is either rational (or algebraic in the multiplicative case) or
-    differentially transcendental over C(t)
-  - No intermediate D-finite (holonomic) solution can exist, ruling out linear ODEs with polynomial coefficients
+  - A rigid dichotomy — the solution f is either rational (or algebraic in the multiplicative
+    case) or differentially transcendental over C(t)
+  - No intermediate D-finite (holonomic) solution can exist, ruling out linear ODEs
+    with polynomial coefficients
   conflicts_with:
-  - R'(0) is a generic nonzero complex number that is not a root of unity (framework does not cover this
-    case)
-  - Multiplicative case where f may be algebraic rather than differentially transcendental, requiring
-    an external algebraicity check
+  - R'(0) is a generic nonzero complex number that is not a root of unity (framework
+    does not cover this case)
+  - Multiplicative case where f may be algebraic rather than differentially transcendental,
+    requiring an external algebraicity check
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A linear iterative functional equation f(R(t)) = a(t)f(t) + b(t) over C((t)) is reduced
-    via differential Galois theory and Becker''s classification of conjugating rational maps to a rigid
-    dichotomy: the solution is either rational/algebraic or differentially transcendental, unifying Mahler,
-    q-difference, and Möbius special cases under one framework.
+  abstract_form: 'A linear iterative functional equation f(R(t)) = a(t)f(t) + b(t)
+    over C((t)) is reduced via differential Galois theory and Becker''s classification
+    of conjugating rational maps to a rigid dichotomy: the solution is either rational/algebraic
+    or differentially transcendental, unifying Mahler, q-difference, and Möbius special
+    cases under one framework.
 
     '
-  before_state: 'A formal power series f ∈ C((t)) known to satisfy a linear iterative functional equation
-    with a general rational substitution R(t) satisfying R(0)=0 and R''(0) ∈ {0, 1, roots of unity}, but
-    whose D-finiteness status is unknown and whose R falls outside previously covered special forms (Mahler
-    t^d, q-difference qt, Möbius t/(1+t)).
+  before_state: 'A formal power series f ∈ C((t)) known to satisfy a linear iterative
+    functional equation with a general rational substitution R(t) satisfying R(0)=0
+    and R''(0) ∈ {0, 1, roots of unity}, but whose D-finiteness status is unknown
+    and whose R falls outside previously covered special forms (Mahler t^d, q-difference
+    qt, Möbius t/(1+t)).
 
     '
-  obstacle: 'No unified Galois-theoretic framework existed to determine whether solutions of iterative
-    functional equations with general rational R are D-finite or differentially transcendental; prior
-    methods (coefficient asymptotics, singularity analysis, Mahler/q-difference Galois theory) each covered
-    only narrow special cases of R and failed for combinatorially natural generating functions with diverse
-    substitution maps.
+  obstacle: 'No unified Galois-theoretic framework existed to determine whether solutions
+    of iterative functional equations with general rational R are D-finite or differentially
+    transcendental; prior methods (coefficient asymptotics, singularity analysis,
+    Mahler/q-difference Galois theory) each covered only narrow special cases of R
+    and failed for combinatorially natural generating functions with diverse substitution
+    maps.
 
     '
-  transformation: 'Classify R via Becker''s theorem into (i) conjugating-to-Mahler cases reducible to
-    known results, or (ii) remaining cases where the iterative logarithmic equation y(R(t)) = R''(t)y(t)
-    is shown to have only differentially transcendental solutions; then use this Galois-theoretic input
-    to force the original solution f into a rigid rational-or-differentially-transcendental dichotomy
-    by differentiating the functional equation and analyzing the resulting first-order linear ODE structure.
+  transformation: 'Classify R via Becker''s theorem into (i) conjugating-to-Mahler
+    cases reducible to known results, or (ii) remaining cases where the iterative
+    logarithmic equation y(R(t)) = R''(t)y(t) is shown to have only differentially
+    transcendental solutions; then use this Galois-theoretic input to force the original
+    solution f into a rigid rational-or-differentially-transcendental dichotomy by
+    differentiating the functional equation and analyzing the resulting first-order
+    linear ODE structure.
 
     '
-  invariant_exploited: 'The differential Galois group structure of the iterative logarithmic equation
-    y(R(t)) = R''(t)y(t) over C(t) — specifically, that its nonzero solutions generate a field with no
-    nontrivial differential algebraic relations, providing a rigidity invariant that survives composition
-    with the substitution R and forces a dichotomy on the solution space of the inhomogeneous equation.
+  invariant_exploited: 'The differential Galois group structure of the iterative logarithmic
+    equation y(R(t)) = R''(t)y(t) over C(t) — specifically, that its nonzero solutions
+    generate a field with no nontrivial differential algebraic relations, providing
+    a rigidity invariant that survives composition with the substitution R and forces
+    a dichotomy on the solution space of the inhomogeneous equation.
 
     '
-  cost_paid: 'Requires explicit classification of R via Becker''s theorem (checking whether a rational
-    conjugating map m(t) with R(m(t)) = m(t^d) exists), which is a finite but nontrivial algebraic computation;
-    additionally, for the multiplicative case, an external algebraicity check (e.g., via coefficient asymptotics)
-    is needed to distinguish algebraic from differentially transcendental solutions.
+  cost_paid: 'Requires explicit classification of R via Becker''s theorem (checking
+    whether a rational conjugating map m(t) with R(m(t)) = m(t^d) exists), which is
+    a finite but nontrivial algebraic computation; additionally, for the multiplicative
+    case, an external algebraicity check (e.g., via coefficient asymptotics) is needed
+    to distinguish algebraic from differentially transcendental solutions.
 
     '
   preconditions:
@@ -131,15 +148,18 @@ operator_card:
   - No finite iterate R^{∘n} equals the identity
   - The functional equation is linear in f (coefficients a(t), b(t) are rational functions)
   failure_modes:
-  - R'(0) is a generic nonzero complex number not a root of unity — the differential transcendence of
-    the iterative logarithmic equation is not established and the dichotomy does not follow
-  - Multiplicative case (b=0) where f may be algebraic (e.g., f = (t-a)^{1/2}), so the conclusion weakens
-    to "algebraic or differentially transcendental" rather than "rational or differentially transcendental"
-  - The equation is nonlinear in f — the linear structure exploited by differentiation and Galois group
-    analysis breaks down
+  - R'(0) is a generic nonzero complex number not a root of unity — the differential
+    transcendence of the iterative logarithmic equation is not established and the
+    dichotomy does not follow
+  - Multiplicative case (b=0) where f may be algebraic (e.g., f = (t-a)^{1/2}), so
+    the conclusion weakens to "algebraic or differentially transcendental" rather
+    than "rational or differentially transcendental"
+  - The equation is nonlinear in f — the linear structure exploited by differentiation
+    and Galois group analysis breaks down
 sources:
 - id: ARXIV-2309.07680
-  title: Inhomogeneous order 1 iterative functional equations with applications to combinatorics
+  title: Inhomogeneous order 1 iterative functional equations with applications to
+    combinatorics
   url: https://arxiv.org/abs/2309.07680
 solves:
 - P-inhomogeneous-order-1-iterative-functional-equations-wit
@@ -182,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

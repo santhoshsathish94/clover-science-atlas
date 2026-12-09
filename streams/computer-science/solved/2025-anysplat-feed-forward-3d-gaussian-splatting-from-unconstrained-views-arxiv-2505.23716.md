@@ -12,147 +12,173 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: f3ac187c1b1a097f533467fd0043d0d2579b0b87d96287d07809a00be79f8038
-one_sentence_insight: A single feed-forward transformer predicts 3D Gaussians and camera poses from uncalibrated
-  images, with differentiable voxelization preventing primitive-count blowup at scale.
-the_trick: A differentiable voxelization module clusters pixel-wise Gaussian primitives into voxel-level
-  Gaussians using softmax-weighted attribute aggregation, eliminating 30–70% of redundant primitives while
-  preserving rendering quality. This decouples computational cost from input view count, allowing the
-  model to scale from sparse to hundreds of views without linear blowup in Gaussian primitives.
-counterfactual: Without voxelization, assigning one Gaussian per pixel causes the primitive count to grow
-  linearly with both resolution and view count, making dense-view reconstruction (32+ images) computationally
-  intractable and degrading rendering quality due to redundancy.
+one_sentence_insight: A single feed-forward transformer predicts 3D Gaussians and
+  camera poses from uncalibrated images, with differentiable voxelization preventing
+  primitive-count blowup at scale.
+the_trick: A differentiable voxelization module clusters pixel-wise Gaussian primitives
+  into voxel-level Gaussians using softmax-weighted attribute aggregation, eliminating
+  30–70% of redundant primitives while preserving rendering quality. This decouples
+  computational cost from input view count, allowing the model to scale from sparse
+  to hundreds of views without linear blowup in Gaussian primitives.
+counterfactual: Without voxelization, assigning one Gaussian per pixel causes the
+  primitive count to grow linearly with both resolution and view count, making dense-view
+  reconstruction (32+ images) computationally intractable and degrading rendering
+  quality due to redundancy.
 enabling_conditions:
-- Pretrained VGGT backbone with DINOv2 patch embeddings provides strong geometry priors for initialization
-  and pseudo-label distillation
-- Alternating frame-then-global attention architecture enables cross-view information exchange without
-  quadratic scaling in total token count
-- Differentiable softmax-weighted voxel aggregation allows end-to-end gradient flow through the clustering
-  step during training
-- Pseudo-label knowledge distillation from VGGT supplies camera and depth supervision without requiring
-  ground-truth 3D annotations
+- Pretrained VGGT backbone with DINOv2 patch embeddings provides strong geometry priors
+  for initialization and pseudo-label distillation
+- Alternating frame-then-global attention architecture enables cross-view information
+  exchange without quadratic scaling in total token count
+- Differentiable softmax-weighted voxel aggregation allows end-to-end gradient flow
+  through the clustering step during training
+- Pseudo-label knowledge distillation from VGGT supplies camera and depth supervision
+  without requiring ground-truth 3D annotations
 problem_structure:
-  objects: Uncalibrated multi-view images (arbitrary count N), per-pixel 3D Gaussian primitives (center
-    μ, opacity, scale, orientation quaternion, spherical-harmonic color coefficients), camera intrinsics
-    and extrinsics, voxel grid of size ε.
-  unknown: Joint prediction of scene geometry (3D Gaussian positions, shapes, colors) and camera parameters
-    (intrinsics and extrinsics) from raw unposed, uncalibrated image sets.
-  constraints: No ground-truth camera poses or 3D supervision available; first camera pose fixed to identity
-    as coordinate-frame anchor; depth supervision masked to top-30% confidence pixels to exclude unreliable
-    regions (sky, reflectives); pseudo-label quality bounded by pretrained VGGT accuracy.
-  objective: Minimize photometric reconstruction loss (RGB MSE + SSIM) between rendered novel views and
-    ground truth, regularized by Huber loss on camera poses and geometry consistency on depth against
-    pseudo-labels.
-  regime: Sparse-view (2–16 images) through dense-view (hundreds of images) on unseen scenes; feed-forward
-    inference in seconds rather than minutes-to-hours of per-scene optimization.
-  invariants: First-view camera pose is identity; all other poses expressed in that shared local frame;
-    voxel assignment is deterministic by spatial coordinate; softmax weights within each voxel sum to
-    one.
+  objects: Uncalibrated multi-view images (arbitrary count N), per-pixel 3D Gaussian
+    primitives (center μ, opacity, scale, orientation quaternion, spherical-harmonic
+    color coefficients), camera intrinsics and extrinsics, voxel grid of size ε.
+  unknown: Joint prediction of scene geometry (3D Gaussian positions, shapes, colors)
+    and camera parameters (intrinsics and extrinsics) from raw unposed, uncalibrated
+    image sets.
+  constraints: No ground-truth camera poses or 3D supervision available; first camera
+    pose fixed to identity as coordinate-frame anchor; depth supervision masked to
+    top-30% confidence pixels to exclude unreliable regions (sky, reflectives); pseudo-label
+    quality bounded by pretrained VGGT accuracy.
+  objective: Minimize photometric reconstruction loss (RGB MSE + SSIM) between rendered
+    novel views and ground truth, regularized by Huber loss on camera poses and geometry
+    consistency on depth against pseudo-labels.
+  regime: Sparse-view (2–16 images) through dense-view (hundreds of images) on unseen
+    scenes; feed-forward inference in seconds rather than minutes-to-hours of per-scene
+    optimization.
+  invariants: First-view camera pose is identity; all other poses expressed in that
+    shared local frame; voxel assignment is deterministic by spatial coordinate; softmax
+    weights within each voxel sum to one.
 failed_attempts:
-- approach: Traditional NeRF and 3D Gaussian Splatting pipelines (COLMAP + per-scene optimization)
+- approach: Traditional NeRF and 3D Gaussian Splatting pipelines (COLMAP + per-scene
+    optimization)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These pipelines require accurate camera poses from structure-from-motion and then perform
-    costly per-scene optimization taking tens of minutes to hours, making them impractical for casual
-    capture settings and scaling poorly with input frame count.
+  why_it_failed: These pipelines require accurate camera poses from structure-from-motion
+    and then perform costly per-scene optimization taking tens of minutes to hours,
+    making them impractical for casual capture settings and scaling poorly with input
+    frame count.
   span: s:011
-- approach: Pose-aware generalizable feed-forward methods (direct Gaussian prediction from calibrated
-    images)
+- approach: Pose-aware generalizable feed-forward methods (direct Gaussian prediction
+    from calibrated images)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These methods require accurate image poses as input, which are often unavailable in casual
-    capture settings, significantly limiting their broader applicability to uncalibrated real-world scenarios.
+  why_it_failed: These methods require accurate image poses as input, which are often
+    unavailable in casual capture settings, significantly limiting their broader applicability
+    to uncalibrated real-world scenarios.
   span: s:013
 - approach: Pose-free methods like Dust3R and MASt3R (joint depth prediction and fusion)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods struggle with poor texture representation and multi-view misalignment,
-    which significantly hinder their novel-view synthesis performance despite avoiding per-scene optimization.
+  why_it_failed: These methods struggle with poor texture representation and multi-view
+    misalignment, which significantly hinder their novel-view synthesis performance
+    despite avoiding per-scene optimization.
   span: s:014
 - approach: Feed-forward 3DGS with one Gaussian per pixel (sparse-view only)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Assigning one Gaussian per pixel works for sparse-view inputs (2–16 images) but struggles
-    with scaled-up complexity beyond 32 views because the number of primitives grows linearly with input
-    resolution and view count.
+  why_it_failed: Assigning one Gaussian per pixel works for sparse-view inputs (2–16
+    images) but struggles with scaled-up complexity beyond 32 views because the number
+    of primitives grows linearly with input resolution and view count.
   span: s:023
 - approach: Foundation models with geometry priors (e.g., VGGT for dense point clouds)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These models often struggle to capture fine detail, photorealism, and geometric consistency,
-    especially when processing highly overlapping inputs that can yield misaligned or noisy reconstructions.
+  why_it_failed: These models often struggle to capture fine detail, photorealism,
+    and geometric consistency, especially when processing highly overlapping inputs
+    that can yield misaligned or noisy reconstructions.
   span: s:006
 operator_interface:
   requires:
-  - Uncalibrated multi-view images (2 to hundreds) with no known camera intrinsics or extrinsics
-  - A pretrained geometry backbone providing pseudo-label supervision for camera poses and depth
+  - Uncalibrated multi-view images (2 to hundreds) with no known camera intrinsics
+    or extrinsics
+  - A pretrained geometry backbone providing pseudo-label supervision for camera poses
+    and depth
   produces:
-  - Set of 3D Gaussian primitives encoding scene geometry and appearance, plus predicted camera intrinsics
-    and extrinsics, in a single forward pass
-  - Voxel-aggregated Gaussian set with 30–70% fewer primitives than per-pixel assignment at comparable
-    rendering quality
+  - Set of 3D Gaussian primitives encoding scene geometry and appearance, plus predicted
+    camera intrinsics and extrinsics, in a single forward pass
+  - Voxel-aggregated Gaussian set with 30–70% fewer primitives than per-pixel assignment
+    at comparable rendering quality
   conflicts_with:
-  - Scenes where the pretrained backbone produces noisy or degenerate pseudo-labels (e.g., textureless
-    or highly reflective surfaces), propagating errors through distillation
-  - Regions excluded by the confidence mask (e.g., sky, specular surfaces) that receive no depth supervision
-    and remain geometrically inaccurate
+  - Scenes where the pretrained backbone produces noisy or degenerate pseudo-labels
+    (e.g., textureless or highly reflective surfaces), propagating errors through
+    distillation
+  - Regions excluded by the confidence mask (e.g., sky, specular surfaces) that receive
+    no depth supervision and remain geometrically inaccurate
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'Replace a per-instance iterative optimization loop with a single feed-forward neural
-    pass that simultaneously predicts a compact structured representation (spatial primitives + coordinate
-    frame parameters) from raw uncalibrated inputs, using a differentiable aggregation module to compress
-    redundant per-element predictions into a sub-linear set.
+  abstract_form: 'Replace a per-instance iterative optimization loop with a single
+    feed-forward neural pass that simultaneously predicts a compact structured representation
+    (spatial primitives + coordinate frame parameters) from raw uncalibrated inputs,
+    using a differentiable aggregation module to compress redundant per-element predictions
+    into a sub-linear set.
 
     '
-  before_state: 'A collection of uncalibrated observations (images) with no known coordinate frames, requiring
-    either (a) a multi-stage pipeline of structure-from-motion followed by per-scene iterative optimization,
-    or (b) a feed-forward predictor that assumes known coordinate frames or assigns one primitive per
-    input element, causing linear blow-up in primitive count as input density grows.
+  before_state: 'A collection of uncalibrated observations (images) with no known
+    coordinate frames, requiring either (a) a multi-stage pipeline of structure-from-motion
+    followed by per-scene iterative optimization, or (b) a feed-forward predictor
+    that assumes known coordinate frames or assigns one primitive per input element,
+    causing linear blow-up in primitive count as input density grows.
 
     '
-  obstacle: 'Three intertwined barriers: (1) coordinate-frame estimation and scene reconstruction are
-    coupled, so solving one requires the other; (2) per-element primitive assignment scales linearly with
-    input count, making dense-input inference intractable; (3) pose-free feed-forward methods suffer from
-    multi-view misalignment and poor geometric fidelity due to lack of external geometric supervision.
+  obstacle: 'Three intertwined barriers: (1) coordinate-frame estimation and scene
+    reconstruction are coupled, so solving one requires the other; (2) per-element
+    primitive assignment scales linearly with input count, making dense-input inference
+    intractable; (3) pose-free feed-forward methods suffer from multi-view misalignment
+    and poor geometric fidelity due to lack of external geometric supervision.
 
     '
-  transformation: 'A transformer encoder processes all input views via alternating frame-local and global
-    attention, then three decoder heads simultaneously predict (a) coordinate-frame parameters (intrinsics
-    + extrinsics) from dedicated tokens, (b) per-element depth maps, and (c) per-element primitive attributes
-    (position, orientation, scale, opacity, appearance). A differentiable voxelization module then clusters
-    per-element primitives into spatial bins of fixed resolution ε, aggregating attributes via softmax-weighted
-    averaging within each bin (weights derived from per-element confidence scores), reducing primitive
-    count by 30–70% while preserving rendering fidelity. Training uses pseudo-label distillation from
-    a pretrained geometry backbone to supervise coordinate frames and depth without ground-truth 3D annotations.
+  transformation: 'A transformer encoder processes all input views via alternating
+    frame-local and global attention, then three decoder heads simultaneously predict
+    (a) coordinate-frame parameters (intrinsics + extrinsics) from dedicated tokens,
+    (b) per-element depth maps, and (c) per-element primitive attributes (position,
+    orientation, scale, opacity, appearance). A differentiable voxelization module
+    then clusters per-element primitives into spatial bins of fixed resolution ε,
+    aggregating attributes via softmax-weighted averaging within each bin (weights
+    derived from per-element confidence scores), reducing primitive count by 30–70%
+    while preserving rendering fidelity. Training uses pseudo-label distillation from
+    a pretrained geometry backbone to supervise coordinate frames and depth without
+    ground-truth 3D annotations.
 
     '
-  invariant_exploited: 'Spatial locality of scene primitives: primitives whose centers fall within the
-    same voxel bin encode redundant geometric information, so softmax-weighted aggregation within bins
-    preserves the dominant signal while discarding sub-voxel redundancy. The softmax weighting ensures
-    higher-confidence primitives dominate, maintaining differentiability for end-to-end gradient flow
-    through the aggregation step.
+  invariant_exploited: 'Spatial locality of scene primitives: primitives whose centers
+    fall within the same voxel bin encode redundant geometric information, so softmax-weighted
+    aggregation within bins preserves the dominant signal while discarding sub-voxel
+    redundancy. The softmax weighting ensures higher-confidence primitives dominate,
+    maintaining differentiability for end-to-end gradient flow through the aggregation
+    step.
 
     '
-  cost_paid: '(1) Fixed voxel resolution ε=0.002 introduces a hard spatial quantization floor—sub-voxel
-    geometric detail is lost. (2) Pseudo-label distillation inherits the error floor of the pretrained
-    backbone; noisy backbone predictions propagate as irreducible bias. (3) Confidence-mask thresholding
-    (top 30%) excludes unreliable regions from depth supervision, leaving those regions unsupervised and
-    potentially inaccurate. (4) The model carries ~886M parameters and requires 16 GPUs for ~2 days of
-    training, front-loading cost into training rather than inference.
+  cost_paid: '(1) Fixed voxel resolution ε=0.002 introduces a hard spatial quantization
+    floor—sub-voxel geometric detail is lost. (2) Pseudo-label distillation inherits
+    the error floor of the pretrained backbone; noisy backbone predictions propagate
+    as irreducible bias. (3) Confidence-mask thresholding (top 30%) excludes unreliable
+    regions from depth supervision, leaving those regions unsupervised and potentially
+    inaccurate. (4) The model carries ~886M parameters and requires 16 GPUs for ~2
+    days of training, front-loading cost into training rather than inference.
 
     '
   preconditions:
-  - A pretrained geometry backbone (providing pseudo-labels for camera poses and depth) must exist and
-    produce reasonable predictions on the target domain
-  - Input views must have sufficient overlap for cross-view attention to establish geometric correspondence
-  - Scene geometry must be representable at the chosen voxel resolution ε without critical detail loss
+  - A pretrained geometry backbone (providing pseudo-labels for camera poses and depth)
+    must exist and produce reasonable predictions on the target domain
+  - Input views must have sufficient overlap for cross-view attention to establish
+    geometric correspondence
+  - Scene geometry must be representable at the chosen voxel resolution ε without
+    critical detail loss
   failure_modes:
-  - If the pretrained backbone produces degenerate or noisy pseudo-labels for a scene type outside its
-    training distribution, the distillation loss propagates those errors and degrades both pose and geometry
-    predictions
-  - Regions with low texture, specular reflections, or sky are excluded by the confidence mask and receive
-    no depth supervision, leading to geometric artifacts in those regions
-  - For extremely dense inputs (hundreds of views), the feed-forward pass alone may not achieve optimal
-    quality, requiring an optional post-optimization stage that partially reintroduces iterative refinement
+  - If the pretrained backbone produces degenerate or noisy pseudo-labels for a scene
+    type outside its training distribution, the distillation loss propagates those
+    errors and degrades both pose and geometry predictions
+  - Regions with low texture, specular reflections, or sky are excluded by the confidence
+    mask and receive no depth supervision, leading to geometric artifacts in those
+    regions
+  - For extremely dense inputs (hundreds of views), the feed-forward pass alone may
+    not achieve optimal quality, requiring an optional post-optimization stage that
+    partially reintroduces iterative refinement
 sources:
 - id: ARXIV-2505.23716
   title: 'AnySplat: Feed-forward 3D Gaussian Splatting from Unconstrained Views'
@@ -168,8 +194,9 @@ breaks_obstacle:
 depends_on:
 - id: ARXIV-2308.04079
   span: s:004
-  reason: AnySplat replaces the per-scene optimization loop of 3D Gaussian Splatting with a single feed-forward
-    pass, directly building on the explicit-anisotropic-Gaussian representation introduced in that paper.
+  reason: AnySplat replaces the per-scene optimization loop of 3D Gaussian Splatting
+    with a single feed-forward pass, directly building on the explicit-anisotropic-Gaussian
+    representation introduced in that paper.
 combines_with: []
 provenance:
   memory_snapshot_sha: aa1ec649a058
@@ -201,6 +228,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

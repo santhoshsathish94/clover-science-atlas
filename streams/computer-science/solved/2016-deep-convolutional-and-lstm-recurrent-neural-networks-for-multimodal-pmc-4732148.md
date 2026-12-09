@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4732148
 kind: solved_problem
-title: Deep Convolutional and LSTM Recurrent Neural Networks for Multimodal Wearable Activity Recognition
+title: Deep Convolutional and LSTM Recurrent Neural Networks for Multimodal Wearable
+  Activity Recognition
 year: 2016
 streams:
 - computer-science
@@ -12,142 +13,166 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: d9490e8c4b9fe035a74c34cb19e5e102f684178e73782619bb40a270e0e4c919
-one_sentence_insight: Stacking convolutional feature extractors on top of LSTM recurrent layers lets a
-  single deep network learn both spatial patterns and temporal dynamics from raw wearable sensor data.
-the_trick: Replace the non-recurrent dense layers of a standard deep CNN with LSTM recurrent dense layers,
-  so that the temporal dependencies between convolutional feature-map activations are explicitly modelled
-  through gated memory cells rather than discarded after static feature extraction. The convolutional
-  layers deliberately omit pooling, preserving full temporal resolution so the recurrent layers receive
+one_sentence_insight: Stacking convolutional feature extractors on top of LSTM recurrent
+  layers lets a single deep network learn both spatial patterns and temporal dynamics
+  from raw wearable sensor data.
+the_trick: Replace the non-recurrent dense layers of a standard deep CNN with LSTM
+  recurrent dense layers, so that the temporal dependencies between convolutional
+  feature-map activations are explicitly modelled through gated memory cells rather
+  than discarded after static feature extraction. The convolutional layers deliberately
+  omit pooling, preserving full temporal resolution so the recurrent layers receive
   the complete sequence of activations at every time step.
-counterfactual: Without the LSTM layers, the baseline deep CNN still extracts hierarchical features via
-  convolution but treats each time window as a static snapshot, losing the ability to capture temporal
-  dependencies between feature activations across consecutive steps. This limits recognition of complex,
-  multi-phase motor movements that define real-world human activities.
+counterfactual: Without the LSTM layers, the baseline deep CNN still extracts hierarchical
+  features via convolution but treats each time window as a static snapshot, losing
+  the ability to capture temporal dependencies between feature activations across
+  consecutive steps. This limits recognition of complex, multi-phase motor movements
+  that define real-world human activities.
 enabling_conditions:
-- Raw sensor data available with sufficient sampling rate to support sliding-window segmentation across
-  multiple modalities (accelerometer, gyroscope, magnetic).
-- Gated LSTM memory cells that mitigate vanishing gradients, enabling stable learning over long temporal
-  sequences unlike vanilla RNNs.
-- GPU-accelerated training infrastructure (1664 cores, 4 GB RAM) to handle the substantial parameter count
-  (~996,800 total) within practical training time.
-- RMSProp optimization with orthogonal weight initialization and dropout regularization providing wide
-  tolerance for learning-rate and decay hyperparameters.
+- Raw sensor data available with sufficient sampling rate to support sliding-window
+  segmentation across multiple modalities (accelerometer, gyroscope, magnetic).
+- Gated LSTM memory cells that mitigate vanishing gradients, enabling stable learning
+  over long temporal sequences unlike vanilla RNNs.
+- GPU-accelerated training infrastructure (1664 cores, 4 GB RAM) to handle the substantial
+  parameter count (~996,800 total) within practical training time.
+- RMSProp optimization with orthogonal weight initialization and dropout regularization
+  providing wide tolerance for learning-rate and decay hyperparameters.
 problem_structure:
-  objects: Multichannel time-series sensor signals (D channels × N samples per window) from wearable inertial
-    and magnetic sensors, segmented into fixed-length sliding windows. Each window is a tensor of raw
-    acceleration, angular velocity, and magnetic field readings.
-  unknown: A mapping from each fixed-length sensor window to a discrete activity class label (e.g., gesture,
-    posture, locomotion mode) among a finite set of 17+ classes.
-  constraints: High intra-class variability in motor movements for the same action across users and contexts.
-    Streaming data requires real-time or near-real-time classification. Sensor modalities must be fused
-    without separate hand-designed fusion steps. Temporal dependencies span multiple consecutive windows.
-  objective: Maximize classification accuracy (or minimize cross-entropy loss) over activity classes,
-    evaluated on held-out data from the OPPORTUNITY and Skoda challenge datasets.
-  regime: Finite-length sensor windows (tens to hundreds of samples) with moderate class counts (17+ activities),
-    operating in a regime where engineered features plateau below 88% accuracy and deep feature hierarchies
-    become necessary.
-  invariants: The temporal ordering of sensor samples within a window is preserved throughout the network.
-    Convolutional feature maps maintain full temporal resolution (no pooling). Sensor modality identity
-    is preserved as separate input channels through the first convolutional layer.
+  objects: Multichannel time-series sensor signals (D channels × N samples per window)
+    from wearable inertial and magnetic sensors, segmented into fixed-length sliding
+    windows. Each window is a tensor of raw acceleration, angular velocity, and magnetic
+    field readings.
+  unknown: A mapping from each fixed-length sensor window to a discrete activity class
+    label (e.g., gesture, posture, locomotion mode) among a finite set of 17+ classes.
+  constraints: High intra-class variability in motor movements for the same action
+    across users and contexts. Streaming data requires real-time or near-real-time
+    classification. Sensor modalities must be fused without separate hand-designed
+    fusion steps. Temporal dependencies span multiple consecutive windows.
+  objective: Maximize classification accuracy (or minimize cross-entropy loss) over
+    activity classes, evaluated on held-out data from the OPPORTUNITY and Skoda challenge
+    datasets.
+  regime: Finite-length sensor windows (tens to hundreds of samples) with moderate
+    class counts (17+ activities), operating in a regime where engineered features
+    plateau below 88% accuracy and deep feature hierarchies become necessary.
+  invariants: The temporal ordering of sensor samples within a window is preserved
+    throughout the network. Convolutional feature maps maintain full temporal resolution
+    (no pooling). Sensor modality identity is preserved as separate input channels
+    through the first convolutional layer.
 failed_attempts:
-- approach: Hand-engineered heuristic features (statistical and frequency-domain features computed via
-    sliding windows, template matching, or hidden Markov models)
+- approach: Hand-engineered heuristic features (statistical and frequency-domain features
+    computed via sliding windows, template matching, or hidden Markov models)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Engineered features are the result of convenient mathematical operations rather than
-    semantically meaningful aspects of human motion, which limits their ability to scale to complex high-level
-    behaviours like hour-long or day-long activities and caps accuracy below 88% on the OPPORTUNITY challenge.
+  why_it_failed: Engineered features are the result of convenient mathematical operations
+    rather than semantically meaningful aspects of human motion, which limits their
+    ability to scale to complex high-level behaviours like hour-long or day-long activities
+    and caps accuracy below 88% on the OPPORTUNITY challenge.
   span: s:007
-- approach: Standard deep CNN without recurrent layers (convolutional feature extraction followed by non-recurrent
-    dense layers)
+- approach: Standard deep CNN without recurrent layers (convolutional feature extraction
+    followed by non-recurrent dense layers)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The deep CNN treated each time window as a static input and could not explicitly model
-    the temporal dynamics between feature activations across time steps, limiting its ability to capture
-    the sequential structure of motor movements that define human activities.
+  why_it_failed: The deep CNN treated each time window as a static input and could
+    not explicitly model the temporal dynamics between feature activations across
+    time steps, limiting its ability to capture the sequential structure of motor
+    movements that define human activities.
   span: s:027
 - approach: Vanilla recurrent neural networks (RNNs) for sequence modelling
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Standard RNNs suffer from vanishing gradients over long time scales, making their memory
-    mechanism difficult to train on real-world sequence processing tasks where temporal dependencies span
-    many time steps.
+  why_it_failed: Standard RNNs suffer from vanishing gradients over long time scales,
+    making their memory mechanism difficult to train on real-world sequence processing
+    tasks where temporal dependencies span many time steps.
   span: s:019
 operator_interface:
   requires:
-  - Sequential input data representable as a fixed-length sliding-window tensor with multiple channels
-  - Temporal dependencies spanning multiple time steps within each window that are not captured by static
-    feature extraction alone
-  - Sufficient training data to fit a large parameterized architecture with gated recurrent layers
+  - Sequential input data representable as a fixed-length sliding-window tensor with
+    multiple channels
+  - Temporal dependencies spanning multiple time steps within each window that are
+    not captured by static feature extraction alone
+  - Sufficient training data to fit a large parameterized architecture with gated
+    recurrent layers
   produces:
-  - Class probability distribution over discrete activity labels from a softmax output layer
-  - Hierarchical feature representations learned end-to-end from raw multi-channel sensor input without
-    manual feature engineering
+  - Class probability distribution over discrete activity labels from a softmax output
+    layer
+  - Hierarchical feature representations learned end-to-end from raw multi-channel
+    sensor input without manual feature engineering
   conflicts_with:
-  - Tasks requiring pooling or spatial invariance across the temporal axis (omitting pooling is a deliberate
-    design choice that sacrifices translation invariance)
-  - Extremely long sequences where LSTM vanishing gradients persist despite gating, or where sub-window
-    temporal structure is too fine-grained for the chosen window length
+  - Tasks requiring pooling or spatial invariance across the temporal axis (omitting
+    pooling is a deliberate design choice that sacrifices translation invariance)
+  - Extremely long sequences where LSTM vanishing gradients persist despite gating,
+    or where sub-window temporal structure is too fine-grained for the chosen window
+    length
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: convolutional_feature_front_end_with_recurrent_temporal_head
-  abstract_form: 'Stacking a hierarchy of convolutional layers (without pooling) that extract local features
-    from a sequential input, then feeding the full temporal sequence of feature-map activations into gated
-    recurrent layers that model inter-step dependencies, producing a classification output that benefits
-    from both local feature abstraction and long-range temporal context.
+  abstract_form: 'Stacking a hierarchy of convolutional layers (without pooling) that
+    extract local features from a sequential input, then feeding the full temporal
+    sequence of feature-map activations into gated recurrent layers that model inter-step
+    dependencies, producing a classification output that benefits from both local
+    feature abstraction and long-range temporal context.
 
     '
-  before_state: 'A sequential multi-channel input signal where each time step carries partial information
-    about an underlying discrete state, and where the mapping from raw signal segments to class labels
-    requires both local pattern detection and cross-time-step dependency modelling.
+  before_state: 'A sequential multi-channel input signal where each time step carries
+    partial information about an underlying discrete state, and where the mapping
+    from raw signal segments to class labels requires both local pattern detection
+    and cross-time-step dependency modelling.
 
     '
-  obstacle: 'Purely convolutional architectures extract hierarchical local features but treat each window
-    as a static snapshot, discarding temporal dependencies between feature activations across time steps;
-    purely recurrent architectures can model sequences but struggle with vanishing gradients and lack
-    automatic local feature extraction from raw signals.
+  obstacle: 'Purely convolutional architectures extract hierarchical local features
+    but treat each window as a static snapshot, discarding temporal dependencies between
+    feature activations across time steps; purely recurrent architectures can model
+    sequences but struggle with vanishing gradients and lack automatic local feature
+    extraction from raw signals.
 
     '
-  transformation: '(1) Apply multiple 1D convolutional layers with non-linear activations along the temporal
-    axis only, without pooling, to produce a sequence of progressively abstract feature-map activations
-    preserving full temporal resolution. (2) Concatenate all feature-map values at each time step into
-    a single vector. (3) Feed this vector sequence into gated recurrent layers whose memory cells selectively
-    write, read, and forget information across time steps. (4) Apply a softmax output to the final recurrent
-    state to produce a class distribution.
+  transformation: '(1) Apply multiple 1D convolutional layers with non-linear activations
+    along the temporal axis only, without pooling, to produce a sequence of progressively
+    abstract feature-map activations preserving full temporal resolution. (2) Concatenate
+    all feature-map values at each time step into a single vector. (3) Feed this vector
+    sequence into gated recurrent layers whose memory cells selectively write, read,
+    and forget information across time steps. (4) Apply a softmax output to the final
+    recurrent state to produce a class distribution.
 
     '
-  invariant_exploited: 'Gated memory cells in the recurrent layers provide a multiplicative interaction
-    path (input gate × cell state) that mitigates vanishing gradients, allowing the network to maintain
-    and propagate information over many time steps — exploiting the additive structure of the cell state
-    update while using sigmoid gates to control information flow.
+  invariant_exploited: 'Gated memory cells in the recurrent layers provide a multiplicative
+    interaction path (input gate × cell state) that mitigates vanishing gradients,
+    allowing the network to maintain and propagate information over many time steps
+    — exploiting the additive structure of the cell state update while using sigmoid
+    gates to control information flow.
 
     '
-  cost_paid: 'Substantial parameter count (approximately 10^6 parameters, with the first recurrent dense
-    layer alone containing ~7.4M weight parameters depending on class count); GPU training required; no
-    pooling means the temporal dimension is preserved at full length, inflating the number of time steps
-    fed to the recurrent layers and thus the sequential computation cost; deliberate omission of pooling
+  cost_paid: 'Substantial parameter count (approximately 10^6 parameters, with the
+    first recurrent dense layer alone containing ~7.4M weight parameters depending
+    on class count); GPU training required; no pooling means the temporal dimension
+    is preserved at full length, inflating the number of time steps fed to the recurrent
+    layers and thus the sequential computation cost; deliberate omission of pooling
     sacrifices translation invariance over the temporal axis.
 
     '
   preconditions:
-  - Input is a fixed-length sliding-window tensor with multiple sensor channels sampled at a rate fine
-    enough that activity-relevant patterns span multiple time steps within the window
-  - The number of activity classes is known and finite, enabling a softmax output layer
-  - Sufficient labelled training data exists to fit the large parameterized architecture without severe
-    overfitting (mitigated by dropout regularization)
-  failure_modes:
-  - If the temporal window is too short, the recurrent layers receive too few time steps to capture inter-step
-    dependencies, negating the advantage over a purely convolutional baseline
-  - If the temporal window is too long, the preserved full temporal resolution (no pooling) causes the
-    recurrent sequence to become excessively long, exacerbating vanishing gradients despite gating
-  - The architecture's large parameter count relative to the sequential input dimension can lead to overfitting
-    on small datasets, even with dropout
-  - Omission of pooling means the model cannot exploit translation invariance over the temporal axis,
-    which may be suboptimal for activities whose discriminative patterns occur at arbitrary positions
+  - Input is a fixed-length sliding-window tensor with multiple sensor channels sampled
+    at a rate fine enough that activity-relevant patterns span multiple time steps
     within the window
+  - The number of activity classes is known and finite, enabling a softmax output
+    layer
+  - Sufficient labelled training data exists to fit the large parameterized architecture
+    without severe overfitting (mitigated by dropout regularization)
+  failure_modes:
+  - If the temporal window is too short, the recurrent layers receive too few time
+    steps to capture inter-step dependencies, negating the advantage over a purely
+    convolutional baseline
+  - If the temporal window is too long, the preserved full temporal resolution (no
+    pooling) causes the recurrent sequence to become excessively long, exacerbating
+    vanishing gradients despite gating
+  - The architecture's large parameter count relative to the sequential input dimension
+    can lead to overfitting on small datasets, even with dropout
+  - Omission of pooling means the model cannot exploit translation invariance over
+    the temporal axis, which may be suboptimal for activities whose discriminative
+    patterns occur at arbitrary positions within the window
 sources:
 - id: PMC-4732148
-  title: Deep Convolutional and LSTM Recurrent Neural Networks for Multimodal Wearable Activity Recognition
+  title: Deep Convolutional and LSTM Recurrent Neural Networks for Multimodal Wearable
+    Activity Recognition
   url: https://doi.org/10.3390/s16010115
 solves:
 - P-deep-convolutional-and-lstm-recurrent-neural-networks-fo
@@ -159,8 +184,9 @@ breaks_obstacle:
 depends_on:
 - id: ARXIV-1808.03314
   span: s:020
-  reason: LSTM gated memory cell equations (write/read/reset gates) are directly adopted from the canonical
-    RNN/LSTM derivation to model temporal dependencies of convolutional feature activations.
+  reason: LSTM gated memory cell equations (write/read/reset gates) are directly adopted
+    from the canonical RNN/LSTM derivation to model temporal dependencies of convolutional
+    feature activations.
 combines_with: []
 provenance:
   memory_snapshot_sha: f665b61ce90e
@@ -192,6 +218,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

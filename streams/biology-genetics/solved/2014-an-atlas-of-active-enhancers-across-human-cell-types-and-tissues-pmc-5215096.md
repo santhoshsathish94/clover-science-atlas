@@ -12,139 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: cbb9de4df5a4c89e26f61fb1e57160aea66f2a715ee71b16db655bc3c05bf435
-one_sentence_insight: Active enhancers are identified by balanced bidirectional short unspliced RNA detected
-  via CAGE, a transcription-based signature absent from silent chromatin-marked candidates.
-the_trick: 'The authors used CAGE tag directionality scores to distinguish enhancers from promoters: enhancers
-  produce balanced bidirectional transcription (|D| < 0.8) of short, unspliced, non-polyadenylated, exosome-sensitive
-  RNAs, while promoters produce unidirectional, spliced, polyadenylated transcripts. This transcription-based
-  readout was applied genome-wide across 808 human CAGE libraries, yielding 43,011 enhancer candidates
-  validated by reporter assays, ChIP-seq co-localization, and zebrafish transgenesis.'
-counterfactual: Without the bidirectional transcription filter, the atlas would have been dominated by
-  chromatin-marked but transcriptionally silent loci, since only 20–33.3% of untranscribed candidate regulatory
-  regions showed significant reporter activity versus 67.4–73.9% of CAGE-defined enhancers.
+one_sentence_insight: Active enhancers are identified by balanced bidirectional short
+  unspliced RNA detected via CAGE, a transcription-based signature absent from silent
+  chromatin-marked candidates.
+the_trick: 'The authors used CAGE tag directionality scores to distinguish enhancers
+  from promoters: enhancers produce balanced bidirectional transcription (|D| < 0.8)
+  of short, unspliced, non-polyadenylated, exosome-sensitive RNAs, while promoters
+  produce unidirectional, spliced, polyadenylated transcripts. This transcription-based
+  readout was applied genome-wide across 808 human CAGE libraries, yielding 43,011
+  enhancer candidates validated by reporter assays, ChIP-seq co-localization, and
+  zebrafish transgenesis.'
+counterfactual: Without the bidirectional transcription filter, the atlas would have
+  been dominated by chromatin-marked but transcriptionally silent loci, since only
+  20–33.3% of untranscribed candidate regulatory regions showed significant reporter
+  activity versus 67.4–73.9% of CAGE-defined enhancers.
 enabling_conditions:
-- Large-scale CAGE data (808 libraries covering 432 primary cells, 135 tissues, 241 cell lines) providing
-  genome-wide transcription start site coverage
-- Existence of a computable directionality score D = (F−R)/(F+R) that cleanly separates bidirectional
-  enhancer transcription from unidirectional promoter transcription
-- Exosome-mediated degradation keeping enhancer RNAs short and unstable, creating a distinct molecular
-  signature from stable mRNAs
-- Availability of orthogonal validation assays (reporter assays, ChIP-seq, zebrafish transgenesis) to
-  confirm functional activity
+- Large-scale CAGE data (808 libraries covering 432 primary cells, 135 tissues, 241
+  cell lines) providing genome-wide transcription start site coverage
+- Existence of a computable directionality score D = (F−R)/(F+R) that cleanly separates
+  bidirectional enhancer transcription from unidirectional promoter transcription
+- Exosome-mediated degradation keeping enhancer RNAs short and unstable, creating
+  a distinct molecular signature from stable mRNAs
+- Availability of orthogonal validation assays (reporter assays, ChIP-seq, zebrafish
+  transgenesis) to confirm functional activity
 problem_structure:
-  objects: Genomic loci represented as bidirectional CAGE tag clusters with forward and reverse strand
-    tag counts, directionality scores, and genomic coordinates relative to annotated TSSs and exons.
-  unknown: The set of actively transcribed enhancer loci across diverse human cell types and tissues,
-    and their pairwise linkage to target gene promoters.
-  constraints: Enhancer loci must be distant from annotated TSSs and exons, exhibit balanced bidirectional
-    transcription (|D| < 0.8), and produce short unspliced non-polyadenylated exosome-sensitive RNAs distinct
-    from mRNA promoters.
-  objective: Identify a genome-wide set of transcriptionally active enhancer candidates validated by functional
-    reporter activity and cross-validated against chromatin marks and transgenesis.
-  regime: Genome-wide scale across 808 human CAGE libraries spanning 808 distinct cellular states, with
-    tag counts per locus in the range of tens to hundreds of normalized CAGE tags.
-  invariants: Enhancer RNAs are consistently short (median ~346 nt), unspliced (~95%), nuclear (>80%),
-    non-polyadenylated (~90%), and exosome-sensitive across all cell types, providing a stable molecular
-    signature independent of cellular context.
+  objects: Genomic loci represented as bidirectional CAGE tag clusters with forward
+    and reverse strand tag counts, directionality scores, and genomic coordinates
+    relative to annotated TSSs and exons.
+  unknown: The set of actively transcribed enhancer loci across diverse human cell
+    types and tissues, and their pairwise linkage to target gene promoters.
+  constraints: Enhancer loci must be distant from annotated TSSs and exons, exhibit
+    balanced bidirectional transcription (|D| < 0.8), and produce short unspliced
+    non-polyadenylated exosome-sensitive RNAs distinct from mRNA promoters.
+  objective: Identify a genome-wide set of transcriptionally active enhancer candidates
+    validated by functional reporter activity and cross-validated against chromatin
+    marks and transgenesis.
+  regime: Genome-wide scale across 808 human CAGE libraries spanning 808 distinct
+    cellular states, with tag counts per locus in the range of tens to hundreds of
+    normalized CAGE tags.
+  invariants: Enhancer RNAs are consistently short (median ~346 nt), unspliced (~95%),
+    nuclear (>80%), non-polyadenylated (~90%), and exosome-sensitive across all cell
+    types, providing a stable molecular signature independent of cellular context.
 failed_attempts:
-- approach: ChIP-seq for histone marks H3K4me1 and H3K27ac to identify candidate enhancer regions
+- approach: ChIP-seq for histone marks H3K4me1 and H3K27ac to identify candidate enhancer
+    regions
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Chromatin marks identify candidate regulatory regions but cannot determine whether those
-    regions are actively transcribed in a given cell type; only 11% of H3K4me1/H3K27ac loci overlapped
-    CAGE-defined enhancers, and reporter assays confirmed only 20–33.3% of untranscribed candidates showed
-    significant enhancer activity.
+  why_it_failed: Chromatin marks identify candidate regulatory regions but cannot
+    determine whether those regions are actively transcribed in a given cell type;
+    only 11% of H3K4me1/H3K27ac loci overlapped CAGE-defined enhancers, and reporter
+    assays confirmed only 20–33.3% of untranscribed candidates showed significant
+    enhancer activity.
   span: s:003
-- approach: DNase I hypersensitive site (DHS) mapping to locate open chromatin regions as enhancer candidates
+- approach: DNase I hypersensitive site (DHS) mapping to locate open chromatin regions
+    as enhancer candidates
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: DHSs mark accessible chromatin but do not measure transcriptional output; only 4% of
-    DHSs overlapped CAGE-defined enhancers, indicating that chromatin accessibility alone cannot distinguish
-    actively used enhancers from pre-marked or poised regulatory regions.
+  why_it_failed: DHSs mark accessible chromatin but do not measure transcriptional
+    output; only 4% of DHSs overlapped CAGE-defined enhancers, indicating that chromatin
+    accessibility alone cannot distinguish actively used enhancers from pre-marked
+    or poised regulatory regions.
   span: s:013
 - approach: ENCODE-predicted 'strong enhancers' based on chromatin state combinatorics
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Computational predictions from chromatin mark combinations could not resolve which candidate
-    regions were transcriptionally active in a specific cellular state, as many chromatin-marked enhancers
-    are pre-marked for future activity rather than actively functioning, making it impossible to infer
-    actual enhancer usage from chromatin data alone.
+  why_it_failed: Computational predictions from chromatin mark combinations could
+    not resolve which candidate regions were transcriptionally active in a specific
+    cellular state, as many chromatin-marked enhancers are pre-marked for future activity
+    rather than actively functioning, making it impossible to infer actual enhancer
+    usage from chromatin data alone.
   span: s:027
 operator_interface:
   requires:
-  - Strand-resolved signal counts (forward and reverse) at each candidate locus across multiple independent
-    samples
-  - A scalar asymmetry metric computable from strand-resolved counts that separates balanced from unidirectional
-    behavior
-  - Sufficient sample diversity to establish context-specific activity patterns rather than constitutive
-    signals
-  - A secondary exclusion filter to remove loci confounded by known overlapping functional elements
+  - Strand-resolved signal counts (forward and reverse) at each candidate locus across
+    multiple independent samples
+  - A scalar asymmetry metric computable from strand-resolved counts that separates
+    balanced from unidirectional behavior
+  - Sufficient sample diversity to establish context-specific activity patterns rather
+    than constitutive signals
+  - A secondary exclusion filter to remove loci confounded by known overlapping functional
+    elements
   produces:
-  - A classified set of active regulatory loci distinguished by balanced bidirectional signal, with a
-    continuous activity score per locus per sample
-  - Pairwise linkage between active loci and downstream expression targets via cross-sample correlation
+  - A classified set of active regulatory loci distinguished by balanced bidirectional
+    signal, with a continuous activity score per locus per sample
+  - Pairwise linkage between active loci and downstream expression targets via cross-sample
+    correlation
   conflicts_with:
-  - When the signal of interest is inherently unidirectional (e.g., a process producing only sense-strand
-    output), the balanced-bidirectionality filter will discard true positives
-  - When the signal is too weak or too unstable for detection in the measurement modality, active loci
-    fall below the detection floor and are missed
-  - When the exclusion filter (e.g., removing known-element overlaps) is too aggressive, it may eliminate
-    genuine novel regulatory loci that partially overlap annotated features
+  - When the signal of interest is inherently unidirectional (e.g., a process producing
+    only sense-strand output), the balanced-bidirectionality filter will discard true
+    positives
+  - When the signal is too weak or too unstable for detection in the measurement modality,
+    active loci fall below the detection floor and are missed
+  - When the exclusion filter (e.g., removing known-element overlaps) is too aggressive,
+    it may eliminate genuine novel regulatory loci that partially overlap annotated
+    features
 operator_card:
   operator_class: symmetry_annihilation
-  abstract_form: 'A bidirectional signal asymmetry metric is computed from strand-resolved observations;
-    loci exhibiting near-symmetric (balanced) signal are retained as active candidates, while asymmetric
-    (unidirectional) loci are annihilated from the candidate set by a threshold on the asymmetry score,
-    yielding a purified set of functionally active elements.
+  abstract_form: 'A bidirectional signal asymmetry metric is computed from strand-resolved
+    observations; loci exhibiting near-symmetric (balanced) signal are retained as
+    active candidates, while asymmetric (unidirectional) loci are annihilated from
+    the candidate set by a threshold on the asymmetry score, yielding a purified set
+    of functionally active elements.
 
     '
-  before_state: 'A large set of candidate loci, each annotated with strand-resolved signal counts across
-    many independent samples, where the candidate set is a mixture of genuinely active elements and inactive
-    or pre-marked-but-silent elements that cannot be distinguished by available proxy measurements.
+  before_state: 'A large set of candidate loci, each annotated with strand-resolved
+    signal counts across many independent samples, where the candidate set is a mixture
+    of genuinely active elements and inactive or pre-marked-but-silent elements that
+    cannot be distinguished by available proxy measurements.
 
     '
-  obstacle: 'Proxy measurements (chromatin accessibility, histone marks) identify candidate regions but
-    cannot discriminate which are actively used in a given state; the inactive fraction dominates the
-    candidate set, making it impossible to infer actual activity from proxies alone.
+  obstacle: 'Proxy measurements (chromatin accessibility, histone marks) identify
+    candidate regions but cannot discriminate which are actively used in a given state;
+    the inactive fraction dominates the candidate set, making it impossible to infer
+    actual activity from proxies alone.
 
     '
-  transformation: 'For each candidate locus, compute a directionality score D = (F − R)/(F + R) from normalized
-    strand-resolved signal counts in flanking windows. Retain only loci with |D| < threshold (balanced
-    bidirectional signal), then apply a secondary exclusion filter to remove loci overlapping known functional
-    elements, yielding a purified set of active candidates.
+  transformation: 'For each candidate locus, compute a directionality score D = (F
+    − R)/(F + R) from normalized strand-resolved signal counts in flanking windows.
+    Retain only loci with |D| < threshold (balanced bidirectional signal), then apply
+    a secondary exclusion filter to remove loci overlapping known functional elements,
+    yielding a purified set of active candidates.
 
     '
-  invariant_exploited: 'Active regulatory elements produce a characteristic symmetric (balanced) bidirectional
-    transcription signature that is structurally distinct from the asymmetric unidirectional signature
-    of constitutive promoters; this symmetry is an invariant of the activation mechanism and is preserved
-    across diverse cellular contexts, enabling clean separation by a single scalar asymmetry metric.
+  invariant_exploited: 'Active regulatory elements produce a characteristic symmetric
+    (balanced) bidirectional transcription signature that is structurally distinct
+    from the asymmetric unidirectional signature of constitutive promoters; this symmetry
+    is an invariant of the activation mechanism and is preserved across diverse cellular
+    contexts, enabling clean separation by a single scalar asymmetry metric.
 
     '
-  cost_paid: '(1) Loci with inherently unidirectional activity are discarded even if genuinely active
-    (false-negative cost of the symmetry filter). (2) The secondary exclusion filter may remove novel
-    elements that partially overlap annotated features. (3) The method requires strand-resolved signal
-    data, which is a stricter measurement requirement than total-signal-only assays. (4) Unstable or low-abundance
-    signals may fall below detection, causing missed active loci.
+  cost_paid: '(1) Loci with inherently unidirectional activity are discarded even
+    if genuinely active (false-negative cost of the symmetry filter). (2) The secondary
+    exclusion filter may remove novel elements that partially overlap annotated features.
+    (3) The method requires strand-resolved signal data, which is a stricter measurement
+    requirement than total-signal-only assays. (4) Unstable or low-abundance signals
+    may fall below detection, causing missed active loci.
 
     '
   preconditions:
-  - Strand-resolved signal measurements (forward and reverse strand counts) are available at each candidate
-    locus
-  - The phenomenon of interest produces a characteristic bidirectional transcription signature that is
-    distinguishable from unidirectional background
-  - Multiple independent samples are available to establish context-specific activity patterns
-  - A known set of confounding element annotations exists for the secondary exclusion filter
+  - Strand-resolved signal measurements (forward and reverse strand counts) are available
+    at each candidate locus
+  - The phenomenon of interest produces a characteristic bidirectional transcription
+    signature that is distinguishable from unidirectional background
+  - Multiple independent samples are available to establish context-specific activity
+    patterns
+  - A known set of confounding element annotations exists for the secondary exclusion
+    filter
   failure_modes:
-  - If the signal of interest is inherently unidirectional, the balanced-bidirectionality filter discards
-    all true positives (symmetry assumption violated)
-  - If signal abundance is too low relative to detection threshold, active loci are missed (detection
-    floor failure)
-  - If the threshold |D| < 0.8 is too permissive, promoter-like loci with moderate strand bias leak into
-    the active set (threshold mis-calibration)
-  - If the secondary exclusion filter is too aggressive, genuinely novel regulatory loci overlapping annotated
-    features are eliminated (over-exclusion)
-  - Cross-sample correlation for target linkage is indirect and may produce spurious associations in the
-    absence of direct physical interaction data
+  - If the signal of interest is inherently unidirectional, the balanced-bidirectionality
+    filter discards all true positives (symmetry assumption violated)
+  - If signal abundance is too low relative to detection threshold, active loci are
+    missed (detection floor failure)
+  - If the threshold |D| < 0.8 is too permissive, promoter-like loci with moderate
+    strand bias leak into the active set (threshold mis-calibration)
+  - If the secondary exclusion filter is too aggressive, genuinely novel regulatory
+    loci overlapping annotated features are eliminated (over-exclusion)
+  - Cross-sample correlation for target linkage is indirect and may produce spurious
+    associations in the absence of direct physical interaction data
 sources:
 - id: PMC-5215096
   title: An atlas of active enhancers across human cell types and tissues
@@ -190,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

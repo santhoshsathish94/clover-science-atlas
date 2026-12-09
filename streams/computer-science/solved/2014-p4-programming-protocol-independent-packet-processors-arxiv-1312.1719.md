@@ -12,139 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 368587ebbe3dfc1ff36beaab0afc1435c89fd5399b0c301aa336995c979935d6
-one_sentence_insight: P4 lets programmers define custom packet headers, parsers, and match-action pipelines
-  in a high-level language that compiles to diverse switch hardware, breaking OpenFlow's fixed-protocol
-  bottleneck.
-the_trick: Introduce a programmable parser state machine and a compiler-mediated abstraction layer so
-  that new header types can be declared, parsed, and matched without modifying switch silicon or the OpenFlow
-  specification. A compiler translates the P4 program into Table Dependency Graphs, analyzes dependencies
-  to find parallelism, then maps the result to whatever target hardware is available—achieving true target
-  independence.
-counterfactual: Without P4's programmable parser and compiler abstraction, every new encapsulation (NVGRE,
-  VXLAN, STT) forces operators to deploy slow software switches or wait years for OpenFlow specification
-  revisions, because fixed-function ASICs cannot add new header fields post-deployment.
+one_sentence_insight: P4 lets programmers define custom packet headers, parsers, and
+  match-action pipelines in a high-level language that compiles to diverse switch
+  hardware, breaking OpenFlow's fixed-protocol bottleneck.
+the_trick: Introduce a programmable parser state machine and a compiler-mediated abstraction
+  layer so that new header types can be declared, parsed, and matched without modifying
+  switch silicon or the OpenFlow specification. A compiler translates the P4 program
+  into Table Dependency Graphs, analyzes dependencies to find parallelism, then maps
+  the result to whatever target hardware is available—achieving true target independence.
+counterfactual: Without P4's programmable parser and compiler abstraction, every new
+  encapsulation (NVGRE, VXLAN, STT) forces operators to deploy slow software switches
+  or wait years for OpenFlow specification revisions, because fixed-function ASICs
+  cannot add new header fields post-deployment.
 enabling_conditions:
-- Switch hardware must expose a configurable parser state machine rather than a hardcoded protocol stack.
-- A compiler must exist that can translate high-level P4 programs into Table Dependency Graphs and map
-  them to specific target pipelines (ASIC, NPU, FPGA, or software).
-- The match-action table abstraction must be expressive enough to cover exact, ternary, and range matching
-  with parallel action primitives (set_field, copy_field, add_header, remove_header, checksum).
-- Header formats must be declarable with ordered field names and bit-widths so the parser can be driven
-  by field values like ethertype.
+- Switch hardware must expose a configurable parser state machine rather than a hardcoded
+  protocol stack.
+- A compiler must exist that can translate high-level P4 programs into Table Dependency
+  Graphs and map them to specific target pipelines (ASIC, NPU, FPGA, or software).
+- The match-action table abstraction must be expressive enough to cover exact, ternary,
+  and range matching with parallel action primitives (set_field, copy_field, add_header,
+  remove_header, checksum).
+- Header formats must be declarable with ordered field names and bit-widths so the
+  parser can be driven by field values like ethertype.
 problem_structure:
-  objects: Packet header types (Ethernet, IPv4, TCP, custom mTag), match-action tables with typed fields,
-    parser state machines with transitions keyed on header field values, and imperative control-flow programs
-    chaining tables.
-  unknown: A target-independent program description that, when compiled, correctly configures a specific
-    switch's parser, match tables, and control flow to process a given set of protocols and encapsulations.
-  constraints: The switch pipeline is a fixed series or parallel arrangement of match-action stages; the
-    parser must be a deterministic state machine; action primitives are restricted to a protocol-independent
-    set (set_field, copy_field, add_header, remove_header, increment, checksum); the packet body is buffered
-    separately and unavailable for matching.
-  objective: Produce a single P4 source that compiles correctly across diverse targets (ASIC, NPU, FPGA,
-    software switch) while supporting arbitrary new header types without specification changes.
-  regime: Data-center networking where new tunneling encapsulations (VXLAN, NVGRE, STT) emerge faster
-    than OpenFlow specification revisions, and hardware switches must process novel headers at line rate.
-  invariants: The total bit-width of composed header fields must equal the declared header width (e.g.,
-    four 8-bit fields compose exactly a 32-bit mTag). Each parser state transition is deterministic and
-    triggered by a specific header field value. Match-action table semantics are independent of the underlying
-    hardware implementation.
+  objects: Packet header types (Ethernet, IPv4, TCP, custom mTag), match-action tables
+    with typed fields, parser state machines with transitions keyed on header field
+    values, and imperative control-flow programs chaining tables.
+  unknown: A target-independent program description that, when compiled, correctly
+    configures a specific switch's parser, match tables, and control flow to process
+    a given set of protocols and encapsulations.
+  constraints: The switch pipeline is a fixed series or parallel arrangement of match-action
+    stages; the parser must be a deterministic state machine; action primitives are
+    restricted to a protocol-independent set (set_field, copy_field, add_header, remove_header,
+    increment, checksum); the packet body is buffered separately and unavailable for
+    matching.
+  objective: Produce a single P4 source that compiles correctly across diverse targets
+    (ASIC, NPU, FPGA, software switch) while supporting arbitrary new header types
+    without specification changes.
+  regime: Data-center networking where new tunneling encapsulations (VXLAN, NVGRE,
+    STT) emerge faster than OpenFlow specification revisions, and hardware switches
+    must process novel headers at line rate.
+  invariants: The total bit-width of composed header fields must equal the declared
+    header width (e.g., four 8-bit fields compose exactly a 32-bit mTag). Each parser
+    state transition is deterministic and triggered by a specific header field value.
+    Match-action table semantics are independent of the underlying hardware implementation.
 failed_attempts:
 - approach: OpenFlow 1.x fixed-field specification
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: OpenFlow's specification grew from 12 to 41 recognized header fields in just a few years,
-    yet still could not support new header types like NVGRE or VXLAN because the parser and field set
-    were hardcoded, requiring a full spec revision for every new encapsulation.
+  why_it_failed: OpenFlow's specification grew from 12 to 41 recognized header fields
+    in just a few years, yet still could not support new header types like NVGRE or
+    VXLAN because the parser and field set were hardcoded, requiring a full spec revision
+    for every new encapsulation.
   span: s:002
 - approach: Click modular router (software packet processing language)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Click was expressive enough for software packet processing but too unconstrained to infer
-    hardware dependencies or map programs to ASIC pipelines, making it impossible to compile to target
-    hardware.
+  why_it_failed: Click was expressive enough for software packet processing but too
+    unconstrained to infer hardware dependencies or map programs to ASIC pipelines,
+    making it impossible to compile to target hardware.
   span: s:021
 - approach: Table Dependency Graphs (TDGs) as a programmer-facing abstraction
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: TDGs could reveal parallelism constraints in the pipeline, but programmers think in imperative
-    constructs, not graphs—so no existing tool bridged the gap between programmer intent and hardware-mappable
-    pipeline structure.
+  why_it_failed: TDGs could reveal parallelism constraints in the pipeline, but programmers
+    think in imperative constructs, not graphs—so no existing tool bridged the gap
+    between programmer intent and hardware-mappable pipeline structure.
   span: s:022
 operator_interface:
   requires:
-  - A processing pipeline decomposable into a programmable front-end parser followed by configurable match-and-transform
-    stages
-  - A target execution substrate whose resource constraints (table widths, stage count, action primitives)
-    are enumerable at compile time
-  - Input data whose header or structural metadata can be declared as typed, fixed-width fields with known
-    bit offsets
+  - A processing pipeline decomposable into a programmable front-end parser followed
+    by configurable match-and-transform stages
+  - A target execution substrate whose resource constraints (table widths, stage count,
+    action primitives) are enumerable at compile time
+  - Input data whose header or structural metadata can be declared as typed, fixed-width
+    fields with known bit offsets
   produces:
-  - A target-independent program representation that compiles to diverse execution substrates without
-    source modification
+  - A target-independent program representation that compiles to diverse execution
+    substrates without source modification
   - A dependency graph exposing parallelism opportunities across processing stages
   conflicts_with:
-  - Target substrate cannot represent the declared parser state machine or match-and-action pipeline depth
-  - Required processing demands inspection of opaque payload bodies that are buffered separately and unavailable
-    for matching
+  - Target substrate cannot represent the declared parser state machine or match-and-action
+    pipeline depth
+  - Required processing demands inspection of opaque payload bodies that are buffered
+    separately and unavailable for matching
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a fixed, monolithic processing specification with a declarative, target-independent
-    program (typed field declarations + programmable parser + configurable match-and-transform stages
-    + imperative control flow) that a compiler lowers to any concrete execution substrate, thereby unifying
-    heterogeneous processing pipelines under a single source-level abstraction.
+  abstract_form: 'Replace a fixed, monolithic processing specification with a declarative,
+    target-independent program (typed field declarations + programmable parser + configurable
+    match-and-transform stages + imperative control flow) that a compiler lowers to
+    any concrete execution substrate, thereby unifying heterogeneous processing pipelines
+    under a single source-level abstraction.
 
     '
-  before_state: 'A processing system whose protocol vocabulary, field set, and pipeline structure are
-    hardcoded in silicon or specification, making it impossible to add new processing logic post-deployment
-    without a full specification revision or hardware replacement.
+  before_state: 'A processing system whose protocol vocabulary, field set, and pipeline
+    structure are hardcoded in silicon or specification, making it impossible to add
+    new processing logic post-deployment without a full specification revision or
+    hardware replacement.
 
     '
-  obstacle: 'The forwarding/processing plane''s vocabulary is frozen: every new data type or processing
-    rule requires either a spec revision (slow, politically constrained) or a fallback to a slower, less
-    constrained execution substrate, creating a persistent gap between the rate of protocol innovation
-    and the rate of substrate reconfiguration.
+  obstacle: 'The forwarding/processing plane''s vocabulary is frozen: every new data
+    type or processing rule requires either a spec revision (slow, politically constrained)
+    or a fallback to a slower, less constrained execution substrate, creating a persistent
+    gap between the rate of protocol innovation and the rate of substrate reconfiguration.
 
     '
-  transformation: 'Introduce a compiler-mediated abstraction layer comprising (1) typed field declarations
-    with explicit bit-widths, (2) a programmable parser state machine that dispatches on field values,
-    (3) typed match-and-action tables with declared field-match semantics, and (4) an imperative control-flow
-    program chaining tables. A compiler translates this program into dependency graphs for parallelism
-    analysis, then maps the graph onto a specific target substrate, achieving target independence from
-    a single source.
+  transformation: 'Introduce a compiler-mediated abstraction layer comprising (1)
+    typed field declarations with explicit bit-widths, (2) a programmable parser state
+    machine that dispatches on field values, (3) typed match-and-action tables with
+    declared field-match semantics, and (4) an imperative control-flow program chaining
+    tables. A compiler translates this program into dependency graphs for parallelism
+    analysis, then maps the graph onto a specific target substrate, achieving target
+    independence from a single source.
 
     '
-  invariant_exploited: 'The decomposition invariant that any packet-processing (or analogous structured-data-processing)
-    pipeline can be factored into a sequential parse phase followed by configurable, composable transform
-    stages whose inter-stage dependencies form a directed acyclic graph amenable to topological analysis
-    and parallel scheduling.
+  invariant_exploited: 'The decomposition invariant that any packet-processing (or
+    analogous structured-data-processing) pipeline can be factored into a sequential
+    parse phase followed by configurable, composable transform stages whose inter-stage
+    dependencies form a directed acyclic graph amenable to topological analysis and
+    parallel scheduling.
 
     '
-  cost_paid: '(1) Compiler complexity: the mapping from abstract pipeline to concrete substrate requires
-    substrate-specific resource analysis (table widths, stage counts, action primitive availability).
-    (2) Expressiveness ceiling: arbitrary header manipulation is not guaranteed—substrates may restrict
-    actions to modifications consistent with the declared format. (3) Payload opacity: the model assumes
-    the data body is buffered separately and unavailable for matching, limiting deep-content processing.
-    (4) Parser complexity growth: real-world parsers expand to over one hundred states, increasing verification
-    burden.
+  cost_paid: '(1) Compiler complexity: the mapping from abstract pipeline to concrete
+    substrate requires substrate-specific resource analysis (table widths, stage counts,
+    action primitive availability). (2) Expressiveness ceiling: arbitrary header manipulation
+    is not guaranteed—substrates may restrict actions to modifications consistent
+    with the declared format. (3) Payload opacity: the model assumes the data body
+    is buffered separately and unavailable for matching, limiting deep-content processing.
+    (4) Parser complexity growth: real-world parsers expand to over one hundred states,
+    increasing verification burden.
 
     '
   preconditions:
-  - The processing task must be decomposable into a parse phase and a sequence of configurable match-and-transform
-    stages
-  - The target substrate's resource envelope (table sizes, stage depth, available action primitives) must
-    be statically or semi-statically known to the compiler
-  - The data format's structural metadata must be expressible as typed, fixed-width fields with known
-    offsets
+  - The processing task must be decomposable into a parse phase and a sequence of
+    configurable match-and-transform stages
+  - The target substrate's resource envelope (table sizes, stage depth, available
+    action primitives) must be statically or semi-statically known to the compiler
+  - The data format's structural metadata must be expressible as typed, fixed-width
+    fields with known offsets
   failure_modes:
-  - Target substrate cannot implement the declared parser state machine (e.g., insufficient state-transition
-    capacity)
-  - Required processing logic demands inspection of opaque payload content that is buffered outside the
-    matchable region
-  - Substrate restricts action primitives to a subset inconsistent with the declared data format, causing
-    semantic mismatch
-  - Parser complexity exceeds substrate capacity, requiring manual decomposition or fallback to a less
-    constrained (slower) substrate
+  - Target substrate cannot implement the declared parser state machine (e.g., insufficient
+    state-transition capacity)
+  - Required processing logic demands inspection of opaque payload content that is
+    buffered outside the matchable region
+  - Substrate restricts action primitives to a subset inconsistent with the declared
+    data format, causing semantic mismatch
+  - Parser complexity exceeds substrate capacity, requiring manual decomposition or
+    fallback to a less constrained (slower) substrate
 sources:
 - id: ARXIV-1312.1719
   title: 'P4: programming protocol-independent packet processors'
@@ -189,6 +203,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

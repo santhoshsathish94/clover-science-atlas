@@ -12,154 +12,168 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: afcc6a85f9e7e7ebf665019e48527840743ffd5442f388314d2b4e9e89fefc5d
-one_sentence_insight: ACE2, a metallopeptidase on lung and kidney cell surfaces, is the cellular receptor
-  that SARS coronavirus uses to enter human cells.
-the_trick: The team fused the S1 domain of the viral Spike protein to an IgG1 Fc tag and used it as bait
-  to immunoprecipitate its binding partner from metabolically labelled Vero E6 cell lysates. Mass spectrometry
-  of the pulled-down ~110 kDa band yielded eight tryptic fragments matching human ACE2, which was selected
-  over two other candidates based on its cell-surface localization and lung/kidney tissue distribution.
-  Five independent functional assays—binding, competition, syncytia, replication, and antibody blockade—converged
-  to confirm ACE2 as the true receptor.
-counterfactual: Without the bait-based immunoprecipitation step, there is no unbiased way to fish out
-  the receptor from a complex membrane proteome without prior sequence knowledge. Had the team stopped
-  at the mass-spectrometry hit list without filtering by tissue distribution and subcellular localization,
-  they would have carried forward myosin 1b and major vault protein as false leads, neither of which is
-  expressed on the relevant cell surfaces or consistent with SARS pathology.
+one_sentence_insight: ACE2, a metallopeptidase on lung and kidney cell surfaces, is
+  the cellular receptor that SARS coronavirus uses to enter human cells.
+the_trick: The team fused the S1 domain of the viral Spike protein to an IgG1 Fc tag
+  and used it as bait to immunoprecipitate its binding partner from metabolically
+  labelled Vero E6 cell lysates. Mass spectrometry of the pulled-down ~110 kDa band
+  yielded eight tryptic fragments matching human ACE2, which was selected over two
+  other candidates based on its cell-surface localization and lung/kidney tissue distribution.
+  Five independent functional assays—binding, competition, syncytia, replication,
+  and antibody blockade—converged to confirm ACE2 as the true receptor.
+counterfactual: Without the bait-based immunoprecipitation step, there is no unbiased
+  way to fish out the receptor from a complex membrane proteome without prior sequence
+  knowledge. Had the team stopped at the mass-spectrometry hit list without filtering
+  by tissue distribution and subcellular localization, they would have carried forward
+  myosin 1b and major vault protein as false leads, neither of which is expressed
+  on the relevant cell surfaces or consistent with SARS pathology.
 enabling_conditions:
-- Vero E6 cells are permissive to SARS-CoV replication while 293T cells are not, providing a natural positive/negative
-  contrast for bait-binding assays.
-- The S1 domain of the Spike protein retains the receptor-binding function when expressed as a soluble
-  IgG1 fusion, enabling affinity-based capture.
-- Metabolic labelling of Vero E6 cells allows sensitive mass-spectrometric identification of the immunoprecipitated
-  protein band.
-- PNGase F deglycosylation resolves the heterogeneous ~110 kDa band into discrete ~80–85 kDa and ~100
-  kDa bands, improving peptide identification.
-- ACE2 is a known human gene with available plasmid constructs, enabling rapid transfection-based validation
-  in non-permissive 293T cells.
+- Vero E6 cells are permissive to SARS-CoV replication while 293T cells are not, providing
+  a natural positive/negative contrast for bait-binding assays.
+- The S1 domain of the Spike protein retains the receptor-binding function when expressed
+  as a soluble IgG1 fusion, enabling affinity-based capture.
+- Metabolic labelling of Vero E6 cells allows sensitive mass-spectrometric identification
+  of the immunoprecipitated protein band.
+- PNGase F deglycosylation resolves the heterogeneous ~110 kDa band into discrete
+  ~80–85 kDa and ~100 kDa bands, improving peptide identification.
+- ACE2 is a known human gene with available plasmid constructs, enabling rapid transfection-based
+  validation in non-permissive 293T cells.
 problem_structure:
-  objects: A viral surface protein (S1 domain of SARS-CoV Spike), a complex cell-surface proteome (Vero
-    E6 membrane lysate), and a set of candidate receptor proteins identified by mass spectrometry.
-  unknown: The identity of the specific cell-surface protein that the SARS-CoV Spike S1 domain binds to
-    mediate viral entry and membrane fusion.
-  constraints: The receptor must be expressed on Vero E6 cells but not on 293T cells; must be present
-    in lung, kidney, and GI tract tissue consistent with SARS pathology; must be localized to the cell
-    surface to serve as an entry portal; and must physically interact with the S1 domain with sufficient
-    affinity for immunoprecipitation.
-  objective: Identify the single cellular protein that is necessary and sufficient to confer SARS-CoV
-    susceptibility, validated by convergent binding, fusion, and replication assays.
-  regime: Affinity-based protein identification from a complex membrane proteome using bait-prey immunoprecipitation
-    followed by mass spectrometry, operating at the scale of a single ~110 kDa glycoprotein target within
-    thousands of background proteins.
-  invariants: The S1 domain must retain receptor-binding activity across all assay formats (soluble fusion,
-    cell-bound bait, competition). The receptor must be N-glycosylated (consistent with PNGase F sensitivity).
-    Catalytic activity of the receptor is not required for function, as shown by active-site mutation
-    experiments.
+  objects: A viral surface protein (S1 domain of SARS-CoV Spike), a complex cell-surface
+    proteome (Vero E6 membrane lysate), and a set of candidate receptor proteins identified
+    by mass spectrometry.
+  unknown: The identity of the specific cell-surface protein that the SARS-CoV Spike
+    S1 domain binds to mediate viral entry and membrane fusion.
+  constraints: The receptor must be expressed on Vero E6 cells but not on 293T cells;
+    must be present in lung, kidney, and GI tract tissue consistent with SARS pathology;
+    must be localized to the cell surface to serve as an entry portal; and must physically
+    interact with the S1 domain with sufficient affinity for immunoprecipitation.
+  objective: Identify the single cellular protein that is necessary and sufficient
+    to confer SARS-CoV susceptibility, validated by convergent binding, fusion, and
+    replication assays.
+  regime: Affinity-based protein identification from a complex membrane proteome using
+    bait-prey immunoprecipitation followed by mass spectrometry, operating at the
+    scale of a single ~110 kDa glycoprotein target within thousands of background
+    proteins.
+  invariants: The S1 domain must retain receptor-binding activity across all assay
+    formats (soluble fusion, cell-bound bait, competition). The receptor must be N-glycosylated
+    (consistent with PNGase F sensitivity). Catalytic activity of the receptor is
+    not required for function, as shown by active-site mutation experiments.
 failed_attempts:
-- approach: Screening known coronavirus receptor families (CEACAMs for group II, CD13/APN for group I)
-    as candidate SARS-CoV receptors.
+- approach: Screening known coronavirus receptor families (CEACAMs for group II, CD13/APN
+    for group I) as candidate SARS-CoV receptors.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: SARS-CoV's genome and S protein are phylogenetically distinct from all three defined
-    coronavirus groups, so its receptor is unlikely to belong to any known receptor family; CD13 is a
-    zinc metalloprotease like ACE2 but is widely divergent in sequence and structure, and mutations in
-    its catalytic site do not block related coronavirus replication, meaning catalytic activity is not
-    the key to receptor function.
+  why_it_failed: SARS-CoV's genome and S protein are phylogenetically distinct from
+    all three defined coronavirus groups, so its receptor is unlikely to belong to
+    any known receptor family; CD13 is a zinc metalloprotease like ACE2 but is widely
+    divergent in sequence and structure, and mutations in its catalytic site do not
+    block related coronavirus replication, meaning catalytic activity is not the key
+    to receptor function.
   span: s:004
-- approach: Targeting protease catalytic activity as the mechanism of receptor function for coronavirus
-    entry.
+- approach: Targeting protease catalytic activity as the mechanism of receptor function
+    for coronavirus entry.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Mutations in the catalytic site of CD13 do not interfere with replication of transmissible
-    gastroenteritis virus, and mutating two active-site histidines of ACE2 to asparagine did not impair
-    S-protein-mediated syncytia formation, proving that enzymatic activity is dispensable for receptor
-    function.
+  why_it_failed: Mutations in the catalytic site of CD13 do not interfere with replication
+    of transmissible gastroenteritis virus, and mutating two active-site histidines
+    of ACE2 to asparagine did not impair S-protein-mediated syncytia formation, proving
+    that enzymatic activity is dispensable for receptor function.
   span: s:018
-- approach: Attempting to identify the receptor without an unbiased, affinity-based method to pull it
-    from the complex cell-surface proteome.
+- approach: Attempting to identify the receptor without an unbiased, affinity-based
+    method to pull it from the complex cell-surface proteome.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without prior sequence knowledge of the receptor, there is no rational way to screen
-    a candidate list; the bottleneck was the absence of any unbiased affinity-based capture method that
-    could isolate the actual receptor from thousands of background membrane proteins without knowing what
-    to look for.
+  why_it_failed: Without prior sequence knowledge of the receptor, there is no rational
+    way to screen a candidate list; the bottleneck was the absence of any unbiased
+    affinity-based capture method that could isolate the actual receptor from thousands
+    of background membrane proteins without knowing what to look for.
   span: s:007
 operator_interface:
   requires:
-  - A candidate ligand (bait) that specifically binds to the target cell surface but not to a non-permissive
-    control cell line
-  - A metabolically labelable or otherwise resolvable cell lysate preserving native protein–ligand complexes
-  - A downstream identification method (e.g., mass spectrometry) capable of resolving proteins from a
-    complex mixture
-  - At least two independent functional assays to confirm that the identified candidate is necessary and
-    sufficient for the biological process
+  - A candidate ligand (bait) that specifically binds to the target cell surface but
+    not to a non-permissive control cell line
+  - A metabolically labelable or otherwise resolvable cell lysate preserving native
+    protein–ligand complexes
+  - A downstream identification method (e.g., mass spectrometry) capable of resolving
+    proteins from a complex mixture
+  - At least two independent functional assays to confirm that the identified candidate
+    is necessary and sufficient for the biological process
   produces:
-  - A validated molecular identity of a previously unknown binding partner, confirmed by convergent orthogonal
-    assays
-  - A mechanistic understanding of the entry/interaction pathway enabling rational therapeutic or diagnostic
-    design
+  - A validated molecular identity of a previously unknown binding partner, confirmed
+    by convergent orthogonal assays
+  - A mechanistic understanding of the entry/interaction pathway enabling rational
+    therapeutic or diagnostic design
   conflicts_with:
-  - When the bait does not bind any cell-surface protein under native conditions (denaturing lysis destroys
-    the complex)
-  - When multiple equally plausible candidates share the same tissue distribution and subcellular localization,
-    making discrimination by the available assays impossible
-  - When the target protein is below the detection limit of the identification method (e.g., very low
-    abundance or very low molecular weight)
+  - When the bait does not bind any cell-surface protein under native conditions (denaturing
+    lysis destroys the complex)
+  - When multiple equally plausible candidates share the same tissue distribution
+    and subcellular localization, making discrimination by the available assays impossible
+  - When the target protein is below the detection limit of the identification method
+    (e.g., very low abundance or very low molecular weight)
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Identify an unknown interacting partner of a known molecular bait by affinity-based
-    isolation from a complex mixture, filter candidates by orthogonal biophysical and functional constraints,
-    then confirm necessity and sufficiency through gain-of-function and loss-of-function perturbation
-    assays.
+  abstract_form: 'Identify an unknown interacting partner of a known molecular bait
+    by affinity-based isolation from a complex mixture, filter candidates by orthogonal
+    biophysical and functional constraints, then confirm necessity and sufficiency
+    through gain-of-function and loss-of-function perturbation assays.
 
     '
-  before_state: 'A known molecular entity (bait) is observed to interact with a complex, heterogeneous
-    population of cells, but the identity of the specific molecular partner mediating the interaction
-    is unknown; known candidate families from analogous systems are phylogenetically or structurally inapplicable.
+  before_state: 'A known molecular entity (bait) is observed to interact with a complex,
+    heterogeneous population of cells, but the identity of the specific molecular
+    partner mediating the interaction is unknown; known candidate families from analogous
+    systems are phylogenetically or structurally inapplicable.
 
     '
-  obstacle: 'The interacting partner cannot be identified by homology to known families, and its catalytic
-    or structural class alone does not predict functional relevance; unbiased affinity-based isolation
-    yields multiple candidates that must be discriminated by independent functional criteria.
+  obstacle: 'The interacting partner cannot be identified by homology to known families,
+    and its catalytic or structural class alone does not predict functional relevance;
+    unbiased affinity-based isolation yields multiple candidates that must be discriminated
+    by independent functional criteria.
 
     '
-  transformation: '(1) Fuse the bait to a detectable tag and confirm cell-type-specific binding. (2) Immunoprecipitate
-    the bait–partner complex from native lysate and resolve the partner by mass spectrometry. (3) Filter
-    mass-spectrometry hits by orthogonal biophysical constraints (tissue distribution, subcellular localization).
-    (4) Confirm the top candidate by gain-of-function (transfect candidate into non-permissive cells →
-    observe interaction and downstream process) and loss-of-function (block candidate with specific antibody
-    or soluble decoy → abolish interaction and downstream process).
+  transformation: '(1) Fuse the bait to a detectable tag and confirm cell-type-specific
+    binding. (2) Immunoprecipitate the bait–partner complex from native lysate and
+    resolve the partner by mass spectrometry. (3) Filter mass-spectrometry hits by
+    orthogonal biophysical constraints (tissue distribution, subcellular localization).
+    (4) Confirm the top candidate by gain-of-function (transfect candidate into non-permissive
+    cells → observe interaction and downstream process) and loss-of-function (block
+    candidate with specific antibody or soluble decoy → abolish interaction and downstream
+    process).
 
     '
-  invariant_exploited: 'Specific, saturable, high-affinity binding between bait and partner is preserved
-    under native (non-denaturing) lysis conditions, allowing affinity capture to selectively enrich the
-    true partner from a complex proteome; the gain-of-function / loss-of-function pair establishes a necessary-and-sufficient
+  invariant_exploited: 'Specific, saturable, high-affinity binding between bait and
+    partner is preserved under native (non-denaturing) lysis conditions, allowing
+    affinity capture to selectively enrich the true partner from a complex proteome;
+    the gain-of-function / loss-of-function pair establishes a necessary-and-sufficient
     causal link independent of correlation.
 
     '
-  cost_paid: 'Requires expression and purification of the tagged bait, metabolically labeling or enriching
-    the cell lysate, mass-spectrometry infrastructure, and at least five independent functional assays
-    (binding, competition, fusion, replication, antibody blockade) — a multi-week experimental pipeline
-    with significant reagent and cell-culture overhead.
+  cost_paid: 'Requires expression and purification of the tagged bait, metabolically
+    labeling or enriching the cell lysate, mass-spectrometry infrastructure, and at
+    least five independent functional assays (binding, competition, fusion, replication,
+    antibody blockade) — a multi-week experimental pipeline with significant reagent
+    and cell-culture overhead.
 
     '
   preconditions:
-  - The bait must bind specifically to permissive cells under native conditions and not to non-permissive
-    control cells
-  - The target partner must be abundant or enrichable enough to be detected by the identification method
-    (e.g., mass spectrometry)
-  - Specific antibodies or soluble forms of the candidate partner must be available for loss-of-function
-    validation
-  - A gain-of-function system (e.g., transfection of candidate into non-permissive cells) must be experimentally
-    feasible
+  - The bait must bind specifically to permissive cells under native conditions and
+    not to non-permissive control cells
+  - The target partner must be abundant or enrichable enough to be detected by the
+    identification method (e.g., mass spectrometry)
+  - Specific antibodies or soluble forms of the candidate partner must be available
+    for loss-of-function validation
+  - A gain-of-function system (e.g., transfection of candidate into non-permissive
+    cells) must be experimentally feasible
   failure_modes:
-  - If the bait–partner interaction is transient or low-affinity, native immunoprecipitation may fail
-    to enrich the true partner above background
-  - If multiple candidates share identical tissue distribution and subcellular localization, the filtering
-    step cannot discriminate and all must be functionally tested, multiplying cost
-  - If the partner's function requires additional co-factors absent in the heterologous gain-of-function
-    system, sufficiency cannot be confirmed by transfection alone
-  - If the bait undergoes conformational change upon tag fusion, it may lose the ability to bind the true
-    partner, yielding a false negative
+  - If the bait–partner interaction is transient or low-affinity, native immunoprecipitation
+    may fail to enrich the true partner above background
+  - If multiple candidates share identical tissue distribution and subcellular localization,
+    the filtering step cannot discriminate and all must be functionally tested, multiplying
+    cost
+  - If the partner's function requires additional co-factors absent in the heterologous
+    gain-of-function system, sufficiency cannot be confirmed by transfection alone
+  - If the bait undergoes conformational change upon tag fusion, it may lose the ability
+    to bind the true partner, yielding a false negative
 sources:
 - id: PMC-7095016
   title: Angiotensin-converting enzyme 2 is a functional receptor for the SARS coronavirus
@@ -206,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

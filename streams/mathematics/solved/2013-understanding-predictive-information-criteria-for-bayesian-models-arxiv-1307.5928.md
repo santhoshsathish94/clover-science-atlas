@@ -12,128 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 68c6c6f242e2af7874ae7d8196c8acb0892e4a36dcbd86cb92a2cb03060f80a4
-one_sentence_insight: AIC, DIC, and WAIC all approximate cross-validation by computing within-sample predictive
-  density and subtracting a penalty that corrects for overfitting optimism.
-the_trick: 'Rather than deriving each criterion from scratch, view them uniformly through Bayesian predictive
-  accuracy: compute the log pointwise predictive density (lppd) from posterior draws, then subtract a
-  penalty term—whether a fixed parameter count or a data-driven effective number of parameters—to correct
-  the optimism bias from evaluating a model on its own training data. This unified framing reveals that
-  all three criteria are approximations to different versions of cross-validation, each trading computational
-  simplicity against accuracy in different model classes.'
-counterfactual: Without this unified predictive framing, practitioners face a bewildering array of criteria
-  with no principled way to choose among them, and the lack of a perceived panacea has impeded practical
-  advances in model evaluation.
+one_sentence_insight: AIC, DIC, and WAIC all approximate cross-validation by computing
+  within-sample predictive density and subtracting a penalty that corrects for overfitting
+  optimism.
+the_trick: 'Rather than deriving each criterion from scratch, view them uniformly
+  through Bayesian predictive accuracy: compute the log pointwise predictive density
+  (lppd) from posterior draws, then subtract a penalty term—whether a fixed parameter
+  count or a data-driven effective number of parameters—to correct the optimism bias
+  from evaluating a model on its own training data. This unified framing reveals that
+  all three criteria are approximations to different versions of cross-validation,
+  each trading computational simplicity against accuracy in different model classes.'
+counterfactual: Without this unified predictive framing, practitioners face a bewildering
+  array of criteria with no principled way to choose among them, and the lack of a
+  perceived panacea has impeded practical advances in model evaluation.
 enabling_conditions:
-- Posterior draws from the fitted model are available (e.g., via MCMC or variational methods)
-- The log predictive density is a proper scoring rule (connects to Kullback-Leibler divergence)
-- The model is evaluated on the same scale (elpd) so criteria are comparable across models
-- The effective number of parameters can be estimated either as a fixed count or data-driven quantity
+- Posterior draws from the fitted model are available (e.g., via MCMC or variational
+  methods)
+- The log predictive density is a proper scoring rule (connects to Kullback-Leibler
+  divergence)
+- The model is evaluated on the same scale (elpd) so criteria are comparable across
+  models
+- The effective number of parameters can be estimated either as a fixed count or data-driven
+  quantity
 problem_structure:
-  objects: A Bayesian model with parameters θ, observed data y₁…yₙ, posterior distribution p(θ|y), and
-    a predictive density p(y|θ) for new observations.
-  unknown: The expected log predictive density (elpd) for new, unseen data drawn from the true distribution
-    f—the out-of-sample predictive accuracy of the model.
-  constraints: Only a single model fit is available (no repeated refits on held-out subsets); the true
-    data-generating distribution f is unknown; the evaluation must work across a general class of models
-    including hierarchical, mixture, and singular structures.
-  objective: Estimate elpd_loo (expected log pointwise predictive density for new data) as accurately
-    as possible while keeping computation close to the cost of a single model fit.
-  regime: Finite-sample regime where asymptotic normality of the posterior may or may not hold; breaks
-    down for singular models where the Fisher information matrix is not positive definite and the deviance
-    does not converge to a χ² distribution.
-  invariants: The lppd computed from posterior draws is always an overestimate of true out-of-sample predictive
-    accuracy; the penalty term must always be non-negative to correct this optimism; the elpd scale is
-    additive across independent data points.
+  objects: A Bayesian model with parameters θ, observed data y₁…yₙ, posterior distribution
+    p(θ|y), and a predictive density p(y|θ) for new observations.
+  unknown: The expected log predictive density (elpd) for new, unseen data drawn from
+    the true distribution f—the out-of-sample predictive accuracy of the model.
+  constraints: Only a single model fit is available (no repeated refits on held-out
+    subsets); the true data-generating distribution f is unknown; the evaluation must
+    work across a general class of models including hierarchical, mixture, and singular
+    structures.
+  objective: Estimate elpd_loo (expected log pointwise predictive density for new
+    data) as accurately as possible while keeping computation close to the cost of
+    a single model fit.
+  regime: Finite-sample regime where asymptotic normality of the posterior may or
+    may not hold; breaks down for singular models where the Fisher information matrix
+    is not positive definite and the deviance does not converge to a χ² distribution.
+  invariants: The lppd computed from posterior draws is always an overestimate of
+    true out-of-sample predictive accuracy; the penalty term must always be non-negative
+    to correct this optimism; the elpd scale is additive across independent data points.
 failed_attempts:
 - approach: Naive within-sample log predictive density (no bias correction)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Using within-sample log predictive density systematically overestimates future performance
-    because the model has already been tuned to the observed data, making the estimate optimistically
-    biased with no correction for the degrees of freedom consumed during fitting.
+  why_it_failed: Using within-sample log predictive density systematically overestimates
+    future performance because the model has already been tuned to the observed data,
+    making the estimate optimistically biased with no correction for the degrees of
+    freedom consumed during fitting.
   span: s:035
 - approach: DIC (Deviance Information Criterion) as implemented in BUGS software
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: DIC has known difficulties documented in multiple studies including instability and failure
-    to behave correctly for hierarchical and mixture models, yet no consensus replacement was adopted
-    despite its widespread use due to BUGS software incorporation.
+  why_it_failed: DIC has known difficulties documented in multiple studies including
+    instability and failure to behave correctly for hierarchical and mixture models,
+    yet no consensus replacement was adopted despite its widespread use due to BUGS
+    software incorporation.
   span: s:005
 - approach: AIC with fixed penalty −2k for general Bayesian models
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: AIC's fixed penalty of k works only for linear models with flat priors; once informative
-    priors or hierarchical structure are added, the effective number of parameters becomes data-dependent
-    and harder to compute, and extensions with effective parameter adjustments suffer from stability problems
-    and computational difficulties.
+  why_it_failed: AIC's fixed penalty of k works only for linear models with flat priors;
+    once informative priors or hierarchical structure are added, the effective number
+    of parameters becomes data-dependent and harder to compute, and extensions with
+    effective parameter adjustments suffer from stability problems and computational
+    difficulties.
   span: s:042
 - approach: Leave-one-out cross-validation (LOO-CV) as a direct solution
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Cross-validation solves the bias problem by holding out data, but it requires repeated
-    model fits and becomes computationally expensive, especially for leave-one-out cross-validation which
-    needs n separate fits, making it impractical for large datasets or expensive models.
+  why_it_failed: Cross-validation solves the bias problem by holding out data, but
+    it requires repeated model fits and becomes computationally expensive, especially
+    for leave-one-out cross-validation which needs n separate fits, making it impractical
+    for large datasets or expensive models.
   span: s:037
 operator_interface:
   requires:
   - Posterior draws or MLE parameter estimates from a fitted model on observed data
   - A well-defined pointwise log predictive density function evaluable at each observation
-  - A notion of effective model complexity (parameter count or data-driven variance measure)
+  - A notion of effective model complexity (parameter count or data-driven variance
+    measure)
   produces:
-  - A bias-corrected scalar estimate of expected out-of-sample log predictive density on a common scale
-    for model comparison
-  - A penalty term quantifying the optimism gap between in-sample fit and true predictive accuracy
+  - A bias-corrected scalar estimate of expected out-of-sample log predictive density
+    on a common scale for model comparison
+  - A penalty term quantifying the optimism gap between in-sample fit and true predictive
+    accuracy
   conflicts_with:
-  - Singular models where the Fisher information matrix is degenerate and the regular-model asymptotics
-    underlying the penalty derivation do not hold
-  - Hierarchical models where the definition of a data point is ambiguous (group-level vs observation-level
-    prediction targets)
+  - Singular models where the Fisher information matrix is degenerate and the regular-model
+    asymptotics underlying the penalty derivation do not hold
+  - Hierarchical models where the definition of a data point is ambiguous (group-level
+    vs observation-level prediction targets)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Unify multiple ad-hoc model-evaluation criteria into a single two-term decomposition:
-    a within-sample predictive accuracy measure minus a complexity penalty that corrects for the optimism
-    bias of evaluating on training data.
+  abstract_form: 'Unify multiple ad-hoc model-evaluation criteria into a single two-term
+    decomposition: a within-sample predictive accuracy measure minus a complexity
+    penalty that corrects for the optimism bias of evaluating on training data.
 
     '
-  before_state: 'A fitted model evaluated on its own training data yields a within-sample predictive score
-    that systematically overestimates true out-of-sample performance; multiple competing correction formulas
-    exist with no principled way to choose among them.
+  before_state: 'A fitted model evaluated on its own training data yields a within-sample
+    predictive score that systematically overestimates true out-of-sample performance;
+    multiple competing correction formulas exist with no principled way to choose
+    among them.
 
     '
-  obstacle: 'The true data-generating distribution is unknown, so out-of-sample predictive accuracy cannot
-    be computed directly; naive in-sample scores are upward-biased by an amount that depends on model
-    complexity, and the bias correction is non-trivial when the model is not a simple parametric family
-    with flat priors.
+  obstacle: 'The true data-generating distribution is unknown, so out-of-sample predictive
+    accuracy cannot be computed directly; naive in-sample scores are upward-biased
+    by an amount that depends on model complexity, and the bias correction is non-trivial
+    when the model is not a simple parametric family with flat priors.
 
     '
-  transformation: 'Decompose the evaluation target into (1) a log pointwise predictive density computed
-    from posterior draws or MLE, and (2) an effective-complexity penalty (fixed parameter count, data-driven
-    variance of group-level parameters, or pointwise variance of log-likelihood), then subtract the penalty
-    from the accuracy term to obtain a bias-corrected estimate of expected predictive density.
+  transformation: 'Decompose the evaluation target into (1) a log pointwise predictive
+    density computed from posterior draws or MLE, and (2) an effective-complexity
+    penalty (fixed parameter count, data-driven variance of group-level parameters,
+    or pointwise variance of log-likelihood), then subtract the penalty from the accuracy
+    term to obtain a bias-corrected estimate of expected predictive density.
 
     '
-  invariant_exploited: 'The expected optimism of the in-sample predictive density equals the effective
-    number of parameters times a known constant under regular-model asymptotics; this links the bias correction
-    to a computable quantity (trace of the covariance of the log-likelihood or the Fisher information)
-    without requiring additional data splits.
+  invariant_exploited: 'The expected optimism of the in-sample predictive density
+    equals the effective number of parameters times a known constant under regular-model
+    asymptotics; this links the bias correction to a computable quantity (trace of
+    the covariance of the log-likelihood or the Fisher information) without requiring
+    additional data splits.
 
     '
-  cost_paid: 'The penalty is an approximation valid only in expectation and only under regularity conditions
-    (positive-definite Fisher information, posterior approximately Gaussian); for singular or overparameterized
-    models the correction is asymptotically wrong and the approximation error is unquantified.
+  cost_paid: 'The penalty is an approximation valid only in expectation and only under
+    regularity conditions (positive-definite Fisher information, posterior approximately
+    Gaussian); for singular or overparameterized models the correction is asymptotically
+    wrong and the approximation error is unquantified.
 
     '
   preconditions:
-  - A well-defined pointwise log predictive density that is a proper local scoring rule
-  - Posterior draws or MLE available from a single model fit (no repeated refitting required)
-  - Model complexity is finite and the effective parameter count is computable (or bounded)
+  - A well-defined pointwise log predictive density that is a proper local scoring
+    rule
+  - Posterior draws or MLE available from a single model fit (no repeated refitting
+    required)
+  - Model complexity is finite and the effective parameter count is computable (or
+    bounded)
   failure_modes:
-  - Singular models (mixture models, neural networks, overparameterized hierarchies) where multiple parameter
-    values map to the same distribution and the deviance does not converge to a chi-squared distribution
-  - Hierarchical models where the choice of prediction target (new observation within existing group vs
-    entirely new group) changes the effective parameter count and the penalty is ambiguous
-  - Very small sample sizes where asymptotic approximations to the optimism bias break down and the correction
-    is unreliable
+  - Singular models (mixture models, neural networks, overparameterized hierarchies)
+    where multiple parameter values map to the same distribution and the deviance
+    does not converge to a chi-squared distribution
+  - Hierarchical models where the choice of prediction target (new observation within
+    existing group vs entirely new group) changes the effective parameter count and
+    the penalty is ambiguous
+  - Very small sample sizes where asymptotic approximations to the optimism bias break
+    down and the correction is unreliable
 sources:
 - id: ARXIV-1307.5928
   title: Understanding predictive information criteria for Bayesian models
@@ -179,6 +202,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

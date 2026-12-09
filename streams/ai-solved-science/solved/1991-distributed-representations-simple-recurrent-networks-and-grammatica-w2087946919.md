@@ -12,142 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e2ec7109eda8062a93bfda68afd63ce623ce43dc6f50c7567e587448f85fda35
-one_sentence_insight: A simple recurrent network trained only to predict the next word spontaneously develops
-  distributed hidden-unit representations encoding grammatical categories, long-distance dependencies,
-  and hierarchical structure without any explicit linguistic supervision.
-the_trick: Hidden-unit activations are copied into fixed-weight context units (weight 1.0) at each time
-  step, giving the network a one-step memory of its own prior state so it can combine the current input
-  word with the previous hidden state to predict the next word. Training uses a self-supervised next-word
-  prediction task with an incremental curriculum that starts with simple sentences and progressively adds
-  relative clauses, forcing the context units to develop representations that facilitate the input-to-output
-  mapping.
-counterfactual: Without the context-unit memory, the network would see each word in isolation and could
-  never track long-distance dependencies like subject–verb agreement across an intervening relative clause,
-  nor represent the recursive embedding structure of multiply-embedded sentences.
+one_sentence_insight: A simple recurrent network trained only to predict the next
+  word spontaneously develops distributed hidden-unit representations encoding grammatical
+  categories, long-distance dependencies, and hierarchical structure without any explicit
+  linguistic supervision.
+the_trick: Hidden-unit activations are copied into fixed-weight context units (weight
+  1.0) at each time step, giving the network a one-step memory of its own prior state
+  so it can combine the current input word with the previous hidden state to predict
+  the next word. Training uses a self-supervised next-word prediction task with an
+  incremental curriculum that starts with simple sentences and progressively adds
+  relative clauses, forcing the context units to develop representations that facilitate
+  the input-to-output mapping.
+counterfactual: Without the context-unit memory, the network would see each word in
+  isolation and could never track long-distance dependencies like subject–verb agreement
+  across an intervening relative clause, nor represent the recursive embedding structure
+  of multiply-embedded sentences.
 enabling_conditions:
-- Orthogonal word inputs with no overt marking of category, grammatical role, or number, forcing the network
-  to infer all structure from co-occurrence patterns alone.
-- Incremental training curriculum over four phases of increasing syntactic complexity (simple sentences
-  first, then relative clauses).
-- Self-supervised next-word prediction objective requiring no external linguistic annotation.
-- Distributed hidden-unit representation with sufficient capacity (70 hidden units) to encode multiple
-  simultaneous grammatical dimensions.
+- Orthogonal word inputs with no overt marking of category, grammatical role, or number,
+  forcing the network to infer all structure from co-occurrence patterns alone.
+- Incremental training curriculum over four phases of increasing syntactic complexity
+  (simple sentences first, then relative clauses).
+- Self-supervised next-word prediction objective requiring no external linguistic
+  annotation.
+- Distributed hidden-unit representation with sufficient capacity (70 hidden units)
+  to encode multiple simultaneous grammatical dimensions.
 problem_structure:
-  objects: Sequences of words represented as orthogonal vectors with no category, role, or number marking;
-    hidden-unit activation vectors; context-unit state vectors; fixed-weight copy matrices; principal
-    component projections of hidden-state trajectories.
-  unknown: The distributed hidden-unit representation that simultaneously encodes grammatical categories
-    (noun vs. verb), number agreement, verb argument structure (required/optional/precluded objects),
-    and hierarchical constituent structure of multiply-embedded sentences.
-  constraints: Words are orthogonal with no linguistic metadata; network resources are fixed (70 hidden
-    units); only observable input-output pairs are available as training signal; no explicit linguistic
-    supervision or annotation; grammar includes number agreement, argument-structure restrictions, and
-    long-distance filler-gap dependencies across relative clauses.
-  objective: Minimize next-word prediction error while implicitly discovering structured representations
-    of grammatical categories and hierarchical syntax in the hidden-unit state space.
-  regime: Finite fixed-resource regime with a closed synthetic grammar; training over 10,000 sentences
-    per phase across four incremental phases with 5 passes per corpus; analysis via principal component
-    projection of a 70-dimensional hidden space.
-  invariants: Context-unit state at time t+1 equals hidden state at time t (fixed weight 1.0 copy); tanh-bounded
-    activations in (-1,1); orthogonal input encoding preserved throughout; prediction error measured against
-    a trivial baseline of 1.92 (equal activation of all output units).
+  objects: Sequences of words represented as orthogonal vectors with no category,
+    role, or number marking; hidden-unit activation vectors; context-unit state vectors;
+    fixed-weight copy matrices; principal component projections of hidden-state trajectories.
+  unknown: The distributed hidden-unit representation that simultaneously encodes
+    grammatical categories (noun vs. verb), number agreement, verb argument structure
+    (required/optional/precluded objects), and hierarchical constituent structure
+    of multiply-embedded sentences.
+  constraints: Words are orthogonal with no linguistic metadata; network resources
+    are fixed (70 hidden units); only observable input-output pairs are available
+    as training signal; no explicit linguistic supervision or annotation; grammar
+    includes number agreement, argument-structure restrictions, and long-distance
+    filler-gap dependencies across relative clauses.
+  objective: Minimize next-word prediction error while implicitly discovering structured
+    representations of grammatical categories and hierarchical syntax in the hidden-unit
+    state space.
+  regime: Finite fixed-resource regime with a closed synthetic grammar; training over
+    10,000 sentences per phase across four incremental phases with 5 passes per corpus;
+    analysis via principal component projection of a 70-dimensional hidden space.
+  invariants: Context-unit state at time t+1 equals hidden state at time t (fixed
+    weight 1.0 copy); tanh-bounded activations in (-1,1); orthogonal input encoding
+    preserved throughout; prediction error measured against a trivial baseline of
+    1.92 (equal activation of all output units).
 failed_attempts:
 - approach: Localist one-node-one-concept mapping
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Assigning discrete nodes to predefined linguistic roles such as agent, theme, or subject
-    conflicts with the open-ended nature of language when combined with fixed network resources, because
-    sentences with multiple subjects or agents exhaust the available pre-allocated nodes.
+  why_it_failed: Assigning discrete nodes to predefined linguistic roles such as agent,
+    theme, or subject conflicts with the open-ended nature of language when combined
+    with fixed network resources, because sentences with multiple subjects or agents
+    exhaust the available pre-allocated nodes.
   span: s:002
-- approach: A priori commitment to specific linguistic representations (agent, patient, etc.)
+- approach: A priori commitment to specific linguistic representations (agent, patient,
+    etc.)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Presupposing that specific linguistic representations are theoretically valid begs the
-    question of where the corresponding teaching information would come from in the real world, making
-    the model unlearnable from observable input-output data alone.
+  why_it_failed: Presupposing that specific linguistic representations are theoretically
+    valid begs the question of where the corresponding teaching information would
+    come from in the real world, making the model unlearnable from observable input-output
+    data alone.
   span: s:003
 operator_interface:
   requires:
-  - Input symbols are represented as orthogonal (or near-orthogonal) vectors with no explicit category,
-    role, or structural annotation
-  - A sequential input stream with learnable temporal dependencies exists (next-element prediction is
-    well-defined)
-  - Sufficient hidden-unit capacity to distribute and superpose multiple structural dimensions
-  - An incremental or curriculum-style training schedule that starts from simpler sub-distributions before
-    complex ones
+  - Input symbols are represented as orthogonal (or near-orthogonal) vectors with
+    no explicit category, role, or structural annotation
+  - A sequential input stream with learnable temporal dependencies exists (next-element
+    prediction is well-defined)
+  - Sufficient hidden-unit capacity to distribute and superpose multiple structural
+    dimensions
+  - An incremental or curriculum-style training schedule that starts from simpler
+    sub-distributions before complex ones
   produces:
-  - A distributed hidden-state trajectory that encodes latent categorical, hierarchical, and long-distance
-    dependency structure discovered purely from sequential prediction
-  - A fixed-dimensional context state at each time step that summarizes all prior input history relevant
-    to next-element prediction
-  - A low-dimensional projection (e.g., PCA) in which distinct structural classes occupy separable regions
-    of state space
+  - A distributed hidden-state trajectory that encodes latent categorical, hierarchical,
+    and long-distance dependency structure discovered purely from sequential prediction
+  - A fixed-dimensional context state at each time step that summarizes all prior
+    input history relevant to next-element prediction
+  - A low-dimensional projection (e.g., PCA) in which distinct structural classes
+    occupy separable regions of state space
   conflicts_with:
-  - Tasks requiring exact symbolic or discrete output representations (the distributed encoding is approximate
-    and continuous)
-  - Domains where the number of distinct structural roles is unbounded and exceeds the effective dimensionality
-    of the hidden layer
-  - Settings where input symbols carry explicit structural annotations that would short-circuit the need
-    for emergent representation
+  - Tasks requiring exact symbolic or discrete output representations (the distributed
+    encoding is approximate and continuous)
+  - Domains where the number of distinct structural roles is unbounded and exceeds
+    the effective dimensionality of the hidden layer
+  - Settings where input symbols carry explicit structural annotations that would
+    short-circuit the need for emergent representation
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'A fixed-resource recurrent system with a one-step state-feedback loop amortizes the
-    inference of latent hierarchical and categorical structure from sequential inputs by learning a distributed
-    state trajectory that simultaneously encodes multiple structural dimensions discovered solely through
-    next-element prediction.
+  abstract_form: 'A fixed-resource recurrent system with a one-step state-feedback
+    loop amortizes the inference of latent hierarchical and categorical structure
+    from sequential inputs by learning a distributed state trajectory that simultaneously
+    encodes multiple structural dimensions discovered solely through next-element
+    prediction.
 
     '
-  before_state: 'A sequence of orthogonal input vectors with no explicit category, role, number, or structural
-    annotation, presented one at a time; the system has no mechanism to retain information about prior
-    inputs and therefore cannot resolve any dependency spanning more than one time step.
+  before_state: 'A sequence of orthogonal input vectors with no explicit category,
+    role, number, or structural annotation, presented one at a time; the system has
+    no mechanism to retain information about prior inputs and therefore cannot resolve
+    any dependency spanning more than one time step.
 
     '
-  obstacle: 'A fixed-resource localist representation (one node per predefined role) exhausts its capacity
-    when the number of distinct roles or structural configurations is open-ended; moreover, committing
-    a priori to specific representational categories presupposes the answer and forecloses discovery of
-    structure not anticipated by the designer.
+  obstacle: 'A fixed-resource localist representation (one node per predefined role)
+    exhausts its capacity when the number of distinct roles or structural configurations
+    is open-ended; moreover, committing a priori to specific representational categories
+    presupposes the answer and forecloses discovery of structure not anticipated by
+    the designer.
 
     '
-  transformation: 'At each time step, copy the current hidden-unit activation vector into a set of context
-    units via fixed-weight identity mapping (weight = 1.0), then feed both the current input and the copied
-    context into the hidden layer on the next step; train the combined input-to-output mapping via gradient
-    descent on a self-supervised next-element prediction objective over an incremental curriculum that
-    starts with simple sequences and progressively introduces longer-range dependencies.
+  transformation: 'At each time step, copy the current hidden-unit activation vector
+    into a set of context units via fixed-weight identity mapping (weight = 1.0),
+    then feed both the current input and the copied context into the hidden layer
+    on the next step; train the combined input-to-output mapping via gradient descent
+    on a self-supervised next-element prediction objective over an incremental curriculum
+    that starts with simple sequences and progressively introduces longer-range dependencies.
 
     '
-  invariant_exploited: 'The identity-copy operation (ctx(t+1) = h(t)) preserves the full prior hidden
-    state without lossy compression, so the hidden layer at any step is a deterministic function of the
-    entire input history; gradient descent on prediction error then drives the hidden layer to allocate
-    its distributed dimensions to whatever latent structure most reduces prediction loss, exploiting the
-    superposition capacity of distributed representations to encode multiple orthogonal structural factors
-    in the same fixed-dimensional space.
+  invariant_exploited: 'The identity-copy operation (ctx(t+1) = h(t)) preserves the
+    full prior hidden state without lossy compression, so the hidden layer at any
+    step is a deterministic function of the entire input history; gradient descent
+    on prediction error then drives the hidden layer to allocate its distributed dimensions
+    to whatever latent structure most reduces prediction loss, exploiting the superposition
+    capacity of distributed representations to encode multiple orthogonal structural
+    factors in the same fixed-dimensional space.
 
     '
-  cost_paid: '(1) One-step memory only — dependencies longer than one step must be tracked through the
-    evolving hidden state, which degrades with sequence length and competing structural demands; (2) the
-    learned representations are distributed and entangled, making them opaque and requiring post-hoc projection
-    (e.g., PCA) for interpretation; (3) the incremental curriculum requires careful scheduling of training
-    complexity, adding a hyperparameter search cost; (4) the hidden-layer dimensionality bounds the number
-    of simultaneously resolvable structural factors.
+  cost_paid: '(1) One-step memory only — dependencies longer than one step must be
+    tracked through the evolving hidden state, which degrades with sequence length
+    and competing structural demands; (2) the learned representations are distributed
+    and entangled, making them opaque and requiring post-hoc projection (e.g., PCA)
+    for interpretation; (3) the incremental curriculum requires careful scheduling
+    of training complexity, adding a hyperparameter search cost; (4) the hidden-layer
+    dimensionality bounds the number of simultaneously resolvable structural factors.
 
     '
   preconditions:
-  - Input symbols are orthogonal or near-orthogonal with no explicit structural or categorical annotation
-  - The sequential data contains learnable temporal dependencies at multiple scales (local agreement,
-    long-distance dependencies, hierarchical embedding)
-  - Hidden-layer dimensionality is sufficient to superpose the latent structural factors present in the
-    data
-  - A training curriculum or schedule exists that exposes the system to simpler sub-distributions before
-    complex ones
+  - Input symbols are orthogonal or near-orthogonal with no explicit structural or
+    categorical annotation
+  - The sequential data contains learnable temporal dependencies at multiple scales
+    (local agreement, long-distance dependencies, hierarchical embedding)
+  - Hidden-layer dimensionality is sufficient to superpose the latent structural factors
+    present in the data
+  - A training curriculum or schedule exists that exposes the system to simpler sub-distributions
+    before complex ones
   failure_modes:
-  - If the hidden layer is too small, superposition forces interference between structural factors, collapsing
-    distinct categories into indistinguishable states
-  - If the curriculum is absent or too aggressive, gradient descent fails to find a useful basin and the
-    hidden state remains unstructured
-  - Very long-range dependencies (spanning many intervening elements) degrade because the one-step context
-    copy accumulates noise through repeated nonlinear transformation of the hidden state
-  - The learned representations are internal to the prediction task and may not correspond to any externally
-    valid or human-interpretable structural decomposition
+  - If the hidden layer is too small, superposition forces interference between structural
+    factors, collapsing distinct categories into indistinguishable states
+  - If the curriculum is absent or too aggressive, gradient descent fails to find
+    a useful basin and the hidden state remains unstructured
+  - Very long-range dependencies (spanning many intervening elements) degrade because
+    the one-step context copy accumulates noise through repeated nonlinear transformation
+    of the hidden state
+  - The learned representations are internal to the prediction task and may not correspond
+    to any externally valid or human-interpretable structural decomposition
 sources:
 - id: W2087946919
   title: Distributed Representations, Simple Recurrent Networks, And Grammatical Structure
@@ -195,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

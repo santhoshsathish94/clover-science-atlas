@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1910.09260
 kind: solved_problem
-title: 'Human-Like Decision Making: Document-level Aspect Sentiment Classification via Hierarchical Reinforcement
-  Learning'
+title: 'Human-Like Decision Making: Document-level Aspect Sentiment Classification
+  via Hierarchical Reinforcement Learning'
 year: 2019
 streams:
 - ai-solved-science
@@ -13,148 +13,172 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: ca85f883e176e94f7447bf4f021dc3263b64ff89b21a75b60b9e1b9fcf2c00ad
-one_sentence_insight: A two-level reinforcement learning policy that hierarchically selects aspect-relevant
-  clauses then sentiment-bearing words within them solves noisy long-document aspect sentiment classification.
-the_trick: 'Two stochastic LSTM-based policies operate in sequence: a high-level policy decides which
-  clauses mention the target aspect via binary selection, and a low-level policy picks sentiment-relevant
-  words within each selected clause via another binary selection. A sentiment rating predictor supplies
-  delayed reward signals to both policies, while a cosine-similarity intermediate reward anchors clause
-  selection to the aspect embedding, and a sparsity penalty prevents the low-level policy from selecting
-  every word.'
-counterfactual: Without the hierarchical decomposition, a flat model must process all 144–251 words uniformly,
-  drowning in irrelevant tokens and losing the sparse sentiment-bearing words that form only a small subset
-  of each clause. The model would have no explicit mechanism to separate aspect-relevance filtering from
-  sentiment-signal extraction, forcing a single policy to solve both problems simultaneously under heavy
-  noise dilution.
+one_sentence_insight: A two-level reinforcement learning policy that hierarchically
+  selects aspect-relevant clauses then sentiment-bearing words within them solves
+  noisy long-document aspect sentiment classification.
+the_trick: 'Two stochastic LSTM-based policies operate in sequence: a high-level policy
+  decides which clauses mention the target aspect via binary selection, and a low-level
+  policy picks sentiment-relevant words within each selected clause via another binary
+  selection. A sentiment rating predictor supplies delayed reward signals to both
+  policies, while a cosine-similarity intermediate reward anchors clause selection
+  to the aspect embedding, and a sparsity penalty prevents the low-level policy from
+  selecting every word.'
+counterfactual: Without the hierarchical decomposition, a flat model must process
+  all 144–251 words uniformly, drowning in irrelevant tokens and losing the sparse
+  sentiment-bearing words that form only a small subset of each clause. The model
+  would have no explicit mechanism to separate aspect-relevance filtering from sentiment-signal
+  extraction, forcing a single policy to solve both problems simultaneously under
+  heavy noise dilution.
 enabling_conditions:
-- RST-style discourse parsing into Elementary Discourse Units provides finer-grained clause segmentation
-  than sentence-level splitting
-- A sentiment rating predictor (softmax decoder) exists to supply reward signals to both high-level and
-  low-level policies
-- Aspect embeddings are available to compute cosine-similarity intermediate rewards that anchor clause
-  selection to the target aspect
-- Three-phase training (pre-train low-level, pre-train high-level, then RL fine-tuning) stabilizes the
-  hierarchical policy optimization
-- REINFORCE with baseline variance reduction makes policy gradient training tractable despite stochastic
-  binary actions
+- RST-style discourse parsing into Elementary Discourse Units provides finer-grained
+  clause segmentation than sentence-level splitting
+- A sentiment rating predictor (softmax decoder) exists to supply reward signals to
+  both high-level and low-level policies
+- Aspect embeddings are available to compute cosine-similarity intermediate rewards
+  that anchor clause selection to the target aspect
+- Three-phase training (pre-train low-level, pre-train high-level, then RL fine-tuning)
+  stabilizes the hierarchical policy optimization
+- REINFORCE with baseline variance reduction makes policy gradient training tractable
+  despite stochastic binary actions
 problem_structure:
-  objects: A review document segmented into clauses (Elementary Discourse Units), each clause containing
-    a sequence of word embeddings; a target aspect embedding; two LSTM-based stochastic policies producing
-    binary selection actions; a softmax sentiment rating decoder.
-  unknown: A mapping from (document, aspect) pairs to a discrete sentiment rating on a fixed scale (1–5
-    or 1–10), mediated by which clauses and words are selected as relevant.
-  constraints: Most words and clauses in a document are irrelevant to any given aspect; sentiment-bearing
-    words form a small sparse subset within each clause; external sentiment lexicons are often unavailable;
-    the selection actions are discrete (binary) and non-differentiable, requiring policy gradient methods.
-  objective: Maximize classification accuracy and minimize MSE on predicted sentiment ratings, while the
-    policies learn to select only aspect-relevant clauses and sentiment-discriminative words via reward
-    maximization.
-  regime: Long documents averaging 144–251 words with 7 or fewer aspects per domain; datasets of 29,000–58,000
-    documents; discrete rating scales of 1–5 or 1–10 categories.
-  invariants: The total number of clauses and words per document is fixed; the aspect embedding remains
-    constant across all clauses; the LSTM hidden state is carried forward unchanged when a selection action
-    is zero (skip), preserving information from previously selected units.
+  objects: A review document segmented into clauses (Elementary Discourse Units),
+    each clause containing a sequence of word embeddings; a target aspect embedding;
+    two LSTM-based stochastic policies producing binary selection actions; a softmax
+    sentiment rating decoder.
+  unknown: A mapping from (document, aspect) pairs to a discrete sentiment rating
+    on a fixed scale (1–5 or 1–10), mediated by which clauses and words are selected
+    as relevant.
+  constraints: Most words and clauses in a document are irrelevant to any given aspect;
+    sentiment-bearing words form a small sparse subset within each clause; external
+    sentiment lexicons are often unavailable; the selection actions are discrete (binary)
+    and non-differentiable, requiring policy gradient methods.
+  objective: Maximize classification accuracy and minimize MSE on predicted sentiment
+    ratings, while the policies learn to select only aspect-relevant clauses and sentiment-discriminative
+    words via reward maximization.
+  regime: Long documents averaging 144–251 words with 7 or fewer aspects per domain;
+    datasets of 29,000–58,000 documents; discrete rating scales of 1–5 or 1–10 categories.
+  invariants: The total number of clauses and words per document is fixed; the aspect
+    embedding remains constant across all clauses; the LSTM hidden state is carried
+    forward unchanged when a selection action is zero (skip), preserving information
+    from previously selected units.
 failed_attempts:
 - approach: Flat models processing all words uniformly without hierarchical selection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A review document contains hundreds of words but only a small subset are sentiment-relevant
-    to a given aspect; flat models must implicitly learn to ignore irrelevant content across 144–251 words,
-    which is harder than explicitly selecting relevant spans, leading to noise dilution.
+  why_it_failed: A review document contains hundreds of words but only a small subset
+    are sentiment-relevant to a given aspect; flat models must implicitly learn to
+    ignore irrelevant content across 144–251 words, which is harder than explicitly
+    selecting relevant spans, leading to noise dilution.
   span: s:020
 - approach: Sentence-level segmentation instead of clause-level (EDU) splitting
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Sentences are often too coarse, mixing multiple aspects within a single unit; the authors
-    found that finer-grained RST-style discourse segmentation into Elementary Discourse Units achieved
-    better performance than sentence-level segmentation.
+  why_it_failed: Sentences are often too coarse, mixing multiple aspects within a
+    single unit; the authors found that finer-grained RST-style discourse segmentation
+    into Elementary Discourse Units achieved better performance than sentence-level
+    segmentation.
   span: s:003
 - approach: Reliance on external sentiment lexicons to guide word selection
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: External sentiment lexicons are difficult to obtain in many real-world applications,
-    making them an unreliable dependency for identifying sentiment-relevant words within clauses.
+  why_it_failed: External sentiment lexicons are difficult to obtain in many real-world
+    applications, making them an unreliable dependency for identifying sentiment-relevant
+    words within clauses.
   span: s:020
 operator_interface:
   requires:
-  - A sequential input decomposable into two granularity levels (coarse segments and fine tokens within
-    each segment)
+  - A sequential input decomposable into two granularity levels (coarse segments and
+    fine tokens within each segment)
   - A target-conditioning signal (e.g., aspect embedding) to score segment relevance
   - A downstream scalar predictor whose output can serve as a delayed reward signal
-  - A pre-training phase where all selection gates are forced open to initialize encoder parameters
+  - A pre-training phase where all selection gates are forced open to initialize encoder
+    parameters
   produces:
-  - A sparse subset of selected coarse segments and, within each, a sparse subset of selected fine tokens
+  - A sparse subset of selected coarse segments and, within each, a sparse subset
+    of selected fine tokens
   - A scalar prediction from the selected-token representation via a decoder
-  - Per-segment and per-token selection policies parameterized for gradient-based optimization
+  - Per-segment and per-token selection policies parameterized for gradient-based
+    optimization
   conflicts_with:
-  - Tasks where the relevant signal is uniformly distributed across all tokens (no sparsity to exploit)
+  - Tasks where the relevant signal is uniformly distributed across all tokens (no
+    sparsity to exploit)
   - Domains where the coarse segmentation parser is unreliable or unavailable
   - Settings where the target-conditioning signal is absent or uninformative
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A two-level stochastic gating hierarchy decomposes a long sequential input into coarse
-    segments and fine tokens, applying independent binary selection policies at each level—conditioned
-    on a target signal at the coarse level and on a delayed task reward at the fine level—to extract a
-    sparse, task-relevant subsequence from a noisy full input.
+  abstract_form: 'A two-level stochastic gating hierarchy decomposes a long sequential
+    input into coarse segments and fine tokens, applying independent binary selection
+    policies at each level—conditioned on a target signal at the coarse level and
+    on a delayed task reward at the fine level—to extract a sparse, task-relevant
+    subsequence from a noisy full input.
 
     '
-  before_state: 'A long sequential input of N tokens partitioned into M coarse segments, each containing
-    a variable number of fine tokens, with a target-conditioning vector; the relevant signal occupies
-    a small, unknown subset of segments and an even smaller subset of tokens within those segments.
+  before_state: 'A long sequential input of N tokens partitioned into M coarse segments,
+    each containing a variable number of fine tokens, with a target-conditioning vector;
+    the relevant signal occupies a small, unknown subset of segments and an even smaller
+    subset of tokens within those segments.
 
     '
-  obstacle: 'Flat processing of all tokens treats every position equally, causing the relevant sparse
-    signal to be diluted by irrelevant content; the model must simultaneously decide which coarse segments
-    matter and which fine tokens within those segments carry discriminative information, a joint selection
-    problem whose search space grows combinatorially with sequence length.
+  obstacle: 'Flat processing of all tokens treats every position equally, causing
+    the relevant sparse signal to be diluted by irrelevant content; the model must
+    simultaneously decide which coarse segments matter and which fine tokens within
+    those segments carry discriminative information, a joint selection problem whose
+    search space grows combinatorially with sequence length.
 
     '
-  transformation: '(1) A high-level LSTM policy scans coarse segments sequentially, producing a binary
-    selection gate o_i ∈ {0,1} per segment, with the LSTM state frozen when o_i=0 and updated when o_i=1;
-    the state concatenates the previous hidden/memory states, the current segment representation, and
-    the target embedding. (2) For each selected segment, a low-level LSTM policy scans fine tokens with
-    an analogous binary gate a_{i,j} ∈ {0,1}. (3) The final hidden states of selected segments and selected
-    tokens are concatenated and fed to a decoder producing a scalar prediction. (4) Rewards are shaped
-    via a cosine-similarity intermediate term (high-level), a delayed prediction reward (both levels),
-    and a sparsity penalty (low-level), optimized via REINFORCE with baseline variance reduction.
+  transformation: '(1) A high-level LSTM policy scans coarse segments sequentially,
+    producing a binary selection gate o_i ∈ {0,1} per segment, with the LSTM state
+    frozen when o_i=0 and updated when o_i=1; the state concatenates the previous
+    hidden/memory states, the current segment representation, and the target embedding.
+    (2) For each selected segment, a low-level LSTM policy scans fine tokens with
+    an analogous binary gate a_{i,j} ∈ {0,1}. (3) The final hidden states of selected
+    segments and selected tokens are concatenated and fed to a decoder producing a
+    scalar prediction. (4) Rewards are shaped via a cosine-similarity intermediate
+    term (high-level), a delayed prediction reward (both levels), and a sparsity penalty
+    (low-level), optimized via REINFORCE with baseline variance reduction.
 
     '
-  invariant_exploited: 'The sparsity of the relevant signal: only a small fraction of coarse segments
-    and fine tokens carry task-relevant information, so a two-level binary gating hierarchy can discard
-    the majority of the input without information loss, provided the gating policies are trained with
-    reward signals that correlate with downstream task performance.
+  invariant_exploited: 'The sparsity of the relevant signal: only a small fraction
+    of coarse segments and fine tokens carry task-relevant information, so a two-level
+    binary gating hierarchy can discard the majority of the input without information
+    loss, provided the gating policies are trained with reward signals that correlate
+    with downstream task performance.
 
     '
-  cost_paid: '(1) Hard dependency on an external coarse-segmentation parser (e.g., discourse parser) whose
-    quality bounds the pipeline. (2) REINFORCE policy gradient training with high variance on long sequences,
-    mitigated only by a simple trajectory-average baseline. (3) Hand-tuned reward-shaping hyperparameters
-    (six coefficients) that must be calibrated per domain. (4) Three-phase training (pre-train low-level,
-    pre-train high-level, RL fine-tune) increases training complexity. (5) Fixed sparsity penalty ratio
-    rather than a learned threshold, limiting adaptability across domains with different signal densities.
+  cost_paid: '(1) Hard dependency on an external coarse-segmentation parser (e.g.,
+    discourse parser) whose quality bounds the pipeline. (2) REINFORCE policy gradient
+    training with high variance on long sequences, mitigated only by a simple trajectory-average
+    baseline. (3) Hand-tuned reward-shaping hyperparameters (six coefficients) that
+    must be calibrated per domain. (4) Three-phase training (pre-train low-level,
+    pre-train high-level, RL fine-tune) increases training complexity. (5) Fixed sparsity
+    penalty ratio rather than a learned threshold, limiting adaptability across domains
+    with different signal densities.
 
     '
   preconditions:
-  - The input sequence must be decomposable into two granularity levels (coarse segments and fine tokens
-    within segments) via an external segmentation mechanism.
-  - A target-conditioning embedding must be available to score coarse-segment relevance via a similarity
-    metric.
-  - A differentiable downstream scalar predictor must exist to provide delayed reward signals for policy
-    optimization.
-  - The relevant signal must be sparse within the input (a small fraction of segments and tokens are informative).
+  - The input sequence must be decomposable into two granularity levels (coarse segments
+    and fine tokens within segments) via an external segmentation mechanism.
+  - A target-conditioning embedding must be available to score coarse-segment relevance
+    via a similarity metric.
+  - A differentiable downstream scalar predictor must exist to provide delayed reward
+    signals for policy optimization.
+  - The relevant signal must be sparse within the input (a small fraction of segments
+    and tokens are informative).
   failure_modes:
-  - If the coarse segmentation parser produces poor or misaligned segments, the entire hierarchical pipeline
-    degrades silently.
-  - If no segments or tokens are selected for a given target, the model falls back to a random prediction
-    with no failure signal.
-  - High REINFORCE gradient variance on long sequences with many segments can destabilize training.
-  - Misweighted reward-shaping hyperparameters can cause systematic over-selection (defeating sparsity)
-    or under-selection (losing signal).
-  - The fixed sparsity penalty ratio does not adapt to domains where signal density varies widely, potentially
-    over-pruning or under-pruning.
+  - If the coarse segmentation parser produces poor or misaligned segments, the entire
+    hierarchical pipeline degrades silently.
+  - If no segments or tokens are selected for a given target, the model falls back
+    to a random prediction with no failure signal.
+  - High REINFORCE gradient variance on long sequences with many segments can destabilize
+    training.
+  - Misweighted reward-shaping hyperparameters can cause systematic over-selection
+    (defeating sparsity) or under-selection (losing signal).
+  - The fixed sparsity penalty ratio does not adapt to domains where signal density
+    varies widely, potentially over-pruning or under-pruning.
 sources:
 - id: ARXIV-1910.09260
-  title: 'Human-Like Decision Making: Document-level Aspect Sentiment Classification via Hierarchical
-    Reinforcement Learning'
+  title: 'Human-Like Decision Making: Document-level Aspect Sentiment Classification
+    via Hierarchical Reinforcement Learning'
   url: https://arxiv.org/abs/1910.09260
 solves:
 - P-human-like-decision-making-document-level-aspect-sentime
@@ -199,6 +223,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

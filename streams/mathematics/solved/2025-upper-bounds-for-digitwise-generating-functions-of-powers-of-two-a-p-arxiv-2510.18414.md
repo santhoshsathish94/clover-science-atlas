@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2510.18414
 kind: solved_problem
-title: 'Upper Bounds for Digitwise Generating Functions of Powers of Two: A Problem and a Matrix Representation'
+title: 'Upper Bounds for Digitwise Generating Functions of Powers of Two: A Problem
+  and a Matrix Representation'
 year: 2025
 streams:
 - mathematics
@@ -12,130 +13,153 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 95d7172f8b63a1aa29bf5ed6edb7652d2b86e98e3525351a30c81824f883e28e
-one_sentence_insight: The weighted digit-sum over all last-n-digit patterns of powers of two equals a
-  product of sparse transition matrices, reducing an asymptotic combinatorial problem to linear-algebraic
-  norm bounds.
-the_trick: 'A recursion peels off one digit at a time: the weighted residue-count vector v^{m} satisfies
-  v^{m} = v^{m-1} M_m, where M_m encodes the modular map t ≡ 10i + j (mod 2^m) weighted by h(j). A boundary
-  vector b captures the four valid last-digit choices {2,4,6,8} via the compatibility congruence 10r +
-  δ ≡ 0 (mod 2^n), and the full generating function collapses to a single matrix product M_1 M_2 ⋯ M_{n-1}
-  b.'
-counterfactual: Without the matrix decomposition, one must reason directly about the combinatorial structure
-  of Ω_n—a set of size 4·5^{n-1} constrained by a modular congruence—and no clean norm-based upper bound
-  on the generating function Ψ_n(h) is accessible. The only available bound remains the weaker 1-norm
-  bound log(max{E,O}/5), which is strictly suboptimal whenever E ≠ O.
+one_sentence_insight: The weighted digit-sum over all last-n-digit patterns of powers
+  of two equals a product of sparse transition matrices, reducing an asymptotic combinatorial
+  problem to linear-algebraic norm bounds.
+the_trick: 'A recursion peels off one digit at a time: the weighted residue-count
+  vector v^{m} satisfies v^{m} = v^{m-1} M_m, where M_m encodes the modular map t
+  ≡ 10i + j (mod 2^m) weighted by h(j). A boundary vector b captures the four valid
+  last-digit choices {2,4,6,8} via the compatibility congruence 10r + δ ≡ 0 (mod 2^n),
+  and the full generating function collapses to a single matrix product M_1 M_2 ⋯
+  M_{n-1} b.'
+counterfactual: Without the matrix decomposition, one must reason directly about the
+  combinatorial structure of Ω_n—a set of size 4·5^{n-1} constrained by a modular
+  congruence—and no clean norm-based upper bound on the generating function Ψ_n(h)
+  is accessible. The only available bound remains the weaker 1-norm bound log(max{E,O}/5),
+  which is strictly suboptimal whenever E ≠ O.
 enabling_conditions:
 - 2 is a primitive root modulo 5^n, giving |Ω_n| = 4·5^{n-1} and a clean modular structure.
-- Each column of M_m sums to E (even columns) or O (odd columns), enabling submultiplicativity-based norm
-  bounds.
-- The compatibility congruence 10r + δ ≡ 0 (mod 2^{m+1}) has exactly four solutions, yielding a well-defined
-  boundary vector.
+- Each column of M_m sums to E (even columns) or O (odd columns), enabling submultiplicativity-based
+  norm bounds.
+- The compatibility congruence 10r + δ ≡ 0 (mod 2^{m+1}) has exactly four solutions,
+  yielding a well-defined boundary vector.
 problem_structure:
-  objects: 'Ω_n: the set of all n-digit decimal sequences that appear as the last n digits of some power
-    of two, with cardinality 4·5^{n-1}. Sparse transition matrices M_m ∈ ℂ^{2^{m-1}×2^m} encoding digit-to-residue-class
-    maps mod 2^m. Boundary vectors b^{m,[h]} capturing valid last-digit choices.'
-  unknown: The tightest asymptotic upper bound on the normalized log generating function Ψ_n(h) = (1/n)
-    log((1/|Ω_n|) Σ_{ω∈Ω_n} ∏ h(ω_j)) as n → ∞, for arbitrary nonnegative weight function h.
-  constraints: Elements of Ω_n satisfy D_n(ω) ≡ 0 (mod 2^n) and are coprime to 5. The first digit ω_1
-    must be in {2,4,6,8}. Column sums of M_m are constrained to E (even-indexed columns) or O (odd-indexed
-    columns).
-  objective: Prove or disprove that limsup_{n→∞} Ψ_n(h) ≤ log((1/10) Σ_{j=0}^{9} h(j)) for every nonnegative
-    h, i.e., the uniform-digit average is the tightest envelope.
-  regime: Asymptotic regime n → ∞, where digit patterns of powers of two modulo 10^n are studied. The
-    problem is number-theoretic with a combinatorial flavor, operating at the interface of modular arithmetic
-    and large-deviation-type statistics.
-  invariants: '|Ω_n| = 4·5^{n-1} for all n ≥ 1. Each column of M_m sums to E or O depending on column
-    parity. When E = O, the vector v^m is uniform with all entries 5^m, making Ψ_n(h) = log(E/5) exactly.'
+  objects: 'Ω_n: the set of all n-digit decimal sequences that appear as the last
+    n digits of some power of two, with cardinality 4·5^{n-1}. Sparse transition matrices
+    M_m ∈ ℂ^{2^{m-1}×2^m} encoding digit-to-residue-class maps mod 2^m. Boundary vectors
+    b^{m,[h]} capturing valid last-digit choices.'
+  unknown: The tightest asymptotic upper bound on the normalized log generating function
+    Ψ_n(h) = (1/n) log((1/|Ω_n|) Σ_{ω∈Ω_n} ∏ h(ω_j)) as n → ∞, for arbitrary nonnegative
+    weight function h.
+  constraints: Elements of Ω_n satisfy D_n(ω) ≡ 0 (mod 2^n) and are coprime to 5.
+    The first digit ω_1 must be in {2,4,6,8}. Column sums of M_m are constrained to
+    E (even-indexed columns) or O (odd-indexed columns).
+  objective: Prove or disprove that limsup_{n→∞} Ψ_n(h) ≤ log((1/10) Σ_{j=0}^{9} h(j))
+    for every nonnegative h, i.e., the uniform-digit average is the tightest envelope.
+  regime: Asymptotic regime n → ∞, where digit patterns of powers of two modulo 10^n
+    are studied. The problem is number-theoretic with a combinatorial flavor, operating
+    at the interface of modular arithmetic and large-deviation-type statistics.
+  invariants: '|Ω_n| = 4·5^{n-1} for all n ≥ 1. Each column of M_m sums to E or O
+    depending on column parity. When E = O, the vector v^m is uniform with all entries
+    5^m, making Ψ_n(h) = log(E/5) exactly.'
 failed_attempts:
-- approach: Harmonic-analytic and exponential-sum methods (Stolarsky, Stewart, Mauduit–Rivat, Lagarias)
+- approach: Harmonic-analytic and exponential-sum methods (Stolarsky, Stewart, Mauduit–Rivat,
+    Lagarias)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These analytic tools study statistical properties of digits but do not provide a clean
-    algebraic framework for bounding weighted generating functions over Ω_n, and they do not naturally
-    decompose the problem digit-by-digit in a way that exposes a recursive structure amenable to norm-based
-    bounds.
+  why_it_failed: These analytic tools study statistical properties of digits but do
+    not provide a clean algebraic framework for bounding weighted generating functions
+    over Ω_n, and they do not naturally decompose the problem digit-by-digit in a
+    way that exposes a recursive structure amenable to norm-based bounds.
   span: s:002
 - approach: Direct combinatorial enumeration of Ω_n
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Ω_n is defined by a modular constraint combined with a coprimality-to-5 condition, making
-    direct combinatorial enumeration intractable for asymptotic analysis of the generating function.
+  why_it_failed: Ω_n is defined by a modular constraint combined with a coprimality-to-5
+    condition, making direct combinatorial enumeration intractable for asymptotic
+    analysis of the generating function.
   span: s:003
 - approach: 1-norm bound via submultiplicativity alone
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The only proven upper bound available was limsup Ψ_n(h) ≤ log(max{E,O}/5), which is strictly
-    weaker than the conjectured uniform bound log((1/10)Σ h(j)) whenever E ≠ O, leaving a significant
-    gap when h concentrates weight on even or odd digits.
+  why_it_failed: The only proven upper bound available was limsup Ψ_n(h) ≤ log(max{E,O}/5),
+    which is strictly weaker than the conjectured uniform bound log((1/10)Σ h(j))
+    whenever E ≠ O, leaving a significant gap when h concentrates weight on even or
+    odd digits.
   span: s:026
 operator_interface:
   requires:
-  - A target set defined by a modular congruence whose modulus grows with sequence length
+  - A target set defined by a modular congruence whose modulus grows with sequence
+    length
   - A weight function on a finite alphabet that factors as a per-position product
-  - A recursive residue-lifting relation connecting modulus 2^m to modulus 2^(m+1) via an affine map
-  - A finite set of valid boundary conditions (first-digit constraints) computable in closed form
+  - A recursive residue-lifting relation connecting modulus 2^m to modulus 2^(m+1)
+    via an affine map
+  - A finite set of valid boundary conditions (first-digit constraints) computable
+    in closed form
   produces:
-  - An exact matrix-product representation of the weighted generating function over the constrained set
+  - An exact matrix-product representation of the weighted generating function over
+    the constrained set
   - A submultiplicativity-based upper bound on the normalized log generating function
   - A closed-form evaluation when column-sum parity is uniform (E equals O)
   conflicts_with:
-  - When the modular constraint does not admit a clean digit-by-digit peeling recursion (e.g., non-power-of-two
-    modulus with irregular lifting)
-  - When the weight function does not factor as a per-position product (e.g., pairwise or long-range interactions
-    between digits)
-  - When the boundary condition set is not finite or not computable in closed form from the residue structure
+  - When the modular constraint does not admit a clean digit-by-digit peeling recursion
+    (e.g., non-power-of-two modulus with irregular lifting)
+  - When the weight function does not factor as a per-position product (e.g., pairwise
+    or long-range interactions between digits)
+  - When the boundary condition set is not finite or not computable in closed form
+    from the residue structure
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A globally constrained weighted sum over a combinatorially large set is decomposed into
-    a product of sparse transition matrices by peeling one coordinate at a time via a recursive residue-lifting
-    relation, reducing asymptotic analysis to norm bounds on the matrix product.
+  abstract_form: 'A globally constrained weighted sum over a combinatorially large
+    set is decomposed into a product of sparse transition matrices by peeling one
+    coordinate at a time via a recursive residue-lifting relation, reducing asymptotic
+    analysis to norm bounds on the matrix product.
 
     '
-  before_state: 'A weighted generating function over a set of length-n sequences constrained by a growing-modulus
-    congruence, where the set size grows exponentially and direct enumeration or harmonic-analytic methods
-    do not expose a recursive structure amenable to norm-based bounds.
+  before_state: 'A weighted generating function over a set of length-n sequences constrained
+    by a growing-modulus congruence, where the set size grows exponentially and direct
+    enumeration or harmonic-analytic methods do not expose a recursive structure amenable
+    to norm-based bounds.
 
     '
-  obstacle: 'The constrained set is defined by a global modular condition that couples all positions simultaneously,
-    making it impossible to factor the weighted sum into independent per-position contributions or to
-    apply standard large-deviation or exponential-sum techniques that require product structure.
+  obstacle: 'The constrained set is defined by a global modular condition that couples
+    all positions simultaneously, making it impossible to factor the weighted sum
+    into independent per-position contributions or to apply standard large-deviation
+    or exponential-sum techniques that require product structure.
 
     '
-  transformation: 'Define a family of sparse transition matrices M_m indexed by modulus level m, where
-    each entry encodes the weighted count of alphabet symbols mapping residue class i at level m-1 to
-    residue class t at level m under an affine lifting map. Define a boundary vector capturing the finitely
-    many valid initial conditions. Express the full weighted sum as a left-to-right matrix product M_1
-    M_2 ... M_{n-1} b, then apply submultiplicativity of the operator norm to obtain an upper bound, or
-    exploit uniform column-sum structure to obtain an exact closed form.
+  transformation: 'Define a family of sparse transition matrices M_m indexed by modulus
+    level m, where each entry encodes the weighted count of alphabet symbols mapping
+    residue class i at level m-1 to residue class t at level m under an affine lifting
+    map. Define a boundary vector capturing the finitely many valid initial conditions.
+    Express the full weighted sum as a left-to-right matrix product M_1 M_2 ... M_{n-1}
+    b, then apply submultiplicativity of the operator norm to obtain an upper bound,
+    or exploit uniform column-sum structure to obtain an exact closed form.
 
     '
-  invariant_exploited: 'The affine lifting relation t ≡ a·i + j (mod 2^m) is compatible with a digit-by-digit
-    peeling recursion, and the column sums of each transition matrix depend only on the parity class of
-    the target residue, yielding a uniform column-sum invariant that collapses the matrix product to a
-    scalar power when the parity-class weights are equal.
+  invariant_exploited: 'The affine lifting relation t ≡ a·i + j (mod 2^m) is compatible
+    with a digit-by-digit peeling recursion, and the column sums of each transition
+    matrix depend only on the parity class of the target residue, yielding a uniform
+    column-sum invariant that collapses the matrix product to a scalar power when
+    the parity-class weights are equal.
 
     '
-  cost_paid: 'Matrix dimension grows exponentially with recursion depth (2^(m-1) × 2^m at level m), so
-    the representation is exact but not computationally efficient for large m; the submultiplicativity
-    bound is tight only when the column-sum invariant is uniform, leaving a gap in the general case.
+  cost_paid: 'Matrix dimension grows exponentially with recursion depth (2^(m-1) ×
+    2^m at level m), so the representation is exact but not computationally efficient
+    for large m; the submultiplicativity bound is tight only when the column-sum invariant
+    is uniform, leaving a gap in the general case.
 
     '
   preconditions:
   - The modulus at level m must divide the modulus at level m+1 (nested modulus chain)
   - The lifting map from level m-1 to level m must be affine in the residue index
   - The alphabet of per-position symbols must be finite and fixed across all positions
-  - The boundary condition set (valid first-symbol choices) must be finite and determined by a closed-form
-    congruence
+  - The boundary condition set (valid first-symbol choices) must be finite and determined
+    by a closed-form congruence
   failure_modes:
-  - If the modulus chain is not nested (e.g., modulus alternates between incommensurate bases), the peeling
-    recursion does not close and no matrix product representation exists
-  - If the weight function introduces long-range correlations between positions, the per-position factorization
-    of the product weight fails and the matrix entries no longer capture the full weight
-  - When the column-sum invariant is non-uniform (E ≠ O), the submultiplicativity bound is strictly weaker
-    than the conjectured tight bound, and no further reduction is available from this representation alone
+  - If the modulus chain is not nested (e.g., modulus alternates between incommensurate
+    bases), the peeling recursion does not close and no matrix product representation
+    exists
+  - If the weight function introduces long-range correlations between positions, the
+    per-position factorization of the product weight fails and the matrix entries
+    no longer capture the full weight
+  - When the column-sum invariant is non-uniform (E ≠ O), the submultiplicativity
+    bound is strictly weaker than the conjectured tight bound, and no further reduction
+    is available from this representation alone
 sources:
 - id: ARXIV-2510.18414
-  title: 'Upper Bounds for Digitwise Generating Functions of Powers of Two: A Problem and a Matrix Representation'
+  title: 'Upper Bounds for Digitwise Generating Functions of Powers of Two: A Problem
+    and a Matrix Representation'
   url: https://arxiv.org/abs/2510.18414
 solves:
 - P-upper-bounds-for-digitwise-generating-functions-of-power
@@ -178,6 +202,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

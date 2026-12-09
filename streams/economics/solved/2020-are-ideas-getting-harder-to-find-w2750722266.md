@@ -12,133 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6be17bb6e8575661be8735156c2df6ad7c1f8c21468989f5ddac98976c53c4fe
-one_sentence_insight: Research effort has risen dramatically while research productivity has declined
-  sharply, meaning ideas are getting harder to find across industries, products, and firms.
-the_trick: Apply Solow-style growth accounting to the production function for new ideas by defining research
-  productivity as the ratio of new ideas to researchers, then measure this ratio at the micro level—individual
-  products, crops, drugs—rather than in aggregate. This sidesteps composition effects from product variety
-  expansion that make aggregate data misleading, and converts R&D spending into an "effective number of
-  researchers" by deflating expenditures by the wage.
-counterfactual: Without micro-level measurement, aggregate data cannot distinguish whether ideas are genuinely
-  harder to find or whether the rise in aggregate research merely reflects adding more product varieties
-  at constant per-variety productivity. The composition-effect critique would remain unresolvable, leaving
-  growth policy and theory without empirical grounding.
+one_sentence_insight: Research effort has risen dramatically while research productivity
+  has declined sharply, meaning ideas are getting harder to find across industries,
+  products, and firms.
+the_trick: Apply Solow-style growth accounting to the production function for new
+  ideas by defining research productivity as the ratio of new ideas to researchers,
+  then measure this ratio at the micro level—individual products, crops, drugs—rather
+  than in aggregate. This sidesteps composition effects from product variety expansion
+  that make aggregate data misleading, and converts R&D spending into an "effective
+  number of researchers" by deflating expenditures by the wage.
+counterfactual: Without micro-level measurement, aggregate data cannot distinguish
+  whether ideas are genuinely harder to find or whether the rise in aggregate research
+  merely reflects adding more product varieties at constant per-variety productivity.
+  The composition-effect critique would remain unresolvable, leaving growth policy
+  and theory without empirical grounding.
 enabling_conditions:
-- Micro-level product data exist for chips, crops, and drugs with measurable output quantities and identifiable
-  R&D expenditures
-- R&D spending can be converted to an effective number of researchers by deflating with a wage measure
-  (mean personal income for males with a bachelor's degree or more)
-- The Howitt (1999) model with both horizontal and vertical research provides a theoretical framework
-  where dividing growth rate by effective researchers yields per-product research productivity
-- Sufficiently long time series (decades) exist to detect trends in research productivity rather than
-  just level effects
+- Micro-level product data exist for chips, crops, and drugs with measurable output
+  quantities and identifiable R&D expenditures
+- R&D spending can be converted to an effective number of researchers by deflating
+  with a wage measure (mean personal income for males with a bachelor's degree or
+  more)
+- The Howitt (1999) model with both horizontal and vertical research provides a theoretical
+  framework where dividing growth rate by effective researchers yields per-product
+  research productivity
+- Sufficiently long time series (decades) exist to detect trends in research productivity
+  rather than just level effects
 problem_structure:
-  objects: A production function for new ideas (Ȧ_t / A_t = α S_t) where A is the stock of ideas, S is
-    the effective number of researchers, and α is research productivity. Each product (chip, crop, drug)
-    has its own idea stock, growth rate, and researcher count.
-  unknown: Whether research productivity α is constant over time at the micro level, or whether it declines,
-    and by how much, for each product category.
-  constraints: Aggregate data may mask heterogeneity through composition effects (product variety expansion).
-    R&D inputs are measured in goods (dollars) not bodies, requiring a wage-deflator conversion. Spillovers
-    between sectors would bias productivity upward, not downward.
-  objective: Determine whether the ratio of new ideas to researchers (research productivity) is constant
-    or declining over time at the micro level, and quantify the rate of decline for each product category.
-  regime: Long-run growth regime spanning decades (1970s–2010s for chips, similar for agriculture and
-    medicine) where exponential growth rates are approximately stable but input effort grows superlinearly.
-  invariants: Under the null hypothesis, research productivity α is constant and a constant number of
-    researchers generates constant exponential growth. The identity Ȧ/A = α · S must hold by construction;
-    any deviation in α is inferred from changes in S relative to output growth.
+  objects: A production function for new ideas (Ȧ_t / A_t = α S_t) where A is the
+    stock of ideas, S is the effective number of researchers, and α is research productivity.
+    Each product (chip, crop, drug) has its own idea stock, growth rate, and researcher
+    count.
+  unknown: Whether research productivity α is constant over time at the micro level,
+    or whether it declines, and by how much, for each product category.
+  constraints: Aggregate data may mask heterogeneity through composition effects (product
+    variety expansion). R&D inputs are measured in goods (dollars) not bodies, requiring
+    a wage-deflator conversion. Spillovers between sectors would bias productivity
+    upward, not downward.
+  objective: Determine whether the ratio of new ideas to researchers (research productivity)
+    is constant or declining over time at the micro level, and quantify the rate of
+    decline for each product category.
+  regime: Long-run growth regime spanning decades (1970s–2010s for chips, similar
+    for agriculture and medicine) where exponential growth rates are approximately
+    stable but input effort grows superlinearly.
+  invariants: Under the null hypothesis, research productivity α is constant and a
+    constant number of researchers generates constant exponential growth. The identity
+    Ȧ/A = α · S must hold by construction; any deviation in α is inferred from changes
+    in S relative to output growth.
 failed_attempts:
 - approach: Aggregate growth accounting without micro-level decomposition
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Aggregate data may be masking important heterogeneity because the rise in aggregate research
-    effort could simply reflect an increase in product variety on the extensive margin, leaving per-variety
-    research productivity constant. Without micro-level evidence, one cannot distinguish genuine productivity
-    decline from composition effects.
+  why_it_failed: Aggregate data may be masking important heterogeneity because the
+    rise in aggregate research effort could simply reflect an increase in product
+    variety on the extensive margin, leaving per-variety research productivity constant.
+    Without micro-level evidence, one cannot distinguish genuine productivity decline
+    from composition effects.
   span: s:004
 - approach: Counting researchers as the sole input to research
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The input to research is not just bodies but R&D expenditures that include capital goods
-    and materials, so simply counting researchers would understate the true resource cost of producing
-    ideas. A conversion from R&D spending to an effective number of researchers was needed.
+  why_it_failed: The input to research is not just bodies but R&D expenditures that
+    include capital goods and materials, so simply counting researchers would understate
+    the true resource cost of producing ideas. A conversion from R&D spending to an
+    effective number of researchers was needed.
   span: s:011
-- approach: Dinopoulos-Thompson, Peretto, Young, Howitt alternative models with constant micro productivity
+- approach: Dinopoulos-Thompson, Peretto, Young, Howitt alternative models with constant
+    micro productivity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These papers proposed models in which aggregate calculations can be misleading about
-    research productivity, arguing that the idea production function for individual products may show
-    constant research productivity while aggregate numbers capture variety expansion. This critique made
-    it impossible to draw conclusions from aggregate data alone without direct micro-level measurement.
+  why_it_failed: These papers proposed models in which aggregate calculations can
+    be misleading about research productivity, arguing that the idea production function
+    for individual products may show constant research productivity while aggregate
+    numbers capture variety expansion. This critique made it impossible to draw conclusions
+    from aggregate data alone without direct micro-level measurement.
   span: s:010
 operator_interface:
   requires:
-  - A measurable output quantity per unit (e.g., a performance metric for a single item)
-  - A measurable input quantity per unit (e.g., resource expenditure attributable to that item)
-  - A deflator to convert heterogeneous input expenditures into a common labor-equivalent unit
-  - A null hypothesis specifying a constant productivity ratio under which input and output are proportional
+  - A measurable output quantity per unit (e.g., a performance metric for a single
+    item)
+  - A measurable input quantity per unit (e.g., resource expenditure attributable
+    to that item)
+  - A deflator to convert heterogeneous input expenditures into a common labor-equivalent
+    unit
+  - A null hypothesis specifying a constant productivity ratio under which input and
+    output are proportional
   produces:
-  - A time-series estimate of productivity decline (or stability) at the micro level, free from composition
-    bias
-  - A decomposition of observed aggregate growth into effort-scaling vs. productivity-scaling components
+  - A time-series estimate of productivity decline (or stability) at the micro level,
+    free from composition bias
+  - A decomposition of observed aggregate growth into effort-scaling vs. productivity-scaling
+    components
   conflicts_with:
-  - When the output metric is not well-defined per unit (e.g., purely emergent or non-decomposable phenomena)
+  - When the output metric is not well-defined per unit (e.g., purely emergent or
+    non-decomposable phenomena)
   - When input expenditures cannot be meaningfully attributed to individual units
-  - When the null hypothesis of constant productivity is known a priori to be false by construction (e.g.,
-    deliberate quality-ladder models with endogenous obsolescence)
+  - When the null hypothesis of constant productivity is known a priori to be false
+    by construction (e.g., deliberate quality-ladder models with endogenous obsolescence)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose an aggregate productivity ratio into per-unit micro-level ratios, convert
-    heterogeneous input expenditures into a common labor-equivalent unit via a wage deflator, and compare
-    each micro ratio''s time trend against a constant-productivity null hypothesis to isolate genuine
-    productivity decline from composition effects.
+  abstract_form: 'Decompose an aggregate productivity ratio into per-unit micro-level
+    ratios, convert heterogeneous input expenditures into a common labor-equivalent
+    unit via a wage deflator, and compare each micro ratio''s time trend against a
+    constant-productivity null hypothesis to isolate genuine productivity decline
+    from composition effects.
 
     '
-  before_state: 'An aggregate system where total output growth and total input growth are observed, but
-    the aggregate ratio conflates genuine per-unit productivity change with shifts in the number or composition
-    of units (variety expansion, sector reallocation).
+  before_state: 'An aggregate system where total output growth and total input growth
+    are observed, but the aggregate ratio conflates genuine per-unit productivity
+    change with shifts in the number or composition of units (variety expansion, sector
+    reallocation).
 
     '
-  obstacle: 'Aggregate composition effects: the aggregate input-to-output ratio can remain stable even
-    when every individual unit''s productivity is declining, because the extensive margin (adding new
-    units) masks intensive-margin decay. No aggregate-level measurement can distinguish these two regimes.
+  obstacle: 'Aggregate composition effects: the aggregate input-to-output ratio can
+    remain stable even when every individual unit''s productivity is declining, because
+    the extensive margin (adding new units) masks intensive-margin decay. No aggregate-level
+    measurement can distinguish these two regimes.
 
     '
-  transformation: '(1) Partition the aggregate into N disjoint units, each with its own output measure
-    and attributable input expenditure. (2) Deflate each unit''s input expenditure by a common wage deflator
-    to obtain an effective labor-equivalent input S̃_t = R_t / w_t. (3) For each unit, compute the productivity
-    ratio ρ_i(t) = (output growth rate) / S̃_i(t). (4) Track ρ_i(t) over time and compare against the
-    null hypothesis ρ_i(t) = α (constant).
+  transformation: '(1) Partition the aggregate into N disjoint units, each with its
+    own output measure and attributable input expenditure. (2) Deflate each unit''s
+    input expenditure by a common wage deflator to obtain an effective labor-equivalent
+    input S̃_t = R_t / w_t. (3) For each unit, compute the productivity ratio ρ_i(t)
+    = (output growth rate) / S̃_i(t). (4) Track ρ_i(t) over time and compare against
+    the null hypothesis ρ_i(t) = α (constant).
 
     '
-  invariant_exploited: 'Under the null hypothesis of constant research productivity, the growth rate of
-    output per unit is proportional to the effective input per unit with a fixed constant of proportionality
-    α. This proportionality is invariant to the number of units, so any deviation of ρ_i(t) from constancy
-    at the micro level cannot be explained by composition shifts.
+  invariant_exploited: 'Under the null hypothesis of constant research productivity,
+    the growth rate of output per unit is proportional to the effective input per
+    unit with a fixed constant of proportionality α. This proportionality is invariant
+    to the number of units, so any deviation of ρ_i(t) from constancy at the micro
+    level cannot be explained by composition shifts.
 
     '
-  cost_paid: 'Requires unit-level attribution of input expenditures (which may be noisy or unavailable
-    for many units); requires a deflator that accurately prices the input unit over time; assumes units
-    are sufficiently homogeneous within each partition that per-unit productivity is meaningful; the deflator
-    choice (e.g., wage measure) introduces a specification parameter whose sensitivity must be checked.
+  cost_paid: 'Requires unit-level attribution of input expenditures (which may be
+    noisy or unavailable for many units); requires a deflator that accurately prices
+    the input unit over time; assumes units are sufficiently homogeneous within each
+    partition that per-unit productivity is meaningful; the deflator choice (e.g.,
+    wage measure) introduces a specification parameter whose sensitivity must be checked.
 
     '
   preconditions:
   - Output is measurable per individual unit (not only in aggregate)
   - Input expenditure can be attributed to individual units or unit-groups
   - A deflator exists to convert monetary input into a common labor-equivalent unit
-  - Units are stable enough over the observation window that per-unit time series are meaningful
+  - Units are stable enough over the observation window that per-unit time series
+    are meaningful
   - A well-defined null hypothesis of constant productivity ratio exists for comparison
   failure_modes:
-  - If units are added or removed non-randomly (selection on productivity), micro-level trends are biased
-    by entry/exit composition
-  - If the deflator does not track the true opportunity cost of the input, the effective-input measure
-    is systematically biased, distorting the productivity ratio
-  - If the output metric for a unit is itself endogenous to the input level (e.g., quality ladders where
-    input creates the next unit), the ratio conflates productivity with endogenous growth
-  - If spillovers between units grow over time rather than shrink, micro-level productivity may understate
-    true aggregate productivity gains
+  - If units are added or removed non-randomly (selection on productivity), micro-level
+    trends are biased by entry/exit composition
+  - If the deflator does not track the true opportunity cost of the input, the effective-input
+    measure is systematically biased, distorting the productivity ratio
+  - If the output metric for a unit is itself endogenous to the input level (e.g.,
+    quality ladders where input creates the next unit), the ratio conflates productivity
+    with endogenous growth
+  - If spillovers between units grow over time rather than shrink, micro-level productivity
+    may understate true aggregate productivity gains
 sources:
 - id: W2750722266
   title: Are Ideas Getting Harder to Find?
@@ -184,6 +212,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

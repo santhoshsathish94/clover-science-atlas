@@ -12,138 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: b96a7424f6bef8d04c031b0cba8e801963322b203c483007bc8f4e747a2133bd
-one_sentence_insight: In a fiber-optical analog of an event horizon, Hawking radiation peaks at group-velocity
-  horizons and nearly vanishes at phase horizons.
-the_trick: Replace gravitational spacetime with a moving dielectric medium (an intense soliton pulse in
-  an optical fiber) whose velocity profile creates horizons for probe light, then solve the scattering
-  problem entirely in Fourier space using a numerical method that accommodates realistic fiber dispersion.
-  Working in the comoving frame where the pulse is at rest keeps the frequency invariant and simplifies
-  the coordinate transformation, allowing Bogoliubov coefficients to be computed numerically and the Hawking
-  spectrum extracted as the sum of squared outgoing-mode amplitudes.
-counterfactual: Without dispersion modeling, the horizon is sharply defined and the spectrum would be
-  strictly thermal, which does not match any real experiment; realistic dispersion makes the horizon fuzzy
-  and destroys strict thermality, so ignoring it yields a spectrum that cannot be compared to laboratory
-  data.
+one_sentence_insight: In a fiber-optical analog of an event horizon, Hawking radiation
+  peaks at group-velocity horizons and nearly vanishes at phase horizons.
+the_trick: Replace gravitational spacetime with a moving dielectric medium (an intense
+  soliton pulse in an optical fiber) whose velocity profile creates horizons for probe
+  light, then solve the scattering problem entirely in Fourier space using a numerical
+  method that accommodates realistic fiber dispersion. Working in the comoving frame
+  where the pulse is at rest keeps the frequency invariant and simplifies the coordinate
+  transformation, allowing Bogoliubov coefficients to be computed numerically and
+  the Hawking spectrum extracted as the sum of squared outgoing-mode amplitudes.
+counterfactual: Without dispersion modeling, the horizon is sharply defined and the
+  spectrum would be strictly thermal, which does not match any real experiment; realistic
+  dispersion makes the horizon fuzzy and destroys strict thermality, so ignoring it
+  yields a spectrum that cannot be compared to laboratory data.
 enabling_conditions:
-- Superluminal group velocity of the soliton pulse relative to the probe light, which is essential for
-  particle creation at the horizon
-- A dispersion relation with an inflection point (modeled as beta-squared proportional to omega-squared
-  times a linear-in-omega-squared factor) that captures the essential features of real fiber dispersion
-- A stable fundamental soliton pulse shape (sech profile) that balances dispersion and nonlinearity so
-  the velocity profile remains fixed over propagation distance
-- A Fourier-space numerical method capable of solving the scattering problem with realistic, frequency-dependent
-  dispersion
+- Superluminal group velocity of the soliton pulse relative to the probe light, which
+  is essential for particle creation at the horizon
+- A dispersion relation with an inflection point (modeled as beta-squared proportional
+  to omega-squared times a linear-in-omega-squared factor) that captures the essential
+  features of real fiber dispersion
+- A stable fundamental soliton pulse shape (sech profile) that balances dispersion
+  and nonlinearity so the velocity profile remains fixed over propagation distance
+- A Fourier-space numerical method capable of solving the scattering problem with
+  realistic, frequency-dependent dispersion
 problem_structure:
-  objects: A (1+1)-dimensional effective metric with a general velocity profile u(r) replacing the Schwarzschild
-    form; a dispersive dielectric medium characterized by a dispersion relation beta-squared(omega); a
-    soliton pulse with sech profile creating a moving refractive-index perturbation; probe electromagnetic
-    modes described by frequency omega and comoving-frame frequency omega-prime.
-  unknown: The Hawking radiation spectrum, obtained from the squared magnitudes of Bogoliubov beta-coefficients
-    computed numerically for outgoing modes scattered by the pulse-induced horizon.
-  constraints: Norm conservation of Bogoliubov coefficients (sum of |alpha|-squared minus sum of |beta|-squared
-    equals one); the dispersion relation must contain an inflection point to match real fiber behavior;
-    the soliton pulse must maintain its sech shape over the propagation length; the comoving-frame transformation
+  objects: A (1+1)-dimensional effective metric with a general velocity profile u(r)
+    replacing the Schwarzschild form; a dispersive dielectric medium characterized
+    by a dispersion relation beta-squared(omega); a soliton pulse with sech profile
+    creating a moving refractive-index perturbation; probe electromagnetic modes described
+    by frequency omega and comoving-frame frequency omega-prime.
+  unknown: The Hawking radiation spectrum, obtained from the squared magnitudes of
+    Bogoliubov beta-coefficients computed numerically for outgoing modes scattered
+    by the pulse-induced horizon.
+  constraints: Norm conservation of Bogoliubov coefficients (sum of |alpha|-squared
+    minus sum of |beta|-squared equals one); the dispersion relation must contain
+    an inflection point to match real fiber behavior; the soliton pulse must maintain
+    its sech shape over the propagation length; the comoving-frame transformation
     must preserve the wave-equation structure.
-  objective: Compute the full Hawking emission spectrum for a realistic fiber-optical analog of an event
-    horizon, identifying which features of the spectrum are thermal and which are distorted by dispersion.
-  regime: (1+1)-dimensional optics in a dispersive nonlinear dielectric; realistic fiber dispersion with
-    tunable subluminal-to-superluminal transition; frequencies near the group-velocity horizon where the
-    pulse speed matches the probe group velocity.
-  invariants: The frequency omega is invariant under the transformation between laboratory and comoving
-    coordinates; norm conservation of Bogoliubov coefficients holds exactly; in the dispersionless limit
-    the horizon is sharply defined and thermality is recovered.
+  objective: Compute the full Hawking emission spectrum for a realistic fiber-optical
+    analog of an event horizon, identifying which features of the spectrum are thermal
+    and which are distorted by dispersion.
+  regime: (1+1)-dimensional optics in a dispersive nonlinear dielectric; realistic
+    fiber dispersion with tunable subluminal-to-superluminal transition; frequencies
+    near the group-velocity horizon where the pulse speed matches the probe group
+    velocity.
+  invariants: The frequency omega is invariant under the transformation between laboratory
+    and comoving coordinates; norm conservation of Bogoliubov coefficients holds exactly;
+    in the dispersionless limit the horizon is sharply defined and thermality is recovered.
 failed_attempts:
 - approach: Slow-light optical analog of the event horizon
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The first optical analog used slow light, but it was later realized that superluminal
-    velocities are essential for particle creation, not subluminal ones, so the slow-light setup operated
-    in the wrong regime and could not produce Hawking radiation.
+  why_it_failed: The first optical analog used slow light, but it was later realized
+    that superluminal velocities are essential for particle creation, not subluminal
+    ones, so the slow-light setup operated in the wrong regime and could not produce
+    Hawking radiation.
   span: s:012
 - approach: Analytical geodesic methods applied to the dispersionless horizon problem
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: In the dispersionless case geodesics can be solved analytically and the horizon is a
-    sharp surface, but with realistic dispersion the horizon becomes an extended, wave-number-dependent
-    region and geodesics must be solved numerically, so prior analytical methods could not handle realistic
-    fiber dispersion and no one had computed the actual Hawking spectrum for an experimentally realizable
+  why_it_failed: In the dispersionless case geodesics can be solved analytically and
+    the horizon is a sharp surface, but with realistic dispersion the horizon becomes
+    an extended, wave-number-dependent region and geodesics must be solved numerically,
+    so prior analytical methods could not handle realistic fiber dispersion and no
+    one had computed the actual Hawking spectrum for an experimentally realizable
     fiber-optical system.
   span: s:024
 operator_interface:
   requires:
-  - A (1+1)-dimensional effective metric with a prescribed velocity profile u(r) creating at least one
-    horizon
-  - A dispersion relation β²(ω) parameterized with tunable coefficients capturing subluminal/superluminal
-    structure
-  - A stable pulse profile (e.g., fundamental soliton) that maintains shape over propagation distance
+  - A (1+1)-dimensional effective metric with a prescribed velocity profile u(r) creating
+    at least one horizon
+  - A dispersion relation β²(ω) parameterized with tunable coefficients capturing
+    subluminal/superluminal structure
+  - A stable pulse profile (e.g., fundamental soliton) that maintains shape over propagation
+    distance
   produces:
-  - Numerically computed Bogoliubov coefficients α(ω) and β(ω) satisfying norm conservation |α|² − |β|²
-    = 1
-  - A Hawking emission spectrum decomposed into outgoing-mode squared amplitudes, valid for arbitrary
-    dispersion
-  - Identification of distinct phase and group-velocity horizon locations on the dispersion curve
+  - Numerically computed Bogoliubov coefficients α(ω) and β(ω) satisfying norm conservation
+    |α|² − |β|² = 1
+  - A Hawking emission spectrum decomposed into outgoing-mode squared amplitudes,
+    valid for arbitrary dispersion
+  - Identification of distinct phase and group-velocity horizon locations on the dispersion
+    curve
   conflicts_with:
   - Dispersion model too crude to capture inflection points of the physical medium
-  - Pulse profile deviating from the stable fundamental soliton (higher-order or unbalanced pulses)
+  - Pulse profile deviating from the stable fundamental soliton (higher-order or unbalanced
+    pulses)
   - Regime where strict thermality is required (dispersion necessarily breaks it)
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'Transform a wave-scattering problem from a laboratory frame with a moving inhomogeneous
-    medium into a comoving frame where the medium is at rest, then solve the resulting mode-coupling problem
-    entirely in Fourier space to extract particle-creation amplitudes from Bogoliubov coefficients.
+  abstract_form: 'Transform a wave-scattering problem from a laboratory frame with
+    a moving inhomogeneous medium into a comoving frame where the medium is at rest,
+    then solve the resulting mode-coupling problem entirely in Fourier space to extract
+    particle-creation amplitudes from Bogoliubov coefficients.
 
     '
-  before_state: 'A wave equation on a (1+1)-dimensional effective metric with a spatially varying velocity
-    profile u(r) that creates a horizon, embedded in a dispersive medium whose dispersion relation β²(ω)
-    has inflection points, making geodesics non-analytically solvable and the horizon an extended k-dependent
-    region rather than a sharp surface.
+  before_state: 'A wave equation on a (1+1)-dimensional effective metric with a spatially
+    varying velocity profile u(r) that creates a horizon, embedded in a dispersive
+    medium whose dispersion relation β²(ω) has inflection points, making geodesics
+    non-analytically solvable and the horizon an extended k-dependent region rather
+    than a sharp surface.
 
     '
-  obstacle: 'The dispersive medium smears the horizon into a k-dependent fuzzy region, destroying the
-    sharp causal boundary that permits analytical geodesic solutions; prior analytical methods cannot
-    compute the scattering matrix (Bogoliubov coefficients) for realistic dispersion, leaving no way to
-    predict the emission spectrum for an experimentally realizable system.
+  obstacle: 'The dispersive medium smears the horizon into a k-dependent fuzzy region,
+    destroying the sharp causal boundary that permits analytical geodesic solutions;
+    prior analytical methods cannot compute the scattering matrix (Bogoliubov coefficients)
+    for realistic dispersion, leaving no way to predict the emission spectrum for
+    an experimentally realizable system.
 
     '
-  transformation: '(1) Boost to the comoving frame (τ, ζ) where the pulse is at rest and the medium flows
-    at −v₀, preserving the frequency ω as invariant. (2) Map the fluid-variable wave equation onto the
-    optical wave equation via a coordinate dictionary (t→ζ, z→τ, k→−ω, ω→ω′, c(k)→n(ω)). (3) Parameterize
-    the dispersion relation as β²(ω) = (ω²/c²)(b₁ + b₂ω²) with tunable b₁, b₂. (4) Solve the mode-coupling
-    scattering problem numerically in Fourier space to obtain α(ω; kᵢ, kⱼ) and β(ω; kᵢ, kⱼ). (5) Extract
-    the spectrum as Σⱼ |βⱼ|².
+  transformation: '(1) Boost to the comoving frame (τ, ζ) where the pulse is at rest
+    and the medium flows at −v₀, preserving the frequency ω as invariant. (2) Map
+    the fluid-variable wave equation onto the optical wave equation via a coordinate
+    dictionary (t→ζ, z→τ, k→−ω, ω→ω′, c(k)→n(ω)). (3) Parameterize the dispersion
+    relation as β²(ω) = (ω²/c²)(b₁ + b₂ω²) with tunable b₁, b₂. (4) Solve the mode-coupling
+    scattering problem numerically in Fourier space to obtain α(ω; kᵢ, kⱼ) and β(ω;
+    kᵢ, kⱼ). (5) Extract the spectrum as Σⱼ |βⱼ|².
 
     '
-  invariant_exploited: 'The frequency ω is invariant under the comoving-frame boost, so the Fourier decomposition
-    in the comoving frame directly yields the Bogoliubov decomposition in the laboratory frame; additionally,
-    norm conservation Σⱼ|αⱼ|² − Σⱼ|βⱼ|² = 1 provides a built-in consistency check on the numerical solution.
+  invariant_exploited: 'The frequency ω is invariant under the comoving-frame boost,
+    so the Fourier decomposition in the comoving frame directly yields the Bogoliubov
+    decomposition in the laboratory frame; additionally, norm conservation Σⱼ|αⱼ|²
+    − Σⱼ|βⱼ|² = 1 provides a built-in consistency check on the numerical solution.
 
     '
-  cost_paid: 'Numerical computation of the full scattering matrix replaces analytical geodesic solutions;
-    the dispersion model β²(ω) = (ω²/c²)(b₁ + b₂ω²) is a low-order approximation that captures only the
-    inflection-point physics and misses higher-order dispersion features; the soliton pulse shape is restricted
-    to the fundamental sech profile, excluding higher-order or unbalanced pulses.
+  cost_paid: 'Numerical computation of the full scattering matrix replaces analytical
+    geodesic solutions; the dispersion model β²(ω) = (ω²/c²)(b₁ + b₂ω²) is a low-order
+    approximation that captures only the inflection-point physics and misses higher-order
+    dispersion features; the soliton pulse shape is restricted to the fundamental
+    sech profile, excluding higher-order or unbalanced pulses.
 
     '
   preconditions:
-  - The medium admits a (1+1)-dimensional effective metric description with a well-defined velocity profile
-    u(r)
-  - The pulse maintains a stable shape (fundamental soliton balance between dispersion and nonlinearity)
-    over the propagation length
-  - The dispersion relation has at least one inflection point enabling a group-velocity horizon distinct
-    from the phase horizon
-  - The comoving-frame boost is valid (pulse velocity is constant and superluminal relative to the probe
-    group velocity at the horizon)
+  - The medium admits a (1+1)-dimensional effective metric description with a well-defined
+    velocity profile u(r)
+  - The pulse maintains a stable shape (fundamental soliton balance between dispersion
+    and nonlinearity) over the propagation length
+  - The dispersion relation has at least one inflection point enabling a group-velocity
+    horizon distinct from the phase horizon
+  - The comoving-frame boost is valid (pulse velocity is constant and superluminal
+    relative to the probe group velocity at the horizon)
   failure_modes:
-  - If the dispersion model lacks sufficient detail (e.g., missing inflection point), the computed spectrum
-    will not reflect real medium behavior
+  - If the dispersion model lacks sufficient detail (e.g., missing inflection point),
+    the computed spectrum will not reflect real medium behavior
   - If the pulse is not a fundamental soliton (higher-order solitons, unbalanced dispersion/nonlinearity),
     the assumed sech profile is invalid and the comoving-frame mapping breaks
-  - If strict thermality of the spectrum is required, dispersion necessarily destroys it, making the method
-    incompatible with that goal
-  - If the velocity profile does not produce a superluminal-to-subluminal transition, no horizon forms
-    and no particle creation occurs
+  - If strict thermality of the spectrum is required, dispersion necessarily destroys
+    it, making the method incompatible with that goal
+  - If the velocity profile does not produce a superluminal-to-subluminal transition,
+    no horizon forms and no particle creation occurs
 sources:
 - id: ARXIV-1601.06816
   title: Hawking spectrum for a fiber-optical analog of the event horizon
@@ -189,6 +207,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

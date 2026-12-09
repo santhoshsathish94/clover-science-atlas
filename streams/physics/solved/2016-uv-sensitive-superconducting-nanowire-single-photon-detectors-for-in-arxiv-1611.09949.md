@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1611.09949
 kind: solved_problem
-title: UV-sensitive superconducting nanowire single photon detectors for integration in an ion trap
+title: UV-sensitive superconducting nanowire single photon detectors for integration
+  in an ion trap
 year: 2016
 streams:
 - physics
@@ -12,134 +13,152 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: c37cbfee2d8b66d3ec09d033cf7da53b606f1b399491705d2f0102c9f56fcac0
-one_sentence_insight: Amorphous MoSi nanowire detectors achieve 76% efficiency at 315 nm and survive integration
-  inside ion traps with rf cancellation.
-the_trick: Amorphous MoSi films deposited by room-temperature sputtering eliminate the need for lattice-matched
-  crystalline substrates, allowing straightforward fabrication on silicon wafers compatible with standard
-  semiconductor processing used for ion trap electrodes. Phase-coherent rf cancellation tones injected
-  via directional couplers suppress the rf-induced current in the nanowire from 3 µA to 1.3 µA, preserving
+one_sentence_insight: Amorphous MoSi nanowire detectors achieve 76% efficiency at
+  315 nm and survive integration inside ion traps with rf cancellation.
+the_trick: Amorphous MoSi films deposited by room-temperature sputtering eliminate
+  the need for lattice-matched crystalline substrates, allowing straightforward fabrication
+  on silicon wafers compatible with standard semiconductor processing used for ion
+  trap electrodes. Phase-coherent rf cancellation tones injected via directional couplers
+  suppress the rf-induced current in the nanowire from 3 µA to 1.3 µA, preserving
   detection efficiency inside the trap's radio-frequency environment.
-counterfactual: Without amorphous MoSi, detectors would require crystalline materials needing lattice-matched
-  substrates incompatible with ion trap electrode fabrication. Without rf cancellation, the induced rf
-  current would push the total bias above the switching current every cycle, destroying detection efficiency
-  entirely.
+counterfactual: Without amorphous MoSi, detectors would require crystalline materials
+  needing lattice-matched substrates incompatible with ion trap electrode fabrication.
+  Without rf cancellation, the induced rf current would push the total bias above
+  the switching current every cycle, destroying detection efficiency entirely.
 enabling_conditions:
-- Amorphous MoSi film deposition by room-temperature dc magnetron sputtering from a 75:25 MoSi alloy target
-- Rigorous coupled-wave analysis optimization of SiO₂ layer thickness in the optical stack
+- Amorphous MoSi film deposition by room-temperature dc magnetron sputtering from
+  a 75:25 MoSi alloy target
+- Rigorous coupled-wave analysis optimization of SiO₂ layer thickness in the optical
+  stack
 - 2 nm amorphous silicon capping layer to prevent oxidation of the MoSi film
 - Half-wave coaxial cable resonator at 46.23 MHz with Q=27 for rf voltage step-up
 - 20 dB directional couplers for injecting phase-coherent rf cancellation tones
-- Gold electroplating on Ti/Au seed layers for trap electrode integration with photoresist nanowire protection
+- Gold electroplating on Ti/Au seed layers for trap electrode integration with photoresist
+  nanowire protection
 problem_structure:
-  objects: Superconducting nanowire single photon detectors (SNSPDs) made of amorphous MoSi, silicon photonic
-    stacks with SiO₂ optical cavities, surface-electrode ion trap structures with gold rf electrodes,
-    and rf bias circuits with directional couplers.
-  unknown: The maximum system detection efficiency (SDE) achievable at ultraviolet wavelengths (315 nm)
-    while maintaining sub-1-cps background count rates inside an ion trap subjected to radio-frequency
-    trapping fields.
-  constraints: Detector must operate at cryogenic temperatures (3.2–3.8 K), tolerate rf trapping electric
-    fields without excessive background counts, fit within planar surface-electrode ion trap geometry,
-    and maintain switching current above the combined dc plus rf-induced bias current.
-  objective: Maximize system detection efficiency at 315 nm while minimizing background count rate below
-    1 cps, and ensure the detector functions correctly under rf trapping conditions.
-  regime: Ultraviolet photon detection (315 nm) at cryogenic temperatures (3.2–3.8 K) in the presence
-    of megahertz-frequency radio-frequency trapping fields, relevant to scaling trapped-ion quantum processors
-    to many ions.
-  invariants: The true switching current I_sw of the nanowire sets the hard ceiling on total bias current.
-    Background count rate must remain below 1 cps regardless of rf field presence. The rf cancellation
-    tones must remain phase-coherent with the trapping rf signal.
+  objects: Superconducting nanowire single photon detectors (SNSPDs) made of amorphous
+    MoSi, silicon photonic stacks with SiO₂ optical cavities, surface-electrode ion
+    trap structures with gold rf electrodes, and rf bias circuits with directional
+    couplers.
+  unknown: The maximum system detection efficiency (SDE) achievable at ultraviolet
+    wavelengths (315 nm) while maintaining sub-1-cps background count rates inside
+    an ion trap subjected to radio-frequency trapping fields.
+  constraints: Detector must operate at cryogenic temperatures (3.2–3.8 K), tolerate
+    rf trapping electric fields without excessive background counts, fit within planar
+    surface-electrode ion trap geometry, and maintain switching current above the
+    combined dc plus rf-induced bias current.
+  objective: Maximize system detection efficiency at 315 nm while minimizing background
+    count rate below 1 cps, and ensure the detector functions correctly under rf trapping
+    conditions.
+  regime: Ultraviolet photon detection (315 nm) at cryogenic temperatures (3.2–3.8
+    K) in the presence of megahertz-frequency radio-frequency trapping fields, relevant
+    to scaling trapped-ion quantum processors to many ions.
+  invariants: The true switching current I_sw of the nanowire sets the hard ceiling
+    on total bias current. Background count rate must remain below 1 cps regardless
+    of rf field presence. The rf cancellation tones must remain phase-coherent with
+    the trapping rf signal.
 failed_attempts:
-- approach: Imaging-based readout using high-numerical-aperture objectives coupled to photomultiplier
-    tubes or EMCCD cameras
+- approach: Imaging-based readout using high-numerical-aperture objectives coupled
+    to photomultiplier tubes or EMCCD cameras
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The imaging approach demands simultaneous optimization of numerical aperture, field of
-    view, aberrations, and magnification, which becomes a severe optical design challenge at ultraviolet
-    wavelengths, and multiple objectives for large traps are physically constrained by their size.
+  why_it_failed: The imaging approach demands simultaneous optimization of numerical
+    aperture, field of view, aberrations, and magnification, which becomes a severe
+    optical design challenge at ultraviolet wavelengths, and multiple objectives for
+    large traps are physically constrained by their size.
   span: s:010
 - approach: Prior SNSPD demonstrations at longer wavelengths (down to 370 nm)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Most SNSPD applications had been demonstrated in the infrared or visible wavelengths,
-    with detection at 370 nm as the shortest wavelength previously achieved, leaving the critical ultraviolet
-    regime around 315 nm unexplored for ion trap readout.
+  why_it_failed: Most SNSPD applications had been demonstrated in the infrared or
+    visible wavelengths, with detection at 370 nm as the shortest wavelength previously
+    achieved, leaving the critical ultraviolet regime around 315 nm unexplored for
+    ion trap readout.
   span: s:007
 - approach: EMCCD camera readout for ion state detection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: EMCCD cameras are limited by readout clock frequency and noise, providing insufficient
-    timing resolution compared to the nanosecond-scale resolution offered by PMTs, which is inadequate
-    for microsecond-scale photon arrival information needed to increase readout fidelity.
+  why_it_failed: EMCCD cameras are limited by readout clock frequency and noise, providing
+    insufficient timing resolution compared to the nanosecond-scale resolution offered
+    by PMTs, which is inadequate for microsecond-scale photon arrival information
+    needed to increase readout fidelity.
   span: s:010
 operator_interface:
   requires:
-  - A superconducting nanowire with a well-defined switching current below the sum of dc bias and any
-    induced current amplitude
-  - Amorphous (non-crystalline) film deposition compatible with arbitrary substrate geometries and post-fabrication
-    electrode processing
-  - A known-frequency periodic nuisance signal that can be modeled as a coherent sinusoidal current added
-    to the dc bias
+  - A superconducting nanowire with a well-defined switching current below the sum
+    of dc bias and any induced current amplitude
+  - Amorphous (non-crystalline) film deposition compatible with arbitrary substrate
+    geometries and post-fabrication electrode processing
+  - A known-frequency periodic nuisance signal that can be modeled as a coherent sinusoidal
+    current added to the dc bias
   produces:
-  - High-efficiency single-photon detection at ultraviolet wavelengths integrated into planar electrode
-    structures
-  - Time-averaged detection efficiency preserved under periodic electromagnetic interference via coherent
-    cancellation
+  - High-efficiency single-photon detection at ultraviolet wavelengths integrated
+    into planar electrode structures
+  - Time-averaged detection efficiency preserved under periodic electromagnetic interference
+    via coherent cancellation
   - Spatially-resolved parallel detection zones on a single planar substrate
   conflicts_with:
-  - Operating temperature within ~1 K of the superconducting critical temperature, where thermal quasiparticles
-    cause background counts to rise sharply
-  - Nuisance signals whose frequency drifts faster than the cancellation loop bandwidth, causing phase-tracking
-    failure
+  - Operating temperature within ~1 K of the superconducting critical temperature,
+    where thermal quasiparticles cause background counts to rise sharply
+  - Nuisance signals whose frequency drifts faster than the cancellation loop bandwidth,
+    causing phase-tracking failure
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'A periodic nuisance current coherently injected with opposite phase cancels an unwanted
-    sinusoidal perturbation on a threshold-sensitive detector, preserving the time-averaged signal-to-threshold
-    margin while maintaining near-zero background counts.
+  abstract_form: 'A periodic nuisance current coherently injected with opposite phase
+    cancels an unwanted sinusoidal perturbation on a threshold-sensitive detector,
+    preserving the time-averaged signal-to-threshold margin while maintaining near-zero
+    background counts.
 
     '
-  before_state: 'A threshold-sensitive detector biased near its switching current is subjected to a periodic
-    external field that induces a sinusoidal current modulation, periodically reducing the effective bias
-    margin and degrading detection efficiency.
+  before_state: 'A threshold-sensitive detector biased near its switching current
+    is subjected to a periodic external field that induces a sinusoidal current modulation,
+    periodically reducing the effective bias margin and degrading detection efficiency.
 
     '
-  obstacle: 'The periodic nuisance field couples into the detector through electromagnetic induction,
-    adding a current whose amplitude is comparable to the available bias margin below the switching threshold,
-    causing the total current to periodically approach or exceed the threshold and corrupting the detection
-    statistics.
+  obstacle: 'The periodic nuisance field couples into the detector through electromagnetic
+    induction, adding a current whose amplitude is comparable to the available bias
+    margin below the switching threshold, causing the total current to periodically
+    approach or exceed the threshold and corrupting the detection statistics.
 
     '
-  transformation: 'Model the nuisance as a known-frequency coherent sinusoid, then inject a phase-coherent
-    counter-tone of equal amplitude and opposite phase via a directional coupler, so that the two sinusoids
-    destructively interfere and the residual induced current is reduced by the ratio of the cancellation
-    loop''s suppression factor.
+  transformation: 'Model the nuisance as a known-frequency coherent sinusoid, then
+    inject a phase-coherent counter-tone of equal amplitude and opposite phase via
+    a directional coupler, so that the two sinusoids destructively interfere and the
+    residual induced current is reduced by the ratio of the cancellation loop''s suppression
+    factor.
 
     '
-  invariant_exploited: 'Linear superposition of coherent sinusoidal signals at the same frequency: two
-    sinusoids of equal amplitude and opposite phase sum to zero, exploiting the orthogonality of the nuisance
-    mode to the desired dc operating point.
+  invariant_exploited: 'Linear superposition of coherent sinusoidal signals at the
+    same frequency: two sinusoids of equal amplitude and opposite phase sum to zero,
+    exploiting the orthogonality of the nuisance mode to the desired dc operating
+    point.
 
     '
-  cost_paid: 'Additional hardware (directional couplers, resonant cancellation circuit), a residual uncancelled
-    current (~43% of original amplitude remains), and thermal load from the cancellation resonator that
-    requires active temperature stabilization of the cryogenic stage.
+  cost_paid: 'Additional hardware (directional couplers, resonant cancellation circuit),
+    a residual uncancelled current (~43% of original amplitude remains), and thermal
+    load from the cancellation resonator that requires active temperature stabilization
+    of the cryogenic stage.
 
     '
   preconditions:
   - The nuisance signal must be periodic with a stable, known frequency and amplitude
-  - The detector's switching current must exceed the sum of the dc bias and the residual (post-cancellation)
-    nuisance amplitude
-  - The cancellation path must have sufficient bandwidth and phase stability at the nuisance frequency
+  - The detector's switching current must exceed the sum of the dc bias and the residual
+    (post-cancellation) nuisance amplitude
+  - The cancellation path must have sufficient bandwidth and phase stability at the
+    nuisance frequency
   failure_modes:
-  - If the nuisance frequency drifts beyond the cancellation loop bandwidth, phase coherence is lost and
-    the residual current increases toward the uncanceled amplitude
-  - If the residual nuisance amplitude plus dc bias approaches the switching current, the time-averaged
-    detection efficiency drops nonlinearly as the instantaneous current exceeds threshold for a growing
-    fraction of each cycle
-  - If the operating temperature rises too close to the superconducting transition, thermal fluctuations
-    dominate and the coherent cancellation no longer suppresses the effective background count rate
+  - If the nuisance frequency drifts beyond the cancellation loop bandwidth, phase
+    coherence is lost and the residual current increases toward the uncanceled amplitude
+  - If the residual nuisance amplitude plus dc bias approaches the switching current,
+    the time-averaged detection efficiency drops nonlinearly as the instantaneous
+    current exceeds threshold for a growing fraction of each cycle
+  - If the operating temperature rises too close to the superconducting transition,
+    thermal fluctuations dominate and the coherent cancellation no longer suppresses
+    the effective background count rate
 sources:
 - id: ARXIV-1611.09949
-  title: UV-sensitive superconducting nanowire single photon detectors for integration in an ion trap
+  title: UV-sensitive superconducting nanowire single photon detectors for integration
+    in an ion trap
   url: https://arxiv.org/abs/1611.09949
 solves:
 - P-uv-sensitive-superconducting-nanowire-single-photon-dete
@@ -183,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,140 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a6dc2c255fda74c35c7fcf6136ed336c06f92c7e323df53a549315f37fb2110c
-one_sentence_insight: Intertwining a brittle ionically crosslinked alginate network with a ductile covalently
-  crosslinked polyacrylamide network yields a hybrid hydrogel that stretches over 20× its length with
-  fracture energy of 8700 J/m².
-the_trick: The covalent polyacrylamide network bridges the crack tip and stabilizes large deformation,
-  while the ionic alginate network progressively unzips over a large zone ahead of the notch, dissipating
-  enormous energy through sacrificial bond rupture. Two synergistic mechanisms—crack bridging by the covalent
-  network and background hysteresis from progressive ionic unzipping—operate simultaneously, producing
-  fracture energy far exceeding either parent network alone.
-counterfactual: Without the dual-network architecture, a single covalent network gel remains brittle with
-  fracture energy on the order of 10 J/m², and a single ionic alginate gel ruptures at about 1.2 times
-  its original length. Neither stretchability nor toughness reaches useful levels without both networks
-  intertwined.
+one_sentence_insight: Intertwining a brittle ionically crosslinked alginate network
+  with a ductile covalently crosslinked polyacrylamide network yields a hybrid hydrogel
+  that stretches over 20× its length with fracture energy of 8700 J/m².
+the_trick: The covalent polyacrylamide network bridges the crack tip and stabilizes
+  large deformation, while the ionic alginate network progressively unzips over a
+  large zone ahead of the notch, dissipating enormous energy through sacrificial bond
+  rupture. Two synergistic mechanisms—crack bridging by the covalent network and background
+  hysteresis from progressive ionic unzipping—operate simultaneously, producing fracture
+  energy far exceeding either parent network alone.
+counterfactual: Without the dual-network architecture, a single covalent network gel
+  remains brittle with fracture energy on the order of 10 J/m², and a single ionic
+  alginate gel ruptures at about 1.2 times its original length. Neither stretchability
+  nor toughness reaches useful levels without both networks intertwined.
 enabling_conditions:
-- Alginate G-block ionic crosslinks that unzip progressively and can re-form (sacrificial bonds)
-- Polyacrylamide covalent network that remains intact during large deformation (ductile backbone)
-- Polymer entanglements and possible covalent crosslinks between amine groups on polyacrylamide and carboxyl
-  groups on alginate enabling load sharing
-- Composition tuning (acrylamide wt%) to optimize the balance of stretchability, toughness, and modulus
+- Alginate G-block ionic crosslinks that unzip progressively and can re-form (sacrificial
+  bonds)
+- Polyacrylamide covalent network that remains intact during large deformation (ductile
+  backbone)
+- Polymer entanglements and possible covalent crosslinks between amine groups on polyacrylamide
+  and carboxyl groups on alginate enabling load sharing
+- Composition tuning (acrylamide wt%) to optimize the balance of stretchability, toughness,
+  and modulus
 problem_structure:
-  objects: Two intertwined polymer networks in a hydrogel—one ionically crosslinked (alginate with G-block/Ca²⁺
-    junctions) and one covalently crosslinked (polyacrylamide via MBAA)—forming a single hybrid material
-    with a notch or crack.
-  unknown: The fracture energy (J/m²), critical stretch ratio, and notch-insensitivity of the hybrid gel
-    as a function of composition (acrylamide weight percent) and network architecture.
-  constraints: Each network must be independently crosslinked (ionic vs. covalent); the two networks must
-    be physically intertwined at the polymer-mesh scale; ionic crosslinks must be reversible (able to
-    re-form); the covalent network must survive strains beyond 20× without rupture.
-  objective: Maximize fracture energy and stretchability simultaneously while maintaining notch-insensitivity
-    and partial self-recovery, approaching the mechanical performance of natural rubbers (~10,000 J/m²).
-  regime: Large-deformation (finite strain) regime, strains up to 20× original length; soft wet materials
-    at room temperature; quasi-static to moderate-rate fracture testing.
-  invariants: Total polymer mass and crosslink density of each network are conserved during deformation;
-    the covalent polyacrylamide network topology (number of covalent crosslinks) remains unchanged; elastic
-    modulus at small strain equals the sum of parent network moduli (additive load sharing).
+  objects: Two intertwined polymer networks in a hydrogel—one ionically crosslinked
+    (alginate with G-block/Ca²⁺ junctions) and one covalently crosslinked (polyacrylamide
+    via MBAA)—forming a single hybrid material with a notch or crack.
+  unknown: The fracture energy (J/m²), critical stretch ratio, and notch-insensitivity
+    of the hybrid gel as a function of composition (acrylamide weight percent) and
+    network architecture.
+  constraints: Each network must be independently crosslinked (ionic vs. covalent);
+    the two networks must be physically intertwined at the polymer-mesh scale; ionic
+    crosslinks must be reversible (able to re-form); the covalent network must survive
+    strains beyond 20× without rupture.
+  objective: Maximize fracture energy and stretchability simultaneously while maintaining
+    notch-insensitivity and partial self-recovery, approaching the mechanical performance
+    of natural rubbers (~10,000 J/m²).
+  regime: Large-deformation (finite strain) regime, strains up to 20× original length;
+    soft wet materials at room temperature; quasi-static to moderate-rate fracture
+    testing.
+  invariants: Total polymer mass and crosslink density of each network are conserved
+    during deformation; the covalent polyacrylamide network topology (number of covalent
+    crosslinks) remains unchanged; elastic modulus at small strain equals the sum
+    of parent network moduli (additive load sharing).
 failed_attempts:
-- approach: Single covalent-network elastic hydrogels (e.g., slide-ring polymers, tetra-PEG gels)
+- approach: Single covalent-network elastic hydrogels (e.g., slide-ring polymers,
+    tetra-PEG gels)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: These gels deform purely elastically and are therefore brittle and notch-sensitive; their
-    high stretchability and strength drop markedly when samples contain notches or any features that cause
-    inhomogeneous deformation, because elastic energy concentrates at the notch tip without a dissipation
-    mechanism.
+  why_it_failed: These gels deform purely elastically and are therefore brittle and
+    notch-sensitive; their high stretchability and strength drop markedly when samples
+    contain notches or any features that cause inhomogeneous deformation, because
+    elastic energy concentrates at the notch tip without a dissipation mechanism.
   span: s:003
 - approach: Double covalent-network gels (short-chain + long-chain networks)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The short-chain covalent network ruptures to dissipate energy, but this rupture causes
-    permanent irreversible damage; after the first loading the gel does not recover, and on subsequent
-    loadings the fracture energy is much reduced, making the toughening strategy a one-shot mechanism
-    with no self-recovery.
+  why_it_failed: The short-chain covalent network ruptures to dissipate energy, but
+    this rupture causes permanent irreversible damage; after the first loading the
+    gel does not recover, and on subsequent loadings the fracture energy is much reduced,
+    making the toughening strategy a one-shot mechanism with no self-recovery.
   span: s:003
 - approach: Single ionic alginate hydrogel
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The alginate gel ruptures when stretched to only about 1.2 times its original length,
-    far too brittle for applications requiring large deformation, because the ionic crosslinks alone cannot
-    bridge cracks or stabilize deformation over large strains.
+  why_it_failed: The alginate gel ruptures when stretched to only about 1.2 times
+    its original length, far too brittle for applications requiring large deformation,
+    because the ionic crosslinks alone cannot bridge cracks or stabilize deformation
+    over large strains.
   span: s:002
 operator_interface:
   requires:
-  - Two interpenetrating networks with distinct crosslink types (one reversible/ionic, one permanent/covalent)
-  - The reversible network must have crosslinks that progressively dissociate under stress while the permanent
-    network remains intact
-  - Polymer chains of both networks must be physically entangled or covalently linked to enable load transfer
-    between networks
+  - Two interpenetrating networks with distinct crosslink types (one reversible/ionic,
+    one permanent/covalent)
+  - The reversible network must have crosslinks that progressively dissociate under
+    stress while the permanent network remains intact
+  - Polymer chains of both networks must be physically entangled or covalently linked
+    to enable load transfer between networks
   produces:
-  - A material whose fracture energy exceeds the sum of its constituent networks by a multiplicative factor
-    (>30x)
+  - A material whose fracture energy exceeds the sum of its constituent networks by
+    a multiplicative factor (>30x)
   - Simultaneous high stretchability and toughness with notch-insensitivity
   - Partial self-recovery of mechanical properties after thermal or temporal relaxation
   conflicts_with:
-  - If both networks are permanently crosslinked, the sacrificial dissipation mechanism is lost and damage
-    becomes irreversible
-  - If the permanent network is too sparse, it cannot bridge cracks and the reversible network unzips
-    catastrophically
-  - If the reversible crosslinks are too strong or too weak relative to the applied stress, progressive
-    unzipping does not activate over a large enough zone
+  - If both networks are permanently crosslinked, the sacrificial dissipation mechanism
+    is lost and damage becomes irreversible
+  - If the permanent network is too sparse, it cannot bridge cracks and the reversible
+    network unzips catastrophically
+  - If the reversible crosslinks are too strong or too weak relative to the applied
+    stress, progressive unzipping does not activate over a large enough zone
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: dual_phase_sacrificial_dissipation
-  abstract_form: 'Combining a ductile permanent network with a brittle reversible network in a single
-    composite so that the permanent network sustains large deformation and bridges defects while the reversible
-    network progressively dissociates over an extended zone ahead of the defect, dissipating energy volumetrically
-    rather than concentrating it at a single fracture plane.
+  abstract_form: 'Combining a ductile permanent network with a brittle reversible
+    network in a single composite so that the permanent network sustains large deformation
+    and bridges defects while the reversible network progressively dissociates over
+    an extended zone ahead of the defect, dissipating energy volumetrically rather
+    than concentrating it at a single fracture plane.
 
     '
-  before_state: 'Two separate single-phase networks, each individually either brittle (low fracture energy,
-    notch-sensitive) or ductile but with limited toughness; neither can simultaneously achieve high stretchability,
-    high fracture energy, and defect tolerance.
+  before_state: 'Two separate single-phase networks, each individually either brittle
+    (low fracture energy, notch-sensitive) or ductile but with limited toughness;
+    neither can simultaneously achieve high stretchability, high fracture energy,
+    and defect tolerance.
 
     '
-  obstacle: 'In any single-network system, energy dissipation is confined to the immediate vicinity of
-    the crack tip, producing stress concentration that leads to catastrophic failure; strategies that
-    sacrifice one network to dissipate energy cause irreversible damage, while elastic single networks
-    remain notch-sensitive.
+  obstacle: 'In any single-network system, energy dissipation is confined to the immediate
+    vicinity of the crack tip, producing stress concentration that leads to catastrophic
+    failure; strategies that sacrifice one network to dissipate energy cause irreversible
+    damage, while elastic single networks remain notch-sensitive.
 
     '
-  transformation: 'Intertwine two crosslinked polymer networks with complementary mechanical roles: (1)
-    a permanent covalent network that remains elastically intact to arbitrary stretch and bridges the
-    crack, redistributing stress away from the fracture process zone; (2) a reversible ionic network whose
-    crosslinks progressively unzip one pair at a time over a large region ahead of the notch, converting
-    mechanical work into bond-breaking hysteresis distributed over volume rather than concentrated at
-    a point.
+  transformation: 'Intertwine two crosslinked polymer networks with complementary
+    mechanical roles: (1) a permanent covalent network that remains elastically intact
+    to arbitrary stretch and bridges the crack, redistributing stress away from the
+    fracture process zone; (2) a reversible ionic network whose crosslinks progressively
+    unzip one pair at a time over a large region ahead of the notch, converting mechanical
+    work into bond-breaking hysteresis distributed over volume rather than concentrated
+    at a point.
 
     '
-  invariant_exploited: 'Additive load sharing at small strain (moduli of the two networks sum) and spatial
-    separation of roles at large strain: the permanent network preserves connectivity and extensibility
-    while the reversible network''s progressive unzipping distributes dissipation over a large volume,
-    decoupling the crack-opening displacement from the stress intensity at the crack tip.
+  invariant_exploited: 'Additive load sharing at small strain (moduli of the two networks
+    sum) and spatial separation of roles at large strain: the permanent network preserves
+    connectivity and extensibility while the reversible network''s progressive unzipping
+    distributes dissipation over a large volume, decoupling the crack-opening displacement
+    from the stress intensity at the crack tip.
 
     '
-  cost_paid: 'Partial permanent deformation after large stretch (not fully elastic recovery); recovery
-    of the reversible network requires thermal activation (elevated temperature storage); composition
-    must be carefully tuned to balance stretchability, toughness, and modulus.
+  cost_paid: 'Partial permanent deformation after large stretch (not fully elastic
+    recovery); recovery of the reversible network requires thermal activation (elevated
+    temperature storage); composition must be carefully tuned to balance stretchability,
+    toughness, and modulus.
 
     '
   preconditions:
-  - Two polymer networks must be independently crosslinkable under conditions that allow one to form without
-    disrupting the other
-  - The reversible network's crosslinks must be individually breakable at stresses below the permanent
-    network's rupture threshold
-  - The permanent network must have sufficient chain length and crosslink density to sustain large elastic
-    deformation without rupture
-  - The two networks must be physically interpenetrating at the chain or sub-chain level to enable load
-    transfer
+  - Two polymer networks must be independently crosslinkable under conditions that
+    allow one to form without disrupting the other
+  - The reversible network's crosslinks must be individually breakable at stresses
+    below the permanent network's rupture threshold
+  - The permanent network must have sufficient chain length and crosslink density
+    to sustain large elastic deformation without rupture
+  - The two networks must be physically interpenetrating at the chain or sub-chain
+    level to enable load transfer
   failure_modes:
-  - If the reversible network is too sparse or its crosslinks too uniform in strength, unzipping occurs
-    catastrophically in a narrow band rather than progressively over a large zone
-  - If the permanent network is too weak, it ruptures before the reversible network can fully dissipate
-    energy, reverting to single-network failure
-  - If the two networks are not properly interpenetrating, load transfer fails and the composite behaves
-    as two independent phases with no synergy
-  - Full elastic recovery is never achieved; repeated loading cycles degrade performance unless thermal
-    re-equilibration is applied
+  - If the reversible network is too sparse or its crosslinks too uniform in strength,
+    unzipping occurs catastrophically in a narrow band rather than progressively over
+    a large zone
+  - If the permanent network is too weak, it ruptures before the reversible network
+    can fully dissipate energy, reverting to single-network failure
+  - If the two networks are not properly interpenetrating, load transfer fails and
+    the composite behaves as two independent phases with no synergy
+  - Full elastic recovery is never achieved; repeated loading cycles degrade performance
+    unless thermal re-equilibration is applied
 sources:
 - id: PMC-3642868
   title: Highly stretchable and tough hydrogels
@@ -192,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

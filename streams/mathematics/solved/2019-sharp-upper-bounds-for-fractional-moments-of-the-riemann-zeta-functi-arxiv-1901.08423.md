@@ -12,141 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d66da397b22ffb820fcf529e69b33c335ff7356b493df1bb1c6256d3e3b8e711
-one_sentence_insight: Sharp upper bounds for all fractional moments of the Riemann zeta function up to
-  the fourth power follow from a single known asymptotic via a propagation principle.
-the_trick: 'The proof exploits a propagation principle: if an asymptotic formula for a particular moment
-  can be established with a little room to spare, then sharp upper bounds automatically follow for all
-  smaller moments. This is combined with the known twisted fourth moment asymptotic of ζ(s) (from Hughes-Young
-  and Bettin-Bui-Li-Radziwiłł) and a sequence of Dirichlet polynomial approximants that replace ζ(1/2+it)^α
-  for most t, reducing fractional-moment computations to tractable short Dirichlet polynomial arithmetic.
-  Young''s inequality with conjugate exponents p = 4/(2k) and q = 4/(4-2k) then splits each fractional
-  moment into a product of integer moments that can be bounded.'
-counterfactual: Without the twisted fourth moment asymptotic, the method lacks the precise integer-moment
-  input needed to close the bound for all k in [0,2] simultaneously, leaving the continuous range between
-  the discrete points k = 1/n and k = 1+1/n unresolved. The propagation principle alone is insufficient
-  without a sharp enough asymptotic at the top of the range to anchor the downward interpolation.
+one_sentence_insight: Sharp upper bounds for all fractional moments of the Riemann
+  zeta function up to the fourth power follow from a single known asymptotic via a
+  propagation principle.
+the_trick: 'The proof exploits a propagation principle: if an asymptotic formula for
+  a particular moment can be established with a little room to spare, then sharp upper
+  bounds automatically follow for all smaller moments. This is combined with the known
+  twisted fourth moment asymptotic of ζ(s) (from Hughes-Young and Bettin-Bui-Li-Radziwiłł)
+  and a sequence of Dirichlet polynomial approximants that replace ζ(1/2+it)^α for
+  most t, reducing fractional-moment computations to tractable short Dirichlet polynomial
+  arithmetic. Young''s inequality with conjugate exponents p = 4/(2k) and q = 4/(4-2k)
+  then splits each fractional moment into a product of integer moments that can be
+  bounded.'
+counterfactual: Without the twisted fourth moment asymptotic, the method lacks the
+  precise integer-moment input needed to close the bound for all k in [0,2] simultaneously,
+  leaving the continuous range between the discrete points k = 1/n and k = 1+1/n unresolved.
+  The propagation principle alone is insufficient without a sharp enough asymptotic
+  at the top of the range to anchor the downward interpolation.
 enabling_conditions:
-- An asymptotic formula for the fourth moment of ζ(s) twisted by short Dirichlet polynomials (Hughes-Young,
-  Bettin-Bui-Li-Radziwiłł) providing the anchor moment with room to spare.
-- A Dirichlet polynomial approximation scheme N_j(s;α) that replaces ζ(1/2+it)^α for most t with error
-  bounded by e^{-250P_j}, reducing fractional powers to computable short polynomials of length ≤ T^{1/10}.
-- Young's inequality with conjugate exponents p = 4/(2k), q = 4/(4-2k) to decompose fractional moments
-  into products of integer moments for k in [0,2].
-- Tight control of the exceptional set where |P_v(s)| > 50P_v, handled by summing over all such v and
-  applying Young's inequality with a supporting lemma.
+- An asymptotic formula for the fourth moment of ζ(s) twisted by short Dirichlet polynomials
+  (Hughes-Young, Bettin-Bui-Li-Radziwiłł) providing the anchor moment with room to
+  spare.
+- A Dirichlet polynomial approximation scheme N_j(s;α) that replaces ζ(1/2+it)^α for
+  most t with error bounded by e^{-250P_j}, reducing fractional powers to computable
+  short polynomials of length ≤ T^{1/10}.
+- Young's inequality with conjugate exponents p = 4/(2k), q = 4/(4-2k) to decompose
+  fractional moments into products of integer moments for k in [0,2].
+- Tight control of the exceptional set where |P_v(s)| > 50P_v, handled by summing
+  over all such v and applying Young's inequality with a supporting lemma.
 problem_structure:
-  objects: The Riemann zeta function ζ(s) evaluated on the critical line s = 1/2 + it, its fractional
-    powers ζ(1/2+it)^α for real α, Dirichlet polynomial approximants N_j(s;α), and the twisted fourth
-    moment involving coefficients a(n) and a smooth test function Φ.
-  unknown: Sharp upper bounds of the form I_k(T) ≪_k T(log T)^{k²} for all real k in [0,2], matching the
-    known lower bounds.
-  constraints: Asymptotic formulae for I_k(T) are known only at k = 1 and k = 2; prior upper bounds exist
-    only at isolated points k = 1/n and k = 1+1/n; the conjugate exponent q = 4/(4-2k) must remain positive,
-    restricting k < 2; Dirichlet polynomial approximants are valid only for most t (outside a controlled
-    exceptional set).
-  objective: Prove that I_k(T) ≪_k T(log T)^{k²} for all real 0 ≤ k ≤ 2 and T ≥ 10, closing the gap between
-    previously known discrete upper bounds.
-  regime: Asymptotic regime T → ∞ with k fixed in [0,2]; the problem is purely analytic and lives on the
-    critical line of the zeta function.
-  invariants: The lower bound I_k(T) ≫_k T(log T)^{k²} holds for all k ≥ 1 unconditionally (and k ≥ 0
-    under RH), so the exponent k² in the log-power is the correct invariant target; the twisted fourth
-    moment asymptotic provides a fixed anchor whose growth rate does not change with k.
+  objects: The Riemann zeta function ζ(s) evaluated on the critical line s = 1/2 +
+    it, its fractional powers ζ(1/2+it)^α for real α, Dirichlet polynomial approximants
+    N_j(s;α), and the twisted fourth moment involving coefficients a(n) and a smooth
+    test function Φ.
+  unknown: Sharp upper bounds of the form I_k(T) ≪_k T(log T)^{k²} for all real k
+    in [0,2], matching the known lower bounds.
+  constraints: Asymptotic formulae for I_k(T) are known only at k = 1 and k = 2; prior
+    upper bounds exist only at isolated points k = 1/n and k = 1+1/n; the conjugate
+    exponent q = 4/(4-2k) must remain positive, restricting k < 2; Dirichlet polynomial
+    approximants are valid only for most t (outside a controlled exceptional set).
+  objective: Prove that I_k(T) ≪_k T(log T)^{k²} for all real 0 ≤ k ≤ 2 and T ≥ 10,
+    closing the gap between previously known discrete upper bounds.
+  regime: Asymptotic regime T → ∞ with k fixed in [0,2]; the problem is purely analytic
+    and lives on the critical line of the zeta function.
+  invariants: The lower bound I_k(T) ≫_k T(log T)^{k²} holds for all k ≥ 1 unconditionally
+    (and k ≥ 0 under RH), so the exponent k² in the log-power is the correct invariant
+    target; the twisted fourth moment asymptotic provides a fixed anchor whose growth
+    rate does not change with k.
 failed_attempts:
-- approach: Direct computation of moments at non-integer k using classical moment methods
+- approach: Direct computation of moments at non-integer k using classical moment
+    methods
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Direct moment computations become intractable for non-integer k because the standard
-    tools for computing moments of ζ(s) rely on integer-power expansions and multiplicative structure
-    that does not extend smoothly to fractional exponents, leaving no method to fill in the continuous
-    range between known discrete values.
+  why_it_failed: Direct moment computations become intractable for non-integer k because
+    the standard tools for computing moments of ζ(s) rely on integer-power expansions
+    and multiplicative structure that does not extend smoothly to fractional exponents,
+    leaving no method to fill in the continuous range between known discrete values.
   span: s:002
-- approach: Isolated-point upper bounds via Heath-Brown (k = 1/n) and Bettin-Chandee-Radziwiłł (k = 1+1/n)
+- approach: Isolated-point upper bounds via Heath-Brown (k = 1/n) and Bettin-Chandee-Radziwiłł
+    (k = 1+1/n)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Upper bounds were established only at isolated discrete points k = 1/n and k = 1+1/n
-    for natural numbers n, and no method existed to propagate these bounds across the full continuous
-    interval [0,2], because the available tools for twisted moments were not sharp enough to constrain
-    all intermediate values simultaneously.
+  why_it_failed: Upper bounds were established only at isolated discrete points k
+    = 1/n and k = 1+1/n for natural numbers n, and no method existed to propagate
+    these bounds across the full continuous interval [0,2], because the available
+    tools for twisted moments were not sharp enough to constrain all intermediate
+    values simultaneously.
   span: s:002
-- approach: Prior techniques without a propagation principle linking known asymptotics to smaller moments
+- approach: Prior techniques without a propagation principle linking known asymptotics
+    to smaller moments
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior techniques could not leverage a known asymptotic at one moment to constrain all
-    smaller moments simultaneously, lacking the conceptual framework (later supplied by Radziwiłł and
-    Soundararajan) that a sharp asymptotic with room to spare at one moment implies sharp upper bounds
-    at all smaller moments.
+  why_it_failed: Prior techniques could not leverage a known asymptotic at one moment
+    to constrain all smaller moments simultaneously, lacking the conceptual framework
+    (later supplied by Radziwiłł and Soundararajan) that a sharp asymptotic with room
+    to spare at one moment implies sharp upper bounds at all smaller moments.
   span: s:003
 operator_interface:
   requires:
-  - A known asymptotic (or sharp upper bound) for a single integer-order moment of the target quantity,
-    with room to spare
-  - A family of short-length polynomial approximants that faithfully represent fractional powers of the
-    target on a density-one subset
-  - Conjugate exponents p, q satisfying 1/p + 1/q = 1 with p > 1 (i.e., the target fractional exponent
-    strictly less than the known integer moment order)
-  - An exceptional set whose contribution is negligible under the chosen approximation cutoff
+  - A known asymptotic (or sharp upper bound) for a single integer-order moment of
+    the target quantity, with room to spare
+  - A family of short-length polynomial approximants that faithfully represent fractional
+    powers of the target on a density-one subset
+  - Conjugate exponents p, q satisfying 1/p + 1/q = 1 with p > 1 (i.e., the target
+    fractional exponent strictly less than the known integer moment order)
+  - An exceptional set whose contribution is negligible under the chosen approximation
+    cutoff
   produces:
-  - Sharp upper bounds of the form T(log T)^{k^2} for all real fractional moments in [0, k_max] where
-    k_max is the order of the known asymptotic
-  - A continuous family of bounds parameterized by the fractional exponent, filling gaps between previously
-    isolated integer-order results
+  - Sharp upper bounds of the form T(log T)^{k^2} for all real fractional moments
+    in [0, k_max] where k_max is the order of the known asymptotic
+  - A continuous family of bounds parameterized by the fractional exponent, filling
+    gaps between previously isolated integer-order results
   conflicts_with:
-  - Target fractional exponent >= the order of the available known asymptotic (conjugate exponent becomes
-    undefined or negative)
-  - No known asymptotic exists at any integer moment order to serve as the propagation anchor
+  - Target fractional exponent >= the order of the available known asymptotic (conjugate
+    exponent becomes undefined or negative)
+  - No known asymptotic exists at any integer moment order to serve as the propagation
+    anchor
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce sharp upper bounds for all fractional-order moments in a continuous interval
-    to a single known integer-order moment asymptotic by splitting fractional powers via conjugate-exponent
-    Young''s inequality and approximating fractional powers of a multiplicative object by short polynomial
-    approximants on a density-one subset.
+  abstract_form: 'Reduce sharp upper bounds for all fractional-order moments in a
+    continuous interval to a single known integer-order moment asymptotic by splitting
+    fractional powers via conjugate-exponent Young''s inequality and approximating
+    fractional powers of a multiplicative object by short polynomial approximants
+    on a density-one subset.
 
     '
-  before_state: 'Sharp upper bounds are known only at isolated discrete values of a continuous moment
-    parameter (e.g., k = 1/n and k = 1 + 1/n for natural n), with no method to fill the continuous gaps
-    between these values.
+  before_state: 'Sharp upper bounds are known only at isolated discrete values of
+    a continuous moment parameter (e.g., k = 1/n and k = 1 + 1/n for natural n), with
+    no method to fill the continuous gaps between these values.
 
     '
-  obstacle: 'Direct computation of fractional-order moments is intractable; no existing technique propagates
-    a known bound at one moment order to constrain all smaller fractional orders simultaneously, leaving
-    a dense set of unresolved parameter values.
+  obstacle: 'Direct computation of fractional-order moments is intractable; no existing
+    technique propagates a known bound at one moment order to constrain all smaller
+    fractional orders simultaneously, leaving a dense set of unresolved parameter
+    values.
 
     '
-  transformation: '(1) Construct a sequence of short Dirichlet polynomial approximants that replace fractional
-    powers of the target multiplicative function on a density-one subset of the domain. (2) Apply Young''s
-    inequality with conjugate exponents p = k_max/k and q = k_max/(k_max - k) to split each fractional
-    moment into a product of integer-order moments. (3) Use a known asymptotic at the anchor integer moment
-    order to bound the resulting expression, propagating sharp upper bounds to all fractional orders below
-    the anchor.
+  transformation: '(1) Construct a sequence of short Dirichlet polynomial approximants
+    that replace fractional powers of the target multiplicative function on a density-one
+    subset of the domain. (2) Apply Young''s inequality with conjugate exponents p
+    = k_max/k and q = k_max/(k_max - k) to split each fractional moment into a product
+    of integer-order moments. (3) Use a known asymptotic at the anchor integer moment
+    order to bound the resulting expression, propagating sharp upper bounds to all
+    fractional orders below the anchor.
 
     '
-  invariant_exploited: 'The arithmetic-geometric mean inequality (Young''s inequality) ab ≤ a^p/p + b^q/q
-    for conjugate exponents, which converts a fractional-power product into a sum of integer-power terms;
-    combined with the multiplicative structure of the target function that permits faithful short-polynomial
-    approximation on a density-one set.
+  invariant_exploited: 'The arithmetic-geometric mean inequality (Young''s inequality)
+    ab ≤ a^p/p + b^q/q for conjugate exponents, which converts a fractional-power
+    product into a sum of integer-power terms; combined with the multiplicative structure
+    of the target function that permits faithful short-polynomial approximation on
+    a density-one set.
 
     '
-  cost_paid: 'An exceptional set where the polynomial approximation fails (controlled by a cutoff parameter
-    P_j growing super-exponentially); the approximation error on the density-one set is bounded by e^{-250P_j};
-    the method requires a known asymptotic at the anchor integer moment order with room to spare, and
-    the bound does not extend beyond that anchor order.
+  cost_paid: 'An exceptional set where the polynomial approximation fails (controlled
+    by a cutoff parameter P_j growing super-exponentially); the approximation error
+    on the density-one set is bounded by e^{-250P_j}; the method requires a known
+    asymptotic at the anchor integer moment order with room to spare, and the bound
+    does not extend beyond that anchor order.
 
     '
   preconditions:
-  - A known asymptotic formula (or sharp upper bound with room to spare) exists for at least one integer-order
-    moment in the target family
-  - The target quantity admits a multiplicative decomposition enabling short polynomial approximation
-    of fractional powers
-  - The conjugate exponent pair (p, q) is well-defined, requiring the target fractional exponent to be
-    strictly less than the anchor integer moment order
-  - The exceptional set (where polynomial approximation fails) has negligible measure under the relevant
-    averaging
+  - A known asymptotic formula (or sharp upper bound with room to spare) exists for
+    at least one integer-order moment in the target family
+  - The target quantity admits a multiplicative decomposition enabling short polynomial
+    approximation of fractional powers
+  - The conjugate exponent pair (p, q) is well-defined, requiring the target fractional
+    exponent to be strictly less than the anchor integer moment order
+  - The exceptional set (where polynomial approximation fails) has negligible measure
+    under the relevant averaging
   failure_modes:
-  - Target fractional exponent reaches or exceeds the anchor integer moment order, causing the conjugate
-    exponent q to become undefined or negative
-  - No known asymptotic exists at any integer moment order to serve as the propagation anchor
-  - The multiplicative structure is too complex for short polynomial approximants to capture fractional
-    powers on a density-one set within the required error tolerance
+  - Target fractional exponent reaches or exceeds the anchor integer moment order,
+    causing the conjugate exponent q to become undefined or negative
+  - No known asymptotic exists at any integer moment order to serve as the propagation
+    anchor
+  - The multiplicative structure is too complex for short polynomial approximants
+    to capture fractional powers on a density-one set within the required error tolerance
 sources:
 - id: ARXIV-1901.08423
   title: Sharp upper bounds for fractional moments of the Riemann zeta function
@@ -192,6 +212,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

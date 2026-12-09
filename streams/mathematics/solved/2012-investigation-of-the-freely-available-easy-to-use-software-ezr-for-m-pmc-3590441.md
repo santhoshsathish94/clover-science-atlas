@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3590441
 kind: solved_problem
-title: Investigation of the freely available easy-to-use software ‘EZR’ for medical statistics
+title: Investigation of the freely available easy-to-use software ‘EZR’ for medical
+  statistics
 year: 2012
 streams:
 - mathematics
@@ -12,132 +13,149 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 82774cc64c0a3f5c83b2cacfc0f3ed754400dc3dbba5e24a743f62a1a7b28092
-one_sentence_insight: EZR wraps R's full statistical computing power behind a point-and-click medical-statistics
-  interface, making competing risk analysis and time-dependent covariate regression accessible to non-programmer
-  clinicians.
-the_trick: Rather than inventing new statistical methods, EZR extends R Commander's limited built-in menus
-  by adding medical-statistics-specific functions—survival analysis, competing risks, meta-analysis, sample
-  size calculation—that automatically generate and execute the corresponding R commands in a Script window.
-  Users never type code; every menu click translates into a reproducible R command, bridging the gap between
-  R's expressive power and a clinician's zero-programming requirement.
-counterfactual: Without EZR, clinicians studying hematopoietic SCT would either need to learn R's S-language
-  syntax or rely on commercial packages (SAS, SPSS, Stata) that lack implementations of competing risk
-  analysis or proportional hazards regression with time-dependent covariates—both essential for transplant
-  outcome studies.
+one_sentence_insight: EZR wraps R's full statistical computing power behind a point-and-click
+  medical-statistics interface, making competing risk analysis and time-dependent
+  covariate regression accessible to non-programmer clinicians.
+the_trick: Rather than inventing new statistical methods, EZR extends R Commander's
+  limited built-in menus by adding medical-statistics-specific functions—survival
+  analysis, competing risks, meta-analysis, sample size calculation—that automatically
+  generate and execute the corresponding R commands in a Script window. Users never
+  type code; every menu click translates into a reproducible R command, bridging the
+  gap between R's expressive power and a clinician's zero-programming requirement.
+counterfactual: Without EZR, clinicians studying hematopoietic SCT would either need
+  to learn R's S-language syntax or rely on commercial packages (SAS, SPSS, Stata)
+  that lack implementations of competing risk analysis or proportional hazards regression
+  with time-dependent covariates—both essential for transplant outcome studies.
 enabling_conditions:
-- R's open-source extensibility allowing add-on packages (cmprsk, survival) to be loaded and invoked programmatically
-- R Commander's existing GUI framework providing a menu-and-dialog scaffold that EZR can extend
-- Automatic R-command generation in a Script window so every point-and-click action is transparent and
-  reproducible
+- R's open-source extensibility allowing add-on packages (cmprsk, survival) to be
+  loaded and invoked programmatically
+- R Commander's existing GUI framework providing a menu-and-dialog scaffold that EZR
+  can extend
+- Automatic R-command generation in a Script window so every point-and-click action
+  is transparent and reproducible
 problem_structure:
-  objects: Patient-level survival data (time-to-event, event status, covariates) in tabular form; competing
-    risk outcomes (relapse, non-relapse mortality, censoring); cumulative incidence functions; hazard
-    ratios; subdistribution hazard ratios.
-  unknown: The correct incidence estimates for each competing event type and the covariate effects on
-    those estimates, properly accounting for competing risks rather than naive Kaplan-Meier overestimation.
-  constraints: Competing events must be distinguished (not censored as in standard KM); time-dependent
-    covariates require start-stop data structures; dummy variables for multi-category predictors must
-    be manually created before Fine-Gray regression; the 1−KM method overestimates relapse incidence by
-    treating competing events as censored.
-  objective: Produce accurate cumulative incidence estimates and subdistribution hazard ratios for each
-    competing event, with reproducible R commands, accessible entirely through graphical menus without
-    S-language programming.
-  regime: Clinical retrospective cohort studies in hematopoietic stem cell transplantation with moderate
-    sample sizes, competing risks (relapse vs. non-relapse mortality), and time-varying covariates.
-  invariants: The three CIF components (relapse incidence, NRM incidence, event-free probability) must
-    sum to exactly 1 at any time point; subdistribution hazard ratios from Fine-Gray regression decompose
-    the CIF, unlike cause-specific hazards from Cox regression.
+  objects: Patient-level survival data (time-to-event, event status, covariates) in
+    tabular form; competing risk outcomes (relapse, non-relapse mortality, censoring);
+    cumulative incidence functions; hazard ratios; subdistribution hazard ratios.
+  unknown: The correct incidence estimates for each competing event type and the covariate
+    effects on those estimates, properly accounting for competing risks rather than
+    naive Kaplan-Meier overestimation.
+  constraints: Competing events must be distinguished (not censored as in standard
+    KM); time-dependent covariates require start-stop data structures; dummy variables
+    for multi-category predictors must be manually created before Fine-Gray regression;
+    the 1−KM method overestimates relapse incidence by treating competing events as
+    censored.
+  objective: Produce accurate cumulative incidence estimates and subdistribution hazard
+    ratios for each competing event, with reproducible R commands, accessible entirely
+    through graphical menus without S-language programming.
+  regime: Clinical retrospective cohort studies in hematopoietic stem cell transplantation
+    with moderate sample sizes, competing risks (relapse vs. non-relapse mortality),
+    and time-varying covariates.
+  invariants: The three CIF components (relapse incidence, NRM incidence, event-free
+    probability) must sum to exactly 1 at any time point; subdistribution hazard ratios
+    from Fine-Gray regression decompose the CIF, unlike cause-specific hazards from
+    Cox regression.
 failed_attempts:
 - approach: Commercial statistical packages (SAS, SPSS, Stata)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Widely used commercial packages simply did not implement competing risk analysis or proportional
-    hazards regression with time-dependent covariates, which are necessary methods for hematopoietic SCT
-    studies.
+  why_it_failed: Widely used commercial packages simply did not implement competing
+    risk analysis or proportional hazards regression with time-dependent covariates,
+    which are necessary methods for hematopoietic SCT studies.
   span: s:003
 - approach: Raw R (S-language command writing)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: R supports all needed statistical functions but requires users to write commands in the
-    S statistical language, which is not clinician-friendly and creates a steep learning barrier for non-programmer
-    researchers.
+  why_it_failed: R supports all needed statistical functions but requires users to
+    write commands in the S statistical language, which is not clinician-friendly
+    and creates a steep learning barrier for non-programmer researchers.
   span: s:003
 - approach: R Commander (existing GUI for R)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: R Commander provided a graphical interface for R but its built-in statistical functions
-    were limited, especially in the field of medical statistics, lacking survival analysis, competing
-    risks, and meta-analysis capabilities.
+  why_it_failed: R Commander provided a graphical interface for R but its built-in
+    statistical functions were limited, especially in the field of medical statistics,
+    lacking survival analysis, competing risks, and meta-analysis capabilities.
   span: s:003
 operator_interface:
   requires:
-  - A structured dataset with typed columns (time-to-event, status indicator, covariates) importable from
-    common formats
-  - A target analysis whose underlying computational engine exists in the host scripting environment but
-    lacks a native menu-driven front-end
-  - A host environment capable of executing the generated commands and rendering graphical output
+  - A structured dataset with typed columns (time-to-event, status indicator, covariates)
+    importable from common formats
+  - A target analysis whose underlying computational engine exists in the host scripting
+    environment but lacks a native menu-driven front-end
+  - A host environment capable of executing the generated commands and rendering graphical
+    output
   produces:
-  - Executable analysis commands (reproducible script) automatically synthesized from menu selections
-  - Graphical output (survival curves, cumulative incidence plots, regression tables) with statistical
-    summaries
+  - Executable analysis commands (reproducible script) automatically synthesized from
+    menu selections
+  - Graphical output (survival curves, cumulative incidence plots, regression tables)
+    with statistical summaries
   - A saved script enabling exact reproduction and sharing of the analysis pipeline
   conflicts_with:
-  - Analyses requiring multi-category covariates in models where automatic dummy-variable creation is
-    not supported by the underlying engine
+  - Analyses requiring multi-category covariates in models where automatic dummy-variable
+    creation is not supported by the underlying engine
   - Time-dependent covariate structures more complex than a single binary 0→1 transition
-  - Platforms where the host environment lacks feature parity (e.g., certain import or data-creation functions
-    unavailable)
+  - Platforms where the host environment lacks feature parity (e.g., certain import
+    or data-creation functions unavailable)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A menu-driven interface layer is constructed over an existing computational engine,
-    automatically translating high-level user selections into the engine''s native command language, thereby
-    reducing the expertise barrier from fluent command-language programming to point-and-click interaction
-    without altering the underlying computational semantics.
+  abstract_form: 'A menu-driven interface layer is constructed over an existing computational
+    engine, automatically translating high-level user selections into the engine''s
+    native command language, thereby reducing the expertise barrier from fluent command-language
+    programming to point-and-click interaction without altering the underlying computational
+    semantics.
 
     '
-  before_state: 'A powerful computational engine exists with full analytical capability, but its interface
-    requires users to write domain-specific commands in a specialized scripting language; alternative
-    point-and-click tools exist but lack coverage of the required analytical methods, leaving a gap between
-    capability and accessibility.
+  before_state: 'A powerful computational engine exists with full analytical capability,
+    but its interface requires users to write domain-specific commands in a specialized
+    scripting language; alternative point-and-click tools exist but lack coverage
+    of the required analytical methods, leaving a gap between capability and accessibility.
 
     '
-  obstacle: 'The target users possess domain expertise but not programming expertise; the computational
-    engine''s full power is locked behind a scripting-language barrier, and existing GUI tools do not
-    cover the specific analytical methods needed, creating a dual accessibility gap (both tool coverage
-    and interface language).
+  obstacle: 'The target users possess domain expertise but not programming expertise;
+    the computational engine''s full power is locked behind a scripting-language barrier,
+    and existing GUI tools do not cover the specific analytical methods needed, creating
+    a dual accessibility gap (both tool coverage and interface language).
 
     '
-  transformation: 'Extend an existing GUI framework with domain-specific menu modules that map each menu
-    selection to a pre-written sequence of native engine commands; the GUI layer auto-generates, displays,
-    and executes these commands in a script window, making the translation transparent and reproducible.
+  transformation: 'Extend an existing GUI framework with domain-specific menu modules
+    that map each menu selection to a pre-written sequence of native engine commands;
+    the GUI layer auto-generates, displays, and executes these commands in a script
+    window, making the translation transparent and reproducible.
 
     '
-  invariant_exploited: 'The computational engine''s command language is deterministic and composable—every
-    menu action can be faithfully represented as a finite sequence of native commands, so the GUI layer
-    introduces no approximation or information loss relative to direct command invocation.
+  invariant_exploited: 'The computational engine''s command language is deterministic
+    and composable—every menu action can be faithfully represented as a finite sequence
+    of native commands, so the GUI layer introduces no approximation or information
+    loss relative to direct command invocation.
 
     '
-  cost_paid: 'The interface covers only the analytical methods explicitly implemented in its menu modules;
-    users are limited to the subset of the engine''s capabilities that the GUI exposes, and complex or
-    novel analyses outside the menu coverage still require direct command writing. Platform-specific feature
-    asymmetry may reduce functionality on certain operating systems.
+  cost_paid: 'The interface covers only the analytical methods explicitly implemented
+    in its menu modules; users are limited to the subset of the engine''s capabilities
+    that the GUI exposes, and complex or novel analyses outside the menu coverage
+    still require direct command writing. Platform-specific feature asymmetry may
+    reduce functionality on certain operating systems.
 
     '
   preconditions:
-  - A mature computational engine with a complete scripting language for the target analyses already exists
-  - A base GUI framework exists that supports extensible menu modules and script-window output
-  - The target analytical methods are well-defined enough to be parameterized through a finite set of
-    dialog inputs
+  - A mature computational engine with a complete scripting language for the target
+    analyses already exists
+  - A base GUI framework exists that supports extensible menu modules and script-window
+    output
+  - The target analytical methods are well-defined enough to be parameterized through
+    a finite set of dialog inputs
   failure_modes:
-  - An analysis requiring more complex parameterization than the menu dialogs support (e.g., multi-category
-    covariates needing manual dummy-variable creation) falls outside the interface's coverage
-  - Platform-specific limitations in the host environment cause certain menu functions to be unavailable
-    or behave differently
-  - Users attempting analyses beyond the implemented menu scope must revert to direct command writing,
-    negating the accessibility benefit
+  - An analysis requiring more complex parameterization than the menu dialogs support
+    (e.g., multi-category covariates needing manual dummy-variable creation) falls
+    outside the interface's coverage
+  - Platform-specific limitations in the host environment cause certain menu functions
+    to be unavailable or behave differently
+  - Users attempting analyses beyond the implemented menu scope must revert to direct
+    command writing, negating the accessibility benefit
 sources:
 - id: PMC-3590441
-  title: Investigation of the freely available easy-to-use software ‘EZR’ for medical statistics
+  title: Investigation of the freely available easy-to-use software ‘EZR’ for medical
+    statistics
   url: https://doi.org/10.1038/bmt.2012.244
 solves:
 - P-investigation-of-the-freely-available-easy-to-use-softwa
@@ -177,6 +195,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

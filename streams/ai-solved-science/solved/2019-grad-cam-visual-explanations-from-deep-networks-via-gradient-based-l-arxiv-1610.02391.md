@@ -12,128 +12,147 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d9a161c1a2d40feb04a8ab476774e8e2b1ec6814beb915cf9c10c12fb3eef875
-one_sentence_insight: Grad-CAM turns any CNN's gradients into class-discriminative heatmaps by pooling
-  them into per-channel importance weights, requiring no architecture changes or retraining.
-the_trick: Backpropagate the gradient of a target class score into the last convolutional layer, then
-  global-average-pool those gradients spatially to collapse each feature map's gradient into a single
-  scalar importance weight. A weighted sum of the forward activation maps using these weights, followed
-  by a ReLU, yields a coarse heatmap that highlights only regions with positive influence on the target
-  class.
-counterfactual: Without gradient-based importance weighting, localization methods either require a rigid
-  fully-convolutional architecture (CAM) or produce pixel-level maps that are not class-discriminative—different
-  classes yield nearly identical visualizations. Removing the ReLU would also highlight negatively influential
-  regions that actually argue against the target class.
+one_sentence_insight: Grad-CAM turns any CNN's gradients into class-discriminative
+  heatmaps by pooling them into per-channel importance weights, requiring no architecture
+  changes or retraining.
+the_trick: Backpropagate the gradient of a target class score into the last convolutional
+  layer, then global-average-pool those gradients spatially to collapse each feature
+  map's gradient into a single scalar importance weight. A weighted sum of the forward
+  activation maps using these weights, followed by a ReLU, yields a coarse heatmap
+  that highlights only regions with positive influence on the target class.
+counterfactual: Without gradient-based importance weighting, localization methods
+  either require a rigid fully-convolutional architecture (CAM) or produce pixel-level
+  maps that are not class-discriminative—different classes yield nearly identical
+  visualizations. Removing the ReLU would also highlight negatively influential regions
+  that actually argue against the target class.
 enabling_conditions:
-- The target output (class score, caption word, VQA answer) must be differentiable with respect to intermediate
-  activations.
-- A convolutional layer with spatially structured feature maps must exist so that spatial averaging of
-  gradients is meaningful.
-- The network must be pretrained and used off-the-shelf; no architectural modification or retraining is
-  permitted.
+- The target output (class score, caption word, VQA answer) must be differentiable
+  with respect to intermediate activations.
+- A convolutional layer with spatially structured feature maps must exist so that
+  spatial averaging of gradients is meaningful.
+- The network must be pretrained and used off-the-shelf; no architectural modification
+  or retraining is permitted.
 problem_structure:
-  objects: A pretrained CNN with multiple convolutional layers producing spatial feature maps A^k of shape
-    K × u × v, a differentiable scalar output y^c for a target class, and a chosen intermediate convolutional
-    layer at which to extract explanations.
-  unknown: A coarse spatial heatmap L^c ∈ ℝ^{u×v} that localizes the image regions most responsible for
-    the network's prediction of class c.
-  constraints: The explanation must be derived from a single forward pass plus a partial backward pass
-    (no retraining, no architecture changes, no iterative occlusion). The heatmap must be class-discriminative—different
-    target classes must produce different spatial patterns. The method must work for any differentiable
-    output, not just classification softmax scores.
-  objective: Produce a localization map that is simultaneously class-discriminative (highlights the correct
-    object category) and high-resolution enough to be visually informative, without degrading the model's
-    classification accuracy.
-  regime: Standard supervised or weakly-supervised image classification and structured-output tasks (captioning,
-    VQA) using deep CNNs pretrained on large-scale datasets like ILSVRC.
-  invariants: The importance weight α_k^c equals the linear classifier weight w_k^c exactly when the architecture
-    is fully convolutional with global-average-pooling into a linear layer, making Grad-CAM a strict generalization
-    of CAM. The ReLU on the final heatmap guarantees that only positively influential features are retained,
-    preserving the sign semantics of the gradient linearization.
+  objects: A pretrained CNN with multiple convolutional layers producing spatial feature
+    maps A^k of shape K × u × v, a differentiable scalar output y^c for a target class,
+    and a chosen intermediate convolutional layer at which to extract explanations.
+  unknown: A coarse spatial heatmap L^c ∈ ℝ^{u×v} that localizes the image regions
+    most responsible for the network's prediction of class c.
+  constraints: The explanation must be derived from a single forward pass plus a partial
+    backward pass (no retraining, no architecture changes, no iterative occlusion).
+    The heatmap must be class-discriminative—different target classes must produce
+    different spatial patterns. The method must work for any differentiable output,
+    not just classification softmax scores.
+  objective: Produce a localization map that is simultaneously class-discriminative
+    (highlights the correct object category) and high-resolution enough to be visually
+    informative, without degrading the model's classification accuracy.
+  regime: Standard supervised or weakly-supervised image classification and structured-output
+    tasks (captioning, VQA) using deep CNNs pretrained on large-scale datasets like
+    ILSVRC.
+  invariants: The importance weight α_k^c equals the linear classifier weight w_k^c
+    exactly when the architecture is fully convolutional with global-average-pooling
+    into a linear layer, making Grad-CAM a strict generalization of CAM. The ReLU
+    on the final heatmap guarantees that only positively influential features are
+    retained, preserving the sign semantics of the gradient linearization.
 failed_attempts:
 - approach: Class Activation Mapping (CAM)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: CAM required a specific architecture where global-average-pooled convolutional feature
-    maps feed directly into a softmax classifier, making it inapplicable to CNNs with fully-connected
-    layers (e.g., VGG), models for structured outputs (e.g., captioning), or multi-modal tasks (e.g.,
-    VQA). Architectures modified to accommodate CAM achieved inferior classification accuracy compared
-    to general networks.
+  why_it_failed: CAM required a specific architecture where global-average-pooled
+    convolutional feature maps feed directly into a softmax classifier, making it
+    inapplicable to CNNs with fully-connected layers (e.g., VGG), models for structured
+    outputs (e.g., captioning), or multi-modal tasks (e.g., VQA). Architectures modified
+    to accommodate CAM achieved inferior classification accuracy compared to general
+    networks.
   span: s:009
 - approach: Pixel-space gradient methods (Guided Backpropagation, Deconvolution)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These methods produce high-resolution pixel-level visualizations but are not class-discriminative—visualizations
-    for different classes look nearly identical, making it impossible to tell which regions the network
-    actually uses to distinguish one category from another.
+  why_it_failed: These methods produce high-resolution pixel-level visualizations
+    but are not class-discriminative—visualizations for different classes look nearly
+    identical, making it impossible to tell which regions the network actually uses
+    to distinguish one category from another.
   span: s:010
 - approach: Occlusion-based methods
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Occlusion methods perturb inputs by sliding patches over the image and re-classifying
-    for each perturbation, which is computationally expensive compared to Grad-CAM's single forward pass
-    and partial backward pass.
+  why_it_failed: Occlusion methods perturb inputs by sliding patches over the image
+    and re-classifying for each perturbation, which is computationally expensive compared
+    to Grad-CAM's single forward pass and partial backward pass.
   span: s:025
 operator_interface:
   requires:
-  - A differentiable forward model with at least one convolutional layer whose activations are accessible
-  - A scalar target output y^c that is differentiable with respect to intermediate activations
-  - Access to both forward activations A^k and backward gradients ∂y^c/∂A^k at a chosen layer
+  - A differentiable forward model with at least one convolutional layer whose activations
+    are accessible
+  - A scalar target output y^c that is differentiable with respect to intermediate
+    activations
+  - Access to both forward activations A^k and backward gradients ∂y^c/∂A^k at a chosen
+    layer
   produces:
-  - A coarse spatial heatmap L^c ∈ ℝ^{u×v} highlighting regions with positive influence on class c
-  - A strict generalization of CAM — reduces to CAM when the architecture is fully convolutional with
-    GAP→softmax
-  - Optionally, a high-resolution class-discriminative map via element-wise fusion with a pixel-space
-    gradient method
+  - A coarse spatial heatmap L^c ∈ ℝ^{u×v} highlighting regions with positive influence
+    on class c
+  - A strict generalization of CAM — reduces to CAM when the architecture is fully
+    convolutional with GAP→softmax
+  - Optionally, a high-resolution class-discriminative map via element-wise fusion
+    with a pixel-space gradient method
   conflicts_with:
   - Non-differentiable decision processes (e.g., discrete search, rule-based post-processing)
-  - Very early convolutional layers with small receptive fields where activations lack semantic content
+  - Very early convolutional layers with small receptive fields where activations
+    lack semantic content
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce the problem of producing class-discriminative spatial explanations for any differentiable
-    model to a single gradient-weighted linear combination of forward activations at a chosen intermediate
-    layer, unifying classification, structured prediction, and multi-modal tasks under one architecture-agnostic
-    interface.
+  abstract_form: 'Reduce the problem of producing class-discriminative spatial explanations
+    for any differentiable model to a single gradient-weighted linear combination
+    of forward activations at a chosen intermediate layer, unifying classification,
+    structured prediction, and multi-modal tasks under one architecture-agnostic interface.
 
     '
-  before_state: 'A differentiable model with accessible intermediate activations produces a scalar target
-    score, but no method exists to produce a spatially localized, class-discriminative explanation without
-    architectural constraints or re-training.
+  before_state: 'A differentiable model with accessible intermediate activations produces
+    a scalar target score, but no method exists to produce a spatially localized,
+    class-discriminative explanation without architectural constraints or re-training.
 
     '
-  obstacle: 'Existing localization methods either require a rigid architectural constraint (GAP→linear
-    classifier) that excludes most modern models, or produce high-resolution maps that are not class-discriminative
-    (identical across classes), or are computationally prohibitive (perturbation-based).
+  obstacle: 'Existing localization methods either require a rigid architectural constraint
+    (GAP→linear classifier) that excludes most modern models, or produce high-resolution
+    maps that are not class-discriminative (identical across classes), or are computationally
+    prohibitive (perturbation-based).
 
     '
-  transformation: '(1) Backpropagate the gradient of a scalar target score y^c w.r.t. activations A^k
-    at a chosen layer. (2) Global-average-pool the gradients over spatial dimensions to obtain scalar
-    importance weights α_k^c per feature map. (3) Compute a weighted combination Σ_k α_k^c A^k followed
-    by ReLU to retain only positively influential features, yielding a coarse heatmap.
+  transformation: '(1) Backpropagate the gradient of a scalar target score y^c w.r.t.
+    activations A^k at a chosen layer. (2) Global-average-pool the gradients over
+    spatial dimensions to obtain scalar importance weights α_k^c per feature map.
+    (3) Compute a weighted combination Σ_k α_k^c A^k followed by ReLU to retain only
+    positively influential features, yielding a coarse heatmap.
 
     '
-  invariant_exploited: 'The partial linearization identity: for a fully-convolutional GAP→softmax architecture,
-    the spatially-averaged gradient ∂y^c/∂A^k equals the linear classification weight w_k^c / Z, proving
-    Grad-CAM strictly generalizes CAM. The ReLU enforces a sign constraint ensuring only features with
-    positive influence on the target class are visualized.
+  invariant_exploited: 'The partial linearization identity: for a fully-convolutional
+    GAP→softmax architecture, the spatially-averaged gradient ∂y^c/∂A^k equals the
+    linear classification weight w_k^c / Z, proving Grad-CAM strictly generalizes
+    CAM. The ReLU enforces a sign constraint ensuring only features with positive
+    influence on the target class are visualized.
 
     '
-  cost_paid: 'One additional backward pass (gradient computation) plus one forward pass — negligible relative
-    to training. Spatial resolution of the heatmap is limited to the resolution of the chosen convolutional
-    layer (e.g., 14×14), requiring upsampling for pixel-level detail. Earlier layers yield less semantic
-    maps due to smaller receptive fields.
+  cost_paid: 'One additional backward pass (gradient computation) plus one forward
+    pass — negligible relative to training. Spatial resolution of the heatmap is limited
+    to the resolution of the chosen convolutional layer (e.g., 14×14), requiring upsampling
+    for pixel-level detail. Earlier layers yield less semantic maps due to smaller
+    receptive fields.
 
     '
   preconditions:
-  - The model must be differentiable end-to-end from the chosen layer to the scalar target output
-  - Intermediate activations at the chosen layer must be accessible (not fused or optimized away)
-  - The target output y^c must be a scalar differentiable function of the model's computation graph
+  - The model must be differentiable end-to-end from the chosen layer to the scalar
+    target output
+  - Intermediate activations at the chosen layer must be accessible (not fused or
+    optimized away)
+  - The target output y^c must be a scalar differentiable function of the model's
+    computation graph
   failure_modes:
-  - Non-differentiable decision processes (discrete outputs, rule-based post-processing) admit no gradient
-    signal
-  - Applying at very early layers with small receptive fields produces maps dominated by low-level texture
-    rather than semantic content
-  - The linearization approximation degrades when downstream layers are highly nonlinear, reducing faithfulness
-    of the heatmap
+  - Non-differentiable decision processes (discrete outputs, rule-based post-processing)
+    admit no gradient signal
+  - Applying at very early layers with small receptive fields produces maps dominated
+    by low-level texture rather than semantic content
+  - The linearization approximation degrades when downstream layers are highly nonlinear,
+    reducing faithfulness of the heatmap
 sources:
 - id: ARXIV-1610.02391
   title: 'Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization'
@@ -180,6 +199,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

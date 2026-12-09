@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2121592635
 kind: solved_problem
-title: Regulation of microbial populations by coral surface mucus and mucus-associated bacteria
+title: Regulation of microbial populations by coral surface mucus and mucus-associated
+  bacteria
 year: 2006
 streams:
 - earth-climate
@@ -12,147 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: eda2894ed8c44ea4e86001da3ec9645452440e0e99c3d9281df95addd0c51cf2
-one_sentence_insight: Healthy elkhorn coral mucus acts as a selective biochemical barrier that enriches
-  beneficial symbionts and suppresses pathogens, but this defense collapses under thermal stress.
-the_trick: The researcher coated growth medium with undiluted coral mucus, UV-sterilized it to avoid heat
-  damage, and inoculated it with environmental microbes—bacteria that grew on mucus plates were "residents"
-  (potential symbionts), while those growing only on control plates were "visitors" (transients or invaders).
-  A parallel fold-inhibition assay quantified growth suppression by comparing colony counts across serial
-  mucus dilutions, and antibiotic screening against a panel of ten tester strains revealed the chemical
-  spectrum of mucus-mediated regulation.
-counterfactual: Without the differential mucus-selection assay, the functional distinction between beneficial
-  coral associates and opportunistic pathogens would remain invisible, and the temperature-dependent loss
-  of mucus antibiotic activity—which may drive bleaching susceptibility—would not have been identified
-  as a mechanistic link between warming and disease.
+one_sentence_insight: Healthy elkhorn coral mucus acts as a selective biochemical
+  barrier that enriches beneficial symbionts and suppresses pathogens, but this defense
+  collapses under thermal stress.
+the_trick: The researcher coated growth medium with undiluted coral mucus, UV-sterilized
+  it to avoid heat damage, and inoculated it with environmental microbes—bacteria
+  that grew on mucus plates were "residents" (potential symbionts), while those growing
+  only on control plates were "visitors" (transients or invaders). A parallel fold-inhibition
+  assay quantified growth suppression by comparing colony counts across serial mucus
+  dilutions, and antibiotic screening against a panel of ten tester strains revealed
+  the chemical spectrum of mucus-mediated regulation.
+counterfactual: Without the differential mucus-selection assay, the functional distinction
+  between beneficial coral associates and opportunistic pathogens would remain invisible,
+  and the temperature-dependent loss of mucus antibiotic activity—which may drive
+  bleaching susceptibility—would not have been identified as a mechanistic link between
+  warming and disease.
 enabling_conditions:
-- UV sterilization at 302 nm for 10 minutes preserves antibiotic components in mucus while eliminating
-  environmental contaminants, unlike heat or filter sterilization which destroy or cannot process viscous
-  mucus.
-- GASWA medium provides a nutrient baseline permissive enough for diverse marine bacteria to grow, enabling
-  differential growth responses to mucus chemistry to be detected.
-- Paired sampling across two contrasting thermal regimes (22–25°C vs 28–30°C) within the same year allows
-  direct comparison of mucus function under healthy versus stressed conditions.
-- A panel of ten diverse tester strains including Gram-positive, Gram-negative, and coral-specific pathogens
-  provides broad-spectrum antibiotic activity screening.
+- UV sterilization at 302 nm for 10 minutes preserves antibiotic components in mucus
+  while eliminating environmental contaminants, unlike heat or filter sterilization
+  which destroy or cannot process viscous mucus.
+- GASWA medium provides a nutrient baseline permissive enough for diverse marine bacteria
+  to grow, enabling differential growth responses to mucus chemistry to be detected.
+- Paired sampling across two contrasting thermal regimes (22–25°C vs 28–30°C) within
+  the same year allows direct comparison of mucus function under healthy versus stressed
+  conditions.
+- A panel of ten diverse tester strains including Gram-positive, Gram-negative, and
+  coral-specific pathogens provides broad-spectrum antibiotic activity screening.
 problem_structure:
-  objects: Coral surface mucus (biochemical extract), microbial communities (resident symbionts, transient
-    visitors, water-column bacteria), culture media (GASWA with and without mucus coating), and tester
-    bacterial strains for antibiotic sensitivity.
-  unknown: Whether coral mucus actively selects for beneficial microbes and suppresses pathogens, the
-    metabolic and antibiotic capabilities of resident versus transient bacteria, and whether this regulatory
-    function degrades under thermal stress.
-  constraints: Mucus is too viscous for filter sterilization and heat/pressure sterilization alters its
-    antibiotic components, ruling out standard microbiological isolation protocols. The system is inherently
-    noisy—environmental microbial sources vary, and mucus composition shifts with temperature and coral
-    health.
-  objective: Identify whether mucus chemistry functionally distinguishes symbionts from pathogens, quantify
-    growth suppression via fold-inhibition ratios, and determine whether this biochemical defense fails
-    under elevated sea surface temperatures.
-  regime: Field-based marine microbiology at mesoscale reef temperatures (22–30°C), spanning healthy to
-    bleaching thermal regimes within a single annual cycle on Acropora palmata in the Florida Keys.
-  invariants: The fold-inhibition ratio (control CFU / mucus-treated CFU) provides a consistent quantitative
-    metric for mucus-mediated growth regulation. Resident isolates consistently belong to γ-proteobacteria
-    across healthy conditions, and the UV sterilization protocol preserves mucus antibiotic activity regardless
-    of sampling date.
+  objects: Coral surface mucus (biochemical extract), microbial communities (resident
+    symbionts, transient visitors, water-column bacteria), culture media (GASWA with
+    and without mucus coating), and tester bacterial strains for antibiotic sensitivity.
+  unknown: Whether coral mucus actively selects for beneficial microbes and suppresses
+    pathogens, the metabolic and antibiotic capabilities of resident versus transient
+    bacteria, and whether this regulatory function degrades under thermal stress.
+  constraints: Mucus is too viscous for filter sterilization and heat/pressure sterilization
+    alters its antibiotic components, ruling out standard microbiological isolation
+    protocols. The system is inherently noisy—environmental microbial sources vary,
+    and mucus composition shifts with temperature and coral health.
+  objective: Identify whether mucus chemistry functionally distinguishes symbionts
+    from pathogens, quantify growth suppression via fold-inhibition ratios, and determine
+    whether this biochemical defense fails under elevated sea surface temperatures.
+  regime: Field-based marine microbiology at mesoscale reef temperatures (22–30°C),
+    spanning healthy to bleaching thermal regimes within a single annual cycle on
+    Acropora palmata in the Florida Keys.
+  invariants: The fold-inhibition ratio (control CFU / mucus-treated CFU) provides
+    a consistent quantitative metric for mucus-mediated growth regulation. Resident
+    isolates consistently belong to γ-proteobacteria across healthy conditions, and
+    the UV sterilization protocol preserves mucus antibiotic activity regardless of
+    sampling date.
 failed_attempts:
 - approach: Standard culture techniques to identify coral-associated bacteria
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Standard culture methods could not distinguish which bacteria were true coral symbionts
-    versus environmental contaminants that merely happened to be present on the coral surface, leaving
-    the functional identity of the microbiome unresolved.
+  why_it_failed: Standard culture methods could not distinguish which bacteria were
+    true coral symbionts versus environmental contaminants that merely happened to
+    be present on the coral surface, leaving the functional identity of the microbiome
+    unresolved.
   span: s:005
-- approach: Conventional microbiological isolation protocols (heat sterilization, filter sterilization)
-    applied to coral mucus
+- approach: Conventional microbiological isolation protocols (heat sterilization,
+    filter sterilization) applied to coral mucus
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Coral mucus is too viscous for filter sterilization, and heat or pressure sterilization
-    would alter or destroy its antibiotic components, making standard sterilization protocols inapplicable
-    and creating a methodological dead end.
+  why_it_failed: Coral mucus is too viscous for filter sterilization, and heat or
+    pressure sterilization would alter or destroy its antibiotic components, making
+    standard sterilization protocols inapplicable and creating a methodological dead
+    end.
   span: s:003
-- approach: Prior work on antimicrobial extracts from soft corals and gorgonians (including Koh 1997)
+- approach: Prior work on antimicrobial extracts from soft corals and gorgonians (including
+    Koh 1997)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: While antimicrobial compounds were documented in various coral species, the origin of
-    these allelochemicals—whether coral-produced or bacterially produced—remained unknown, and no framework
-    linked mucus chemistry to microbial community structure under thermal stress.
+  why_it_failed: While antimicrobial compounds were documented in various coral species,
+    the origin of these allelochemicals—whether coral-produced or bacterially produced—remained
+    unknown, and no framework linked mucus chemistry to microbial community structure
+    under thermal stress.
   span: s:002
 operator_interface:
   requires:
-  - A viscous or otherwise non-filterable substrate whose bioactive components are heat- and pressure-sensitive
-    (ruling out standard sterilization)
-  - A heterogeneous microbial community containing both substrate-enriched and substrate-inhibited taxa
-  - A controlled environmental parameter (e.g., temperature) that can be varied to probe stress-dependent
-    function
+  - A viscous or otherwise non-filterable substrate whose bioactive components are
+    heat- and pressure-sensitive (ruling out standard sterilization)
+  - A heterogeneous microbial community containing both substrate-enriched and substrate-inhibited
+    taxa
+  - A controlled environmental parameter (e.g., temperature) that can be varied to
+    probe stress-dependent function
   produces:
-  - A functionally classified partition of community members into substrate-enriched residents vs. substrate-inhibited
-    visitors
-  - A quantitative fold-inhibition ratio per taxon per dilution, enabling dose-response profiling of substrate-mediated
-    selection
-  - A stress-condition-dependent map of community composition shift (resident loss, visitor dominance)
+  - A functionally classified partition of community members into substrate-enriched
+    residents vs. substrate-inhibited visitors
+  - A quantitative fold-inhibition ratio per taxon per dilution, enabling dose-response
+    profiling of substrate-mediated selection
+  - A stress-condition-dependent map of community composition shift (resident loss,
+    visitor dominance)
   conflicts_with:
-  - Substrate bioactive components are thermally labile and the stress parameter exceeds the stability
-    threshold, collapsing the selective signal entirely
-  - Substrate composition is too heterogeneous across source individuals to yield reproducible fold-inhibition
-    ratios
+  - Substrate bioactive components are thermally labile and the stress parameter exceeds
+    the stability threshold, collapsing the selective signal entirely
+  - Substrate composition is too heterogeneous across source individuals to yield
+    reproducible fold-inhibition ratios
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: differential_selective_medium_assay
-  abstract_form: 'Apply a selective substrate to a growth medium so that only community members whose
-    growth is compatible with (or stimulated by) the substrate survive, while incompatible members are
-    suppressed; then quantify the suppression or stimulation as a fold-ratio of colony counts between
-    substrate-treated and untreated controls across dilutions, and compare the resulting community partition
-    under baseline versus stress conditions.
+  abstract_form: 'Apply a selective substrate to a growth medium so that only community
+    members whose growth is compatible with (or stimulated by) the substrate survive,
+    while incompatible members are suppressed; then quantify the suppression or stimulation
+    as a fold-ratio of colony counts between substrate-treated and untreated controls
+    across dilutions, and compare the resulting community partition under baseline
+    versus stress conditions.
 
     '
-  before_state: 'A heterogeneous microbial community is plated onto a uniform growth medium with no selective
-    substrate; all viable taxa grow indistinguishably, making it impossible to determine which members
-    are functionally associated with a candidate selective agent versus which are transient or invasive.
+  before_state: 'A heterogeneous microbial community is plated onto a uniform growth
+    medium with no selective substrate; all viable taxa grow indistinguishably, making
+    it impossible to determine which members are functionally associated with a candidate
+    selective agent versus which are transient or invasive.
 
     '
-  obstacle: 'The selective agent (substrate) is too viscous or compositionally complex for filter sterilization,
-    and heat/pressure sterilization would destroy its bioactive components, rendering standard microbiological
-    isolation protocols inapplicable; additionally, no prior framework existed to functionally distinguish
-    resident from transient community members based on growth response to the agent.
+  obstacle: 'The selective agent (substrate) is too viscous or compositionally complex
+    for filter sterilization, and heat/pressure sterilization would destroy its bioactive
+    components, rendering standard microbiological isolation protocols inapplicable;
+    additionally, no prior framework existed to functionally distinguish resident
+    from transient community members based on growth response to the agent.
 
     '
-  transformation: '(1) Coat growth medium with the unsterilized selective substrate via UV irradiation
-    (preserving heat-labile bioactives). (2) Inoculate with the community. (3) Classify isolates as residents
-    (grow on substrate-treated medium) or visitors (grow only on untreated control). (4) Quantify suppression
-    via fold-inhibition ratio = CFU_control / CFU_substrate at matched dilutions. (5) Repeat under baseline
+  transformation: '(1) Coat growth medium with the unsterilized selective substrate
+    via UV irradiation (preserving heat-labile bioactives). (2) Inoculate with the
+    community. (3) Classify isolates as residents (grow on substrate-treated medium)
+    or visitors (grow only on untreated control). (4) Quantify suppression via fold-inhibition
+    ratio = CFU_control / CFU_substrate at matched dilutions. (5) Repeat under baseline
     and stress conditions to map condition-dependent community restructuring.
 
     '
-  invariant_exploited: 'Differential growth compatibility: each community member has a stable (or condition-dependent)
-    growth response to the substrate, so the ratio of colony counts between treated and untreated plates
-    is invariant to inoculum density at a given dilution and isolates the substrate''s selective effect
-    from background growth variation.
+  invariant_exploited: 'Differential growth compatibility: each community member has
+    a stable (or condition-dependent) growth response to the substrate, so the ratio
+    of colony counts between treated and untreated plates is invariant to inoculum
+    density at a given dilution and isolates the substrate''s selective effect from
+    background growth variation.
 
     '
-  cost_paid: 'UV sterilization may partially degrade some bioactive components; the assay is qualitative-to-semi-quantitative
-    (CFU counting introduces Poisson noise at low dilutions); results are conditional on the specific
-    substrate source individual and cannot be generalized without replication across individuals; the
-    method cannot distinguish direct chemical suppression from competitive exclusion by enriched residents.
+  cost_paid: 'UV sterilization may partially degrade some bioactive components; the
+    assay is qualitative-to-semi-quantitative (CFU counting introduces Poisson noise
+    at low dilutions); results are conditional on the specific substrate source individual
+    and cannot be generalized without replication across individuals; the method cannot
+    distinguish direct chemical suppression from competitive exclusion by enriched
+    residents.
 
     '
   preconditions:
-  - The selective substrate contains bioactive molecules that are stable under UV irradiation but labile
-    under heat/pressure sterilization
-  - The microbial community contains at least two functionally distinct guilds (substrate-compatible and
-    substrate-incompatible)
-  - A controlled environmental variable (e.g., temperature) can be set to at least two levels to probe
-    stress-dependence of selectivity
+  - The selective substrate contains bioactive molecules that are stable under UV
+    irradiation but labile under heat/pressure sterilization
+  - The microbial community contains at least two functionally distinct guilds (substrate-compatible
+    and substrate-incompatible)
+  - A controlled environmental variable (e.g., temperature) can be set to at least
+    two levels to probe stress-dependence of selectivity
   failure_modes:
-  - If the stress parameter exceeds the thermal stability threshold of the substrate's bioactive components,
-    selective signal collapses entirely and all stress-condition isolates reflect stress-tolerant opportunists
-    rather than substrate-mediated selection
-  - If the substrate is compositionally too variable across source individuals, fold-inhibition ratios
-    are not reproducible and community partitioning is unreliable
-  - The assay cannot distinguish whether enriched residents are actively protected by substrate chemistry
-    or merely out-competed by faster-growing stress-tolerant taxa under the same conditions
+  - If the stress parameter exceeds the thermal stability threshold of the substrate's
+    bioactive components, selective signal collapses entirely and all stress-condition
+    isolates reflect stress-tolerant opportunists rather than substrate-mediated selection
+  - If the substrate is compositionally too variable across source individuals, fold-inhibition
+    ratios are not reproducible and community partitioning is unreliable
+  - The assay cannot distinguish whether enriched residents are actively protected
+    by substrate chemistry or merely out-competed by faster-growing stress-tolerant
+    taxa under the same conditions
 sources:
 - id: W2121592635
-  title: Regulation of microbial populations by coral surface mucus and mucus-associated bacteria
+  title: Regulation of microbial populations by coral surface mucus and mucus-associated
+    bacteria
   url: https://doi.org/10.3354/meps322001
 solves:
 - P-regulation-of-microbial-populations-by-coral-surface-muc
@@ -196,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

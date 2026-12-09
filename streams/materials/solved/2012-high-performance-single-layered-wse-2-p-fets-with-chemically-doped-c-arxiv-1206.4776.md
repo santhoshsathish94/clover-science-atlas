@@ -12,134 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 6829d73008c205fd4b4ec9fd2e06f7721e7423244b84d6eca6a57e917df7402f
-one_sentence_insight: Chemisorbing NO₂ on Pd contacts to monolayer WSe₂ degenerately dopes the interface,
-  thinning the Schottky barrier and enabling ~250 cm²/Vs hole mobility with I_ON/I_OFF > 10⁶.
-the_trick: NO₂ molecules act as electron pumps when chemisorbed on WSe₂, extracting electrons and creating
-  degenerate p-type doping at the Pd–WSe₂ contact interface. This raises the local carrier density to
-  ~3.1×10¹⁹ cm⁻³, pushing the Fermi level below the valence band edge and thinning the Schottky barrier
-  so holes tunnel through by field emission rather than thermally surmounting it. Patterned application
-  to only the source/drain regions yields a ~1000× ON-current boost without altering OFF-state leakage.
-counterfactual: Without NO₂ contact doping, the Pd–WSe₂ Schottky barrier remains thick enough that thermionic
-  emission dominates, capping ON current and preventing the >10⁶ I_ON/I_OFF ratio despite adequate channel
-  mobility. Lower work function metals like Ti would additionally produce near mid-gap barriers, yielding
-  ambipolar conduction with poor hole injection.
+one_sentence_insight: Chemisorbing NO₂ on Pd contacts to monolayer WSe₂ degenerately
+  dopes the interface, thinning the Schottky barrier and enabling ~250 cm²/Vs hole
+  mobility with I_ON/I_OFF > 10⁶.
+the_trick: NO₂ molecules act as electron pumps when chemisorbed on WSe₂, extracting
+  electrons and creating degenerate p-type doping at the Pd–WSe₂ contact interface.
+  This raises the local carrier density to ~3.1×10¹⁹ cm⁻³, pushing the Fermi level
+  below the valence band edge and thinning the Schottky barrier so holes tunnel through
+  by field emission rather than thermally surmounting it. Patterned application to
+  only the source/drain regions yields a ~1000× ON-current boost without altering
+  OFF-state leakage.
+counterfactual: Without NO₂ contact doping, the Pd–WSe₂ Schottky barrier remains thick
+  enough that thermionic emission dominates, capping ON current and preventing the
+  >10⁶ I_ON/I_OFF ratio despite adequate channel mobility. Lower work function metals
+  like Ti would additionally produce near mid-gap barriers, yielding ambipolar conduction
+  with poor hole injection.
 enabling_conditions:
-- Monolayer WSe₂ (~0.7 nm) with atomically clean surface and minimal dangling bonds for near-ideal gate
-  electrostatics
-- High work function Pd selected as contact metal to align with WSe₂ valence band for hole injection
-- NO₂ chemisorption at 0.05% in N₂ for 10 min to achieve saturated degenerate p-doping at contacts
+- Monolayer WSe₂ (~0.7 nm) with atomically clean surface and minimal dangling bonds
+  for near-ideal gate electrostatics
+- High work function Pd selected as contact metal to align with WSe₂ valence band
+  for hole injection
+- NO₂ chemisorption at 0.05% in N₂ for 10 min to achieve saturated degenerate p-doping
+  at contacts
 - Patterned (selective) NO₂ exposure to source/drain only, preserving channel integrity
-- High-κ ZrO₂ top gate (ε ~12.5, T_ox = 17.5 nm) providing sufficient gate capacitance for 60 mV/dec SS
+- High-κ ZrO₂ top gate (ε ~12.5, T_ox = 17.5 nm) providing sufficient gate capacitance
+  for 60 mV/dec SS
 problem_structure:
-  objects: Single-layer WSe₂ semiconductor channel (~0.7 nm thick), metallic source/drain contacts (Pd,
-    Ti, Ag, Ni, Au, Gd), gate dielectric (ZrO₂ or SiO₂), and gaseous dopant species (NO₂ in N₂).
-  unknown: Effective hole mobility μ_eff, subthreshold swing SS, ON/OFF current ratio I_ON/I_OFF, and
-    contact resistance R_c as functions of contact metal work function, doping concentration, and channel
-    thickness.
-  constraints: Room-temperature operation; monolayer thickness fixed at ~0.7 nm; Schottky barrier height
-    determined by metal–semiconductor work function mismatch; NO₂ doping is surface-limited and reversible
-    in ambient; degenerate doping requires Fermi level below valence band edge.
-  objective: Maximize I_ON/I_OFF and μ_eff while achieving near-ideal subthreshold swing (~60 mV/decade)
-    by minimizing contact resistance through interfacial degenerate doping.
-  regime: Two-dimensional, atomically thin semiconductor at room temperature; sub-10 nm gate-length scaling
-    regime where short-channel effects demand body thickness ≤ 2 atomic layers.
-  invariants: Monolayer WSe₂ band gap (~1.6 eV) and valence band effective mass are fixed material properties;
-    the Schottky barrier height at a given metal–WSe₂ interface is set by work function alignment; NO₂
-    doping saturates at a fixed 2D carrier density of ~2.2×10¹² cm⁻².
+  objects: Single-layer WSe₂ semiconductor channel (~0.7 nm thick), metallic source/drain
+    contacts (Pd, Ti, Ag, Ni, Au, Gd), gate dielectric (ZrO₂ or SiO₂), and gaseous
+    dopant species (NO₂ in N₂).
+  unknown: Effective hole mobility μ_eff, subthreshold swing SS, ON/OFF current ratio
+    I_ON/I_OFF, and contact resistance R_c as functions of contact metal work function,
+    doping concentration, and channel thickness.
+  constraints: Room-temperature operation; monolayer thickness fixed at ~0.7 nm; Schottky
+    barrier height determined by metal–semiconductor work function mismatch; NO₂ doping
+    is surface-limited and reversible in ambient; degenerate doping requires Fermi
+    level below valence band edge.
+  objective: Maximize I_ON/I_OFF and μ_eff while achieving near-ideal subthreshold
+    swing (~60 mV/decade) by minimizing contact resistance through interfacial degenerate
+    doping.
+  regime: Two-dimensional, atomically thin semiconductor at room temperature; sub-10
+    nm gate-length scaling regime where short-channel effects demand body thickness
+    ≤ 2 atomic layers.
+  invariants: Monolayer WSe₂ band gap (~1.6 eV) and valence band effective mass are
+    fixed material properties; the Schottky barrier height at a given metal–WSe₂ interface
+    is set by work function alignment; NO₂ doping saturates at a fixed 2D carrier
+    density of ~2.2×10¹² cm⁻².
 failed_attempts:
 - approach: Bulk (thick-body) WSe₂ FETs with conventional contacts
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Thick-body WSe₂ FETs exhibited intrinsic hole mobility up to 500 cm²/Vs but suffered
-    I_ON/I_OFF < 10 and ambipolar conduction at room temperature because the large body thickness caused
-    severe OFF-state leakage, making them unsuitable for digital logic.
+  why_it_failed: Thick-body WSe₂ FETs exhibited intrinsic hole mobility up to 500
+    cm²/Vs but suffered I_ON/I_OFF < 10 and ambipolar conduction at room temperature
+    because the large body thickness caused severe OFF-state leakage, making them
+    unsuitable for digital logic.
   span: s:005
 - approach: Low work function metal contacts (Ti, Ag, Ni, Au, Gd) on WSe₂
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Metals with low work functions formed near mid-gap Schottky barriers to WSe₂, producing
-    ambipolar devices with low current levels in both n- and p-regimes, failing to deliver unipolar p-type
-    conduction needed for logic.
+  why_it_failed: Metals with low work functions formed near mid-gap Schottky barriers
+    to WSe₂, producing ambipolar devices with low current levels in both n- and p-regimes,
+    failing to deliver unipolar p-type conduction needed for logic.
   span: s:006
 - approach: Pd contacts without chemical doping (undoped Schottky barrier)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Even with Pd providing the lowest-resistance contact to the WSe₂ valence band, the undoped
-    Schottky barrier remained thick enough that thermionic emission limited ON current, leaving contact
-    resistance as the dominant bottleneck preventing high-performance operation.
+  why_it_failed: Even with Pd providing the lowest-resistance contact to the WSe₂
+    valence band, the undoped Schottky barrier remained thick enough that thermionic
+    emission limited ON current, leaving contact resistance as the dominant bottleneck
+    preventing high-performance operation.
   span: s:007
 operator_interface:
   requires:
-  - A thin-body channel material with a dangling-bond-free surface enabling near-ideal gate electrostatic
-    control (interface state density C_it << C_ox)
-  - A contact metal whose work function is already favorably aligned to at least one band edge of the
-    channel (yielding a Schottky barrier, not a mid-gap tunnel barrier)
-  - A chemical dopant species that can selectively shift the Fermi level of the contact region without
-    damaging the channel material
+  - A thin-body channel material with a dangling-bond-free surface enabling near-ideal
+    gate electrostatic control (interface state density C_it << C_ox)
+  - A contact metal whose work function is already favorably aligned to at least one
+    band edge of the channel (yielding a Schottky barrier, not a mid-gap tunnel barrier)
+  - A chemical dopant species that can selectively shift the Fermi level of the contact
+    region without damaging the channel material
   produces:
-  - Degenerately doped contact region with thinned Schottky barrier enabling field-emission carrier injection,
-    reducing contact resistance by orders of magnitude
-  - Near-ideal subthreshold swing (~60 mV/decade) and high I_ON/I_OFF ratio (>10⁶) in a thin-body transistor
+  - Degenerately doped contact region with thinned Schottky barrier enabling field-emission
+    carrier injection, reducing contact resistance by orders of magnitude
+  - Near-ideal subthreshold swing (~60 mV/decade) and high I_ON/I_OFF ratio (>10⁶)
+    in a thin-body transistor
   conflicts_with:
-  - Channel materials with high surface-state density (dangling bonds) where C_it ~ C_ox, preventing near-ideal
-    subthreshold swing regardless of contact engineering
-  - Contact metals with mid-gap work function where the Schottky barrier is large for both bands, making
-    selective single-carrier doping insufficient
-  - Ambient exposure conditions where the chemical dopant desorbs, reversing the doping and restoring
-    high contact resistance
+  - Channel materials with high surface-state density (dangling bonds) where C_it
+    ~ C_ox, preventing near-ideal subthreshold swing regardless of contact engineering
+  - Contact metals with mid-gap work function where the Schottky barrier is large
+    for both bands, making selective single-carrier doping insufficient
+  - Ambient exposure conditions where the chemical dopant desorbs, reversing the doping
+    and restoring high contact resistance
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively apply a chemical dopant to specific sub-regions of a heterogeneous interface
-    to locally shift the Fermi level into the degenerate regime, thinning a potential barrier at those
-    sub-regions while leaving other sub-regions unperturbed, thereby reducing injection resistance without
-    altering bulk transport properties.
+  abstract_form: 'Selectively apply a chemical dopant to specific sub-regions of a
+    heterogeneous interface to locally shift the Fermi level into the degenerate regime,
+    thinning a potential barrier at those sub-regions while leaving other sub-regions
+    unperturbed, thereby reducing injection resistance without altering bulk transport
+    properties.
 
     '
-  before_state: 'A thin-body transport channel contacted by metals forming a finite-height Schottky barrier;
-    carrier injection across the barrier is limited by thermionic emission over a wide depletion region,
-    yielding high contact resistance and low ON current despite adequate channel mobility.
+  before_state: 'A thin-body transport channel contacted by metals forming a finite-height
+    Schottky barrier; carrier injection across the barrier is limited by thermionic
+    emission over a wide depletion region, yielding high contact resistance and low
+    ON current despite adequate channel mobility.
 
     '
-  obstacle: 'The Schottky barrier width at the metal–channel interface is too large for efficient field-emission
-    (tunneling) injection; the barrier height is already favorable for one carrier type but the depletion
-    width prevents the contact from behaving ohmically, bottlenecking the ON current by orders of magnitude.
+  obstacle: 'The Schottky barrier width at the metal–channel interface is too large
+    for efficient field-emission (tunneling) injection; the barrier height is already
+    favorable for one carrier type but the depletion width prevents the contact from
+    behaving ohmically, bottlenecking the ON current by orders of magnitude.
 
     '
-  transformation: 'Chemisorb a strong electron-withdrawing (or electron-donating) molecular species selectively
-    onto the contact sub-regions, shifting the local Fermi level past the band edge into the degenerate
-    regime. This narrows the depletion width at the barrier, converting the transport mechanism from thermionic
-    emission to field emission and collapsing contact resistance by ~1000× without changing the OFF-state
-    current.
+  transformation: 'Chemisorb a strong electron-withdrawing (or electron-donating)
+    molecular species selectively onto the contact sub-regions, shifting the local
+    Fermi level past the band edge into the degenerate regime. This narrows the depletion
+    width at the barrier, converting the transport mechanism from thermionic emission
+    to field emission and collapsing contact resistance by ~1000× without changing
+    the OFF-state current.
 
     '
-  invariant_exploited: 'The exponential dependence of tunneling current on barrier width: reducing the
-    depletion width by degenerate doping (Fermi level pushed inside the band) dramatically increases the
-    tunneling probability while leaving the barrier height—and hence the OFF-state thermionic leakage—essentially
-    unchanged, decoupling ON-current enhancement from OFF-current degradation.
+  invariant_exploited: 'The exponential dependence of tunneling current on barrier
+    width: reducing the depletion width by degenerate doping (Fermi level pushed inside
+    the band) dramatically increases the tunneling probability while leaving the barrier
+    height—and hence the OFF-state thermionic leakage—essentially unchanged, decoupling
+    ON-current enhancement from OFF-current degradation.
 
     '
-  cost_paid: 'The chemical dopant is metastable and desorbs under ambient conditions, imposing a finite
-    device lifetime; the achieved doping concentration is far below full monolayer coverage (~0.001 charge
-    transfers per dopant molecule), indicating incomplete chemisorption and a doping level that is process-sensitive
-    and difficult to control at sub-nanometer precision.
+  cost_paid: 'The chemical dopant is metastable and desorbs under ambient conditions,
+    imposing a finite device lifetime; the achieved doping concentration is far below
+    full monolayer coverage (~0.001 charge transfers per dopant molecule), indicating
+    incomplete chemisorption and a doping level that is process-sensitive and difficult
+    to control at sub-nanometer precision.
 
     '
   preconditions:
-  - The channel material must have a surface with minimal dangling bonds or defect states so that gate
-    control remains near-ideal (C_it << C_ox) after contact doping
-  - A chemical dopant must exist that selectively shifts the Fermi level of the contact metal–channel
-    interface without intercalating into or degrading the channel body
-  - The contact metal work function must already be favorably aligned to one band edge so that only barrier-width
-    reduction (not barrier-height elimination) is needed
+  - The channel material must have a surface with minimal dangling bonds or defect
+    states so that gate control remains near-ideal (C_it << C_ox) after contact doping
+  - A chemical dopant must exist that selectively shifts the Fermi level of the contact
+    metal–channel interface without intercalating into or degrading the channel body
+  - The contact metal work function must already be favorably aligned to one band
+    edge so that only barrier-width reduction (not barrier-height elimination) is
+    needed
   failure_modes:
-  - Dopant desorption under ambient or elevated-temperature conditions reverses the Fermi-level shift,
-    restoring the wide depletion region and high contact resistance
-  - Incomplete or non-uniform chemisorption leads to spatially varying contact resistance across the device,
-    degrading reproducibility
-  - If the channel material has high interface trap density, the subthreshold swing remains poor regardless
-    of contact doping, and the ON/OFF ratio does not improve
-  - For contact metals with mid-gap work function, single-carrier-type chemical doping cannot resolve
-    the large Schottky barrier for either carrier type, leaving the device ambipolar and low-current
+  - Dopant desorption under ambient or elevated-temperature conditions reverses the
+    Fermi-level shift, restoring the wide depletion region and high contact resistance
+  - Incomplete or non-uniform chemisorption leads to spatially varying contact resistance
+    across the device, degrading reproducibility
+  - If the channel material has high interface trap density, the subthreshold swing
+    remains poor regardless of contact doping, and the ON/OFF ratio does not improve
+  - For contact metals with mid-gap work function, single-carrier-type chemical doping
+    cannot resolve the large Schottky barrier for either carrier type, leaving the
+    device ambipolar and low-current
 sources:
 - id: ARXIV-1206.4776
   title: High-Performance Single Layered WSe 2 p-FETs with Chemically Doped Contacts
@@ -182,6 +205,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

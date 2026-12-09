@@ -12,127 +12,141 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ad633ebc38ec48bf042a8efb155191666a7c5a1155991bc9c818093d13fd5034
-one_sentence_insight: REV-ERBα and REV-ERBβ are not dispensable accessories but co-occupy the same genomic
-  sites as BMAL1, and their combined loss collapses circadian gene expression and behavior.
-the_trick: Generate genome-wide ChIP-seq cistromes of both REV-ERB isoforms using isoform-specific antibodies,
-  revealing massive overlap with each other and with the BMAL1 cistrome at clock and metabolic genes.
-  Then build double-knockout mice (liver-specific and inducible) to demonstrate that only the combined
-  loss of both paralogs produces the severe circadian and metabolic phenotypes that single knockouts never
-  revealed.
-counterfactual: Without the cistromic overlap data and double-knockout models, the mild single-knockout
-  phenotypes would have continued to support the prevailing view that REV-ERBs are peripheral stabilizers
-  rather than core clock components. The functional redundancy between paralogs would have masked their
-  indispensable combined role indefinitely.
+one_sentence_insight: REV-ERBα and REV-ERBβ are not dispensable accessories but co-occupy
+  the same genomic sites as BMAL1, and their combined loss collapses circadian gene
+  expression and behavior.
+the_trick: Generate genome-wide ChIP-seq cistromes of both REV-ERB isoforms using
+  isoform-specific antibodies, revealing massive overlap with each other and with
+  the BMAL1 cistrome at clock and metabolic genes. Then build double-knockout mice
+  (liver-specific and inducible) to demonstrate that only the combined loss of both
+  paralogs produces the severe circadian and metabolic phenotypes that single knockouts
+  never revealed.
+counterfactual: Without the cistromic overlap data and double-knockout models, the
+  mild single-knockout phenotypes would have continued to support the prevailing view
+  that REV-ERBs are peripheral stabilizers rather than core clock components. The
+  functional redundancy between paralogs would have masked their indispensable combined
+  role indefinitely.
 enabling_conditions:
 - Isoform-specific antibodies enabling independent ChIP-seq of REV-ERBα and REV-ERBβ
-- Cre-Lox recombination system allowing tissue-specific and inducible double knockouts to bypass global
-  lethality
+- Cre-Lox recombination system allowing tissue-specific and inducible double knockouts
+  to bypass global lethality
 - Genome-wide transcriptomics over 24-hour cycles to quantify rhythmicity loss
 - Pure C57BL/6 genetic background to obtain fully penetrant single-knockout phenotypes
 problem_structure:
-  objects: Two paralogous nuclear receptor transcription factors (REV-ERBα, REV-ERBβ), their genomic binding
-    sites (RORE elements), the BMAL1 cistrome, and the transcriptional negative-feedback loop governing
-    circadian gene expression in mouse liver.
-  unknown: The true regulatory role of REV-ERBα and REV-ERBβ — whether they are core or accessory components
-    of the circadian oscillator — and the genome-wide map of their combined transcriptional targets.
-  constraints: Functional redundancy between paralogs masks single-gene deletion phenotypes; global double
-    knockouts are lethal; isoform-specific antibodies were previously unavailable; genetic background
-    confounds penetrance of single-knockout phenotypes.
-  objective: Determine whether REV-ERBα and REV-ERBβ are indispensable for circadian rhythmicity by quantifying
-    their genomic co-occupancy with BMAL1 and measuring transcriptomic and behavioral collapse upon combined
-    loss.
-  regime: Mammalian hepatic circadian system at genome-wide scale, examined across a full 24-hour cycle
-    in vivo and in cultured cells.
-  invariants: The CLOCK-BMAL1 → E-box → PER/CRY negative-feedback loop is conserved; REV-ERB proteins
-    bind DR1/DR2 nuclear receptor motifs; RORE elements are the shared regulatory elements for the repressive
-    arm.
+  objects: Two paralogous nuclear receptor transcription factors (REV-ERBα, REV-ERBβ),
+    their genomic binding sites (RORE elements), the BMAL1 cistrome, and the transcriptional
+    negative-feedback loop governing circadian gene expression in mouse liver.
+  unknown: The true regulatory role of REV-ERBα and REV-ERBβ — whether they are core
+    or accessory components of the circadian oscillator — and the genome-wide map
+    of their combined transcriptional targets.
+  constraints: Functional redundancy between paralogs masks single-gene deletion phenotypes;
+    global double knockouts are lethal; isoform-specific antibodies were previously
+    unavailable; genetic background confounds penetrance of single-knockout phenotypes.
+  objective: Determine whether REV-ERBα and REV-ERBβ are indispensable for circadian
+    rhythmicity by quantifying their genomic co-occupancy with BMAL1 and measuring
+    transcriptomic and behavioral collapse upon combined loss.
+  regime: Mammalian hepatic circadian system at genome-wide scale, examined across
+    a full 24-hour cycle in vivo and in cultured cells.
+  invariants: The CLOCK-BMAL1 → E-box → PER/CRY negative-feedback loop is conserved;
+    REV-ERB proteins bind DR1/DR2 nuclear receptor motifs; RORE elements are the shared
+    regulatory elements for the repressive arm.
 failed_attempts:
 - approach: Single-gene knockout of Rev-erbα alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Single Rev-erbα−/− mice showed only a mild period phenotype and results varied dramatically
-    by genetic background, making it impossible to distinguish whether REV-ERBα was a core clock component
-    or merely a peripheral stabilizer.
+  why_it_failed: Single Rev-erbα−/− mice showed only a mild period phenotype and results
+    varied dramatically by genetic background, making it impossible to distinguish
+    whether REV-ERBα was a core clock component or merely a peripheral stabilizer.
   span: s:004
 - approach: Single-gene knockout of Rev-erbβ alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Rev-erbβ−/− mice showed no overt circadian deficit at all, which reinforced the assumption
-    that REV-ERBs were dispensable accessory factors rather than revealing that functional redundancy
-    with REV-ERBα masked the phenotype.
+  why_it_failed: Rev-erbβ−/− mice showed no overt circadian deficit at all, which
+    reinforced the assumption that REV-ERBs were dispensable accessory factors rather
+    than revealing that functional redundancy with REV-ERBα masked the phenotype.
   span: s:006
 - approach: Cultured-cell depletion of REV-ERBβ without genome-wide binding data
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Depletion of REV-ERBβ in cultured cells caused only modest rhythmic changes, and without
-    genome-wide cistromic data showing where both isoforms co-bind, the field could not identify the full
-    set of genes under combined REV-ERB regulation.
+  why_it_failed: Depletion of REV-ERBβ in cultured cells caused only modest rhythmic
+    changes, and without genome-wide cistromic data showing where both isoforms co-bind,
+    the field could not identify the full set of genes under combined REV-ERB regulation.
   span: s:005
 operator_interface:
   requires:
-  - A system with two or more redundant regulatory components whose individual ablation yields weak or
-    null phenotypes
-  - Genome-wide binding-site data (or equivalent occupancy profiling) for each component to identify co-occupied
-    targets
-  - A conditional or inducible double-ablation model to bypass compensatory or lethality effects of global
-    deletion
+  - A system with two or more redundant regulatory components whose individual ablation
+    yields weak or null phenotypes
+  - Genome-wide binding-site data (or equivalent occupancy profiling) for each component
+    to identify co-occupied targets
+  - A conditional or inducible double-ablation model to bypass compensatory or lethality
+    effects of global deletion
   produces:
-  - Quantitative demonstration that combined loss of redundant components collapses system-level rhythmic
-    or oscillatory output
-  - Genome-wide map of co-occupied regulatory targets enriched for the relevant functional gene ontology
-  - Causal link between individual component occupancy and downstream transcriptional or metabolic phenotype
+  - Quantitative demonstration that combined loss of redundant components collapses
+    system-level rhythmic or oscillatory output
+  - Genome-wide map of co-occupied regulatory targets enriched for the relevant functional
+    gene ontology
+  - Causal link between individual component occupancy and downstream transcriptional
+    or metabolic phenotype
   conflicts_with:
-  - Systems where one component is the sole non-redundant driver (single ablation suffices; double ablation
-    adds no information)
-  - Systems where compensatory upregulation of a third component fully restores output after double ablation
+  - Systems where one component is the sole non-redundant driver (single ablation
+    suffices; double ablation adds no information)
+  - Systems where compensatory upregulation of a third component fully restores output
+    after double ablation
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Simultaneous ablation of two redundant regulatory components, guided by genome-wide
-    co-occupancy profiling, reveals that their combined action is indispensable for maintaining system-level
-    oscillatory output, resolving the ambiguity left by individually weak single-ablation phenotypes.
+  abstract_form: 'Simultaneous ablation of two redundant regulatory components, guided
+    by genome-wide co-occupancy profiling, reveals that their combined action is indispensable
+    for maintaining system-level oscillatory output, resolving the ambiguity left
+    by individually weak single-ablation phenotypes.
 
     '
-  before_state: 'A regulatory system with two paralogous components (A and B) that share extensive target
-    overlap; single ablations of A or B individually produce negligible or ambiguous phenotypes, leaving
-    their collective functional role unresolved.
+  before_state: 'A regulatory system with two paralogous components (A and B) that
+    share extensive target overlap; single ablations of A or B individually produce
+    negligible or ambiguous phenotypes, leaving their collective functional role unresolved.
 
     '
-  obstacle: 'Functional redundancy between two components masks each one''s contribution: removing either
-    alone triggers compensation by the other, so single-ablation phenotypes are weak or null, preventing
-    inference about the pair''s joint necessity.
+  obstacle: 'Functional redundancy between two components masks each one''s contribution:
+    removing either alone triggers compensation by the other, so single-ablation phenotypes
+    are weak or null, preventing inference about the pair''s joint necessity.
 
     '
-  transformation: '(1) Profile genome-wide binding sites of each component independently and compute their
-    overlap to identify co-occupied targets. (2) Construct a conditional double-ablation model that removes
-    both components simultaneously in a controlled tissue, bypassing systemic lethality. (3) Measure system-level
-    output (oscillatory gene expression, behavioral rhythms, metabolic readouts) in the double-ablation
+  transformation: '(1) Profile genome-wide binding sites of each component independently
+    and compute their overlap to identify co-occupied targets. (2) Construct a conditional
+    double-ablation model that removes both components simultaneously in a controlled
+    tissue, bypassing systemic lethality. (3) Measure system-level output (oscillatory
+    gene expression, behavioral rhythms, metabolic readouts) in the double-ablation
     model versus controls.
 
     '
-  invariant_exploited: 'The extensive co-occupancy of both components at the same regulatory loci implies
-    a shared repressive (or activating) function at those loci; removing both eliminates the shared function,
-    whereas removing either alone leaves the other to compensate at the same loci.
+  invariant_exploited: 'The extensive co-occupancy of both components at the same
+    regulatory loci implies a shared repressive (or activating) function at those
+    loci; removing both eliminates the shared function, whereas removing either alone
+    leaves the other to compensate at the same loci.
 
     '
-  cost_paid: 'Requires generation of isoform-specific molecular tools (antibodies, conditional alleles),
-    construction of multiple genetically modified organism lines, genome-wide profiling experiments, and
-    longitudinal phenotyping across circadian or oscillatory timescales—substantially more resources than
-    single-ablation approaches.
+  cost_paid: 'Requires generation of isoform-specific molecular tools (antibodies,
+    conditional alleles), construction of multiple genetically modified organism lines,
+    genome-wide profiling experiments, and longitudinal phenotyping across circadian
+    or oscillatory timescales—substantially more resources than single-ablation approaches.
 
     '
   preconditions:
-  - Two or more components with demonstrated or hypothesized co-binding at shared regulatory loci
-  - Availability of genome-wide occupancy profiling (e.g., ChIP-seq or equivalent) for each component
-  - A conditional or inducible genetic system enabling tissue-specific or temporal double ablation to
-    avoid systemic lethality
-  - A measurable system-level output that is sensitive to the combined regulatory function
+  - Two or more components with demonstrated or hypothesized co-binding at shared
+    regulatory loci
+  - Availability of genome-wide occupancy profiling (e.g., ChIP-seq or equivalent)
+    for each component
+  - A conditional or inducible genetic system enabling tissue-specific or temporal
+    double ablation to avoid systemic lethality
+  - A measurable system-level output that is sensitive to the combined regulatory
+    function
   failure_modes:
-  - If co-occupancy is low or absent, double ablation phenocopies single ablation and provides no additional
-    mechanistic insight
-  - If a third component compensates for the double loss, system-level output is partially or fully restored,
-    obscuring the two components' joint role
-  - If the double ablation causes systemic lethality or pleiotropic defects that confound the specific
-    output measurement, the causal chain from molecular loss to system-level phenotype is broken
+  - If co-occupancy is low or absent, double ablation phenocopies single ablation
+    and provides no additional mechanistic insight
+  - If a third component compensates for the double loss, system-level output is partially
+    or fully restored, obscuring the two components' joint role
+  - If the double ablation causes systemic lethality or pleiotropic defects that confound
+    the specific output measurement, the causal chain from molecular loss to system-level
+    phenotype is broken
 sources:
 - id: PMC-3367514
   title: Regulation of circadian behaviour and metabolism by REV-ERB-α and REV-ERB-β
@@ -178,6 +192,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

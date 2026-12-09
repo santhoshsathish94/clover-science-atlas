@@ -12,68 +12,79 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: ac15fb55d5cb9e93416b8c24022c2bf1d3dec8999f80e8139a427ccfbfd89b82
-one_sentence_insight: pROC unifies ROC curve construction, partial AUC computation, and bootstrap-based
-  statistical comparison into a single coherent R/S+ package with a standardized object-oriented interface.
-the_trick: 'The key mechanism is stratified paired bootstrap resampling: both ROC curves are rebuilt simultaneously
-  from the same resampled dataset, preserving the covariance structure between them, so the standard deviation
-  of the AUC difference correctly reflects the correlation. This allows strongly correlated curves with
-  small AUC gaps to be correctly identified as significantly different when their covariance is high.'
-counterfactual: Without paired bootstrap resampling, two AUCs differing by only 0.1% could be incorrectly
-  labelled as similar even when the difference is statistically significant due to high covariance between
-  the curves. Independent resampling would inflate the variance estimate and destroy the power to detect
-  real differences.
+one_sentence_insight: pROC unifies ROC curve construction, partial AUC computation,
+  and bootstrap-based statistical comparison into a single coherent R/S+ package with
+  a standardized object-oriented interface.
+the_trick: 'The key mechanism is stratified paired bootstrap resampling: both ROC
+  curves are rebuilt simultaneously from the same resampled dataset, preserving the
+  covariance structure between them, so the standard deviation of the AUC difference
+  correctly reflects the correlation. This allows strongly correlated curves with
+  small AUC gaps to be correctly identified as significantly different when their
+  covariance is high.'
+counterfactual: Without paired bootstrap resampling, two AUCs differing by only 0.1%
+  could be incorrectly labelled as similar even when the difference is statistically
+  significant due to high covariance between the curves. Independent resampling would
+  inflate the variance estimate and destroy the power to detect real differences.
 enabling_conditions:
 - Paired sample structure where both classifiers are evaluated on the same subjects
 - Ability to resample subjects (not predictions) and rebuild both curves simultaneously
 - Sufficient sample size for bootstrap distribution to approximate the sampling distribution
 - CRAN distribution infrastructure for accessible open-source R package delivery
 problem_structure:
-  objects: Empirical ROC curves (sensitivity vs. specificity step functions), binary classifier scores,
-    paired subject-level predictions, trapezoidal AUC integrals, partial AUC regions defined by specificity
-    or sensitivity bounds.
-  unknown: Whether the difference between two (partial) AUCs is statistically significant, and confidence
-    intervals for thresholds, sensitivities, and specificities at given operating points.
-  constraints: Curves are empirical step functions from finite samples; trapezoidal rule underestimates
-    true AUC for discrete clinical scores; DeLong's test is restricted to full AUC on unsmoothed curves;
-    distribution-fitting smoothing assumes normality which may not hold.
-  objective: Correctly determine statistical significance of AUC or pAUC differences between paired classifiers
-    while maintaining valid Type-I error rates under the null hypothesis.
-  regime: Finite-sample regime with moderate-to-large paired datasets; bootstrap asymptotics apply when
-    N is large enough for the resampled distribution to stabilize; trapezoidal approximation degrades
-    with few discrete score levels.
-  invariants: Under the null hypothesis of equal AUCs, all unpaired tests produce uniform p-values; the
-    paired bootstrap preserves the within-subject correlation structure across resamples; the trapezoidal
-    AUC is invariant to monotone transformations of the predictor.
+  objects: Empirical ROC curves (sensitivity vs. specificity step functions), binary
+    classifier scores, paired subject-level predictions, trapezoidal AUC integrals,
+    partial AUC regions defined by specificity or sensitivity bounds.
+  unknown: Whether the difference between two (partial) AUCs is statistically significant,
+    and confidence intervals for thresholds, sensitivities, and specificities at given
+    operating points.
+  constraints: Curves are empirical step functions from finite samples; trapezoidal
+    rule underestimates true AUC for discrete clinical scores; DeLong's test is restricted
+    to full AUC on unsmoothed curves; distribution-fitting smoothing assumes normality
+    which may not hold.
+  objective: Correctly determine statistical significance of AUC or pAUC differences
+    between paired classifiers while maintaining valid Type-I error rates under the
+    null hypothesis.
+  regime: Finite-sample regime with moderate-to-large paired datasets; bootstrap asymptotics
+    apply when N is large enough for the resampled distribution to stabilize; trapezoidal
+    approximation degrades with few discrete score levels.
+  invariants: Under the null hypothesis of equal AUCs, all unpaired tests produce
+    uniform p-values; the paired bootstrap preserves the within-subject correlation
+    structure across resamples; the trapezoidal AUC is invariant to monotone transformations
+    of the predictor.
 failed_attempts:
 - approach: ROCR package
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: ROCR provided ROC plots and AUC computation but required users to supply their own bootstrapped
-    curves for confidence intervals, offering no built-in statistical tests for comparing curves.
+  why_it_failed: ROCR provided ROC plots and AUC computation but required users to
+    supply their own bootstrapped curves for confidence intervals, offering no built-in
+    statistical tests for comparing curves.
   span: s:006
 - approach: verification package
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The verification package could plot ROC curves and compute AUC but offered no test for
-    comparing two ROC curves, leaving users without any statistical comparison mechanism.
+  why_it_failed: The verification package could plot ROC curves and compute AUC but
+    offered no test for comparing two ROC curves, leaving users without any statistical
+    comparison mechanism.
   span: s:007
 - approach: Bioconductor ROC package
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Bioconductor ROC package could only compute AUC and plot the curve with no additional
-    statistical functionality for comparison or confidence intervals.
+  why_it_failed: The Bioconductor ROC package could only compute AUC and plot the
+    curve with no additional statistical functionality for comparison or confidence
+    intervals.
   span: s:007
 - approach: Pcvsuite
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Pcvsuite was the most advanced prior tool but was not available on CRAN, could only define
-    partial AUC as a portion of specificity (not arbitrary ranges), and was originally designed for Stata
-    rather than R.
+  why_it_failed: Pcvsuite was the most advanced prior tool but was not available on
+    CRAN, could only define partial AUC as a portion of specificity (not arbitrary
+    ranges), and was originally designed for Stata rather than R.
   span: s:007
 operator_interface:
   requires:
   - Binary class labels paired with a continuous or ordinal predictor score
-  - Paired-sample structure (same subjects scored by both classifiers) for covariance-aware comparison
+  - Paired-sample structure (same subjects scored by both classifiers) for covariance-aware
+    comparison
   - Sufficient sample size per class for stable bootstrap resampling
   produces:
   - Empirical ROC curve as a discrete (specificity, sensitivity) point set
@@ -83,74 +94,91 @@ operator_interface:
   conflicts_with:
   - Unpaired samples invalidate the stratified paired bootstrap covariance correction
   - DeLong's fast test cannot accept partial-AUC or smoothed-curve inputs
-  - Distribution-fitting smoothing on non-normal data produces misleadingly biased AUC estimates
+  - Distribution-fitting smoothing on non-normal data produces misleadingly biased
+    AUC estimates
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Unify fragmented, mutually incompatible sub-tools for empirical curve construction,
-    region-restricted
+  abstract_form: 'Unify fragmented, mutually incompatible sub-tools for empirical
+    curve construction, region-restricted
 
-    integration, and hypothesis testing into a single coherent pipeline with a shared object interface,
+    integration, and hypothesis testing into a single coherent pipeline with a shared
+    object interface,
 
-    where paired bootstrap resampling simultaneously rebuilds both curves to capture inter-curve covariance.
+    where paired bootstrap resampling simultaneously rebuilds both curves to capture
+    inter-curve covariance.
 
     '
-  before_state: 'A set of discrete, mutually incompatible tools each handling one sub-task (plotting,
-    AUC computation,
+  before_state: 'A set of discrete, mutually incompatible tools each handling one
+    sub-task (plotting, AUC computation,
 
-    confidence intervals, comparison tests) with no shared data representation, no built-in statistical
+    confidence intervals, comparison tests) with no shared data representation, no
+    built-in statistical
 
     testing, and no ability to restrict analysis to a sub-region of the curve.
 
     '
-  obstacle: 'No single tool provides valid, standardized statistical tests for comparing two empirical
-    curves
+  obstacle: 'No single tool provides valid, standardized statistical tests for comparing
+    two empirical curves
 
-    over arbitrary sub-regions; existing tools are fragmented across plotting, AUC, and testing with
+    over arbitrary sub-regions; existing tools are fragmented across plotting, AUC,
+    and testing with
 
-    incompatible interfaces, and none exploit paired-sample covariance to detect significant differences
+    incompatible interfaces, and none exploit paired-sample covariance to detect significant
+    differences
 
     between highly correlated curves with small AUC gaps.
 
     '
-  transformation: '(1) Construct empirical curve from binary labels and ordinal predictor via trapezoidal
-    integration.
+  transformation: '(1) Construct empirical curve from binary labels and ordinal predictor
+    via trapezoidal integration.
 
     (2) Restrict integration domain to an arbitrary sub-interval [t0, t1] with linear-interpolated
 
-    partial trapezoids at boundaries, yielding a region-restricted scalar (partial AUC).
+    partial trapezoids at boundaries, yielding a region-restricted scalar (partial
+    AUC).
 
-    (3) For comparison, draw N stratified paired bootstrap replicates, rebuild both curves in each
+    (3) For comparison, draw N stratified paired bootstrap replicates, rebuild both
+    curves in each
 
-    replicate, compute the distribution of AUC differences D, and form Z = (θ₁ − θ₂) / sd(D) as a
+    replicate, compute the distribution of AUC differences D, and form Z = (θ₁ − θ₂)
+    / sd(D) as a
 
     test statistic approximately following a normal distribution under the null.
 
     '
-  invariant_exploited: 'Paired stratified resampling preserves the within-sample covariance between two
-    curves evaluated
+  invariant_exploited: 'Paired stratified resampling preserves the within-sample covariance
+    between two curves evaluated
 
-    on the same subjects, so sd(D) correctly shrinks when curves are highly correlated, enabling
+    on the same subjects, so sd(D) correctly shrinks when curves are highly correlated,
+    enabling
 
-    detection of small but statistically significant differences that unpaired methods would miss.
+    detection of small but statistically significant differences that unpaired methods
+    would miss.
 
     '
-  cost_paid: 'N bootstrap replicates (default 2000) each requiring full curve reconstruction, yielding
-    O(N · n log n)
+  cost_paid: 'N bootstrap replicates (default 2000) each requiring full curve reconstruction,
+    yielding O(N · n log n)
 
-    computational cost; trapezoidal rule systematically underestimates true AUC for curves with few
+    computational cost; trapezoidal rule systematically underestimates true AUC for
+    curves with few
 
-    discrete support points; multiple-comparison correction is not automated and must be applied externally.
+    discrete support points; multiple-comparison correction is not automated and must
+    be applied externally.
 
     '
   preconditions:
   - Binary class labels and a continuous or ordinal predictor score for each subject
-  - Paired-sample design (same subjects scored by both classifiers) for covariance-aware comparison
+  - Paired-sample design (same subjects scored by both classifiers) for covariance-aware
+    comparison
   - Sufficient sample size per class to support stable bootstrap resampling
   failure_modes:
   - DeLong's fast U-statistics test cannot handle partial-AUC or smoothed-curve inputs
-  - Distribution-fitting smoothing on non-normal data produces misleadingly low AUC estimates
-  - Trapezoidal rule underestimates true AUC when the empirical curve has few discrete points
-  - Unpaired samples invalidate the stratified paired bootstrap and its covariance correction
+  - Distribution-fitting smoothing on non-normal data produces misleadingly low AUC
+    estimates
+  - Trapezoidal rule underestimates true AUC when the empirical curve has few discrete
+    points
+  - Unpaired samples invalidate the stratified paired bootstrap and its covariance
+    correction
 sources:
 - id: PMC-3068975
   title: 'pROC: an open-source package for R and S+ to analyze and compare ROC curves'
@@ -197,6 +225,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

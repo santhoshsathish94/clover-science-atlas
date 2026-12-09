@@ -12,148 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b1f03a6c721b8a030a5657db0d79bb2aecf62ecd13d2f44501555b178fb6392b
-one_sentence_insight: High-interest-rate currencies lose value when global FX volatility spikes unexpectedly,
-  while low-interest-rate currencies profit, explaining carry trade returns as risk compensation.
-the_trick: Build a global FX volatility proxy from absolute daily returns across 48 currencies, extract
-  innovations via AR(1) residuals to remove autocorrelation, and use the resulting innovation series as
-  a priced non-traded risk factor in a linear stochastic discount factor. The factor's betas decline monotonically
-  across carry trade portfolios sorted by forward discount, producing a cross-sectional R² above 90% and
-  pricing the entire return spread without residual anomaly.
-counterfactual: Without the volatility innovation factor, the large monotone spread in mean excess returns
-  from low-rate to high-rate currency portfolios remains an unexplained forward premium puzzle violating
-  uncovered interest parity, with no principled risk-based account of why carry trades earn persistent
-  profits.
+one_sentence_insight: High-interest-rate currencies lose value when global FX volatility
+  spikes unexpectedly, while low-interest-rate currencies profit, explaining carry
+  trade returns as risk compensation.
+the_trick: Build a global FX volatility proxy from absolute daily returns across 48
+  currencies, extract innovations via AR(1) residuals to remove autocorrelation, and
+  use the resulting innovation series as a priced non-traded risk factor in a linear
+  stochastic discount factor. The factor's betas decline monotonically across carry
+  trade portfolios sorted by forward discount, producing a cross-sectional R² above
+  90% and pricing the entire return spread without residual anomaly.
+counterfactual: Without the volatility innovation factor, the large monotone spread
+  in mean excess returns from low-rate to high-rate currency portfolios remains an
+  unexplained forward premium puzzle violating uncovered interest parity, with no
+  principled risk-based account of why carry trades earn persistent profits.
 enabling_conditions:
-- Absolute daily returns across 48 currencies provide a robust global FX volatility proxy without outlier
-  domination from emerging markets
-- AR(1) residual extraction removes significant first-order autocorrelation (approximately -22%) in volatility
-  first differences, isolating true innovations
-- Monotone beta pattern across five forward-discount-sorted portfolios is strong enough for a single factor
-  to capture cross-sectional return variation
-- GMM estimation with unconditional moments jointly identifies factor means, covariance elements, and
-  SDF parameters in one step
+- Absolute daily returns across 48 currencies provide a robust global FX volatility
+  proxy without outlier domination from emerging markets
+- AR(1) residual extraction removes significant first-order autocorrelation (approximately
+  -22%) in volatility first differences, isolating true innovations
+- Monotone beta pattern across five forward-discount-sorted portfolios is strong enough
+  for a single factor to capture cross-sectional return variation
+- GMM estimation with unconditional moments jointly identifies factor means, covariance
+  elements, and SDF parameters in one step
 problem_structure:
-  objects: Forty-eight currencies sorted into five portfolios by forward discount; monthly log excess
-    returns per portfolio; global FX volatility proxy constructed from absolute daily returns; AR(1) residual
-    innovations of the volatility series; linear stochastic discount factor with two factors (market and
-    volatility innovation).
-  unknown: The factor risk price lambda_VOL and portfolio betas beta_VOL_i that jointly explain the cross-sectional
-    spread in mean excess returns across five carry trade portfolios.
-  constraints: Uncovered interest parity must be violated in raw data; the SDF must be linear in factors;
-    the Hansen-Jagannathan distance must be statistically indistinguishable from zero; the factor must
-    price itself (lambda close to mimicking portfolio return).
-  objective: Identify a single priced risk factor whose betas across portfolios reproduce the monotone
-    cross-sectional pattern of mean excess returns, achieving cross-sectional R² above 90% and passing
-    the Hansen-Jagannathan distance test.
-  regime: Monthly frequency, 48-currency panel, November 1983 to August 2009, spanning multiple carry
-    trade episodes (1986, 1992, 1997/1998, 2006) and the global financial crisis.
-  invariants: The monotone ordering of betas across forward-discount-sorted portfolios; the negative sign
-    of lambda_VOL; the arbitrage-free identity that lambda_VOL approximates the mimicking portfolio's
-    average excess return.
+  objects: Forty-eight currencies sorted into five portfolios by forward discount;
+    monthly log excess returns per portfolio; global FX volatility proxy constructed
+    from absolute daily returns; AR(1) residual innovations of the volatility series;
+    linear stochastic discount factor with two factors (market and volatility innovation).
+  unknown: The factor risk price lambda_VOL and portfolio betas beta_VOL_i that jointly
+    explain the cross-sectional spread in mean excess returns across five carry trade
+    portfolios.
+  constraints: Uncovered interest parity must be violated in raw data; the SDF must
+    be linear in factors; the Hansen-Jagannathan distance must be statistically indistinguishable
+    from zero; the factor must price itself (lambda close to mimicking portfolio return).
+  objective: Identify a single priced risk factor whose betas across portfolios reproduce
+    the monotone cross-sectional pattern of mean excess returns, achieving cross-sectional
+    R² above 90% and passing the Hansen-Jagannathan distance test.
+  regime: Monthly frequency, 48-currency panel, November 1983 to August 2009, spanning
+    multiple carry trade episodes (1986, 1992, 1997/1998, 2006) and the global financial
+    crisis.
+  invariants: The monotone ordering of betas across forward-discount-sorted portfolios;
+    the negative sign of lambda_VOL; the arbitrage-free identity that lambda_VOL approximates
+    the mimicking portfolio's average excess return.
 failed_attempts:
 - approach: Transaction cost explanation for carry trade returns
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Transaction costs were argued to be prohibitively important for carry trades, but the
-    authors cannot confirm this explanation as a pervasive driver of the return pattern.
+  why_it_failed: Transaction costs were argued to be prohibitively important for carry
+    trades, but the authors cannot confirm this explanation as a pervasive driver
+    of the return pattern.
   span: s:008
-- approach: Skewness as a pervasive risk proxy in currency markets (Brunnermeier, Nagel, and Pedersen
-    2009)
+- approach: Skewness as a pervasive risk proxy in currency markets (Brunnermeier,
+    Nagel, and Pedersen 2009)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Skewness was proposed as a pervasive proxy for risk following Brunnermeier, Nagel, and
-    Pedersen (2009), but the authors cannot confirm skewness as a pervasive risk proxy that subsumes other
-    candidate factors.
+  why_it_failed: Skewness was proposed as a pervasive proxy for risk following Brunnermeier,
+    Nagel, and Pedersen (2009), but the authors cannot confirm skewness as a pervasive
+    risk proxy that subsumes other candidate factors.
   span: s:008
 - approach: Standard business cycle risk factors
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Major spikes in carry trade returns in 1986, 1992, 1997/1998, and 2006 seem rather unrelated
-    to the U.S. business cycle, so standard business cycle risk factors cannot account for carry trade
-    returns.
+  why_it_failed: Major spikes in carry trade returns in 1986, 1992, 1997/1998, and
+    2006 seem rather unrelated to the U.S. business cycle, so standard business cycle
+    risk factors cannot account for carry trade returns.
   span: s:014
 - approach: Liquidity risk as the primary priced factor
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Liquidity is shown to be a key driver of currency crashes and does matter for expected
-    FX returns, but to a lesser degree than volatility risk, and the volatility proxy subsumes the information
-    contained in various liquidity proxies.
+  why_it_failed: Liquidity is shown to be a key driver of currency crashes and does
+    matter for expected FX returns, but to a lesser degree than volatility risk, and
+    the volatility proxy subsumes the information contained in various liquidity proxies.
   span: s:006
 operator_interface:
   requires:
-  - A set of test assets sortable into ordered portfolios by a single characteristic variable
-  - A high-frequency aggregate proxy for a latent non-traded risk factor constructible from absolute observations
-  - Sufficient time-series length to estimate AR(1) residuals and GMM factor risk prices with statistical
-    power
+  - A set of test assets sortable into ordered portfolios by a single characteristic
+    variable
+  - A high-frequency aggregate proxy for a latent non-traded risk factor constructible
+    from absolute observations
+  - Sufficient time-series length to estimate AR(1) residuals and GMM factor risk
+    prices with statistical power
   produces:
-  - A priced non-traded risk factor whose betas monotonically span the cross-sectional return spread (R²
-    > 90%)
-  - Factor risk prices λ that are economically close to the factor-mimicking portfolio's mean return,
-    confirming self-consistent pricing
+  - A priced non-traded risk factor whose betas monotonically span the cross-sectional
+    return spread (R² > 90%)
+  - Factor risk prices λ that are economically close to the factor-mimicking portfolio's
+    mean return, confirming self-consistent pricing
   conflicts_with:
-  - When the candidate risk factor's innovations are not extractable via a low-order AR model (e.g., structural
-    breaks or regime switches invalidate AR(1) residual extraction)
-  - When the cross-sectional return pattern is non-monotone in the sorting characteristic, the single-factor
-    SDF cannot reproduce the spread
+  - When the candidate risk factor's innovations are not extractable via a low-order
+    AR model (e.g., structural breaks or regime switches invalidate AR(1) residual
+    extraction)
+  - When the cross-sectional return pattern is non-monotone in the sorting characteristic,
+    the single-factor SDF cannot reproduce the spread
 operator_card:
   operator_class: partialling_out
-  abstract_form: 'Construct a latent priced risk factor from aggregate absolute observations, extract
-    its innovations via low-order autoregressive residualization, and embed the innovation series as a
-    priced factor in a linear SDF to explain a monotone cross-sectional spread in expected returns that
-    no observed traded factor accounts for.
+  abstract_form: 'Construct a latent priced risk factor from aggregate absolute observations,
+    extract its innovations via low-order autoregressive residualization, and embed
+    the innovation series as a priced factor in a linear SDF to explain a monotone
+    cross-sectional spread in expected returns that no observed traded factor accounts
+    for.
 
     '
-  before_state: 'A set of portfolios sorted on a single observable characteristic exhibits a large, monotone
-    spread in mean excess returns, but no existing traded risk factor (market, business cycle, liquidity)
-    explains the spread; the spread violates a no-arbitrage parity condition and remains an unexplained
-    puzzle.
+  before_state: 'A set of portfolios sorted on a single observable characteristic
+    exhibits a large, monotone spread in mean excess returns, but no existing traded
+    risk factor (market, business cycle, liquidity) explains the spread; the spread
+    violates a no-arbitrage parity condition and remains an unexplained puzzle.
 
     '
-  obstacle: 'The return spread is driven by sensitivity to a non-traded aggregate risk whose innovations
-    are serially correlated (first-order autocorrelation ≈ −22%), so naive first-differencing conflates
-    predictable mean-reversion with genuine surprise; moreover, competing proxies (skewness, liquidity)
-    are either not pervasive or are subsumed by the true factor, leaving no single priced variable to
-    anchor the SDF.
+  obstacle: 'The return spread is driven by sensitivity to a non-traded aggregate
+    risk whose innovations are serially correlated (first-order autocorrelation ≈
+    −22%), so naive first-differencing conflates predictable mean-reversion with genuine
+    surprise; moreover, competing proxies (skewness, liquidity) are either not pervasive
+    or are subsumed by the true factor, leaving no single priced variable to anchor
+    the SDF.
 
     '
-  transformation: '(1) Aggregate absolute observations across N units into a single global proxy series.
-    (2) Fit an AR(1) to the proxy and extract innovations as residuals, purging predictable autocorrelation.
-    (3) Estimate a linear SDF m = 1 − b₁(X₁ − μ₁) − b₂Δσ via GMM, where Δσ is the innovation factor and
-    X₁ is the average return of the hedge portfolio. (4) The resulting factor risk price λ links SDF parameters
-    to portfolio betas, and the cross-sectional spread in expected returns equals −λ times the spread
-    in betas.
+  transformation: '(1) Aggregate absolute observations across N units into a single
+    global proxy series. (2) Fit an AR(1) to the proxy and extract innovations as
+    residuals, purging predictable autocorrelation. (3) Estimate a linear SDF m =
+    1 − b₁(X₁ − μ₁) − b₂Δσ via GMM, where Δσ is the innovation factor and X₁ is the
+    average return of the hedge portfolio. (4) The resulting factor risk price λ links
+    SDF parameters to portfolio betas, and the cross-sectional spread in expected
+    returns equals −λ times the spread in betas.
 
     '
-  invariant_exploited: 'The linear SDF pricing identity E[r_i] = −λ · β_i holds cross-sectionally: a single
-    factor risk price λ times a monotone sequence of betas reproduces a monotone sequence of expected
-    returns, so one non-traded factor suffices to price the entire cross-section (R² > 90%). The factor-mimicking
-    portfolio''s own mean return equals λ, confirming internal consistency (the factor prices itself).
+  invariant_exploited: 'The linear SDF pricing identity E[r_i] = −λ · β_i holds cross-sectionally:
+    a single factor risk price λ times a monotone sequence of betas reproduces a monotone
+    sequence of expected returns, so one non-traded factor suffices to price the entire
+    cross-section (R² > 90%). The factor-mimicking portfolio''s own mean return equals
+    λ, confirming internal consistency (the factor prices itself).
 
     '
-  cost_paid: 'The AR(1) residualization assumes linear mean-reversion in the proxy; if the proxy exhibits
-    regime-switching or long-memory dynamics, the extracted innovations are contaminated by mis-specified
-    conditional means. The proxy uses unweighted absolute returns rather than variance-optimal weighting,
-    introducing approximation error in the factor''s signal-to-noise ratio. GMM estimation with unconditional
-    moments sacrifices efficiency gains from conditional moment conditions.
+  cost_paid: 'The AR(1) residualization assumes linear mean-reversion in the proxy;
+    if the proxy exhibits regime-switching or long-memory dynamics, the extracted
+    innovations are contaminated by mis-specified conditional means. The proxy uses
+    unweighted absolute returns rather than variance-optimal weighting, introducing
+    approximation error in the factor''s signal-to-noise ratio. GMM estimation with
+    unconditional moments sacrifices efficiency gains from conditional moment conditions.
 
     '
   preconditions:
-  - Test assets must be sortable into portfolios exhibiting a monotone relationship with the candidate
-    factor's betas
-  - The aggregate proxy must be constructible from high-frequency absolute observations across a sufficiently
-    large cross-section of units
-  - The innovation process must be well-approximated by a low-order (e.g., AR(1)) linear filter so that
-    residuals capture genuine surprises
-  - The factor risk price must be estimable with sufficient statistical power given the sample length
+  - Test assets must be sortable into portfolios exhibiting a monotone relationship
+    with the candidate factor's betas
+  - The aggregate proxy must be constructible from high-frequency absolute observations
+    across a sufficiently large cross-section of units
+  - The innovation process must be well-approximated by a low-order (e.g., AR(1))
+    linear filter so that residuals capture genuine surprises
+  - The factor risk price must be estimable with sufficient statistical power given
+    the sample length
   failure_modes:
-  - If the cross-sectional return pattern is non-monotone in betas (e.g., U-shaped), a single-factor SDF
-    cannot reproduce the spread and additional factors are needed
-  - If the aggregate proxy's dynamics shift structurally (e.g., regime change), the AR(1) residual extraction
-    becomes biased and the factor loses pricing power
-  - If a competing risk factor subsumes the candidate factor's explanatory power (e.g., liquidity subsumes
-    volatility in a different sample), the SDF over-prices the candidate and under-prices the competitor
-  - The linear SDF specification fails if the true pricing kernel is nonlinear in the factor innovations
-    (e.g., quadratic in volatility changes)
+  - If the cross-sectional return pattern is non-monotone in betas (e.g., U-shaped),
+    a single-factor SDF cannot reproduce the spread and additional factors are needed
+  - If the aggregate proxy's dynamics shift structurally (e.g., regime change), the
+    AR(1) residual extraction becomes biased and the factor loses pricing power
+  - If a competing risk factor subsumes the candidate factor's explanatory power (e.g.,
+    liquidity subsumes volatility in a different sample), the SDF over-prices the
+    candidate and under-prices the competitor
+  - The linear SDF specification fails if the true pricing kernel is nonlinear in
+    the factor innovations (e.g., quadratic in volatility changes)
 sources:
 - id: W2113107692
   title: Carry Trades and Global Foreign Exchange Volatility
@@ -197,6 +212,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

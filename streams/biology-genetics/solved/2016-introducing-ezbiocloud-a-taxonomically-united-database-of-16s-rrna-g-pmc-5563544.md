@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-5563544
 kind: solved_problem
-title: 'Introducing EzBioCloud: a taxonomically united database of 16S rRNA gene sequences and whole-genome
-  assemblies'
+title: 'Introducing EzBioCloud: a taxonomically united database of 16S rRNA gene sequences
+  and whole-genome assemblies'
 year: 2016
 streams:
 - biology-genetics
@@ -13,138 +13,159 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: bb972b7abbaaf3ebaa68ae02c193e6681e402ee2d83aa4d5b96f45c13d6241fb
-one_sentence_insight: A multi-step composite pipeline combining gene-based searches and tetra-nucleotide
-  composition followed by OrthoANI calculation correctly reidentified 27% of misclassified bacterial genomes
-  in public databases.
-the_trick: Rather than relying on any single marker gene, the pipeline uses a layered composite search
-  engine that first narrows candidates via 16S rRNA, gyrB, and recA gene hits plus tetra-nucleotide z-scores,
-  then applies OrthoANI with a 95% cutoff for final species delineation. This ensures all phylogenetically
-  neighbouring taxa are captured before the decisive whole-genome ANI computation, overcoming the resolution
+one_sentence_insight: A multi-step composite pipeline combining gene-based searches
+  and tetra-nucleotide composition followed by OrthoANI calculation correctly reidentified
+  27% of misclassified bacterial genomes in public databases.
+the_trick: Rather than relying on any single marker gene, the pipeline uses a layered
+  composite search engine that first narrows candidates via 16S rRNA, gyrB, and recA
+  gene hits plus tetra-nucleotide z-scores, then applies OrthoANI with a 95% cutoff
+  for final species delineation. This ensures all phylogenetically neighbouring taxa
+  are captured before the decisive whole-genome ANI computation, overcoming the resolution
   ceiling of any single method.
-counterfactual: Without the composite approach, 4,285 whole-genome assemblies lacking 16S rRNA gene sequences
-  would have been impossible to place phylogenetically, and the 16,701 genomes with incorrect taxonomic
-  names deposited by primary submitters would have remained misidentified.
+counterfactual: Without the composite approach, 4,285 whole-genome assemblies lacking
+  16S rRNA gene sequences would have been impossible to place phylogenetically, and
+  the 16,701 genomes with incorrect taxonomic names deposited by primary submitters
+  would have remained misidentified.
 enabling_conditions:
-- Availability of a curated Reference Genome Database (RefGD) holding tetra-nucleotide compositions, gyrB,
-  and recA sequences from type or representative strains
-- Use of usearch for rapid gene-based searching instead of blastn to enable genome-scale candidate screening
-- OrthoANI algorithm providing a fast and accurate whole-genome similarity metric replacing laborious
-  DNA-DNA hybridization
-- Composite candidate list construction ensuring all phylogenetically neighbouring taxa are included before
-  final ANI computation
+- Availability of a curated Reference Genome Database (RefGD) holding tetra-nucleotide
+  compositions, gyrB, and recA sequences from type or representative strains
+- Use of usearch for rapid gene-based searching instead of blastn to enable genome-scale
+  candidate screening
+- OrthoANI algorithm providing a fast and accurate whole-genome similarity metric
+  replacing laborious DNA-DNA hybridization
+- Composite candidate list construction ensuring all phylogenetically neighbouring
+  taxa are included before final ANI computation
 problem_structure:
-  objects: Whole-genome assemblies (WGAs) of bacterial and archaeal strains, each represented as a nucleotide
-    sequence with associated gene sequences (16S rRNA, gyrB, recA) and tetra-nucleotide composition profiles.
-  unknown: The correct species-level taxonomic assignment (or genus-level if species resolution is insufficient)
-    for each query WGA, mapping it to the appropriate node in the Linnean hierarchy of Bacteria and Archaea.
-  constraints: Some WGAs lack 16S rRNA gene sequences entirely (4,285 out of 62,362 qualified WGAs). Tetra-nucleotide
-    composition alone is biased by large-scale lateral gene transfer. Species delineation requires a hard
-    95% OrthoANI threshold. Type strain genomes may be unavailable for some taxa.
-  objective: Maximize the fraction of WGAs correctly identified at the species or subspecies level while
-    minimizing misidentification, using a pipeline that is robust to missing markers and lateral gene
-    transfer artifacts.
-  regime: 'Large-scale genomic census regime: approximately 70,000 publicly available genome assemblies
-    spanning thousands of species, where no single identification method covers all cases and computational
-    throughput matters.'
-  invariants: The 95% OrthoANI threshold for species delineation is fixed. The taxonomic hierarchy (phyla,
-    classes, orders, families, genera, species) provides a fixed structural framework. Type strain genomes
-    serve as the ground-truth anchor for each named species.
+  objects: Whole-genome assemblies (WGAs) of bacterial and archaeal strains, each
+    represented as a nucleotide sequence with associated gene sequences (16S rRNA,
+    gyrB, recA) and tetra-nucleotide composition profiles.
+  unknown: The correct species-level taxonomic assignment (or genus-level if species
+    resolution is insufficient) for each query WGA, mapping it to the appropriate
+    node in the Linnean hierarchy of Bacteria and Archaea.
+  constraints: Some WGAs lack 16S rRNA gene sequences entirely (4,285 out of 62,362
+    qualified WGAs). Tetra-nucleotide composition alone is biased by large-scale lateral
+    gene transfer. Species delineation requires a hard 95% OrthoANI threshold. Type
+    strain genomes may be unavailable for some taxa.
+  objective: Maximize the fraction of WGAs correctly identified at the species or
+    subspecies level while minimizing misidentification, using a pipeline that is
+    robust to missing markers and lateral gene transfer artifacts.
+  regime: 'Large-scale genomic census regime: approximately 70,000 publicly available
+    genome assemblies spanning thousands of species, where no single identification
+    method covers all cases and computational throughput matters.'
+  invariants: The 95% OrthoANI threshold for species delineation is fixed. The taxonomic
+    hierarchy (phyla, classes, orders, families, genera, species) provides a fixed
+    structural framework. Type strain genomes serve as the ground-truth anchor for
+    each named species.
 failed_attempts:
 - approach: 16S rRNA gene-based classification alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Even almost identical 16S rRNA gene sequences may not guarantee that two strains belong
-    to the same species, making 16S-based classification unreliable at the species level. Additionally,
-    4,285 qualified WGAs contained no 16S rRNA gene sequences at all, making purely 16S-based identification
-    impossible for those genomes.
+  why_it_failed: Even almost identical 16S rRNA gene sequences may not guarantee that
+    two strains belong to the same species, making 16S-based classification unreliable
+    at the species level. Additionally, 4,285 qualified WGAs contained no 16S rRNA
+    gene sequences at all, making purely 16S-based identification impossible for those
+    genomes.
   span: s:003
 - approach: DNA-DNA hybridization for species delineation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: DNA-DNA hybridization was used to complement 16S rRNA gene-based classification but is
-    error-prone and laborious, making it impractical for genome-scale screening of tens of thousands of
-    assemblies.
+  why_it_failed: DNA-DNA hybridization was used to complement 16S rRNA gene-based
+    classification but is error-prone and laborious, making it impractical for genome-scale
+    screening of tens of thousands of assemblies.
   span: s:003
 - approach: Tetra-nucleotide composition as sole identification method
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Tetra-nucleotide composition alone is not a phylogenetic approach and is prone to bias
-    by large-scale lateral gene transfer, which can cause distantly related organisms to appear compositionally
-    similar.
+  why_it_failed: Tetra-nucleotide composition alone is not a phylogenetic approach
+    and is prone to bias by large-scale lateral gene transfer, which can cause distantly
+    related organisms to appear compositionally similar.
   span: s:015
 operator_interface:
   requires:
   - A query entity whose identity must be resolved against a curated reference set
-  - Multiple independent, partially redundant similarity signals available for the query entity
-  - A reference database with quality-controlled entries spanning the relevant taxonomic or functional
-    space
-  - A calibrated scalar-distance threshold separating same-class from different-class pairs
+  - Multiple independent, partially redundant similarity signals available for the
+    query entity
+  - A reference database with quality-controlled entries spanning the relevant taxonomic
+    or functional space
+  - A calibrated scalar-distance threshold separating same-class from different-class
+    pairs
   produces:
-  - A taxonomically validated species-level (or equivalent class-level) assignment for each query entity
-  - A corrected label set replacing depositor-assigned labels with pipeline-verified labels
+  - A taxonomically validated species-level (or equivalent class-level) assignment
+    for each query entity
+  - A corrected label set replacing depositor-assigned labels with pipeline-verified
+    labels
   - A hierarchical classification tree spanning phylum-to-species granularity
   conflicts_with:
-  - Query entity lacks all required marker signals (no gene-based or composition-based evidence available)
-  - Reference database does not yet contain representatives of the relevant class, causing false 'unidentified'
-    assignments
-  - High rates of horizontal signal transfer between lineages corrupt the composition-based filter signal
+  - Query entity lacks all required marker signals (no gene-based or composition-based
+    evidence available)
+  - Reference database does not yet contain representatives of the relevant class,
+    causing false 'unidentified' assignments
+  - High rates of horizontal signal transfer between lineages corrupt the composition-based
+    filter signal
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A multi-stage filtering pipeline progressively narrows a large candidate set using complementary
-    coarse-grained similarity signals, then applies a decisive high-resolution scalar-distance threshold
-    at the final stage to resolve identity at the target granularity.
+  abstract_form: 'A multi-stage filtering pipeline progressively narrows a large candidate
+    set using complementary coarse-grained similarity signals, then applies a decisive
+    high-resolution scalar-distance threshold at the final stage to resolve identity
+    at the target granularity.
 
     '
-  before_state: 'A large set of entities with depositor-assigned labels of unknown reliability, plus a
-    curated reference set of quality-controlled exemplars, with no validated mapping between query entities
-    and reference classes.
+  before_state: 'A large set of entities with depositor-assigned labels of unknown
+    reliability, plus a curated reference set of quality-controlled exemplars, with
+    no validated mapping between query entities and reference classes.
 
     '
-  obstacle: 'No single similarity signal achieves sufficient resolution at the target granularity: some
-    signals lack discriminative power at fine scales (ceiling effect), some are absent for a non-trivial
-    fraction of queries, and some are corrupted by large-scale transfer of signal components between lineages,
-    making any one signal insufficient for reliable classification.
+  obstacle: 'No single similarity signal achieves sufficient resolution at the target
+    granularity: some signals lack discriminative power at fine scales (ceiling effect),
+    some are absent for a non-trivial fraction of queries, and some are corrupted
+    by large-scale transfer of signal components between lineages, making any one
+    signal insufficient for reliable classification.
 
     '
-  transformation: '(1) Screen queries for minimum quality. (2) For each query, apply multiple independent
-    coarse filters (gene-based searches and composition-based z-scores) against a reference database,
-    unioning their best hits into a candidate list that captures all plausible phylogenetic neighbours.
-    (3) Compute a high-resolution pairwise scalar distance (OrthoANI) between the query and each candidate.
-    (4) Apply a fixed threshold (95 %) to the scalar distance for final class assignment. (5) Assign ''unidentified''
-    if no candidate passes or if all coarse filters return empty.
+  transformation: '(1) Screen queries for minimum quality. (2) For each query, apply
+    multiple independent coarse filters (gene-based searches and composition-based
+    z-scores) against a reference database, unioning their best hits into a candidate
+    list that captures all plausible phylogenetic neighbours. (3) Compute a high-resolution
+    pairwise scalar distance (OrthoANI) between the query and each candidate. (4)
+    Apply a fixed threshold (95 %) to the scalar distance for final class assignment.
+    (5) Assign ''unidentified'' if no candidate passes or if all coarse filters return
+    empty.
 
     '
-  invariant_exploited: 'The scalar-distance threshold at the final stage exploits the empirical observation
-    that intra-class pairwise distances cluster tightly above a sharp boundary (≈ 95 %) while inter-class
-    distances fall below it, creating a near-bimodal distribution that permits a single cutoff to separate
-    classes with high precision.
+  invariant_exploited: 'The scalar-distance threshold at the final stage exploits
+    the empirical observation that intra-class pairwise distances cluster tightly
+    above a sharp boundary (≈ 95 %) while inter-class distances fall below it, creating
+    a near-bimodal distribution that permits a single cutoff to separate classes with
+    high precision.
 
     '
-  cost_paid: 'Multiple database searches per query (gene-based + composition-based) increase computational
-    cost relative to a single-marker approach; the 95 % threshold is a fixed cutoff that may misclassify
-    borderline cases; the pipeline cannot resolve entities for which all coarse-filter signals are absent,
-    yielding a small but nonzero ''unidentified'' rate.
+  cost_paid: 'Multiple database searches per query (gene-based + composition-based)
+    increase computational cost relative to a single-marker approach; the 95 % threshold
+    is a fixed cutoff that may misclassify borderline cases; the pipeline cannot resolve
+    entities for which all coarse-filter signals are absent, yielding a small but
+    nonzero ''unidentified'' rate.
 
     '
   preconditions:
-  - A curated reference database with quality-controlled exemplars spanning the relevant class space
+  - A curated reference database with quality-controlled exemplars spanning the relevant
+    class space
   - At least two partially independent similarity signals available per query entity
-  - A scalar-distance metric whose intra-class vs. inter-class distributions are empirically separable
-    at a fixed threshold
+  - A scalar-distance metric whose intra-class vs. inter-class distributions are empirically
+    separable at a fixed threshold
   - Query entities pass a minimum quality screen before pipeline entry
   failure_modes:
-  - Query entity lacks all coarse-filter signals (no gene-based or composition-based evidence), yielding
-    'unidentified'
-  - Reference database is incomplete for a given class, causing false negatives at the final threshold
-    stage
-  - High rates of horizontal signal transfer between lineages corrupt the composition-based filter, admitting
-    misleading candidates
-  - Borderline cases near the 95 % threshold are sensitive to sequencing error or assembly quality, potentially
-    flipping classification
+  - Query entity lacks all coarse-filter signals (no gene-based or composition-based
+    evidence), yielding 'unidentified'
+  - Reference database is incomplete for a given class, causing false negatives at
+    the final threshold stage
+  - High rates of horizontal signal transfer between lineages corrupt the composition-based
+    filter, admitting misleading candidates
+  - Borderline cases near the 95 % threshold are sensitive to sequencing error or
+    assembly quality, potentially flipping classification
 sources:
 - id: PMC-5563544
-  title: 'Introducing EzBioCloud: a taxonomically united database of 16S rRNA gene sequences and whole-genome
-    assemblies'
+  title: 'Introducing EzBioCloud: a taxonomically united database of 16S rRNA gene
+    sequences and whole-genome assemblies'
   url: https://doi.org/10.1099/ijsem.0.001755
 solves:
 - P-introducing-ezbiocloud-a-taxonomically-united-database-o
@@ -186,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

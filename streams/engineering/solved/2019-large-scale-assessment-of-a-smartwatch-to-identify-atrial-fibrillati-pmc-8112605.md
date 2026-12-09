@@ -12,129 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 924cdf6bd76bb6098a3df8be62a5a43d70fbba799e5f02968112ed328e5d7e07
-one_sentence_insight: A wrist-worn optical sensor that intermittently samples pulse intervals and gates
-  notifications on sustained irregularity can identify atrial fibrillation at population scale with high
-  precision.
-the_trick: The system uses a consumer smartwatch's photoplethysmography sensor to passively generate 1-minute
-  tachograms while the wearer is at rest, classifying each as regular or irregular based on pulse-interval
-  variation. Rather than alerting on any single irregular window, the algorithm requires sustained irregular
-  tachograms before triggering a notification, then routes the user through a fully remote pipeline—telemedicine
-  visit followed by a mailed 7-day ECG patch—eliminating any need for on-site clinical infrastructure.
-counterfactual: Without the multi-tachogram confirmation gate, the algorithm would have generated far
-  more false-positive alerts, overwhelming the telemedicine and ECG-patch confirmation pathway. Without
-  the siteless remote design, enrolling hundreds of thousands of participants would have been logistically
-  impossible, making population-scale validation infeasible.
+one_sentence_insight: A wrist-worn optical sensor that intermittently samples pulse
+  intervals and gates notifications on sustained irregularity can identify atrial
+  fibrillation at population scale with high precision.
+the_trick: The system uses a consumer smartwatch's photoplethysmography sensor to
+  passively generate 1-minute tachograms while the wearer is at rest, classifying
+  each as regular or irregular based on pulse-interval variation. Rather than alerting
+  on any single irregular window, the algorithm requires sustained irregular tachograms
+  before triggering a notification, then routes the user through a fully remote pipeline—telemedicine
+  visit followed by a mailed 7-day ECG patch—eliminating any need for on-site clinical
+  infrastructure.
+counterfactual: Without the multi-tachogram confirmation gate, the algorithm would
+  have generated far more false-positive alerts, overwhelming the telemedicine and
+  ECG-patch confirmation pathway. Without the siteless remote design, enrolling hundreds
+  of thousands of participants would have been logistically impossible, making population-scale
+  validation infeasible.
 enabling_conditions:
-- Consumer smartwatch with intermittent photoplethysmography sensor capable of passive pulse-interval
-  measurement at rest
-- Notification algorithm that gates on sustained irregular tachograms to suppress false positives
-- Fully remote pipeline (electronic consent, telemedicine triage, mailed ECG patch) enabling enrollment
-  of 419,297 participants without site visits
-- Multi-tier ECG adjudication (technician reading, dual clinician review, committee resolution) for ground-truth
-  confirmation
+- Consumer smartwatch with intermittent photoplethysmography sensor capable of passive
+  pulse-interval measurement at rest
+- Notification algorithm that gates on sustained irregular tachograms to suppress
+  false positives
+- Fully remote pipeline (electronic consent, telemedicine triage, mailed ECG patch)
+  enabling enrollment of 419,297 participants without site visits
+- Multi-tier ECG adjudication (technician reading, dual clinician review, committee
+  resolution) for ground-truth confirmation
 problem_structure:
-  objects: Discrete 1-minute tachograms (pulse-interval time series) sampled intermittently by a wrist-worn
-    optical sensor; binary classification labels (regular vs. irregular) per tachogram; notification events
-    gated on sustained irregularity; ECG patch recordings as ground-truth reference signals.
-  unknown: The positive predictive value of the smartwatch algorithm at both the notification level and
-    the individual tachogram level, and the overall diagnostic yield of atrial fibrillation among notified
-    participants.
-  constraints: The optical sensor measures only intermittently during rest, not continuously; the algorithm
-    must minimize false positives by design; ground-truth confirmation is limited to participants who
-    return analyzable ECG patches (20.8% of notified); paroxysmal atrial fibrillation may resolve before
-    patch application, creating inherent censoring.
-  objective: Maximize positive predictive value of atrial fibrillation detection while maintaining a notification
-    rate low enough to be actionable at population scale (0.52% of 419,297 enrolled).
-  regime: 'Large-scale pragmatic deployment regime: hundreds of thousands of self-selected consumers,
-    intermittent passive sensing, remote confirmation with substantial loss to follow-up, and paroxysmal
-    (episodic) disease presentation.'
-  invariants: Pulse-interval variation is the sole discriminant signal; the algorithm's precision-first
-    design philosophy is fixed; the confirmation pathway (telemedicine then ECG patch) is deterministic
-    and fully remote; the tachogram window length (1 minute) and rest-state requirement are fixed sensing
-    constraints.
+  objects: Discrete 1-minute tachograms (pulse-interval time series) sampled intermittently
+    by a wrist-worn optical sensor; binary classification labels (regular vs. irregular)
+    per tachogram; notification events gated on sustained irregularity; ECG patch
+    recordings as ground-truth reference signals.
+  unknown: The positive predictive value of the smartwatch algorithm at both the notification
+    level and the individual tachogram level, and the overall diagnostic yield of
+    atrial fibrillation among notified participants.
+  constraints: The optical sensor measures only intermittently during rest, not continuously;
+    the algorithm must minimize false positives by design; ground-truth confirmation
+    is limited to participants who return analyzable ECG patches (20.8% of notified);
+    paroxysmal atrial fibrillation may resolve before patch application, creating
+    inherent censoring.
+  objective: Maximize positive predictive value of atrial fibrillation detection while
+    maintaining a notification rate low enough to be actionable at population scale
+    (0.52% of 419,297 enrolled).
+  regime: 'Large-scale pragmatic deployment regime: hundreds of thousands of self-selected
+    consumers, intermittent passive sensing, remote confirmation with substantial
+    loss to follow-up, and paroxysmal (episodic) disease presentation.'
+  invariants: Pulse-interval variation is the sole discriminant signal; the algorithm's
+    precision-first design philosophy is fixed; the confirmation pathway (telemedicine
+    then ECG patch) is deterministic and fully remote; the tachogram window length
+    (1 minute) and rest-state requirement are fixed sensing constraints.
 failed_attempts:
-- approach: Continuous Holter monitors and implantable loop recorders for atrial fibrillation detection
+- approach: Continuous Holter monitors and implantable loop recorders for atrial fibrillation
+    detection
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These devices require invasive implantation or user activation and have limited monitoring
-    windows, making them unable to reach the broad consumer population where undiagnosed paroxysmal atrial
-    fibrillation lurks undetected.
+  why_it_failed: These devices require invasive implantation or user activation and
+    have limited monitoring windows, making them unable to reach the broad consumer
+    population where undiagnosed paroxysmal atrial fibrillation lurks undetected.
   span: s:006
 - approach: Traditional site-based clinical trial design for validation at scale
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Traditional clinical trials require site visits, physical examinations, and expensive
-    infrastructure, making it impractical to enroll hundreds of thousands of participants needed for population-scale
-    validation of a consumer detection algorithm.
+  why_it_failed: Traditional clinical trials require site visits, physical examinations,
+    and expensive infrastructure, making it impractical to enroll hundreds of thousands
+    of participants needed for population-scale validation of a consumer detection
+    algorithm.
   span: s:007
 operator_interface:
   requires:
   - A noisy intermittent sensor signal from which short-window regularity can be assessed
   - A downstream confirmatory assay with higher specificity than the screening sensor
-  - A notification-gating threshold tuned to suppress false positives at the cost of sensitivity
-  - A remote enrollment and adjudication pipeline capable of operating without physical site visits
+  - A notification-gating threshold tuned to suppress false positives at the cost
+    of sensitivity
+  - A remote enrollment and adjudication pipeline capable of operating without physical
+    site visits
   produces:
-  - High-precision binary alerts (PPV ≈ 0.84 at notification level) from a consumer-grade sensor
+  - High-precision binary alerts (PPV ≈ 0.84 at notification level) from a consumer-grade
+    sensor
   - A triaged cohort routed to confirmatory testing with quantified diagnostic yield
   conflicts_with:
   - Scenarios requiring high sensitivity or detection of short/low-burden episodes
-  - Populations where the confirmatory assay has high loss-to-follow-up or delayed application relative
-    to episode onset
+  - Populations where the confirmatory assay has high loss-to-follow-up or delayed
+    application relative to episode onset
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: gated_screening_cascade_with_remote_confirmation
-  abstract_form: 'A multi-stage cascade that applies a high-threshold anomaly gate on a noisy low-cost
-    sensor stream, then routes only sustained-positive signals through a remote confirmation pipeline,
-    trading sensitivity for precision while enabling population-scale deployment without physical infrastructure.
+  abstract_form: 'A multi-stage cascade that applies a high-threshold anomaly gate
+    on a noisy low-cost sensor stream, then routes only sustained-positive signals
+    through a remote confirmation pipeline, trading sensitivity for precision while
+    enabling population-scale deployment without physical infrastructure.
 
     '
-  before_state: 'A large, unstructured population with a condition that is often subclinical or episodic,
-    monitored by a noisy intermittent consumer sensor incapable of definitive diagnosis, and no scalable
-    pathway to connect sensor-level irregularity to clinical confirmation.
+  before_state: 'A large, unstructured population with a condition that is often subclinical
+    or episodic, monitored by a noisy intermittent consumer sensor incapable of definitive
+    diagnosis, and no scalable pathway to connect sensor-level irregularity to clinical
+    confirmation.
 
     '
-  obstacle: 'The sensor signal is too noisy and the condition too episodic for any single-threshold detector
-    to achieve both acceptable precision and recall; additionally, traditional validation requires site-based
-    clinical infrastructure that cannot scale to hundreds of thousands of participants.
+  obstacle: 'The sensor signal is too noisy and the condition too episodic for any
+    single-threshold detector to achieve both acceptable precision and recall; additionally,
+    traditional validation requires site-based clinical infrastructure that cannot
+    scale to hundreds of thousands of participants.
 
     '
-  transformation: '(1) Segment the continuous noisy sensor stream into fixed-duration windows and classify
-    each as regular or irregular via a variation statistic. (2) Apply a sustained-anomaly gate requiring
-    consecutive irregular windows before emitting a notification, deliberately raising the threshold to
-    suppress false positives. (3) Route each notification through a remote telemedicine triage step, then
-    a mailed confirmatory assay with multi-reader adjudication. (4) Execute the entire pipeline—enrollment,
-    monitoring, notification, triage, confirmation—without any on-site visit.
+  transformation: '(1) Segment the continuous noisy sensor stream into fixed-duration
+    windows and classify each as regular or irregular via a variation statistic. (2)
+    Apply a sustained-anomaly gate requiring consecutive irregular windows before
+    emitting a notification, deliberately raising the threshold to suppress false
+    positives. (3) Route each notification through a remote telemedicine triage step,
+    then a mailed confirmatory assay with multi-reader adjudication. (4) Execute the
+    entire pipeline—enrollment, monitoring, notification, triage, confirmation—without
+    any on-site visit.
 
     '
-  invariant_exploited: 'The temporal persistence of the target condition (sustained irregularity over
-    multiple consecutive windows) is more stable than transient artifacts in the sensor signal, so requiring
-    sustained anomaly acts as a temporal majority-vote filter that separates true signal from noise without
-    requiring a clean physical model of the sensor.
+  invariant_exploited: 'The temporal persistence of the target condition (sustained
+    irregularity over multiple consecutive windows) is more stable than transient
+    artifacts in the sensor signal, so requiring sustained anomaly acts as a temporal
+    majority-vote filter that separates true signal from noise without requiring a
+    clean physical model of the sensor.
 
     '
-  cost_paid: 'Sensitivity is deliberately sacrificed: short or low-burden episodes are missed entirely;
-    only 20.8% of notified participants returned analyzable confirmatory data; the confirmatory assay
-    applied on average 13 days post-notification may miss the index episode; the system is not designed
-    as a screening tool and cannot report sensitivity or specificity.
+  cost_paid: 'Sensitivity is deliberately sacrificed: short or low-burden episodes
+    are missed entirely; only 20.8% of notified participants returned analyzable confirmatory
+    data; the confirmatory assay applied on average 13 days post-notification may
+    miss the index episode; the system is not designed as a screening tool and cannot
+    report sensitivity or specificity.
 
     '
   preconditions:
-  - The target condition must exhibit sustained temporal persistence over multiple consecutive observation
-    windows
-  - A higher-specificity confirmatory assay must exist and be deliverable remotely (e.g., by mail)
-  - The population must be large enough that even a low notification rate yields a statistically meaningful
-    confirmed cohort
-  - Participants must have compatible consumer hardware and digital connectivity for remote enrollment
-    and telemedicine
+  - The target condition must exhibit sustained temporal persistence over multiple
+    consecutive observation windows
+  - A higher-specificity confirmatory assay must exist and be deliverable remotely
+    (e.g., by mail)
+  - The population must be large enough that even a low notification rate yields a
+    statistically meaningful confirmed cohort
+  - Participants must have compatible consumer hardware and digital connectivity for
+    remote enrollment and telemedicine
   failure_modes:
-  - If the target condition is transient or short-burden, the sustained-anomaly gate will systematically
-    miss it (sensitivity collapse)
-  - If the confirmatory assay is applied too late relative to episode onset, true positives are misclassified
-    as false positives due to temporal offset
-  - If loss-to-follow-up in the confirmation stage is high, the measured PPV is biased and generalizability
-    is compromised
-  - If non-target arrhythmias produce sustained irregularity, they trigger notifications that are adjudicated
-    as negative, inflating the apparent false-positive rate
+  - If the target condition is transient or short-burden, the sustained-anomaly gate
+    will systematically miss it (sensitivity collapse)
+  - If the confirmatory assay is applied too late relative to episode onset, true
+    positives are misclassified as false positives due to temporal offset
+  - If loss-to-follow-up in the confirmation stage is high, the measured PPV is biased
+    and generalizability is compromised
+  - If non-target arrhythmias produce sustained irregularity, they trigger notifications
+    that are adjudicated as negative, inflating the apparent false-positive rate
 sources:
 - id: PMC-8112605
   title: Large-Scale Assessment of a Smartwatch to Identify Atrial Fibrillation
@@ -179,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

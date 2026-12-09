@@ -12,144 +12,171 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 7cde4f62c44315122ff6d7da66e27edcc4d3a4d0aeedb62283e3867682760c1a
-one_sentence_insight: PCET mechanisms (sequential vs concerted) are distinguished by thermodynamic exclusionary
-  arguments, driving-force slopes, and careful KIE analysis rather than by detecting intermediates.
-the_trick: The key unlock is mapping mechanisms onto "PCET-zone diagrams" where varying thermodynamic
-  driving forces (ΔG°_PT and ΔG°_ET) and coupling strengths switches or eliminates specific pathways,
-  allowing chemists to rule out sequential mechanisms when their required rate constants exceed physical
-  limits like diffusion control. Combined with driving-force dependence slopes (α ≈ 0.5 for CEPT vs different
-  slopes for sequential) and rigorous KIE interpretation that accounts for anharmonic proton potentials,
-  this framework replaces the failed strategy of hunting for undetectable intermediates.
-counterfactual: Without these guidelines, chemists would misassign CEPT mechanisms as sequential ETPT
-  based solely on a KIE ≈ 1, missing the critical role of anharmonic proton potentials and thermally accessible
-  tunneling distances that suppress KIEs in concerted pathways. The field would lack any systematic method
-  to distinguish mechanisms when intermediates are undetectable and activation energies are too similar.
+one_sentence_insight: PCET mechanisms (sequential vs concerted) are distinguished
+  by thermodynamic exclusionary arguments, driving-force slopes, and careful KIE analysis
+  rather than by detecting intermediates.
+the_trick: The key unlock is mapping mechanisms onto "PCET-zone diagrams" where varying
+  thermodynamic driving forces (ΔG°_PT and ΔG°_ET) and coupling strengths switches
+  or eliminates specific pathways, allowing chemists to rule out sequential mechanisms
+  when their required rate constants exceed physical limits like diffusion control.
+  Combined with driving-force dependence slopes (α ≈ 0.5 for CEPT vs different slopes
+  for sequential) and rigorous KIE interpretation that accounts for anharmonic proton
+  potentials, this framework replaces the failed strategy of hunting for undetectable
+  intermediates.
+counterfactual: Without these guidelines, chemists would misassign CEPT mechanisms
+  as sequential ETPT based solely on a KIE ≈ 1, missing the critical role of anharmonic
+  proton potentials and thermally accessible tunneling distances that suppress KIEs
+  in concerted pathways. The field would lack any systematic method to distinguish
+  mechanisms when intermediates are undetectable and activation energies are too similar.
 enabling_conditions:
-- Thermodynamic square scheme with quantified ΔG° values for all four corners (ET, PT, CEPT, and coupled
-  states)
-- Valid Marcus theory framework connecting driving force to rate constants with predictable slopes
-- Nernstian relationship ΔE° = 0.059 · ΔpKa linking proton and electron thermodynamics at 298 K
-- Access to temperature-, pressure-, and isotope-dependent kinetic measurements for mechanism discrimination
-- Ability to vary driving forces systematically across a range to observe bell-shaped vs linear dependencies
+- Thermodynamic square scheme with quantified ΔG° values for all four corners (ET,
+  PT, CEPT, and coupled states)
+- Valid Marcus theory framework connecting driving force to rate constants with predictable
+  slopes
+- Nernstian relationship ΔE° = 0.059 · ΔpKa linking proton and electron thermodynamics
+  at 298 K
+- Access to temperature-, pressure-, and isotope-dependent kinetic measurements for
+  mechanism discrimination
+- Ability to vary driving forces systematically across a range to observe bell-shaped
+  vs linear dependencies
 problem_structure:
-  objects: Proton-coupled electron transfer reactions characterized by interdependent proton and electron
-    transfer steps, with thermodynamic driving forces (ΔG°_PT, ΔG°_ET), coupling strengths, kinetic isotope
-    effects, and activation volumes as measurable quantities.
-  unknown: The dominant mechanistic pathway (sequential ET-then-PT, sequential PT-then-ET, or concerted
-    CEPT) for a given PCET reaction under specific conditions.
-  constraints: Intermediates in sequential mechanisms are typically short-lived and never accumulate to
-    detectable concentrations; KIEs can be misleading due to anharmonic proton potentials; activation
-    energies for different mechanisms often overlap; altering molecular structure to isolate variables
-    simultaneously changes electronic structure.
-  objective: Identify the correct mechanistic pathway by combining thermodynamic exclusionary arguments,
-    driving-force dependence analysis, and rigorous KIE interpretation into a unified decision framework.
-  regime: Condensed-phase chemical reactions at ambient to moderate temperatures where proton and electron
-    transfer are coupled, spanning enzymatic systems (e.g., soybean lipoxygenase) and synthetic molecular
-    catalysts.
-  invariants: The Nernstian relationship ΔE° = 0.059 · ΔpKa holds at 298 K regardless of mechanism; total
-    electron and proton stoichiometry is conserved; CEPT exhibits symmetric dependence on ΔG°_PT whether
-    oxidant or base strength is varied.
+  objects: Proton-coupled electron transfer reactions characterized by interdependent
+    proton and electron transfer steps, with thermodynamic driving forces (ΔG°_PT,
+    ΔG°_ET), coupling strengths, kinetic isotope effects, and activation volumes as
+    measurable quantities.
+  unknown: The dominant mechanistic pathway (sequential ET-then-PT, sequential PT-then-ET,
+    or concerted CEPT) for a given PCET reaction under specific conditions.
+  constraints: Intermediates in sequential mechanisms are typically short-lived and
+    never accumulate to detectable concentrations; KIEs can be misleading due to anharmonic
+    proton potentials; activation energies for different mechanisms often overlap;
+    altering molecular structure to isolate variables simultaneously changes electronic
+    structure.
+  objective: Identify the correct mechanistic pathway by combining thermodynamic exclusionary
+    arguments, driving-force dependence analysis, and rigorous KIE interpretation
+    into a unified decision framework.
+  regime: Condensed-phase chemical reactions at ambient to moderate temperatures where
+    proton and electron transfer are coupled, spanning enzymatic systems (e.g., soybean
+    lipoxygenase) and synthetic molecular catalysts.
+  invariants: The Nernstian relationship ΔE° = 0.059 · ΔpKa holds at 298 K regardless
+    of mechanism; total electron and proton stoichiometry is conserved; CEPT exhibits
+    symmetric dependence on ΔG°_PT whether oxidant or base strength is varied.
 failed_attempts:
 - approach: Detecting reaction intermediates to prove sequential mechanisms
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Intermediates in sequential mechanisms are typically short-lived and never accumulate
-    to a detectable degree, making their absence poor proof of a concerted reaction and their detection
-    impossible in many cases.
+  why_it_failed: Intermediates in sequential mechanisms are typically short-lived
+    and never accumulate to a detectable degree, making their absence poor proof of
+    a concerted reaction and their detection impossible in many cases.
   span: s:031
 - approach: Using kinetic isotope effects (KIEs) naively to assign mechanisms
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: KIEs can be expected for PTET mechanisms involving proton tunneling, pure ET reactions
-    can show KIEs in the range of 1–2, and CEPT reactions can exhibit KIE ≈ 1 due to anharmonic proton
-    potentials, making KIEs alone insufficient to distinguish mechanisms.
+  why_it_failed: KIEs can be expected for PTET mechanisms involving proton tunneling,
+    pure ET reactions can show KIEs in the range of 1–2, and CEPT reactions can exhibit
+    KIE ≈ 1 due to anharmonic proton potentials, making KIEs alone insufficient to
+    distinguish mechanisms.
   span: s:033
 - approach: Relying on activation energy differences to distinguish mechanisms
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Activation energies for sequential and concerted mechanisms are often too similar for
-    a clear mechanistic conclusion based on this metric alone.
+  why_it_failed: Activation energies for sequential and concerted mechanisms are often
+    too similar for a clear mechanistic conclusion based on this metric alone.
   span: s:036
-- approach: Applying theoretical CEPT frameworks without connecting to experimental observables
+- approach: Applying theoretical CEPT frameworks without connecting to experimental
+    observables
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The expected bell-shaped free-energy dependence for CEPT reactions lacked experimental
-    observation for a long time, with studies instead showing linear increases with slope α ≈ 0.4–0.5,
-    indicating a disconnect between theory and the accessible experimental regime.
+  why_it_failed: The expected bell-shaped free-energy dependence for CEPT reactions
+    lacked experimental observation for a long time, with studies instead showing
+    linear increases with slope α ≈ 0.4–0.5, indicating a disconnect between theory
+    and the accessible experimental regime.
   span: s:027
 operator_interface:
   requires:
-  - A coupled two-particle transfer system with quantifiable thermodynamic driving forces for each particle
-    independently
-  - Measurable observable rate constants across a range of driving forces (thermodynamic or kinetic variation)
+  - A coupled two-particle transfer system with quantifiable thermodynamic driving
+    forces for each particle independently
+  - Measurable observable rate constants across a range of driving forces (thermodynamic
+    or kinetic variation)
   - Ability to compute or estimate free energies for all candidate sequential sub-steps
   produces:
-  - A uniquely identified dominant mechanistic pathway (concerted vs. sequential) with supporting thermodynamic
-    and kinetic evidence
-  - A bounded mechanistic zone diagram mapping which pathways are viable in a given driving-force region
+  - A uniquely identified dominant mechanistic pathway (concerted vs. sequential)
+    with supporting thermodynamic and kinetic evidence
+  - A bounded mechanistic zone diagram mapping which pathways are viable in a given
+    driving-force region
   conflicts_with:
-  - Asynchronous concerted mechanisms where the two particles progress imbalanced at the transition state,
-    breaking the symmetric driving-force dependence
-  - Systems where altering one thermodynamic variable (e.g., distance) unavoidably co-varies electronic
-    structure parameters, preventing isolation of the discriminating observable
+  - Asynchronous concerted mechanisms where the two particles progress imbalanced
+    at the transition state, breaking the symmetric driving-force dependence
+  - Systems where altering one thermodynamic variable (e.g., distance) unavoidably
+    co-varies electronic structure parameters, preventing isolation of the discriminating
+    observable
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce an ambiguous multi-pathway mechanistic identification problem to a thermodynamic
-    exclusionary argument by computing free-energy landscapes for all candidate sub-steps, eliminating
-    physically impossible pathways via rate-limiting constraints, and mapping the surviving mechanism
-    onto a predictive zone diagram parameterized by driving forces.
+  abstract_form: 'Reduce an ambiguous multi-pathway mechanistic identification problem
+    to a thermodynamic exclusionary argument by computing free-energy landscapes for
+    all candidate sub-steps, eliminating physically impossible pathways via rate-limiting
+    constraints, and mapping the surviving mechanism onto a predictive zone diagram
+    parameterized by driving forces.
 
     '
-  before_state: 'A system where two coupled particles (or processes) can transfer sequentially in either
-    order or simultaneously, with no experimentally detectable intermediates, leaving the dominant pathway
-    ambiguous despite measurable overall kinetics.
+  before_state: 'A system where two coupled particles (or processes) can transfer
+    sequentially in either order or simultaneously, with no experimentally detectable
+    intermediates, leaving the dominant pathway ambiguous despite measurable overall
+    kinetics.
 
     '
-  obstacle: 'Candidate intermediate states are kinetically inaccessible (too short-lived to detect), and
-    a single diagnostic observable (e.g., isotope effect) is degenerate across multiple mechanisms, so
-    no single measurement uniquely identifies the pathway.
+  obstacle: 'Candidate intermediate states are kinetically inaccessible (too short-lived
+    to detect), and a single diagnostic observable (e.g., isotope effect) is degenerate
+    across multiple mechanisms, so no single measurement uniquely identifies the pathway.
 
     '
-  transformation: '(1) Enumerate all candidate mechanistic pathways and compute their thermodynamic driving
-    forces via a coupled square-scheme identity. (2) For each sequential candidate, calculate the required
-    rate constant for each sub-step; eliminate any pathway whose required rate exceeds a physical bound
-    (e.g., diffusion limit). (3) Measure the observable rate across a sweep of driving forces and fit
-    the functional form (bell-shaped vs. monotonic) to discriminate remaining candidates. (4) Cross-validate
-    with secondary observables (isotope effects, pressure/temperature dependence) whose signatures differ
-    across surviving mechanisms.
+  transformation: '(1) Enumerate all candidate mechanistic pathways and compute their
+    thermodynamic driving forces via a coupled square-scheme identity. (2) For each
+    sequential candidate, calculate the required rate constant for each sub-step;
+    eliminate any pathway whose required rate exceeds a physical bound (e.g., diffusion
+    limit). (3) Measure the observable rate across a sweep of driving forces and fit
+    the functional form (bell-shaped vs. monotonic) to discriminate remaining candidates.
+    (4) Cross-validate with secondary observables (isotope effects, pressure/temperature
+    dependence) whose signatures differ across surviving mechanisms.
 
     '
-  invariant_exploited: 'Thermodynamic coupling identity: the free-energy change for a combined two-particle
-    process equals the sum of free-energy changes for the individual particles in any order (state-function
-    path-independence), enabling construction of a closed square scheme whose corners are independently
-    measurable. Additionally, the physical upper bound on any rate constant (diffusion limit) provides
-    an absolute exclusion criterion independent of mechanism details.
+  invariant_exploited: 'Thermodynamic coupling identity: the free-energy change for
+    a combined two-particle process equals the sum of free-energy changes for the
+    individual particles in any order (state-function path-independence), enabling
+    construction of a closed square scheme whose corners are independently measurable.
+    Additionally, the physical upper bound on any rate constant (diffusion limit)
+    provides an absolute exclusion criterion independent of mechanism details.
 
     '
-  cost_paid: 'Requires systematic measurement across a range of thermodynamic driving forces (not a single
-    condition), which multiplies experimental effort. Assumes Marcus-theory quadratic free-energy relationships
-    hold; the inverted region may be experimentally inaccessible. Secondary observables (KIE, activation
-    volume) can be degenerate or confounded by anharmonicity, requiring careful modeling rather than naive
-    interpretation.
+  cost_paid: 'Requires systematic measurement across a range of thermodynamic driving
+    forces (not a single condition), which multiplies experimental effort. Assumes
+    Marcus-theory quadratic free-energy relationships hold; the inverted region may
+    be experimentally inaccessible. Secondary observables (KIE, activation volume)
+    can be degenerate or confounded by anharmonicity, requiring careful modeling rather
+    than naive interpretation.
 
     '
   preconditions:
-  - Two transferable particles (or processes) whose individual thermodynamic driving forces can be independently
-    tuned or varied
-  - A thermodynamic square scheme with at least three corners experimentally accessible (enabling closure
-    of the free-energy cycle)
-  - The overall observable rate must be measurable as a function of at least one driving force to extract
-    the functional dependence shape
-  - Physical bounds (e.g., maximum rate constant) must be estimable for the system under study
+  - Two transferable particles (or processes) whose individual thermodynamic driving
+    forces can be independently tuned or varied
+  - A thermodynamic square scheme with at least three corners experimentally accessible
+    (enabling closure of the free-energy cycle)
+  - The overall observable rate must be measurable as a function of at least one driving
+    force to extract the functional dependence shape
+  - Physical bounds (e.g., maximum rate constant) must be estimable for the system
+    under study
   failure_modes:
-  - Asynchronous concerted mechanisms where the two particles progress imbalanced at the transition state
-    produce a non-symmetric driving-force dependence that mimics a sequential pathway
-  - Co-variation of structural parameters (e.g., tunneling distance) with electronic parameters (e.g.,
-    redox potential, acidity) prevents isolation of the discriminating variable
-  - When all candidate sequential sub-steps fall within physical rate bounds, thermodynamic exclusion
-    alone cannot eliminate any pathway, requiring additional kinetic or spectroscopic discrimination
-  - Anharmonic proton potentials or thermally broad tunneling-distance distributions can suppress expected
-    isotope effects to near unity, removing a key secondary diagnostic
+  - Asynchronous concerted mechanisms where the two particles progress imbalanced
+    at the transition state produce a non-symmetric driving-force dependence that
+    mimics a sequential pathway
+  - Co-variation of structural parameters (e.g., tunneling distance) with electronic
+    parameters (e.g., redox potential, acidity) prevents isolation of the discriminating
+    variable
+  - When all candidate sequential sub-steps fall within physical rate bounds, thermodynamic
+    exclusion alone cannot eliminate any pathway, requiring additional kinetic or
+    spectroscopic discrimination
+  - Anharmonic proton potentials or thermally broad tunneling-distance distributions
+    can suppress expected isotope effects to near unity, removing a key secondary
+    diagnostic
 sources:
 - id: PMC-7880575
   title: Proton-Coupled Electron Transfer Guidelines, Fair and Square
@@ -195,6 +222,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

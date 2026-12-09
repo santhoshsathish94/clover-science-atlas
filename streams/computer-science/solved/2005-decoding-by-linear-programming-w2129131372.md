@@ -12,124 +12,140 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 750e99589579acac040fbbba359109085e16430fe32cc1f1c9a0d31e0fc4415f
-one_sentence_insight: A sparse signal corrupted by arbitrary errors can be recovered exactly by solving
-  a single convex ℓ₁-minimization program, given a restricted isometry condition on the coding matrix.
-the_trick: Construct a dual certificate vector via an iterative scheme that matches signs on the true
-  support and keeps inner products strictly below one off-support, thereby certifying optimality of the
-  ℓ₁ solution through convex duality. The alternating series of iterates converges absolutely because
-  the contraction factor θ_{S,2S}/(1−δ_S) is strictly less than one under the hypothesis δ_S + θ_{S,S}
-  + θ_{S,2S} < 1.
-counterfactual: Without the restricted isometry condition δ_S + θ_{S,S} + θ_{S,2S} < 1, the ℓ₁ program
-  could return a different sparse vector entirely, since highly coherent columns of the coding matrix
-  would allow multiple sparse representations of the same measurement.
+one_sentence_insight: A sparse signal corrupted by arbitrary errors can be recovered
+  exactly by solving a single convex ℓ₁-minimization program, given a restricted isometry
+  condition on the coding matrix.
+the_trick: Construct a dual certificate vector via an iterative scheme that matches
+  signs on the true support and keeps inner products strictly below one off-support,
+  thereby certifying optimality of the ℓ₁ solution through convex duality. The alternating
+  series of iterates converges absolutely because the contraction factor θ_{S,2S}/(1−δ_S)
+  is strictly less than one under the hypothesis δ_S + θ_{S,S} + θ_{S,2S} < 1.
+counterfactual: Without the restricted isometry condition δ_S + θ_{S,S} + θ_{S,2S}
+  < 1, the ℓ₁ program could return a different sparse vector entirely, since highly
+  coherent columns of the coding matrix would allow multiple sparse representations
+  of the same measurement.
 enabling_conditions:
-- The coding matrix A must satisfy the restricted isometry condition δ_S + θ_{S,S} + θ_{S,2S} < 1 for
-  the relevant sparsity level S.
-- The error support size must satisfy ‖e‖₀ ≤ ρ·m, where ρ is determined by the coding matrix dimensions
-  and isometry constants.
-- The coding matrix must have enough measurements relative to unknowns (m > n) so that the null-space
-  projection F = I − A⁺A provides sufficient incoherence.
+- The coding matrix A must satisfy the restricted isometry condition δ_S + θ_{S,S}
+  + θ_{S,2S} < 1 for the relevant sparsity level S.
+- The error support size must satisfy ‖e‖₀ ≤ ρ·m, where ρ is determined by the coding
+  matrix dimensions and isometry constants.
+- The coding matrix must have enough measurements relative to unknowns (m > n) so
+  that the null-space projection F = I − A⁺A provides sufficient incoherence.
 problem_structure:
-  objects: A coding matrix A (m × n) whose columns are codewords in ℝᵐ, a sparse signal vector f ∈ ℝⁿ,
-    an arbitrary error vector e ∈ ℝᵐ with bounded support, and a corrupted measurement y = Af + e.
-  unknown: The plaintext signal vector f ∈ ℝⁿ, to be recovered exactly from the corrupted measurement
-    y despite arbitrary (not necessarily small-magnitude) errors.
-  constraints: The error support size ‖e‖₀ is bounded by ρ·m; the coding matrix must satisfy restricted
-    isometry conditions δ_S, θ_{S,S}, θ_{S,2S} whose sum is strictly less than one; the signal f has at
-    most S nonzero entries.
-  objective: Prove that f is the unique minimizer of the ℓ₁ program min_g ‖y − Ag‖₁, equivalently min_x
-    ‖x‖₁ subject to Fx = Fe, certifying optimality via a dual certificate.
-  regime: Finite-dimensional regime with m measurements and n unknowns (m > n); for Gaussian random matrices,
-    explicit probabilistic thresholds on sparsity fraction S/m derived via large-deviation bounds and
-    Marchenko–Pastur eigenvalue limits.
-  invariants: The null-space condition FA = 0 is preserved throughout; the sign-matching property of the
-    dual certificate on the true support T is invariant across iterations; the contraction factor θ_{S,2S}/(1−δ_S)
-    < 1 guarantees absolute convergence of the alternating dual-certificate series.
+  objects: A coding matrix A (m × n) whose columns are codewords in ℝᵐ, a sparse signal
+    vector f ∈ ℝⁿ, an arbitrary error vector e ∈ ℝᵐ with bounded support, and a corrupted
+    measurement y = Af + e.
+  unknown: The plaintext signal vector f ∈ ℝⁿ, to be recovered exactly from the corrupted
+    measurement y despite arbitrary (not necessarily small-magnitude) errors.
+  constraints: The error support size ‖e‖₀ is bounded by ρ·m; the coding matrix must
+    satisfy restricted isometry conditions δ_S, θ_{S,S}, θ_{S,2S} whose sum is strictly
+    less than one; the signal f has at most S nonzero entries.
+  objective: Prove that f is the unique minimizer of the ℓ₁ program min_g ‖y − Ag‖₁,
+    equivalently min_x ‖x‖₁ subject to Fx = Fe, certifying optimality via a dual certificate.
+  regime: Finite-dimensional regime with m measurements and n unknowns (m > n); for
+    Gaussian random matrices, explicit probabilistic thresholds on sparsity fraction
+    S/m derived via large-deviation bounds and Marchenko–Pastur eigenvalue limits.
+  invariants: The null-space condition FA = 0 is preserved throughout; the sign-matching
+    property of the dual certificate on the true support T is invariant across iterations;
+    the contraction factor θ_{S,2S}/(1−δ_S) < 1 guarantees absolute convergence of
+    the alternating dual-certificate series.
 failed_attempts:
-- approach: 'ℓ₀-minimization (P₀): finding the sparsest solution by exhaustive search over all column
-    subsets'
+- approach: 'ℓ₀-minimization (P₀): finding the sparsest solution by exhaustive search
+    over all column subsets'
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Solving the ℓ₀-minimization problem requires exhaustive search over all subsets of columns
-    of the coding matrix, a combinatorial procedure with exponential complexity that is NP-hard and computationally
-    intractable for any nontrivial problem size.
+  why_it_failed: Solving the ℓ₀-minimization problem requires exhaustive search over
+    all subsets of columns of the coding matrix, a combinatorial procedure with exponential
+    complexity that is NP-hard and computationally intractable for any nontrivial
+    problem size.
   span: s:003
-- approach: Probabilistic existence arguments from Candès–Romberg–Tao and Candès–Tao establishing sparse
-    decompositions under restricted isometry conditions
+- approach: Probabilistic existence arguments from Candès–Romberg–Tao and Candès–Tao
+    establishing sparse decompositions under restricted isometry conditions
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior theoretical results established existence of sparse decompositions but were probabilistic,
-    carrying a non-zero probability of failure, and did not provide deterministic, efficiently verifiable
-    recovery guarantees with explicit numerical thresholds on the isometry constants.
+  why_it_failed: Prior theoretical results established existence of sparse decompositions
+    but were probabilistic, carrying a non-zero probability of failure, and did not
+    provide deterministic, efficiently verifiable recovery guarantees with explicit
+    numerical thresholds on the isometry constants.
   span: s:006
 operator_interface:
   requires:
-  - A coding/measurement matrix whose column subsets satisfy a restricted-isometry-type coherence bound
-    (δ_S + θ_{S,S} + θ_{S,2S} < 1)
-  - The nuisance/corruption vector has support size bounded by ρ·m for a threshold ρ determined by the
-    matrix geometry
-  - The signal of interest is sparse (or admits a sparse representation in the given basis)
+  - A coding/measurement matrix whose column subsets satisfy a restricted-isometry-type
+    coherence bound (δ_S + θ_{S,S} + θ_{S,2S} < 1)
+  - The nuisance/corruption vector has support size bounded by ρ·m for a threshold
+    ρ determined by the matrix geometry
+  - The signal of interest is sparse (or admits a sparse representation in the given
+    basis)
   produces:
-  - Exact recovery of the sparse signal via a single efficiently solvable convex program, with a deterministic
-    optimality certificate
-  - A dual certificate vector proving uniqueness of the solution without exhaustive search
+  - Exact recovery of the sparse signal via a single efficiently solvable convex program,
+    with a deterministic optimality certificate
+  - A dual certificate vector proving uniqueness of the solution without exhaustive
+    search
   conflicts_with:
-  - When the coding matrix columns are too coherent (δ_{2S} ≥ 1), multiple sparse solutions exist and
-    the convex program becomes ambiguous
-  - When the corruption support exceeds the empirical phase-transition threshold (~17% for m=2n, ~34%
-    for m=4n for Gaussian matrices)
+  - When the coding matrix columns are too coherent (δ_{2S} ≥ 1), multiple sparse
+    solutions exist and the convex program becomes ambiguous
+  - When the corruption support exceeds the empirical phase-transition threshold (~17%
+    for m=2n, ~34% for m=4n for Gaussian matrices)
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'Replace an NP-hard combinatorial search for the sparsest solution of an underdetermined
-    linear system with a tractable ℓ₁-minimization convex program, and certify its optimality via a constructed
-    dual certificate whose on-support sign-matching and off-support strict-boundedness prove uniqueness
-    through convex duality.
+  abstract_form: 'Replace an NP-hard combinatorial search for the sparsest solution
+    of an underdetermined linear system with a tractable ℓ₁-minimization convex program,
+    and certify its optimality via a constructed dual certificate whose on-support
+    sign-matching and off-support strict-boundedness prove uniqueness through convex
+    duality.
 
     '
-  before_state: 'An underdetermined linear system y = Ax + e where x is known to be sparse but e is an
-    arbitrary (unbounded-magnitude) corruption vector; the goal is to recover x exactly, but the natural
-    ℓ₀ formulation requires exponential-complexity combinatorial search over all column subsets.
+  before_state: 'An underdetermined linear system y = Ax + e where x is known to be
+    sparse but e is an arbitrary (unbounded-magnitude) corruption vector; the goal
+    is to recover x exactly, but the natural ℓ₀ formulation requires exponential-complexity
+    combinatorial search over all column subsets.
 
     '
-  obstacle: 'The ℓ₀ sparsity constraint makes the recovery problem NP-hard; prior existence results were
-    probabilistic with no deterministic, efficiently verifiable recovery guarantee, and no explicit numerical
-    thresholds on the matrix geometry ensuring unique sparse recovery.
+  obstacle: 'The ℓ₀ sparsity constraint makes the recovery problem NP-hard; prior
+    existence results were probabilistic with no deterministic, efficiently verifiable
+    recovery guarantee, and no explicit numerical thresholds on the matrix geometry
+    ensuring unique sparse recovery.
 
     '
-  transformation: 'Reformulate the corrupted-measurement recovery as an ℓ₁-minimization linear program
-    (a convex relaxation of ℓ₀), then construct a dual certificate w by an iterative scheme that (i) matches
-    signs of the true solution on its support, (ii) annihilates influence on previously handled exceptional
-    sets, and (iii) shrinks off-support inner products by a contraction factor θ_{S,2S}/(1−δ_S) < 1, summing
-    an alternating series to yield a well-defined dual vector certifying optimality via convex duality.
+  transformation: 'Reformulate the corrupted-measurement recovery as an ℓ₁-minimization
+    linear program (a convex relaxation of ℓ₀), then construct a dual certificate
+    w by an iterative scheme that (i) matches signs of the true solution on its support,
+    (ii) annihilates influence on previously handled exceptional sets, and (iii) shrinks
+    off-support inner products by a contraction factor θ_{S,2S}/(1−δ_S) < 1, summing
+    an alternating series to yield a well-defined dual vector certifying optimality
+    via convex duality.
 
     '
-  invariant_exploited: 'The sign-matching property of the dual certificate on the true support combined
-    with strict sub-unitary inner products off-support creates a tight duality bound: for any feasible
-    competitor d, the ℓ₁ norm decomposes into an on-support term (pinned by sign-matching) and an off-support
-    term (strictly bounded), forcing ‖d‖₁ = ‖c‖₁ and hence d = c by uniqueness of the ℓ₁ minimizer under
-    the isometry condition.
+  invariant_exploited: 'The sign-matching property of the dual certificate on the
+    true support combined with strict sub-unitary inner products off-support creates
+    a tight duality bound: for any feasible competitor d, the ℓ₁ norm decomposes into
+    an on-support term (pinned by sign-matching) and an off-support term (strictly
+    bounded), forcing ‖d‖₁ = ‖c‖₁ and hence d = c by uniqueness of the ℓ₁ minimizer
+    under the isometry condition.
 
     '
-  cost_paid: 'The isometry condition δ_S + θ_{S,S} + θ_{S,2S} < 1 is strictly stronger than the mere uniqueness
-    condition δ_{2S} < 1, sacrificing some recoverable sparsity levels; for random Gaussian matrices this
-    translates to a concrete sparsity threshold (e.g., ~17% corruption tolerance at m = 2n) below which
-    recovery is guaranteed with overwhelming probability, but above which it fails.
+  cost_paid: 'The isometry condition δ_S + θ_{S,S} + θ_{S,2S} < 1 is strictly stronger
+    than the mere uniqueness condition δ_{2S} < 1, sacrificing some recoverable sparsity
+    levels; for random Gaussian matrices this translates to a concrete sparsity threshold
+    (e.g., ~17% corruption tolerance at m = 2n) below which recovery is guaranteed
+    with overwhelming probability, but above which it fails.
 
     '
   preconditions:
-  - The signal (or error) to be recovered must be sparse in the given representation (support size ≤ S)
-  - The measurement matrix must satisfy a restricted-isometry-type coherence bound ensuring δ_S + θ_{S,S}
-    + θ_{S,2S} < 1
-  - The corruption support must be bounded by ρ·m where ρ is below the phase-transition threshold determined
-    by the matrix geometry
+  - The signal (or error) to be recovered must be sparse in the given representation
+    (support size ≤ S)
+  - The measurement matrix must satisfy a restricted-isometry-type coherence bound
+    ensuring δ_S + θ_{S,S} + θ_{S,2S} < 1
+  - The corruption support must be bounded by ρ·m where ρ is below the phase-transition
+    threshold determined by the matrix geometry
   failure_modes:
-  - When δ_{2S} ≥ 1 (columns too coherent), multiple sparse solutions exist and ℓ₁ minimization cannot
-    distinguish them
-  - When the corruption support exceeds the empirical phase-transition threshold, the convex program returns
-    an incorrect solution
-  - The isometry condition may be conservative; the dual certificate construction could potentially be
-    tightened by moderating rather than annihilating influence of previous iterates, but the current bound
-    is not tight
+  - When δ_{2S} ≥ 1 (columns too coherent), multiple sparse solutions exist and ℓ₁
+    minimization cannot distinguish them
+  - When the corruption support exceeds the empirical phase-transition threshold,
+    the convex program returns an incorrect solution
+  - The isometry condition may be conservative; the dual certificate construction
+    could potentially be tightened by moderating rather than annihilating influence
+    of previous iterates, but the current bound is not tight
 sources:
 - id: W2129131372
   title: Decoding by Linear Programming
@@ -172,6 +188,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

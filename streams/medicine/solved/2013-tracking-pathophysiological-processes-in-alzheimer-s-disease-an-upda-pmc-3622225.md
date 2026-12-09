@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3622225
 kind: solved_problem
-title: 'Tracking pathophysiological processes in Alzheimer''s disease: an updated hypothetical model of
-  dynamic biomarkers'
+title: 'Tracking pathophysiological processes in Alzheimer''s disease: an updated
+  hypothetical model of dynamic biomarkers'
 year: 2013
 streams:
 - medicine
@@ -13,141 +13,169 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c9d5306e658160831839af68a17dd9085d573a1752e4d3e240183b329294450c
-one_sentence_insight: Alzheimer's biomarkers follow a predictable sigmoid sequence in continuous time—amyloid
-  first, then tau, then neurodegeneration—enabling pre-symptomatic disease staging.
-the_trick: Replace clinical disease stage on the horizontal axis with absolute time, so biomarker trajectories
-  are indexed by when they occur rather than by symptom severity, which is confounded by cognitive reserve
-  and comorbidities. Then model amyloid and tau pathologies as potentially independent initiators in late-onset
-  AD, where an incident amyloidopathy accelerates a pre-existing tauopathy rather than always triggering
-  it.
-counterfactual: Without time-indexing, preclinical biomarker changes are invisible because cognitive measures
-  are imprecise during the long prodromal phase and cognitive reserve masks true pathology severity. Without
-  independent-initiation modeling, the field cannot reconcile autopsy evidence of tau-first pathology
-  in young carriers with biomarker evidence of amyloid-first in elderly populations.
+one_sentence_insight: Alzheimer's biomarkers follow a predictable sigmoid sequence
+  in continuous time—amyloid first, then tau, then neurodegeneration—enabling pre-symptomatic
+  disease staging.
+the_trick: Replace clinical disease stage on the horizontal axis with absolute time,
+  so biomarker trajectories are indexed by when they occur rather than by symptom
+  severity, which is confounded by cognitive reserve and comorbidities. Then model
+  amyloid and tau pathologies as potentially independent initiators in late-onset
+  AD, where an incident amyloidopathy accelerates a pre-existing tauopathy rather
+  than always triggering it.
+counterfactual: Without time-indexing, preclinical biomarker changes are invisible
+  because cognitive measures are imprecise during the long prodromal phase and cognitive
+  reserve masks true pathology severity. Without independent-initiation modeling,
+  the field cannot reconcile autopsy evidence of tau-first pathology in young carriers
+  with biomarker evidence of amyloid-first in elderly populations.
 enabling_conditions:
-- Longitudinal cohort data spanning 5–10+ years before diagnosis (Buchave, ADNI, Mayo Clinic)
-- Multiple complementary biomarker modalities (CSF Aβ42, amyloid PET, CSF tau, FDG PET, structural MRI)
-  measured in the same subjects
-- Sigmoid trajectory shapes validated across independent cohorts and different PET ligands
-- Autopsy evidence from young Braak-staged individuals revealing subcortical tau before amyloid plaques
-- Genetic evidence distinguishing Aβ-driven early-onset from mixed-mechanism late-onset AD
+- Longitudinal cohort data spanning 5–10+ years before diagnosis (Buchave, ADNI, Mayo
+  Clinic)
+- Multiple complementary biomarker modalities (CSF Aβ42, amyloid PET, CSF tau, FDG
+  PET, structural MRI) measured in the same subjects
+- Sigmoid trajectory shapes validated across independent cohorts and different PET
+  ligands
+- Autopsy evidence from young Braak-staged individuals revealing subcortical tau before
+  amyloid plaques
+- Genetic evidence distinguishing Aβ-driven early-onset from mixed-mechanism late-onset
+  AD
 problem_structure:
-  objects: Multiple biomarker trajectories (CSF Aβ42, amyloid PET, CSF tau, FDG PET, hippocampal volume)
-    as functions of continuous time relative to symptom onset, plus cognitive performance as a stochastic
-    response variable modulated by risk factors.
-  unknown: The temporal ordering, inflection points, and steepness parameters of each biomarker's sigmoid
-    trajectory, and the causal or accelerative relationship between independent tauopathy and amyloidopathy
-    initiation.
-  constraints: Biomarkers must follow sigmoid (not linear) trajectories; temporal ordering is fixed (amyloid
-    before tau before neurodegeneration); cognitive response is a zone not a curve due to inter-subject
-    variability in cognitive reserve and comorbid pathologies; pure AD pathophysiology is an abstraction
-    in elderly populations where mixed pathologies are the norm.
-  objective: Construct a testable framework mapping biomarker trajectories to disease stage in continuous
-    time that accounts for preclinical changes, inter-subject variability, and non-AD comorbidities.
-  regime: Late-onset sporadic AD in elderly populations, with preclinical phase constituting half or more
-    of total disease duration; validated across cohorts of 137–897 subjects with multi-year longitudinal
-    follow-up.
-  invariants: Temporal ordering of biomarker abnormality (amyloid earliest, neurodegeneration latest);
-    sigmoid shape of biomarker trajectories; amyloid PET and CSF Aβ42 are only loosely coupled to cognitive
-    decline while neurodegenerative biomarkers are closely coupled to it.
+  objects: Multiple biomarker trajectories (CSF Aβ42, amyloid PET, CSF tau, FDG PET,
+    hippocampal volume) as functions of continuous time relative to symptom onset,
+    plus cognitive performance as a stochastic response variable modulated by risk
+    factors.
+  unknown: The temporal ordering, inflection points, and steepness parameters of each
+    biomarker's sigmoid trajectory, and the causal or accelerative relationship between
+    independent tauopathy and amyloidopathy initiation.
+  constraints: Biomarkers must follow sigmoid (not linear) trajectories; temporal
+    ordering is fixed (amyloid before tau before neurodegeneration); cognitive response
+    is a zone not a curve due to inter-subject variability in cognitive reserve and
+    comorbid pathologies; pure AD pathophysiology is an abstraction in elderly populations
+    where mixed pathologies are the norm.
+  objective: Construct a testable framework mapping biomarker trajectories to disease
+    stage in continuous time that accounts for preclinical changes, inter-subject
+    variability, and non-AD comorbidities.
+  regime: Late-onset sporadic AD in elderly populations, with preclinical phase constituting
+    half or more of total disease duration; validated across cohorts of 137–897 subjects
+    with multi-year longitudinal follow-up.
+  invariants: Temporal ordering of biomarker abnormality (amyloid earliest, neurodegeneration
+    latest); sigmoid shape of biomarker trajectories; amyloid PET and CSF Aβ42 are
+    only loosely coupled to cognitive decline while neurodegenerative biomarkers are
+    closely coupled to it.
 failed_attempts:
 - approach: Indexing subjects by clinical disease stage on the horizontal axis
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Important preclinical changes occur during a phase when cognitive measures are most imprecise,
-    cognitive reserve creates unpredictable inter-individual variation in the biomarker-cognition relationship,
-    and non-AD pathologies (vascular disease, Lewy bodies, TDP-43) modulate the AD-cognition link in ways
-    that make clinical stage an unreliable proxy for underlying pathology time.
+  why_it_failed: Important preclinical changes occur during a phase when cognitive
+    measures are most imprecise, cognitive reserve creates unpredictable inter-individual
+    variation in the biomarker-cognition relationship, and non-AD pathologies (vascular
+    disease, Lewy bodies, TDP-43) modulate the AD-cognition link in ways that make
+    clinical stage an unreliable proxy for underlying pathology time.
   span: s:025
-- approach: Assuming parallel sigmoid curves with identical slopes for all biomarkers (original 2010 model)
+- approach: Assuming parallel sigmoid curves with identical slopes for all biomarkers
+    (original 2010 model)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Newer longitudinal evidence showed that MRI and FDG PET curves should have steeper slopes
-    in the right-hand tail and continue changing significantly through the dementia phase, contradicting
-    the assumption of uniform parallel sigmoid shapes across all biomarkers.
+  why_it_failed: Newer longitudinal evidence showed that MRI and FDG PET curves should
+    have steeper slopes in the right-hand tail and continue changing significantly
+    through the dementia phase, contradicting the assumption of uniform parallel sigmoid
+    shapes across all biomarkers.
   span: s:021
 - approach: Assuming Aβ always initiates the pathological cascade (Aβ-first-only hypothesis)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Autopsy data in young individuals revealed AT8-positive pretangles as young as 6 years
-    old in locus coeruleus and brainstem, showing tau pathology preceding Aβ amyloid plaques, which contradicts
-    the assumption that Aβ always initiates the cascade and creates an apparent conflict with elderly-population
+  why_it_failed: Autopsy data in young individuals revealed AT8-positive pretangles
+    as young as 6 years old in locus coeruleus and brainstem, showing tau pathology
+    preceding Aβ amyloid plaques, which contradicts the assumption that Aβ always
+    initiates the cascade and creates an apparent conflict with elderly-population
     biomarker evidence showing Aβ first.
   span: s:034
 operator_interface:
   requires:
-  - Multiple observable signals measured on a shared continuous-time axis across a longitudinal cohort
-  - Each signal exhibits a monotone sigmoid trajectory with a distinct inflection point in time
+  - Multiple observable signals measured on a shared continuous-time axis across a
+    longitudinal cohort
+  - Each signal exhibits a monotone sigmoid trajectory with a distinct inflection
+    point in time
   - A reference event (symptom onset) exists to anchor the time axis
-  - Sufficient inter-subject sampling density to resolve sigmoid shape vs. linear fit
+  - Sufficient inter-subject sampling density to resolve sigmoid shape vs. linear
+    fit
   produces:
-  - A deterministic temporal ordering of signal abnormality relative to the reference event
-  - A risk-zone envelope (not a single curve) mapping biomarker burden to functional outcome, parameterized
-    by subject-level risk modifiers
-  - A staging framework that places subjects on a pre-symptomatic continuum before the reference event
+  - A deterministic temporal ordering of signal abnormality relative to the reference
+    event
+  - A risk-zone envelope (not a single curve) mapping biomarker burden to functional
+    outcome, parameterized by subject-level risk modifiers
+  - A staging framework that places subjects on a pre-symptomatic continuum before
+    the reference event
   conflicts_with:
-  - When a confounding pathology co-occurs and shifts the sigmoid inflection point without being modeled,
-    the temporal ordering is corrupted
-  - When the earliest signal is undetectable by available assays, the inferred ordering may be an artifact
-    of measurement sensitivity rather than true biology
+  - When a confounding pathology co-occurs and shifts the sigmoid inflection point
+    without being modeled, the temporal ordering is corrupted
+  - When the earliest signal is undetectable by available assays, the inferred ordering
+    may be an artifact of measurement sensitivity rather than true biology
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: temporal_coordinate_reindexing
-  abstract_form: 'Re-index a multi-signal progressive system from a noisy, high-variance observable coordinate
-    (clinical stage) to a clean continuous-time coordinate, then fit each signal as a sigmoid in the new
-    coordinate to recover a deterministic temporal ordering and a risk-modulated response envelope.
+  abstract_form: 'Re-index a multi-signal progressive system from a noisy, high-variance
+    observable coordinate (clinical stage) to a clean continuous-time coordinate,
+    then fit each signal as a sigmoid in the new coordinate to recover a deterministic
+    temporal ordering and a risk-modulated response envelope.
 
     '
-  before_state: 'Multiple observable signals from a progressive system are indexed against a discrete,
-    noisy, high-variance clinical-stage axis. Inter-subject heterogeneity (genetic, compositional, comorbidity-driven)
-    causes wide scatter in the signal-to-stage mapping, making temporal ordering of signal abnormalities
-    unresolvable and pre-symptomatic dynamics invisible.
+  before_state: 'Multiple observable signals from a progressive system are indexed
+    against a discrete, noisy, high-variance clinical-stage axis. Inter-subject heterogeneity
+    (genetic, compositional, comorbidity-driven) causes wide scatter in the signal-to-stage
+    mapping, making temporal ordering of signal abnormalities unresolvable and pre-symptomatic
+    dynamics invisible.
 
     '
-  obstacle: 'The natural indexing variable (clinical stage) is a lossy, high-variance proxy for true disease
-    progression: it is imprecise during the preclinical phase, confounded by inter-subject reserve differences,
-    and modulated by co-occurring pathologies. This obscures the true temporal ordering of signal abnormalities
+  obstacle: 'The natural indexing variable (clinical stage) is a lossy, high-variance
+    proxy for true disease progression: it is imprecise during the preclinical phase,
+    confounded by inter-subject reserve differences, and modulated by co-occurring
+    pathologies. This obscures the true temporal ordering of signal abnormalities
     and prevents staging before the reference event.
 
     '
-  transformation: 'Replace the discrete clinical-stage horizontal axis with continuous time relative to
-    a fixed reference event (symptom onset). Re-fit each signal as a logistic sigmoid B(t) = 1/(1+exp(-k(t-t0)))
-    in the new coordinate, where each signal has its own inflection point t0. Replace the single deterministic
-    response curve with a risk-zone envelope parameterized by subject-level risk modifiers that shift
-    the effective t0 leftward or rightward.
+  transformation: 'Replace the discrete clinical-stage horizontal axis with continuous
+    time relative to a fixed reference event (symptom onset). Re-fit each signal as
+    a logistic sigmoid B(t) = 1/(1+exp(-k(t-t0))) in the new coordinate, where each
+    signal has its own inflection point t0. Replace the single deterministic response
+    curve with a risk-zone envelope parameterized by subject-level risk modifiers
+    that shift the effective t0 leftward or rightward.
 
     '
-  invariant_exploited: 'Each signal follows a monotone sigmoid trajectory in continuous time with a signal-specific
-    inflection point, making the temporal ordering of inflection points an invariant of the underlying
-    process that is robust to the noise and heterogeneity present in the clinical-stage coordinate.
+  invariant_exploited: 'Each signal follows a monotone sigmoid trajectory in continuous
+    time with a signal-specific inflection point, making the temporal ordering of
+    inflection points an invariant of the underlying process that is robust to the
+    noise and heterogeneity present in the clinical-stage coordinate.
 
     '
-  cost_paid: 'Requires longitudinal cohort data with sufficient follow-up duration and sampling density
-    to resolve sigmoid shape (not just endpoint values). Assumes pure single-process pathophysiology;
-    co-occurring pathologies that shift inflection points introduce systematic bias. The earliest signal
-    may be undetectable by available assays, leaving a gap in the inferred ordering. Risk-zone parameterization
-    requires external calibration of risk modifiers.
+  cost_paid: 'Requires longitudinal cohort data with sufficient follow-up duration
+    and sampling density to resolve sigmoid shape (not just endpoint values). Assumes
+    pure single-process pathophysiology; co-occurring pathologies that shift inflection
+    points introduce systematic bias. The earliest signal may be undetectable by available
+    assays, leaving a gap in the inferred ordering. Risk-zone parameterization requires
+    external calibration of risk modifiers.
 
     '
   preconditions:
-  - At least two observable signals measured longitudinally on a shared continuous-time axis
-  - Each signal exhibits a monotone sigmoid trajectory with a resolvable inflection point
+  - At least two observable signals measured longitudinally on a shared continuous-time
+    axis
+  - Each signal exhibits a monotone sigmoid trajectory with a resolvable inflection
+    point
   - A well-defined reference event (symptom onset) exists to anchor the time axis
-  - Longitudinal follow-up spans multiple sigmoid phases (pre-inflection, inflection, post-inflection)
-    for at least the earliest signal
+  - Longitudinal follow-up spans multiple sigmoid phases (pre-inflection, inflection,
+    post-inflection) for at least the earliest signal
   failure_modes:
-  - A co-occurring independent pathology shifts a signal's inflection point without being modeled, corrupting
-    the inferred temporal ordering
-  - The earliest signal in the cascade is below assay detection threshold, making its inflection point
-    unobservable and the ordering incomplete
-  - The sigmoid assumption fails for a signal (e.g., linear or oscillatory trajectory), invalidating the
-    inflection-point-based ordering
-  - Inter-subject risk-modifier distributions are too wide, collapsing the risk-zone envelope into uninformative
-    overlap
+  - A co-occurring independent pathology shifts a signal's inflection point without
+    being modeled, corrupting the inferred temporal ordering
+  - The earliest signal in the cascade is below assay detection threshold, making
+    its inflection point unobservable and the ordering incomplete
+  - The sigmoid assumption fails for a signal (e.g., linear or oscillatory trajectory),
+    invalidating the inflection-point-based ordering
+  - Inter-subject risk-modifier distributions are too wide, collapsing the risk-zone
+    envelope into uninformative overlap
 sources:
 - id: PMC-3622225
-  title: 'Tracking pathophysiological processes in Alzheimer''s disease: an updated hypothetical model
-    of dynamic biomarkers'
+  title: 'Tracking pathophysiological processes in Alzheimer''s disease: an updated
+    hypothetical model of dynamic biomarkers'
   url: https://doi.org/10.1016/s1474-4422(12)70291-0
 solves:
 - P-tracking-pathophysiological-processes-in-alzheimer-s-dis
@@ -191,6 +219,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

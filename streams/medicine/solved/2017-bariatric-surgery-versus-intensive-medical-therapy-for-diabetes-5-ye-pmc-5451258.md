@@ -12,140 +12,166 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b0cad8ec3baf2f3249be579919910d87d00d3c0a09edbc47fadf6dcfb218c7b9
-one_sentence_insight: Adding bariatric surgery to intensive medical therapy achieved durable glycemic
-  control in roughly a quarter of obese type 2 diabetes patients at five years, far exceeding the five
-  percent achieved by medical therapy alone.
-the_trick: The trial paired every surgical arm with the identical intensive medical therapy protocol—target
-  HbA1c ≤6.0% with medication adjustment every three to six months—so the only variable separating arms
-  was the anatomical gut alteration itself. This design isolated the additive metabolic effect of surgery
-  from the confounding intensity of medical management, which prior trials could not disentangle.
-counterfactual: Without the shared medical-therapy backbone, any observed glycemic improvement in surgical
-  patients could be attributed to more aggressive medication titration rather than the surgical mechanism,
-  making causal attribution impossible. Without five-year follow-up, transient early glycemic gains could
-  not be distinguished from durable remission.
+one_sentence_insight: Adding bariatric surgery to intensive medical therapy achieved
+  durable glycemic control in roughly a quarter of obese type 2 diabetes patients
+  at five years, far exceeding the five percent achieved by medical therapy alone.
+the_trick: The trial paired every surgical arm with the identical intensive medical
+  therapy protocol—target HbA1c ≤6.0% with medication adjustment every three to six
+  months—so the only variable separating arms was the anatomical gut alteration itself.
+  This design isolated the additive metabolic effect of surgery from the confounding
+  intensity of medical management, which prior trials could not disentangle.
+counterfactual: Without the shared medical-therapy backbone, any observed glycemic
+  improvement in surgical patients could be attributed to more aggressive medication
+  titration rather than the surgical mechanism, making causal attribution impossible.
+  Without five-year follow-up, transient early glycemic gains could not be distinguished
+  from durable remission.
 enabling_conditions:
-- Randomized three-arm design with stratification by baseline insulin use ensuring comparable cohorts
-- Identical intensive medical therapy protocol applied to all three arms to isolate surgical effect
+- Randomized three-arm design with stratification by baseline insulin use ensuring
+  comparable cohorts
+- Identical intensive medical therapy protocol applied to all three arms to isolate
+  surgical effect
 - Five-year follow-up duration sufficient to establish durability of glycemic outcomes
 - Single standardized surgical technique per arm allowing mechanistic attribution
-- Primary endpoint of HbA1c ≤6.0% with and without medications capturing both controlled and remission
-  states
+- Primary endpoint of HbA1c ≤6.0% with and without medications capturing both controlled
+  and remission states
 problem_structure:
-  objects: 'Obese patients (BMI 27–43) with type 2 diabetes and HbA1c >7.0%, each assigned to one of three
-    treatment arms: intensive medical therapy alone, gastric bypass plus medical therapy, or sleeve gastrectomy
-    plus medical therapy.'
-  unknown: The proportion of patients achieving HbA1c ≤6.0% at five years in each arm, and the causal
-    additive contribution of surgical anatomical alteration beyond intensive medical management.
-  constraints: Patients must maintain BMI 27–43, age 20–60, and HbA1c >7.0% at enrollment; medical therapy
-    protocol is fixed across all arms; stratification by insulin use at baseline; single-center design
-    limits generalizability to hard cardiovascular endpoints.
-  objective: Demonstrate that bariatric surgery combined with intensive medical therapy produces statistically
-    superior durable glycemic control compared to intensive medical therapy alone at five years.
-  regime: Moderate obesity (BMI 27–43) with established type 2 diabetes, five-year longitudinal follow-up,
-    N=150 single-center randomized trial—insufficient for hard endpoint detection but adequate for glycemic
-    outcome comparison.
-  invariants: Intensive medical therapy protocol (target HbA1c ≤6.0%, medication adjustment every 3–6
-    months) is held constant across all arms; randomization stratified by insulin use preserves baseline
-    comparability; HbA1c measurement methodology is consistent across time points.
+  objects: 'Obese patients (BMI 27–43) with type 2 diabetes and HbA1c >7.0%, each
+    assigned to one of three treatment arms: intensive medical therapy alone, gastric
+    bypass plus medical therapy, or sleeve gastrectomy plus medical therapy.'
+  unknown: The proportion of patients achieving HbA1c ≤6.0% at five years in each
+    arm, and the causal additive contribution of surgical anatomical alteration beyond
+    intensive medical management.
+  constraints: Patients must maintain BMI 27–43, age 20–60, and HbA1c >7.0% at enrollment;
+    medical therapy protocol is fixed across all arms; stratification by insulin use
+    at baseline; single-center design limits generalizability to hard cardiovascular
+    endpoints.
+  objective: Demonstrate that bariatric surgery combined with intensive medical therapy
+    produces statistically superior durable glycemic control compared to intensive
+    medical therapy alone at five years.
+  regime: Moderate obesity (BMI 27–43) with established type 2 diabetes, five-year
+    longitudinal follow-up, N=150 single-center randomized trial—insufficient for
+    hard endpoint detection but adequate for glycemic outcome comparison.
+  invariants: Intensive medical therapy protocol (target HbA1c ≤6.0%, medication adjustment
+    every 3–6 months) is held constant across all arms; randomization stratified by
+    insulin use preserves baseline comparability; HbA1c measurement methodology is
+    consistent across time points.
 failed_attempts:
-- approach: Observational studies of bariatric surgery for diabetes in severely obese populations
+- approach: Observational studies of bariatric surgery for diabetes in severely obese
+    populations
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Observational designs limited to severely obese patients (mean BMI ~44) with short duration
-    made it impossible to separate the surgical effect from confounding by indication or to assess whether
-    glycemic improvements were durable over time.
+  why_it_failed: Observational designs limited to severely obese patients (mean BMI
+    ~44) with short duration made it impossible to separate the surgical effect from
+    confounding by indication or to assess whether glycemic improvements were durable
+    over time.
   span: s:022
-- approach: Mingrone et al. five-year RCT comparing medical therapy to biliopancreatic diversion
+- approach: Mingrone et al. five-year RCT comparing medical therapy to biliopancreatic
+    diversion
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The trial enrolled only 60 severely obese patients and compared medical therapy at a
-    laxer target (HbA1c <7.0%) against more aggressive surgical procedures carrying higher adverse-event
-    rates, conflating surgical aggressiveness with medical under-treatment rather than isolating the additive
-    surgical effect.
+  why_it_failed: The trial enrolled only 60 severely obese patients and compared medical
+    therapy at a laxer target (HbA1c <7.0%) against more aggressive surgical procedures
+    carrying higher adverse-event rates, conflating surgical aggressiveness with medical
+    under-treatment rather than isolating the additive surgical effect.
   span: s:022
 - approach: Short-term trials of bariatric surgery for glycemic control
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior short-term trials could demonstrate early glycemic improvement but could not determine
-    whether surgical benefits persisted at five years or whether intensive medical therapy could eventually
-    catch up, leaving the durability question entirely open.
+  why_it_failed: Prior short-term trials could demonstrate early glycemic improvement
+    but could not determine whether surgical benefits persisted at five years or whether
+    intensive medical therapy could eventually catch up, leaving the durability question
+    entirely open.
   span: s:004
 - approach: Intensive medical therapy alone as long-term glycemic management
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Despite a protocol designed for aggressive medication titration, medication use in the
-    medical-therapy arm dropped over three years due to economic deterrents, unacceptable side effects,
-    and behavioral maladaptation, producing a mean HbA1c reduction of only −0.3% over five years and creating
-    a non-linear adherence collapse that no protocol adjustment could overcome.
+  why_it_failed: Despite a protocol designed for aggressive medication titration,
+    medication use in the medical-therapy arm dropped over three years due to economic
+    deterrents, unacceptable side effects, and behavioral maladaptation, producing
+    a mean HbA1c reduction of only −0.3% over five years and creating a non-linear
+    adherence collapse that no protocol adjustment could overcome.
   span: s:027
 operator_interface:
   requires:
-  - A population with a measurable continuous biomarker (e.g., glycemic index) and a threshold-based binary
-    endpoint
-  - A shared intensive baseline protocol applied to all arms to isolate the incremental effect of the
-    structural intervention
-  - Sufficient follow-up duration (>=5 years) to distinguish durable from transient effects
+  - A population with a measurable continuous biomarker (e.g., glycemic index) and
+    a threshold-based binary endpoint
+  - A shared intensive baseline protocol applied to all arms to isolate the incremental
+    effect of the structural intervention
+  - Sufficient follow-up duration (>=5 years) to distinguish durable from transient
+    effects
   - Randomization with stratification on a key baseline covariate (e.g., insulin use)
   produces:
-  - Causal attribution of the structural intervention's additive effect over the shared baseline protocol
-  - Binary and continuous endpoint proportions at a prespecified time horizon with ITT and completers
-    analyses
+  - Causal attribution of the structural intervention's additive effect over the shared
+    baseline protocol
+  - Binary and continuous endpoint proportions at a prespecified time horizon with
+    ITT and completers analyses
   - Subgroup durability evidence stratified by baseline severity
   conflicts_with:
-  - When baseline protocol adherence degrades asymmetrically across arms, inflating the apparent intervention
-    effect
-  - When sample size is insufficient to detect hard clinical endpoints (mortality, organ failure)
-  - When the intervention cannot be blinded, introducing performance and detection bias
+  - When baseline protocol adherence degrades asymmetrically across arms, inflating
+    the apparent intervention effect
+  - When sample size is insufficient to detect hard clinical endpoints (mortality,
+    organ failure)
+  - When the intervention cannot be blinded, introducing performance and detection
+    bias
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Randomize subjects into arms sharing an identical intensive baseline protocol, then
-    add a structural intervention to selected arms, isolating the intervention''s additive causal effect
-    on a longitudinal biomarker endpoint over a prespecified time horizon.
+  abstract_form: 'Randomize subjects into arms sharing an identical intensive baseline
+    protocol, then add a structural intervention to selected arms, isolating the intervention''s
+    additive causal effect on a longitudinal biomarker endpoint over a prespecified
+    time horizon.
 
     '
-  before_state: 'A population with a chronic condition characterized by a continuously measurable biomarker
-    exceeding a clinical threshold, where the standard intensive management protocol yields only marginal
-    biomarker improvement over time.
+  before_state: 'A population with a chronic condition characterized by a continuously
+    measurable biomarker exceeding a clinical threshold, where the standard intensive
+    management protocol yields only marginal biomarker improvement over time.
 
     '
-  obstacle: 'Prior evidence cannot disentangle whether observed improvement stems from the intensity of
-    the baseline protocol or from the added structural intervention, because earlier studies either lacked
-    a shared-protocol control arm, used observational designs confounded by indication, or followed patients
-    for insufficient duration to assess durability.
+  obstacle: 'Prior evidence cannot disentangle whether observed improvement stems
+    from the intensity of the baseline protocol or from the added structural intervention,
+    because earlier studies either lacked a shared-protocol control arm, used observational
+    designs confounded by indication, or followed patients for insufficient duration
+    to assess durability.
 
     '
-  transformation: 'Randomize subjects 1:1:1 into (A) intensive baseline protocol alone, (B) baseline protocol
-    + structural intervention X, (C) baseline protocol + structural intervention Y, stratified by a key
-    covariate; measure a binary biomarker endpoint and continuous biomarker change at a prespecified long-term
-    horizon; compute arm-specific proportions and mean deltas with ITT imputation and multiple-comparison
-    adjustment.
+  transformation: 'Randomize subjects 1:1:1 into (A) intensive baseline protocol alone,
+    (B) baseline protocol + structural intervention X, (C) baseline protocol + structural
+    intervention Y, stratified by a key covariate; measure a binary biomarker endpoint
+    and continuous biomarker change at a prespecified long-term horizon; compute arm-specific
+    proportions and mean deltas with ITT imputation and multiple-comparison adjustment.
 
     '
-  invariant_exploited: 'The shared baseline protocol is held constant across all arms, so any between-arm
-    difference in outcome is attributable solely to the added structural intervention—randomization ensures
-    exchangeability of unmeasured confounders across arms.
+  invariant_exploited: 'The shared baseline protocol is held constant across all arms,
+    so any between-arm difference in outcome is attributable solely to the added structural
+    intervention—randomization ensures exchangeability of unmeasured confounders across
+    arms.
 
     '
-  cost_paid: 'Irreversible structural alteration to the input system (surgical/anatomical change); single-center
-    generalizability limited by N≈150; inability to blind subjects or investigators; asymmetric adherence
-    decay in the control arm may inflate effect size; insufficient power for hard clinical endpoints.
+  cost_paid: 'Irreversible structural alteration to the input system (surgical/anatomical
+    change); single-center generalizability limited by N≈150; inability to blind subjects
+    or investigators; asymmetric adherence decay in the control arm may inflate effect
+    size; insufficient power for hard clinical endpoints.
 
     '
   preconditions:
   - Subjects must share a common baseline protocol that is protocolizable and titratable
-  - The structural intervention must be feasible and ethically offerable to the randomized population
-  - A validated continuous biomarker with a clinically meaningful binary threshold must exist
-  - Follow-up duration must be long enough to distinguish durable from transient effects (>=5 years for
-    chronic conditions)
+  - The structural intervention must be feasible and ethically offerable to the randomized
+    population
+  - A validated continuous biomarker with a clinically meaningful binary threshold
+    must exist
+  - Follow-up duration must be long enough to distinguish durable from transient effects
+    (>=5 years for chronic conditions)
   failure_modes:
-  - Asymmetric dropout or adherence decay in the control arm inflates the apparent intervention effect
-  - Small sample size yields insufficient power for hard clinical endpoints (mortality, organ failure)
+  - Asymmetric dropout or adherence decay in the control arm inflates the apparent
+    intervention effect
+  - Small sample size yields insufficient power for hard clinical endpoints (mortality,
+    organ failure)
   - Inability to blind introduces performance bias and differential co-intervention
-  - Structural intervention adverse-event profile may shift the risk-benefit calculus in subpopulations
-    not captured by the biomarker endpoint alone
+  - Structural intervention adverse-event profile may shift the risk-benefit calculus
+    in subpopulations not captured by the biomarker endpoint alone
 sources:
 - id: PMC-5451258
-  title: Bariatric Surgery versus Intensive Medical Therapy for Diabetes — 5-Year Outcomes
+  title: Bariatric Surgery versus Intensive Medical Therapy for Diabetes — 5-Year
+    Outcomes
   url: https://doi.org/10.1056/nejmoa1600869
 solves:
 - P-bariatric-surgery-versus-intensive-medical-therapy-for-d
@@ -188,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

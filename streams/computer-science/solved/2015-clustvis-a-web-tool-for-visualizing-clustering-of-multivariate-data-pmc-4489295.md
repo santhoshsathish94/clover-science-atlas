@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4489295
 kind: solved_problem
-title: 'ClustVis: a web tool for visualizing clustering of multivariate data using Principal Component
-  Analysis and heatmap'
+title: 'ClustVis: a web tool for visualizing clustering of multivariate data using
+  Principal Component Analysis and heatmap'
 year: 2015
 streams:
 - computer-science
@@ -13,155 +13,170 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: de3977a943fc012664c903312b59ad988682ea3a9e1f74751e1d3618423330d7
-one_sentence_insight: ClustVis makes multivariate data analysis accessible to non-programmers by wrapping
-  PCA, clustered heatmaps, and annotation overlays into a zero-installation web interface with automatic
-  data-format detection.
-the_trick: The tool chains specialized R packages (pcaMethods for missing-value-aware PCA, pheatmap for
-  hierarchical-clustering heatmaps, FactoMineR for confidence ellipses) into a single Shiny web application
-  that auto-detects file delimiters by counting per-row delimiter occurrences and auto-identifies annotation
-  rows by scanning for non-numeric content. This eliminates every manual pre-processing step that previously
+one_sentence_insight: ClustVis makes multivariate data analysis accessible to non-programmers
+  by wrapping PCA, clustered heatmaps, and annotation overlays into a zero-installation
+  web interface with automatic data-format detection.
+the_trick: The tool chains specialized R packages (pcaMethods for missing-value-aware
+  PCA, pheatmap for hierarchical-clustering heatmaps, FactoMineR for confidence ellipses)
+  into a single Shiny web application that auto-detects file delimiters by counting
+  per-row delimiter occurrences and auto-identifies annotation rows by scanning for
+  non-numeric content. This eliminates every manual pre-processing step that previously
   required separate software installations and custom scripting.
-counterfactual: Without the integrated pipeline, users must install and configure separate statistical
-  environments (R, SAS, Statistica), manually handle missing values, and write custom code to combine
-  PCA plots with annotation tracks — a process described as "not straightforward" for average users. No
-  single existing tool combines automatic ingestion, missing-value handling, multiple PCA algorithms,
-  clustered heatmaps, and annotation overlays behind a browser-only interface.
+counterfactual: Without the integrated pipeline, users must install and configure
+  separate statistical environments (R, SAS, Statistica), manually handle missing
+  values, and write custom code to combine PCA plots with annotation tracks — a process
+  described as "not straightforward" for average users. No single existing tool combines
+  automatic ingestion, missing-value handling, multiple PCA algorithms, clustered
+  heatmaps, and annotation overlays behind a browser-only interface.
 enabling_conditions:
-- Maturity of specialized R packages (pcaMethods, pheatmap, FactoMineR) providing individually robust
-  statistical components
-- Shiny web framework enabling server-side R computation with browser-based interactive UI
-- Automatic delimiter detection heuristic (count occurrences per row, select delimiter with greatest minimum
-  score)
+- Maturity of specialized R packages (pcaMethods, pheatmap, FactoMineR) providing
+  individually robust statistical components
+- Shiny web framework enabling server-side R computation with browser-based interactive
+  UI
+- Automatic delimiter detection heuristic (count occurrences per row, select delimiter
+  with greatest minimum score)
 - Automatic annotation-row identification via non-numeric content scanning
-- Built-in public datasets (NKI breast cancer, Wisconsin breast cancer, Iris) eliminating external data
-  sourcing
+- Built-in public datasets (NKI breast cancer, Wisconsin breast cancer, Iris) eliminating
+  external data sourcing
 problem_structure:
-  objects: Multivariate data matrices (rows = dimensions/genes, columns = observations/samples) with optional
-    categorical annotation tracks, missing values, and heterogeneous measurement scales.
-  unknown: Low-dimensional projection of samples (principal component scores) and clustered arrangement
-    of matrix rows/columns that reveal group structure and outliers.
-  constraints: Dimensions may have different units and scales requiring normalization; missing values
-    must be handled without discarding observations; annotation groups must be visually overlaid on both
-    PCA scatterplot and heatmap simultaneously; output must be publication-quality.
-  objective: Produce interpretable dimensionality-reduction plots and clustered heatmaps with annotation
-    overlays that allow scientists to visually assess whether sample groups form distinct clusters or
-    overlap.
-  regime: Moderate-dimensional matrices (hundreds to thousands of rows, tens to hundreds of columns) typical
-    of high-throughput biological experiments; breaks down for very high dimensionality due to heatmap
-    rendering and clustering performance limits.
-  invariants: PCA axes are forced to the same scale to preserve Euclidean distance interpretation; component
-    direction is fixed so median is non-negative; scaling operations (unit variance, Pareto, vector) normalize
-    each dimension to prevent scale-driven dominance.
+  objects: Multivariate data matrices (rows = dimensions/genes, columns = observations/samples)
+    with optional categorical annotation tracks, missing values, and heterogeneous
+    measurement scales.
+  unknown: Low-dimensional projection of samples (principal component scores) and
+    clustered arrangement of matrix rows/columns that reveal group structure and outliers.
+  constraints: Dimensions may have different units and scales requiring normalization;
+    missing values must be handled without discarding observations; annotation groups
+    must be visually overlaid on both PCA scatterplot and heatmap simultaneously;
+    output must be publication-quality.
+  objective: Produce interpretable dimensionality-reduction plots and clustered heatmaps
+    with annotation overlays that allow scientists to visually assess whether sample
+    groups form distinct clusters or overlap.
+  regime: Moderate-dimensional matrices (hundreds to thousands of rows, tens to hundreds
+    of columns) typical of high-throughput biological experiments; breaks down for
+    very high dimensionality due to heatmap rendering and clustering performance limits.
+  invariants: PCA axes are forced to the same scale to preserve Euclidean distance
+    interpretation; component direction is fixed so median is non-negative; scaling
+    operations (unit variance, Pareto, vector) normalize each dimension to prevent
+    scale-driven dominance.
 failed_attempts:
 - approach: MS Excel conditional formatting for color gradients on data matrices
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Conditional formatting in MS Excel can show color gradients but cannot perform hierarchical
-    clustering or overlay experimental annotation groups on the matrix, leaving users unable to interpret
-    group structure.
+  why_it_failed: Conditional formatting in MS Excel can show color gradients but cannot
+    perform hierarchical clustering or overlay experimental annotation groups on the
+    matrix, leaving users unable to interpret group structure.
   span: s:006
 - approach: NumXL proprietary Excel add-in for principal component calculation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: NumXL calculates principal components but makes showing experimental groups on the output
-    "more complicated," failing to provide the annotation overlay that scientists need for interpretation.
+  why_it_failed: NumXL calculates principal components but makes showing experimental
+    groups on the output "more complicated," failing to provide the annotation overlay
+    that scientists need for interpretation.
   span: s:006
 - approach: Galaxy web server and general-purpose statistics software (R, SAS, Statistica)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These platforms allow PCA and heatmap plotting but customizing output with annotation
-    overlays remains "quite complicated for an average user," requiring sophisticated statistical software
-    configuration that most biologists cannot navigate.
+  why_it_failed: These platforms allow PCA and heatmap plotting but customizing output
+    with annotation overlays remains "quite complicated for an average user," requiring
+    sophisticated statistical software configuration that most biologists cannot navigate.
   span: s:006
 - approach: imDEV Excel embedded application for PCA plots and heatmaps
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: imDEV allows PCA plots and heatmaps but requires installation on a specific platform,
-    creating a deployment barrier that prevents broad accessibility.
+  why_it_failed: imDEV allows PCA plots and heatmaps but requires installation on
+    a specific platform, creating a deployment barrier that prevents broad accessibility.
   span: s:006
 - approach: Manual pre-processing pipelines outside any single tool
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: No existing alternative allows loading a public gene expression dataset directly; there
-    is always pre-processing needed outside the tool, creating an integration gap between data ingestion,
-    analysis, and visualization.
+  why_it_failed: No existing alternative allows loading a public gene expression dataset
+    directly; there is always pre-processing needed outside the tool, creating an
+    integration gap between data ingestion, analysis, and visualization.
   span: s:006
 operator_interface:
   requires:
-  - A numeric data matrix (rows × columns) with optional missing values, optionally accompanied by categorical
-    annotation rows
-  - A choice of scaling method (unit-variance, Pareto, or vector) applied before decomposition to equalize
-    dimension contributions
+  - A numeric data matrix (rows × columns) with optional missing values, optionally
+    accompanied by categorical annotation rows
+  - A choice of scaling method (unit-variance, Pareto, or vector) applied before decomposition
+    to equalize dimension contributions
   produces:
-  - A low-rank projection (principal components ordered by descending variance explained) with annotation-group
-    overlays and confidence ellipses
-  - A hierarchically clustered heatmap with configurable distance metric and linkage method
+  - A low-rank projection (principal components ordered by descending variance explained)
+    with annotation-group overlays and confidence ellipses
+  - A hierarchically clustered heatmap with configurable distance metric and linkage
+    method
   conflicts_with:
-  - Matrices whose row or column count is so large that hierarchical clustering becomes computationally
-    intractable or visually unreadable
-  - Datasets where missing-value fraction is so high that iterative SVD imputation fails to converge or
-    produces unreliable estimates
+  - Matrices whose row or column count is so large that hierarchical clustering becomes
+    computationally intractable or visually unreadable
+  - Datasets where missing-value fraction is so high that iterative SVD imputation
+    fails to converge or produces unreliable estimates
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A unified web-accessible pipeline that wraps multiple specialized computational subroutines
-    (missing-value-aware low-rank decomposition, hierarchical clustering, annotation overlay) behind a
-    single zero-installation interface with automatic input-format detection, eliminating the integration
-    burden from the end user.
+  abstract_form: 'A unified web-accessible pipeline that wraps multiple specialized
+    computational subroutines (missing-value-aware low-rank decomposition, hierarchical
+    clustering, annotation overlay) behind a single zero-installation interface with
+    automatic input-format detection, eliminating the integration burden from the
+    end user.
 
     '
-  before_state: 'A multivariate data matrix with optional missing values and associated categorical annotations,
-    plus a fragmented landscape of standalone tools each handling one sub-problem (decomposition, clustering,
-    visualization) but requiring manual pre-processing, platform-specific installation, and custom scripting
-    to combine outputs.
+  before_state: 'A multivariate data matrix with optional missing values and associated
+    categorical annotations, plus a fragmented landscape of standalone tools each
+    handling one sub-problem (decomposition, clustering, visualization) but requiring
+    manual pre-processing, platform-specific installation, and custom scripting to
+    combine outputs.
 
     '
-  obstacle: 'No single tool simultaneously provides automatic data ingestion, missing-value handling,
-    low-rank decomposition with multiple algorithms, clustered heatmap generation, annotation overlays,
-    and publication-quality output; users must bridge these gaps manually across incompatible software
-    environments, creating an integration bottleneck that blocks non-specialist users from performing
-    standard multivariate analysis.
+  obstacle: 'No single tool simultaneously provides automatic data ingestion, missing-value
+    handling, low-rank decomposition with multiple algorithms, clustered heatmap generation,
+    annotation overlays, and publication-quality output; users must bridge these gaps
+    manually across incompatible software environments, creating an integration bottleneck
+    that blocks non-specialist users from performing standard multivariate analysis.
 
     '
-  transformation: 'Auto-detect input format (delimiter by per-row frequency counting, annotation rows
-    by non-numeric content), then chain: (1) optional scaling (unit-variance / Pareto / vector norm) to
-    equalize dimension contributions, (2) SVD-based PCA with iterative imputation until missing-value
-    estimates converge (or Nipals / Probabilistic PCA), (3) hierarchical clustering on the data matrix
-    via selectable distance and linkage, (4) annotation-group overlay with confidence ellipses, all exposed
-    through interactive controls with automatic recalculation on parameter change.
+  transformation: 'Auto-detect input format (delimiter by per-row frequency counting,
+    annotation rows by non-numeric content), then chain: (1) optional scaling (unit-variance
+    / Pareto / vector norm) to equalize dimension contributions, (2) SVD-based PCA
+    with iterative imputation until missing-value estimates converge (or Nipals /
+    Probabilistic PCA), (3) hierarchical clustering on the data matrix via selectable
+    distance and linkage, (4) annotation-group overlay with confidence ellipses, all
+    exposed through interactive controls with automatic recalculation on parameter
+    change.
 
     '
-  invariant_exploited: 'The orthogonality of principal components (uncorrelated axes ordered by descending
-    variance) is preserved through the SVD decomposition; the interface exploits the fact that any combination
-    of independently well-understood subroutines (imputation-convergent SVD, hierarchical linkage, ellipse
-    computation) can be composed into a coherent pipeline without loss of mathematical correctness, provided
-    each subroutine receives correctly pre-processed input.
+  invariant_exploited: 'The orthogonality of principal components (uncorrelated axes
+    ordered by descending variance) is preserved through the SVD decomposition; the
+    interface exploits the fact that any combination of independently well-understood
+    subroutines (imputation-convergent SVD, hierarchical linkage, ellipse computation)
+    can be composed into a coherent pipeline without loss of mathematical correctness,
+    provided each subroutine receives correctly pre-processed input.
 
     '
-  cost_paid: 'Input file size is bounded by server memory and browser rendering limits; very high-dimensional
-    matrices cause slow upload, slow hierarchical clustering computation, and visually unreadable heatmaps;
-    automatic delimiter/annotation detection can fail in rare edge cases requiring manual override; no
-    3D PCA or interactive tooltips are provided.
+  cost_paid: 'Input file size is bounded by server memory and browser rendering limits;
+    very high-dimensional matrices cause slow upload, slow hierarchical clustering
+    computation, and visually unreadable heatmaps; automatic delimiter/annotation
+    detection can fail in rare edge cases requiring manual override; no 3D PCA or
+    interactive tooltips are provided.
 
     '
   preconditions:
-  - Input data matrix must be expressible as a delimited text file or pasteable text block with numeric
-    values and optional categorical annotation rows
-  - Missing values (if present) must be representable as a recognizable sentinel (e.g., NaN) so that iterative
-    imputation can target them
-  - Row and column counts must remain within server and browser rendering capacity for heatmap legibility
+  - Input data matrix must be expressible as a delimited text file or pasteable text
+    block with numeric values and optional categorical annotation rows
+  - Missing values (if present) must be representable as a recognizable sentinel (e.g.,
+    NaN) so that iterative imputation can target them
+  - Row and column counts must remain within server and browser rendering capacity
+    for heatmap legibility
   failure_modes:
-  - Automatic delimiter detection misidentifies the delimiter in files with ambiguous or mixed separators,
-    producing a corrupted matrix
-  - Iterative SVD imputation diverges or converges to a poor estimate when the missing-value fraction
-    is very high or the matrix is near-rank-deficient
-  - Hierarchical clustering on very large matrices exceeds computational budget or produces dendrograms
-    too dense to interpret visually
-  - Scaling choice (unit-variance vs. Pareto vs. vector) dramatically alters which dimensions dominate
-    the PCA, and a poor choice can yield misleading cluster structure
+  - Automatic delimiter detection misidentifies the delimiter in files with ambiguous
+    or mixed separators, producing a corrupted matrix
+  - Iterative SVD imputation diverges or converges to a poor estimate when the missing-value
+    fraction is very high or the matrix is near-rank-deficient
+  - Hierarchical clustering on very large matrices exceeds computational budget or
+    produces dendrograms too dense to interpret visually
+  - Scaling choice (unit-variance vs. Pareto vs. vector) dramatically alters which
+    dimensions dominate the PCA, and a poor choice can yield misleading cluster structure
 sources:
 - id: PMC-4489295
-  title: 'ClustVis: a web tool for visualizing clustering of multivariate data using Principal Component
-    Analysis and heatmap'
+  title: 'ClustVis: a web tool for visualizing clustering of multivariate data using
+    Principal Component Analysis and heatmap'
   url: https://doi.org/10.1093/nar/gkv468
 solves:
 - P-clustvis-a-web-tool-for-visualizing-clustering-of-multiv
@@ -205,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

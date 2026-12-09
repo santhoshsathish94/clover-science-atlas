@@ -12,135 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f93bdbefb830047c3d5056d8f72e7f5c478fefa58f8a4c311c63fd416df8785d
-one_sentence_insight: Routing all selection probability through agents' impartial neighbors—those with
-  no stake in the outcome—makes truthful reporting a dominant strategy and guarantees efficiency.
-the_trick: Define each agent's selection probability to depend exclusively on reports cast by that agent's
-  impartial neighbors, so no agent's own report can influence her own probability or any friend's or enemy's
-  probability. This structural isolation of each agent's report from all socially relevant outcomes is
-  exactly what dominant-strategy incentive compatibility demands, and the Intersection Condition (every
-  pair of agents shares at least one common impartial neighbor) then ensures that non-needy agents are
-  always filtered out, concentrating probability on the needy.
-counterfactual: Without the impartiality filter, any agent could manipulate outcomes by misreporting neediness
-  of friends or enemies, destroying incentive compatibility. Even in the simpler setting without social
-  preferences, no deterministic efficient DSIC mechanism exists, so adding friendship and enmity externalities
-  makes the impossibility strictly worse.
+one_sentence_insight: Routing all selection probability through agents' impartial
+  neighbors—those with no stake in the outcome—makes truthful reporting a dominant
+  strategy and guarantees efficiency.
+the_trick: Define each agent's selection probability to depend exclusively on reports
+  cast by that agent's impartial neighbors, so no agent's own report can influence
+  her own probability or any friend's or enemy's probability. This structural isolation
+  of each agent's report from all socially relevant outcomes is exactly what dominant-strategy
+  incentive compatibility demands, and the Intersection Condition (every pair of agents
+  shares at least one common impartial neighbor) then ensures that non-needy agents
+  are always filtered out, concentrating probability on the needy.
+counterfactual: Without the impartiality filter, any agent could manipulate outcomes
+  by misreporting neediness of friends or enemies, destroying incentive compatibility.
+  Even in the simpler setting without social preferences, no deterministic efficient
+  DSIC mechanism exists, so adding friendship and enmity externalities makes the impossibility
+  strictly worse.
 enabling_conditions:
 - Planner knows each agent's bilateral impartiality network I_i for all agents
 - 'Intersection Condition I holds: I_i ∩ I_j ≠ ∅ for every pair of agents i, j'
 - Agents report a binary characteristic (needy vs. not needy) that only they observe
 - 'Lexicographic social preferences: self > friends > impartial > enemies'
 problem_structure:
-  objects: A finite set V of n agents, each with a privately observed binary type (needy or not), a bilateral
-    social network partitioning every other agent into friend, enemy, or impartial, and a planner-designed
-    probabilistic selection mechanism mapping reported type profiles to a probability distribution over
-    agents.
-  unknown: 'A selection mechanism g: M → Δ(V) that is simultaneously dominant-strategy incentive compatible
-    and efficient (all probability mass on needy agents whenever at least one exists).'
-  constraints: '["DSIC: for every agent j, g_j must be independent of j''s own report m_j, and for every
-    friend or enemy i of j, g_i must also be independent of m_j.", ''Validity: probabilities must sum
-    to at most 1 for every report profile.'', ''Efficiency: g_j = 0 for all non-needy agents j whenever
-    the needy set N is nonempty.'', ''The planner may or may not know the full bilateral friendship/enemy/impartiality
-    network.'']'
-  objective: Construct a probabilistic mechanism that is simultaneously DSIC and efficient, or prove impossibility
-    and characterize the best achievable approximation under each information regime.
-  regime: Finite-agent combinatorial mechanism design with social preferences; no asymptotic or large-market
-    regime—the problem is structural and holds for any n ≥ 2.
-  invariants: Each agent's own report never enters the computation of her own selection probability; the
-    selection probability of any agent depends only on reports from a disjoint set of impartial neighbors;
-    probabilities always sum to at most 1 regardless of the report profile.
+  objects: A finite set V of n agents, each with a privately observed binary type
+    (needy or not), a bilateral social network partitioning every other agent into
+    friend, enemy, or impartial, and a planner-designed probabilistic selection mechanism
+    mapping reported type profiles to a probability distribution over agents.
+  unknown: 'A selection mechanism g: M → Δ(V) that is simultaneously dominant-strategy
+    incentive compatible and efficient (all probability mass on needy agents whenever
+    at least one exists).'
+  constraints: '["DSIC: for every agent j, g_j must be independent of j''s own report
+    m_j, and for every friend or enemy i of j, g_i must also be independent of m_j.",
+    ''Validity: probabilities must sum to at most 1 for every report profile.'', ''Efficiency:
+    g_j = 0 for all non-needy agents j whenever the needy set N is nonempty.'', ''The
+    planner may or may not know the full bilateral friendship/enemy/impartiality network.'']'
+  objective: Construct a probabilistic mechanism that is simultaneously DSIC and efficient,
+    or prove impossibility and characterize the best achievable approximation under
+    each information regime.
+  regime: Finite-agent combinatorial mechanism design with social preferences; no
+    asymptotic or large-market regime—the problem is structural and holds for any
+    n ≥ 2.
+  invariants: Each agent's own report never enters the computation of her own selection
+    probability; the selection probability of any agent depends only on reports from
+    a disjoint set of impartial neighbors; probabilities always sum to at most 1 regardless
+    of the report profile.
 failed_attempts:
 - approach: Deterministic efficient DSIC mechanism (Holzman-Moulin framework)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Holzman and Moulin proved that no deterministic mechanism can simultaneously satisfy
-    efficiency and dominant-strategy incentive compatibility in the peer selection problem, even without
-    social preferences; adding friendship and enmity externalities only deepens the impossibility because
-    agents can now manipulate outcomes for others in addition to themselves.
+  why_it_failed: Holzman and Moulin proved that no deterministic mechanism can simultaneously
+    satisfy efficiency and dominant-strategy incentive compatibility in the peer selection
+    problem, even without social preferences; adding friendship and enmity externalities
+    only deepens the impossibility because agents can now manipulate outcomes for
+    others in addition to themselves.
   span: s:007
 - approach: Approximately efficient stochastic mechanisms (Alon et al. framework)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Alon et al. showed the same impossibility for selecting k individuals and constructed
-    only approximately efficient stochastic mechanisms; these mechanisms assumed agents care only about
-    their own selection probability, so they cannot handle lexicographic social preferences where agents
-    also evaluate friends' and enemies' probabilities.
+  why_it_failed: Alon et al. showed the same impossibility for selecting k individuals
+    and constructed only approximately efficient stochastic mechanisms; these mechanisms
+    assumed agents care only about their own selection probability, so they cannot
+    handle lexicographic social preferences where agents also evaluate friends' and
+    enemies' probabilities.
   span: s:010
 - approach: Any efficient DSIC mechanism with no network knowledge
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: When the planner does not know any bilateral relationships among agents, no efficient
-    DSIC mechanism exists at all; the planner must fall back to random dictatorships or duples, which
-    are DSIC but only second-best in efficiency.
+  why_it_failed: When the planner does not know any bilateral relationships among
+    agents, no efficient DSIC mechanism exists at all; the planner must fall back
+    to random dictatorships or duples, which are DSIC but only second-best in efficiency.
   span: s:008
 operator_interface:
   requires:
-  - A bilateral relationship graph over agents partitioning each agent's neighbors into self-interested
-    (friend/enemy) and impartial categories
-  - Each agent reports a private binary type observable only to agents, not to the planner
-  - Intersection Condition I (or E(k) for enemy-based variant) holds on the impartial (or enemy) neighbor
-    sets
+  - A bilateral relationship graph over agents partitioning each agent's neighbors
+    into self-interested (friend/enemy) and impartial categories
+  - Each agent reports a private binary type observable only to agents, not to the
+    planner
+  - Intersection Condition I (or E(k) for enemy-based variant) holds on the impartial
+    (or enemy) neighbor sets
   produces:
-  - A DSIC probabilistic selection mechanism whose output probability for each agent depends only on reports
-    of that agent's impartial neighbors
-  - Efficiency guarantee (all probability mass on qualifying agents) when the intersection condition is
-    satisfied
+  - A DSIC probabilistic selection mechanism whose output probability for each agent
+    depends only on reports of that agent's impartial neighbors
+  - Efficiency guarantee (all probability mass on qualifying agents) when the intersection
+    condition is satisfied
   conflicts_with:
-  - When the planner has zero knowledge of bilateral relationships, no efficient DSIC mechanism exists
-  - When the intersection condition fails, probability mass leaks to non-qualifying agents
+  - When the planner has zero knowledge of bilateral relationships, no efficient DSIC
+    mechanism exists
+  - When the intersection condition fails, probability mass leaks to non-qualifying
+    agents
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Route all selection probability through a designated neutral subset of each agent''s
-    neighbors—those with zero stake in the outcome—so that every agent''s self-report is structurally
-    irrelevant to her own and to any socially connected agent''s outcome probability, thereby achieving
-    incentive compatibility without sacrificing efficiency.
+  abstract_form: 'Route all selection probability through a designated neutral subset
+    of each agent''s neighbors—those with zero stake in the outcome—so that every
+    agent''s self-report is structurally irrelevant to her own and to any socially
+    connected agent''s outcome probability, thereby achieving incentive compatibility
+    without sacrificing efficiency.
 
     '
-  before_state: 'A set of agents with private binary types, a bilateral relationship graph encoding self-interested
-    (ally/adversary) and neutral (impartial) edges, and a planner who must select one agent based on the
-    unobservable types while satisfying incentive compatibility and efficiency.
+  before_state: 'A set of agents with private binary types, a bilateral relationship
+    graph encoding self-interested (ally/adversary) and neutral (impartial) edges,
+    and a planner who must select one agent based on the unobservable types while
+    satisfying incentive compatibility and efficiency.
 
     '
-  obstacle: 'Each agent''s report simultaneously influences her own selection probability and the probabilities
-    of her allies and adversaries, creating a two-sided manipulation channel (boost self, boost allies,
-    suppress adversaries) that defeats any deterministic or naive stochastic mechanism; the classical
-    impossibility for deterministic efficient DSIC mechanisms is already established even without these
-    social externalities.
+  obstacle: 'Each agent''s report simultaneously influences her own selection probability
+    and the probabilities of her allies and adversaries, creating a two-sided manipulation
+    channel (boost self, boost allies, suppress adversaries) that defeats any deterministic
+    or naive stochastic mechanism; the classical impossibility for deterministic efficient
+    DSIC mechanisms is already established even without these social externalities.
 
     '
-  transformation: 'Define a mechanism where agent i''s selection probability is a function solely of the
-    reports cast by i''s impartial neighbors (those with no friend/enemy tie to i). Because agent i is
-    never impartial to herself, her own report cannot enter the function computing her own probability;
-    because any ally or enemy j of i is not in i''s impartial set, j''s report cannot enter i''s probability
-    either. The probability is distributed uniformly over the set of agents receiving unanimous positive
-    votes from i''s impartial neighbors.
+  transformation: 'Define a mechanism where agent i''s selection probability is a
+    function solely of the reports cast by i''s impartial neighbors (those with no
+    friend/enemy tie to i). Because agent i is never impartial to herself, her own
+    report cannot enter the function computing her own probability; because any ally
+    or enemy j of i is not in i''s impartial set, j''s report cannot enter i''s probability
+    either. The probability is distributed uniformly over the set of agents receiving
+    unanimous positive votes from i''s impartial neighbors.
 
     '
-  invariant_exploited: 'The structural asymmetry that an agent is never impartial to herself (j ∉ I_j)
-    guarantees self-report irrelevance, while the disjointness of impartial and self-interested relation
-    types guarantees cross-agent report irrelevance—both are exact, not approximate.
+  invariant_exploited: 'The structural asymmetry that an agent is never impartial
+    to herself (j ∉ I_j) guarantees self-report irrelevance, while the disjointness
+    of impartial and self-interested relation types guarantees cross-agent report
+    irrelevance—both are exact, not approximate.
 
     '
-  cost_paid: 'Efficiency requires the Intersection Condition (every pair of agents shares at least one
-    common impartial neighbor), a structural constraint on the relationship graph that may fail in sparse
-    or polarized networks; when the condition fails, probability mass leaks to non-qualifying agents,
-    degrading efficiency to an approximation ratio bounded by the fraction of agents whose impartial neighborhoods
+  cost_paid: 'Efficiency requires the Intersection Condition (every pair of agents
+    shares at least one common impartial neighbor), a structural constraint on the
+    relationship graph that may fail in sparse or polarized networks; when the condition
+    fails, probability mass leaks to non-qualifying agents, degrading efficiency to
+    an approximation ratio bounded by the fraction of agents whose impartial neighborhoods
     fail to jointly screen out non-qualifiers.
 
     '
   preconditions:
-  - The planner must observe the full impartial-neighbor set I_i for every agent i (or the enemy sets
-    for the enemy-based variant)
-  - Agents must report their private types truthfully or be deterred from misreporting by the mechanism's
-    DSIC property
-  - The relationship graph must satisfy Intersection Condition I (or E(k) for the enemy-based variant)
-    to guarantee efficiency
+  - The planner must observe the full impartial-neighbor set I_i for every agent i
+    (or the enemy sets for the enemy-based variant)
+  - Agents must report their private types truthfully or be deterred from misreporting
+    by the mechanism's DSIC property
+  - The relationship graph must satisfy Intersection Condition I (or E(k) for the
+    enemy-based variant) to guarantee efficiency
   failure_modes:
   - When the intersection condition fails, the mechanism remains DSIC but loses efficiency—non-qualifying
     agents receive positive probability
-  - When the planner has no knowledge of bilateral relationships, no efficient DSIC mechanism exists at
-    all; the operator cannot be instantiated
-  - Under structural balance (enemy-of-enemy-is-friend), the necessary and sufficient condition for existence
-    may fail, collapsing the mechanism entirely
+  - When the planner has no knowledge of bilateral relationships, no efficient DSIC
+    mechanism exists at all; the operator cannot be instantiated
+  - Under structural balance (enemy-of-enemy-is-friend), the necessary and sufficient
+    condition for existence may fail, collapsing the mechanism entirely
 sources:
 - id: ARXIV-2511.11157
   title: Peer Selection with Friends and Enemies
@@ -186,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

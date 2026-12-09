@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2006.02160
 kind: solved_problem
-title: 'Numerical Simulations of Geomechanical State of Rock Mass Prior to Seismic Events Occurrence:
-  Case Study From a Polish Copper Mine Aided by FEM 3D Approach'
+title: 'Numerical Simulations of Geomechanical State of Rock Mass Prior to Seismic
+  Events Occurrence: Case Study From a Polish Copper Mine Aided by FEM 3D Approach'
 year: 2020
 streams:
 - earth-climate
@@ -13,132 +13,160 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 720608d411fa17f6327c5a2bb872a44b62d9330c829bede69d0e77e6bc271c4c
-one_sentence_insight: A 3D finite-element model with layer-by-layer Hoek-Brown safety-factor mapping can
-  spatially pinpoint the exact roof strata where stress concentrations precede high-energy seismic tremors
-  in deep copper mines.
-the_trick: Instead of trying to forecast when a tremor will strike, the authors run a nonlinear adaptive
-  FEM procedure that iteratively replaces overloaded pillars with a constant residual load, then computes
-  the Hoek-Brown safety factor F_HB at multiple roof-strata elevations. Zones where F_HB drops below 1
-  are flagged as seismic-hazard locations, converting an unpredictable temporal problem into a tractable
-  spatial one.
-counterfactual: Without spatial safety-factor mapping, mine engineers would still rely on unpredictable
-  temporal patterns of seismicity—where annual energy release varied from 12% up to 343% year-over-year—and
-  could not proactively identify overstressed zones for pillar redesign or mining-sequence changes.
+one_sentence_insight: A 3D finite-element model with layer-by-layer Hoek-Brown safety-factor
+  mapping can spatially pinpoint the exact roof strata where stress concentrations
+  precede high-energy seismic tremors in deep copper mines.
+the_trick: Instead of trying to forecast when a tremor will strike, the authors run
+  a nonlinear adaptive FEM procedure that iteratively replaces overloaded pillars
+  with a constant residual load, then computes the Hoek-Brown safety factor F_HB at
+  multiple roof-strata elevations. Zones where F_HB drops below 1 are flagged as seismic-hazard
+  locations, converting an unpredictable temporal problem into a tractable spatial
+  one.
+counterfactual: Without spatial safety-factor mapping, mine engineers would still
+  rely on unpredictable temporal patterns of seismicity—where annual energy release
+  varied from 12% up to 343% year-over-year—and could not proactively identify overstressed
+  zones for pillar redesign or mining-sequence changes.
 enabling_conditions:
-- Full 3D geometry of the mining panel replicated at the exact time of each seismic event
-- Nonlinear adaptive pillar-replacement procedure capturing progressive pillar failure before large events
-- Hoek-Brown failure criterion applied layer-by-layer across roof strata at multiple elevations
+- Full 3D geometry of the mining panel replicated at the exact time of each seismic
+  event
+- Nonlinear adaptive pillar-replacement procedure capturing progressive pillar failure
+  before large events
+- Hoek-Brown failure criterion applied layer-by-layer across roof strata at multiple
+  elevations
 - Validation against recorded stress-relief measurements and known event hypocenters
 problem_structure:
-  objects: A 3D heterogeneous rock mass consisting of stratified overburden layers (tertiary, quaternary,
-    deeper formations) above a copper mine panel, with discrete pillars, excavation voids, and roof strata
-    at depths of 728–785 m. Each layer has assigned elastic or elastoplastic material properties including
-    density, cohesion, friction angle, and intact rock strength parameters.
-  unknown: The spatial distribution of the Hoek-Brown safety factor F_HB across roof-strata layers (from
-    5.2 m to 33.15 m above the excavation floor), identifying zones where F_HB < 1 as locations of impending
-    high-energy seismic failure.
-  constraints: Displacement-based boundary conditions fix the bottom layer vertically and constrain lateral
-    walls perpendicular to their faces. Self-weight loads are applied via material density. Pillars follow
-    elastoplastic behavior with strain softening; all other materials are linear elastic. The adaptive
-    procedure requires iterative convergence of pillar residual loads.
-  objective: Identify and map the spatial locations within roof strata where the safety factor F_HB drops
-    below 1, indicating zones where stress concentrations exceed rock-mass bearing capacity and are likely
-    to produce high-energy seismic tremors.
-  regime: Deep stratoidal ore deposits at 728–785 m depth in a tectonically quiescent setting, where high-strength,
-    low-deformability rock masses favour sudden brittle failure once stress-strain levels exceed the bearing
-    capacity margin. The problem is static (snapshot in time) rather than dynamic.
-  invariants: Self-weight loading from overburden stratigraphy is constant for a given depth. The geometry
-    of mine workings is fixed at each snapshot. Material properties of each stratigraphic layer are assigned
-    once. The Hoek-Brown criterion parameters (σ_cm, σ_tm, c, φ) are intrinsic to each rock type and do
-    not change during the analysis.
+  objects: A 3D heterogeneous rock mass consisting of stratified overburden layers
+    (tertiary, quaternary, deeper formations) above a copper mine panel, with discrete
+    pillars, excavation voids, and roof strata at depths of 728–785 m. Each layer
+    has assigned elastic or elastoplastic material properties including density, cohesion,
+    friction angle, and intact rock strength parameters.
+  unknown: The spatial distribution of the Hoek-Brown safety factor F_HB across roof-strata
+    layers (from 5.2 m to 33.15 m above the excavation floor), identifying zones where
+    F_HB < 1 as locations of impending high-energy seismic failure.
+  constraints: Displacement-based boundary conditions fix the bottom layer vertically
+    and constrain lateral walls perpendicular to their faces. Self-weight loads are
+    applied via material density. Pillars follow elastoplastic behavior with strain
+    softening; all other materials are linear elastic. The adaptive procedure requires
+    iterative convergence of pillar residual loads.
+  objective: Identify and map the spatial locations within roof strata where the safety
+    factor F_HB drops below 1, indicating zones where stress concentrations exceed
+    rock-mass bearing capacity and are likely to produce high-energy seismic tremors.
+  regime: Deep stratoidal ore deposits at 728–785 m depth in a tectonically quiescent
+    setting, where high-strength, low-deformability rock masses favour sudden brittle
+    failure once stress-strain levels exceed the bearing capacity margin. The problem
+    is static (snapshot in time) rather than dynamic.
+  invariants: Self-weight loading from overburden stratigraphy is constant for a given
+    depth. The geometry of mine workings is fixed at each snapshot. Material properties
+    of each stratigraphic layer are assigned once. The Hoek-Brown criterion parameters
+    (σ_cm, σ_tm, c, φ) are intrinsic to each rock type and do not change during the
+    analysis.
 failed_attempts:
-- approach: Temporal forecasting of seismic events based on historical event counts and energy-release
-    patterns
+- approach: Temporal forecasting of seismic events based on historical event counts
+    and energy-release patterns
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Year-over-year differences in released seismic energy varied wildly from 12% up to 343%,
-    and total energy was inversely proportional to event frequency, making any temporal prediction essentially
-    impossible due to the absence of a stable statistical pattern.
+  why_it_failed: Year-over-year differences in released seismic energy varied wildly
+    from 12% up to 343%, and total energy was inversely proportional to event frequency,
+    making any temporal prediction essentially impossible due to the absence of a
+    stable statistical pattern.
   span: s:008
-- approach: Reliance on tectonic-seismological analysis to explain and predict mine tremors
+- approach: Reliance on tectonic-seismological analysis to explain and predict mine
+    tremors
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: High-energy seismic events occurred even in areas virtually free of tectonic disturbances,
-    and their short duration and unpredictable timing made them extremely difficult to analyze through
-    conventional seismological methods alone.
+  why_it_failed: High-energy seismic events occurred even in areas virtually free
+    of tectonic disturbances, and their short duration and unpredictable timing made
+    them extremely difficult to analyze through conventional seismological methods
+    alone.
   span: s:002
-- approach: Elastic-only 3D numerical modeling without progressive pillar-failure simulation
+- approach: Elastic-only 3D numerical modeling without progressive pillar-failure
+    simulation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The geologic overburden consists of high-strength, low-deformability materials that favour
-    sudden brittle failure once stress-strain levels exceed the bearing capacity margin; a purely elastic
-    model cannot capture the progressive pillar failure and stress redistribution that precedes large
-    seismic events.
+  why_it_failed: The geologic overburden consists of high-strength, low-deformability
+    materials that favour sudden brittle failure once stress-strain levels exceed
+    the bearing capacity margin; a purely elastic model cannot capture the progressive
+    pillar failure and stress redistribution that precedes large seismic events.
   span: s:004
 operator_interface:
   requires:
-  - A discretized domain with known geometry and spatially varying material property fields
-  - A scalar failure criterion expressible as a ratio of available strength to induced demand at each
-    point
-  - Boundary conditions and self-weight loading sufficient to compute a static equilibrium stress field
-  - At least one sub-region whose post-failure behavior can be approximated by a constant residual load
+  - A discretized domain with known geometry and spatially varying material property
+    fields
+  - A scalar failure criterion expressible as a ratio of available strength to induced
+    demand at each point
+  - Boundary conditions and self-weight loading sufficient to compute a static equilibrium
+    stress field
+  - At least one sub-region whose post-failure behavior can be approximated by a constant
+    residual load
   produces:
-  - A spatial safety-factor field F(x) whose sub-unity contour identifies candidate nucleation zones for
-    sudden failure events
+  - A spatial safety-factor field F(x) whose sub-unity contour identifies candidate
+    nucleation zones for sudden failure events
   - Validation-ready localization (predicted low-F zones match observed event hypocenters)
   conflicts_with:
-  - Time-dependent creep or fatigue processes that drive delayed failure not captured by static equilibrium
-  - Systems where failure is governed by dynamic wave propagation rather than quasi-static stress redistribution
-  - Domains where material post-failure behavior cannot be approximated by a constant residual load
+  - Time-dependent creep or fatigue processes that drive delayed failure not captured
+    by static equilibrium
+  - Systems where failure is governed by dynamic wave propagation rather than quasi-static
+    stress redistribution
+  - Domains where material post-failure behavior cannot be approximated by a constant
+    residual load
 operator_card:
   operator_class: fixed_point_or_contraction
-  abstract_form: 'Iteratively solve a discretized equilibrium problem, replacing overloaded sub-regions
-    with simplified residual loads until a fixed-point stress field is reached, then evaluate a pointwise
-    safety-factor field to localize zones where demand exceeds capacity.
+  abstract_form: 'Iteratively solve a discretized equilibrium problem, replacing overloaded
+    sub-regions with simplified residual loads until a fixed-point stress field is
+    reached, then evaluate a pointwise safety-factor field to localize zones where
+    demand exceeds capacity.
 
     '
-  before_state: 'A discretized domain with known geometry, heterogeneous material properties, and prescribed
-    boundary/loading conditions, but no computed equilibrium stress field; overloaded regions are unresolved
-    and their post-failure load redistribution is unknown.
+  before_state: 'A discretized domain with known geometry, heterogeneous material
+    properties, and prescribed boundary/loading conditions, but no computed equilibrium
+    stress field; overloaded regions are unresolved and their post-failure load redistribution
+    is unknown.
 
     '
-  obstacle: 'The system contains sub-regions whose stress exceeds a critical threshold, causing nonlinear
-    post-failure behavior that prevents direct linear solution; the failure events are temporally unpredictable,
-    and no prior method maps their spatial origin within the domain.
+  obstacle: 'The system contains sub-regions whose stress exceeds a critical threshold,
+    causing nonlinear post-failure behavior that prevents direct linear solution;
+    the failure events are temporally unpredictable, and no prior method maps their
+    spatial origin within the domain.
 
     '
-  transformation: 'Phase 1 — Solve elastic equilibrium; identify overloaded sub-regions where demand exceeds
-    capacity; replace each with a constant residual load; re-solve; iterate until the stress field converges
-    (fixed point). Phase 2 — At every point in the domain, compute a scalar safety factor as the ratio
-    of available strength (from a failure criterion) to induced demand; output the spatial field F(x).
+  transformation: 'Phase 1 — Solve elastic equilibrium; identify overloaded sub-regions
+    where demand exceeds capacity; replace each with a constant residual load; re-solve;
+    iterate until the stress field converges (fixed point). Phase 2 — At every point
+    in the domain, compute a scalar safety factor as the ratio of available strength
+    (from a failure criterion) to induced demand; output the spatial field F(x).
 
     '
-  invariant_exploited: 'Convergence of the iterative load-redistribution loop: replacing overloaded sub-regions
-    with residual loads is a contraction in the space of admissible stress fields, guaranteeing a fixed
-    point exists under the assumed post-failure constitutive simplification.
+  invariant_exploited: 'Convergence of the iterative load-redistribution loop: replacing
+    overloaded sub-regions with residual loads is a contraction in the space of admissible
+    stress fields, guaranteeing a fixed point exists under the assumed post-failure
+    constitutive simplification.
 
     '
-  cost_paid: 'Multiple full-domain equilibrium solves per iteration; linear-elastic assumption for all
-    non-overloaded regions (ignores creep, fatigue, rate-dependence); constant residual load is a simplification
-    of true post-failure softening; static snapshot only—no dynamic rupture simulation.
+  cost_paid: 'Multiple full-domain equilibrium solves per iteration; linear-elastic
+    assumption for all non-overloaded regions (ignores creep, fatigue, rate-dependence);
+    constant residual load is a simplification of true post-failure softening; static
+    snapshot only—no dynamic rupture simulation.
 
     '
   preconditions:
   - Domain geometry and material property fields are known and discretizable
   - A scalar failure criterion (strength vs. demand) is available for the material
-  - Post-failure load in overloaded regions can be approximated by a constant residual value
+  - Post-failure load in overloaded regions can be approximated by a constant residual
+    value
   - Quasi-static loading dominates (inertial/dynamic effects are secondary)
   failure_modes:
-  - Time-dependent processes (creep, fatigue, corrosion) drive failure without triggering the static overload
-    threshold
-  - Dynamic rupture propagation dominates, making the quasi-static fixed-point iteration invalid
-  - The constant residual load is a poor approximation of true post-failure softening, causing the iteration
-    to diverge or converge to a wrong fixed point
-  - Spatial identification alone cannot resolve temporal unpredictability of event occurrence
+  - Time-dependent processes (creep, fatigue, corrosion) drive failure without triggering
+    the static overload threshold
+  - Dynamic rupture propagation dominates, making the quasi-static fixed-point iteration
+    invalid
+  - The constant residual load is a poor approximation of true post-failure softening,
+    causing the iteration to diverge or converge to a wrong fixed point
+  - Spatial identification alone cannot resolve temporal unpredictability of event
+    occurrence
 sources:
 - id: ARXIV-2006.02160
-  title: 'Numerical Simulations of Geomechanical State of Rock Mass Prior to Seismic Events Occurrence:
-    Case Study From a Polish Copper Mine Aided by FEM 3D Approach'
+  title: 'Numerical Simulations of Geomechanical State of Rock Mass Prior to Seismic
+    Events Occurrence: Case Study From a Polish Copper Mine Aided by FEM 3D Approach'
   url: https://arxiv.org/abs/2006.02160
 solves:
 - P-numerical-simulations-of-geomechanical-state-of-rock-mas
@@ -181,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

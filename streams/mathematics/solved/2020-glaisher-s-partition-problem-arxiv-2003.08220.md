@@ -12,114 +12,126 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 6da55a0b1dcdb63052375e602e58476d8dfda64815350c46067f46810433e9ca
-one_sentence_insight: Partitions avoiding multiples of d biject with partitions avoiding d-fold repeats
-  via a matrix-permutation trick on base-d digit data.
-the_trick: Encode each partition into a matrix whose entries record base-d digits of part multiplicities,
-  then permute entries along each anti-diagonal of that matrix. The critical constraint is that the boundary
-  cell at position (k−1, 1) must be mapped into the interior of the diagonal and never into the first
-  row, which guarantees the image lands in the correct target set and the map is invertible.
-counterfactual: Without the constraint that the (k−1, 1) cell maps into the interior, interior cells could
-  migrate into the first row, destroying the guarantee that the image partition has a part repeated d
-  or more times. The bijection would then produce elements outside the target set B_N, breaking invertibility.
+one_sentence_insight: Partitions avoiding multiples of d biject with partitions avoiding
+  d-fold repeats via a matrix-permutation trick on base-d digit data.
+the_trick: Encode each partition into a matrix whose entries record base-d digits
+  of part multiplicities, then permute entries along each anti-diagonal of that matrix.
+  The critical constraint is that the boundary cell at position (k−1, 1) must be mapped
+  into the interior of the diagonal and never into the first row, which guarantees
+  the image lands in the correct target set and the map is invertible.
+counterfactual: Without the constraint that the (k−1, 1) cell maps into the interior,
+  interior cells could migrate into the first row, destroying the guarantee that the
+  image partition has a part repeated d or more times. The bijection would then produce
+  elements outside the target set B_N, breaking invertibility.
 enabling_conditions:
 - Base-d digit decomposition of part multiplicities into a matrix encoding
 - Anti-diagonal structure preserves the weighted sum (total N) under permutation
-- Boundary-cell constraint (k−1,1) → interior prevents image from escaping target set B_N
+- Boundary-cell constraint (k−1,1) → interior prevents image from escaping target
+  set B_N
 - Complement-set reformulation (A_N vs B_N) isolates the structural obstruction cleanly
 problem_structure:
-  objects: Integer partitions of N, encoded as matrices whose entries record base-d digits of multiplicities
-    of parts of the form x·d^j.
-  unknown: An explicit invertible bijection (and a family of them) between partitions with no part divisible
-    by d and partitions with no part repeated d or more times.
-  constraints: The permutation must act within fixed anti-diagonals to preserve total N; boundary cells
-    (first row and first column) must be controlled so the image stays in the correct target set.
-  objective: Construct a bijective proof of Glaisher's theorem, ideally a rich family of distinct bijections
-    rather than a single ad-hoc map.
-  regime: Finite combinatorics for all integers n ≥ d ≥ 1; no asymptotic or probabilistic regime involved.
-  invariants: Total sum N is preserved because permutations act within fixed anti-diagonals (weighted
-    sums along diagonals are invariant).
+  objects: Integer partitions of N, encoded as matrices whose entries record base-d
+    digits of multiplicities of parts of the form x·d^j.
+  unknown: An explicit invertible bijection (and a family of them) between partitions
+    with no part divisible by d and partitions with no part repeated d or more times.
+  constraints: The permutation must act within fixed anti-diagonals to preserve total
+    N; boundary cells (first row and first column) must be controlled so the image
+    stays in the correct target set.
+  objective: Construct a bijective proof of Glaisher's theorem, ideally a rich family
+    of distinct bijections rather than a single ad-hoc map.
+  regime: Finite combinatorics for all integers n ≥ d ≥ 1; no asymptotic or probabilistic
+    regime involved.
+  invariants: Total sum N is preserved because permutations act within fixed anti-diagonals
+    (weighted sums along diagonals are invariant).
 failed_attempts:
 - approach: Generating-function identity proof
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The standard generating-function proof establishes the cardinality identity algebraically
-    but gives no combinatorial insight into which specific partition maps to which, providing no explicit
-    bijection.
+  why_it_failed: The standard generating-function proof establishes the cardinality
+    identity algebraically but gives no combinatorial insight into which specific
+    partition maps to which, providing no explicit bijection.
   span: s:003
 - approach: Glaisher's original single bijection (swap (1,j) with (j,1) in the matrix)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Glaisher's original bijection works by swapping the (1,j)-th square with the (j,1)-th
-    square, but this yields only a single rigid bijection with no room for generalization to a richer
-    family.
+  why_it_failed: Glaisher's original bijection works by swapping the (1,j)-th square
+    with the (j,1)-th square, but this yields only a single rigid bijection with no
+    room for generalization to a richer family.
   span: s:017
 - approach: Unconstrained generalization of the diagonal permutation
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Any attempt to generalize the permutation without carefully controlling where boundary
-    cells (first row vs. first column) are sent allows interior cells to migrate into the first row, producing
-    elements outside B_N and breaking bijectivity.
+  why_it_failed: Any attempt to generalize the permutation without carefully controlling
+    where boundary cells (first row vs. first column) are sent allows interior cells
+    to migrate into the first row, producing elements outside B_N and breaking bijectivity.
   span: s:015
 operator_interface:
   requires:
-  - A set of structured objects admitting a matrix encoding where entries record digit-level multiplicity
-    data in a fixed base
-  - A distinguished boundary row and boundary column whose cells are constrained to map only to interior
-    positions on each diagonal
-  - A target set characterized by a nonzero entry in a specific row range (rows ≥ 2) of the encoding matrix
+  - A set of structured objects admitting a matrix encoding where entries record digit-level
+    multiplicity data in a fixed base
+  - A distinguished boundary row and boundary column whose cells are constrained to
+    map only to interior positions on each diagonal
+  - A target set characterized by a nonzero entry in a specific row range (rows ≥
+    2) of the encoding matrix
   produces:
-  - A bijective map between two equinumerous sets of structured objects, parameterized by the choice of
-    interior permutation on each diagonal
-  - A weight-preserving guarantee (total sum invariant) because permutations act within fixed diagonals
+  - A bijective map between two equinumerous sets of structured objects, parameterized
+    by the choice of interior permutation on each diagonal
+  - A weight-preserving guarantee (total sum invariant) because permutations act within
+    fixed diagonals
   conflicts_with:
-  - Any interior permutation that routes a boundary cell into the first row, which would empty all rows
-    ≥ 2 and produce an element outside the target set
+  - Any interior permutation that routes a boundary cell into the first row, which
+    would empty all rows ≥ 2 and produce an element outside the target set
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A family of bijective maps between two equinumerous combinatorial sets is constructed
-    by encoding each object into a digit-decomposed matrix, then permuting matrix entries along fixed-weight
-    diagonals under a boundary-exclusion constraint that guarantees the image lands in the target set.
+  abstract_form: 'A family of bijective maps between two equinumerous combinatorial
+    sets is constructed by encoding each object into a digit-decomposed matrix, then
+    permuting matrix entries along fixed-weight diagonals under a boundary-exclusion
+    constraint that guarantees the image lands in the target set.
 
     '
-  before_state: 'A structured object belonging to set A, encoded as a matrix whose entries record base-d
-    digits of multiplicity data across rows and columns, with at least one nonzero entry in columns ≥
-    2 (the "divisible" signature).
+  before_state: 'A structured object belonging to set A, encoded as a matrix whose
+    entries record base-d digits of multiplicity data across rows and columns, with
+    at least one nonzero entry in columns ≥ 2 (the "divisible" signature).
 
     '
-  obstacle: 'A naive permutation of matrix entries can route boundary cells (first row or first column)
-    into the first row, emptying all rows ≥ 2 and producing an image outside the target set B, thereby
-    breaking bijectivity.
+  obstacle: 'A naive permutation of matrix entries can route boundary cells (first
+    row or first column) into the first row, emptying all rows ≥ 2 and producing an
+    image outside the target set B, thereby breaking bijectivity.
 
     '
-  transformation: 'On each anti-diagonal D^(k), apply a permutation that maps the boundary cell (k−1,
-    1) into the interior of the diagonal and constrains all interior cells to remain out of the first
-    row, while leaving the diagonal''s weight sum invariant.
+  transformation: 'On each anti-diagonal D^(k), apply a permutation that maps the
+    boundary cell (k−1, 1) into the interior of the diagonal and constrains all interior
+    cells to remain out of the first row, while leaving the diagonal''s weight sum
+    invariant.
 
     '
-  invariant_exploited: 'Each anti-diagonal carries a fixed weighted sum (row index × column index × entry
-    value), so any within-diagonal permutation preserves the total encoded quantity N, guaranteeing the
-    image is a valid partition of the same integer.
+  invariant_exploited: 'Each anti-diagonal carries a fixed weighted sum (row index
+    × column index × entry value), so any within-diagonal permutation preserves the
+    total encoded quantity N, guaranteeing the image is a valid partition of the same
+    integer.
 
     '
-  cost_paid: 'The bijection is parameterized rather than unique—each choice of interior permutation on
-    each diagonal yields a distinct valid bijection, so the construction trades uniqueness for a rich
-    family of solutions.
+  cost_paid: 'The bijection is parameterized rather than unique—each choice of interior
+    permutation on each diagonal yields a distinct valid bijection, so the construction
+    trades uniqueness for a rich family of solutions.
 
     '
   preconditions:
-  - The object must admit a faithful matrix encoding where entries are base-d digits of multiplicity counts
-    indexed by (row, column) = (digit position, part-scale exponent)
-  - The source set must be characterized by a nonzero entry in columns ≥ 2, ensuring at least one diagonal
-    has a boundary cell to permute
-  - The target set must be characterized by a nonzero entry in rows ≥ 2, which the boundary-exclusion
-    constraint guarantees
+  - The object must admit a faithful matrix encoding where entries are base-d digits
+    of multiplicity counts indexed by (row, column) = (digit position, part-scale
+    exponent)
+  - The source set must be characterized by a nonzero entry in columns ≥ 2, ensuring
+    at least one diagonal has a boundary cell to permute
+  - The target set must be characterized by a nonzero entry in rows ≥ 2, which the
+    boundary-exclusion constraint guarantees
   failure_modes:
-  - If the boundary-exclusion constraint is relaxed and a boundary cell is permuted into the first row,
-    all rows ≥ 2 become empty and the image falls outside the target set
-  - The construction requires d ≥ 1 and n ≥ d; for d = 1 the distinction between source and target sets
-    is trivial and the bijection is vacuous
+  - If the boundary-exclusion constraint is relaxed and a boundary cell is permuted
+    into the first row, all rows ≥ 2 become empty and the image falls outside the
+    target set
+  - The construction requires d ≥ 1 and n ≥ d; for d = 1 the distinction between source
+    and target sets is trivial and the bijection is vacuous
 sources:
 - id: ARXIV-2003.08220
   title: Glaisher's Partition problem
@@ -163,6 +175,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

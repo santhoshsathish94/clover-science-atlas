@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W3127987319
 kind: solved_problem
-title: Poly(vinyl alcohol) Hydrogels with Broad‐Range Tunable Mechanical Properties via the Hofmeister
-  Effect
+title: Poly(vinyl alcohol) Hydrogels with Broad‐Range Tunable Mechanical Properties
+  via the Hofmeister Effect
 year: 2021
 streams:
 - materials
@@ -13,140 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 765a4c4da07746b56a0df72c61e18208bd6b6eefc96be90a92adf73741eb991e
-one_sentence_insight: Soaking freeze-thawed PVA hydrogels in Hofmeister-series salt solutions tunes tensile
-  strength across three orders of magnitude by controlling crystalline domain density.
-the_trick: Freeze a concentrated PVA solution so that growing ice crystals pre-pack polymer chains into
-  a dense macroscopic monolith, then soak the frozen piece in a salt solution whose ions either strip
-  hydration shells (salting-out, e.g., SO₄²⁻) or disrupt hydrogen bonds (salting-in, e.g., I⁻). The ion-specific
-  effect drives or dissolves crystalline domain formation, which directly sets mechanical strength, and
-  the ions can be fully washed out afterward without losing properties.
-counterfactual: Without the freeze step, adding PVA directly to 1.0 M Na₂SO₄ produces only a cloudy dispersion
-  of aggregates rather than a dense bulk hydrogel, because polymer chains are never pre-packed between
-  ice crystals into a shape amenable to ion-driven aggregation.
+one_sentence_insight: Soaking freeze-thawed PVA hydrogels in Hofmeister-series salt
+  solutions tunes tensile strength across three orders of magnitude by controlling
+  crystalline domain density.
+the_trick: Freeze a concentrated PVA solution so that growing ice crystals pre-pack
+  polymer chains into a dense macroscopic monolith, then soak the frozen piece in
+  a salt solution whose ions either strip hydration shells (salting-out, e.g., SO₄²⁻)
+  or disrupt hydrogen bonds (salting-in, e.g., I⁻). The ion-specific effect drives
+  or dissolves crystalline domain formation, which directly sets mechanical strength,
+  and the ions can be fully washed out afterward without losing properties.
+counterfactual: Without the freeze step, adding PVA directly to 1.0 M Na₂SO₄ produces
+  only a cloudy dispersion of aggregates rather than a dense bulk hydrogel, because
+  polymer chains are never pre-packed between ice crystals into a shape amenable to
+  ion-driven aggregation.
 enabling_conditions:
-- Freeze-thaw cycling (≥3 cycles) of concentrated (10 wt%) PVA to pre-pack polymer chains between ice
-  crystals
-- Availability of a salt whose Hofmeister position (kosmotropic vs. chaotropic) matches the desired stiffening
-  or softening direction
-- Sufficient salt concentration (up to saturated ~1.8 M Na₂SO₄) to drive monotonic crystalline domain
-  growth
-- Post-soak washing step to remove ions while retaining mechanical properties for biocompatibility
+- Freeze-thaw cycling (≥3 cycles) of concentrated (10 wt%) PVA to pre-pack polymer
+  chains between ice crystals
+- Availability of a salt whose Hofmeister position (kosmotropic vs. chaotropic) matches
+  the desired stiffening or softening direction
+- Sufficient salt concentration (up to saturated ~1.8 M Na₂SO₄) to drive monotonic
+  crystalline domain growth
+- Post-soak washing step to remove ions while retaining mechanical properties for
+  biocompatibility
 problem_structure:
-  objects: Semi-crystalline polymer network (PVA chains), aqueous salt solutions ordered by the Hofmeister
-    series (kosmotropic anions SO₄²⁻, CO₃²⁻ and chaotropic anions I⁻, NO₃⁻), ice-crystal templates, and
-    crystalline vs. amorphous domain microstructure within the hydrogel.
-  unknown: The mapping from salt identity and concentration to crystalline domain density, and from that
-    density to macroscopic mechanical properties (tensile strength, strain, toughness, modulus).
-  constraints: Ion-specific effects follow the empirical Hofmeister ordering; cation effects are secondary
-    to anion effects; repeated salting-out/salting-in cycles cause irreversible polymer chain loss; salt
-    concentrations used exceed physiological levels.
-  objective: Maximize the tunable range of mechanical properties (tensile strength, toughness, modulus)
-    achievable in a single hydrogel system by varying salt type and concentration, while preserving biocompatibility
-    via ion wash-out.
-  regime: Concentrated polymer solution regime (10 wt% PVA) with salt concentrations from 0.5 M to saturation
-    (~1.8 M); macroscopic monolith scale after freeze-thaw processing.
-  invariants: The PVA polymer backbone and its hydrogen-bonding capability are conserved; ions act only
-    as transient gelation triggers and are fully removable; the freeze-thaw pre-packing step is required
-    and cannot be skipped without losing bulk gel formation.
+  objects: Semi-crystalline polymer network (PVA chains), aqueous salt solutions ordered
+    by the Hofmeister series (kosmotropic anions SO₄²⁻, CO₃²⁻ and chaotropic anions
+    I⁻, NO₃⁻), ice-crystal templates, and crystalline vs. amorphous domain microstructure
+    within the hydrogel.
+  unknown: The mapping from salt identity and concentration to crystalline domain
+    density, and from that density to macroscopic mechanical properties (tensile strength,
+    strain, toughness, modulus).
+  constraints: Ion-specific effects follow the empirical Hofmeister ordering; cation
+    effects are secondary to anion effects; repeated salting-out/salting-in cycles
+    cause irreversible polymer chain loss; salt concentrations used exceed physiological
+    levels.
+  objective: Maximize the tunable range of mechanical properties (tensile strength,
+    toughness, modulus) achievable in a single hydrogel system by varying salt type
+    and concentration, while preserving biocompatibility via ion wash-out.
+  regime: Concentrated polymer solution regime (10 wt% PVA) with salt concentrations
+    from 0.5 M to saturation (~1.8 M); macroscopic monolith scale after freeze-thaw
+    processing.
+  invariants: The PVA polymer backbone and its hydrogen-bonding capability are conserved;
+    ions act only as transient gelation triggers and are fully removable; the freeze-thaw
+    pre-packing step is required and cannot be skipped without losing bulk gel formation.
 failed_attempts:
 - approach: Double-network hydrogel designs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Double-network hydrogels improved toughness but locked in mechanical properties at the
-    point of synthesis, offering no mechanism for dynamic post-fabrication tuning of stiffness.
+  why_it_failed: Double-network hydrogels improved toughness but locked in mechanical
+    properties at the point of synthesis, offering no mechanism for dynamic post-fabrication
+    tuning of stiffness.
   span: s:002
 - approach: Nano-filler composite additions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Nano-filler composites improved strength but similarly fixed mechanical properties at
-    synthesis time, failing to address the need for dynamic in-situ tunability.
+  why_it_failed: Nano-filler composites improved strength but similarly fixed mechanical
+    properties at synthesis time, failing to address the need for dynamic in-situ
+    tunability.
   span: s:002
 - approach: Elastomers with phase-transition-based tunability
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Phase-transition-based elastomers could shift modulus over some range, but their softest
-    states remained too stiff to match brain tissue modulus, and they lacked the biocompatibility and
-    porous transport advantages of hydrogels.
+  why_it_failed: Phase-transition-based elastomers could shift modulus over some range,
+    but their softest states remained too stiff to match brain tissue modulus, and
+    they lacked the biocompatibility and porous transport advantages of hydrogels.
   span: s:003
 operator_interface:
   requires:
-  - A polymer system whose inter-chain binding is reversible and sensitive to solvent hydration structure
-    (i.e., capable of salting-out or salting-in)
-  - A pre-packing step (e.g., freeze-thaw) that concentrates polymer chains into a geometry amenable to
-    ion-driven aggregation before external trigger exposure
-  - Access to a trigger-agent series ordered by a known position-specific efficacy ranking (e.g., a lyotropic
-    series)
+  - A polymer system whose inter-chain binding is reversible and sensitive to solvent
+    hydration structure (i.e., capable of salting-out or salting-in)
+  - A pre-packing step (e.g., freeze-thaw) that concentrates polymer chains into a
+    geometry amenable to ion-driven aggregation before external trigger exposure
+  - Access to a trigger-agent series ordered by a known position-specific efficacy
+    ranking (e.g., a lyotropic series)
   produces:
-  - A material whose mechanical output (stiffness, strength, toughness) is continuously tunable over orders
-    of magnitude by switching trigger-agent identity and concentration
-  - A final product from which the trigger agent is fully removable without loss of mechanical properties,
-    preserving biocompatibility or purity constraints
+  - A material whose mechanical output (stiffness, strength, toughness) is continuously
+    tunable over orders of magnitude by switching trigger-agent identity and concentration
+  - A final product from which the trigger agent is fully removable without loss of
+    mechanical properties, preserving biocompatibility or purity constraints
   conflicts_with:
-  - Systems where repeated trigger-agent cycling causes irreversible structural degradation (e.g., >28%
-    property loss after first cycle)
-  - Polymer systems whose inter-chain binding is irreversible or insensitive to solvent hydration structure
-    (no salting-out/in response)
-  - Applications requiring trigger-agent concentrations incompatible with the operating environment (e.g.,
-    non-physiological salt concentrations in vivo)
+  - Systems where repeated trigger-agent cycling causes irreversible structural degradation
+    (e.g., >28% property loss after first cycle)
+  - Polymer systems whose inter-chain binding is irreversible or insensitive to solvent
+    hydration structure (no salting-out/in response)
+  - Applications requiring trigger-agent concentrations incompatible with the operating
+    environment (e.g., non-physiological salt concentrations in vivo)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: trigger_agent_gradient_tuning
-  abstract_form: 'Apply a spatially uniform external agent selected from a ranked efficacy series to a
-    pre-concentrated amenable substrate, modulating the density of ordered (crystalline) micro-domains
-    within a disordered matrix to achieve continuous, reversible, orders-of-magnitude control over a target
-    output property.
+  abstract_form: 'Apply a spatially uniform external agent selected from a ranked
+    efficacy series to a pre-concentrated amenable substrate, modulating the density
+    of ordered (crystalline) micro-domains within a disordered matrix to achieve continuous,
+    reversible, orders-of-magnitude control over a target output property.
 
     '
-  before_state: 'A homogeneous, pre-concentrated substrate with uniform but uncontrolled internal ordering;
-    the target output property is fixed at whatever value the fabrication process yields, with no mechanism
-    for post-fabrication adjustment.
+  before_state: 'A homogeneous, pre-concentrated substrate with uniform but uncontrolled
+    internal ordering; the target output property is fixed at whatever value the fabrication
+    process yields, with no mechanism for post-fabrication adjustment.
 
     '
-  obstacle: 'The output property is locked at synthesis time because no known mechanism exists to dynamically
-    modulate the internal ordered-domain density of the substrate after initial formation; existing strategies
-    (e.g., composite reinforcement, secondary network interpenetration) alter properties only at fabrication
-    and cannot be reversed or re-tuned in situ.
+  obstacle: 'The output property is locked at synthesis time because no known mechanism
+    exists to dynamically modulate the internal ordered-domain density of the substrate
+    after initial formation; existing strategies (e.g., composite reinforcement, secondary
+    network interpenetration) alter properties only at fabrication and cannot be reversed
+    or re-tuned in situ.
 
     '
-  transformation: '(1) Pre-pack the substrate by a phase-separation step (e.g., freeze-induced chain concentration)
-    to create a geometry where polymer-rich and solvent-rich phases are spatially separated at the mesoscale.
-    (2) Expose the pre-packed substrate to an external agent drawn from a ranked efficacy series; the
-    agent either promotes or suppresses inter-chain ordering depending on its position in the series and
-    its concentration. (3) The agent acts only as a transient trigger: it can be fully removed post-treatment,
-    leaving behind a structure whose properties reflect the agent''s cumulative effect during exposure.
+  transformation: '(1) Pre-pack the substrate by a phase-separation step (e.g., freeze-induced
+    chain concentration) to create a geometry where polymer-rich and solvent-rich
+    phases are spatially separated at the mesoscale. (2) Expose the pre-packed substrate
+    to an external agent drawn from a ranked efficacy series; the agent either promotes
+    or suppresses inter-chain ordering depending on its position in the series and
+    its concentration. (3) The agent acts only as a transient trigger: it can be fully
+    removed post-treatment, leaving behind a structure whose properties reflect the
+    agent''s cumulative effect during exposure.
 
     '
-  invariant_exploited: 'The monotonic, position-specific ordering of agents in the efficacy series (analogous
-    to a lyotropic/Hofmeister ranking) provides a predictable, reproducible mapping from agent identity
-    and concentration to the degree of ordered-domain formation, enabling deterministic property control
-    without stochastic or path-dependent assembly.
+  invariant_exploited: 'The monotonic, position-specific ordering of agents in the
+    efficacy series (analogous to a lyotropic/Hofmeister ranking) provides a predictable,
+    reproducible mapping from agent identity and concentration to the degree of ordered-domain
+    formation, enabling deterministic property control without stochastic or path-dependent
+    assembly.
 
     '
-  cost_paid: 'Repeated trigger-agent cycling causes irreversible partial loss of substrate material (72%
-    strength recovery after first cycle, decreasing thereafter), bounding the number of reversible tuning
-    cycles. Additionally, the agent concentrations required to achieve the full tuning range may exceed
-    the constraints of the target operating environment (e.g., physiological compatibility).
+  cost_paid: 'Repeated trigger-agent cycling causes irreversible partial loss of substrate
+    material (72% strength recovery after first cycle, decreasing thereafter), bounding
+    the number of reversible tuning cycles. Additionally, the agent concentrations
+    required to achieve the full tuning range may exceed the constraints of the target
+    operating environment (e.g., physiological compatibility).
 
     '
   preconditions:
-  - The substrate must be capable of reversible inter-chain (or inter-unit) ordering driven by changes
-    in solvent quality (not irreversible covalent crosslinking)
-  - A pre-packing step must produce sufficient local concentration heterogeneity to enable ordered-domain
-    nucleation upon agent exposure
-  - The efficacy series must span both promoting and suppressing agents to enable bidirectional tuning
+  - The substrate must be capable of reversible inter-chain (or inter-unit) ordering
+    driven by changes in solvent quality (not irreversible covalent crosslinking)
+  - A pre-packing step must produce sufficient local concentration heterogeneity to
+    enable ordered-domain nucleation upon agent exposure
+  - The efficacy series must span both promoting and suppressing agents to enable
+    bidirectional tuning
   failure_modes:
-  - If the pre-packing step is omitted, the substrate forms only dispersed aggregates rather than a coherent
-    bulk structure, and no meaningful property tuning is achievable
-  - If the agent is outside the efficacy series or at insufficient concentration, no ordered domains form
-    and properties remain unchanged
-  - If repeated cycling is required beyond the first cycle, cumulative irreversible degradation limits
-    the number of usable tuning cycles
-  - If the target environment cannot tolerate the agent concentrations needed for full-range tuning, the
-    operator cannot be applied in situ
+  - If the pre-packing step is omitted, the substrate forms only dispersed aggregates
+    rather than a coherent bulk structure, and no meaningful property tuning is achievable
+  - If the agent is outside the efficacy series or at insufficient concentration,
+    no ordered domains form and properties remain unchanged
+  - If repeated cycling is required beyond the first cycle, cumulative irreversible
+    degradation limits the number of usable tuning cycles
+  - If the target environment cannot tolerate the agent concentrations needed for
+    full-range tuning, the operator cannot be applied in situ
 sources:
 - id: W3127987319
-  title: Poly(vinyl alcohol) Hydrogels with Broad‐Range Tunable Mechanical Properties via the Hofmeister
-    Effect
+  title: Poly(vinyl alcohol) Hydrogels with Broad‐Range Tunable Mechanical Properties
+    via the Hofmeister Effect
   url: https://doi.org/10.1002/adma.202007829
 solves:
 - P-poly-vinyl-alcohol-hydrogels-with-broad-range-tunable-me
@@ -188,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

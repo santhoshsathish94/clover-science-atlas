@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3038120
 kind: solved_problem
-title: 'Formation of ArF from LPdAr(F): Catalytic Conversion of Aryl Triflates to Aryl Fluorides'
+title: 'Formation of ArF from LPdAr(F): Catalytic Conversion of Aryl Triflates to
+  Aryl Fluorides'
 year: 2009
 streams:
 - chemistry
@@ -12,147 +13,172 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: bdf79159c4cf0404cbace58b499858283fcfafe4feb89b55f692db290dd4e750
-one_sentence_insight: A bulky biaryl monophosphine ligand (tBuBrettPhos) keeps the Pd(II) aryl-fluoride
-  intermediate monomeric and sterically drives reductive elimination, enabling catalytic Ar–F bond formation
-  from aryl triflates.
-the_trick: The biaryl monophosphine tBuBrettPhos enforces monomeric geometry around the Pd(II) center
-  by preventing dimerization into unreactive [LPdAr(F)]₂ species, while its steric bulk pushes the aryl
-  and fluoride ligands together to lower the reductive-elimination barrier. Combined with CsF as a nucleophilic
-  fluoride source and cyclohexane as solvent to suppress a competing regioisomeric pathway, the catalytic
+one_sentence_insight: A bulky biaryl monophosphine ligand (tBuBrettPhos) keeps the
+  Pd(II) aryl-fluoride intermediate monomeric and sterically drives reductive elimination,
+  enabling catalytic Ar–F bond formation from aryl triflates.
+the_trick: The biaryl monophosphine tBuBrettPhos enforces monomeric geometry around
+  the Pd(II) center by preventing dimerization into unreactive [LPdAr(F)]₂ species,
+  while its steric bulk pushes the aryl and fluoride ligands together to lower the
+  reductive-elimination barrier. Combined with CsF as a nucleophilic fluoride source
+  and cyclohexane as solvent to suppress a competing regioisomeric pathway, the catalytic
   cycle turns over Pd(0) → Pd(II) → Pd(0) with Ar–F bond release.
-counterfactual: Without tBuBrettPhos, the Pd(II) aryl-fluoride intermediate dimerizes into stable [LPdAr(F)]₂
-  species that sequester the reactive monomer, and reductive elimination to form Ar–F does not occur under
-  catalytic conditions. With only the less bulky BrettPhos, yields drop to 30% with significant reduction
-  byproducts, and ligands unrelated to BrettPhos give no reaction at all.
+counterfactual: Without tBuBrettPhos, the Pd(II) aryl-fluoride intermediate dimerizes
+  into stable [LPdAr(F)]₂ species that sequester the reactive monomer, and reductive
+  elimination to form Ar–F does not occur under catalytic conditions. With only the
+  less bulky BrettPhos, yields drop to 30% with significant reduction byproducts,
+  and ligands unrelated to BrettPhos give no reaction at all.
 enabling_conditions:
-- Bulky biaryl monophosphine ligand (tBuBrettPhos) that enforces monomeric Pd(II) geometry and sterically
-  promotes reductive elimination
-- Nucleophilic fluoride source (CsF) dried at 200 °C under vacuum, handled in inert atmosphere
-- Cyclohexane solvent to suppress competing regioisomeric hydrogen-abstraction pathway (>98:2 selectivity)
-- Substrates lacking strong Lewis-basic coordinating groups (free amines, ortho-carbonyls) that would
-  poison the Pd center
+- Bulky biaryl monophosphine ligand (tBuBrettPhos) that enforces monomeric Pd(II)
+  geometry and sterically promotes reductive elimination
+- Nucleophilic fluoride source (CsF) dried at 200 °C under vacuum, handled in inert
+  atmosphere
+- Cyclohexane solvent to suppress competing regioisomeric hydrogen-abstraction pathway
+  (>98:2 selectivity)
+- Substrates lacking strong Lewis-basic coordinating groups (free amines, ortho-carbonyls)
+  that would poison the Pd center
 problem_structure:
-  objects: Palladium centers coordinated to a biaryl monophosphine ligand, an aryl group, and a fluoride
-    ligand — i.e., monomeric [LPd(II)(Ar)(F)] organometallic complexes and their Pd(0) reduced counterparts.
-  unknown: Whether a catalytic cycle can be assembled in which reductive elimination from Pd(II)–Ar(F)
-    produces Ar–F bond and regenerates Pd(0), at practical yields under mild conditions.
-  constraints: The Pd(II) aryl-fluoride intermediate must remain monomeric (not dimeric); the reductive-elimination
-    barrier must be surmountable at accessible temperatures; competing pathways (P–F bond formation, C–F
-    ligand coupling, SₙAr, aryne) must be suppressed; the fluoride source must be nucleophilic enough
-    to transmetalate but not so reactive as to decompose.
-  objective: Maximize yield of Ar–F reductive elimination product while minimizing reduction byproducts
-    and regioisomeric side-products, across a broad substrate scope including heterocycles and complex
-    molecules.
-  regime: Transition-metal organometallic catalysis at the molecular level — single-site Pd(0)/Pd(II)
-    redox cycling, stoichiometric fluoride transfer, moderate temperatures (100–130 °C), non-coordinating
-    solvent.
-  invariants: Palladium cycles strictly between oxidation states 0 and +2; one equivalent of CsF is consumed
-    per turnover; the aryl group is transferred intact from triflate to fluoride without skeletal rearrangement
-    (except in the suppressed regioisomeric pathway); the ligand remains monodentate and monomeric throughout
-    the cycle.
+  objects: Palladium centers coordinated to a biaryl monophosphine ligand, an aryl
+    group, and a fluoride ligand — i.e., monomeric [LPd(II)(Ar)(F)] organometallic
+    complexes and their Pd(0) reduced counterparts.
+  unknown: Whether a catalytic cycle can be assembled in which reductive elimination
+    from Pd(II)–Ar(F) produces Ar–F bond and regenerates Pd(0), at practical yields
+    under mild conditions.
+  constraints: The Pd(II) aryl-fluoride intermediate must remain monomeric (not dimeric);
+    the reductive-elimination barrier must be surmountable at accessible temperatures;
+    competing pathways (P–F bond formation, C–F ligand coupling, SₙAr, aryne) must
+    be suppressed; the fluoride source must be nucleophilic enough to transmetalate
+    but not so reactive as to decompose.
+  objective: Maximize yield of Ar–F reductive elimination product while minimizing
+    reduction byproducts and regioisomeric side-products, across a broad substrate
+    scope including heterocycles and complex molecules.
+  regime: Transition-metal organometallic catalysis at the molecular level — single-site
+    Pd(0)/Pd(II) redox cycling, stoichiometric fluoride transfer, moderate temperatures
+    (100–130 °C), non-coordinating solvent.
+  invariants: Palladium cycles strictly between oxidation states 0 and +2; one equivalent
+    of CsF is consumed per turnover; the aryl group is transferred intact from triflate
+    to fluoride without skeletal rearrangement (except in the suppressed regioisomeric
+    pathway); the ligand remains monodentate and monomeric throughout the cycle.
 failed_attempts:
-- approach: Direct Ar–F reductive elimination from generic [LₙPdAr(F)] or [LₙMAr(F)] (M = Pd, Rh) complexes
+- approach: Direct Ar–F reductive elimination from generic [LₙPdAr(F)] or [LₙMAr(F)]
+    (M = Pd, Rh) complexes
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Grushin's mechanistic studies showed that the intrinsic barrier to Ar–F reductive elimination
-    is prohibitively high, and favorable competing pathways involving ligand-based P–F or C–F bond formation
-    dominate, while stable [LₙPdAr(F)]₂ dimers sequester the reactive monomeric intermediate entirely.
+  why_it_failed: Grushin's mechanistic studies showed that the intrinsic barrier to
+    Ar–F reductive elimination is prohibitively high, and favorable competing pathways
+    involving ligand-based P–F or C–F bond formation dominate, while stable [LₙPdAr(F)]₂
+    dimers sequester the reactive monomeric intermediate entirely.
   span: s:007
 - approach: Electrophilic "F⁺" reagents such as Selectfluor® for aromatic C–H fluorination
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Electrophilic fluorination reagents require stoichiometric transition metal or specific
-    directing groups for C–H activation, and electrophilic ¹⁸F reagents lack the high specific activity
-    needed for PET imaging applications, making them impractical for late-stage functionalization.
+  why_it_failed: Electrophilic fluorination reagents require stoichiometric transition
+    metal or specific directing groups for C–H activation, and electrophilic ¹⁸F reagents
+    lack the high specific activity needed for PET imaging applications, making them
+    impractical for late-stage functionalization.
   span: s:005
-- approach: Traditional methods — direct fluorination, Balz-Schiemann reaction, Halex reaction
+- approach: Traditional methods — direct fluorination, Balz-Schiemann reaction, Halex
+    reaction
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These classical methods require harsh conditions incompatible with many functional groups,
-    forcing fluorine introduction early in synthetic sequences before molecular complexity is added, which
-    greatly increases the overall synthetic burden and precludes late-stage diversification.
+  why_it_failed: These classical methods require harsh conditions incompatible with
+    many functional groups, forcing fluorine introduction early in synthetic sequences
+    before molecular complexity is added, which greatly increases the overall synthetic
+    burden and precludes late-stage diversification.
   span: s:004
 - approach: BrettPhos (ligand 2) as sole ligand with CsF for catalytic Ar–F formation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: BrettPhos alone gave only 30% yield with 5% reduction byproduct, and ligands not closely
-    related to BrettPhos gave no reaction at all, indicating that the less bulky biaryl scaffold was insufficient
-    to fully prevent dimerization and drive reductive elimination at catalytic turnover.
+  why_it_failed: BrettPhos alone gave only 30% yield with 5% reduction byproduct,
+    and ligands not closely related to BrettPhos gave no reaction at all, indicating
+    that the less bulky biaryl scaffold was insufficient to fully prevent dimerization
+    and drive reductive elimination at catalytic turnover.
   span: s:020
 operator_interface:
   requires:
-  - A reactive intermediate that can dimerize or aggregate into an unreactive resting state
-  - A high-barrier bond-forming step accessible only under specific steric/electronic tuning
-  - A nucleophilic source of the transferring atom (e.g., fluoride) available under mild conditions
-  - A solvent environment that selectively suppresses competing pathways without inhibiting the desired
-    cycle
+  - A reactive intermediate that can dimerize or aggregate into an unreactive resting
+    state
+  - A high-barrier bond-forming step accessible only under specific steric/electronic
+    tuning
+  - A nucleophilic source of the transferring atom (e.g., fluoride) available under
+    mild conditions
+  - A solvent environment that selectively suppresses competing pathways without inhibiting
+    the desired cycle
   produces:
-  - Selective formation of a new bond (Ar–F) via a catalytic cycle proceeding through a monomeric intermediate
+  - Selective formation of a new bond (Ar–F) via a catalytic cycle proceeding through
+    a monomeric intermediate
   - High regioselectivity (>98:2) under optimized solvent conditions
   - Tolerance of diverse functional groups including heterocycles and complex scaffolds
   conflicts_with:
-  - Lewis basic coordinating groups (amines, ortho-carbonyls) that poison the catalytic center
+  - Lewis basic coordinating groups (amines, ortho-carbonyls) that poison the catalytic
+    center
   - Aqueous conditions that deactivate the nucleophilic atom source
   - Substrates prone to competing hydrogen-abstraction pathways in non-optimal solvents
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: steric_monomerization_for_reactive_intermediate_stabilization
-  abstract_form: 'A sterically demanding monodentate ligand enforces monomeric coordination of a reactive
-    intermediate, preventing dimerization-driven sequestration and lowering the kinetic barrier to a thermally
-    demanding bond-forming reductive elimination step within a catalytic cycle.
+  abstract_form: 'A sterically demanding monodentate ligand enforces monomeric coordination
+    of a reactive intermediate, preventing dimerization-driven sequestration and lowering
+    the kinetic barrier to a thermally demanding bond-forming reductive elimination
+    step within a catalytic cycle.
 
     '
-  before_state: 'A reactive metal-bound intermediate exists in equilibrium with an unreactive dimeric
-    (or oligomeric) resting state; the desired bond-forming step has a prohibitively high activation barrier,
-    and competing ligand-based decomposition pathways dominate.
+  before_state: 'A reactive metal-bound intermediate exists in equilibrium with an
+    unreactive dimeric (or oligomeric) resting state; the desired bond-forming step
+    has a prohibitively high activation barrier, and competing ligand-based decomposition
+    pathways dominate.
 
     '
-  obstacle: 'The reactive intermediate is thermodynamically stabilized as a dimer (or higher aggregate),
-    removing it from the catalytic cycle; simultaneously, the intrinsic barrier to the target bond-forming
-    reductive elimination exceeds that of competing decomposition pathways (e.g., ligand-based bond formation),
-    making selective turnover unachievable with standard ligands.
+  obstacle: 'The reactive intermediate is thermodynamically stabilized as a dimer
+    (or higher aggregate), removing it from the catalytic cycle; simultaneously, the
+    intrinsic barrier to the target bond-forming reductive elimination exceeds that
+    of competing decomposition pathways (e.g., ligand-based bond formation), making
+    selective turnover unachievable with standard ligands.
 
     '
-  transformation: 'Introduce a sterically bulky, electron-rich monodentate ligand that (1) kinetically
-    and thermodynamically enforces monomeric coordination of the reactive intermediate by blocking the
-    approach of a second metal center, and (2) provides sufficient steric pressure in the coordination
-    sphere to destabilize the ground state relative to the transition state of the desired reductive elimination,
+  transformation: 'Introduce a sterically bulky, electron-rich monodentate ligand
+    that (1) kinetically and thermodynamically enforces monomeric coordination of
+    the reactive intermediate by blocking the approach of a second metal center, and
+    (2) provides sufficient steric pressure in the coordination sphere to destabilize
+    the ground state relative to the transition state of the desired reductive elimination,
     thereby lowering the effective activation barrier below that of competing pathways.
 
     '
-  invariant_exploited: 'Steric bulk acts as a geometric constraint that selectively raises the energy
-    of the dimeric (bimolecular) resting state while leaving the monomeric pathway accessible; the monodentate
-    coordination geometry preserves an open site necessary for the reductive elimination transition state,
-    exploiting the differential steric sensitivity of mono- vs. bi-molecular pathways.
+  invariant_exploited: 'Steric bulk acts as a geometric constraint that selectively
+    raises the energy of the dimeric (bimolecular) resting state while leaving the
+    monomeric pathway accessible; the monodentate coordination geometry preserves
+    an open site necessary for the reductive elimination transition state, exploiting
+    the differential steric sensitivity of mono- vs. bi-molecular pathways.
 
     '
-  cost_paid: 'Requires synthesis and screening of a custom bulky ligand; restricts substrate scope to
-    those without strongly coordinating functional groups that would compete with the ligand for the metal
-    center; demands anhydrous conditions and specific solvent selection to maintain catalyst integrity
-    and regioselectivity; electron-rich substrates may require elevated temperatures.
+  cost_paid: 'Requires synthesis and screening of a custom bulky ligand; restricts
+    substrate scope to those without strongly coordinating functional groups that
+    would compete with the ligand for the metal center; demands anhydrous conditions
+    and specific solvent selection to maintain catalyst integrity and regioselectivity;
+    electron-rich substrates may require elevated temperatures.
 
     '
   preconditions:
-  - The reactive intermediate must be capable of forming a dimeric or oligomeric resting state under standard
-    conditions
-  - A monodentate ligand with sufficient steric bulk (cone angle or buried volume) to prevent bimolecular
-    aggregation must be identifiable
-  - The desired bond-forming step must be thermodynamically accessible (i.e., the product bond is stronger
-    than the bonds broken in the elimination)
-  - A nucleophilic or anionic source of the transferring atom must be available and stable under the reaction
-    conditions
+  - The reactive intermediate must be capable of forming a dimeric or oligomeric resting
+    state under standard conditions
+  - A monodentate ligand with sufficient steric bulk (cone angle or buried volume)
+    to prevent bimolecular aggregation must be identifiable
+  - The desired bond-forming step must be thermodynamically accessible (i.e., the
+    product bond is stronger than the bonds broken in the elimination)
+  - A nucleophilic or anionic source of the transferring atom must be available and
+    stable under the reaction conditions
   failure_modes:
-  - Lewis basic functional groups on the substrate coordinate to the metal center, displacing or deactivating
-    the sterically demanding ligand and blocking transmetalation
-  - Competing intramolecular pathways (e.g., hydrogen abstraction) become kinetically dominant in suboptimal
-    solvents, producing regioisomeric byproducts
-  - Excessive steric bulk prevents oxidative addition or transmetalation entirely, shutting down the catalytic
-    cycle before the reductive elimination step
-  - The ligand itself undergoes decomposition (e.g., P–F bond formation) under forcing conditions, irreversibly
-    deactivating the catalyst
+  - Lewis basic functional groups on the substrate coordinate to the metal center,
+    displacing or deactivating the sterically demanding ligand and blocking transmetalation
+  - Competing intramolecular pathways (e.g., hydrogen abstraction) become kinetically
+    dominant in suboptimal solvents, producing regioisomeric byproducts
+  - Excessive steric bulk prevents oxidative addition or transmetalation entirely,
+    shutting down the catalytic cycle before the reductive elimination step
+  - The ligand itself undergoes decomposition (e.g., P–F bond formation) under forcing
+    conditions, irreversibly deactivating the catalyst
 sources:
 - id: PMC-3038120
-  title: 'Formation of ArF from LPdAr(F): Catalytic Conversion of Aryl Triflates to Aryl Fluorides'
+  title: 'Formation of ArF from LPdAr(F): Catalytic Conversion of Aryl Triflates to
+    Aryl Fluorides'
   url: https://doi.org/10.1126/science.1178239
 solves:
 - P-formation-of-arf-from-lpdar-f-catalytic-conversion-of-ar
@@ -194,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

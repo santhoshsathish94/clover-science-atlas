@@ -12,134 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 5f7afc1b64a25c2b18e836e302f63708f286370c8f07d3922d12f2b8d0640c6a
-one_sentence_insight: AVHRR dual-gain quantizing introduced an NDVI-dependent bias discontinuity into
-  the 1981–2012 record, but Bayesian inter-calibration against SeaWiFS distributions removes it.
-the_trick: Treat the biased AVHRR NDVI probability density function as a prior and the contemporaneous
-  SeaWiFS NDVI distribution as evidence, then apply Bayes' rule to compute a posterior that shifts the
-  biased distribution into alignment. The bias correction reduces to a closed-form algebraic expression—difference
-  of normalized means—that minimizes expected squared distance between the two distributions, enabling
+one_sentence_insight: AVHRR dual-gain quantizing introduced an NDVI-dependent bias
+  discontinuity into the 1981–2012 record, but Bayesian inter-calibration against
+  SeaWiFS distributions removes it.
+the_trick: Treat the biased AVHRR NDVI probability density function as a prior and
+  the contemporaneous SeaWiFS NDVI distribution as evidence, then apply Bayes' rule
+  to compute a posterior that shifts the biased distribution into alignment. The bias
+  correction reduces to a closed-form algebraic expression—difference of normalized
+  means—that minimizes expected squared distance between the two distributions, enabling
   a tractable per-bin adjustment across the full NDVI dynamic range.
-counterfactual: Without the Bayesian inter-calibration, artificial jumps at every AVHRR/2-to-AVHRR/3 handoff
-  would remain in the record, making it impossible to distinguish real greening or browning trends from
-  sensor artifacts. Single-parameter corrections cannot fix a bias that varies across the NDVI distribution.
+counterfactual: Without the Bayesian inter-calibration, artificial jumps at every
+  AVHRR/2-to-AVHRR/3 handoff would remain in the record, making it impossible to distinguish
+  real greening or browning trends from sensor artifacts. Single-parameter corrections
+  cannot fix a bias that varies across the NDVI distribution.
 enabling_conditions:
-- Four overlapping AVHRR–SeaWiFS observation periods (1998–2008) providing empirical evidence for Bayesian
-  updating
-- Fine-grained Monte Carlo grid approximation of NDVI PDFs at Δ(NDVI) = 0.005 intervals over three decades
-  of bimonthly data
-- Closed-form minimization of expected squared distance yielding an algebraic bias correction rather than
-  requiring analytical PDF expressions
-- Availability of spatially continuous global coverage from both instruments during overlap windows
+- Four overlapping AVHRR–SeaWiFS observation periods (1998–2008) providing empirical
+  evidence for Bayesian updating
+- Fine-grained Monte Carlo grid approximation of NDVI PDFs at Δ(NDVI) = 0.005 intervals
+  over three decades of bimonthly data
+- Closed-form minimization of expected squared distance yielding an algebraic bias
+  correction rather than requiring analytical PDF expressions
+- Availability of spatially continuous global coverage from both instruments during
+  overlap windows
 problem_structure:
-  objects: Empirical probability density functions of NDVI from two sensor families (AVHRR/2, AVHRR/3,
-    SeaWiFS), discretized on a fine grid of Δ(NDVI) = 0.005 intervals, plus per-pixel bimonthly NDVI time
-    series spanning 1981–2012.
-  unknown: A bias correction function B_{SW-pd} defined over the NDVI dynamic range that maps the biased
-    AVHRR NDVIpd distribution onto the SeaWiFS NDVISW distribution, removing sensor-dependent discontinuities
-    while preserving genuine climate-driven variability.
-  constraints: The bias is NDVI-dependent (not a constant offset), varying across the full dynamic range
-    from −0.1 to 0.9. No closed-form analytical PDF exists for true NDVI, requiring empirical estimation.
-    Correction must be anchored to four finite overlap periods and assumed stable outside them. AVHRR
-    overpass drift of up to 4.5 hours adds illumination-angle variability.
-  objective: Minimize the expected squared distance between normalized NDVIpd and NDVISW values, yielding
-    a posterior distribution that eliminates inter-instrument bias while preserving non-stationary climate
-    signals.
-  regime: Three decades of global bimonthly observations at coarse spatial resolution (~8 km), with four
-    finite overlap windows totaling roughly 8 years of dual-instrument coverage, operating in a regime
-    where empirical PDFs are well-sampled but analytical forms are unavailable.
-  invariants: The normalized mean identity E[NDVI3g] = E[NDVISW]/σ_SW is preserved by construction. Genuine
-    seasonal and inter-annual phenological variability (concentrated in NDVI 0.3–0.7) is retained. Combined
-    uncertainty remains bounded at ±0.023 NDVI units.
+  objects: Empirical probability density functions of NDVI from two sensor families
+    (AVHRR/2, AVHRR/3, SeaWiFS), discretized on a fine grid of Δ(NDVI) = 0.005 intervals,
+    plus per-pixel bimonthly NDVI time series spanning 1981–2012.
+  unknown: A bias correction function B_{SW-pd} defined over the NDVI dynamic range
+    that maps the biased AVHRR NDVIpd distribution onto the SeaWiFS NDVISW distribution,
+    removing sensor-dependent discontinuities while preserving genuine climate-driven
+    variability.
+  constraints: The bias is NDVI-dependent (not a constant offset), varying across
+    the full dynamic range from −0.1 to 0.9. No closed-form analytical PDF exists
+    for true NDVI, requiring empirical estimation. Correction must be anchored to
+    four finite overlap periods and assumed stable outside them. AVHRR overpass drift
+    of up to 4.5 hours adds illumination-angle variability.
+  objective: Minimize the expected squared distance between normalized NDVIpd and
+    NDVISW values, yielding a posterior distribution that eliminates inter-instrument
+    bias while preserving non-stationary climate signals.
+  regime: Three decades of global bimonthly observations at coarse spatial resolution
+    (~8 km), with four finite overlap windows totaling roughly 8 years of dual-instrument
+    coverage, operating in a regime where empirical PDFs are well-sampled but analytical
+    forms are unavailable.
+  invariants: The normalized mean identity E[NDVI3g] = E[NDVISW]/σ_SW is preserved
+    by construction. Genuine seasonal and inter-annual phenological variability (concentrated
+    in NDVI 0.3–0.7) is retained. Combined uncertainty remains bounded at ±0.023 NDVI
+    units.
 failed_attempts:
 - approach: Inter-calibration with Meteosat-8 sensor data
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Meteosat-8 inter-calibration could not fully resolve the NDVI-dependent bias introduced
-    by the dual-gain quantizing feature, which affected different parts of the NDVI dynamic range differently,
-    making a single cross-sensor transfer function inadequate.
+  why_it_failed: Meteosat-8 inter-calibration could not fully resolve the NDVI-dependent
+    bias introduced by the dual-gain quantizing feature, which affected different
+    parts of the NDVI dynamic range differently, making a single cross-sensor transfer
+    function inadequate.
   span: s:008
 - approach: Inter-calibration with MODIS via Synchronized Nadir Overpass (SNO)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: SNO-based inter-calibration with MODIS could not address the NDVI-dependent bias discontinuity
-    because the dual-gain quantizing shifted values non-uniformly across the NDVI range, and SNO provides
-    only sparse coincident observations rather than full distributional overlap.
+  why_it_failed: SNO-based inter-calibration with MODIS could not address the NDVI-dependent
+    bias discontinuity because the dual-gain quantizing shifted values non-uniformly
+    across the NDVI range, and SNO provides only sparse coincident observations rather
+    than full distributional overlap.
   span: s:008
-- approach: Correction of systematic errors using reference calibration targets (CCRS dataset approach)
+- approach: Correction of systematic errors using reference calibration targets (CCRS
+    dataset approach)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Reference calibration targets could not disentangle the NDVI-dependent bias from genuine
-    surface variability because the bias varied across the NDVI distribution and no closed-form expression
-    existed for the true NDVI probability distribution, requiring empirical rather than analytical methods.
+  why_it_failed: Reference calibration targets could not disentangle the NDVI-dependent
+    bias from genuine surface variability because the bias varied across the NDVI
+    distribution and no closed-form expression existed for the true NDVI probability
+    distribution, requiring empirical rather than analytical methods.
   span: s:013
 operator_interface:
   requires:
-  - Two measurement systems whose joint distribution is approximately stationary over at least one overlap
-    window
-  - A reference system with known or assumed unbiased distribution serving as Bayesian evidence
-  - Empirical PDFs of both systems estimable on a fine enough grid from overlapping observations
-  - The inter-system bias to be correctable by a location-scale (or low-parameter) transformation in normalized
-    coordinates
+  - Two measurement systems whose joint distribution is approximately stationary over
+    at least one overlap window
+  - A reference system with known or assumed unbiased distribution serving as Bayesian
+    evidence
+  - Empirical PDFs of both systems estimable on a fine enough grid from overlapping
+    observations
+  - The inter-system bias to be correctable by a location-scale (or low-parameter)
+    transformation in normalized coordinates
   produces:
-  - A bias-corrected time series whose normalized distribution matches the reference system's normalized
-    distribution
-  - Quantified uncertainty decomposition (spatial, temporal, transformation, seasonal, inter-annual) via
-    Highest Density Intervals
+  - A bias-corrected time series whose normalized distribution matches the reference
+    system's normalized distribution
+  - Quantified uncertainty decomposition (spatial, temporal, transformation, seasonal,
+    inter-annual) via Highest Density Intervals
   conflicts_with:
-  - No overlap period exists between the biased and reference systems (no evidence available)
-  - The inter-system bias is non-monotonic or multi-modal in a way that a single location-scale correction
-    cannot capture
+  - No overlap period exists between the biased and reference systems (no evidence
+    available)
+  - The inter-system bias is non-monotonic or multi-modal in a way that a single location-scale
+    correction cannot capture
   - The reference system itself drifts or is non-stationary during the overlap window
 operator_card:
   operator_class: empirical_bayes_shrinkage
-  abstract_form: 'Use an empirically estimated reference distribution as Bayesian evidence to compute
-    a posterior that corrects a biased prior distribution, reducing to a closed-form minimum-expected-squared-distance
-    alignment in normalized coordinates.
+  abstract_form: 'Use an empirically estimated reference distribution as Bayesian
+    evidence to compute a posterior that corrects a biased prior distribution, reducing
+    to a closed-form minimum-expected-squared-distance alignment in normalized coordinates.
 
     '
-  before_state: 'A biased measurement system produces observations whose empirical PDF differs from the
-    true (reference) PDF by a distribution-dependent, non-constant bias; no analytical form for the true
-    PDF is available.
+  before_state: 'A biased measurement system produces observations whose empirical
+    PDF differs from the true (reference) PDF by a distribution-dependent, non-constant
+    bias; no analytical form for the true PDF is available.
 
     '
-  obstacle: 'The inter-system bias varies across the full dynamic range of the observable in a non-uniform,
-    NDVI-dependent manner, so a single additive or linear offset cannot remove it; moreover, no closed-form
-    expression exists for the true underlying distribution, precluding analytical Bayesian updating.
+  obstacle: 'The inter-system bias varies across the full dynamic range of the observable
+    in a non-uniform, NDVI-dependent manner, so a single additive or linear offset
+    cannot remove it; moreover, no closed-form expression exists for the true underlying
+    distribution, precluding analytical Bayesian updating.
 
     '
-  transformation: '(1) Approximate both the biased and reference PDFs on a fine discrete grid via Monte
-    Carlo sampling of overlapping-period data. (2) Apply Bayes'' rule treating the biased system''s PDF
-    as prior and the reference system''s PDF as evidence to obtain a posterior. (3) Derive a closed-form
-    bias correction B = E[biased]/σ_biased − E[reference]/σ_reference that minimizes expected squared
-    distance between normalized distributions, then subtract B and rescale to align the corrected system
-    with the reference.
+  transformation: '(1) Approximate both the biased and reference PDFs on a fine discrete
+    grid via Monte Carlo sampling of overlapping-period data. (2) Apply Bayes'' rule
+    treating the biased system''s PDF as prior and the reference system''s PDF as
+    evidence to obtain a posterior. (3) Derive a closed-form bias correction B = E[biased]/σ_biased
+    − E[reference]/σ_reference that minimizes expected squared distance between normalized
+    distributions, then subtract B and rescale to align the corrected system with
+    the reference.
 
     '
-  invariant_exploited: 'The algebraic identity that the minimum-expected-squared-distance between two
-    normalized distributions is achieved when their normalized means coincide, i.e., E[X]/σ_X = E[Y]/σ_Y,
-    allowing a single scalar correction to align first moments in normalized space.
+  invariant_exploited: 'The algebraic identity that the minimum-expected-squared-distance
+    between two normalized distributions is achieved when their normalized means coincide,
+    i.e., E[X]/σ_X = E[Y]/σ_Y, allowing a single scalar correction to align first
+    moments in normalized space.
 
     '
-  cost_paid: 'Requires a fine-grained Monte Carlo grid (Δ = 0.005 in observable units) over three decades
-    of spatially continuous data to estimate empirical PDFs; requires at least one temporal overlap window
-    with the reference sensor; residual uncertainty of ±0.023 NDVI units remains after correction, dominated
-    by seasonal and inter-annual variability.
+  cost_paid: 'Requires a fine-grained Monte Carlo grid (Δ = 0.005 in observable units)
+    over three decades of spatially continuous data to estimate empirical PDFs; requires
+    at least one temporal overlap window with the reference sensor; residual uncertainty
+    of ±0.023 NDVI units remains after correction, dominated by seasonal and inter-annual
+    variability.
 
     '
   preconditions:
-  - At least one temporal overlap period where both the biased and reference systems observe the same
-    domain
-  - The reference system's distribution is stable (stationary) during the overlap window
-  - The inter-system bias is well-approximated by a location-scale transformation in normalized coordinates
-    (not higher-order or multi-modal)
-  - Sufficient sample size in the overlap window to estimate PDFs on a fine grid with low sampling noise
+  - At least one temporal overlap period where both the biased and reference systems
+    observe the same domain
+  - The reference system's distribution is stable (stationary) during the overlap
+    window
+  - The inter-system bias is well-approximated by a location-scale transformation
+    in normalized coordinates (not higher-order or multi-modal)
+  - Sufficient sample size in the overlap window to estimate PDFs on a fine grid with
+    low sampling noise
   failure_modes:
-  - No overlap period exists, leaving no evidence to update the prior (Bayesian update undefined)
-  - The bias is non-monotonic or multi-modal across the dynamic range, so a single scalar B cannot align
-    the full distribution
-  - The reference sensor itself drifts during the overlap window, contaminating the evidence distribution
-  - Extrapolation outside the overlap window assumes the learned transformation remains stable, which
-    may fail if the biased sensor's characteristics drift independently
+  - No overlap period exists, leaving no evidence to update the prior (Bayesian update
+    undefined)
+  - The bias is non-monotonic or multi-modal across the dynamic range, so a single
+    scalar B cannot align the full distribution
+  - The reference sensor itself drifts during the overlap window, contaminating the
+    evidence distribution
+  - Extrapolation outside the overlap window assumes the learned transformation remains
+    stable, which may fail if the biased sensor's characteristics drift independently
 sources:
 - id: W1995091554
   title: A Non-Stationary 1981–2012 AVHRR NDVI3g Time Series
@@ -185,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

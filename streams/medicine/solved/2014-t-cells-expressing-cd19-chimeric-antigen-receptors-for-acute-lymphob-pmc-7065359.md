@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-7065359
 kind: solved_problem
-title: 'T cells expressing CD19 chimeric antigen receptors for acute lymphoblastic leukaemia in children
-  and young adults: a phase 1 dose-escalation trial'
+title: 'T cells expressing CD19 chimeric antigen receptors for acute lymphoblastic
+  leukaemia in children and young adults: a phase 1 dose-escalation trial'
 year: 2014
 streams:
 - medicine
@@ -13,146 +13,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 38fc94b9befab55b706fadd808c43c700317df449e08369a3a6bc2c4311b7807
-one_sentence_insight: Engineering patient T cells with a CD19-targeted receptor achieves 70% remission
-  in children with chemotherapy-resistant leukaemia, a population with under 10% historical survival.
-the_trick: A patient's own T cells are harvested, retrovirally engineered in 11 days to express a synthetic
-  receptor that fuses an anti-CD19 antibody fragment to intracellular TCRζ and CD28 signalling domains,
-  then expanded and reinfused after a fixed fludarabine/cyclophosphamide lymphodepletion bridge. This
-  gives the immune system a new, uniform way to recognise and kill CD19-expressing blasts, bypassing the
-  chemotherapy resistance that had stalled progress for two decades.
-counterfactual: Without the CAR engineering step, the patient's own T cells cannot recognise CD19 on leukaemic
-  blasts, leaving refractory B-ALL patients with fewer than 10% survival and no new therapeutic options
-  after two decades of stagnant outcomes.
+one_sentence_insight: Engineering patient T cells with a CD19-targeted receptor achieves
+  70% remission in children with chemotherapy-resistant leukaemia, a population with
+  under 10% historical survival.
+the_trick: A patient's own T cells are harvested, retrovirally engineered in 11 days
+  to express a synthetic receptor that fuses an anti-CD19 antibody fragment to intracellular
+  TCRζ and CD28 signalling domains, then expanded and reinfused after a fixed fludarabine/cyclophosphamide
+  lymphodepletion bridge. This gives the immune system a new, uniform way to recognise
+  and kill CD19-expressing blasts, bypassing the chemotherapy resistance that had
+  stalled progress for two decades.
+counterfactual: Without the CAR engineering step, the patient's own T cells cannot
+  recognise CD19 on leukaemic blasts, leaving refractory B-ALL patients with fewer
+  than 10% survival and no new therapeutic options after two decades of stagnant outcomes.
 enabling_conditions:
-- Retroviral vector (MSGV-FMC6₃–₂₈Z) achieving ~66% CAR transduction efficiency in a rapid 11-day clinical-grade
-  manufacturing protocol
-- Fixed fludarabine/cyclophosphamide lymphodepletion conditioning creating immunological space for CAR
-  T-cell engraftment
-- 3+3 dose-escalation design establishing a tolerable maximum tolerated dose of 1×10⁶ CAR⁺ T cells per
-  kg
-- Availability of tocilizumab and corticosteroids to manage grade 3–4 cytokine release syndrome reversibly
-- Consecutive enrolment with intention-to-treat analysis enabling reproducible efficacy estimation
+- Retroviral vector (MSGV-FMC6₃–₂₈Z) achieving ~66% CAR transduction efficiency in
+  a rapid 11-day clinical-grade manufacturing protocol
+- Fixed fludarabine/cyclophosphamide lymphodepletion conditioning creating immunological
+  space for CAR T-cell engraftment
+- 3+3 dose-escalation design establishing a tolerable maximum tolerated dose of 1×10⁶
+  CAR⁺ T cells per kg
+- Availability of tocilizumab and corticosteroids to manage grade 3–4 cytokine release
+  syndrome reversibly
+- Consecutive enrolment with intention-to-treat analysis enabling reproducible efficacy
+  estimation
 problem_structure:
-  objects: Autologous T cells from heavily pretreated patients, a retroviral transfer vector encoding
-    a chimeric antigen receptor (anti-CD19 scFv + TCRζ + CD28), lymphodepleting chemotherapy agents, and
-    the patient's own circulating B-ALL blasts expressing CD19 surface antigen.
-  unknown: The maximum tolerated dose, intention-to-treat complete response rate, toxicity profile, and
-    in-vivo biological correlates (CAR T-cell expansion kinetics, CSF trafficking, cytokine biomarkers)
-    of a standardised CAR T-cell infusion protocol.
-  constraints: Patients are refractory or relapsed after all standard chemotherapy; T-cell quality is
-    degraded by prior cytotoxic therapy; CAR transduction efficiency is variable (~66%); disease burden
-    varies widely; CNS sanctuary sites require independent trafficking; CD19 antigen loss provides an
-    escape route for blasts.
-  objective: Establish a safe, feasible, and efficacious single-infusion CAR T-cell therapy protocol with
-    a defined MTD, reproducible manufacturing pipeline, and intention-to-treat response rate sufficient
-    to justify a phase 2 trial and bridge to HSCT.
-  regime: Phase 1 dose-escalation in a small consecutive cohort (N=21) of children and young adults with
-    heavily pretreated B-ALL; heavily immunosuppressed, chemotherapy-refractory population with limited
-    T-cell reserve and high disease burden variability.
-  invariants: CD19 surface expression on B-lineage blasts is the target antigen; CAR T-cell in-vivo expansion
-    follows a 1–2.5 log trajectory peaking near day 14; CRS severity scales with expansion magnitude and
-    correlates with plasma IL-6 and IFNγ; B-cell aplasia is transient with haematogone recovery by day
-    28 in most responders.
+  objects: Autologous T cells from heavily pretreated patients, a retroviral transfer
+    vector encoding a chimeric antigen receptor (anti-CD19 scFv + TCRζ + CD28), lymphodepleting
+    chemotherapy agents, and the patient's own circulating B-ALL blasts expressing
+    CD19 surface antigen.
+  unknown: The maximum tolerated dose, intention-to-treat complete response rate,
+    toxicity profile, and in-vivo biological correlates (CAR T-cell expansion kinetics,
+    CSF trafficking, cytokine biomarkers) of a standardised CAR T-cell infusion protocol.
+  constraints: Patients are refractory or relapsed after all standard chemotherapy;
+    T-cell quality is degraded by prior cytotoxic therapy; CAR transduction efficiency
+    is variable (~66%); disease burden varies widely; CNS sanctuary sites require
+    independent trafficking; CD19 antigen loss provides an escape route for blasts.
+  objective: Establish a safe, feasible, and efficacious single-infusion CAR T-cell
+    therapy protocol with a defined MTD, reproducible manufacturing pipeline, and
+    intention-to-treat response rate sufficient to justify a phase 2 trial and bridge
+    to HSCT.
+  regime: Phase 1 dose-escalation in a small consecutive cohort (N=21) of children
+    and young adults with heavily pretreated B-ALL; heavily immunosuppressed, chemotherapy-refractory
+    population with limited T-cell reserve and high disease burden variability.
+  invariants: CD19 surface expression on B-lineage blasts is the target antigen; CAR
+    T-cell in-vivo expansion follows a 1–2.5 log trajectory peaking near day 14; CRS
+    severity scales with expansion magnitude and correlates with plasma IL-6 and IFNγ;
+    B-cell aplasia is transient with haematogone recovery by day 28 in most responders.
 failed_attempts:
-- approach: Standard cytotoxic chemotherapy including clofarabine (most recent FDA-approved ALL drug,
-    2004)
+- approach: Standard cytotoxic chemotherapy including clofarabine (most recent FDA-approved
+    ALL drug, 2004)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Clofarabine achieved complete response rates of only 8–20% in published series, and outcomes
-    for refractory B-ALL had not improved substantially in two decades, indicating that the chemosensitivity
-    ceiling had been reached for this heavily pretreated population.
+  why_it_failed: Clofarabine achieved complete response rates of only 8–20% in published
+    series, and outcomes for refractory B-ALL had not improved substantially in two
+    decades, indicating that the chemosensitivity ceiling had been reached for this
+    heavily pretreated population.
   span: s:034
-- approach: Prior CAR T-cell case series in B-cell lymphoma, CLL, and B-ALL (e.g., Davila et al. in adult
-    ALL)
+- approach: Prior CAR T-cell case series in B-cell lymphoma, CLL, and B-ALL (e.g.,
+    Davila et al. in adult ALL)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Existing case reports used heterogeneous chemotherapy regimens, small uncontrolled numbers,
-    and lacked intention-to-treat analysis; for example, two Davila patients were already MRD-negative
-    from chemotherapy, confounding the true contribution of CAR therapy to observed responses.
+  why_it_failed: Existing case reports used heterogeneous chemotherapy regimens, small
+    uncontrolled numbers, and lacked intention-to-treat analysis; for example, two
+    Davila patients were already MRD-negative from chemotherapy, confounding the true
+    contribution of CAR therapy to observed responses.
   span: s:006
 - approach: Prophylactic intrathecal chemotherapy for CNS relapse prevention
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: CNS relapse remained a persistent problem despite prophylactic intrathecal chemotherapy,
-    with no new therapies developed in decades and substantial short-term and long-term CNS toxicity from
-    existing approaches, leaving the CNS sanctuary effectively untreated.
+  why_it_failed: CNS relapse remained a persistent problem despite prophylactic intrathecal
+    chemotherapy, with no new therapies developed in decades and substantial short-term
+    and long-term CNS toxicity from existing approaches, leaving the CNS sanctuary
+    effectively untreated.
   span: s:035
 operator_interface:
   requires:
-  - Target antigen must be constitutively and homogeneously expressed on all cells of the target population
-  - Patient effector cells must retain sufficient proliferative capacity after prior cytotoxic therapy
-    to permit ex vivo expansion
-  - A lymphodepletive conditioning regimen must be deliverable to create immunological space for expanded
-    population
-  - A dose-limiting toxicity threshold must be definable via a sequential escalation rule (e.g., 3+3)
+  - Target antigen must be constitutively and homogeneously expressed on all cells
+    of the target population
+  - Patient effector cells must retain sufficient proliferative capacity after prior
+    cytotoxic therapy to permit ex vivo expansion
+  - A lymphodepletive conditioning regimen must be deliverable to create immunological
+    space for expanded population
+  - A dose-limiting toxicity threshold must be definable via a sequential escalation
+    rule (e.g., 3+3)
   produces:
-  - A self-amplifying effector population that expands in vivo upon antigen encounter and clears antigen-positive
-    targets
-  - A dose-dependent, reversible cytokine release syndrome with a predictable biomarker trajectory (CRP
-    tracking IL-6)
-  - On-target off-tissue depletion of all antigen-expressing normal cells (reversible B-cell aplasia)
+  - A self-amplifying effector population that expands in vivo upon antigen encounter
+    and clears antigen-positive targets
+  - A dose-dependent, reversible cytokine release syndrome with a predictable biomarker
+    trajectory (CRP tracking IL-6)
+  - On-target off-tissue depletion of all antigen-expressing normal cells (reversible
+    B-cell aplasia)
   conflicts_with:
-  - Antigen-negative escape variants under selective pressure from the engineered effector population
-  - Prior chemotherapy that irreversibly impairs effector cell proliferative capacity below manufacturing
-    threshold
-  - Overwhelming disease burden that saturates effector expansion and drives severe irreversible toxicity
+  - Antigen-negative escape variants under selective pressure from the engineered
+    effector population
+  - Prior chemotherapy that irreversibly impairs effector cell proliferative capacity
+    below manufacturing threshold
+  - Overwhelming disease burden that saturates effector expansion and drives severe
+    irreversible toxicity
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Genetically re-engineer a self-replicating effector population to express a synthetic
-    recognition module targeting a specific surface antigen, deplete the existing effector niche to permit
-    engraftment, and infuse the expanded population to achieve in vivo amplification and selective clearance
-    of antigen-bearing targets.
+  abstract_form: 'Genetically re-engineer a self-replicating effector population to
+    express a synthetic recognition module targeting a specific surface antigen, deplete
+    the existing effector niche to permit engraftment, and infuse the expanded population
+    to achieve in vivo amplification and selective clearance of antigen-bearing targets.
 
     '
-  before_state: 'A population of target-bearing cells that is invisible to the host''s existing effector
-    cells due to immune evasion or tolerance, with no remaining therapeutic modality capable of selective
-    elimination.
+  before_state: 'A population of target-bearing cells that is invisible to the host''s
+    existing effector cells due to immune evasion or tolerance, with no remaining
+    therapeutic modality capable of selective elimination.
 
     '
-  obstacle: 'The host effector compartment cannot recognise or respond to the target population, and prior
-    cytotoxic therapies have exhausted non-specific killing options, leaving a therapeutic window with
-    no selective mechanism of action.
+  obstacle: 'The host effector compartment cannot recognise or respond to the target
+    population, and prior cytotoxic therapies have exhausted non-specific killing
+    options, leaving a therapeutic window with no selective mechanism of action.
 
     '
-  transformation: '(1) Harvest effector cells and transduce them with a vector encoding a synthetic receptor
-    (extracellular recognition domain fused to intracellular activation and costimulatory signalling domains).
-    (2) Administer a lymphodepletive conditioning regimen to eliminate competing host effector cells and
-    create niche space. (3) Infuse the engineered effector population, which undergoes in vivo antigen-driven
-    clonal expansion and selectively eliminates antigen-bearing targets.
+  transformation: '(1) Harvest effector cells and transduce them with a vector encoding
+    a synthetic receptor (extracellular recognition domain fused to intracellular
+    activation and costimulatory signalling domains). (2) Administer a lymphodepletive
+    conditioning regimen to eliminate competing host effector cells and create niche
+    space. (3) Infuse the engineered effector population, which undergoes in vivo
+    antigen-driven clonal expansion and selectively eliminates antigen-bearing targets.
 
     '
-  invariant_exploited: 'The target antigen is constitutively and uniformly expressed on all cells of the
-    target population, providing a stable recognition signature that cannot be downregulated without conferring
-    a selective escape advantage — yet remains exploitable as a binary recognition criterion for the synthetic
-    receptor.
+  invariant_exploited: 'The target antigen is constitutively and uniformly expressed
+    on all cells of the target population, providing a stable recognition signature
+    that cannot be downregulated without conferring a selective escape advantage —
+    yet remains exploitable as a binary recognition criterion for the synthetic receptor.
 
     '
-  cost_paid: 'Complete depletion of the normal counterpart expressing the target antigen (on-target off-tissue
-    effect); dose-dependent systemic inflammatory toxicity requiring biomarker-guided intervention; dependence
-    on residual effector cell fitness after prior therapy; loss of specificity at the population level
-    (all antigen-positive cells, regardless of pathological status, are eliminated).
+  cost_paid: 'Complete depletion of the normal counterpart expressing the target antigen
+    (on-target off-tissue effect); dose-dependent systemic inflammatory toxicity requiring
+    biomarker-guided intervention; dependence on residual effector cell fitness after
+    prior therapy; loss of specificity at the population level (all antigen-positive
+    cells, regardless of pathological status, are eliminated).
 
     '
   preconditions:
-  - Target antigen is constitutively expressed on all cells of the target population and on a known set
-    of normal cells
-  - Patient effector cells retain sufficient proliferative capacity to permit ex vivo manufacturing above
-    a minimum viable dose
-  - A lymphodepletive conditioning regimen can be safely administered to create immunological niche space
-  - A sequential dose-escalation framework with a definable dose-limiting toxicity threshold is available
-    to establish maximum tolerated dose
+  - Target antigen is constitutively expressed on all cells of the target population
+    and on a known set of normal cells
+  - Patient effector cells retain sufficient proliferative capacity to permit ex vivo
+    manufacturing above a minimum viable dose
+  - A lymphodepletive conditioning regimen can be safely administered to create immunological
+    niche space
+  - A sequential dose-escalation framework with a definable dose-limiting toxicity
+    threshold is available to establish maximum tolerated dose
   failure_modes:
-  - Antigen-negative escape via loss-of-function mutation or lineage switching in the target population
-    under selective pressure
-  - Insufficient effector cell fitness from prior cytotoxic therapy preventing manufacturing above minimum
-    viable dose
-  - Overwhelming disease burden saturating in vivo expansion and driving dose-limiting or lethal systemic
-    inflammation
-  - Target antigen expression on critical normal tissue rendering the on-target off-tissue toxicity unacceptable
+  - Antigen-negative escape via loss-of-function mutation or lineage switching in
+    the target population under selective pressure
+  - Insufficient effector cell fitness from prior cytotoxic therapy preventing manufacturing
+    above minimum viable dose
+  - Overwhelming disease burden saturating in vivo expansion and driving dose-limiting
+    or lethal systemic inflammation
+  - Target antigen expression on critical normal tissue rendering the on-target off-tissue
+    toxicity unacceptable
 sources:
 - id: PMC-7065359
-  title: 'T cells expressing CD19 chimeric antigen receptors for acute lymphoblastic leukaemia in children
-    and young adults: a phase 1 dose-escalation trial'
+  title: 'T cells expressing CD19 chimeric antigen receptors for acute lymphoblastic
+    leukaemia in children and young adults: a phase 1 dose-escalation trial'
   url: https://doi.org/10.1016/s0140-6736(14)61403-3
 solves:
 - P-t-cells-expressing-cd19-chimeric-antigen-receptors-for-a
@@ -193,6 +211,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

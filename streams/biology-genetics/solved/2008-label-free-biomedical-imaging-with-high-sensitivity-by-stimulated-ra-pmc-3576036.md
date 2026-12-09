@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3576036
 kind: solved_problem
-title: Label-Free Biomedical Imaging with High Sensitivity by Stimulated Raman Scattering Microscopy
+title: Label-Free Biomedical Imaging with High Sensitivity by Stimulated Raman Scattering
+  Microscopy
 year: 2008
 streams:
 - biology-genetics
@@ -12,71 +13,83 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8e874046a6ca4758d9c354d1376cd7151320306f0bff0cc8375865a0aebc582d
-one_sentence_insight: Matching the frequency difference of two pulsed lasers to a molecular vibration
-  converts a vanishingly weak spontaneous Raman signal into a measurable, linear, background-free intensity
-  change on a strong pump beam.
-the_trick: Modulating the Stokes beam intensity at 1.7 MHz with an electro-optic modulator and detecting
-  the resulting pump-beam intensity modulation with a lock-in amplifier isolates the tiny stimulated Raman
-  loss signal (ΔIp/Ipp < 10⁻⁷) from low-frequency laser noise. This high-frequency phase-sensitive detection
-  operates in a regime where laser noise is minimal, achieving near shot-noise-limited sensitivity without
+one_sentence_insight: Matching the frequency difference of two pulsed lasers to a
+  molecular vibration converts a vanishingly weak spontaneous Raman signal into a
+  measurable, linear, background-free intensity change on a strong pump beam.
+the_trick: Modulating the Stokes beam intensity at 1.7 MHz with an electro-optic modulator
+  and detecting the resulting pump-beam intensity modulation with a lock-in amplifier
+  isolates the tiny stimulated Raman loss signal (ΔIp/Ipp < 10⁻⁷) from low-frequency
+  laser noise. This high-frequency phase-sensitive detection operates in a regime
+  where laser noise is minimal, achieving near shot-noise-limited sensitivity without
   the nonresonant background that plagues CARS.
-counterfactual: Without high-frequency modulation and lock-in detection, the SRL signal (ΔIp/Ipp < 10⁻⁷)
-  would remain buried in low-frequency laser noise, making microscopy impossible at practical pixel dwell
-  times. The signal would be indistinguishable from drift and flicker noise inherent to the lasers.
+counterfactual: Without high-frequency modulation and lock-in detection, the SRL signal
+  (ΔIp/Ipp < 10⁻⁷) would remain buried in low-frequency laser noise, making microscopy
+  impossible at practical pixel dwell times. The signal would be indistinguishable
+  from drift and flicker noise inherent to the lasers.
 enabling_conditions:
-- High-repetition-rate (76 MHz) picosecond pulse trains providing four orders of magnitude lower peak
-  power than amplified femtosecond systems, avoiding sample damage
-- Electro-optic modulation of the Stokes beam at 1.7 MHz enabling lock-in detection far from laser noise
-  floor
-- Synchronously pumped tunable OPO (pump) and 1064-nm mode-locked Nd:YVO4 oscillator (Stokes) with 7-ps
-  pulse width giving 3 cm⁻¹ spectral resolution
-- Collinear beam geometry with high-NA objective (NA = 1.2) automatically fulfilling phase-matching since
-  SRL and SRG are measured at the input field frequencies
-- Linear scaling of SRL signal with concentration (unlike quadratic CARS), enabling straightforward quantification
+- High-repetition-rate (76 MHz) picosecond pulse trains providing four orders of magnitude
+  lower peak power than amplified femtosecond systems, avoiding sample damage
+- Electro-optic modulation of the Stokes beam at 1.7 MHz enabling lock-in detection
+  far from laser noise floor
+- Synchronously pumped tunable OPO (pump) and 1064-nm mode-locked Nd:YVO4 oscillator
+  (Stokes) with 7-ps pulse width giving 3 cm⁻¹ spectral resolution
+- Collinear beam geometry with high-NA objective (NA = 1.2) automatically fulfilling
+  phase-matching since SRL and SRG are measured at the input field frequencies
+- Linear scaling of SRL signal with concentration (unlike quadratic CARS), enabling
+  straightforward quantification
 problem_structure:
-  objects: Two coherent laser fields (pump at ωp, Stokes at ωS) interacting with N molecules each possessing
-    a Raman-active vibrational mode at frequency Ω = ωp − ωS. The observable is the intensity modulation
-    ΔIp of the pump beam after transmission through the sample.
-  unknown: The spatial distribution and concentration N of specific chemical species (lipids, proteins,
-    nucleic acids) within a biological sample, mapped via their characteristic vibrational frequencies.
-  constraints: SRL signal scales linearly with N, σRaman, Ip, and IS. Detection sensitivity is bounded
-    by laser noise at low frequencies but approaches shot-noise limit at MHz modulation frequencies. Nonresonant
-    background is absent by construction. Sample photodamage constrains peak power to ~30 MW/cm² per beam.
-  objective: Maximize chemical specificity and detection sensitivity while maintaining background-free,
-    linear, quantitative contrast suitable for fast pixel-by-pixel imaging of living cells and tissues.
-  regime: Dilute-to-moderate analyte concentrations (50 µM to 5 mM detection limits), sub-micron lateral
-    resolution, picosecond pulse regime with 76 MHz repetition rate, biological samples with moderate
-    optical thickness up to ~1 mm.
-  invariants: The Raman cross-section σRaman is an intrinsic molecular property independent of concentration.
-    The frequency difference Δω = ωp − ωS must match the vibrational frequency Ω exactly for resonant
-    enhancement. SRL and SRG signals are always measured at the same frequencies as the input fields,
-    guaranteeing automatic phase matching regardless of sample geometry.
+  objects: Two coherent laser fields (pump at ωp, Stokes at ωS) interacting with N
+    molecules each possessing a Raman-active vibrational mode at frequency Ω = ωp
+    − ωS. The observable is the intensity modulation ΔIp of the pump beam after transmission
+    through the sample.
+  unknown: The spatial distribution and concentration N of specific chemical species
+    (lipids, proteins, nucleic acids) within a biological sample, mapped via their
+    characteristic vibrational frequencies.
+  constraints: SRL signal scales linearly with N, σRaman, Ip, and IS. Detection sensitivity
+    is bounded by laser noise at low frequencies but approaches shot-noise limit at
+    MHz modulation frequencies. Nonresonant background is absent by construction.
+    Sample photodamage constrains peak power to ~30 MW/cm² per beam.
+  objective: Maximize chemical specificity and detection sensitivity while maintaining
+    background-free, linear, quantitative contrast suitable for fast pixel-by-pixel
+    imaging of living cells and tissues.
+  regime: Dilute-to-moderate analyte concentrations (50 µM to 5 mM detection limits),
+    sub-micron lateral resolution, picosecond pulse regime with 76 MHz repetition
+    rate, biological samples with moderate optical thickness up to ~1 mm.
+  invariants: The Raman cross-section σRaman is an intrinsic molecular property independent
+    of concentration. The frequency difference Δω = ωp − ωS must match the vibrational
+    frequency Ω exactly for resonant enhancement. SRL and SRG signals are always measured
+    at the same frequencies as the input fields, guaranteeing automatic phase matching
+    regardless of sample geometry.
 failed_attempts:
 - approach: Coherent anti-Stokes Raman scattering (CARS) microscopy
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: CARS generates a nonresonant four-wave-mixing background that interferes with the resonant
-    Raman signal, distorting spectra away from the spontaneous Raman lineshape and making spectral assignment
-    ambiguous. The signal also scales quadratically with concentration, complicating quantitative interpretation.
+  why_it_failed: CARS generates a nonresonant four-wave-mixing background that interferes
+    with the resonant Raman signal, distorting spectra away from the spontaneous Raman
+    lineshape and making spectral assignment ambiguous. The signal also scales quadratically
+    with concentration, complicating quantitative interpretation.
   span: s:003
 - approach: Spontaneous Raman microscopy
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The spontaneous Raman cross-section is intrinsically extremely small (~10⁻³⁰ cm²), producing
-    signal levels so low that imaging at practical speeds and resolutions is impossible for most biomedical
-    applications.
+  why_it_failed: The spontaneous Raman cross-section is intrinsically extremely small
+    (~10⁻³⁰ cm²), producing signal levels so low that imaging at practical speeds
+    and resolutions is impossible for most biomedical applications.
   span: s:003
 - approach: SRS microscopy using amplified femtosecond laser systems
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Amplified femtosecond systems generated large SRL signals but caused sample photodamage
-    due to excessive peak power and suffered from low repetition rates that limited image acquisition
-    speed, making them impractical for living-cell imaging.
+  why_it_failed: Amplified femtosecond systems generated large SRL signals but caused
+    sample photodamage due to excessive peak power and suffered from low repetition
+    rates that limited image acquisition speed, making them impractical for living-cell
+    imaging.
   span: s:006
 operator_interface:
   requires:
-  - Two coherent beams whose frequency difference can be tuned to match a target oscillatory mode
-  - A strong carrier beam whose intensity can be measured with sufficient dynamic range
+  - Two coherent beams whose frequency difference can be tuned to match a target oscillatory
+    mode
+  - A strong carrier beam whose intensity can be measured with sufficient dynamic
+    range
   - A modulation frequency well above the 1/f noise corner of the source lasers
   - Target oscillators with non-zero Raman (or equivalent nonlinear) cross-section
   produces:
@@ -86,60 +99,71 @@ operator_interface:
   conflicts_with:
   - Target oscillator concentration below detection limit (~50 µM for strong scatterers)
   - Modulation frequency falling within laser 1/f noise band
-  - Systems where nonresonant four-wave mixing cannot be separated from resonant signal by frequency detuning
-    alone
+  - Systems where nonresonant four-wave mixing cannot be separated from resonant signal
+    by frequency detuning alone
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'Two coherent beams with a tunable frequency difference resonantly drive a target oscillator;
-    the resulting intensity change on one beam is isolated from low-frequency noise by high-frequency
-    modulation and lock-in detection, converting a weak nonlinear signal into a linear, background-free
-    observable.
+  abstract_form: 'Two coherent beams with a tunable frequency difference resonantly
+    drive a target oscillator; the resulting intensity change on one beam is isolated
+    from low-frequency noise by high-frequency modulation and lock-in detection, converting
+    a weak nonlinear signal into a linear, background-free observable.
 
     '
-  before_state: 'A weak nonlinear signal (fractional intensity change < 10⁻⁴) is co-located with a strong
-    carrier beam but buried in low-frequency laser noise; competing coherent processes generate a nonresonant
-    background that distorts spectral interpretation and scales quadratically with concentration.
+  before_state: 'A weak nonlinear signal (fractional intensity change < 10⁻⁴) is co-located
+    with a strong carrier beam but buried in low-frequency laser noise; competing
+    coherent processes generate a nonresonant background that distorts spectral interpretation
+    and scales quadratically with concentration.
 
     '
-  obstacle: 'The target signal''s fractional amplitude is orders of magnitude below the noise floor at
-    low modulation frequencies, and competing nonresonant pathways produce a spectrally overlapping background
-    that cannot be subtracted post hoc without distorting the lineshape.
+  obstacle: 'The target signal''s fractional amplitude is orders of magnitude below
+    the noise floor at low modulation frequencies, and competing nonresonant pathways
+    produce a spectrally overlapping background that cannot be subtracted post hoc
+    without distorting the lineshape.
 
     '
-  transformation: '(1) Tune Δω = ω_pump − ω_Stokes to match oscillator frequency Ω, activating resonant
-    energy transfer between beams. (2) Modulate one beam at frequency f_mod ≫ 1/f noise corner. (3) Detect
-    the induced intensity modulation on the other beam with a lock-in amplifier at f_mod, yielding a signal
-    proportional to N × σ × I_pump × I_Stokes that is linear in concentration and free of nonresonant
+  transformation: '(1) Tune Δω = ω_pump − ω_Stokes to match oscillator frequency Ω,
+    activating resonant energy transfer between beams. (2) Modulate one beam at frequency
+    f_mod ≫ 1/f noise corner. (3) Detect the induced intensity modulation on the other
+    beam with a lock-in amplifier at f_mod, yielding a signal proportional to N ×
+    σ × I_pump × I_Stokes that is linear in concentration and free of nonresonant
     background.
 
     '
-  invariant_exploited: 'The resonant nonlinear signal is spectrally distinct from the nonresonant background
-    (which is spectrally flat), and the signal''s modulation frequency is separable from 1/f laser noise
-    by orders of magnitude; together these provide orthogonal signal-background and signal-noise separation
-    without any subtraction or fitting.
+  invariant_exploited: 'The resonant nonlinear signal is spectrally distinct from
+    the nonresonant background (which is spectrally flat), and the signal''s modulation
+    frequency is separable from 1/f laser noise by orders of magnitude; together these
+    provide orthogonal signal-background and signal-noise separation without any subtraction
+    or fitting.
 
     '
-  cost_paid: 'Requires two synchronized picosecond pulse-train lasers with active intensity modulation;
-    detection limit is bounded by shot noise at ~10⁻⁷ fractional intensity change, setting a floor of
-    ~50 µM for strong scatterers and ~5 mM for weak ones; picosecond pulse width trades spectral resolution
-    (3 cm⁻¹) against peak power to avoid sample damage.
+  cost_paid: 'Requires two synchronized picosecond pulse-train lasers with active
+    intensity modulation; detection limit is bounded by shot noise at ~10⁻⁷ fractional
+    intensity change, setting a floor of ~50 µM for strong scatterers and ~5 mM for
+    weak ones; picosecond pulse width trades spectral resolution (3 cm⁻¹) against
+    peak power to avoid sample damage.
 
     '
   preconditions:
-  - Target oscillator must have a non-zero Raman cross-section at the accessible frequency range
-  - Two laser sources must be frequency-tunable and synchronizable over the target spectral window
+  - Target oscillator must have a non-zero Raman cross-section at the accessible frequency
+    range
+  - Two laser sources must be frequency-tunable and synchronizable over the target
+    spectral window
   - Modulation frequency must exceed the dominant 1/f noise corner of both laser sources
-  - Analyte concentration must exceed the shot-noise-limited detection threshold for the given cross-section
+  - Analyte concentration must exceed the shot-noise-limited detection threshold for
+    the given cross-section
   failure_modes:
-  - Analyte concentration below detection limit yields no measurable signal above shot noise
-  - If Δω drifts from resonance, signal amplitude drops and spectral assignment becomes ambiguous
-  - Excessive peak power (e.g., from amplification) causes nonlinear photodamage to the sample, negating
-    the label-free advantage
-  - In highly turbid media, forward-detection geometry fails and epi-detection introduces multiple-scattering
-    artifacts
+  - Analyte concentration below detection limit yields no measurable signal above
+    shot noise
+  - If Δω drifts from resonance, signal amplitude drops and spectral assignment becomes
+    ambiguous
+  - Excessive peak power (e.g., from amplification) causes nonlinear photodamage to
+    the sample, negating the label-free advantage
+  - In highly turbid media, forward-detection geometry fails and epi-detection introduces
+    multiple-scattering artifacts
 sources:
 - id: PMC-3576036
-  title: Label-Free Biomedical Imaging with High Sensitivity by Stimulated Raman Scattering Microscopy
+  title: Label-Free Biomedical Imaging with High Sensitivity by Stimulated Raman Scattering
+    Microscopy
   url: https://doi.org/10.1126/science.1165758
 solves:
 - P-label-free-biomedical-imaging-with-high-sensitivity-by-s
@@ -181,6 +205,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

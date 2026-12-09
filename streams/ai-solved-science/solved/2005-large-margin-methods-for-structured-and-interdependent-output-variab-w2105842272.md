@@ -12,140 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b2684e92c78a34342e729978374f95d738edc8899abce345fb663f21e9efc1cc
-one_sentence_insight: A cutting-plane algorithm solves exponentially-constrained multiclass SVMs by iteratively
-  finding only the single most-violated constraint, making structured-output learning tractable.
-the_trick: Instead of enumerating all |Y|−1 margin constraints per training example, a separation oracle
-  (the inference step argmax_y H(y)) identifies the single most-violated constraint at each cutting-plane
-  iteration and adds it to a small working set S. Re-optimizing the dual over this tiny working set converges
-  in at most O(CΔ̄³R̄²/ε²) constraints, a bound that is completely independent of the output space size
-  |Y|.
-counterfactual: Without the cutting-plane method, one must explicitly enumerate all n(|Y|−1) linear constraints,
-  which is computationally intractable when |Y| is exponential or infinite — for example, all possible
-  parse trees for a sentence or all label sequences over a long span.
+one_sentence_insight: A cutting-plane algorithm solves exponentially-constrained multiclass
+  SVMs by iteratively finding only the single most-violated constraint, making structured-output
+  learning tractable.
+the_trick: Instead of enumerating all |Y|−1 margin constraints per training example,
+  a separation oracle (the inference step argmax_y H(y)) identifies the single most-violated
+  constraint at each cutting-plane iteration and adds it to a small working set S.
+  Re-optimizing the dual over this tiny working set converges in at most O(CΔ̄³R̄²/ε²)
+  constraints, a bound that is completely independent of the output space size |Y|.
+counterfactual: Without the cutting-plane method, one must explicitly enumerate all
+  n(|Y|−1) linear constraints, which is computationally intractable when |Y| is exponential
+  or infinite — for example, all possible parse trees for a sentence or all label
+  sequences over a long span.
 enabling_conditions:
-- Joint feature map Ψ(x,y) exists so that scoring F(x,y;w) = ⟨w, Ψ(x,y)⟩ is linear in w and admits a kernel
-  decomposition.
-- The inference step argmax_y H(y) (finding the most-violated constraint) is computable in polynomial
-  time via a specialized algorithm such as modified CKY for parsing.
-- The loss function Δ(y_i, y) takes a manageable number of distinct values or admits a multi-stage inference
-  strategy.
-- The bound R_i = max_y ‖δΨ_i(y)‖ is finite and not excessively large, keeping the working-set size polynomial.
+- Joint feature map Ψ(x,y) exists so that scoring F(x,y;w) = ⟨w, Ψ(x,y)⟩ is linear
+  in w and admits a kernel decomposition.
+- The inference step argmax_y H(y) (finding the most-violated constraint) is computable
+  in polynomial time via a specialized algorithm such as modified CKY for parsing.
+- The loss function Δ(y_i, y) takes a manageable number of distinct values or admits
+  a multi-stage inference strategy.
+- The bound R_i = max_y ‖δΨ_i(y)‖ is finite and not excessively large, keeping the
+  working-set size polynomial.
 problem_structure:
-  objects: Training pairs (x_i, y_i) where x_i is an input vector and y_i is a structured output (parse
-    tree, label sequence, multi-label set) drawn from an exponentially large or infinite space Y. Joint
-    feature maps Ψ(x,y) encode input-output structure into high-dimensional vectors. Slack variables ξ_i
-    and weight vector w define the QP.
-  unknown: The weight vector w (or equivalently the dual α) that maximizes the margin while penalizing
-    structured prediction errors, subject to exponentially many margin constraints indexed by all y ≠
-    y_i.
-  constraints: For each example i, the margin constraint ⟨w, δΨ_i(y)⟩ ≥ 1 − ξ_i must hold for every y
-    ≠ y_i, where δΨ_i(y) = Ψ(x_i, y_i) − Ψ(x_i, y). Slack re-scaling or margin re-scaling modulates these
-    constraints by the structured loss Δ(y_i, y). The total number of constraints is n(|Y|−1), which is
-    exponential or infinite.
-  objective: Minimize (1/2)‖w‖² + C Σ_i ξ_i (or variants with quadratic penalty and loss-scaled margins)
-    subject to all structured margin constraints, yielding a maximum-margin classifier that generalizes
-    across structured outputs.
-  regime: Finite-sample regime with n training examples and output space Y of arbitrary (possibly exponential)
-    cardinality. The convergence bound scales polynomially in n, R̄, Δ̄, and 1/ε but is independent of
-    |Y|.
-  invariants: The working-set size at convergence is bounded by O(CΔ̄³R̄²/ε²) regardless of |Y|. Each
-    added constraint improves the dual objective by at least ε²/(2R_i²), providing a monotone improvement
-    invariant. The joint kernel J((x,y),(x',y')) depends only on inner products of δΨ vectors, preserving
-    kernelizability.
+  objects: Training pairs (x_i, y_i) where x_i is an input vector and y_i is a structured
+    output (parse tree, label sequence, multi-label set) drawn from an exponentially
+    large or infinite space Y. Joint feature maps Ψ(x,y) encode input-output structure
+    into high-dimensional vectors. Slack variables ξ_i and weight vector w define
+    the QP.
+  unknown: The weight vector w (or equivalently the dual α) that maximizes the margin
+    while penalizing structured prediction errors, subject to exponentially many margin
+    constraints indexed by all y ≠ y_i.
+  constraints: For each example i, the margin constraint ⟨w, δΨ_i(y)⟩ ≥ 1 − ξ_i must
+    hold for every y ≠ y_i, where δΨ_i(y) = Ψ(x_i, y_i) − Ψ(x_i, y). Slack re-scaling
+    or margin re-scaling modulates these constraints by the structured loss Δ(y_i,
+    y). The total number of constraints is n(|Y|−1), which is exponential or infinite.
+  objective: Minimize (1/2)‖w‖² + C Σ_i ξ_i (or variants with quadratic penalty and
+    loss-scaled margins) subject to all structured margin constraints, yielding a
+    maximum-margin classifier that generalizes across structured outputs.
+  regime: Finite-sample regime with n training examples and output space Y of arbitrary
+    (possibly exponential) cardinality. The convergence bound scales polynomially
+    in n, R̄, Δ̄, and 1/ε but is independent of |Y|.
+  invariants: The working-set size at convergence is bounded by O(CΔ̄³R̄²/ε²) regardless
+    of |Y|. Each added constraint improves the dual objective by at least ε²/(2R_i²),
+    providing a monotone improvement invariant. The joint kernel J((x,y),(x',y'))
+    depends only on inner products of δΨ vectors, preserving kernelizability.
 failed_attempts:
-- approach: Standard multiclass SVM with explicit constraint enumeration (Weston & Watkins 1998; Crammer
-    & Singer 2001)
+- approach: Standard multiclass SVM with explicit constraint enumeration (Weston &
+    Watkins 1998; Crammer & Singer 2001)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Standard multiclass SVMs require enumerating all n(|Y|−1) linear constraints, one for
-    each competing class per example. When the output space Y consists of structured objects like parse
-    trees or label sequences, |Y| grows exponentially with sequence length or grammar size, making explicit
-    enumeration computationally impossible.
+  why_it_failed: Standard multiclass SVMs require enumerating all n(|Y|−1) linear
+    constraints, one for each competing class per example. When the output space Y
+    consists of structured objects like parse trees or label sequences, |Y| grows
+    exponentially with sequence length or grammar size, making explicit enumeration
+    computationally impossible.
   span: s:005
 - approach: Treating each structured output as a separate multiclass label
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Reducing structured prediction to flat multiclass classification creates a problem with
-    exponentially many classes, and no prior method could handle general structured loss functions Δ(y_i,
-    y) or exploit shared structure between outputs via joint feature maps.
+  why_it_failed: Reducing structured prediction to flat multiclass classification
+    creates a problem with exponentially many classes, and no prior method could handle
+    general structured loss functions Δ(y_i, y) or exploit shared structure between
+    outputs via joint feature maps.
   span: s:002
 - approach: Direct QP solving over all constraints without a separation oracle
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The optimization problem was well-defined but had exponentially many constraints, and
-    no efficient method existed to find a sufficiently accurate solution without touching all of them,
-    rendering direct QP solvers intractable for structured output spaces.
+  why_it_failed: The optimization problem was well-defined but had exponentially many
+    constraints, and no efficient method existed to find a sufficiently accurate solution
+    without touching all of them, rendering direct QP solvers intractable for structured
+    output spaces.
   span: s:010
 operator_interface:
   requires:
-  - A joint feature map Ψ(x,y) mapping input-output pairs into a shared vector space so scoring is linear
-    in w
-  - A polynomial-time separation oracle (inference algorithm) that can compute argmax_y H(y) for the current
-    weight vector w
+  - A joint feature map Ψ(x,y) mapping input-output pairs into a shared vector space
+    so scoring is linear in w
+  - A polynomial-time separation oracle (inference algorithm) that can compute argmax_y
+    H(y) for the current weight vector w
   - A bounded feature-difference norm R_i = max_y ‖δΨ_i(y)‖ known or upper-bounded
   - A well-defined loss function Δ(y_i, y) over the structured output space
   produces:
-  - A weight vector w solving the large-margin QP to ε-accuracy using at most O(CΔ̄³R̄²/ε²) constraints,
-    independent of |Y|
-  - A scoring function F(x,y;w) = ⟨w, Ψ(x,y)⟩ evaluable on arbitrary structured outputs via a joint kernel
+  - A weight vector w solving the large-margin QP to ε-accuracy using at most O(CΔ̄³R̄²/ε²)
+    constraints, independent of |Y|
+  - A scoring function F(x,y;w) = ⟨w, Ψ(x,y)⟩ evaluable on arbitrary structured outputs
+    via a joint kernel
   conflicts_with:
-  - When the separation oracle argmax_y H(y) is not computable in polynomial time (e.g., margin re-scaling
-    with general Δ requiring intractable inference)
-  - When the feature-difference bound R_i is very large, causing the working set to grow prohibitively
+  - When the separation oracle argmax_y H(y) is not computable in polynomial time
+    (e.g., margin re-scaling with general Δ requiring intractable inference)
+  - When the feature-difference bound R_i is very large, causing the working set to
+    grow prohibitively
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduces an optimization problem with exponentially many constraints (one per element
-    of a combinatorial output space) to a tractable QP by iteratively invoking a separation oracle to
-    discover the single most-violated constraint, maintaining a polynomial-size working set, and re-optimizing
-    — thereby unifying multiclass classification, structured prediction, and arbitrary structured output
+  abstract_form: 'Reduces an optimization problem with exponentially many constraints
+    (one per element of a combinatorial output space) to a tractable QP by iteratively
+    invoking a separation oracle to discover the single most-violated constraint,
+    maintaining a polynomial-size working set, and re-optimizing — thereby unifying
+    multiclass classification, structured prediction, and arbitrary structured output
     spaces under a single large-margin formulation.
 
     '
-  before_state: 'A learning problem where the output space Y is exponentially large or infinite (e.g.,
-    all parse trees, all label sequences), requiring n(|Y|−1) linear margin constraints per training example,
-    making direct constraint enumeration intractable.
+  before_state: 'A learning problem where the output space Y is exponentially large
+    or infinite (e.g., all parse trees, all label sequences), requiring n(|Y|−1) linear
+    margin constraints per training example, making direct constraint enumeration
+    intractable.
 
     '
-  obstacle: 'The optimization problem is well-defined but has exponentially many linear constraints; no
-    efficient method exists to find an ε-accurate solution without touching all constraints, and the output
-    space may be too large to enumerate at all.
+  obstacle: 'The optimization problem is well-defined but has exponentially many linear
+    constraints; no efficient method exists to find an ε-accurate solution without
+    touching all constraints, and the output space may be too large to enumerate at
+    all.
 
     '
-  transformation: '(1) Encode input-output pairs via a joint feature map Ψ(x,y) so scoring is linear in
-    a weight vector w. (2) Replace full constraint enumeration with a cutting-plane loop: at each iteration,
-    a separation oracle finds ŷ = argmax_y H(y); if the constraint is violated beyond tolerance ε, add
-    it to a small working set S and re-optimize the dual QP over S only. (3) Converge in O(CΔ̄³R̄²/ε²)
-    constraint additions regardless of |Y|.
+  transformation: '(1) Encode input-output pairs via a joint feature map Ψ(x,y) so
+    scoring is linear in a weight vector w. (2) Replace full constraint enumeration
+    with a cutting-plane loop: at each iteration, a separation oracle finds ŷ = argmax_y
+    H(y); if the constraint is violated beyond tolerance ε, add it to a small working
+    set S and re-optimize the dual QP over S only. (3) Converge in O(CΔ̄³R̄²/ε²) constraint
+    additions regardless of |Y|.
 
     '
-  invariant_exploited: 'The convexity of the QP dual and the linearity of the scoring function in w guarantee
-    that each added most-violated constraint improves the dual objective by at least ε²/(2R_i²), providing
-    a polynomial bound on the number of oracle calls needed for ε-accuracy — a property that holds irrespective
-    of the cardinality of Y.
+  invariant_exploited: 'The convexity of the QP dual and the linearity of the scoring
+    function in w guarantee that each added most-violated constraint improves the
+    dual objective by at least ε²/(2R_i²), providing a polynomial bound on the number
+    of oracle calls needed for ε-accuracy — a property that holds irrespective of
+    the cardinality of Y.
 
     '
-  cost_paid: 'Each cutting-plane iteration requires one full inference pass (argmax over the structured
-    output space), which must itself be polynomial-time; the working set size scales as O(Δ̄³R̄²/ε²),
-    so large feature norms or fine accuracy requirements inflate the number of oracle calls; slack re-scaling
-    vs. margin re-scaling trades off inference complexity against sensitivity to non-confusable outputs.
+  cost_paid: 'Each cutting-plane iteration requires one full inference pass (argmax
+    over the structured output space), which must itself be polynomial-time; the working
+    set size scales as O(Δ̄³R̄²/ε²), so large feature norms or fine accuracy requirements
+    inflate the number of oracle calls; slack re-scaling vs. margin re-scaling trades
+    off inference complexity against sensitivity to non-confusable outputs.
 
     '
   preconditions:
-  - A joint feature map Ψ(x,y) exists such that scoring F(x,y;w) = ⟨w, Ψ(x,y)⟩ is linear in w and computable
-    via a kernel
-  - The separation oracle argmax_y H(y) is computable in polynomial time for the current w
-  - The maximum feature-difference norm R_i = max_y ‖δΨ_i(y)‖ is finite and known or bounded
-  - The loss function Δ(y_i, y) is well-defined and takes a manageable number of distinct values (or a
-    multi-stage inference strategy is available)
+  - A joint feature map Ψ(x,y) exists such that scoring F(x,y;w) = ⟨w, Ψ(x,y)⟩ is
+    linear in w and computable via a kernel
+  - The separation oracle argmax_y H(y) is computable in polynomial time for the current
+    w
+  - The maximum feature-difference norm R_i = max_y ‖δΨ_i(y)‖ is finite and known
+    or bounded
+  - The loss function Δ(y_i, y) is well-defined and takes a manageable number of distinct
+    values (or a multi-stage inference strategy is available)
   failure_modes:
-  - If the separation oracle is not polynomial-time computable (e.g., margin re-scaling with general Δ),
-    the cutting-plane loop cannot be executed efficiently
-  - If R_i is very large, the convergence bound O(CΔ̄³R̄²/ε²) becomes vacuous and the working set grows
-    prohibitively
-  - If Δ takes many distinct values, a single-pass inference is insufficient and a multi-stage strategy
-    is needed, multiplying the oracle cost
-  - Margin re-scaling (SVM^Δm) can assign significant weight to outputs that are not close to being confusable
-    with the target, degrading generalization
+  - If the separation oracle is not polynomial-time computable (e.g., margin re-scaling
+    with general Δ), the cutting-plane loop cannot be executed efficiently
+  - If R_i is very large, the convergence bound O(CΔ̄³R̄²/ε²) becomes vacuous and
+    the working set grows prohibitively
+  - If Δ takes many distinct values, a single-pass inference is insufficient and a
+    multi-stage strategy is needed, multiplying the oracle cost
+  - Margin re-scaling (SVM^Δm) can assign significant weight to outputs that are not
+    close to being confusable with the target, degrading generalization
 sources:
 - id: W2105842272
   title: Large Margin Methods for Structured and Interdependent Output Variables
@@ -191,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

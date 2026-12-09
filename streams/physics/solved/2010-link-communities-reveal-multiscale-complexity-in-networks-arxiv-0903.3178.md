@@ -12,57 +12,64 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: fa98af93c43c3766fbed1908d06980f3c8c0ae2865f00a967e1db9f04b3b5de5
-one_sentence_insight: Communities in networks are groups of closely interrelated links, not groups of
-  nodes, and this shift simultaneously captures pervasive overlap and hierarchical organization.
-the_trick: Assign each link to exactly one community via single-linkage hierarchical clustering on a link-similarity
-  measure, then cut the resulting dendrogram at the threshold that maximizes a new objective function
-  called partition density D, which has no resolution limit. Each node inherits all memberships of its
-  links, naturally belonging to multiple overlapping communities without penalty.
-counterfactual: Without the link-based reformulation, pervasive overlap breaks even the fundamental community
-  assumption that a community should have more internal than external connections, making it impossible
-  to discover a single node hierarchy that captures all relationships. Nodes cannot occupy multiple leaves
-  of a node dendrogram, preventing any single tree from encoding the full hierarchy.
+one_sentence_insight: Communities in networks are groups of closely interrelated links,
+  not groups of nodes, and this shift simultaneously captures pervasive overlap and
+  hierarchical organization.
+the_trick: Assign each link to exactly one community via single-linkage hierarchical
+  clustering on a link-similarity measure, then cut the resulting dendrogram at the
+  threshold that maximizes a new objective function called partition density D, which
+  has no resolution limit. Each node inherits all memberships of its links, naturally
+  belonging to multiple overlapping communities without penalty.
+counterfactual: Without the link-based reformulation, pervasive overlap breaks even
+  the fundamental community assumption that a community should have more internal
+  than external connections, making it impossible to discover a single node hierarchy
+  that captures all relationships. Nodes cannot occupy multiple leaves of a node dendrogram,
+  preventing any single tree from encoding the full hierarchy.
 enabling_conditions:
-- Links sharing a node (connected link pairs) exist so that a Jaccard-based similarity can be computed
-  between them.
-- The partition density D has a single global maximum along the dendrogram in almost all cases, enabling
-  a well-defined optimal cut.
-- Node membership is derived by inheritance from links rather than assigned directly, allowing a node
-  to belong to multiple communities simultaneously.
+- Links sharing a node (connected link pairs) exist so that a Jaccard-based similarity
+  can be computed between them.
+- The partition density D has a single global maximum along the dendrogram in almost
+  all cases, enabling a well-defined optimal cut.
+- Node membership is derived by inheritance from links rather than assigned directly,
+  allowing a node to belong to multiple communities simultaneously.
 problem_structure:
-  objects: Undirected networks modeled as graphs with nodes (objects) and links (interactions); link-similarity
-    matrix computed via Jaccard index of inclusive neighbors; hierarchical dendrogram whose leaves are
-    individual links.
-  unknown: The optimal partition of links into communities at multiple scales, and the induced overlapping
-    node memberships.
-  constraints: Each link must belong to exactly one community at any given cut level; pervasive overlap
-    means nodes can belong to many communities; the objective must not suffer from a resolution limit
-    that hides small communities.
-  objective: Maximize partition density D, defined as the average of per-community link densities normalized
-    between the minimum (tree) and maximum (clique) possible link counts for the induced node set.
-  regime: Finite real-world networks across diverse domains (metabolic, social, communication, word-association)
-    with dense, pervasively overlapping community structure.
-  invariants: D equals 1 when every community is a fully connected clique and 0 when each community is
-    a tree; the minimum of D_c is -2/3, given by one community of two disconnected edges; each term in
-    D is local to community c, ensuring no resolution limit.
+  objects: Undirected networks modeled as graphs with nodes (objects) and links (interactions);
+    link-similarity matrix computed via Jaccard index of inclusive neighbors; hierarchical
+    dendrogram whose leaves are individual links.
+  unknown: The optimal partition of links into communities at multiple scales, and
+    the induced overlapping node memberships.
+  constraints: Each link must belong to exactly one community at any given cut level;
+    pervasive overlap means nodes can belong to many communities; the objective must
+    not suffer from a resolution limit that hides small communities.
+  objective: Maximize partition density D, defined as the average of per-community
+    link densities normalized between the minimum (tree) and maximum (clique) possible
+    link counts for the induced node set.
+  regime: Finite real-world networks across diverse domains (metabolic, social, communication,
+    word-association) with dense, pervasively overlapping community structure.
+  invariants: D equals 1 when every community is a fully connected clique and 0 when
+    each community is a tree; the minimum of D_c is -2/3, given by one community of
+    two disconnected edges; each term in D is local to community c, ensuring no resolution
+    limit.
 failed_attempts:
 - approach: Clique percolation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Clique percolation must penalize overlap to avoid trivial optima, making it unsuitable
-    for networks with pervasive overlap where every node belongs to multiple groups.
+  why_it_failed: Clique percolation must penalize overlap to avoid trivial optima,
+    making it unsuitable for networks with pervasive overlap where every node belongs
+    to multiple groups.
   span: s:035
 - approach: Greedy modularity optimization
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Modularity, widely used for node-hierarchies, is not easily defined for overlapping communities
-    and suffers from a resolution limit that prevents discovery of small communities.
+  why_it_failed: Modularity, widely used for node-hierarchies, is not easily defined
+    for overlapping communities and suffers from a resolution limit that prevents
+    discovery of small communities.
   span: s:035
 - approach: Infomap
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Infomap, like other node-based methods, must penalize overlap to avoid trivial optima,
-    making it unsuitable for networks with pervasive overlap.
+  why_it_failed: Infomap, like other node-based methods, must penalize overlap to
+    avoid trivial optima, making it unsuitable for networks with pervasive overlap.
   span: s:035
 operator_interface:
   requires:
@@ -70,73 +77,81 @@ operator_interface:
   - A well-defined inclusive-neighborhood function on nodes (closed neighborhood)
   - A dendrogram or hierarchical merge structure producible from pairwise similarities
   produces:
-  - A hierarchy (dendrogram) of overlapping groups of edges, each edge assigned to exactly one group at
-    any cut level
-  - Node memberships as the union of memberships of incident edges, naturally overlapping across communities
-  - A scale-free partition density objective with no resolution limit, enabling multi-scale cut selection
+  - A hierarchy (dendrogram) of overlapping groups of edges, each edge assigned to
+    exactly one group at any cut level
+  - Node memberships as the union of memberships of incident edges, naturally overlapping
+    across communities
+  - A scale-free partition density objective with no resolution limit, enabling multi-scale
+    cut selection
   conflicts_with:
-  - Networks where most edges are isolated (no shared nodes with any other edge), preventing similarity
-    computation
-  - Contexts requiring a strict partition (each element in exactly one group) at the node level, since
-    overlap is inherent to the output
+  - Networks where most edges are isolated (no shared nodes with any other edge),
+    preventing similarity computation
+  - Contexts requiring a strict partition (each element in exactly one group) at the
+    node level, since overlap is inherent to the output
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: domain_lift_via_incidence_projection
-  abstract_form: 'Re-index the fundamental unit of a partition from vertices of a relational structure
-    to its edges, then cluster edges by a shared-context similarity and select the optimal partition granularity
-    via a local density objective, so that vertex memberships are recovered as the union of incident-edge
-    memberships and naturally overlap.
+  abstract_form: 'Re-index the fundamental unit of a partition from vertices of a
+    relational structure to its edges, then cluster edges by a shared-context similarity
+    and select the optimal partition granularity via a local density objective, so
+    that vertex memberships are recovered as the union of incident-edge memberships
+    and naturally overlap.
 
     '
-  before_state: 'A relational structure (graph) whose elements (nodes) are known to belong to multiple
-    overlapping groups simultaneously, but any partition-based method forces each element into exactly
-    one group, destroying overlap information and making it impossible to satisfy the internal-vs-external
-    connectivity criterion.
+  before_state: 'A relational structure (graph) whose elements (nodes) are known to
+    belong to multiple overlapping groups simultaneously, but any partition-based
+    method forces each element into exactly one group, destroying overlap information
+    and making it impossible to satisfy the internal-vs-external connectivity criterion.
 
     '
-  obstacle: 'Pervasive overlap violates the fundamental community assumption that a group should have
-    more internal than external connections; a single node-level dendrogram cannot place one node in multiple
-    leaves, so no node-based hierarchy can simultaneously encode all overlapping memberships.
+  obstacle: 'Pervasive overlap violates the fundamental community assumption that
+    a group should have more internal than external connections; a single node-level
+    dendrogram cannot place one node in multiple leaves, so no node-based hierarchy
+    can simultaneously encode all overlapping memberships.
 
     '
-  transformation: '(1) Lift the clustering domain from nodes to edges: each edge becomes a leaf in a new
-    hierarchical structure. (2) Define pairwise edge similarity via Jaccard index on inclusive neighborhoods
-    of the non-shared endpoints, deliberately excluding the shared endpoint to remove degree bias. (3)
-    Build a dendrogram by single-linkage agglomerative clustering on these similarities. (4) Define a
-    partition density objective D that measures per-community link density normalized between tree (D=0)
-    and clique (D=1) baselines, with each term local to its community (no global null model). (5) Cut
-    the dendrogram at the level maximizing D globally. (6) Project memberships back to nodes by union
-    of incident-edge memberships.
+  transformation: '(1) Lift the clustering domain from nodes to edges: each edge becomes
+    a leaf in a new hierarchical structure. (2) Define pairwise edge similarity via
+    Jaccard index on inclusive neighborhoods of the non-shared endpoints, deliberately
+    excluding the shared endpoint to remove degree bias. (3) Build a dendrogram by
+    single-linkage agglomerative clustering on these similarities. (4) Define a partition
+    density objective D that measures per-community link density normalized between
+    tree (D=0) and clique (D=1) baselines, with each term local to its community (no
+    global null model). (5) Cut the dendrogram at the level maximizing D globally.
+    (6) Project memberships back to nodes by union of incident-edge memberships.
 
     '
-  invariant_exploited: 'Edges tend to exist for a single dominant reason (unlike nodes, which serve many
-    roles), so edge-level clustering is less ambiguous than node-level clustering; additionally, the partition
-    density objective is local to each community and therefore free of the resolution limit that plagues
-    global-null-model objectives like modularity.
+  invariant_exploited: 'Edges tend to exist for a single dominant reason (unlike nodes,
+    which serve many roles), so edge-level clustering is less ambiguous than node-level
+    clustering; additionally, the partition density objective is local to each community
+    and therefore free of the resolution limit that plagues global-null-model objectives
+    like modularity.
 
     '
-  cost_paid: 'Pairwise similarity computation over all connected edge pairs (O(sum of k^2 for degree-k
-    nodes)); single-linkage clustering is O(E^2 log E) in the worst case; the method requires that edges
-    share at least one node to be comparable, so isolated or very low-degree edges cannot be clustered;
-    the partition density D_c has a minimum of -2/3 (two disconnected edges), so very sparse communities
+  cost_paid: 'Pairwise similarity computation over all connected edge pairs (O(sum
+    of k^2 for degree-k nodes)); single-linkage clustering is O(E^2 log E) in the
+    worst case; the method requires that edges share at least one node to be comparable,
+    so isolated or very low-degree edges cannot be clustered; the partition density
+    D_c has a minimum of -2/3 (two disconnected edges), so very sparse communities
     yield negative contributions.
 
     '
   preconditions:
-  - The relational structure must be a graph (or hypergraph reducible to pairwise edges) where edges sharing
-    a node are meaningful pairs
-  - Inclusive neighborhoods (closed neighborhoods) must be well-defined and non-trivial for similarity
-    computation
-  - The network must contain enough connected edge pairs (edges sharing nodes) to form a connected dendrogram
+  - The relational structure must be a graph (or hypergraph reducible to pairwise
+    edges) where edges sharing a node are meaningful pairs
+  - Inclusive neighborhoods (closed neighborhoods) must be well-defined and non-trivial
+    for similarity computation
+  - The network must contain enough connected edge pairs (edges sharing nodes) to
+    form a connected dendrogram
   failure_modes:
-  - In networks where most edges are isolated (no shared nodes), the similarity graph is disconnected
-    and the dendrogram is fragmented
-  - When overlap is not pervasive but strictly hierarchical at the node level, the edge-based reformulation
-    adds complexity without benefit over direct node clustering
-  - The partition density objective may have multiple local maxima in pathological cases, though a single
-    global maximum is observed in almost all practical networks
-  - Degree heterogeneity can bias similarity if the keystone-exclusion step is omitted, reintroducing
-    the degree bias the method was designed to avoid
+  - In networks where most edges are isolated (no shared nodes), the similarity graph
+    is disconnected and the dendrogram is fragmented
+  - When overlap is not pervasive but strictly hierarchical at the node level, the
+    edge-based reformulation adds complexity without benefit over direct node clustering
+  - The partition density objective may have multiple local maxima in pathological
+    cases, though a single global maximum is observed in almost all practical networks
+  - Degree heterogeneity can bias similarity if the keystone-exclusion step is omitted,
+    reintroducing the degree bias the method was designed to avoid
 sources:
 - id: ARXIV-0903.3178
   title: Link communities reveal multiscale complexity in networks
@@ -182,6 +197,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

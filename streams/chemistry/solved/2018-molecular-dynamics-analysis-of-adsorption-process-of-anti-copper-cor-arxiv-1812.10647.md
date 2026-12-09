@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1812.10647
 kind: solved_problem
-title: Molecular dynamics analysis of adsorption process of anti-copper-corrosion additives to the copper
-  surface
+title: Molecular dynamics analysis of adsorption process of anti-copper-corrosion
+  additives to the copper surface
 year: 2018
 streams:
 - chemistry
@@ -13,158 +13,174 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 140cc060aa8c26d70ec395caa3b934da382dbefecf0a705ed29a8be1809aa0f6
-one_sentence_insight: BTA anti-corrosion molecules selectively lock onto bare metallic copper but not
-  pre-existing copper oxide because dynamic charge transfer from neutral Cu atoms to BTA nitrogen creates
-  a chemical bonding driving force absent on already-polarized.
-the_trick: ReaxFF molecular dynamics computes atomic charges on the fly during bond formation and cleavage,
-  so when neutral Cu atoms interact with BTA nitrogen they become polarized and pull BTA in chemically,
-  while pre-polarized Cu₂O atoms cannot donate charge and instead repel BTA through N–O electrostatic
-  repulsion. A hybrid Cu/Cu₂O slab lets surface-diffusing BTA molecules migrate from the oxide region
-  to the metallic region where this charge-transfer lock-in occurs, producing a five-fold selectivity
-  ratio observable only when charges are dynamic.
-counterfactual: Without ReaxFF's dynamic charge computation, a fixed-charge force field would assign static
-  partial charges to Cu atoms and miss the critical charge-transfer step that drives selective chemical
-  adsorption on bare copper, making the five-fold selectivity invisible. DFT alone could compute static
-  slab–molecule interactions but could not simulate the time-evolving many-molecule ensemble dynamics
-  needed to observe surface diffusion and cooperative adsorption.
+one_sentence_insight: BTA anti-corrosion molecules selectively lock onto bare metallic
+  copper but not pre-existing copper oxide because dynamic charge transfer from neutral
+  Cu atoms to BTA nitrogen creates a chemical bonding driving force absent on already-polarized.
+the_trick: ReaxFF molecular dynamics computes atomic charges on the fly during bond
+  formation and cleavage, so when neutral Cu atoms interact with BTA nitrogen they
+  become polarized and pull BTA in chemically, while pre-polarized Cu₂O atoms cannot
+  donate charge and instead repel BTA through N–O electrostatic repulsion. A hybrid
+  Cu/Cu₂O slab lets surface-diffusing BTA molecules migrate from the oxide region
+  to the metallic region where this charge-transfer lock-in occurs, producing a five-fold
+  selectivity ratio observable only when charges are dynamic.
+counterfactual: Without ReaxFF's dynamic charge computation, a fixed-charge force
+  field would assign static partial charges to Cu atoms and miss the critical charge-transfer
+  step that drives selective chemical adsorption on bare copper, making the five-fold
+  selectivity invisible. DFT alone could compute static slab–molecule interactions
+  but could not simulate the time-evolving many-molecule ensemble dynamics needed
+  to observe surface diffusion and cooperative adsorption.
 enabling_conditions:
-- ReaxFF parameterization covering Cu, Cu₂O, and organic BTA molecules with bond-order-dependent dynamic
-  charge equilibration (Hu et al. 2015 parameters)
-- Hybrid Cu/Cu₂O slab geometry that exposes both metallic and oxidized copper regions in a single simulation
-  domain
-- Sufficient simulation length (3,000,000 steps at 0.1 fs = 300 ps) to capture surface diffusion timescales
-  and cooperative adsorption
-- Nose-Hoover thermostat at 300 K maintaining realistic thermal conditions for BTA mobility and desorption
+- ReaxFF parameterization covering Cu, Cu₂O, and organic BTA molecules with bond-order-dependent
+  dynamic charge equilibration (Hu et al. 2015 parameters)
+- Hybrid Cu/Cu₂O slab geometry that exposes both metallic and oxidized copper regions
+  in a single simulation domain
+- Sufficient simulation length (3,000,000 steps at 0.1 fs = 300 ps) to capture surface
+  diffusion timescales and cooperative adsorption
+- Nose-Hoover thermostat at 300 K maintaining realistic thermal conditions for BTA
+  mobility and desorption
 problem_structure:
-  objects: A heterogeneous solid slab (metallic Cu region adjacent to Cu₂O region) and an ensemble of
-    60 BTA (C₆H₅N₃) molecules in vacuum above the slab, with atoms carrying dynamic partial charges computed
-    by ReaxFF charge equilibration at each timestep.
-  unknown: The spatial distribution, orientation, and adsorption type (physical vs. chemical) of BTA molecules
-    across the two surface regions as a function of simulation time, and the charge-transfer mechanism
-    driving selectivity.
-  constraints: BTA molecules must conserve mass and cannot penetrate the solid slab; charge equilibration
-    must remain physically consistent with ReaxFF parameterization; the system is at 300 K in vacuum with
-    no solvent or electrolyte; the Cu₂O surface Cu atoms are pre-polarized (already partially oxidized)
-    while metallic Cu atoms start neutral.
-  objective: Identify and quantify the preferential adsorption selectivity of BTA on metallic Cu versus
-    Cu₂O, and determine the molecular-level charge-transfer mechanism responsible for the observed five-fold
-    ratio.
-  regime: Finite-temperature (300 K) classical molecular dynamics with reactive bond-order potentials;
-    many-molecule ensemble (60 BTA) on a heterogeneous metal/oxide surface; sub-nanosecond to picosecond
-    timescales where surface diffusion and initial adsorption dominate.
-  invariants: Total number of BTA molecules is conserved; total charge of the system is conserved; the
-    Cu/Cu₂O slab boundary geometry is fixed; the ReaxFF force field parameters and charge equilibration
-    scheme remain constant throughout the simulation.
+  objects: A heterogeneous solid slab (metallic Cu region adjacent to Cu₂O region)
+    and an ensemble of 60 BTA (C₆H₅N₃) molecules in vacuum above the slab, with atoms
+    carrying dynamic partial charges computed by ReaxFF charge equilibration at each
+    timestep.
+  unknown: The spatial distribution, orientation, and adsorption type (physical vs.
+    chemical) of BTA molecules across the two surface regions as a function of simulation
+    time, and the charge-transfer mechanism driving selectivity.
+  constraints: BTA molecules must conserve mass and cannot penetrate the solid slab;
+    charge equilibration must remain physically consistent with ReaxFF parameterization;
+    the system is at 300 K in vacuum with no solvent or electrolyte; the Cu₂O surface
+    Cu atoms are pre-polarized (already partially oxidized) while metallic Cu atoms
+    start neutral.
+  objective: Identify and quantify the preferential adsorption selectivity of BTA
+    on metallic Cu versus Cu₂O, and determine the molecular-level charge-transfer
+    mechanism responsible for the observed five-fold ratio.
+  regime: Finite-temperature (300 K) classical molecular dynamics with reactive bond-order
+    potentials; many-molecule ensemble (60 BTA) on a heterogeneous metal/oxide surface;
+    sub-nanosecond to picosecond timescales where surface diffusion and initial adsorption
+    dominate.
+  invariants: Total number of BTA molecules is conserved; total charge of the system
+    is conserved; the Cu/Cu₂O slab boundary geometry is fixed; the ReaxFF force field
+    parameters and charge equilibration scheme remain constant throughout the simulation.
 failed_attempts:
-- approach: Molecular orbital (MO) simulations computing partial charges, dipole moments, and HOMO-LUMO
-    gaps for single BTA molecules
+- approach: Molecular orbital (MO) simulations computing partial charges, dipole moments,
+    and HOMO-LUMO gaps for single BTA molecules
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: MO simulations treated only isolated single BTA molecules and could not capture surface
-    adsorption dynamics, collective ensemble behavior, or the time-evolving interaction between many additive
-    molecules and a heterogeneous metal/oxide surface.
+  why_it_failed: MO simulations treated only isolated single BTA molecules and could
+    not capture surface adsorption dynamics, collective ensemble behavior, or the
+    time-evolving interaction between many additive molecules and a heterogeneous
+    metal/oxide surface.
   span: s:007
-- approach: Monte Carlo simulations with classical force fields using fixed partial charges to study binding
-    energies
+- approach: Monte Carlo simulations with classical force fields using fixed partial
+    charges to study binding energies
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Fixed partial charges in classical force fields could not model electron transfer between
-    the solid surface and the BTA molecule, which the authors identify as the critical mechanism driving
-    selective chemical adsorption on metallic copper versus pre-polarized copper oxide.
+  why_it_failed: Fixed partial charges in classical force fields could not model electron
+    transfer between the solid surface and the BTA molecule, which the authors identify
+    as the critical mechanism driving selective chemical adsorption on metallic copper
+    versus pre-polarized copper oxide.
   span: s:007
 - approach: DFT calculations of static slab–molecule interactions for single BTA molecules
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: DFT was limited to static structures of single molecules and could not handle the time-evolving
-    ensemble dynamics, bond formation and cleavage, or the many-molecule surface diffusion and cooperative
-    adsorption processes needed to observe selective adsorption on a heterogeneous surface.
+  why_it_failed: DFT was limited to static structures of single molecules and could
+    not handle the time-evolving ensemble dynamics, bond formation and cleavage, or
+    the many-molecule surface diffusion and cooperative adsorption processes needed
+    to observe selective adsorption on a heterogeneous surface.
   span: s:007
 operator_interface:
   requires:
-  - A heterogeneous substrate with at least two regions whose electronic pre-polarization state differs
-    (one region with mobile/unbound charge carriers, one with already-transferred charges)
-  - A many-body interaction model capable of computing atomic charges self-consistently at each time step
-    (not fixed partial charges)
-  - A molecular species with at least one atom whose charge state is sensitive to the local electronic
-    environment of the substrate
-  - Sufficient simulation time for surface diffusion to redistribute adsorbates between regions
+  - A heterogeneous substrate with at least two regions whose electronic pre-polarization
+    state differs (one region with mobile/unbound charge carriers, one with already-transferred
+    charges)
+  - A many-body interaction model capable of computing atomic charges self-consistently
+    at each time step (not fixed partial charges)
+  - A molecular species with at least one atom whose charge state is sensitive to
+    the local electronic environment of the substrate
+  - Sufficient simulation time for surface diffusion to redistribute adsorbates between
+    regions
   produces:
-  - Selective accumulation of adsorbates on the region with available charge-transfer capacity, quantified
-    as a ratio of adsorbate densities between regions
-  - A self-amplifying adsorption front driven by charge-transfer-induced dipole changes that enhance further
-    adsorption
-  - Orientational ordering of adsorbed molecules distinguishable by an order parameter computed from molecular-axis-to-surface-normal
-    angles
+  - Selective accumulation of adsorbates on the region with available charge-transfer
+    capacity, quantified as a ratio of adsorbate densities between regions
+  - A self-amplifying adsorption front driven by charge-transfer-induced dipole changes
+    that enhance further adsorption
+  - Orientational ordering of adsorbed molecules distinguishable by an order parameter
+    computed from molecular-axis-to-surface-normal angles
   conflicts_with:
-  - Substrates where all regions have uniform electronic pre-polarization (no differential charge-transfer
-    capacity), eliminating selectivity
-  - Adsorbate species lacking charge-acceptor or charge-donor atoms, making charge-transfer-driven chemical
-    bonding impossible
-  - Simulation conditions (e.g., explicit solvent with competing charge-screening ions) that suppress
-    or screen the charge-transfer mechanism
+  - Substrates where all regions have uniform electronic pre-polarization (no differential
+    charge-transfer capacity), eliminating selectivity
+  - Adsorbate species lacking charge-acceptor or charge-donor atoms, making charge-transfer-driven
+    chemical bonding impossible
+  - Simulation conditions (e.g., explicit solvent with competing charge-screening
+    ions) that suppress or screen the charge-transfer mechanism
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'A many-particle system with dynamically evolving charge distributions is driven by interfacial
-    charge transfer toward a lower-energy adsorption configuration, where particles selectively accumulate
-    on substrate regions that offer unoccupied charge-accepting capacity, creating a self-amplifying cooperative
-    binding front.
+  abstract_form: 'A many-particle system with dynamically evolving charge distributions
+    is driven by interfacial charge transfer toward a lower-energy adsorption configuration,
+    where particles selectively accumulate on substrate regions that offer unoccupied
+    charge-accepting capacity, creating a self-amplifying cooperative binding front.
 
     '
-  before_state: 'A heterogeneous substrate with two or more surface regions possessing different electronic
-    pre-polarization states (one region with neutral, charge-accepting atoms; another with already-polarized
-    atoms) is exposed to a dilute ensemble of mobile adsorbate molecules distributed randomly above the
-    surface.
+  before_state: 'A heterogeneous substrate with two or more surface regions possessing
+    different electronic pre-polarization states (one region with neutral, charge-accepting
+    atoms; another with already-polarized atoms) is exposed to a dilute ensemble of
+    mobile adsorbate molecules distributed randomly above the surface.
 
     '
-  obstacle: 'Fixed-charge interaction models cannot distinguish between surface regions because they assign
-    static partial charges independent of local electronic environment; the charge-transfer energy gain
-    — the dominant driving force for selective binding — is invisible, so adsorbates distribute uniformly
-    rather than concentrating on the reactive region.
+  obstacle: 'Fixed-charge interaction models cannot distinguish between surface regions
+    because they assign static partial charges independent of local electronic environment;
+    the charge-transfer energy gain — the dominant driving force for selective binding
+    — is invisible, so adsorbates distribute uniformly rather than concentrating on
+    the reactive region.
 
     '
-  transformation: 'Replace fixed partial charges with a self-consistent dynamic charge equilibration scheme
-    that recomputes atomic charges at every time step based on instantaneous atomic environments; run
-    many-body molecular dynamics so that (1) charge transfer from neutral substrate atoms to adsorbate
-    acceptor atoms creates a local dipole, (2) the induced dipole lowers the adsorption energy for neighboring
-    molecules, and (3) surface diffusion transports physisorbed molecules from the inert region to the
-    reactive region where chemical bonding locks them in, minimizing the total interfacial energy.
+  transformation: 'Replace fixed partial charges with a self-consistent dynamic charge
+    equilibration scheme that recomputes atomic charges at every time step based on
+    instantaneous atomic environments; run many-body molecular dynamics so that (1)
+    charge transfer from neutral substrate atoms to adsorbate acceptor atoms creates
+    a local dipole, (2) the induced dipole lowers the adsorption energy for neighboring
+    molecules, and (3) surface diffusion transports physisorbed molecules from the
+    inert region to the reactive region where chemical bonding locks them in, minimizing
+    the total interfacial energy.
 
     '
-  invariant_exploited: 'The asymmetry in electronic pre-polarization between substrate regions is preserved
-    throughout the simulation: atoms in the neutral region remain charge-accepting until locally saturated,
-    while atoms in the pre-polarized region cannot accept additional charge. This persistent asymmetry
-    in charge-acceptance capacity is the invariant that drives directional mass transport of adsorbates.
+  invariant_exploited: 'The asymmetry in electronic pre-polarization between substrate
+    regions is preserved throughout the simulation: atoms in the neutral region remain
+    charge-accepting until locally saturated, while atoms in the pre-polarized region
+    cannot accept additional charge. This persistent asymmetry in charge-acceptance
+    capacity is the invariant that drives directional mass transport of adsorbates.
 
     '
-  cost_paid: 'Each time step requires solving a charge-equilibration system across all atoms (O(N^2)–O(N^3)
-    depending on implementation), making the simulation orders of magnitude more expensive per step than
-    fixed-charge MD; accuracy is bounded by the quality of the parameterization against reference quantum-chemical
-    data; the simulation is restricted to vacuum or simplified environments, omitting solvent screening
-    and pH-dependent charge landscapes.
+  cost_paid: 'Each time step requires solving a charge-equilibration system across
+    all atoms (O(N^2)–O(N^3) depending on implementation), making the simulation orders
+    of magnitude more expensive per step than fixed-charge MD; accuracy is bounded
+    by the quality of the parameterization against reference quantum-chemical data;
+    the simulation is restricted to vacuum or simplified environments, omitting solvent
+    screening and pH-dependent charge landscapes.
 
     '
   preconditions:
-  - The substrate must have at least two regions with measurably different electronic pre-polarization
-    states (e.g., metallic vs. oxidized).
-  - The adsorbate must contain atoms with significant electron affinity or donor capacity relative to
-    the substrate's charge state.
-  - The interaction model must support bond formation and cleavage (reactive potential) and dynamic charge
-    computation.
-  - The simulation timescale must be long enough for surface diffusion to redistribute adsorbates between
-    regions.
+  - The substrate must have at least two regions with measurably different electronic
+    pre-polarization states (e.g., metallic vs. oxidized).
+  - The adsorbate must contain atoms with significant electron affinity or donor capacity
+    relative to the substrate's charge state.
+  - The interaction model must support bond formation and cleavage (reactive potential)
+    and dynamic charge computation.
+  - The simulation timescale must be long enough for surface diffusion to redistribute
+    adsorbates between regions.
   failure_modes:
-  - If both substrate regions have identical electronic pre-polarization, charge-transfer selectivity
-    vanishes and adsorbates distribute uniformly.
-  - If the adsorbate lacks charge-acceptor or charge-donor atoms, only weak physisorption occurs and no
-    selective chemical bonding emerges.
-  - In the presence of a strongly screening medium (e.g., electrolyte), charge transfer is screened and
-    the cooperative amplification mechanism is suppressed.
-  - If the reactive potential's parameterization is inaccurate for the specific element–molecule combinations,
-    charge distributions and binding energies may be qualitatively wrong.
+  - If both substrate regions have identical electronic pre-polarization, charge-transfer
+    selectivity vanishes and adsorbates distribute uniformly.
+  - If the adsorbate lacks charge-acceptor or charge-donor atoms, only weak physisorption
+    occurs and no selective chemical bonding emerges.
+  - In the presence of a strongly screening medium (e.g., electrolyte), charge transfer
+    is screened and the cooperative amplification mechanism is suppressed.
+  - If the reactive potential's parameterization is inaccurate for the specific element–molecule
+    combinations, charge distributions and binding energies may be qualitatively wrong.
 sources:
 - id: ARXIV-1812.10647
-  title: Molecular dynamics analysis of adsorption process of anti-copper-corrosion additives to the copper
-    surface
+  title: Molecular dynamics analysis of adsorption process of anti-copper-corrosion
+    additives to the copper surface
   url: https://arxiv.org/abs/1812.10647
 solves:
 - P-molecular-dynamics-analysis-of-adsorption-process-of-ant
@@ -209,6 +225,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

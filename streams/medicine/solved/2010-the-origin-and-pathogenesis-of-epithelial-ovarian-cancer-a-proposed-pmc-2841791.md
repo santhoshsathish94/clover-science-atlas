@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-2841791
 kind: solved_problem
-title: 'The Origin and Pathogenesis of Epithelial Ovarian Cancer: A Proposed Unifying Theory'
+title: 'The Origin and Pathogenesis of Epithelial Ovarian Cancer: A Proposed Unifying
+  Theory'
 year: 2010
 streams:
 - medicine
@@ -12,144 +13,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 600dda0ccbfdc01cf5c092f4cd5e3bbc3c2e0e5ed7a7b9be4a058e3c5006f9a8
-one_sentence_insight: Most ovarian cancers actually start in the fallopian tube or endometrium, not the
-  ovary, splitting into two mechanistically distinct types requiring different treatments.
-the_trick: The dualistic model separates epithelial ovarian cancer into Type I (slow-growing, KRAS/BRAF-driven,
-  arising from known precursors like borderline tumors) and Type II (aggressive, TP53-driven, originating
-  as serous tubal intraepithelial carcinoma in the fallopian tube fimbriae). This reframing redirects
-  attention from the ovarian surface to the fallopian tube, where STIC lesions and p53 signatures — the
-  true earliest precursors — were finally identified in approximately 70% of sporadic high-grade serous
-  cases.
-counterfactual: Without the dualistic split, researchers would have continued searching for ovarian-surface
-  precursors that do not exist, comparing carcinoma gene expression to mesothelial controls instead of
-  fallopian tube epithelium, and designing screening biomarkers for the wrong tissue entirely.
+one_sentence_insight: Most ovarian cancers actually start in the fallopian tube or
+  endometrium, not the ovary, splitting into two mechanistically distinct types requiring
+  different treatments.
+the_trick: The dualistic model separates epithelial ovarian cancer into Type I (slow-growing,
+  KRAS/BRAF-driven, arising from known precursors like borderline tumors) and Type
+  II (aggressive, TP53-driven, originating as serous tubal intraepithelial carcinoma
+  in the fallopian tube fimbriae). This reframing redirects attention from the ovarian
+  surface to the fallopian tube, where STIC lesions and p53 signatures — the true
+  earliest precursors — were finally identified in approximately 70% of sporadic high-grade
+  serous cases.
+counterfactual: Without the dualistic split, researchers would have continued searching
+  for ovarian-surface precursors that do not exist, comparing carcinoma gene expression
+  to mesothelial controls instead of fallopian tube epithelium, and designing screening
+  biomarkers for the wrong tissue entirely.
 enabling_conditions:
-- Recognition that epithelial ovarian cancer is a heterogeneous group of diseases, not a single entity
-- Systematic careful examination of fallopian tubes (previously neglected) in high-grade serous carcinoma
-  cases
-- Availability of molecular genetic profiling (TP53, KRAS, BRAF, PTEN, PIK3CA mutation status) to distinguish
-  tumor subtypes
-- Identification of p53 signatures and γ-H2AX expression in benign tubal epithelium as earliest molecular
-  events
-- Understanding of ovulation mechanics — fimbrial contact with ruptured ovarian surface enabling tubal
-  cell implantation
+- Recognition that epithelial ovarian cancer is a heterogeneous group of diseases,
+  not a single entity
+- Systematic careful examination of fallopian tubes (previously neglected) in high-grade
+  serous carcinoma cases
+- Availability of molecular genetic profiling (TP53, KRAS, BRAF, PTEN, PIK3CA mutation
+  status) to distinguish tumor subtypes
+- Identification of p53 signatures and γ-H2AX expression in benign tubal epithelium
+  as earliest molecular events
+- Understanding of ovulation mechanics — fimbrial contact with ruptured ovarian surface
+  enabling tubal cell implantation
 problem_structure:
-  objects: Epithelial ovarian tumor subtypes (serous, endometrioid, clear cell, mucinous, transitional),
-    their candidate cells of origin (ovarian surface mesothelium, fallopian tube fimbrial epithelium,
-    endometriotic cysts), molecular mutation profiles (TP53, KRAS, BRAF, PTEN, PIK3CA, ERBB2, CTNNB1),
-    and precursor lesions (STICs, borderline tumors, p53 signatures).
-  unknown: The true cell of origin and molecular pathway for each epithelial ovarian cancer subtype, and
-    the mapping from molecular driver profile to tumor type, precursor lesion, and clinical behavior.
-  constraints: Ovarian surface mesothelium bears no histological resemblance to any carcinoma subtype
-    and no metaplastic transition has ever been documented; Type I and Type II tumors are mutually exclusive
-    in their dominant molecular drivers; the fallopian tube was not systematically examined for decades
-    due to cognitive bias.
-  objective: Classify each ovarian cancer into a mechanistically coherent type with a verified cell of
-    origin, distinct molecular pathway, and appropriate screening/prevention/treatment strategy.
-  regime: Clinical-population regime with heterogeneous tumor subtypes; the problem spans molecular genetics
-    (mutation spectra), histopathology (precursor identification), and epidemiology (screening and prevention
-    at population scale).
-  invariants: TP53 mutation frequency and genetic instability are invariant markers of Type II tumors;
-    KRAS/BRAF mutations and genetic stability are invariant markers of Type I tumors; STIC presence in
-    fallopian tube fimbriae is invariant for the Type II origin pathway; retrograde menstruation and endometriosis
-    are invariant precursors for endometrioid and clear cell carcinomas.
+  objects: Epithelial ovarian tumor subtypes (serous, endometrioid, clear cell, mucinous,
+    transitional), their candidate cells of origin (ovarian surface mesothelium, fallopian
+    tube fimbrial epithelium, endometriotic cysts), molecular mutation profiles (TP53,
+    KRAS, BRAF, PTEN, PIK3CA, ERBB2, CTNNB1), and precursor lesions (STICs, borderline
+    tumors, p53 signatures).
+  unknown: The true cell of origin and molecular pathway for each epithelial ovarian
+    cancer subtype, and the mapping from molecular driver profile to tumor type, precursor
+    lesion, and clinical behavior.
+  constraints: Ovarian surface mesothelium bears no histological resemblance to any
+    carcinoma subtype and no metaplastic transition has ever been documented; Type
+    I and Type II tumors are mutually exclusive in their dominant molecular drivers;
+    the fallopian tube was not systematically examined for decades due to cognitive
+    bias.
+  objective: Classify each ovarian cancer into a mechanistically coherent type with
+    a verified cell of origin, distinct molecular pathway, and appropriate screening/prevention/treatment
+    strategy.
+  regime: Clinical-population regime with heterogeneous tumor subtypes; the problem
+    spans molecular genetics (mutation spectra), histopathology (precursor identification),
+    and epidemiology (screening and prevention at population scale).
+  invariants: TP53 mutation frequency and genetic instability are invariant markers
+    of Type II tumors; KRAS/BRAF mutations and genetic stability are invariant markers
+    of Type I tumors; STIC presence in fallopian tube fimbriae is invariant for the
+    Type II origin pathway; retrograde menstruation and endometriosis are invariant
+    precursors for endometrioid and clear cell carcinomas.
 failed_attempts:
-- approach: Ovarian surface epithelium (mesothelium) invagination and metaplastic conversion theory —
-    proposing that mesothelium invaginates into stroma, forms cortical inclusion cysts, undergoes metaplastic
-    conversion to müllerian-type epithelium, and then transforms malignantly.
+- approach: Ovarian surface epithelium (mesothelium) invagination and metaplastic
+    conversion theory — proposing that mesothelium invaginates into stroma, forms
+    cortical inclusion cysts, undergoes metaplastic conversion to müllerian-type epithelium,
+    and then transforms malignantly.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: No well-documented examples of metaplastic transition from mesothelium to müllerian-type
-    epithelium were ever convincingly demonstrated, and the mesothelium bears no histological resemblance
-    to any of the carcinoma types constituting ovarian cancer, making the proposed origin unidentifiable
-    from observable tissue evidence.
+  why_it_failed: No well-documented examples of metaplastic transition from mesothelium
+    to müllerian-type epithelium were ever convincingly demonstrated, and the mesothelium
+    bears no histological resemblance to any of the carcinoma types constituting ovarian
+    cancer, making the proposed origin unidentifiable from observable tissue evidence.
   span: s:009
-- approach: Secondary müllerian system theory — proposing origin from fallopian tube or endometrial tissue
-    without a mechanistic model linking specific precursors to specific tumor subtypes.
+- approach: Secondary müllerian system theory — proposing origin from fallopian tube
+    or endometrial tissue without a mechanistic model linking specific precursors
+    to specific tumor subtypes.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Precursor lesions resembling serous, endometrioid, and clear cell carcinomas were rarely
-    reported in paratubal and paraovarian cysts, and without systematic fallopian tube examination the
-    actual precursors (STICs) remained unobserved until 2001.
+  why_it_failed: Precursor lesions resembling serous, endometrioid, and clear cell
+    carcinomas were rarely reported in paratubal and paraovarian cysts, and without
+    systematic fallopian tube examination the actual precursors (STICs) remained unobserved
+    until 2001.
   span: s:010
-- approach: Treating ovarian cancer as a single undifferentiated disease with uniform screening and treatment
-    strategies.
+- approach: Treating ovarian cancer as a single undifferentiated disease with uniform
+    screening and treatment strategies.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Clear evidence that ovarian cancer comprises a diverse group of tumors with distinct
-    morphologic, molecular genetic, and clinical features was ignored, causing early detection efforts
-    and therapeutic strategies to be largely unsuccessful because they targeted the wrong molecular pathways
-    for each subtype.
+  why_it_failed: Clear evidence that ovarian cancer comprises a diverse group of tumors
+    with distinct morphologic, molecular genetic, and clinical features was ignored,
+    causing early detection efforts and therapeutic strategies to be largely unsuccessful
+    because they targeted the wrong molecular pathways for each subtype.
   span: s:002
 operator_interface:
   requires:
-  - A heterogeneous class of entities previously treated as one monolithic type, with observable molecular
-    or structural features that permit partition into mechanistically distinct subtypes
-  - At least two candidate origin sites or generative mechanisms for the same observable phenotype, enabling
-    competitive discrimination
+  - A heterogeneous class of entities previously treated as one monolithic type, with
+    observable molecular or structural features that permit partition into mechanistically
+    distinct subtypes
+  - At least two candidate origin sites or generative mechanisms for the same observable
+    phenotype, enabling competitive discrimination
   produces:
-  - A partition of the entity class into subtypes with mutually exclusive dominant drivers, each mapped
-    to a distinct origin site and a distinct intervention pathway
-  - Redirection of diagnostic and therapeutic search effort from a single shared target to subtype-specific
-    targets
+  - A partition of the entity class into subtypes with mutually exclusive dominant
+    drivers, each mapped to a distinct origin site and a distinct intervention pathway
+  - Redirection of diagnostic and therapeutic search effort from a single shared target
+    to subtype-specific targets
   conflicts_with:
-  - Subtypes whose dominant molecular drivers overlap or co-occur, violating the assumed mutual exclusivity
-    of the partition
-  - Cases where the true origin site is anatomically inaccessible or obscured by downstream overgrowth,
-    preventing precursor identification
+  - Subtypes whose dominant molecular drivers overlap or co-occur, violating the assumed
+    mutual exclusivity of the partition
+  - Cases where the true origin site is anatomically inaccessible or obscured by downstream
+    overgrowth, preventing precursor identification
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A monolithic problem class exhibiting heterogeneous behavior is partitioned into mechanistically
-    distinct subtypes, each assigned its own origin, driver set, and solution pathway, dissolving the
-    false assumption that a single unified explanation suffices.
+  abstract_form: 'A monolithic problem class exhibiting heterogeneous behavior is
+    partitioned into mechanistically distinct subtypes, each assigned its own origin,
+    driver set, and solution pathway, dissolving the false assumption that a single
+    unified explanation suffices.
 
     '
-  before_state: 'A diverse set of observable phenomena is treated as instances of one disease or problem,
-    with a single assumed origin and a single search strategy applied uniformly, yielding no progress
-    because the search space conflates incompatible mechanisms.
+  before_state: 'A diverse set of observable phenomena is treated as instances of
+    one disease or problem, with a single assumed origin and a single search strategy
+    applied uniformly, yielding no progress because the search space conflates incompatible
+    mechanisms.
 
     '
-  obstacle: 'The dominant hypothesis for the shared origin of all instances is structurally incompatible
-    with the observable features of at least one major subclass, yet the field''s search effort is directed
-    exclusively at that incompatible origin, creating a systematic blind spot where the true origins of
-    the subclass remain unexamined.
+  obstacle: 'The dominant hypothesis for the shared origin of all instances is structurally
+    incompatible with the observable features of at least one major subclass, yet
+    the field''s search effort is directed exclusively at that incompatible origin,
+    creating a systematic blind spot where the true origins of the subclass remain
+    unexamined.
 
     '
-  transformation: 'Partition the entity class along a molecular-genetic axis into two or more subtypes
-    with mutually exclusive dominant drivers; for each subtype, independently trace the causal chain backward
-    to its true origin site; redirect all diagnostic, screening, and therapeutic search effort to the
-    subtype-specific origin and driver.
+  transformation: 'Partition the entity class along a molecular-genetic axis into
+    two or more subtypes with mutually exclusive dominant drivers; for each subtype,
+    independently trace the causal chain backward to its true origin site; redirect
+    all diagnostic, screening, and therapeutic search effort to the subtype-specific
+    origin and driver.
 
     '
-  invariant_exploited: 'Mutual exclusivity of dominant molecular drivers between subtypes — the invariant
-    that each subtype''s characteristic mutations and instability profile are jointly sufficient to classify
-    it and jointly incompatible with the other subtype''s profile, enabling a clean partition.
+  invariant_exploited: 'Mutual exclusivity of dominant molecular drivers between subtypes
+    — the invariant that each subtype''s characteristic mutations and instability
+    profile are jointly sufficient to classify it and jointly incompatible with the
+    other subtype''s profile, enabling a clean partition.
 
     '
-  cost_paid: 'A residual fraction of instances (~30%) does not cleanly fit either subtype''s canonical
-    profile and requires ad hoc explanations (missed precursors, tumor overgrowth, atypical anatomy);
-    the partition is provisional and paradigm-level rather than law-level, requiring ongoing empirical
-    refinement at the boundaries.
+  cost_paid: 'A residual fraction of instances (~30%) does not cleanly fit either
+    subtype''s canonical profile and requires ad hoc explanations (missed precursors,
+    tumor overgrowth, atypical anatomy); the partition is provisional and paradigm-level
+    rather than law-level, requiring ongoing empirical refinement at the boundaries.
 
     '
   preconditions:
-  - Observable molecular or structural features exist that are differentially distributed across the entity
-    class and permit a non-arbitrary partition
-  - At least one candidate origin site for a major subclass has been overlooked due to the dominant hypothesis,
-    making competitive discrimination possible
-  - The subtypes' dominant drivers are sufficiently distinct that a single intervention cannot address
-    both
+  - Observable molecular or structural features exist that are differentially distributed
+    across the entity class and permit a non-arbitrary partition
+  - At least one candidate origin site for a major subclass has been overlooked due
+    to the dominant hypothesis, making competitive discrimination possible
+  - The subtypes' dominant drivers are sufficiently distinct that a single intervention
+    cannot address both
   failure_modes:
-  - A subclass exists whose features are high-grade in presentation yet molecularly stable (Type I profile),
-    violating the assumed correlation between genetic instability and aggressiveness and blurring the
-    partition boundary
-  - The true origin site for a subclass is anatomically inaccessible or routinely obscured by tumor overgrowth,
-    preventing precursor identification and leaving the partition incomplete
-  - Co-occurrence of dominant drivers from different subtypes in the same instance violates mutual exclusivity
-    and forces ambiguous classification
+  - A subclass exists whose features are high-grade in presentation yet molecularly
+    stable (Type I profile), violating the assumed correlation between genetic instability
+    and aggressiveness and blurring the partition boundary
+  - The true origin site for a subclass is anatomically inaccessible or routinely
+    obscured by tumor overgrowth, preventing precursor identification and leaving
+    the partition incomplete
+  - Co-occurrence of dominant drivers from different subtypes in the same instance
+    violates mutual exclusivity and forces ambiguous classification
 sources:
 - id: PMC-2841791
-  title: 'The Origin and Pathogenesis of Epithelial Ovarian Cancer: A Proposed Unifying Theory'
+  title: 'The Origin and Pathogenesis of Epithelial Ovarian Cancer: A Proposed Unifying
+    Theory'
   url: https://doi.org/10.1097/pas.0b013e3181cf3d79
 solves:
 - P-the-origin-and-pathogenesis-of-epithelial-ovarian-cancer
@@ -191,6 +212,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

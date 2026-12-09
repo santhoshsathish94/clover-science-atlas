@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-9270362
 kind: solved_problem
-title: dia-PASEF data analysis using FragPipe and DIA-NN for deep proteomics of low sample amounts
+title: dia-PASEF data analysis using FragPipe and DIA-NN for deep proteomics of low
+  sample amounts
 year: 2022
 streams:
 - chemistry
@@ -12,134 +13,150 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 1419486e822d5fe2b96ae3670b3167f1c66274e49ed46850f37509a7ee2e845b
-one_sentence_insight: Narrow 2D peak-picking in the (1/K0 × m/z) space with ion mobility-consistent neural-network
-  scoring boosts dia-PASEF proteomic depth by up to 83%.
-the_trick: DIA-NN scans a narrow 2D window in the (1/K0 × m/z) plane to find local maxima, then extracts
-  chromatograms using tight mass and ion mobility thresholds centered on predicted values, discarding
-  interfering co-eluting signals before they reach the neural-network classifier. FragPipe generates spectral
-  libraries with lowess-aligned retention times and ion mobility values across fractionated runs, ensuring
-  precursor matching is calibrated to the reference run.
-counterfactual: Without 2D peak-picking, profile-based extraction integrates interfering signals from
-  co-fragmented peptides across broad ion mobility windows, degrading sensitivity and specificity especially
-  in fast gradients where retention-time separation is limited. The neural network then receives corrupted
-  quality scores, capping protein identification depth well below what the instrument's clean dia-PASEF
-  spectra could support.
+one_sentence_insight: Narrow 2D peak-picking in the (1/K0 × m/z) space with ion mobility-consistent
+  neural-network scoring boosts dia-PASEF proteomic depth by up to 83%.
+the_trick: DIA-NN scans a narrow 2D window in the (1/K0 × m/z) plane to find local
+  maxima, then extracts chromatograms using tight mass and ion mobility thresholds
+  centered on predicted values, discarding interfering co-eluting signals before they
+  reach the neural-network classifier. FragPipe generates spectral libraries with
+  lowess-aligned retention times and ion mobility values across fractionated runs,
+  ensuring precursor matching is calibrated to the reference run.
+counterfactual: Without 2D peak-picking, profile-based extraction integrates interfering
+  signals from co-fragmented peptides across broad ion mobility windows, degrading
+  sensitivity and specificity especially in fast gradients where retention-time separation
+  is limited. The neural network then receives corrupted quality scores, capping protein
+  identification depth well below what the instrument's clean dia-PASEF spectra could
+  support.
 enabling_conditions:
-- timsTOF Pro instrument providing trapped ion mobility separation (PASEF) that stacks precursor isolation
-  windows in the ion mobility dimension
-- DIA-NN neural-network classifier architecture capable of consuming ion mobility-consistent quality scores
-- FragPipe pipeline with MSFragger, Philosopher, and EasyPQP for generating spectral libraries with aligned
-  retention times and ion mobility values
-- Low sample amounts (10–200 ng HeLa digest) where interference from co-eluting peptides is proportionally
-  more damaging
+- timsTOF Pro instrument providing trapped ion mobility separation (PASEF) that stacks
+  precursor isolation windows in the ion mobility dimension
+- DIA-NN neural-network classifier architecture capable of consuming ion mobility-consistent
+  quality scores
+- FragPipe pipeline with MSFragger, Philosopher, and EasyPQP for generating spectral
+  libraries with aligned retention times and ion mobility values
+- Low sample amounts (10–200 ng HeLa digest) where interference from co-eluting peptides
+  is proportionally more damaging
 problem_structure:
-  objects: 2D mass-spectrometry spectra indexed by (1/K0 ion mobility × m/z mass-to-charge ratio), each
-    containing peaks from co-eluting peptide fragments; spectral libraries of precursor and fragment ions
-    with predicted retention times and ion mobility values.
-  unknown: The set of true peptide-spectrum matches (precursor identity, charge, retention time, and ion
-    mobility) and their quantitative abundances across runs.
-  constraints: Fast chromatographic gradients (5.6–21 min) limit peak capacity and increase co-elution;
-    ion mobility separation provides an orthogonal dimension but requires tight gating to exploit; spectral
-    library values must be aligned across fractionated runs via lowess regression; FDR must be controlled
-    at 1% protein and peptide level.
-  objective: Maximize the number of confidently identified and quantified proteins from low sample amounts
-    under fast gradients while maintaining FDR ≤ 1%.
-  regime: Low-input proteomics (10–200 ng HeLa digest) with fast microflow or nanoflow gradients on timsTOF
-    Pro instruments; sample amounts and gradient speeds are at the lower bound where signal-to-interference
-    ratio becomes the limiting factor.
-  invariants: Each true peptide fragment has a consistent ion mobility (1/K0) value across its elution
-    profile and across runs (after alignment); fragment ion signals from the same precursor co-elute with
-    correlated chromatographic profiles; the mass-to-charge axis is calibrated and stable within a run.
+  objects: 2D mass-spectrometry spectra indexed by (1/K0 ion mobility × m/z mass-to-charge
+    ratio), each containing peaks from co-eluting peptide fragments; spectral libraries
+    of precursor and fragment ions with predicted retention times and ion mobility
+    values.
+  unknown: The set of true peptide-spectrum matches (precursor identity, charge, retention
+    time, and ion mobility) and their quantitative abundances across runs.
+  constraints: Fast chromatographic gradients (5.6–21 min) limit peak capacity and
+    increase co-elution; ion mobility separation provides an orthogonal dimension
+    but requires tight gating to exploit; spectral library values must be aligned
+    across fractionated runs via lowess regression; FDR must be controlled at 1% protein
+    and peptide level.
+  objective: Maximize the number of confidently identified and quantified proteins
+    from low sample amounts under fast gradients while maintaining FDR ≤ 1%.
+  regime: Low-input proteomics (10–200 ng HeLa digest) with fast microflow or nanoflow
+    gradients on timsTOF Pro instruments; sample amounts and gradient speeds are at
+    the lower bound where signal-to-interference ratio becomes the limiting factor.
+  invariants: Each true peptide fragment has a consistent ion mobility (1/K0) value
+    across its elution profile and across runs (after alignment); fragment ion signals
+    from the same precursor co-elute with correlated chromatographic profiles; the
+    mass-to-charge axis is calibrated and stable within a run.
 failed_attempts:
 - approach: OpenSWATH Mobi-DIK direct profile ion mobility extraction without 2D peak-picking
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Mobi-DIK extracted profile ion mobility data directly without exploiting the 2D structure,
-    integrating signals across broad ion mobility windows and admitting interference from co-fragmented
-    peptides that would otherwise be separable in the 1/K0 dimension, which corrupted peptide-spectrum
-    match quality scores fed to downstream classifiers.
+  why_it_failed: Mobi-DIK extracted profile ion mobility data directly without exploiting
+    the 2D structure, integrating signals across broad ion mobility windows and admitting
+    interference from co-fragmented peptides that would otherwise be separable in
+    the 1/K0 dimension, which corrupted peptide-spectrum match quality scores fed
+    to downstream classifiers.
   span: s:009
-- approach: Spectral libraries generated without retention-time and ion mobility alignment across fractionated
-    runs
+- approach: Spectral libraries generated without retention-time and ion mobility alignment
+    across fractionated runs
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Libraries generated without lowess-aligned retention times and ion mobility values across
-    fractionated PASEF runs led to suboptimal precursor matching, because predicted values drifted relative
-    to the reference run and could not be used for tight gating during chromatogram extraction.
+  why_it_failed: Libraries generated without lowess-aligned retention times and ion
+    mobility values across fractionated PASEF runs led to suboptimal precursor matching,
+    because predicted values drifted relative to the reference run and could not be
+    used for tight gating during chromatogram extraction.
   span: s:012
 operator_interface:
   requires:
-  - A two-dimensional signal space (spectral × mobility) where each target entity occupies a tight, predictable
-    region in both dimensions
-  - Reference library of expected entity coordinates (peak positions, widths, and cross-feature consistency
-    profiles) from a prior high-quality run
-  - Sufficient per-entity feature count (≥2 independent features per entity) to enable consistency-based
-    scoring
+  - A two-dimensional signal space (spectral × mobility) where each target entity
+    occupies a tight, predictable region in both dimensions
+  - Reference library of expected entity coordinates (peak positions, widths, and
+    cross-feature consistency profiles) from a prior high-quality run
+  - Sufficient per-entity feature count (≥2 independent features per entity) to enable
+    consistency-based scoring
   produces:
-  - A set of entity identifications with quality scores reflecting multi-dimensional coordinate agreement
-    against reference values
-  - Interference-suppressed chromatographic traces where only signals within tight 2D gating windows are
-    retained
+  - A set of entity identifications with quality scores reflecting multi-dimensional
+    coordinate agreement against reference values
+  - Interference-suppressed chromatographic traces where only signals within tight
+    2D gating windows are retained
   conflicts_with:
-  - Acquisition schemes where the second dimension has very different resolution or ramp characteristics
-    than the calibration run, invalidating the fixed window size
-  - Targets whose second-dimension coordinate drifts unpredictably beyond the calibrated tolerance window
+  - Acquisition schemes where the second dimension has very different resolution or
+    ramp characteristics than the calibration run, invalidating the fixed window size
+  - Targets whose second-dimension coordinate drifts unpredictably beyond the calibrated
+    tolerance window
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'A narrow-window 2D peak-picking operator that projects a dense two-dimensional signal
-    space onto a sparse set of local maxima satisfying a weighted deviation threshold, then scores each
-    candidate by multi-feature coordinate consistency against a reference library, suppressing off-manifold
-    interference before classification.
+  abstract_form: 'A narrow-window 2D peak-picking operator that projects a dense two-dimensional
+    signal space onto a sparse set of local maxima satisfying a weighted deviation
+    threshold, then scores each candidate by multi-feature coordinate consistency
+    against a reference library, suppressing off-manifold interference before classification.
 
     '
-  before_state: 'A dense two-dimensional signal space (spectral axis × mobility axis) where each target
-    entity occupies a tight region, but broad extraction windows integrate signals from many co-located
-    non-target entities, producing high interference and degraded signal-to-noise in downstream scoring.
+  before_state: 'A dense two-dimensional signal space (spectral axis × mobility axis)
+    where each target entity occupies a tight region, but broad extraction windows
+    integrate signals from many co-located non-target entities, producing high interference
+    and degraded signal-to-noise in downstream scoring.
 
     '
-  obstacle: 'Broad extraction windows in the second dimension admit interference from co-eluting non-target
-    entities that are separable in the 2D space but are summed together by profile-based extraction, corrupting
-    quality scores fed to downstream classifiers and capping identification depth—especially under fast
-    acquisition where first-dimension separation is compressed.
+  obstacle: 'Broad extraction windows in the second dimension admit interference from
+    co-eluting non-target entities that are separable in the 2D space but are summed
+    together by profile-based extraction, corrupting quality scores fed to downstream
+    classifiers and capping identification depth—especially under fast acquisition
+    where first-dimension separation is compressed.
 
     '
-  transformation: '(1) Scan the 2D space with a narrow window defined by a weighted deviation inequality
-    combining second-dimension deviation and scaled first-dimension deviation, retaining only local maxima
-    that satisfy the threshold. (2) For each candidate entity, extract per-feature signals via binary
-    search within tight mass and mobility bounds centered on reference-library coordinates. (3) Score
-    each candidate by consistency of second-dimension coordinates across its multiple features, penalizing
-    outlier features and deviation from reference values. (4) Feed consistency-augmented quality scores
-    into a learned classifier.
+  transformation: '(1) Scan the 2D space with a narrow window defined by a weighted
+    deviation inequality combining second-dimension deviation and scaled first-dimension
+    deviation, retaining only local maxima that satisfy the threshold. (2) For each
+    candidate entity, extract per-feature signals via binary search within tight mass
+    and mobility bounds centered on reference-library coordinates. (3) Score each
+    candidate by consistency of second-dimension coordinates across its multiple features,
+    penalizing outlier features and deviation from reference values. (4) Feed consistency-augmented
+    quality scores into a learned classifier.
 
     '
-  invariant_exploited: 'Each target entity occupies a tight, predictable region in both dimensions simultaneously;
-    non-target entities that overlap in one dimension are separable in the other, so the joint 2D coordinate
-    acts as a low-cardinality signature that a narrow-window projection can isolate with high specificity.
+  invariant_exploited: 'Each target entity occupies a tight, predictable region in
+    both dimensions simultaneously; non-target entities that overlap in one dimension
+    are separable in the other, so the joint 2D coordinate acts as a low-cardinality
+    signature that a narrow-window projection can isolate with high specificity.
 
     '
-  cost_paid: 'The fixed-size 2D scanning window is calibrated to a specific acquisition scheme; if the
-    second-dimension resolution changes (e.g., different ramp time), the window must be recalibrated or
-    sensitivity degrades. Additionally, requiring ≥2 concordant features per entity means entities with
-    fewer detectable features receive no consistency score and may be lost.
+  cost_paid: 'The fixed-size 2D scanning window is calibrated to a specific acquisition
+    scheme; if the second-dimension resolution changes (e.g., different ramp time),
+    the window must be recalibrated or sensitivity degrades. Additionally, requiring
+    ≥2 concordant features per entity means entities with fewer detectable features
+    receive no consistency score and may be lost.
 
     '
   preconditions:
-  - The signal space must be genuinely two-dimensional with the second dimension providing orthogonal
-    separation of at least some co-eluting entities
-  - A reference library with calibrated coordinates and expected inter-feature consistency profiles must
-    exist from a prior high-quality acquisition
-  - The second-dimension resolution must be stable enough that fixed tolerance windows remain valid across
-    the acquisition batch
+  - The signal space must be genuinely two-dimensional with the second dimension providing
+    orthogonal separation of at least some co-eluting entities
+  - A reference library with calibrated coordinates and expected inter-feature consistency
+    profiles must exist from a prior high-quality acquisition
+  - The second-dimension resolution must be stable enough that fixed tolerance windows
+    remain valid across the acquisition batch
   failure_modes:
-  - If the second-dimension resolution changes significantly (e.g., different ramp time), the fixed window
-    size becomes mis-calibrated, admitting interference or rejecting true signals
-  - If a target entity has only one detectable feature, multi-feature consistency scoring cannot be applied
-    and the entity may be missed
-  - If reference-library coordinates drift systematically (e.g., due to column aging), the tight gating
-    windows reject true signals, reducing sensitivity
+  - If the second-dimension resolution changes significantly (e.g., different ramp
+    time), the fixed window size becomes mis-calibrated, admitting interference or
+    rejecting true signals
+  - If a target entity has only one detectable feature, multi-feature consistency
+    scoring cannot be applied and the entity may be missed
+  - If reference-library coordinates drift systematically (e.g., due to column aging),
+    the tight gating windows reject true signals, reducing sensitivity
 sources:
 - id: PMC-9270362
-  title: dia-PASEF data analysis using FragPipe and DIA-NN for deep proteomics of low sample amounts
+  title: dia-PASEF data analysis using FragPipe and DIA-NN for deep proteomics of
+    low sample amounts
   url: https://doi.org/10.1038/s41467-022-31492-0
 solves:
 - P-dia-pasef-data-analysis-using-fragpipe-and-dia-nn-for-de
@@ -181,6 +198,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

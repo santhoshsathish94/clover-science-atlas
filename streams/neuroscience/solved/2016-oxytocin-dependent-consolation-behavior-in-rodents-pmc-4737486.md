@@ -12,154 +12,175 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 17bc0d01adf18548e2db18d935c1bd916fe8650b8c7fd08ae835a25105687057
-one_sentence_insight: Prairie voles console stressed familiar cagemates through oxytocin receptor activation
-  in the anterior cingulate cortex, revealing that empathetic comforting relies on ancient conserved neural
-  circuits rather than advanced cognition.
-the_trick: 'The researchers isolated the neurochemical mechanism by demonstrating three independent lines
-  of evidence: observers selectively comfort familiar stressed conspecifics but not strangers, observers
-  show physiological state-matching (corticosterone elevation and behavioral mimicry), and blocking oxytocin
-  receptors specifically in the anterior cingulate cortex abolishes consolation while leaving baseline
-  grooming intact. This regional specificity—ACC but not prelimbic cortex or nucleus accumbens shell—combined
-  with the absence of consolation in phylogenetically closer meadow voles, proved that OTR activation
-  is necessary but not sufficient and that consolation emerges only under particular social-evolutionary
-  conditions involving monogamous pair bonding.'
-counterfactual: Without the ACC-specific oxytocin manipulation, consolation might have been attributed
-  to global oxytocinergic effects or to advanced cognitive empathy requiring theory of mind, leaving the
-  causal neurochemical mechanism untested. The species-specific comparison with meadow voles would also
-  be lost, making it impossible to determine whether consolation is a universal mammalian trait or an
-  evolved response tied to monogamous social structures.
+one_sentence_insight: Prairie voles console stressed familiar cagemates through oxytocin
+  receptor activation in the anterior cingulate cortex, revealing that empathetic
+  comforting relies on ancient conserved neural circuits rather than advanced cognition.
+the_trick: 'The researchers isolated the neurochemical mechanism by demonstrating
+  three independent lines of evidence: observers selectively comfort familiar stressed
+  conspecifics but not strangers, observers show physiological state-matching (corticosterone
+  elevation and behavioral mimicry), and blocking oxytocin receptors specifically
+  in the anterior cingulate cortex abolishes consolation while leaving baseline grooming
+  intact. This regional specificity—ACC but not prelimbic cortex or nucleus accumbens
+  shell—combined with the absence of consolation in phylogenetically closer meadow
+  voles, proved that OTR activation is necessary but not sufficient and that consolation
+  emerges only under particular social-evolutionary conditions involving monogamous
+  pair bonding.'
+counterfactual: Without the ACC-specific oxytocin manipulation, consolation might
+  have been attributed to global oxytocinergic effects or to advanced cognitive empathy
+  requiring theory of mind, leaving the causal neurochemical mechanism untested. The
+  species-specific comparison with meadow voles would also be lost, making it impossible
+  to determine whether consolation is a universal mammalian trait or an evolved response
+  tied to monogamous social structures.
 enabling_conditions:
-- Prairie voles are socially monogamous with cooperative breeding and pair bonding, providing the social-cognitive
-  architecture for consolation
-- A controlled stress induction protocol (Pavlovian fear conditioning) that produces distress without
-  aggression, allowing clean observation of bystander responses
-- Ability to separate observer and demonstrator voles during stress, then reunite them under controlled
-  conditions for measurement
-- Availability of oxytocin receptor antagonists and site-specific intracerebral infusion techniques to
-  test regional necessity
-- FOS immunohistochemistry to map neural activation patterns associated with consolation behavior
+- Prairie voles are socially monogamous with cooperative breeding and pair bonding,
+  providing the social-cognitive architecture for consolation
+- A controlled stress induction protocol (Pavlovian fear conditioning) that produces
+  distress without aggression, allowing clean observation of bystander responses
+- Ability to separate observer and demonstrator voles during stress, then reunite
+  them under controlled conditions for measurement
+- Availability of oxytocin receptor antagonists and site-specific intracerebral infusion
+  techniques to test regional necessity
+- FOS immunohistochemistry to map neural activation patterns associated with consolation
+  behavior
 problem_structure:
-  objects: Rodent social dyads (observer and demonstrator voles), stress states (Pavlovian fear conditioning),
-    affiliative behaviors (allogrooming duration and frequency), neurochemical signals (oxytocin, corticosterone),
-    and brain regions (ACC, prelimbic cortex, nucleus accumbens shell).
-  unknown: The causal neurochemical mechanism underlying consolation behavior—specifically which brain
-    region and which receptor system are necessary for the stress-specific increase in comforting contact
-    toward familiar stressed conspecifics.
-  constraints: Consolation must be distinguished from appeasement or conflict de-escalation; stress must
-    be induced without aggression; familiarity must be controlled as a variable; species differences must
-    be accounted for; oxytocin manipulation must be region-specific to avoid confounding global effects.
-  objective: Demonstrate that consolation exists in rodents, identify the neural circuit and neurochemical
-    mediator necessary for this behavior, and establish the boundary conditions (species, familiarity,
-    brain region) under which it emerges.
-  regime: Laboratory rodent model system with controlled social environments; phylogenetic comparison
-    between monogamous prairie voles and promiscuous meadow voles; acute neurochemical manipulation via
-    intracerebral infusion.
-  invariants: Baseline allogrooming levels remain unchanged by oxytocin receptor blockade; familiarity
-    bias persists across both mated pairs and unrelated long-term cage-mates; physiological state-matching
-    (corticosterone elevation) occurs even without physical contact across a perforated barrier.
+  objects: Rodent social dyads (observer and demonstrator voles), stress states (Pavlovian
+    fear conditioning), affiliative behaviors (allogrooming duration and frequency),
+    neurochemical signals (oxytocin, corticosterone), and brain regions (ACC, prelimbic
+    cortex, nucleus accumbens shell).
+  unknown: The causal neurochemical mechanism underlying consolation behavior—specifically
+    which brain region and which receptor system are necessary for the stress-specific
+    increase in comforting contact toward familiar stressed conspecifics.
+  constraints: Consolation must be distinguished from appeasement or conflict de-escalation;
+    stress must be induced without aggression; familiarity must be controlled as a
+    variable; species differences must be accounted for; oxytocin manipulation must
+    be region-specific to avoid confounding global effects.
+  objective: Demonstrate that consolation exists in rodents, identify the neural circuit
+    and neurochemical mediator necessary for this behavior, and establish the boundary
+    conditions (species, familiarity, brain region) under which it emerges.
+  regime: Laboratory rodent model system with controlled social environments; phylogenetic
+    comparison between monogamous prairie voles and promiscuous meadow voles; acute
+    neurochemical manipulation via intracerebral infusion.
+  invariants: Baseline allogrooming levels remain unchanged by oxytocin receptor blockade;
+    familiarity bias persists across both mated pairs and unrelated long-term cage-mates;
+    physiological state-matching (corticosterone elevation) occurs even without physical
+    contact across a perforated barrier.
 failed_attempts:
-- approach: Observational studies of consolation in species with advanced cognition (great apes, canids,
-    corvids, elephants)
+- approach: Observational studies of consolation in species with advanced cognition
+    (great apes, canids, corvids, elephants)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Consolation observations were confined to post-conflict contexts where it was impossible
-    to distinguish true consolation from appeasement or conflict de-escalation, making it impossible to
-    isolate the causal mechanism or test it experimentally.
+  why_it_failed: Consolation observations were confined to post-conflict contexts
+    where it was impossible to distinguish true consolation from appeasement or conflict
+    de-escalation, making it impossible to isolate the causal mechanism or test it
+    experimentally.
   span: s:003
-- approach: Assuming rodents lack empathy-related capacities (emotional contagion, state matching, familiarity
-    bias, self-other differentiation)
+- approach: Assuming rodents lack empathy-related capacities (emotional contagion,
+    state matching, familiarity bias, self-other differentiation)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The field assumed rodents lacked the cognitive prerequisites for consolation without
-    testing for the simpler affective mechanisms (emotional contagion, physiological state-matching) that
-    could underlie comforting behavior without requiring perspective-taking or theory of mind.
+  why_it_failed: The field assumed rodents lacked the cognitive prerequisites for
+    consolation without testing for the simpler affective mechanisms (emotional contagion,
+    physiological state-matching) that could underlie comforting behavior without
+    requiring perspective-taking or theory of mind.
   span: s:007
 - approach: Seeking a controlled stress induction protocol in rodents without aggression
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The definition of consolation required controlled stress induction without aggression,
-    which had never been achieved in rodents, leaving no reproducible laboratory protocol to demonstrate
-    or mechanistically dissect consolation behavior.
+  why_it_failed: The definition of consolation required controlled stress induction
+    without aggression, which had never been achieved in rodents, leaving no reproducible
+    laboratory protocol to demonstrate or mechanistically dissect consolation behavior.
   span: s:005
 operator_interface:
   requires:
-  - A target behavior observable in a non-cognate model species with a tractable social-evolutionary phenotype
-    (e.g., monogamy)
-  - A controllable stress-induction protocol that produces a measurable distress state without triggering
-    aggression or confounds
-  - A pharmacological or genetic tool to selectively block a candidate neuromodulatory pathway in a spatially
-    resolved brain region
+  - A target behavior observable in a non-cognate model species with a tractable social-evolutionary
+    phenotype (e.g., monogamy)
+  - A controllable stress-induction protocol that produces a measurable distress state
+    without triggering aggression or confounds
+  - A pharmacological or genetic tool to selectively block a candidate neuromodulatory
+    pathway in a spatially resolved brain region
   - A comparison species or condition lacking the target phenotype to establish specificity
   produces:
-  - Causal attribution of a complex social behavior to a specific receptor-region interaction (necessary-but-not-sufficient)
+  - Causal attribution of a complex social behavior to a specific receptor-region
+    interaction (necessary-but-not-sufficient)
   - Dissociation of a behavior-specific neural mechanism from baseline/general behavior
   - Cross-species generalizability bound for the mechanism
   conflicts_with:
-  - Target behavior requires cognitive capacities (e.g., theory of mind) absent in the model species
+  - Target behavior requires cognitive capacities (e.g., theory of mind) absent in
+    the model species
   - Stress induction cannot be separated from aggressive or confounding social interactions
-  - Receptor manipulation produces non-specific global effects that confound regional attribution
+  - Receptor manipulation produces non-specific global effects that confound regional
+    attribution
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Isolate the causal contribution of a specific molecular pathway in a specific spatial
-    subregion to a complex behavior by combining selective pharmacological blockade with region-resolved
-    activity mapping and cross-species comparative controls, thereby decomposing a putatively holistic
-    phenomenon into a necessary-but-not-sufficient mechanistic component.
+  abstract_form: 'Isolate the causal contribution of a specific molecular pathway
+    in a specific spatial subregion to a complex behavior by combining selective pharmacological
+    blockade with region-resolved activity mapping and cross-species comparative controls,
+    thereby decomposing a putatively holistic phenomenon into a necessary-but-not-sufficient
+    mechanistic component.
 
     '
-  before_state: 'A complex behavior (consolation/comforting) is observed in a species but its underlying
-    mechanism is unknown; the behavior is assumed to require high-level cognitive capacities that the
-    model organism lacks, and no reproducible laboratory protocol exists to elicit and measure it under
-    controlled conditions.
+  before_state: 'A complex behavior (consolation/comforting) is observed in a species
+    but its underlying mechanism is unknown; the behavior is assumed to require high-level
+    cognitive capacities that the model organism lacks, and no reproducible laboratory
+    protocol exists to elicit and measure it under controlled conditions.
 
     '
-  obstacle: 'The behavior cannot be cleanly elicited without confounds (aggression, generalized arousal),
-    the candidate molecular mediator has broad pleiotropic effects across multiple brain regions, and
-    the model species lacks the cognitive architecture assumed necessary—making it impossible to attribute
-    the behavior to any single mechanism without a controlled perturbation that dissociates the specific
-    pathway from baseline function.
+  obstacle: 'The behavior cannot be cleanly elicited without confounds (aggression,
+    generalized arousal), the candidate molecular mediator has broad pleiotropic effects
+    across multiple brain regions, and the model species lacks the cognitive architecture
+    assumed necessary—making it impossible to attribute the behavior to any single
+    mechanism without a controlled perturbation that dissociates the specific pathway
+    from baseline function.
 
     '
-  transformation: '(1) Design a stress-induction protocol that produces a measurable distress state in
-    a target individual without aggression, enabling a bystander to respond to distress alone. (2) Demonstrate
-    selective behavioral response (familiarity-biased comforting) and physiological state-matching in
-    the bystander. (3) Apply a receptor antagonist locally to candidate brain regions and measure whether
-    the specific behavior is abolished while baseline behavior is preserved. (4) Use activity-marker imaging
-    (e.g., immediate early gene expression) to confirm regional specificity. (5) Test a closely related
-    species lacking the relevant social phenotype to establish evolutionary boundary conditions.
+  transformation: '(1) Design a stress-induction protocol that produces a measurable
+    distress state in a target individual without aggression, enabling a bystander
+    to respond to distress alone. (2) Demonstrate selective behavioral response (familiarity-biased
+    comforting) and physiological state-matching in the bystander. (3) Apply a receptor
+    antagonist locally to candidate brain regions and measure whether the specific
+    behavior is abolished while baseline behavior is preserved. (4) Use activity-marker
+    imaging (e.g., immediate early gene expression) to confirm regional specificity.
+    (5) Test a closely related species lacking the relevant social phenotype to establish
+    evolutionary boundary conditions.
 
     '
-  invariant_exploited: 'The dissociation between a behavior-specific increase (slope of comforting over
-    time) and a baseline level (intercept of grooming) allows the statistical interaction term to serve
-    as an invariant signature of the perturbed mechanism: if the antagonist abolishes only the slope and
-    not the intercept, the perturbed pathway is necessary for the behavior-specific component but not
-    for general behavior.
+  invariant_exploited: 'The dissociation between a behavior-specific increase (slope
+    of comforting over time) and a baseline level (intercept of grooming) allows the
+    statistical interaction term to serve as an invariant signature of the perturbed
+    mechanism: if the antagonist abolishes only the slope and not the intercept, the
+    perturbed pathway is necessary for the behavior-specific component but not for
+    general behavior.
 
     '
-  cost_paid: 'Pharmacological blockade is necessary-but-not-sufficient evidence only (cannot prove sufficiency
-    without a gain-of-function experiment); cross-species comparison is limited to phylogenetically close
-    pairs and cannot generalize to all species; the stress protocol induces genuine distress in the target
-    animal (ethical cost); regional specificity of antagonist diffusion is never perfect and may produce
-    off-target effects at neighboring regions.
+  cost_paid: 'Pharmacological blockade is necessary-but-not-sufficient evidence only
+    (cannot prove sufficiency without a gain-of-function experiment); cross-species
+    comparison is limited to phylogenetically close pairs and cannot generalize to
+    all species; the stress protocol induces genuine distress in the target animal
+    (ethical cost); regional specificity of antagonist diffusion is never perfect
+    and may produce off-target effects at neighboring regions.
 
     '
   preconditions:
-  - The target behavior must be reliably elicitable in a tractable model species under controlled laboratory
-    conditions
-  - A candidate molecular mediator must be identifiable a priori from prior correlational or pharmacological
-    evidence
-  - The brain region of interest must be spatially distinguishable for localized antagonist infusion
-  - A comparison species or condition lacking the phenotype must be available to test specificity
+  - The target behavior must be reliably elicitable in a tractable model species under
+    controlled laboratory conditions
+  - A candidate molecular mediator must be identifiable a priori from prior correlational
+    or pharmacological evidence
+  - The brain region of interest must be spatially distinguishable for localized antagonist
+    infusion
+  - A comparison species or condition lacking the phenotype must be available to test
+    specificity
   failure_modes:
-  - If the receptor is broadly expressed across functionally heterogeneous circuits, regional blockade
-    may produce confounded results due to antagonist diffusion beyond the target region
-  - If the behavior requires cognitive capacities (e.g., perspective-taking, theory of mind) genuinely
-    absent in the model species, the mechanism identified will be a partial or misleading analog of the
-    human phenomenon
-  - If the stress induction protocol itself produces aggressive interactions, the comforting response
-    cannot be distinguished from conflict de-escalation or appeasement
-  - Necessity of a pathway does not imply sufficiency; a gain-of-function experiment (e.g., receptor agonist
-    infusion in a naive animal) is required to establish sufficiency but may produce non-specific behavioral
-    activation
+  - If the receptor is broadly expressed across functionally heterogeneous circuits,
+    regional blockade may produce confounded results due to antagonist diffusion beyond
+    the target region
+  - If the behavior requires cognitive capacities (e.g., perspective-taking, theory
+    of mind) genuinely absent in the model species, the mechanism identified will
+    be a partial or misleading analog of the human phenomenon
+  - If the stress induction protocol itself produces aggressive interactions, the
+    comforting response cannot be distinguished from conflict de-escalation or appeasement
+  - Necessity of a pathway does not imply sufficiency; a gain-of-function experiment
+    (e.g., receptor agonist infusion in a naive animal) is required to establish sufficiency
+    but may produce non-specific behavioral activation
 sources:
 - id: PMC-4737486
   title: Oxytocin-dependent consolation behavior in rodents
@@ -208,6 +229,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

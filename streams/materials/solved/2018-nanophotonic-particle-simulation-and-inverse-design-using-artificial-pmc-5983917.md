@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5983917
 kind: solved_problem
-title: Nanophotonic particle simulation and inverse design using artificial neural networks
+title: Nanophotonic particle simulation and inverse design using artificial neural
+  networks
 year: 2018
 streams:
 - materials
@@ -12,145 +13,163 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 2995c2ed542aec0e996fbbcc89308b249669597e128d9f31d3510d7cac808472
-one_sentence_insight: A neural network trained on 50,000 scattering simulations can replace the forward
-  solver and then solve inverse design by backpropagating through itself to find optimal shell thicknesses.
-the_trick: Train a fully connected network to approximate the forward transfer-matrix scattering simulation,
-  then freeze its weights and treat the input shell thicknesses as trainable variables. Gradient descent
-  on the input—using the network's analytical backpropagation gradients—directly minimizes the mismatch
-  to a target spectrum, replacing expensive numerical differentiation with exact derivatives at every
-  optimization step.
-counterfactual: Without the neural surrogate, inverse design for 5–10 shells must rely on interior-point
-  or genetic-algorithm optimization, where each step requires a full forward simulation and the search
-  quickly becomes trapped in local minima. The optimization landscape is effectively smoothed by the network's
-  continuous approximation, which is why gradient-based input iteration succeeds where direct numerical
-  optimization fails.
+one_sentence_insight: A neural network trained on 50,000 scattering simulations can
+  replace the forward solver and then solve inverse design by backpropagating through
+  itself to find optimal shell thicknesses.
+the_trick: Train a fully connected network to approximate the forward transfer-matrix
+  scattering simulation, then freeze its weights and treat the input shell thicknesses
+  as trainable variables. Gradient descent on the input—using the network's analytical
+  backpropagation gradients—directly minimizes the mismatch to a target spectrum,
+  replacing expensive numerical differentiation with exact derivatives at every optimization
+  step.
+counterfactual: Without the neural surrogate, inverse design for 5–10 shells must
+  rely on interior-point or genetic-algorithm optimization, where each step requires
+  a full forward simulation and the search quickly becomes trapped in local minima.
+  The optimization landscape is effectively smoothed by the network's continuous approximation,
+  which is why gradient-based input iteration succeeds where direct numerical optimization
+  fails.
 enabling_conditions:
-- The forward scattering physics is deterministic and continuous in shell thickness, so a smooth network
-  can approximate it without discontinuities.
-- The transfer-matrix method generates exact training labels cheaply and in parallel, making 50,000 Monte
-  Carlo samples sufficient to cover the 8-dimensional input space.
-- The network architecture (4 layers, 250 neurons) is large enough to capture sharp spectral peaks yet
-  small enough to train on 50,000 examples without overfitting.
-- Input normalization (subtracting mean, dividing by standard deviation) ensures all shell thicknesses
-  contribute equally to gradients during backpropagation.
+- The forward scattering physics is deterministic and continuous in shell thickness,
+  so a smooth network can approximate it without discontinuities.
+- The transfer-matrix method generates exact training labels cheaply and in parallel,
+  making 50,000 Monte Carlo samples sufficient to cover the 8-dimensional input space.
+- The network architecture (4 layers, 250 neurons) is large enough to capture sharp
+  spectral peaks yet small enough to train on 50,000 examples without overfitting.
+- Input normalization (subtracting mean, dividing by standard deviation) ensures all
+  shell thicknesses contribute equally to gradients during backpropagation.
 problem_structure:
-  objects: 'Multilayer dielectric nanoparticle: a silica core surrounded by alternating TiO₂ and silica
-    shells, each shell characterized by a thickness parameter between 30 and 70 nm. The forward map takes
-    these thicknesses and produces a 200-point scattering cross-section spectrum over 400–800 nm.'
-  unknown: The set of shell thicknesses (5–10 values) that produce a prescribed target scattering spectrum,
-    i.e., the inverse of the forward scattering map.
-  constraints: Each shell thickness is bounded to [30, 70] nm. The particle diameter ranges from 480 nm
-    to 1120 nm. Materials are lossless dielectrics with fixed permittivities (silica ε = 2.04, TiO₂ fixed).
-    The forward physics is governed by Maxwell's equations solved via the transfer matrix method with
-    TE/TM mode decomposition.
-  objective: Minimize the discrepancy between the predicted scattering spectrum and a desired target spectrum,
-    or optimize a cost function such as maximizing the ratio of average scattering inside a wavelength
-    band to average scattering outside it.
-  regime: Finite-dimensional parametric inverse problem with 5–10 design variables. The forward simulation
-    scales quadratically with problem complexity (number of angular momentum channels), while the neural
-    surrogate scales linearly, making the NN approach increasingly advantageous as shell count grows.
-  invariants: The reflection coefficient magnitude equals 1 for lossless dielectrics at every interface.
-    The scattering cross section is always positive and finite. The total number of angular momentum channels
-    needed for convergence is bounded (typically 4–18 terms for this size range).
+  objects: 'Multilayer dielectric nanoparticle: a silica core surrounded by alternating
+    TiO₂ and silica shells, each shell characterized by a thickness parameter between
+    30 and 70 nm. The forward map takes these thicknesses and produces a 200-point
+    scattering cross-section spectrum over 400–800 nm.'
+  unknown: The set of shell thicknesses (5–10 values) that produce a prescribed target
+    scattering spectrum, i.e., the inverse of the forward scattering map.
+  constraints: Each shell thickness is bounded to [30, 70] nm. The particle diameter
+    ranges from 480 nm to 1120 nm. Materials are lossless dielectrics with fixed permittivities
+    (silica ε = 2.04, TiO₂ fixed). The forward physics is governed by Maxwell's equations
+    solved via the transfer matrix method with TE/TM mode decomposition.
+  objective: Minimize the discrepancy between the predicted scattering spectrum and
+    a desired target spectrum, or optimize a cost function such as maximizing the
+    ratio of average scattering inside a wavelength band to average scattering outside
+    it.
+  regime: Finite-dimensional parametric inverse problem with 5–10 design variables.
+    The forward simulation scales quadratically with problem complexity (number of
+    angular momentum channels), while the neural surrogate scales linearly, making
+    the NN approach increasingly advantageous as shell count grows.
+  invariants: The reflection coefficient magnitude equals 1 for lossless dielectrics
+    at every interface. The scattering cross section is always positive and finite.
+    The total number of angular momentum channels needed for convergence is bounded
+    (typically 4–18 terms for this size range).
 failed_attempts:
 - approach: Genetic algorithms for parameter-space search
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Genetic algorithms search the parameter space step by step, but for problems with many
-    parameters the computation time grows exponentially with the number of parameters, making them impractical
-    for designs with 5–10 shells.
+  why_it_failed: Genetic algorithms search the parameter space step by step, but for
+    problems with many parameters the computation time grows exponentially with the
+    number of parameters, making them impractical for designs with 5–10 shells.
   span: s:004
 - approach: Adjoint-method optimization
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Adjoint methods are far more efficient than genetic algorithms because they mathematically
-    reverse the equations, but setting them up requires deep expertise in photonics and is quite nontrivial
-    even for experts, limiting their generality and accessibility.
+  why_it_failed: Adjoint methods are far more efficient than genetic algorithms because
+    they mathematically reverse the equations, but setting them up requires deep expertise
+    in photonics and is quite nontrivial even for experts, limiting their generality
+    and accessibility.
   span: s:004
 - approach: Interior-point numerical nonlinear optimization
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Interior-point methods were the most effective among traditional approaches, yet they
-    still become stuck in local minima as the number of design parameters increases beyond about 5 shells,
-    because each optimization step requires a full forward simulation and the optimization landscape becomes
-    increasingly rugged.
+  why_it_failed: Interior-point methods were the most effective among traditional
+    approaches, yet they still become stuck in local minima as the number of design
+    parameters increases beyond about 5 shells, because each optimization step requires
+    a full forward simulation and the optimization landscape becomes increasingly
+    rugged.
   span: s:019
 operator_interface:
   requires:
-  - A forward map from bounded continuous parameters to a continuous output vector, computable by a known
-    deterministic simulation
-  - A finite training set of (input, output) pairs sampled from the forward map, sufficient for the NN
-    to generalize to sharp spectral features
-  - The forward map must be noise-free or low-noise so the NN learns the true functional relationship
-    rather than noise
+  - A forward map from bounded continuous parameters to a continuous output vector,
+    computable by a known deterministic simulation
+  - A finite training set of (input, output) pairs sampled from the forward map, sufficient
+    for the NN to generalize to sharp spectral features
+  - The forward map must be noise-free or low-noise so the NN learns the true functional
+    relationship rather than noise
   produces:
-  - A differentiable surrogate whose analytical gradients with respect to inputs can be computed by backpropagation,
-    enabling gradient-based inverse design without re-running the forward simulation
-  - A smoothed optimization landscape where gradient descent on inputs converges to better local minima
-    than direct numerical optimization on the original forward map
+  - A differentiable surrogate whose analytical gradients with respect to inputs can
+    be computed by backpropagation, enabling gradient-based inverse design without
+    re-running the forward simulation
+  - A smoothed optimization landscape where gradient descent on inputs converges to
+    better local minima than direct numerical optimization on the original forward
+    map
   conflicts_with:
-  - When the number of design parameters is very small (e.g., ≤5), direct numerical optimization is more
-    accurate than the NN surrogate
-  - When the forward map has discontinuities or highly non-smooth features that the NN cannot capture
-    with the available training budget
+  - When the number of design parameters is very small (e.g., ≤5), direct numerical
+    optimization is more accurate than the NN surrogate
+  - When the forward map has discontinuities or highly non-smooth features that the
+    NN cannot capture with the available training budget
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'Train a neural network to approximate a deterministic forward map from bounded parameters
-    to a continuous output, then freeze the network weights and solve the inverse problem by running gradient
-    descent on the network''s inputs with the output fixed to a desired target, exploiting analytical
-    backpropagation gradients in place of numerical finite-difference or adjoint gradients.
+  abstract_form: 'Train a neural network to approximate a deterministic forward map
+    from bounded parameters to a continuous output, then freeze the network weights
+    and solve the inverse problem by running gradient descent on the network''s inputs
+    with the output fixed to a desired target, exploiting analytical backpropagation
+    gradients in place of numerical finite-difference or adjoint gradients.
 
     '
-  before_state: 'A deterministic forward simulation maps a vector of bounded continuous parameters to
-    a continuous output vector. The inverse problem—finding inputs that produce a specified output—is
-    posed as an optimization in a high-dimensional parameter space where each objective evaluation requires
-    a full forward simulation call.
+  before_state: 'A deterministic forward simulation maps a vector of bounded continuous
+    parameters to a continuous output vector. The inverse problem—finding inputs that
+    produce a specified output—is posed as an optimization in a high-dimensional parameter
+    space where each objective evaluation requires a full forward simulation call.
 
     '
-  obstacle: 'Each optimization step in the inverse problem requires a full forward simulation, making
-    the optimization inherently serial and computationally expensive. Traditional numerical optimizers
-    (interior-point, genetic algorithms) become stuck in local minima as the number of parameters grows,
-    and adjoint methods require deep domain-specific derivation that does not generalize across problem
-    classes.
+  obstacle: 'Each optimization step in the inverse problem requires a full forward
+    simulation, making the optimization inherently serial and computationally expensive.
+    Traditional numerical optimizers (interior-point, genetic algorithms) become stuck
+    in local minima as the number of parameters grows, and adjoint methods require
+    deep domain-specific derivation that does not generalize across problem classes.
 
     '
-  transformation: '(1) Generate a Monte Carlo training set of (input, output) pairs from the forward map.
-    (2) Train a fully connected feedforward network to learn the input→output mapping. (3) Freeze all
-    network weights. (4) Set the network output to the desired target. (5) Iterate gradient descent on
-    the network''s input variables via backpropagation through the frozen network, obtaining analytical
+  transformation: '(1) Generate a Monte Carlo training set of (input, output) pairs
+    from the forward map. (2) Train a fully connected feedforward network to learn
+    the input→output mapping. (3) Freeze all network weights. (4) Set the network
+    output to the desired target. (5) Iterate gradient descent on the network''s input
+    variables via backpropagation through the frozen network, obtaining analytical
     gradients at each step without re-invoking the forward simulation.
 
     '
-  invariant_exploited: 'The forward map is a smooth, continuous function of its inputs, so a sufficiently
-    expressive neural network can approximate it to arbitrary precision on the training domain. The chain
-    rule of automatic differentiation provides exact analytical gradients of the network output with respect
-    to its inputs, replacing the need for numerical differentiation or domain-specific adjoint derivations.
+  invariant_exploited: 'The forward map is a smooth, continuous function of its inputs,
+    so a sufficiently expressive neural network can approximate it to arbitrary precision
+    on the training domain. The chain rule of automatic differentiation provides exact
+    analytical gradients of the network output with respect to its inputs, replacing
+    the need for numerical differentiation or domain-specific adjoint derivations.
 
     '
-  cost_paid: 'A one-time cost of generating the training set (N forward simulation calls, parallelizable)
-    and training the network. The NN introduces approximation error relative to the exact forward map,
-    which is negligible for moderate parameter counts but grows with problem complexity. For very few
-    parameters (≤5), the NN surrogate is less accurate than direct numerical optimization. The network
-    can still encounter local minima, mitigated by multi-start ensemble optimization.
+  cost_paid: 'A one-time cost of generating the training set (N forward simulation
+    calls, parallelizable) and training the network. The NN introduces approximation
+    error relative to the exact forward map, which is negligible for moderate parameter
+    counts but grows with problem complexity. For very few parameters (≤5), the NN
+    surrogate is less accurate than direct numerical optimization. The network can
+    still encounter local minima, mitigated by multi-start ensemble optimization.
 
     '
   preconditions:
-  - The forward map must be a deterministic, continuous function of bounded continuous input parameters
-  - A sufficient number of training samples must be available to capture the input-output relationship,
-    including sharp features
-  - The inverse problem must be expressible as minimizing a differentiable loss between the network output
-    at the current input and the desired target output
+  - The forward map must be a deterministic, continuous function of bounded continuous
+    input parameters
+  - A sufficient number of training samples must be available to capture the input-output
+    relationship, including sharp features
+  - The inverse problem must be expressible as minimizing a differentiable loss between
+    the network output at the current input and the desired target output
   failure_modes:
-  - For very low-dimensional parameter spaces (≤5 parameters), direct numerical optimization of the exact
-    forward map is more accurate than the NN surrogate
-  - The NN can still get stuck in local minima of the smoothed landscape, requiring multi-start strategies
-  - Training data must be regenerated for each new forward map (e.g., different materials or geometries),
-    though this cost is parallelizable
-  - The NN may fail to capture highly discontinuous or extremely high-frequency features of the forward
-    map if the training set is insufficient
+  - For very low-dimensional parameter spaces (≤5 parameters), direct numerical optimization
+    of the exact forward map is more accurate than the NN surrogate
+  - The NN can still get stuck in local minima of the smoothed landscape, requiring
+    multi-start strategies
+  - Training data must be regenerated for each new forward map (e.g., different materials
+    or geometries), though this cost is parallelizable
+  - The NN may fail to capture highly discontinuous or extremely high-frequency features
+    of the forward map if the training set is insufficient
 sources:
 - id: PMC-5983917
-  title: Nanophotonic particle simulation and inverse design using artificial neural networks
+  title: Nanophotonic particle simulation and inverse design using artificial neural
+    networks
   url: https://doi.org/10.1126/sciadv.aar4206
 solves:
 - P-nanophotonic-particle-simulation-and-inverse-design-usin
@@ -191,6 +210,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

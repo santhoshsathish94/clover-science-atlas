@@ -12,125 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 78b831f1559054f537577c3048d82ede71af2ba181a502901cc6f040955f6e23
-one_sentence_insight: A multi-dimensional 2D/3D perovskite junction combines the moisture resistance of
-  2D layers with the charge transport of 3D ones, yielding one-year stable solar cells.
-the_trick: A 2D perovskite layer (HOOC(CH₂)₄NH₃)₂PbI₄ is anchored to the TiO₂ scaffold via carboxylic
-  acid binding, acting as a hydrophobic moisture barrier that protects the underlying 3D perovskite. Simultaneously,
-  it templates the formation of a novel oriented wider-band-gap phase (1.69 eV) at the interface, which
-  raises the conduction band by 0.14 eV and creates an energy barrier that blocks electron recombination
+one_sentence_insight: A multi-dimensional 2D/3D perovskite junction combines the moisture
+  resistance of 2D layers with the charge transport of 3D ones, yielding one-year
+  stable solar cells.
+the_trick: A 2D perovskite layer (HOOC(CH₂)₄NH₃)₂PbI₄ is anchored to the TiO₂ scaffold
+  via carboxylic acid binding, acting as a hydrophobic moisture barrier that protects
+  the underlying 3D perovskite. Simultaneously, it templates the formation of a novel
+  oriented wider-band-gap phase (1.69 eV) at the interface, which raises the conduction
+  band by 0.14 eV and creates an energy barrier that blocks electron recombination
   without impeding electron injection into TiO₂.
-counterfactual: Without the 2D/3D interface engineering, pure 3D perovskite cells degrade rapidly through
-  hydrolysis when exposed to moisture, heat, electric fields, and UV light, failing to meet even the 1,000-hour
-  accelerated aging benchmark required for commercial viability.
+counterfactual: Without the 2D/3D interface engineering, pure 3D perovskite cells
+  degrade rapidly through hydrolysis when exposed to moisture, heat, electric fields,
+  and UV light, failing to meet even the 1,000-hour accelerated aging benchmark required
+  for commercial viability.
 enabling_conditions:
-- Mesoporous TiO₂ oxide scaffold present to template graded 2D/3D interface formation via carboxylic acid
-  anchoring
+- Mesoporous TiO₂ oxide scaffold present to template graded 2D/3D interface formation
+  via carboxylic acid anchoring
 - Optimal 3% AVAI (aminovaleric acid iodide) composition in the 2D perovskite precursor
-- Hydrophobic carbon electrodes substituting hole transporting material for HTM-free stable architecture
-- Retention of individual 2D and 3D phases in a gradual multi-dimensional structure rather than full intermixing
+- Hydrophobic carbon electrodes substituting hole transporting material for HTM-free
+  stable architecture
+- Retention of individual 2D and 3D phases in a gradual multi-dimensional structure
+  rather than full intermixing
 problem_structure:
-  objects: Multi-dimensional perovskite heterostructure comprising a 2D layered perovskite (HOOC(CH₂)₄NH₃)₂PbI₄
-    and a 3D perovskite (CH₃NH₃PbI₃), coupled to a mesoporous TiO₂ electron-transport scaffold and either
-    a spiro-OMeTAD/Au or carbon electrode.
-  unknown: The optimal 2D/3D interface composition and morphology that simultaneously maximizes power
-    conversion efficiency and achieves >1,000 h operational stability with <10% PCE loss under ambient
-    conditions.
-  constraints: The 2D layer must anchor to the oxide scaffold through carboxylic acid binding; the interface
-    must preserve electron injection to TiO₂ while blocking recombination; the 3D perovskite must retain
-    panchromatic absorption and excellent charge transport; device must function without hydrolysis under
-    moisture, UV, and thermal stress.
-  objective: Maximize device lifetime (hours of stable operation with <10% PCE degradation) subject to
-    maintaining competitive power conversion efficiency (≥11% for carbon-based, ≥14% for standard architecture).
-  regime: Thin-film polycrystalline hybrid perovskite solar cells operating under ambient atmospheric
-    conditions (oxygen and moisture present) at device and module scale (up to 10 × 10 cm²).
-  invariants: The 3D perovskite bulk band gap and charge transport properties are preserved; the 2D perovskite
-    maintains its excitonic character (peak at 425 nm, band edge at 450 nm); the conduction band offset
-    at the 2D/3D interface remains positive (0.14 eV upshift) ensuring recombination blocking.
+  objects: Multi-dimensional perovskite heterostructure comprising a 2D layered perovskite
+    (HOOC(CH₂)₄NH₃)₂PbI₄ and a 3D perovskite (CH₃NH₃PbI₃), coupled to a mesoporous
+    TiO₂ electron-transport scaffold and either a spiro-OMeTAD/Au or carbon electrode.
+  unknown: The optimal 2D/3D interface composition and morphology that simultaneously
+    maximizes power conversion efficiency and achieves >1,000 h operational stability
+    with <10% PCE loss under ambient conditions.
+  constraints: The 2D layer must anchor to the oxide scaffold through carboxylic acid
+    binding; the interface must preserve electron injection to TiO₂ while blocking
+    recombination; the 3D perovskite must retain panchromatic absorption and excellent
+    charge transport; device must function without hydrolysis under moisture, UV,
+    and thermal stress.
+  objective: Maximize device lifetime (hours of stable operation with <10% PCE degradation)
+    subject to maintaining competitive power conversion efficiency (≥11% for carbon-based,
+    ≥14% for standard architecture).
+  regime: Thin-film polycrystalline hybrid perovskite solar cells operating under
+    ambient atmospheric conditions (oxygen and moisture present) at device and module
+    scale (up to 10 × 10 cm²).
+  invariants: The 3D perovskite bulk band gap and charge transport properties are
+    preserved; the 2D perovskite maintains its excitonic character (peak at 425 nm,
+    band edge at 450 nm); the conduction band offset at the 2D/3D interface remains
+    positive (0.14 eV upshift) ensuring recombination blocking.
 failed_attempts:
-- approach: Various technological approaches to improve perovskite stability (e.g., compositional engineering,
-    encapsulation, alternative transport layers)
+- approach: Various technological approaches to improve perovskite stability (e.g.,
+    compositional engineering, encapsulation, alternative transport layers)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior approaches delivered only incremental improvements in stability and remained far
-    from a market-proof solution, because they could not simultaneously achieve high efficiency comparable
-    to silicon at half the price while maintaining the long-term stability required for commercial viability
-    under operational stressors.
+  why_it_failed: Prior approaches delivered only incremental improvements in stability
+    and remained far from a market-proof solution, because they could not simultaneously
+    achieve high efficiency comparable to silicon at half the price while maintaining
+    the long-term stability required for commercial viability under operational stressors.
   span: s:002
 - approach: Pure 3D perovskite solar cells with standard architectures
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Pure 3D hybrid perovskite cells are inherently sensitive to water and moisture, UV light,
-    and thermal stress, undergoing irreversible hydrolysis back into hygroscopic precursor salts and PbI₂,
-    a degradation process dramatically accelerated by heat, electric field, and UV exposure during operation.
+  why_it_failed: Pure 3D hybrid perovskite cells are inherently sensitive to water
+    and moisture, UV light, and thermal stress, undergoing irreversible hydrolysis
+    back into hygroscopic precursor salts and PbI₂, a degradation process dramatically
+    accelerated by heat, electric field, and UV exposure during operation.
   span: s:004
 operator_interface:
   requires:
-  - A bulk functional material whose performance is excellent but whose structural integrity degrades
-    under environmental stressors (moisture, heat, UV, field)
-  - A secondary material phase that is intrinsically more resistant to those stressors and can be chemically
-    anchored to the substrate or scaffold beneath the bulk phase
-  - A scaffold or substrate surface bearing functional groups capable of selectively binding the protective
-    phase to template a graded interface
+  - A bulk functional material whose performance is excellent but whose structural
+    integrity degrades under environmental stressors (moisture, heat, UV, field)
+  - A secondary material phase that is intrinsically more resistant to those stressors
+    and can be chemically anchored to the substrate or scaffold beneath the bulk phase
+  - A scaffold or substrate surface bearing functional groups capable of selectively
+    binding the protective phase to template a graded interface
   produces:
-  - A graded multi-dimensional interface where the protective phase blocks environmental ingress and recombination
-    while the bulk phase retains its superior optoelectronic transport and absorption
-  - A wider-band-gap oriented phase templated at the interface, confirmed by spectroscopic blue-shift
-    relative to the bulk
+  - A graded multi-dimensional interface where the protective phase blocks environmental
+    ingress and recombination while the bulk phase retains its superior optoelectronic
+    transport and absorption
+  - A wider-band-gap oriented phase templated at the interface, confirmed by spectroscopic
+    blue-shift relative to the bulk
   conflicts_with:
-  - Substrates lacking functional anchoring groups for the protective phase (no templating of graded interface
-    occurs)
-  - Excessive concentration of the protective-phase precursor, which can over-shield the bulk and suppress
-    charge injection or reduce photocurrent
+  - Substrates lacking functional anchoring groups for the protective phase (no templating
+    of graded interface occurs)
+  - Excessive concentration of the protective-phase precursor, which can over-shield
+    the bulk and suppress charge injection or reduce photocurrent
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'A dimensionally confined secondary phase is anchored at the interface of a bulk functional
-    material, creating a graded multi-dimensional junction that simultaneously shields the bulk from environmental
-    degradation and modifies the interfacial electronic structure to suppress recombination, without impeding
-    the primary transport pathway.
+  abstract_form: 'A dimensionally confined secondary phase is anchored at the interface
+    of a bulk functional material, creating a graded multi-dimensional junction that
+    simultaneously shields the bulk from environmental degradation and modifies the
+    interfacial electronic structure to suppress recombination, without impeding the
+    primary transport pathway.
 
     '
-  before_state: 'A bulk functional material with high intrinsic performance but poor environmental stability,
-    directly exposed to degrading stressors (moisture, heat, UV, electric field) at its surface and interfaces.
+  before_state: 'A bulk functional material with high intrinsic performance but poor
+    environmental stability, directly exposed to degrading stressors (moisture, heat,
+    UV, electric field) at its surface and interfaces.
 
     '
-  obstacle: 'The bulk material undergoes irreversible structural decomposition when exposed to environmental
-    stressors; no existing surface treatment simultaneously preserves bulk performance and blocks degradation
-    pathways without introducing a transport barrier.
+  obstacle: 'The bulk material undergoes irreversible structural decomposition when
+    exposed to environmental stressors; no existing surface treatment simultaneously
+    preserves bulk performance and blocks degradation pathways without introducing
+    a transport barrier.
 
     '
-  transformation: 'Introduce a dimensionally confined secondary phase at the interface that (1) chemically
-    anchors to the underlying scaffold via specific functional-group binding, (2) templates formation
-    of a novel oriented wider-band-gap phase within the scaffold, and (3) creates a graded multi-dimensional
-    junction with a conduction-band upshift at the interface that raises the recombination barrier while
-    leaving the electron-injection pathway unblocked.
+  transformation: 'Introduce a dimensionally confined secondary phase at the interface
+    that (1) chemically anchors to the underlying scaffold via specific functional-group
+    binding, (2) templates formation of a novel oriented wider-band-gap phase within
+    the scaffold, and (3) creates a graded multi-dimensional junction with a conduction-band
+    upshift at the interface that raises the recombination barrier while leaving the
+    electron-injection pathway unblocked.
 
     '
-  invariant_exploited: 'The conduction band of the confined phase lies at lower energy than the bulk phase''s
-    conduction band, creating an energy barrier against recombination (back-flow of carriers) while remaining
-    transparent to forward injection; additionally, the selective chemical anchoring group on the confined
-    phase ensures the graded interface forms only on the scaffold surface, not in the bulk.
+  invariant_exploited: 'The conduction band of the confined phase lies at lower energy
+    than the bulk phase''s conduction band, creating an energy barrier against recombination
+    (back-flow of carriers) while remaining transparent to forward injection; additionally,
+    the selective chemical anchoring group on the confined phase ensures the graded
+    interface forms only on the scaffold surface, not in the bulk.
 
     '
-  cost_paid: 'A modest reduction in overall device efficiency (from >22% for pure bulk to ~14.6% in standard
-    architecture) due to partial dilution of the bulk absorber by the wider-band-gap confined phase; optimal
-    precursor concentration must be found (3% in this case) to balance protection against performance
-    loss.
+  cost_paid: 'A modest reduction in overall device efficiency (from >22% for pure
+    bulk to ~14.6% in standard architecture) due to partial dilution of the bulk absorber
+    by the wider-band-gap confined phase; optimal precursor concentration must be
+    found (3% in this case) to balance protection against performance loss.
 
     '
   preconditions:
-  - The secondary phase must possess intrinsically higher environmental stability than the bulk phase
-  - The secondary phase must bear a chemical anchoring group that selectively binds to the scaffold surface
-  - The scaffold must be porous or nanostructured to allow templating of a graded interface (compact flat
-    substrates do not template the oriented wider-band-gap phase)
-  - The conduction band offset between the confined and bulk phases must be positive (confined CB below
-    bulk CB) to block recombination without blocking injection
+  - The secondary phase must possess intrinsically higher environmental stability
+    than the bulk phase
+  - The secondary phase must bear a chemical anchoring group that selectively binds
+    to the scaffold surface
+  - The scaffold must be porous or nanostructured to allow templating of a graded
+    interface (compact flat substrates do not template the oriented wider-band-gap
+    phase)
+  - The conduction band offset between the confined and bulk phases must be positive
+    (confined CB below bulk CB) to block recombination without blocking injection
   failure_modes:
-  - On a compact (non-porous) substrate lacking anchoring functionality, the graded interface does not
-    form and the protective benefit is lost
-  - Excessive concentration of the confined-phase precursor overwhelms the bulk phase, reducing charge
-    generation and photocurrent
-  - If the confined phase's conduction band lies above the bulk CB, it becomes a barrier to electron injection
-    rather than recombination, destroying device function
+  - On a compact (non-porous) substrate lacking anchoring functionality, the graded
+    interface does not form and the protective benefit is lost
+  - Excessive concentration of the confined-phase precursor overwhelms the bulk phase,
+    reducing charge generation and photocurrent
+  - If the confined phase's conduction band lies above the bulk CB, it becomes a barrier
+    to electron injection rather than recombination, destroying device function
 sources:
 - id: PMC-5461484
   title: One-Year stable perovskite solar cells by 2D/3D interface engineering
@@ -173,6 +192,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

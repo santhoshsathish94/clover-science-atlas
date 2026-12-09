@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1902.01180
 kind: solved_problem
-title: Single-photon light emitting diodes based on pre-selected quantum dots using a deterministic lithography
-  technique
+title: Single-photon light emitting diodes based on pre-selected quantum dots using
+  a deterministic lithography technique
 year: 2019
 streams:
 - physics
@@ -13,119 +13,139 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 2d29c7515e5e23a7b66d3df4efc5813fd43204de60134dc3103bcbe438999caf
-one_sentence_insight: Pre-selecting a single quantum dot by electrical screening during lithography enables
-  deterministic fabrication of a single-photon LED around a known-good emitter.
-the_trick: During low-temperature photolithography, a DC current is applied to electrically excite individual
-  quantum dots, allowing spatial and spectral identification of a single isolated emitter before any device
-  processing begins. This replaces the three-channel optical screening setup with a simpler two-channel
-  electrical method, and the final device aperture (~8 μm) is defined around the pre-verified QD so that
+one_sentence_insight: Pre-selecting a single quantum dot by electrical screening during
+  lithography enables deterministic fabrication of a single-photon LED around a known-good
+  emitter.
+the_trick: During low-temperature photolithography, a DC current is applied to electrically
+  excite individual quantum dots, allowing spatial and spectral identification of
+  a single isolated emitter before any device processing begins. This replaces the
+  three-channel optical screening setup with a simpler two-channel electrical method,
+  and the final device aperture (~8 μm) is defined around the pre-verified QD so that
   current is confined to exactly one emitter.
-counterfactual: Without electrical pre-selection, devices are fabricated with large apertures containing
-  many randomly placed QDs, and single-dot emission is achieved only by accidentally reducing voltage
-  until one dot happens to emit. This makes reproducible, scalable single-photon sources impossible.
+counterfactual: Without electrical pre-selection, devices are fabricated with large
+  apertures containing many randomly placed QDs, and single-dot emission is achieved
+  only by accidentally reducing voltage until one dot happens to emit. This makes
+  reproducible, scalable single-photon sources impossible.
 enabling_conditions:
-- Low-temperature photolithography compatible with electrical QD excitation during processing
-- Pre-verified spatially and spectrally isolated single QD identified via electroluminescence mapping
-  under DC bias
-- Small device aperture (~8 μm) defined by wet-chemical oxidation of a high-Al layer to confine current
-  to the single pre-selected QD
-- Pulsed electrical excitation (200 MHz, 200 ps pulse width) to minimize re-excitation and preserve single-photon
-  statistics
+- Low-temperature photolithography compatible with electrical QD excitation during
+  processing
+- Pre-verified spatially and spectrally isolated single QD identified via electroluminescence
+  mapping under DC bias
+- Small device aperture (~8 μm) defined by wet-chemical oxidation of a high-Al layer
+  to confine current to the single pre-selected QD
+- Pulsed electrical excitation (200 MHz, 200 ps pulse width) to minimize re-excitation
+  and preserve single-photon statistics
 problem_structure:
-  objects: Individual InP quantum dots embedded in a semiconductor heterostructure, each acting as a potential
-    single-photon emitter; device apertures, contacts, and oxidation layers that define current pathways.
-  unknown: The spatial and spectral location of a single, isolated, high-quality quantum dot emitter that
-    can serve as the sole active element in a fabricated LED device.
-  constraints: QDs are randomly distributed with finite density; device apertures must be small enough
-    to confine current to one QD; lithography must proceed at low temperature; electrical screening must
-    not degrade QD quality; residual background and re-excitation set a floor on g²(0).
-  objective: Deterministically fabricate a single-photon LED containing exactly one verified quantum dot,
-    achieving g²_dcc(0) < 0.5 under electrical pulsed excitation.
-  regime: Nanoscale semiconductor device regime with low QD density, sub-wavelength apertures, and picosecond
-    electrical pulse excitation at cryogenic temperatures.
-  invariants: Each pre-selected QD emits at a fixed spectral line with a characteristic radiative decay
-    time (~599 ps); the fine structure splitting (2.79 μeV) and excitonic nature of the transition remain
-    constant once the QD is identified.
+  objects: Individual InP quantum dots embedded in a semiconductor heterostructure,
+    each acting as a potential single-photon emitter; device apertures, contacts,
+    and oxidation layers that define current pathways.
+  unknown: The spatial and spectral location of a single, isolated, high-quality quantum
+    dot emitter that can serve as the sole active element in a fabricated LED device.
+  constraints: QDs are randomly distributed with finite density; device apertures
+    must be small enough to confine current to one QD; lithography must proceed at
+    low temperature; electrical screening must not degrade QD quality; residual background
+    and re-excitation set a floor on g²(0).
+  objective: Deterministically fabricate a single-photon LED containing exactly one
+    verified quantum dot, achieving g²_dcc(0) < 0.5 under electrical pulsed excitation.
+  regime: Nanoscale semiconductor device regime with low QD density, sub-wavelength
+    apertures, and picosecond electrical pulse excitation at cryogenic temperatures.
+  invariants: Each pre-selected QD emits at a fixed spectral line with a characteristic
+    radiative decay time (~599 ps); the fine structure splitting (2.79 μeV) and excitonic
+    nature of the transition remain constant once the QD is identified.
 failed_attempts:
-- approach: Optical excitation screening requiring three separate channels (collection, lithography, and
-    optical excitation)
+- approach: Optical excitation screening requiring three separate channels (collection,
+    lithography, and optical excitation)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The three-channel optical setup complicated alignment and introduced time-dependent instabilities
-    from laser drift, making reliable pre-selection of a single QD before device fabrication impractical.
+  why_it_failed: The three-channel optical setup complicated alignment and introduced
+    time-dependent instabilities from laser drift, making reliable pre-selection of
+    a single QD before device fabrication impractical.
   span: s:004
-- approach: Fabricating devices with large apertures containing many QDs and reducing voltage to isolate
-    single-dot emission
+- approach: Fabricating devices with large apertures containing many QDs and reducing
+    voltage to isolate single-dot emission
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Single-emitter behavior was achieved only by accident when voltage was lowered until
-    one randomly located QD happened to emit, which was neither controllable nor scalable and wasted fabrication
-    effort on devices with multiple or defective emitters.
+  why_it_failed: Single-emitter behavior was achieved only by accident when voltage
+    was lowered until one randomly located QD happened to emit, which was neither
+    controllable nor scalable and wasted fabrication effort on devices with multiple
+    or defective emitters.
   span: s:006
 operator_interface:
   requires:
   - A sparse ensemble of candidate active elements distributed over a substrate surface
   - A contact scheme enabling in-situ electrical excitation and readout during fabrication
   - Spatial and spectral isolation of at least one candidate element from its neighbors
-  - A material layer amenable to selective lateral confinement (e.g., oxidation-selective composition)
+  - A material layer amenable to selective lateral confinement (e.g., oxidation-selective
+    composition)
   produces:
-  - A device containing exactly one verified active element with confirmed sub-Poissonian emission statistics
-  - Deterministic spatial registration of the active element within a sub-wavelength aperture
+  - A device containing exactly one verified active element with confirmed sub-Poissonian
+    emission statistics
+  - Deterministic spatial registration of the active element within a sub-wavelength
+    aperture
   - Guaranteed single-element operation without post-fabrication voltage tuning
   conflicts_with:
   - Candidate element density too high for spatial/spectral isolation during screening
-  - Excitation pulse duration too long relative to emitter radiative lifetime, inducing re-excitation
-  - Spectral background from unresolved neighboring elements contaminating autocorrelation measurement
+  - Excitation pulse duration too long relative to emitter radiative lifetime, inducing
+    re-excitation
+  - Spectral background from unresolved neighboring elements contaminating autocorrelation
+    measurement
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a stochastic many-candidate fabrication problem to a deterministic single-candidate
-    device by interleaving in-situ verification with progressive confinement, transforming "find one good
-    element after fabrication" into "fabricate around a pre-verified element."
+  abstract_form: 'Reduce a stochastic many-candidate fabrication problem to a deterministic
+    single-candidate device by interleaving in-situ verification with progressive
+    confinement, transforming "find one good element after fabrication" into "fabricate
+    around a pre-verified element."
 
     '
-  before_state: 'A substrate hosting many randomly distributed candidate active elements, with no guarantee
-    that any device aperture will contain exactly one functioning emitter; device performance is stochastic
-    and post-fabrication isolation requires ad-hoc parameter reduction.
+  before_state: 'A substrate hosting many randomly distributed candidate active elements,
+    with no guarantee that any device aperture will contain exactly one functioning
+    emitter; device performance is stochastic and post-fabrication isolation requires
+    ad-hoc parameter reduction.
 
     '
-  obstacle: 'The candidate elements are distributed stochastically, so any fixed-aperture device captures
-    a random subset; there is no post-hoc way to guarantee single-element operation without reducing global
-    drive parameters, which sacrifices efficiency and reproducibility.
+  obstacle: 'The candidate elements are distributed stochastically, so any fixed-aperture
+    device captures a random subset; there is no post-hoc way to guarantee single-element
+    operation without reducing global drive parameters, which sacrifices efficiency
+    and reproducibility.
 
     '
-  transformation: 'Interleave a verification pass (electrical excitation + spatial/spectral mapping) with
-    progressive device fabrication steps: first identify a single isolated candidate in-situ, then define
-    successively smaller confinement apertures centered on that candidate, so that each fabrication step
-    is committed only after the prior step has confirmed the target element''s quality and isolation.
+  transformation: 'Interleave a verification pass (electrical excitation + spatial/spectral
+    mapping) with progressive device fabrication steps: first identify a single isolated
+    candidate in-situ, then define successively smaller confinement apertures centered
+    on that candidate, so that each fabrication step is committed only after the prior
+    step has confirmed the target element''s quality and isolation.
 
     '
-  invariant_exploited: 'The candidate elements are spatially discrete and spectrally distinguishable at
-    the single-element level under electrical excitation, enabling unambiguous identification and spatial
-    registration before irreversible fabrication steps are taken.
+  invariant_exploited: 'The candidate elements are spatially discrete and spectrally
+    distinguishable at the single-element level under electrical excitation, enabling
+    unambiguous identification and spatial registration before irreversible fabrication
+    steps are taken.
 
     '
-  cost_paid: 'Additional fabrication steps (in-situ contact patterning, low-temperature lithography, intermediate
-    etching/deposition cycles) and the requirement that the candidate ensemble be dilute enough for unambiguous
-    spatial/spectral isolation during screening.
+  cost_paid: 'Additional fabrication steps (in-situ contact patterning, low-temperature
+    lithography, intermediate etching/deposition cycles) and the requirement that
+    the candidate ensemble be dilute enough for unambiguous spatial/spectral isolation
+    during screening.
 
     '
   preconditions:
-  - Candidate elements must be spatially sparse enough that at least one is isolated from neighbors in
-    both position and spectrum
-  - Each candidate element must be individually addressable and excitable via a contact scheme compatible
-    with the fabrication process
-  - A confinement mechanism (e.g., selective oxidation, etch stop) must exist that can shrink the active
-    region around a known coordinate
+  - Candidate elements must be spatially sparse enough that at least one is isolated
+    from neighbors in both position and spectrum
+  - Each candidate element must be individually addressable and excitable via a contact
+    scheme compatible with the fabrication process
+  - A confinement mechanism (e.g., selective oxidation, etch stop) must exist that
+    can shrink the active region around a known coordinate
   failure_modes:
-  - Candidate density too high, making spatial/spectral isolation ambiguous during the verification pass
-  - Excitation pulse too long relative to the emitter relaxation time, causing re-excitation that degrades
-    the verification signal and the final single-element statistics
-  - Spectral overlap between neighboring candidates prevents unambiguous identification, leading to fabrication
-    around a multi-element cluster
+  - Candidate density too high, making spatial/spectral isolation ambiguous during
+    the verification pass
+  - Excitation pulse too long relative to the emitter relaxation time, causing re-excitation
+    that degrades the verification signal and the final single-element statistics
+  - Spectral overlap between neighboring candidates prevents unambiguous identification,
+    leading to fabrication around a multi-element cluster
 sources:
 - id: ARXIV-1902.01180
-  title: Single-photon light emitting diodes based on pre-selected quantum dots using a deterministic
-    lithography technique
+  title: Single-photon light emitting diodes based on pre-selected quantum dots using
+    a deterministic lithography technique
   url: https://arxiv.org/abs/1902.01180
 solves:
 - P-single-photon-light-emitting-diodes-based-on-pre-selecte
@@ -169,6 +189,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

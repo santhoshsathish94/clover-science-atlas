@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5296644
 kind: solved_problem
-title: Hydraulic hydrogel actuators and robots optically and sonically camouflaged in water
+title: Hydraulic hydrogel actuators and robots optically and sonically camouflaged
+  in water
 year: 2017
 streams:
 - engineering
@@ -12,146 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 59eb28159f246e2f7bcf6421bcfa180f0d73e2a991334db4f20814c32a1f36d6
-one_sentence_insight: Replacing osmotic swelling with externally applied hydraulic pressure inside sealed
-  hydrogel chambers decouples actuation force from response speed, enabling soft robots that are both
-  powerful and fast.
-the_trick: Instead of relying on slow water diffusion through the gel (osmotic actuation), pressurized
-  water is pumped into sealed hydrogel chambers from an external syringe pump, so force scales linearly
-  with applied pressure and speed scales with pump flow rate — two independent knobs. This decoupling
-  lets force exceed 2 N while response time drops below 1 second, simultaneously, which osmotic actuators
-  cannot achieve.
-counterfactual: 'Without hydraulic decoupling, osmotic actuators are locked into a geometric trade-off:
-  shrinking the actuator from centimeters to under 100 μm to reach second-scale response collapses its
-  force from newtons to below 1 mN, making it useless for real work. Additionally, osmotic actuators turn
-  opaque when de-swollen, destroying any chance of optical camouflage in water.'
+one_sentence_insight: Replacing osmotic swelling with externally applied hydraulic
+  pressure inside sealed hydrogel chambers decouples actuation force from response
+  speed, enabling soft robots that are both powerful and fast.
+the_trick: Instead of relying on slow water diffusion through the gel (osmotic actuation),
+  pressurized water is pumped into sealed hydrogel chambers from an external syringe
+  pump, so force scales linearly with applied pressure and speed scales with pump
+  flow rate — two independent knobs. This decoupling lets force exceed 2 N while response
+  time drops below 1 second, simultaneously, which osmotic actuators cannot achieve.
+counterfactual: 'Without hydraulic decoupling, osmotic actuators are locked into a
+  geometric trade-off: shrinking the actuator from centimeters to under 100 μm to
+  reach second-scale response collapses its force from newtons to below 1 mN, making
+  it useless for real work. Additionally, osmotic actuators turn opaque when de-swollen,
+  destroying any chance of optical camouflage in water.'
 enabling_conditions:
-- PAAm-alginate tough hydrogel with dual crosslinking (covalent polyacrylamide + physical alginate) providing
-  anti-fatigue durability over 1000+ cycles
-- Sealed hydrogel chamber geometry with robust silicone-tubing and metallic-needle interfaces that sustain
-  pressurized water without leakage
-- Hydrogel water content above 90 wt.% yielding refractive index within 0.3% and acoustic impedance within
-  1% of pure water for dual optical and sonic camouflage
-- External programmable syringe pumps capable of supplying controlled flow rates (e.g., 120–600 ml/min)
-  to set actuation speed independently of force
+- PAAm-alginate tough hydrogel with dual crosslinking (covalent polyacrylamide + physical
+  alginate) providing anti-fatigue durability over 1000+ cycles
+- Sealed hydrogel chamber geometry with robust silicone-tubing and metallic-needle
+  interfaces that sustain pressurized water without leakage
+- Hydrogel water content above 90 wt.% yielding refractive index within 0.3% and acoustic
+  impedance within 1% of pure water for dual optical and sonic camouflage
+- External programmable syringe pumps capable of supplying controlled flow rates (e.g.,
+  120–600 ml/min) to set actuation speed independently of force
 problem_structure:
-  objects: Sealed hydrogel chambers (PAAm-alginate composite) connected to external fluidic circuits via
-    tubing and needles; pressurized water as the actuation medium; programmable syringe pumps as the external
-    driver.
-  unknown: The actuation force F and responsive time t as functions of applied hydraulic pressure ΔP,
-    chamber geometry, and external pump flow rate — specifically, how to achieve both high F and low t
-    simultaneously.
-  constraints: Force and speed are coupled through a single geometric dimension L in osmotic actuation
-    (both scale with L and osmotic pressure ΔΠ). The hydrogel must remain optically transparent (refractive
-    index matched to water) and acoustically impedance-matched to water for camouflage. Maximum pressure
-    is bounded by hydrogel mechanical stability (excessive pressure causes bulging instability).
-  objective: Maximize actuation force and minimize responsive time simultaneously while maintaining optical
-    and sonic transparency in aqueous environments.
-  regime: Macroscopic soft-actuator regime (millimeter to centimeter scale), quasi-static to low-frequency
-    dynamic cycling (0.5–2 Hz), moderate stresses (50–950 kPa), aqueous immersion.
-  invariants: The hydrogel's water content (>90 wt.%) and hence its refractive index (1.3365) and acoustic
-    impedance remain constant across actuation cycles. The linear force-pressure relationship holds across
-    cycles. Pressure-volume hysteresis curves remain stable over 1000+ cycles despite slight softening.
+  objects: Sealed hydrogel chambers (PAAm-alginate composite) connected to external
+    fluidic circuits via tubing and needles; pressurized water as the actuation medium;
+    programmable syringe pumps as the external driver.
+  unknown: The actuation force F and responsive time t as functions of applied hydraulic
+    pressure ΔP, chamber geometry, and external pump flow rate — specifically, how
+    to achieve both high F and low t simultaneously.
+  constraints: Force and speed are coupled through a single geometric dimension L
+    in osmotic actuation (both scale with L and osmotic pressure ΔΠ). The hydrogel
+    must remain optically transparent (refractive index matched to water) and acoustically
+    impedance-matched to water for camouflage. Maximum pressure is bounded by hydrogel
+    mechanical stability (excessive pressure causes bulging instability).
+  objective: Maximize actuation force and minimize responsive time simultaneously
+    while maintaining optical and sonic transparency in aqueous environments.
+  regime: Macroscopic soft-actuator regime (millimeter to centimeter scale), quasi-static
+    to low-frequency dynamic cycling (0.5–2 Hz), moderate stresses (50–950 kPa), aqueous
+    immersion.
+  invariants: The hydrogel's water content (>90 wt.%) and hence its refractive index
+    (1.3365) and acoustic impedance remain constant across actuation cycles. The linear
+    force-pressure relationship holds across cycles. Pressure-volume hysteresis curves
+    remain stable over 1000+ cycles despite slight softening.
 failed_attempts:
-- approach: Osmotic swelling/de-swelling hydrogel actuators driven by stimuli such as temperature, pH,
-    electric field, light, or ionic strength
+- approach: Osmotic swelling/de-swelling hydrogel actuators driven by stimuli such
+    as temperature, pH, electric field, light, or ionic strength
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: 'Both the actuation force and the responsive time scale with the same geometric dimension
-    L and osmotic pressure change ΔΠ, creating an unavoidable trade-off: increasing L raises force but
-    also raises response time quadratically through the diffusion length, so force and speed cannot be
-    independently optimized.'
+  why_it_failed: 'Both the actuation force and the responsive time scale with the
+    same geometric dimension L and osmotic pressure change ΔΠ, creating an unavoidable
+    trade-off: increasing L raises force but also raises response time quadratically
+    through the diffusion length, so force and speed cannot be independently optimized.'
   span: s:006
-- approach: Miniaturizing osmotic actuators to sub-100 μm dimensions to achieve second-scale response
-    times
+- approach: Miniaturizing osmotic actuators to sub-100 μm dimensions to achieve second-scale
+    response times
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Shrinking the osmotic actuator from centimeters to under 100 μm to reach second-scale
-    response times collapses the actuation force from newtons to less than 1 mN, leaving the actuator
-    in a regime too weak for practical work — the force-speed trade-off is a fundamental scaling law,
-    not a fabrication limitation.
+  why_it_failed: Shrinking the osmotic actuator from centimeters to under 100 μm to
+    reach second-scale response times collapses the actuation force from newtons to
+    less than 1 mN, leaving the actuator in a regime too weak for practical work —
+    the force-speed trade-off is a fundamental scaling law, not a fabrication limitation.
   span: s:013
-- approach: Osmotic hydrogel actuators used in de-swollen states requiring optical transparency
+- approach: Osmotic hydrogel actuators used in de-swollen states requiring optical
+    transparency
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Osmotic actuators turn opaque in their de-swollen states due to phase-separated polymer-rich
-    domains that scatter light, creating a discontinuous optical transition that destroys any possibility
-    of optical camouflage in water regardless of actuation force or speed.
+  why_it_failed: Osmotic actuators turn opaque in their de-swollen states due to phase-separated
+    polymer-rich domains that scatter light, creating a discontinuous optical transition
+    that destroys any possibility of optical camouflage in water regardless of actuation
+    force or speed.
   span: s:009
 operator_interface:
   requires:
-  - A sealed chamber whose internal volume can be changed by an externally supplied working fluid at controlled
-    pressure
-  - A chamber-wall material whose mechanical impedance and refractive index closely match the surrounding
-    medium
-  - A chamber-wall material with sufficient fatigue resistance to sustain repeated pressurization cycles
+  - A sealed chamber whose internal volume can be changed by an externally supplied
+    working fluid at controlled pressure
+  - A chamber-wall material whose mechanical impedance and refractive index closely
+    match the surrounding medium
+  - A chamber-wall material with sufficient fatigue resistance to sustain repeated
+    pressurization cycles
   produces:
-  - Actuation force independently tunable via applied pressure, decoupled from response speed
-  - Response speed independently tunable via external supply rate, decoupled from actuation force
-  - Optical and sonic transparency maintained in the surrounding medium throughout actuation cycles
+  - Actuation force independently tunable via applied pressure, decoupled from response
+    speed
+  - Response speed independently tunable via external supply rate, decoupled from
+    actuation force
+  - Optical and sonic transparency maintained in the surrounding medium throughout
+    actuation cycles
   conflicts_with:
-  - Applied pressure exceeding the structural yield or burst limit of the chamber walls
-  - Surrounding medium whose impedance or refractive index differs significantly from the chamber-wall
-    material
-  - Cyclic operation beyond the fatigue limit of the chamber-wall material, causing progressive softening
-    or leakage
+  - Applied pressure exceeding the structural yield or burst limit of the chamber
+    walls
+  - Surrounding medium whose impedance or refractive index differs significantly from
+    the chamber-wall material
+  - Cyclic operation beyond the fatigue limit of the chamber-wall material, causing
+    progressive softening or leakage
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: externally_driven_actuation_decoupling
-  abstract_form: 'Replace an internally-diffusion-limited actuation mechanism—where force and response
-    time are coupled through a single geometric length scale and a fixed material transport coefficient—with
-    an externally-driven pressure mechanism that independently sets force (via applied pressure) and speed
-    (via external supply rate), while maintaining medium-matched transparency throughout actuation.
+  abstract_form: 'Replace an internally-diffusion-limited actuation mechanism—where
+    force and response time are coupled through a single geometric length scale and
+    a fixed material transport coefficient—with an externally-driven pressure mechanism
+    that independently sets force (via applied pressure) and speed (via external supply
+    rate), while maintaining medium-matched transparency throughout actuation.
 
     '
-  before_state: 'A responsive material whose actuation force and response time are both governed by the
-    same internal transport process (e.g., diffusion) and a single geometric length scale L, creating
-    an intrinsic trade-off: increasing L raises force but also raises response time quadratically or super-linearly.
+  before_state: 'A responsive material whose actuation force and response time are
+    both governed by the same internal transport process (e.g., diffusion) and a single
+    geometric length scale L, creating an intrinsic trade-off: increasing L raises
+    force but also raises response time quadratically or super-linearly.
 
     '
-  obstacle: 'Force and speed are coupled through a single diffusive length scale and a fixed material
-    transport coefficient, making it impossible to independently optimize both quantities; shrinking the
-    system to gain speed collapses the available force by orders of magnitude.
+  obstacle: 'Force and speed are coupled through a single diffusive length scale and
+    a fixed material transport coefficient, making it impossible to independently
+    optimize both quantities; shrinking the system to gain speed collapses the available
+    force by orders of magnitude.
 
     '
-  transformation: 'Enclose the responsive material in a sealed chamber and drive actuation by externally
-    applied pressure rather than internal diffusion. Force becomes proportional to applied pressure ΔP
-    (independent of L), and response time becomes determined by the external supply rate (volume / flow
-    rate), fully decoupling the two performance axes.
+  transformation: 'Enclose the responsive material in a sealed chamber and drive actuation
+    by externally applied pressure rather than internal diffusion. Force becomes proportional
+    to applied pressure ΔP (independent of L), and response time becomes determined
+    by the external supply rate (volume / flow rate), fully decoupling the two performance
+    axes.
 
     '
-  invariant_exploited: 'The linear relationship between applied pressure and resulting force (Pascal''s
-    principle / linear elasticity at moderate strain), combined with the near-impedance-match and near-refractive-index-match
-    between the chamber-wall material and the surrounding medium (both >90% water by mass, giving ~0.3%
-    refractive-index difference and ~1% acoustic-impedance difference).
+  invariant_exploited: 'The linear relationship between applied pressure and resulting
+    force (Pascal''s principle / linear elasticity at moderate strain), combined with
+    the near-impedance-match and near-refractive-index-match between the chamber-wall
+    material and the surrounding medium (both >90% water by mass, giving ~0.3% refractive-index
+    difference and ~1% acoustic-impedance difference).
 
     '
-  cost_paid: 'Requires external pumping infrastructure (syringe pumps, tubing, needles) that must be integrated
-    with the actuator body; chamber walls are subject to fatigue under cyclic pressurization with progressive
-    softening; diffusive water loss through chamber walls (finite permeability) causes slow pressure decay;
-    maximum operating pressure is bounded by the structural integrity of the chamber walls before unstable
+  cost_paid: 'Requires external pumping infrastructure (syringe pumps, tubing, needles)
+    that must be integrated with the actuator body; chamber walls are subject to fatigue
+    under cyclic pressurization with progressive softening; diffusive water loss through
+    chamber walls (finite permeability) causes slow pressure decay; maximum operating
+    pressure is bounded by the structural integrity of the chamber walls before unstable
     inflation occurs.
 
     '
   preconditions:
-  - A sealed, pressure-resistant chamber geometry that can sustain repeated pressurization without rupture
-    or leakage
-  - A chamber-wall material with a fatigue-resistant composite network (e.g., dual-crosslink architecture)
-    to survive >1000 cycles
-  - An external fluid-supply system capable of delivering controlled pressure at programmable flow rates
-  - The surrounding medium must have impedance and optical properties closely matched to the chamber-wall
-    material for transparency to be maintained
+  - A sealed, pressure-resistant chamber geometry that can sustain repeated pressurization
+    without rupture or leakage
+  - A chamber-wall material with a fatigue-resistant composite network (e.g., dual-crosslink
+    architecture) to survive >1000 cycles
+  - An external fluid-supply system capable of delivering controlled pressure at programmable
+    flow rates
+  - The surrounding medium must have impedance and optical properties closely matched
+    to the chamber-wall material for transparency to be maintained
   failure_modes:
-  - Excessive applied pressure causes unstable inflation (bulging) and structural failure of the chamber
-    walls
-  - Cyclic fatigue progressively softens the chamber-wall material, reducing maximum sustainable actuation
-    pressure over repeated cycles
-  - Diffusive permeation of the working fluid through chamber walls causes slow pressure loss, limiting
-    hold-time at a given actuation state
-  - If the surrounding medium's impedance or refractive index diverges significantly from the chamber-wall
-    material, transparency is lost and camouflage fails
+  - Excessive applied pressure causes unstable inflation (bulging) and structural
+    failure of the chamber walls
+  - Cyclic fatigue progressively softens the chamber-wall material, reducing maximum
+    sustainable actuation pressure over repeated cycles
+  - Diffusive permeation of the working fluid through chamber walls causes slow pressure
+    loss, limiting hold-time at a given actuation state
+  - If the surrounding medium's impedance or refractive index diverges significantly
+    from the chamber-wall material, transparency is lost and camouflage fails
 sources:
 - id: PMC-5296644
-  title: Hydraulic hydrogel actuators and robots optically and sonically camouflaged in water
+  title: Hydraulic hydrogel actuators and robots optically and sonically camouflaged
+    in water
   url: https://doi.org/10.1038/ncomms14230
 solves:
 - P-hydraulic-hydrogel-actuators-and-robots-optically-and-so
@@ -194,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

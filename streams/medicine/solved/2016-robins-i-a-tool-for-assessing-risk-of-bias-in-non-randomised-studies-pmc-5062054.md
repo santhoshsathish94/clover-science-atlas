@@ -12,148 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 1b11eed5dc0673670291a023656b72b4165268539ef6952e47062080d9a38f81
-one_sentence_insight: ROBINS-I redefines every non-randomised study as an attempt to emulate a hypothetical
-  randomised trial, then probes seven bias domains with factual signalling questions and carries forward
-  the worst rating.
-the_trick: The tool separates factual answers to signalling questions from subjective risk-of-bias judgements,
-  anchoring all bias assessments to a clearly specified target trial and effect of interest. A conservative
-  carry-forward rule then sets the overall rating to the worst single domain, so one fatal flaw cannot
-  be averaged away by six clean domains.
-counterfactual: Without the target-trial anchor and domain separation, reviewers would conflate external
-  validity with internal validity and mix factual evidence with subjective judgement, producing inconsistent
-  and irreproducible bias ratings across users. Without the carry-forward rule, a study with a critical
-  confounding flaw could receive an overall "Low risk" rating simply because other domains scored well.
+one_sentence_insight: ROBINS-I redefines every non-randomised study as an attempt
+  to emulate a hypothetical randomised trial, then probes seven bias domains with
+  factual signalling questions and carries forward the worst rating.
+the_trick: The tool separates factual answers to signalling questions from subjective
+  risk-of-bias judgements, anchoring all bias assessments to a clearly specified target
+  trial and effect of interest. A conservative carry-forward rule then sets the overall
+  rating to the worst single domain, so one fatal flaw cannot be averaged away by
+  six clean domains.
+counterfactual: Without the target-trial anchor and domain separation, reviewers would
+  conflate external validity with internal validity and mix factual evidence with
+  subjective judgement, producing inconsistent and irreproducible bias ratings across
+  users. Without the carry-forward rule, a study with a critical confounding flaw
+  could receive an overall "Low risk" rating simply because other domains scored well.
 enabling_conditions:
-- A clearly specified hypothetical target trial with defined population, intervention, comparator, and
-  outcomes
-- Pre-specified identification of confounders and co-interventions at the review protocol stage before
-  any study is assessed
-- Broadly factual signalling questions with defined response categories (Yes, Probably yes, Probably no,
-  No, No information)
-- Domain-level judgements calibrated to the same severity scale (Low, Moderate, Serious, Critical) across
-  all seven domains
-- Review teams with substantial methodological expertise and familiarity with modern epidemiological thinking
+- A clearly specified hypothetical target trial with defined population, intervention,
+  comparator, and outcomes
+- Pre-specified identification of confounders and co-interventions at the review protocol
+  stage before any study is assessed
+- Broadly factual signalling questions with defined response categories (Yes, Probably
+  yes, Probably no, No, No information)
+- Domain-level judgements calibrated to the same severity scale (Low, Moderate, Serious,
+  Critical) across all seven domains
+- Review teams with substantial methodological expertise and familiarity with modern
+  epidemiological thinking
 problem_structure:
-  objects: 'Non-randomised studies of interventions (cohort, case-control, quasi-randomised), each characterised
-    by seven bias domains: confounding, selection of participants, classification of interventions, deviations
-    from intended interventions, missing data, measurement of outcomes, and selection of the reported
-    result.'
-  unknown: The domain-level and overall risk-of-bias judgement for each study-outcome pair, expressed
-    as one of four categories (Low, Moderate, Serious, Critical) relative to a hypothetical target randomised
-    trial.
-  constraints: Bias is defined strictly as systematic difference between the NRSI result and the target
-    trial result; randomisation protects against pre-intervention biases but not post-intervention biases;
-    judgements must be anchored to a pre-specified effect of interest (intention-to-treat analogue or
-    per-protocol analogue).
-  objective: Produce a rigorous, domain-based, reproducible risk-of-bias assessment that separates factual
-    evidence from subjective judgement and prevents a single fatal bias domain from being masked by otherwise
-    clean domains.
-  regime: Observational evidence synthesis in systematic reviews where randomised trials are infeasible,
-    unavailable, or insufficient — particularly for long-term outcomes, rare events, adverse effects,
-    and real-world populations.
-  invariants: 'The carry-forward rule is monotone: adding a worse domain rating never lowers the overall
-    rating. Domain-level judgements carry the same meaning across all seven domains with respect to concern
-    about bias impact. Signalling question responses are factual and reproducible given the same study
-    text.'
+  objects: 'Non-randomised studies of interventions (cohort, case-control, quasi-randomised),
+    each characterised by seven bias domains: confounding, selection of participants,
+    classification of interventions, deviations from intended interventions, missing
+    data, measurement of outcomes, and selection of the reported result.'
+  unknown: The domain-level and overall risk-of-bias judgement for each study-outcome
+    pair, expressed as one of four categories (Low, Moderate, Serious, Critical) relative
+    to a hypothetical target randomised trial.
+  constraints: Bias is defined strictly as systematic difference between the NRSI
+    result and the target trial result; randomisation protects against pre-intervention
+    biases but not post-intervention biases; judgements must be anchored to a pre-specified
+    effect of interest (intention-to-treat analogue or per-protocol analogue).
+  objective: Produce a rigorous, domain-based, reproducible risk-of-bias assessment
+    that separates factual evidence from subjective judgement and prevents a single
+    fatal bias domain from being masked by otherwise clean domains.
+  regime: Observational evidence synthesis in systematic reviews where randomised
+    trials are infeasible, unavailable, or insufficient — particularly for long-term
+    outcomes, rare events, adverse effects, and real-world populations.
+  invariants: 'The carry-forward rule is monotone: adding a worse domain rating never
+    lowers the overall rating. Domain-level judgements carry the same meaning across
+    all seven domains with respect to concern about bias impact. Signalling question
+    responses are factual and reproducible given the same study text.'
 failed_attempts:
 - approach: Newcastle-Ottawa Scale
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: It mixed items relating to external validity (generalisability) with items about internal
-    validity (bias), creating conceptual confusion, and lacked a comprehensive manual so instructions
-    could be interpreted differently by different users, undermining reliability.
+  why_it_failed: It mixed items relating to external validity (generalisability) with
+    items about internal validity (bias), creating conceptual confusion, and lacked
+    a comprehensive manual so instructions could be interpreted differently by different
+    users, undermining reliability.
   span: s:005
 - approach: Downs-Black checklist
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Like Newcastle-Ottawa, it conflated external and internal validity items and had no comprehensive
-    manual, leaving systematic reviews without a rigorous, domain-based bias assessment tool for non-randomised
-    evidence.
+  why_it_failed: Like Newcastle-Ottawa, it conflated external and internal validity
+    items and had no comprehensive manual, leaving systematic reviews without a rigorous,
+    domain-based bias assessment tool for non-randomised evidence.
   span: s:005
-- approach: Existing domain-based tools for randomised trials (Cochrane RoB), diagnostic accuracy (QUADAS-2),
-    and systematic reviews (ROBIS)
+- approach: Existing domain-based tools for randomised trials (Cochrane RoB), diagnostic
+    accuracy (QUADAS-2), and systematic reviews (ROBIS)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These tools were designed for study designs with fundamentally different bias structures;
-    randomisation protects against pre-intervention biases like confounding and selection but does not
-    protect against post-intervention biases, and no existing tool captured this distinction or provided
-    a principled definition of bias for non-randomised studies.
+  why_it_failed: These tools were designed for study designs with fundamentally different
+    bias structures; randomisation protects against pre-intervention biases like confounding
+    and selection but does not protect against post-intervention biases, and no existing
+    tool captured this distinction or provided a principled definition of bias for
+    non-randomised studies.
   span: s:006
 operator_interface:
   requires:
-  - A well-defined target trial specification (population, intervention, comparator, outcomes, effect-of-interest
-    type) fixed before any study is assessed
-  - A set of mutually independent assessment domains that partition the total bias structure without overlap
-  - Domain-level judgements on an ordinal scale with a shared semantic meaning across domains
-  - Factual evidence extractable from each study for each signalling question (or explicit acknowledgment
-    of absence)
+  - A well-defined target trial specification (population, intervention, comparator,
+    outcomes, effect-of-interest type) fixed before any study is assessed
+  - A set of mutually independent assessment domains that partition the total bias
+    structure without overlap
+  - Domain-level judgements on an ordinal scale with a shared semantic meaning across
+    domains
+  - Factual evidence extractable from each study for each signalling question (or
+    explicit acknowledgment of absence)
   produces:
   - A domain-level ordinal risk rating per outcome per study
   - An overall ordinal risk rating per outcome per study via worst-case carry-forward
-  - A structured, auditable justification trace (signalling answers + free-text) separating evidence from
-    judgement
+  - A structured, auditable justification trace (signalling answers + free-text) separating
+    evidence from judgement
   conflicts_with:
-  - Designs where bias domains are not cleanly separable (e.g., self-controlled designs, interrupted time
-    series) without extension
-  - Assessment contexts requiring numeric quality scores or weighted aggregation rather than ordinal worst-case
-    carry-forward
-  - Situations where the target trial cannot be specified due to absence of a well-defined intervention
-    or comparator
+  - Designs where bias domains are not cleanly separable (e.g., self-controlled designs,
+    interrupted time series) without extension
+  - Assessment contexts requiring numeric quality scores or weighted aggregation rather
+    than ordinal worst-case carry-forward
+  - Situations where the target trial cannot be specified due to absence of a well-defined
+    intervention or comparator
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a heterogeneous set of non-random observational estimates to a common causal
-    target by defining a hypothetical ideal trial, decomposing total bias into independent domains, and
-    aggregating domain-level ordinal judgements via a worst-case carry-forward rule.
+  abstract_form: 'Reduce a heterogeneous set of non-random observational estimates
+    to a common causal target by defining a hypothetical ideal trial, decomposing
+    total bias into independent domains, and aggregating domain-level ordinal judgements
+    via a worst-case carry-forward rule.
 
     '
-  before_state: 'A collection of non-random observational estimates, each produced by a different design,
-    each potentially subject to multiple distinct and interacting sources of systematic error, with no
-    principled way to define or compare their biases.
+  before_state: 'A collection of non-random observational estimates, each produced
+    by a different design, each potentially subject to multiple distinct and interacting
+    sources of systematic error, with no principled way to define or compare their
+    biases.
 
     '
-  obstacle: 'Pre-existing assessment tools conflate external validity with internal validity, lack a principled
-    definition of bias for non-random designs, and produce ambiguous or user-dependent scores — making
-    cross-study bias comparison incoherent.
+  obstacle: 'Pre-existing assessment tools conflate external validity with internal
+    validity, lack a principled definition of bias for non-random designs, and produce
+    ambiguous or user-dependent scores — making cross-study bias comparison incoherent.
 
     '
-  transformation: '(1) Anchor every estimate to a single hypothetical target trial, redefining bias as
-    the systematic deviation from that target. (2) Decompose the deviation into K independent bias domains,
-    each probed by factual signalling questions. (3) Map each domain to an ordinal risk level. (4) Apply
-    a max-operator (carry-forward) across domains to yield a single overall ordinal rating, ensuring no
-    domain-level flaw is averaged away.
+  transformation: '(1) Anchor every estimate to a single hypothetical target trial,
+    redefining bias as the systematic deviation from that target. (2) Decompose the
+    deviation into K independent bias domains, each probed by factual signalling questions.
+    (3) Map each domain to an ordinal risk level. (4) Apply a max-operator (carry-forward)
+    across domains to yield a single overall ordinal rating, ensuring no domain-level
+    flaw is averaged away.
 
     '
-  invariant_exploited: 'The monotonicity of the max-operator over an ordinal scale — adding a worse domain-level
-    judgement can never lower the overall rating, guaranteeing that a single fatal flaw dominates the
-    aggregate. This conservative aggregation invariant prevents compensatory masking.
+  invariant_exploited: 'The monotonicity of the max-operator over an ordinal scale
+    — adding a worse domain-level judgement can never lower the overall rating, guaranteeing
+    that a single fatal flaw dominates the aggregate. This conservative aggregation
+    invariant prevents compensatory masking.
 
     '
-  cost_paid: 'Requires upfront specification of a target trial and identification of prognostic factors
-    at the protocol stage; demands domain-specific methodological expertise per assessment; sacrifices
-    quantitative precision (no numeric score) in exchange for interpretability and conservatism; does
-    not address imprecision or generalisability.
+  cost_paid: 'Requires upfront specification of a target trial and identification
+    of prognostic factors at the protocol stage; demands domain-specific methodological
+    expertise per assessment; sacrifices quantitative precision (no numeric score)
+    in exchange for interpretability and conservatism; does not address imprecision
+    or generalisability.
 
     '
   preconditions:
-  - A well-defined target trial (population, intervention, comparator, outcomes, effect-of-interest) must
-    be specifiable before assessment begins
-  - Bias sources must be decomposable into a finite set of domains that are conceptually independent
-  - Each domain must admit factual signalling questions whose answers are extractable from the study report
-    (or explicitly marked as absent)
-  - Assessors must share a common ordinal scale with consistent semantic meaning across domains
+  - A well-defined target trial (population, intervention, comparator, outcomes, effect-of-interest)
+    must be specifiable before assessment begins
+  - Bias sources must be decomposable into a finite set of domains that are conceptually
+    independent
+  - Each domain must admit factual signalling questions whose answers are extractable
+    from the study report (or explicitly marked as absent)
+  - Assessors must share a common ordinal scale with consistent semantic meaning across
+    domains
   failure_modes:
-  - When bias domains are not cleanly separable (e.g., confounding and selection are entangled in self-controlled
-    designs), the decomposition loses independence and the carry-forward rule may over- or under-state
-    risk
-  - When the target trial cannot be specified (no clear intervention or comparator), the entire anchoring
-    step collapses and bias becomes undefined
-  - When factual signalling questions cannot be answered from the study report and "No information" is
-    frequent, the separation of evidence from judgement degrades and inter-assessor reliability drops
-  - When a numeric quality score or weighted aggregation is required by downstream use, the ordinal worst-case
-    output must be re-encoded, potentially losing information
+  - When bias domains are not cleanly separable (e.g., confounding and selection are
+    entangled in self-controlled designs), the decomposition loses independence and
+    the carry-forward rule may over- or under-state risk
+  - When the target trial cannot be specified (no clear intervention or comparator),
+    the entire anchoring step collapses and bias becomes undefined
+  - When factual signalling questions cannot be answered from the study report and
+    "No information" is frequent, the separation of evidence from judgement degrades
+    and inter-assessor reliability drops
+  - When a numeric quality score or weighted aggregation is required by downstream
+    use, the ordinal worst-case output must be re-encoded, potentially losing information
 sources:
 - id: PMC-5062054
-  title: 'ROBINS-I: a tool for assessing risk of bias in non-randomised studies of interventions'
+  title: 'ROBINS-I: a tool for assessing risk of bias in non-randomised studies of
+    interventions'
   url: https://doi.org/10.1136/bmj.i4919
 solves:
 - P-robins-i-a-tool-for-assessing-risk-of-bias-in-non-random
@@ -197,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

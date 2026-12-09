@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W1965571022
 kind: solved_problem
-title: 'Elemental ratio measurements of organic compounds using aerosol mass spectrometry: characterization,
-  improved calibration, and implications'
+title: 'Elemental ratio measurements of organic compounds using aerosol mass spectrometry:
+  characterization, improved calibration, and implications'
 year: 2015
 streams:
 - earth-climate
@@ -13,78 +13,90 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 6e9c932027a0a6afcdba2df52e4b22db355a86edfb24db086af7f8c6fc9a160c
-one_sentence_insight: Composition-dependent correction factors derived from specific ion fragment ratios
-  fix aerosol mass spectrometry elemental ratio biases, raising measured O:C by 27% and H:C by 11%.
-the_trick: Instead of applying fixed calibration constants to all organic aerosol species, the Improved-Ambient
-  method uses the fractional ion intensities fCO₂⁺ and fCHO⁺ as linear predictors of composition-dependent
-  correction factors. These fragment ratios naturally vary with the oxygen content and functional-group
-  diversity of the organic species being analyzed, so the calibration self-adjusts to the actual fragmentation
-  behavior of each compound class during thermal vaporization above 200 °C.
-counterfactual: Without composition-dependent corrections, highly oxygenated ambient organic aerosol would
-  appear 27% less oxygenated than reality, systematically underestimating the oxidative aging state of
-  atmospheric particles. The fixed-factor approach cannot distinguish between multifunctional species
-  with fH₂O⁺/fCO⁺ ratios of 0.5–1.5 and alcohols with ratios exceeding 10, collapsing a tenfold fragmentation
-  range into a single bias.
+one_sentence_insight: Composition-dependent correction factors derived from specific
+  ion fragment ratios fix aerosol mass spectrometry elemental ratio biases, raising
+  measured O:C by 27% and H:C by 11%.
+the_trick: Instead of applying fixed calibration constants to all organic aerosol
+  species, the Improved-Ambient method uses the fractional ion intensities fCO₂⁺ and
+  fCHO⁺ as linear predictors of composition-dependent correction factors. These fragment
+  ratios naturally vary with the oxygen content and functional-group diversity of
+  the organic species being analyzed, so the calibration self-adjusts to the actual
+  fragmentation behavior of each compound class during thermal vaporization above
+  200 °C.
+counterfactual: Without composition-dependent corrections, highly oxygenated ambient
+  organic aerosol would appear 27% less oxygenated than reality, systematically underestimating
+  the oxidative aging state of atmospheric particles. The fixed-factor approach cannot
+  distinguish between multifunctional species with fH₂O⁺/fCO⁺ ratios of 0.5–1.5 and
+  alcohols with ratios exceeding 10, collapsing a tenfold fragmentation range into
+  a single bias.
 enabling_conditions:
-- Laboratory standards spanning molecular O:C ratios from 0.3 to 1.25 across multifunctional compounds,
-  polyacids, diacids, esters, and alcohols
-- Identification of fCO₂⁺ and fCHO⁺ as fragment ions whose intensities correlate linearly with composition-dependent
-  fragmentation behavior
-- Demonstration that thermal decomposition above 200 °C produces distinguishable CO₂⁺, CO⁺, and H₂O⁺ fragments
-  tied to specific functional groups
-- Mixture averaging effect where errors in individual molecule predictions partially cancel, reducing
-  net error as species count increases
+- Laboratory standards spanning molecular O:C ratios from 0.3 to 1.25 across multifunctional
+  compounds, polyacids, diacids, esters, and alcohols
+- Identification of fCO₂⁺ and fCHO⁺ as fragment ions whose intensities correlate linearly
+  with composition-dependent fragmentation behavior
+- Demonstration that thermal decomposition above 200 °C produces distinguishable CO₂⁺,
+  CO⁺, and H₂O⁺ fragments tied to specific functional groups
+- Mixture averaging effect where errors in individual molecule predictions partially
+  cancel, reducing net error as species count increases
 problem_structure:
-  objects: Organic aerosol mixtures characterized by molecular formulas (CₓHᵧO_z) and their thermal decomposition
-    fragment ion patterns (fCO⁺, fCO₂⁺, fH₂O⁺, fCHO⁺) measured by aerosol mass spectrometry.
-  unknown: True elemental ratios (O:C, H:C, OM:OC) of ambient organic aerosol mixtures, corrected for
-    composition-dependent fragmentation biases in the mass spectrometer.
-  constraints: Thermal vaporization above 200 °C causes dehydration and decarboxylation whose extent varies
-    by functional group; field measurements in air suffer interference from gaseous N₂ and H₂O at CO⁺
-    and H₂O⁺ channels; fragment ion ratios span orders of magnitude across compound classes.
-  objective: Minimize average absolute relative error between AMS-derived and true molecular elemental
-    ratios across diverse organic aerosol species and mixtures.
-  regime: Ambient submicron organic aerosol dominated by oxidized OOA with high O:C values, measured in
-    air (not dry argon) at typical urban and remote field conditions.
-  invariants: Carbon oxidation state (OSC) is invariant to hydration/dehydration processes both in the
-    atmosphere and during analysis, making it a robust cross-method metric; mole-fraction-weighted averaging
-    of elemental ratios is exact for mixtures.
+  objects: Organic aerosol mixtures characterized by molecular formulas (CₓHᵧO_z)
+    and their thermal decomposition fragment ion patterns (fCO⁺, fCO₂⁺, fH₂O⁺, fCHO⁺)
+    measured by aerosol mass spectrometry.
+  unknown: True elemental ratios (O:C, H:C, OM:OC) of ambient organic aerosol mixtures,
+    corrected for composition-dependent fragmentation biases in the mass spectrometer.
+  constraints: Thermal vaporization above 200 °C causes dehydration and decarboxylation
+    whose extent varies by functional group; field measurements in air suffer interference
+    from gaseous N₂ and H₂O at CO⁺ and H₂O⁺ channels; fragment ion ratios span orders
+    of magnitude across compound classes.
+  objective: Minimize average absolute relative error between AMS-derived and true
+    molecular elemental ratios across diverse organic aerosol species and mixtures.
+  regime: Ambient submicron organic aerosol dominated by oxidized OOA with high O:C
+    values, measured in air (not dry argon) at typical urban and remote field conditions.
+  invariants: Carbon oxidation state (OSC) is invariant to hydration/dehydration processes
+    both in the atmosphere and during analysis, making it a robust cross-method metric;
+    mole-fraction-weighted averaging of elemental ratios is exact for mixtures.
 failed_attempts:
 - approach: Aiken-Ambient fixed calibration factors (Aiken et al. 2007, 2008)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The original calibration data set consisted primarily of reduced primary OA-like species
-    and a few OOA surrogates, failing to represent the multi-functional oxygenated moieties and high O:C
-    values characteristic of ambient OOA; fixed factors could not disentangle composition-dependent fragmentation
-    variation spanning fH₂O⁺/fCO⁺ ratios from 0.5 to over 10 across compound classes.
+  why_it_failed: The original calibration data set consisted primarily of reduced
+    primary OA-like species and a few OOA surrogates, failing to represent the multi-functional
+    oxygenated moieties and high O:C values characteristic of ambient OOA; fixed factors
+    could not disentangle composition-dependent fragmentation variation spanning fH₂O⁺/fCO⁺
+    ratios from 0.5 to over 10 across compound classes.
   span: s:003
-- approach: Direct measurement of organic signals at CO⁺ and H₂O⁺ in dry argon carrier gas
+- approach: Direct measurement of organic signals at CO⁺ and H₂O⁺ in dry argon carrier
+    gas
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: While dry argon allows direct measurement of organic signals at CO⁺ and H₂O⁺ without
-    interference, most field and chamber measurements are performed in air where interferences from gaseous
-    N₂ and H₂O make these channels unreliable, leaving the needed observable inaccessible under real-world
-    conditions.
+  why_it_failed: While dry argon allows direct measurement of organic signals at CO⁺
+    and H₂O⁺ without interference, most field and chamber measurements are performed
+    in air where interferences from gaseous N₂ and H₂O make these channels unreliable,
+    leaving the needed observable inaccessible under real-world conditions.
   span: s:006
 operator_interface:
   requires:
-  - A heterogeneous mixture whose constituent classes span a wide range of the observable proxy variable
-    (e.g., oxygen content)
-  - Measurable fragment-ion ratios that vary systematically with composition across the mixture's constituent
-    classes
-  - A calibration library spanning the composition space of interest (not dominated by a single composition
-    regime)
+  - A heterogeneous mixture whose constituent classes span a wide range of the observable
+    proxy variable (e.g., oxygen content)
+  - Measurable fragment-ion ratios that vary systematically with composition across
+    the mixture's constituent classes
+  - A calibration library spanning the composition space of interest (not dominated
+    by a single composition regime)
   produces:
-  - Composition-corrected elemental ratios with reduced systematic bias across heterogeneous mixtures
-  - A more robust oxidation-state metric that is invariant to hydration/dehydration artifacts
+  - Composition-corrected elemental ratios with reduced systematic bias across heterogeneous
+    mixtures
+  - A more robust oxidation-state metric that is invariant to hydration/dehydration
+    artifacts
   conflicts_with:
-  - Mixture dominated by a single extreme composition class outside the calibration library (e.g., pure
-    alcohols with fragment ratios > 10)
-  - Situations where the observable proxy does not vary monotonically or linearly with the target quantity
+  - Mixture dominated by a single extreme composition class outside the calibration
+    library (e.g., pure alcohols with fragment ratios > 10)
+  - Situations where the observable proxy does not vary monotonically or linearly
+    with the target quantity
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: observable_proxy_conditioned_recalibration
-  abstract_form: 'Replace fixed calibration constants with composition-dependent correction factors
+  abstract_form: 'Replace fixed calibration constants with composition-dependent correction
+    factors
 
     that are linear functions of an observable proxy signal, where the proxy varies
 
@@ -93,7 +105,8 @@ operator_card:
     classes, thereby reducing systematic bias in estimated aggregate properties.
 
     '
-  before_state: 'A heterogeneous mixture of entities is measured through a destructive or
+  before_state: 'A heterogeneous mixture of entities is measured through a destructive
+    or
 
     perturbing observation process whose response function varies nonlinearly
 
@@ -117,7 +130,8 @@ operator_card:
     underrepresented composition regimes.
 
     '
-  transformation: '(1) Characterize the response function across a broad calibration library
+  transformation: '(1) Characterize the response function across a broad calibration
+    library
 
     spanning the full composition space. (2) Identify an observable proxy signal
 
@@ -132,7 +146,8 @@ operator_card:
     constituents partially cancel in the mixture aggregate.
 
     '
-  invariant_exploited: 'The linear relationship between the observable proxy signal and the
+  invariant_exploited: 'The linear relationship between the observable proxy signal
+    and the
 
     composition-dependent bias, combined with the statistical cancellation of
 
@@ -153,23 +168,23 @@ operator_card:
 
     '
   preconditions:
-  - The observable proxy signal must vary systematically and measurably with the target quantity across
-    all constituent classes in the mixture.
-  - The calibration library must span the composition range of the target mixture, not be dominated by
-    a single regime.
-  - The mixture must be sufficiently heterogeneous that individual-species errors partially cancel in
-    the aggregate.
+  - The observable proxy signal must vary systematically and measurably with the target
+    quantity across all constituent classes in the mixture.
+  - The calibration library must span the composition range of the target mixture,
+    not be dominated by a single regime.
+  - The mixture must be sufficiently heterogeneous that individual-species errors
+    partially cancel in the aggregate.
   failure_modes:
-  - Mixture dominated by a single extreme composition class whose response function lies outside the calibration
-    library (e.g., fragment ratios > 10).
-  - Observable proxy signal does not vary monotonically or linearly with the target quantity, breaking
-    the linear correction assumption.
-  - Single-species or highly homogeneous mixtures where error cancellation does not occur, leaving full
-    residual bias.
+  - Mixture dominated by a single extreme composition class whose response function
+    lies outside the calibration library (e.g., fragment ratios > 10).
+  - Observable proxy signal does not vary monotonically or linearly with the target
+    quantity, breaking the linear correction assumption.
+  - Single-species or highly homogeneous mixtures where error cancellation does not
+    occur, leaving full residual bias.
 sources:
 - id: W1965571022
-  title: 'Elemental ratio measurements of organic compounds using aerosol mass spectrometry: characterization,
-    improved calibration, and implications'
+  title: 'Elemental ratio measurements of organic compounds using aerosol mass spectrometry:
+    characterization, improved calibration, and implications'
   url: https://doi.org/10.5194/acp-15-253-2015
 solves:
 - P-elemental-ratio-measurements-of-organic-compounds-using-
@@ -213,6 +228,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

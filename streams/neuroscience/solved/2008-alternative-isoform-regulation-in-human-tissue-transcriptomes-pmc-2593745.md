@@ -12,125 +12,141 @@ distillation_status: trusted
 source_tier: A
 license: CC-OA-PMC
 source_sha256: 14226aafc6475fc633fafbb883851fbac518e5d5382abd7f2645a5eba022fd71
-one_sentence_insight: Deep sequencing of cDNA fragments across 15 human tissues reveals that 92–94% of
-  multi-exon genes undergo alternative splicing, with most events regulated differently between tissues.
-the_trick: The mRNA-SEQ protocol generates 12–29 million short cDNA fragments per sample, producing read
-  densities over 100-fold higher in exons than introns, which enables direct digital quantification of
-  isoform ratios via Percent Spliced In (Ψ) without relying on hybridization-based probes. By requiring
-  multiple independent splice junction reads with distinct alignment start positions, the method achieves
+one_sentence_insight: Deep sequencing of cDNA fragments across 15 human tissues reveals
+  that 92–94% of multi-exon genes undergo alternative splicing, with most events regulated
+  differently between tissues.
+the_trick: The mRNA-SEQ protocol generates 12–29 million short cDNA fragments per
+  sample, producing read densities over 100-fold higher in exons than introns, which
+  enables direct digital quantification of isoform ratios via Percent Spliced In (Ψ)
+  without relying on hybridization-based probes. By requiring multiple independent
+  splice junction reads with distinct alignment start positions, the method achieves
   stringent, noise-resistant detection of alternative isoforms genome-wide.
-counterfactual: Without deep-coverage direct sequencing, tissue-specific alternative splicing events would
-  remain largely invisible because EST-based studies lacked statistical power and microarrays could not
-  reliably resolve closely related isoforms differing only in small variably included regions.
+counterfactual: Without deep-coverage direct sequencing, tissue-specific alternative
+  splicing events would remain largely invisible because EST-based studies lacked
+  statistical power and microarrays could not reliably resolve closely related isoforms
+  differing only in small variably included regions.
 enabling_conditions:
-- Read depth sufficient to detect both abundant and low-abundance isoforms with near-linear proportionality
-  to true expression across five orders of magnitude
-- Stringent junction-based detection requiring multiple independent splice junction reads with different
-  alignment start positions to minimize false positives
-- Availability of diverse tissue panel (10 tissues plus 5 cell lines) enabling cross-tissue comparison
-  of inclusion ratios
-- Validation against quantitative RT-PCR for 787 genes confirming accuracy of relative expression measurements
+- Read depth sufficient to detect both abundant and low-abundance isoforms with near-linear
+  proportionality to true expression across five orders of magnitude
+- Stringent junction-based detection requiring multiple independent splice junction
+  reads with different alignment start positions to minimize false positives
+- Availability of diverse tissue panel (10 tissues plus 5 cell lines) enabling cross-tissue
+  comparison of inclusion ratios
+- Validation against quantitative RT-PCR for 787 genes confirming accuracy of relative
+  expression measurements
 problem_structure:
-  objects: Pre-mRNA transcripts from multi-exon genes, each capable of producing multiple mature mRNA
-    isoforms via eight classes of alternative splicing events (skipped exons, retained introns, mutually
-    exclusive exons, alternative 5′/3′ splice sites, tandem UTRs, mutually exclusive 3′ UTRs, mutually
-    exclusive 5′ exons).
-  unknown: The tissue-specific inclusion ratio (Ψ) for each alternative splicing event across the transcriptome,
-    and the map of which events are differentially regulated between tissues versus cell lines versus
-    individuals.
-  constraints: Each isoform must be supported by multiple independent splice junction reads; allele-specific
-    splicing can confound true alternative splicing; tissue samples derive from single anonymous individuals
-    so inter-individual variation (2–3× less common than tissue variation) contaminates tissue-specific
-    signals; novel exon discovery requires very deep sequencing for comprehensive coverage.
-  objective: Genome-wide quantification of alternative splicing extent and tissue-specific regulation,
-    identifying switch-like exons with dramatically different inclusion levels and characterizing their
-    sequence conservation and regulatory motifs.
-  regime: Mammalian transcriptome at genome scale with approximately 105K alternative splicing events
-    analyzed across 15 tissue/cell-line samples, requiring deep sequencing (12–29 million reads per sample)
-    to resolve low-abundance isoforms.
-  invariants: Read density is linearly proportional to true gene expression across five orders of magnitude;
-    approximately 60% of reads map uniquely to the genome and 4% to splice junctions; mapping error rate
-    is approximately 0.1%; switch-like exons show higher sequence conservation in regulatory regions and
-    more commonly preserve reading frames.
+  objects: Pre-mRNA transcripts from multi-exon genes, each capable of producing multiple
+    mature mRNA isoforms via eight classes of alternative splicing events (skipped
+    exons, retained introns, mutually exclusive exons, alternative 5′/3′ splice sites,
+    tandem UTRs, mutually exclusive 3′ UTRs, mutually exclusive 5′ exons).
+  unknown: The tissue-specific inclusion ratio (Ψ) for each alternative splicing event
+    across the transcriptome, and the map of which events are differentially regulated
+    between tissues versus cell lines versus individuals.
+  constraints: Each isoform must be supported by multiple independent splice junction
+    reads; allele-specific splicing can confound true alternative splicing; tissue
+    samples derive from single anonymous individuals so inter-individual variation
+    (2–3× less common than tissue variation) contaminates tissue-specific signals;
+    novel exon discovery requires very deep sequencing for comprehensive coverage.
+  objective: Genome-wide quantification of alternative splicing extent and tissue-specific
+    regulation, identifying switch-like exons with dramatically different inclusion
+    levels and characterizing their sequence conservation and regulatory motifs.
+  regime: Mammalian transcriptome at genome scale with approximately 105K alternative
+    splicing events analyzed across 15 tissue/cell-line samples, requiring deep sequencing
+    (12–29 million reads per sample) to resolve low-abundance isoforms.
+  invariants: Read density is linearly proportional to true gene expression across
+    five orders of magnitude; approximately 60% of reads map uniquely to the genome
+    and 4% to splice junctions; mapping error rate is approximately 0.1%; switch-like
+    exons show higher sequence conservation in regulatory regions and more commonly
+    preserve reading frames.
 failed_attempts:
 - approach: Expressed sequence tag (EST) analysis
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: EST-based studies yielded relatively low estimates of tissue specificity because they
-    lacked the statistical power needed to detect differences in isoform levels, as the number of sequenced
-    tags per gene was insufficient to reliably quantify subtle quantitative differences between closely
-    related mRNA isoforms.
+  why_it_failed: EST-based studies yielded relatively low estimates of tissue specificity
+    because they lacked the statistical power needed to detect differences in isoform
+    levels, as the number of sequenced tags per gene was insufficient to reliably
+    quantify subtle quantitative differences between closely related mRNA isoforms.
   span: s:002
 - approach: Microarray hybridization-based analysis
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Microarray analyses were constrained in their ability to distinguish closely related
-    mRNA isoforms, particularly for events like alternative 5′ and 3′ splice sites where the variably
-    included region is often quite small, making it impossible to reliably resolve subtle quantitative
-    differences between isoforms via probe hybridization.
+  why_it_failed: Microarray analyses were constrained in their ability to distinguish
+    closely related mRNA isoforms, particularly for events like alternative 5′ and
+    3′ splice sites where the variably included region is often quite small, making
+    it impossible to reliably resolve subtle quantitative differences between isoforms
+    via probe hybridization.
   span: s:002
 operator_interface:
   requires:
-  - A discrete event space with at least two mutually exclusive states per locus (e.g., inclusion vs.
-    exclusion)
-  - Sufficient sampling depth so that read counts per state are linearly proportional to true abundance
-    across multiple orders of magnitude
-  - A reference coordinate system enabling unambiguous assignment of sampled fragments to specific event
-    loci
+  - A discrete event space with at least two mutually exclusive states per locus (e.g.,
+    inclusion vs. exclusion)
+  - Sufficient sampling depth so that read counts per state are linearly proportional
+    to true abundance across multiple orders of magnitude
+  - A reference coordinate system enabling unambiguous assignment of sampled fragments
+    to specific event loci
   produces:
-  - Per-event continuous inclusion-ratio scalar in [0,1] quantifying relative state abundance
-  - Pairwise switch scores between conditions enabling classification of graded vs. switch-like regulation
-  - Cross-condition correlation structure of ratio vectors revealing coordinated regulatory programs
+  - Per-event continuous inclusion-ratio scalar in [0,1] quantifying relative state
+    abundance
+  - Pairwise switch scores between conditions enabling classification of graded vs.
+    switch-like regulation
+  - Cross-condition correlation structure of ratio vectors revealing coordinated regulatory
+    programs
   conflicts_with:
-  - When sampling depth is insufficient to resolve low-abundance states, ratio estimates become dominated
-    by noise
-  - When multiple genetic backgrounds contribute, allele-specific variation confounds condition-specific
-    ratio differences
+  - When sampling depth is insufficient to resolve low-abundance states, ratio estimates
+    become dominated by noise
+  - When multiple genetic backgrounds contribute, allele-specific variation confounds
+    condition-specific ratio differences
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous, multi-state generative process is reduced to a single scalar inclusion-ratio
-    metric per event per condition, computed from high-depth digital counts, enabling uniform quantification
-    and cross-condition comparison across a large set of structurally diverse event types.
+  abstract_form: 'A heterogeneous, multi-state generative process is reduced to a
+    single scalar inclusion-ratio metric per event per condition, computed from high-depth
+    digital counts, enabling uniform quantification and cross-condition comparison
+    across a large set of structurally diverse event types.
 
     '
-  before_state: 'A multi-component system where each component can exist in two or more mutually exclusive
-    structural states, but existing measurement methods cannot reliably distinguish or quantify closely
-    related states due to limited resolution or statistical power.
+  before_state: 'A multi-component system where each component can exist in two or
+    more mutually exclusive structural states, but existing measurement methods cannot
+    reliably distinguish or quantify closely related states due to limited resolution
+    or statistical power.
 
     '
-  obstacle: 'Hybridization-based or low-depth sampling methods cannot resolve quantitative differences
-    between closely related states, and the resulting measurements lack the statistical power to detect
-    condition-specific regulation across a large event space.
+  obstacle: 'Hybridization-based or low-depth sampling methods cannot resolve quantitative
+    differences between closely related states, and the resulting measurements lack
+    the statistical power to detect condition-specific regulation across a large event
+    space.
 
     '
-  transformation: 'Generate high-depth digital counts of fragments assignable to each state, compute a
-    normalized inclusion ratio (state-A density / total density) per event per condition, and apply a
-    uniform threshold on pairwise ratio differences to classify regulation type across all event types
-    simultaneously.
+  transformation: 'Generate high-depth digital counts of fragments assignable to each
+    state, compute a normalized inclusion ratio (state-A density / total density)
+    per event per condition, and apply a uniform threshold on pairwise ratio differences
+    to classify regulation type across all event types simultaneously.
 
     '
-  invariant_exploited: 'Linearity of digital count density with true abundance across multiple orders
-    of magnitude, combined with the compositional identity that inclusion + exclusion densities sum to
-    total locus density, making the ratio a well-defined, condition-comparable scalar independent of absolute
-    expression level.
+  invariant_exploited: 'Linearity of digital count density with true abundance across
+    multiple orders of magnitude, combined with the compositional identity that inclusion
+    + exclusion densities sum to total locus density, making the ratio a well-defined,
+    condition-comparable scalar independent of absolute expression level.
 
     '
-  cost_paid: 'Very high sampling depth (tens of millions of fragments per condition) is required; a fraction
-    of detected events may reflect genetic rather than regulatory variation; single-individual sampling
-    conflates cell-type composition with condition-specific regulation.
+  cost_paid: 'Very high sampling depth (tens of millions of fragments per condition)
+    is required; a fraction of detected events may reflect genetic rather than regulatory
+    variation; single-individual sampling conflates cell-type composition with condition-specific
+    regulation.
 
     '
   preconditions:
-  - Sampling depth sufficient for linear count-abundance relationship across the dynamic range of interest
+  - Sampling depth sufficient for linear count-abundance relationship across the dynamic
+    range of interest
   - Unambiguous fragment-to-locus assignment via a reference coordinate system
-  - Events must have at least two distinguishable states supported by independent junction-level evidence
+  - Events must have at least two distinguishable states supported by independent
+    junction-level evidence
   failure_modes:
-  - Insufficient depth causes low-abundance states to fall below detection, biasing ratios toward the
-    dominant state
-  - Genetic heterogeneity introduces allele-specific splicing signals indistinguishable from condition-specific
-    regulation
-  - Very small structural differences between states may not yield enough uniquely assignable fragments
-    for reliable ratio estimation
+  - Insufficient depth causes low-abundance states to fall below detection, biasing
+    ratios toward the dominant state
+  - Genetic heterogeneity introduces allele-specific splicing signals indistinguishable
+    from condition-specific regulation
+  - Very small structural differences between states may not yield enough uniquely
+    assignable fragments for reliable ratio estimation
 sources:
 - id: PMC-2593745
   title: Alternative isoform regulation in human tissue transcriptomes
@@ -178,6 +194,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: cellular_in_vitro
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,80 +12,88 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2bde78317df7ecc2d12bca433988c81d8d8141b15b88c2293f08ee74253163f4
-one_sentence_insight: SfM-MVS replaced expensive laser scanners and total stations with ordinary cameras
-  and automated computer-vision pipelines that recover centimetric-resolution 3D topography from overlapping
-  2D photographs.
-the_trick: The pipeline chains seven automated steps—scale- and orientation-invariant feature detection,
-  SIFT descriptor matching with distance-ratio thresholds, RANSAC-filtered fundamental matrix estimation,
-  incremental bundle adjustment for camera poses and sparse 3D points, seven-parameter similarity georeferencing
-  via ground control points, constrained bundle refinement, and patch-based multi-view stereo densification—into
-  a single end-to-end optimization that jointly recovers camera parameters and scene geometry from unordered
-  image collections without requiring a-priori camera calibration.
-counterfactual: Without the automated joint optimization, dense topographic surveying would remain restricted
-  to TLS instruments costing over £30,000 with limited portability, or to total station and dGPS methods
-  whose point density is bottlenecked by manual selective sampling speed.
+one_sentence_insight: SfM-MVS replaced expensive laser scanners and total stations
+  with ordinary cameras and automated computer-vision pipelines that recover centimetric-resolution
+  3D topography from overlapping 2D photographs.
+the_trick: The pipeline chains seven automated steps—scale- and orientation-invariant
+  feature detection, SIFT descriptor matching with distance-ratio thresholds, RANSAC-filtered
+  fundamental matrix estimation, incremental bundle adjustment for camera poses and
+  sparse 3D points, seven-parameter similarity georeferencing via ground control points,
+  constrained bundle refinement, and patch-based multi-view stereo densification—into
+  a single end-to-end optimization that jointly recovers camera parameters and scene
+  geometry from unordered image collections without requiring a-priori camera calibration.
+counterfactual: Without the automated joint optimization, dense topographic surveying
+  would remain restricted to TLS instruments costing over £30,000 with limited portability,
+  or to total station and dGPS methods whose point density is bottlenecked by manual
+  selective sampling speed.
 enabling_conditions:
-- Scale- and orientation-invariant feature detectors (e.g., SIFT) that produce reliable keypoints across
-  wide-baseline images from different viewpoints
-- RANSAC-based robust estimation of the fundamental matrix to filter outlier keypoint correspondences
-  before bundle adjustment
-- Incremental bundle adjustment that sequentially adds cameras and periodically refines the global model,
-  avoiding the need for initial camera calibration
-- Availability of at least three ground control points with known real-world XYZ coordinates to anchor
-  scale and georeference the reconstructed model
-- Sufficient surface texture in the scene for patch-based multi-view stereo densification to produce a
-  complete dense point cloud
+- Scale- and orientation-invariant feature detectors (e.g., SIFT) that produce reliable
+  keypoints across wide-baseline images from different viewpoints
+- RANSAC-based robust estimation of the fundamental matrix to filter outlier keypoint
+  correspondences before bundle adjustment
+- Incremental bundle adjustment that sequentially adds cameras and periodically refines
+  the global model, avoiding the need for initial camera calibration
+- Availability of at least three ground control points with known real-world XYZ coordinates
+  to anchor scale and georeference the reconstructed model
+- Sufficient surface texture in the scene for patch-based multi-view stereo densification
+  to produce a complete dense point cloud
 problem_structure:
-  objects: An unordered collection of 2D photographs taken from arbitrary viewpoints, each containing
-    thousands of detectable keypoints described by 128-dimensional SIFT feature vectors, plus a small
-    set of ground control points with known real-world coordinates.
-  unknown: Simultaneous recovery of camera intrinsic and extrinsic parameters (poses) for every image
-    and 3D spatial coordinates of scene points, followed by densification into a dense point cloud via
-    multi-view stereo.
-  constraints: No a-priori camera calibration or known image geometry is assumed; keypoint matches must
-    satisfy epipolar geometry (fundamental matrix consistency); georeferencing requires at least three
-    non-collinear GCPs to determine a seven-parameter similarity transformation (three translations, three
-    rotations, one scale); bundle adjustment minimizes reprojection error across all cameras and points
-    jointly.
-  objective: Minimize total reprojection error across all camera-image point correspondences in a non-linear
-    cost function, while maximizing the number of reconstructed 3D points and achieving dense coverage
-    comparable to TLS point densities.
-  regime: Finite unordered image sets (tens to thousands) with wide baselines, moderate to high image
-    overlap, and scene ranges from plot-scale (~10¹ m²) to hectare-scale; accuracy is sub-centimetric
-    at short ranges but degrades with survey range beyond ~100 m.
-  invariants: Scale- and orientation-invariance of detected keypoints across viewpoints; epipolar geometric
-    consistency enforced by the fundamental matrix; the seven-parameter similarity transformation preserves
-    relative geometry while mapping SfM coordinates to real-world coordinates.
+  objects: An unordered collection of 2D photographs taken from arbitrary viewpoints,
+    each containing thousands of detectable keypoints described by 128-dimensional
+    SIFT feature vectors, plus a small set of ground control points with known real-world
+    coordinates.
+  unknown: Simultaneous recovery of camera intrinsic and extrinsic parameters (poses)
+    for every image and 3D spatial coordinates of scene points, followed by densification
+    into a dense point cloud via multi-view stereo.
+  constraints: No a-priori camera calibration or known image geometry is assumed;
+    keypoint matches must satisfy epipolar geometry (fundamental matrix consistency);
+    georeferencing requires at least three non-collinear GCPs to determine a seven-parameter
+    similarity transformation (three translations, three rotations, one scale); bundle
+    adjustment minimizes reprojection error across all cameras and points jointly.
+  objective: Minimize total reprojection error across all camera-image point correspondences
+    in a non-linear cost function, while maximizing the number of reconstructed 3D
+    points and achieving dense coverage comparable to TLS point densities.
+  regime: Finite unordered image sets (tens to thousands) with wide baselines, moderate
+    to high image overlap, and scene ranges from plot-scale (~10¹ m²) to hectare-scale;
+    accuracy is sub-centimetric at short ranges but degrades with survey range beyond
+    ~100 m.
+  invariants: Scale- and orientation-invariance of detected keypoints across viewpoints;
+    epipolar geometric consistency enforced by the fundamental matrix; the seven-parameter
+    similarity transformation preserves relative geometry while mapping SfM coordinates
+    to real-world coordinates.
 failed_attempts:
-- approach: Conventional photogrammetry requiring separate camera calibration and precise a-priori knowledge
-    of image geometry
+- approach: Conventional photogrammetry requiring separate camera calibration and
+    precise a-priori knowledge of image geometry
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Conventional photogrammetry demanded separate camera calibration, precise knowledge of
-    image geometry, and large amounts of a-priori information about camera parameters and scene structure,
-    rendering it inaccessible to most field scientists due to the degree of expertise required and the
-    difficulty of obtaining calibration data.
+  why_it_failed: Conventional photogrammetry demanded separate camera calibration,
+    precise knowledge of image geometry, and large amounts of a-priori information
+    about camera parameters and scene structure, rendering it inaccessible to most
+    field scientists due to the degree of expertise required and the difficulty of
+    obtaining calibration data.
   span: s:009
 - approach: Total Station selective point sampling
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Total Station surveys achieve ~mm accuracy but produce inherently low point density because
-    each measurement point must be individually sampled by an operator, making large-area surveys prohibitively
-    time-consuming as coverage scales linearly with operator effort per point.
+  why_it_failed: Total Station surveys achieve ~mm accuracy but produce inherently
+    low point density because each measurement point must be individually sampled
+    by an operator, making large-area surveys prohibitively time-consuming as coverage
+    scales linearly with operator effort per point.
   span: s:006
 - approach: Terrestrial Laser Scanning as sole high-density survey method
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: TLS delivers high-density point clouds but introduces severe cost barriers (instruments
-    exceeding £30,000), portability constraints (5–10 kg plus ancillary equipment), and occlusion gaps
-    when multiple scan positions are needed, restricting deployment to areas with good physical access.
+  why_it_failed: TLS delivers high-density point clouds but introduces severe cost
+    barriers (instruments exceeding £30,000), portability constraints (5–10 kg plus
+    ancillary equipment), and occlusion gaps when multiple scan positions are needed,
+    restricting deployment to areas with good physical access.
   span: s:008
 - approach: Airborne Laser Scanning for large-area coverage
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Airborne Laser Scanning covers large areas but demands expensive piloted aircraft and
-    specialized operators, imposing cost and logistical barriers that make it inaccessible for many physical
-    geography field applications.
+  why_it_failed: Airborne Laser Scanning covers large areas but demands expensive
+    piloted aircraft and specialized operators, imposing cost and logistical barriers
+    that make it inaccessible for many physical geography field applications.
   span: s:007
 operator_interface:
   requires:
@@ -99,12 +107,14 @@ operator_interface:
   - A sparse-to-dense hierarchy of 3D structure estimates at controlled resolution
   conflicts_with:
   - Surfaces lacking reliable texture (PMVS densification produces gaps)
-  - Relatively flat terrain with oblique ground-based views (correspondence matching unreliable)
+  - Relatively flat terrain with oblique ground-based views (correspondence matching
+    unreliable)
   - Survey ranges exceeding ~100 m without high-resolution large-sensor cameras
   - Sub-surface or bathymetric targets where optical penetration is insufficient
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A multi-stage pipeline reduces the problem of dense 3D metric reconstruction from
+  abstract_form: 'A multi-stage pipeline reduces the problem of dense 3D metric reconstruction
+    from
 
     unordered 2D projections to a sequence of automated sub-problems—keypoint matching,
 
@@ -115,7 +125,8 @@ operator_card:
     into a unified end-to-end estimator requiring no a-priori calibration.
 
     '
-  before_state: 'An unordered collection of 2D images of an unknown 3D scene, with unknown camera
+  before_state: 'An unordered collection of 2D images of an unknown 3D scene, with
+    unknown camera
 
     intrinsic and extrinsic parameters, and no metric scale reference.
 
@@ -131,7 +142,8 @@ operator_card:
     point-by-point acquisition speed.
 
     '
-  transformation: '(1) Detect scale- and orientation-invariant keypoints in each image. (2) Match
+  transformation: '(1) Detect scale- and orientation-invariant keypoints in each image.
+    (2) Match
 
     keypoints across image pairs via descriptor distance-ratio thresholding with
 
@@ -152,22 +164,26 @@ operator_card:
     (7) Densify via patch-based multi-view stereo requiring reliable texture.
 
     '
-  invariant_exploited: 'Scale- and orientation-invariance of local feature descriptors (SIFT) enables
+  invariant_exploited: 'Scale- and orientation-invariance of local feature descriptors
+    (SIFT) enables
 
     correspondence across wide-baseline views; epipolar geometry (fundamental matrix)
 
     encodes the two-view constraint that reduces 3D-2D correspondence to a 1D search
 
-    along epipolar lines; the collinearity constraint in bundle adjustment couples all
+    along epipolar lines; the collinearity constraint in bundle adjustment couples
+    all
 
     observations into a single non-linear cost function whose minimum jointly recovers
 
     structure and motion.
 
     '
-  cost_paid: 'Computational cost of incremental bundle adjustment scales super-linearly with
+  cost_paid: 'Computational cost of incremental bundle adjustment scales super-linearly
+    with
 
-    number of images and keypoints; RANSAC sampling is stochastic (though bounded by
+    number of images and keypoints; RANSAC sampling is stochastic (though bounded
+    by
 
     the 95% confidence criterion); densification requires sufficient texture density
 
@@ -179,17 +195,23 @@ operator_card:
 
     '
   preconditions:
-  - Scene surfaces must exhibit sufficient texture for keypoint detection and patch-based densification
-  - At least three non-collinear ground-control points with known real-world coordinates must be available
-  - Camera baselines must be non-degenerate (sufficient parallax between overlapping views)
-  - Image overlap between consecutive views must be sufficient to establish reliable feature correspondences
+  - Scene surfaces must exhibit sufficient texture for keypoint detection and patch-based
+    densification
+  - At least three non-collinear ground-control points with known real-world coordinates
+    must be available
+  - Camera baselines must be non-degenerate (sufficient parallax between overlapping
+    views)
+  - Image overlap between consecutive views must be sufficient to establish reliable
+    feature correspondences
   failure_modes:
   - Textureless or uniformly-colored surfaces produce gaps in the dense reconstruction
-  - Flat terrain viewed obliquely yields unreliable feature matching and degraded geometry
-  - Survey range beyond ~100 m degrades accuracy unless compensated by high-resolution large-sensor cameras
+  - Flat terrain viewed obliquely yields unreliable feature matching and degraded
+    geometry
+  - Survey range beyond ~100 m degrades accuracy unless compensated by high-resolution
+    large-sensor cameras
   - Insufficient or poorly distributed control points yield incorrect scale and georeferencing
-  - Default software parameters may be suboptimal for specific scene types, and users may lack transparency
-    to adjust them
+  - Default software parameters may be suboptimal for specific scene types, and users
+    may lack transparency to adjust them
 sources:
 - id: W2207055384
   title: Structure from motion photogrammetry in physical geography
@@ -239,6 +261,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

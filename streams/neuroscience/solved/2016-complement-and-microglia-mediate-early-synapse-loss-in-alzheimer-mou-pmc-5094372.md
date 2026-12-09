@@ -12,115 +12,139 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c1446c7084a8712203fe8665a00bcb346b22079f7113af9a3ca2007095b01cee
-one_sentence_insight: Soluble Aβ oligomers hijack the developmental complement-pruning cascade (C1q →
-  C3 → CR3 microglial engulfment) to destroy synapses before plaques form in Alzheimer's disease.
-the_trick: The authors systematically blocked each node of the complement cascade—C1q genetically (C1qa
-  KO), C3 genetically (C3 KO), CR3 genetically (CR3 KO), and C1q pharmacologically (ANX-M1 antibody)—and
-  showed that synapse loss vanishes when any single node is removed, proving necessity rather than mere
-  correlation. They further demonstrated that C1q deposits on synapses before plaque formation and that
-  only oligomeric (not monomeric) Aβ triggers this deposition, pinpointing the upstream trigger.
-counterfactual: Without the genetic and pharmacological knockouts at each cascade node, complement and
-  microglia would remain mere correlates of synapse loss rather than proven causal drivers, leaving the
-  mechanistic chain oAβ → C1q → C3 → CR3 → engulfment unverified. If any single node were dispensable,
-  blocking it would leave synapse counts unchanged, but all four interventions abolished synapse loss.
+one_sentence_insight: Soluble Aβ oligomers hijack the developmental complement-pruning
+  cascade (C1q → C3 → CR3 microglial engulfment) to destroy synapses before plaques
+  form in Alzheimer's disease.
+the_trick: The authors systematically blocked each node of the complement cascade—C1q
+  genetically (C1qa KO), C3 genetically (C3 KO), CR3 genetically (CR3 KO), and C1q
+  pharmacologically (ANX-M1 antibody)—and showed that synapse loss vanishes when any
+  single node is removed, proving necessity rather than mere correlation. They further
+  demonstrated that C1q deposits on synapses before plaque formation and that only
+  oligomeric (not monomeric) Aβ triggers this deposition, pinpointing the upstream
+  trigger.
+counterfactual: Without the genetic and pharmacological knockouts at each cascade
+  node, complement and microglia would remain mere correlates of synapse loss rather
+  than proven causal drivers, leaving the mechanistic chain oAβ → C1q → C3 → CR3 →
+  engulfment unverified. If any single node were dispensable, blocking it would leave
+  synapse counts unchanged, but all four interventions abolished synapse loss.
 enabling_conditions:
-- Pre-plaque AD mouse model (J20) with quantifiable synapse loss at 1–4 months before plaque deposition
+- Pre-plaque AD mouse model (J20) with quantifiable synapse loss at 1–4 months before
+  plaque deposition
 - Genetic knockout tools for C1qa, C3, and CR3 complement components
 - Function-blocking anti-C1q antibody (ANX-M1) for pharmacological intervention
-- Super-resolution SIM imaging for sub-diffraction colocalization of C1q with PSD95 synapses
-- Homer-GFP reporter mice to visualize microglial engulfment of synaptic material in real time
-- Acute hippocampal slice LTP recordings to confirm functional (not just structural) rescue
+- Super-resolution SIM imaging for sub-diffraction colocalization of C1q with PSD95
+  synapses
+- Homer-GFP reporter mice to visualize microglial engulfment of synaptic material
+  in real time
+- Acute hippocampal slice LTP recordings to confirm functional (not just structural)
+  rescue
 problem_structure:
-  objects: Synaptic puncta (synaptophysin/PSD95 colocalized), complement proteins (C1q, C3), microglial
-    CR3 receptors, soluble Aβ oligomers, and microglial phagocytic machinery (CD68, Homer-GFP internalization).
-  unknown: The causal mechanism driving early synapse loss in the pre-plaque AD brain—specifically whether
-    complement activation and microglial engulfment are necessary and sufficient mediators rather than
-    bystanders.
-  constraints: 'Synapse loss must precede plaque deposition (temporal ordering). Each complement node
-    must be independently blockable via genetic KO or antibody. The cascade must be sequential and necessary:
-    blocking any single link abolishes the output.'
-  objective: Prove that the C1q → C3 → CR3 complement cascade is a necessary causal mediator of early
-    synapse loss, not merely a correlate of neuroinflammation.
-  regime: Pre-plaque regime of Alzheimer's disease (months 1–4 in J20 mice), where soluble Aβ oligomers
-    are present but mature plaques have not yet deposited.
-  invariants: The sequential dependency oAβ → C1q → C3 → CR3 → engulfment holds across two independent
-    AD mouse models (J20 and APP/PS1). Blocking any single node in the cascade abolishes synapse loss,
-    confirming each link is necessary.
+  objects: Synaptic puncta (synaptophysin/PSD95 colocalized), complement proteins
+    (C1q, C3), microglial CR3 receptors, soluble Aβ oligomers, and microglial phagocytic
+    machinery (CD68, Homer-GFP internalization).
+  unknown: The causal mechanism driving early synapse loss in the pre-plaque AD brain—specifically
+    whether complement activation and microglial engulfment are necessary and sufficient
+    mediators rather than bystanders.
+  constraints: 'Synapse loss must precede plaque deposition (temporal ordering). Each
+    complement node must be independently blockable via genetic KO or antibody. The
+    cascade must be sequential and necessary: blocking any single link abolishes the
+    output.'
+  objective: Prove that the C1q → C3 → CR3 complement cascade is a necessary causal
+    mediator of early synapse loss, not merely a correlate of neuroinflammation.
+  regime: Pre-plaque regime of Alzheimer's disease (months 1–4 in J20 mice), where
+    soluble Aβ oligomers are present but mature plaques have not yet deposited.
+  invariants: The sequential dependency oAβ → C1q → C3 → CR3 → engulfment holds across
+    two independent AD mouse models (J20 and APP/PS1). Blocking any single node in
+    the cascade abolishes synapse loss, confirming each link is necessary.
 failed_attempts:
-- approach: Attributing microglia and complement involvement in AD solely to late-stage neuroinflammation
-    triggered by plaque deposition
+- approach: Attributing microglia and complement involvement in AD solely to late-stage
+    neuroinflammation triggered by plaque deposition
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Researchers framed complement and microglia as secondary responders to plaque pathology
-    rather than primary drivers of earliest synaptic damage, so they never tested whether the developmental
-    pruning machinery could be hijacked by soluble Aβ oligomers in the absence of plaques.
+  why_it_failed: Researchers framed complement and microglia as secondary responders
+    to plaque pathology rather than primary drivers of earliest synaptic damage, so
+    they never tested whether the developmental pruning machinery could be hijacked
+    by soluble Aβ oligomers in the absence of plaques.
   span: s:002
-- approach: Observing complement and microglia as correlates without systematic genetic or pharmacological
-    blockade of individual cascade nodes
+- approach: Observing complement and microglia as correlates without systematic genetic
+    or pharmacological blockade of individual cascade nodes
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without genetic knockout tools (C1qa KO, C3 KO, CR3 KO) and specific blocking antibodies
-    (ANX-M1) applied to pre-plaque AD models, complement could only be observed as a correlate and never
-    proven as a causal mediator of synapse loss.
+  why_it_failed: Without genetic knockout tools (C1qa KO, C3 KO, CR3 KO) and specific
+    blocking antibodies (ANX-M1) applied to pre-plaque AD models, complement could
+    only be observed as a correlate and never proven as a causal mediator of synapse
+    loss.
   span: s:003
 operator_interface:
   requires:
-  - A multi-step sequential cascade where each intermediate node is individually targetable (genetic knockout
-    or pharmacological blockade)
-  - A measurable downstream output phenotype that can be quantified and compared across perturbation conditions
-  - An upstream trigger whose necessity can be independently tested (e.g., by removing the trigger)
+  - A multi-step sequential cascade where each intermediate node is individually targetable
+    (genetic knockout or pharmacological blockade)
+  - A measurable downstream output phenotype that can be quantified and compared across
+    perturbation conditions
+  - An upstream trigger whose necessity can be independently tested (e.g., by removing
+    the trigger)
   produces:
-  - A verified necessary-link causal chain where each edge is proven by single-node ablation
+  - A verified necessary-link causal chain where each edge is proven by single-node
+    ablation
   - Identification of the earliest actionable intervention point in the cascade
   conflicts_with:
-  - Cascades with parallel redundant pathways where blocking one node is compensated by an alternative
-    route
-  - Systems where intermediate nodes are not individually addressable by available perturbation tools
+  - Cascades with parallel redundant pathways where blocking one node is compensated
+    by an alternative route
+  - Systems where intermediate nodes are not individually addressable by available
+    perturbation tools
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Systematically ablate each node in a hypothesized sequential causal cascade using independent
-    genetic or pharmacological interventions, verifying that removal of any single node prevents the downstream
-    outcome, thereby proving necessity of every link.
+  abstract_form: 'Systematically ablate each node in a hypothesized sequential causal
+    cascade using independent genetic or pharmacological interventions, verifying
+    that removal of any single node prevents the downstream outcome, thereby proving
+    necessity of every link.
 
     '
-  before_state: 'A multi-step cascade is hypothesized (A → B → C → D → phenotype) but only correlational
-    evidence exists; each link could be epiphenomenal, and the true causal chain is unknown.
+  before_state: 'A multi-step cascade is hypothesized (A → B → C → D → phenotype)
+    but only correlational evidence exists; each link could be epiphenomenal, and
+    the true causal chain is unknown.
 
     '
-  obstacle: 'Multiple nodes in the cascade are simultaneously active and correlated, making it impossible
-    to distinguish causal drivers from bystanders using observation alone; no single intervention has
-    been applied to isolate each link''s necessity.
+  obstacle: 'Multiple nodes in the cascade are simultaneously active and correlated,
+    making it impossible to distinguish causal drivers from bystanders using observation
+    alone; no single intervention has been applied to isolate each link''s necessity.
 
     '
-  transformation: 'For each node N in the cascade, apply an independent perturbation (genetic knockout
-    or specific inhibitor) that selectively removes N while leaving all other nodes intact; measure whether
-    the downstream phenotype is abolished; repeat for every node to confirm each is a necessary link.
+  transformation: 'For each node N in the cascade, apply an independent perturbation
+    (genetic knockout or specific inhibitor) that selectively removes N while leaving
+    all other nodes intact; measure whether the downstream phenotype is abolished;
+    repeat for every node to confirm each is a necessary link.
 
     '
-  invariant_exploited: 'Boolean AND-gate logic of a sequential cascade: if the output requires all intermediate
-    nodes to be active, then removing any single node must eliminate the output; this monotone dependency
-    structure allows necessity to be proven by single-node ablation.
+  invariant_exploited: 'Boolean AND-gate logic of a sequential cascade: if the output
+    requires all intermediate nodes to be active, then removing any single node must
+    eliminate the output; this monotone dependency structure allows necessity to be
+    proven by single-node ablation.
 
     '
-  cost_paid: 'Requires a distinct, specific perturbation tool for each cascade node (multiple independent
-    knockouts or inhibitors); each perturbation may have off-target effects requiring additional controls;
-    the approach proves necessity but not sufficiency of each link.
+  cost_paid: 'Requires a distinct, specific perturbation tool for each cascade node
+    (multiple independent knockouts or inhibitors); each perturbation may have off-target
+    effects requiring additional controls; the approach proves necessity but not sufficiency
+    of each link.
 
     '
   preconditions:
-  - The cascade is hypothesized to be strictly sequential (each node necessary, not redundant)
-  - Each intermediate node is individually addressable by a specific genetic or pharmacological tool
-  - The downstream phenotype is quantifiable and reproducible across perturbation conditions
+  - The cascade is hypothesized to be strictly sequential (each node necessary, not
+    redundant)
+  - Each intermediate node is individually addressable by a specific genetic or pharmacological
+    tool
+  - The downstream phenotype is quantifiable and reproducible across perturbation
+    conditions
   - An upstream trigger exists whose removal can serve as a negative control
   failure_modes:
-  - Parallel or redundant pathways compensate for single-node ablation, yielding a false negative for
-    necessity
-  - Off-target effects of the perturbation tool confound the interpretation of which node was actually
-    removed
-  - The cascade is actually a feedback loop rather than a linear chain, so single-node ablation produces
-    non-linear or paradoxical outcomes
-  - The phenotype has multiple independent causes, so blocking one pathway does not eliminate the phenotype
-    even if that node is necessary for one sub-pathway
+  - Parallel or redundant pathways compensate for single-node ablation, yielding a
+    false negative for necessity
+  - Off-target effects of the perturbation tool confound the interpretation of which
+    node was actually removed
+  - The cascade is actually a feedback loop rather than a linear chain, so single-node
+    ablation produces non-linear or paradoxical outcomes
+  - The phenotype has multiple independent causes, so blocking one pathway does not
+    eliminate the phenotype even if that node is necessary for one sub-pathway
 sources:
 - id: PMC-5094372
   title: Complement and microglia mediate early synapse loss in Alzheimer mouse models
@@ -164,6 +188,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1904.09194
 kind: solved_problem
-title: 'Champagne Bubbles : Isolation and Characterization of amphiphilic macromolecules responsible for
-  the stability of the collar at the Champagne / air interface'
+title: 'Champagne Bubbles : Isolation and Characterization of amphiphilic macromolecules
+  responsible for the stability of the collar at the Champagne / air interface'
 year: 2019
 streams:
 - chemistry
@@ -13,135 +13,155 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: a2e7613a753d10bb88c782bdc629c92e3625893a2aec535d9341308d38d947c5
-one_sentence_insight: The stable collar at the Champagne/air interface is formed by an adsorption layer
-  of amphiphilic macromolecules—primarily polysaccharidic with a minor protein fraction—isolable by ultra-filtration
-  and confirmed by ellipsometry.
-the_trick: Stirred frontal ultra-filtration through a 10⁴ MWCO membrane under CO₂ pressure splits base
-  wine into a macromolecule-poor ultra-filtrate and a macromolecule-rich ultra-concentrate, then a dia-filtration
-  wash removes small-molecule contaminants like lactic and tartaric acids. Reconstituting the purified
-  concentrate back into the filtrate at original concentration and measuring negative Brewster ellipticity
-  over time proves that only the macromolecular fraction forms a progressive interfacial adsorption layer.
-counterfactual: Without the dia-filtration purification step, low-molecular-weight organic acids remain
-  in the concentrate and confound the ellipsometry signal, making it impossible to attribute interfacial
-  activity specifically to macromolecules rather than small-molecule background. Bulk protein measurements
-  alone cannot distinguish which macromolecular species actually adsorb at the interface versus those
-  merely present in solution.
+one_sentence_insight: The stable collar at the Champagne/air interface is formed by
+  an adsorption layer of amphiphilic macromolecules—primarily polysaccharidic with
+  a minor protein fraction—isolable by ultra-filtration and confirmed by ellipsometry.
+the_trick: Stirred frontal ultra-filtration through a 10⁴ MWCO membrane under CO₂
+  pressure splits base wine into a macromolecule-poor ultra-filtrate and a macromolecule-rich
+  ultra-concentrate, then a dia-filtration wash removes small-molecule contaminants
+  like lactic and tartaric acids. Reconstituting the purified concentrate back into
+  the filtrate at original concentration and measuring negative Brewster ellipticity
+  over time proves that only the macromolecular fraction forms a progressive interfacial
+  adsorption layer.
+counterfactual: Without the dia-filtration purification step, low-molecular-weight
+  organic acids remain in the concentrate and confound the ellipsometry signal, making
+  it impossible to attribute interfacial activity specifically to macromolecules rather
+  than small-molecule background. Bulk protein measurements alone cannot distinguish
+  which macromolecular species actually adsorb at the interface versus those merely
+  present in solution.
 enabling_conditions:
-- Stirred frontal ultra-filtration with 10⁴ MWCO regenerated cellulose membrane under 100 kPa CO₂ pressure
-  to cleanly separate macromolecular from low-MW fractions
-- Dia-filtration purification (5×50 mL distilled water) to remove confounding organic acids from the ultra-concentrate
-- Brewster-angle ellipsometry (412 nm, 53°5 incidence) as a sensitive, label-free probe of interfacial
-  layer formation kinetics
-- Reconstitution protocol mixing purified UC back into UF at original concentration to preserve native
-  matrix while isolating macromolecular contribution
-- Ion-exchange fractionation (DEAE-Trisacryl M) to resolve distinct proteic and polysaccharidic sub-fractions
-  for compositional analysis
+- Stirred frontal ultra-filtration with 10⁴ MWCO regenerated cellulose membrane under
+  100 kPa CO₂ pressure to cleanly separate macromolecular from low-MW fractions
+- Dia-filtration purification (5×50 mL distilled water) to remove confounding organic
+  acids from the ultra-concentrate
+- Brewster-angle ellipsometry (412 nm, 53°5 incidence) as a sensitive, label-free
+  probe of interfacial layer formation kinetics
+- Reconstitution protocol mixing purified UC back into UF at original concentration
+  to preserve native matrix while isolating macromolecular contribution
+- Ion-exchange fractionation (DEAE-Trisacryl M) to resolve distinct proteic and polysaccharidic
+  sub-fractions for compositional analysis
 problem_structure:
-  objects: Amphiphilic macromolecules in a complex aqueous ethanol matrix (polysaccharides, glycoproteins,
-    organic acids) at a gas/liquid interface, characterized by molecular weight distribution, surface
-    activity, and spectroscopic signatures (NMR, GLC, elementary analysis).
-  unknown: The specific chemical identity and structural class of macromolecular species responsible for
-    forming a coherent, stable adsorption layer at the Champagne/air interface.
-  constraints: The interfacial layer must form progressively (kinetic adsorption, not instantaneous equilibrium);
-    the measurement must distinguish macromolecular adsorption from bulk solute effects; low-MW contaminants
-    must be removed without denaturing or displacing the active species; the native ethanol/CO₂ matrix
-    must be preserved during reconstitution.
-  objective: Identify and characterize the amphiphilic macromolecular fraction that forms a detectable,
-    stable interfacial adsorption layer, separating it from non-active macromolecules and small-molecule
-    background.
-  regime: Complex multiphase food-system regime at a gas/liquid interface with moderate ethanol content,
-    dissolved CO₂, and a broad molecular-weight distribution of macromolecules (5–90 kDa) coexisting with
-    small organic acids (<1 kDa).
+  objects: Amphiphilic macromolecules in a complex aqueous ethanol matrix (polysaccharides,
+    glycoproteins, organic acids) at a gas/liquid interface, characterized by molecular
+    weight distribution, surface activity, and spectroscopic signatures (NMR, GLC,
+    elementary analysis).
+  unknown: The specific chemical identity and structural class of macromolecular species
+    responsible for forming a coherent, stable adsorption layer at the Champagne/air
+    interface.
+  constraints: The interfacial layer must form progressively (kinetic adsorption,
+    not instantaneous equilibrium); the measurement must distinguish macromolecular
+    adsorption from bulk solute effects; low-MW contaminants must be removed without
+    denaturing or displacing the active species; the native ethanol/CO₂ matrix must
+    be preserved during reconstitution.
+  objective: Identify and characterize the amphiphilic macromolecular fraction that
+    forms a detectable, stable interfacial adsorption layer, separating it from non-active
+    macromolecules and small-molecule background.
+  regime: Complex multiphase food-system regime at a gas/liquid interface with moderate
+    ethanol content, dissolved CO₂, and a broad molecular-weight distribution of macromolecules
+    (5–90 kDa) coexisting with small organic acids (<1 kDa).
   invariants: Total macromolecule concentration is conserved through the ultra-filtration/reconstitution
-    cycle; the polysaccharidic backbone (mannose, galactose, arabinose) and minor protein fraction are
-    intrinsic to the interfacially active species; negative Brewster ellipticity is a robust signature
-    of adsorption layer presence regardless of purification stage.
+    cycle; the polysaccharidic backbone (mannose, galactose, arabinose) and minor
+    protein fraction are intrinsic to the interfacially active species; negative Brewster
+    ellipticity is a robust signature of adsorption layer presence regardless of purification
+    stage.
 failed_attempts:
 - approach: Mosalux foam-level measurement correlated with bulk protein concentration
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Bulk protein concentration measured by Mosalux showed no satisfactory correlation with
-    foam stability because total protein content does not distinguish which specific macromolecular species
-    are interfacially active versus merely present in solution.
+  why_it_failed: Bulk protein concentration measured by Mosalux showed no satisfactory
+    correlation with foam stability because total protein content does not distinguish
+    which specific macromolecular species are interfacially active versus merely present
+    in solution.
   span: s:002
-- approach: Ultra-filtration/ultra-concentrate comparison without purification or chemical identification
+- approach: Ultra-filtration/ultra-concentrate comparison without purification or
+    chemical identification
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Ultra-filtration studies demonstrated that macromolecule concentration was essential
-    for foam stability but did not identify which specific macromolecules were interfacially active or
-    whether low-molecular-weight contaminants interfered with measurements.
+  why_it_failed: Ultra-filtration studies demonstrated that macromolecule concentration
+    was essential for foam stability but did not identify which specific macromolecules
+    were interfacially active or whether low-molecular-weight contaminants interfered
+    with measurements.
   span: s:002
 operator_interface:
   requires:
-  - A heterogeneous mixture containing both macromolecular and small-molecule solutes in a common solvent
-  - A size-discriminating membrane with MWCO below the target macromolecule range but above contaminant
-    MW
-  - A surface-sensitive optical probe capable of detecting interfacial layer formation at a planar boundary
+  - A heterogeneous mixture containing both macromolecular and small-molecule solutes
+    in a common solvent
+  - A size-discriminating membrane with MWCO below the target macromolecule range
+    but above contaminant MW
+  - A surface-sensitive optical probe capable of detecting interfacial layer formation
+    at a planar boundary
   produces:
-  - A purified macromolecular fraction confirmed to form a coherent interfacial adsorption layer by sign-changing
-    kinetic ellipsometric signal
-  - Compositional identification (polymeric vs. small-molecule) of the interfacially active species via
-    orthogonal spectroscopy
+  - A purified macromolecular fraction confirmed to form a coherent interfacial adsorption
+    layer by sign-changing kinetic ellipsometric signal
+  - Compositional identification (polymeric vs. small-molecule) of the interfacially
+    active species via orthogonal spectroscopy
   conflicts_with:
-  - When the active species is a small molecule below the membrane MWCO cutoff, size-based separation
-    discards it and the reconstitution test yields a negative result
-  - When interfacial activity depends on a reversible non-covalent complex that dissociates during dia-filtration
-    wash steps, the purified fraction loses function
+  - When the active species is a small molecule below the membrane MWCO cutoff, size-based
+    separation discards it and the reconstitution test yields a negative result
+  - When interfacial activity depends on a reversible non-covalent complex that dissociates
+    during dia-filtration wash steps, the purified fraction loses function
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a heterogeneous mixture by a size-selective filter into a concentrated and
-    a depleted fraction, purify each by iterative wash-and-reconcentrate cycles, then recombine them to
-    verify that only the concentrated fraction reproduces the original interfacial behavior, thereby isolating
-    the causal sub-population responsible for the phenomenon.
+  abstract_form: 'Partition a heterogeneous mixture by a size-selective filter into
+    a concentrated and a depleted fraction, purify each by iterative wash-and-reconcentrate
+    cycles, then recombine them to verify that only the concentrated fraction reproduces
+    the original interfacial behavior, thereby isolating the causal sub-population
+    responsible for the phenomenon.
 
     '
-  before_state: 'A complex mixture in which multiple species of varying molecular size coexist in solution,
-    and a macroscopic functional property (e.g., interfacial layer formation) is observed but cannot be
-    attributed to any specific sub-population because bulk composition metrics correlate poorly with the
-    property.
+  before_state: 'A complex mixture in which multiple species of varying molecular
+    size coexist in solution, and a macroscopic functional property (e.g., interfacial
+    layer formation) is observed but cannot be attributed to any specific sub-population
+    because bulk composition metrics correlate poorly with the property.
 
     '
-  obstacle: 'Small-molecule contaminants co-migrate with or mask the macromolecular species during concentration,
-    and bulk-average measurements (e.g., total protein content) fail to predict the interfacial property,
-    so no direct attribution from bulk to function is possible.
+  obstacle: 'Small-molecule contaminants co-migrate with or mask the macromolecular
+    species during concentration, and bulk-average measurements (e.g., total protein
+    content) fail to predict the interfacial property, so no direct attribution from
+    bulk to function is possible.
 
     '
-  transformation: '(1) Apply a size-selective partition to split the mixture into a macromolecule-enriched
-    concentrate and a macromolecule-depleted filtrate. (2) Iteratively wash the concentrate to remove
-    low-MW contaminants while retaining macromolecules. (3) Reconstitute the washed concentrate back into
-    the depleted filtrate at original concentration. (4) Measure the target property on the reconstituted
-    sample and on the depleted filtrate alone; the difference isolates the causal sub-population.
+  transformation: '(1) Apply a size-selective partition to split the mixture into
+    a macromolecule-enriched concentrate and a macromolecule-depleted filtrate. (2)
+    Iteratively wash the concentrate to remove low-MW contaminants while retaining
+    macromolecules. (3) Reconstitute the washed concentrate back into the depleted
+    filtrate at original concentration. (4) Measure the target property on the reconstituted
+    sample and on the depleted filtrate alone; the difference isolates the causal
+    sub-population.
 
     '
-  invariant_exploited: 'Size-exclusion selectivity: macromolecules are retained by the membrane while
-    small molecules pass through, so the partition is invariant under changes in contaminant identity
-    as long as contaminant MW is below the cutoff. The reconstitution step exploits additivity—if the
-    property is restored, the retained fraction is both necessary and sufficient.
+  invariant_exploited: 'Size-exclusion selectivity: macromolecules are retained by
+    the membrane while small molecules pass through, so the partition is invariant
+    under changes in contaminant identity as long as contaminant MW is below the cutoff.
+    The reconstitution step exploits additivity—if the property is restored, the retained
+    fraction is both necessary and sufficient.
 
     '
-  cost_paid: 'Approximately 37% of total macromolecular mass is lost during iterative wash purification;
-    the procedure is destructive to native concentration and requires reconstitution to recover it; interfacial
-    measurements remain sensitive to inhomogeneity in the adsorbed layer.
+  cost_paid: 'Approximately 37% of total macromolecular mass is lost during iterative
+    wash purification; the procedure is destructive to native concentration and requires
+    reconstitution to recover it; interfacial measurements remain sensitive to inhomogeneity
+    in the adsorbed layer.
 
     '
   preconditions:
-  - The functional property must be measurable on a reconstituted (concentrate + depleted filtrate) sample
-    with sufficient signal-to-noise
-  - A molecular-weight cutoff exists that cleanly separates the candidate active species from confounding
-    small molecules
-  - The active species must remain bound or associated through wash cycles (no dissociation-driven loss
-    of function)
+  - The functional property must be measurable on a reconstituted (concentrate + depleted
+    filtrate) sample with sufficient signal-to-noise
+  - A molecular-weight cutoff exists that cleanly separates the candidate active species
+    from confounding small molecules
+  - The active species must remain bound or associated through wash cycles (no dissociation-driven
+    loss of function)
   failure_modes:
-  - If the active species is a small molecule below the membrane cutoff, it is discarded in the filtrate
-    and the reconstitution test falsely returns negative
-  - If multiple species of similar size contribute synergistically, size-based partition cannot resolve
-    which specific molecular identity is causal
-  - If wash steps disrupt reversible non-covalent assemblies, the purified fraction loses interfacial
-    activity and the reconstitution test underestimates the true active population
+  - If the active species is a small molecule below the membrane cutoff, it is discarded
+    in the filtrate and the reconstitution test falsely returns negative
+  - If multiple species of similar size contribute synergistically, size-based partition
+    cannot resolve which specific molecular identity is causal
+  - If wash steps disrupt reversible non-covalent assemblies, the purified fraction
+    loses interfacial activity and the reconstitution test underestimates the true
+    active population
 sources:
 - id: ARXIV-1904.09194
-  title: 'Champagne Bubbles : Isolation and Characterization of amphiphilic macromolecules responsible
-    for the stability of the collar at the Champagne / air interface'
+  title: 'Champagne Bubbles : Isolation and Characterization of amphiphilic macromolecules
+    responsible for the stability of the collar at the Champagne / air interface'
   url: https://arxiv.org/abs/1904.09194
 solves:
 - P-champagne-bubbles-isolation-and-characterization-of-amph
@@ -185,6 +205,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

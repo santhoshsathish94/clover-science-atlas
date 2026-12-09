@@ -12,53 +12,60 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 72733d86f140a6f75bc460a70c04e674ee1c751f74162c0afba769dcdec5dde7
-one_sentence_insight: LDA models each document as a blend of latent topics, where each topic is a probability
-  distribution over words, enabling multi-topic documents.
-the_trick: By placing a Dirichlet prior over the per-document topic-mixture parameter θ, words within
-  a document become conditionally i.i.d. given θ, achieving exchangeability while the marginal word distribution
-  remains a complex multimodal mixture controlled by only k + kV parameters. This hierarchical Bayesian
-  structure lets the model generalize to unseen documents by simply drawing a new θ from the Dirichlet
-  prior.
-counterfactual: Without the Dirichlet prior on θ, the model collapses to a mixture of unigrams where each
-  document is locked to exactly one topic, or to pLSI where topic mixtures are memorized per training
-  document and cannot generalize to new documents.
+one_sentence_insight: LDA models each document as a blend of latent topics, where
+  each topic is a probability distribution over words, enabling multi-topic documents.
+the_trick: By placing a Dirichlet prior over the per-document topic-mixture parameter
+  θ, words within a document become conditionally i.i.d. given θ, achieving exchangeability
+  while the marginal word distribution remains a complex multimodal mixture controlled
+  by only k + kV parameters. This hierarchical Bayesian structure lets the model generalize
+  to unseen documents by simply drawing a new θ from the Dirichlet prior.
+counterfactual: Without the Dirichlet prior on θ, the model collapses to a mixture
+  of unigrams where each document is locked to exactly one topic, or to pLSI where
+  topic mixtures are memorized per training document and cannot generalize to new
+  documents.
 enabling_conditions:
 - Number of topics k must be specified a priori
 - Words within a document are assumed exchangeable (conditionally i.i.d. given θ)
-- Dirichlet prior provides conjugacy enabling closed-form variational updates via digamma function
+- Dirichlet prior provides conjugacy enabling closed-form variational updates via
+  digamma function
 - Mean-field factorization q(θ|γ)∏q(z_n|φ_n) makes the intractable posterior approximable
 problem_structure:
-  objects: A corpus of documents, each a sequence of words drawn from a finite vocabulary of size V; latent
-    topic assignments z_{dn} and per-document topic proportions θ_d are hidden continuous and discrete
-    variables; corpus-level hyperparameters α (Dirichlet concentration) and β (topic-word distributions)
-    are global parameters.
-  unknown: The topic-word distributions β (k×V matrix), the per-document topic proportions θ_d, and the
-    per-word topic assignments z_{dn} that best explain the observed word counts across the corpus.
-  constraints: Each θ_d must lie on the (k−1)-simplex (non-negative, sums to one); each row of β must
-    be a valid probability distribution over V words; words are exchangeable within a document given θ;
-    the number of topics k is fixed and known.
-  objective: Maximize a tractable lower bound on the marginal log-likelihood of observed words by alternating
-    between variational E-step updates of (γ, φ) and M-step updates of (α, β), effectively finding a local
-    optimum of the evidence lower bound.
-  regime: Finite corpora with large vocabularies; computational cost per document is O(N²k) where N is
-    document length; the model operates in a regime where the number of topics k is much smaller than
-    vocabulary V but large enough to capture multi-topic structure.
-  invariants: Each φ_n row sums to one (valid multinomial); γ_i = α_i + Σ_n φ_{ni} preserves the Dirichlet
-    update structure; topic proportions θ remain on the simplex throughout; the lower bound on marginal
-    log-likelihood is monotonically non-decreasing across EM iterations.
+  objects: A corpus of documents, each a sequence of words drawn from a finite vocabulary
+    of size V; latent topic assignments z_{dn} and per-document topic proportions
+    θ_d are hidden continuous and discrete variables; corpus-level hyperparameters
+    α (Dirichlet concentration) and β (topic-word distributions) are global parameters.
+  unknown: The topic-word distributions β (k×V matrix), the per-document topic proportions
+    θ_d, and the per-word topic assignments z_{dn} that best explain the observed
+    word counts across the corpus.
+  constraints: Each θ_d must lie on the (k−1)-simplex (non-negative, sums to one);
+    each row of β must be a valid probability distribution over V words; words are
+    exchangeable within a document given θ; the number of topics k is fixed and known.
+  objective: Maximize a tractable lower bound on the marginal log-likelihood of observed
+    words by alternating between variational E-step updates of (γ, φ) and M-step updates
+    of (α, β), effectively finding a local optimum of the evidence lower bound.
+  regime: Finite corpora with large vocabularies; computational cost per document
+    is O(N²k) where N is document length; the model operates in a regime where the
+    number of topics k is much smaller than vocabulary V but large enough to capture
+    multi-topic structure.
+  invariants: Each φ_n row sums to one (valid multinomial); γ_i = α_i + Σ_n φ_{ni}
+    preserves the Dirichlet update structure; topic proportions θ remain on the simplex
+    throughout; the lower bound on marginal log-likelihood is monotonically non-decreasing
+    across EM iterations.
 failed_attempts:
 - approach: Mixture of Unigrams
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The mixture of unigrams assigns each document to exactly one topic, which is too restrictive
-    for real collections where documents naturally blend multiple subjects in varying proportions.
+  why_it_failed: The mixture of unigrams assigns each document to exactly one topic,
+    which is too restrictive for real collections where documents naturally blend
+    multiple subjects in varying proportions.
   span: s:020
 - approach: Probabilistic Latent Semantic Indexing (pLSI)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: pLSI treats the document index as a dummy parameter with as many values as training documents,
-    so the number of parameters grows linearly with corpus size and the model has no mechanism to assign
-    probability to a previously unseen document.
+  why_it_failed: pLSI treats the document index as a dummy parameter with as many
+    values as training documents, so the number of parameters grows linearly with
+    corpus size and the model has no mechanism to assign probability to a previously
+    unseen document.
   span: s:023
 operator_interface:
   requires:
@@ -67,67 +74,79 @@ operator_interface:
   - Exchangeability of observations within each group (document)
   - Conjugate Dirichlet prior on per-group mixture proportions for tractable marginalization
   produces:
-  - Per-group soft mixture proportions over k latent components (dimension k, dense simplex-valued)
+  - Per-group soft mixture proportions over k latent components (dimension k, dense
+    simplex-valued)
   - Per-component emission distributions over the observable vocabulary (k × V matrix)
   - Generalizable generative model that assigns probability to unseen groups
   conflicts_with:
-  - Groups whose observations are not exchangeable (strong positional or sequential dependencies)
+  - Groups whose observations are not exchangeable (strong positional or sequential
+    dependencies)
   - Regimes where the true number of latent components far exceeds feasible k
-  - Settings requiring exact posterior inference (variational approximation introduces bias)
+  - Settings requiring exact posterior inference (variational approximation introduces
+    bias)
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'A hierarchical Bayesian mixture model places a conjugate Dirichlet prior over per-group
-    latent proportions, then approximates the intractable joint posterior via a mean-field factorized
-    variational family optimized by alternating fixed-point EM updates, yielding a generative model that
-    generalizes to unseen groups.
-
-    '
-  before_state: 'A collection of groups, each consisting of discrete observations from a finite vocabulary,
-    with no known latent structure; prior models either assign each group to a single component or parameterize
-    group-specific mixtures with a number of free parameters growing linearly with the number of training
+  abstract_form: 'A hierarchical Bayesian mixture model places a conjugate Dirichlet
+    prior over per-group latent proportions, then approximates the intractable joint
+    posterior via a mean-field factorized variational family optimized by alternating
+    fixed-point EM updates, yielding a generative model that generalizes to unseen
     groups.
 
     '
-  obstacle: 'The exact posterior over latent component assignments and mixture proportions is intractable
-    due to coupling between the mixing proportions and emission parameters inside a summation over latent
-    topics; additionally, conditional mixture models with per-group free parameters cannot generalize
-    to unseen groups (dummy-variable overfitting).
+  before_state: 'A collection of groups, each consisting of discrete observations
+    from a finite vocabulary, with no known latent structure; prior models either
+    assign each group to a single component or parameterize group-specific mixtures
+    with a number of free parameters growing linearly with the number of training
+    groups.
 
     '
-  transformation: 'Introduce a conjugate Dirichlet prior over per-group mixture proportion vectors θ,
-    marginalizing θ out to achieve exchangeability of observations within each group while keeping the
-    marginal a complex multimodal mixture controlled by only k + kV parameters; then select a mean-field
-    factorized variational family q(θ|γ) ∏ q(z_n|φ_n) by dropping inter-group edges in the graphical model,
-    and minimize KL divergence to obtain closed-form fixed-point update equations (φ_{ni} ∝ β_{i,w_n}
-    exp(E[log θ_i]), γ_i = α_i + Σ_n φ_{ni}) solved by alternating EM until convergence.
+  obstacle: 'The exact posterior over latent component assignments and mixture proportions
+    is intractable due to coupling between the mixing proportions and emission parameters
+    inside a summation over latent topics; additionally, conditional mixture models
+    with per-group free parameters cannot generalize to unseen groups (dummy-variable
+    overfitting).
 
     '
-  invariant_exploited: 'De Finetti''s theorem: infinitely exchangeable sequences of observations admit
-    a representation as i.i.d. draws conditional on a latent random parameter, justifying the Dirichlet
-    prior as the unique conjugate family that preserves exchangeability while enabling analytic marginalization
-    over mixture weights.
+  transformation: 'Introduce a conjugate Dirichlet prior over per-group mixture proportion
+    vectors θ, marginalizing θ out to achieve exchangeability of observations within
+    each group while keeping the marginal a complex multimodal mixture controlled
+    by only k + kV parameters; then select a mean-field factorized variational family
+    q(θ|γ) ∏ q(z_n|φ_n) by dropping inter-group edges in the graphical model, and
+    minimize KL divergence to obtain closed-form fixed-point update equations (φ_{ni}
+    ∝ β_{i,w_n} exp(E[log θ_i]), γ_i = α_i + Σ_n φ_{ni}) solved by alternating EM
+    until convergence.
 
     '
-  cost_paid: 'Each variational EM iteration costs O((N+1)k) operations per group; convergence to a local
-    optimum (not global) of the variational lower bound; the number of latent components k must be specified
-    a priori; large vocabularies require smoothing of emission parameters to avoid zero-probability assignments.
+  invariant_exploited: 'De Finetti''s theorem: infinitely exchangeable sequences of
+    observations admit a representation as i.i.d. draws conditional on a latent random
+    parameter, justifying the Dirichlet prior as the unique conjugate family that
+    preserves exchangeability while enabling analytic marginalization over mixture
+    weights.
+
+    '
+  cost_paid: 'Each variational EM iteration costs O((N+1)k) operations per group;
+    convergence to a local optimum (not global) of the variational lower bound; the
+    number of latent components k must be specified a priori; large vocabularies require
+    smoothing of emission parameters to avoid zero-probability assignments.
 
     '
   preconditions:
-  - Observations within each group are exchangeable (conditionally i.i.d. given latent proportions)
+  - Observations within each group are exchangeable (conditionally i.i.d. given latent
+    proportions)
   - A finite, enumerable vocabulary of observable tokens
   - A pre-specified number of latent mixture components k
   - Conjugate Dirichlet prior chosen for tractable marginalization over mixture proportions
   failure_modes:
-  - Exact posterior is intractable even with special functions, so variational approximation introduces
-    systematic bias in parameter estimates
-  - EM converges to local optima of the variational lower bound, making results sensitive to initialization
-  - The number of latent components k is fixed a priori; misspecification leads to over- or under-segmentation
-    of latent structure
-  - Large vocabulary sizes create sparsity in emission distributions, requiring ad-hoc smoothing that
-    can distort learned topics
-  - Groups with strong sequential or positional dependencies violate the exchangeability assumption, degrading
-    model fit
+  - Exact posterior is intractable even with special functions, so variational approximation
+    introduces systematic bias in parameter estimates
+  - EM converges to local optima of the variational lower bound, making results sensitive
+    to initialization
+  - The number of latent components k is fixed a priori; misspecification leads to
+    over- or under-segmentation of latent structure
+  - Large vocabulary sizes create sparsity in emission distributions, requiring ad-hoc
+    smoothing that can distort learned topics
+  - Groups with strong sequential or positional dependencies violate the exchangeability
+    assumption, degrading model fit
 sources:
 - id: W1880262756
   title: Latent dirichlet allocation
@@ -175,6 +194,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

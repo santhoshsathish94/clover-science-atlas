@@ -12,147 +12,175 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: c4421f1f52a3ce6f035a57e9c78b063e5dd15cb74fa2ce3193a6bcf54b4ba61e
-one_sentence_insight: A deep nonlinear Q-network with a purely greedy policy can learn benchmark RL tasks
-  as well as or better than standard ε-greedy exploration.
-the_trick: Both the depth and the type of nonlinearity in the Q-network are critical to inducing implicit
-  exploration. A multi-layer ReLU network modifies dynamics across multiple regions of the state space,
-  creating a deterministic exploration effect without any random action sampling. This works in concert
-  with optimistic initialization to drive broad state-space coverage.
-counterfactual: A linear Q-function (no hidden layer) fails to reach the goal state even once on mountaincar-v0,
-  confirming that nonlinearity is indispensable. Without the piecewise-linear structure of ReLU activations,
-  the controller applies a single-slope force that cannot create the multi-region dynamics needed for
-  implicit exploration.
+one_sentence_insight: A deep nonlinear Q-network with a purely greedy policy can learn
+  benchmark RL tasks as well as or better than standard ε-greedy exploration.
+the_trick: Both the depth and the type of nonlinearity in the Q-network are critical
+  to inducing implicit exploration. A multi-layer ReLU network modifies dynamics across
+  multiple regions of the state space, creating a deterministic exploration effect
+  without any random action sampling. This works in concert with optimistic initialization
+  to drive broad state-space coverage.
+counterfactual: A linear Q-function (no hidden layer) fails to reach the goal state
+  even once on mountaincar-v0, confirming that nonlinearity is indispensable. Without
+  the piecewise-linear structure of ReLU activations, the controller applies a single-slope
+  force that cannot create the multi-region dynamics needed for implicit exploration.
 enabling_conditions:
-- Q-network must have at least one nonlinear hidden layer (ReLU preferred over tanh for cleaner reward
-  curves)
+- Q-network must have at least one nonlinear hidden layer (ReLU preferred over tanh
+  for cleaner reward curves)
 - Optimistic initialization of Q-values to encourage broad initial state-space coverage
-- Deterministic environments where stochasticity comes only from initial-state sampling, not transition
-  noise
-- DDQN architecture with separate model and target networks to stabilize greedy TD learning
-- Sufficient replay buffer capacity (200k) and batch size (256) to support stable mini-batch training
+- Deterministic environments where stochasticity comes only from initial-state sampling,
+  not transition noise
+- DDQN architecture with separate model and target networks to stabilize greedy TD
+  learning
+- Sufficient replay buffer capacity (200k) and batch size (256) to support stable
+  mini-batch training
 problem_structure:
-  objects: A Q-function approximator Q(s,a;θ) parameterized as a deep neural network mapping state-action
-    pairs to scalar values, operating over a continuous or discrete state space with discrete actions.
-  unknown: The optimal greedy policy a* = argmax_a Q(a,s;θ) that maximizes cumulative discounted reward,
-    learned purely through interaction without explicit stochastic exploration.
-  constraints: The behavior policy is constrained to be purely greedy (ε=0), introducing zero randomness
-    in action selection. The Q-network must be nonlinear and multi-layer to avoid collapse to a single-slope
-    controller. Environments are deterministic except for initial-state distributions.
-  objective: Minimize the squared temporal-difference loss ‖Q(s,a;θ) − r(s,a) − Q(s′, argmax_a′ Q(s′,a′;θ);
-    θ′)‖² over mini-batches from a replay buffer, while maximizing cumulative reward through greedy action
-    selection.
-  regime: Finite-sample deep RL regime with deterministic or near-deterministic dynamics, continuous state
-    spaces, and discrete action sets, evaluated across multiple random seeds (5–10) per task.
-  invariants: The TD target uses a separate target network (updated every 1000 steps) to prevent moving-target
-    instability. The discount factor γ=0.99 remains fixed. The replay buffer stores transitions uniformly,
-    decoupling the behavior distribution from the learning distribution.
+  objects: A Q-function approximator Q(s,a;θ) parameterized as a deep neural network
+    mapping state-action pairs to scalar values, operating over a continuous or discrete
+    state space with discrete actions.
+  unknown: The optimal greedy policy a* = argmax_a Q(a,s;θ) that maximizes cumulative
+    discounted reward, learned purely through interaction without explicit stochastic
+    exploration.
+  constraints: The behavior policy is constrained to be purely greedy (ε=0), introducing
+    zero randomness in action selection. The Q-network must be nonlinear and multi-layer
+    to avoid collapse to a single-slope controller. Environments are deterministic
+    except for initial-state distributions.
+  objective: Minimize the squared temporal-difference loss ‖Q(s,a;θ) − r(s,a) − Q(s′,
+    argmax_a′ Q(s′,a′;θ); θ′)‖² over mini-batches from a replay buffer, while maximizing
+    cumulative reward through greedy action selection.
+  regime: Finite-sample deep RL regime with deterministic or near-deterministic dynamics,
+    continuous state spaces, and discrete action sets, evaluated across multiple random
+    seeds (5–10) per task.
+  invariants: The TD target uses a separate target network (updated every 1000 steps)
+    to prevent moving-target instability. The discount factor γ=0.99 remains fixed.
+    The replay buffer stores transitions uniformly, decoupling the behavior distribution
+    from the learning distribution.
 failed_attempts:
 - approach: ε-greedy exploration with decaying exploration rate
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: ε-greedy introduces stochasticity that produces unnatural dithering behavior, which is
-    undesirable for real-world systems and raises the question of whether explicit randomness is truly
-    necessary for learning.
+  why_it_failed: ε-greedy introduces stochasticity that produces unnatural dithering
+    behavior, which is undesirable for real-world systems and raises the question
+    of whether explicit randomness is truly necessary for learning.
   span: s:022
-- approach: Artificial destabilization of the system (e.g., adding an inverse damper term)
+- approach: Artificial destabilization of the system (e.g., adding an inverse damper
+    term)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Artificially destabilizing the system to induce exploration is task-specific and would
-    be a bad idea for real-world applications, making it an impractical general-purpose exploration strategy.
+  why_it_failed: Artificially destabilizing the system to induce exploration is task-specific
+    and would be a bad idea for real-world applications, making it an impractical
+    general-purpose exploration strategy.
   span: s:023
 - approach: Linear Q-function (no hidden layer) with greedy policy
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A linear Q-function fails to reach the goal state even once on mountaincar-v0, confirming
-    that nonlinearity is indispensable for the implicit exploration mechanism because a single-slope controller
-    cannot create multi-region dynamics.
+  why_it_failed: A linear Q-function fails to reach the goal state even once on mountaincar-v0,
+    confirming that nonlinearity is indispensable for the implicit exploration mechanism
+    because a single-slope controller cannot create multi-region dynamics.
   span: s:018
 operator_interface:
   requires:
-  - A deterministic or near-deterministic environment where stochasticity is limited to initial-state
-    variation
-  - A Q-function approximator with at least one nonlinear hidden layer (depth ≥ 1) using piecewise-linear
-    or smooth nonlinear activations
-  - Optimistic initialization of the value function (or at minimum, no pessimistic bias) to motivate visiting
-    unexplored regions
-  - A replay-buffer-based off-policy TD learner (e.g., DDQN) that decouples behavior and target policies
+  - A deterministic or near-deterministic environment where stochasticity is limited
+    to initial-state variation
+  - A Q-function approximator with at least one nonlinear hidden layer (depth ≥ 1)
+    using piecewise-linear or smooth nonlinear activations
+  - Optimistic initialization of the value function (or at minimum, no pessimistic
+    bias) to motivate visiting unexplored regions
+  - A replay-buffer-based off-policy TD learner (e.g., DDQN) that decouples behavior
+    and target policies
   produces:
-  - A deterministic greedy policy that achieves sample-efficient exploration without explicit ε-greedy
-    or stochastic action sampling
-  - Multi-region phase-space coverage induced by piecewise-linear decision boundaries in the learned value
-    function
+  - A deterministic greedy policy that achieves sample-efficient exploration without
+    explicit ε-greedy or stochastic action sampling
+  - Multi-region phase-space coverage induced by piecewise-linear decision boundaries
+    in the learned value function
   conflicts_with:
-  - Linear (no-hidden-layer) Q-function approximators, which collapse to single-region dynamics and fail
-    to explore
-  - Environments with high intrinsic stochasticity where initial-state diversity alone cannot provide
-    sufficient exploration signal
-  - Tasks requiring pessimistic initialization, where the optimistic-init + nonlinearity interaction is
-    disrupted
+  - Linear (no-hidden-layer) Q-function approximators, which collapse to single-region
+    dynamics and fail to explore
+  - Environments with high intrinsic stochasticity where initial-state diversity alone
+    cannot provide sufficient exploration signal
+  - Tasks requiring pessimistic initialization, where the optimistic-init + nonlinearity
+    interaction is disrupted
 operator_card:
   operator_class: amortized_neural_inference
   proposed_operator_class: nonlinear_approximator_implicit_exploration
-  abstract_form: 'A sufficiently deep nonlinear function approximator, under a purely greedy (deterministic)
-    policy,
+  abstract_form: 'A sufficiently deep nonlinear function approximator, under a purely
+    greedy (deterministic) policy,
 
-    induces multi-region state-space exploration through its piecewise structure interacting with
+    induces multi-region state-space exploration through its piecewise structure interacting
+    with
 
     optimistic initialization, eliminating the need for explicit stochastic exploration.
 
     '
-  before_state: 'A deterministic policy (ε = 0) operating over a value function approximator, where exploration
+  before_state: 'A deterministic policy (ε = 0) operating over a value function approximator,
+    where exploration
 
-    is expected to come from explicit random action sampling (e.g., ε-greedy), and the agent risks
+    is expected to come from explicit random action sampling (e.g., ε-greedy), and
+    the agent risks
 
     getting trapped in a single region of the state space.
 
     '
-  obstacle: 'A purely greedy policy provides no stochastic action diversity, so exploration must arise
+  obstacle: 'A purely greedy policy provides no stochastic action diversity, so exploration
+    must arise
 
-    implicitly from the approximator''s structure; a low-capacity (linear) approximator cannot
+    implicitly from the approximator''s structure; a low-capacity (linear) approximator
+    cannot
 
     partition the state space into multiple regions, leading to failure.
 
     '
-  transformation: 'Replace the explicit stochastic exploration mechanism (ε-greedy) with a deep nonlinear
+  transformation: 'Replace the explicit stochastic exploration mechanism (ε-greedy)
+    with a deep nonlinear
 
-    (≥ 1 hidden layer, piecewise-linear activation) value function approximator whose decision
+    (≥ 1 hidden layer, piecewise-linear activation) value function approximator whose
+    decision
 
-    boundaries partition the state space into multiple regions, each visited under the deterministic
+    boundaries partition the state space into multiple regions, each visited under
+    the deterministic
 
     greedy policy due to optimistic initialization driving value updates across regions.
 
     '
-  invariant_exploited: 'The piecewise-linear structure of nonlinear activations (e.g., ReLU) creates multiple
-    distinct
+  invariant_exploited: 'The piecewise-linear structure of nonlinear activations (e.g.,
+    ReLU) creates multiple distinct
 
-    linear regions in the value function, each exerting a different effective force on the agent''s
+    linear regions in the value function, each exerting a different effective force
+    on the agent''s
 
-    trajectory; combined with optimistic initialization, this ensures the agent visits multiple
+    trajectory; combined with optimistic initialization, this ensures the agent visits
+    multiple
 
-    regions without overgeneralizing, mimicking the coverage that stochastic exploration provides.
+    regions without overgeneralizing, mimicking the coverage that stochastic exploration
+    provides.
 
     '
-  cost_paid: 'Increased network depth and parameter count (two hidden layers of 128 units) compared to
-    a
+  cost_paid: 'Increased network depth and parameter count (two hidden layers of 128
+    units) compared to a
 
-    linear approximator; the interaction between optimistic initialization and nonlinearity is
+    linear approximator; the interaction between optimistic initialization and nonlinearity
+    is
 
-    not fully characterized, leaving a theoretical gap in understanding the exact mechanism.
+    not fully characterized, leaving a theoretical gap in understanding the exact
+    mechanism.
 
     '
   preconditions:
-  - The environment must be deterministic or near-deterministic (stochasticity limited to initial states)
-  - The value function approximator must have at least one nonlinear hidden layer with piecewise-linear
-    or smooth nonlinear activation
-  - Optimistic initialization of the value function should be applied (or at minimum, no pessimistic bias)
-  - The task must be learnable via TD-based off-policy reinforcement learning with a replay buffer
+  - The environment must be deterministic or near-deterministic (stochasticity limited
+    to initial states)
+  - The value function approximator must have at least one nonlinear hidden layer
+    with piecewise-linear or smooth nonlinear activation
+  - Optimistic initialization of the value function should be applied (or at minimum,
+    no pessimistic bias)
+  - The task must be learnable via TD-based off-policy reinforcement learning with
+    a replay buffer
   failure_modes:
-  - A linear Q-function (no hidden layer) fails completely, as it can only exert a single-slope force
-    and cannot explore multiple state-space regions
-  - In highly stochastic environments, the implicit exploration mechanism may be insufficient because
-    the deterministic greedy policy cannot account for transition noise
-  - The precise interaction between optimistic initialization and nonlinear depth is not fully understood,
-    making the approach fragile to changes in reward structure (e.g., mixed positive/negative rewards)
+  - A linear Q-function (no hidden layer) fails completely, as it can only exert a
+    single-slope force and cannot explore multiple state-space regions
+  - In highly stochastic environments, the implicit exploration mechanism may be insufficient
+    because the deterministic greedy policy cannot account for transition noise
+  - The precise interaction between optimistic initialization and nonlinear depth
+    is not fully understood, making the approach fragile to changes in reward structure
+    (e.g., mixed positive/negative rewards)
 sources:
 - id: ARXIV-1805.11711
   title: Depth and nonlinearity induce implicit exploration for RL
@@ -197,6 +225,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

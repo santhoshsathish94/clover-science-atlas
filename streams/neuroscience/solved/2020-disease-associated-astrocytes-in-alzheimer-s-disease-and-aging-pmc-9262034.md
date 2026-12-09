@@ -12,133 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4dbc079cc373201d31bd55f8426f21082204bae8ea5c12ca9ade52d24a84f2ee
-one_sentence_insight: Single-nucleus RNA-seq trajectory mapping reveals a distinct disease-associated
-  astrocyte state in Alzheimer's that emerges early and persists in aging.
-the_trick: The authors mapped astrocytes along continuous diffusion trajectories from homeostatic Gfap-low
-  through intermediate states to a novel Gfap-high DAA cluster, then applied a Hungarian-algorithm-based
-  global origin-cell assignment to computationally infer the direction and source of state transitions
-  across disease stages. This two-step approach—continuous trajectory embedding followed by discrete optimal
-  assignment—resolved a previously hidden astrocyte subpopulation that bulk profiling had conflated with
+one_sentence_insight: Single-nucleus RNA-seq trajectory mapping reveals a distinct
+  disease-associated astrocyte state in Alzheimer's that emerges early and persists
+  in aging.
+the_trick: The authors mapped astrocytes along continuous diffusion trajectories from
+  homeostatic Gfap-low through intermediate states to a novel Gfap-high DAA cluster,
+  then applied a Hungarian-algorithm-based global origin-cell assignment to computationally
+  infer the direction and source of state transitions across disease stages. This
+  two-step approach—continuous trajectory embedding followed by discrete optimal assignment—resolved
+  a previously hidden astrocyte subpopulation that bulk profiling had conflated with
   general reactivity.
-counterfactual: Without single-nucleus resolution and trajectory-aware modeling, DAAs would remain invisible
-  within bulk astrocyte RNA profiles that mix DAA and Gfap-high signatures into an undifferentiated "reactive"
-  signal. The continuous nature of astrocyte state transitions would defeat any binary homeostatic-versus-reactive
+counterfactual: Without single-nucleus resolution and trajectory-aware modeling, DAAs
+  would remain invisible within bulk astrocyte RNA profiles that mix DAA and Gfap-high
+  signatures into an undifferentiated "reactive" signal. The continuous nature of
+  astrocyte state transitions would defeat any binary homeostatic-versus-reactive
   classification.
 enabling_conditions:
-- Single-nucleus RNA-seq providing sufficient resolution to separate overlapping transcriptional states
-  within astrocytes
-- Diffusion map embedding capturing continuous trajectories between discrete astrocyte clusters
-- Hungarian algorithm enabling globally optimal origin-cell assignment across disease time points
+- Single-nucleus RNA-seq providing sufficient resolution to separate overlapping transcriptional
+  states within astrocytes
+- Diffusion map embedding capturing continuous trajectories between discrete astrocyte
+  clusters
+- Hungarian algorithm enabling globally optimal origin-cell assignment across disease
+  time points
 - Multi-age profiling (1.5–20 months) spanning pre-onset and progression windows
 - Cross-species validation in both aged wild-type mice and post-mortem human AD brains
 problem_structure:
-  objects: Single-nucleus transcriptomic profiles of ~55,000 nuclei from hippocampal tissue, embedded
-    in a 15-dimensional PCA space, organized into discrete clusters connected by continuous diffusion
-    trajectories.
-  unknown: The identity, transcriptional signature, origin trajectory, and temporal emergence of a previously
-    unrecognized disease-associated astrocyte state distinct from conventional Gfap-high reactive astrocytes.
-  constraints: Astrocyte states form a continuous spectrum rather than discrete categories; DAA and Gfap-high
-    states share many upregulated genes; bulk profiling conflates subpopulations; origin-cell assignment
-    must be globally optimal to avoid contradictory many-to-one mappings.
-  objective: Identify a novel astrocyte transcriptional state, map its trajectory from homeostatic origins,
-    quantify its emergence relative to disease stage, and validate it across species and ages.
-  regime: Mid-to-late stage neurodegeneration in a transgenic AD mouse model (5xFAD), with cross-species
-    extension to aged human post-mortem tissue; sample sizes of 8 mice for discovery and 28 mice for age-course
-    profiling.
-  invariants: Astrocyte identity markers (Slc1a3, Gfap, Aldoc, Glul) remain expressed across all states;
-    the homeostatic Gfap-low state serves as the common origin; DAA signature genes (endocytosis-related,
-    shared with DAM microglia) are conserved across mouse models and human AD.
+  objects: Single-nucleus transcriptomic profiles of ~55,000 nuclei from hippocampal
+    tissue, embedded in a 15-dimensional PCA space, organized into discrete clusters
+    connected by continuous diffusion trajectories.
+  unknown: The identity, transcriptional signature, origin trajectory, and temporal
+    emergence of a previously unrecognized disease-associated astrocyte state distinct
+    from conventional Gfap-high reactive astrocytes.
+  constraints: Astrocyte states form a continuous spectrum rather than discrete categories;
+    DAA and Gfap-high states share many upregulated genes; bulk profiling conflates
+    subpopulations; origin-cell assignment must be globally optimal to avoid contradictory
+    many-to-one mappings.
+  objective: Identify a novel astrocyte transcriptional state, map its trajectory
+    from homeostatic origins, quantify its emergence relative to disease stage, and
+    validate it across species and ages.
+  regime: Mid-to-late stage neurodegeneration in a transgenic AD mouse model (5xFAD),
+    with cross-species extension to aged human post-mortem tissue; sample sizes of
+    8 mice for discovery and 28 mice for age-course profiling.
+  invariants: Astrocyte identity markers (Slc1a3, Gfap, Aldoc, Glul) remain expressed
+    across all states; the homeostatic Gfap-low state serves as the common origin;
+    DAA signature genes (endocytosis-related, shared with DAM microglia) are conserved
+    across mouse models and human AD.
 failed_attempts:
-- approach: Bulk RNA profiling of AD astrocytes comparing pan-reactive and inflammation/A1 signatures
-    to wild-type
+- approach: Bulk RNA profiling of AD astrocytes comparing pan-reactive and inflammation/A1
+    signatures to wild-type
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Bulk RNA profiling could not distinguish which specific astrocyte subpopulations drove
-    the observed inflammation/A1 signatures, because most signature genes were expressed by DAAs but also
-    by other astrocyte populations, meaning the bulk signal captured a mixed population rather than a
-    single coherent disease state.
+  why_it_failed: Bulk RNA profiling could not distinguish which specific astrocyte
+    subpopulations drove the observed inflammation/A1 signatures, because most signature
+    genes were expressed by DAAs but also by other astrocyte populations, meaning
+    the bulk signal captured a mixed population rather than a single coherent disease
+    state.
   span: s:009
 - approach: Binary classification of astrocytes as homeostatic versus reactive
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Astrocyte profiles form a continuous range aligned along trajectories between multiple
-    transcriptional states, so a simple binary classification cannot capture the intermediate clusters
-    or the distinct DAA state that shares many genes with the conventional Gfap-high state.
+  why_it_failed: Astrocyte profiles form a continuous range aligned along trajectories
+    between multiple transcriptional states, so a simple binary classification cannot
+    capture the intermediate clusters or the distinct DAA state that shares many genes
+    with the conventional Gfap-high state.
   span: s:006
-- approach: Prior single-cell or single-nucleus RNA-seq studies focused on microglia subsets in AD
+- approach: Prior single-cell or single-nucleus RNA-seq studies focused on microglia
+    subsets in AD
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior high-resolution transcriptomic studies had characterized disease-related subsets
-    of microglia in mouse and human brains, but astrocytes had been far less resolved at the transcriptional
-    level, leaving the DAA state entirely unobserved.
+  why_it_failed: Prior high-resolution transcriptomic studies had characterized disease-related
+    subsets of microglia in mouse and human brains, but astrocytes had been far less
+    resolved at the transcriptional level, leaving the DAA state entirely unobserved.
   span: s:004
 operator_interface:
   requires:
-  - A high-dimensional per-element feature matrix (e.g., per-nucleus expression) from a heterogeneous
-    population with continuous state variation
-  - A reference set of elements at a preceding condition or time point to serve as candidate origins for
-    assignment
-  - A low-dimensional embedding (e.g., PCA or diffusion components) that preserves inter-state distances
+  - A high-dimensional per-element feature matrix (e.g., per-nucleus expression) from
+    a heterogeneous population with continuous state variation
+  - A reference set of elements at a preceding condition or time point to serve as
+    candidate origins for assignment
+  - A low-dimensional embedding (e.g., PCA or diffusion components) that preserves
+    inter-state distances
   produces:
-  - A globally optimal one-to-one assignment mapping each element in the target set to a unique origin
-    element, minimizing total pairwise distance
-  - Quantified transition frequencies between discrete clusters along a continuous trajectory
+  - A globally optimal one-to-one assignment mapping each element in the target set
+    to a unique origin element, minimizing total pairwise distance
+  - Quantified transition frequencies between discrete clusters along a continuous
+    trajectory
   conflicts_with:
-  - When the number of target elements far exceeds candidate origins, the assignment becomes degenerate
-    (many-to-one forced)
-  - When the true trajectory is non-Markovian or involves cyclic returns, the linear assignment assumption
-    of monotone forward progression breaks down
+  - When the number of target elements far exceeds candidate origins, the assignment
+    becomes degenerate (many-to-one forced)
+  - When the true trajectory is non-Markovian or involves cyclic returns, the linear
+    assignment assumption of monotone forward progression breaks down
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A continuous trajectory of element-state transitions is reduced to a globally optimal
-    linear assignment problem (Hungarian algorithm) that maps each element in a target set to a unique
-    origin element in a reference set, converting a many-to-many trajectory inference problem into a solvable
-    minimum-cost bipartite matching.
+  abstract_form: 'A continuous trajectory of element-state transitions is reduced
+    to a globally optimal linear assignment problem (Hungarian algorithm) that maps
+    each element in a target set to a unique origin element in a reference set, converting
+    a many-to-many trajectory inference problem into a solvable minimum-cost bipartite
+    matching.
 
     '
-  before_state: 'A heterogeneous population of elements distributed along a continuous trajectory in a
-    low-dimensional embedding, with overlapping cluster boundaries and no explicit directionality or origin
-    assignment — making it impossible to determine which elements transitioned from which source states.
+  before_state: 'A heterogeneous population of elements distributed along a continuous
+    trajectory in a low-dimensional embedding, with overlapping cluster boundaries
+    and no explicit directionality or origin assignment — making it impossible to
+    determine which elements transitioned from which source states.
 
     '
-  obstacle: 'Greedy nearest-neighbor matching between target and reference elements produces contradictory
-    or suboptimal mappings when multiple target elements compete for the same origin, and simple cluster-overlap
-    heuristics cannot resolve the direction or rate of continuous state transitions.
+  obstacle: 'Greedy nearest-neighbor matching between target and reference elements
+    produces contradictory or suboptimal mappings when multiple target elements compete
+    for the same origin, and simple cluster-overlap heuristics cannot resolve the
+    direction or rate of continuous state transitions.
 
     '
-  transformation: 'Construct a cost matrix of pairwise distances (in PCA or CCA space) between each target
-    element and each candidate origin element; apply the Hungarian algorithm to compute the globally minimum-cost
-    one-to-one assignment; aggregate assignments to quantify transition frequencies between discrete clusters
-    along the inferred trajectory.
+  transformation: 'Construct a cost matrix of pairwise distances (in PCA or CCA space)
+    between each target element and each candidate origin element; apply the Hungarian
+    algorithm to compute the globally minimum-cost one-to-one assignment; aggregate
+    assignments to quantify transition frequencies between discrete clusters along
+    the inferred trajectory.
 
     '
-  invariant_exploited: 'The linear assignment problem has a solvable structure (Birkhoff polytope / totally
-    unimodular constraint matrix) guaranteeing that the Hungarian algorithm finds the exact global optimum
-    in polynomial time, unlike greedy or local methods that can get stuck in suboptimal matchings.
+  invariant_exploited: 'The linear assignment problem has a solvable structure (Birkhoff
+    polytope / totally unimodular constraint matrix) guaranteeing that the Hungarian
+    algorithm finds the exact global optimum in polynomial time, unlike greedy or
+    local methods that can get stuck in suboptimal matchings.
 
     '
-  cost_paid: 'O(n^3) time complexity of the Hungarian algorithm per pairwise comparison; discretization
-    of a continuous trajectory into discrete cluster-to-cluster transitions, which may oversimplify true
-    biological dynamics; dependence on the quality of the low-dimensional embedding for meaningful distance
-    computation.
+  cost_paid: 'O(n^3) time complexity of the Hungarian algorithm per pairwise comparison;
+    discretization of a continuous trajectory into discrete cluster-to-cluster transitions,
+    which may oversimplify true biological dynamics; dependence on the quality of
+    the low-dimensional embedding for meaningful distance computation.
 
     '
   preconditions:
-  - Elements must be embeddable in a low-dimensional space where inter-state distances are meaningful
-    (e.g., via PCA or diffusion components)
-  - A reference set of candidate origin elements must exist at a preceding condition or time point
-  - The number of target and candidate origin elements should be comparable for a meaningful one-to-one
-    assignment
-  - State transitions are assumed to proceed forward along the trajectory (monotone progression assumption)
+  - Elements must be embeddable in a low-dimensional space where inter-state distances
+    are meaningful (e.g., via PCA or diffusion components)
+  - A reference set of candidate origin elements must exist at a preceding condition
+    or time point
+  - The number of target and candidate origin elements should be comparable for a
+    meaningful one-to-one assignment
+  - State transitions are assumed to proceed forward along the trajectory (monotone
+    progression assumption)
   failure_modes:
-  - When target and origin set sizes are highly imbalanced, the one-to-one constraint forces degenerate
-    or arbitrary assignments
-  - When the true trajectory is cyclic or involves backward transitions, the forward-progression assumption
-    of the assignment breaks down
-  - When the low-dimensional embedding collapses distinct states together, the cost matrix becomes uninformative
-    and assignments are essentially random
-  - When intermediate states are highly heterogeneous (many sub-states), discretization into a small number
-    of clusters loses resolution and misattributes transition paths
+  - When target and origin set sizes are highly imbalanced, the one-to-one constraint
+    forces degenerate or arbitrary assignments
+  - When the true trajectory is cyclic or involves backward transitions, the forward-progression
+    assumption of the assignment breaks down
+  - When the low-dimensional embedding collapses distinct states together, the cost
+    matrix becomes uninformative and assignments are essentially random
+  - When intermediate states are highly heterogeneous (many sub-states), discretization
+    into a small number of clusters loses resolution and misattributes transition
+    paths
 sources:
 - id: PMC-9262034
   title: Disease-associated astrocytes in Alzheimer’s disease and aging
@@ -186,6 +208,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

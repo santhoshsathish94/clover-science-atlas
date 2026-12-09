@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2152110580
 kind: solved_problem
-title: 'The Effects of Quantitative Easing on Interest Rates: Channels and Implications for Policy'
+title: 'The Effects of Quantitative Easing on Interest Rates: Channels and Implications
+  for Policy'
 year: 2011
 streams:
 - economics
@@ -12,123 +13,147 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 03bcd4872f1369782472ba4a9580763d48c28f412dda1add251f35640d826334
-one_sentence_insight: Quantitative easing operates through multiple distinct channels—signaling, duration
-  risk, liquidity, safety, default risk, prepayment risk, and inflation—each affecting different asset
-  classes differently depending on which assets the central bank purchases.
-the_trick: 'The authors decompose the long-term real yield on any risky, illiquid asset into additive
-  components (expectations term, duration risk premium, illiquidity premium, safety premium, default risk
-  premium, prepayment risk premium), then apply a difference-in-differences event-study strategy: for
-  each channel they compare yield changes between two asset classes identical in all respects except the
-  one being tested. This controlled comparison isolates each channel''s contribution because all other
-  risk premia cancel in the spread.'
-counterfactual: Without this decomposition, policymakers would focus only on Treasury rates as a policy
-  target, missing that MBS purchases in QE1 were essential for lowering MBS yields, corporate credit risk,
-  and corporate yields—effects that QE2's Treasury-only purchases did not replicate. The simultaneous
-  operation of overlapping channels would leave yield movements unattributable to any single mechanism.
+one_sentence_insight: Quantitative easing operates through multiple distinct channels—signaling,
+  duration risk, liquidity, safety, default risk, prepayment risk, and inflation—each
+  affecting different asset classes differently depending on which assets the central
+  bank purchases.
+the_trick: 'The authors decompose the long-term real yield on any risky, illiquid
+  asset into additive components (expectations term, duration risk premium, illiquidity
+  premium, safety premium, default risk premium, prepayment risk premium), then apply
+  a difference-in-differences event-study strategy: for each channel they compare
+  yield changes between two asset classes identical in all respects except the one
+  being tested. This controlled comparison isolates each channel''s contribution because
+  all other risk premia cancel in the spread.'
+counterfactual: Without this decomposition, policymakers would focus only on Treasury
+  rates as a policy target, missing that MBS purchases in QE1 were essential for lowering
+  MBS yields, corporate credit risk, and corporate yields—effects that QE2's Treasury-only
+  purchases did not replicate. The simultaneous operation of overlapping channels
+  would leave yield movements unattributable to any single mechanism.
 enabling_conditions:
-- Availability of matched asset pairs that share identical duration, safety, and default risk but differ
-  on exactly one dimension (e.g., liquidity), enabling clean difference-in-differences spreads.
-- High-frequency event-study data (2-day yield windows around QE announcement dates) plus derivatives
-  prices (CDS rates, swaption implied volatilities) to further separate overlapping channels.
+- Availability of matched asset pairs that share identical duration, safety, and default
+  risk but differ on exactly one dimension (e.g., liquidity), enabling clean difference-in-differences
+  spreads.
+- High-frequency event-study data (2-day yield windows around QE announcement dates)
+  plus derivatives prices (CDS rates, swaption implied volatilities) to further separate
+  overlapping channels.
 problem_structure:
-  objects: Long-term real yields on multiple asset classes (Treasuries, agency bonds, agency MBSs, corporate
-    bonds), each decomposable into additive risk-premium components; federal funds futures rates; CDS
-    spreads; swaption implied volatilities.
-  unknown: The magnitude and significance of each individual channel's contribution (signaling, duration
-    risk, liquidity, safety, default risk, prepayment risk) to observed yield changes during QE1 and QE2
-    announcement events.
-  constraints: Multiple channels operate simultaneously and produce overlapping yield movements; federal
-    funds futures contracts exist only up to 2 years requiring extrapolation for longer horizons; some
-    asset classes (corporate bonds, CDSs) have low liquidity necessitating wider measurement windows;
-    MBSs carry prepayment risk that complicates safety-channel attribution.
-  objective: Identify and quantify the causal contribution of each distinct transmission channel to yield
-    changes across asset classes, enabling prediction of the effects of purchasing one asset type versus
-    another.
-  regime: Short-window event-study regime (2-day announcement windows) during large-scale unconventional
-    monetary policy operations in a zero-lower-bound environment with multiple simultaneous asset purchase
-    programs.
-  invariants: The additive yield decomposition structure holds across asset classes; asset pairs matched
-    on all dimensions except one cancel all non-tested risk premia in the spread, making the spread change
-    attributable solely to the tested channel.
+  objects: Long-term real yields on multiple asset classes (Treasuries, agency bonds,
+    agency MBSs, corporate bonds), each decomposable into additive risk-premium components;
+    federal funds futures rates; CDS spreads; swaption implied volatilities.
+  unknown: The magnitude and significance of each individual channel's contribution
+    (signaling, duration risk, liquidity, safety, default risk, prepayment risk) to
+    observed yield changes during QE1 and QE2 announcement events.
+  constraints: Multiple channels operate simultaneously and produce overlapping yield
+    movements; federal funds futures contracts exist only up to 2 years requiring
+    extrapolation for longer horizons; some asset classes (corporate bonds, CDSs)
+    have low liquidity necessitating wider measurement windows; MBSs carry prepayment
+    risk that complicates safety-channel attribution.
+  objective: Identify and quantify the causal contribution of each distinct transmission
+    channel to yield changes across asset classes, enabling prediction of the effects
+    of purchasing one asset type versus another.
+  regime: Short-window event-study regime (2-day announcement windows) during large-scale
+    unconventional monetary policy operations in a zero-lower-bound environment with
+    multiple simultaneous asset purchase programs.
+  invariants: The additive yield decomposition structure holds across asset classes;
+    asset pairs matched on all dimensions except one cancel all non-tested risk premia
+    in the spread, making the spread change attributable solely to the tested channel.
 failed_attempts:
-- approach: Simple event-study of QE announcements measuring aggregate yield declines without decomposing
-    into individual channels
+- approach: Simple event-study of QE announcements measuring aggregate yield declines
+    without decomposing into individual channels
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Multiple channels (signaling, duration risk, liquidity, safety) all predict lower long-term
-    yields simultaneously, making it impossible to attribute a given yield change to any specific channel
-    without a controlled comparison design that holds all other risk premia constant.
+  why_it_failed: Multiple channels (signaling, duration risk, liquidity, safety) all
+    predict lower long-term yields simultaneously, making it impossible to attribute
+    a given yield change to any specific channel without a controlled comparison design
+    that holds all other risk premia constant.
   span: s:002
-- approach: Focusing solely on Treasury rates as the policy target and transmission mechanism
+- approach: Focusing solely on Treasury rates as the policy target and transmission
+    mechanism
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The effect on less safe assets depends on whether QE succeeds in lowering default risk
-    or prepayment risk premiums, which Treasury-only analysis cannot observe; MBS purchases in QE1 were
-    crucial for lowering MBS yields and corporate credit risk, effects invisible from Treasury rates alone.
+  why_it_failed: The effect on less safe assets depends on whether QE succeeds in
+    lowering default risk or prepayment risk premiums, which Treasury-only analysis
+    cannot observe; MBS purchases in QE1 were crucial for lowering MBS yields and
+    corporate credit risk, effects invisible from Treasury rates alone.
   span: s:003
 operator_interface:
   requires:
-  - A target quantity decomposable into an additive sum of distinct risk-premium or effect components
-  - At least two observable instances that share all components except exactly one (the one under test)
-  - A well-defined discrete event or intervention timestamp enabling before/after measurement windows
+  - A target quantity decomposable into an additive sum of distinct risk-premium or
+    effect components
+  - At least two observable instances that share all components except exactly one
+    (the one under test)
+  - A well-defined discrete event or intervention timestamp enabling before/after
+    measurement windows
   produces:
-  - Isolated magnitude of each individual component's contribution via pairwise spread differencing
+  - Isolated magnitude of each individual component's contribution via pairwise spread
+    differencing
   - Ranking of component importance across different observable instances
   conflicts_with:
-  - Multiple significant exogenous shocks arriving simultaneously within the measurement window
-  - Components that interact multiplicatively rather than additively (additive decomposition fails)
-  - Observable instances that differ on more than one dimension simultaneously (no clean isolation)
+  - Multiple significant exogenous shocks arriving simultaneously within the measurement
+    window
+  - Components that interact multiplicatively rather than additively (additive decomposition
+    fails)
+  - Observable instances that differ on more than one dimension simultaneously (no
+    clean isolation)
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'Decompose a composite observable into additive components, then isolate each component
-    by differencing between two instances that are identical in all components except the one targeted,
-    so that the spread change attributes the effect to that single component.
+  abstract_form: 'Decompose a composite observable into additive components, then
+    isolate each component by differencing between two instances that are identical
+    in all components except the one targeted, so that the spread change attributes
+    the effect to that single component.
 
     '
-  before_state: 'A composite observable whose value is the sum of several indistinguishable sub-components,
-    with multiple sub-components potentially changing simultaneously in response to a shared intervention,
-    making individual attribution impossible from aggregate measurement alone.
+  before_state: 'A composite observable whose value is the sum of several indistinguishable
+    sub-components, with multiple sub-components potentially changing simultaneously
+    in response to a shared intervention, making individual attribution impossible
+    from aggregate measurement alone.
 
     '
-  obstacle: 'Multiple causal channels operate in parallel and produce overlapping, confounded movements
-    in the same aggregate observable; without a controlled comparison, any observed change is an inseparable
-    superposition of all active channels.
+  obstacle: 'Multiple causal channels operate in parallel and produce overlapping,
+    confounded movements in the same aggregate observable; without a controlled comparison,
+    any observed change is an inseparable superposition of all active channels.
 
     '
-  transformation: '(1) Write the observable as an explicit additive decomposition into named components.
-    (2) Select pairs of instances that are identical in every component except one. (3) Measure the change
-    in each instance''s observable around the intervention. (4) Compute the spread-difference (instance
-    A change minus instance B change), which cancels all shared components and isolates the single differing
+  transformation: '(1) Write the observable as an explicit additive decomposition
+    into named components. (2) Select pairs of instances that are identical in every
+    component except one. (3) Measure the change in each instance''s observable around
+    the intervention. (4) Compute the spread-difference (instance A change minus instance
+    B change), which cancels all shared components and isolates the single differing
     component''s contribution.
 
     '
-  invariant_exploited: 'Additive separability of the observable into independent components combined with
-    controlled co-dimensionality: instances sharing all components except one act as mutual controls,
-    so subtraction annihilates every shared term and leaves only the differential term.
+  invariant_exploited: 'Additive separability of the observable into independent components
+    combined with controlled co-dimensionality: instances sharing all components except
+    one act as mutual controls, so subtraction annihilates every shared term and leaves
+    only the differential term.
 
     '
-  cost_paid: 'Requires finding or constructing instance pairs that genuinely differ on exactly one dimension
-    (often impossible in practice); measurement-window noise from confounding events; extrapolation beyond
-    the range where controlled instruments exist; assumes additive (not interactive) component structure.
+  cost_paid: 'Requires finding or constructing instance pairs that genuinely differ
+    on exactly one dimension (often impossible in practice); measurement-window noise
+    from confounding events; extrapolation beyond the range where controlled instruments
+    exist; assumes additive (not interactive) component structure.
 
     '
   preconditions:
   - The target observable admits an additive decomposition into distinct, named sub-components
-  - At least two observable instances exist (or can be constructed) that are identical in all sub-components
-    except the one under test
-  - A discrete, timestamped intervention exists so that before/after windows can be defined
+  - At least two observable instances exist (or can be constructed) that are identical
+    in all sub-components except the one under test
+  - A discrete, timestamped intervention exists so that before/after windows can be
+    defined
   - No other significant exogenous shocks contaminate the measurement window
   failure_modes:
-  - Multiple exogenous shocks arrive within the measurement window, contaminating the spread-difference
-    with uncontrolled variation
-  - Components interact multiplicatively or through feedback loops, violating the additive decomposition
-    assumption
-  - No clean instance pair exists that differs on exactly one dimension (all candidate pairs differ on
-    two or more)
-  - The intervention's effect extends beyond the measurable instrument range, requiring untestable extrapolation
+  - Multiple exogenous shocks arrive within the measurement window, contaminating
+    the spread-difference with uncontrolled variation
+  - Components interact multiplicatively or through feedback loops, violating the
+    additive decomposition assumption
+  - No clean instance pair exists that differs on exactly one dimension (all candidate
+    pairs differ on two or more)
+  - The intervention's effect extends beyond the measurable instrument range, requiring
+    untestable extrapolation
 sources:
 - id: W2152110580
-  title: 'The Effects of Quantitative Easing on Interest Rates: Channels and Implications for Policy'
+  title: 'The Effects of Quantitative Easing on Interest Rates: Channels and Implications
+    for Policy'
   url: https://doi.org/10.1353/eca.2011.0019
 solves:
 - P-the-effects-of-quantitative-easing-on-interest-rates-cha
@@ -171,6 +196,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

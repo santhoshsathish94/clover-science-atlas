@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5235335
 kind: solved_problem
-title: 'The last frontiers of wilderness: Tracking loss of intact forest landscapes from 2000 to 2013'
+title: 'The last frontiers of wilderness: Tracking loss of intact forest landscapes
+  from 2000 to 2013'
 year: 2017
 streams:
 - earth-climate
@@ -12,154 +13,179 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 8a010a8efb927086fc81d56d7c719c59e298df35244a71b7313f43ce2d70287b
-one_sentence_insight: Intact forest landscapes cover only 22% of the global forest zone yet store 40%
-  of tropical aboveground carbon, making their accelerating 7.2% loss since 2000 a disproportionate planetary
-  threat.
-the_trick: Define IFLs through a small set of clear, satellite-detectable criteria—seamless mosaic, no
-  remotely detected human activity, minimum 500 km² area—enabling globally consistent, repeatable mapping
-  at scale. Apply these criteria to a 20% tree-canopy-cover threshold dataset for a fixed baseline year
-  (2000), then re-map recurrently to track change over time rather than relying on static, coarse, or
-  outdated input layers.
-counterfactual: Without satellite-based recurrent monitoring using standardized criteria, the tripling
-  of tropical IFL forest loss in 2011–2013 versus 2001–2003 would have remained invisible to global conservation
-  policy. Static or coarse-resolution maps could not distinguish direct clearing from fragmentation-driven
-  degradation, leaving 86% of IFL reduction unquantified.
+one_sentence_insight: Intact forest landscapes cover only 22% of the global forest
+  zone yet store 40% of tropical aboveground carbon, making their accelerating 7.2%
+  loss since 2000 a disproportionate planetary threat.
+the_trick: Define IFLs through a small set of clear, satellite-detectable criteria—seamless
+  mosaic, no remotely detected human activity, minimum 500 km² area—enabling globally
+  consistent, repeatable mapping at scale. Apply these criteria to a 20% tree-canopy-cover
+  threshold dataset for a fixed baseline year (2000), then re-map recurrently to track
+  change over time rather than relying on static, coarse, or outdated input layers.
+counterfactual: Without satellite-based recurrent monitoring using standardized criteria,
+  the tripling of tropical IFL forest loss in 2011–2013 versus 2001–2003 would have
+  remained invisible to global conservation policy. Static or coarse-resolution maps
+  could not distinguish direct clearing from fragmentation-driven degradation, leaving
+  86% of IFL reduction unquantified.
 enabling_conditions:
-- Global tree canopy cover dataset with consistent 20% threshold for baseline year 2000
-- Landsat and high-resolution satellite imagery enabling visual interpretation at 92% classification accuracy
-- Stratified random sampling design (1000 samples) for cause attribution across diverse biomes
-- Clear, reproducible IFL criteria (seamless mosaic, no human activity, ≥500 km²) applicable across political
-  and biome boundaries
+- Global tree canopy cover dataset with consistent 20% threshold for baseline year
+  2000
+- Landsat and high-resolution satellite imagery enabling visual interpretation at
+  92% classification accuracy
+- Stratified random sampling design (1000 samples) for cause attribution across diverse
+  biomes
+- Clear, reproducible IFL criteria (seamless mosaic, no human activity, ≥500 km²)
+  applicable across political and biome boundaries
 problem_structure:
-  objects: Global forest zone mapped as a continuous spatial domain defined by tree canopy cover >20%;
-    intact forest landscapes as sub-regions within that domain; satellite-derived change vectors tracking
-    area reduction and fragmentation over a 13-year interval (2000–2013).
-  unknown: The spatial extent and rate of IFL area reduction globally and by region, the proportional
-    causes of loss (timber, agriculture, fire, infrastructure), and the carbon stock concentrated within
-    remaining IFLs relative to total forest-zone biomass.
-  constraints: IFLs must be seamless mosaics with no remotely detected human activity; minimum area threshold
-    of 500 km²; mapping must be globally consistent across biomes and political boundaries; satellite
-    detection cannot capture omission error (human-caused change missed by the map); fire attribution
-    near infrastructure is ambiguous between natural and human origin.
-  objective: Produce a globally consistent, recurrently updated map of IFL extent and loss, quantify the
-    disproportionate carbon and biodiversity value of remaining IFLs, and identify leading causes of IFL
-    reduction to inform conservation prioritization.
-  regime: Global-scale, multi-decadal satellite remote sensing regime operating on ~58 million km² of
-    forest zone with medium-resolution (Landsat) and very-high-resolution (Google Earth) imagery; stratified
-    sampling regime with 1000 random samples for cause attribution.
-  invariants: The 20% tree canopy cover threshold defines the forest zone consistently across all biomes;
-    the IFL criteria (seamless, no human activity, ≥500 km²) remain fixed across all mapping epochs; legal
-    protection status is held constant when comparing IFL loss rates inside versus outside protected areas.
+  objects: Global forest zone mapped as a continuous spatial domain defined by tree
+    canopy cover >20%; intact forest landscapes as sub-regions within that domain;
+    satellite-derived change vectors tracking area reduction and fragmentation over
+    a 13-year interval (2000–2013).
+  unknown: The spatial extent and rate of IFL area reduction globally and by region,
+    the proportional causes of loss (timber, agriculture, fire, infrastructure), and
+    the carbon stock concentrated within remaining IFLs relative to total forest-zone
+    biomass.
+  constraints: IFLs must be seamless mosaics with no remotely detected human activity;
+    minimum area threshold of 500 km²; mapping must be globally consistent across
+    biomes and political boundaries; satellite detection cannot capture omission error
+    (human-caused change missed by the map); fire attribution near infrastructure
+    is ambiguous between natural and human origin.
+  objective: Produce a globally consistent, recurrently updated map of IFL extent
+    and loss, quantify the disproportionate carbon and biodiversity value of remaining
+    IFLs, and identify leading causes of IFL reduction to inform conservation prioritization.
+  regime: Global-scale, multi-decadal satellite remote sensing regime operating on
+    ~58 million km² of forest zone with medium-resolution (Landsat) and very-high-resolution
+    (Google Earth) imagery; stratified sampling regime with 1000 random samples for
+    cause attribution.
+  invariants: The 20% tree canopy cover threshold defines the forest zone consistently
+    across all biomes; the IFL criteria (seamless, no human activity, ≥500 km²) remain
+    fixed across all mapping epochs; legal protection status is held constant when
+    comparing IFL loss rates inside versus outside protected areas.
 failed_attempts:
-- approach: Reliance on outdated, coarse spatial resolution, and static input data for global wilderness
-    and intactness maps over the prior 30 years
+- approach: Reliance on outdated, coarse spatial resolution, and static input data
+    for global wilderness and intactness maps over the prior 30 years
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Most global ecosystem wilderness and intactness maps created over the prior 30 years
-    relied on outdated, coarse spatial resolution, and static input data, which impeded accurate delineation
-    of wilderness loss over time because they could not capture recurrent change.
+  why_it_failed: Most global ecosystem wilderness and intactness maps created over
+    the prior 30 years relied on outdated, coarse spatial resolution, and static input
+    data, which impeded accurate delineation of wilderness loss over time because
+    they could not capture recurrent change.
   span: s:005
-- approach: Conflating the concept of intact forest landscape with the FAO definition of primary forest
+- approach: Conflating the concept of intact forest landscape with the FAO definition
+    of primary forest
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The concept of intact forest landscape is not congruent with the FAO's definition of
-    primary forest, and conflating the two led to confusion about what was actually being measured, making
-    it impossible to identify the distinct quantity of interest.
+  why_it_failed: The concept of intact forest landscape is not congruent with the
+    FAO's definition of primary forest, and conflating the two led to confusion about
+    what was actually being measured, making it impossible to identify the distinct
+    quantity of interest.
   span: s:007
-- approach: Static mapping approaches that could not assess both direct forest structural alteration and
-    resulting fragmentation as a dual challenge
+- approach: Static mapping approaches that could not assess both direct forest structural
+    alteration and resulting fragmentation as a dual challenge
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Delineating forest wildlands requires assessing both direct forest structural alteration—including
-    conversion, timber extraction, and indirect effects such as human-ignited fires—and the resulting
-    fragmentation of remaining landscapes, a dual challenge that static maps could not address because
-    they captured only a single snapshot without temporal differentiation.
+  why_it_failed: Delineating forest wildlands requires assessing both direct forest
+    structural alteration—including conversion, timber extraction, and indirect effects
+    such as human-ignited fires—and the resulting fragmentation of remaining landscapes,
+    a dual challenge that static maps could not address because they captured only
+    a single snapshot without temporal differentiation.
   span: s:006
-- approach: Absence of standardized, clear criteria for consistent satellite-based IFL mapping across
-    diverse biomes and political contexts
+- approach: Absence of standardized, clear criteria for consistent satellite-based
+    IFL mapping across diverse biomes and political contexts
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Satellite data offered the most feasible solution for recurrent global mapping, but no
-    standardized, clear criteria had been established to enable consistent satellite-based IFL mapping
-    across diverse biomes and political contexts, leaving the expressiveness of existing frameworks insufficient
-    for global application.
+  why_it_failed: Satellite data offered the most feasible solution for recurrent global
+    mapping, but no standardized, clear criteria had been established to enable consistent
+    satellite-based IFL mapping across diverse biomes and political contexts, leaving
+    the expressiveness of existing frameworks insufficient for global application.
   span: s:006
 operator_interface:
   requires:
-  - A continuous global scalar field (e.g., canopy cover) with a known baseline epoch and a tunable threshold
-    parameter
-  - A minimum-area threshold above which contiguous regions are considered viable for the target property
-  - Multi-temporal observations at sufficient resolution to detect human activity signatures
-  - A stratified sampling frame enabling ground-truth visual classification of change events
+  - A continuous global scalar field (e.g., canopy cover) with a known baseline epoch
+    and a tunable threshold parameter
+  - A minimum-area threshold above which contiguous regions are considered viable
+    for the target property
+  - Multi-temporal observations at sufficient resolution to detect human activity
+    signatures
+  - A stratified sampling frame enabling ground-truth visual classification of change
+    events
   produces:
-  - A globally consistent, repeatable polygon map of contiguous regions meeting all criteria at baseline
-    epoch
-  - A quantified area-reduction rate decomposed by region and cause via stratified sampling
+  - A globally consistent, repeatable polygon map of contiguous regions meeting all
+    criteria at baseline epoch
+  - A quantified area-reduction rate decomposed by region and cause via stratified
+    sampling
   - A carbon-density ratio between qualifying regions and the broader zone
   conflicts_with:
-  - When the minimum-area threshold excludes substantial high-value sub-threshold fragments (e.g., 38–73%
-    of primary forest in some regions)
-  - When the causal attribution of a disturbance agent (e.g., fire) cannot be disambiguated from natural
-    vs. anthropogenic origin at the observation scale
-  - When regional mapping initiatives require criteria that deviate from the global threshold, producing
-    non-comparable area estimates
+  - When the minimum-area threshold excludes substantial high-value sub-threshold
+    fragments (e.g., 38–73% of primary forest in some regions)
+  - When the causal attribution of a disturbance agent (e.g., fire) cannot be disambiguated
+    from natural vs. anthropogenic origin at the observation scale
+  - When regional mapping initiatives require criteria that deviate from the global
+    threshold, producing non-comparable area estimates
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: thresholded_contiguity_filtering_with_recurrent_monitoring
-  abstract_form: 'Apply a set of clear, observable, threshold-based criteria to a continuous global scalar
-    field to delineate contiguous regions meeting all criteria, then re-apply the same criteria at subsequent
-    epochs to track area change and attribute causes via stratified sampling.
+  abstract_form: 'Apply a set of clear, observable, threshold-based criteria to a
+    continuous global scalar field to delineate contiguous regions meeting all criteria,
+    then re-apply the same criteria at subsequent epochs to track area change and
+    attribute causes via stratified sampling.
 
     '
-  before_state: 'A continuous global scalar field (e.g., canopy density) with no agreed-upon operational
-    definition of which contiguous sub-regions qualify as a target class; prior maps rely on static, coarse,
-    or outdated inputs that cannot detect temporal change.
+  before_state: 'A continuous global scalar field (e.g., canopy density) with no agreed-upon
+    operational definition of which contiguous sub-regions qualify as a target class;
+    prior maps rely on static, coarse, or outdated inputs that cannot detect temporal
+    change.
 
     '
-  obstacle: 'No standardized, satellite-detectable criteria exist to consistently delineate the target
-    class across heterogeneous domains (biomes, political contexts), and static maps cannot capture the
-    temporal dynamics of class-boundary erosion or fragmentation.
+  obstacle: 'No standardized, satellite-detectable criteria exist to consistently
+    delineate the target class across heterogeneous domains (biomes, political contexts),
+    and static maps cannot capture the temporal dynamics of class-boundary erosion
+    or fragmentation.
 
     '
-  transformation: '(1) Define a set of jointly necessary, individually observable criteria (minimum area,
-    absence of detected disturbance signatures, seamless contiguity). (2) Apply these criteria to the
-    baseline scalar field to produce a polygon map of qualifying contiguous regions. (3) Re-apply at a
-    later epoch using the same criteria to produce a change map. (4) Use stratified random sampling with
-    visual interpretation to classify causes of change within the detected reduction areas.
+  transformation: '(1) Define a set of jointly necessary, individually observable
+    criteria (minimum area, absence of detected disturbance signatures, seamless contiguity).
+    (2) Apply these criteria to the baseline scalar field to produce a polygon map
+    of qualifying contiguous regions. (3) Re-apply at a later epoch using the same
+    criteria to produce a change map. (4) Use stratified random sampling with visual
+    interpretation to classify causes of change within the detected reduction areas.
 
     '
-  invariant_exploited: 'The assumption that the target class, once defined by threshold criteria, is a
-    persistent physical property of the landscape—its defining characteristics (contiguity, absence of
-    disturbance) are stable enough that the same criteria remain valid across epochs and geographies,
-    enabling consistent temporal differencing.
+  invariant_exploited: 'The assumption that the target class, once defined by threshold
+    criteria, is a persistent physical property of the landscape—its defining characteristics
+    (contiguity, absence of disturbance) are stable enough that the same criteria
+    remain valid across epochs and geographies, enabling consistent temporal differencing.
 
     '
-  cost_paid: 'A minimum-area threshold (500 km²) excludes substantial sub-threshold fragments of high
-    conservation value (up to 73% in some regions); causal attribution of certain disturbance types (e.g.,
-    fire near infrastructure) carries irreducible ambiguity; the sampling design can estimate commission
-    error but not omission error (undetected changes).
+  cost_paid: 'A minimum-area threshold (500 km²) excludes substantial sub-threshold
+    fragments of high conservation value (up to 73% in some regions); causal attribution
+    of certain disturbance types (e.g., fire near infrastructure) carries irreducible
+    ambiguity; the sampling design can estimate commission error but not omission
+    error (undetected changes).
 
     '
   preconditions:
-  - A continuous, globally available scalar field with sufficient spatial resolution to detect the disturbance
-    signatures in the criteria
-  - A minimum-area threshold chosen to balance viability requirements against inclusiveness of smaller
-    fragments
-  - Multi-temporal observations at the same or comparable resolution enabling consistent re-application
-    of criteria
-  - A stratified sampling frame with access to high-resolution imagery for ground-truth classification
+  - A continuous, globally available scalar field with sufficient spatial resolution
+    to detect the disturbance signatures in the criteria
+  - A minimum-area threshold chosen to balance viability requirements against inclusiveness
+    of smaller fragments
+  - Multi-temporal observations at the same or comparable resolution enabling consistent
+    re-application of criteria
+  - A stratified sampling frame with access to high-resolution imagery for ground-truth
+    classification
   failure_modes:
-  - Sub-threshold fragments with high intrinsic value are systematically excluded, biasing area and carbon
-    estimates downward
-  - When a disturbance agent's origin (natural vs. anthropogenic) cannot be disambiguated at the observation
-    scale, causal attribution becomes unreliable
-  - Regional or local mapping initiatives that require different criteria produce area estimates incompatible
-    with the global map, undermining cross-scale comparability
-  - Omission error (human-caused change missed by the detection criteria) cannot be quantified by the
-    sampling design, leading to unknown downward bias in remaining-area estimates
+  - Sub-threshold fragments with high intrinsic value are systematically excluded,
+    biasing area and carbon estimates downward
+  - When a disturbance agent's origin (natural vs. anthropogenic) cannot be disambiguated
+    at the observation scale, causal attribution becomes unreliable
+  - Regional or local mapping initiatives that require different criteria produce
+    area estimates incompatible with the global map, undermining cross-scale comparability
+  - Omission error (human-caused change missed by the detection criteria) cannot be
+    quantified by the sampling design, leading to unknown downward bias in remaining-area
+    estimates
 sources:
 - id: PMC-5235335
-  title: 'The last frontiers of wilderness: Tracking loss of intact forest landscapes from 2000 to 2013'
+  title: 'The last frontiers of wilderness: Tracking loss of intact forest landscapes
+    from 2000 to 2013'
   url: https://doi.org/10.1126/sciadv.1600821
 solves:
 - P-the-last-frontiers-of-wilderness-tracking-loss-of-intact
@@ -202,6 +228,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

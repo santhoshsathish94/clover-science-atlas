@@ -12,120 +12,137 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 27002e3ee954088c536c703b5f4fc83e6f578cf678d0276176351c8ce7f7782d
-one_sentence_insight: Connes classified type III von Neumann factors by defining two modular-theoretic
-  invariants, S(M) and T(M), that subdivide type III into a continuous family indexed by a parameter in
-  [0,1].
-the_trick: Connes defined S(M) as the intersection of spectra of modular operators over all faithful semi-finite
-  normal weights, and T(M) as the group of periods of modular automorphisms modulo inner ones. He then
-  showed every type III_λ factor (λ ≠ 0) can be built as a crossed product of a semi-finite algebra by
-  an automorphism, reducing the full classification to classifying automorphisms of type II algebras.
-counterfactual: Without the modular invariants S and T, the older Araki-Woods invariants r̂ and p fail
-  to capture the full modular structure, and the relations between S, T and r̂, p that held for special
-  Araki-Woods factors break down in general, leaving type III factors unclassified.
+one_sentence_insight: Connes classified type III von Neumann factors by defining two
+  modular-theoretic invariants, S(M) and T(M), that subdivide type III into a continuous
+  family indexed by a parameter in [0,1].
+the_trick: Connes defined S(M) as the intersection of spectra of modular operators
+  over all faithful semi-finite normal weights, and T(M) as the group of periods of
+  modular automorphisms modulo inner ones. He then showed every type III_λ factor
+  (λ ≠ 0) can be built as a crossed product of a semi-finite algebra by an automorphism,
+  reducing the full classification to classifying automorphisms of type II algebras.
+counterfactual: Without the modular invariants S and T, the older Araki-Woods invariants
+  r̂ and p fail to capture the full modular structure, and the relations between S,
+  T and r̂, p that held for special Araki-Woods factors break down in general, leaving
+  type III factors unclassified.
 enabling_conditions:
-- Tomita-Takesaki modular theory providing a canonical one-parameter automorphism group for each faithful
-  semi-finite normal weight
-- Existence of a rich family of faithful semi-finite normal weights on any von Neumann algebra, enabling
-  intersection-based invariants
-- Crossed-product construction allowing synthesis of type III factors from semi-finite algebras and automorphisms
+- Tomita-Takesaki modular theory providing a canonical one-parameter automorphism
+  group for each faithful semi-finite normal weight
+- Existence of a rich family of faithful semi-finite normal weights on any von Neumann
+  algebra, enabling intersection-based invariants
+- Crossed-product construction allowing synthesis of type III factors from semi-finite
+  algebras and automorphisms
 problem_structure:
-  objects: Von Neumann factors acting on separable Hilbert spaces, faithful semi-finite normal weights,
-    modular automorphism groups, modular operators, crossed products, and automorphisms of type II algebras.
-  unknown: A complete set of isomorphism invariants for type III von Neumann factors and an explicit structural
-    decomposition realizing each factor as a crossed product.
-  constraints: Factors must act on separable Hilbert spaces; invariants must be independent of the choice
-    of weight modulo inner automorphisms; the classification must account for the continuous parameter
-    λ in [0,1].
-  objective: Determine exactly which parameters distinguish pairwise non-isomorphic type III factors and
-    construct explicit models for each isomorphism class.
-  regime: Operator-algebraic regime of type III von Neumann factors on separable Hilbert spaces, where
-    no semi-finite trace exists and the modular automorphism group is genuinely non-trivial.
-  invariants: S(M) — intersection of spectra of modular operators over all faithful semi-finite normal
-    weights; T(M) — additive subgroup of ℝ consisting of periods of modular automorphisms modulo inner
-    automorphisms; the closed subgroup S(M) ∩ ℝ*_+ determines the type III_λ classification.
+  objects: Von Neumann factors acting on separable Hilbert spaces, faithful semi-finite
+    normal weights, modular automorphism groups, modular operators, crossed products,
+    and automorphisms of type II algebras.
+  unknown: A complete set of isomorphism invariants for type III von Neumann factors
+    and an explicit structural decomposition realizing each factor as a crossed product.
+  constraints: Factors must act on separable Hilbert spaces; invariants must be independent
+    of the choice of weight modulo inner automorphisms; the classification must account
+    for the continuous parameter λ in [0,1].
+  objective: Determine exactly which parameters distinguish pairwise non-isomorphic
+    type III factors and construct explicit models for each isomorphism class.
+  regime: Operator-algebraic regime of type III von Neumann factors on separable Hilbert
+    spaces, where no semi-finite trace exists and the modular automorphism group is
+    genuinely non-trivial.
+  invariants: S(M) — intersection of spectra of modular operators over all faithful
+    semi-finite normal weights; T(M) — additive subgroup of ℝ consisting of periods
+    of modular automorphisms modulo inner automorphisms; the closed subgroup S(M)
+    ∩ ℝ*_+ determines the type III_λ classification.
 failed_attempts:
-- approach: Araki-Woods invariants r̂ and p computed via Tomita-Takesaki modular theory on specific weights
+- approach: Araki-Woods invariants r̂ and p computed via Tomita-Takesaki modular theory
+    on specific weights
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Araki-Woods invariants r̂ and p were computed using modular theory applied to specific
-    weights but did not capture the full modular structure of a general type III factor; the relations
-    between S, T and r̂, p that held for the special class of Araki-Woods factors do not hold in general,
-    leaving the classification incomplete.
+  why_it_failed: The Araki-Woods invariants r̂ and p were computed using modular theory
+    applied to specific weights but did not capture the full modular structure of
+    a general type III factor; the relations between S, T and r̂, p that held for
+    the special class of Araki-Woods factors do not hold in general, leaving the classification
+    incomplete.
   span: s:003
-- approach: Powers' construction of a continuum of pairwise non-isomorphic type III factors without a
-    complete invariant system
+- approach: Powers' construction of a continuum of pairwise non-isomorphic type III
+    factors without a complete invariant system
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Powers demonstrated the existence of a continuum of type III factors but showed the impossibility
-    of effectively constructing a bijection between equivalence classes and a simple parameter set, signaling
-    that a fundamentally new invariant beyond mere existence was needed.
+  why_it_failed: Powers demonstrated the existence of a continuum of type III factors
+    but showed the impossibility of effectively constructing a bijection between equivalence
+    classes and a simple parameter set, signaling that a fundamentally new invariant
+    beyond mere existence was needed.
   span: s:002
 operator_interface:
   requires:
-  - A von Neumann algebra (or abstract algebraic system) admitting a family of faithful semi-finite normal
-    weights
-  - A modular (Tomita-Takesaki) theory providing a one-parameter automorphism group per weight
+  - A von Neumann algebra (or abstract algebraic system) admitting a family of faithful
+    semi-finite normal weights
+  - A modular (Tomita-Takesaki) theory providing a one-parameter automorphism group
+    per weight
   - Separable predual for the T(M) = ℝ ⟹ semi-finite dichotomy
   produces:
-  - A complete isomorphism invariant pair (S(M), T(M)) classifying the algebra into a continuous type
-    family
-  - A crossed-product decomposition reducing type-III classification to automorphism classification on
-    a semi-finite algebra
+  - A complete isomorphism invariant pair (S(M), T(M)) classifying the algebra into
+    a continuous type family
+  - A crossed-product decomposition reducing type-III classification to automorphism
+    classification on a semi-finite algebra
   conflicts_with:
-  - Boundary case λ = 0 where the semi-finite algebra cannot be chosen as a factor, requiring an inductive-limit
-    construction instead
+  - Boundary case λ = 0 where the semi-finite algebra cannot be chosen as a factor,
+    requiring an inductive-limit construction instead
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Define two invariants from the intersection of spectra and the group of periods of a
-    family of one-parameter automorphism groups associated with all admissible weights on an algebra,
-    then reduce the full classification problem to a crossed-product construction from a simpler sub-class
-    whose automorphisms are already classified.
+  abstract_form: 'Define two invariants from the intersection of spectra and the group
+    of periods of a family of one-parameter automorphism groups associated with all
+    admissible weights on an algebra, then reduce the full classification problem
+    to a crossed-product construction from a simpler sub-class whose automorphisms
+    are already classified.
 
     '
-  before_state: 'A classification problem over a broad class of algebraic objects (type III factors) where
-    existing invariants computed from specific weights fail to distinguish all isomorphism classes, and
-    no constructive decomposition into simpler pieces is available.
+  before_state: 'A classification problem over a broad class of algebraic objects
+    (type III factors) where existing invariants computed from specific weights fail
+    to distinguish all isomorphism classes, and no constructive decomposition into
+    simpler pieces is available.
 
     '
-  obstacle: 'The existing invariants (computed from a single or restricted family of weights) do not capture
-    the full modular structure; the relations between the new invariants and the old ones hold only for
-    a special subclass, leaving a continuum of objects unclassified and no explicit model construction
-    available.
+  obstacle: 'The existing invariants (computed from a single or restricted family
+    of weights) do not capture the full modular structure; the relations between the
+    new invariants and the old ones hold only for a special subclass, leaving a continuum
+    of objects unclassified and no explicit model construction available.
 
     '
-  transformation: '(1) Intersect the spectra of modular operators over ALL admissible weights to obtain
-    a canonical closed subgroup invariant S(M). (2) Extract the additive subgroup T(M) of real parameters
-    where the modular automorphism becomes trivial modulo inner automorphisms. (3) Use the pair (S, T)
-    to subdivide the class into a continuous family indexed by λ ∈ [0,1]. (4) Realize each member with
-    λ ≠ 0 as a crossed product of a semi-finite algebra by a single automorphism, reducing classification
-    to automorphism classification on the simpler sub-class.
+  transformation: '(1) Intersect the spectra of modular operators over ALL admissible
+    weights to obtain a canonical closed subgroup invariant S(M). (2) Extract the
+    additive subgroup T(M) of real parameters where the modular automorphism becomes
+    trivial modulo inner automorphisms. (3) Use the pair (S, T) to subdivide the class
+    into a continuous family indexed by λ ∈ [0,1]. (4) Realize each member with λ
+    ≠ 0 as a crossed product of a semi-finite algebra by a single automorphism, reducing
+    classification to automorphism classification on the simpler sub-class.
 
     '
-  invariant_exploited: 'The modular automorphism group σ_t^φ is independent of the choice of weight φ
-    modulo inner automorphisms (Connes cocycle theorem), yielding a canonical one-parameter outer-action
-    homomorphism δ: ℝ → Out(M) whose kernel T(M) and spectral intersection S(M) are true isomorphism invariants.
+  invariant_exploited: 'The modular automorphism group σ_t^φ is independent of the
+    choice of weight φ modulo inner automorphisms (Connes cocycle theorem), yielding
+    a canonical one-parameter outer-action homomorphism δ: ℝ → Out(M) whose kernel
+    T(M) and spectral intersection S(M) are true isomorphism invariants.
 
     '
-  cost_paid: 'The intersection over all faithful semi-finite normal weights is a highly non-constructive
-    operation (no finite algorithm to compute S(M) in general); the boundary case λ = 0 requires a qualitatively
-    different construction (strict inductive limit) that cannot be reduced to a single crossed product,
-    and the uniqueness of the pair (N, θ) requires classifying automorphisms up to outer equivalence,
+  cost_paid: 'The intersection over all faithful semi-finite normal weights is a highly
+    non-constructive operation (no finite algorithm to compute S(M) in general); the
+    boundary case λ = 0 requires a qualitatively different construction (strict inductive
+    limit) that cannot be reduced to a single crossed product, and the uniqueness
+    of the pair (N, θ) requires classifying automorphisms up to outer equivalence,
     which remains open for many type II algebras.
 
     '
   preconditions:
-  - The algebra must admit at least one faithful semi-finite normal weight (semi-finiteness of the weight
-    structure)
-  - Tomita-Takesaki modular theory must be applicable (the algebra must act on a Hilbert space with a
-    cyclic-separating vector or equivalent GNS data)
-  - For the λ ≠ 0 crossed-product reduction, the semi-finite algebra N must be known or classifiable
+  - The algebra must admit at least one faithful semi-finite normal weight (semi-finiteness
+    of the weight structure)
+  - Tomita-Takesaki modular theory must be applicable (the algebra must act on a Hilbert
+    space with a cyclic-separating vector or equivalent GNS data)
+  - For the λ ≠ 0 crossed-product reduction, the semi-finite algebra N must be known
+    or classifiable
   failure_modes:
-  - At λ = 0 the reduction to a single crossed product fails; N cannot be chosen as a factor and an inductive-limit
-    construction is required instead
-  - The invariants S and T do not always coincide with alternative invariants (e.g., central-sequence-based
-    invariants), so the classification is not exhaustive across all possible invariant schemes
-  - For non-separable preduals, the dichotomy T(M) = ℝ ⟹ semi-finite may fail, weakening the structural
-    characterization
+  - At λ = 0 the reduction to a single crossed product fails; N cannot be chosen as
+    a factor and an inductive-limit construction is required instead
+  - The invariants S and T do not always coincide with alternative invariants (e.g.,
+    central-sequence-based invariants), so the classification is not exhaustive across
+    all possible invariant schemes
+  - For non-separable preduals, the dichotomy T(M) = ℝ ⟹ semi-finite may fail, weakening
+    the structural characterization
 sources:
 - id: W2562293972
   title: Une classification des facteurs de type ${\rm III}$
@@ -168,6 +185,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

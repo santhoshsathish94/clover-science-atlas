@@ -12,143 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e4a8f4658faef1cf9078c2f01293af0841fd5c9fda9dedd5cd812defcba2fdfd
-one_sentence_insight: A single upstream SNP (rs12979860) near the IL28B gene, whose C/C genotype triples
-  the odds of spontaneously clearing hepatitis C without treatment, was confirmed across six independent
-  natural-history cohorts.
-the_trick: The authors genotyped rs12979860 in 1,008 individuals from six independent cohorts, splitting
-  them into 388 who spontaneously cleared HCV and 620 with persistent infection, thereby directly testing
-  whether the variant governs innate clearance rather than drug response. They then verified Hardy-Weinberg
-  equilibrium, ruled out confounders (HIV, HBV, route of acquisition), and mapped global allele frequencies
-  across 51 populations to reveal a dramatic geographic gradient consistent with historical selection
-  pressure.
-counterfactual: Without the natural-history cohort design, the protective C allele would have remained
-  a secondary observation from treatment-response GWAS, never establishing its role in unassisted viral
-  clearance. The striking allele-frequency gradient (near fixation in East Asia, minor allele in Africa)
-  suggesting past selection would also have gone unidentified.
+one_sentence_insight: A single upstream SNP (rs12979860) near the IL28B gene, whose
+  C/C genotype triples the odds of spontaneously clearing hepatitis C without treatment,
+  was confirmed across six independent natural-history cohorts.
+the_trick: The authors genotyped rs12979860 in 1,008 individuals from six independent
+  cohorts, splitting them into 388 who spontaneously cleared HCV and 620 with persistent
+  infection, thereby directly testing whether the variant governs innate clearance
+  rather than drug response. They then verified Hardy-Weinberg equilibrium, ruled
+  out confounders (HIV, HBV, route of acquisition), and mapped global allele frequencies
+  across 51 populations to reveal a dramatic geographic gradient consistent with historical
+  selection pressure.
+counterfactual: Without the natural-history cohort design, the protective C allele
+  would have remained a secondary observation from treatment-response GWAS, never
+  establishing its role in unassisted viral clearance. The striking allele-frequency
+  gradient (near fixation in East Asia, minor allele in Africa) suggesting past selection
+  would also have gone unidentified.
 enabling_conditions:
-- Six independent natural-history cohorts totaling 1,008 individuals with known clearance or persistence
-  status
-- Prior GWAS identification of rs12979860 on chromosome 19q13 as a treatment-response signal, providing
-  the candidate variant
-- Strong linkage disequilibrium (r² > 0.85) between rs12979860 and a nonsynonymous coding variant in IL28B,
-  narrowing the causal gene
-- Availability of global population genotype data across 51 populations for allele-frequency characterization
+- Six independent natural-history cohorts totaling 1,008 individuals with known clearance
+  or persistence status
+- Prior GWAS identification of rs12979860 on chromosome 19q13 as a treatment-response
+  signal, providing the candidate variant
+- Strong linkage disequilibrium (r² > 0.85) between rs12979860 and a nonsynonymous
+  coding variant in IL28B, narrowing the causal gene
+- Availability of global population genotype data across 51 populations for allele-frequency
+  characterization
 problem_structure:
-  objects: Binary SNP genotype (rs12979860, C/T alleles) at a locus 3 kb upstream of IL28B; binary infection
-    outcome (spontaneous clearance vs. persistent HCV); covariates including HIV status, HBV coinfection,
-    ethnicity, and route of acquisition.
-  unknown: The odds ratio associating the C/C recessive genotype with spontaneous HCV clearance, and whether
-    the association is independent of known confounders and other host genetic factors.
-  constraints: Genotypes must be in Hardy-Weinberg equilibrium within each ethnic group; the effect must
-    survive multivariate adjustment for HIV, HBV, and other known clearance-associated loci; the variant
-    must show consistent directionality across independent cohorts and ethnic groups.
-  objective: Establish a statistically robust, confounder-independent association between rs12979860 genotype
-    and spontaneous HCV clearance in a natural-history setting, distinct from treatment-response contexts.
-  regime: Moderate-sample multi-cohort genetic epidemiology (N ≈ 1,000 across 6 cohorts); population-level
-    allele frequencies spanning 51 global populations; recessive genetic model with strong effect size
-    (OR ≈ 3, p < 10⁻¹²).
-  invariants: The C allele frequency gradient across geographic populations (high in East Asia, low in
-    Africa) is stable and consistent with known population structure; the recessive mode of inheritance
-    (C/C vs. C/T+T/T) holds uniformly across ethnic groups with no significant C/T vs. T/T difference.
+  objects: Binary SNP genotype (rs12979860, C/T alleles) at a locus 3 kb upstream
+    of IL28B; binary infection outcome (spontaneous clearance vs. persistent HCV);
+    covariates including HIV status, HBV coinfection, ethnicity, and route of acquisition.
+  unknown: The odds ratio associating the C/C recessive genotype with spontaneous
+    HCV clearance, and whether the association is independent of known confounders
+    and other host genetic factors.
+  constraints: Genotypes must be in Hardy-Weinberg equilibrium within each ethnic
+    group; the effect must survive multivariate adjustment for HIV, HBV, and other
+    known clearance-associated loci; the variant must show consistent directionality
+    across independent cohorts and ethnic groups.
+  objective: Establish a statistically robust, confounder-independent association
+    between rs12979860 genotype and spontaneous HCV clearance in a natural-history
+    setting, distinct from treatment-response contexts.
+  regime: Moderate-sample multi-cohort genetic epidemiology (N ≈ 1,000 across 6 cohorts);
+    population-level allele frequencies spanning 51 global populations; recessive
+    genetic model with strong effect size (OR ≈ 3, p < 10⁻¹²).
+  invariants: The C allele frequency gradient across geographic populations (high
+    in East Asia, low in Africa) is stable and consistent with known population structure;
+    the recessive mode of inheritance (C/C vs. C/T+T/T) holds uniformly across ethnic
+    groups with no significant C/T vs. T/T difference.
 failed_attempts:
-- approach: Genome-wide association study of treatment response (pegylated interferon alpha + ribavirin)
-    in chronically infected individuals, which identified rs12979860 as associated with sustained virological
-    response but did not test natural clearance.
+- approach: Genome-wide association study of treatment response (pegylated interferon
+    alpha + ribavirin) in chronically infected individuals, which identified rs12979860
+    as associated with sustained virological response but did not test natural clearance.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The GWAS signal came from a treatment-response context, so it could not distinguish whether
-    the variant affects drug efficacy or the body's innate ability to resolve infection without therapy,
-    leaving the biological mechanism and natural-history relevance untested.
+  why_it_failed: The GWAS signal came from a treatment-response context, so it could
+    not distinguish whether the variant affects drug efficacy or the body's innate
+    ability to resolve infection without therapy, leaving the biological mechanism
+    and natural-history relevance untested.
   span: s:004
-- approach: Studying the impact of acute-phase viral load on spontaneous clearance using standard cohort
-    designs.
+- approach: Studying the impact of acute-phase viral load on spontaneous clearance
+    using standard cohort designs.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Very few HCV-infected individuals are identified and studied during the early acute phase,
-    making it practically impossible to assess the impact of viral load dynamics during acute infection
-    on spontaneous clearance outcomes.
+  why_it_failed: Very few HCV-infected individuals are identified and studied during
+    the early acute phase, making it practically impossible to assess the impact of
+    viral load dynamics during acute infection on spontaneous clearance outcomes.
   span: s:008
-- approach: Attributing the genetic association solely to the regulatory variant rs12979860 without considering
-    the linked nonsynonymous coding variant (213A>G, K70R) in IL28B.
+- approach: Attributing the genetic association solely to the regulatory variant rs12979860
+    without considering the linked nonsynonymous coding variant (213A>G, K70R) in
+    IL28B.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Because rs12979860 is in strong linkage disequilibrium (r² > 0.85) with a nonsynonymous
-    coding variant, it was impossible to determine from association data alone whether the regulatory
-    change or the amino acid substitution (K70R) was the true causal variant, and functional data were
-    lacking.
+  why_it_failed: Because rs12979860 is in strong linkage disequilibrium (r² > 0.85)
+    with a nonsynonymous coding variant, it was impossible to determine from association
+    data alone whether the regulatory change or the amino acid substitution (K70R)
+    was the true causal variant, and functional data were lacking.
   span: s:011
 operator_interface:
   requires:
-  - A binary outcome variable (clearance vs. persistence) observed in naturally occurring conditions,
-    not under intervention
-  - A candidate genetic variant with known linkage-disequilibrium structure relative to functional variants
-  - Multiple independent cohorts spanning at least two distinct ancestry strata to enable replication
-    and allele-frequency gradient analysis
+  - A binary outcome variable (clearance vs. persistence) observed in naturally occurring
+    conditions, not under intervention
+  - A candidate genetic variant with known linkage-disequilibrium structure relative
+    to functional variants
+  - Multiple independent cohorts spanning at least two distinct ancestry strata to
+    enable replication and allele-frequency gradient analysis
   - Hardy-Weinberg equilibrium verifiable within each ancestry stratum
   produces:
-  - A recessive-model odds ratio quantifying the protective (or risk) effect of a homozygous genotype
-    on a binary outcome, with confidence intervals stratified by ancestry
-  - A global allele-frequency map enabling inference of historical selection pressure via FST outlier
-    analysis
-  - Ruled-out confounding status for specified covariates (coinfection, route of exposure, other host
-    loci)
+  - A recessive-model odds ratio quantifying the protective (or risk) effect of a
+    homozygous genotype on a binary outcome, with confidence intervals stratified
+    by ancestry
+  - A global allele-frequency map enabling inference of historical selection pressure
+    via FST outlier analysis
+  - Ruled-out confounding status for specified covariates (coinfection, route of exposure,
+    other host loci)
   conflicts_with:
-  - When the candidate variant is in near-perfect LD with a functional coding variant, the regulatory-vs-coding
-    mechanism cannot be disentangled without functional assays
-  - When cohort-level assay heterogeneity masks true quantitative correlations (e.g., viral load), the
-    binary-outcome design loses resolution
+  - When the candidate variant is in near-perfect LD with a functional coding variant,
+    the regulatory-vs-coding mechanism cannot be disentangled without functional assays
+  - When cohort-level assay heterogeneity masks true quantitative correlations (e.g.,
+    viral load), the binary-outcome design loses resolution
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'A naturally occurring genetic variant is used as a quasi-random instrument to test whether
-    a candidate locus causally influences a binary outcome in the absence of intervention, by exploiting
-    population-level allele-frequency variation across ancestry strata and verifying robustness to measured
-    confounders.
+  abstract_form: 'A naturally occurring genetic variant is used as a quasi-random
+    instrument to test whether a candidate locus causally influences a binary outcome
+    in the absence of intervention, by exploiting population-level allele-frequency
+    variation across ancestry strata and verifying robustness to measured confounders.
 
     '
-  before_state: 'A binary outcome (e.g., clearance vs. persistence) exhibits unexplained heterogeneity
-    across individuals and populations, with a candidate variant identified from a separate interventional
-    context but never tested in the natural-outcome setting.
+  before_state: 'A binary outcome (e.g., clearance vs. persistence) exhibits unexplained
+    heterogeneity across individuals and populations, with a candidate variant identified
+    from a separate interventional context but never tested in the natural-outcome
+    setting.
 
     '
-  obstacle: 'The candidate variant''s association was established only in a treatment-response context;
-    no direct evidence existed that it governs the endogenous, untreated outcome, and the variant''s LD
-    with a functional coding change left the causal locus ambiguous.
+  obstacle: 'The candidate variant''s association was established only in a treatment-response
+    context; no direct evidence existed that it governs the endogenous, untreated
+    outcome, and the variant''s LD with a functional coding change left the causal
+    locus ambiguous.
 
     '
-  transformation: 'Genotype the candidate variant in multiple independent natural-history cohorts, dichotomize
-    by genotype under a recessive model, compute stratified odds ratios for the binary outcome, and verify
-    that the association survives adjustment for all measured confounders and replicates across ancestry
-    strata with divergent allele frequencies.
+  transformation: 'Genotype the candidate variant in multiple independent natural-history
+    cohorts, dichotomize by genotype under a recessive model, compute stratified odds
+    ratios for the binary outcome, and verify that the association survives adjustment
+    for all measured confounders and replicates across ancestry strata with divergent
+    allele frequencies.
 
     '
-  invariant_exploited: 'Mendelian randomization logic: genotype is fixed at conception and therefore independent
-    of postnatal confounders (behavioral, environmental, treatment-related), so a robust genotype-outcome
-    association in the untreated setting implies a causal upstream role of the locus in the endogenous
-    outcome pathway.
+  invariant_exploited: 'Mendelian randomization logic: genotype is fixed at conception
+    and therefore independent of postnatal confounders (behavioral, environmental,
+    treatment-related), so a robust genotype-outcome association in the untreated
+    setting implies a causal upstream role of the locus in the endogenous outcome
+    pathway.
 
     '
-  cost_paid: 'Cannot distinguish the causal variant from variants in tight LD (r² > 0.85) without functional
-    assays; binary-outcome design sacrifices quantitative resolution (e.g., viral load trajectories);
-    requires large multi-cohort samples to achieve power for recessive-model detection in minority-allele
-    strata.
+  cost_paid: 'Cannot distinguish the causal variant from variants in tight LD (r²
+    > 0.85) without functional assays; binary-outcome design sacrifices quantitative
+    resolution (e.g., viral load trajectories); requires large multi-cohort samples
+    to achieve power for recessive-model detection in minority-allele strata.
 
     '
   preconditions:
-  - Candidate variant must be in Hardy-Weinberg equilibrium within each ancestry stratum (validating population-genetic
-    assumptions)
-  - Multiple independent cohorts must be available to prevent single-cohort confounding or ascertainment
-    bias
+  - Candidate variant must be in Hardy-Weinberg equilibrium within each ancestry stratum
+    (validating population-genetic assumptions)
+  - Multiple independent cohorts must be available to prevent single-cohort confounding
+    or ascertainment bias
   - The outcome must be naturally binary (or dichotomizable) in the absence of intervention
-  - Measured confounders must be identifiable and adjustable (e.g., coinfection status, route of exposure)
+  - Measured confounders must be identifiable and adjustable (e.g., coinfection status,
+    route of exposure)
   failure_modes:
-  - If the variant is in perfect LD with the true causal variant, the operator identifies the locus but
-    not the molecular mechanism (regulatory vs. coding)
-  - If ancestry-stratified allele frequencies are too similar, the design loses power to detect recessive
-    effects in the minority-genotype stratum
-  - If unmeasured confounders are correlated with both genotype (via population structure) and outcome,
-    the quasi-randomization assumption is violated
-  - If the outcome is not truly binary but continuous with a natural threshold, dichotomization discards
-    information and may produce spurious significance at the threshold
+  - If the variant is in perfect LD with the true causal variant, the operator identifies
+    the locus but not the molecular mechanism (regulatory vs. coding)
+  - If ancestry-stratified allele frequencies are too similar, the design loses power
+    to detect recessive effects in the minority-genotype stratum
+  - If unmeasured confounders are correlated with both genotype (via population structure)
+    and outcome, the quasi-randomization assumption is violated
+  - If the outcome is not truly binary but continuous with a natural threshold, dichotomization
+    discards information and may produce spurious significance at the threshold
 sources:
 - id: PMC-3172006
   title: Genetic variation in IL28B and spontaneous clearance of hepatitis C virus
@@ -194,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

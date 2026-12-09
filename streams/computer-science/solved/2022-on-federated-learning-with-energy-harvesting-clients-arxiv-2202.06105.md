@@ -12,116 +12,136 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 9837e8464b77822e49b4bba39836cd45ae6e700fafceb67189c4049d007c9be3
-one_sentence_insight: Scaling the SGD learning rate as the square root of the number of available clients
-  per round recovers optimal convergence despite random energy-harvesting-driven client availability.
-the_trick: Derive a convergence upper bound as an explicit function of both the learning rate η_t and
-  the time-varying client count n_t, then minimize that bound over η_t to discover the optimal scaling
-  law η_t ∝ √n_t. For local SGD, enhance the perturbed iterate framework with a virtual model sequence
-  that decouples the K local steps, enabling a non-trivial (n_t, η_t)-dependent bound despite biased gradient
-  estimates.
-counterfactual: Without the √n_t scaling, a scheduler producing highly variable client counts degrades
-  the convergence coefficient by a factor of √(n_max/n_min), making uniform client scheduling essential
-  for matching constant-client parallel SGD rates.
+one_sentence_insight: Scaling the SGD learning rate as the square root of the number
+  of available clients per round recovers optimal convergence despite random energy-harvesting-driven
+  client availability.
+the_trick: Derive a convergence upper bound as an explicit function of both the learning
+  rate η_t and the time-varying client count n_t, then minimize that bound over η_t
+  to discover the optimal scaling law η_t ∝ √n_t. For local SGD, enhance the perturbed
+  iterate framework with a virtual model sequence that decouples the K local steps,
+  enabling a non-trivial (n_t, η_t)-dependent bound despite biased gradient estimates.
+counterfactual: Without the √n_t scaling, a scheduler producing highly variable client
+  counts degrades the convergence coefficient by a factor of √(n_max/n_min), making
+  uniform client scheduling essential for matching constant-client parallel SGD rates.
 enabling_conditions:
 - IID local datasets across all clients
 - L-smooth loss with bounded stochastic gradient variance σ²
-- Battery energy queue with finite capacity E_max and IID Bernoulli arrivals of mean λ_i
-- Fixed duration between consecutive FL rounds with normalized unit energy cost per participation
-- Ability to schedule or select clients to maximize n_min (e.g., via myopic queue-length policy)
+- Battery energy queue with finite capacity E_max and IID Bernoulli arrivals of mean
+  λ_i
+- Fixed duration between consecutive FL rounds with normalized unit energy cost per
+  participation
+- Ability to schedule or select clients to maximize n_min (e.g., via myopic queue-length
+  policy)
 problem_structure:
-  objects: A global model x in R^d, M energy-harvesting clients each with a stochastic battery queue E_i(t),
-    a time-varying set of available clients N_t, and a learning rate schedule {η_t}.
-  unknown: The optimal learning rate schedule η_t as a function of n_t that minimizes the convergence
-    upper bound on (1/T) Σ E‖∇f(x_t)‖² for non-convex losses.
-  constraints: Client availability N_t is exogenously determined by stochastic energy arrivals and battery
-    dynamics, creating temporally correlated variation in n_t; energy causality and finite battery capacity
-    E_max impose hard feasibility constraints on participation.
-  objective: Minimize the convergence upper bound on the average expected squared gradient norm, expressed
-    as a function of η_t and n_t, over all admissible learning rate schedules.
-  regime: Finite-horizon T-round federated learning with non-convex losses, arbitrary (non-IID in time)
-    client availability sequences, and n_min growing with T.
-  invariants: The convergence coefficient depends on n_max/n_min rather than the full distribution of
-    n_t, making the ratio of extreme client counts the key invariant governing degradation.
+  objects: A global model x in R^d, M energy-harvesting clients each with a stochastic
+    battery queue E_i(t), a time-varying set of available clients N_t, and a learning
+    rate schedule {η_t}.
+  unknown: The optimal learning rate schedule η_t as a function of n_t that minimizes
+    the convergence upper bound on (1/T) Σ E‖∇f(x_t)‖² for non-convex losses.
+  constraints: Client availability N_t is exogenously determined by stochastic energy
+    arrivals and battery dynamics, creating temporally correlated variation in n_t;
+    energy causality and finite battery capacity E_max impose hard feasibility constraints
+    on participation.
+  objective: Minimize the convergence upper bound on the average expected squared
+    gradient norm, expressed as a function of η_t and n_t, over all admissible learning
+    rate schedules.
+  regime: Finite-horizon T-round federated learning with non-convex losses, arbitrary
+    (non-IID in time) client availability sequences, and n_min growing with T.
+  invariants: The convergence coefficient depends on n_max/n_min rather than the full
+    distribution of n_t, making the ratio of extreme client counts the key invariant
+    governing degradation.
 failed_attempts:
-- approach: Standard FL convergence analysis assuming a fixed or known number of participating clients
-    per round
+- approach: Standard FL convergence analysis assuming a fixed or known number of participating
+    clients per round
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior FL convergence analyses assumed a fixed number of participating clients per round,
-    so they could not handle the case where n_t varies arbitrarily over time due to stochastic energy
-    harvesting, breaking the uniform-participation assumption underlying their bounds.
+  why_it_failed: Prior FL convergence analyses assumed a fixed number of participating
+    clients per round, so they could not handle the case where n_t varies arbitrarily
+    over time due to stochastic energy harvesting, breaking the uniform-participation
+    assumption underlying their bounds.
   span: s:017
-- approach: Standard perturbation-based analysis for local SGD with uniform client participation
+- approach: Standard perturbation-based analysis for local SGD with uniform client
+    participation
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: For local SGD, gradient estimates after the first local step become biased, and having
-    a varying n_t means different rounds are heterogeneous in averaging these biased SGD steps with varying
-    variances, which cannot be easily handled when bounding the convergence rate using standard perturbation
-    techniques.
+  why_it_failed: For local SGD, gradient estimates after the first local step become
+    biased, and having a varying n_t means different rounds are heterogeneous in averaging
+    these biased SGD steps with varying variances, which cannot be easily handled
+    when bounding the convergence rate using standard perturbation techniques.
   span: s:030
 operator_interface:
   requires:
-  - A distributed optimization process where the number of active participants per round varies stochastically
-    over time
-  - A parameterized convergence upper bound expressible as a function of both step size and participant
-    count
-  - Smoothness (L-Lipschitz gradient) and bounded-variance assumptions on the per-participant objective
+  - A distributed optimization process where the number of active participants per
+    round varies stochastically over time
+  - A parameterized convergence upper bound expressible as a function of both step
+    size and participant count
+  - Smoothness (L-Lipschitz gradient) and bounded-variance assumptions on the per-participant
+    objective
   produces:
-  - An optimal step-size schedule eta_t proportional to sqrt(n_t) that recovers O(1/sqrt(n_min * T)) convergence
-  - A scheduling principle that maximizing n_min (uniform participation) minimizes the convergence coefficient
-    sqrt(n_max / n_min)
+  - An optimal step-size schedule eta_t proportional to sqrt(n_t) that recovers O(1/sqrt(n_min
+    * T)) convergence
+  - A scheduling principle that maximizing n_min (uniform participation) minimizes
+    the convergence coefficient sqrt(n_max / n_min)
   conflicts_with:
   - Non-IID local data distributions across participants (IID assumption required)
-  - Systems where the minimum participant count n_min is unbounded away from zero (coefficient degrades)
-  - Local SGD with large K where the additional sqrt(30)*K*L*eta^2*n_min constant term dominates
+  - Systems where the minimum participant count n_min is unbounded away from zero
+    (coefficient degrades)
+  - Local SGD with large K where the additional sqrt(30)*K*L*eta^2*n_min constant
+    term dominates
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Derive a convergence upper bound as a joint function of step size and a time-varying
-    resource-availability parameter, then minimize over the step-size schedule to obtain an optimal scaling
-    law that ties step size to the square root of availability.
+  abstract_form: 'Derive a convergence upper bound as a joint function of step size
+    and a time-varying resource-availability parameter, then minimize over the step-size
+    schedule to obtain an optimal scaling law that ties step size to the square root
+    of availability.
 
     '
-  before_state: 'A distributed iterative optimization process where the number of active contributors
-    per round fluctuates stochastically and is temporally correlated, with no known convergence guarantee
-    under arbitrary availability sequences.
+  before_state: 'A distributed iterative optimization process where the number of
+    active contributors per round fluctuates stochastically and is temporally correlated,
+    with no known convergence guarantee under arbitrary availability sequences.
 
     '
-  obstacle: 'Standard convergence analyses assume a fixed or known number of contributors per round; when
-    the count varies arbitrarily, gradient estimates become biased and heterogeneous across rounds, breaking
-    uniform perturbation-based bounding techniques.
+  obstacle: 'Standard convergence analyses assume a fixed or known number of contributors
+    per round; when the count varies arbitrarily, gradient estimates become biased
+    and heterogeneous across rounds, breaking uniform perturbation-based bounding
+    techniques.
 
     '
-  transformation: 'Parameterize the convergence bound as an explicit function of both the step-size schedule
-    {eta_t} and the availability sequence {n_t}, then analytically minimize this bound over {eta_t} to
-    discover the optimal scaling eta_t ~ sqrt(n_t / T), which equalizes the contribution of each round
-    to the overall convergence rate.
+  transformation: 'Parameterize the convergence bound as an explicit function of both
+    the step-size schedule {eta_t} and the availability sequence {n_t}, then analytically
+    minimize this bound over {eta_t} to discover the optimal scaling eta_t ~ sqrt(n_t
+    / T), which equalizes the contribution of each round to the overall convergence
+    rate.
 
     '
-  invariant_exploited: 'The smoothness and bounded-variance structure of the objective ensures that the
-    convergence bound decomposes additively into terms that are monotone in eta_t and in 1/(eta_t * n_t),
-    creating a convex trade-off whose minimum is found by setting the two terms equal—yielding the sqrt(n_t)
-    scaling.
+  invariant_exploited: 'The smoothness and bounded-variance structure of the objective
+    ensures that the convergence bound decomposes additively into terms that are monotone
+    in eta_t and in 1/(eta_t * n_t), creating a convex trade-off whose minimum is
+    found by setting the two terms equal—yielding the sqrt(n_t) scaling.
 
     '
-  cost_paid: 'Requires knowledge of n_t at each round (the current availability count must be observable
-    before setting the step size); the bound carries constants involving the local-step count K and smoothness
-    L that can tighten the guarantee; the analysis assumes IID data across contributors.
+  cost_paid: 'Requires knowledge of n_t at each round (the current availability count
+    must be observable before setting the step size); the bound carries constants
+    involving the local-step count K and smoothness L that can tighten the guarantee;
+    the analysis assumes IID data across contributors.
 
     '
   preconditions:
   - The number of active contributors n_t is observable at the start of each round
-  - Per-contributor objectives satisfy L-smoothness and bounded gradient variance sigma^2
-  - The availability sequence {n_t} is arbitrary (no stationarity or mixing-time assumption needed)
+  - Per-contributor objectives satisfy L-smoothness and bounded gradient variance
+    sigma^2
+  - The availability sequence {n_t} is arbitrary (no stationarity or mixing-time assumption
+    needed)
   - For local SGD, the number of local steps K is fixed and known
   failure_modes:
-  - Non-IID data distributions across contributors invalidate the unbiased-gradient assumption in the
-    bound derivation
-  - If n_min is very small relative to n_max, the sqrt(n_max/n_min) coefficient degrades convergence despite
-    the optimal step-size scaling
-  - For large K in local SGD, the additional KL-dependent constant in the denominator can dominate, requiring
-    careful joint tuning of eta and K
-  - The framework assumes unit energy cost per participation and fixed inter-round duration; variable
-    costs or irregular timing break the availability model
+  - Non-IID data distributions across contributors invalidate the unbiased-gradient
+    assumption in the bound derivation
+  - If n_min is very small relative to n_max, the sqrt(n_max/n_min) coefficient degrades
+    convergence despite the optimal step-size scaling
+  - For large K in local SGD, the additional KL-dependent constant in the denominator
+    can dominate, requiring careful joint tuning of eta and K
+  - The framework assumes unit energy cost per participation and fixed inter-round
+    duration; variable costs or irregular timing break the availability model
 sources:
 - id: ARXIV-2202.06105
   title: On Federated Learning with Energy Harvesting Clients
@@ -167,6 +187,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

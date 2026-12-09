@@ -12,144 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 44b124e904e5feb0abd39c7215d614cd8398e69d0f5eeeec4e17804881893f5e
-one_sentence_insight: Graphene back-gated structures support infrared surface plasmons whose wavelength
-  and amplitude are tunable in real time by gate voltage, achieving a figure of merit surpassing conventional
-  silver-based structures.
-the_trick: The authors used scattering-type scanning near-field optical microscopy (s-SNOM) to directly
-  image high-momentum graphene plasmons in real space, where the sharp metallic tip acts as a momentum
-  coupler bridging the gap between free-space photons and deeply subwavelength plasmons. By resolving
-  standing-wave fringe patterns between the tip and sample edges, they extracted both plasmon wavelength
-  and damping independently, then mapped these to the complex optical conductivity as a function of gate
-  voltage.
-counterfactual: Without near-field nano-imaging, graphene's high-q infrared plasmons remain dormant in
-  conventional far-field spectroscopy because their momenta far exceed the free-space photon momentum
-  and fall outside the light cone, making direct real-space characterization of wavelength, damping, and
-  gate-tunability impossible.
+one_sentence_insight: Graphene back-gated structures support infrared surface plasmons
+  whose wavelength and amplitude are tunable in real time by gate voltage, achieving
+  a figure of merit surpassing conventional silver-based structures.
+the_trick: The authors used scattering-type scanning near-field optical microscopy
+  (s-SNOM) to directly image high-momentum graphene plasmons in real space, where
+  the sharp metallic tip acts as a momentum coupler bridging the gap between free-space
+  photons and deeply subwavelength plasmons. By resolving standing-wave fringe patterns
+  between the tip and sample edges, they extracted both plasmon wavelength and damping
+  independently, then mapped these to the complex optical conductivity as a function
+  of gate voltage.
+counterfactual: Without near-field nano-imaging, graphene's high-q infrared plasmons
+  remain dormant in conventional far-field spectroscopy because their momenta far
+  exceed the free-space photon momentum and fall outside the light cone, making direct
+  real-space characterization of wavelength, damping, and gate-tunability impossible.
 enabling_conditions:
-- Sharp metallic AFM tip (curvature radius ~25 nm) that imparts in-plane momenta matching graphene plasmon
-  momenta at infrared frequencies
-- Back-gated graphene/SiO2/Si device architecture enabling continuous electrostatic tuning of carrier
-  density
-- Tapping-mode AFM with harmonic demodulation (3rd harmonic) to isolate genuine near-field signal from
-  far-field background
-- Graphene edges or defects that scatter propagating plasmons into standing-wave patterns readable as
-  spatial fringes
+- Sharp metallic AFM tip (curvature radius ~25 nm) that imparts in-plane momenta matching
+  graphene plasmon momenta at infrared frequencies
+- Back-gated graphene/SiO2/Si device architecture enabling continuous electrostatic
+  tuning of carrier density
+- Tapping-mode AFM with harmonic demodulation (3rd harmonic) to isolate genuine near-field
+  signal from far-field background
+- Graphene edges or defects that scatter propagating plasmons into standing-wave patterns
+  readable as spatial fringes
 problem_structure:
-  objects: Two-dimensional massless Dirac electron gas in graphene, characterized by Fermi energy EF =
-    ℏvF|k| and complex optical conductivity σ(ω) = σ₁ + iσ₂; infrared photons at ω ≈ 892 cm⁻¹; a sharp
-    metallic s-SNOM tip acting as a near-field momentum source; gate voltage controlling carrier density
-    n.
-  unknown: The complex plasmon wavevector qp = q₁ + iq₂ (equivalently, plasmon wavelength λp = 2π/q₁ and
-    damping ratio γp = q₂/q₁) as a function of gate voltage, and from these the complex optical conductivity
-    σ₁ and σ₂ of graphene.
-  constraints: Plasmon momenta satisfy qp >> ω/c (deeply subwavelength, outside the light cone); graphene
-    obeys Dirac dispersion with vF ≈ c/300; conductivity is assumed to follow a Drude model with relaxation
-    time τ; the extraction formulae assume σ₁ << σ₂ (reactive-dominated regime).
-  objective: Directly measure λp and γp in real space via near-field fringe imaging, verify the predicted
-    λp ∝ |n|^(−1/2) scaling law, extract complex conductivity, and demonstrate gate-tunability sufficient
-    to achieve a figure of merit λIR/λp competitive with or exceeding conventional plasmonic metals.
-  regime: Infrared frequencies (ω ≈ 892 cm⁻¹), deeply subwavelength (λp ≈ 200 nm, roughly λIR/50–60),
-    single-layer graphene on SiO2 at room temperature, carrier densities tunable from ~10¹¹ to ~10¹² cm⁻²
-    via back gate.
-  invariants: The product λp · |n|^(1/2) remains constant at fixed frequency ω, reflecting the inverse
-    square-root scaling dictated by Dirac dispersion; the tip-sample geometry and illumination frequency
-    are held fixed during each gate-voltage sweep so that changes in fringe pattern are attributable solely
-    to carrier-density variation.
+  objects: Two-dimensional massless Dirac electron gas in graphene, characterized
+    by Fermi energy EF = ℏvF|k| and complex optical conductivity σ(ω) = σ₁ + iσ₂;
+    infrared photons at ω ≈ 892 cm⁻¹; a sharp metallic s-SNOM tip acting as a near-field
+    momentum source; gate voltage controlling carrier density n.
+  unknown: The complex plasmon wavevector qp = q₁ + iq₂ (equivalently, plasmon wavelength
+    λp = 2π/q₁ and damping ratio γp = q₂/q₁) as a function of gate voltage, and from
+    these the complex optical conductivity σ₁ and σ₂ of graphene.
+  constraints: Plasmon momenta satisfy qp >> ω/c (deeply subwavelength, outside the
+    light cone); graphene obeys Dirac dispersion with vF ≈ c/300; conductivity is
+    assumed to follow a Drude model with relaxation time τ; the extraction formulae
+    assume σ₁ << σ₂ (reactive-dominated regime).
+  objective: Directly measure λp and γp in real space via near-field fringe imaging,
+    verify the predicted λp ∝ |n|^(−1/2) scaling law, extract complex conductivity,
+    and demonstrate gate-tunability sufficient to achieve a figure of merit λIR/λp
+    competitive with or exceeding conventional plasmonic metals.
+  regime: Infrared frequencies (ω ≈ 892 cm⁻¹), deeply subwavelength (λp ≈ 200 nm,
+    roughly λIR/50–60), single-layer graphene on SiO2 at room temperature, carrier
+    densities tunable from ~10¹¹ to ~10¹² cm⁻² via back gate.
+  invariants: The product λp · |n|^(1/2) remains constant at fixed frequency ω, reflecting
+    the inverse square-root scaling dictated by Dirac dispersion; the tip-sample geometry
+    and illumination frequency are held fixed during each gate-voltage sweep so that
+    changes in fringe pattern are attributable solely to carrier-density variation.
 failed_attempts:
 - approach: Conventional far-field infrared spectroscopy to probe graphene plasmons
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Graphene's high-q infrared plasmons have momenta qp >> ω/c, placing them far to the right
-    of the light line; propagating photons in far-field spectroscopy simply cannot couple to these deeply
-    subwavelength excitations, leaving the plasmon wavelength, damping, and gate-tunability experimentally
-    inaccessible.
+  why_it_failed: Graphene's high-q infrared plasmons have momenta qp >> ω/c, placing
+    them far to the right of the light line; propagating photons in far-field spectroscopy
+    simply cannot couple to these deeply subwavelength excitations, leaving the plasmon
+    wavelength, damping, and gate-tunability experimentally inaccessible.
   span: s:005
 - approach: Bulk-metal plasmonics for infrared-frequency device architectures
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Bulk metals host high-q plasmons only in the visible or ultraviolet range, making them
-    fundamentally unsuitable for gate-tunable device architectures operating at technologically relevant
-    infrared frequencies where graphene's tunability is needed.
+  why_it_failed: Bulk metals host high-q plasmons only in the visible or ultraviolet
+    range, making them fundamentally unsuitable for gate-tunable device architectures
+    operating at technologically relevant infrared frequencies where graphene's tunability
+    is needed.
   span: s:005
 - approach: Indirect spectroscopic measurements to extract plasmon propagation parameters
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Even if plasmons were excited by some indirect means, extracting both the plasmon wavelength
-    λp and damping rate γp independently from indirect spectroscopic measurements was insufficient; real-space
-    imaging of plasmon standing waves was needed to resolve both parameters and link them unambiguously
-    to the complex conductivity σ = σ₁ + iσ₂.
+  why_it_failed: Even if plasmons were excited by some indirect means, extracting
+    both the plasmon wavelength λp and damping rate γp independently from indirect
+    spectroscopic measurements was insufficient; real-space imaging of plasmon standing
+    waves was needed to resolve both parameters and link them unambiguously to the
+    complex conductivity σ = σ₁ + iσ₂.
   span: s:007
 operator_interface:
   requires:
-  - A subwavelength-scale excitation whose momentum lies far outside the free-space light cone (q >> ω/c)
-  - A tunable medium whose carrier density or equivalent control parameter can be varied externally to
-    shift the dispersion
-  - A localized probe with spatial extent a satisfying 1/a in the target momentum range
+  - A subwavelength-scale excitation whose momentum lies far outside the free-space
+    light cone (q >> ω/c)
+  - A tunable medium whose carrier density or equivalent control parameter can be
+    varied externally to shift the dispersion
+  - A localized probe with spatial extent a satisfying 1/a in the target momentum
+    range
   produces:
-  - Real-space fringe periodicity encoding the dispersion relation λ_p(k) of the subwavelength excitation
-  - Complex propagation parameters (real wavevector and damping rate) extracted independently from fringe
-    periodicity and amplitude decay
+  - Real-space fringe periodicity encoding the dispersion relation λ_p(k) of the subwavelength
+    excitation
+  - Complex propagation parameters (real wavevector and damping rate) extracted independently
+    from fringe periodicity and amplitude decay
   - Gate-tunable scaling exponent linking control parameter to dispersion
   conflicts_with:
-  - Damping so strong that fewer than one full oscillation period is resolved before signal vanishes
-  - Dissipative part of response comparable to reactive part, invalidating the simplified dispersion-to-conductivity
-    inversion
+  - Damping so strong that fewer than one full oscillation period is resolved before
+    signal vanishes
+  - Dissipative part of response comparable to reactive part, invalidating the simplified
+    dispersion-to-conductivity inversion
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'A spatially localized probe imparts momenta beyond the free-space light cone to excite
-    deeply subwavelength modes in a tunable medium; standing-wave interference fringes between the probe
-    and a boundary are scanned in real space, and their periodicity and amplitude decay independently
-    yield the real and imaginary parts of the complex dispersion relation, which are then inverted to
-    recover the medium''s complex response function at multiple control-parameter settings.
+  abstract_form: 'A spatially localized probe imparts momenta beyond the free-space
+    light cone to excite deeply subwavelength modes in a tunable medium; standing-wave
+    interference fringes between the probe and a boundary are scanned in real space,
+    and their periodicity and amplitude decay independently yield the real and imaginary
+    parts of the complex dispersion relation, which are then inverted to recover the
+    medium''s complex response function at multiple control-parameter settings.
 
     '
-  before_state: 'A tunable medium supporting subwavelength collective excitations whose momenta q >> ω/c
-    lie far outside the light cone, making them invisible to propagating far-field probes; dispersion
-    parameters (wavelength, damping) are theoretically predicted but experimentally unmeasured.
+  before_state: 'A tunable medium supporting subwavelength collective excitations
+    whose momenta q >> ω/c lie far outside the light cone, making them invisible to
+    propagating far-field probes; dispersion parameters (wavelength, damping) are
+    theoretically predicted but experimentally unmeasured.
 
     '
-  obstacle: 'Momentum mismatch: the target excitations carry momenta orders of magnitude larger than free-space
-    photons at the same frequency, so conventional far-field spectroscopy cannot couple to them; even
-    if excited indirectly, wavelength and damping are degenerate in bulk spectroscopic observables and
-    cannot be independently resolved.
+  obstacle: 'Momentum mismatch: the target excitations carry momenta orders of magnitude
+    larger than free-space photons at the same frequency, so conventional far-field
+    spectroscopy cannot couple to them; even if excited indirectly, wavelength and
+    damping are degenerate in bulk spectroscopic observables and cannot be independently
+    resolved.
 
     '
-  transformation: '(1) A subwavelength-extent probe (radius a) illuminated by a focused beam imparts in-plane
-    momenta ~1/a, bridging the momentum gap. (2) The probe scans along a boundary, launching and detecting
-    standing-wave fringes whose spatial period encodes λ_p and whose amplitude decay encodes γ_p. (3)
-    Harmonic demodulation isolates the near-field signal from far-field background. (4) Fringe data at
-    multiple values of an external control parameter (e.g., gate voltage) are mapped onto the dispersion
-    relation via a parametric model, yielding the complex response function and its scaling exponent with
-    respect to the control parameter.
+  transformation: '(1) A subwavelength-extent probe (radius a) illuminated by a focused
+    beam imparts in-plane momenta ~1/a, bridging the momentum gap. (2) The probe scans
+    along a boundary, launching and detecting standing-wave fringes whose spatial
+    period encodes λ_p and whose amplitude decay encodes γ_p. (3) Harmonic demodulation
+    isolates the near-field signal from far-field background. (4) Fringe data at multiple
+    values of an external control parameter (e.g., gate voltage) are mapped onto the
+    dispersion relation via a parametric model, yielding the complex response function
+    and its scaling exponent with respect to the control parameter.
 
     '
-  invariant_exploited: 'The power-law scaling of the dispersion relation with carrier density (λ_p ∝ |n|^(−1/2))
-    derived from the linear Dirac dispersion E_F = ℏ v_F |k|; this exact scaling provides a falsifiable
-    invariant that links independently measured fringe periodicities at different gate voltages to a single
-    universal exponent, confirming the extraction is self-consistent.
+  invariant_exploited: 'The power-law scaling of the dispersion relation with carrier
+    density (λ_p ∝ |n|^(−1/2)) derived from the linear Dirac dispersion E_F = ℏ v_F
+    |k|; this exact scaling provides a falsifiable invariant that links independently
+    measured fringe periodicities at different gate voltages to a single universal
+    exponent, confirming the extraction is self-consistent.
 
     '
-  cost_paid: '(1) Spatial resolution is limited by probe curvature radius a (~25 nm), imposing a lower
-    bound on resolvable fringe period. (2) The conductivity inversion assumes σ₁ << σ₂ (reactive-dominated
-    response); when dissipation is large, the simplified analytic relations between (λ_p, γ_p) and σ require
-    correction. (3) Extracted damping exceeds intrinsic quasiparticle predictions, indicating unmodeled
+  cost_paid: '(1) Spatial resolution is limited by probe curvature radius a (~25 nm),
+    imposing a lower bound on resolvable fringe period. (2) The conductivity inversion
+    assumes σ₁ << σ₂ (reactive-dominated response); when dissipation is large, the
+    simplified analytic relations between (λ_p, γ_p) and σ require correction. (3)
+    Extracted damping exceeds intrinsic quasiparticle predictions, indicating unmodeled
     many-body or disorder contributions that the simple Drude model does not capture.
 
     '
   preconditions:
-  - The medium must support collective excitations with momenta q >> ω/c at the operating frequency
-  - An external control parameter must exist that continuously tunes the carrier density or equivalent
-    quantity, shifting the dispersion
-  - A probe with spatial extent a must satisfy 1/a within the target momentum range of the excitations
-  - The medium must have a boundary or defect that reflects the excitation to produce standing-wave fringes
+  - The medium must support collective excitations with momenta q >> ω/c at the operating
+    frequency
+  - An external control parameter must exist that continuously tunes the carrier density
+    or equivalent quantity, shifting the dispersion
+  - A probe with spatial extent a must satisfy 1/a within the target momentum range
+    of the excitations
+  - The medium must have a boundary or defect that reflects the excitation to produce
+    standing-wave fringes
   failure_modes:
-  - Damping too strong to resolve even one full oscillation period, collapsing the fringe signal to a
-    monotonic decay
-  - Control parameter range too narrow to span sufficient dispersion shift for reliable exponent extraction
-  - Probe-sample coupling too weak or probe perturbation of the medium too strong, distorting the measured
-    dispersion
-  - Reactive-dominated assumption (σ₁ << σ₂) violated, invalidating the analytic inversion from fringe
-    parameters to complex conductivity
+  - Damping too strong to resolve even one full oscillation period, collapsing the
+    fringe signal to a monotonic decay
+  - Control parameter range too narrow to span sufficient dispersion shift for reliable
+    exponent extraction
+  - Probe-sample coupling too weak or probe perturbation of the medium too strong,
+    distorting the measured dispersion
+  - Reactive-dominated assumption (σ₁ << σ₂) violated, invalidating the analytic inversion
+    from fringe parameters to complex conductivity
 sources:
 - id: ARXIV-1202.4993
   title: Gate-tuning of graphene plasmons revealed by infrared nano-imaging
@@ -194,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,133 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e8cca7d8fdb3073b3183c2a11ccff87d283014a5f11eda702b8489bc9c6513ba
-one_sentence_insight: A physics-informed neural network can recover full velocity and pressure fields
-  of a fluid flow from only noisy, scattered passive-scalar concentration data, without geometry or boundary
-  conditions.
-the_trick: The method encodes the incompressible Navier-Stokes equations and the passive-scalar advection-diffusion
-  equation directly into the neural network's loss function via automatic differentiation, so the network
-  is penalized whenever its predicted fields violate the governing physics. This lets the network learn
-  a latent velocity-pressure field that is physically consistent with observed concentration data, even
-  when geometry, boundary conditions, and initial conditions are entirely unknown.
-counterfactual: Without the physics-informed loss, a purely data-driven network would have no constraint
-  tying concentration observations to velocity and pressure, so the inferred fields would not satisfy
-  the governing equations and quantitative recovery would be impossible.
+one_sentence_insight: A physics-informed neural network can recover full velocity
+  and pressure fields of a fluid flow from only noisy, scattered passive-scalar concentration
+  data, without geometry or boundary conditions.
+the_trick: The method encodes the incompressible Navier-Stokes equations and the passive-scalar
+  advection-diffusion equation directly into the neural network's loss function via
+  automatic differentiation, so the network is penalized whenever its predicted fields
+  violate the governing physics. This lets the network learn a latent velocity-pressure
+  field that is physically consistent with observed concentration data, even when
+  geometry, boundary conditions, and initial conditions are entirely unknown.
+counterfactual: Without the physics-informed loss, a purely data-driven network would
+  have no constraint tying concentration observations to velocity and pressure, so
+  the inferred fields would not satisfy the governing equations and quantitative recovery
+  would be impossible.
 enabling_conditions:
-- The training domain must contain concentration data with sufficient concentration gradients normal to
-  its boundaries (∂c/∂n ≠ 0) to implicitly capture boundary information.
-- At least five time snapshots per vortex shedding cycle and at least 250 spatial data points are required
-  for the method to succeed.
-- The flow must be governed by incompressible Navier-Stokes equations with passive scalar transport.
+- The training domain must contain concentration data with sufficient concentration
+  gradients normal to its boundaries (∂c/∂n ≠ 0) to implicitly capture boundary information.
+- At least five time snapshots per vortex shedding cycle and at least 250 spatial
+  data points are required for the method to succeed.
+- The flow must be governed by incompressible Navier-Stokes equations with passive
+  scalar transport.
 problem_structure:
-  objects: A passive scalar concentration field c(t, x, y, z) observed as a noisy, scattered point cloud
-    in space and time, coupled to hidden velocity components (u, v, w) and pressure p through the incompressible
-    Navier-Stokes and advection-diffusion equations.
-  unknown: The full quantitative velocity field (three components) and pressure field at every point in
-    the domain, given only sparse, noisy concentration observations.
-  constraints: The recovered fields must satisfy incompressible Navier-Stokes momentum and continuity
-    equations and the passive-scalar advection-diffusion equation. Geometry, boundary conditions, and
-    initial conditions are unknown and must not be specified. Data are noisy and sparsely sampled.
-  objective: Minimize a composite loss function that penalizes residuals of the governing PDEs (momentum,
-    continuity, advection-diffusion) while fitting the observed concentration data, thereby identifying
-    the hidden velocity and pressure fields.
-  regime: Incompressible flow regime with passive scalar transport; requires sufficient temporal resolution
-    (≥5 snapshots per shedding cycle) and spatial sampling density (≥250 points). Applicable to arbitrary
-    geometries including internal flows.
-  invariants: Mass conservation (divergence-free velocity field, ∂u/∂x + ∂v/∂y = 0) and the constitutive
-    coupling between scalar concentration gradients and velocity through the advection-diffusion equation.
+  objects: A passive scalar concentration field c(t, x, y, z) observed as a noisy,
+    scattered point cloud in space and time, coupled to hidden velocity components
+    (u, v, w) and pressure p through the incompressible Navier-Stokes and advection-diffusion
+    equations.
+  unknown: The full quantitative velocity field (three components) and pressure field
+    at every point in the domain, given only sparse, noisy concentration observations.
+  constraints: The recovered fields must satisfy incompressible Navier-Stokes momentum
+    and continuity equations and the passive-scalar advection-diffusion equation.
+    Geometry, boundary conditions, and initial conditions are unknown and must not
+    be specified. Data are noisy and sparsely sampled.
+  objective: Minimize a composite loss function that penalizes residuals of the governing
+    PDEs (momentum, continuity, advection-diffusion) while fitting the observed concentration
+    data, thereby identifying the hidden velocity and pressure fields.
+  regime: Incompressible flow regime with passive scalar transport; requires sufficient
+    temporal resolution (≥5 snapshots per shedding cycle) and spatial sampling density
+    (≥250 points). Applicable to arbitrary geometries including internal flows.
+  invariants: Mass conservation (divergence-free velocity field, ∂u/∂x + ∂v/∂y = 0)
+    and the constitutive coupling between scalar concentration gradients and velocity
+    through the advection-diffusion equation.
 failed_attempts:
 - approach: Point-measurement techniques (hot-wire anemometry, pitot tubes)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These tools provide accurate data at a single isolated location but cannot reconstruct
-    a full velocity or pressure field across the domain, leaving the global flow structure unobserved.
+  why_it_failed: These tools provide accurate data at a single isolated location but
+    cannot reconstruct a full velocity or pressure field across the domain, leaving
+    the global flow structure unobserved.
   span: s:003
 - approach: Whole-field quantitative methods (particle image velocimetry, MRI)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These techniques are restricted to small domains and controlled laboratory environments,
-    making them very difficult or impractical for internal flows such as blood through patient-specific
-    vasculature.
+  why_it_failed: These techniques are restricted to small domains and controlled laboratory
+    environments, making them very difficult or impractical for internal flows such
+    as blood through patient-specific vasculature.
   span: s:003
 - approach: Qualitative flow visualization (smoke, dye)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Smoke and dye visualization gives qualitative pictures of entire flow fields but yields
-    no quantitative velocity or pressure information, so the hidden fields remain inaccessible.
+  why_it_failed: Smoke and dye visualization gives qualitative pictures of entire
+    flow fields but yields no quantitative velocity or pressure information, so the
+    hidden fields remain inaccessible.
   span: s:003
-- approach: Direct inversion of the Navier-Stokes inverse problem from concentration data
+- approach: Direct inversion of the Navier-Stokes inverse problem from concentration
+    data
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Solving the inverse problem directly is extremely challenging because the Navier-Stokes
-    equations are nonlinear, the data are noisy and scattered, and the geometry, boundary conditions,
-    and initial conditions are typically unknown, making no prior method able to handle all these difficulties
-    simultaneously.
+  why_it_failed: Solving the inverse problem directly is extremely challenging because
+    the Navier-Stokes equations are nonlinear, the data are noisy and scattered, and
+    the geometry, boundary conditions, and initial conditions are typically unknown,
+    making no prior method able to handle all these difficulties simultaneously.
   span: s:004
 operator_interface:
   requires:
-  - A governing PDE system (advection-diffusion + momentum + continuity) that couples the observable scalar
-    to the hidden vector/tensor fields
-  - Noisy scattered point-cloud observations of at least one passive scalar field in space-time
-  - Sufficient concentration gradients normal to the chosen training-domain boundaries (∂c/∂n ≠ 0)
-  - At least ~5 time snapshots per dominant oscillation cycle and ~250 spatial sample points
+  - A governing PDE system (advection-diffusion + momentum + continuity) that couples
+    the observable scalar to the hidden vector/tensor fields
+  - Noisy scattered point-cloud observations of at least one passive scalar field
+    in space-time
+  - Sufficient concentration gradients normal to the chosen training-domain boundaries
+    (∂c/∂n ≠ 0)
+  - At least ~5 time snapshots per dominant oscillation cycle and ~250 spatial sample
+    points
   produces:
-  - Quantitative velocity and pressure fields at arbitrary query points within the training domain
-  - Physically consistent latent fields satisfying the encoded PDE residuals to within training tolerance
+  - Quantitative velocity and pressure fields at arbitrary query points within the
+    training domain
+  - Physically consistent latent fields satisfying the encoded PDE residuals to within
+    training tolerance
   conflicts_with:
-  - Compressible or reactive-scalar flows requiring different governing equations in the loss
+  - Compressible or reactive-scalar flows requiring different governing equations
+    in the loss
   - Domains where concentration gradients normal to boundaries vanish (∂c/∂n = 0)
-  - Temporal or spatial sampling below the minimum resolution threshold (~5 snapshots/cycle, ~250 points)
+  - Temporal or spatial sampling below the minimum resolution threshold (~5 snapshots/cycle,
+    ~250 points)
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'A neural network amortizes the solution of a nonlinear inverse problem by encoding known
-    governing PDEs as soft constraints in its loss function, enabling recovery of multiple hidden fields
-    from sparse, noisy observations of a single coupled observable without explicit boundary or geometric
-    information.
+  abstract_form: 'A neural network amortizes the solution of a nonlinear inverse problem
+    by encoding known governing PDEs as soft constraints in its loss function, enabling
+    recovery of multiple hidden fields from sparse, noisy observations of a single
+    coupled observable without explicit boundary or geometric information.
 
     '
-  before_state: 'A set of coupled nonlinear PDEs with multiple unknown fields (vector and scalar), where
-    only a single passive scalar observable is available as noisy, scattered point-cloud data, and geometry,
-    boundary conditions, and initial conditions are unknown.
+  before_state: 'A set of coupled nonlinear PDEs with multiple unknown fields (vector
+    and scalar), where only a single passive scalar observable is available as noisy,
+    scattered point-cloud data, and geometry, boundary conditions, and initial conditions
+    are unknown.
 
     '
-  obstacle: 'The nonlinear coupling between the observable scalar and the hidden fields, combined with
-    sparse noisy data and unknown boundary/geometry information, makes direct inversion of the governing
-    equations intractable; existing point-measurement and imaging techniques cannot reconstruct full fields
-    in arbitrary or internal domains.
+  obstacle: 'The nonlinear coupling between the observable scalar and the hidden fields,
+    combined with sparse noisy data and unknown boundary/geometry information, makes
+    direct inversion of the governing equations intractable; existing point-measurement
+    and imaging techniques cannot reconstruct full fields in arbitrary or internal
+    domains.
 
     '
-  transformation: 'Construct a neural network parameterizing all hidden fields as functions of space-time
-    coordinates; compute PDE residuals via automatic differentiation of the network outputs; minimize
-    a composite loss that penalizes both data misfit on the observed scalar and PDE residual violations,
-    thereby amortizing the inverse solver into network weights.
+  transformation: 'Construct a neural network parameterizing all hidden fields as
+    functions of space-time coordinates; compute PDE residuals via automatic differentiation
+    of the network outputs; minimize a composite loss that penalizes both data misfit
+    on the observed scalar and PDE residual violations, thereby amortizing the inverse
+    solver into network weights.
 
     '
-  invariant_exploited: 'The governing PDE system (conservation of momentum, mass, and scalar transport)
-    provides exact algebraic-differential identities that any physically valid field must satisfy; these
-    identities serve as hard structural constraints that regularize the underdetermined inverse problem,
-    allowing unique recovery of hidden fields from a single observable.
+  invariant_exploited: 'The governing PDE system (conservation of momentum, mass,
+    and scalar transport) provides exact algebraic-differential identities that any
+    physically valid field must satisfy; these identities serve as hard structural
+    constraints that regularize the underdetermined inverse problem, allowing unique
+    recovery of hidden fields from a single observable.
 
     '
-  cost_paid: 'Training a physics-informed neural network with automatic-differentiation-based residual
-    evaluation is computationally expensive; the method requires sufficient temporal and spatial sampling
-    density (≥5 snapshots per cycle, ≥250 spatial points) and is limited to the specific PDE class encoded
-    in the loss function.
+  cost_paid: 'Training a physics-informed neural network with automatic-differentiation-based
+    residual evaluation is computationally expensive; the method requires sufficient
+    temporal and spatial sampling density (≥5 snapshots per cycle, ≥250 spatial points)
+    and is limited to the specific PDE class encoded in the loss function.
 
     '
   preconditions:
-  - The governing PDE system coupling the observable to hidden fields is known analytically and differentiable
-  - The flow regime is incompressible with passive scalar transport (or the corresponding PDEs are encoded)
+  - The governing PDE system coupling the observable to hidden fields is known analytically
+    and differentiable
+  - The flow regime is incompressible with passive scalar transport (or the corresponding
+    PDEs are encoded)
   - Concentration gradients normal to domain boundaries are nonzero (∂c/∂n ≠ 0)
-  - Temporal sampling resolves the dominant flow oscillation with ≥5 snapshots per cycle
+  - Temporal sampling resolves the dominant flow oscillation with ≥5 snapshots per
+    cycle
   - Spatial sampling provides ≥250 points in the domain
   failure_modes:
-  - Temporal or spatial sampling below minimum thresholds causes field recovery to degrade
-  - Vanishing normal concentration gradients at boundaries eliminate implicit boundary information
-  - Flow physics outside the encoded PDE class (e.g., compressible, multiphase, reactive) cannot be recovered
-  - Highly turbulent or chaotic flows with extreme multiscale structure may exceed network capacity
+  - Temporal or spatial sampling below minimum thresholds causes field recovery to
+    degrade
+  - Vanishing normal concentration gradients at boundaries eliminate implicit boundary
+    information
+  - Flow physics outside the encoded PDE class (e.g., compressible, multiphase, reactive)
+    cannot be recovered
+  - Highly turbulent or chaotic flows with extreme multiscale structure may exceed
+    network capacity
 sources:
 - id: PMC-7219083
-  title: 'Hidden fluid mechanics: Learning velocity and pressure fields from flow visualizations'
+  title: 'Hidden fluid mechanics: Learning velocity and pressure fields from flow
+    visualizations'
   url: https://doi.org/10.1126/science.aaw4741
 solves:
 - P-hidden-fluid-mechanics-learning-velocity-and-pressure-fi
@@ -181,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

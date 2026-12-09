@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2310.15567
 kind: solved_problem
-title: 'Unveiling low THz Dynamics of Liquid Crystals: Identification of Intermolecular Interaction among
-  Intramolecular Modes'
+title: 'Unveiling low THz Dynamics of Liquid Crystals: Identification of Intermolecular
+  Interaction among Intramolecular Modes'
 year: 2023
 streams:
 - chemistry
@@ -13,143 +13,164 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 1e66b325c52f71c7317196fda4b68c49d290c9158b2260dbe944c08534c826f1
-one_sentence_insight: The broad sub-3.5 THz absorption in nematic liquid crystals arises from conventional
-  intermolecular coupling between antiparallel co-facial molecules, not exotic collective phenomena.
-the_trick: Build a computational ladder of monomer, dimer, and trimer clusters for a shorter-chain proxy
-  molecule (5CB) and compute their low-frequency THz spectra at the BLYP level. The systematic blue-shift
-  and broadening of the low-frequency peak with increasing cluster size directly fingerprints intermolecular
-  coupling as the physical origin, bypassing the need for exotic explanations.
-counterfactual: Without the dimer/trimer computational ladder, the sub-3.5 THz modes would remain attributed
-  to Poley absorption or Ioffe–Regel crossover, leaving the dominant low-frequency response unexplained
-  and untunable by molecular design.
+one_sentence_insight: The broad sub-3.5 THz absorption in nematic liquid crystals
+  arises from conventional intermolecular coupling between antiparallel co-facial
+  molecules, not exotic collective phenomena.
+the_trick: Build a computational ladder of monomer, dimer, and trimer clusters for
+  a shorter-chain proxy molecule (5CB) and compute their low-frequency THz spectra
+  at the BLYP level. The systematic blue-shift and broadening of the low-frequency
+  peak with increasing cluster size directly fingerprints intermolecular coupling
+  as the physical origin, bypassing the need for exotic explanations.
+counterfactual: Without the dimer/trimer computational ladder, the sub-3.5 THz modes
+  would remain attributed to Poley absorption or Ioffe–Regel crossover, leaving the
+  dominant low-frequency response unexplained and untunable by molecular design.
 enabling_conditions:
-- Broadband THz-TDS spanning 0.1–7.5 THz via DSTMS generation, covering the full low-frequency regime
-  of interest
-- Availability of a shorter-chain proxy molecule (5CB, 27 conformations) whose intermolecular clusters
-  are computationally tractable unlike 8CB (264 conformations)
-- Polarization-resolved ordinary/extraordinary measurements that isolate out-of-plane modes most sensitive
-  to intermolecular interactions
-- Systematic molecular comparison across the nCB homologous series and phenyl-to-cyclohexane substitution
-  to disentangle chain and core contributions
+- Broadband THz-TDS spanning 0.1–7.5 THz via DSTMS generation, covering the full low-frequency
+  regime of interest
+- Availability of a shorter-chain proxy molecule (5CB, 27 conformations) whose intermolecular
+  clusters are computationally tractable unlike 8CB (264 conformations)
+- Polarization-resolved ordinary/extraordinary measurements that isolate out-of-plane
+  modes most sensitive to intermolecular interactions
+- Systematic molecular comparison across the nCB homologous series and phenyl-to-cyclohexane
+  substitution to disentangle chain and core contributions
 problem_structure:
-  objects: Nematic liquid crystal molecules (e.g., 8CB, nCB series, PCH5) in crystalline, smectic A, nematic,
-    and isotropic phases, represented as monomer/dimer/trimer DFT clusters with computed vibrational mode
-    frequencies and intensities.
-  unknown: The physical origin (intra- vs. intermolecular) of the broad THz absorption features below
-    3.5 THz, and how molecular structure and phase ordering modulate the low-frequency dielectric response.
-  constraints: Molecules pack in antiparallel co-facial arrangement in the nematic phase; computational
-    cost scales combinatorially with chain length (264 conformations for 8CB within 3.5 kcal/mol); computed
-    frequencies require empirical scaling (factor 1.075) and intensity normalization to match experiment.
-  objective: Identify whether sub-3.5 THz absorption modes are intrinsic single-molecule properties, collective
-    transport phenomena, or conventional intermolecular interactions, and map each spectral feature to
-    specific molecular motions.
-  regime: Far-infrared / THz (0.1–7.5 THz) at ambient and liquid-crystal-phase temperatures; condensed-phase
-    disordered-to-nematic regime where intermolecular coupling is weak but non-negligible.
-  invariants: Cyano-group bending modes at ~4.5 and ~5.5 THz are intramolecular and invariant across phases;
-    crystalline, smectic A, and nematic phases show nearly identical TDS spectra while the isotropic phase
-    differs substantially, confirming molecular ordering as the modulating factor.
+  objects: Nematic liquid crystal molecules (e.g., 8CB, nCB series, PCH5) in crystalline,
+    smectic A, nematic, and isotropic phases, represented as monomer/dimer/trimer
+    DFT clusters with computed vibrational mode frequencies and intensities.
+  unknown: The physical origin (intra- vs. intermolecular) of the broad THz absorption
+    features below 3.5 THz, and how molecular structure and phase ordering modulate
+    the low-frequency dielectric response.
+  constraints: Molecules pack in antiparallel co-facial arrangement in the nematic
+    phase; computational cost scales combinatorially with chain length (264 conformations
+    for 8CB within 3.5 kcal/mol); computed frequencies require empirical scaling (factor
+    1.075) and intensity normalization to match experiment.
+  objective: Identify whether sub-3.5 THz absorption modes are intrinsic single-molecule
+    properties, collective transport phenomena, or conventional intermolecular interactions,
+    and map each spectral feature to specific molecular motions.
+  regime: Far-infrared / THz (0.1–7.5 THz) at ambient and liquid-crystal-phase temperatures;
+    condensed-phase disordered-to-nematic regime where intermolecular coupling is
+    weak but non-negligible.
+  invariants: Cyano-group bending modes at ~4.5 and ~5.5 THz are intramolecular and
+    invariant across phases; crystalline, smectic A, and nematic phases show nearly
+    identical TDS spectra while the isotropic phase differs substantially, confirming
+    molecular ordering as the modulating factor.
 failed_attempts:
-- approach: Poley absorption — attributing low THz modes to torsional oscillation about the rigid long
-    molecular axis
+- approach: Poley absorption — attributing low THz modes to torsional oscillation
+    about the rigid long molecular axis
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Poley absorption treated the low-frequency response as an intrinsic single-molecule property
-    without testing whether conventional intermolecular interactions between neighboring molecules could
-    account for the observed features, leaving the sub-3.5 THz modes unexplained and confounded with collective
-    effects.
+  why_it_failed: Poley absorption treated the low-frequency response as an intrinsic
+    single-molecule property without testing whether conventional intermolecular interactions
+    between neighboring molecules could account for the observed features, leaving
+    the sub-3.5 THz modes unexplained and confounded with collective effects.
   span: s:013
-- approach: Ioffe–Regel crossover — attributing low THz modes to a transport-like crossover in disordered
-    systems
+- approach: Ioffe–Regel crossover — attributing low THz modes to a transport-like
+    crossover in disordered systems
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The Ioffe–Regel explanation framed the low-frequency response as a collective transport
-    phenomenon, conflating it with intermolecular vibrational coupling and preventing identification of
-    the actual molecular-level mechanism.
+  why_it_failed: The Ioffe–Regel explanation framed the low-frequency response as
+    a collective transport phenomenon, conflating it with intermolecular vibrational
+    coupling and preventing identification of the actual molecular-level mechanism.
   span: s:013
 - approach: Single-molecule DFT calculations alone for all spectral features
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Single-molecule DFT captured modes above 3 THz well but disagreed with experiment below
-    3.5 THz where alkyl-chain modes dominate, because it could not represent intermolecular coupling between
-    neighboring molecules in the condensed phase.
+  why_it_failed: Single-molecule DFT captured modes above 3 THz well but disagreed
+    with experiment below 3.5 THz where alkyl-chain modes dominate, because it could
+    not represent intermolecular coupling between neighboring molecules in the condensed
+    phase.
   span: s:014
 - approach: Direct dimer/trimer DFT on 8CB itself
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The computational cost of modeling intermolecular clusters for 8CB was prohibitive due
-    to 264 conformations within 3.5 kcal/mol, leaving the intermolecular hypothesis untested on the actual
-    target molecule.
+  why_it_failed: The computational cost of modeling intermolecular clusters for 8CB
+    was prohibitive due to 264 conformations within 3.5 kcal/mol, leaving the intermolecular
+    hypothesis untested on the actual target molecule.
   span: s:013
 operator_interface:
   requires:
-  - A spectral feature in a frequency band where single-unit (monomer) calculations disagree with measurement
-  - A tractable proxy system whose conformational space is small enough for multi-unit cluster calculations
-  - At least two independent experimental discriminants (e.g., polarization, isotopic substitution, systematic
-    structural variation) to cross-validate mode assignments
+  - A spectral feature in a frequency band where single-unit (monomer) calculations
+    disagree with measurement
+  - A tractable proxy system whose conformational space is small enough for multi-unit
+    cluster calculations
+  - At least two independent experimental discriminants (e.g., polarization, isotopic
+    substitution, systematic structural variation) to cross-validate mode assignments
   produces:
-  - Attribution of each disputed spectral feature to either intramolecular or intermolecular coupling
-    origin
-  - A monotonic cluster-size scaling law (frequency shift and broadening) that fingerprints intermolecular
-    coupling strength
-  - Actionable molecular-design rules for shifting or suppressing specific spectral bands
+  - Attribution of each disputed spectral feature to either intramolecular or intermolecular
+    coupling origin
+  - A monotonic cluster-size scaling law (frequency shift and broadening) that fingerprints
+    intermolecular coupling strength
+  - Actionable molecular-design rules for shifting or suppressing specific spectral
+    bands
   conflicts_with:
-  - When the conformational space of the target system is too large for any cluster calculation, the proxy-substitution
-    step becomes unreliable
-  - When intermolecular coupling is so strong that the monomer/dimer/trimer perturbative ladder does not
-    converge within the measured frequency window
+  - When the conformational space of the target system is too large for any cluster
+    calculation, the proxy-substitution step becomes unreliable
+  - When intermolecular coupling is so strong that the monomer/dimer/trimer perturbative
+    ladder does not converge within the measured frequency window
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a disputed spectral feature by computing a hierarchy of increasingly larger
-    clusters (monomer → dimer → trimer) of a tractable proxy system, then attribute the feature to intermolecular
-    coupling if its frequency and width shift monotonically with cluster size, or to intramolecular origin
-    if they remain invariant.
+  abstract_form: 'Decompose a disputed spectral feature by computing a hierarchy of
+    increasingly larger clusters (monomer → dimer → trimer) of a tractable proxy system,
+    then attribute the feature to intermolecular coupling if its frequency and width
+    shift monotonically with cluster size, or to intramolecular origin if they remain
+    invariant.
 
     '
-  before_state: 'A measured spectral feature in a low-frequency band that single-unit (monomer) calculations
-    fail to reproduce, with competing hypotheses attributing it to distinct physical mechanisms (intrinsic
-    single-unit property vs. collective inter-unit coupling vs. transport phenomenon).
+  before_state: 'A measured spectral feature in a low-frequency band that single-unit
+    (monomer) calculations fail to reproduce, with competing hypotheses attributing
+    it to distinct physical mechanisms (intrinsic single-unit property vs. collective
+    inter-unit coupling vs. transport phenomenon).
 
     '
-  obstacle: 'The full system''s conformational space is too large for direct multi-unit cluster computation,
-    so the intermolecular hypothesis cannot be tested on the actual system; meanwhile, single-unit calculations
-    are cheap but provably incomplete in the disputed band.
+  obstacle: 'The full system''s conformational space is too large for direct multi-unit
+    cluster computation, so the intermolecular hypothesis cannot be tested on the
+    actual system; meanwhile, single-unit calculations are cheap but provably incomplete
+    in the disputed band.
 
     '
-  transformation: '(1) Identify a structurally similar proxy system with a manageable conformational count.
-    (2) Compute monomer, dimer, and trimer spectra of the proxy at a consistent level of theory. (3) Observe
-    whether the disputed feature shifts and broadens monotonically with cluster size. (4) Cross-validate
-    with independent experimental discriminants (polarization-resolved measurements, computational isotopic
-    substitution, systematic structural variation across a homologous series) to confirm mode assignments.
+  transformation: '(1) Identify a structurally similar proxy system with a manageable
+    conformational count. (2) Compute monomer, dimer, and trimer spectra of the proxy
+    at a consistent level of theory. (3) Observe whether the disputed feature shifts
+    and broadens monotonically with cluster size. (4) Cross-validate with independent
+    experimental discriminants (polarization-resolved measurements, computational
+    isotopic substitution, systematic structural variation across a homologous series)
+    to confirm mode assignments.
 
     '
-  invariant_exploited: 'Intermolecular coupling introduces a systematic, monotonic dependence of spectral
-    peak position and linewidth on cluster size N, while intramolecular modes are invariant under cluster
-    enlargement—this monotonic scaling serves as a diagnostic invariant distinguishing the two origins.
+  invariant_exploited: 'Intermolecular coupling introduces a systematic, monotonic
+    dependence of spectral peak position and linewidth on cluster size N, while intramolecular
+    modes are invariant under cluster enlargement—this monotonic scaling serves as
+    a diagnostic invariant distinguishing the two origins.
 
     '
-  cost_paid: 'DFT cluster calculations scale superlinearly with cluster size and exponentially with conformational
-    flexibility; a proxy substitution sacrifices direct applicability to the target system, and empirical
-    scaling factors (e.g., frequency rescaling) are needed for quantitative agreement.
+  cost_paid: 'DFT cluster calculations scale superlinearly with cluster size and exponentially
+    with conformational flexibility; a proxy substitution sacrifices direct applicability
+    to the target system, and empirical scaling factors (e.g., frequency rescaling)
+    are needed for quantitative agreement.
 
     '
   preconditions:
-  - A measurable spectral discrepancy between single-unit calculation and experiment in a specific frequency
-    band
-  - A proxy system structurally similar enough to the target that its cluster calculations are transferable
-  - At least two independent experimental or computational discriminants available for cross-validation
-  - The proxy's conformational space must be small enough for dimer and trimer DFT calculations at a consistent
-    level of theory
+  - A measurable spectral discrepancy between single-unit calculation and experiment
+    in a specific frequency band
+  - A proxy system structurally similar enough to the target that its cluster calculations
+    are transferable
+  - At least two independent experimental or computational discriminants available
+    for cross-validation
+  - The proxy's conformational space must be small enough for dimer and trimer DFT
+    calculations at a consistent level of theory
   failure_modes:
-  - If the proxy is too structurally distant from the target, cluster-size trends may not transfer, leading
-    to misattribution
-  - If multiple intermolecular coupling mechanisms operate simultaneously in the same frequency band,
-    the monotonic cluster-size scaling may be non-monotonic or degenerate, preventing clean attribution
-  - If the target system's conformational landscape is so rugged that even the proxy's dimer/trimer geometries
-    are not representative, the computed shifts are artifacts of incomplete sampling
+  - If the proxy is too structurally distant from the target, cluster-size trends
+    may not transfer, leading to misattribution
+  - If multiple intermolecular coupling mechanisms operate simultaneously in the same
+    frequency band, the monotonic cluster-size scaling may be non-monotonic or degenerate,
+    preventing clean attribution
+  - If the target system's conformational landscape is so rugged that even the proxy's
+    dimer/trimer geometries are not representative, the computed shifts are artifacts
+    of incomplete sampling
 sources:
 - id: ARXIV-2310.15567
-  title: 'Unveiling low THz Dynamics of Liquid Crystals: Identification of Intermolecular Interaction
-    among Intramolecular Modes'
+  title: 'Unveiling low THz Dynamics of Liquid Crystals: Identification of Intermolecular
+    Interaction among Intramolecular Modes'
   url: https://arxiv.org/abs/2310.15567
 solves:
 - P-unveiling-low-thz-dynamics-of-liquid-crystals-identifica
@@ -194,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

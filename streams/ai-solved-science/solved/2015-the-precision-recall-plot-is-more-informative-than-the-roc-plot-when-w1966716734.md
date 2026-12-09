@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W1966716734
 kind: solved_problem
-title: The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers
-  on Imbalanced Datasets
+title: The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating
+  Binary Classifiers on Imbalanced Datasets
 year: 2015
 streams:
 - ai-solved-science
@@ -13,59 +13,71 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 0b9f59abdb29a5464fc644f75d562fdde6016b7a87d7e6db4459d4dcbff2aee3
-one_sentence_insight: Precision-Recall curves reveal classifier degradation under class imbalance because
-  precision depends on the negative class size, while ROC curves remain deceptively flat.
-the_trick: Replace the ROC axes (TPR vs FPR) with Precision-Recall axes (PPV vs sensitivity), so that
-  precision's denominator (TP+FP) excludes true negatives and therefore shifts directly with class distribution.
-  The random-classifier baseline in PRC space equals the positive-class proportion, moving visibly with
-  imbalance, whereas ROC's baseline stays fixed at 0.5 regardless of how skewed the data is.
-counterfactual: Without switching to PRC, a classifier whose precision drops to 0.33 under heavy imbalance
-  would appear identical to one with precision 0.6 on balanced data, because both can yield the same ROC
-  AUC. Researchers would systematically overestimate practical reliability and deploy unreliable models
-  on imbalanced datasets.
+one_sentence_insight: Precision-Recall curves reveal classifier degradation under
+  class imbalance because precision depends on the negative class size, while ROC
+  curves remain deceptively flat.
+the_trick: Replace the ROC axes (TPR vs FPR) with Precision-Recall axes (PPV vs sensitivity),
+  so that precision's denominator (TP+FP) excludes true negatives and therefore shifts
+  directly with class distribution. The random-classifier baseline in PRC space equals
+  the positive-class proportion, moving visibly with imbalance, whereas ROC's baseline
+  stays fixed at 0.5 regardless of how skewed the data is.
+counterfactual: Without switching to PRC, a classifier whose precision drops to 0.33
+  under heavy imbalance would appear identical to one with precision 0.6 on balanced
+  data, because both can yield the same ROC AUC. Researchers would systematically
+  overestimate practical reliability and deploy unreliable models on imbalanced datasets.
 enabling_conditions:
 - Binary classification with clearly labeled positive and negative classes
-- Ability to compute or estimate the confusion matrix (TP, FP, TN, FN) at multiple thresholds
-- Known or estimable class distribution (positive-to-negative ratio) in the evaluation dataset
+- Ability to compute or estimate the confusion matrix (TP, FP, TN, FN) at multiple
+  thresholds
+- Known or estimable class distribution (positive-to-negative ratio) in the evaluation
+  dataset
 - Sufficient sample size in both classes to produce stable precision and recall estimates
 problem_structure:
-  objects: 'Binary classifier output scores, a 2×2 confusion matrix (TP, TN, FP, FN), and evaluation curves
-    parameterized by decision threshold. Two curve families: ROC (TPR vs FPR) and PRC (precision vs recall).'
-  unknown: Whether a given evaluation metric faithfully reflects the classifier's practical reliability
-    under varying class distributions, and which metric exposes performance degradation when negatives
-    dominate.
-  constraints: The metric must be computable from thresholded predictions without requiring external cost
-    parameters. Class imbalance is a fixed property of the dataset, not a tunable knob. The evaluation
-    must work at every operating threshold to produce a full curve, not just a single point.
-  objective: Identify an evaluation metric whose curve shape and baseline shift with class distribution,
-    making imbalance-induced performance degradation immediately visible to the practitioner.
-  regime: Finite-sample binary classification with arbitrary class imbalance ratios, typical of bioinformatics
-    and scientific domains where positives are rare (e.g., gene discovery, disease detection).
-  invariants: TPR (sensitivity) depends only on TP and FN and is invariant to the number of true negatives.
-    FPR depends on FP and TN, so large TN dilutes FPR under imbalance. Precision depends on TP and FP
-    only, excluding TN, making it sensitive to the absolute number of negatives.
+  objects: 'Binary classifier output scores, a 2×2 confusion matrix (TP, TN, FP, FN),
+    and evaluation curves parameterized by decision threshold. Two curve families:
+    ROC (TPR vs FPR) and PRC (precision vs recall).'
+  unknown: Whether a given evaluation metric faithfully reflects the classifier's
+    practical reliability under varying class distributions, and which metric exposes
+    performance degradation when negatives dominate.
+  constraints: The metric must be computable from thresholded predictions without
+    requiring external cost parameters. Class imbalance is a fixed property of the
+    dataset, not a tunable knob. The evaluation must work at every operating threshold
+    to produce a full curve, not just a single point.
+  objective: Identify an evaluation metric whose curve shape and baseline shift with
+    class distribution, making imbalance-induced performance degradation immediately
+    visible to the practitioner.
+  regime: Finite-sample binary classification with arbitrary class imbalance ratios,
+    typical of bioinformatics and scientific domains where positives are rare (e.g.,
+    gene discovery, disease detection).
+  invariants: TPR (sensitivity) depends only on TP and FN and is invariant to the
+    number of true negatives. FPR depends on FP and TN, so large TN dilutes FPR under
+    imbalance. Precision depends on TP and FP only, excluding TN, making it sensitive
+    to the absolute number of negatives.
 failed_attempts:
-- approach: ROC curves and AUC as the primary evaluation metric for imbalanced binary classifiers
+- approach: ROC curves and AUC as the primary evaluation metric for imbalanced binary
+    classifiers
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: ROC plots TPR against FPR, where FPR = FP/(FP+TN); when TN is very large due to class
-    imbalance, FPR stays small even as FP grows, so the ROC curve and AUC remain nearly identical between
-    balanced and imbalanced datasets, making it impossible to distinguish a reliable classifier from an
-    unreliable one.
+  why_it_failed: ROC plots TPR against FPR, where FPR = FP/(FP+TN); when TN is very
+    large due to class imbalance, FPR stays small even as FP grows, so the ROC curve
+    and AUC remain nearly identical between balanced and imbalanced datasets, making
+    it impossible to distinguish a reliable classifier from an unreliable one.
   span: s:013
 - approach: Concentrated ROC (CROC) plots designed to highlight early-retrieval performance
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: CROC plots, despite zooming into the high-specificity region, still remained unchanged
-    between balanced and imbalanced datasets, with all AUC(CROC) scores staying identical, because they
-    inherit the same FPR-based axis that is insensitive to the absolute number of negatives.
+  why_it_failed: CROC plots, despite zooming into the high-specificity region, still
+    remained unchanged between balanced and imbalanced datasets, with all AUC(CROC)
+    scores staying identical, because they inherit the same FPR-based axis that is
+    insensitive to the absolute number of negatives.
   span: s:013
 - approach: Cost curves (CC) requiring misclassification cost estimates
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Cost curves require knowledge of misclassification costs (the relative cost of false
-    positives vs false negatives), which are often unknown and difficult to estimate in practice, making
-    this approach infeasible for many real-world imbalanced classification problems.
+  why_it_failed: Cost curves require knowledge of misclassification costs (the relative
+    cost of false positives vs false negatives), which are often unknown and difficult
+    to estimate in practice, making this approach infeasible for many real-world imbalanced
+    classification problems.
   span: s:014
 operator_interface:
   requires:
@@ -73,72 +85,82 @@ operator_interface:
   - A confusion matrix (TP, TN, FP, FN) computable at each decision threshold
   - Known or estimable class distribution (positive-to-negative ratio)
   produces:
-  - A performance curve whose baseline and shape vary with class distribution, making imbalance-induced
-    degradation immediately visible
-  - A scalar summary (AUC-PRC) that is sensitive to the positive class proportion, unlike threshold-averaged
-    symmetric metrics
+  - A performance curve whose baseline and shape vary with class distribution, making
+    imbalance-induced degradation immediately visible
+  - A scalar summary (AUC-PRC) that is sensitive to the positive class proportion,
+    unlike threshold-averaged symmetric metrics
   conflicts_with:
-  - Balanced datasets where the alternative symmetric metric is equally informative and simpler to interpret
-  - Extremely rare positive classes (<1%) where the random baseline approaches zero and visual discrimination
-    becomes difficult
-  - Multi-class problems requiring evaluation strategies beyond binary positive-vs-negative decomposition
+  - Balanced datasets where the alternative symmetric metric is equally informative
+    and simpler to interpret
+  - Extremely rare positive classes (<1%) where the random baseline approaches zero
+    and visual discrimination becomes difficult
+  - Multi-class problems requiring evaluation strategies beyond binary positive-vs-negative
+    decomposition
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: conditioning_axis_swap
-  abstract_form: 'Replace a symmetric rate-pair evaluation representation (both axes conditioned on true
-    class labels) with an asymmetric rate-pair representation (one axis conditioned on predicted class
-    labels), so that the evaluation metric becomes sensitive to the underlying class distribution rather
-    than invariant to it.
+  abstract_form: 'Replace a symmetric rate-pair evaluation representation (both axes
+    conditioned on true class labels) with an asymmetric rate-pair representation
+    (one axis conditioned on predicted class labels), so that the evaluation metric
+    becomes sensitive to the underlying class distribution rather than invariant to
+    it.
 
     '
-  before_state: 'A binary classifier is evaluated using a metric whose axes are both conditioned on the
-    true class label (e.g., true-positive-rate vs. false-positive-rate), making the metric invariant to
-    the ratio of positive to negative instances. The evaluation curve and its scalar summary remain identical
-    regardless of class distribution, masking practical performance degradation.
+  before_state: 'A binary classifier is evaluated using a metric whose axes are both
+    conditioned on the true class label (e.g., true-positive-rate vs. false-positive-rate),
+    making the metric invariant to the ratio of positive to negative instances. The
+    evaluation curve and its scalar summary remain identical regardless of class distribution,
+    masking practical performance degradation.
 
     '
-  obstacle: 'When negatives vastly outnumber positives, a metric whose axes are both normalized by true-class
-    counts remains deceptively flat: the large negative denominator suppresses the false-positive rate,
-    hiding the fact that the majority of positive predictions are wrong. The evaluation representation
-    is structurally blind to the quantity that matters most under imbalance—reliability of positive predictions.
+  obstacle: 'When negatives vastly outnumber positives, a metric whose axes are both
+    normalized by true-class counts remains deceptively flat: the large negative denominator
+    suppresses the false-positive rate, hiding the fact that the majority of positive
+    predictions are wrong. The evaluation representation is structurally blind to
+    the quantity that matters most under imbalance—reliability of positive predictions.
 
     '
-  transformation: 'Re-express the evaluation axes so that one axis is conditioned on the predicted class
-    label (precision = TP / (TP + FP)) rather than the true class label. This removes the large true-negative
-    count from the denominator of the predictive-reliability axis, causing the curve to shift downward
-    in proportion to the degree of imbalance. The random-classifier baseline moves from a fixed value
-    to the positive class proportion, making imbalance immediately visible.
+  transformation: 'Re-express the evaluation axes so that one axis is conditioned
+    on the predicted class label (precision = TP / (TP + FP)) rather than the true
+    class label. This removes the large true-negative count from the denominator of
+    the predictive-reliability axis, causing the curve to shift downward in proportion
+    to the degree of imbalance. The random-classifier baseline moves from a fixed
+    value to the positive class proportion, making imbalance immediately visible.
 
     '
-  invariant_exploited: 'The algebraic asymmetry between conditioning on true class (TPR = TP/(TP+FN),
-    FPR = FP/(FP+TN)) versus conditioning on predicted class (PPV = TP/(TP+FP)). The true-negative count
-    TN cancels from PPV but dominates FPR under imbalance; removing TN from the evaluation representation
-    exposes the FP inflation that TN was masking.
+  invariant_exploited: 'The algebraic asymmetry between conditioning on true class
+    (TPR = TP/(TP+FN), FPR = FP/(FP+TN)) versus conditioning on predicted class (PPV
+    = TP/(TP+FP)). The true-negative count TN cancels from PPV but dominates FPR under
+    imbalance; removing TN from the evaluation representation exposes the FP inflation
+    that TN was masking.
 
     '
-  cost_paid: 'Loss of invariance to class distribution, which means AUC values from different datasets
-    with different class ratios are no longer directly comparable without normalization. Additionally,
-    when the positive class proportion is extremely small, the baseline approaches zero and visual discrimination
-    between curves compresses near the origin.
+  cost_paid: 'Loss of invariance to class distribution, which means AUC values from
+    different datasets with different class ratios are no longer directly comparable
+    without normalization. Additionally, when the positive class proportion is extremely
+    small, the baseline approaches zero and visual discrimination between curves compresses
+    near the origin.
 
     '
   preconditions:
   - Binary classification with unambiguous positive and negative labels
-  - Ability to compute TP, FP, TN, FN at each decision threshold (i.e., a full confusion matrix is available)
-  - The evaluation question concerns practical reliability of positive predictions rather than symmetric
-    discrimination ability across all thresholds
+  - Ability to compute TP, FP, TN, FN at each decision threshold (i.e., a full confusion
+    matrix is available)
+  - The evaluation question concerns practical reliability of positive predictions
+    rather than symmetric discrimination ability across all thresholds
   failure_modes:
-  - On balanced datasets the transformed metric offers no advantage over the original symmetric metric
-    and adds unnecessary complexity
-  - When the positive class proportion is extremely small (e.g., <1%), the random baseline approaches
-    zero and visual discrimination between curves becomes difficult
-  - Does not extend directly to multi-class problems without decomposition into multiple binary evaluations
-  - AUC values across datasets with different class distributions are not directly comparable, requiring
-    careful normalization or stratified reporting
+  - On balanced datasets the transformed metric offers no advantage over the original
+    symmetric metric and adds unnecessary complexity
+  - When the positive class proportion is extremely small (e.g., <1%), the random
+    baseline approaches zero and visual discrimination between curves becomes difficult
+  - Does not extend directly to multi-class problems without decomposition into multiple
+    binary evaluations
+  - AUC values across datasets with different class distributions are not directly
+    comparable, requiring careful normalization or stratified reporting
 sources:
 - id: W1966716734
-  title: The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers
-    on Imbalanced Datasets
+  title: The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating
+    Binary Classifiers on Imbalanced Datasets
   url: https://doi.org/10.1371/journal.pone.0118432
 solves:
 - P-the-precision-recall-plot-is-more-informative-than-the-r
@@ -180,6 +202,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

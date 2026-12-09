@@ -12,145 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 4cb9e243d6b867ad4067b1ddde94706c0dc00d0ac4ea2464770655d1c0fd440c
-one_sentence_insight: Splitting a monolithic bioinformatics package into a shared I/O library and two
-  focused downstream tools let improvements propagate cleanly across the entire sequencing ecosystem.
-the_trick: The key mechanism was extracting HTSlib as a stand-alone library with a well-defined API, so
-  that both SAMtools (alignment data) and BCFtools (variant data) could share I/O improvements without
-  code duplication. This three-way split meant that a single fix to file-format parsing or compression
-  automatically benefited every downstream tool, and third-party projects could embed the library directly
+one_sentence_insight: Splitting a monolithic bioinformatics package into a shared
+  I/O library and two focused downstream tools let improvements propagate cleanly
+  across the entire sequencing ecosystem.
+the_trick: The key mechanism was extracting HTSlib as a stand-alone library with a
+  well-defined API, so that both SAMtools (alignment data) and BCFtools (variant data)
+  could share I/O improvements without code duplication. This three-way split meant
+  that a single fix to file-format parsing or compression automatically benefited
+  every downstream tool, and third-party projects could embed the library directly
   rather than fragilely reusing monolithic code.
-counterfactual: Without the library split, third-party projects attempting to embed SAMtools code would
-  have continued to break due to the absence of a stable API, and improvements to I/O or variant calling
-  could not have been shared cleanly across the ecosystem. Genomic pipelines would have remained rigid,
-  requiring explicit format-conversion steps and risking version incompatibilities between pileup and
-  calling stages.
+counterfactual: Without the library split, third-party projects attempting to embed
+  SAMtools code would have continued to break due to the absence of a stable API,
+  and improvements to I/O or variant calling could not have been shared cleanly across
+  the ecosystem. Genomic pipelines would have remained rigid, requiring explicit format-conversion
+  steps and risking version incompatibilities between pileup and calling stages.
 enabling_conditions:
-- A well-defined programmatic API for file-format I/O (HTSlib) that both downstream tools can link against
-- Automatic input format detection eliminating explicit conversion flags for SAM, BAM, and CRAM
-- Continuous integration with approximately 2,100 combined tests across Linux, MacOS, and Windows plus
-  memory-error sanitizers
+- A well-defined programmatic API for file-format I/O (HTSlib) that both downstream
+  tools can link against
+- Automatic input format detection eliminating explicit conversion flags for SAM,
+  BAM, and CRAM
+- Continuous integration with approximately 2,100 combined tests across Linux, MacOS,
+  and Windows plus memory-error sanitizers
 - Permissive MIT licensing enabling over 1 million installations via Bioconda
-- Consolidation of both variant-calling stages (pileup and calling) into a single package to prevent version
-  mismatches
+- Consolidation of both variant-calling stages (pileup and calling) into a single
+  package to prevent version mismatches
 problem_structure:
-  objects: High-throughput sequencing alignment records (reads mapped to a reference genome) and variant
-    calls (genotype differences at specific genomic positions), stored in text formats (SAM, VCF) or binary
-    formats (BAM, CRAM, BCF).
-  unknown: The correct genotype (homozygous reference, heterozygous, homozygous alternate) at each genomic
-    position across potentially hundreds of thousands of samples, along with efficient file-format conversion,
-    sorting, indexing, and quality-control statistics.
-  constraints: Data volumes scale from single genomes to hundreds of thousands of samples; chromosomes
-    can exceed 2 Gb; ploidy assumptions vary across species; text-based formats are slow to parse at scale;
-    binary formats require specialized parsing software; variant-calling stages must use compatible software
-    versions.
-  objective: Provide a single, continuously maintained, embeddable toolkit that correctly processes alignment
-    and variant data at production scale while keeping pace with advancing sequencing technologies and
-    new species.
-  regime: Production-scale genomics spanning vertebrates, invertebrates, pathogens, plants, and viruses,
-    with sample counts ranging from tens to tens of thousands and genome sizes up to multi-gigabase chromosomes.
-  invariants: Hardy-Weinberg genotype frequencies must sum to 1 (p² + 2p(1−p) + (1−p)² = 1); file-format
-    conversions must preserve all alignment and variant information; index structures must allow random
-    access without full-file scans.
+  objects: High-throughput sequencing alignment records (reads mapped to a reference
+    genome) and variant calls (genotype differences at specific genomic positions),
+    stored in text formats (SAM, VCF) or binary formats (BAM, CRAM, BCF).
+  unknown: The correct genotype (homozygous reference, heterozygous, homozygous alternate)
+    at each genomic position across potentially hundreds of thousands of samples,
+    along with efficient file-format conversion, sorting, indexing, and quality-control
+    statistics.
+  constraints: Data volumes scale from single genomes to hundreds of thousands of
+    samples; chromosomes can exceed 2 Gb; ploidy assumptions vary across species;
+    text-based formats are slow to parse at scale; binary formats require specialized
+    parsing software; variant-calling stages must use compatible software versions.
+  objective: Provide a single, continuously maintained, embeddable toolkit that correctly
+    processes alignment and variant data at production scale while keeping pace with
+    advancing sequencing technologies and new species.
+  regime: Production-scale genomics spanning vertebrates, invertebrates, pathogens,
+    plants, and viruses, with sample counts ranging from tens to tens of thousands
+    and genome sizes up to multi-gigabase chromosomes.
+  invariants: Hardy-Weinberg genotype frequencies must sum to 1 (p² + 2p(1−p) + (1−p)²
+    = 1); file-format conversions must preserve all alignment and variant information;
+    index structures must allow random access without full-file scans.
 failed_attempts:
-- approach: Monolithic SAMtools package bundling alignment utilities and variant calling in a single codebase
+- approach: Monolithic SAMtools package bundling alignment utilities and variant calling
+    in a single codebase
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The original SAMtools package was not designed for embedding, so third-party projects
-    attempting to reuse its code found integration fragile and error-prone due to the absence of a well-defined
-    API.
+  why_it_failed: The original SAMtools package was not designed for embedding, so
+    third-party projects attempting to reuse its code found integration fragile and
+    error-prone due to the absence of a well-defined API.
   span: s:006
 - approach: Text-based SAM and VCF formats for storing alignment and variant data
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Row-oriented tab-delimited text formats became prohibitively slow to parse at scale,
-    making them impractical for the enormous volumes of data generated by high-throughput sequencing.
+  why_it_failed: Row-oriented tab-delimited text formats became prohibitively slow
+    to parse at scale, making them impractical for the enormous volumes of data generated
+    by high-throughput sequencing.
   span: s:004
-- approach: Split variant calling across two separate programs (SAMtools pileup and BCFtools calling)
+- approach: Split variant calling across two separate programs (SAMtools pileup and
+    BCFtools calling)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Having pileup in SAMtools and calling in BCFtools created a risk of errors from incompatible
-    versions running different stages of the same pipeline, introducing a discontinuity in the variant-calling
-    workflow.
+  why_it_failed: Having pileup in SAMtools and calling in BCFtools created a risk
+    of errors from incompatible versions running different stages of the same pipeline,
+    introducing a discontinuity in the variant-calling workflow.
   span: s:013
-- approach: Explicit command-line options to select input formats with commands tied to BAM files specifically
+- approach: Explicit command-line options to select input formats with commands tied
+    to BAM files specifically
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Early releases required explicit flags to select input formats and most commands were
-    tied to BAM files, making workflows rigid and cumbersome and forcing unnecessary conversion steps
-    before sorting or analysis.
+  why_it_failed: Early releases required explicit flags to select input formats and
+    most commands were tied to BAM files, making workflows rigid and cumbersome and
+    forcing unnecessary conversion steps before sorting or analysis.
   span: s:010
-- approach: Quadratic scaling of per-site annotations (FORMAT/PL) in highly polymorphic sites
+- approach: Quadratic scaling of per-site annotations (FORMAT/PL) in highly polymorphic
+    sites
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Highly polymorphic sites with dozens of alternate indel alleles in files with tens of
-    thousands of samples can exceed the internal 4 GB per-site limit due to quadratic scaling of annotations
-    such as FORMAT/PL.
+  why_it_failed: Highly polymorphic sites with dozens of alternate indel alleles in
+    files with tens of thousands of samples can exceed the internal 4 GB per-site
+    limit due to quadratic scaling of annotations such as FORMAT/PL.
   span: s:023
 operator_interface:
   requires:
-  - A monolithic or fragmented software system whose sub-components share data-format dependencies but
-    lack a stable programmatic API boundary
-  - Input data in a human-readable but computationally expensive text-based representation that must be
-    converted to a compact binary or indexed form
-  - Multiple downstream consumers that need independent access to shared I/O and processing primitives
+  - A monolithic or fragmented software system whose sub-components share data-format
+    dependencies but lack a stable programmatic API boundary
+  - Input data in a human-readable but computationally expensive text-based representation
+    that must be converted to a compact binary or indexed form
+  - Multiple downstream consumers that need independent access to shared I/O and processing
+    primitives
   produces:
-  - A layered architecture (shared library + specialized tools) where improvements to the library propagate
-    automatically to all downstream consumers
-  - Automatic input-format detection eliminating explicit conversion steps between pipeline stages
-  - A consolidated pipeline where logically coupled stages reside in the same package, preventing version-skew
-    errors
+  - A layered architecture (shared library + specialized tools) where improvements
+    to the library propagate automatically to all downstream consumers
+  - Automatic input-format detection eliminating explicit conversion steps between
+    pipeline stages
+  - A consolidated pipeline where logically coupled stages reside in the same package,
+    preventing version-skew errors
   conflicts_with:
-  - Sites whose per-site annotation scales quadratically (e.g., FORMAT/PL with dozens of alleles across
-    tens of thousands of samples) exceed the 4 GB per-site internal limit
-  - Organisms or data structures requiring ploidy or chromosome-size assumptions beyond haploid/diploid
-    or >2 Gb chromosomes without partial 64-bit support
+  - Sites whose per-site annotation scales quadratically (e.g., FORMAT/PL with dozens
+    of alleles across tens of thousands of samples) exceed the 4 GB per-site internal
+    limit
+  - Organisms or data structures requiring ploidy or chromosome-size assumptions beyond
+    haploid/diploid or >2 Gb chromosomes without partial 64-bit support
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a monolithic processing system into a shared core library with a stable API
-    plus specialized downstream tools, then unify heterogeneous input representations behind automatic
-    detection so that all consumers share a single coherent interface.
+  abstract_form: 'Decompose a monolithic processing system into a shared core library
+    with a stable API plus specialized downstream tools, then unify heterogeneous
+    input representations behind automatic detection so that all consumers share a
+    single coherent interface.
 
     '
-  before_state: 'A monolithic codebase bundles all I/O, processing, and analysis logic together; third-party
-    consumers must embed fragile copies of the code; input formats require explicit manual conversion
-    flags; logically coupled pipeline stages live in separate packages risking version incompatibility.
+  before_state: 'A monolithic codebase bundles all I/O, processing, and analysis logic
+    together; third-party consumers must embed fragile copies of the code; input formats
+    require explicit manual conversion flags; logically coupled pipeline stages live
+    in separate packages risking version incompatibility.
 
     '
-  obstacle: 'Without a well-defined API boundary, improvements to any sub-component cannot propagate to
-    other consumers without code duplication or breaking integration; text-based data representations
-    become prohibitively slow at scale; split pipeline stages can run incompatible versions, silently
-    corrupting results.
+  obstacle: 'Without a well-defined API boundary, improvements to any sub-component
+    cannot propagate to other consumers without code duplication or breaking integration;
+    text-based data representations become prohibitively slow at scale; split pipeline
+    stages can run incompatible versions, silently corrupting results.
 
     '
-  transformation: '(1) Extract the shared I/O and data-structure layer into a stand-alone library with
-    a documented API. (2) Rebuild each specialized tool as a thin consumer of that library. (3) Add automatic
-    input-format detection so consumers need not specify format explicitly. (4) Consolidate logically
-    coupled pipeline stages into a single package to eliminate version-skew risk.
+  transformation: '(1) Extract the shared I/O and data-structure layer into a stand-alone
+    library with a documented API. (2) Rebuild each specialized tool as a thin consumer
+    of that library. (3) Add automatic input-format detection so consumers need not
+    specify format explicitly. (4) Consolidate logically coupled pipeline stages into
+    a single package to eliminate version-skew risk.
 
     '
-  invariant_exploited: 'The layered-dependency invariant: all downstream tools depend on the shared library
-    but the library depends on none of them, so library improvements propagate unidirectionally without
-    circular coupling.
+  invariant_exploited: 'The layered-dependency invariant: all downstream tools depend
+    on the shared library but the library depends on none of them, so library improvements
+    propagate unidirectionally without circular coupling.
 
     '
-  cost_paid: 'Initial refactoring effort to split the codebase and define the API boundary; ongoing maintenance
-    of three parallel release cycles; per-site memory limits (4 GB) for highly polymorphic data with quadratic
-    annotation scaling.
+  cost_paid: 'Initial refactoring effort to split the codebase and define the API
+    boundary; ongoing maintenance of three parallel release cycles; per-site memory
+    limits (4 GB) for highly polymorphic data with quadratic annotation scaling.
 
     '
   preconditions:
-  - The system must have identifiable sub-components with shared data-format dependencies suitable for
-    library extraction
-  - Multiple downstream consumers must exist (or be anticipated) to justify the API-stability investment
-  - Input data must be representable in at least two formats (text and binary) to benefit from automatic
-    detection
+  - The system must have identifiable sub-components with shared data-format dependencies
+    suitable for library extraction
+  - Multiple downstream consumers must exist (or be anticipated) to justify the API-stability
+    investment
+  - Input data must be representable in at least two formats (text and binary) to
+    benefit from automatic detection
   failure_modes:
-  - Per-site annotation complexity grows quadratically (e.g., many alleles × many samples), exceeding
-    fixed internal memory limits
-  - Assumptions about ploidy or chromosome size baked into the library propagate silently to all consumers
-    when applied to organisms violating those assumptions
-  - Ambiguities in the shared data encoding (e.g., allele atomization/deatomization) become system-wide
-    correctness risks once the library is the single source of truth
+  - Per-site annotation complexity grows quadratically (e.g., many alleles × many
+    samples), exceeding fixed internal memory limits
+  - Assumptions about ploidy or chromosome size baked into the library propagate silently
+    to all consumers when applied to organisms violating those assumptions
+  - Ambiguities in the shared data encoding (e.g., allele atomization/deatomization)
+    become system-wide correctness risks once the library is the single source of
+    truth
 sources:
 - id: PMC-7931819
   title: Twelve years of SAMtools and BCFtools
@@ -199,6 +218,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

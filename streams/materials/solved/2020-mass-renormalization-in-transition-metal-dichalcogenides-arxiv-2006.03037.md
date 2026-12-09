@@ -12,141 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 6f6e4a64f5da050db7abe39430643914a943b5c22a4e9f8749b77d8443dfe445
-one_sentence_insight: Encoding the honeycomb lattice's three-fold rotational symmetry into the Dirac Hamiltonian's
-  off-diagonal phase unlocks Coulomb-driven effective mass renormalization near the K-valleys.
-the_trick: Replace the original MDF Hamiltonian's off-diagonal phase factor e^{-iτθ_k} with e^{-3iτθ_k},
-  which encodes the three-fold rotational symmetry of the honeycomb lattice. This changes the angular-momentum
-  index m from 1 to 3 in the Coulomb self-energy gap equations, so the angular integral now couples to
-  the anisotropic screened interaction and produces a curvature-renormalized dispersion rather than a
-  rigid band shift.
-counterfactual: Without the three-fold symmetry correction (m=1), the Coulomb renormalization yields only
-  rigid band shifts with no change in band curvature, leaving the effective mass identical to the bare
-  DFT value and failing to reproduce experimental diamagnetic shift and Shubnikov–de Haas data.
+one_sentence_insight: Encoding the honeycomb lattice's three-fold rotational symmetry
+  into the Dirac Hamiltonian's off-diagonal phase unlocks Coulomb-driven effective
+  mass renormalization near the K-valleys.
+the_trick: Replace the original MDF Hamiltonian's off-diagonal phase factor e^{-iτθ_k}
+  with e^{-3iτθ_k}, which encodes the three-fold rotational symmetry of the honeycomb
+  lattice. This changes the angular-momentum index m from 1 to 3 in the Coulomb self-energy
+  gap equations, so the angular integral now couples to the anisotropic screened interaction
+  and produces a curvature-renormalized dispersion rather than a rigid band shift.
+counterfactual: Without the three-fold symmetry correction (m=1), the Coulomb renormalization
+  yields only rigid band shifts with no change in band curvature, leaving the effective
+  mass identical to the bare DFT value and failing to reproduce experimental diamagnetic
+  shift and Shubnikov–de Haas data.
 enabling_conditions:
 - Honeycomb lattice with three-fold rotational symmetry at the K and K' valleys
 - Massive Dirac Fermion framework with spin-valley coupling and direct band gap
-- Statically screened Coulomb interaction with dielectric-environment-dependent screening constant κ
+- Statically screened Coulomb interaction with dielectric-environment-dependent screening
+  constant κ
 - DFT input parameters (band gap, Fermi velocity) available as starting point
 - Near-K expansion valid so that the Dirac dispersion dominates over full-band effects
 problem_structure:
-  objects: Two-component spinor Hamiltonian for electrons/holes near the K-point of a 2D honeycomb lattice,
-    coupled to a statically screened Coulomb interaction; the key objects are the off-diagonal phase factor
-    e^{-imτθ_k}, the self-energy gap equations for Δ̃_k and ṽ_k, and the resulting renormalized dispersion
-    relation.
-  unknown: The Coulomb-renormalized effective reduced mass m_r of charge carriers near the K-valley, and
-    the resulting exciton binding energy and diamagnetic shift as functions of dielectric environment.
-  constraints: The Hamiltonian must respect the three-fold rotational symmetry of the honeycomb lattice;
-    the dispersion must remain relativistic (linear at large k, gapped at k=0); the angular-momentum index
-    m in the Coulomb matrix element must be an integer consistent with lattice symmetry; screening is
-    static and environment-dependent but not self-consistently renormalized.
-  objective: Compute a renormalized band dispersion whose curvature (effective mass) differs from the
-    bare DFT value, then use it to predict exciton binding energies and high-field diamagnetic shifts
-    that match experimental measurements across multiple TMDC materials.
-  regime: Two-dimensional monolayer transition metal dichalcogenides near the K/K' points of the Brillouin
-    zone; energies within a few hundred meV of the band edge; moderate to high magnetic fields where the
-    diamagnetic shift is measurable; dielectric environments ranging from vacuum to hBN encapsulation.
-  invariants: Valley-contrasting circular dichroism selection rules (σ+ addresses K, σ− addresses K');
-    spin-valley locking in the valence band; the relativistic dispersion form E = √(Δ² + 4ℏ²ṽ²k²) is preserved
-    under renormalization; the total angular momentum winding structure of the Hamiltonian off-diagonal
-    element.
+  objects: Two-component spinor Hamiltonian for electrons/holes near the K-point of
+    a 2D honeycomb lattice, coupled to a statically screened Coulomb interaction;
+    the key objects are the off-diagonal phase factor e^{-imτθ_k}, the self-energy
+    gap equations for Δ̃_k and ṽ_k, and the resulting renormalized dispersion relation.
+  unknown: The Coulomb-renormalized effective reduced mass m_r of charge carriers
+    near the K-valley, and the resulting exciton binding energy and diamagnetic shift
+    as functions of dielectric environment.
+  constraints: The Hamiltonian must respect the three-fold rotational symmetry of
+    the honeycomb lattice; the dispersion must remain relativistic (linear at large
+    k, gapped at k=0); the angular-momentum index m in the Coulomb matrix element
+    must be an integer consistent with lattice symmetry; screening is static and environment-dependent
+    but not self-consistently renormalized.
+  objective: Compute a renormalized band dispersion whose curvature (effective mass)
+    differs from the bare DFT value, then use it to predict exciton binding energies
+    and high-field diamagnetic shifts that match experimental measurements across
+    multiple TMDC materials.
+  regime: Two-dimensional monolayer transition metal dichalcogenides near the K/K'
+    points of the Brillouin zone; energies within a few hundred meV of the band edge;
+    moderate to high magnetic fields where the diamagnetic shift is measurable; dielectric
+    environments ranging from vacuum to hBN encapsulation.
+  invariants: Valley-contrasting circular dichroism selection rules (σ+ addresses
+    K, σ− addresses K'); spin-valley locking in the valence band; the relativistic
+    dispersion form E = √(Δ² + 4ℏ²ṽ²k²) is preserved under renormalization; the total
+    angular momentum winding structure of the Hamiltonian off-diagonal element.
 failed_attempts:
-- approach: Original Massive Dirac Fermion (MDF) Hamiltonian with off-diagonal phase e^{-iτθ_k} (angular-momentum
-    index m=1)
+- approach: Original Massive Dirac Fermion (MDF) Hamiltonian with off-diagonal phase
+    e^{-iτθ_k} (angular-momentum index m=1)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The MDF Hamiltonian's off-diagonal coupling carries angular-momentum index m=1, which
-    does not reflect the three-fold rotational symmetry of the honeycomb lattice; when the Coulomb self-energy
-    gap equations are solved with m=1, the renormalization produces only rigid band shifts with no change
-    in band curvature or effective mass, leaving the predicted reduced mass identical to the bare DFT
-    value (0.261 m₀ for MoS₂) and disagreeing with the mass ≈0.7 m₀ extracted from Shubnikov–de Haas oscillations.
+  why_it_failed: The MDF Hamiltonian's off-diagonal coupling carries angular-momentum
+    index m=1, which does not reflect the three-fold rotational symmetry of the honeycomb
+    lattice; when the Coulomb self-energy gap equations are solved with m=1, the renormalization
+    produces only rigid band shifts with no change in band curvature or effective
+    mass, leaving the predicted reduced mass identical to the bare DFT value (0.261
+    m₀ for MoS₂) and disagreeing with the mass ≈0.7 m₀ extracted from Shubnikov–de
+    Haas oscillations.
   span: s:014
 - approach: MDF-based diamagnetic shift calculation using unrenormalized dispersion
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The diamagnetic shift computed with the unrenormalized MDF dispersion fails to match
-    high-field experimental data because the effective mass entering the cyclotron frequency formula remains
-    at its bare DFT value, which underestimates the mass and overestimates the shift.
+  why_it_failed: The diamagnetic shift computed with the unrenormalized MDF dispersion
+    fails to match high-field experimental data because the effective mass entering
+    the cyclotron frequency formula remains at its bare DFT value, which underestimates
+    the mass and overestimates the shift.
   span: s:023
 operator_interface:
   requires:
-  - A low-energy two-band Hamiltonian whose off-diagonal coupling carries a single-fold angular phase
-    factor (winding number 1) around a symmetry point
-  - The underlying lattice or medium possesses a discrete rotational symmetry of order N > 1 that is not
-    captured by the current coupling phase
-  - A screened interaction kernel (Coulomb or otherwise) whose angular harmonics can couple to the modified
-    phase index
-  - Input band parameters (gap, velocity, bare mass) from a first-principles or calibrated source
+  - A low-energy two-band Hamiltonian whose off-diagonal coupling carries a single-fold
+    angular phase factor (winding number 1) around a symmetry point
+  - The underlying lattice or medium possesses a discrete rotational symmetry of order
+    N > 1 that is not captured by the current coupling phase
+  - A screened interaction kernel (Coulomb or otherwise) whose angular harmonics can
+    couple to the modified phase index
+  - Input band parameters (gap, velocity, bare mass) from a first-principles or calibrated
+    source
   produces:
-  - A renormalized dispersion whose band curvature (effective mass) differs from the bare input, with
-    the correction magnitude controlled by the dielectric environment
-  - Modified exciton binding energies and magnetic-field response consistent with experiment when the
-    renormalized mass is fed into a Wannier-type equation
+  - A renormalized dispersion whose band curvature (effective mass) differs from the
+    bare input, with the correction magnitude controlled by the dielectric environment
+  - Modified exciton binding energies and magnetic-field response consistent with
+    experiment when the renormalized mass is fed into a Wannier-type equation
   conflicts_with:
-  - Systems whose lattice symmetry is already fully encoded in the off-diagonal phase (winding number
-    matches lattice order)
-  - Regimes where the quadratic dispersion assumption breaks down (very large momenta far from the symmetry
-    point)
-  - Cases where the interaction kernel is purely isotropic and cannot couple to the higher angular harmonic
-    introduced by the modification
+  - Systems whose lattice symmetry is already fully encoded in the off-diagonal phase
+    (winding number matches lattice order)
+  - Regimes where the quadratic dispersion assumption breaks down (very large momenta
+    far from the symmetry point)
+  - Cases where the interaction kernel is purely isotropic and cannot couple to the
+    higher angular harmonic introduced by the modification
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'Replace a symmetry-blind coupling phase of winding number 1 with one of winding number
-    N (matching the discrete rotational symmetry of the underlying lattice), thereby changing the angular-momentum
-    index in self-consistent integral equations so that the interaction kernel couples to curvature-renormalizing
-    harmonics instead of producing only rigid spectral shifts.
+  abstract_form: 'Replace a symmetry-blind coupling phase of winding number 1 with
+    one of winding number N (matching the discrete rotational symmetry of the underlying
+    lattice), thereby changing the angular-momentum index in self-consistent integral
+    equations so that the interaction kernel couples to curvature-renormalizing harmonics
+    instead of producing only rigid spectral shifts.
 
     '
-  before_state: 'A two-band low-energy Hamiltonian with a diagonal mass gap and an off-diagonal coupling
-    whose angular phase winds once around the symmetry point, yielding self-consistent gap equations in
-    which the interaction correction reduces to a rigid energy shift with no modification of band curvature
-    or effective mass.
+  before_state: 'A two-band low-energy Hamiltonian with a diagonal mass gap and an
+    off-diagonal coupling whose angular phase winds once around the symmetry point,
+    yielding self-consistent gap equations in which the interaction correction reduces
+    to a rigid energy shift with no modification of band curvature or effective mass.
 
     '
-  obstacle: 'The single-fold angular phase in the coupling does not reflect the N-fold rotational symmetry
-    of the lattice; consequently the angular average of the interaction kernel over the Brillouin zone
-    suppresses any momentum-dependent correction to the dispersion, leaving the effective mass identical
-    to its bare input value and failing to reproduce environment-dependent experimental observables.
+  obstacle: 'The single-fold angular phase in the coupling does not reflect the N-fold
+    rotational symmetry of the lattice; consequently the angular average of the interaction
+    kernel over the Brillouin zone suppresses any momentum-dependent correction to
+    the dispersion, leaving the effective mass identical to its bare input value and
+    failing to reproduce environment-dependent experimental observables.
 
     '
-  transformation: 'Elevate the off-diagonal phase exponent from winding number 1 to winding number N (here
-    N = 3), which propagates into the electron-hole overlap matrix element of the self-consistent gap
-    equations, introducing a cos(N·Δθ) angular factor that couples to the anisotropic part of the screened
-    interaction and generates a momentum-dependent renormalization of both the gap and the velocity parameters,
+  transformation: 'Elevate the off-diagonal phase exponent from winding number 1 to
+    winding number N (here N = 3), which propagates into the electron-hole overlap
+    matrix element of the self-consistent gap equations, introducing a cos(N·Δθ) angular
+    factor that couples to the anisotropic part of the screened interaction and generates
+    a momentum-dependent renormalization of both the gap and the velocity parameters,
     thereby modifying band curvature.
 
     '
-  invariant_exploited: 'The discrete N-fold rotational symmetry of the lattice is an exact symmetry of
-    the full interacting problem; encoding it in the coupling phase ensures that the self-consistent equations
-    respect this symmetry, allowing the interaction kernel''s N-th angular harmonic to contribute to the
-    isotropic (Fermi-velocity) renormalization rather than averaging to zero.
+  invariant_exploited: 'The discrete N-fold rotational symmetry of the lattice is
+    an exact symmetry of the full interacting problem; encoding it in the coupling
+    phase ensures that the self-consistent equations respect this symmetry, allowing
+    the interaction kernel''s N-th angular harmonic to contribute to the isotropic
+    (Fermi-velocity) renormalization rather than averaging to zero.
 
     '
-  cost_paid: 'The modification changes the spinor structure and phase winding of the eigenstates, requiring
-    re-derivation of all matrix elements and self-consistent equations; the resulting gap equations are
-    coupled and momentum-dependent, demanding numerical solution on a discretized momentum grid; the approach
-    remains perturbative in the screened interaction and does not self-consistently renormalize the dielectric
+  cost_paid: 'The modification changes the spinor structure and phase winding of the
+    eigenstates, requiring re-derivation of all matrix elements and self-consistent
+    equations; the resulting gap equations are coupled and momentum-dependent, demanding
+    numerical solution on a discretized momentum grid; the approach remains perturbative
+    in the screened interaction and does not self-consistently renormalize the dielectric
     screening itself.
 
     '
   preconditions:
-  - The underlying lattice or medium possesses a discrete rotational symmetry of order N > 1 at the relevant
-    band degeneracy point
-  - The low-energy effective Hamiltonian is two-band (or reducible to two bands) with a diagonal mass
-    term and off-diagonal momentum coupling
-  - A statically screened interaction is available (from first-principles or model) whose angular structure
-    contains non-trivial harmonics up to order N
-  - The momentum regime of interest is close enough to the symmetry point that the modified dispersion
-    remains valid (quadratic or linear, not higher-order)
+  - The underlying lattice or medium possesses a discrete rotational symmetry of order
+    N > 1 at the relevant band degeneracy point
+  - The low-energy effective Hamiltonian is two-band (or reducible to two bands) with
+    a diagonal mass term and off-diagonal momentum coupling
+  - A statically screened interaction is available (from first-principles or model)
+    whose angular structure contains non-trivial harmonics up to order N
+  - The momentum regime of interest is close enough to the symmetry point that the
+    modified dispersion remains valid (quadratic or linear, not higher-order)
   failure_modes:
-  - If the lattice symmetry order N does not match the true point-group symmetry of the crystal, the higher
-    angular harmonic introduced is spurious and produces unphysical renormalization
-  - At momenta far from the symmetry point where higher-order dispersion terms dominate, the renormalized
-    quadratic (or linear) form breaks down and the extracted effective mass becomes meaningless
-  - If the screened interaction is purely isotropic (contains only the zeroth angular harmonic), the cos(N·Δθ)
-    factor still averages to zero and no curvature renormalization occurs, reverting to the rigid-shift
-    failure mode
-  - The approach does not capture dynamic screening or frequency-dependent dielectric response, limiting
-    accuracy in regimes where the screening length varies with momentum transfer
+  - If the lattice symmetry order N does not match the true point-group symmetry of
+    the crystal, the higher angular harmonic introduced is spurious and produces unphysical
+    renormalization
+  - At momenta far from the symmetry point where higher-order dispersion terms dominate,
+    the renormalized quadratic (or linear) form breaks down and the extracted effective
+    mass becomes meaningless
+  - If the screened interaction is purely isotropic (contains only the zeroth angular
+    harmonic), the cos(N·Δθ) factor still averages to zero and no curvature renormalization
+    occurs, reverting to the rigid-shift failure mode
+  - The approach does not capture dynamic screening or frequency-dependent dielectric
+    response, limiting accuracy in regimes where the screening length varies with
+    momentum transfer
 sources:
 - id: ARXIV-2006.03037
   title: Mass Renormalization in Transition Metal Dichalcogenides
@@ -192,6 +211,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

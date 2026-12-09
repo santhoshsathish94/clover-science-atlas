@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1704.03976
 kind: solved_problem
-title: 'Virtual Adversarial Training: A Regularization Method for Supervised and Semi-Supervised Learning'
+title: 'Virtual Adversarial Training: A Regularization Method for Supervised and Semi-Supervised
+  Learning'
 year: 2018
 streams:
 - computer-science
@@ -12,156 +13,174 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c0c9304994a0dc651a3104ee4976fdd90d189864fc9ff89d6b507e071022e463
-one_sentence_insight: VAT smooths a model's output distribution along the single direction where the model
-  is most sensitive, rather than smoothing equally in all directions.
-the_trick: Replace the true label with the model's own current prediction when computing the adversarial
-  perturbation direction, making the direction "virtual" and computable on unlabeled data. This allows
-  the same smoothness regularizer to apply identically to labeled and unlabeled examples, unlocking semi-supervised
-  learning without any generative model or label leakage.
-counterfactual: Without the virtual-label substitution, the adversarial direction can only be defined
-  when true labels are available, collapsing the method back to purely supervised adversarial training
-  and making it inapplicable to the abundant unlabeled data that semi-supervised learning depends on.
+one_sentence_insight: VAT smooths a model's output distribution along the single direction
+  where the model is most sensitive, rather than smoothing equally in all directions.
+the_trick: Replace the true label with the model's own current prediction when computing
+  the adversarial perturbation direction, making the direction "virtual" and computable
+  on unlabeled data. This allows the same smoothness regularizer to apply identically
+  to labeled and unlabeled examples, unlocking semi-supervised learning without any
+  generative model or label leakage.
+counterfactual: Without the virtual-label substitution, the adversarial direction
+  can only be defined when true labels are available, collapsing the method back to
+  purely supervised adversarial training and making it inapplicable to the abundant
+  unlabeled data that semi-supervised learning depends on.
 enabling_conditions:
-- The model's output distribution p(y|x,θ) must be twice differentiable with respect to both θ and x almost
-  everywhere, underpinning the second-order Taylor approximation.
-- The divergence measure D must satisfy ∇_r D|_{r=0} = 0, so the first-order term vanishes and the second-order
-  expansion dominates.
-- The random unit vector d used in power iteration must have a nonzero projection onto the dominant eigenvector
-  of the Hessian.
+- The model's output distribution p(y|x,θ) must be twice differentiable with respect
+  to both θ and x almost everywhere, underpinning the second-order Taylor approximation.
+- The divergence measure D must satisfy ∇_r D|_{r=0} = 0, so the first-order term
+  vanishes and the second-order expansion dominates.
+- The random unit vector d used in power iteration must have a nonzero projection
+  onto the dominant eigenvector of the Hessian.
 problem_structure:
-  objects: A conditional output distribution p(y|x,θ) parameterized by neural network weights θ; input
-    data points x (labeled and unlabeled); perturbation vectors r in input space; KL divergence D measuring
-    distributional shift under perturbation; Hessian H of D with respect to r at r=0.
-  unknown: The model parameters θ that minimize a combined objective of log-likelihood on labeled data
-    plus a virtual adversarial smoothness regularizer averaged over all data.
-  constraints: Perturbation norm bounded by ε (‖r‖₂ ≤ ε). The virtual adversarial direction must be computable
-    without true labels. The regularizer must be differentiable with respect to θ for gradient-based optimization.
-  objective: Minimize the expected log-likelihood on labeled data plus α times the local distributional
-    smoothness (average KL divergence between unperturbed and virtually adversarially perturbed output
-    distributions) over all data points.
-  regime: Finite-sample supervised and semi-supervised learning with high-dimensional inputs (images);
-    the regime where empirical risk overfits and unlabeled data is abundant relative to labeled data.
-  invariants: The divergence D(p, p') is zero when r=0 (no perturbation means no distributional shift).
-    The virtual adversarial direction depends only on the model's own prediction, not on any external
-    label, making it invariant to label availability.
+  objects: A conditional output distribution p(y|x,θ) parameterized by neural network
+    weights θ; input data points x (labeled and unlabeled); perturbation vectors r
+    in input space; KL divergence D measuring distributional shift under perturbation;
+    Hessian H of D with respect to r at r=0.
+  unknown: The model parameters θ that minimize a combined objective of log-likelihood
+    on labeled data plus a virtual adversarial smoothness regularizer averaged over
+    all data.
+  constraints: Perturbation norm bounded by ε (‖r‖₂ ≤ ε). The virtual adversarial
+    direction must be computable without true labels. The regularizer must be differentiable
+    with respect to θ for gradient-based optimization.
+  objective: Minimize the expected log-likelihood on labeled data plus α times the
+    local distributional smoothness (average KL divergence between unperturbed and
+    virtually adversarially perturbed output distributions) over all data points.
+  regime: Finite-sample supervised and semi-supervised learning with high-dimensional
+    inputs (images); the regime where empirical risk overfits and unlabeled data is
+    abundant relative to labeled data.
+  invariants: The divergence D(p, p') is zero when r=0 (no perturbation means no distributional
+    shift). The virtual adversarial direction depends only on the model's own prediction,
+    not on any external label, making it invariant to label availability.
 failed_attempts:
 - approach: Random Perturbation Training (RPT) — isotropic smoothing via random noise
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: RPT smooths the model equally in all directions, but when the true output distribution
-    is anisotropic, isotropic smoothing is inefficient because it does not resolve the dominant direction
-    of sensitivity; spectrally, RPT penalizes the sum of all Hessian eigenvalues rather than targeting
-    only the largest singular value.
+  why_it_failed: RPT smooths the model equally in all directions, but when the true
+    output distribution is anisotropic, isotropic smoothing is inefficient because
+    it does not resolve the dominant direction of sensitivity; spectrally, RPT penalizes
+    the sum of all Hessian eigenvalues rather than targeting only the largest singular
+    value.
   span: s:007
 - approach: Standard L_p regularization on network weights
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: For highly nonlinear models like neural networks, the effect of L_p regularization on
-    the final output depends on the interaction of parameters across all layers, making the implicit prior
-    distribution parameter-setting-dependent and difficult to control or interpret.
+  why_it_failed: For highly nonlinear models like neural networks, the effect of L_p
+    regularization on the final output depends on the interaction of parameters across
+    all layers, making the implicit prior distribution parameter-setting-dependent
+    and difficult to control or interpret.
   span: s:012
 - approach: Original adversarial training requiring true labels
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The adversarial direction in standard adversarial training is defined using the true
-    label, making it inapplicable to unlabeled data and thus unusable for semi-supervised learning where
-    most data lacks labels.
+  why_it_failed: The adversarial direction in standard adversarial training is defined
+    using the true label, making it inapplicable to unlabeled data and thus unusable
+    for semi-supervised learning where most data lacks labels.
   span: s:026
 - approach: Generative-model-based semi-supervised methods (VAEs, GANs)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Generative-model-based semi-supervised methods require careful tuning of many hyperparameters
-    and are not easy to implement without high expertise in their optimization, making them fragile and
-    hard to deploy in practice.
+  why_it_failed: Generative-model-based semi-supervised methods require careful tuning
+    of many hyperparameters and are not easy to implement without high expertise in
+    their optimization, making them fragile and hard to deploy in practice.
   span: s:021
 operator_interface:
   requires:
-  - A differentiable parametric model whose output distribution is twice differentiable w.r.t. both parameters
-    and input almost everywhere
-  - A distributional divergence measure D(p, p') that is zero at p = p' and has vanishing first derivative
-    at r = 0
+  - A differentiable parametric model whose output distribution is twice differentiable
+    w.r.t. both parameters and input almost everywhere
+  - A distributional divergence measure D(p, p') that is zero at p = p' and has vanishing
+    first derivative at r = 0
   - A perturbation budget epsilon and regularization coefficient alpha as scalar hyperparameters
-  - Ability to evaluate gradients of the divergence with respect to the input perturbation r via finite
-    differences
+  - Ability to evaluate gradients of the divergence with respect to the input perturbation
+    r via finite differences
   produces:
-  - A regularized model whose output distribution is smoothed anisotropically along the single most sensitive
-    input direction, reducing empirical-to-expected risk gap
-  - A training signal computable on unlabeled data (no ground-truth labels required), enabling semi-supervised
-    learning
-  - A per-example scalar regularizer value whose gradient w.r.t. model parameters can be added to any
-    base loss
+  - A regularized model whose output distribution is smoothed anisotropically along
+    the single most sensitive input direction, reducing empirical-to-expected risk
+    gap
+  - A training signal computable on unlabeled data (no ground-truth labels required),
+    enabling semi-supervised learning
+  - A per-example scalar regularizer value whose gradient w.r.t. model parameters
+    can be added to any base loss
   conflicts_with:
-  - Non-differentiable architectures where input gradients cannot be evaluated (finite-difference power
-    iteration fails)
-  - Models where the output distribution is not locally smooth (second-order Taylor approximation breaks
-    down)
-  - Regimes where the random probe vector d is orthogonal to the dominant eigenvector u (power iteration
-    fails to converge)
+  - Non-differentiable architectures where input gradients cannot be evaluated (finite-difference
+    power iteration fails)
+  - Models where the output distribution is not locally smooth (second-order Taylor
+    approximation breaks down)
+  - Regimes where the random probe vector d is orthogonal to the dominant eigenvector
+    u (power iteration fails to converge)
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'Regularize a parametric map by penalizing its sensitivity along the dominant eigenvector
-    of the local Hessian of a divergence measure, computed via a single power iteration with finite-difference
-    gradient probes, yielding anisotropic smoothing targeted at the worst-case perturbation direction.
+  abstract_form: 'Regularize a parametric map by penalizing its sensitivity along
+    the dominant eigenvector of the local Hessian of a divergence measure, computed
+    via a single power iteration with finite-difference gradient probes, yielding
+    anisotropic smoothing targeted at the worst-case perturbation direction.
 
     '
-  before_state: 'A parametric model trained on a finite empirical objective, producing output distributions
-    that may be sharply peaked and highly sensitive to small input perturbations in specific directions,
-    with no regularization pressure on the dominant sensitivity direction.
+  before_state: 'A parametric model trained on a finite empirical objective, producing
+    output distributions that may be sharply peaked and highly sensitive to small
+    input perturbations in specific directions, with no regularization pressure on
+    the dominant sensitivity direction.
 
     '
-  obstacle: 'Isotropic smoothing (e.g., random noise injection) penalizes the sum of all Hessian eigenvalues
-    equally, leaving the dominant sensitivity direction under-regularized; additionally, computing the
-    worst-case perturbation direction requires ground-truth labels, blocking application to unlabeled
-    data.
+  obstacle: 'Isotropic smoothing (e.g., random noise injection) penalizes the sum
+    of all Hessian eigenvalues equally, leaving the dominant sensitivity direction
+    under-regularized; additionally, computing the worst-case perturbation direction
+    requires ground-truth labels, blocking application to unlabeled data.
 
     '
-  transformation: '(1) Replace the true label with the model''s own prediction to define a label-free
-    reference distribution. (2) Compute the Hessian H of a divergence D between the reference and perturbed
-    output distributions at zero perturbation via second-order Taylor expansion. (3) Extract the dominant
-    eigenvector u of H via K-step power iteration using finite-difference Hessian-vector products (no
-    explicit H formation). (4) Scale u to a fixed perturbation norm epsilon to obtain the virtual adversarial
-    direction. (5) Evaluate the divergence at the perturbed point and backpropagate its gradient w.r.t.
-    model parameters as a regularizer, ignoring the parameter-dependency of the perturbation direction
-    itself.
+  transformation: '(1) Replace the true label with the model''s own prediction to
+    define a label-free reference distribution. (2) Compute the Hessian H of a divergence
+    D between the reference and perturbed output distributions at zero perturbation
+    via second-order Taylor expansion. (3) Extract the dominant eigenvector u of H
+    via K-step power iteration using finite-difference Hessian-vector products (no
+    explicit H formation). (4) Scale u to a fixed perturbation norm epsilon to obtain
+    the virtual adversarial direction. (5) Evaluate the divergence at the perturbed
+    point and backpropagate its gradient w.r.t. model parameters as a regularizer,
+    ignoring the parameter-dependency of the perturbation direction itself.
 
     '
-  invariant_exploited: 'The divergence D(r) vanishes at r = 0 with zero first derivative, so the second-order
-    Taylor expansion D(r) ≈ (1/2) r^T H r captures the leading behavior; the dominant eigenvector of H
-    identifies the single direction of maximal local sensitivity, and penalizing only this direction (spectral
-    norm) is strictly more efficient than penalizing all directions equally (Frobenius / sum of eigenvalues)
+  invariant_exploited: 'The divergence D(r) vanishes at r = 0 with zero first derivative,
+    so the second-order Taylor expansion D(r) ≈ (1/2) r^T H r captures the leading
+    behavior; the dominant eigenvector of H identifies the single direction of maximal
+    local sensitivity, and penalizing only this direction (spectral norm) is strictly
+    more efficient than penalizing all directions equally (Frobenius / sum of eigenvalues)
     when the true smoothness is anisotropic.
 
     '
-  cost_paid: 'K + 2 backpropagations per training step (K power iterations + 1 for the probe gradient
-    + 1 for the regularizer gradient); with K = 1 this is 3× the cost of standard training. The second-order
-    Taylor approximation is exact only locally (small epsilon). Ignoring the parameter-dependency of the
-    perturbation direction introduces a bias that misses higher-order interactions. The random probe vector
-    d must have nonzero projection onto the dominant eigenvector u.
+  cost_paid: 'K + 2 backpropagations per training step (K power iterations + 1 for
+    the probe gradient + 1 for the regularizer gradient); with K = 1 this is 3× the
+    cost of standard training. The second-order Taylor approximation is exact only
+    locally (small epsilon). Ignoring the parameter-dependency of the perturbation
+    direction introduces a bias that misses higher-order interactions. The random
+    probe vector d must have nonzero projection onto the dominant eigenvector u.
 
     '
   preconditions:
-  - The parametric model must be differentiable with respect to its input almost everywhere (enabling
-    finite-difference gradient probes)
-  - The divergence measure must be zero and have zero first derivative at zero perturbation (so the second-order
-    Taylor expansion is valid)
-  - The output distribution must be locally smooth enough that a second-order approximation captures the
-    dominant sensitivity structure
-  - A perturbation budget epsilon must be chosen small enough for the local approximation to hold but
-    large enough to provide meaningful regularization
+  - The parametric model must be differentiable with respect to its input almost everywhere
+    (enabling finite-difference gradient probes)
+  - The divergence measure must be zero and have zero first derivative at zero perturbation
+    (so the second-order Taylor expansion is valid)
+  - The output distribution must be locally smooth enough that a second-order approximation
+    captures the dominant sensitivity structure
+  - A perturbation budget epsilon must be chosen small enough for the local approximation
+    to hold but large enough to provide meaningful regularization
   failure_modes:
-  - If the random probe vector d is orthogonal to the dominant eigenvector u, the power iteration converges
-    to a subdominant eigenvector, yielding a suboptimal perturbation direction
-  - If the model is non-differentiable w.r.t. input (e.g., discrete architectures), the finite-difference
-    Hessian-vector product cannot be computed
-  - If the output distribution is highly non-smooth (e.g., piecewise-constant regions), the second-order
-    Taylor approximation is invalid and the extracted direction is meaningless
-  - If epsilon is too large, the local quadratic approximation breaks down and the perturbation direction
-    no longer reflects the true dominant sensitivity
-  - Ignoring the parameter-dependency of the perturbation direction can cause the regularizer gradient
-    to miss important higher-order coupling effects between the perturbation and the model parameters
+  - If the random probe vector d is orthogonal to the dominant eigenvector u, the
+    power iteration converges to a subdominant eigenvector, yielding a suboptimal
+    perturbation direction
+  - If the model is non-differentiable w.r.t. input (e.g., discrete architectures),
+    the finite-difference Hessian-vector product cannot be computed
+  - If the output distribution is highly non-smooth (e.g., piecewise-constant regions),
+    the second-order Taylor approximation is invalid and the extracted direction is
+    meaningless
+  - If epsilon is too large, the local quadratic approximation breaks down and the
+    perturbation direction no longer reflects the true dominant sensitivity
+  - Ignoring the parameter-dependency of the perturbation direction can cause the
+    regularizer gradient to miss important higher-order coupling effects between the
+    perturbation and the model parameters
 sources:
 - id: ARXIV-1704.03976
-  title: 'Virtual Adversarial Training: A Regularization Method for Supervised and Semi-Supervised Learning'
+  title: 'Virtual Adversarial Training: A Regularization Method for Supervised and
+    Semi-Supervised Learning'
   url: https://doi.org/10.1109/tpami.2018.2858821
 solves:
 - P-virtual-adversarial-training-a-regularization-method-for
@@ -206,6 +225,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

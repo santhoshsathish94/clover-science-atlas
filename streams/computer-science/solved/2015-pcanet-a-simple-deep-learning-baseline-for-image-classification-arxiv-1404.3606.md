@@ -12,134 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f334c6f9badd125c89ad23766195afe3ade6c26a1a56afd163dc53b9b8b0f032
-one_sentence_insight: A network of cascaded PCA filters, binary hashing, and block histograms — with zero
-  learned nonlinearities — matches or beats deep ConvNets on face recognition, digits, and texture tasks.
-the_trick: 'Replace every trainable ConvNet component with its simplest possible analogue: PCA filters
-  computed via eigendecomposition instead of SGD-tuned convolution kernels, a Heaviside step function
-  instead of ReLU, and block-wise histograms instead of max-pooling. Only the PCA filters require any
-  computation from data, making training trivially fast — roughly 30 minutes versus 6 hours for a comparable
-  two-stage CNN on 100,000 images.'
-counterfactual: Collapsing the two cascaded PCA stages into a single stage with L1·L2 filters of combined
-  receptive field size degrades performance in most cases, because the two-stage low-rank factorization
-  reduces over-fitting risk and captures richer hierarchical structure. Without mean removal before PCA,
-  the filters fail to capture major data variations and performance drops significantly.
+one_sentence_insight: A network of cascaded PCA filters, binary hashing, and block
+  histograms — with zero learned nonlinearities — matches or beats deep ConvNets on
+  face recognition, digits, and texture tasks.
+the_trick: 'Replace every trainable ConvNet component with its simplest possible analogue:
+  PCA filters computed via eigendecomposition instead of SGD-tuned convolution kernels,
+  a Heaviside step function instead of ReLU, and block-wise histograms instead of
+  max-pooling. Only the PCA filters require any computation from data, making training
+  trivially fast — roughly 30 minutes versus 6 hours for a comparable two-stage CNN
+  on 100,000 images.'
+counterfactual: Collapsing the two cascaded PCA stages into a single stage with L1·L2
+  filters of combined receptive field size degrades performance in most cases, because
+  the two-stage low-rank factorization reduces over-fitting risk and captures richer
+  hierarchical structure. Without mean removal before PCA, the filters fail to capture
+  major data variations and performance drops significantly.
 enabling_conditions:
-- PCA filters capture leading directions of variation from training patches without any gradient-based
-  optimization
-- Binary hashing and block histograms provide sufficient invariance and robustness without intermediate
-  nonlinearities
-- Two-stage cascaded architecture with low-rank factorization outperforms a single equivalent-receptive-field
-  stage
-- Mean removal from patches before PCA is essential for capturing meaningful variation directions
+- PCA filters capture leading directions of variation from training patches without
+  any gradient-based optimization
+- Binary hashing and block histograms provide sufficient invariance and robustness
+  without intermediate nonlinearities
+- Two-stage cascaded architecture with low-rank factorization outperforms a single
+  equivalent-receptive-field stage
+- Mean removal from patches before PCA is essential for capturing meaningful variation
+  directions
 problem_structure:
-  objects: Overlapping image patches of size k1×k2 extracted from training images, patch covariance matrices
-    XX^T, principal eigenvectors reshaped into convolution kernels, binary hash maps, and block-wise histogram
-    feature vectors.
-  unknown: A feature representation (filter bank plus encoding) that maps raw images to class-discriminative
-    descriptors competitive with or exceeding deep ConvNet features.
-  constraints: Filters must be derived from data without SGD or backpropagation; the architecture must
-    remain fully linear prior to the output layer; zero-padding preserves spatial dimensions across stages;
-    block histograms enforce local translation invariance.
-  objective: Maximize classification accuracy across diverse visual tasks (face recognition, digits, texture,
-    objects) while minimizing training complexity and architectural hyperparameter tuning.
-  regime: Supervised learning on medium-scale image datasets (tens of thousands of images, e.g., 100,000
-    images of 80×60 pixels) with moderate intra-class variability from illumination, pose, and corruption.
-  invariants: The cascaded linear-plus-histogram pipeline is invariant to local translations within each
-    histogram block; PCA filters are invariant to the ordering of training patches; the binary hashing
-    quantization is invariant to monotonic rescaling of each stage output.
+  objects: Overlapping image patches of size k1×k2 extracted from training images,
+    patch covariance matrices XX^T, principal eigenvectors reshaped into convolution
+    kernels, binary hash maps, and block-wise histogram feature vectors.
+  unknown: A feature representation (filter bank plus encoding) that maps raw images
+    to class-discriminative descriptors competitive with or exceeding deep ConvNet
+    features.
+  constraints: Filters must be derived from data without SGD or backpropagation; the
+    architecture must remain fully linear prior to the output layer; zero-padding
+    preserves spatial dimensions across stages; block histograms enforce local translation
+    invariance.
+  objective: Maximize classification accuracy across diverse visual tasks (face recognition,
+    digits, texture, objects) while minimizing training complexity and architectural
+    hyperparameter tuning.
+  regime: Supervised learning on medium-scale image datasets (tens of thousands of
+    images, e.g., 100,000 images of 80×60 pixels) with moderate intra-class variability
+    from illumination, pose, and corruption.
+  invariants: The cascaded linear-plus-histogram pipeline is invariant to local translations
+    within each histogram block; PCA filters are invariant to the ordering of training
+    patches; the binary hashing quantization is invariant to monotonic rescaling of
+    each stage output.
 failed_attempts:
 - approach: Deep Convolutional Networks (ConvNets) with SGD-tuned filters
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Training a two-stage CNN on roughly 100,000 images of 80×60 pixels took 6 hours excluding
-    fine-tuning, and each stage required careful tuning of convolution, nonlinearity, and pooling components
-    with success justified only empirically without mathematical grounding.
+  why_it_failed: Training a two-stage CNN on roughly 100,000 images of 80×60 pixels
+    took 6 hours excluding fine-tuning, and each stage required careful tuning of
+    convolution, nonlinearity, and pooling components with success justified only
+    empirically without mathematical grounding.
   span: s:004
 - approach: Wavelet Scattering Network (ScatNet) with fixed wavelet filters
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: ScatNet's prefixed wavelet filters could not adapt to data with significant illumination
-    change or corruption, causing it to fail on face recognition tasks where such variability dominates
-    intra-class differences.
+  why_it_failed: ScatNet's prefixed wavelet filters could not adapt to data with significant
+    illumination change or corruption, causing it to fail on face recognition tasks
+    where such variability dominates intra-class differences.
   span: s:005
 - approach: Hand-crafted low-level features (Gabor, LBP, SIFT, HOG)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Each hand-crafted feature required bespoke domain knowledge tailored to a specific task
-    and could not transfer across datasets without complete redesign, making them impractical as general-purpose
-    image classifiers.
+  why_it_failed: Each hand-crafted feature required bespoke domain knowledge tailored
+    to a specific task and could not transfer across datasets without complete redesign,
+    making them impractical as general-purpose image classifiers.
   span: s:003
 - approach: LDANet (LDA-learned discriminative filters)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Incorporating class labels via LDA filters did not improve results over unsupervised
-    PCA filters, suggesting the bottleneck is the linear-plus-histogram architecture's inherent expressiveness
-    ceiling rather than filter discriminability.
+  why_it_failed: Incorporating class labels via LDA filters did not improve results
+    over unsupervised PCA filters, suggesting the bottleneck is the linear-plus-histogram
+    architecture's inherent expressiveness ceiling rather than filter discriminability.
   span: s:042
 operator_interface:
   requires:
   - Input representable as overlapping local patches of bounded dimension
   - Training patches available to compute empirical second-order statistics (covariance)
-  - Downstream classifier capable of consuming high-dimensional histogram feature vectors
+  - Downstream classifier capable of consuming high-dimensional histogram feature
+    vectors
   produces:
-  - Fixed, data-adaptive hierarchical feature representation without gradient-based optimization
+  - Fixed, data-adaptive hierarchical feature representation without gradient-based
+    optimization
   - Translation-invariant block-histogram descriptor of configurable dimensionality
   conflicts_with:
-  - Tasks requiring discriminative (class-conditional) filter learning beyond second-order statistics
-  - Tasks where intra-class variability demands nonlinear inter-stage transformations beyond binary hashing
+  - Tasks requiring discriminative (class-conditional) filter learning beyond second-order
+    statistics
+  - Tasks where intra-class variability demands nonlinear inter-stage transformations
+    beyond binary hashing
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Replace iteratively-optimized nonlinear feature extractors with cascaded unsupervised
-    low-rank projections (principal eigenvectors of empirical patch covariance), followed by threshold-based
-    binarization and block-wise histogram aggregation, yielding a fixed deep feature pipeline with zero
-    gradient-based training.
+  abstract_form: 'Replace iteratively-optimized nonlinear feature extractors with
+    cascaded unsupervised low-rank projections (principal eigenvectors of empirical
+    patch covariance), followed by threshold-based binarization and block-wise histogram
+    aggregation, yielding a fixed deep feature pipeline with zero gradient-based training.
 
     '
-  before_state: 'A multi-stage feature extraction pipeline where each stage requires expensive iterative
-    optimization (e.g., SGD) to learn nonlinear filters, with no guarantee of convergence or mathematical
-    tractability, and where fixed-filter alternatives lack adaptability to data-specific variation.
+  before_state: 'A multi-stage feature extraction pipeline where each stage requires
+    expensive iterative optimization (e.g., SGD) to learn nonlinear filters, with
+    no guarantee of convergence or mathematical tractability, and where fixed-filter
+    alternatives lack adaptability to data-specific variation.
 
     '
-  obstacle: 'The gap between expensive, opaque iterative deep learning (requiring hours of gradient-based
-    optimization with empirical-only justification) and cheap but inflexible fixed-filter approaches (whose
-    predetermined basis cannot adapt to data-specific dominant variation directions).
+  obstacle: 'The gap between expensive, opaque iterative deep learning (requiring
+    hours of gradient-based optimization with empirical-only justification) and cheap
+    but inflexible fixed-filter approaches (whose predetermined basis cannot adapt
+    to data-specific dominant variation directions).
 
     '
-  transformation: '(1) Extract overlapping local patches from input; (2) compute empirical covariance
-    matrix of mean-removed patches; (3) project onto top-L principal eigenvectors (low-rank spectral projection)
-    to obtain fixed filters; (4) repeat on convolved outputs for a second cascade stage; (5) apply Heaviside
-    thresholding to binarize responses; (6) aggregate into block-wise histograms for translation-invariant
+  transformation: '(1) Extract overlapping local patches from input; (2) compute empirical
+    covariance matrix of mean-removed patches; (3) project onto top-L principal eigenvectors
+    (low-rank spectral projection) to obtain fixed filters; (4) repeat on convolved
+    outputs for a second cascade stage; (5) apply Heaviside thresholding to binarize
+    responses; (6) aggregate into block-wise histograms for translation-invariant
     representation.
 
     '
-  invariant_exploited: 'The spectral theorem guarantees that the top-L eigenvectors of the empirical covariance
-    matrix XX^T span the dominant directions of variance in the patch distribution, capturing the most
-    statistically significant structure without any class-label or gradient information; cascading two
-    low-rank stages approximates a higher-rank single-stage projection while reducing overfitting risk
-    through factorization.
+  invariant_exploited: 'The spectral theorem guarantees that the top-L eigenvectors
+    of the empirical covariance matrix XX^T span the dominant directions of variance
+    in the patch distribution, capturing the most statistically significant structure
+    without any class-label or gradient information; cascading two low-rank stages
+    approximates a higher-rank single-stage projection while reducing overfitting
+    risk through factorization.
 
     '
-  cost_paid: 'Filters are restricted to second-order (unsupervised) statistics and cannot capture higher-order
-    or class-conditional discriminative structure; the Heaviside thresholding discards magnitude information;
-    the fixed linear cascade has an inherent expressiveness ceiling that cannot be overcome by adding
-    inter-stage nonlinearities or discriminative (LDA) filters.
+  cost_paid: 'Filters are restricted to second-order (unsupervised) statistics and
+    cannot capture higher-order or class-conditional discriminative structure; the
+    Heaviside thresholding discards magnitude information; the fixed linear cascade
+    has an inherent expressiveness ceiling that cannot be overcome by adding inter-stage
+    nonlinearities or discriminative (LDA) filters.
 
     '
   preconditions:
   - Input decomposable into local patches of fixed dimension k1 x k2
-  - Sufficient training patches to estimate a stable empirical covariance matrix (n >> p)
-  - Dominant variance directions in patches are informative for the downstream task (not nuisance-dominated)
-  - Downstream classifier can handle high-dimensional histogram feature vectors (dimension B * 2^{L2}
-    per stage-1 filter)
+  - Sufficient training patches to estimate a stable empirical covariance matrix (n
+    >> p)
+  - Dominant variance directions in patches are informative for the downstream task
+    (not nuisance-dominated)
+  - Downstream classifier can handle high-dimensional histogram feature vectors (dimension
+    B * 2^{L2} per stage-1 filter)
   failure_modes:
-  - Task requires discriminative features beyond second-order statistics (e.g., class-conditional structure
-    not captured by PCA)
-  - Intra-class variability is so large that dominant variance directions encode nuisance variation rather
-    than task-relevant signal
-  - Single-stage low-rank projection is insufficient and cascading does not help because the task requires
-    genuinely nonlinear inter-stage interactions
-  - Patch covariance matrix is ill-conditioned or under-determined (too few patches relative to patch
-    dimension)
+  - Task requires discriminative features beyond second-order statistics (e.g., class-conditional
+    structure not captured by PCA)
+  - Intra-class variability is so large that dominant variance directions encode nuisance
+    variation rather than task-relevant signal
+  - Single-stage low-rank projection is insufficient and cascading does not help because
+    the task requires genuinely nonlinear inter-stage interactions
+  - Patch covariance matrix is ill-conditioned or under-determined (too few patches
+    relative to patch dimension)
 sources:
 - id: ARXIV-1404.3606
   title: 'PCANet: A Simple Deep Learning Baseline for Image Classification?'
@@ -184,6 +205,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

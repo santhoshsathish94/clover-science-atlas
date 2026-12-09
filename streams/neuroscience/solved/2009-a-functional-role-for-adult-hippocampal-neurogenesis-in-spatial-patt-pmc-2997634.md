@@ -12,141 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: bd5b6e20a3f6c2d374a5503283f70ebc26af7015ad655eb7f8744d7dd2828f8a
-one_sentence_insight: Adult-born newborn neurons in the dentate gyrus are specifically required for spatial
-  pattern separation, and their loss impairs discrimination only when stimuli are closely spaced.
-the_trick: The authors used two independent neurogenesis-ablation methods (focal X-irradiation and lentiviral
-  dominant-negative Wnt) and tested mice on two distinct behavioral paradigms (radial arm maze and touch
-  screen), systematically varying spatial separation between stimuli to isolate pattern separation as
-  the specific deficit. By parametrically controlling stimulus similarity, they could demonstrate that
-  the impairment vanishes at high separation, proving the deficit is specific to orthogonalization of
-  similar inputs rather than a general hippocampal memory loss.
-counterfactual: Without varying spatial separation as a parameter, the impairment from neurogenesis ablation
-  would have appeared as a general hippocampal memory deficit, masking the specific role of newborn neurons
-  in orthogonalizing similar inputs. Prior studies using widely separated stimuli would have shown no
-  DG-specific deficit because CA3 could compensate.
+one_sentence_insight: Adult-born newborn neurons in the dentate gyrus are specifically
+  required for spatial pattern separation, and their loss impairs discrimination only
+  when stimuli are closely spaced.
+the_trick: The authors used two independent neurogenesis-ablation methods (focal X-irradiation
+  and lentiviral dominant-negative Wnt) and tested mice on two distinct behavioral
+  paradigms (radial arm maze and touch screen), systematically varying spatial separation
+  between stimuli to isolate pattern separation as the specific deficit. By parametrically
+  controlling stimulus similarity, they could demonstrate that the impairment vanishes
+  at high separation, proving the deficit is specific to orthogonalization of similar
+  inputs rather than a general hippocampal memory loss.
+counterfactual: Without varying spatial separation as a parameter, the impairment
+  from neurogenesis ablation would have appeared as a general hippocampal memory deficit,
+  masking the specific role of newborn neurons in orthogonalizing similar inputs.
+  Prior studies using widely separated stimuli would have shown no DG-specific deficit
+  because CA3 could compensate.
 enabling_conditions:
-- Two independent neurogenesis-ablation methods (focal X-irradiation and lentiviral dnWnt) converging
-  on the same selective deficit pattern
-- Behavioral paradigms (DNMP radial arm maze and touch screen) that parametrically vary spatial separation
-  between sample and target stimuli
-- Elimination of odor cues via apparatus rotation between sample and choice phases to force reliance on
-  spatial pattern separation
-- Confirmation of intact associative learning (object-place PAL task) to rule out global hippocampal deficits
+- Two independent neurogenesis-ablation methods (focal X-irradiation and lentiviral
+  dnWnt) converging on the same selective deficit pattern
+- Behavioral paradigms (DNMP radial arm maze and touch screen) that parametrically
+  vary spatial separation between sample and target stimuli
+- Elimination of odor cues via apparatus rotation between sample and choice phases
+  to force reliance on spatial pattern separation
+- Confirmation of intact associative learning (object-place PAL task) to rule out
+  global hippocampal deficits
 - Histological verification of neurogenesis reduction in both ablation cohorts
 problem_structure:
-  objects: Adult-born dentate granule neurons, entorhinal cortical inputs, CA3 recurrent network, spatial
-    memory representations, and behavioral discrimination performance across stimulus pairs.
-  unknown: The specific computational function of adult hippocampal neurogenesis—whether newborn neurons
-    are necessary for pattern separation (orthogonalization of similar inputs) versus general hippocampal
-    memory formation.
-  constraints: CA3 can disambiguate widely separated spatial inputs via direct entorhinal input, so any
-    DG-specific contribution is masked at high separations. Odor cues must be eliminated to prevent non-spatial
-    strategies. Neurogenesis ablation must be specific enough to avoid collateral damage to existing circuitry.
-  objective: 'Demonstrate that neurogenesis ablation produces a selective, interaction-dependent impairment:
-    performance drops only at low spatial separation (high pattern-separation demand) while remaining
-    intact at high separation and for non-spatial associative tasks.'
-  regime: In vivo rodent hippocampal circuitry operating at the boundary between pattern separation (low
-    separation, DG-dependent) and pattern completion or direct CA3 routing (high separation, DG-independent).
-  invariants: Object-place associative learning (PAL task) remains intact after neurogenesis ablation,
-    confirming that the deficit is specific to spatial pattern separation and not a general hippocampal
-    memory impairment. The interaction effect (difference-in-differences across separation levels) is
-    the invariant signature of the deficit.
+  objects: Adult-born dentate granule neurons, entorhinal cortical inputs, CA3 recurrent
+    network, spatial memory representations, and behavioral discrimination performance
+    across stimulus pairs.
+  unknown: The specific computational function of adult hippocampal neurogenesis—whether
+    newborn neurons are necessary for pattern separation (orthogonalization of similar
+    inputs) versus general hippocampal memory formation.
+  constraints: CA3 can disambiguate widely separated spatial inputs via direct entorhinal
+    input, so any DG-specific contribution is masked at high separations. Odor cues
+    must be eliminated to prevent non-spatial strategies. Neurogenesis ablation must
+    be specific enough to avoid collateral damage to existing circuitry.
+  objective: 'Demonstrate that neurogenesis ablation produces a selective, interaction-dependent
+    impairment: performance drops only at low spatial separation (high pattern-separation
+    demand) while remaining intact at high separation and for non-spatial associative
+    tasks.'
+  regime: In vivo rodent hippocampal circuitry operating at the boundary between pattern
+    separation (low separation, DG-dependent) and pattern completion or direct CA3
+    routing (high separation, DG-independent).
+  invariants: Object-place associative learning (PAL task) remains intact after neurogenesis
+    ablation, confirming that the deficit is specific to spatial pattern separation
+    and not a general hippocampal memory impairment. The interaction effect (difference-in-differences
+    across separation levels) is the invariant signature of the deficit.
 failed_attempts:
-- approach: Standard hippocampal tasks using widely separated stimuli to probe DG function after neurogenesis
-    ablation
+- approach: Standard hippocampal tasks using widely separated stimuli to probe DG
+    function after neurogenesis ablation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Regions outside the DG, particularly CA3 via direct entorhinal cortex input, are sufficient
-    to disambiguate memories for widely separated spatial inputs, so any DG-specific contribution from
-    newborn neurons was completely masked and could not be identified.
+  why_it_failed: Regions outside the DG, particularly CA3 via direct entorhinal cortex
+    input, are sufficient to disambiguate memories for widely separated spatial inputs,
+    so any DG-specific contribution from newborn neurons was completely masked and
+    could not be identified.
   span: s:014
-- approach: Prior neurogenesis-ablation studies that did not parametrically vary spatial separation between
-    stimuli
+- approach: Prior neurogenesis-ablation studies that did not parametrically vary spatial
+    separation between stimuli
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without explicitly treating spatial separation as a critical experimental parameter,
-    variable and contradictory results could not be explained because the subtle pattern-separation-specific
-    deficit was confounded with general hippocampal memory function.
+  why_it_failed: Without explicitly treating spatial separation as a critical experimental
+    parameter, variable and contradictory results could not be explained because the
+    subtle pattern-separation-specific deficit was confounded with general hippocampal
+    memory function.
   span: s:014
-- approach: Behavioral assays not sensitive enough to reveal subtle deficits tied specifically to pattern
-    separation
+- approach: Behavioral assays not sensitive enough to reveal subtle deficits tied
+    specifically to pattern separation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The limited availability of behavioral assays probing pattern separation meant that the
-    subtle contribution of newborn neurons remained invisible against the noise of general hippocampal
-    function, preventing identification of their specific computational role.
+  why_it_failed: The limited availability of behavioral assays probing pattern separation
+    meant that the subtle contribution of newborn neurons remained invisible against
+    the noise of general hippocampal function, preventing identification of their
+    specific computational role.
   span: s:006
 operator_interface:
   requires:
-  - A system with at least two functionally distinct subsystems capable of handling the same task class
-  - A continuous or ordinal parameter along which task difficulty varies non-uniformly across subsystems
-  - An independent ablation mechanism for each subsystem whose off-target effects are characterizable
+  - A system with at least two functionally distinct subsystems capable of handling
+    the same task class
+  - A continuous or ordinal parameter along which task difficulty varies non-uniformly
+    across subsystems
+  - An independent ablation mechanism for each subsystem whose off-target effects
+    are characterizable
   - A baseline task condition where all subsystems are intact and perform equivalently
   produces:
-  - A selective interaction effect (difference-in-differences) isolating the subsystem uniquely responsible
-    for performance at the hard end of the parameter
-  - Confirmation that the subsystem is dispensable at the easy end of the parameter (no deficit)
-  - A lower-bound threshold estimate for the subsystem's contribution (fractional ablation vs. full ablation
-    equivalence)
+  - A selective interaction effect (difference-in-differences) isolating the subsystem
+    uniquely responsible for performance at the hard end of the parameter
+  - Confirmation that the subsystem is dispensable at the easy end of the parameter
+    (no deficit)
+  - A lower-bound threshold estimate for the subsystem's contribution (fractional
+    ablation vs. full ablation equivalence)
   conflicts_with:
-  - When the parameter range does not include a regime where one subsystem alone suffices, the interaction
-    is unidentifiable
-  - When ablation methods have overlapping off-target effects that confound the subsystem-specific deficit
-  - When the task cannot be decomposed along the critical parameter, yielding only a global deficit indistinguishable
-    from general impairment
+  - When the parameter range does not include a regime where one subsystem alone suffices,
+    the interaction is unidentifiable
+  - When ablation methods have overlapping off-target effects that confound the subsystem-specific
+    deficit
+  - When the task cannot be decomposed along the critical parameter, yielding only
+    a global deficit indistinguishable from general impairment
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Isolate the unique contribution of a specific subsystem by ablating it independently
-    and measuring performance across a graded difficulty parameter, exploiting the interaction (difference-in-differences)
-    between ablation effect and parameter level to cancel out shared-subsystem contributions that operate
+  abstract_form: 'Isolate the unique contribution of a specific subsystem by ablating
+    it independently and measuring performance across a graded difficulty parameter,
+    exploiting the interaction (difference-in-differences) between ablation effect
+    and parameter level to cancel out shared-subsystem contributions that operate
     uniformly across all difficulty levels.
 
     '
-  before_state: 'A multi-subsystem processing architecture where multiple subsystems can handle the same
-    task, producing a composite performance signal that conflates each subsystem''s contribution; no single
-    subsystem''s role is individually identifiable from aggregate performance alone.
+  before_state: 'A multi-subsystem processing architecture where multiple subsystems
+    can handle the same task, producing a composite performance signal that conflates
+    each subsystem''s contribution; no single subsystem''s role is individually identifiable
+    from aggregate performance alone.
 
     '
-  obstacle: 'Redundant subsystems compensate for each other at easy task levels, masking the unique contribution
-    of any single subsystem; without a parameter that selectively stresses one subsystem beyond the compensation
-    capacity of the others, ablation yields only a global deficit indistinguishable from general impairment.
+  obstacle: 'Redundant subsystems compensate for each other at easy task levels, masking
+    the unique contribution of any single subsystem; without a parameter that selectively
+    stresses one subsystem beyond the compensation capacity of the others, ablation
+    yields only a global deficit indistinguishable from general impairment.
 
     '
-  transformation: '(1) Identify a continuous difficulty parameter along which subsystem redundancy breaks
-    down at one end but not the other. (2) Ablate the target subsystem via an independent mechanism. (3)
-    Measure performance at both ends of the parameter. (4) Compute the interaction: deficit at hard level
-    minus deficit at easy level. A nonzero interaction orthogonalizes the target subsystem''s contribution
-    from shared-subsystem contributions, which cancel in the difference.
+  transformation: '(1) Identify a continuous difficulty parameter along which subsystem
+    redundancy breaks down at one end but not the other. (2) Ablate the target subsystem
+    via an independent mechanism. (3) Measure performance at both ends of the parameter.
+    (4) Compute the interaction: deficit at hard level minus deficit at easy level.
+    A nonzero interaction orthogonalizes the target subsystem''s contribution from
+    shared-subsystem contributions, which cancel in the difference.
 
     '
-  invariant_exploited: 'The additive decomposition of performance into a shared baseline (handled by redundant
-    subsystems, invariant to ablation) and a subsystem-specific component (active only at the hard end
-    of the parameter). The difference-in-differences cancels the shared baseline, exploiting linearity
-    of the interaction to isolate the unique term.
+  invariant_exploited: 'The additive decomposition of performance into a shared baseline
+    (handled by redundant subsystems, invariant to ablation) and a subsystem-specific
+    component (active only at the hard end of the parameter). The difference-in-differences
+    cancels the shared baseline, exploiting linearity of the interaction to isolate
+    the unique term.
 
     '
-  cost_paid: 'Requires two independent ablation methods to rule out off-target confounds; requires a task
-    parameter with known differential sensitivity across subsystems; requires a control task confirming
-    that general capacity is intact after ablation; fractional ablation may underestimate or overestimate
-    the true threshold depending on the ablation method''s completeness.
+  cost_paid: 'Requires two independent ablation methods to rule out off-target confounds;
+    requires a task parameter with known differential sensitivity across subsystems;
+    requires a control task confirming that general capacity is intact after ablation;
+    fractional ablation may underestimate or overestimate the true threshold depending
+    on the ablation method''s completeness.
 
     '
   preconditions:
-  - At least two subsystems with partially overlapping but not identical functional coverage of the task
-  - A task parameter (continuous or ordinal) that varies the degree of subsystem redundancy, creating
-    a regime where one subsystem is uniquely required
-  - An ablation technique with characterized specificity (minimal off-target effects) and a complementary
-    second technique for replication
-  - A control task or condition that verifies general processing capacity is preserved after ablation
+  - At least two subsystems with partially overlapping but not identical functional
+    coverage of the task
+  - A task parameter (continuous or ordinal) that varies the degree of subsystem redundancy,
+    creating a regime where one subsystem is uniquely required
+  - An ablation technique with characterized specificity (minimal off-target effects)
+    and a complementary second technique for replication
+  - A control task or condition that verifies general processing capacity is preserved
+    after ablation
   failure_modes:
-  - If the parameter range does not include a regime where redundancy breaks down, both ablated and intact
-    groups perform identically at all levels, yielding a zero interaction and no identification
-  - If the ablation has broad off-target effects that impair the shared baseline, the easy-level deficit
-    is nonzero and the interaction is confounded
-  - If the subsystems are fully redundant across all parameter values, no interaction can be elicited
-    regardless of ablation completeness
-  - If the threshold for behavioral significance is nonlinear (e.g., a sharp cliff), fractional ablation
-    may produce a misleadingly small effect that does not scale linearly to full ablation
+  - If the parameter range does not include a regime where redundancy breaks down,
+    both ablated and intact groups perform identically at all levels, yielding a zero
+    interaction and no identification
+  - If the ablation has broad off-target effects that impair the shared baseline,
+    the easy-level deficit is nonzero and the interaction is confounded
+  - If the subsystems are fully redundant across all parameter values, no interaction
+    can be elicited regardless of ablation completeness
+  - If the threshold for behavioral significance is nonlinear (e.g., a sharp cliff),
+    fractional ablation may produce a misleadingly small effect that does not scale
+    linearly to full ablation
 sources:
 - id: PMC-2997634
   title: A Functional Role for Adult Hippocampal Neurogenesis in Spatial Pattern Separation
@@ -189,6 +215,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

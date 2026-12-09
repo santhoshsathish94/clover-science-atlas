@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2203.09862
 kind: solved_problem
-title: Finite-sample analysis of identification of switched linear systems with arbitrary or restricted
-  switching
+title: Finite-sample analysis of identification of switched linear systems with arbitrary
+  or restricted switching
 year: 2022
 streams:
 - engineering
@@ -13,137 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: e2fe197b14a02171e55f91af775f63351f6d663ddb35963e510c3f9429646cd7
-one_sentence_insight: Least-squares estimation error for switched linear systems scales logarithmically
-  with switching parameters when all modes are stable but grows linearly when unstable modes are present.
-the_trick: Decompose the switched least-squares error into a mode-specific Gramian whose spectral properties
-  can be bounded independently of the particular switching sequence realization. Then combine these data-independent
-  Gramian upper bounds with a preliminary finite-sample least-squares bound to produce switching-parameter-aware
+one_sentence_insight: Least-squares estimation error for switched linear systems scales
+  logarithmically with switching parameters when all modes are stable but grows linearly
+  when unstable modes are present.
+the_trick: Decompose the switched least-squares error into a mode-specific Gramian
+  whose spectral properties can be bounded independently of the particular switching
+  sequence realization. Then combine these data-independent Gramian upper bounds with
+  a preliminary finite-sample least-squares bound to produce switching-parameter-aware
   error guarantees.
-counterfactual: Without data-independent Gramian bounds, the error bound would depend on the specific
-  switching sequence realization and could not reveal how switching parameters like dwell time or average
-  dwell time influence estimation quality.
+counterfactual: Without data-independent Gramian bounds, the error bound would depend
+  on the specific switching sequence realization and could not reveal how switching
+  parameters like dwell time or average dwell time influence estimation quality.
 enabling_conditions:
 - States are fully measured (not output-only)
 - Switching signal is known at each time step
 - Each mode's dynamics matrix is finite-dimensional and linear
 - Noise is additive and sub-Gaussian (or at least has bounded second moment)
-- Switching signal belongs to a structured class (arbitrary with stability horizon, minimum dwell time,
-  or average dwell time)
+- Switching signal belongs to a structured class (arbitrary with stability horizon,
+  minimum dwell time, or average dwell time)
 problem_structure:
-  objects: Switched linear system with M modes, each described by a matrix A_i in R^{n×n}, evolving as
-    x_{t+1} = A_{w_t} x_t + e_t under a deterministic switching signal w_t. The key object is the mode-specific
-    Gramian Γ_T = sum of outer products of propagated noise terms, which captures the energy accumulated
-    along a switching sequence.
-  unknown: The system matrices A_i for each mode, estimated via least squares from measured state trajectories
-    and a known switching signal, together with a high-probability finite-sample error bound on ||Â_i
-    - A_i||_2.
-  constraints: The Gramian Γ_{N_i} for each mode depends on the entire switching sequence, not just that
-    mode's dynamics, so any bound must hold uniformly over all switching realizations within a given structural
-    class (arbitrary with stability horizon m, minimum dwell time τ*, or average dwell time τ_a with ratio
-    constraints).
-  objective: A high-probability finite-sample upper bound on the spectral-norm estimation error ||Â_i
-    - A_i||_2 that explicitly reveals the scaling with switching parameters (dwell time, average dwell
-    time, stability horizon) and sample count.
-  regime: Finite-sample regime with T total time steps, where each mode i receives |T_i| samples. The
-    bound must hold for any T above a minimum threshold and for any switching realization within the specified
-    structural class.
-  invariants: The trace and maximum eigenvalue of the Gramian Γ_T are the critical quantities; their growth
-    rate with respect to T and switching parameters is the invariant that determines whether the error
-    bound scales logarithmically (stable modes) or linearly (unstable modes present).
+  objects: Switched linear system with M modes, each described by a matrix A_i in
+    R^{n×n}, evolving as x_{t+1} = A_{w_t} x_t + e_t under a deterministic switching
+    signal w_t. The key object is the mode-specific Gramian Γ_T = sum of outer products
+    of propagated noise terms, which captures the energy accumulated along a switching
+    sequence.
+  unknown: The system matrices A_i for each mode, estimated via least squares from
+    measured state trajectories and a known switching signal, together with a high-probability
+    finite-sample error bound on ||Â_i - A_i||_2.
+  constraints: The Gramian Γ_{N_i} for each mode depends on the entire switching sequence,
+    not just that mode's dynamics, so any bound must hold uniformly over all switching
+    realizations within a given structural class (arbitrary with stability horizon
+    m, minimum dwell time τ*, or average dwell time τ_a with ratio constraints).
+  objective: A high-probability finite-sample upper bound on the spectral-norm estimation
+    error ||Â_i - A_i||_2 that explicitly reveals the scaling with switching parameters
+    (dwell time, average dwell time, stability horizon) and sample count.
+  regime: Finite-sample regime with T total time steps, where each mode i receives
+    |T_i| samples. The bound must hold for any T above a minimum threshold and for
+    any switching realization within the specified structural class.
+  invariants: The trace and maximum eigenvalue of the Gramian Γ_T are the critical
+    quantities; their growth rate with respect to T and switching parameters is the
+    invariant that determines whether the error bound scales logarithmically (stable
+    modes) or linearly (unstable modes present).
 failed_attempts:
 - approach: Asymptotic analysis of switched least-squares estimation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior finite-sample analyses for switched systems were either asymptotic (valid only
-    as data length approaches infinity) or required sub-sampling and knowledge of the unknown noise covariance,
-    making them inapplicable to finite-sample guarantees.
+  why_it_failed: Prior finite-sample analyses for switched systems were either asymptotic
+    (valid only as data length approaches infinity) or required sub-sampling and knowledge
+    of the unknown noise covariance, making them inapplicable to finite-sample guarantees.
   span: s:004
 - approach: Stochastic switching signal models (i.i.d. or Markov chain)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: All prior works modeled the switching signal as a stochastic process (i.i.d. or Markov
-    chain), which fails when switching is an external input or caused by state-space partitioning, leaving
-    deterministic switching classes unaddressed.
+  why_it_failed: All prior works modeled the switching signal as a stochastic process
+    (i.i.d. or Markov chain), which fails when switching is an external input or caused
+    by state-space partitioning, leaving deterministic switching classes unaddressed.
   span: s:004
-- approach: Direct extension of finite-sample linear system identification bounds to switched systems
+- approach: Direct extension of finite-sample linear system identification bounds
+    to switched systems
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The direct extension produces a preliminary bound containing the Gramian Γ_{N_i}, which
-    depends on the measured switching sequence and thus is not data-independent; without bounding λ_max(Γ_T)
-    independently of the switching realization, one cannot extract how switching parameters influence
-    the error bound.
+  why_it_failed: The direct extension produces a preliminary bound containing the
+    Gramian Γ_{N_i}, which depends on the measured switching sequence and thus is
+    not data-independent; without bounding λ_max(Γ_T) independently of the switching
+    realization, one cannot extract how switching parameters influence the error bound.
   span: s:006
 operator_interface:
   requires:
-  - A composite system whose state transition is piecewise-determined by a finite set of linear modes
-  - A known or deterministically constrained switching signal satisfying one of three structural classes
-    (stability horizon, minimum dwell time, or average dwell time with ratio constraint)
-  - Each mode's spectral radius bounded or characterizable (Schur stable or with quantified instability
-    growth)
+  - A composite system whose state transition is piecewise-determined by a finite
+    set of linear modes
+  - A known or deterministically constrained switching signal satisfying one of three
+    structural classes (stability horizon, minimum dwell time, or average dwell time
+    with ratio constraint)
+  - Each mode's spectral radius bounded or characterizable (Schur stable or with quantified
+    instability growth)
   - Measured state trajectories available (not output-only)
   produces:
-  - A data-independent finite-sample upper bound on the estimation error of each mode's transition matrix,
-    expressed as a function of switching-strategy parameters and sample count
-  - A data-independent upper bound on the maximum eigenvalue of the mode-specific Gramian, decoupled from
-    the switching realization
+  - A data-independent finite-sample upper bound on the estimation error of each mode's
+    transition matrix, expressed as a function of switching-strategy parameters and
+    sample count
+  - A data-independent upper bound on the maximum eigenvalue of the mode-specific
+    Gramian, decoupled from the switching realization
   conflicts_with:
-  - Switching signal is stochastic or unknown (the Gramian bound requires deterministic structural constraints)
-  - Unstable modes dominate without sufficient average dwell time to maintain sub-linear Gramian growth
-  - Per-mode sample count falls below the minimum threshold dictated by the Gramian trace bound
+  - Switching signal is stochastic or unknown (the Gramian bound requires deterministic
+    structural constraints)
+  - Unstable modes dominate without sufficient average dwell time to maintain sub-linear
+    Gramian growth
+  - Per-mode sample count falls below the minimum threshold dictated by the Gramian
+    trace bound
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a composite estimation error over a piecewise-switching process into per-component
-    Gramian sub-problems, then bound each sub-problem''s spectral norm independently of the switching
-    realization by partitioning the time axis into structural blocks and exploiting per-block contraction
-    or controlled growth.
+  abstract_form: 'Decompose a composite estimation error over a piecewise-switching
+    process into per-component Gramian sub-problems, then bound each sub-problem''s
+    spectral norm independently of the switching realization by partitioning the time
+    axis into structural blocks and exploiting per-block contraction or controlled
+    growth.
 
     '
-  before_state: 'A preliminary estimation error bound whose tightness depends on a Gramian matrix that
-    is a function of the entire observed switching sequence, making it data-dependent and unable to reveal
-    how switching-strategy parameters influence accuracy.
+  before_state: 'A preliminary estimation error bound whose tightness depends on a
+    Gramian matrix that is a function of the entire observed switching sequence, making
+    it data-dependent and unable to reveal how switching-strategy parameters influence
+    accuracy.
 
     '
-  obstacle: 'The Gramian of a piecewise-switching process couples all mode transitions into a single matrix
-    product whose spectral norm cannot be bounded without knowledge of the specific switching realization,
-    preventing extraction of parameter-dependent error guarantees.
+  obstacle: 'The Gramian of a piecewise-switching process couples all mode transitions
+    into a single matrix product whose spectral norm cannot be bounded without knowledge
+    of the specific switching realization, preventing extraction of parameter-dependent
+    error guarantees.
 
     '
-  transformation: 'Partition the time axis into blocks aligned with the structural constraints of the
-    switching class (fixed-length horizon blocks, minimum-interval blocks, or ratio-constrained blocks),
-    bound the matrix product norm within and across blocks using per-mode spectral decay or growth rates,
-    and substitute the resulting data-independent Gramian upper bound back into the preliminary error
+  transformation: 'Partition the time axis into blocks aligned with the structural
+    constraints of the switching class (fixed-length horizon blocks, minimum-interval
+    blocks, or ratio-constrained blocks), bound the matrix product norm within and
+    across blocks using per-mode spectral decay or growth rates, and substitute the
+    resulting data-independent Gramian upper bound back into the preliminary error
     bound.
 
     '
-  invariant_exploited: 'Sub-multiplicativity of the spectral norm combined with per-mode spectral radius
-    bounds: products of length-k mode matrices decay geometrically (or grow at most geometrically), so
-    the accumulated Gramian trace grows at most logarithmically or linearly in the block count, independent
-    of which specific modes are selected.
+  invariant_exploited: 'Sub-multiplicativity of the spectral norm combined with per-mode
+    spectral radius bounds: products of length-k mode matrices decay geometrically
+    (or grow at most geometrically), so the accumulated Gramian trace grows at most
+    logarithmically or linearly in the block count, independent of which specific
+    modes are selected.
 
     '
-  cost_paid: 'The bound is conservative (numerically verified to hold with slack), requires knowledge
-    of per-mode spectral parameters (spectral radius, decay constant), and degrades linearly in the block
-    count when unstable modes are present, yielding a proportionally weaker error guarantee.
+  cost_paid: 'The bound is conservative (numerically verified to hold with slack),
+    requires knowledge of per-mode spectral parameters (spectral radius, decay constant),
+    and degrades linearly in the block count when unstable modes are present, yielding
+    a proportionally weaker error guarantee.
 
     '
   preconditions:
-  - The switching signal satisfies a known structural constraint class (stability horizon m, minimum dwell
-    time tau*, or average dwell time tau_a with stable/unstable ratio r)
-  - Per-mode spectral norms or decay rates are bounded (||A_i^k|| <= c * rho^k for some c >= 1 and rho
-    < 1, or a uniform product norm bound a_max <= 1 over horizon-length windows)
-  - The per-component sample count exceeds a threshold determined by dimension, confidence level, and
-    Gramian trace
+  - The switching signal satisfies a known structural constraint class (stability
+    horizon m, minimum dwell time tau*, or average dwell time tau_a with stable/unstable
+    ratio r)
+  - Per-mode spectral norms or decay rates are bounded (||A_i^k|| <= c * rho^k for
+    some c >= 1 and rho < 1, or a uniform product norm bound a_max <= 1 over horizon-length
+    windows)
+  - The per-component sample count exceeds a threshold determined by dimension, confidence
+    level, and Gramian trace
   failure_modes:
-  - When unstable modes dominate and the ratio constraint is violated, the Gramian bound grows linearly
-    with time, rendering the error bound vacuous for long horizons
-  - When the switching signal is stochastic or unknown, the structural block partition cannot be defined
-    and the data-independent bound does not apply
-  - When per-mode sample counts are too small relative to the Gramian trace, the preliminary bound's sample-size
-    condition fails and no guarantee can be extracted
+  - When unstable modes dominate and the ratio constraint is violated, the Gramian
+    bound grows linearly with time, rendering the error bound vacuous for long horizons
+  - When the switching signal is stochastic or unknown, the structural block partition
+    cannot be defined and the data-independent bound does not apply
+  - When per-mode sample counts are too small relative to the Gramian trace, the preliminary
+    bound's sample-size condition fails and no guarantee can be extracted
 sources:
 - id: ARXIV-2203.09862
-  title: Finite-sample analysis of identification of switched linear systems with arbitrary or restricted
-    switching
+  title: Finite-sample analysis of identification of switched linear systems with
+    arbitrary or restricted switching
   url: https://arxiv.org/abs/2203.09862
 solves:
 - P-finite-sample-analysis-of-identification-of-switched-lin
@@ -187,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

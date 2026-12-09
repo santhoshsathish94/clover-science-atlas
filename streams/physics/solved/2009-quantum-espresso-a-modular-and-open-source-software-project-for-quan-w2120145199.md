@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2120145199
 kind: solved_problem
-title: 'QUANTUM ESPRESSO: a modular and open-source software project for quantum simulations of materials'
+title: 'QUANTUM ESPRESSO: a modular and open-source software project for quantum simulations
+  of materials'
 year: 2009
 streams:
 - physics
@@ -12,138 +13,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d66689523fd1c61e9051a72463c70dd3609214ba9b4acc2630fcf70dad346f99
-one_sentence_insight: The bottleneck in quantum materials simulation was organizational and architectural—scattered
-  proprietary codes with incompatible formats—rather than any single missing algorithm.
-the_trick: Build an integrated suite of interoperable modules around shared data formats, standardized
-  math libraries (BLAS, LAPACK, FFTW), and a layered MPI parallelization backbone, all released under
-  the GPL. This lets a global community co-develop, validate, and extend the code, turning isolated in-house
-  efforts into a single massively parallel platform.
-counterfactual: Without the open, modular architecture, each group would continue maintaining isolated
-  in-house codes with incompatible formats, preventing the broad community validation and rapid methodological
-  dissemination that the simulation revolution demands.
+one_sentence_insight: The bottleneck in quantum materials simulation was organizational
+  and architectural—scattered proprietary codes with incompatible formats—rather than
+  any single missing algorithm.
+the_trick: Build an integrated suite of interoperable modules around shared data formats,
+  standardized math libraries (BLAS, LAPACK, FFTW), and a layered MPI parallelization
+  backbone, all released under the GPL. This lets a global community co-develop, validate,
+  and extend the code, turning isolated in-house efforts into a single massively parallel
+  platform.
+counterfactual: Without the open, modular architecture, each group would continue
+  maintaining isolated in-house codes with incompatible formats, preventing the broad
+  community validation and rapid methodological dissemination that the simulation
+  revolution demands.
 enabling_conditions:
 - GPL licensing enabling open community co-development and validation
 - Standardized math libraries (BLAS, LAPACK, FFTW) providing portable serial performance
 - Layered MPI abstraction allowing parallelization without breaking module interfaces
 - Unified pseudopotential file format (UPF) with converters for cross-code interoperability
 - Shared input/output/work file formats enabling module communication via data files
-- Community infrastructure (qe-forge portal, training courses) sustaining contributor pipeline
+- Community infrastructure (qe-forge portal, training courses) sustaining contributor
+  pipeline
 problem_structure:
-  objects: Electronic-structure Hamiltonians expressed in plane-wave basis sets with pseudopotentials
-    (norm-conserving, ultrasoft, PAW), acting on Bloch wavefunctions in reciprocal space under periodic
-    boundary conditions.
-  unknown: Ground-state electron density, self-consistent Kohn-Sham eigenvalues, total energy, and derived
-    properties (forces, phonon spectra, molecular dynamics trajectories) for a given atomic configuration.
-  constraints: Crystal symmetry reduces Brillouin-zone sampling to the irreducible wedge; pseudopotential
-    type dictates charge-density grid refinement factor (4× for norm-conserving, 6–12× for ultrasoft);
-    periodic boundary conditions require supercell approximations for finite systems.
-  objective: Solve the Kohn-Sham eigenvalue problem self-consistently at scale, minimizing computational
-    cost while maximizing physics coverage (functionals, magnetic orders, perturbation theories) within
-    a single interoperable framework.
-  regime: Density-functional theory at the scale of hundreds to thousands of atoms in periodic cells,
-    spanning from nanoscale devices to bulk crystals, on massively parallel architectures.
-  invariants: Total electron number (charge), crystal symmetry group, and the plane-wave kinetic-energy
-    operator (diagonal in reciprocal space) remain invariant across self-consistent iterations and module
-    boundaries.
+  objects: Electronic-structure Hamiltonians expressed in plane-wave basis sets with
+    pseudopotentials (norm-conserving, ultrasoft, PAW), acting on Bloch wavefunctions
+    in reciprocal space under periodic boundary conditions.
+  unknown: Ground-state electron density, self-consistent Kohn-Sham eigenvalues, total
+    energy, and derived properties (forces, phonon spectra, molecular dynamics trajectories)
+    for a given atomic configuration.
+  constraints: Crystal symmetry reduces Brillouin-zone sampling to the irreducible
+    wedge; pseudopotential type dictates charge-density grid refinement factor (4×
+    for norm-conserving, 6–12× for ultrasoft); periodic boundary conditions require
+    supercell approximations for finite systems.
+  objective: Solve the Kohn-Sham eigenvalue problem self-consistently at scale, minimizing
+    computational cost while maximizing physics coverage (functionals, magnetic orders,
+    perturbation theories) within a single interoperable framework.
+  regime: Density-functional theory at the scale of hundreds to thousands of atoms
+    in periodic cells, spanning from nanoscale devices to bulk crystals, on massively
+    parallel architectures.
+  invariants: Total electron number (charge), crystal symmetry group, and the plane-wave
+    kinetic-energy operator (diagonal in reciprocal space) remain invariant across
+    self-consistent iterations and module boundaries.
 failed_attempts:
-- approach: Proprietary in-house development codes maintained by small groups with total software control
+- approach: Proprietary in-house development codes maintained by small groups with
+    total software control
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Individual groups could not meet the requirements of modularity, interoperability, and
-    multiscale coupling on their own, and transitioning these development codes into production tools
-    was hampered by incompatible formats and steep learning curves.
+  why_it_failed: Individual groups could not meet the requirements of modularity,
+    interoperability, and multiscale coupling on their own, and transitioning these
+    development codes into production tools was hampered by incompatible formats and
+    steep learning curves.
   span: s:011
-- approach: Commercialization model concentrating development in companies with proprietary licenses
+- approach: Commercialization model concentrating development in companies with proprietary
+    licenses
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Proprietary licensing restricted source access and usage, imposing barriers on reproducibility
-    and collaboration—core scientific values—while concentrating development in non-profit or commercial
-    entities that could not serve the full breadth of the community.
+  why_it_failed: Proprietary licensing restricted source access and usage, imposing
+    barriers on reproducibility and collaboration—core scientific values—while concentrating
+    development in non-profit or commercial entities that could not serve the full
+    breadth of the community.
   span: s:013
-- approach: Monolithic single-group codebases attempting to cover all physics methods internally
+- approach: Monolithic single-group codebases attempting to cover all physics methods
+    internally
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Complex materials problems demanded multiscale approaches combining methods of different
-    accuracy and scope, requiring software packages that could interoperate across modules and share data
-    formats—a requirement no single group could sustain alone.
+  why_it_failed: Complex materials problems demanded multiscale approaches combining
+    methods of different accuracy and scope, requiring software packages that could
+    interoperate across modules and share data formats—a requirement no single group
+    could sustain alone.
   span: s:012
 operator_interface:
   requires:
-  - A heterogeneous set of domain-specific computational methods that currently exist only as isolated,
-    incompatible, or proprietary implementations
+  - A heterogeneous set of domain-specific computational methods that currently exist
+    only as isolated, incompatible, or proprietary implementations
   - Shared data formats or schemas that can mediate inter-module communication
-  - Standardized low-level math/parallel libraries (BLAS, LAPACK, FFT, MPI) available across target architectures
+  - Standardized low-level math/parallel libraries (BLAS, LAPACK, FFT, MPI) available
+    across target architectures
   - An open license permitting community contribution, validation, and extension
   produces:
-  - A single interoperable suite where any module can consume outputs of any other module via shared file
-    formats
-  - Massively parallel scalability (thousands of processors) inherited from a thin abstraction layer without
-    per-module re-engineering
+  - A single interoperable suite where any module can consume outputs of any other
+    module via shared file formats
+  - Massively parallel scalability (thousands of processors) inherited from a thin
+    abstraction layer without per-module re-engineering
   - Community-driven validation and bug-fixing replacing single-group quality assurance
   conflicts_with:
-  - Domains where proprietary IP restrictions prevent open-source release of core algorithms
-  - Tasks requiring tight real-time coupling between modules where file-based I/O overhead is prohibitive
-  - Systems where the method diversity is too narrow to justify modular overhead (a monolith may be simpler)
+  - Domains where proprietary IP restrictions prevent open-source release of core
+    algorithms
+  - Tasks requiring tight real-time coupling between modules where file-based I/O
+    overhead is prohibitive
+  - Systems where the method diversity is too narrow to justify modular overhead (a
+    monolith may be simpler)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Unify N heterogeneous, previously isolated computational methods into a single interoperable
-    suite by enforcing shared data formats, a layered parallelism abstraction, and an open community development
-    model, thereby reducing the organizational and architectural barrier to community-scale validation
-    and extension.
+  abstract_form: 'Unify N heterogeneous, previously isolated computational methods
+    into a single interoperable suite by enforcing shared data formats, a layered
+    parallelism abstraction, and an open community development model, thereby reducing
+    the organizational and architectural barrier to community-scale validation and
+    extension.
 
     '
-  before_state: 'N independent computational methods exist as proprietary or in-house codes, each with
-    incompatible data formats, no shared parallelism infrastructure, and maintenance confined to a single
-    group; users cannot interoperate between methods without bespoke data conversion.
+  before_state: 'N independent computational methods exist as proprietary or in-house
+    codes, each with incompatible data formats, no shared parallelism infrastructure,
+    and maintenance confined to a single group; users cannot interoperate between
+    methods without bespoke data conversion.
 
     '
-  obstacle: 'The bottleneck is organizational and architectural, not algorithmic: no single group can
-    sustain the modularity, interoperability, and multiscale coupling that complex problems demand, and
-    proprietary licensing prevents the broad community validation and rapid methodological dissemination
-    that a simulation revolution requires.
+  obstacle: 'The bottleneck is organizational and architectural, not algorithmic:
+    no single group can sustain the modularity, interoperability, and multiscale coupling
+    that complex problems demand, and proprietary licensing prevents the broad community
+    validation and rapid methodological dissemination that a simulation revolution
+    requires.
 
     '
-  transformation: 'Decompose the monolithic problem space into separate executables communicating via
-    standardized file formats; enforce interoperability through a common pseudopotential/schema format
-    with converters; delegate serial performance to standardized math libraries (BLAS, LAPACK, FFTW) and
-    parallel scalability to a thin MPI abstraction layer; release under an open license so that a global
-    community can co-develop, validate, and extend individual modules without breaking the parallel or
-    data-format infrastructure.
+  transformation: 'Decompose the monolithic problem space into separate executables
+    communicating via standardized file formats; enforce interoperability through
+    a common pseudopotential/schema format with converters; delegate serial performance
+    to standardized math libraries (BLAS, LAPACK, FFTW) and parallel scalability to
+    a thin MPI abstraction layer; release under an open license so that a global community
+    can co-develop, validate, and extend individual modules without breaking the parallel
+    or data-format infrastructure.
 
     '
-  invariant_exploited: 'The compositional closure of standardized interfaces: once modules agree on shared
-    data schemas and a common parallelism API, any new module automatically inherits interoperability
-    and scalability without re-engineering, and the open-license invariant ensures that community contributions
-    are perpetually available for validation and extension.
+  invariant_exploited: 'The compositional closure of standardized interfaces: once
+    modules agree on shared data schemas and a common parallelism API, any new module
+    automatically inherits interoperability and scalability without re-engineering,
+    and the open-license invariant ensures that community contributions are perpetually
+    available for validation and extension.
 
     '
-  cost_paid: 'File-based inter-module communication introduces I/O overhead for large-scale calculations
-    where intermediate data can reach gigabytes; the modular architecture retains exceptions reflecting
-    the different origins and styles of merged components; open-source development requires sustained
-    community governance, training pipelines, and rigorous regression testing (100+ tests, 100+ examples,
-    ~10 000 lines of documentation).
+  cost_paid: 'File-based inter-module communication introduces I/O overhead for large-scale
+    calculations where intermediate data can reach gigabytes; the modular architecture
+    retains exceptions reflecting the different origins and styles of merged components;
+    open-source development requires sustained community governance, training pipelines,
+    and rigorous regression testing (100+ tests, 100+ examples, ~10 000 lines of documentation).
 
     '
   preconditions:
-  - At least two or more distinct computational methods exist that address overlapping but not identical
-    sub-problems
-  - A common mathematical representation (e.g., plane-wave basis, pseudopotential formalism) underlies
-    enough of the methods to define shared data formats
-  - Standardized low-level libraries (linear algebra, FFT, MPI) are available and portable across target
-    architectures
+  - At least two or more distinct computational methods exist that address overlapping
+    but not identical sub-problems
+  - A common mathematical representation (e.g., plane-wave basis, pseudopotential
+    formalism) underlies enough of the methods to define shared data formats
+  - Standardized low-level libraries (linear algebra, FFT, MPI) are available and
+    portable across target architectures
   - An open license model is legally and culturally viable for the domain
   failure_modes:
-  - When the number of distinct methods is too small, the modular overhead (format conversion, I/O, governance)
-    exceeds the benefit of a monolithic design
-  - When proprietary IP restrictions prevent open release of core algorithms, the community-development
-    invariant collapses
-  - When tight real-time or in-memory coupling between modules is required, file-based communication becomes
-    a prohibitive bottleneck
-  - When the underlying mathematical representations are fundamentally incompatible (no shared basis or
-    schema), no common data format can be defined
+  - When the number of distinct methods is too small, the modular overhead (format
+    conversion, I/O, governance) exceeds the benefit of a monolithic design
+  - When proprietary IP restrictions prevent open release of core algorithms, the
+    community-development invariant collapses
+  - When tight real-time or in-memory coupling between modules is required, file-based
+    communication becomes a prohibitive bottleneck
+  - When the underlying mathematical representations are fundamentally incompatible
+    (no shared basis or schema), no common data format can be defined
 sources:
 - id: W2120145199
-  title: 'QUANTUM ESPRESSO: a modular and open-source software project for quantum simulations of materials'
+  title: 'QUANTUM ESPRESSO: a modular and open-source software project for quantum
+    simulations of materials'
   url: https://doi.org/10.1088/0953-8984/21/39/395502
 solves:
 - P-quantum-espresso-a-modular-and-open-source-software-proj
@@ -189,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

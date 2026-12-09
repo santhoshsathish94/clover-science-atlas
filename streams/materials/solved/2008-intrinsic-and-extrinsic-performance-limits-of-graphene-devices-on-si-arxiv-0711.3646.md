@@ -12,133 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c108919173657a43b7f7800a8f6595a90edc74d96e093330b9a289bf76f1f444
-one_sentence_insight: Graphene's intrinsic room-temperature resistivity is only 30 Ω from acoustic phonons,
-  but substrate-induced remote interfacial phonon scattering caps practical mobility at ~4 × 10⁴ cm²/Vs.
+one_sentence_insight: Graphene's intrinsic room-temperature resistivity is only 30
+  Ω from acoustic phonons, but substrate-induced remote interfacial phonon scattering
+  caps practical mobility at ~4 × 10⁴ cm²/Vs.
 the_trick: The authors decomposed the measured resistivity into three additive channels—gate-dependent
-  residual impurity, gate-independent linear-in-T acoustic phonon, and an activated gate-dependent substrate
-  phonon term—by fitting the full temperature-gate-voltage dataset to a two-term model with a Bose-Einstein
-  activated form. Each contribution's distinct temperature and carrier-density scaling allowed independent
-  extraction of its mobility limit, revealing that the high-temperature non-linearity originates from
-  SiO₂ surface phonons, not graphene's own lattice.
-counterfactual: Without the decomposition, the non-linear high-temperature resistivity could have been
-  misattributed to graphene's own optical phonons, which are out-of-plane modes coupling weakly to in-plane
-  electrons, leading to wrong conclusions about graphene's intrinsic transport ceiling. The gate-independent
-  acoustic phonon slope would have been buried inside a single unresolvable curve, making it impossible
+  residual impurity, gate-independent linear-in-T acoustic phonon, and an activated
+  gate-dependent substrate phonon term—by fitting the full temperature-gate-voltage
+  dataset to a two-term model with a Bose-Einstein activated form. Each contribution's
+  distinct temperature and carrier-density scaling allowed independent extraction
+  of its mobility limit, revealing that the high-temperature non-linearity originates
+  from SiO₂ surface phonons, not graphene's own lattice.
+counterfactual: Without the decomposition, the non-linear high-temperature resistivity
+  could have been misattributed to graphene's own optical phonons, which are out-of-plane
+  modes coupling weakly to in-plane electrons, leading to wrong conclusions about
+  graphene's intrinsic transport ceiling. The gate-independent acoustic phonon slope
+  would have been buried inside a single unresolvable curve, making it impossible
   to identify the 2 × 10⁵ cm²/Vs intrinsic mobility limit.
 enabling_conditions:
-- Ultra-high-vacuum annealing at 490 K to eliminate adsorbate contamination that would confound resistivity
-  measurements
-- Wide temperature range (16–485 K) spanning both the linear acoustic-phonon regime and the activated
-  substrate-phonon regime
-- Multiple gate voltages (10–60 V) enabling separation of gate-independent from gate-dependent resistivity
-  contributions
-- Two independently fabricated high-quality samples confirming reproducibility of the linear-in-T slope
+- Ultra-high-vacuum annealing at 490 K to eliminate adsorbate contamination that would
+  confound resistivity measurements
+- Wide temperature range (16–485 K) spanning both the linear acoustic-phonon regime
+  and the activated substrate-phonon regime
+- Multiple gate voltages (10–60 V) enabling separation of gate-independent from gate-dependent
+  resistivity contributions
+- Two independently fabricated high-quality samples confirming reproducibility of
+  the linear-in-T slope
 problem_structure:
-  objects: Four-probe resistivity ρ(V_g, T) of single-layer graphene on SiO₂/Si, measured as a function
-    of back-gate voltage and temperature; phonon modes (longitudinal acoustic, optical, and substrate
-    polar surface phonons); carrier density n controlled by gate voltage.
-  unknown: The decomposition of total resistivity into intrinsic acoustic-phonon-limited resistivity ρ_A(T),
-    residual impurity resistivity ρ₀(V_g), and extrinsic substrate-phonon resistivity ρ_B(V_g, T), and
-    the resulting mobility ceilings for each scattering channel.
-  constraints: Matthiessen's rule assumed (additive resistivities); linear Dirac dispersion predicts gate-independent
-    acoustic phonon resistivity; substrate breaks inversion symmetry enabling out-of-plane phonon coupling;
-    RIP matrix element scales as q⁻¹ giving ρ_B ∝ V_g⁻¹ with finite-q corrections.
-  objective: Identify and quantify the intrinsic and extrinsic mobility limits of graphene on SiO₂ by
-    separating overlapping scattering contributions in the resistivity data.
-  regime: Room-temperature to cryogenic (16–485 K), carrier densities ~10¹¹–10¹² cm⁻², single-layer graphene
-    on 300 nm thermal SiO₂, four-probe geometry.
-  invariants: The low-temperature linear-in-T slope of resistivity (4.0 ± 0.5) × 10⁻⁶ h/e²K is gate-independent
-    and sample-independent, reflecting the fundamental acoustic phonon coupling in graphene's linear dispersion.
+  objects: Four-probe resistivity ρ(V_g, T) of single-layer graphene on SiO₂/Si, measured
+    as a function of back-gate voltage and temperature; phonon modes (longitudinal
+    acoustic, optical, and substrate polar surface phonons); carrier density n controlled
+    by gate voltage.
+  unknown: The decomposition of total resistivity into intrinsic acoustic-phonon-limited
+    resistivity ρ_A(T), residual impurity resistivity ρ₀(V_g), and extrinsic substrate-phonon
+    resistivity ρ_B(V_g, T), and the resulting mobility ceilings for each scattering
+    channel.
+  constraints: Matthiessen's rule assumed (additive resistivities); linear Dirac dispersion
+    predicts gate-independent acoustic phonon resistivity; substrate breaks inversion
+    symmetry enabling out-of-plane phonon coupling; RIP matrix element scales as q⁻¹
+    giving ρ_B ∝ V_g⁻¹ with finite-q corrections.
+  objective: Identify and quantify the intrinsic and extrinsic mobility limits of
+    graphene on SiO₂ by separating overlapping scattering contributions in the resistivity
+    data.
+  regime: Room-temperature to cryogenic (16–485 K), carrier densities ~10¹¹–10¹² cm⁻²,
+    single-layer graphene on 300 nm thermal SiO₂, four-probe geometry.
+  invariants: The low-temperature linear-in-T slope of resistivity (4.0 ± 0.5) × 10⁻⁶
+    h/e²K is gate-independent and sample-independent, reflecting the fundamental acoustic
+    phonon coupling in graphene's linear dispersion.
 failed_attempts:
-- approach: Attribution of high-temperature non-linear resistivity to graphene's own optical phonon modes
-    (zone-boundary ZA at ~70 meV or ZO at ~110 meV)
+- approach: Attribution of high-temperature non-linear resistivity to graphene's own
+    optical phonon modes (zone-boundary ZA at ~70 meV or ZO at ~110 meV)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Graphene's optical phonon modes are out-of-plane vibrations that couple weakly to in-plane
-    electrons, and the observed ρ_B ∝ V_g⁻¹·⁰⁴ scaling contradicts the weak carrier-density dependence
-    expected for graphene optical phonon scattering; the data were also poorly fit to a Bose-Einstein
-    distribution with the expected phonon energies.
+  why_it_failed: Graphene's optical phonon modes are out-of-plane vibrations that
+    couple weakly to in-plane electrons, and the observed ρ_B ∝ V_g⁻¹·⁰⁴ scaling contradicts
+    the weak carrier-density dependence expected for graphene optical phonon scattering;
+    the data were also poorly fit to a Bose-Einstein distribution with the expected
+    phonon energies.
   span: s:005
-- approach: Inversion-symmetry-breaking-induced coupling of substrate perturbation potential to graphene's
-    out-of-plane phonon modes
+- approach: Inversion-symmetry-breaking-induced coupling of substrate perturbation
+    potential to graphene's out-of-plane phonon modes
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Breaking of inversion symmetry by the substrate induces a perturbation potential for
-    out-of-plane phonon modes, but reasonable estimates of its magnitude are too small to account for
-    the observed resistivity contribution ρ_B(V_g, T).
+  why_it_failed: Breaking of inversion symmetry by the substrate induces a perturbation
+    potential for out-of-plane phonon modes, but reasonable estimates of its magnitude
+    are too small to account for the observed resistivity contribution ρ_B(V_g, T).
   span: s:005
-- approach: Morozov et al. observation of non-linear temperature dependence without decomposition into
-    separate scattering channels
+- approach: Morozov et al. observation of non-linear temperature dependence without
+    decomposition into separate scattering channels
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The low-T acoustic phonon contribution and the high-T activated contribution were entangled
-    in a single measured curve, and neither the specific temperature dependence nor the gate-voltage dependence
-    of each contribution could be isolated without a multi-parameter fit across the full dataset.
+  why_it_failed: The low-T acoustic phonon contribution and the high-T activated contribution
+    were entangled in a single measured curve, and neither the specific temperature
+    dependence nor the gate-voltage dependence of each contribution could be isolated
+    without a multi-parameter fit across the full dataset.
   span: s:004
 operator_interface:
   requires:
-  - A measured observable that is an additive superposition of at least two distinct scattering or noise
-    channels
-  - At least one control parameter (e.g., gate voltage, temperature) that modulates each channel with
-    a distinct functional signature
+  - A measured observable that is an additive superposition of at least two distinct
+    scattering or noise channels
+  - At least one control parameter (e.g., gate voltage, temperature) that modulates
+    each channel with a distinct functional signature
   - A parameter range wide enough to resolve each channel in a regime where it dominates
   produces:
-  - Per-channel isolated contributions to the observable, each with independently extractable scaling
-    laws
+  - Per-channel isolated contributions to the observable, each with independently
+    extractable scaling laws
   - A cleanly identified intrinsic performance ceiling free of extrinsic contamination
   - A ranked list of limiting mechanisms by magnitude at operating conditions
   conflicts_with:
-  - When two channels share identical functional dependence on all tunable parameters (degeneracy makes
-    decomposition non-unique)
-  - When the additive-resistivity (Matthiessen) assumption breaks down, e.g., near charge-neutrality where
-    screening modifies individual channel contributions non-additively
+  - When two channels share identical functional dependence on all tunable parameters
+    (degeneracy makes decomposition non-unique)
+  - When the additive-resistivity (Matthiessen) assumption breaks down, e.g., near
+    charge-neutrality where screening modifies individual channel contributions non-additively
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a measured observable into additive sub-contributions by fitting a multi-parameter
-    model whose terms have distinct, independently identifiable functional dependences on multiple control
-    parameters, then extract each sub-contribution''s scaling law and magnitude independently.
+  abstract_form: 'Decompose a measured observable into additive sub-contributions
+    by fitting a multi-parameter model whose terms have distinct, independently identifiable
+    functional dependences on multiple control parameters, then extract each sub-contribution''s
+    scaling law and magnitude independently.
 
     '
-  before_state: 'A single measured observable whose temperature and parameter dependence is a non-trivial
-    superposition of at least two distinct physical mechanisms, making it impossible to determine which
-    mechanism dominates or what each mechanism''s intrinsic limit is.
+  before_state: 'A single measured observable whose temperature and parameter dependence
+    is a non-trivial superposition of at least two distinct physical mechanisms, making
+    it impossible to determine which mechanism dominates or what each mechanism''s
+    intrinsic limit is.
 
     '
-  obstacle: 'The distinct mechanisms produce overlapping signatures in the observable, and no single control
-    parameter cleanly separates them; naive single-parameter fitting conflates contributions and yields
-    incorrect attributions.
+  obstacle: 'The distinct mechanisms produce overlapping signatures in the observable,
+    and no single control parameter cleanly separates them; naive single-parameter
+    fitting conflates contributions and yields incorrect attributions.
 
     '
-  transformation: '(1) Identify a low-dimensional subspace of parameter space where one mechanism dominates
-    and fit its scaling law. (2) Subtract the fitted contribution to expose the residual. (3) In the residual,
-    identify a second parameter regime where the next mechanism dominates and fit its scaling law. (4)
-    Iterate until all significant contributions are isolated. (5) Validate by global simultaneous fit
-    across the full multi-parameter dataset with a minimal number of free parameters.
+  transformation: '(1) Identify a low-dimensional subspace of parameter space where
+    one mechanism dominates and fit its scaling law. (2) Subtract the fitted contribution
+    to expose the residual. (3) In the residual, identify a second parameter regime
+    where the next mechanism dominates and fit its scaling law. (4) Iterate until
+    all significant contributions are isolated. (5) Validate by global simultaneous
+    fit across the full multi-parameter dataset with a minimal number of free parameters.
 
     '
-  invariant_exploited: 'Additive separability of scattering rates (Matthiessen''s rule) combined with
-    distinct functional dependences of each mechanism on different control parameters (e.g., one term
-    linear in T and gate-independent, another activated in T and power-law in gate voltage).
+  invariant_exploited: 'Additive separability of scattering rates (Matthiessen''s
+    rule) combined with distinct functional dependences of each mechanism on different
+    control parameters (e.g., one term linear in T and gate-independent, another activated
+    in T and power-law in gate voltage).
 
     '
-  cost_paid: 'Requires dense multi-parameter data collection (e.g., full temperature × gate-voltage grid);
-    assumes additive separability which may break in crossover regimes; the global fit introduces model-selection
-    risk if the number of competing mechanisms is underestimated.
+  cost_paid: 'Requires dense multi-parameter data collection (e.g., full temperature
+    × gate-voltage grid); assumes additive separability which may break in crossover
+    regimes; the global fit introduces model-selection risk if the number of competing
+    mechanisms is underestimated.
 
     '
   preconditions:
-  - Observable must be expressible as a sum of terms with distinct parametric signatures (different functional
-    forms in at least one control parameter per term)
-  - At least one mechanism must dominate in a resolvable parameter regime where its scaling law can be
-    independently anchored
-  - The additive decomposition must hold approximately over the measured parameter range
+  - Observable must be expressible as a sum of terms with distinct parametric signatures
+    (different functional forms in at least one control parameter per term)
+  - At least one mechanism must dominate in a resolvable parameter regime where its
+    scaling law can be independently anchored
+  - The additive decomposition must hold approximately over the measured parameter
+    range
   failure_modes:
-  - Two mechanisms share identical functional dependence on all available control parameters, making their
-    contributions degenerate and non-separable
-  - The additive decomposition breaks down (e.g., near a phase boundary or charge-neutrality point where
-    screening couples channels), causing systematic misattribution
-  - A hidden third mechanism with intermediate scaling contaminates the two-term fit, leading to incorrect
-    exponents or magnitudes for the identified channels
+  - Two mechanisms share identical functional dependence on all available control
+    parameters, making their contributions degenerate and non-separable
+  - The additive decomposition breaks down (e.g., near a phase boundary or charge-neutrality
+    point where screening couples channels), causing systematic misattribution
+  - A hidden third mechanism with intermediate scaling contaminates the two-term fit,
+    leading to incorrect exponents or magnitudes for the identified channels
 sources:
 - id: ARXIV-0711.3646
   title: Intrinsic and extrinsic performance limits of graphene devices on SiO2
@@ -184,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

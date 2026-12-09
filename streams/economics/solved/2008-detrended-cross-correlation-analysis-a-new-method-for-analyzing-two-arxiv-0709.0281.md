@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-0709.0281
 kind: solved_problem
-title: 'Detrended Cross-Correlation Analysis: A New Method for Analyzing Two Nonstationary Time Series'
+title: 'Detrended Cross-Correlation Analysis: A New Method for Analyzing Two Nonstationary
+  Time Series'
 year: 2008
 streams:
 - economics
@@ -12,56 +13,64 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5ac78e8b7c0235003f94a781fb8162e212e9b8d03d1a9cecdfb6f9fc9694e90c
-one_sentence_insight: Two non-stationary, long-range auto-correlated time series can be tested for genuine
-  power-law cross-correlations by computing a detrended covariance across overlapping windows that scales
-  as a clean power law.
-the_trick: Integrate both series into random-walk profiles, slide overlapping windows of size n across
-  them, subtract a local linear trend from each window in both series, then compute the covariance of
-  the detrended residuals — this strips away non-stationary trends while preserving the cross-correlation
-  exponent. The resulting detrended covariance F²_DXA(n) scales as n^{2λ} where λ = 1 − 0.5γ_×, recovering
-  the cross-correlation exponent without requiring stationarity.
-counterfactual: Without detrending, the standard covariance sum diverges for non-stationary series, making
-  it impossible to extract any meaningful cross-correlation exponent. No prior method existed to simultaneously
-  remove non-stationary trends from two coupled series while preserving their cross-correlation structure.
+one_sentence_insight: Two non-stationary, long-range auto-correlated time series can
+  be tested for genuine power-law cross-correlations by computing a detrended covariance
+  across overlapping windows that scales as a clean power law.
+the_trick: Integrate both series into random-walk profiles, slide overlapping windows
+  of size n across them, subtract a local linear trend from each window in both series,
+  then compute the covariance of the detrended residuals — this strips away non-stationary
+  trends while preserving the cross-correlation exponent. The resulting detrended
+  covariance F²_DXA(n) scales as n^{2λ} where λ = 1 − 0.5γ_×, recovering the cross-correlation
+  exponent without requiring stationarity.
+counterfactual: Without detrending, the standard covariance sum diverges for non-stationary
+  series, making it impossible to extract any meaningful cross-correlation exponent.
+  No prior method existed to simultaneously remove non-stationary trends from two
+  coupled series while preserving their cross-correlation structure.
 enabling_conditions:
-- Both time series must be long enough to admit overlapping windows at multiple scales n.
-- Power-law cross-correlations must genuinely exist (not merely artifacts of long-range auto-correlations
-  in each series individually).
-- A local linear (or polynomial) trend model must adequately capture the non-stationarity within each
-  window.
-- The detrended covariance must exhibit a clear power-law scaling regime rather than oscillating around
-  zero.
+- Both time series must be long enough to admit overlapping windows at multiple scales
+  n.
+- Power-law cross-correlations must genuinely exist (not merely artifacts of long-range
+  auto-correlations in each series individually).
+- A local linear (or polynomial) trend model must adequately capture the non-stationarity
+  within each window.
+- The detrended covariance must exhibit a clear power-law scaling regime rather than
+  oscillating around zero.
 problem_structure:
-  objects: Two discrete-time series {y_i} and {y'_i} of equal length N, each potentially non-stationary
-    and long-range auto-correlated, plus their integrated random-walk profiles R_k and R'_k, and local
-    detrended residuals within sliding windows.
-  unknown: The cross-correlation exponent γ_× (equivalently λ = 1 − 0.5γ_×) characterizing the power-law
-    scaling of the detrended covariance F²_DXA(n) ~ n^{2λ}.
-  constraints: Both series are non-stationary (statistical properties drift over time). Each series may
-    individually exhibit long-range auto-correlations A(n) ~ n^{-γ}, which can produce spurious cross-correlations.
-    The method must reduce to DFA when applied to a single series.
-  objective: Identify whether a genuine power-law cross-correlation exists between two non-stationary
-    series and quantify its exponent γ_×, separating it from spurious correlations caused by individual
-    long-range auto-correlations.
-  regime: Finite-length, non-stationary time series with potential power-law auto- and cross-correlations;
-    scaling analysis performed over a range of window sizes n where power-law behavior is expected.
-  invariants: When R_k = R'_k the method reduces exactly to DFA, recovering the Hurst exponent H. The
-    identity λ = 1 − 0.5γ_× holds regardless of the specific detrending polynomial order. Uncoupled series
-    produce detrended covariance fluctuating around zero, serving as a null check.
+  objects: Two discrete-time series {y_i} and {y'_i} of equal length N, each potentially
+    non-stationary and long-range auto-correlated, plus their integrated random-walk
+    profiles R_k and R'_k, and local detrended residuals within sliding windows.
+  unknown: The cross-correlation exponent γ_× (equivalently λ = 1 − 0.5γ_×) characterizing
+    the power-law scaling of the detrended covariance F²_DXA(n) ~ n^{2λ}.
+  constraints: Both series are non-stationary (statistical properties drift over time).
+    Each series may individually exhibit long-range auto-correlations A(n) ~ n^{-γ},
+    which can produce spurious cross-correlations. The method must reduce to DFA when
+    applied to a single series.
+  objective: Identify whether a genuine power-law cross-correlation exists between
+    two non-stationary series and quantify its exponent γ_×, separating it from spurious
+    correlations caused by individual long-range auto-correlations.
+  regime: Finite-length, non-stationary time series with potential power-law auto-
+    and cross-correlations; scaling analysis performed over a range of window sizes
+    n where power-law behavior is expected.
+  invariants: When R_k = R'_k the method reduces exactly to DFA, recovering the Hurst
+    exponent H. The identity λ = 1 − 0.5γ_× holds regardless of the specific detrending
+    polynomial order. Uncoupled series produce detrended covariance fluctuating around
+    zero, serving as a null check.
 failed_attempts:
-- approach: Standard cross-correlation function C(n) = Σ (y_k − μ)(y'_{k+n} − μ') and its scaling analysis
+- approach: Standard cross-correlation function C(n) = Σ (y_k − μ)(y'_{k+n} − μ')
+    and its scaling analysis
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The standard covariance derivation critically assumes stationarity of both time series;
-    for real-world non-stationary data the raw covariance diverges or produces misleading scaling, making
-    it impossible to extract the cross-correlation exponent γ_×.
+  why_it_failed: The standard covariance derivation critically assumes stationarity
+    of both time series; for real-world non-stationary data the raw covariance diverges
+    or produces misleading scaling, making it impossible to extract the cross-correlation
+    exponent γ_×.
   span: s:004
 - approach: Detrended fluctuation analysis (DFA) applied to single series
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: DFA was designed for a single time series and reduces to detrended variance when R_k
-    = R'_k; no analogous method existed for quantifying cross-correlations between two distinct non-stationary
-    series.
+  why_it_failed: DFA was designed for a single time series and reduces to detrended
+    variance when R_k = R'_k; no analogous method existed for quantifying cross-correlations
+    between two distinct non-stationary series.
   span: s:008
 operator_interface:
   requires:
@@ -71,62 +80,71 @@ operator_interface:
   produces:
   - Scale exponent lambda related to cross-correlation exponent by lambda = 1 - 0.5*gamma_x
   - Detrended covariance function F^2_DXA(n) exhibiting power-law scaling n^{2*lambda}
-  - '{''Degenerate case'': ''reduces to DFA Hurst exponent H when applied to a single series''}'
+  - '{''Degenerate case'': ''reduces to DFA Hurst exponent H when applied to a single
+    series''}'
   conflicts_with:
-  - Series lacking power-law auto-correlation structure (detrended covariance fluctuates around zero)
+  - Series lacking power-law auto-correlation structure (detrended covariance fluctuates
+    around zero)
   - Non-overlapping or excessively short windows where local linear trend is unidentifiable
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Integrate two coupled non-stationary series into random-walk profiles, slide overlapping
-    windows of varying scale n, subtract a local linear trend from each window in both profiles, compute
-    the covariance of detrended residuals, and extract a power-law scaling exponent from the scale-dependent
-    average.
+  abstract_form: 'Integrate two coupled non-stationary series into random-walk profiles,
+    slide overlapping windows of varying scale n, subtract a local linear trend from
+    each window in both profiles, compute the covariance of detrended residuals, and
+    extract a power-law scaling exponent from the scale-dependent average.
 
     '
-  before_state: 'Two non-stationary time series whose raw covariance diverges or produces misleading scaling
-    due to drifting trends, making direct cross-correlation exponent estimation impossible.
+  before_state: 'Two non-stationary time series whose raw covariance diverges or produces
+    misleading scaling due to drifting trends, making direct cross-correlation exponent
+    estimation impossible.
 
     '
-  obstacle: 'Non-stationarity causes the standard covariance sum to diverge; no prior method simultaneously
-    removed non-stationary trends from two coupled series while preserving their cross-correlation scaling
-    structure.
+  obstacle: 'Non-stationarity causes the standard covariance sum to diverge; no prior
+    method simultaneously removed non-stationary trends from two coupled series while
+    preserving their cross-correlation scaling structure.
 
     '
-  transformation: '(1) Cumulatively integrate both series into random-walk profiles R_k, R''_k. (2) Slide
-    N−n overlapping boxes of size n+1. (3) Fit and subtract a local linear least-squares trend in each
-    box for both profiles independently. (4) Compute the local covariance of detrended residuals f^2_DXA(n,i).
-    (5) Average over all boxes to obtain F^2_DXA(n) and extract the scaling exponent lambda from F^2_DXA(n)
-    ~ n^{2*lambda}.
+  transformation: '(1) Cumulatively integrate both series into random-walk profiles
+    R_k, R''_k. (2) Slide N−n overlapping boxes of size n+1. (3) Fit and subtract
+    a local linear least-squares trend in each box for both profiles independently.
+    (4) Compute the local covariance of detrended residuals f^2_DXA(n,i). (5) Average
+    over all boxes to obtain F^2_DXA(n) and extract the scaling exponent lambda from
+    F^2_DXA(n) ~ n^{2*lambda}.
 
     '
-  invariant_exploited: 'Local polynomial detrending removes non-stationary trends of degree ≤ p (here
-    p = 1) without destroying the long-range power-law cross-correlation exponent; the identity lambda
-    = 1 − 0.5*gamma_x holds because the detrended covariance of integrated power-law-correlated walks
-    preserves the exponent structure of the original cross-correlation function.
+  invariant_exploited: 'Local polynomial detrending removes non-stationary trends
+    of degree ≤ p (here p = 1) without destroying the long-range power-law cross-correlation
+    exponent; the identity lambda = 1 − 0.5*gamma_x holds because the detrended covariance
+    of integrated power-law-correlated walks preserves the exponent structure of the
+    original cross-correlation function.
 
     '
-  cost_paid: 'Computational cost O(N * log_2(N)) for multiscale averaging over all box sizes; loss of
-    sensitivity to cross-correlation structure at scales smaller than the minimum resolvable box; assumption
-    of power-law cross-correlations (non-power-law cross-correlations are not captured by a single exponent).
+  cost_paid: 'Computational cost O(N * log_2(N)) for multiscale averaging over all
+    box sizes; loss of sensitivity to cross-correlation structure at scales smaller
+    than the minimum resolvable box; assumption of power-law cross-correlations (non-power-law
+    cross-correlations are not captured by a single exponent).
 
     '
   preconditions:
-  - Both input series must be non-stationary with well-defined integrated random-walk profiles
+  - Both input series must be non-stationary with well-defined integrated random-walk
+    profiles
   - Both series must individually exhibit power-law auto-correlations A(n) ~ n^{-gamma}
-  - Series length N must be sufficiently large relative to the maximum box size n_max for reliable scaling
-    estimation
+  - Series length N must be sufficiently large relative to the maximum box size n_max
+    for reliable scaling estimation
   failure_modes:
-  - If either series lacks power-law auto-correlation, the detrended covariance fluctuates around zero
-    and no meaningful exponent is extracted
-  - If cross-correlations are spurious (arising solely from long-range auto-correlations in separate series),
-    the method may still detect apparent cross-correlations without genuine coupling
-  - At very small or very large box sizes n, finite-size effects and trend overfitting/underfitting distort
-    the scaling exponent
-  - Non-power-law (e.g., exponential or oscillatory) cross-correlations are not summarized by a single
-    lambda exponent
+  - If either series lacks power-law auto-correlation, the detrended covariance fluctuates
+    around zero and no meaningful exponent is extracted
+  - If cross-correlations are spurious (arising solely from long-range auto-correlations
+    in separate series), the method may still detect apparent cross-correlations without
+    genuine coupling
+  - At very small or very large box sizes n, finite-size effects and trend overfitting/underfitting
+    distort the scaling exponent
+  - Non-power-law (e.g., exponential or oscillatory) cross-correlations are not summarized
+    by a single lambda exponent
 sources:
 - id: ARXIV-0709.0281
-  title: 'Detrended Cross-Correlation Analysis: A New Method for Analyzing Two Nonstationary Time Series'
+  title: 'Detrended Cross-Correlation Analysis: A New Method for Analyzing Two Nonstationary
+    Time Series'
   url: https://doi.org/10.1103/physrevlett.100.084102
 solves:
 - P-detrended-cross-correlation-analysis-a-new-method-for-an
@@ -169,6 +187,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-7023851
 kind: solved_problem
-title: 'Reductive Electrophotocatalysis: Merging Electricity and Light To Achieve Extreme Reduction Potentials'
+title: 'Reductive Electrophotocatalysis: Merging Electricity and Light To Achieve
+  Extreme Reduction Potentials'
 year: 2020
 streams:
 - chemistry
@@ -12,149 +13,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e59f7a144cbb9f1118fcfa4f500aeb3a15756dc035cc125f8c99056b21094107
-one_sentence_insight: Merging electricity and light to generate a super-reducing radical anion excited
-  state (DCA•−*) enables reduction of substrates far beyond the reach of either method alone.
-the_trick: The catalyst DCA is first reduced cathodically at the electrode to form the radical anion DCA•−,
-  which then absorbs visible light to reach the highly reducing excited state DCA•−* at −3.2 V vs SCE.
-  This two-step sequence—electrochemical pre-reduction followed by photoexcitation—decouples the reduction
-  and excitation events, avoiding the need for a chemical reductant or a consecutive dual-photoexcitation
-  cycle.
-counterfactual: Without the electrochemical pre-reduction step, neutral DCA cannot be efficiently excited
-  by blue LEDs (λ_max < 420 nm), so the radical anion DCA•− is never generated and the super-reducing
-  pathway is inaccessible. Pure photoredox catalysis alone lacks sufficient reducing power for substrates
-  with E_red more negative than approximately −2.0 V.
+one_sentence_insight: Merging electricity and light to generate a super-reducing radical
+  anion excited state (DCA•−*) enables reduction of substrates far beyond the reach
+  of either method alone.
+the_trick: The catalyst DCA is first reduced cathodically at the electrode to form
+  the radical anion DCA•−, which then absorbs visible light to reach the highly reducing
+  excited state DCA•−* at −3.2 V vs SCE. This two-step sequence—electrochemical pre-reduction
+  followed by photoexcitation—decouples the reduction and excitation events, avoiding
+  the need for a chemical reductant or a consecutive dual-photoexcitation cycle.
+counterfactual: Without the electrochemical pre-reduction step, neutral DCA cannot
+  be efficiently excited by blue LEDs (λ_max < 420 nm), so the radical anion DCA•−
+  is never generated and the super-reducing pathway is inaccessible. Pure photoredox
+  catalysis alone lacks sufficient reducing power for substrates with E_red more negative
+  than approximately −2.0 V.
 enabling_conditions:
-- DCA catalyst with ground-state reduction potential E_1/2 = −0.82 V vs SCE accessible by mild cathodic
-  bias
+- DCA catalyst with ground-state reduction potential E_1/2 = −0.82 V vs SCE accessible
+  by mild cathodic bias
 - Blue LED irradiation matched to the visible absorption of DCA•− (not neutral DCA)
-- Applied cathodic potential near −1.0 V vs SCE to selectively generate DCA•− at the carbon foam cathode
-- Pyridine additive to coordinate B₂pin₂ and promote formation of a persistent boron-centered radical
-  intermediate
-- Undivided-cell geometry with carbon foam cathode and zinc sacrificial anode at 3.2 V cell voltage
+- Applied cathodic potential near −1.0 V vs SCE to selectively generate DCA•− at the
+  carbon foam cathode
+- Pyridine additive to coordinate B₂pin₂ and promote formation of a persistent boron-centered
+  radical intermediate
+- Undivided-cell geometry with carbon foam cathode and zinc sacrificial anode at 3.2
+  V cell voltage
 problem_structure:
-  objects: A molecular photocatalyst (DCA) that can exist in three redox states—neutral, radical anion
-    (DCA•−), and photoexcited radical anion (DCA•−*)—plus aryl halide substrates characterized by their
-    reduction potentials and carbon–halogen bond dissociation energies.
-  unknown: The maximum achievable reducing potential under catalyst control, and the mechanistic pathway
-    by which a single-electron transfer from an excited radical anion to a recalcitrant substrate triggers
-    mesolytic C–X bond cleavage.
-  constraints: The catalyst must be regenerated catalytically (closed cycle). The applied potential must
-    remain mild enough to avoid uncontrolled background electrolysis. The substrate's reduction potential
-    must be more positive than the reducing power of the active excited state (−3.2 V vs SCE). Back electron
-    transfer from the substrate radical anion to the oxidized catalyst must be slower than mesolytic cleavage.
-  objective: Achieve controlled single-electron reduction of substrates with E_red as negative as −2.9
-    V vs SCE under mild, catalyst-controlled conditions, enabling selective functionalization (e.g., borodechlorination)
-    that is impossible with either electrochemistry or photoredox alone.
-  regime: Extreme-reduction regime (E_red ≈ −1.9 to −2.9 V vs SCE) where conventional photoredox catalysts
-    and brute-force electrochemistry both fail; operates at room temperature in acetonitrile with visible-light
-    irradiation.
-  invariants: The ground-state reduction potential of DCA (−0.82 V vs SCE) and its optical excitation
-    energy (E_0,0 = 2.38 eV) are fixed thermodynamic quantities; the excited-state reducing potential
-    E(DCA•−*/DCA) = −0.82 − 2.38 = −3.20 V is therefore invariant and sets the upper bound on achievable
-    reducing power.
+  objects: A molecular photocatalyst (DCA) that can exist in three redox states—neutral,
+    radical anion (DCA•−), and photoexcited radical anion (DCA•−*)—plus aryl halide
+    substrates characterized by their reduction potentials and carbon–halogen bond
+    dissociation energies.
+  unknown: The maximum achievable reducing potential under catalyst control, and the
+    mechanistic pathway by which a single-electron transfer from an excited radical
+    anion to a recalcitrant substrate triggers mesolytic C–X bond cleavage.
+  constraints: The catalyst must be regenerated catalytically (closed cycle). The
+    applied potential must remain mild enough to avoid uncontrolled background electrolysis.
+    The substrate's reduction potential must be more positive than the reducing power
+    of the active excited state (−3.2 V vs SCE). Back electron transfer from the substrate
+    radical anion to the oxidized catalyst must be slower than mesolytic cleavage.
+  objective: Achieve controlled single-electron reduction of substrates with E_red
+    as negative as −2.9 V vs SCE under mild, catalyst-controlled conditions, enabling
+    selective functionalization (e.g., borodechlorination) that is impossible with
+    either electrochemistry or photoredox alone.
+  regime: Extreme-reduction regime (E_red ≈ −1.9 to −2.9 V vs SCE) where conventional
+    photoredox catalysts and brute-force electrochemistry both fail; operates at room
+    temperature in acetonitrile with visible-light irradiation.
+  invariants: The ground-state reduction potential of DCA (−0.82 V vs SCE) and its
+    optical excitation energy (E_0,0 = 2.38 eV) are fixed thermodynamic quantities;
+    the excited-state reducing potential E(DCA•−*/DCA) = −0.82 − 2.38 = −3.20 V is
+    therefore invariant and sets the upper bound on achievable reducing power.
 failed_attempts:
 - approach: Brute-force electrochemistry at highly biased constant potentials
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Applying constant highly biased potentials to drive extreme reductions leads to uncontrolled
-    reactions due to accumulation of reactive species at the electrode, destroying selectivity.
+  why_it_failed: Applying constant highly biased potentials to drive extreme reductions
+    leads to uncontrolled reactions due to accumulation of reactive species at the
+    electrode, destroying selectivity.
   span: s:002
 - approach: Consecutive dual-photoexcitation (König-type sequential photoreduction)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: This strategy requires the same catalyst to serve as both a photooxidant and, once reduced,
-    a photoreductant, and the photooxidation step in the consecutive dual-photoredox approach can be problematic,
-    limiting its generality.
+  why_it_failed: This strategy requires the same catalyst to serve as both a photooxidant
+    and, once reduced, a photoreductant, and the photooxidation step in the consecutive
+    dual-photoredox approach can be problematic, limiting its generality.
   span: s:003
 - approach: Pure photoredox catalysis for highly reducing substrates
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Pure photoredox catalysis lacks sufficient reducing power for substrates with E_red more
-    negative than approximately −2.0 V, leaving aryl chlorides and electron-rich aryl halides entirely
-    inaccessible.
+  why_it_failed: Pure photoredox catalysis lacks sufficient reducing power for substrates
+    with E_red more negative than approximately −2.0 V, leaving aryl chlorides and
+    electron-rich aryl halides entirely inaccessible.
   span: s:006
 operator_interface:
   requires:
-  - A catalyst species whose ground-state reduction potential is thermodynamically accessible at a modest
-    applied bias
-  - A second orthogonal energy input (photon) whose quantum can be added to the electrochemical potential
-    to push the effective potential beyond the single-input ceiling
-  - A substrate whose reduction potential lies between the ground-state and excited-state potentials of
-    the catalytic intermediate
-  - A mesolytic or fast irreversible follow-up step to kinetically trap the electron-transfer product
-    before back-electron-transfer
+  - A catalyst species whose ground-state reduction potential is thermodynamically
+    accessible at a modest applied bias
+  - A second orthogonal energy input (photon) whose quantum can be added to the electrochemical
+    potential to push the effective potential beyond the single-input ceiling
+  - A substrate whose reduction potential lies between the ground-state and excited-state
+    potentials of the catalytic intermediate
+  - A mesolytic or fast irreversible follow-up step to kinetically trap the electron-transfer
+    product before back-electron-transfer
   produces:
-  - An effective reducing potential equal to the sum of the ground-state reduction potential and the excitation
-    energy, exceeding either single-mode ceiling
-  - Catalytic turnover of the electron shuttle (regeneration of ground-state species after electron donation)
-  - Selective single-electron activation of substrates with reduction potentials inaccessible to either
-    mode alone
+  - An effective reducing potential equal to the sum of the ground-state reduction
+    potential and the excitation energy, exceeding either single-mode ceiling
+  - Catalytic turnover of the electron shuttle (regeneration of ground-state species
+    after electron donation)
+  - Selective single-electron activation of substrates with reduction potentials inaccessible
+    to either mode alone
   conflicts_with:
-  - Substrates where back-electron-transfer from the radical-anion intermediate to the oxidized catalyst
-    outcompetes bond cleavage (e.g., strong C–Cl bonds with slow mesolytic scission)
-  - Conditions where the two energy inputs cannot be independently controlled (e.g., short-circuiting
-    cell geometry)
+  - Substrates where back-electron-transfer from the radical-anion intermediate to
+    the oxidized catalyst outcompetes bond cleavage (e.g., strong C–Cl bonds with
+    slow mesolytic scission)
+  - Conditions where the two energy inputs cannot be independently controlled (e.g.,
+    short-circuiting cell geometry)
   - Catalysts lacking a long-lived radical-anion state with strong visible-light absorption
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: dual_mode_energy_superposition
-  abstract_form: 'Two distinct energy inputs are applied sequentially to the same species: a first input
-    raises the species to an intermediate-energy state, and a second input adds quantum energy to that
-    state, producing a final state whose effective potential exceeds the sum of either individual input''s
-    ceiling, thereby accessing a regime unreachable by either mode alone.
+  abstract_form: 'Two distinct energy inputs are applied sequentially to the same
+    species: a first input raises the species to an intermediate-energy state, and
+    a second input adds quantum energy to that state, producing a final state whose
+    effective potential exceeds the sum of either individual input''s ceiling, thereby
+    accessing a regime unreachable by either mode alone.
 
     '
-  before_state: 'A catalytic species in its ground state, whose single-mode activation (either electrochemical
-    or photochemical) can only reach a potential bounded by that mode''s intrinsic maximum.
+  before_state: 'A catalytic species in its ground state, whose single-mode activation
+    (either electrochemical or photochemical) can only reach a potential bounded by
+    that mode''s intrinsic maximum.
 
     '
-  obstacle: 'The target transformation requires an effective potential beyond the ceiling of any single
-    activation mode; brute-force application of extreme single-mode potential causes uncontrolled side
-    reactions and loss of selectivity, while mild single-mode conditions cannot surmount the thermodynamic
-    barrier.
+  obstacle: 'The target transformation requires an effective potential beyond the
+    ceiling of any single activation mode; brute-force application of extreme single-mode
+    potential causes uncontrolled side reactions and loss of selectivity, while mild
+    single-mode conditions cannot surmount the thermodynamic barrier.
 
     '
-  transformation: 'Sequential application of two orthogonal energy inputs: (1) a controlled first input
-    converts the ground-state species to a long-lived intermediate state with new optical/electronic properties;
-    (2) a second input excites this intermediate to a super-active state whose effective potential equals
-    the first input''s potential minus the second input''s quantum energy (i.e., E_effective = E_intermediate
-    − E_quantum), pushing it far beyond either single-mode limit.
+  transformation: 'Sequential application of two orthogonal energy inputs: (1) a controlled
+    first input converts the ground-state species to a long-lived intermediate state
+    with new optical/electronic properties; (2) a second input excites this intermediate
+    to a super-active state whose effective potential equals the first input''s potential
+    minus the second input''s quantum energy (i.e., E_effective = E_intermediate −
+    E_quantum), pushing it far beyond either single-mode limit.
 
     '
-  invariant_exploited: 'Additivity of energy inputs: the excited-state reducing potential of the intermediate
-    is determined by the algebraic relationship E*(DCA•−/DCA) = E_1/2(DCA/DCA•−) − E_0,0, exploiting the
-    fact that the electronic structure of the radical anion features a SOMO–HOMO level inversion that
-    creates a very high-energy singly occupied molecular orbital.
+  invariant_exploited: 'Additivity of energy inputs: the excited-state reducing potential
+    of the intermediate is determined by the algebraic relationship E*(DCA•−/DCA)
+    = E_1/2(DCA/DCA•−) − E_0,0, exploiting the fact that the electronic structure
+    of the radical anion features a SOMO–HOMO level inversion that creates a very
+    high-energy singly occupied molecular orbital.
 
     '
-  cost_paid: 'Requires two independent energy sources operating simultaneously (electrical bias + photon
-    flux); requires a catalyst that forms a stable radical anion with strong visible absorption; requires
-    a sacrificial anode or counter-electrode; kinetic competition with back-electron-transfer imposes
-    a substrate-dependent yield ceiling.
+  cost_paid: 'Requires two independent energy sources operating simultaneously (electrical
+    bias + photon flux); requires a catalyst that forms a stable radical anion with
+    strong visible absorption; requires a sacrificial anode or counter-electrode;
+    kinetic competition with back-electron-transfer imposes a substrate-dependent
+    yield ceiling.
 
     '
   preconditions:
-  - Catalyst must undergo reversible one-electron reduction at a modest applied potential to form a persistent
-    radical anion
-  - Radical anion must possess a strong optical absorption in the accessible spectral window (visible
-    light)
+  - Catalyst must undergo reversible one-electron reduction at a modest applied potential
+    to form a persistent radical anion
+  - Radical anion must possess a strong optical absorption in the accessible spectral
+    window (visible light)
   - The follow-up chemical step (e.g., mesolytic cleavage) must be faster than back-electron-transfer
     to the oxidized catalyst
-  - The two energy inputs must be independently controllable (no short-circuiting or quenching between
-    modes)
+  - The two energy inputs must be independently controllable (no short-circuiting
+    or quenching between modes)
   failure_modes:
-  - Substrates with slow bond-cleavage kinetics allow back-electron-transfer, returning starting material
-    (observed for certain aryl chlorides)
-  - Catalyst substitution with a species lacking a long-lived radical-anion state or strong visible absorption
-    (e.g., anthraquinone) diminishes yield
-  - Cell geometry that couples the two energy inputs (e.g., undivided cell with electrode bridging) collapses
-    selectivity
-  - If the applied potential is below the thermodynamic threshold for ground-state reduction, no radical
-    anion forms and the second input has no effect
+  - Substrates with slow bond-cleavage kinetics allow back-electron-transfer, returning
+    starting material (observed for certain aryl chlorides)
+  - Catalyst substitution with a species lacking a long-lived radical-anion state
+    or strong visible absorption (e.g., anthraquinone) diminishes yield
+  - Cell geometry that couples the two energy inputs (e.g., undivided cell with electrode
+    bridging) collapses selectivity
+  - If the applied potential is below the thermodynamic threshold for ground-state
+    reduction, no radical anion forms and the second input has no effect
 sources:
 - id: PMC-7023851
-  title: 'Reductive Electrophotocatalysis: Merging Electricity and Light To Achieve Extreme Reduction
-    Potentials'
+  title: 'Reductive Electrophotocatalysis: Merging Electricity and Light To Achieve
+    Extreme Reduction Potentials'
   url: https://doi.org/10.1021/jacs.9b10678
 solves:
 - P-reductive-electrophotocatalysis-merging-electricity-and-
@@ -195,6 +211,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

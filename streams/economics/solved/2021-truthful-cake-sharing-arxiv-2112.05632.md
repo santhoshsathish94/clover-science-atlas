@@ -12,139 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 22c2f07d933019c6987cef0f3b9a983b81fe55c3078f3752701a62b4120853a5
-one_sentence_insight: The leximin solution—maximizing the worst-off agent's utility, then the second worst,
-  and so on—is truthful for any number of agents with piecewise uniform utilities in cake sharing, provided
-  the mechanism can block undesired parts.
-the_trick: 'The proof introduces ε-changes: continuous, infinitesimal linear perturbations from one utility
-  vector toward another that preserve strict orderings. A key lemma shows that if a target vector is leximin-better
-  than the current one, then any small ε-step toward it is also a leximin improvement. This reduces the
-  infinite strategy space of arbitrary misreports to a tractable class of local perturbations, and immunity
+one_sentence_insight: The leximin solution—maximizing the worst-off agent's utility,
+  then the second worst, and so on—is truthful for any number of agents with piecewise
+  uniform utilities in cake sharing, provided the mechanism can block undesired parts.
+the_trick: 'The proof introduces ε-changes: continuous, infinitesimal linear perturbations
+  from one utility vector toward another that preserve strict orderings. A key lemma
+  shows that if a target vector is leximin-better than the current one, then any small
+  ε-step toward it is also a leximin improvement. This reduces the infinite strategy
+  space of arbitrary misreports to a tractable class of local perturbations, and immunity
   to ε-changes is shown to extend to immunity against all possible manipulations.'
-counterfactual: Without the ability to block agents from accessing parts they do not claim to desire,
-  no truthful, Pareto optimal, and position-oblivious mechanism can guarantee any positive egalitarian
-  ratio—agents can always free-ride on others' claimed pieces.
+counterfactual: Without the ability to block agents from accessing parts they do not
+  claim to desire, no truthful, Pareto optimal, and position-oblivious mechanism can
+  guarantee any positive egalitarian ratio—agents can always free-ride on others'
+  claimed pieces.
 enabling_conditions:
-- Piecewise uniform utility model where each agent's desired set is a union of intervals valued uniformly
-- Blocking assumption allowing the mechanism to prevent agents from accessing parts they do not claim
-  to desire
-- Continuous cake interval with arbitrary breakpoints and arbitrary length constraint α ∈ (0,1)
-- Leximin objective equalizes utilities across agents, making averaging arguments applicable for uniqueness
+- Piecewise uniform utility model where each agent's desired set is a union of intervals
+  valued uniformly
+- Blocking assumption allowing the mechanism to prevent agents from accessing parts
+  they do not claim to desire
+- Continuous cake interval with arbitrary breakpoints and arbitrary length constraint
+  α ∈ (0,1)
+- Leximin objective equalizes utilities across agents, making averaging arguments
+  applicable for uniqueness
 problem_structure:
-  objects: A divisible heterogeneous resource (the "cake") modeled as the interval [0,1] with Lebesgue
-    measure. Each agent i has a piecewise uniform utility defined by a desired set W_i ⊆ [0,1]. The mechanism
-    selects a measurable piece A with length ℓ(A) ≤ α and assigns each agent A_i = A ∩ W_i.
-  unknown: A truthful mechanism (allocation rule) that maps reported desired sets to a piece A maximizing
-    the leximin ordering of agent utilities, while guaranteeing a positive egalitarian ratio.
-  constraints: Total selected length ℓ(A) ≤ α. Each agent's utility is u_i(S) = ℓ(S ∩ W_i). The mechanism
-    must be truthful (no agent benefits from misreporting W_i), position-oblivious (depends only on desired
-    sets, not their locations), and Pareto optimal.
-  objective: 'Leximin optimality: maximize the minimum agent utility, then the second smallest, iteratively.
-    Equivalently, find the allocation whose sorted utility vector lexicographically dominates all others.'
-  regime: Finite-agent regime with n agents, arbitrary piecewise uniform utilities, and arbitrary length
-    constraint α ∈ (0,1). The problem is combinatorial-optimization rather than asymptotic; computation
-    requires O(n²) linear programs.
-  invariants: All leximin allocations assign each agent the same utility value (utility uniqueness). The
-    egalitarian ratio α/(n − (n−1)α) is invariant across all truthful, position-oblivious mechanisms in
-    the worst case. Breakpoints partition [0,1] into intervals that are either fully desired or fully
-    undesired by each agent.
+  objects: A divisible heterogeneous resource (the "cake") modeled as the interval
+    [0,1] with Lebesgue measure. Each agent i has a piecewise uniform utility defined
+    by a desired set W_i ⊆ [0,1]. The mechanism selects a measurable piece A with
+    length ℓ(A) ≤ α and assigns each agent A_i = A ∩ W_i.
+  unknown: A truthful mechanism (allocation rule) that maps reported desired sets
+    to a piece A maximizing the leximin ordering of agent utilities, while guaranteeing
+    a positive egalitarian ratio.
+  constraints: Total selected length ℓ(A) ≤ α. Each agent's utility is u_i(S) = ℓ(S
+    ∩ W_i). The mechanism must be truthful (no agent benefits from misreporting W_i),
+    position-oblivious (depends only on desired sets, not their locations), and Pareto
+    optimal.
+  objective: 'Leximin optimality: maximize the minimum agent utility, then the second
+    smallest, iteratively. Equivalently, find the allocation whose sorted utility
+    vector lexicographically dominates all others.'
+  regime: Finite-agent regime with n agents, arbitrary piecewise uniform utilities,
+    and arbitrary length constraint α ∈ (0,1). The problem is combinatorial-optimization
+    rather than asymptotic; computation requires O(n²) linear programs.
+  invariants: All leximin allocations assign each agent the same utility value (utility
+    uniqueness). The egalitarian ratio α/(n − (n−1)α) is invariant across all truthful,
+    position-oblivious mechanisms in the worst case. Breakpoints partition [0,1] into
+    intervals that are either fully desired or fully undesired by each agent.
 failed_attempts:
-- approach: Restricted probabilistic voting with dichotomous preferences over m discrete alternatives
-    (Aziz et al., 2020)
+- approach: Restricted probabilistic voting with dichotomous preferences over m discrete
+    alternatives (Aziz et al., 2020)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The prior model restricted breakpoints to multiples of 1/m and set α = 1/m, corresponding
-    to a special case of discrete multiwinner voting. This could not handle arbitrary breakpoints or arbitrary
-    length constraints α, leaving the general continuous cake sharing problem with arbitrary piecewise
-    uniform utilities completely open.
+  why_it_failed: The prior model restricted breakpoints to multiples of 1/m and set
+    α = 1/m, corresponding to a special case of discrete multiwinner voting. This
+    could not handle arbitrary breakpoints or arbitrary length constraints α, leaving
+    the general continuous cake sharing problem with arbitrary piecewise uniform utilities
+    completely open.
   span: s:013
-- approach: Multiwinner voting rules with approval-based preferences over discrete candidates
+- approach: Multiwinner voting rules with approval-based preferences over discrete
+    candidates
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: In discrete multiwinner voting with approval preferences, no rule can simultaneously
-    satisfy fairness and truthfulness. The discrete candidate model cannot capture the continuous, undivided
-    nature of the cake, so results from that setting do not transfer.
+  why_it_failed: In discrete multiwinner voting with approval preferences, no rule
+    can simultaneously satisfy fairness and truthfulness. The discrete candidate model
+    cannot capture the continuous, undivided nature of the cake, so results from that
+    setting do not transfer.
   span: s:011
 - approach: Participatory budgeting models with prespecified project sets
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Participatory budgeting assumes a prespecified finite set of projects that agents approve
-    or reject, which cannot capture the continuous, undivided nature of the cake where agents have arbitrary
-    interval-valued preferences over a continuum.
+  why_it_failed: Participatory budgeting assumes a prespecified finite set of projects
+    that agents approve or reject, which cannot capture the continuous, undivided
+    nature of the cake where agents have arbitrary interval-valued preferences over
+    a continuum.
   span: s:012
 - approach: Maximum Nash welfare (MNW) solution for three or more agents
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The MNW solution coincides with leximin for two agents and is therefore truthful in that
-    case, but for three or more agents it is not truthful—even highly restricted subset manipulation (reporting
-    a subset of one's true desired piece) can benefit the manipulator, making it unsuitable as a general
-    truthful mechanism.
+  why_it_failed: The MNW solution coincides with leximin for two agents and is therefore
+    truthful in that case, but for three or more agents it is not truthful—even highly
+    restricted subset manipulation (reporting a subset of one's true desired piece)
+    can benefit the manipulator, making it unsuitable as a general truthful mechanism.
   span: s:009
 operator_interface:
   requires:
-  - Agents have piecewise uniform (or piecewise constant density) utility functions over a continuous
-    interval
+  - Agents have piecewise uniform (or piecewise constant density) utility functions
+    over a continuous interval
   - A blocking mechanism exists that can prevent agents from accessing undesired portions
   - The feasible allocation set is defined by a length constraint α ∈ (0,1)
-  - All breakpoints are known or reportable, partitioning the domain into finitely many homogeneous intervals
+  - All breakpoints are known or reportable, partitioning the domain into finitely
+    many homogeneous intervals
   produces:
   - A truthful allocation (no agent benefits from misreporting desired intervals)
   - Lexicographic maximin fairness guarantee with optimal egalitarian ratio α/(n−(n−1)α)
   - Polynomial-time computability via O(n²) linear programs
   conflicts_with:
   - Maximum Nash welfare objective (fails truthfulness for ≥3 agents)
-  - Absence of blocking mechanism (no truthful + Pareto-optimal + position-oblivious mechanism achieves
-    positive egalitarian ratio)
-  - General (non-piecewise-uniform) density functions (truthfulness proof does not extend)
+  - Absence of blocking mechanism (no truthful + Pareto-optimal + position-oblivious
+    mechanism achieves positive egalitarian ratio)
+  - General (non-piecewise-uniform) density functions (truthfulness proof does not
+    extend)
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A lexicographic maximin selection rule over a constrained feasible set, proven strategy-proof
-    via an ε-change perturbation argument that reduces immunity to all manipulations to immunity to infinitesimal
-    linear interpolations between utility vectors.
+  abstract_form: 'A lexicographic maximin selection rule over a constrained feasible
+    set, proven strategy-proof via an ε-change perturbation argument that reduces
+    immunity to all manipulations to immunity to infinitesimal linear interpolations
+    between utility vectors.
 
     '
-  before_state: 'n agents each report a desired subset of a continuous domain; a length-constrained feasible
-    set of allocations is defined; no mechanism yet guarantees both truthful reporting and a minimum utility
-    floor for every agent.
+  before_state: 'n agents each report a desired subset of a continuous domain; a length-constrained
+    feasible set of allocations is defined; no mechanism yet guarantees both truthful
+    reporting and a minimum utility floor for every agent.
 
     '
-  obstacle: 'The continuous strategy space (arbitrary breakpoints over [0,1] with arbitrary α) makes it
-    impossible to enumerate or bound all possible misreports, and prior discrete-domain impossibility
-    results (multiwinner voting, participatory budgeting) do not extend—leaving truthfulness of the natural
-    leximin solution unproven in the general continuous setting.
+  obstacle: 'The continuous strategy space (arbitrary breakpoints over [0,1] with
+    arbitrary α) makes it impossible to enumerate or bound all possible misreports,
+    and prior discrete-domain impossibility results (multiwinner voting, participatory
+    budgeting) do not extend—leaving truthfulness of the natural leximin solution
+    unproven in the general continuous setting.
 
     '
-  transformation: '(1) Partition the domain at all reported breakpoints into finitely many homogeneous
-    intervals, reducing the continuous allocation problem to a finite-dimensional LP. (2) Apply lexicographic
-    maximin ordering to select the allocation. (3) Prove utility uniqueness across all leximin-optimal
-    allocations via a convexity/averaging argument. (4) Define ε-changes (linear interpolations between
-    utility vectors) and prove that leximin-improvement is preserved under ε-changes. (5) Conclude that
-    immunity to ε-change manipulations implies immunity to all manipulations, establishing truthfulness.
+  transformation: '(1) Partition the domain at all reported breakpoints into finitely
+    many homogeneous intervals, reducing the continuous allocation problem to a finite-dimensional
+    LP. (2) Apply lexicographic maximin ordering to select the allocation. (3) Prove
+    utility uniqueness across all leximin-optimal allocations via a convexity/averaging
+    argument. (4) Define ε-changes (linear interpolations between utility vectors)
+    and prove that leximin-improvement is preserved under ε-changes. (5) Conclude
+    that immunity to ε-change manipulations implies immunity to all manipulations,
+    establishing truthfulness.
 
     '
-  invariant_exploited: 'The lexicographic maximin ordering is invariant under any monotone re-ranking
-    of agents and is preserved under convex combinations of feasible allocations; this convexity ensures
-    that all leximin allocations yield identical utility vectors, which is the key property enabling the
-    ε-change argument to bridge from infinitesimal to arbitrary manipulations.
+  invariant_exploited: 'The lexicographic maximin ordering is invariant under any
+    monotone re-ranking of agents and is preserved under convex combinations of feasible
+    allocations; this convexity ensures that all leximin allocations yield identical
+    utility vectors, which is the key property enabling the ε-change argument to bridge
+    from infinitesimal to arbitrary manipulations.
 
     '
-  cost_paid: 'O(n²) linear programs for computation; the blocking assumption (mechanism must enforce access
-    restrictions); restriction to piecewise uniform utilities (general densities remain open); the egalitarian
-    ratio α/(n−(n−1)α) degrades as n grows relative to α, meaning fairness guarantees weaken with more
-    agents unless α scales accordingly.
+  cost_paid: 'O(n²) linear programs for computation; the blocking assumption (mechanism
+    must enforce access restrictions); restriction to piecewise uniform utilities
+    (general densities remain open); the egalitarian ratio α/(n−(n−1)α) degrades as
+    n grows relative to α, meaning fairness guarantees weaken with more agents unless
+    α scales accordingly.
 
     '
   preconditions:
-  - Each agent's utility is piecewise uniform (constant density on desired intervals, zero elsewhere)
-  - A blocking mechanism can prevent agents from consuming portions outside their reported desired set
+  - Each agent's utility is piecewise uniform (constant density on desired intervals,
+    zero elsewhere)
+  - A blocking mechanism can prevent agents from consuming portions outside their
+    reported desired set
   - The length constraint α is fixed and known to all agents
   - Agents report their desired intervals (not strategic density functions)
   failure_modes:
-  - Without blocking, no truthful + Pareto-optimal + position-oblivious mechanism achieves positive egalitarian
-    ratio
-  - Replacing leximin with maximum Nash welfare breaks truthfulness for ≥3 agents even under subset manipulation
-  - Extending to general (non-piecewise-uniform) density functions invalidates the ε-change truthfulness
-    proof
-  - Computational cost scales as O(n²) LPs, which may be prohibitive for very large n
+  - Without blocking, no truthful + Pareto-optimal + position-oblivious mechanism
+    achieves positive egalitarian ratio
+  - Replacing leximin with maximum Nash welfare breaks truthfulness for ≥3 agents
+    even under subset manipulation
+  - Extending to general (non-piecewise-uniform) density functions invalidates the
+    ε-change truthfulness proof
+  - Computational cost scales as O(n²) LPs, which may be prohibitive for very large
+    n
 sources:
 - id: ARXIV-2112.05632
   title: Truthful Cake Sharing
@@ -190,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

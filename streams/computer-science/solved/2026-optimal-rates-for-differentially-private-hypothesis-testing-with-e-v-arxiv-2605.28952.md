@@ -12,123 +12,143 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: b5a6b9e1d19bcefdf2c668294e95c135a4b03f2f23fb8f5706e666f237dd93f6
-one_sentence_insight: The best per-sample evidence rate under differential privacy equals a duality between
-  KL divergence to the null and total-variation cost to the alternative.
-the_trick: 'Exploit the post-processing immunity of differential privacy: fix any ε-DP mechanism, then
-  post-process its output into an e-variable via the likelihood ratio of the mechanism''s output distributions
-  under alternative versus null, reducing the joint privacy-and-evidence optimization to a pure KL-divergence
-  maximization over mechanisms. This decoupling transforms the problem into a robust-statistics contamination
-  form whose optimum is characterized by a clipped likelihood-ratio construction with two thresholds solving
-  an implicit fixed-point equation.'
-counterfactual: Without the post-processing decoupling, one would need to jointly optimize privacy constraints
-  and e-variable properties simultaneously, a far harder constrained problem with no known separation
-  principle. The coupling and group-privacy argument that yields the tight upper bound would have no clean
-  entry point.
+one_sentence_insight: The best per-sample evidence rate under differential privacy
+  equals a duality between KL divergence to the null and total-variation cost to the
+  alternative.
+the_trick: 'Exploit the post-processing immunity of differential privacy: fix any
+  ε-DP mechanism, then post-process its output into an e-variable via the likelihood
+  ratio of the mechanism''s output distributions under alternative versus null, reducing
+  the joint privacy-and-evidence optimization to a pure KL-divergence maximization
+  over mechanisms. This decoupling transforms the problem into a robust-statistics
+  contamination form whose optimum is characterized by a clipped likelihood-ratio
+  construction with two thresholds solving an implicit fixed-point equation.'
+counterfactual: Without the post-processing decoupling, one would need to jointly
+  optimize privacy constraints and e-variable properties simultaneously, a far harder
+  constrained problem with no known separation principle. The coupling and group-privacy
+  argument that yields the tight upper bound would have no clean entry point.
 enabling_conditions:
-- Central-model (trusted aggregator) differential privacy, not local DP, so the post-processing property
-  applies cleanly to the aggregator's output
-- Likelihood ratio q(x)/p(x) exists pointwise (possibly unbounded) so that clipping thresholds c1 and
-  c2 can partition the sample space into three regions
-- The group-privacy lemma bounds the KL divergence of mechanism outputs by exp(ε times the number of differing
-  coordinates), enabling the coupling decomposition
+- Central-model (trusted aggregator) differential privacy, not local DP, so the post-processing
+  property applies cleanly to the aggregator's output
+- Likelihood ratio q(x)/p(x) exists pointwise (possibly unbounded) so that clipping
+  thresholds c1 and c2 can partition the sample space into three regions
+- The group-privacy lemma bounds the KL divergence of mechanism outputs by exp(ε times
+  the number of differing coordinates), enabling the coupling decomposition
 problem_structure:
-  objects: Two probability distributions P (null) and Q (alternative) on a sample space X, n i.i.d. samples,
-    ε-differentially-private mechanisms M mapping datasets to output distributions, and e-variables (non-negative
-    random variables with unit expectation under the null).
-  unknown: The exact optimal per-sample e-power rate, defined as the supremum over all ε-DP mechanisms
-    of KL(M(Q^n) || M(P^n)) / n, as n grows large.
-  constraints: 'The mechanism M must satisfy ε-differential privacy (central model): for any two datasets
-    differing in one entry, the output distributions differ by at most a multiplicative factor of exp(ε).
-    The e-variable must satisfy E_P[E] ≤ 1.'
-  objective: Maximize the per-sample KL divergence between the mechanism's output distributions under
-    alternative and null, equivalently maximize the log-expectation of the e-variable under the alternative
-    per sample.
-  regime: Asymptotic regime n → ∞ with fixed ε > 0 and fixed distributions P, Q; the batch setting with
-    n i.i.d. observations, extended to sequential testing up to a constant factor.
-  invariants: 'The post-processing property of differential privacy: any function of a DP mechanism''s
-    output remains ε-DP, so privacy loss is invariant under downstream e-variable construction. The total
-    number of differing coordinates between coupled datasets is Binomial(n, TV(Q'', Q)), which drives
-    the group-privacy bound.'
+  objects: Two probability distributions P (null) and Q (alternative) on a sample
+    space X, n i.i.d. samples, ε-differentially-private mechanisms M mapping datasets
+    to output distributions, and e-variables (non-negative random variables with unit
+    expectation under the null).
+  unknown: The exact optimal per-sample e-power rate, defined as the supremum over
+    all ε-DP mechanisms of KL(M(Q^n) || M(P^n)) / n, as n grows large.
+  constraints: 'The mechanism M must satisfy ε-differential privacy (central model):
+    for any two datasets differing in one entry, the output distributions differ by
+    at most a multiplicative factor of exp(ε). The e-variable must satisfy E_P[E]
+    ≤ 1.'
+  objective: Maximize the per-sample KL divergence between the mechanism's output
+    distributions under alternative and null, equivalently maximize the log-expectation
+    of the e-variable under the alternative per sample.
+  regime: Asymptotic regime n → ∞ with fixed ε > 0 and fixed distributions P, Q; the
+    batch setting with n i.i.d. observations, extended to sequential testing up to
+    a constant factor.
+  invariants: 'The post-processing property of differential privacy: any function
+    of a DP mechanism''s output remains ε-DP, so privacy loss is invariant under downstream
+    e-variable construction. The total number of differing coordinates between coupled
+    datasets is Binomial(n, TV(Q'', Q)), which drives the group-privacy bound.'
 failed_attempts:
 - approach: Classical decision-theoretic DP hypothesis testing with binary outputs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior work focused on binary-output decision problems rather than e-values, which cannot
-    capture the continuous evidence accumulation that e-variables provide, leaving the optimal e-power
-    rate under central DP uncharacterized.
+  why_it_failed: Prior work focused on binary-output decision problems rather than
+    e-values, which cannot capture the continuous evidence accumulation that e-variables
+    provide, leaving the optimal e-power rate under central DP uncharacterized.
   span: s:006
 - approach: Local differential privacy approaches to DP e-values
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Two of the three prior papers on DP and e-values considered local DP, which enforces
-    a stronger privacy model at substantial cost to utility, so their results do not apply to the central-model
-    setting where a trusted aggregator exists.
+  why_it_failed: Two of the three prior papers on DP and e-values considered local
+    DP, which enforces a stronger privacy model at substantial cost to utility, so
+    their results do not apply to the central-model setting where a trusted aggregator
+    exists.
   span: s:006
-- approach: Single prior central-model DP e-value result requiring bounded likelihood ratios
+- approach: Single prior central-model DP e-value result requiring bounded likelihood
+    ratios
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The one prior work on central-model DP e-values required bounded likelihood ratios between
-    null and alternative, a condition that fails even for simple Gaussian testing where the likelihood
-    ratio is unbounded, rendering the result inapplicable to most practical distribution pairs.
+  why_it_failed: The one prior work on central-model DP e-values required bounded
+    likelihood ratios between null and alternative, a condition that fails even for
+    simple Gaussian testing where the likelihood ratio is unbounded, rendering the
+    result inapplicable to most practical distribution pairs.
   span: s:007
 operator_interface:
   requires:
-  - Two known reference distributions P (null) and Q (alternative) over a common measurable sample space
+  - Two known reference distributions P (null) and Q (alternative) over a common measurable
+    sample space
   - A privacy budget eps > 0 specifying the DP constraint on the mechanism
   - Central-model (trusted aggregator) DP setting, not local DP
   produces:
   - Exact optimal per-sample e-power rate equal to inf_{Q'} KL(Q'||P) + eps * TV(Q'||Q)
   - A constructive clipped likelihood-ratio e-variable achieving the optimal rate
-  - A three-region partition (A, M, B) of the sample space parameterized by thresholds c1(lambda*), c2(lambda*)
+  - A three-region partition (A, M, B) of the sample space parameterized by thresholds
+    c1(lambda*), c2(lambda*)
   conflicts_with:
-  - Local-DP settings where the privacy model imposes per-sample noise before any aggregation
-  - Cases where the duality objective inf_{Q'} has no unique minimizer (degenerate geometry)
+  - Local-DP settings where the privacy model imposes per-sample noise before any
+    aggregation
+  - Cases where the duality objective inf_{Q'} has no unique minimizer (degenerate
+    geometry)
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'A constrained optimization over mechanisms is decomposed via strong duality into a minimization
-    over intermediate distributions of a sum of an information-divergence term and a privacy-cost term,
-    where the privacy cost is linear in a distributional distance weighted by the privacy budget.
+  abstract_form: 'A constrained optimization over mechanisms is decomposed via strong
+    duality into a minimization over intermediate distributions of a sum of an information-divergence
+    term and a privacy-cost term, where the privacy cost is linear in a distributional
+    distance weighted by the privacy budget.
 
     '
-  before_state: 'A constrained optimization problem: maximize the information divergence (KL) between
-    the output distributions of a mechanism under two hypotheses, subject to a differential-privacy constraint
-    on the mechanism, with no closed-form characterization of the optimum for arbitrary distribution pairs.
+  before_state: 'A constrained optimization problem: maximize the information divergence
+    (KL) between the output distributions of a mechanism under two hypotheses, subject
+    to a differential-privacy constraint on the mechanism, with no closed-form characterization
+    of the optimum for arbitrary distribution pairs.
 
     '
-  obstacle: 'The privacy constraint couples the mechanism''s behavior across neighboring inputs, preventing
-    direct application of unconstrained information-theoretic optimization; prior approaches either required
-    bounded likelihood ratios (a restrictive regularity condition) or addressed a weaker (local-DP) privacy
-    model.
+  obstacle: 'The privacy constraint couples the mechanism''s behavior across neighboring
+    inputs, preventing direct application of unconstrained information-theoretic optimization;
+    prior approaches either required bounded likelihood ratios (a restrictive regularity
+    condition) or addressed a weaker (local-DP) privacy model.
 
     '
-  transformation: '(1) Post-process any feasible mechanism through its likelihood ratio to reduce the
-    problem to maximizing KL of output distributions. (2) Construct a coupling between the true and shadow
-    datasets using TV-coupling disagreement indicators. (3) Apply the data-processing inequality and group-privacy
-    amplification to upper-bound the KL by inf_{Q''} [KL(Q''||P) + eps * TV(Q''||Q)]. (4) Construct a
-    clipped likelihood-ratio distribution Q~ that achieves this infimum, establishing strong duality.
+  transformation: '(1) Post-process any feasible mechanism through its likelihood
+    ratio to reduce the problem to maximizing KL of output distributions. (2) Construct
+    a coupling between the true and shadow datasets using TV-coupling disagreement
+    indicators. (3) Apply the data-processing inequality and group-privacy amplification
+    to upper-bound the KL by inf_{Q''} [KL(Q''||P) + eps * TV(Q''||Q)]. (4) Construct
+    a clipped likelihood-ratio distribution Q~ that achieves this infimum, establishing
+    strong duality.
 
     '
-  invariant_exploited: 'The post-processing property of differential privacy: any post-processing of a
-    DP mechanism remains DP, which decouples the privacy constraint from the detection-power objective
-    and allows the optimization to factor into a clean variational form.
+  invariant_exploited: 'The post-processing property of differential privacy: any
+    post-processing of a DP mechanism remains DP, which decouples the privacy constraint
+    from the detection-power objective and allows the optimization to factor into
+    a clean variational form.
 
     '
-  cost_paid: 'The optimal rate is strictly less than the unconstrained KL(P||Q) by an amount governed
-    by eps and the TV distance; the clipping thresholds c1, c2 compress the likelihood ratio, sacrificing
-    detection power proportional to the privacy budget.
+  cost_paid: 'The optimal rate is strictly less than the unconstrained KL(P||Q) by
+    an amount governed by eps and the TV distance; the clipping thresholds c1, c2
+    compress the likelihood ratio, sacrificing detection power proportional to the
+    privacy budget.
 
     '
   preconditions:
   - Two distributions P and Q are known (or estimable) over a common sample space
   - The privacy model is central-model DP (trusted aggregator), not local DP
-  - The sample space supports the TV coupling construction (standard measurable spaces suffice)
+  - The sample space supports the TV coupling construction (standard measurable spaces
+    suffice)
   failure_modes:
-  - If the likelihood ratio q/p is unbounded and the implicit fixed-point equation for lambda* has no
-    solution, the clipping construction fails (though the paper's thresholds handle most standard cases)
-  - In local-DP settings, the post-processing decoupling does not apply because noise is added before
-    aggregation, invalidating the reduction
-  - For sequential (adaptive) stopping, the batch bound holds only up to a constant multiplicative factor,
-    not exactly
+  - If the likelihood ratio q/p is unbounded and the implicit fixed-point equation
+    for lambda* has no solution, the clipping construction fails (though the paper's
+    thresholds handle most standard cases)
+  - In local-DP settings, the post-processing decoupling does not apply because noise
+    is added before aggregation, invalidating the reduction
+  - For sequential (adaptive) stopping, the batch bound holds only up to a constant
+    multiplicative factor, not exactly
 sources:
 - id: ARXIV-2605.28952
   title: Optimal Rates for Differentially Private Hypothesis Testing with E-values
@@ -176,6 +196,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

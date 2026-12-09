@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-0911.3184
 kind: solved_problem
-title: Theoretical and experimental evidence for a post-perovskite phase of MgSiO3 in Earth's D″ layer
+title: Theoretical and experimental evidence for a post-perovskite phase of MgSiO3
+  in Earth's D″ layer
 year: 2004
 streams:
 - earth-climate
@@ -12,139 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 280a250b20173f5a5c112b7bf0847dab379959d0de16f4ff05d8f9e553113d07
-one_sentence_insight: MgSiO₃ perovskite transforms into a layered post-perovskite structure at D″ pressures,
-  explaining seismic anisotropy and velocity discontinuities.
-the_trick: Ab initio enthalpy comparisons between perovskite (Pbnm) and a known CaIrO₃-type structure
-  (Cmcm) predicted a phase transition at 83–99 GPa with a Clapeyron slope of ~9.6–9.9 MPa/K, matching
-  seismological estimates. The layered post-perovskite structure naturally produces vSH > vSV anisotropy
-  and a positive shear-wave jump with a negative compressional-wave jump, explaining both the seismic
-  anisotropy and the velocity anticorrelation observed in D″.
-counterfactual: Without this predicted phase transition, the ~1% shear-wave discontinuity at ~150 km above
-  the core-mantle boundary would have remained unexplained by any known mineral physics, and the puzzling
-  seismic anisotropy and velocity anticorrelation of D″ would have persisted as open mysteries.
+one_sentence_insight: MgSiO₃ perovskite transforms into a layered post-perovskite
+  structure at D″ pressures, explaining seismic anisotropy and velocity discontinuities.
+the_trick: Ab initio enthalpy comparisons between perovskite (Pbnm) and a known CaIrO₃-type
+  structure (Cmcm) predicted a phase transition at 83–99 GPa with a Clapeyron slope
+  of ~9.6–9.9 MPa/K, matching seismological estimates. The layered post-perovskite
+  structure naturally produces vSH > vSV anisotropy and a positive shear-wave jump
+  with a negative compressional-wave jump, explaining both the seismic anisotropy
+  and the velocity anticorrelation observed in D″.
+counterfactual: Without this predicted phase transition, the ~1% shear-wave discontinuity
+  at ~150 km above the core-mantle boundary would have remained unexplained by any
+  known mineral physics, and the puzzling seismic anisotropy and velocity anticorrelation
+  of D″ would have persisted as open mysteries.
 enabling_conditions:
-- Existence of a known structural prototype (CaIrO₃-type, space group Cmcm) that could serve as a trial
-  structure for MgSiO₃ at extreme pressure
-- Availability of density-functional theory codes (LDA and GGA) capable of computing enthalpy differences
-  and elastic constants at 100+ GPa
-- Laser-heated diamond-anvil cell technology combined with synchrotron X-ray diffraction (SPring-8 BL10XU)
-  to reach 118 GPa experimentally
-- Seismological evidence of a shear-wave discontinuity with a well-constrained Clapeyron slope providing
-  a target for the predicted transition
+- Existence of a known structural prototype (CaIrO₃-type, space group Cmcm) that could
+  serve as a trial structure for MgSiO₃ at extreme pressure
+- Availability of density-functional theory codes (LDA and GGA) capable of computing
+  enthalpy differences and elastic constants at 100+ GPa
+- Laser-heated diamond-anvil cell technology combined with synchrotron X-ray diffraction
+  (SPring-8 BL10XU) to reach 118 GPa experimentally
+- Seismological evidence of a shear-wave discontinuity with a well-constrained Clapeyron
+  slope providing a target for the predicted transition
 problem_structure:
-  objects: Crystal structures of MgSiO₃ (perovskite Pbnm and post-perovskite Cmcm), their enthalpies,
-    elastic tensors, and seismic wave velocities at lower-mantle pressures and temperatures.
-  unknown: The stable crystal structure of MgSiO₃ at D″ pressures (~120 GPa), the transition pressure
-    and Clapeyron slope, and the resulting seismic velocity jumps and anisotropy.
-  constraints: Thermodynamic stability requires the post-perovskite enthalpy to be lower than perovskite
-    at D″ conditions. The Clapeyron slope must match the seismologically observed ~6–10 MPa/K. The predicted
-    shear-wave discontinuity must be ~1% and the compressional-wave discontinuity must be small. The structure
-    must produce vSH > vSV anisotropy.
-  objective: Identify a phase transition in MgSiO₃ that simultaneously explains the D″ shear-wave discontinuity,
-    its Clapeyron slope, seismic anisotropy, and shear/bulk velocity anticorrelation.
-  regime: Earth's lowermost mantle (D″ layer), pressures ~120 GPa, temperatures ~2500–4000 K, pure MgSiO₃
-    composition with minor Fe and Al substitutions.
-  invariants: Chemical composition (MgSiO₃, 5 atoms per formula unit) is conserved across the transition.
-    The total number of atoms per formula unit does not change, so no coordination-number change occurs,
-    constraining the Clapeyron slope via ΔS = ΔV·n·k_B·γ/V.
+  objects: Crystal structures of MgSiO₃ (perovskite Pbnm and post-perovskite Cmcm),
+    their enthalpies, elastic tensors, and seismic wave velocities at lower-mantle
+    pressures and temperatures.
+  unknown: The stable crystal structure of MgSiO₃ at D″ pressures (~120 GPa), the
+    transition pressure and Clapeyron slope, and the resulting seismic velocity jumps
+    and anisotropy.
+  constraints: Thermodynamic stability requires the post-perovskite enthalpy to be
+    lower than perovskite at D″ conditions. The Clapeyron slope must match the seismologically
+    observed ~6–10 MPa/K. The predicted shear-wave discontinuity must be ~1% and the
+    compressional-wave discontinuity must be small. The structure must produce vSH
+    > vSV anisotropy.
+  objective: Identify a phase transition in MgSiO₃ that simultaneously explains the
+    D″ shear-wave discontinuity, its Clapeyron slope, seismic anisotropy, and shear/bulk
+    velocity anticorrelation.
+  regime: Earth's lowermost mantle (D″ layer), pressures ~120 GPa, temperatures ~2500–4000
+    K, pure MgSiO₃ composition with minor Fe and Al substitutions.
+  invariants: Chemical composition (MgSiO₃, 5 atoms per formula unit) is conserved
+    across the transition. The total number of atoms per formula unit does not change,
+    so no coordination-number change occurs, constraining the Clapeyron slope via
+    ΔS = ΔV·n·k_B·γ/V.
 failed_attempts:
-- approach: Assuming MgSiO₃ perovskite remains stable throughout the entire lower mantle without any phase
-    transition
+- approach: Assuming MgSiO₃ perovskite remains stable throughout the entire lower
+    mantle without any phase transition
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The dominant assumption that perovskite is stable at all lower-mantle pressures could
-    not account for the observed shear-wave discontinuity, seismic anisotropy (vSH > vSV), or velocity
-    anticorrelation in D″, because no structural change was posited to produce these effects.
+  why_it_failed: The dominant assumption that perovskite is stable at all lower-mantle
+    pressures could not account for the observed shear-wave discontinuity, seismic
+    anisotropy (vSH > vSV), or velocity anticorrelation in D″, because no structural
+    change was posited to produce these effects.
   span: s:003
-- approach: Proposing decomposition of MgSiO₃ perovskite into simple oxides (MgO + SiO₂) at lower-mantle
-    conditions
+- approach: Proposing decomposition of MgSiO₃ perovskite into simple oxides (MgO +
+    SiO₂) at lower-mantle conditions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Most researchers found perovskite more stable than the oxide assemblage at lower-mantle
-    pressures, and oxide decomposition would not produce the layered structure needed to explain seismic
-    anisotropy or the correct Clapeyron slope for the observed discontinuity.
+  why_it_failed: Most researchers found perovskite more stable than the oxide assemblage
+    at lower-mantle pressures, and oxide decomposition would not produce the layered
+    structure needed to explain seismic anisotropy or the correct Clapeyron slope
+    for the observed discontinuity.
   span: s:003
-- approach: Attributing the D″ discontinuity to chemical or compositional differences between D″ and the
-    overlying mantle
+- approach: Attributing the D″ discontinuity to chemical or compositional differences
+    between D″ and the overlying mantle
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without a candidate phase transition with the right Clapeyron slope and velocity jumps,
-    the discontinuity could only be attributed to chemical differences, but dynamical and seismic modelling
-    by Sidorin et al. showed that a phase transition was the most consistent explanation, and no appropriate
-    transition was known.
+  why_it_failed: Without a candidate phase transition with the right Clapeyron slope
+    and velocity jumps, the discontinuity could only be attributed to chemical differences,
+    but dynamical and seismic modelling by Sidorin et al. showed that a phase transition
+    was the most consistent explanation, and no appropriate transition was known.
   span: s:004
 operator_interface:
   requires:
-  - A known high-pressure crystal structure template (space group and lattice topology) available as a
-    candidate phase
-  - A thermodynamic free-energy or enthalpy functional computable across a pressure–temperature grid for
-    both candidate phases
-  - Elastic constants of both phases computable from stress–strain relations at the target pressure
+  - A known high-pressure crystal structure template (space group and lattice topology)
+    available as a candidate phase
+  - A thermodynamic free-energy or enthalpy functional computable across a pressure–temperature
+    grid for both candidate phases
+  - Elastic constants of both phases computable from stress–strain relations at the
+    target pressure
   produces:
-  - A predicted phase-boundary pressure and Clapeyron slope delimiting the stability field of the new
-    phase
-  - Predicted discontinuities in density, shear-wave velocity, and compressional-wave velocity across
-    the phase boundary
-  - A structural explanation for observed anisotropy (directional velocity splitting) via layered topology
-    of the new phase
+  - A predicted phase-boundary pressure and Clapeyron slope delimiting the stability
+    field of the new phase
+  - Predicted discontinuities in density, shear-wave velocity, and compressional-wave
+    velocity across the phase boundary
+  - A structural explanation for observed anisotropy (directional velocity splitting)
+    via layered topology of the new phase
   conflicts_with:
-  - When impurity chemistry (e.g., Fe partitioning) shifts the transition pressure outside the target
-    depth range, the predicted discontinuity vanishes
-  - When the two candidate phases have nearly identical elastic tensors, the predicted velocity discontinuities
-    fall below observational resolution
+  - When impurity chemistry (e.g., Fe partitioning) shifts the transition pressure
+    outside the target depth range, the predicted discontinuity vanishes
+  - When the two candidate phases have nearly identical elastic tensors, the predicted
+    velocity discontinuities fall below observational resolution
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Compare the enthalpy (or free energy) of a known phase against a structurally distinct
-    candidate phase across a control-parameter grid; identify the crossover pressure where the candidate
-    becomes the global minimum, then derive observable discontinuities from the elastic tensors of both
-    phases at that boundary.
+  abstract_form: 'Compare the enthalpy (or free energy) of a known phase against a
+    structurally distinct candidate phase across a control-parameter grid; identify
+    the crossover pressure where the candidate becomes the global minimum, then derive
+    observable discontinuities from the elastic tensors of both phases at that boundary.
 
     '
-  before_state: 'A single-phase system assumed stable across the entire parameter range of interest, with
-    no known alternative minimum in the energy landscape at extreme conditions.
+  before_state: 'A single-phase system assumed stable across the entire parameter
+    range of interest, with no known alternative minimum in the energy landscape at
+    extreme conditions.
 
     '
-  obstacle: 'Observed discontinuities and anisotropy in a physical signal cannot be explained by any known
-    phase of the dominant constituent; the search space of candidate structures has not been explored
-    at the relevant extreme conditions.
+  obstacle: 'Observed discontinuities and anisotropy in a physical signal cannot be
+    explained by any known phase of the dominant constituent; the search space of
+    candidate structures has not been explored at the relevant extreme conditions.
 
     '
-  transformation: '(1) Enumerate a structurally distinct candidate phase from a known structural archetype.
-    (2) Compute the enthalpy of both phases via first-principles energy minimization across a pressure
-    grid. (3) Locate the enthalpy crossover to obtain the transition pressure and Clapeyron slope. (4)
-    Compute elastic tensors of both phases at the boundary to predict observable velocity and density
-    jumps. (5) Confirm experimentally via diffraction at the predicted conditions.
+  transformation: '(1) Enumerate a structurally distinct candidate phase from a known
+    structural archetype. (2) Compute the enthalpy of both phases via first-principles
+    energy minimization across a pressure grid. (3) Locate the enthalpy crossover
+    to obtain the transition pressure and Clapeyron slope. (4) Compute elastic tensors
+    of both phases at the boundary to predict observable velocity and density jumps.
+    (5) Confirm experimentally via diffraction at the predicted conditions.
 
     '
-  invariant_exploited: 'Thermodynamic stability ordering: the phase with lower enthalpy at given (P, T)
-    is the equilibrium phase. The Clapeyron slope dP/dT = ΔS/ΔV links entropy and volume discontinuities,
-    and for transitions without coordination-number change, ΔS ≈ ΔV · n · k_B · γ / V, reducing the slope
-    to a single Grüneisen parameter.
+  invariant_exploited: 'Thermodynamic stability ordering: the phase with lower enthalpy
+    at given (P, T) is the equilibrium phase. The Clapeyron slope dP/dT = ΔS/ΔV links
+    entropy and volume discontinuities, and for transitions without coordination-number
+    change, ΔS ≈ ΔV · n · k_B · γ / V, reducing the slope to a single Grüneisen parameter.
 
     '
-  cost_paid: 'Requires full first-principles enthalpy curves for two distinct crystal structures (computationally
-    expensive DFT or QMC calculations across a pressure grid); elastic tensor computation for both phases;
-    high-pressure experimental apparatus (diamond-anvil cell with synchrotron diffraction) for confirmation.
-    Approximation cost from exchange-correlation functional choice (LDA vs. GGA) shifts the predicted
-    transition pressure by ~15 GPa.
+  cost_paid: 'Requires full first-principles enthalpy curves for two distinct crystal
+    structures (computationally expensive DFT or QMC calculations across a pressure
+    grid); elastic tensor computation for both phases; high-pressure experimental
+    apparatus (diamond-anvil cell with synchrotron diffraction) for confirmation.
+    Approximation cost from exchange-correlation functional choice (LDA vs. GGA) shifts
+    the predicted transition pressure by ~15 GPa.
 
     '
   preconditions:
-  - A structurally distinct candidate phase exists in known materials databases (e.g., isostructural compounds
-    at ambient or moderate pressure)
-  - The energy functional (DFT or equivalent) is accurate enough to resolve enthalpy differences of order
-    meV/atom between competing structures
-  - The control parameter (pressure) range of interest is accessible to both computation and experiment
+  - A structurally distinct candidate phase exists in known materials databases (e.g.,
+    isostructural compounds at ambient or moderate pressure)
+  - The energy functional (DFT or equivalent) is accurate enough to resolve enthalpy
+    differences of order meV/atom between competing structures
+  - The control parameter (pressure) range of interest is accessible to both computation
+    and experiment
   failure_modes:
-  - If the candidate phase is a metastable polymorph with a kinetic barrier, the thermodynamic prediction
-    of equilibrium stability does not guarantee observability on geological timescales
-  - If impurity elements partition preferentially into one phase, the binary-system transition pressure
-    shifts and the predicted discontinuity depth moves
-  - If the two phases have very similar elastic tensors, predicted velocity jumps fall below seismic resolution
-    and the transition becomes seismically invisible despite being thermodynamically real
+  - If the candidate phase is a metastable polymorph with a kinetic barrier, the thermodynamic
+    prediction of equilibrium stability does not guarantee observability on geological
+    timescales
+  - If impurity elements partition preferentially into one phase, the binary-system
+    transition pressure shifts and the predicted discontinuity depth moves
+  - If the two phases have very similar elastic tensors, predicted velocity jumps
+    fall below seismic resolution and the transition becomes seismically invisible
+    despite being thermodynamically real
 sources:
 - id: ARXIV-0911.3184
-  title: Theoretical and experimental evidence for a post-perovskite phase of MgSiO3 in Earth's D″ layer
+  title: Theoretical and experimental evidence for a post-perovskite phase of MgSiO3
+    in Earth's D″ layer
   url: https://doi.org/10.1038/nature02701
 solves:
 - P-theoretical-and-experimental-evidence-for-a-post-perovsk
@@ -188,6 +206,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

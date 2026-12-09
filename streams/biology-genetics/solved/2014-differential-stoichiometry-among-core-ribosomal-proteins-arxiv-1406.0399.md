@@ -12,142 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 44d67dfc0042ad1eba13c2126104299f50126af740592c07da412a2d724fc5ba
-one_sentence_insight: Ribosomal proteins are not present in fixed one-to-one ratios; their stoichiometry
-  varies systematically with translational activity, growth conditions, and organism, with direct fitness
-  consequences.
-the_trick: Separate ribosomal subpopulations by velocity sedimentation on linear sucrose gradients to
-  isolate monosomes from polysomes, then quantify individual RP levels via dual-protease digestion (trypsin
-  and lys-C) with TMT labeling and Orbitrap MS2 reporter-ion intensities. The dual protease eliminates
-  peptide-specific bias, and averaging ~10 unique peptides per RP yields reproducible stoichiometry measurements
+one_sentence_insight: Ribosomal proteins are not present in fixed one-to-one ratios;
+  their stoichiometry varies systematically with translational activity, growth conditions,
+  and organism, with direct fitness consequences.
+the_trick: Separate ribosomal subpopulations by velocity sedimentation on linear sucrose
+  gradients to isolate monosomes from polysomes, then quantify individual RP levels
+  via dual-protease digestion (trypsin and lys-C) with TMT labeling and Orbitrap MS2
+  reporter-ion intensities. The dual protease eliminates peptide-specific bias, and
+  averaging ~10 unique peptides per RP yields reproducible stoichiometry measurements
   at FDR < 10⁻⁶ across fractions.
-counterfactual: Without gradient separation, all ribosomes are pooled and RP stoichiometry appears uniform,
-  masking the functional heterogeneity. Without dual-protease digestion, protease-specific peptide biases
-  confound quantification, making it impossible to distinguish true biological variation from measurement
-  artifacts.
+counterfactual: Without gradient separation, all ribosomes are pooled and RP stoichiometry
+  appears uniform, masking the functional heterogeneity. Without dual-protease digestion,
+  protease-specific peptide biases confound quantification, making it impossible to
+  distinguish true biological variation from measurement artifacts.
 enabling_conditions:
-- Linear 10%–50% sucrose gradient velocity sedimentation cleanly separates monosome from polysome ribosomal
-  populations
-- Dual protease digestion (trypsin and lys-C) provides complementary peptide coverage with 1058 peptides
-  unique to one protease and 269 shared
-- TMT tandem mass tags on Orbitrap Elite enable multiplexed MS2 reporter-ion quantification with ~10 unique
-  peptides per RP
-- Replica reproducibility of ρ = 0.92 in monosomal samples establishes measurement reliability
-- Cross-species conservation (mouse and yeast) and orthogonal Western blot validation confirm biological
-  reality
+- Linear 10%–50% sucrose gradient velocity sedimentation cleanly separates monosome
+  from polysome ribosomal populations
+- Dual protease digestion (trypsin and lys-C) provides complementary peptide coverage
+  with 1058 peptides unique to one protease and 269 shared
+- TMT tandem mass tags on Orbitrap Elite enable multiplexed MS2 reporter-ion quantification
+  with ~10 unique peptides per RP
+- Replica reproducibility of ρ = 0.92 in monosomal samples establishes measurement
+  reliability
+- Cross-species conservation (mouse and yeast) and orthogonal Western blot validation
+  confirm biological reality
 problem_structure:
-  objects: Ribosomal subpopulations (monosomes, disomes, polysomes) isolated by sucrose-gradient sedimentation;
-    individual core ribosomal proteins quantified as peptide-level mass-spectrometry intensities; yeast
-    and mouse ESC cells under varying growth conditions.
-  unknown: The relative stoichiometry of each of the ~80 core ribosomal proteins across functionally distinct
-    ribosomal subpopulations, and how that stoichiometry maps to deletion fitness.
-  constraints: Post-translational modifications can confound peptide-level measurements; protease and
-    peptide-specific biases must be controlled; velocity sedimentation imperfectly separates ribosome
-    types by mRNA length and translation state; paralog exchange complicates surface versus core RP interpretation.
-  objective: Determine whether RP stoichiometry is fixed or variable across ribosomal subpopulations,
-    quantify the magnitude and direction of variation, and establish whether variation correlates with
-    functional consequences such as deletion fitness.
-  regime: Eukaryotic cells (mouse ESCs, budding yeast) under defined growth conditions; proteomic regime
-    with ~10 unique peptides per RP quantified at FDR < 10⁻⁶; cross-species comparison regime (p < 0.03
-    for ortholog correlation).
-  invariants: The total number of core ribosomal proteins (~80) and rRNA components (4) is conserved;
-    the ribosome maintains structural integrity across subpopulations; the inverse relationship between
-    polysomal enrichment and deletion fitness holds across species and genetic screens.
+  objects: Ribosomal subpopulations (monosomes, disomes, polysomes) isolated by sucrose-gradient
+    sedimentation; individual core ribosomal proteins quantified as peptide-level
+    mass-spectrometry intensities; yeast and mouse ESC cells under varying growth
+    conditions.
+  unknown: The relative stoichiometry of each of the ~80 core ribosomal proteins across
+    functionally distinct ribosomal subpopulations, and how that stoichiometry maps
+    to deletion fitness.
+  constraints: Post-translational modifications can confound peptide-level measurements;
+    protease and peptide-specific biases must be controlled; velocity sedimentation
+    imperfectly separates ribosome types by mRNA length and translation state; paralog
+    exchange complicates surface versus core RP interpretation.
+  objective: Determine whether RP stoichiometry is fixed or variable across ribosomal
+    subpopulations, quantify the magnitude and direction of variation, and establish
+    whether variation correlates with functional consequences such as deletion fitness.
+  regime: Eukaryotic cells (mouse ESCs, budding yeast) under defined growth conditions;
+    proteomic regime with ~10 unique peptides per RP quantified at FDR < 10⁻⁶; cross-species
+    comparison regime (p < 0.03 for ortholog correlation).
+  invariants: The total number of core ribosomal proteins (~80) and rRNA components
+    (4) is conserved; the ribosome maintains structural integrity across subpopulations;
+    the inverse relationship between polysomal enrichment and deletion fitness holds
+    across species and genetic screens.
 failed_attempts:
-- approach: Radioactive labeling of RPs with ¹⁴C or ³H followed by separation on 2D gels
+- approach: Radioactive labeling of RPs with ¹⁴C or ³H followed by separation on 2D
+    gels
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These methods could not resolve RP composition across functionally distinct ribosomal
-    subpopulations (monosomes versus polysomes) with the reproducibility needed to distinguish true biological
-    variation from measurement noise, and post-translational modifications confounded peptide-level measurements.
+  why_it_failed: These methods could not resolve RP composition across functionally
+    distinct ribosomal subpopulations (monosomes versus polysomes) with the reproducibility
+    needed to distinguish true biological variation from measurement noise, and post-translational
+    modifications confounded peptide-level measurements.
   span: s:014
 - approach: Single-protease mass-spectrometry digestion for RP quantification
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A single protease yields incomplete and biased peptide coverage due to protease-specific
-    cleavage preferences, making it impossible to determine whether measured abundance differences reflect
-    true stoichiometry variation or digestion artifacts.
+  why_it_failed: A single protease yields incomplete and biased peptide coverage due
+    to protease-specific cleavage preferences, making it impossible to determine whether
+    measured abundance differences reflect true stoichiometry variation or digestion
+    artifacts.
   span: s:004
 - approach: Assuming fixed stoichiometry based on structural models of the ribosome
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Genetic perturbations to individual core RPs selectively affected translation of some
-    mRNAs but not others, and mRNAs coding for core RPs were differentially expressed across conditions,
-    contradicting the fixed-stoichiometry assumption but lacking direct quantitative measurement to resolve
-    the discrepancy.
+  why_it_failed: Genetic perturbations to individual core RPs selectively affected
+    translation of some mRNAs but not others, and mRNAs coding for core RPs were differentially
+    expressed across conditions, contradicting the fixed-stoichiometry assumption
+    but lacking direct quantitative measurement to resolve the discrepancy.
   span: s:003
 operator_interface:
   requires:
-  - A heterogeneous population separable into functionally distinct subpopulations by a physical gradient
-    or affinity method
-  - A quantification assay with per-analyte internal consistency checks (multiple independent measurements
-    per target)
+  - A heterogeneous population separable into functionally distinct subpopulations
+    by a physical gradient or affinity method
+  - A quantification assay with per-analyte internal consistency checks (multiple
+    independent measurements per target)
   - At least two orthogonal measurement modalities for cross-validation
   produces:
-  - Per-analyte quantitative composition ratios across subpopulations with statistical significance at
-    FDR < 10⁻⁶
+  - Per-analyte quantitative composition ratios across subpopulations with statistical
+    significance at FDR < 10⁻⁶
   - Reproducibility metric (ρ ≥ 0.9) confirming measurement fidelity
-  - Functional correlation linking composition ratios to independently measured fitness or activity scores
+  - Functional correlation linking composition ratios to independently measured fitness
+    or activity scores
   conflicts_with:
-  - When subpopulation separation is imperfect and mixing dilutes true differences (measured ratios become
-    lower bounds)
-  - When interchangeable subunits within a complex can substitute, confounding stoichiometry interpretation
+  - When subpopulation separation is imperfect and mixing dilutes true differences
+    (measured ratios become lower bounds)
+  - When interchangeable subunits within a complex can substitute, confounding stoichiometry
+    interpretation
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a heterogeneous population into functionally distinct subpopulations via physical
-    separation, quantify per-component composition in each subpopulation using redundant complementary
-    measurements, then correlate composition ratios with independent functional readouts to establish
-    that component proportions are non-uniform and functionally consequential.
+  abstract_form: 'Partition a heterogeneous population into functionally distinct
+    subpopulations via physical separation, quantify per-component composition in
+    each subpopulation using redundant complementary measurements, then correlate
+    composition ratios with independent functional readouts to establish that component
+    proportions are non-uniform and functionally consequential.
 
     '
-  before_state: 'A complex of N components assumed to have fixed, uniform stoichiometry across all instances
-    of the complex, with no method capable of resolving per-component abundance across functionally distinct
-    subpopulations at sufficient precision.
+  before_state: 'A complex of N components assumed to have fixed, uniform stoichiometry
+    across all instances of the complex, with no method capable of resolving per-component
+    abundance across functionally distinct subpopulations at sufficient precision.
 
     '
-  obstacle: 'Existing quantification methods lack the analytical precision to distinguish true biological
-    variation in component stoichiometry from measurement noise, and cannot resolve composition across
-    functionally distinct subpopulations of the complex; additionally, single-assay measurement introduces
-    systematic biases (e.g., protease/peptide-specific or probe-specific) that confound absolute quantification.
+  obstacle: 'Existing quantification methods lack the analytical precision to distinguish
+    true biological variation in component stoichiometry from measurement noise, and
+    cannot resolve composition across functionally distinct subpopulations of the
+    complex; additionally, single-assay measurement introduces systematic biases (e.g.,
+    protease/peptide-specific or probe-specific) that confound absolute quantification.
 
     '
-  transformation: '(1) Physically separate the complex into subpopulations by a gradient or affinity method.
-    (2) For each subpopulation, quantify each component via two complementary digestion/enrichment chemistries
-    whose biases are non-overlapping, using multiplexed barcoded reporters and averaging over multiple
-    independent measurements per component. (3) Compute per-component enrichment ratios across subpopulations
-    with statistical significance testing. (4) Validate with an orthogonal assay and a second system under
-    perturbed conditions. (5) Correlate enrichment ratios with independent functional fitness measurements.
+  transformation: '(1) Physically separate the complex into subpopulations by a gradient
+    or affinity method. (2) For each subpopulation, quantify each component via two
+    complementary digestion/enrichment chemistries whose biases are non-overlapping,
+    using multiplexed barcoded reporters and averaging over multiple independent measurements
+    per component. (3) Compute per-component enrichment ratios across subpopulations
+    with statistical significance testing. (4) Validate with an orthogonal assay and
+    a second system under perturbed conditions. (5) Correlate enrichment ratios with
+    independent functional fitness measurements.
 
     '
-  invariant_exploited: 'Complementary-bias cancellation: two measurement chemistries with non-overlapping
-    systematic errors yield consistent per-component estimates only when the measurement is unbiased;
-    agreement across ~10 independent peptides per component and replica reproducibility (ρ = 0.92) provide
-    internal consistency that rules out artifact. Cross-species conservation of enrichment ratios (p <
+  invariant_exploited: 'Complementary-bias cancellation: two measurement chemistries
+    with non-overlapping systematic errors yield consistent per-component estimates
+    only when the measurement is unbiased; agreement across ~10 independent peptides
+    per component and replica reproducibility (ρ = 0.92) provide internal consistency
+    that rules out artifact. Cross-species conservation of enrichment ratios (p <
     0.03) provides an external invariant.
 
     '
-  cost_paid: 'Requires physical separation that is inherently imperfect (subpopulations are not cleanly
-    resolved; short or transitional forms mix across fractions), so measured stoichiometry differences
-    are lower bounds on true heterogeneity. Requires two orthogonal assays and two biological systems
-    for validation, doubling experimental overhead. Paralogous component exchange can confound interpretation
-    for interchangeable subunits.
+  cost_paid: 'Requires physical separation that is inherently imperfect (subpopulations
+    are not cleanly resolved; short or transitional forms mix across fractions), so
+    measured stoichiometry differences are lower bounds on true heterogeneity. Requires
+    two orthogonal assays and two biological systems for validation, doubling experimental
+    overhead. Paralogous component exchange can confound interpretation for interchangeable
+    subunits.
 
     '
   preconditions:
-  - The complex must be separable into at least two functionally distinct subpopulations by a physical
-    method (gradient, affinity, etc.)
-  - Each component must yield multiple independent measurable peptides or probes (≥5 per component) for
-    internal consistency
-  - Two complementary measurement chemistries with non-overlapping biases must be available
-  - An independent functional readout (e.g., fitness, activity) must exist to validate biological relevance
+  - The complex must be separable into at least two functionally distinct subpopulations
+    by a physical method (gradient, affinity, etc.)
+  - Each component must yield multiple independent measurable peptides or probes (≥5
+    per component) for internal consistency
+  - Two complementary measurement chemistries with non-overlapping biases must be
+    available
+  - An independent functional readout (e.g., fitness, activity) must exist to validate
+    biological relevance
   failure_modes:
-  - Imperfect physical separation causes subpopulation mixing, diluting true stoichiometry differences
-    toward uniformity (measured ratios become lower bounds)
-  - Interchangeable or substitutable components (paralogs) can be exchanged within the complex, making
-    stoichiometry ratios ambiguous
-  - If fewer than ~5 independent peptides per component are quantifiable, internal consistency checks
-    lose statistical power
-  - Post-translational modifications that alter peptide detectability can bias quantification even with
-    dual-protease approaches
+  - Imperfect physical separation causes subpopulation mixing, diluting true stoichiometry
+    differences toward uniformity (measured ratios become lower bounds)
+  - Interchangeable or substitutable components (paralogs) can be exchanged within
+    the complex, making stoichiometry ratios ambiguous
+  - If fewer than ~5 independent peptides per component are quantifiable, internal
+    consistency checks lose statistical power
+  - Post-translational modifications that alter peptide detectability can bias quantification
+    even with dual-protease approaches
 sources:
 - id: ARXIV-1406.0399
   title: Differential stoichiometry among core ribosomal proteins
@@ -196,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

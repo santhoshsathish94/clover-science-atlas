@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2166516851
 kind: solved_problem
-title: 'Social Image and the 50-50 Norm: A Theoretical and Experimental Analysis of Audience Effects'
+title: 'Social Image and the 50-50 Norm: A Theoretical and Experimental Analysis of
+  Audience Effects'
 year: 2009
 streams:
 - economics
@@ -12,133 +13,157 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9c5475715d38a2d9a776af6ee4fe08713c66876316910489824cb2e42fc2ce06
-one_sentence_insight: The 50-50 split in the dictator game is driven by people's desire to be perceived
-  as fair, not by intrinsic fairness alone.
-the_trick: Andreoni and Bernheim model the dictator as a sender in a signaling game whose utility includes
-  a social-image term m, so the audience's inference about the dictator's fairness type t feeds back into
-  his payoff. When anonymity is removed, a pool at equal division emerges as the unique D1-refined equilibrium
-  whenever the population contains sufficiently fair-minded types.
-counterfactual: Without the social-image channel—i.e., in a purely anonymous dictator game—the standard
-  fairness hypothesis with a differentiable utility function cannot explain why anyone would choose equal
-  division, and no pool at x = 1/2 would arise.
+one_sentence_insight: The 50-50 split in the dictator game is driven by people's desire
+  to be perceived as fair, not by intrinsic fairness alone.
+the_trick: Andreoni and Bernheim model the dictator as a sender in a signaling game
+  whose utility includes a social-image term m, so the audience's inference about
+  the dictator's fairness type t feeds back into his payoff. When anonymity is removed,
+  a pool at equal division emerges as the unique D1-refined equilibrium whenever the
+  population contains sufficiently fair-minded types.
+counterfactual: Without the social-image channel—i.e., in a purely anonymous dictator
+  game—the standard fairness hypothesis with a differentiable utility function cannot
+  explain why anyone would choose equal division, and no pool at x = 1/2 would arise.
 enabling_conditions:
-- The audience observes the dictator's transfer choice x and forms posterior beliefs about his fairness
-  type t
-- The population distribution H of fairness types contains sufficiently fair-minded types (t > t*_00)
-- The D1 equilibrium refinement is applied to select a unique separating equilibrium from the restricted
-  set Q1
-- Nature's intervention probability p and forced transfer x0 are exogenously specified, enabling the extended
-  double-pool structure
+- The audience observes the dictator's transfer choice x and forms posterior beliefs
+  about his fairness type t
+- The population distribution H of fairness types contains sufficiently fair-minded
+  types (t > t*_00)
+- The D1 equilibrium refinement is applied to select a unique separating equilibrium
+  from the restricted set Q1
+- Nature's intervention probability p and forced transfer x0 are exogenously specified,
+  enabling the extended double-pool structure
 problem_structure:
-  objects: A continuum of dictator types t drawn from distribution H on [0, t_bar], each choosing a transfer
-    x in [0,1] from a unit endowment. An audience A maps observed x to posterior beliefs Phi, producing
-    social image m = B(Phi). Nature may intervene with probability p to impose a forced transfer x0.
-  unknown: The equilibrium action function Q(t) mapping each dictator type to a transfer, and the resulting
-    distribution of observed transfers—specifically whether a pool (mass point) at x = 1/2 exists.
-  constraints: 'Single-crossing fails at x = 1/2: indifference curves decline below 1/2 but rise above
-    it, making x = 1/2 a natural boundary. The audience only observes outcomes, not strategies. The D1
-    refinement restricts off-equilibrium beliefs to the set Q1 or Q2.'
-  objective: Prove existence and uniqueness of a D1-refined perfect Bayesian equilibrium with a pool at
-    equal division, and derive comparative statics of pool masses with respect to nature's intervention
-    probability p.
-  regime: Finite type space with continuous distribution H; no asymptotic regime—results hold for any
-    population distribution satisfying the sufficient-fairness condition t > t*_00.
-  invariants: The separating equilibrium path S(t) is strictly increasing in t and hits x = 1/2 at a unique
-    type t*_r_z. The cross-partial d2U/dxdt = -2(x - 1/2) flips sign at x = 1/2, anchoring the pool location
-    regardless of functional form details.
+  objects: A continuum of dictator types t drawn from distribution H on [0, t_bar],
+    each choosing a transfer x in [0,1] from a unit endowment. An audience A maps
+    observed x to posterior beliefs Phi, producing social image m = B(Phi). Nature
+    may intervene with probability p to impose a forced transfer x0.
+  unknown: The equilibrium action function Q(t) mapping each dictator type to a transfer,
+    and the resulting distribution of observed transfers—specifically whether a pool
+    (mass point) at x = 1/2 exists.
+  constraints: 'Single-crossing fails at x = 1/2: indifference curves decline below
+    1/2 but rise above it, making x = 1/2 a natural boundary. The audience only observes
+    outcomes, not strategies. The D1 refinement restricts off-equilibrium beliefs
+    to the set Q1 or Q2.'
+  objective: Prove existence and uniqueness of a D1-refined perfect Bayesian equilibrium
+    with a pool at equal division, and derive comparative statics of pool masses with
+    respect to nature's intervention probability p.
+  regime: Finite type space with continuous distribution H; no asymptotic regime—results
+    hold for any population distribution satisfying the sufficient-fairness condition
+    t > t*_00.
+  invariants: The separating equilibrium path S(t) is strictly increasing in t and
+    hits x = 1/2 at a unique type t*_r_z. The cross-partial d2U/dxdt = -2(x - 1/2)
+    flips sign at x = 1/2, anchoring the pool location regardless of functional form
+    details.
 failed_attempts:
-- approach: Pure altruism or fairness-preference models (Fehr-Schmidt 1999, Bolton-Ockenfels 2000) with
-    differentiable utility
+- approach: Pure altruism or fairness-preference models (Fehr-Schmidt 1999, Bolton-Ockenfels
+    2000) with differentiable utility
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: These models can only reconcile with the observed 50-50 split by assuming the utility
-    function is fortuitously kinked at equal division, or that the distribution of preferences contains
-    gaps and atoms, or that dictators are boundedly rational—none of which are theoretically satisfying
-    or predictive.
+  why_it_failed: These models can only reconcile with the observed 50-50 split by
+    assuming the utility function is fortuitously kinked at equal division, or that
+    the distribution of preferences contains gaps and atoms, or that dictators are
+    boundedly rational—none of which are theoretically satisfying or predictive.
   span: s:003
-- approach: Pure fairness models applied to anonymous dictator games without audience effects
+- approach: Pure fairness models applied to anonymous dictator games without audience
+    effects
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Neither altruism nor a preference for fairness explains why observability and audiences
-    play such an important role in determining the norm's strength, leaving a key experimental pattern
-    entirely unaccounted for.
+  why_it_failed: Neither altruism nor a preference for fairness explains why observability
+    and audiences play such an important role in determining the norm's strength,
+    leaving a key experimental pattern entirely unaccounted for.
   span: s:003
 operator_interface:
   requires:
-  - A population of heterogeneous agent types drawn from a known or estimable distribution on a bounded
-    interval
-  - A signal space with a natural interior reference point where type-dependent marginal costs cross zero
-  - An audience or observer that forms posterior beliefs about agent type from observed signals
-  - A single-crossing condition that holds on one side of the reference point but reverses on the other
+  - A population of heterogeneous agent types drawn from a known or estimable distribution
+    on a bounded interval
+  - A signal space with a natural interior reference point where type-dependent marginal
+    costs cross zero
+  - An audience or observer that forms posterior beliefs about agent type from observed
+    signals
+  - A single-crossing condition that holds on one side of the reference point but
+    reverses on the other
   produces:
-  - A unique D1-refined equilibrium exhibiting a probability mass pool at the reference point
-  - Comparative statics mapping exogenous intervention probability to pool masses at competing signal
-    values
-  - A separating ODE whose solution curve is strictly monotone in type and hits the reference point at
-    a unique threshold type
+  - A unique D1-refined equilibrium exhibiting a probability mass pool at the reference
+    point
+  - Comparative statics mapping exogenous intervention probability to pool masses
+    at competing signal values
+  - A separating ODE whose solution curve is strictly monotone in type and hits the
+    reference point at a unique threshold type
   conflicts_with:
-  - Populations lacking sufficiently fair-minded (high-type) agents below the threshold t*, in which case
-    no pool at the reference point exists
-  - Settings where the audience observes the full strategy set rather than only realized outcomes, breaking
-    the signaling structure
-  - Domains where the single-crossing reversal at the reference point does not hold (e.g., monotone marginal
-    costs throughout)
+  - Populations lacking sufficiently fair-minded (high-type) agents below the threshold
+    t*, in which case no pool at the reference point exists
+  - Settings where the audience observes the full strategy set rather than only realized
+    outcomes, breaking the signaling structure
+  - Domains where the single-crossing reversal at the reference point does not hold
+    (e.g., monotone marginal costs throughout)
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A signaling game with a type-dependent utility whose cross-partial with the signal reverses
-    sign at an interior reference point is refined via D1 to yield a unique equilibrium with a probability
-    mass pool at that reference point, provided the type distribution contains sufficiently high types.
+  abstract_form: 'A signaling game with a type-dependent utility whose cross-partial
+    with the signal reverses sign at an interior reference point is refined via D1
+    to yield a unique equilibrium with a probability mass pool at that reference point,
+    provided the type distribution contains sufficiently high types.
 
     '
-  before_state: 'A population of heterogeneous agents with private types on [0, t̄], a continuum of possible
-    signals, and a fairness or cost-of-deviation term that penalizes departure from an interior reference
-    point x* = 1/2. Without audience effects, no smooth utility model generates a mass point at x*; the
-    equilibrium is fully separating or requires ad-hoc kinks.
+  before_state: 'A population of heterogeneous agents with private types on [0, t̄],
+    a continuum of possible signals, and a fairness or cost-of-deviation term that
+    penalizes departure from an interior reference point x* = 1/2. Without audience
+    effects, no smooth utility model generates a mass point at x*; the equilibrium
+    is fully separating or requires ad-hoc kinks.
 
     '
-  obstacle: 'Pure preference-based models (altruism, fairness) cannot generate a pool at the reference
-    point with a smooth utility function; they require fortuitous kinks, atoms in the preference distribution,
-    or bounded rationality, and they cannot explain why observability changes behavior.
+  obstacle: 'Pure preference-based models (altruism, fairness) cannot generate a pool
+    at the reference point with a smooth utility function; they require fortuitous
+    kinks, atoms in the preference distribution, or bounded rationality, and they
+    cannot explain why observability changes behavior.
 
     '
-  transformation: 'Augment the agent''s utility with a social-image term m = B(Φ) where Φ is the audience''s
-    posterior CDF over types inferred from the observed signal. This creates a signaling game in which
-    the cross-partial ∂²U/∂x∂t changes sign at x* = 1/2 (positive below, negative above), making x* a
-    natural boundary. Solve the separating ODE S''(t) derived from the first-order condition, apply the
-    D1 criterion to select a unique equilibrium action function Q_E within the restricted set Q₁, and
-    prove that a pool at x* exists if and only if the population contains types above a threshold t*_{0,0}.
+  transformation: 'Augment the agent''s utility with a social-image term m = B(Φ)
+    where Φ is the audience''s posterior CDF over types inferred from the observed
+    signal. This creates a signaling game in which the cross-partial ∂²U/∂x∂t changes
+    sign at x* = 1/2 (positive below, negative above), making x* a natural boundary.
+    Solve the separating ODE S''(t) derived from the first-order condition, apply
+    the D1 criterion to select a unique equilibrium action function Q_E within the
+    restricted set Q₁, and prove that a pool at x* exists if and only if the population
+    contains types above a threshold t*_{0,0}.
 
     '
-  invariant_exploited: 'The sign-reversal of the cross-partial ∂²U/∂x∂t at the reference point x* = 1/2
-    creates a single-crossing boundary: higher types have lower marginal cost of increasing the signal
-    below x* but higher marginal cost above x*. This structural asymmetry is what forces the separating
-    equilibrium to converge to x* from both sides, enabling a pool.
+  invariant_exploited: 'The sign-reversal of the cross-partial ∂²U/∂x∂t at the reference
+    point x* = 1/2 creates a single-crossing boundary: higher types have lower marginal
+    cost of increasing the signal below x* but higher marginal cost above x*. This
+    structural asymmetry is what forces the separating equilibrium to converge to
+    x* from both sides, enabling a pool.
 
     '
-  cost_paid: 'The D1 refinement restricts the set of admissible audience beliefs to Q₁ (or Q₂), which
-    is a strong selection criterion; alternative refinements may yield different or multiple equilibria.
-    The model also requires the audience to observe only outcomes, not strategies, and assumes a specific
-    functional form for the social-image mapping B(Φ). Monotonicity violations in real behavior (≈12%
+  cost_paid: 'The D1 refinement restricts the set of admissible audience beliefs to
+    Q₁ (or Q₂), which is a strong selection criterion; alternative refinements may
+    yield different or multiple equilibria. The model also requires the audience to
+    observe only outcomes, not strategies, and assumes a specific functional form
+    for the social-image mapping B(Φ). Monotonicity violations in real behavior (≈12%
     of subjects) indicate the equilibrium selection is not universally binding.
 
     '
   preconditions:
-  - Type distribution H on [0, t̄] must place positive mass above the threshold t*_{0,0} for a pool at
-    x* to exist
-  - The utility function must exhibit a sign-reversing cross-partial ∂²U/∂x∂t at the reference point
-  - The audience must form beliefs about type solely from the observed signal (no direct type observation)
-  - The social-image function B(Φ) must be well-defined and monotone in the posterior belief
+  - Type distribution H on [0, t̄] must place positive mass above the threshold t*_{0,0}
+    for a pool at x* to exist
+  - The utility function must exhibit a sign-reversing cross-partial ∂²U/∂x∂t at the
+    reference point
+  - The audience must form beliefs about type solely from the observed signal (no
+    direct type observation)
+  - The social-image function B(Φ) must be well-defined and monotone in the posterior
+    belief
   failure_modes:
-  - If the population lacks sufficiently high types (t < t*_{0,0}), no pool at x* emerges and the equilibrium
-    is fully separating
-  - If the audience can observe the full strategy set rather than just the realized signal, the signaling
-    structure collapses and the social-image channel is neutralized
-  - If the cross-partial does not reverse sign at any interior point, the mechanism for forcing convergence
-    to a pool is absent
-  - D1 refinement may not select a unique equilibrium in all parameterizations, leaving prediction indeterminate
+  - If the population lacks sufficiently high types (t < t*_{0,0}), no pool at x*
+    emerges and the equilibrium is fully separating
+  - If the audience can observe the full strategy set rather than just the realized
+    signal, the signaling structure collapses and the social-image channel is neutralized
+  - If the cross-partial does not reverse sign at any interior point, the mechanism
+    for forcing convergence to a pool is absent
+  - D1 refinement may not select a unique equilibrium in all parameterizations, leaving
+    prediction indeterminate
 sources:
 - id: W2166516851
-  title: 'Social Image and the 50-50 Norm: A Theoretical and Experimental Analysis of Audience Effects'
+  title: 'Social Image and the 50-50 Norm: A Theoretical and Experimental Analysis
+    of Audience Effects'
   url: https://doi.org/10.3982/ecta7384
 solves:
 - P-social-image-and-the-50-50-norm-a-theoretical-and-experi
@@ -179,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,124 +12,147 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 034628c8b57ab2702b2c2a3ac2a7f75a36fbf6409287a0dbff0005f426210450
-one_sentence_insight: Global inland wetland loss since 1700 is 3.4 million km² (21% of baseline), far
-  below prior extrapolations of up to 87% that were inflated by sampling bias toward high-loss regions.
-the_trick: Compile 3,320 national and subnational drainage records from 154 countries into continuous
-  time series, spatially distribute drained area by land-use class probability, then calibrate the reconstruction
-  against 121 independent geolocated regional estimates. This bottom-up records plus top-down calibration
-  hybrid avoids both the sampling bias of pure extrapolation and the baseline ambiguity of pure overlay
-  methods.
-counterfactual: Without the two-step data-plus-calibration approach, the field would continue relying
-  on meta-analyses that extrapolate disproportionately from high-loss regions, inflating global loss estimates
-  by a factor of four or more. Conservation targets set against such inflated baselines would misallocate
-  protection and restoration resources.
+one_sentence_insight: Global inland wetland loss since 1700 is 3.4 million km² (21%
+  of baseline), far below prior extrapolations of up to 87% that were inflated by
+  sampling bias toward high-loss regions.
+the_trick: Compile 3,320 national and subnational drainage records from 154 countries
+  into continuous time series, spatially distribute drained area by land-use class
+  probability, then calibrate the reconstruction against 121 independent geolocated
+  regional estimates. This bottom-up records plus top-down calibration hybrid avoids
+  both the sampling bias of pure extrapolation and the baseline ambiguity of pure
+  overlay methods.
+counterfactual: Without the two-step data-plus-calibration approach, the field would
+  continue relying on meta-analyses that extrapolate disproportionately from high-loss
+  regions, inflating global loss estimates by a factor of four or more. Conservation
+  targets set against such inflated baselines would misallocate protection and restoration
+  resources.
 enabling_conditions:
-- Availability of 3,320 georeferenced national and subnational drainage records spanning 154 countries
-  and four land-use classes
-- 121 independent geolocated regional estimates of percentage wetland conversion derived from soil maps
-  and local records for calibration
-- Simulated wetland extent maps providing a spatial baseline for distributing drained area by land-use
-  class probability
-- Kolmogorov-Smirnov test framework capable of detecting sampling bias in regional study distributions
+- Availability of 3,320 georeferenced national and subnational drainage records spanning
+  154 countries and four land-use classes
+- 121 independent geolocated regional estimates of percentage wetland conversion derived
+  from soil maps and local records for calibration
+- Simulated wetland extent maps providing a spatial baseline for distributing drained
+  area by land-use class probability
+- Kolmogorov-Smirnov test framework capable of detecting sampling bias in regional
+  study distributions
 problem_structure:
-  objects: Spatially explicit wetland extent maps, national and subnational drainage records (area converted,
-    peat mass extracted), land-use classification grids (cropland, forestry, peat extraction, wetland
-    cultivation, irrigated rice, pasture, urban), and regional percentage-conversion estimates from soil
-    maps.
-  unknown: Cumulative global inland wetland area lost since 1700, spatially and temporally resolved to
-    2020, with attribution by land-use driver and country, plus ensemble uncertainty bounds.
-  constraints: Drainage records are fragmented across 154+ countries in incompatible units (area vs. peat
-    mass). Wetlands are defined as inland areas inundated or waterlogged for at least one continuous month,
-    excluding permanent rivers, lakes, and coastal intertidal zones. Regional calibration data are patchy
-    and unevenly distributed, with a demonstrated sampling bias toward high-loss areas (KS D = 0.48–0.61).
-  objective: Produce a temporally explicit, spatially resolved reconstruction of global wetland extent
-    from 1700 to 2020 that is unbiased by regional sampling skew and validated against independent regional
-    observations (R² ensemble 0.62–0.74).
-  regime: Global scale over three centuries (1700–2020), continental to grid-cell spatial resolution,
-    with heterogeneous data density across countries and land-use classes.
-  invariants: Total loss cannot exceed the 1700 baseline of 15.8 Mkm². Fractional loss is bounded in [0,
-    1]. The sum of losses across all land-use classes must equal total loss. The reconstruction must reproduce
-    known regional hotspots of wetland loss.
+  objects: Spatially explicit wetland extent maps, national and subnational drainage
+    records (area converted, peat mass extracted), land-use classification grids (cropland,
+    forestry, peat extraction, wetland cultivation, irrigated rice, pasture, urban),
+    and regional percentage-conversion estimates from soil maps.
+  unknown: Cumulative global inland wetland area lost since 1700, spatially and temporally
+    resolved to 2020, with attribution by land-use driver and country, plus ensemble
+    uncertainty bounds.
+  constraints: Drainage records are fragmented across 154+ countries in incompatible
+    units (area vs. peat mass). Wetlands are defined as inland areas inundated or
+    waterlogged for at least one continuous month, excluding permanent rivers, lakes,
+    and coastal intertidal zones. Regional calibration data are patchy and unevenly
+    distributed, with a demonstrated sampling bias toward high-loss areas (KS D =
+    0.48–0.61).
+  objective: Produce a temporally explicit, spatially resolved reconstruction of global
+    wetland extent from 1700 to 2020 that is unbiased by regional sampling skew and
+    validated against independent regional observations (R² ensemble 0.62–0.74).
+  regime: Global scale over three centuries (1700–2020), continental to grid-cell
+    spatial resolution, with heterogeneous data density across countries and land-use
+    classes.
+  invariants: Total loss cannot exceed the 1700 baseline of 15.8 Mkm². Fractional
+    loss is bounded in [0, 1]. The sum of losses across all land-use classes must
+    equal total loss. The reconstruction must reproduce known regional hotspots of
+    wetland loss.
 failed_attempts:
-- approach: Meta-analytic extrapolation of regional annual wetland change rates to global figures
+- approach: Meta-analytic extrapolation of regional annual wetland change rates to
+    global figures
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Regional studies disproportionately sampled high-loss areas, as confirmed by a two-tailed
-    Kolmogorov-Smirnov test (D = 0.48–0.61; p < 0.0001), causing extrapolated global loss estimates as
-    high as 87% that were unrepresentative of wetland heterogeneity across the globe.
+  why_it_failed: Regional studies disproportionately sampled high-loss areas, as confirmed
+    by a two-tailed Kolmogorov-Smirnov test (D = 0.48–0.61; p < 0.0001), causing extrapolated
+    global loss estimates as high as 87% that were unrepresentative of wetland heterogeneity
+    across the globe.
   span: s:012
-- approach: Geospatial overlay of cropland and urban land-use maps to estimate wetland loss
+- approach: Geospatial overlay of cropland and urban land-use maps to estimate wetland
+    loss
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Overlay methods generated similar percentage-loss estimates but diverged in their starting
-    baselines and geographic distribution of loss, making it impossible to reconcile the patchiness of
-    historical drainage statistics with the need for spatially explicit, temporally resolved global estimates.
+  why_it_failed: Overlay methods generated similar percentage-loss estimates but diverged
+    in their starting baselines and geographic distribution of loss, making it impossible
+    to reconcile the patchiness of historical drainage statistics with the need for
+    spatially explicit, temporally resolved global estimates.
   span: s:013
 operator_interface:
   requires:
-  - A heterogeneous corpus of localized records in incompatible units or scales that must be unified into
-    a single global quantity
-  - An independent set of regional ground-truth estimates with known geographic coordinates for calibration
+  - A heterogeneous corpus of localized records in incompatible units or scales that
+    must be unified into a single global quantity
+  - An independent set of regional ground-truth estimates with known geographic coordinates
+    for calibration
   - A detectable or suspected non-random sampling bias in the regional record distribution
   produces:
-  - A spatially explicit, temporally resolved global estimate with ensemble uncertainty bands
-  - A quantified bias diagnostic (e.g., KS statistic) proving or disproving representativeness of the
-    input records
+  - A spatially explicit, temporally resolved global estimate with ensemble uncertainty
+    bands
+  - A quantified bias diagnostic (e.g., KS statistic) proving or disproving representativeness
+    of the input records
   - Per-driver attribution of the global quantity to contributing sub-categories
   conflicts_with:
-  - When the underlying process is dominated by indirect or emergent drivers not captured by the recorded
-    direct drivers (e.g., climate feedbacks, sea-level rise)
-  - When the target quantity cannot be decomposed into additive sub-region contributions (non-linear or
-    threshold effects dominate)
+  - When the underlying process is dominated by indirect or emergent drivers not captured
+    by the recorded direct drivers (e.g., climate feedbacks, sea-level rise)
+  - When the target quantity cannot be decomposed into additive sub-region contributions
+    (non-linear or threshold effects dominate)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a globally heterogeneous quantity into localized records of varying granularity,
-    spatially distribute them by joint-probability weighting, calibrate against an independent regional
-    sample, and re-aggregate into a bias-corrected global estimate with ensemble uncertainty.
+  abstract_form: 'Decompose a globally heterogeneous quantity into localized records
+    of varying granularity, spatially distribute them by joint-probability weighting,
+    calibrate against an independent regional sample, and re-aggregate into a bias-corrected
+    global estimate with ensemble uncertainty.
 
     '
-  before_state: 'A fragmented corpus of localized records spanning many regions, recorded in incompatible
-    units and scales, with a suspected non-representative geographic distribution that inflates or deflates
-    any naive global extrapolation.
+  before_state: 'A fragmented corpus of localized records spanning many regions, recorded
+    in incompatible units and scales, with a suspected non-representative geographic
+    distribution that inflates or deflates any naive global extrapolation.
 
     '
-  obstacle: 'Pure extrapolation from a biased regional sample overestimates (or underestimates) the global
-    quantity; pure overlay methods suffer from baseline ambiguity and cannot reconcile heterogeneous record
-    formats into a coherent spatiotemporal reconstruction.
+  obstacle: 'Pure extrapolation from a biased regional sample overestimates (or underestimates)
+    the global quantity; pure overlay methods suffer from baseline ambiguity and cannot
+    reconcile heterogeneous record formats into a coherent spatiotemporal reconstruction.
 
     '
-  transformation: '(1) Compile all localized records into a unified database, normalizing units. (2) Interpolate
-    country-level records into continuous time series. (3) Spatially allocate each record''s contribution
-    by the joint probability of each sub-category within each grid cell. (4) Calibrate the reconstruction
-    against an independent set of geolocated regional estimates. (5) Re-aggregate calibrated sub-regional
-    estimates into a global total with ensemble uncertainty from parameter permutations.
+  transformation: '(1) Compile all localized records into a unified database, normalizing
+    units. (2) Interpolate country-level records into continuous time series. (3)
+    Spatially allocate each record''s contribution by the joint probability of each
+    sub-category within each grid cell. (4) Calibrate the reconstruction against an
+    independent set of geolocated regional estimates. (5) Re-aggregate calibrated
+    sub-regional estimates into a global total with ensemble uncertainty from parameter
+    permutations.
 
     '
-  invariant_exploited: 'Additive decomposability of the global quantity into sub-regional contributions,
-    combined with the statistical detectability of sampling bias (via distributional tests such as Kolmogorov–Smirnov)
-    that allows the reconstruction to be validated against the biased input sample.
+  invariant_exploited: 'Additive decomposability of the global quantity into sub-regional
+    contributions, combined with the statistical detectability of sampling bias (via
+    distributional tests such as Kolmogorov–Smirnov) that allows the reconstruction
+    to be validated against the biased input sample.
 
     '
-  cost_paid: 'A residual negative bias of −14% to −23% relative to regional data due to patchiness of
-    historical records and restrained imputation over data gaps; certain sub-regions (e.g., tropical peatlands)
-    remain systematically underestimated; indirect drivers outside the recorded categories are excluded.
+  cost_paid: 'A residual negative bias of −14% to −23% relative to regional data due
+    to patchiness of historical records and restrained imputation over data gaps;
+    certain sub-regions (e.g., tropical peatlands) remain systematically underestimated;
+    indirect drivers outside the recorded categories are excluded.
 
     '
   preconditions:
   - The global quantity must be additively decomposable into sub-regional contributions
-  - A sufficient number of independent regional estimates must exist for calibration (not fewer than ~100
-    for robust R² estimation)
-  - The dominant drivers of change must be identifiable and categorizable into a finite set of sub-categories
-  - Records must span enough countries and time periods to support interpolation into continuous series
+  - A sufficient number of independent regional estimates must exist for calibration
+    (not fewer than ~100 for robust R² estimation)
+  - The dominant drivers of change must be identifiable and categorizable into a finite
+    set of sub-categories
+  - Records must span enough countries and time periods to support interpolation into
+    continuous series
   failure_modes:
-  - When indirect or emergent drivers (e.g., climate feedbacks, secondary effects) dominate the global
-    change signal, the additive decomposition misses them entirely
-  - When the regional calibration set is itself biased or too sparse, the calibration step propagates
-    rather than corrects the bias
-  - When sub-categories are not cleanly separable (e.g., overlapping land-use types), the joint-probability
-    spatial allocation introduces cross-contamination between categories
-  - When the underlying process involves threshold effects or non-linearities, linear interpolation and
-    additive re-aggregation break down
+  - When indirect or emergent drivers (e.g., climate feedbacks, secondary effects)
+    dominate the global change signal, the additive decomposition misses them entirely
+  - When the regional calibration set is itself biased or too sparse, the calibration
+    step propagates rather than corrects the bias
+  - When sub-categories are not cleanly separable (e.g., overlapping land-use types),
+    the joint-probability spatial allocation introduces cross-contamination between
+    categories
+  - When the underlying process involves threshold effects or non-linearities, linear
+    interpolation and additive re-aggregation break down
 sources:
 - id: W4319591135
   title: Extensive global wetland loss over the past three centuries
@@ -177,6 +200,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

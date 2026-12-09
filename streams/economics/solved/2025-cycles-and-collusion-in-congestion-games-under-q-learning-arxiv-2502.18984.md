@@ -12,131 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 30780d925c204bac5cb446ef79a33e6c29afaf47e3e2e2ec63964e08272b02c3
-one_sentence_insight: A deliberate delay asymmetry between self-learning and monitoring-feedback rates
-  in Q-learners generates sustained Edgeworth-like cycles that beat the Pareto-inferior Nash equilibrium
-  in congestion games.
-the_trick: Introduce two distinct learning rates—fast α for updating the chosen action's Q-value and slow
-  β for updating unchosen actions' Q-values via monitoring feedback—so that agents react quickly to their
-  own outcomes but lag in reacting to others'. This α > β delay asymmetry creates oscillatory dynamics
-  that prevent convergence to the bad Nash equilibrium and instead produce endogenous cycling through
-  Pareto-superior outcomes.
-counterfactual: Without the β-delay asymmetry, or with decaying exploration rates, Q-learners converge
-  to the Pareto-inferior all-cross Nash equilibrium (cost 2) instead of cycling through better outcomes
-  (cost 1.5). The collective cycling benefit is also individually exploitable—any single agent can flip
-  to slow α / fast β for unilateral advantage.
+one_sentence_insight: A deliberate delay asymmetry between self-learning and monitoring-feedback
+  rates in Q-learners generates sustained Edgeworth-like cycles that beat the Pareto-inferior
+  Nash equilibrium in congestion games.
+the_trick: Introduce two distinct learning rates—fast α for updating the chosen action's
+  Q-value and slow β for updating unchosen actions' Q-values via monitoring feedback—so
+  that agents react quickly to their own outcomes but lag in reacting to others'.
+  This α > β delay asymmetry creates oscillatory dynamics that prevent convergence
+  to the bad Nash equilibrium and instead produce endogenous cycling through Pareto-superior
+  outcomes.
+counterfactual: Without the β-delay asymmetry, or with decaying exploration rates,
+  Q-learners converge to the Pareto-inferior all-cross Nash equilibrium (cost 2) instead
+  of cycling through better outcomes (cost 1.5). The collective cycling benefit is
+  also individually exploitable—any single agent can flip to slow α / fast β for unilateral
+  advantage.
 enabling_conditions:
 - Constant (non-decaying) exploration rate ε > 0 maintained throughout learning
-- Strict learning-rate asymmetry α > β between self-feedback and monitoring-feedback updates
-- Congestion game structure exhibiting a Braess Paradox (Nash equilibrium Pareto-dominated by a feasible
-  split)
+- Strict learning-rate asymmetry α > β between self-feedback and monitoring-feedback
+  updates
+- Congestion game structure exhibiting a Braess Paradox (Nash equilibrium Pareto-dominated
+  by a feasible split)
 - Sufficiently large population n for cycle dynamics to stabilize across agents
 problem_structure:
-  objects: A population of n Q-learners, each maintaining a Q-vector over three actions (up, down, cross)
-    in a Braess Paradox congestion game, with two learning rates α (self-feedback) and β (monitoring-feedback)
-    and constant ε-greedy exploration.
-  unknown: Whether time-averaged payoffs of the Q-learning dynamics converge to the Pareto-inferior Nash
-    equilibrium or sustain Pareto-superior cyclical outcomes, and whether the parameter regime producing
-    cycling is incentive-compatible in a meta-game.
-  constraints: Exploration must be constant and non-decaying (ε > 0); monitoring-feedback rate must satisfy
-    β < α; the game has a unique pure-strategy Nash equilibrium (all-cross, cost 2) that is Pareto-dominated
-    by the social optimum (half up, half down, cost 1.5).
-  objective: Characterize the learning-rate parameter space (α, β, ε) that produces sustained cycles with
-    time-averaged payoffs beating Nash, and determine whether those parameters form a Nash equilibrium
-    of the parameter-picking meta-game.
-  regime: Finite-population repeated game (n up to 100 agents) with constant exploration, operating in
-    the non-asymptotic regime where learning transients and cycle dynamics dominate over convergence guarantees.
-  invariants: The Braess Paradox cost structure is fixed—Nash cost is always 2 and social optimum is always
-    1.5 regardless of n; the α > β ordering is maintained throughout; exploration ε remains constant and
-    never decays to zero.
+  objects: A population of n Q-learners, each maintaining a Q-vector over three actions
+    (up, down, cross) in a Braess Paradox congestion game, with two learning rates
+    α (self-feedback) and β (monitoring-feedback) and constant ε-greedy exploration.
+  unknown: Whether time-averaged payoffs of the Q-learning dynamics converge to the
+    Pareto-inferior Nash equilibrium or sustain Pareto-superior cyclical outcomes,
+    and whether the parameter regime producing cycling is incentive-compatible in
+    a meta-game.
+  constraints: Exploration must be constant and non-decaying (ε > 0); monitoring-feedback
+    rate must satisfy β < α; the game has a unique pure-strategy Nash equilibrium
+    (all-cross, cost 2) that is Pareto-dominated by the social optimum (half up, half
+    down, cost 1.5).
+  objective: Characterize the learning-rate parameter space (α, β, ε) that produces
+    sustained cycles with time-averaged payoffs beating Nash, and determine whether
+    those parameters form a Nash equilibrium of the parameter-picking meta-game.
+  regime: Finite-population repeated game (n up to 100 agents) with constant exploration,
+    operating in the non-asymptotic regime where learning transients and cycle dynamics
+    dominate over convergence guarantees.
+  invariants: The Braess Paradox cost structure is fixed—Nash cost is always 2 and
+    social optimum is always 1.5 regardless of n; the α > β ordering is maintained
+    throughout; exploration ε remains constant and never decays to zero.
 failed_attempts:
-- approach: Single-rate Q-learning with bandit feedback only (agents learn exclusively from actions they
-    took)
+- approach: Single-rate Q-learning with bandit feedback only (agents learn exclusively
+    from actions they took)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior algorithmic-collusion studies in Bertrand oligopoly and Prisoner's Dilemma assumed
-    bandit feedback only—agents never observe payoffs of unchosen actions—so they could not investigate
-    how monitoring-feedback delays affect dynamics or generate cycling behavior.
+  why_it_failed: Prior algorithmic-collusion studies in Bertrand oligopoly and Prisoner's
+    Dilemma assumed bandit feedback only—agents never observe payoffs of unchosen
+    actions—so they could not investigate how monitoring-feedback delays affect dynamics
+    or generate cycling behavior.
   span: s:023
 - approach: Homogeneous-parameter Q-learning without meta-game incentive analysis
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Earlier work assumed all agents share the same learning parameters without testing whether
-    those parameters are incentive-compatible in a meta-game where agents can choose their own learning
-    rates, leaving open whether the cooperative regime is stable under strategic manipulation.
+  why_it_failed: Earlier work assumed all agents share the same learning parameters
+    without testing whether those parameters are incentive-compatible in a meta-game
+    where agents can choose their own learning rates, leaving open whether the cooperative
+    regime is stable under strategic manipulation.
   span: s:006
-- approach: Attributing cycles in congestion games to convergence to Markov equilibria (Klein 2021)
+- approach: Attributing cycles in congestion games to convergence to Markov equilibria
+    (Klein 2021)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Cycles observed in earlier congestion-game work were attributed to convergence to Markov
-    equilibria rather than to learning-pattern delays, providing no framework connecting learning-rate
-    asymmetry between self-feedback and monitoring-feedback to cycle generation.
+  why_it_failed: Cycles observed in earlier congestion-game work were attributed to
+    convergence to Markov equilibria rather than to learning-pattern delays, providing
+    no framework connecting learning-rate asymmetry between self-feedback and monitoring-feedback
+    to cycle generation.
   span: s:011
 operator_interface:
   requires:
   - A repeated strategic game with a Pareto-inefficient pure-strategy Nash equilibrium
-  - Agents with access to both self-feedback (chosen-action payoff) and monitoring-feedback (unchosen-action
-    payoff) signals
-  - Ability to set and maintain two distinct learning rates alpha and beta with alpha > beta
+  - Agents with access to both self-feedback (chosen-action payoff) and monitoring-feedback
+    (unchosen-action payoff) signals
+  - Ability to set and maintain two distinct learning rates alpha and beta with alpha
+    > beta
   - Constant non-decaying exploration rate epsilon > 0
   produces:
-  - Endogenous Edgeworth-like cycling whose time-averaged payoffs exceed the stage-game Nash equilibrium
-    payoff
-  - A two-stage meta-game in which the collectively optimal parameter regime is individually exploitable
+  - Endogenous Edgeworth-like cycling whose time-averaged payoffs exceed the stage-game
+    Nash equilibrium payoff
+  - A two-stage meta-game in which the collectively optimal parameter regime is individually
+    exploitable
   conflicts_with:
-  - Decaying or zero exploration rate epsilon causes convergence to the Pareto-inferior Nash equilibrium
-  - Symmetric learning rates (alpha = beta) eliminate the delay asymmetry and collapse cycling
-  - Heterogeneous endogenous parameter selection dynamics beyond the static meta-game are not covered
+  - Decaying or zero exploration rate epsilon causes convergence to the Pareto-inferior
+    Nash equilibrium
+  - Symmetric learning rates (alpha = beta) eliminate the delay asymmetry and collapse
+    cycling
+  - Heterogeneous endogenous parameter selection dynamics beyond the static meta-game
+    are not covered
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Introduce a deliberate asymmetry between two feedback-processing rates in a repeated
-    multi-agent learning system so that the resulting delay mismatch generates sustained oscillations
-    whose time-averaged outcomes dominate the static Nash equilibrium, while simultaneously exposing that
-    the collectively beneficial parameter regime is not incentive-compatible in a meta-game over parameter
-    choices.
+  abstract_form: 'Introduce a deliberate asymmetry between two feedback-processing
+    rates in a repeated multi-agent learning system so that the resulting delay mismatch
+    generates sustained oscillations whose time-averaged outcomes dominate the static
+    Nash equilibrium, while simultaneously exposing that the collectively beneficial
+    parameter regime is not incentive-compatible in a meta-game over parameter choices.
 
     '
-  before_state: 'A population of agents repeatedly selecting among actions in a strategic game with a
-    unique Pareto-inefficient pure-strategy Nash equilibrium; agents use a single-rate learning rule with
-    constant exploration, causing convergence to the inefficient equilibrium.
+  before_state: 'A population of agents repeatedly selecting among actions in a strategic
+    game with a unique Pareto-inefficient pure-strategy Nash equilibrium; agents use
+    a single-rate learning rule with constant exploration, causing convergence to
+    the inefficient equilibrium.
 
     '
-  obstacle: 'Single-rate learning with constant exploration drives the population to the Pareto-inferior
-    Nash equilibrium because fast convergence to best-response eliminates the oscillatory dynamics needed
-    to sustain cooperative outcomes; prior work lacked a framework connecting feedback-rate asymmetry
-    to cycle generation and to strategic incentive compatibility in parameter selection.
+  obstacle: 'Single-rate learning with constant exploration drives the population
+    to the Pareto-inferior Nash equilibrium because fast convergence to best-response
+    eliminates the oscillatory dynamics needed to sustain cooperative outcomes; prior
+    work lacked a framework connecting feedback-rate asymmetry to cycle generation
+    and to strategic incentive compatibility in parameter selection.
 
     '
-  transformation: 'Split the learning update into two rates—alpha for self-feedback on the chosen action
-    and beta < alpha for monitoring-feedback on unchosen actions—creating a delay asymmetry that prevents
-    convergence and produces Edgeworth-like cycles; then formulate a two-stage meta-game (parameter selection
-    then repeated play) to analyze incentive compatibility of the parameter regime.
+  transformation: 'Split the learning update into two rates—alpha for self-feedback
+    on the chosen action and beta < alpha for monitoring-feedback on unchosen actions—creating
+    a delay asymmetry that prevents convergence and produces Edgeworth-like cycles;
+    then formulate a two-stage meta-game (parameter selection then repeated play)
+    to analyze incentive compatibility of the parameter regime.
 
     '
-  invariant_exploited: 'The exponential moving average memory depth ~1/rate creates a phase lag between
-    self-feedback and monitoring-feedback signals; when alpha > beta, agents react quickly to their own
-    payoff but slowly to others'', producing overshoot-and-oscillate dynamics analogous to delayed negative
-    feedback in control systems.
+  invariant_exploited: 'The exponential moving average memory depth ~1/rate creates
+    a phase lag between self-feedback and monitoring-feedback signals; when alpha
+    > beta, agents react quickly to their own payoff but slowly to others'', producing
+    overshoot-and-oscillate dynamics analogous to delayed negative feedback in control
+    systems.
 
     '
-  cost_paid: 'The collectively optimal cycling regime (fast alpha, slow beta) is individually exploitable—any
-    single agent gains by flipping to slow alpha, fast beta—so the mechanism is not a Nash equilibrium
-    of the meta-game and is fragile to strategic parameter manipulation; additionally, constant non-decaying
-    exploration is required, which is unrealistic in finite-horizon settings.
+  cost_paid: 'The collectively optimal cycling regime (fast alpha, slow beta) is individually
+    exploitable—any single agent gains by flipping to slow alpha, fast beta—so the
+    mechanism is not a Nash equilibrium of the meta-game and is fragile to strategic
+    parameter manipulation; additionally, constant non-decaying exploration is required,
+    which is unrealistic in finite-horizon settings.
 
     '
   preconditions:
   - Repeated strategic game with a Pareto-inefficient pure-strategy Nash equilibrium
-  - Agents observe both chosen-action payoff and unchosen-action payoff (monitoring feedback)
+  - Agents observe both chosen-action payoff and unchosen-action payoff (monitoring
+    feedback)
   - Two distinct learning rates can be set with alpha > beta
   - Constant non-decaying exploration rate epsilon > 0 maintained throughout
   failure_modes:
-  - With decaying or zero exploration, agents converge to the Pareto-inferior Nash equilibrium and cycling
-    vanishes
-  - With symmetric rates (alpha = beta), the delay asymmetry disappears and no oscillation is generated
-  - The collectively beneficial parameter regime is not a meta-game Nash equilibrium, so strategic agents
-    can exploit it
-  - Heterogeneous populations with fully endogenous parameter dynamics beyond the static meta-game are
-    not addressed
+  - With decaying or zero exploration, agents converge to the Pareto-inferior Nash
+    equilibrium and cycling vanishes
+  - With symmetric rates (alpha = beta), the delay asymmetry disappears and no oscillation
+    is generated
+  - The collectively beneficial parameter regime is not a meta-game Nash equilibrium,
+    so strategic agents can exploit it
+  - Heterogeneous populations with fully endogenous parameter dynamics beyond the
+    static meta-game are not addressed
 sources:
 - id: ARXIV-2502.18984
   title: Cycles and collusion in congestion games under Q-learning
@@ -181,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

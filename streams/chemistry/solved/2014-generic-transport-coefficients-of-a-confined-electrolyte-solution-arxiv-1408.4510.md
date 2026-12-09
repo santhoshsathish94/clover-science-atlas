@@ -12,150 +12,176 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 8870011bf34b95a9df06efb7fe5524eb0826943cb8eb4596b3269c2ee900374d
-one_sentence_insight: All coupled electrokinetic transport in a confined electrolyte reduces to six equilibrium
-  Green–Kubo coefficients transformed into any observable pairing via a fixed linear mapping matrix.
-the_trick: The authors identify that all physically measurable fluxes (volume flow, electric current,
-  solute flux) are linear combinations of three fundamental component molar fluxes, and all driving forces
-  are linear combinations of three chemical potential gradients. By computing only the six independent
-  symmetric coefficients of the 3×3 component transport matrix from equilibrium time-correlation functions,
-  then applying the algebraic transformation M̃ = SMSᵀ with a known mapping matrix S, every physical transport
-  coefficient is obtained without any additional simulation. Onsager reciprocity is guaranteed by construction
-  because congruence transformations preserve symmetry.
-counterfactual: Without the unified component-flux framework, each of the nine physical transport coefficients
-  would require its own dedicated non-equilibrium MD simulation, and Onsager reciprocity would have to
-  be verified case by case rather than being automatically satisfied. The solute flux and chemical potential
-  gradient would remain outside the transport description, leaving diffusio-osmotic and electro-osmotic
+one_sentence_insight: All coupled electrokinetic transport in a confined electrolyte
+  reduces to six equilibrium Green–Kubo coefficients transformed into any observable
+  pairing via a fixed linear mapping matrix.
+the_trick: The authors identify that all physically measurable fluxes (volume flow,
+  electric current, solute flux) are linear combinations of three fundamental component
+  molar fluxes, and all driving forces are linear combinations of three chemical potential
+  gradients. By computing only the six independent symmetric coefficients of the 3×3
+  component transport matrix from equilibrium time-correlation functions, then applying
+  the algebraic transformation M̃ = SMSᵀ with a known mapping matrix S, every physical
+  transport coefficient is obtained without any additional simulation. Onsager reciprocity
+  is guaranteed by construction because congruence transformations preserve symmetry.
+counterfactual: Without the unified component-flux framework, each of the nine physical
+  transport coefficients would require its own dedicated non-equilibrium MD simulation,
+  and Onsager reciprocity would have to be verified case by case rather than being
+  automatically satisfied. The solute flux and chemical potential gradient would remain
+  outside the transport description, leaving diffusio-osmotic and electro-osmotic
   diffusion phenomena unexplained.
 enabling_conditions:
 - Linear-response regime where fluxes are proportional to applied forces
 - Time-reversal symmetry of microscopic dynamics (required for Onsager reciprocity)
-- Known linear mapping matrix S built from molar masses, valences, and elementary charge
-- Sufficient statistical sampling (ten independent 5 ns equilibrium runs) to obtain smooth flux time-correlation
-  functions
-- Three-component electrolyte model (solvent, cation, anion) with well-defined component molar fluxes
+- Known linear mapping matrix S built from molar masses, valences, and elementary
+  charge
+- Sufficient statistical sampling (ten independent 5 ns equilibrium runs) to obtain
+  smooth flux time-correlation functions
+- Three-component electrolyte model (solvent, cation, anion) with well-defined component
+  molar fluxes
 problem_structure:
-  objects: Three-component electrolyte (solvent, cation, anion) confined between charged walls. Component
-    molar fluxes N_α (α = solvent, cation, anion) driven by chemical potential gradient forces F_α. A
-    symmetric 3×3 transport matrix M_{αβ} computed from equilibrium flux time-correlation functions. A
-    linear mapping matrix S constructed from molar masses, valences, and Avogadro's number that connects
-    component fluxes to observable fluxes (volume flow Q, electric current J, solute flux G) and component
-    forces to observable forces (pressure gradient P, electric field E, chemical potential gradient H).
-  unknown: The nine physical transport coefficients M̃_{jk} relating observable fluxes (Q, J, G) to observable
-    forces (P, E, H), including electro-osmotic mobility, streaming current, diffusio-osmotic coefficient,
-    electric conductivity, and ion diffusion coefficients, all derivable from six independent equilibrium
-    Green–Kubo integrals.
-  constraints: 'The 3×3 transport matrix M_{αβ} must be symmetric (Onsager reciprocity: M_{αβ} = M_{βα}),
-    reducing independent coefficients to six. The physical transport matrix M̃ = SMSᵀ must inherit this
-    symmetry automatically. The mapping matrix S is fixed by physical constants (molar masses, valences,
-    elementary charge) and geometry. Linear-response regime is required; nonlinear effects at large fields
+  objects: Three-component electrolyte (solvent, cation, anion) confined between charged
+    walls. Component molar fluxes N_α (α = solvent, cation, anion) driven by chemical
+    potential gradient forces F_α. A symmetric 3×3 transport matrix M_{αβ} computed
+    from equilibrium flux time-correlation functions. A linear mapping matrix S constructed
+    from molar masses, valences, and Avogadro's number that connects component fluxes
+    to observable fluxes (volume flow Q, electric current J, solute flux G) and component
+    forces to observable forces (pressure gradient P, electric field E, chemical potential
+    gradient H).
+  unknown: The nine physical transport coefficients M̃_{jk} relating observable fluxes
+    (Q, J, G) to observable forces (P, E, H), including electro-osmotic mobility,
+    streaming current, diffusio-osmotic coefficient, electric conductivity, and ion
+    diffusion coefficients, all derivable from six independent equilibrium Green–Kubo
+    integrals.
+  constraints: 'The 3×3 transport matrix M_{αβ} must be symmetric (Onsager reciprocity:
+    M_{αβ} = M_{βα}), reducing independent coefficients to six. The physical transport
+    matrix M̃ = SMSᵀ must inherit this symmetry automatically. The mapping matrix
+    S is fixed by physical constants (molar masses, valences, elementary charge) and
+    geometry. Linear-response regime is required; nonlinear effects at large fields
     break the framework.'
-  objective: Compute all nine physical transport coefficients from equilibrium simulations alone, verify
-    Onsager reciprocity numerically, and validate predictions against non-equilibrium MD across varying
-    salt concentrations and surface charge densities.
-  regime: Linear-response regime of a confined aqueous NaCl electrolyte between charged planar walls at
-    room temperature. Salt concentrations up to ~0.4 M and surface charge densities of 0.082 and 0.228
-    C/m². Equilibrium MD with 5 ns runs averaged over ten independent trajectories.
-  invariants: Symmetry of M_{αβ} (Onsager reciprocity) is preserved under the congruence transformation
-    M̃ = SMSᵀ. Positive definiteness of M̃ is maintained for all studied concentrations and charge densities.
-    The number of independent transport coefficients is always six, regardless of which physical flux-force
-    pairing is chosen.
+  objective: Compute all nine physical transport coefficients from equilibrium simulations
+    alone, verify Onsager reciprocity numerically, and validate predictions against
+    non-equilibrium MD across varying salt concentrations and surface charge densities.
+  regime: Linear-response regime of a confined aqueous NaCl electrolyte between charged
+    planar walls at room temperature. Salt concentrations up to ~0.4 M and surface
+    charge densities of 0.082 and 0.228 C/m². Equilibrium MD with 5 ns runs averaged
+    over ten independent trajectories.
+  invariants: Symmetry of M_{αβ} (Onsager reciprocity) is preserved under the congruence
+    transformation M̃ = SMSᵀ. Positive definiteness of M̃ is maintained for all studied
+    concentrations and charge densities. The number of independent transport coefficients
+    is always six, regardless of which physical flux-force pairing is chosen.
 failed_attempts:
-- approach: Standard 2×2 Onsager matrix coupling only volume flow Q and electric current J to pressure
-    gradient P and electric field E
+- approach: Standard 2×2 Onsager matrix coupling only volume flow Q and electric current
+    J to pressure gradient P and electric field E
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The 2×2 framework entirely omits the solute flux G and the chemical potential gradient
-    H, leaving diffusio-osmotic current and electro-osmotic diffusion phenomena outside the transport
-    description, which are critical for emerging energy-conversion devices.
+  why_it_failed: The 2×2 framework entirely omits the solute flux G and the chemical
+    potential gradient H, leaving diffusio-osmotic current and electro-osmotic diffusion
+    phenomena outside the transport description, which are critical for emerging energy-conversion
+    devices.
   span: s:009
-- approach: Individual non-equilibrium MD simulations for each physical transport coefficient
+- approach: Individual non-equilibrium MD simulations for each physical transport
+    coefficient
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Each physical transport coefficient required its own dedicated non-equilibrium MD simulation,
-    which is computationally expensive and provides no built-in guarantee of Onsager reciprocity, forcing
-    case-by-case verification of a symmetry that should hold universally.
+  why_it_failed: Each physical transport coefficient required its own dedicated non-equilibrium
+    MD simulation, which is computationally expensive and provides no built-in guarantee
+    of Onsager reciprocity, forcing case-by-case verification of a symmetry that should
+    hold universally.
   span: s:010
-- approach: Direct measurement of physical fluxes without identifying fundamental component fluxes
+- approach: Direct measurement of physical fluxes without identifying fundamental
+    component fluxes
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without a systematic algebraic mapping between the physically measured fluxes (Q, J,
-    G) and the fundamental component molar fluxes (N_s, N_c, N_a), one could not determine how many truly
-    independent transport coefficients exist or how they relate to each other.
+  why_it_failed: Without a systematic algebraic mapping between the physically measured
+    fluxes (Q, J, G) and the fundamental component molar fluxes (N_s, N_c, N_a), one
+    could not determine how many truly independent transport coefficients exist or
+    how they relate to each other.
   span: s:016
 operator_interface:
   requires:
-  - A multi-component system whose observable fluxes are linear combinations of fundamental component
-    fluxes via a known constant mapping matrix
-  - Time-reversal symmetry of microscopic dynamics so that the fundamental transport matrix is symmetric
-    (Onsager reciprocity)
-  - Access to equilibrium time-correlation functions of component fluxes (Green-Kubo integrals must converge)
+  - A multi-component system whose observable fluxes are linear combinations of fundamental
+    component fluxes via a known constant mapping matrix
+  - Time-reversal symmetry of microscopic dynamics so that the fundamental transport
+    matrix is symmetric (Onsager reciprocity)
+  - Access to equilibrium time-correlation functions of component fluxes (Green-Kubo
+    integrals must converge)
   - Linear-response regime where fluxes are proportional to applied forces
   produces:
-  - A symmetric physical transport matrix M_tilde = S M S^T whose off-diagonal elements encode all cross-coupling
-    coefficients, with Onsager symmetry guaranteed by construction
-  - All N(N-1)/2 independent transport coefficients from a single set of equilibrium simulations, replacing
-    2N(N-1) separate non-equilibrium measurements
+  - A symmetric physical transport matrix M_tilde = S M S^T whose off-diagonal elements
+    encode all cross-coupling coefficients, with Onsager symmetry guaranteed by construction
+  - All N(N-1)/2 independent transport coefficients from a single set of equilibrium
+    simulations, replacing 2N(N-1) separate non-equilibrium measurements
   conflicts_with:
-  - Non-linear response regimes where fluxes are no longer proportional to forces and the linear mapping
-    S no longer holds
-  - Systems lacking time-reversal symmetry (e.g., magnetic fields breaking microscopic reversibility),
-    which invalidate Onsager reciprocity and the symmetric M assumption
+  - Non-linear response regimes where fluxes are no longer proportional to forces
+    and the linear mapping S no longer holds
+  - Systems lacking time-reversal symmetry (e.g., magnetic fields breaking microscopic
+    reversibility), which invalidate Onsager reciprocity and the symmetric M assumption
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A symmetric N×N transport matrix in a fundamental component-flux basis is mapped to
-    a symmetric physical transport matrix in an observable-flux basis via congruence transformation M̃
-    = S M Sᵀ, where S is a known constant linear mapping matrix, reducing the number of independent coefficients
-    from N² to N(N-1)/2 and guaranteeing reciprocity by construction.
+  abstract_form: 'A symmetric N×N transport matrix in a fundamental component-flux
+    basis is mapped to a symmetric physical transport matrix in an observable-flux
+    basis via congruence transformation M̃ = S M Sᵀ, where S is a known constant linear
+    mapping matrix, reducing the number of independent coefficients from N² to N(N-1)/2
+    and guaranteeing reciprocity by construction.
 
     '
-  before_state: 'A multi-component system with N fundamental fluxes and N conjugate forces, where the
-    observable quantities of interest are known linear combinations of the fundamental fluxes (and correspondingly
-    the forces), but the transport matrix in the observable basis has not been computed and each observable
-    coupling would naively require a separate non-equilibrium measurement.
+  before_state: 'A multi-component system with N fundamental fluxes and N conjugate
+    forces, where the observable quantities of interest are known linear combinations
+    of the fundamental fluxes (and correspondingly the forces), but the transport
+    matrix in the observable basis has not been computed and each observable coupling
+    would naively require a separate non-equilibrium measurement.
 
     '
-  obstacle: 'The physically measured fluxes and forces span a different basis than the fundamental component
-    fluxes, and without a systematic algebraic mapping between the two bases, one cannot determine how
-    many truly independent transport coefficients exist, cannot enforce reciprocity across all couplings
-    simultaneously, and must compute each coefficient via expensive individual non-equilibrium simulations.
+  obstacle: 'The physically measured fluxes and forces span a different basis than
+    the fundamental component fluxes, and without a systematic algebraic mapping between
+    the two bases, one cannot determine how many truly independent transport coefficients
+    exist, cannot enforce reciprocity across all couplings simultaneously, and must
+    compute each coefficient via expensive individual non-equilibrium simulations.
 
     '
-  transformation: 'Construct the constant linear mapping matrix S from known physical constants (molar
-    masses, valences, charges) that relates observable fluxes to fundamental component fluxes. Compute
-    the symmetric fundamental transport matrix M from equilibrium Green-Kubo integrals of component flux
-    time-correlation functions. Apply the congruence transformation M̃ = S M Sᵀ to obtain the full physical
-    transport matrix in the observable basis.
+  transformation: 'Construct the constant linear mapping matrix S from known physical
+    constants (molar masses, valences, charges) that relates observable fluxes to
+    fundamental component fluxes. Compute the symmetric fundamental transport matrix
+    M from equilibrium Green-Kubo integrals of component flux time-correlation functions.
+    Apply the congruence transformation M̃ = S M Sᵀ to obtain the full physical transport
+    matrix in the observable basis.
 
     '
-  invariant_exploited: 'The symmetry of M (Onsager reciprocal relations, M_{αβ} = M_{βα}) is preserved
-    under congruence transformation: if M is symmetric then S M Sᵀ is also symmetric, so all reciprocity
-    relations among physical coefficients hold automatically without separate verification.
+  invariant_exploited: 'The symmetry of M (Onsager reciprocal relations, M_{αβ} =
+    M_{βα}) is preserved under congruence transformation: if M is symmetric then S
+    M Sᵀ is also symmetric, so all reciprocity relations among physical coefficients
+    hold automatically without separate verification.
 
     '
-  cost_paid: 'Requires convergence of equilibrium Green-Kubo integrals (multiple independent equilibrium
-    trajectories for statistical accuracy), assumes linear-response regime (breaks at large driving forces),
-    and requires the mapping matrix S to be exactly known from physical constants (no fitting or empirical
-    parameters).
+  cost_paid: 'Requires convergence of equilibrium Green-Kubo integrals (multiple independent
+    equilibrium trajectories for statistical accuracy), assumes linear-response regime
+    (breaks at large driving forces), and requires the mapping matrix S to be exactly
+    known from physical constants (no fitting or empirical parameters).
 
     '
   preconditions:
-  - The system has N components whose fundamental fluxes are well-defined and whose observable fluxes
-    are exact linear combinations via a known constant matrix S
-  - Microscopic dynamics are time-reversal symmetric so that the fundamental transport matrix M is symmetric
-  - The system is in the linear-response regime where fluxes are proportional to applied thermodynamic
-    forces
-  - Equilibrium flux time-correlation functions decay sufficiently fast for Green-Kubo integrals to converge
+  - The system has N components whose fundamental fluxes are well-defined and whose
+    observable fluxes are exact linear combinations via a known constant matrix S
+  - Microscopic dynamics are time-reversal symmetric so that the fundamental transport
+    matrix M is symmetric
+  - The system is in the linear-response regime where fluxes are proportional to applied
+    thermodynamic forces
+  - Equilibrium flux time-correlation functions decay sufficiently fast for Green-Kubo
+    integrals to converge
   failure_modes:
-  - Non-linear response at large external fields causes fluxes to deviate from proportionality, invalidating
-    the linear mapping and causing predicted fluxes to diverge from actual behavior
-  - Breaking of time-reversal symmetry (e.g., external magnetic fields) destroys Onsager reciprocity,
-    making M non-symmetric and invalidating the congruence transformation guarantee
-  - Insufficient statistical sampling of equilibrium correlation functions leads to noisy M entries that
-    propagate through S, corrupting all physical coefficients simultaneously
-  - If the mapping matrix S is not exactly known (e.g., unknown effective charges or partial dissociation),
-    the transformed matrix M̃ will be systematically wrong
+  - Non-linear response at large external fields causes fluxes to deviate from proportionality,
+    invalidating the linear mapping and causing predicted fluxes to diverge from actual
+    behavior
+  - Breaking of time-reversal symmetry (e.g., external magnetic fields) destroys Onsager
+    reciprocity, making M non-symmetric and invalidating the congruence transformation
+    guarantee
+  - Insufficient statistical sampling of equilibrium correlation functions leads to
+    noisy M entries that propagate through S, corrupting all physical coefficients
+    simultaneously
+  - If the mapping matrix S is not exactly known (e.g., unknown effective charges
+    or partial dissociation), the transformed matrix M̃ will be systematically wrong
 sources:
 - id: ARXIV-1408.4510
   title: Generic transport coefficients of a confined electrolyte solution
@@ -201,6 +227,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

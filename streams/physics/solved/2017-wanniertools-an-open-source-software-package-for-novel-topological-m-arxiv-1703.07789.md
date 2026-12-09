@@ -12,148 +12,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: bc874577991bc7a4a93301ffceec1e5cce04183b339e8e901f940e45916b6241
-one_sentence_insight: WannierTools unifies bulk topological classification, surface-state spectra, and
-  nodal-point search into a single MPI-parallelized Fortran 90 package operating on tight-binding Hamiltonians.
-the_trick: 'The package exploits the bulk-edge correspondence principle: topological invariants (Wilson
-  loops, Z₂ indices, Chern numbers) are computed entirely from the bulk band structure, then slab or semi-infinite
-  surface Hamiltonians are constructed to recover the protected d−1-dimensional edge states without any
-  surface-specific input. A single Fortran 90 code consumes the Wannier90 tight-binding file and delivers
-  all three outputs—bulk classification, surface spectra via iterative Green''s functions, and nodal-point
-  coordinates via Nelder-Mead minimization—eliminating the need to chain incompatible separate packages.'
-counterfactual: Without a unified tool chaining Wannier90 MLWF construction through Wilson-loop classification
-  to iterative Green's-function surface spectra, each step required separate packages (Z2pack for WCCs,
-  PythTB for TB models) with no MPI parallelization and no integrated nodal-line search, making systematic
-  high-throughput topological materials screening impractical.
+one_sentence_insight: WannierTools unifies bulk topological classification, surface-state
+  spectra, and nodal-point search into a single MPI-parallelized Fortran 90 package
+  operating on tight-binding Hamiltonians.
+the_trick: 'The package exploits the bulk-edge correspondence principle: topological
+  invariants (Wilson loops, Z₂ indices, Chern numbers) are computed entirely from
+  the bulk band structure, then slab or semi-infinite surface Hamiltonians are constructed
+  to recover the protected d−1-dimensional edge states without any surface-specific
+  input. A single Fortran 90 code consumes the Wannier90 tight-binding file and delivers
+  all three outputs—bulk classification, surface spectra via iterative Green''s functions,
+  and nodal-point coordinates via Nelder-Mead minimization—eliminating the need to
+  chain incompatible separate packages.'
+counterfactual: Without a unified tool chaining Wannier90 MLWF construction through
+  Wilson-loop classification to iterative Green's-function surface spectra, each step
+  required separate packages (Z2pack for WCCs, PythTB for TB models) with no MPI parallelization
+  and no integrated nodal-line search, making systematic high-throughput topological
+  materials screening impractical.
 enabling_conditions:
-- Orthogonal-basis tight-binding Hamiltonian from Wannier90 MLWF construction (wannier90_hr.dat format)
-- Bulk-edge correspondence linking bulk topological invariants to protected surface states
-- Iterative Green's function method with principal-layer self-energy recursion for efficient surface spectral
-  computation
-- MPI parallelization enabling large k-mesh scans and band diagonalizations across many cores
-- LAPACK linear algebra library for SVD-based unitarization of overlap matrices in Wilson loop construction
+- Orthogonal-basis tight-binding Hamiltonian from Wannier90 MLWF construction (wannier90_hr.dat
+  format)
+- Bulk-edge correspondence linking bulk topological invariants to protected surface
+  states
+- Iterative Green's function method with principal-layer self-energy recursion for
+  efficient surface spectral computation
+- MPI parallelization enabling large k-mesh scans and band diagonalizations across
+  many cores
+- LAPACK linear algebra library for SVD-based unitarization of overlap matrices in
+  Wilson loop construction
 problem_structure:
-  objects: Tight-binding Hamiltonians H_mn(R) in real space on a lattice, their Fourier transforms H(k)
-    on discrete Brillouin-zone k-meshes, overlap matrices M_mn^(j) between Bloch states at adjacent k-points,
-    and surface Green's functions G_surf(k_parallel, omega) for semi-infinite or slab geometries.
-  unknown: The Z₂ topological indices (ν₀; ν₁ν₂ν₃), Chern numbers, Wannier charge center trajectories,
-    surface-state spectral functions A(k_parallel, ω), and coordinates of Weyl/Dirac points or nodal-line
-    segments in the 3D Brillouin zone.
-  constraints: Tight-binding basis must be orthogonal (non-orthogonal bases unsupported). Time-reversal
-    symmetry constrains Z₂ indices to be computable on time-reversal invariant momentum planes. The iterative
-    Green's function recursion must converge, which requires the slab to be thick enough that next-nearest-layer
-    hoppings are negligible. Nodal-point searches require sufficiently dense initial k-mesh to avoid missing
-    nodes.
-  objective: Classify bulk topology (trivial vs. non-trivial Z₂ or Chern phase), locate gapless nodes
-    (Weyl points, Dirac points, nodal lines) by minimizing the energy gap function, and compute the surface
-    spectral function to predict ARPES/STM observables.
-  regime: 3D crystalline solids described by multi-band (up to 112+ bands) orthogonal tight-binding models
-    derived from density-functional theory, operating on discrete uniform k-meshes in the full 3D Brillouin
-    zone at arbitrary energies within the tight-binding bandwidth.
-  invariants: Wilson loop eigenvalue phases (Wannier charge centers) are gauge-invariant modulo 2π. Z₂
-    indices are discrete (0 or 1) and robust to continuous deformations that do not close the bulk gap.
-    Chern numbers are integers preserved under continuous bulk-gap-preserving deformations. Surface spectral
-    function poles correspond to topologically protected states guaranteed by bulk-edge correspondence.
+  objects: Tight-binding Hamiltonians H_mn(R) in real space on a lattice, their Fourier
+    transforms H(k) on discrete Brillouin-zone k-meshes, overlap matrices M_mn^(j)
+    between Bloch states at adjacent k-points, and surface Green's functions G_surf(k_parallel,
+    omega) for semi-infinite or slab geometries.
+  unknown: The Z₂ topological indices (ν₀; ν₁ν₂ν₃), Chern numbers, Wannier charge
+    center trajectories, surface-state spectral functions A(k_parallel, ω), and coordinates
+    of Weyl/Dirac points or nodal-line segments in the 3D Brillouin zone.
+  constraints: Tight-binding basis must be orthogonal (non-orthogonal bases unsupported).
+    Time-reversal symmetry constrains Z₂ indices to be computable on time-reversal
+    invariant momentum planes. The iterative Green's function recursion must converge,
+    which requires the slab to be thick enough that next-nearest-layer hoppings are
+    negligible. Nodal-point searches require sufficiently dense initial k-mesh to
+    avoid missing nodes.
+  objective: Classify bulk topology (trivial vs. non-trivial Z₂ or Chern phase), locate
+    gapless nodes (Weyl points, Dirac points, nodal lines) by minimizing the energy
+    gap function, and compute the surface spectral function to predict ARPES/STM observables.
+  regime: 3D crystalline solids described by multi-band (up to 112+ bands) orthogonal
+    tight-binding models derived from density-functional theory, operating on discrete
+    uniform k-meshes in the full 3D Brillouin zone at arbitrary energies within the
+    tight-binding bandwidth.
+  invariants: Wilson loop eigenvalue phases (Wannier charge centers) are gauge-invariant
+    modulo 2π. Z₂ indices are discrete (0 or 1) and robust to continuous deformations
+    that do not close the bulk gap. Chern numbers are integers preserved under continuous
+    bulk-gap-preserving deformations. Surface spectral function poles correspond to
+    topologically protected states guaranteed by bulk-edge correspondence.
 failed_attempts:
 - approach: Z2pack for Wannier charge center computation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Z2pack could compute Wannier charge centers from tight-binding or first-principles inputs
-    but offered no surface-state calculation capability, leaving researchers unable to predict ARPES or
-    STM observables within the same workflow.
+  why_it_failed: Z2pack could compute Wannier charge centers from tight-binding or
+    first-principles inputs but offered no surface-state calculation capability, leaving
+    researchers unable to predict ARPES or STM observables within the same workflow.
   span: s:006
 - approach: PythTB for tight-binding model construction and Berry phase computation
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: PythTB provided a Python implementation for building and solving tight-binding models
-    but was not parallelized with MPI and ran slower than a compiled Fortran 90 alternative, making large-scale
-    k-mesh scans and high-band-count calculations computationally expensive.
+  why_it_failed: PythTB provided a Python implementation for building and solving
+    tight-binding models but was not parallelized with MPI and ran slower than a compiled
+    Fortran 90 alternative, making large-scale k-mesh scans and high-band-count calculations
+    computationally expensive.
   span: s:007
 - approach: Transfer-matrix method for surface spectra (1970s era)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The 1970s transfer-matrix approaches for surface spectra converged slowly near singularities,
-    motivating the 1980s iterative Green's function improvement, but this superior method had not been
-    packaged into a user-friendly tool accessible to the broader topological materials community.
+  why_it_failed: The 1970s transfer-matrix approaches for surface spectra converged
+    slowly near singularities, motivating the 1980s iterative Green's function improvement,
+    but this superior method had not been packaged into a user-friendly tool accessible
+    to the broader topological materials community.
   span: s:022
 - approach: Custom multidimensional minimization scripts for nodal-point search
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Nodal-point searches required custom multidimensional minimization scripts because no
-    standard tool systematically scanned the full 3D Brillouin zone with a uniform mesh of initial points
-    for the Nelder-Mead Downhill Simplex Method, making nodal-line and Weyl-point discovery ad hoc and
-    error-prone.
+  why_it_failed: Nodal-point searches required custom multidimensional minimization
+    scripts because no standard tool systematically scanned the full 3D Brillouin
+    zone with a uniform mesh of initial points for the Nelder-Mead Downhill Simplex
+    Method, making nodal-line and Weyl-point discovery ad hoc and error-prone.
   span: s:026
 operator_interface:
   requires:
-  - A tight-binding Hamiltonian in an orthogonal localized-orbital basis (e.g., maximally localized Wannier
-    functions) with real-space hopping matrices H_mn(R)
-  - A discrete k-mesh or Wilson-loop string over the Brillouin zone sufficient to resolve band inversions
-    and gap closings
-  - Time-reversal or other crystalline symmetry data to assign topological indices (Z2, Chern) when applicable
+  - A tight-binding Hamiltonian in an orthogonal localized-orbital basis (e.g., maximally
+    localized Wannier functions) with real-space hopping matrices H_mn(R)
+  - A discrete k-mesh or Wilson-loop string over the Brillouin zone sufficient to
+    resolve band inversions and gap closings
+  - Time-reversal or other crystalline symmetry data to assign topological indices
+    (Z2, Chern) when applicable
   produces:
-  - Gauge-invariant bulk topological invariants (Z2 index, Chern number, Wilson-loop winding) from bulk
-    band data alone
-  - Surface/edge spectral function A(k_parallel, omega) for d-1 dimensional boundary states via iterative
-    Green's function or slab diagonalization
-  - Coordinates of gapless nodes (Weyl/Dirac points, nodal lines) located by Nelder-Mead minimization
-    of the energy gap on a uniform BZ mesh
+  - Gauge-invariant bulk topological invariants (Z2 index, Chern number, Wilson-loop
+    winding) from bulk band data alone
+  - Surface/edge spectral function A(k_parallel, omega) for d-1 dimensional boundary
+    states via iterative Green's function or slab diagonalization
+  - Coordinates of gapless nodes (Weyl/Dirac points, nodal lines) located by Nelder-Mead
+    minimization of the energy gap on a uniform BZ mesh
   conflicts_with:
-  - Non-orthogonal tight-binding basis sets (the package only handles orthogonal basis functions)
-  - Very thin slabs where next-nearest-layer inter-layer hopping invalidates the iterative Green's function
-    convergence criterion
+  - Non-orthogonal tight-binding basis sets (the package only handles orthogonal basis
+    functions)
+  - Very thin slabs where next-nearest-layer inter-layer hopping invalidates the iterative
+    Green's function convergence criterion
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A unified computational pipeline that ingests a single reduced-basis Hamiltonian representation
-    and simultaneously dispatches three distinct topological characterization tasks—bulk invariant extraction,
-    boundary spectral computation, and gapless-node localization—by exploiting the bulk-edge correspondence
-    to derive all three from the same input without task-specific re-parameterization.
+  abstract_form: 'A unified computational pipeline that ingests a single reduced-basis
+    Hamiltonian representation and simultaneously dispatches three distinct topological
+    characterization tasks—bulk invariant extraction, boundary spectral computation,
+    and gapless-node localization—by exploiting the bulk-edge correspondence to derive
+    all three from the same input without task-specific re-parameterization.
 
     '
-  before_state: 'A fragmented computational landscape where each topological characterization task (bulk
-    invariant, surface spectrum, nodal-point search) requires a separate incompatible code, each with
-    its own input format, parallelization strategy, and no shared data pipeline, making end-to-end materials
-    classification a manual multi-code integration problem.
+  before_state: 'A fragmented computational landscape where each topological characterization
+    task (bulk invariant, surface spectrum, nodal-point search) requires a separate
+    incompatible code, each with its own input format, parallelization strategy, and
+    no shared data pipeline, making end-to-end materials classification a manual multi-code
+    integration problem.
 
     '
-  obstacle: 'No single tool can take a compact real-space Hamiltonian and simultaneously deliver bulk
-    topological classification, boundary-state spectra, and nodal-point coordinates; existing tools each
-    solve one sub-problem in isolation, and the bulk-edge correspondence—which guarantees that bulk invariants
-    determine boundary spectra—is not operationalized in any existing workflow.
+  obstacle: 'No single tool can take a compact real-space Hamiltonian and simultaneously
+    deliver bulk topological classification, boundary-state spectra, and nodal-point
+    coordinates; existing tools each solve one sub-problem in isolation, and the bulk-edge
+    correspondence—which guarantees that bulk invariants determine boundary spectra—is
+    not operationalized in any existing workflow.
 
     '
-  transformation: 'Unify three distinct task schemas (Wilson-loop / SVD-based invariant extraction, iterative
-    self-energy recursion for surface Green''s functions, and Nelder-Mead gap minimization for node search)
-    into a single program that consumes one tight-binding input file and dispatches all three computations
-    via a shared Fourier-transformed k-space Hamiltonian, exploiting the bulk-edge correspondence so that
-    bulk-only data suffices to predict d-1 dimensional boundary physics.
+  transformation: 'Unify three distinct task schemas (Wilson-loop / SVD-based invariant
+    extraction, iterative self-energy recursion for surface Green''s functions, and
+    Nelder-Mead gap minimization for node search) into a single program that consumes
+    one tight-binding input file and dispatches all three computations via a shared
+    Fourier-transformed k-space Hamiltonian, exploiting the bulk-edge correspondence
+    so that bulk-only data suffices to predict d-1 dimensional boundary physics.
 
     '
-  invariant_exploited: 'Bulk-edge correspondence: the topological invariant computed from the bulk band
-    structure (Wilson-loop winding, Z2 index, or Chern number) uniquely determines the existence and structure
-    of protected boundary states, allowing surface spectra to be derived from bulk Hamiltonians alone
-    without surface-specific input parameters.
+  invariant_exploited: 'Bulk-edge correspondence: the topological invariant computed
+    from the bulk band structure (Wilson-loop winding, Z2 index, or Chern number)
+    uniquely determines the existence and structure of protected boundary states,
+    allowing surface spectra to be derived from bulk Hamiltonians alone without surface-specific
+    input parameters.
 
     '
-  cost_paid: 'Requires construction of a tight-binding Hamiltonian in an orthogonal localized-orbital
-    basis (e.g., via maximally localized Wannier functions) as a prerequisite; the iterative Green''s
-    function method incurs a convergence cost that grows with the number of layers and can fail for thin
-    slabs; nodal-point search cost scales with the density of the initial uniform BZ mesh used to seed
+  cost_paid: 'Requires construction of a tight-binding Hamiltonian in an orthogonal
+    localized-orbital basis (e.g., via maximally localized Wannier functions) as a
+    prerequisite; the iterative Green''s function method incurs a convergence cost
+    that grows with the number of layers and can fail for thin slabs; nodal-point
+    search cost scales with the density of the initial uniform BZ mesh used to seed
     local minimization.
 
     '
   preconditions:
-  - The Hamiltonian must be expressible in an orthogonal tight-binding basis with real-space hopping matrices
-  - The system must possess a well-defined bulk band structure with a Brillouin zone amenable to discrete
-    k-mesh sampling
-  - For Z2 classification, time-reversal symmetry must be preserved; for Chern number, a broken or engineered
-    broken TRS with a well-defined Fermi level
+  - The Hamiltonian must be expressible in an orthogonal tight-binding basis with
+    real-space hopping matrices
+  - The system must possess a well-defined bulk band structure with a Brillouin zone
+    amenable to discrete k-mesh sampling
+  - For Z2 classification, time-reversal symmetry must be preserved; for Chern number,
+    a broken or engineered broken TRS with a well-defined Fermi level
   failure_modes:
-  - Non-orthogonal basis sets cannot be ingested, requiring an external Löwdin or generalized-to-orthogonal
-    transformation before use
-  - Iterative Green's function surface computation diverges or converges too slowly when inter-layer hopping
-    range is large relative to the slab thickness
-  - Coarse initial BZ meshes in nodal-point search can miss small-gap or weakly dispersing nodes, yielding
-    false-negative topological classifications
+  - Non-orthogonal basis sets cannot be ingested, requiring an external Löwdin or
+    generalized-to-orthogonal transformation before use
+  - Iterative Green's function surface computation diverges or converges too slowly
+    when inter-layer hopping range is large relative to the slab thickness
+  - Coarse initial BZ meshes in nodal-point search can miss small-gap or weakly dispersing
+    nodes, yielding false-negative topological classifications
 sources:
 - id: ARXIV-1703.07789
   title: 'WannierTools: An open-source software package for novel topological materials'
@@ -198,6 +221,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

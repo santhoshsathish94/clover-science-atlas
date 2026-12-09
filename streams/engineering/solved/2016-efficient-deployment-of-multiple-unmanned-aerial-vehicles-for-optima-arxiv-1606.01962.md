@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1606.01962
 kind: solved_problem
-title: Efficient Deployment of Multiple Unmanned Aerial Vehicles for Optimal Wireless Coverage
+title: Efficient Deployment of Multiple Unmanned Aerial Vehicles for Optimal Wireless
+  Coverage
 year: 2016
 streams:
 - engineering
@@ -12,87 +13,104 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 968f6eceb215952965ddf4be9cadb9cd4ac4224abf255ec1f77d9d19ed322150
-one_sentence_insight: Optimal 3D UAV placement for wireless coverage reduces to the classical circle packing
-  problem, yielding closed-form radii and positions for any fleet size.
-the_trick: The authors recognize that maximizing non-overlapping coverage circles inside a bounding circle
-  is mathematically identical to the circle packing problem, whose optimal solutions are already tabulated
-  for small fleet sizes. This collapses a high-dimensional nonlinear optimization over 3D UAV positions
-  with combinatorial placement constraints into a lookup table plus closed-form geometric and channel
-  calculations—altitude follows directly from coverage radius and beamwidth via h = r_u / tan(θ_B / 2).
-counterfactual: Without the circle packing reduction, one faces a non-convex optimization over continuous
-  3D UAV positions coupled with nonlinear non-overlap, boundary containment, and interference-dependent
-  coverage constraints, which is explicitly noted as intractable in general for arbitrary fleet sizes.
-  No universal packing strategy exists for large M, making direct optimization computationally prohibitive.
+one_sentence_insight: Optimal 3D UAV placement for wireless coverage reduces to the
+  classical circle packing problem, yielding closed-form radii and positions for any
+  fleet size.
+the_trick: The authors recognize that maximizing non-overlapping coverage circles
+  inside a bounding circle is mathematically identical to the circle packing problem,
+  whose optimal solutions are already tabulated for small fleet sizes. This collapses
+  a high-dimensional nonlinear optimization over 3D UAV positions with combinatorial
+  placement constraints into a lookup table plus closed-form geometric and channel
+  calculations—altitude follows directly from coverage radius and beamwidth via h
+  = r_u / tan(θ_B / 2).
+counterfactual: Without the circle packing reduction, one faces a non-convex optimization
+  over continuous 3D UAV positions coupled with nonlinear non-overlap, boundary containment,
+  and interference-dependent coverage constraints, which is explicitly noted as intractable
+  in general for arbitrary fleet sizes. No universal packing strategy exists for large
+  M, making direct optimization computationally prohibitive.
 enabling_conditions:
 - All UAVs are symmetric (identical transmit power, altitude, and antenna beamwidth)
-- Coverage regions must be non-overlapping equal circles packed inside a known bounding circle
+- Coverage regions must be non-overlapping equal circles packed inside a known bounding
+  circle
 - Optimal circle packing solutions are tabulated for the target fleet size M
-- Air-to-ground channel follows a probabilistic LoS/NLoS model with elevation-angle-dependent parameters
+- Air-to-ground channel follows a probabilistic LoS/NLoS model with elevation-angle-dependent
+  parameters
 problem_structure:
-  objects: M identical UAVs as aerial base stations with directional antennas, each casting a circular
-    coverage footprint on the ground plane inside a bounding circle of radius R_c.
-  unknown: Optimal 3D positions (horizontal coordinates and altitude h) of M UAVs that maximize total
-    covered area while satisfying non-overlap and boundary constraints.
-  constraints: Non-overlapping coverage circles, boundary containment within radius R_c, minimum transmit
-    power per UAV, probabilistic LoS/NLoS channel model with shadow fading, and interference from neighboring
-    UAVs.
-  objective: Maximize total covered ground area (equivalently, maximize packing density of equal circles)
-    while minimizing per-UAV transmit power to extend coverage lifetime.
-  regime: Finite fleet sizes M for which optimal circle packing solutions are tabulated; urban macro-cell
-    regime with carrier frequency ~2 GHz and path loss exponent ~2.5.
-  invariants: The ratio r_u / R_c is determined solely by the circle packing solution for a given M, independent
-    of wireless channel parameters; altitude scales linearly with r_u via the fixed beamwidth.
+  objects: M identical UAVs as aerial base stations with directional antennas, each
+    casting a circular coverage footprint on the ground plane inside a bounding circle
+    of radius R_c.
+  unknown: Optimal 3D positions (horizontal coordinates and altitude h) of M UAVs
+    that maximize total covered area while satisfying non-overlap and boundary constraints.
+  constraints: Non-overlapping coverage circles, boundary containment within radius
+    R_c, minimum transmit power per UAV, probabilistic LoS/NLoS channel model with
+    shadow fading, and interference from neighboring UAVs.
+  objective: Maximize total covered ground area (equivalently, maximize packing density
+    of equal circles) while minimizing per-UAV transmit power to extend coverage lifetime.
+  regime: Finite fleet sizes M for which optimal circle packing solutions are tabulated;
+    urban macro-cell regime with carrier frequency ~2 GHz and path loss exponent ~2.5.
+  invariants: The ratio r_u / R_c is determined solely by the circle packing solution
+    for a given M, independent of wireless channel parameters; altitude scales linearly
+    with r_u via the fixed beamwidth.
 failed_attempts:
-- approach: Prior UAV placement for connectivity or relay scenarios without mutual downlink interference
-    modeling
+- approach: Prior UAV placement for connectivity or relay scenarios without mutual
+    downlink interference modeling
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior work addressed UAV placement for connectivity or relay scenarios but did not consider
-    UAVs as aerial base stations with mutual downlink interference, leaving the interference-coupled coverage
-    optimization unsolved.
+  why_it_failed: Prior work addressed UAV placement for connectivity or relay scenarios
+    but did not consider UAVs as aerial base stations with mutual downlink interference,
+    leaving the interference-coupled coverage optimization unsolved.
   span: s:004
 - approach: Evolutionary algorithms for low-altitude platform placement
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Evolutionary algorithms were used for low-altitude platform placement, but these methods
-    do not provide analytical insight into the interplay between UAV deployment geometry and wireless
-    coverage performance, and scale poorly with the number of unknowns.
+  why_it_failed: Evolutionary algorithms were used for low-altitude platform placement,
+    but these methods do not provide analytical insight into the interplay between
+    UAV deployment geometry and wireless coverage performance, and scale poorly with
+    the number of unknowns.
   span: s:004
-- approach: Direct nonlinear optimization over continuous 3D UAV positions with wireless channel constraints
+- approach: Direct nonlinear optimization over continuous 3D UAV positions with wireless
+    channel constraints
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The deployment optimization involves a high number of unknowns (3D positions for M UAVs)
-    coupled with nonlinear constraints—non-overlapping coverage regions, boundary containment, and interference-dependent
-    coverage radius—making direct optimization computationally prohibitive since the circle packing problem
+  why_it_failed: The deployment optimization involves a high number of unknowns (3D
+    positions for M UAVs) coupled with nonlinear constraints—non-overlapping coverage
+    regions, boundary containment, and interference-dependent coverage radius—making
+    direct optimization computationally prohibitive since the circle packing problem
     is intractable in general for arbitrary M.
   span: s:019
 operator_interface:
   requires:
   - A bounded target domain with known geometric boundary (radius R_c)
-  - A per-agent coverage footprint model parameterized by a single scalar radius r_u derivable from physical
-    constraints (beamwidth, power, interference)
-  - Tabulated or computable optimal packing solutions for the given agent count M inside the bounding
-    domain
+  - A per-agent coverage footprint model parameterized by a single scalar radius r_u
+    derivable from physical constraints (beamwidth, power, interference)
+  - Tabulated or computable optimal packing solutions for the given agent count M
+    inside the bounding domain
   produces:
-  - Optimal non-overlapping placement geometry (positions and coverage radii) for M agents in the bounded
-    domain
-  - Closed-form altitude/parameter mapping from the packing radius to the physical deployment parameter
+  - Optimal non-overlapping placement geometry (positions and coverage radii) for
+    M agents in the bounded domain
+  - Closed-form altitude/parameter mapping from the packing radius to the physical
+    deployment parameter
   conflicts_with:
-  - Heterogeneous agent capabilities (different power, beamwidth, or altitude constraints per agent)
-  - Agent counts M for which no tabulated packing solution exists and heuristic packing is suboptimal
+  - Heterogeneous agent capabilities (different power, beamwidth, or altitude constraints
+    per agent)
+  - Agent counts M for which no tabulated packing solution exists and heuristic packing
+    is suboptimal
   - Domains where coverage footprints are non-circular or position-dependent
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A continuous high-dimensional constrained placement problem with coupled nonlinear
+  abstract_form: 'A continuous high-dimensional constrained placement problem with
+    coupled nonlinear
 
     feasibility constraints is reduced to a discrete lookup in a pre-tabulated geometric
 
-    packing solution, followed by closed-form back-mapping from the packing parameter to
+    packing solution, followed by closed-form back-mapping from the packing parameter
+    to
 
     the original physical coordinates.
 
     '
-  before_state: 'M agents must be placed in a bounded domain to maximize aggregate non-overlapping
+  before_state: 'M agents must be placed in a bounded domain to maximize aggregate
+    non-overlapping
 
     coverage, subject to nonlinear constraints coupling agent positions, physical
 
@@ -105,37 +123,44 @@ operator_card:
     '
   obstacle: 'The joint optimization over continuous positions with nonlinear non-overlap,
 
-    boundary containment, and interference-dependent coverage radii is non-convex and
+    boundary containment, and interference-dependent coverage radii is non-convex
+    and
 
-    combinatorially intractable for arbitrary M; no universal strategy exists for the
+    combinatorially intractable for arbitrary M; no universal strategy exists for
+    the
 
     underlying circle packing problem in a bounded domain.
 
     '
-  transformation: 'Map the continuous placement problem onto the classical equal-circle packing problem
+  transformation: 'Map the continuous placement problem onto the classical equal-circle
+    packing problem
 
     inside a bounding domain. For each agent count M, retrieve the known optimal packing
 
-    ratio q_m from tabulated solutions, compute the coverage radius r_u = q_m * R_c /
+    ratio q_m from tabulated solutions, compute the coverage radius r_u = q_m * R_c
+    /
 
     (2 + q_m), then back-map r_u to the physical deployment parameter (e.g., altitude)
 
     via a closed-form geometric relation.
 
     '
-  invariant_exploited: 'The equivalence between maximizing non-overlapping coverage of M equal circles
-    in a
+  invariant_exploited: 'The equivalence between maximizing non-overlapping coverage
+    of M equal circles in a
 
-    bounding circle and the classical circle packing problem, whose optimal solutions are
+    bounding circle and the classical circle packing problem, whose optimal solutions
+    are
 
     tabulated for small M; additionally, the monotone geometric relation between coverage
 
     radius and the physical deployment parameter (altitude) under a fixed beamwidth.
 
     '
-  cost_paid: '(1) Dependence on pre-tabulated packing solutions, which exist only for small M;
+  cost_paid: '(1) Dependence on pre-tabulated packing solutions, which exist only
+    for small M;
 
-    (2) Homogeneity assumption—all agents share identical coverage radius, power, and
+    (2) Homogeneity assumption—all agents share identical coverage radius, power,
+    and
 
     altitude; (3) Discrete granularity of packing solutions creates gaps where
 
@@ -145,19 +170,26 @@ operator_card:
 
     '
   preconditions:
-  - Coverage footprint of each agent is a circle of uniform radius determined by a single scalar parameter
-  - The mapping from the packing radius to the physical deployment parameter is monotone and closed-form
-  - Optimal or near-optimal circle packing solutions are tabulated for the given agent count M
+  - Coverage footprint of each agent is a circle of uniform radius determined by a
+    single scalar parameter
+  - The mapping from the packing radius to the physical deployment parameter is monotone
+    and closed-form
+  - Optimal or near-optimal circle packing solutions are tabulated for the given agent
+    count M
   - All agents are homogeneous (identical physical parameters)
   failure_modes:
-  - Agent count M exceeds tabulated packing solutions, requiring suboptimal heuristic packing
-  - Heterogeneous agents with different coverage radii or constraints break the equal-circle packing equivalence
-  - Intermediate agent counts where discrete packing granularity cannot meet a continuous coverage target
-    (e.g., 0.7 coverage requires either 1 or >6 agents)
-  - Non-circular or position-dependent coverage footprints invalidate the geometric packing reduction
+  - Agent count M exceeds tabulated packing solutions, requiring suboptimal heuristic
+    packing
+  - Heterogeneous agents with different coverage radii or constraints break the equal-circle
+    packing equivalence
+  - Intermediate agent counts where discrete packing granularity cannot meet a continuous
+    coverage target (e.g., 0.7 coverage requires either 1 or >6 agents)
+  - Non-circular or position-dependent coverage footprints invalidate the geometric
+    packing reduction
 sources:
 - id: ARXIV-1606.01962
-  title: Efficient Deployment of Multiple Unmanned Aerial Vehicles for Optimal Wireless Coverage
+  title: Efficient Deployment of Multiple Unmanned Aerial Vehicles for Optimal Wireless
+    Coverage
   url: https://doi.org/10.1109/lcomm.2016.2578312
 solves:
 - P-efficient-deployment-of-multiple-unmanned-aerial-vehicle
@@ -198,6 +230,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

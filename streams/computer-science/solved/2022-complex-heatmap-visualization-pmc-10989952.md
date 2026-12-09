@@ -12,125 +12,139 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 03f5198e77345dcd6bd5bc17500c44f0f6f2be6f3d8c1f806952f1010440d335
-one_sentence_insight: ComplexHeatmap treats heatmaps, annotations, and their combinations as composable
-  objects that concatenate with a simple operator while automatically synchronizing row and column alignment
-  across all panels.
-the_trick: A three-class modular architecture — Heatmap, HeatmapAnnotation, and HeatmapList — decomposes
-  the monolithic heatmap drawing operation into composable objects at distinct levels of abstraction.
-  The HeatmapList container automatically adjusts row and column correspondence across all concatenated
-  panels, so heterogeneous data sources align without manual bookkeeping.
-counterfactual: Without modular concatenation, researchers must manually align row and column orders across
-  separate heatmap plots, a process that is error-prone and does not scale when integrating dozens of
-  data types such as methylation, expression, genomic features, and chromatin states.
+one_sentence_insight: ComplexHeatmap treats heatmaps, annotations, and their combinations
+  as composable objects that concatenate with a simple operator while automatically
+  synchronizing row and column alignment across all panels.
+the_trick: A three-class modular architecture — Heatmap, HeatmapAnnotation, and HeatmapList
+  — decomposes the monolithic heatmap drawing operation into composable objects at
+  distinct levels of abstraction. The HeatmapList container automatically adjusts
+  row and column correspondence across all concatenated panels, so heterogeneous data
+  sources align without manual bookkeeping.
+counterfactual: Without modular concatenation, researchers must manually align row
+  and column orders across separate heatmap plots, a process that is error-prone and
+  does not scale when integrating dozens of data types such as methylation, expression,
+  genomic features, and chromatin states.
 enabling_conditions:
-- All concatenated heatmaps and annotations must share the same row dimension for automatic alignment
-  to function.
-- Hierarchical clustering alone is insufficient when datasets have only intermediate levels of group-wise
-  differences, requiring pre-splitting by categorical variables or dendrogram cuts.
-- For very large matrices, rasterization methods must reduce the heatmap body to device-resolution pixels
-  to keep vector-graphics file sizes manageable.
-- The vectorized layer_fun must be used instead of cell_fun for large heatmap bodies to maintain drawing
-  performance.
+- All concatenated heatmaps and annotations must share the same row dimension for
+  automatic alignment to function.
+- Hierarchical clustering alone is insufficient when datasets have only intermediate
+  levels of group-wise differences, requiring pre-splitting by categorical variables
+  or dendrogram cuts.
+- For very large matrices, rasterization methods must reduce the heatmap body to device-resolution
+  pixels to keep vector-graphics file sizes manageable.
+- The vectorized layer_fun must be used instead of cell_fun for large heatmap bodies
+  to maintain drawing performance.
 problem_structure:
-  objects: Matrices of heterogeneous data (gene expression, methylation, chromatin states), annotation
-    vectors (clinical metadata, mutation status), and their graphical representations as heatmaps with
-    dendrograms, labels, and color mappings.
-  unknown: A unified visual layout that simultaneously displays multiple data panels with correct row
-    and column correspondence, revealing shared patterns across data sources.
-  constraints: Row and column ordering must be synchronized across all panels; annotations must reorder
-    and split in lockstep with the main heatmap; large matrices must remain renderable within device pixel
-    budgets.
-  objective: Produce a composable, automatically aligned multi-panel heatmap visualization that scales
-    to dozens of heterogeneous data types without manual bookkeeping.
-  regime: High-dimensional genomics and multi-omics datasets where the number of data types, rows, and
-    columns far exceeds what monolithic plotting functions can handle.
-  invariants: Row count is preserved across all concatenated panels; dendrogram reordering propagates
-    consistently; color-mapping symmetry (breaks == -breaks[::-1]) is maintained for bidirectional data.
+  objects: Matrices of heterogeneous data (gene expression, methylation, chromatin
+    states), annotation vectors (clinical metadata, mutation status), and their graphical
+    representations as heatmaps with dendrograms, labels, and color mappings.
+  unknown: A unified visual layout that simultaneously displays multiple data panels
+    with correct row and column correspondence, revealing shared patterns across data
+    sources.
+  constraints: Row and column ordering must be synchronized across all panels; annotations
+    must reorder and split in lockstep with the main heatmap; large matrices must
+    remain renderable within device pixel budgets.
+  objective: Produce a composable, automatically aligned multi-panel heatmap visualization
+    that scales to dozens of heterogeneous data types without manual bookkeeping.
+  regime: High-dimensional genomics and multi-omics datasets where the number of data
+    types, rows, and columns far exceeds what monolithic plotting functions can handle.
+  invariants: Row count is preserved across all concatenated panels; dendrogram reordering
+    propagates consistently; color-mapping symmetry (breaks == -breaks[::-1]) is maintained
+    for bidirectional data.
 failed_attempts:
 - approach: Base R heatmap() function from the stats package
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The fundamental R function heatmap() from the stats package had very limited functionality,
-    unable to handle multiple annotations, multi-heatmap concatenation, or custom graphics on heatmap
-    components.
+  why_it_failed: The fundamental R function heatmap() from the stats package had very
+    limited functionality, unable to handle multiple annotations, multi-heatmap concatenation,
+    or custom graphics on heatmap components.
   span: s:007
 - approach: Enhanced heatmap.2() from the gplots package
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The enhanced heatmap.2() from gplots added color legends and trace lines but still could
-    not handle multiple annotations or multi-heatmap concatenation, leaving multi-omics visualization
-    unsolved.
+  why_it_failed: The enhanced heatmap.2() from gplots added color legends and trace
+    lines but still could not handle multiple annotations or multi-heatmap concatenation,
+    leaving multi-omics visualization unsolved.
   span: s:007
 - approach: pheatmap() and aheatmap() packages
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Packages like pheatmap() and aheatmap() allowed multiple heatmap-like annotations but
-    still lacked the ability to concatenate arbitrary lists of heatmaps and annotations with automatic
-    row and column alignment, because they treated a heatmap as a monolithic drawing operation rather
-    than a composable object.
+  why_it_failed: Packages like pheatmap() and aheatmap() allowed multiple heatmap-like
+    annotations but still lacked the ability to concatenate arbitrary lists of heatmaps
+    and annotations with automatic row and column alignment, because they treated
+    a heatmap as a monolithic drawing operation rather than a composable object.
   span: s:008
 operator_interface:
   requires:
-  - Multiple data panels sharing a common row or column index set (or an explicit mapping between them)
-  - Each panel expressible as a matrix or list of annotation functions over that shared index
-  - A container type capable of holding heterogeneous panel objects with synchronized ordering metadata
+  - Multiple data panels sharing a common row or column index set (or an explicit
+    mapping between them)
+  - Each panel expressible as a matrix or list of annotation functions over that shared
+    index
+  - A container type capable of holding heterogeneous panel objects with synchronized
+    ordering metadata
   produces:
-  - A single composite layout where all panels are automatically row/column-aligned, split-consistent,
-    and reorderable as one unit
+  - A single composite layout where all panels are automatically row/column-aligned,
+    split-consistent, and reorderable as one unit
   - Composable output that can itself be treated as a panel input for further concatenation
   conflicts_with:
-  - Panels whose row or column cardinalities differ without an explicit correspondence mapping
-  - Very large matrices rendered as vector graphics without resolution reduction (file-size explosion)
-  - Hierarchical clustering alone when group-wise differences are only intermediate-level (requires pre-splitting)
+  - Panels whose row or column cardinalities differ without an explicit correspondence
+    mapping
+  - Very large matrices rendered as vector graphics without resolution reduction (file-size
+    explosion)
+  - Hierarchical clustering alone when group-wise differences are only intermediate-level
+    (requires pre-splitting)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous collection of structured drawing operations is decomposed into a three-level
-    composable object hierarchy (leaf component, annotation bundle, container), and a single overloaded
-    concatenation operator reduces the problem of multi-panel alignment to automatic index-correspondence
-    propagation within the container.
+  abstract_form: 'A heterogeneous collection of structured drawing operations is decomposed
+    into a three-level composable object hierarchy (leaf component, annotation bundle,
+    container), and a single overloaded concatenation operator reduces the problem
+    of multi-panel alignment to automatic index-correspondence propagation within
+    the container.
 
     '
-  before_state: 'N independent monolithic drawing routines, each producing a self-contained visual panel
-    with its own internal ordering, splitting, and annotation logic; no shared index or ordering metadata
-    exists across panels.
+  before_state: 'N independent monolithic drawing routines, each producing a self-contained
+    visual panel with its own internal ordering, splitting, and annotation logic;
+    no shared index or ordering metadata exists across panels.
 
     '
-  obstacle: 'Each drawing routine is a closed monolithic operation: its row/column ordering, cluster splits,
-    and annotations are baked into the rendering call, making it impossible to synchronize or align multiple
-    panels without duplicating bookkeeping logic externally.
+  obstacle: 'Each drawing routine is a closed monolithic operation: its row/column
+    ordering, cluster splits, and annotations are baked into the rendering call, making
+    it impossible to synchronize or align multiple panels without duplicating bookkeeping
+    logic externally.
 
     '
-  transformation: '(1) Decompose each drawing routine into a leaf object (core grid + optional decorations)
-    and an annotation bundle (list of pluggable annotation functions). (2) Introduce a container class
-    that holds an ordered list of leaf and annotation objects. (3) Define an overloaded concatenation
-    operator that merges objects into the container and automatically propagates row/column correspondence,
+  transformation: '(1) Decompose each drawing routine into a leaf object (core grid
+    + optional decorations) and an annotation bundle (list of pluggable annotation
+    functions). (2) Introduce a container class that holds an ordered list of leaf
+    and annotation objects. (3) Define an overloaded concatenation operator that merges
+    objects into the container and automatically propagates row/column correspondence,
     cluster ordering, and split boundaries across all contained panels.
 
     '
-  invariant_exploited: 'Shared-index correspondence: all panels are indexed over the same row and column
-    sets, so a single ordering or split applied to one panel is a valid ordering for all others; the container
-    enforces this invariant by construction.
+  invariant_exploited: 'Shared-index correspondence: all panels are indexed over the
+    same row and column sets, so a single ordering or split applied to one panel is
+    a valid ordering for all others; the container enforces this invariant by construction.
 
     '
-  cost_paid: 'One additional container abstraction layer and correspondence-tracking bookkeeping; for
-    very large grids, rasterization reduces the body to device-pixel resolution, trading vector fidelity
-    for file-size tractability.
+  cost_paid: 'One additional container abstraction layer and correspondence-tracking
+    bookkeeping; for very large grids, rasterization reduces the body to device-pixel
+    resolution, trading vector fidelity for file-size tractability.
 
     '
   preconditions:
-  - All panels to be concatenated must share a common row index set (and optionally a common column index
-    set), or supply an explicit mapping between them
-  - Each panel must be constructible as an instance of the leaf or annotation class so the container can
-    hold it uniformly
+  - All panels to be concatenated must share a common row index set (and optionally
+    a common column index set), or supply an explicit mapping between them
+  - Each panel must be constructible as an instance of the leaf or annotation class
+    so the container can hold it uniformly
   failure_modes:
-  - Panels with mismatched row cardinalities and no explicit mapping cause alignment failure or silent
-    mis-indexing
-  - Hierarchical clustering without pre-splitting obscures intermediate-level group structure, defeating
-    the purpose of multi-panel comparison
-  - Vector-graphics rendering of very large matrices produces prohibitively large output files unless
-    rasterization is applied
-  - Per-cell callback functions invoked element-by-element degrade to O(rows × cols) overhead; vectorized
-    layer-level callbacks are required for large grids
+  - Panels with mismatched row cardinalities and no explicit mapping cause alignment
+    failure or silent mis-indexing
+  - Hierarchical clustering without pre-splitting obscures intermediate-level group
+    structure, defeating the purpose of multi-panel comparison
+  - Vector-graphics rendering of very large matrices produces prohibitively large
+    output files unless rasterization is applied
+  - Per-cell callback functions invoked element-by-element degrade to O(rows × cols)
+    overhead; vectorized layer-level callbacks are required for large grids
 sources:
 - id: PMC-10989952
   title: Complex heatmap visualization
@@ -179,6 +193,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

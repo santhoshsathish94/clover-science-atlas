@@ -12,136 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: a687a9e4b20c3358382d5d4add92f46c6438ab7acd7046827e41ea7dc9e41ac2
-one_sentence_insight: A complete, connected, two-sided, stable minimal immersion of a three-manifold into
-  four-dimensional Euclidean space must be a flat hyperplane.
-the_trick: Construct a positive Green's function on M, define the level-set area quantity F(t) and a bending
-  quantity A(t), then derive two competing inequalities — one from Stern's rearranged Bochner formula
-  applied to the stability inequality, and one extending Munteanu–Wang's monotonicity formula — whose
-  constants permit an absorption step because the critical constant 1/3 is strictly less than 1. This
-  absorption upgrades the weak a priori bound F(t) = O(t) to the sharp estimate F(t) = O(t²), which forces
-  flatness via Schoen–Simon–Yau-type estimates.
-counterfactual: Without Stern's rearrangement preserving the Gauss–Bonnet structure on two-dimensional
-  level sets, the constant in front of the A-integral would be larger than 1, destroying the absorption
-  argument and leaving only the insufficient O(t) bound. The three-dimensionality of M enters critically
-  through this mechanism, as Gauss–Bonnet on level sets is intrinsically a two-dimensional tool.
+one_sentence_insight: A complete, connected, two-sided, stable minimal immersion of
+  a three-manifold into four-dimensional Euclidean space must be a flat hyperplane.
+the_trick: Construct a positive Green's function on M, define the level-set area quantity
+  F(t) and a bending quantity A(t), then derive two competing inequalities — one from
+  Stern's rearranged Bochner formula applied to the stability inequality, and one
+  extending Munteanu–Wang's monotonicity formula — whose constants permit an absorption
+  step because the critical constant 1/3 is strictly less than 1. This absorption
+  upgrades the weak a priori bound F(t) = O(t) to the sharp estimate F(t) = O(t²),
+  which forces flatness via Schoen–Simon–Yau-type estimates.
+counterfactual: Without Stern's rearrangement preserving the Gauss–Bonnet structure
+  on two-dimensional level sets, the constant in front of the A-integral would be
+  larger than 1, destroying the absorption argument and leaving only the insufficient
+  O(t) bound. The three-dimensionality of M enters critically through this mechanism,
+  as Gauss–Bonnet on level sets is intrinsically a two-dimensional tool.
 enabling_conditions:
-- M is three-dimensional so that level sets Sigma_s are two-dimensional and Gauss–Bonnet applies
+- M is three-dimensional so that level sets Sigma_s are two-dimensional and Gauss–Bonnet
+  applies
 - M is non-parabolic, guaranteeing existence of a positive Green's function u
-- Stern's rearranged Bochner formula yields a coefficient of exactly 1/3, which is less than 1, enabling
-  absorption
-- Munteanu–Wang monotonicity formula can be regularized to handle the weak O(t) a priori bound and the
-  negative scalar curvature defect R_M = -|A_M|^2
+- Stern's rearranged Bochner formula yields a coefficient of exactly 1/3, which is
+  less than 1, enabling absorption
+- Munteanu–Wang monotonicity formula can be regularized to handle the weak O(t) a
+  priori bound and the negative scalar curvature defect R_M = -|A_M|^2
 problem_structure:
-  objects: Complete, connected, two-sided, stable minimal immersed hypersurface M^3 in R^4; its positive
-    Green's function u; level sets Sigma_t = u^{-1}(t); the level-set area quantity F(t) = integral of
-    |grad u| over Sigma_t; the bending quantity A(t) = integral of |grad|grad u||/|grad u| over Sigma_t.
-  unknown: Whether M must be a flat R^3 subset of R^4, equivalently whether the second fundamental form
-    A_M vanishes identically.
-  constraints: 'Stability inequality: integral of |grad f|^2 >= integral of |A_M|^2 f^2 for all compactly
-    supported f. Two-sidedness gives a global unit normal. Completeness and connectedness are assumed.
-    No volume growth assumption is imposed.'
-  objective: Prove that F(t) = O(t^2) as t approaches 0, which implies quadratic area growth and hence
-    flatness of M via Schoen–Simon–Yau estimates.
-  regime: Dimension n+1 = 4 (so M has dimension 3 and level sets are 2-dimensional). Asymptotic regime
-    is t approaching 0 (near infinity on M). No a priori growth assumptions.
-  invariants: The stability inequality provides a non-negative second variation of area. The Green's function
-    u is harmonic (Delta u = 0 away from the pole), giving the a priori co-area bound F(t) = O(t). The
-    scalar curvature of M satisfies R_M = -|A_M|^2, linking intrinsic curvature to the extrinsic quantity
-    being bounded.
+  objects: Complete, connected, two-sided, stable minimal immersed hypersurface M^3
+    in R^4; its positive Green's function u; level sets Sigma_t = u^{-1}(t); the level-set
+    area quantity F(t) = integral of |grad u| over Sigma_t; the bending quantity A(t)
+    = integral of |grad|grad u||/|grad u| over Sigma_t.
+  unknown: Whether M must be a flat R^3 subset of R^4, equivalently whether the second
+    fundamental form A_M vanishes identically.
+  constraints: 'Stability inequality: integral of |grad f|^2 >= integral of |A_M|^2
+    f^2 for all compactly supported f. Two-sidedness gives a global unit normal. Completeness
+    and connectedness are assumed. No volume growth assumption is imposed.'
+  objective: Prove that F(t) = O(t^2) as t approaches 0, which implies quadratic area
+    growth and hence flatness of M via Schoen–Simon–Yau estimates.
+  regime: Dimension n+1 = 4 (so M has dimension 3 and level sets are 2-dimensional).
+    Asymptotic regime is t approaching 0 (near infinity on M). No a priori growth
+    assumptions.
+  invariants: The stability inequality provides a non-negative second variation of
+    area. The Green's function u is harmonic (Delta u = 0 away from the pole), giving
+    the a priori co-area bound F(t) = O(t). The scalar curvature of M satisfies R_M
+    = -|A_M|^2, linking intrinsic curvature to the extrinsic quantity being bounded.
 failed_attempts:
-- approach: Schoen–Simon–Yau approach requiring cubic volume growth assumptions on M
+- approach: Schoen–Simon–Yau approach requiring cubic volume growth assumptions on
+    M
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The Schoen–Simon–Yau method needed a cubic volume growth assumption on M to control its
-    geometry at infinity, but such an assumption is not available for a general stable minimal hypersurface
-    and is precisely what one wants to prove rather than assume.
+  why_it_failed: The Schoen–Simon–Yau method needed a cubic volume growth assumption
+    on M to control its geometry at infinity, but such an assumption is not available
+    for a general stable minimal hypersurface and is precisely what one wants to prove
+    rather than assume.
   span: s:002
 - approach: Standard Bochner formula applied to the stability inequality
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The standard Bochner formula applied to the stability inequality loses too much information
-    in the three-dimensional setting, producing a constant too large for the absorption step and leaving
-    only the insufficient a priori bound F(t) = O(t).
+  why_it_failed: The standard Bochner formula applied to the stability inequality
+    loses too much information in the three-dimensional setting, producing a constant
+    too large for the absorption step and leaving only the insufficient a priori bound
+    F(t) = O(t).
   span: s:016
 - approach: Direct application of Munteanu–Wang monotonicity formula without regularization
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Munteanu–Wang's monotonicity formula was designed for three-manifolds with non-negative
-    scalar curvature, but a minimal hypersurface M^3 in R^4 has non-positive scalar curvature R_M = -|A_M|^2,
-    introducing a bad-sign term; additionally the weak a priori bound F(t) = O(t) causes complications
-    with a crucial step requiring a delicate regularization procedure.
+  why_it_failed: Munteanu–Wang's monotonicity formula was designed for three-manifolds
+    with non-negative scalar curvature, but a minimal hypersurface M^3 in R^4 has
+    non-positive scalar curvature R_M = -|A_M|^2, introducing a bad-sign term; additionally
+    the weak a priori bound F(t) = O(t) causes complications with a crucial step requiring
+    a delicate regularization procedure.
   span: s:014
 operator_interface:
   requires:
-  - A non-parabolic ambient space admitting a positive Green's function with known asymptotic decay
-  - A second-variation (stability) inequality providing a non-negative quadratic form to test against
-  - A dimension where level sets of the Green's function are codimension-1 submanifolds supporting a Gauss–Bonnet-type
-    identity
-  - A critical constant strictly less than 1 arising from the interplay of the Bochner rearrangement and
-    the level-set topology
+  - A non-parabolic ambient space admitting a positive Green's function with known
+    asymptotic decay
+  - A second-variation (stability) inequality providing a non-negative quadratic form
+    to test against
+  - A dimension where level sets of the Green's function are codimension-1 submanifolds
+    supporting a Gauss–Bonnet-type identity
+  - A critical constant strictly less than 1 arising from the interplay of the Bochner
+    rearrangement and the level-set topology
   produces:
-  - A sharp O(t^2) growth bound on the level-set area-weighted gradient integral F(t) as t → 0
-  - Flatness (rigidity) of the ambient space when combined with a curvature-estimate framework
+  - A sharp O(t^2) growth bound on the level-set area-weighted gradient integral F(t)
+    as t → 0
+  - Flatness (rigidity) of the ambient space when combined with a curvature-estimate
+    framework
   conflicts_with:
-  - Dimensions where the Gauss–Bonnet identity on level sets does not yield a constant < 1 in the Bochner
-    rearrangement
+  - Dimensions where the Gauss–Bonnet identity on level sets does not yield a constant
+    < 1 in the Bochner rearrangement
   - Parabolic ambient spaces where no positive Green's function exists
-  - Settings where the stability inequality is unavailable or the second variation is not non-negative
+  - Settings where the stability inequality is unavailable or the second variation
+    is not non-negative
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'Two competing integral inequalities — one from a variational stability test combined
-    with a dimension-specific Bochner rearrangement, and one from an extended monotonicity formula — are
-    combined so that a coefficient strictly less than 1 permits absorption of the shared integral term,
-    upgrading a weak a priori growth bound to a sharp one.
+  abstract_form: 'Two competing integral inequalities — one from a variational stability
+    test combined with a dimension-specific Bochner rearrangement, and one from an
+    extended monotonicity formula — are combined so that a coefficient strictly less
+    than 1 permits absorption of the shared integral term, upgrading a weak a priori
+    growth bound to a sharp one.
 
     '
-  before_state: 'A non-parabolic space with a positive Green''s function u, inducing a level-set foliation.
-    The level-set area-weighted gradient integral F(t) satisfies only a weak a priori bound F(t) = O(t)
-    as t → 0, insufficient to conclude rigidity.
+  before_state: 'A non-parabolic space with a positive Green''s function u, inducing
+    a level-set foliation. The level-set area-weighted gradient integral F(t) satisfies
+    only a weak a priori bound F(t) = O(t) as t → 0, insufficient to conclude rigidity.
 
     '
-  obstacle: 'The weak a priori bound O(t) cannot be upgraded to O(t^2) by a single inequality: the Bochner-based
-    estimate produces a coefficient on a shared integral term that could exceed 1 (destroying absorption),
-    while the monotonicity formula carries a bad-sign curvature defect and requires regularization against
-    the weak bound.
+  obstacle: 'The weak a priori bound O(t) cannot be upgraded to O(t^2) by a single
+    inequality: the Bochner-based estimate produces a coefficient on a shared integral
+    term that could exceed 1 (destroying absorption), while the monotonicity formula
+    carries a bad-sign curvature defect and requires regularization against the weak
+    bound.
 
     '
-  transformation: '(1) Apply a rearranged Bochner formula — exploiting a Gauss–Bonnet identity on the
-    codimension-1 level sets — to a carefully chosen test function in the stability inequality, yielding
-    an upper bound on F(t) involving a shared integral A(t) with coefficient exactly 1/3. (2) Extend a
-    monotonicity formula to handle the negative-curvature defect and regularize for the weak O(t) bound,
-    yielding a lower bound on F(t) in terms of A(t). (3) Absorb: since 1/3 < 1, substitute the monotonicity
-    lower bound into the Bochner upper bound to cancel A(t) and conclude F(t) = O(t^2).
+  transformation: '(1) Apply a rearranged Bochner formula — exploiting a Gauss–Bonnet
+    identity on the codimension-1 level sets — to a carefully chosen test function
+    in the stability inequality, yielding an upper bound on F(t) involving a shared
+    integral A(t) with coefficient exactly 1/3. (2) Extend a monotonicity formula
+    to handle the negative-curvature defect and regularize for the weak O(t) bound,
+    yielding a lower bound on F(t) in terms of A(t). (3) Absorb: since 1/3 < 1, substitute
+    the monotonicity lower bound into the Bochner upper bound to cancel A(t) and conclude
+    F(t) = O(t^2).
 
     '
-  invariant_exploited: 'The Gauss–Bonnet theorem on two-dimensional level sets of the Green''s function
-    preserves enough structure in the Bochner rearrangement to force the critical coefficient to be exactly
-    1/3, which is strictly less than 1 — the algebraic gap enabling absorption.
+  invariant_exploited: 'The Gauss–Bonnet theorem on two-dimensional level sets of
+    the Green''s function preserves enough structure in the Bochner rearrangement
+    to force the critical coefficient to be exactly 1/3, which is strictly less than
+    1 — the algebraic gap enabling absorption.
 
     '
-  cost_paid: '(1) Restriction to a dimension where level sets are two-dimensional (supporting Gauss–Bonnet);
-    (2) a delicate regularization procedure to handle the weak O(t) a priori bound in the monotonicity
-    formula; (3) the test function f = |∇u|^{1/2} φ(u) requires sufficient regularity of u away from its
-    singular set (Hausdorff dimension ≤ n−2).
+  cost_paid: '(1) Restriction to a dimension where level sets are two-dimensional
+    (supporting Gauss–Bonnet); (2) a delicate regularization procedure to handle the
+    weak O(t) a priori bound in the monotonicity formula; (3) the test function f
+    = |∇u|^{1/2} φ(u) requires sufficient regularity of u away from its singular set
+    (Hausdorff dimension ≤ n−2).
 
     '
   preconditions:
-  - The ambient space is non-parabolic, guaranteeing existence of a positive Green's function with prescribed
-    asymptotics
-  - A stability (non-negative second variation) inequality is available to serve as the variational testing
-    ground
-  - The level sets of the Green's function are codimension-1 and two-dimensional, enabling a Gauss–Bonnet
-    identity
-  - The critical coefficient from the Bochner rearrangement is strictly less than 1 (verified to be 1/3
-    in dimension 3)
+  - The ambient space is non-parabolic, guaranteeing existence of a positive Green's
+    function with prescribed asymptotics
+  - A stability (non-negative second variation) inequality is available to serve as
+    the variational testing ground
+  - The level sets of the Green's function are codimension-1 and two-dimensional,
+    enabling a Gauss–Bonnet identity
+  - The critical coefficient from the Bochner rearrangement is strictly less than
+    1 (verified to be 1/3 in dimension 3)
   failure_modes:
-  - In dimensions where level sets are not two-dimensional, the Gauss–Bonnet identity is unavailable and
-    the critical coefficient may exceed 1, destroying absorption
-  - If the ambient space is parabolic, no positive Green's function exists and the entire level-set machinery
-    collapses
-  - If the stability inequality is absent or degenerate, the variational test function yields no useful
-    inequality
-  - The regularization of the monotonicity formula may fail if the a priori bound is weaker than O(t)
+  - In dimensions where level sets are not two-dimensional, the Gauss–Bonnet identity
+    is unavailable and the critical coefficient may exceed 1, destroying absorption
+  - If the ambient space is parabolic, no positive Green's function exists and the
+    entire level-set machinery collapses
+  - If the stability inequality is absent or degenerate, the variational test function
+    yields no useful inequality
+  - The regularization of the monotonicity formula may fail if the a priori bound
+    is weaker than O(t)
 sources:
 - id: ARXIV-2108.11462
   title: Stable minimal hypersurfaces in $\mathbf{R}^5$
@@ -190,6 +211,7 @@ provenance:
     exec_on: eng-08
     box: BoxC
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

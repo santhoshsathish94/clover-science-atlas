@@ -12,146 +12,169 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 02ff7217292148506530bdfcd8c5d794edd471b907a723f9a1a40bb3d596c9f2
-one_sentence_insight: Casting every NLP task as text-in, text-out with a task prefix lets one model and
-  one loss handle all tasks uniformly.
-the_trick: Prepend a short task-specific text prefix (e.g., "translate English to German:") to every input
-  so the model disambiguates the task from the input alone, then train with a single cross-entropy maximum-likelihood
-  objective regardless of downstream task type. This eliminates bespoke output heads, loss functions,
-  and decoding strategies, enabling controlled ablation of architecture, data, and scale one factor at
-  a time.
-counterfactual: Without the unified text-to-text interface, each task demands its own output head, loss
-  function, and decoding pipeline, making systematic comparison of pre-training objectives and architectures
-  practically impossible. Second-order interaction effects between design choices cannot be isolated because
-  every method differs along multiple simultaneous axes.
+one_sentence_insight: Casting every NLP task as text-in, text-out with a task prefix
+  lets one model and one loss handle all tasks uniformly.
+the_trick: Prepend a short task-specific text prefix (e.g., "translate English to
+  German:") to every input so the model disambiguates the task from the input alone,
+  then train with a single cross-entropy maximum-likelihood objective regardless of
+  downstream task type. This eliminates bespoke output heads, loss functions, and
+  decoding strategies, enabling controlled ablation of architecture, data, and scale
+  one factor at a time.
+counterfactual: Without the unified text-to-text interface, each task demands its
+  own output head, loss function, and decoding pipeline, making systematic comparison
+  of pre-training objectives and architectures practically impossible. Second-order
+  interaction effects between design choices cannot be isolated because every method
+  differs along multiple simultaneous axes.
 enabling_conditions:
-- A sufficiently expressive encoder-decoder Transformer architecture that can represent both understanding
-  and generation tasks
-- A large filtered pre-training corpus (C4, ~750 GB) providing diverse linguistic coverage for denoising
-  pre-training
-- A shared 32,000-wordpiece SentencePiece vocabulary covering all target languages and tasks
-- Task-specific text prefixes that encode task identity without requiring architectural changes
+- A sufficiently expressive encoder-decoder Transformer architecture that can represent
+  both understanding and generation tasks
+- A large filtered pre-training corpus (C4, ~750 GB) providing diverse linguistic
+  coverage for denoising pre-training
+- A shared 32,000-wordpiece SentencePiece vocabulary covering all target languages
+  and tasks
+- Task-specific text prefixes that encode task identity without requiring architectural
+  changes
 - Sufficient compute budget to pre-train and fine-tune models up to 11 billion parameters
 problem_structure:
-  objects: Discrete token sequences drawn from a shared vocabulary; each object is a (prefix, input_text)
-    pair mapped to a target_text string, regardless of the semantic nature of the downstream task.
-  unknown: The optimal mapping from input text sequence to target text sequence for each task, parameterized
-    by a single set of encoder-decoder Transformer weights.
-  constraints: All tasks must share one model architecture, one loss function (cross-entropy), and one
-    decoding procedure; task identity is encoded solely via text prefixes; continuous outputs (regression)
-    must be discretized into string tokens.
-  objective: Maximize average performance across heterogeneous NLP benchmarks (GLUE, SuperGLUE, SQuAD,
-    WMT, summarization) under a single pre-training and fine-tuning pipeline.
-  regime: Large-scale supervised fine-tuning regime with pre-training on ~34 billion tokens (baseline)
-    up to trillions (scaled); finite-vocabulary discrete sequence generation regime.
-  invariants: The encoder-decoder architecture, the cross-entropy loss, and the text-in/text-out interface
-    remain fixed across all tasks; only the prefix and the fine-tuning data change per task.
+  objects: Discrete token sequences drawn from a shared vocabulary; each object is
+    a (prefix, input_text) pair mapped to a target_text string, regardless of the
+    semantic nature of the downstream task.
+  unknown: The optimal mapping from input text sequence to target text sequence for
+    each task, parameterized by a single set of encoder-decoder Transformer weights.
+  constraints: All tasks must share one model architecture, one loss function (cross-entropy),
+    and one decoding procedure; task identity is encoded solely via text prefixes;
+    continuous outputs (regression) must be discretized into string tokens.
+  objective: Maximize average performance across heterogeneous NLP benchmarks (GLUE,
+    SuperGLUE, SQuAD, WMT, summarization) under a single pre-training and fine-tuning
+    pipeline.
+  regime: Large-scale supervised fine-tuning regime with pre-training on ~34 billion
+    tokens (baseline) up to trillions (scaled); finite-vocabulary discrete sequence
+    generation regime.
+  invariants: The encoder-decoder architecture, the cross-entropy loss, and the text-in/text-out
+    interface remain fixed across all tasks; only the prefix and the fine-tuning data
+    change per task.
 failed_attempts:
 - approach: BERT-style encoder-only models with masked language modeling
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: BERT's single encoder stack is structurally incapable of generative tasks like translation
-    or abstractive summarization because it lacks a decoder to produce free-form output sequences, locking
-    it into token-level or sequence-level classification only.
+  why_it_failed: BERT's single encoder stack is structurally incapable of generative
+    tasks like translation or abstractive summarization because it lacks a decoder
+    to produce free-form output sequences, locking it into token-level or sequence-level
+    classification only.
   span: s:033
 - approach: GPT-style autoregressive language models
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: GPT-style models use autoregressive decoding over a single stack that covers only a subset
-    of the task space, unable to natively handle bidirectional understanding tasks or structured input-output
-    formats without modification.
+  why_it_failed: GPT-style models use autoregressive decoding over a single stack
+    that covers only a subset of the task space, unable to natively handle bidirectional
+    understanding tasks or structured input-output formats without modification.
   span: s:026
 - approach: Natural Language Decathlon (question-answering-only framing)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Forcing all tasks into a question-answering format required multi-task models and could
-    not naturally express tasks like translation or regression, limiting coverage of the full task space.
+  why_it_failed: Forcing all tasks into a question-answering format required multi-task
+    models and could not naturally express tasks like translation or regression, limiting
+    coverage of the full task space.
   span: s:026
-- approach: Heterogeneous pre-training pipelines with incompatible architectures and objectives
+- approach: Heterogeneous pre-training pipelines with incompatible architectures and
+    objectives
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Each research group used different model structures, output formats, unlabeled data sets,
-    and fine-tuning strategies, making it impossible to isolate which design choices actually mattered
-    because all factors varied simultaneously across methods.
+  why_it_failed: Each research group used different model structures, output formats,
+    unlabeled data sets, and fine-tuning strategies, making it impossible to isolate
+    which design choices actually mattered because all factors varied simultaneously
+    across methods.
   span: s:006
 operator_interface:
   requires:
-  - All task inputs and desired outputs must be expressible as discrete token sequences from a shared
-    vocabulary
-  - A fixed-capacity shared vocabulary (e.g., wordpiece) must cover all languages and domains the tasks
-    span
-  - Each task must admit a short, unambiguous textual prefix that disambiguates the task identity
-  - Continuous-valued outputs must be discretizable into a finite set of symbolic tokens without unacceptable
-    information loss
+  - All task inputs and desired outputs must be expressible as discrete token sequences
+    from a shared vocabulary
+  - A fixed-capacity shared vocabulary (e.g., wordpiece) must cover all languages
+    and domains the tasks span
+  - Each task must admit a short, unambiguous textual prefix that disambiguates the
+    task identity
+  - Continuous-valued outputs must be discretizable into a finite set of symbolic
+    tokens without unacceptable information loss
   produces:
-  - A single model, loss function, and training procedure applicable to any task expressible in the unified
-    format
-  - A controlled experimental substrate enabling one-factor-at-a-time ablation of architecture, objective,
-    data, and scale
-  - State-of-the-art or near-state-of-the-art results across heterogeneous benchmarks from one pre-trained
-    checkpoint
+  - A single model, loss function, and training procedure applicable to any task expressible
+    in the unified format
+  - A controlled experimental substrate enabling one-factor-at-a-time ablation of
+    architecture, objective, data, and scale
+  - State-of-the-art or near-state-of-the-art results across heterogeneous benchmarks
+    from one pre-trained checkpoint
   conflicts_with:
-  - Tasks whose output space is inherently continuous and cannot be meaningfully discretized without large
-    information loss
-  - Tasks requiring output tokens outside the fixed shared vocabulary (e.g., rare or unseen languages/scripts)
-  - Settings where per-task architectural specialization (e.g., task-specific attention patterns or output
-    heads) is strictly necessary for correctness
-  - Regimes where the unified cross-entropy objective is a poor surrogate for the true task-specific loss
-    (e.g., highly imbalanced classification with calibrated probability requirements)
+  - Tasks whose output space is inherently continuous and cannot be meaningfully discretized
+    without large information loss
+  - Tasks requiring output tokens outside the fixed shared vocabulary (e.g., rare
+    or unseen languages/scripts)
+  - Settings where per-task architectural specialization (e.g., task-specific attention
+    patterns or output heads) is strictly necessary for correctness
+  - Regimes where the unified cross-entropy objective is a poor surrogate for the
+    true task-specific loss (e.g., highly imbalanced classification with calibrated
+    probability requirements)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Map a heterogeneous collection of problem instances—each originally requiring its own
-    output format, loss function, and decoding procedure—into a single canonical input-output representation
-    by prepending a task-identity tag to the input and casting all outputs as tokens from a shared discrete
-    vocabulary, so that one fixed model and one fixed objective suffice for all instances.
+  abstract_form: 'Map a heterogeneous collection of problem instances—each originally
+    requiring its own output format, loss function, and decoding procedure—into a
+    single canonical input-output representation by prepending a task-identity tag
+    to the input and casting all outputs as tokens from a shared discrete vocabulary,
+    so that one fixed model and one fixed objective suffice for all instances.
 
     '
-  before_state: 'A set of problem instances spanning multiple task types, each demanding a bespoke output
-    head (e.g., classification logits, span boundaries, autoregressive sequences, continuous scalars),
-    a bespoke loss function, and a bespoke decoding or post-processing strategy, making cross-task comparison
-    and shared training impossible.
+  before_state: 'A set of problem instances spanning multiple task types, each demanding
+    a bespoke output head (e.g., classification logits, span boundaries, autoregressive
+    sequences, continuous scalars), a bespoke loss function, and a bespoke decoding
+    or post-processing strategy, making cross-task comparison and shared training
+    impossible.
 
     '
-  obstacle: 'Architectural and objective heterogeneity: each task type commits to a specific output format
-    and loss, locking the model into a subset of tasks and preventing any single controlled experiment
-    from varying one factor (architecture, data, scale) while holding all others fixed.
+  obstacle: 'Architectural and objective heterogeneity: each task type commits to
+    a specific output format and loss, locking the model into a subset of tasks and
+    preventing any single controlled experiment from varying one factor (architecture,
+    data, scale) while holding all others fixed.
 
     '
-  transformation: '(1) Define a shared discrete token vocabulary. (2) For each task, define a deterministic
-    mapping from its native input to a prefixed token sequence and from its native output to a target
-    token sequence. (3) Discretize any continuous output into a finite set of symbolic tokens. (4) Train
-    a single encoder-decoder model with a maximum-likelihood (cross-entropy) objective over all prefixed
-    input-target pairs, regardless of original task type.
+  transformation: '(1) Define a shared discrete token vocabulary. (2) For each task,
+    define a deterministic mapping from its native input to a prefixed token sequence
+    and from its native output to a target token sequence. (3) Discretize any continuous
+    output into a finite set of symbolic tokens. (4) Train a single encoder-decoder
+    model with a maximum-likelihood (cross-entropy) objective over all prefixed input-target
+    pairs, regardless of original task type.
 
     '
-  invariant_exploited: 'The maximum-likelihood (cross-entropy) objective is invariant to the semantic
-    type of the target sequence—it depends only on the probability assigned to the correct next token—so
-    any task whose target can be expressed as a token sequence admits the same training signal without
-    modification.
+  invariant_exploited: 'The maximum-likelihood (cross-entropy) objective is invariant
+    to the semantic type of the target sequence—it depends only on the probability
+    assigned to the correct next token—so any task whose target can be expressed as
+    a token sequence admits the same training signal without modification.
 
     '
-  cost_paid: '(1) Discretization loss when mapping continuous outputs to finite token sets (e.g., rounding
-    a continuous score to the nearest bin). (2) A fixed-capacity vocabulary that may exclude rare tokens
-    or languages. (3) Slight overhead from task-prefix tokens consuming part of the input length budget.
-    (4) One-factor-at-a-time ablation may miss second-order interaction effects between design choices.
+  cost_paid: '(1) Discretization loss when mapping continuous outputs to finite token
+    sets (e.g., rounding a continuous score to the nearest bin). (2) A fixed-capacity
+    vocabulary that may exclude rare tokens or languages. (3) Slight overhead from
+    task-prefix tokens consuming part of the input length budget. (4) One-factor-at-a-time
+    ablation may miss second-order interaction effects between design choices.
 
     '
   preconditions:
-  - Every task input and target must be encodable as a sequence of tokens from a single shared vocabulary
-    of fixed size
-  - A short, unambiguous textual prefix must exist for each task to disambiguate task identity at inference
-    time
-  - Continuous-valued outputs must be discretizable into a finite set of symbolic tokens with acceptable
-    fidelity for the task
-  - A sufficiently large pre-training corpus must exist in the same token space to enable effective transfer
+  - Every task input and target must be encodable as a sequence of tokens from a single
+    shared vocabulary of fixed size
+  - A short, unambiguous textual prefix must exist for each task to disambiguate task
+    identity at inference time
+  - Continuous-valued outputs must be discretizable into a finite set of symbolic
+    tokens with acceptable fidelity for the task
+  - A sufficiently large pre-training corpus must exist in the same token space to
+    enable effective transfer
   failure_modes:
-  - Continuous outputs that cannot be meaningfully discretized (e.g., high-precision regression) suffer
-    quantization error that degrades performance below task-specific baselines
-  - Tasks requiring output tokens outside the fixed vocabulary (rare languages, domain-specific symbols)
-    are silently truncated or mis-generated
-  - When the unified cross-entropy objective is a poor proxy for the true task loss (e.g., calibration-critical
-    or heavily imbalanced settings), performance degrades relative to a task-specific loss
-  - One-factor-at-a-time ablation can miss interaction effects, leading to suboptimal design choices when
-    factors are combined
+  - Continuous outputs that cannot be meaningfully discretized (e.g., high-precision
+    regression) suffer quantization error that degrades performance below task-specific
+    baselines
+  - Tasks requiring output tokens outside the fixed vocabulary (rare languages, domain-specific
+    symbols) are silently truncated or mis-generated
+  - When the unified cross-entropy objective is a poor proxy for the true task loss
+    (e.g., calibration-critical or heavily imbalanced settings), performance degrades
+    relative to a task-specific loss
+  - One-factor-at-a-time ablation can miss interaction effects, leading to suboptimal
+    design choices when factors are combined
 sources:
 - id: W2981852735
   title: Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer
@@ -199,6 +222,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

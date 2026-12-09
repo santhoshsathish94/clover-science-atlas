@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1611.05234
 kind: solved_problem
-title: Two-dimensional materials from high-throughput computational exfoliation of experimentally known
-  compounds
+title: Two-dimensional materials from high-throughput computational exfoliation of
+  experimentally known compounds
 year: 2018
 streams:
 - materials
@@ -13,136 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 2d3bf86e21fae1863a875ecf762078f60341d2bc69eb2ccc8ee5994fe45ffe22
-one_sentence_insight: A geometry-based layered-structure detector applied to 108,423 known 3D crystals,
-  combined with vdW-DFT binding energies, uncovered 1,825 exfoliable 2D materials.
-the_trick: Build a 3×3×3 supercell for each crystal, identify chemically bonded manifolds via a distance-vs-vdW-radius
-  criterion, and determine layer dimensionality from the rank of the periodic-image connectivity matrix—this
-  works for any crystal orientation and any layer topology. Then use the discrepancy between interlayer
-  distances computed with vdW and non-vdW functionals as a continuous, physically grounded exfoliability
+one_sentence_insight: A geometry-based layered-structure detector applied to 108,423
+  known 3D crystals, combined with vdW-DFT binding energies, uncovered 1,825 exfoliable
+  2D materials.
+the_trick: Build a 3×3×3 supercell for each crystal, identify chemically bonded manifolds
+  via a distance-vs-vdW-radius criterion, and determine layer dimensionality from
+  the rank of the periodic-image connectivity matrix—this works for any crystal orientation
+  and any layer topology. Then use the discrepancy between interlayer distances computed
+  with vdW and non-vdW functionals as a continuous, physically grounded exfoliability
   signal rather than relying on a single arbitrary binding-energy cutoff.
-counterfactual: Without the supercell-based geometric screening, layered structures in low-symmetry systems
-  (triclinic, monoclinic), interpenetrating layers, or layers spanning multiple unit cells would be missed
-  entirely. Without the dual-functional discrepancy criterion, the continuous binding-energy distribution
-  would force reliance on a single arbitrary cutoff, misclassifying borderline exfoliable materials.
+counterfactual: Without the supercell-based geometric screening, layered structures
+  in low-symmetry systems (triclinic, monoclinic), interpenetrating layers, or layers
+  spanning multiple unit cells would be missed entirely. Without the dual-functional
+  discrepancy criterion, the continuous binding-energy distribution would force reliance
+  on a single arbitrary cutoff, misclassifying borderline exfoliable materials.
 enabling_conditions:
-- Large curated 3D crystal databases (ICSD + COD) providing 108,423 unique structures as parent candidates
-- Reliable vdW-inclusive DFT functionals (DF2-C09, rVV10) validated to 1.5% mean absolute percentage error
-  on experimental interlayer distances
-- A bond criterion tunable via Δ parameter calibrated against Alvarez's statistical interatomic-distance
-  analysis
-- Computational resources sufficient for structural relaxation and binding-energy evaluation of thousands
-  of candidates
+- Large curated 3D crystal databases (ICSD + COD) providing 108,423 unique structures
+  as parent candidates
+- Reliable vdW-inclusive DFT functionals (DF2-C09, rVV10) validated to 1.5% mean absolute
+  percentage error on experimental interlayer distances
+- A bond criterion tunable via Δ parameter calibrated against Alvarez's statistical
+  interatomic-distance analysis
+- Computational resources sufficient for structural relaxation and binding-energy
+  evaluation of thousands of candidates
 problem_structure:
-  objects: 3D crystal structures from ICSD and COD, each represented as a periodic arrangement of atoms
-    with fractional coordinates, lattice vectors, and species labels; derived supercells and connected-component
-    graphs encoding bonded manifolds.
-  unknown: A classification map from each 3D parent crystal to one of {non-layered, layered-but-not-exfoliable,
-    potentially exfoliable, easily exfoliable}, plus per-material properties (binding energy, phonon stability,
-    electronic structure) for the exfoliable subset.
-  constraints: Bond detection must handle arbitrary crystal orientations and low-symmetry lattices; interlayer
-    binding must be computed with vdW-corrected DFT because semi-local functionals (PBE, revPBE) carry
-    4–10% error in interlayer distances; the 3×3×3 supercell bounds the maximum detectable layer periodicity.
-  objective: Maximize the number of correctly identified exfoliable 2D materials while minimizing false
-    positives (materials that cannot actually be isolated as monolayers) by combining geometric screening
-    with a physically calibrated binding-energy criterion.
-  regime: Bulk-to-monolayer exfoliation regime across all crystal systems; screening operates on the full
-    inventory of known 3D crystals (~10^5), with downstream DFT applied to a filtered subset (~10^3).
-  invariants: Chemical identity and stoichiometry of each parent crystal are preserved through screening;
-    the rank of the periodic-image connectivity matrix is invariant under choice of supercell origin;
-    interlayer distance is a conserved structural fingerprint used consistently across both functionals.
+  objects: 3D crystal structures from ICSD and COD, each represented as a periodic
+    arrangement of atoms with fractional coordinates, lattice vectors, and species
+    labels; derived supercells and connected-component graphs encoding bonded manifolds.
+  unknown: A classification map from each 3D parent crystal to one of {non-layered,
+    layered-but-not-exfoliable, potentially exfoliable, easily exfoliable}, plus per-material
+    properties (binding energy, phonon stability, electronic structure) for the exfoliable
+    subset.
+  constraints: Bond detection must handle arbitrary crystal orientations and low-symmetry
+    lattices; interlayer binding must be computed with vdW-corrected DFT because semi-local
+    functionals (PBE, revPBE) carry 4–10% error in interlayer distances; the 3×3×3
+    supercell bounds the maximum detectable layer periodicity.
+  objective: Maximize the number of correctly identified exfoliable 2D materials while
+    minimizing false positives (materials that cannot actually be isolated as monolayers)
+    by combining geometric screening with a physically calibrated binding-energy criterion.
+  regime: Bulk-to-monolayer exfoliation regime across all crystal systems; screening
+    operates on the full inventory of known 3D crystals (~10^5), with downstream DFT
+    applied to a filtered subset (~10^3).
+  invariants: Chemical identity and stoichiometry of each parent crystal are preserved
+    through screening; the rank of the periodic-image connectivity matrix is invariant
+    under choice of supercell origin; interlayer distance is a conserved structural
+    fingerprint used consistently across both functionals.
 failed_attempts:
-- approach: High-symmetry-only screening restricted to layers perpendicular to the [001] crystal axis
+- approach: High-symmetry-only screening restricted to layers perpendicular to the
+    [001] crystal axis
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Earlier screening efforts were limited to compounds whose layers aligned with a single
-    high-symmetry crystallographic direction, missing layered structures in triclinic or monoclinic systems,
-    interpenetrating layers with overlapping projections, and composite structures with mixed dimensionality.
+  why_it_failed: Earlier screening efforts were limited to compounds whose layers
+    aligned with a single high-symmetry crystallographic direction, missing layered
+    structures in triclinic or monoclinic systems, interpenetrating layers with overlapping
+    projections, and composite structures with mixed dimensionality.
   span: s:010
-- approach: Semi-local DFT functionals (PBE, revPBE) for interlayer distance and binding energy prediction
+- approach: Semi-local DFT functionals (PBE, revPBE) for interlayer distance and binding
+    energy prediction
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Standard semi-local DFT functionals were not designed to capture van-der-Waals interactions,
-    yielding mean absolute percentage errors of 10% (PBE) and 4% (revPBE) in interlayer distances—far
-    too large for reliable binding-energy assessment of weakly bonded layered systems.
+  why_it_failed: Standard semi-local DFT functionals were not designed to capture
+    van-der-Waals interactions, yielding mean absolute percentage errors of 10% (PBE)
+    and 4% (revPBE) in interlayer distances—far too large for reliable binding-energy
+    assessment of weakly bonded layered systems.
   span: s:019
 operator_interface:
   requires:
-  - A curated database of discrete structures with known constituent-element identities and equilibrium
-    coordinates in a periodic lattice
-  - A bond-detection criterion parameterized by element-specific radii and a tunable offset delta
-  - At least two levels of theory (one capturing weak inter-unit interactions, one not) for cross-validation
+  - A curated database of discrete structures with known constituent-element identities
+    and equilibrium coordinates in a periodic lattice
+  - A bond-detection criterion parameterized by element-specific radii and a tunable
+    offset delta
+  - At least two levels of theory (one capturing weak inter-unit interactions, one
+    not) for cross-validation
   produces:
-  - A ranked candidate set of structures separable into sub-manifolds of reduced dimensionality, each
-    annotated with a physically grounded exfoliability or separability score
-  - Per-candidate binding-energy and interlayer-distance metrics validated against high-level reference
-    data
+  - A ranked candidate set of structures separable into sub-manifolds of reduced dimensionality,
+    each annotated with a physically grounded exfoliability or separability score
+  - Per-candidate binding-energy and interlayer-distance metrics validated against
+    high-level reference data
   conflicts_with:
-  - Structures where inter-unit interactions are dominated by charge transfer or ionic bonding that inflates
-    binding energies beyond the physical criterion's valid range
-  - Cases where the supercell size is insufficient to capture the true periodicity of the layered sub-manifold
+  - Structures where inter-unit interactions are dominated by charge transfer or ionic
+    bonding that inflates binding energies beyond the physical criterion's valid range
+  - Cases where the supercell size is insufficient to capture the true periodicity
+    of the layered sub-manifold
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Systematically identify and extract lower-dimensional sub-manifolds from a large catalog
-    of higher-dimensional discrete structures by combining a geometric connectivity-and-rank classifier
-    with a physically calibrated inter-manifold binding criterion, then rank candidates by a dual-theory
-    discrepancy metric rather than a single arbitrary threshold.
+  abstract_form: 'Systematically identify and extract lower-dimensional sub-manifolds
+    from a large catalog of higher-dimensional discrete structures by combining a
+    geometric connectivity-and-rank classifier with a physically calibrated inter-manifold
+    binding criterion, then rank candidates by a dual-theory discrepancy metric rather
+    than a single arbitrary threshold.
 
     '
-  before_state: 'A large heterogeneous catalog of discrete structures embedded in a periodic lattice,
-    with no systematic labeling of which structures contain separable lower-dimensional sub-units; prior
-    screening restricted to structures aligned along a single high-symmetry axis.
+  before_state: 'A large heterogeneous catalog of discrete structures embedded in
+    a periodic lattice, with no systematic labeling of which structures contain separable
+    lower-dimensional sub-units; prior screening restricted to structures aligned
+    along a single high-symmetry axis.
 
     '
-  obstacle: '(1) Prior geometric screening required layers perpendicular to a specific crystallographic
-    axis, missing arbitrary-orientation and multi-cell-spanning sub-manifolds; (2) standard semi-local
-    energy functionals carry 4–10% error in inter-unit distances, too large for reliable binding assessment;
-    (3) the binding-energy distribution is continuous, making any single cutoff arbitrary.
+  obstacle: '(1) Prior geometric screening required layers perpendicular to a specific
+    crystallographic axis, missing arbitrary-orientation and multi-cell-spanning sub-manifolds;
+    (2) standard semi-local energy functionals carry 4–10% error in inter-unit distances,
+    too large for reliable binding assessment; (3) the binding-energy distribution
+    is continuous, making any single cutoff arbitrary.
 
     '
-  transformation: 'Stage 1 — Build a supercell of each structure, detect bonds via a distance-vs-radii
-    criterion, form connected components, and compute the rank of the periodic-image bond-vector matrix
-    to classify each component''s dimensionality, reducing the catalog to layered candidates. Stage 2
-    — Relax candidate geometries with two levels of theory (one capturing weak inter-unit interactions,
-    one not) and validate inter-unit distances against reference data. Stage 3 — Compute binding energies
-    and apply a dual-functional discrepancy criterion: discard candidates whose binding energy exceeds
-    a threshold AND whose inter-unit distances agree across both levels of theory (indicating strong,
-    non-dispersive bonding); retain the rest as separable.
+  transformation: 'Stage 1 — Build a supercell of each structure, detect bonds via
+    a distance-vs-radii criterion, form connected components, and compute the rank
+    of the periodic-image bond-vector matrix to classify each component''s dimensionality,
+    reducing the catalog to layered candidates. Stage 2 — Relax candidate geometries
+    with two levels of theory (one capturing weak inter-unit interactions, one not)
+    and validate inter-unit distances against reference data. Stage 3 — Compute binding
+    energies and apply a dual-functional discrepancy criterion: discard candidates
+    whose binding energy exceeds a threshold AND whose inter-unit distances agree
+    across both levels of theory (indicating strong, non-dispersive bonding); retain
+    the rest as separable.
 
     '
-  invariant_exploited: 'The rank of the matrix of periodic-image bond vectors is a topological invariant
-    of the connected component that directly encodes its effective dimensionality (0, 1, 2, or 3), independent
-    of crystal orientation or unit-cell choice. Additionally, the discrepancy between weak-interaction-aware
-    and weak-interaction-blind energy functionals provides a physically grounded, continuous signal for
-    inter-unit bond character.
+  invariant_exploited: 'The rank of the matrix of periodic-image bond vectors is a
+    topological invariant of the connected component that directly encodes its effective
+    dimensionality (0, 1, 2, or 3), independent of crystal orientation or unit-cell
+    choice. Additionally, the discrepancy between weak-interaction-aware and weak-interaction-blind
+    energy functionals provides a physically grounded, continuous signal for inter-unit
+    bond character.
 
     '
-  cost_paid: '(1) 3×3×3 supercell construction scales as 27× per structure, limiting the supercell size
-    for large unit cells; (2) two separate DFT relaxations per candidate (dual-functional) doubles computational
-    cost; (3) the heuristic bond-criterion parameter delta is tuned over a narrow range and may fail for
-    bonding types outside the parameterization (e.g., hydrogen or metallic bonding); (4) the binding-energy
-    cutoff remains partially arbitrary, mitigated but not eliminated by the discrepancy criterion.
+  cost_paid: '(1) 3×3×3 supercell construction scales as 27× per structure, limiting
+    the supercell size for large unit cells; (2) two separate DFT relaxations per
+    candidate (dual-functional) doubles computational cost; (3) the heuristic bond-criterion
+    parameter delta is tuned over a narrow range and may fail for bonding types outside
+    the parameterization (e.g., hydrogen or metallic bonding); (4) the binding-energy
+    cutoff remains partially arbitrary, mitigated but not eliminated by the discrepancy
+    criterion.
 
     '
   preconditions:
-  - Structures must be representable as periodic lattices with well-defined equilibrium atomic coordinates
-    and known constituent elements
-  - A reliable bond-detection criterion must exist for the element set present (element-specific radii
-    with a tunable offset)
-  - At least two levels of theory must be available, differing in their treatment of weak inter-unit interactions
-  - The supercell size must be large enough to capture the full extent of any sub-manifold within the
-    unit cell
+  - Structures must be representable as periodic lattices with well-defined equilibrium
+    atomic coordinates and known constituent elements
+  - A reliable bond-detection criterion must exist for the element set present (element-specific
+    radii with a tunable offset)
+  - At least two levels of theory must be available, differing in their treatment
+    of weak inter-unit interactions
+  - The supercell size must be large enough to capture the full extent of any sub-manifold
+    within the unit cell
   failure_modes:
-  - Structures with sub-manifolds spanning more than the supercell size are misclassified as higher-dimensional
-  - Hydrogen-bonded or metallically-bonded inter-unit junctions fall outside the heuristic bond criterion's
-    parameterization, leading to false positives or negatives
-  - Charge-transfer or ionic intercalation between sub-units inflates binding energies, correctly flagging
-    non-separability but potentially masking genuinely exfoliable sub-units in mixed-dimensionality composites
-  - The continuous binding-energy distribution means borderline cases near the cutoff are sensitive to
-    the exact functional choice and delta parameter
+  - Structures with sub-manifolds spanning more than the supercell size are misclassified
+    as higher-dimensional
+  - Hydrogen-bonded or metallically-bonded inter-unit junctions fall outside the heuristic
+    bond criterion's parameterization, leading to false positives or negatives
+  - Charge-transfer or ionic intercalation between sub-units inflates binding energies,
+    correctly flagging non-separability but potentially masking genuinely exfoliable
+    sub-units in mixed-dimensionality composites
+  - The continuous binding-energy distribution means borderline cases near the cutoff
+    are sensitive to the exact functional choice and delta parameter
 sources:
 - id: ARXIV-1611.05234
-  title: Two-dimensional materials from high-throughput computational exfoliation of experimentally known
-    compounds
+  title: Two-dimensional materials from high-throughput computational exfoliation
+    of experimentally known compounds
   url: https://doi.org/10.1038/s41565-017-0035-5
 solves:
 - P-two-dimensional-materials-from-high-throughput-computati
@@ -186,6 +212,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2012.13202
 kind: solved_problem
-title: Chemical Reactivity Studies by the Natural-Orbital-Functional 2nd-Order-Moller-Plesset (NOF-MP2)
-  method. Water Dehydrogenation by the Scandium Cation
+title: Chemical Reactivity Studies by the Natural-Orbital-Functional 2nd-Order-Moller-Plesset
+  (NOF-MP2) method. Water Dehydrogenation by the Scandium Cation
 year: 2020
 streams:
 - chemistry
@@ -13,149 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d0e1d8d62836c544c761e79b5ac986b18d9ef5f1ab937db727b7a32067bb6357
-one_sentence_insight: A natural-orbital-functional method (PNOF7) combined with a modified MP2 correction
-  accurately captures both static and dynamic electron correlation in transition metal cation reactions,
-  matching experiment to within 6 meV.
-the_trick: The PNOF7 functional supplies natural orbitals and their occupation numbers that encode static
-  (intra-pair) correlation without requiring a multiconfigurational wave-function reference, then a modified
-  MP2 perturbation built on those same natural orbitals recovers the missing dynamic inter-pair correlation.
-  The total energy is assembled as E = Ẽ_hf + E_dyn + E_sta, where the Hartree-Fock-like reference is
-  computed from the NOF density matrix, giving a spin-free method that handles high-spin and low-spin
-  states without spin contamination.
-counterfactual: Without the NOF framework, standard single-reference DFT or MP4 methods fail catastrophically
-  on transition metal cation reactions because incomplete d-shells produce strong static and dynamic correlation
-  that single-determinant methods cannot represent—MP4 predicts a reaction energy of 4.687 eV versus the
-  experimental 2.03 ± 0.06 eV, an error exceeding 2.6 eV. Without the MP2 correction, PNOF7 alone captures
-  only static correlation and misses dynamic inter-pair effects, yielding energies roughly 0.5 eV off
-  from methods that include dynamic correlation.
+one_sentence_insight: A natural-orbital-functional method (PNOF7) combined with a
+  modified MP2 correction accurately captures both static and dynamic electron correlation
+  in transition metal cation reactions, matching experiment to within 6 meV.
+the_trick: The PNOF7 functional supplies natural orbitals and their occupation numbers
+  that encode static (intra-pair) correlation without requiring a multiconfigurational
+  wave-function reference, then a modified MP2 perturbation built on those same natural
+  orbitals recovers the missing dynamic inter-pair correlation. The total energy is
+  assembled as E = Ẽ_hf + E_dyn + E_sta, where the Hartree-Fock-like reference is
+  computed from the NOF density matrix, giving a spin-free method that handles high-spin
+  and low-spin states without spin contamination.
+counterfactual: Without the NOF framework, standard single-reference DFT or MP4 methods
+  fail catastrophically on transition metal cation reactions because incomplete d-shells
+  produce strong static and dynamic correlation that single-determinant methods cannot
+  represent—MP4 predicts a reaction energy of 4.687 eV versus the experimental 2.03
+  ± 0.06 eV, an error exceeding 2.6 eV. Without the MP2 correction, PNOF7 alone captures
+  only static correlation and misses dynamic inter-pair effects, yielding energies
+  roughly 0.5 eV off from methods that include dynamic correlation.
 enabling_conditions:
-- Natural orbitals and occupation numbers from PNOF7 encode static correlation without a multiconfigurational
-  reference wave function
-- Modified MP2 perturbation on NOF orbitals recovers dynamic inter-pair correlation missing from PNOF7
-  alone
-- Spin-free construction treats spin multiplets as ensembles with a single set of spatial orbitals, avoiding
-  spin contamination
-- Open-source DoNOF program implements the full NOF-MP2 pipeline for transition metal systems
+- Natural orbitals and occupation numbers from PNOF7 encode static correlation without
+  a multiconfigurational reference wave function
+- Modified MP2 perturbation on NOF orbitals recovers dynamic inter-pair correlation
+  missing from PNOF7 alone
+- Spin-free construction treats spin multiplets as ensembles with a single set of
+  spatial orbitals, avoiding spin contamination
+- Open-source DoNOF program implements the full NOF-MP2 pipeline for transition metal
+  systems
 problem_structure:
-  objects: Transition metal cation (Sc⁺) with incomplete d-shell electrons, water molecule, and their
-    reaction products (ScO⁺, H₂), all described by natural orbitals with fractional occupation numbers
-    partitioned into singly occupied (Ω_I) and paired (Ω_II) subspaces.
-  unknown: The reaction energy (ΔE) and potential energy surface for Sc⁺ + H₂O → ScO⁺ + H₂, including
-    singlet-triplet splittings and dissociation energies across multiple spin states.
-  constraints: Occupation numbers must satisfy the sum rule (n_g + Σ n_{p_i} = 1 per pair subspace); spin
-    symmetry requires exact ⟨Ŝ²⟩ = S(S+1); the method must handle both high-spin (triplet) and low-spin
-    (singlet) surfaces and spin-crossings along the reaction path.
-  objective: Compute accurate reaction energies and potential energy surfaces for transition metal cation
-    reactions that match experimental values within chemical accuracy (~0.1 eV) while remaining computationally
-    tractable for full mechanistic exploration.
-  regime: Gas-phase transition metal cation chemistry with incomplete d-shells, where strong static and
-    dynamic correlation coexist and both high-spin and low-spin potential energy surfaces are relevant.
-  invariants: Total electron count is conserved; spin multiplicity ⟨Ŝ²⟩ = S(S+1) is exact by construction
-    in PNOF7; occupation number sum rules hold per pair subspace; the method is spin-free by construction.
+  objects: Transition metal cation (Sc⁺) with incomplete d-shell electrons, water
+    molecule, and their reaction products (ScO⁺, H₂), all described by natural orbitals
+    with fractional occupation numbers partitioned into singly occupied (Ω_I) and
+    paired (Ω_II) subspaces.
+  unknown: The reaction energy (ΔE) and potential energy surface for Sc⁺ + H₂O → ScO⁺
+    + H₂, including singlet-triplet splittings and dissociation energies across multiple
+    spin states.
+  constraints: Occupation numbers must satisfy the sum rule (n_g + Σ n_{p_i} = 1 per
+    pair subspace); spin symmetry requires exact ⟨Ŝ²⟩ = S(S+1); the method must handle
+    both high-spin (triplet) and low-spin (singlet) surfaces and spin-crossings along
+    the reaction path.
+  objective: Compute accurate reaction energies and potential energy surfaces for
+    transition metal cation reactions that match experimental values within chemical
+    accuracy (~0.1 eV) while remaining computationally tractable for full mechanistic
+    exploration.
+  regime: Gas-phase transition metal cation chemistry with incomplete d-shells, where
+    strong static and dynamic correlation coexist and both high-spin and low-spin
+    potential energy surfaces are relevant.
+  invariants: Total electron count is conserved; spin multiplicity ⟨Ŝ²⟩ = S(S+1) is
+    exact by construction in PNOF7; occupation number sum rules hold per pair subspace;
+    the method is spin-free by construction.
 failed_attempts:
 - approach: Standard single-reference DFT (e.g., B3LYP)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Standard DFT exchange-correlation functionals lack proper consideration of the strong
-    dynamical and static correlation effects arising from incomplete d-shells in transition metals, leading
-    to unreliable energetics for these systems.
+  why_it_failed: Standard DFT exchange-correlation functionals lack proper consideration
+    of the strong dynamical and static correlation effects arising from incomplete
+    d-shells in transition metals, leading to unreliable energetics for these systems.
   span: s:006
 - approach: Single-reference post-Hartree-Fock MP4
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: MP4 predicts a reaction energy of 4.687 eV versus the experimental 2.03 ± 0.06 eV for
-    Sc⁺ + H₂O, an error exceeding 2.6 eV, and gives 2.500 eV versus 1.36 ± 0.13 eV for [Sc(OH)₂]⁺ dissociation,
-    performing erratically because single-reference methods cannot handle the strong multireference character
-    of incomplete d-shells.
+  why_it_failed: MP4 predicts a reaction energy of 4.687 eV versus the experimental
+    2.03 ± 0.06 eV for Sc⁺ + H₂O, an error exceeding 2.6 eV, and gives 2.500 eV versus
+    1.36 ± 0.13 eV for [Sc(OH)₂]⁺ dissociation, performing erratically because single-reference
+    methods cannot handle the strong multireference character of incomplete d-shells.
   span: s:034
 - approach: Multiconfigurational wave-function methods (MCSCF without dynamic correlation)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: MCSCF can handle static correlation but is computationally prohibitive for large systems,
-    and even MCSCF alone—which lacks explicit dynamic correlation—yields a reaction energy roughly 0.5
-    eV lower than methods that treat dynamic correlation explicitly, leaving a gap between accuracy and
-    cost.
+  why_it_failed: MCSCF can handle static correlation but is computationally prohibitive
+    for large systems, and even MCSCF alone—which lacks explicit dynamic correlation—yields
+    a reaction energy roughly 0.5 eV lower than methods that treat dynamic correlation
+    explicitly, leaving a gap between accuracy and cost.
   span: s:006
 operator_interface:
   requires:
-  - A system whose orbital space can be partitioned into singly-occupied and paired subspaces with a defined
-    reference orbital per pair
+  - A system whose orbital space can be partitioned into singly-occupied and paired
+    subspaces with a defined reference orbital per pair
   - Occupation numbers constrained by the sum rule (each pair subspace sums to unity)
-  - A two-electron integral basis (Coulomb and exchange integrals) over the chosen orbital set
-  - A specified number of virtual orbitals N_g per pair subspace, bounded by the available basis
+  - A two-electron integral basis (Coulomb and exchange integrals) over the chosen
+    orbital set
+  - A specified number of virtual orbitals N_g per pair subspace, bounded by the available
+    basis
   produces:
-  - A total energy decomposed as E = E_tilde_hf + E_dyn + E_sta, where each term is separately well-defined
-  - Spin-free natural occupation numbers encoding both static and dynamic correlation without spin contamination
-  - Exact spin expectation value ⟨S²⟩ = S(S+1) by construction, enabling clean high-spin and low-spin
-    state comparisons
+  - A total energy decomposed as E = E_tilde_hf + E_dyn + E_sta, where each term is
+    separately well-defined
+  - Spin-free natural occupation numbers encoding both static and dynamic correlation
+    without spin contamination
+  - Exact spin expectation value ⟨S²⟩ = S(S+1) by construction, enabling clean high-spin
+    and low-spin state comparisons
   conflicts_with:
-  - Systems where extreme multireference character exceeds what the static functional captures before
-    the perturbative dynamic correction is applied
-  - Cases where the chosen N_g is too small to span the relevant correlation subspace, leading to systematic
-    underestimation
-  - Regimes where the perturbative dynamic correction diverges or becomes erratic due to near-degeneracy
-    not absorbed by the static functional
+  - Systems where extreme multireference character exceeds what the static functional
+    captures before the perturbative dynamic correction is applied
+  - Cases where the chosen N_g is too small to span the relevant correlation subspace,
+    leading to systematic underestimation
+  - Regimes where the perturbative dynamic correction diverges or becomes erratic
+    due to near-degeneracy not absorbed by the static functional
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a many-body energy into a reference part, a static correlation part computed
-    from a functional of natural occupation numbers within partitioned subspaces, and a dynamic correlation
-    part recovered by a modified perturbative correction on top of that reference, then sum the three
-    contributions.
+  abstract_form: 'Decompose a many-body energy into a reference part, a static correlation
+    part computed from a functional of natural occupation numbers within partitioned
+    subspaces, and a dynamic correlation part recovered by a modified perturbative
+    correction on top of that reference, then sum the three contributions.
 
     '
-  before_state: 'A many-body quantum system with strongly correlated degrees of freedom (e.g., partially
-    filled shells) where no single determinant adequately describes the ground state, and where both static
-    (near-degeneracy) and dynamic (short-range) correlation are simultaneously significant.
+  before_state: 'A many-body quantum system with strongly correlated degrees of freedom
+    (e.g., partially filled shells) where no single determinant adequately describes
+    the ground state, and where both static (near-degeneracy) and dynamic (short-range)
+    correlation are simultaneously significant.
 
     '
-  obstacle: 'Single-reference methods (single-determinant DFT, single-reference post-Hartree-Fock) fail
-    because they cannot represent the multiconfigurational character of the wavefunction; full multiconfigurational
-    methods capture static correlation but are computationally prohibitive and often still miss dynamic
-    correlation unless augmented by expensive perturbative corrections on a multireference reference.
+  obstacle: 'Single-reference methods (single-determinant DFT, single-reference post-Hartree-Fock)
+    fail because they cannot represent the multiconfigurational character of the wavefunction;
+    full multiconfigurational methods capture static correlation but are computationally
+    prohibitive and often still miss dynamic correlation unless augmented by expensive
+    perturbative corrections on a multireference reference.
 
     '
-  transformation: '(1) Partition the orbital space into singly-occupied and paired subspaces, each pair
-    subspace containing one reference orbital plus virtual orbitals whose occupations sum to unity. (2)
-    Evaluate a static correlation functional on these occupation numbers, capturing intra-pair and static
-    inter-pair correlation through factors Λ_p = 1 − |1 − 2n_p| and the Π kernel. (3) Solve modified perturbative
-    amplitude equations (with weighting factors A_g and double-counting avoidance C_p) on the same natural-orbital
-    reference to recover dynamic inter-pair correlation. (4) Assemble total energy as sum of a Hartree-Fock-like
-    reference energy, the static energy, and the dynamic energy.
+  transformation: '(1) Partition the orbital space into singly-occupied and paired
+    subspaces, each pair subspace containing one reference orbital plus virtual orbitals
+    whose occupations sum to unity. (2) Evaluate a static correlation functional on
+    these occupation numbers, capturing intra-pair and static inter-pair correlation
+    through factors Λ_p = 1 − |1 − 2n_p| and the Π kernel. (3) Solve modified perturbative
+    amplitude equations (with weighting factors A_g and double-counting avoidance
+    C_p) on the same natural-orbital reference to recover dynamic inter-pair correlation.
+    (4) Assemble total energy as sum of a Hartree-Fock-like reference energy, the
+    static energy, and the dynamic energy.
 
     '
-  invariant_exploited: 'Spin-free construction: spin multiplets are treated as ensembles with a single
-    set of spatial orbitals for both spin channels, so the spin expectation value ⟨S²⟩ = S(S+1) is exact
-    by construction, eliminating spin contamination without symmetry breaking. The sum rule on occupation
-    numbers within each pair subspace (Σ n_p = 1) enforces proper normalization of the correlated pair
-    density.
+  invariant_exploited: 'Spin-free construction: spin multiplets are treated as ensembles
+    with a single set of spatial orbitals for both spin channels, so the spin expectation
+    value ⟨S²⟩ = S(S+1) is exact by construction, eliminating spin contamination without
+    symmetry breaking. The sum rule on occupation numbers within each pair subspace
+    (Σ n_p = 1) enforces proper normalization of the correlated pair density.
 
     '
-  cost_paid: 'The static functional is approximate (PNOF7 captures complete intra-pair but only static
-    inter-pair correlation); the dynamic correction is perturbative (MP2-level), so the method inherits
-    MP2''s sensitivity to orbital energies and is not systematically improvable to full CI accuracy. The
-    number of virtual orbitals N_g per pair subspace is a tunable cutoff bounded by the basis set; too
-    small a value underestimates correlation.
+  cost_paid: 'The static functional is approximate (PNOF7 captures complete intra-pair
+    but only static inter-pair correlation); the dynamic correction is perturbative
+    (MP2-level), so the method inherits MP2''s sensitivity to orbital energies and
+    is not systematically improvable to full CI accuracy. The number of virtual orbitals
+    N_g per pair subspace is a tunable cutoff bounded by the basis set; too small
+    a value underestimates correlation.
 
     '
   preconditions:
-  - The orbital space admits a meaningful partition into singly-occupied and paired subspaces with a well-defined
-    reference orbital per pair
+  - The orbital space admits a meaningful partition into singly-occupied and paired
+    subspaces with a well-defined reference orbital per pair
   - Occupation numbers satisfy the sum rule within each pair subspace
-  - The static correlation is adequately captured by the intra-pair functional before the perturbative
-    dynamic correction is applied
-  - The perturbative dynamic correction converges (no severe near-degeneracy in the virtual space unabsorbed
-    by the static functional)
+  - The static correlation is adequately captured by the intra-pair functional before
+    the perturbative dynamic correction is applied
+  - The perturbative dynamic correction converges (no severe near-degeneracy in the
+    virtual space unabsorbed by the static functional)
   failure_modes:
-  - Extreme multireference character beyond what the static functional captures causes the perturbative
-    dynamic correction to become erratic or divergent
-  - Insufficient N_g (too few virtual orbitals per pair subspace) leads to systematic underestimation
-    of correlation energy
-  - Systems where the partition into singly-occupied and paired subspaces is ambiguous or ill-defined
-    (e.g., near-degenerate singly-occupied orbitals with fractional occupations not cleanly separable)
+  - Extreme multireference character beyond what the static functional captures causes
+    the perturbative dynamic correction to become erratic or divergent
+  - Insufficient N_g (too few virtual orbitals per pair subspace) leads to systematic
+    underestimation of correlation energy
+  - Systems where the partition into singly-occupied and paired subspaces is ambiguous
+    or ill-defined (e.g., near-degenerate singly-occupied orbitals with fractional
+    occupations not cleanly separable)
 sources:
 - id: ARXIV-2012.13202
-  title: Chemical Reactivity Studies by the Natural-Orbital-Functional 2nd-Order-Moller-Plesset (NOF-MP2)
-    method. Water Dehydrogenation by the Scandium Cation
+  title: Chemical Reactivity Studies by the Natural-Orbital-Functional 2nd-Order-Moller-Plesset
+    (NOF-MP2) method. Water Dehydrogenation by the Scandium Cation
   url: https://arxiv.org/abs/2012.13202
 solves:
 - P-chemical-reactivity-studies-by-the-natural-orbital-funct
@@ -198,6 +217,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

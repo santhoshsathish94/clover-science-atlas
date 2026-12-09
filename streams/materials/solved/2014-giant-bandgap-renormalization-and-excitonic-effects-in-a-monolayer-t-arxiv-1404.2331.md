@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1404.2331
 kind: solved_problem
-title: Giant bandgap renormalization and excitonic effects in a monolayer transition metal dichalcogenide
-  semiconductor
+title: Giant bandgap renormalization and excitonic effects in a monolayer transition
+  metal dichalcogenide semiconductor
 year: 2014
 streams:
 - materials
@@ -13,134 +13,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7c82f578d1048eedb3dedfd1271ae216166b93b12e8ced3b085fe3b521af500e
-one_sentence_insight: Monolayer MoSe₂ has a quasiparticle bandgap of 2.18 eV but an optical gap of only
-  1.63 eV, yielding a giant 0.55 eV exciton binding energy from enhanced 2D interactions.
-the_trick: Independently measure the single-particle electronic bandgap via scanning tunneling spectroscopy
-  and the two-particle optical gap via photoluminescence on the same sample, then take their difference
-  to extract the exciton binding energy without requiring either measurement to be theoretically perfect
-  on its own. This paired-probe strategy sidesteps the need for a single experiment that captures both
+one_sentence_insight: Monolayer MoSe₂ has a quasiparticle bandgap of 2.18 eV but an
+  optical gap of only 1.63 eV, yielding a giant 0.55 eV exciton binding energy from
+  enhanced 2D interactions.
+the_trick: Independently measure the single-particle electronic bandgap via scanning
+  tunneling spectroscopy and the two-particle optical gap via photoluminescence on
+  the same sample, then take their difference to extract the exciton binding energy
+  without requiring either measurement to be theoretically perfect on its own. This
+  paired-probe strategy sidesteps the need for a single experiment that captures both
   quasiparticle and correlated-particle physics simultaneously.
-counterfactual: Without simultaneous STS and PL on the same monolayer sample, one would lack the paired
-  Eg and Eopt values needed to isolate Eb, leaving the predicted giant many-body renormalization in 2D
-  TMDs experimentally unconfirmed.
+counterfactual: Without simultaneous STS and PL on the same monolayer sample, one
+  would lack the paired Eg and Eopt values needed to isolate Eb, leaving the predicted
+  giant many-body renormalization in 2D TMDs experimentally unconfirmed.
 enabling_conditions:
-- High-quality sub-monolayer MoSe₂ films grown by MBE on epitaxial bilayer graphene on 6H-SiC(0001) with
-  structural quality confirmed by RHEED, LEED, and Raman
-- Tip-induced band bending artifacts ruled out via tip-sample distance variation and cross-validation
-  with ARPES
-- Independent GW-BSE ab initio calculations available for theoretical validation of both quasiparticle
-  gap and exciton binding energy
+- High-quality sub-monolayer MoSe₂ films grown by MBE on epitaxial bilayer graphene
+  on 6H-SiC(0001) with structural quality confirmed by RHEED, LEED, and Raman
+- Tip-induced band bending artifacts ruled out via tip-sample distance variation and
+  cross-validation with ARPES
+- Independent GW-BSE ab initio calculations available for theoretical validation of
+  both quasiparticle gap and exciton binding energy
 problem_structure:
-  objects: Single-particle quasiparticle electronic bandgap (Eg), two-particle optical gap (Eopt), exciton
-    binding energy (Eb), electron-hole correlation function, dielectric screening environment, and the
-    substrate-mediated Coulomb interaction in a 2D semiconductor.
-  unknown: The exciton binding energy Eb = Eg − Eopt, which quantifies the many-body renormalization gap
-    between single-particle and optical excitations in a monolayer TMD.
-  constraints: Eg and Eopt are fundamentally different physical quantities requiring different experimental
-    probes (STS vs. PL); tip-induced band bending can distort STS measurements; theoretical GW gap carries
-    method-dependent uncertainty of ±0.10 eV; substrate dielectric environment modulates Eb.
-  objective: Determine the exciton binding energy by independently measuring both the quasiparticle gap
-    and the optical gap on the same sample and computing their difference, then validate against ab initio
-    GW-BSE theory.
-  regime: Two-dimensional monolayer limit of a transition metal dichalcogenide semiconductor, where reduced
-    dielectric screening dramatically enhances electron-electron interactions compared to bulk or conventional
-    3D semiconductors.
-  invariants: The identity Eb = Eg − Eopt holds regardless of measurement technique; the substrate screening
-    effect monotonically reduces Eb from its free-standing value; the quasiparticle gap and optical gap
-    are sample-independent material properties at fixed temperature.
+  objects: Single-particle quasiparticle electronic bandgap (Eg), two-particle optical
+    gap (Eopt), exciton binding energy (Eb), electron-hole correlation function, dielectric
+    screening environment, and the substrate-mediated Coulomb interaction in a 2D
+    semiconductor.
+  unknown: The exciton binding energy Eb = Eg − Eopt, which quantifies the many-body
+    renormalization gap between single-particle and optical excitations in a monolayer
+    TMD.
+  constraints: Eg and Eopt are fundamentally different physical quantities requiring
+    different experimental probes (STS vs. PL); tip-induced band bending can distort
+    STS measurements; theoretical GW gap carries method-dependent uncertainty of ±0.10
+    eV; substrate dielectric environment modulates Eb.
+  objective: Determine the exciton binding energy by independently measuring both
+    the quasiparticle gap and the optical gap on the same sample and computing their
+    difference, then validate against ab initio GW-BSE theory.
+  regime: Two-dimensional monolayer limit of a transition metal dichalcogenide semiconductor,
+    where reduced dielectric screening dramatically enhances electron-electron interactions
+    compared to bulk or conventional 3D semiconductors.
+  invariants: The identity Eb = Eg − Eopt holds regardless of measurement technique;
+    the substrate screening effect monotonically reduces Eb from its free-standing
+    value; the quasiparticle gap and optical gap are sample-independent material properties
+    at fixed temperature.
 failed_attempts:
-- approach: Theoretical prediction of giant many-body effects in 2D TMDs without direct experimental confirmation
+- approach: Theoretical prediction of giant many-body effects in 2D TMDs without direct
+    experimental confirmation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The fundamental understanding of electron/hole quasiparticle band structure and many-body
-    interactions in 2D TMDs was lacking because no experiment had simultaneously provided both the single-particle
-    electronic bandgap and the two-particle optical gap on the same monolayer sample, leaving the predicted
-    giant renormalization purely theoretical.
+  why_it_failed: The fundamental understanding of electron/hole quasiparticle band
+    structure and many-body interactions in 2D TMDs was lacking because no experiment
+    had simultaneously provided both the single-particle electronic bandgap and the
+    two-particle optical gap on the same monolayer sample, leaving the predicted giant
+    renormalization purely theoretical.
   span: s:002
-- approach: Standalone STS measurement of the electronic bandgap without paired optical measurement
+- approach: Standalone STS measurement of the electronic bandgap without paired optical
+    measurement
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The electronic bandgap alone characterizes only quasiparticle excitations and cannot
-    reveal the many-body renormalization; additionally, tip-induced band bending from poor screening at
-    semiconducting surfaces posed a significant measurement artifact risk that could confound the extracted
-    gap value.
+  why_it_failed: The electronic bandgap alone characterizes only quasiparticle excitations
+    and cannot reveal the many-body renormalization; additionally, tip-induced band
+    bending from poor screening at semiconducting surfaces posed a significant measurement
+    artifact risk that could confound the extracted gap value.
   span: s:005
-- approach: Standalone optical absorption or PL measurement without paired electronic gap measurement
+- approach: Standalone optical absorption or PL measurement without paired electronic
+    gap measurement
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The optical gap describes only the energy to create a correlated electron-hole pair via
-    optical absorption and does not reveal the single-particle quasiparticle gap; without knowing Eg independently,
-    one cannot disentangle the exciton binding energy from the optical gap alone.
+  why_it_failed: The optical gap describes only the energy to create a correlated
+    electron-hole pair via optical absorption and does not reveal the single-particle
+    quasiparticle gap; without knowing Eg independently, one cannot disentangle the
+    exciton binding energy from the optical gap alone.
   span: s:003
 operator_interface:
   requires:
-  - A material system whose single-particle gap and two-particle optical gap are measurably distinct (i.e.,
-    non-negligible interaction-induced renormalization)
-  - Two independent, artifact-controlled probes each sensitive to a different sector of the excitation
-    spectrum (one-particle vs. two-particle)
-  - A means to independently validate or bound systematic artifacts in at least one probe
+  - A material system whose single-particle gap and two-particle optical gap are measurably
+    distinct (i.e., non-negligible interaction-induced renormalization)
+  - Two independent, artifact-controlled probes each sensitive to a different sector
+    of the excitation spectrum (one-particle vs. two-particle)
+  - A means to independently validate or bound systematic artifacts in at least one
+    probe
   produces:
-  - A quantitative binding/renormalization energy equal to the difference between the two independently
-    measured gaps
-  - Validation of many-body theoretical predictions against experiment without requiring either measurement
-    to be theoretically perfect in isolation
+  - A quantitative binding/renormalization energy equal to the difference between
+    the two independently measured gaps
+  - Validation of many-body theoretical predictions against experiment without requiring
+    either measurement to be theoretically perfect in isolation
   conflicts_with:
-  - Systems where single-particle and optical gaps coincide (no interaction-induced splitting to extract)
-  - Systems where both probes share a common systematic artifact that cannot be independently bounded
+  - Systems where single-particle and optical gaps coincide (no interaction-induced
+    splitting to extract)
+  - Systems where both probes share a common systematic artifact that cannot be independently
+    bounded
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'Measure the same physical system with two independent probes, each sensitive to a different
-    order of the underlying excitation spectrum, and extract the interaction-induced energy shift as the
-    arithmetic difference between the two measured gaps.
+  abstract_form: 'Measure the same physical system with two independent probes, each
+    sensitive to a different order of the underlying excitation spectrum, and extract
+    the interaction-induced energy shift as the arithmetic difference between the
+    two measured gaps.
 
     '
-  before_state: 'A physical system whose single-particle excitation gap and two-particle (correlated)
-    excitation gap are predicted to differ by a large many-body renormalization, but neither gap has been
-    independently measured, leaving the magnitude of the interaction effect unknown.
+  before_state: 'A physical system whose single-particle excitation gap and two-particle
+    (correlated) excitation gap are predicted to differ by a large many-body renormalization,
+    but neither gap has been independently measured, leaving the magnitude of the
+    interaction effect unknown.
 
     '
-  obstacle: 'No single measurement simultaneously resolves both the one-particle and two-particle excitation
-    energies; each probe accesses only one sector of the spectrum, so the renormalization energy remains
-    inaccessible without combining two distinct, artifact-controlled measurements on the same sample.
+  obstacle: 'No single measurement simultaneously resolves both the one-particle and
+    two-particle excitation energies; each probe accesses only one sector of the spectrum,
+    so the renormalization energy remains inaccessible without combining two distinct,
+    artifact-controlled measurements on the same sample.
 
     '
-  transformation: 'Acquire the one-particle gap via a tunneling spectroscopy probe (sensitive to quasiparticle
-    addition/removal energies) and the two-particle gap via an optical emission probe (sensitive to correlated
-    pair formation energy), then compute their difference to isolate the binding/renormalization energy.
-    Cross-validate each probe against an independent theoretical framework (GW-BSE) to bound systematic
+  transformation: 'Acquire the one-particle gap via a tunneling spectroscopy probe
+    (sensitive to quasiparticle addition/removal energies) and the two-particle gap
+    via an optical emission probe (sensitive to correlated pair formation energy),
+    then compute their difference to isolate the binding/renormalization energy. Cross-validate
+    each probe against an independent theoretical framework (GW-BSE) to bound systematic
     errors.
 
     '
-  invariant_exploited: 'Additive energy decomposition: the single-particle gap equals the optical gap
-    plus the binding energy (Eg = Eopt + Eb), an exact identity that holds regardless of the microscopic
-    details of the interaction, provided both gaps are measured on the same system under conditions where
-    temperature and dielectric environment are controlled.
+  invariant_exploited: 'Additive energy decomposition: the single-particle gap equals
+    the optical gap plus the binding energy (Eg = Eopt + Eb), an exact identity that
+    holds regardless of the microscopic details of the interaction, provided both
+    gaps are measured on the same system under conditions where temperature and dielectric
+    environment are controlled.
 
     '
-  cost_paid: 'Requires two distinct, carefully calibrated experimental probes on the same sample, each
-    with its own systematic artifact risk (e.g., tip-induced band bending in tunneling spectroscopy);
-    theoretical validation requires expensive many-body GW-BSE calculations with large basis sets (>10,000
-    unoccupied states, 38 Ry cutoff).
+  cost_paid: 'Requires two distinct, carefully calibrated experimental probes on the
+    same sample, each with its own systematic artifact risk (e.g., tip-induced band
+    bending in tunneling spectroscopy); theoretical validation requires expensive
+    many-body GW-BSE calculations with large basis sets (>10,000 unoccupied states,
+    38 Ry cutoff).
 
     '
   preconditions:
-  - The system must exhibit a measurable difference between its single-particle and two-particle excitation
-    gaps (non-zero interaction-induced renormalization)
-  - Both probes must be independently calibratable or cross-validatable against a common reference or
-    theoretical prediction
-  - The sample must be of sufficient structural quality that probe artifacts (e.g., band bending, doping)
-    can be identified and bounded
+  - The system must exhibit a measurable difference between its single-particle and
+    two-particle excitation gaps (non-zero interaction-induced renormalization)
+  - Both probes must be independently calibratable or cross-validatable against a
+    common reference or theoretical prediction
+  - The sample must be of sufficient structural quality that probe artifacts (e.g.,
+    band bending, doping) can be identified and bounded
   failure_modes:
-  - If both probes share an unidentifiable common systematic error (e.g., uncontrolled doping shifts both
-    gaps equally), the extracted difference is unreliable
-  - If the interaction-induced gap difference is smaller than the measurement uncertainty of either probe,
-    the extracted renormalization energy is dominated by noise
-  - If the system undergoes a phase transition or environmental change between the two measurements, the
-    additive decomposition identity no longer holds for the measured pair
+  - If both probes share an unidentifiable common systematic error (e.g., uncontrolled
+    doping shifts both gaps equally), the extracted difference is unreliable
+  - If the interaction-induced gap difference is smaller than the measurement uncertainty
+    of either probe, the extracted renormalization energy is dominated by noise
+  - If the system undergoes a phase transition or environmental change between the
+    two measurements, the additive decomposition identity no longer holds for the
+    measured pair
 sources:
 - id: ARXIV-1404.2331
-  title: Giant bandgap renormalization and excitonic effects in a monolayer transition metal dichalcogenide
-    semiconductor
+  title: Giant bandgap renormalization and excitonic effects in a monolayer transition
+    metal dichalcogenide semiconductor
   url: https://doi.org/10.1038/nmat4061
 solves:
 - P-giant-bandgap-renormalization-and-excitonic-effects-in-a
@@ -183,6 +204,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

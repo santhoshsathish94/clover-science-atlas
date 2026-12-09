@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1206.4896
 kind: solved_problem
-title: Bending modes, anharmonic effects and thermal expansion coefficient in single layer and multilayer
-  graphene
+title: Bending modes, anharmonic effects and thermal expansion coefficient in single
+  layer and multilayer graphene
 year: 2012
 streams:
 - materials
@@ -13,144 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: ba4c400f336048e94a3b9d38f58a6ad3ab2f430e9d8f093ec9ca33663c021ddb
-one_sentence_insight: In-plane and out-of-plane flexural modes in graphene couple through nonlinear elasticity,
-  producing negative Grüneisen parameters that drive negative thermal expansion.
-the_trick: Expand the continuum elastic Hamiltonian to second order in the out-of-plane displacement h
-  under a uniform in-plane strain, yielding a modified flexural phonon dispersion with an explicit strain-dependent
-  term proportional to (λ+μ)ū|q|². Differentiating this dispersion with respect to area gives a closed-form
-  Grüneisen parameter γ_q = −(λ+μ)/(2κ|q|²), which is negative and diverges as q⁻², directly encoding
-  the negative thermal expansion.
-counterfactual: Without the in-plane/out-of-plane coupling term (∂ₓh)² + (∂ᵧh)² in the elastic Hamiltonian,
-  the flexural modes would be purely quadratic with no strain dependence, giving a zero Grüneisen parameter
-  and no thermal expansion from bending modes.
+one_sentence_insight: In-plane and out-of-plane flexural modes in graphene couple
+  through nonlinear elasticity, producing negative Grüneisen parameters that drive
+  negative thermal expansion.
+the_trick: Expand the continuum elastic Hamiltonian to second order in the out-of-plane
+  displacement h under a uniform in-plane strain, yielding a modified flexural phonon
+  dispersion with an explicit strain-dependent term proportional to (λ+μ)ū|q|². Differentiating
+  this dispersion with respect to area gives a closed-form Grüneisen parameter γ_q
+  = −(λ+μ)/(2κ|q|²), which is negative and diverges as q⁻², directly encoding the
+  negative thermal expansion.
+counterfactual: Without the in-plane/out-of-plane coupling term (∂ₓh)² + (∂ᵧh)² in
+  the elastic Hamiltonian, the flexural modes would be purely quadratic with no strain
+  dependence, giving a zero Grüneisen parameter and no thermal expansion from bending
+  modes.
 enabling_conditions:
-- Continuum elastic theory with full nonlinear Hamiltonian for a 2D membrane is applicable at the relevant
-  length scales.
-- The quasiharmonic approximation holds because relevant phonons lie in the classical regime (ħω* ≪ k_BT).
-- A logarithmic cutoff at the crossover wavevector q* regularizes the divergent Grüneisen integral.
-- For bilayer graphene, nonzero interlayer shear coupling g₂ is required to modify the effective bending
-  rigidity.
+- Continuum elastic theory with full nonlinear Hamiltonian for a 2D membrane is applicable
+  at the relevant length scales.
+- The quasiharmonic approximation holds because relevant phonons lie in the classical
+  regime (ħω* ≪ k_BT).
+- A logarithmic cutoff at the crossover wavevector q* regularizes the divergent Grüneisen
+  integral.
+- For bilayer graphene, nonzero interlayer shear coupling g₂ is required to modify
+  the effective bending rigidity.
 problem_structure:
-  objects: Continuum elastic Hamiltonian for a 2D crystalline membrane with in-plane displacement field
-    u⃗ and out-of-plane displacement h, characterized by bending rigidity κ, Lamé coefficients λ and μ,
-    and 2D mass density ρ. For multilayer systems, interlayer coupling parameters g₁, g₂, g₃ enter a 6×6
-    dynamical matrix.
-  unknown: The Grüneisen parameter γ_q⃗ for flexural phonon modes as a function of wavevector, and the
-    resulting thermal expansion coefficient α obtained by integrating γ_q⃗ over the Brillouin zone with
-    an appropriate cutoff.
-  constraints: Flexural phonon dispersion is quadratic (ω ∝ q²) in the harmonic limit, fundamentally different
-    from linear acoustic phonons. The Grüneisen parameter diverges as |q|⁻² at long wavelengths, making
-    the thermal expansion integral logarithmically divergent without a physical cutoff. Anharmonic renormalization
-    of κ becomes essential below the crossover wavevector q*.
-  objective: Compute the thermal expansion coefficient α analytically for single-layer, bilayer, and multilayer
-    graphene, and determine how interlayer coupling modifies the effective bending rigidity.
-  regime: Strictly 2D crystalline membranes at finite temperature, in the quasiharmonic regime where phonons
-    are classical (ħω ≪ k_BT) but above the length scale where anharmonic renormalization of bending rigidity
-    dominates.
-  invariants: The sign of the Grüneisen parameter is universally negative for flexural modes due to the
-    (λ+μ)ū|q|² coupling term. The elastic moduli λ, μ and bending rigidity κ are material constants at
-    fixed temperature in the harmonic approximation. The quadratic dispersion ω ∝ q² is preserved in the
-    harmonic limit.
+  objects: Continuum elastic Hamiltonian for a 2D crystalline membrane with in-plane
+    displacement field u⃗ and out-of-plane displacement h, characterized by bending
+    rigidity κ, Lamé coefficients λ and μ, and 2D mass density ρ. For multilayer systems,
+    interlayer coupling parameters g₁, g₂, g₃ enter a 6×6 dynamical matrix.
+  unknown: The Grüneisen parameter γ_q⃗ for flexural phonon modes as a function of
+    wavevector, and the resulting thermal expansion coefficient α obtained by integrating
+    γ_q⃗ over the Brillouin zone with an appropriate cutoff.
+  constraints: Flexural phonon dispersion is quadratic (ω ∝ q²) in the harmonic limit,
+    fundamentally different from linear acoustic phonons. The Grüneisen parameter
+    diverges as |q|⁻² at long wavelengths, making the thermal expansion integral logarithmically
+    divergent without a physical cutoff. Anharmonic renormalization of κ becomes essential
+    below the crossover wavevector q*.
+  objective: Compute the thermal expansion coefficient α analytically for single-layer,
+    bilayer, and multilayer graphene, and determine how interlayer coupling modifies
+    the effective bending rigidity.
+  regime: Strictly 2D crystalline membranes at finite temperature, in the quasiharmonic
+    regime where phonons are classical (ħω ≪ k_BT) but above the length scale where
+    anharmonic renormalization of bending rigidity dominates.
+  invariants: The sign of the Grüneisen parameter is universally negative for flexural
+    modes due to the (λ+μ)ū|q|² coupling term. The elastic moduli λ, μ and bending
+    rigidity κ are material constants at fixed temperature in the harmonic approximation.
+    The quadratic dispersion ω ∝ q² is preserved in the harmonic limit.
 failed_attempts:
-- approach: Harmonic approximation applied directly to compute thermal expansion from flexural phonons
+- approach: Harmonic approximation applied directly to compute thermal expansion from
+    flexural phonons
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The Grüneisen parameter γ_q ∝ |q|⁻² diverges at long wavelengths, making the thermal
-    expansion integral logarithmically divergent at low q, which signals that anharmonic renormalization
-    of bending rigidity and elastic moduli becomes essential below a crossover wavevector q*.
+  why_it_failed: The Grüneisen parameter γ_q ∝ |q|⁻² diverges at long wavelengths,
+    making the thermal expansion integral logarithmically divergent at low q, which
+    signals that anharmonic renormalization of bending rigidity and elastic moduli
+    becomes essential below a crossover wavevector q*.
   span: s:012
-- approach: Prior continuum membrane analyses without systematic connection between anharmonic self-energy
-    and thermal expansion
+- approach: Prior continuum membrane analyses without systematic connection between
+    anharmonic self-energy and thermal expansion
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior continuum membrane analyses did not systematically connect the anharmonic self-energy
-    (which renormalizes κ) to the thermal expansion coefficient in a way that could be extended to multilayer
-    systems.
+  why_it_failed: Prior continuum membrane analyses did not systematically connect
+    the anharmonic self-energy (which renormalizes κ) to the thermal expansion coefficient
+    in a way that could be extended to multilayer systems.
   span: s:014
-- approach: Naive diagonalization of bilayer phonon spectrum ignoring interlayer coupling structure
+- approach: Naive diagonalization of bilayer phonon spectrum ignoring interlayer coupling
+    structure
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: For bilayer graphene, the interlayer coupling parameters g₁, g₂, g₃ mix in-plane and
-    out-of-plane modes, making the diagonalization of the phonon spectrum non-trivial and requiring a
-    full 6×6 dynamical matrix treatment.
+  why_it_failed: For bilayer graphene, the interlayer coupling parameters g₁, g₂,
+    g₃ mix in-plane and out-of-plane modes, making the diagonalization of the phonon
+    spectrum non-trivial and requiring a full 6×6 dynamical matrix treatment.
   span: s:020
 operator_interface:
   requires:
-  - A continuum elastic Hamiltonian with both in-plane and out-of-plane displacement fields coupled through
-    nonlinear strain-displacement terms
+  - A continuum elastic Hamiltonian with both in-plane and out-of-plane displacement
+    fields coupled through nonlinear strain-displacement terms
   - A known bending rigidity and Lamé coefficient set for the 2D membrane under study
-  - A uniform or slowly-varying in-plane strain field that can be treated as a perturbation parameter
+  - A uniform or slowly-varying in-plane strain field that can be treated as a perturbation
+    parameter
   produces:
-  - A closed-form wavevector-dependent Grüneisen parameter with explicit negative sign and q^{-2} divergence
-  - A regularized thermal expansion coefficient evaluated via quasiharmonic integration with a physically
-    motivated logarithmic cutoff
-  - An effective bending rigidity for multilayer stacks incorporating interlayer coupling corrections
+  - A closed-form wavevector-dependent Grüneisen parameter with explicit negative
+    sign and q^{-2} divergence
+  - A regularized thermal expansion coefficient evaluated via quasiharmonic integration
+    with a physically motivated logarithmic cutoff
+  - An effective bending rigidity for multilayer stacks incorporating interlayer coupling
+    corrections
   conflicts_with:
-  - Systems where in-plane and out-of-plane modes are fully decoupled (e.g., zero interlayer shear coupling),
-    eliminating the strain-displacement cross-term
-  - Regimes where the quasiharmonic approximation fails because phonon occupation is quantum-degenerate
-    rather than classical
-  - Substrates strong enough to open a gap in the flexural dispersion, suppressing the long-wavelength
-    divergence that drives the effect
+  - Systems where in-plane and out-of-plane modes are fully decoupled (e.g., zero
+    interlayer shear coupling), eliminating the strain-displacement cross-term
+  - Regimes where the quasiharmonic approximation fails because phonon occupation
+    is quantum-degenerate rather than classical
+  - Substrates strong enough to open a gap in the flexural dispersion, suppressing
+    the long-wavelength divergence that drives the effect
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'Expand a coupled-field continuum Hamiltonian to second order in a fluctuating field
-    under a uniform background strain, extract the strain-dependent mode frequency, differentiate to obtain
-    a divergent mode-Grüneisen parameter, and regularize via a physically motivated momentum cutoff to
-    yield a finite thermodynamic response coefficient.
+  abstract_form: 'Expand a coupled-field continuum Hamiltonian to second order in
+    a fluctuating field under a uniform background strain, extract the strain-dependent
+    mode frequency, differentiate to obtain a divergent mode-Grüneisen parameter,
+    and regularize via a physically motivated momentum cutoff to yield a finite thermodynamic
+    response coefficient.
 
     '
-  before_state: 'A 2D membrane described by coupled in-plane and out-of-plane displacement fields with
-    a purely quadratic (q^2) flexural dispersion and no explicit strain-frequency coupling; the Grüneisen
-    parameter is zero and the thermal expansion coefficient vanishes.
+  before_state: 'A 2D membrane described by coupled in-plane and out-of-plane displacement
+    fields with a purely quadratic (q^2) flexural dispersion and no explicit strain-frequency
+    coupling; the Grüneisen parameter is zero and the thermal expansion coefficient
+    vanishes.
 
     '
-  obstacle: 'The mode-Grüneisen parameter diverges as q^{-2} at long wavelengths, causing the thermal
-    expansion integral to be logarithmically divergent; additionally, interlayer couplings in multilayer
-    systems mix in-plane and out-of-plane modes, preventing direct diagonalization of the phonon spectrum.
+  obstacle: 'The mode-Grüneisen parameter diverges as q^{-2} at long wavelengths,
+    causing the thermal expansion integral to be logarithmically divergent; additionally,
+    interlayer couplings in multilayer systems mix in-plane and out-of-plane modes,
+    preventing direct diagonalization of the phonon spectrum.
 
     '
-  transformation: '(1) Expand the nonlinear elastic Hamiltonian to second order in the out-of-plane field
-    h under uniform in-plane strain ū, generating a cross-term proportional to (λ+μ)ū|q|^2 in the flexural
-    action. (2) Read off the modified dispersion ω(q,ū) and differentiate with respect to area to obtain
-    γ_q = -(λ+μ)/(2κ|q|^2). (3) Insert γ_q into the quasiharmonic thermal expansion formula and impose
-    a logarithmic cutoff at the anharmonic crossover wavevector q* to obtain a finite α. (4) For multilayer
-    systems, diagonalize the full dynamical matrix including interlayer couplings to extract an effective
-    bending rigidity that replaces the single-layer κ.
+  transformation: '(1) Expand the nonlinear elastic Hamiltonian to second order in
+    the out-of-plane field h under uniform in-plane strain ū, generating a cross-term
+    proportional to (λ+μ)ū|q|^2 in the flexural action. (2) Read off the modified
+    dispersion ω(q,ū) and differentiate with respect to area to obtain γ_q = -(λ+μ)/(2κ|q|^2).
+    (3) Insert γ_q into the quasiharmonic thermal expansion formula and impose a logarithmic
+    cutoff at the anharmonic crossover wavevector q* to obtain a finite α. (4) For
+    multilayer systems, diagonalize the full dynamical matrix including interlayer
+    couplings to extract an effective bending rigidity that replaces the single-layer
+    κ.
 
     '
-  invariant_exploited: 'The quadratic form of the out-of-plane displacement in the expanded Hamiltonian
-    under uniform strain preserves the Gaussian (quasiharmonic) structure of the free energy, allowing
-    the mode-resolved Grüneisen parameter to be extracted analytically from a simple derivative of the
-    dispersion relation without requiring full anharmonic mode-coupling calculations.
+  invariant_exploited: 'The quadratic form of the out-of-plane displacement in the
+    expanded Hamiltonian under uniform strain preserves the Gaussian (quasiharmonic)
+    structure of the free energy, allowing the mode-resolved Grüneisen parameter to
+    be extracted analytically from a simple derivative of the dispersion relation
+    without requiring full anharmonic mode-coupling calculations.
 
     '
-  cost_paid: 'A logarithmic ultraviolet cutoff q* must be introduced at the anharmonic renormalization
-    crossover, making the thermal expansion coefficient sensitive to the exponent η ≈ 0.85 of the bending-rigidity
-    renormalization; the quasiharmonic approximation itself is only valid when ℏω* ≪ k_BT, excluding deep
-    quantum regimes.
+  cost_paid: 'A logarithmic ultraviolet cutoff q* must be introduced at the anharmonic
+    renormalization crossover, making the thermal expansion coefficient sensitive
+    to the exponent η ≈ 0.85 of the bending-rigidity renormalization; the quasiharmonic
+    approximation itself is only valid when ℏω* ≪ k_BT, excluding deep quantum regimes.
 
     '
   preconditions:
-  - The elastic Hamiltonian must contain nonlinear strain-displacement coupling terms (specifically (∂h)^2
-    × strain) that generate a q^2 contribution to the flexural action under applied strain
-  - The system must remain in the classical phonon regime (ℏω ≪ k_BT) for the quasiharmonic approximation
-    to hold
-  - For multilayer extensions, interlayer shear coupling must be nonzero to modify the effective bending
-    rigidity
+  - The elastic Hamiltonian must contain nonlinear strain-displacement coupling terms
+    (specifically (∂h)^2 × strain) that generate a q^2 contribution to the flexural
+    action under applied strain
+  - The system must remain in the classical phonon regime (ℏω ≪ k_BT) for the quasiharmonic
+    approximation to hold
+  - For multilayer extensions, interlayer shear coupling must be nonzero to modify
+    the effective bending rigidity
   failure_modes:
-  - Below the crossover wavevector q*, anharmonic renormalization of the bending rigidity (κ → κ(q) with
-    exponent η ≈ 0.85) invalidates the bare-κ quasiharmonic result
-  - If interlayer shear coupling vanishes, in-plane and out-of-plane modes decouple and the multilayer
-    bending rigidity reverts to the single-layer value, nullifying the layer-count dependence
-  - Strong substrate coupling opens a gap ω_0 in the flexural dispersion, cutting off the long-wavelength
-    divergence and suppressing the negative thermal expansion
-  - Extension to 3D bulk (e.g., graphite) fails because the out-of-plane dispersion is no longer quadratic,
-    invalidating the specific form of γ_q ∝ q^{-2}
+  - Below the crossover wavevector q*, anharmonic renormalization of the bending rigidity
+    (κ → κ(q) with exponent η ≈ 0.85) invalidates the bare-κ quasiharmonic result
+  - If interlayer shear coupling vanishes, in-plane and out-of-plane modes decouple
+    and the multilayer bending rigidity reverts to the single-layer value, nullifying
+    the layer-count dependence
+  - Strong substrate coupling opens a gap ω_0 in the flexural dispersion, cutting
+    off the long-wavelength divergence and suppressing the negative thermal expansion
+  - Extension to 3D bulk (e.g., graphite) fails because the out-of-plane dispersion
+    is no longer quadratic, invalidating the specific form of γ_q ∝ q^{-2}
 sources:
 - id: ARXIV-1206.4896
-  title: Bending modes, anharmonic effects and thermal expansion coefficient in single layer and multilayer
-    graphene
+  title: Bending modes, anharmonic effects and thermal expansion coefficient in single
+    layer and multilayer graphene
   url: https://arxiv.org/abs/1206.4896
 solves:
 - P-bending-modes-anharmonic-effects-and-thermal-expansion-c
@@ -195,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

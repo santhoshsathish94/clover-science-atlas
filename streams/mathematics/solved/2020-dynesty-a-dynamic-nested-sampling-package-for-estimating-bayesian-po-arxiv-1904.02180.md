@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1904.02180
 kind: solved_problem
-title: 'dynesty: a dynamic nested sampling package for estimating Bayesian posteriors and evidences'
+title: 'dynesty: a dynamic nested sampling package for estimating Bayesian posteriors
+  and evidences'
 year: 2020
 streams:
 - mathematics
@@ -12,65 +13,72 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ef26cb799c7bdb8ce597b8daad26e8296625d643fb6a6ff901d3ba5500c9765d
-one_sentence_insight: Varying the number of live points adaptively during Nested Sampling lets computational
-  effort concentrate where posterior or evidence accuracy demands it, breaking the uniform-resolution
-  bottleneck.
-the_trick: Replace the constant live-point count K with a variable K(X) governed by a user-chosen importance
-  function I(X), so that more live points are allocated in regions needing high resolution and fewer where
-  rapid prior-volume traversal suffices. This allows the algorithm to slow down in the posterior bulk
-  for accurate posterior reconstruction and speed up in prior-dominated tails for efficient evidence integration,
+one_sentence_insight: Varying the number of live points adaptively during Nested Sampling
+  lets computational effort concentrate where posterior or evidence accuracy demands
+  it, breaking the uniform-resolution bottleneck.
+the_trick: Replace the constant live-point count K with a variable K(X) governed by
+  a user-chosen importance function I(X), so that more live points are allocated in
+  regions needing high resolution and fewer where rapid prior-volume traversal suffices.
+  This allows the algorithm to slow down in the posterior bulk for accurate posterior
+  reconstruction and speed up in prior-dominated tails for efficient evidence integration,
   or to mix both allocations via a default 80/20 split.
-counterfactual: Without adaptive K, Static Nested Sampling enforces a uniform integration rate ΔlnX across
-  all of prior space, forcing users to globally increase K to improve either posterior or evidence accuracy
-  at a uniform runtime cost. There is no way to trade off between the two objectives without paying for
-  full-resolution sampling everywhere.
+counterfactual: Without adaptive K, Static Nested Sampling enforces a uniform integration
+  rate ΔlnX across all of prior space, forcing users to globally increase K to improve
+  either posterior or evidence accuracy at a uniform runtime cost. There is no way
+  to trade off between the two objectives without paying for full-resolution sampling
+  everywhere.
 enabling_conditions:
-- A known and well-defined prior transform T mapping parameters to a unit-cube domain so that constrained-prior
-  sampling reduces to uniform sampling in a shrinking volume.
-- A well-motivated stopping criterion bounding remaining evidence via L_max * X_hat, allowing termination
-  when estimated error falls below tolerance.
-- An importance function I(X) that meaningfully distinguishes regions of prior space requiring different
-  resolution levels.
+- A known and well-defined prior transform T mapping parameters to a unit-cube domain
+  so that constrained-prior sampling reduces to uniform sampling in a shrinking volume.
+- A well-motivated stopping criterion bounding remaining evidence via L_max * X_hat,
+  allowing termination when estimated error falls below tolerance.
+- An importance function I(X) that meaningfully distinguishes regions of prior space
+  requiring different resolution levels.
 problem_structure:
-  objects: Likelihood-constrained nested shells in D-dimensional parameter space, each defined by a threshold
-    on the likelihood function L(Θ). Live points are sampled from the constrained prior; dead points accumulate
-    with associated likelihood values and prior-volume weights.
-  unknown: The Bayesian evidence Z_M (a scalar integral of the likelihood over the prior) and the posterior
-    distribution P(Θ) (a probability density over parameter space), both analytically intractable for
-    complex models.
-  constraints: Parameters must lie within a known prior domain; a prior transform T must exist mapping
-    to [0,1]^D; likelihood evaluations are the only oracle; the number of live points K controls the resolution-vs-runtime
-    tradeoff.
-  objective: Minimize total likelihood evaluations (runtime) while achieving target accuracy on both the
-    evidence estimate Z_hat and the posterior reconstruction P_hat, with the ability to prioritize one
-    over the other.
-  regime: Finite-sample regime with D-dimensional parameter spaces; accuracy scales as O(K^{-1}) in log-prior-volume
-    per iteration for Static NS, with dynamic allocation redistributing this budget non-uniformly.
-  invariants: The sequence of dead-point likelihood values L_i is monotonically non-decreasing; the expected
-    log-prior-volume shrinks by exactly -1/K_i per iteration; the evidence integral Z_M = ∫ L(Θ) π(Θ)
-    dΘ is fixed regardless of sampling strategy.
+  objects: Likelihood-constrained nested shells in D-dimensional parameter space,
+    each defined by a threshold on the likelihood function L(Θ). Live points are sampled
+    from the constrained prior; dead points accumulate with associated likelihood
+    values and prior-volume weights.
+  unknown: The Bayesian evidence Z_M (a scalar integral of the likelihood over the
+    prior) and the posterior distribution P(Θ) (a probability density over parameter
+    space), both analytically intractable for complex models.
+  constraints: Parameters must lie within a known prior domain; a prior transform
+    T must exist mapping to [0,1]^D; likelihood evaluations are the only oracle; the
+    number of live points K controls the resolution-vs-runtime tradeoff.
+  objective: Minimize total likelihood evaluations (runtime) while achieving target
+    accuracy on both the evidence estimate Z_hat and the posterior reconstruction
+    P_hat, with the ability to prioritize one over the other.
+  regime: Finite-sample regime with D-dimensional parameter spaces; accuracy scales
+    as O(K^{-1}) in log-prior-volume per iteration for Static NS, with dynamic allocation
+    redistributing this budget non-uniformly.
+  invariants: The sequence of dead-point likelihood values L_i is monotonically non-decreasing;
+    the expected log-prior-volume shrinks by exactly -1/K_i per iteration; the evidence
+    integral Z_M = ∫ L(Θ) π(Θ) dΘ is fixed regardless of sampling strategy.
 failed_attempts:
 - approach: Static Nested Sampling with constant K
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Fixing K for the entire run enforces a constant rate ΔlnX of prior-volume compression,
-    spending equal effort resolving every region of prior space regardless of whether it lies in the posterior
-    bulk or the prior-dominated tails, making it impossible to trade off posterior accuracy against evidence
-    accuracy without globally increasing runtime.
+  why_it_failed: Fixing K for the entire run enforces a constant rate ΔlnX of prior-volume
+    compression, spending equal effort resolving every region of prior space regardless
+    of whether it lies in the posterior bulk or the prior-dominated tails, making
+    it impossible to trade off posterior accuracy against evidence accuracy without
+    globally increasing runtime.
   span: s:036
 - approach: MCMC methods (e.g., ensemble or affine-invariant samplers)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: MCMC methods struggle with widely-separated modes in multi-modal posteriors and cannot
-    estimate the evidence Z_M at all, which is the quantity needed for Bayesian model comparison, leaving
-    a fundamental gap in the inference toolkit.
+  why_it_failed: MCMC methods struggle with widely-separated modes in multi-modal
+    posteriors and cannot estimate the evidence Z_M at all, which is the quantity
+    needed for Bayesian model comparison, leaving a fundamental gap in the inference
+    toolkit.
   span: s:010
 - approach: Global K increase in Static Nested Sampling
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Increasing K globally improves both posterior and evidence estimates but at a uniform
-    cost in runtime, offering no way to prioritize one objective over the other, so users who need only
-    posterior accuracy still pay for evidence-grade sampling in the tails.
+  why_it_failed: Increasing K globally improves both posterior and evidence estimates
+    but at a uniform cost in runtime, offering no way to prioritize one objective
+    over the other, so users who need only posterior accuracy still pay for evidence-grade
+    sampling in the tails.
   span: s:036
 operator_interface:
   requires:
@@ -81,60 +89,69 @@ operator_interface:
   - Posterior density estimate reconstructed from weighted dead-point samples
   - Evidence (marginal likelihood) estimate via trapezoid integration over the likelihood-constrained
     shell sequence
-  - Adaptive resolution profile concentrating budget where the importance function demands it
+  - Adaptive resolution profile concentrating budget where the importance function
+    demands it
   conflicts_with:
   - Prior distributions lacking a known analytic transform to a unit-cube domain
-  - Extremely narrow likelihood peaks that the initial live-point set fails to discover, causing premature
-    termination
+  - Extremely narrow likelihood peaks that the initial live-point set fails to discover,
+    causing premature termination
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Replace a fixed-resolution partitioning of a shrinking domain into nested constrained
-    sub-regions with an adaptive-resolution scheme that allocates finer partitions where a user-specified
-    importance function demands higher detail and coarser partitions where rapid traversal suffices, then
-    recombines weighted sub-region samples into global integral and density estimates.
+  abstract_form: 'Replace a fixed-resolution partitioning of a shrinking domain into
+    nested constrained sub-regions with an adaptive-resolution scheme that allocates
+    finer partitions where a user-specified importance function demands higher detail
+    and coarser partitions where rapid traversal suffices, then recombines weighted
+    sub-region samples into global integral and density estimates.
 
     '
-  before_state: 'A fixed number K of sample points uniformly distributed across a domain, enforcing a
-    constant compression rate Δln X = −1/K per iteration, so that every sub-region receives identical
-    sampling resolution regardless of its contribution to either of two competing estimation objectives.
+  before_state: 'A fixed number K of sample points uniformly distributed across a
+    domain, enforcing a constant compression rate Δln X = −1/K per iteration, so that
+    every sub-region receives identical sampling resolution regardless of its contribution
+    to either of two competing estimation objectives.
 
     '
-  obstacle: 'A uniform-resolution constraint forces the same integration rate everywhere, making it impossible
-    to prioritize one estimation objective (e.g., posterior bulk accuracy) over another (e.g., evidence
-    tail coverage) without globally increasing the sampling budget and runtime.
+  obstacle: 'A uniform-resolution constraint forces the same integration rate everywhere,
+    making it impossible to prioritize one estimation objective (e.g., posterior bulk
+    accuracy) over another (e.g., evidence tail coverage) without globally increasing
+    the sampling budget and runtime.
 
     '
-  transformation: 'At each iteration, set the number of live points K_i according to an importance function
-    I(X), so the local compression rate becomes −1/K_i, yielding non-uniform prior-volume shrinkage that
-    concentrates resolution in high-importance regions and accelerates traversal in low-importance regions;
-    dead-point samples are then recombined with importance weights proportional to likelihood times local
+  transformation: 'At each iteration, set the number of live points K_i according
+    to an importance function I(X), so the local compression rate becomes −1/K_i,
+    yielding non-uniform prior-volume shrinkage that concentrates resolution in high-importance
+    regions and accelerates traversal in low-importance regions; dead-point samples
+    are then recombined with importance weights proportional to likelihood times local
     volume increment.
 
     '
-  invariant_exploited: 'The exponential shrinkage identity E[ln X_i − ln X_{i−1}] = −1/K for K uniformly
-    distributed live points, generalized to a variable-K setting where the cumulative log-volume is the
-    sum of −1/K_i terms, preserving unbiasedness of the volume estimate while allowing non-uniform resolution.
+  invariant_exploited: 'The exponential shrinkage identity E[ln X_i − ln X_{i−1}]
+    = −1/K for K uniformly distributed live points, generalized to a variable-K setting
+    where the cumulative log-volume is the sum of −1/K_i terms, preserving unbiasedness
+    of the volume estimate while allowing non-uniform resolution.
 
     '
-  cost_paid: 'Additional tuning parameters governing how K_i varies (importance function shape, stopping
-    tolerances, allocation mixtures); potential premature termination if a narrow high-likelihood peak
-    is missed by the initial live-point set; increased algorithmic complexity relative to the static variant.
+  cost_paid: 'Additional tuning parameters governing how K_i varies (importance function
+    shape, stopping tolerances, allocation mixtures); potential premature termination
+    if a narrow high-likelihood peak is missed by the initial live-point set; increased
+    algorithmic complexity relative to the static variant.
 
     '
   preconditions:
-  - A known invertible prior transform mapping the parameter space to a unit-cube domain
+  - A known invertible prior transform mapping the parameter space to a unit-cube
+    domain
   - A likelihood function that is pointwise evaluable
   - A well-defined importance function specifying where higher resolution is desired
   failure_modes:
-  - Prior lacks a known analytic transform to a unit-cube domain (e.g., conditional or jointly distributed
-    priors)
-  - Extremely narrow likelihood peak not discovered by the initial live-point set, causing the stopping
-    criterion L_max · X_hat to terminate prematurely
-  - Poorly chosen importance function misallocates budget, yielding worse estimates than the static variant
-    at equal cost
+  - Prior lacks a known analytic transform to a unit-cube domain (e.g., conditional
+    or jointly distributed priors)
+  - Extremely narrow likelihood peak not discovered by the initial live-point set,
+    causing the stopping criterion L_max · X_hat to terminate prematurely
+  - Poorly chosen importance function misallocates budget, yielding worse estimates
+    than the static variant at equal cost
 sources:
 - id: ARXIV-1904.02180
-  title: 'dynesty: a dynamic nested sampling package for estimating Bayesian posteriors and evidences'
+  title: 'dynesty: a dynamic nested sampling package for estimating Bayesian posteriors
+    and evidences'
   url: https://doi.org/10.1093/mnras/staa278
 solves:
 - P-dynesty-a-dynamic-nested-sampling-package-for-estimating
@@ -179,6 +196,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

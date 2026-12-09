@@ -12,136 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: a50c56d2a8b398787c72733fcd113103386935f57d1495c28d3e772b2b3ef0f1
-one_sentence_insight: SCANPY scales single-cell transcriptomics to over one million cells by using disk-backed
-  sparse data structures and batched matrix-multiplication for neighborhood graph computation.
-the_trick: The ANNDATA class stores expression matrices with HDF5-based backing on disk, enabling operations
-  on datasets larger than available RAM without full memory loading. Neighborhood graph construction is
-  accelerated by aggregating rows into submatrices and computing pairwise distances via fast parallelized
-  matrix multiplication, achieving 5–16× speedups over optimized reference implementations.
-counterfactual: Without disk-backed sparse storage and batched matrix multiplication, researchers would
-  be forced to subsample datasets down to fit within RAM, discarding potentially valuable biological information
-  from rare cell populations. The R-based frameworks would remain unable to interface natively with the
-  Python machine-learning ecosystem needed for advanced modeling.
+one_sentence_insight: SCANPY scales single-cell transcriptomics to over one million
+  cells by using disk-backed sparse data structures and batched matrix-multiplication
+  for neighborhood graph computation.
+the_trick: The ANNDATA class stores expression matrices with HDF5-based backing on
+  disk, enabling operations on datasets larger than available RAM without full memory
+  loading. Neighborhood graph construction is accelerated by aggregating rows into
+  submatrices and computing pairwise distances via fast parallelized matrix multiplication,
+  achieving 5–16× speedups over optimized reference implementations.
+counterfactual: Without disk-backed sparse storage and batched matrix multiplication,
+  researchers would be forced to subsample datasets down to fit within RAM, discarding
+  potentially valuable biological information from rare cell populations. The R-based
+  frameworks would remain unable to interface natively with the Python machine-learning
+  ecosystem needed for advanced modeling.
 enabling_conditions:
 - Sparse matrix representation of single-cell expression data (most entries are zero)
-- HDF5-backed on-disk storage allowing memory-mapped access to datasets exceeding RAM
-- Python ecosystem with native access to optimized linear algebra (BLAS) and machine-learning libraries
-- Availability of high-throughput sequencing platforms generating datasets of 10^5–10^6+ cells
+- HDF5-backed on-disk storage allowing memory-mapped access to datasets exceeding
+  RAM
+- Python ecosystem with native access to optimized linear algebra (BLAS) and machine-learning
+  libraries
+- Availability of high-throughput sequencing platforms generating datasets of 10^5–10^6+
+  cells
 problem_structure:
-  objects: Sparse gene-expression matrices (cells × genes), neighborhood graphs over cells, cluster assignments,
-    pseudotemporal orderings, and marker-gene rankings.
-  unknown: Cell-type cluster assignments, continuous pseudotemporal trajectories (including branching),
-    and differentially expressed marker genes per cluster.
-  constraints: Data must fit within available RAM under naive loading; neighborhood graph computation
-    scales quadratically with cell count; analysis must preserve full dataset without subsampling; results
-    must be reproducible across experimental batches.
-  objective: Efficiently compute neighborhood graphs, cluster cell populations, infer developmental trajectories,
-    and identify marker genes at scale (10^5–10^6 cells) without subsampling.
-  regime: Large-N regime where N (number of cells) ranges from 10^5 to over 10^6, with sparse high-dimensional
-    feature vectors (genes) and quadratic pairwise-distance computation as the dominant cost.
-  invariants: Sparse structure of the expression matrix is preserved throughout preprocessing; the neighborhood
-    graph remains a consistent representation reused across clustering, visualization, and trajectory
-    inference steps.
+  objects: Sparse gene-expression matrices (cells × genes), neighborhood graphs over
+    cells, cluster assignments, pseudotemporal orderings, and marker-gene rankings.
+  unknown: Cell-type cluster assignments, continuous pseudotemporal trajectories (including
+    branching), and differentially expressed marker genes per cluster.
+  constraints: Data must fit within available RAM under naive loading; neighborhood
+    graph computation scales quadratically with cell count; analysis must preserve
+    full dataset without subsampling; results must be reproducible across experimental
+    batches.
+  objective: Efficiently compute neighborhood graphs, cluster cell populations, infer
+    developmental trajectories, and identify marker genes at scale (10^5–10^6 cells)
+    without subsampling.
+  regime: Large-N regime where N (number of cells) ranges from 10^5 to over 10^6,
+    with sparse high-dimensional feature vectors (genes) and quadratic pairwise-distance
+    computation as the dominant cost.
+  invariants: Sparse structure of the expression matrix is preserved throughout preprocessing;
+    the neighborhood graph remains a consistent representation reused across clustering,
+    visualization, and trajectory inference steps.
 failed_attempts:
 - approach: SEURAT (R-based analysis framework)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: SEURAT's neighborhood graph computation and overall run-time could not scale to datasets
-    of up to and more than one million cells, hitting a computational wall that made analysis infeasible
-    for the new generation of high-throughput data.
+  why_it_failed: SEURAT's neighborhood graph computation and overall run-time could
+    not scale to datasets of up to and more than one million cells, hitting a computational
+    wall that made analysis infeasible for the new generation of high-throughput data.
   span: s:002
 - approach: CELL RANGER R kit (10x Genomics)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: CELL RANGER, despite being run-time optimized, still could not handle the increasing
-    volume of large datasets, and SCANPY achieved a 5–16× speedup over it on a dataset of 68,579 PBMCs.
+  why_it_failed: CELL RANGER, despite being run-time optimized, still could not handle
+    the increasing volume of large datasets, and SCANPY achieved a 5–16× speedup over
+    it on a dataset of 68,579 PBMCs.
   span: s:004
 - approach: MONOCLE and SCATER (R-based trajectory inference frameworks)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: MONOCLE and SCATER were unable to handle increasingly available large datasets containing
-    up to and more than one million cells due to computational limitations inherent in their R-based implementations.
+  why_it_failed: MONOCLE and SCATER were unable to handle increasingly available large
+    datasets containing up to and more than one million cells due to computational
+    limitations inherent in their R-based implementations.
   span: s:002
 - approach: In-memory full-loading of data matrices without disk backing
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Without HDF5-based backing on disk, data had to be fully loaded into memory, limiting
-    the size of analyzable datasets to the available RAM and causing a regime breakdown for datasets exceeding
-    memory capacity.
+  why_it_failed: Without HDF5-based backing on disk, data had to be fully loaded into
+    memory, limiting the size of analyzable datasets to the available RAM and causing
+    a regime breakdown for datasets exceeding memory capacity.
   span: s:006
 - approach: Non-batched, per-cell neighborhood distance computation
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Computing neighborhood relations cell-by-cell using different, potentially inconsistent,
-    and computationally expensive representations was significantly slower than batched matrix-multiplication
-    approaches that aggregate rows into submatrices.
+  why_it_failed: Computing neighborhood relations cell-by-cell using different, potentially
+    inconsistent, and computationally expensive representations was significantly
+    slower than batched matrix-multiplication approaches that aggregate rows into
+    submatrices.
   span: s:007
 operator_interface:
   requires:
-  - High-dimensional sparse data matrix (cells × features) exceeding available RAM or requiring batched
-    processing
-  - A metric space where pairwise distances can be decomposed via the algebraic identity |a−b|² = |a|²
-    + |b|² − 2a·bᵀ
-  - Modular pipeline architecture allowing independent substitution of preprocessing, graph, clustering,
-    and visualization stages
+  - High-dimensional sparse data matrix (cells × features) exceeding available RAM
+    or requiring batched processing
+  - A metric space where pairwise distances can be decomposed via the algebraic identity
+    |a−b|² = |a|² + |b|² − 2a·bᵀ
+  - Modular pipeline architecture allowing independent substitution of preprocessing,
+    graph, clustering, and visualization stages
   produces:
-  - A neighborhood graph computed in O(n·b·d) time via blocked matrix multiplication instead of O(n²·d)
-    naive pairwise distance
-  - A unified data object (annotation-backed matrix) that persists across pipeline stages without redundant
-    recomputation or format conversion
-  - Scalable clustering and trajectory outputs on datasets exceeding available RAM via on-disk backing
+  - A neighborhood graph computed in O(n·b·d) time via blocked matrix multiplication
+    instead of O(n²·d) naive pairwise distance
+  - A unified data object (annotation-backed matrix) that persists across pipeline
+    stages without redundant recomputation or format conversion
+  - Scalable clustering and trajectory outputs on datasets exceeding available RAM
+    via on-disk backing
   conflicts_with:
-  - Pipelines requiring non-decomposable distance metrics (e.g., edit distance, graph kernels) where the
-    |a|²+|b|²−2a·bᵀ identity does not hold
-  - Analyses requiring classical statistical inference suites unavailable in the host language ecosystem
+  - Pipelines requiring non-decomposable distance metrics (e.g., edit distance, graph
+    kernels) where the |a|²+|b|²−2a·bᵀ identity does not hold
+  - Analyses requiring classical statistical inference suites unavailable in the host
+    language ecosystem
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A modular pipeline framework unifies heterogeneous analysis stages (preprocessing, graph
-    construction, clustering, visualization, trajectory inference) over a single on-disk-backed sparse
-    data object, and reduces the O(n²) pairwise-distance bottleneck to blocked matrix multiplication exploiting
-    the squared-Euclidean decomposition identity.
+  abstract_form: 'A modular pipeline framework unifies heterogeneous analysis stages
+    (preprocessing, graph construction, clustering, visualization, trajectory inference)
+    over a single on-disk-backed sparse data object, and reduces the O(n²) pairwise-distance
+    bottleneck to blocked matrix multiplication exploiting the squared-Euclidean decomposition
+    identity.
 
     '
-  before_state: 'A large-scale high-dimensional dataset (n ≫ available RAM) requiring multiple sequential
-    analysis stages, where each stage operates on a different, potentially inconsistent representation,
-    and pairwise-distance computation scales as O(n²·d) with a large constant factor.
+  before_state: 'A large-scale high-dimensional dataset (n ≫ available RAM) requiring
+    multiple sequential analysis stages, where each stage operates on a different,
+    potentially inconsistent representation, and pairwise-distance computation scales
+    as O(n²·d) with a large constant factor.
 
     '
-  obstacle: 'Monolithic analysis frameworks force full in-memory loading of the entire dataset and recompute
-    pairwise distances naively at each stage, creating a dual bottleneck: memory capacity limits the maximum
-    analyzable dataset size, and quadratic-distance computation limits wall-clock feasibility even when
-    memory suffices.
+  obstacle: 'Monolithic analysis frameworks force full in-memory loading of the entire
+    dataset and recompute pairwise distances naively at each stage, creating a dual
+    bottleneck: memory capacity limits the maximum analyzable dataset size, and quadratic-distance
+    computation limits wall-clock feasibility even when memory suffices.
 
     '
-  transformation: '(1) Introduce a unified sparse data container with HDF5 on-disk backing so that data
-    objects are never fully loaded into RAM; (2) decompose squared Euclidean distance as |a|² + |b|² −
-    2a·bᵀ and compute it via blocked (batched) matrix multiplication, reducing the constant factor by
-    5–90×; (3) chain all analysis stages (normalization → variable gene selection → neighborhood graph
-    → clustering → marker ranking → trajectory inference) through this single container in a modular Python
-    pipeline.
+  transformation: '(1) Introduce a unified sparse data container with HDF5 on-disk
+    backing so that data objects are never fully loaded into RAM; (2) decompose squared
+    Euclidean distance as |a|² + |b|² − 2a·bᵀ and compute it via blocked (batched)
+    matrix multiplication, reducing the constant factor by 5–90×; (3) chain all analysis
+    stages (normalization → variable gene selection → neighborhood graph → clustering
+    → marker ranking → trajectory inference) through this single container in a modular
+    Python pipeline.
 
     '
-  invariant_exploited: 'The algebraic identity |a − b|² = |a|² + |b|² − 2a·bᵀ, which converts element-wise
-    pairwise distance computation into a single matrix-multiplication kernel that is highly optimized
-    on modern hardware (BLAS, parallel threads, SIMD).
+  invariant_exploited: 'The algebraic identity |a − b|² = |a|² + |b|² − 2a·bᵀ, which
+    converts element-wise pairwise distance computation into a single matrix-multiplication
+    kernel that is highly optimized on modern hardware (BLAS, parallel threads, SIMD).
 
     '
-  cost_paid: 'Blocked matrix multiplication introduces O(n·b·d) memory for batch buffers (b = batch size);
-    the squared-Euclidean decomposition is exact but only applies to metrics admitting this identity;
-    the Python ecosystem trades some classical statistical inference capability for machine-learning interoperability.
+  cost_paid: 'Blocked matrix multiplication introduces O(n·b·d) memory for batch buffers
+    (b = batch size); the squared-Euclidean decomposition is exact but only applies
+    to metrics admitting this identity; the Python ecosystem trades some classical
+    statistical inference capability for machine-learning interoperability.
 
     '
   preconditions:
-  - Distance metric must be expressible via the squared-Euclidean (or cosine) decomposition identity
-  - Data must be representable as a sparse or dense numerical matrix with a stable row/column indexing
-    scheme
+  - Distance metric must be expressible via the squared-Euclidean (or cosine) decomposition
+    identity
+  - Data must be representable as a sparse or dense numerical matrix with a stable
+    row/column indexing scheme
   - Pipeline stages must be composable through a shared data container interface
   failure_modes:
-  - Non-decomposable metrics (e.g., edit distance, graph kernels, learned metrics) cannot exploit the
-    matrix-multiplication shortcut
-  - Extremely high-dimensional data where the dot-product term 2a·bᵀ dominates numerical precision (floating-point
-    cancellation in |a|²+|b|²−2a·bᵀ)
-  - Pipeline stages requiring language-specific statistical libraries unavailable in the host ecosystem
+  - Non-decomposable metrics (e.g., edit distance, graph kernels, learned metrics)
+    cannot exploit the matrix-multiplication shortcut
+  - Extremely high-dimensional data where the dot-product term 2a·bᵀ dominates numerical
+    precision (floating-point cancellation in |a|²+|b|²−2a·bᵀ)
+  - Pipeline stages requiring language-specific statistical libraries unavailable
+    in the host ecosystem
 sources:
 - id: PMC-5802054
   title: 'SCANPY: large-scale single-cell gene expression data analysis'
@@ -186,6 +206,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

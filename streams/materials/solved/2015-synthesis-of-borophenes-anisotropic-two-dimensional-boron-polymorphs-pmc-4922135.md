@@ -12,130 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4391968cd115fe99ca0f11082020add73e4499db71e7bf45948d00a35fb0f459
-one_sentence_insight: Evaporating pure solid boron onto a clean silver surface under ultrahigh vacuum
-  grows atomically thin, metallic boron sheets whose structure matches evolutionary predictions.
-the_trick: Replacing toxic diborane gas with a solid boron source of 99.9999% purity eliminates precursor-handling
-  hazards and enables controlled sub-monolayer flux onto an inert Ag(111) substrate. The clean, well-defined
-  silver surface provides epitaxial templating that stabilizes planar boron sheets without forming boron-silver
-  compounds or alloys, confirmed by Auger spectroscopy showing only a boron KLL peak at 180 eV.
-counterfactual: Without the inert Ag(111) surface, boron atoms would likely bond to each other into bulk
-  allotropes or disordered clusters rather than forming ordered monolayer sheets. Without the solid-source
-  UHV approach, toxic diborane decomposition would contaminate the growth surface and prevent clean epitaxial
-  deposition.
+one_sentence_insight: Evaporating pure solid boron onto a clean silver surface under
+  ultrahigh vacuum grows atomically thin, metallic boron sheets whose structure matches
+  evolutionary predictions.
+the_trick: Replacing toxic diborane gas with a solid boron source of 99.9999% purity
+  eliminates precursor-handling hazards and enables controlled sub-monolayer flux
+  onto an inert Ag(111) substrate. The clean, well-defined silver surface provides
+  epitaxial templating that stabilizes planar boron sheets without forming boron-silver
+  compounds or alloys, confirmed by Auger spectroscopy showing only a boron KLL peak
+  at 180 eV.
+counterfactual: Without the inert Ag(111) surface, boron atoms would likely bond to
+  each other into bulk allotropes or disordered clusters rather than forming ordered
+  monolayer sheets. Without the solid-source UHV approach, toxic diborane decomposition
+  would contaminate the growth surface and prevent clean epitaxial deposition.
 enabling_conditions:
 - Atomically clean Ag(111) single-crystal substrate providing inert epitaxial templating
 - Solid boron source at 99.9999% purity eliminating toxic gas precursors
 - Ultrahigh-vacuum environment preventing surface contamination during growth
-- Controlled substrate temperature (450–700°C) and boron flux (0.01–0.1 ML/min) enabling phase-selective
-  deposition
-- Ab initio evolutionary structure prediction (USPEX) to identify and confirm the lowest-energy monolayer
-  structure
+- Controlled substrate temperature (450–700°C) and boron flux (0.01–0.1 ML/min) enabling
+  phase-selective deposition
+- Ab initio evolutionary structure prediction (USPEX) to identify and confirm the
+  lowest-energy monolayer structure
 problem_structure:
-  objects: Two-dimensional boron atomic sheets (borophene) grown epitaxially on a crystalline metal substrate,
-    characterized by lattice periodicity, atomic-scale topography, and electronic band structure.
-  unknown: The exact atomic structure (space group, lattice constants, buckling pattern) of atomically
-    thin boron sheets, and whether they exhibit predicted metallic and anisotropic properties.
-  constraints: Boron must remain chemically distinct from the substrate (no alloy or compound formation).
-    Sheets must be atomically thin (monolayer). Growth requires UHV to prevent oxidation. Substrate temperature
-    and flux control phase selection between homogeneous and striped phases.
-  objective: Synthesize experimentally realizable 2D boron monolayers and verify their structural identity
-    against ab initio evolutionary predictions, confirming metallic conductivity and mechanical anisotropy.
-  regime: Two-dimensional monolayer limit on a crystalline substrate surface, at temperatures of 450–700°C
-    under ultrahigh vacuum, far from bulk boron thermodynamic stability.
-  invariants: Boron elemental identity preserved (no alloying with Ag). Threefold orientational degeneracy
-    with respect to the substrate lattice. Rectangular lattice symmetry (Pmmn space group) with fixed
-    aspect ratio a/b ≈ 1.73. Metallic character along the a-direction persists across both observed phases.
+  objects: Two-dimensional boron atomic sheets (borophene) grown epitaxially on a
+    crystalline metal substrate, characterized by lattice periodicity, atomic-scale
+    topography, and electronic band structure.
+  unknown: The exact atomic structure (space group, lattice constants, buckling pattern)
+    of atomically thin boron sheets, and whether they exhibit predicted metallic and
+    anisotropic properties.
+  constraints: Boron must remain chemically distinct from the substrate (no alloy
+    or compound formation). Sheets must be atomically thin (monolayer). Growth requires
+    UHV to prevent oxidation. Substrate temperature and flux control phase selection
+    between homogeneous and striped phases.
+  objective: Synthesize experimentally realizable 2D boron monolayers and verify their
+    structural identity against ab initio evolutionary predictions, confirming metallic
+    conductivity and mechanical anisotropy.
+  regime: Two-dimensional monolayer limit on a crystalline substrate surface, at temperatures
+    of 450–700°C under ultrahigh vacuum, far from bulk boron thermodynamic stability.
+  invariants: Boron elemental identity preserved (no alloying with Ag). Threefold
+    orientational degeneracy with respect to the substrate lattice. Rectangular lattice
+    symmetry (Pmmn space group) with fixed aspect ratio a/b ≈ 1.73. Metallic character
+    along the a-direction persists across both observed phases.
 failed_attempts:
 - approach: Diborane gas-phase precursor decomposition for boron nanostructure synthesis
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Diborane is highly toxic and costly to handle, requiring specialized equipment and safety
-    infrastructure that severely limited experimental accessibility, leaving nanostructured boron allotrope
-    investigations notably sparse.
+  why_it_failed: Diborane is highly toxic and costly to handle, requiring specialized
+    equipment and safety infrastructure that severely limited experimental accessibility,
+    leaving nanostructured boron allotrope investigations notably sparse.
   span: s:003
-- approach: Theoretical prediction of 2D boron structures via Boustani's Aufbau principle from quasiplanar
-    B₇ clusters
+- approach: Theoretical prediction of 2D boron structures via Boustani's Aufbau principle
+    from quasiplanar B₇ clusters
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Theoretical studies predicted various 2D boron structures but could not determine which
-    specific polymorph was experimentally realizable, as stability required vacancy superstructures or
-    out-of-plane distortions that had never been observed in a controlled growth experiment.
+  why_it_failed: Theoretical studies predicted various 2D boron structures but could
+    not determine which specific polymorph was experimentally realizable, as stability
+    required vacancy superstructures or out-of-plane distortions that had never been
+    observed in a controlled growth experiment.
   span: s:003
 - approach: Growth on substrates without well-defined crystallographic orientation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: No experimental growth of borophene on a well-defined single-crystal substrate had been
-    demonstrated, making it impossible to resolve atomic-scale structure or confirm predicted epitaxial
-    relationships.
+  why_it_failed: No experimental growth of borophene on a well-defined single-crystal
+    substrate had been demonstrated, making it impossible to resolve atomic-scale
+    structure or confirm predicted epitaxial relationships.
   span: s:003
 operator_interface:
   requires:
-  - An inert, atomically clean crystalline substrate whose surface symmetry and lattice match the target
-    2D phase
-  - A pure elemental or molecular source deliverable as a controlled sub-monolayer flux under vacuum
-  - A computational structure-prediction method capable of enumerating low-energy candidate configurations
-    for the deposited phase
+  - An inert, atomically clean crystalline substrate whose surface symmetry and lattice
+    match the target 2D phase
+  - A pure elemental or molecular source deliverable as a controlled sub-monolayer
+    flux under vacuum
+  - A computational structure-prediction method capable of enumerating low-energy
+    candidate configurations for the deposited phase
   produces:
-  - Atomically thin, phase-pure 2D sheets epitaxially stabilized on the substrate surface
-  - Experimentally resolved structural identity (lattice constants, space group) validated against predicted
-    lowest-energy candidates
-  - Confirmed electronic and mechanical property profiles (metallicity, anisotropy) of the confined phase
+  - Atomically thin, phase-pure 2D sheets epitaxially stabilized on the substrate
+    surface
+  - Experimentally resolved structural identity (lattice constants, space group) validated
+    against predicted lowest-energy candidates
+  - Confirmed electronic and mechanical property profiles (metallicity, anisotropy)
+    of the confined phase
   conflicts_with:
-  - Substrates that form alloys or compounds with the deposited species, destroying phase purity
-  - Deposition conditions (rate, temperature) outside the narrow window enabling the target polymorph,
-    yielding mixed or disordered phases
-  - Applications requiring freestanding sheets, since substrate-induced stabilization may not survive
-    removal
+  - Substrates that form alloys or compounds with the deposited species, destroying
+    phase purity
+  - Deposition conditions (rate, temperature) outside the narrow window enabling the
+    target polymorph, yielding mixed or disordered phases
+  - Applications requiring freestanding sheets, since substrate-induced stabilization
+    may not survive removal
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'A bulk-forming material is confined to atomically thin sheets by controlled sub-monolayer
-    deposition onto an inert crystalline template, whose surface symmetry and weak interaction select
-    a specific low-dimensional polymorph that is thermodynamically unstable in bulk or freestanding form.
+  abstract_form: 'A bulk-forming material is confined to atomically thin sheets by
+    controlled sub-monolayer deposition onto an inert crystalline template, whose
+    surface symmetry and weak interaction select a specific low-dimensional polymorph
+    that is thermodynamically unstable in bulk or freestanding form.
 
     '
-  before_state: 'A material whose bulk phases are thermodynamically stable and whose 2D forms exist only
-    as theoretical predictions with no experimental realization; prior synthesis routes are blocked by
-    hazardous or impractical precursors.
+  before_state: 'A material whose bulk phases are thermodynamically stable and whose
+    2D forms exist only as theoretical predictions with no experimental realization;
+    prior synthesis routes are blocked by hazardous or impractical precursors.
 
     '
-  obstacle: 'The target 2D phase is thermodynamically metastable or unstable in isolation (prone to bulk
-    reformation or thermal-fluctuation-driven distortion), and conventional precursor chemistry introduces
-    contamination or safety barriers that prevent controlled deposition on a well-defined surface.
+  obstacle: 'The target 2D phase is thermodynamically metastable or unstable in isolation
+    (prone to bulk reformation or thermal-fluctuation-driven distortion), and conventional
+    precursor chemistry introduces contamination or safety barriers that prevent controlled
+    deposition on a well-defined surface.
 
     '
-  transformation: 'Evaporate a pure solid source under vacuum onto an inert crystalline substrate at controlled
-    temperature and sub-monolayer flux, confining the deposit to a single atomic layer whose in-plane
-    periodicity and buckling are templated by the substrate surface lattice; validate the resulting phase
-    by matching experimental imaging to evolutionary-computation-predicted lowest-energy candidates.
+  transformation: 'Evaporate a pure solid source under vacuum onto an inert crystalline
+    substrate at controlled temperature and sub-monolayer flux, confining the deposit
+    to a single atomic layer whose in-plane periodicity and buckling are templated
+    by the substrate surface lattice; validate the resulting phase by matching experimental
+    imaging to evolutionary-computation-predicted lowest-energy candidates.
 
     '
-  invariant_exploited: 'Epitaxial lattice commensurability: the substrate surface symmetry and lattice
-    constants template the in-plane registry of the confined phase, while the weak (non-covalent, non-alloying)
-    substrate–adatom interaction preserves the intrinsic electronic structure of the 2D polymorph rather
-    than quenching it.
+  invariant_exploited: 'Epitaxial lattice commensurability: the substrate surface
+    symmetry and lattice constants template the in-plane registry of the confined
+    phase, while the weak (non-covalent, non-alloying) substrate–adatom interaction
+    preserves the intrinsic electronic structure of the 2D polymorph rather than quenching
+    it.
 
     '
-  cost_paid: 'The 2D phase remains substrate-stabilized and is not freestanding; removal from the template
-    may distort or destroy the structure. Deposition requires UHV conditions, narrow temperature/flux
-    windows, and post-growth characterization (STM, STEM, STS, XPS) to confirm phase identity. Ambient
-    exposure causes oxidation within hours unless capped.
+  cost_paid: 'The 2D phase remains substrate-stabilized and is not freestanding; removal
+    from the template may distort or destroy the structure. Deposition requires UHV
+    conditions, narrow temperature/flux windows, and post-growth characterization
+    (STM, STEM, STS, XPS) to confirm phase identity. Ambient exposure causes oxidation
+    within hours unless capped.
 
     '
   preconditions:
-  - An inert substrate with surface lattice symmetry compatible with the target 2D polymorph exists and
-    can be prepared atomically clean
-  - The deposited species does not react with or alloy into the substrate under deposition conditions
-  - A reliable computational structure-prediction method can enumerate candidate 2D configurations for
-    comparison with experiment
-  - Deposition flux and substrate temperature can be independently controlled within a narrow co-stability
-    window
+  - An inert substrate with surface lattice symmetry compatible with the target 2D
+    polymorph exists and can be prepared atomically clean
+  - The deposited species does not react with or alloy into the substrate under deposition
+    conditions
+  - A reliable computational structure-prediction method can enumerate candidate 2D
+    configurations for comparison with experiment
+  - Deposition flux and substrate temperature can be independently controlled within
+    a narrow co-stability window
   failure_modes:
-  - Substrate reactivity leads to boride or alloy formation instead of a distinct 2D phase
-  - Deposition rate or temperature drifts outside the narrow window, producing mixed-phase or disordered
-    films
-  - Freestanding transfer induces structural collapse due to intrinsic thermal-fluctuation instability
-    of the confined phase
-  - Ambient oxidation degrades the sheet within hours, limiting practical device integration without encapsulation
+  - Substrate reactivity leads to boride or alloy formation instead of a distinct
+    2D phase
+  - Deposition rate or temperature drifts outside the narrow window, producing mixed-phase
+    or disordered films
+  - Freestanding transfer induces structural collapse due to intrinsic thermal-fluctuation
+    instability of the confined phase
+  - Ambient oxidation degrades the sheet within hours, limiting practical device integration
+    without encapsulation
 sources:
 - id: PMC-4922135
   title: 'Synthesis of borophenes: Anisotropic, two-dimensional boron polymorphs'
@@ -181,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

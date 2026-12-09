@@ -12,136 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: cc5c11cbb3f08664be03dc78ee3d78bea93f7c2fc836840a9e2009e104b2f9a5
-one_sentence_insight: The average mutual fund adds about $2 million per year in dollar value to investors,
-  and this skill persists for up to a decade.
-the_trick: Replace the conventional return-based alpha with a dollar-value-added measure—multiply the
-  benchmark-adjusted gross return by the fund's real assets under management at the start of the period—so
-  that skill is measured in dollars extracted from markets, not in percentage returns. This correctly
-  scales a manager's ability by the size of capital they deploy, distinguishing a 1% alpha on $10 billion
-  from a 10% alpha on $1 million.
-counterfactual: Had the authors continued using net alpha (the average abnormal return net of fees), they
-  would have found near-zero performance and concluded managers lack skill, because net alpha measures
-  market competitiveness, not managerial talent. Gross alpha alone also fails because it ignores scale—a
-  small percentage edge on a tiny fund adds far less real value than a modest edge on a large fund.
+one_sentence_insight: The average mutual fund adds about $2 million per year in dollar
+  value to investors, and this skill persists for up to a decade.
+the_trick: Replace the conventional return-based alpha with a dollar-value-added measure—multiply
+  the benchmark-adjusted gross return by the fund's real assets under management at
+  the start of the period—so that skill is measured in dollars extracted from markets,
+  not in percentage returns. This correctly scales a manager's ability by the size
+  of capital they deploy, distinguishing a 1% alpha on $10 billion from a 10% alpha
+  on $1 million.
+counterfactual: Had the authors continued using net alpha (the average abnormal return
+  net of fees), they would have found near-zero performance and concluded managers
+  lack skill, because net alpha measures market competitiveness, not managerial talent.
+  Gross alpha alone also fails because it ignores scale—a small percentage edge on
+  a tiny fund adds far less real value than a modest edge on a large fund.
 enabling_conditions:
-- A tradable, time-varying benchmark constructed from Vanguard index funds actually available to investors
-  at each date, embedding real transaction costs.
-- Reliable AUM data linked to each fund-period observation, sourced from a corrected Morningstar-CRSP
-  merged database.
-- Sufficient panel length (1995–2011, monthly) to test persistence of value added over up to ten years.
+- A tradable, time-varying benchmark constructed from Vanguard index funds actually
+  available to investors at each date, embedding real transaction costs.
+- Reliable AUM data linked to each fund-period observation, sourced from a corrected
+  Morningstar-CRSP merged database.
+- Sufficient panel length (1995–2011, monthly) to test persistence of value added
+  over up to ten years.
 problem_structure:
-  objects: Mutual funds indexed by i, time periods t, each characterized by real assets under management
-    q_{i,t-1}, gross return R^g_{it}, fee rate f_{it}, and a benchmark return R^B_{it} drawn from a time-varying
-    set of Vanguard index funds.
-  unknown: Whether the average dollar value added S̄ across all funds is strictly positive (skill exists)
-    and whether past value added predicts future value added (skill persists rather than being luck).
-  constraints: The benchmark must be actually investable and include transaction costs; factor-model benchmarks
-    (Fama-French-Carhart) are invalid because they were not tradable or marketed during the sample period.
-    AUM data must be reliable; 1.6% of observations are dropped for missing data.
-  objective: Reject or fail to reject the null hypothesis that average dollar value added S̄ ≤ 0 (no skill),
-    and test whether past value added has predictive power for future value added (persistence of skill).
-  regime: Large cross-section of actively managed equity funds over a 16-year monthly panel (1995–2011),
-    with roughly 3,000+ funds and tens of thousands of fund-period observations.
-  invariants: The decomposition identity V_{it} = q_{i,t-1} f_{it} + q_{i,t-1} ε_{it} holds exactly by
-    algebraic distribution—value added always splits into compensation plus net value to investors, regardless
-    of fund characteristics.
+  objects: Mutual funds indexed by i, time periods t, each characterized by real assets
+    under management q_{i,t-1}, gross return R^g_{it}, fee rate f_{it}, and a benchmark
+    return R^B_{it} drawn from a time-varying set of Vanguard index funds.
+  unknown: Whether the average dollar value added S̄ across all funds is strictly
+    positive (skill exists) and whether past value added predicts future value added
+    (skill persists rather than being luck).
+  constraints: The benchmark must be actually investable and include transaction costs;
+    factor-model benchmarks (Fama-French-Carhart) are invalid because they were not
+    tradable or marketed during the sample period. AUM data must be reliable; 1.6%
+    of observations are dropped for missing data.
+  objective: Reject or fail to reject the null hypothesis that average dollar value
+    added S̄ ≤ 0 (no skill), and test whether past value added has predictive power
+    for future value added (persistence of skill).
+  regime: Large cross-section of actively managed equity funds over a 16-year monthly
+    panel (1995–2011), with roughly 3,000+ funds and tens of thousands of fund-period
+    observations.
+  invariants: The decomposition identity V_{it} = q_{i,t-1} f_{it} + q_{i,t-1} ε_{it}
+    holds exactly by algebraic distribution—value added always splits into compensation
+    plus net value to investors, regardless of fund characteristics.
 failed_attempts:
 - approach: Net alpha (average abnormal return net of fees)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Net alpha measures the rationality and competitiveness of capital markets, not the skill
-    of the manager; in competitive markets with rational investors, net alpha is zero by construction,
-    making it impossible to distinguish skilled managers from unskilled ones.
+  why_it_failed: Net alpha measures the rationality and competitiveness of capital
+    markets, not the skill of the manager; in competitive markets with rational investors,
+    net alpha is zero by construction, making it impossible to distinguish skilled
+    managers from unskilled ones.
   span: s:010
 - approach: Gross alpha (abnormal return before fees) as a percentage measure
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Gross alpha is a return measure, not a value measure—it cannot capture the scale of capital
-    deployed, so it fails to distinguish a manager adding 1% on $10 billion from one adding 10% on $1
-    million, even though the dollar impact differs enormously.
+  why_it_failed: Gross alpha is a return measure, not a value measure—it cannot capture
+    the scale of capital deployed, so it fails to distinguish a manager adding 1%
+    on $10 billion from one adding 10% on $1 million, even though the dollar impact
+    differs enormously.
   span: s:004
 - approach: Factor-model benchmarks (Fama-French-Carhart factors)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The FFC factor portfolios were not actually tradable or marketed at the time the funds
-    operated, and when regressed on Vanguard benchmarks they themselves showed positive alphas (MKT 2
-    b.p./month, SMB 22 b.p./month, HML 35 b.p./month, UMD 70 b.p./month), confirming they cannot serve
-    as valid benchmarks.
+  why_it_failed: The FFC factor portfolios were not actually tradable or marketed
+    at the time the funds operated, and when regressed on Vanguard benchmarks they
+    themselves showed positive alphas (MKT 2 b.p./month, SMB 22 b.p./month, HML 35
+    b.p./month, UMD 70 b.p./month), confirming they cannot serve as valid benchmarks.
   span: s:019
 operator_interface:
   requires:
-  - A scalar rate-of-return signal per unit (percentage or ratio) that is invariant to the scale of the
-    underlying quantity
-  - A strictly positive, time-varying scale factor (e.g., capital base, mass, population) observable at
-    each unit at each time step
-  - A valid, investable (or realizable) benchmark against which the rate-of-return is computed, available
-    at every time step
+  - A scalar rate-of-return signal per unit (percentage or ratio) that is invariant
+    to the scale of the underlying quantity
+  - A strictly positive, time-varying scale factor (e.g., capital base, mass, population)
+    observable at each unit at each time step
+  - A valid, investable (or realizable) benchmark against which the rate-of-return
+    is computed, available at every time step
   produces:
-  - A dollar-denominated (or unit-denominated) value-added signal per unit per period, decomposable into
-    a compensation component and a net-value component via exact algebraic identity
-  - A persistence-detectable signal whose autocorrelation structure distinguishes genuine skill from luck
-    under the null of zero mean value added
+  - A dollar-denominated (or unit-denominated) value-added signal per unit per period,
+    decomposable into a compensation component and a net-value component via exact
+    algebraic identity
+  - A persistence-detectable signal whose autocorrelation structure distinguishes
+    genuine skill from luck under the null of zero mean value added
   conflicts_with:
-  - When the scale factor is missing, unreliable, or systematically biased, the dollar-value signal inherits
-    and amplifies the measurement error
-  - When the benchmark is not actually investable or available at the time of measurement, the rate-of-return
-    signal is invalid and the dollar-value signal is meaningless
+  - When the scale factor is missing, unreliable, or systematically biased, the dollar-value
+    signal inherits and amplifies the measurement error
+  - When the benchmark is not actually investable or available at the time of measurement,
+    the rate-of-return signal is invalid and the dollar-value signal is meaningless
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: scale_weighted_rate_to_absolute_value
-  abstract_form: 'Multiply a scale-invariant rate-of-performance signal by the contemporaneous scale factor
-    of each unit to convert it into a scale-sensitive absolute-value signal, then decompose the result
-    into a fee component and a net-value component via exact algebraic distribution.
+  abstract_form: 'Multiply a scale-invariant rate-of-performance signal by the contemporaneous
+    scale factor of each unit to convert it into a scale-sensitive absolute-value
+    signal, then decompose the result into a fee component and a net-value component
+    via exact algebraic distribution.
 
     '
-  before_state: 'A collection of units, each characterized by a scalar rate-of-return (percentage performance
-    relative to a benchmark) that is invariant to the size of the unit''s underlying quantity. The rate-of-return
-    measure cannot distinguish a small unit with high percentage skill from a large unit with low percentage
+  before_state: 'A collection of units, each characterized by a scalar rate-of-return
+    (percentage performance relative to a benchmark) that is invariant to the size
+    of the unit''s underlying quantity. The rate-of-return measure cannot distinguish
+    a small unit with high percentage skill from a large unit with low percentage
     skill, even though the large unit may contribute far more absolute value.
 
     '
-  obstacle: 'The rate-of-return representation is scale-blind: it measures performance per unit of capital
-    (or mass, or population) and therefore cannot rank units by total value contributed. A competitive
-    equilibrium drives the net-of-cost rate to zero by construction, erasing the very signal of interest.
-    The two failure modes compound: even if a unit has genuine skill, the rate measure may show near-zero
-    net performance, and even if it shows positive gross performance, the rate measure cannot reveal which
-    units actually create the most value.
+  obstacle: 'The rate-of-return representation is scale-blind: it measures performance
+    per unit of capital (or mass, or population) and therefore cannot rank units by
+    total value contributed. A competitive equilibrium drives the net-of-cost rate
+    to zero by construction, erasing the very signal of interest. The two failure
+    modes compound: even if a unit has genuine skill, the rate measure may show near-zero
+    net performance, and even if it shows positive gross performance, the rate measure
+    cannot reveal which units actually create the most value.
 
     '
-  transformation: 'For each unit i at time t, compute V_it = q_{i,t-1} × (R^g_it − R^B_it), where q_{i,t-1}
-    is the unit''s scale factor at the start of the period and (R^g_it − R^B_it) is the benchmark-adjusted
-    gross rate. Then decompose V_it = q_{i,t-1} f_it + q_{i,t-1} ε_it, separating the compensation (fee)
-    component from the net-value component. This is a dimension-preserving, bijective rescaling: the map
-    from (rate, scale) to (dollar-value) is invertible whenever q > 0.
+  transformation: 'For each unit i at time t, compute V_it = q_{i,t-1} × (R^g_it −
+    R^B_it), where q_{i,t-1} is the unit''s scale factor at the start of the period
+    and (R^g_it − R^B_it) is the benchmark-adjusted gross rate. Then decompose V_it
+    = q_{i,t-1} f_it + q_{i,t-1} ε_it, separating the compensation (fee) component
+    from the net-value component. This is a dimension-preserving, bijective rescaling:
+    the map from (rate, scale) to (dollar-value) is invertible whenever q > 0.
 
     '
-  invariant_exploited: 'The exact algebraic identity V = q(f + ε) = qf + qε, which holds by distributivity
-    and requires no statistical assumption. The key insight is that the scale factor q acts as a known,
-    observable multiplier that converts a scale-invariant rate into a scale-sensitive absolute quantity
-    without introducing any approximation or model dependence.
+  invariant_exploited: 'The exact algebraic identity V = q(f + ε) = qf + qε, which
+    holds by distributivity and requires no statistical assumption. The key insight
+    is that the scale factor q acts as a known, observable multiplier that converts
+    a scale-invariant rate into a scale-sensitive absolute quantity without introducing
+    any approximation or model dependence.
 
     '
-  cost_paid: 'Requires reliable, contemporaneous measurement of the scale factor q at each time step;
-    missing or noisy scale data propagates linearly into the value-added signal. The benchmark must be
-    genuinely investable (or realizable) at each date, imposing a data-availability constraint. The measure
-    is backward-looking and cannot distinguish skill from luck without additional persistence testing.
+  cost_paid: 'Requires reliable, contemporaneous measurement of the scale factor q
+    at each time step; missing or noisy scale data propagates linearly into the value-added
+    signal. The benchmark must be genuinely investable (or realizable) at each date,
+    imposing a data-availability constraint. The measure is backward-looking and cannot
+    distinguish skill from luck without additional persistence testing.
 
     '
   preconditions:
-  - The scale factor q_{i,t-1} is strictly positive and observable at each time step for every unit
-  - A valid, investable benchmark exists at every time step against which the gross rate is computed
-  - The rate-of-return and scale factor are measured over the same time period and are not systematically
-    correlated with measurement error
+  - The scale factor q_{i,t-1} is strictly positive and observable at each time step
+    for every unit
+  - A valid, investable benchmark exists at every time step against which the gross
+    rate is computed
+  - The rate-of-return and scale factor are measured over the same time period and
+    are not systematically correlated with measurement error
   failure_modes:
-  - When the scale factor is missing or unreliable for a unit, the dollar-value signal is undefined or
-    biased for that unit
-  - When the benchmark is not actually investable or available at the measurement date, the rate-of-return
-    signal is invalid and the entire dollar-value computation is meaningless
-  - When roughly half the value added comes from a structural service (e.g., diversification) rather than
-    unit-specific skill, the measure conflates distinct sources of value unless those are separately accounted
-    for
-  - The measure is backward-looking; without persistence testing, it cannot distinguish genuine skill
-    from transient luck
+  - When the scale factor is missing or unreliable for a unit, the dollar-value signal
+    is undefined or biased for that unit
+  - When the benchmark is not actually investable or available at the measurement
+    date, the rate-of-return signal is invalid and the entire dollar-value computation
+    is meaningless
+  - When roughly half the value added comes from a structural service (e.g., diversification)
+    rather than unit-specific skill, the measure conflates distinct sources of value
+    unless those are separately accounted for
+  - The measure is backward-looking; without persistence testing, it cannot distinguish
+    genuine skill from transient luck
 sources:
 - id: W3121333276
   title: Measuring skill in the mutual fund industry
@@ -185,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

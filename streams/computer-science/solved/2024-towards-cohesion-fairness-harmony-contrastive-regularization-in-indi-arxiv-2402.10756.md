@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2402.10756
 kind: solved_problem
-title: 'Towards Cohesion-Fairness Harmony: Contrastive Regularization in Individual Fair Graph Clustering'
+title: 'Towards Cohesion-Fairness Harmony: Contrastive Regularization in Individual
+  Fair Graph Clustering'
 year: 2024
 streams:
 - computer-science
@@ -12,60 +13,67 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d89d96daece391dcc67c77fa7d300285491b43157d0cbfbb23eef3c3a8d6ef49
-one_sentence_insight: A contrastive graph Laplacian penalty built from sensitive-attribute similarity
-  can be added directly into a Nonnegative Matrix Tri-Factorization objective, yielding a smooth trade-off
-  between cluster cohesion and individual fairness.
-the_trick: Construct a contrastive graph C where same-group node pairs are pulled together and different-group
-  pairs are pushed apart, then express this as a graph Laplacian penalty Tr(H^T L H) that plugs into the
-  NMTF multiplicative update rules without breaking nonnegativity. The full objective becomes a reconstruction
-  loss plus λ times the Laplacian penalty, so a single scalar λ controls the cohesion-fairness trade-off.
-counterfactual: Without the contrastive regularization (λ=0), the model reduces to vanilla NMTF optimizing
-  pure modularity, which produces clusters that can be demographically skewed and fail to generate diverse
-  clusters with respect to the sensitive attribute.
+one_sentence_insight: A contrastive graph Laplacian penalty built from sensitive-attribute
+  similarity can be added directly into a Nonnegative Matrix Tri-Factorization objective,
+  yielding a smooth trade-off between cluster cohesion and individual fairness.
+the_trick: Construct a contrastive graph C where same-group node pairs are pulled
+  together and different-group pairs are pushed apart, then express this as a graph
+  Laplacian penalty Tr(H^T L H) that plugs into the NMTF multiplicative update rules
+  without breaking nonnegativity. The full objective becomes a reconstruction loss
+  plus λ times the Laplacian penalty, so a single scalar λ controls the cohesion-fairness
+  trade-off.
+counterfactual: Without the contrastive regularization (λ=0), the model reduces to
+  vanilla NMTF optimizing pure modularity, which produces clusters that can be demographically
+  skewed and fail to generate diverse clusters with respect to the sensitive attribute.
 enabling_conditions:
-- A sensitive attribute is available for every node, enabling construction of the contrastive graph C
-  with same-group attraction and cross-group repulsion.
-- The NMTF multiplicative update rules preserve nonnegativity of H and W, so the Laplacian penalty can
-  be split into positive and negative parts (L = L⁺ − L⁻) without violating constraints.
-- The adjacency matrix is symmetric, allowing the tri-factorization A ≈ HWH^T to model both node-cluster
-  membership and cluster-cluster interaction simultaneously.
+- A sensitive attribute is available for every node, enabling construction of the
+  contrastive graph C with same-group attraction and cross-group repulsion.
+- The NMTF multiplicative update rules preserve nonnegativity of H and W, so the Laplacian
+  penalty can be split into positive and negative parts (L = L⁺ − L⁻) without violating
+  constraints.
+- The adjacency matrix is symmetric, allowing the tri-factorization A ≈ HWH^T to model
+  both node-cluster membership and cluster-cluster interaction simultaneously.
 problem_structure:
-  objects: A symmetric adjacency matrix A encoding a graph of n nodes, a sensitive-attribute vector g
-    assigning each node to a demographic group, a node-to-cluster membership matrix H (n×k, nonneg), and
-    a cluster-interaction matrix W (k×k, nonneg).
-  unknown: The node-to-cluster assignment matrix H and cluster-interaction matrix W that jointly minimize
-    reconstruction error and fairness penalty.
-  constraints: H and W must remain nonneg (H, W ≥ 0). The contrastive graph C is derived deterministically
-    from the sensitive attribute g. The regularization term Tr(H^T L H) is fourth-order in H, making the
-    objective non-convex.
-  objective: Minimize ‖A − HWH^T‖_F^2 + λ Tr(H^T L H), balancing graph reconstruction quality (modularity
-    Q) against demographic balance (B).
-  regime: Finite graphs with moderate node counts (hundreds to thousands); multiplicative updates converge
-    to stationary points but convergence speed is not formally bounded for very large graphs.
-  invariants: Nonnegativity of H and W is preserved by the multiplicative update rules. The trace form
-    Tr(H^T L H) equals zero if and only if same-group nodes are perfectly co-clustered, making it a clean
-    indicator of individual fairness.
+  objects: A symmetric adjacency matrix A encoding a graph of n nodes, a sensitive-attribute
+    vector g assigning each node to a demographic group, a node-to-cluster membership
+    matrix H (n×k, nonneg), and a cluster-interaction matrix W (k×k, nonneg).
+  unknown: The node-to-cluster assignment matrix H and cluster-interaction matrix
+    W that jointly minimize reconstruction error and fairness penalty.
+  constraints: H and W must remain nonneg (H, W ≥ 0). The contrastive graph C is derived
+    deterministically from the sensitive attribute g. The regularization term Tr(H^T
+    L H) is fourth-order in H, making the objective non-convex.
+  objective: Minimize ‖A − HWH^T‖_F^2 + λ Tr(H^T L H), balancing graph reconstruction
+    quality (modularity Q) against demographic balance (B).
+  regime: Finite graphs with moderate node counts (hundreds to thousands); multiplicative
+    updates converge to stationary points but convergence speed is not formally bounded
+    for very large graphs.
+  invariants: Nonnegativity of H and W is preserved by the multiplicative update rules.
+    The trace form Tr(H^T L H) equals zero if and only if same-group nodes are perfectly
+    co-clustered, making it a clean indicator of individual fairness.
 failed_attempts:
 - approach: Spectral clustering with hard fairness constraints (Fair-SC, sFair-SC)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Spectral clustering methods minimize Ratio-cut or Normalized-cut heuristics that do not
-    guarantee optimal graph partitioning, and bolting hard fairness constraints onto these rigid spectral
-    frameworks makes finding optimal solutions even harder, forcing relaxed approximations.
+  why_it_failed: Spectral clustering methods minimize Ratio-cut or Normalized-cut
+    heuristics that do not guarantee optimal graph partitioning, and bolting hard
+    fairness constraints onto these rigid spectral frameworks makes finding optimal
+    solutions even harder, forcing relaxed approximations.
   span: s:032
 - approach: DMoN (deep graph neural network clustering)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: DMoN operates on attributed graphs via a GNN architecture but ignores fairness entirely,
-    producing clusters with low demographic balance scores, and it failed to deliver the required number
-    of clusters on synthetic SBM networks by producing empty clusters.
+  why_it_failed: DMoN operates on attributed graphs via a GNN architecture but ignores
+    fairness entirely, producing clusters with low demographic balance scores, and
+    it failed to deliver the required number of clusters on synthetic SBM networks
+    by producing empty clusters.
   span: s:007
 - approach: Group-fair spectral clustering (Fair-SC, sFair-SC)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Group-fair spectral clustering models enforce proportional group representation at the
-    aggregate level but do not address individual-level fairness, leaving similar individuals potentially
-    assigned to different clusters regardless of their demographic group.
+  why_it_failed: Group-fair spectral clustering models enforce proportional group
+    representation at the aggregate level but do not address individual-level fairness,
+    leaving similar individuals potentially assigned to different clusters regardless
+    of their demographic group.
   span: s:031
 operator_interface:
   requires:
@@ -78,7 +86,8 @@ operator_interface:
   - λ-tunable Pareto trade-off between modularity Q and demographic balance B
   conflicts_with:
   - Continuous or signed edge weights violate nonnegativity of NMTF factors
-  - Highly imbalanced sensitive groups cause degenerate contrastive graph with near-zero attraction rows
+  - Highly imbalanced sensitive groups cause degenerate contrastive graph with near-zero
+    attraction rows
   - Very large graphs where multiplicative update convergence is unbounded in iterations
 operator_card:
   operator_class: variational_or_energy_minimization
@@ -98,7 +107,8 @@ operator_card:
     present in the base factorization objective.
 
     '
-  obstacle: 'Pure modularity-driven clustering optimizes cohesion alone, producing partitions
+  obstacle: 'Pure modularity-driven clustering optimizes cohesion alone, producing
+    partitions
 
     that can be demographically skewed. Adding hard fairness constraints to spectral
 
@@ -107,7 +117,8 @@ operator_card:
     optimal partitions. No existing NMF framework incorporated any fairness signal.
 
     '
-  transformation: 'Construct a contrastive graph C from the sensitive attribute (attraction for
+  transformation: 'Construct a contrastive graph C from the sensitive attribute (attraction
+    for
 
     same-group pairs, repulsion for cross-group pairs), compute its graph Laplacian
 
@@ -118,7 +129,8 @@ operator_card:
     rules that maintain H, W ≥ 0 at every step.
 
     '
-  invariant_exploited: 'The nonnegativity constraint is preserved by the multiplicative update structure
+  invariant_exploited: 'The nonnegativity constraint is preserved by the multiplicative
+    update structure
 
     (KKT complementary slackness H ⊙ Θ = 0), and the Laplacian quadratic form
 
@@ -144,14 +156,18 @@ operator_card:
   - Number of clusters k must be specified a priori
   - Contrastive graph rows must have nonzero degree (no isolated sensitive groups)
   failure_modes:
-  - λ too small reduces to vanilla NMTF with no fairness; λ too large destroys clustering quality
-  - Fourth-order non-convexity admits multiple local minima with no global optimality guarantee
-  - Empty clusters can emerge on certain graph structures (observed on SBM networks for competing methods)
-  - Highly imbalanced group sizes cause the contrastive attraction to dominate, collapsing all nodes into
-    one cluster
+  - λ too small reduces to vanilla NMTF with no fairness; λ too large destroys clustering
+    quality
+  - Fourth-order non-convexity admits multiple local minima with no global optimality
+    guarantee
+  - Empty clusters can emerge on certain graph structures (observed on SBM networks
+    for competing methods)
+  - Highly imbalanced group sizes cause the contrastive attraction to dominate, collapsing
+    all nodes into one cluster
 sources:
 - id: ARXIV-2402.10756
-  title: 'Towards Cohesion-Fairness Harmony: Contrastive Regularization in Individual Fair Graph Clustering'
+  title: 'Towards Cohesion-Fairness Harmony: Contrastive Regularization in Individual
+    Fair Graph Clustering'
   url: https://arxiv.org/abs/2402.10756
 solves:
 - P-towards-cohesion-fairness-harmony-contrastive-regulariza
@@ -196,6 +212,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

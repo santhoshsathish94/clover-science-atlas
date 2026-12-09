@@ -12,140 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 0c59fe648a964b8868a04fc5896112c05cfefb1a2ba5e4dce3e0f92e37bc9b7e
-one_sentence_insight: MACS recovers precise protein–DNA binding locations by empirically measuring the
-  fragment shift from strand-separated tag bimodality and replacing uniform background with a dynamic
-  local lambda.
-the_trick: Because ChIP-DNA fragments are sequenced from both ends, Watson-strand tags pile up upstream
-  and Crick-strand tags downstream of the true binding site; aligning their peak centers yields the shift
-  d, and shifting every tag by d/2 toward the 3' end places the summit at the most likely interaction
-  point. Simultaneously, a dynamic λlocal computed as the maximum of λ from 1 kb, 5 kb, and 10 kb control
-  windows absorbs regional genomic biases that would otherwise masquerade as real peaks.
-counterfactual: Without tag shifting and without λlocal—using only a uniform genome-wide λBG—the false
-  discovery rate for 7,000 FoxA1 peaks jumps from 3.8% to 41.2% when no control sample is available. Prior
-  methods calling peaks at raw tag positions lost spatial precision and inflated both false positives
-  and peak widths.
+one_sentence_insight: MACS recovers precise protein–DNA binding locations by empirically
+  measuring the fragment shift from strand-separated tag bimodality and replacing
+  uniform background with a dynamic local lambda.
+the_trick: Because ChIP-DNA fragments are sequenced from both ends, Watson-strand
+  tags pile up upstream and Crick-strand tags downstream of the true binding site;
+  aligning their peak centers yields the shift d, and shifting every tag by d/2 toward
+  the 3' end places the summit at the most likely interaction point. Simultaneously,
+  a dynamic λlocal computed as the maximum of λ from 1 kb, 5 kb, and 10 kb control
+  windows absorbs regional genomic biases that would otherwise masquerade as real
+  peaks.
+counterfactual: Without tag shifting and without λlocal—using only a uniform genome-wide
+  λBG—the false discovery rate for 7,000 FoxA1 peaks jumps from 3.8% to 41.2% when
+  no control sample is available. Prior methods calling peaks at raw tag positions
+  lost spatial precision and inflated both false positives and peak widths.
 enabling_conditions:
-- Paired-end or strand-aware sequencing so Watson and Crick tags can be separated and their bimodal offset
-  measured
-- Availability of a matched control sample (or sufficient ChIP-only data to estimate λlocal from genomic
-  windows)
-- Sufficient sequencing depth to sample ~1,000 high-confidence peaks for empirical shift estimation
+- Paired-end or strand-aware sequencing so Watson and Crick tags can be separated
+  and their bimodal offset measured
+- Availability of a matched control sample (or sufficient ChIP-only data to estimate
+  λlocal from genomic windows)
+- Sufficient sequencing depth to sample ~1,000 high-confidence peaks for empirical
+  shift estimation
 - Poisson model adequacy for local tag-count distributions within 2×d windows
 problem_structure:
-  objects: Short sequencing tags (25–50 bp) mapped to genomic coordinates, each carrying a strand label
-    (Watson or Crick); a candidate ChIP sample and optionally a matched control sample; genomic windows
-    of variable size (1 kb, 5 kb, 10 kb, 2×d).
-  unknown: The precise genomic position of each protein–DNA binding site (peak summit) and the fragment
-    shift size d; additionally, a per-peak significance measure that accounts for local rather than global
-    background density.
-  constraints: Tags mark only fragment ends, not the binding site itself; the offset from tag end to true
-    site is unknown a priori. Regional genomic biases (copy-number variation, chromatin structure, mapping
-    artifacts) create non-uniform background tag density. When no control exists, background must be estimated
-    from the ChIP sample alone.
-  objective: Maximize the number of true binding sites recovered while minimizing false discovery rate,
-    by computing Poisson p-values for each candidate peak window under a locally adaptive background and
-    calling peaks below a significance threshold.
-  regime: Tens of millions of short tags per sample; peak widths on the order of fragment length (~100–300
-    bp); genome-wide background rates of ~0.005–0.02 tags/bp; three to four early human ChIP-Seq datasets
-    with 2–4 million usable tags each.
-  invariants: The fragment shift d is a fixed physical property of the library preparation (sonication/fragmentation
-    length) and is constant across the genome. The strand-separated bimodal tag pattern is preserved at
-    every true binding site, making d estimable from any sufficiently enriched region.
+  objects: Short sequencing tags (25–50 bp) mapped to genomic coordinates, each carrying
+    a strand label (Watson or Crick); a candidate ChIP sample and optionally a matched
+    control sample; genomic windows of variable size (1 kb, 5 kb, 10 kb, 2×d).
+  unknown: The precise genomic position of each protein–DNA binding site (peak summit)
+    and the fragment shift size d; additionally, a per-peak significance measure that
+    accounts for local rather than global background density.
+  constraints: Tags mark only fragment ends, not the binding site itself; the offset
+    from tag end to true site is unknown a priori. Regional genomic biases (copy-number
+    variation, chromatin structure, mapping artifacts) create non-uniform background
+    tag density. When no control exists, background must be estimated from the ChIP
+    sample alone.
+  objective: Maximize the number of true binding sites recovered while minimizing
+    false discovery rate, by computing Poisson p-values for each candidate peak window
+    under a locally adaptive background and calling peaks below a significance threshold.
+  regime: Tens of millions of short tags per sample; peak widths on the order of fragment
+    length (~100–300 bp); genome-wide background rates of ~0.005–0.02 tags/bp; three
+    to four early human ChIP-Seq datasets with 2–4 million usable tags each.
+  invariants: The fragment shift d is a fixed physical property of the library preparation
+    (sonication/fragmentation length) and is constant across the genome. The strand-separated
+    bimodal tag pattern is preserved at every true binding site, making d estimable
+    from any sufficiently enriched region.
 failed_attempts:
-- approach: ChIPSeq Peak Finder (uniform genome-wide background, no empirical shift modeling)
+- approach: ChIPSeq Peak Finder (uniform genome-wide background, no empirical shift
+    modeling)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: It relied on a uniform genome-wide λBG rather than adapting to local biases, making it
-    vulnerable to false positives in regions of naturally high or low tag density, and it did not empirically
-    model the fragment shift d, so peaks were called at raw tag positions with poor spatial resolution.
+  why_it_failed: It relied on a uniform genome-wide λBG rather than adapting to local
+    biases, making it vulnerable to false positives in regions of naturally high or
+    low tag density, and it did not empirically model the fragment shift d, so peaks
+    were called at raw tag positions with poor spatial resolution.
   span: s:014
 - approach: FindPeaks (uniform genome-wide background, no empirical shift modeling)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Like ChIPSeq Peak Finder, FindPeaks used a uniform genome-wide background parameter λBG
-    instead of a dynamic local background, and did not empirically estimate the fragment shift, leading
-    to inflated false positives and overly wide peak calls.
+  why_it_failed: Like ChIPSeq Peak Finder, FindPeaks used a uniform genome-wide background
+    parameter λBG instead of a dynamic local background, and did not empirically estimate
+    the fragment shift, leading to inflated false positives and overly wide peak calls.
   span: s:014
 - approach: QuEST (required control sample, no empirical shift modeling)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: QuEST could not run on samples without a control at all, and it also lacked empirical
-    modeling of the fragment shift d, so it was inapplicable to a significant fraction of experiments
-    and produced peaks at raw tag positions without spatial refinement.
+  why_it_failed: QuEST could not run on samples without a control at all, and it also
+    lacked empirical modeling of the fragment shift d, so it was inapplicable to a
+    significant fraction of experiments and produced peaks at raw tag positions without
+    spatial refinement.
   span: s:018
 operator_interface:
   requires:
-  - Bimodal strand-separated observation pairs whose mode-to-mode offset encodes a systematic measurement
-    bias
-  - A matched or self-derived local background estimate at multiple spatial scales (or a fallback to the
-    sample itself)
-  - Sufficient observation density (≥ ~1000 candidate enriched regions) to empirically calibrate the shift
-    parameter
+  - Bimodal strand-separated observation pairs whose mode-to-mode offset encodes a
+    systematic measurement bias
+  - A matched or self-derived local background estimate at multiple spatial scales
+    (or a fallback to the sample itself)
+  - Sufficient observation density (≥ ~1000 candidate enriched regions) to empirically
+    calibrate the shift parameter
   produces:
-  - Sub-fragment-resolution summit positions corrected for systematic strand-dependent offset
-  - Per-region Poisson p-values calibrated against a dynamic local background rather than a global mean
+  - Sub-fragment-resolution summit positions corrected for systematic strand-dependent
+    offset
+  - Per-region Poisson p-values calibrated against a dynamic local background rather
+    than a global mean
   - An empirical FDR estimate via sample-swap without requiring ground-truth labels
   conflicts_with:
-  - When observation counts between treatment and control are severely unbalanced, the sample-swap FDR
-    becomes overly optimistic
-  - When the underlying signal spans broad domains rather than focal peaks, the 2×d sliding-window model
-    underestimates peak extent
+  - When observation counts between treatment and control are severely unbalanced,
+    the sample-swap FDR becomes overly optimistic
+  - When the underlying signal spans broad domains rather than focal peaks, the 2×d
+    sliding-window model underestimates peak extent
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A two-stage operator that (1) estimates a systematic positional offset from the bimodal
-    separation of strand-labeled observations at enriched loci and shifts all observations to recover
-    the true event center, then (2) applies a Poisson significance test at multiple spatial scales (1
-    kb, 5 kb, 10 kb) to select the most conservative local background rate, replacing a single global
+  abstract_form: 'A two-stage operator that (1) estimates a systematic positional
+    offset from the bimodal separation of strand-labeled observations at enriched
+    loci and shifts all observations to recover the true event center, then (2) applies
+    a Poisson significance test at multiple spatial scales (1 kb, 5 kb, 10 kb) to
+    select the most conservative local background rate, replacing a single global
     background with a scale-adaptive null model.
 
     '
-  before_state: 'A set of positional observations, each labeled by strand, accumulated from a noisy enrichment
-    assay. Observations cluster in a bimodal pattern offset from the true event location by an unknown
-    fragment-scale distance. A uniform genome-wide (or domain-wide) background rate is assumed, ignoring
-    regional density fluctuations.
+  before_state: 'A set of positional observations, each labeled by strand, accumulated
+    from a noisy enrichment assay. Observations cluster in a bimodal pattern offset
+    from the true event location by an unknown fragment-scale distance. A uniform
+    genome-wide (or domain-wide) background rate is assumed, ignoring regional density
+    fluctuations.
 
     '
-  obstacle: '(a) Each observation marks only the end of a physical fragment, not the event itself, so
-    raw positions are systematically displaced by half the fragment length in opposite directions per
-    strand. (b) Regional biases in observation density create local fluctuations that a uniform background
-    model misclassifies as significant enrichment, inflating false positives from ~4% to ~41%.
+  obstacle: '(a) Each observation marks only the end of a physical fragment, not the
+    event itself, so raw positions are systematically displaced by half the fragment
+    length in opposite directions per strand. (b) Regional biases in observation density
+    create local fluctuations that a uniform background model misclassifies as significant
+    enrichment, inflating false positives from ~4% to ~41%.
 
     '
-  transformation: 'Step 1 — Sample ~1000 high-confidence enriched regions, separate observations by strand
-    label, align by their midpoint, and measure the mode-to-mode distance d; shift every observation by
-    d/2 toward the 3'' end. Step 2 — For each candidate peak, compute λ_local = max(λ_1kb, λ_5kb, λ_10kb)
-    from a control sample (or the same sample if no control exists) and evaluate a Poisson p-value against
-    λ_local instead of the global λ_BG. Step 3 — Estimate FDR by swapping treatment and control roles
-    and comparing peak counts.
+  transformation: 'Step 1 — Sample ~1000 high-confidence enriched regions, separate
+    observations by strand label, align by their midpoint, and measure the mode-to-mode
+    distance d; shift every observation by d/2 toward the 3'' end. Step 2 — For each
+    candidate peak, compute λ_local = max(λ_1kb, λ_5kb, λ_10kb) from a control sample
+    (or the same sample if no control exists) and evaluate a Poisson p-value against
+    λ_local instead of the global λ_BG. Step 3 — Estimate FDR by swapping treatment
+    and control roles and comparing peak counts.
 
     '
-  invariant_exploited: 'The strand-dependent displacement is symmetric and constant across all fragments
-    of the same length distribution: the midpoint between the two strand-specific modes is invariant to
-    fragment length variation and equals the true event position. The Poisson model for tag counts in
-    a fixed-width window is valid when the local rate is estimated at the scale that captures the dominant
+  invariant_exploited: 'The strand-dependent displacement is symmetric and constant
+    across all fragments of the same length distribution: the midpoint between the
+    two strand-specific modes is invariant to fragment length variation and equals
+    the true event position. The Poisson model for tag counts in a fixed-width window
+    is valid when the local rate is estimated at the scale that captures the dominant
     bias wavelength.
 
     '
-  cost_paid: 'Requires ~1000 enriched regions to calibrate d (fails if fewer than ~100 peaks exist). The
-    multi-scale λ_local computation adds a constant-factor overhead (three window sizes per candidate).
-    The sample-swap FDR doubles total runtime. The Poisson assumption breaks when over-dispersion is severe
-    (e.g., copy-number variation creating heavy-tailed local rates).
+  cost_paid: 'Requires ~1000 enriched regions to calibrate d (fails if fewer than
+    ~100 peaks exist). The multi-scale λ_local computation adds a constant-factor
+    overhead (three window sizes per candidate). The sample-swap FDR doubles total
+    runtime. The Poisson assumption breaks when over-dispersion is severe (e.g., copy-number
+    variation creating heavy-tailed local rates).
 
     '
   preconditions:
   - Observations carry a binary strand (or polarity) label enabling bimodal separation
-  - Fragment length distribution is unimodal and sufficiently narrow for a single d to be meaningful
-  - At least ~1000 enriched regions exist to empirically estimate the shift parameter d
-  - A control sample exists, or the sample itself has enough dynamic range to serve as its own local background
+  - Fragment length distribution is unimodal and sufficiently narrow for a single
+    d to be meaningful
+  - At least ~1000 enriched regions exist to empirically estimate the shift parameter
+    d
+  - A control sample exists, or the sample itself has enough dynamic range to serve
+    as its own local background
   failure_modes:
-  - When treatment and control observation counts are severely unbalanced, the sample-swap FDR is biased
-    optimistic (more peaks called from the higher-count sample even after normalization)
-  - When the signal is broad-domain rather than focal, the fixed 2×d window underestimates peak extent
-    and splits broad domains into multiple spurious sub-peaks
-  - When fragment length is highly polydisperse (e.g., over-sonicated or under-sonicated libraries), the
-    single-d shift model misaligns a substantial fraction of observations
-  - When local background is dominated by extreme copy-number variation, the three-scale λ_local may still
-    underestimate the true local rate, leaving residual false positives
+  - When treatment and control observation counts are severely unbalanced, the sample-swap
+    FDR is biased optimistic (more peaks called from the higher-count sample even
+    after normalization)
+  - When the signal is broad-domain rather than focal, the fixed 2×d window underestimates
+    peak extent and splits broad domains into multiple spurious sub-peaks
+  - When fragment length is highly polydisperse (e.g., over-sonicated or under-sonicated
+    libraries), the single-d shift model misaligns a substantial fraction of observations
+  - When local background is dominated by extreme copy-number variation, the three-scale
+    λ_local may still underestimate the true local rate, leaving residual false positives
 sources:
 - id: PMC-2592715
   title: Model-based Analysis of ChIP-Seq (MACS)
@@ -191,6 +211,7 @@ provenance:
     exec_on: eng-09
     box: BoxC
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-5828433
 kind: solved_problem
-title: 'DeepSurv: personalized treatment recommender system using a Cox proportional hazards deep neural
-  network'
+title: 'DeepSurv: personalized treatment recommender system using a Cox proportional
+  hazards deep neural network'
 year: 2018
 streams:
 - ai-solved-science
@@ -13,138 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: db3f84b74734f22968f7b5b243a4061b4f88a6665bae5d838cb2dcb6c4107676
-one_sentence_insight: Replacing the linear log-risk function in the Cox proportional hazards model with
-  a deep neural network trained on the Cox partial likelihood enables automatic discovery of nonlinear
-  treatment-covariate interactions for personalized recommendations.
-the_trick: The network's single-node output is treated as the log-risk function h(x) and optimized via
-  the negative log partial likelihood, so gradient descent learns complex nonlinear covariate-treatment
-  interaction surfaces without any manual feature engineering. By encoding treatment group as a categorical
-  input, the network learns a separate risk function per treatment, and the recommender function is simply
-  the difference of two forward passes through the network.
-counterfactual: Without the neural network, the linear CPH model can only produce a constant recommender
-  function across all patients unless expensive, manually specified treatment-interaction terms are added,
-  making personalized treatment recommendations impossible.
+one_sentence_insight: Replacing the linear log-risk function in the Cox proportional
+  hazards model with a deep neural network trained on the Cox partial likelihood enables
+  automatic discovery of nonlinear treatment-covariate interactions for personalized
+  recommendations.
+the_trick: The network's single-node output is treated as the log-risk function h(x)
+  and optimized via the negative log partial likelihood, so gradient descent learns
+  complex nonlinear covariate-treatment interaction surfaces without any manual feature
+  engineering. By encoding treatment group as a categorical input, the network learns
+  a separate risk function per treatment, and the recommender function is simply the
+  difference of two forward passes through the network.
+counterfactual: Without the neural network, the linear CPH model can only produce
+  a constant recommender function across all patients unless expensive, manually specified
+  treatment-interaction terms are added, making personalized treatment recommendations
+  impossible.
 enabling_conditions:
-- Modern deep learning techniques (SELU activations, Adam with Nesterov momentum, dropout, learning rate
-  scheduling) that make training deep networks on partial likelihood stable and effective.
-- Cox partial likelihood as a differentiable loss that can be directly optimized by gradient descent without
-  requiring the baseline hazard to be specified.
-- Treatment group encoded as a categorical input variable, allowing the network to learn treatment-specific
-  risk functions and their interactions with covariates automatically.
+- Modern deep learning techniques (SELU activations, Adam with Nesterov momentum,
+  dropout, learning rate scheduling) that make training deep networks on partial likelihood
+  stable and effective.
+- Cox partial likelihood as a differentiable loss that can be directly optimized by
+  gradient descent without requiring the baseline hazard to be specified.
+- Treatment group encoded as a categorical input variable, allowing the network to
+  learn treatment-specific risk functions and their interactions with covariates automatically.
 problem_structure:
-  objects: Patient covariate vectors x (clinical and genetic features), event times T, censoring indicators
-    E, and categorical treatment assignments across n treatment groups.
-  unknown: The nonlinear log-risk function h(x) mapping patient covariates to a scalar risk score, and
-    per-treatment risk functions h_i(x) whose differences define the recommender function rec_ij(x).
-  constraints: Right-censored observations must be retained (not discarded as missing); the hazard decomposes
-    into a baseline hazard λ₀(t) times exp(h(x)); the baseline hazard is left unspecified (semiparametric);
-    the network output must be a single scalar with linear activation.
-  objective: Minimize the average negative log partial likelihood over all patients with observable events,
-    plus ℓ2 regularization, to learn h(x) that maximizes the concordance index and enables per-patient
-    treatment recommendation.
-  regime: Finite-sample survival analysis with right-censored data; the method operates in regimes where
-    the true log-risk function may be nonlinear and where sample sizes are large enough to train deep
-    networks (hundreds to thousands of patients).
-  invariants: The partial likelihood formulation is invariant to the baseline hazard λ₀(t), meaning the
-    ranking of risk scores (and thus the C-index) depends only on h(x) up to a monotone transformation;
-    the recommender function rec_ij(x) = h_i(x) − h_j(x) is invariant to any additive constant shared
-    across treatments.
+  objects: Patient covariate vectors x (clinical and genetic features), event times
+    T, censoring indicators E, and categorical treatment assignments across n treatment
+    groups.
+  unknown: The nonlinear log-risk function h(x) mapping patient covariates to a scalar
+    risk score, and per-treatment risk functions h_i(x) whose differences define the
+    recommender function rec_ij(x).
+  constraints: Right-censored observations must be retained (not discarded as missing);
+    the hazard decomposes into a baseline hazard λ₀(t) times exp(h(x)); the baseline
+    hazard is left unspecified (semiparametric); the network output must be a single
+    scalar with linear activation.
+  objective: Minimize the average negative log partial likelihood over all patients
+    with observable events, plus ℓ2 regularization, to learn h(x) that maximizes the
+    concordance index and enables per-patient treatment recommendation.
+  regime: Finite-sample survival analysis with right-censored data; the method operates
+    in regimes where the true log-risk function may be nonlinear and where sample
+    sizes are large enough to train deep networks (hundreds to thousands of patients).
+  invariants: The partial likelihood formulation is invariant to the baseline hazard
+    λ₀(t), meaning the ranking of risk scores (and thus the C-index) depends only
+    on h(x) up to a monotone transformation; the recommender function rec_ij(x) =
+    h_i(x) − h_j(x) is invariant to any additive constant shared across treatments.
 failed_attempts:
 - approach: Faraggi-Simon feed-forward neural network (risk-predicting approach)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous studies applied the Faraggi-Simon network with various extensions but failed
-    to demonstrate improvements beyond the linear Cox model, possibly because neural network practice
-    and training techniques were not as developed at the time.
+  why_it_failed: Previous studies applied the Faraggi-Simon network with various extensions
+    but failed to demonstrate improvements beyond the linear Cox model, possibly because
+    neural network practice and training techniques were not as developed at the time.
   span: s:008
 - approach: Random survival forest (RSF)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The random survival forest produces an ensemble estimate for the cumulative hazard function
-    rather than the hazard function itself, which limits its ability to model the true log-risk function
-    h(x) directly and prevents evaluation of its capacity to capture the risk surface.
+  why_it_failed: The random survival forest produces an ensemble estimate for the
+    cumulative hazard function rather than the hazard function itself, which limits
+    its ability to model the true log-risk function h(x) directly and prevents evaluation
+    of its capacity to capture the risk surface.
   span: s:018
 - approach: Linear Cox proportional hazards model with manual interaction terms
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The linear CPH model requires prohibitively expensive manual computation of high-level
-    treatment-covariate interaction terms, and discovering those terms demands extensive experimentation
-    or prior biological knowledge, yielding a constant recommender function for all patients when interaction
-    terms are omitted.
+  why_it_failed: The linear CPH model requires prohibitively expensive manual computation
+    of high-level treatment-covariate interaction terms, and discovering those terms
+    demands extensive experimentation or prior biological knowledge, yielding a constant
+    recommender function for all patients when interaction terms are omitted.
   span: s:026
 operator_interface:
   requires:
-  - A partially-ordered ranking objective (partial likelihood) that is invariant to a monotone transformation
-    of the risk score
-  - A high-dimensional covariate space where nonlinear interactions between covariates and a categorical
-    decision variable exist but are unknown a priori
-  - Right-censored observations with an event indicator, so that the ranking objective can be computed
-    over observable events only
+  - A partially-ordered ranking objective (partial likelihood) that is invariant to
+    a monotone transformation of the risk score
+  - A high-dimensional covariate space where nonlinear interactions between covariates
+    and a categorical decision variable exist but are unknown a priori
+  - Right-censored observations with an event indicator, so that the ranking objective
+    can be computed over observable events only
   produces:
-  - A patient-specific scalar recommender function (difference of predicted log-risks across decision
-    alternatives) computable by a single forward pass per alternative
-  - A learned nonlinear log-risk surface that matches or exceeds a linear baseline on ranking metrics
-    without manual feature engineering
+  - A patient-specific scalar recommender function (difference of predicted log-risks
+    across decision alternatives) computable by a single forward pass per alternative
+  - A learned nonlinear log-risk surface that matches or exceeds a linear baseline
+    on ranking metrics without manual feature engineering
   conflicts_with:
-  - When the true log-risk function is exactly linear, the nonlinear model adds variance without bias
-    reduction (though it does not degrade ranking)
-  - When the number of observations per risk set is too small for stable gradient estimation of the partial
-    likelihood
+  - When the true log-risk function is exactly linear, the nonlinear model adds variance
+    without bias reduction (though it does not degrade ranking)
+  - When the number of observations per risk set is too small for stable gradient
+    estimation of the partial likelihood
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'Replace a hand-specified linear functional in a rank-based likelihood with a universal
-    function approximator trained end-to-end on the same likelihood, so that nonlinear interactions between
-    inputs and a categorical decision variable are discovered automatically and amortized into a single
-    forward-pass recommender function.
+  abstract_form: 'Replace a hand-specified linear functional in a rank-based likelihood
+    with a universal function approximator trained end-to-end on the same likelihood,
+    so that nonlinear interactions between inputs and a categorical decision variable
+    are discovered automatically and amortized into a single forward-pass recommender
+    function.
 
     '
-  before_state: 'A scalar log-risk function parameterized as a fixed linear combination of covariates,
-    embedded in a rank-invariant partial likelihood; the function is identical in form for all decision
-    alternatives unless manually augmented with interaction terms.
+  before_state: 'A scalar log-risk function parameterized as a fixed linear combination
+    of covariates, embedded in a rank-invariant partial likelihood; the function is
+    identical in form for all decision alternatives unless manually augmented with
+    interaction terms.
 
     '
-  obstacle: 'The linear parameterization cannot represent nonlinear covariate-decision interactions, so
-    the recommender function is constant across all inputs unless prohibitively expensive manual specification
-    of high-order interaction terms is performed, requiring domain expertise and extensive experimentation.
+  obstacle: 'The linear parameterization cannot represent nonlinear covariate-decision
+    interactions, so the recommender function is constant across all inputs unless
+    prohibitively expensive manual specification of high-order interaction terms is
+    performed, requiring domain expertise and extensive experimentation.
 
     '
-  transformation: 'Substitute the linear log-risk function h(x) = βᵀx with a deep neural network output
-    h_θ(x) whose single-node linear activation preserves the rank-invariant partial likelihood objective;
-    train by gradient descent (Adam + Nesterov momentum, SELU activations, dropout, learning-rate scheduling,
-    ℓ₂ regularization) on the same negative log partial likelihood, treating the decision variable as
-    an additional categorical input so the network learns separate risk surfaces per alternative.
+  transformation: 'Substitute the linear log-risk function h(x) = βᵀx with a deep
+    neural network output h_θ(x) whose single-node linear activation preserves the
+    rank-invariant partial likelihood objective; train by gradient descent (Adam +
+    Nesterov momentum, SELU activations, dropout, learning-rate scheduling, ℓ₂ regularization)
+    on the same negative log partial likelihood, treating the decision variable as
+    an additional categorical input so the network learns separate risk surfaces per
+    alternative.
 
     '
-  invariant_exploited: 'The Cox partial likelihood is invariant to any monotone transformation of the
-    risk score (the baseline hazard cancels), so replacing the linear risk function with an arbitrary
-    nonlinear function does not alter the identifiability or the ranking-based optimization landscape—only
-    the expressiveness of the learned risk surface changes.
+  invariant_exploited: 'The Cox partial likelihood is invariant to any monotone transformation
+    of the risk score (the baseline hazard cancels), so replacing the linear risk
+    function with an arbitrary nonlinear function does not alter the identifiability
+    or the ranking-based optimization landscape—only the expressiveness of the learned
+    risk surface changes.
 
     '
-  cost_paid: 'Increased model complexity (multiple hidden layers, hyperparameter tuning via random search),
-    longer training time relative to a single linear fit, and loss of closed-form coefficient interpretability;
-    however, no additional data or manual interaction specification is required, and inference cost remains
-    a single forward pass per decision alternative.
+  cost_paid: 'Increased model complexity (multiple hidden layers, hyperparameter tuning
+    via random search), longer training time relative to a single linear fit, and
+    loss of closed-form coefficient interpretability; however, no additional data
+    or manual interaction specification is required, and inference cost remains a
+    single forward pass per decision alternative.
 
     '
   preconditions:
-  - The ranking objective (partial likelihood) must be invariant to monotone rescaling of the risk score
-    so that the network output can serve as a log-risk without modeling the baseline hazard.
-  - The covariate space must contain enough signal for nonlinear interactions to exist; if the true log-risk
-    is exactly linear, the nonlinear model offers no bias reduction.
-  - Sufficient sample size per risk set to support stable gradient estimation through the partial likelihood
-    with a high-capacity model.
+  - The ranking objective (partial likelihood) must be invariant to monotone rescaling
+    of the risk score so that the network output can serve as a log-risk without modeling
+    the baseline hazard.
+  - The covariate space must contain enough signal for nonlinear interactions to exist;
+    if the true log-risk is exactly linear, the nonlinear model offers no bias reduction.
+  - Sufficient sample size per risk set to support stable gradient estimation through
+    the partial likelihood with a high-capacity model.
   failure_modes:
-  - When the true log-risk function is exactly linear, the nonlinear model incurs additional variance
-    without reducing bias, though ranking performance is preserved.
-  - When the number of distinct decision alternatives is large relative to sample size, the network must
-    learn many separate risk surfaces, risking overfitting per alternative.
-  - The method assumes the proportional-hazards structure (time-invariant risk ratios); if treatment effects
-    vary over time, the single log-risk output per patient per treatment is insufficient.
+  - When the true log-risk function is exactly linear, the nonlinear model incurs
+    additional variance without reducing bias, though ranking performance is preserved.
+  - When the number of distinct decision alternatives is large relative to sample
+    size, the network must learn many separate risk surfaces, risking overfitting
+    per alternative.
+  - The method assumes the proportional-hazards structure (time-invariant risk ratios);
+    if treatment effects vary over time, the single log-risk output per patient per
+    treatment is insufficient.
 sources:
 - id: PMC-5828433
-  title: 'DeepSurv: personalized treatment recommender system using a Cox proportional hazards deep neural
-    network'
+  title: 'DeepSurv: personalized treatment recommender system using a Cox proportional
+    hazards deep neural network'
   url: https://doi.org/10.1186/s12874-018-0482-1
 solves:
 - P-deepsurv-personalized-treatment-recommender-system-using
@@ -186,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1502.07376
 kind: solved_problem
-title: Observation of room-temperature magnetic skyrmions and their current-driven dynamics in ultrathin
-  metallic ferromagnets
+title: Observation of room-temperature magnetic skyrmions and their current-driven
+  dynamics in ultrathin metallic ferromagnets
 year: 2016
 streams:
 - physics
@@ -13,130 +13,145 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2c2fbc30ae3ed217fe4ea4a9c34509471a031a87d936e6341bd36228a6e92a2b
-one_sentence_insight: A Pt/Co/Ta multilayer stack with engineered interfacial DMI hosts stable room-temperature
-  skyrmions that can be driven by current pulses.
-the_trick: The asymmetric heavy-metal/ferromagnet/heavy-metal stack exploits the fact that Pt generates
-  strong interfacial DMI while Ta generates very weak DMI, producing a large net DMI that reduces domain
-  wall energy and stabilizes topologically-protected chiral spin textures. Combined with magnetic transmission
-  soft x-ray microscopy, this enables direct imaging and current-driven manipulation of individual skyrmions
+one_sentence_insight: A Pt/Co/Ta multilayer stack with engineered interfacial DMI
+  hosts stable room-temperature skyrmions that can be driven by current pulses.
+the_trick: The asymmetric heavy-metal/ferromagnet/heavy-metal stack exploits the fact
+  that Pt generates strong interfacial DMI while Ta generates very weak DMI, producing
+  a large net DMI that reduces domain wall energy and stabilizes topologically-protected
+  chiral spin textures. Combined with magnetic transmission soft x-ray microscopy,
+  this enables direct imaging and current-driven manipulation of individual skyrmions
   at room temperature.
-counterfactual: Without the strong interfacial DMI from the Pt/Co interface, the domain wall energy would
-  not be reduced enough to favor labyrinth domain formation, and no stable skyrmion lattice phase would
-  be predicted or observed in this material system.
+counterfactual: Without the strong interfacial DMI from the Pt/Co interface, the domain
+  wall energy would not be reduced enough to favor labyrinth domain formation, and
+  no stable skyrmion lattice phase would be predicted or observed in this material
+  system.
 enabling_conditions:
-- Strong interfacial DMI from Pt/Co interface with weak DMI from Ta creating large net DMI
-- Ultrathin multilayer geometry (15 repetitions) on Si₃N₄ membranes enabling XMCD contrast and enhanced
-  demagnetizing field
-- Magnetic transmission soft x-ray microscopy (MTXM/STXM) for direct real-space imaging of domain structures
-  and skyrmion lattices
-- Spin-Hall effect from Pt layer enabling current-driven skyrmion motion via unipolar pulse injection
+- Strong interfacial DMI from Pt/Co interface with weak DMI from Ta creating large
+  net DMI
+- Ultrathin multilayer geometry (15 repetitions) on Si₃N₄ membranes enabling XMCD
+  contrast and enhanced demagnetizing field
+- Magnetic transmission soft x-ray microscopy (MTXM/STXM) for direct real-space imaging
+  of domain structures and skyrmion lattices
+- Spin-Hall effect from Pt layer enabling current-driven skyrmion motion via unipolar
+  pulse injection
 problem_structure:
-  objects: Ultrathin ferromagnetic multilayer films (Pt/Co/Ta) with interfacial DMI, topologically-protected
-    chiral spin textures (skyrmions), domain walls, and stripe phases in confined geometries (disks, racetracks).
-  unknown: The DMI constant D, domain wall energy density σ_DW, and conditions under which a stable skyrmion
-    lattice phase exists at room temperature, plus the current-driven velocity and direction of individual
-    skyrmions.
-  constraints: Broken mirror symmetry at heavy-metal/ferromagnet interfaces required for DMI; film thickness
-    must be ultrathin to enhance demagnetizing field; exchange stiffness A, effective anisotropy K_eff,
-    and DMI D must satisfy σ_DW = 4√(AK_eff) − πD > 0 for domain wall stability; topological charge of
-    skyrmions is conserved under continuous deformation.
-  objective: Demonstrate stable room-temperature skyrmion lattice formation and unidirectional current-driven
-    skyrmion displacement in a thin-film heterostructure suitable for spintronic device applications.
-  regime: Room-temperature, ultrathin-film (nanometer-scale Co layers), two-dimensional magnetic thin-film
-    regime with strong perpendicular magnetic anisotropy and interfacial DMI; sub-micron to micron lateral
-    length scales probed by x-ray microscopy.
-  invariants: Topological charge (skyrmion number) of individual skyrmions is conserved; the net DMI sign
-    is fixed by the Pt/Co interface asymmetry; the saturation magnetization Mₛ and effective anisotropy
-    K_eff are material constants for a given stack composition.
+  objects: Ultrathin ferromagnetic multilayer films (Pt/Co/Ta) with interfacial DMI,
+    topologically-protected chiral spin textures (skyrmions), domain walls, and stripe
+    phases in confined geometries (disks, racetracks).
+  unknown: The DMI constant D, domain wall energy density σ_DW, and conditions under
+    which a stable skyrmion lattice phase exists at room temperature, plus the current-driven
+    velocity and direction of individual skyrmions.
+  constraints: Broken mirror symmetry at heavy-metal/ferromagnet interfaces required
+    for DMI; film thickness must be ultrathin to enhance demagnetizing field; exchange
+    stiffness A, effective anisotropy K_eff, and DMI D must satisfy σ_DW = 4√(AK_eff)
+    − πD > 0 for domain wall stability; topological charge of skyrmions is conserved
+    under continuous deformation.
+  objective: Demonstrate stable room-temperature skyrmion lattice formation and unidirectional
+    current-driven skyrmion displacement in a thin-film heterostructure suitable for
+    spintronic device applications.
+  regime: Room-temperature, ultrathin-film (nanometer-scale Co layers), two-dimensional
+    magnetic thin-film regime with strong perpendicular magnetic anisotropy and interfacial
+    DMI; sub-micron to micron lateral length scales probed by x-ray microscopy.
+  invariants: Topological charge (skyrmion number) of individual skyrmions is conserved;
+    the net DMI sign is fixed by the Pt/Co interface asymmetry; the saturation magnetization
+    Mₛ and effective anisotropy K_eff are material constants for a given stack composition.
 failed_attempts:
-- approach: Bulk B20 chiral magnets (MnSi, FeCoSi, FeGe) hosting skyrmion lattices via bulk DMI from non-centrosymmetric
-    crystal structure
+- approach: Bulk B20 chiral magnets (MnSi, FeCoSi, FeGe) hosting skyrmion lattices
+    via bulk DMI from non-centrosymmetric crystal structure
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These materials order magnetically far below room temperature, so the skyrmion lattice
-    phase does not exist under ambient or device-relevant thermal conditions, and only a few such compounds
-    are known.
+  why_it_failed: These materials order magnetically far below room temperature, so
+    the skyrmion lattice phase does not exist under ambient or device-relevant thermal
+    conditions, and only a few such compounds are known.
   span: s:003
-- approach: General search for room-temperature skyrmion observation in any known magnetic material system
+- approach: General search for room-temperature skyrmion observation in any known
+    magnetic material system
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Experimental observation of skyrmion behaviors at room temperature remained elusive because
-    no thin-film heterostructure had been demonstrated that could simultaneously host stable room-temperature
-    skyrmions and allow their electrical manipulation.
+  why_it_failed: Experimental observation of skyrmion behaviors at room temperature
+    remained elusive because no thin-film heterostructure had been demonstrated that
+    could simultaneously host stable room-temperature skyrmions and allow their electrical
+    manipulation.
   span: s:002
 - approach: Manipulation of individual skyrmions for device-relevant spintronic applications
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Even when skyrmions were observed in exotic low-temperature materials, the ability to
-    manipulate individual skyrmions using electrical currents for potential device applications had not
-    yet been achieved.
+  why_it_failed: Even when skyrmions were observed in exotic low-temperature materials,
+    the ability to manipulate individual skyrmions using electrical currents for potential
+    device applications had not yet been achieved.
   span: s:002
 operator_interface:
   requires:
   - A multilayer stack with at least one interface that breaks inversion symmetry
-  - A competing energy term (exchange or demagnetizing) that can be tuned against the interface-induced
-    term
-  - A measurable order parameter whose domain structure is sensitive to the interface-engineered energy
+  - A competing energy term (exchange or demagnetizing) that can be tuned against
+    the interface-induced term
+  - A measurable order parameter whose domain structure is sensitive to the interface-engineered
+    energy
   produces:
-  - A stable topological or chiral phase at the target operating condition (e.g., room temperature)
-  - Quantifiable control parameter (e.g., domain wall energy density) tunable via interface composition
-    and layer count
+  - A stable topological or chiral phase at the target operating condition (e.g.,
+    room temperature)
+  - Quantifiable control parameter (e.g., domain wall energy density) tunable via
+    interface composition and layer count
   conflicts_with:
   - Systems where inversion symmetry cannot be broken at any available interface
   - Regimes where thermal fluctuations overwhelm the interface-engineered energy scale
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: interfacial_symmetry_breaking_engineering
-  abstract_form: 'Deliberately engineer an asymmetric multilayer stack so that one interface contributes
-    a strong symmetry-breaking interaction while the opposing interface contributes negligibly, producing
-    a large net symmetry-breaking term that stabilizes a topologically nontrivial phase at a target operating
-    condition.
+  abstract_form: 'Deliberately engineer an asymmetric multilayer stack so that one
+    interface contributes a strong symmetry-breaking interaction while the opposing
+    interface contributes negligibly, producing a large net symmetry-breaking term
+    that stabilizes a topologically nontrivial phase at a target operating condition.
 
     '
-  before_state: 'A symmetric or weakly asymmetric multilayer system whose competing energy terms (exchange,
-    anisotropy, demagnetizing) do not favor a topologically nontrivial ground state; only trivial or low-temperature
-    phases are accessible.
+  before_state: 'A symmetric or weakly asymmetric multilayer system whose competing
+    energy terms (exchange, anisotropy, demagnetizing) do not favor a topologically
+    nontrivial ground state; only trivial or low-temperature phases are accessible.
 
     '
-  obstacle: 'The known materials hosting the desired topological phase order only far below the target
-    operating condition, and no thin-film heterostructure has been identified where interface-induced
-    symmetry breaking is strong enough to stabilize the phase at ambient conditions.
+  obstacle: 'The known materials hosting the desired topological phase order only
+    far below the target operating condition, and no thin-film heterostructure has
+    been identified where interface-induced symmetry breaking is strong enough to
+    stabilize the phase at ambient conditions.
 
     '
-  transformation: 'Construct an asymmetric heavy-metal/ferromagnet/heavy-metal stack in which one interface
-    generates a large symmetry-breaking interaction (e.g., DMI) while the other generates a negligible
-    contribution, yielding a net interaction strength sufficient to reduce the domain-wall energy below
-    the threshold for topological phase stabilization at the target temperature.
+  transformation: 'Construct an asymmetric heavy-metal/ferromagnet/heavy-metal stack
+    in which one interface generates a large symmetry-breaking interaction (e.g.,
+    DMI) while the other generates a negligible contribution, yielding a net interaction
+    strength sufficient to reduce the domain-wall energy below the threshold for topological
+    phase stabilization at the target temperature.
 
     '
-  invariant_exploited: 'The domain wall energy density formula σ_DW = 4√(A·K_eff) − π·D shows that a finite
-    interfacial interaction constant D linearly reduces the wall energy, tipping the balance between demagnetizing
-    energy reduction and wall energy cost in favor of chiral/topological domain structures.
+  invariant_exploited: 'The domain wall energy density formula σ_DW = 4√(A·K_eff)
+    − π·D shows that a finite interfacial interaction constant D linearly reduces
+    the wall energy, tipping the balance between demagnetizing energy reduction and
+    wall energy cost in favor of chiral/topological domain structures.
 
     '
-  cost_paid: 'Requires precise thin-film growth with controlled layer repetitions and interface sharpness;
-    the asymmetric stack introduces additional interfaces that may add pinning sites or parasitic anisotropy;
-    the operating window in field and current density is finite and bounded by annihilation thresholds.
+  cost_paid: 'Requires precise thin-film growth with controlled layer repetitions
+    and interface sharpness; the asymmetric stack introduces additional interfaces
+    that may add pinning sites or parasitic anisotropy; the operating window in field
+    and current density is finite and bounded by annihilation thresholds.
 
     '
   preconditions:
-  - At least one interface in the stack must break inversion symmetry to generate a nonzero symmetry-breaking
-    interaction constant
-  - The exchange stiffness and effective anisotropy must be independently measurable to verify the energy
-    balance condition
-  - The target operating temperature must be below the magnetic ordering temperature of the constituent
-    ferromagnetic layer
+  - At least one interface in the stack must break inversion symmetry to generate
+    a nonzero symmetry-breaking interaction constant
+  - The exchange stiffness and effective anisotropy must be independently measurable
+    to verify the energy balance condition
+  - The target operating temperature must be below the magnetic ordering temperature
+    of the constituent ferromagnetic layer
   failure_modes:
-  - If both interfaces contribute comparable symmetry-breaking interactions of opposite sign, the net
-    interaction cancels and no topological phase is stabilized
-  - If the symmetry-breaking interaction is too weak relative to exchange and anisotropy, the domain wall
-    energy remains too high and only labyrinth or stripe domains form
-  - At excessive current density or field, topological textures can be annihilated rather than displaced,
-    limiting the operational dynamic range
+  - If both interfaces contribute comparable symmetry-breaking interactions of opposite
+    sign, the net interaction cancels and no topological phase is stabilized
+  - If the symmetry-breaking interaction is too weak relative to exchange and anisotropy,
+    the domain wall energy remains too high and only labyrinth or stripe domains form
+  - At excessive current density or field, topological textures can be annihilated
+    rather than displaced, limiting the operational dynamic range
 sources:
 - id: ARXIV-1502.07376
-  title: Observation of room-temperature magnetic skyrmions and their current-driven dynamics in ultrathin
-    metallic ferromagnets
+  title: Observation of room-temperature magnetic skyrmions and their current-driven
+    dynamics in ultrathin metallic ferromagnets
   url: https://doi.org/10.1038/nmat4593
 solves:
 - P-observation-of-room-temperature-magnetic-skyrmions-and-t
@@ -178,6 +193,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

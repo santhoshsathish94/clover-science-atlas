@@ -12,134 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 516f5b28fd062620823bb3ee082c39dd75edcf50f1583e628a57499e78cbbdbc
-one_sentence_insight: K-Fold Cross-Validation produces strongly overoptimistic accuracy estimates with
-  small samples, while Nested CV and Train/Test Split remain unbiased even at N=1000.
-the_trick: Perform feature selection inside each outer CV fold so that held-out validation data never
-  influences which features are chosen; nesting parameter tuning alone is insufficient, but nesting feature
-  selection is the critical step that eliminates information leakage. This ensures the model-development
-  pipeline is rebuilt from scratch on each fold's training subset only, making the validation estimate
-  genuinely out-of-sample.
-counterfactual: If feature selection is performed once on pooled training and testing data (non-nested),
-  empirical accuracies remain significantly above the 50% chance level across nearly all sample sizes,
-  even when parameter tuning is properly nested. The bias persists even at N=1000, meaning collecting
-  more data alone does not fix the validation methodology.
+one_sentence_insight: K-Fold Cross-Validation produces strongly overoptimistic accuracy
+  estimates with small samples, while Nested CV and Train/Test Split remain unbiased
+  even at N=1000.
+the_trick: Perform feature selection inside each outer CV fold so that held-out validation
+  data never influences which features are chosen; nesting parameter tuning alone
+  is insufficient, but nesting feature selection is the critical step that eliminates
+  information leakage. This ensures the model-development pipeline is rebuilt from
+  scratch on each fold's training subset only, making the validation estimate genuinely
+  out-of-sample.
+counterfactual: If feature selection is performed once on pooled training and testing
+  data (non-nested), empirical accuracies remain significantly above the 50% chance
+  level across nearly all sample sizes, even when parameter tuning is properly nested.
+  The bias persists even at N=1000, meaning collecting more data alone does not fix
+  the validation methodology.
 enabling_conditions:
-- Pure-noise ground truth (Gaussian noise with balanced labels) provides a known 50% chance baseline against
-  which bias is measurable.
-- Feature selection must be explicitly nested inside each outer fold; nesting parameter tuning alone does
-  not control overfitting.
-- High-dimensional feature space (e.g., 50+ features) relative to sample size amplifies selection bias,
-  making the leakage detectable.
-- Repetition (50+ runs per sample size) is needed to obtain stable accuracy distributions for statistical
-  comparison against chance.
+- Pure-noise ground truth (Gaussian noise with balanced labels) provides a known 50%
+  chance baseline against which bias is measurable.
+- Feature selection must be explicitly nested inside each outer fold; nesting parameter
+  tuning alone does not control overfitting.
+- High-dimensional feature space (e.g., 50+ features) relative to sample size amplifies
+  selection bias, making the leakage detectable.
+- Repetition (50+ runs per sample size) is needed to obtain stable accuracy distributions
+  for statistical comparison against chance.
 problem_structure:
-  objects: High-dimensional feature matrices (N samples × F features), binary class labels, feature-selection
-    operators (SVM-RFE, t-test ranking), model hyperparameter grids (C, γ), and five distinct validation
-    pipeline topologies (Train/Test Split, K-Fold CV, Nested CV, two partially nested variants).
-  unknown: The true generalization accuracy of a classifier when the number of features is large relative
-    to sample size, and which validation strategy recovers it without bias.
-  constraints: True accuracy is known to equal 50% chance level (pure-noise data with balanced classes).
-    Feature-to-sample ratios range from 1/3 to 3. Class labels are balanced. Feature selection reduces
-    dimensionality (e.g., 50 → 10). Hyperparameter grids are fixed (C = 2^j, j=1…7; γ = 2^i, i=−1…−7).
-  objective: Identify which validation strategy produces accuracy distributions statistically indistinguishable
-    from the known chance level across all sample sizes, thereby demonstrating unbiased estimation.
-  regime: Small-sample, high-dimensional regime (N from 20 to 1000, F ≥ 50) typical of neuroimaging, genomics,
-    and motion-tracking studies where data collection is costly and feature-to-sample ratios are large.
-  invariants: True classification accuracy is exactly 50% by construction (Gaussian noise, balanced labels).
-    Any deviation above 50% in empirical estimates is attributable solely to validation leakage, not to
-    genuine signal.
+  objects: High-dimensional feature matrices (N samples × F features), binary class
+    labels, feature-selection operators (SVM-RFE, t-test ranking), model hyperparameter
+    grids (C, γ), and five distinct validation pipeline topologies (Train/Test Split,
+    K-Fold CV, Nested CV, two partially nested variants).
+  unknown: The true generalization accuracy of a classifier when the number of features
+    is large relative to sample size, and which validation strategy recovers it without
+    bias.
+  constraints: True accuracy is known to equal 50% chance level (pure-noise data with
+    balanced classes). Feature-to-sample ratios range from 1/3 to 3. Class labels
+    are balanced. Feature selection reduces dimensionality (e.g., 50 → 10). Hyperparameter
+    grids are fixed (C = 2^j, j=1…7; γ = 2^i, i=−1…−7).
+  objective: Identify which validation strategy produces accuracy distributions statistically
+    indistinguishable from the known chance level across all sample sizes, thereby
+    demonstrating unbiased estimation.
+  regime: Small-sample, high-dimensional regime (N from 20 to 1000, F ≥ 50) typical
+    of neuroimaging, genomics, and motion-tracking studies where data collection is
+    costly and feature-to-sample ratios are large.
+  invariants: True classification accuracy is exactly 50% by construction (Gaussian
+    noise, balanced labels). Any deviation above 50% in empirical estimates is attributable
+    solely to validation leakage, not to genuine signal.
 failed_attempts:
 - approach: K-Fold Cross-Validation (standard, non-nested)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: K-Fold CV does not ensure that validation data was excluded from model development steps
-    like feature selection; when feature selection is performed on the full dataset before CV begins,
-    validation data leaks into the feature-selection step, confounding the accuracy estimate and making
-    it impossible to distinguish true signal from selection bias.
+  why_it_failed: K-Fold CV does not ensure that validation data was excluded from
+    model development steps like feature selection; when feature selection is performed
+    on the full dataset before CV begins, validation data leaks into the feature-selection
+    step, confounding the accuracy estimate and making it impossible to distinguish
+    true signal from selection bias.
   span: s:020
 - approach: Partially nested CV (nesting only parameter tuning, not feature selection)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Partially nested validation where only parameter tuning was nested still produced accuracies
-    significantly above chance (p ranged from 1.1×10⁻⁴² to 6.3×10⁻²⁰ for SVM), because the dominant source
-    of leakage is feature selection performed outside the outer loop, not parameter tuning.
+  why_it_failed: Partially nested validation where only parameter tuning was nested
+    still produced accuracies significantly above chance (p ranged from 1.1×10⁻⁴²
+    to 6.3×10⁻²⁰ for SVM), because the dominant source of leakage is feature selection
+    performed outside the outer loop, not parameter tuning.
   span: s:040
-- approach: Prior single-dimension studies (Varma & Simon at fixed N=40; Combrisson & Jerbi at small N)
+- approach: Prior single-dimension studies (Varma & Simon at fixed N=40; Combrisson
+    & Jerbi at small N)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Neither prior study combined both dimensions—varying sample size and varying validation
-    method—leaving a critical gap in understanding which validation choices matter most at which sample
-    sizes, so the regime-dependent nature of the bias remained unidentified.
+  why_it_failed: Neither prior study combined both dimensions—varying sample size
+    and varying validation method—leaving a critical gap in understanding which validation
+    choices matter most at which sample sizes, so the regime-dependent nature of the
+    bias remained unidentified.
   span: s:007
 operator_interface:
   requires:
-  - A high-dimensional feature space where F/N ratio is non-negligible (features comparable to or exceeding
-    sample size)
-  - A model-development pipeline containing at least one data-dependent step (feature selection, hyperparameter
-    tuning) that can leak information from validation data
+  - A high-dimensional feature space where F/N ratio is non-negligible (features comparable
+    to or exceeding sample size)
+  - A model-development pipeline containing at least one data-dependent step (feature
+    selection, hyperparameter tuning) that can leak information from validation data
   - A known or estimable chance-level performance baseline against which to calibrate
   produces:
-  - An unbiased performance estimate whose distribution is statistically indistinguishable from chance
-    level under the null hypothesis of no true signal
-  - A calibrated confidence interval on generalization accuracy that accounts for the full pipeline complexity
-    including feature selection
+  - An unbiased performance estimate whose distribution is statistically indistinguishable
+    from chance level under the null hypothesis of no true signal
+  - A calibrated confidence interval on generalization accuracy that accounts for
+    the full pipeline complexity including feature selection
   conflicts_with:
-  - Pipelines where feature selection is performed once on pooled data before any validation loop (non-nested
-    selection leaks information regardless of nesting depth)
-  - Extremely small sample sizes where even nested CV has high variance in the estimate (though bias remains
-    controlled)
+  - Pipelines where feature selection is performed once on pooled data before any
+    validation loop (non-nested selection leaks information regardless of nesting
+    depth)
+  - Extremely small sample sizes where even nested CV has high variance in the estimate
+    (though bias remains controlled)
 operator_card:
   operator_class: partialling_out
-  abstract_form: 'Embed every data-dependent transformation (feature selection, hyperparameter tuning)
-    strictly inside each outer validation fold so that held-out data never influences model-development
-    decisions, thereby partialling out the selection-induced optimism from the performance estimate.
+  abstract_form: 'Embed every data-dependent transformation (feature selection, hyperparameter
+    tuning) strictly inside each outer validation fold so that held-out data never
+    influences model-development decisions, thereby partialling out the selection-induced
+    optimism from the performance estimate.
 
     '
-  before_state: 'A model-development pipeline applied to a dataset where feature selection and/or hyperparameter
-    tuning are performed on the full dataset (or on a set that overlaps with validation data), producing
-    a performance estimate inflated above the true generalization level—especially when the feature-to-sample
-    ratio F/N is large.
+  before_state: 'A model-development pipeline applied to a dataset where feature selection
+    and/or hyperparameter tuning are performed on the full dataset (or on a set that
+    overlaps with validation data), producing a performance estimate inflated above
+    the true generalization level—especially when the feature-to-sample ratio F/N
+    is large.
 
     '
-  obstacle: 'Data-dependent steps (feature selection, parameter tuning) executed outside the validation
-    loop use information from the held-out portion, creating a leakage path that inflates apparent accuracy
-    above chance even when the data contains no true signal; this inflation persists even at moderate
-    sample sizes (N ≈ 1000) and is worse at small N.
+  obstacle: 'Data-dependent steps (feature selection, parameter tuning) executed outside
+    the validation loop use information from the held-out portion, creating a leakage
+    path that inflates apparent accuracy above chance even when the data contains
+    no true signal; this inflation persists even at moderate sample sizes (N ≈ 1000)
+    and is worse at small N.
 
     '
-  transformation: 'Restructure the validation loop so that the entire model-development pipeline—including
-    feature selection and hyperparameter tuning—is re-executed from scratch on each outer fold''s training
-    subset only, with the held-out fold never consulted until final scoring; this is nested cross-validation
-    with nested feature selection (not merely nested parameter tuning).
+  transformation: 'Restructure the validation loop so that the entire model-development
+    pipeline—including feature selection and hyperparameter tuning—is re-executed
+    from scratch on each outer fold''s training subset only, with the held-out fold
+    never consulted until final scoring; this is nested cross-validation with nested
+    feature selection (not merely nested parameter tuning).
 
     '
-  invariant_exploited: 'The independence of held-out data from model-development decisions: if no data-dependent
-    step touches the validation fold, the expected accuracy under the null (no true signal) equals the
-    chance level, because the selection bias—which grows with the number of candidate features F—is confined
-    to the training subset.
+  invariant_exploited: 'The independence of held-out data from model-development decisions:
+    if no data-dependent step touches the validation fold, the expected accuracy under
+    the null (no true signal) equals the chance level, because the selection bias—which
+    grows with the number of candidate features F—is confined to the training subset.
 
     '
-  cost_paid: 'Computational cost scales with K_outer × K_inner model fits (K-fold nested CV requires K_outer
-    × K_inner evaluations of the full pipeline); additionally, each outer fold trains on only (K−1)/K
-    of the data, reducing effective training size and increasing variance of the estimate; the 1/sin²(θ)
-    Frisch–Waugh–Lovell variance inflation applies when the selected features are collinear with unselected
+  cost_paid: 'Computational cost scales with K_outer × K_inner model fits (K-fold
+    nested CV requires K_outer × K_inner evaluations of the full pipeline); additionally,
+    each outer fold trains on only (K−1)/K of the data, reducing effective training
+    size and increasing variance of the estimate; the 1/sin²(θ) Frisch–Waugh–Lovell
+    variance inflation applies when the selected features are collinear with unselected
     ones, as residualization of confounded covariates amplifies estimator variance.
 
     '
   preconditions:
-  - The model-development pipeline must be decomposable into data-dependent steps (feature selection,
-    tuning) that can be re-executed on arbitrary subsets
-  - A known or estimable chance-level baseline must exist to calibrate the performance estimate
-  - The feature-to-sample ratio F/N must be documented, as it governs the magnitude of selection bias
-    in the non-nested case
+  - The model-development pipeline must be decomposable into data-dependent steps
+    (feature selection, tuning) that can be re-executed on arbitrary subsets
+  - A known or estimable chance-level baseline must exist to calibrate the performance
+    estimate
+  - The feature-to-sample ratio F/N must be documented, as it governs the magnitude
+    of selection bias in the non-nested case
   failure_modes:
-  - If feature selection is performed once on pooled data before the outer loop (non-nested), nesting
-    parameter tuning alone does not eliminate the bias—empirical accuracies remain significantly above
-    chance across nearly all sample sizes
-  - At extremely small sample sizes, even nested CV produces high-variance estimates that may be unstable,
-    though unbiased in expectation
-  - The bias magnitude depends on model complexity and class balance; results calibrated on Gaussian noise
-    with balanced classes may not transfer directly to imbalanced or highly structured data
+  - If feature selection is performed once on pooled data before the outer loop (non-nested),
+    nesting parameter tuning alone does not eliminate the bias—empirical accuracies
+    remain significantly above chance across nearly all sample sizes
+  - At extremely small sample sizes, even nested CV produces high-variance estimates
+    that may be unstable, though unbiased in expectation
+  - The bias magnitude depends on model complexity and class balance; results calibrated
+    on Gaussian noise with balanced classes may not transfer directly to imbalanced
+    or highly structured data
 sources:
 - id: PMC-6837442
   title: Machine learning algorithm validation with a limited sample size
@@ -184,6 +204,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,128 +12,148 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e38a4a7e71fb7468167817368bff3799312efb40c3d8b2357a1ad782959a13f7
-one_sentence_insight: DeLP merges logic programming with defeasible argumentation so that queries are
-  resolved by dialectical warrant comparison between competing arguments rather than by monotonic derivation
-  alone.
-the_trick: The formalism splits program rules into two tiers — strict rules (symbol ←) for sound, non-defeasible
-  knowledge and defeasible rules (symbol —<) for tentative generalizations — then builds minimal non-contradictory
-  argument structures from the defeasible tier. A warrant procedure compares contradicting arguments via
-  specificity and rule priorities, constructing finite, concordant, non-circular argumentation lines;
-  a query is warranted only when its supporting argument survives all acceptable counter-attack lines.
-counterfactual: Without the strict/defeasible rule distinction, a program containing "birds usually fly"
-  and "penguins don't fly" has no principled way to decide which conclusion to accept — every approach
-  either ignores exceptions or declares the entire program inconsistent. Without the dialectical warrant
-  procedure, there is no mechanism to detect self-defeating arguments, circular reasoning lines, or concordance
+one_sentence_insight: DeLP merges logic programming with defeasible argumentation
+  so that queries are resolved by dialectical warrant comparison between competing
+  arguments rather than by monotonic derivation alone.
+the_trick: The formalism splits program rules into two tiers — strict rules (symbol
+  ←) for sound, non-defeasible knowledge and defeasible rules (symbol —<) for tentative
+  generalizations — then builds minimal non-contradictory argument structures from
+  the defeasible tier. A warrant procedure compares contradicting arguments via specificity
+  and rule priorities, constructing finite, concordant, non-circular argumentation
+  lines; a query is warranted only when its supporting argument survives all acceptable
+  counter-attack lines.
+counterfactual: Without the strict/defeasible rule distinction, a program containing
+  "birds usually fly" and "penguins don't fly" has no principled way to decide which
+  conclusion to accept — every approach either ignores exceptions or declares the
+  entire program inconsistent. Without the dialectical warrant procedure, there is
+  no mechanism to detect self-defeating arguments, circular reasoning lines, or concordance
   violations, leading to infinite or fallacious reasoning.
 enabling_conditions:
-- Strict rules (Π) must form a non-contradictory base so that the defeasible layer can be evaluated against
-  a consistent foundation.
-- Defeasible rules (Δ) must be separable from strict rules so that arguments are built only from tentative
-  knowledge, keeping strict derivations monotonic.
-- A specificity or priority ordering must be definable between competing defeasible rules to break ties
-  when arguments contradict.
-- Argumentation lines must be constrained to be finite, concordant, and non-circular to guarantee termination
-  and soundness of the warrant procedure.
+- Strict rules (Π) must form a non-contradictory base so that the defeasible layer
+  can be evaluated against a consistent foundation.
+- Defeasible rules (Δ) must be separable from strict rules so that arguments are built
+  only from tentative knowledge, keeping strict derivations monotonic.
+- A specificity or priority ordering must be definable between competing defeasible
+  rules to break ties when arguments contradict.
+- Argumentation lines must be constrained to be finite, concordant, and non-circular
+  to guarantee termination and soundness of the warrant procedure.
 problem_structure:
-  objects: Defeasible logic programs P = (Π, Δ) where Π is a set of strict rules and facts and Δ is a
-    set of defeasible rules; arguments are minimal non-contradictory subsets A ⊆ Δ together with a defeasible
-    derivation for a literal h from Π ∪ A; argumentation lines are finite sequences of defeaters connecting
-    supporting and interfering arguments.
-  unknown: Whether a given query literal q is warranted (accepted), unwarranted (rejected), or undecided
-    under the dialectical comparison of all arguments for and against q.
-  constraints: Π must be non-contradictory. Arguments must be minimal and non-contradictory. Argumentation
-    lines must satisfy finiteness, concordance of supporting and interfering argument sets, no subargument
-    reuse, and blocking defeaters may only be overcome by proper defeaters.
-  objective: Determine warrant status of a query by constructing all arguments, identifying counter-arguments,
-    comparing them via specificity and priority, and checking whether an acceptable argumentation line
-    exists that defeats all counter-attacks.
-  regime: Finite declarative knowledge bases with mixed strict and defeasible rules, typical of multi-agent
-    reasoning under incomplete or conflicting information.
-  invariants: The strict base Π remains non-contradictory throughout. Arguments are always minimal and
-    non-contradictory by construction. Acceptable argumentation lines are always finite and concordant,
-    preventing infinite regress or circular justification.
+  objects: Defeasible logic programs P = (Π, Δ) where Π is a set of strict rules and
+    facts and Δ is a set of defeasible rules; arguments are minimal non-contradictory
+    subsets A ⊆ Δ together with a defeasible derivation for a literal h from Π ∪ A;
+    argumentation lines are finite sequences of defeaters connecting supporting and
+    interfering arguments.
+  unknown: Whether a given query literal q is warranted (accepted), unwarranted (rejected),
+    or undecided under the dialectical comparison of all arguments for and against
+    q.
+  constraints: Π must be non-contradictory. Arguments must be minimal and non-contradictory.
+    Argumentation lines must satisfy finiteness, concordance of supporting and interfering
+    argument sets, no subargument reuse, and blocking defeaters may only be overcome
+    by proper defeaters.
+  objective: Determine warrant status of a query by constructing all arguments, identifying
+    counter-arguments, comparing them via specificity and priority, and checking whether
+    an acceptable argumentation line exists that defeats all counter-attacks.
+  regime: Finite declarative knowledge bases with mixed strict and defeasible rules,
+    typical of multi-agent reasoning under incomplete or conflicting information.
+  invariants: The strict base Π remains non-contradictory throughout. Arguments are
+    always minimal and non-contradictory by construction. Acceptable argumentation
+    lines are always finite and concordant, preventing infinite regress or circular
+    justification.
 failed_attempts:
 - approach: Extended Logic Programming with strong negation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Extended Logic Programming handles strong negation but collapses to Lit (all literals)
-    when contradictory literals are derived, offering no mechanism to prefer one conclusion over another
-    and thus unable to represent defeasible reasoning at all.
+  why_it_failed: Extended Logic Programming handles strong negation but collapses
+    to Lit (all literals) when contradictory literals are derived, offering no mechanism
+    to prefer one conclusion over another and thus unable to represent defeasible
+    reasoning at all.
   span: s:008
 - approach: Nute's Defeasible Logic and standalone defeasible argumentation formalisms
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These formalisms consider defeasible reasoning but lack integration with a logic-programming
-    inference engine, so they cannot leverage the declarative programming infrastructure that DeLP provides
-    for building and comparing arguments.
+  why_it_failed: These formalisms consider defeasible reasoning but lack integration
+    with a logic-programming inference engine, so they cannot leverage the declarative
+    programming infrastructure that DeLP provides for building and comparing arguments.
   span: s:003
 - approach: Naive acceptance of literals when no rule has their negation in its head
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Naive approaches miss contradictions that arise indirectly through strict rules, leaving
-    answers unjustifiably decided because indirect conflicts are invisible without a dialectical warrant
-    procedure that traces argumentation lines.
+  why_it_failed: Naive approaches miss contradictions that arise indirectly through
+    strict rules, leaving answers unjustifiably decided because indirect conflicts
+    are invisible without a dialectical warrant procedure that traces argumentation
+    lines.
   span: s:006
 operator_interface:
   requires:
-  - A base deductive system that is non-contradictory (strict knowledge Π must be consistent)
+  - A base deductive system that is non-contradictory (strict knowledge Π must be
+    consistent)
   - A set of tentative rules (defeasible rules Δ) that may conflict with each other
-  - A specificity or priority relation defined over the tentative rules to order competing arguments
+  - A specificity or priority relation defined over the tentative rules to order competing
+    arguments
   produces:
-  - A three-valued answer (yes / no / undecided) for each query, where 'yes' means a warranted argument
-    survives all counter-attacks
-  - A finite, concordant, non-circular argumentation line certifying warrant (or its absence)
+  - A three-valued answer (yes / no / undecided) for each query, where 'yes' means
+    a warranted argument survives all counter-attacks
+  - A finite, concordant, non-circular argumentation line certifying warrant (or its
+    absence)
   conflicts_with:
   - Base strict knowledge Π is itself contradictory (system collapses to triviality)
-  - Acceptability definition of argumentation lines is changed without re-proving termination and concordance
-    properties
+  - Acceptability definition of argumentation lines is changed without re-proving
+    termination and concordance properties
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a reasoning problem over mixed strict and tentative rules to a dialectical comparison
-    of structured arguments, where warrant is determined by acceptability constraints on finite argumentation
-    lines rather than by monotonic derivation alone.
+  abstract_form: 'Reduce a reasoning problem over mixed strict and tentative rules
+    to a dialectical comparison of structured arguments, where warrant is determined
+    by acceptability constraints on finite argumentation lines rather than by monotonic
+    derivation alone.
 
     '
-  before_state: 'A knowledge base containing both non-defeasible (strict) rules and defeasible (tentative)
-    rules that may yield contradictory conclusions for the same query, with no principled mechanism to
-    prefer one conclusion over another.
+  before_state: 'A knowledge base containing both non-defeasible (strict) rules and
+    defeasible (tentative) rules that may yield contradictory conclusions for the
+    same query, with no principled mechanism to prefer one conclusion over another.
 
     '
-  obstacle: 'Monotonic inference systems cannot retract conclusions when new tentative information arrives;
-    naive contradiction detection misses conflicts arising indirectly through strict rules; circular or
-    self-defeating argumentation lines lead to infinite or fallacious reasoning.
+  obstacle: 'Monotonic inference systems cannot retract conclusions when new tentative
+    information arrives; naive contradiction detection misses conflicts arising indirectly
+    through strict rules; circular or self-defeating argumentation lines lead to infinite
+    or fallacious reasoning.
 
     '
-  transformation: '(1) Partition rules into strict (Π) and defeasible (Δ) tiers. (2) Construct minimal
-    non-contradictory argument structures from Δ for each query literal. (3) Identify counter-arguments
-    via disagreement and subargument attack. (4) Compare arguments by specificity and priority to classify
-    defeaters (proper, blocking, unrelated). (5) Build acceptable argumentation lines satisfying finiteness,
-    concordance, no-subargument-reuse, and blocking-overcome constraints. (6) Declare warrant iff a surviving
-    argumentation line exists.
+  transformation: '(1) Partition rules into strict (Π) and defeasible (Δ) tiers. (2)
+    Construct minimal non-contradictory argument structures from Δ for each query
+    literal. (3) Identify counter-arguments via disagreement and subargument attack.
+    (4) Compare arguments by specificity and priority to classify defeaters (proper,
+    blocking, unrelated). (5) Build acceptable argumentation lines satisfying finiteness,
+    concordance, no-subargument-reuse, and blocking-overcome constraints. (6) Declare
+    warrant iff a surviving argumentation line exists.
 
     '
-  invariant_exploited: 'The specificity partial order over defeasible rules provides a well-founded preference
-    relation that, combined with concordance and finiteness constraints on argumentation lines, guarantees
-    termination and prevents self-defeating cycles (Proposition 4.2).
+  invariant_exploited: 'The specificity partial order over defeasible rules provides
+    a well-founded preference relation that, combined with concordance and finiteness
+    constraints on argumentation lines, guarantees termination and prevents self-defeating
+    cycles (Proposition 4.2).
 
     '
-  cost_paid: 'Exponential worst-case argument construction (minimal non-contradictory subsets of Δ); the
-    acceptability definition is a design choice — changing it may alter formalism behavior and require
-    re-verification of termination and concordance properties.
+  cost_paid: 'Exponential worst-case argument construction (minimal non-contradictory
+    subsets of Δ); the acceptability definition is a design choice — changing it may
+    alter formalism behavior and require re-verification of termination and concordance
+    properties.
 
     '
   preconditions:
   - Strict knowledge base Π must be non-contradictory
-  - A specificity or priority relation must be definable over the defeasible rule set Δ
-  - The set of defeasible rules Δ must be finite (to guarantee minimal-subset enumeration terminates)
+  - A specificity or priority relation must be definable over the defeasible rule
+    set Δ
+  - The set of defeasible rules Δ must be finite (to guarantee minimal-subset enumeration
+    terminates)
   failure_modes:
-  - If Π is contradictory the entire system collapses to triviality (all literals derivable)
-  - Equi-specific competing arguments yield mutual blocking defeaters and an undecided answer even when
-    one conclusion is intuitively preferable
-  - Changing the acceptability definition of argumentation lines can produce different (possibly non-terminating
-    or unsound) behavior
-  - Circular argumentation lines that violate the no-subargument-reuse constraint are rejected, potentially
-    discarding valid reasoning paths
+  - If Π is contradictory the entire system collapses to triviality (all literals
+    derivable)
+  - Equi-specific competing arguments yield mutual blocking defeaters and an undecided
+    answer even when one conclusion is intuitively preferable
+  - Changing the acceptability definition of argumentation lines can produce different
+    (possibly non-terminating or unsound) behavior
+  - Circular argumentation lines that violate the no-subargument-reuse constraint
+    are rejected, potentially discarding valid reasoning paths
 sources:
 - id: W2159569510
   title: 'Defeasible logic programming: an argumentative approach'
@@ -179,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1007.3759
 kind: solved_problem
-title: 'Phonon transport in large scale carbon-based disordered materials: Implementation of an efficient
-  order-N and real-space Kubo methodology'
+title: 'Phonon transport in large scale carbon-based disordered materials: Implementation
+  of an efficient order-N and real-space Kubo methodology'
 year: 2010
 streams:
 - materials
@@ -13,117 +13,135 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 0c59c6707e2c6841389d08aeb23c7b7d59971fd2a8f2f142a2a2ed8ee2e44884
-one_sentence_insight: Propagating phonon wave packets in real space and extracting diffusion coefficients
-  avoids costly matrix inversions, enabling order-N thermal transport simulations of disordered graphene
-  nanoribbons up to 20 nm wide.
-the_trick: Replace the Green's function matrix inversions with a single real-space time-propagation of
-  a phonon wave packet initialized by one atomic displacement condition. The time-dependent diffusion
-  coefficient D(ω, t) is computed from the wave packet's mean-square displacement, and its saturation
-  value directly yields the phonon mean free path, connecting dynamics to thermal conductance without
-  ever inverting a large matrix.
-counterfactual: Without real-space time evolution, one remains confined to Green's function decimation
-  tricks whose O(N³) matrix inversion cost becomes prohibitive for lateral sizes above 10 nm, leaving
-  thermal transport of realistically-sized edge-disordered graphene nanoribbons entirely inaccessible.
+one_sentence_insight: Propagating phonon wave packets in real space and extracting
+  diffusion coefficients avoids costly matrix inversions, enabling order-N thermal
+  transport simulations of disordered graphene nanoribbons up to 20 nm wide.
+the_trick: Replace the Green's function matrix inversions with a single real-space
+  time-propagation of a phonon wave packet initialized by one atomic displacement
+  condition. The time-dependent diffusion coefficient D(ω, t) is computed from the
+  wave packet's mean-square displacement, and its saturation value directly yields
+  the phonon mean free path, connecting dynamics to thermal conductance without ever
+  inverting a large matrix.
+counterfactual: Without real-space time evolution, one remains confined to Green's
+  function decimation tricks whose O(N³) matrix inversion cost becomes prohibitive
+  for lateral sizes above 10 nm, leaving thermal transport of realistically-sized
+  edge-disordered graphene nanoribbons entirely inaccessible.
 enabling_conditions:
-- Harmonic approximation for interatomic force constants (fourth nearest neighbor force constants used)
-- Only a single initial atomic displacement condition is needed; atomic velocities need not be computed
+- Harmonic approximation for interatomic force constants (fourth nearest neighbor
+  force constants used)
+- Only a single initial atomic displacement condition is needed; atomic velocities
+  need not be computed
 - Time-propagation steps scale linearly with system size, unlike O(N³) matrix inversions
-- Validation against established Green's function results on a smaller disordered CNT(7,0) system confirms
-  correctness before scaling up
+- Validation against established Green's function results on a smaller disordered
+  CNT(7,0) system confirms correctness before scaling up
 problem_structure:
-  objects: Phonon wave packets in real space, interatomic force constant matrices (dynamical matrices),
-    atomic displacement fields, and frequency-resolved diffusion coefficients D(ω, t) in disordered carbon-based
-    lattices (graphene nanoribbons, carbon nanotubes).
-  unknown: The phonon mean free path ℓ(ω) as a function of frequency, and the resulting temperature- and
-    length-dependent thermal conductance of large-width disordered graphene nanoribbons.
-  constraints: The system must be treated within the harmonic approximation for force constants; edge
-    disorder is modeled as randomly removed carbon atoms at ribbon edges at fixed densities (10%, 15%);
-    the lattice uses fourth nearest neighbor force constants to build dynamical matrices.
-  objective: Compute frequency-resolved phonon mean free paths and thermal conductance at scales (widths
-    up to ~20 nm) that are computationally infeasible with Green's function methods, while maintaining
-    quantitative agreement with validated GF results at smaller scales.
-  regime: Large-scale, laterally wide (up to ~20 nm), disordered quasi-1D and 2D carbon-based materials
-    at the nanometer scale, where coherent phonon transport and edge-defect scattering dominate and system
-    widths exceed the ~10 nm limit of Green's function decimation methods.
-  invariants: The harmonic interatomic force constants are fixed throughout the simulation; the total
-    number of atoms N sets the linear scaling; the initial displacement condition uniquely determines
-    the wave packet evolution; the diffusion coefficient saturation value is a frequency-resolved invariant
-    encoding the mean free path.
+  objects: Phonon wave packets in real space, interatomic force constant matrices
+    (dynamical matrices), atomic displacement fields, and frequency-resolved diffusion
+    coefficients D(ω, t) in disordered carbon-based lattices (graphene nanoribbons,
+    carbon nanotubes).
+  unknown: The phonon mean free path ℓ(ω) as a function of frequency, and the resulting
+    temperature- and length-dependent thermal conductance of large-width disordered
+    graphene nanoribbons.
+  constraints: The system must be treated within the harmonic approximation for force
+    constants; edge disorder is modeled as randomly removed carbon atoms at ribbon
+    edges at fixed densities (10%, 15%); the lattice uses fourth nearest neighbor
+    force constants to build dynamical matrices.
+  objective: Compute frequency-resolved phonon mean free paths and thermal conductance
+    at scales (widths up to ~20 nm) that are computationally infeasible with Green's
+    function methods, while maintaining quantitative agreement with validated GF results
+    at smaller scales.
+  regime: Large-scale, laterally wide (up to ~20 nm), disordered quasi-1D and 2D carbon-based
+    materials at the nanometer scale, where coherent phonon transport and edge-defect
+    scattering dominate and system widths exceed the ~10 nm limit of Green's function
+    decimation methods.
+  invariants: The harmonic interatomic force constants are fixed throughout the simulation;
+    the total number of atoms N sets the linear scaling; the initial displacement
+    condition uniquely determines the wave packet evolution; the diffusion coefficient
+    saturation value is a frequency-resolved invariant encoding the mean free path.
 failed_attempts:
-- approach: Green's function (GF) formalism with decimation procedure for elongating system length
+- approach: Green's function (GF) formalism with decimation procedure for elongating
+    system length
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: GF methods require matrix inversions whose O(N³) computational cost scales poorly with
-    system width, making lateral sizes above 10 nm prohibitive despite the decimation trick allowing easy
-    upscaling along the transport direction.
+  why_it_failed: GF methods require matrix inversions whose O(N³) computational cost
+    scales poorly with system width, making lateral sizes above 10 nm prohibitive
+    despite the decimation trick allowing easy upscaling along the transport direction.
   span: s:004
 operator_interface:
   requires:
-  - A harmonic (or quasi-harmonic) dynamical matrix encoding interatomic force constants up to some finite
-    neighbor cutoff
+  - A harmonic (or quasi-harmonic) dynamical matrix encoding interatomic force constants
+    up to some finite neighbor cutoff
   - A real-space lattice or network topology with localized initial displacement condition
-  - System size large enough that O(N^3) matrix inversion is the dominant bottleneck (i.e., N >> 1)
+  - System size large enough that O(N^3) matrix inversion is the dominant bottleneck
+    (i.e., N >> 1)
   produces:
-  - Frequency-resolved mean free paths ℓ(ω) extracted from saturation of the time-dependent diffusion
-    coefficient
-  - Temperature- and length-dependent thermal conductance computable from the MFP spectrum
-  - Transport regime classification (ballistic / diffusive / localized) per frequency channel
+  - Frequency-resolved mean free paths ℓ(ω) extracted from saturation of the time-dependent
+    diffusion coefficient
+  - Temperature- and length-dependent thermal conductance computable from the MFP
+    spectrum
+  - Transport regime classification (ballistic / diffusive / localized) per frequency
+    channel
   conflicts_with:
   - Strongly anharmonic systems where harmonic force constants are inadequate
-  - Extremely strong disorder where localization lengths fall below the wave-packet initial width, preventing
-    clean saturation measurement
+  - Extremely strong disorder where localization lengths fall below the wave-packet
+    initial width, preventing clean saturation measurement
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Replace an O(N³) global matrix-inversion solver for transport coefficients with an O(N)
-    real-space time-propagation of a single localized initial condition, extracting transport exponents
-    from the asymptotic saturation of a time-dependent diffusion coefficient.
+  abstract_form: 'Replace an O(N³) global matrix-inversion solver for transport coefficients
+    with an O(N) real-space time-propagation of a single localized initial condition,
+    extracting transport exponents from the asymptotic saturation of a time-dependent
+    diffusion coefficient.
 
     '
-  before_state: 'A large disordered system whose transport coefficients must be computed via a method
-    requiring full matrix inversion at each frequency, making lateral or spatial extent beyond a hard
-    cutoff computationally infeasible.
+  before_state: 'A large disordered system whose transport coefficients must be computed
+    via a method requiring full matrix inversion at each frequency, making lateral
+    or spatial extent beyond a hard cutoff computationally infeasible.
 
     '
-  obstacle: 'The O(N³) scaling of dense matrix inversion in Green''s-function-type solvers creates a hard
-    size ceiling; for systems whose physically relevant scale exceeds this ceiling, transport properties
-    are entirely inaccessible by the existing method.
+  obstacle: 'The O(N³) scaling of dense matrix inversion in Green''s-function-type
+    solvers creates a hard size ceiling; for systems whose physically relevant scale
+    exceeds this ceiling, transport properties are entirely inaccessible by the existing
+    method.
 
     '
-  transformation: '(1) Initialize a single localized wave-packet displacement field. (2) Propagate forward
-    in time via Hamiltonian dynamics (order-N per step). (3) Compute the frequency-resolved mean-square
-    displacement ⟨Δx²(ω,t)⟩. (4) Differentiate to obtain D(ω,t). (5) Read off the saturation value D_∞(ω)
-    and convert to mean free path via the kinetic relation ℓ = 2D_∞/v.
+  transformation: '(1) Initialize a single localized wave-packet displacement field.
+    (2) Propagate forward in time via Hamiltonian dynamics (order-N per step). (3)
+    Compute the frequency-resolved mean-square displacement ⟨Δx²(ω,t)⟩. (4) Differentiate
+    to obtain D(ω,t). (5) Read off the saturation value D_∞(ω) and convert to mean
+    free path via the kinetic relation ℓ = 2D_∞/v.
 
     '
-  invariant_exploited: 'The Einstein relation linking long-time diffusion to scattering rates: in the
-    diffusive regime, D_∞ = v²/(2γ) is invariant under the specific disorder configuration, so a single
-    propagation per frequency suffices to extract the transport mean free path without ensemble averaging
-    over inversions.
+  invariant_exploited: 'The Einstein relation linking long-time diffusion to scattering
+    rates: in the diffusive regime, D_∞ = v²/(2γ) is invariant under the specific
+    disorder configuration, so a single propagation per frequency suffices to extract
+    the transport mean free path without ensemble averaging over inversions.
 
     '
-  cost_paid: '(a) Harmonic approximation for interatomic force constants (anharmonic scattering must be
-    added perturbatively or via separate treatment). (b) Sufficiently long propagation time to reach the
-    saturation plateau of D(ω,t), requiring temporal resolution proportional to the longest mean free
-    path. (c) Finite-size effects if the propagation box is smaller than the saturation length.
+  cost_paid: '(a) Harmonic approximation for interatomic force constants (anharmonic
+    scattering must be added perturbatively or via separate treatment). (b) Sufficiently
+    long propagation time to reach the saturation plateau of D(ω,t), requiring temporal
+    resolution proportional to the longest mean free path. (c) Finite-size effects
+    if the propagation box is smaller than the saturation length.
 
     '
   preconditions:
-  - Interatomic (or inter-site) force constants available up to a finite neighbor shell, yielding a sparse
-    or banded dynamical matrix
+  - Interatomic (or inter-site) force constants available up to a finite neighbor
+    shell, yielding a sparse or banded dynamical matrix
   - A well-defined group velocity v for each frequency channel to convert D_∞ to ℓ
-  - System disorder strong enough to produce finite (non-divergent) mean free paths, ensuring D(ω,t) saturates
-    rather than growing indefinitely
+  - System disorder strong enough to produce finite (non-divergent) mean free paths,
+    ensuring D(ω,t) saturates rather than growing indefinitely
   failure_modes:
-  - In strongly anharmonic regimes the harmonic dynamical matrix is insufficient and the extracted MFPs
-    are systematically biased
-  - When disorder is so strong that the localization length is shorter than the initial wave-packet width,
-    D(ω,t) never reaches a clean diffusive plateau and the saturation extraction fails
-  - For purely ballistic systems (no scattering), D(ω,t) grows linearly without saturation, so the kinetic
-    relation ℓ = 2D_∞/v is undefined
+  - In strongly anharmonic regimes the harmonic dynamical matrix is insufficient and
+    the extracted MFPs are systematically biased
+  - When disorder is so strong that the localization length is shorter than the initial
+    wave-packet width, D(ω,t) never reaches a clean diffusive plateau and the saturation
+    extraction fails
+  - For purely ballistic systems (no scattering), D(ω,t) grows linearly without saturation,
+    so the kinetic relation ℓ = 2D_∞/v is undefined
 sources:
 - id: ARXIV-1007.3759
-  title: 'Phonon transport in large scale carbon-based disordered materials: Implementation of an efficient
-    order-N and real-space Kubo methodology'
+  title: 'Phonon transport in large scale carbon-based disordered materials: Implementation
+    of an efficient order-N and real-space Kubo methodology'
   url: https://arxiv.org/abs/1007.3759
 solves:
 - P-phonon-transport-in-large-scale-carbon-based-disordered-
@@ -166,6 +184,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,144 +12,168 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: ed80f9ba89a03dab44d6a7e6c391ea3a6a41777981b2ce37805f96158bd3f059
-one_sentence_insight: A fixed finite element mesh can model arbitrarily growing cracks without remeshing
-  by enriching the displacement approximation with a discontinuous jump function and near-tip asymptotic
-  fields.
-the_trick: The crack is represented as a geometric entity completely independent of the mesh; nodes whose
-  supports are cut by the crack receive a Haar step function H(x) that equals +1 on one face and −1 on
-  the other, while nodes whose supports contain a crack tip receive four near-tip asymptotic functions
-  capturing the singular stress field. This exploits the partition of unity property of finite element
-  shape functions so that the enriched approximation remains conforming while the crack geometry is encoded
-  entirely in the enrichment, not the mesh topology.
-counterfactual: Without this enrichment, modelling a moving discontinuity requires the mesh to be updated
-  to match the crack geometry at every growth increment, making fatigue crack growth in complex geometries
-  like engine blocks prohibitively expensive and error-prone. Standard continuous shape functions simply
-  cannot represent a displacement jump across an arbitrary crack path without explicit mesh conformity.
+one_sentence_insight: A fixed finite element mesh can model arbitrarily growing cracks
+  without remeshing by enriching the displacement approximation with a discontinuous
+  jump function and near-tip asymptotic fields.
+the_trick: The crack is represented as a geometric entity completely independent of
+  the mesh; nodes whose supports are cut by the crack receive a Haar step function
+  H(x) that equals +1 on one face and −1 on the other, while nodes whose supports
+  contain a crack tip receive four near-tip asymptotic functions capturing the singular
+  stress field. This exploits the partition of unity property of finite element shape
+  functions so that the enriched approximation remains conforming while the crack
+  geometry is encoded entirely in the enrichment, not the mesh topology.
+counterfactual: Without this enrichment, modelling a moving discontinuity requires
+  the mesh to be updated to match the crack geometry at every growth increment, making
+  fatigue crack growth in complex geometries like engine blocks prohibitively expensive
+  and error-prone. Standard continuous shape functions simply cannot represent a displacement
+  jump across an arbitrary crack path without explicit mesh conformity.
 enabling_conditions:
-- Partition of unity property of finite element shape functions (Melenk & Babuška) allowing arbitrary
-  enrichment functions to be multiplied by standard shape functions
-- Linear elastic fracture mechanics framework providing known near-tip asymptotic fields in polar coordinates
-- Accurate sub-element quadrature via subdivision of cut elements into subpolygons on each side of the
-  discontinuity
-- Domain-form interaction integral for extracting stress intensity factors without requiring mesh-aligned
-  crack-tip elements
+- Partition of unity property of finite element shape functions (Melenk & Babuška)
+  allowing arbitrary enrichment functions to be multiplied by standard shape functions
+- Linear elastic fracture mechanics framework providing known near-tip asymptotic
+  fields in polar coordinates
+- Accurate sub-element quadrature via subdivision of cut elements into subpolygons
+  on each side of the discontinuity
+- Domain-form interaction integral for extracting stress intensity factors without
+  requiring mesh-aligned crack-tip elements
 problem_structure:
-  objects: A two-dimensional linear elastic domain discretized by a fixed mesh of quadrilateral or triangular
-    finite elements, with an embedded crack represented as a geometric line discontinuity Γ_c that may
-    cut through arbitrary elements at arbitrary angles, plus crack-tip singular fields in local polar
-    coordinates (r, θ).
-  unknown: The displacement field u_h(x) enriched with discontinuous jump and near-tip asymptotic contributions,
-    and the stress intensity factors K_I and K_II at the crack tip governing growth direction and rate.
-  constraints: The mesh topology is fixed and never modified; the displacement approximation must satisfy
-    the partition of unity; the weak form of equilibrium must be integrated over elements cut by the crack
-    using subdivided subpolygons; the crack faces must be traction-free.
-  objective: Compute accurate stress intensity factors and predict crack growth direction and increment
-    on a fixed mesh, enabling simulation of arbitrary crack paths through complex geometries without remeshing.
-  regime: Two-dimensional linear elastic fracture mechanics with moderate crack growth increments relative
-    to element size; the method assumes small-scale yielding so that the K-dominant near-tip field is
-    valid within a few element lengths of the crack tip.
-  invariants: The mesh connectivity and node positions remain unchanged throughout crack propagation;
-    the partition of unity of the shape functions is preserved; the enriched degrees of freedom (jump
-    magnitudes b_j and tip coefficients c_k^l) evolve but the underlying approximation space structure
-    is fixed.
+  objects: A two-dimensional linear elastic domain discretized by a fixed mesh of
+    quadrilateral or triangular finite elements, with an embedded crack represented
+    as a geometric line discontinuity Γ_c that may cut through arbitrary elements
+    at arbitrary angles, plus crack-tip singular fields in local polar coordinates
+    (r, θ).
+  unknown: The displacement field u_h(x) enriched with discontinuous jump and near-tip
+    asymptotic contributions, and the stress intensity factors K_I and K_II at the
+    crack tip governing growth direction and rate.
+  constraints: The mesh topology is fixed and never modified; the displacement approximation
+    must satisfy the partition of unity; the weak form of equilibrium must be integrated
+    over elements cut by the crack using subdivided subpolygons; the crack faces must
+    be traction-free.
+  objective: Compute accurate stress intensity factors and predict crack growth direction
+    and increment on a fixed mesh, enabling simulation of arbitrary crack paths through
+    complex geometries without remeshing.
+  regime: Two-dimensional linear elastic fracture mechanics with moderate crack growth
+    increments relative to element size; the method assumes small-scale yielding so
+    that the K-dominant near-tip field is valid within a few element lengths of the
+    crack tip.
+  invariants: The mesh connectivity and node positions remain unchanged throughout
+    crack propagation; the partition of unity of the shape functions is preserved;
+    the enriched degrees of freedom (jump magnitudes b_j and tip coefficients c_k^l)
+    evolve but the underlying approximation space structure is fixed.
 failed_attempts:
-- approach: Belytschko and Black's near-tip asymptotic enrichment with a mapping of the discontinuous
-    near-tip field for curved cracks
+- approach: Belytschko and Black's near-tip asymptotic enrichment with a mapping of
+    the discontinuous near-tip field for curved cracks
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The approach relied on a mapping of the discontinuous near-tip field for curved cracks,
-    which was less elegant and harder to generalize to arbitrary crack paths through arbitrary meshes
-    without remeshing.
+  why_it_failed: The approach relied on a mapping of the discontinuous near-tip field
+    for curved cracks, which was less elegant and harder to generalize to arbitrary
+    crack paths through arbitrary meshes without remeshing.
   span: s:019
-- approach: Oliver's step functions introduced into the displacement field via a multi-field approach
-    with an assumed strain field at the element level
+- approach: Oliver's step functions introduced into the displacement field via a multi-field
+    approach with an assumed strain field at the element level
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Oliver treated effects at the element level via a multi-field approach with an assumed
-    strain field rather than maintaining a global displacement field, which did not cleanly separate the
-    crack geometry from the mesh in a way that allowed arbitrary crack paths through arbitrary meshes
-    without remeshing.
+  why_it_failed: Oliver treated effects at the element level via a multi-field approach
+    with an assumed strain field rather than maintaining a global displacement field,
+    which did not cleanly separate the crack geometry from the mesh in a way that
+    allowed arbitrary crack paths through arbitrary meshes without remeshing.
   span: s:003
-- approach: Standard finite element method with continuous shape functions requiring mesh conformity to
-    crack geometry
+- approach: Standard finite element method with continuous shape functions requiring
+    mesh conformity to crack geometry
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Standard finite element shape functions are continuous across element boundaries, making
-    them incapable of representing the displacement jump across crack faces without explicitly conforming
-    the mesh to the crack geometry, which demands remeshing at every growth increment.
+  why_it_failed: Standard finite element shape functions are continuous across element
+    boundaries, making them incapable of representing the displacement jump across
+    crack faces without explicitly conforming the mesh to the crack geometry, which
+    demands remeshing at every growth increment.
   span: s:002
 operator_interface:
   requires:
   - A fixed background partition-of-unity (mesh) whose supports tile the domain
-  - A known or evolving geometric locus of discontinuity (curve/surface) and singular points (tips)
+  - A known or evolving geometric locus of discontinuity (curve/surface) and singular
+    points (tips)
   - A known analytical near-singular basis for the field at the singular points
   - A variational (weak-form) formulation amenable to enriched trial/test spaces
   produces:
-  - A continuous global approximation space that represents arbitrary internal discontinuities and near-tip
-    singularities without mesh modification
-  - Accurate extraction of singular-field intensity factors (e.g. stress intensity factors) on a fixed
-    mesh
-  - A representation where the discontinuity geometry is a purely geometric descriptor independent of
-    the discretization
+  - A continuous global approximation space that represents arbitrary internal discontinuities
+    and near-tip singularities without mesh modification
+  - Accurate extraction of singular-field intensity factors (e.g. stress intensity
+    factors) on a fixed mesh
+  - A representation where the discontinuity geometry is a purely geometric descriptor
+    independent of the discretization
   conflicts_with:
   - Problems where the near-singular asymptotic field is unknown or non-analytical
-  - Strongly nonlinear bulk constitutive laws where the enriched basis does not capture the nonlinearity
-  - Cases where multiple discontinuities intersect or coalesce within a single element support, causing
-    linear dependence of enriched DOFs
+  - Strongly nonlinear bulk constitutive laws where the enriched basis does not capture
+    the nonlinearity
+  - Cases where multiple discontinuities intersect or coalesce within a single element
+    support, causing linear dependence of enriched DOFs
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: partition_of_unity_enrichment
   dimension_preserving: false
   bijective: false
-  abstract_form: 'Enrich a fixed partition-of-unity approximation space with locally supported discontinuous
-    and near-singular basis functions, so that the representation of a moving internal boundary and its
-    singular tips is decoupled from the underlying discretization.
+  abstract_form: 'Enrich a fixed partition-of-unity approximation space with locally
+    supported discontinuous and near-singular basis functions, so that the representation
+    of a moving internal boundary and its singular tips is decoupled from the underlying
+    discretization.
 
     '
-  before_state: 'A continuous approximation space (e.g. standard finite element shape functions) defined
-    on a fixed mesh, where the trial space cannot represent a displacement jump across an internal surface
-    or capture a near-tip singular field, requiring the mesh to be conformed to the geometry of the discontinuity
-    at every evolution step.
+  before_state: 'A continuous approximation space (e.g. standard finite element shape
+    functions) defined on a fixed mesh, where the trial space cannot represent a displacement
+    jump across an internal surface or capture a near-tip singular field, requiring
+    the mesh to be conformed to the geometry of the discontinuity at every evolution
+    step.
 
     '
-  obstacle: 'The admissible function space is constrained to be continuous across element boundaries,
-    making it impossible to represent an arbitrary internal discontinuity or a near-singular field without
-    explicitly remeshing to align element edges with the discontinuity geometry at each increment.
+  obstacle: 'The admissible function space is constrained to be continuous across
+    element boundaries, making it impossible to represent an arbitrary internal discontinuity
+    or a near-singular field without explicitly remeshing to align element edges with
+    the discontinuity geometry at each increment.
 
     '
-  transformation: 'Augment the standard partition-of-unity basis {S_i} with (1) a signed step function
-    H(x) attached to nodes whose supports are cut by the discontinuity locus, and (2) a set of known near-singular
-    asymptotic functions {F_l} attached to nodes whose supports contain a singular point, yielding an
-    enriched space u_h = Σ u_i S_i + Σ b_j S_j H(x) + Σ S_k Σ c_k^l F_l(x) that spans both the continuous
+  transformation: 'Augment the standard partition-of-unity basis {S_i} with (1) a
+    signed step function H(x) attached to nodes whose supports are cut by the discontinuity
+    locus, and (2) a set of known near-singular asymptotic functions {F_l} attached
+    to nodes whose supports contain a singular point, yielding an enriched space u_h
+    = Σ u_i S_i + Σ b_j S_j H(x) + Σ S_k Σ c_k^l F_l(x) that spans both the continuous
     and the discontinuous/singular parts of the solution.
 
     '
-  invariant_exploited: 'The partition-of-unity property of the underlying basis (Σ S_i = 1 on the support)
-    guarantees that multiplying any enrichment function by a shape function still yields a valid approximation,
-    so the enriched functions inherit the approximation power of the mesh without modifying it; the jump
-    function H(x) is a Haar-type step that is exactly discontinuous across the locus, preserving the strong
-    form of the discontinuity.
+  invariant_exploited: 'The partition-of-unity property of the underlying basis (Σ
+    S_i = 1 on the support) guarantees that multiplying any enrichment function by
+    a shape function still yields a valid approximation, so the enriched functions
+    inherit the approximation power of the mesh without modifying it; the jump function
+    H(x) is a Haar-type step that is exactly discontinuous across the locus, preserving
+    the strong form of the discontinuity.
 
     '
-  cost_paid: 'Additional degrees of freedom at each enriched node (1 extra DOF per jump-enriched node,
-    4 extra DOFs per tip-enriched node); sub-element subdivision of cut elements for accurate quadrature;
-    the enriched stiffness matrix loses sparsity pattern uniformity and becomes problem-dependent; the
-    method assumes the near-singular asymptotic form is known analytically.
+  cost_paid: 'Additional degrees of freedom at each enriched node (1 extra DOF per
+    jump-enriched node, 4 extra DOFs per tip-enriched node); sub-element subdivision
+    of cut elements for accurate quadrature; the enriched stiffness matrix loses sparsity
+    pattern uniformity and becomes problem-dependent; the method assumes the near-singular
+    asymptotic form is known analytically.
 
     '
   preconditions:
-  - A partition-of-unity basis (mesh) exists on the domain and remains fixed throughout the evolution
-  - The discontinuity locus (curve or surface) can be described geometrically independent of the mesh
-  - The near-singular asymptotic field at singular points is known in closed analytical form
-  - The bulk problem admits a weak (variational) formulation compatible with enriched trial and test functions
+  - A partition-of-unity basis (mesh) exists on the domain and remains fixed throughout
+    the evolution
+  - The discontinuity locus (curve or surface) can be described geometrically independent
+    of the mesh
+  - The near-singular asymptotic field at singular points is known in closed analytical
+    form
+  - The bulk problem admits a weak (variational) formulation compatible with enriched
+    trial and test functions
   failure_modes:
-  - If the near-singular asymptotic field is unknown or non-analytical, the tip enrichment cannot be constructed
-  - When multiple discontinuities intersect or coalesce within a single element support, the enriched
-    DOFs become linearly dependent, requiring additional constraints or blending
-  - In strongly nonlinear bulk regimes, the enriched basis captures only the discontinuity and singularity
-    but not the nonlinear bulk response, limiting accuracy
-  - The method is restricted to problems where the discontinuity is representable as a sharp (co-dimension-one)
-    interface; diffuse or thick-interface processes are not captured without further enrichment
+  - If the near-singular asymptotic field is unknown or non-analytical, the tip enrichment
+    cannot be constructed
+  - When multiple discontinuities intersect or coalesce within a single element support,
+    the enriched DOFs become linearly dependent, requiring additional constraints
+    or blending
+  - In strongly nonlinear bulk regimes, the enriched basis captures only the discontinuity
+    and singularity but not the nonlinear bulk response, limiting accuracy
+  - The method is restricted to problems where the discontinuity is representable
+    as a sharp (co-dimension-one) interface; diffuse or thick-interface processes
+    are not captured without further enrichment
 sources:
 - id: W2142596047
   title: A finite element method for crack growth without remeshing
@@ -193,6 +217,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

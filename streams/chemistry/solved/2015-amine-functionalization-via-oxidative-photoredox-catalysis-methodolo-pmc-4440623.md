@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4440623
 kind: solved_problem
-title: 'Amine Functionalization via Oxidative Photoredox Catalysis: Methodology Development and Complex
-  Molecule Synthesis'
+title: 'Amine Functionalization via Oxidative Photoredox Catalysis: Methodology Development
+  and Complex Molecule Synthesis'
 year: 2015
 streams:
 - chemistry
@@ -13,145 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: c97ea9b34c65755629190fc5947283b6493f50cb4a832040bc2ab8846d2cbe78
-one_sentence_insight: Single-electron oxidation of a tertiary amine weakens its α-C–H bond to ~42 kcal/mol,
-  generating α-amino radicals and iminium ions that can be intercepted by nucleophiles to forge C–C and
-  C–N bonds under visible-light photoredox.
-the_trick: Rational tuning of the amine additive—switching from good H-atom donors like Hünig's base to
-  poorer ones like triethylamine—suppresses undesired hydrodehalogenation and steers reactivity toward
-  productive radical addition or controlled substrate oxidation. Replacing aerobic oxidation with BrCCl₃
-  as terminal oxidant enables a chain-propagation mechanism that accelerates reactions from 10–18 hours
-  to 3 hours and eliminates aerobic byproducts. Flow chemistry implementation further compresses residence
-  time to 0.5 minutes, yielding a 70-fold throughput increase over batch.
-counterfactual: Without controlling amine C–H donicity, the radical cation's α-C–H abstraction dominates,
-  producing hydrodehalogenated byproducts or acetaldehyde-incorporated side products instead of the desired
-  C–C bond. Under aerobic conditions, slow oxidation kinetics allow α-amino radical intermediates to dimerize
-  or cyclize into endocyclic amides and dimers.
+one_sentence_insight: Single-electron oxidation of a tertiary amine weakens its α-C–H
+  bond to ~42 kcal/mol, generating α-amino radicals and iminium ions that can be intercepted
+  by nucleophiles to forge C–C and C–N bonds under visible-light photoredox.
+the_trick: Rational tuning of the amine additive—switching from good H-atom donors
+  like Hünig's base to poorer ones like triethylamine—suppresses undesired hydrodehalogenation
+  and steers reactivity toward productive radical addition or controlled substrate
+  oxidation. Replacing aerobic oxidation with BrCCl₃ as terminal oxidant enables a
+  chain-propagation mechanism that accelerates reactions from 10–18 hours to 3 hours
+  and eliminates aerobic byproducts. Flow chemistry implementation further compresses
+  residence time to 0.5 minutes, yielding a 70-fold throughput increase over batch.
+counterfactual: Without controlling amine C–H donicity, the radical cation's α-C–H
+  abstraction dominates, producing hydrodehalogenated byproducts or acetaldehyde-incorporated
+  side products instead of the desired C–C bond. Under aerobic conditions, slow oxidation
+  kinetics allow α-amino radical intermediates to dimerize or cyclize into endocyclic
+  amides and dimers.
 enabling_conditions:
-- Tertiary amine with tunable α-C–H bond dissociation energy (~42 kcal/mol upon one-electron oxidation)
-- Visible-light photocatalyst (Ru(bpy)₃²⁺) with accessible reductive quenching by amine
-- BrCCl₃ as chain-propagating terminal oxidant enabling anaerobic C–H abstraction and radical oxidation
+- Tertiary amine with tunable α-C–H bond dissociation energy (~42 kcal/mol upon one-electron
+  oxidation)
+- Visible-light photocatalyst (Ru(bpy)₃²⁺) with accessible reductive quenching by
+  amine
+- BrCCl₃ as chain-propagating terminal oxidant enabling anaerobic C–H abstraction
+  and radical oxidation
 - Continuous-flow photoreactor geometry for short residence times and scalable throughput
-- N-aryl tetrahydroisoquinoline scaffold providing favorable regioselectivity for C–H functionalization
+- N-aryl tetrahydroisoquinoline scaffold providing favorable regioselectivity for
+  C–H functionalization
 problem_structure:
-  objects: Tertiary amine substrates bearing α-C–H bonds, photocatalyst (Ru(bpy)₃²⁺), amine radical cation
-    intermediates, α-amino radicals, iminium ions, and nucleophilic coupling partners.
-  unknown: 'Selective C–H functionalization map: which α-C–H bond is activated, which nucleophile is coupled,
-    and under what conditions the desired C–C or C–N bond forms without competing decay pathways.'
-  constraints: The amine radical cation's α-C–H bond is weakened to ~42 kcal/mol and dramatically acidified,
-    making H-atom transfer and deprotonation kinetically competitive with desired bond-forming steps.
-    Multiple competing decay pathways (hydrodehalogenation, β-scission, dimerization) must be suppressed
-    simultaneously.
-  objective: Maximize yield and selectivity of desired C–C or C–N bond formation while minimizing byproduct
-    formation from competing radical cation decay pathways.
-  regime: Mild visible-light photoredox conditions (room temperature, ambient pressure) with stoichiometric
-    amine oxidant; applicable to complex molecule synthesis where late-stage C–H functionalization is
-    required.
-  invariants: 'The α-C–H bond weakening upon one-electron oxidation is thermodynamically fixed (~42 kcal/mol).
-    The chain-propagation stoichiometry of BrCCl₃ oxidation is conserved: one substrate C–H consumed,
-    one BrCCl₃ consumed, one iminium formed, one chloroform and one bromide produced, with •CCl₃ acting
-    catalytically.'
+  objects: Tertiary amine substrates bearing α-C–H bonds, photocatalyst (Ru(bpy)₃²⁺),
+    amine radical cation intermediates, α-amino radicals, iminium ions, and nucleophilic
+    coupling partners.
+  unknown: 'Selective C–H functionalization map: which α-C–H bond is activated, which
+    nucleophile is coupled, and under what conditions the desired C–C or C–N bond
+    forms without competing decay pathways.'
+  constraints: The amine radical cation's α-C–H bond is weakened to ~42 kcal/mol and
+    dramatically acidified, making H-atom transfer and deprotonation kinetically competitive
+    with desired bond-forming steps. Multiple competing decay pathways (hydrodehalogenation,
+    β-scission, dimerization) must be suppressed simultaneously.
+  objective: Maximize yield and selectivity of desired C–C or C–N bond formation while
+    minimizing byproduct formation from competing radical cation decay pathways.
+  regime: Mild visible-light photoredox conditions (room temperature, ambient pressure)
+    with stoichiometric amine oxidant; applicable to complex molecule synthesis where
+    late-stage C–H functionalization is required.
+  invariants: 'The α-C–H bond weakening upon one-electron oxidation is thermodynamically
+    fixed (~42 kcal/mol). The chain-propagation stoichiometry of BrCCl₃ oxidation
+    is conserved: one substrate C–H consumed, one BrCCl₃ consumed, one iminium formed,
+    one chloroform and one bromide produced, with •CCl₃ acting catalytically.'
 failed_attempts:
-- approach: Hünig's base (diisopropylethylamine) as reductive quencher for intramolecular radical malonation
-    of heterocycles
+- approach: Hünig's base (diisopropylethylamine) as reductive quencher for intramolecular
+    radical malonation of heterocycles
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The branched Hünig's base is an efficient H-atom donor, so significant hydrodehalogenation
-    byproduct formed instead of the targeted C–C bond, because the amine radical cation's weakened α-C–H
-    bond made H-atom transfer kinetically competitive with the desired radical addition step.
+  why_it_failed: The branched Hünig's base is an efficient H-atom donor, so significant
+    hydrodehalogenation byproduct formed instead of the targeted C–C bond, because
+    the amine radical cation's weakened α-C–H bond made H-atom transfer kinetically
+    competitive with the desired radical addition step.
   span: s:014
 - approach: Triethylamine substitution to reduce hydrodehalogenation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: 'Although triethylamine reduced hydrodehalogenation, it introduced a new competing pathway:
-    acetaldehyde-incorporated product appeared in 20% yield, arising from iminium formation via α-C–H
-    abstraction or sequential deprotonation–oxidation of the triethylamminium radical cation.'
+  why_it_failed: 'Although triethylamine reduced hydrodehalogenation, it introduced
+    a new competing pathway: acetaldehyde-incorporated product appeared in 20% yield,
+    arising from iminium formation via α-C–H abstraction or sequential deprotonation–oxidation
+    of the triethylamminium radical cation.'
   span: s:016
 - approach: Aerobic oxidation conditions for substrate C–H functionalization
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Aerobic conditions were slow (10–18 hours) and produced byproducts including endocyclic
-    amide and dimer, both presumably from α-amino radical intermediates that underwent undesired coupling
-    or cyclization before the desired oxidation could complete.
+  why_it_failed: Aerobic conditions were slow (10–18 hours) and produced byproducts
+    including endocyclic amide and dimer, both presumably from α-amino radical intermediates
+    that underwent undesired coupling or cyclization before the desired oxidation
+    could complete.
   span: s:021
 operator_interface:
   requires:
-  - A substrate bearing a C–H bond adjacent to a heteroatom whose radical cation is thermodynamically
-    accessible at the photocatalyst's excited-state oxidation potential
-  - A tunable sacrificial reductant or chain-transfer agent whose H-atom donicity can be matched to suppress
-    competing decay pathways
-  - A nucleophile with sufficient reactivity to trap the electrophilic cationic intermediate faster than
-    its decomposition
+  - A substrate bearing a C–H bond adjacent to a heteroatom whose radical cation is
+    thermodynamically accessible at the photocatalyst's excited-state oxidation potential
+  - A tunable sacrificial reductant or chain-transfer agent whose H-atom donicity
+    can be matched to suppress competing decay pathways
+  - A nucleophile with sufficient reactivity to trap the electrophilic cationic intermediate
+    faster than its decomposition
   produces:
-  - A new C–C or C–N bond formed selectively at the α-position of the activated heteroatom-bearing substrate
-  - A catalytically regenerated radical species enabling chain propagation with stoichiometric turnover
-    of the oxidant
+  - A new C–C or C–N bond formed selectively at the α-position of the activated heteroatom-bearing
+    substrate
+  - A catalytically regenerated radical species enabling chain propagation with stoichiometric
+    turnover of the oxidant
   conflicts_with:
-  - Substrates lacking an α-C–H bond adjacent to the oxidized heteroatom (no radical or iminium intermediate
-    accessible)
-  - Nucleophiles too weak or sterically hindered to intercept the short-lived cationic intermediate before
-    decomposition
-  - Sacrificial reductants whose α-C–H BDE is too low, causing dominant H-atom transfer to quench the
-    desired pathway
+  - Substrates lacking an α-C–H bond adjacent to the oxidized heteroatom (no radical
+    or iminium intermediate accessible)
+  - Nucleophiles too weak or sterically hindered to intercept the short-lived cationic
+    intermediate before decomposition
+  - Sacrificial reductants whose α-C–H BDE is too low, causing dominant H-atom transfer
+    to quench the desired pathway
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Selective single-electron oxidation of a stable ground-state molecule generates a radical
-    cation whose weakened α-C–H bond and enhanced acidity funnel multiple distinct bond-forming outcomes
-    (radical addition, cationic electrophilic substitution, chain-propagative oxidation) through a single
-    activated intermediate, reducing diverse functionalization problems to the common sub-problem of intercepting
+  abstract_form: 'Selective single-electron oxidation of a stable ground-state molecule
+    generates a radical cation whose weakened α-C–H bond and enhanced acidity funnel
+    multiple distinct bond-forming outcomes (radical addition, cationic electrophilic
+    substitution, chain-propagative oxidation) through a single activated intermediate,
+    reducing diverse functionalization problems to the common sub-problem of intercepting
     that intermediate with an appropriately matched trap.
 
     '
-  before_state: 'A kinetically inert ground-state molecule with strong adjacent C–H bonds (BDE > 90 kcal/mol)
-    and no accessible electrophilic or radical character at the target position; the molecule is unreactive
-    toward nucleophiles or radicals under ambient conditions.
+  before_state: 'A kinetically inert ground-state molecule with strong adjacent C–H
+    bonds (BDE > 90 kcal/mol) and no accessible electrophilic or radical character
+    at the target position; the molecule is unreactive toward nucleophiles or radicals
+    under ambient conditions.
 
     '
-  obstacle: 'The reactive intermediate (radical cation) has multiple competing decay pathways—H-atom abstraction,
-    deprotonation, β-scission, back-electron transfer—whose relative rates are comparable to the desired
-    bond-forming step, causing uncontrolled byproduct formation and low selectivity.
+  obstacle: 'The reactive intermediate (radical cation) has multiple competing decay
+    pathways—H-atom abstraction, deprotonation, β-scission, back-electron transfer—whose
+    relative rates are comparable to the desired bond-forming step, causing uncontrolled
+    byproduct formation and low selectivity.
 
     '
-  transformation: '(1) Photoexcited sensitizer oxidizes substrate by single-electron transfer to form
-    radical cation. (2) Rational tuning of a secondary reductant''s H-atom donicity suppresses the dominant
-    parasitic pathway. (3) Chain-propagation or flow-accelerated conditions ensure the activated intermediate
-    is consumed by the desired nucleophilic trap before decomposition, unifying C–C and C–N bond formation
-    under one activation manifold.
+  transformation: '(1) Photoexcited sensitizer oxidizes substrate by single-electron
+    transfer to form radical cation. (2) Rational tuning of a secondary reductant''s
+    H-atom donicity suppresses the dominant parasitic pathway. (3) Chain-propagation
+    or flow-accelerated conditions ensure the activated intermediate is consumed by
+    the desired nucleophilic trap before decomposition, unifying C–C and C–N bond
+    formation under one activation manifold.
 
     '
-  invariant_exploited: 'The thermodynamic relationship between one-electron oxidation and α-C–H bond weakening:
-    removing one electron from a nitrogen lone pair drops the adjacent C–H BDE by ~50 kcal/mol (to ~42
-    kcal/mol) and dramatically increases its kinetic acidity, creating a persistent thermodynamic handle
-    that can be selectively exploited over competing pathways by kinetic matching of the trap.
+  invariant_exploited: 'The thermodynamic relationship between one-electron oxidation
+    and α-C–H bond weakening: removing one electron from a nitrogen lone pair drops
+    the adjacent C–H BDE by ~50 kcal/mol (to ~42 kcal/mol) and dramatically increases
+    its kinetic acidity, creating a persistent thermodynamic handle that can be selectively
+    exploited over competing pathways by kinetic matching of the trap.
 
     '
-  cost_paid: 'Stoichiometric oxidant consumed per turnover (e.g., one equivalent of chain-transfer agent);
-    sacrificial reductant consumed in photocatalytic cycle; photon flux required for sustained excitation;
-    selectivity limited to positions α to the oxidized heteroatom; substrate scope restricted to molecules
-    with accessible oxidation potentials and α-C–H bonds of appropriate strength.
+  cost_paid: 'Stoichiometric oxidant consumed per turnover (e.g., one equivalent of
+    chain-transfer agent); sacrificial reductant consumed in photocatalytic cycle;
+    photon flux required for sustained excitation; selectivity limited to positions
+    α to the oxidized heteroatom; substrate scope restricted to molecules with accessible
+    oxidation potentials and α-C–H bonds of appropriate strength.
 
     '
   preconditions:
-  - Substrate must possess a heteroatom with a lone pair whose oxidation potential is within reach of
-    the photocatalyst excited state
-  - At least one α-C–H bond must exist adjacent to the oxidized heteroatom to enable radical or iminium
-    formation
-  - A nucleophile or radical trap must be present at sufficient concentration to intercept the activated
-    intermediate on a timescale competitive with decomposition
-  - The sacrificial reductant or chain-transfer agent must be selectable such that its α-C–H BDE is mismatched
-    to the desired pathway (poor H-atom donor) or matched to a productive chain-propagation cycle
+  - Substrate must possess a heteroatom with a lone pair whose oxidation potential
+    is within reach of the photocatalyst excited state
+  - At least one α-C–H bond must exist adjacent to the oxidized heteroatom to enable
+    radical or iminium formation
+  - A nucleophile or radical trap must be present at sufficient concentration to intercept
+    the activated intermediate on a timescale competitive with decomposition
+  - The sacrificial reductant or chain-transfer agent must be selectable such that
+    its α-C–H BDE is mismatched to the desired pathway (poor H-atom donor) or matched
+    to a productive chain-propagation cycle
   failure_modes:
-  - Substrates lacking α-C–H bonds (e.g., fully substituted quaternary centers) cannot form the required
-    radical or iminium intermediate
-  - When the sacrificial reductant is too good an H-atom donor, parasitic hydrodehalogenation or over-reduction
-    dominates over desired coupling
-  - Sterically hindered or electronically mismatched substrates (e.g., simple dialkyl anilines) show drastically
-    reduced yields due to unfavorable geometric or electronic constraints on α-C–H accessibility
-  - Excessively long residence times or batch conditions allow secondary radical reactions (dimerization,
-    over-oxidation) to compete with primary product formation
+  - Substrates lacking α-C–H bonds (e.g., fully substituted quaternary centers) cannot
+    form the required radical or iminium intermediate
+  - When the sacrificial reductant is too good an H-atom donor, parasitic hydrodehalogenation
+    or over-reduction dominates over desired coupling
+  - Sterically hindered or electronically mismatched substrates (e.g., simple dialkyl
+    anilines) show drastically reduced yields due to unfavorable geometric or electronic
+    constraints on α-C–H accessibility
+  - Excessively long residence times or batch conditions allow secondary radical reactions
+    (dimerization, over-oxidation) to compete with primary product formation
 sources:
 - id: PMC-4440623
-  title: 'Amine Functionalization via Oxidative Photoredox Catalysis: Methodology Development and Complex
-    Molecule Synthesis'
+  title: 'Amine Functionalization via Oxidative Photoredox Catalysis: Methodology
+    Development and Complex Molecule Synthesis'
   url: https://doi.org/10.1021/acs.accounts.5b00068
 solves:
 - P-amine-functionalization-via-oxidative-photoredox-catalys
@@ -195,6 +215,7 @@ provenance:
     exec_on: eng-18
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

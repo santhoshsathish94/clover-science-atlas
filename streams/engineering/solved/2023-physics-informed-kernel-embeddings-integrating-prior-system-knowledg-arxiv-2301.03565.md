@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2301.03565
 kind: solved_problem
-title: 'Physics-Informed Kernel Embeddings: Integrating Prior System Knowledge with Data-Driven Control'
+title: 'Physics-Informed Kernel Embeddings: Integrating Prior System Knowledge with
+  Data-Driven Control'
 year: 2023
 streams:
 - engineering
@@ -12,131 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 9c5944a0eb3d8c832d31e86a735a35ee3db83bda42ec5652c032acb9089e1641
-one_sentence_insight: Adding a physics-derived bias term to kernel distribution embeddings lets data-driven
-  control methods generalize beyond the training region even with very few samples.
-the_trick: Modify the standard regularized least-squares problem for kernel distribution embeddings by
-  adding a penalty term that pulls the learned embedding toward a user-specified bias function derived
-  from an approximate (possibly wrong) physics model. The result is a closed-form representer-theorem
-  solution that decomposes into a data-driven correction plus the physics correction, requiring no iterative
-  optimization.
-counterfactual: Without the physics bias, the purely data-driven kernel embedding has no mechanism to
-  extrapolate and fails to predict system evolution outside the training data region, even as sample size
-  increases.
+one_sentence_insight: Adding a physics-derived bias term to kernel distribution embeddings
+  lets data-driven control methods generalize beyond the training region even with
+  very few samples.
+the_trick: Modify the standard regularized least-squares problem for kernel distribution
+  embeddings by adding a penalty term that pulls the learned embedding toward a user-specified
+  bias function derived from an approximate (possibly wrong) physics model. The result
+  is a closed-form representer-theorem solution that decomposes into a data-driven
+  correction plus the physics correction, requiring no iterative optimization.
+counterfactual: Without the physics bias, the purely data-driven kernel embedding
+  has no mechanism to extrapolate and fails to predict system evolution outside the
+  training data region, even as sample size increases.
 enabling_conditions:
-- A positive definite kernel exists on the state space, guaranteeing an RKHS with the reproducing property
-- An approximate (possibly imperfect) physics model of the dynamics is available to define the bias function
-- The bias function is chosen via the reproducing property so that the approximate dynamics prediction
-  is directly encoded
-- The regularized least-squares problem remains convex, ensuring a unique closed-form minimizer
+- A positive definite kernel exists on the state space, guaranteeing an RKHS with
+  the reproducing property
+- An approximate (possibly imperfect) physics model of the dynamics is available to
+  define the bias function
+- The bias function is chosen via the reproducing property so that the approximate
+  dynamics prediction is directly encoded
+- The regularized least-squares problem remains convex, ensuring a unique closed-form
+  minimizer
 problem_structure:
-  objects: Kernel distribution embeddings (mean maps) in a reproducing kernel Hilbert space, a positive
-    definite kernel on a joint state-control space, a vector-valued RKHS for the bias, and a Gram matrix
-    built from kernel evaluations at observed data points.
-  unknown: The kernel distribution embedding m(x, u) that maps each state-control pair to a function whose
-    RKHS inner product with any cost function yields the expected next-state cost.
-  constraints: The solution must lie in the RKHS (reproducing property), the bias must be expressible
-    as a kernel evaluation at the approximate dynamics prediction, and the regularized problem must remain
-    convex for a unique closed-form solution.
-  objective: Minimize a regularized least-squares objective that balances data fidelity against deviation
-    from the physics-informed bias, yielding an accurate embedding for both prediction and control tasks.
-  regime: Small-sample regime (as few as M = 10 data points) with limited state-space coverage, requiring
-    extrapolation beyond the observed region.
-  invariants: 'The decomposition identity holds: the physics-informed estimate equals the purely data-driven
-    estimate minus a physics correction plus a physics bias term; when the approximate physics is perfect,
-    the data-driven correction cancels exactly.'
+  objects: Kernel distribution embeddings (mean maps) in a reproducing kernel Hilbert
+    space, a positive definite kernel on a joint state-control space, a vector-valued
+    RKHS for the bias, and a Gram matrix built from kernel evaluations at observed
+    data points.
+  unknown: The kernel distribution embedding m(x, u) that maps each state-control
+    pair to a function whose RKHS inner product with any cost function yields the
+    expected next-state cost.
+  constraints: The solution must lie in the RKHS (reproducing property), the bias
+    must be expressible as a kernel evaluation at the approximate dynamics prediction,
+    and the regularized problem must remain convex for a unique closed-form solution.
+  objective: Minimize a regularized least-squares objective that balances data fidelity
+    against deviation from the physics-informed bias, yielding an accurate embedding
+    for both prediction and control tasks.
+  regime: Small-sample regime (as few as M = 10 data points) with limited state-space
+    coverage, requiring extrapolation beyond the observed region.
+  invariants: 'The decomposition identity holds: the physics-informed estimate equals
+    the purely data-driven estimate minus a physics correction plus a physics bias
+    term; when the approximate physics is perfect, the data-driven correction cancels
+    exactly.'
 failed_attempts:
-- approach: Black-box data-driven representations (sparse regression, spectral methods, Koopman theory,
-    Gaussian processes)
+- approach: Black-box data-driven representations (sparse regression, spectral methods,
+    Koopman theory, Gaussian processes)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches suffer from high computational costs, expensive hyperparameter tuning,
-    or nonconvexity of surrogate functions, and are not readily amenable to incorporating prior dynamics
-    knowledge into the learned model.
+  why_it_failed: These approaches suffer from high computational costs, expensive
+    hyperparameter tuning, or nonconvexity of surrogate functions, and are not readily
+    amenable to incorporating prior dynamics knowledge into the learned model.
   span: s:005
-- approach: Neural-network-based methods parametrizing unknown terms in differential equations
+- approach: Neural-network-based methods parametrizing unknown terms in differential
+    equations
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: While these methods allow physics knowledge inclusion, they require extensive training
-    data and training time, making them impractical in small-sample real-world scenarios.
+  why_it_failed: While these methods allow physics knowledge inclusion, they require
+    extensive training data and training time, making them impractical in small-sample
+    real-world scenarios.
   span: s:006
-- approach: Existing kernel-based control methods that neglect prior knowledge or encode structure into
-    the kernel itself
+- approach: Existing kernel-based control methods that neglect prior knowledge or
+    encode structure into the kernel itself
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing kernel-based approaches typically neglect prior knowledge of the system dynamics,
-    or seek to encode structure directly into the kernel or learning prior, which yields a highly specialized
-    solution that does not generalize well to all systems or problem domains.
+  why_it_failed: Existing kernel-based approaches typically neglect prior knowledge
+    of the system dynamics, or seek to encode structure directly into the kernel or
+    learning prior, which yields a highly specialized solution that does not generalize
+    well to all systems or problem domains.
   span: s:006
 - approach: Purely data-driven kernel embeddings without physics bias
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Purely data-driven kernel embeddings have no mechanism to leverage even rough physics
-    knowledge, making them brittle with small datasets and unable to extrapolate beyond the observed data
-    region even as sample size increases.
+  why_it_failed: Purely data-driven kernel embeddings have no mechanism to leverage
+    even rough physics knowledge, making them brittle with small datasets and unable
+    to extrapolate beyond the observed data region even as sample size increases.
   span: s:010
 operator_interface:
   requires:
-  - A positive-definite kernel on the input space inducing an RKHS with a reproducing property
-  - A user-supplied approximate model f̃ mapping inputs to outputs (may be arbitrarily inaccurate)
+  - A positive-definite kernel on the input space inducing an RKHS with a reproducing
+    property
+  - A user-supplied approximate model f̃ mapping inputs to outputs (may be arbitrarily
+    inaccurate)
   - A finite training dataset {(x_i, u_i, y_i)} with observed outputs
-  - A convex regularizer (norm in a vector-valued RKHS) to penalize deviation from the bias
+  - A convex regularizer (norm in a vector-valued RKHS) to penalize deviation from
+    the bias
   produces:
-  - A closed-form estimator decomposing into a physics bias term plus a data-driven correction term
+  - A closed-form estimator decomposing into a physics bias term plus a data-driven
+    correction term
   - Exact cancellation of the data correction when the approximate model is perfect
-  - Improved extrapolation accuracy beyond the training data region relative to purely data-driven estimation
+  - Improved extrapolation accuracy beyond the training data region relative to purely
+    data-driven estimation
   conflicts_with:
-  - When the approximate model f̃ is systematically wrong in a direction that the limited training data
-    cannot correct, the bias term actively degrades the estimate
+  - When the approximate model f̃ is systematically wrong in a direction that the
+    limited training data cannot correct, the bias term actively degrades the estimate
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Reparameterize a regularized least-squares estimator as the sum of a user-specified
-    bias function and a data-driven residual correction, where the bias is injected via a penalty term
-    in the objective and the correction is computed in closed form via a representer theorem.
+  abstract_form: 'Reparameterize a regularized least-squares estimator as the sum
+    of a user-specified bias function and a data-driven residual correction, where
+    the bias is injected via a penalty term in the objective and the correction is
+    computed in closed form via a representer theorem.
 
     '
-  before_state: 'A purely data-driven estimator (kernel embedding or similar) that maps observed input-output
-    pairs to a function in a reproducing kernel Hilbert space, with no mechanism to incorporate external
-    prior knowledge.
+  before_state: 'A purely data-driven estimator (kernel embedding or similar) that
+    maps observed input-output pairs to a function in a reproducing kernel Hilbert
+    space, with no mechanism to incorporate external prior knowledge.
 
     '
-  obstacle: 'The data-driven estimator has no structural mechanism to extrapolate beyond the support of
-    the observed data; with finite samples it cannot generalize to unseen inputs, regardless of kernel
-    choice or regularization strength.
+  obstacle: 'The data-driven estimator has no structural mechanism to extrapolate
+    beyond the support of the observed data; with finite samples it cannot generalize
+    to unseen inputs, regardless of kernel choice or regularization strength.
 
     '
-  transformation: 'Add a penalty term λ‖f − f₀‖²_V to the regularized least-squares objective, where f₀
-    is a bias function derived from an approximate model. Solve via the representer theorem to obtain
-    a closed-form solution that decomposes as f̂ = f₀ + (data-driven correction). The reproducing property
-    ensures ⟨c, f₀(x)⟩ = c(f̃(x)), so the bias directly encodes the approximate model''s prediction, and
-    the correction term adjusts it using observed data.
+  transformation: 'Add a penalty term λ‖f − f₀‖²_V to the regularized least-squares
+    objective, where f₀ is a bias function derived from an approximate model. Solve
+    via the representer theorem to obtain a closed-form solution that decomposes as
+    f̂ = f₀ + (data-driven correction). The reproducing property ensures ⟨c, f₀(x)⟩
+    = c(f̃(x)), so the bias directly encodes the approximate model''s prediction,
+    and the correction term adjusts it using observed data.
 
     '
-  invariant_exploited: 'The reproducing property of the RKHS (point evaluation is a continuous linear
-    functional) allows the bias function to be chosen so that its inner product with any test function
-    recovers the approximate model''s prediction exactly, enabling clean additive decomposition of the
-    estimator into bias and correction.
+  invariant_exploited: 'The reproducing property of the RKHS (point evaluation is
+    a continuous linear functional) allows the bias function to be chosen so that
+    its inner product with any test function recovers the approximate model''s prediction
+    exactly, enabling clean additive decomposition of the estimator into bias and
+    correction.
 
     '
-  cost_paid: 'One additional matrix-vector product per evaluation (the physics correction term c̃ᵀWK),
-    plus the cost of constructing and evaluating the approximate model f̃. The closed-form solution remains
-    a single linear solve (Gram matrix inversion), so asymptotic complexity is unchanged.
+  cost_paid: 'One additional matrix-vector product per evaluation (the physics correction
+    term c̃ᵀWK), plus the cost of constructing and evaluating the approximate model
+    f̃. The closed-form solution remains a single linear solve (Gram matrix inversion),
+    so asymptotic complexity is unchanged.
 
     '
   preconditions:
   - A positive-definite kernel is available on the input space
-  - An approximate model f̃ exists (even if inaccurate) that maps inputs to the output space
+  - An approximate model f̃ exists (even if inaccurate) that maps inputs to the output
+    space
   - The training dataset is finite and observed with noise or uncertainty
   - The regularizer is a convex norm in a vector-valued RKHS
   failure_modes:
-  - If the approximate model f̃ is systematically biased in a direction orthogonal to the training data
-    manifold, the bias term introduces error that the data correction cannot resolve
-  - If the kernel bandwidth is too narrow relative to the discrepancy between f̃ and the true dynamics,
-    the data correction term becomes too localized to correct the bias
-  - If the approximate model is perfect, the data correction cancels exactly, but if it is worse than
-    the purely data-driven estimate, the physics-informed estimator degrades below the data-only baseline
+  - If the approximate model f̃ is systematically biased in a direction orthogonal
+    to the training data manifold, the bias term introduces error that the data correction
+    cannot resolve
+  - If the kernel bandwidth is too narrow relative to the discrepancy between f̃ and
+    the true dynamics, the data correction term becomes too localized to correct the
+    bias
+  - If the approximate model is perfect, the data correction cancels exactly, but
+    if it is worse than the purely data-driven estimate, the physics-informed estimator
+    degrades below the data-only baseline
 sources:
 - id: ARXIV-2301.03565
-  title: 'Physics-Informed Kernel Embeddings: Integrating Prior System Knowledge with Data-Driven Control'
+  title: 'Physics-Informed Kernel Embeddings: Integrating Prior System Knowledge with
+    Data-Driven Control'
   url: https://arxiv.org/abs/2301.03565
 solves:
 - P-physics-informed-kernel-embeddings-integrating-prior-sys
@@ -178,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

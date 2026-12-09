@@ -12,114 +12,131 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-sa
 source_sha256: 0898fc88fee0aac26e378490f2977f880a3f2afd23f56c0c00ebf9635b7d2da4
-one_sentence_insight: The v-number of high powers of any graded ideal eventually grows as a straight line
-  whose slope equals the ideal's initial degree.
-the_trick: The authors build a bigraded module Soc_p(I) over a fiber-type algebra F_p(I) and show it equals
-  a truncation of the annihilator of p in the associated graded ring gr_I(S). Because gr_I(S) is Noetherian,
-  this annihilator is finitely generated, which forces Soc_p(I) to be finitely generated and makes the
-  local v-numbers eventually linear in k.
-counterfactual: Without establishing finite generation of Soc_p(I) via the Ratliff property (I^{k+1}:I)
-  = I^k for large k, one cannot guarantee that the local v-numbers v_p(I^k) are eventually linear functions
-  of k, and the global linearity result collapses.
+one_sentence_insight: The v-number of high powers of any graded ideal eventually grows
+  as a straight line whose slope equals the ideal's initial degree.
+the_trick: The authors build a bigraded module Soc_p(I) over a fiber-type algebra
+  F_p(I) and show it equals a truncation of the annihilator of p in the associated
+  graded ring gr_I(S). Because gr_I(S) is Noetherian, this annihilator is finitely
+  generated, which forces Soc_p(I) to be finitely generated and makes the local v-numbers
+  eventually linear in k.
+counterfactual: Without establishing finite generation of Soc_p(I) via the Ratliff
+  property (I^{k+1}:I) = I^k for large k, one cannot guarantee that the local v-numbers
+  v_p(I^k) are eventually linear functions of k, and the global linearity result collapses.
 enabling_conditions:
-- The associated graded ring gr_I(S) is Noetherian, ensuring its ideals (including annihilators) are finitely
-  generated.
-- The Ratliff property (I^{k+1}:I) = I^k holds for all sufficiently large k, enabling the truncation equality
-  Soc_p(I)_{k+1} = J_k.
-- The set of associated primes Ass(I^k) stabilizes for large k (Brodmann's Theorem), so only finitely
-  many stable primes need to be analyzed.
+- The associated graded ring gr_I(S) is Noetherian, ensuring its ideals (including
+  annihilators) are finitely generated.
+- The Ratliff property (I^{k+1}:I) = I^k holds for all sufficiently large k, enabling
+  the truncation equality Soc_p(I)_{k+1} = J_k.
+- The set of associated primes Ass(I^k) stabilizes for large k (Brodmann's Theorem),
+  so only finitely many stable primes need to be analyzed.
 problem_structure:
-  objects: 'Powers I^k of a graded ideal I in a standard graded polynomial ring S, their associated primes,
-    colon ideals (I^k : p), and the resulting quotient modules (I^k : p)/I^k.'
-  unknown: The asymptotic functional form of v(I^k) as k grows, specifically whether it is eventually
-    linear and what its slope and intercept are.
-  constraints: The ring S is a standard graded polynomial ring; the ideal I is homogeneous and graded;
-    the analysis must account for all stable associated primes simultaneously; the Ratliff property only
-    holds for k sufficiently large.
-  objective: Prove that v(I^k) equals alpha(I)*k + b for all k sufficiently large, where alpha(I) is the
-    initial degree of I and b is an integer constant.
-  regime: Asymptotic regime k >> 0, where Ass(I^k) has stabilized and the Ratliff property (I^{k+1}:I)
-    = I^k holds.
-  invariants: The initial degree alpha(I) of the ideal I; the set of stable associated primes Ass^infinity(I);
-    the annihilator ideal (0 :_{gr_I(S)} p) in the associated graded ring.
+  objects: 'Powers I^k of a graded ideal I in a standard graded polynomial ring S,
+    their associated primes, colon ideals (I^k : p), and the resulting quotient modules
+    (I^k : p)/I^k.'
+  unknown: The asymptotic functional form of v(I^k) as k grows, specifically whether
+    it is eventually linear and what its slope and intercept are.
+  constraints: The ring S is a standard graded polynomial ring; the ideal I is homogeneous
+    and graded; the analysis must account for all stable associated primes simultaneously;
+    the Ratliff property only holds for k sufficiently large.
+  objective: Prove that v(I^k) equals alpha(I)*k + b for all k sufficiently large,
+    where alpha(I) is the initial degree of I and b is an integer constant.
+  regime: Asymptotic regime k >> 0, where Ass(I^k) has stabilized and the Ratliff
+    property (I^{k+1}:I) = I^k holds.
+  invariants: The initial degree alpha(I) of the ideal I; the set of stable associated
+    primes Ass^infinity(I); the annihilator ideal (0 :_{gr_I(S)} p) in the associated
+    graded ring.
 failed_attempts:
-- approach: 'Direct analysis of the growth of colon modules (I^k : p)/I^k at each stable prime without
-    a unifying finitely generated algebraic structure.'
+- approach: 'Direct analysis of the growth of colon modules (I^k : p)/I^k at each
+    stable prime without a unifying finitely generated algebraic structure.'
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: 'The module structure of (I^k : p)/I^k is significantly more subtle than that of I^k
-    itself, and prior methods lacked a finitely generated algebraic structure encoding the growth of these
-    colon modules for large k, making it impossible to handle all stable primes simultaneously.'
+  why_it_failed: 'The module structure of (I^k : p)/I^k is significantly more subtle
+    than that of I^k itself, and prior methods lacked a finitely generated algebraic
+    structure encoding the growth of these colon modules for large k, making it impossible
+    to handle all stable primes simultaneously.'
   span: s:013
-- approach: Attempting to control local v-numbers v_p(I^k) for all p in Ass^infinity(I) using only Brodmann
-    stabilization of Ass(I^k).
+- approach: Attempting to control local v-numbers v_p(I^k) for all p in Ass^infinity(I)
+    using only Brodmann stabilization of Ass(I^k).
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: 'Although Ass(I^k) stabilizes to a finite set of stable primes, knowing which primes
-    appear does not reveal how the v-number at each prime grows with k; the asymptotic growth of the modules
-    (I^k : p)/I^k remained uncharacterized without a finitely generated module structure.'
+  why_it_failed: 'Although Ass(I^k) stabilizes to a finite set of stable primes, knowing
+    which primes appear does not reveal how the v-number at each prime grows with
+    k; the asymptotic growth of the modules (I^k : p)/I^k remained uncharacterized
+    without a finitely generated module structure.'
   span: s:012
 operator_interface:
   requires:
-  - A graded ideal in a standard graded Noetherian ring with a known finite generating set
-  - Stabilization of the set of associated primes (Brodmann-type stabilization for large powers)
+  - A graded ideal in a standard graded Noetherian ring with a known finite generating
+    set
+  - Stabilization of the set of associated primes (Brodmann-type stabilization for
+    large powers)
   - The Ratliff property (I^{k+1}:I) = I^k holding for sufficiently large k
   produces:
-  - Eventual linearity of a discrete invariant of ideal powers with slope equal to a structural constant
-    (initial degree)
-  - A finitely generated bigraded module encoding the growth of colon ideals across all stable primes
-    simultaneously
+  - Eventual linearity of a discrete invariant of ideal powers with slope equal to
+    a structural constant (initial degree)
+  - A finitely generated bigraded module encoding the growth of colon ideals across
+    all stable primes simultaneously
   conflicts_with:
   - Rings or ideals where the associated graded ring fails to be Noetherian
-  - Situations where the Ratliff property does not stabilize within the relevant range of k
+  - Situations where the Ratliff property does not stabilize within the relevant range
+    of k
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: algebraic_encoding_via_graded_annihilator
-  abstract_form: 'Construct a finitely generated module over a fiber-type algebra by identifying a colon-ideal
-    growth structure with a truncation of an annihilator ideal in an associated graded ring, then exploit
-    finite generation to prove eventual linearity of a discrete invariant.
+  abstract_form: 'Construct a finitely generated module over a fiber-type algebra
+    by identifying a colon-ideal growth structure with a truncation of an annihilator
+    ideal in an associated graded ring, then exploit finite generation to prove eventual
+    linearity of a discrete invariant.
 
     '
-  before_state: 'A sequence of colon modules (I^k : p)/I^k indexed by k whose growth behavior is uncontrolled
-    for large k, with no known finitely generated algebraic structure encoding their asymptotic shape.
+  before_state: 'A sequence of colon modules (I^k : p)/I^k indexed by k whose growth
+    behavior is uncontrolled for large k, with no known finitely generated algebraic
+    structure encoding their asymptotic shape.
 
     '
-  obstacle: 'The module structure of colon ideals (I^k : p)/I^k is significantly more subtle than that
-    of I^k itself; no finitely generated algebraic object was known that simultaneously encodes the growth
-    of these modules across all stable associated primes, blocking any direct asymptotic analysis.
+  obstacle: 'The module structure of colon ideals (I^k : p)/I^k is significantly more
+    subtle than that of I^k itself; no finitely generated algebraic object was known
+    that simultaneously encodes the growth of these modules across all stable associated
+    primes, blocking any direct asymptotic analysis.
 
     '
-  transformation: 'Define a bigraded module Soc_p(I) and a fiber-type ring F_p(I), then prove via the
-    Ratliff property that Soc_p(I) equals a truncation of the annihilator (0 :_{gr_I(S)} p) in the associated
-    graded ring. Since gr_I(S) is Noetherian, this annihilator is finitely generated, transferring finite
-    generation to Soc_p(I) and enabling linear-programming arguments on its graded components.
+  transformation: 'Define a bigraded module Soc_p(I) and a fiber-type ring F_p(I),
+    then prove via the Ratliff property that Soc_p(I) equals a truncation of the annihilator
+    (0 :_{gr_I(S)} p) in the associated graded ring. Since gr_I(S) is Noetherian,
+    this annihilator is finitely generated, transferring finite generation to Soc_p(I)
+    and enabling linear-programming arguments on its graded components.
 
     '
-  invariant_exploited: 'The Noetherian property of the associated graded ring gr_I(S) guarantees finite
-    generation of its ideals; the Ratliff property (I^{k+1}:I) = I^k for k >> 0 provides the algebraic
-    identity that equates the colon-module structure with a graded piece of this annihilator, collapsing
-    an infinite family of modules into a single finitely generated object.
+  invariant_exploited: 'The Noetherian property of the associated graded ring gr_I(S)
+    guarantees finite generation of its ideals; the Ratliff property (I^{k+1}:I) =
+    I^k for k >> 0 provides the algebraic identity that equates the colon-module structure
+    with a graded piece of this annihilator, collapsing an infinite family of modules
+    into a single finitely generated object.
 
     '
-  cost_paid: 'The result is asymptotic (valid only for k >> 0), requiring k large enough for both associated-prime
-    stabilization and the Ratliff property to hold; the local v-number linearity v_p(I^k) = alpha(I)k
-    + b does not hold in general for all primes p, so the global minimum over stable primes must be taken,
-    and the exact stabilization threshold is not computed.
+  cost_paid: 'The result is asymptotic (valid only for k >> 0), requiring k large
+    enough for both associated-prime stabilization and the Ratliff property to hold;
+    the local v-number linearity v_p(I^k) = alpha(I)k + b does not hold in general
+    for all primes p, so the global minimum over stable primes must be taken, and
+    the exact stabilization threshold is not computed.
 
     '
   preconditions:
-  - The ambient ring is a standard graded polynomial ring over a field (or more generally a Noetherian
-    graded ring with a Noetherian associated graded ring)
+  - The ambient ring is a standard graded polynomial ring over a field (or more generally
+    a Noetherian graded ring with a Noetherian associated graded ring)
   - The ideal I is homogeneous and graded
-  - The set of associated primes Ass(I^k) stabilizes for large k (guaranteed by Brodmann's theorem)
+  - The set of associated primes Ass(I^k) stabilizes for large k (guaranteed by Brodmann's
+    theorem)
   - The Ratliff property (I^{k+1}:I) = I^k holds for k sufficiently large
   failure_modes:
-  - If the associated graded ring is not Noetherian, the annihilator may fail to be finitely generated,
-    breaking the finite-generation argument
-  - For small k where asymptotic behavior has not yet set in, the linearity prediction does not hold
-  - The local v-number v_p(I^k) for a specific prime p need not be linear in k; only the global minimum
-    over all stable primes is guaranteed linear
-  - The exact threshold k_0 beyond which linearity holds is not determined by the argument
+  - If the associated graded ring is not Noetherian, the annihilator may fail to be
+    finitely generated, breaking the finite-generation argument
+  - For small k where asymptotic behavior has not yet set in, the linearity prediction
+    does not hold
+  - The local v-number v_p(I^k) for a specific prime p need not be linear in k; only
+    the global minimum over all stable primes is guaranteed linear
+  - The exact threshold k_0 beyond which linearity holds is not determined by the
+    argument
 sources:
 - id: ARXIV-2306.14243
   title: Asymptotic behaviour of the v-number of homogeneous ideals
@@ -163,6 +180,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

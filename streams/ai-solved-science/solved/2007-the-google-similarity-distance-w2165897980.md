@@ -12,122 +12,143 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0e3172afec3da5bc29b91105a3fa3c06986cad87a7725f67adbfa83901b14fd7
-one_sentence_insight: Semantic similarity between words can be extracted automatically from search-engine
-  page counts by treating the web as a database whose collective usage encodes meaning.
-the_trick: Replace the uncomputable Kolmogorov complexity with normalized Google page counts, yielding
-  a practical distance (NGD) that minorizes every computable distance up to an additive constant. The
-  formula uses only three queries per word pair—hits for each term individually and hits for both together—normalized
-  by the total number of indexed pages.
-counterfactual: Without the web-scale corpus and Google's extraction, one would need to retrieve the entire
-  multi-terabyte Google database to build a latent semantic analysis matrix, which is computationally
-  out of the question. The theoretical foundation of information distance based on Kolmogorov complexity
-  remains elegant but uncomputable in practice.
+one_sentence_insight: Semantic similarity between words can be extracted automatically
+  from search-engine page counts by treating the web as a database whose collective
+  usage encodes meaning.
+the_trick: Replace the uncomputable Kolmogorov complexity with normalized Google page
+  counts, yielding a practical distance (NGD) that minorizes every computable distance
+  up to an additive constant. The formula uses only three queries per word pair—hits
+  for each term individually and hits for both together—normalized by the total number
+  of indexed pages.
+counterfactual: Without the web-scale corpus and Google's extraction, one would need
+  to retrieve the entire multi-terabyte Google database to build a latent semantic
+  analysis matrix, which is computationally out of the question. The theoretical foundation
+  of information distance based on Kolmogorov complexity remains elegant but uncomputable
+  in practice.
 enabling_conditions:
-- Google index of approximately 8 billion pages serving as a proxy for societal word usage
-- Kolmogorov complexity theory providing the universality guarantee that NGD minorizes all computable
-  distances
-- Google's query API returning deterministic page counts for singleton and co-occurrence terms
-- Normalization by total indexed pages M ensuring the distance is bounded and comparable across term pairs
+- Google index of approximately 8 billion pages serving as a proxy for societal word
+  usage
+- Kolmogorov complexity theory providing the universality guarantee that NGD minorizes
+  all computable distances
+- Google's query API returning deterministic page counts for singleton and co-occurrence
+  terms
+- Normalization by total indexed pages M ensuring the distance is bounded and comparable
+  across term pairs
 problem_structure:
-  objects: Pairs of terms (x, y) drawn from natural language, each associated with a Google page count
-    f(x), f(y), and co-occurrence count f(x,y), normalized against total indexed pages M.
-  unknown: A symmetric, normalized semantic distance function NGD(x,y) in [0, inf) that captures relative
-    relatedness between any two terms using only observable page counts.
-  constraints: NGD must be symmetric (NGD(x,y) = NGD(y,x)), self-distance must be zero (NGD(x,x) = 0),
-    and the function must minorize every normalized compression distance up to an additive constant with
-    high probability.
-  objective: Construct a universal semantic distance that is provably minorized by all computable distances,
-    while requiring only a constant number of queries per word pair.
-  regime: Web-scale regime where M ≈ 8×10^9 indexed pages, term frequencies span many orders of magnitude,
-    and co-occurrence counts are strictly less than individual counts.
-  invariants: Symmetry of NGD under argument swap, zero self-distance, and the universality property that
-    NGD minorizes every computable distance D up to an additive constant c_D with high probability.
+  objects: Pairs of terms (x, y) drawn from natural language, each associated with
+    a Google page count f(x), f(y), and co-occurrence count f(x,y), normalized against
+    total indexed pages M.
+  unknown: A symmetric, normalized semantic distance function NGD(x,y) in [0, inf)
+    that captures relative relatedness between any two terms using only observable
+    page counts.
+  constraints: NGD must be symmetric (NGD(x,y) = NGD(y,x)), self-distance must be
+    zero (NGD(x,x) = 0), and the function must minorize every normalized compression
+    distance up to an additive constant with high probability.
+  objective: Construct a universal semantic distance that is provably minorized by
+    all computable distances, while requiring only a constant number of queries per
+    word pair.
+  regime: Web-scale regime where M ≈ 8×10^9 indexed pages, term frequencies span many
+    orders of magnitude, and co-occurrence counts are strictly less than individual
+    counts.
+  invariants: Symmetry of NGD under argument swap, zero self-distance, and the universality
+    property that NGD minorizes every computable distance D up to an additive constant
+    c_D with high probability.
 failed_attempts:
 - approach: Latent Semantic Analysis (LSA) applied to the full Google-indexed web
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: LSA requires constructing a term-document matrix with roughly 10^10 rows if applied to
-    the full Google-indexed web, meaning retrieving many terabytes of data, which is computationally out
-    of the question.
+  why_it_failed: LSA requires constructing a term-document matrix with roughly 10^10
+    rows if applied to the full Google-indexed web, meaning retrieving many terabytes
+    of data, which is computationally out of the question.
   span: s:014
 - approach: Kolmogorov complexity as a theoretical foundation for information distance
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Kolmogorov complexity cannot be exactly calculated, making the theoretically elegant
-    information distance framework uncomputable in practice for real word pairs.
+  why_it_failed: Kolmogorov complexity cannot be exactly calculated, making the theoretically
+    elegant information distance framework uncomputable in practice for real word
+    pairs.
   span: s:004
 - approach: Treating the entire web as a single document for LSA
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Collapsing the web into a single document reduces the term-document matrix to a single
-    vector, defeating the LSA process altogether and destroying the multi-dimensional structure needed
-    for semantic comparison.
+  why_it_failed: Collapsing the web into a single document reduces the term-document
+    matrix to a single vector, defeating the LSA process altogether and destroying
+    the multi-dimensional structure needed for semantic comparison.
   span: s:014
 operator_interface:
   requires:
-  - A large, diverse, collectively-curated corpus whose aggregate usage statistics approximate societal
-    co-occurrence frequencies
-  - A scalar total-corpus size M available for normalization (M must upper-bound the effective corpus)
+  - A large, diverse, collectively-curated corpus whose aggregate usage statistics
+    approximate societal co-occurrence frequencies
+  - A scalar total-corpus size M available for normalization (M must upper-bound the
+    effective corpus)
   - Ability to query co-occurrence counts f(x,y) for arbitrary element pairs
   produces:
-  - A symmetric scalar distance in [0, ∞) between any pair of elements, computable from O(1) queries per
-    pair
-  - A universality guarantee — the distance minorizes every other computable normalized distance up to
-    an additive constant
+  - A symmetric scalar distance in [0, ∞) between any pair of elements, computable
+    from O(1) queries per pair
+  - A universality guarantee — the distance minorizes every other computable normalized
+    distance up to an additive constant
   conflicts_with:
-  - When the corpus is too small or too narrow, page counts do not approximate true co-occurrence and
-    the distance becomes noisy or negative
-  - When f(x,y) > max{f(x), f(y)} due to indexing artifacts, the distance can go negative, violating metric
-    axioms
+  - When the corpus is too small or too narrow, page counts do not approximate true
+    co-occurrence and the distance becomes noisy or negative
+  - When f(x,y) > max{f(x), f(y)} due to indexing artifacts, the distance can go negative,
+    violating metric axioms
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: collective_proxy_distance_minorization
-  abstract_form: 'Replace an uncomputable information-theoretic distance between two symbolic objects
-    with a normalized ratio of log-frequency co-occurrence statistics harvested from a large collective
-    corpus, yielding a practical distance that provably minorizes all other computable distances up to
-    an additive constant.
+  abstract_form: 'Replace an uncomputable information-theoretic distance between two
+    symbolic objects with a normalized ratio of log-frequency co-occurrence statistics
+    harvested from a large collective corpus, yielding a practical distance that provably
+    minorizes all other computable distances up to an additive constant.
 
     '
-  before_state: 'A set of symbolic objects whose pairwise similarity is to be measured, together with
-    a theoretical distance defined via an uncomputable complexity measure (Kolmogorov complexity) that
-    cannot be evaluated on any finite machine.
+  before_state: 'A set of symbolic objects whose pairwise similarity is to be measured,
+    together with a theoretical distance defined via an uncomputable complexity measure
+    (Kolmogorov complexity) that cannot be evaluated on any finite machine.
 
     '
-  obstacle: 'The theoretically ideal distance is uncomputable; the best practical alternative (full-corpus
-    latent semantic analysis) requires materializing a matrix of size proportional to the entire corpus,
-    which is computationally infeasible and rate-limited by query throughput.
+  obstacle: 'The theoretically ideal distance is uncomputable; the best practical
+    alternative (full-corpus latent semantic analysis) requires materializing a matrix
+    of size proportional to the entire corpus, which is computationally infeasible
+    and rate-limited by query throughput.
 
     '
-  transformation: '(1) Assume a uniform prior over the corpus of size M. (2) For each pair (x, y), query
-    a collective index for three scalar counts: f(x), f(y), f(x,y). (3) Compute NGD(x,y) = [max(log f(x),
-    log f(y)) − log f(x,y)] / [log M − min(log f(x), log f(y))], collapsing the intractable matrix problem
-    into O(1) scalar queries per pair. (4) The resulting distance inherits a universality guarantee from
-    the underlying complexity theory: it minorizes every computable normalized distance up to an additive
-    constant c_D with high probability.
+  transformation: '(1) Assume a uniform prior over the corpus of size M. (2) For each
+    pair (x, y), query a collective index for three scalar counts: f(x), f(y), f(x,y).
+    (3) Compute NGD(x,y) = [max(log f(x), log f(y)) − log f(x,y)] / [log M − min(log
+    f(x), log f(y))], collapsing the intractable matrix problem into O(1) scalar queries
+    per pair. (4) The resulting distance inherits a universality guarantee from the
+    underlying complexity theory: it minorizes every computable normalized distance
+    up to an additive constant c_D with high probability.
 
     '
-  invariant_exploited: 'The Kolmogorov-sufficiency condition: under a uniform prior, the log-frequency
-    of co-occurrence log f(x,y) approximates the conditional complexity K(x|y) up to an additive logarithmic
-    term, preserving the minimality property of information distance in a computable surrogate.
+  invariant_exploited: 'The Kolmogorov-sufficiency condition: under a uniform prior,
+    the log-frequency of co-occurrence log f(x,y) approximates the conditional complexity
+    K(x|y) up to an additive logarithmic term, preserving the minimality property
+    of information distance in a computable surrogate.
 
     '
-  cost_paid: '(1) Dependence on a single external corpus whose index may be biased, incomplete, or non-stationary.
-    (2) O(1) external queries per pair but each query is rate-limited and non-deterministic. (3) The distance
-    is only an upper bound on true information distance (it minorizes, not equals). (4) Can produce negative
+  cost_paid: '(1) Dependence on a single external corpus whose index may be biased,
+    incomplete, or non-stationary. (2) O(1) external queries per pair but each query
+    is rate-limited and non-deterministic. (3) The distance is only an upper bound
+    on true information distance (it minorizes, not equals). (4) Can produce negative
     values when corpus counts are inconsistent.
 
     '
   preconditions:
-  - A sufficiently large and diverse corpus (M ≫ max{f(x), f(y)}) so that log-frequency ratios are stable
-  - Co-occurrence counts satisfy f(x,y) ≤ min{f(x), f(y)} (logical containment in the corpus)
+  - A sufficiently large and diverse corpus (M ≫ max{f(x), f(y)}) so that log-frequency
+    ratios are stable
+  - Co-occurrence counts satisfy f(x,y) ≤ min{f(x), f(y)} (logical containment in
+    the corpus)
   - The corpus index is approximately uniform or at least stable over the query period
   failure_modes:
-  - Negative NGD when f(x,y) > max{f(x), f(y)} due to indexing errors or synonym expansion in the search
-    engine
-  - Degenerate distances when the corpus is too small (denominator log M − min{log f(x), log f(y)} → 0)
-  - Systematic bias when the corpus over-represents certain domains, distorting co-occurrence statistics
-    away from true semantic relatedness
-  - Non-metric behavior — triangle inequality is not guaranteed, so metric-dependent algorithms may fail
+  - Negative NGD when f(x,y) > max{f(x), f(y)} due to indexing errors or synonym expansion
+    in the search engine
+  - Degenerate distances when the corpus is too small (denominator log M − min{log
+    f(x), log f(y)} → 0)
+  - Systematic bias when the corpus over-represents certain domains, distorting co-occurrence
+    statistics away from true semantic relatedness
+  - Non-metric behavior — triangle inequality is not guaranteed, so metric-dependent
+    algorithms may fail
 sources:
 - id: W2165897980
   title: The Google Similarity Distance
@@ -173,6 +194,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

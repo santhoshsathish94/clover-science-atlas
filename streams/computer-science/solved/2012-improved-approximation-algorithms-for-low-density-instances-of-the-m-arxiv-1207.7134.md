@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1207.7134
 kind: solved_problem
-title: Improved approximation algorithms for low-density instances of the Minimum Entropy Set Cover Problem
+title: Improved approximation algorithms for low-density instances of the Minimum
+  Entropy Set Cover Problem
 year: 2012
 streams:
 - computer-science
@@ -12,134 +13,154 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: ca7e17714d6c4d65fb4aa4fdb4059b2e794b28cc1fe422f0dea0813d7c29ae6c
-one_sentence_insight: Splitting set-cover elements into Light and Heavy by frequency, then applying a
-  max-cardinality strategy to Light and Greedy to Heavy, beats pure Greedy when average frequency is below
-  e.
-the_trick: 'A single control parameter δ ∈ [0,1] partitions elements into a "Light" fraction (δn least-frequent)
-  handled by a max-cardinality Biased assignment and a "Heavy" remainder handled by standard Greedy on
-  residual sets. The main theorem bounds the entropy gap as a function of δ and f, and optimizing over
-  δ reveals a sharp phase transition at f = e: use δ = 1 (pure Biased) below the threshold and δ = 0 (pure
-  Greedy) above it.'
-counterfactual: Without the Light/Heavy split, one is locked into either the Greedy guarantee (additive
-  log₂(e), instance-independent) or the Biased guarantee (log₂ f, degrades for dense instances), with
-  no mechanism to adapt to the actual density regime. The phase-transition insight shows that a single
-  parameter δ captures the optimal strategy across all densities, which neither fixed strategy achieves
-  alone.
+one_sentence_insight: Splitting set-cover elements into Light and Heavy by frequency,
+  then applying a max-cardinality strategy to Light and Greedy to Heavy, beats pure
+  Greedy when average frequency is below e.
+the_trick: 'A single control parameter δ ∈ [0,1] partitions elements into a "Light"
+  fraction (δn least-frequent) handled by a max-cardinality Biased assignment and
+  a "Heavy" remainder handled by standard Greedy on residual sets. The main theorem
+  bounds the entropy gap as a function of δ and f, and optimizing over δ reveals a
+  sharp phase transition at f = e: use δ = 1 (pure Biased) below the threshold and
+  δ = 0 (pure Greedy) above it.'
+counterfactual: Without the Light/Heavy split, one is locked into either the Greedy
+  guarantee (additive log₂(e), instance-independent) or the Biased guarantee (log₂
+  f, degrades for dense instances), with no mechanism to adapt to the actual density
+  regime. The phase-transition insight shows that a single parameter δ captures the
+  optimal strategy across all densities, which neither fixed strategy achieves alone.
 enabling_conditions:
-- Average element frequency f = (Σ|Pᵢ|)/|U| is a meaningful, computable density parameter for the instance.
-- The max-cardinality assignment for Light elements guarantees |P_BG(v)| ≥ x_i, enabling a clean factorial
-  lower bound in the analysis.
-- The Greedy phase on Heavy residual sets preserves the prior analysis machinery (Cardinal et al.) for
-  bounding the product of assignment sizes.
-- KL-divergence decomposition of entropy allows separating the log-cardinality term from the distribution-matching
-  term, each bounded independently.
+- Average element frequency f = (Σ|Pᵢ|)/|U| is a meaningful, computable density parameter
+  for the instance.
+- The max-cardinality assignment for Light elements guarantees |P_BG(v)| ≥ x_i, enabling
+  a clean factorial lower bound in the analysis.
+- The Greedy phase on Heavy residual sets preserves the prior analysis machinery (Cardinal
+  et al.) for bounding the product of assignment sizes.
+- KL-divergence decomposition of entropy allows separating the log-cardinality term
+  from the distribution-matching term, each bounded independently.
 problem_structure:
-  objects: 'A ground set U of n elements, a family P = {P₁,…,Pₘ} of subsets covering U, and a cover function
-    g: U → [m] assigning each element to one of its covering sets. The key derived quantity is the probability
-    distribution over sets induced by g.'
-  unknown: An assignment function g minimizing the Shannon entropy of the induced distribution over sets,
-    or equivalently, an approximation algorithm with provably tight additive entropy gap relative to OPT.
-  constraints: Every element must be assigned to exactly one set that contains it. The entropy is measured
-    over the resulting distribution of assignment counts across sets. The average frequency f = Σ|Pᵢ|/|U|
-    characterizes instance density.
-  objective: Minimize Shannon entropy Ent(g) = −Σᵢ pᵢ log₂ pᵢ of the set-usage distribution, or equivalently,
-    minimize the additive gap Ent(algorithm) − Ent(OPT).
-  regime: Asymptotic regime as n → ∞ with o(1) lower-order corrections vanishing. The critical density
-    threshold is f = e ≈ 2.718, where the optimal strategy undergoes a phase transition.
-  invariants: The total frequency Σ|Pᵢ| is fixed for a given instance. The Light/Heavy split preserves
-    the residual set structure needed for the Greedy analysis. The KL-divergence decomposition is exact,
-    not approximate.
+  objects: 'A ground set U of n elements, a family P = {P₁,…,Pₘ} of subsets covering
+    U, and a cover function g: U → [m] assigning each element to one of its covering
+    sets. The key derived quantity is the probability distribution over sets induced
+    by g.'
+  unknown: An assignment function g minimizing the Shannon entropy of the induced
+    distribution over sets, or equivalently, an approximation algorithm with provably
+    tight additive entropy gap relative to OPT.
+  constraints: Every element must be assigned to exactly one set that contains it.
+    The entropy is measured over the resulting distribution of assignment counts across
+    sets. The average frequency f = Σ|Pᵢ|/|U| characterizes instance density.
+  objective: Minimize Shannon entropy Ent(g) = −Σᵢ pᵢ log₂ pᵢ of the set-usage distribution,
+    or equivalently, minimize the additive gap Ent(algorithm) − Ent(OPT).
+  regime: Asymptotic regime as n → ∞ with o(1) lower-order corrections vanishing.
+    The critical density threshold is f = e ≈ 2.718, where the optimal strategy undergoes
+    a phase transition.
+  invariants: The total frequency Σ|Pᵢ| is fixed for a given instance. The Light/Heavy
+    split preserves the residual set structure needed for the Greedy analysis. The
+    KL-divergence decomposition is exact, not approximate.
 failed_attempts:
-- approach: Pure Greedy algorithm (assign each element to the set covering the most uncovered elements)
+- approach: Pure Greedy algorithm (assign each element to the set covering the most
+    uncovered elements)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Greedy achieves a tight additive bound of log₂(e) relative to OPT, but this bound is
-    instance-independent and does not improve even when the instance is very sparse (low average frequency
-    f), missing the structural advantage that sparse instances offer.
+  why_it_failed: Greedy achieves a tight additive bound of log₂(e) relative to OPT,
+    but this bound is instance-independent and does not improve even when the instance
+    is very sparse (low average frequency f), missing the structural advantage that
+    sparse instances offer.
   span: s:004
-- approach: Pure Biased algorithm (always assign each element to the largest set containing it)
+- approach: Pure Biased algorithm (always assign each element to the largest set containing
+    it)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The Biased algorithm gives Ent(BI) ≤ Ent(OPT) + log₂ f, which is excellent when f < e
-    but degrades without bound as f grows, making it unsuitable for dense instances where f is large.
+  why_it_failed: The Biased algorithm gives Ent(BI) ≤ Ent(OPT) + log₂ f, which is
+    excellent when f < e but degrades without bound as f grows, making it unsuitable
+    for dense instances where f is large.
   span: s:018
 - approach: No single fixed strategy adapting to instance density f
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: No known algorithm could adapt its guarantee to the density regime of the instance, leaving
-    a gap for low-density instances where better approximation guarantees should be achievable but were
-    not realized by any prior method.
+  why_it_failed: No known algorithm could adapt its guarantee to the density regime
+    of the instance, leaving a gap for low-density instances where better approximation
+    guarantees should be achievable but were not realized by any prior method.
   span: s:007
 operator_interface:
   requires:
   - A ground set of n elements with a family of subsets covering all elements
   - A computable per-element frequency (number of subsets containing each element)
   - A tunable interpolation parameter delta in [0,1] controlling the Light/Heavy split
-  - An objective function decomposable via KL-divergence or entropy over set-assignment distributions
+  - An objective function decomposable via KL-divergence or entropy over set-assignment
+    distributions
   produces:
-  - An additive approximation guarantee Ent(ALG) <= Ent(OPT) + log2(f) + o(1) for f < e
-  - An additive approximation guarantee Ent(ALG) <= Ent(OPT) + log2(e) for f > e (recovering Greedy)
-  - A single-parameter phase transition at f = e identifying the optimal strategy regime
+  - An additive approximation guarantee Ent(ALG) <= Ent(OPT) + log2(f) + o(1) for
+    f < e
+  - An additive approximation guarantee Ent(ALG) <= Ent(OPT) + log2(e) for f > e (recovering
+    Greedy)
+  - A single-parameter phase transition at f = e identifying the optimal strategy
+    regime
   conflicts_with:
-  - Instances where element frequencies are highly non-uniform within the Light/Heavy split (the delta
-    n threshold may misclassify)
+  - Instances where element frequencies are highly non-uniform within the Light/Heavy
+    split (the delta n threshold may misclassify)
   - Objective functions that are not entropy-based or not decomposable via KL-divergence
   - Cases where the o(1) lower-order term does not vanish (small n regime)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a discrete assignment problem''s input elements into two strata by a tunable
-    quantile threshold, apply a max-cardinality-greedy strategy to the low-frequency stratum and a coverage-greedy
-    strategy to the high-frequency stratum, then optimize the threshold parameter to achieve a phase-transition-adaptive
+  abstract_form: 'Partition a discrete assignment problem''s input elements into two
+    strata by a tunable quantile threshold, apply a max-cardinality-greedy strategy
+    to the low-frequency stratum and a coverage-greedy strategy to the high-frequency
+    stratum, then optimize the threshold parameter to achieve a phase-transition-adaptive
     additive approximation guarantee.
 
     '
-  before_state: 'A covering/assignment problem on n elements with m subsets, where a single fixed strategy
-    (either pure max-cardinality or pure coverage-greedy) yields an additive approximation bound that
-    does not improve with instance sparsity.
+  before_state: 'A covering/assignment problem on n elements with m subsets, where
+    a single fixed strategy (either pure max-cardinality or pure coverage-greedy)
+    yields an additive approximation bound that does not improve with instance sparsity.
 
     '
-  obstacle: 'No single fixed greedy strategy adapts its additive approximation guarantee to the instance
-    density parameter f; the Greedy bound is instance-independent while the Biased bound degrades for
-    dense instances, leaving a gap for low-density regimes.
+  obstacle: 'No single fixed greedy strategy adapts its additive approximation guarantee
+    to the instance density parameter f; the Greedy bound is instance-independent
+    while the Biased bound degrades for dense instances, leaving a gap for low-density
+    regimes.
 
     '
-  transformation: 'Introduce a control parameter delta in [0,1] that splits elements into a Light stratum
-    (delta n least-frequent elements, assigned by max-cardinality set) and a Heavy stratum (remaining
-    elements, assigned by coverage-greedy on residual sets). The entropy of the combined assignment is
-    bounded via KL-divergence decomposition and Stirling-type factorial bounds, yielding Ent(ALG) <= Ent(OPT)
-    - (1-delta)*log2((1-delta)/e) + log2(f) + o(1). Optimizing over delta reveals a phase transition at
-    f = e.
+  transformation: 'Introduce a control parameter delta in [0,1] that splits elements
+    into a Light stratum (delta n least-frequent elements, assigned by max-cardinality
+    set) and a Heavy stratum (remaining elements, assigned by coverage-greedy on residual
+    sets). The entropy of the combined assignment is bounded via KL-divergence decomposition
+    and Stirling-type factorial bounds, yielding Ent(ALG) <= Ent(OPT) - (1-delta)*log2((1-delta)/e)
+    + log2(f) + o(1). Optimizing over delta reveals a phase transition at f = e.
 
     '
-  invariant_exploited: 'Non-negativity of KL-divergence: the cross-stratum distributional divergence term
-    D(y_bar || x_bar) >= 0, which cancels or tightens the bound depending on the stratum sizes. Also,
-    the factorial lower bound y_i! >= (y_i/e)^{y_i} (Stirling) converts multiplicative greedy guarantees
-    into additive entropy bounds.
+  invariant_exploited: 'Non-negativity of KL-divergence: the cross-stratum distributional
+    divergence term D(y_bar || x_bar) >= 0, which cancels or tightens the bound depending
+    on the stratum sizes. Also, the factorial lower bound y_i! >= (y_i/e)^{y_i} (Stirling)
+    converts multiplicative greedy guarantees into additive entropy bounds.
 
     '
-  cost_paid: 'An additive log2(f) term in the approximation guarantee (unavoidable for f < e); an o(1)
-    lower-order correction that vanishes asymptotically; O(n log n) sorting to identify the Light/Heavy
-    split by frequency.
+  cost_paid: 'An additive log2(f) term in the approximation guarantee (unavoidable
+    for f < e); an o(1) lower-order correction that vanishes asymptotically; O(n log
+    n) sorting to identify the Light/Heavy split by frequency.
 
     '
   preconditions:
-  - Elements must be rankable by a scalar frequency statistic to define the Light/Heavy split
-  - The objective must be expressible as Shannon entropy of the assignment distribution (or decomposable
-    via KL-divergence)
-  - The covering family must be given explicitly (not oracle access) so that set cardinalities are computable
-  - The parameter f (average element frequency) must be computable or estimable to select optimal delta
+  - Elements must be rankable by a scalar frequency statistic to define the Light/Heavy
+    split
+  - The objective must be expressible as Shannon entropy of the assignment distribution
+    (or decomposable via KL-divergence)
+  - The covering family must be given explicitly (not oracle access) so that set cardinalities
+    are computable
+  - The parameter f (average element frequency) must be computable or estimable to
+    select optimal delta
   failure_modes:
-  - When f >> e, the log2(f) additive term grows and the Biased component provides no benefit; the algorithm
-    degenerates to Greedy (delta=0) and the guarantee is no better than the prior state
-  - When element frequencies are highly heterogeneous within the delta n threshold, the Light stratum
-    may contain high-frequency elements, weakening the max-cardinality bound
+  - When f >> e, the log2(f) additive term grows and the Biased component provides
+    no benefit; the algorithm degenerates to Greedy (delta=0) and the guarantee is
+    no better than the prior state
+  - When element frequencies are highly heterogeneous within the delta n threshold,
+    the Light stratum may contain high-frequency elements, weakening the max-cardinality
+    bound
   - For small n, the o(1) term may not vanish, making the theoretical guarantee vacuous
-  - The two-phase structure does not extend to problems where the objective is not entropy-based or where
-    set cardinalities are not the relevant size metric
+  - The two-phase structure does not extend to problems where the objective is not
+    entropy-based or where set cardinalities are not the relevant size metric
 sources:
 - id: ARXIV-1207.7134
-  title: Improved approximation algorithms for low-density instances of the Minimum Entropy Set Cover
-    Problem
+  title: Improved approximation algorithms for low-density instances of the Minimum
+    Entropy Set Cover Problem
   url: https://arxiv.org/abs/1207.7134
 solves:
 - P-improved-approximation-algorithms-for-low-density-instan
@@ -183,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

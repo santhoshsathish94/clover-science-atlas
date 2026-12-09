@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2006.07148
 kind: solved_problem
-title: Long-term and seasonal variability of wind and wave extremes in the Arctic Ocean
+title: Long-term and seasonal variability of wind and wave extremes in the Arctic
+  Ocean
 year: 2020
 streams:
 - earth-climate
@@ -12,133 +13,146 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: c623ee7a3a0d535fa0056aa5c96c4910223b37e58f8196d7e4747e10eabf1bc1
-one_sentence_insight: Arctic extreme wave heights grew up to 60% because retreating sea ice opened longer
-  fetches for wave generation, not because extreme winds intensified.
-the_trick: Divide each non-stationary time series by a running mean and running standard deviation over
-  a 5-year window to produce a stationary series, then apply classical peaks-over-threshold extreme-value
-  analysis with a Generalised Pareto Distribution, and finally back-transform the fitted distribution
-  using the removed trend and scale to recover time-varying 100-year return levels for any year.
-counterfactual: Without the TS-EVA transformation, classical stationary extreme-value analysis assumes
-  unchanging statistical properties over time—a hypothesis that cannot hold in the rapidly changing, strongly
-  seasonal Arctic—and would produce misleading or invalid return-period estimates.
+one_sentence_insight: Arctic extreme wave heights grew up to 60% because retreating
+  sea ice opened longer fetches for wave generation, not because extreme winds intensified.
+the_trick: Divide each non-stationary time series by a running mean and running standard
+  deviation over a 5-year window to produce a stationary series, then apply classical
+  peaks-over-threshold extreme-value analysis with a Generalised Pareto Distribution,
+  and finally back-transform the fitted distribution using the removed trend and scale
+  to recover time-varying 100-year return levels for any year.
+counterfactual: Without the TS-EVA transformation, classical stationary extreme-value
+  analysis assumes unchanging statistical properties over time—a hypothesis that cannot
+  hold in the rapidly changing, strongly seasonal Arctic—and would produce misleading
+  or invalid return-period estimates.
 enabling_conditions:
-- A 28-year consistent hindcast (1991–2018) from WAVEWATCH III forced by ERA5 reanalysis winds, long enough
-  to span more than one-third of the 100-year return period.
-- Sea-ice concentration above 25% treated as land boundary, allowing open-water wave growth to be resolved
-  in previously ice-covered regions.
-- A 5-year running window for the low-pass filter that is long enough to eliminate noise but short enough
-  to capture desired interannual variability.
-- At least 1000 peaks above the 90th-percentile threshold (peaks at least 48 hours apart) per grid point
-  for a stable GPD fit.
+- A 28-year consistent hindcast (1991–2018) from WAVEWATCH III forced by ERA5 reanalysis
+  winds, long enough to span more than one-third of the 100-year return period.
+- Sea-ice concentration above 25% treated as land boundary, allowing open-water wave
+  growth to be resolved in previously ice-covered regions.
+- A 5-year running window for the low-pass filter that is long enough to eliminate
+  noise but short enough to capture desired interannual variability.
+- At least 1000 peaks above the 90th-percentile threshold (peaks at least 48 hours
+  apart) per grid point for a stable GPD fit.
 problem_structure:
-  objects: Gridded time series of significant wave height H_s and 10-m wind speed U_10 at each Arctic
-    Ocean grid point, each a non-stationary stochastic process with strong seasonality and long-term trend.
-  unknown: Time-varying 100-year return levels for wave height and wind speed at every grid point, plus
-    their 95% confidence intervals, and the attribution of trend drivers (fetch vs. wind).
-  constraints: Classical EVA requires stationarity; the Arctic violates this due to rapid sea-ice retreat
-    (~27% extent loss over 25 years) and strong seasonality. Satellite altimeters do not cover latitudes
-    above 82°. Regions with fewer than ~2 months of open water yield too few peaks for stable GPD fitting.
-  objective: Produce statistically reliable, time-varying extreme-value return levels across the full
-    Arctic Ocean and attribute their trends to physical drivers.
-  regime: 28-year hindcast at 9–22 km Polar Stereographic resolution; 100-year return period requiring
-    records spanning more than one-third of the return period; marginal ice zone excluded due to missing
-    wave-ice interaction physics.
-  invariants: 'The TS-EVA transform is exactly invertible: multiplying the stationary series by S_y(t)
-    and adding T_y(t) perfectly reconstructs the original y(t), guaranteeing that back-transformed return
-    levels remain physically meaningful.'
+  objects: Gridded time series of significant wave height H_s and 10-m wind speed
+    U_10 at each Arctic Ocean grid point, each a non-stationary stochastic process
+    with strong seasonality and long-term trend.
+  unknown: Time-varying 100-year return levels for wave height and wind speed at every
+    grid point, plus their 95% confidence intervals, and the attribution of trend
+    drivers (fetch vs. wind).
+  constraints: Classical EVA requires stationarity; the Arctic violates this due to
+    rapid sea-ice retreat (~27% extent loss over 25 years) and strong seasonality.
+    Satellite altimeters do not cover latitudes above 82°. Regions with fewer than
+    ~2 months of open water yield too few peaks for stable GPD fitting.
+  objective: Produce statistically reliable, time-varying extreme-value return levels
+    across the full Arctic Ocean and attribute their trends to physical drivers.
+  regime: 28-year hindcast at 9–22 km Polar Stereographic resolution; 100-year return
+    period requiring records spanning more than one-third of the return period; marginal
+    ice zone excluded due to missing wave-ice interaction physics.
+  invariants: 'The TS-EVA transform is exactly invertible: multiplying the stationary
+    series by S_y(t) and adding T_y(t) perfectly reconstructs the original y(t), guaranteeing
+    that back-transformed return levels remain physically meaningful.'
 failed_attempts:
-- approach: Classical stationary extreme-value analysis (EVA) assuming time-invariant statistical distributions
+- approach: Classical stationary extreme-value analysis (EVA) assuming time-invariant
+    statistical distributions
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Classical EVA relies on the fundamental assumption that the underlying process is stationary,
-    but the Arctic environment is strongly seasonal and rapidly changing due to sea-ice retreat, making
-    the stationarity hypothesis invalid over any extended period and producing misleading return-period
-    estimates.
+  why_it_failed: Classical EVA relies on the fundamental assumption that the underlying
+    process is stationary, but the Arctic environment is strongly seasonal and rapidly
+    changing due to sea-ice retreat, making the stationarity hypothesis invalid over
+    any extended period and producing misleading return-period estimates.
   span: s:006
-- approach: Assessment of Arctic ocean climate using annual or monthly averages focused only on summer
-    months
+- approach: Assessment of Arctic ocean climate using annual or monthly averages focused
+    only on summer months
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Previous assessments focused on mean conditions and ignored the properties and frequency
-    of occurrence of extremes, leaving the critical question of how extreme-value distributions themselves
-    were shifting year to year entirely unaddressed.
+  why_it_failed: Previous assessments focused on mean conditions and ignored the properties
+    and frequency of occurrence of extremes, leaving the critical question of how
+    extreme-value distributions themselves were shifting year to year entirely unaddressed.
   span: s:006
 - approach: Satellite altimeter observations for long-term trend detection
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Most satellite altimeter sensors do not cover latitudes higher than 82°, creating severe
-    temporal and spatial gaps in the Arctic that exacerbate the difficulty of detecting long-term trends
-    in extreme values.
+  why_it_failed: Most satellite altimeter sensors do not cover latitudes higher than
+    82°, creating severe temporal and spatial gaps in the Arctic that exacerbate the
+    difficulty of detecting long-term trends in extreme values.
   span: s:005
 operator_interface:
   requires:
   - A univariate time series with detectable slow-varying trend in mean and/or variance
-  - A running-window length long enough to suppress noise yet short enough to resolve the target variability
-    scale
-  - Sufficient sample size within each window to yield at least ~1000 threshold-exceeding peaks for a
-    stable tail fit
+  - A running-window length long enough to suppress noise yet short enough to resolve
+    the target variability scale
+  - Sufficient sample size within each window to yield at least ~1000 threshold-exceeding
+    peaks for a stable tail fit
   produces:
   - A stationary residual series suitable for classical extreme-value tail fitting
   - Time-varying return levels for any target year via exact back-transformation
   conflicts_with:
-  - Systems where the dominant variability is faster than the chosen running window (window too long)
-  - Systems where the trend is non-smooth or discontinuous (running mean/std are poor local estimators)
+  - Systems where the dominant variability is faster than the chosen running window
+    (window too long)
+  - Systems where the trend is non-smooth or discontinuous (running mean/std are poor
+    local estimators)
   - Regions or regimes with too few open-water samples to extract a stable tail distribution
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A bijective, dimension-preserving reparameterization that divides a non-stationary series
-    by a locally estimated running mean and running standard deviation, mapping it into a stationary coordinate
-    system where classical tail-distribution fitting is valid, then inverts the map to recover time-varying
-    quantile estimates.
+  abstract_form: 'A bijective, dimension-preserving reparameterization that divides
+    a non-stationary series by a locally estimated running mean and running standard
+    deviation, mapping it into a stationary coordinate system where classical tail-distribution
+    fitting is valid, then inverts the map to recover time-varying quantile estimates.
 
     '
-  before_state: 'A univariate time series whose distributional parameters (mean, variance, tail shape)
-    drift systematically over time, violating the stationarity assumption required by classical extreme-value
-    theory.
+  before_state: 'A univariate time series whose distributional parameters (mean, variance,
+    tail shape) drift systematically over time, violating the stationarity assumption
+    required by classical extreme-value theory.
 
     '
-  obstacle: 'Classical extreme-value analysis requires a stationary process; when the mean and/or variance
-    of the series evolve over time, the empirical tail distribution is a mixture of time-localized distributions,
-    and any single stationary fit is invalid for any specific time window.
+  obstacle: 'Classical extreme-value analysis requires a stationary process; when
+    the mean and/or variance of the series evolve over time, the empirical tail distribution
+    is a mixture of time-localized distributions, and any single stationary fit is
+    invalid for any specific time window.
 
     '
-  transformation: 'For each time point t, compute a running mean T(t) and running standard deviation S(t)
-    over a fixed-width window centered at t. Map y(t) → x(t) = (y(t) − T(t)) / S(t). Fit a tail distribution
-    (e.g., GPD) to exceedances of x(t). Back-transform: y_return(t) = x_return · S(t) + T(t), yielding
-    time-varying return levels.
+  transformation: 'For each time point t, compute a running mean T(t) and running
+    standard deviation S(t) over a fixed-width window centered at t. Map y(t) → x(t)
+    = (y(t) − T(t)) / S(t). Fit a tail distribution (e.g., GPD) to exceedances of
+    x(t). Back-transform: y_return(t) = x_return · S(t) + T(t), yielding time-varying
+    return levels.
 
     '
-  invariant_exploited: 'The exact invertibility of the affine normalization: multiplying by S(t) and adding
-    T(t) perfectly reconstructs y(t), guaranteeing that tail-fit results in the stationary domain map
-    back to physically meaningful quantiles in the original domain without information loss.
+  invariant_exploited: 'The exact invertibility of the affine normalization: multiplying
+    by S(t) and adding T(t) perfectly reconstructs y(t), guaranteeing that tail-fit
+    results in the stationary domain map back to physically meaningful quantiles in
+    the original domain without information loss.
 
     '
-  cost_paid: 'The running-window choice introduces a bandwidth–resolution trade-off: windows that are
-    too long smooth away genuine short-term variability; windows that are too short fail to capture the
-    slow trend and leave residual non-stationarity. Additionally, edge effects at the start and end of
-    the record require special handling, and the method requires a minimum number of threshold exceedances
-    per window for a stable tail fit.
+  cost_paid: 'The running-window choice introduces a bandwidth–resolution trade-off:
+    windows that are too long smooth away genuine short-term variability; windows
+    that are too short fail to capture the slow trend and leave residual non-stationarity.
+    Additionally, edge effects at the start and end of the record require special
+    handling, and the method requires a minimum number of threshold exceedances per
+    window for a stable tail fit.
 
     '
   preconditions:
-  - The non-stationarity must be well-approximated by smooth, slowly varying functions of the mean and
-    standard deviation (capturable by a running-window estimator)
-  - The residual series after normalization must be approximately stationary (no remaining strong temporal
-    dependence in distributional shape)
-  - Sufficient data density within each window to extract a stable empirical tail (minimum ~1000 peaks
-    above threshold)
+  - The non-stationarity must be well-approximated by smooth, slowly varying functions
+    of the mean and standard deviation (capturable by a running-window estimator)
+  - The residual series after normalization must be approximately stationary (no remaining
+    strong temporal dependence in distributional shape)
+  - Sufficient data density within each window to extract a stable empirical tail
+    (minimum ~1000 peaks above threshold)
   failure_modes:
-  - When the underlying process undergoes abrupt regime shifts (discontinuities), the running mean/std
-    are poor local estimators and the residual retains non-stationarity
-  - When the tail shape parameter itself varies strongly with time (not just location and scale), the
-    single stationary GPD fit in the transformed domain is inadequate
-  - When the record is too short relative to the return period, edge effects and window-boundary artifacts
-    dominate the back-transformed return-level estimates
+  - When the underlying process undergoes abrupt regime shifts (discontinuities),
+    the running mean/std are poor local estimators and the residual retains non-stationarity
+  - When the tail shape parameter itself varies strongly with time (not just location
+    and scale), the single stationary GPD fit in the transformed domain is inadequate
+  - When the record is too short relative to the return period, edge effects and window-boundary
+    artifacts dominate the back-transformed return-level estimates
 sources:
 - id: ARXIV-2006.07148
-  title: Long-term and seasonal variability of wind and wave extremes in the Arctic Ocean
+  title: Long-term and seasonal variability of wind and wave extremes in the Arctic
+    Ocean
   url: https://arxiv.org/abs/2006.07148
 solves:
 - P-long-term-and-seasonal-variability-of-wind-and-wave-extr
@@ -180,6 +194,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

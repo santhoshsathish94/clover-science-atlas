@@ -12,116 +12,130 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2af3fe11b922a62a38c9b6aea7c196ca07c595c724b83071d7432adf79df8eb6
-one_sentence_insight: Taking N parallel D3-branes to the large-N limit reveals that the field theory's
-  Hilbert space contains a supergravity sector on Anti-de Sitter space.
-the_trick: Stack N parallel D3-branes in type IIB string theory and perform a decoupling limit where the
-  brane field theory separates from the bulk, then zoom into the near-horizon geometry. The curvature
-  radius of the resulting AdS₅ × S⁵ space scales as N^(1/4) in Planck units, so for large N quantum corrections
-  are suppressed and classical supergravity becomes a reliable approximation.
-counterfactual: Without the large-N limit, the curvature radius in Planck units remains small, quantum
-  and stringy corrections dominate, and the supergravity approximation cannot be trusted as a valid description
-  of the gravitational dual.
+one_sentence_insight: Taking N parallel D3-branes to the large-N limit reveals that
+  the field theory's Hilbert space contains a supergravity sector on Anti-de Sitter
+  space.
+the_trick: Stack N parallel D3-branes in type IIB string theory and perform a decoupling
+  limit where the brane field theory separates from the bulk, then zoom into the near-horizon
+  geometry. The curvature radius of the resulting AdS₅ × S⁵ space scales as N^(1/4)
+  in Planck units, so for large N quantum corrections are suppressed and classical
+  supergravity becomes a reliable approximation.
+counterfactual: Without the large-N limit, the curvature radius in Planck units remains
+  small, quantum and stringy corrections dominate, and the supergravity approximation
+  cannot be trusted as a valid description of the gravitational dual.
 enabling_conditions:
-- N must be large enough that the AdS radius in Planck units (proportional to N^(1/4)) is much greater
-  than the Planck length, suppressing quantum corrections.
-- The 't Hooft coupling g_YM^2 N must be large so that the supergravity (classical string) approximation
-  on the gravity side is valid.
-- The decoupling limit (alpha' → 0 with open-string metric fixed) must cleanly separate brane dynamics
-  from bulk gravitational modes.
-- The near-horizon geometry must exhibit exact AdS₅ × S⁵ isometry matching the field theory superconformal
-  group.
+- N must be large enough that the AdS radius in Planck units (proportional to N^(1/4))
+  is much greater than the Planck length, suppressing quantum corrections.
+- The 't Hooft coupling g_YM^2 N must be large so that the supergravity (classical
+  string) approximation on the gravity side is valid.
+- The decoupling limit (alpha' → 0 with open-string metric fixed) must cleanly separate
+  brane dynamics from bulk gravitational modes.
+- The near-horizon geometry must exhibit exact AdS₅ × S⁵ isometry matching the field
+  theory superconformal group.
 problem_structure:
-  objects: N parallel D3-branes in type IIB string theory, the near-horizon geometry (AdS₅ × S⁵), the
-    worldvolume gauge theory (N=4 super-Yang-Mills in 3+1 dimensions), the 't Hooft coupling, and the
-    ten-dimensional Planck length.
-  unknown: Whether a specific large-N limit of the conformal field theory contains supergravity states
-    in its Hilbert space, and whether the near-horizon geometry can be trusted as a classical gravitational
-    background.
-  constraints: The decoupling limit must hold (alpha' → 0 with brane energy fixed). The superconformal
-    group SO(2,4) × SO(6) of the field theory must match the isometry group of AdS₅ × S⁵. Quantum corrections
-    must be suppressed, requiring large N.
-  objective: Identify a field theory limit whose Hilbert space explicitly contains graviton and supergravity
-    states, establishing a concrete duality between a conformal field theory and quantum gravity on a
-    specific curved background.
-  regime: Large-N ('t Hooft) limit with large 't Hooft coupling in 3+1 dimensional gauge theory dual to
-    type IIB string theory on AdS₅ × S⁵.
-  invariants: The superconformal symmetry group SO(2,4) × R-symmetry SO(6) is preserved. The ratio R/l_p
-    ∝ N^(1/4) is the key scaling invariant. The five-form flux through S⁵ is quantized and fixed by N.
+  objects: N parallel D3-branes in type IIB string theory, the near-horizon geometry
+    (AdS₅ × S⁵), the worldvolume gauge theory (N=4 super-Yang-Mills in 3+1 dimensions),
+    the 't Hooft coupling, and the ten-dimensional Planck length.
+  unknown: Whether a specific large-N limit of the conformal field theory contains
+    supergravity states in its Hilbert space, and whether the near-horizon geometry
+    can be trusted as a classical gravitational background.
+  constraints: The decoupling limit must hold (alpha' → 0 with brane energy fixed).
+    The superconformal group SO(2,4) × SO(6) of the field theory must match the isometry
+    group of AdS₅ × S⁵. Quantum corrections must be suppressed, requiring large N.
+  objective: Identify a field theory limit whose Hilbert space explicitly contains
+    graviton and supergravity states, establishing a concrete duality between a conformal
+    field theory and quantum gravity on a specific curved background.
+  regime: Large-N ('t Hooft) limit with large 't Hooft coupling in 3+1 dimensional
+    gauge theory dual to type IIB string theory on AdS₅ × S⁵.
+  invariants: The superconformal symmetry group SO(2,4) × R-symmetry SO(6) is preserved.
+    The ratio R/l_p ∝ N^(1/4) is the key scaling invariant. The five-form flux through
+    S⁵ is quantized and fixed by N.
 failed_attempts:
-- approach: Decoupling limit isolating brane gauge theory from bulk gravity without identifying the gravitational
-    dual within the field theory.
+- approach: Decoupling limit isolating brane gauge theory from bulk gravity without
+    identifying the gravitational dual within the field theory.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Previous approaches successfully isolated the gauge theory on the brane but did not reveal
-    the gravitational dual structure embedded within the field theory itself, leaving the connection between
-    the conformal field theory and supergravity on Anti-de Sitter spaces unproven.
+  why_it_failed: Previous approaches successfully isolated the gauge theory on the
+    brane but did not reveal the gravitational dual structure embedded within the
+    field theory itself, leaving the connection between the conformal field theory
+    and supergravity on Anti-de Sitter spaces unproven.
   span: s:004
-- approach: Trusting the near-horizon geometry as a full quantum gravity solution without a suppression
-    parameter for quantum corrections.
+- approach: Trusting the near-horizon geometry as a full quantum gravity solution
+    without a suppression parameter for quantum corrections.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Without a parameter like 1/N to suppress quantum corrections, the supergravity solution
-    could not be rigorously justified as a limit of the full string theory, making the near-horizon geometry
-    unreliable as a classical background.
+  why_it_failed: Without a parameter like 1/N to suppress quantum corrections, the
+    supergravity solution could not be rigorously justified as a limit of the full
+    string theory, making the near-horizon geometry unreliable as a classical background.
   span: s:005
 operator_interface:
   requires:
-  - A system with a tunable parameter N whose product with a coupling constant controls the curvature
-    radius in fundamental units
+  - A system with a tunable parameter N whose product with a coupling constant controls
+    the curvature radius in fundamental units
   - A decoupling limit that separates a near-region geometry from a far-region bulk
-  - A symmetry group on the boundary theory that can be matched to isometries of the emergent geometry
+  - A symmetry group on the boundary theory that can be matched to isometries of the
+    emergent geometry
   produces:
-  - A classical geometric description valid when N is large enough that quantum corrections scale as negative
-    powers of N
+  - A classical geometric description valid when N is large enough that quantum corrections
+    scale as negative powers of N
   - An exact identification between boundary symmetry algebra and bulk isometry group
   conflicts_with:
-  - When N is small the curvature radius in fundamental units is too small and quantum corrections dominate,
-    invalidating the classical description
-  - When global topology or boundary conditions introduce effects not captured by local geometric analysis
+  - When N is small the curvature radius in fundamental units is too small and quantum
+    corrections dominate, invalidating the classical description
+  - When global topology or boundary conditions introduce effects not captured by
+    local geometric analysis
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A decoupling limit separates a near-region from a far-region of a multi-component system,
-    and a large-N parameter suppresses quantum corrections in the near-region, yielding a tractable classical
-    description governed by an identified symmetry group.
+  abstract_form: 'A decoupling limit separates a near-region from a far-region of
+    a multi-component system, and a large-N parameter suppresses quantum corrections
+    in the near-region, yielding a tractable classical description governed by an
+    identified symmetry group.
 
     '
-  before_state: 'A system of N interacting components whose full description couples a near-region dynamics
-    to a far-region bulk, with no controlled parameter to justify a classical approximation of the near-region.
+  before_state: 'A system of N interacting components whose full description couples
+    a near-region dynamics to a far-region bulk, with no controlled parameter to justify
+    a classical approximation of the near-region.
 
     '
-  obstacle: 'The near-region geometry has curvature comparable to the fundamental scale, so quantum corrections
-    are unsuppressed and the classical description cannot be trusted; no known mechanism connects the
-    near-region dynamics to a gravitational or geometric dual.
+  obstacle: 'The near-region geometry has curvature comparable to the fundamental
+    scale, so quantum corrections are unsuppressed and the classical description cannot
+    be trusted; no known mechanism connects the near-region dynamics to a gravitational
+    or geometric dual.
 
     '
-  transformation: '(1) Take a decoupling limit that freezes the far-region bulk while isolating the near-region
-    dynamics. (2) Zoom into the near-region to obtain a maximally symmetric geometry. (3) Exploit the
-    scaling law R ~ N^(1/4) (in fundamental units) so that increasing N suppresses all quantum corrections
-    by powers of 1/N, rendering the classical geometric description exact in the large-N limit. (4) Identify
-    the symmetry algebra of the boundary theory with the isometry group of the emergent geometry.
+  transformation: '(1) Take a decoupling limit that freezes the far-region bulk while
+    isolating the near-region dynamics. (2) Zoom into the near-region to obtain a
+    maximally symmetric geometry. (3) Exploit the scaling law R ~ N^(1/4) (in fundamental
+    units) so that increasing N suppresses all quantum corrections by powers of 1/N,
+    rendering the classical geometric description exact in the large-N limit. (4)
+    Identify the symmetry algebra of the boundary theory with the isometry group of
+    the emergent geometry.
 
     '
-  invariant_exploited: 'The curvature radius in fundamental units scales as a positive power of N, providing
-    a controlled expansion parameter; additionally, the superconformal symmetry algebra of the boundary
-    theory exactly matches the isometry algebra of the emergent geometry.
+  invariant_exploited: 'The curvature radius in fundamental units scales as a positive
+    power of N, providing a controlled expansion parameter; additionally, the superconformal
+    symmetry algebra of the boundary theory exactly matches the isometry algebra of
+    the emergent geometry.
 
     '
-  cost_paid: 'The far-region bulk degrees of freedom are discarded (decoupled); the classical approximation
-    is only valid for large N and large ''t Hooft coupling; global and topological effects of the emergent
-    geometry require separate treatment beyond the local classical analysis.
+  cost_paid: 'The far-region bulk degrees of freedom are discarded (decoupled); the
+    classical approximation is only valid for large N and large ''t Hooft coupling;
+    global and topological effects of the emergent geometry require separate treatment
+    beyond the local classical analysis.
 
     '
   preconditions:
-  - A family of systems parameterized by N where a geometric quantity scales as a positive power of N
-    in fundamental units
+  - A family of systems parameterized by N where a geometric quantity scales as a
+    positive power of N in fundamental units
   - A decoupling limit that cleanly separates near-region from far-region dynamics
   - A boundary symmetry algebra rich enough to be matched to bulk isometries
   failure_modes:
-  - When N is small the curvature radius in fundamental units is too small, quantum corrections dominate,
-    and the classical description breaks down
-  - When global boundary conditions or topology introduce effects invisible to local geometric analysis
-  - When the symmetry algebra of the boundary theory does not fully match the isometry group of the emergent
-    geometry, leaving the correspondence incomplete
+  - When N is small the curvature radius in fundamental units is too small, quantum
+    corrections dominate, and the classical description breaks down
+  - When global boundary conditions or topology introduce effects invisible to local
+    geometric analysis
+  - When the symmetry algebra of the boundary theory does not fully match the isometry
+    group of the emergent geometry, leaving the correspondence incomplete
 sources:
 - id: W2166248051
   title: The Large-N Limit of Superconformal Field Theories and Supergravity
@@ -166,6 +180,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

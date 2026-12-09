@@ -12,117 +12,135 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f80aca9f0f0f740df690245156575ac19e8d8dde27c27507f01e11e2ddd23a47
-one_sentence_insight: Averaging or voting over many predictors built on bootstrap resamples of the training
-  data reduces variance and improves accuracy for unstable learners.
-the_trick: 'The vital element is the instability of the base prediction method: if perturbing the learning
-  set causes significant changes in the predictor, then averaging (for regression) or plurality voting
-  (for classification) over many such perturbed predictors cancels out sample-specific variance. Each
-  bootstrap replicate captures a different idiosyncratic slice of the data, and the aggregate smooths
-  away the noise that any single fit would carry.'
-counterfactual: For stable procedures where small changes in the learning set produce only small changes
-  in the predictor, bagging does not help and can even hurt, because the bootstrap approximation to the
-  underlying distribution introduces bias that degrades accuracy. Without instability to exploit, there
-  is no variance to cancel.
+one_sentence_insight: Averaging or voting over many predictors built on bootstrap
+  resamples of the training data reduces variance and improves accuracy for unstable
+  learners.
+the_trick: 'The vital element is the instability of the base prediction method: if
+  perturbing the learning set causes significant changes in the predictor, then averaging
+  (for regression) or plurality voting (for classification) over many such perturbed
+  predictors cancels out sample-specific variance. Each bootstrap replicate captures
+  a different idiosyncratic slice of the data, and the aggregate smooths away the
+  noise that any single fit would carry.'
+counterfactual: For stable procedures where small changes in the learning set produce
+  only small changes in the predictor, bagging does not help and can even hurt, because
+  the bootstrap approximation to the underlying distribution introduces bias that
+  degrades accuracy. Without instability to exploit, there is no variance to cancel.
 enabling_conditions:
-- The base predictor must be unstable, meaning small perturbations of the learning set cause large changes
-  in the constructed predictor.
-- Multiple bootstrap replicates must be generated and combined via averaging or plurality voting.
-- The original learning set must be large enough that sampling with replacement approximates sampling
-  from the underlying distribution.
+- The base predictor must be unstable, meaning small perturbations of the learning
+  set cause large changes in the constructed predictor.
+- Multiple bootstrap replicates must be generated and combined via averaging or plurality
+  voting.
+- The original learning set must be large enough that sampling with replacement approximates
+  sampling from the underlying distribution.
 problem_structure:
-  objects: A single finite learning set Ω of N observations {(yₙ, xₙ)}, a predictor function φ(x, Ω) mapping
-    inputs to numerical or categorical outputs, and bootstrap replicates Ω_B drawn by sampling with replacement
-    from Ω.
-  unknown: An aggregated predictor φ_A(x) that achieves lower expected error (mean-squared error for regression,
-    misclassification rate for classification) than any individual predictor built from a single learning
-    set.
-  constraints: Only one original learning set Ω is available; no additional data or distributional knowledge
-    beyond Ω can be used. The base predictor must be unstable for bagging to help. Bootstrap samples are
-    drawn with replacement from Ω, so each replicate has size N but contains roughly 63.2% unique observations.
-  objective: Minimize the expected prediction error of the aggregated predictor by reducing the variance
-    component of the error decomposition across bootstrap replicates.
-  regime: Finite-sample regime with a single available learning set; the method operates by simulating
-    additional samples via bootstrapping from the original set.
-  invariants: The underlying true distribution P_Ω is fixed but unknown; the bootstrap distribution P̂_Ω
-    approximates it. The instability of the base predictor is a fixed property that determines whether
-    bagging helps or hurts.
+  objects: A single finite learning set Ω of N observations {(yₙ, xₙ)}, a predictor
+    function φ(x, Ω) mapping inputs to numerical or categorical outputs, and bootstrap
+    replicates Ω_B drawn by sampling with replacement from Ω.
+  unknown: An aggregated predictor φ_A(x) that achieves lower expected error (mean-squared
+    error for regression, misclassification rate for classification) than any individual
+    predictor built from a single learning set.
+  constraints: Only one original learning set Ω is available; no additional data or
+    distributional knowledge beyond Ω can be used. The base predictor must be unstable
+    for bagging to help. Bootstrap samples are drawn with replacement from Ω, so each
+    replicate has size N but contains roughly 63.2% unique observations.
+  objective: Minimize the expected prediction error of the aggregated predictor by
+    reducing the variance component of the error decomposition across bootstrap replicates.
+  regime: Finite-sample regime with a single available learning set; the method operates
+    by simulating additional samples via bootstrapping from the original set.
+  invariants: The underlying true distribution P_Ω is fixed but unknown; the bootstrap
+    distribution P̂_Ω approximates it. The instability of the base predictor is a
+    fixed property that determines whether bagging helps or hurts.
 failed_attempts:
-- approach: Single predictor built from one finite learning set using unstable methods (neural nets, CART,
-    subset selection)
+- approach: Single predictor built from one finite learning set using unstable methods
+    (neural nets, CART, subset selection)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Unstable prediction procedures produce highly variable outputs depending on the specific
-    training sample, so a single predictor carries all the variance induced by that particular sample's
-    idiosyncrasies, making its accuracy unreliable and suboptimal.
+  why_it_failed: Unstable prediction procedures produce highly variable outputs depending
+    on the specific training sample, so a single predictor carries all the variance
+    induced by that particular sample's idiosyncrasies, making its accuracy unreliable
+    and suboptimal.
   span: s:004
-- approach: Relying on the base learner's inherent accuracy without any aggregation or stabilization mechanism
+- approach: Relying on the base learner's inherent accuracy without any aggregation
+    or stabilization mechanism
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: There was no systematic way to exploit the instability of the base learner; the bottleneck
-    was not the base learner itself but the inability to stabilize its output across different data realizations
-    without additional information beyond the original learning set.
+  why_it_failed: There was no systematic way to exploit the instability of the base
+    learner; the bottleneck was not the base learner itself but the inability to stabilize
+    its output across different data realizations without additional information beyond
+    the original learning set.
   span: s:004
 operator_interface:
   requires:
-  - A base predictor whose output is highly variable under perturbation of the training set (unstable
-    predictor)
-  - A finite original learning set from which bootstrap replicates can be drawn with replacement
+  - A base predictor whose output is highly variable under perturbation of the training
+    set (unstable predictor)
+  - A finite original learning set from which bootstrap replicates can be drawn with
+    replacement
   - An aggregation rule (mean for numerical outputs, plurality vote for class labels)
   produces:
-  - A single aggregated predictor whose mean-squared error (numerical) or misclassification rate (classification)
-    is provably no worse than the average error of individual bootstrap predictors
-  - Variance of the predictor across data realizations reduced by a factor proportional to the number
-    of bootstrap replicates
+  - A single aggregated predictor whose mean-squared error (numerical) or misclassification
+    rate (classification) is provably no worse than the average error of individual
+    bootstrap predictors
+  - Variance of the predictor across data realizations reduced by a factor proportional
+    to the number of bootstrap replicates
   conflicts_with:
-  - Stable base predictors where small perturbations of the training set produce negligible changes in
-    the predictor (bagging adds bootstrap bias without reducing variance)
-  - Base predictors already operating near the theoretical accuracy limit of the data distribution
+  - Stable base predictors where small perturbations of the training set produce negligible
+    changes in the predictor (bagging adds bootstrap bias without reducing variance)
+  - Base predictors already operating near the theoretical accuracy limit of the data
+    distribution
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Generate B independent resampled datasets from a single finite dataset, build an unstable
-    predictor on each, and aggregate (average or vote) to reduce the variance of the predictor''s output,
-    exploiting the inequality E[Z²] ≥ (E[Z])² to guarantee the aggregated estimator''s error is no greater
-    than the average individual error.
+  abstract_form: 'Generate B independent resampled datasets from a single finite dataset,
+    build an unstable predictor on each, and aggregate (average or vote) to reduce
+    the variance of the predictor''s output, exploiting the inequality E[Z²] ≥ (E[Z])²
+    to guarantee the aggregated estimator''s error is no greater than the average
+    individual error.
 
     '
-  before_state: 'A single finite training set Ω of N observations and an unstable base predictor φ(x,
-    Ω) whose output varies significantly under perturbation of Ω, yielding high-variance, unreliable predictions.
+  before_state: 'A single finite training set Ω of N observations and an unstable
+    base predictor φ(x, Ω) whose output varies significantly under perturbation of
+    Ω, yielding high-variance, unreliable predictions.
 
     '
-  obstacle: 'The base predictor is unstable—small changes in the training sample cause large changes in
-    the constructed predictor—so the single predictor carries all the variance induced by the particular
-    sample''s idiosyncrasies, and no additional information beyond Ω is available to stabilize it.
+  obstacle: 'The base predictor is unstable—small changes in the training sample cause
+    large changes in the constructed predictor—so the single predictor carries all
+    the variance induced by the particular sample''s idiosyncrasies, and no additional
+    information beyond Ω is available to stabilize it.
 
     '
-  transformation: '(1) Draw B bootstrap replicates Ω_B from Ω by sampling with replacement, each of size
-    N. (2) Build a predictor φ(x, Ω_B) on each replicate. (3) Aggregate: for numerical outputs compute
-    φ_A(x) = (1/B) Σ φ(x, Ω_B); for class labels take the plurality vote across all B predictors.
+  transformation: '(1) Draw B bootstrap replicates Ω_B from Ω by sampling with replacement,
+    each of size N. (2) Build a predictor φ(x, Ω_B) on each replicate. (3) Aggregate:
+    for numerical outputs compute φ_A(x) = (1/B) Σ φ(x, Ω_B); for class labels take
+    the plurality vote across all B predictors.
 
     '
-  invariant_exploited: 'The variance decomposition identity: MSE of the aggregated predictor equals the
-    average individual MSE minus the variance of φ across replicates, which is non-negative—so aggregation
-    can only reduce (never increase) the expected squared error relative to the average individual predictor.
+  invariant_exploited: 'The variance decomposition identity: MSE of the aggregated
+    predictor equals the average individual MSE minus the variance of φ across replicates,
+    which is non-negative—so aggregation can only reduce (never increase) the expected
+    squared error relative to the average individual predictor.
 
     '
-  cost_paid: 'B-fold increase in training computation (B independent predictor fits); each bootstrap sample
-    has ~63.2% unique observations, introducing a slight distributional bias relative to the true underlying
-    distribution P; no inter-replicate communication is needed, so the cost is parallelizable but still
-    multiplicative in B.
+  cost_paid: 'B-fold increase in training computation (B independent predictor fits);
+    each bootstrap sample has ~63.2% unique observations, introducing a slight distributional
+    bias relative to the true underlying distribution P; no inter-replicate communication
+    is needed, so the cost is parallelizable but still multiplicative in B.
 
     '
   preconditions:
-  - The base predictor must be unstable (output varies substantially under perturbation of the training
-    set) for bagging to provide improvement.
-  - The original learning set must be large enough that bootstrap resampling provides a reasonable approximation
-    to the underlying distribution.
-  - An aggregation rule (mean or plurality vote) must be well-defined for the predictor's output space.
+  - The base predictor must be unstable (output varies substantially under perturbation
+    of the training set) for bagging to provide improvement.
+  - The original learning set must be large enough that bootstrap resampling provides
+    a reasonable approximation to the underlying distribution.
+  - An aggregation rule (mean or plurality vote) must be well-defined for the predictor's
+    output space.
   failure_modes:
-  - When the base predictor is stable (small perturbations of the training set produce small changes in
-    the predictor), bagging provides no variance reduction and the bootstrap bias degrades accuracy.
-  - When the base predictor is already near the theoretical accuracy limit of the data distribution, no
-    amount of bagging helps.
-  - For stable procedures using many variables (e.g., subset selection with large p), bagged predictors
-    can have larger error than unbagged ones due to a cross-over effect.
+  - When the base predictor is stable (small perturbations of the training set produce
+    small changes in the predictor), bagging provides no variance reduction and the
+    bootstrap bias degrades accuracy.
+  - When the base predictor is already near the theoretical accuracy limit of the
+    data distribution, no amount of bagging helps.
+  - For stable procedures using many variables (e.g., subset selection with large
+    p), bagged predictors can have larger error than unbagged ones due to a cross-over
+    effect.
 sources:
 - id: W2912934387
   title: Bagging Predictors
@@ -166,6 +184,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

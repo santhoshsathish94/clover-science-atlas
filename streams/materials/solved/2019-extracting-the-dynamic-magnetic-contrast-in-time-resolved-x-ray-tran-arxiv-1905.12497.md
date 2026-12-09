@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1905.12497
 kind: solved_problem
-title: Extracting the Dynamic Magnetic Contrast in Time-Resolved X-ray Transmission Microscopy
+title: Extracting the Dynamic Magnetic Contrast in Time-Resolved X-ray Transmission
+  Microscopy
 year: 2019
 streams:
 - materials
@@ -12,141 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 88d23e4a7a98e9be7e5048d93064d6114e0e4b3a1b8d951aad33de1c47a857c6
-one_sentence_insight: Time-resolved STXM resolves element-specific ferromagnetic resonance at microwave
-  frequencies with 20 nm spatial resolution by isolating dynamic magnetic contrast from membrane background
-  via XMCD.
-the_trick: The key trick is defining regions of interest from time-averaged Z-contrast images so that
-  the absorption coefficient of the magnetic specimen alone can be separated from the SiN-membrane background
-  using a modified two-layer Beer-Lambert law. By averaging the transmission signal over membrane-only
-  areas and subtracting, the oscillating background contribution μ_m is eliminated, leaving only the pure
+one_sentence_insight: Time-resolved STXM resolves element-specific ferromagnetic resonance
+  at microwave frequencies with 20 nm spatial resolution by isolating dynamic magnetic
+  contrast from membrane background via XMCD.
+the_trick: The key trick is defining regions of interest from time-averaged Z-contrast
+  images so that the absorption coefficient of the magnetic specimen alone can be
+  separated from the SiN-membrane background using a modified two-layer Beer-Lambert
+  law. By averaging the transmission signal over membrane-only areas and subtracting,
+  the oscillating background contribution μ_m is eliminated, leaving only the pure
   dynamic magnetic contrast Δμ attributable to the specimen.
-counterfactual: Without background correction, small changes in dynamic magnetization cannot be measured
-  properly because oscillating background signals from the SiN membrane obscure the weak magnetization-dependent
-  absorption changes. The dynamic contrast Δμ would be buried in membrane transmission noise, making quantitative
+counterfactual: Without background correction, small changes in dynamic magnetization
+  cannot be measured properly because oscillating background signals from the SiN
+  membrane obscure the weak magnetization-dependent absorption changes. The dynamic
+  contrast Δμ would be buried in membrane transmission noise, making quantitative
   extraction of the precession opening angle impossible.
 enabling_conditions:
-- Availability of time-averaged Z-contrast images to define clean regions of interest separating specimen
-  from membrane
-- Modified two-layer Beer-Lambert law accounting for both specimen and membrane absorption coefficients
-  and thicknesses
-- Synchronized time-resolved detection at multiple phases of microwave-driven magnetization precession
+- Availability of time-averaged Z-contrast images to define clean regions of interest
+  separating specimen from membrane
+- Modified two-layer Beer-Lambert law accounting for both specimen and membrane absorption
+  coefficients and thicknesses
+- Synchronized time-resolved detection at multiple phases of microwave-driven magnetization
+  precession
 - X-ray polarization switching (σ⁺ to σ⁻) to verify true XMCD contrast sign reversal
-- Micro-resonator excitation enabling FMR at frequencies up to 10 GHz within the STXM focal spot
+- Micro-resonator excitation enabling FMR at frequencies up to 10 GHz within the STXM
+  focal spot
 problem_structure:
-  objects: A two-layer physical system consisting of a thin magnetic specimen (e.g., Py or Co nanostructures)
-    deposited on a SiN membrane, probed by circularly polarized X-rays at element-specific core-level
-    absorption edges.
-  unknown: The dynamic magnetic contrast Δμ (change in absorption coefficient due to magnetization precession),
-    from which the precession opening angle θ can be extracted given known specimen thickness t.
-  constraints: X-ray transmission follows Beer-Lambert exponential attenuation through both layers simultaneously;
-    membrane background oscillates with microwave excitation; absolute phase is complicated by unknown
-    electron bunch and X-ray pulse travel times; detection sensitivity must overcome membrane absorption
-    fluctuations.
-  objective: Extract the amplitude A of dynamic magnetic contrast Δμ as a function of microwave excitation,
-    resolving element-specific FMR at the nanoscale with quantitative accuracy.
-  regime: Microwave-frequency ferromagnetic resonance (up to ~10 GHz) probed at synchrotron X-ray absorption
-    edges with ~20 nm spatial resolution on thin-film magnetic nanostructures.
-  invariants: Total X-ray path through specimen plus membrane is fixed by geometry; membrane absorption
-    coefficient μ_m and thickness t_m are constant; XMCD contrast must reverse sign when X-ray helicity
-    flips from σ⁺ to σ⁻, providing a built-in consistency check.
+  objects: A two-layer physical system consisting of a thin magnetic specimen (e.g.,
+    Py or Co nanostructures) deposited on a SiN membrane, probed by circularly polarized
+    X-rays at element-specific core-level absorption edges.
+  unknown: The dynamic magnetic contrast Δμ (change in absorption coefficient due
+    to magnetization precession), from which the precession opening angle θ can be
+    extracted given known specimen thickness t.
+  constraints: X-ray transmission follows Beer-Lambert exponential attenuation through
+    both layers simultaneously; membrane background oscillates with microwave excitation;
+    absolute phase is complicated by unknown electron bunch and X-ray pulse travel
+    times; detection sensitivity must overcome membrane absorption fluctuations.
+  objective: Extract the amplitude A of dynamic magnetic contrast Δμ as a function
+    of microwave excitation, resolving element-specific FMR at the nanoscale with
+    quantitative accuracy.
+  regime: Microwave-frequency ferromagnetic resonance (up to ~10 GHz) probed at synchrotron
+    X-ray absorption edges with ~20 nm spatial resolution on thin-film magnetic nanostructures.
+  invariants: Total X-ray path through specimen plus membrane is fixed by geometry;
+    membrane absorption coefficient μ_m and thickness t_m are constant; XMCD contrast
+    must reverse sign when X-ray helicity flips from σ⁺ to σ⁻, providing a built-in
+    consistency check.
 failed_attempts:
 - approach: Classical resonator-based ferromagnetic resonance (FMR) spectroscopy
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Classical resonator-based FMR measurements have a detection limit of around 10¹¹ spins,
-    making it impossible to detect single micro- or nano-sized magnetic objects whose spin count falls
-    below this threshold.
+  why_it_failed: Classical resonator-based FMR measurements have a detection limit
+    of around 10¹¹ spins, making it impossible to detect single micro- or nano-sized
+    magnetic objects whose spin count falls below this threshold.
   span: s:004
 - approach: Lithographically fabricated micro-resonators for enhanced FMR sensitivity
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Although micro-resonators improved spin sensitivity to 10⁶ spins, they lack spatial resolution
-    below their diameter (typically tens of microns), making it impossible to separate FMR signals of
-    individual nanoparticles from ensemble signals within the resonator active area.
+  why_it_failed: Although micro-resonators improved spin sensitivity to 10⁶ spins,
+    they lack spatial resolution below their diameter (typically tens of microns),
+    making it impossible to separate FMR signals of individual nanoparticles from
+    ensemble signals within the resonator active area.
   span: s:004
-- approach: Uncorrected STXM-FMR transmission measurements without membrane background subtraction
+- approach: Uncorrected STXM-FMR transmission measurements without membrane background
+    subtraction
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Background signals from the SiN membrane oscillated with microwave excitation and obscured
-    small magnetization changes, making it impossible to distinguish the specimen's dynamic magnetic contrast
-    from membrane-induced transmission artifacts.
+  why_it_failed: Background signals from the SiN membrane oscillated with microwave
+    excitation and obscured small magnetization changes, making it impossible to distinguish
+    the specimen's dynamic magnetic contrast from membrane-induced transmission artifacts.
   span: s:014
 operator_interface:
   requires:
-  - A two-layer system where one layer (background) has spatially uniform and separable absorption distinct
-    from the target layer
-  - Time-resolved detection synchronized to the periodic excitation frequency of the dynamic phenomenon
-  - Regions of interest definable from time-averaged structural images to partition target from background
-  - A binary or helicity-dependent probe whose interaction with the target signal reverses sign under
-    a controllable external parameter
+  - A two-layer system where one layer (background) has spatially uniform and separable
+    absorption distinct from the target layer
+  - Time-resolved detection synchronized to the periodic excitation frequency of the
+    dynamic phenomenon
+  - Regions of interest definable from time-averaged structural images to partition
+    target from background
+  - A binary or helicity-dependent probe whose interaction with the target signal
+    reverses sign under a controllable external parameter
   produces:
-  - Element-specific dynamic contrast amplitude Δμ extracted free of static background transmission
+  - Element-specific dynamic contrast amplitude Δμ extracted free of static background
+    transmission
   - Spatially resolved map of magnetization precession opening angle θ at ~20 nm resolution
-  - Quantitative absorption coefficient change between two excitation states (e.g., microwave on/off)
+  - Quantitative absorption coefficient change between two excitation states (e.g.,
+    microwave on/off)
   conflicts_with:
-  - Background layer exhibits oscillating transmission at the excitation frequency (e.g., detector artifacts
-    coupled to excitation), making background subtraction invalid
-  - Target and background absorption coefficients are indistinguishable or spatially overlapping without
-    clear ROI boundaries
+  - Background layer exhibits oscillating transmission at the excitation frequency
+    (e.g., detector artifacts coupled to excitation), making background subtraction
+    invalid
+  - Target and background absorption coefficients are indistinguishable or spatially
+    overlapping without clear ROI boundaries
   - Absolute phase of the dynamic signal is required but unknown phase offsets (excitation-to-response
     delay, pulse travel time) cannot be calibrated
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'A spatially resolved differential measurement isolates a weak dynamic signal from a
-    dominant static background by defining disjoint regions of interest from a time-averaged structural
-    image, applying a two-layer additive absorption model, and extracting the pure dynamic contrast through
-    background-subtracted or ratio-based evaluation across synchronized phase-resolved acquisitions.
+  abstract_form: 'A spatially resolved differential measurement isolates a weak dynamic
+    signal from a dominant static background by defining disjoint regions of interest
+    from a time-averaged structural image, applying a two-layer additive absorption
+    model, and extracting the pure dynamic contrast through background-subtracted
+    or ratio-based evaluation across synchronized phase-resolved acquisitions.
 
     '
-  before_state: 'A composite system where a target layer exhibiting a weak periodic dynamic response is
-    supported on a background layer with non-negligible and spatially varying static transmission; the
-    dynamic signal is buried within the static background and cannot be directly resolved.
+  before_state: 'A composite system where a target layer exhibiting a weak periodic
+    dynamic response is supported on a background layer with non-negligible and spatially
+    varying static transmission; the dynamic signal is buried within the static background
+    and cannot be directly resolved.
 
     '
-  obstacle: 'The background layer contributes a large, oscillating transmission signal at the same frequency
-    as the dynamic phenomenon of interest, so naive differencing (e.g., excitation on/off) leaves residual
-    background artifacts that overwhelm the small dynamic contrast.
+  obstacle: 'The background layer contributes a large, oscillating transmission signal
+    at the same frequency as the dynamic phenomenon of interest, so naive differencing
+    (e.g., excitation on/off) leaves residual background artifacts that overwhelm
+    the small dynamic contrast.
 
     '
-  transformation: '(1) Acquire time-averaged structural images to define spatially disjoint ROIs for target
-    and background regions. (2) Model total transmission via a two-layer multiplicative Beer-Lambert law
-    (additive in absorption coefficients). (3) For each phase-resolved time step, subtract or ratio the
-    background ROI signal from the target ROI signal, canceling the static background absorption coefficient
-    μ_m. (4) Extract the dynamic amplitude A ∝ Δμ·t from the phase-resolved contrast, where t is the known
-    target thickness.
+  transformation: '(1) Acquire time-averaged structural images to define spatially
+    disjoint ROIs for target and background regions. (2) Model total transmission
+    via a two-layer multiplicative Beer-Lambert law (additive in absorption coefficients).
+    (3) For each phase-resolved time step, subtract or ratio the background ROI signal
+    from the target ROI signal, canceling the static background absorption coefficient
+    μ_m. (4) Extract the dynamic amplitude A ∝ Δμ·t from the phase-resolved contrast,
+    where t is the known target thickness.
 
     '
-  invariant_exploited: 'Additive separability of absorption coefficients in the Beer-Lambert exponent:
-    the total optical depth is μ_s·t_s + μ_m·t_m, so the background contribution μ_m·t_m is constant across
-    excitation states and cancels exactly under ROI-based subtraction, leaving only the dynamic term Δμ·t_s.
+  invariant_exploited: 'Additive separability of absorption coefficients in the Beer-Lambert
+    exponent: the total optical depth is μ_s·t_s + μ_m·t_m, so the background contribution
+    μ_m·t_m is constant across excitation states and cancels exactly under ROI-based
+    subtraction, leaving only the dynamic term Δμ·t_s.
 
     '
-  cost_paid: 'Requires spatially uniform background (no background oscillation at the excitation frequency);
-    requires prior knowledge of target thickness t to convert contrast amplitude to physical quantity;
-    requires phase-synchronized acquisition at multiple phases, increasing measurement time by the number
-    of phase steps; absolute phase remains ambiguous without independent calibration of excitation-to-response
+  cost_paid: 'Requires spatially uniform background (no background oscillation at
+    the excitation frequency); requires prior knowledge of target thickness t to convert
+    contrast amplitude to physical quantity; requires phase-synchronized acquisition
+    at multiple phases, increasing measurement time by the number of phase steps;
+    absolute phase remains ambiguous without independent calibration of excitation-to-response
     delay.
 
     '
   preconditions:
-  - Target and background layers are spatially separable in a time-averaged structural image (clear ROI
-    boundaries exist)
-  - Background absorption is spatially uniform and temporally static (no background oscillation at the
-    excitation frequency)
-  - The dynamic signal modulates the target absorption coefficient additively (linear response regime)
-  - A probe with a controllable binary property (e.g., polarization helicity) reverses the sign of the
-    target signal while leaving the background unchanged
+  - Target and background layers are spatially separable in a time-averaged structural
+    image (clear ROI boundaries exist)
+  - Background absorption is spatially uniform and temporally static (no background
+    oscillation at the excitation frequency)
+  - The dynamic signal modulates the target absorption coefficient additively (linear
+    response regime)
+  - A probe with a controllable binary property (e.g., polarization helicity) reverses
+    the sign of the target signal while leaving the background unchanged
   failure_modes:
-  - Background layer transmits an oscillating signal at the excitation frequency (e.g., detector artifact
-    coupled to excitation source), invalidating static background subtraction
-  - Target and background regions are not spatially separable (no clear ROI boundary), preventing clean
-    absorption decomposition
-  - Dynamic signal is nonlinear in the absorption coefficient, so the additive Beer-Lambert model fails
-    and Δμ·t no longer maps linearly to the physical observable
-  - Required phase resolution exceeds the temporal synchronization precision of the detection scheme
+  - Background layer transmits an oscillating signal at the excitation frequency (e.g.,
+    detector artifact coupled to excitation source), invalidating static background
+    subtraction
+  - Target and background regions are not spatially separable (no clear ROI boundary),
+    preventing clean absorption decomposition
+  - Dynamic signal is nonlinear in the absorption coefficient, so the additive Beer-Lambert
+    model fails and Δμ·t no longer maps linearly to the physical observable
+  - Required phase resolution exceeds the temporal synchronization precision of the
+    detection scheme
 sources:
 - id: ARXIV-1905.12497
-  title: Extracting the Dynamic Magnetic Contrast in Time-Resolved X-ray Transmission Microscopy
+  title: Extracting the Dynamic Magnetic Contrast in Time-Resolved X-ray Transmission
+    Microscopy
   url: https://arxiv.org/abs/1905.12497
 solves:
 - P-extracting-the-dynamic-magnetic-contrast-in-time-resolve
@@ -192,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

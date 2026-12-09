@@ -12,128 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d38d21add5ad780c2d7a08e1e1a8b6772da408d7a78bbc85b6da71ce8299e914
-one_sentence_insight: A quantum Karhunen–Loève expansion over the commutator kernel's eigenbasis converts
-  the noncommutative quadratic-exponential functional into a classical Gaussian average with a computable
-  correction factor.
-the_trick: The skew self-adjoint integral operator built from the two-point commutator kernel has purely
-  imaginary eigenvalues ±iω_k, whose eigenfunctions split into real and imaginary parts forming orthonormal
-  position-momentum pairs satisfying canonical commutation relations. This quantum KL expansion randomises
-  the operator exponential into a classical expectation over auxiliary Gaussian variables, with a correction
+one_sentence_insight: A quantum Karhunen–Loève expansion over the commutator kernel's
+  eigenbasis converts the noncommutative quadratic-exponential functional into a classical
+  Gaussian average with a computable correction factor.
+the_trick: The skew self-adjoint integral operator built from the two-point commutator
+  kernel has purely imaginary eigenvalues ±iω_k, whose eigenfunctions split into real
+  and imaginary parts forming orthonormal position-momentum pairs satisfying canonical
+  commutation relations. This quantum KL expansion randomises the operator exponential
+  into a classical expectation over auxiliary Gaussian variables, with a correction
   factor exp(−½ Tr ln cos(θL)) that vanishes in the classical limit.
-counterfactual: Without the eigenbasis decomposition, the noncommutativity of quantum variables at different
-  times prevents direct factorisation of the exponential, and time-ordered exponential methods from quantum
-  risk-sensitive control do not apply because the QEF has a fundamentally different algebraic structure.
+counterfactual: Without the eigenbasis decomposition, the noncommutativity of quantum
+  variables at different times prevents direct factorisation of the exponential, and
+  time-ordered exponential methods from quantum risk-sensitive control do not apply
+  because the QEF has a fundamentally different algebraic structure.
 enabling_conditions:
-- The commutator kernel defines a compact skew self-adjoint integral operator with purely imaginary eigenvalues
-  and no zero eigenvalues (null-space condition).
-- The real and imaginary parts of each eigenfunction yield orthonormal building blocks that satisfy canonical
-  position-momentum commutation relations.
-- For closed-form Gaussian-state results, the spectral radius condition θ·br(PK) < 1 must hold.
+- The commutator kernel defines a compact skew self-adjoint integral operator with
+  purely imaginary eigenvalues and no zero eigenvalues (null-space condition).
+- The real and imaginary parts of each eigenfunction yield orthonormal building blocks
+  that satisfy canonical position-momentum commutation relations.
+- For closed-form Gaussian-state results, the spectral radius condition θ·br(PK) <
+  1 must hold.
 problem_structure:
-  objects: Continuous-time Gaussian quantum processes described by vector-valued operator fields X(t)
-    satisfying canonical commutation relations, a two-point commutator kernel Λ(s,t), and a quantum state
-    characterised by a moment-generating functional.
-  unknown: The quadratic-exponential functional Ξ = E[exp(θQ/2)] where Q is the time-integral of a quadratic
-    function of the quantum process variables.
-  constraints: Quantum variables at different times do not commute, enforced by CCRs [X(s), X(t)ᵀ] = 2iΛ(s,t)⊗I.
-    The commutator kernel must define a compact skew self-adjoint operator with no zero eigenvalues. For
-    closed-form results, the spectral radius of PK must be less than 1.
-  objective: Compute or bound the QEF as a risk-sensitive performance criterion for open quantum harmonic
-    oscillators, enabling exponential tail-probability bounds and robust performance analysis under quantum
-    statistical uncertainty.
-  regime: Continuous-time bosonic quantum processes on a finite horizon [0,T], including multipoint Gaussian
-    states and stationary processes in the infinite-horizon frequency-domain limit.
-  invariants: The canonical commutation relations among the KL coefficients ξ_k and η_k are preserved
-    by construction. The correction factor C vanishes in the classical limit Λ=0, recovering the standard
-    Gaussian MGF finiteness condition.
+  objects: Continuous-time Gaussian quantum processes described by vector-valued operator
+    fields X(t) satisfying canonical commutation relations, a two-point commutator
+    kernel Λ(s,t), and a quantum state characterised by a moment-generating functional.
+  unknown: The quadratic-exponential functional Ξ = E[exp(θQ/2)] where Q is the time-integral
+    of a quadratic function of the quantum process variables.
+  constraints: Quantum variables at different times do not commute, enforced by CCRs
+    [X(s), X(t)ᵀ] = 2iΛ(s,t)⊗I. The commutator kernel must define a compact skew self-adjoint
+    operator with no zero eigenvalues. For closed-form results, the spectral radius
+    of PK must be less than 1.
+  objective: Compute or bound the QEF as a risk-sensitive performance criterion for
+    open quantum harmonic oscillators, enabling exponential tail-probability bounds
+    and robust performance analysis under quantum statistical uncertainty.
+  regime: Continuous-time bosonic quantum processes on a finite horizon [0,T], including
+    multipoint Gaussian states and stationary processes in the infinite-horizon frequency-domain
+    limit.
+  invariants: The canonical commutation relations among the KL coefficients ξ_k and
+    η_k are preserved by construction. The correction factor C vanishes in the classical
+    limit Λ=0, recovering the standard Gaussian MGF finiteness condition.
 failed_attempts:
 - approach: Time-ordered exponential methods from quantum risk-sensitive control
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The QEF has a fundamentally different algebraic structure from the time-ordered exponential
-    cost functional used in quantum risk-sensitive control, despite Lie-algebraic links between these
-    classes, so the time-ordered methods cannot be applied.
+  why_it_failed: The QEF has a fundamentally different algebraic structure from the
+    time-ordered exponential cost functional used in quantum risk-sensitive control,
+    despite Lie-algebraic links between these classes, so the time-ordered methods
+    cannot be applied.
   span: s:010
 - approach: Parametric randomisation for finitely many quantum variables
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior randomisation techniques could represent exponential moments of quadratic functions
-    of finitely many quantum variables but could not be extended to continuous-time quantum processes
-    without a quantum Karhunen–Loève expansion over a suitable basis.
+  why_it_failed: Prior randomisation techniques could represent exponential moments
+    of quadratic functions of finitely many quantum variables but could not be extended
+    to continuous-time quantum processes without a quantum Karhunen–Loève expansion
+    over a suitable basis.
   span: s:011
 - approach: Direct factorisation of the operator exponential via commutativity
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Quantum variables at different times satisfy nontrivial commutation relations and therefore
-    do not commute, preventing direct factorisation of exp(θQ/2) into a product of simpler exponentials.
+  why_it_failed: Quantum variables at different times satisfy nontrivial commutation
+    relations and therefore do not commute, preventing direct factorisation of exp(θQ/2)
+    into a product of simpler exponentials.
   span: s:014
 operator_interface:
   requires:
-  - A compact skew self-adjoint integral operator whose eigenvalues are purely imaginary and nonzero (null-space-free)
-  - A quadratic cost functional expressible as an integral of a bilinear form in the process variables
+  - A compact skew self-adjoint integral operator whose eigenvalues are purely imaginary
+    and nonzero (null-space-free)
+  - A quadratic cost functional expressible as an integral of a bilinear form in the
+    process variables
   - A well-defined two-point commutator kernel yielding a trace-class operator
   produces:
-  - A classical Gaussian expectation representation of the exponential moment, weighted by a deterministic
-    correction factor Tr ln cos(θL)
-  - Closed-form exponential moment for Gaussian states under a spectral-radius condition θ·br(PK) < 1
-  - Frequency-domain rate formula for stationary processes via Fourier transforms of covariance and commutator
-    kernels
+  - A classical Gaussian expectation representation of the exponential moment, weighted
+    by a deterministic correction factor Tr ln cos(θL)
+  - Closed-form exponential moment for Gaussian states under a spectral-radius condition
+    θ·br(PK) < 1
+  - Frequency-domain rate formula for stationary processes via Fourier transforms
+    of covariance and commutator kernels
   conflicts_with:
   - Operators with zero eigenvalues in the commutator kernel (division by √ω_k diverges)
   - Risk-sensitivity parameters violating θ·br(PK) < 1 (exponential moment diverges)
-  - Non-Gaussian quantum states where the moment-generating functional Ω is not available in closed form
+  - Non-Gaussian quantum states where the moment-generating functional Ω is not available
+    in closed form
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A noncommutative exponential moment of a quadratic functional is converted into a classical
-    Gaussian expectation over an auxiliary process, weighted by a deterministic correction factor derived
-    from the spectral data of a skew self-adjoint operator encoding the commutation structure.
+  abstract_form: 'A noncommutative exponential moment of a quadratic functional is
+    converted into a classical Gaussian expectation over an auxiliary process, weighted
+    by a deterministic correction factor derived from the spectral data of a skew
+    self-adjoint operator encoding the commutation structure.
 
     '
-  before_state: 'An exponential of a quadratic integral of noncommuting (noncommutative) process variables,
-    where the variables satisfy canonical commutation relations governed by a two-point kernel, preventing
-    direct factorisation or classical probabilistic treatment.
+  before_state: 'An exponential of a quadratic integral of noncommuting (noncommutative)
+    process variables, where the variables satisfy canonical commutation relations
+    governed by a two-point kernel, preventing direct factorisation or classical probabilistic
+    treatment.
 
     '
-  obstacle: 'The noncommutativity of the process variables at different times means the exponential of
-    their quadratic integral cannot be split into a product of commuting factors, and no pre-existing
-    basis simultaneously diagonalises both the commutator structure and the quadratic cost, blocking any
-    direct classical reduction.
+  obstacle: 'The noncommutativity of the process variables at different times means
+    the exponential of their quadratic integral cannot be split into a product of
+    commuting factors, and no pre-existing basis simultaneously diagonalises both
+    the commutator structure and the quadratic cost, blocking any direct classical
+    reduction.
 
     '
-  transformation: 'Construct the skew self-adjoint integral operator from the commutator kernel; diagonalise
-    it to obtain purely imaginary eigenvalues ±iω_k with eigenfunctions whose real and imaginary parts
-    form orthonormal pairs; project the process onto these pairs to build new variables satisfying canonical
-    position-momentum commutation relations; substitute into the exponential to obtain a randomised representation
-    as a classical Gaussian expectation times a deterministic correction factor exp(−½ Tr ln cos(θL)).
+  transformation: 'Construct the skew self-adjoint integral operator from the commutator
+    kernel; diagonalise it to obtain purely imaginary eigenvalues ±iω_k with eigenfunctions
+    whose real and imaginary parts form orthonormal pairs; project the process onto
+    these pairs to build new variables satisfying canonical position-momentum commutation
+    relations; substitute into the exponential to obtain a randomised representation
+    as a classical Gaussian expectation times a deterministic correction factor exp(−½
+    Tr ln cos(θL)).
 
     '
-  invariant_exploited: 'The purely imaginary spectrum of a skew self-adjoint operator guarantees that
-    its eigenfunctions decompose into real/imaginary parts forming orthonormal conjugate pairs, and the
-    Weyl canonical commutation relations in this basis allow the operator exponential to factorise via
-    a classical Gaussian randomisation identity—this is the algebraic invariant that survives the change
-    of basis.
+  invariant_exploited: 'The purely imaginary spectrum of a skew self-adjoint operator
+    guarantees that its eigenfunctions decompose into real/imaginary parts forming
+    orthonormal conjugate pairs, and the Weyl canonical commutation relations in this
+    basis allow the operator exponential to factorise via a classical Gaussian randomisation
+    identity—this is the algebraic invariant that survives the change of basis.
 
     '
-  cost_paid: 'Requires spectral decomposition of the commutator operator (compact, so discrete spectrum);
-    requires all eigenfrequencies ω_k > 0 (no zero eigenvalues); the correction factor Tr ln cos(θL) involves
-    a trace-logarithm of an operator function; the closed-form Gaussian-state result requires the spectral-radius
-    condition θ·br(PK) < 1 to hold.
+  cost_paid: 'Requires spectral decomposition of the commutator operator (compact,
+    so discrete spectrum); requires all eigenfrequencies ω_k > 0 (no zero eigenvalues);
+    the correction factor Tr ln cos(θL) involves a trace-logarithm of an operator
+    function; the closed-form Gaussian-state result requires the spectral-radius condition
+    θ·br(PK) < 1 to hold.
 
     '
   preconditions:
-  - The commutator kernel defines a compact skew self-adjoint integral operator on a finite or infinite-dimensional
-    Hilbert space
-  - The operator has no zero eigenvalues (null-space-free), ensuring ω_k > 0 and finite 1/√ω_k scaling
-  - The risk-sensitivity parameter θ is small enough that θ·br(PK) < 1 for closed-form evaluation under
-    Gaussian states
+  - The commutator kernel defines a compact skew self-adjoint integral operator on
+    a finite or infinite-dimensional Hilbert space
+  - The operator has no zero eigenvalues (null-space-free), ensuring ω_k > 0 and finite
+    1/√ω_k scaling
+  - The risk-sensitivity parameter θ is small enough that θ·br(PK) < 1 for closed-form
+    evaluation under Gaussian states
   failure_modes:
-  - Zero eigenvalues in the commutator operator cause divergence of the 1/√ω_k scaling in the basis construction
-  - Exceeding the spectral-radius bound θ·br(PK) ≥ 1 causes the exponential moment to diverge (no closed
-    form exists)
-  - Non-Gaussian quantum states where the moment-generating functional Ω cannot be evaluated in closed
-    form, leaving only the randomised representation without explicit computation
+  - Zero eigenvalues in the commutator operator cause divergence of the 1/√ω_k scaling
+    in the basis construction
+  - Exceeding the spectral-radius bound θ·br(PK) ≥ 1 causes the exponential moment
+    to diverge (no closed form exists)
+  - Non-Gaussian quantum states where the moment-generating functional Ω cannot be
+    evaluated in closed form, leaving only the randomised representation without explicit
+    computation
 sources:
 - id: ARXIV-2103.09279
   title: Quadratic-exponential functionals of Gaussian quantum processes
@@ -181,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,82 +12,91 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 1d89b83e1639f7c7aff6de46832c0b203c9599bb39adce3ad5f29ec0f07a8a11
-one_sentence_insight: Rational re-engineering of known multicomponent reactions via retrosynthetic analysis
-  and single reactant replacement systematically expands accessible bioactive scaffolds beyond serendipitous
-  discovery.
-the_trick: Replace a specific reactant in a known MCR with a chemically distinct surrogate that mimics
-  key reactivity but introduces latent functionality, enabling iterative evolution toward new heterocyclic
-  or peptide frameworks. This surrogate swap is applied iteratively—each replacement opens a new mechanistic
-  entry point for further modification, compounding structural diversity with each cycle.
-counterfactual: Without SRR and retrosynthetic re-engineering, MCR innovation would remain limited to
-  chance discoveries or simple dimensionality increases, failing to generate complex bioactive scaffolds
-  like α/β/α peptides or substituted oxazoles efficiently. The reaction pool would stay frozen around
-  19th and 20th-century classics.
+one_sentence_insight: Rational re-engineering of known multicomponent reactions via
+  retrosynthetic analysis and single reactant replacement systematically expands accessible
+  bioactive scaffolds beyond serendipitous discovery.
+the_trick: Replace a specific reactant in a known MCR with a chemically distinct surrogate
+  that mimics key reactivity but introduces latent functionality, enabling iterative
+  evolution toward new heterocyclic or peptide frameworks. This surrogate swap is
+  applied iteratively—each replacement opens a new mechanistic entry point for further
+  modification, compounding structural diversity with each cycle.
+counterfactual: Without SRR and retrosynthetic re-engineering, MCR innovation would
+  remain limited to chance discoveries or simple dimensionality increases, failing
+  to generate complex bioactive scaffolds like α/β/α peptides or substituted oxazoles
+  efficiently. The reaction pool would stay frozen around 19th and 20th-century classics.
 enabling_conditions:
-- Detailed mechanistic understanding of each reactant's role (electrophilicity, nucleophilicity) in the
-  parent MCR
-- Availability of surrogate molecules that mimic key reactivity while carrying embedded latent functionality
-- Compatibility of MCR conditions with the embedded functional group (latent group must survive the initial
-  reaction)
-- Retrosynthetic analysis capability to deconstruct intermediates into independently synthesizable precursors
+- Detailed mechanistic understanding of each reactant's role (electrophilicity, nucleophilicity)
+  in the parent MCR
+- Availability of surrogate molecules that mimic key reactivity while carrying embedded
+  latent functionality
+- Compatibility of MCR conditions with the embedded functional group (latent group
+  must survive the initial reaction)
+- Retrosynthetic analysis capability to deconstruct intermediates into independently
+  synthesizable precursors
 problem_structure:
-  objects: Known multicomponent reactions (Ugi, Passerini, Strecker, Fischer indole) treated as mechanistic
-    assemblies of discrete reactant roles (electrophile, nucleophile, etc.) and their intermediates.
-  unknown: A map from known MCRs to novel MCRs that produce expanded sets of bioactive heterocyclic or
-    peptidyl scaffolds with high atom economy.
-  constraints: Each surrogate must mimic the electronic reactivity of the replaced reactant; the latent
-    functionality must survive initial MCR conditions; the overall reaction must maintain high atom economy
-    (single-product addition).
-  objective: Systematically generate new MCRs that yield complex, medicinal or natural-product-like frameworks
-    inaccessible via the original reaction pathways.
-  regime: Pre-combinatorial-to-combinatorial transition regime in medicinal chemistry where the pool of
-    known MCRs is small and library diversity is bottlenecked by reaction availability rather than reagent
-    availability.
-  invariants: Atom economy of the MCR step (all atoms incorporated into product); mechanistic role conservation
-    (surrogate must fulfill the same kinetic/mechanistic function as the replaced reactant).
+  objects: Known multicomponent reactions (Ugi, Passerini, Strecker, Fischer indole)
+    treated as mechanistic assemblies of discrete reactant roles (electrophile, nucleophile,
+    etc.) and their intermediates.
+  unknown: A map from known MCRs to novel MCRs that produce expanded sets of bioactive
+    heterocyclic or peptidyl scaffolds with high atom economy.
+  constraints: Each surrogate must mimic the electronic reactivity of the replaced
+    reactant; the latent functionality must survive initial MCR conditions; the overall
+    reaction must maintain high atom economy (single-product addition).
+  objective: Systematically generate new MCRs that yield complex, medicinal or natural-product-like
+    frameworks inaccessible via the original reaction pathways.
+  regime: Pre-combinatorial-to-combinatorial transition regime in medicinal chemistry
+    where the pool of known MCRs is small and library diversity is bottlenecked by
+    reaction availability rather than reagent availability.
+  invariants: Atom economy of the MCR step (all atoms incorporated into product);
+    mechanistic role conservation (surrogate must fulfill the same kinetic/mechanistic
+    function as the replaced reactant).
 failed_attempts:
 - approach: Serendipitous or chance-based discovery of new MCRs
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: MCR development relied on luck rather than rational design, so the repertoire of broadly
-    applicable reactions remained small and could not keep pace with pharmaceutical demand for complex
-    lead compounds.
+  why_it_failed: MCR development relied on luck rather than rational design, so the
+    repertoire of broadly applicable reactions remained small and could not keep pace
+    with pharmaceutical demand for complex lead compounds.
   span: s:009
-- approach: Direct application of existing MCRs (Ugi, Passerini, Strecker, Biginelli, Hantzsch) to combinatorial
-    library synthesis without modification
+- approach: Direct application of existing MCRs (Ugi, Passerini, Strecker, Biginelli,
+    Hantzsch) to combinatorial library synthesis without modification
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Corporate research applied old reactions to library synthesis but never discovered new
-    reaction manifolds, limiting the diversity of chemical space explored to what those fixed reactions
-    could produce.
+  why_it_failed: Corporate research applied old reactions to library synthesis but
+    never discovered new reaction manifolds, limiting the diversity of chemical space
+    explored to what those fixed reactions could produce.
   span: s:008
-- approach: Simple dimensionality increase of existing MCRs (e.g., from 4-component to 5-component)
+- approach: Simple dimensionality increase of existing MCRs (e.g., from 4-component
+    to 5-component)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Simply adding more components eventually depleted opportunities for improvement if the
-    underlying reaction pool was not expanded, hitting natural limitations of re-engineering.
+  why_it_failed: Simply adding more components eventually depleted opportunities for
+    improvement if the underlying reaction pool was not expanded, hitting natural
+    limitations of re-engineering.
   span: s:024
 - approach: Reliance on chemical intuition and creativity alone to invent new MCRs
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The chemical creativity required to invent entirely new MCRs was viewed as not reducible
-    to a simple formula, leading to reliance on intuition rather than systematic logic and leaving generation
-    of novel scaffolds stochastic.
+  why_it_failed: The chemical creativity required to invent entirely new MCRs was
+    viewed as not reducible to a simple formula, leading to reliance on intuition
+    rather than systematic logic and leaving generation of novel scaffolds stochastic.
   span: s:005
 - approach: Using only aldehydes as carbonyl electrophiles in Passerini-type reactions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The limited scope of carbonyl electrophiles meant that the potential of embedded reactivity
-    in other carbonyl surrogates like acyl cyanides remained uninvestigated, capping scaffold diversity.
+  why_it_failed: The limited scope of carbonyl electrophiles meant that the potential
+    of embedded reactivity in other carbonyl surrogates like acyl cyanides remained
+    uninvestigated, capping scaffold diversity.
   span: s:033
 operator_interface:
   requires:
-  - A known multi-step assembly process with identifiable mechanistic roles for each input component
-  - At least one component whose functional role can be mimicked by a chemically distinct alternative
-    bearing latent reactivity
+  - A known multi-step assembly process with identifiable mechanistic roles for each
+    input component
+  - At least one component whose functional role can be mimicked by a chemically distinct
+    alternative bearing latent reactivity
   produces:
-  - An evolved assembly process yielding structurally richer products with embedded handles for downstream
-    transformation
+  - An evolved assembly process yielding structurally richer products with embedded
+    handles for downstream transformation
   - Increased effective dimensionality of the combinatorial input space
   conflicts_with:
   - Surrogate electronic properties deviate too far from original component reactivity
@@ -96,50 +105,57 @@ operator_interface:
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: mechanistic_role_surrogate_substitution
-  abstract_form: 'Decompose a multi-component assembly into mechanistic roles, substitute one role''s
-    occupant with a functionally analogous but structurally distinct surrogate bearing latent reactivity,
-    then activate the latent handle to yield a more complex product or enable further iteration.
+  abstract_form: 'Decompose a multi-component assembly into mechanistic roles, substitute
+    one role''s occupant with a functionally analogous but structurally distinct surrogate
+    bearing latent reactivity, then activate the latent handle to yield a more complex
+    product or enable further iteration.
 
     '
-  before_state: 'A fixed multi-component assembly process where each input component occupies a specific
-    mechanistic role (e.g., electrophile, nucleophile, condensing agent) and the product scaffold is determined
-    by the inherent reactivity of those components.
+  before_state: 'A fixed multi-component assembly process where each input component
+    occupies a specific mechanistic role (e.g., electrophile, nucleophile, condensing
+    agent) and the product scaffold is determined by the inherent reactivity of those
+    components.
 
     '
-  obstacle: 'The set of accessible product scaffolds is bounded by the fixed reactivity profiles of the
-    original components; expanding dimensionality alone (adding more components) eventually depletes improvement
-    opportunities without altering the underlying reaction manifold.
+  obstacle: 'The set of accessible product scaffolds is bounded by the fixed reactivity
+    profiles of the original components; expanding dimensionality alone (adding more
+    components) eventually depletes improvement opportunities without altering the
+    underlying reaction manifold.
 
     '
-  transformation: '(1) Deconstruct the assembly to identify each component''s mechanistic role. (2) Replace
-    one component with a surrogate that mimics the role''s reactivity but embeds a latent functional group.
-    (3) After the assembly step, activate the latent group to trigger a secondary transformation (cyclization,
-    rearrangement, etc.), yielding a scaffold inaccessible from the original components. (4) Iterate by
-    applying further surrogates.
+  transformation: '(1) Deconstruct the assembly to identify each component''s mechanistic
+    role. (2) Replace one component with a surrogate that mimics the role''s reactivity
+    but embeds a latent functional group. (3) After the assembly step, activate the
+    latent group to trigger a secondary transformation (cyclization, rearrangement,
+    etc.), yielding a scaffold inaccessible from the original components. (4) Iterate
+    by applying further surrogates.
 
     '
-  invariant_exploited: 'Functional equivalence of reactivity: two chemically distinct species can occupy
-    the same mechanistic role if they present comparable electronic/steric profiles at the reaction center,
-    even though one carries additional latent functionality.
+  invariant_exploited: 'Functional equivalence of reactivity: two chemically distinct
+    species can occupy the same mechanistic role if they present comparable electronic/steric
+    profiles at the reaction center, even though one carries additional latent functionality.
 
     '
-  cost_paid: 'Each surrogate substitution requires empirical validation that the surrogate''s reactivity
-    matches the original role; the latent functionality must survive the assembly conditions intact; iterative
-    application compounds the search space for valid surrogates, which cannot be fully automated.
+  cost_paid: 'Each surrogate substitution requires empirical validation that the surrogate''s
+    reactivity matches the original role; the latent functionality must survive the
+    assembly conditions intact; iterative application compounds the search space for
+    valid surrogates, which cannot be fully automated.
 
     '
   preconditions:
-  - The mechanistic role of each component in the original assembly is identifiable and separable
-  - A surrogate exists that mimics the target role's reactivity while bearing an orthogonal latent functional
-    group
-  - The assembly conditions are compatible with the latent functionality (i.e., do not destroy it)
+  - The mechanistic role of each component in the original assembly is identifiable
+    and separable
+  - A surrogate exists that mimics the target role's reactivity while bearing an orthogonal
+    latent functional group
+  - The assembly conditions are compatible with the latent functionality (i.e., do
+    not destroy it)
   failure_modes:
-  - Surrogate electronic properties deviate too far from the original, suppressing the required reactivity
-    (e.g., enhanced resonance stabilization kills electrophilicity)
-  - Latent functionality is destroyed or inaccessible under the assembly conditions, blocking downstream
-    activation
-  - No chemically valid surrogate exists within the required reactivity class, and the search space cannot
-    be systematically enumerated
+  - Surrogate electronic properties deviate too far from the original, suppressing
+    the required reactivity (e.g., enhanced resonance stabilization kills electrophilicity)
+  - Latent functionality is destroyed or inaccessible under the assembly conditions,
+    blocking downstream activation
+  - No chemically valid surrogate exists within the required reactivity class, and
+    the search space cannot be systematically enumerated
 sources:
 - id: PMC-2765544
   title: Strategies for Innovation in Multicomponent Reaction Design
@@ -185,6 +201,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

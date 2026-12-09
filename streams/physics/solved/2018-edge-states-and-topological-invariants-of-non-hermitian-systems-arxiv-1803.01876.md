@@ -12,118 +12,137 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5538598ef8c1ed58915e5b67b9533a1ed43fadcf2b4a4e10f571f496dde64e0e
-one_sentence_insight: In non-Hermitian chains all bulk states pile up at the boundary, so topological
-  invariants must be redefined on a generalized complex-momentum contour rather than the usual unit circle.
-the_trick: Replace the Bloch phase factor e^{ik} with a complex number β = r·e^{ik} whose modulus r is
-  pinned by the bulk degeneracy condition |β₁(E)| = |β₂(E)|, yielding a generalized Brillouin zone C_β
-  that is a circle of radius r ≠ 1. Then define the winding number on this deformed contour instead of
-  the unit circle, restoring a faithful bulk-boundary correspondence for open chains.
-counterfactual: Without the generalized Brillouin zone, H(k)-based invariants predict topological transitions
-  at the wrong coupling values (e.g., t₁ = t₂ + γ/2 instead of t₁ ≈ 1.20), because they assume extended
-  Bloch waves that do not exist in non-Hermitian open systems.
+one_sentence_insight: In non-Hermitian chains all bulk states pile up at the boundary,
+  so topological invariants must be redefined on a generalized complex-momentum contour
+  rather than the usual unit circle.
+the_trick: Replace the Bloch phase factor e^{ik} with a complex number β = r·e^{ik}
+  whose modulus r is pinned by the bulk degeneracy condition |β₁(E)| = |β₂(E)|, yielding
+  a generalized Brillouin zone C_β that is a circle of radius r ≠ 1. Then define the
+  winding number on this deformed contour instead of the unit circle, restoring a
+  faithful bulk-boundary correspondence for open chains.
+counterfactual: Without the generalized Brillouin zone, H(k)-based invariants predict
+  topological transitions at the wrong coupling values (e.g., t₁ = t₂ + γ/2 instead
+  of t₁ ≈ 1.20), because they assume extended Bloch waves that do not exist in non-Hermitian
+  open systems.
 enabling_conditions:
-- Chiral symmetry σ_z⁻¹H(k)σ_z = −H(k) must hold so the Q-matrix remains off-diagonal and the winding
-  number is well-defined.
-- The bulk eigenvalue equation must yield two distinct β roots whose modulus-degeneracy condition |β₁|
-  = |β₂| can be solved analytically or numerically to fix r.
-- The non-Hermitian skin effect must be present (|β| ≠ 1 for bulk states), making the standard unit-circle
-  Bloch assumption invalid.
+- Chiral symmetry σ_z⁻¹H(k)σ_z = −H(k) must hold so the Q-matrix remains off-diagonal
+  and the winding number is well-defined.
+- The bulk eigenvalue equation must yield two distinct β roots whose modulus-degeneracy
+  condition |β₁| = |β₂| can be solved analytically or numerically to fix r.
+- The non-Hermitian skin effect must be present (|β| ≠ 1 for bulk states), making
+  the standard unit-circle Bloch assumption invalid.
 problem_structure:
-  objects: One-dimensional tight-binding chains with non-Hermitian hopping amplitudes (gain/loss γ), described
-    by a Bloch Hamiltonian H(k) or its complex-momentum generalization H(β).
-  unknown: A bulk topological invariant (winding number W) whose doubling 2W equals the number of robust
-    zero-energy edge modes in an open chain.
-  constraints: Chiral symmetry must be preserved; the Hamiltonian is non-Hermitian (complex off-diagonal
-    terms); open-boundary conditions force all bulk eigenstates to localize at one edge.
-  objective: Establish a bulk-boundary correspondence that correctly predicts the count and existence
-    of topological zero modes from a bulk-computed invariant.
-  regime: One-dimensional (or quasi-1D) non-Hermitian tight-binding models in the thermodynamic (long-chain)
-    limit, where boundary-localized bulk states dominate the open-boundary spectrum.
-  invariants: The non-Bloch winding number W computed on C_β is a topological integer; its parity and
-    magnitude are robust to smooth deformations of H(β) that do not close the bulk gap on C_β.
+  objects: One-dimensional tight-binding chains with non-Hermitian hopping amplitudes
+    (gain/loss γ), described by a Bloch Hamiltonian H(k) or its complex-momentum generalization
+    H(β).
+  unknown: A bulk topological invariant (winding number W) whose doubling 2W equals
+    the number of robust zero-energy edge modes in an open chain.
+  constraints: Chiral symmetry must be preserved; the Hamiltonian is non-Hermitian
+    (complex off-diagonal terms); open-boundary conditions force all bulk eigenstates
+    to localize at one edge.
+  objective: Establish a bulk-boundary correspondence that correctly predicts the
+    count and existence of topological zero modes from a bulk-computed invariant.
+  regime: One-dimensional (or quasi-1D) non-Hermitian tight-binding models in the
+    thermodynamic (long-chain) limit, where boundary-localized bulk states dominate
+    the open-boundary spectrum.
+  invariants: The non-Bloch winding number W computed on C_β is a topological integer;
+    its parity and magnitude are robust to smooth deformations of H(β) that do not
+    close the bulk gap on C_β.
 failed_attempts:
-- approach: Standard Bloch-wave topological invariants computed from H(k) on the unit circle |β| = 1
+- approach: Standard Bloch-wave topological invariants computed from H(k) on the unit
+    circle |β| = 1
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: All prior non-Hermitian topological invariants were formulated via H(k), which implicitly
-    assumes bulk eigenstates are extended Bloch waves with |β| = 1; this assumption is fundamentally wrong
-    because every eigenstate of an open non-Hermitian chain is exponentially localized at the boundary,
-    so the number of edge modes bore no general relation to H(k)-based invariants.
+  why_it_failed: All prior non-Hermitian topological invariants were formulated via
+    H(k), which implicitly assumes bulk eigenstates are extended Bloch waves with
+    |β| = 1; this assumption is fundamentally wrong because every eigenstate of an
+    open non-Hermitian chain is exponentially localized at the boundary, so the number
+    of edge modes bore no general relation to H(k)-based invariants.
   span: s:005
-- approach: Zero-mode counting by imposing |β₁(E→0)| < 1 with the standard unit-circle Bloch ansatz
+- approach: Zero-mode counting by imposing |β₁(E→0)| < 1 with the standard unit-circle
+    Bloch ansatz
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The standard method predicted transition points at t₁ = t₂ + γ/2, which coincidentally
-    matched the H(k) gap-closing points, creating an apparent but misleading consistency that hid the
-    true open-boundary transition points in quite a few previous studies.
+  why_it_failed: The standard method predicted transition points at t₁ = t₂ + γ/2,
+    which coincidentally matched the H(k) gap-closing points, creating an apparent
+    but misleading consistency that hid the true open-boundary transition points in
+    quite a few previous studies.
   span: s:022
 operator_interface:
   requires:
-  - A lattice Hamiltonian expressible as a Laurent polynomial in a complex variable beta (replacing e^{ik})
-  - A chiral (sublattice) symmetry ensuring the Q-matrix is off-diagonal and its winding number is well-defined
-  - A bulk eigenvalue equation yielding multiple beta-branches whose moduli can be equated to fix the
-    generalized Brillouin zone contour
+  - A lattice Hamiltonian expressible as a Laurent polynomial in a complex variable
+    beta (replacing e^{ik})
+  - A chiral (sublattice) symmetry ensuring the Q-matrix is off-diagonal and its winding
+    number is well-defined
+  - A bulk eigenvalue equation yielding multiple beta-branches whose moduli can be
+    equated to fix the generalized Brillouin zone contour
   produces:
-  - A generalized Brillouin zone contour C_beta (possibly non-circular) in the complex beta-plane replacing
-    the unit circle
-  - An integer-valued non-Bloch topological invariant W computed by winding on C_beta, whose doubling
-    2W counts robust zero-energy boundary modes in an open chain
+  - A generalized Brillouin zone contour C_beta (possibly non-circular) in the complex
+    beta-plane replacing the unit circle
+  - An integer-valued non-Bloch topological invariant W computed by winding on C_beta,
+    whose doubling 2W counts robust zero-energy boundary modes in an open chain
   conflicts_with:
-  - Systems lacking chiral symmetry, where the Q-matrix construction and off-diagonal winding definition
-    break down
-  - Multi-band systems where distinct bands have non-separable C_beta curves, requiring per-band decomposition
-    before the winding number is well-defined
+  - Systems lacking chiral symmetry, where the Q-matrix construction and off-diagonal
+    winding definition break down
+  - Multi-band systems where distinct bands have non-separable C_beta curves, requiring
+    per-band decomposition before the winding number is well-defined
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: generalized_contour_reparameterization
-  abstract_form: 'Replace a real-phase spectral parameter constrained to the unit circle with a complex-valued
-    spectral parameter whose modulus is fixed by an equal-modulus condition among bulk solution branches,
-    then redefine a topological winding invariant on the resulting generalized contour.
+  abstract_form: 'Replace a real-phase spectral parameter constrained to the unit
+    circle with a complex-valued spectral parameter whose modulus is fixed by an equal-modulus
+    condition among bulk solution branches, then redefine a topological winding invariant
+    on the resulting generalized contour.
 
     '
-  before_state: 'A spectral parameter constrained to the unit circle (|z|=1) by an implicit assumption
-    that all bulk eigenstates are extended waves, yielding a topological invariant computed on the unit
-    circle that fails to predict boundary-state counts in an open system.
+  before_state: 'A spectral parameter constrained to the unit circle (|z|=1) by an
+    implicit assumption that all bulk eigenstates are extended waves, yielding a topological
+    invariant computed on the unit circle that fails to predict boundary-state counts
+    in an open system.
 
     '
-  obstacle: 'All bulk eigenstates of the open system are exponentially localized at boundaries, so the
-    unit-circle constraint on the spectral parameter is invalid; the conventional invariant computed on
-    the unit circle predicts phase transitions at incorrect parameter values and cannot faithfully count
-    boundary modes.
+  obstacle: 'All bulk eigenstates of the open system are exponentially localized at
+    boundaries, so the unit-circle constraint on the spectral parameter is invalid;
+    the conventional invariant computed on the unit circle predicts phase transitions
+    at incorrect parameter values and cannot faithfully count boundary modes.
 
     '
-  transformation: '(1) Substitute the real-phase spectral parameter with a complex variable beta = r*exp(i*k).
-    (2) Solve the bulk eigenvalue equation to obtain multiple beta-branches beta_1(E), beta_2(E), ...
-    (3) Impose the equal-modulus condition |beta_1(E)| = |beta_2(E)| = ... to fix r and trace out a generalized
-    contour C_beta in the complex beta-plane. (4) Construct the Hamiltonian H(beta) on C_beta and compute
-    the winding number W of the eigenvector-based Q-matrix along C_beta.
+  transformation: '(1) Substitute the real-phase spectral parameter with a complex
+    variable beta = r*exp(i*k). (2) Solve the bulk eigenvalue equation to obtain multiple
+    beta-branches beta_1(E), beta_2(E), ... (3) Impose the equal-modulus condition
+    |beta_1(E)| = |beta_2(E)| = ... to fix r and trace out a generalized contour C_beta
+    in the complex beta-plane. (4) Construct the Hamiltonian H(beta) on C_beta and
+    compute the winding number W of the eigenvector-based Q-matrix along C_beta.
 
     '
-  invariant_exploited: 'Chiral symmetry guarantees the Q-matrix is off-diagonal, making its winding number
-    a well-defined integer topological invariant; the equal-modulus condition |beta_1| = |beta_2| is an
-    algebraic identity that uniquely fixes the contour radius r as a function of system parameters.
+  invariant_exploited: 'Chiral symmetry guarantees the Q-matrix is off-diagonal, making
+    its winding number a well-defined integer topological invariant; the equal-modulus
+    condition |beta_1| = |beta_2| is an algebraic identity that uniquely fixes the
+    contour radius r as a function of system parameters.
 
     '
-  cost_paid: 'The generalized contour C_beta may be non-circular (requiring numerical root-finding for
-    each energy), and the construction requires explicit chiral symmetry; without it, the Q-matrix loses
-    its off-diagonal structure and the winding number is undefined.
+  cost_paid: 'The generalized contour C_beta may be non-circular (requiring numerical
+    root-finding for each energy), and the construction requires explicit chiral symmetry;
+    without it, the Q-matrix loses its off-diagonal structure and the winding number
+    is undefined.
 
     '
   preconditions:
-  - The bulk eigenvalue equation must yield a polynomial in beta of degree >= 2 so that multiple branches
-    exist and an equal-modulus condition can be imposed
-  - A chiral (sublattice) symmetry must be present to ensure the Q-matrix is off-diagonal and its winding
-    number is a well-defined integer
-  - The system must be one-dimensional (or decomposable into effectively 1D sub-problems) so that the
-    bulk condition fixes a single closed contour C_beta
+  - The bulk eigenvalue equation must yield a polynomial in beta of degree >= 2 so
+    that multiple branches exist and an equal-modulus condition can be imposed
+  - A chiral (sublattice) symmetry must be present to ensure the Q-matrix is off-diagonal
+    and its winding number is a well-defined integer
+  - The system must be one-dimensional (or decomposable into effectively 1D sub-problems)
+    so that the bulk condition fixes a single closed contour C_beta
   failure_modes:
-  - If chiral symmetry is broken, the Q-matrix acquires diagonal entries and the winding number is no
-    longer a robust topological invariant
-  - In multi-band systems where different bands have non-separable C_beta curves, the single-contour construction
-    fails and per-band decomposition is required before the invariant is well-defined
-  - If the equal-modulus condition has no solution (e.g., all beta-branches share the same modulus trivially),
-    the generalized contour degenerates to the unit circle and the operator reduces to the conventional
-    Bloch construction, offering no advantage
+  - If chiral symmetry is broken, the Q-matrix acquires diagonal entries and the winding
+    number is no longer a robust topological invariant
+  - In multi-band systems where different bands have non-separable C_beta curves,
+    the single-contour construction fails and per-band decomposition is required before
+    the invariant is well-defined
+  - If the equal-modulus condition has no solution (e.g., all beta-branches share
+    the same modulus trivially), the generalized contour degenerates to the unit circle
+    and the operator reduces to the conventional Bloch construction, offering no advantage
 sources:
 - id: ARXIV-1803.01876
   title: Edge States and Topological Invariants of Non-Hermitian Systems
@@ -169,6 +188,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

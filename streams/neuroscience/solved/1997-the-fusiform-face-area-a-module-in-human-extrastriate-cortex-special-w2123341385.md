@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2123341385
 kind: solved_problem
-title: 'The Fusiform Face Area: A Module in Human Extrastriate Cortex Specialized for Face Perception'
+title: 'The Fusiform Face Area: A Module in Human Extrastriate Cortex Specialized
+  for Face Perception'
 year: 1997
 streams:
 - neuroscience
@@ -12,148 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: d1c270c45422bfc6be58faeee3eca2026730b6d30fad3911b103cbacceef623b
-one_sentence_insight: A right fusiform gyrus region responds selectively to faces across five independent
-  stimulus contrasts, eliminating low-level features, attention, and category effects as alternatives.
-the_trick: The authors used a scout scan to define each subject's own face-responsive region of interest,
-  then ran multiple orthogonal control comparisons within that pre-defined ROI so each test required only
-  a single statistical comparison. This avoided multiple-comparison inflation while allowing five distinct
-  alternative hypotheses to be tested and rejected against the same locus.
-counterfactual: Without individual-ROI pre-definition, running many voxel-wise comparisons would inflate
-  the multiple-comparison problem, and testing only one or two contrasts would leave every activation
-  ambiguous — consistent with attention, exemplar effects, or low-level feature differences. No single
-  contrast can close off all escape routes simultaneously.
+one_sentence_insight: A right fusiform gyrus region responds selectively to faces
+  across five independent stimulus contrasts, eliminating low-level features, attention,
+  and category effects as alternatives.
+the_trick: The authors used a scout scan to define each subject's own face-responsive
+  region of interest, then ran multiple orthogonal control comparisons within that
+  pre-defined ROI so each test required only a single statistical comparison. This
+  avoided multiple-comparison inflation while allowing five distinct alternative hypotheses
+  to be tested and rejected against the same locus.
+counterfactual: Without individual-ROI pre-definition, running many voxel-wise comparisons
+  would inflate the multiple-comparison problem, and testing only one or two contrasts
+  would leave every activation ambiguous — consistent with attention, exemplar effects,
+  or low-level feature differences. No single contrast can close off all escape routes
+  simultaneously.
 enabling_conditions:
 - Functional localiser scout scan to define subject-specific ROIs before control contrasts
 - Multiple orthogonal stimulus contrasts each targeting a distinct alternative hypothesis
-- Passive viewing design with controlled luminance and low-level feature matching (intact vs. scrambled)
-- Attentional-demand manipulation via a 1-back task where the control condition was behaviourally more
-  difficult
-- Small but consistent ROI size (~1 cm³) at reproducible Talairach coordinates across right-handed subjects
+- Passive viewing design with controlled luminance and low-level feature matching
+  (intact vs. scrambled)
+- Attentional-demand manipulation via a 1-back task where the control condition was
+  behaviourally more difficult
+- Small but consistent ROI size (~1 cm³) at reproducible Talairach coordinates across
+  right-handed subjects
 problem_structure:
-  objects: BOLD fMRI time-series from occipitotemporal cortex voxels, stimulus epochs (face photographs,
-    scrambled faces, houses, hands, common objects), and subject-specific regions of interest defined
-    by a functional localiser.
-  unknown: Whether a specific cortical locus (right fusiform gyrus) is selectively and exclusively driven
-    by face perception rather than by any of several confounded alternative processes.
-  constraints: Each subject's face-selective region varies in Talairach coordinates, requiring individual
-    localisation. Group-average analyses risk blurring across subjects. Multiple voxel-wise comparisons
-    inflate false positives. Passive viewing cannot establish necessity, only correlation.
-  objective: Demonstrate that a single pre-defined fusiform ROI responds significantly more to faces than
-    to every controlled alternative, closing off all major confounds simultaneously.
-  regime: Small-sample (5–15 subjects per test), single-session fMRI with block-design epochs; statistical
-    power limited by subject count rather than trial count.
-  invariants: The fusiform ROI is defined independently of each control contrast. The same ROI is tested
-    across all five contrasts. Face selectivity (ratio > 1.0) holds within every individual subject who
-    shows a significant localiser response.
+  objects: BOLD fMRI time-series from occipitotemporal cortex voxels, stimulus epochs
+    (face photographs, scrambled faces, houses, hands, common objects), and subject-specific
+    regions of interest defined by a functional localiser.
+  unknown: Whether a specific cortical locus (right fusiform gyrus) is selectively
+    and exclusively driven by face perception rather than by any of several confounded
+    alternative processes.
+  constraints: Each subject's face-selective region varies in Talairach coordinates,
+    requiring individual localisation. Group-average analyses risk blurring across
+    subjects. Multiple voxel-wise comparisons inflate false positives. Passive viewing
+    cannot establish necessity, only correlation.
+  objective: Demonstrate that a single pre-defined fusiform ROI responds significantly
+    more to faces than to every controlled alternative, closing off all major confounds
+    simultaneously.
+  regime: Small-sample (5–15 subjects per test), single-session fMRI with block-design
+    epochs; statistical power limited by subject count rather than trial count.
+  invariants: The fusiform ROI is defined independently of each control contrast.
+    The same ROI is tested across all five contrasts. Face selectivity (ratio > 1.0)
+    holds within every individual subject who shows a significant localiser response.
 failed_attempts:
 - approach: Single face-vs-object contrast fMRI study
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Comparing faces against one control category left the activation open to multiple competing
-    explanations — luminance differences, attentional capture, subordinate-level classification, or animate-form
-    generalization — because no additional contrast was run to eliminate any single alternative.
+  why_it_failed: Comparing faces against one control category left the activation
+    open to multiple competing explanations — luminance differences, attentional capture,
+    subordinate-level classification, or animate-form generalization — because no
+    additional contrast was run to eliminate any single alternative.
   span: s:005
 - approach: Face-vs-scrambled-face contrast alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A stronger response to intact than scrambled faces could reflect category-exemplar effects
-    — any set of different exemplars from the same category might drive the response — rather than face
-    perception per se.
+  why_it_failed: A stronger response to intact than scrambled faces could reflect
+    category-exemplar effects — any set of different exemplars from the same category
+    might drive the response — rather than face perception per se.
   span: s:030
 - approach: Face-vs-houses contrast alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A stronger response to faces than houses could reflect general attentional capture by
-    animate or human forms, or subordinate-level classification distinguishing faces from other animal
-    categories, rather than a dedicated face module.
+  why_it_failed: A stronger response to faces than houses could reflect general attentional
+    capture by animate or human forms, or subordinate-level classification distinguishing
+    faces from other animal categories, rather than a dedicated face module.
   span: s:003
 - approach: Group-average voxel-wise analysis across all subjects
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Group-average analyses risked blurring across subjects whose face-selective regions sat
-    at different Talairach coordinates, and running many voxel-wise comparisons inflated the multiple-comparison
-    problem, making it impossible to isolate a single face-specific locus.
+  why_it_failed: Group-average analyses risked blurring across subjects whose face-selective
+    regions sat at different Talairach coordinates, and running many voxel-wise comparisons
+    inflated the multiple-comparison problem, making it impossible to isolate a single
+    face-specific locus.
   span: s:003
 operator_interface:
   requires:
-  - A scout phase that identifies a candidate-responsive region in each unit independently before any
-    control contrast is run
-  - At least two orthogonal control contrasts, each targeting a distinct alternative hypothesis for the
-    initial activation
-  - Control stimuli matched on low-level physical features or task difficulty relative to the target stimulus
+  - A scout phase that identifies a candidate-responsive region in each unit independently
+    before any control contrast is run
+  - At least two orthogonal control contrasts, each targeting a distinct alternative
+    hypothesis for the initial activation
+  - Control stimuli matched on low-level physical features or task difficulty relative
+    to the target stimulus
   produces:
-  - A single pre-specified region per unit where all control contrasts converge, eliminating each alternative
-    explanation in turn
-  - Each subsequent test collapsed to one statistical comparison, avoiding multiple-comparison correction
+  - A single pre-specified region per unit where all control contrasts converge, eliminating
+    each alternative explanation in turn
+  - Each subsequent test collapsed to one statistical comparison, avoiding multiple-comparison
+    correction
   conflicts_with:
-  - When the scout contrast is reused as one of the confirmatory tests without treating the ROI as a fixed
-    pre-specified value (circularity risk)
-  - When fewer than two orthogonal control contrasts are available, leaving at least one alternative explanation
-    untested
+  - When the scout contrast is reused as one of the confirmatory tests without treating
+    the ROI as a fixed pre-specified value (circularity risk)
+  - When fewer than two orthogonal control contrasts are available, leaving at least
+    one alternative explanation untested
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'A scout phase defines a unit-specific region of interest; then a battery of mutually
-    orthogonal control contrasts, each matched to eliminate one specific alternative explanation, is applied
-    within that pre-fixed region, so that convergence across all contrasts isolates the target signal
-    from every confound.
+  abstract_form: 'A scout phase defines a unit-specific region of interest; then a
+    battery of mutually orthogonal control contrasts, each matched to eliminate one
+    specific alternative explanation, is applied within that pre-fixed region, so
+    that convergence across all contrasts isolates the target signal from every confound.
 
     '
-  before_state: 'A candidate region shows elevated response to a target stimulus versus a single control,
-    but the activation is consistent with multiple competing explanations (low-level features, attention,
-    category effects, subordinate classification, general animate processing).
+  before_state: 'A candidate region shows elevated response to a target stimulus versus
+    a single control, but the activation is consistent with multiple competing explanations
+    (low-level features, attention, category effects, subordinate classification,
+    general animate processing).
 
     '
-  obstacle: 'Each single-contrast comparison leaves the observed activation ambiguous because several
-    nuisance variables covary with the target stimulus; additionally, searching many voxels across many
-    comparisons inflates the multiple-comparison problem, and group-averaging blurs across units whose
-    responsive regions sit at different coordinates.
+  obstacle: 'Each single-contrast comparison leaves the observed activation ambiguous
+    because several nuisance variables covary with the target stimulus; additionally,
+    searching many voxels across many comparisons inflates the multiple-comparison
+    problem, and group-averaging blurs across units whose responsive regions sit at
+    different coordinates.
 
     '
-  transformation: '(1) Run a scout contrast to define each unit''s own responsive region at a permissive
-    threshold. (2) Fix that region as a pre-specified ROI. (3) Within the fixed ROI, run a sequence of
-    control contrasts, each designed so that the control stimulus is matched on one specific nuisance
-    dimension (e.g., luminance, exemplar identity, category membership, task difficulty) while differing
-    on the target dimension. (4) Require significance across all contrasts before accepting the region
-    as target-specific.
+  transformation: '(1) Run a scout contrast to define each unit''s own responsive
+    region at a permissive threshold. (2) Fix that region as a pre-specified ROI.
+    (3) Within the fixed ROI, run a sequence of control contrasts, each designed so
+    that the control stimulus is matched on one specific nuisance dimension (e.g.,
+    luminance, exemplar identity, category membership, task difficulty) while differing
+    on the target dimension. (4) Require significance across all contrasts before
+    accepting the region as target-specific.
 
     '
-  invariant_exploited: 'Orthogonality of nuisance dimensions: each control stimulus is constructed to
-    vary along exactly one nuisance axis while holding all others constant, so that a significant result
-    in one contrast cannot be explained by the nuisance targeted by a different contrast. The conjunction
-    of orthogonal eliminations is logically exhaustive over the enumerated confound space.
+  invariant_exploited: 'Orthogonality of nuisance dimensions: each control stimulus
+    is constructed to vary along exactly one nuisance axis while holding all others
+    constant, so that a significant result in one contrast cannot be explained by
+    the nuisance targeted by a different contrast. The conjunction of orthogonal eliminations
+    is logically exhaustive over the enumerated confound space.
 
     '
-  cost_paid: 'Requires a separate scout scan per unit (extra measurement cost); the scout contrast is
-    reused as one confirmatory test, introducing a mild circularity that must be mitigated by treating
-    the ROI-averaged signal as a single pre-specified statistic; the battery of contrasts demands carefully
-    matched stimulus sets, increasing experimental design complexity; per-unit ROI definition sacrifices
-    group-level spatial averaging and may miss regions in units with weak or atypical responses.
+  cost_paid: 'Requires a separate scout scan per unit (extra measurement cost); the
+    scout contrast is reused as one confirmatory test, introducing a mild circularity
+    that must be mitigated by treating the ROI-averaged signal as a single pre-specified
+    statistic; the battery of contrasts demands carefully matched stimulus sets, increasing
+    experimental design complexity; per-unit ROI definition sacrifices group-level
+    spatial averaging and may miss regions in units with weak or atypical responses.
 
     '
   preconditions:
-  - The target-responsive region must be localizable in each unit individually at a permissive (uncorrected)
-    threshold during a scout phase
-  - At least two nuisance dimensions must be identifiable and controllable via stimulus design, each admitting
-    a matched control stimulus
-  - The control stimuli must be constructible so that they are physically or behaviourally matched on
-    the nuisance dimension (e.g., equal luminance, equal task difficulty)
-  - The number of units must be sufficient for a group-level statistic on the ROI-averaged signal (typically
-    ≥ 4–5)
+  - The target-responsive region must be localizable in each unit individually at
+    a permissive (uncorrected) threshold during a scout phase
+  - At least two nuisance dimensions must be identifiable and controllable via stimulus
+    design, each admitting a matched control stimulus
+  - The control stimuli must be constructible so that they are physically or behaviourally
+    matched on the nuisance dimension (e.g., equal luminance, equal task difficulty)
+  - The number of units must be sufficient for a group-level statistic on the ROI-averaged
+    signal (typically ≥ 4–5)
   failure_modes:
-  - If the scout phase fails to identify a consistent region across units (e.g., due to low signal-to-noise
-    or anatomical variability), no pre-specified ROI can be defined and the entire battery collapses
-  - If two nuisance dimensions are not truly orthogonal (e.g., a control stimulus that matches luminance
-    but also differs in category membership), a single contrast cannot isolate which nuisance is driving
-    the effect
-  - If the target region is genuinely bilateral or left-lateralized in some units, a right-hemisphere-only
-    scout will miss those units, producing false negatives
-  - If the scout contrast is treated as both ROI-defining and ROI-confirming without collapsing to a single
-    pre-specified statistic, circular analysis inflates the apparent selectivity
-  - If fewer orthogonal contrasts are run than there are plausible alternative explanations, at least
-    one confound remains uneliminated and the conclusion is underdetermined
+  - If the scout phase fails to identify a consistent region across units (e.g., due
+    to low signal-to-noise or anatomical variability), no pre-specified ROI can be
+    defined and the entire battery collapses
+  - If two nuisance dimensions are not truly orthogonal (e.g., a control stimulus
+    that matches luminance but also differs in category membership), a single contrast
+    cannot isolate which nuisance is driving the effect
+  - If the target region is genuinely bilateral or left-lateralized in some units,
+    a right-hemisphere-only scout will miss those units, producing false negatives
+  - If the scout contrast is treated as both ROI-defining and ROI-confirming without
+    collapsing to a single pre-specified statistic, circular analysis inflates the
+    apparent selectivity
+  - If fewer orthogonal contrasts are run than there are plausible alternative explanations,
+    at least one confound remains uneliminated and the conclusion is underdetermined
 sources:
 - id: W2123341385
-  title: 'The Fusiform Face Area: A Module in Human Extrastriate Cortex Specialized for Face Perception'
+  title: 'The Fusiform Face Area: A Module in Human Extrastriate Cortex Specialized
+    for Face Perception'
   url: https://doi.org/10.1523/jneurosci.17-11-04302.1997
 solves:
 - P-the-fusiform-face-area-a-module-in-human-extrastriate-co
@@ -194,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -219,6 +219,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,131 +12,148 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 72336b9252c98c68b007d56ed1a4a1c60eaae1936128db49bc514f73a1d6f6f2
-one_sentence_insight: All equilibrium dark matter halos formed by dissipationless hierarchical clustering
-  share a single universal density profile shape regardless of mass, cosmology, or initial fluctuation
-  spectrum.
-the_trick: Mergers and collisions during hierarchical halo assembly act as a violent relaxation mechanism
-  that erases memory of initial conditions, driving every halo toward the same equilibrium profile. This
-  profile is captured by a simple two-parameter formula whose only varying quantity is the concentration
-  parameter, which traces directly to the collapse redshift of each halo.
-counterfactual: Without the relaxation mechanism, halo profiles would retain a strong dependence on the
-  shape of the initial power spectrum, and galaxy halos would be expected to have shallower profiles than
-  cluster halos—the opposite of what is observed.
+one_sentence_insight: All equilibrium dark matter halos formed by dissipationless
+  hierarchical clustering share a single universal density profile shape regardless
+  of mass, cosmology, or initial fluctuation spectrum.
+the_trick: Mergers and collisions during hierarchical halo assembly act as a violent
+  relaxation mechanism that erases memory of initial conditions, driving every halo
+  toward the same equilibrium profile. This profile is captured by a simple two-parameter
+  formula whose only varying quantity is the concentration parameter, which traces
+  directly to the collapse redshift of each halo.
+counterfactual: Without the relaxation mechanism, halo profiles would retain a strong
+  dependence on the shape of the initial power spectrum, and galaxy halos would be
+  expected to have shallower profiles than cluster halos—the opposite of what is observed.
 enabling_conditions:
-- High-resolution N-body simulations with gravitational softening at least two orders of magnitude below
-  the virial radius
-- A wide suite of cosmological models spanning different Omega_0, Lambda, and spectral index n to test
-  universality
-- Recognition that mergers during hierarchical assembly provide a violent relaxation process erasing initial-condition
-  memory
+- High-resolution N-body simulations with gravitational softening at least two orders
+  of magnitude below the virial radius
+- A wide suite of cosmological models spanning different Omega_0, Lambda, and spectral
+  index n to test universality
+- Recognition that mergers during hierarchical assembly provide a violent relaxation
+  process erasing initial-condition memory
 - Spherically averaged density profiles measured over at least two decades in radius
 problem_structure:
-  objects: Equilibrium dark matter halos formed via dissipationless gravitational clustering, characterized
-    by spherically averaged density profiles, concentration parameters, scale radii, and characteristic
-    densities across a range of masses and cosmological models.
-  unknown: The functional form of the density profile and how its parameters (concentration c, scale radius
-    r_s, characteristic density rho_s) vary with halo mass, collapse redshift, and cosmological parameters.
-  constraints: Profiles must be dissipationless (no gas physics), spherically averaged, and valid over
-    at least two decades in radius. The profile shape must be independent of the initial power spectrum
-    shape and cosmological parameters. Gravitational softening must remain well below the virial radius.
-  objective: Identify a universal density profile shape for all equilibrium halos and establish the scaling
-    relation between characteristic density and collapse redshift.
-  regime: Nonlinear gravitational clustering regime at z=0, spanning halo masses from galactic to cluster
-    scales, across multiple cosmological models (flat and open, with and without Lambda), with spectral
-    indices n from -1.5 to 0.
-  invariants: The profile shape (functional form) is invariant across all halo masses, cosmological models,
-    and initial power spectrum shapes. Only the concentration parameter varies, and it is set by the collapse
-    redshift through rho_c proportional to Omega_0 times (1+z_coll)^3.
+  objects: Equilibrium dark matter halos formed via dissipationless gravitational
+    clustering, characterized by spherically averaged density profiles, concentration
+    parameters, scale radii, and characteristic densities across a range of masses
+    and cosmological models.
+  unknown: The functional form of the density profile and how its parameters (concentration
+    c, scale radius r_s, characteristic density rho_s) vary with halo mass, collapse
+    redshift, and cosmological parameters.
+  constraints: Profiles must be dissipationless (no gas physics), spherically averaged,
+    and valid over at least two decades in radius. The profile shape must be independent
+    of the initial power spectrum shape and cosmological parameters. Gravitational
+    softening must remain well below the virial radius.
+  objective: Identify a universal density profile shape for all equilibrium halos
+    and establish the scaling relation between characteristic density and collapse
+    redshift.
+  regime: Nonlinear gravitational clustering regime at z=0, spanning halo masses from
+    galactic to cluster scales, across multiple cosmological models (flat and open,
+    with and without Lambda), with spectral indices n from -1.5 to 0.
+  invariants: The profile shape (functional form) is invariant across all halo masses,
+    cosmological models, and initial power spectrum shapes. Only the concentration
+    parameter varies, and it is set by the collapse redshift through rho_c proportional
+    to Omega_0 times (1+z_coll)^3.
 failed_attempts:
 - approach: Low-resolution N-body simulations of halo density profiles
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Insufficient numerical resolution caused halos to appear significantly less concentrated
-    than they truly are, with Cole & Lacey finding c around 12 and 17 compared to c around 17 and 30 in
-    higher-resolution simulations, making it impossible to establish a universal profile.
+  why_it_failed: Insufficient numerical resolution caused halos to appear significantly
+    less concentrated than they truly are, with Cole & Lacey finding c around 12 and
+    17 compared to c around 17 and 30 in higher-resolution simulations, making it
+    impossible to establish a universal profile.
   span: s:013
 - approach: Studies considering only the most massive halos to infer profile universality
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Restricting analysis to the most massive systems led to the apparently discrepant conclusion
-    that density profiles depend only weakly on the spectral index n, because the mass range was too narrow
-    to reveal the systematic concentration-mass relation.
+  why_it_failed: Restricting analysis to the most massive systems led to the apparently
+    discrepant conclusion that density profiles depend only weakly on the spectral
+    index n, because the mass range was too narrow to reveal the systematic concentration-mass
+    relation.
   span: s:012
-- approach: Comparing density profiles across studies with different averaging procedures and numerical
-    resolutions
+- approach: Comparing density profiles across studies with different averaging procedures
+    and numerical resolutions
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Differences in averaging procedures and numerical resolution across studies produced
-    inconsistent concentration measurements, making it impossible to determine whether a universal profile
-    existed or whether discrepancies were physical or numerical artifacts.
+  why_it_failed: Differences in averaging procedures and numerical resolution across
+    studies produced inconsistent concentration measurements, making it impossible
+    to determine whether a universal profile existed or whether discrepancies were
+    physical or numerical artifacts.
   span: s:014
 operator_interface:
   requires:
-  - A system whose equilibrium state is reached through repeated merging or relaxation events that erase
-    initial-condition memory
-  - Sufficient numerical or observational resolution to resolve the profile over at least two decades
-    in scale
-  - A one-parameter family of equilibrium states indexed by a single concentration or compactness parameter
+  - A system whose equilibrium state is reached through repeated merging or relaxation
+    events that erase initial-condition memory
+  - Sufficient numerical or observational resolution to resolve the profile over at
+    least two decades in scale
+  - A one-parameter family of equilibrium states indexed by a single concentration
+    or compactness parameter
   produces:
-  - A universal two-parameter profile shape (scale radius + characteristic density) that fits all members
-    of the family
-  - A tight scaling law linking the sole free parameter (concentration) to a single physically meaningful
-    variable (e.g., collapse epoch or mass)
-  - Predictive power for any member of the family given only its mass or formation epoch
+  - A universal two-parameter profile shape (scale radius + characteristic density)
+    that fits all members of the family
+  - A tight scaling law linking the sole free parameter (concentration) to a single
+    physically meaningful variable (e.g., collapse epoch or mass)
+  - Predictive power for any member of the family given only its mass or formation
+    epoch
   conflicts_with:
-  - Systems that are isolated and never undergo merging, where initial conditions are retained and profiles
-    remain non-universal
-  - Regimes where numerical resolution is insufficient, causing systematic underestimation of concentration
-    and spurious parameter dependence
+  - Systems that are isolated and never undergo merging, where initial conditions
+    are retained and profiles remain non-universal
+  - Regimes where numerical resolution is insufficient, causing systematic underestimation
+    of concentration and spurious parameter dependence
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'Repeated relaxation events (merging, collisions) during hierarchical assembly drive
-    a wide family of systems toward a single universal equilibrium profile described by only two parameters,
-    with all apparent diversity in the family collapsing onto a one-parameter scaling law tied to formation
-    epoch.
+  abstract_form: 'Repeated relaxation events (merging, collisions) during hierarchical
+    assembly drive a wide family of systems toward a single universal equilibrium
+    profile described by only two parameters, with all apparent diversity in the family
+    collapsing onto a one-parameter scaling law tied to formation epoch.
 
     '
-  before_state: 'A heterogeneous ensemble of gravitating systems formed under different initial conditions,
-    background parameters, and mass scales, each expected to retain a distinct equilibrium structure reflecting
-    its formation history.
+  before_state: 'A heterogeneous ensemble of gravitating systems formed under different
+    initial conditions, background parameters, and mass scales, each expected to retain
+    a distinct equilibrium structure reflecting its formation history.
 
     '
-  obstacle: 'Insufficient resolution and methodological inconsistency across studies produce spurious
-    parameter dependence in measured profiles, masking the underlying universality and making it impossible
-    to distinguish genuine physical variation from numerical artifact.
+  obstacle: 'Insufficient resolution and methodological inconsistency across studies
+    produce spurious parameter dependence in measured profiles, masking the underlying
+    universality and making it impossible to distinguish genuine physical variation
+    from numerical artifact.
 
     '
-  transformation: '(1) Run high-resolution simulations across the full parameter space to eliminate resolution
-    bias. (2) Measure spherically averaged profiles and verify they share a common functional form. (3)
-    Fit a two-parameter universal profile (scale radius, characteristic density). (4) Show that the sole
-    free parameter (concentration) obeys a tight scaling law with a single physical variable (collapse
+  transformation: '(1) Run high-resolution simulations across the full parameter space
+    to eliminate resolution bias. (2) Measure spherically averaged profiles and verify
+    they share a common functional form. (3) Fit a two-parameter universal profile
+    (scale radius, characteristic density). (4) Show that the sole free parameter
+    (concentration) obeys a tight scaling law with a single physical variable (collapse
     redshift), reducing the family to one effective degree of freedom.
 
     '
-  invariant_exploited: 'The relaxation mechanism (violent relaxation via merging) erases memory of initial
-    conditions, leaving only the mean cosmic density at the time of collapse as a conserved imprint—this
-    is the invariant that survives coarse-graining and determines the equilibrium profile shape.
+  invariant_exploited: 'The relaxation mechanism (violent relaxation via merging)
+    erases memory of initial conditions, leaving only the mean cosmic density at the
+    time of collapse as a conserved imprint—this is the invariant that survives coarse-graining
+    and determines the equilibrium profile shape.
 
     '
-  cost_paid: 'High-resolution N-body simulations across multiple cosmological models are computationally
-    expensive; the universal profile is an equilibrium approximation that breaks at large radii where
-    the asymptotic slope differs from the idealized form; the collapse-redshift scaling carries a small
-    bias because some progenitors end up outside the virial radius.
+  cost_paid: 'High-resolution N-body simulations across multiple cosmological models
+    are computationally expensive; the universal profile is an equilibrium approximation
+    that breaks at large radii where the asymptotic slope differs from the idealized
+    form; the collapse-redshift scaling carries a small bias because some progenitors
+    end up outside the virial radius.
 
     '
   preconditions:
-  - The system must undergo sufficient merging or relaxation events to erase initial-condition memory
-  - Numerical resolution must exceed the characteristic scale of the profile by at least two orders of
-    magnitude
+  - The system must undergo sufficient merging or relaxation events to erase initial-condition
+    memory
+  - Numerical resolution must exceed the characteristic scale of the profile by at
+    least two orders of magnitude
   - The family of systems must share a common formation mechanism (hierarchical assembly)
   failure_modes:
-  - Isolated systems that never merge retain initial-condition memory and do not converge to the universal
-    profile
-  - Insufficient resolution systematically underestimates concentration, producing apparent parameter
-    dependence
-  - The profile breaks down at large radii where the asymptotic slope deviates from the fitted form
-  - The collapse-redshift scaling law is sensitive to the choice of the overdensity parameter f and to
-    biases in progenitor identification
+  - Isolated systems that never merge retain initial-condition memory and do not converge
+    to the universal profile
+  - Insufficient resolution systematically underestimates concentration, producing
+    apparent parameter dependence
+  - The profile breaks down at large radii where the asymptotic slope deviates from
+    the fitted form
+  - The collapse-redshift scaling law is sensitive to the choice of the overdensity
+    parameter f and to biases in progenitor identification
 sources:
 - id: W2060003036
   title: A Universal Density Profile from Hierarchical Clustering
@@ -184,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

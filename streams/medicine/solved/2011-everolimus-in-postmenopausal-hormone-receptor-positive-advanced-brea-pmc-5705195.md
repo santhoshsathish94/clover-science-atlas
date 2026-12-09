@@ -12,135 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5651c19038a2656efd821d181e1d911eea174fe7ab3c9b846d8fd9061dd09f30
-one_sentence_insight: Tumors escape aromatase inhibitors by activating mTORC1 to drive estrogen-receptor
-  signaling independently of estrogen, and adding everolimus blocks this escape route.
-the_trick: Instead of replacing endocrine therapy with another hormone-targeting agent, the trial layered
-  everolimus (an allosteric mTORC1 inhibitor) on top of exemestane so that both the estrogen-signaling
-  axis and the mTORC1-driven escape pathway are blocked simultaneously. The key mechanistic insight is
-  that S6 kinase 1, a direct mTORC1 substrate, phosphorylates the estrogen receptor's activation function
-  domain 1, enabling ligand-independent ER activation that renders aromatase inhibition futile — everolimus
-  cuts this bypass at its source.
-counterfactual: Without everolimus, patients refractory to nonsteroidal aromatase inhibitors had a median
-  progression-free survival of only 2.8 months on exemestane alone, and switching to high-dose fulvestrant
-  improved median PFS by a mere 1 month (5.5 to 6.5 months, HR 0.80), leaving the mTORC1 escape route
-  entirely unaddressed.
+one_sentence_insight: Tumors escape aromatase inhibitors by activating mTORC1 to drive
+  estrogen-receptor signaling independently of estrogen, and adding everolimus blocks
+  this escape route.
+the_trick: Instead of replacing endocrine therapy with another hormone-targeting agent,
+  the trial layered everolimus (an allosteric mTORC1 inhibitor) on top of exemestane
+  so that both the estrogen-signaling axis and the mTORC1-driven escape pathway are
+  blocked simultaneously. The key mechanistic insight is that S6 kinase 1, a direct
+  mTORC1 substrate, phosphorylates the estrogen receptor's activation function domain
+  1, enabling ligand-independent ER activation that renders aromatase inhibition futile
+  — everolimus cuts this bypass at its source.
+counterfactual: Without everolimus, patients refractory to nonsteroidal aromatase
+  inhibitors had a median progression-free survival of only 2.8 months on exemestane
+  alone, and switching to high-dose fulvestrant improved median PFS by a mere 1 month
+  (5.5 to 6.5 months, HR 0.80), leaving the mTORC1 escape route entirely unaddressed.
 enabling_conditions:
-- Preclinical evidence that S6 kinase 1 phosphorylates ER activation function domain 1, establishing mTORC1
-  as a mechanistic escape route from estrogen dependence
-- Availability of everolimus as a selective allosteric mTORC1 inhibitor with a known oral dosing schedule
-  and manageable dose-reduction protocol
-- Trial design stratifying by visceral metastasis and prior endocrine sensitivity to ensure a truly refractory
-  population
-- Confirmation via clinical pharmacology that everolimus does not alter plasma estradiol levels, proving
-  its benefit is mTOR-mediated rather than estrogen-mediated
+- Preclinical evidence that S6 kinase 1 phosphorylates ER activation function domain
+  1, establishing mTORC1 as a mechanistic escape route from estrogen dependence
+- Availability of everolimus as a selective allosteric mTORC1 inhibitor with a known
+  oral dosing schedule and manageable dose-reduction protocol
+- Trial design stratifying by visceral metastasis and prior endocrine sensitivity
+  to ensure a truly refractory population
+- Confirmation via clinical pharmacology that everolimus does not alter plasma estradiol
+  levels, proving its benefit is mTOR-mediated rather than estrogen-mediated
 problem_structure:
-  objects: Postmenopausal patients with ER-positive, HER2–nonamplified advanced breast cancer refractory
-    to nonsteroidal aromatase inhibitors; two concurrent signaling pathways (estrogen-receptor axis and
-    PI3K–Akt–mTORC1 cascade) governing tumor-cell proliferation and survival.
-  unknown: Whether dual-pathway blockade (aromatase inhibition plus mTORC1 inhibition) extends progression-free
-    survival beyond aromatase-inhibitor monotherapy in the refractory setting.
-  constraints: Patients must have progressed on or within 12 months of adjuvant letrozole or anastrozole;
-    all are postmenopausal; HER2–nonamplified; prior chemotherapy prevalence 68%; randomization is 2:1
-    (everolimus:placebo) stratified by visceral metastasis and prior endocrine sensitivity.
-  objective: Maximize progression-free survival (primary endpoint by local radiographic assessment, with
-    central blinded review as supportive analysis) while maintaining acceptable toxicity through dose-reduction
-    protocols.
-  regime: Phase 3 randomized controlled trial in a second-line refractory population (N=724) across 189
-    centers in 24 countries; interim analysis triggered at 359 PFS events using a two-look Lan–DeMets
-    group-sequential design with O'Brien–Fleming boundary at one-sided 2.5% significance.
-  invariants: Exemestane dose (25 mg daily) is held constant across both arms; everolimus does not alter
-    endogenous estradiol concentrations; the estrogen-receptor signaling axis remains active in both arms
-    — only the mTORC1 escape route is differentially blocked.
+  objects: Postmenopausal patients with ER-positive, HER2–nonamplified advanced breast
+    cancer refractory to nonsteroidal aromatase inhibitors; two concurrent signaling
+    pathways (estrogen-receptor axis and PI3K–Akt–mTORC1 cascade) governing tumor-cell
+    proliferation and survival.
+  unknown: Whether dual-pathway blockade (aromatase inhibition plus mTORC1 inhibition)
+    extends progression-free survival beyond aromatase-inhibitor monotherapy in the
+    refractory setting.
+  constraints: Patients must have progressed on or within 12 months of adjuvant letrozole
+    or anastrozole; all are postmenopausal; HER2–nonamplified; prior chemotherapy
+    prevalence 68%; randomization is 2:1 (everolimus:placebo) stratified by visceral
+    metastasis and prior endocrine sensitivity.
+  objective: Maximize progression-free survival (primary endpoint by local radiographic
+    assessment, with central blinded review as supportive analysis) while maintaining
+    acceptable toxicity through dose-reduction protocols.
+  regime: Phase 3 randomized controlled trial in a second-line refractory population
+    (N=724) across 189 centers in 24 countries; interim analysis triggered at 359
+    PFS events using a two-look Lan–DeMets group-sequential design with O'Brien–Fleming
+    boundary at one-sided 2.5% significance.
+  invariants: Exemestane dose (25 mg daily) is held constant across both arms; everolimus
+    does not alter endogenous estradiol concentrations; the estrogen-receptor signaling
+    axis remains active in both arms — only the mTORC1 escape route is differentially
+    blocked.
 failed_attempts:
-- approach: Switching to a different class of aromatase inhibitor (steroidal vs. nonsteroidal) or adding
-    tamoxifen
+- approach: Switching to a different class of aromatase inhibitor (steroidal vs. nonsteroidal)
+    or adding tamoxifen
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These approaches still target the estrogen axis but do not address the tumor's ability
-    to bypass estrogen dependence entirely through mTORC1-driven phosphorylation of ER activation function
-    domain 1, making the escape pathway unidentifiable and unblocked by further estrogen-directed manipulation.
+  why_it_failed: These approaches still target the estrogen axis but do not address
+    the tumor's ability to bypass estrogen dependence entirely through mTORC1-driven
+    phosphorylation of ER activation function domain 1, making the escape pathway
+    unidentifiable and unblocked by further estrogen-directed manipulation.
   span: s:005
 - approach: High-dose fulvestrant (500 mg monthly) as second-line endocrine therapy
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: High-dose fulvestrant improved median PFS only from 5.5 to 6.5 months over standard dosing
-    (HR 0.80; P=0.006), and the benefit was even less clear in patients whose most recent therapy was
-    an aromatase inhibitor (HR 0.85; P=0.20), indicating the approach hits a regime where estrogen-receptor
-    antagonism alone cannot overcome mTORC1-mediated ligand-independent ER activation.
+  why_it_failed: High-dose fulvestrant improved median PFS only from 5.5 to 6.5 months
+    over standard dosing (HR 0.80; P=0.006), and the benefit was even less clear in
+    patients whose most recent therapy was an aromatase inhibitor (HR 0.85; P=0.20),
+    indicating the approach hits a regime where estrogen-receptor antagonism alone
+    cannot overcome mTORC1-mediated ligand-independent ER activation.
   span: s:025
 - approach: Cytotoxic chemotherapy (capecitabine, taxanes, anthracyclines)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Chemotherapy alternatives offered median PFS of 6.2 to 8.2 months but with substantially
-    greater toxicity, representing a disproportionate cost in adverse effects for only marginal progression-free
-    survival gains over the endocrine options they were meant to replace.
+  why_it_failed: Chemotherapy alternatives offered median PFS of 6.2 to 8.2 months
+    but with substantially greater toxicity, representing a disproportionate cost
+    in adverse effects for only marginal progression-free survival gains over the
+    endocrine options they were meant to replace.
   span: s:025
 operator_interface:
   requires:
-  - A primary signaling pathway whose aberrant activation is identified as the escape mechanism from an
-    existing targeted therapy
-  - A secondary inhibitor that allosterically blocks the escape pathway without interfering with the primary
-    therapy's mechanism of action
-  - A patient population demonstrably refractory to the primary therapy (disease progression on or within
-    a defined window)
-  - A measurable progression endpoint with sufficient event rate for interim analysis under group-sequential
-    design
+  - A primary signaling pathway whose aberrant activation is identified as the escape
+    mechanism from an existing targeted therapy
+  - A secondary inhibitor that allosterically blocks the escape pathway without interfering
+    with the primary therapy's mechanism of action
+  - A patient population demonstrably refractory to the primary therapy (disease progression
+    on or within a defined window)
+  - A measurable progression endpoint with sufficient event rate for interim analysis
+    under group-sequential design
   produces:
-  - A statistically significant reduction in hazard of progression (HR < 1) demonstrated via randomized
-    controlled comparison with blinded assessment
-  - Confirmation that the added agent's benefit is mechanistically orthogonal to the primary therapy's
-    pathway (no cross-pathway confounding)
+  - A statistically significant reduction in hazard of progression (HR < 1) demonstrated
+    via randomized controlled comparison with blinded assessment
+  - Confirmation that the added agent's benefit is mechanistically orthogonal to the
+    primary therapy's pathway (no cross-pathway confounding)
   - A quantified toxicity-discontinuation rate enabling clinical risk-benefit calibration
   conflicts_with:
-  - When the escape pathway is not mTORC1-mediated but instead involves a different bypass (e.g., FGFR
-    amplification or ESR1 mutation), the same inhibitor will not address the resistance mechanism
-  - When the added agent's toxicity profile causes dose reductions so severe that effective drug exposure
-    is not maintained, the theoretical benefit is not realized
+  - When the escape pathway is not mTORC1-mediated but instead involves a different
+    bypass (e.g., FGFR amplification or ESR1 mutation), the same inhibitor will not
+    address the resistance mechanism
+  - When the added agent's toxicity profile causes dose reductions so severe that
+    effective drug exposure is not maintained, the theoretical benefit is not realized
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Identify a secondary escape pathway that a resistant system activates to bypass a blocked
-    primary pathway, then apply a targeted inhibitor of that escape pathway in combination with the primary
-    intervention to achieve dual-pathway suppression.
+  abstract_form: 'Identify a secondary escape pathway that a resistant system activates
+    to bypass a blocked primary pathway, then apply a targeted inhibitor of that escape
+    pathway in combination with the primary intervention to achieve dual-pathway suppression.
 
     '
-  before_state: 'A system under primary-pathway inhibition develops resistance by upregulating a parallel
-    signaling cascade that reactivates the original downstream effector through an alternative upstream
-    route, rendering the primary blockade ineffective.
+  before_state: 'A system under primary-pathway inhibition develops resistance by
+    upregulating a parallel signaling cascade that reactivates the original downstream
+    effector through an alternative upstream route, rendering the primary blockade
+    ineffective.
 
     '
-  obstacle: 'The resistant system reroutes around the blocked primary pathway via a parallel cascade that
-    converges on the same downstream effector, so continued or switched primary-pathway inhibition cannot
-    restore control.
+  obstacle: 'The resistant system reroutes around the blocked primary pathway via
+    a parallel cascade that converges on the same downstream effector, so continued
+    or switched primary-pathway inhibition cannot restore control.
 
     '
-  transformation: 'Simultaneously maintain primary-pathway inhibition and apply a selective allosteric
-    inhibitor of the identified escape cascade, closing both the original route and the bypass route to
-    the downstream effector.
+  transformation: 'Simultaneously maintain primary-pathway inhibition and apply a
+    selective allosteric inhibitor of the identified escape cascade, closing both
+    the original route and the bypass route to the downstream effector.
 
     '
-  invariant_exploited: 'The escape pathway and the primary pathway converge on a shared downstream effector;
-    blocking both upstream inputs eliminates the effector''s reactivation regardless of which route is
-    used, exploiting the conjunctive dependency of effector activation on both inputs.
+  invariant_exploited: 'The escape pathway and the primary pathway converge on a shared
+    downstream effector; blocking both upstream inputs eliminates the effector''s
+    reactivation regardless of which route is used, exploiting the conjunctive dependency
+    of effector activation on both inputs.
 
     '
-  cost_paid: 'Added systemic toxicity from the secondary inhibitor (mucositis, metabolic dysregulation,
-    inflammatory pneumonitis risk), with ~19% treatment discontinuation due to adverse events; requires
-    dose-reduction protocols and monitoring infrastructure.
+  cost_paid: 'Added systemic toxicity from the secondary inhibitor (mucositis, metabolic
+    dysregulation, inflammatory pneumonitis risk), with ~19% treatment discontinuation
+    due to adverse events; requires dose-reduction protocols and monitoring infrastructure.
 
     '
   preconditions:
-  - The escape pathway is mechanistically identified and druggable with a selective small-molecule inhibitor
-  - The secondary inhibitor does not pharmacologically interfere with the primary therapy's target or
-    metabolism
-  - The patient population is confirmed refractory to the primary therapy (not merely intolerant)
-  - The escape pathway's activation is sufficient to drive resistance (not merely correlative)
+  - The escape pathway is mechanistically identified and druggable with a selective
+    small-molecule inhibitor
+  - The secondary inhibitor does not pharmacologically interfere with the primary
+    therapy's target or metabolism
+  - The patient population is confirmed refractory to the primary therapy (not merely
+    intolerant)
+  - The escape pathway's activation is sufficient to drive resistance (not merely
+    correlative)
   failure_modes:
-  - The resistant system activates a third escape pathway that also converges on the same effector, requiring
-    triple-pathway blockade
-  - The secondary inhibitor's toxicity forces dose reductions below the threshold needed to suppress the
-    escape pathway, yielding subtherapeutic exposure
-  - The escape pathway is heterogeneous across the population (some tumors use a different bypass), diluting
-    the population-level effect size
+  - The resistant system activates a third escape pathway that also converges on the
+    same effector, requiring triple-pathway blockade
+  - The secondary inhibitor's toxicity forces dose reductions below the threshold
+    needed to suppress the escape pathway, yielding subtherapeutic exposure
+  - The escape pathway is heterogeneous across the population (some tumors use a different
+    bypass), diluting the population-level effect size
 sources:
 - id: PMC-5705195
   title: Everolimus in Postmenopausal Hormone-Receptor–Positive Advanced Breast Cancer
@@ -183,6 +199,7 @@ provenance:
     exec_on: eng-19
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

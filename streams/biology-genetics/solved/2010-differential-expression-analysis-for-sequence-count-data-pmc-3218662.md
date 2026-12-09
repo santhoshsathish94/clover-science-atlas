@@ -12,151 +12,172 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 6e80a6eaa91efc5b156432d7ca9c289c20ffc4318d00fea07158e471e9b42a3a
-one_sentence_insight: Count data from sequencing assays needs a negative binomial model whose variance–mean
-  curve is estimated by pooling genes of similar expression strength, not a single global dispersion constant.
-the_trick: Assume the per-gene raw variance is a smooth function of expression strength, then fit that
-  smooth curve via local regression across all genes, so each gene borrows information from its neighbors
-  in expression level. This pooling makes variance estimation feasible even when the number of biological
-  replicates is too small for reliable per-gene estimates.
-counterfactual: Without pooling, one must assume a single dispersion parameter for all genes, which underestimates
-  variance for low-count genes and overestimates it for high-count genes, producing anti-conservative
-  false positives among weakly expressed genes. Alternatively, a Poisson model that ignores overdispersion
-  entirely fails to control type-I error, yielding many spurious discoveries.
+one_sentence_insight: Count data from sequencing assays needs a negative binomial
+  model whose variance–mean curve is estimated by pooling genes of similar expression
+  strength, not a single global dispersion constant.
+the_trick: Assume the per-gene raw variance is a smooth function of expression strength,
+  then fit that smooth curve via local regression across all genes, so each gene borrows
+  information from its neighbors in expression level. This pooling makes variance
+  estimation feasible even when the number of biological replicates is too small for
+  reliable per-gene estimates.
+counterfactual: Without pooling, one must assume a single dispersion parameter for
+  all genes, which underestimates variance for low-count genes and overestimates it
+  for high-count genes, producing anti-conservative false positives among weakly expressed
+  genes. Alternatively, a Poisson model that ignores overdispersion entirely fails
+  to control type-I error, yielding many spurious discoveries.
 enabling_conditions:
-- The mean decomposes into a per-gene expression strength and a sample-specific size factor (sequencing
-  depth), allowing normalization across libraries.
-- The per-gene raw variance is a smooth function of expression strength, enabling local regression pooling
-  across genes.
-- Size factors can be estimated robustly via the median-of-ratios method, which is insensitive to a few
-  highly differentially expressed genes.
-- The number of genes is large enough to populate the local regression with sufficient data points at
-  each expression level.
+- The mean decomposes into a per-gene expression strength and a sample-specific size
+  factor (sequencing depth), allowing normalization across libraries.
+- The per-gene raw variance is a smooth function of expression strength, enabling
+  local regression pooling across genes.
+- Size factors can be estimated robustly via the median-of-ratios method, which is
+  insensitive to a few highly differentially expressed genes.
+- The number of genes is large enough to populate the local regression with sufficient
+  data points at each expression level.
 problem_structure:
-  objects: A matrix of integer read counts (genes × samples), where each entry records how many sequencing
-    reads were assigned to a given gene in a given sample. Each gene has an unknown true expression strength
-    per condition, and each sample has an unknown sequencing depth (size factor).
-  unknown: For each gene, whether its expression strength differs between two biological conditions, quantified
-    as a P value testing the null hypothesis of no differential expression.
-  constraints: Counts are non-negative integers. The variance of counts exceeds the mean (overdispersion),
-    ruling out a pure Poisson model. The number of biological replicates per condition is small (typically
-    2–4), making per-gene variance estimation unreliable in isolation. Library sizes differ across samples,
-    requiring normalization.
-  objective: Control the false discovery rate while maximizing the number of true differential expression
-    calls, with balanced sensitivity across the full dynamic range of expression levels.
-  regime: Small-sample regime (2–4 replicates per condition) with thousands of genes, where asymptotic
-    approximations per gene are invalid but cross-gene pooling provides effective sample size for variance
-    estimation.
-  invariants: The total count across conditions for a given gene is a sufficient statistic under the null
-    hypothesis of no differential expression. The variance–mean relationship, though gene-specific, is
-    smooth across genes when plotted against expression strength.
+  objects: A matrix of integer read counts (genes × samples), where each entry records
+    how many sequencing reads were assigned to a given gene in a given sample. Each
+    gene has an unknown true expression strength per condition, and each sample has
+    an unknown sequencing depth (size factor).
+  unknown: For each gene, whether its expression strength differs between two biological
+    conditions, quantified as a P value testing the null hypothesis of no differential
+    expression.
+  constraints: Counts are non-negative integers. The variance of counts exceeds the
+    mean (overdispersion), ruling out a pure Poisson model. The number of biological
+    replicates per condition is small (typically 2–4), making per-gene variance estimation
+    unreliable in isolation. Library sizes differ across samples, requiring normalization.
+  objective: Control the false discovery rate while maximizing the number of true
+    differential expression calls, with balanced sensitivity across the full dynamic
+    range of expression levels.
+  regime: Small-sample regime (2–4 replicates per condition) with thousands of genes,
+    where asymptotic approximations per gene are invalid but cross-gene pooling provides
+    effective sample size for variance estimation.
+  invariants: The total count across conditions for a given gene is a sufficient statistic
+    under the null hypothesis of no differential expression. The variance–mean relationship,
+    though gene-specific, is smooth across genes when plotted against expression strength.
 failed_attempts:
-- approach: Poisson model assuming counts vary only by shot noise (variance equals mean)
+- approach: Poisson model assuming counts vary only by shot noise (variance equals
+    mean)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Poisson assumption predicts smaller variation than what is actually observed in real
-    count data, a problem known as overdispersion, which causes Poisson-based tests to fail at controlling
-    type-I error and produce many false positive rejections.
+  why_it_failed: The Poisson assumption predicts smaller variation than what is actually
+    observed in real count data, a problem known as overdispersion, which causes Poisson-based
+    tests to fail at controlling type-I error and produce many false positive rejections.
   span: s:004
-- approach: Negative binomial with a single global dispersion parameter shared across all genes (edgeR
-    approach)
+- approach: Negative binomial with a single global dispersion parameter shared across
+    all genes (edgeR approach)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The single-parameter model imposes a rigid variance–mean relationship that does not fit
-    real data well; its dispersion estimate is lower than the true variance for weakly expressed genes
-    and higher for strongly expressed genes, making the test anti-conservative for low-count genes and
-    over-conservative for high-count genes.
+  why_it_failed: The single-parameter model imposes a rigid variance–mean relationship
+    that does not fit real data well; its dispersion estimate is lower than the true
+    variance for weakly expressed genes and higher for strongly expressed genes, making
+    the test anti-conservative for low-count genes and over-conservative for high-count
+    genes.
   span: s:006
-- approach: Per-gene estimation of both mean and variance from replicates alone (classical per-gene NB
-    fitting)
+- approach: Per-gene estimation of both mean and variance from replicates alone (classical
+    per-gene NB fitting)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The number of replicates in typical experiments is too small to estimate both mean and
-    variance reliably for each gene individually, making per-gene variance estimates too noisy to support
-    valid hypothesis tests.
+  why_it_failed: The number of replicates in typical experiments is too small to estimate
+    both mean and variance reliably for each gene individually, making per-gene variance
+    estimates too noisy to support valid hypothesis tests.
   span: s:007
 operator_interface:
   requires:
-  - Count data where each observation is a non-negative integer summarizing discrete events per feature
-    per sample
-  - Multiple features (genes, regions, etc.) sharing a common expression-strength domain so that local
-    pooling is feasible
-  - A smoothness assumption that per-feature variance is a continuous function of per-feature mean expression
-    strength
-  - Library-size or depth differences across samples that can be modeled as multiplicative scaling factors
+  - Count data where each observation is a non-negative integer summarizing discrete
+    events per feature per sample
+  - Multiple features (genes, regions, etc.) sharing a common expression-strength
+    domain so that local pooling is feasible
+  - A smoothness assumption that per-feature variance is a continuous function of
+    per-feature mean expression strength
+  - Library-size or depth differences across samples that can be modeled as multiplicative
+    scaling factors
   produces:
-  - Per-feature calibrated P-values under a negative-binomial model with locally estimated variance-mean
-    relationship
-  - FDR-controlled rejection list balanced across the full dynamic range of expression strengths
+  - Per-feature calibrated P-values under a negative-binomial model with locally estimated
+    variance-mean relationship
+  - FDR-controlled rejection list balanced across the full dynamic range of expression
+    strengths
   - Robust per-sample scaling factors estimated via median-of-ratios to a pseudo-reference
   conflicts_with:
-  - When between-replicate variability is much smaller than between-condition variability, the no-replicate
-    fallback becomes overly conservative and loses power
-  - When the number of features is too small for local regression to pool information, variance estimation
-    reverts to unreliable per-feature estimates
-  - When the variance-mean relationship is not smooth (e.g., discrete jumps or multi-modal structure),
-    the local regression fit is biased
+  - When between-replicate variability is much smaller than between-condition variability,
+    the no-replicate fallback becomes overly conservative and loses power
+  - When the number of features is too small for local regression to pool information,
+    variance estimation reverts to unreliable per-feature estimates
+  - When the variance-mean relationship is not smooth (e.g., discrete jumps or multi-modal
+    structure), the local regression fit is biased
 operator_card:
   operator_class: empirical_bayes_shrinkage
-  abstract_form: 'Estimate a smooth variance function by pooling noisy per-unit variance estimates across
-    units with similar mean levels via local regression, then use the fitted curve to calibrate per-unit
-    hypothesis tests under a parametric error model whose variance decomposes into a mean-proportional
-    shot-noise term plus a squared-mean-proportional raw-variance term.
+  abstract_form: 'Estimate a smooth variance function by pooling noisy per-unit variance
+    estimates across units with similar mean levels via local regression, then use
+    the fitted curve to calibrate per-unit hypothesis tests under a parametric error
+    model whose variance decomposes into a mean-proportional shot-noise term plus
+    a squared-mean-proportional raw-variance term.
 
     '
-  before_state: 'A collection of units (indexed i), each observed under multiple conditions (indexed ρ)
-    with few replicates per condition, producing noisy count-like measurements. Each unit has an unknown
-    mean and unknown variance, and the variance is suspected to depend on the mean, but individual variance
-    estimates are too noisy to use directly due to the small number of replicates.
+  before_state: 'A collection of units (indexed i), each observed under multiple conditions
+    (indexed ρ) with few replicates per condition, producing noisy count-like measurements.
+    Each unit has an unknown mean and unknown variance, and the variance is suspected
+    to depend on the mean, but individual variance estimates are too noisy to use
+    directly due to the small number of replicates.
 
     '
-  obstacle: 'The number of replicates per unit is too small to reliably estimate both the mean and the
-    variance of each unit independently. Assuming a single global dispersion parameter (one variance-to-mean
-    relationship for all units) imposes a rigid constraint that systematically underestimates variance
-    for low-mean units and overestimates it for high-mean units, leading to anti-conservative tests for
+  obstacle: 'The number of replicates per unit is too small to reliably estimate both
+    the mean and the variance of each unit independently. Assuming a single global
+    dispersion parameter (one variance-to-mean relationship for all units) imposes
+    a rigid constraint that systematically underestimates variance for low-mean units
+    and overestimates it for high-mean units, leading to anti-conservative tests for
     low-mean units and loss of power for high-mean units.
 
     '
-  transformation: '(1) Estimate robust per-sample multiplicative scaling factors via median-of-ratios
-    to a geometric-mean pseudo-reference, normalizing counts to a common scale. (2) Compute per-unit mean
-    expression strength on the common scale. (3) Compute noisy per-unit sample variances on the common
-    scale. (4) Fit a smooth curve v(q) mapping mean strength to variance via a local regression with a
-    gamma-family GLM (handling the skewed distribution of squared residuals). (5) For each unit, use the
-    fitted v(q) to parameterize a negative-binomial distribution and compute an exact P-value by summing
-    tail probabilities. (6) Apply Benjamini-Hochberg FDR control across all units.
+  transformation: '(1) Estimate robust per-sample multiplicative scaling factors via
+    median-of-ratios to a geometric-mean pseudo-reference, normalizing counts to a
+    common scale. (2) Compute per-unit mean expression strength on the common scale.
+    (3) Compute noisy per-unit sample variances on the common scale. (4) Fit a smooth
+    curve v(q) mapping mean strength to variance via a local regression with a gamma-family
+    GLM (handling the skewed distribution of squared residuals). (5) For each unit,
+    use the fitted v(q) to parameterize a negative-binomial distribution and compute
+    an exact P-value by summing tail probabilities. (6) Apply Benjamini-Hochberg FDR
+    control across all units.
 
     '
-  invariant_exploited: 'Smoothness of the variance-mean relationship: the per-unit raw variance is assumed
-    to be a continuous function of the per-unit mean expression strength, enabling information pooling
-    across units at similar expression levels. This smoothness is the key identifiability condition that
-    makes per-unit variance estimation feasible with few replicates.
+  invariant_exploited: 'Smoothness of the variance-mean relationship: the per-unit
+    raw variance is assumed to be a continuous function of the per-unit mean expression
+    strength, enabling information pooling across units at similar expression levels.
+    This smoothness is the key identifiability condition that makes per-unit variance
+    estimation feasible with few replicates.
 
     '
-  cost_paid: 'The smoothness assumption is an approximation — true variance may deviate from the fitted
-    curve for individual units, introducing bias in P-values for outlier units. The local regression bandwidth
-    and gamma-family GLM introduce tuning choices. The median-of-ratios size factor estimation assumes
-    most units are not differentially expressed; if this is violated, scaling factors are biased. The
-    no-replicate fallback (treating two samples as replicates) is conservative and loses power when between-replicate
+  cost_paid: 'The smoothness assumption is an approximation — true variance may deviate
+    from the fitted curve for individual units, introducing bias in P-values for outlier
+    units. The local regression bandwidth and gamma-family GLM introduce tuning choices.
+    The median-of-ratios size factor estimation assumes most units are not differentially
+    expressed; if this is violated, scaling factors are biased. The no-replicate fallback
+    (treating two samples as replicates) is conservative and loses power when between-replicate
     variability is much smaller than between-condition variability.
 
     '
   preconditions:
   - Observations are non-negative integer counts per unit per sample
-  - A sufficient number of units exists (hundreds or more) to support local regression pooling of variance
-    estimates
-  - The variance-mean relationship is approximately smooth across the range of mean expression strengths
-  - Most units are not differentially expressed between conditions (for median-of-ratios scaling to be
-    unbiased)
-  - Multiplicative sample-level scaling (sequencing depth) adequately captures library-size differences
+  - A sufficient number of units exists (hundreds or more) to support local regression
+    pooling of variance estimates
+  - The variance-mean relationship is approximately smooth across the range of mean
+    expression strengths
+  - Most units are not differentially expressed between conditions (for median-of-ratios
+    scaling to be unbiased)
+  - Multiplicative sample-level scaling (sequencing depth) adequately captures library-size
+    differences
   failure_modes:
-  - When between-replicate variability is much smaller than between-condition variability, the no-replicate
-    fallback becomes overly conservative, recovering only a small fraction of true signals
-  - When the variance-mean relationship has sharp non-smooth structure (e.g., discrete regime changes),
-    the local regression fit is systematically biased at the transition points
-  - When the majority of units are truly differentially expressed, the median-of-ratios pseudo-reference
-    is distorted, inflating or deflating scaling factors
-  - When the number of units is very small, local regression cannot pool enough information and variance
-    estimates become unreliable, reverting to the per-unit estimation problem the method was designed
-    to solve
+  - When between-replicate variability is much smaller than between-condition variability,
+    the no-replicate fallback becomes overly conservative, recovering only a small
+    fraction of true signals
+  - When the variance-mean relationship has sharp non-smooth structure (e.g., discrete
+    regime changes), the local regression fit is systematically biased at the transition
+    points
+  - When the majority of units are truly differentially expressed, the median-of-ratios
+    pseudo-reference is distorted, inflating or deflating scaling factors
+  - When the number of units is very small, local regression cannot pool enough information
+    and variance estimates become unreliable, reverting to the per-unit estimation
+    problem the method was designed to solve
 sources:
 - id: PMC-3218662
   title: Differential expression analysis for sequence count data
@@ -205,6 +226,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

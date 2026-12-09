@@ -12,135 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 88b96e04a4755225b5188050257a2a1f2ff79b77398adc53286b698c7940c466
-one_sentence_insight: Hexagonal boron nitride has an indirect bandgap at 5.955 eV, and its entire deep-ultraviolet
-  emission spectrum is shaped by phonon-assisted recombination, not direct radiative transitions.
-the_trick: Two-photon excitation spectroscopy at 3.03 eV — far below the bandgap — eliminates the overwhelming
-  laser-scattering background that masked weak spectral features in conventional one-photon measurements.
-  This background-free scheme revealed a previously invisible indirect-exciton line at 5.955 eV and a
-  weak doublet at 5.93 eV, allowing all major emission peaks to be reinterpreted as phonon replicas of
+one_sentence_insight: Hexagonal boron nitride has an indirect bandgap at 5.955 eV,
+  and its entire deep-ultraviolet emission spectrum is shaped by phonon-assisted recombination,
+  not direct radiative transitions.
+the_trick: Two-photon excitation spectroscopy at 3.03 eV — far below the bandgap —
+  eliminates the overwhelming laser-scattering background that masked weak spectral
+  features in conventional one-photon measurements. This background-free scheme revealed
+  a previously invisible indirect-exciton line at 5.955 eV and a weak doublet at 5.93
+  eV, allowing all major emission peaks to be reinterpreted as phonon replicas of
   the indirect exciton rather than direct free-exciton recombination.
-counterfactual: Without background-free two-photon excitation, the dim 5.955 eV indirect-exciton line
-  and the 5.93 eV doublet would remain buried under scattered laser light, and the long-standing contradiction
-  between ab initio predictions of an indirect gap and optical measurements suggesting a direct gap would
-  persist unresolved.
+counterfactual: Without background-free two-photon excitation, the dim 5.955 eV indirect-exciton
+  line and the 5.93 eV doublet would remain buried under scattered laser light, and
+  the long-standing contradiction between ab initio predictions of an indirect gap
+  and optical measurements suggesting a direct gap would persist unresolved.
 enabling_conditions:
-- Two-photon excitation energy (3.03 eV) is far below the bandgap, placing scattered laser light outside
-  the detection window
-- hBN crystal quality sufficient to resolve sharp exciton lines with HWHM on the order of 10 meV
-- Known phonon dispersion relations at the Sigma point of the hBN Brillouin zone for replica assignment
-- Mirror symmetry between phonon-assisted absorption and emission in indirect semiconductors provides
-  an internal consistency check
+- Two-photon excitation energy (3.03 eV) is far below the bandgap, placing scattered
+  laser light outside the detection window
+- hBN crystal quality sufficient to resolve sharp exciton lines with HWHM on the order
+  of 10 meV
+- Known phonon dispersion relations at the Sigma point of the hBN Brillouin zone for
+  replica assignment
+- Mirror symmetry between phonon-assisted absorption and emission in indirect semiconductors
+  provides an internal consistency check
 problem_structure:
-  objects: Wide-bandgap hexagonal boron nitride crystal, excitonic states (1s and 2p_z Wannier excitons),
-    phonon modes (ZA, TA, LA, TO, LO) at the Sigma point of the Brillouin zone, and photoluminescence
-    and photoluminescence-excitation spectra.
-  unknown: Whether the fundamental bandgap of hBN is direct or indirect, the precise indirect-exciton
-    energy, the exciton binding energy, and the single-particle bandgap.
-  constraints: Indirect semiconductors enforce momentum conservation via phonons, so direct radiative
-    recombination is forbidden at the zone center. One-photon spectroscopy introduces intense laser-scattering
-    background near the band edge. The material is bulk hBN; monolayer behavior may differ.
-  objective: Identify the true bandgap character (direct vs. indirect), locate the indirect-exciton zero-phonon
-    line, assign all observed emission features to phonon replicas, and extract the exciton binding energy
-    and single-particle bandgap.
-  regime: Bulk single-crystal hBN at cryogenic temperatures, deep-ultraviolet spectral range (~5.7–6.1
-    eV), Wannier-exciton regime with binding energy ~128 meV.
-  invariants: Mirror symmetry of phonon-assisted processes (emission replica at E_iX − E_ph mirrors absorption
-    resonance at E_iX + E_ph). Phonon energies at the Sigma point are fixed material constants. The Boltzmann
-    thermal tail of phonon-replica emission lines reflects thermalized indirect-exciton distributions.
+  objects: Wide-bandgap hexagonal boron nitride crystal, excitonic states (1s and
+    2p_z Wannier excitons), phonon modes (ZA, TA, LA, TO, LO) at the Sigma point of
+    the Brillouin zone, and photoluminescence and photoluminescence-excitation spectra.
+  unknown: Whether the fundamental bandgap of hBN is direct or indirect, the precise
+    indirect-exciton energy, the exciton binding energy, and the single-particle bandgap.
+  constraints: Indirect semiconductors enforce momentum conservation via phonons,
+    so direct radiative recombination is forbidden at the zone center. One-photon
+    spectroscopy introduces intense laser-scattering background near the band edge.
+    The material is bulk hBN; monolayer behavior may differ.
+  objective: Identify the true bandgap character (direct vs. indirect), locate the
+    indirect-exciton zero-phonon line, assign all observed emission features to phonon
+    replicas, and extract the exciton binding energy and single-particle bandgap.
+  regime: Bulk single-crystal hBN at cryogenic temperatures, deep-ultraviolet spectral
+    range (~5.7–6.1 eV), Wannier-exciton regime with binding energy ~128 meV.
+  invariants: Mirror symmetry of phonon-assisted processes (emission replica at E_iX
+    − E_ph mirrors absorption resonance at E_iX + E_ph). Phonon energies at the Sigma
+    point are fixed material constants. The Boltzmann thermal tail of phonon-replica
+    emission lines reflects thermalized indirect-exciton distributions.
 failed_attempts:
-- approach: One-photon photoluminescence spectroscopy interpreting the bright 5.76 eV peak as direct free-exciton
-    recombination
+- approach: One-photon photoluminescence spectroscopy interpreting the bright 5.76
+    eV peak as direct free-exciton recombination
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: One-photon spectroscopy suffers from intense laser-scattering background that masks weak
-    spectral features near the band edge, making it impossible to detect the faint indirect-exciton line
-    at 5.955 eV that would reveal the true indirect nature of the gap.
+  why_it_failed: One-photon spectroscopy suffers from intense laser-scattering background
+    that masks weak spectral features near the band edge, making it impossible to
+    detect the faint indirect-exciton line at 5.955 eV that would reveal the true
+    indirect nature of the gap.
   span: s:007
-- approach: Tentative assignment of the 5.86 eV satellite and 40 meV multiplet around 5.76 eV to Jahn-Teller-split
-    dark and bright excitons
+- approach: Tentative assignment of the 5.86 eV satellite and 40 meV multiplet around
+    5.76 eV to Jahn-Teller-split dark and bright excitons
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: No comprehensive phonon-replica model existed to explain the full emission spectrum,
-    so the multiplet structure was misattributed to Jahn-Teller splitting rather than recognized as phonon
-    replicas of a single indirect-exciton zero-phonon line.
+  why_it_failed: No comprehensive phonon-replica model existed to explain the full
+    emission spectrum, so the multiplet structure was misattributed to Jahn-Teller
+    splitting rather than recognized as phonon replicas of a single indirect-exciton
+    zero-phonon line.
   span: s:007
 operator_interface:
   requires:
-  - A material whose weak emission lines are buried under a strong one-photon scattering background near
-    the band edge
-  - A known or tunable sub-gap excitation energy enabling two-photon (or equivalent nonlinear) excitation
-    far from the detection window
-  - A theoretical model predicting discrete phonon modes at specific high-symmetry k-points of the Brillouin
-    zone
-  - Access to both photoluminescence (PL) and photoluminescence-excitation (PLE) spectra for mirror-symmetry
-    cross-checking
+  - A material whose weak emission lines are buried under a strong one-photon scattering
+    background near the band edge
+  - A known or tunable sub-gap excitation energy enabling two-photon (or equivalent
+    nonlinear) excitation far from the detection window
+  - A theoretical model predicting discrete phonon modes at specific high-symmetry
+    k-points of the Brillouin zone
+  - Access to both photoluminescence (PL) and photoluminescence-excitation (PLE) spectra
+    for mirror-symmetry cross-checking
   produces:
-  - Background-free emission spectrum revealing weak indirect-exciton and phonon-replica lines
-  - Quantitative exciton binding energy and single-particle bandgap from 1s–2p splitting measurement
-  - Definitive direct-vs-indirect bandgap assignment via mirror-symmetry and phonon-mode matching
+  - Background-free emission spectrum revealing weak indirect-exciton and phonon-replica
+    lines
+  - Quantitative exciton binding energy and single-particle bandgap from 1s–2p splitting
+    measurement
+  - Definitive direct-vs-indirect bandgap assignment via mirror-symmetry and phonon-mode
+    matching
   conflicts_with:
-  - Materials with no resolvable discrete phonon modes at high-symmetry points (phonon-replica assignment
-    fails)
-  - Systems where the exciton binding energy is too small to resolve 1s–2p splitting within experimental
-    linewidth
-  - Monolayer or few-layer limits where dimensional crossover may change the bandgap character, invalidating
-    bulk-derived phonon dispersions
+  - Materials with no resolvable discrete phonon modes at high-symmetry points (phonon-replica
+    assignment fails)
+  - Systems where the exciton binding energy is too small to resolve 1s–2p splitting
+    within experimental linewidth
+  - Monolayer or few-layer limits where dimensional crossover may change the bandgap
+    character, invalidating bulk-derived phonon dispersions
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'A nonlinear two-photon excitation scheme orthogonally suppresses a dominant additive
-    nuisance signal (one-photon scattering) by exploiting energy-domain separation, then a mirror-symmetry
-    test between absorption and emission spectra identifies a hidden ground-state energy by verifying
-    that predicted satellite lines are symmetrically placed around it.
+  abstract_form: 'A nonlinear two-photon excitation scheme orthogonally suppresses
+    a dominant additive nuisance signal (one-photon scattering) by exploiting energy-domain
+    separation, then a mirror-symmetry test between absorption and emission spectra
+    identifies a hidden ground-state energy by verifying that predicted satellite
+    lines are symmetrically placed around it.
 
     '
-  before_state: 'A spectroscopic measurement of a system with a weak signal of interest buried under a
-    strong, spectrally overlapping nuisance background (laser scatter), where the nuisance scales linearly
-    with excitation intensity while the signal of interest requires nonlinear (two-photon) excitation
-    to access.
+  before_state: 'A spectroscopic measurement of a system with a weak signal of interest
+    buried under a strong, spectrally overlapping nuisance background (laser scatter),
+    where the nuisance scales linearly with excitation intensity while the signal
+    of interest requires nonlinear (two-photon) excitation to access.
 
     '
-  obstacle: 'The nuisance background (one-photon scattering) is orders of magnitude brighter than the
-    weak spectral features near the band edge, making them undetectable in linear-response spectroscopy;
-    the structural ambiguity (direct vs. indirect gap) cannot be resolved without observing the faint
-    features.
+  obstacle: 'The nuisance background (one-photon scattering) is orders of magnitude
+    brighter than the weak spectral features near the band edge, making them undetectable
+    in linear-response spectroscopy; the structural ambiguity (direct vs. indirect
+    gap) cannot be resolved without observing the faint features.
 
     '
-  transformation: '(1) Replace one-photon excitation with two-photon excitation at half the transition
-    energy, orthogonally projecting out the linear scattering background in the energy domain. (2) Identify
-    the hidden ground-state energy E₀ by fitting the observed satellite lines to a phonon-dispersion model
-    and verifying mirror symmetry: E_emission = E₀ − E_ph and E_absorption = E₀ + E_ph, so that E_emission
-    + E_absorption = 2E₀ for every satellite.
+  transformation: '(1) Replace one-photon excitation with two-photon excitation at
+    half the transition energy, orthogonally projecting out the linear scattering
+    background in the energy domain. (2) Identify the hidden ground-state energy E₀
+    by fitting the observed satellite lines to a phonon-dispersion model and verifying
+    mirror symmetry: E_emission = E₀ − E_ph and E_absorption = E₀ + E_ph, so that
+    E_emission + E_absorption = 2E₀ for every satellite.
 
     '
-  invariant_exploited: 'Mirror symmetry of phonon-assisted processes in an indirect system: the energy
-    detuning of each phonon replica from the zero-phonon line is identical in absorption (blueshift) and
-    emission (redshift), providing an exact algebraic constraint (emission + absorption = 2 × E₀) that
-    uniquely determines the hidden energy.
+  invariant_exploited: 'Mirror symmetry of phonon-assisted processes in an indirect
+    system: the energy detuning of each phonon replica from the zero-phonon line is
+    identical in absorption (blueshift) and emission (redshift), providing an exact
+    algebraic constraint (emission + absorption = 2 × E₀) that uniquely determines
+    the hidden energy.
 
     '
-  cost_paid: 'Two-photon excitation requires higher peak laser intensity (femtosecond pulsed sources),
-    reducing throughput relative to one-photon measurements; the phonon-dispersion model must be independently
-    known or computed, introducing a theoretical input dependency; the method assumes bulk-like phonon
-    dispersions and may fail in reduced-dimensional geometries.
+  cost_paid: 'Two-photon excitation requires higher peak laser intensity (femtosecond
+    pulsed sources), reducing throughput relative to one-photon measurements; the
+    phonon-dispersion model must be independently known or computed, introducing a
+    theoretical input dependency; the method assumes bulk-like phonon dispersions
+    and may fail in reduced-dimensional geometries.
 
     '
   preconditions:
-  - The nuisance background scales linearly with excitation power while the signal of interest requires
-    nonlinear (two-photon) excitation, enabling energy-domain orthogonalization
-  - A discrete set of phonon modes at known high-symmetry k-points exists to generate testable satellite-line
-    predictions
-  - Both emission (PL) and excitation (PLE) spectra are accessible for mirror-symmetry cross-validation
-  - The system is in a regime where excitonic (not free-carrier) recombination dominates the near-band-edge
-    spectrum
+  - The nuisance background scales linearly with excitation power while the signal
+    of interest requires nonlinear (two-photon) excitation, enabling energy-domain
+    orthogonalization
+  - A discrete set of phonon modes at known high-symmetry k-points exists to generate
+    testable satellite-line predictions
+  - Both emission (PL) and excitation (PLE) spectra are accessible for mirror-symmetry
+    cross-validation
+  - The system is in a regime where excitonic (not free-carrier) recombination dominates
+    the near-band-edge spectrum
   failure_modes:
-  - If the nuisance background also has a nonlinear component (e.g., two-photon-induced fluorescence),
-    the orthogonalization is incomplete and weak lines remain masked
-  - If phonon dispersions are unknown or the relevant k-points are not high-symmetry, the mirror-symmetry
-    test loses its predictive power and becomes a free-parameter fit
-  - In reduced-dimensional systems (monolayers), dimensional confinement may alter both the bandgap character
-    and phonon dispersions, invalidating bulk-derived replica assignments
-  - If the exciton binding energy is below the spectral resolution, the 1s–2p splitting cannot be resolved
-    and the bandgap extraction fails
+  - If the nuisance background also has a nonlinear component (e.g., two-photon-induced
+    fluorescence), the orthogonalization is incomplete and weak lines remain masked
+  - If phonon dispersions are unknown or the relevant k-points are not high-symmetry,
+    the mirror-symmetry test loses its predictive power and becomes a free-parameter
+    fit
+  - In reduced-dimensional systems (monolayers), dimensional confinement may alter
+    both the bandgap character and phonon dispersions, invalidating bulk-derived replica
+    assignments
+  - If the exciton binding energy is below the spectral resolution, the 1s–2p splitting
+    cannot be resolved and the bandgap extraction fails
 sources:
 - id: ARXIV-1512.02962
   title: Hexagonal boron nitride is an indirect bandgap semiconductor
@@ -186,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

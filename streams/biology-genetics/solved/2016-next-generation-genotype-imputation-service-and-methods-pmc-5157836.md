@@ -12,139 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8e5d5f7cbe971c6ed9daf78af93d16b5d53c2aa57c71f05cb1898283238274cd
-one_sentence_insight: Collapsing identical reference haplotypes within small genomic blocks shrinks the
-  HMM state space from tens of thousands to a few hundred, making large-panel genotype imputation tractable
-  without any accuracy loss.
-the_trick: Within short genomic segments, most of the H reference haplotypes share identical patterns
-  due to shared ancestry, so the HMM can track only the U unique haplotype patterns instead of all H.
-  A reversible mapping folds left probabilities into the reduced state space, runs the modified Baum–Welch
-  forward equations on U states (weighted by multiplicity Nᵢ), then unfolds back to the full H-dimensional
+one_sentence_insight: Collapsing identical reference haplotypes within small genomic
+  blocks shrinks the HMM state space from tens of thousands to a few hundred, making
+  large-panel genotype imputation tractable without any accuracy loss.
+the_trick: Within short genomic segments, most of the H reference haplotypes share
+  identical patterns due to shared ancestry, so the HMM can track only the U unique
+  haplotype patterns instead of all H. A reversible mapping folds left probabilities
+  into the reduced state space, runs the modified Baum–Welch forward equations on
+  U states (weighted by multiplicity Nᵢ), then unfolds back to the full H-dimensional
   space at block boundaries—preserving total probability mass exactly.
-counterfactual: Without state space reduction, the HMM must iterate over all H haplotypes at every marker,
-  making runtime and memory grow linearly with panel size; imputing just 1,000 GWAS samples against the
-  HRC panel would take roughly 2 years on a single CPU, rendering large-panel imputation practically inaccessible
-  to most research labs.
+counterfactual: Without state space reduction, the HMM must iterate over all H haplotypes
+  at every marker, making runtime and memory grow linearly with panel size; imputing
+  just 1,000 GWAS samples against the HRC panel would take roughly 2 years on a single
+  CPU, rendering large-panel imputation practically inaccessible to most research
+  labs.
 enabling_conditions:
-- Within short genomic segments most reference haplotypes are identical due to shared ancestry, so U <<
-  H in practice
-- The folding and unfolding mappings are exactly reversible, guaranteeing zero accuracy loss relative
-  to the full-state HMM
-- Optimal segment boundaries can be found via recursive dynamic programming in at most M² comparisons,
-  balancing unique-haplotype count against inter-block transition overhead
-- Cloud infrastructure (MapReduce parallelization) allows chromosome segments to be processed independently
-  and stitched together
+- Within short genomic segments most reference haplotypes are identical due to shared
+  ancestry, so U << H in practice
+- The folding and unfolding mappings are exactly reversible, guaranteeing zero accuracy
+  loss relative to the full-state HMM
+- Optimal segment boundaries can be found via recursive dynamic programming in at
+  most M² comparisons, balancing unique-haplotype count against inter-block transition
+  overhead
+- Cloud infrastructure (MapReduce parallelization) allows chromosome segments to be
+  processed independently and stitched together
 problem_structure:
-  objects: A reference panel of H phased haplotypes across M genotyped markers on a chromosome; a study
-    sample of N individuals genotyped on a sparse array; a hidden Markov model whose states are reference
-    haplotypes and whose observations are study-sample alleles at typed markers.
-  unknown: Posterior genotype probabilities at each untyped marker for each study individual, computed
-    by combining forward (left) and backward (right) HMM probabilities across the full reference panel.
-  constraints: The HMM must process all H haplotypes at every marker in the naive formulation; memory
-    and runtime scale at least linearly in H; reference panel data is subject to privacy and access agreements;
-    prephasing of study samples is assumed.
-  objective: Minimize computational complexity (time and memory) of HMM-based imputation while preserving
-    exact posterior probabilities—i.e., achieve zero accuracy loss relative to the full-state model.
-  regime: Large reference panels (H > 30,000–60,000 haplotypes) with millions of markers; study samples
-    in the thousands; rare and low-frequency variants (MAF < 0.5%) where panel size most strongly affects
-    accuracy.
-  invariants: Total probability mass is conserved under folding and unfolding (sum of folded left probabilities
-    equals 1 iff sum of original left probabilities equals 1); the multiplicity-weighted contribution
-    of each unique haplotype type equals the sum of contributions from all original haplotypes mapping
-    to it.
+  objects: A reference panel of H phased haplotypes across M genotyped markers on
+    a chromosome; a study sample of N individuals genotyped on a sparse array; a hidden
+    Markov model whose states are reference haplotypes and whose observations are
+    study-sample alleles at typed markers.
+  unknown: Posterior genotype probabilities at each untyped marker for each study
+    individual, computed by combining forward (left) and backward (right) HMM probabilities
+    across the full reference panel.
+  constraints: The HMM must process all H haplotypes at every marker in the naive
+    formulation; memory and runtime scale at least linearly in H; reference panel
+    data is subject to privacy and access agreements; prephasing of study samples
+    is assumed.
+  objective: Minimize computational complexity (time and memory) of HMM-based imputation
+    while preserving exact posterior probabilities—i.e., achieve zero accuracy loss
+    relative to the full-state model.
+  regime: Large reference panels (H > 30,000–60,000 haplotypes) with millions of markers;
+    study samples in the thousands; rare and low-frequency variants (MAF < 0.5%) where
+    panel size most strongly affects accuracy.
+  invariants: Total probability mass is conserved under folding and unfolding (sum
+    of folded left probabilities equals 1 iff sum of original left probabilities equals
+    1); the multiplicity-weighted contribution of each unique haplotype type equals
+    the sum of contributions from all original haplotypes mapping to it.
 failed_attempts:
 - approach: minimac2 / IMPUTE2 prephasing-based HMM imputation
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The computational cost of prephasing-based methods scales as O(NMH), where N is study
-    samples, M is markers, and H is reference haplotypes; the HMM iterates over all H haplotypes at every
-    marker even though most are identical within local segments, making runtime and memory grow linearly
-    with panel size and rendering large-panel imputation intractable.
+  why_it_failed: The computational cost of prephasing-based methods scales as O(NMH),
+    where N is study samples, M is markers, and H is reference haplotypes; the HMM
+    iterates over all H haplotypes at every marker even though most are identical
+    within local segments, making runtime and memory grow linearly with panel size
+    and rendering large-panel imputation intractable.
   span: s:020
 - approach: Beagle 4.1 HMM imputation
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Beagle 4.1 scales slightly less than linearly with panel size but still requires processing
-    all reference haplotypes at each marker, yielding runtimes roughly twice that of minimac3 and memory
-    usage 72% higher at the largest panel sizes.
+  why_it_failed: Beagle 4.1 scales slightly less than linearly with panel size but
+    still requires processing all reference haplotypes at each marker, yielding runtimes
+    roughly twice that of minimac3 and memory usage 72% higher at the largest panel
+    sizes.
   span: s:009
 - approach: Standard VCF storage and access for large reference panels
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Storing large reference panels in standard VCF format requires enormous disk space, and
-    accessing these panels requires navigating participant privacy protections and data access agreements
-    across dozens of contributing studies, creating both storage and logistical barriers that prevented
-    most researchers from exploiting accuracy gains of large panels.
+  why_it_failed: Storing large reference panels in standard VCF format requires enormous
+    disk space, and accessing these panels requires navigating participant privacy
+    protections and data access agreements across dozens of contributing studies,
+    creating both storage and logistical barriers that prevented most researchers
+    from exploiting accuracy gains of large panels.
   span: s:013
 operator_interface:
   requires:
-  - A sequential probabilistic model (HMM or equivalent) whose state space at each step is a large set
-    of elements that are highly redundant within local windows
-  - A partition of the sequential domain into consecutive blocks such that within-block element diversity
-    is substantially lower than global diversity
-  - A well-defined, invertible many-to-one mapping from the full state space to a reduced state space
-    per block, with known multiplicity per reduced state
+  - A sequential probabilistic model (HMM or equivalent) whose state space at each
+    step is a large set of elements that are highly redundant within local windows
+  - A partition of the sequential domain into consecutive blocks such that within-block
+    element diversity is substantially lower than global diversity
+  - A well-defined, invertible many-to-one mapping from the full state space to a
+    reduced state space per block, with known multiplicity per reduced state
   produces:
-  - Exact (zero-approximation-loss) posterior probabilities identical to the full-state-space model, at
-    computational cost proportional to per-block unique-state count rather than total state count
-  - A compressed representation storing only unique states and multiplicities per block, reducing storage
-    by the average redundancy ratio
+  - Exact (zero-approximation-loss) posterior probabilities identical to the full-state-space
+    model, at computational cost proportional to per-block unique-state count rather
+    than total state count
+  - A compressed representation storing only unique states and multiplicities per
+    block, reducing storage by the average redundancy ratio
   conflicts_with:
-  - Populations or domains where within-block element diversity approaches global diversity (reduction
-    ratio near 1, yielding no speedup)
-  - Models where the transition kernel couples states across arbitrarily long ranges, making block-local
-    redundancy vanish
+  - Populations or domains where within-block element diversity approaches global
+    diversity (reduction ratio near 1, yielding no speedup)
+  - Models where the transition kernel couples states across arbitrarily long ranges,
+    making block-local redundancy vanish
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a sequential state space into blocks, collapse redundant states within each
-    block into unique representatives with multiplicity weights, run the forward-backward recursion on
-    the reduced state space, and unfold via a reversible mapping at block boundaries—preserving exact
-    posterior probabilities while reducing per-step cost from O(H) to O(U) where U ≪ H.
+  abstract_form: 'Partition a sequential state space into blocks, collapse redundant
+    states within each block into unique representatives with multiplicity weights,
+    run the forward-backward recursion on the reduced state space, and unfold via
+    a reversible mapping at block boundaries—preserving exact posterior probabilities
+    while reducing per-step cost from O(H) to O(U) where U ≪ H.
 
     '
-  before_state: 'A sequential probabilistic model (e.g., HMM) with H states at each of M positions, where
-    the full state space must be traversed at every position, yielding O(NMH) total cost for N independent
-    inputs.
+  before_state: 'A sequential probabilistic model (e.g., HMM) with H states at each
+    of M positions, where the full state space must be traversed at every position,
+    yielding O(NMH) total cost for N independent inputs.
 
     '
-  obstacle: 'The state space H is large (tens of thousands), but within local windows most states are
-    identical due to shared structure; processing all H states at every position is wasteful yet the naive
-    per-block reduction breaks the inter-block transition continuity.
+  obstacle: 'The state space H is large (tens of thousands), but within local windows
+    most states are identical due to shared structure; processing all H states at
+    every position is wasteful yet the naive per-block reduction breaks the inter-block
+    transition continuity.
 
     '
-  transformation: '(1) Partition the domain into K consecutive blocks. (2) For each block, identify U
-    unique state patterns among H total states and record multiplicity N_i for each. (3) Fold left (and
-    right) probability vectors from the full H-space into the U-space by summing probabilities of states
-    sharing the same pattern. (4) Run modified forward-backward recursions on U states, weighting transitions
-    by multiplicity N_i. (5) Unfold at block boundaries by splitting probabilities into switched/unswitched
-    components and mapping back to the full H-space. (6) Optimize block boundaries via recursive dynamic
-    programming to minimize total cost.
+  transformation: '(1) Partition the domain into K consecutive blocks. (2) For each
+    block, identify U unique state patterns among H total states and record multiplicity
+    N_i for each. (3) Fold left (and right) probability vectors from the full H-space
+    into the U-space by summing probabilities of states sharing the same pattern.
+    (4) Run modified forward-backward recursions on U states, weighting transitions
+    by multiplicity N_i. (5) Unfold at block boundaries by splitting probabilities
+    into switched/unswitched components and mapping back to the full H-space. (6)
+    Optimize block boundaries via recursive dynamic programming to minimize total
+    cost.
 
     '
-  invariant_exploited: 'Probability mass preservation under the folding map: LP(Y_i) = Σ_{j: X_j → Y_i}
-    LP(X_j), ensuring that the reduced-state forward recursion produces posteriors identical to the full-state
-    recursion. The multiplicity N_i exactly accounts for the number of original states collapsed into
-    each reduced state, so no probability mass is lost or double-counted.
+  invariant_exploited: 'Probability mass preservation under the folding map: LP(Y_i)
+    = Σ_{j: X_j → Y_i} LP(X_j), ensuring that the reduced-state forward recursion
+    produces posteriors identical to the full-state recursion. The multiplicity N_i
+    exactly accounts for the number of original states collapsed into each reduced
+    state, so no probability mass is lost or double-counted.
 
     '
-  cost_paid: 'Storage of the block-to-unique-state mapping and multiplicity table per block; O(M²) comparisons
-    for the dynamic-programming optimization of block boundaries; reduced efficiency when within-block
-    diversity is high (e.g., diverse populations), causing U to approach H and diminishing the speedup.
+  cost_paid: 'Storage of the block-to-unique-state mapping and multiplicity table
+    per block; O(M²) comparisons for the dynamic-programming optimization of block
+    boundaries; reduced efficiency when within-block diversity is high (e.g., diverse
+    populations), causing U to approach H and diminishing the speedup.
 
     '
   preconditions:
-  - Within each block, the number of unique state patterns U must be substantially smaller than the total
-    state count H for computational savings to materialize
-  - The mapping from full states to reduced states must be exactly invertible (or at least probability-preserving
-    via multiplicity weighting) so that block-boundary transitions are lossless
-  - The sequential model must have a Markov or near-Markov structure so that block-local processing with
-    boundary unfolding is exact
+  - Within each block, the number of unique state patterns U must be substantially
+    smaller than the total state count H for computational savings to materialize
+  - The mapping from full states to reduced states must be exactly invertible (or
+    at least probability-preserving via multiplicity weighting) so that block-boundary
+    transitions are lossless
+  - The sequential model must have a Markov or near-Markov structure so that block-local
+    processing with boundary unfolding is exact
   failure_modes:
-  - When within-block diversity is high (U ≈ H), the reduction provides negligible speedup and adds overhead
-    from mapping bookkeeping
-  - If blocks are too short, inter-block transition overhead dominates; if too long, within-block redundancy
-    decreases—requiring the dynamic-programming boundary optimization to avoid both failure modes
-  - The method assumes pre-phased or pre-processed inputs; unprocessed inputs require an additional upstream
-    step before the reduced-state recursion can be applied
+  - When within-block diversity is high (U ≈ H), the reduction provides negligible
+    speedup and adds overhead from mapping bookkeeping
+  - If blocks are too short, inter-block transition overhead dominates; if too long,
+    within-block redundancy decreases—requiring the dynamic-programming boundary optimization
+    to avoid both failure modes
+  - The method assumes pre-phased or pre-processed inputs; unprocessed inputs require
+    an additional upstream step before the reduced-state recursion can be applied
 sources:
 - id: PMC-5157836
   title: Next-generation genotype imputation service and methods
@@ -187,6 +206,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

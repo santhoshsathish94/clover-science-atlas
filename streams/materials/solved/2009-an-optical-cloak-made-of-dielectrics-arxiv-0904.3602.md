@@ -12,134 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c3bc94f3f261fed7537278dd80238a9ba4739cec3943a417c2d5ef68a8595bef
-one_sentence_insight: Quasi-conformal mapping reduces metamaterial anisotropy enough to build a broadband,
-  low-loss dielectric carpet cloak from a simple hole array in silicon.
-the_trick: Quasi-conformal mapping transforms the required highly anisotropic metamaterial profile into
-  an almost isotropic one, so the cloak can be fabricated from a simple hole array with variable density
-  milled through a silicon slab. By keeping the hole diameter constant at 110 nm and varying only the
-  hole density, the effective refractive index profile is achieved without resonant metallic elements,
-  enabling broadband non-resonant operation from 1400–1800 nm.
-counterfactual: Without quasi-conformal mapping, all other mappings produce highly anisotropic cloak profiles
-  requiring spatial variations at a deep sub-wavelength scale of tens of nanometers, which remains beyond
-  current fabrication capabilities at optical frequencies. The cloak would demand materials whose refractive
-  index varies dramatically with direction, pushing realization into a regime where no fabrication technique
-  can deliver the required precision.
+one_sentence_insight: Quasi-conformal mapping reduces metamaterial anisotropy enough
+  to build a broadband, low-loss dielectric carpet cloak from a simple hole array
+  in silicon.
+the_trick: Quasi-conformal mapping transforms the required highly anisotropic metamaterial
+  profile into an almost isotropic one, so the cloak can be fabricated from a simple
+  hole array with variable density milled through a silicon slab. By keeping the hole
+  diameter constant at 110 nm and varying only the hole density, the effective refractive
+  index profile is achieved without resonant metallic elements, enabling broadband
+  non-resonant operation from 1400–1800 nm.
+counterfactual: Without quasi-conformal mapping, all other mappings produce highly
+  anisotropic cloak profiles requiring spatial variations at a deep sub-wavelength
+  scale of tens of nanometers, which remains beyond current fabrication capabilities
+  at optical frequencies. The cloak would demand materials whose refractive index
+  varies dramatically with direction, pushing realization into a regime where no fabrication
+  technique can deliver the required precision.
 enabling_conditions:
-- Quasi-conformal mapping keeps material anisotropy bounded and small enough to be neglected
-- Silicon-on-insulator wafer provides a 250-nm slab waveguide confining light vertically for 2D propagation
-- Focused ion beam milling achieves arbitrary 2D effective index profiles with a simple uniform hole geometry
-  at variable density
-- Non-resonant dielectric elements avoid strong dispersion, enabling broadband operation across 1400–1800
-  nm
+- Quasi-conformal mapping keeps material anisotropy bounded and small enough to be
+  neglected
+- Silicon-on-insulator wafer provides a 250-nm slab waveguide confining light vertically
+  for 2D propagation
+- Focused ion beam milling achieves arbitrary 2D effective index profiles with a simple
+  uniform hole geometry at variable density
+- Non-resonant dielectric elements avoid strong dispersion, enabling broadband operation
+  across 1400–1800 nm
 problem_structure:
-  objects: A curved reflecting surface (bump) on a planar substrate, a spatially graded effective refractive
-    index profile in a dielectric slab waveguide, and a quasi-conformal coordinate transformation mapping
-    the bump geometry to a flat virtual surface.
-  unknown: The spatial effective refractive index profile n(x,y) in a 2D dielectric slab that renders
-    a curved bump optically indistinguishable from a flat mirror at a target wavelength range.
-  constraints: The medium must be fabricated from isotropic dielectric materials only (no magnetic response,
-    no resonant metallic elements). The effective index profile must be realizable by a hole array with
-    constant hole diameter and variable density in a 250-nm silicon layer. The transformation must keep
-    material anisotropy within fabrication tolerance.
-  objective: Minimize material anisotropy while achieving a refractive index profile that makes a curved
-    reflecting surface appear flat to incident light, verified by output beam profile matching the flat-surface
-    case.
-  regime: Optical frequencies (1400–1800 nm wavelength), 2D propagation in a thin silicon slab waveguide,
-    sub-wavelength structuring with features around 110 nm, and device footprint of several micrometers.
-  invariants: The total optical path length through the cloak region must match the flat-surface reference.
-    The effective medium approximation holds as long as the wavelength in the slab (λ₀/n_Si) remains much
-    larger than the hole diameter. Energy conservation requires non-resonant, low-loss dielectric materials.
+  objects: A curved reflecting surface (bump) on a planar substrate, a spatially graded
+    effective refractive index profile in a dielectric slab waveguide, and a quasi-conformal
+    coordinate transformation mapping the bump geometry to a flat virtual surface.
+  unknown: The spatial effective refractive index profile n(x,y) in a 2D dielectric
+    slab that renders a curved bump optically indistinguishable from a flat mirror
+    at a target wavelength range.
+  constraints: The medium must be fabricated from isotropic dielectric materials only
+    (no magnetic response, no resonant metallic elements). The effective index profile
+    must be realizable by a hole array with constant hole diameter and variable density
+    in a 250-nm silicon layer. The transformation must keep material anisotropy within
+    fabrication tolerance.
+  objective: Minimize material anisotropy while achieving a refractive index profile
+    that makes a curved reflecting surface appear flat to incident light, verified
+    by output beam profile matching the flat-surface case.
+  regime: Optical frequencies (1400–1800 nm wavelength), 2D propagation in a thin
+    silicon slab waveguide, sub-wavelength structuring with features around 110 nm,
+    and device footprint of several micrometers.
+  invariants: The total optical path length through the cloak region must match the
+    flat-surface reference. The effective medium approximation holds as long as the
+    wavelength in the slab (λ₀/n_Si) remains much larger than the hole diameter. Energy
+    conservation requires non-resonant, low-loss dielectric materials.
 failed_attempts:
-- approach: Microwave-frequency cloaking using metallic split-ring resonators with extreme permeabilities
+- approach: Microwave-frequency cloaking using metallic split-ring resonators with
+    extreme permeabilities
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The strong magnetic response obtained in microwave metamaterials cannot be extended to
-    optical frequencies because metal is close to being perfect at microwave scales but behaves very differently
-    at optical wavelengths, and the resonant elements are inherently narrowband due to strong dispersion.
+  why_it_failed: The strong magnetic response obtained in microwave metamaterials
+    cannot be extended to optical frequencies because metal is close to being perfect
+    at microwave scales but behaves very differently at optical wavelengths, and the
+    resonant elements are inherently narrowband due to strong dispersion.
   span: s:003
-- approach: Scaling sub-wavelength metallic elements and placing them in an arbitrarily designed spatial
-    manner at optical frequencies
+- approach: Scaling sub-wavelength metallic elements and placing them in an arbitrarily
+    designed spatial manner at optical frequencies
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Scaling sub-wavelength metallic elements and placing them in an arbitrarily designed
-    spatial manner at a size of tens of nanometers remained a fabrication challenge at optical frequencies,
-    leaving no experimental demonstration of cloaking at optical frequencies.
+  why_it_failed: Scaling sub-wavelength metallic elements and placing them in an arbitrarily
+    designed spatial manner at a size of tens of nanometers remained a fabrication
+    challenge at optical frequencies, leaving no experimental demonstration of cloaking
+    at optical frequencies.
   span: s:004
 - approach: Conformal mappings other than quasi-conformal ones for cloak design
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: All conformal mappings except quasi-conformal ones produce highly anisotropic cloak profiles,
-    demanding materials whose refractive index varies dramatically with direction — a requirement that
-    pushes fabrication into the deep sub-wavelength regime where current techniques struggle.
+  why_it_failed: All conformal mappings except quasi-conformal ones produce highly
+    anisotropic cloak profiles, demanding materials whose refractive index varies
+    dramatically with direction — a requirement that pushes fabrication into the deep
+    sub-wavelength regime where current techniques struggle.
   span: s:004
 operator_interface:
   requires:
-  - A target geometry whose distortion from a reference (flat) geometry can be described by a quasi-conformal
-    map with bounded dilatation k < 1
-  - A host medium supporting wave propagation at the operating wavelength with a base effective index
-    achievable by the available material
-  - Operating wavelength sufficiently larger than the sub-wavelength unit-cell feature size so that effective-medium
-    homogenization holds
+  - A target geometry whose distortion from a reference (flat) geometry can be described
+    by a quasi-conformal map with bounded dilatation k < 1
+  - A host medium supporting wave propagation at the operating wavelength with a base
+    effective index achievable by the available material
+  - Operating wavelength sufficiently larger than the sub-wavelength unit-cell feature
+    size so that effective-medium homogenization holds
   produces:
-  - A spatially graded, nearly isotropic effective-index profile that renders a distorted boundary indistinguishable
-    from the reference boundary to propagating waves
-  - Broadband, low-loss performance across a wavelength range where the effective-medium approximation
-    remains valid
+  - A spatially graded, nearly isotropic effective-index profile that renders a distorted
+    boundary indistinguishable from the reference boundary to propagating waves
+  - Broadband, low-loss performance across a wavelength range where the effective-medium
+    approximation remains valid
   conflicts_with:
-  - When the required dilatation k approaches 1, residual anisotropy exceeds what isotropic effective
-    media can realize
-  - When the operating wavelength becomes comparable to the unit-cell feature size, effective-medium homogenization
-    breaks down and scattering dominates
+  - When the required dilatation k approaches 1, residual anisotropy exceeds what
+    isotropic effective media can realize
+  - When the operating wavelength becomes comparable to the unit-cell feature size,
+    effective-medium homogenization breaks down and scattering dominates
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A bounded-distortion coordinate transformation maps a geometrically perturbed domain
-    onto a reference domain while keeping the induced material-property tensor nearly isotropic, enabling
-    realization with a spatially graded but direction-independent medium.
+  abstract_form: 'A bounded-distortion coordinate transformation maps a geometrically
+    perturbed domain onto a reference domain while keeping the induced material-property
+    tensor nearly isotropic, enabling realization with a spatially graded but direction-independent
+    medium.
 
     '
-  before_state: 'A wave-propagation domain containing a geometric perturbation (bump, protrusion, or inclusion)
-    whose boundary distorts incident wavefronts, producing scattered or aberrated output relative to the
-    unperturbed reference domain.
+  before_state: 'A wave-propagation domain containing a geometric perturbation (bump,
+    protrusion, or inclusion) whose boundary distorts incident wavefronts, producing
+    scattered or aberrated output relative to the unperturbed reference domain.
 
     '
-  obstacle: 'The exact coordinate transformation that maps the perturbed domain to the reference domain
-    generically requires a highly anisotropic material tensor (direction-dependent properties varying
-    at sub-wavelength scale), which is impractical to fabricate or realize physically at the operating
-    scale.
+  obstacle: 'The exact coordinate transformation that maps the perturbed domain to
+    the reference domain generically requires a highly anisotropic material tensor
+    (direction-dependent properties varying at sub-wavelength scale), which is impractical
+    to fabricate or realize physically at the operating scale.
 
     '
-  transformation: 'Apply a quasi-conformal (bounded-distortion) coordinate map from the perturbed domain
-    to the reference domain, parameterized by dilatation k, such that the induced permittivity/permeability
-    tensor is nearly isotropic (principal-stretch ratio bounded by (1+k)/(1−k)). Discretize the resulting
-    isotropic index profile into a sub-wavelength effective medium with spatially varying fill fraction.
+  transformation: 'Apply a quasi-conformal (bounded-distortion) coordinate map from
+    the perturbed domain to the reference domain, parameterized by dilatation k, such
+    that the induced permittivity/permeability tensor is nearly isotropic (principal-stretch
+    ratio bounded by (1+k)/(1−k)). Discretize the resulting isotropic index profile
+    into a sub-wavelength effective medium with spatially varying fill fraction.
 
     '
-  invariant_exploited: 'Quasi-conformal maps preserve angles up to a bounded dilatation k; the Beltrami
-    equation constrains the ratio of principal stretches to (1+k)/(1−k), guaranteeing that for small k
-    the transformed medium is nearly isotropic and realizable with a single scalar effective index.
+  invariant_exploited: 'Quasi-conformal maps preserve angles up to a bounded dilatation
+    k; the Beltrami equation constrains the ratio of principal stretches to (1+k)/(1−k),
+    guaranteeing that for small k the transformed medium is nearly isotropic and realizable
+    with a single scalar effective index.
 
     '
-  cost_paid: 'Residual anisotropy proportional to k (not exactly zero unless k = 0, i.e., a true conformal
-    map); effective-medium approximation breaks down when the operating wavelength approaches the unit-cell
-    feature size, imposing a lower bound on usable wavelength relative to the discretization pitch.
+  cost_paid: 'Residual anisotropy proportional to k (not exactly zero unless k = 0,
+    i.e., a true conformal map); effective-medium approximation breaks down when the
+    operating wavelength approaches the unit-cell feature size, imposing a lower bound
+    on usable wavelength relative to the discretization pitch.
 
     '
   preconditions:
-  - The geometric perturbation must be describable by a quasi-conformal map with small dilatation k (bounded
-    angle distortion)
-  - The host medium must support wave propagation at the target wavelength with a base refractive index
-    achievable by available materials
-  - The sub-wavelength unit-cell pitch must be much smaller than the operating wavelength for effective-medium
-    homogenization to hold
+  - The geometric perturbation must be describable by a quasi-conformal map with small
+    dilatation k (bounded angle distortion)
+  - The host medium must support wave propagation at the target wavelength with a
+    base refractive index achievable by available materials
+  - The sub-wavelength unit-cell pitch must be much smaller than the operating wavelength
+    for effective-medium homogenization to hold
   failure_modes:
-  - When k approaches 1, residual anisotropy exceeds what isotropic effective media can compensate, degrading
-    cloaking fidelity
-  - When the operating wavelength becomes comparable to the unit-cell feature size, effective-medium homogenization
-    fails and Bragg scattering or diffraction from the discrete structure dominates
-  - When the required index contrast exceeds the range achievable by the available material system (e.g.,
-    needing index < 1 in a purely dielectric platform)
+  - When k approaches 1, residual anisotropy exceeds what isotropic effective media
+    can compensate, degrading cloaking fidelity
+  - When the operating wavelength becomes comparable to the unit-cell feature size,
+    effective-medium homogenization fails and Bragg scattering or diffraction from
+    the discrete structure dominates
+  - When the required index contrast exceeds the range achievable by the available
+    material system (e.g., needing index < 1 in a purely dielectric platform)
 sources:
 - id: ARXIV-0904.3602
   title: An optical cloak made of dielectrics
@@ -185,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

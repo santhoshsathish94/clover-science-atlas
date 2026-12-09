@@ -12,131 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b46abc04930d2fe127f2cd0eaca36e426f5ce3aeec31fb290ee52322866ec4e5
-one_sentence_insight: A magnetically levitated Duffing oscillator harvests vibration energy over a far
-  wider frequency band than a linear resonant harvester because its nonlinear restoring force shifts resonance
-  with amplitude.
-the_trick: By levitating a center magnet between two outer magnets, the restoring force becomes inherently
-  nonlinear (cubic Duffing-type), and the linear stiffness coefficient k can be tuned independently of
-  the cubic coefficient k₃ simply by changing the magnet spacing d_o. This geometric tuning shifts the
-  linear resonance without altering the nonlinear backbone, so the device adapts to varying excitation
-  frequencies without redesign.
-counterfactual: Without the magnetic levitation nonlinearity, the harvester behaves as a linear oscillator
-  whose peak power occurs only at exact resonance, making output collapse sharply under any frequency
-  drift. Broadband harvesting would then require multiple degrees of freedom or arrays of oscillators,
-  adding mass, cost, and fabrication complexity.
+one_sentence_insight: A magnetically levitated Duffing oscillator harvests vibration
+  energy over a far wider frequency band than a linear resonant harvester because
+  its nonlinear restoring force shifts resonance with amplitude.
+the_trick: By levitating a center magnet between two outer magnets, the restoring
+  force becomes inherently nonlinear (cubic Duffing-type), and the linear stiffness
+  coefficient k can be tuned independently of the cubic coefficient k₃ simply by changing
+  the magnet spacing d_o. This geometric tuning shifts the linear resonance without
+  altering the nonlinear backbone, so the device adapts to varying excitation frequencies
+  without redesign.
+counterfactual: Without the magnetic levitation nonlinearity, the harvester behaves
+  as a linear oscillator whose peak power occurs only at exact resonance, making output
+  collapse sharply under any frequency drift. Broadband harvesting would then require
+  multiple degrees of freedom or arrays of oscillators, adding mass, cost, and fabrication
+  complexity.
 enabling_conditions:
-- Magnets must be arranged so the cubic coefficient k₃ remains fixed while the linear stiffness k is tunable
-  via magnet spacing d_o.
-- Electromagnetic induction coupling must be strong enough that electrical damping merges into the mechanical
-  damping without destabilizing the Duffing regime.
-- Excitation amplitudes must be large enough to activate the nonlinear backbone curve and its extended
-  bandwidth, but the cubic truncation must remain valid (displacements not too large).
+- Magnets must be arranged so the cubic coefficient k₃ remains fixed while the linear
+  stiffness k is tunable via magnet spacing d_o.
+- Electromagnetic induction coupling must be strong enough that electrical damping
+  merges into the mechanical damping without destabilizing the Duffing regime.
+- Excitation amplitudes must be large enough to activate the nonlinear backbone curve
+  and its extended bandwidth, but the cubic truncation must remain valid (displacements
+  not too large).
 problem_structure:
-  objects: A single-degree-of-freedom magnetically levitated oscillator (center magnet between two outer
-    magnets), an electromagnetic induction coil, and harmonic base excitation from a shaker or ambient
-    source. The magnetic restoring force is a cubic polynomial F(x) = kx + k₃x³ derived from magnet spacing
-    geometry.
-  unknown: The steady-state frequency-response amplitude a(Ω) and the average power delivered to the electrical
-    load P_av(Ω) as functions of excitation frequency, including the conditions for maximum power and
-    bandwidth extension.
-  constraints: The system must remain a single-degree-of-freedom device (no added oscillators). The magnetic
-    force model is truncated at cubic order. The analysis assumes single-harmonic dominance, excluding
-    sub- and super-harmonic resonances. The electromechanical coupling is linear (Faraday induction with
-    lumped resistance).
-  objective: Maximize the bandwidth over which the harvester delivers useful power under varying or unknown
-    excitation frequencies, without requiring precise fabrication tuning or added mechanical complexity.
-  regime: Weakly nonlinear regime where the Duffing parameter ε (measuring cubic stiffness relative to
-    linear stiffness) is small, enabling the Method of Multiple Scales perturbation expansion. Harmonic
-    base excitation at frequencies near the linear natural frequency ω.
-  invariants: The cubic coefficient k₃ = 2α₃ is invariant under changes in magnet spacing d_o, depending
-    only on the intrinsic magnet strength. The total damping c = c_m + c_e combines mechanical and electrical
-    contributions additively. The equilibrium displacement x_e shifts the effective linear resonance ω_n²
-    = (1/m)(k + 3k₃x_e²).
+  objects: A single-degree-of-freedom magnetically levitated oscillator (center magnet
+    between two outer magnets), an electromagnetic induction coil, and harmonic base
+    excitation from a shaker or ambient source. The magnetic restoring force is a
+    cubic polynomial F(x) = kx + k₃x³ derived from magnet spacing geometry.
+  unknown: The steady-state frequency-response amplitude a(Ω) and the average power
+    delivered to the electrical load P_av(Ω) as functions of excitation frequency,
+    including the conditions for maximum power and bandwidth extension.
+  constraints: The system must remain a single-degree-of-freedom device (no added
+    oscillators). The magnetic force model is truncated at cubic order. The analysis
+    assumes single-harmonic dominance, excluding sub- and super-harmonic resonances.
+    The electromechanical coupling is linear (Faraday induction with lumped resistance).
+  objective: Maximize the bandwidth over which the harvester delivers useful power
+    under varying or unknown excitation frequencies, without requiring precise fabrication
+    tuning or added mechanical complexity.
+  regime: Weakly nonlinear regime where the Duffing parameter ε (measuring cubic stiffness
+    relative to linear stiffness) is small, enabling the Method of Multiple Scales
+    perturbation expansion. Harmonic base excitation at frequencies near the linear
+    natural frequency ω.
+  invariants: The cubic coefficient k₃ = 2α₃ is invariant under changes in magnet
+    spacing d_o, depending only on the intrinsic magnet strength. The total damping
+    c = c_m + c_e combines mechanical and electrical contributions additively. The
+    equilibrium displacement x_e shifts the effective linear resonance ω_n² = (1/m)(k
+    + 3k₃x_e²).
 failed_attempts:
-- approach: Linear single-degree-of-freedom harmonic harvesters tuned to a fixed resonance frequency at
-    fabrication time.
+- approach: Linear single-degree-of-freedom harmonic harvesters tuned to a fixed resonance
+    frequency at fabrication time.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Linear harvesters achieve maximum power only when the excitation frequency exactly matches
-    the device's natural frequency, so any shift in ambient vibration causes a sharp drop in output, and
-    the device must be precisely tuned during fabrication to the target frequency.
+  why_it_failed: Linear harvesters achieve maximum power only when the excitation
+    frequency exactly matches the device's natural frequency, so any shift in ambient
+    vibration causes a sharp drop in output, and the device must be precisely tuned
+    during fabrication to the target frequency.
   span: s:003
-- approach: Multi-degree-of-freedom or multi-oscillator arrays to broaden the response bandwidth.
+- approach: Multi-degree-of-freedom or multi-oscillator arrays to broaden the response
+    bandwidth.
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Adding multiple oscillators or degrees of freedom broadens bandwidth but increases device
-    complexity, mass, and fabrication cost, making the approach impractical for compact MEMS-scale sensors.
+  why_it_failed: Adding multiple oscillators or degrees of freedom broadens bandwidth
+    but increases device complexity, mass, and fabrication cost, making the approach
+    impractical for compact MEMS-scale sensors.
   span: s:004
 operator_interface:
   requires:
-  - A single-degree-of-freedom oscillator whose restoring force can be expressed as a polynomial with
-    a tunable linear coefficient and a fixed higher-order (cubic) coefficient
-  - A geometric or material parameter that independently controls the linear stiffness without altering
-    the nonlinear coefficient
-  - An energy transduction mechanism coupling relative velocity to an output port (e.g., electromagnetic
-    induction)
+  - A single-degree-of-freedom oscillator whose restoring force can be expressed as
+    a polynomial with a tunable linear coefficient and a fixed higher-order (cubic)
+    coefficient
+  - A geometric or material parameter that independently controls the linear stiffness
+    without altering the nonlinear coefficient
+  - An energy transduction mechanism coupling relative velocity to an output port
+    (e.g., electromagnetic induction)
   - Harmonic or quasi-harmonic base excitation at a known or slowly varying frequency
   produces:
-  - A frequency-response curve with amplitude-dependent resonance backbone, yielding high-amplitude response
-    over a bandwidth significantly wider than the linear counterpart
-  - A closed-form steady-state amplitude equation (polynomial in amplitude) parameterized by detuning,
-    forcing, damping, and nonlinear coefficients
-  - A tunable linear resonance frequency achievable by adjusting a single geometric parameter post-fabrication
+  - A frequency-response curve with amplitude-dependent resonance backbone, yielding
+    high-amplitude response over a bandwidth significantly wider than the linear counterpart
+  - A closed-form steady-state amplitude equation (polynomial in amplitude) parameterized
+    by detuning, forcing, damping, and nonlinear coefficients
+  - A tunable linear resonance frequency achievable by adjusting a single geometric
+    parameter post-fabrication
   conflicts_with:
-  - Excitation regimes where sub- or super-harmonic resonances dominate (single-harmonic ansatz breaks
-    down)
-  - Displacements large enough that higher-order terms beyond cubic in the force expansion become significant
-  - Systems requiring deterministic attractor selection without external perturbation (jump phenomena
-    are initial-condition-sensitive)
+  - Excitation regimes where sub- or super-harmonic resonances dominate (single-harmonic
+    ansatz breaks down)
+  - Displacements large enough that higher-order terms beyond cubic in the force expansion
+    become significant
+  - Systems requiring deterministic attractor selection without external perturbation
+    (jump phenomena are initial-condition-sensitive)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: amplitude_dependent_resonance_broadening
-  abstract_form: 'A single-degree-of-freedom oscillator with a tunable linear stiffness and a fixed cubic
-    nonlinear restoring force is designed so that its effective resonance frequency shifts with oscillation
-    amplitude, converting a narrow-band linear resonator into a broadband nonlinear energy transducer.
+  abstract_form: 'A single-degree-of-freedom oscillator with a tunable linear stiffness
+    and a fixed cubic nonlinear restoring force is designed so that its effective
+    resonance frequency shifts with oscillation amplitude, converting a narrow-band
+    linear resonator into a broadband nonlinear energy transducer.
 
     '
-  before_state: 'A linear single-degree-of-freedom oscillator whose peak response occurs only at a single
-    fixed natural frequency, requiring precise fabrication-time tuning to match a target excitation frequency.
+  before_state: 'A linear single-degree-of-freedom oscillator whose peak response
+    occurs only at a single fixed natural frequency, requiring precise fabrication-time
+    tuning to match a target excitation frequency.
 
     '
-  obstacle: 'Linear resonance is frequency-selective: maximum power transfer occurs only at exact resonance,
-    and any detuning causes a sharp drop in response amplitude, making the device fragile under varying
-    or broadband excitation without adding multiple degrees of freedom.
+  obstacle: 'Linear resonance is frequency-selective: maximum power transfer occurs
+    only at exact resonance, and any detuning causes a sharp drop in response amplitude,
+    making the device fragile under varying or broadband excitation without adding
+    multiple degrees of freedom.
 
     '
-  transformation: 'Introduce a cubic nonlinear restoring force F(x) = kx + k₃x³ via a geometric arrangement
-    (e.g., magnetic levitation) where a tunable geometric parameter adjusts k independently of k₃, then
-    apply a multiple-scales perturbation expansion to derive the amplitude-dependent backbone curve, yielding
-    a frequency-response relation whose peak amplitude persists over a broadened frequency band.
+  transformation: 'Introduce a cubic nonlinear restoring force F(x) = kx + k₃x³ via
+    a geometric arrangement (e.g., magnetic levitation) where a tunable geometric
+    parameter adjusts k independently of k₃, then apply a multiple-scales perturbation
+    expansion to derive the amplitude-dependent backbone curve, yielding a frequency-response
+    relation whose peak amplitude persists over a broadened frequency band.
 
     '
-  invariant_exploited: 'The cubic coefficient k₃ is invariant under changes in the geometric tuning parameter
-    (magnet spacing), while the linear coefficient k varies linearly with it; this decoupling allows resonance
-    tuning without altering the nonlinear backbone shape.
+  invariant_exploited: 'The cubic coefficient k₃ is invariant under changes in the
+    geometric tuning parameter (magnet spacing), while the linear coefficient k varies
+    linearly with it; this decoupling allows resonance tuning without altering the
+    nonlinear backbone shape.
 
     '
-  cost_paid: 'The multiple-scales analysis assumes weak nonlinearity (small perturbation parameter ε)
-    and single-harmonic dominance, excluding sub/super-harmonic resonances; the force model is truncated
-    at cubic order; and the system exhibits coexisting attractors with jump phenomena sensitive to initial
-    conditions, requiring external perturbation to reliably access the high-amplitude state.
+  cost_paid: 'The multiple-scales analysis assumes weak nonlinearity (small perturbation
+    parameter ε) and single-harmonic dominance, excluding sub/super-harmonic resonances;
+    the force model is truncated at cubic order; and the system exhibits coexisting
+    attractors with jump phenomena sensitive to initial conditions, requiring external
+    perturbation to reliably access the high-amplitude state.
 
     '
   preconditions:
-  - The restoring force must be well-approximated by a polynomial with a dominant cubic nonlinear term
-    over the operating displacement range
-  - A geometric or material parameter must exist that independently tunes the linear stiffness while leaving
-    the cubic coefficient fixed
-  - The excitation must be approximately harmonic and slowly varying relative to the system response time
-  - The nonlinearity must be weak enough for perturbation methods to converge (ε ≪ 1)
+  - The restoring force must be well-approximated by a polynomial with a dominant
+    cubic nonlinear term over the operating displacement range
+  - A geometric or material parameter must exist that independently tunes the linear
+    stiffness while leaving the cubic coefficient fixed
+  - The excitation must be approximately harmonic and slowly varying relative to the
+    system response time
+  - The nonlinearity must be weak enough for perturbation methods to converge (ε ≪
+    1)
   failure_modes:
-  - At large displacements, higher-order force terms beyond cubic invalidate the truncated model
-  - Under strong or multi-frequency excitation, sub- or super-harmonic resonances emerge that the single-harmonic
-    ansatz cannot capture
-  - Jump phenomena between coexisting attractors make the high-power state inaccessible without an external
-    triggering perturbation
-  - If the geometric tuning parameter also alters the cubic coefficient, the decoupling invariant is broken
-    and resonance tuning becomes coupled to backbone shape
+  - At large displacements, higher-order force terms beyond cubic invalidate the truncated
+    model
+  - Under strong or multi-frequency excitation, sub- or super-harmonic resonances
+    emerge that the single-harmonic ansatz cannot capture
+  - Jump phenomena between coexisting attractors make the high-power state inaccessible
+    without an external triggering perturbation
+  - If the geometric tuning parameter also alters the cubic coefficient, the decoupling
+    invariant is broken and resonance tuning becomes coupled to backbone shape
 sources:
 - id: W2046861067
   title: Energy harvesting from the nonlinear oscillations of magnetic levitation
@@ -180,6 +201,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

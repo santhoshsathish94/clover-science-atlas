@@ -12,55 +12,64 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 6fa3525bcb0de12cef81b96e386f36cc0e29b49de94c16b222b685a672d94fed
-one_sentence_insight: Nonspecific transcription factor–DNA binding, driven by intrinsic DNA sequence correlations,
-  significantly influences binding preferences of ~200 yeast transcription regulators.
-the_trick: Model each transcription factor's nonspecific binding affinity using just four energy parameters
-  (one per nucleotide type) drawn from Gaussian distributions, then compute a sliding-window free energy
-  landscape across genomic regions. This statistical mechanical framework converts raw DNA sequence into
-  a quantitative nonspecific binding profile that predicts experimentally measured TF occupancy patterns
-  without requiring identification of specific binding sites.
-counterfactual: Without a quantitative nonspecific binding model, the classical framework of specific
-  TF recognition alone cannot explain why TFs extensively bind thousands of genomic regions where no identifiable
-  specific binding sites exist. The gap between observed widespread binding and the absence of recognizable
-  motifs remains unexplained.
+one_sentence_insight: Nonspecific transcription factor–DNA binding, driven by intrinsic
+  DNA sequence correlations, significantly influences binding preferences of ~200
+  yeast transcription regulators.
+the_trick: Model each transcription factor's nonspecific binding affinity using just
+  four energy parameters (one per nucleotide type) drawn from Gaussian distributions,
+  then compute a sliding-window free energy landscape across genomic regions. This
+  statistical mechanical framework converts raw DNA sequence into a quantitative nonspecific
+  binding profile that predicts experimentally measured TF occupancy patterns without
+  requiring identification of specific binding sites.
+counterfactual: Without a quantitative nonspecific binding model, the classical framework
+  of specific TF recognition alone cannot explain why TFs extensively bind thousands
+  of genomic regions where no identifiable specific binding sites exist. The gap between
+  observed widespread binding and the absence of recognizable motifs remains unexplained.
 enabling_conditions:
-- High-throughput genome-wide TF occupancy measurements (ChIP-chip/ChIP-seq) across ~200 transcription
-  regulators and 4962 yeast genes
-- Statistical mechanical framework allowing computation of nonspecific binding free energy from sequence
-  alone using four energy parameters per TF
-- Sliding-window approach enabling position-resolved free energy landscapes across arbitrary genomic regions
-- Ensemble of 250 randomly generated TFs with Gaussian-distributed energy parameters to establish baseline
-  nonspecific binding statistics
+- High-throughput genome-wide TF occupancy measurements (ChIP-chip/ChIP-seq) across
+  ~200 transcription regulators and 4962 yeast genes
+- Statistical mechanical framework allowing computation of nonspecific binding free
+  energy from sequence alone using four energy parameters per TF
+- Sliding-window approach enabling position-resolved free energy landscapes across
+  arbitrary genomic regions
+- Ensemble of 250 randomly generated TFs with Gaussian-distributed energy parameters
+  to establish baseline nonspecific binding statistics
 problem_structure:
-  objects: DNA sequences (four-letter nucleotide strings), transcription factor energy parameter vectors
-    (K_A, K_T, K_C, K_G), genomic regions (TSS, UAS, ORF windows), and experimentally measured TF occupancy
-    profiles across gene promoters.
-  unknown: The free energy landscape of nonspecific TF-DNA binding across genomic regions and its relationship
-    to experimentally observed TF occupancy patterns.
-  constraints: Each TF characterized by exactly four energy parameters drawn from Gaussian distributions
-    with zero mean and σ_α = 2k_BT; binding computed via sliding windows in 4 bp steps; comparison restricted
-    to top and bottom 10% of TF occupancy genes.
-  objective: Determine whether nonspecific binding free energy, computed from DNA sequence alone, can
-    predict and explain experimentally measured TF occupancy patterns across yeast promoter regions.
-  regime: Genome-wide scale with ~200 transcription factors across 4962 yeast genes; equilibrium statistical
-    mechanics regime where Boltzmann-weighted partition functions govern binding probabilities.
-  invariants: The four-parameter energy representation per TF remains constant across genomic positions;
-    free energy differences computed relative to randomized sequence baseline (F_∞); sliding window size
-    and step size (4 bp) held fixed across all genomic regions.
+  objects: DNA sequences (four-letter nucleotide strings), transcription factor energy
+    parameter vectors (K_A, K_T, K_C, K_G), genomic regions (TSS, UAS, ORF windows),
+    and experimentally measured TF occupancy profiles across gene promoters.
+  unknown: The free energy landscape of nonspecific TF-DNA binding across genomic
+    regions and its relationship to experimentally observed TF occupancy patterns.
+  constraints: Each TF characterized by exactly four energy parameters drawn from
+    Gaussian distributions with zero mean and σ_α = 2k_BT; binding computed via sliding
+    windows in 4 bp steps; comparison restricted to top and bottom 10% of TF occupancy
+    genes.
+  objective: Determine whether nonspecific binding free energy, computed from DNA
+    sequence alone, can predict and explain experimentally measured TF occupancy patterns
+    across yeast promoter regions.
+  regime: Genome-wide scale with ~200 transcription factors across 4962 yeast genes;
+    equilibrium statistical mechanics regime where Boltzmann-weighted partition functions
+    govern binding probabilities.
+  invariants: The four-parameter energy representation per TF remains constant across
+    genomic positions; free energy differences computed relative to randomized sequence
+    baseline (F_∞); sliding window size and step size (4 bp) held fixed across all
+    genomic regions.
 failed_attempts:
 - approach: Classical specific TF-DNA binding recognition model
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The classical framework assumed TF binding was governed entirely by specific recognition
-    of binding site sequences, but genome-wide measurements showed widespread binding at locations lacking
-    identifiable specific sites, creating an unexplained gap between theory and observation.
+  why_it_failed: The classical framework assumed TF binding was governed entirely
+    by specific recognition of binding site sequences, but genome-wide measurements
+    showed widespread binding at locations lacking identifiable specific sites, creating
+    an unexplained gap between theory and observation.
   span: s:004
 - approach: Qualitative nonspecific binding hypothesis without quantitative framework
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior models lacked a quantitative, sequence-based framework to compute nonspecific binding
-    affinity across arbitrary genomic regions, making it impossible to test whether nonspecific binding
-    properties were encoded in DNA sequence features or merely noise.
+  why_it_failed: Prior models lacked a quantitative, sequence-based framework to compute
+    nonspecific binding affinity across arbitrary genomic regions, making it impossible
+    to test whether nonspecific binding properties were encoded in DNA sequence features
+    or merely noise.
   span: s:005
 operator_interface:
   requires:
@@ -71,66 +80,76 @@ operator_interface:
   produces:
   - A position-resolved free-energy landscape along the sequence
   - A statistically significant distinction between high- and low-affinity regions
-  - An ensemble-level prediction of binding propensity without requiring specific site identification
+  - An ensemble-level prediction of binding propensity without requiring specific
+    site identification
   conflicts_with:
-  - When specific binding site recognition dominates over nonspecific affinity (e.g., high-specificity
-    motifs with strong sequence selectivity)
-  - When the sequence alphabet or interaction model is too large for the 4-parameter approximation to
-    capture relevant physics
-  - When ATP-dependent or other non-equilibrium chromatin remodeling factors override equilibrium binding
-    predictions
+  - When specific binding site recognition dominates over nonspecific affinity (e.g.,
+    high-specificity motifs with strong sequence selectivity)
+  - When the sequence alphabet or interaction model is too large for the 4-parameter
+    approximation to capture relevant physics
+  - When ATP-dependent or other non-equilibrium chromatin remodeling factors override
+    equilibrium binding predictions
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Assign a small set of per-symbol energy parameters to each agent, compute a Boltzmann-weighted
-    partition function over all possible binding positions in a sliding window across a discrete sequence,
-    and derive a position-resolved free-energy landscape whose minima predict where agents preferentially
-    bind—without requiring identification of specific recognition sites.
+  abstract_form: 'Assign a small set of per-symbol energy parameters to each agent,
+    compute a Boltzmann-weighted partition function over all possible binding positions
+    in a sliding window across a discrete sequence, and derive a position-resolved
+    free-energy landscape whose minima predict where agents preferentially bind—without
+    requiring identification of specific recognition sites.
 
     '
-  before_state: 'A discrete sequence (e.g., genomic string) and an ensemble of agents, each characterized
-    by a small vector of per-symbol interaction energies drawn from a known distribution, with no prior
-    knowledge of which positions are functionally bound.
+  before_state: 'A discrete sequence (e.g., genomic string) and an ensemble of agents,
+    each characterized by a small vector of per-symbol interaction energies drawn
+    from a known distribution, with no prior knowledge of which positions are functionally
+    bound.
 
     '
-  obstacle: 'Observed binding patterns are widespread across the sequence, yet no identifiable specific
-    recognition sites exist at many bound positions, making it impossible to explain binding preferences
-    through site-matching alone.
+  obstacle: 'Observed binding patterns are widespread across the sequence, yet no
+    identifiable specific recognition sites exist at many bound positions, making
+    it impossible to explain binding preferences through site-matching alone.
 
     '
-  transformation: '(1) For each agent, draw per-symbol energy parameters from a Gaussian distribution.
-    (2) For each position in a sliding window, compute the binding energy as the sum of per-symbol energies
-    over the window footprint. (3) Compute the free energy F = -kT ln Z where Z is the Boltzmann-weighted
-    partition function over all binding positions. (4) Subtract the free energy of a randomized reference
-    sequence to obtain a free-energy difference ΔF per genomic coordinate. (5) Scan the window along the
-    sequence in fixed steps to produce a continuous free-energy landscape.
+  transformation: '(1) For each agent, draw per-symbol energy parameters from a Gaussian
+    distribution. (2) For each position in a sliding window, compute the binding energy
+    as the sum of per-symbol energies over the window footprint. (3) Compute the free
+    energy F = -kT ln Z where Z is the Boltzmann-weighted partition function over
+    all binding positions. (4) Subtract the free energy of a randomized reference
+    sequence to obtain a free-energy difference ΔF per genomic coordinate. (5) Scan
+    the window along the sequence in fixed steps to produce a continuous free-energy
+    landscape.
 
     '
-  invariant_exploited: 'The additivity of per-symbol interaction energies (linearity of the energy model
-    in the symbol-energy parameters) and the factorization of the partition function over independent
-    binding positions allow the free-energy landscape to be computed in closed form from a small number
-    of parameters, making genome-scale scanning tractable.
+  invariant_exploited: 'The additivity of per-symbol interaction energies (linearity
+    of the energy model in the symbol-energy parameters) and the factorization of
+    the partition function over independent binding positions allow the free-energy
+    landscape to be computed in closed form from a small number of parameters, making
+    genome-scale scanning tractable.
 
     '
-  cost_paid: 'The 4-parameter-per-agent model is a coarse-grained approximation that captures only sequence-composition-dependent
-    affinity; it cannot resolve specific motif recognition, higher-order structural interactions, or non-equilibrium
-    (ATP-driven) processes. The sliding-window step size and window length introduce a resolution cutoff.
+  cost_paid: 'The 4-parameter-per-agent model is a coarse-grained approximation that
+    captures only sequence-composition-dependent affinity; it cannot resolve specific
+    motif recognition, higher-order structural interactions, or non-equilibrium (ATP-driven)
+    processes. The sliding-window step size and window length introduce a resolution
+    cutoff.
 
     '
   preconditions:
-  - The sequence alphabet is small enough (e.g., 4 symbols) that per-symbol energy parameters are a sufficient
-    descriptor of interaction affinity
-  - Binding is approximately at thermodynamic equilibrium (no dominant non-equilibrium driving forces)
-  - A randomized reference sequence is available or constructible to define the free-energy baseline
+  - The sequence alphabet is small enough (e.g., 4 symbols) that per-symbol energy
+    parameters are a sufficient descriptor of interaction affinity
+  - Binding is approximately at thermodynamic equilibrium (no dominant non-equilibrium
+    driving forces)
+  - A randomized reference sequence is available or constructible to define the free-energy
+    baseline
   - The number of contacts M between agent and sequence is known or estimable
   failure_modes:
-  - When specific high-affinity motif binding dominates, the nonspecific free-energy landscape becomes
-    a poor predictor of actual occupancy
-  - When non-equilibrium factors (e.g., ATP-dependent chromatin remodelers) override equilibrium binding,
-    the model's predictions diverge from observation
-  - When the interaction energy is not additive over symbols (e.g., strong nearest-neighbor or structural
-    cooperativity), the 4-parameter model breaks down
-  - When the sliding-window resolution is too coarse relative to the scale of functional regulatory elements,
-    fine-grained binding patterns are missed
+  - When specific high-affinity motif binding dominates, the nonspecific free-energy
+    landscape becomes a poor predictor of actual occupancy
+  - When non-equilibrium factors (e.g., ATP-dependent chromatin remodelers) override
+    equilibrium binding, the model's predictions diverge from observation
+  - When the interaction energy is not additive over symbols (e.g., strong nearest-neighbor
+    or structural cooperativity), the 4-parameter model breaks down
+  - When the sliding-window resolution is too coarse relative to the scale of functional
+    regulatory elements, fine-grained binding patterns are missed
 sources:
 - id: ARXIV-1204.4046
   title: Nonspecific Protein-DNA Binding Is Widespread in the Yeast Genome
@@ -176,6 +195,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

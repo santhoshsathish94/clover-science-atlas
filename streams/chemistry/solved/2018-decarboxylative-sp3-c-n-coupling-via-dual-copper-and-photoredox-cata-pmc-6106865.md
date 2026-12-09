@@ -12,154 +12,174 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 94b39af4c1e3087b73391988ef341a821d6f8656f09e57d454f6ee8f2d600315
-one_sentence_insight: Merging copper catalysis with photoredox catalysis enables general, mild sp³ C–N
-  bond formation from abundant alkyl carboxylic acids and diverse N-nucleophiles at room temperature.
-the_trick: A visible-light-excited iridium photocatalyst oxidizes a copper(I)-amido complex to copper(II)-amido
-  via single-electron transfer, while the reduced iridium species simultaneously reduces an iodomesitylene
-  dicarboxylate to release an alkyl radical through decarboxylation. The copper(II)-amido then captures
-  this alkyl radical to form a copper(III) intermediate whose reductive elimination forges the sp³ C–N
+one_sentence_insight: Merging copper catalysis with photoredox catalysis enables general,
+  mild sp³ C–N bond formation from abundant alkyl carboxylic acids and diverse N-nucleophiles
+  at room temperature.
+the_trick: A visible-light-excited iridium photocatalyst oxidizes a copper(I)-amido
+  complex to copper(II)-amido via single-electron transfer, while the reduced iridium
+  species simultaneously reduces an iodomesitylene dicarboxylate to release an alkyl
+  radical through decarboxylation. The copper(II)-amido then captures this alkyl radical
+  to form a copper(III) intermediate whose reductive elimination forges the sp³ C–N
   bond and regenerates the copper(I) catalyst.
-counterfactual: Without the photoredox catalyst and light, the radical generation and copper oxidation
-  steps stall, causing dramatic yield losses — for example, product 36 drops to 20% and product 34 to
-  26%. The dual-catalyst synergy is essential; neither catalyst alone can drive both the oxidative and
-  reductive halves of the cycle.
+counterfactual: Without the photoredox catalyst and light, the radical generation
+  and copper oxidation steps stall, causing dramatic yield losses — for example, product
+  36 drops to 20% and product 34 to 26%. The dual-catalyst synergy is essential; neither
+  catalyst alone can drive both the oxidative and reductive halves of the cycle.
 enabling_conditions:
-- Visible-light irradiation (blue LED, 34 W) to excite the Ir(III) photocatalyst to its long-lived triplet
-  state (τ = 1.1 μs)
-- Thermodynamic compatibility between photocatalyst excited-state reduction potential (0.94 V vs SCE)
-  and Cu(II)/Cu(I) couple (0.08 V vs SCE), giving ΔE = 0.86 V driving force
-- In-situ formation of iodomesitylene dicarboxylate from carboxylic acid and iodomesitylene diacetate
-  as a radical precursor
-- Copper(I) pre-catalyst with bidentate nitrogen ligand (BPhen or dOMe-Phen) to form the copper(I)-amido
-  intermediate
-- Base (BTMG) for deprotonation of less acidic N-nucleophiles such as anilines and sulfonamides
+- Visible-light irradiation (blue LED, 34 W) to excite the Ir(III) photocatalyst to
+  its long-lived triplet state (τ = 1.1 μs)
+- Thermodynamic compatibility between photocatalyst excited-state reduction potential
+  (0.94 V vs SCE) and Cu(II)/Cu(I) couple (0.08 V vs SCE), giving ΔE = 0.86 V driving
+  force
+- In-situ formation of iodomesitylene dicarboxylate from carboxylic acid and iodomesitylene
+  diacetate as a radical precursor
+- Copper(I) pre-catalyst with bidentate nitrogen ligand (BPhen or dOMe-Phen) to form
+  the copper(I)-amido intermediate
+- Base (BTMG) for deprotonation of less acidic N-nucleophiles such as anilines and
+  sulfonamides
 problem_structure:
-  objects: Alkyl carboxylic acids (primary, secondary, tertiary) serving as radical precursors; diverse
-    N-nucleophiles (N-heterocycles, amides, sulfonamides, anilines) as coupling partners; copper catalyst
-    with bidentate ligand; iridium photoredox catalyst; iodomesitylene dicarboxylate as redox-active ester
-    mediator.
-  unknown: The sp³ C–N coupled product — a new bond between an alkyl carbon (derived from decarboxylation)
-    and a nitrogen atom from the chosen N-nucleophile, with regioselectivity controlled across polyfunctional
-    substrates.
-  constraints: The alkyl radical must be generated under mild conditions (room temperature, visible light)
-    without requiring pre-formed alkyl halides; the N-nucleophile must coordinate to copper before radical
-    capture; regioselective mono-functionalization must be achievable on substrates bearing multiple nucleophilic
-    sites; tertiary alkyl substrates must be accessible despite steric bulk.
-  objective: Maximize yield and generality of sp³ C–N cross-coupling across the widest possible substrate
-    scope (primary, secondary, tertiary alkyl acids × diverse N-nucleophiles) under conditions compatible
-    with complex pharmaceutical molecules.
-  regime: Room-temperature solution-phase organic synthesis; radical lifetimes are short (picosecond-to-nanosecond
-    window for radical capture by Cu(II)); the copper(III) intermediate is highly unstable and must undergo
-    rapid reductive elimination.
-  invariants: The copper catalyst cycles between Cu(I) and Cu(III) oxidation states; the iridium photocatalyst
-    cycles between Ir(III) and Ir(II); each turnover consumes one carboxylic acid (releasing CO₂) and
-    one N–H bond (releasing H⁺ captured by base); the mesitylene co-product is innocuous.
+  objects: Alkyl carboxylic acids (primary, secondary, tertiary) serving as radical
+    precursors; diverse N-nucleophiles (N-heterocycles, amides, sulfonamides, anilines)
+    as coupling partners; copper catalyst with bidentate ligand; iridium photoredox
+    catalyst; iodomesitylene dicarboxylate as redox-active ester mediator.
+  unknown: The sp³ C–N coupled product — a new bond between an alkyl carbon (derived
+    from decarboxylation) and a nitrogen atom from the chosen N-nucleophile, with
+    regioselectivity controlled across polyfunctional substrates.
+  constraints: The alkyl radical must be generated under mild conditions (room temperature,
+    visible light) without requiring pre-formed alkyl halides; the N-nucleophile must
+    coordinate to copper before radical capture; regioselective mono-functionalization
+    must be achievable on substrates bearing multiple nucleophilic sites; tertiary
+    alkyl substrates must be accessible despite steric bulk.
+  objective: Maximize yield and generality of sp³ C–N cross-coupling across the widest
+    possible substrate scope (primary, secondary, tertiary alkyl acids × diverse N-nucleophiles)
+    under conditions compatible with complex pharmaceutical molecules.
+  regime: Room-temperature solution-phase organic synthesis; radical lifetimes are
+    short (picosecond-to-nanosecond window for radical capture by Cu(II)); the copper(III)
+    intermediate is highly unstable and must undergo rapid reductive elimination.
+  invariants: The copper catalyst cycles between Cu(I) and Cu(III) oxidation states;
+    the iridium photocatalyst cycles between Ir(III) and Ir(II); each turnover consumes
+    one carboxylic acid (releasing CO₂) and one N–H bond (releasing H⁺ captured by
+    base); the mesitylene co-product is innocuous.
 failed_attempts:
-- approach: Classical nucleophilic substitution (SN2/SN1) between N-nucleophiles and alkyl halides
+- approach: Classical nucleophilic substitution (SN2/SN1) between N-nucleophiles and
+    alkyl halides
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Tertiary alkyl halides are often elusive or impossible as alkylation partners due to
-    competing elimination, and primary amines undergo polyalkylation because the initially formed secondary
-    amine is more nucleophilic than the starting amine, making mono-selective functionalization of polyfunctional
-    substrates a persistent challenge.
+  why_it_failed: Tertiary alkyl halides are often elusive or impossible as alkylation
+    partners due to competing elimination, and primary amines undergo polyalkylation
+    because the initially formed secondary amine is more nucleophilic than the starting
+    amine, making mono-selective functionalization of polyfunctional substrates a
+    persistent challenge.
   span: s:012
 - approach: Transition metal-catalyzed sp³ C–N coupling using aliphatic halides
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods still require pre-formed alkyl halide electrophiles, which limits generality
-    because they cannot directly use the abundant and stable pool of alkyl carboxylic acids as coupling
-    partners, and they lack the mild conditions needed for complex medicinally relevant molecules.
+  why_it_failed: These methods still require pre-formed alkyl halide electrophiles,
+    which limits generality because they cannot directly use the abundant and stable
+    pool of alkyl carboxylic acids as coupling partners, and they lack the mild conditions
+    needed for complex medicinally relevant molecules.
   span: s:003
 - approach: Mitsunobu alkylation, reductive amination, and olefin hydroamination
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Each classical method carries significant substrate limitations — Mitsunobu works only
-    for activated positions, reductive amination requires carbonyl partners, and hydroamination is restricted
-    to specific olefin geometries — none providing a general platform for coupling diverse alkyl carboxylic
-    acids with a broad array of N-nucleophiles.
+  why_it_failed: Each classical method carries significant substrate limitations —
+    Mitsunobu works only for activated positions, reductive amination requires carbonyl
+    partners, and hydroamination is restricted to specific olefin geometries — none
+    providing a general platform for coupling diverse alkyl carboxylic acids with
+    a broad array of N-nucleophiles.
   span: s:003
 operator_interface:
   requires:
-  - A carboxylic-acid precursor convertible to a redox-active ester (hypervalent-iodine aryl ester) that
-    undergoes mesolytic cleavage and decarboxylation to release a carbon-centered radical upon one-electron
-    reduction
-  - A photosensitizer whose excited-state reduction potential exceeds the oxidation potential of the metal-amido
-    intermediate by a positive margin (ΔE > 0)
-  - A transition-metal center capable of cycling through at least two oxidation states (M^n and M^{n+1})
-    with accessible M^{n+1}-radical adduct geometry permitting reductive elimination
-  - An N–H nucleophile with sufficient acidity (or exogenous base) to form a metal-amido complex under
-    reaction conditions
+  - A carboxylic-acid precursor convertible to a redox-active ester (hypervalent-iodine
+    aryl ester) that undergoes mesolytic cleavage and decarboxylation to release a
+    carbon-centered radical upon one-electron reduction
+  - A photosensitizer whose excited-state reduction potential exceeds the oxidation
+    potential of the metal-amido intermediate by a positive margin (ΔE > 0)
+  - A transition-metal center capable of cycling through at least two oxidation states
+    (M^n and M^{n+1}) with accessible M^{n+1}-radical adduct geometry permitting reductive
+    elimination
+  - An N–H nucleophile with sufficient acidity (or exogenous base) to form a metal-amido
+    complex under reaction conditions
   produces:
-  - A new sp³ C–N single bond formed with single-regioisomer selectivity from a carboxylic acid and a
-    diverse N–H nucleophile
-  - Regeneration of both the photocatalyst and the metal catalyst, enabling catalytic turnover of both
-    cycles
+  - A new sp³ C–N single bond formed with single-regioisomer selectivity from a carboxylic
+    acid and a diverse N–H nucleophile
+  - Regeneration of both the photocatalyst and the metal catalyst, enabling catalytic
+    turnover of both cycles
   conflicts_with:
-  - Substrates or products that quench the excited photocatalyst or absorb at the irradiation wavelength
-  - N-nucleophiles whose metal complexes are redox-incompatible (oxidation potential outside the photocatalyst's
-    accessible window)
-  - Radical intermediates prone to unquenched side reactions (e.g., β-hydride elimination, HAT) faster
-    than capture by the metal-amido complex
+  - Substrates or products that quench the excited photocatalyst or absorb at the
+    irradiation wavelength
+  - N-nucleophiles whose metal complexes are redox-incompatible (oxidation potential
+    outside the photocatalyst's accessible window)
+  - Radical intermediates prone to unquenched side reactions (e.g., β-hydride elimination,
+    HAT) faster than capture by the metal-amido complex
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: dual_cycle_redox_radical_capture
-  abstract_form: 'Two interlocked catalytic cycles—one photochemical, one organometallic—are coupled through
-    a shared single-electron-transfer event: an external photon drives SET to oxidize a metal center while
-    simultaneously reducing a precursor to release a reactive intermediate, which is then captured by
-    the oxidized metal center and eliminated to form a new bond, regenerating both catalysts.
+  abstract_form: 'Two interlocked catalytic cycles—one photochemical, one organometallic—are
+    coupled through a shared single-electron-transfer event: an external photon drives
+    SET to oxidize a metal center while simultaneously reducing a precursor to release
+    a reactive intermediate, which is then captured by the oxidized metal center and
+    eliminated to form a new bond, regenerating both catalysts.
 
     '
-  before_state: 'Two independent reactive species exist in the same solution but cannot react directly
-    at useful rates: (A) a metal center in a low oxidation state bound to a nucleophilic fragment, and
-    (B) a stable precursor molecule that can be converted to a reactive radical upon one-electron reduction.
+  before_state: 'Two independent reactive species exist in the same solution but cannot
+    react directly at useful rates: (A) a metal center in a low oxidation state bound
+    to a nucleophilic fragment, and (B) a stable precursor molecule that can be converted
+    to a reactive radical upon one-electron reduction.
 
     '
-  obstacle: 'No single catalyst can simultaneously (i) generate a reactive radical from a stable precursor
-    under mild conditions and (ii) selectively deliver that radical to a specific nucleophilic site on
-    a metal center for bond formation, because the redox potentials required for radical generation and
-    for metal oxidation are incompatible within a single catalytic manifold.
+  obstacle: 'No single catalyst can simultaneously (i) generate a reactive radical
+    from a stable precursor under mild conditions and (ii) selectively deliver that
+    radical to a specific nucleophilic site on a metal center for bond formation,
+    because the redox potentials required for radical generation and for metal oxidation
+    are incompatible within a single catalytic manifold.
 
     '
-  transformation: 'A photosensitizer absorbs a photon to reach a long-lived excited state with a strongly
-    oxidizing potential. This excited state oxidizes the metal center (M^n → M^{n+1}) via SET while the
-    resulting reduced photosensitizer simultaneously reduces the stable precursor, triggering mesolytic
-    cleavage and release of a carbon-centered radical. The oxidized metal center M^{n+1}, now bearing
-    the nucleophilic fragment, captures the radical to form an M^{n+1}-radical adduct, which undergoes
-    reductive elimination to forge the new bond and regenerate the M^n catalyst. The reduced photosensitizer
-    is re-oxidized by the mesolytic cleavage cascade, closing the photocatalytic cycle.
+  transformation: 'A photosensitizer absorbs a photon to reach a long-lived excited
+    state with a strongly oxidizing potential. This excited state oxidizes the metal
+    center (M^n → M^{n+1}) via SET while the resulting reduced photosensitizer simultaneously
+    reduces the stable precursor, triggering mesolytic cleavage and release of a carbon-centered
+    radical. The oxidized metal center M^{n+1}, now bearing the nucleophilic fragment,
+    captures the radical to form an M^{n+1}-radical adduct, which undergoes reductive
+    elimination to forge the new bond and regenerate the M^n catalyst. The reduced
+    photosensitizer is re-oxidized by the mesolytic cleavage cascade, closing the
+    photocatalytic cycle.
 
     '
-  invariant_exploited: 'Thermodynamic complementarity of redox potentials: the excited-state photosensitizer
-    is simultaneously a strong enough oxidant for the metal center (ΔE_ox > 0) and its reduced form is
-    a strong enough reductant for the precursor, enabling one photon to drive two thermodynamically distinct
-    half-reactions in a coupled fashion. The metal center''s ability to access a higher oxidation state
-    that is radical-capturing and reductively-eliminating provides the kinetic selectivity gate.
+  invariant_exploited: 'Thermodynamic complementarity of redox potentials: the excited-state
+    photosensitizer is simultaneously a strong enough oxidant for the metal center
+    (ΔE_ox > 0) and its reduced form is a strong enough reductant for the precursor,
+    enabling one photon to drive two thermodynamically distinct half-reactions in
+    a coupled fashion. The metal center''s ability to access a higher oxidation state
+    that is radical-capturing and reductively-eliminating provides the kinetic selectivity
+    gate.
 
     '
-  cost_paid: 'One photon per turnover (quantum efficiency bounded by photosensitizer excited-state lifetime
-    τ ≈ 1.1 μs); stoichiometric base for less-acidic nucleophiles; pre-activation of the carboxylic acid
-    to a hypervalent-iodine ester (one extra synthetic step); requirement for a specialized iridium photocatalyst
-    and blue LED irradiation apparatus.
+  cost_paid: 'One photon per turnover (quantum efficiency bounded by photosensitizer
+    excited-state lifetime τ ≈ 1.1 μs); stoichiometric base for less-acidic nucleophiles;
+    pre-activation of the carboxylic acid to a hypervalent-iodine ester (one extra
+    synthetic step); requirement for a specialized iridium photocatalyst and blue
+    LED irradiation apparatus.
 
     '
   preconditions:
-  - The carboxylic acid must be convertible to a redox-active hypervalent-iodine aryl ester under mild
-    conditions without racemization or decomposition
-  - The N–H nucleophile must form a stable metal-amido complex whose oxidation potential lies within the
-    accessible window of the excited photosensitizer
-  - The generated carbon-centered radical must have a lifetime sufficiently long to be captured by the
-    metal-amido complex (k_capture >> k_side-reactions)
-  - The metal center must support a reductive elimination pathway from the M^{n+1}-radical adduct with
-    a low enough barrier at ambient temperature
+  - The carboxylic acid must be convertible to a redox-active hypervalent-iodine aryl
+    ester under mild conditions without racemization or decomposition
+  - The N–H nucleophile must form a stable metal-amido complex whose oxidation potential
+    lies within the accessible window of the excited photosensitizer
+  - The generated carbon-centered radical must have a lifetime sufficiently long to
+    be captured by the metal-amido complex (k_capture >> k_side-reactions)
+  - The metal center must support a reductive elimination pathway from the M^{n+1}-radical
+    adduct with a low enough barrier at ambient temperature
   failure_modes:
-  - If the N–H nucleophile's metal complex has an oxidation potential too high, the excited photosensitizer
-    cannot oxidize it and the metal cycle stalls
-  - If the radical is too short-lived or too reactive (e.g., prone to β-hydride elimination or hydrogen-atom
-    transfer), it is consumed before capture by the metal center
-  - If the photocatalyst or substrate absorbs at the irradiation wavelength, competitive light absorption
-    reduces effective photon flux
-  - For N-nucleophiles lacking sufficient acidity, insufficient metal-amido complex forms without exogenous
-    base, and the metal cycle cannot initiate
+  - If the N–H nucleophile's metal complex has an oxidation potential too high, the
+    excited photosensitizer cannot oxidize it and the metal cycle stalls
+  - If the radical is too short-lived or too reactive (e.g., prone to β-hydride elimination
+    or hydrogen-atom transfer), it is consumed before capture by the metal center
+  - If the photocatalyst or substrate absorbs at the irradiation wavelength, competitive
+    light absorption reduces effective photon flux
+  - For N-nucleophiles lacking sufficient acidity, insufficient metal-amido complex
+    forms without exogenous base, and the metal cycle cannot initiate
 sources:
 - id: PMC-6106865
   title: Decarboxylative sp3 C–N coupling via dual copper and photoredox catalysis
@@ -202,6 +222,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

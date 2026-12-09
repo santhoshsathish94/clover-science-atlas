@@ -12,121 +12,141 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 1739275eca668c2c89825f5e5b1b104fd13b196e183eaa42f1efd598ec80ce83
-one_sentence_insight: A first-order TVNI scheme can be upgraded to second-order accuracy by applying it
-  to a flux modified with a minmod-limited correction that preserves the TVNI coefficient bounds.
-the_trick: Replace the physical flux f(u) at each cell interface with a modified flux f + δ, where δ is
-  built from a minmod-type limiter that satisfies a specific algebraic identity (equation 3.9a). This
-  correction cancels the O(Δ) viscosity error of the first-order scheme, pushing accuracy to O(Δ²) in
-  smooth regions, while the minmod limiter guarantees the TVNI coefficient bounds of Lemma 2.2 are never
-  violated, so the scheme reverts to first-order locally near discontinuities to prevent oscillations.
-counterfactual: Without the flux modification, any linear monotonicity-preserving (and hence any TVNI
-  linear) scheme is necessarily first-order accurate because the numerical viscosity coefficient vanishes
-  only at O(Δ). Any nonlinear TVNI 3-point scheme whose numerical flux is constrained by |x|·Q(x) ≤ 1
-  also remains stuck at first-order accuracy.
+one_sentence_insight: A first-order TVNI scheme can be upgraded to second-order accuracy
+  by applying it to a flux modified with a minmod-limited correction that preserves
+  the TVNI coefficient bounds.
+the_trick: Replace the physical flux f(u) at each cell interface with a modified flux
+  f + δ, where δ is built from a minmod-type limiter that satisfies a specific algebraic
+  identity (equation 3.9a). This correction cancels the O(Δ) viscosity error of the
+  first-order scheme, pushing accuracy to O(Δ²) in smooth regions, while the minmod
+  limiter guarantees the TVNI coefficient bounds of Lemma 2.2 are never violated,
+  so the scheme reverts to first-order locally near discontinuities to prevent oscillations.
+counterfactual: Without the flux modification, any linear monotonicity-preserving
+  (and hence any TVNI linear) scheme is necessarily first-order accurate because the
+  numerical viscosity coefficient vanishes only at O(Δ). Any nonlinear TVNI 3-point
+  scheme whose numerical flux is constrained by |x|·Q(x) ≤ 1 also remains stuck at
+  first-order accuracy.
 enabling_conditions:
-- The original first-order scheme must be a 3-point TVNI scheme whose coefficients satisfy the Lemma 2.2
-  bounds (0 ≤ C₋ ≤ 1, 0 ≤ C₊ ≤ 1, C₋ + C₊ ≤ 1).
-- The limiter function g must satisfy the algebraic identity from Lemma 3.2 (equation 3.9a) so that the
-  modified flux error is O(Δ²) for smooth solutions.
-- The minmod construction must enforce |y| ≤ |g| at every interface, which keeps the modified scheme's
-  coefficients within the TVNI bounds.
+- The original first-order scheme must be a 3-point TVNI scheme whose coefficients
+  satisfy the Lemma 2.2 bounds (0 ≤ C₋ ≤ 1, 0 ≤ C₊ ≤ 1, C₋ + C₊ ≤ 1).
+- The limiter function g must satisfy the algebraic identity from Lemma 3.2 (equation
+  3.9a) so that the modified flux error is O(Δ²) for smooth solutions.
+- The minmod construction must enforce |y| ≤ |g| at every interface, which keeps the
+  modified scheme's coefficients within the TVNI bounds.
 problem_structure:
-  objects: Hyperbolic conservation law u_t + f(u)_x = 0 with m-component state vector u(x,t), vector-valued
-    flux f(u), and Jacobian A(u) = f_u whose eigenvalues are real and eigenvectors complete (hyperbolicity).
-  unknown: A numerical flux function F(v_j, v_{j+1}) for a finite-difference scheme that is simultaneously
-    second-order accurate for smooth solutions and total variation nonincreasing (TVNI) for all mesh sizes.
-  constraints: The scheme must be in conservation form, satisfy uniformly bounded total variation in x,
-    be consistent with the entropy condition U(u)_t + F(u)_x ≤ 0 for all convex entropy pairs, and the
-    entropy condition must imply uniqueness of the weak solution.
-  objective: Construct a 5-point second-order TVNI scheme from a given 3-point first-order TVNI scheme
-    by modifying the numerical flux, proving convergence to the unique entropy-satisfying weak solution.
-  regime: Mesh refinement limit Δ → 0 for hyperbolic systems of conservation laws in one spatial dimension,
-    with solutions that may contain shocks (discontinuities) and smooth regions simultaneously.
-  invariants: Total variation of the numerical solution is nonincreasing in time (TVNI property), and
-    the scheme is consistent with the entropy inequality for all C¹ convex entropy pairs, ensuring convergence
-    to the unique admissible weak solution.
+  objects: Hyperbolic conservation law u_t + f(u)_x = 0 with m-component state vector
+    u(x,t), vector-valued flux f(u), and Jacobian A(u) = f_u whose eigenvalues are
+    real and eigenvectors complete (hyperbolicity).
+  unknown: A numerical flux function F(v_j, v_{j+1}) for a finite-difference scheme
+    that is simultaneously second-order accurate for smooth solutions and total variation
+    nonincreasing (TVNI) for all mesh sizes.
+  constraints: The scheme must be in conservation form, satisfy uniformly bounded
+    total variation in x, be consistent with the entropy condition U(u)_t + F(u)_x
+    ≤ 0 for all convex entropy pairs, and the entropy condition must imply uniqueness
+    of the weak solution.
+  objective: Construct a 5-point second-order TVNI scheme from a given 3-point first-order
+    TVNI scheme by modifying the numerical flux, proving convergence to the unique
+    entropy-satisfying weak solution.
+  regime: Mesh refinement limit Δ → 0 for hyperbolic systems of conservation laws
+    in one spatial dimension, with solutions that may contain shocks (discontinuities)
+    and smooth regions simultaneously.
+  invariants: Total variation of the numerical solution is nonincreasing in time (TVNI
+    property), and the scheme is consistent with the entropy inequality for all C¹
+    convex entropy pairs, ensuring convergence to the unique admissible weak solution.
 failed_attempts:
 - approach: Monotone (first-order) finite-difference schemes
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Monotone schemes are TVNI and converge to entropy solutions, but their numerical viscosity
-    coefficient s(u,Δ) → 0 as Δ → 0, which forces the modified equation to retain an O(Δ) dissipation
-    term, making the scheme necessarily first-order accurate regardless of mesh refinement.
+  why_it_failed: Monotone schemes are TVNI and converge to entropy solutions, but
+    their numerical viscosity coefficient s(u,Δ) → 0 as Δ → 0, which forces the modified
+    equation to retain an O(Δ) dissipation term, making the scheme necessarily first-order
+    accurate regardless of mesh refinement.
   span: s:014
 - approach: Linear monotonicity-preserving (and hence TVNI linear) schemes
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Any linear monotonicity-preserving scheme is a monotone scheme and therefore first-order
-    accurate; no linear scheme can escape the first-order barrier because linearity prevents the adaptive
-    flux modification needed for higher-order accuracy.
+  why_it_failed: Any linear monotonicity-preserving scheme is a monotone scheme and
+    therefore first-order accurate; no linear scheme can escape the first-order barrier
+    because linearity prevents the adaptive flux modification needed for higher-order
+    accuracy.
   span: s:016
-- approach: Nonlinear TVNI 3-point schemes with numerical viscosity Q(x) constrained by |x|·Q(x) ≤ 1
+- approach: Nonlinear TVNI 3-point schemes with numerical viscosity Q(x) constrained
+    by |x|·Q(x) ≤ 1
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The TVNI condition |x|·Q(x) ≤ 1 for 0 ≤ |x| ≤ 1 forces the numerical flux error |F̃ −
-    f| to be O(Δ) rather than O(Δ²), so the scheme cannot achieve second-order accuracy for smooth solutions
-    even though it remains stable and nonoscillatory.
+  why_it_failed: The TVNI condition |x|·Q(x) ≤ 1 for 0 ≤ |x| ≤ 1 forces the numerical
+    flux error |F̃ − f| to be O(Δ) rather than O(Δ²), so the scheme cannot achieve
+    second-order accuracy for smooth solutions even though it remains stable and nonoscillatory.
   span: s:020
 operator_interface:
   requires:
-  - A known first-order TVNI three-point scheme in conservation form with coefficient bounds C_-, C_+
-    satisfying Lemma 2.2
+  - A known first-order TVNI three-point scheme in conservation form with coefficient
+    bounds C_-, C_+ satisfying Lemma 2.2
   - A numerical viscosity function Q(x) satisfying |x|·Q(x) ≤ 1 for 0 ≤ |x| ≤ 1
-  - A smooth flux function f(u) whose Jacobian has real eigenvalues and complete eigenvector set (hyperbolicity)
+  - A smooth flux function f(u) whose Jacobian has real eigenvalues and complete eigenvector
+    set (hyperbolicity)
   produces:
-  - A five-point second-order accurate TVNI scheme whose modified flux satisfies |f̃ − f| = O(Δ²) for
-    smooth solutions
-  - Guaranteed convergence to entropy-satisfying weak solutions via preserved TVNI property
+  - A five-point second-order accurate TVNI scheme whose modified flux satisfies |f̃
+    − f| = O(Δ²) for smooth solutions
+  - Guaranteed convergence to entropy-satisfying weak solutions via preserved TVNI
+    property
   conflicts_with:
-  - Solutions with discontinuities where the minmod limiter reverts to first-order accuracy locally (by
-    design, not failure)
-  - Non-hyperbolic systems where eigenvalues of the Jacobian are not all real or eigenvectors are incomplete
+  - Solutions with discontinuities where the minmod limiter reverts to first-order
+    accuracy locally (by design, not failure)
+  - Non-hyperbolic systems where eigenvalues of the Jacobian are not all real or eigenvectors
+    are incomplete
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'A first-order accurate, stability-constrained scheme is upgraded to second-order accuracy
-    by adding a limited correction term δ to the base function at each interface, where δ is constructed
-    via a minmod-type limiter that preserves the original scheme''s stability coefficient bounds.
+  abstract_form: 'A first-order accurate, stability-constrained scheme is upgraded
+    to second-order accuracy by adding a limited correction term δ to the base function
+    at each interface, where δ is constructed via a minmod-type limiter that preserves
+    the original scheme''s stability coefficient bounds.
 
     '
-  before_state: 'A three-point numerical scheme in conservation form with coefficient bounds (C_-, C_+)
-    satisfying 0 ≤ C_± ≤ 1 and C_- + C_+ ≤ 1, guaranteeing total variation nonincreasing (TVNI) evolution
-    but constrained to first-order accuracy by the viscosity bound |x|·Q(x) ≤ 1.
+  before_state: 'A three-point numerical scheme in conservation form with coefficient
+    bounds (C_-, C_+) satisfying 0 ≤ C_± ≤ 1 and C_- + C_+ ≤ 1, guaranteeing total
+    variation nonincreasing (TVNI) evolution but constrained to first-order accuracy
+    by the viscosity bound |x|·Q(x) ≤ 1.
 
     '
-  obstacle: 'The TVNI coefficient constraints that ensure stability and convergence inherently cap any
-    linear monotonicity-preserving three-point scheme at first-order accuracy; the numerical viscosity
-    cannot be reduced below O(Δ) without violating the coefficient bounds.
+  obstacle: 'The TVNI coefficient constraints that ensure stability and convergence
+    inherently cap any linear monotonicity-preserving three-point scheme at first-order
+    accuracy; the numerical viscosity cannot be reduced below O(Δ) without violating
+    the coefficient bounds.
 
     '
-  transformation: 'Replace the base function f at each mesh point with a modified function f̃ = f + δ,
-    where δ_i = g(v_{i-1}, v_i, v_{i+1}) is a minmod-limited correction satisfying an algebraic identity
-    (g_j + g_{j+1} = target + O(Δ²)) that cancels the leading O(Δ) truncation error while keeping the
-    effective coefficients within the original TVNI bounds.
+  transformation: 'Replace the base function f at each mesh point with a modified
+    function f̃ = f + δ, where δ_i = g(v_{i-1}, v_i, v_{i+1}) is a minmod-limited
+    correction satisfying an algebraic identity (g_j + g_{j+1} = target + O(Δ²)) that
+    cancels the leading O(Δ) truncation error while keeping the effective coefficients
+    within the original TVNI bounds.
 
     '
-  invariant_exploited: 'The algebraic identity g_j + g_{j+1} = [Q(v_{j+1/2}) − (v_{j+1/2})²]·Δv + O(Δ²)
-    from Lemma 3.2, combined with the minmod limiter''s sign-preserving magnitude-clamping property (|y|
-    ≤ |g|), ensures the modified scheme''s coefficients remain within the Lemma 2.2 TVNI bounds while
-    achieving O(Δ²) flux accuracy.
+  invariant_exploited: 'The algebraic identity g_j + g_{j+1} = [Q(v_{j+1/2}) − (v_{j+1/2})²]·Δv
+    + O(Δ²) from Lemma 3.2, combined with the minmod limiter''s sign-preserving magnitude-clamping
+    property (|y| ≤ |g|), ensures the modified scheme''s coefficients remain within
+    the Lemma 2.2 TVNI bounds while achieving O(Δ²) flux accuracy.
 
     '
-  cost_paid: 'Local degradation to first-order accuracy at discontinuities (the minmod limiter sets δ
-    = 0 when neighboring gradients have opposite signs), which is the intentional trade-off: high resolution
-    in smooth regions at the price of robustness-preserving order reduction near non-smooth features.
+  cost_paid: 'Local degradation to first-order accuracy at discontinuities (the minmod
+    limiter sets δ = 0 when neighboring gradients have opposite signs), which is the
+    intentional trade-off: high resolution in smooth regions at the price of robustness-preserving
+    order reduction near non-smooth features.
 
     '
   preconditions:
   - A base three-point scheme with known TVNI coefficient bounds (Lemma 2.2) exists
   - The numerical viscosity function Q satisfies |x|·Q(x) ≤ 1 for 0 ≤ |x| ≤ 1
   - The underlying system is hyperbolic (real eigenvalues, complete eigenvector set)
-  - The flux function is sufficiently smooth for the O(Δ²) truncation analysis to hold in smooth regions
+  - The flux function is sufficiently smooth for the O(Δ²) truncation analysis to
+    hold in smooth regions
   failure_modes:
-  - At discontinuities the minmod limiter zeroes the correction, reverting to first-order accuracy (intentional,
-    not a breakdown)
-  - For non-hyperbolic systems the eigenvalue/eigenvector structure underlying the TVNI analysis does
-    not hold
-  - If the algebraic identity (Lemma 3.2) cannot be satisfied by any minmod-compatible limiter, second-order
-    accuracy is not achieved
+  - At discontinuities the minmod limiter zeroes the correction, reverting to first-order
+    accuracy (intentional, not a breakdown)
+  - For non-hyperbolic systems the eigenvalue/eigenvector structure underlying the
+    TVNI analysis does not hold
+  - If the algebraic identity (Lemma 3.2) cannot be satisfied by any minmod-compatible
+    limiter, second-order accuracy is not achieved
 sources:
 - id: W1998830482
   title: High resolution schemes for hyperbolic conservation laws
@@ -170,6 +190,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

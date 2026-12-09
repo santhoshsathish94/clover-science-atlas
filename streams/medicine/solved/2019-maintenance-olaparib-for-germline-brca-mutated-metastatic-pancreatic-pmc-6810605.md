@@ -12,141 +12,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d8f71acd9efd2c0b1c6c6632e34c6b3a2c8385f00ef75fa3794a660b89794f1c
-one_sentence_insight: Maintenance olaparib nearly doubled median progression-free survival (7.4 vs 3.8
-  months) in germline BRCA-mutated metastatic pancreatic cancer by exploiting synthetic lethality.
-the_trick: BRCA-mutant tumors already cannot perform homologous recombination repair, so trapping PARP
-  on DNA at single-strand break sites converts those breaks into double-strand breaks the tumor cannot
-  fix, selectively killing cancer cells while sparing normal cells. The trial locked onto a dual selection
-  filter — confirmed germline BRCA mutation AND no progression after at least 16 weeks of platinum chemotherapy
-  — ensuring every enrolled patient both carried the molecular vulnerability and demonstrated platinum
-  sensitivity.
-counterfactual: Without the dual biomarker-and-platinum-sensitivity filter, the trial population would
-  be heterogeneous and the PARP-inhibitor benefit diluted by patients lacking the molecular target or
-  whose disease was already refractory to platinum. Of 3315 screened patients, only 247 (7.5%) had a germline
-  BRCA mutation, and 43 of those progressed during chemotherapy before randomization, making unselected
+one_sentence_insight: Maintenance olaparib nearly doubled median progression-free
+  survival (7.4 vs 3.8 months) in germline BRCA-mutated metastatic pancreatic cancer
+  by exploiting synthetic lethality.
+the_trick: BRCA-mutant tumors already cannot perform homologous recombination repair,
+  so trapping PARP on DNA at single-strand break sites converts those breaks into
+  double-strand breaks the tumor cannot fix, selectively killing cancer cells while
+  sparing normal cells. The trial locked onto a dual selection filter — confirmed
+  germline BRCA mutation AND no progression after at least 16 weeks of platinum chemotherapy
+  — ensuring every enrolled patient both carried the molecular vulnerability and demonstrated
+  platinum sensitivity.
+counterfactual: Without the dual biomarker-and-platinum-sensitivity filter, the trial
+  population would be heterogeneous and the PARP-inhibitor benefit diluted by patients
+  lacking the molecular target or whose disease was already refractory to platinum.
+  Of 3315 screened patients, only 247 (7.5%) had a germline BRCA mutation, and 43
+  of those progressed during chemotherapy before randomization, making unselected
   enrollment statistically hopeless.
 enabling_conditions:
-- Germline BRCA1/BRCA2 loss-of-function mutation confirmed by central BRACAnalysis CDx testing
-- No disease progression after at least 16 weeks of continuous first-line platinum-based chemotherapy
-  (platinum sensitivity gate)
-- PARP inhibitor olaparib available as oral maintenance therapy with acceptable tolerability profile
-- Randomized double-blind placebo-controlled design with blinded independent central review for endpoint
-  assessment
-- Established synthetic lethality framework linking BRCA deficiency to PARP-inhibitor sensitivity
+- Germline BRCA1/BRCA2 loss-of-function mutation confirmed by central BRACAnalysis
+  CDx testing
+- No disease progression after at least 16 weeks of continuous first-line platinum-based
+  chemotherapy (platinum sensitivity gate)
+- PARP inhibitor olaparib available as oral maintenance therapy with acceptable tolerability
+  profile
+- Randomized double-blind placebo-controlled design with blinded independent central
+  review for endpoint assessment
+- Established synthetic lethality framework linking BRCA deficiency to PARP-inhibitor
+  sensitivity
 problem_structure:
-  objects: Patients with metastatic pancreatic cancer carrying germline BRCA1/BRCA2 mutations; DNA double-strand
-    break repair machinery (homologous recombination pathway); PARP enzymes at single-strand break sites;
-    platinum-induced DNA crosslinks.
-  unknown: Whether maintenance PARP inhibition produces a statistically significant progression-free survival
-    advantage over placebo in a biomarker-selected, platinum-sensitive subpopulation.
-  constraints: Only 4–7% of pancreatic cancer patients carry a germline BRCA mutation; enrolled patients
-    must have demonstrated platinum sensitivity (≥16 weeks without progression); small sample size (154
-    randomized) due to rarity of the biomarker-selected population; maintenance therapy is a new concept
-    in pancreatic cancer with no prior phase 3 precedent.
-  objective: Demonstrate a statistically robust progression-free survival benefit (primary endpoint by
-    blinded independent central review) while preserving health-related quality of life.
-  regime: Small-n biomarker-enriched randomized controlled trial in a rare molecular subgroup; post-platinum
-    maintenance setting; median follow-up in a disease with median overall survival under 2 years.
-  invariants: Germline BRCA mutation status is fixed and heritable; homologous recombination deficiency
-    is constitutive in tumor cells; normal cells retain functional homologous recombination and are spared;
-    platinum sensitivity is a demonstrated prerequisite, not an assumption.
+  objects: Patients with metastatic pancreatic cancer carrying germline BRCA1/BRCA2
+    mutations; DNA double-strand break repair machinery (homologous recombination
+    pathway); PARP enzymes at single-strand break sites; platinum-induced DNA crosslinks.
+  unknown: Whether maintenance PARP inhibition produces a statistically significant
+    progression-free survival advantage over placebo in a biomarker-selected, platinum-sensitive
+    subpopulation.
+  constraints: Only 4–7% of pancreatic cancer patients carry a germline BRCA mutation;
+    enrolled patients must have demonstrated platinum sensitivity (≥16 weeks without
+    progression); small sample size (154 randomized) due to rarity of the biomarker-selected
+    population; maintenance therapy is a new concept in pancreatic cancer with no
+    prior phase 3 precedent.
+  objective: Demonstrate a statistically robust progression-free survival benefit
+    (primary endpoint by blinded independent central review) while preserving health-related
+    quality of life.
+  regime: Small-n biomarker-enriched randomized controlled trial in a rare molecular
+    subgroup; post-platinum maintenance setting; median follow-up in a disease with
+    median overall survival under 2 years.
+  invariants: Germline BRCA mutation status is fixed and heritable; homologous recombination
+    deficiency is constitutive in tumor cells; normal cells retain functional homologous
+    recombination and are spared; platinum sensitivity is a demonstrated prerequisite,
+    not an assumption.
 failed_attempts:
-- approach: Unselected maintenance therapy with sunitinib or fluorouracil in pancreatic cancer
+- approach: Unselected maintenance therapy with sunitinib or fluorouracil in pancreatic
+    cancer
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior maintenance studies with sunitinib and fluorouracil showed only promising early
-    results without definitive phase 3 evidence, and without a biomarker-selected population the heterogeneous
-    natural history of pancreatic cancer and differential access to subsequent therapies confounded any
-    observed benefit.
+  why_it_failed: Prior maintenance studies with sunitinib and fluorouracil showed
+    only promising early results without definitive phase 3 evidence, and without
+    a biomarker-selected population the heterogeneous natural history of pancreatic
+    cancer and differential access to subsequent therapies confounded any observed
+    benefit.
   span: s:006
-- approach: Broad enrollment of all metastatic pancreatic cancer patients without germline BRCA screening
+- approach: Broad enrollment of all metastatic pancreatic cancer patients without
+    germline BRCA screening
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Only 7.5% of 3315 screened patients had a germline BRCA mutation, and a substantial percentage
-    of those progressed during platinum chemotherapy before trial entry, meaning an unselected or even
-    loosely selected population would dilute the PARP-inhibitor signal below detectability.
+  why_it_failed: Only 7.5% of 3315 screened patients had a germline BRCA mutation,
+    and a substantial percentage of those progressed during platinum chemotherapy
+    before trial entry, meaning an unselected or even loosely selected population
+    would dilute the PARP-inhibitor signal below detectability.
   span: s:033
-- approach: Translating PARP-inhibitor sensitivity of BRCA-deficient cells directly without a maintenance
-    design precedent in pancreatic cancer
+- approach: Translating PARP-inhibitor sensitivity of BRCA-deficient cells directly
+    without a maintenance design precedent in pancreatic cancer
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Maintenance treatment was an entirely new concept in pancreatic cancer management — well
-    established in ovarian cancer but lacking any phase 3 randomized placebo-controlled evidence in pancreatic
-    cancer — so there was no observable clinical framework to validate that a maintenance strategy could
-    extend progression-free survival without compromising quality of life in this disease.
+  why_it_failed: Maintenance treatment was an entirely new concept in pancreatic cancer
+    management — well established in ovarian cancer but lacking any phase 3 randomized
+    placebo-controlled evidence in pancreatic cancer — so there was no observable
+    clinical framework to validate that a maintenance strategy could extend progression-free
+    survival without compromising quality of life in this disease.
   span: s:006
 operator_interface:
   requires:
-  - A target subpopulation with a confirmed loss-of-function defect in one repair/recovery pathway
-  - A compensatory pathway that is essential only when the primary pathway is defective (synthetic-lethal
-    dependency)
+  - A target subpopulation with a confirmed loss-of-function defect in one repair/recovery
+    pathway
+  - A compensatory pathway that is essential only when the primary pathway is defective
+    (synthetic-lethal dependency)
   - A pharmacological or mechanistic means to inhibit or block the compensatory pathway
-  - A demonstrated clinical response to an induction-phase agent that shares mechanistic overlap with
-    the compensatory pathway
+  - A demonstrated clinical response to an induction-phase agent that shares mechanistic
+    overlap with the compensatory pathway
   - A stable, non-progressing state after induction sufficient to initiate maintenance
   produces:
-  - Selective accumulation of damage in the target subpopulation via induced dependency on the blocked
-    compensatory pathway
-  - Statistically robust progression-free survival advantage in the biomarker-selected population relative
-    to placebo
+  - Selective accumulation of damage in the target subpopulation via induced dependency
+    on the blocked compensatory pathway
+  - Statistically robust progression-free survival advantage in the biomarker-selected
+    population relative to placebo
   - Preservation of health-related quality of life during maintenance phase
   conflicts_with:
-  - Target subpopulation lacks the primary pathway defect (compensatory pathway is redundant, not essential)
-  - Induction-phase agent fails to demonstrate sufficient response (no stable maintenance window)
-  - Compensatory pathway is simultaneously impaired in normal tissue (loss of selectivity, systemic toxicity)
+  - Target subpopulation lacks the primary pathway defect (compensatory pathway is
+    redundant, not essential)
+  - Induction-phase agent fails to demonstrate sufficient response (no stable maintenance
+    window)
+  - Compensatory pathway is simultaneously impaired in normal tissue (loss of selectivity,
+    systemic toxicity)
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'In a subpopulation defined by a confirmed loss-of-function defect in one repair pathway,
-    selectively inhibit a compensatory pathway that is essential only when the primary pathway is defective,
-    converting sub-lethal accumulated damage into lethal damage confined to the target subpopulation.
+  abstract_form: 'In a subpopulation defined by a confirmed loss-of-function defect
+    in one repair pathway, selectively inhibit a compensatory pathway that is essential
+    only when the primary pathway is defective, converting sub-lethal accumulated
+    damage into lethal damage confined to the target subpopulation.
 
     '
-  before_state: 'A heterogeneous population in which a small subpopulation carries a confirmed loss-of-function
-    defect in one repair/recovery pathway, but no targeted intervention exists for that subpopulation;
-    the compensatory pathway remains functional in both the target subpopulation and the rest of the population.
+  before_state: 'A heterogeneous population in which a small subpopulation carries
+    a confirmed loss-of-function defect in one repair/recovery pathway, but no targeted
+    intervention exists for that subpopulation; the compensatory pathway remains functional
+    in both the target subpopulation and the rest of the population.
 
     '
-  obstacle: 'The target subpopulation is too small and heterogeneous for untargeted intervention to yield
-    a statistically robust signal; the compensatory pathway is essential only in the target subpopulation
-    but is redundant elsewhere, making it impossible to exploit without first isolating the subpopulation
-    via a dual selection filter (molecular defect confirmation AND demonstrated response to an induction
-    agent sharing mechanistic overlap).
+  obstacle: 'The target subpopulation is too small and heterogeneous for untargeted
+    intervention to yield a statistically robust signal; the compensatory pathway
+    is essential only in the target subpopulation but is redundant elsewhere, making
+    it impossible to exploit without first isolating the subpopulation via a dual
+    selection filter (molecular defect confirmation AND demonstrated response to an
+    induction agent sharing mechanistic overlap).
 
     '
-  transformation: 'Apply a dual selection filter (molecular biomarker confirmation AND demonstrated clinical
-    response to induction therapy) to isolate the target subpopulation, then introduce a selective inhibitor
-    of the compensatory pathway during a maintenance window after induction, converting sub-lethal single-pathway
+  transformation: 'Apply a dual selection filter (molecular biomarker confirmation
+    AND demonstrated clinical response to induction therapy) to isolate the target
+    subpopulation, then introduce a selective inhibitor of the compensatory pathway
+    during a maintenance window after induction, converting sub-lethal single-pathway
     damage into lethal dual-pathway failure confined to the target subpopulation.
 
     '
-  invariant_exploited: 'Synthetic lethality — the compensatory pathway is non-redundant (essential) if
-    and only if the primary pathway is defective; in all other contexts the compensatory pathway is redundant
-    and its inhibition is tolerated, creating a natural selectivity boundary.
+  invariant_exploited: 'Synthetic lethality — the compensatory pathway is non-redundant
+    (essential) if and only if the primary pathway is defective; in all other contexts
+    the compensatory pathway is redundant and its inhibition is tolerated, creating
+    a natural selectivity boundary.
 
     '
-  cost_paid: 'Large-scale screening to identify the small biomarker-positive subpopulation (only ~7.5%
-    yield in the source context); requirement for a demonstrated induction-phase response before maintenance
-    can begin (excludes non-responders); small absolute sample size limits statistical power for secondary
-    endpoints such as overall survival; potential for delayed emergence of resistance mutations in the
-    target subpopulation.
+  cost_paid: 'Large-scale screening to identify the small biomarker-positive subpopulation
+    (only ~7.5% yield in the source context); requirement for a demonstrated induction-phase
+    response before maintenance can begin (excludes non-responders); small absolute
+    sample size limits statistical power for secondary endpoints such as overall survival;
+    potential for delayed emergence of resistance mutations in the target subpopulation.
 
     '
   preconditions:
-  - A confirmed loss-of-function defect in one repair/recovery pathway exists in a definable subpopulation
-  - A compensatory pathway exists that is essential only when the primary pathway is defective
-  - A selective inhibitor of the compensatory pathway is available with acceptable tolerability
-  - An induction-phase agent exists that demonstrates clinical response in the target subpopulation and
-    shares mechanistic overlap with the compensatory pathway
-  - A stable, non-progressing state after induction can be confirmed before maintenance initiation
+  - A confirmed loss-of-function defect in one repair/recovery pathway exists in a
+    definable subpopulation
+  - A compensatory pathway exists that is essential only when the primary pathway
+    is defective
+  - A selective inhibitor of the compensatory pathway is available with acceptable
+    tolerability
+  - An induction-phase agent exists that demonstrates clinical response in the target
+    subpopulation and shares mechanistic overlap with the compensatory pathway
+  - A stable, non-progressing state after induction can be confirmed before maintenance
+    initiation
   failure_modes:
-  - The target subpopulation does not exhibit a sufficient response to the induction agent, eliminating
-    the maintenance window
-  - The compensatory pathway is partially impaired in non-target tissue, causing unacceptable systemic
-    toxicity
-  - Resistance mutations in the primary pathway (restoring its function) emerge during maintenance, abolishing
-    the synthetic-lethal dependency
-  - The biomarker-selected subpopulation is too small to power secondary endpoints (e.g., overall survival),
-    limiting generalizability of the benefit beyond progression-free survival
+  - The target subpopulation does not exhibit a sufficient response to the induction
+    agent, eliminating the maintenance window
+  - The compensatory pathway is partially impaired in non-target tissue, causing unacceptable
+    systemic toxicity
+  - Resistance mutations in the primary pathway (restoring its function) emerge during
+    maintenance, abolishing the synthetic-lethal dependency
+  - The biomarker-selected subpopulation is too small to power secondary endpoints
+    (e.g., overall survival), limiting generalizability of the benefit beyond progression-free
+    survival
 sources:
 - id: PMC-6810605
   title: Maintenance Olaparib for Germline BRCA -Mutated Metastatic Pancreatic Cancer
@@ -193,6 +223,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

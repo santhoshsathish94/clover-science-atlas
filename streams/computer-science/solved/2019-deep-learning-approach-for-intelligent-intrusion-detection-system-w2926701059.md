@@ -12,133 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: f866eb921a8f270026d919559ddfe760149e18790eb4c634283ce23f90fc910b
-one_sentence_insight: A five-layer neural network with batch normalization and low dropout decisively
-  outperforms classical classifiers on intrusion detection, especially for rare attack categories.
-the_trick: The authors systematically swept hidden-layer depth from 1 to 5 and width from 128 to 1,024,
-  discovering that only the 5-layer topology could learn rare attack categories (R2L, U2R) that shallower
-  networks completely missed. They stabilized training by inserting batch normalization and a very low
-  dropout rate of 0.01 between fully connected layers, which prevented overfitting without sacrificing
-  rare-class recall.
-counterfactual: Without the depth sweep, 1-layer and 2-layer DNNs completely failed to learn R2L and U2R
-  attack categories, collapsing detection coverage. Without dropout regularization, models overfit the
-  training data even with large sample sizes, destroying generalization to unseen connection records.
+one_sentence_insight: A five-layer neural network with batch normalization and low
+  dropout decisively outperforms classical classifiers on intrusion detection, especially
+  for rare attack categories.
+the_trick: The authors systematically swept hidden-layer depth from 1 to 5 and width
+  from 128 to 1,024, discovering that only the 5-layer topology could learn rare attack
+  categories (R2L, U2R) that shallower networks completely missed. They stabilized
+  training by inserting batch normalization and a very low dropout rate of 0.01 between
+  fully connected layers, which prevented overfitting without sacrificing rare-class
+  recall.
+counterfactual: Without the depth sweep, 1-layer and 2-layer DNNs completely failed
+  to learn R2L and U2R attack categories, collapsing detection coverage. Without dropout
+  regularization, models overfit the training data even with large sample sizes, destroying
+  generalization to unseen connection records.
 enabling_conditions:
-- L2 normalization of input connection records to standardize feature scales before training
-- Systematic hyperparameter sweep over hidden-layer depth (1–5) and width (128–1,024) on a benchmark dataset
+- L2 normalization of input connection records to standardize feature scales before
+  training
+- Systematic hyperparameter sweep over hidden-layer depth (1–5) and width (128–1,024)
+  on a benchmark dataset
 - Batch normalization between fully connected layers to stabilize and accelerate training
-- Very low dropout rate (0.01) sufficient to prevent overfitting without discarding rare-class signal
-- Availability of multiple diverse benchmark datasets (KDDCup 99, NSL-KDD, UNSW-NB15, Kyoto, WSN-DS, CICIDS
-  2017) for cross-dataset validation
+- Very low dropout rate (0.01) sufficient to prevent overfitting without discarding
+  rare-class signal
+- Availability of multiple diverse benchmark datasets (KDDCup 99, NSL-KDD, UNSW-NB15,
+  Kyoto, WSN-DS, CICIDS 2017) for cross-dataset validation
 problem_structure:
-  objects: Network connection records represented as fixed-length feature vectors, each labeled as normal
-    traffic or one of several attack subcategories (DoS, Probe, R2L, U2R).
-  unknown: 'A mapping from connection-record feature vectors to class labels (binary: normal vs. attack;
-    or multi-class: normal plus attack subcategories) that maximizes true positive rate while minimizing
-    false positive rate.'
-  constraints: Feature space is highly non-linearly separable (confirmed by t-SNE). Certain attack categories
-    (R2L, U2R) are severely underrepresented in training data. Datasets contain redundant records that
-    bias classifiers toward frequent classes.
-  objective: Minimize classification loss (binary or categorical cross-entropy) over the learned network
-    parameters, maximizing overall accuracy and per-category recall simultaneously.
-  regime: Supervised batch-learning regime with large but imbalanced training sets; performance evaluated
-    across multiple heterogeneous datasets spanning NIDS and HIDS scenarios.
-  invariants: Each connection record is a fixed-dimensional numerical vector; class labels are discrete
-    and mutually exclusive; the total number of records per dataset is fixed during training and evaluation.
+  objects: Network connection records represented as fixed-length feature vectors,
+    each labeled as normal traffic or one of several attack subcategories (DoS, Probe,
+    R2L, U2R).
+  unknown: 'A mapping from connection-record feature vectors to class labels (binary:
+    normal vs. attack; or multi-class: normal plus attack subcategories) that maximizes
+    true positive rate while minimizing false positive rate.'
+  constraints: Feature space is highly non-linearly separable (confirmed by t-SNE).
+    Certain attack categories (R2L, U2R) are severely underrepresented in training
+    data. Datasets contain redundant records that bias classifiers toward frequent
+    classes.
+  objective: Minimize classification loss (binary or categorical cross-entropy) over
+    the learned network parameters, maximizing overall accuracy and per-category recall
+    simultaneously.
+  regime: Supervised batch-learning regime with large but imbalanced training sets;
+    performance evaluated across multiple heterogeneous datasets spanning NIDS and
+    HIDS scenarios.
+  invariants: Each connection record is a fixed-dimensional numerical vector; class
+    labels are discrete and mutually exclusive; the total number of records per dataset
+    is fixed during training and evaluation.
 failed_attempts:
-- approach: Signature-based intrusion detection (e.g., Snort on DARPA/KDDCup 98 tcpdump traces)
+- approach: Signature-based intrusion detection (e.g., Snort on DARPA/KDDCup 98 tcpdump
+    traces)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Fixed-signature matching failed to detect DoS and Probe category attacks, producing impermissible
-    accuracy and false positive rates because the signatures could not express the diversity of attack
-    patterns.
+  why_it_failed: Fixed-signature matching failed to detect DoS and Probe category
+    attacks, producing impermissible accuracy and false positive rates because the
+    signatures could not express the diversity of attack patterns.
   span: s:009
-- approach: Classical machine learning classifiers (LR, NB, KNN, SVM-rbf, DT, AB, RF)
+- approach: Classical machine learning classifiers (LR, NB, KNN, SVM-rbf, DT, AB,
+    RF)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These classifiers obtained significantly lower true positive rates for R2L and U2R categories
-    compared to DoS and Probe, because the severe underrepresentation of rare-class samples in training
-    sets caused classifiers to give them less preference during training.
+  why_it_failed: These classifiers obtained significantly lower true positive rates
+    for R2L and U2R categories compared to DoS and Probe, because the severe underrepresentation
+    of rare-class samples in training sets caused classifiers to give them less preference
+    during training.
   span: s:019
 - approach: Shallow DNNs (1-layer and 2-layer architectures)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: 1-layer and 2-layer DNNs completely failed to learn R2L and U2R attack categories, lacking
-    sufficient representational depth to capture the non-linear decision boundaries needed for these rare
-    classes.
+  why_it_failed: 1-layer and 2-layer DNNs completely failed to learn R2L and U2R attack
+    categories, lacking sufficient representational depth to capture the non-linear
+    decision boundaries needed for these rare classes.
   span: s:015
 - approach: DNNs trained without dropout regularization
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Models trained without dropout ended up in overfitting even with large sample sizes,
-    collapsing the model's ability to generalize to unseen connection records.
+  why_it_failed: Models trained without dropout ended up in overfitting even with
+    large sample sizes, collapsing the model's ability to generalize to unseen connection
+    records.
   span: s:015
 operator_interface:
   requires:
   - Input features must be L2-normalized to comparable scale before training
-  - Training set must contain sufficient (even if small) examples of every target class for gradient signal
-    to exist
+  - Training set must contain sufficient (even if small) examples of every target
+    class for gradient signal to exist
   - A labeled dataset with a fixed, finite set of discrete output categories
   produces:
-  - A multi-class or binary classifier achieving non-trivial recall on rare classes that shallower architectures
-    miss entirely
-  - A fixed-parameter feed-forward network whose inference cost is independent of sequence length
+  - A multi-class or binary classifier achieving non-trivial recall on rare classes
+    that shallower architectures miss entirely
+  - A fixed-parameter feed-forward network whose inference cost is independent of
+    sequence length
   conflicts_with:
-  - When target-class feature distributions are genuinely confusable (near-identical feature vectors across
-    classes), added depth cannot resolve the boundary without additional discriminative features
-  - When the test distribution contains entirely unseen categories not represented in training, the fixed-head
-    softmax/sigmoid cannot assign them
+  - When target-class feature distributions are genuinely confusable (near-identical
+    feature vectors across classes), added depth cannot resolve the boundary without
+    additional discriminative features
+  - When the test distribution contains entirely unseen categories not represented
+    in training, the fixed-head softmax/sigmoid cannot assign them
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: systematic_depth_width_architecture_sweep
-  abstract_form: 'A systematic sweep over the depth and width of a fully connected feed-forward network,
-    combined with batch normalization and low-rate dropout, discovers a minimal architecture sufficient
-    to learn decision boundaries for rare classes that shallower networks fail to represent.
+  abstract_form: 'A systematic sweep over the depth and width of a fully connected
+    feed-forward network, combined with batch normalization and low-rate dropout,
+    discovers a minimal architecture sufficient to learn decision boundaries for rare
+    classes that shallower networks fail to represent.
 
     '
-  before_state: 'A high-dimensional, non-linearly separable classification problem with a strongly imbalanced
-    label distribution, where rare classes are nearly invisible to gradient-based learners under standard
-    shallow architectures.
+  before_state: 'A high-dimensional, non-linearly separable classification problem
+    with a strongly imbalanced label distribution, where rare classes are nearly invisible
+    to gradient-based learners under standard shallow architectures.
 
     '
-  obstacle: 'Shallow networks (1–2 hidden layers) lack the representational capacity to carve out the
-    complex, low-support decision regions needed for rare classes; increasing width alone does not help,
-    and naive depth increase without regularization leads to overfitting that further suppresses rare-class
-    recall.
+  obstacle: 'Shallow networks (1–2 hidden layers) lack the representational capacity
+    to carve out the complex, low-support decision regions needed for rare classes;
+    increasing width alone does not help, and naive depth increase without regularization
+    leads to overfitting that further suppresses rare-class recall.
 
     '
-  transformation: '(1) L2-normalize input features to equalize scale. (2) Sweep hidden-layer depth from
-    1 to D_max and hidden-unit width from W_min to W_max on a representative dataset, measuring per-class
-    recall. (3) Select the minimal (depth, width) pair achieving non-trivial recall on all classes. (4)
-    Insert batch normalization and a low dropout rate (e.g., 0.01) between fully connected layers to stabilize
-    training and prevent overfitting without sacrificing rare-class signal. (5) Train with SGD + backpropagation
-    using binary or categorical cross-entropy loss with sigmoid or softmax output activation.
+  transformation: '(1) L2-normalize input features to equalize scale. (2) Sweep hidden-layer
+    depth from 1 to D_max and hidden-unit width from W_min to W_max on a representative
+    dataset, measuring per-class recall. (3) Select the minimal (depth, width) pair
+    achieving non-trivial recall on all classes. (4) Insert batch normalization and
+    a low dropout rate (e.g., 0.01) between fully connected layers to stabilize training
+    and prevent overfitting without sacrificing rare-class signal. (5) Train with
+    SGD + backpropagation using binary or categorical cross-entropy loss with sigmoid
+    or softmax output activation.
 
     '
-  invariant_exploited: 'The universal approximation property of deep (not wide) networks: increasing depth
-    yields exponentially more efficient representation of complex, non-linearly separable decision boundaries
-    compared to increasing width, enabling rare-class regions to be captured with fewer total parameters.
+  invariant_exploited: 'The universal approximation property of deep (not wide) networks:
+    increasing depth yields exponentially more efficient representation of complex,
+    non-linearly separable decision boundaries compared to increasing width, enabling
+    rare-class regions to be captured with fewer total parameters.
 
     '
-  cost_paid: 'Deeper networks require more training epochs and careful regularization tuning; the very
-    low dropout rate (0.01) is a narrow window — higher rates destroy rare-class signal, lower rates permit
-    overfitting. The sweep itself is computationally expensive (O(D_max × W_max) training runs on a representative
-    dataset).
+  cost_paid: 'Deeper networks require more training epochs and careful regularization
+    tuning; the very low dropout rate (0.01) is a narrow window — higher rates destroy
+    rare-class signal, lower rates permit overfitting. The sweep itself is computationally
+    expensive (O(D_max × W_max) training runs on a representative dataset).
 
     '
   preconditions:
   - Input features must be numerically encoded and L2-normalizable to comparable scale
   - A representative dataset exists on which the architecture sweep can be conducted
-  - Rare classes have at least a small number of training examples (non-zero gradient signal)
+  - Rare classes have at least a small number of training examples (non-zero gradient
+    signal)
   - The number of target classes is finite and fixed at training time
   failure_modes:
-  - When two or more classes have genuinely overlapping feature distributions (confusable classes), no
-    depth or width can separate them without additional discriminative features
-  - On datasets with higher intrinsic complexity (e.g., more non-linear separability), even 5-layer DNNs
-    degrade to 65–75% training accuracy, indicating a capacity ceiling
-  - Completely unseen attack categories at inference time fall outside the fixed softmax/sigmoid head
-    and cannot be detected
-  - The architecture sweep is dataset-specific; the optimal (depth, width) may not transfer across datasets
-    without re-sweeping
+  - When two or more classes have genuinely overlapping feature distributions (confusable
+    classes), no depth or width can separate them without additional discriminative
+    features
+  - On datasets with higher intrinsic complexity (e.g., more non-linear separability),
+    even 5-layer DNNs degrade to 65–75% training accuracy, indicating a capacity ceiling
+  - Completely unseen attack categories at inference time fall outside the fixed softmax/sigmoid
+    head and cannot be detected
+  - The architecture sweep is dataset-specific; the optimal (depth, width) may not
+    transfer across datasets without re-sweeping
 sources:
 - id: W2926701059
   title: Deep Learning Approach for Intelligent Intrusion Detection System
@@ -184,6 +207,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

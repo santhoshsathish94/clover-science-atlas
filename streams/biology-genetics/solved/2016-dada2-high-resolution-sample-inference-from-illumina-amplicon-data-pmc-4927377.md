@@ -12,75 +12,85 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 701adfa78f55ebc81626be2c5700007b9695c81d02fc61c5f9f78f4cf4b16fb8
-one_sentence_insight: DADA2 replaces arbitrary OTU clustering with a parametric Illumina error model and
-  Poisson abundance testing, enabling exact amplicon sequence inference at single-nucleotide resolution.
-the_trick: The algorithm builds a quality-aware error model that quantifies transition probabilities between
-  nucleotides as a function of quality scores, then uses a Poisson p-value to test whether each unique
-  sequence's abundance is too high to be explained as a sequencing error of a more abundant center sequence.
-  Sequences whose abundance is statistically inconsistent with the error model are promoted to new partition
-  centers, and the process iterates until all sequences are consistent with their assigned center.
-counterfactual: Without model-based partitioning, fine-scale variation below the 3% OTU dissimilarity
-  threshold would remain lumped together, erasing strain-level distinctions that differ by only 1–2 nucleotides
-  and carry clinically relevant information. Methods without a quality-aware error model either generate
-  excessive spurious variants or sacrifice biologically meaningful resolution by over-lumping similar
-  sequences.
+one_sentence_insight: DADA2 replaces arbitrary OTU clustering with a parametric Illumina
+  error model and Poisson abundance testing, enabling exact amplicon sequence inference
+  at single-nucleotide resolution.
+the_trick: The algorithm builds a quality-aware error model that quantifies transition
+  probabilities between nucleotides as a function of quality scores, then uses a Poisson
+  p-value to test whether each unique sequence's abundance is too high to be explained
+  as a sequencing error of a more abundant center sequence. Sequences whose abundance
+  is statistically inconsistent with the error model are promoted to new partition
+  centers, and the process iterates until all sequences are consistent with their
+  assigned center.
+counterfactual: Without model-based partitioning, fine-scale variation below the 3%
+  OTU dissimilarity threshold would remain lumped together, erasing strain-level distinctions
+  that differ by only 1–2 nucleotides and carry clinically relevant information. Methods
+  without a quality-aware error model either generate excessive spurious variants
+  or sacrifice biologically meaningful resolution by over-lumping similar sequences.
 enabling_conditions:
-- Illumina sequencing produces quality-score-dependent error profiles that can be modeled parametrically
-  as transition probabilities conditioned on quality
-- Amplicon sequencing generates high-abundance center sequences whose error products can be statistically
-  tested via Poisson abundance p-values
-- Dereplication into unique sequences with abundances enables efficient computation of error rates and
-  abundance tests
-- Needleman-Wunsch alignment (with kmer-distance and banded-alignment heuristics) provides tractable pairwise
-  sequence comparison for error rate estimation
+- Illumina sequencing produces quality-score-dependent error profiles that can be
+  modeled parametrically as transition probabilities conditioned on quality
+- Amplicon sequencing generates high-abundance center sequences whose error products
+  can be statistically tested via Poisson abundance p-values
+- Dereplication into unique sequences with abundances enables efficient computation
+  of error rates and abundance tests
+- Needleman-Wunsch alignment (with kmer-distance and banded-alignment heuristics)
+  provides tractable pairwise sequence comparison for error rate estimation
 problem_structure:
-  objects: A set of unique DNA sequences (amplicon reads) each with an observed abundance count, consensus
-    positional quality scores, and pairwise alignment distances; a parametric error model mapping nucleotide
-    transitions conditioned on quality scores; partition assignments grouping sequences by inferred sample
-    origin.
-  unknown: The true set of sample sequences (exact biological variants) present in each sample, along
-    with their abundances, inferred from noisy observed reads without arbitrary clustering thresholds.
-  constraints: Sequences must be explained either as true biological variants or as error products of
-    more abundant center sequences under the parametric error model; singleton sequences are never promoted
-    to partition centers by design; error rates depend on sequence composition and quality scores via
-    a 16×41 transition probability matrix; Bonferroni correction controls false-positive partition formation
-    across all unique sequences.
-  objective: Minimize spurious sequence inference while maximizing resolution of true biological variants
-    down to single-nucleotide differences, achieving exact sequence identity rather than approximate clustering.
-  regime: High-throughput Illumina amplicon sequencing with quality-dependent error rates; sample sizes
-    ranging from balanced mock communities to extreme abundance distributions spanning five orders of
-    magnitude; variants differing by as few as 1–2 nucleotides.
-  invariants: The total number of reads in a partition equals the sum of abundances of all sequences assigned
-    to it; error rates λ_ji are consistent with the estimated transition probability matrix; every inferred
-    sequence is either a partition center or explainable as an error product of its partition center under
-    the Poisson model.
+  objects: A set of unique DNA sequences (amplicon reads) each with an observed abundance
+    count, consensus positional quality scores, and pairwise alignment distances;
+    a parametric error model mapping nucleotide transitions conditioned on quality
+    scores; partition assignments grouping sequences by inferred sample origin.
+  unknown: The true set of sample sequences (exact biological variants) present in
+    each sample, along with their abundances, inferred from noisy observed reads without
+    arbitrary clustering thresholds.
+  constraints: Sequences must be explained either as true biological variants or as
+    error products of more abundant center sequences under the parametric error model;
+    singleton sequences are never promoted to partition centers by design; error rates
+    depend on sequence composition and quality scores via a 16×41 transition probability
+    matrix; Bonferroni correction controls false-positive partition formation across
+    all unique sequences.
+  objective: Minimize spurious sequence inference while maximizing resolution of true
+    biological variants down to single-nucleotide differences, achieving exact sequence
+    identity rather than approximate clustering.
+  regime: High-throughput Illumina amplicon sequencing with quality-dependent error
+    rates; sample sizes ranging from balanced mock communities to extreme abundance
+    distributions spanning five orders of magnitude; variants differing by as few
+    as 1–2 nucleotides.
+  invariants: The total number of reads in a partition equals the sum of abundances
+    of all sequences assigned to it; error rates λ_ji are consistent with the estimated
+    transition probability matrix; every inferred sequence is either a partition center
+    or explainable as an error product of its partition center under the Poisson model.
 failed_attempts:
-- approach: OTU-based clustering (UPARSE, mothur, QIIME/uclust) at fixed 3% dissimilarity threshold
+- approach: OTU-based clustering (UPARSE, mothur, QIIME/uclust) at fixed 3% dissimilarity
+    threshold
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Clustering sequences that differ by less than 3% destroys fine-scale biological signal,
-    making variants differing by a single nucleotide invisible and precluding resolution of strain-level
-    distinctions that carry clinically relevant information.
+  why_it_failed: Clustering sequences that differ by less than 3% destroys fine-scale
+    biological signal, making variants differing by a single nucleotide invisible
+    and precluding resolution of strain-level distinctions that carry clinically relevant
+    information.
   span: s:003
 - approach: Mothur and QIIME OTU methods
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Mothur and QIIME output significantly more spurious sequences than other methods, including
-    both chimeric and non-chimeric errors, inflating diversity estimates with artifacts.
+  why_it_failed: Mothur and QIIME output significantly more spurious sequences than
+    other methods, including both chimeric and non-chimeric errors, inflating diversity
+    estimates with artifacts.
   span: s:011
 - approach: Minimum Entropy Decomposition (MED)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: MED attempts fine-scale resolution using a single-site minor-allele-frequency threshold
-    and a minimum abundance cutoff, but it outputs more false positives and cannot detect rare variants,
-    conflating real low-abundance signals with noise.
+  why_it_failed: MED attempts fine-scale resolution using a single-site minor-allele-frequency
+    threshold and a minimum abundance cutoff, but it outputs more false positives
+    and cannot detect rare variants, conflating real low-abundance signals with noise.
   span: s:010
 - approach: Original DADA algorithm designed for 454 pyrosequencing
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The original DADA algorithm addressed fine-scale variation in 454 data but was not designed
-    for Illumina's distinct quality-score-dependent error structure, making its error model inapplicable
-    to the new sequencing regime.
+  why_it_failed: The original DADA algorithm addressed fine-scale variation in 454
+    data but was not designed for Illumina's distinct quality-score-dependent error
+    structure, making its error model inapplicable to the new sequencing regime.
   span: s:004
 operator_interface:
   requires:
@@ -89,61 +99,76 @@ operator_interface:
   - A known or estimable abundance distribution over candidate true sources
   - A computable pairwise distance or alignment metric between observations
   produces:
-  - A partition of observations into clusters, each with a single inferred true center sequence
+  - A partition of observations into clusters, each with a single inferred true center
+    sequence
   - Per-cluster abundance estimates corrected for error-model contributions
-  - A set of promoted centers whose abundance is statistically inconsistent with error production
+  - A set of promoted centers whose abundance is statistically inconsistent with error
+    production
   conflicts_with:
-  - When true variants differ by fewer nucleotides than the error model's resolution limit
-  - When the error model is mis-specified for the data-generating process (e.g., wrong platform)
-  - When singleton-level variants are biologically meaningful (by design, singletons are never promoted)
+  - When true variants differ by fewer nucleotides than the error model's resolution
+    limit
+  - When the error model is mis-specified for the data-generating process (e.g., wrong
+    platform)
+  - When singleton-level variants are biologically meaningful (by design, singletons
+    are never promoted)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Iteratively partition a set of noisy observations by testing whether each observation''s
-    abundance is statistically consistent with being an error product of a more abundant center, promoting
-    inconsistent observations to new partition centers until all members are explained by the error model.
+  abstract_form: 'Iteratively partition a set of noisy observations by testing whether
+    each observation''s abundance is statistically consistent with being an error
+    product of a more abundant center, promoting inconsistent observations to new
+    partition centers until all members are explained by the error model.
 
     '
-  before_state: 'A multiset of discrete observations with associated abundances and per-position quality
-    scores, where the true underlying signal is a small unknown set of source sequences mixed with error-generated
-    variants at quality-dependent rates.
+  before_state: 'A multiset of discrete observations with associated abundances and
+    per-position quality scores, where the true underlying signal is a small unknown
+    set of source sequences mixed with error-generated variants at quality-dependent
+    rates.
 
     '
-  obstacle: 'No principled threshold exists to separate true low-abundance signal from error noise when
-    the error rate is non-uniform and quality-dependent; fixed-distance clustering either over-lumps (destroying
-    fine-scale signal) or over-splits (generating spurious variants).
+  obstacle: 'No principled threshold exists to separate true low-abundance signal
+    from error noise when the error rate is non-uniform and quality-dependent; fixed-distance
+    clustering either over-lumps (destroying fine-scale signal) or over-splits (generating
+    spurious variants).
 
     '
-  transformation: 'Initialize a single partition with the most abundant observation as center. For each
-    observation, compute a Poisson p-value testing whether its abundance exceeds what the error model
-    predicts from the center. Observations whose p-values fall below a Bonferroni-corrected threshold
-    are promoted to new partition centers. Reassign all observations to their most likely partition center.
+  transformation: 'Initialize a single partition with the most abundant observation
+    as center. For each observation, compute a Poisson p-value testing whether its
+    abundance exceeds what the error model predicts from the center. Observations
+    whose p-values fall below a Bonferroni-corrected threshold are promoted to new
+    partition centers. Reassign all observations to their most likely partition center.
     Repeat until no further promotions occur.
 
     '
-  invariant_exploited: 'Under the parametric error model, the number of error-derived reads from a center
-    of abundance n_j for a given variant follows a Poisson distribution with known mean λ_ji × n_j; this
-    provides an exact null distribution for abundance testing without requiring arbitrary distance thresholds.
+  invariant_exploited: 'Under the parametric error model, the number of error-derived
+    reads from a center of abundance n_j for a given variant follows a Poisson distribution
+    with known mean λ_ji × n_j; this provides an exact null distribution for abundance
+    testing without requiring arbitrary distance thresholds.
 
     '
-  cost_paid: 'Requires estimation of a 16 × 41 transition-probability matrix (or data-driven loess fit);
-    iterative reassignment and pairwise alignment computations scale with the number of unique sequences
-    and partitions; singletons are permanently excluded by design; banded-alignment and kmer-distance
-    heuristics may miss indel-rich regions.
+  cost_paid: 'Requires estimation of a 16 × 41 transition-probability matrix (or data-driven
+    loess fit); iterative reassignment and pairwise alignment computations scale with
+    the number of unique sequences and partitions; singletons are permanently excluded
+    by design; banded-alignment and kmer-distance heuristics may miss indel-rich regions.
 
     '
   preconditions:
-  - Observations carry per-position quality or confidence scores usable to parameterize the error model
-  - The error model is correctly specified for the data-generating process (platform-specific error structure)
-  - True variants of interest have abundance high enough to yield a Poisson p-value below the significance
-    threshold (i.e., not singletons)
-  - Pairwise distances between observations are computable and meaningful under the error model
+  - Observations carry per-position quality or confidence scores usable to parameterize
+    the error model
+  - The error model is correctly specified for the data-generating process (platform-specific
+    error structure)
+  - True variants of interest have abundance high enough to yield a Poisson p-value
+    below the significance threshold (i.e., not singletons)
+  - Pairwise distances between observations are computable and meaningful under the
+    error model
   failure_modes:
-  - Genuinely rare variants appearing as singletons are never promoted (p-value ≡ 1 by design)
-  - Mis-specified error model (wrong platform assumptions) leads to systematic false promotions or missed
-    variants
-  - Extreme abundance disparities (orders of magnitude) can cause some true variants to be missed, as
-    demonstrated on the Extreme mock community
-  - Indel-rich regions defeat kmer-distance and banded-alignment heuristics used for speed
+  - Genuinely rare variants appearing as singletons are never promoted (p-value ≡
+    1 by design)
+  - Mis-specified error model (wrong platform assumptions) leads to systematic false
+    promotions or missed variants
+  - Extreme abundance disparities (orders of magnitude) can cause some true variants
+    to be missed, as demonstrated on the Extreme mock community
+  - Indel-rich regions defeat kmer-distance and banded-alignment heuristics used for
+    speed
 sources:
 - id: PMC-4927377
   title: 'DADA2: High-resolution sample inference from Illumina amplicon data'
@@ -189,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

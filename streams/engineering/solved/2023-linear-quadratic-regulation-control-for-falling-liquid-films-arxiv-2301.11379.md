@@ -12,144 +12,166 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: e8504b47538d074796e57b52b5ec59b61ad41adba34a7577bb31828949be118e
-one_sentence_insight: A linear-quadratic regulator designed on a reduced-order long-wave model can be
-  applied as a real-time feedback controller to the full nonlinear Navier–Stokes free-surface system and
-  successfully stabilise a falling liquid film.
-the_trick: Linearise the reduced-order PDE around the uniform Nusselt base state, discretise to a finite
-  ODE system, and solve the continuous algebraic Riccati equation for a precomputed gain matrix K. At
-  runtime, feed the full Navier–Stokes interfacial height into u = Kh as a closed-loop feedback, bridging
-  the gap between the tractable long-wave model and the physically relevant nonlinear system.
-counterfactual: Open-loop controls computed offline from the reduced-order model initially damp the interface
-  but invariably fail over longer timescales because the Navier–Stokes solution diverges from the long-wave
-  model and the control no longer acts on the intended state. Without the feedback loop, the controller
-  is solving the wrong problem.
+one_sentence_insight: A linear-quadratic regulator designed on a reduced-order long-wave
+  model can be applied as a real-time feedback controller to the full nonlinear Navier–Stokes
+  free-surface system and successfully stabilise a falling liquid film.
+the_trick: Linearise the reduced-order PDE around the uniform Nusselt base state,
+  discretise to a finite ODE system, and solve the continuous algebraic Riccati equation
+  for a precomputed gain matrix K. At runtime, feed the full Navier–Stokes interfacial
+  height into u = Kh as a closed-loop feedback, bridging the gap between the tractable
+  long-wave model and the physically relevant nonlinear system.
+counterfactual: Open-loop controls computed offline from the reduced-order model initially
+  damp the interface but invariably fail over longer timescales because the Navier–Stokes
+  solution diverges from the long-wave model and the control no longer acts on the
+  intended state. Without the feedback loop, the controller is solving the wrong problem.
 enabling_conditions:
-- Long-wave limit (epsilon << 1) so that the reduced-order model (Benney or weighted-residual) is a valid
-  approximation of the full Navier–Stokes system
-- Perturbations remain small enough that linearisation around the uniform Nusselt base state is accurate
-- Interfacial height is measurable in real time from the full Navier–Stokes simulation to close the feedback
-  loop
-- Discrete basal actuators (blowing/suction) provide a tractable control input channel compatible with
-  the reduced-order model structure
+- Long-wave limit (epsilon << 1) so that the reduced-order model (Benney or weighted-residual)
+  is a valid approximation of the full Navier–Stokes system
+- Perturbations remain small enough that linearisation around the uniform Nusselt
+  base state is accurate
+- Interfacial height is measurable in real time from the full Navier–Stokes simulation
+  to close the feedback loop
+- Discrete basal actuators (blowing/suction) provide a tractable control input channel
+  compatible with the reduced-order model structure
 problem_structure:
-  objects: Thin liquid film height h(x,t) flowing down an inclined plane, governed by two-phase Navier–Stokes
-    equations with a free surface; reduced-order long-wave models (Benney equation, weighted-residual
-    system) providing closed flux expressions; discrete basal blowing/suction actuators f(x,t) at the
-    wall.
-  unknown: The optimal feedback gain matrix K that maps interfacial height perturbations to basal actuator
-    inputs, computed by solving the continuous algebraic Riccati equation for the reduced-order linearised
-    system.
-  constraints: The full system is a nonlinear free-surface PDE (Navier–Stokes) with moving interface and
-    multi-scale structure, intractable for direct linear control design; the reduced-order model is only
-    valid in the long-wave limit; linearisation is valid only for small perturbations around the Nusselt
-    base state.
-  objective: Minimise a quadratic cost functional penalising both state deviation from the uniform film
-    and control effort, yielding a stabilising feedback gain K = -V^{-1} Psi^T P that exponentially damps
-    interfacial perturbations in the full Navier–Stokes system.
-  regime: Long-wave thin-film regime (epsilon << 1) at moderate Reynolds numbers (e.g., Re = 5) and small
-    capillary numbers (Ca = 0.05), where the weighted-residual model remains valid and the Benney model
-    is marginally stable.
-  invariants: Mass conservation couples interfacial height to down-slope flux via h_t + q_x = f; the uniform
-    Nusselt base state (h=1, q=2/3) is the reference equilibrium; the scaling invariance of the LQR gain
-    means only the ratio beta between state and control penalty matters, not the absolute cost scale.
+  objects: Thin liquid film height h(x,t) flowing down an inclined plane, governed
+    by two-phase Navier–Stokes equations with a free surface; reduced-order long-wave
+    models (Benney equation, weighted-residual system) providing closed flux expressions;
+    discrete basal blowing/suction actuators f(x,t) at the wall.
+  unknown: The optimal feedback gain matrix K that maps interfacial height perturbations
+    to basal actuator inputs, computed by solving the continuous algebraic Riccati
+    equation for the reduced-order linearised system.
+  constraints: The full system is a nonlinear free-surface PDE (Navier–Stokes) with
+    moving interface and multi-scale structure, intractable for direct linear control
+    design; the reduced-order model is only valid in the long-wave limit; linearisation
+    is valid only for small perturbations around the Nusselt base state.
+  objective: Minimise a quadratic cost functional penalising both state deviation
+    from the uniform film and control effort, yielding a stabilising feedback gain
+    K = -V^{-1} Psi^T P that exponentially damps interfacial perturbations in the
+    full Navier–Stokes system.
+  regime: Long-wave thin-film regime (epsilon << 1) at moderate Reynolds numbers (e.g.,
+    Re = 5) and small capillary numbers (Ca = 0.05), where the weighted-residual model
+    remains valid and the Benney model is marginally stable.
+  invariants: Mass conservation couples interfacial height to down-slope flux via
+    h_t + q_x = f; the uniform Nusselt base state (h=1, q=2/3) is the reference equilibrium;
+    the scaling invariance of the LQR gain means only the ratio beta between state
+    and control penalty matters, not the absolute cost scale.
 failed_attempts:
-- approach: Open-loop (offline) controls computed from reduced-order long-wave models (Benney or weighted-residual)
-    and applied directly to the full Navier–Stokes system without feedback.
+- approach: Open-loop (offline) controls computed from reduced-order long-wave models
+    (Benney or weighted-residual) and applied directly to the full Navier–Stokes system
+    without feedback.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Open-loop controls show promising initial dampening but invariably fail over longer timescales
-    because the Navier–Stokes solution eventually diverges from the long-wave model the controller was
-    designed for, and the control action no longer affects the intended state.
+  why_it_failed: Open-loop controls show promising initial dampening but invariably
+    fail over longer timescales because the Navier–Stokes solution eventually diverges
+    from the long-wave model the controller was designed for, and the control action
+    no longer affects the intended state.
   span: s:024
-- approach: Direct application of linear control-theoretical techniques (e.g., Riccati-based synthesis)
-    to the full nonlinear Navier–Stokes free-surface system.
+- approach: Direct application of linear control-theoretical techniques (e.g., Riccati-based
+    synthesis) to the full nonlinear Navier–Stokes free-surface system.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The full Navier–Stokes system with its nonlinear free-surface boundary conditions, moving
-    interface, and multi-scale structure is intractable for direct linear control design — there is no
-    straightforward way to write it as a linear ODE system amenable to Riccati-based synthesis.
+  why_it_failed: The full Navier–Stokes system with its nonlinear free-surface boundary
+    conditions, moving interface, and multi-scale structure is intractable for direct
+    linear control design — there is no straightforward way to write it as a linear
+    ODE system amenable to Riccati-based synthesis.
   span: s:022
-- approach: LQR controls designed on the Kuramoto–Sivashinsky equation and applied to physical film flows.
+- approach: LQR controls designed on the Kuramoto–Sivashinsky equation and applied
+    to physical film flows.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Earlier work applied LQR controls to the Kuramoto–Sivashinsky equation and then to reduced
-    models, but these long-wave models remain one or more stages removed from the physical Navier–Stokes
-    system, creating a growing model-plant mismatch that degrades control performance.
+  why_it_failed: Earlier work applied LQR controls to the Kuramoto–Sivashinsky equation
+    and then to reduced models, but these long-wave models remain one or more stages
+    removed from the physical Navier–Stokes system, creating a growing model-plant
+    mismatch that degrades control performance.
   span: s:006
-- approach: Benney-model-derived LQR controls applied at higher Reynolds numbers (e.g., Re = 30).
+- approach: Benney-model-derived LQR controls applied at higher Reynolds numbers (e.g.,
+    Re = 30).
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The Benney equation itself blows up shortly after t = 2 at Re = 10, Ca = 0.05, theta
-    = pi/3, and at Re = 30 the Benney-derived controls fail to stabilise the Navier–Stokes system entirely,
-    indicating the model's validity regime is too narrow for higher Reynolds numbers.
+  why_it_failed: The Benney equation itself blows up shortly after t = 2 at Re = 10,
+    Ca = 0.05, theta = pi/3, and at Re = 30 the Benney-derived controls fail to stabilise
+    the Navier–Stokes system entirely, indicating the model's validity regime is too
+    narrow for higher Reynolds numbers.
   span: s:037
 operator_interface:
   requires:
-  - A high-dimensional nonlinear system with a known stable base state around which linearisation is valid
-  - A reduced-order model that captures dominant dynamics in a long-wave or low-dimensional limit
+  - A high-dimensional nonlinear system with a known stable base state around which
+    linearisation is valid
+  - A reduced-order model that captures dominant dynamics in a long-wave or low-dimensional
+    limit
   - A measurable output (state projection) available at runtime from the full system
   - Actuator placement and input matrix with known translational or structural symmetry
   produces:
-  - A precomputed static gain matrix that, when applied as feedback to the full nonlinear system, exponentially
-    damps perturbations from the base state
-  - A single tunable scalar ratio (state-penalty to control-penalty) governing the trade-off, with all
-    other cost scalings leaving the gain invariant
+  - A precomputed static gain matrix that, when applied as feedback to the full nonlinear
+    system, exponentially damps perturbations from the base state
+  - A single tunable scalar ratio (state-penalty to control-penalty) governing the
+    trade-off, with all other cost scalings leaving the gain invariant
   conflicts_with:
-  - Fully developed nonlinear or chaotic dynamics far from the linearisation base state
-  - Regimes where the reduced-order model itself is ill-posed or blows up before reaching steady state
-  - Systems where the dominant instability mode lies outside the reduced-order model's retained subspace
+  - Fully developed nonlinear or chaotic dynamics far from the linearisation base
+    state
+  - Regimes where the reduced-order model itself is ill-posed or blows up before reaching
+    steady state
+  - Systems where the dominant instability mode lies outside the reduced-order model's
+    retained subspace
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'Linearise a high-dimensional nonlinear dynamical system around a known base state, reduce
-    to a finite-dimensional ODE via spatial discretisation, solve the continuous algebraic Riccati equation
-    for an optimal static gain, and apply that gain as a closed-loop feedback law to the full nonlinear
-    system at every time step.
+  abstract_form: 'Linearise a high-dimensional nonlinear dynamical system around a
+    known base state, reduce to a finite-dimensional ODE via spatial discretisation,
+    solve the continuous algebraic Riccati equation for an optimal static gain, and
+    apply that gain as a closed-loop feedback law to the full nonlinear system at
+    every time step.
 
     '
-  before_state: 'A high-dimensional nonlinear PDE system with a free or moving boundary, a known uniform
-    base state, and no feedback mechanism; perturbations grow or persist without control.
+  before_state: 'A high-dimensional nonlinear PDE system with a free or moving boundary,
+    a known uniform base state, and no feedback mechanism; perturbations grow or persist
+    without control.
 
     '
-  obstacle: 'The full nonlinear system cannot be written as a finite-dimensional linear ODE amenable to
-    Riccati-based synthesis; open-loop controls designed on a reduced model diverge from the full system
-    over time because the control no longer acts on the intended state.
+  obstacle: 'The full nonlinear system cannot be written as a finite-dimensional linear
+    ODE amenable to Riccati-based synthesis; open-loop controls designed on a reduced
+    model diverge from the full system over time because the control no longer acts
+    on the intended state.
 
     '
-  transformation: '(1) Linearise the reduced-order model around the base state to obtain a linear PDE.
-    (2) Discretise spatially to yield a finite ODE system with state matrix J and input matrix Psi. (3)
-    Solve the continuous algebraic Riccati equation J''P + PJ + U - P Psi V^{-1} Psi'' P = 0 for P. (4)
-    Compute the static gain K = -V^{-1} Psi'' P. (5) At runtime, feed the full-system state projection
+  transformation: '(1) Linearise the reduced-order model around the base state to
+    obtain a linear PDE. (2) Discretise spatially to yield a finite ODE system with
+    state matrix J and input matrix Psi. (3) Solve the continuous algebraic Riccati
+    equation J''P + PJ + U - P Psi V^{-1} Psi'' P = 0 for P. (4) Compute the static
+    gain K = -V^{-1} Psi'' P. (5) At runtime, feed the full-system state projection
     into u = K h_hat as a closed-loop feedback input.
 
     '
-  invariant_exploited: 'Scale invariance of the optimal gain: multiplying the state-cost matrix by any
-    positive scalar alpha leaves K unchanged because the alpha factors cancel in K = -(alpha V)^{-1} Psi''
-    (alpha P); only the ratio between state and control penalties matters, reducing the tuning problem
-    to a single scalar.
+  invariant_exploited: 'Scale invariance of the optimal gain: multiplying the state-cost
+    matrix by any positive scalar alpha leaves K unchanged because the alpha factors
+    cancel in K = -(alpha V)^{-1} Psi'' (alpha P); only the ratio between state and
+    control penalties matters, reducing the tuning problem to a single scalar.
 
     '
-  cost_paid: 'The reduced-order model must be valid in the operating regime; linearisation restricts the
-    domain of attraction to perturbations near the base state; the Riccati solve scales with the cube
-    of the discretised state dimension; the gain is static and cannot adapt to regime changes or nonlinear
-    saturation.
+  cost_paid: 'The reduced-order model must be valid in the operating regime; linearisation
+    restricts the domain of attraction to perturbations near the base state; the Riccati
+    solve scales with the cube of the discretised state dimension; the gain is static
+    and cannot adapt to regime changes or nonlinear saturation.
 
     '
   preconditions:
-  - A known stable or metastable base state exists and perturbations are initially small relative to it
-  - A reduced-order model exists whose dominant linear stability properties match the full system in the
-    regime of interest
-  - The linearised discretised system (J, Psi) is stabilisable and detectable so that a positive-semidefinite
-    Riccati solution exists
-  - The full-system state is measurable or observable through the chosen output projection at every time
-    step
+  - A known stable or metastable base state exists and perturbations are initially
+    small relative to it
+  - A reduced-order model exists whose dominant linear stability properties match
+    the full system in the regime of interest
+  - The linearised discretised system (J, Psi) is stabilisable and detectable so that
+    a positive-semidefinite Riccati solution exists
+  - The full-system state is measurable or observable through the chosen output projection
+    at every time step
   failure_modes:
-  - The reduced-order model becomes ill-posed or blows up at higher parameter values, yielding gains that
-    do not stabilise the full system
-  - Perturbations grow beyond the linearisation radius, making the static gain ineffective or destabilising
-  - The dominant instability mode lies outside the subspace retained by the reduced-order model, so the
-    gain acts on the wrong degrees of freedom
-  - Open-loop application (without runtime feedback) inevitably fails as the full system diverges from
-    the model the controller was designed for
+  - The reduced-order model becomes ill-posed or blows up at higher parameter values,
+    yielding gains that do not stabilise the full system
+  - Perturbations grow beyond the linearisation radius, making the static gain ineffective
+    or destabilising
+  - The dominant instability mode lies outside the subspace retained by the reduced-order
+    model, so the gain acts on the wrong degrees of freedom
+  - Open-loop application (without runtime feedback) inevitably fails as the full
+    system diverges from the model the controller was designed for
 sources:
 - id: ARXIV-2301.11379
   title: Linear quadratic regulation control for falling liquid films
@@ -196,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,137 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 95d20ab6133fe1e8df1a639f0089d538dbcfab190fea4f076bce1d89e54ed48c
-one_sentence_insight: Stock expected return rises with illiquidity, and this holds both cross-sectionally
-  across stocks and over time via market-level illiquidity fluctuations.
-the_trick: Replace hard-to-obtain microstructure measures (bid-ask spreads, order-flow slopes) with a
-  single daily-data ratio—ILLIQ, the average daily ratio of absolute stock return to dollar volume—computable
-  for most stock markets over long time series. This simple proxy captures price impact per dollar traded
-  using only publicly available daily return and volume data, enabling both cross-sectional and time-series
-  tests that were previously impossible.
-counterfactual: Without this simple proxy, researchers would remain confined to intra-day transaction
-  and quote data that is largely unavailable in most markets and not available for long time periods even
-  in the U.S., making time-series tests of the illiquidity-return relationship impossible.
+one_sentence_insight: Stock expected return rises with illiquidity, and this holds
+  both cross-sectionally across stocks and over time via market-level illiquidity
+  fluctuations.
+the_trick: Replace hard-to-obtain microstructure measures (bid-ask spreads, order-flow
+  slopes) with a single daily-data ratio—ILLIQ, the average daily ratio of absolute
+  stock return to dollar volume—computable for most stock markets over long time series.
+  This simple proxy captures price impact per dollar traded using only publicly available
+  daily return and volume data, enabling both cross-sectional and time-series tests
+  that were previously impossible.
+counterfactual: Without this simple proxy, researchers would remain confined to intra-day
+  transaction and quote data that is largely unavailable in most markets and not available
+  for long time periods even in the U.S., making time-series tests of the illiquidity-return
+  relationship impossible.
 enabling_conditions:
-- Daily return and dollar volume data available for most stock markets over long time series
-- ILLIQ validated against known proxies (negatively correlated with dollar volume, market cap, price,
-  turnover)
-- Fama-MacBeth cross-sectional regression methodology providing robust coefficient estimates over 408
-  months
-- Mean-adjustment of ILLIQ to isolate within-year cross-sectional variation from year-to-year market-level
-  variation
+- Daily return and dollar volume data available for most stock markets over long time
+  series
+- ILLIQ validated against known proxies (negatively correlated with dollar volume,
+  market cap, price, turnover)
+- Fama-MacBeth cross-sectional regression methodology providing robust coefficient
+  estimates over 408 months
+- Mean-adjustment of ILLIQ to isolate within-year cross-sectional variation from year-to-year
+  market-level variation
 - Autoregressive model for expected market illiquidity enabling time-series prediction
 problem_structure:
-  objects: Daily stock returns, dollar trading volumes, and derived illiquidity ratios per stock per year;
-    market-level aggregate illiquidity (AILLIQ); stock characteristics including beta, size, dividend
-    yield, past returns, turnover, and total risk (SDRET).
-  unknown: Whether expected stock excess return is an increasing function of illiquidity, both cross-sectionally
-    (across stocks) and over time (market-level illiquidity fluctuations predicting future excess returns).
-  constraints: Only daily return and volume data available (no intra-day microstructure data for most
-    markets); NYSE stocks only to avoid NASDAQ market-maker volume distortions; stocks below $5 excluded
-    due to minimum tick noise; illiquidity measure must be computable over long time series for time-series
-    tests.
-  objective: Establish that stock expected return is positively and significantly related to illiquidity,
-    controlling for risk proxies like beta and total risk, and demonstrate this relationship holds in
-    both cross-section and time series.
-  regime: Large cross-section of NYSE stocks over 34 years (1964–1997), 408 monthly observations; annual
-    market-level aggregates for time-series analysis; daily data aggregated to annual averages.
-  invariants: ILLIQ remains positively and significant after controlling for beta, size, dividend yield,
-    past returns, dollar volume, turnover, and total risk; effect is stable across two 17-year subperiods
-    (1964–1980 and 1981–1997); illiquidity premium is distinct from risk premium.
+  objects: Daily stock returns, dollar trading volumes, and derived illiquidity ratios
+    per stock per year; market-level aggregate illiquidity (AILLIQ); stock characteristics
+    including beta, size, dividend yield, past returns, turnover, and total risk (SDRET).
+  unknown: Whether expected stock excess return is an increasing function of illiquidity,
+    both cross-sectionally (across stocks) and over time (market-level illiquidity
+    fluctuations predicting future excess returns).
+  constraints: Only daily return and volume data available (no intra-day microstructure
+    data for most markets); NYSE stocks only to avoid NASDAQ market-maker volume distortions;
+    stocks below $5 excluded due to minimum tick noise; illiquidity measure must be
+    computable over long time series for time-series tests.
+  objective: Establish that stock expected return is positively and significantly
+    related to illiquidity, controlling for risk proxies like beta and total risk,
+    and demonstrate this relationship holds in both cross-section and time series.
+  regime: Large cross-section of NYSE stocks over 34 years (1964–1997), 408 monthly
+    observations; annual market-level aggregates for time-series analysis; daily data
+    aggregated to annual averages.
+  invariants: ILLIQ remains positively and significant after controlling for beta,
+    size, dividend yield, past returns, dollar volume, turnover, and total risk; effect
+    is stable across two 17-year subperiods (1964–1980 and 1981–1997); illiquidity
+    premium is distinct from risk premium.
 failed_attempts:
-- approach: Intra-day microstructure measures (bid-ask spreads, effective spreads, price impact slopes
-    from Kyle-type models, probability of information-based trading)
+- approach: Intra-day microstructure measures (bid-ask spreads, effective spreads,
+    price impact slopes from Kyle-type models, probability of information-based trading)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These fine-grained microstructure measures require transaction-by-transaction and quote
-    data that is largely unavailable in most markets globally, and even in the U.S. such data does not
-    extend over long time periods, making time-series tests impossible.
+  why_it_failed: These fine-grained microstructure measures require transaction-by-transaction
+    and quote data that is largely unavailable in most markets globally, and even
+    in the U.S. such data does not extend over long time periods, making time-series
+    tests impossible.
   span: s:008
-- approach: Amivest liquidity ratio (sum of daily volume divided by sum of absolute return)
+- approach: Amivest liquidity ratio (sum of daily volume divided by sum of absolute
+    return)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Amivest liquidity ratio existed but lacked the intuitive interpretation of measuring
-    the average daily association between a unit of volume and the price change, making it less interpretable
-    as a direct measure of price impact per dollar traded.
+  why_it_failed: The Amivest liquidity ratio existed but lacked the intuitive interpretation
+    of measuring the average daily association between a unit of volume and the price
+    change, making it less interpretable as a direct measure of price impact per dollar
+    traded.
   span: s:011
 - approach: Cross-sectional-only tests of the Amihud-Mendelson (1986) hypothesis
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior tests examined only the cross-sectional relationship across stocks, leaving untested
-    whether over time expected market illiquidity positively affects ex ante stock excess return, and
-    stock excess return had been considered solely as compensation for risk, ignoring a potential compensation
-    component for illiquidity.
+  why_it_failed: Prior tests examined only the cross-sectional relationship across
+    stocks, leaving untested whether over time expected market illiquidity positively
+    affects ex ante stock excess return, and stock excess return had been considered
+    solely as compensation for risk, ignoring a potential compensation component for
+    illiquidity.
   span: s:004
 operator_interface:
   requires:
-  - A pair of observable daily (or periodic) quantities—one capturing magnitude of response, the other
-    capturing scale of activity—both available over a long enough time series to average
-  - The ratio of these two quantities must be monotonically related to the latent construct of interest
-    (higher ratio ⇒ higher latent illiquidity)
-  - The latent construct must vary across both entities (cross-section) and over time (time-series) to
-    enable dual testing
+  - A pair of observable daily (or periodic) quantities—one capturing magnitude of
+    response, the other capturing scale of activity—both available over a long enough
+    time series to average
+  - The ratio of these two quantities must be monotonically related to the latent
+    construct of interest (higher ratio ⇒ higher latent illiquidity)
+  - The latent construct must vary across both entities (cross-section) and over time
+    (time-series) to enable dual testing
   produces:
-  - A single scalar per entity per period that proxies a previously unobservable latent variable using
-    only routinely recorded data
-  - A testable monotone relationship between the proxy and expected return (or analogous outcome) in both
-    cross-section and time-series
+  - A single scalar per entity per period that proxies a previously unobservable latent
+    variable using only routinely recorded data
+  - A testable monotone relationship between the proxy and expected return (or analogous
+    outcome) in both cross-section and time-series
   conflicts_with:
-  - When the numerator conflates the target signal with a dominant nuisance variable (e.g., volatility
-    subsumes the ratio's information)
-  - When the denominator's recording convention differs across entities (e.g., different market microstructure
-    rules change the meaning of volume), breaking cross-entity comparability
+  - When the numerator conflates the target signal with a dominant nuisance variable
+    (e.g., volatility subsumes the ratio's information)
+  - When the denominator's recording convention differs across entities (e.g., different
+    market microstructure rules change the meaning of volume), breaking cross-entity
+    comparability
 operator_card:
   operator_class: change_of_representation
-  abstract_form: 'Replace an unobservable latent property with a computable ratio of two routinely recorded
-    quantities (absolute response magnitude to activity scale), averaged over a time window, thereby converting
-    an intractable measurement problem into a tractable scalar proxy suitable for both cross-sectional
-    and time-series regression.
+  abstract_form: 'Replace an unobservable latent property with a computable ratio
+    of two routinely recorded quantities (absolute response magnitude to activity
+    scale), averaged over a time window, thereby converting an intractable measurement
+    problem into a tractable scalar proxy suitable for both cross-sectional and time-series
+    regression.
 
     '
-  before_state: 'A latent property of each entity (e.g., friction, cost, resistance) that governs its
-    expected payoff is hypothesized but cannot be measured because the fine-grained data needed (transaction-level
-    or quote-level observations) is unavailable for most entities and over most time periods.
+  before_state: 'A latent property of each entity (e.g., friction, cost, resistance)
+    that governs its expected payoff is hypothesized but cannot be measured because
+    the fine-grained data needed (transaction-level or quote-level observations) is
+    unavailable for most entities and over most time periods.
 
     '
-  obstacle: 'The only known measures of the latent property require high-frequency, entity-specific observational
-    data that does not exist at scale or over long horizons, making any time-series test of the hypothesized
-    relationship impossible.
+  obstacle: 'The only known measures of the latent property require high-frequency,
+    entity-specific observational data that does not exist at scale or over long horizons,
+    making any time-series test of the hypothesized relationship impossible.
 
     '
-  transformation: 'Construct a daily ratio of |response| to activity-scale for each entity, average over
-    a year to obtain a single annual scalar, then mean-adjust across entities within each year to separate
-    cross-sectional variation from aggregate temporal variation; feed the scalar into a two-step procedure
-    (autoregressive expectation model, then regression on outcome).
+  transformation: 'Construct a daily ratio of |response| to activity-scale for each
+    entity, average over a year to obtain a single annual scalar, then mean-adjust
+    across entities within each year to separate cross-sectional variation from aggregate
+    temporal variation; feed the scalar into a two-step procedure (autoregressive
+    expectation model, then regression on outcome).
 
     '
-  invariant_exploited: 'The ratio |response|/activity-scale is monotonically related to the latent friction
-    under the assumption that higher friction produces larger price (or outcome) changes per unit of activity;
-    this monotone relationship is invariant to the specific scale of volume or activity level, allowing
-    entities of vastly different sizes to be compared on a common axis.
+  invariant_exploited: 'The ratio |response|/activity-scale is monotonically related
+    to the latent friction under the assumption that higher friction produces larger
+    price (or outcome) changes per unit of activity; this monotone relationship is
+    invariant to the specific scale of volume or activity level, allowing entities
+    of vastly different sizes to be compared on a common axis.
 
     '
-  cost_paid: 'The numerator conflates the target signal with return volatility (or analogous noise), so
-    the proxy is not a pure measure of the latent property; additionally, the proxy is only valid when
-    the denominator''s recording convention is uniform across entities, and the autoregressive expectation
-    model assumes naive one-step-ahead forecasting of the latent variable.
+  cost_paid: 'The numerator conflates the target signal with return volatility (or
+    analogous noise), so the proxy is not a pure measure of the latent property; additionally,
+    the proxy is only valid when the denominator''s recording convention is uniform
+    across entities, and the autoregressive expectation model assumes naive one-step-ahead
+    forecasting of the latent variable.
 
     '
   preconditions:
-  - Two observable quantities per entity per period—one proportional to response magnitude, one proportional
-    to activity scale—must be recorded uniformly across all entities
-  - The time series of the ratio must be long enough (e.g., ≥ one year of daily observations) to average
-    out transient noise
-  - A control variable for the dominant nuisance (e.g., total volatility) must be available to verify
-    the proxy is not subsumed by it
+  - Two observable quantities per entity per period—one proportional to response magnitude,
+    one proportional to activity scale—must be recorded uniformly across all entities
+  - The time series of the ratio must be long enough (e.g., ≥ one year of daily observations)
+    to average out transient noise
+  - A control variable for the dominant nuisance (e.g., total volatility) must be
+    available to verify the proxy is not subsumed by it
   failure_modes:
-  - When the denominator's meaning shifts across entities (e.g., different trading conventions), the ratio
-    loses cross-entity comparability
-  - When the numerator is dominated by a nuisance variable (e.g., extreme volatility spikes), the proxy
-    measures the nuisance rather than the latent friction
-  - When entities are too small or too thinly traded, the ratio becomes numerically unstable or undefined
-    (division by near-zero activity)
-  - When the autoregressive model for expected aggregate level is misspecified (e.g., structural breaks
-    in the latent variable), the time-series test loses power or produces spurious significance
+  - When the denominator's meaning shifts across entities (e.g., different trading
+    conventions), the ratio loses cross-entity comparability
+  - When the numerator is dominated by a nuisance variable (e.g., extreme volatility
+    spikes), the proxy measures the nuisance rather than the latent friction
+  - When entities are too small or too thinly traded, the ratio becomes numerically
+    unstable or undefined (division by near-zero activity)
+  - When the autoregressive model for expected aggregate level is misspecified (e.g.,
+    structural breaks in the latent variable), the time-series test loses power or
+    produces spurious significance
   dimension_preserving: true
   bijective: true
 sources:
@@ -189,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

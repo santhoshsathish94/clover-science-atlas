@@ -12,61 +12,72 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 5e06c2d0ef6f4a4d1894ae312c30bccd17d9f3dd5098d549241b15d9b5680afc
-one_sentence_insight: A K-clustering is provably recoverable by a density-based algorithm if and only
-  if it satisfies weak separability and local maximum separability together.
-the_trick: 'Instead of optimizing a global clustering objective, the algorithm first extracts K seeds
-  of decreasing density from a dendrogram, then greedily expands each seed by assigning unclustered points
-  to the nearest seed cluster. Recovery is guaranteed whenever two information-theoretic conditions hold:
-  weak separability (each cluster is ε-connected below the inter-cluster threshold) and local maximum
-  separability (no intra-cluster sub-region looks more separated than true cluster boundaries).'
-counterfactual: Without these two conditions, a dataset can admit multiple weakly separable K-clusterings,
-  making it impossible to guarantee recovery of the intuitively correct one using density alone. No algorithm
-  can provably succeed when sub-regions within a cluster are more separated than true inter-cluster boundaries.
+one_sentence_insight: A K-clustering is provably recoverable by a density-based algorithm
+  if and only if it satisfies weak separability and local maximum separability together.
+the_trick: 'Instead of optimizing a global clustering objective, the algorithm first
+  extracts K seeds of decreasing density from a dendrogram, then greedily expands
+  each seed by assigning unclustered points to the nearest seed cluster. Recovery
+  is guaranteed whenever two information-theoretic conditions hold: weak separability
+  (each cluster is ε-connected below the inter-cluster threshold) and local maximum
+  separability (no intra-cluster sub-region looks more separated than true cluster
+  boundaries).'
+counterfactual: Without these two conditions, a dataset can admit multiple weakly
+  separable K-clusterings, making it impossible to guarantee recovery of the intuitively
+  correct one using density alone. No algorithm can provably succeed when sub-regions
+  within a cluster are more separated than true inter-cluster boundaries.
 enabling_conditions:
-- Weak separability — each cluster is ε-connected for some ε strictly less than the minimum inter-cluster
-  ε-distance, equivalent to the clustering being a dendrogram clustering.
-- Local maximum separability — for every local maximum in the dataset, the relative separability to any
-  same-or-higher-density point within its cluster is smaller than the relative separability of any highest-density
-  point in a cluster to another cluster.
+- Weak separability — each cluster is ε-connected for some ε strictly less than the
+  minimum inter-cluster ε-distance, equivalent to the clustering being a dendrogram
+  clustering.
+- Local maximum separability — for every local maximum in the dataset, the relative
+  separability to any same-or-higher-density point within its cluster is smaller than
+  the relative separability of any highest-density point in a cluster to another cluster.
 problem_structure:
-  objects: A finite dataset X of points in a metric space, a target K-clustering C partitioning X into
-    K groups, a sparsity parameter N_p controlling local density estimation, and a unique dendrogram G
-    encoding the hierarchical ε-cluster structure of X.
-  unknown: Whether a given K-clustering C is unambiguously recoverable, and the complete clustering assignment
-    produced by the two-phase seed-and-expand algorithm.
-  constraints: Density is estimated via k-nearest-neighbor sparsity (ε_Np(x) = distance to (Np-1)th nearest
-    neighbor). Clusters may have arbitrary shapes, arbitrary density variation among and within clusters,
-    and arbitrarily many separated high-density regions. The two separability conditions must hold simultaneously
-    for guaranteed recovery.
-  objective: Prove that the two-phase density-based algorithm provably recovers C if and only if both
-    weak separability and LM-separability hold, providing an information-theoretic characterization of
-    clustering ambiguity.
-  regime: Finite-sample regime with arbitrary dimensionality, arbitrary cluster shapes, and arbitrary
-    density variation; guarantees are non-asymptotic and hold for any dataset satisfying the two conditions.
-  invariants: The dendrogram G is unique for a given dataset X and parameter N_p. The sparsity ε_Np(x)
-    of each point is determined solely by the data geometry. The relative separability A(x,y) = ε(x,y)/ε_Np(x)
-    is invariant to monotone rescaling of density.
+  objects: A finite dataset X of points in a metric space, a target K-clustering C
+    partitioning X into K groups, a sparsity parameter N_p controlling local density
+    estimation, and a unique dendrogram G encoding the hierarchical ε-cluster structure
+    of X.
+  unknown: Whether a given K-clustering C is unambiguously recoverable, and the complete
+    clustering assignment produced by the two-phase seed-and-expand algorithm.
+  constraints: Density is estimated via k-nearest-neighbor sparsity (ε_Np(x) = distance
+    to (Np-1)th nearest neighbor). Clusters may have arbitrary shapes, arbitrary density
+    variation among and within clusters, and arbitrarily many separated high-density
+    regions. The two separability conditions must hold simultaneously for guaranteed
+    recovery.
+  objective: Prove that the two-phase density-based algorithm provably recovers C
+    if and only if both weak separability and LM-separability hold, providing an information-theoretic
+    characterization of clustering ambiguity.
+  regime: Finite-sample regime with arbitrary dimensionality, arbitrary cluster shapes,
+    and arbitrary density variation; guarantees are non-asymptotic and hold for any
+    dataset satisfying the two conditions.
+  invariants: The dendrogram G is unique for a given dataset X and parameter N_p.
+    The sparsity ε_Np(x) of each point is determined solely by the data geometry.
+    The relative separability A(x,y) = ε(x,y)/ε_Np(x) is invariant to monotone rescaling
+    of density.
 failed_attempts:
 - approach: Spectral clustering (dimensionality reduction followed by K-means)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Spectral clustering performs dimensionality reduction and then runs K-means on the low-dimensional
-    representation, but most widely used density-based algorithms do not come with theoretical guarantees
-    on when a clustering is recoverable, leaving the fundamental ambiguity question unanswered.
+  why_it_failed: Spectral clustering performs dimensionality reduction and then runs
+    K-means on the low-dimensional representation, but most widely used density-based
+    algorithms do not come with theoretical guarantees on when a clustering is recoverable,
+    leaving the fundamental ambiguity question unanswered.
   span: s:010
 - approach: DBSCAN and its successors (OPTICS, HDBSCAN)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: DBSCAN was the first widely-used density-based algorithm, and subsequent methods like
-    OPTICS and HDBSCAN improved handling of varying density, but none provided recovery guarantees establishing
-    when a K-clustering is unambiguously recoverable.
+  why_it_failed: DBSCAN was the first widely-used density-based algorithm, and subsequent
+    methods like OPTICS and HDBSCAN improved handling of varying density, but none
+    provided recovery guarantees establishing when a K-clustering is unambiguously
+    recoverable.
   span: s:011
 - approach: Lambda-density level set estimation via DBSCAN
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Recent theoretical work studied λ-density level set estimation using DBSCAN, but did
-    not address the fundamental question of when a K-clustering is unambiguously recoverable, leaving
-    the information-theoretic characterization of clustering ambiguity absent.
+  why_it_failed: Recent theoretical work studied λ-density level set estimation using
+    DBSCAN, but did not address the fundamental question of when a K-clustering is
+    unambiguously recoverable, leaving the information-theoretic characterization
+    of clustering ambiguity absent.
   span: s:012
 operator_interface:
   requires:
@@ -75,70 +86,77 @@ operator_interface:
   - A chosen neighborhood parameter Np controlling local density estimation
   - Both weak separability and local-maximum separability verified on the target clustering
   produces:
-  - A K-clustering provably identical to the target whenever both separability conditions hold
+  - A K-clustering provably identical to the target whenever both separability conditions
+    hold
   - A constructive certificate (dendrogram level + seed ordering) witnessing recoverability
   conflicts_with:
-  - Datasets where intra-cluster sub-regions are more separated than inter-cluster boundaries (neither
-    condition holds)
-  - Clusterings that are weakly separable but not local-maximum separable (multiple weakly separable K-clusterings
-    exist)
-  - Clusterings that are local-maximum separable but not weakly separable (clusters overlap in the epsilon-connectivity
-    sense)
+  - Datasets where intra-cluster sub-regions are more separated than inter-cluster
+    boundaries (neither condition holds)
+  - Clusterings that are weakly separable but not local-maximum separable (multiple
+    weakly separable K-clusterings exist)
+  - Clusterings that are local-maximum separable but not weakly separable (clusters
+    overlap in the epsilon-connectivity sense)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce an ambiguous partition-recovery problem to a two-condition verification (global
-    connectivity gap + local density-ratio gap) followed by a deterministic seed-and-expand construction
-    that provably recovers the unique unambiguous partition.
+  abstract_form: 'Reduce an ambiguous partition-recovery problem to a two-condition
+    verification (global connectivity gap + local density-ratio gap) followed by a
+    deterministic seed-and-expand construction that provably recovers the unique unambiguous
+    partition.
 
     '
-  before_state: 'A finite metric space of points with an unknown target partition into K groups, where
-    multiple partitions may appear equally valid by density or connectivity heuristics, and no algorithm
-    can certify which partition is the correct one.
+  before_state: 'A finite metric space of points with an unknown target partition
+    into K groups, where multiple partitions may appear equally valid by density or
+    connectivity heuristics, and no algorithm can certify which partition is the correct
+    one.
 
     '
-  obstacle: 'The target partition is information-theoretically ambiguous: sub-regions within a single
-    group can exhibit density or connectivity profiles indistinguishable from genuine inter-group boundaries,
-    so any density-only or connectivity-only criterion may select the wrong partition or fail to certify
-    any partition.
+  obstacle: 'The target partition is information-theoretically ambiguous: sub-regions
+    within a single group can exhibit density or connectivity profiles indistinguishable
+    from genuine inter-group boundaries, so any density-only or connectivity-only
+    criterion may select the wrong partition or fail to certify any partition.
 
     '
-  transformation: '(1) Construct a hierarchical dendrogram encoding all epsilon-connected components at
-    every scale. (2) Verify weak separability: each target group is a maximal epsilon-connected set at
-    some epsilon strictly below the minimum inter-group epsilon-distance. (3) Verify local-maximum separability:
-    for every local density maximum, the worst-case relative separability to a same-or-higher-density
-    point within its group is strictly smaller than the best-case relative separability from any highest-density
-    point in one group to another group. (4) Extract K seeds of decreasing density from the dendrogram.
-    (5) Greedily assign remaining points to the nearest seed by epsilon-distance.
+  transformation: '(1) Construct a hierarchical dendrogram encoding all epsilon-connected
+    components at every scale. (2) Verify weak separability: each target group is
+    a maximal epsilon-connected set at some epsilon strictly below the minimum inter-group
+    epsilon-distance. (3) Verify local-maximum separability: for every local density
+    maximum, the worst-case relative separability to a same-or-higher-density point
+    within its group is strictly smaller than the best-case relative separability
+    from any highest-density point in one group to another group. (4) Extract K seeds
+    of decreasing density from the dendrogram. (5) Greedily assign remaining points
+    to the nearest seed by epsilon-distance.
 
     '
-  invariant_exploited: 'The strict inequality between the maximum intra-group relative separability (A^ell)
-    and the minimum inter-group relative separability creates a density-ratio gap that is invariant to
-    cluster shape, density variation, and number of sub-regions—this gap is the information-theoretic
-    certificate of unambiguity.
+  invariant_exploited: 'The strict inequality between the maximum intra-group relative
+    separability (A^ell) and the minimum inter-group relative separability creates
+    a density-ratio gap that is invariant to cluster shape, density variation, and
+    number of sub-regions—this gap is the information-theoretic certificate of unambiguity.
 
     '
-  cost_paid: 'Requires computing the full dendrogram (O(N^2 log N) or O(N^2) depending on implementation),
-    evaluating local-maximum separability across all local maxima and their same-or-higher-density neighbors,
-    and selecting the neighborhood parameter Np; the two-condition check is a verification cost, not an
-    optimization cost.
+  cost_paid: 'Requires computing the full dendrogram (O(N^2 log N) or O(N^2) depending
+    on implementation), evaluating local-maximum separability across all local maxima
+    and their same-or-higher-density neighbors, and selecting the neighborhood parameter
+    Np; the two-condition check is a verification cost, not an optimization cost.
 
     '
   preconditions:
-  - The target K-clustering satisfies weak separability (each cluster is a maximal epsilon-connected set
-    for some epsilon below the inter-cluster epsilon-distance)
-  - The target K-clustering satisfies local-maximum separability (A^ell(C) < min inter-cluster relative
-    separability from highest-density points)
-  - The neighborhood parameter Np is chosen such that local density estimates are meaningful (Np >= 2)
+  - The target K-clustering satisfies weak separability (each cluster is a maximal
+    epsilon-connected set for some epsilon below the inter-cluster epsilon-distance)
+  - The target K-clustering satisfies local-maximum separability (A^ell(C) < min inter-cluster
+    relative separability from highest-density points)
+  - The neighborhood parameter Np is chosen such that local density estimates are
+    meaningful (Np >= 2)
   - The number of clusters K is known a priori
   failure_modes:
-  - When neither weak nor local-maximum separability holds, the dataset has genuinely ambiguous structure
-    and no algorithm can provably recover any particular partition
-  - When weak separability holds but local-maximum separability fails, multiple weakly separable K-clusterings
-    exist and the algorithm cannot distinguish the intuitively correct one
-  - When local-maximum separability holds but weak separability fails (overlapping clusters), the standard
-    seed-and-expand construction does not apply without modification
-  - When Np is poorly chosen, local density estimates become degenerate and the separability conditions
-    may be vacuously satisfied or violated
+  - When neither weak nor local-maximum separability holds, the dataset has genuinely
+    ambiguous structure and no algorithm can provably recover any particular partition
+  - When weak separability holds but local-maximum separability fails, multiple weakly
+    separable K-clusterings exist and the algorithm cannot distinguish the intuitively
+    correct one
+  - When local-maximum separability holds but weak separability fails (overlapping
+    clusters), the standard seed-and-expand construction does not apply without modification
+  - When Np is poorly chosen, local density estimates become degenerate and the separability
+    conditions may be vacuously satisfied or violated
 sources:
 - id: ARXIV-2501.13093
   title: Guaranteed Recovery of Unambiguous Clusters
@@ -184,6 +202,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

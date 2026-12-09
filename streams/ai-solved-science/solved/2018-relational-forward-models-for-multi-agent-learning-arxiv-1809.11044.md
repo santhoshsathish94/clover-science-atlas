@@ -12,124 +12,145 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: b9dd478cb4e2fd4a62abbfac37e82a715aab6b8b2bad033a9e3311a92e32e7b3
-one_sentence_insight: Stacking a Graph Network encoder, a GraphGRU, and a Graph Network decoder lets a
-  model predict multi-agent futures while exposing interpretable relational structure.
-the_trick: Apply relational reasoning twice—once in a Graph Network encoder that processes the environment
-  graph, and again in a Graph Network decoder—sandwiching a GraphGRU recurrent block in between so that
-  temporal memory is stored over graph structure (vertices, edges, globals) rather than flat vectors.
-  This lets the model build and refine memories of relations between entities across time steps, not just
-  their instantaneous states.
-counterfactual: Without the graph structure, a flat vector-based MLP+LSTM model that discards all relational
-  topology performed worst across all three environments, confirming that relations between entities—rather
-  than entity states alone—carry most of the predictive power in multi-agent settings.
+one_sentence_insight: Stacking a Graph Network encoder, a GraphGRU, and a Graph Network
+  decoder lets a model predict multi-agent futures while exposing interpretable relational
+  structure.
+the_trick: Apply relational reasoning twice—once in a Graph Network encoder that processes
+  the environment graph, and again in a Graph Network decoder—sandwiching a GraphGRU
+  recurrent block in between so that temporal memory is stored over graph structure
+  (vertices, edges, globals) rather than flat vectors. This lets the model build and
+  refine memories of relations between entities across time steps, not just their
+  instantaneous states.
+counterfactual: Without the graph structure, a flat vector-based MLP+LSTM model that
+  discards all relational topology performed worst across all three environments,
+  confirming that relations between entities—rather than entity states alone—carry
+  most of the predictive power in multi-agent settings.
 enabling_conditions:
-- The environment graph (vertices for agents and entities, edges connecting them) is known a priori and
-  can be constructed from the observation space.
-- Supervised trajectories (500,000 episodes) are available to train the model via cross-entropy minimization.
-- Entity attributes (position, type, state, last action) are available as vertex features for the Graph
-  Network pipeline.
+- The environment graph (vertices for agents and entities, edges connecting them)
+  is known a priori and can be constructed from the observation space.
+- Supervised trajectories (500,000 episodes) are available to train the model via
+  cross-entropy minimization.
+- Entity attributes (position, type, state, last action) are available as vertex features
+  for the Graph Network pipeline.
 problem_structure:
-  objects: A dynamic attributed graph whose vertices represent agents and environmental entities (apples,
-    stags, coins, tiles) and whose edges encode pairwise interactions; each vertex carries a feature vector
-    (position, type, state, last action) and each edge carries a message vector updated by learned MLPs.
-  unknown: The forward dynamics map from the current graph state (vertex and edge attributes) to each
-    agent's next action, plus a persistent hidden state graph that evolves over time.
-  constraints: The graph topology is fixed and known; agents act simultaneously; the model must process
-    variable numbers of entities per episode; predictions are discrete action distributions trained via
-    cross-entropy loss.
-  objective: Minimize cross-entropy between predicted and ground-truth agent actions over 500,000 supervised
-    episodes, while producing intermediate edge and vertex representations that are interpretable as relational
-    influence signals.
-  regime: Finite-horizon, multi-agent, partially observable stochastic environments with a small fixed
-    set of entity types and moderate agent counts (2–4 agents, up to ~10 entities per scene).
-  invariants: The set of entity types and the graph connectivity pattern (which entities connect to which
-    agents) remain constant within an environment; the number of GRU hidden dimensions and MLP widths
-    are fixed across time steps within a single environment instance.
+  objects: A dynamic attributed graph whose vertices represent agents and environmental
+    entities (apples, stags, coins, tiles) and whose edges encode pairwise interactions;
+    each vertex carries a feature vector (position, type, state, last action) and
+    each edge carries a message vector updated by learned MLPs.
+  unknown: The forward dynamics map from the current graph state (vertex and edge
+    attributes) to each agent's next action, plus a persistent hidden state graph
+    that evolves over time.
+  constraints: The graph topology is fixed and known; agents act simultaneously; the
+    model must process variable numbers of entities per episode; predictions are discrete
+    action distributions trained via cross-entropy loss.
+  objective: Minimize cross-entropy between predicted and ground-truth agent actions
+    over 500,000 supervised episodes, while producing intermediate edge and vertex
+    representations that are interpretable as relational influence signals.
+  regime: Finite-horizon, multi-agent, partially observable stochastic environments
+    with a small fixed set of entity types and moderate agent counts (2–4 agents,
+    up to ~10 entities per scene).
+  invariants: The set of entity types and the graph connectivity pattern (which entities
+    connect to which agents) remain constant within an environment; the number of
+    GRU hidden dimensions and MLP widths are fixed across time steps within a single
+    environment instance.
 failed_attempts:
 - approach: Neural Relational Inference (NRI)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: NRI estimates graph connectivity from trajectories via an auto-encoder, which works when
-    relations are obvious from the start but fails when the importance of certain relations is revealed
-    only over time; it underperformed RFM by a substantial margin on the Coin Game and Stag Hunt environments.
+  why_it_failed: NRI estimates graph connectivity from trajectories via an auto-encoder,
+    which works when relations are obvious from the start but fails when the importance
+    of certain relations is revealed only over time; it underperformed RFM by a substantial
+    margin on the Coin Game and Stag Hunt environments.
   span: s:028
 - approach: Vertex Attention Interaction Networks (VAIN)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: VAIN uses a restricted attention form for edge updates, which underperformed RFM on Stag
-    Hunt, indicating that distributed interaction representations (full edge feature vectors) are superior
-    to simple scalar attention weights for capturing multi-agent influence.
+  why_it_failed: VAIN uses a restricted attention form for edge updates, which underperformed
+    RFM on Stag Hunt, indicating that distributed interaction representations (full
+    edge feature vectors) are superior to simple scalar attention weights for capturing
+    multi-agent influence.
   span: s:028
 - approach: Flat vector-based MLP+LSTM baseline
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Flattening all entity states into a single vector destroys all relational structure between
-    entities, causing the model to perform worst across all three environments and confirming that inter-entity
-    relations carry most of the predictive power.
+  why_it_failed: Flattening all entity states into a single vector destroys all relational
+    structure between entities, causing the model to perform worst across all three
+    environments and confirming that inter-entity relations carry most of the predictive
+    power.
   span: s:017
 operator_interface:
   requires:
-  - Input environment must be representable as a known graph with typed vertices (entities/agents) and
-    edges (interactions)
-  - Relational structure (which entities interact) must be given a priori or inferable from the environment
-    specification
-  - Supervised trajectory data (input state → target action/next-state) must be available for training
+  - Input environment must be representable as a known graph with typed vertices (entities/agents)
+    and edges (interactions)
+  - Relational structure (which entities interact) must be given a priori or inferable
+    from the environment specification
+  - Supervised trajectory data (input state → target action/next-state) must be available
+    for training
   produces:
   - Per-agent action predictions conditioned on full relational context
   - Interpretable edge-message norms that rank entity influence on each agent
-  - Augmented observation vectors (original obs + predicted others' behavior) for downstream policy learning
+  - Augmented observation vectors (original obs + predicted others' behavior) for
+    downstream policy learning
   conflicts_with:
-  - Environments where the interaction graph is unknown or must be inferred from trajectories (use amortized
-    inference instead)
-  - Environments where relational structure is negligible and flat-vector representations suffice
+  - Environments where the interaction graph is unknown or must be inferred from trajectories
+    (use amortized inference instead)
+  - Environments where relational structure is negligible and flat-vector representations
+    suffice
 operator_card:
   operator_class: equivariant_message_passing
-  abstract_form: 'Encode a known interaction graph via message-passing MLPs, maintain a recurrent state
-    graph across time steps, then decode per-node predictions—so that temporal memory is stored in relational
-    (edge) structure rather than in flat node vectors.
+  abstract_form: 'Encode a known interaction graph via message-passing MLPs, maintain
+    a recurrent state graph across time steps, then decode per-node predictions—so
+    that temporal memory is stored in relational (edge) structure rather than in flat
+    node vectors.
 
     '
-  before_state: 'A multi-agent system at time t described as a graph G_t = (V_t, E_t) with per-node attributes
-    (state, type, last action) and per-edge attributes (interaction features), plus a persistent hidden
-    state graph H_{t-1} from the previous step.
+  before_state: 'A multi-agent system at time t described as a graph G_t = (V_t, E_t)
+    with per-node attributes (state, type, last action) and per-edge attributes (interaction
+    features), plus a persistent hidden state graph H_{t-1} from the previous step.
 
     '
-  obstacle: 'Flattening entity states into a single vector destroys the relational structure that carries
-    most predictive power; prior static-relation inference (auto-encoder over trajectories) fails when
-    the importance of certain relations emerges only over time, and restricted attention forms underperform
-    distributed interaction representations.
+  obstacle: 'Flattening entity states into a single vector destroys the relational
+    structure that carries most predictive power; prior static-relation inference
+    (auto-encoder over trajectories) fails when the importance of certain relations
+    emerges only over time, and restricted attention forms underperform distributed
+    interaction representations.
 
     '
-  transformation: '(1) GN encoder: iteratively update edges as φ^e(e_k, v_{r_k}, v_{s_k}, u), aggregate
-    incoming edge messages to update vertices, aggregate all to update globals. (2) GraphGRU: apply GRU
-    gating functions independently to each graph component (edges, vertices, globals) to fuse the encoded
-    graph with the persistent state graph, building temporal memory of relations. (3) GN decoder: mirror
-    the encoder to map the recurrent state graph to per-node predictions.
+  transformation: '(1) GN encoder: iteratively update edges as φ^e(e_k, v_{r_k}, v_{s_k},
+    u), aggregate incoming edge messages to update vertices, aggregate all to update
+    globals. (2) GraphGRU: apply GRU gating functions independently to each graph
+    component (edges, vertices, globals) to fuse the encoded graph with the persistent
+    state graph, building temporal memory of relations. (3) GN decoder: mirror the
+    encoder to map the recurrent state graph to per-node predictions.
 
     '
-  invariant_exploited: 'Permutation equivariance of the GN update-aggregate pipeline: the model''s predictions
-    are invariant to node/edge indexing, so the same learned functions generalize across graph sizes and
-    entity orderings without re-parameterization.
+  invariant_exploited: 'Permutation equivariance of the GN update-aggregate pipeline:
+    the model''s predictions are invariant to node/edge indexing, so the same learned
+    functions generalize across graph sizes and entity orderings without re-parameterization.
 
     '
-  cost_paid: 'Requires a known interaction graph a priori (no graph inference); three stacked GN blocks
-    plus GraphGRU increase parameter count and training time relative to flat MLP+LSTM; supervised training
-    on large trajectory datasets (500k episodes, 1M gradient steps) is needed.
+  cost_paid: 'Requires a known interaction graph a priori (no graph inference); three
+    stacked GN blocks plus GraphGRU increase parameter count and training time relative
+    to flat MLP+LSTM; supervised training on large trajectory datasets (500k episodes,
+    1M gradient steps) is needed.
 
     '
   preconditions:
-  - The environment's interaction topology is known or can be specified as a graph before training
-  - Sufficient supervised trajectory data exists to train the encoder-recurrent-decoder pipeline
+  - The environment's interaction topology is known or can be specified as a graph
+    before training
+  - Sufficient supervised trajectory data exists to train the encoder-recurrent-decoder
+    pipeline
   - Entity and edge attribute spaces are fixed-dimensional and typed
   failure_modes:
-  - When the interaction graph is unknown and must be inferred from trajectories, the a priori graph assumption
-    breaks and a graph-inference method (e.g., amortized variational inference over edges) is required
-    instead
-  - When the graph structure is pruned or altered at inference time relative to training distribution,
-    the model suffers distribution shift in relational context (demonstrated by the return-prediction
-    experiment requiring balanced training with and without teammate edges)
-  - When relational structure is negligible (e.g., fully independent agents), the graph overhead provides
-    no benefit over flat representations
+  - When the interaction graph is unknown and must be inferred from trajectories,
+    the a priori graph assumption breaks and a graph-inference method (e.g., amortized
+    variational inference over edges) is required instead
+  - When the graph structure is pruned or altered at inference time relative to training
+    distribution, the model suffers distribution shift in relational context (demonstrated
+    by the return-prediction experiment requiring balanced training with and without
+    teammate edges)
+  - When relational structure is negligible (e.g., fully independent agents), the
+    graph overhead provides no benefit over flat representations
 sources:
 - id: ARXIV-1809.11044
   title: Relational Forward Models for Multi-Agent Learning
@@ -177,6 +198,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

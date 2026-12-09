@@ -12,146 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8912430ef846daee9c0f14a5a3fa8352425bbcc8885d2325b9f28b76f37c2e39
-one_sentence_insight: A semiconductor nanowire with spin-orbit coupling, a Zeeman field, and proximity-induced
-  s-wave superconductivity hosts Majorana zero modes at domain walls of the topological phase boundary
-  B² = Δ² + μ².
-the_trick: Rather than requiring exotic p-wave pairing or fractional quantum Hall geometries, the authors
-  show that three experimentally accessible knobs—magnetic field B, superconducting proximity gap Δ, and
-  chemical potential μ—combine in a semiconductor nanowire to produce a helical liquid whose topological
-  phase boundary B² = Δ² + μ² supports Majorana zero modes at any spatial interface where the condition
-  is crossed. Crucially, μ can be tuned locally by micron-scale gate electrodes, giving direct electrostatic
-  control over where Majorana states appear and disappear.
-counterfactual: Without spin-orbit coupling, the Zeeman field merely shifts two spin-degenerate parabolic
-  bands without producing a helical liquid, and proximity-induced s-wave pairing alone opens only a trivial
-  superconducting gap with no protected zero-energy bound state at any interface.
+one_sentence_insight: A semiconductor nanowire with spin-orbit coupling, a Zeeman
+  field, and proximity-induced s-wave superconductivity hosts Majorana zero modes
+  at domain walls of the topological phase boundary B² = Δ² + μ².
+the_trick: Rather than requiring exotic p-wave pairing or fractional quantum Hall
+  geometries, the authors show that three experimentally accessible knobs—magnetic
+  field B, superconducting proximity gap Δ, and chemical potential μ—combine in a
+  semiconductor nanowire to produce a helical liquid whose topological phase boundary
+  B² = Δ² + μ² supports Majorana zero modes at any spatial interface where the condition
+  is crossed. Crucially, μ can be tuned locally by micron-scale gate electrodes, giving
+  direct electrostatic control over where Majorana states appear and disappear.
+counterfactual: Without spin-orbit coupling, the Zeeman field merely shifts two spin-degenerate
+  parabolic bands without producing a helical liquid, and proximity-induced s-wave
+  pairing alone opens only a trivial superconducting gap with no protected zero-energy
+  bound state at any interface.
 enabling_conditions:
-- Strong spin-orbit coupling (e.g., InAs or InSb nanowires with λ_SO ~ 100 nm, Δ_SO ~ 250 μV)
-- Zeeman field exceeding the superconducting proximity gap (B > Δ), achievable with modest fields in high
-  g-factor materials
-- Proximity-induced s-wave superconducting gap Δ ≠ 0 to open the outer Fermi-point gap E₁ and eliminate
-  gapless high-momentum excitations
-- Chemical potential μ tunable below √(B² − Δ²) via local gate electrodes to stay in the topological phase
-- Sufficient spatial separation L between domain walls so that Majorana overlap splitting ~ exp(−(B−Δ)L/u)
-  is exponentially small
+- Strong spin-orbit coupling (e.g., InAs or InSb nanowires with λ_SO ~ 100 nm, Δ_SO
+  ~ 250 μV)
+- Zeeman field exceeding the superconducting proximity gap (B > Δ), achievable with
+  modest fields in high g-factor materials
+- Proximity-induced s-wave superconducting gap Δ ≠ 0 to open the outer Fermi-point
+  gap E₁ and eliminate gapless high-momentum excitations
+- Chemical potential μ tunable below √(B² − Δ²) via local gate electrodes to stay
+  in the topological phase
+- Sufficient spatial separation L between domain walls so that Majorana overlap splitting
+  ~ exp(−(B−Δ)L/u) is exponentially small
 problem_structure:
-  objects: One-dimensional spinful electron system described by a Hamiltonian in combined spin (σ) and
-    particle-hole (τ) space, with spin-orbit coupling u, Zeeman field B, proximity-induced s-wave pairing
-    Δ, and chemical potential μ.
-  unknown: The topological phase boundary in parameter space (B, Δ, μ) and the spatial location and wave
-    function of zero-energy Majorana bound states at domain walls.
-  constraints: The wire must have strong spin-orbit coupling to form a helical liquid; the outer Fermi-point
-    gap E₁ must remain open (Δ ≠ 0) to eliminate trivial gapless excitations; the chemical potential must
-    remain below √(B² − Δ²) to stay in the topological phase; Majorana wave function extent ~ u/b limits
-    minimum qubit separation.
-  objective: Identify the topological quantum phase transition surface B² = Δ² + μ², prove the existence
-    of a zero-energy self-conjugate Majorana mode (γ = γ†) at domain walls, and demonstrate local gate
-    control over Majorana position.
-  regime: One-dimensional, low-energy linearized regime near p = 0 in a semiconductor nanowire; effective-mass
-    approximation with strong spin-orbit coupling; proximity-induced pairing regime where Δ is induced
-    rather than intrinsic.
-  invariants: The Majorana operator satisfies γ = γ† (self-conjugacy); the topological invariant (parity
-    of Fermi-point crossings) changes across B² = Δ² + μ²; the zero-energy mode is protected as long as
-    the bulk gap E₀ or E₁ remains open.
+  objects: One-dimensional spinful electron system described by a Hamiltonian in combined
+    spin (σ) and particle-hole (τ) space, with spin-orbit coupling u, Zeeman field
+    B, proximity-induced s-wave pairing Δ, and chemical potential μ.
+  unknown: The topological phase boundary in parameter space (B, Δ, μ) and the spatial
+    location and wave function of zero-energy Majorana bound states at domain walls.
+  constraints: The wire must have strong spin-orbit coupling to form a helical liquid;
+    the outer Fermi-point gap E₁ must remain open (Δ ≠ 0) to eliminate trivial gapless
+    excitations; the chemical potential must remain below √(B² − Δ²) to stay in the
+    topological phase; Majorana wave function extent ~ u/b limits minimum qubit separation.
+  objective: Identify the topological quantum phase transition surface B² = Δ² + μ²,
+    prove the existence of a zero-energy self-conjugate Majorana mode (γ = γ†) at
+    domain walls, and demonstrate local gate control over Majorana position.
+  regime: One-dimensional, low-energy linearized regime near p = 0 in a semiconductor
+    nanowire; effective-mass approximation with strong spin-orbit coupling; proximity-induced
+    pairing regime where Δ is induced rather than intrinsic.
+  invariants: The Majorana operator satisfies γ = γ† (self-conjugacy); the topological
+    invariant (parity of Fermi-point crossings) changes across B² = Δ² + μ²; the zero-energy
+    mode is protected as long as the bulk gap E₀ or E₁ remains open.
 failed_attempts:
 - approach: Fractional quantum Hall states at filling factor ν = 5/2
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The ν = 5/2 fractional quantum Hall state requires extreme material quality, ultra-low
-    temperatures, and precise fabrication precision, making experimental realization and manipulation
-    of Majorana states extremely challenging.
+  why_it_failed: The ν = 5/2 fractional quantum Hall state requires extreme material
+    quality, ultra-low temperatures, and precise fabrication precision, making experimental
+    realization and manipulation of Majorana states extremely challenging.
   span: s:003
 - approach: Intrinsic p-wave superconductors
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Intrinsic p-wave superconductivity had never been unambiguously identified in any material,
-    so proposals relying on it lacked a concrete solid-state platform for creating and controlling Majorana
-    bound states.
+  why_it_failed: Intrinsic p-wave superconductivity had never been unambiguously identified
+    in any material, so proposals relying on it lacked a concrete solid-state platform
+    for creating and controlling Majorana bound states.
   span: s:003
-- approach: Surfaces of three-dimensional topological insulators near superconductors or helical edge
-    modes of 2D topological insulators near ferromagnets and superconductors
+- approach: Surfaces of three-dimensional topological insulators near superconductors
+    or helical edge modes of 2D topological insulators near ferromagnets and superconductors
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These complex multi-terminal heterostructures combining topological insulator surfaces
-    with magnetic insulators and superconductors demanded fabrication precision and material quality that
-    made experimental verification extremely difficult, and lacked simple local electrostatic control
-    over Majorana state position.
+  why_it_failed: These complex multi-terminal heterostructures combining topological
+    insulator surfaces with magnetic insulators and superconductors demanded fabrication
+    precision and material quality that made experimental verification extremely difficult,
+    and lacked simple local electrostatic control over Majorana state position.
   span: s:003
 operator_interface:
   requires:
-  - A one-dimensional single-channel conductor with strong spin-orbit coupling (Rashba or Dresselhaus)
+  - A one-dimensional single-channel conductor with strong spin-orbit coupling (Rashba
+    or Dresselhaus)
   - An externally tunable Zeeman field perpendicular to the spin-orbit axis
   - Proximity-induced s-wave pairing gap from a contiguous conventional superconductor
   - Gate-accessible chemical potential allowing sub-gap tuning
   produces:
-  - A topological phase diagram with a critical surface B^2 = Delta^2 + mu^2 separating trivial from topological
-    superconducting phases
-  - Zero-energy Majorana bound states localized at spatial domain walls where the critical surface is
-    crossed
-  - A gate-tunable protocol for creating, moving, and annihilating individual Majorana modes via local
-    chemical potential variation
+  - A topological phase diagram with a critical surface B^2 = Delta^2 + mu^2 separating
+    trivial from topological superconducting phases
+  - Zero-energy Majorana bound states localized at spatial domain walls where the
+    critical surface is crossed
+  - A gate-tunable protocol for creating, moving, and annihilating individual Majorana
+    modes via local chemical potential variation
   conflicts_with:
   - Spin-orbit coupling too weak relative to other energy scales (u << Delta, B)
-  - Zeeman field below critical threshold B < sqrt(Delta^2 + mu^2) everywhere (trivial phase)
-  - Chemical potential exceeding sqrt(B^2 - Delta^2) in the topological region (gap reopens trivially)
-  - Domain walls spaced closer than the Majorana localization length u/b (exponential wavefunction overlap
-    destroys isolation)
+  - Zeeman field below critical threshold B < sqrt(Delta^2 + mu^2) everywhere (trivial
+    phase)
+  - Chemical potential exceeding sqrt(B^2 - Delta^2) in the topological region (gap
+    reopens trivially)
+  - Domain walls spaced closer than the Majorana localization length u/b (exponential
+    wavefunction overlap destroys isolation)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A three-parameter (Zeeman field, pairing gap, chemical potential) one-dimensional fermionic
-    system with spin-orbit coupling is reduced to a single topological phase boundary condition; crossing
-    this boundary in any one parameter while holding the others fixed creates a domain wall that traps
-    a self-conjugate zero-energy excitation, unifying three distinct experimental tuning knobs into one
-    unified topological switching interface.
+  abstract_form: 'A three-parameter (Zeeman field, pairing gap, chemical potential)
+    one-dimensional fermionic system with spin-orbit coupling is reduced to a single
+    topological phase boundary condition; crossing this boundary in any one parameter
+    while holding the others fixed creates a domain wall that traps a self-conjugate
+    zero-energy excitation, unifying three distinct experimental tuning knobs into
+    one unified topological switching interface.
 
     '
-  before_state: 'A one-dimensional fermion channel with spin-orbit coupling, an external Zeeman field,
-    and proximity-induced pairing, all three parameters in a regime where the excitation spectrum is fully
-    gapped and topologically trivial (no zero-energy bound states at any interface).
+  before_state: 'A one-dimensional fermion channel with spin-orbit coupling, an external
+    Zeeman field, and proximity-induced pairing, all three parameters in a regime
+    where the excitation spectrum is fully gapped and topologically trivial (no zero-energy
+    bound states at any interface).
 
     '
-  obstacle: 'Prior routes to zero-energy self-conjugate excitations required intrinsically exotic pairing
-    symmetry, complex multi-material heterostructures, or fractional quantum Hall geometries—none of which
-    offered local electrostatic control or standard fabrication compatibility.
+  obstacle: 'Prior routes to zero-energy self-conjugate excitations required intrinsically
+    exotic pairing symmetry, complex multi-material heterostructures, or fractional
+    quantum Hall geometries—none of which offered local electrostatic control or standard
+    fabrication compatibility.
 
     '
-  transformation: 'Diagonalize the combined spin-particle-hole Hamiltonian to identify the dispersion
-    gap E_0 = sqrt(B^2 - Delta^2 - mu^2) at zero momentum; recognize that E_0 closes exactly at B^2 =
-    Delta^2 + mu^2, defining a codimension-one critical surface in parameter space; linearize near the
-    gap-closing point to obtain a harmonic-oscillator effective potential whose ground state is a zero-energy
-    self-conjugate mode; then reduce the three-parameter topological condition to a single-knob switching
-    protocol by holding two parameters fixed and varying the third (most conveniently the chemical potential
-    via gate electrodes) across its critical value.
+  transformation: 'Diagonalize the combined spin-particle-hole Hamiltonian to identify
+    the dispersion gap E_0 = sqrt(B^2 - Delta^2 - mu^2) at zero momentum; recognize
+    that E_0 closes exactly at B^2 = Delta^2 + mu^2, defining a codimension-one critical
+    surface in parameter space; linearize near the gap-closing point to obtain a harmonic-oscillator
+    effective potential whose ground state is a zero-energy self-conjugate mode; then
+    reduce the three-parameter topological condition to a single-knob switching protocol
+    by holding two parameters fixed and varying the third (most conveniently the chemical
+    potential via gate electrodes) across its critical value.
 
     '
-  invariant_exploited: 'Particle-hole symmetry of the Bogoliubov-de Gennes spectrum guarantees that any
-    zero-energy eigenstate is automatically self-conjugate (gamma = gamma^dagger); the spin-momentum locking
-    enforced by spin-orbit coupling combined with Zeeman splitting removes spin degeneracy at the band
-    crossing, leaving a single helical channel whose topology is characterized by a Z2 invariant that
+  invariant_exploited: 'Particle-hole symmetry of the Bogoliubov-de Gennes spectrum
+    guarantees that any zero-energy eigenstate is automatically self-conjugate (gamma
+    = gamma^dagger); the spin-momentum locking enforced by spin-orbit coupling combined
+    with Zeeman splitting removes spin degeneracy at the band crossing, leaving a
+    single helical channel whose topology is characterized by a Z2 invariant that
     flips across the critical surface.
 
     '
-  cost_paid: 'The Majorana localization length is u/b (spin-orbit velocity over domain-wall gradient rate),
-    so closely spaced domain walls incur an exponentially small energy splitting ~exp(-bL/u) that limits
-    qubit addressability; additionally, the proximity-induced gap Delta is typically much smaller than
-    bare semiconductor gaps, constraining the maximum operating temperature to sub-Kelvin regimes.
+  cost_paid: 'The Majorana localization length is u/b (spin-orbit velocity over domain-wall
+    gradient rate), so closely spaced domain walls incur an exponentially small energy
+    splitting ~exp(-bL/u) that limits qubit addressability; additionally, the proximity-induced
+    gap Delta is typically much smaller than bare semiconductor gaps, constraining
+    the maximum operating temperature to sub-Kelvin regimes.
 
     '
   preconditions:
-  - Spin-orbit coupling strength u must be large relative to the superconducting gap Delta and thermal
-    energy kT
-  - Zeeman field must exceed the proximity gap (B > Delta) to access the topological phase at mu = 0
-  - The superconducting gap E_1 at finite momentum must remain open (Delta != 0) to eliminate gapless
-    high-momentum excitations
+  - Spin-orbit coupling strength u must be large relative to the superconducting gap
+    Delta and thermal energy kT
+  - Zeeman field must exceed the proximity gap (B > Delta) to access the topological
+    phase at mu = 0
+  - The superconducting gap E_1 at finite momentum must remain open (Delta != 0) to
+    eliminate gapless high-momentum excitations
   - Single-channel occupancy (one subband) to avoid trivially degenerate helical channels
   failure_modes:
-  - If spin-orbit coupling is too weak, the Zeeman field merely shifts two spin-degenerate parabolic bands
-    without producing a helical liquid, and no topological phase exists
-  - If the chemical potential is tuned above sqrt(B^2 - Delta^2) in the topological region, the gap reopens
-    in the trivial phase and the Majorana state is destroyed
-  - If domain walls are spaced within a few localization lengths, Majorana wavefunctions overlap and the
-    exponentially small splitting undermines topological protection
-  - If disorder or inhomogeneity in any of the three parameters creates additional gap closings, spurious
-    zero-energy states proliferate and obscure the intended Majorana mode
+  - If spin-orbit coupling is too weak, the Zeeman field merely shifts two spin-degenerate
+    parabolic bands without producing a helical liquid, and no topological phase exists
+  - If the chemical potential is tuned above sqrt(B^2 - Delta^2) in the topological
+    region, the gap reopens in the trivial phase and the Majorana state is destroyed
+  - If domain walls are spaced within a few localization lengths, Majorana wavefunctions
+    overlap and the exponentially small splitting undermines topological protection
+  - If disorder or inhomogeneity in any of the three parameters creates additional
+    gap closings, spurious zero-energy states proliferate and obscure the intended
+    Majorana mode
 sources:
 - id: ARXIV-1003.1145
   title: Helical Liquids and Majorana Bound States in Quantum Wires
@@ -200,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

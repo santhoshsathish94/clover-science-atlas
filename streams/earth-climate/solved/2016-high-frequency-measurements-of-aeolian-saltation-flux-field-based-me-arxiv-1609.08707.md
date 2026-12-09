@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1609.08707
 kind: solved_problem
-title: 'High-frequency measurements of aeolian saltation flux: Field-based methodology and applications'
+title: 'High-frequency measurements of aeolian saltation flux: Field-based methodology
+  and applications'
 year: 2016
 streams:
 - earth-climate
@@ -12,140 +13,164 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f3f329e220c27a0d22789cc2bbaa6365a64d7aa0c2f8bf45dbde69035d8693ba
-one_sentence_insight: Aeolian saltation models fail in the field because no instrument could simultaneously
-  deliver high temporal resolution and absolute mass flux calibration.
-the_trick: Fit exponential curves to vertical profiles of low-frequency trap mass fluxes, extrapolate
-  those fits to the heights of high-frequency optical sensors, and divide by concurrent mean count rates
-  to derive empirical calibration factors. These factors convert relative optical counts into absolute
-  mass fluxes, bridging the temporal-resolution gap between slow traps and fast sensors.
-counterfactual: Without the calibration bridge, high-frequency optical sensors produce only internally
-  relative count rates that cannot be converted to physically meaningful absolute mass fluxes, leaving
-  a critical gap between model predictions and field measurements.
+one_sentence_insight: Aeolian saltation models fail in the field because no instrument
+  could simultaneously deliver high temporal resolution and absolute mass flux calibration.
+the_trick: Fit exponential curves to vertical profiles of low-frequency trap mass
+  fluxes, extrapolate those fits to the heights of high-frequency optical sensors,
+  and divide by concurrent mean count rates to derive empirical calibration factors.
+  These factors convert relative optical counts into absolute mass fluxes, bridging
+  the temporal-resolution gap between slow traps and fast sensors.
+counterfactual: Without the calibration bridge, high-frequency optical sensors produce
+  only internally relative count rates that cannot be converted to physically meaningful
+  absolute mass fluxes, leaving a critical gap between model predictions and field
+  measurements.
 enabling_conditions:
-- Co-located low-frequency BSNE traps and high-frequency Wenglor optical sensors operating concurrently
-  at the same field site
-- Exponential vertical flux profile model validated to substantially outperform power-law fits (reduced
-  chi-squared of 1.1 versus 64.9)
-- Linear response assumption between sensor-detected particle counts and saltation flux, supported by
-  experimental evidence for Wenglor sensors
-- Co-located downward-facing laser distance sensors to track bed elevation changes and maintain absolute
-  sensor height accuracy
+- Co-located low-frequency BSNE traps and high-frequency Wenglor optical sensors operating
+  concurrently at the same field site
+- Exponential vertical flux profile model validated to substantially outperform power-law
+  fits (reduced chi-squared of 1.1 versus 64.9)
+- Linear response assumption between sensor-detected particle counts and saltation
+  flux, supported by experimental evidence for Wenglor sensors
+- Co-located downward-facing laser distance sensors to track bed elevation changes
+  and maintain absolute sensor height accuracy
 - At least three operational Wenglor sensors to enable saltation flux profile fitting
 problem_structure:
-  objects: Vertical profiles of horizontal saltation mass flux q(z) measured by discrete traps at fixed
-    heights, high-frequency optical particle count time series at sensor heights, and bed elevation tracked
-    by laser distance sensors.
-  unknown: Empirical calibration factors C(z') that convert high-frequency relative optical count rates
-    into absolute saltation mass flux (kg/m²/s) at each sensor height.
-  constraints: Low-frequency traps resolve flux only at minute-to-day intervals; high-frequency sensors
-    resolve at 25 Hz but output only relative counts; sensor heights shift with bed elevation; fewer than
-    three operational sensors prevent profile fitting; sensors below 1.8 cm are excluded due to bed-migration
-    uncertainty.
-  objective: Derive calibration factors that minimize the discrepancy between extrapolated low-frequency
-    exponential flux profiles and concurrent high-frequency count rates, enabling absolute mass flux estimation
-    at turbulent temporal scales.
-  regime: Field-scale aeolian saltation under turbulent wind forcing, with grain sizes around 0.5–0.6
-    mm modal diameter, across coastal and inland sites with varying grain-size distributions.
-  invariants: The exponential decay shape of the vertical saltation flux profile (characterized by e-folding
-    height z_l) is robust across sites and saltation intensities; the linear response of Wenglor sensors
-    to particle passage is an invariant sensor property.
+  objects: Vertical profiles of horizontal saltation mass flux q(z) measured by discrete
+    traps at fixed heights, high-frequency optical particle count time series at sensor
+    heights, and bed elevation tracked by laser distance sensors.
+  unknown: Empirical calibration factors C(z') that convert high-frequency relative
+    optical count rates into absolute saltation mass flux (kg/m²/s) at each sensor
+    height.
+  constraints: Low-frequency traps resolve flux only at minute-to-day intervals; high-frequency
+    sensors resolve at 25 Hz but output only relative counts; sensor heights shift
+    with bed elevation; fewer than three operational sensors prevent profile fitting;
+    sensors below 1.8 cm are excluded due to bed-migration uncertainty.
+  objective: Derive calibration factors that minimize the discrepancy between extrapolated
+    low-frequency exponential flux profiles and concurrent high-frequency count rates,
+    enabling absolute mass flux estimation at turbulent temporal scales.
+  regime: Field-scale aeolian saltation under turbulent wind forcing, with grain sizes
+    around 0.5–0.6 mm modal diameter, across coastal and inland sites with varying
+    grain-size distributions.
+  invariants: The exponential decay shape of the vertical saltation flux profile (characterized
+    by e-folding height z_l) is robust across sites and saltation intensities; the
+    linear response of Wenglor sensors to particle passage is an invariant sensor
+    property.
 failed_attempts:
 - approach: Low-frequency BSNE saltation traps as sole measurement method
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: BSNE traps sample at intervals of roughly one minute or longer, which is far too slow
-    to resolve the turbulent wind fluctuations that govern saltation dynamics at the temporal scales models
-    need.
+  why_it_failed: BSNE traps sample at intervals of roughly one minute or longer, which
+    is far too slow to resolve the turbulent wind fluctuations that govern saltation
+    dynamics at the temporal scales models need.
   span: s:006
 - approach: High-frequency Wenglor optical particle counters used without calibration
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: HF optical sensors record at 25 Hz and capture individual saltator passages, but they
-    produce data in counts per second that are only internally relative and cannot be converted to physically
-    meaningful absolute mass fluxes without an external calibration.
+  why_it_failed: HF optical sensors record at 25 Hz and capture individual saltator
+    passages, but they produce data in counts per second that are only internally
+    relative and cannot be converted to physically meaningful absolute mass fluxes
+    without an external calibration.
   span: s:007
 - approach: Barchyn et al. (2014a) grain-size-based count-to-flux conversion
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The method depended on grain-size measurements taken at HF sensor heights, adding complexity
-    and uncertainty to what should be a straightforward conversion from counts to mass flux.
+  why_it_failed: The method depended on grain-size measurements taken at HF sensor
+    heights, adding complexity and uncertainty to what should be a straightforward
+    conversion from counts to mass flux.
   span: s:037
 - approach: Power-law fits to vertical saltation flux profiles
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Power-law fits to vertical flux profiles yielded substantially higher reduced chi-squared
-    values (64.9) compared to exponential fits (1.1) across all three field sites, indicating the power-law
-    functional form cannot capture the true profile shape.
+  why_it_failed: Power-law fits to vertical flux profiles yielded substantially higher
+    reduced chi-squared values (64.9) compared to exponential fits (1.1) across all
+    three field sites, indicating the power-law functional form cannot capture the
+    true profile shape.
   span: s:030
 operator_interface:
   requires:
-  - A low-frequency instrument yielding absolute mass fluxes at discrete heights (slow but accurate)
-  - A high-frequency instrument yielding relative counts at one or more heights (fast but uncalibrated)
+  - A low-frequency instrument yielding absolute mass fluxes at discrete heights (slow
+    but accurate)
+  - A high-frequency instrument yielding relative counts at one or more heights (fast
+    but uncalibrated)
   - Co-located deployment of both instruments over a shared calibration interval
-  - A parametric vertical profile model (exponential) that fits the low-frequency data with acceptable
-    residual
+  - A parametric vertical profile model (exponential) that fits the low-frequency
+    data with acceptable residual
   produces:
-  - Calibration factors mapping high-frequency relative counts to absolute mass flux at each sensor height
-  - High-temporal-resolution absolute mass flux time series derived from previously relative-only data
+  - Calibration factors mapping high-frequency relative counts to absolute mass flux
+    at each sensor height
+  - High-temporal-resolution absolute mass flux time series derived from previously
+    relative-only data
   conflicts_with:
-  - Fewer than three high-frequency sensors operational (insufficient for profile fitting)
+  - Fewer than three high-frequency sensors operational (insufficient for profile
+    fitting)
   - Sensor height below minimum threshold where bed-elevation drift dominates uncertainty
   - Non-linear sensor response to particle flux (violates proportionality assumption)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a two-instrument calibration problem to a single-ratio computation by fitting
-    a parametric profile to the accurate-but-slow instrument''s vertical measurements, extrapolating that
-    profile to the fast-but-relative instrument''s height, and taking the ratio of extrapolated flux to
-    observed count rate as a calibration factor.
+  abstract_form: 'Reduce a two-instrument calibration problem to a single-ratio computation
+    by fitting a parametric profile to the accurate-but-slow instrument''s vertical
+    measurements, extrapolating that profile to the fast-but-relative instrument''s
+    height, and taking the ratio of extrapolated flux to observed count rate as a
+    calibration factor.
 
     '
-  before_state: 'Two measurement modalities coexist but are disconnected: a slow instrument provides absolute
-    values at discrete points with no temporal resolution at fast scales, while a fast instrument provides
-    high-resolution relative counts with no absolute scale. No mapping between the two exists.
+  before_state: 'Two measurement modalities coexist but are disconnected: a slow instrument
+    provides absolute values at discrete points with no temporal resolution at fast
+    scales, while a fast instrument provides high-resolution relative counts with
+    no absolute scale. No mapping between the two exists.
 
     '
-  obstacle: 'The fast instrument''s output is only internally relative (counts per second) and cannot
-    be converted to absolute physical quantities by first principles alone; the slow instrument cannot
-    resolve the fast-scale dynamics of interest. Neither instrument alone closes the measurement gap.
+  obstacle: 'The fast instrument''s output is only internally relative (counts per
+    second) and cannot be converted to absolute physical quantities by first principles
+    alone; the slow instrument cannot resolve the fast-scale dynamics of interest.
+    Neither instrument alone closes the measurement gap.
 
     '
-  transformation: '(1) Fit a parametric exponential profile q(z) = q₀ exp(−z/z_l) to the slow instrument''s
-    vertical flux measurements via iterative convergence of effective heights and e-folding length. (2)
-    Extrapolate the fitted profile to the fast instrument''s height to predict expected flux. (3) Compute
-    the calibration factor as the ratio of extrapolated flux to time-averaged fast-instrument count rate
-    over the same interval. (4) Apply the factor to convert all future fast-instrument counts into absolute
-    flux.
+  transformation: '(1) Fit a parametric exponential profile q(z) = q₀ exp(−z/z_l)
+    to the slow instrument''s vertical flux measurements via iterative convergence
+    of effective heights and e-folding length. (2) Extrapolate the fitted profile
+    to the fast instrument''s height to predict expected flux. (3) Compute the calibration
+    factor as the ratio of extrapolated flux to time-averaged fast-instrument count
+    rate over the same interval. (4) Apply the factor to convert all future fast-instrument
+    counts into absolute flux.
 
     '
-  invariant_exploited: 'The vertical saltation flux profile follows an exponential decay in height, which
-    is empirically validated (reduced χ² ≈ 1.1 vs ≈ 65 for power-law alternatives) and physically motivated
-    by the balance of turbulent lift and gravitational settling. This exponential invariance permits reliable
-    extrapolation between instrument heights.
+  invariant_exploited: 'The vertical saltation flux profile follows an exponential
+    decay in height, which is empirically validated (reduced χ² ≈ 1.1 vs ≈ 65 for
+    power-law alternatives) and physically motivated by the balance of turbulent lift
+    and gravitational settling. This exponential invariance permits reliable extrapolation
+    between instrument heights.
 
     '
-  cost_paid: 'Requires concurrent operation of both instruments over a calibration interval; calibration
-    factors drift over time due to sensor degradation (dust, condensation, alignment changes), demanding
-    periodic re-calibration; assumes linear sensor response which may not hold under all environmental
-    conditions.
+  cost_paid: 'Requires concurrent operation of both instruments over a calibration
+    interval; calibration factors drift over time due to sensor degradation (dust,
+    condensation, alignment changes), demanding periodic re-calibration; assumes linear
+    sensor response which may not hold under all environmental conditions.
 
     '
   preconditions:
   - At least three fast-instrument sensors at distinct heights remain operational
-  - Slow-instrument measurements span a sufficient vertical range to constrain the exponential fit
-  - Sensor heights are tracked against bed-elevation changes to maintain absolute height accuracy
+  - Slow-instrument measurements span a sufficient vertical range to constrain the
+    exponential fit
+  - Sensor heights are tracked against bed-elevation changes to maintain absolute
+    height accuracy
   - Both instruments operate concurrently over a shared calibration interval
-  - Sensor response to particle flux is linear (proportionality between counts and mass)
+  - Sensor response to particle flux is linear (proportionality between counts and
+    mass)
   failure_modes:
   - Fewer than three fast sensors operational — profile fitting becomes underdetermined
-  - Sensor height drops below minimum threshold — bed-elevation drift makes height uncertainty too large
-  - Non-linear sensor response — calibration factor becomes flux-dependent and invalid at other flux levels
-  - Calibration interval too short or unrepresentative — calibration factor does not generalize across
-    flux regimes
-  - Exponential profile model inappropriate for the actual flux distribution — extrapolation to sensor
-    height is biased
+  - Sensor height drops below minimum threshold — bed-elevation drift makes height
+    uncertainty too large
+  - Non-linear sensor response — calibration factor becomes flux-dependent and invalid
+    at other flux levels
+  - Calibration interval too short or unrepresentative — calibration factor does not
+    generalize across flux regimes
+  - Exponential profile model inappropriate for the actual flux distribution — extrapolation
+    to sensor height is biased
 sources:
 - id: ARXIV-1609.08707
-  title: 'High-frequency measurements of aeolian saltation flux: Field-based methodology and applications'
+  title: 'High-frequency measurements of aeolian saltation flux: Field-based methodology
+    and applications'
   url: https://arxiv.org/abs/1609.08707
 solves:
 - P-high-frequency-measurements-of-aeolian-saltation-flux-fi
@@ -188,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

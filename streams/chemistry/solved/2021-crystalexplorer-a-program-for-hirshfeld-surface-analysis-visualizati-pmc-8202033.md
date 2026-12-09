@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-8202033
 kind: solved_problem
-title: 'CrystalExplorer: a program for Hirshfeld surface analysis, visualization and quantitative analysis
-  of molecular crystals'
+title: 'CrystalExplorer: a program for Hirshfeld surface analysis, visualization and
+  quantitative analysis of molecular crystals'
 year: 2021
 streams:
 - chemistry
@@ -13,139 +13,159 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: f568b8d2ee390c12b775ec3c3efdbf467e866f93d02503ba11270843c21b4b83
-one_sentence_insight: CrystalExplorer partitions a molecular crystal into smooth, non-overlapping molecular
-  regions via the Hirshfeld surface, then maps scalar properties and interaction energies onto that surface
-  to give a unified quantitative picture of intermolecular binding.
-the_trick: A weight function built from tabulated spherical atomic electron densities defines a 0.5 isosurface
-  (the Hirshfeld surface) that cleanly separates each molecule from its neighbours without overlap. On
-  this single surface, geometric contact distances, quantum-mechanical properties, and pairwise interaction
-  energies can all be computed and visualized together, linking structure to energetics in one coherent
-  pipeline.
-counterfactual: Without the Hirshfeld partitioning, there is no smooth, well-defined boundary on which
-  to decorate intermolecular contacts, decompose fingerprint plots by atom type, or compute pairwise interaction
-  energies in a spatially resolved way across the crystal. Simple van der Waals surfaces overlap between
-  neighbouring molecules, making it impossible to assign contact area unambiguously.
+one_sentence_insight: CrystalExplorer partitions a molecular crystal into smooth,
+  non-overlapping molecular regions via the Hirshfeld surface, then maps scalar properties
+  and interaction energies onto that surface to give a unified quantitative picture
+  of intermolecular binding.
+the_trick: A weight function built from tabulated spherical atomic electron densities
+  defines a 0.5 isosurface (the Hirshfeld surface) that cleanly separates each molecule
+  from its neighbours without overlap. On this single surface, geometric contact distances,
+  quantum-mechanical properties, and pairwise interaction energies can all be computed
+  and visualized together, linking structure to energetics in one coherent pipeline.
+counterfactual: Without the Hirshfeld partitioning, there is no smooth, well-defined
+  boundary on which to decorate intermolecular contacts, decompose fingerprint plots
+  by atom type, or compute pairwise interaction energies in a spatially resolved way
+  across the crystal. Simple van der Waals surfaces overlap between neighbouring molecules,
+  making it impossible to assign contact area unambiguously.
 enabling_conditions:
-- Tabulated spherical atomic electron densities available as exponential-type basis set expansions for
-  promolecule and procrystal construction
+- Tabulated spherical atomic electron densities available as exponential-type basis
+  set expansions for promolecule and procrystal construction
 - Crystal structure input via CIF files with symmetry operations for cluster generation
-- Quantum-chemistry back ends (Gaussian, NWChem, Tonto) integrated for wavefunction-based property calculation
-- Four-term interaction-energy decomposition model with empirically calibrated scale factors (electrostatic,
-  polarization, dispersion, exchange-repulsion)
+- Quantum-chemistry back ends (Gaussian, NWChem, Tonto) integrated for wavefunction-based
+  property calculation
+- Four-term interaction-energy decomposition model with empirically calibrated scale
+  factors (electrostatic, polarization, dispersion, exchange-repulsion)
 problem_structure:
-  objects: Molecular crystal described by a CIF file; each molecule is a set of atoms with tabulated spherical
-    electron densities; intermolecular contacts are pairs of surface points on neighbouring molecules;
-    interaction energies are pairwise sums of four physical terms.
-  unknown: The shape and scalar-property distribution of each molecule's boundary surface (Hirshfeld surface),
-    the contact-distance map (d_i, d_e, d_norm), fingerprint decomposition percentages by atom type, and
-    pairwise interaction energies decomposed into electrostatic, polarization, dispersion, and exchange-repulsion
-    contributions.
-  constraints: The Hirshfeld weight function must partition space into non-overlapping regions summing
-    to unity; the surface is a 0.5 isosurface of that weight function; interaction-energy decomposition
-    assumes pairwise additivity and isotropic atomic polarizability; scale factors are fixed per model
-    and calibrated against periodic DFT benchmarks.
-  objective: Produce a unified, quantitative, and visualizable description of intermolecular binding in
-    a molecular crystal — from geometric contact mapping through energy decomposition to cooperative energy-framework
-    visualization — accessible on a standard desktop.
-  regime: Molecular crystals at ambient conditions; pairwise-additive intermolecular interactions; spherical
-    promolecule approximation for electron density partitioning; finite molecular clusters or supercell
-    slabs extracted via crystallographic symmetry.
-  invariants: The Hirshfeld weight function integrates to unity over all space; the 0.5 isosurface is
-    unique for a given promolecule/procrystal pair; d_norm sign (negative for close contact, positive
-    for long contact) is invariant under coordinate transformations; interaction-energy decomposition
-    terms sum to the total pairwise energy by construction.
+  objects: Molecular crystal described by a CIF file; each molecule is a set of atoms
+    with tabulated spherical electron densities; intermolecular contacts are pairs
+    of surface points on neighbouring molecules; interaction energies are pairwise
+    sums of four physical terms.
+  unknown: The shape and scalar-property distribution of each molecule's boundary
+    surface (Hirshfeld surface), the contact-distance map (d_i, d_e, d_norm), fingerprint
+    decomposition percentages by atom type, and pairwise interaction energies decomposed
+    into electrostatic, polarization, dispersion, and exchange-repulsion contributions.
+  constraints: The Hirshfeld weight function must partition space into non-overlapping
+    regions summing to unity; the surface is a 0.5 isosurface of that weight function;
+    interaction-energy decomposition assumes pairwise additivity and isotropic atomic
+    polarizability; scale factors are fixed per model and calibrated against periodic
+    DFT benchmarks.
+  objective: Produce a unified, quantitative, and visualizable description of intermolecular
+    binding in a molecular crystal — from geometric contact mapping through energy
+    decomposition to cooperative energy-framework visualization — accessible on a
+    standard desktop.
+  regime: Molecular crystals at ambient conditions; pairwise-additive intermolecular
+    interactions; spherical promolecule approximation for electron density partitioning;
+    finite molecular clusters or supercell slabs extracted via crystallographic symmetry.
+  invariants: The Hirshfeld weight function integrates to unity over all space; the
+    0.5 isosurface is unique for a given promolecule/procrystal pair; d_norm sign
+    (negative for close contact, positive for long contact) is invariant under coordinate
+    transformations; interaction-energy decomposition terms sum to the total pairwise
+    energy by construction.
 failed_attempts:
 - approach: Simple van der Waals surfaces for molecular boundary definition
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Van der Waals surfaces overlap between neighbouring molecules, making it impossible to
-    assign contact area unambiguously to a single molecule, so no clean partition of crystal space into
-    molecular entities existed for quantitative surface analysis.
+  why_it_failed: Van der Waals surfaces overlap between neighbouring molecules, making
+    it impossible to assign contact area unambiguously to a single molecule, so no
+    clean partition of crystal space into molecular entities existed for quantitative
+    surface analysis.
   span: s:009
-- approach: Isolated computation of individual quantities (surface geometry, QM properties, interaction
-    energies) without integration
+- approach: Isolated computation of individual quantities (surface geometry, QM properties,
+    interaction energies) without integration
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Researchers could compute individual quantities in isolation but could not link surface
-    geometry to interaction energies or visualize cooperative effects across the crystal, because no unified
-    computational pipeline connected CIF input through surface geometry, fingerprint decomposition, and
-    energy-framework visualization.
+  why_it_failed: Researchers could compute individual quantities in isolation but
+    could not link surface geometry to interaction energies or visualize cooperative
+    effects across the crystal, because no unified computational pipeline connected
+    CIF input through surface geometry, fingerprint decomposition, and energy-framework
+    visualization.
   span: s:018
-- approach: Manual integration of tabulated atomic wavefunctions, quantum-chemistry back ends, and energy-decomposition
-    models without a coherent program
+- approach: Manual integration of tabulated atomic wavefunctions, quantum-chemistry
+    back ends, and energy-decomposition models without a coherent program
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Turning the Hirshfeld partitioning into a practical tool required integrating tabulated
-    atomic wavefunctions, quantum-chemistry back ends, and energy-decomposition models into one coherent
-    program; without these integrations the individual pieces existed but could not be combined into a
-    single workflow.
+  why_it_failed: Turning the Hirshfeld partitioning into a practical tool required
+    integrating tabulated atomic wavefunctions, quantum-chemistry back ends, and energy-decomposition
+    models into one coherent program; without these integrations the individual pieces
+    existed but could not be combined into a single workflow.
   span: s:010
 operator_interface:
   requires:
-  - Crystal structure as periodic coordinate file with assigned atom types and symmetry operations
+  - Crystal structure as periodic coordinate file with assigned atom types and symmetry
+    operations
   - Tabulated spherical atomic electron density basis functions for promolecule construction
   - Nearest-neighbour cluster or supercell defined via symmetry or ghost-atom expansion
   produces:
-  - Smooth non-overlapping molecular boundary surface with per-point scalar geometric and quantum-mechanical
-    properties
-  - Two-dimensional contact fingerprint decomposable by atom-type pair with percentage area contributions
-  - Pairwise interaction energies decomposed into four scaled physical terms visualizable as energy frameworks
+  - Smooth non-overlapping molecular boundary surface with per-point scalar geometric
+    and quantum-mechanical properties
+  - Two-dimensional contact fingerprint decomposable by atom-type pair with percentage
+    area contributions
+  - Pairwise interaction energies decomposed into four scaled physical terms visualizable
+    as energy frameworks
   conflicts_with:
-  - Systems where aspherical electron density deformation dominates the partition boundary (spherical
-    promolecule assumption breaks)
-  - Systems where many-body polarization or cooperative effects exceed pairwise additivity assumption
+  - Systems where aspherical electron density deformation dominates the partition
+    boundary (spherical promolecule assumption breaks)
+  - Systems where many-body polarization or cooperative effects exceed pairwise additivity
+    assumption
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A continuous weight function derived from two superimposed density fields defines a
-    0.5 isosurface that partitions overlapping spatial domains into non-overlapping per-entity regions,
-    reducing heterogeneous geometric, scalar-property, and energy-decomposition analyses to a single shared
-    surface representation.
+  abstract_form: 'A continuous weight function derived from two superimposed density
+    fields defines a 0.5 isosurface that partitions overlapping spatial domains into
+    non-overlapping per-entity regions, reducing heterogeneous geometric, scalar-property,
+    and energy-decomposition analyses to a single shared surface representation.
 
     '
-  before_state: 'A set of spatially interpenetrating entities in a periodic domain, each with associated
-    scalar fields (density, potential, energy), but no unambiguous boundary on which to assign contact
-    area, integrate properties, or decompose pairwise interactions.
+  before_state: 'A set of spatially interpenetrating entities in a periodic domain,
+    each with associated scalar fields (density, potential, energy), but no unambiguous
+    boundary on which to assign contact area, integrate properties, or decompose pairwise
+    interactions.
 
     '
-  obstacle: 'Simple geometric boundaries (e.g., van der Waals surfaces) overlap between neighbouring entities,
-    making it impossible to assign contact area or integrate per-entity properties without double-counting
-    or gaps.
+  obstacle: 'Simple geometric boundaries (e.g., van der Waals surfaces) overlap between
+    neighbouring entities, making it impossible to assign contact area or integrate
+    per-entity properties without double-counting or gaps.
 
     '
-  transformation: 'Construct a weight function w(r) = rho_promolecule(r) / rho_procrystal(r) from two
-    superimposed spherically-symmetric density fields; extract its 0.5 isosurface as the partition boundary;
-    map all scalar properties and pairwise interaction energies onto this shared surface, then project
-    onto a 2D contact fingerprint by recording (d_i, d_e) at each surface point.
+  transformation: 'Construct a weight function w(r) = rho_promolecule(r) / rho_procrystal(r)
+    from two superimposed spherically-symmetric density fields; extract its 0.5 isosurface
+    as the partition boundary; map all scalar properties and pairwise interaction
+    energies onto this shared surface, then project onto a 2D contact fingerprint
+    by recording (d_i, d_e) at each surface point.
 
     '
-  invariant_exploited: 'The ratio of two positive scalar fields evaluated at the same point yields a continuous
-    function whose 0.5 level set is guaranteed to be a closed, non-self-intersecting surface that partitions
-    space without overlap, provided both densities are positive everywhere.
+  invariant_exploited: 'The ratio of two positive scalar fields evaluated at the same
+    point yields a continuous function whose 0.5 level set is guaranteed to be a closed,
+    non-self-intersecting surface that partitions space without overlap, provided
+    both densities are positive everywhere.
 
     '
-  cost_paid: 'Spherical approximation of atomic electron densities neglects aspherical deformation density
-    unless external quantum-mechanical wavefunctions are invoked; pairwise energy decomposition assumes
-    additivity and isotropic polarizability, missing many-body polarization; fixed empirical scale factors
-    per energy term introduce model-dependent systematic error.
+  cost_paid: 'Spherical approximation of atomic electron densities neglects aspherical
+    deformation density unless external quantum-mechanical wavefunctions are invoked;
+    pairwise energy decomposition assumes additivity and isotropic polarizability,
+    missing many-body polarization; fixed empirical scale factors per energy term
+    introduce model-dependent systematic error.
 
     '
   preconditions:
-  - Atomic electron densities must be representable as superpositions of tabulated spherically-symmetric
-    basis functions
-  - Entities must be chemically distinct (non-zero density ratio everywhere) so the 0.5 isosurface is
-    well-defined
-  - A finite cluster or periodic supercell must be specified to capture all relevant inter-entity contacts
+  - Atomic electron densities must be representable as superpositions of tabulated
+    spherically-symmetric basis functions
+  - Entities must be chemically distinct (non-zero density ratio everywhere) so the
+    0.5 isosurface is well-defined
+  - A finite cluster or periodic supercell must be specified to capture all relevant
+    inter-entity contacts
   failure_modes:
-  - When two entities have nearly identical promolecule/procrystal density ratios (e.g., same-element
-    contacts at similar distances), the isosurface becomes ill-conditioned and contact assignment is ambiguous
-  - Many-body cooperative effects (three-body dispersion, charge transfer) are invisible to pairwise decomposition
-    and can lead to incorrect energy-framework rankings
-  - Highly aspherical electron densities (e.g., transition-metal complexes, lone-pair-dominated systems)
-    are poorly captured by the spherical promolecule, distorting the partition boundary
+  - When two entities have nearly identical promolecule/procrystal density ratios
+    (e.g., same-element contacts at similar distances), the isosurface becomes ill-conditioned
+    and contact assignment is ambiguous
+  - Many-body cooperative effects (three-body dispersion, charge transfer) are invisible
+    to pairwise decomposition and can lead to incorrect energy-framework rankings
+  - Highly aspherical electron densities (e.g., transition-metal complexes, lone-pair-dominated
+    systems) are poorly captured by the spherical promolecule, distorting the partition
+    boundary
 sources:
 - id: PMC-8202033
-  title: 'CrystalExplorer: a program for Hirshfeld surface analysis, visualization and quantitative analysis
-    of molecular crystals'
+  title: 'CrystalExplorer: a program for Hirshfeld surface analysis, visualization
+    and quantitative analysis of molecular crystals'
   url: https://doi.org/10.1107/s1600576721002910
 solves:
 - P-crystalexplorer-a-program-for-hirshfeld-surface-analysis
@@ -188,6 +208,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

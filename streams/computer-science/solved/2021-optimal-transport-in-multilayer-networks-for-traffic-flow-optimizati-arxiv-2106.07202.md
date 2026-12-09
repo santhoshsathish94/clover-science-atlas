@@ -12,121 +12,140 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: b63145aa43ef90caff8518baece380bfd67621ad1ec31b8f7ff9ddafed67fa0d
-one_sentence_insight: A conductivity-dynamics feedback loop on an augmented multilayer graph finds optimal
-  passenger flows by minimizing a layer-weighted cost with per-layer congestion exponents.
-the_trick: Replace the two-tensor multilayer adjacency with a single augmented adjacency matrix by introducing
-  auxiliary super nodes that star-connect all layer-instances of a shared station, collapsing inter-layer
-  edges into intra-layer edges so the entire problem reduces to one linear Kirchhoff solve per iteration.
-  Layer-specific congestion exponents β_α then tune flux consolidation or spreading independently per
-  transport mode, which a single shared exponent cannot do.
-counterfactual: Without per-layer β_α, all layers share one cost function, forcing either shortest-path
-  behaviour or uniform congestion sensitivity, which misrepresents real multimodal networks where rail
-  is congestion-insensitive but road has wider coverage. Without the super-node trick, inter-layer switching
-  at shared stations remains a combinatorial assignment problem rather than a single linear solve.
+one_sentence_insight: A conductivity-dynamics feedback loop on an augmented multilayer
+  graph finds optimal passenger flows by minimizing a layer-weighted cost with per-layer
+  congestion exponents.
+the_trick: Replace the two-tensor multilayer adjacency with a single augmented adjacency
+  matrix by introducing auxiliary super nodes that star-connect all layer-instances
+  of a shared station, collapsing inter-layer edges into intra-layer edges so the
+  entire problem reduces to one linear Kirchhoff solve per iteration. Layer-specific
+  congestion exponents β_α then tune flux consolidation or spreading independently
+  per transport mode, which a single shared exponent cannot do.
+counterfactual: Without per-layer β_α, all layers share one cost function, forcing
+  either shortest-path behaviour or uniform congestion sensitivity, which misrepresents
+  real multimodal networks where rail is congestion-insensitive but road has wider
+  coverage. Without the super-node trick, inter-layer switching at shared stations
+  remains a combinatorial assignment problem rather than a single linear solve.
 enabling_conditions:
-- Each layer has its own topology, edge weights, and congestion-sensitivity exponent β_α ∈ (0,2)
-- Shared stations across layers are identified and can be replaced by auxiliary super nodes
+- Each layer has its own topology, edge weights, and congestion-sensitivity exponent
+  β_α ∈ (0,2)
+- Shared stations across layers are identified and can be replaced by auxiliary super
+  nodes
 - Flux follows a pressure-driven linear constitutive law F_e = (μ_e / ℓ_e)(p_u − p_v)
-- Layer weight w_α ∈ [0,1] scales edge lengths to encode different travel speeds per mode
-- The conductivity dynamics ṁ_e has a computable fixed point that corresponds to a stationary point of
-  J_β
+- Layer weight w_α ∈ [0,1] scales edge lengths to encode different travel speeds per
+  mode
+- The conductivity dynamics ṁ_e has a computable fixed point that corresponds to a
+  stationary point of J_β
 problem_structure:
-  objects: A multilayer directed graph with L layers, each layer α having its own node set, edge set E_α,
-    edge lengths ℓ_e, and congestion exponent β_α. Shared stations across layers are augmented with auxiliary
-    super nodes connected by star-shaped inter-super edges, yielding a single adjacency matrix A of size
-    N = N₀ + N_super.
-  unknown: The optimal flux distribution F_e for each edge e across all layers, equivalently the stationary
-    conductivities μ_e that minimize the multilayer cost J_β.
-  constraints: 'Kirchhoff''s current law must hold at every node for each passenger type a: Σ_e B_ve F_e^a
-    = S_v^a. Conductivities must remain positive. The cost J_β is not strictly convex, so multiple initializations
-    are needed to avoid local optima.'
-  objective: Minimize the layer-weighted cost J_β = Σ_α Σ_{e∈E_α} ℓ_e ‖F_e‖₂^{Γ(β_α)} where Γ(β_α) = 2(2−β_α)/(3−β_α),
-    which interpolates between shortest-path (β→1) and congestion-spreading (β→0) regimes per layer.
-  regime: Finite multilayer networks with moderate to large edge counts (thousands of edges per layer),
-    multiple passenger types, and a small number of inter-layer coupling layers (typically 2–3 transport
-    modes).
-  invariants: 'Total flux conservation: for each passenger type a, inflow equals outflow at every non-source,
-    non-sink node. The stationary point of the conductivity dynamics preserves the total cost J_β at convergence.
-    The super-node construction preserves the original multilayer connectivity structure.'
+  objects: A multilayer directed graph with L layers, each layer α having its own
+    node set, edge set E_α, edge lengths ℓ_e, and congestion exponent β_α. Shared
+    stations across layers are augmented with auxiliary super nodes connected by star-shaped
+    inter-super edges, yielding a single adjacency matrix A of size N = N₀ + N_super.
+  unknown: The optimal flux distribution F_e for each edge e across all layers, equivalently
+    the stationary conductivities μ_e that minimize the multilayer cost J_β.
+  constraints: 'Kirchhoff''s current law must hold at every node for each passenger
+    type a: Σ_e B_ve F_e^a = S_v^a. Conductivities must remain positive. The cost
+    J_β is not strictly convex, so multiple initializations are needed to avoid local
+    optima.'
+  objective: Minimize the layer-weighted cost J_β = Σ_α Σ_{e∈E_α} ℓ_e ‖F_e‖₂^{Γ(β_α)}
+    where Γ(β_α) = 2(2−β_α)/(3−β_α), which interpolates between shortest-path (β→1)
+    and congestion-spreading (β→0) regimes per layer.
+  regime: Finite multilayer networks with moderate to large edge counts (thousands
+    of edges per layer), multiple passenger types, and a small number of inter-layer
+    coupling layers (typically 2–3 transport modes).
+  invariants: 'Total flux conservation: for each passenger type a, inflow equals outflow
+    at every non-source, non-sink node. The stationary point of the conductivity dynamics
+    preserves the total cost J_β at convergence. The super-node construction preserves
+    the original multilayer connectivity structure.'
 failed_attempts:
 - approach: Shortest-path minimization on multilayer networks
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Shortest-path methods assume all layers share the same cost function, which is unrealistic
-    because rail networks are less sensitive to congestion while road networks have wider coverage, and
-    they are insensitive to traffic congestion so they do not reflect real passenger behaviour.
+  why_it_failed: Shortest-path methods assume all layers share the same cost function,
+    which is unrealistic because rail networks are less sensitive to congestion while
+    road networks have wider coverage, and they are insensitive to traffic congestion
+    so they do not reflect real passenger behaviour.
   span: s:006
 - approach: Multi-commodity optimal transport extended to single-layer networks
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Optimal transport theory had been extended to multi-commodity settings but only for single-layer
-    networks, so no existing formalism could handle distinct cost structures, inter-layer edges, and shared-node
-    ambiguities that arise in genuinely multilayer transportation networks.
+  why_it_failed: Optimal transport theory had been extended to multi-commodity settings
+    but only for single-layer networks, so no existing formalism could handle distinct
+    cost structures, inter-layer edges, and shared-node ambiguities that arise in
+    genuinely multilayer transportation networks.
   span: s:007
 operator_interface:
   requires:
-  - A graph decomposed into layers with per-layer adjacency, edge weights, and a layer-specific congestion
-    exponent β_α ∈ (0,2)
+  - A graph decomposed into layers with per-layer adjacency, edge weights, and a layer-specific
+    congestion exponent β_α ∈ (0,2)
   - Shared nodes across layers identified so that super-node augmentation can be applied
   - Source and sink demand vectors specified per commodity (passenger type)
   produces:
-  - Steady-state flux distribution F_e on every edge of the augmented graph, minimizing a layer-weighted
-    cost J_β
+  - Steady-state flux distribution F_e on every edge of the augmented graph, minimizing
+    a layer-weighted cost J_β
   - Per-edge conductivities μ_e encoding effective transport capacity
   - Pressure field p solving discrete Kirchhoff conservation on the augmented graph
   conflicts_with:
-  - Cost functionals requiring strict convexity in flux variables (J_β is not strictly convex; multiple
-    initializations needed)
-  - Networks where inter-layer coupling cannot be star-decomposed (e.g., hyperedges spanning >2 layers)
+  - Cost functionals requiring strict convexity in flux variables (J_β is not strictly
+    convex; multiple initializations needed)
+  - Networks where inter-layer coupling cannot be star-decomposed (e.g., hyperedges
+    spanning >2 layers)
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'A regularized optimal transport problem on a multi-component graph is reformulated as
-    minimization of a layer-weighted energy functional J_β over flux distributions, solved by a conductivity-dynamics
-    fixed-point iteration that alternates a linear Kirchhoff solve with a nonlinear conductance update
-    until the energy gradient vanishes.
+  abstract_form: 'A regularized optimal transport problem on a multi-component graph
+    is reformulated as minimization of a layer-weighted energy functional J_β over
+    flux distributions, solved by a conductivity-dynamics fixed-point iteration that
+    alternates a linear Kirchhoff solve with a nonlinear conductance update until
+    the energy gradient vanishes.
 
     '
-  before_state: 'A multi-component graph where each component has its own topology, edge weights, and
-    congestion-sensitivity exponent, with shared nodes creating inter-component coupling that prevents
-    a single-graph formulation.
+  before_state: 'A multi-component graph where each component has its own topology,
+    edge weights, and congestion-sensitivity exponent, with shared nodes creating
+    inter-component coupling that prevents a single-graph formulation.
 
     '
-  obstacle: 'The cost functional couples heterogeneous layers through shared nodes, and the objective
-    is non-strictly convex, so direct minimization over the joint flux space is ill-posed and shortest-path
-    heuristics cannot capture layer-specific congestion sensitivity.
+  obstacle: 'The cost functional couples heterogeneous layers through shared nodes,
+    and the objective is non-strictly convex, so direct minimization over the joint
+    flux space is ill-posed and shortest-path heuristics cannot capture layer-specific
+    congestion sensitivity.
 
     '
-  transformation: '(1) Augment the multi-component graph by replacing inter-component edges between shared
-    nodes with auxiliary super-nodes connected by star-shaped edges, collapsing the problem to a single
-    adjacency matrix. (2) Assign layer-dependent effective edge lengths ℓ_e = w_α · l_e. (3) Iterate:
-    solve the linear Kirchhoff system for pressures given current conductivities, then update conductivities
-    via a power-law dynamics whose fixed point is the stationary condition of J_β = Σ_α Σ_e ℓ_e ‖F_e‖^{Γ(β_α)}.
+  transformation: '(1) Augment the multi-component graph by replacing inter-component
+    edges between shared nodes with auxiliary super-nodes connected by star-shaped
+    edges, collapsing the problem to a single adjacency matrix. (2) Assign layer-dependent
+    effective edge lengths ℓ_e = w_α · l_e. (3) Iterate: solve the linear Kirchhoff
+    system for pressures given current conductivities, then update conductivities
+    via a power-law dynamics whose fixed point is the stationary condition of J_β
+    = Σ_α Σ_e ℓ_e ‖F_e‖^{Γ(β_α)}.
 
     '
-  invariant_exploited: 'Kirchhoff''s current law (flux conservation at every node) is a linear constraint
-    that allows the pressure solve to be a single sparse linear system regardless of the number of commodities;
-    the conductivity dynamics is constructed so that its fixed point coincides with the stationarity condition
-    of J_β, exploiting the identity ∂J_β/∂μ_e = 0 ⟺ μ_e^{β_α} (Δp)²/ℓ_e² = μ_e.
+  invariant_exploited: 'Kirchhoff''s current law (flux conservation at every node)
+    is a linear constraint that allows the pressure solve to be a single sparse linear
+    system regardless of the number of commodities; the conductivity dynamics is constructed
+    so that its fixed point coincides with the stationarity condition of J_β, exploiting
+    the identity ∂J_β/∂μ_e = 0 ⟺ μ_e^{β_α} (Δp)²/ℓ_e² = μ_e.
 
     '
-  cost_paid: '(1) N_super auxiliary nodes added to the graph (proportional to number of shared stations).
-    (2) Multiple random initializations required because J_β is not strictly convex, multiplying wall-clock
-    by the number of restarts. (3) Each iteration requires one sparse linear solve of size N × N_commodities
-    plus a pointwise conductance update.
+  cost_paid: '(1) N_super auxiliary nodes added to the graph (proportional to number
+    of shared stations). (2) Multiple random initializations required because J_β
+    is not strictly convex, multiplying wall-clock by the number of restarts. (3)
+    Each iteration requires one sparse linear solve of size N × N_commodities plus
+    a pointwise conductance update.
 
     '
   preconditions:
-  - Each layer must have a well-defined edge set with positive lengths and a scalar congestion exponent
-    β_α ∈ (0,2)
+  - Each layer must have a well-defined edge set with positive lengths and a scalar
+    congestion exponent β_α ∈ (0,2)
   - Shared nodes must be identifiable so that star-augmentation is well-defined
-  - Demand (source/sink) vectors must be specified per commodity on the augmented graph
+  - Demand (source/sink) vectors must be specified per commodity on the augmented
+    graph
   failure_modes:
-  - Non-strict convexity of J_β allows convergence to local minima; without multiple restarts the solution
-    may be suboptimal
-  - The linear constitutive law (flux proportional to pressure gradient times conductivity) cannot capture
-    nonlinear congestion effects beyond what the scalar β_α encodes
-  - Super-node augmentation scales linearly with the number of shared stations; extremely dense inter-layer
-    connectivity inflates graph size
+  - Non-strict convexity of J_β allows convergence to local minima; without multiple
+    restarts the solution may be suboptimal
+  - The linear constitutive law (flux proportional to pressure gradient times conductivity)
+    cannot capture nonlinear congestion effects beyond what the scalar β_α encodes
+  - Super-node augmentation scales linearly with the number of shared stations; extremely
+    dense inter-layer connectivity inflates graph size
 sources:
 - id: ARXIV-2106.07202
   title: Optimal transport in multilayer networks for traffic flow optimization
@@ -174,6 +193,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

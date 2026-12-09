@@ -12,70 +12,79 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 58e59491b0f4fe8e6cb27edf39e4668a2d6be21db165ba67b213ad98812d250b
-one_sentence_insight: Triangulation strengthens causal inference by combining results from approaches
-  whose key biases are unrelated and opposite in direction, so agreement cannot be explained by any single
-  shared bias.
-the_trick: Select at least two study designs whose dominant sources of bias are genuinely unrelated and,
-  ideally, point in opposite directions—so if a bias were driving the result, the approaches would disagree
-  rather than agree. Then bracket the true causal effect between the observed estimates, making agreement
-  across approaches a credible signal of causality rather than a shared artifact.
-counterfactual: Without triangulation, a single study design applied to one dataset can produce a biased
-  estimate driven by residual confounding or measurement error, and there is no independent check because
-  all statistical methods applied to the same data share the same sources of bias. Applying multiple estimators
-  to one dataset merely confirms internal consistency, not freedom from bias.
+one_sentence_insight: Triangulation strengthens causal inference by combining results
+  from approaches whose key biases are unrelated and opposite in direction, so agreement
+  cannot be explained by any single shared bias.
+the_trick: Select at least two study designs whose dominant sources of bias are genuinely
+  unrelated and, ideally, point in opposite directions—so if a bias were driving the
+  result, the approaches would disagree rather than agree. Then bracket the true causal
+  effect between the observed estimates, making agreement across approaches a credible
+  signal of causality rather than a shared artifact.
+counterfactual: Without triangulation, a single study design applied to one dataset
+  can produce a biased estimate driven by residual confounding or measurement error,
+  and there is no independent check because all statistical methods applied to the
+  same data share the same sources of bias. Applying multiple estimators to one dataset
+  merely confirms internal consistency, not freedom from bias.
 enabling_conditions:
-- At least two approaches with genuinely unrelated key sources of bias must be available for the same
-  causal question.
-- The expected direction of each approach's dominant bias must be explicitly stated a priori.
-- Approaches must address the same underlying causal question, including comparable duration and timing
-  of exposure.
-- Biases should ideally point in opposite directions so that agreement is maximally diagnostic.
+- At least two approaches with genuinely unrelated key sources of bias must be available
+  for the same causal question.
+- The expected direction of each approach's dominant bias must be explicitly stated
+  a priori.
+- Approaches must address the same underlying causal question, including comparable
+  duration and timing of exposure.
+- Biases should ideally point in opposite directions so that agreement is maximally
+  diagnostic.
 problem_structure:
-  objects: Multiple study designs (cohort regression, RCTs, Mendelian randomization, case-control, cross-context
-    comparisons) each producing an effect estimate for the same exposure–outcome relationship, together
-    with their respective bias structures.
-  unknown: The true causal effect β of an exposure on an outcome, bounded by bracketing across approaches
-    with opposite-signed biases.
-  constraints: Each approach has known, unrelated sources of bias with identifiable expected directions;
-    biases must not be correlated across approaches; exposure duration and timing must be accounted for
-    across designs.
-  objective: Identify whether a causal effect is credible by verifying that independent approaches with
-    opposite bias directions converge on the same conclusion, thereby ruling out any single bias as an
-    explanation.
-  regime: Observational and interventional epidemiological studies where RCTs are infeasible or unethical,
-    and where no single design is immune to confounding or measurement error.
-  invariants: The true causal effect β is invariant across approaches; when biases have opposite signs,
-    β is bracketed by min(β̂_A, β̂_B) ≤ β ≤ max(β̂_A, β̂_B); the midpoint of bracketed estimates is closer
-    to truth than either estimate alone.
+  objects: Multiple study designs (cohort regression, RCTs, Mendelian randomization,
+    case-control, cross-context comparisons) each producing an effect estimate for
+    the same exposure–outcome relationship, together with their respective bias structures.
+  unknown: The true causal effect β of an exposure on an outcome, bounded by bracketing
+    across approaches with opposite-signed biases.
+  constraints: Each approach has known, unrelated sources of bias with identifiable
+    expected directions; biases must not be correlated across approaches; exposure
+    duration and timing must be accounted for across designs.
+  objective: Identify whether a causal effect is credible by verifying that independent
+    approaches with opposite bias directions converge on the same conclusion, thereby
+    ruling out any single bias as an explanation.
+  regime: Observational and interventional epidemiological studies where RCTs are
+    infeasible or unethical, and where no single design is immune to confounding or
+    measurement error.
+  invariants: The true causal effect β is invariant across approaches; when biases
+    have opposite signs, β is bracketed by min(β̂_A, β̂_B) ≤ β ≤ max(β̂_A, β̂_B);
+    the midpoint of bracketed estimates is closer to truth than either estimate alone.
 failed_attempts:
-- approach: Independent replication (repeating the same study design on different populations)
+- approach: Independent replication (repeating the same study design on different
+    populations)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Replication compares results from the same study design, which shares the same key sources
-    of bias—measurement error and residual confounding—so consistent results across replications do not
-    rule out a shared bias driving all estimates.
+  why_it_failed: Replication compares results from the same study design, which shares
+    the same key sources of bias—measurement error and residual confounding—so consistent
+    results across replications do not rule out a shared bias driving all estimates.
   span: s:007
-- approach: Meta-analysis (quantitative pooling of effect estimates from the same design)
+- approach: Meta-analysis (quantitative pooling of effect estimates from the same
+    design)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Meta-analysis assumes that all included studies are unbiased and estimating the same
-    underlying causal effect; when all studies share the same bias structure, pooling merely averages
-    the bias rather than canceling it.
+  why_it_failed: Meta-analysis assumes that all included studies are unbiased and
+    estimating the same underlying causal effect; when all studies share the same
+    bias structure, pooling merely averages the bias rather than canceling it.
   span: s:007
 - approach: Systematic review (qualitative synthesis of studies using the same design)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Systematic reviews seek to compare and combine results from the same study design under
-    the assumption of unbiasedness, but without genuinely unrelated bias structures across approaches,
-    the review cannot distinguish true causal effects from systematic bias.
+  why_it_failed: Systematic reviews seek to compare and combine results from the same
+    study design under the assumption of unbiasedness, but without genuinely unrelated
+    bias structures across approaches, the review cannot distinguish true causal effects
+    from systematic bias.
   span: s:007
-- approach: Multiple statistical methods on a single dataset (stratification, propensity scores, inverse
-    probability weighting, g-computation, parametric g-formula)
+- approach: Multiple statistical methods on a single dataset (stratification, propensity
+    scores, inverse probability weighting, g-computation, parametric g-formula)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These methods all operate on the same data and therefore share the same key sources of
-    bias—measurement error and residual confounding from unobserved or poorly measured confounders—so
-    agreement among them confirms internal consistency, not freedom from bias.
+  why_it_failed: These methods all operate on the same data and therefore share the
+    same key sources of bias—measurement error and residual confounding from unobserved
+    or poorly measured confounders—so agreement among them confirms internal consistency,
+    not freedom from bias.
   span: s:013
 operator_interface:
   requires:
@@ -83,57 +92,62 @@ operator_interface:
   - Each approach has an explicitly characterized and genuinely unrelated bias structure
   - Expected direction of each approach's dominant bias is known a priori
   produces:
-  - Bracketed causal estimate whose credibility exceeds any single approach when biases have opposite
-    signs
+  - Bracketed causal estimate whose credibility exceeds any single approach when biases
+    have opposite signs
   - Diagnostic signal for further investigation when estimates are inconsistent
   conflicts_with:
-  - Approaches share correlated bias sources (e.g., same unmeasured confounder or same pathway violation)
-  - Approaches address materially different exposure durations or timing, conflating temporal heterogeneity
-    with bias
+  - Approaches share correlated bias sources (e.g., same unmeasured confounder or
+    same pathway violation)
+  - Approaches address materially different exposure durations or timing, conflating
+    temporal heterogeneity with bias
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: orthogonalized_approach_triangulation
-  abstract_form: 'Combine estimates from multiple estimators whose dominant error sources are structurally
-    independent and, ideally, oppositely signed, so that agreement across estimators cannot be attributed
-    to any single shared bias.
+  abstract_form: 'Combine estimates from multiple estimators whose dominant error
+    sources are structurally independent and, ideally, oppositely signed, so that
+    agreement across estimators cannot be attributed to any single shared bias.
 
     '
-  before_state: 'A single estimator produces a point estimate whose bias is unknown and potentially large;
-    no independent check exists because all alternative methods applied to the same data share the same
-    sources of systematic error.
+  before_state: 'A single estimator produces a point estimate whose bias is unknown
+    and potentially large; no independent check exists because all alternative methods
+    applied to the same data share the same sources of systematic error.
 
     '
-  obstacle: 'Multiple estimators applied to the same data are not independent—they share measurement error
-    and residual confounding—so apparent agreement merely confirms internal consistency, not freedom from
-    bias.
+  obstacle: 'Multiple estimators applied to the same data are not independent—they
+    share measurement error and residual confounding—so apparent agreement merely
+    confirms internal consistency, not freedom from bias.
 
     '
-  transformation: 'Select estimators with provably unrelated bias structures; characterize the expected
-    sign and magnitude of each bias; compare estimates and exploit sign opposition so that agreement brackets
-    the true value and disagreement localizes the bias.
+  transformation: 'Select estimators with provably unrelated bias structures; characterize
+    the expected sign and magnitude of each bias; compare estimates and exploit sign
+    opposition so that agreement brackets the true value and disagreement localizes
+    the bias.
 
     '
-  invariant_exploited: 'When two estimators have biases of opposite sign, the true parameter is bracketed
-    between the two observed estimates: min(β̂_A, β̂_B) ≤ β ≤ max(β̂_A, β̂_B). Agreement under opposite-sign
-    bias is stronger evidence than agreement under unknown bias.
+  invariant_exploited: 'When two estimators have biases of opposite sign, the true
+    parameter is bracketed between the two observed estimates: min(β̂_A, β̂_B) ≤ β
+    ≤ max(β̂_A, β̂_B). Agreement under opposite-sign bias is stronger evidence than
+    agreement under unknown bias.
 
     '
-  cost_paid: 'Requires designing or sourcing multiple fundamentally different estimation approaches, each
-    with its own data requirements, assumptions, and potential failure modes; the bracketing guarantee
-    holds only when bias signs are correctly characterized a priori.
+  cost_paid: 'Requires designing or sourcing multiple fundamentally different estimation
+    approaches, each with its own data requirements, assumptions, and potential failure
+    modes; the bracketing guarantee holds only when bias signs are correctly characterized
+    a priori.
 
     '
   preconditions:
   - At least two approaches target the same underlying quantity
-  - Key sources of bias for each approach are explicitly identified and are genuinely unrelated (not merely
-    different statistical methods on the same data)
+  - Key sources of bias for each approach are explicitly identified and are genuinely
+    unrelated (not merely different statistical methods on the same data)
   - Expected direction of each approach's dominant bias is stated before comparison
   failure_modes:
-  - Approaches share correlated bias sources (e.g., same pathway violation), collapsing the independence
-    assumption
-  - Approaches address different exposure durations or populations, so magnitude differences reflect genuine
-    heterogeneity rather than bias
-  - A priori bias-direction assessment is incomplete because new bias sources emerge only during analysis
+  - Approaches share correlated bias sources (e.g., same pathway violation), collapsing
+    the independence assumption
+  - Approaches address different exposure durations or populations, so magnitude differences
+    reflect genuine heterogeneity rather than bias
+  - A priori bias-direction assessment is incomplete because new bias sources emerge
+    only during analysis
 sources:
 - id: PMC-5841843
   title: Triangulation in aetiological epidemiology
@@ -176,6 +190,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

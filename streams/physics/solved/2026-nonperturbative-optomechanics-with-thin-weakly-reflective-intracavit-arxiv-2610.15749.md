@@ -12,157 +12,182 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 6156f320fb4fe654c11186bb6e385bac496c52e28979e33870b0445c76cd9b66
-one_sentence_insight: A plate-like dielectric sensor that captures the full optical mode reshapes the
-  cavity field itself, creating coupled subcavities and new trapping sites even at modest refractive indices.
-the_trick: Instead of treating the dielectric as a small perturbation to a pre-existing cavity mode, solve
-  the exact one-dimensional field equations with the dielectric built directly into the optical boundary
-  conditions via Fresnel coefficients. Carrier and sideband fields are then obtained self-consistently
-  for arbitrary sensor position and thickness, yielding the true optical force and optomechanical coupling
-  without truncating to a fixed set of empty-cavity modes.
-counterfactual: Without the exact boundary-condition treatment, perturbative expressions for cavity-frequency
-  shift and optomechanical coupling break down at thicknesses as small as λ/(10n), and cavity locking
-  suppresses the coupling by roughly three orders of magnitude—effects entirely invisible to linearized
-  modal approaches.
+one_sentence_insight: A plate-like dielectric sensor that captures the full optical
+  mode reshapes the cavity field itself, creating coupled subcavities and new trapping
+  sites even at modest refractive indices.
+the_trick: Instead of treating the dielectric as a small perturbation to a pre-existing
+  cavity mode, solve the exact one-dimensional field equations with the dielectric
+  built directly into the optical boundary conditions via Fresnel coefficients. Carrier
+  and sideband fields are then obtained self-consistently for arbitrary sensor position
+  and thickness, yielding the true optical force and optomechanical coupling without
+  truncating to a fixed set of empty-cavity modes.
+counterfactual: Without the exact boundary-condition treatment, perturbative expressions
+  for cavity-frequency shift and optomechanical coupling break down at thicknesses
+  as small as λ/(10n), and cavity locking suppresses the coupling by roughly three
+  orders of magnitude—effects entirely invisible to linearized modal approaches.
 enabling_conditions:
-- Sensor transverse extent well exceeds the beam waist so plane-wave 1D propagation is valid
-- Sensor thickness is not an integer multiple of λ/(2n), which would make it transparent and require full
-  3D treatment
-- Dielectric interfaces are planar and parallel to cavity mirrors so Fresnel boundary conditions apply
-  cleanly
-- Both carrier and sideband fields are tracked self-consistently through the dielectric, not just the
-  carrier
+- Sensor transverse extent well exceeds the beam waist so plane-wave 1D propagation
+  is valid
+- Sensor thickness is not an integer multiple of λ/(2n), which would make it transparent
+  and require full 3D treatment
+- Dielectric interfaces are planar and parallel to cavity mirrors so Fresnel boundary
+  conditions apply cleanly
+- Both carrier and sideband fields are tracked self-consistently through the dielectric,
+  not just the carrier
 problem_structure:
-  objects: A Fabry–Pérot optical cavity containing a thin, weakly reflective planar dielectric slab of
-    refractive index n and thickness L_s at position φ_f. Carrier and sideband electromagnetic fields
-    propagate as two-photon quadrature vectors along the cavity axis.
-  unknown: The self-consistent intracavity carrier and sideband field distributions, the resulting DC
-    and AC optical forces, the equilibrium trap positions, and the optomechanical coupling rate g₀ as
-    functions of sensor position and thickness.
-  constraints: Fields must satisfy Fresnel boundary conditions at both dielectric interfaces and mirror
-    surfaces. Propagation through finite sensor thickness accumulates internal phase. The sensor cross
-    section must exceed the beam waist for 1D validity. Thicknesses at integer multiples of λ/(2n) are
-    transparent and excluded.
-  objective: Determine exact optical forces, trap sites, and optomechanical coupling g₀ for arbitrary
-    sensor position and thickness, and identify the regime where perturbative modal expressions fail.
-  regime: Nonperturbative regime where sensor thickness L_s ≳ λ/(10n) and sensor reflectivity is weak
-    but nonzero, so dielectric-induced multiple reflections are comparable to cavity response.
-  invariants: Total energy flux conservation across all interfaces. Carrier phase accumulation through
-    free-space propagation and dielectric thickness. Stable trap equilibria require F_DC(φ_f) = 0 and
-    ∂F_DC/∂φ_f < 0.
+  objects: A Fabry–Pérot optical cavity containing a thin, weakly reflective planar
+    dielectric slab of refractive index n and thickness L_s at position φ_f. Carrier
+    and sideband electromagnetic fields propagate as two-photon quadrature vectors
+    along the cavity axis.
+  unknown: The self-consistent intracavity carrier and sideband field distributions,
+    the resulting DC and AC optical forces, the equilibrium trap positions, and the
+    optomechanical coupling rate g₀ as functions of sensor position and thickness.
+  constraints: Fields must satisfy Fresnel boundary conditions at both dielectric
+    interfaces and mirror surfaces. Propagation through finite sensor thickness accumulates
+    internal phase. The sensor cross section must exceed the beam waist for 1D validity.
+    Thicknesses at integer multiples of λ/(2n) are transparent and excluded.
+  objective: Determine exact optical forces, trap sites, and optomechanical coupling
+    g₀ for arbitrary sensor position and thickness, and identify the regime where
+    perturbative modal expressions fail.
+  regime: Nonperturbative regime where sensor thickness L_s ≳ λ/(10n) and sensor reflectivity
+    is weak but nonzero, so dielectric-induced multiple reflections are comparable
+    to cavity response.
+  invariants: Total energy flux conservation across all interfaces. Carrier phase
+    accumulation through free-space propagation and dielectric thickness. Stable trap
+    equilibria require F_DC(φ_f) = 0 and ∂F_DC/∂φ_f < 0.
 failed_attempts:
-- approach: Perturbative polarizable-particle model treating the sensor as a weak probe of a pre-existing
-    cavity mode
+- approach: Perturbative polarizable-particle model treating the sensor as a weak
+    probe of a pre-existing cavity mode
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: This model assumes the dielectric only weakly modifies a pre-existing cavity mode, which
-    breaks down for plate-like sensors whose transverse extent exceeds the beam waist and which capture
-    essentially the entire optical mode, substantially reorganizing the intracavity field before the dielectric
-    becomes optically thick.
+  why_it_failed: This model assumes the dielectric only weakly modifies a pre-existing
+    cavity mode, which breaks down for plate-like sensors whose transverse extent
+    exceeds the beam waist and which capture essentially the entire optical mode,
+    substantially reorganizing the intracavity field before the dielectric becomes
+    optically thick.
   span: s:005
-- approach: Linearized modal treatment around modified cavity eigenmodes for membrane-in-the-middle and
-    membrane-at-the-edge geometries
+- approach: Linearized modal treatment around modified cavity eigenmodes for membrane-in-the-middle
+    and membrane-at-the-edge geometries
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Even in extensively studied membrane geometries, the optomechanical coupling is obtained
-    by linearizing around modified cavity eigenmodes rather than by a self-consistent modification of
-    the optical field by the displaced dielectric, so the sensor position is merely a parameter in a pre-existing
-    mode rather than a determinant of the field itself.
+  why_it_failed: Even in extensively studied membrane geometries, the optomechanical
+    coupling is obtained by linearizing around modified cavity eigenmodes rather than
+    by a self-consistent modification of the optical field by the displaced dielectric,
+    so the sensor position is merely a parameter in a pre-existing mode rather than
+    a determinant of the field itself.
   span: s:006
-- approach: Perturbative expansion in empty-cavity longitudinal modes for weakly reflective membranes
+- approach: Perturbative expansion in empty-cavity longitudinal modes for weakly reflective
+    membranes
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Weakly reflective membranes are strong perturbers whose perturbative expansions in empty-cavity
-    modes can require hundreds of longitudinal modes without fully reproducing the exact one-dimensional
-    result, making the modal expansion impractical and still approximate.
+  why_it_failed: Weakly reflective membranes are strong perturbers whose perturbative
+    expansions in empty-cavity modes can require hundreds of longitudinal modes without
+    fully reproducing the exact one-dimensional result, making the modal expansion
+    impractical and still approximate.
   span: s:021
 operator_interface:
   requires:
-  - A planar interface partitioning a bounded domain into two or more sub-domains with distinct propagation
-    constants
-  - Boundary conditions at each interface that are linear in the field amplitudes (e.g., Fresnel-type)
-  - A well-defined small geometric or material parameter whose ratio to the characteristic wavelength
-    is not asymptotically negligible
-  - The sub-domain decomposition must alter the global spectrum (not merely shift eigenvalues perturbatively)
+  - A planar interface partitioning a bounded domain into two or more sub-domains
+    with distinct propagation constants
+  - Boundary conditions at each interface that are linear in the field amplitudes
+    (e.g., Fresnel-type)
+  - A well-defined small geometric or material parameter whose ratio to the characteristic
+    wavelength is not asymptotically negligible
+  - The sub-domain decomposition must alter the global spectrum (not merely shift
+    eigenvalues perturbatively)
   produces:
-  - Exact position- and thickness-dependent coupled sub-domain resonance structure replacing the single-mode
-    approximation
-  - Self-consistent force landscape with stable equilibria determined by the full multi-reflection field,
-    not by a pre-existing mode profile
-  - Quantitative breakdown threshold for the perturbative expansion in terms of the critical geometric-to-wavelength
-    ratio
+  - Exact position- and thickness-dependent coupled sub-domain resonance structure
+    replacing the single-mode approximation
+  - Self-consistent force landscape with stable equilibria determined by the full
+    multi-reflection field, not by a pre-existing mode profile
+  - Quantitative breakdown threshold for the perturbative expansion in terms of the
+    critical geometric-to-wavelength ratio
   conflicts_with:
-  - When the interface reflectivity is asymptotically zero, the sub-domain decomposition collapses to
-    the unperturbed single-domain problem and the exact treatment reduces to (and is unnecessarily complex
-    for) the perturbative limit
-  - When the sub-domain thickness equals an integer multiple of half the internal wavelength, the sub-domain
-    becomes fully transparent and the decomposition loses its resolving power, requiring a higher-dimensional
-    treatment
-  - When the transverse extent of the interface is comparable to or smaller than the beam waist, the one-dimensional
-    plane-wave reduction underlying the boundary-matching procedure is invalid
+  - When the interface reflectivity is asymptotically zero, the sub-domain decomposition
+    collapses to the unperturbed single-domain problem and the exact treatment reduces
+    to (and is unnecessarily complex for) the perturbative limit
+  - When the sub-domain thickness equals an integer multiple of half the internal
+    wavelength, the sub-domain becomes fully transparent and the decomposition loses
+    its resolving power, requiring a higher-dimensional treatment
+  - When the transverse extent of the interface is comparable to or smaller than the
+    beam waist, the one-dimensional plane-wave reduction underlying the boundary-matching
+    procedure is invalid
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a single-domain eigenvalue problem with a self-consistent multi-subdomain boundary-matching
-    formulation in which each sub-domain''s field solution feeds back into the interface conditions, yielding
-    exact coupled resonances and equilibria that no finite truncation of the unperturbed basis can reproduce.
+  abstract_form: 'Replace a single-domain eigenvalue problem with a self-consistent
+    multi-subdomain boundary-matching formulation in which each sub-domain''s field
+    solution feeds back into the interface conditions, yielding exact coupled resonances
+    and equilibria that no finite truncation of the unperturbed basis can reproduce.
 
     '
-  before_state: 'A bounded domain supporting a known set of eigenmodes, with a localized planar inclusion
-    whose effect on the spectrum is assumed to be a small perturbation; the inclusion''s position and
-    material parameters are treated as parameters in a pre-existing mode profile rather than as elements
-    that reshape the mode itself.
+  before_state: 'A bounded domain supporting a known set of eigenmodes, with a localized
+    planar inclusion whose effect on the spectrum is assumed to be a small perturbation;
+    the inclusion''s position and material parameters are treated as parameters in
+    a pre-existing mode profile rather than as elements that reshape the mode itself.
 
     '
-  obstacle: 'The perturbative expansion parameter (geometric or material contrast of the inclusion relative
-    to the host domain) is not asymptotically small, so the inclusion''s reflections generate multiple
-    round-trips that couple an unbounded number of unperturbed modes; any finite-mode truncation of the
-    perturbative series fails to converge to the exact solution, and the pre-existing mode profile is
-    qualitatively wrong—it does not capture the sub-domain resonances or the shifted equilibria created
-    by the inclusion.
+  obstacle: 'The perturbative expansion parameter (geometric or material contrast
+    of the inclusion relative to the host domain) is not asymptotically small, so
+    the inclusion''s reflections generate multiple round-trips that couple an unbounded
+    number of unperturbed modes; any finite-mode truncation of the perturbative series
+    fails to converge to the exact solution, and the pre-existing mode profile is
+    qualitatively wrong—it does not capture the sub-domain resonances or the shifted
+    equilibria created by the inclusion.
 
     '
-  transformation: 'Partition the domain at each interface of the inclusion, represent the field in each
-    sub-domain as a superposition of forward- and backward-propagating waves, impose linear interface
-    (Fresnel-type) boundary conditions at every sub-domain boundary, and solve the resulting closed linear
-    system self-consistently for all field amplitudes simultaneously; integrate the force density over
-    the inclusion using these self-consistent fields to obtain the exact force landscape and its equilibria.
+  transformation: 'Partition the domain at each interface of the inclusion, represent
+    the field in each sub-domain as a superposition of forward- and backward-propagating
+    waves, impose linear interface (Fresnel-type) boundary conditions at every sub-domain
+    boundary, and solve the resulting closed linear system self-consistently for all
+    field amplitudes simultaneously; integrate the force density over the inclusion
+    using these self-consistent fields to obtain the exact force landscape and its
+    equilibria.
 
     '
-  invariant_exploited: 'Linearity of the wave equation within each homogeneous sub-domain and linearity
-    of the interface conditions together guarantee that the full multi-reflection problem reduces to a
-    finite linear system in the field amplitudes, regardless of the number of internal reflections; the
-    accumulated phase per sub-domain traversal is the sole nonlinear (position-dependent) parameter, making
-    the self-consistent solution exact rather than iterative.
+  invariant_exploited: 'Linearity of the wave equation within each homogeneous sub-domain
+    and linearity of the interface conditions together guarantee that the full multi-reflection
+    problem reduces to a finite linear system in the field amplitudes, regardless
+    of the number of internal reflections; the accumulated phase per sub-domain traversal
+    is the sole nonlinear (position-dependent) parameter, making the self-consistent
+    solution exact rather than iterative.
 
     '
-  cost_paid: 'The single-domain eigenvalue problem is replaced by a coupled linear system whose dimension
-    grows with the number of sub-domain interfaces; for two sub-domains this is a 4×4 amplitude system
-    per frequency, but the method does not truncate to a few modes as a modal expansion would, so the
-    computational cost scales with the number of interfaces rather than with the number of retained modes.
-    Additionally, the one-dimensional plane-wave reduction is exact only when the inclusion''s transverse
-    extent far exceeds the beam waist, imposing a geometric validity constraint.
+  cost_paid: 'The single-domain eigenvalue problem is replaced by a coupled linear
+    system whose dimension grows with the number of sub-domain interfaces; for two
+    sub-domains this is a 4×4 amplitude system per frequency, but the method does
+    not truncate to a few modes as a modal expansion would, so the computational cost
+    scales with the number of interfaces rather than with the number of retained modes.
+    Additionally, the one-dimensional plane-wave reduction is exact only when the
+    inclusion''s transverse extent far exceeds the beam waist, imposing a geometric
+    validity constraint.
 
     '
   preconditions:
-  - The inclusion must be planar and span the full transverse cross-section of the domain (or far exceed
-    the transverse mode extent) so that a one-dimensional reduction is valid
-  - Interface conditions must be linear in field amplitudes (no nonlinear or saturating response at the
-    boundary)
-  - The inclusion thickness must not equal an integer multiple of half the internal wavelength, which
-    would render the sub-domain transparent and collapse the decomposition
-  - The propagation constant within each sub-domain must be real or have a known complex value (no spatial
-    dispersion or frequency-dependent material response beyond the local constitutive relation)
+  - The inclusion must be planar and span the full transverse cross-section of the
+    domain (or far exceed the transverse mode extent) so that a one-dimensional reduction
+    is valid
+  - Interface conditions must be linear in field amplitudes (no nonlinear or saturating
+    response at the boundary)
+  - The inclusion thickness must not equal an integer multiple of half the internal
+    wavelength, which would render the sub-domain transparent and collapse the decomposition
+  - The propagation constant within each sub-domain must be real or have a known complex
+    value (no spatial dispersion or frequency-dependent material response beyond the
+    local constitutive relation)
   failure_modes:
-  - When the inclusion thickness approaches an integer multiple of half the internal wavelength, the sub-domain
-    becomes transparent, the coupled-resonance structure degenerates, and the one-dimensional treatment
-    cannot capture transverse mode structure that becomes dominant
-  - When the transverse extent of the inclusion is comparable to or smaller than the beam waist, the plane-wave
-    (one-dimensional) reduction is invalid and a full three-dimensional treatment is required
-  - When the perturbative expansion parameter is genuinely asymptotically small, the exact multi-subdomain
-    solution reduces to the perturbative result but at higher computational cost, offering no advantage
-    and potentially obscuring the simpler physical picture
-  - When the inclusion introduces frequency-dependent or nonlinear interface response, the linear system
-    in field amplitudes no longer closes and the self-consistent solution requires iteration or a different
-    formulation
+  - When the inclusion thickness approaches an integer multiple of half the internal
+    wavelength, the sub-domain becomes transparent, the coupled-resonance structure
+    degenerates, and the one-dimensional treatment cannot capture transverse mode
+    structure that becomes dominant
+  - When the transverse extent of the inclusion is comparable to or smaller than the
+    beam waist, the plane-wave (one-dimensional) reduction is invalid and a full three-dimensional
+    treatment is required
+  - When the perturbative expansion parameter is genuinely asymptotically small, the
+    exact multi-subdomain solution reduces to the perturbative result but at higher
+    computational cost, offering no advantage and potentially obscuring the simpler
+    physical picture
+  - When the inclusion introduces frequency-dependent or nonlinear interface response,
+    the linear system in field amplitudes no longer closes and the self-consistent
+    solution requires iteration or a different formulation
 sources:
 - id: ARXIV-2610.15749
   title: Nonperturbative optomechanics with thin, weakly reflective intracavity dielectrics
@@ -207,6 +232,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,136 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 6c293f7d7320dd6be0d18a018e921edb226735d15324f8ee3e342a52777670a7
-one_sentence_insight: The X-learner estimates heterogeneous treatment effects by cross-imputing unobserved
-  individual effects from the opposite group, then regressing those imputed effects directly on covariates.
-the_trick: Instead of differencing two separately estimated response functions (which forces the CATE
-  to inherit all their estimation noise), the X-learner uses each group's fitted model to predict the
-  other group's counterfactual outcome, producing a direct imputed treatment effect per unit. The second-stage
-  regression then targets the CATE itself, so if the CATE is structurally simple (e.g., linear or sparse)
-  while the response functions are complex, a simple second-stage model suffices and avoids overfitting.
-counterfactual: Without cross-imputation, the T-learner must estimate a complex CATE from only the small
-  group's data, leading to severe overfitting and poor recovery of even a constant or linear true effect.
-  The S-learner pools data but risks the base learner ignoring the treatment indicator entirely, biasing
-  the CATE toward zero.
+one_sentence_insight: The X-learner estimates heterogeneous treatment effects by cross-imputing
+  unobserved individual effects from the opposite group, then regressing those imputed
+  effects directly on covariates.
+the_trick: Instead of differencing two separately estimated response functions (which
+  forces the CATE to inherit all their estimation noise), the X-learner uses each
+  group's fitted model to predict the other group's counterfactual outcome, producing
+  a direct imputed treatment effect per unit. The second-stage regression then targets
+  the CATE itself, so if the CATE is structurally simple (e.g., linear or sparse)
+  while the response functions are complex, a simple second-stage model suffices and
+  avoids overfitting.
+counterfactual: Without cross-imputation, the T-learner must estimate a complex CATE
+  from only the small group's data, leading to severe overfitting and poor recovery
+  of even a constant or linear true effect. The S-learner pools data but risks the
+  base learner ignoring the treatment indicator entirely, biasing the CATE toward
+  zero.
 enabling_conditions:
-- Ignorability (no unmeasured confounders) holds so that treatment assignment is independent of potential
-  outcomes given covariates
-- Overlap (positivity) holds so that the propensity score is bounded away from zero and one
-- A flexible base learner (e.g., random forest, BART, neural network) is available for the first-stage
-  response-function estimation
-- The CATE may exhibit structural simplicity (sparsity, linearity, smoothness) that the second-stage regression
-  can exploit
+- Ignorability (no unmeasured confounders) holds so that treatment assignment is independent
+  of potential outcomes given covariates
+- Overlap (positivity) holds so that the propensity score is bounded away from zero
+  and one
+- A flexible base learner (e.g., random forest, BART, neural network) is available
+  for the first-stage response-function estimation
+- The CATE may exhibit structural simplicity (sparsity, linearity, smoothness) that
+  the second-stage regression can exploit
 problem_structure:
-  objects: Conditional response functions μ₀(x) = E[Y(0)|X=x] and μ₁(x) = E[Y(1)|X=x], propensity score
-    e(x) = P(T=1|X=x), observed covariates X, and binary treatment indicator T.
-  unknown: The conditional average treatment effect function τ(x) = E[Y(1) − Y(0)|X=x], which is the best
-    MSE proxy for the never-observable individual treatment effect.
-  constraints: 'Fundamental problem of causal inference: only one potential outcome is observed per unit
-    (Y(0) or Y(1), never both). Ignorability and overlap are required for identification. Group sizes
-    may be highly unbalanced.'
-  objective: Minimize the mean squared error of the estimated CATE function τ̂(x) relative to the true
-    τ(x), ideally achieving the parametric convergence rate under structural assumptions on the CATE.
-  regime: Finite-sample nonparametric regime with potentially unbalanced treatment/control group sizes;
-    minimax analysis over Hölder or Lipschitz classes of response functions and CATE functions.
-  invariants: The CATE τ(x) is a single function of covariates regardless of group sizes; its structural
-    complexity (e.g., linearity, sparsity) is independent of the complexity of the individual response
-    functions μ₀ and μ₁.
+  objects: Conditional response functions μ₀(x) = E[Y(0)|X=x] and μ₁(x) = E[Y(1)|X=x],
+    propensity score e(x) = P(T=1|X=x), observed covariates X, and binary treatment
+    indicator T.
+  unknown: The conditional average treatment effect function τ(x) = E[Y(1) − Y(0)|X=x],
+    which is the best MSE proxy for the never-observable individual treatment effect.
+  constraints: 'Fundamental problem of causal inference: only one potential outcome
+    is observed per unit (Y(0) or Y(1), never both). Ignorability and overlap are
+    required for identification. Group sizes may be highly unbalanced.'
+  objective: Minimize the mean squared error of the estimated CATE function τ̂(x)
+    relative to the true τ(x), ideally achieving the parametric convergence rate under
+    structural assumptions on the CATE.
+  regime: Finite-sample nonparametric regime with potentially unbalanced treatment/control
+    group sizes; minimax analysis over Hölder or Lipschitz classes of response functions
+    and CATE functions.
+  invariants: The CATE τ(x) is a single function of covariates regardless of group
+    sizes; its structural complexity (e.g., linearity, sparsity) is independent of
+    the complexity of the individual response functions μ₀ and μ₁.
 failed_attempts:
 - approach: 'T-learner: estimate μ₀(x) and μ₁(x) separately, then difference them'
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: When one group is much smaller than the other, the T-learner must estimate a complex
-    CATE from very few observations in the small group, leading to overfitting and inability to exploit
-    structural simplicity of the true CATE.
+  why_it_failed: When one group is much smaller than the other, the T-learner must
+    estimate a complex CATE from very few observations in the small group, leading
+    to overfitting and inability to exploit structural simplicity of the true CATE.
   span: s:025
 - approach: 'S-learner: pool all data into a single model with treatment as a feature'
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Algorithms like lasso or random forests can completely ignore the treatment assignment
-    variable, which is beneficial when the CATE is mostly zero but introduces systematic bias toward zero
-    when the true CATE is nonzero.
+  why_it_failed: Algorithms like lasso or random forests can completely ignore the
+    treatment assignment variable, which is beneficial when the CATE is mostly zero
+    but introduces systematic bias toward zero when the true CATE is nonzero.
   span: s:033
 - approach: Causal forests (non-metalearner alternative)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Causal forests are tied to the random forest base learner and cannot leverage other base
-    learners such as BART that may significantly outperform RF on certain response-function structures
-    or dataset sizes.
+  why_it_failed: Causal forests are tied to the random forest base learner and cannot
+    leverage other base learners such as BART that may significantly outperform RF
+    on certain response-function structures or dataset sizes.
   span: s:008
 operator_interface:
   requires:
-  - Ignorability (no unmeasured confounders) so that conditional outcome means equal potential-outcome
-    means
-  - Overlap (propensity score bounded away from 0 and 1) so cross-group counterfactual predictions are
-    defined
-  - A base learner capable of estimating conditional outcome functions from each group's data
+  - Ignorability (no unmeasured confounders) so that conditional outcome means equal
+    potential-outcome means
+  - Overlap (propensity score bounded away from 0 and 1) so cross-group counterfactual
+    predictions are defined
+  - A base learner capable of estimating conditional outcome functions from each group's
+    data
   produces:
-  - CATE estimate τ̂(x) that adapts to structural simplicity (sparsity, linearity) of the true CATE regardless
-    of response-function complexity
-  - Parametric-rate convergence when CATE is low-complexity and response functions are smooth, even under
-    unbalanced group sizes
+  - CATE estimate τ̂(x) that adapts to structural simplicity (sparsity, linearity)
+    of the true CATE regardless of response-function complexity
+  - Parametric-rate convergence when CATE is low-complexity and response functions
+    are smooth, even under unbalanced group sizes
   conflicts_with:
-  - When the true CATE is identically zero, the S-learner dominates because it can pool all data and ignore
-    the treatment indicator
-  - When both groups are small and balanced, the cross-imputation advantage vanishes and estimation noise
-    in both first-stage models compounds
+  - When the true CATE is identically zero, the S-learner dominates because it can
+    pool all data and ignore the treatment indicator
+  - When both groups are small and balanced, the cross-imputation advantage vanishes
+    and estimation noise in both first-stage models compounds
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A metaalgorithm that reduces heterogeneous-effect estimation to two standard regression
-    sub-problems by cross-imputing unobserved individual effects from one group''s model onto the other
-    group''s data, then combining the two resulting effect estimates via a propensity-weighted average.
+  abstract_form: 'A metaalgorithm that reduces heterogeneous-effect estimation to
+    two standard regression sub-problems by cross-imputing unobserved individual effects
+    from one group''s model onto the other group''s data, then combining the two resulting
+    effect estimates via a propensity-weighted average.
 
     '
-  before_state: 'Two disjoint data-generating groups, each providing observations of a response function
-    μ_g(x) for g ∈ {0,1}, with the target being the difference τ(x) = μ₁(x) − μ₀(x). Individual-level
-    effects are never jointly observed (fundamental problem of causal inference). Group sizes may be highly
-    unbalanced.
+  before_state: 'Two disjoint data-generating groups, each providing observations
+    of a response function μ_g(x) for g ∈ {0,1}, with the target being the difference
+    τ(x) = μ₁(x) − μ₀(x). Individual-level effects are never jointly observed (fundamental
+    problem of causal inference). Group sizes may be highly unbalanced.
 
     '
-  obstacle: 'Directly differencing two separately estimated response functions (T-learner) forces the
-    CATE to inherit estimation error from both complex μ₀ and μ₁, and when one group is small the difference
-    is estimated from too few observations. Pooling into a single model (S-learner) risks the algorithm
-    ignoring the group indicator entirely, collapsing the CATE toward zero. Neither approach can exploit
-    structural simplicity of τ(x) when μ₀ and μ₁ are complex.
+  obstacle: 'Directly differencing two separately estimated response functions (T-learner)
+    forces the CATE to inherit estimation error from both complex μ₀ and μ₁, and when
+    one group is small the difference is estimated from too few observations. Pooling
+    into a single model (S-learner) risks the algorithm ignoring the group indicator
+    entirely, collapsing the CATE toward zero. Neither approach can exploit structural
+    simplicity of τ(x) when μ₀ and μ₁ are complex.
 
     '
-  transformation: '(1) Fit μ̂₀ on group-0 data and μ̂₁ on group-1 data with any base learner. (2) For
-    each unit in group g, impute D_g = (μ̂_{1−g}(X) − Y) using the *other* group''s model, converting
-    the unobserved-effect problem into a standard regression of imputed effects on covariates within each
-    group. (3) Combine the two second-stage CATE estimates τ̂₀(x) and τ̂₁(x) via a propensity-weighted
-    average g(x)·τ̂₀(x) + (1−g(x))·τ̂₁(x).
+  transformation: '(1) Fit μ̂₀ on group-0 data and μ̂₁ on group-1 data with any base
+    learner. (2) For each unit in group g, impute D_g = (μ̂_{1−g}(X) − Y) using the
+    *other* group''s model, converting the unobserved-effect problem into a standard
+    regression of imputed effects on covariates within each group. (3) Combine the
+    two second-stage CATE estimates τ̂₀(x) and τ̂₁(x) via a propensity-weighted average
+    g(x)·τ̂₀(x) + (1−g(x))·τ̂₁(x).
 
     '
-  invariant_exploited: 'The CATE τ(x) can be structurally simpler (e.g., linear, sparse) than the response
-    functions μ₀(x) and μ₁(x). By regressing imputed effects directly on covariates, the second-stage
-    learner operates in the simpler CATE function class, decoupling estimation complexity from response-function
-    complexity. The propensity-weighted combination exploits the fact that the larger group yields a more
-    accurate first-stage model, producing more reliable imputed effects for the smaller group.
+  invariant_exploited: 'The CATE τ(x) can be structurally simpler (e.g., linear, sparse)
+    than the response functions μ₀(x) and μ₁(x). By regressing imputed effects directly
+    on covariates, the second-stage learner operates in the simpler CATE function
+    class, decoupling estimation complexity from response-function complexity. The
+    propensity-weighted combination exploits the fact that the larger group yields
+    a more accurate first-stage model, producing more reliable imputed effects for
+    the smaller group.
 
     '
-  cost_paid: 'Two first-stage regressions plus two second-stage regressions (four model fits total) instead
-    of two (T-learner) or one (S-learner). First-stage estimation error propagates into the imputed effects
-    D_g, introducing additional variance relative to direct CATE estimation when both groups are large
-    and balanced. Requires estimation of the propensity score g(x) for the final combination step.
+  cost_paid: 'Two first-stage regressions plus two second-stage regressions (four
+    model fits total) instead of two (T-learner) or one (S-learner). First-stage estimation
+    error propagates into the imputed effects D_g, introducing additional variance
+    relative to direct CATE estimation when both groups are large and balanced. Requires
+    estimation of the propensity score g(x) for the final combination step.
 
     '
   preconditions:
-  - Ignorability — conditional on observed covariates, treatment assignment is independent of potential
-    outcomes
-  - Overlap — propensity score e(x) is bounded away from 0 and 1 so cross-group predictions are well-defined
-  - A consistent base learner exists for estimating conditional outcome functions μ₀(x) and μ₁(x)
+  - Ignorability — conditional on observed covariates, treatment assignment is independent
+    of potential outcomes
+  - Overlap — propensity score e(x) is bounded away from 0 and 1 so cross-group predictions
+    are well-defined
+  - A consistent base learner exists for estimating conditional outcome functions
+    μ₀(x) and μ₁(x)
   failure_modes:
-  - When the true CATE is identically zero, the S-learner outperforms because it pools all data and naturally
-    shrinks toward zero; the X-learner's cross-imputation adds noise without benefit
-  - When both groups are small, first-stage models are poorly estimated, and imputed effects D_g are noisy,
-    compounding estimation error in both second stages
-  - When the propensity score is near 0 or 1 (weak overlap), cross-group predictions extrapolate outside
-    the observed support, producing unreliable imputed effects
-  - When the CATE is as complex as the response functions, the second-stage regression gains no simplicity
-    advantage and the X-learner reduces to a noisy variant of the T-learner
+  - When the true CATE is identically zero, the S-learner outperforms because it pools
+    all data and naturally shrinks toward zero; the X-learner's cross-imputation adds
+    noise without benefit
+  - When both groups are small, first-stage models are poorly estimated, and imputed
+    effects D_g are noisy, compounding estimation error in both second stages
+  - When the propensity score is near 0 or 1 (weak overlap), cross-group predictions
+    extrapolate outside the observed support, producing unreliable imputed effects
+  - When the CATE is as complex as the response functions, the second-stage regression
+    gains no simplicity advantage and the X-learner reduces to a noisy variant of
+    the T-learner
 sources:
 - id: PMC-6410831
-  title: Metalearners for estimating heterogeneous treatment effects using machine learning
+  title: Metalearners for estimating heterogeneous treatment effects using machine
+    learning
   url: https://doi.org/10.1073/pnas.1804597116
 solves:
 - P-metalearners-for-estimating-heterogeneous-treatment-effe
@@ -184,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

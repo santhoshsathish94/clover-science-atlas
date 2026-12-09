@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W1975596662
 kind: solved_problem
-title: Strongly enhanced current densities in superconducting coated conductors of YBa2Cu3O7–x + BaZrO3
+title: Strongly enhanced current densities in superconducting coated conductors of
+  YBa2Cu3O7–x + BaZrO3
 year: 2004
 streams:
 - engineering
@@ -12,164 +13,185 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6e18aad1b4231bfc3703bb2b276a20ba28edd2c6d270bc07ceaa4465c0609098
-one_sentence_insight: Adding 5 mol.% BaZrO₃ to a YBCO target during PLD creates nano-particles whose large
-  lattice misfit nucleates a dense forest of c-axis dislocations, boosting in-field critical current density
-  up to fivefold.
-the_trick: BaZrO₃ has a high melting point and does not substitute into the YBCO lattice, so during pulsed
-  laser deposition it remains as a distinct second phase that grows as small (modal 10 nm) cube-on-cube
-  nano-particles inside the film. The ~9.4 % lattice mismatch between BaZrO₃ (a ≈ 4.23 Å) and YBCO (a
-  ≈ 3.85 Å) generates c-aligned misfit edge dislocations at spacing below 50 nm, achieving a columnar
-  defect density of at least 400 µm⁻² — roughly five times denser than pure PLD YBCO — which dramatically
+one_sentence_insight: Adding 5 mol.% BaZrO₃ to a YBCO target during PLD creates nano-particles
+  whose large lattice misfit nucleates a dense forest of c-axis dislocations, boosting
+  in-field critical current density up to fivefold.
+the_trick: BaZrO₃ has a high melting point and does not substitute into the YBCO lattice,
+  so during pulsed laser deposition it remains as a distinct second phase that grows
+  as small (modal 10 nm) cube-on-cube nano-particles inside the film. The ~9.4 % lattice
+  mismatch between BaZrO₃ (a ≈ 4.23 Å) and YBCO (a ≈ 3.85 Å) generates c-aligned misfit
+  edge dislocations at spacing below 50 nm, achieving a columnar defect density of
+  at least 400 µm⁻² — roughly five times denser than pure PLD YBCO — which dramatically
   enhances correlated flux pinning along the c-axis.
-counterfactual: Without BaZrO₃ nano-particles, dislocation density is governed solely by growth island
-  size, yielding spacings of 100–500 nm that are too sparse to pin vortices effectively at high fields,
-  leaving a large gap between the irreversibility field and practical operating conditions. Reducing growth
-  temperature to shrink islands degrades crystalline quality, making it a destructive trade-off rather
-  than a solution.
+counterfactual: Without BaZrO₃ nano-particles, dislocation density is governed solely
+  by growth island size, yielding spacings of 100–500 nm that are too sparse to pin
+  vortices effectively at high fields, leaving a large gap between the irreversibility
+  field and practical operating conditions. Reducing growth temperature to shrink
+  islands degrades crystalline quality, making it a destructive trade-off rather than
+  a solution.
 enabling_conditions:
-- BaZrO₃ must have a high melting temperature relative to YBCO so that its growth kinetics remain slow,
-  producing small nano-particles rather than large agglomerates.
-- Zr must not substitute into the YBCO crystal structure, ensuring BaZrO₃ remains a chemically distinct
-  second phase rather than dissolving into the matrix.
-- The lattice mismatch between BaZrO₃ and YBCO must be large enough (~9 %) to generate misfit dislocations
-  but the particles must still grow heteroepitaxially (cube-on-cube) to maintain film crystallinity.
-- PLD co-deposition from a mixed ceramic target must produce homogeneous dispersion of BaZrO₃ within the
-  growing YBCO film, avoiding agglomeration at grain boundaries.
-- Substrate temperature (760–790 °C) and oxygen pressure (200 mTorr) must be high enough to maintain YBCO
-  superconducting quality while allowing nano-particle formation.
+- BaZrO₃ must have a high melting temperature relative to YBCO so that its growth
+  kinetics remain slow, producing small nano-particles rather than large agglomerates.
+- Zr must not substitute into the YBCO crystal structure, ensuring BaZrO₃ remains
+  a chemically distinct second phase rather than dissolving into the matrix.
+- The lattice mismatch between BaZrO₃ and YBCO must be large enough (~9 %) to generate
+  misfit dislocations but the particles must still grow heteroepitaxially (cube-on-cube)
+  to maintain film crystallinity.
+- PLD co-deposition from a mixed ceramic target must produce homogeneous dispersion
+  of BaZrO₃ within the growing YBCO film, avoiding agglomeration at grain boundaries.
+- Substrate temperature (760–790 °C) and oxygen pressure (200 mTorr) must be high
+  enough to maintain YBCO superconducting quality while allowing nano-particle formation.
 problem_structure:
-  objects: Thin-film superconducting YBCO coated conductors on buffered metallic substrates, second-phase
-    BaZrO₃ nano-particles embedded in the film matrix, c-axis edge dislocations nucleated at particle-matrix
-    interfaces, and magnetic flux vortices penetrating the superconductor under applied field.
-  unknown: The optimal microstructural configuration — nano-particle size, density, spacing, and dislocation
-    density — that maximises the in-field critical current density Jc(H) across a wide angular range without
-    destroying zero-field superconducting properties.
-  constraints: The film must remain epitaxially aligned (cube-on-cube) with the substrate; the second
-    phase must not agglomerate at grain boundaries; the nano-particles must be heteroepitaxial with the
-    matrix; Tc and self-field Jc cannot be severely degraded; the process must be compatible with industrial
-    coated-conductor manufacturing on buffered metallic substrates.
-  objective: Maximise the in-field critical current density Jc at high magnetic fields (1–7 T) and 75.5
-    K by engineering a dense array of correlated c-axis pinning centres, while maintaining acceptable
-    zero-field performance and film crystallinity.
-  regime: Thin-film, high-temperature superconductor regime at 75.5 K in applied magnetic fields of 1–7
-    T, with field oriented at various angles relative to the c-axis; films are ~1 µm thick on IBAD-MgO
-    buffered metallic substrates or STO single crystals.
-  invariants: The cube-on-cube heteroepitaxial relationship between BaZrO₃ and YBCO is preserved; the
-    YBCO crystal structure and orthorhombic symmetry are maintained; the total film thickness and substrate
-    buffer architecture remain unchanged; the fundamental pinning force identity Fp = µ₀ H Jc holds throughout.
+  objects: Thin-film superconducting YBCO coated conductors on buffered metallic substrates,
+    second-phase BaZrO₃ nano-particles embedded in the film matrix, c-axis edge dislocations
+    nucleated at particle-matrix interfaces, and magnetic flux vortices penetrating
+    the superconductor under applied field.
+  unknown: The optimal microstructural configuration — nano-particle size, density,
+    spacing, and dislocation density — that maximises the in-field critical current
+    density Jc(H) across a wide angular range without destroying zero-field superconducting
+    properties.
+  constraints: The film must remain epitaxially aligned (cube-on-cube) with the substrate;
+    the second phase must not agglomerate at grain boundaries; the nano-particles
+    must be heteroepitaxial with the matrix; Tc and self-field Jc cannot be severely
+    degraded; the process must be compatible with industrial coated-conductor manufacturing
+    on buffered metallic substrates.
+  objective: Maximise the in-field critical current density Jc at high magnetic fields
+    (1–7 T) and 75.5 K by engineering a dense array of correlated c-axis pinning centres,
+    while maintaining acceptable zero-field performance and film crystallinity.
+  regime: Thin-film, high-temperature superconductor regime at 75.5 K in applied magnetic
+    fields of 1–7 T, with field oriented at various angles relative to the c-axis;
+    films are ~1 µm thick on IBAD-MgO buffered metallic substrates or STO single crystals.
+  invariants: The cube-on-cube heteroepitaxial relationship between BaZrO₃ and YBCO
+    is preserved; the YBCO crystal structure and orthorhombic symmetry are maintained;
+    the total film thickness and substrate buffer architecture remain unchanged; the
+    fundamental pinning force identity Fp = µ₀ H Jc holds throughout.
 failed_attempts:
 - approach: Heavy ion irradiation to introduce columnar defects as pinning centres
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Heavy ion irradiation can reduce vortex mobility by creating columnar defects, but it
-    is impractical for treatment of full-length coated conductors due to the equipment scale, cost, and
-    non-uniformity of ion penetration over long tape lengths.
+  why_it_failed: Heavy ion irradiation can reduce vortex mobility by creating columnar
+    defects, but it is impractical for treatment of full-length coated conductors
+    due to the equipment scale, cost, and non-uniformity of ion penetration over long
+    tape lengths.
   span: s:004
-- approach: Growth on mis-cut single crystal substrates to introduce columnar growth defects
+- approach: Growth on mis-cut single crystal substrates to introduce columnar growth
+    defects
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Mis-cut substrates introduce columnar growth defects that improve Jc at 77 K by up to
-    50 %, but only at a particular field orientation and magnitude, making the improvement useless for
-    applications where the field direction varies.
+  why_it_failed: Mis-cut substrates introduce columnar growth defects that improve
+    Jc at 77 K by up to 50 %, but only at a particular field orientation and magnitude,
+    making the improvement useless for applications where the field direction varies.
   span: s:004
 - approach: Multi-layering or adding particles on the substrate surface
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Adding particles on the substrate surface yields some improvements in thin films on single
-    crystal substrates, but these methods have not translated to practical buffered metallic substrates
-    used in commercial coated-conductor manufacturing.
+  why_it_failed: Adding particles on the substrate surface yields some improvements
+    in thin films on single crystal substrates, but these methods have not translated
+    to practical buffered metallic substrates used in commercial coated-conductor
+    manufacturing.
   span: s:004
 - approach: BaZrO₃ addition in bulk melt-processed YBCO
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: In bulk melt-processed YBCO, BaZrO₃ agglomerated at grain growth fronts and, because
-    of heteroepitaxial matching with the YBCO lattice, acted as a seed to nucleate multiple grains instead
-    of a single domain, destroying film quality.
+  why_it_failed: In bulk melt-processed YBCO, BaZrO₃ agglomerated at grain growth
+    fronts and, because of heteroepitaxial matching with the YBCO lattice, acted as
+    a seed to nucleate multiple grains instead of a single domain, destroying film
+    quality.
   span: s:006
 operator_interface:
   requires:
-  - A host matrix phase and a second-phase material with a large lattice mismatch (≥ ~5 %) yet compatible
-    crystal symmetry for heteroepitaxial alignment
-  - The second phase must be thermodynamically stable and kinetically inert (non-substituting) within
-    the host matrix at processing temperature
-  - A deposition or synthesis method capable of producing fine, non-agglomerating dispersion of the second
-    phase at nanoscale within the host
+  - A host matrix phase and a second-phase material with a large lattice mismatch
+    (≥ ~5 %) yet compatible crystal symmetry for heteroepitaxial alignment
+  - The second phase must be thermodynamically stable and kinetically inert (non-substituting)
+    within the host matrix at processing temperature
+  - A deposition or synthesis method capable of producing fine, non-agglomerating
+    dispersion of the second phase at nanoscale within the host
   - A substrate or template enabling epitaxial texturing of both host and second phase
   produces:
-  - A dense array of correlated linear defects (dislocations) at spacing significantly below the intrinsic
-    defect spacing of the pure host matrix
-  - Enhanced resistance against a transport or field-driven degradation mechanism across a broad angular
-    or parameter range
+  - A dense array of correlated linear defects (dislocations) at spacing significantly
+    below the intrinsic defect spacing of the pure host matrix
+  - Enhanced resistance against a transport or field-driven degradation mechanism
+    across a broad angular or parameter range
   conflicts_with:
-  - When zero-field or baseline performance at the lowest operating point is the primary figure of merit
-    (the introduced defect density degrades intrinsic order-parameter quality)
+  - When zero-field or baseline performance at the lowest operating point is the primary
+    figure of merit (the introduced defect density degrades intrinsic order-parameter
+    quality)
   - When the second phase agglomerates rather than dispersing, destroying host crystallinity
-  - When the lattice mismatch is too small to generate sufficient strain-driven defect density, or too
-    large to maintain epitaxial alignment
+  - When the lattice mismatch is too small to generate sufficient strain-driven defect
+    density, or too large to maintain epitaxial alignment
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: strain_mismatch_defect_seeding
-  abstract_form: 'Introduce a finely dispersed second phase with large lattice mismatch but compatible
-    symmetry into a host matrix, generating a dense array of correlated linear defects at sub-intrinsic
-    spacing to enhance a resistance-to-external-driving mechanism.
+  abstract_form: 'Introduce a finely dispersed second phase with large lattice mismatch
+    but compatible symmetry into a host matrix, generating a dense array of correlated
+    linear defects at sub-intrinsic spacing to enhance a resistance-to-external-driving
+    mechanism.
 
     '
-  before_state: 'A single-phase crystalline host matrix with a low intrinsic density of linear defects,
-    whose spacing is governed by the natural growth-island or domain size, providing insufficient resistance
-    to an external field-driven degradation process.
+  before_state: 'A single-phase crystalline host matrix with a low intrinsic density
+    of linear defects, whose spacing is governed by the natural growth-island or domain
+    size, providing insufficient resistance to an external field-driven degradation
+    process.
 
     '
-  obstacle: 'The intrinsic defect density is too sparse to effectively impede the external driving mechanism;
-    reducing defect spacing by conventional means (e.g., lowering growth temperature) degrades the host''s
-    crystalline quality and intrinsic performance, creating a non-trivial trade-off between defect density
-    and matrix order.
+  obstacle: 'The intrinsic defect density is too sparse to effectively impede the
+    external driving mechanism; reducing defect spacing by conventional means (e.g.,
+    lowering growth temperature) degrades the host''s crystalline quality and intrinsic
+    performance, creating a non-trivial trade-off between defect density and matrix
+    order.
 
     '
-  transformation: 'Co-synthesize or co-deposit a second-phase material that (a) remains thermodynamically
-    distinct (non-substituting) within the host, (b) has a large lattice mismatch (≥ ~5 %) with the host,
-    and (c) shares compatible crystal symmetry for heteroepitaxial alignment. The resulting nano-particles
-    nucleate correlated linear defects at the particle–matrix interface at spacing inversely proportional
-    to the lattice strain, achieving defect densities far exceeding the intrinsic density without requiring
-    degradation of host growth conditions.
+  transformation: 'Co-synthesize or co-deposit a second-phase material that (a) remains
+    thermodynamically distinct (non-substituting) within the host, (b) has a large
+    lattice mismatch (≥ ~5 %) with the host, and (c) shares compatible crystal symmetry
+    for heteroepitaxial alignment. The resulting nano-particles nucleate correlated
+    linear defects at the particle–matrix interface at spacing inversely proportional
+    to the lattice strain, achieving defect densities far exceeding the intrinsic
+    density without requiring degradation of host growth conditions.
 
     '
-  invariant_exploited: 'The epitaxial orientation relationship between second phase and host matrix is
-    preserved despite large lattice mismatch, enabling coherent or semi-coherent interface formation;
-    the resulting periodic strain field generates a regular array of misfit dislocations whose density
-    scales with the mismatch magnitude, exploiting the algebraic relationship between lattice strain and
-    dislocation spacing (Frank–van der Merrel / Matthews–Blakeslee criterion).
+  invariant_exploited: 'The epitaxial orientation relationship between second phase
+    and host matrix is preserved despite large lattice mismatch, enabling coherent
+    or semi-coherent interface formation; the resulting periodic strain field generates
+    a regular array of misfit dislocations whose density scales with the mismatch
+    magnitude, exploiting the algebraic relationship between lattice strain and dislocation
+    spacing (Frank–van der Merrel / Matthews–Blakeslee criterion).
 
     '
-  cost_paid: 'A slight reduction in the host matrix''s intrinsic order-parameter quality (e.g., transition
-    temperature and zero-field performance) due to the introduced defect density; the exact chemical composition
-    of the nano-particles may shift due to interfacial reactions, leaving the active phase partially uncertain;
-    only a single composition ratio and second-phase type are typically optimized, leaving the parameter
-    space under-explored.
+  cost_paid: 'A slight reduction in the host matrix''s intrinsic order-parameter quality
+    (e.g., transition temperature and zero-field performance) due to the introduced
+    defect density; the exact chemical composition of the nano-particles may shift
+    due to interfacial reactions, leaving the active phase partially uncertain; only
+    a single composition ratio and second-phase type are typically optimized, leaving
+    the parameter space under-explored.
 
     '
   preconditions:
-  - A second-phase material exists with large lattice mismatch (≥ ~5 %) but compatible crystal symmetry
-    for heteroepitaxial alignment with the host
-  - The second phase is thermodynamically stable and kinetically inert (does not dissolve or substitute
-    into the host lattice) at the processing temperature
-  - The synthesis or deposition method can produce fine (nanoscale), non-agglomerating dispersion of the
-    second phase within the host matrix
-  - The host matrix can be grown under conditions that preserve crystalline quality despite the presence
-    of the second phase
+  - A second-phase material exists with large lattice mismatch (≥ ~5 %) but compatible
+    crystal symmetry for heteroepitaxial alignment with the host
+  - The second phase is thermodynamically stable and kinetically inert (does not dissolve
+    or substitute into the host lattice) at the processing temperature
+  - The synthesis or deposition method can produce fine (nanoscale), non-agglomerating
+    dispersion of the second phase within the host matrix
+  - The host matrix can be grown under conditions that preserve crystalline quality
+    despite the presence of the second phase
   failure_modes:
-  - If the second phase agglomerates at growth fronts, it nucleates multiple domains instead of remaining
-    dispersed, destroying host crystallinity and film quality
-  - If the lattice mismatch is too small, the induced strain is insufficient to generate defect density
-    above the intrinsic baseline, yielding negligible improvement
-  - If the lattice mismatch is too large, the epitaxial relationship breaks down and the second phase
-    grows as randomly oriented inclusions rather than aligned nano-particles
-  - If the second-phase concentration exceeds an optimal threshold, the cumulative defect density degrades
-    the host's intrinsic performance beyond the point where in-field gains compensate
-  - If the processing temperature causes significant interdiffusion or reaction at the particle–matrix
-    interface, the distinct second-phase identity is lost and defect generation ceases
+  - If the second phase agglomerates at growth fronts, it nucleates multiple domains
+    instead of remaining dispersed, destroying host crystallinity and film quality
+  - If the lattice mismatch is too small, the induced strain is insufficient to generate
+    defect density above the intrinsic baseline, yielding negligible improvement
+  - If the lattice mismatch is too large, the epitaxial relationship breaks down and
+    the second phase grows as randomly oriented inclusions rather than aligned nano-particles
+  - If the second-phase concentration exceeds an optimal threshold, the cumulative
+    defect density degrades the host's intrinsic performance beyond the point where
+    in-field gains compensate
+  - If the processing temperature causes significant interdiffusion or reaction at
+    the particle–matrix interface, the distinct second-phase identity is lost and
+    defect generation ceases
 sources:
 - id: W1975596662
-  title: Strongly enhanced current densities in superconducting coated conductors of YBa2Cu3O7–x + BaZrO3
+  title: Strongly enhanced current densities in superconducting coated conductors
+    of YBa2Cu3O7–x + BaZrO3
   url: https://doi.org/10.1038/nmat1156
 solves:
 - P-strongly-enhanced-current-densities-in-superconducting-c
@@ -211,6 +233,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

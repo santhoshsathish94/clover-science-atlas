@@ -12,141 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: a70cd6e62076a6085cee092fac9988fffeeb06843cd3a09f50a41192152d4de0
-one_sentence_insight: Multicollinearity between correlated predictors inflates standard errors and destabilizes
-  coefficient estimates in multivariable regression, even when overall model fit and predictions remain
-  unaffected.
-the_trick: Systematically simulate datasets under controlled pairwise correlation scenarios (r = 0.1 to
-  0.85) while holding other correlations fixed, then track how regression coefficients, standard errors,
-  t-statistics, p-values, and VIFs degrade across scenarios. Validate the simulation findings against
-  real data from the Cameron County Hispanic Cohort where BMI and waist circumference (r = 0.86) were
-  entered jointly into blood pressure models.
-counterfactual: Without this diagnostic step, researchers would continue reporting misleading individual
-  predictor effects — for example, concluding waist circumference has no association with blood pressure
-  when assessed alongside BMI, simply because multicollinearity obscured its independent contribution.
+one_sentence_insight: Multicollinearity between correlated predictors inflates standard
+  errors and destabilizes coefficient estimates in multivariable regression, even
+  when overall model fit and predictions remain unaffected.
+the_trick: Systematically simulate datasets under controlled pairwise correlation
+  scenarios (r = 0.1 to 0.85) while holding other correlations fixed, then track how
+  regression coefficients, standard errors, t-statistics, p-values, and VIFs degrade
+  across scenarios. Validate the simulation findings against real data from the Cameron
+  County Hispanic Cohort where BMI and waist circumference (r = 0.86) were entered
+  jointly into blood pressure models.
+counterfactual: Without this diagnostic step, researchers would continue reporting
+  misleading individual predictor effects — for example, concluding waist circumference
+  has no association with blood pressure when assessed alongside BMI, simply because
+  multicollinearity obscured its independent contribution.
 enabling_conditions:
-- Multivariate normal data generation with controlled covariance matrix Σ = DRD enabling systematic correlation
-  manipulation
-- Large replication count (1000 per scenario) to average out sampling noise and isolate collinearity effects
-- Real-world validation dataset (CCHC, n=2874) with naturally occurring high collinearity (r=0.86) to
-  confirm simulation predictions
-- VIF computation framework linking pairwise correlation to standard error inflation via VIF = 1/(1 −
-  R²ⱼ)
+- Multivariate normal data generation with controlled covariance matrix Σ = DRD enabling
+  systematic correlation manipulation
+- Large replication count (1000 per scenario) to average out sampling noise and isolate
+  collinearity effects
+- Real-world validation dataset (CCHC, n=2874) with naturally occurring high collinearity
+  (r=0.86) to confirm simulation predictions
+- VIF computation framework linking pairwise correlation to standard error inflation
+  via VIF = 1/(1 − R²ⱼ)
 problem_structure:
-  objects: Multivariable linear regression model y = β₀ + β₁x₁ + β₂x₂ + β₃x₃ + ε with predictors drawn
-    from multivariate normal distributions parameterized by a covariance matrix Σ = DRD, where R is a
-    pre-specified correlation matrix and D is a diagonal matrix of standard deviations.
-  unknown: The mapping from pairwise correlation levels among predictors to degradation in regression
-    coefficient magnitudes, standard errors, t-statistics, p-values, and sign stability — and the threshold
-    at which inference becomes unreliable.
-  constraints: Predictors must be entered simultaneously in the same regression model; sample size is
-    fixed at 800 per simulation; correlations among non-target predictor pairs are held constant to isolate
-    pairwise effects; the model is linear with Gaussian errors.
-  objective: Quantify how increasing pairwise correlation among predictors inflates standard errors (proportional
-    to √VIF), destabilizes coefficient signs, and erodes statistical significance, while establishing
-    that VIF alone is an insufficient diagnostic.
-  regime: Finite-sample regime (n=800) with moderate to strong pairwise correlations (r = 0.1 to 0.85);
-    the problem is most acute when r ≥ 0.5 and VIF < 5, where conventional thresholds give false reassurance.
-  invariants: Overall model fit (R², F-statistic) and predicted values remain unchanged regardless of
-    collinearity level; the sum of explained variance is conserved even as its attribution to individual
-    predictors shifts.
+  objects: Multivariable linear regression model y = β₀ + β₁x₁ + β₂x₂ + β₃x₃ + ε with
+    predictors drawn from multivariate normal distributions parameterized by a covariance
+    matrix Σ = DRD, where R is a pre-specified correlation matrix and D is a diagonal
+    matrix of standard deviations.
+  unknown: The mapping from pairwise correlation levels among predictors to degradation
+    in regression coefficient magnitudes, standard errors, t-statistics, p-values,
+    and sign stability — and the threshold at which inference becomes unreliable.
+  constraints: Predictors must be entered simultaneously in the same regression model;
+    sample size is fixed at 800 per simulation; correlations among non-target predictor
+    pairs are held constant to isolate pairwise effects; the model is linear with
+    Gaussian errors.
+  objective: Quantify how increasing pairwise correlation among predictors inflates
+    standard errors (proportional to √VIF), destabilizes coefficient signs, and erodes
+    statistical significance, while establishing that VIF alone is an insufficient
+    diagnostic.
+  regime: Finite-sample regime (n=800) with moderate to strong pairwise correlations
+    (r = 0.1 to 0.85); the problem is most acute when r ≥ 0.5 and VIF < 5, where conventional
+    thresholds give false reassurance.
+  invariants: Overall model fit (R², F-statistic) and predicted values remain unchanged
+    regardless of collinearity level; the sum of explained variance is conserved even
+    as its attribution to individual predictors shifts.
 failed_attempts:
-- approach: Rule-of-thumb pairwise correlation cutoffs (r = 0.5 or r = 0.80) used as binary thresholds
-    to decide whether multicollinearity is present or absent.
+- approach: Rule-of-thumb pairwise correlation cutoffs (r = 0.5 or r = 0.80) used
+    as binary thresholds to decide whether multicollinearity is present or absent.
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: These fixed cutoffs gave a false sense of safety because even correlations below the
-    threshold (e.g., r = 0.25 among multiple predictors) could produce significant multicollinearity effects
-    on coefficient stability and significance, and no universal agreement existed on which cutoff to use.
+  why_it_failed: These fixed cutoffs gave a false sense of safety because even correlations
+    below the threshold (e.g., r = 0.25 among multiple predictors) could produce significant
+    multicollinearity effects on coefficient stability and significance, and no universal
+    agreement existed on which cutoff to use.
   span: s:034
-- approach: VIF threshold rules (VIF < 5 or VIF < 10) used as the sole diagnostic for multicollinearity
-    severity.
+- approach: VIF threshold rules (VIF < 5 or VIF < 10) used as the sole diagnostic
+    for multicollinearity severity.
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The study demonstrated that even VIF < 5 could substantially impact epidemiologic results
-    — in scenario 9, VIF changed only 9.8% (from 1.02 to 1.12) while two predictors lost statistical significance
-    — proving VIF alone is an insufficient diagnostic.
+  why_it_failed: The study demonstrated that even VIF < 5 could substantially impact
+    epidemiologic results — in scenario 9, VIF changed only 9.8% (from 1.02 to 1.12)
+    while two predictors lost statistical significance — proving VIF alone is an insufficient
+    diagnostic.
   span: s:039
-- approach: Relying on overall model fit statistics (R², F-test) to assess regression quality without
-    examining individual predictor contributions.
+- approach: Relying on overall model fit statistics (R², F-test) to assess regression
+    quality without examining individual predictor contributions.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Multicollinearity does not affect overall model fit or predictions, so a model can appear
-    well-fitting while individual coefficient estimates are unstable, sign-flipped, or statistically insignificant
-    due to overlapping information among collinear predictors.
+  why_it_failed: Multicollinearity does not affect overall model fit or predictions,
+    so a model can appear well-fitting while individual coefficient estimates are
+    unstable, sign-flipped, or statistically insignificant due to overlapping information
+    among collinear predictors.
   span: s:003
 operator_interface:
   requires:
-  - A multivariable regression model with two or more predictors whose pairwise correlations are known
-    or estimable
-  - A diagnostic protocol that tracks coefficient magnitudes, standard errors, t-statistics, p-values,
-    and VIFs across controlled correlation scenarios (not VIF alone)
+  - A multivariable regression model with two or more predictors whose pairwise correlations
+    are known or estimable
+  - A diagnostic protocol that tracks coefficient magnitudes, standard errors, t-statistics,
+    p-values, and VIFs across controlled correlation scenarios (not VIF alone)
   produces:
-  - Quantified per-predictor variance inflation factor VIF_j = 1/(1 - R²_j) and standard-error inflation
-    factor √VIF_j
-  - A calibrated map from pairwise correlation strength to inference degradation (sign flips, significance
-    loss) enabling careful interpretation or variable consolidation
+  - Quantified per-predictor variance inflation factor VIF_j = 1/(1 - R²_j) and standard-error
+    inflation factor √VIF_j
+  - A calibrated map from pairwise correlation strength to inference degradation (sign
+    flips, significance loss) enabling careful interpretation or variable consolidation
   conflicts_with:
-  - When collinear predictors are in a near-perfect linear relationship (R²_j → 1), VIF diverges and the
-    regression model becomes numerically unstable; one predictor must be reparameterized or combined before
-    inference
-  - When more than two predictors carry even weak pairwise correlations (r ≈ 0.25), VIF alone underestimates
-    the cumulative inference damage, requiring multi-predictor scenario simulation rather than single-pair
-    diagnostics
+  - When collinear predictors are in a near-perfect linear relationship (R²_j → 1),
+    VIF diverges and the regression model becomes numerically unstable; one predictor
+    must be reparameterized or combined before inference
+  - When more than two predictors carry even weak pairwise correlations (r ≈ 0.25),
+    VIF alone underestimates the cumulative inference damage, requiring multi-predictor
+    scenario simulation rather than single-pair diagnostics
 operator_card:
   operator_class: partialling_out
-  abstract_form: 'When two or more predictors in a multivariable linear model are highly correlated, the
-    variance of each coefficient estimate is inflated by a factor of 1/(1 − R²_j), where R²_j is the proportion
-    of predictor j explained by the others, causing standard errors to grow, t-statistics to shrink, and
-    coefficient signs to flip — even though the model''s overall fit and predictions remain unchanged.
+  abstract_form: 'When two or more predictors in a multivariable linear model are
+    highly correlated, the variance of each coefficient estimate is inflated by a
+    factor of 1/(1 − R²_j), where R²_j is the proportion of predictor j explained
+    by the others, causing standard errors to grow, t-statistics to shrink, and coefficient
+    signs to flip — even though the model''s overall fit and predictions remain unchanged.
 
     '
-  before_state: 'A multivariable regression model y = β₀ + β₁x₁ + β₂x₂ + … + βₖxₖ + ε fitted by ordinary
-    least squares, where at least two predictors xⱼ, xₖ share substantial pairwise correlation r, and
-    the researcher intends to interpret each βⱼ as an independent effect.
+  before_state: 'A multivariable regression model y = β₀ + β₁x₁ + β₂x₂ + … + βₖxₖ
+    + ε fitted by ordinary least squares, where at least two predictors xⱼ, xₖ share
+    substantial pairwise correlation r, and the researcher intends to interpret each
+    βⱼ as an independent effect.
 
     '
-  obstacle: 'High pairwise correlation among predictors means the design matrix XᵀX is near-singular;
-    the shared variance between collinear predictors cannot be uniquely attributed to either one, so individual
-    coefficient estimates and their standard errors become unstable and statistically unreliable, even
-    though the joint predictive power of the model is unaffected.
+  obstacle: 'High pairwise correlation among predictors means the design matrix XᵀX
+    is near-singular; the shared variance between collinear predictors cannot be uniquely
+    attributed to either one, so individual coefficient estimates and their standard
+    errors become unstable and statistically unreliable, even though the joint predictive
+    power of the model is unaffected.
 
     '
-  transformation: 'Systematically vary the pairwise correlation r among predictors across a controlled
-    simulation grid (r = 0.1 to 0.85), fit the regression under each scenario, and track the resulting
-    changes in coefficient magnitudes, standard errors, t-statistics, p-values, and VIF_j = 1/(1 − R²_j);
-    validate the simulation-derived degradation curve against real data where collinear predictors are
-    entered jointly, thereby quantifying exactly how much inference is compromised at each correlation
+  transformation: 'Systematically vary the pairwise correlation r among predictors
+    across a controlled simulation grid (r = 0.1 to 0.85), fit the regression under
+    each scenario, and track the resulting changes in coefficient magnitudes, standard
+    errors, t-statistics, p-values, and VIF_j = 1/(1 − R²_j); validate the simulation-derived
+    degradation curve against real data where collinear predictors are entered jointly,
+    thereby quantifying exactly how much inference is compromised at each correlation
     level.
 
     '
-  invariant_exploited: 'The algebraic identity VIF_j = 1/(1 − R²_j) and the Frisch–Waugh–Lovell theorem:
-    the coefficient βⱼ equals the coefficient from regressing y on the residual of xⱼ after partialling
-    out all other predictors, so the variance of β̂ⱼ is σ² / [SSTⱼ(1 − R²_j)], making the inflation factor
-    exactly √VIF_j — a deterministic function of the collinearity structure alone.
+  invariant_exploited: 'The algebraic identity VIF_j = 1/(1 − R²_j) and the Frisch–Waugh–Lovell
+    theorem: the coefficient βⱼ equals the coefficient from regressing y on the residual
+    of xⱼ after partialling out all other predictors, so the variance of β̂ⱼ is σ²
+    / [SSTⱼ(1 − R²_j)], making the inflation factor exactly √VIF_j — a deterministic
+    function of the collinearity structure alone.
 
     '
-  cost_paid: 'Variance inflation by factor 1/(1 − R²_j): at r = 0.5 the standard error inflates by √1.33
-    ≈ 1.15×; at r = 0.85 by √3.64 ≈ 1.91× (nearly doubling). No bias is introduced in point estimates,
-    but statistical power is lost proportionally to √VIF, and at extreme collinearity (R²_j → 1) the variance
-    diverges, making inference impossible without reparameterization or variable consolidation.
+  cost_paid: 'Variance inflation by factor 1/(1 − R²_j): at r = 0.5 the standard error
+    inflates by √1.33 ≈ 1.15×; at r = 0.85 by √3.64 ≈ 1.91× (nearly doubling). No
+    bias is introduced in point estimates, but statistical power is lost proportionally
+    to √VIF, and at extreme collinearity (R²_j → 1) the variance diverges, making
+    inference impossible without reparameterization or variable consolidation.
 
     '
   preconditions:
-  - Predictors are measured on a common scale and entered into a single multivariable linear (or approximately
-    linear) model
-  - Pairwise or partial correlations among predictors are known or can be estimated from the data
-  - The researcher's goal includes interpreting individual predictor effects, not merely maximizing predictive
-    accuracy
+  - Predictors are measured on a common scale and entered into a single multivariable
+    linear (or approximately linear) model
+  - Pairwise or partial correlations among predictors are known or can be estimated
+    from the data
+  - The researcher's goal includes interpreting individual predictor effects, not
+    merely maximizing predictive accuracy
   failure_modes:
-  - VIF alone is an insufficient diagnostic — when multiple predictors carry even weak pairwise correlations
-    (r ≈ 0.25), cumulative collinearity degrades inference while individual VIFs remain below conventional
-    thresholds (e.g., < 5)
-  - The diagnostic identifies but does not resolve collinearity; when R²_j approaches 1, the only remedy
-    is to reparameterize (express one predictor as a function of the other) or combine collinear predictors
-    into a single composite variable
-  - The simulation framework demonstrated effects only for continuous predictors; collinearity involving
-    categorical or mixed-type predictors may produce different degradation patterns not captured by the
-    VIF formula alone
+  - VIF alone is an insufficient diagnostic — when multiple predictors carry even
+    weak pairwise correlations (r ≈ 0.25), cumulative collinearity degrades inference
+    while individual VIFs remain below conventional thresholds (e.g., < 5)
+  - The diagnostic identifies but does not resolve collinearity; when R²_j approaches
+    1, the only remedy is to reparameterize (express one predictor as a function of
+    the other) or combine collinear predictors into a single composite variable
+  - The simulation framework demonstrated effects only for continuous predictors;
+    collinearity involving categorical or mixed-type predictors may produce different
+    degradation patterns not captured by the VIF formula alone
 sources:
 - id: PMC-4888898
   title: Multicollinearity in Regression Analyses Conducted in Epidemiologic Studies
@@ -189,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

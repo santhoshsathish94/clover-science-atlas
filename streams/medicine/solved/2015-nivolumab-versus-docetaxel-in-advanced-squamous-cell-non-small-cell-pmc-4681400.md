@@ -12,126 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5f5a3174de1bc1820da298e72a654440f647d0bb48fe9440f3a55499706ca90a
-one_sentence_insight: Blocking the PD-1 immune checkpoint with nivolumab cuts death risk by 41% and nearly
-  doubles one-year survival versus docetaxel in advanced squamous-cell NSCLC.
-the_trick: Instead of attacking tumor cells directly with cytotoxic chemotherapy, nivolumab binds to the
-  PD-1 receptor on activated T cells and blocks the PD-L1-mediated inhibitory signal that tumors exploit
-  for immune escape. This restores the patient's own antitumor immune response, producing superior survival
-  with dramatically fewer severe side effects (7% vs. 55% grade 3–4 events).
-counterfactual: Without checkpoint blockade, second-line squamous-cell NSCLC outcomes remained essentially
-  unchanged since docetaxel's approval in 1999, with a real-world median overall survival of only 6.4
-  months and a 1-year survival rate of 22%. No single-agent therapy had demonstrated superior survival
-  to docetaxel in this population.
+one_sentence_insight: Blocking the PD-1 immune checkpoint with nivolumab cuts death
+  risk by 41% and nearly doubles one-year survival versus docetaxel in advanced squamous-cell
+  NSCLC.
+the_trick: Instead of attacking tumor cells directly with cytotoxic chemotherapy,
+  nivolumab binds to the PD-1 receptor on activated T cells and blocks the PD-L1-mediated
+  inhibitory signal that tumors exploit for immune escape. This restores the patient's
+  own antitumor immune response, producing superior survival with dramatically fewer
+  severe side effects (7% vs. 55% grade 3–4 events).
+counterfactual: Without checkpoint blockade, second-line squamous-cell NSCLC outcomes
+  remained essentially unchanged since docetaxel's approval in 1999, with a real-world
+  median overall survival of only 6.4 months and a 1-year survival rate of 22%. No
+  single-agent therapy had demonstrated superior survival to docetaxel in this population.
 enabling_conditions:
-- Tumor PD-L1 expression engages PD-1 on T cells, creating a targetable immune-evasion mechanism present
-  in squamous-cell NSCLC
-- Nivolumab is a fully human IgG4 antibody with high specificity for PD-1, enabling selective checkpoint
-  blockade without cytotoxicity
-- Prior platinum-based chemotherapy primes T cells, which are then reinvigorated by PD-1 blockade rather
-  than requiring de novo immune activation
-- The benefit is PD-L1-expression-independent, removing the need for patient selection biomarkers
+- Tumor PD-L1 expression engages PD-1 on T cells, creating a targetable immune-evasion
+  mechanism present in squamous-cell NSCLC
+- Nivolumab is a fully human IgG4 antibody with high specificity for PD-1, enabling
+  selective checkpoint blockade without cytotoxicity
+- Prior platinum-based chemotherapy primes T cells, which are then reinvigorated by
+  PD-1 blockade rather than requiring de novo immune activation
+- The benefit is PD-L1-expression-independent, removing the need for patient selection
+  biomarkers
 problem_structure:
-  objects: Activated T cells bearing PD-1 receptors, tumor cells expressing PD-L1, and the PD-1–PD-L1
-    signaling axis that mediates immune escape in advanced squamous-cell NSCLC.
-  unknown: Whether disrupting PD-1-mediated inhibitory signaling yields superior overall survival and
-    tolerability compared to the existing cytotoxic standard (docetaxel) in a previously treated population.
-  constraints: Patients must have progressed after one prior platinum-containing regimen; squamous-cell
-    histology only (no EGFR/ALK targets); treatment continues until progression or unacceptable toxicity;
-    open-label design with independent data monitoring.
-  objective: Demonstrate statistically superior overall survival (hazard ratio < 1 with prespecified alpha-spending
-    boundary) and improved safety profile relative to docetaxel.
-  regime: Phase 3 randomized trial in heavily pretreated (second-line) advanced squamous-cell NSCLC, an
-    international multicenter population with a median follow-up sufficient to capture overall survival
-    events.
-  invariants: PD-L1 expression level is neither prognostic nor predictive of benefit across 1%, 5%, and
-    10% thresholds; the survival benefit is consistent regardless of PD-L1 status, prior paclitaxel use,
-    or geographic region.
+  objects: Activated T cells bearing PD-1 receptors, tumor cells expressing PD-L1,
+    and the PD-1–PD-L1 signaling axis that mediates immune escape in advanced squamous-cell
+    NSCLC.
+  unknown: Whether disrupting PD-1-mediated inhibitory signaling yields superior overall
+    survival and tolerability compared to the existing cytotoxic standard (docetaxel)
+    in a previously treated population.
+  constraints: Patients must have progressed after one prior platinum-containing regimen;
+    squamous-cell histology only (no EGFR/ALK targets); treatment continues until
+    progression or unacceptable toxicity; open-label design with independent data
+    monitoring.
+  objective: Demonstrate statistically superior overall survival (hazard ratio < 1
+    with prespecified alpha-spending boundary) and improved safety profile relative
+    to docetaxel.
+  regime: Phase 3 randomized trial in heavily pretreated (second-line) advanced squamous-cell
+    NSCLC, an international multicenter population with a median follow-up sufficient
+    to capture overall survival events.
+  invariants: PD-L1 expression level is neither prognostic nor predictive of benefit
+    across 1%, 5%, and 10% thresholds; the survival benefit is consistent regardless
+    of PD-L1 status, prior paclitaxel use, or geographic region.
 failed_attempts:
 - approach: Cytotoxic chemotherapy alone (docetaxel as standard second-line therapy)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Docetaxel attacks tumor cells through non-specific cytotoxic mechanisms but does not
-    address the PD-1/PD-L1 immune-evasion pathway that tumors exploit, leaving the fundamental resistance
-    mechanism untouched; median overall survival remained at 6.0 months with no improvement since its
-    1999 approval.
+  why_it_failed: Docetaxel attacks tumor cells through non-specific cytotoxic mechanisms
+    but does not address the PD-1/PD-L1 immune-evasion pathway that tumors exploit,
+    leaving the fundamental resistance mechanism untouched; median overall survival
+    remained at 6.0 months with no improvement since its 1999 approval.
   span: s:005
 - approach: Adding ramucirumab (anti-VEGFR2 antibody) to docetaxel
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The combination showed only a modest survival improvement (HR 0.86; P=0.02) while adding
-    significant toxicity, because targeting the angiogenesis pathway does not address the immune-evasion
-    mechanism driving tumor progression in squamous-cell NSCLC.
+  why_it_failed: The combination showed only a modest survival improvement (HR 0.86;
+    P=0.02) while adding significant toxicity, because targeting the angiogenesis
+    pathway does not address the immune-evasion mechanism driving tumor progression
+    in squamous-cell NSCLC.
   span: s:035
 - approach: Targeted therapies for specific genetic alterations (e.g., EGFR inhibitors)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Squamous-cell NSCLC lacks the specific genetic alterations (such as EGFR mutations) that
-    make other NSCLC subtypes susceptible to targeted therapies, rendering these agents ineffective or
-    not indicated for this histological subtype.
+  why_it_failed: Squamous-cell NSCLC lacks the specific genetic alterations (such
+    as EGFR mutations) that make other NSCLC subtypes susceptible to targeted therapies,
+    rendering these agents ineffective or not indicated for this histological subtype.
   span: s:005
 operator_interface:
   requires:
-  - A targetable receptor-ligand pair whose engagement actively suppresses an endogenous effector response
-  - An endogenous effector mechanism already present but functionally silenced (not absent)
+  - A targetable receptor-ligand pair whose engagement actively suppresses an endogenous
+    effector response
+  - An endogenous effector mechanism already present but functionally silenced (not
+    absent)
   - A blocking agent with sufficient affinity and specificity for the inhibitory receptor
   produces:
-  - Restored endogenous effector response with durable kinetics distinct from direct-cytotoxic decay profiles
+  - Restored endogenous effector response with durable kinetics distinct from direct-cytotoxic
+    decay profiles
   - Reduced collateral damage to non-target tissue relative to direct-cytotoxic alternatives
   conflicts_with:
-  - Conditions where the endogenous effector mechanism is absent or exhausted beyond recovery
+  - Conditions where the endogenous effector mechanism is absent or exhausted beyond
+    recovery
   - Conditions where the inhibitory signal is not the dominant resistance pathway
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A high-affinity blocking agent selectively binds to an inhibitory receptor-ligand interface,
-    removing a suppressive signal that was actively silencing an endogenous effector mechanism, thereby
-    restoring the effector''s native function against a shared target.
+  abstract_form: 'A high-affinity blocking agent selectively binds to an inhibitory
+    receptor-ligand interface, removing a suppressive signal that was actively silencing
+    an endogenous effector mechanism, thereby restoring the effector''s native function
+    against a shared target.
 
     '
-  before_state: 'An endogenous effector system is present and capable of acting on a target, but its function
-    is actively suppressed by a receptor-ligand engagement that transmits an inhibitory signal, creating
-    a state of induced quiescence rather than absence.
+  before_state: 'An endogenous effector system is present and capable of acting on
+    a target, but its function is actively suppressed by a receptor-ligand engagement
+    that transmits an inhibitory signal, creating a state of induced quiescence rather
+    than absence.
 
     '
-  obstacle: 'The target is protected by an active suppression pathway mediated through a specific receptor-ligand
-    interaction; direct attack on the target does not address the suppression mechanism, and prior interventions
-    targeting the target directly failed to overcome the dominant resistance pathway.
+  obstacle: 'The target is protected by an active suppression pathway mediated through
+    a specific receptor-ligand interaction; direct attack on the target does not address
+    the suppression mechanism, and prior interventions targeting the target directly
+    failed to overcome the dominant resistance pathway.
 
     '
-  transformation: 'Apply a blocking agent that competitively occupies the inhibitory receptor, preventing
-    ligand engagement and thereby interrupting the suppressive signal transduction, which releases the
-    endogenous effector from its induced quiescent state and restores its native activity against the
-    target.
+  transformation: 'Apply a blocking agent that competitively occupies the inhibitory
+    receptor, preventing ligand engagement and thereby interrupting the suppressive
+    signal transduction, which releases the endogenous effector from its induced quiescent
+    state and restores its native activity against the target.
 
     '
-  invariant_exploited: 'The endogenous effector mechanism remains intact and functional beneath the suppressive
-    signal; the inhibition is reversible and receptor-mediated, so removing the receptor-ligand engagement
-    is sufficient to restore full effector capacity without requiring de novo synthesis or external augmentation
-    of the effector.
+  invariant_exploited: 'The endogenous effector mechanism remains intact and functional
+    beneath the suppressive signal; the inhibition is reversible and receptor-mediated,
+    so removing the receptor-ligand engagement is sufficient to restore full effector
+    capacity without requiring de novo synthesis or external augmentation of the effector.
 
     '
-  cost_paid: 'The blocking agent must achieve near-complete receptor occupancy to be effective; immune-mediated
-    adverse effects can arise from the restored effector acting beyond the original target boundary; the
-    approach is ineffective when the dominant resistance mechanism is not the targeted receptor-ligand
-    pathway.
+  cost_paid: 'The blocking agent must achieve near-complete receptor occupancy to
+    be effective; immune-mediated adverse effects can arise from the restored effector
+    acting beyond the original target boundary; the approach is ineffective when the
+    dominant resistance mechanism is not the targeted receptor-ligand pathway.
 
     '
   preconditions:
-  - The endogenous effector system is present and functional but suppressed (not absent or terminally
-    exhausted)
-  - The dominant resistance mechanism is mediated by a single targetable receptor-ligand interaction
-  - The blocking agent has sufficient affinity and selectivity for the inhibitory receptor
-  failure_modes:
-  - The effector mechanism is absent or terminally exhausted, so removing the suppressive signal cannot
-    restore function
-  - The dominant resistance pathway operates through a mechanism orthogonal to the targeted receptor-ligand
+  - The endogenous effector system is present and functional but suppressed (not absent
+    or terminally exhausted)
+  - The dominant resistance mechanism is mediated by a single targetable receptor-ligand
     interaction
-  - The restored effector response causes collateral damage to non-target tissue due to loss of specificity
-    at the system level
-  - Subgroup heterogeneity in effector competence or performance status dilutes the population-level benefit
-    below significance
+  - The blocking agent has sufficient affinity and selectivity for the inhibitory
+    receptor
+  failure_modes:
+  - The effector mechanism is absent or terminally exhausted, so removing the suppressive
+    signal cannot restore function
+  - The dominant resistance pathway operates through a mechanism orthogonal to the
+    targeted receptor-ligand interaction
+  - The restored effector response causes collateral damage to non-target tissue due
+    to loss of specificity at the system level
+  - Subgroup heterogeneity in effector competence or performance status dilutes the
+    population-level benefit below significance
 sources:
 - id: PMC-4681400
-  title: Nivolumab versus Docetaxel in Advanced Squamous-Cell Non–Small-Cell Lung Cancer
+  title: Nivolumab versus Docetaxel in Advanced Squamous-Cell Non–Small-Cell Lung
+    Cancer
   url: https://doi.org/10.1056/nejmoa1504627
 solves:
 - P-nivolumab-versus-docetaxel-in-advanced-squamous-cell-non
@@ -174,6 +192,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

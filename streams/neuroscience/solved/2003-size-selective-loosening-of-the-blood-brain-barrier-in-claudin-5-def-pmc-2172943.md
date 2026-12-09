@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-2172943
 kind: solved_problem
-title: Size-selective loosening of the blood-brain barrier in claudin-5–deficient mice
+title: Size-selective loosening of the blood-brain barrier in claudin-5–deficient
+  mice
 year: 2003
 streams:
 - neuroscience
@@ -12,125 +13,140 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: 9fbfb15f5a0d3d41d9eeff86defabd8b72cbcc37ed41dfa292807bc9287bf2f0
-one_sentence_insight: Removing only claudin-5 from brain endothelial tight junctions converts the blood-brain
-  barrier into a size-selective sieve that passes molecules under ~800 Da while still blocking larger
-  ones.
-the_trick: Instead of ablating all tight-junction proteins at once, the authors knocked out claudin-5
-  alone, leaving claudin-12–based tight junctions structurally intact. This preserved vessel morphology—no
-  hemorrhage, no edema—while selectively widening the paracellular pathway just enough to admit small
-  solutes but exclude medium-to-large molecules like serum albumin.
-counterfactual: If claudin-5 were the sole tight-junction constituent, its removal would have collapsed
-  all intercellular seals entirely, causing hemorrhage and vasogenic edema rather than a controlled size-selective
-  leak. The compensatory presence of claudin-12 is what makes the selective loosening possible.
+one_sentence_insight: Removing only claudin-5 from brain endothelial tight junctions
+  converts the blood-brain barrier into a size-selective sieve that passes molecules
+  under ~800 Da while still blocking larger ones.
+the_trick: Instead of ablating all tight-junction proteins at once, the authors knocked
+  out claudin-5 alone, leaving claudin-12–based tight junctions structurally intact.
+  This preserved vessel morphology—no hemorrhage, no edema—while selectively widening
+  the paracellular pathway just enough to admit small solutes but exclude medium-to-large
+  molecules like serum albumin.
+counterfactual: If claudin-5 were the sole tight-junction constituent, its removal
+  would have collapsed all intercellular seals entirely, causing hemorrhage and vasogenic
+  edema rather than a controlled size-selective leak. The compensatory presence of
+  claudin-12 is what makes the selective loosening possible.
 enabling_conditions:
-- Claudin-12 exists as a compensatory tight-junction protein that maintains structural integrity after
-  claudin-5 loss
-- Tight junctions are composed of multiple distinct claudin family members with partially separable structural
-  and permeability roles
-- Homologous recombination allows precise single-gene knockout without disrupting neighboring genes or
-  vasculogenesis
-- Size-selective tracer assays with a range of molecular weights (443 Da to 68 kDa) can resolve the permeability
-  cutoff
+- Claudin-12 exists as a compensatory tight-junction protein that maintains structural
+  integrity after claudin-5 loss
+- Tight junctions are composed of multiple distinct claudin family members with partially
+  separable structural and permeability roles
+- Homologous recombination allows precise single-gene knockout without disrupting
+  neighboring genes or vasculogenesis
+- Size-selective tracer assays with a range of molecular weights (443 Da to 68 kDa)
+  can resolve the permeability cutoff
 problem_structure:
-  objects: Brain endothelial tight junctions composed of multiple claudin-family transmembrane proteins;
-    paracellular pathway between adjacent endothelial cells; blood-borne tracer molecules of varying molecular
-    mass.
-  unknown: The molecular identity of the tight-junction protein responsible for restricting paracellular
-    permeability, and the size-selectivity profile (cutoff mass) that emerges when that single protein
-    is removed.
-  constraints: Tight junctions must remain structurally intact (no vessel collapse or hemorrhage) for
-    the animal to survive long enough to assay barrier function. Multiple claudin family members contribute
-    redundantly to TJ assembly, so single-gene knockout is required to isolate individual contributions.
-  objective: Identify which tight-junction protein is necessary and sufficient for small-molecule restriction
-    at the BBB, and characterize the size threshold of the resulting barrier.
-  regime: Mammalian CNS microvascular endothelium at postnatal stages; paracellular transport regime spanning
-    molecular masses from ~400 Da to ~70 kDa.
-  invariants: Brain water content, vessel density, and vasculogenic patterning are unchanged; tight-junction
-    ultrastructure (kissing points) persists; large-molecule exclusion (albumin, 68 kDa) is maintained.
+  objects: Brain endothelial tight junctions composed of multiple claudin-family transmembrane
+    proteins; paracellular pathway between adjacent endothelial cells; blood-borne
+    tracer molecules of varying molecular mass.
+  unknown: The molecular identity of the tight-junction protein responsible for restricting
+    paracellular permeability, and the size-selectivity profile (cutoff mass) that
+    emerges when that single protein is removed.
+  constraints: Tight junctions must remain structurally intact (no vessel collapse
+    or hemorrhage) for the animal to survive long enough to assay barrier function.
+    Multiple claudin family members contribute redundantly to TJ assembly, so single-gene
+    knockout is required to isolate individual contributions.
+  objective: Identify which tight-junction protein is necessary and sufficient for
+    small-molecule restriction at the BBB, and characterize the size threshold of
+    the resulting barrier.
+  regime: Mammalian CNS microvascular endothelium at postnatal stages; paracellular
+    transport regime spanning molecular masses from ~400 Da to ~70 kDa.
+  invariants: Brain water content, vessel density, and vasculogenic patterning are
+    unchanged; tight-junction ultrastructure (kissing points) persists; large-molecule
+    exclusion (albumin, 68 kDa) is maintained.
 failed_attempts:
-- approach: Pharmacological or genetic BBB disruption without a defined molecular target
+- approach: Pharmacological or genetic BBB disruption without a defined molecular
+    target
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Researchers attempted to loosen the BBB for drug delivery but lacked knowledge of the
-    specific molecular constituents of tight junctions, making it impossible to selectively perturb the
-    barrier without causing uncontrolled damage or confounding side effects.
+  why_it_failed: Researchers attempted to loosen the BBB for drug delivery but lacked
+    knowledge of the specific molecular constituents of tight junctions, making it
+    impossible to selectively perturb the barrier without causing uncontrolled damage
+    or confounding side effects.
   span: s:003
 - approach: Targeting occludin as the key tight-junction barrier protein
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Occludin was the first tight-junction component identified, but occludin knockout mice
-    still formed normal tight-junction strands, demonstrating that occludin was not the essential seal
-    and confounding any attempt to attribute barrier function to it.
+  why_it_failed: Occludin was the first tight-junction component identified, but occludin
+    knockout mice still formed normal tight-junction strands, demonstrating that occludin
+    was not the essential seal and confounding any attempt to attribute barrier function
+    to it.
   span: s:005
 - approach: Targeting junctional adhesion molecule (JAM) as the barrier-forming protein
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: JAM was found to associate laterally with tight-junction strands rather than constituting
-    them, so removing JAM would not have revealed the molecular basis of the paracellular seal.
+  why_it_failed: JAM was found to associate laterally with tight-junction strands
+    rather than constituting them, so removing JAM would not have revealed the molecular
+    basis of the paracellular seal.
   span: s:005
 operator_interface:
   requires:
   - A multi-component barrier system with at least two structurally redundant sub-components
-  - A molecular-weight-resolved readout capable of distinguishing size-selective leakage from total barrier
-    collapse
-  - A viable organism or system in which single-component genetic ablation is achievable without lethality
-    during observation window
+  - A molecular-weight-resolved readout capable of distinguishing size-selective leakage
+    from total barrier collapse
+  - A viable organism or system in which single-component genetic ablation is achievable
+    without lethality during observation window
   produces:
-  - A size-selective permeable barrier with a tunable molecular-weight cutoff (~800 Da in this system)
-  - Preservation of structural integrity (no hemorrhage, no edema) despite functional barrier loosening
-  - Quantitative accessible-volume metric (e.g., MRI-measured fractional enhancement) for dose-response
-    calibration
+  - A size-selective permeable barrier with a tunable molecular-weight cutoff (~800
+    Da in this system)
+  - Preservation of structural integrity (no hemorrhage, no edema) despite functional
+    barrier loosening
+  - Quantitative accessible-volume metric (e.g., MRI-measured fractional enhancement)
+    for dose-response calibration
   conflicts_with:
-  - Systems where the barrier component is the sole structural element (no redundancy), causing total
-    collapse upon ablation
-  - Applications requiring long-term survival post-ablation when the perturbation is lethal within hours
+  - Systems where the barrier component is the sole structural element (no redundancy),
+    causing total collapse upon ablation
+  - Applications requiring long-term survival post-ablation when the perturbation
+    is lethal within hours
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively remove one component from a redundant multi-component barrier system, exploiting
-    structural redundancy to convert a monolithic impermeable barrier into a size-selective filter while
-    preserving overall system integrity.
+  abstract_form: 'Selectively remove one component from a redundant multi-component
+    barrier system, exploiting structural redundancy to convert a monolithic impermeable
+    barrier into a size-selective filter while preserving overall system integrity.
 
     '
-  before_state: 'A monolithic barrier composed of multiple redundant structural components, each contributing
-    to a single uniform impermeability property; the barrier blocks all external access uniformly regardless
-    of molecular size.
+  before_state: 'A monolithic barrier composed of multiple redundant structural components,
+    each contributing to a single uniform impermeability property; the barrier blocks
+    all external access uniformly regardless of molecular size.
 
     '
-  obstacle: 'The barrier''s uniform impermeability prevents selective access; ablating any single component
-    was expected to collapse the entire barrier because the molecular identity and redundancy structure
-    of the components was unknown.
+  obstacle: 'The barrier''s uniform impermeability prevents selective access; ablating
+    any single component was expected to collapse the entire barrier because the molecular
+    identity and redundancy structure of the components was unknown.
 
     '
-  transformation: 'Identify and genetically ablate one specific component from the redundant barrier assembly,
-    leaving the remaining component(s) to maintain structural integrity while altering the size-selectivity
-    threshold of the paracellular pathway.
+  transformation: 'Identify and genetically ablate one specific component from the
+    redundant barrier assembly, leaving the remaining component(s) to maintain structural
+    integrity while altering the size-selectivity threshold of the paracellular pathway.
 
     '
-  invariant_exploited: 'Structural redundancy within the barrier: multiple distinct molecular components
-    independently maintain physical junction integrity, so removing one does not collapse the architecture
-    but only shifts the permeability cutoff.
+  invariant_exploited: 'Structural redundancy within the barrier: multiple distinct
+    molecular components independently maintain physical junction integrity, so removing
+    one does not collapse the architecture but only shifts the permeability cutoff.
 
     '
-  cost_paid: 'Complete loss of the ablated component''s unique functional contribution (here, full exclusion
-    of all molecules); the system becomes lethal within a finite observation window (~10 hours), limiting
-    temporal scope of the perturbation.
+  cost_paid: 'Complete loss of the ablated component''s unique functional contribution
+    (here, full exclusion of all molecules); the system becomes lethal within a finite
+    observation window (~10 hours), limiting temporal scope of the perturbation.
 
     '
   preconditions:
-  - The barrier must contain at least two structurally redundant components whose loss is individually
-    non-catastrophic
-  - A molecular-weight-resolved assay must exist to detect and quantify size-selective leakage
-  - The ablated component must be genetically targetable (unique gene, amenable to knockout)
+  - The barrier must contain at least two structurally redundant components whose
+    loss is individually non-catastrophic
+  - A molecular-weight-resolved assay must exist to detect and quantify size-selective
+    leakage
+  - The ablated component must be genetically targetable (unique gene, amenable to
+    knockout)
   failure_modes:
-  - If the barrier has no structural redundancy (single-component barrier), ablation causes total structural
-    collapse rather than selective loosening
-  - If the compensatory component cannot fully substitute for the ablated one's sealing function, leakage
-    becomes non-size-selective (total barrier failure)
-  - The size cutoff is molecule-structure-dependent (charge, hydrophobicity), so the threshold is approximate
-    and not universally transferable across chemical species
+  - If the barrier has no structural redundancy (single-component barrier), ablation
+    causes total structural collapse rather than selective loosening
+  - If the compensatory component cannot fully substitute for the ablated one's sealing
+    function, leakage becomes non-size-selective (total barrier failure)
+  - The size cutoff is molecule-structure-dependent (charge, hydrophobicity), so the
+    threshold is approximate and not universally transferable across chemical species
 sources:
 - id: PMC-2172943
-  title: Size-selective loosening of the blood-brain barrier in claudin-5–deficient mice
+  title: Size-selective loosening of the blood-brain barrier in claudin-5–deficient
+    mice
   url: https://doi.org/10.1083/jcb.200302070
 solves:
 - P-size-selective-loosening-of-the-blood-brain-barrier-in-c
@@ -172,6 +188,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

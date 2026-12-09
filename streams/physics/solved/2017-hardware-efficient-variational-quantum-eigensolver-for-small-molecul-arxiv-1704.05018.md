@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1704.05018
 kind: solved_problem
-title: Hardware-efficient variational quantum eigensolver for small molecules and quantum magnets
+title: Hardware-efficient variational quantum eigensolver for small molecules and
+  quantum magnets
 year: 2017
 streams:
 - physics
@@ -12,145 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6be3de20ee3f41af1db593e282a46490438d9d739d52a6ede0dddf6c1d11263e
-one_sentence_insight: Replacing theory-driven ansätze with trial states built from the native entangling
-  gates of a superconducting processor enables ground-state energy estimation for molecules up to BeH₂
-  on six qubits.
-the_trick: The hardware-efficient VQE substitutes the quartically-scaling unitary coupled cluster ansatz
-  with a layered circuit of naturally available entangling gates (cross-resonance) interleaved with single-qubit
-  Euler rotations, reducing the variational parameter count to p = N(3d+2). Because the ansatz works with
-  any entangler that generates sufficient entanglement, it sidesteps the need for precise gate calibration
-  and tolerates the coherence limits of current superconducting hardware. A SPSA gradient-descent optimizer
-  then updates all parameters using only two energy measurements per iteration regardless of parameter-space
-  dimension.
-counterfactual: Without the hardware-efficient ansatz, the quartic parameter scaling of UCC combined with
-  Trotterization errors and stringent gate-fidelity requirements would confine experimental VQE to Period
-  I elements only, leaving LiH and BeH₂ inaccessible to superconducting processors. The coherence demands
-  of phase estimation would also remain unmitigated, preventing any variational ground-state search on
-  noisy hardware.
+one_sentence_insight: Replacing theory-driven ansätze with trial states built from
+  the native entangling gates of a superconducting processor enables ground-state
+  energy estimation for molecules up to BeH₂ on six qubits.
+the_trick: The hardware-efficient VQE substitutes the quartically-scaling unitary
+  coupled cluster ansatz with a layered circuit of naturally available entangling
+  gates (cross-resonance) interleaved with single-qubit Euler rotations, reducing
+  the variational parameter count to p = N(3d+2). Because the ansatz works with any
+  entangler that generates sufficient entanglement, it sidesteps the need for precise
+  gate calibration and tolerates the coherence limits of current superconducting hardware.
+  A SPSA gradient-descent optimizer then updates all parameters using only two energy
+  measurements per iteration regardless of parameter-space dimension.
+counterfactual: Without the hardware-efficient ansatz, the quartic parameter scaling
+  of UCC combined with Trotterization errors and stringent gate-fidelity requirements
+  would confine experimental VQE to Period I elements only, leaving LiH and BeH₂ inaccessible
+  to superconducting processors. The coherence demands of phase estimation would also
+  remain unmitigated, preventing any variational ground-state search on noisy hardware.
 enabling_conditions:
-- Superconducting processor with native cross-resonance entangling gates available on a linear qubit chain
-- Parity or binary-tree fermion-to-qubit mapping combined with spin-parity symmetry tapering to reduce
-  qubit count
-- SPSA stochastic gradient descent that scales to high-dimensional parameter spaces with only two energy
-  evaluations per iteration
-- Grouped Pauli measurements that reduce energy fluctuation by sharing post-rotation bases across tensor-product
-  terms
-- Sufficient T₁ and T₂* coherence times to support shallow circuits (depth 0–2) before decoherence dominates
+- Superconducting processor with native cross-resonance entangling gates available
+  on a linear qubit chain
+- Parity or binary-tree fermion-to-qubit mapping combined with spin-parity symmetry
+  tapering to reduce qubit count
+- SPSA stochastic gradient descent that scales to high-dimensional parameter spaces
+  with only two energy evaluations per iteration
+- Grouped Pauli measurements that reduce energy fluctuation by sharing post-rotation
+  bases across tensor-product terms
+- Sufficient T₁ and T₂* coherence times to support shallow circuits (depth 0–2) before
+  decoherence dominates
 problem_structure:
-  objects: Second-quantized fermionic Hamiltonians for molecular systems (H₂, LiH, BeH₂) and spin-lattice
-    models (Heisenberg antiferromagnet), mapped via parity or binary-tree encoding onto qubit operators
-    expressed as sums of Pauli strings.
-  unknown: The ground state energy E_G (smallest eigenvalue) of the mapped qubit Hamiltonian, approximated
-    by minimizing the expectation value ⟨ψ(θ)|H|ψ(θ)⟩ over variational parameters θ.
-  constraints: Fermionic antisymmetry enforced by the mapping; spin-parity symmetries allow qubit tapering;
-    hardware coherence times (T₁, T₂*) limit circuit depth; finite sampling noise scales as 1/√N_samples;
-    gate fidelity is bounded by device calibration.
-  objective: Minimize the expectation value of the qubit Hamiltonian with respect to variational angles
-    θ, subject to the constraint that the trial state is preparable within the coherence budget of the
-    device.
-  regime: Near-term noisy intermediate-scale quantum (NISQ) regime with 2–6 qubits, shallow circuit depths
-    (d = 0–2), and coherence times on the order of tens of microseconds, where exact classical diagonalization
-    is feasible but beyond-Period-I molecules are of practical interest.
-  invariants: Particle number and spin-parity symmetry of the molecular Hamiltonian are preserved by the
-    qubit tapering; the trace and spectrum of the Hamiltonian are invariant under the fermion-to-qubit
-    mapping; the total number of Pauli terms is fixed by the molecular basis set and mapping choice.
+  objects: Second-quantized fermionic Hamiltonians for molecular systems (H₂, LiH,
+    BeH₂) and spin-lattice models (Heisenberg antiferromagnet), mapped via parity
+    or binary-tree encoding onto qubit operators expressed as sums of Pauli strings.
+  unknown: The ground state energy E_G (smallest eigenvalue) of the mapped qubit Hamiltonian,
+    approximated by minimizing the expectation value ⟨ψ(θ)|H|ψ(θ)⟩ over variational
+    parameters θ.
+  constraints: Fermionic antisymmetry enforced by the mapping; spin-parity symmetries
+    allow qubit tapering; hardware coherence times (T₁, T₂*) limit circuit depth;
+    finite sampling noise scales as 1/√N_samples; gate fidelity is bounded by device
+    calibration.
+  objective: Minimize the expectation value of the qubit Hamiltonian with respect
+    to variational angles θ, subject to the constraint that the trial state is preparable
+    within the coherence budget of the device.
+  regime: Near-term noisy intermediate-scale quantum (NISQ) regime with 2–6 qubits,
+    shallow circuit depths (d = 0–2), and coherence times on the order of tens of
+    microseconds, where exact classical diagonalization is feasible but beyond-Period-I
+    molecules are of practical interest.
+  invariants: Particle number and spin-parity symmetry of the molecular Hamiltonian
+    are preserved by the qubit tapering; the trace and spectrum of the Hamiltonian
+    are invariant under the fermion-to-qubit mapping; the total number of Pauli terms
+    is fixed by the molecular basis set and mapping choice.
 failed_attempts:
 - approach: Quantum phase estimation algorithm (PEA)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: PEA achieves extremely accurate energy estimates but imposes stringent requirements on
-    quantum coherence that exceed the capabilities of current superconducting hardware, making it infeasible
-    on noisy intermediate-scale devices.
+  why_it_failed: PEA achieves extremely accurate energy estimates but imposes stringent
+    requirements on quantum coherence that exceed the capabilities of current superconducting
+    hardware, making it infeasible on noisy intermediate-scale devices.
   span: s:005
 - approach: Unitary coupled cluster (UCC) ansatz within VQE
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The number of variational parameters in the UCC ansatz scales quartically with the number
-    of spin-orbitals in the single and double excitation approximation, overwhelming the classical optimizer
-    and making the ansatz impractical for molecules beyond the smallest systems.
+  why_it_failed: The number of variational parameters in the UCC ansatz scales quartically
+    with the number of spin-orbitals in the single and double excitation approximation,
+    overwhelming the classical optimizer and making the ansatz impractical for molecules
+    beyond the smallest systems.
   span: s:008
 - approach: UCC with Trotterized gate decomposition on superconducting hardware
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Implementing the UCC ansatz requires high-fidelity two-qubit gates approximating a theory-tailored
-    unitary operator, but Trotterization errors and gate-fidelity limitations on noisy hardware prevent
-    accurate state preparation, confining experimental VQE to Period I elements only.
+  why_it_failed: Implementing the UCC ansatz requires high-fidelity two-qubit gates
+    approximating a theory-tailored unitary operator, but Trotterization errors and
+    gate-fidelity limitations on noisy hardware prevent accurate state preparation,
+    confining experimental VQE to Period I elements only.
   span: s:011
 operator_interface:
   requires:
-  - A target operator decomposable into a weighted sum of locally measurable Pauli (or equivalently tensor-product)
-    terms acting on N qubits
-  - A physical or simulated quantum device whose native two-qubit gate set generates sufficient entanglement
-    within available coherence time
-  - A classical optimizer capable of handling O(N·d) stochastic gradient evaluations with two-measurement-per-iteration
-    cost
+  - A target operator decomposable into a weighted sum of locally measurable Pauli
+    (or equivalently tensor-product) terms acting on N qubits
+  - A physical or simulated quantum device whose native two-qubit gate set generates
+    sufficient entanglement within available coherence time
+  - A classical optimizer capable of handling O(N·d) stochastic gradient evaluations
+    with two-measurement-per-iteration cost
   produces:
-  - An approximate ground-state energy eigenvalue E_G of the target operator, accurate to within the coherence-limited
-    depth budget
-  - A parameterized trial state |ψ(θ*)⟩ in hardware-native gate basis ready for downstream property measurement
+  - An approximate ground-state energy eigenvalue E_G of the target operator, accurate
+    to within the coherence-limited depth budget
+  - A parameterized trial state |ψ(θ*)⟩ in hardware-native gate basis ready for downstream
+    property measurement
   conflicts_with:
-  - Required circuit depth for chemical accuracy exceeds the device coherence budget (d_critical > d_coherence)
-  - Number of Pauli terms grows super-polynomially, making grouped measurement sampling intractable
-  - Hardware qubit connectivity graph cannot deliver all-to-all entanglement within the critical depth
+  - Required circuit depth for chemical accuracy exceeds the device coherence budget
+    (d_critical > d_coherence)
+  - Number of Pauli terms grows super-polynomially, making grouped measurement sampling
+    intractable
+  - Hardware qubit connectivity graph cannot deliver all-to-all entanglement within
+    the critical depth
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'A parameterized trial state, constructed from a depth-d layered circuit of native entangling
-    gates interleaved with single-qubit Euler rotations, is variationally optimized via stochastic gradient
-    descent to minimize the expectation value of a target operator, yielding an approximate ground-state
-    eigenvalue without requiring coherent superposition over many ancilla rounds.
+  abstract_form: 'A parameterized trial state, constructed from a depth-d layered
+    circuit of native entangling gates interleaved with single-qubit Euler rotations,
+    is variationally optimized via stochastic gradient descent to minimize the expectation
+    value of a target operator, yielding an approximate ground-state eigenvalue without
+    requiring coherent superposition over many ancilla rounds.
 
     '
-  before_state: 'A target operator H expressed as a weighted sum of local tensor-product terms on N qubits,
-    with a known or assumed ground-state energy E_G that cannot be computed exactly due to exponential
-    Hilbert-space dimension or fermionic sign obstructions.
+  before_state: 'A target operator H expressed as a weighted sum of local tensor-product
+    terms on N qubits, with a known or assumed ground-state energy E_G that cannot
+    be computed exactly due to exponential Hilbert-space dimension or fermionic sign
+    obstructions.
 
     '
-  obstacle: 'Exact eigenvalue solvers (e.g., quantum phase estimation) demand coherence times and gate
-    fidelities exceeding current hardware; theory-driven ansätze (e.g., unitary coupled cluster) scale
-    parameter count quartically with system size and require high-fidelity gates that noisy hardware cannot
-    deliver, creating a double bottleneck of optimizer overload and gate-fidelity shortfall.
+  obstacle: 'Exact eigenvalue solvers (e.g., quantum phase estimation) demand coherence
+    times and gate fidelities exceeding current hardware; theory-driven ansätze (e.g.,
+    unitary coupled cluster) scale parameter count quartically with system size and
+    require high-fidelity gates that noisy hardware cannot deliver, creating a double
+    bottleneck of optimizer overload and gate-fidelity shortfall.
 
     '
-  transformation: 'Replace the theory-driven parameterized trial state with a hardware-efficient ansatz
-    whose entangling layers are built from whatever two-qubit interaction the physical device natively
-    provides (U_ENT = exp(-i H₀ τ)), interleaved with single-qubit Euler rotations, yielding p = N(3d+2)
-    variational parameters; minimize ⟨ψ(θ)|H|ψ(θ)⟩ over θ using a stochastic gradient estimator requiring
-    only two energy measurements per iteration regardless of p.
+  transformation: 'Replace the theory-driven parameterized trial state with a hardware-efficient
+    ansatz whose entangling layers are built from whatever two-qubit interaction the
+    physical device natively provides (U_ENT = exp(-i H₀ τ)), interleaved with single-qubit
+    Euler rotations, yielding p = N(3d+2) variational parameters; minimize ⟨ψ(θ)|H|ψ(θ)⟩
+    over θ using a stochastic gradient estimator requiring only two energy measurements
+    per iteration regardless of p.
 
     '
-  invariant_exploited: 'The variational principle guarantees ⟨ψ(θ)|H|ψ(θ)⟩ ≥ E_G for all θ, so the optimization
-    landscape is bounded below by the true eigenvalue; additionally, spin-parity symmetries of the target
-    operator allow qubit tapering (removing two qubits) without loss of the ground-state sector.
+  invariant_exploited: 'The variational principle guarantees ⟨ψ(θ)|H|ψ(θ)⟩ ≥ E_G for
+    all θ, so the optimization landscape is bounded below by the true eigenvalue;
+    additionally, spin-parity symmetries of the target operator allow qubit tapering
+    (removing two qubits) without loss of the ground-state sector.
 
     '
-  cost_paid: '(1) Approximation error from finite circuit depth d: chemical accuracy requires d ≈ 6 in
-    noiseless simulation, but decoherence caps practical d at 0–2, leaving residual energy error above
-    chemical accuracy. (2) Stochastic gradient noise from finite sampling (10³–10⁵ shots per iteration)
-    introduces variance in the energy estimate. (3) The hardware-efficient ansatz sacrifices the systematic
-    improvability of a theory-driven ansatz—there is no guarantee of reaching chemical accuracy at any
-    fixed depth, only empirical convergence within the coherence budget.
+  cost_paid: '(1) Approximation error from finite circuit depth d: chemical accuracy
+    requires d ≈ 6 in noiseless simulation, but decoherence caps practical d at 0–2,
+    leaving residual energy error above chemical accuracy. (2) Stochastic gradient
+    noise from finite sampling (10³–10⁵ shots per iteration) introduces variance in
+    the energy estimate. (3) The hardware-efficient ansatz sacrifices the systematic
+    improvability of a theory-driven ansatz—there is no guarantee of reaching chemical
+    accuracy at any fixed depth, only empirical convergence within the coherence budget.
 
     '
   preconditions:
-  - Target operator must be expressible as a sum of ≤ poly(N) locally measurable Pauli terms after fermion-to-qubit
-    mapping
-  - Physical device must provide at least one entangling two-qubit gate with fidelity sufficient for depth-d
-    circuits where d is small (0–2)
-  - Ground-state sector must be identifiable via available symmetries (e.g., spin-parity) to enable qubit
-    tapering
+  - Target operator must be expressible as a sum of ≤ poly(N) locally measurable Pauli
+    terms after fermion-to-qubit mapping
+  - Physical device must provide at least one entangling two-qubit gate with fidelity
+    sufficient for depth-d circuits where d is small (0–2)
+  - Ground-state sector must be identifiable via available symmetries (e.g., spin-parity)
+    to enable qubit tapering
   - Classical optimizer must tolerate stochastic gradients with O(1/p)-cost per iteration
   failure_modes:
-  - Required entangling depth for target accuracy exceeds coherence-limited depth, causing decoherence
-    to dominate over variational error
-  - Pauli term count grows beyond efficient sampling capacity, making energy estimation noise overwhelm
-    the spectral gap
-  - Hardware connectivity graph is insufficient to route all required entangling gates within the critical
-    depth, leaving parts of Hilbert space unexplored
-  - Optimization landscape develops barren plateaus at large depth d, causing gradient variance to vanish
-    exponentially with N
+  - Required entangling depth for target accuracy exceeds coherence-limited depth,
+    causing decoherence to dominate over variational error
+  - Pauli term count grows beyond efficient sampling capacity, making energy estimation
+    noise overwhelm the spectral gap
+  - Hardware connectivity graph is insufficient to route all required entangling gates
+    within the critical depth, leaving parts of Hilbert space unexplored
+  - Optimization landscape develops barren plateaus at large depth d, causing gradient
+    variance to vanish exponentially with N
 sources:
 - id: ARXIV-1704.05018
-  title: Hardware-efficient variational quantum eigensolver for small molecules and quantum magnets
+  title: Hardware-efficient variational quantum eigensolver for small molecules and
+    quantum magnets
   url: https://doi.org/10.1038/nature23879
 solves:
 - P-hardware-efficient-variational-quantum-eigensolver-for-s
@@ -192,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,138 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 35450df85e022cb6eb04806da78fdab25fb50e218575c81b15fb8ec866f4013b
-one_sentence_insight: Salt marsh vegetation dissipates up to 20% of storm-surge wave energy over 40 m,
-  with 60% attributable to plant drag rather than bed friction alone.
-the_trick: The team transplanted intact natural salt marsh into a 310-m wave flume and ran paired experiments—vegetated
-  versus mowed—to isolate the vegetation's drag contribution from bare-soil topographic friction. This
-  allowed them to fit a drag coefficient against the vegetation Reynolds number under storm-range conditions
-  (2 m depth, 0.9 m wave height) for the first time, revealing that up to 60% of dissipation comes from
-  vegetation.
-counterfactual: Without the mowed control, the ~60% vegetation-driven dissipation cannot be separated
-  from substrate friction, leaving the calibrated C_D–Re_V relationship confounded by bed roughness. Coastal
-  engineers would then be unable to predict marsh performance under extreme storm events using the fitted
-  relationship.
+one_sentence_insight: Salt marsh vegetation dissipates up to 20% of storm-surge wave
+  energy over 40 m, with 60% attributable to plant drag rather than bed friction alone.
+the_trick: The team transplanted intact natural salt marsh into a 310-m wave flume
+  and ran paired experiments—vegetated versus mowed—to isolate the vegetation's drag
+  contribution from bare-soil topographic friction. This allowed them to fit a drag
+  coefficient against the vegetation Reynolds number under storm-range conditions
+  (2 m depth, 0.9 m wave height) for the first time, revealing that up to 60% of dissipation
+  comes from vegetation.
+counterfactual: Without the mowed control, the ~60% vegetation-driven dissipation
+  cannot be separated from substrate friction, leaving the calibrated C_D–Re_V relationship
+  confounded by bed roughness. Coastal engineers would then be unable to predict marsh
+  performance under extreme storm events using the fitted relationship.
 enabling_conditions:
-- Access to a 310-m large-scale wave flume (GWK Hannover) capable of generating storm-range non-breaking
-  waves up to 0.9 m height in 2 m water depth.
-- Transplantation of intact natural salt marsh blocks preserving field-equivalent stem density, diameter,
-  flexibility, and soil bulk density (statistically indistinguishable, p > 0.05).
-- Paired experimental design (intact vs. mowed vegetation) enabling isolation of vegetation drag from
-  substrate friction.
-- Sixteen wire wave gauges in sets of four enabling reflection analysis and accurate dissipation measurement
-  across the full 40 m vegetated section.
+- Access to a 310-m large-scale wave flume (GWK Hannover) capable of generating storm-range
+  non-breaking waves up to 0.9 m height in 2 m water depth.
+- Transplantation of intact natural salt marsh blocks preserving field-equivalent
+  stem density, diameter, flexibility, and soil bulk density (statistically indistinguishable,
+  p > 0.05).
+- Paired experimental design (intact vs. mowed vegetation) enabling isolation of vegetation
+  drag from substrate friction.
+- Sixteen wire wave gauges in sets of four enabling reflection analysis and accurate
+  dissipation measurement across the full 40 m vegetated section.
 problem_structure:
-  objects: Submerged emergent vegetation canopy (salt marsh stems with known density, diameter, height,
-    and flexibility) subjected to oscillatory orbital wave flow over a cohesive soil bed in a controlled
-    flume environment.
-  unknown: The drag coefficient C_D as a function of vegetation Reynolds number Re_V under storm-surge
-    hydrodynamic conditions, and the partitioning of total wave energy dissipation between vegetation
-    drag and substrate friction.
-  constraints: Waves must remain non-breaking; water depth up to 2 m; wave heights up to 0.9 m; stem properties
-    must match field values; substrate must remain stable and erosion-free; C_D must remain positive and
-    physically bounded.
-  objective: Calibrate the empirical C_D–Re_V relationship for salt marsh vegetation under storm-range
-    forcing and quantify the fraction of dissipation attributable to vegetation versus bare-bed friction.
-  regime: 'Storm-surge hydrodynamic regime: water depths of ~2 m, significant wave heights of 0.3–0.9
-    m, vegetation Reynolds numbers spanning the range encountered by Elymus and Puccinellia stems under
-    high-energy orbital forcing—previously untested territory beyond the low-energy (< 1 m depth, < 0.3
-    m wave height) regime of prior work.'
-  invariants: Stem density, stem diameter, stem height, Young's Modulus (flexibility), and soil bulk density
-    remain constant and field-equivalent across all test conditions; the marsh substrate does not erode
-    under any tested wave forcing.
+  objects: Submerged emergent vegetation canopy (salt marsh stems with known density,
+    diameter, height, and flexibility) subjected to oscillatory orbital wave flow
+    over a cohesive soil bed in a controlled flume environment.
+  unknown: The drag coefficient C_D as a function of vegetation Reynolds number Re_V
+    under storm-surge hydrodynamic conditions, and the partitioning of total wave
+    energy dissipation between vegetation drag and substrate friction.
+  constraints: Waves must remain non-breaking; water depth up to 2 m; wave heights
+    up to 0.9 m; stem properties must match field values; substrate must remain stable
+    and erosion-free; C_D must remain positive and physically bounded.
+  objective: Calibrate the empirical C_D–Re_V relationship for salt marsh vegetation
+    under storm-range forcing and quantify the fraction of dissipation attributable
+    to vegetation versus bare-bed friction.
+  regime: 'Storm-surge hydrodynamic regime: water depths of ~2 m, significant wave
+    heights of 0.3–0.9 m, vegetation Reynolds numbers spanning the range encountered
+    by Elymus and Puccinellia stems under high-energy orbital forcing—previously untested
+    territory beyond the low-energy (< 1 m depth, < 0.3 m wave height) regime of prior
+    work.'
+  invariants: Stem density, stem diameter, stem height, Young's Modulus (flexibility),
+    and soil bulk density remain constant and field-equivalent across all test conditions;
+    the marsh substrate does not erode under any tested wave forcing.
 failed_attempts:
-- approach: Extrapolation of low-energy C_D–Re_V relationships calibrated on kelp and seagrass to storm-surge
-    salt marsh conditions.
+- approach: Extrapolation of low-energy C_D–Re_V relationships calibrated on kelp
+    and seagrass to storm-surge salt marsh conditions.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Existing C_D coefficients were calibrated only for low-energy conditions (water depths
-    < 1 m, wave heights < 0.3 m) and different vegetation types such as kelp and seagrass; applying them
-    to storm conditions underpredicted observed dissipation by factors of 1.5–2.2 for regular and 2.6–3.2
-    for irregular waves.
+  why_it_failed: Existing C_D coefficients were calibrated only for low-energy conditions
+    (water depths < 1 m, wave heights < 0.3 m) and different vegetation types such
+    as kelp and seagrass; applying them to storm conditions underpredicted observed
+    dissipation by factors of 1.5–2.2 for regular and 2.6–3.2 for irregular waves.
   span: s:006
-- approach: Intuition that orbital wave motion affected by vegetation decreases with increasing depth
-    and decreasing wave energy, implying diminishing returns at storm-scale conditions.
+- approach: Intuition that orbital wave motion affected by vegetation decreases with
+    increasing depth and decreasing wave energy, implying diminishing returns at storm-scale
+    conditions.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Researchers expected diminishing returns at storm-scale conditions based on the assumption
-    that vegetation-driven dissipation would vanish at greater depths and higher energies, but experiments
-    showed dissipation still reached ~20% over 40 m under storm-surge forcing with 2 m depth and 0.9 m
-    wave height.
+  why_it_failed: Researchers expected diminishing returns at storm-scale conditions
+    based on the assumption that vegetation-driven dissipation would vanish at greater
+    depths and higher energies, but experiments showed dissipation still reached ~20%
+    over 40 m under storm-surge forcing with 2 m depth and 0.9 m wave height.
   span: s:004
-- approach: Single-condition experiments without a mowed control, attempting to attribute all observed
-    wave reduction to combined bed and vegetation effects.
+- approach: Single-condition experiments without a mowed control, attempting to attribute
+    all observed wave reduction to combined bed and vegetation effects.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without paired vegetated-versus-mowed runs, the ~60% vegetation-driven dissipation cannot
-    be separated from substrate friction, leaving the calibrated C_D–Re_V relationship confounded by bed
-    roughness and inapplicable for storm-condition prediction.
+  why_it_failed: Without paired vegetated-versus-mowed runs, the ~60% vegetation-driven
+    dissipation cannot be separated from substrate friction, leaving the calibrated
+    C_D–Re_V relationship confounded by bed roughness and inapplicable for storm-condition
+    prediction.
   span: s:009
 operator_interface:
   requires:
-  - A spatially extended dissipative medium whose constituent drag properties are unknown or calibrated
-    only at low forcing
-  - Ability to construct a paired control (medium-present vs. medium-absent) to isolate the medium's contribution
-    from substrate or background dissipation
-  - A dimensionless regime parameter (e.g., a Reynolds-like number) that collapses the drag law across
-    forcing magnitudes
+  - A spatially extended dissipative medium whose constituent drag properties are
+    unknown or calibrated only at low forcing
+  - Ability to construct a paired control (medium-present vs. medium-absent) to isolate
+    the medium's contribution from substrate or background dissipation
+  - A dimensionless regime parameter (e.g., a Reynolds-like number) that collapses
+    the drag law across forcing magnitudes
   produces:
-  - A calibrated exponential drag-coefficient law C_D = a·Re^b + c valid across the tested forcing range
-  - Quantitative partition of total dissipation into medium-attributable and background-attributable fractions
+  - A calibrated exponential drag-coefficient law C_D = a·Re^b + c valid across the
+    tested forcing range
+  - Quantitative partition of total dissipation into medium-attributable and background-attributable
+    fractions
   conflicts_with:
-  - Forcing magnitudes beyond the calibrated range where a process transition (e.g., structural reconfiguration)
-    changes the dissipation mechanism
-  - Media whose drag law differs qualitatively from the exponential C_D–Re form (e.g., non-monotonic or
-    power-law with different exponent sign)
+  - Forcing magnitudes beyond the calibrated range where a process transition (e.g.,
+    structural reconfiguration) changes the dissipation mechanism
+  - Media whose drag law differs qualitatively from the exponential C_D–Re form (e.g.,
+    non-monotonic or power-law with different exponent sign)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: paired_control_dissipation_partition
-  abstract_form: 'A paired experimental design (treatment-present vs. treatment-absent) isolates the contribution
-    of a specific dissipative element from background dissipation, then calibrates a dimensionless drag
-    law across the full forcing range to enable extrapolation beyond the regime where background-only
-    models were fitted.
+  abstract_form: 'A paired experimental design (treatment-present vs. treatment-absent)
+    isolates the contribution of a specific dissipative element from background dissipation,
+    then calibrates a dimensionless drag law across the full forcing range to enable
+    extrapolation beyond the regime where background-only models were fitted.
 
     '
-  before_state: 'A spatially extended medium with unknown or poorly characterized dissipative properties,
-    where total observed dissipation is a superposition of medium-specific drag and background (substrate/boundary)
-    friction, and where existing calibrations cover only a narrow low-forcing regime.
+  before_state: 'A spatially extended medium with unknown or poorly characterized
+    dissipative properties, where total observed dissipation is a superposition of
+    medium-specific drag and background (substrate/boundary) friction, and where existing
+    calibrations cover only a narrow low-forcing regime.
 
     '
-  obstacle: 'The medium''s drag contribution is confounded with background dissipation, and existing drag
-    calibrations were fitted only at low forcing magnitudes, making extrapolation to high-forcing conditions
-    unreliable (underprediction by factors of 1.5–3.2).
+  obstacle: 'The medium''s drag contribution is confounded with background dissipation,
+    and existing drag calibrations were fitted only at low forcing magnitudes, making
+    extrapolation to high-forcing conditions unreliable (underprediction by factors
+    of 1.5–3.2).
 
     '
-  transformation: '(1) Construct a paired control by removing the medium while preserving background geometry,
-    isolating the medium''s fractional contribution to total dissipation. (2) Back-calculate a dimensionless
-    drag coefficient from observed dissipation and medium geometric properties. (3) Fit an exponential
-    law C_D = a·Re^b + c across the full forcing range, collapsing data onto a single regime-scaling curve.
+  transformation: '(1) Construct a paired control by removing the medium while preserving
+    background geometry, isolating the medium''s fractional contribution to total
+    dissipation. (2) Back-calculate a dimensionless drag coefficient from observed
+    dissipation and medium geometric properties. (3) Fit an exponential law C_D =
+    a·Re^b + c across the full forcing range, collapsing data onto a single regime-scaling
+    curve.
 
     '
-  invariant_exploited: 'The exponential relationship between drag coefficient and a dimensionless Reynolds-like
-    number remains invariant across forcing magnitudes within the tested range (r² ≥ 0.97), enabling a
-    single parametric law to replace regime-specific calibrations.
+  invariant_exploited: 'The exponential relationship between drag coefficient and
+    a dimensionless Reynolds-like number remains invariant across forcing magnitudes
+    within the tested range (r² ≥ 0.97), enabling a single parametric law to replace
+    regime-specific calibrations.
 
     '
-  cost_paid: 'Requires a large-scale facility capable of reproducing the medium at field-representative
-    scale and forcing range; the fitted law is valid only within the tested forcing envelope and cannot
-    be extrapolated across different medium types without recalibration; a process transition (structural
-    reconfiguration at a critical forcing threshold) introduces a discontinuity not captured by the smooth
-    exponential fit.
+  cost_paid: 'Requires a large-scale facility capable of reproducing the medium at
+    field-representative scale and forcing range; the fitted law is valid only within
+    the tested forcing envelope and cannot be extrapolated across different medium
+    types without recalibration; a process transition (structural reconfiguration
+    at a critical forcing threshold) introduces a discontinuity not captured by the
+    smooth exponential fit.
 
     '
   preconditions:
-  - The medium can be physically removed or neutralized while preserving background boundary conditions
-    (paired-control feasibility)
-  - Medium geometric and mechanical properties are measurable and statistically equivalent to field values
-  - A single dominant dissipation mechanism operates within the tested forcing range (no competing mechanisms
-    that switch on/off)
+  - The medium can be physically removed or neutralized while preserving background
+    boundary conditions (paired-control feasibility)
+  - Medium geometric and mechanical properties are measurable and statistically equivalent
+    to field values
+  - A single dominant dissipation mechanism operates within the tested forcing range
+    (no competing mechanisms that switch on/off)
   failure_modes:
-  - A structural reconfiguration transition (e.g., element bending beyond a critical angle) changes the
-    dissipation mechanism, invalidating the smooth exponential law
-  - The medium type changes (different geometry, flexibility, density), requiring full recalibration since
-    drag coefficients are medium-specific
-  - Background dissipation is not separable from medium dissipation (e.g., when the medium is so sparse
-    that its signal is below measurement noise relative to background)
+  - A structural reconfiguration transition (e.g., element bending beyond a critical
+    angle) changes the dissipation mechanism, invalidating the smooth exponential
+    law
+  - The medium type changes (different geometry, flexibility, density), requiring
+    full recalibration since drag coefficients are medium-specific
+  - Background dissipation is not separable from medium dissipation (e.g., when the
+    medium is so sparse that its signal is below measurement noise relative to background)
 sources:
 - id: W2027585432
   title: Wave attenuation over coastal salt marshes under storm surge conditions
@@ -189,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

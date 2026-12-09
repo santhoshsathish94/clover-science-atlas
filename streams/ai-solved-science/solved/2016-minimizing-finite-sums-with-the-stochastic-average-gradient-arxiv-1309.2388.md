@@ -12,77 +12,90 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3b8001577311eaa08984dcb58d84207cd6ab33af2afa7dfe4a7531b966a19077
-one_sentence_insight: Storing one recent gradient per component function and averaging them gives stochastic-gradient
-  methods the fast convergence rates of full-gradient methods at constant per-step cost.
-the_trick: SAG maintains a memory bank of the most recently computed exact gradient for each individual
-  function in the finite sum, updating only the entry for the randomly chosen index at each iteration.
-  The update direction is the average of all stored gradients, which approximates a full gradient without
-  recomputing every component. This decouples iteration cost from dataset size while preserving the variance-reduction
-  properties needed for fast convergence.
-counterfactual: Without the per-component gradient memory, standard stochastic gradient methods remain
-  stuck at O(1/√k) convergence for convex problems because each step relies on a single noisy unbiased
-  estimate. Full-gradient methods achieve faster rates but cost O(n) per iteration, making them impractical
-  for large-scale problems.
+one_sentence_insight: Storing one recent gradient per component function and averaging
+  them gives stochastic-gradient methods the fast convergence rates of full-gradient
+  methods at constant per-step cost.
+the_trick: SAG maintains a memory bank of the most recently computed exact gradient
+  for each individual function in the finite sum, updating only the entry for the
+  randomly chosen index at each iteration. The update direction is the average of
+  all stored gradients, which approximates a full gradient without recomputing every
+  component. This decouples iteration cost from dataset size while preserving the
+  variance-reduction properties needed for fast convergence.
+counterfactual: Without the per-component gradient memory, standard stochastic gradient
+  methods remain stuck at O(1/√k) convergence for convex problems because each step
+  relies on a single noisy unbiased estimate. Full-gradient methods achieve faster
+  rates but cost O(n) per iteration, making them impractical for large-scale problems.
 enabling_conditions:
 - Each component function has a cheaply computable exact gradient (O(1) per component).
-- The objective is a finite sum of smooth functions with known or estimable Lipschitz constant L.
-- Memory of O(n·p) gradient vectors is feasible, or structured gradients reduce storage to O(n).
-- Random (not cyclic) index selection is used, enabling a larger constant step size than cyclic variants.
+- The objective is a finite sum of smooth functions with known or estimable Lipschitz
+  constant L.
+- Memory of O(n·p) gradient vectors is feasible, or structured gradients reduce storage
+  to O(n).
+- Random (not cyclic) index selection is used, enabling a larger constant step size
+  than cyclic variants.
 problem_structure:
-  objects: A finite sum F(x) = (1/n) Σᵢ fᵢ(x) of smooth convex (or strongly convex) component functions,
-    each indexed by a data point, operating in ℝᵖ.
-  unknown: The minimizer x* of F, approached iteratively through gradient-based updates with provable
-    convergence rates.
-  constraints: Each component fᵢ must be smooth with Lipschitz-continuous gradient (constant L). Convexity
-    (or strong convexity with parameter μ) of each fᵢ is required. Storage of n gradient vectors of dimension
-    p is a hard resource constraint.
-  objective: Minimize the average objective F(x) = (1/n) Σᵢ fᵢ(x) at O(1) iteration cost per step, achieving
-    O(1/k) for convex and linear O(ρᵏ) for strongly convex objectives.
-  regime: Large-n finite-sum regime where n is very large (millions of data points) and per-iteration
-    cost must be independent of n; the method targets the regime where full-gradient cost is prohibitive
-    but stochastic-gradient convergence is too slow.
-  invariants: The memory bank y always contains exactly one exact gradient per component function, evaluated
-    at the most recent iterate at which that component was selected. The average of y serves as a progressively
-    improving estimate of the full gradient.
+  objects: A finite sum F(x) = (1/n) Σᵢ fᵢ(x) of smooth convex (or strongly convex)
+    component functions, each indexed by a data point, operating in ℝᵖ.
+  unknown: The minimizer x* of F, approached iteratively through gradient-based updates
+    with provable convergence rates.
+  constraints: Each component fᵢ must be smooth with Lipschitz-continuous gradient
+    (constant L). Convexity (or strong convexity with parameter μ) of each fᵢ is required.
+    Storage of n gradient vectors of dimension p is a hard resource constraint.
+  objective: Minimize the average objective F(x) = (1/n) Σᵢ fᵢ(x) at O(1) iteration
+    cost per step, achieving O(1/k) for convex and linear O(ρᵏ) for strongly convex
+    objectives.
+  regime: Large-n finite-sum regime where n is very large (millions of data points)
+    and per-iteration cost must be independent of n; the method targets the regime
+    where full-gradient cost is prohibitive but stochastic-gradient convergence is
+    too slow.
+  invariants: The memory bank y always contains exactly one exact gradient per component
+    function, evaluated at the most recent iterate at which that component was selected.
+    The average of y serves as a progressively improving estimate of the full gradient.
 failed_attempts:
 - approach: Standard Stochastic Gradient (SG) methods
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Standard SG methods rely on unbiased single-sample gradient estimates, which theoretically
-    caps their convergence rate at O(1/√k) for convex problems regardless of step-size strategy, and they
-    require decreasing step sizes that prevent the linear convergence achievable with constant step sizes
-    in the strongly-convex case.
+  why_it_failed: Standard SG methods rely on unbiased single-sample gradient estimates,
+    which theoretically caps their convergence rate at O(1/√k) for convex problems
+    regardless of step-size strategy, and they require decreasing step sizes that
+    prevent the linear convergence achievable with constant step sizes in the strongly-convex
+    case.
   span: s:002
 - approach: Momentum and Gradient Averaging (sample average of all previous gradients)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Momentum and gradient-averaging techniques improve practical performance or constants
-    but do not improve the sublinear O(1/√k) convergence rates of standard SG methods, because the fundamental
-    variance from single-sample gradients remains unaddressed.
+  why_it_failed: Momentum and gradient-averaging techniques improve practical performance
+    or constants but do not improve the sublinear O(1/√k) convergence rates of standard
+    SG methods, because the fundamental variance from single-sample gradients remains
+    unaddressed.
   span: s:016
 - approach: Iterate Averaging schemes
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Iterate averaging schemes are robust but do not surpass the O(1/√k) and O(1/k) rates
-    of standard SG methods, as they average noisy iterates rather than reducing the gradient variance
-    at its source.
+  why_it_failed: Iterate averaging schemes are robust but do not surpass the O(1/√k)
+    and O(1/k) rates of standard SG methods, as they average noisy iterates rather
+    than reducing the gradient variance at its source.
   span: s:018
 - approach: Incremental Aggregated Gradient (IAG) with cyclic sampling
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The cyclic IAG method, structurally similar to SAG, suffers from numerical instability
-    and requires a step size of approximately 1/(nL) to converge, making it much slower and less robust
-    than the randomized SAG approach which allows a constant step size of 1/(16L).
+  why_it_failed: The cyclic IAG method, structurally similar to SAG, suffers from
+    numerical instability and requires a step size of approximately 1/(nL) to converge,
+    making it much slower and less robust than the randomized SAG approach which allows
+    a constant step size of 1/(16L).
   span: s:023
 operator_interface:
   requires:
   - Objective decomposable as a finite sum of n smooth component functions
-  - Each component function has a Lipschitz-continuous gradient with known constant L
+  - Each component function has a Lipschitz-continuous gradient with known constant
+    L
   - Random uniform sampling over component indices is feasible
   - Memory of O(n·p) available to store one gradient vector per component
   produces:
-  - O(1/k) convergence rate for general convex objectives (matching full-gradient methods)
-  - Linear O(ρ^k) convergence rate for strongly-convex objectives with constant step size
+  - O(1/k) convergence rate for general convex objectives (matching full-gradient
+    methods)
+  - Linear O(ρ^k) convergence rate for strongly-convex objectives with constant step
+    size
   - O(1) per-iteration computational cost independent of n
   conflicts_with:
   - Memory budget insufficient for O(n·p) gradient storage
@@ -91,49 +104,55 @@ operator_interface:
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: amortized_gradient_memory_aggregation
-  abstract_form: 'Maintain a memory bank of per-component gradient evaluations, refresh exactly one entry
-    per iteration via stochastic index sampling, and use the running average of all stored entries as
-    the update direction—achieving the variance-reduction of full-gradient aggregation at the per-step
-    cost of a single stochastic gradient.
+  abstract_form: 'Maintain a memory bank of per-component gradient evaluations, refresh
+    exactly one entry per iteration via stochastic index sampling, and use the running
+    average of all stored entries as the update direction—achieving the variance-reduction
+    of full-gradient aggregation at the per-step cost of a single stochastic gradient.
 
     '
-  before_state: 'A finite-sum objective F(x) = (1/n) Σ f_i(x) with n component functions, each with Lipschitz
-    gradient, to be minimized over a parameter vector x ∈ R^p.
+  before_state: 'A finite-sum objective F(x) = (1/n) Σ f_i(x) with n component functions,
+    each with Lipschitz gradient, to be minimized over a parameter vector x ∈ R^p.
 
     '
-  obstacle: 'Stochastic-gradient methods achieve only O(1/√k) convergence for convex objectives because
-    each update relies on a single noisy gradient with no variance reduction; full-gradient methods converge
-    at O(1/k) but incur O(n) cost per iteration, which is prohibitive when n is large.
+  obstacle: 'Stochastic-gradient methods achieve only O(1/√k) convergence for convex
+    objectives because each update relies on a single noisy gradient with no variance
+    reduction; full-gradient methods converge at O(1/k) but incur O(n) cost per iteration,
+    which is prohibitive when n is large.
 
     '
-  transformation: 'At each iteration k, sample a random index i_k uniformly from {1,…,n}, compute the
-    exact gradient ∇f_{i_k}(x^k), overwrite the stored memory entry y_{i_k} ← ∇f_{i_k}(x^k), then set
-    the update direction d = (1/n) Σ_{i=1}^n y_i and step x^{k+1} = x^k − α d with constant α = 1/(16L).
+  transformation: 'At each iteration k, sample a random index i_k uniformly from {1,…,n},
+    compute the exact gradient ∇f_{i_k}(x^k), overwrite the stored memory entry y_{i_k}
+    ← ∇f_{i_k}(x^k), then set the update direction d = (1/n) Σ_{i=1}^n y_i and step
+    x^{k+1} = x^k − α d with constant α = 1/(16L).
 
     '
-  invariant_exploited: 'The running average of stored gradients is an unbiased estimator of the full gradient
-    whose variance decreases monotonically as more entries are refreshed; the stochastic refresh schedule
-    ensures every component''s gradient is eventually updated, so the aggregate direction converges to
-    the true full gradient at a rate sufficient to recover deterministic convergence guarantees.
+  invariant_exploited: 'The running average of stored gradients is an unbiased estimator
+    of the full gradient whose variance decreases monotonically as more entries are
+    refreshed; the stochastic refresh schedule ensures every component''s gradient
+    is eventually updated, so the aggregate direction converges to the true full gradient
+    at a rate sufficient to recover deterministic convergence guarantees.
 
     '
-  cost_paid: 'O(n·p) additional memory to store n gradient vectors of dimension p; for very large p this
-    storage can be prohibitive unless structural sparsity or low-rank structure in the gradients is exploited
-    to reduce storage to O(n).
+  cost_paid: 'O(n·p) additional memory to store n gradient vectors of dimension p;
+    for very large p this storage can be prohibitive unless structural sparsity or
+    low-rank structure in the gradients is exploited to reduce storage to O(n).
 
     '
   preconditions:
-  - Each component function f_i has a Lipschitz-continuous gradient with known or estimable constant L
-  - The overall objective is convex (for O(1/k) rate) or strongly convex (for linear rate)
+  - Each component function f_i has a Lipschitz-continuous gradient with known or
+    estimable constant L
+  - The overall objective is convex (for O(1/k) rate) or strongly convex (for linear
+    rate)
   - Uniform random sampling over component indices is available
   - Memory of size O(n·p) is available to store the gradient bank
   failure_modes:
   - Memory blow-up when n·p is very large and no gradient structure can be exploited
   - Convergence guarantees do not extend to non-convex objectives
-  - If the Lipschitz constant L is unknown or severely underestimated, the fixed step size α = 1/(16L)
-    may diverge
-  - Cyclic (non-randomized) sampling of the same memory structure requires step size ≈ 1/(nL), degrading
-    convergence speed and robustness compared to the randomized variant
+  - If the Lipschitz constant L is unknown or severely underestimated, the fixed step
+    size α = 1/(16L) may diverge
+  - Cyclic (non-randomized) sampling of the same memory structure requires step size
+    ≈ 1/(nL), degrading convergence speed and robustness compared to the randomized
+    variant
 sources:
 - id: ARXIV-1309.2388
   title: Minimizing finite sums with the stochastic average gradient
@@ -180,6 +199,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

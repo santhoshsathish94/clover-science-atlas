@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2506.07044
 kind: solved_problem
-title: 'Lingshu: Generalist Foundation Model for Unified Multimodal Medical Understanding and Reasoning'
+title: 'Lingshu: Generalist Foundation Model for Unified Multimodal Medical Understanding
+  and Reasoning'
 year: 2026
 streams:
 - computer-science
@@ -12,140 +13,158 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 8ec85aeeaa84804c2b0effc431987ac748fe3d0cffea84ec1568a96bd5fceca3
-one_sentence_insight: Medical multimodal models fail from narrow data, hallucinations, and weak reasoning,
-  and Lingshu-Med fixes all three via staged parameter unfreezing and multi-source data curation.
-the_trick: Instead of fine-tuning everything at once on all medical data, Lingshu-Med progressively unfreezes
-  model components across three stages—first only the vision encoder and projector on simple caption data,
-  then all parameters on richer multimodal data, and finally all parameters on task-specific instruction
-  data. This shallow-to-deep schedule lets the model learn medical visual grounding without destroying
-  its language capabilities, while sourcing knowledge from text-only and general-domain data that image-text
-  pairs alone cannot provide.
-counterfactual: Without staged unfreezing, directly fine-tuning the full model on coarse caption data
-  early in training would compromise the LLM's language generation abilities, degrading downstream reasoning.
-  The model would also remain bottlenecked by the narrow scope of medical image-text pairs, missing pharmacology,
-  clinical, and public-health knowledge entirely.
+one_sentence_insight: Medical multimodal models fail from narrow data, hallucinations,
+  and weak reasoning, and Lingshu-Med fixes all three via staged parameter unfreezing
+  and multi-source data curation.
+the_trick: Instead of fine-tuning everything at once on all medical data, Lingshu-Med
+  progressively unfreezes model components across three stages—first only the vision
+  encoder and projector on simple caption data, then all parameters on richer multimodal
+  data, and finally all parameters on task-specific instruction data. This shallow-to-deep
+  schedule lets the model learn medical visual grounding without destroying its language
+  capabilities, while sourcing knowledge from text-only and general-domain data that
+  image-text pairs alone cannot provide.
+counterfactual: Without staged unfreezing, directly fine-tuning the full model on
+  coarse caption data early in training would compromise the LLM's language generation
+  abilities, degrading downstream reasoning. The model would also remain bottlenecked
+  by the narrow scope of medical image-text pairs, missing pharmacology, clinical,
+  and public-health knowledge entirely.
 enabling_conditions:
-- A large curated corpus spanning multimodal medical data, unimodal medical text, and general-domain data
-  totaling over 5 million samples
-- A high-quality synthetic data pipeline using GPT-4o for caption generation, VQA synthesis, and chain-of-thought
-  reasoning distillation with medical-professional quality control
-- A base MLLM architecture (Qwen2.5-VL) with separable vision encoder, projector, and LLM parameter groups
-  that can be independently frozen and unfrozen
-- A unified evaluation framework (MedEvalKit) covering 16 benchmarks and 12+ imaging modalities to reliably
-  measure cross-stage improvements
+- A large curated corpus spanning multimodal medical data, unimodal medical text,
+  and general-domain data totaling over 5 million samples
+- A high-quality synthetic data pipeline using GPT-4o for caption generation, VQA
+  synthesis, and chain-of-thought reasoning distillation with medical-professional
+  quality control
+- A base MLLM architecture (Qwen2.5-VL) with separable vision encoder, projector,
+  and LLM parameter groups that can be independently frozen and unfrozen
+- A unified evaluation framework (MedEvalKit) covering 16 benchmarks and 12+ imaging
+  modalities to reliably measure cross-stage improvements
 problem_structure:
-  objects: A multimodal large language model with three parameter groups (vision encoder, projector, LLM),
-    a heterogeneous corpus of medical image-text pairs, unimodal medical texts, and general-domain data,
-    plus synthetic captions, QA pairs, and chain-of-thought reasoning trajectories.
-  unknown: The optimal mapping from medical visual inputs (X-ray, CT, MRI, pathology slides, etc.) to
-    accurate diagnostic text, reasoning chains, and clinical answers across diverse medical tasks.
-  constraints: Medical image-text pairs are fundamentally different from web-domain content; coarse caption
-    data has low semantic complexity that can degrade language capabilities if the LLM is trained on it
-    directly; synthetic data from proprietary models introduces dependency on GPT-4o's biases; parameter
-    groups must satisfy monotone inclusion (no re-freezing of previously trained components).
-  objective: Maximize medical VQA accuracy and reasoning quality across 16 benchmarks while preserving
-    general-domain language capabilities and minimizing hallucination rates.
-  regime: Large-scale pre-training and fine-tuning regime with millions of samples spanning 12+ imaging
-    modalities; the model operates at 7B and 32B parameter scales on top of Qwen2.5-VL.
-  invariants: Monotone inclusion of trainable parameter sets across stages (Stage 1 ⊂ Stage 2 ⊂ Stage
-    3); the LLM remains frozen during shallow alignment to preserve pre-trained language knowledge; data
-    quality filters (64-pixel minimum, perceptual hashing dedup, MinHash LSH) are applied consistently
-    across all corpus categories.
+  objects: A multimodal large language model with three parameter groups (vision encoder,
+    projector, LLM), a heterogeneous corpus of medical image-text pairs, unimodal
+    medical texts, and general-domain data, plus synthetic captions, QA pairs, and
+    chain-of-thought reasoning trajectories.
+  unknown: The optimal mapping from medical visual inputs (X-ray, CT, MRI, pathology
+    slides, etc.) to accurate diagnostic text, reasoning chains, and clinical answers
+    across diverse medical tasks.
+  constraints: Medical image-text pairs are fundamentally different from web-domain
+    content; coarse caption data has low semantic complexity that can degrade language
+    capabilities if the LLM is trained on it directly; synthetic data from proprietary
+    models introduces dependency on GPT-4o's biases; parameter groups must satisfy
+    monotone inclusion (no re-freezing of previously trained components).
+  objective: Maximize medical VQA accuracy and reasoning quality across 16 benchmarks
+    while preserving general-domain language capabilities and minimizing hallucination
+    rates.
+  regime: Large-scale pre-training and fine-tuning regime with millions of samples
+    spanning 12+ imaging modalities; the model operates at 7B and 32B parameter scales
+    on top of Qwen2.5-VL.
+  invariants: Monotone inclusion of trainable parameter sets across stages (Stage
+    1 ⊂ Stage 2 ⊂ Stage 3); the LLM remains frozen during shallow alignment to preserve
+    pre-trained language knowledge; data quality filters (64-pixel minimum, perceptual
+    hashing dedup, MinHash LSH) are applied consistently across all corpus categories.
 failed_attempts:
 - approach: Distilling image-text pairs from advanced models without additional supervision
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Distillation from advanced models captures only visual knowledge present in image-text
-    pairs, failing to elicit crucial non-visual medical knowledge in pharmacology, public health, and
-    clinical contexts, and relying solely on model outputs without ground-truth supervision increases
-    hallucination risk.
+  why_it_failed: Distillation from advanced models captures only visual knowledge
+    present in image-text pairs, failing to elicit crucial non-visual medical knowledge
+    in pharmacology, public health, and clinical contexts, and relying solely on model
+    outputs without ground-truth supervision increases hallucination risk.
   span: s:007
-- approach: Ad-hoc direct fine-tuning of general-purpose MLLMs on all available medical multimodal data
-    at once
+- approach: Ad-hoc direct fine-tuning of general-purpose MLLMs on all available medical
+    multimodal data at once
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Without systematic investigation of training strategies or data composition, directly
-    fine-tuning all parameters on mixed-quality medical data produces unstable optimization where coarse
-    caption data degrades the LLM's language generation capabilities, compromising downstream reasoning
-    performance.
+  why_it_failed: Without systematic investigation of training strategies or data composition,
+    directly fine-tuning all parameters on mixed-quality medical data produces unstable
+    optimization where coarse caption data degrades the LLM's language generation
+    capabilities, compromising downstream reasoning performance.
   span: s:007
 - approach: LLaVA-Med style PubMed-derived vision-language alignment
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: PubMed-derived datasets suffer from low data quality and high noise levels, making it
-    impossible to reliably learn medical visual knowledge; the model cannot distinguish genuine medical
-    signal from noise in the scraped text-image pairs.
+  why_it_failed: PubMed-derived datasets suffer from low data quality and high noise
+    levels, making it impossible to reliably learn medical visual knowledge; the model
+    cannot distinguish genuine medical signal from noise in the scraped text-image
+    pairs.
   span: s:006
 operator_interface:
   requires:
-  - A composite model with at least two parameter groups of differing domain-sensitivity (e.g., a perception
-    encoder and a generative backbone)
-  - A curriculum of training data ordered from low semantic complexity to high semantic complexity
-  - A frozen-capable architecture where parameter groups can be selectively unfrozen without re-initialization
+  - A composite model with at least two parameter groups of differing domain-sensitivity
+    (e.g., a perception encoder and a generative backbone)
+  - A curriculum of training data ordered from low semantic complexity to high semantic
+    complexity
+  - A frozen-capable architecture where parameter groups can be selectively unfrozen
+    without re-initialization
   produces:
-  - A domain-adapted model whose generative backbone retains pre-trained language or reasoning capabilities
-    while acquiring domain-specific perceptual grounding
-  - A monotone-inclusion guarantee that no previously trained parameter group is re-frozen, preventing
-    regression on earlier alignment gains
+  - A domain-adapted model whose generative backbone retains pre-trained language
+    or reasoning capabilities while acquiring domain-specific perceptual grounding
+  - A monotone-inclusion guarantee that no previously trained parameter group is re-frozen,
+    preventing regression on earlier alignment gains
   conflicts_with:
-  - Single-stage joint fine-tuning on high-complexity domain data, which risks corrupting the generative
-    backbone before perceptual alignment is established
-  - Architectures where parameter groups are tightly coupled (e.g., via weight sharing or interleaved
-    attention) and cannot be independently frozen
+  - Single-stage joint fine-tuning on high-complexity domain data, which risks corrupting
+    the generative backbone before perceptual alignment is established
+  - Architectures where parameter groups are tightly coupled (e.g., via weight sharing
+    or interleaved attention) and cannot be independently frozen
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a multi-component model''s training into a monotone sequence of stages, each
-    activating a strictly larger subset of parameter groups while feeding progressively higher-complexity
-    data, so that low-level alignment is established before high-level reasoning is optimized.
+  abstract_form: 'Decompose a multi-component model''s training into a monotone sequence
+    of stages, each activating a strictly larger subset of parameter groups while
+    feeding progressively higher-complexity data, so that low-level alignment is established
+    before high-level reasoning is optimized.
 
     '
-  before_state: 'A composite model with multiple parameter groups (perception encoder, projection layer,
-    generative backbone) pre-trained on a general domain, facing a target domain whose data distribution
-    differs substantially from the pre-training distribution.
+  before_state: 'A composite model with multiple parameter groups (perception encoder,
+    projection layer, generative backbone) pre-trained on a general domain, facing
+    a target domain whose data distribution differs substantially from the pre-training
+    distribution.
 
     '
-  obstacle: 'Joint fine-tuning of all parameter groups on high-complexity target-domain data simultaneously
-    destabilizes the generative backbone (which has not yet been aligned to the target domain''s low-level
-    features) and the perception encoder (which lacks sufficient gradient signal from complex reasoning
-    tasks), producing a coupled failure mode where neither component converges to a useful solution.
+  obstacle: 'Joint fine-tuning of all parameter groups on high-complexity target-domain
+    data simultaneously destabilizes the generative backbone (which has not yet been
+    aligned to the target domain''s low-level features) and the perception encoder
+    (which lacks sufficient gradient signal from complex reasoning tasks), producing
+    a coupled failure mode where neither component converges to a useful solution.
 
     '
-  transformation: 'Define a nested sequence of trainable parameter sets S_1 ⊂ S_2 ⊂ … ⊂ S_K (monotone
-    inclusion) paired with a curriculum of data ordered by increasing semantic complexity. At each stage
-    k, train only the parameters in S_k on the k-th data tier, then advance to stage k+1 without re-freezing
-    any previously trained group.
+  transformation: 'Define a nested sequence of trainable parameter sets S_1 ⊂ S_2
+    ⊂ … ⊂ S_K (monotone inclusion) paired with a curriculum of data ordered by increasing
+    semantic complexity. At each stage k, train only the parameters in S_k on the
+    k-th data tier, then advance to stage k+1 without re-freezing any previously trained
+    group.
 
     '
-  invariant_exploited: 'Monotone inclusion of trainable sets: because S_k ⊆ S_{k+1} for all k, no parameter
-    group is ever re-frozen after being trained, preventing catastrophic forgetting of earlier-stage alignment
-    gains while allowing later stages to build on all prior representations.
+  invariant_exploited: 'Monotone inclusion of trainable sets: because S_k ⊆ S_{k+1}
+    for all k, no parameter group is ever re-frozen after being trained, preventing
+    catastrophic forgetting of earlier-stage alignment gains while allowing later
+    stages to build on all prior representations.
 
     '
-  cost_paid: 'Additional training stages (K stages instead of 1) increase total wall-clock training time;
-    the curriculum requires careful data-tiering and quality control at each tier; the approach assumes
-    a modular architecture with independently frollable parameter groups, excluding monolithic or weight-shared
-    designs.
+  cost_paid: 'Additional training stages (K stages instead of 1) increase total wall-clock
+    training time; the curriculum requires careful data-tiering and quality control
+    at each tier; the approach assumes a modular architecture with independently frollable
+    parameter groups, excluding monolithic or weight-shared designs.
 
     '
   preconditions:
-  - The model must have a modular architecture with at least two independently frollable parameter groups
-    of differing domain-sensitivity.
-  - Training data must be partitionable into tiers of increasing semantic complexity (e.g., coarse captions
-    → detailed descriptions → multi-step reasoning).
-  - A sufficiently large pre-trained generative backbone must exist whose capabilities are preserved (not
-    replaced) by domain adaptation.
+  - The model must have a modular architecture with at least two independently frollable
+    parameter groups of differing domain-sensitivity.
+  - Training data must be partitionable into tiers of increasing semantic complexity
+    (e.g., coarse captions → detailed descriptions → multi-step reasoning).
+  - A sufficiently large pre-trained generative backbone must exist whose capabilities
+    are preserved (not replaced) by domain adaptation.
   failure_modes:
-  - If the initial data tier is too complex, the generative backbone is corrupted before low-level alignment
-    is established, degrading all downstream stages.
-  - If parameter groups are tightly coupled (e.g., interleaved or weight-shared), selective freezing is
-    impossible and the monotone schedule cannot be enforced.
-  - If the data curriculum has a large distributional gap between consecutive tiers, the transition causes
-    a loss spike that erases prior-stage alignment.
-  - The optimal stage boundaries and data composition ratios are architecture-dependent and may not transfer
-    across different model families.
+  - If the initial data tier is too complex, the generative backbone is corrupted
+    before low-level alignment is established, degrading all downstream stages.
+  - If parameter groups are tightly coupled (e.g., interleaved or weight-shared),
+    selective freezing is impossible and the monotone schedule cannot be enforced.
+  - If the data curriculum has a large distributional gap between consecutive tiers,
+    the transition causes a loss spike that erases prior-stage alignment.
+  - The optimal stage boundaries and data composition ratios are architecture-dependent
+    and may not transfer across different model families.
 sources:
 - id: ARXIV-2506.07044
-  title: 'Lingshu: Generalist Foundation Model for Unified Multimodal Medical Understanding and Reasoning'
+  title: 'Lingshu: Generalist Foundation Model for Unified Multimodal Medical Understanding
+    and Reasoning'
   url: https://doi.org/10.1109/tpami.2026.3730310
 solves:
 - P-lingshu-generalist-foundation-model-for-unified-multimod
@@ -189,6 +208,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

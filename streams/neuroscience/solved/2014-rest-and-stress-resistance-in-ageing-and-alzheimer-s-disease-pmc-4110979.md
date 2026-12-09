@@ -12,154 +12,182 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: cf5cadbbb1fdc602731f196f201b1c80e893940dc3f97408511b1abf2c044aec
-one_sentence_insight: The developmental repressor REST is re-induced in aging neurons to silence cell-death
-  and Alzheimer's genes, and its loss via autophagy in dementia is a shared pathogenic mechanism.
-the_trick: REST was known only as a developmental gene silencer that shuts off after neurons mature, so
-  nobody expected it to reappear in post-mitotic aging neurons. The breakthrough was recognizing that
-  REST's re-induction in aged neurons serves a completely different neuroprotective job — repressing pro-apoptotic
-  genes (BAX, FAS, cytochrome C) and Alzheimer's-pathology genes (presenilin-2, p35/p39) while promoting
-  stress-resistance genes (BCL-2, catalase, SOD1, FOXO1a). This reframed REST from a developmental artifact
-  into an active, dose-dependent guardian of neuronal survival whose nuclear presence predicts cognition
-  and longevity.
-counterfactual: Without REST induction in aging neurons, the pro-apoptotic gene program is de-repressed,
-  oxidative stress and Aβ toxicity proceed unchecked, and age-related neurodegeneration advances — exactly
-  what conditional REST knockout mice show, with neuronal degeneration and apoptosis appearing by 8 months
-  in cortex and hippocampus.
+one_sentence_insight: The developmental repressor REST is re-induced in aging neurons
+  to silence cell-death and Alzheimer's genes, and its loss via autophagy in dementia
+  is a shared pathogenic mechanism.
+the_trick: REST was known only as a developmental gene silencer that shuts off after
+  neurons mature, so nobody expected it to reappear in post-mitotic aging neurons.
+  The breakthrough was recognizing that REST's re-induction in aged neurons serves
+  a completely different neuroprotective job — repressing pro-apoptotic genes (BAX,
+  FAS, cytochrome C) and Alzheimer's-pathology genes (presenilin-2, p35/p39) while
+  promoting stress-resistance genes (BCL-2, catalase, SOD1, FOXO1a). This reframed
+  REST from a developmental artifact into an active, dose-dependent guardian of neuronal
+  survival whose nuclear presence predicts cognition and longevity.
+counterfactual: Without REST induction in aging neurons, the pro-apoptotic gene program
+  is de-repressed, oxidative stress and Aβ toxicity proceed unchecked, and age-related
+  neurodegeneration advances — exactly what conditional REST knockout mice show, with
+  neuronal degeneration and apoptosis appearing by 8 months in cortex and hippocampus.
 enabling_conditions:
-- Ingenuity pathway analysis of aging prefrontal cortex transcriptomic data predicted REST as the top
-  activated transcription factor (P=9E-10) with RE1 motif enrichment (P=3E-7)
-- ChIP-seq in SH-SY5Y cells mapped REST binding sites genome-wide, revealing enrichment among age-regulated
-  genes (P=1.65E-12)
-- FACS-isolated NeuN-positive neuronal nuclei enabled cell-type-resolved ChIP-PCR confirming REST binding
-  in aged human prefrontal cortex
-- Conditional REST knockout mice provided in vivo causal evidence of REST-dependent neuroprotection
-- C. elegans SPR-4 mutants and human REST cross-substitution demonstrated evolutionary conservation of
-  the stress-resistance function
-- Large longitudinal cohorts (Religious Orders Study, Rush MAP) with >95% follow-up and >90% autopsy rates
-  enabled human cognitive correlation (R=0.53; P<e-4)
+- Ingenuity pathway analysis of aging prefrontal cortex transcriptomic data predicted
+  REST as the top activated transcription factor (P=9E-10) with RE1 motif enrichment
+  (P=3E-7)
+- ChIP-seq in SH-SY5Y cells mapped REST binding sites genome-wide, revealing enrichment
+  among age-regulated genes (P=1.65E-12)
+- FACS-isolated NeuN-positive neuronal nuclei enabled cell-type-resolved ChIP-PCR
+  confirming REST binding in aged human prefrontal cortex
+- Conditional REST knockout mice provided in vivo causal evidence of REST-dependent
+  neuroprotection
+- C. elegans SPR-4 mutants and human REST cross-substitution demonstrated evolutionary
+  conservation of the stress-resistance function
+- Large longitudinal cohorts (Religious Orders Study, Rush MAP) with >95% follow-up
+  and >90% autopsy rates enabled human cognitive correlation (R=0.53; P<e-4)
 problem_structure:
-  objects: A transcriptional repressor protein (REST/NRSF) that binds 21-bp RE1 DNA motifs, its target
-    gene set (pro-apoptotic genes, AD-pathology genes, stress-resistance genes), and the nuclear-to-cytoplasmic
-    partitioning state of REST in post-mitotic neurons.
-  unknown: Whether REST plays a functional role in post-mitotic aging neurons, which genes it regulates
-    there, whether its expression level predicts cognitive preservation and longevity, and how its loss
-    in neurodegenerative disease contributes to pathogenesis.
-  constraints: REST was assumed silenced after terminal neuronal differentiation; neurons are post-mitotic
-    and cannot dilute REST through division; REST must act in the nucleus to repress targets; REST loss
-    must be distinguishable from mere expression decline; region-specific vulnerability (cortex/hippocampus
-    vs. cerebellum/dentate gyrus) constrains the mechanism.
-  objective: Identify REST as a neuroprotective transcriptional repressor in aging neurons, map its target
-    genes, establish a dose-dependent protective function, and demonstrate that nuclear REST levels correlate
-    with cognition and longevity in humans.
-  regime: Post-mitotic aging human brain (ages 73–106 years) across multiple neurodegenerative diseases
-    (AD, FTD, DLB), with cross-species validation in mouse and C. elegans; transcriptomic profiling of
-    prefrontal cortex with genome-wide ChIP-seq resolution.
-  invariants: REST represses its targets through direct RE1 motif binding regardless of cellular context;
-    the inverse relationship between nuclear REST level and pro-apoptotic target expression holds monotonically;
-    REST loss via autophagy (not transcriptional shutdown) is the common mechanism across AD, FTD, and
-    DLB; neuronal cell number is preserved in normal aging but declines in neurodegeneration.
+  objects: A transcriptional repressor protein (REST/NRSF) that binds 21-bp RE1 DNA
+    motifs, its target gene set (pro-apoptotic genes, AD-pathology genes, stress-resistance
+    genes), and the nuclear-to-cytoplasmic partitioning state of REST in post-mitotic
+    neurons.
+  unknown: Whether REST plays a functional role in post-mitotic aging neurons, which
+    genes it regulates there, whether its expression level predicts cognitive preservation
+    and longevity, and how its loss in neurodegenerative disease contributes to pathogenesis.
+  constraints: REST was assumed silenced after terminal neuronal differentiation;
+    neurons are post-mitotic and cannot dilute REST through division; REST must act
+    in the nucleus to repress targets; REST loss must be distinguishable from mere
+    expression decline; region-specific vulnerability (cortex/hippocampus vs. cerebellum/dentate
+    gyrus) constrains the mechanism.
+  objective: Identify REST as a neuroprotective transcriptional repressor in aging
+    neurons, map its target genes, establish a dose-dependent protective function,
+    and demonstrate that nuclear REST levels correlate with cognition and longevity
+    in humans.
+  regime: Post-mitotic aging human brain (ages 73–106 years) across multiple neurodegenerative
+    diseases (AD, FTD, DLB), with cross-species validation in mouse and C. elegans;
+    transcriptomic profiling of prefrontal cortex with genome-wide ChIP-seq resolution.
+  invariants: REST represses its targets through direct RE1 motif binding regardless
+    of cellular context; the inverse relationship between nuclear REST level and pro-apoptotic
+    target expression holds monotonically; REST loss via autophagy (not transcriptional
+    shutdown) is the common mechanism across AD, FTD, and DLB; neuronal cell number
+    is preserved in normal aging but declines in neurodegeneration.
 failed_attempts:
-- approach: Studying REST exclusively as a developmental repressor of neuronal genes during embryogenesis
+- approach: Studying REST exclusively as a developmental repressor of neuronal genes
+    during embryogenesis
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: REST had been studied almost exclusively as a developmental repressor during embryogenesis,
-    and its function was assumed to persist only in adult non-neuronal cells, so its re-induction in post-mitotic
-    aging neurons was never anticipated as a biologically meaningful event.
+  why_it_failed: REST had been studied almost exclusively as a developmental repressor
+    during embryogenesis, and its function was assumed to persist only in adult non-neuronal
+    cells, so its re-induction in post-mitotic aging neurons was never anticipated
+    as a biologically meaningful event.
   span: s:028
-- approach: Assuming REST is silenced after terminal neuronal differentiation and plays no role in mature
-    neurons
+- approach: Assuming REST is silenced after terminal neuronal differentiation and
+    plays no role in mature neurons
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The prevailing assumption was that REST would be silenced after terminal neuronal differentiation
-    and would play no role in mature neurons, so researchers did not look for REST expression or activity
-    in aged post-mitotic neurons.
+  why_it_failed: The prevailing assumption was that REST would be silenced after terminal
+    neuronal differentiation and would play no role in mature neurons, so researchers
+    did not look for REST expression or activity in aged post-mitotic neurons.
   span: s:004
-- approach: Prior transcriptional profiling of aging prefrontal cortex without REST-target enrichment
-    analysis
+- approach: Prior transcriptional profiling of aging prefrontal cortex without REST-target
+    enrichment analysis
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior transcriptional profiling of the aging prefrontal cortex had not been analyzed
-    through the lens of REST target gene enrichment, so the REST signal was buried within the broader
-    age-related transcriptional changes and remained invisible.
+  why_it_failed: Prior transcriptional profiling of the aging prefrontal cortex had
+    not been analyzed through the lens of REST target gene enrichment, so the REST
+    signal was buried within the broader age-related transcriptional changes and remained
+    invisible.
   span: s:005
-- approach: Examining REST loss in disease without systematic cross-disorder or autophagy linkage
+- approach: Examining REST loss in disease without systematic cross-disorder or autophagy
+    linkage
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: REST loss in disease had never been systematically examined across multiple neurodegenerative
-    disorders or linked to autophagy, so the common pathogenic mechanism of nuclear REST sequestration
-    into autophagosomes across AD, FTD, and DLB went undetected.
+  why_it_failed: REST loss in disease had never been systematically examined across
+    multiple neurodegenerative disorders or linked to autophagy, so the common pathogenic
+    mechanism of nuclear REST sequestration into autophagosomes across AD, FTD, and
+    DLB went undetected.
   span: s:029
 operator_interface:
   requires:
-  - A repressor whose expression is known to be developmentally silenced in the target cell type
+  - A repressor whose expression is known to be developmentally silenced in the target
+    cell type
   - A set of target genes sharing a canonical cis-regulatory motif bound by the repressor
-  - A stress or signaling pathway capable of re-inducing the repressor in post-mitotic cells
+  - A stress or signaling pathway capable of re-inducing the repressor in post-mitotic
+    cells
   - Nuclear localization machinery intact (not disrupted by autophagic sequestration)
   produces:
-  - Monotonic inverse coupling between repressor concentration and target-gene expression (Hill-type repression)
-  - Net upregulation of stress-resistance and anti-apoptotic gene programs as a second-order consequence
-    of target repression
-  - Quantifiable biomarker (nuclear repressor level) positively correlated with functional resilience
-    across a population
+  - Monotonic inverse coupling between repressor concentration and target-gene expression
+    (Hill-type repression)
+  - Net upregulation of stress-resistance and anti-apoptotic gene programs as a second-order
+    consequence of target repression
+  - Quantifiable biomarker (nuclear repressor level) positively correlated with functional
+    resilience across a population
   conflicts_with:
-  - Conditions where autophagic machinery sequesters the repressor into cytoplasmic inclusions, abolishing
-    nuclear repression
-  - Repressor concentrations exceeding the therapeutic window where overexpression becomes cytotoxic
-  - Cell populations that lack the stress-signaling pathway required to re-induce the repressor
+  - Conditions where autophagic machinery sequesters the repressor into cytoplasmic
+    inclusions, abolishing nuclear repression
+  - Repressor concentrations exceeding the therapeutic window where overexpression
+    becomes cytotoxic
+  - Cell populations that lack the stress-signaling pathway required to re-induce
+    the repressor
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A molecule previously known to silence a specific gene set during an early developmental
-    phase is re-expressed in a post-mitotic context, where its repressive action on a subset of those
-    targets (pro-death and pro-pathology genes) indirectly activates a protective program by removing
-    a competing transcriptional cascade, converting a known silencer into a context-dependent stress-response
+  abstract_form: 'A molecule previously known to silence a specific gene set during
+    an early developmental phase is re-expressed in a post-mitotic context, where
+    its repressive action on a subset of those targets (pro-death and pro-pathology
+    genes) indirectly activates a protective program by removing a competing transcriptional
+    cascade, converting a known silencer into a context-dependent stress-response
     effector.
 
     '
-  before_state: 'A repressor is present at near-zero nuclear concentration in post-mitotic cells; its
-    target genes—including both pro-apoptotic and stress-resistance genes—are de-repressed, and the net
-    transcriptional output favors cell-death and pathology-associated programs.
+  before_state: 'A repressor is present at near-zero nuclear concentration in post-mitotic
+    cells; its target genes—including both pro-apoptotic and stress-resistance genes—are
+    de-repressed, and the net transcriptional output favors cell-death and pathology-associated
+    programs.
 
     '
-  obstacle: 'The repressor was classified exclusively as a developmental factor and assumed to be permanently
-    silenced after terminal differentiation, so its potential re-induction and protective function in
-    post-mitotic cells was never considered; without genome-wide binding data (ChIP-seq) mapping its targets
-    in the relevant cell type, the functional consequences of its age-related re-expression remained invisible.
+  obstacle: 'The repressor was classified exclusively as a developmental factor and
+    assumed to be permanently silenced after terminal differentiation, so its potential
+    re-induction and protective function in post-mitotic cells was never considered;
+    without genome-wide binding data (ChIP-seq) mapping its targets in the relevant
+    cell type, the functional consequences of its age-related re-expression remained
+    invisible.
 
     '
-  transformation: 'Re-induce nuclear localization of the repressor in post-mitotic cells via stress or
-    extracellular signaling; the repressor binds its canonical cis-regulatory motif across a defined gene
-    set, monotonically repressing pro-apoptotic and pathology-associated targets (Hill-type dose-response),
-    which secondarily shifts the transcriptional balance toward stress-resistance and anti-apoptotic gene
-    expression.
+  transformation: 'Re-induce nuclear localization of the repressor in post-mitotic
+    cells via stress or extracellular signaling; the repressor binds its canonical
+    cis-regulatory motif across a defined gene set, monotonically repressing pro-apoptotic
+    and pathology-associated targets (Hill-type dose-response), which secondarily
+    shifts the transcriptional balance toward stress-resistance and anti-apoptotic
+    gene expression.
 
     '
-  invariant_exploited: 'The canonical cis-regulatory motif (21-bp RE1 element) is invariant across all
-    target genes, enabling a single transcription factor to coordinately repress a large, functionally
-    coherent gene set; the inverse monotonic relationship between repressor concentration and target expression
-    is preserved across species (human, mouse, C. elegans).
+  invariant_exploited: 'The canonical cis-regulatory motif (21-bp RE1 element) is
+    invariant across all target genes, enabling a single transcription factor to coordinately
+    repress a large, functionally coherent gene set; the inverse monotonic relationship
+    between repressor concentration and target expression is preserved across species
+    (human, mouse, C. elegans).
 
     '
-  cost_paid: 'A narrow therapeutic window exists—repressor overexpression beyond a threshold becomes cytotoxic;
-    the repressor is itself vulnerable to autophagic sequestration under proteostatic stress, creating
-    a positive feedback loop toward its own loss; region-specific applicability means neurons lacking
-    the inducing signal receive no protection.
+  cost_paid: 'A narrow therapeutic window exists—repressor overexpression beyond a
+    threshold becomes cytotoxic; the repressor is itself vulnerable to autophagic
+    sequestration under proteostatic stress, creating a positive feedback loop toward
+    its own loss; region-specific applicability means neurons lacking the inducing
+    signal receive no protection.
 
     '
   preconditions:
-  - The repressor must retain an intact nuclear localization signal and not be subject to constitutive
-    cytoplasmic sequestration
+  - The repressor must retain an intact nuclear localization signal and not be subject
+    to constitutive cytoplasmic sequestration
   - Target genes must share the canonical cis-regulatory motif recognized by the repressor
-  - An upstream stress or signaling pathway (e.g., Wnt/β-catenin) capable of inducing repressor expression
-    must be active in the cell type
-  - The cell must be post-mitotic and long-lived enough for cumulative stress to trigger repressor induction
+  - An upstream stress or signaling pathway (e.g., Wnt/β-catenin) capable of inducing
+    repressor expression must be active in the cell type
+  - The cell must be post-mitotic and long-lived enough for cumulative stress to trigger
+    repressor induction
   failure_modes:
-  - Autophagic sequestration of the repressor into cytoplasmic inclusions (co-localizing with aggregate-prone
-    proteins) abolishes nuclear repression and accelerates target-gene de-repression
-  - Repressor concentration exceeds the cytotoxicity threshold, paradoxically increasing cell death
-  - Neuronal subpopulations that do not express the inducing stress pathway fail to upregulate the repressor
-    and remain unprotected
-  - The truncated splice variant of the repressor, if functionally distinct, may not provide the same
-    protective repression
+  - Autophagic sequestration of the repressor into cytoplasmic inclusions (co-localizing
+    with aggregate-prone proteins) abolishes nuclear repression and accelerates target-gene
+    de-repression
+  - Repressor concentration exceeds the cytotoxicity threshold, paradoxically increasing
+    cell death
+  - Neuronal subpopulations that do not express the inducing stress pathway fail to
+    upregulate the repressor and remain unprotected
+  - The truncated splice variant of the repressor, if functionally distinct, may not
+    provide the same protective repression
 sources:
 - id: PMC-4110979
   title: REST and stress resistance in ageing and Alzheimer’s disease
@@ -206,6 +234,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

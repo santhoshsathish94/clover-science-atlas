@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2000425991
 kind: solved_problem
-title: 'Isogeometric analysis: CAD, finite elements, NURBS, exact geometry and mesh refinement'
+title: 'Isogeometric analysis: CAD, finite elements, NURBS, exact geometry and mesh
+  refinement'
 year: 2005
 streams:
 - engineering
@@ -12,123 +13,145 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 6f83edb52ffd1b15be4966ef344cd1106c6f099b29738795311b3577fb5b36cc
-one_sentence_insight: Using the same NURBS basis functions for both CAD geometry and simulation eliminates
-  geometric approximation error and enables high-order refinement without re-engaging the CAD system.
-the_trick: Knot insertion and order elevation do not commute; by elevating the polynomial order first
-  and then inserting knots (k-refinement), one obtains basis functions with C^{p−1} inter-element continuity
-  instead of C⁰, using fewer control variables than classic p-refinement. This yields a more homogeneous,
-  better-conditioned system matrix while preserving exact geometry at every refinement level.
-counterfactual: Without NURBS-based exact geometry, increasing polynomial order in standard finite elements
-  causes the error to plateau at a level dictated by the geometric approximation, making high-order refinement
-  useless for boundary-dominated engineering quantities like stresses and tractions.
+one_sentence_insight: Using the same NURBS basis functions for both CAD geometry and
+  simulation eliminates geometric approximation error and enables high-order refinement
+  without re-engaging the CAD system.
+the_trick: Knot insertion and order elevation do not commute; by elevating the polynomial
+  order first and then inserting knots (k-refinement), one obtains basis functions
+  with C^{p−1} inter-element continuity instead of C⁰, using fewer control variables
+  than classic p-refinement. This yields a more homogeneous, better-conditioned system
+  matrix while preserving exact geometry at every refinement level.
+counterfactual: Without NURBS-based exact geometry, increasing polynomial order in
+  standard finite elements causes the error to plateau at a level dictated by the
+  geometric approximation, making high-order refinement useless for boundary-dominated
+  engineering quantities like stresses and tractions.
 enabling_conditions:
 - CAD geometry must be exactly representable as NURBS (rational B-spline) surfaces
-- B-spline basis functions must satisfy partition of unity, non-negativity, and compact support for well-posedness
-- Knot insertion and order elevation algorithms must be available to refine without altering geometry
+- B-spline basis functions must satisfy partition of unity, non-negativity, and compact
+  support for well-posedness
+- Knot insertion and order elevation algorithms must be available to refine without
+  altering geometry
 problem_structure:
-  objects: NURBS patches (piecewise rational functions defined by control points, weights, and knot vectors)
-    representing both the geometry domain and the solution field; finite element mesh nodes and elements
-    replaced by NURBS control points and elements.
-  unknown: The solution field (displacement, temperature, velocity, etc.) expanded in the NURBS basis,
-    with control-point values as degrees of freedom.
-  constraints: Exact geometric representation must be maintained at all refinement levels; basis functions
-    must form a partition of unity; rigid-body modes and constant strain states must be represented exactly
-    (patch test); inter-element continuity must be controlled (C⁰ vs C^{p−1}).
-  objective: Minimize discretization error in computed engineering quantities (stresses, tractions, heat
-    fluxes) by eliminating geometric approximation error and achieving optimal convergence rates under
-    h-, p-, and k-refinement.
-  regime: Standard finite element regime for linear and nonlinear solid mechanics, thin shells, and fluid-structure
-    interaction; applies to both 2D and 3D domains with arbitrary NURBS-representable geometry.
-  invariants: The NURBS geometry (control points, weights, knot vector parameterization) remains invariant
-    under both knot insertion (h-refinement) and order elevation (p-refinement); the exact geometric representation
-    is preserved regardless of refinement level.
+  objects: NURBS patches (piecewise rational functions defined by control points,
+    weights, and knot vectors) representing both the geometry domain and the solution
+    field; finite element mesh nodes and elements replaced by NURBS control points
+    and elements.
+  unknown: The solution field (displacement, temperature, velocity, etc.) expanded
+    in the NURBS basis, with control-point values as degrees of freedom.
+  constraints: Exact geometric representation must be maintained at all refinement
+    levels; basis functions must form a partition of unity; rigid-body modes and constant
+    strain states must be represented exactly (patch test); inter-element continuity
+    must be controlled (C⁰ vs C^{p−1}).
+  objective: Minimize discretization error in computed engineering quantities (stresses,
+    tractions, heat fluxes) by eliminating geometric approximation error and achieving
+    optimal convergence rates under h-, p-, and k-refinement.
+  regime: Standard finite element regime for linear and nonlinear solid mechanics,
+    thin shells, and fluid-structure interaction; applies to both 2D and 3D domains
+    with arbitrary NURBS-representable geometry.
+  invariants: The NURBS geometry (control points, weights, knot vector parameterization)
+    remains invariant under both knot insertion (h-refinement) and order elevation
+    (p-refinement); the exact geometric representation is preserved regardless of
+    refinement level.
 failed_attempts:
 - approach: p-method (adaptive polynomial refinement on fixed mesh)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: As solution polynomial order is increased on a fixed mesh, the error plateaus at a level
-    dictated by the low-order polynomial approximation to the geometry, because geometric error becomes
-    the dominant error source and cannot be reduced by further solution refinement.
+  why_it_failed: As solution polynomial order is increased on a fixed mesh, the error
+    plateaus at a level dictated by the low-order polynomial approximation to the
+    geometry, because geometric error becomes the dominant error source and cannot
+    be reduced by further solution refinement.
   span: s:004
 - approach: Traditional p-refinement with C⁰-continuous basis functions
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Traditional p-refinement produces a very inhomogeneous array structure due to different
-    basis functions at surface, edge, vertex, and interior nodes, and maintains only C⁰-continuity, leading
-    to a proliferation of nodes and a poorly conditioned system matrix.
+  why_it_failed: Traditional p-refinement produces a very inhomogeneous array structure
+    due to different basis functions at surface, edge, vertex, and interior nodes,
+    and maintains only C⁰-continuity, leading to a proliferation of nodes and a poorly
+    conditioned system matrix.
   span: s:011
 operator_interface:
   requires:
-  - Target geometry must be exactly representable in the chosen rational spline basis (control points,
-    weights, knot vectors)
-  - A valid knot vector with correct multiplicity structure must be available for the domain parameterization
-  - Solution field must be expandable in the same spline basis used for geometry (isoparametric compatibility)
+  - Target geometry must be exactly representable in the chosen rational spline basis
+    (control points, weights, knot vectors)
+  - A valid knot vector with correct multiplicity structure must be available for
+    the domain parameterization
+  - Solution field must be expandable in the same spline basis used for geometry (isoparametric
+    compatibility)
   produces:
-  - Exact geometric representation at every refinement level with zero CAD-to-mesh communication
-  - Higher inter-element continuity (C^{p-1}) with fewer degrees of freedom than classic p-refinement
-    via non-commuting refinement order
+  - Exact geometric representation at every refinement level with zero CAD-to-mesh
+    communication
+  - Higher inter-element continuity (C^{p-1}) with fewer degrees of freedom than classic
+    p-refinement via non-commuting refinement order
   - Optimal L² convergence rates matching polynomial order for smooth solutions
   conflicts_with:
-  - Geometry not exactly representable in the rational spline basis (e.g., non-rational algebraic or transcendental
-    surfaces)
-  - Problems requiring only C⁰ inter-element continuity where higher continuity introduces unnecessary
-    global coupling
-  - Domains where strong imposition of essential boundary conditions is critical and optimal enforcement
-    strategy is unknown
+  - Geometry not exactly representable in the rational spline basis (e.g., non-rational
+    algebraic or transcendental surfaces)
+  - Problems requiring only C⁰ inter-element continuity where higher continuity introduces
+    unnecessary global coupling
+  - Domains where strong imposition of essential boundary conditions is critical and
+    optimal enforcement strategy is unknown
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace two separate representation systems (geometry approximation and solution approximation)
-    with a single unified basis whose exact geometric representation is preserved under all refinement
-    operations, thereby reducing the coupled geometry-and-solution discretization problem to a pure solution-approximation
+  abstract_form: 'Replace two separate representation systems (geometry approximation
+    and solution approximation) with a single unified basis whose exact geometric
+    representation is preserved under all refinement operations, thereby reducing
+    the coupled geometry-and-solution discretization problem to a pure solution-approximation
     problem on a fixed exact domain.
 
     '
-  before_state: 'A discretization pipeline where geometry is represented by one basis (low-order polynomial
-    facets approximating a smooth domain) and the solution field is represented by a different, independently
-    chosen basis on a separate mesh, creating a geometric approximation error that is independent of and
-    irreducible by solution refinement.
+  before_state: 'A discretization pipeline where geometry is represented by one basis
+    (low-order polynomial facets approximating a smooth domain) and the solution field
+    is represented by a different, independently chosen basis on a separate mesh,
+    creating a geometric approximation error that is independent of and irreducible
+    by solution refinement.
 
     '
-  obstacle: 'The geometric approximation error forms a hard floor: increasing solution polynomial order
-    on a fixed geometric mesh cannot reduce error below the level dictated by the geometric discretization,
-    because the domain itself is wrong—especially at boundaries where engineering quantities of interest
-    are evaluated.
+  obstacle: 'The geometric approximation error forms a hard floor: increasing solution
+    polynomial order on a fixed geometric mesh cannot reduce error below the level
+    dictated by the geometric discretization, because the domain itself is wrong—especially
+    at boundaries where engineering quantities of interest are evaluated.
 
     '
-  transformation: 'Unify geometry and solution representation into a single rational spline basis (NURBS)
-    that represents the domain exactly regardless of mesh coarseness; then exploit two non-commuting refinement
-    operations (knot insertion preserving geometry, order elevation preserving geometry) whose reversed
-    order (k-refinement) yields higher inter-element continuity with fewer degrees of freedom than the
+  transformation: 'Unify geometry and solution representation into a single rational
+    spline basis (NURBS) that represents the domain exactly regardless of mesh coarseness;
+    then exploit two non-commuting refinement operations (knot insertion preserving
+    geometry, order elevation preserving geometry) whose reversed order (k-refinement)
+    yields higher inter-element continuity with fewer degrees of freedom than the
     standard order.
 
     '
-  invariant_exploited: 'The partition-of-unity, non-negativity, and compact-support properties of B-spline
-    basis functions guarantee well-posedness; affine covariance of NURBS patches ensures exact reproduction
-    of rigid-body motions and constant strain states (patch test); the non-commutativity of knot insertion
-    and order elevation is exploited to produce a strictly finer continuity structure at lower DOF count.
+  invariant_exploited: 'The partition-of-unity, non-negativity, and compact-support
+    properties of B-spline basis functions guarantee well-posedness; affine covariance
+    of NURBS patches ensures exact reproduction of rigid-body motions and constant
+    strain states (patch test); the non-commutativity of knot insertion and order
+    elevation is exploited to produce a strictly finer continuity structure at lower
+    DOF count.
 
     '
-  cost_paid: 'Higher inter-element continuity (C^{p-1} vs C⁰) introduces global coupling across element
-    boundaries, increasing bandwidth of the system matrix; essential boundary condition enforcement is
-    non-trivial due to lack of Kronecker-delta property in spline basis functions; the method requires
-    the geometry to be exactly NURBS-representable, excluding arbitrary or highly complex CAD surfaces.
+  cost_paid: 'Higher inter-element continuity (C^{p-1} vs C⁰) introduces global coupling
+    across element boundaries, increasing bandwidth of the system matrix; essential
+    boundary condition enforcement is non-trivial due to lack of Kronecker-delta property
+    in spline basis functions; the method requires the geometry to be exactly NURBS-representable,
+    excluding arbitrary or highly complex CAD surfaces.
 
     '
   preconditions:
-  - Geometry must be exactly representable as a rational spline (NURBS) patch with known control points,
-    weights, and knot vectors
+  - Geometry must be exactly representable as a rational spline (NURBS) patch with
+    known control points, weights, and knot vectors
   - Solution field must be expandable in the same spline basis (isoparametric consistency)
-  - Knot vector must have valid multiplicity structure to support desired continuity and refinement operations
+  - Knot vector must have valid multiplicity structure to support desired continuity
+    and refinement operations
   failure_modes:
-  - Geometry not exactly representable in the rational spline basis (e.g., free-form surfaces from scanned
-    data, non-rational algebraic surfaces)
-  - Over-constrained problems where C^{p-1} continuity introduces excessive global coupling that degrades
-    solver performance or physical fidelity
-  - Domains with complex boundaries where strong imposition of essential boundary conditions is required
-    but optimal enforcement strategy remains unresolved
+  - Geometry not exactly representable in the rational spline basis (e.g., free-form
+    surfaces from scanned data, non-rational algebraic surfaces)
+  - Over-constrained problems where C^{p-1} continuity introduces excessive global
+    coupling that degrades solver performance or physical fidelity
+  - Domains with complex boundaries where strong imposition of essential boundary
+    conditions is required but optimal enforcement strategy remains unresolved
 sources:
 - id: W2000425991
-  title: 'Isogeometric analysis: CAD, finite elements, NURBS, exact geometry and mesh refinement'
+  title: 'Isogeometric analysis: CAD, finite elements, NURBS, exact geometry and mesh
+    refinement'
   url: https://doi.org/10.1016/j.cma.2004.10.008
 solves:
 - P-isogeometric-analysis-cad-finite-elements-nurbs-exact-ge
@@ -170,6 +193,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

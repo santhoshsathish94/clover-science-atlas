@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6569044
 kind: solved_problem
-title: Psychophysical evidence for separate channels for the perception of form, color, movement, and
-  depth
+title: Psychophysical evidence for separate channels for the perception of form, color,
+  movement, and depth
 year: 1987
 streams:
 - neuroscience
@@ -13,135 +13,159 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: a587b964dce0a095a585cb1ca8e265b2cd0f249a122d11a3d864625ed7f32678
-one_sentence_insight: The primate visual system segregates form, color, movement, and depth into largely
-  independent parallel pathways, each depending on a distinct channel rather than a single unified mechanism.
-the_trick: By systematically varying the luminance ratio of red and green stimuli to reach equiluminance—where
-  luminance contrast vanishes but color contrast remains—the authors selectively silenced the magnocellular
-  (luminance/movement) channel while preserving the parvocellular (color/form) channel. This allowed them
-  to isolate which visual tasks survive and which collapse, mapping perceptual failures onto specific
-  anatomical pathways.
-counterfactual: Without equiluminance manipulation, all visual features are carried by broadband cells
-  simultaneously, making it impossible to determine whether movement perception depends on luminance contrast
-  or color contrast, or whether stereopsis uses form information. The functional segregation of pathways
-  would remain purely anatomical speculation with no psychophysical evidence.
+one_sentence_insight: The primate visual system segregates form, color, movement,
+  and depth into largely independent parallel pathways, each depending on a distinct
+  channel rather than a single unified mechanism.
+the_trick: By systematically varying the luminance ratio of red and green stimuli
+  to reach equiluminance—where luminance contrast vanishes but color contrast remains—the
+  authors selectively silenced the magnocellular (luminance/movement) channel while
+  preserving the parvocellular (color/form) channel. This allowed them to isolate
+  which visual tasks survive and which collapse, mapping perceptual failures onto
+  specific anatomical pathways.
+counterfactual: Without equiluminance manipulation, all visual features are carried
+  by broadband cells simultaneously, making it impossible to determine whether movement
+  perception depends on luminance contrast or color contrast, or whether stereopsis
+  uses form information. The functional segregation of pathways would remain purely
+  anatomical speculation with no psychophysical evidence.
 enabling_conditions:
-- Color monitor with carefully calibrated red and green phosphors enabling precise equiluminance control
-- Per-observer and per-eccentricity calibration of the red/green ratio at which flicker fusion disappears
-- Bistable apparent-motion displays and random-dot stereograms as controlled perceptual probes
-- Ability to independently vary stimulus size, spatial frequency, and luminance contrast ratio
+- Color monitor with carefully calibrated red and green phosphors enabling precise
+  equiluminance control
+- Per-observer and per-eccentricity calibration of the red/green ratio at which flicker
+  fusion disappears
+- Bistable apparent-motion displays and random-dot stereograms as controlled perceptual
+  probes
+- Ability to independently vary stimulus size, spatial frequency, and luminance contrast
+  ratio
 problem_structure:
-  objects: Anatomically segregated visual pathways (magnocellular, parvocellular interblob, parvocellular
-    blob), perceptual dimensions (movement, color, form/orientation, stereoscopic depth), and calibrated
-    chromatic stimuli defined by red/green luminance ratios.
+  objects: Anatomically segregated visual pathways (magnocellular, parvocellular interblob,
+    parvocellular blob), perceptual dimensions (movement, color, form/orientation,
+    stereoscopic depth), and calibrated chromatic stimuli defined by red/green luminance
+    ratios.
   unknown: The mapping from each anatomical pathway to its functional perceptual contribution—specifically
-    which visual tasks depend on luminance-carrying versus color-carrying channels, and whether each dimension
-    has a dedicated channel.
-  constraints: Equiluminance eliminates luminance contrast (C = 0) while preserving chromatic contrast;
-    chromatic aberration introduces unintended luminance borders at color edges; individual variation
-    in cone proportions shifts equiluminance points across observers and retinal eccentricities.
-  objective: Demonstrate that each perceptual dimension (movement, color, form, depth) depends on a distinct
-    channel by showing selective task failures at equiluminance, proving functional rather than merely
-    anatomical segregation.
-  regime: Human psychophysical regime at controlled retinal eccentricities, using suprathreshold stimuli
-    with luminance contrasts spanning 0% to above 20% and spatial frequencies from low to 40 cycles/degree.
-  invariants: Luminance contrast C = (L_red - L_green) / ((L_red + L_green)/2) equals zero at equiluminance
-    regardless of chromatic content; movement detection threshold remains at approximately 10% luminance
-    contrast; stereopsis fails above 10 cycles/degree while orientation discrimination persists to 40
-    cycles/degree, proving channel-specific rather than general acuity loss.
+    which visual tasks depend on luminance-carrying versus color-carrying channels,
+    and whether each dimension has a dedicated channel.
+  constraints: Equiluminance eliminates luminance contrast (C = 0) while preserving
+    chromatic contrast; chromatic aberration introduces unintended luminance borders
+    at color edges; individual variation in cone proportions shifts equiluminance
+    points across observers and retinal eccentricities.
+  objective: Demonstrate that each perceptual dimension (movement, color, form, depth)
+    depends on a distinct channel by showing selective task failures at equiluminance,
+    proving functional rather than merely anatomical segregation.
+  regime: Human psychophysical regime at controlled retinal eccentricities, using
+    suprathreshold stimuli with luminance contrasts spanning 0% to above 20% and spatial
+    frequencies from low to 40 cycles/degree.
+  invariants: Luminance contrast C = (L_red - L_green) / ((L_red + L_green)/2) equals
+    zero at equiluminance regardless of chromatic content; movement detection threshold
+    remains at approximately 10% luminance contrast; stereopsis fails above 10 cycles/degree
+    while orientation discrimination persists to 40 cycles/degree, proving channel-specific
+    rather than general acuity loss.
 failed_attempts:
-- approach: Mapping cat X and Y channel physiology directly onto primate magnocellular and parvocellular
-    systems to predict perceptual segregation.
+- approach: Mapping cat X and Y channel physiology directly onto primate magnocellular
+    and parvocellular systems to predict perceptual segregation.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The authors state it is "unlikely that X and Y channels—if they are channels—are the
-    same as magno and parvo channels" and that equating them "goes beyond what is known, and is probably
-    wrong," making the cross-species mapping an unjustified confound.
+  why_it_failed: The authors state it is "unlikely that X and Y channels—if they are
+    channels—are the same as magno and parvo channels" and that equating them "goes
+    beyond what is known, and is probably wrong," making the cross-species mapping
+    an unjustified confound.
   span: s:004
-- approach: Using physiological recordings alone to infer the functional consequences of anatomical pathway
-    segregation for conscious perception.
+- approach: Using physiological recordings alone to infer the functional consequences
+    of anatomical pathway segregation for conscious perception.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Physiological recordings cannot reveal how pathways contribute to conscious perceptual
-    experience; without a method to selectively silence specific channels while preserving others, the
-    functional segregation remained purely anatomical speculation.
+  why_it_failed: Physiological recordings cannot reveal how pathways contribute to
+    conscious perceptual experience; without a method to selectively silence specific
+    channels while preserving others, the functional segregation remained purely anatomical
+    speculation.
   span: s:001
-- approach: Relying on equiluminance settings for minimal flicker fusion as a universal channel-isolation
-    point across all visual tasks.
+- approach: Relying on equiluminance settings for minimal flicker fusion as a universal
+    channel-isolation point across all visual tasks.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Equiluminance settings for minimal flicker fusion did not generally agree with those
-    for minimizing other phenomena, suggesting different mechanisms underlie different visual abilities
-    and that a single equiluminance point cannot isolate all channels simultaneously.
+  why_it_failed: Equiluminance settings for minimal flicker fusion did not generally
+    agree with those for minimizing other phenomena, suggesting different mechanisms
+    underlie different visual abilities and that a single equiluminance point cannot
+    isolate all channels simultaneously.
   span: s:008
 operator_interface:
   requires:
-  - A composite signal or stimulus that simultaneously activates multiple independent processing channels
-  - A tunable control parameter that can selectively null one channel's contribution without affecting
-    others
-  - A measurable perceptual or behavioral threshold for each channel's associated task
-  - Calibration procedure to locate the precise parameter value at which the target channel is silenced
+  - A composite signal or stimulus that simultaneously activates multiple independent
+    processing channels
+  - A tunable control parameter that can selectively null one channel's contribution
+    without affecting others
+  - A measurable perceptual or behavioral threshold for each channel's associated
+    task
+  - Calibration procedure to locate the precise parameter value at which the target
+    channel is silenced
   produces:
   - Functional attribution of each task or percept to a specific processing channel
-  - Dissociation profile showing which tasks survive and which collapse under channel nulling
+  - Dissociation profile showing which tasks survive and which collapse under channel
+    nulling
   - Quantitative threshold for each channel's contribution to each task
   conflicts_with:
-  - When stimuli are too small or contrasts too low for any channel to respond, making channel-specific
-    failure indistinguishable from general threshold effects
-  - When the control parameter introduces unintended artifacts (e.g., chromatic aberration creating spurious
-    luminance borders)
-  - When individual variation in system parameters shifts the nulling point unpredictably across subjects
-    or conditions
+  - When stimuli are too small or contrasts too low for any channel to respond, making
+    channel-specific failure indistinguishable from general threshold effects
+  - When the control parameter introduces unintended artifacts (e.g., chromatic aberration
+    creating spurious luminance borders)
+  - When individual variation in system parameters shifts the nulling point unpredictably
+    across subjects or conditions
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Selectively null one dimension of a multi-dimensional input signal by tuning a control
-    parameter to the point where that dimension''s contribution vanishes, then observe which tasks survive
-    and which collapse to attribute each task to a distinct processing channel.
+  abstract_form: 'Selectively null one dimension of a multi-dimensional input signal
+    by tuning a control parameter to the point where that dimension''s contribution
+    vanishes, then observe which tasks survive and which collapse to attribute each
+    task to a distinct processing channel.
 
     '
-  before_state: 'A composite signal or stimulus that simultaneously activates multiple independent processing
-    channels, making it impossible to determine which channel supports which perceptual or computational
-    task.
+  before_state: 'A composite signal or stimulus that simultaneously activates multiple
+    independent processing channels, making it impossible to determine which channel
+    supports which perceptual or computational task.
 
     '
-  obstacle: 'All channels are co-activated by the same stimulus, so their individual contributions to
-    task performance are confounded; no single measurement can isolate one channel''s function from the
-    others.
+  obstacle: 'All channels are co-activated by the same stimulus, so their individual
+    contributions to task performance are confounded; no single measurement can isolate
+    one channel''s function from the others.
 
     '
-  transformation: 'Tune a continuous control parameter to the precise value at which one channel''s input
-    is nulled (orthogonalized out of the stimulus), while other channels remain active; measure task performance
-    as a function of this parameter to map task-channel dependencies.
+  transformation: 'Tune a continuous control parameter to the precise value at which
+    one channel''s input is nulled (orthogonalized out of the stimulus), while other
+    channels remain active; measure task performance as a function of this parameter
+    to map task-channel dependencies.
 
     '
-  invariant_exploited: 'The processing channels are approximately linearly independent (orthogonal in
-    feature space), so nulling one dimension of the input selectively silences one channel without affecting
-    the others'' ability to respond to their preferred features.
+  invariant_exploited: 'The processing channels are approximately linearly independent
+    (orthogonal in feature space), so nulling one dimension of the input selectively
+    silences one channel without affecting the others'' ability to respond to their
+    preferred features.
 
     '
-  cost_paid: 'Requires individual calibration of the nulling parameter (which varies across subjects and
-    conditions); introduces potential artifacts from the tuning mechanism itself (e.g., unintended residual
-    signals); reduces stimulus energy in the nulled channel, raising thresholds for any task that partially
-    depends on it.
+  cost_paid: 'Requires individual calibration of the nulling parameter (which varies
+    across subjects and conditions); introduces potential artifacts from the tuning
+    mechanism itself (e.g., unintended residual signals); reduces stimulus energy
+    in the nulled channel, raising thresholds for any task that partially depends
+    on it.
 
     '
   preconditions:
-  - The system under study contains multiple approximately independent processing channels
-  - A continuous, tunable parameter exists that can selectively null one channel's input
+  - The system under study contains multiple approximately independent processing
+    channels
+  - A continuous, tunable parameter exists that can selectively null one channel's
+    input
   - Each channel supports at least one distinguishable task with a measurable threshold
   - The nulling parameter can be calibrated per subject or per condition
   failure_modes:
-  - When stimuli are below all channels' thresholds, channel-specific failure cannot be distinguished
-    from general insensitivity
-  - When the tuning mechanism introduces artifacts that activate the supposedly nulled channel (e.g.,
-    chromatic aberration creating luminance edges)
-  - When individual variation in system parameters shifts the nulling point so far that a single calibration
-    is invalid across subjects
-  - When channels are not truly independent but share nonlinear interactions, so nulling one channel distorts
-    another's response
+  - When stimuli are below all channels' thresholds, channel-specific failure cannot
+    be distinguished from general insensitivity
+  - When the tuning mechanism introduces artifacts that activate the supposedly nulled
+    channel (e.g., chromatic aberration creating luminance edges)
+  - When individual variation in system parameters shifts the nulling point so far
+    that a single calibration is invalid across subjects
+  - When channels are not truly independent but share nonlinear interactions, so nulling
+    one channel distorts another's response
 sources:
 - id: PMC-6569044
-  title: Psychophysical evidence for separate channels for the perception of form, color, movement, and
-    depth
+  title: Psychophysical evidence for separate channels for the perception of form,
+    color, movement, and depth
   url: https://doi.org/10.1523/jneurosci.07-11-03416.1987
 solves:
 - P-psychophysical-evidence-for-separate-channels-for-the-pe
@@ -182,6 +206,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,142 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: f446ffaee3f0d7d5a1b6d243cf1cd39941dff9d3c1fef6e8cbc9f674e692dc08
-one_sentence_insight: A simple linear model on TSS-normalized, log-transformed microbial abundances controls
-  false discovery rate while retaining power across diverse population-scale microbiome study designs.
-the_trick: Replace sophisticated count-based and zero-inflated models with a plain linear model applied
-  to TSS-normalized, log-transformed relative abundances, then adjust for multiple covariates and handle
-  repeated measures via linear mixed-effects with subject-level random intercepts. This combination keeps
-  the test statistic well-calibrated under the null, enabling Benjamini-Hochberg FDR control at the nominal
+one_sentence_insight: A simple linear model on TSS-normalized, log-transformed microbial
+  abundances controls false discovery rate while retaining power across diverse population-scale
+  microbiome study designs.
+the_trick: Replace sophisticated count-based and zero-inflated models with a plain
+  linear model applied to TSS-normalized, log-transformed relative abundances, then
+  adjust for multiple covariates and handle repeated measures via linear mixed-effects
+  with subject-level random intercepts. This combination keeps the test statistic
+  well-calibrated under the null, enabling Benjamini-Hochberg FDR control at the nominal
   level while maintaining moderate-to-high detection power.
-counterfactual: Without the linear-model default, researchers continue using zero-inflated or count-based
-  methods whose actual false discovery rates exceed 75% in simple cases, producing unreliable associations
-  that undermine reproducibility in population-scale microbiome studies.
+counterfactual: Without the linear-model default, researchers continue using zero-inflated
+  or count-based methods whose actual false discovery rates exceed 75% in simple cases,
+  producing unreliable associations that undermine reproducibility in population-scale
+  microbiome studies.
 enabling_conditions:
-- TSS normalization provides the best balance of performance among tested normalization procedures, enabling
-  more powerful detection than RLE, TMM, or CSS schemes.
-- Log transformation stabilizes variance and makes the abundance distribution approximately normal, satisfying
-  linear model assumptions.
-- Linear mixed-effects framework with subject as random effect properly accounts for within-subject correlation
-  in longitudinal designs.
-- Benjamini-Hochberg correction applied to well-calibrated p-values controls FDR at the target threshold.
-- SparseDOSSA synthetic data generator enables large-scale controlled benchmarking with known ground-truth
-  associations.
+- TSS normalization provides the best balance of performance among tested normalization
+  procedures, enabling more powerful detection than RLE, TMM, or CSS schemes.
+- Log transformation stabilizes variance and makes the abundance distribution approximately
+  normal, satisfying linear model assumptions.
+- Linear mixed-effects framework with subject as random effect properly accounts for
+  within-subject correlation in longitudinal designs.
+- Benjamini-Hochberg correction applied to well-calibrated p-values controls FDR at
+  the target threshold.
+- SparseDOSSA synthetic data generator enables large-scale controlled benchmarking
+  with known ground-truth associations.
 problem_structure:
-  objects: A high-dimensional matrix of microbial feature abundances (counts or relative abundances) measured
-    across samples, paired with a metadata matrix of covariates (continuous, binary, categorical) and
-    optional subject identifiers for repeated measures.
-  unknown: The set of covariate-feature association coefficients (beta vectors) and their corresponding
-    p-values, identifying which microbial features are significantly associated with which metadata covariates
-    after multiple testing correction.
-  constraints: Abundance data are zero-inflated, compositional (sum-constrained), extremely non-normal,
-    and vary widely in sequencing depth across samples. Repeated measures introduce within-subject correlation
-    that must not inflate false positives. Multiple covariates may be correlated with each other.
-  objective: Control the false discovery rate at a nominal threshold (e.g., 0.05) while maximizing sensitivity
-    (power) to detect true multivariable associations between microbial features and metadata covariates.
-  regime: Population-scale sample sizes (tens to thousands of samples), feature dimensions up to hundreds
-    or thousands of taxa, effect sizes ranging from 1-fold to 10-fold abundance changes, and both cross-sectional
-    and longitudinal designs.
-  invariants: Under the null hypothesis of no association, the test statistic for the linear model follows
-    a known distribution (t-distribution), ensuring p-value calibration. The residual orthogonality condition
-    (X' @ residual = 0) holds by construction of OLS estimation.
+  objects: A high-dimensional matrix of microbial feature abundances (counts or relative
+    abundances) measured across samples, paired with a metadata matrix of covariates
+    (continuous, binary, categorical) and optional subject identifiers for repeated
+    measures.
+  unknown: The set of covariate-feature association coefficients (beta vectors) and
+    their corresponding p-values, identifying which microbial features are significantly
+    associated with which metadata covariates after multiple testing correction.
+  constraints: Abundance data are zero-inflated, compositional (sum-constrained),
+    extremely non-normal, and vary widely in sequencing depth across samples. Repeated
+    measures introduce within-subject correlation that must not inflate false positives.
+    Multiple covariates may be correlated with each other.
+  objective: Control the false discovery rate at a nominal threshold (e.g., 0.05)
+    while maximizing sensitivity (power) to detect true multivariable associations
+    between microbial features and metadata covariates.
+  regime: Population-scale sample sizes (tens to thousands of samples), feature dimensions
+    up to hundreds or thousands of taxa, effect sizes ranging from 1-fold to 10-fold
+    abundance changes, and both cross-sectional and longitudinal designs.
+  invariants: Under the null hypothesis of no association, the test statistic for
+    the linear model follows a known distribution (t-distribution), ensuring p-value
+    calibration. The residual orthogonality condition (X' @ residual = 0) holds by
+    construction of OLS estimation.
 failed_attempts:
-- approach: Count-based models (Negative Binomial, Compound Poisson) applied to raw microbial count data
+- approach: Count-based models (Negative Binomial, Compound Poisson) applied to raw
+    microbial count data
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Count and zero-inflated models exhibited highly inflated average FDR, with some exceeding
-    75% in simple cases, failing to control false discoveries at the nominal level despite high sensitivity
-    claims.
+  why_it_failed: Count and zero-inflated models exhibited highly inflated average
+    FDR, with some exceeding 75% in simple cases, failing to control false discoveries
+    at the nominal level despite high sensitivity claims.
   span: s:018
-- approach: Zero-inflated models (ZIB and similar) designed specifically for microbiome longitudinal data
+- approach: Zero-inflated models (ZIB and similar) designed specifically for microbiome
+    longitudinal data
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Zero-inflated models showed much higher false discovery rates than linear mixed-effects
-    approaches in longitudinal scenarios, and their computational overhead was significantly greater even
-    for small datasets.
+  why_it_failed: Zero-inflated models showed much higher false discovery rates than
+    linear mixed-effects approaches in longitudinal scenarios, and their computational
+    overhead was significantly greater even for small datasets.
   span: s:034
 - approach: Compositionality-corrected methods based on log-ratios such as ANCOM
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: ANCOM exhibited extreme departure from good performance with respect to sensitivity and
-    p-value calibration, struggling to correctly control FDR at the intended nominal level.
+  why_it_failed: ANCOM exhibited extreme departure from good performance with respect
+    to sensitivity and p-value calibration, struggling to correctly control FDR at
+    the intended nominal level.
   span: s:022
-- approach: Generalized linear mixed models (Negative Binomial and Compound Poisson mixed variants) for
-    longitudinal designs
+- approach: Generalized linear mixed models (Negative Binomial and Compound Poisson
+    mixed variants) for longitudinal designs
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These mixed-model variants performed similarly to their non-longitudinal counterparts,
-    failing to properly handle repeated measures and provide calibrated inference for longitudinal study
-    designs.
+  why_it_failed: These mixed-model variants performed similarly to their non-longitudinal
+    counterparts, failing to properly handle repeated measures and provide calibrated
+    inference for longitudinal study designs.
   span: s:035
-- approach: Prior benchmarking studies that evaluated methods without considering multiple covariates
-    and repeated measures simultaneously
+- approach: Prior benchmarking studies that evaluated methods without considering
+    multiple covariates and repeated measures simultaneously
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Previous benchmarks focused only on differential abundance testing without multivariable
-    covariate adjustment, and many lacked proper FDR evaluation or misreported false positive rate as
-    FDR, leaving the actual error control properties of methods unknown in realistic study designs.
+  why_it_failed: Previous benchmarks focused only on differential abundance testing
+    without multivariable covariate adjustment, and many lacked proper FDR evaluation
+    or misreported false positive rate as FDR, leaving the actual error control properties
+    of methods unknown in realistic study designs.
   span: s:017
 operator_interface:
   requires:
-  - High-dimensional feature matrix with sparse, zero-inflated, or compositional measurements requiring
-    normalization before testing
-  - Covariate matrix encoding both fixed and random effects for multivariable association testing
+  - High-dimensional feature matrix with sparse, zero-inflated, or compositional measurements
+    requiring normalization before testing
+  - Covariate matrix encoding both fixed and random effects for multivariable association
+    testing
   - Multiple-testing correction framework (e.g., Benjamini-Hochberg) applied post-hoc
   produces:
-  - Calibrated p-values controlling FDR at nominal level across arbitrary study designs (cross-sectional,
-    longitudinal, multivariable)
-  - Effect-size estimates (beta coefficients) for each feature-covariate association under a linear or
-    mixed-effects model
+  - Calibrated p-values controlling FDR at nominal level across arbitrary study designs
+    (cross-sectional, longitudinal, multivariable)
+  - Effect-size estimates (beta coefficients) for each feature-covariate association
+    under a linear or mixed-effects model
   conflicts_with:
-  - When count-based or zero-inflated generative models are required for downstream simulation or mechanistic
-    inference rather than association testing
+  - When count-based or zero-inflated generative models are required for downstream
+    simulation or mechanistic inference rather than association testing
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Apply a simple linear (or mixed-effects) model on normalized and log-transformed high-dimensional
-    sparse data with multivariable covariate adjustment, exploiting the residual orthogonality of OLS
-    to cancel nuisance covariates while controlling false discovery rate via standard parametric test
-    statistics.
+  abstract_form: 'Apply a simple linear (or mixed-effects) model on normalized and
+    log-transformed high-dimensional sparse data with multivariable covariate adjustment,
+    exploiting the residual orthogonality of OLS to cancel nuisance covariates while
+    controlling false discovery rate via standard parametric test statistics.
 
     '
-  before_state: 'A high-dimensional, sparse, zero-inflated, and non-normal feature matrix measured across
-    samples with complex metadata including repeated measures, multiple covariates, and potential confounders;
-    no established method reliably controls FDR under multivariable adjustment.
+  before_state: 'A high-dimensional, sparse, zero-inflated, and non-normal feature
+    matrix measured across samples with complex metadata including repeated measures,
+    multiple covariates, and potential confounders; no established method reliably
+    controls FDR under multivariable adjustment.
 
     '
-  obstacle: 'Sophisticated count-based, zero-inflated, and compositionality-corrected models exhibit severely
-    inflated FDR (exceeding 75% in simple cases) and fail to properly handle repeated measures, while
-    univariable approaches ignore confounding covariates, producing anti-conservative inference.
+  obstacle: 'Sophisticated count-based, zero-inflated, and compositionality-corrected
+    models exhibit severely inflated FDR (exceeding 75% in simple cases) and fail
+    to properly handle repeated measures, while univariable approaches ignore confounding
+    covariates, producing anti-conservative inference.
 
     '
-  transformation: 'Normalize features (e.g., total-sum scaling), apply log transformation, then fit a
-    linear model (or linear mixed-effects model with subject-level random intercepts) regressing each
-    feature on all covariates simultaneously; extract t-statistics for target coefficients and apply Benjamini-Hochberg
-    correction.
+  transformation: 'Normalize features (e.g., total-sum scaling), apply log transformation,
+    then fit a linear model (or linear mixed-effects model with subject-level random
+    intercepts) regressing each feature on all covariates simultaneously; extract
+    t-statistics for target coefficients and apply Benjamini-Hochberg correction.
 
     '
-  invariant_exploited: 'The OLS normal-equation identity X''X β̂ = X''y guarantees residual orthogonality
-    (X''ε = 0), which ensures that covariate-adjusted coefficient estimates are unbiased projections orthogonal
-    to nuisance directions, yielding correctly calibrated t-distributed test statistics under the null.
+  invariant_exploited: 'The OLS normal-equation identity X''X β̂ = X''y guarantees
+    residual orthogonality (X''ε = 0), which ensures that covariate-adjusted coefficient
+    estimates are unbiased projections orthogonal to nuisance directions, yielding
+    correctly calibrated t-distributed test statistics under the null.
 
     '
-  cost_paid: 'Assumes approximate normality of residuals after log-transformation; sacrifices mechanistic
-    modeling fidelity of count distributions for dramatically improved FDR control and computational tractability;
-    slight FDR inflation in univariate repeated-measures scenarios.
+  cost_paid: 'Assumes approximate normality of residuals after log-transformation;
+    sacrifices mechanistic modeling fidelity of count distributions for dramatically
+    improved FDR control and computational tractability; slight FDR inflation in univariate
+    repeated-measures scenarios.
 
     '
   preconditions:
-  - Features must be normalizable to a scale where log-transformation yields approximately symmetric,
-    finite-variance residuals
-  - Sample size must be sufficient relative to the number of covariates to maintain degrees of freedom
-    for t-distribution calibration
-  - Random effects structure (if longitudinal) must be correctly specified (e.g., subject-level intercepts)
+  - Features must be normalizable to a scale where log-transformation yields approximately
+    symmetric, finite-variance residuals
+  - Sample size must be sufficient relative to the number of covariates to maintain
+    degrees of freedom for t-distribution calibration
+  - Random effects structure (if longitudinal) must be correctly specified (e.g.,
+    subject-level intercepts)
   failure_modes:
-  - When features are so sparse that log-transformation is undefined or degenerate (e.g., >90% zeros),
-    residual normality breaks down and FDR control degrades
-  - When the true data-generating process has strong overdispersion or zero-inflation that linear models
-    cannot capture, effect-size estimates may be biased even if FDR is controlled
-  - Computational overhead of mixed-effects model fitting scales poorly with very large numbers of random-effect
-    levels or features
+  - When features are so sparse that log-transformation is undefined or degenerate
+    (e.g., >90% zeros), residual normality breaks down and FDR control degrades
+  - When the true data-generating process has strong overdispersion or zero-inflation
+    that linear models cannot capture, effect-size estimates may be biased even if
+    FDR is controlled
+  - Computational overhead of mixed-effects model fitting scales poorly with very
+    large numbers of random-effect levels or features
 sources:
 - id: PMC-8714082
   title: Multivariable association discovery in population-scale meta-omics studies
@@ -190,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W3125133634
 kind: solved_problem
-title: 'From Physical to Human Capital Accumulation: Inequality and the Process of Development'
+title: 'From Physical to Human Capital Accumulation: Inequality and the Process of
+  Development'
 year: 2004
 streams:
 - economics
@@ -12,141 +13,166 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7721c0a0c112923462cf4200fde3dc516b4e8518f26d3f615807508048e5f2c5
-one_sentence_insight: Inequality boosts growth when physical capital drives development but harms it once
-  human capital becomes the prime engine, because human capital faces physiological diminishing returns.
-the_trick: Galor and Moav embed a strictly concave human capital production function h(e) alongside a
-  linear physical capital technology inside a two-group overlapping-generations model with binding credit
-  constraints, so that inequality channels savings toward high-propensity Rich savers (accelerating physical
-  capital) while simultaneously blocking Poor families from investing in human capital. As capital accumulation
-  raises wages, the Poor eventually escape credit constraints, at which point equality becomes growth-enhancing
-  by relaxing the binding constraint on Poor human capital investment.
-counterfactual: Without the asymmetry between linear physical capital production and concave human capital
-  production, the model collapses to a standard neoclassical growth framework where inequality has no
-  systematic effect on aggregate accumulation. The sign reversal of the inequality-growth relationship
-  would vanish.
+one_sentence_insight: Inequality boosts growth when physical capital drives development
+  but harms it once human capital becomes the prime engine, because human capital
+  faces physiological diminishing returns.
+the_trick: Galor and Moav embed a strictly concave human capital production function
+  h(e) alongside a linear physical capital technology inside a two-group overlapping-generations
+  model with binding credit constraints, so that inequality channels savings toward
+  high-propensity Rich savers (accelerating physical capital) while simultaneously
+  blocking Poor families from investing in human capital. As capital accumulation
+  raises wages, the Poor eventually escape credit constraints, at which point equality
+  becomes growth-enhancing by relaxing the binding constraint on Poor human capital
+  investment.
+counterfactual: Without the asymmetry between linear physical capital production and
+  concave human capital production, the model collapses to a standard neoclassical
+  growth framework where inequality has no systematic effect on aggregate accumulation.
+  The sign reversal of the inequality-growth relationship would vanish.
 enabling_conditions:
-- Strict concavity of human capital production function h(e) with h(0)=1 and finite slope at origin
+- Strict concavity of human capital production function h(e) with h(0)=1 and finite
+  slope at origin
 - Binding credit constraints preventing Poor families from financing education expenditure
 - Capital-skill complementarity in Cobb-Douglas production Y = A K^alpha H^(1-alpha)
-- Sufficient technological productivity (A >= A_bar) to guarantee takeoff from Regime I to Regime II
-- Two-group structure (Rich owning all capital, Poor owning none) with wealth-dependent saving propensity
+- Sufficient technological productivity (A >= A_bar) to guarantee takeoff from Regime
+  I to Regime II
+- Two-group structure (Rich owning all capital, Poor owning none) with wealth-dependent
+  saving propensity
 problem_structure:
-  objects: Two-period overlapping-generations model with two wealth groups (Rich R, Poor P), physical
-    capital K, human capital H, capital-labor ratio k, intergenerational transfers b, education expenditure
-    e, and aggregate output Y produced via Cobb-Douglas technology.
-  unknown: The endogenous dynamical path of capital-labor ratio k_t and aggregate human capital H_t across
-    growth regimes, and the sign of the inequality-growth relationship in each regime.
-  constraints: Credit constraints bind so e_i = min[e_bar(k), b_i]; human capital production h(e) is strictly
-    concave; physical capital converts output one-to-one; Poor start with zero wealth; saving rate increases
-    with wealth; individuals are identical except for family wealth.
-  objective: Prove that the inequality-growth relationship reverses sign endogenously as the economy transitions
-    from physical-capital-driven to human-capital-driven growth, identifying the regime boundaries and
-    steady states.
-  regime: Long-run balanced-growth regime spanning early industrialization (physical capital accumulation
-    phase) through mature development (human capital accumulation phase), with discrete regime transitions
-    driven by wage thresholds.
-  invariants: Aggregate transfers equal beta(Y_t - theta) once all individuals earn above subsistence
-    threshold theta, regardless of distribution; factor prices are determined by capital-labor ratio via
-    marginal products; the capital-labor ratio evolves deterministically from aggregate intergenerational
-    transfers.
+  objects: Two-period overlapping-generations model with two wealth groups (Rich R,
+    Poor P), physical capital K, human capital H, capital-labor ratio k, intergenerational
+    transfers b, education expenditure e, and aggregate output Y produced via Cobb-Douglas
+    technology.
+  unknown: The endogenous dynamical path of capital-labor ratio k_t and aggregate
+    human capital H_t across growth regimes, and the sign of the inequality-growth
+    relationship in each regime.
+  constraints: Credit constraints bind so e_i = min[e_bar(k), b_i]; human capital
+    production h(e) is strictly concave; physical capital converts output one-to-one;
+    Poor start with zero wealth; saving rate increases with wealth; individuals are
+    identical except for family wealth.
+  objective: Prove that the inequality-growth relationship reverses sign endogenously
+    as the economy transitions from physical-capital-driven to human-capital-driven
+    growth, identifying the regime boundaries and steady states.
+  regime: Long-run balanced-growth regime spanning early industrialization (physical
+    capital accumulation phase) through mature development (human capital accumulation
+    phase), with discrete regime transitions driven by wage thresholds.
+  invariants: Aggregate transfers equal beta(Y_t - theta) once all individuals earn
+    above subsistence threshold theta, regardless of distribution; factor prices are
+    determined by capital-labor ratio via marginal products; the capital-labor ratio
+    evolves deterministically from aggregate intergenerational transfers.
 failed_attempts:
-- approach: Standard neoclassical growth models treating physical and human capital symmetrically
+- approach: Standard neoclassical growth models treating physical and human capital
+    symmetrically
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These models could not account for the fundamental asymmetry between physical and human
-    capital accumulation, where physical capital's aggregate productivity is largely independent of ownership
-    distribution while human capital is embodied in humans and subject to physiological diminishing returns
-    at the individual level.
+  why_it_failed: These models could not account for the fundamental asymmetry between
+    physical and human capital accumulation, where physical capital's aggregate productivity
+    is largely independent of ownership distribution while human capital is embodied
+    in humans and subject to physiological diminishing returns at the individual level.
   span: s:003
-- approach: Models lacking micro-founded credit market imperfections linked to intergenerational transfers
+- approach: Models lacking micro-founded credit market imperfections linked to intergenerational
+    transfers
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without modeling binding credit constraints alongside the concavity of human capital
-    production, prior frameworks could not explain why equality becomes beneficial for growth only after
-    human capital emerges as the prime engine, leaving the sign reversal of the inequality-growth relationship
-    unexplained.
+  why_it_failed: Without modeling binding credit constraints alongside the concavity
+    of human capital production, prior frameworks could not explain why equality becomes
+    beneficial for growth only after human capital emerges as the prime engine, leaving
+    the sign reversal of the inequality-growth relationship unexplained.
   span: s:007
-- approach: Treating early and late development as separate phenomena rather than endogenous regime shifts
+- approach: Treating early and late development as separate phenomena rather than
+    endogenous regime shifts
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior growth theories lacked a single dynamical system capable of generating multiple
-    growth regimes endogenously, so they could not capture the transition from physical-capital-driven
-    to human-capital-driven growth within one coherent framework.
+  why_it_failed: Prior growth theories lacked a single dynamical system capable of
+    generating multiple growth regimes endogenously, so they could not capture the
+    transition from physical-capital-driven to human-capital-driven growth within
+    one coherent framework.
   span: s:002
 operator_interface:
   requires:
-  - A two-channel accumulation system where one channel has concave individual-level production (diminishing
-    returns at agent level) and the other has linear production (no individual-level saturation)
-  - Binding credit or resource constraints that prevent low-wealth agents from investing in the concave
-    channel
-  - A wealth-dependent saving/transfer propensity that concentrates accumulation among high-wealth agents
+  - A two-channel accumulation system where one channel has concave individual-level
+    production (diminishing returns at agent level) and the other has linear production
+    (no individual-level saturation)
+  - Binding credit or resource constraints that prevent low-wealth agents from investing
+    in the concave channel
+  - A wealth-dependent saving/transfer propensity that concentrates accumulation among
+    high-wealth agents
   produces:
-  - Endogenous regime transition from linear-channel-driven to concave-channel-driven accumulation
-  - Sign reversal of the inequality-growth relationship (inequality helps in early regime, hurts in late
-    regime)
+  - Endogenous regime transition from linear-channel-driven to concave-channel-driven
+    accumulation
+  - Sign reversal of the inequality-growth relationship (inequality helps in early
+    regime, hurts in late regime)
   - Multiple steady states including a poverty trap and a takeoff threshold
   conflicts_with:
-  - Fully unconstrained credit markets where all agents can invest in the concave channel regardless of
-    wealth
-  - Systems where the concave channel can be imported exogenously (e.g., via technology transfer), bypassing
-    the endogenous regime shift
+  - Fully unconstrained credit markets where all agents can invest in the concave
+    channel regardless of wealth
+  - Systems where the concave channel can be imported exogenously (e.g., via technology
+    transfer), bypassing the endogenous regime shift
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: constrained_dual_channel_regime_shift
-  abstract_form: 'A dual-channel accumulation system with asymmetric production curvature (one linear,
-    one concave) and binding resource constraints on the concave channel undergoes an endogenous regime
-    transition, causing the effect of resource concentration on aggregate growth to reverse sign as the
-    binding constraint is relaxed.
+  abstract_form: 'A dual-channel accumulation system with asymmetric production curvature
+    (one linear, one concave) and binding resource constraints on the concave channel
+    undergoes an endogenous regime transition, causing the effect of resource concentration
+    on aggregate growth to reverse sign as the binding constraint is relaxed.
 
     '
-  before_state: 'A population partitioned by wealth level, where all agents face a binding constraint
-    preventing low-wealth agents from investing in a concave-production channel, while high-wealth agents
-    accumulate in a linear-production channel without individual-level saturation.
+  before_state: 'A population partitioned by wealth level, where all agents face a
+    binding constraint preventing low-wealth agents from investing in a concave-production
+    channel, while high-wealth agents accumulate in a linear-production channel without
+    individual-level saturation.
 
     '
-  obstacle: 'The concave channel''s individual-level diminishing returns combined with binding constraints
-    create a trap: low-wealth agents cannot cross the investment threshold, so the system is locked into
-    a regime where only the linear channel accumulates, and the sign of the inequality-growth relationship
-    is fixed positive (concentration helps) with no endogenous mechanism to escape.
+  obstacle: 'The concave channel''s individual-level diminishing returns combined
+    with binding constraints create a trap: low-wealth agents cannot cross the investment
+    threshold, so the system is locked into a regime where only the linear channel
+    accumulates, and the sign of the inequality-growth relationship is fixed positive
+    (concentration helps) with no endogenous mechanism to escape.
 
     '
-  transformation: 'Model the interaction between wealth-concentrated accumulation in the linear channel
-    and the concave channel''s investment threshold as a coupled dynamical system. As linear-channel accumulation
-    raises the return to the concave channel (via factor-price feedback), the constraint on low-wealth
-    agents eventually relaxes, triggering a phase transition from single-channel to dual-channel accumulation.
-    The inequality-growth derivative changes sign at this transition because the marginal effect of redistribution
-    shifts from boosting aggregate saving (linear channel) to relaxing the concave-channel constraint.
+  transformation: 'Model the interaction between wealth-concentrated accumulation
+    in the linear channel and the concave channel''s investment threshold as a coupled
+    dynamical system. As linear-channel accumulation raises the return to the concave
+    channel (via factor-price feedback), the constraint on low-wealth agents eventually
+    relaxes, triggering a phase transition from single-channel to dual-channel accumulation.
+    The inequality-growth derivative changes sign at this transition because the marginal
+    effect of redistribution shifts from boosting aggregate saving (linear channel)
+    to relaxing the concave-channel constraint.
 
     '
-  invariant_exploited: 'The strict concavity of the individual-level production function in the second
-    channel versus linearity in the first, combined with the monotonicity of the binding constraint in
-    the aggregate state variable, guarantees a unique threshold at which the constraint-relaxation regime
-    transition occurs.
+  invariant_exploited: 'The strict concavity of the individual-level production function
+    in the second channel versus linearity in the first, combined with the monotonicity
+    of the binding constraint in the aggregate state variable, guarantees a unique
+    threshold at which the constraint-relaxation regime transition occurs.
 
     '
-  cost_paid: 'The model requires a specific two-group partition and assumes identical preferences and
-    abilities within groups; it abstracts from within-group heterogeneity, ability-bias interactions,
-    and open-economy technology spillovers that could alter or bypass the predicted regime transition.
+  cost_paid: 'The model requires a specific two-group partition and assumes identical
+    preferences and abilities within groups; it abstracts from within-group heterogeneity,
+    ability-bias interactions, and open-economy technology spillovers that could alter
+    or bypass the predicted regime transition.
 
     '
   preconditions:
-  - Two accumulation channels with strictly different production curvature at the individual level (one
-    concave, one linear)
-  - Binding credit or resource constraints that are functions of the aggregate state variable
+  - Two accumulation channels with strictly different production curvature at the
+    individual level (one concave, one linear)
+  - Binding credit or resource constraints that are functions of the aggregate state
+    variable
   - Wealth-monotone saving or transfer propensity ensuring concentration of resources
-  - Sufficient aggregate productivity to guarantee escape from the poverty-trap steady state
+  - Sufficient aggregate productivity to guarantee escape from the poverty-trap steady
+    state
   failure_modes:
-  - If credit markets are fully developed (constraints non-binding), the asymmetry mechanism loses force
-    and inequality has no systematic growth effect
-  - If the concave channel can be imported via external technology or skilled migration, the endogenous
-    regime shift is bypassed
-  - If saving propensity is convex in wealth within groups, additional within-group inequality promotes
-    growth even in the late regime, contradicting the predicted sign reversal
-  - If the concave channel's production function is not strictly concave (e.g., linear or convex), no
-    threshold exists and the regime transition does not occur
+  - If credit markets are fully developed (constraints non-binding), the asymmetry
+    mechanism loses force and inequality has no systematic growth effect
+  - If the concave channel can be imported via external technology or skilled migration,
+    the endogenous regime shift is bypassed
+  - If saving propensity is convex in wealth within groups, additional within-group
+    inequality promotes growth even in the late regime, contradicting the predicted
+    sign reversal
+  - If the concave channel's production function is not strictly concave (e.g., linear
+    or convex), no threshold exists and the regime transition does not occur
 sources:
 - id: W3125133634
-  title: 'From Physical to Human Capital Accumulation: Inequality and the Process of Development'
+  title: 'From Physical to Human Capital Accumulation: Inequality and the Process
+    of Development'
   url: https://doi.org/10.1111/0034-6527.00312
 solves:
 - P-from-physical-to-human-capital-accumulation-inequality-a
@@ -190,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

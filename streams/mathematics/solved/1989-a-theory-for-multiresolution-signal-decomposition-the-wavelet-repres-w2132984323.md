@@ -12,128 +12,143 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6cbd83a83e15f8568e026b4046261b25bacd1321a0e21c25876f5e3d1a7913d3
-one_sentence_insight: Mallat shows that the information difference between successive signal resolutions
-  can be computed exactly via a wavelet orthonormal basis using a fast pyramid filter algorithm.
-the_trick: Define a nested sequence of approximation spaces V_j linked by a scaling (causality) principle,
-  prove a unique scaling function φ generates an orthonormal basis of every V_j, then derive a companion
-  wavelet ψ whose dilations and translations form an orthonormal basis of the detail spaces O_j = V_{j+1}
-  ⊖ V_j. The detail at each scale is then extracted by convolving with a quadrature mirror high-pass filter
+one_sentence_insight: Mallat shows that the information difference between successive
+  signal resolutions can be computed exactly via a wavelet orthonormal basis using
+  a fast pyramid filter algorithm.
+the_trick: Define a nested sequence of approximation spaces V_j linked by a scaling
+  (causality) principle, prove a unique scaling function φ generates an orthonormal
+  basis of every V_j, then derive a companion wavelet ψ whose dilations and translations
+  form an orthonormal basis of the detail spaces O_j = V_{j+1} ⊖ V_j. The detail at
+  each scale is then extracted by convolving with a quadrature mirror high-pass filter
   and subsampling by two, yielding a fast recursive pyramid algorithm.
-counterfactual: Without the multiresolution nesting and orthonormality, one would have to analyze the
-  signal at every resolution independently—redundant and wasteful—rather than extracting only the incremental
-  detail at each scale via a fast recursive pyramid algorithm.
+counterfactual: Without the multiresolution nesting and orthonormality, one would
+  have to analyze the signal at every resolution independently—redundant and wasteful—rather
+  than extracting only the incremental detail at each scale via a fast recursive pyramid
+  algorithm.
 enabling_conditions:
-- Nested sequence of closed subspaces V_j satisfying the causality (scaling) principle g(x) ∈ V_j ⟺ g(2x)
-  ∈ V_{j+1}
-- Existence of a unique scaling function φ whose dilations and translations form an orthonormal basis
-  of every V_j
-- Low-pass filter H satisfying the quadrature mirror condition |H(ω)|² + |H(ω+π)|² = 1 with |H(0)| = 1
-- Companion wavelet ψ constructed from H whose dilations and translations span all detail spaces O_j
-- Separability allowing 2D extension by applying the 1D pyramid independently along rows and columns
+- Nested sequence of closed subspaces V_j satisfying the causality (scaling) principle
+  g(x) ∈ V_j ⟺ g(2x) ∈ V_{j+1}
+- Existence of a unique scaling function φ whose dilations and translations form an
+  orthonormal basis of every V_j
+- Low-pass filter H satisfying the quadrature mirror condition |H(ω)|² + |H(ω+π)|²
+  = 1 with |H(0)| = 1
+- Companion wavelet ψ constructed from H whose dilations and translations span all
+  detail spaces O_j
+- Separability allowing 2D extension by applying the 1D pyramid independently along
+  rows and columns
 problem_structure:
-  objects: Square-integrable signals (or images) in L²(ℝⁿ), nested closed subspaces V_j, scaling function
-    φ, wavelet ψ, discrete low-pass and high-pass filters H and G, approximation and detail coefficient
-    sequences S_j and D_j.
-  unknown: The orthonormal basis decomposition of L²(ℝⁿ) into approximation and detail spaces, and the
-    fast filter-pyramid algorithm that computes the detail signal at each resolution from the next-coarser
-    approximation.
-  constraints: Causality principle (scaling does not privilege any resolution level), orthonormality of
-    basis functions at every scale, perfect reconstruction (no information loss), and the QMF condition
-    |H(ω)|² + |H(ω+π)|² = 1 on the low-pass filter.
-  objective: Construct a complete, non-redundant, orthonormal multiresolution decomposition computable
-    in O(N) per level via a pyramid filter architecture, enabling perfect reconstruction from coarse approximation
-    plus all detail signals.
-  regime: Discrete finite-length signals and images at dyadic resolution levels (powers of two), operating
-    in the regime where successive halvings of resolution expose incremental detail.
-  invariants: Total energy (L² norm) is preserved across the decomposition and reconstruction; the orthonormality
-    of the basis is maintained at every scale; the nested subspace structure V_j ⊂ V_{j+1} is preserved
-    under dyadic scaling.
+  objects: Square-integrable signals (or images) in L²(ℝⁿ), nested closed subspaces
+    V_j, scaling function φ, wavelet ψ, discrete low-pass and high-pass filters H
+    and G, approximation and detail coefficient sequences S_j and D_j.
+  unknown: The orthonormal basis decomposition of L²(ℝⁿ) into approximation and detail
+    spaces, and the fast filter-pyramid algorithm that computes the detail signal
+    at each resolution from the next-coarser approximation.
+  constraints: Causality principle (scaling does not privilege any resolution level),
+    orthonormality of basis functions at every scale, perfect reconstruction (no information
+    loss), and the QMF condition |H(ω)|² + |H(ω+π)|² = 1 on the low-pass filter.
+  objective: Construct a complete, non-redundant, orthonormal multiresolution decomposition
+    computable in O(N) per level via a pyramid filter architecture, enabling perfect
+    reconstruction from coarse approximation plus all detail signals.
+  regime: Discrete finite-length signals and images at dyadic resolution levels (powers
+    of two), operating in the regime where successive halvings of resolution expose
+    incremental detail.
+  invariants: Total energy (L² norm) is preserved across the decomposition and reconstruction;
+    the orthonormality of the basis is maintained at every scale; the nested subspace
+    structure V_j ⊂ V_{j+1} is preserved under dyadic scaling.
 failed_attempts:
-- approach: Marr's computational model of vision as decomposition into independent orientation-selective
-    frequency channels
+- approach: Marr's computational model of vision as decomposition into independent
+    orientation-selective frequency channels
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Marr's model lacks a rigorous mathematical foundation for defining resolution and scale,
-    so it cannot provide a precise, computable decomposition of the difference of information between
-    successive resolution levels.
+  why_it_failed: Marr's model lacks a rigorous mathematical foundation for defining
+    resolution and scale, so it cannot provide a precise, computable decomposition
+    of the difference of information between successive resolution levels.
   span: s:003
-- approach: Gabor representation (fixed-variance Gaussians modulated by sinusoidal waves) as reintroduced
-    by Daugman
+- approach: Gabor representation (fixed-variance Gaussians modulated by sinusoidal
+    waves) as reintroduced by Daugman
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Gabor representation suffers from numerical instabilities and redundancy, artificially
-    increases computations without handling redundancy easily, and lacks orientation discriminability,
-    making it inconvenient for tasks such as texture segmentation.
+  why_it_failed: The Gabor representation suffers from numerical instabilities and
+    redundancy, artificially increases computations without handling redundancy easily,
+    and lacks orientation discriminability, making it inconvenient for tasks such
+    as texture segmentation.
   span: s:022
 operator_interface:
   requires:
-  - A nested sequence of closed subspaces satisfying a constant scaling-factor (causality) principle across
-    resolution levels
-  - A low-pass filter whose DTFT satisfies the quadrature-mirror identity |H(ω)|² + |H(ω+π)|² = const
-    and |H(0)| ≠ 0
+  - A nested sequence of closed subspaces satisfying a constant scaling-factor (causality)
+    principle across resolution levels
+  - A low-pass filter whose DTFT satisfies the quadrature-mirror identity |H(ω)|²
+    + |H(ω+π)|² = const and |H(0)| ≠ 0
   - Input signal residing in L² space so that orthonormal basis projections are well-defined
   produces:
-  - A complete orthonormal decomposition into coarse approximation and scale-by-scale detail coefficients
-    with perfect (lossless) reconstruction
-  - A recursive O(N) pyramid algorithm computing all detail levels from a single pass of filtering and
-    subsampling
-  - A hierarchical scale-space representation where each detail level captures exactly the incremental
-    information between consecutive resolutions
+  - A complete orthonormal decomposition into coarse approximation and scale-by-scale
+    detail coefficients with perfect (lossless) reconstruction
+  - A recursive O(N) pyramid algorithm computing all detail levels from a single pass
+    of filtering and subsampling
+  - A hierarchical scale-space representation where each detail level captures exactly
+    the incremental information between consecutive resolutions
   conflicts_with:
-  - Tasks requiring fine orientation discriminability beyond horizontal/vertical/diagonal (separable 2D
-    extension is orientation-limited)
-  - Filters violating the QMF condition or normalization break orthonormality and perfect reconstruction
+  - Tasks requiring fine orientation discriminability beyond horizontal/vertical/diagonal
+    (separable 2D extension is orientation-limited)
+  - Filters violating the QMF condition or normalization break orthonormality and
+    perfect reconstruction
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A signal is recursively decomposed into a coarse low-resolution approximation and a
-    sequence of orthogonal detail residuals at successively finer scales, each computed by a paired low-pass/high-pass
-    filtering and subsampling step, enabling O(N) computation of a complete non-redundant hierarchical
-    representation.
+  abstract_form: 'A signal is recursively decomposed into a coarse low-resolution
+    approximation and a sequence of orthogonal detail residuals at successively finer
+    scales, each computed by a paired low-pass/high-pass filtering and subsampling
+    step, enabling O(N) computation of a complete non-redundant hierarchical representation.
 
     '
-  before_state: 'A signal in L²(ℝⁿ) with no decomposition into scale-separated components; any attempt
-    to analyze at multiple resolutions requires independent, redundant computation at each level.
+  before_state: 'A signal in L²(ℝⁿ) with no decomposition into scale-separated components;
+    any attempt to analyze at multiple resolutions requires independent, redundant
+    computation at each level.
 
     '
-  obstacle: 'No existing framework provides a complete, non-redundant, orthonormal decomposition that
-    simultaneously captures resolution, scale, and orientation in a computationally efficient recursive
-    architecture; prior representations (Gabor, Marr-style) are either overcomplete, numerically unstable,
-    or lack a rigorous definition of resolution.
+  obstacle: 'No existing framework provides a complete, non-redundant, orthonormal
+    decomposition that simultaneously captures resolution, scale, and orientation
+    in a computationally efficient recursive architecture; prior representations (Gabor,
+    Marr-style) are either overcomplete, numerically unstable, or lack a rigorous
+    definition of resolution.
 
     '
-  transformation: 'Define a nested sequence of closed subspaces {V_j} satisfying a scaling-factor invariance
-    (causality) principle; prove existence of a unique scaling function generating an orthonormal basis
-    of each V_j; construct a companion wavelet whose dilations and translations form an orthonormal basis
-    of the orthogonal complement detail spaces O_j = V_{j+1} ⊖ V_j; implement as a two-filter (low-pass
-    H, mirror high-pass G) pyramid with subsampling-by-2 at each level; extend to higher dimensions by
-    separable tensor-product application.
+  transformation: 'Define a nested sequence of closed subspaces {V_j} satisfying a
+    scaling-factor invariance (causality) principle; prove existence of a unique scaling
+    function generating an orthonormal basis of each V_j; construct a companion wavelet
+    whose dilations and translations form an orthonormal basis of the orthogonal complement
+    detail spaces O_j = V_{j+1} ⊖ V_j; implement as a two-filter (low-pass H, mirror
+    high-pass G) pyramid with subsampling-by-2 at each level; extend to higher dimensions
+    by separable tensor-product application.
 
     '
-  invariant_exploited: 'The quadrature-mirror filter identity |H(ω)|² + |H(ω+π)|² = const ensures that
-    the low-pass and high-pass channels together form a perfect-reconstruction pair, preserving total
-    energy (Parseval) across the decomposition and reconstruction; the nested-space causality principle
-    ensures scale-invariance of the approximation structure.
+  invariant_exploited: 'The quadrature-mirror filter identity |H(ω)|² + |H(ω+π)|²
+    = const ensures that the low-pass and high-pass channels together form a perfect-reconstruction
+    pair, preserving total energy (Parseval) across the decomposition and reconstruction;
+    the nested-space causality principle ensures scale-invariance of the approximation
+    structure.
 
     '
-  cost_paid: 'The separable 2D extension privileges only three orientations (horizontal, vertical, diagonal),
-    sacrificing fine angular resolution; the representation is redundant relative to the original signal
-    size (one approximation plus one detail per level), increasing storage/computation if not pruned;
-    the scaling function must satisfy specific regularity and QMF conditions, restricting the admissible
+  cost_paid: 'The separable 2D extension privileges only three orientations (horizontal,
+    vertical, diagonal), sacrificing fine angular resolution; the representation is
+    redundant relative to the original signal size (one approximation plus one detail
+    per level), increasing storage/computation if not pruned; the scaling function
+    must satisfy specific regularity and QMF conditions, restricting the admissible
     filter class.
 
     '
   preconditions:
-  - A nested sequence of closed subspaces {V_j} of L²(ℝⁿ) satisfying the constant scaling-factor (causality)
-    principle g(x) ∈ V_j ⟺ g(2x) ∈ V_{j+1}
-  - Existence of a scaling function φ whose integer translates and dilations form an orthonormal basis
-    of V_0
-  - A low-pass filter H satisfying the QMF condition |H(ω)|² + |H(ω+π)|² = const with |H(0)| ≠ 0
+  - A nested sequence of closed subspaces {V_j} of L²(ℝⁿ) satisfying the constant
+    scaling-factor (causality) principle g(x) ∈ V_j ⟺ g(2x) ∈ V_{j+1}
+  - Existence of a scaling function φ whose integer translates and dilations form
+    an orthonormal basis of V_0
+  - A low-pass filter H satisfying the QMF condition |H(ω)|² + |H(ω+π)|² = const with
+    |H(0)| ≠ 0
   failure_modes:
   - Filters violating the QMF condition break orthonormality and prevent perfect reconstruction
-  - Tasks requiring fine orientation discrimination beyond three separable directions cannot be served
-    by the tensor-product extension
-  - Signals lacking sufficient decay or regularity for the scaling function's Fourier transform to satisfy
-    φ̂(0) = 1 fall outside the construction's validity
+  - Tasks requiring fine orientation discrimination beyond three separable directions
+    cannot be served by the tensor-product extension
+  - Signals lacking sufficient decay or regularity for the scaling function's Fourier
+    transform to satisfy φ̂(0) = 1 fall outside the construction's validity
 sources:
 - id: W2132984323
   title: 'A theory for multiresolution signal decomposition: the wavelet representation'
@@ -181,6 +196,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

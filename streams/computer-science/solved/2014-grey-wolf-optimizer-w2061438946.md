@@ -12,126 +12,147 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: a4843f6f93a4e7acc4bdc0f323d7e3184f5d9594597f50e6202a99ecc12614e4
-one_sentence_insight: Grey Wolf Optimizer translates wolf pack hierarchy and hunting behaviour into a
-  population-based meta-heuristic where three elite solutions guide the swarm through encircling and attacking.
-the_trick: Two adaptive parameters — a linearly decreasing coefficient `a` (from 2 to 0) and a random
-  vector **A** — create a natural, self-regulating split between exploration (|A| ≥ 1, forcing wolves
-  to diverge from the prey) and exploitation (|A| < 1, forcing convergence toward it). This eliminates
-  the need for any external exploration-exploitation schedule, since the shrinking range of **A** automatically
+one_sentence_insight: Grey Wolf Optimizer translates wolf pack hierarchy and hunting
+  behaviour into a population-based meta-heuristic where three elite solutions guide
+  the swarm through encircling and attacking.
+the_trick: Two adaptive parameters — a linearly decreasing coefficient `a` (from 2
+  to 0) and a random vector **A** — create a natural, self-regulating split between
+  exploration (|A| ≥ 1, forcing wolves to diverge from the prey) and exploitation
+  (|A| < 1, forcing convergence toward it). This eliminates the need for any external
+  exploration-exploitation schedule, since the shrinking range of **A** automatically
   transitions the swarm from broad global search to local refinement.
-counterfactual: Without the adaptive `a` schedule, the encircling mechanism alone provides only limited
-  exploration, causing the algorithm to stagnate in local optima. The paper explicitly notes that GWO
-  "is prone to stagnation in local solutions" without the divergence operator driven by |A| > 1.
+counterfactual: Without the adaptive `a` schedule, the encircling mechanism alone
+  provides only limited exploration, causing the algorithm to stagnate in local optima.
+  The paper explicitly notes that GWO "is prone to stagnation in local solutions"
+  without the divergence operator driven by |A| > 1.
 enabling_conditions:
-- A strict dominance hierarchy with exactly three leader tiers (alpha, beta, delta) that can encode elite
-  solution guidance.
-- A linearly decreasing parameter `a` from 2 to 0 that smoothly shrinks the fluctuation range of coefficient
-  vector **A**, enabling automatic exploration-to-exploitation transition.
-- A population-based search where all non-leader agents update positions relative to the three leaders
-  simultaneously, averaging their encircling estimates.
+- A strict dominance hierarchy with exactly three leader tiers (alpha, beta, delta)
+  that can encode elite solution guidance.
+- A linearly decreasing parameter `a` from 2 to 0 that smoothly shrinks the fluctuation
+  range of coefficient vector **A**, enabling automatic exploration-to-exploitation
+  transition.
+- A population-based search where all non-leader agents update positions relative
+  to the three leaders simultaneously, averaging their encircling estimates.
 problem_structure:
-  objects: A population of candidate solutions (wolves) represented as vectors in a continuous search
-    space, with three designated elite leaders (alpha, beta, delta) and the remainder treated as followers
-    (omega).
-  unknown: The global optimum position (prey location) in a continuous search space, identified as the
-    position of the fittest candidate solution.
-  constraints: Solutions must remain within predefined search-space bounds; the algorithm operates on
-    continuous domains with no differentiability requirement on the objective function.
-  objective: Minimize (or maximize) a black-box fitness function by iteratively updating wolf positions
-    through encircling and attacking mechanisms guided by the three best solutions.
-  regime: Finite-iteration population-based stochastic optimization over continuous domains, benchmarked
-    on unimodal, multimodal, and composite test functions up to 30 dimensions.
-  invariants: The three leader positions (alpha, beta, delta) are monotonically non-worsening — they are
-    replaced only when a follower discovers a strictly fitter solution, ensuring the best-so-far never
-    degrades across iterations.
+  objects: A population of candidate solutions (wolves) represented as vectors in
+    a continuous search space, with three designated elite leaders (alpha, beta, delta)
+    and the remainder treated as followers (omega).
+  unknown: The global optimum position (prey location) in a continuous search space,
+    identified as the position of the fittest candidate solution.
+  constraints: Solutions must remain within predefined search-space bounds; the algorithm
+    operates on continuous domains with no differentiability requirement on the objective
+    function.
+  objective: Minimize (or maximize) a black-box fitness function by iteratively updating
+    wolf positions through encircling and attacking mechanisms guided by the three
+    best solutions.
+  regime: Finite-iteration population-based stochastic optimization over continuous
+    domains, benchmarked on unimodal, multimodal, and composite test functions up
+    to 30 dimensions.
+  invariants: The three leader positions (alpha, beta, delta) are monotonically non-worsening
+    — they are replaced only when a follower discovers a strictly fitter solution,
+    ensuring the best-so-far never degrades across iterations.
 failed_attempts:
 - approach: Evolutionary Algorithms (crossover, mutation, elitism operators)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Evolutionary Algorithms discard information about previous generations and rely on crossover,
-    mutation, and elitism operators, making them heavier to tune and less efficient at preserving the
-    best solution found so far.
+  why_it_failed: Evolutionary Algorithms discard information about previous generations
+    and rely on crossover, mutation, and elitism operators, making them heavier to
+    tune and less efficient at preserving the best solution found so far.
   span: s:007
 - approach: Gravitational Search Algorithm (GSA)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: GSA couples the fitness function directly to position updates, which complicates constraint
-    handling in real engineering problems, and it produced wildly inconsistent results across composite
-    landscapes (e.g., average 6.63E-17 on F24 versus 100 for CMA-ES).
+  why_it_failed: GSA couples the fitness function directly to position updates, which
+    complicates constraint handling in real engineering problems, and it produced
+    wildly inconsistent results across composite landscapes (e.g., average 6.63E-17
+    on F24 versus 100 for CMA-ES).
   span: s:038
-- approach: Swarm Intelligence methods (PSO, DE, EP) with fixed exploration-exploitation schedules
+- approach: Swarm Intelligence methods (PSO, DE, EP) with fixed exploration-exploitation
+    schedules
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Swarm Intelligence methods preserve memory of the best solution but still struggle with
-    the exploration-exploitation trade-off — too much exploration wastes iterations, too little causes
-    premature convergence to local optima — and no prior Swarm Intelligence technique encoded a strict
-    leadership hierarchy with an automatic transition mechanism.
+  why_it_failed: Swarm Intelligence methods preserve memory of the best solution but
+    still struggle with the exploration-exploitation trade-off — too much exploration
+    wastes iterations, too little causes premature convergence to local optima — and
+    no prior Swarm Intelligence technique encoded a strict leadership hierarchy with
+    an automatic transition mechanism.
   span: s:007
 operator_interface:
   requires:
-  - A bounded search space where candidate solutions can be represented as points in a continuous or discretized
-    vector space
-  - A scalar fitness function that can be evaluated for any candidate to establish a total ordering
-  - A population of at least three distinct candidate solutions to initialize the three-leader hierarchy
+  - A bounded search space where candidate solutions can be represented as points
+    in a continuous or discretized vector space
+  - A scalar fitness function that can be evaluated for any candidate to establish
+    a total ordering
+  - A population of at least three distinct candidate solutions to initialize the
+    three-leader hierarchy
   produces:
-  - A single best candidate solution (the fittest leader) after a fixed or adaptive number of iterations
-  - An implicit trajectory of the search-space region visited, encoded in the leader positions
+  - A single best candidate solution (the fittest leader) after a fixed or adaptive
+    number of iterations
+  - An implicit trajectory of the search-space region visited, encoded in the leader
+    positions
   conflicts_with:
-  - Discrete or combinatorial search spaces where continuous averaging of leader positions is undefined
-    without a problem-specific rounding operator
-  - Problems where the fitness landscape has no meaningful global optimum (e.g., purely random or adversarial
-    landscapes)
-  - Real-time or streaming settings where the full population must be re-evaluated each iteration (O(n)
-    per iteration)
+  - Discrete or combinatorial search spaces where continuous averaging of leader positions
+    is undefined without a problem-specific rounding operator
+  - Problems where the fitness landscape has no meaningful global optimum (e.g., purely
+    random or adversarial landscapes)
+  - Real-time or streaming settings where the full population must be re-evaluated
+    each iteration (O(n) per iteration)
 operator_card:
   operator_class: evolutionary_or_program_search
-  abstract_form: 'A population-based stochastic search operator that maintains a strict three-leader dominance
-    hierarchy and updates all subordinate agents via a weighted average of leader-anchored encircling
-    moves, with a linearly decaying coefficient that automatically transitions the search from divergence
-    (exploration) to convergence (exploitation).
+  abstract_form: 'A population-based stochastic search operator that maintains a strict
+    three-leader dominance hierarchy and updates all subordinate agents via a weighted
+    average of leader-anchored encircling moves, with a linearly decaying coefficient
+    that automatically transitions the search from divergence (exploration) to convergence
+    (exploitation).
 
     '
-  before_state: 'A population of N candidate solutions scattered randomly in a bounded search space, each
-    with an evaluated scalar fitness value but no structured guidance toward the global optimum.
+  before_state: 'A population of N candidate solutions scattered randomly in a bounded
+    search space, each with an evaluated scalar fitness value but no structured guidance
+    toward the global optimum.
 
     '
-  obstacle: 'The exploration-exploitation trade-off: too much stochastic divergence wastes iterations
-    on unpromising regions; too little convergence causes premature trapping in local optima. No external
-    schedule or additional tuning parameter reliably balances the two phases across diverse landscapes.
+  obstacle: 'The exploration-exploitation trade-off: too much stochastic divergence
+    wastes iterations on unpromising regions; too little convergence causes premature
+    trapping in local optima. No external schedule or additional tuning parameter
+    reliably balances the two phases across diverse landscapes.
 
     '
-  transformation: '(1) Rank the population and designate the top three as leaders (alpha, beta, delta).
-    (2) For each subordinate agent, compute a position update as the arithmetic mean of three leader-anchored
-    encircling moves, where each move uses a stochastic coefficient vector A = 2a·r₁ − a and a weight
-    vector C = 2·r₂, with a decreasing linearly from 2 to 0. (3) When |A| ≥ 1 the update forces divergence
-    from the leader (exploration); when |A| < 1 it forces convergence toward the leader (exploitation).
-    (4) Re-rank after each iteration; leaders are replaced if any subordinate surpasses them in fitness.
+  transformation: '(1) Rank the population and designate the top three as leaders
+    (alpha, beta, delta). (2) For each subordinate agent, compute a position update
+    as the arithmetic mean of three leader-anchored encircling moves, where each move
+    uses a stochastic coefficient vector A = 2a·r₁ − a and a weight vector C = 2·r₂,
+    with a decreasing linearly from 2 to 0. (3) When |A| ≥ 1 the update forces divergence
+    from the leader (exploration); when |A| < 1 it forces convergence toward the leader
+    (exploitation). (4) Re-rank after each iteration; leaders are replaced if any
+    subordinate surpasses them in fitness.
 
     '
-  invariant_exploited: 'The linear decay of a from 2 to 0 guarantees that the coefficient range of A shrinks
-    from [−2, 2] to [0, 0], producing an approximately 50/50 split between |A| ≥ 1 (divergence) and |A|
-    < 1 (convergence) over the run without any external scheduling heuristic.
+  invariant_exploited: 'The linear decay of a from 2 to 0 guarantees that the coefficient
+    range of A shrinks from [−2, 2] to [0, 0], producing an approximately 50/50 split
+    between |A| ≥ 1 (divergence) and |A| < 1 (convergence) over the run without any
+    external scheduling heuristic.
 
     '
-  cost_paid: 'O(N · D) fitness evaluations and position updates per iteration (N population size, D dimensionality).
-    The fixed 50/50 exploration-exploitation ratio is suboptimal on landscapes requiring a different phase
-    ratio, leading to stagnation on certain composite multimodal benchmarks (e.g., F24, F29 in the original
-    test suite).
+  cost_paid: 'O(N · D) fitness evaluations and position updates per iteration (N population
+    size, D dimensionality). The fixed 50/50 exploration-exploitation ratio is suboptimal
+    on landscapes requiring a different phase ratio, leading to stagnation on certain
+    composite multimodal benchmarks (e.g., F24, F29 in the original test suite).
 
     '
   preconditions:
-  - The search space must be representable as a continuous or discretizable vector space where arithmetic
-    averaging of positions is meaningful.
-  - A deterministic or stochastic scalar fitness function must be available for ranking all population
-    members.
+  - The search space must be representable as a continuous or discretizable vector
+    space where arithmetic averaging of positions is meaningful.
+  - A deterministic or stochastic scalar fitness function must be available for ranking
+    all population members.
   - The population size N must be at least 3 to maintain the three-leader hierarchy.
   failure_modes:
-  - On composite landscapes with extreme local-optima density, the fixed linear decay of a may not provide
-    sufficient exploration, causing stagnation (observed on F24 and F29).
-  - The three-leader averaging can collapse diversity prematurely if all three leaders converge to the
-    same basin, eliminating the divergence mechanism.
-  - In high-dimensional spaces (D ≫ 100), the stochastic coefficient vectors may not provide enough directional
-    diversity, degrading exploration.
+  - On composite landscapes with extreme local-optima density, the fixed linear decay
+    of a may not provide sufficient exploration, causing stagnation (observed on F24
+    and F29).
+  - The three-leader averaging can collapse diversity prematurely if all three leaders
+    converge to the same basin, eliminating the divergence mechanism.
+  - In high-dimensional spaces (D ≫ 100), the stochastic coefficient vectors may not
+    provide enough directional diversity, degrading exploration.
 sources:
 - id: W2061438946
   title: Grey Wolf Optimizer
@@ -177,6 +198,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

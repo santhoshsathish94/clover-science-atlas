@@ -12,154 +12,173 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: aae4d267b4dab0fc600da862a1e9b7f898204257c27b5aa423cca482389db991
-one_sentence_insight: Averaged triple correlations of flat-torus eigenvalues converge to the Poissonian
-  product, forcing almost all such tori to exhibit spectral gaps at least 2.006 times the average gap.
-the_trick: Expand the cube of the triple-correlation sum into six variables, apply a change of variables
-  that introduces two rigid linear constraints, then use Poisson summation on two of those variables to
-  produce Kloosterman sums whose Weil bound kills the off-diagonal terms. A carefully designed smooth
-  cutoff function captures only a barely non-trivial piece of the geometric restriction, avoiding highly
-  cuspidal regions that would be intractable.
-counterfactual: Without the Kloosterman-sum machinery, Sarnak's simpler pair-correlation argument (which
-  has eight free variables instead of six) would suffice, but the extra constraints from triple correlation
-  shrink the counting region to a thin subset where Sarnak's elementary off-diagonal bound barely fails.
-  The diagonal contribution becomes too small and the off-diagonal terms too numerous to control by any
-  known method short of Weil.
+one_sentence_insight: Averaged triple correlations of flat-torus eigenvalues converge
+  to the Poissonian product, forcing almost all such tori to exhibit spectral gaps
+  at least 2.006 times the average gap.
+the_trick: Expand the cube of the triple-correlation sum into six variables, apply
+  a change of variables that introduces two rigid linear constraints, then use Poisson
+  summation on two of those variables to produce Kloosterman sums whose Weil bound
+  kills the off-diagonal terms. A carefully designed smooth cutoff function captures
+  only a barely non-trivial piece of the geometric restriction, avoiding highly cuspidal
+  regions that would be intractable.
+counterfactual: Without the Kloosterman-sum machinery, Sarnak's simpler pair-correlation
+  argument (which has eight free variables instead of six) would suffice, but the
+  extra constraints from triple correlation shrink the counting region to a thin subset
+  where Sarnak's elementary off-diagonal bound barely fails. The diagonal contribution
+  becomes too small and the off-diagonal terms too numerous to control by any known
+  method short of Weil.
 enabling_conditions:
-- Scaling invariance T_3(lambda alpha) = T_3(alpha) reduces the three-parameter integral to a two-dimensional
-  problem over (alpha_1, alpha_3).
-- The change of variables produces exactly two rigid linear constraints, leaving a six-dimensional counting
-  problem that is thin but still tractable.
-- Poisson summation on variables a_2 and a_4 generates Kloosterman sums to which the Weil bound applies,
-  providing the critical off-diagonal savings.
-- The smooth cutoff function Phi is designed to avoid highly cuspidal regions while still capturing a
-  non-trivial piece of the geometric restriction.
+- Scaling invariance T_3(lambda alpha) = T_3(alpha) reduces the three-parameter integral
+  to a two-dimensional problem over (alpha_1, alpha_3).
+- The change of variables produces exactly two rigid linear constraints, leaving a
+  six-dimensional counting problem that is thin but still tractable.
+- Poisson summation on variables a_2 and a_4 generates Kloosterman sums to which the
+  Weil bound applies, providing the critical off-diagonal savings.
+- The smooth cutoff function Phi is designed to avoid highly cuspidal regions while
+  still capturing a non-trivial piece of the geometric restriction.
 problem_structure:
-  objects: Eigenvalues of the Laplacian on flat tori R^2/Lambda, given by values of a positive-definite
-    quadratic form q_alpha(m,n) = alpha_1 m^2 + alpha_2 mn + alpha_3 n^2 evaluated over integer lattice
-    points, rescaled so average spacing is one. The triple correlation T_3 counts triples of eigenvalues
-    falling in prescribed intervals.
-  unknown: The limit of the averaged triple correlation integral over the hyperbolic measure mu_hyp as
-    the spectral window N tends to infinity, and the resulting liminf/limsup bounds on gap sizes.
-  constraints: Two rigid linear constraints a_1+a_2 = b_3+b_4 and a_3+a_4 = b_1+b_2 arise from the change
-    of variables, shrinking the counting region to a thin subset. The hyperbolic measure d alpha_1 d alpha_3
-    / (4 alpha_1 alpha_3 - 1)^{3/2} has a cusp at 4 alpha_1 alpha_3 = 1 that must be avoided.
-  objective: Prove convergence of the averaged triple correlation to the Poissonian product mu(I_1) mu(I_2)
-    mu_hyp(R), then deduce that almost all flat tori have infinitely many spectral gaps exceeding 2.006
-    times the average gap.
-  regime: Asymptotic regime N to infinity (spectral window size), with averaging over the modular surface's
-    fundamental domain D under the hyperbolic measure. The counting problem is six-dimensional with a
-    thin constraint surface.
-  invariants: The scaling invariance T_3(lambda alpha) = T_3(alpha) allows reduction to alpha_2 = 1. The
-    linear constraints are exact algebraic identities preserved under the change of variables. The Kloosterman
-    sum structure and Weil bound provide uniform off-diagonal savings independent of the specific torus.
+  objects: Eigenvalues of the Laplacian on flat tori R^2/Lambda, given by values of
+    a positive-definite quadratic form q_alpha(m,n) = alpha_1 m^2 + alpha_2 mn + alpha_3
+    n^2 evaluated over integer lattice points, rescaled so average spacing is one.
+    The triple correlation T_3 counts triples of eigenvalues falling in prescribed
+    intervals.
+  unknown: The limit of the averaged triple correlation integral over the hyperbolic
+    measure mu_hyp as the spectral window N tends to infinity, and the resulting liminf/limsup
+    bounds on gap sizes.
+  constraints: Two rigid linear constraints a_1+a_2 = b_3+b_4 and a_3+a_4 = b_1+b_2
+    arise from the change of variables, shrinking the counting region to a thin subset.
+    The hyperbolic measure d alpha_1 d alpha_3 / (4 alpha_1 alpha_3 - 1)^{3/2} has
+    a cusp at 4 alpha_1 alpha_3 = 1 that must be avoided.
+  objective: Prove convergence of the averaged triple correlation to the Poissonian
+    product mu(I_1) mu(I_2) mu_hyp(R), then deduce that almost all flat tori have
+    infinitely many spectral gaps exceeding 2.006 times the average gap.
+  regime: Asymptotic regime N to infinity (spectral window size), with averaging over
+    the modular surface's fundamental domain D under the hyperbolic measure. The counting
+    problem is six-dimensional with a thin constraint surface.
+  invariants: The scaling invariance T_3(lambda alpha) = T_3(alpha) allows reduction
+    to alpha_2 = 1. The linear constraints are exact algebraic identities preserved
+    under the change of variables. The Kloosterman sum structure and Weil bound provide
+    uniform off-diagonal savings independent of the specific torus.
 failed_attempts:
 - approach: Sarnak's pair-correlation argument extended to n=3
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Sarnak's proof for n=2 exploits an orthogonal group of signature (2,2) giving eight free
-    variables in the Diophantine counting problem; for n=3 no useful group structure is available, and
-    expanding the cube produces only six variables with two rigid linear constraints that shrink the counting
-    region to a thin subset where Sarnak's elementary off-diagonal bound barely fails to be sufficient.
+  why_it_failed: Sarnak's proof for n=2 exploits an orthogonal group of signature
+    (2,2) giving eight free variables in the Diophantine counting problem; for n=3
+    no useful group structure is available, and expanding the cube produces only six
+    variables with two rigid linear constraints that shrink the counting region to
+    a thin subset where Sarnak's elementary off-diagonal bound barely fails to be
+    sufficient.
   span: s:013
 - approach: Eskin-Margulis-Mozes explicit Diophantine conditions for pair correlation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The methods of Eskin-Margulis-Mozes, which give explicit Diophantine conditions for pair
-    correlation, simply do not extend to triple correlation because the algebraic structure underlying
-    their approach does not generalize beyond n=2.
+  why_it_failed: The methods of Eskin-Margulis-Mozes, which give explicit Diophantine
+    conditions for pair correlation, simply do not extend to triple correlation because
+    the algebraic structure underlying their approach does not generalize beyond n=2.
   span: s:013
 - approach: Extension to n=4 correlations via the same method
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: For n=4 the resulting counting problem involves a highly singular variety defined by
-    a 3x3 determinant condition, and the authors state they do not know how to estimate it; an L^2-mean
-    approach similarly encounters a 4x4 determinant variety of comparable difficulty.
+  why_it_failed: For n=4 the resulting counting problem involves a highly singular
+    variety defined by a 3x3 determinant condition, and the authors state they do
+    not know how to estimate it; an L^2-mean approach similarly encounters a 4x4 determinant
+    variety of comparable difficulty.
   span: s:038
 operator_interface:
   requires:
-  - A multi-linear sum whose cube (or higher power) expansion yields a number of free variables strictly
-    less than the ambient dimension, producing rigid linear constraints that shrink the counting region
-    to a thin subset
-  - A smooth cutoff function Φ that vanishes on the diagonal locus so that the diagonal contribution is
-    strictly smaller than the main term
-  - Off-diagonal terms that, after Poisson dualization on a subset of constrained variables, produce exponential
-    sums admitting a non-trivial algebraic bound (e.g., square-root cancellation)
-  - A regime-split threshold separating a large-Δ region (where Euler–Maclaurin recovers the main term)
-    from a small-Δ region (where dualization + algebraic bounds yield savings)
+  - A multi-linear sum whose cube (or higher power) expansion yields a number of free
+    variables strictly less than the ambient dimension, producing rigid linear constraints
+    that shrink the counting region to a thin subset
+  - A smooth cutoff function Φ that vanishes on the diagonal locus so that the diagonal
+    contribution is strictly smaller than the main term
+  - Off-diagonal terms that, after Poisson dualization on a subset of constrained
+    variables, produce exponential sums admitting a non-trivial algebraic bound (e.g.,
+    square-root cancellation)
+  - A regime-split threshold separating a large-Δ region (where Euler–Maclaurin recovers
+    the main term) from a small-Δ region (where dualization + algebraic bounds yield
+    savings)
   produces:
-  - Asymptotic convergence of the averaged higher-order correlation statistic to the product of independent
-    measures, with error term o(main_term)
-  - Almost-everywhere existence of spectral gaps exceeding a universal constant times the average gap,
-    deduced from the correlation convergence
+  - Asymptotic convergence of the averaged higher-order correlation statistic to the
+    product of independent measures, with error term o(main_term)
+  - Almost-everywhere existence of spectral gaps exceeding a universal constant times
+    the average gap, deduced from the correlation convergence
   conflicts_with:
-  - Orders of correlation n ≥ 4 where the constraint variety becomes a highly singular determinant condition
-    with no known bounding technique
-  - Settings where no smooth cutoff can separate the diagonal from the main term without destroying the
-    geometric restriction
-  - Non-averaged (individual) correlation statements, where the measure-averaging step that enables the
-    thin-subset argument is unavailable
+  - Orders of correlation n ≥ 4 where the constraint variety becomes a highly singular
+    determinant condition with no known bounding technique
+  - Settings where no smooth cutoff can separate the diagonal from the main term without
+    destroying the geometric restriction
+  - Non-averaged (individual) correlation statements, where the measure-averaging
+    step that enables the thin-subset argument is unavailable
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Expand a higher-order correlation statistic into a multi-variable sum, introduce a change
-    of variables that generates rigid linear constraints reducing the free-variable count below the ambient
-    dimension, then split the counting region by a magnitude threshold and apply Poisson dualization on
-    a subset of constrained variables to convert off-diagonal terms into exponential sums amenable to
-    algebraic cancellation bounds.
+  abstract_form: 'Expand a higher-order correlation statistic into a multi-variable
+    sum, introduce a change of variables that generates rigid linear constraints reducing
+    the free-variable count below the ambient dimension, then split the counting region
+    by a magnitude threshold and apply Poisson dualization on a subset of constrained
+    variables to convert off-diagonal terms into exponential sums amenable to algebraic
+    cancellation bounds.
 
     '
-  before_state: 'A multi-fold sum over lattice points constrained by a smooth cutoff, whose cube (or n-th
-    power) expansion yields fewer free variables than the ambient dimension, creating rigid linear constraints
-    that shrink the counting region to a thin subset where standard diagonal/off-diagonal splitting fails.
+  before_state: 'A multi-fold sum over lattice points constrained by a smooth cutoff,
+    whose cube (or n-th power) expansion yields fewer free variables than the ambient
+    dimension, creating rigid linear constraints that shrink the counting region to
+    a thin subset where standard diagonal/off-diagonal splitting fails.
 
     '
-  obstacle: 'The rigid linear constraints introduced by the change of variables reduce the degrees of
-    freedom below what is needed for an elementary off-diagonal bound; the counting region is a thin subset
-    whose diagonal contribution is too small to dominate and whose off-diagonal terms resist the simpler
-    orthogonality or group-structure arguments that suffice at lower order.
+  obstacle: 'The rigid linear constraints introduced by the change of variables reduce
+    the degrees of freedom below what is needed for an elementary off-diagonal bound;
+    the counting region is a thin subset whose diagonal contribution is too small
+    to dominate and whose off-diagonal terms resist the simpler orthogonality or group-structure
+    arguments that suffice at lower order.
 
     '
-  transformation: '(1) Expand the n-th power of the correlation sum into a multi-variable lattice sum.
-    (2) Apply a linear change of variables that introduces rigid constraints, reducing free variables.
-    (3) Split the sum by a magnitude threshold on the constraint slack variable Δ. (4) For large |Δ|,
-    apply Euler–Maclaurin to extract the main term. (5) For small |Δ|, apply Poisson summation on a carefully
-    chosen subset of constrained variables, producing exponential sums (Kloosterman-type) bounded by a
-    non-trivial algebraic inequality. (6) Design a smooth cutoff Φ that vanishes on the diagonal locus,
-    ensuring the diagonal after dualization is negligible.
+  transformation: '(1) Expand the n-th power of the correlation sum into a multi-variable
+    lattice sum. (2) Apply a linear change of variables that introduces rigid constraints,
+    reducing free variables. (3) Split the sum by a magnitude threshold on the constraint
+    slack variable Δ. (4) For large |Δ|, apply Euler–Maclaurin to extract the main
+    term. (5) For small |Δ|, apply Poisson summation on a carefully chosen subset
+    of constrained variables, producing exponential sums (Kloosterman-type) bounded
+    by a non-trivial algebraic inequality. (6) Design a smooth cutoff Φ that vanishes
+    on the diagonal locus, ensuring the diagonal after dualization is negligible.
 
     '
-  invariant_exploited: 'The rigid linear constraints from the change of variables are exact algebraic
-    identities (e.g., a₁+a₂ = b₃+b₄ holds identically), which means the constraint slack Δ is a well-defined
-    integer-valued function of the summation variables; this integrality is what makes Poisson summation
-    on the constrained variables produce dual sums with exploitable algebraic structure (square-root cancellation
-    via the Weil bound).
+  invariant_exploited: 'The rigid linear constraints from the change of variables
+    are exact algebraic identities (e.g., a₁+a₂ = b₃+b₄ holds identically), which
+    means the constraint slack Δ is a well-defined integer-valued function of the
+    summation variables; this integrality is what makes Poisson summation on the constrained
+    variables produce dual sums with exploitable algebraic structure (square-root
+    cancellation via the Weil bound).
 
     '
-  cost_paid: 'A carefully designed smooth cutoff Φ must vanish on the diagonal, sacrificing a piece of
-    the geometric restriction to avoid intractable cuspidal regions; the regime-split threshold M^{4−δ}
-    introduces a δ-loss; the algebraic bound on exponential sums provides only square-root cancellation
-    (not full cancellation), which is barely sufficient; the method requires averaging over a measure
-    (not pointwise), so individual instances remain uncontrolled.
+  cost_paid: 'A carefully designed smooth cutoff Φ must vanish on the diagonal, sacrificing
+    a piece of the geometric restriction to avoid intractable cuspidal regions; the
+    regime-split threshold M^{4−δ} introduces a δ-loss; the algebraic bound on exponential
+    sums provides only square-root cancellation (not full cancellation), which is
+    barely sufficient; the method requires averaging over a measure (not pointwise),
+    so individual instances remain uncontrolled.
 
     '
   preconditions:
-  - The n-th power expansion must yield a number of free variables that, after change of variables, leaves
-    at least two variables amenable to Poisson dualization producing exponential sums with known algebraic
-    bounds
-  - A smooth cutoff function exists that vanishes on the diagonal locus while preserving the geometric
-    restriction up to a negligible error
-  - The constraint slack variable Δ takes integer values, enabling Poisson summation to produce dual sums
-    with exploitable structure
-  - An averaging measure is available over the parameter space, allowing convergence in the mean rather
-    than pointwise
+  - The n-th power expansion must yield a number of free variables that, after change
+    of variables, leaves at least two variables amenable to Poisson dualization producing
+    exponential sums with known algebraic bounds
+  - A smooth cutoff function exists that vanishes on the diagonal locus while preserving
+    the geometric restriction up to a negligible error
+  - The constraint slack variable Δ takes integer values, enabling Poisson summation
+    to produce dual sums with exploitable structure
+  - An averaging measure is available over the parameter space, allowing convergence
+    in the mean rather than pointwise
   failure_modes:
-  - For n ≥ 4, the constraint variety becomes a highly singular determinant condition (e.g., a 3×3 or
-    4×4 determinant) for which no known bounding technique exists
-  - If no smooth cutoff can separate the diagonal from the main term without destroying the geometric
-    restriction, the diagonal after dualization matches the main term and the argument collapses
-  - Without an averaging measure, the thin-subset counting argument does not apply and only pointwise
-    (much harder) statements remain
-  - If the exponential sums produced by dualization lack any known algebraic bound (no analogue of the
-    Weil bound), the off-diagonal terms cannot be controlled
+  - For n ≥ 4, the constraint variety becomes a highly singular determinant condition
+    (e.g., a 3×3 or 4×4 determinant) for which no known bounding technique exists
+  - If no smooth cutoff can separate the diagonal from the main term without destroying
+    the geometric restriction, the diagonal after dualization matches the main term
+    and the argument collapses
+  - Without an averaging measure, the thin-subset counting argument does not apply
+    and only pointwise (much harder) statements remain
+  - If the exponential sums produced by dualization lack any known algebraic bound
+    (no analogue of the Weil bound), the off-diagonal terms cannot be controlled
 sources:
 - id: ARXIV-1809.07881
   title: Triple correlation and long gaps in the spectrum of flat tori
@@ -207,6 +226,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

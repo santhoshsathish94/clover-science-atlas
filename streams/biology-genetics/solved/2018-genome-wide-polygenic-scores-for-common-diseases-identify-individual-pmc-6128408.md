@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6128408
 kind: solved_problem
-title: Genome-wide polygenic scores for common diseases identify individuals with risk equivalent to monogenic
-  mutations
+title: Genome-wide polygenic scores for common diseases identify individuals with
+  risk equivalent to monogenic mutations
 year: 2018
 streams:
 - biology-genetics
@@ -13,140 +13,159 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4cdf8b29137466b303822fc2e896cfc48a4dec191deb7a5c27d6e975ef7d8cf9
-one_sentence_insight: Aggregating millions of common variants via Bayesian shrinkage into a polygenic
-  score identifies 8% of the population at tripled coronary artery disease risk, rivaling monogenic mutation
-  prevalence.
-the_trick: Instead of hunting rare high-penetrance mutations, the authors sum effect sizes across millions
-  of common variants using LDPred, a Bayesian shrinkage algorithm that exploits linkage disequilibrium
-  structure to produce posterior-mean effect estimates. The extreme right tail of the resulting normally
-  distributed score isolates a subgroup whose combined polygenic burden matches monogenic-level risk.
-counterfactual: Without the scale of modern GWAS (60,801 CAD cases) and LDPred's ability to shrink noisy
-  effect estimates across correlated variants, the score's discriminative capacity would remain too low
-  to push the top percentile's risk above 3-fold.
+one_sentence_insight: Aggregating millions of common variants via Bayesian shrinkage
+  into a polygenic score identifies 8% of the population at tripled coronary artery
+  disease risk, rivaling monogenic mutation prevalence.
+the_trick: Instead of hunting rare high-penetrance mutations, the authors sum effect
+  sizes across millions of common variants using LDPred, a Bayesian shrinkage algorithm
+  that exploits linkage disequilibrium structure to produce posterior-mean effect
+  estimates. The extreme right tail of the resulting normally distributed score isolates
+  a subgroup whose combined polygenic burden matches monogenic-level risk.
+counterfactual: Without the scale of modern GWAS (60,801 CAD cases) and LDPred's ability
+  to shrink noisy effect estimates across correlated variants, the score's discriminative
+  capacity would remain too low to push the top percentile's risk above 3-fold.
 enabling_conditions:
-- Large-scale GWAS summary statistics with tens of thousands of cases providing precise per-variant effect
-  estimates
-- LDPred Bayesian shrinkage algorithm handling linkage disequilibrium across millions of correlated variants
-- UK Biobank validation and testing sets totaling over 400,000 participants for robust score selection
-  and independent confirmation
-- Composite disease ascertaintments combining self-report, ICD codes, and procedure codes for reliable
-  phenotype labels
+- Large-scale GWAS summary statistics with tens of thousands of cases providing precise
+  per-variant effect estimates
+- LDPred Bayesian shrinkage algorithm handling linkage disequilibrium across millions
+  of correlated variants
+- UK Biobank validation and testing sets totaling over 400,000 participants for robust
+  score selection and independent confirmation
+- Composite disease ascertaintments combining self-report, ICD codes, and procedure
+  codes for reliable phenotype labels
 problem_structure:
-  objects: Millions of common genetic variants (SNPs) each with a genotype dosage (0, 1, or 2 risk alleles)
-    and a log-odds effect size estimated from GWAS summary statistics, combined via a linkage disequilibrium
-    reference panel.
-  unknown: A single scalar polygenic score per individual that maximally stratifies disease risk, and
-    the fraction of the population occupying risk tails equivalent to monogenic mutation carriers (≥3-fold,
-    ≥4-fold, ≥5-fold).
-  constraints: Variants are in linkage disequilibrium (correlated), effect sizes are noisy estimates from
-    finite samples, and the score must generalize across independent cohorts while adjusting for age,
-    sex, ancestry, and genotyping array.
-  objective: Maximize the area under the ROC curve (AUC) of the polygenic score for discriminating cases
-    from controls, then identify the population fraction in the extreme right tail whose observed risk
-    ratio meets or exceeds monogenic-level thresholds.
-  regime: 'Large-N polygenic regime: millions of variants with individually small effects, tens of thousands
-    of cases, and hundreds of thousands of individuals in validation—far beyond the sample sizes where
-    earlier GWAS-based scores were feasible.'
-  invariants: The linear scoring identity GPS_i = Σ_j dosage_ij × β_j is exact and deterministic; the
-    normal distribution of the GPS in the population is preserved across independent cohorts; relative
-    risk stratification generalizes even when absolute prevalence shifts.
+  objects: Millions of common genetic variants (SNPs) each with a genotype dosage
+    (0, 1, or 2 risk alleles) and a log-odds effect size estimated from GWAS summary
+    statistics, combined via a linkage disequilibrium reference panel.
+  unknown: A single scalar polygenic score per individual that maximally stratifies
+    disease risk, and the fraction of the population occupying risk tails equivalent
+    to monogenic mutation carriers (≥3-fold, ≥4-fold, ≥5-fold).
+  constraints: Variants are in linkage disequilibrium (correlated), effect sizes are
+    noisy estimates from finite samples, and the score must generalize across independent
+    cohorts while adjusting for age, sex, ancestry, and genotyping array.
+  objective: Maximize the area under the ROC curve (AUC) of the polygenic score for
+    discriminating cases from controls, then identify the population fraction in the
+    extreme right tail whose observed risk ratio meets or exceeds monogenic-level
+    thresholds.
+  regime: 'Large-N polygenic regime: millions of variants with individually small
+    effects, tens of thousands of cases, and hundreds of thousands of individuals
+    in validation—far beyond the sample sizes where earlier GWAS-based scores were
+    feasible.'
+  invariants: The linear scoring identity GPS_i = Σ_j dosage_ij × β_j is exact and
+    deterministic; the normal distribution of the GPS in the population is preserved
+    across independent cohorts; relative risk stratification generalizes even when
+    absolute prevalence shifts.
 failed_attempts:
-- approach: Early GWAS-based polygenic scores using small discovery samples and simple pruning-and-thresholding
-    without Bayesian shrinkage
+- approach: Early GWAS-based polygenic scores using small discovery samples and simple
+    pruning-and-thresholding without Bayesian shrinkage
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Previous GPS identified only 20% of a population at 1.4-fold increased risk—far below
-    clinical utility—because early GWAS were too small to yield precise effect estimates, computational
-    methods for building scores were inadequate, and large validation datasets were unavailable, leaving
-    the score's discriminative capacity too low to isolate a high-risk tail.
+  why_it_failed: Previous GPS identified only 20% of a population at 1.4-fold increased
+    risk—far below clinical utility—because early GWAS were too small to yield precise
+    effect estimates, computational methods for building scores were inadequate, and
+    large validation datasets were unavailable, leaving the score's discriminative
+    capacity too low to isolate a high-risk tail.
   span: s:005
-- approach: Rare monogenic mutation screening for clinically actionable high-penetrance variants
+- approach: Rare monogenic mutation screening for clinically actionable high-penetrance
+    variants
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Rare monogenic mutations such as familial hypercholesterolemia affect only about 0.4%
-    of the population and confer up to 3-fold CAD risk, but the vast majority of disease occurs in people
-    without such mutations, making monogenic screening fundamentally unable to capture the polygenic burden
-    driving most cases.
+  why_it_failed: Rare monogenic mutations such as familial hypercholesterolemia affect
+    only about 0.4% of the population and confer up to 3-fold CAD risk, but the vast
+    majority of disease occurs in people without such mutations, making monogenic
+    screening fundamentally unable to capture the polygenic burden driving most cases.
   span: s:003
 operator_interface:
   requires:
-  - A large discovery sample providing per-variant effect-size estimates with quantifiable standard errors
-    (GWAS-scale N >> number of variants)
-  - A reference panel capturing pairwise correlation (LD) structure among variants to enable shrinkage
-  - An independent validation cohort of sufficient size to select tuning parameters without overfitting
-  - Additive genotype encoding (dosage ∈ {0,1,2}) with known allele frequencies in both discovery and
-    target populations
+  - A large discovery sample providing per-variant effect-size estimates with quantifiable
+    standard errors (GWAS-scale N >> number of variants)
+  - A reference panel capturing pairwise correlation (LD) structure among variants
+    to enable shrinkage
+  - An independent validation cohort of sufficient size to select tuning parameters
+    without overfitting
+  - Additive genotype encoding (dosage ∈ {0,1,2}) with known allele frequencies in
+    both discovery and target populations
   produces:
-  - A continuous risk score whose right tail identifies a subpopulation with odds ratios comparable to
-    rare high-penetrance variants, at a prevalence orders of magnitude higher
-  - Calibrated AUC stable across independent test cohorts when discovery and test populations share ancestry
+  - A continuous risk score whose right tail identifies a subpopulation with odds
+    ratios comparable to rare high-penetrance variants, at a prevalence orders of
+    magnitude higher
+  - Calibrated AUC stable across independent test cohorts when discovery and test
+    populations share ancestry
   conflicts_with:
-  - Target population ancestry differs substantially from discovery population (allele frequencies, LD
-    patterns, and effect sizes diverge)
-  - Discovery sample size is insufficient for stable effect-size estimation (per-variant noise dominates
-    the linear combination)
-  - Disease architecture is dominated by rare large-effect variants rather than polygenic burden (linear
-    additive model underfits)
+  - Target population ancestry differs substantially from discovery population (allele
+    frequencies, LD patterns, and effect sizes diverge)
+  - Discovery sample size is insufficient for stable effect-size estimation (per-variant
+    noise dominates the linear combination)
+  - Disease architecture is dominated by rare large-effect variants rather than polygenic
+    burden (linear additive model underfits)
 operator_card:
   operator_class: empirical_bayes_shrinkage
-  abstract_form: 'Aggregate a large number of noisy, weakly informative per-feature effect estimates into
-    a single linear score by applying empirical-Bayes shrinkage (with a sparsity hyperparameter controlling
-    the fraction of truly causal features) under a known feature-correlation structure, then threshold
-    the score distribution to isolate a high-risk tail.
+  abstract_form: 'Aggregate a large number of noisy, weakly informative per-feature
+    effect estimates into a single linear score by applying empirical-Bayes shrinkage
+    (with a sparsity hyperparameter controlling the fraction of truly causal features)
+    under a known feature-correlation structure, then threshold the score distribution
+    to isolate a high-risk tail.
 
     '
-  before_state: 'A high-dimensional feature space (millions of correlated variables) where each variable
-    carries a noisy, individually sub-threshold effect-size estimate from a large-sample discovery study,
-    and the target population''s feature matrix is available but unlabeled.
+  before_state: 'A high-dimensional feature space (millions of correlated variables)
+    where each variable carries a noisy, individually sub-threshold effect-size estimate
+    from a large-sample discovery study, and the target population''s feature matrix
+    is available but unlabeled.
 
     '
-  obstacle: 'Individual effect-size estimates are too noisy to be useful in isolation (low signal-to-noise
-    per feature), and features are correlated (linkage disequilibrium), so naive selection or unregularized
-    summation amplifies noise and produces a score with insufficient discriminative power to isolate a
-    clinically actionable tail.
+  obstacle: 'Individual effect-size estimates are too noisy to be useful in isolation
+    (low signal-to-noise per feature), and features are correlated (linkage disequilibrium),
+    so naive selection or unregularized summation amplifies noise and produces a score
+    with insufficient discriminative power to isolate a clinically actionable tail.
 
     '
-  transformation: '(1) Apply empirical-Bayes shrinkage to all per-feature effect estimates using a Gaussian
-    prior with a sparsity parameter ρ (fraction of causal features) and the empirical feature-correlation
-    matrix, yielding posterior-mean weights. (2) Compute a linear score as the dot product of each individual''s
-    feature vector with the posterior-mean weight vector. (3) Select the best-performing score configuration
-    by maximizing AUC on an independent validation set. (4) Threshold the score distribution to identify
-    a tail subpopulation whose aggregate risk rivals that of rare high-penetrance factors.
+  transformation: '(1) Apply empirical-Bayes shrinkage to all per-feature effect estimates
+    using a Gaussian prior with a sparsity parameter ρ (fraction of causal features)
+    and the empirical feature-correlation matrix, yielding posterior-mean weights.
+    (2) Compute a linear score as the dot product of each individual''s feature vector
+    with the posterior-mean weight vector. (3) Select the best-performing score configuration
+    by maximizing AUC on an independent validation set. (4) Threshold the score distribution
+    to identify a tail subpopulation whose aggregate risk rivals that of rare high-penetrance
+    factors.
 
     '
-  invariant_exploited: 'Additivity of log-odds effects: the combined log-odds of disease is the sum of
-    per-variant log-odds contributions, so a linear score is the sufficient statistic for risk under the
-    additive model. The central limit theorem ensures the score distribution is approximately Gaussian
-    in large populations, making tail quantiles well-calibrated.
+  invariant_exploited: 'Additivity of log-odds effects: the combined log-odds of disease
+    is the sum of per-variant log-odds contributions, so a linear score is the sufficient
+    statistic for risk under the additive model. The central limit theorem ensures
+    the score distribution is approximately Gaussian in large populations, making
+    tail quantiles well-calibrated.
 
     '
-  cost_paid: 'Requires discovery GWAS with tens of thousands of cases (to reduce per-variant noise below
-    the shrinkage threshold); requires a reference LD panel matched to the target population; requires
-    a held-out validation cohort for tuning-parameter selection; predictive accuracy degrades sharply
-    under ancestry mismatch between discovery and target populations; the linear additive model cannot
-    capture epistatic or pathway-level interactions.
+  cost_paid: 'Requires discovery GWAS with tens of thousands of cases (to reduce per-variant
+    noise below the shrinkage threshold); requires a reference LD panel matched to
+    the target population; requires a held-out validation cohort for tuning-parameter
+    selection; predictive accuracy degrades sharply under ancestry mismatch between
+    discovery and target populations; the linear additive model cannot capture epistatic
+    or pathway-level interactions.
 
     '
   preconditions:
-  - Discovery sample size large enough that per-variant effect estimates have standard errors small relative
-    to true effects (N_cases × N_controls >> number of variants)
-  - Feature-correlation (LD) reference panel available and representative of the target population
-  - Independent validation cohort available for hyperparameter selection (ρ tuning) without circularity
-  - Disease has a predominantly additive polygenic architecture (not dominated by rare monogenic or strongly
-    epistatic effects)
+  - Discovery sample size large enough that per-variant effect estimates have standard
+    errors small relative to true effects (N_cases × N_controls >> number of variants)
+  - Feature-correlation (LD) reference panel available and representative of the target
+    population
+  - Independent validation cohort available for hyperparameter selection (ρ tuning)
+    without circularity
+  - Disease has a predominantly additive polygenic architecture (not dominated by
+    rare monogenic or strongly epistatic effects)
   failure_modes:
-  - Ancestry mismatch between discovery and target populations causes allele-frequency and LD divergence,
-    collapsing predictive AUC
-  - Discovery sample too small: shrinkage cannot recover signal from noise, and the score's AUC approaches
-      0.5
-  - Non-additive (epistatic) genetic architecture: the linear score systematically underestimates risk
-      for individuals with interacting variant combinations
-  - Overfitting of ρ or variant-selection thresholds to the validation set when the validation cohort
-    is too small relative to the number of candidate scores
+  - Ancestry mismatch between discovery and target populations causes allele-frequency
+    and LD divergence, collapsing predictive AUC
+  - Discovery sample too small: shrinkage cannot recover signal from noise, and the
+      score's AUC approaches 0.5
+  - Non-additive (epistatic) genetic architecture: the linear score systematically
+      underestimates risk for individuals with interacting variant combinations
+  - Overfitting of ρ or variant-selection thresholds to the validation set when the
+    validation cohort is too small relative to the number of candidate scores
 sources:
 - id: PMC-6128408
-  title: Genome-wide polygenic scores for common diseases identify individuals with risk equivalent to
-    monogenic mutations
+  title: Genome-wide polygenic scores for common diseases identify individuals with
+    risk equivalent to monogenic mutations
   url: https://doi.org/10.1038/s41588-018-0183-z
 solves:
 - P-genome-wide-polygenic-scores-for-common-diseases-identif
@@ -187,6 +206,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

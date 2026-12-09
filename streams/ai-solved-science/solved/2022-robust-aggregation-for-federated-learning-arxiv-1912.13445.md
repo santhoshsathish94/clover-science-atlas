@@ -12,129 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3a126e17461d9334027562fe0631d440c16f014d1dfedb6f7461f3f2996851ab
-one_sentence_insight: Replacing the arithmetic mean with an iteratively approximated geometric median
-  makes federated learning robust to corrupted device updates at only 1–3× communication cost.
-the_trick: The geometric median — a robust multidimensional median — is approximated as a sequence of
-  weighted averages computed through a standard secure-average oracle, with weights adaptively updated
-  each round based on distances to the current iterate. This reduces a non-linear robust aggregation to
-  repeated linear operations that existing privacy-preserving infrastructure can already handle, keeping
-  communication overhead to just 1–3× the non-robust baseline.
-counterfactual: Without the iterative secure aggregate decomposition, any robust aggregation rule is inherently
-  non-linear in the device vectors, and implementing non-linear functions under secret-sharing-based secure
-  computation costs Ω(md log m) communication, which is impractical at scale. Byzantine-robust methods
-  from distributed optimization also fail because they assume faithful protocol participation, which adversarial
+one_sentence_insight: Replacing the arithmetic mean with an iteratively approximated
+  geometric median makes federated learning robust to corrupted device updates at
+  only 1–3× communication cost.
+the_trick: The geometric median — a robust multidimensional median — is approximated
+  as a sequence of weighted averages computed through a standard secure-average oracle,
+  with weights adaptively updated each round based on distances to the current iterate.
+  This reduces a non-linear robust aggregation to repeated linear operations that
+  existing privacy-preserving infrastructure can already handle, keeping communication
+  overhead to just 1–3× the non-robust baseline.
+counterfactual: Without the iterative secure aggregate decomposition, any robust aggregation
+  rule is inherently non-linear in the device vectors, and implementing non-linear
+  functions under secret-sharing-based secure computation costs Ω(md log m) communication,
+  which is impractical at scale. Byzantine-robust methods from distributed optimization
+  also fail because they assume faithful protocol participation, which adversarial
   devices violate.
 enabling_conditions:
-- A secure-average oracle (linear aggregation under secret sharing) is available as a primitive.
-- The geometric median can be approximated to sufficient accuracy in a small number of rounds (1–3×).
-- Honest device data distributions fall within a bounded family D, limiting heterogeneity variance.
-- Weight ratios in each iterative round are capped at s ∈ (0,1) to preserve information-theoretic privacy.
+- A secure-average oracle (linear aggregation under secret sharing) is available as
+  a primitive.
+- The geometric median can be approximated to sufficient accuracy in a small number
+  of rounds (1–3×).
+- Honest device data distributions fall within a bounded family D, limiting heterogeneity
+  variance.
+- Weight ratios in each iterative round are capped at s ∈ (0,1) to preserve information-theoretic
+  privacy.
 problem_structure:
-  objects: Device model-update vectors w_1, …, w_m ∈ R^d, a server aggregate, a family D of allowed data
-    distributions, and a geometric median computed over the update vectors.
-  unknown: A robust aggregation function that maps m device vectors to a single global update, simultaneously
-    resistant to up to half the devices being corrupted.
-  constraints: Aggregation must be a non-linear function of inputs (linear functions have breakdown point
-    0). It must be implementable via a secure-average oracle (linear operations under secret sharing).
-    Weight ratios β_i / Σβ_j must be bounded by s ∈ (0,1) for privacy. Honest-device heterogeneity must
-    be bounded within family D.
-  objective: Minimize the influence of corrupted updates on the global model while maintaining convergence
-    guarantees for least-squares estimation of additive models, subject to communication and privacy constraints.
-  regime: Finite number of devices m with high-dimensional updates d; corruption fraction ρ up to 0.5;
-    bounded heterogeneity variance σ²; communication rounds R proportional to 1–3× baseline.
-  invariants: The breakdown point of the geometric median remains at 0.5 regardless of corruption fraction.
-    The weight-ratio privacy bound s is maintained across all iterative rounds. Convergence error lower
-    bound scales as Ω(σ² max{ρ², d/m}).
+  objects: Device model-update vectors w_1, …, w_m ∈ R^d, a server aggregate, a family
+    D of allowed data distributions, and a geometric median computed over the update
+    vectors.
+  unknown: A robust aggregation function that maps m device vectors to a single global
+    update, simultaneously resistant to up to half the devices being corrupted.
+  constraints: Aggregation must be a non-linear function of inputs (linear functions
+    have breakdown point 0). It must be implementable via a secure-average oracle
+    (linear operations under secret sharing). Weight ratios β_i / Σβ_j must be bounded
+    by s ∈ (0,1) for privacy. Honest-device heterogeneity must be bounded within family
+    D.
+  objective: Minimize the influence of corrupted updates on the global model while
+    maintaining convergence guarantees for least-squares estimation of additive models,
+    subject to communication and privacy constraints.
+  regime: Finite number of devices m with high-dimensional updates d; corruption fraction
+    ρ up to 0.5; bounded heterogeneity variance σ²; communication rounds R proportional
+    to 1–3× baseline.
+  invariants: The breakdown point of the geometric median remains at 0.5 regardless
+    of corruption fraction. The weight-ratio privacy bound s is maintained across
+    all iterative rounds. Convergence error lower bound scales as Ω(σ² max{ρ², d/m}).
 failed_attempts:
 - approach: Weighted arithmetic mean (FedAvg) as the aggregation rule
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The arithmetic mean is a linear function of device vectors with a breakdown point of
-    0, meaning even a single corrupted update can arbitrarily shift the aggregate, making it fundamentally
-    non-robust.
+  why_it_failed: The arithmetic mean is a linear function of device vectors with a
+    breakdown point of 0, meaning even a single corrupted update can arbitrarily shift
+    the aggregate, making it fundamentally non-robust.
   span: s:027
-- approach: Direct implementation of non-linear robust aggregation under secure multi-party computation
+- approach: Direct implementation of non-linear robust aggregation under secure multi-party
+    computation
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Secret-sharing-based secure computation primitives are communication-efficient only for
-    linear functions; implementing a non-linear robust aggregate inflates communication from O(m log m)
-    to Ω(md log m), which is impractical for large-scale federated systems.
+  why_it_failed: Secret-sharing-based secure computation primitives are communication-efficient
+    only for linear functions; implementing a non-linear robust aggregate inflates
+    communication from O(m log m) to Ω(md log m), which is impractical for large-scale
+    federated systems.
   span: s:034
 - approach: Byzantine-robust methods from distributed optimization literature
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: These methods assume faithful participation of all devices in the protocol, but secure
-    multi-party computation protocols in the federated setting require such participation, which adversarial
-    Byzantine devices violate by design.
+  why_it_failed: These methods assume faithful participation of all devices in the
+    protocol, but secure multi-party computation protocols in the federated setting
+    require such participation, which adversarial Byzantine devices violate by design.
   span: s:014
 operator_interface:
   requires:
   - Device updates live in a shared vector space where Euclidean distance is meaningful
-  - A secure-average oracle (or equivalent linear-aggregation primitive) is available at the server
+  - A secure-average oracle (or equivalent linear-aggregation primitive) is available
+    at the server
   - Honest-device update distributions are bounded within a known family D
   - Corrupted fraction ρ < 1/2 of total devices
   produces:
-  - A robust aggregate vector whose distance to the honest centroid is bounded independent of outlier
-    magnitude
+  - A robust aggregate vector whose distance to the honest centroid is bounded independent
+    of outlier magnitude
   - Communication overhead of R× a single secure-average call (R ≈ 1–3 empirically)
   - Information-theoretic privacy guarantee via weight-ratio bound β_i / Σβ_j ≤ s
   conflicts_with:
-  - Byzantine adversaries that deviate from protocol during iterative secure-aggregation rounds
-  - Unbounded data heterogeneity among honest devices (variance σ² inflates error lower bound)
-  - Settings requiring exact (non-iterative) aggregation in a single communication round
+  - Byzantine adversaries that deviate from protocol during iterative secure-aggregation
+    rounds
+  - Unbounded data heterogeneity among honest devices (variance σ² inflates error
+    lower bound)
+  - Settings requiring exact (non-iterative) aggregation in a single communication
+    round
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Replace a linear aggregation functional (arithmetic mean) with the minimizer of a sum-of-distances
+  abstract_form: 'Replace a linear aggregation functional (arithmetic mean) with the
+    minimizer of a sum-of-distances
 
-    energy, then approximate that minimizer as a finite sequence of reweighted linear aggregates computed
+    energy, then approximate that minimizer as a finite sequence of reweighted linear
+    aggregates computed
 
     through an existing linear oracle, with weights adaptively updated across rounds.
 
     '
-  before_state: 'A set of m vectors in R^d, aggregated by a weighted arithmetic mean whose breakdown point
-    is zero,
+  before_state: 'A set of m vectors in R^d, aggregated by a weighted arithmetic mean
+    whose breakdown point is zero,
 
-    so any single outlier arbitrarily shifts the result. A secure linear-aggregation oracle is available,
+    so any single outlier arbitrarily shifts the result. A secure linear-aggregation
+    oracle is available,
 
-    but no secure nonlinear-aggregation primitive exists at practical communication cost.
+    but no secure nonlinear-aggregation primitive exists at practical communication
+    cost.
 
     '
-  obstacle: 'Robust aggregation requires a nonlinear function of the inputs, yet the available privacy-preserving
+  obstacle: 'Robust aggregation requires a nonlinear function of the inputs, yet the
+    available privacy-preserving
 
-    primitive (secure multi-party computation via secret sharing) is communication-efficient only for
+    primitive (secure multi-party computation via secret sharing) is communication-efficient
+    only for
 
-    linear functions. Directly implementing a nonlinear robust aggregate inflates communication from
+    linear functions. Directly implementing a nonlinear robust aggregate inflates
+    communication from
 
     O(m log m) to Ω(md log m), which is impractical at scale.
 
     '
-  transformation: 'Decompose the geometric-median minimization (min_v Σ_i ||v − w_i||) into R rounds of
-    weighted
+  transformation: 'Decompose the geometric-median minimization (min_v Σ_i ||v − w_i||)
+    into R rounds of weighted
 
-    linear averages via an alternating-minimization / Weiszfeld-style iteration: at each round r,
+    linear averages via an alternating-minimization / Weiszfeld-style iteration: at
+    each round r,
 
-    compute Σ_i β_i^{(r)} w_i / Σ_i β_i^{(r)} through the existing secure-average oracle, where
+    compute Σ_i β_i^{(r)} w_i / Σ_i β_i^{(r)} through the existing secure-average
+    oracle, where
 
-    β_i^{(r)} = 1 / ||v^{(r)} − w_i||, then update v^{(r+1)} from the result. Enforce a weight-ratio
+    β_i^{(r)} = 1 / ||v^{(r)} − w_i||, then update v^{(r+1)} from the result. Enforce
+    a weight-ratio
 
     cap β_i / Σ_j β_j ≤ s to preserve privacy.
 
     '
-  invariant_exploited: 'The geometric median (L1 spatial median) has a high breakdown point (up to 1/2
-    of inputs corrupted)
+  invariant_exploited: 'The geometric median (L1 spatial median) has a high breakdown
+    point (up to 1/2 of inputs corrupted)
 
-    because the sum-of-distances objective grows sub-linearly in the number of outliers relative to
+    because the sum-of-distances objective grows sub-linearly in the number of outliers
+    relative to
 
-    honest inputs, making the minimizer insensitive to bounded-fraction perturbations. The Weiszfeld
+    honest inputs, making the minimizer insensitive to bounded-fraction perturbations.
+    The Weiszfeld
 
-    fixed-point iteration expresses this minimizer as a sequence of distance-weighted linear averages,
+    fixed-point iteration expresses this minimizer as a sequence of distance-weighted
+    linear averages,
 
     reducing a nonlinear optimization to repeated calls on a linear oracle.
 
     '
-  cost_paid: 'R-fold communication overhead relative to a single secure-average call (R ≈ 1–3 empirically);
+  cost_paid: 'R-fold communication overhead relative to a single secure-average call
+    (R ≈ 1–3 empirically);
 
-    convergence guarantee holds only for least-squares additive models with bounded heterogeneity;
+    convergence guarantee holds only for least-squares additive models with bounded
+    heterogeneity;
 
     error lower bound Ω(σ² max{ρ², d/m}) increases with data heterogeneity σ².
 
@@ -145,9 +177,10 @@ operator_card:
   - A secure linear-aggregation (weighted-average) oracle is available
   - Device updates are real-valued vectors in a shared Euclidean space
   failure_modes:
-  - Byzantine adversaries that deviate from the protocol during iterative rounds break the secure-aggregation
-    assumption
-  - Unbounded heterogeneity among honest devices inflates variance σ², degrading the convergence bound
+  - Byzantine adversaries that deviate from the protocol during iterative rounds break
+    the secure-aggregation assumption
+  - Unbounded heterogeneity among honest devices inflates variance σ², degrading the
+    convergence bound
   - If ρ ≥ 1/2, the geometric median itself becomes non-robust and the method fails
   - Single-round communication constraint precludes the R-round iterative approximation
 sources:
@@ -195,6 +228,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

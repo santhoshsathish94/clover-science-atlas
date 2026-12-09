@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-2712876
 kind: solved_problem
-title: Computationally Guided Photothermal Tumor Therapy Using Long-Circulating Gold Nanorod Antennas
+title: Computationally Guided Photothermal Tumor Therapy Using Long-Circulating Gold
+  Nanorod Antennas
 year: 2009
 streams:
 - engineering
@@ -12,160 +13,180 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 57de1354ec7ec90ea1a2d41d61ffe416e6229409786216f86d965f3f03a7aa8a
-one_sentence_insight: PEG-coated gold nanorods that circulate for 17 hours, accumulate in tumors, and
-  are irradiated under computationally optimized laser protocols completely ablate tumors with no regrowth.
-the_trick: Replace cytotoxic CTAB-stabilized gold nanorods with 5-kDa methyl-PEG-thiol coatings that survive
-  1,000+ hours in serum, yielding a 17-hour blood half-life and ~7% ID/g passive tumor accumulation. Then
-  fuse X-ray CT biodistribution maps of nanorod concentration inside each tumor with a finite-element
-  Pennes bioheat solver to predict the exact internal temperature field during 810 nm irradiation, tuning
-  beam intensity, duration, and geometry computationally before any animal is treated.
-counterfactual: Without the computational irradiation-planning step, clinicians would rely on trial-and-error
-  surface thermography alone, risking either collateral thermal damage to healthy tissue or incomplete
-  ablation at tumor margins—the exact failure mode that limited conventional thermal therapies like radiofrequency
-  ablation and focused ultrasound.
+one_sentence_insight: PEG-coated gold nanorods that circulate for 17 hours, accumulate
+  in tumors, and are irradiated under computationally optimized laser protocols completely
+  ablate tumors with no regrowth.
+the_trick: Replace cytotoxic CTAB-stabilized gold nanorods with 5-kDa methyl-PEG-thiol
+  coatings that survive 1,000+ hours in serum, yielding a 17-hour blood half-life
+  and ~7% ID/g passive tumor accumulation. Then fuse X-ray CT biodistribution maps
+  of nanorod concentration inside each tumor with a finite-element Pennes bioheat
+  solver to predict the exact internal temperature field during 810 nm irradiation,
+  tuning beam intensity, duration, and geometry computationally before any animal
+  is treated.
+counterfactual: Without the computational irradiation-planning step, clinicians would
+  rely on trial-and-error surface thermography alone, risking either collateral thermal
+  damage to healthy tissue or incomplete ablation at tumor margins—the exact failure
+  mode that limited conventional thermal therapies like radiofrequency ablation and
+  focused ultrasound.
 enabling_conditions:
-- PEG-thiol ligand exchange that renders gold nanorods colloidally stable in 10% human serum for >1,000
-  hours with minimal plasmon spectral shift
-- Longitudinal plasmon resonance of gold nanorods tunable to 810 nm, matching the near-infrared optical
-  window where tissue absorption and scattering are minimal
-- Gold nanorods provide ~2-fold amplified X-ray contrast per mole versus clinical iodine standards, enabling
-  CT-based 3D biodistribution mapping of nanorod concentration inside tumors
-- Finite-element Pennes bioheat equation solver that incorporates temperature-dependent optical absorption,
-  perfusive thermal flux, and CT-derived tumor geometry
-- Enhanced permeability and retention effect in tumor vasculature enabling passive nanorod accumulation
-  at ~7% ID/g without active targeting ligands
+- PEG-thiol ligand exchange that renders gold nanorods colloidally stable in 10% human
+  serum for >1,000 hours with minimal plasmon spectral shift
+- Longitudinal plasmon resonance of gold nanorods tunable to 810 nm, matching the
+  near-infrared optical window where tissue absorption and scattering are minimal
+- Gold nanorods provide ~2-fold amplified X-ray contrast per mole versus clinical
+  iodine standards, enabling CT-based 3D biodistribution mapping of nanorod concentration
+  inside tumors
+- Finite-element Pennes bioheat equation solver that incorporates temperature-dependent
+  optical absorption, perfusive thermal flux, and CT-derived tumor geometry
+- Enhanced permeability and retention effect in tumor vasculature enabling passive
+  nanorod accumulation at ~7% ID/g without active targeting ligands
 problem_structure:
-  objects: Gold nanorod nanoantennas (geometry, plasmon resonance, surface coating), tumor tissue volume
-    (3D geometry from CT), near-infrared laser beam (wavelength, intensity, duration), and surrounding
-    healthy tissue compartments.
-  unknown: The optimal irradiation protocol (wavelength, power density, exposure duration, beam geometry)
-    that raises tumor interior above 70°C while keeping healthy tissue below thermal damage thresholds,
-    given the spatial nanorod concentration map inside each tumor.
-  constraints: Nanorods must remain colloidally stable in physiological saline and serum (no aggregation
-    or ligand desorption). Nanorod plasmon resonance must overlap the 810 nm laser wavelength. Tumor geometry
-    is patient-specific and must be captured in 3D. Blood circulation half-life bounds the time window
-    for passive accumulation.
-  objective: Maximize tumor interior temperature above the protein-denaturation threshold (~70°C) while
-    minimizing thermal dose to surrounding healthy tissue, subject to the actual spatial distribution
-    of nanorods measured by X-ray CT.
-  regime: Millimeter-to-centimeter tumor volumes in small-animal models, with nanorod concentrations in
-    the 0–100 μg Au/mL range, irradiation powers of 1–5 W/cm², and exposure times of 1–10 minutes—conditions
-    where radiative heating dominates over conductive dissipation within the tumor core.
-  invariants: Total gold mass injected is fixed at 20 mg Au/kg. The longitudinal plasmon resonance wavelength
-    of each nanorod is conserved in serum for the full circulation window. The Pennes bioheat equation
-    conserves energy across all tissue compartments (absorbed optical energy minus conducted, perfused,
-    and surface-flux losses).
+  objects: Gold nanorod nanoantennas (geometry, plasmon resonance, surface coating),
+    tumor tissue volume (3D geometry from CT), near-infrared laser beam (wavelength,
+    intensity, duration), and surrounding healthy tissue compartments.
+  unknown: The optimal irradiation protocol (wavelength, power density, exposure duration,
+    beam geometry) that raises tumor interior above 70°C while keeping healthy tissue
+    below thermal damage thresholds, given the spatial nanorod concentration map inside
+    each tumor.
+  constraints: Nanorods must remain colloidally stable in physiological saline and
+    serum (no aggregation or ligand desorption). Nanorod plasmon resonance must overlap
+    the 810 nm laser wavelength. Tumor geometry is patient-specific and must be captured
+    in 3D. Blood circulation half-life bounds the time window for passive accumulation.
+  objective: Maximize tumor interior temperature above the protein-denaturation threshold
+    (~70°C) while minimizing thermal dose to surrounding healthy tissue, subject to
+    the actual spatial distribution of nanorods measured by X-ray CT.
+  regime: Millimeter-to-centimeter tumor volumes in small-animal models, with nanorod
+    concentrations in the 0–100 μg Au/mL range, irradiation powers of 1–5 W/cm², and
+    exposure times of 1–10 minutes—conditions where radiative heating dominates over
+    conductive dissipation within the tumor core.
+  invariants: Total gold mass injected is fixed at 20 mg Au/kg. The longitudinal plasmon
+    resonance wavelength of each nanorod is conserved in serum for the full circulation
+    window. The Pennes bioheat equation conserves energy across all tissue compartments
+    (absorbed optical energy minus conducted, perfused, and surface-flux losses).
 failed_attempts:
 - approach: CTAB-coated gold nanorods for in vivo photothermal therapy
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: CTAB-coated nanorods precipitated and aggregated within minutes in 0.15 mol/L NaCl or
-    10% human serum, making them colloidal unstable and cytotoxic in any physiological environment, so
-    they could never reach tumors systemically.
+  why_it_failed: CTAB-coated nanorods precipitated and aggregated within minutes in
+    0.15 mol/L NaCl or 10% human serum, making them colloidal unstable and cytotoxic
+    in any physiological environment, so they could never reach tumors systemically.
   span: s:016
 - approach: Gold nanoshells as the prior photothermal benchmark
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Gold nanoshells had a 490 nm FWHM plasmon resonance and generated heat more than 6 times
-    more slowly per gram of gold than PEG-coated nanorods, requiring far more gold mass to achieve the
-    same heating rate and achieving only ~55% complete tumor resorption.
+  why_it_failed: Gold nanoshells had a 490 nm FWHM plasmon resonance and generated
+    heat more than 6 times more slowly per gram of gold than PEG-coated nanorods,
+    requiring far more gold mass to achieve the same heating rate and achieving only
+    ~55% complete tumor resorption.
   span: s:018
 - approach: Prior PEG-nanorod formulations with short circulation half-life
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: A prior PEG-nanorod formulation exhibited only a 30-minute blood half-life and was never
-    tested for passive tumor targeting or photothermal heating, falling far short of the ~17-hour circulation
-    window needed for EPR-mediated accumulation.
+  why_it_failed: A prior PEG-nanorod formulation exhibited only a 30-minute blood
+    half-life and was never tested for passive tumor targeting or photothermal heating,
+    falling far short of the ~17-hour circulation window needed for EPR-mediated accumulation.
   span: s:029
 - approach: Trial-and-error surface thermography for irradiation protocol design
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No prior work had used quantitative computational modeling to predict the internal temperature
-    field of plasmonic nanomaterial irradiation in vivo, leaving clinicians to rely on surface temperature
-    measurements that cannot reveal subsurface tumor-core temperatures or margin coverage.
+  why_it_failed: No prior work had used quantitative computational modeling to predict
+    the internal temperature field of plasmonic nanomaterial irradiation in vivo,
+    leaving clinicians to rely on surface temperature measurements that cannot reveal
+    subsurface tumor-core temperatures or margin coverage.
   span: s:030
 operator_interface:
   requires:
-  - A nanomaterial with a tunable resonance peak matching the available external energy source wavelength
-  - A biocompatible surface coating that prevents aggregation in the target physiological medium
-  - Quantitative 3D imaging of the material's spatial distribution within the target volume
-  - A validated finite-element heat transport model parameterized for the target geometry and material
-    optical properties
+  - A nanomaterial with a tunable resonance peak matching the available external energy
+    source wavelength
+  - A biocompatible surface coating that prevents aggregation in the target physiological
+    medium
+  - Quantitative 3D imaging of the material's spatial distribution within the target
+    volume
+  - A validated finite-element heat transport model parameterized for the target geometry
+    and material optical properties
   produces:
-  - A computationally optimized external energy delivery protocol (wavelength, intensity, duration, geometry)
-    that achieves complete ablation of the target volume while sparing surrounding tissue
+  - A computationally optimized external energy delivery protocol (wavelength, intensity,
+    duration, geometry) that achieves complete ablation of the target volume while
+    sparing surrounding tissue
   - A validated predicted temperature field matching empirical thermographic measurements
   conflicts_with:
-  - Target volumes lacking leaky vasculature or with dense stroma that prevent passive material accumulation
+  - Target volumes lacking leaky vasculature or with dense stroma that prevent passive
+    material accumulation
   - Geometries too complex for the assumed ellipsoidal mesh parameterization
-  - Circulation half-life too short relative to the time required for sufficient passive accumulation
-    at the target site
+  - Circulation half-life too short relative to the time required for sufficient passive
+    accumulation at the target site
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a spatially heterogeneous energy-delivery optimization problem to a computationally
-    solvable finite-element PDE system by replacing trial-and-error empirical tuning with a quantitative
-    model that maps measured 3D material distribution geometry to predicted temperature fields under variable
-    external energy protocols.
+  abstract_form: 'Reduce a spatially heterogeneous energy-delivery optimization problem
+    to a computationally solvable finite-element PDE system by replacing trial-and-error
+    empirical tuning with a quantitative model that maps measured 3D material distribution
+    geometry to predicted temperature fields under variable external energy protocols.
 
     '
-  before_state: 'A heterogeneous target volume containing a spatially distributed absorptive material,
-    an external energy source with tunable parameters (wavelength, intensity, duration, beam geometry),
-    and surrounding medium with different thermal and optical properties. No principled method exists
-    to predict the resulting spatial temperature field or to optimize the energy protocol to achieve uniform
-    ablation of the target while sparing adjacent compartments.
+  before_state: 'A heterogeneous target volume containing a spatially distributed
+    absorptive material, an external energy source with tunable parameters (wavelength,
+    intensity, duration, beam geometry), and surrounding medium with different thermal
+    and optical properties. No principled method exists to predict the resulting spatial
+    temperature field or to optimize the energy protocol to achieve uniform ablation
+    of the target while sparing adjacent compartments.
 
     '
-  obstacle: 'The energy delivery problem is spatially heterogeneous and geometrically complex: the absorber
-    distribution is irregular, the surrounding medium has temperature-dependent optical and perfusive
-    properties, and the external energy couples nonlinearly to the internal geometry. Without a quantitative
-    forward model, optimization reduces to trial-and-error surface thermography, risking either collateral
-    damage or incomplete ablation at margins.
+  obstacle: 'The energy delivery problem is spatially heterogeneous and geometrically
+    complex: the absorber distribution is irregular, the surrounding medium has temperature-dependent
+    optical and perfusive properties, and the external energy couples nonlinearly
+    to the internal geometry. Without a quantitative forward model, optimization reduces
+    to trial-and-error surface thermography, risking either collateral damage or incomplete
+    ablation at margins.
 
     '
-  transformation: '(1) Acquire quantitative 3D maps of absorber distribution within the target via a contrast
-    imaging modality matched to the material. (2) Construct a finite-element mesh encoding the 3D geometry
-    of target, surrounding compartments, and absorber distribution. (3) Solve a temperature-dependent
-    bioheat PDE (diffusive flux + perfusive flux + surface flux + external source term) to predict the
-    full internal temperature field for any candidate energy protocol. (4) Select the protocol (wavelength,
-    intensity, duration) that maximizes target-ablation temperature while constraining surrounding-tissue
-    temperature below damage threshold.
+  transformation: '(1) Acquire quantitative 3D maps of absorber distribution within
+    the target via a contrast imaging modality matched to the material. (2) Construct
+    a finite-element mesh encoding the 3D geometry of target, surrounding compartments,
+    and absorber distribution. (3) Solve a temperature-dependent bioheat PDE (diffusive
+    flux + perfusive flux + surface flux + external source term) to predict the full
+    internal temperature field for any candidate energy protocol. (4) Select the protocol
+    (wavelength, intensity, duration) that maximizes target-ablation temperature while
+    constraining surrounding-tissue temperature below damage threshold.
 
     '
-  invariant_exploited: 'The absorber''s resonance peak is spectrally narrow and stable under external
-    irradiation conditions (spectral invariance under thermal load), and the absorber concentration per
-    unit volume is spatially resolvable by an independent imaging modality, allowing the optical absorption
-    coefficient to be treated as a known spatial field rather than an unknown.
+  invariant_exploited: 'The absorber''s resonance peak is spectrally narrow and stable
+    under external irradiation conditions (spectral invariance under thermal load),
+    and the absorber concentration per unit volume is spatially resolvable by an independent
+    imaging modality, allowing the optical absorption coefficient to be treated as
+    a known spatial field rather than an unknown.
 
     '
-  cost_paid: 'Requires a dedicated high-Z or high-contrast imaging modality to map absorber distribution
-    in 3D before treatment; requires finite-element mesh generation and PDE solving (computationally nontrivial
-    for arbitrary geometries); assumes ellipsoidal or mesh-compatible target shapes; requires temperature-dependent
-    material property data that may not generalize across tissue types.
+  cost_paid: 'Requires a dedicated high-Z or high-contrast imaging modality to map
+    absorber distribution in 3D before treatment; requires finite-element mesh generation
+    and PDE solving (computationally nontrivial for arbitrary geometries); assumes
+    ellipsoidal or mesh-compatible target shapes; requires temperature-dependent material
+    property data that may not generalize across tissue types.
 
     '
   preconditions:
-  - The absorptive material must have a stable, tunable resonance peak matching available external energy
-    sources
-  - The material must circulate long enough and accumulate sufficiently at the target site via a known
-    targeting mechanism
-  - The material's spatial distribution within the target must be resolvable by a quantitative 3D imaging
-    modality
+  - The absorptive material must have a stable, tunable resonance peak matching available
+    external energy sources
+  - The material must circulate long enough and accumulate sufficiently at the target
+    site via a known targeting mechanism
+  - The material's spatial distribution within the target must be resolvable by a
+    quantitative 3D imaging modality
   - The target geometry must be compatible with finite-element meshing assumptions
-  - A validated PDE model of energy transport in the relevant medium must exist with known temperature-dependent
-    parameters
+  - A validated PDE model of energy transport in the relevant medium must exist with
+    known temperature-dependent parameters
   failure_modes:
-  - Target volume with insufficient passive accumulation (dense stroma, poor vasculature) yields absorber
-    concentration too low for ablation
-  - Highly irregular or branching target geometry exceeds the ellipsoidal mesh parameterization, degrading
-    model accuracy
-  - Absorber resonance shifts under physiological conditions (aggregation, protein binding), invalidating
-    the assumed optical absorption field
+  - Target volume with insufficient passive accumulation (dense stroma, poor vasculature)
+    yields absorber concentration too low for ablation
+  - Highly irregular or branching target geometry exceeds the ellipsoidal mesh parameterization,
+    degrading model accuracy
+  - Absorber resonance shifts under physiological conditions (aggregation, protein
+    binding), invalidating the assumed optical absorption field
   - Circulation half-life too short for sufficient accumulation before clearance
-  - Long-term biodistribution and toxicity of the absorptive material remain uncharacterized, limiting
-    translational applicability
+  - Long-term biodistribution and toxicity of the absorptive material remain uncharacterized,
+    limiting translational applicability
 sources:
 - id: PMC-2712876
-  title: Computationally Guided Photothermal Tumor Therapy Using Long-Circulating Gold Nanorod Antennas
+  title: Computationally Guided Photothermal Tumor Therapy Using Long-Circulating
+    Gold Nanorod Antennas
   url: https://doi.org/10.1158/0008-5472.can-08-4242
 solves:
 - P-computationally-guided-photothermal-tumor-therapy-using-
@@ -210,6 +231,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

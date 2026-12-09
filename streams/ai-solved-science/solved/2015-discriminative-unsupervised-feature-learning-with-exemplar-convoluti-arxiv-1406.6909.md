@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1406.6909
 kind: solved_problem
-title: Discriminative Unsupervised Feature Learning with Exemplar Convolutional Neural Networks
+title: Discriminative Unsupervised Feature Learning with Exemplar Convolutional Neural
+  Networks
 year: 2015
 streams:
 - ai-solved-science
@@ -12,129 +13,147 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2ecc6a4e43a368ea0cbc5ecce56a5fc77b47cc3fe9ef55f9427d6f5dbef99300
-one_sentence_insight: Training a CNN to discriminate artificially created surrogate classes from unlabeled
-  image patches yields powerful generic visual features without any human labels.
-the_trick: Sample N patches from unlabeled images and apply random transformations (rotation, scaling,
-  color shifts) to each, creating a "surrogate class" per patch. Train the CNN with standard softmax loss
-  to identify which surrogate class each transformed sample belongs to, which forces the network to learn
-  features invariant to those transformations while remaining discriminative across different patches.
-counterfactual: Without the transformation-based surrogate task, unsupervised feature learning must rely
-  on modeling the input distribution p(x) via generative approaches like denoising autoencoders, which
-  are difficult to stack into multiple CNN layers and tend to produce features less robust for downstream
-  discrimination tasks.
+one_sentence_insight: Training a CNN to discriminate artificially created surrogate
+  classes from unlabeled image patches yields powerful generic visual features without
+  any human labels.
+the_trick: Sample N patches from unlabeled images and apply random transformations
+  (rotation, scaling, color shifts) to each, creating a "surrogate class" per patch.
+  Train the CNN with standard softmax loss to identify which surrogate class each
+  transformed sample belongs to, which forces the network to learn features invariant
+  to those transformations while remaining discriminative across different patches.
+counterfactual: Without the transformation-based surrogate task, unsupervised feature
+  learning must rely on modeling the input distribution p(x) via generative approaches
+  like denoising autoencoders, which are difficult to stack into multiple CNN layers
+  and tend to produce features less robust for downstream discrimination tasks.
 enabling_conditions:
 - Large pool of unlabeled images available for sampling seed patches
-- A family of transformations chosen to preserve semantic content identity (translation, scaling, rotation,
-  contrast, color shifts)
-- Standard discriminative softmax loss and CNN architecture already available for the surrogate task
-- Sufficient number of surrogate classes to provide discriminative pressure without causing class collisions
+- A family of transformations chosen to preserve semantic content identity (translation,
+  scaling, rotation, contrast, color shifts)
+- Standard discriminative softmax loss and CNN architecture already available for
+  the surrogate task
+- Sufficient number of surrogate classes to provide discriminative pressure without
+  causing class collisions
 problem_structure:
-  objects: Unlabeled image patches x_i sampled from a corpus, a set of random transformations T_alpha
-    (translation, scaling, rotation, contrast, color shifts), a CNN feature extractor g(x), and a learned
-    weight matrix W for the final classification layer.
-  unknown: The feature representation map g(x) — the intermediate layer activations of a CNN — that are
-    both invariant to the chosen transformations and discriminative across different image content.
-  constraints: No labeled data available; transformations must not alter semantic identity of the patch;
-    number of surrogate classes N is bounded above to avoid sampling near-duplicate patches that make
-    discrimination impossible; features must be generic enough to transfer to downstream tasks.
-  objective: Minimize the multinomial negative log-likelihood of predicting the correct surrogate class
-    label for any transformed sample, which implicitly decomposes into a classification loss on average
-    features plus an invariance regularizer.
-  regime: Finite unlabeled dataset regime with moderate-to-large N surrogate classes; performance degrades
-    when N exceeds roughly 8000 due to class collision, placing the useful regime at moderate class counts.
-  invariants: The semantic content identity of a seed patch is invariant under the applied transformation
-    family; the average feature representation g_hat_i serves as a fixed target that all transformed versions
-    of patch i should converge toward.
+  objects: Unlabeled image patches x_i sampled from a corpus, a set of random transformations
+    T_alpha (translation, scaling, rotation, contrast, color shifts), a CNN feature
+    extractor g(x), and a learned weight matrix W for the final classification layer.
+  unknown: The feature representation map g(x) — the intermediate layer activations
+    of a CNN — that are both invariant to the chosen transformations and discriminative
+    across different image content.
+  constraints: No labeled data available; transformations must not alter semantic
+    identity of the patch; number of surrogate classes N is bounded above to avoid
+    sampling near-duplicate patches that make discrimination impossible; features
+    must be generic enough to transfer to downstream tasks.
+  objective: Minimize the multinomial negative log-likelihood of predicting the correct
+    surrogate class label for any transformed sample, which implicitly decomposes
+    into a classification loss on average features plus an invariance regularizer.
+  regime: Finite unlabeled dataset regime with moderate-to-large N surrogate classes;
+    performance degrades when N exceeds roughly 8000 due to class collision, placing
+    the useful regime at moderate class counts.
+  invariants: The semantic content identity of a seed patch is invariant under the
+    applied transformation family; the average feature representation g_hat_i serves
+    as a fixed target that all transformed versions of patch i should converge toward.
 failed_attempts:
 - approach: Generative modeling of the input distribution p(x) via denoising autoencoders
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Denoising autoencoders learn features robust to noise by reconstructing the input, but
-    this generative approach is typically hard to use for jointly training multiple layers of a CNN, limiting
-    depth and feature quality.
+  why_it_failed: Denoising autoencoders learn features robust to noise by reconstructing
+    the input, but this generative approach is typically hard to use for jointly training
+    multiple layers of a CNN, limiting depth and feature quality.
   span: s:009
-- approach: Invariance enforced through regularization constraints such as sparsity or temporal slowness
+- approach: Invariance enforced through regularization constraints such as sparsity
+    or temporal slowness
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods were often limited to linear autoencoders or specific constraints and could
-    not provide a discriminative objective capable of leveraging unlabeled data to learn features that
-    distinguish different image contents.
+  why_it_failed: These methods were often limited to linear autoencoders or specific
+    constraints and could not provide a discriminative objective capable of leveraging
+    unlabeled data to learn features that distinguish different image contents.
   span: s:009
 - approach: Data augmentation applied within a supervised learning framework
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Data augmentation requires labeled data to begin with, so it cannot address the core
-    bottleneck of learning features from the vast amounts of available unlabeled data.
+  why_it_failed: Data augmentation requires labeled data to begin with, so it cannot
+    address the core bottleneck of learning features from the vast amounts of available
+    unlabeled data.
   span: s:008
 operator_interface:
   requires:
   - Unlabeled data from which seed patches can be sampled
-  - A known group or family of transformations T_alpha that preserve semantic identity of each sample
-  - A discriminative classifier head (e.g., softmax) trainable end-to-end with the feature extractor
+  - A known group or family of transformations T_alpha that preserve semantic identity
+    of each sample
+  - A discriminative classifier head (e.g., softmax) trainable end-to-end with the
+    feature extractor
   produces:
   - Feature representation g(x) invariant to the chosen transformation family T_alpha
-  - Discriminative embeddings separating distinct seed patches, suitable for linear-SVM or transfer-learning
-    downstream tasks
+  - Discriminative embeddings separating distinct seed patches, suitable for linear-SVM
+    or transfer-learning downstream tasks
   conflicts_with:
-  - Downstream tasks whose discriminative signal depends on the transformation property (e.g., color-sensitive
-    classification when color jitter is in T_alpha)
-  - Regimes with too many surrogate classes causing near-duplicate seeds and degenerate discrimination
+  - Downstream tasks whose discriminative signal depends on the transformation property
+    (e.g., color-sensitive classification when color jitter is in T_alpha)
+  - Regimes with too many surrogate classes causing near-duplicate seeds and degenerate
+    discrimination
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: surrogate_class_discrimination_via_transformation
-  abstract_form: 'Construct a discriminative classification task from unlabeled data by treating each
-    sample and its transformations under a chosen group as a single surrogate class, then train a feature
-    extractor to discriminate among surrogate classes, thereby inducing invariance to the transformation
-    group while maintaining discriminability across distinct samples.
+  abstract_form: 'Construct a discriminative classification task from unlabeled data
+    by treating each sample and its transformations under a chosen group as a single
+    surrogate class, then train a feature extractor to discriminate among surrogate
+    classes, thereby inducing invariance to the transformation group while maintaining
+    discriminability across distinct samples.
 
     '
-  before_state: 'A feature extractor (e.g., multi-layer network) with random or untrained weights, and
-    a corpus of unlabeled samples with no category labels.
+  before_state: 'A feature extractor (e.g., multi-layer network) with random or untrained
+    weights, and a corpus of unlabeled samples with no category labels.
 
     '
-  obstacle: 'No labeled target distribution p(y|x) is available, and generative modeling of p(x) alone
-    does not provide a discriminative objective that scales to jointly train multiple layers of a deep
-    hierarchy; the extractor cannot learn features that are both invariant to irrelevant nuisance transformations
-    and discriminative across distinct content.
+  obstacle: 'No labeled target distribution p(y|x) is available, and generative modeling
+    of p(x) alone does not provide a discriminative objective that scales to jointly
+    train multiple layers of a deep hierarchy; the extractor cannot learn features
+    that are both invariant to irrelevant nuisance transformations and discriminative
+    across distinct content.
 
     '
-  transformation: '(1) Sample N seed patches from unlabeled data. (2) For each seed x_i, generate K transformed
-    variants {T_alpha(x_i)} under a family of identity-preserving transformations (geometric, photometric,
-    etc.). (3) Assign each seed a unique surrogate label i. (4) Train the feature extractor with a standard
-    multinomial negative log-likelihood loss to predict the correct surrogate label from any transformed
-    variant, which decomposes into a classification loss on the mean representation plus an invariance
-    regularizer ||g(T_alpha x_i) - g_hat_i||^2.
+  transformation: '(1) Sample N seed patches from unlabeled data. (2) For each seed
+    x_i, generate K transformed variants {T_alpha(x_i)} under a family of identity-preserving
+    transformations (geometric, photometric, etc.). (3) Assign each seed a unique
+    surrogate label i. (4) Train the feature extractor with a standard multinomial
+    negative log-likelihood loss to predict the correct surrogate label from any transformed
+    variant, which decomposes into a classification loss on the mean representation
+    plus an invariance regularizer ||g(T_alpha x_i) - g_hat_i||^2.
 
     '
-  invariant_exploited: 'The transformation group T_alpha is chosen so that all variants of a seed share
-    the same semantic identity; the softmax loss implicitly enforces that the learned representation is
-    invariant to T_alpha (the regularizer term vanishes at the global minimum when invariance holds),
-    while the discriminative term ensures different seeds map to different representations.
+  invariant_exploited: 'The transformation group T_alpha is chosen so that all variants
+    of a seed share the same semantic identity; the softmax loss implicitly enforces
+    that the learned representation is invariant to T_alpha (the regularizer term
+    vanishes at the global minimum when invariance holds), while the discriminative
+    term ensures different seeds map to different representations.
 
     '
-  cost_paid: '(1) Computational cost of generating K transformations per seed and training a full discriminative
-    classifier over N surrogate classes. (2) When N is large (>~8000), the probability of near-duplicate
-    seeds increases, degrading the discriminative signal and requiring clustering or smaller N. (3) The
-    chosen transformation family bakes in invariance assumptions — any downstream task needing sensitivity
-    to a transformed property (e.g., color) loses that signal.
+  cost_paid: '(1) Computational cost of generating K transformations per seed and
+    training a full discriminative classifier over N surrogate classes. (2) When N
+    is large (>~8000), the probability of near-duplicate seeds increases, degrading
+    the discriminative signal and requiring clustering or smaller N. (3) The chosen
+    transformation family bakes in invariance assumptions — any downstream task needing
+    sensitivity to a transformed property (e.g., color) loses that signal.
 
     '
   preconditions:
   - A sufficiently large pool of unlabeled data to sample diverse seed patches
-  - A transformation family T_alpha that preserves semantic identity (does not alter the class-relevant
-    content)
-  - A discriminative loss (softmax / cross-entropy) that can be optimized end-to-end through the feature
-    extractor
+  - A transformation family T_alpha that preserves semantic identity (does not alter
+    the class-relevant content)
+  - A discriminative loss (softmax / cross-entropy) that can be optimized end-to-end
+    through the feature extractor
   failure_modes:
-  - Too many surrogate classes cause near-duplicate seeds, making the discrimination task impossible and
-    degrading feature quality
-  - Transformation family includes a property critical for downstream tasks (e.g., color jitter for color-sensitive
-    classification), destroying relevant signal
-  - Seed patches sampled from homogeneous or low-content regions yield features that fail to capture meaningful
-    structure
+  - Too many surrogate classes cause near-duplicate seeds, making the discrimination
+    task impossible and degrading feature quality
+  - Transformation family includes a property critical for downstream tasks (e.g.,
+    color jitter for color-sensitive classification), destroying relevant signal
+  - Seed patches sampled from homogeneous or low-content regions yield features that
+    fail to capture meaningful structure
 sources:
 - id: ARXIV-1406.6909
-  title: Discriminative Unsupervised Feature Learning with Exemplar Convolutional Neural Networks
+  title: Discriminative Unsupervised Feature Learning with Exemplar Convolutional
+    Neural Networks
   url: https://doi.org/10.1109/tpami.2015.2496141
 solves:
 - P-discriminative-unsupervised-feature-learning-with-exempl
@@ -179,6 +198,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

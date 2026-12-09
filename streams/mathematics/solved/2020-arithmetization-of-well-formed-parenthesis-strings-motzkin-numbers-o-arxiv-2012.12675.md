@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2012.12675
 kind: solved_problem
-title: Arithmetization of well-formed parenthesis strings. Motzkin Numbers of the Second Kind
+title: Arithmetization of well-formed parenthesis strings. Motzkin Numbers of the
+  Second Kind
 year: 2020
 streams:
 - mathematics
@@ -12,130 +13,154 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 383a66b16459f75bb123dd4033018dcf37e1a99ae4f63d77b414e2fd25dab5f4
-one_sentence_insight: Encoding well-formed parenthesis strings as ternary numerals creates a totally ordered
-  numeric series whose successor is computable via a finite suffix-tree of rewriting rules.
-the_trick: Map each left parenthesis to digit 1, each right parenthesis to digit 2, and each empty step
-  to digit 0, then read the resulting ternary string as a base-3 natural number. This converts balance-checking
-  into a numeric property and enables a compact suffix-tree (Table 1) that gives closed-form successor
-  rules by inspecting only the smallest suffix of a Motzkin word, eliminating brute-force enumeration.
-counterfactual: Without the ternary arithmetization, finding the successor of a Motzkin word requires
-  iterating over all intermediate ternary numbers and checking balance at each step — for a 13-digit word
-  the gap can exceed 22,000 candidates, making direct search infeasible.
+one_sentence_insight: Encoding well-formed parenthesis strings as ternary numerals
+  creates a totally ordered numeric series whose successor is computable via a finite
+  suffix-tree of rewriting rules.
+the_trick: Map each left parenthesis to digit 1, each right parenthesis to digit 2,
+  and each empty step to digit 0, then read the resulting ternary string as a base-3
+  natural number. This converts balance-checking into a numeric property and enables
+  a compact suffix-tree (Table 1) that gives closed-form successor rules by inspecting
+  only the smallest suffix of a Motzkin word, eliminating brute-force enumeration.
+counterfactual: Without the ternary arithmetization, finding the successor of a Motzkin
+  word requires iterating over all intermediate ternary numbers and checking balance
+  at each step — for a 13-digit word the gap can exceed 22,000 candidates, making
+  direct search infeasible.
 enabling_conditions:
-- Ternary numeral system naturally accommodates three symbol types (0, 1, 2) matching Motzkin word alphabet
-- Lexicographic ordering of ternary strings corresponds to numeric ordering of their base-3 interpretations
-- Balance condition (non-negative prefix sums of 1s minus 2s) is preserved under the encoding
-- Suffix structure of Motzkin words is finite and classifiable by length, balance, and group parameters
-  k and l
+- Ternary numeral system naturally accommodates three symbol types (0, 1, 2) matching
+  Motzkin word alphabet
+- Lexicographic ordering of ternary strings corresponds to numeric ordering of their
+  base-3 interpretations
+- Balance condition (non-negative prefix sums of 1s minus 2s) is preserved under the
+  encoding
+- Suffix structure of Motzkin words is finite and classifiable by length, balance,
+  and group parameters k and l
 problem_structure:
-  objects: Well-formed parenthesis strings (Motzkin words) over alphabet {0, 1, 2}, where 1 denotes an
-    opening bracket, 2 a closing bracket, and 0 a neutral step, subject to a non-negative prefix balance
-    constraint.
-  unknown: A bijective order-preserving map from Motzkin words into natural numbers (the Motzkin series
-    𝕄) and a closed-form successor function computable without brute-force enumeration.
-  constraints: 'Every encoded word must satisfy the Motzkin balance condition: reading left to right,
-    the count of 1s never drops below the count of 2s at any prefix. The encoding must be bijective (unique
-    word ↔ unique number) and order-preserving (lexicographic word order matches numeric order).'
-  objective: Construct a Motzkin series 𝕄 ⊂ ℕ that mirrors the formal features of natural numbers, with
-    a local suffix-based rewriting rule that computes the successor of any Motzkin word in constant time
-    relative to word length.
-  regime: Finite-length Motzkin words up to at least nine ranges (400 codes verified); the encoding scales
-    to arbitrary word lengths but successor boundary conditions become delicate at range transitions.
-  invariants: The balance condition (prefix count of 1s ≥ prefix count of 2s) is invariant across all
-    valid Motzkin words. The minimal element of range n is always min 𝕄ₙ = 3ⁿ⁻¹ + 2, and the bijective
-    correspondence between ternary words and their base-3 decimal values is preserved throughout.
+  objects: Well-formed parenthesis strings (Motzkin words) over alphabet {0, 1, 2},
+    where 1 denotes an opening bracket, 2 a closing bracket, and 0 a neutral step,
+    subject to a non-negative prefix balance constraint.
+  unknown: A bijective order-preserving map from Motzkin words into natural numbers
+    (the Motzkin series 𝕄) and a closed-form successor function computable without
+    brute-force enumeration.
+  constraints: 'Every encoded word must satisfy the Motzkin balance condition: reading
+    left to right, the count of 1s never drops below the count of 2s at any prefix.
+    The encoding must be bijective (unique word ↔ unique number) and order-preserving
+    (lexicographic word order matches numeric order).'
+  objective: Construct a Motzkin series 𝕄 ⊂ ℕ that mirrors the formal features of
+    natural numbers, with a local suffix-based rewriting rule that computes the successor
+    of any Motzkin word in constant time relative to word length.
+  regime: Finite-length Motzkin words up to at least nine ranges (400 codes verified);
+    the encoding scales to arbitrary word lengths but successor boundary conditions
+    become delicate at range transitions.
+  invariants: The balance condition (prefix count of 1s ≥ prefix count of 2s) is invariant
+    across all valid Motzkin words. The minimal element of range n is always min 𝕄ₙ
+    = 3ⁿ⁻¹ + 2, and the bijective correspondence between ternary words and their base-3
+    decimal values is preserved throughout.
 failed_attempts:
-- approach: Purely combinatorial treatment of Motzkin words via partial orders and Tamari-lattice distances
-    (Fan, GZ, BP)
+- approach: Purely combinatorial treatment of Motzkin words via partial orders and
+    Tamari-lattice distances (Fan, GZ, BP)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Existing studies treated Motzkin words purely combinatorially — partial orders, lattice
-    distances — without reducing them to a numeric framework, so the successor function still required
-    brute-force enumeration over all intermediate ternary numbers, with gaps exceeding 22,000 candidates
-    at larger ranges.
+  why_it_failed: Existing studies treated Motzkin words purely combinatorially — partial
+    orders, lattice distances — without reducing them to a numeric framework, so the
+    successor function still required brute-force enumeration over all intermediate
+    ternary numbers, with gaps exceeding 22,000 candidates at larger ranges.
   span: s:004
-- approach: Brute-force enumeration of intermediate ternary numbers with balance-checking at each step
+- approach: Brute-force enumeration of intermediate ternary numbers with balance-checking
+    at each step
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Without a local suffix-based rewriting rule, computing the successor demanded scanning
-    every integer between consecutive Motzkin numbers and verifying the balance condition, a cost that
-    grows superlinearly with word length and becomes infeasible beyond moderate ranges.
+  why_it_failed: Without a local suffix-based rewriting rule, computing the successor
+    demanded scanning every integer between consecutive Motzkin numbers and verifying
+    the balance condition, a cost that grows superlinearly with word length and becomes
+    infeasible beyond moderate ranges.
   span: s:022
 operator_interface:
   requires:
-  - A constrained combinatorial word set whose validity is checkable by a local balance or counting invariant
-    on a finite alphabet
-  - A positional numeral system with base strictly greater than the alphabet size, enabling faithful digit-to-symbol
-    injection
-  - A total lexicographic ordering on the encoded words that aligns with the desired numeric ordering
+  - A constrained combinatorial word set whose validity is checkable by a local balance
+    or counting invariant on a finite alphabet
+  - A positional numeral system with base strictly greater than the alphabet size,
+    enabling faithful digit-to-symbol injection
+  - A total lexicographic ordering on the encoded words that aligns with the desired
+    numeric ordering
   produces:
-  - A bijective mapping from constrained words to a subset of natural numbers preserving lexicographic
-    order
-  - A finite suffix-tree of local rewriting rules that computes the successor of any valid word in O(suffix-length)
-    time without scanning intermediate candidates
-  - Closed-form range-boundary formulas (min/max per length class) expressible as geometric-progressions
-    in the numeral base
+  - A bijective mapping from constrained words to a subset of natural numbers preserving
+    lexicographic order
+  - A finite suffix-tree of local rewriting rules that computes the successor of any
+    valid word in O(suffix-length) time without scanning intermediate candidates
+  - Closed-form range-boundary formulas (min/max per length class) expressible as
+    geometric-progressions in the numeral base
   conflicts_with:
-  - Partial or non-total orderings on the word set where no single lexicographic-to-numeric alignment
-    exists
-  - Alphabets whose size equals or exceeds the chosen numeral base, breaking digit uniqueness
-  - Word sets whose validity depends on global or non-local constraints not decomposable into a finite
-    suffix-tree
+  - Partial or non-total orderings on the word set where no single lexicographic-to-numeric
+    alignment exists
+  - Alphabets whose size equals or exceeds the chosen numeral base, breaking digit
+    uniqueness
+  - Word sets whose validity depends on global or non-local constraints not decomposable
+    into a finite suffix-tree
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'Map a constrained symbolic word set bijectively into natural numbers via positional
-    numeral encoding, then replace global successor search with a finite suffix-tree of local rewriting
-    rules parameterized by suffix type, length, and balance.
+  abstract_form: 'Map a constrained symbolic word set bijectively into natural numbers
+    via positional numeral encoding, then replace global successor search with a finite
+    suffix-tree of local rewriting rules parameterized by suffix type, length, and
+    balance.
 
     '
-  before_state: 'A totally ordered set of constrained symbolic words over a finite alphabet, where validity
-    is defined by a global balance invariant and successor computation requires exhaustive enumeration
-    of all intermediate candidates between consecutive valid words.
+  before_state: 'A totally ordered set of constrained symbolic words over a finite
+    alphabet, where validity is defined by a global balance invariant and successor
+    computation requires exhaustive enumeration of all intermediate candidates between
+    consecutive valid words.
 
     '
-  obstacle: 'Successor computation on the ordered word set demands brute-force iteration over exponentially
-    many intermediate numeral candidates, each requiring a full balance check; the gap between consecutive
-    valid elements grows superlinearly with word length, making direct search infeasible at scale.
+  obstacle: 'Successor computation on the ordered word set demands brute-force iteration
+    over exponentially many intermediate numeral candidates, each requiring a full
+    balance check; the gap between consecutive valid elements grows superlinearly
+    with word length, making direct search infeasible at scale.
 
     '
-  transformation: '(1) Encode each valid word as a numeral in a base strictly exceeding the alphabet size,
-    establishing a bijective, order-preserving map into ℕ. (2) Classify all valid words by suffix type,
-    length, and balance parameters into a finite set of equivalence classes. (3) Derive closed-form successor
-    rewriting rules per class by analyzing how appending or modifying the minimal suffix transitions one
-    class to the next, consolidating into a lookup table indexed by suffix parameters.
+  transformation: '(1) Encode each valid word as a numeral in a base strictly exceeding
+    the alphabet size, establishing a bijective, order-preserving map into ℕ. (2)
+    Classify all valid words by suffix type, length, and balance parameters into a
+    finite set of equivalence classes. (3) Derive closed-form successor rewriting
+    rules per class by analyzing how appending or modifying the minimal suffix transitions
+    one class to the next, consolidating into a lookup table indexed by suffix parameters.
 
     '
-  invariant_exploited: 'The balance invariant (prefix-count dominance) is preserved under positional numeral
-    ordering because the numeral base exceeds the alphabet size, ensuring that lexicographic comparison
-    of digit strings coincides with numeric comparison; additionally, the successor relation is localizable
-    to a bounded-length suffix because the balance deficit/surplus at any position constrains only a finite
+  invariant_exploited: 'The balance invariant (prefix-count dominance) is preserved
+    under positional numeral ordering because the numeral base exceeds the alphabet
+    size, ensuring that lexicographic comparison of digit strings coincides with numeric
+    comparison; additionally, the successor relation is localizable to a bounded-length
+    suffix because the balance deficit/surplus at any position constrains only a finite
     set of valid continuations.
 
     '
-  cost_paid: 'Derivation of the finite suffix-tree requires exhaustive classification of all suffix types
-    up to a maximum depth determined by the largest balance excursion; boundary conditions at range transitions
-    (where word length changes) require separate case analysis and may need correction of parameter lower
-    bounds.
+  cost_paid: 'Derivation of the finite suffix-tree requires exhaustive classification
+    of all suffix types up to a maximum depth determined by the largest balance excursion;
+    boundary conditions at range transitions (where word length changes) require separate
+    case analysis and may need correction of parameter lower bounds.
 
     '
   preconditions:
-  - Word validity is decidable by a running-balance or running-count invariant over a finite alphabet
-  - The numeral base is strictly greater than the alphabet cardinality to guarantee injective digit encoding
-  - A total lexicographic ordering on words exists and aligns monotonically with the induced numeric ordering
-  - The set of distinct suffix types (classified by length and balance) is finite for any fixed word-length
-    range
+  - Word validity is decidable by a running-balance or running-count invariant over
+    a finite alphabet
+  - The numeral base is strictly greater than the alphabet cardinality to guarantee
+    injective digit encoding
+  - A total lexicographic ordering on words exists and aligns monotonically with the
+    induced numeric ordering
+  - The set of distinct suffix types (classified by length and balance) is finite
+    for any fixed word-length range
   failure_modes:
-  - At range boundaries where word length increments, the suffix-tree parameter bounds (k, l) may shift
-    discontinuously, requiring explicit boundary-case rules not covered by the generic rewriting table
-  - If the balance invariant is replaced by a non-local or context-sensitive constraint, the finite suffix-tree
-    decomposition no longer captures all successor relations
-  - The encoding is order-preserving only under lexicographic alignment; alternative orderings on the
-    word set (e.g., Tamari lattice) break the numeric-successor correspondence
+  - At range boundaries where word length increments, the suffix-tree parameter bounds
+    (k, l) may shift discontinuously, requiring explicit boundary-case rules not covered
+    by the generic rewriting table
+  - If the balance invariant is replaced by a non-local or context-sensitive constraint,
+    the finite suffix-tree decomposition no longer captures all successor relations
+  - The encoding is order-preserving only under lexicographic alignment; alternative
+    orderings on the word set (e.g., Tamari lattice) break the numeric-successor correspondence
 sources:
 - id: ARXIV-2012.12675
-  title: Arithmetization of well-formed parenthesis strings. Motzkin Numbers of the Second Kind
+  title: Arithmetization of well-formed parenthesis strings. Motzkin Numbers of the
+    Second Kind
   url: https://arxiv.org/abs/2012.12675
 solves:
 - P-arithmetization-of-well-formed-parenthesis-strings-motzk
@@ -177,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

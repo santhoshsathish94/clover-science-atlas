@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2302.02554
 kind: solved_problem
-title: Anisotropic Lattice Expansion of Monolayer WSe2 Revealed by Ultrafast Electron Diffraction
+title: Anisotropic Lattice Expansion of Monolayer WSe2 Revealed by Ultrafast Electron
+  Diffraction
 year: 2023
 streams:
 - materials
@@ -12,146 +13,169 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: e88ba900eeeb367dc36bd862fd8f2b1e68f696100a8edf392fd9398e98083d53
-one_sentence_insight: Ultrafast electron diffraction reveals that photoexcitation of monolayer WSe₂ drives
-  a highly anisotropic lattice expansion peaking near 20 ps, breaking in-plane symmetry and inverting
-  the band structure from indirect to direct.
-the_trick: By resolving the changing distances between six first-order Bragg diffraction spot diagonals
-  in a hexagonal pattern, the authors extract direction-dependent lattice expansion that isotropic or
-  azimuthally averaged probes would collapse into a single scalar. Simultaneously, fitting Bragg-spot
-  intensity decay to a single exponential—validated against a two-temperature model and Debye-Waller prediction—separates
-  electron-phonon and phonon-phonon relaxation lifetimes, linking thermal dynamics to structural deformation.
-counterfactual: Without resolving anisotropy, the distinct expansion along different crystallographic
-  axes would collapse into a single scalar average, masking the symmetry-breaking mechanism that drives
-  the K → Γ band transition and any optically induced valley Hall effect. The directional lattice deformation—the
-  key to understanding the band inversion—would remain invisible.
+one_sentence_insight: Ultrafast electron diffraction reveals that photoexcitation
+  of monolayer WSe₂ drives a highly anisotropic lattice expansion peaking near 20
+  ps, breaking in-plane symmetry and inverting the band structure from indirect to
+  direct.
+the_trick: By resolving the changing distances between six first-order Bragg diffraction
+  spot diagonals in a hexagonal pattern, the authors extract direction-dependent lattice
+  expansion that isotropic or azimuthally averaged probes would collapse into a single
+  scalar. Simultaneously, fitting Bragg-spot intensity decay to a single exponential—validated
+  against a two-temperature model and Debye-Waller prediction—separates electron-phonon
+  and phonon-phonon relaxation lifetimes, linking thermal dynamics to structural deformation.
+counterfactual: Without resolving anisotropy, the distinct expansion along different
+  crystallographic axes would collapse into a single scalar average, masking the symmetry-breaking
+  mechanism that drives the K → Γ band transition and any optically induced valley
+  Hall effect. The directional lattice deformation—the key to understanding the band
+  inversion—would remain invisible.
 enabling_conditions:
-- Electrons' large scattering cross-section provides sufficient signal from a ~0.65 nm thick monolayer
-  in transmission geometry, unlike X-ray or neutron probes.
-- Femtosecond temporal resolution of the UED pump-probe scheme resolves ultrafast non-equilibrium dynamics
-  before lateral heat dissipation or phonon reabsorption complicates interpretation.
-- Six first-order Bragg spots in a hexagonal pattern provide enough independent diagonal measurements
-  to resolve anisotropic (direction-dependent) unit-cell expansion.
-- Low thermal conductivity of layered WSe₂ ensures uniform heating across the flake when the laser spot
-  is much larger than the sample, justifying spatially uniform temperature assumptions.
+- Electrons' large scattering cross-section provides sufficient signal from a ~0.65
+  nm thick monolayer in transmission geometry, unlike X-ray or neutron probes.
+- Femtosecond temporal resolution of the UED pump-probe scheme resolves ultrafast
+  non-equilibrium dynamics before lateral heat dissipation or phonon reabsorption
+  complicates interpretation.
+- Six first-order Bragg spots in a hexagonal pattern provide enough independent diagonal
+  measurements to resolve anisotropic (direction-dependent) unit-cell expansion.
+- Low thermal conductivity of layered WSe₂ ensures uniform heating across the flake
+  when the laser spot is much larger than the sample, justifying spatially uniform
+  temperature assumptions.
 problem_structure:
-  objects: A monolayer crystalline membrane (WSe₂, ~0.65 nm thick) with a hexagonal Bravais lattice, subjected
-    to an ultrafast laser pump and probed by 30 keV electrons in transmission geometry. The relevant physical
-    objects are the six first-order Bragg diffraction spots, their inter-spot diagonals, and the time-evolving
-    unit-cell vectors.
-  unknown: The time-resolved, direction-dependent (anisotropic) lattice expansion tensor of the monolayer
-    unit cell following photoexcitation, and the associated electron-phonon and phonon-phonon relaxation
-    lifetimes.
-  constraints: The sample is a single unit cell thick (~0.65 nm), making scattering signals vanishingly
-    small for weak probes. The lattice has nominal six-fold symmetry, but the expansion must be resolved
-    in-plane without assuming isotropy. Thermal gradients are steep due to low thermal conductivity, requiring
-    sub-picosecond temporal resolution. The single-exponential decay assumption holds only at moderate
+  objects: A monolayer crystalline membrane (WSe₂, ~0.65 nm thick) with a hexagonal
+    Bravais lattice, subjected to an ultrafast laser pump and probed by 30 keV electrons
+    in transmission geometry. The relevant physical objects are the six first-order
+    Bragg diffraction spots, their inter-spot diagonals, and the time-evolving unit-cell
+    vectors.
+  unknown: The time-resolved, direction-dependent (anisotropic) lattice expansion
+    tensor of the monolayer unit cell following photoexcitation, and the associated
+    electron-phonon and phonon-phonon relaxation lifetimes.
+  constraints: The sample is a single unit cell thick (~0.65 nm), making scattering
+    signals vanishingly small for weak probes. The lattice has nominal six-fold symmetry,
+    but the expansion must be resolved in-plane without assuming isotropy. Thermal
+    gradients are steep due to low thermal conductivity, requiring sub-picosecond
+    temporal resolution. The single-exponential decay assumption holds only at moderate
     fluences (5.0–8.2 mJ/cm²) and neglects phonon reabsorption.
-  objective: Quantify the magnitude and anisotropy of photoinduced lattice expansion as a function of
-    time and fluence, and connect the structural deformation to the indirect-to-direct bandgap transition
-    via symmetry breaking.
-  regime: Ultrafast (femtosecond to picosecond) non-equilibrium regime in a two-dimensional crystalline
-    membrane. The sample is in the thin-film, low-thermal-conductivity limit where electron-phonon coupling
-    dominates energy transfer before lateral heat diffusion. Fluences are moderate (5.0–8.2 mJ/cm²), keeping
-    the system in a single-exponential relaxation regime.
-  invariants: The hexagonal Bravais lattice symmetry of the unperturbed monolayer. The total number of
-    resolvable Bragg spots (six first-order). The fluence-dependent peak lattice temperature, which is
-    determined by the two-temperature model with a fixed electron-phonon coupling constant g = 1.5 × 10⁶
-    W·m⁻²·K⁻¹. The Debye-Waller relation linking lattice temperature to Bragg intensity remains valid
-    throughout the measured temperature range.
+  objective: Quantify the magnitude and anisotropy of photoinduced lattice expansion
+    as a function of time and fluence, and connect the structural deformation to the
+    indirect-to-direct bandgap transition via symmetry breaking.
+  regime: Ultrafast (femtosecond to picosecond) non-equilibrium regime in a two-dimensional
+    crystalline membrane. The sample is in the thin-film, low-thermal-conductivity
+    limit where electron-phonon coupling dominates energy transfer before lateral
+    heat diffusion. Fluences are moderate (5.0–8.2 mJ/cm²), keeping the system in
+    a single-exponential relaxation regime.
+  invariants: The hexagonal Bravais lattice symmetry of the unperturbed monolayer.
+    The total number of resolvable Bragg spots (six first-order). The fluence-dependent
+    peak lattice temperature, which is determined by the two-temperature model with
+    a fixed electron-phonon coupling constant g = 1.5 × 10⁶ W·m⁻²·K⁻¹. The Debye-Waller
+    relation linking lattice temperature to Bragg intensity remains valid throughout
+    the measured temperature range.
 failed_attempts:
-- approach: Conventional optical and spectroscopic probes (e.g., transient absorption, photoluminescence)
+- approach: Conventional optical and spectroscopic probes (e.g., transient absorption,
+    photoluminescence)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These probes couple primarily to electronic transitions rather than atomic positions,
-    yielding only limited information on nuclear dynamics and leaving the concomitant lattice rearrangement
-    dynamics unmeasured at atomic resolution.
+  why_it_failed: These probes couple primarily to electronic transitions rather than
+    atomic positions, yielding only limited information on nuclear dynamics and leaving
+    the concomitant lattice rearrangement dynamics unmeasured at atomic resolution.
   span: s:004
-- approach: Time-resolved studies of bulk-layered MX₂ materials tracking band structure evolution
+- approach: Time-resolved studies of bulk-layered MX₂ materials tracking band structure
+    evolution
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior time-resolved work on bulk TMDCs principally tracked electronic band structure
-    evolution after photoexcitation, not the atomic motion and bond dilation that accompany it, leaving
-    the structural bottleneck unaddressed.
+  why_it_failed: Prior time-resolved work on bulk TMDCs principally tracked electronic
+    band structure evolution after photoexcitation, not the atomic motion and bond
+    dilation that accompany it, leaving the structural bottleneck unaddressed.
   span: s:002
 - approach: X-ray or neutron diffraction probes on monolayer samples
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: With a monolayer thickness of ~0.65 nm (one unit cell), the scattering signal from X-ray
-    or neutron probes is vanishingly small, making it impossible to resolve the ultrafast structural dynamics
-    in transmission geometry.
+  why_it_failed: With a monolayer thickness of ~0.65 nm (one unit cell), the scattering
+    signal from X-ray or neutron probes is vanishingly small, making it impossible
+    to resolve the ultrafast structural dynamics in transmission geometry.
   span: s:007
 operator_interface:
   requires:
-  - A crystalline sample thin enough that conventional transmission probes (X-ray, neutron) yield negligible
-    signal but compatible with a high-cross-section probe (e.g., electrons)
+  - A crystalline sample thin enough that conventional transmission probes (X-ray,
+    neutron) yield negligible signal but compatible with a high-cross-section probe
+    (e.g., electrons)
   - A pump-probe delay stage enabling sub-picosecond temporal resolution
-  - A diffraction pattern with resolvable discrete Bragg spots whose inter-spot distances encode lattice
-    parameters
+  - A diffraction pattern with resolvable discrete Bragg spots whose inter-spot distances
+    encode lattice parameters
   - A theoretical model (e.g., Debye-Waller) linking probe intensity to lattice temperature
   produces:
-  - Direction-resolved lattice expansion amplitudes (anisotropy tensor components) as a function of time
-    delay
-  - Fluence-dependent relaxation lifetimes decomposable into electron-phonon and phonon-phonon contributions
-  - Peak lattice temperature calibrated via two-temperature model and Debye-Waller relation
+  - Direction-resolved lattice expansion amplitudes (anisotropy tensor components)
+    as a function of time delay
+  - Fluence-dependent relaxation lifetimes decomposable into electron-phonon and phonon-phonon
+    contributions
+  - Peak lattice temperature calibrated via two-temperature model and Debye-Waller
+    relation
   conflicts_with:
-  - Samples with significant lateral heat dissipation (suspended or large-area) where uniform-heating
-    assumption breaks
-  - Very high fluences where phonon reabsorption invalidates single-exponential decay fit
-  - Systems where pre-existing strain exceeds detection threshold and confounds time-resolved expansion
-    measurement
+  - Samples with significant lateral heat dissipation (suspended or large-area) where
+    uniform-heating assumption breaks
+  - Very high fluences where phonon reabsorption invalidates single-exponential decay
+    fit
+  - Systems where pre-existing strain exceeds detection threshold and confounds time-resolved
+    expansion measurement
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'A high-cross-section probe resolves direction-dependent inter-spot distances in a discrete
-    diffraction pattern at successive time delays, converting temporal intensity decay into anisotropic
-    structural deformation amplitudes via a calibrated intensity-to-temperature mapping.
+  abstract_form: 'A high-cross-section probe resolves direction-dependent inter-spot
+    distances in a discrete diffraction pattern at successive time delays, converting
+    temporal intensity decay into anisotropic structural deformation amplitudes via
+    a calibrated intensity-to-temperature mapping.
 
     '
-  before_state: 'A crystalline sample in equilibrium with a discrete diffraction pattern whose Bragg spot
-    positions encode isotropic lattice parameters; no resolved directional deformation information available.
+  before_state: 'A crystalline sample in equilibrium with a discrete diffraction pattern
+    whose Bragg spot positions encode isotropic lattice parameters; no resolved directional
+    deformation information available.
 
     '
-  obstacle: 'The sample is too thin for conventional transmission probes to yield measurable signal, and
-    isotropic averaging of any available signal collapses distinct directional expansions into a single
-    scalar, destroying the symmetry-breaking information needed to identify the deformation mechanism.
+  obstacle: 'The sample is too thin for conventional transmission probes to yield
+    measurable signal, and isotropic averaging of any available signal collapses distinct
+    directional expansions into a single scalar, destroying the symmetry-breaking
+    information needed to identify the deformation mechanism.
 
     '
-  transformation: '(1) Fire a high-cross-section probe pulse at a sequence of time delays after external
-    perturbation; (2) fit each Bragg spot with a lineshape profile to extract intensity and position;
-    (3) compute inter-spot diagonals to resolve direction-resolved lattice changes; (4) fit intensity
-    decay to a single exponential to extract relaxation lifetimes; (5) convert lattice temperature via
-    a two-temperature model and Debye-Waller relation to calibrate the structural amplitude.
+  transformation: '(1) Fire a high-cross-section probe pulse at a sequence of time
+    delays after external perturbation; (2) fit each Bragg spot with a lineshape profile
+    to extract intensity and position; (3) compute inter-spot diagonals to resolve
+    direction-resolved lattice changes; (4) fit intensity decay to a single exponential
+    to extract relaxation lifetimes; (5) convert lattice temperature via a two-temperature
+    model and Debye-Waller relation to calibrate the structural amplitude.
 
     '
-  invariant_exploited: 'The Debye-Waller factor provides a monotonic, invertible mapping between mean-square
-    atomic displacement and Bragg spot intensity, enabling temperature calibration from intensity alone;
-    additionally, the geometric relationship between Bragg spot positions and real-space lattice vectors
-    is exact and direction-resolving, preserving crystallographic anisotropy that isotropic probes destroy.
+  invariant_exploited: 'The Debye-Waller factor provides a monotonic, invertible mapping
+    between mean-square atomic displacement and Bragg spot intensity, enabling temperature
+    calibration from intensity alone; additionally, the geometric relationship between
+    Bragg spot positions and real-space lattice vectors is exact and direction-resolving,
+    preserving crystallographic anisotropy that isotropic probes destroy.
 
     '
-  cost_paid: 'Requires a high-brightness pulsed probe source with sub-picosecond temporal gating; assumes
-    uniform heating across the probed region (breaks for laterally heterogeneous samples); single-exponential
-    fit neglects multi-phonon reabsorption pathways; Debye-Waller model assumes harmonic lattice dynamics
-    and a single Debye temperature.
+  cost_paid: 'Requires a high-brightness pulsed probe source with sub-picosecond temporal
+    gating; assumes uniform heating across the probed region (breaks for laterally
+    heterogeneous samples); single-exponential fit neglects multi-phonon reabsorption
+    pathways; Debye-Waller model assumes harmonic lattice dynamics and a single Debye
+    temperature.
 
     '
   preconditions:
-  - Sample produces resolvable discrete diffraction spots (sufficient crystalline order and probe cross-section)
+  - Sample produces resolvable discrete diffraction spots (sufficient crystalline
+    order and probe cross-section)
   - External perturbation is impulsive relative to the probe delay resolution
   - Heating is spatially uniform over the probed area during the measurement window
-  - A theoretical intensity-temperature relation (e.g., Debye-Waller) with known material parameters is
-    available for calibration
+  - A theoretical intensity-temperature relation (e.g., Debye-Waller) with known material
+    parameters is available for calibration
   failure_modes:
-  - Lateral heat dissipation (suspended membranes, large flakes) violates uniform-heating assumption,
-    making extracted temperatures and expansions fluence-dependent artifacts
-  - At high perturbation fluence, phonon reabsorption and multi-channel relaxation invalidate the single-exponential
-    decay model
-  - Pre-existing static strain comparable to the dynamic expansion amplitude confounds time-resolved measurement
-    unless independently characterized
-  - If the probe cross-section is insufficient for the sample thickness, signal-to-noise prevents reliable
-    spot fitting
+  - Lateral heat dissipation (suspended membranes, large flakes) violates uniform-heating
+    assumption, making extracted temperatures and expansions fluence-dependent artifacts
+  - At high perturbation fluence, phonon reabsorption and multi-channel relaxation
+    invalidate the single-exponential decay model
+  - Pre-existing static strain comparable to the dynamic expansion amplitude confounds
+    time-resolved measurement unless independently characterized
+  - If the probe cross-section is insufficient for the sample thickness, signal-to-noise
+    prevents reliable spot fitting
 sources:
 - id: ARXIV-2302.02554
-  title: Anisotropic Lattice Expansion of Monolayer WSe2 Revealed by Ultrafast Electron Diffraction
+  title: Anisotropic Lattice Expansion of Monolayer WSe2 Revealed by Ultrafast Electron
+    Diffraction
   url: https://arxiv.org/abs/2302.02554
 solves:
 - P-anisotropic-lattice-expansion-of-monolayer-wse2-revealed
@@ -197,6 +221,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

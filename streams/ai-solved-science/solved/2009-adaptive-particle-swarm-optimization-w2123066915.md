@@ -12,133 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5945acbf0ac6b7ae4210ccb2668a0ea80c7e51be8018e7375c01adca9143ff0a
-one_sentence_insight: APSO classifies the swarm's real-time evolutionary state via a normalized distance
-  factor and fuzzy logic, then adaptively tunes inertia weight and acceleration coefficients to match
-  that state.
-the_trick: An "evolutionary factor" f is computed from the mean Euclidean distance of the globally best
-  particle relative to the swarm's spread, normalized to [0, 1]. Fuzzy membership functions map f to one
-  of four states—exploration, exploitation, convergence, or jumping out—and a sigmoid function ω(f) =
-  1/(1 + 1.5e^(−2.6f)) adaptively controls inertia weight between 0.4 and 0.9, while bounded state-dependent
-  rules adjust acceleration coefficients with a maximum change rate to prevent irruptive jumps.
-counterfactual: Without real-time state estimation, PSO parameters remain fixed or follow predetermined
-  schedules, causing the swarm to either stagnate in local optima or waste evaluations oscillating between
-  exploration and exploitation phases.
+one_sentence_insight: APSO classifies the swarm's real-time evolutionary state via
+  a normalized distance factor and fuzzy logic, then adaptively tunes inertia weight
+  and acceleration coefficients to match that state.
+the_trick: An "evolutionary factor" f is computed from the mean Euclidean distance
+  of the globally best particle relative to the swarm's spread, normalized to [0,
+  1]. Fuzzy membership functions map f to one of four states—exploration, exploitation,
+  convergence, or jumping out—and a sigmoid function ω(f) = 1/(1 + 1.5e^(−2.6f)) adaptively
+  controls inertia weight between 0.4 and 0.9, while bounded state-dependent rules
+  adjust acceleration coefficients with a maximum change rate to prevent irruptive
+  jumps.
+counterfactual: Without real-time state estimation, PSO parameters remain fixed or
+  follow predetermined schedules, causing the swarm to either stagnate in local optima
+  or waste evaluations oscillating between exploration and exploitation phases.
 enabling_conditions:
-- Population diversity is measurable via pairwise Euclidean distances in the search space
-- The globally best particle's mean distance to others is a meaningful proxy for swarm convergence or
-  spread
-- Fuzzy membership functions can cleanly partition the normalized factor f into four actionable states
-- A sigmoid mapping exists that monotonically maps f to a useful inertia weight range [0.4, 0.9]
-- Bounded change rates on acceleration coefficients prevent destabilizing oscillations between generations
+- Population diversity is measurable via pairwise Euclidean distances in the search
+  space
+- The globally best particle's mean distance to others is a meaningful proxy for swarm
+  convergence or spread
+- Fuzzy membership functions can cleanly partition the normalized factor f into four
+  actionable states
+- A sigmoid mapping exists that monotonically maps f to a useful inertia weight range
+  [0.4, 0.9]
+- Bounded change rates on acceleration coefficients prevent destabilizing oscillations
+  between generations
 problem_structure:
-  objects: A swarm of N particles in a D-dimensional continuous search space, each with a position vector
-    and velocity vector, plus a globally best position (gBest) tracked across generations.
-  unknown: The global optimum of a continuous objective function, and at each generation the optimal inertia
-    weight ω and acceleration coefficients c₁, c₂ that balance exploration against exploitation.
-  constraints: Parameters must remain within stable bounds (ω ∈ [0.4, 0.9], |Δc_i| ≤ δ where δ ∈ [0.05,
-    0.1]); the swarm must maintain sufficient diversity to avoid premature convergence; state classification
-    must be computed cheaply relative to function evaluation cost.
-  objective: Minimize a continuous objective function to find the global optimum with maximum reliability
-    and minimum function evaluations.
-  regime: Finite-budget continuous optimization (up to 2×10⁵ function evaluations) on multimodal and unimodal
-    benchmark landscapes with many local optima.
-  invariants: The globally best fitness value is monotonically non-decreasing; particle positions remain
-    within search space bounds; the evolutionary factor f always lies in [0, 1] by construction of the
-    normalization.
+  objects: A swarm of N particles in a D-dimensional continuous search space, each
+    with a position vector and velocity vector, plus a globally best position (gBest)
+    tracked across generations.
+  unknown: The global optimum of a continuous objective function, and at each generation
+    the optimal inertia weight ω and acceleration coefficients c₁, c₂ that balance
+    exploration against exploitation.
+  constraints: Parameters must remain within stable bounds (ω ∈ [0.4, 0.9], |Δc_i|
+    ≤ δ where δ ∈ [0.05, 0.1]); the swarm must maintain sufficient diversity to avoid
+    premature convergence; state classification must be computed cheaply relative
+    to function evaluation cost.
+  objective: Minimize a continuous objective function to find the global optimum with
+    maximum reliability and minimum function evaluations.
+  regime: Finite-budget continuous optimization (up to 2×10⁵ function evaluations)
+    on multimodal and unimodal benchmark landscapes with many local optima.
+  invariants: The globally best fitness value is monotonically non-decreasing; particle
+    positions remain within search space bounds; the evolutionary factor f always
+    lies in [0, 1] by construction of the normalization.
 failed_attempts:
 - approach: Fixed parameter tuning (constant c₁ = c₂ = 2.0)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A single fixed pair of acceleration coefficients works for some problems but fails on
-    others requiring different exploration-exploitation balances, because the correct balance depends
-    on the swarm's current state which varies across generations and problem landscapes.
+  why_it_failed: A single fixed pair of acceleration coefficients works for some problems
+    but fails on others requiring different exploration-exploitation balances, because
+    the correct balance depends on the swarm's current state which varies across generations
+    and problem landscapes.
   span: s:004
-- approach: Linear time-varying schedules (HPSO-TVAC with linearly decreasing c₁ and increasing c₂)
+- approach: Linear time-varying schedules (HPSO-TVAC with linearly decreasing c₁ and
+    increasing c₂)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Linearly varying coefficients over time ignore the actual evolutionary state of the swarm
-    at any given generation, so the schedule may over-explore when the swarm has already converged or
-    over-exploit when it is still in a productive exploration phase.
+  why_it_failed: Linearly varying coefficients over time ignore the actual evolutionary
+    state of the swarm at any given generation, so the schedule may over-explore when
+    the swarm has already converged or over-exploit when it is still in a productive
+    exploration phase.
   span: s:004
-- approach: Mutation, reset, and reinitialization strategies triggered by stagnation detection
+- approach: Mutation, reset, and reinitialization strategies triggered by stagnation
+    detection
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These auxiliary operations operated blindly without a systematic diagnostic of the swarm's
-    true state, unable to distinguish genuine convergence from a temporary exploitation phase, leading
-    to unnecessary or mistimed interventions.
+  why_it_failed: These auxiliary operations operated blindly without a systematic
+    diagnostic of the swarm's true state, unable to distinguish genuine convergence
+    from a temporary exploitation phase, leading to unnecessary or mistimed interventions.
   span: s:003
 operator_interface:
   requires:
-  - A population of candidate solutions in a metric space with a computable pairwise distance
+  - A population of candidate solutions in a metric space with a computable pairwise
+    distance
   - A scalar fitness function evaluable per candidate
   - A known global-best candidate updated each generation
   - Bounded search domain (X_max, X_min) per dimension for perturbation scaling
   produces:
-  - Real-time classification of population into discrete evolutionary states (exploration / exploitation
-    / convergence / jumping-out)
-  - Adaptively tuned control parameters (inertia weight, acceleration coefficients) mapped from the estimated
-    state
-  - Escape maneuver (elitist perturbation) triggered only when convergence state is detected
+  - Real-time classification of population into discrete evolutionary states (exploration
+    / exploitation / convergence / jumping-out)
+  - Adaptively tuned control parameters (inertia weight, acceleration coefficients)
+    mapped from the estimated state
+  - Escape maneuver (elitist perturbation) triggered only when convergence state is
+    detected
   conflicts_with:
   - Populations too small for reliable mean-distance estimation (N < ~5)
   - Search spaces where Euclidean distance is meaningless or undefined
-  - Problems where the global-best particle is frequently replaced (state estimate becomes noisy)
+  - Problems where the global-best particle is frequently replaced (state estimate
+    becomes noisy)
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'A population-based iterative search system continuously estimates its own evolutionary
-    state from a normalized distribution statistic, classifies that state via fuzzy membership, and closes
-    a feedback loop by adaptively tuning control parameters and triggering a targeted perturbation when
-    a stagnation state is detected.
+  abstract_form: 'A population-based iterative search system continuously estimates
+    its own evolutionary state from a normalized distribution statistic, classifies
+    that state via fuzzy membership, and closes a feedback loop by adaptively tuning
+    control parameters and triggering a targeted perturbation when a stagnation state
+    is detected.
 
     '
-  before_state: 'A population of candidate solutions evolving under fixed or rigidly scheduled control
-    parameters, with no mechanism to diagnose whether the population is exploring, exploiting, converging
-    prematurely, or trapped.
+  before_state: 'A population of candidate solutions evolving under fixed or rigidly
+    scheduled control parameters, with no mechanism to diagnose whether the population
+    is exploring, exploiting, converging prematurely, or trapped.
 
     '
-  obstacle: 'The search dynamics are non-stationary—the optimal parameter regime shifts as the population
-    transitions between exploration and exploitation—but the controller is open-loop (fixed or time-scheduled),
-    so it cannot distinguish a healthy exploitation phase from premature convergence, leading to either
-    wasted evaluations or entrapment in local optima.
+  obstacle: 'The search dynamics are non-stationary—the optimal parameter regime shifts
+    as the population transitions between exploration and exploitation—but the controller
+    is open-loop (fixed or time-scheduled), so it cannot distinguish a healthy exploitation
+    phase from premature convergence, leading to either wasted evaluations or entrapment
+    in local optima.
 
     '
-  transformation: '(1) Compute a normalized scalar statistic f ∈ [0,1] from the mean pairwise distance
-    of the best candidate relative to the population spread. (2) Map f through fuzzy membership functions
-    to classify the current state into one of four discrete categories. (3) Apply a sigmoid mapping ω(f)
-    to adapt the primary control parameter and state-dependent bounded rules to adjust secondary control
-    parameters. (4) When the convergence state is detected, apply a dimension-selective Gaussian perturbation
-    to the best candidate, scaled by the domain extent and a linearly decreasing variance, then accept
-    or reject based on fitness improvement.
+  transformation: '(1) Compute a normalized scalar statistic f ∈ [0,1] from the mean
+    pairwise distance of the best candidate relative to the population spread. (2)
+    Map f through fuzzy membership functions to classify the current state into one
+    of four discrete categories. (3) Apply a sigmoid mapping ω(f) to adapt the primary
+    control parameter and state-dependent bounded rules to adjust secondary control
+    parameters. (4) When the convergence state is detected, apply a dimension-selective
+    Gaussian perturbation to the best candidate, scaled by the domain extent and a
+    linearly decreasing variance, then accept or reject based on fitness improvement.
 
     '
-  invariant_exploited: 'The mean-distance-to-population statistic is a monotone proxy for population diversity:
-    a large value indicates the best candidate is isolated (exploration), a small value indicates the
-    swarm has collapsed (convergence). This monotone relationship allows a single scalar to serve as a
-    sufficient state variable for the feedback controller, without needing to track individual particle
+  invariant_exploited: 'The mean-distance-to-population statistic is a monotone proxy
+    for population diversity: a large value indicates the best candidate is isolated
+    (exploration), a small value indicates the swarm has collapsed (convergence).
+    This monotone relationship allows a single scalar to serve as a sufficient state
+    variable for the feedback controller, without needing to track individual particle
     trajectories.
 
     '
-  cost_paid: 'O(N² · d) per generation for pairwise distance computation (negligible relative to fitness
-    evaluation in most settings); fuzzy membership and sigmoid mapping add O(1) overhead; the elitist
-    perturbation adds one extra fitness evaluation per generation during convergence states; the four-state
-    classification and parameter adaptation rules introduce hyperparameters (sigmoid constants, δ bounds,
-    σ schedule) that are problem-independent but require tuning.
+  cost_paid: 'O(N² · d) per generation for pairwise distance computation (negligible
+    relative to fitness evaluation in most settings); fuzzy membership and sigmoid
+    mapping add O(1) overhead; the elitist perturbation adds one extra fitness evaluation
+    per generation during convergence states; the four-state classification and parameter
+    adaptation rules introduce hyperparameters (sigmoid constants, δ bounds, σ schedule)
+    that are problem-independent but require tuning.
 
     '
   preconditions:
   - Population size N ≥ ~10 for stable mean-distance estimation
-  - Search space is a bounded metric space with a meaningful Euclidean (or equivalent) distance
+  - Search space is a bounded metric space with a meaningful Euclidean (or equivalent)
+    distance
   - A scalar fitness function is available and deterministic or low-noise
   - The global-best candidate is tracked and updated each generation
   failure_modes:
-  - On very high-dimensional spaces, Euclidean distance concentrates and loses discriminative power, causing
-    the state estimate f to become uninformative
-  - If the population collapses to a single point before the convergence state is detected, the elitist
-    perturbation may be insufficient to escape a deep local optimum
-  - The four-state fuzzy classification is coarse; on landscapes requiring fine-grained intermediate behaviors
-    (e.g., multi-modal with many basins of different depths), the discrete state labels may be too blunt
-  - No free lunch: the method does not dominate all problem classes—on simple unimodal landscapes, fixed-parameter
-      variants may converge faster because the state-estimation overhead is pure cost
+  - On very high-dimensional spaces, Euclidean distance concentrates and loses discriminative
+    power, causing the state estimate f to become uninformative
+  - If the population collapses to a single point before the convergence state is
+    detected, the elitist perturbation may be insufficient to escape a deep local
+    optimum
+  - The four-state fuzzy classification is coarse; on landscapes requiring fine-grained
+    intermediate behaviors (e.g., multi-modal with many basins of different depths),
+    the discrete state labels may be too blunt
+  - No free lunch: the method does not dominate all problem classes—on simple unimodal
+      landscapes, fixed-parameter variants may converge faster because the state-estimation
+      overhead is pure cost
 sources:
 - id: W2123066915
   title: Adaptive Particle Swarm Optimization
@@ -185,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

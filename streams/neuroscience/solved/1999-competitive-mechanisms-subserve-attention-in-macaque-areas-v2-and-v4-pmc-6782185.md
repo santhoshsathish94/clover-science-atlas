@@ -12,125 +12,139 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: d2e4c6b8655f93e2e81f3481d8d6a5f5ad44e9258bb4e4fd578ddf5c362d4626
-one_sentence_insight: Attention biases competition between stimuli in a neuron's receptive field so the
-  attended stimulus dominates the cell's response.
-the_trick: The authors plotted sensory interaction (SI) against selectivity (SE) for every reference–probe
-  pair and fit a linear regression whose slope directly measures the relative weighting of reference versus
-  probe in determining the pair response. Attention to one stimulus shifts this slope, providing a single
-  scalar that quantifies how attention rebalances competition without needing to disentangle individual
-  stimulus contributions.
-counterfactual: Without the SI–SE regression framework, attention effects on single stimuli (where no
-  competition exists) would have been mistaken for the primary mechanism, obscuring the fact that attention's
-  greatest impact occurs specifically when multiple stimuli appear together within a cell's receptive
-  field.
+one_sentence_insight: Attention biases competition between stimuli in a neuron's receptive
+  field so the attended stimulus dominates the cell's response.
+the_trick: The authors plotted sensory interaction (SI) against selectivity (SE) for
+  every reference–probe pair and fit a linear regression whose slope directly measures
+  the relative weighting of reference versus probe in determining the pair response.
+  Attention to one stimulus shifts this slope, providing a single scalar that quantifies
+  how attention rebalances competition without needing to disentangle individual stimulus
+  contributions.
+counterfactual: Without the SI–SE regression framework, attention effects on single
+  stimuli (where no competition exists) would have been mistaken for the primary mechanism,
+  obscuring the fact that attention's greatest impact occurs specifically when multiple
+  stimuli appear together within a cell's receptive field.
 enabling_conditions:
-- Simultaneous presentation of reference and probe stimuli within a single neuron's receptive field
-- Normalized response measures enabling cross-cell comparison of selectivity and interaction indices
-- Linear relationship between SI and SE validated empirically (r² ≈ 0.53) across populations in V2 and
-  V4
-- Biased-competition model (Grossberg 1973) providing mechanistic grounding for slope changes
+- Simultaneous presentation of reference and probe stimuli within a single neuron's
+  receptive field
+- Normalized response measures enabling cross-cell comparison of selectivity and interaction
+  indices
+- Linear relationship between SI and SE validated empirically (r² ≈ 0.53) across populations
+  in V2 and V4
+- Biased-competition model (Grossberg 1973) providing mechanistic grounding for slope
+  changes
 problem_structure:
-  objects: Single neurons in macaque extrastriate cortex (V2, V4) each with a receptive field containing
-    multiple stimuli; each stimulus elicits a normalized firing rate; pairs of stimuli (reference, probe)
-    produce a combined pair response.
-  unknown: The relative weighting parameter w that determines how much each stimulus in a pair contributes
-    to the neuron's pair response, and how w shifts under spatial attention directed to reference versus
-    probe.
-  constraints: Responses must be normalized to allow cross-cell comparison; the SI–SE relationship must
-    be approximately linear; attention effects are measured as changes in regression slope and intercept,
-    not as absolute firing-rate changes.
-  objective: Quantify how attention modulates the competitive balance between stimuli by measuring slope
-    changes in the SI–SE regression and verifying predictions of a biased-competition model.
-  regime: Population-level single-unit recordings in macaque V2 and V4 under spatial attention with multiple
-    stimuli in receptive fields; finite-sample regime with sufficient trials per condition for regression
-    fitting.
-  invariants: The linear SI–SE relationship holds across attention conditions (only slope and intercept
-    shift); the sign of SE is preserved (which stimulus alone drives the cell more does not reverse);
-    attention effects are consistent in direction across V2 and V4 populations.
+  objects: Single neurons in macaque extrastriate cortex (V2, V4) each with a receptive
+    field containing multiple stimuli; each stimulus elicits a normalized firing rate;
+    pairs of stimuli (reference, probe) produce a combined pair response.
+  unknown: The relative weighting parameter w that determines how much each stimulus
+    in a pair contributes to the neuron's pair response, and how w shifts under spatial
+    attention directed to reference versus probe.
+  constraints: Responses must be normalized to allow cross-cell comparison; the SI–SE
+    relationship must be approximately linear; attention effects are measured as changes
+    in regression slope and intercept, not as absolute firing-rate changes.
+  objective: Quantify how attention modulates the competitive balance between stimuli
+    by measuring slope changes in the SI–SE regression and verifying predictions of
+    a biased-competition model.
+  regime: Population-level single-unit recordings in macaque V2 and V4 under spatial
+    attention with multiple stimuli in receptive fields; finite-sample regime with
+    sufficient trials per condition for regression fitting.
+  invariants: The linear SI–SE relationship holds across attention conditions (only
+    slope and intercept shift); the sign of SE is preserved (which stimulus alone
+    drives the cell more does not reverse); attention effects are consistent in direction
+    across V2 and V4 populations.
 failed_attempts:
-- approach: Nonspatial attention manipulations (form-based cue matching, task engagement) studied in isolation
-    from spatial competition
+- approach: Nonspatial attention manipulations (form-based cue matching, task engagement)
+    studied in isolation from spatial competition
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior studies manipulated nonspatial variables such as whether stimuli matched the form
-    of a cue or whether the monkey was engaged in a particular task, but the relationship between such
-    nonspatial attention effects and spatial competition was not yet clear, leaving it impossible to determine
-    whether attention acts as a competitive bias.
+  why_it_failed: Prior studies manipulated nonspatial variables such as whether stimuli
+    matched the form of a cue or whether the monkey was engaged in a particular task,
+    but the relationship between such nonspatial attention effects and spatial competition
+    was not yet clear, leaving it impossible to determine whether attention acts as
+    a competitive bias.
   span: s:017
-- approach: Qualitative observation that attention modulates responses most when multiple stimuli are
-    present, without a quantitative metric
+- approach: Qualitative observation that attention modulates responses most when multiple
+    stimuli are present, without a quantitative metric
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without a method to disentangle the contribution of each stimulus in a pair, it was impossible
-    to quantify how attention shifts the balance of influence between competing inputs, so the key observable
-    — a scalar weighting parameter — remained unmeasured.
+  why_it_failed: Without a method to disentangle the contribution of each stimulus
+    in a pair, it was impossible to quantify how attention shifts the balance of influence
+    between competing inputs, so the key observable — a scalar weighting parameter
+    — remained unmeasured.
   span: s:001
 operator_interface:
   requires:
-  - A set of >=2 competing inputs whose individual-alone and joint responses can each be measured on a
-    common normalized scale
-  - A controllable attention or weighting signal that can be toggled across conditions to shift the competition
-    balance
-  - A linear regime in which joint response is approximately a weighted combination of individual responses
-    plus an offset
+  - A set of >=2 competing inputs whose individual-alone and joint responses can each
+    be measured on a common normalized scale
+  - A controllable attention or weighting signal that can be toggled across conditions
+    to shift the competition balance
+  - A linear regime in which joint response is approximately a weighted combination
+    of individual responses plus an offset
   produces:
-  - A scalar competition weight w in [0,1] quantifying the relative influence of each competing input
-    on the joint response
-  - A predicted joint response PAIR = w * INPUT_A + (1-w) * INPUT_B + offset for any new pair of inputs
-  - A testable prediction that attention shifts w monotonically toward the attended input
+  - A scalar competition weight w in [0,1] quantifying the relative influence of each
+    competing input on the joint response
+  - A predicted joint response PAIR = w * INPUT_A + (1-w) * INPUT_B + offset for any
+    new pair of inputs
+  - A testable prediction that attention shifts w monotonically toward the attended
+    input
   conflicts_with:
-  - When one or both inputs saturate the response range, the linear SI-SE relationship breaks and slope
-    estimates become unreliable
-  - When more than two inputs compete simultaneously, the pairwise linear model may not extend to higher-order
-    interactions without additional terms
+  - When one or both inputs saturate the response range, the linear SI-SE relationship
+    breaks and slope estimates become unreliable
+  - When more than two inputs compete simultaneously, the pairwise linear model may
+    not extend to higher-order interactions without additional terms
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A pairwise competition between two inputs is quantified by regressing the sensory-interaction
-    index (SI) on the selectivity index (SE) across many input pairs, extracting a scalar competition
-    weight w whose shift under an external control signal reveals how that signal biases the competition
-    outcome.
+  abstract_form: 'A pairwise competition between two inputs is quantified by regressing
+    the sensory-interaction index (SI) on the selectivity index (SE) across many input
+    pairs, extracting a scalar competition weight w whose shift under an external
+    control signal reveals how that signal biases the competition outcome.
 
     '
-  before_state: 'Two competing inputs each elicit a measurable individual response; their joint response
-    is observed but the relative weighting each input receives in determining the joint output is unknown
-    and unquantified.
+  before_state: 'Two competing inputs each elicit a measurable individual response;
+    their joint response is observed but the relative weighting each input receives
+    in determining the joint output is unknown and unquantified.
 
     '
-  obstacle: 'Without a metric that simultaneously captures which input alone drives the system more (selectivity)
-    and how adding the second input changes the joint response (interaction), it is impossible to disentangle
-    the contribution of each input or to measure how an external control signal shifts the balance of
-    influence.
+  obstacle: 'Without a metric that simultaneously captures which input alone drives
+    the system more (selectivity) and how adding the second input changes the joint
+    response (interaction), it is impossible to disentangle the contribution of each
+    input or to measure how an external control signal shifts the balance of influence.
 
     '
-  transformation: 'For each ordered pair (reference, probe), compute SE_i = PROBE_i - REF and SI_i = PAIR_i
-    - REF, then fit SI = w * SE + offset by linear regression across all pairs; the slope w is the competition
-    weight. Vary the external control signal and observe the shift in w to determine the direction and
-    magnitude of bias.
+  transformation: 'For each ordered pair (reference, probe), compute SE_i = PROBE_i
+    - REF and SI_i = PAIR_i - REF, then fit SI = w * SE + offset by linear regression
+    across all pairs; the slope w is the competition weight. Vary the external control
+    signal and observe the shift in w to determine the direction and magnitude of
+    bias.
 
     '
-  invariant_exploited: 'Linearity of the SI-SE relationship: the joint response is approximately a convex
-    combination of individual responses, so a single scalar slope captures the entire competition structure
-    and its modulation by the control signal.
+  invariant_exploited: 'Linearity of the SI-SE relationship: the joint response is
+    approximately a convex combination of individual responses, so a single scalar
+    slope captures the entire competition structure and its modulation by the control
+    signal.
 
     '
-  cost_paid: 'Requires measuring all individual-alone and joint-pair responses (O(N^2) conditions for
-    N stimuli); the linear approximation ignores higher-order nonlinear interactions; the intercept shift
-    (response gain) is confounded with the slope change (competition bias) unless separately estimated.
+  cost_paid: 'Requires measuring all individual-alone and joint-pair responses (O(N^2)
+    conditions for N stimuli); the linear approximation ignores higher-order nonlinear
+    interactions; the intercept shift (response gain) is confounded with the slope
+    change (competition bias) unless separately estimated.
 
     '
   preconditions:
-  - Individual and joint responses must be measurable on a common normalized scale (e.g., normalized firing
-    rates)
-  - The system must operate in a regime where joint response is approximately linear in individual responses
-    (no saturation)
-  - The external control signal must be independently manipulable and time-locked to the stimulus presentation
+  - Individual and joint responses must be measurable on a common normalized scale
+    (e.g., normalized firing rates)
+  - The system must operate in a regime where joint response is approximately linear
+    in individual responses (no saturation)
+  - The external control signal must be independently manipulable and time-locked
+    to the stimulus presentation
   failure_modes:
-  - When one input saturates the response range, SI no longer scales linearly with SE and the slope estimate
-    becomes biased
-  - When the number of competing inputs exceeds two, pairwise decomposition may miss emergent higher-order
-    interactions
-  - When the external control signal is weak or noisy, the slope shift may not reach statistical significance,
-    masking the competition bias
+  - When one input saturates the response range, SI no longer scales linearly with
+    SE and the slope estimate becomes biased
+  - When the number of competing inputs exceeds two, pairwise decomposition may miss
+    emergent higher-order interactions
+  - When the external control signal is weak or noisy, the slope shift may not reach
+    statistical significance, masking the competition bias
 sources:
 - id: PMC-6782185
   title: Competitive Mechanisms Subserve Attention in Macaque Areas V2 and V4
@@ -174,6 +188,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1606.03908
 kind: solved_problem
-title: Poisson-Boltzmann study of the effective electrostatic interaction between colloids at an electrolyte
-  interface
+title: Poisson-Boltzmann study of the effective electrostatic interaction between
+  colloids at an electrolyte interface
 year: 2016
 streams:
 - chemistry
@@ -13,133 +13,153 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 6414ab2e3241f00b9384df721f9d42c55abc5fcc7dcd072e09b93056b2b17099
-one_sentence_insight: Linearized Poisson-Boltzmann theory significantly overestimates short-range electrostatic
-  interactions between colloids at an electrolyte interface and misses qualitative features of the line
-  contribution.
-the_trick: Replace spherical colloids with planar walls via the Derjaguin approximation and solve the
-  full nonlinear PB equation numerically using a finite element method based on minimization of a free-energy
-  functional. Expand the nonlinear cosh term to a controlled degree n, allowing systematic comparison
-  between linear and fully nonlinear results and demonstrating convergence by n ≥ 4.
-counterfactual: Without the nonlinear treatment, one would miss the dependence of the line interaction
-  on the Donnan potential and the solvation properties of the two adjacent fluids, which are entirely
-  absent within linear theory. The linear theory also predicts the line interaction is always attractive,
-  which is qualitatively wrong.
+one_sentence_insight: Linearized Poisson-Boltzmann theory significantly overestimates
+  short-range electrostatic interactions between colloids at an electrolyte interface
+  and misses qualitative features of the line contribution.
+the_trick: Replace spherical colloids with planar walls via the Derjaguin approximation
+  and solve the full nonlinear PB equation numerically using a finite element method
+  based on minimization of a free-energy functional. Expand the nonlinear cosh term
+  to a controlled degree n, allowing systematic comparison between linear and fully
+  nonlinear results and demonstrating convergence by n ≥ 4.
+counterfactual: Without the nonlinear treatment, one would miss the dependence of
+  the line interaction on the Donnan potential and the solvation properties of the
+  two adjacent fluids, which are entirely absent within linear theory. The linear
+  theory also predicts the line interaction is always attractive, which is qualitatively
+  wrong.
 enabling_conditions:
-- Derjaguin approximation valid at short inter-particle separations (spherical colloids replaced by planar
-  walls)
-- Flat three-phase contact line geometry with two immiscible electrolyte solutions of distinct permittivities
-  and ionic strengths
-- Finite element method based on free-energy functional minimization handles the nonlinear cosh term systematically
-- Controlled expansion order n allows convergence check; n ≥ 4 suffices for quantitative accuracy
+- Derjaguin approximation valid at short inter-particle separations (spherical colloids
+  replaced by planar walls)
+- Flat three-phase contact line geometry with two immiscible electrolyte solutions
+  of distinct permittivities and ionic strengths
+- Finite element method based on free-energy functional minimization handles the nonlinear
+  cosh term systematically
+- Controlled expansion order n allows convergence check; n ≥ 4 suffices for quantitative
+  accuracy
 problem_structure:
-  objects: Two identical charged colloidal particles (or planar walls) at a flat fluid-fluid interface
-    separating two immiscible electrolyte solutions with distinct permittivities ε₁, ε₂ and ionic strengths
-    I₁, I₂. The electrostatic potential Φ(r) is a field defined across the three-phase geometry.
-  unknown: The effective electrostatic interaction energy between a pair of colloids as a function of
-    inter-particle separation L, decomposed into surface contributions ω_γ,i(L) and a line contribution
-    ω_τ(L) at the three-phase contact line.
-  constraints: Boundary conditions on surface charge density σ on wall surfaces; continuity of displacement
-    field at the dielectric interface; bulk electroneutrality in each phase; Donnan potential Φ_D set
-    by ionic strength asymmetry; PB mean-field description assumes point ions in continuum solvent.
-  objective: Determine the separation-dependent effective pair interaction (surface and line contributions)
-    by numerically solving the nonlinear PB equation and decomposing the L-dependent free energy into
-    area-scaling and length-scaling parts.
-  regime: Short inter-particle separations at a planar fluid-fluid interface where the Derjaguin approximation
-    holds; highly charged colloids where electrostatic energy of a single charge is comparable to thermal
-    energy, violating linearization; mean-field PB regime (no ion correlations).
-  invariants: Total surface charge on each wall; bulk potentials and ionic strengths in each phase; the
-    contact angle geometry (90° for symmetric case); the decomposition of interaction into surface and
-    line contributions is preserved across all expansion orders n.
+  objects: Two identical charged colloidal particles (or planar walls) at a flat fluid-fluid
+    interface separating two immiscible electrolyte solutions with distinct permittivities
+    ε₁, ε₂ and ionic strengths I₁, I₂. The electrostatic potential Φ(r) is a field
+    defined across the three-phase geometry.
+  unknown: The effective electrostatic interaction energy between a pair of colloids
+    as a function of inter-particle separation L, decomposed into surface contributions
+    ω_γ,i(L) and a line contribution ω_τ(L) at the three-phase contact line.
+  constraints: Boundary conditions on surface charge density σ on wall surfaces; continuity
+    of displacement field at the dielectric interface; bulk electroneutrality in each
+    phase; Donnan potential Φ_D set by ionic strength asymmetry; PB mean-field description
+    assumes point ions in continuum solvent.
+  objective: Determine the separation-dependent effective pair interaction (surface
+    and line contributions) by numerically solving the nonlinear PB equation and decomposing
+    the L-dependent free energy into area-scaling and length-scaling parts.
+  regime: Short inter-particle separations at a planar fluid-fluid interface where
+    the Derjaguin approximation holds; highly charged colloids where electrostatic
+    energy of a single charge is comparable to thermal energy, violating linearization;
+    mean-field PB regime (no ion correlations).
+  invariants: Total surface charge on each wall; bulk potentials and ionic strengths
+    in each phase; the contact angle geometry (90° for symmetric case); the decomposition
+    of interaction into surface and line contributions is preserved across all expansion
+    orders n.
 failed_attempts:
 - approach: Superposition approximation combined with linearization of the PB equation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The linearization assumes the electrostatic energy of a single charge in solution is
-    much smaller than thermal energy, which holds far from the particle surface but is violated at short
-    distances for most experimental setups. The superposition assumption itself has known drawbacks not
-    only at short but also at large distances, making both approximations jointly invalid in the regime
-    of interest.
+  why_it_failed: The linearization assumes the electrostatic energy of a single charge
+    in solution is much smaller than thermal energy, which holds far from the particle
+    surface but is violated at short distances for most experimental setups. The superposition
+    assumption itself has known drawbacks not only at short but also at large distances,
+    making both approximations jointly invalid in the regime of interest.
   span: s:006
 - approach: Linearized PB prediction of line interaction energy ω_τ(L)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The linearized theory predicts that ω_τ(L) is independent of the Donnan potential Φ_D
-    and always attractive at all separations, which is qualitatively wrong when nonlinear effects are
-    included. The nonlinear theory shows ω_τ(L) can become repulsive and depends strongly on Φ_D for n
-    ≥ 2, a feature entirely inaccessible to linear theory.
+  why_it_failed: The linearized theory predicts that ω_τ(L) is independent of the
+    Donnan potential Φ_D and always attractive at all separations, which is qualitatively
+    wrong when nonlinear effects are included. The nonlinear theory shows ω_τ(L) can
+    become repulsive and depends strongly on Φ_D for n ≥ 2, a feature entirely inaccessible
+    to linear theory.
   span: s:013
 operator_interface:
   requires:
-  - A system whose free energy can be written as a functional of a scalar field with a nonlinear source
-    term (e.g., cosh-type Boltzmann response)
-  - A geometry admitting reduction to a lower-dimensional or planar canonical form (e.g., Derjaguin approximation
-    valid at short separations)
-  - A controlled expansion parameter (integer order n) to interpolate between linear and fully nonlinear
-    regimes
+  - A system whose free energy can be written as a functional of a scalar field with
+    a nonlinear source term (e.g., cosh-type Boltzmann response)
+  - A geometry admitting reduction to a lower-dimensional or planar canonical form
+    (e.g., Derjaguin approximation valid at short separations)
+  - A controlled expansion parameter (integer order n) to interpolate between linear
+    and fully nonlinear regimes
   produces:
-  - Converged numerical solution of the nonlinear field equation to arbitrary controlled order n
-  - Decomposition of interaction energy into geometrically distinct contributions (area-scaling and line-scaling)
-  - Systematic comparison between linear (n=1) and nonlinear (n>=2) predictions revealing qualitative
-    sign changes
+  - Converged numerical solution of the nonlinear field equation to arbitrary controlled
+    order n
+  - Decomposition of interaction energy into geometrically distinct contributions
+    (area-scaling and line-scaling)
+  - Systematic comparison between linear (n=1) and nonlinear (n>=2) predictions revealing
+    qualitative sign changes
   conflicts_with:
-  - Geometries where the planar/lower-dimensional reduction is invalid (large separations relative to
-    curvature radius)
-  - Systems where the mean-field approximation underlying the free-energy functional breaks down (strong
-    correlations, finite ion size)
+  - Geometries where the planar/lower-dimensional reduction is invalid (large separations
+    relative to curvature radius)
+  - Systems where the mean-field approximation underlying the free-energy functional
+    breaks down (strong correlations, finite ion size)
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Minimize a free-energy functional containing a nonlinear (cosh-type) source term expanded
-    to controlled order n via a finite-element Rayleigh-Ritz method, after reducing a curved-boundary
-    geometry to a planar canonical form, to obtain interaction energies decomposed into geometrically
-    distinct scaling contributions.
+  abstract_form: 'Minimize a free-energy functional containing a nonlinear (cosh-type)
+    source term expanded to controlled order n via a finite-element Rayleigh-Ritz
+    method, after reducing a curved-boundary geometry to a planar canonical form,
+    to obtain interaction energies decomposed into geometrically distinct scaling
+    contributions.
 
     '
-  before_state: 'A pair of curved boundaries immersed in an asymmetric medium, interacting through a nonlinear
-    mean-field equation whose linearized version is known analytically but breaks down at short separations.
+  before_state: 'A pair of curved boundaries immersed in an asymmetric medium, interacting
+    through a nonlinear mean-field equation whose linearized version is known analytically
+    but breaks down at short separations.
 
     '
-  obstacle: 'Linearization of the governing nonlinear field equation is invalid at short inter-boundary
-    distances for strongly charged surfaces, and the superposition approximation fails at all distances;
-    the linear theory predicts qualitatively wrong (always attractive, parameter-independent) interaction
-    for the line-scaling contribution.
+  obstacle: 'Linearization of the governing nonlinear field equation is invalid at
+    short inter-boundary distances for strongly charged surfaces, and the superposition
+    approximation fails at all distances; the linear theory predicts qualitatively
+    wrong (always attractive, parameter-independent) interaction for the line-scaling
+    contribution.
 
     '
-  transformation: '(1) Replace curved boundaries with parallel planar walls via a curvature-radius-to-separation
-    ratio approximation. (2) Formulate the nonlinear field equation as minimization of a functional containing
-    cosh(beta*e*(Phi - Phi_b)) plus gradient-squared terms. (3) Expand cosh to controlled polynomial degree
-    n, solving iteratively at each order via finite-element discretization. (4) Decompose the L-dependent
-    interaction into area-scaling and line-scaling contributions by subtracting single-wall self-energies.
+  transformation: '(1) Replace curved boundaries with parallel planar walls via a
+    curvature-radius-to-separation ratio approximation. (2) Formulate the nonlinear
+    field equation as minimization of a functional containing cosh(beta*e*(Phi - Phi_b))
+    plus gradient-squared terms. (3) Expand cosh to controlled polynomial degree n,
+    solving iteratively at each order via finite-element discretization. (4) Decompose
+    the L-dependent interaction into area-scaling and line-scaling contributions by
+    subtracting single-wall self-energies.
 
     '
-  invariant_exploited: 'The free-energy functional is convex in the potential for the full nonlinear cosh
-    form, guaranteeing a unique minimizer; the controlled-order expansion preserves the variational structure
-    at each truncation level, enabling systematic convergence monitoring.
+  invariant_exploited: 'The free-energy functional is convex in the potential for
+    the full nonlinear cosh form, guaranteeing a unique minimizer; the controlled-order
+    expansion preserves the variational structure at each truncation level, enabling
+    systematic convergence monitoring.
 
     '
-  cost_paid: 'Numerical cost of finite-element meshing and iterative solution at each expansion order
-    n; geometric approximation error from replacing curved boundaries with planar walls (valid only at
-    short separations); truncation error controlled by n but requiring n >= 4 for convergence.
+  cost_paid: 'Numerical cost of finite-element meshing and iterative solution at each
+    expansion order n; geometric approximation error from replacing curved boundaries
+    with planar walls (valid only at short separations); truncation error controlled
+    by n but requiring n >= 4 for convergence.
 
     '
   preconditions:
-  - The system admits a mean-field (Poisson-Boltzmann-level) description of the nonlinear response
+  - The system admits a mean-field (Poisson-Boltzmann-level) description of the nonlinear
+    response
   - A geometric reduction (e.g., Derjaguin) is valid at the length scales of interest
-  - The nonlinear source term has a known analytic expansion (cosh or exponential) allowing controlled-order
-    truncation
-  - Boundary conditions on surface charge or potential are well-defined on the reduced geometry
+  - The nonlinear source term has a known analytic expansion (cosh or exponential)
+    allowing controlled-order truncation
+  - Boundary conditions on surface charge or potential are well-defined on the reduced
+    geometry
   failure_modes:
-  - The planar-wall reduction fails at large separations where curvature effects dominate, yielding incorrect
-    interaction magnitudes
-  - Mean-field approximation breaks down for strongly correlated systems or finite-ion-size effects not
-    captured by the cosh functional
-  - Convergence in n is slow or non-monotone for extreme parameter combinations (very high surface charge,
-    very asymmetric ionic strengths)
-  - The decomposition into area and line contributions becomes ambiguous when the reduced geometry no
-    longer separates these scales cleanly
+  - The planar-wall reduction fails at large separations where curvature effects dominate,
+    yielding incorrect interaction magnitudes
+  - Mean-field approximation breaks down for strongly correlated systems or finite-ion-size
+    effects not captured by the cosh functional
+  - Convergence in n is slow or non-monotone for extreme parameter combinations (very
+    high surface charge, very asymmetric ionic strengths)
+  - The decomposition into area and line contributions becomes ambiguous when the
+    reduced geometry no longer separates these scales cleanly
 sources:
 - id: ARXIV-1606.03908
-  title: Poisson-Boltzmann study of the effective electrostatic interaction between colloids at an electrolyte
-    interface
+  title: Poisson-Boltzmann study of the effective electrostatic interaction between
+    colloids at an electrolyte interface
   url: https://arxiv.org/abs/1606.03908
 solves:
 - P-poisson-boltzmann-study-of-the-effective-electrostatic-i
@@ -183,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

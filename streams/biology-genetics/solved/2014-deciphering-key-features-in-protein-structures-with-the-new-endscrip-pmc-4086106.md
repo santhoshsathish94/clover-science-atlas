@@ -12,141 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 394e9109783b77b4aab36dcf8433aa7d436ed89ad6e2b7f42ad569b3227fe04d
-one_sentence_insight: ENDscript 2 parallelizes PostScript rendering with OpenMP, migrates to 64-bit memory,
-  and upgrades alignment tools to handle thousands of protein sequences without queuing.
-the_trick: The rendering core of ESPript was rewritten with OpenMP parallelization directives so that
-  multiple CPU cores process different lines of the multiple sequence alignment simultaneously, eliminating
-  the line-by-line bottleneck. Simultaneously, the entire pipeline was migrated from 32-bit to x86_64
-  architecture and compiled with gfortran's -mcmodel=medium flag, lifting the hard 2 GB memory ceiling
-  that previously capped table sizes and made large-scale alignments impossible.
-counterfactual: Without OpenMP parallelization and the 64-bit memory migration, ENDscript would remain
-  bottlenecked by sequential line-by-line PostScript rendering and a 2 GB address-space limit, unable
-  to depict alignments exceeding a few hundred sequences or thousands of columns regardless of available
-  hardware.
+one_sentence_insight: ENDscript 2 parallelizes PostScript rendering with OpenMP, migrates
+  to 64-bit memory, and upgrades alignment tools to handle thousands of protein sequences
+  without queuing.
+the_trick: The rendering core of ESPript was rewritten with OpenMP parallelization
+  directives so that multiple CPU cores process different lines of the multiple sequence
+  alignment simultaneously, eliminating the line-by-line bottleneck. Simultaneously,
+  the entire pipeline was migrated from 32-bit to x86_64 architecture and compiled
+  with gfortran's -mcmodel=medium flag, lifting the hard 2 GB memory ceiling that
+  previously capped table sizes and made large-scale alignments impossible.
+counterfactual: Without OpenMP parallelization and the 64-bit memory migration, ENDscript
+  would remain bottlenecked by sequential line-by-line PostScript rendering and a
+  2 GB address-space limit, unable to depict alignments exceeding a few hundred sequences
+  or thousands of columns regardless of available hardware.
 enabling_conditions:
-- x86_64 platform with gfortran compiler supporting -mcmodel=medium for tables exceeding 2 GB
+- x86_64 platform with gfortran compiler supporting -mcmodel=medium for tables exceeding
+  2 GB
 - OpenMP-capable multi-core or multi-processor machine for parallel PostScript rendering
-- Replacement of legacy BLAST/ClustalW2 with BLAST+/Clustal Omega/MAFFT/MSAProbs for scalable sequence
-  search and alignment
-- Expansion to 12 complete genome databases plus UniProtKB/TrEMBL and PDBAA clustering at multiple identity
-  thresholds
+- Replacement of legacy BLAST/ClustalW2 with BLAST+/Clustal Omega/MAFFT/MSAProbs for
+  scalable sequence search and alignment
+- Expansion to 12 complete genome databases plus UniProtKB/TrEMBL and PDBAA clustering
+  at multiple identity thresholds
 problem_structure:
-  objects: Protein multiple sequence alignments (MSAs), PDB coordinate files, secondary structure annotations,
-    solvent accessibility profiles, hydropathy indices, and 3D structural superpositions of homologous
-    proteins.
-  unknown: Publication-quality flat figures and interactive 3D PyMOL representations that simultaneously
-    encode sequence conservation, secondary structure, biophysical properties, and structural deviations
-    across thousands of homologous sequences.
-  constraints: Rendering must complete within practical wall-clock time (target ~1 minute); memory allocation
-    for alignment tables must scale with sequence count and column count; alignment tools must handle
-    exponentially growing sequence databases; output must be human-readable and publication-ready without
-    manual editing.
-  objective: Maximize the number of aligned sequences and columns that can be rendered into publication-quality
-    figures within acceptable execution time and memory bounds, while maintaining accuracy of homology
-    detection and alignment.
-  regime: Modern bioinformatics regime where sequence and structure databases grow exponentially, requiring
-    processing of up to 2500 aligned sequences on 4500 columns without queuing.
-  invariants: Each PDB entry maps to a unique query sequence; secondary structure elements (helices, β-strands,
-    turns) are determined by experimental coordinates; conservation coloring follows identical/similar
-    residue classification; tube radius in Sausage representation is proportional to mean RMS deviation
-    per residue between superimposed Cα pairs.
+  objects: Protein multiple sequence alignments (MSAs), PDB coordinate files, secondary
+    structure annotations, solvent accessibility profiles, hydropathy indices, and
+    3D structural superpositions of homologous proteins.
+  unknown: Publication-quality flat figures and interactive 3D PyMOL representations
+    that simultaneously encode sequence conservation, secondary structure, biophysical
+    properties, and structural deviations across thousands of homologous sequences.
+  constraints: Rendering must complete within practical wall-clock time (target ~1
+    minute); memory allocation for alignment tables must scale with sequence count
+    and column count; alignment tools must handle exponentially growing sequence databases;
+    output must be human-readable and publication-ready without manual editing.
+  objective: Maximize the number of aligned sequences and columns that can be rendered
+    into publication-quality figures within acceptable execution time and memory bounds,
+    while maintaining accuracy of homology detection and alignment.
+  regime: Modern bioinformatics regime where sequence and structure databases grow
+    exponentially, requiring processing of up to 2500 aligned sequences on 4500 columns
+    without queuing.
+  invariants: Each PDB entry maps to a unique query sequence; secondary structure
+    elements (helices, β-strands, turns) are determined by experimental coordinates;
+    conservation coloring follows identical/similar residue classification; tube radius
+    in Sausage representation is proportional to mean RMS deviation per residue between
+    superimposed Cα pairs.
 failed_attempts:
 - approach: ENDscript 1 with legacy ESPript line-by-line PostScript rendering
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: ESPript rendered MSA PostScript files line-by-line, making execution time scale poorly
-    with alignment size and rendering large alignments impossible without queuing.
+  why_it_failed: ESPript rendered MSA PostScript files line-by-line, making execution
+    time scale poorly with alignment size and rendering large alignments impossible
+    without queuing.
   span: s:014
 - approach: ESPript 1 and 2 on 32-bit platforms
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: 32-bit platforms could only address 2 GB of memory, creating a hard architectural limit
-    that became binding as data volumes grew proportionally to the number of sequences and structures
-    in databases.
+  why_it_failed: 32-bit platforms could only address 2 GB of memory, creating a hard
+    architectural limit that became binding as data volumes grew proportionally to
+    the number of sequences and structures in databases.
   span: s:015
 - approach: Legacy BLAST and ClustalW2 for sequence search and alignment
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: BLAST and ClustalW2 lacked the scalability, accuracy, and performance of their modern
-    revisions (BLAST+, Clustal Omega), becoming insufficient for comprehensive homology searches against
-    exponentially growing databases.
+  why_it_failed: BLAST and ClustalW2 lacked the scalability, accuracy, and performance
+    of their modern revisions (BLAST+, Clustal Omega), becoming insufficient for comprehensive
+    homology searches against exponentially growing databases.
   span: s:017
 - approach: Contemporaneous tools (STRAP, Aline, Jalview 2, PROMALS3D) for MSA representation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These tools were designed for non-interactive MSA representation and could not handle
-    the scale of modern databases or produce the comprehensive primary-to-quaternary structure figures
-    that researchers needed.
+  why_it_failed: These tools were designed for non-interactive MSA representation
+    and could not handle the scale of modern databases or produce the comprehensive
+    primary-to-quaternary structure figures that researchers needed.
   span: s:004
 operator_interface:
   requires:
-  - A query object (sequence or structural) that admits homology search against indexed databases
-  - A rendering or computation core that can be decomposed into independent per-row or per-element tasks
-    for parallel dispatch
-  - A platform whose addressable memory exceeds the legacy 2 GB ceiling (x86_64 or equivalent)
+  - A query object (sequence or structural) that admits homology search against indexed
+    databases
+  - A rendering or computation core that can be decomposed into independent per-row
+    or per-element tasks for parallel dispatch
+  - A platform whose addressable memory exceeds the legacy 2 GB ceiling (x86_64 or
+    equivalent)
   - Compiler support for medium code model to allocate tables beyond 2 GB
   produces:
-  - Publication-quality flat figures encoding multi-layer annotations (sequence, secondary structure,
-    conservation, solvent accessibility, hydropathy, contacts) from a single query
-  - Interactive 3D representations with per-residue scalar fields (e.g., RMS deviation) mapped to geometric
-    primitives (tube radius, color ramp)
-  - Parallel-rendered alignment visualizations scaling to thousands of rows without queuing
+  - Publication-quality flat figures encoding multi-layer annotations (sequence, secondary
+    structure, conservation, solvent accessibility, hydropathy, contacts) from a single
+    query
+  - Interactive 3D representations with per-residue scalar fields (e.g., RMS deviation)
+    mapped to geometric primitives (tube radius, color ramp)
+  - Parallel-rendered alignment visualizations scaling to thousands of rows without
+    queuing
   conflicts_with:
-  - Input scale exceeding the 2500-sequence / 4500-column threshold even under medium code model
+  - Input scale exceeding the 2500-sequence / 4500-column threshold even under medium
+    code model
   - Rendering cores that cannot be parallelized (inherently sequential per-row dependencies)
   - Platforms restricted to 32-bit address space where -mcmodel=medium is unavailable
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A monolithic pipeline replaces legacy sequential, memory-bounded components with parallelized,
-    large-address-space equivalents and exposes a unified query-to-multilayer-figure interface, reducing
-    a multi-stage heterogeneous computation (search → align → render → project) to a single automated
-    workflow triggered by one input identifier.
+  abstract_form: 'A monolithic pipeline replaces legacy sequential, memory-bounded
+    components with parallelized, large-address-space equivalents and exposes a unified
+    query-to-multilayer-figure interface, reducing a multi-stage heterogeneous computation
+    (search → align → render → project) to a single automated workflow triggered by
+    one input identifier.
 
     '
-  before_state: 'A sequential, 32-bit-bounded rendering pipeline processes alignment rows one at a time,
-    limited to 2 GB addressable memory and a small set of indexed databases, unable to scale to thousands
-    of input rows or produce multi-layer annotated figures without manual orchestration of separate tools.
+  before_state: 'A sequential, 32-bit-bounded rendering pipeline processes alignment
+    rows one at a time, limited to 2 GB addressable memory and a small set of indexed
+    databases, unable to scale to thousands of input rows or produce multi-layer annotated
+    figures without manual orchestration of separate tools.
 
     '
-  obstacle: 'Two compounding bottlenecks: (1) the rendering core is inherently sequential (line-by-line
-    PostScript generation), creating an execution-time wall that grows linearly with input scale; (2)
-    the 32-bit address space imposes a hard 2 GB memory ceiling that caps the number of rows and columns
-    processable, regardless of available physical RAM.
+  obstacle: 'Two compounding bottlenecks: (1) the rendering core is inherently sequential
+    (line-by-line PostScript generation), creating an execution-time wall that grows
+    linearly with input scale; (2) the 32-bit address space imposes a hard 2 GB memory
+    ceiling that caps the number of rows and columns processable, regardless of available
+    physical RAM.
 
     '
-  transformation: '(a) Inject OpenMP parallel directives into the per-row rendering loop to distribute
-    independent row computations across available cores, converting O(N) sequential wall-time to O(N/P)
-    where P is core count. (b) Migrate to a 64-bit platform and compile with medium code model, lifting
-    the addressable-table ceiling from 2 GB to tens of GB. (c) Replace legacy search and alignment back-ends
-    with modern scalable equivalents. (d) Wrap the entire multi-stage pipeline behind a single-query automated
-    interface that outputs multiple figure types and interactive 3D sessions.
+  transformation: '(a) Inject OpenMP parallel directives into the per-row rendering
+    loop to distribute independent row computations across available cores, converting
+    O(N) sequential wall-time to O(N/P) where P is core count. (b) Migrate to a 64-bit
+    platform and compile with medium code model, lifting the addressable-table ceiling
+    from 2 GB to tens of GB. (c) Replace legacy search and alignment back-ends with
+    modern scalable equivalents. (d) Wrap the entire multi-stage pipeline behind a
+    single-query automated interface that outputs multiple figure types and interactive
+    3D sessions.
 
     '
-  invariant_exploited: 'Row-level independence in alignment rendering: each row''s PostScript output depends
-    only on its own data and the fixed column schema, not on other rows'' rendering state, making embarrassingly
-    parallel decomposition exact (no synchronization or reduction needed).
+  invariant_exploited: 'Row-level independence in alignment rendering: each row''s
+    PostScript output depends only on its own data and the fixed column schema, not
+    on other rows'' rendering state, making embarrassingly parallel decomposition
+    exact (no synchronization or reduction needed).
 
     '
-  cost_paid: 'Requires a 64-bit platform with compiler support for medium code model; parallel rendering
-    introduces per-core overhead and memory duplication of read-only rendering tables; the unified interface
-    couples all pipeline stages, so a failure in any back-end (search, alignment, rendering) blocks the
-    entire output; hard scale ceiling at ~2500 sequences / 4500 columns even after memory migration.
+  cost_paid: 'Requires a 64-bit platform with compiler support for medium code model;
+    parallel rendering introduces per-core overhead and memory duplication of read-only
+    rendering tables; the unified interface couples all pipeline stages, so a failure
+    in any back-end (search, alignment, rendering) blocks the entire output; hard
+    scale ceiling at ~2500 sequences / 4500 columns even after memory migration.
 
     '
   preconditions:
-  - Query object must be resolvable to a searchable sequence or structural entry in at least one indexed
-    database
-  - Rendering tasks must be decomposable into independent per-row units with no inter-row data dependencies
+  - Query object must be resolvable to a searchable sequence or structural entry in
+    at least one indexed database
+  - Rendering tasks must be decomposable into independent per-row units with no inter-row
+    data dependencies
   - Target platform must support 64-bit addressing and medium code model compilation
-  - Multiple cores or processors must be available for parallel dispatch to yield wall-time improvement
+  - Multiple cores or processors must be available for parallel dispatch to yield
+    wall-time improvement
   failure_modes:
-  - Input scale exceeds 2500 aligned sequences or 4500 columns, surpassing the medium code model table
-    allocation limit
-  - Rendering core contains hidden inter-row dependencies (e.g., cumulative state) that break embarrassingly
-    parallel decomposition
-  - Platform lacks 64-bit addressing or medium code model support, reverting to 2 GB ceiling
-  - Homology search returns insufficient or no hits, leaving alignment and downstream rendering with degenerate
-    input
+  - Input scale exceeds 2500 aligned sequences or 4500 columns, surpassing the medium
+    code model table allocation limit
+  - Rendering core contains hidden inter-row dependencies (e.g., cumulative state)
+    that break embarrassingly parallel decomposition
+  - Platform lacks 64-bit addressing or medium code model support, reverting to 2
+    GB ceiling
+  - Homology search returns insufficient or no hits, leaving alignment and downstream
+    rendering with degenerate input
 sources:
 - id: PMC-4086106
   title: Deciphering key features in protein structures with the new ENDscript server
@@ -194,6 +215,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

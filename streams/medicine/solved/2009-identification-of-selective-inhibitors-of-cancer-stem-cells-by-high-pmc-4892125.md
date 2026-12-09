@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4892125
 kind: solved_problem
-title: Identification of Selective Inhibitors of Cancer Stem Cells by High-Throughput Screening
+title: Identification of Selective Inhibitors of Cancer Stem Cells by High-Throughput
+  Screening
 year: 2009
 streams:
 - medicine
@@ -12,136 +13,152 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2ec0ad1a1707674db3132f3e7b005dc30dbf66d26345c244e72409f974497b7b
-one_sentence_insight: Knocking down E-cadherin to force an epithelial-mesenchymal transition creates a
-  large, stable population enriched in cancer stem cells, enabling high-throughput screening that identified
-  salinomycin as a selective CSC killer.
-the_trick: The authors induced EMT by shRNA-mediated E-cadherin knockdown in mammary epithelial cells,
-  converting a rare, culture-unstable CSC minority (~8%) into a dominant, stable population (~90% CD44^high/CD24^low)
-  with stem-like functional properties. By applying this to non-tumorigenic HMLE cells rather than transformed
-  cancer lines, they ensured that hits would not depend on undefined oncogenic mutations. Screening ~16,000
-  compounds against these EMT-shifted cells versus controls yielded selective CSC-killing agents.
-counterfactual: Without the EMT-induction workaround, CSCs remain a rare minority that cannot be stably
-  propagated in culture, making standard high-throughput viability screens blind to CSC-specific agents.
-  Standard chemotherapy paradoxically enriches for CSCs, compounding the screening bottleneck into a Catch-22.
+one_sentence_insight: Knocking down E-cadherin to force an epithelial-mesenchymal
+  transition creates a large, stable population enriched in cancer stem cells, enabling
+  high-throughput screening that identified salinomycin as a selective CSC killer.
+the_trick: The authors induced EMT by shRNA-mediated E-cadherin knockdown in mammary
+  epithelial cells, converting a rare, culture-unstable CSC minority (~8%) into a
+  dominant, stable population (~90% CD44^high/CD24^low) with stem-like functional
+  properties. By applying this to non-tumorigenic HMLE cells rather than transformed
+  cancer lines, they ensured that hits would not depend on undefined oncogenic mutations.
+  Screening ~16,000 compounds against these EMT-shifted cells versus controls yielded
+  selective CSC-killing agents.
+counterfactual: Without the EMT-induction workaround, CSCs remain a rare minority
+  that cannot be stably propagated in culture, making standard high-throughput viability
+  screens blind to CSC-specific agents. Standard chemotherapy paradoxically enriches
+  for CSCs, compounding the screening bottleneck into a Catch-22.
 enabling_conditions:
-- E-cadherin knockdown reliably triggers EMT and enriches CD44^high/CD24^low CSC-like cells by ~10-fold
-  in mammary epithelial lines
-- Non-tumorigenic immortalized HMLE cells can be engineered to mirror CSC behavior of transformed cancer
-  cells without confounding oncogenic mutations
-- CD44^high/CD24^low surface-marker profile provides a quantifiable, flow-cytometry-readable readout for
-  CSC enrichment and depletion
-- High-throughput compound library (~16,000 agents) is available for parallel viability screening
+- E-cadherin knockdown reliably triggers EMT and enriches CD44^high/CD24^low CSC-like
+  cells by ~10-fold in mammary epithelial lines
+- Non-tumorigenic immortalized HMLE cells can be engineered to mirror CSC behavior
+  of transformed cancer cells without confounding oncogenic mutations
+- CD44^high/CD24^low surface-marker profile provides a quantifiable, flow-cytometry-readable
+  readout for CSC enrichment and depletion
+- High-throughput compound library (~16,000 agents) is available for parallel viability
+  screening
 problem_structure:
-  objects: Heterogeneous cell populations containing a rare stem-like subpopulation (CSCs) defined by
-    surface markers (CD44^high/CD24^low), functional tumor-seeding capacity, and drug-resistance phenotype.
-    Compound libraries of small molecules.
-  unknown: The set of compounds that selectively reduce CSC viability and tumor-seeding ability without
-    killing non-stem cancer cells.
-  constraints: CSCs comprise only a small minority of bulk tumor populations and cannot be stably enriched
-    or propagated in vitro. Standard chemotherapy enriches for CSCs, creating a selection paradox. Screening
-    requires large, stable, homogeneous cell populations.
-  objective: Identify compounds with selective toxicity against CSCs, validated by differential CSC-marker
-    depletion, reduced tumor-seeding ability, and reduced tumor growth and metastasis in vivo.
-  regime: In vitro high-throughput screening regime with ~16,000 compounds tested against engineered cell
-    lines; validated by in vivo limiting-dilution and xenograft assays in immunocompromised mice.
-  invariants: The CD44^high/CD24^low surface-marker ratio serves as a stable, quantifiable proxy for CSC
-    fraction. EMT induction via E-cadherin knockdown produces a reproducible ~10-fold enrichment that
-    persists through passaging, unlike spontaneous CSC enrichment which is rapidly lost.
+  objects: Heterogeneous cell populations containing a rare stem-like subpopulation
+    (CSCs) defined by surface markers (CD44^high/CD24^low), functional tumor-seeding
+    capacity, and drug-resistance phenotype. Compound libraries of small molecules.
+  unknown: The set of compounds that selectively reduce CSC viability and tumor-seeding
+    ability without killing non-stem cancer cells.
+  constraints: CSCs comprise only a small minority of bulk tumor populations and cannot
+    be stably enriched or propagated in vitro. Standard chemotherapy enriches for
+    CSCs, creating a selection paradox. Screening requires large, stable, homogeneous
+    cell populations.
+  objective: Identify compounds with selective toxicity against CSCs, validated by
+    differential CSC-marker depletion, reduced tumor-seeding ability, and reduced
+    tumor growth and metastasis in vivo.
+  regime: In vitro high-throughput screening regime with ~16,000 compounds tested
+    against engineered cell lines; validated by in vivo limiting-dilution and xenograft
+    assays in immunocompromised mice.
+  invariants: The CD44^high/CD24^low surface-marker ratio serves as a stable, quantifiable
+    proxy for CSC fraction. EMT induction via E-cadherin knockdown produces a reproducible
+    ~10-fold enrichment that persists through passaging, unlike spontaneous CSC enrichment
+    which is rapidly lost.
 failed_attempts:
 - approach: Direct high-throughput screening on bulk cancer cell populations
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: CSCs comprise only small minorities within bulk tumor populations, making it impossible
-    to detect CSC-specific toxicity in standard viability assays where the CSC signal is drowned out by
-    the majority non-stem cells.
+  why_it_failed: CSCs comprise only small minorities within bulk tumor populations,
+    making it impossible to detect CSC-specific toxicity in standard viability assays
+    where the CSC signal is drowned out by the majority non-stem cells.
   span: s:005
 - approach: CSC enrichment via cell-surface marker sorting or suspension culture conditions
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: CSC enrichment is rapidly lost during in vitro passaging, meaning stable, highly-enriched
-    populations of CSCs cannot be maintained long enough for high-throughput screening workflows.
+  why_it_failed: CSC enrichment is rapidly lost during in vitro passaging, meaning
+    stable, highly-enriched populations of CSCs cannot be maintained long enough for
+    high-throughput screening workflows.
   span: s:005
-- approach: Standard chemotherapy (e.g., paclitaxel) to reduce tumor burden and identify residual CSC
-    vulnerabilities
+- approach: Standard chemotherapy (e.g., paclitaxel) to reduce tumor burden and identify
+    residual CSC vulnerabilities
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Paclitaxel treatment paradoxically increased the proportion of CD44^high/CD24^low CSCs
-    by 18-fold in HMLER cells, actively enriching for the very resistant population the therapy fails
-    to kill, confounding any attempt to identify CSC-specific agents.
+  why_it_failed: Paclitaxel treatment paradoxically increased the proportion of CD44^high/CD24^low
+    CSCs by 18-fold in HMLER cells, actively enriching for the very resistant population
+    the therapy fails to kill, confounding any attempt to identify CSC-specific agents.
   span: s:020
 operator_interface:
   requires:
-  - A controllable perturbation exists that shifts a rare target subpopulation to a high-abundance, stably
-    culturable state
-  - A differential assay can be run on both the perturbed (enriched) and unperturbed (control) populations
-    to isolate selective agents
-  - The perturbation itself does not introduce confounding genetic alterations that would produce non-generalizable
-    hits
+  - A controllable perturbation exists that shifts a rare target subpopulation to
+    a high-abundance, stably culturable state
+  - A differential assay can be run on both the perturbed (enriched) and unperturbed
+    (control) populations to isolate selective agents
+  - The perturbation itself does not introduce confounding genetic alterations that
+    would produce non-generalizable hits
   produces:
-  - A large, stable, screenable population enriched in the previously rare target phenotype
-  - A ranked list of agents with selective toxicity against the target phenotype relative to the control
+  - A large, stable, screenable population enriched in the previously rare target
     phenotype
+  - A ranked list of agents with selective toxicity against the target phenotype relative
+    to the control phenotype
   conflicts_with:
-  - When no controllable perturbation exists that enriches the rare subpopulation to culturable abundance
-  - When the perturbation introduces irreversible genetic changes that confound identification of generalizable
-    selective agents
-  - When the differential between enriched and control populations is too small to yield a workable signal-to-noise
-    ratio in high-throughput screening
+  - When no controllable perturbation exists that enriches the rare subpopulation
+    to culturable abundance
+  - When the perturbation introduces irreversible genetic changes that confound identification
+    of generalizable selective agents
+  - When the differential between enriched and control populations is too small to
+    yield a workable signal-to-noise ratio in high-throughput screening
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Apply a targeted perturbation to a non-transformed base system that induces a phenotypic
-    transition, converting a rare, unstable target subpopulation into a large, stable, screenable population,
-    then run differential screening between perturbed and unperturbed states to isolate selectively toxic
-    agents.
+  abstract_form: 'Apply a targeted perturbation to a non-transformed base system that
+    induces a phenotypic transition, converting a rare, unstable target subpopulation
+    into a large, stable, screenable population, then run differential screening between
+    perturbed and unperturbed states to isolate selectively toxic agents.
 
     '
-  before_state: 'A target subpopulation exists at low abundance within a heterogeneous system, cannot
-    be stably maintained or propagated in isolation, and is therefore inaccessible to direct high-throughput
-    interrogation.
+  before_state: 'A target subpopulation exists at low abundance within a heterogeneous
+    system, cannot be stably maintained or propagated in isolation, and is therefore
+    inaccessible to direct high-throughput interrogation.
 
     '
-  obstacle: 'The target subpopulation is simultaneously too rare for direct screening and too phenotypically
-    unstable to enrich by conventional culture or sorting methods, creating a Catch-22 where the very
-    conditions needed to study the target destroy the target''s defining state.
+  obstacle: 'The target subpopulation is simultaneously too rare for direct screening
+    and too phenotypically unstable to enrich by conventional culture or sorting methods,
+    creating a Catch-22 where the very conditions needed to study the target destroy
+    the target''s defining state.
 
     '
-  transformation: 'Identify a controllable molecular perturbation (e.g., knockdown of a key adhesion regulator)
-    that drives the bulk non-target population through a phenotypic transition into a state phenocopying
-    the rare target subpopulation, yielding a large, stable, enriched population suitable for differential
-    high-throughput screening against matched unperturbed controls.
+  transformation: 'Identify a controllable molecular perturbation (e.g., knockdown
+    of a key adhesion regulator) that drives the bulk non-target population through
+    a phenotypic transition into a state phenocopying the rare target subpopulation,
+    yielding a large, stable, enriched population suitable for differential high-throughput
+    screening against matched unperturbed controls.
 
     '
-  invariant_exploited: 'The phenotypic transition induced by the perturbation preserves the functional
-    and molecular identity of the rare target subpopulation (e.g., surface marker profile, functional
-    resistance, tumor-seeding capacity), so that the enriched population is a valid phenocopy rather than
-    an artifact.
+  invariant_exploited: 'The phenotypic transition induced by the perturbation preserves
+    the functional and molecular identity of the rare target subpopulation (e.g.,
+    surface marker profile, functional resistance, tumor-seeding capacity), so that
+    the enriched population is a valid phenocopy rather than an artifact.
 
     '
-  cost_paid: 'The perturbation is applied to non-transformed cells to minimize confounding genetic alterations,
-    but the resulting hits may still depend on context-specific features of the perturbation; additionally,
-    the phenocopy may not perfectly reproduce all properties of the naturally occurring rare subpopulation,
-    risking false positives or missed targets.
+  cost_paid: 'The perturbation is applied to non-transformed cells to minimize confounding
+    genetic alterations, but the resulting hits may still depend on context-specific
+    features of the perturbation; additionally, the phenocopy may not perfectly reproduce
+    all properties of the naturally occurring rare subpopulation, risking false positives
+    or missed targets.
 
     '
   preconditions:
-  - A controllable perturbation exists that reliably drives the bulk population into a phenocopy state
-    of the rare target subpopulation
-  - The perturbed population retains functional identity of the target (validated by orthogonal markers
-    or functional assays)
+  - A controllable perturbation exists that reliably drives the bulk population into
+    a phenocopy state of the rare target subpopulation
+  - The perturbed population retains functional identity of the target (validated
+    by orthogonal markers or functional assays)
   - A matched unperturbed control population exists for differential screening
   - The screening readout can distinguish selective toxicity from general cytotoxicity
   failure_modes:
-  - No controllable perturbation exists that enriches the rare subpopulation to sufficient abundance without
-    introducing confounding alterations
-  - The perturbation-induced phenocopy diverges from the true target subpopulation in functionally relevant
-    ways, yielding non-generalizable hits
-  - The enriched population still loses its defining phenotype during prolonged culture or passaging,
-    reintroducing the stability bottleneck
-  - The differential screen yields only general cytotoxic agents with no selective advantage, indicating
-    the perturbation did not create a sufficiently distinct therapeutic window
+  - No controllable perturbation exists that enriches the rare subpopulation to sufficient
+    abundance without introducing confounding alterations
+  - The perturbation-induced phenocopy diverges from the true target subpopulation
+    in functionally relevant ways, yielding non-generalizable hits
+  - The enriched population still loses its defining phenotype during prolonged culture
+    or passaging, reintroducing the stability bottleneck
+  - The differential screen yields only general cytotoxic agents with no selective
+    advantage, indicating the perturbation did not create a sufficiently distinct
+    therapeutic window
 sources:
 - id: PMC-4892125
-  title: Identification of Selective Inhibitors of Cancer Stem Cells by High-Throughput Screening
+  title: Identification of Selective Inhibitors of Cancer Stem Cells by High-Throughput
+    Screening
   url: https://doi.org/10.1016/j.cell.2009.06.034
 solves:
 - P-identification-of-selective-inhibitors-of-cancer-stem-ce
@@ -182,6 +199,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

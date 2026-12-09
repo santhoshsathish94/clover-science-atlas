@@ -12,139 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b74afaadb16b4bd1d5688911dd6128ceaa4db581800d407d06ba2b004a353d42
-one_sentence_insight: Importing all input varieties would raise a firm's revenue productivity by about
-  22 percent, half of which stems from imperfect substitution between foreign and domestic inputs.
-the_trick: The authors invert the monotone increasing investment function to construct a control function
-  h(I, k, l, z) that captures unobserved productivity, then substitute it into the production function
-  so that OLS yields consistent estimates of the per-product import gain. This Olley-Pakes correction
-  breaks the endogeneity between a firm's import-variety choice and its true productivity, allowing clean
-  recovery of the deep parameters θ and A from reduced-form estimates.
-counterfactual: Without the Olley-Pakes control function, the correlation between observed productivity
-  and import variety counts would bias all estimates, conflating selection of productive firms into importing
-  with genuine causal productivity gains from imported inputs. The deep parameters governing substitution
-  elasticity and quality advantage would be unrecoverable from the data.
+one_sentence_insight: Importing all input varieties would raise a firm's revenue productivity
+  by about 22 percent, half of which stems from imperfect substitution between foreign
+  and domestic inputs.
+the_trick: The authors invert the monotone increasing investment function to construct
+  a control function h(I, k, l, z) that captures unobserved productivity, then substitute
+  it into the production function so that OLS yields consistent estimates of the per-product
+  import gain. This Olley-Pakes correction breaks the endogeneity between a firm's
+  import-variety choice and its true productivity, allowing clean recovery of the
+  deep parameters θ and A from reduced-form estimates.
+counterfactual: Without the Olley-Pakes control function, the correlation between
+  observed productivity and import variety counts would bias all estimates, conflating
+  selection of productive firms into importing with genuine causal productivity gains
+  from imported inputs. The deep parameters governing substitution elasticity and
+  quality advantage would be unrecoverable from the data.
 enabling_conditions:
-- Investment is a monotone increasing function of unobserved productivity conditional on observable state
-  variables, satisfying the Olley-Pakes invertibility requirement.
-- Hungarian manufacturing panel data (1992–2003) provides sufficient variation in import variety counts,
-  investment, capital, labor, and material spending to identify the production function.
-- A CES aggregator structure with a common elasticity of substitution θ and price-adjusted quality advantage
-  A across tradeable goods within a group holds, enabling closed-form mapping from reduced-form to deep
-  parameters.
-- Balance-sheet data records total intermediate spending and import shares, permitting estimation of the
-  material share γ* and import share S at the firm level.
+- Investment is a monotone increasing function of unobserved productivity conditional
+  on observable state variables, satisfying the Olley-Pakes invertibility requirement.
+- Hungarian manufacturing panel data (1992–2003) provides sufficient variation in
+  import variety counts, investment, capital, labor, and material spending to identify
+  the production function.
+- A CES aggregator structure with a common elasticity of substitution θ and price-adjusted
+  quality advantage A across tradeable goods within a group holds, enabling closed-form
+  mapping from reduced-form to deep parameters.
+- Balance-sheet data records total intermediate spending and import shares, permitting
+  estimation of the material share γ* and import share S at the firm level.
 problem_structure:
-  objects: Firms indexed by j, each choosing a set of imported intermediate input varieties n_j from N_g
-    tradeable goods, combined with domestic inputs and non-tradeable services via a CES aggregator with
-    elasticity θ. Each firm has unobserved productivity ω_j, capital k, labor l, investment I, and observed
-    material spending M.
-  unknown: The per-product import gain a = δ*/γ*, the elasticity of substitution θ, and the price-adjusted
-    quality advantage A, which together determine the counterfactual revenue productivity gain from full
-    import adoption.
-  constraints: Each imported variety incurs a fixed cost, making the variety choice a discrete extensive-margin
-    decision rather than a smooth margin. Firms import the n products with the highest γ weight, so G(n)
-    is a cumulative share function. The Olley-Pakes monotonicity of investment in productivity must hold
-    for identification.
-  objective: Identify the causal productivity effect of importing intermediate input varieties, free from
-    selection bias, and recover structural parameters θ and A for counterfactual simulation of tariff
-    changes.
-  regime: Medium-transition economy (Hungary, 1992–2003) with rapidly growing imports (693% growth), heterogeneous
-    firm productivity, and both domestic and foreign firms operating under a CES import demand structure.
-  invariants: The material share γ* equals total material spending over total revenue across manufacturing.
-    The function G(n) maps variety counts to cumulative γ-weight shares and is monotonically increasing.
-    The CES structure implies that the elasticity θ and quality advantage A are constant within a firm-ownership
-    group.
+  objects: Firms indexed by j, each choosing a set of imported intermediate input
+    varieties n_j from N_g tradeable goods, combined with domestic inputs and non-tradeable
+    services via a CES aggregator with elasticity θ. Each firm has unobserved productivity
+    ω_j, capital k, labor l, investment I, and observed material spending M.
+  unknown: The per-product import gain a = δ*/γ*, the elasticity of substitution θ,
+    and the price-adjusted quality advantage A, which together determine the counterfactual
+    revenue productivity gain from full import adoption.
+  constraints: Each imported variety incurs a fixed cost, making the variety choice
+    a discrete extensive-margin decision rather than a smooth margin. Firms import
+    the n products with the highest γ weight, so G(n) is a cumulative share function.
+    The Olley-Pakes monotonicity of investment in productivity must hold for identification.
+  objective: Identify the causal productivity effect of importing intermediate input
+    varieties, free from selection bias, and recover structural parameters θ and A
+    for counterfactual simulation of tariff changes.
+  regime: Medium-transition economy (Hungary, 1992–2003) with rapidly growing imports
+    (693% growth), heterogeneous firm productivity, and both domestic and foreign
+    firms operating under a CES import demand structure.
+  invariants: The material share γ* equals total material spending over total revenue
+    across manufacturing. The function G(n) maps variety counts to cumulative γ-weight
+    shares and is monotonically increasing. The CES structure implies that the elasticity
+    θ and quality advantage A are constant within a firm-ownership group.
 failed_attempts:
 - approach: Naive OLS regression of firm revenue on import variety counts
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Firm productivity ω_obs is correlated with the number of imported varieties n_j, so a
-    direct regression conflates the causal productivity gain from importing with the selection of already-more-productive
-    firms into importing, producing biased and inconsistent estimates.
+  why_it_failed: Firm productivity ω_obs is correlated with the number of imported
+    varieties n_j, so a direct regression conflates the causal productivity gain from
+    importing with the selection of already-more-productive firms into importing,
+    producing biased and inconsistent estimates.
   span: s:018
-- approach: Treating import variety choice as a smooth continuous margin without accounting for fixed
-    costs
+- approach: Treating import variety choice as a smooth continuous margin without accounting
+    for fixed costs
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The comparable magnitudes of margins for adding (5.9 pp) and shedding (3.1 pp) imported
-    inputs indicate that per-period fixed costs matter, meaning firms face a discrete choice problem rather
-    than a smooth margin, and ignoring this discreteness misrepresents the extensive-margin dynamics.
+  why_it_failed: The comparable magnitudes of margins for adding (5.9 pp) and shedding
+    (3.1 pp) imported inputs indicate that per-period fixed costs matter, meaning
+    firms face a discrete choice problem rather than a smooth margin, and ignoring
+    this discreteness misrepresents the extensive-margin dynamics.
   span: s:010
 - approach: Using product-level input data to directly observe domestic input purchases
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Balance sheets only measure total spending on intermediate goods, so there are no product-level
-    data for domestic input purchases, and purchases from domestic wholesalers are entirely unobserved,
-    making direct measurement of the domestic-versus-foreign input mix impossible.
+  why_it_failed: Balance sheets only measure total spending on intermediate goods,
+    so there are no product-level data for domestic input purchases, and purchases
+    from domestic wholesalers are entirely unobserved, making direct measurement of
+    the domestic-versus-foreign input mix impossible.
   span: s:006
 operator_interface:
   requires:
-  - A state variable (investment or similar) that is strictly monotone in the unobserved latent quality,
-    conditional on observed state variables
-  - A structural model linking the observable extensive-margin choice (variety count) to a latent quality
-    index via a known functional form (e.g., CES aggregator)
-  - Observed state variables sufficient to condition the monotone-inversion step (no omitted confounders
-    in the state vector)
+  - A state variable (investment or similar) that is strictly monotone in the unobserved
+    latent quality, conditional on observed state variables
+  - A structural model linking the observable extensive-margin choice (variety count)
+    to a latent quality index via a known functional form (e.g., CES aggregator)
+  - Observed state variables sufficient to condition the monotone-inversion step (no
+    omitted confounders in the state vector)
   produces:
-  - Consistent OLS estimates of structural production-function coefficients despite endogenous variety
-    choice
-  - Recovered deep parameters (elasticity of substitution, quality advantage) from reduced-form coefficients
-    via closed-form algebraic inversion
+  - Consistent OLS estimates of structural production-function coefficients despite
+    endogenous variety choice
+  - Recovered deep parameters (elasticity of substitution, quality advantage) from
+    reduced-form coefficients via closed-form algebraic inversion
   conflicts_with:
-  - When the state variable is non-monotone in the latent quality (monotonicity assumption fails, control
-    function is misspecified)
-  - When the extensive-margin discrete choice involves large fixed costs that create non-convexity in
-    the variety-selection problem, breaking the smooth G(n) parameterization
+  - When the state variable is non-monotone in the latent quality (monotonicity assumption
+    fails, control function is misspecified)
+  - When the extensive-margin discrete choice involves large fixed costs that create
+    non-convexity in the variety-selection problem, breaking the smooth G(n) parameterization
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Invert a known monotone function of an observable state variable to construct a control
-    function that purges endogeneity from a latent quality term, then recover deep structural parameters
-    via closed-form algebraic inversion of reduced-form estimates.
+  abstract_form: 'Invert a known monotone function of an observable state variable
+    to construct a control function that purges endogeneity from a latent quality
+    term, then recover deep structural parameters via closed-form algebraic inversion
+    of reduced-form estimates.
 
     '
-  before_state: 'A production system where agents make an endogenous discrete choice over how many varieties
-    to adopt from a larger set, and the unobserved quality (productivity) of each agent is correlated
-    with both the variety count and other regressors, making direct regression inconsistent.
+  before_state: 'A production system where agents make an endogenous discrete choice
+    over how many varieties to adopt from a larger set, and the unobserved quality
+    (productivity) of each agent is correlated with both the variety count and other
+    regressors, making direct regression inconsistent.
 
     '
-  obstacle: 'The latent quality variable is unobserved and correlated with the endogenous variety-choice
-    regressor; naive OLS conflates causal productivity gains from variety adoption with selection of higher-quality
-    agents into adopting more varieties.
+  obstacle: 'The latent quality variable is unobserved and correlated with the endogenous
+    variety-choice regressor; naive OLS conflates causal productivity gains from variety
+    adoption with selection of higher-quality agents into adopting more varieties.
 
     '
-  transformation: '(1) Exploit a strictly monotone relationship between an observable state variable (investment)
-    and the latent quality to construct a control function via functional inversion. (2) Substitute the
-    control function into the structural equation, converting the endogenous latent term into a function
-    of observables, enabling consistent OLS. (3) Map reduced-form coefficients (per-unit gain, aggregate
-    share) to deep structural parameters (elasticity, quality advantage) via closed-form algebraic inversion
-    of the aggregator''s first-order conditions.
+  transformation: '(1) Exploit a strictly monotone relationship between an observable
+    state variable (investment) and the latent quality to construct a control function
+    via functional inversion. (2) Substitute the control function into the structural
+    equation, converting the endogenous latent term into a function of observables,
+    enabling consistent OLS. (3) Map reduced-form coefficients (per-unit gain, aggregate
+    share) to deep structural parameters (elasticity, quality advantage) via closed-form
+    algebraic inversion of the aggregator''s first-order conditions.
 
     '
-  invariant_exploited: 'Monotonicity of the state variable in the latent quality: strict monotonicity
-    guarantees a unique inverse, so the control function is well-defined and single-valued, ensuring the
-    substitution step is a valid reparameterization rather than a lossy projection.
+  invariant_exploited: 'Monotonicity of the state variable in the latent quality:
+    strict monotonicity guarantees a unique inverse, so the control function is well-defined
+    and single-valued, ensuring the substitution step is a valid reparameterization
+    rather than a lossy projection.
 
     '
-  cost_paid: 'Requires a valid monotone state variable (investment) that is observed without measurement
-    error; imposes a specific parametric form on the variety-importance function G(n); assumes a common
-    quality advantage across all tradeable goods within a group, which is a simplifying restriction that
-    may not hold at finer granularity.
+  cost_paid: 'Requires a valid monotone state variable (investment) that is observed
+    without measurement error; imposes a specific parametric form on the variety-importance
+    function G(n); assumes a common quality advantage across all tradeable goods within
+    a group, which is a simplifying restriction that may not hold at finer granularity.
 
     '
   preconditions:
-  - Existence of an observable state variable strictly monotone in the latent quality, conditional on
-    observed state variables
-  - A structural aggregator (e.g., CES) with known functional form linking variety counts to a quality-weighted
-    index
-  - Sufficient variation in the extensive margin (variety counts) to identify the G(n) function separately
-    from the productivity term
+  - Existence of an observable state variable strictly monotone in the latent quality,
+    conditional on observed state variables
+  - A structural aggregator (e.g., CES) with known functional form linking variety
+    counts to a quality-weighted index
+  - Sufficient variation in the extensive margin (variety counts) to identify the
+    G(n) function separately from the productivity term
   failure_modes:
-  - Monotonicity of the state variable in latent quality fails (e.g., investment is non-monotone due to
-    lumpy capital adjustment), rendering the control function misspecified
-  - The parametric form of G(n) is misspecified, biasing the recovered deep parameters even if the control
-    function is correct
-  - Heterogeneity in the quality advantage across agent groups creates correlation between the error term
-    and the variety-count regressor in the share equation, reintroducing endogeneity
+  - Monotonicity of the state variable in latent quality fails (e.g., investment is
+    non-monotone due to lumpy capital adjustment), rendering the control function
+    misspecified
+  - The parametric form of G(n) is misspecified, biasing the recovered deep parameters
+    even if the control function is correct
+  - Heterogeneity in the quality advantage across agent groups creates correlation
+    between the error term and the variety-count regressor in the share equation,
+    reintroducing endogeneity
 sources:
 - id: W2256159506
   title: Imported Inputs and Productivity
@@ -189,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

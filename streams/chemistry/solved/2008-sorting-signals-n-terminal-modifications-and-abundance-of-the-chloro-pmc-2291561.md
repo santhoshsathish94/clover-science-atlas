@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-2291561
 kind: solved_problem
-title: Sorting Signals, N-Terminal Modifications and Abundance of the Chloroplast Proteome
+title: Sorting Signals, N-Terminal Modifications and Abundance of the Chloroplast
+  Proteome
 year: 2008
 streams:
 - chemistry
@@ -12,126 +13,159 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 4be0bd761c8417b67d511e3073d6a6d301d977f345b0a234ea67b9296037ded2
-one_sentence_insight: Semi-tryptic peptide searching with ultra-narrow mass tolerance and multi-stage
-  filtering cleanly identified 1325 chloroplast proteins and mapped N-terminal acetylation motifs.
-the_trick: The researchers allowed semi-tryptic digestion in their mass spectrometry search, meaning peptides
-  could have one non-tryptic terminus, which exposed genuine protein N-termini that standard tryptic digestion
-  would have hidden. Combined with a ±3 ppm precursor tolerance window, this made it possible to detect
-  N-terminal acetylation as a precise +43.018 Da mass shift and distinguish real biological N-termini
-  from digestion artifacts. A multi-stage filtering pipeline—requiring observation in at least two independent
-  preparations, cross-referencing literature, and removing known contaminants—then reduced false positives
-  from roughly 30% to a clean, normally-distributed abundance profile.
-counterfactual: Without semi-tryptic searching, N-terminal acetylation sites would fall outside standard
-  tryptic peptide boundaries and remain invisible, and the artificial enrichment of arginine and lysine
-  at the −1 position would mask all biological sequence motifs. Without the multi-stage filtering, 300–350
-  false positives would contaminate the dataset, keeping the abundance distribution heavily skewed and
-  preventing any reliable quantification of the true chloroplast proteome.
+one_sentence_insight: Semi-tryptic peptide searching with ultra-narrow mass tolerance
+  and multi-stage filtering cleanly identified 1325 chloroplast proteins and mapped
+  N-terminal acetylation motifs.
+the_trick: The researchers allowed semi-tryptic digestion in their mass spectrometry
+  search, meaning peptides could have one non-tryptic terminus, which exposed genuine
+  protein N-termini that standard tryptic digestion would have hidden. Combined with
+  a ±3 ppm precursor tolerance window, this made it possible to detect N-terminal
+  acetylation as a precise +43.018 Da mass shift and distinguish real biological N-termini
+  from digestion artifacts. A multi-stage filtering pipeline—requiring observation
+  in at least two independent preparations, cross-referencing literature, and removing
+  known contaminants—then reduced false positives from roughly 30% to a clean, normally-distributed
+  abundance profile.
+counterfactual: Without semi-tryptic searching, N-terminal acetylation sites would
+  fall outside standard tryptic peptide boundaries and remain invisible, and the artificial
+  enrichment of arginine and lysine at the −1 position would mask all biological sequence
+  motifs. Without the multi-stage filtering, 300–350 false positives would contaminate
+  the dataset, keeping the abundance distribution heavily skewed and preventing any
+  reliable quantification of the true chloroplast proteome.
 enabling_conditions:
-- Ten independent chloroplast preparations providing statistical replication for false-positive filtering
-- Two complementary mass spectrometry platforms (nanoLC-Q-TOF and nanoLC-LTQ-Orbitrap) enabling cross-validation
+- Ten independent chloroplast preparations providing statistical replication for false-positive
+  filtering
+- Two complementary mass spectrometry platforms (nanoLC-Q-TOF and nanoLC-LTQ-Orbitrap)
+  enabling cross-validation
 - Semi-tryptic search mode allowing non-tryptic N-termini to be detected
-- Narrow ±3 ppm precursor ion tolerance enabling discrimination of the small acetylation mass shift
-- Concatenated target/decoy database search for calibrated 1% peptide false discovery rate
-- Literature cross-referencing against over fifty published proteomics papers for contamination removal
+- Narrow ±3 ppm precursor ion tolerance enabling discrimination of the small acetylation
+  mass shift
+- Concatenated target/decoy database search for calibrated 1% peptide false discovery
+  rate
+- Literature cross-referencing against over fifty published proteomics papers for
+  contamination removal
 problem_structure:
-  objects: Proteins isolated from the chloroplast stroma of Arabidopsis thaliana, represented as sets
-    of tryptic and semi-tryptic peptide sequences detected by mass spectrometry, each carrying potential
-    N-terminal modifications (acetylation) and originating from either the organellar genome or the nuclear
-    genome with cleavable transit peptides.
-  unknown: The complete, high-confidence set of chloroplast-localized proteins (identity and abundance),
-    the precise N-terminal amino acid sequences after transit peptide cleavage, and the consensus motif
-    governing N-terminal acetylation in the plastid compartment.
-  constraints: Protein abundance spans five to ten orders of magnitude within the chloroplast. Only about
-    100 proteins are encoded by the chloroplast genome; the vast majority are nuclear-encoded precursors
-    with cleavable transit peptides. Standard tryptic digestion creates artificial sequence biases at
-    N-termini. Existing transit peptide predictors were trained on small datasets and produce systematic
+  objects: Proteins isolated from the chloroplast stroma of Arabidopsis thaliana,
+    represented as sets of tryptic and semi-tryptic peptide sequences detected by
+    mass spectrometry, each carrying potential N-terminal modifications (acetylation)
+    and originating from either the organellar genome or the nuclear genome with cleavable
+    transit peptides.
+  unknown: The complete, high-confidence set of chloroplast-localized proteins (identity
+    and abundance), the precise N-terminal amino acid sequences after transit peptide
+    cleavage, and the consensus motif governing N-terminal acetylation in the plastid
+    compartment.
+  constraints: Protein abundance spans five to ten orders of magnitude within the
+    chloroplast. Only about 100 proteins are encoded by the chloroplast genome; the
+    vast majority are nuclear-encoded precursors with cleavable transit peptides.
+    Standard tryptic digestion creates artificial sequence biases at N-termini. Existing
+    transit peptide predictors were trained on small datasets and produce systematic
     one-residue cleavage site errors.
-  objective: Maximize the number of unambiguously identified chloroplast proteins while minimizing false
-    positives, accurately quantify relative abundance across the full dynamic range, and experimentally
-    determine N-terminal processing and acetylation motifs without reliance on prediction algorithms alone.
-  regime: Whole-organism subcellular proteomics at near-physiological scale, operating at the detection
-    limit of nanoLC-MS/MS across a dynamic range spanning five to ten orders of magnitude in protein concentration.
-  invariants: The chloroplast stroma is a physically bounded compartment whose soluble protein content
-    is reproducible across independent preparations. Nuclear-encoded proteins destined for the plastid
-    share a conserved transit peptide cleavage mechanism. The acetylation mass shift (+43.018 Da) is a
-    fixed physical constant independent of sequence context.
+  objective: Maximize the number of unambiguously identified chloroplast proteins
+    while minimizing false positives, accurately quantify relative abundance across
+    the full dynamic range, and experimentally determine N-terminal processing and
+    acetylation motifs without reliance on prediction algorithms alone.
+  regime: Whole-organism subcellular proteomics at near-physiological scale, operating
+    at the detection limit of nanoLC-MS/MS across a dynamic range spanning five to
+    ten orders of magnitude in protein concentration.
+  invariants: The chloroplast stroma is a physically bounded compartment whose soluble
+    protein content is reproducible across independent preparations. Nuclear-encoded
+    proteins destined for the plastid share a conserved transit peptide cleavage mechanism.
+    The acetylation mass shift (+43.018 Da) is a fixed physical constant independent
+    of sequence context.
 failed_attempts:
-- approach: Uncurated proteomics data from isolated subcellular compartments without multi-stage filtering
+- approach: Uncurated proteomics data from isolated subcellular compartments without
+    multi-stage filtering
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Roughly 300–350 out of 1090 claimed protein identifications were false positives or non-chloroplast
-    contaminations, meaning about 30% of the dataset was contaminated and the abundance distribution remained
-    heavily skewed, making accurate quantification impossible.
+  why_it_failed: Roughly 300–350 out of 1090 claimed protein identifications were
+    false positives or non-chloroplast contaminations, meaning about 30% of the dataset
+    was contaminated and the abundance distribution remained heavily skewed, making
+    accurate quantification impossible.
   span: s:005
-- approach: Existing chloroplast transit peptide cleavage site predictors (ChloroP, developed 1999)
+- approach: Existing chloroplast transit peptide cleavage site predictors (ChloroP,
+    developed 1999)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: ChloroP was built on a small training set and systematically shifted the predicted cleavage
-    site one residue upstream compared to experimentally observed cleavage sites, producing a discontinuous
-    mismatch between prediction and reality.
+  why_it_failed: ChloroP was built on a small training set and systematically shifted
+    the predicted cleavage site one residue upstream compared to experimentally observed
+    cleavage sites, producing a discontinuous mismatch between prediction and reality.
   span: s:029
 - approach: Standard tryptic digestion for N-terminal peptide analysis
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Standard trypsin cleaves C-terminal to arginine and lysine, creating an artificial enrichment
-    of R or K at the −1 position relative to true N-termini, which made it impossible to distinguish genuine
-    protein N-termini from digestion artifacts and obscured any biological sequence motif.
+  why_it_failed: Standard trypsin cleaves C-terminal to arginine and lysine, creating
+    an artificial enrichment of R or K at the −1 position relative to true N-termini,
+    which made it impossible to distinguish genuine protein N-termini from digestion
+    artifacts and obscured any biological sequence motif.
   span: s:037
 operator_interface:
   requires:
-  - A noisy candidate set where a substantial fraction are false positives or contaminants requiring multi-criteria
+  - A noisy candidate set where a substantial fraction are false positives or contaminants
+    requiring multi-criteria filtering
+  - A signal whose true boundary is confounded by a systematic artifact of the standard
+    processing pipeline
+  - Multiple independent replicate observations enabling cross-preparation reproducibility
     filtering
-  - A signal whose true boundary is confounded by a systematic artifact of the standard processing pipeline
-  - Multiple independent replicate observations enabling cross-preparation reproducibility filtering
-  - A known or computable mass or property shift for the modification or feature of interest
+  - A known or computable mass or property shift for the modification or feature of
+    interest
   produces:
-  - A high-confidence subset of true members with quantified abundance estimates following a near-normal
-    distribution
-  - Experimentally validated boundary positions and modification motifs free from pipeline artifacts
-  - A corrected abundance metric normalized for observability bias such as length-dependent detectability
+  - A high-confidence subset of true members with quantified abundance estimates following
+    a near-normal distribution
+  - Experimentally validated boundary positions and modification motifs free from
+    pipeline artifacts
+  - A corrected abundance metric normalized for observability bias such as length-dependent
+    detectability
   conflicts_with:
-  - When the target feature falls below the detection threshold of the measurement instrument and no filtering
-    can recover it
-  - When the systematic artifact is unknown or cannot be parameterized so that semi-tryptic-style relaxation
-    of search constraints is not applicable
-  - When replicate observations are unavailable so the multi-preparation reproducibility filter cannot
-    be applied
+  - When the target feature falls below the detection threshold of the measurement
+    instrument and no filtering can recover it
+  - When the systematic artifact is unknown or cannot be parameterized so that semi-tryptic-style
+    relaxation of search constraints is not applicable
+  - When replicate observations are unavailable so the multi-preparation reproducibility
+    filter cannot be applied
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A noisy candidate set is progressively refined through a multi-stage filtering pipeline
+  abstract_form: 'A noisy candidate set is progressively refined through a multi-stage
+    filtering pipeline
 
     (reproducibility across independent replicates, minimum evidence thresholds, external
 
-    cross-referencing) while simultaneously relaxing a rigid search constraint to expose a
+    cross-referencing) while simultaneously relaxing a rigid search constraint to
+    expose a
 
     previously obscured boundary signal, then quantifying the surviving set with an
 
     observability-corrected metric.
 
     '
-  before_state: 'A large candidate set contaminated with roughly 30 percent false positives from a single
+  before_state: 'A large candidate set contaminated with roughly 30 percent false
+    positives from a single
 
-    noisy measurement pipeline, where a systematic artifact of the standard processing creates
+    noisy measurement pipeline, where a systematic artifact of the standard processing
+    creates
 
     a false signal at the boundary position, making it impossible to distinguish genuine
 
     boundaries from processing artifacts.
 
     '
-  obstacle: 'Three compounding obstructions. First, roughly 30 percent of candidates are false positives
+  obstacle: 'Three compounding obstructions. First, roughly 30 percent of candidates
+    are false positives
 
     with no single criterion sufficient to remove them all. Second, the standard processing
 
-    pipeline generates an artificial enrichment at the boundary position that masks the true
+    pipeline generates an artificial enrichment at the boundary position that masks
+    the true
 
-    biological signal. Third, existing predictive models for boundary positions are trained on
+    biological signal. Third, existing predictive models for boundary positions are
+    trained on
 
     small datasets and produce systematic offsets.
 
     '
-  transformation: 'Apply a three-pronged strategy. First, relax the rigid search constraint to allow
+  transformation: 'Apply a three-pronged strategy. First, relax the rigid search constraint
+    to allow
 
-    non-canonical boundary peptides with a narrow tolerance window, exposing the true boundary
+    non-canonical boundary peptides with a narrow tolerance window, exposing the true
+    boundary
 
     signal from the artifact. Second, apply a cascading multi-stage filter requiring
 
@@ -139,52 +173,63 @@ operator_card:
 
     observations each, then external cross-referencing to remove known contaminants,
 
-    progressively reducing false positives. Third, normalize abundance by dividing raw counts
+    progressively reducing false positives. Third, normalize abundance by dividing
+    raw counts
 
-    by the number of observable fragments within a detectable mass window, correcting for
+    by the number of observable fragments within a detectable mass window, correcting
+    for
 
     length-dependent detection bias.
 
     '
-  invariant_exploited: 'The true boundary signal is invariant across independent replicate preparations,
-    while
+  invariant_exploited: 'The true boundary signal is invariant across independent replicate
+    preparations, while
 
     false positives and processing artifacts are preparation-specific or pipeline-specific.
 
-    The observability-corrected abundance factor exploits the assumption that spectral count is
+    The observability-corrected abundance factor exploits the assumption that spectral
+    count is
 
-    proportional to abundance times the number of observable fragments, making the ratio
+    proportional to abundance times the number of observable fragments, making the
+    ratio
 
     abundance-proportional and length-independent.
 
     '
-  cost_paid: 'Sensitivity loss for low-abundance items falling below the detection threshold.
+  cost_paid: 'Sensitivity loss for low-abundance items falling below the detection
+    threshold.
 
-    Computational cost of re-searching all raw data under relaxed constraints with narrow
+    Computational cost of re-searching all raw data under relaxed constraints with
+    narrow
 
     tolerance. The multi-stage filter discards true positives that fail reproducibility
 
-    thresholds, introducing undersampling bias. The observability correction assumes uniform
+    thresholds, introducing undersampling bias. The observability correction assumes
+    uniform
 
     fragment ionization and detection probability within the mass window.
 
     '
   preconditions:
   - Multiple independent replicate preparations of the same system are available
-  - The systematic artifact of the standard processing pipeline is identifiable and can be parameterized
-  - A narrow tolerance window can be applied to the relaxed search to control false discovery rate
+  - The systematic artifact of the standard processing pipeline is identifiable and
+    can be parameterized
+  - A narrow tolerance window can be applied to the relaxed search to control false
+    discovery rate
   - External reference data exists for cross-referencing and contaminant identification
   failure_modes:
-  - Items below the instrument detection threshold are irrecoverable regardless of filtering stringency
-  - If the artifact is not known or cannot be parameterized the relaxed search constraint cannot be designed
-    to expose the true signal
-  - The observability correction fails when fragment ionization efficiency varies non-uniformly across
-    the mass window
-  - Overly aggressive multi-stage filtering removes true positives that are genuinely low-abundance or
-    preparation-variable, biasing the abundance distribution
+  - Items below the instrument detection threshold are irrecoverable regardless of
+    filtering stringency
+  - If the artifact is not known or cannot be parameterized the relaxed search constraint
+    cannot be designed to expose the true signal
+  - The observability correction fails when fragment ionization efficiency varies
+    non-uniformly across the mass window
+  - Overly aggressive multi-stage filtering removes true positives that are genuinely
+    low-abundance or preparation-variable, biasing the abundance distribution
 sources:
 - id: PMC-2291561
-  title: Sorting Signals, N-Terminal Modifications and Abundance of the Chloroplast Proteome
+  title: Sorting Signals, N-Terminal Modifications and Abundance of the Chloroplast
+    Proteome
   url: https://doi.org/10.1371/journal.pone.0001994
 solves:
 - P-sorting-signals-n-terminal-modifications-and-abundance-o
@@ -228,6 +273,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

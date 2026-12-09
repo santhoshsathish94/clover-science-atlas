@@ -12,151 +12,172 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 832a0cb6ed37731f2fd3121ebe51f8b2b9dee9998ce444ec0782f2a2ca51d6b6
-one_sentence_insight: HIRO makes hierarchical RL sample-efficient and general by using raw state vectors
-  as goals and re-labeling past high-level actions to match the current lower-level controller.
-the_trick: The higher-level policy outputs goals as raw relative changes in the state vector, so the lower-level
-  policy receives a meaningful intrinsic reward immediately without any learned embedding. When the lower-level
-  policy updates, stored high-level transitions are re-labeled by selecting the candidate goal that maximizes
-  the log-probability of the observed low-level action sequence under the current controller, thereby
+one_sentence_insight: HIRO makes hierarchical RL sample-efficient and general by using
+  raw state vectors as goals and re-labeling past high-level actions to match the
+  current lower-level controller.
+the_trick: The higher-level policy outputs goals as raw relative changes in the state
+  vector, so the lower-level policy receives a meaningful intrinsic reward immediately
+  without any learned embedding. When the lower-level policy updates, stored high-level
+  transitions are re-labeled by selecting the candidate goal that maximizes the log-probability
+  of the observed low-level action sequence under the current controller, thereby
   correcting for non-stationarity.
-counterfactual: Without the off-policy correction, the higher-level policy faces a non-stationary problem
-  where past transitions no longer reflect the current lower-level controller's behavior for the same
-  goal, causing off-policy training to fail on complex tasks.
+counterfactual: Without the off-policy correction, the higher-level policy faces a
+  non-stationary problem where past transitions no longer reflect the current lower-level
+  controller's behavior for the same goal, causing off-policy training to fail on
+  complex tasks.
 enabling_conditions:
-- Raw state observations are available and meaningful as goal representations without learned embeddings.
-- The lower-level behavior policy is stochastic (e.g., Gaussian noise), enabling log-probability computation
-  for re-labeling.
+- Raw state observations are available and meaningful as goal representations without
+  learned embeddings.
+- The lower-level behavior policy is stochastic (e.g., Gaussian noise), enabling log-probability
+  computation for re-labeling.
 - Both levels use off-policy RL (TD3), which requires the correction to handle non-stationarity.
-- The goal transition function h(s_t, g_t, s_{t+1}) = s_t + g_t - s_{t+1} is fixed and computable from
-  observed states.
+- The goal transition function h(s_t, g_t, s_{t+1}) = s_t + g_t - s_{t+1} is fixed
+  and computable from observed states.
 problem_structure:
-  objects: 'Two-level policy hierarchy: a higher-level policy producing goals g_t in raw state space R^{d_s}
-    every c steps, and a lower-level policy producing primitive actions a_t conditioned on goals and current
-    state. Transitions are tuples (s_t, g_t, a_t, r_t, s_{t+1}).'
-  unknown: A jointly optimal higher-level goal-selection policy and lower-level goal-conditioned action
-    policy that together maximize extrinsic reward in complex multi-phase tasks.
-  constraints: The lower-level policy is non-stationary from the higher-level policy's perspective because
-    it updates concurrently. Off-policy replay buffers store stale transitions whose goals may no longer
-    produce the same low-level behavior. The goal space is the raw state space with no hand-designed structure.
-  objective: Maximize cumulative extrinsic reward over episodes while learning semantically distinct low-level
-    behaviors and maintaining sample efficiency through off-policy training.
-  regime: Finite-sample regime (a few million environment interactions) in high-dimensional continuous
-    state spaces with sparse extrinsic rewards requiring multi-step sequential reasoning.
-  invariants: The goal transition function h(s_t, g_t, s_{t+1}) = s_t + g_t - s_{t+1} is fixed and deterministic.
-    The intrinsic reward -||s_t + g_t - s_{t+1}||_2 is always well-defined regardless of higher-level
-    policy quality.
+  objects: 'Two-level policy hierarchy: a higher-level policy producing goals g_t
+    in raw state space R^{d_s} every c steps, and a lower-level policy producing primitive
+    actions a_t conditioned on goals and current state. Transitions are tuples (s_t,
+    g_t, a_t, r_t, s_{t+1}).'
+  unknown: A jointly optimal higher-level goal-selection policy and lower-level goal-conditioned
+    action policy that together maximize extrinsic reward in complex multi-phase tasks.
+  constraints: The lower-level policy is non-stationary from the higher-level policy's
+    perspective because it updates concurrently. Off-policy replay buffers store stale
+    transitions whose goals may no longer produce the same low-level behavior. The
+    goal space is the raw state space with no hand-designed structure.
+  objective: Maximize cumulative extrinsic reward over episodes while learning semantically
+    distinct low-level behaviors and maintaining sample efficiency through off-policy
+    training.
+  regime: Finite-sample regime (a few million environment interactions) in high-dimensional
+    continuous state spaces with sparse extrinsic rewards requiring multi-step sequential
+    reasoning.
+  invariants: The goal transition function h(s_t, g_t, s_{t+1}) = s_t + g_t - s_{t+1}
+    is fixed and deterministic. The intrinsic reward -||s_t + g_t - s_{t+1}||_2 is
+    always well-defined regardless of higher-level policy quality.
 failed_attempts:
 - approach: Learned embedding-space goals (e.g., FeUdal Networks)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Representing goals in a learned embedding space rather than raw state observations meant
-    the lower-level policy could not receive meaningful intrinsic reward signals until the embedding was
-    learned, creating a chicken-and-egg bootstrapping problem.
+  why_it_failed: Representing goals in a learned embedding space rather than raw state
+    observations meant the lower-level policy could not receive meaningful intrinsic
+    reward signals until the embedding was learned, creating a chicken-and-egg bootstrapping
+    problem.
   span: s:009
 - approach: Hand-crafted auxiliary or diversity-encouraging rewards
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Many prior HRL approaches required manually designed auxiliary rewards based on domain
-    knowledge or diversity-encouraging rewards like mutual information, which are not generally available
-    across tasks and destroy generality.
+  why_it_failed: Many prior HRL approaches required manually designed auxiliary rewards
+    based on domain knowledge or diversity-encouraging rewards like mutual information,
+    which are not generally available across tasks and destroy generality.
   span: s:034
 - approach: On-policy HRL training (ignoring or avoiding non-stationarity)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior work either ignored the non-stationarity caused by the lower-level policy changing
-    underneath the higher-level policy, or restricted itself to on-policy training, which is substantially
-    less sample-efficient than off-policy methods and cannot leverage replay buffers.
+  why_it_failed: Prior work either ignored the non-stationarity caused by the lower-level
+    policy changing underneath the higher-level policy, or restricted itself to on-policy
+    training, which is substantially less sample-efficient than off-policy methods
+    and cannot leverage replay buffers.
   span: s:036
 - approach: Pre-training over collections of diverse tasks
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Some methods relied on pre-training over collections of diverse tasks to learn useful
-    low-level primitives, but such task collections are not generally available and the approach does
-    not generalize to arbitrary new environments.
+  why_it_failed: Some methods relied on pre-training over collections of diverse tasks
+    to learn useful low-level primitives, but such task collections are not generally
+    available and the approach does not generalize to arbitrary new environments.
   span: s:035
 operator_interface:
   requires:
-  - A two-level controller hierarchy where a higher-level policy emits setpoints (goals) in the same representation
-    as the lower-level policy's observation space
-  - A stochastic lower-level behavior policy whose action log-probabilities are computable for arbitrary
-    goal-conditioned inputs
-  - A replay buffer storing temporally extended transitions with the original high-level actions and observed
-    low-level action sequences
+  - A two-level controller hierarchy where a higher-level policy emits setpoints (goals)
+    in the same representation as the lower-level policy's observation space
+  - A stochastic lower-level behavior policy whose action log-probabilities are computable
+    for arbitrary goal-conditioned inputs
+  - A replay buffer storing temporally extended transitions with the original high-level
+    actions and observed low-level action sequences
   produces:
-  - A stationary higher-level training signal where each stored transition is re-labeled to reflect the
-    current lower-level policy's behavior, enabling valid off-policy TD learning
-  - An intrinsic reward function defined over raw state-space goals that is meaningful from the start
-    of training without any learned embedding
+  - A stationary higher-level training signal where each stored transition is re-labeled
+    to reflect the current lower-level policy's behavior, enabling valid off-policy
+    TD learning
+  - An intrinsic reward function defined over raw state-space goals that is meaningful
+    from the start of training without any learned embedding
   conflicts_with:
-  - Deterministic lower-level policies (log-probability undefined, so re-labeling cannot be computed)
-  - Goal spaces that are learned embeddings rather than raw state-space vectors (the re-labeling objective
-    requires evaluating the lower-level policy at candidate goals in the same space as the original goals)
+  - Deterministic lower-level policies (log-probability undefined, so re-labeling
+    cannot be computed)
+  - Goal spaces that are learned embeddings rather than raw state-space vectors (the
+    re-labeling objective requires evaluating the lower-level policy at candidate
+    goals in the same space as the original goals)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A two-level hierarchical controller is made trainable off-policy by (1) expressing high-level
-    setpoints in the same raw representation as the low-level observation space so that intrinsic reward
-    is immediately well-defined, and (2) re-labeling stored high-level transitions to maximize the likelihood
-    of the observed low-level action sequence under the current low-level policy, thereby eliminating
+  abstract_form: 'A two-level hierarchical controller is made trainable off-policy
+    by (1) expressing high-level setpoints in the same raw representation as the low-level
+    observation space so that intrinsic reward is immediately well-defined, and (2)
+    re-labeling stored high-level transitions to maximize the likelihood of the observed
+    low-level action sequence under the current low-level policy, thereby eliminating
     the non-stationarity that otherwise invalidates past experience.
 
     '
-  before_state: 'A hierarchical controller where a higher-level policy emits abstract setpoints in a learned
-    embedding space, and a lower-level policy maps setpoints to actions. The lower-level policy is non-stationary
-    from the higher-level policy''s perspective: as it updates, the same setpoint produces different low-level
-    behavior, so transitions collected under a past lower-level controller become stale and misleading
-    for off-policy training of the higher-level policy.
+  before_state: 'A hierarchical controller where a higher-level policy emits abstract
+    setpoints in a learned embedding space, and a lower-level policy maps setpoints
+    to actions. The lower-level policy is non-stationary from the higher-level policy''s
+    perspective: as it updates, the same setpoint produces different low-level behavior,
+    so transitions collected under a past lower-level controller become stale and
+    misleading for off-policy training of the higher-level policy.
 
     '
-  obstacle: 'Two coupled obstructions: (a) the learned embedding space provides no meaningful reward signal
-    to the lower-level policy until the embedding itself is learned, creating a chicken-and-egg cold start;
-    (b) the lower-level policy''s continuous drift makes the higher-level policy''s training distribution
-    non-stationary, invalidating off-policy replay and forcing expensive on-policy training.
+  obstacle: 'Two coupled obstructions: (a) the learned embedding space provides no
+    meaningful reward signal to the lower-level policy until the embedding itself
+    is learned, creating a chicken-and-egg cold start; (b) the lower-level policy''s
+    continuous drift makes the higher-level policy''s training distribution non-stationary,
+    invalidating off-policy replay and forcing expensive on-policy training.
 
     '
-  transformation: '(1) Replace the learned goal embedding with raw state-space setpoints, so the intrinsic
-    reward −‖s_t + g_t − s_{t+1}‖ is always computable from the first training step. (2) For each stored
-    higher-level transition, re-label the original setpoint g_t to a candidate setpoint g̃_t that maximizes
-    log μ^{lo}(a_{t:t+c−1} | s_{t:t+c−1}, g̃_t) under the current lower-level policy, approximated by
-    sampling a small set of candidates (e.g., 10) from a Gaussian centered at the observed state displacement
-    plus the original and actual displacements. This re-labeling makes each stored transition consistent
-    with the current lower-level controller, restoring stationarity for off-policy TD learning at the
-    higher level.
+  transformation: '(1) Replace the learned goal embedding with raw state-space setpoints,
+    so the intrinsic reward −‖s_t + g_t − s_{t+1}‖ is always computable from the first
+    training step. (2) For each stored higher-level transition, re-label the original
+    setpoint g_t to a candidate setpoint g̃_t that maximizes log μ^{lo}(a_{t:t+c−1}
+    | s_{t:t+c−1}, g̃_t) under the current lower-level policy, approximated by sampling
+    a small set of candidates (e.g., 10) from a Gaussian centered at the observed
+    state displacement plus the original and actual displacements. This re-labeling
+    makes each stored transition consistent with the current lower-level controller,
+    restoring stationarity for off-policy TD learning at the higher level.
 
     '
-  invariant_exploited: 'The additive goal transition function h(s_t, g_t, s_{t+1}) = s_t + g_t − s_{t+1}
-    preserves a consistent absolute target in raw state space regardless of intermediate state changes,
-    so the higher-level policy''s setpoint remains semantically stable across the c-step sub-episode.
-    The log-likelihood of the observed action sequence under the current policy serves as a tractable
-    proxy for setpoint consistency, exploiting the fact that the lower-level policy is a stochastic function
-    of (state, goal) whose log-probability is differentiable or at least evaluable.
+  invariant_exploited: 'The additive goal transition function h(s_t, g_t, s_{t+1})
+    = s_t + g_t − s_{t+1} preserves a consistent absolute target in raw state space
+    regardless of intermediate state changes, so the higher-level policy''s setpoint
+    remains semantically stable across the c-step sub-episode. The log-likelihood
+    of the observed action sequence under the current policy serves as a tractable
+    proxy for setpoint consistency, exploiting the fact that the lower-level policy
+    is a stochastic function of (state, goal) whose log-probability is differentiable
+    or at least evaluable.
 
     '
-  cost_paid: 'The re-labeling is an approximation: only a small number of candidate goals (e.g., 10) are
-    evaluated rather than exhaustively searching the goal space, so the corrected transition may still
-    be suboptimal if the true maximizing goal lies outside the sampled set. The lower-level policy must
-    remain stochastic (e.g., Gaussian exploration noise) for log-probabilities to be defined. The fixed
-    c-step temporal abstraction introduces a granularity hyperparameter that trades higher-level decision
-    frequency against lower-level tracking fidelity.
+  cost_paid: 'The re-labeling is an approximation: only a small number of candidate
+    goals (e.g., 10) are evaluated rather than exhaustively searching the goal space,
+    so the corrected transition may still be suboptimal if the true maximizing goal
+    lies outside the sampled set. The lower-level policy must remain stochastic (e.g.,
+    Gaussian exploration noise) for log-probabilities to be defined. The fixed c-step
+    temporal abstraction introduces a granularity hyperparameter that trades higher-level
+    decision frequency against lower-level tracking fidelity.
 
     '
   preconditions:
-  - The goal space must be the same vector space as the state space (or a fixed linear function thereof),
-    so that setpoints are interpretable without a learned decoder
-  - The lower-level behavior policy must be stochastic with computable log-probabilities for arbitrary
-    goal-conditioned inputs
-  - A replay buffer must store temporally extended transitions including the full sequence of low-level
-    actions over each c-step interval
+  - The goal space must be the same vector space as the state space (or a fixed linear
+    function thereof), so that setpoints are interpretable without a learned decoder
+  - The lower-level behavior policy must be stochastic with computable log-probabilities
+    for arbitrary goal-conditioned inputs
+  - A replay buffer must store temporally extended transitions including the full
+    sequence of low-level actions over each c-step interval
   failure_modes:
-  - If the lower-level policy is deterministic, the log-probability for re-labeling is undefined and the
-    off-policy correction cannot be computed
-  - If the goal space is a learned embedding, the re-labeling objective requires evaluating the lower-level
-    policy at candidate goals in the embedding space, which may not be well-defined or may shift as the
-    embedding changes
-  - If the candidate sampling for re-labeling is too narrow (e.g., very small Gaussian variance), the
-    correction may fail to find a goal consistent with the current policy, leaving residual non-stationarity
-  - If the temporal abstraction interval c is too large, the higher-level policy makes decisions too infrequently
-    to adapt to rapidly changing environments; if too small, the temporal abstraction provides no benefit
-    over flat RL
+  - If the lower-level policy is deterministic, the log-probability for re-labeling
+    is undefined and the off-policy correction cannot be computed
+  - If the goal space is a learned embedding, the re-labeling objective requires evaluating
+    the lower-level policy at candidate goals in the embedding space, which may not
+    be well-defined or may shift as the embedding changes
+  - If the candidate sampling for re-labeling is too narrow (e.g., very small Gaussian
+    variance), the correction may fail to find a goal consistent with the current
+    policy, leaving residual non-stationarity
+  - If the temporal abstraction interval c is too large, the higher-level policy makes
+    decisions too infrequently to adapt to rapidly changing environments; if too small,
+    the temporal abstraction provides no benefit over flat RL
 sources:
 - id: ARXIV-1805.08296
   title: Data-Efficient Hierarchical Reinforcement Learning
@@ -202,6 +223,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

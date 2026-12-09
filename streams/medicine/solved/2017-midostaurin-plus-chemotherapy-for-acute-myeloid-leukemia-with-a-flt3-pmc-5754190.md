@@ -12,147 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9af75af338a03de9c4770ba7669d06ef0b178bcc7b4802d18118bd1ec62e17d9
-one_sentence_insight: Adding the multitargeted kinase inhibitor midostaurin to standard daunorubicin–cytarabine
-  chemotherapy significantly prolonged overall and event-free survival in younger AML patients with a
-  FLT3 mutation.
-the_trick: Rather than using midostaurin alone, the trial integrated it directly into the backbone of
-  intensive induction and consolidation chemotherapy (days 8–21 of each cycle) and extended it through
-  twelve 28-day maintenance cycles, ensuring continuous FLT3-pathway suppression during the periods of
-  highest residual leukemic burden.
-counterfactual: Without midostaurin, patients with FLT3-mutated AML faced a median overall survival of
-  only 25.6 months and a 4-year event-free survival rate of 20.6%, with a high relapse rate particularly
-  when the mutant-to-wild-type allele ratio was high.
+one_sentence_insight: Adding the multitargeted kinase inhibitor midostaurin to standard
+  daunorubicin–cytarabine chemotherapy significantly prolonged overall and event-free
+  survival in younger AML patients with a FLT3 mutation.
+the_trick: Rather than using midostaurin alone, the trial integrated it directly into
+  the backbone of intensive induction and consolidation chemotherapy (days 8–21 of
+  each cycle) and extended it through twelve 28-day maintenance cycles, ensuring continuous
+  FLT3-pathway suppression during the periods of highest residual leukemic burden.
+counterfactual: Without midostaurin, patients with FLT3-mutated AML faced a median
+  overall survival of only 25.6 months and a 4-year event-free survival rate of 20.6%,
+  with a high relapse rate particularly when the mutant-to-wild-type allele ratio
+  was high.
 enabling_conditions:
-- Molecularly defined patient population screened for FLT3 ITD or TKD mutation at diagnostic bone marrow
-  with mutant-to-wild-type ratio ≥ 0.05
-- Stratified randomization by FLT3 subtype (TKD, ITD-high, ITD-low) to balance prognostic groups
-- Concurrent kinase inhibition timed to overlap with chemotherapy-induced leukemic cell kill (days 8–21
-  of each cycle)
-- Extended maintenance phase of twelve 28-day cycles post-consolidation covering the highest-risk relapse
-  window
-- Phase 3 scale (717 randomized patients) sufficient to detect a survival difference in a molecularly
-  defined subgroup
+- Molecularly defined patient population screened for FLT3 ITD or TKD mutation at
+  diagnostic bone marrow with mutant-to-wild-type ratio ≥ 0.05
+- Stratified randomization by FLT3 subtype (TKD, ITD-high, ITD-low) to balance prognostic
+  groups
+- Concurrent kinase inhibition timed to overlap with chemotherapy-induced leukemic
+  cell kill (days 8–21 of each cycle)
+- Extended maintenance phase of twelve 28-day cycles post-consolidation covering the
+  highest-risk relapse window
+- Phase 3 scale (717 randomized patients) sufficient to detect a survival difference
+  in a molecularly defined subgroup
 problem_structure:
-  objects: Patients with newly diagnosed acute myeloid leukemia harboring a FLT3 mutation (ITD or TKD
-    subtype), treated with a backbone of daunorubicin–cytarabine induction and high-dose cytarabine consolidation,
-    with or without the multitargeted kinase inhibitor midostaurin.
-  unknown: The causal effect of adding midostaurin to standard chemotherapy on overall survival and event-free
-    survival, quantified as a hazard ratio for death and for disease progression or relapse.
-  constraints: Patients must be aged 18–59 with a confirmed FLT3 mutation (mutant-to-wild-type ratio ≥
-    0.05); randomization stratified by FLT3 subtype; allogeneic transplantation performed at investigator
-    discretion in 57% of patients, introducing a post-randomization confound; sex imbalance between arms
-    (P = 0.04) as a minor confound.
-  objective: Demonstrate a statistically significant improvement in overall survival (primary endpoint)
-    and event-free survival (secondary endpoint) for the midostaurin arm versus placebo, analyzed via
-    Cox proportional hazards with one-sided testing.
-  regime: Phase 3 randomized controlled trial regime with 717 patients across 225 sites in 17 countries;
-    molecularly stratified subgroup of a heterogeneous disease; median follow-up sufficient to observe
-    median overall survival of 74.7 months in the treatment arm.
-  invariants: The standard chemotherapy backbone (daunorubicin 60 mg/m²/day days 1–3 plus cytarabine 200
-    mg/m² days 1–7 for induction; high-dose cytarabine 3000 mg/m² days 1, 3, 5 for consolidation) is held
-    constant across both arms; randomization ensures balanced distribution of FLT3 subtypes; the hazard
-    ratio is assumed constant over time under the proportional hazards model.
+  objects: Patients with newly diagnosed acute myeloid leukemia harboring a FLT3 mutation
+    (ITD or TKD subtype), treated with a backbone of daunorubicin–cytarabine induction
+    and high-dose cytarabine consolidation, with or without the multitargeted kinase
+    inhibitor midostaurin.
+  unknown: The causal effect of adding midostaurin to standard chemotherapy on overall
+    survival and event-free survival, quantified as a hazard ratio for death and for
+    disease progression or relapse.
+  constraints: Patients must be aged 18–59 with a confirmed FLT3 mutation (mutant-to-wild-type
+    ratio ≥ 0.05); randomization stratified by FLT3 subtype; allogeneic transplantation
+    performed at investigator discretion in 57% of patients, introducing a post-randomization
+    confound; sex imbalance between arms (P = 0.04) as a minor confound.
+  objective: Demonstrate a statistically significant improvement in overall survival
+    (primary endpoint) and event-free survival (secondary endpoint) for the midostaurin
+    arm versus placebo, analyzed via Cox proportional hazards with one-sided testing.
+  regime: Phase 3 randomized controlled trial regime with 717 patients across 225
+    sites in 17 countries; molecularly stratified subgroup of a heterogeneous disease;
+    median follow-up sufficient to observe median overall survival of 74.7 months
+    in the treatment arm.
+  invariants: The standard chemotherapy backbone (daunorubicin 60 mg/m²/day days 1–3
+    plus cytarabine 200 mg/m² days 1–7 for induction; high-dose cytarabine 3000 mg/m²
+    days 1, 3, 5 for consolidation) is held constant across both arms; randomization
+    ensures balanced distribution of FLT3 subtypes; the hazard ratio is assumed constant
+    over time under the proportional hazards model.
 failed_attempts:
-- approach: Standard daunorubicin–cytarabine chemotherapy alone without targeted FLT3 inhibition
+- approach: Standard daunorubicin–cytarabine chemotherapy alone without targeted FLT3
+    inhibition
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Standard chemotherapy consistently failed to prevent relapse in FLT3-mutated AML, especially
-    in ITD-mutated patients with a high allelic ratio (>0.7), because the mutant kinase drove proliferative
-    signaling that chemotherapy alone could not suppress, leaving residual leukemic clones to drive relapse.
+  why_it_failed: Standard chemotherapy consistently failed to prevent relapse in FLT3-mutated
+    AML, especially in ITD-mutated patients with a high allelic ratio (>0.7), because
+    the mutant kinase drove proliferative signaling that chemotherapy alone could
+    not suppress, leaving residual leukemic clones to drive relapse.
   span: s:005
-- approach: Phase 1b study of midostaurin as a single-agent or dose-escalation pilot in solid tumors and
-    early AML
+- approach: Phase 1b study of midostaurin as a single-agent or dose-escalation pilot
+    in solid tumors and early AML
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The phase 1b study of midostaurin showed preclinical synergy with chemotherapy and encouraging
-    efficacy signals, but the study was too small to establish a survival benefit, lacking the statistical
-    power to detect a difference in a molecularly defined subgroup.
+  why_it_failed: The phase 1b study of midostaurin showed preclinical synergy with
+    chemotherapy and encouraging efficacy signals, but the study was too small to
+    establish a survival benefit, lacking the statistical power to detect a difference
+    in a molecularly defined subgroup.
   span: s:006
-- approach: Unstratified or non-mutation-selected enrollment attempting to improve AML outcomes broadly
+- approach: Unstratified or non-mutation-selected enrollment attempting to improve
+    AML outcomes broadly
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without molecular stratification by FLT3 subtype, the heterogeneous nature of AML and
-    the variable prognostic impact of TKD versus ITD-high versus ITD-low mutations confounded any attempt
-    to isolate a treatment effect, and the discretionary use of allogeneic transplantation in 57% of patients
-    further obscured the incremental benefit of any added therapy.
+  why_it_failed: Without molecular stratification by FLT3 subtype, the heterogeneous
+    nature of AML and the variable prognostic impact of TKD versus ITD-high versus
+    ITD-low mutations confounded any attempt to isolate a treatment effect, and the
+    discretionary use of allogeneic transplantation in 57% of patients further obscured
+    the incremental benefit of any added therapy.
   span: s:023
 operator_interface:
   requires:
   - A molecularly defined subpopulation identifiable by a specific biomarker at baseline
   - An established cytotoxic backbone therapy with known toxicity and efficacy profile
-  - A targeted agent with demonstrated preclinical synergy or mechanistic rationale against the biomarker
-    pathway
-  - Sufficient patient pool across multiple sites to power a survival endpoint within the biomarker-defined
-    subgroup
+  - A targeted agent with demonstrated preclinical synergy or mechanistic rationale
+    against the biomarker pathway
+  - Sufficient patient pool across multiple sites to power a survival endpoint within
+    the biomarker-defined subgroup
   produces:
-  - Statistically significant improvement in time-to-event endpoint (OS and/or EFS) in the biomarker-defined
-    population when targeted agent is integrated into standard backbone
-  - Consistent treatment effect across predefined molecular subtypes within the biomarker-defined population
+  - Statistically significant improvement in time-to-event endpoint (OS and/or EFS)
+    in the biomarker-defined population when targeted agent is integrated into standard
+    backbone
+  - Consistent treatment effect across predefined molecular subtypes within the biomarker-defined
+    population
   conflicts_with:
-  - When a curative consolidative procedure (e.g., cell-replacement therapy) is applied at high rate,
-    it may abrogate the incremental benefit of the targeted agent
+  - When a curative consolidative procedure (e.g., cell-replacement therapy) is applied
+    at high rate, it may abrogate the incremental benefit of the targeted agent
   - When the biomarker is absent or prevalence is too low to enroll a powered cohort
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A pathway-specific inhibitor is integrated into an existing cytotoxic backbone at temporally
-    overlapping phases and extended through a maintenance window, yielding a statistically significant
-    survival advantage in a molecularly stratified subpopulation that previously relapsed under cytotoxic
-    therapy alone.
+  abstract_form: 'A pathway-specific inhibitor is integrated into an existing cytotoxic
+    backbone at temporally overlapping phases and extended through a maintenance window,
+    yielding a statistically significant survival advantage in a molecularly stratified
+    subpopulation that previously relapsed under cytotoxic therapy alone.
 
     '
-  before_state: 'A heterogeneous system (disease population) with a known molecularly defined subgroup
-    (~30%) that consistently relapses under standard cytotoxic therapy; a multitargeted inhibitor exists
-    with preclinical synergy but no phase-3 survival evidence in the subgroup.
+  before_state: 'A heterogeneous system (disease population) with a known molecularly
+    defined subgroup (~30%) that consistently relapses under standard cytotoxic therapy;
+    a multitargeted inhibitor exists with preclinical synergy but no phase-3 survival
+    evidence in the subgroup.
 
     '
-  obstacle: 'The molecularly defined subgroup has a high relapse rate under standard cytotoxic backbone
-    alone, driven by an activating mutation that sustains proliferative signaling; prior small trials
-    were underpowered to detect a survival difference, and heterogeneity within the subgroup (multiple
-    mutation subtypes) plus confounding by discretionary consolidative procedures obscured any incremental
-    benefit.
+  obstacle: 'The molecularly defined subgroup has a high relapse rate under standard
+    cytotoxic backbone alone, driven by an activating mutation that sustains proliferative
+    signaling; prior small trials were underpowered to detect a survival difference,
+    and heterogeneity within the subgroup (multiple mutation subtypes) plus confounding
+    by discretionary consolidative procedures obscured any incremental benefit.
 
     '
-  transformation: '(1) Enroll only the molecularly defined subgroup via baseline biomarker screening with
-    a minimum threshold. (2) Stratify randomization by molecular subtype to balance prognostic heterogeneity.
-    (3) Integrate the targeted inhibitor into the cytotoxic backbone at temporally overlapping phases
-    (days 8–21 of each cycle) to provide concurrent pathway blockade during maximal residual disease kill.
-    (4) Extend the inhibitor through a prolonged maintenance phase (twelve 28-day cycles) to suppress
-    the highest-risk relapse window. (5) Evaluate survival via Cox proportional hazards with one-sided
-    testing.
+  transformation: '(1) Enroll only the molecularly defined subgroup via baseline biomarker
+    screening with a minimum threshold. (2) Stratify randomization by molecular subtype
+    to balance prognostic heterogeneity. (3) Integrate the targeted inhibitor into
+    the cytotoxic backbone at temporally overlapping phases (days 8–21 of each cycle)
+    to provide concurrent pathway blockade during maximal residual disease kill. (4)
+    Extend the inhibitor through a prolonged maintenance phase (twelve 28-day cycles)
+    to suppress the highest-risk relapse window. (5) Evaluate survival via Cox proportional
+    hazards with one-sided testing.
 
     '
-  invariant_exploited: 'The activating mutation creates a constitutive signaling dependency that persists
-    through and beyond cytotoxic debulking; continuous pathway inhibition during the post-debulking window
-    exploits this dependency to prevent clonal re-expansion, while the cytotoxic backbone addresses the
-    bulk disease burden that the inhibitor alone cannot clear.
+  invariant_exploited: 'The activating mutation creates a constitutive signaling dependency
+    that persists through and beyond cytotoxic debulking; continuous pathway inhibition
+    during the post-debulking window exploits this dependency to prevent clonal re-expansion,
+    while the cytotoxic backbone addresses the bulk disease burden that the inhibitor
+    alone cannot clear.
 
     '
-  cost_paid: 'Added oral drug administration over ~12 months (induction + consolidation + 12 maintenance
-    cycles); modestly increased rates of specific adverse events (anemia, rash); requirement for centralized
-    molecular screening of all candidates to identify the eligible subgroup; multitargeted rather than
-    highly selective inhibitor introduces off-target pharmacology.
+  cost_paid: 'Added oral drug administration over ~12 months (induction + consolidation
+    + 12 maintenance cycles); modestly increased rates of specific adverse events
+    (anemia, rash); requirement for centralized molecular screening of all candidates
+    to identify the eligible subgroup; multitargeted rather than highly selective
+    inhibitor introduces off-target pharmacology.
 
     '
   preconditions:
-  - A molecularly defined subpopulation exists with a validated baseline biomarker assay and a minimum
-    mutation-detection threshold
-  - A cytotoxic backbone therapy with established efficacy and tolerability is available for the disease
-  - A targeted agent with mechanistic rationale (preclinical synergy or pathway inhibition) against the
-    biomarker-associated pathway is available
-  - The patient pool across sites is large enough to power a time-to-event endpoint within the biomarker-defined
-    subgroup
-  - The molecular subtypes within the subgroup are identified a priori for stratified randomization
+  - A molecularly defined subpopulation exists with a validated baseline biomarker
+    assay and a minimum mutation-detection threshold
+  - A cytotoxic backbone therapy with established efficacy and tolerability is available
+    for the disease
+  - A targeted agent with mechanistic rationale (preclinical synergy or pathway inhibition)
+    against the biomarker-associated pathway is available
+  - The patient pool across sites is large enough to power a time-to-event endpoint
+    within the biomarker-defined subgroup
+  - The molecular subtypes within the subgroup are identified a priori for stratified
+    randomization
   failure_modes:
-  - When a curative consolidative procedure is applied at high rate at investigator discretion, it may
-    abrogate the incremental survival benefit of the targeted agent (observed in the transplanted subgroup
-    where no treatment effect was detected)
-  - When the biomarker is absent, below the detection threshold, or the subpopulation is too small to
-    power a survival endpoint
-  - When the targeted agent's off-target toxicity is severe enough to compromise delivery of the cytotoxic
-    backbone
-  - When the mutation is subclonal at diagnosis and is lost under treatment pressure, removing the dependency
-    the inhibitor exploits
-  - When applied outside the age or comorbidity range studied, efficacy and tolerability are unestablished
+  - When a curative consolidative procedure is applied at high rate at investigator
+    discretion, it may abrogate the incremental survival benefit of the targeted agent
+    (observed in the transplanted subgroup where no treatment effect was detected)
+  - When the biomarker is absent, below the detection threshold, or the subpopulation
+    is too small to power a survival endpoint
+  - When the targeted agent's off-target toxicity is severe enough to compromise delivery
+    of the cytotoxic backbone
+  - When the mutation is subclonal at diagnosis and is lost under treatment pressure,
+    removing the dependency the inhibitor exploits
+  - When applied outside the age or comorbidity range studied, efficacy and tolerability
+    are unestablished
 sources:
 - id: PMC-5754190
   title: Midostaurin plus Chemotherapy for Acute Myeloid Leukemia with a FLT3 Mutation
@@ -199,6 +219,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

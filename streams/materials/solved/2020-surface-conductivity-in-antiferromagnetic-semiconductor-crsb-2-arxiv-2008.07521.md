@@ -12,139 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: ddf32c72c923e807c02ccd35cb5c5c5510e529682642c84cfea789f44bbb1bcb
-one_sentence_insight: CrSb₂ hosts temperature-independent metallic surface states that dominate thin-crystal
-  conduction despite being topologically trivial with no band inversion.
-the_trick: Systematically polish single crystals to a controlled thickness series and decompose measured
-  resistance into parallel bulk and surface conductance channels using a two-channel model, revealing
-  a thickness-independent surface contribution that grows relative to the exponentially freezing-out bulk
-  as samples thin. Cross-validate the extracted surface carrier density against ARPES and DFT slab calculations
-  to confirm the states are real, metallic, and topologically trivial.
-counterfactual: Without thickness-dependent transport measured alongside ARPES, the surface states would
-  remain buried beneath the bulk semiconducting signal, as happened in FeSi where transport detected conducting
-  states but ARPES failed to identify them. A single thick crystal shows only one-band behavior, masking
-  the two-carrier physics entirely.
+one_sentence_insight: CrSb₂ hosts temperature-independent metallic surface states
+  that dominate thin-crystal conduction despite being topologically trivial with no
+  band inversion.
+the_trick: Systematically polish single crystals to a controlled thickness series
+  and decompose measured resistance into parallel bulk and surface conductance channels
+  using a two-channel model, revealing a thickness-independent surface contribution
+  that grows relative to the exponentially freezing-out bulk as samples thin. Cross-validate
+  the extracted surface carrier density against ARPES and DFT slab calculations to
+  confirm the states are real, metallic, and topologically trivial.
+counterfactual: Without thickness-dependent transport measured alongside ARPES, the
+  surface states would remain buried beneath the bulk semiconducting signal, as happened
+  in FeSi where transport detected conducting states but ARPES failed to identify
+  them. A single thick crystal shows only one-band behavior, masking the two-carrier
+  physics entirely.
 enabling_conditions:
-- Controlled thickness-series polishing of single crystals enabling geometry-dependent conductance decomposition
-- Simultaneous availability of four-probe transport, ARPES, and Hall-effect measurements on the same material
-  system
-- Bulk gap large enough (~101.9 meV) for exponential freeze-out to cleanly separate surface from bulk
-  channels below ~15 K
-- Spin-orbit-coupled DFT slab calculations capable of resolving surface-projected states inside the bulk
-  gap
+- Controlled thickness-series polishing of single crystals enabling geometry-dependent
+  conductance decomposition
+- Simultaneous availability of four-probe transport, ARPES, and Hall-effect measurements
+  on the same material system
+- Bulk gap large enough (~101.9 meV) for exponential freeze-out to cleanly separate
+  surface from bulk channels below ~15 K
+- Spin-orbit-coupled DFT slab calculations capable of resolving surface-projected
+  states inside the bulk gap
 problem_structure:
-  objects: Single-crystal samples of an antiferromagnetic narrow-gap semiconductor polished to varying
-    thicknesses; parallel bulk and surface conductance channels; bulk energy gap Δ ≈ 101.9 meV; thermally
-    activated bulk carrier density; temperature-independent surface carrier density; ARPES spectral function;
-    Hall resistivity tensor.
-  unknown: The relative magnitude and geometric scaling of surface versus bulk conductance as a function
-    of temperature and sample thickness, and whether the conducting surface states are topological or
-    trivial in origin.
-  constraints: Total conductance must decompose as G = G_S + G_B with G_S temperature-independent and
-    G_B thermally activated as exp(−Δ/k_BT). Contact geometry factors introduce multiplicative uncertainty
-    in absolute resistance, requiring normalization. Surface-to-bulk ratio must scale with surface-area-to-volume
-    ratio. Bulk gap must be consistent across all sample thicknesses.
-  objective: Identify and quantify the surface conductance channel, determine its geometric scaling law,
-    confirm its metallic character via independent spectroscopic probes, and classify its topological
-    nature.
-  regime: Narrow-gap antiferromagnetic semiconductor in the low-temperature regime (below ~20 K) where
-    bulk carriers freeze out exponentially; thin-crystal transport regime where surface-to-volume ratio
-    becomes significant; 3D bulk with 2D surface states.
-  invariants: Bulk energy gap Δ = 101.9 ± 0.4 meV is invariant across all sample thicknesses and crystallographic
-    orientations. Surface carrier concentration N_s = 1.59×10¹⁷ m⁻² is invariant and cross-validated by
-    Hall and ARPES. Surface states are topologically trivial (no band inversion) regardless of surface
-    termination plane.
+  objects: Single-crystal samples of an antiferromagnetic narrow-gap semiconductor
+    polished to varying thicknesses; parallel bulk and surface conductance channels;
+    bulk energy gap Δ ≈ 101.9 meV; thermally activated bulk carrier density; temperature-independent
+    surface carrier density; ARPES spectral function; Hall resistivity tensor.
+  unknown: The relative magnitude and geometric scaling of surface versus bulk conductance
+    as a function of temperature and sample thickness, and whether the conducting
+    surface states are topological or trivial in origin.
+  constraints: Total conductance must decompose as G = G_S + G_B with G_S temperature-independent
+    and G_B thermally activated as exp(−Δ/k_BT). Contact geometry factors introduce
+    multiplicative uncertainty in absolute resistance, requiring normalization. Surface-to-bulk
+    ratio must scale with surface-area-to-volume ratio. Bulk gap must be consistent
+    across all sample thicknesses.
+  objective: Identify and quantify the surface conductance channel, determine its
+    geometric scaling law, confirm its metallic character via independent spectroscopic
+    probes, and classify its topological nature.
+  regime: Narrow-gap antiferromagnetic semiconductor in the low-temperature regime
+    (below ~20 K) where bulk carriers freeze out exponentially; thin-crystal transport
+    regime where surface-to-volume ratio becomes significant; 3D bulk with 2D surface
+    states.
+  invariants: Bulk energy gap Δ = 101.9 ± 0.4 meV is invariant across all sample thicknesses
+    and crystallographic orientations. Surface carrier concentration N_s = 1.59×10¹⁷
+    m⁻² is invariant and cross-validated by Hall and ARPES. Surface states are topologically
+    trivial (no band inversion) regardless of surface termination plane.
 failed_attempts:
 - approach: Resistivity plateau attributed to strong electron-phonon interaction
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: ARPES measurements showed no obvious characteristic of electron-phonon coupling in the
-    spectral function, undermining the phonon-based explanation for the 50–80 K resistivity plateau and
-    leaving the plateau unexplained.
+  why_it_failed: ARPES measurements showed no obvious characteristic of electron-phonon
+    coupling in the spectral function, undermining the phonon-based explanation for
+    the 50–80 K resistivity plateau and leaving the plateau unexplained.
   span: s:008
-- approach: Bulk-only semiconductor transport model applied uniformly across all crystal thicknesses
+- approach: Bulk-only semiconductor transport model applied uniformly across all crystal
+    thicknesses
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Bulk-only models could not account for the size-dependent resistivity where thicker crystals
-    showed lower non-saturating resistivity while thinner crystals exhibited clear plateaus, making it
-    impossible to separate the parallel surface conduction channel from the bulk signal.
+  why_it_failed: Bulk-only models could not account for the size-dependent resistivity
+    where thicker crystals showed lower non-saturating resistivity while thinner crystals
+    exhibited clear plateaus, making it impossible to separate the parallel surface
+    conduction channel from the bulk signal.
   span: s:007
 - approach: Single-band Hall analysis on thick crystals
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Thick crystals like S1 (450 μm) showed only linear single-band Hall behavior, which could
-    not express the two-carrier physics that thinner samples revealed, masking the surface channel entirely.
+  why_it_failed: Thick crystals like S1 (450 μm) showed only linear single-band Hall
+    behavior, which could not express the two-carrier physics that thinner samples
+    revealed, masking the surface channel entirely.
   span: s:013
 operator_interface:
   requires:
-  - A system whose total response is a superposition of at least two channels with distinct temperature
-    or scale dependencies
-  - A controlled geometric parameter (e.g., thickness, cross-section) that can be varied to shift the
-    relative weight of each channel
-  - At least one independent probe that measures a channel-specific observable (e.g., spectral, Hall)
-    to cross-validate fitted parameters
+  - A system whose total response is a superposition of at least two channels with
+    distinct temperature or scale dependencies
+  - A controlled geometric parameter (e.g., thickness, cross-section) that can be
+    varied to shift the relative weight of each channel
+  - At least one independent probe that measures a channel-specific observable (e.g.,
+    spectral, Hall) to cross-validate fitted parameters
   produces:
-  - Decomposed per-channel conductance (or equivalent) as a function of the varied control parameter and
-    temperature
-  - A confirmed or refuted identification of each channel's physical origin via cross-probe consistency
+  - Decomposed per-channel conductance (or equivalent) as a function of the varied
+    control parameter and temperature
+  - A confirmed or refuted identification of each channel's physical origin via cross-probe
+    consistency
   conflicts_with:
-  - Systems where all channels share the same functional temperature dependence, making decomposition
-    degenerate
-  - Geometries where the control parameter cannot be varied without altering the intrinsic channel properties
-  - Samples too thick or too thin for any channel to be measurable in the accessible parameter range
+  - Systems where all channels share the same functional temperature dependence, making
+    decomposition degenerate
+  - Geometries where the control parameter cannot be varied without altering the intrinsic
+    channel properties
+  - Samples too thick or too thin for any channel to be measurable in the accessible
+    parameter range
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a composite observable into parallel additive sub-channels by exploiting a
-    controlled geometric scaling parameter and fitting each sub-channel''s distinct functional dependence,
-    then cross-validate each sub-channel against an independent measurement modality.
+  abstract_form: 'Decompose a composite observable into parallel additive sub-channels
+    by exploiting a controlled geometric scaling parameter and fitting each sub-channel''s
+    distinct functional dependence, then cross-validate each sub-channel against an
+    independent measurement modality.
 
     '
-  before_state: 'A composite observable (e.g., total resistance) measured on a single-scale sample, where
-    multiple sub-channels with different functional dependencies are superimposed and indistinguishable
-    in the aggregate signal.
+  before_state: 'A composite observable (e.g., total resistance) measured on a single-scale
+    sample, where multiple sub-channels with different functional dependencies are
+    superimposed and indistinguishable in the aggregate signal.
 
     '
-  obstacle: 'The dominant sub-channel''s signal overwhelms or masks the sub-channel of interest at the
-    available scale, and geometric contact or boundary factors introduce multiplicative uncertainty that
-    prevents direct separation of additive contributions.
+  obstacle: 'The dominant sub-channel''s signal overwhelms or masks the sub-channel
+    of interest at the available scale, and geometric contact or boundary factors
+    introduce multiplicative uncertainty that prevents direct separation of additive
+    contributions.
 
     '
-  transformation: '(1) Systematically vary a geometric control parameter (e.g., thickness) across a discrete
-    series of samples to shift the relative weight of each sub-channel. (2) Normalize each sample''s response
-    to eliminate multiplicative contact factors. (3) Fit the normalized response to a parallel additive
-    model with one term per sub-channel, each with a distinct functional form (e.g., temperature-independent
-    vs. thermally activated). (4) Verify that fitted sub-channel ratios scale with the geometric parameter
-    as predicted by surface-to-volume or interface-to-bulk arguments. (5) Cross-validate each sub-channel''s
-    parameters against an independent measurement modality sensitive to that sub-channel.
+  transformation: '(1) Systematically vary a geometric control parameter (e.g., thickness)
+    across a discrete series of samples to shift the relative weight of each sub-channel.
+    (2) Normalize each sample''s response to eliminate multiplicative contact factors.
+    (3) Fit the normalized response to a parallel additive model with one term per
+    sub-channel, each with a distinct functional form (e.g., temperature-independent
+    vs. thermally activated). (4) Verify that fitted sub-channel ratios scale with
+    the geometric parameter as predicted by surface-to-volume or interface-to-bulk
+    arguments. (5) Cross-validate each sub-channel''s parameters against an independent
+    measurement modality sensitive to that sub-channel.
 
     '
-  invariant_exploited: 'Additive separability of parallel channels in conductance (G_total = Σ G_i), combined
-    with the geometric scaling law that each channel''s contribution scales with a distinct power of the
-    control parameter (e.g., surface channel ∝ area, bulk channel ∝ volume), creating a solvable overdetermined
-    system when multiple scales are sampled.
+  invariant_exploited: 'Additive separability of parallel channels in conductance
+    (G_total = Σ G_i), combined with the geometric scaling law that each channel''s
+    contribution scales with a distinct power of the control parameter (e.g., surface
+    channel ∝ area, bulk channel ∝ volume), creating a solvable overdetermined system
+    when multiple scales are sampled.
 
     '
-  cost_paid: 'Requires a discrete series of samples with controlled geometric variation (material loss
-    from polishing or fabrication), assumes each sub-channel has a distinct and known functional form,
-    and assumes inter-channel coupling (e.g., interface scattering) is negligible so that parallel additivity
-    holds.
+  cost_paid: 'Requires a discrete series of samples with controlled geometric variation
+    (material loss from polishing or fabrication), assumes each sub-channel has a
+    distinct and known functional form, and assumes inter-channel coupling (e.g.,
+    interface scattering) is negligible so that parallel additivity holds.
 
     '
   preconditions:
-  - The composite observable must be expressible as a sum of sub-channel contributions with distinct functional
-    dependencies on at least one control variable (e.g., temperature, frequency)
-  - A geometric or structural control parameter must be available that monotonically shifts the relative
-    weight of sub-channels without altering their intrinsic properties
-  - Contact or boundary factors must be eliminable by normalization to a reference point
+  - The composite observable must be expressible as a sum of sub-channel contributions
+    with distinct functional dependencies on at least one control variable (e.g.,
+    temperature, frequency)
+  - A geometric or structural control parameter must be available that monotonically
+    shifts the relative weight of sub-channels without altering their intrinsic properties
+  - Contact or boundary factors must be eliminable by normalization to a reference
+    point
   failure_modes:
-  - If two sub-channels share the same functional temperature or scale dependence, the decomposition becomes
-    degenerate and parameters are unidentifiable
-  - If the geometric control parameter cannot be varied (e.g., sample too small to thin further, or thinning
-    alters intrinsic channel properties), the scaling test cannot discriminate sub-channels
-  - If inter-channel coupling (e.g., interface resistance, proximity effect) is significant, the parallel-additive
-    assumption breaks and the model systematically misattributes conductance
-  - If no independent probe exists to cross-validate fitted sub-channel parameters, the decomposition
-    remains a fit without physical confirmation and may reflect overfitting rather than true sub-channel
-    separation
+  - If two sub-channels share the same functional temperature or scale dependence,
+    the decomposition becomes degenerate and parameters are unidentifiable
+  - If the geometric control parameter cannot be varied (e.g., sample too small to
+    thin further, or thinning alters intrinsic channel properties), the scaling test
+    cannot discriminate sub-channels
+  - If inter-channel coupling (e.g., interface resistance, proximity effect) is significant,
+    the parallel-additive assumption breaks and the model systematically misattributes
+    conductance
+  - If no independent probe exists to cross-validate fitted sub-channel parameters,
+    the decomposition remains a fit without physical confirmation and may reflect
+    overfitting rather than true sub-channel separation
 sources:
 - id: ARXIV-2008.07521
   title: Surface Conductivity in Antiferromagnetic Semiconductor CrSb$_2$
@@ -191,6 +212,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

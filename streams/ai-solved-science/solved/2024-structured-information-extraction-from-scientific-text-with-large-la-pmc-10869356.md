@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-10869356
 kind: solved_problem
-title: Structured information extraction from scientific text with large language models
+title: Structured information extraction from scientific text with large language
+  models
 year: 2024
 streams:
 - ai-solved-science
@@ -12,132 +13,153 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: ac5006c52e9ec87a97d7c8d4a1a1514bea81bbec27b0df9efc4bb4c3c2c73b21
-one_sentence_insight: Fine-tuning a large language model as a sequence-to-sequence extractor to jointly
-  perform named entity recognition and relation extraction yields structured scientific knowledge from
-  unstructured text without multi-step pipelines.
-the_trick: Instead of decomposing extraction into separate NER, coreference resolution, and relation classification
-  stages, the method treats the LLM as a single black box that transforms a text passage into a precisely
-  formatted structured summary (JSON or templated English). The output schema is learned implicitly from
-  roughly 10–20 annotated examples, and the model's built-in normalization automatically corrects entity
-  forms without post-processing.
-counterfactual: Without seq2seq fine-tuning, extraction reverts to pipeline-based or BERT-based NER methods
-  that cannot handle complex inter-relations, hierarchical compound entities, or automatic entity normalization,
-  and errors compound across pipeline stages.
+one_sentence_insight: Fine-tuning a large language model as a sequence-to-sequence
+  extractor to jointly perform named entity recognition and relation extraction yields
+  structured scientific knowledge from unstructured text without multi-step pipelines.
+the_trick: Instead of decomposing extraction into separate NER, coreference resolution,
+  and relation classification stages, the method treats the LLM as a single black
+  box that transforms a text passage into a precisely formatted structured summary
+  (JSON or templated English). The output schema is learned implicitly from roughly
+  10–20 annotated examples, and the model's built-in normalization automatically corrects
+  entity forms without post-processing.
+counterfactual: Without seq2seq fine-tuning, extraction reverts to pipeline-based
+  or BERT-based NER methods that cannot handle complex inter-relations, hierarchical
+  compound entities, or automatic entity normalization, and errors compound across
+  pipeline stages.
 enabling_conditions:
-- Pretrained large language model (GPT-3 or Llama-2) with strong semantic understanding of natural language
-  sequences
-- Small set of annotated input-output pairs (as few as 10–20 samples) sufficient to learn output format
-  for simple schemas
-- Flexible output schema (JSON or templated English) that the model can learn implicitly without explicit
-  enumeration of all possible n-tuple relations
-- Built-in LLM normalization and correction ability to resolve extracted entities to cleaner canonical
-  forms
-- Human-in-the-loop annotation workflow where intermediate models pre-populate annotations for human correction
+- Pretrained large language model (GPT-3 or Llama-2) with strong semantic understanding
+  of natural language sequences
+- Small set of annotated input-output pairs (as few as 10–20 samples) sufficient to
+  learn output format for simple schemas
+- Flexible output schema (JSON or templated English) that the model can learn implicitly
+  without explicit enumeration of all possible n-tuple relations
+- Built-in LLM normalization and correction ability to resolve extracted entities
+  to cleaner canonical forms
+- Human-in-the-loop annotation workflow where intermediate models pre-populate annotations
+  for human correction
 problem_structure:
-  objects: Unstructured scientific text passages (sentences or abstracts) containing named entities (materials,
-    compositions, morphologies, processing conditions) and their inter-relations, which may be hierarchical
-    compound entities spanning multiple sub-attributes.
-  unknown: A structured mapping from free-text passages to a set of typed entity-relation tuples (or JSON
-    documents) that capture all named entities and their correct relational groupings within the passage.
-  constraints: Relations are n-ary and hierarchical, not pairwise—compound entities (e.g., composition
-    + morphology + processing history) must be grouped together. Loss of any sub-entity changes scientific
-    meaning. Output must conform to a valid schema (JSON parsability or templated English). Token limits
-    constrain maximum output length.
-  objective: Maximize F1 score (harmonic mean of precision and recall) on exact-match extraction of entity-relation
-    tuples, while maintaining high precision (≥0.87 for most categories) to avoid spurious relational
-    claims.
-  regime: Few-shot to moderate-supervised regime (10–634 annotated samples per task) operating on domain-specific
-    scientific text where tabulated training data is scarce and each abstract may contain multiple overlapping
-    compound relations.
-  invariants: The relational structure of scientific claims is preserved—composition, morphology, and
-    processing attributes that co-occur in a compound entity must remain grouped. Entity normalization
-    to canonical forms is consistent. Precision remains high even when recall is imperfect, meaning extracted
-    relations are almost always true.
+  objects: Unstructured scientific text passages (sentences or abstracts) containing
+    named entities (materials, compositions, morphologies, processing conditions)
+    and their inter-relations, which may be hierarchical compound entities spanning
+    multiple sub-attributes.
+  unknown: A structured mapping from free-text passages to a set of typed entity-relation
+    tuples (or JSON documents) that capture all named entities and their correct relational
+    groupings within the passage.
+  constraints: Relations are n-ary and hierarchical, not pairwise—compound entities
+    (e.g., composition + morphology + processing history) must be grouped together.
+    Loss of any sub-entity changes scientific meaning. Output must conform to a valid
+    schema (JSON parsability or templated English). Token limits constrain maximum
+    output length.
+  objective: Maximize F1 score (harmonic mean of precision and recall) on exact-match
+    extraction of entity-relation tuples, while maintaining high precision (≥0.87
+    for most categories) to avoid spurious relational claims.
+  regime: Few-shot to moderate-supervised regime (10–634 annotated samples per task)
+    operating on domain-specific scientific text where tabulated training data is
+    scarce and each abstract may contain multiple overlapping compound relations.
+  invariants: The relational structure of scientific claims is preserved—composition,
+    morphology, and processing attributes that co-occur in a compound entity must
+    remain grouped. Entity normalization to canonical forms is consistent. Precision
+    remains high even when recall is imperfect, meaning extracted relations are almost
+    always true.
 failed_attempts:
 - approach: Pipeline-based NER followed by coreference resolution and relation classification
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Pipeline approaches are complex and brittle because errors compound across stages, and
-    they cannot handle complex inter-relations or hierarchical compound entities where scientific meaning
-    depends on grouping multiple sub-attributes together.
+  why_it_failed: Pipeline approaches are complex and brittle because errors compound
+    across stages, and they cannot handle complex inter-relations or hierarchical
+    compound entities where scientific meaning depends on grouping multiple sub-attributes
+    together.
   span: s:006
 - approach: Seq2seq approaches encoding relationships as 2-tuples in the output sequence
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Encoding relationships as 2-tuples fundamentally remains an n-ary relation extraction
-    system that is not suited to highly intricate and hierarchical NERRE tasks, because pairwise tuples
-    cannot capture compound entities with multiple co-dependent sub-attributes.
+  why_it_failed: Encoding relationships as 2-tuples fundamentally remains an n-ary
+    relation extraction system that is not suited to highly intricate and hierarchical
+    NERRE tasks, because pairwise tuples cannot capture compound entities with multiple
+    co-dependent sub-attributes.
   span: s:010
 - approach: BERT-based Q/A method (Huang & Cole) for device-level information extraction
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The BERT-based approach could only extract limited device-level information and required
-    training on hundreds of thousands of papers before fine-tuning, making it impractical for domains
-    with scarce annotated data.
+  why_it_failed: The BERT-based approach could only extract limited device-level information
+    and required training on hundreds of thousands of papers before fine-tuning, making
+    it impractical for domains with scarce annotated data.
   span: s:011
 operator_interface:
   requires:
   - A pretrained large language model with sequence-to-sequence generation capability
-  - A small annotated set (≥10–20 examples) of input passages paired with target structured outputs
-  - A well-defined output schema (JSON or templated natural language) specifying entity types and relation
-    structure
+  - A small annotated set (≥10–20 examples) of input passages paired with target structured
+    outputs
+  - A well-defined output schema (JSON or templated natural language) specifying entity
+    types and relation structure
   produces:
-  - Structured records encoding named entities and their hierarchical n-ary relations extracted from unstructured
-    text passages
-  - Implicit entity normalization and error correction without separate post-processing steps
+  - Structured records encoding named entities and their hierarchical n-ary relations
+    extracted from unstructured text passages
+  - Implicit entity normalization and error correction without separate post-processing
+    steps
   conflicts_with:
-  - Tasks requiring strict schema-validity guarantees (no formal output constraint enforcement)
-  - Domains where hallucinated entities not present in source text are unacceptable and cannot be post-filtered
+  - Tasks requiring strict schema-validity guarantees (no formal output constraint
+    enforcement)
+  - Domains where hallucinated entities not present in source text are unacceptable
+    and cannot be post-filtered
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A multi-stage structured extraction pipeline (entity recognition → coreference resolution
-    → n-ary relation classification) is reduced to a single sequence-to-sequence generation task by fine-tuning
-    a pretrained language model to map unstructured input directly to a formatted structured output, unifying
+  abstract_form: 'A multi-stage structured extraction pipeline (entity recognition
+    → coreference resolution → n-ary relation classification) is reduced to a single
+    sequence-to-sequence generation task by fine-tuning a pretrained language model
+    to map unstructured input directly to a formatted structured output, unifying
     all sub-tasks into one learned transformation.
 
     '
-  before_state: 'A multi-stage pipeline where each stage (NER, coreference, relation classification) must
-    be independently trained and errors compound across stages; the target output involves complex hierarchical
-    n-ary relations that cannot be decomposed into simple pairwise tuples without loss of meaning.
+  before_state: 'A multi-stage pipeline where each stage (NER, coreference, relation
+    classification) must be independently trained and errors compound across stages;
+    the target output involves complex hierarchical n-ary relations that cannot be
+    decomposed into simple pairwise tuples without loss of meaning.
 
     '
-  obstacle: 'Pipeline-based approaches suffer compounding errors across stages, and pairwise-relation
-    formulations cannot represent hierarchical compound entities whose meaning depends on grouping multiple
-    sub-entities together—enumerating all possible n-tuple relations is combinatorially intractable.
+  obstacle: 'Pipeline-based approaches suffer compounding errors across stages, and
+    pairwise-relation formulations cannot represent hierarchical compound entities
+    whose meaning depends on grouping multiple sub-entities together—enumerating all
+    possible n-tuple relations is combinatorially intractable.
 
     '
-  transformation: 'Fine-tune a pretrained seq2seq language model on a small set of annotated (input passage
-    → structured output) pairs so that the model implicitly learns entity recognition, entity grouping,
-    relation assignment, and output formatting as a single joint generation task, bypassing explicit intermediate
-    stages.
+  transformation: 'Fine-tune a pretrained seq2seq language model on a small set of
+    annotated (input passage → structured output) pairs so that the model implicitly
+    learns entity recognition, entity grouping, relation assignment, and output formatting
+    as a single joint generation task, bypassing explicit intermediate stages.
 
     '
-  invariant_exploited: 'The pretrained model''s internal semantic representations encode sufficient relational
-    and hierarchical structure between tokens in natural language to jointly resolve entity boundaries,
-    entity grouping, and inter-entity relations without explicit stage-wise decomposition.
+  invariant_exploited: 'The pretrained model''s internal semantic representations
+    encode sufficient relational and hierarchical structure between tokens in natural
+    language to jointly resolve entity boundaries, entity grouping, and inter-entity
+    relations without explicit stage-wise decomposition.
 
     '
-  cost_paid: 'Requires fine-tuning a large pretrained model (GPT-3 or Llama-2 scale); exact-match evaluation
-    metrics severely under-predict true extraction quality (e.g., F1 drops from ~0.83 manual to ~0.54
-    exact-match), indicating a systematic notation/normalization mismatch cost; output schema validity
-    is not formally guaranteed (~1% unparsable outputs); model is prone to hallucinating entities absent
-    from source text.
+  cost_paid: 'Requires fine-tuning a large pretrained model (GPT-3 or Llama-2 scale);
+    exact-match evaluation metrics severely under-predict true extraction quality
+    (e.g., F1 drops from ~0.83 manual to ~0.54 exact-match), indicating a systematic
+    notation/normalization mismatch cost; output schema validity is not formally guaranteed
+    (~1% unparsable outputs); model is prone to hallucinating entities absent from
+    source text.
 
     '
   preconditions:
-  - A pretrained seq2seq language model with sufficient capacity to encode domain-relevant semantic relations
+  - A pretrained seq2seq language model with sufficient capacity to encode domain-relevant
+    semantic relations
   - At least ~10–20 annotated input-output pairs to learn the target output format
-  - A schema expressive enough to represent the hierarchical n-ary relations in the target domain
+  - A schema expressive enough to represent the hierarchical n-ary relations in the
+    target domain
   failure_modes:
-  - Hallucination of entities or relations not present in the source text, producing plausible but fabricated
-    structured records
-  - Unparsable output when token limit is insufficient for the schema complexity, with no formal constraint
-    enforcement to prevent malformed generation
-  - Exact-match evaluation severely penalizes semantically correct but notationally divergent outputs,
-    requiring manual or fuzzy evaluation for true performance assessment
+  - Hallucination of entities or relations not present in the source text, producing
+    plausible but fabricated structured records
+  - Unparsable output when token limit is insufficient for the schema complexity,
+    with no formal constraint enforcement to prevent malformed generation
+  - Exact-match evaluation severely penalizes semantically correct but notationally
+    divergent outputs, requiring manual or fuzzy evaluation for true performance assessment
 sources:
 - id: PMC-10869356
-  title: Structured information extraction from scientific text with large language models
+  title: Structured information extraction from scientific text with large language
+    models
   url: https://doi.org/10.1038/s41467-024-45563-x
 solves:
 - P-structured-information-extraction-from-scientific-text-w
@@ -179,6 +201,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

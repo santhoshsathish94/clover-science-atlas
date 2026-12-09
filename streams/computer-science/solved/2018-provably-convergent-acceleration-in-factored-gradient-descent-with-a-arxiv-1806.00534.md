@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1806.00534
 kind: solved_problem
-title: Provably convergent acceleration in factored gradient descent with applications in matrix sensing
+title: Provably convergent acceleration in factored gradient descent with applications
+  in matrix sensing
 year: 2018
 streams:
 - computer-science
@@ -12,135 +13,159 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: c90222cfd80999a44f11effd6ccf6ed8cc086ddb03a18fef27026294dfa26e20
-one_sentence_insight: Momentum-based acceleration on the factored representation X = UU^T provably converges
-  linearly to the global optimum in non-convex matrix sensing, a first for this setting.
-the_trick: Introduce a two-step momentum recursion where an auxiliary variable Z_i accumulates history
-  of iterates U_i, then carefully select the momentum parameter μ and step size η based on the condition
-  number τ(X*) of the optimal solution and the RIP constant δ_{2r}. The proof constructs a 2×2 dynamical
-  system whose eigenvalues govern the contraction rate, enabling simultaneous tracking of three consecutive
+one_sentence_insight: Momentum-based acceleration on the factored representation X
+  = UU^T provably converges linearly to the global optimum in non-convex matrix sensing,
+  a first for this setting.
+the_trick: Introduce a two-step momentum recursion where an auxiliary variable Z_i
+  accumulates history of iterates U_i, then carefully select the momentum parameter
+  μ and step size η based on the condition number τ(X*) of the optimal solution and
+  the RIP constant δ_{2r}. The proof constructs a 2×2 dynamical system whose eigenvalues
+  govern the contraction rate, enabling simultaneous tracking of three consecutive
   iterates U_{i+1}, U_i, U_{i-1} that the momentum coupling introduces.
-counterfactual: Without acceleration, plain Procrustes Flow still converges but requires significantly
-  more iterations to reach the same accuracy. Without the careful μ selection tied to τ(X*) and κ, the
-  momentum term destabilizes the non-convex landscape and convergence to the global optimum cannot be
-  guaranteed.
+counterfactual: Without acceleration, plain Procrustes Flow still converges but requires
+  significantly more iterations to reach the same accuracy. Without the careful μ
+  selection tied to τ(X*) and κ, the momentum term destabilizes the non-convex landscape
+  and convergence to the global optimum cannot be guaranteed.
 enabling_conditions:
 - Restricted isometry property with δ_{2r} ≤ 1/10 ensuring near-isotropic sensing
 - Condition number bound τ(X*) = σ_1(X*)/σ_r(X*) ≤ 50 limiting problem conditioning
-- Spectral initialization projecting the negative gradient onto the PSD cone and extracting top-r eigenvectors
+- Spectral initialization projecting the negative gradient onto the PSD cone and extracting
+  top-r eigenvectors
 - Conservative momentum parameter μ scaled by σ_r(X*)^{1/2} / (10^3 √(κ τ(X*)))
 problem_structure:
-  objects: A rank-r positive semi-definite matrix X* ∈ ℝ^{n×n} and its factorization X = UU^T with U ∈
-    ℝ^{n×r}, observed through a linear sensing map A satisfying RIP.
-  unknown: The factor U ∈ ℝ^{n×r} such that UU^T recovers X* from m ≪ n² linear measurements y = A(X*).
-  constraints: X* must be positive semi-definite and rank-r; the sensing operator A must satisfy the restricted
-    isometry property with constant δ_{2r}; the factorization introduces rotational symmetry (invariance
-    under orthogonal transformations R).
-  objective: Minimize f(U) = ½‖A(UU^T) − y‖_F² over U ∈ ℝ^{n×r}, proving linear convergence to the global
-    optimum up to an O(μ) error floor.
-  regime: Under-sampled regime m ≪ n² with well-conditioned targets (τ(X*) ≤ 50) and near-isotropic sensing
-    (δ_{2r} ≤ 1/10).
-  invariants: The PSD and rank-r structure of X = UU^T is preserved implicitly by the factorization; the
-    distance min_{R∈O} ‖U_i − U*R‖_F measures progress modulo rotational symmetry.
+  objects: A rank-r positive semi-definite matrix X* ∈ ℝ^{n×n} and its factorization
+    X = UU^T with U ∈ ℝ^{n×r}, observed through a linear sensing map A satisfying
+    RIP.
+  unknown: The factor U ∈ ℝ^{n×r} such that UU^T recovers X* from m ≪ n² linear measurements
+    y = A(X*).
+  constraints: X* must be positive semi-definite and rank-r; the sensing operator
+    A must satisfy the restricted isometry property with constant δ_{2r}; the factorization
+    introduces rotational symmetry (invariance under orthogonal transformations R).
+  objective: Minimize f(U) = ½‖A(UU^T) − y‖_F² over U ∈ ℝ^{n×r}, proving linear convergence
+    to the global optimum up to an O(μ) error floor.
+  regime: Under-sampled regime m ≪ n² with well-conditioned targets (τ(X*) ≤ 50) and
+    near-isotropic sensing (δ_{2r} ≤ 1/10).
+  invariants: The PSD and rank-r structure of X = UU^T is preserved implicitly by
+    the factorization; the distance min_{R∈O} ‖U_i − U*R‖_F measures progress modulo
+    rotational symmetry.
 failed_attempts:
 - approach: Momentum and acceleration applied to convex optimization objectives
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Existing acceleration theory was developed exclusively for convex objectives where it
-    yields provable convergence rate improvements, but the non-convex factored landscape of matrix sensing
-    falls entirely outside this regime and the convexity assumptions underpinning those proofs break down.
+  why_it_failed: Existing acceleration theory was developed exclusively for convex
+    objectives where it yields provable convergence rate improvements, but the non-convex
+    factored landscape of matrix sensing falls entirely outside this regime and the
+    convexity assumptions underpinning those proofs break down.
   span: s:003
 - approach: Generic non-convex acceleration without global optimality guarantees
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior results on non-convex objectives only guaranteed convergence to critical points—saddle
-    points or local minima—rather than the global optimum, leaving open whether acceleration could provably
-    recover the true underlying matrix X*.
+  why_it_failed: Prior results on non-convex objectives only guaranteed convergence
+    to critical points—saddle points or local minima—rather than the global optimum,
+    leaving open whether acceleration could provably recover the true underlying matrix
+    X*.
   span: s:003
-- approach: Procrustes Flow (non-accelerated factored gradient descent by Tu et al. and Zheng et al.)
+- approach: Procrustes Flow (non-accelerated factored gradient descent by Tu et al.
+    and Zheng et al.)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Procrustes Flow studied non-accelerated gradient descent on the factored variable U and
-    never analyzed whether momentum could speed up convergence, leaving the acceleration question for
-    this specific non-convex factored setting completely open.
+  why_it_failed: Procrustes Flow studied non-accelerated gradient descent on the factored
+    variable U and never analyzed whether momentum could speed up convergence, leaving
+    the acceleration question for this specific non-convex factored setting completely
+    open.
   span: s:030
-- approach: Naive extension of momentum analysis to the three-iterate coupling in accelerated factored
-    descent
+- approach: Naive extension of momentum analysis to the three-iterate coupling in
+    accelerated factored descent
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The momentum term introduces memory of past iterates so that three consecutive iterates
-    U_{i+1}, U_i, U_{i-1} must be handled simultaneously, and the distance metric over rotations involving
-    Z_i (which mixes two history steps) is not amenable to simple triangle inequality bounds used in non-accelerated
-    proofs.
+  why_it_failed: The momentum term introduces memory of past iterates so that three
+    consecutive iterates U_{i+1}, U_i, U_{i-1} must be handled simultaneously, and
+    the distance metric over rotations involving Z_i (which mixes two history steps)
+    is not amenable to simple triangle inequality bounds used in non-accelerated proofs.
   span: s:024
 operator_interface:
   requires:
-  - A non-convex objective over a factored representation X = UU^T with implicit PSD and rank-r constraints
-  - Linear observation map satisfying a restricted isometry property with bounded delta_2r
-  - Spectral initialization within a rotation-invariant neighborhood of the ground truth
-  - Known or estimable condition number tau(X*) and spectral gap sigma_r(X*) for momentum tuning
+  - A non-convex objective over a factored representation X = UU^T with implicit PSD
+    and rank-r constraints
+  - Linear observation map satisfying a restricted isometry property with bounded
+    delta_2r
+  - Spectral initialization within a rotation-invariant neighborhood of the ground
+    truth
+  - Known or estimable condition number tau(X*) and spectral gap sigma_r(X*) for momentum
+    tuning
   produces:
-  - Linear contraction of the rotation-invariant distance min_R ||U_i - U* R||_F up to an O(mu) error
-    floor
-  - A provable global-optimum guarantee (not merely a critical point) for the factored non-convex problem
+  - Linear contraction of the rotation-invariant distance min_R ||U_i - U* R||_F up
+    to an O(mu) error floor
+  - A provable global-optimum guarantee (not merely a critical point) for the factored
+    non-convex problem
   conflicts_with:
-  - High condition number tau(X*) > 50 or RIP constant delta_2r > 1/10 where the contraction proof breaks
-  - Regimes requiring aggressive momentum (mu far from the conservative theoretical bound) where convergence
-    is unproven
+  - High condition number tau(X*) > 50 or RIP constant delta_2r > 1/10 where the contraction
+    proof breaks
+  - Regimes requiring aggressive momentum (mu far from the conservative theoretical
+    bound) where convergence is unproven
 operator_card:
   operator_class: fixed_point_or_contraction
-  abstract_form: 'A two-step momentum recursion on a factored variable, coupled with a spectral initialization
-    and a carefully tuned momentum parameter, yields a provable linear contraction to the global optimum
-    of a non-convex objective by constructing a 2×2 auxiliary dynamical system whose dominant eigenvalue
-    is strictly less than one.
+  abstract_form: 'A two-step momentum recursion on a factored variable, coupled with
+    a spectral initialization and a carefully tuned momentum parameter, yields a provable
+    linear contraction to the global optimum of a non-convex objective by constructing
+    a 2×2 auxiliary dynamical system whose dominant eigenvalue is strictly less than
+    one.
 
     '
-  before_state: 'A non-convex optimization landscape over a factored representation where momentum methods
-    are known to diverge or stall at saddle points; the iterate sequence has no provable contraction guarantee
-    because the memory term couples three consecutive iterates in a rotation-invariant distance metric.
+  before_state: 'A non-convex optimization landscape over a factored representation
+    where momentum methods are known to diverge or stall at saddle points; the iterate
+    sequence has no provable contraction guarantee because the memory term couples
+    three consecutive iterates in a rotation-invariant distance metric.
 
     '
-  obstacle: 'Momentum introduces a memory of past iterates, creating a three-iterate coupling (U_{i+1},
-    U_i, U_{i-1}) that defeats standard single-iterate contraction arguments; the rotation-invariant distance
-    over the auxiliary variable Z_i (which mixes two history steps) is not amenable to simple triangle-inequality
-    telescoping.
+  obstacle: 'Momentum introduces a memory of past iterates, creating a three-iterate
+    coupling (U_{i+1}, U_i, U_{i-1}) that defeats standard single-iterate contraction
+    arguments; the rotation-invariant distance over the auxiliary variable Z_i (which
+    mixes two history steps) is not amenable to simple triangle-inequality telescoping.
 
     '
-  transformation: '(1) Factorize the variable to encode constraints implicitly. (2) Initialize spectrally
-    within a rotation-invariant neighborhood of the optimum. (3) Apply a two-step momentum recursion:
-    gradient step from the accumulator Z_i, then update Z_{i+1} with a momentum correction proportional
-    to the iterate difference. (4) Construct a 2×2 linear dynamical system bounding the three-iterate
-    distance and show its dominant eigenvalue is < 1, yielding exponential decay.
+  transformation: '(1) Factorize the variable to encode constraints implicitly. (2)
+    Initialize spectrally within a rotation-invariant neighborhood of the optimum.
+    (3) Apply a two-step momentum recursion: gradient step from the accumulator Z_i,
+    then update Z_{i+1} with a momentum correction proportional to the iterate difference.
+    (4) Construct a 2×2 linear dynamical system bounding the three-iterate distance
+    and show its dominant eigenvalue is < 1, yielding exponential decay.
 
     '
-  invariant_exploited: 'Rotation invariance of the factored representation (the objective and distance
-    are invariant under U -> UR for R in O(r)), combined with the restricted isometry property that bounds
-    the spectrum of the observation map, ensures the contraction matrix has a spectral gap independent
-    of the specific rotation.
+  invariant_exploited: 'Rotation invariance of the factored representation (the objective
+    and distance are invariant under U -> UR for R in O(r)), combined with the restricted
+    isometry property that bounds the spectrum of the observation map, ensures the
+    contraction matrix has a spectral gap independent of the specific rotation.
 
     '
-  cost_paid: 'Conservative momentum parameter mu tied to sigma_r(X*), kappa, and tau(X*) (quantities often
-    unknown a priori); an O(mu) error floor preventing exact convergence; a spectral initialization requiring
-    a top-r eigendecomposition of a projected gradient; and restrictive assumptions delta_2r <= 1/10 and
-    tau(X*) <= 50.
+  cost_paid: 'Conservative momentum parameter mu tied to sigma_r(X*), kappa, and tau(X*)
+    (quantities often unknown a priori); an O(mu) error floor preventing exact convergence;
+    a spectral initialization requiring a top-r eigendecomposition of a projected
+    gradient; and restrictive assumptions delta_2r <= 1/10 and tau(X*) <= 50.
 
     '
   preconditions:
-  - The objective admits a factored representation X = UU^T encoding PSD and rank constraints
-  - The observation/sensing map satisfies a restricted isometry property with delta_2r <= 1/10
+  - The objective admits a factored representation X = UU^T encoding PSD and rank
+    constraints
+  - The observation/sensing map satisfies a restricted isometry property with delta_2r
+    <= 1/10
   - The ground-truth condition number tau(X*) is bounded (<= 50)
-  - A spectral initialization lands within a rotation-invariant neighborhood of the optimum
+  - A spectral initialization lands within a rotation-invariant neighborhood of the
+    optimum
   failure_modes:
-  - When tau(X*) or delta_2r exceed the theoretical bounds, the contraction matrix may have dominant eigenvalue
-    >= 1 and the iterate diverges or stalls
-  - When mu is set aggressively beyond the conservative theoretical bound, convergence is empirically
-    observed but unproven—the proof does not cover this regime
-  - The O(mu) error floor means the iterate converges only to a neighborhood of the optimum, not the exact
-    solution
-  - The condition number dependence is through kappa * tau(X*) rather than the classical sqrt(kappa) of
-    convex acceleration, so the speedup over non-accelerated descent is not provably optimal
+  - When tau(X*) or delta_2r exceed the theoretical bounds, the contraction matrix
+    may have dominant eigenvalue >= 1 and the iterate diverges or stalls
+  - When mu is set aggressively beyond the conservative theoretical bound, convergence
+    is empirically observed but unproven—the proof does not cover this regime
+  - The O(mu) error floor means the iterate converges only to a neighborhood of the
+    optimum, not the exact solution
+  - The condition number dependence is through kappa * tau(X*) rather than the classical
+    sqrt(kappa) of convex acceleration, so the speedup over non-accelerated descent
+    is not provably optimal
 sources:
 - id: ARXIV-1806.00534
-  title: Provably convergent acceleration in factored gradient descent with applications in matrix sensing
+  title: Provably convergent acceleration in factored gradient descent with applications
+    in matrix sensing
   url: https://arxiv.org/abs/1806.00534
 solves:
 - P-provably-convergent-acceleration-in-factored-gradient-de
@@ -183,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-6028240
 kind: solved_problem
-title: TGFβ attenuates tumour response to PD-L1 blockade by contributing to exclusion of T cells
+title: TGFβ attenuates tumour response to PD-L1 blockade by contributing to exclusion
+  of T cells
 year: 2018
 streams:
 - medicine
@@ -12,142 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2b41e5efeae890128b40feb489417eb037228be3b3e0c562792b3978521ab28e
-one_sentence_insight: TGF-β signalling in fibroblasts physically traps CD8+ T cells in the stroma, blocking
-  PD-L1 therapy from reaching tumour cells, so dual TGF-β/PD-L1 blockade is required to restore infiltration
-  and drive regression.
-the_trick: The authors discovered that a pan-fibroblast TGF-β response signature (Pan-F-TBRS) was the
-  sole predictor of non-response in the 47% of mUC patients whose tumours exhibited an immune-excluded
-  phenotype, where T cells were present but walled off in collagen-rich stroma. By combining anti-TGF-β
-  antibodies (which collapse the stromal barrier by reprogramming fibroblasts) with anti-PD-L1 antibodies,
-  excluded tumours were converted into inflamed ones, restoring CD8+ T-cell infiltration and driving tumour
-  regression in mouse models.
-counterfactual: Without recognizing TGF-β-driven stromal activation as the physical barrier, single-agent
-  PD-L1 blockade can never overcome exclusion because the T cells remain separated from tumour targets
-  regardless of checkpoint release. The CD8+ Teff signature would continue to predict response only in
-  inflamed tumours, leaving the 47% excluded cohort unpredictable and untreatable.
+one_sentence_insight: TGF-β signalling in fibroblasts physically traps CD8+ T cells
+  in the stroma, blocking PD-L1 therapy from reaching tumour cells, so dual TGF-β/PD-L1
+  blockade is required to restore infiltration and drive regression.
+the_trick: The authors discovered that a pan-fibroblast TGF-β response signature (Pan-F-TBRS)
+  was the sole predictor of non-response in the 47% of mUC patients whose tumours
+  exhibited an immune-excluded phenotype, where T cells were present but walled off
+  in collagen-rich stroma. By combining anti-TGF-β antibodies (which collapse the
+  stromal barrier by reprogramming fibroblasts) with anti-PD-L1 antibodies, excluded
+  tumours were converted into inflamed ones, restoring CD8+ T-cell infiltration and
+  driving tumour regression in mouse models.
+counterfactual: Without recognizing TGF-β-driven stromal activation as the physical
+  barrier, single-agent PD-L1 blockade can never overcome exclusion because the T
+  cells remain separated from tumour targets regardless of checkpoint release. The
+  CD8+ Teff signature would continue to predict response only in inflamed tumours,
+  leaving the 47% excluded cohort unpredictable and untreatable.
 enabling_conditions:
-- Tumours must exhibit an immune-excluded phenotype with CD8+ T cells present in peritumoural stroma rather
-  than absent entirely (immune-desert tumours remain untreatable by this strategy).
-- Fibroblasts must be the dominant source of TGF-β signalling in the stroma, confirmed by Pan-F-TBRS being
-  specific to fibroblast compartments and not T-cell or macrophage signatures.
-- CD8+ T cells must be functionally competent, since the combination therapy's benefit was wholly dependent
-  on CD8+ T cells in mouse models.
-- Pre-existing CD8+ T-effector immunity and tumour mutation burden must provide a baseline immune recognition
-  signal that can be unmasked once the stromal barrier is removed.
+- Tumours must exhibit an immune-excluded phenotype with CD8+ T cells present in peritumoural
+  stroma rather than absent entirely (immune-desert tumours remain untreatable by
+  this strategy).
+- Fibroblasts must be the dominant source of TGF-β signalling in the stroma, confirmed
+  by Pan-F-TBRS being specific to fibroblast compartments and not T-cell or macrophage
+  signatures.
+- CD8+ T cells must be functionally competent, since the combination therapy's benefit
+  was wholly dependent on CD8+ T cells in mouse models.
+- Pre-existing CD8+ T-effector immunity and tumour mutation burden must provide a
+  baseline immune recognition signal that can be unmasked once the stromal barrier
+  is removed.
 problem_structure:
-  objects: 'Three independent binary molecular predictors per tumour: CD8+ T-effector activity score (T),
-    tumour mutation burden (M), and pan-fibroblast TGF-β response signature score (F), each derived from
-    transcriptome RNA sequencing of pre-treatment biopsies.'
-  unknown: The set of molecular features that jointly and independently predict response versus non-response
-    to PD-L1 blockade, stratified by immune phenotype (inflamed, excluded, desert).
-  constraints: T cells must physically reach tumour cells to exert killing; stromal TGF-β creates a spatial
-    barrier that is orthogonal to checkpoint expression; PD-L1 on tumour cells (as opposed to immune cells)
-    carries no predictive signal; the three pathways are non-redundant and must be evaluated jointly within
-    phenotype strata.
-  objective: Maximize explained variance in clinical response to atezolizumab by identifying the minimal
-    set of independent molecular predictors, then design a combination therapy that removes the dominant
-    resistance mechanism (stromal exclusion) to convert non-responders into responders.
-  regime: Large human cohort (n = 298) from a phase 2 trial with transcriptome-wide profiling, validated
-    in two syngeneic mouse tumour models (EMT6, MC38) with controlled antibody treatments and flow-cytometry
-    readouts.
-  invariants: The three immune phenotypes (inflamed ~26%, excluded ~47%, desert ~27%) are stable across
-    the cohort; the Pan-F-TBRS score is specific to fibroblast compartments and does not change in T-cell
-    or macrophage signatures upon anti-TGF-β treatment; CD8+ T-cell presence is necessary but not sufficient
-    for response.
+  objects: 'Three independent binary molecular predictors per tumour: CD8+ T-effector
+    activity score (T), tumour mutation burden (M), and pan-fibroblast TGF-β response
+    signature score (F), each derived from transcriptome RNA sequencing of pre-treatment
+    biopsies.'
+  unknown: The set of molecular features that jointly and independently predict response
+    versus non-response to PD-L1 blockade, stratified by immune phenotype (inflamed,
+    excluded, desert).
+  constraints: T cells must physically reach tumour cells to exert killing; stromal
+    TGF-β creates a spatial barrier that is orthogonal to checkpoint expression; PD-L1
+    on tumour cells (as opposed to immune cells) carries no predictive signal; the
+    three pathways are non-redundant and must be evaluated jointly within phenotype
+    strata.
+  objective: Maximize explained variance in clinical response to atezolizumab by identifying
+    the minimal set of independent molecular predictors, then design a combination
+    therapy that removes the dominant resistance mechanism (stromal exclusion) to
+    convert non-responders into responders.
+  regime: Large human cohort (n = 298) from a phase 2 trial with transcriptome-wide
+    profiling, validated in two syngeneic mouse tumour models (EMT6, MC38) with controlled
+    antibody treatments and flow-cytometry readouts.
+  invariants: The three immune phenotypes (inflamed ~26%, excluded ~47%, desert ~27%)
+    are stable across the cohort; the Pan-F-TBRS score is specific to fibroblast compartments
+    and does not change in T-cell or macrophage signatures upon anti-TGF-β treatment;
+    CD8+ T-cell presence is necessary but not sufficient for response.
 failed_attempts:
 - approach: PD-L1 expression as a standalone biomarker for response prediction
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: PD-L1 expression on immune cells was associated with response but explained only a fraction
-    of outcome variability, and PD-L1 expression on tumour cells showed no association with response (p
-    = 0.72), making it impossible to identify which patients would benefit from monotherapy.
+  why_it_failed: PD-L1 expression on immune cells was associated with response but
+    explained only a fraction of outcome variability, and PD-L1 expression on tumour
+    cells showed no association with response (p = 0.72), making it impossible to
+    identify which patients would benefit from monotherapy.
   span: s:003
 - approach: CD8+ T-cell density as a standalone predictor of response
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: In the 47% of mUC tumours with an immune-excluded phenotype, CD8+ T cells were present
-    but trapped in the peritumoural stroma rather than infiltrating the tumour parenchyma, so the CD8+
-    Teff signature was only intermediate in signal and not significantly associated with response because
-    the T cells were physically separated from their targets.
+  why_it_failed: In the 47% of mUC tumours with an immune-excluded phenotype, CD8+
+    T cells were present but trapped in the peritumoural stroma rather than infiltrating
+    the tumour parenchyma, so the CD8+ Teff signature was only intermediate in signal
+    and not significantly associated with response because the T cells were physically
+    separated from their targets.
   span: s:006
 - approach: Single-agent PD-L1 blockade to overcome resistance
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Without recognizing that stromal TGF-β was the physical barrier preventing T-cell access
-    to tumour cells, single-agent PD-L1 blockade could never overcome exclusion; in mouse models, single-agent
-    blockade of PD-L1 or TGF-β alone had little or no effect on tumour growth, and only dual blockade
-    produced significant regression.
+  why_it_failed: Without recognizing that stromal TGF-β was the physical barrier preventing
+    T-cell access to tumour cells, single-agent PD-L1 blockade could never overcome
+    exclusion; in mouse models, single-agent blockade of PD-L1 or TGF-β alone had
+    little or no effect on tumour growth, and only dual blockade produced significant
+    regression.
   span: s:011
 operator_interface:
   requires:
-  - A target system where a secondary actor (not the primary effector) enforces a spatial or functional
-    barrier that prevents the effector from reaching its substrate
-  - Ability to independently quantify and stratify the barrier-active state from the effector-active state
-    (e.g., transcriptomic signatures of both compartments)
-  - At least two non-redundant, independently measurable predictors whose combination yields strictly
-    greater explanatory power than any singleton
+  - A target system where a secondary actor (not the primary effector) enforces a
+    spatial or functional barrier that prevents the effector from reaching its substrate
+  - Ability to independently quantify and stratify the barrier-active state from the
+    effector-active state (e.g., transcriptomic signatures of both compartments)
+  - At least two non-redundant, independently measurable predictors whose combination
+    yields strictly greater explanatory power than any singleton
   produces:
-  - A reprogrammed target system in which the previously excluded effector is now in physical contact
-    with its substrate and can exert its function
-  - A stratified predictive model partitioning the population into responder subtypes based on the joint
-    state of effector activity, barrier activity, and substrate vulnerability
+  - A reprogrammed target system in which the previously excluded effector is now
+    in physical contact with its substrate and can exert its function
+  - A stratified predictive model partitioning the population into responder subtypes
+    based on the joint state of effector activity, barrier activity, and substrate
+    vulnerability
   conflicts_with:
-  - Cases where the effector population is entirely absent (desert phenotype), because removing the barrier
-    cannot recruit effectors that were never present
-  - Cases where the barrier is maintained by a mechanism orthogonal to the targeted secondary actor, leaving
-    the barrier intact after perturbation
+  - Cases where the effector population is entirely absent (desert phenotype), because
+    removing the barrier cannot recruit effectors that were never present
+  - Cases where the barrier is maintained by a mechanism orthogonal to the targeted
+    secondary actor, leaving the barrier intact after perturbation
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Identify a secondary actor that enforces a spatial or functional barrier preventing
-    a primary effector from reaching its target, then apply a dual perturbation—blocking the effector''s
-    inhibitory checkpoint AND neutralizing the secondary actor''s barrier mechanism—so that the effector
-    is both released from suppression and physically enabled to act.
+  abstract_form: 'Identify a secondary actor that enforces a spatial or functional
+    barrier preventing a primary effector from reaching its target, then apply a dual
+    perturbation—blocking the effector''s inhibitory checkpoint AND neutralizing the
+    secondary actor''s barrier mechanism—so that the effector is both released from
+    suppression and physically enabled to act.
 
     '
-  before_state: 'A primary effector population exists in proximity to its target but is physically excluded
-    from the target zone by a barrier maintained by a secondary actor; the effector''s inhibitory checkpoint
-    is also engaged, compounding the functional silence.
+  before_state: 'A primary effector population exists in proximity to its target but
+    is physically excluded from the target zone by a barrier maintained by a secondary
+    actor; the effector''s inhibitory checkpoint is also engaged, compounding the
+    functional silence.
 
     '
-  obstacle: 'Single-agent checkpoint blockade cannot restore effector function when the effector is spatially
-    segregated from its target by a barrier-generating secondary actor; the barrier is invisible to biomarkers
-    that measure only effector presence or checkpoint expression.
+  obstacle: 'Single-agent checkpoint blockade cannot restore effector function when
+    the effector is spatially segregated from its target by a barrier-generating secondary
+    actor; the barrier is invisible to biomarkers that measure only effector presence
+    or checkpoint expression.
 
     '
-  transformation: 'Simultaneously (i) block the effector''s inhibitory receptor-ligand interaction and
-    (ii) perturb the secondary actor''s signalling pathway to dissolve the barrier, converting the system
-    from a spatially segregated (excluded) configuration to a co-located (inflamed) configuration in which
-    both perturbations can act on the same spatial domain.
+  transformation: 'Simultaneously (i) block the effector''s inhibitory receptor-ligand
+    interaction and (ii) perturb the secondary actor''s signalling pathway to dissolve
+    the barrier, converting the system from a spatially segregated (excluded) configuration
+    to a co-located (inflamed) configuration in which both perturbations can act on
+    the same spatial domain.
 
     '
-  invariant_exploited: 'The barrier and the checkpoint are maintained by independent, non-redundant signalling
-    pathways; removing either alone is insufficient because the other pathway compensates, but removing
-    both collapses the system into a new state that neither perturbation can reach individually (synergistic
-    non-additivity of independent obstructions).
+  invariant_exploited: 'The barrier and the checkpoint are maintained by independent,
+    non-redundant signalling pathways; removing either alone is insufficient because
+    the other pathway compensates, but removing both collapses the system into a new
+    state that neither perturbation can reach individually (synergistic non-additivity
+    of independent obstructions).
 
     '
-  cost_paid: 'Dual-agent therapy increases systemic perturbation burden and risk of off-target effects
-    on the secondary actor''s physiological roles; the barrier must be correctly identified and stratified
-    before treatment, requiring transcriptomic profiling and immune-phenotype classification of the target
-    system.
+  cost_paid: 'Dual-agent therapy increases systemic perturbation burden and risk of
+    off-target effects on the secondary actor''s physiological roles; the barrier
+    must be correctly identified and stratified before treatment, requiring transcriptomic
+    profiling and immune-phenotype classification of the target system.
 
     '
   preconditions:
-  - The barrier is generated by a druggable secondary actor whose signalling can be selectively neutralized
-    without abolishing the primary effector
-  - The primary effector population is present somewhere in the system (even if excluded), so that barrier
-    removal can recruit it
-  - The barrier state and the effector state are independently measurable, enabling patient stratification
+  - The barrier is generated by a druggable secondary actor whose signalling can be
+    selectively neutralized without abolishing the primary effector
+  - The primary effector population is present somewhere in the system (even if excluded),
+    so that barrier removal can recruit it
+  - The barrier state and the effector state are independently measurable, enabling
+    patient stratification
   failure_modes:
-  - If the effector population is entirely absent (desert phenotype), barrier removal cannot recruit effectors
-    that do not exist, and the combination therapy yields no benefit
-  - If the barrier is maintained by a mechanism not targeted by the secondary-actor perturbation (e.g.,
-    a different stromal pathway), the barrier persists and the effector remains excluded
-  - If the secondary actor's physiological function is essential for tissue integrity, its neutralization
-    may cause unacceptable collateral damage, limiting the therapeutic window
+  - If the effector population is entirely absent (desert phenotype), barrier removal
+    cannot recruit effectors that do not exist, and the combination therapy yields
+    no benefit
+  - If the barrier is maintained by a mechanism not targeted by the secondary-actor
+    perturbation (e.g., a different stromal pathway), the barrier persists and the
+    effector remains excluded
+  - If the secondary actor's physiological function is essential for tissue integrity,
+    its neutralization may cause unacceptable collateral damage, limiting the therapeutic
+    window
 sources:
 - id: PMC-6028240
-  title: TGFβ attenuates tumour response to PD-L1 blockade by contributing to exclusion of T cells
+  title: TGFβ attenuates tumour response to PD-L1 blockade by contributing to exclusion
+    of T cells
   url: https://doi.org/10.1038/nature25501
 solves:
 - P-tgf-attenuates-tumour-response-to-pd-l1-blockade-by-cont
@@ -188,6 +212,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

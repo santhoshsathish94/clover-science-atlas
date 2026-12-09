@@ -12,145 +12,173 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: 0c01557c94bb2e3c72c8df129e0ebfe9af69b752fa9ea45ad4e15c326ec16e77
-one_sentence_insight: Senna splits autonomous driving into a language-reasoning module for high-level
-  decisions and a numerical module for precise trajectories, connected by a compact discrete meta-action
-  interface.
-the_trick: A fixed vocabulary of discrete meta-actions (3 lateral × 4 longitudinal) is encoded via a learnable
-  embedding table into a fixed-dimensional vector that the end-to-end planner consumes as an additional
-  attention token. This lets the LVLM operate purely in its natural language domain while the E2E model
-  handles all numerical precision, eliminating the domain mismatch entirely.
-counterfactual: Without the decoupling, forcing the LVLM to output precise trajectory coordinates directly
-  produces poor numerical accuracy because autoregressive text generators are inherently bad at exact
-  computation. Prior attempts that still required the LVLM to produce numerical coordinates inherited
-  this same weakness.
+one_sentence_insight: Senna splits autonomous driving into a language-reasoning module
+  for high-level decisions and a numerical module for precise trajectories, connected
+  by a compact discrete meta-action interface.
+the_trick: A fixed vocabulary of discrete meta-actions (3 lateral × 4 longitudinal)
+  is encoded via a learnable embedding table into a fixed-dimensional vector that
+  the end-to-end planner consumes as an additional attention token. This lets the
+  LVLM operate purely in its natural language domain while the E2E model handles all
+  numerical precision, eliminating the domain mismatch entirely.
+counterfactual: Without the decoupling, forcing the LVLM to output precise trajectory
+  coordinates directly produces poor numerical accuracy because autoregressive text
+  generators are inherently bad at exact computation. Prior attempts that still required
+  the LVLM to produce numerical coordinates inherited this same weakness.
 enabling_conditions:
-- A discrete, finite meta-action vocabulary that captures sufficient driving intent granularity
-- A learnable embedding table mapping meta-action indices to fixed-dimensional vectors consumable by the
-  E2E attention mechanism
-- A Driving Vision Adapter that compresses multi-view image tokens to prevent token explosion and model
-  collapse
-- A three-stage training curriculum (Mix Pre-training → Driving Fine-tuning → Planning Fine-tuning) that
-  progressively builds multi-view spatial understanding before meta-action planning
-- Auto-labeled planning-oriented QA data at scale, removing the need for manual meta-action annotation
+- A discrete, finite meta-action vocabulary that captures sufficient driving intent
+  granularity
+- A learnable embedding table mapping meta-action indices to fixed-dimensional vectors
+  consumable by the E2E attention mechanism
+- A Driving Vision Adapter that compresses multi-view image tokens to prevent token
+  explosion and model collapse
+- A three-stage training curriculum (Mix Pre-training → Driving Fine-tuning → Planning
+  Fine-tuning) that progressively builds multi-view spatial understanding before meta-action
+  planning
+- Auto-labeled planning-oriented QA data at scale, removing the need for manual meta-action
+  annotation
 problem_structure:
-  objects: Six surround-view camera images (each producing 576 ViT tokens), a discrete meta-action vocabulary
-    of size N_act (12 combinations), a learnable embedding matrix E_act ∈ R^{N_act × D}, scene features,
-    navigation commands, and a target future trajectory V.
-  unknown: The precise future trajectory V (sequence of future waypoints) conditioned on scene observations
-    and a high-level planning decision.
-  constraints: The LVLM must operate in natural-language output space only; the E2E model must consume
-    a fixed-dimensional embedding as input; multi-view token count must be compressed below a threshold
-    to avoid model collapse; meta-actions are discrete and coarse (3 lateral × 4 longitudinal).
-  objective: Minimize trajectory prediction error while leveraging LVLM commonsense reasoning for high-level
-    decisions without requiring the LVLM to perform numerical computation.
-  regime: Multi-view surround-camera autonomous driving with approximately 20-second scenes (nuScenes)
-    or 3-second clips (DriveX); operates in a regime where commonsense reasoning and numerical precision
-    are both required simultaneously.
-  invariants: The meta-action interface is a fixed-size D-dimensional vector regardless of scene complexity;
-    the embedding lookup is deterministic and one-to-one; the E2E planner always receives exactly one
-    meta-action token alongside its standard planning tokens.
+  objects: Six surround-view camera images (each producing 576 ViT tokens), a discrete
+    meta-action vocabulary of size N_act (12 combinations), a learnable embedding
+    matrix E_act ∈ R^{N_act × D}, scene features, navigation commands, and a target
+    future trajectory V.
+  unknown: The precise future trajectory V (sequence of future waypoints) conditioned
+    on scene observations and a high-level planning decision.
+  constraints: The LVLM must operate in natural-language output space only; the E2E
+    model must consume a fixed-dimensional embedding as input; multi-view token count
+    must be compressed below a threshold to avoid model collapse; meta-actions are
+    discrete and coarse (3 lateral × 4 longitudinal).
+  objective: Minimize trajectory prediction error while leveraging LVLM commonsense
+    reasoning for high-level decisions without requiring the LVLM to perform numerical
+    computation.
+  regime: Multi-view surround-camera autonomous driving with approximately 20-second
+    scenes (nuScenes) or 3-second clips (DriveX); operates in a regime where commonsense
+    reasoning and numerical precision are both required simultaneously.
+  invariants: The meta-action interface is a fixed-size D-dimensional vector regardless
+    of scene complexity; the embedding lookup is deterministic and one-to-one; the
+    E2E planner always receives exactly one meta-action token alongside its standard
+    planning tokens.
 failed_attempts:
-- approach: Using LVLMs as direct trajectory predictors (outputting exact numerical coordinates)
+- approach: Using LVLMs as direct trajectory predictors (outputting exact numerical
+    coordinates)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: LVLMs are autoregressive text generators inherently unsuited for precise mathematical
-    computation, making them unreliable for predicting exact trajectory points or control signals.
+  why_it_failed: LVLMs are autoregressive text generators inherently unsuited for
+    precise mathematical computation, making them unreliable for predicting exact
+    trajectory points or control signals.
   span: s:008
-- approach: Having LVLMs output low-frequency trajectory points that an E2E model refines
+- approach: Having LVLMs output low-frequency trajectory points that an E2E model
+    refines
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: This approach still required the LVLM to produce numerical coordinates, inheriting the
-    same fundamental weakness in numerical precision that plagued direct prediction attempts.
+  why_it_failed: This approach still required the LVLM to produce numerical coordinates,
+    inheriting the same fundamental weakness in numerical precision that plagued direct
+    prediction attempts.
   span: s:008
-- approach: Conventional end-to-end models that skip explicit decision-making and jump straight from perception
-    to trajectory
+- approach: Conventional end-to-end models that skip explicit decision-making and
+    jump straight from perception to trajectory
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Skipping any explicit decision-making step makes the perception-to-trajectory mapping
-    harder to learn and removes interpretability, causing failures in complex or rare scenarios where
-    commonsense reasoning is needed.
+  why_it_failed: Skipping any explicit decision-making step makes the perception-to-trajectory
+    mapping harder to learn and removes interpretability, causing failures in complex
+    or rare scenarios where commonsense reasoning is needed.
   span: s:006
-- approach: Naively feeding six camera views through a standard vision encoder without token compression
+- approach: Naively feeding six camera views through a standard vision encoder without
+    token compression
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Producing an excessive number of image tokens from six surround-view inputs causes model
-    collapse and decoding failure in existing LVLMs not designed for multi-image driving input.
+  why_it_failed: Producing an excessive number of image tokens from six surround-view
+    inputs causes model collapse and decoding failure in existing LVLMs not designed
+    for multi-image driving input.
   span: s:013
 operator_interface:
   requires:
-  - A source module capable of discrete categorical decision-making but poor at continuous numerical output
-  - A target module capable of precise numerical prediction but lacking high-level commonsense judgment
-  - A finite, enumerable set of discrete interface tokens (meta-actions) bridging the two modules
-  - A learnable embedding table mapping each discrete token to a fixed-dimensional vector consumable by
-    the target module's attention mechanism
-  produces:
-  - A continuous feature vector per discrete decision token, injectable as an additional attention token
-    into the target module
-  - Clean separation of decision granularity (discrete) from execution granularity (continuous) across
+  - A source module capable of discrete categorical decision-making but poor at continuous
+    numerical output
+  - A target module capable of precise numerical prediction but lacking high-level
+    commonsense judgment
+  - A finite, enumerable set of discrete interface tokens (meta-actions) bridging
     the two modules
-  - End-to-end differentiable training path via teacher forcing on ground-truth interface tokens
+  - A learnable embedding table mapping each discrete token to a fixed-dimensional
+    vector consumable by the target module's attention mechanism
+  produces:
+  - A continuous feature vector per discrete decision token, injectable as an additional
+    attention token into the target module
+  - Clean separation of decision granularity (discrete) from execution granularity
+    (continuous) across the two modules
+  - End-to-end differentiable training path via teacher forcing on ground-truth interface
+    tokens
   conflicts_with:
-  - When the target module is also poor at numerical precision, the decoupling provides no benefit
-  - When the discrete interface vocabulary is too coarse to capture the continuous variation required
-    downstream
-  - When the source module's error rate on discrete decisions is high, the training-inference gap propagates
-    errors irrecoverably
+  - When the target module is also poor at numerical precision, the decoupling provides
+    no benefit
+  - When the discrete interface vocabulary is too coarse to capture the continuous
+    variation required downstream
+  - When the source module's error rate on discrete decisions is high, the training-inference
+    gap propagates errors irrecoverably
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a monolithic mapping problem into two specialized sub-problems (discrete decision-making
-    and continuous numerical prediction) connected by a compact, learnable discrete-token interface, so
-    each sub-problem is solved by the module best suited to its native output domain.
+  abstract_form: 'Decompose a monolithic mapping problem into two specialized sub-problems
+    (discrete decision-making and continuous numerical prediction) connected by a
+    compact, learnable discrete-token interface, so each sub-problem is solved by
+    the module best suited to its native output domain.
 
     '
-  before_state: 'A single monolithic system must simultaneously produce high-level categorical decisions
-    and precise continuous numerical outputs from the same input representation, but no single module
-    excels at both output types.
+  before_state: 'A single monolithic system must simultaneously produce high-level
+    categorical decisions and precise continuous numerical outputs from the same input
+    representation, but no single module excels at both output types.
 
     '
-  obstacle: 'The two required output domains (discrete categorical and continuous numerical) demand fundamentally
-    different computational capabilities; forcing one module to handle both creates a precision bottleneck
-    in whichever domain it is weakest at, and naively concatenating outputs without a structured interface
+  obstacle: 'The two required output domains (discrete categorical and continuous
+    numerical) demand fundamentally different computational capabilities; forcing
+    one module to handle both creates a precision bottleneck in whichever domain it
+    is weakest at, and naively concatenating outputs without a structured interface
     leaves the mapping too complex to learn or too error-prone at inference.
 
     '
-  transformation: '(1) Partition the output space into a discrete decision layer and a continuous execution
-    layer. (2) Define a finite vocabulary of N discrete interface tokens spanning the decision space.
-    (3) Introduce a learnable embedding table E ∈ R^{N×D} mapping each token to a D-dimensional vector.
-    (4) Feed the embedding vector as an additional attention token into the continuous-prediction module,
-    which conditions its numerical output on the discrete decision. (5) Train with teacher forcing on
-    ground-truth tokens; infer with predicted tokens from the decision module.
+  transformation: '(1) Partition the output space into a discrete decision layer and
+    a continuous execution layer. (2) Define a finite vocabulary of N discrete interface
+    tokens spanning the decision space. (3) Introduce a learnable embedding table
+    E ∈ R^{N×D} mapping each token to a D-dimensional vector. (4) Feed the embedding
+    vector as an additional attention token into the continuous-prediction module,
+    which conditions its numerical output on the discrete decision. (5) Train with
+    teacher forcing on ground-truth tokens; infer with predicted tokens from the decision
+    module.
 
     '
-  invariant_exploited: 'The compositional separability of the problem: high-level decisions are inherently
-    discrete and low-dimensional (a small finite set), while low-level execution is inherently continuous
-    and high-dimensional. The discrete bottleneck acts as an information-theoretic filter that compresses
-    the decision space to its essential categorical structure, which is exactly the regime where language-based
-    or classification-based modules excel, while leaving the continuous space to modules with native numerical
-    precision.
+  invariant_exploited: 'The compositional separability of the problem: high-level
+    decisions are inherently discrete and low-dimensional (a small finite set), while
+    low-level execution is inherently continuous and high-dimensional. The discrete
+    bottleneck acts as an information-theoretic filter that compresses the decision
+    space to its essential categorical structure, which is exactly the regime where
+    language-based or classification-based modules excel, while leaving the continuous
+    space to modules with native numerical precision.
 
     '
-  cost_paid: '(1) A training-inference gap: the continuous module is trained on ground-truth discrete
-    tokens but must consume predicted tokens at inference, so any decision error propagates without correction.
-    (2) Vocabulary coarseness: the discrete interface has finite resolution (N tokens), potentially losing
-    nuance that continuous reasoning would capture. (3) Additional training stages: a multi-stage curriculum
-    is required to align the two modules'' representations before joint inference is reliable.
+  cost_paid: '(1) A training-inference gap: the continuous module is trained on ground-truth
+    discrete tokens but must consume predicted tokens at inference, so any decision
+    error propagates without correction. (2) Vocabulary coarseness: the discrete interface
+    has finite resolution (N tokens), potentially losing nuance that continuous reasoning
+    would capture. (3) Additional training stages: a multi-stage curriculum is required
+    to align the two modules'' representations before joint inference is reliable.
 
     '
   preconditions:
-  - The problem admits a natural partition into a discrete decision component and a continuous execution
-    component
-  - A finite, enumerable set of discrete interface tokens can be defined that captures the essential decision
-    structure
-  - At least one module is competent at discrete categorical output and another at continuous numerical
-    output
-  - The error rate of the discrete decision module is low enough that propagated errors remain tolerable
+  - The problem admits a natural partition into a discrete decision component and
+    a continuous execution component
+  - A finite, enumerable set of discrete interface tokens can be defined that captures
+    the essential decision structure
+  - At least one module is competent at discrete categorical output and another at
+    continuous numerical output
+  - The error rate of the discrete decision module is low enough that propagated errors
+    remain tolerable
   failure_modes:
-  - If the discrete vocabulary is too coarse, the continuous module cannot produce sufficiently nuanced
-    outputs and performance plateaus at the resolution limit of the interface
-  - If the discrete decision module has high error rates, the training-inference gap becomes catastrophic
-    because the continuous module never learned to handle out-of-distribution tokens
-  - If no natural discrete partition exists (the decision space is inherently continuous), the interface
-    bottleneck introduces quantization error with no compensating benefit
+  - If the discrete vocabulary is too coarse, the continuous module cannot produce
+    sufficiently nuanced outputs and performance plateaus at the resolution limit
+    of the interface
+  - If the discrete decision module has high error rates, the training-inference gap
+    becomes catastrophic because the continuous module never learned to handle out-of-distribution
+    tokens
+  - If no natural discrete partition exists (the decision space is inherently continuous),
+    the interface bottleneck introduces quantization error with no compensating benefit
 sources:
 - id: ARXIV-2410.22313
   title: 'Senna: Bridging Large Vision-Language Models and End-to-End Autonomous Driving'
@@ -198,6 +226,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

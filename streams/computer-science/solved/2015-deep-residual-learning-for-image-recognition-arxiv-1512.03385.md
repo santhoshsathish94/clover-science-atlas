@@ -12,139 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f3823fe6c233836328f13382cb2547dda21bd85a8f47643088cea7d23d2a9df9
-one_sentence_insight: Deeper networks degrade during training because solvers struggle to approximate
-  identity mappings through stacked nonlinear layers, and reformulating layers to learn residual functions
-  with identity shortcuts makes extreme depth trainable.
-the_trick: Instead of expecting stacked nonlinear layers to directly fit a desired mapping H(x), explicitly
-  let them fit a residual F(x) = H(x) − x and add the input x back via an identity shortcut, so the block
-  output is F(x) + x. If the optimal mapping is identity, the solver simply drives the residual weights
-  toward zero—a far easier optimization target than cooperatively tuning multiple nonlinear layers to
-  reproduce a linear identity function.
-counterfactual: Without residual connections, a 34-layer plain network has higher training error than
-  an 18-layer plain net throughout training, even though the 18-layer solution is a subspace of the 34-layer
-  one by construction. The optimizer cannot find the identity-mapping construction that would make the
-  deeper model at least as good as the shallower one.
+one_sentence_insight: Deeper networks degrade during training because solvers struggle
+  to approximate identity mappings through stacked nonlinear layers, and reformulating
+  layers to learn residual functions with identity shortcuts makes extreme depth trainable.
+the_trick: Instead of expecting stacked nonlinear layers to directly fit a desired
+  mapping H(x), explicitly let them fit a residual F(x) = H(x) − x and add the input
+  x back via an identity shortcut, so the block output is F(x) + x. If the optimal
+  mapping is identity, the solver simply drives the residual weights toward zero—a
+  far easier optimization target than cooperatively tuning multiple nonlinear layers
+  to reproduce a linear identity function.
+counterfactual: Without residual connections, a 34-layer plain network has higher
+  training error than an 18-layer plain net throughout training, even though the 18-layer
+  solution is a subspace of the 34-layer one by construction. The optimizer cannot
+  find the identity-mapping construction that would make the deeper model at least
+  as good as the shallower one.
 enabling_conditions:
-- Normalized initialization and batch normalization layers that allow deep networks to start converging
-  with SGD in the first place
+- Normalized initialization and batch normalization layers that allow deep networks
+  to start converging with SGD in the first place
 - Identity shortcut connections that add zero extra parameters or computational complexity
-- Residual function F parameterized with at least two stacked layers (single-layer F offers no advantage)
+- Residual function F parameterized with at least two stacked layers (single-layer
+  F offers no advantage)
 - Projection shortcuts (1×1 convolutions) available when input/output dimensions differ
 problem_structure:
-  objects: Stacked nonlinear layers (convolutional blocks with weights W_i) forming a deep feedforward
-    neural network; input/output feature maps x and y; learned mappings H(x) and residual F(x).
-  unknown: The optimal layer weights {W_i} that minimize training error for a network of a given depth,
-    specifically whether the solver can find weights achieving at least the training error of a shallower
-    sub-network.
-  constraints: Each added layer must not increase training error below the shallower model's solution
-    (the shallower solution is a subspace via identity-mapping construction). Layers are composed of nonlinear
-    activations (ReLU) that make exact identity approximation through multiple layers difficult.
-  objective: Minimize training error (and downstream validation/test error) by finding layer weights that
-    allow accuracy to monotonically improve with depth rather than degrade.
-  regime: Finite-depth feedforward networks (tens to hundreds of layers) trained with stochastic gradient
-    descent and backpropagation on large-scale visual recognition datasets (CIFAR-10, ImageNet).
-  invariants: The solution space of a shallower network is a subspace of any deeper network's solution
-    space (added layers can be set to identity). The identity shortcut connection preserves this subspace
-    property by construction, making it accessible to the optimizer.
+  objects: Stacked nonlinear layers (convolutional blocks with weights W_i) forming
+    a deep feedforward neural network; input/output feature maps x and y; learned
+    mappings H(x) and residual F(x).
+  unknown: The optimal layer weights {W_i} that minimize training error for a network
+    of a given depth, specifically whether the solver can find weights achieving at
+    least the training error of a shallower sub-network.
+  constraints: Each added layer must not increase training error below the shallower
+    model's solution (the shallower solution is a subspace via identity-mapping construction).
+    Layers are composed of nonlinear activations (ReLU) that make exact identity approximation
+    through multiple layers difficult.
+  objective: Minimize training error (and downstream validation/test error) by finding
+    layer weights that allow accuracy to monotonically improve with depth rather than
+    degrade.
+  regime: Finite-depth feedforward networks (tens to hundreds of layers) trained with
+    stochastic gradient descent and backpropagation on large-scale visual recognition
+    datasets (CIFAR-10, ImageNet).
+  invariants: The solution space of a shallower network is a subspace of any deeper
+    network's solution space (added layers can be set to identity). The identity shortcut
+    connection preserves this subspace property by construction, making it accessible
+    to the optimizer.
 failed_attempts:
-- approach: Normalized initialization and intermediate normalization layers (batch normalization) alone
+- approach: Normalized initialization and intermediate normalization layers (batch
+    normalization) alone
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: These techniques solved the vanishing/exploding gradient problem and allowed deep networks
-    to start converging, but once convergence was possible the degradation problem was exposed—accuracy
-    saturated and then degraded rapidly with increasing depth, indicating that convergence alone does
-    not guarantee that deeper models are easier to optimize.
+  why_it_failed: These techniques solved the vanishing/exploding gradient problem
+    and allowed deep networks to start converging, but once convergence was possible
+    the degradation problem was exposed—accuracy saturated and then degraded rapidly
+    with increasing depth, indicating that convergence alone does not guarantee that
+    deeper models are easier to optimize.
   span: s:005
 - approach: Linear shortcut layers from input to output of a layer stack
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Linear shortcuts do not address the core optimization difficulty of approximating identity
-    mappings through multiple nonlinear layers; they merely add a linear bypass without reformulating
-    the learning target into a residual function that the solver can more easily drive toward zero.
+  why_it_failed: Linear shortcuts do not address the core optimization difficulty
+    of approximating identity mappings through multiple nonlinear layers; they merely
+    add a linear bypass without reformulating the learning target into a residual
+    function that the solver can more easily drive toward zero.
   span: s:019
 - approach: Gated highway networks with data-dependent gates
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Highway networks with data-dependent gating mechanisms have not demonstrated accuracy
-    gains with extremely increased depth over 100 layers, suggesting that adaptive gating does not solve
-    the fundamental optimization difficulty of making very deep networks trainable.
+  why_it_failed: Highway networks with data-dependent gating mechanisms have not demonstrated
+    accuracy gains with extremely increased depth over 100 layers, suggesting that
+    adaptive gating does not solve the fundamental optimization difficulty of making
+    very deep networks trainable.
   span: s:019
 - approach: Auxiliary classifiers (additional supervision on intermediate layers)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Auxiliary classifiers add extra loss terms on intermediate layers but do not reformulate
-    the mapping target into a residual function, so the solver still struggles to approximate identity
-    mappings through stacked nonlinear layers when depth increases substantially.
+  why_it_failed: Auxiliary classifiers add extra loss terms on intermediate layers
+    but do not reformulate the mapping target into a residual function, so the solver
+    still struggles to approximate identity mappings through stacked nonlinear layers
+    when depth increases substantially.
   span: s:019
 operator_interface:
   requires:
-  - A target mapping H(x) that can be decomposed as H(x) = F(x) + x, i.e., the input and output live in
-    the same vector space (or a projection W_s is available to match dimensions)
-  - Stacked nonlinear layers (≥2) whose combined output is parameterized as a residual F(x) rather than
-    the full mapping H(x)
-  - An element-wise additive composition point where the shortcut signal x is summed with the learned
-    residual F(x)
+  - A target mapping H(x) that can be decomposed as H(x) = F(x) + x, i.e., the input
+    and output live in the same vector space (or a projection W_s is available to
+    match dimensions)
+  - Stacked nonlinear layers (≥2) whose combined output is parameterized as a residual
+    F(x) rather than the full mapping H(x)
+  - An element-wise additive composition point where the shortcut signal x is summed
+    with the learned residual F(x)
   produces:
-  - A trainable deep composite function whose optimization landscape is preconditioned so that near-identity
-    solutions are reachable by driving residual weights toward zero
-  - Monotone improvement of training error with increasing depth, eliminating the degradation problem
+  - A trainable deep composite function whose optimization landscape is preconditioned
+    so that near-identity solutions are reachable by driving residual weights toward
+    zero
+  - Monotone improvement of training error with increasing depth, eliminating the
+    degradation problem
   conflicts_with:
-  - Cases where the optimal mapping is far from identity and the residual F(x) is itself highly complex,
-    negating the preconditioning benefit
-  - Architectures where input and output dimensions differ and no projection shortcut is used, breaking
-    the additive identity path
+  - Cases where the optimal mapping is far from identity and the residual F(x) is
+    itself highly complex, negating the preconditioning benefit
+  - Architectures where input and output dimensions differ and no projection shortcut
+    is used, breaking the additive identity path
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Reparameterize a learnable mapping H(x) as H(x) = F(x) + x by introducing an identity
-    skip path, so the optimization target shifts from the full mapping to a residual correction that is
-    trivially zero when the identity is optimal.
+  abstract_form: 'Reparameterize a learnable mapping H(x) as H(x) = F(x) + x by introducing
+    an identity skip path, so the optimization target shifts from the full mapping
+    to a residual correction that is trivially zero when the identity is optimal.
 
     '
-  before_state: 'A composite system of stacked nonlinear layers is expected to directly approximate a
-    target mapping H(x); the solution space contains a construction where added layers are identity mappings,
-    yet the optimizer cannot locate it, causing training error to increase with depth.
+  before_state: 'A composite system of stacked nonlinear layers is expected to directly
+    approximate a target mapping H(x); the solution space contains a construction
+    where added layers are identity mappings, yet the optimizer cannot locate it,
+    causing training error to increase with depth.
 
     '
-  obstacle: 'Multiple stacked nonlinear layers cannot easily approximate an identity mapping because the
-    nonlinearity forces cooperative tuning across layers; the optimizer gets trapped in solutions worse
-    than the constructed identity-plus-copy solution, producing a degradation problem where deeper systems
-    underperform shallower ones despite containing their solutions as subspaces.
+  obstacle: 'Multiple stacked nonlinear layers cannot easily approximate an identity
+    mapping because the nonlinearity forces cooperative tuning across layers; the
+    optimizer gets trapped in solutions worse than the constructed identity-plus-copy
+    solution, producing a degradation problem where deeper systems underperform shallower
+    ones despite containing their solutions as subspaces.
 
     '
-  transformation: 'Redefine the learning target from H(x) to F(x) := H(x) − x and implement via an additive
-    identity shortcut so the block output is y = F(x) + x; the solver now only needs to drive F''s weights
-    toward zero to recover identity, converting a hard nonlinear approximation problem into a trivial
-    zero-seeking problem.
+  transformation: 'Redefine the learning target from H(x) to F(x) := H(x) − x and
+    implement via an additive identity shortcut so the block output is y = F(x) +
+    x; the solver now only needs to drive F''s weights toward zero to recover identity,
+    converting a hard nonlinear approximation problem into a trivial zero-seeking
+    problem.
 
     '
-  invariant_exploited: 'The additive group structure of the output space: the identity mapping is the
-    additive identity element, so representing the target as a perturbation from identity exploits the
-    fact that zero is the simplest point in weight space, and the linear superposition F(x) + x preserves
-    the full expressiveness of the original parameterization (both forms are asymptotically equivalent).
+  invariant_exploited: 'The additive group structure of the output space: the identity
+    mapping is the additive identity element, so representing the target as a perturbation
+    from identity exploits the fact that zero is the simplest point in weight space,
+    and the linear superposition F(x) + x preserves the full expressiveness of the
+    original parameterization (both forms are asymptotically equivalent).
 
     '
-  cost_paid: 'No extra parameters or FLOPs when input and output dimensions match (pure identity shortcut);
-    when dimensions differ, a 1×1 projection W_s introduces additional parameters and computation; the
-    residual function F must contain at least two nonlinear layers to provide any advantage over a single
-    linear layer.
+  cost_paid: 'No extra parameters or FLOPs when input and output dimensions match
+    (pure identity shortcut); when dimensions differ, a 1×1 projection W_s introduces
+    additional parameters and computation; the residual function F must contain at
+    least two nonlinear layers to provide any advantage over a single linear layer.
 
     '
   preconditions:
-  - Input and output of the residual block must be additively composable (same dimensionality or a projection
-    is applied)
-  - The residual function F(x) must be parameterized by at least two stacked nonlinear layers; a single-layer
-    F degenerates to a linear layer with no benefit
-  - The overall system must remain trainable end-to-end with standard gradient-based optimization (no
-    solver modification required)
+  - Input and output of the residual block must be additively composable (same dimensionality
+    or a projection is applied)
+  - The residual function F(x) must be parameterized by at least two stacked nonlinear
+    layers; a single-layer F degenerates to a linear layer with no benefit
+  - The overall system must remain trainable end-to-end with standard gradient-based
+    optimization (no solver modification required)
   failure_modes:
-  - If the optimal mapping is far from identity and the residual F(x) is itself highly complex, the preconditioning
-    advantage vanishes and depth may still degrade optimization
-  - If the residual function has only one layer, the block reduces to a linear transformation plus identity,
-    offering no nonlinear expressiveness gain
-  - The framework addresses optimization difficulty, not fundamental capacity limits; arbitrarily deep
-    networks are not guaranteed to improve accuracy indefinitely
-  - When input/output dimensions mismatch and no projection is used, the additive identity path is broken
-    and the reformulation is inapplicable
+  - If the optimal mapping is far from identity and the residual F(x) is itself highly
+    complex, the preconditioning advantage vanishes and depth may still degrade optimization
+  - If the residual function has only one layer, the block reduces to a linear transformation
+    plus identity, offering no nonlinear expressiveness gain
+  - The framework addresses optimization difficulty, not fundamental capacity limits;
+    arbitrarily deep networks are not guaranteed to improve accuracy indefinitely
+  - When input/output dimensions mismatch and no projection is used, the additive
+    identity path is broken and the reformulation is inapplicable
 sources:
 - id: ARXIV-1512.03385
   title: Deep Residual Learning for Image Recognition
@@ -189,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

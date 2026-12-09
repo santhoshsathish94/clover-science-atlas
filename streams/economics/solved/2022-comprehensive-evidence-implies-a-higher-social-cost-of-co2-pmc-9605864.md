@@ -12,132 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 31ddf5ebe7120feab78675a5e53a11179379718cc0045a962cc4735efd461a3a
-one_sentence_insight: Propagating compounding uncertainties through socioeconomic, climate, damage, and
-  discounting modules via Monte Carlo sampling yields a mean SC-CO₂ of $185/tCO₂, triple the prior $51
-  estimate.
-the_trick: Replace deterministic point estimates in every IAM component with fully probabilistic distributions
-  and propagate them jointly through 10,000 Monte Carlo draws, so compounding uncertainties across socioeconomic
-  pathways, climate response, sectoral damages, and stochastic discounting are captured rather than ignored.
-  Anchor the near-term discount rate to 2%—tied to observed real interest rates and a Ramsey-like stochastic
-  consumption-growth framework—rather than the conventional constant 3%, which alone accounts for the
-  largest single contributor to the revised estimate.
-counterfactual: Without the lower 2% discount rate and updated sectoral damage functions, the estimate
-  would remain near DICE-2016R's $44/tCO₂, failing to reflect current climate science, mortality risk,
-  and observed interest-rate declines. Deterministic point estimates would also collapse the wide uncertainty
-  band ($44–$413) into a single misleadingly precise number.
+one_sentence_insight: Propagating compounding uncertainties through socioeconomic,
+  climate, damage, and discounting modules via Monte Carlo sampling yields a mean
+  SC-CO₂ of $185/tCO₂, triple the prior $51 estimate.
+the_trick: Replace deterministic point estimates in every IAM component with fully
+  probabilistic distributions and propagate them jointly through 10,000 Monte Carlo
+  draws, so compounding uncertainties across socioeconomic pathways, climate response,
+  sectoral damages, and stochastic discounting are captured rather than ignored. Anchor
+  the near-term discount rate to 2%—tied to observed real interest rates and a Ramsey-like
+  stochastic consumption-growth framework—rather than the conventional constant 3%,
+  which alone accounts for the largest single contributor to the revised estimate.
+counterfactual: Without the lower 2% discount rate and updated sectoral damage functions,
+  the estimate would remain near DICE-2016R's $44/tCO₂, failing to reflect current
+  climate science, mortality risk, and observed interest-rate declines. Deterministic
+  point estimates would also collapse the wide uncertainty band ($44–$413) into a
+  single misleadingly precise number.
 enabling_conditions:
-- Fully probabilistic multi-century socioeconomic projections (RFF-SPs) with expert-elicited uncertainty
-  over policy and technology, extending to 2300
-- Open-source Mimi.jl platform enabling modular coupling of socioeconomic, climate, sea-level, damage,
-  and discounting components
-- FaIR v1.6.2 climate model with state-dependent carbon cycle feedback replicating Earth system model
-  behavior
-- Regionally disaggregated sectoral damage functions covering mortality, agriculture, sea-level rise,
-  and energy costs
-- Stochastic Ramsey-like discounting framework with ρ = 0.2% and η = 1.24 consistent with recent real
-  interest rate literature
-- Monte Carlo infrastructure (10,000 draws) to propagate interrelated uncertainties across all modules
-  simultaneously
+- Fully probabilistic multi-century socioeconomic projections (RFF-SPs) with expert-elicited
+  uncertainty over policy and technology, extending to 2300
+- Open-source Mimi.jl platform enabling modular coupling of socioeconomic, climate,
+  sea-level, damage, and discounting components
+- FaIR v1.6.2 climate model with state-dependent carbon cycle feedback replicating
+  Earth system model behavior
+- Regionally disaggregated sectoral damage functions covering mortality, agriculture,
+  sea-level rise, and energy costs
+- Stochastic Ramsey-like discounting framework with ρ = 0.2% and η = 1.24 consistent
+  with recent real interest rate literature
+- Monte Carlo infrastructure (10,000 draws) to propagate interrelated uncertainties
+  across all modules simultaneously
 problem_structure:
-  objects: 'Integrated assessment model (IAM) composed of four coupled sub-modules: socioeconomic projections
-    (population, GDP, emissions), a simple climate model (FaIR with carbon cycle feedback), sectoral damage
-    functions (mortality, agriculture, coastal, energy), and a stochastic discounting kernel. Each sub-module
-    maps inputs to probability distributions over outputs spanning 2020–2300.'
-  unknown: The social cost of CO₂ (SC-CO₂) expressed as the present value of marginal damages per tonne
-    of CO₂ emitted, treated as a full probability distribution rather than a point estimate.
-  constraints: SC-CO₂ must integrate over compounding uncertainties across all four sub-modules simultaneously;
-    discount rate must be consistent with observed real interest rates and stochastic consumption growth;
-    damage functions must be empirically calibrated and sectorally disaggregated; climate model must replicate
-    Earth system model carbon cycle feedback behavior.
-  objective: Produce a calibrated probability distribution of SC-CO₂ that reflects the best available
-    scientific, economic, and demographic evidence, suitable for regulatory impact analysis.
-  regime: Multi-century horizon (2020–2300) with global coverage across multiple regions; operates in
-    a regime of deep uncertainty where socioeconomic, climate sensitivity, and damage parameters are jointly
-    uncertain and interrelated.
-  invariants: Total radiative forcing must be consistent with cumulative emissions via the carbon cycle;
-    damage functions must be monotone in temperature increase; discount rate must reflect intertemporal
-    consumption preferences; Monte Carlo draws must preserve inter-module correlations.
+  objects: 'Integrated assessment model (IAM) composed of four coupled sub-modules:
+    socioeconomic projections (population, GDP, emissions), a simple climate model
+    (FaIR with carbon cycle feedback), sectoral damage functions (mortality, agriculture,
+    coastal, energy), and a stochastic discounting kernel. Each sub-module maps inputs
+    to probability distributions over outputs spanning 2020–2300.'
+  unknown: The social cost of CO₂ (SC-CO₂) expressed as the present value of marginal
+    damages per tonne of CO₂ emitted, treated as a full probability distribution rather
+    than a point estimate.
+  constraints: SC-CO₂ must integrate over compounding uncertainties across all four
+    sub-modules simultaneously; discount rate must be consistent with observed real
+    interest rates and stochastic consumption growth; damage functions must be empirically
+    calibrated and sectorally disaggregated; climate model must replicate Earth system
+    model carbon cycle feedback behavior.
+  objective: Produce a calibrated probability distribution of SC-CO₂ that reflects
+    the best available scientific, economic, and demographic evidence, suitable for
+    regulatory impact analysis.
+  regime: Multi-century horizon (2020–2300) with global coverage across multiple regions;
+    operates in a regime of deep uncertainty where socioeconomic, climate sensitivity,
+    and damage parameters are jointly uncertain and interrelated.
+  invariants: Total radiative forcing must be consistent with cumulative emissions
+    via the carbon cycle; damage functions must be monotone in temperature increase;
+    discount rate must reflect intertemporal consumption preferences; Monte Carlo
+    draws must preserve inter-module correlations.
 failed_attempts:
 - approach: Deterministic point-estimate IAMs (e.g., DICE-2016R)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous IAMs like DICE used deterministic point estimates rather than probabilistic
-    uncertainty, failing to propagate compounding uncertainties across socioeconomic, climate, and damage
-    components, which collapsed the true uncertainty range into a single misleadingly precise value.
+  why_it_failed: Previous IAMs like DICE used deterministic point estimates rather
+    than probabilistic uncertainty, failing to propagate compounding uncertainties
+    across socioeconomic, climate, and damage components, which collapsed the true
+    uncertainty range into a single misleadingly precise value.
   span: s:007
 - approach: Socioeconomic scenarios (SSP narratives) without associated probabilities
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Socioeconomic scenarios lacked associated probabilities and could not span the continuous,
-    multi-century uncertainty space needed for SC-CO₂ estimation, leaving a critical input dimension unquantified.
+  why_it_failed: Socioeconomic scenarios lacked associated probabilities and could
+    not span the continuous, multi-century uncertainty space needed for SC-CO₂ estimation,
+    leaving a critical input dimension unquantified.
   span: s:012
 - approach: Simplified climate models without carbon cycle feedback
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Climate models used in prior IAMs lacked carbon cycle feedback and responded too slowly
-    to radiative forcing changes compared to more sophisticated Earth system models, systematically underestimating
-    long-run warming.
+  why_it_failed: Climate models used in prior IAMs lacked carbon cycle feedback and
+    responded too slowly to radiative forcing changes compared to more sophisticated
+    Earth system models, systematically underestimating long-run warming.
   span: s:032
 - approach: Aggregate damage functions from decades-old studies
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Damage functions were outdated, based on decades-old studies, and did not include non-market
-    sectoral damages such as mortality risk, omitting the largest single damage contributor ($90/tCO₂).
+  why_it_failed: Damage functions were outdated, based on decades-old studies, and
+    did not include non-market sectoral damages such as mortality risk, omitting the
+    largest single damage contributor ($90/tCO₂).
   span: s:008
 - approach: Constant 3% discount rate disconnected from observed interest rates
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Discounting used a constant 3% rate disconnected from observed real interest rates, which
-    had declined substantially over recent decades, systematically undervaluing distant-future damages
-    and suppressing the SC-CO₂ estimate.
+  why_it_failed: Discounting used a constant 3% rate disconnected from observed real
+    interest rates, which had declined substantially over recent decades, systematically
+    undervaluing distant-future damages and suppressing the SC-CO₂ estimate.
   span: s:015
 operator_interface:
   requires:
-  - A multi-stage sequential pipeline where each stage maps outputs of the prior stage to inputs of the
-    next
-  - Per-stage parametric uncertainty distributions (or expert-elicited priors) available for sampling
-  - A well-defined scalar summary statistic (e.g., present-value metric) aggregating all pipeline stages
-  - A discounting or aggregation rule that is sensitive to the temporal profile of stage outputs
+  - A multi-stage sequential pipeline where each stage maps outputs of the prior stage
+    to inputs of the next
+  - Per-stage parametric uncertainty distributions (or expert-elicited priors) available
+    for sampling
+  - A well-defined scalar summary statistic (e.g., present-value metric) aggregating
+    all pipeline stages
+  - A discounting or aggregation rule that is sensitive to the temporal profile of
+    stage outputs
   produces:
   - Full probability distribution (not point estimate) of the scalar summary statistic
-  - Per-stage partial contributions to the summary statistic with their own uncertainty bands
-  - Decomposition isolating which pipeline stage update drives the largest shift in the summary
+  - Per-stage partial contributions to the summary statistic with their own uncertainty
+    bands
+  - Decomposition isolating which pipeline stage update drives the largest shift in
+    the summary
   conflicts_with:
-  - Stages whose uncertainties are strongly correlated but modeled as independent (underestimates tail
-    risk)
-  - Summary statistic that is non-monotone in a stage parameter (Monte Carlo mean may not reflect policy-relevant
-    quantile)
-  - Pipeline stages with discontinuous or non-smooth response surfaces (Monte Carlo convergence degrades)
+  - Stages whose uncertainties are strongly correlated but modeled as independent
+    (underestimates tail risk)
+  - Summary statistic that is non-monotone in a stage parameter (Monte Carlo mean
+    may not reflect policy-relevant quantile)
+  - Pipeline stages with discontinuous or non-smooth response surfaces (Monte Carlo
+    convergence degrades)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: modular_stochastic_cascade_propagation
-  abstract_form: 'Propagate compounding parametric uncertainties through a multi-stage sequential pipeline
-    via
+  abstract_form: 'Propagate compounding parametric uncertainties through a multi-stage
+    sequential pipeline via
 
-    Monte Carlo sampling at each stage, producing a full probability distribution of a terminal
+    Monte Carlo sampling at each stage, producing a full probability distribution
+    of a terminal
 
     scalar summary statistic and a per-stage decomposition of its variance contributions.
 
     '
-  before_state: 'A multi-stage pipeline where each stage maps inputs to outputs, but each stage is
+  before_state: 'A multi-stage pipeline where each stage maps inputs to outputs, but
+    each stage is
 
     parameterized by a single deterministic point estimate; the terminal scalar summary
 
-    is a single number with no uncertainty quantification, and updating any single stage
+    is a single number with no uncertainty quantification, and updating any single
+    stage
 
     does not reveal how much of the terminal variance it explains.
 
     '
-  obstacle: 'Deterministic point estimates at each stage fail to capture compounding uncertainty
+  obstacle: 'Deterministic point estimates at each stage fail to capture compounding
+    uncertainty
 
-    across stages; stale or disconnected parameters in any single stage silently bias the
+    across stages; stale or disconnected parameters in any single stage silently bias
+    the
 
     terminal summary without diagnostic signal; the terminal scalar cannot be decomposed
 
     to identify which stage update matters most.
 
     '
-  transformation: '(1) Replace each stage''s point estimate with a calibrated probability distribution
+  transformation: '(1) Replace each stage''s point estimate with a calibrated probability
+    distribution
 
     (from empirical data, expert elicitation, or Bayesian updating). (2) Draw N joint
 
@@ -150,7 +172,8 @@ operator_card:
     by toggling stage updates on/off.
 
     '
-  invariant_exploited: 'Linearity (or monotone continuity) of each stage map preserves the ordering and
+  invariant_exploited: 'Linearity (or monotone continuity) of each stage map preserves
+    the ordering and
 
     approximate distributional shape of its inputs, so Monte Carlo sampling at each
 
@@ -161,7 +184,8 @@ operator_card:
     that stage-wise variance decomposition is identifiable.
 
     '
-  cost_paid: 'N pipeline evaluations (N = 10,000 in the source) instead of 1; requires calibrated
+  cost_paid: 'N pipeline evaluations (N = 10,000 in the source) instead of 1; requires
+    calibrated
 
     uncertainty distributions for every stage parameter (expert elicitation cost);
 
@@ -171,18 +195,23 @@ operator_card:
 
     '
   preconditions:
-  - Each pipeline stage must be a well-defined function from its inputs to its outputs (deterministic
-    given parameters)
-  - Stage parameters must have identifiable uncertainty distributions (empirical, elicited, or Bayesian)
-  - The terminal scalar summary must be a monotone or at least continuous function of stage outputs
-  - Inter-stage correlations must be either negligible or explicitly modeled in the joint sampling
+  - Each pipeline stage must be a well-defined function from its inputs to its outputs
+    (deterministic given parameters)
+  - Stage parameters must have identifiable uncertainty distributions (empirical,
+    elicited, or Bayesian)
+  - The terminal scalar summary must be a monotone or at least continuous function
+    of stage outputs
+  - Inter-stage correlations must be either negligible or explicitly modeled in the
+    joint sampling
   failure_modes:
-  - Omitted pipeline stages (unmodeled sectors) produce systematic one-sided bias in the terminal estimate
-  - Strong inter-stage correlations modeled as independent inflate confidence and underestimate tail risk
-  - Non-smooth or discontinuous stage response surfaces cause Monte Carlo estimates to converge slowly
-    or to biased quantiles
-  - Expert-elicited distributions that are poorly calibrated (overconfident or under-dispersed) propagate
-    silently through all downstream stages
+  - Omitted pipeline stages (unmodeled sectors) produce systematic one-sided bias
+    in the terminal estimate
+  - Strong inter-stage correlations modeled as independent inflate confidence and
+    underestimate tail risk
+  - Non-smooth or discontinuous stage response surfaces cause Monte Carlo estimates
+    to converge slowly or to biased quantiles
+  - Expert-elicited distributions that are poorly calibrated (overconfident or under-dispersed)
+    propagate silently through all downstream stages
 sources:
 - id: PMC-9605864
   title: Comprehensive evidence implies a higher social cost of CO2
@@ -231,6 +260,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

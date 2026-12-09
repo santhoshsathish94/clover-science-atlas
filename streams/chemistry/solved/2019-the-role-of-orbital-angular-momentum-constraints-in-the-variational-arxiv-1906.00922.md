@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1906.00922
 kind: solved_problem
-title: The role of orbital angular momentum constraints in the variational optimization of the two-electron
-  reduced-density matrix
+title: The role of orbital angular momentum constraints in the variational optimization
+  of the two-electron reduced-density matrix
 year: 2019
 streams:
 - chemistry
@@ -13,146 +13,167 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 8316ff14864ba30d640bbeac3dbed810cd9e37f01aa86ec42c2b34d15807203a
-one_sentence_insight: Variational 2-RDM optimization for states with non-zero orbital angular momentum
-  requires complex-valued RDMs and explicit angular momentum constraints, without which those states are
-  inaccessible or qualitatively wrong.
-the_trick: Map the complex Hermitian semidefinite program onto a real SDP via the isomorphism that replaces
-  each complex matrix with a doubled real block matrix, then add linear equality constraints on ⟨L̂²⟩
-  = L(L+1) and ⟨L̂_z⟩ = M_L expressed through one-electron and two-electron integrals contracted with
-  1-RDM and 2-RDM elements. For states where the expectation value alone is insufficient, impose the additional
-  variance constraint (ΔL_z)² = 0 to enforce a true eigenstate.
-counterfactual: Without angular momentum constraints, v2RDM methods cannot access excited states with
-  non-zero M_L at all, and for molecular oxygen the real-valued approach incorrectly predicts the singlet
-  Δ state below the triplet Σ ground state by nearly 0.2 eV instead of the correct 0.924 eV gap.
+one_sentence_insight: Variational 2-RDM optimization for states with non-zero orbital
+  angular momentum requires complex-valued RDMs and explicit angular momentum constraints,
+  without which those states are inaccessible or qualitatively wrong.
+the_trick: Map the complex Hermitian semidefinite program onto a real SDP via the
+  isomorphism that replaces each complex matrix with a doubled real block matrix,
+  then add linear equality constraints on ⟨L̂²⟩ = L(L+1) and ⟨L̂_z⟩ = M_L expressed
+  through one-electron and two-electron integrals contracted with 1-RDM and 2-RDM
+  elements. For states where the expectation value alone is insufficient, impose the
+  additional variance constraint (ΔL_z)² = 0 to enforce a true eigenstate.
+counterfactual: Without angular momentum constraints, v2RDM methods cannot access
+  excited states with non-zero M_L at all, and for molecular oxygen the real-valued
+  approach incorrectly predicts the singlet Δ state below the triplet Σ ground state
+  by nearly 0.2 eV instead of the correct 0.924 eV gap.
 enabling_conditions:
-- The angular momentum operators L̂_z and L̂² are expressible as linear functionals of the 1-RDM and 2-RDM
-  via one-electron integrals over L̂_ξ and L̂²_ξ.
-- The boundary-point SDP solver can be generalized to complex Hermitian matrices, or equivalently the
-  complex problem can be mapped to a real block-matrix problem of doubled dimension.
-- One-electron integrals over L̂_ξ² can be evaluated numerically on Lebedev-Treutler quadrature grids
-  even when standard quantum chemistry packages lack them.
-- The N-representability conditions (PQG) are supplemented by explicit angular momentum constraints to
-  prevent the optimizer from drifting to mixed or incorrect angular momentum states.
+- The angular momentum operators L̂_z and L̂² are expressible as linear functionals
+  of the 1-RDM and 2-RDM via one-electron integrals over L̂_ξ and L̂²_ξ.
+- The boundary-point SDP solver can be generalized to complex Hermitian matrices,
+  or equivalently the complex problem can be mapped to a real block-matrix problem
+  of doubled dimension.
+- One-electron integrals over L̂_ξ² can be evaluated numerically on Lebedev-Treutler
+  quadrature grids even when standard quantum chemistry packages lack them.
+- The N-representability conditions (PQG) are supplemented by explicit angular momentum
+  constraints to prevent the optimizer from drifting to mixed or incorrect angular
+  momentum states.
 problem_structure:
-  objects: Two-electron reduced-density matrix (2-RDM) and one-electron reduced-density matrix (1-RDM),
-    treated as complex Hermitian matrices constrained by N-representability conditions (PQG positivity)
-    and spin symmetry.
-  unknown: The ground-state or excited-state 2-RDM that minimizes the electronic energy subject to particle
-    number, spin, and orbital angular momentum constraints.
-  constraints: Hard linear equality constraints on ⟨L̂²⟩ = L(L+1) and ⟨L̂_z⟩ = M_L, optionally (ΔL_z)²
-    = 0 for eigenstate enforcement; spin trace conditions; PQG N-representability positivity; the 2-RDM
-    must be complex-valued for non-zero M_L states.
-  objective: Minimize the electronic energy expressed as a linear functional of the 1-RDM and 2-RDM, subject
-    to all representability and symmetry constraints, yielding the tightest lower bound to the true energy.
-  regime: Finite orbital basis sets (e.g., cc-pVDZ) for atoms and linear molecules with non-zero orbital
-    angular momentum; second-row atoms and small diatomics benchmarked against full CI.
-  invariants: Total particle number N, total spin S and its z-projection M_S, and the orbital angular
-    momentum quantum numbers L and M_L are conserved across the optimization.
+  objects: Two-electron reduced-density matrix (2-RDM) and one-electron reduced-density
+    matrix (1-RDM), treated as complex Hermitian matrices constrained by N-representability
+    conditions (PQG positivity) and spin symmetry.
+  unknown: The ground-state or excited-state 2-RDM that minimizes the electronic energy
+    subject to particle number, spin, and orbital angular momentum constraints.
+  constraints: Hard linear equality constraints on ⟨L̂²⟩ = L(L+1) and ⟨L̂_z⟩ = M_L,
+    optionally (ΔL_z)² = 0 for eigenstate enforcement; spin trace conditions; PQG
+    N-representability positivity; the 2-RDM must be complex-valued for non-zero M_L
+    states.
+  objective: Minimize the electronic energy expressed as a linear functional of the
+    1-RDM and 2-RDM, subject to all representability and symmetry constraints, yielding
+    the tightest lower bound to the true energy.
+  regime: Finite orbital basis sets (e.g., cc-pVDZ) for atoms and linear molecules
+    with non-zero orbital angular momentum; second-row atoms and small diatomics benchmarked
+    against full CI.
+  invariants: Total particle number N, total spin S and its z-projection M_S, and
+    the orbital angular momentum quantum numbers L and M_L are conserved across the
+    optimization.
 failed_attempts:
 - approach: Real-valued 2-RDM optimization without angular momentum constraints
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The angular momentum operator L̂_z is pure imaginary, so any RDM representing a state
-    with non-zero M_L must be complex-valued; a real-valued 2-RDM cannot encode these states, making them
-    entirely inaccessible to the optimizer.
+  why_it_failed: The angular momentum operator L̂_z is pure imaginary, so any RDM
+    representing a state with non-zero M_L must be complex-valued; a real-valued 2-RDM
+    cannot encode these states, making them entirely inaccessible to the optimizer.
   span: s:013
 - approach: Complex 2-RDM with only the L̂² constraint (no L̂_z constraint)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The N-representability conditions alone do not adequately constrain the 2-RDM to a specific
-    orbital angular momentum projection; without an explicit ⟨L̂_z⟩ constraint the optimizer drifts to
-    states with mixed or incorrect angular momentum character, as shown by the nitrogen ⁴S→⁴P excitation
-    energy being too low by 5.78 eV.
+  why_it_failed: The N-representability conditions alone do not adequately constrain
+    the 2-RDM to a specific orbital angular momentum projection; without an explicit
+    ⟨L̂_z⟩ constraint the optimizer drifts to states with mixed or incorrect angular
+    momentum character, as shown by the nitrogen ⁴S→⁴P excitation energy being too
+    low by 5.78 eV.
   span: s:005
 - approach: Standard boundary-point SDP solver restricted to real symmetric matrices
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The original boundary-point SDP algorithm was defined only for real symmetric matrices,
-    so it could not natively handle the complex Hermitian 2-RDMs required for non-zero M_L states, requiring
-    a non-trivial generalization or a real-block-matrix embedding.
+  why_it_failed: The original boundary-point SDP algorithm was defined only for real
+    symmetric matrices, so it could not natively handle the complex Hermitian 2-RDMs
+    required for non-zero M_L states, requiring a non-trivial generalization or a
+    real-block-matrix embedding.
   span: s:010
 operator_interface:
   requires:
-  - A convex optimization problem whose decision variables are complex-valued Hermitian matrices subject
-    to linear equality constraints
-  - A target symmetry sector specified by eigenvalues of one or more Hermitian symmetry operators expressible
-    as linear functionals of the decision variables
-  - A real-symmetric or boundary-point SDP solver that can accept complex Hermitian eigendecompositions
-    or operate on the doubled real block representation
+  - A convex optimization problem whose decision variables are complex-valued Hermitian
+    matrices subject to linear equality constraints
+  - A target symmetry sector specified by eigenvalues of one or more Hermitian symmetry
+    operators expressible as linear functionals of the decision variables
+  - A real-symmetric or boundary-point SDP solver that can accept complex Hermitian
+    eigendecompositions or operate on the doubled real block representation
   produces:
-  - A complex-valued optimized matrix constrained to a specific symmetry sector (eigenvalue of the symmetry
-    operator)
-  - A guaranteed lower-bound energy within the targeted symmetry sector, with state ordering consistent
-    with the constrained quantum number
+  - A complex-valued optimized matrix constrained to a specific symmetry sector (eigenvalue
+    of the symmetry operator)
+  - A guaranteed lower-bound energy within the targeted symmetry sector, with state
+    ordering consistent with the constrained quantum number
   conflicts_with:
-  - Systems where the symmetry operator has no simple one- or two-body integral representation in the
-    chosen basis
-  - Problems requiring exact degeneracy across all magnetic-quantum-number projections within a symmetry
-    multiplet (the method yields a convex energy landscape in the constrained quantum number, breaking
-    degeneracy)
-  - Regimes where approximate N-representability conditions already fail (e.g., fractional-charge dissociation
-    limits), since adding symmetry constraints does not repair the underlying representability gap
+  - Systems where the symmetry operator has no simple one- or two-body integral representation
+    in the chosen basis
+  - Problems requiring exact degeneracy across all magnetic-quantum-number projections
+    within a symmetry multiplet (the method yields a convex energy landscape in the
+    constrained quantum number, breaking degeneracy)
+  - Regimes where approximate N-representability conditions already fail (e.g., fractional-charge
+    dissociation limits), since adding symmetry constraints does not repair the underlying
+    representability gap
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Constrain a convex optimization over complex-valued Hermitian matrices by adding linear
-    equality conditions that pin the expectation value of a symmetry operator to a prescribed eigenvalue,
-    optionally supplemented by a variance-annihilation condition, thereby restricting the feasible set
-    to a single symmetry sector and recovering correct state ordering.
+  abstract_form: 'Constrain a convex optimization over complex-valued Hermitian matrices
+    by adding linear equality conditions that pin the expectation value of a symmetry
+    operator to a prescribed eigenvalue, optionally supplemented by a variance-annihilation
+    condition, thereby restricting the feasible set to a single symmetry sector and
+    recovering correct state ordering.
 
     '
-  before_state: 'A convex (semidefinite) optimization problem over a real-valued matrix variable, where
-    the target physical state carries a non-trivial symmetry quantum number whose associated operator
-    is purely imaginary, making the true solution complex-valued and therefore outside the feasible set
-    of the real-valued solver.
+  before_state: 'A convex (semidefinite) optimization problem over a real-valued matrix
+    variable, where the target physical state carries a non-trivial symmetry quantum
+    number whose associated operator is purely imaginary, making the true solution
+    complex-valued and therefore outside the feasible set of the real-valued solver.
 
     '
-  obstacle: 'The symmetry operator is purely imaginary, so any state with a non-zero eigenvalue of that
-    operator requires a complex-valued decision variable; a real-valued solver cannot represent such states,
-    and even with complex variables, generic N-representability (or analogous positive-semidefiniteness)
-    constraints alone do not confine the optimizer to the desired symmetry sector—the optimizer drifts
+  obstacle: 'The symmetry operator is purely imaginary, so any state with a non-zero
+    eigenvalue of that operator requires a complex-valued decision variable; a real-valued
+    solver cannot represent such states, and even with complex variables, generic
+    N-representability (or analogous positive-semidefiniteness) constraints alone
+    do not confine the optimizer to the desired symmetry sector—the optimizer drifts
     to mixed or incorrect quantum-number states.
 
     '
-  transformation: '(1) Extend the decision variable from real symmetric to complex Hermitian, either by
-    direct complex eigendecomposition or by the 2×2 real block isomorphism M → [[Re(M), −Im(M)], [Im(M),
-    Re(M)]] that doubles dimension but preserves the algebra. (2) Append linear equality constraints ⟨Ô⟩
-    = λ (and optionally Var(Ô) = 0) expressed as linear functionals of the matrix elements via known one-
-    and two-body integrals of the symmetry operator. (3) Solve the resulting constrained SDP with a boundary-point
-    or interior-point method that handles the complex (or doubled-real) structure.
+  transformation: '(1) Extend the decision variable from real symmetric to complex
+    Hermitian, either by direct complex eigendecomposition or by the 2×2 real block
+    isomorphism M → [[Re(M), −Im(M)], [Im(M), Re(M)]] that doubles dimension but preserves
+    the algebra. (2) Append linear equality constraints ⟨Ô⟩ = λ (and optionally Var(Ô)
+    = 0) expressed as linear functionals of the matrix elements via known one- and
+    two-body integrals of the symmetry operator. (3) Solve the resulting constrained
+    SDP with a boundary-point or interior-point method that handles the complex (or
+    doubled-real) structure.
 
     '
-  invariant_exploited: 'The symmetry operator is Hermitian and its expectation value is a linear functional
-    of the density matrix; therefore the constraint ⟨Ô⟩ = λ is a linear equality on the optimization variables,
-    compatible with convex SDP structure. The variance condition Var(Ô) = ⟨Ô²⟩ − ⟨Ô⟩² = 0 is also a linear
-    constraint on the two-body density matrix elements, exploiting the fact that a pure eigenstate of
-    Ô has zero variance.
+  invariant_exploited: 'The symmetry operator is Hermitian and its expectation value
+    is a linear functional of the density matrix; therefore the constraint ⟨Ô⟩ = λ
+    is a linear equality on the optimization variables, compatible with convex SDP
+    structure. The variance condition Var(Ô) = ⟨Ô²⟩ − ⟨Ô⟩² = 0 is also a linear constraint
+    on the two-body density matrix elements, exploiting the fact that a pure eigenstate
+    of Ô has zero variance.
 
     '
-  cost_paid: 'Doubling of matrix dimension when using the real-block isomorphism (or ~30% overhead for
-    direct complex eigendecomposition relative to real of double size); additional molecular integral
-    evaluation for the symmetry operator (requiring custom numerical quadrature); the constrained optimization
-    landscape is convex in the constrained quantum number, so the method yields a lower bound only for
+  cost_paid: 'Doubling of matrix dimension when using the real-block isomorphism (or
+    ~30% overhead for direct complex eigendecomposition relative to real of double
+    size); additional molecular integral evaluation for the symmetry operator (requiring
+    custom numerical quadrature); the constrained optimization landscape is convex
+    in the constrained quantum number, so the method yields a lower bound only for
     the maximal-projection state and does not recover full multiplet degeneracy.
 
     '
   preconditions:
-  - The symmetry operator must be expressible as a one- or two-body operator in the chosen orbital basis
-    so that its expectation value is a linear functional of the 1-RDM and 2-RDM elements
-  - The optimization problem must remain convex (semidefinite) after adding the linear equality constraints
-  - A numerical quadrature or analytic formula for the symmetry-operator integrals must be available or
-    computable
+  - The symmetry operator must be expressible as a one- or two-body operator in the
+    chosen orbital basis so that its expectation value is a linear functional of the
+    1-RDM and 2-RDM elements
+  - The optimization problem must remain convex (semidefinite) after adding the linear
+    equality constraints
+  - A numerical quadrature or analytic formula for the symmetry-operator integrals
+    must be available or computable
   failure_modes:
-  - When the symmetry operator cannot be decomposed into one- and two-body integrals in the available
-    basis, the linear constraint cannot be formulated
-  - At dissociation or in strongly correlated regimes where approximate N-representability conditions
-    already break down, adding symmetry constraints does not restore correct physics (e.g., different
-    symmetry sectors converge to different energies at the dissociation limit)
-  - The method yields a convex energy landscape in the constrained quantum number, so states with non-maximal
-    projection are systematically higher in energy, breaking the physical degeneracy of a symmetry multiplet
+  - When the symmetry operator cannot be decomposed into one- and two-body integrals
+    in the available basis, the linear constraint cannot be formulated
+  - At dissociation or in strongly correlated regimes where approximate N-representability
+    conditions already break down, adding symmetry constraints does not restore correct
+    physics (e.g., different symmetry sectors converge to different energies at the
+    dissociation limit)
+  - The method yields a convex energy landscape in the constrained quantum number,
+    so states with non-maximal projection are systematically higher in energy, breaking
+    the physical degeneracy of a symmetry multiplet
 sources:
 - id: ARXIV-1906.00922
-  title: The role of orbital angular momentum constraints in the variational optimization of the two-electron
-    reduced-density matrix
+  title: The role of orbital angular momentum constraints in the variational optimization
+    of the two-electron reduced-density matrix
   url: https://arxiv.org/abs/1906.00922
 solves:
 - P-the-role-of-orbital-angular-momentum-constraints-in-the-
@@ -196,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,155 +12,187 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: cf111c02768c8867c4ac02b8da4207ae5777d7aa6117c6712e3c7962fa03a064
-one_sentence_insight: A neural network predicts demand-dependent scaling factors that correct DC-OPF errors,
-  enabling fast and accurate AC-quality dispatch and pricing in electricity markets.
-the_trick: Instead of solving the nonconvex AC-OPF at runtime, the method introduces multiplicative scaling
-  factors β_i on nodal active demands that absorb transmission losses and reactive power effects into
-  a linear DC-OPF skeleton. A bilevel optimization—enforcing cost recovery and revenue adequacy—computes
-  optimal β* offline for each training demand profile, and a neural network learns to map raw demand vectors
-  to β* so that at inference time only a fast convex linear program is needed.
-counterfactual: Without demand-dependent β scaling, the standard DC-OPF ignores system losses and reactive
-  power, producing cost errors of 8–9% on a 30-bus system and 4–8% on larger systems. Static (fixed) parameters
-  cannot adapt to varying demand profiles, so a single calibration set fails across the operating envelope.
+one_sentence_insight: A neural network predicts demand-dependent scaling factors that
+  correct DC-OPF errors, enabling fast and accurate AC-quality dispatch and pricing
+  in electricity markets.
+the_trick: Instead of solving the nonconvex AC-OPF at runtime, the method introduces
+  multiplicative scaling factors β_i on nodal active demands that absorb transmission
+  losses and reactive power effects into a linear DC-OPF skeleton. A bilevel optimization—enforcing
+  cost recovery and revenue adequacy—computes optimal β* offline for each training
+  demand profile, and a neural network learns to map raw demand vectors to β* so that
+  at inference time only a fast convex linear program is needed.
+counterfactual: Without demand-dependent β scaling, the standard DC-OPF ignores system
+  losses and reactive power, producing cost errors of 8–9% on a 30-bus system and
+  4–8% on larger systems. Static (fixed) parameters cannot adapt to varying demand
+  profiles, so a single calibration set fails across the operating envelope.
 enabling_conditions:
-- DC-OPF linear structure (small angle differences, near-nominal voltages, high X/R ratio) remains a valid
-  skeleton even under moderate stress
-- Bilevel calibration with strong duality reformulation is tractable offline via solvers like BilevelJuMP
-  and Knitro
-- Neural network can learn a smooth mapping from active/reactive demand vectors to optimal scaling parameters
-  within the training distribution (70%–130% of nominal load)
-- Market constraints (cost recovery and revenue adequacy) can be encoded as explicit constraints in the
-  bilevel upper level
+- DC-OPF linear structure (small angle differences, near-nominal voltages, high X/R
+  ratio) remains a valid skeleton even under moderate stress
+- Bilevel calibration with strong duality reformulation is tractable offline via solvers
+  like BilevelJuMP and Knitro
+- Neural network can learn a smooth mapping from active/reactive demand vectors to
+  optimal scaling parameters within the training distribution (70%–130% of nominal
+  load)
+- Market constraints (cost recovery and revenue adequacy) can be encoded as explicit
+  constraints in the bilevel upper level
 problem_structure:
-  objects: Nodal active and reactive demand vectors (P^d, Q^d), generator dispatch variables (p^g), locational
-    marginal prices (λ), per-bus multiplicative scaling factors (β_i), and network topology (admittance
-    matrix, thermal limits).
-  unknown: The mapping from demand vectors (P^d, Q^d) to optimal scaling parameters β*, and consequently
-    the corrected generator dispatch and LMPs from the parametric DC-OPF.
-  constraints: Cost recovery (each producer's revenue covers its quadratic-plus-linear generation cost),
-    revenue adequacy (total consumer payments cover total producer payments), thermal line limits, generator
-    capacity bounds, and DC power balance with scaled demands.
-  objective: Minimize weighted mean squared error between pDC-OPF dispatch and LMPs versus the true AC-OPF
-    solution, plus an ℓ₂ penalty on β for smoothness and training stability.
-  regime: Medium-to-large transmission networks (30–118+ buses) operating within 70%–130% of nominal load,
-    where DC-OPF linearization assumptions hold approximately but losses and reactive effects cause 4–9%
-    cost errors.
-  invariants: The DC-OPF linear structure (linear power flow equations, convex feasible set) is preserved
-    regardless of β values; the scaling factors β_i are bounded near 1.0 by the ℓ₂ penalty; the parametric
-    model maintains convexity of the inner optimization for any fixed β.
+  objects: Nodal active and reactive demand vectors (P^d, Q^d), generator dispatch
+    variables (p^g), locational marginal prices (λ), per-bus multiplicative scaling
+    factors (β_i), and network topology (admittance matrix, thermal limits).
+  unknown: The mapping from demand vectors (P^d, Q^d) to optimal scaling parameters
+    β*, and consequently the corrected generator dispatch and LMPs from the parametric
+    DC-OPF.
+  constraints: Cost recovery (each producer's revenue covers its quadratic-plus-linear
+    generation cost), revenue adequacy (total consumer payments cover total producer
+    payments), thermal line limits, generator capacity bounds, and DC power balance
+    with scaled demands.
+  objective: Minimize weighted mean squared error between pDC-OPF dispatch and LMPs
+    versus the true AC-OPF solution, plus an ℓ₂ penalty on β for smoothness and training
+    stability.
+  regime: Medium-to-large transmission networks (30–118+ buses) operating within 70%–130%
+    of nominal load, where DC-OPF linearization assumptions hold approximately but
+    losses and reactive effects cause 4–9% cost errors.
+  invariants: The DC-OPF linear structure (linear power flow equations, convex feasible
+    set) is preserved regardless of β values; the scaling factors β_i are bounded
+    near 1.0 by the ℓ₂ penalty; the parametric model maintains convexity of the inner
+    optimization for any fixed β.
 failed_attempts:
-- approach: Machine learning approaches for AC-OPF approximation (warm starting, active set learning,
-    end-to-end learning)
+- approach: Machine learning approaches for AC-OPF approximation (warm starting, active
+    set learning, end-to-end learning)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These ML approaches either lack physical grounding in power system equations or require
-    complex constraint enforcement mechanisms, making them unreliable for safety-critical market operations.
+  why_it_failed: These ML approaches either lack physical grounding in power system
+    equations or require complex constraint enforcement mechanisms, making them unreliable
+    for safety-critical market operations.
   span: s:005
-- approach: Static parametric DC-OPF with fixed multiplicative and additive correction parameters (Taheri
-    et al.)
+- approach: Static parametric DC-OPF with fixed multiplicative and additive correction
+    parameters (Taheri et al.)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Once optimized for a given dataset, the correction parameters remained fixed during inference
-    for all operating conditions, so a single static parameter set could not adapt to varying demand profiles
-    that shift where DC-OPF assumptions break down.
+  why_it_failed: Once optimized for a given dataset, the correction parameters remained
+    fixed during inference for all operating conditions, so a single static parameter
+    set could not adapt to varying demand profiles that shift where DC-OPF assumptions
+    break down.
   span: s:006
-- approach: Bilevel optimization via KKT conditions or strong duality reformulation solved online
+- approach: Bilevel optimization via KKT conditions or strong duality reformulation
+    solved online
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Reformulating the bilevel problem through KKT conditions or strong duality produces computationally
-    challenging problems that are impractical for real-time market applications due to their combinatorial
-    and nonlinear structure.
+  why_it_failed: Reformulating the bilevel problem through KKT conditions or strong
+    duality produces computationally challenging problems that are impractical for
+    real-time market applications due to their combinatorial and nonlinear structure.
   span: s:024
 operator_interface:
   requires:
-  - A convex (linear) base optimization whose nonconvexity arises from implicit loss/reactive couplings
-    rather than combinatorial structure
-  - A training distribution of operating conditions spanning the expected demand range (e.g., 70%–130%
-    of nominal)
-  - A differentiable or at least continuous mapping from input conditions to optimal correction parameters
+  - A convex (linear) base optimization whose nonconvexity arises from implicit loss/reactive
+    couplings rather than combinatorial structure
+  - A training distribution of operating conditions spanning the expected demand range
+    (e.g., 70%–130% of nominal)
+  - A differentiable or at least continuous mapping from input conditions to optimal
+    correction parameters
   produces:
-  - A convex optimization whose solution approximates the nonconvex ground truth to sub-2% error on dispatch
-    cost and locational prices
-  - Demand-adaptive correction parameters computable in milliseconds via a trained neural network
-  - Market-clearing properties (cost recovery, revenue adequacy) enforced as hard constraints in calibration
+  - A convex optimization whose solution approximates the nonconvex ground truth to
+    sub-2% error on dispatch cost and locational prices
+  - Demand-adaptive correction parameters computable in milliseconds via a trained
+    neural network
+  - Market-clearing properties (cost recovery, revenue adequacy) enforced as hard
+    constraints in calibration
   conflicts_with:
-  - Operating regimes where the base linearization skeleton is fundamentally invalid (e.g., voltage collapse,
-    severe congestion topology shifts)
-  - Demand profiles far outside the training distribution where the neural predictor extrapolates poorly
-  - Problems requiring global optimality of the bilevel calibration (local solver may yield suboptimal
-    correction parameters)
+  - Operating regimes where the base linearization skeleton is fundamentally invalid
+    (e.g., voltage collapse, severe congestion topology shifts)
+  - Demand profiles far outside the training distribution where the neural predictor
+    extrapolates poorly
+  - Problems requiring global optimality of the bilevel calibration (local solver
+    may yield suboptimal correction parameters)
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'A neural network amortizes the solution of a bilevel calibration problem, learning a
-    direct map from
+  abstract_form: 'A neural network amortizes the solution of a bilevel calibration
+    problem, learning a direct map from
 
-    problem-condition vectors to optimal multiplicative correction parameters that transform a fast convex
+    problem-condition vectors to optimal multiplicative correction parameters that
+    transform a fast convex
 
     surrogate into an accurate approximation of a slow nonconvex optimization.
 
     '
-  before_state: 'A convex (linear) optimization model that systematically underestimates true costs and
-    misprices
+  before_state: 'A convex (linear) optimization model that systematically underestimates
+    true costs and misprices
 
-    outputs because it neglects nonlinear couplings (losses, secondary effects) inherent in the
+    outputs because it neglects nonlinear couplings (losses, secondary effects) inherent
+    in the
 
     underlying physical or economic system. Correction parameters exist but are static—calibrated
 
     for one operating point and invalid elsewhere.
 
     '
-  obstacle: 'The exact nonconvex problem is too expensive to solve at inference time for real-time decisions,
+  obstacle: 'The exact nonconvex problem is too expensive to solve at inference time
+    for real-time decisions,
 
-    while static correction parameters cannot adapt to varying operating conditions that shift where
+    while static correction parameters cannot adapt to varying operating conditions
+    that shift where
 
     the convex approximation breaks down.
 
     '
-  transformation: '(1) Introduce demand-dependent multiplicative scaling factors β_i(x) on the convex
-    model''s input
+  transformation: '(1) Introduce demand-dependent multiplicative scaling factors β_i(x)
+    on the convex model''s input
 
-    constraints, preserving linearity. (2) Offline, solve a bilevel program (upper: minimize error
+    constraints, preserving linearity. (2) Offline, solve a bilevel program (upper:
+    minimize error
 
-    to nonconvex ground truth + ℓ₂ regularization on β; lower: convex model with β) to obtain optimal
+    to nonconvex ground truth + ℓ₂ regularization on β; lower: convex model with β)
+    to obtain optimal
 
-    β* per training sample. (3) Train a neural network to predict β̂ from input conditions x, amortizing
+    β* per training sample. (3) Train a neural network to predict β̂ from input conditions
+    x, amortizing
 
-    the bilevel solve. (4) At inference, predict β̂ in milliseconds and solve the corrected convex model.
+    the bilevel solve. (4) At inference, predict β̂ in milliseconds and solve the
+    corrected convex model.
 
     '
-  invariant_exploited: 'The convex model''s linear structure remains valid as a skeleton; nonlinear effects
-    (losses, reactive
+  invariant_exploited: 'The convex model''s linear structure remains valid as a skeleton;
+    nonlinear effects (losses, reactive
 
-    couplings) can be absorbed into multiplicative input corrections without changing the constraint
+    couplings) can be absorbed into multiplicative input corrections without changing
+    the constraint
 
-    topology. The ℓ₂ penalty on β enforces smoothness, ensuring the correction manifold is continuous
+    topology. The ℓ₂ penalty on β enforces smoothness, ensuring the correction manifold
+    is continuous
 
     and learnable by a neural network.
 
     '
-  cost_paid: 'Offline bilevel calibration per training sample (computationally expensive, solved with
-    a local
+  cost_paid: 'Offline bilevel calibration per training sample (computationally expensive,
+    solved with a local
 
-    nonlinear solver—no global optimality guarantee). Neural network training on labeled samples.
+    nonlinear solver—no global optimality guarantee). Neural network training on labeled
+    samples.
 
-    Approximation error from (a) local solver suboptimality, (b) NN generalization gap outside training
+    Approximation error from (a) local solver suboptimality, (b) NN generalization
+    gap outside training
 
     distribution, (c) ℓ₂ regularization under-correcting when true β values are large.
 
     '
   preconditions:
-  - A convex base optimization whose nonconvexity stems from smooth nonlinear couplings (not combinatorial
-    or discrete structure)
-  - A parameterized family of corrections (e.g., multiplicative scalings) that preserves the convex structure
+  - A convex base optimization whose nonconvexity stems from smooth nonlinear couplings
+    (not combinatorial or discrete structure)
+  - A parameterized family of corrections (e.g., multiplicative scalings) that preserves
+    the convex structure
   - A training set of operating conditions spanning the expected deployment range
-  - A bilevel calibration problem solvable (at least locally) with available nonlinear solvers
+  - A bilevel calibration problem solvable (at least locally) with available nonlinear
+    solvers
   failure_modes:
-  - Neural network extrapolation failure when test conditions lie far outside the training distribution
-  - Under-correction when the ℓ₂ penalty on β is too aggressive relative to true correction magnitude
-  - Fundamental invalidity of the convex skeleton under extreme stress (e.g., topology changes, voltage
-    collapse) where no multiplicative input correction can recover accuracy
-  - Local solver finding suboptimal β* during offline calibration, propagating systematic bias into the
-    trained predictor
+  - Neural network extrapolation failure when test conditions lie far outside the
+    training distribution
+  - Under-correction when the ℓ₂ penalty on β is too aggressive relative to true correction
+    magnitude
+  - Fundamental invalidity of the convex skeleton under extreme stress (e.g., topology
+    changes, voltage collapse) where no multiplicative input correction can recover
+    accuracy
+  - Local solver finding suboptimal β* during offline calibration, propagating systematic
+    bias into the trained predictor
 sources:
 - id: ARXIV-2410.18413
   title: AC-Network-Informed DC Optimal Power Flow for Electricity Markets
@@ -207,6 +239,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

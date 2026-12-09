@@ -12,132 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ab391f18d0e9ae5ff52f1e0fc703cf7d60b331336926250930eee163bf670783
-one_sentence_insight: Buckling silicene's honeycomb lattice converts spin-orbit coupling from a feeble
-  second-order process into a strong first-order one, boosting the quantum spin Hall gap fifteen-fold.
-the_trick: Silicene's larger interatomic distance destabilizes the flat honeycomb, causing the lattice
-  to buckle into an sp³-like geometry with bond angle 101.73°. This buckling allows σ and π orbitals to
-  hybridize directly—a process forbidden by symmetry in the planar case—thereby promoting the effective
-  spin-orbit coupling from second-order perturbation theory to a first-order mechanism that opens a 1.55
+one_sentence_insight: Buckling silicene's honeycomb lattice converts spin-orbit coupling
+  from a feeble second-order process into a strong first-order one, boosting the quantum
+  spin Hall gap fifteen-fold.
+the_trick: Silicene's larger interatomic distance destabilizes the flat honeycomb,
+  causing the lattice to buckle into an sp³-like geometry with bond angle 101.73°.
+  This buckling allows σ and π orbitals to hybridize directly—a process forbidden
+  by symmetry in the planar case—thereby promoting the effective spin-orbit coupling
+  from second-order perturbation theory to a first-order mechanism that opens a 1.55
   meV gap at the Dirac points.
-counterfactual: Without buckling, silicene would remain planar and the spin-orbit coupling would enter
-  only as a second-order process, yielding a gap of roughly 0.1 meV—orders of magnitude too small for
-  any realistic observation temperature. The quantum spin Hall regime would be experimentally inaccessible.
+counterfactual: Without buckling, silicene would remain planar and the spin-orbit
+  coupling would enter only as a second-order process, yielding a gap of roughly 0.1
+  meV—orders of magnitude too small for any realistic observation temperature. The
+  quantum spin Hall regime would be experimentally inaccessible.
 enabling_conditions:
-- Silicene's larger Si-Si interatomic distance (2.28 Å) weakens π-π overlaps enough to destabilize the
-  planar honeycomb and drive spontaneous buckling into a low-buckled sp³-like geometry.
-- The buckled geometry (bond angle θ = 101.73°) breaks the σ-π separation symmetry, enabling direct orbital
-  hybridization that amplifies spin-orbit coupling by roughly an order of magnitude.
-- The topological Z₂ invariant remains 1 throughout the adiabatic deformation from planar to buckled geometry,
-  confirming the quantum spin Hall phase survives the structural transition.
-- Silicon compatibility with existing semiconductor fabrication technology makes the material practically
-  relevant for device integration.
+- Silicene's larger Si-Si interatomic distance (2.28 Å) weakens π-π overlaps enough
+  to destabilize the planar honeycomb and drive spontaneous buckling into a low-buckled
+  sp³-like geometry.
+- The buckled geometry (bond angle θ = 101.73°) breaks the σ-π separation symmetry,
+  enabling direct orbital hybridization that amplifies spin-orbit coupling by roughly
+  an order of magnitude.
+- The topological Z₂ invariant remains 1 throughout the adiabatic deformation from
+  planar to buckled geometry, confirming the quantum spin Hall phase survives the
+  structural transition.
+- Silicon compatibility with existing semiconductor fabrication technology makes the
+  material practically relevant for device integration.
 problem_structure:
-  objects: Two-dimensional honeycomb lattice of group-IV atoms (Si or Ge) with spinful electrons occupying
-    σ and π orbitals, described by a tight-binding or DFT band structure on a Brillouin zone torus.
-  unknown: The magnitude of the spin-orbit-induced energy gap at the Dirac points and the topological
-    Z₂ invariant classifying the bulk band insulator.
-  constraints: Time-reversal symmetry must be preserved (no magnetic order). The lattice geometry (planar
-    vs. buckled) dictates whether σ-π orbital hybridization is symmetry-allowed, controlling the perturbative
-    order of spin-orbit coupling. The Z₂ invariant is quantized to 0 or 1 and cannot change continuously.
-  objective: Determine whether a silicon-compatible 2D material hosts a quantum spin Hall phase with a
-    spin-orbit gap large enough for realistic experimental observation, and compute the topological invariant
-    rigorously.
-  regime: Two-dimensional crystalline monolayer at low temperature; low-energy Dirac-point physics near
-    the K point of the hexagonal Brillouin zone; perturbative spin-orbit coupling regime.
-  invariants: The Z₂ topological invariant (quantized to 0 or 1) is preserved under continuous adiabatic
-    deformations of the lattice geometry, including the planar-to-buckled structural transition and moderate
-    hydrostatic strain up to −6%.
+  objects: Two-dimensional honeycomb lattice of group-IV atoms (Si or Ge) with spinful
+    electrons occupying σ and π orbitals, described by a tight-binding or DFT band
+    structure on a Brillouin zone torus.
+  unknown: The magnitude of the spin-orbit-induced energy gap at the Dirac points
+    and the topological Z₂ invariant classifying the bulk band insulator.
+  constraints: Time-reversal symmetry must be preserved (no magnetic order). The lattice
+    geometry (planar vs. buckled) dictates whether σ-π orbital hybridization is symmetry-allowed,
+    controlling the perturbative order of spin-orbit coupling. The Z₂ invariant is
+    quantized to 0 or 1 and cannot change continuously.
+  objective: Determine whether a silicon-compatible 2D material hosts a quantum spin
+    Hall phase with a spin-orbit gap large enough for realistic experimental observation,
+    and compute the topological invariant rigorously.
+  regime: Two-dimensional crystalline monolayer at low temperature; low-energy Dirac-point
+    physics near the K point of the hexagonal Brillouin zone; perturbative spin-orbit
+    coupling regime.
+  invariants: The Z₂ topological invariant (quantized to 0 or 1) is preserved under
+    continuous adiabatic deformations of the lattice geometry, including the planar-to-buckled
+    structural transition and moderate hydrostatic strain up to −6%.
 failed_attempts:
 - approach: Second-order spin-orbit coupling in flat (planar) graphene
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: In flat graphene, σ and π orbitals are decoupled by symmetry, so spin-orbit coupling
-    enters only as a second-order perturbative process proportional to ξ ≈ 2ξ₀²|Δ_ε|/(9V_{spσ}²), yielding
-    a Dirac-point gap of merely ~0.1 meV—orders of magnitude too small for any realistic observation temperature.
+  why_it_failed: In flat graphene, σ and π orbitals are decoupled by symmetry, so
+    spin-orbit coupling enters only as a second-order perturbative process proportional
+    to ξ ≈ 2ξ₀²|Δ_ε|/(9V_{spσ}²), yielding a Dirac-point gap of merely ~0.1 meV—orders
+    of magnitude too small for any realistic observation temperature.
   span: s:007
 - approach: HgTe/CdTe semiconductor quantum wells
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The only experimentally demonstrated quantum spin Hall system at the time relied on exotic
-    III-V semiconductor growth in HgTe/CdTe quantum wells, which are fundamentally incompatible with silicon-based
-    electronics and cannot be integrated into standard semiconductor fabrication pipelines.
+  why_it_failed: The only experimentally demonstrated quantum spin Hall system at
+    the time relied on exotic III-V semiconductor growth in HgTe/CdTe quantum wells,
+    which are fundamentally incompatible with silicon-based electronics and cannot
+    be integrated into standard semiconductor fabrication pipelines.
   span: s:003
 - approach: Ignoring buckling in group-IV honeycomb lattices
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No prior work considered whether a group-IV element like silicon, which naturally adopts
-    a low-buckled rather than planar honeycomb structure, could provide a dramatically enhanced spin-orbit
-    gap through direct σ-π orbital hybridization enabled by the buckled geometry.
+  why_it_failed: No prior work considered whether a group-IV element like silicon,
+    which naturally adopts a low-buckled rather than planar honeycomb structure, could
+    provide a dramatically enhanced spin-orbit gap through direct σ-π orbital hybridization
+    enabled by the buckled geometry.
   span: s:005
 operator_interface:
   requires:
-  - A discrete lattice system whose equilibrium geometry is a symmetry-broken deformation of a high-symmetry
-    reference configuration
-  - A topological invariant (e.g., Z_2) that remains well-defined and computable along the continuous
-    deformation path
-  - A coupling mechanism (e.g., spin-orbit) whose perturbative order changes between the high-symmetry
-    and low-symmetry phases
+  - A discrete lattice system whose equilibrium geometry is a symmetry-broken deformation
+    of a high-symmetry reference configuration
+  - A topological invariant (e.g., Z_2) that remains well-defined and computable along
+    the continuous deformation path
+  - A coupling mechanism (e.g., spin-orbit) whose perturbative order changes between
+    the high-symmetry and low-symmetry phases
   produces:
-  - A gapped topological phase with a coupling-strength gap enhanced by at least one order of magnitude
-    relative to the high-symmetry reference
-  - A confirmed nontrivial topological invariant (Z_2 = 1) validated over the full deformation path
+  - A gapped topological phase with a coupling-strength gap enhanced by at least one
+    order of magnitude relative to the high-symmetry reference
+  - A confirmed nontrivial topological invariant (Z_2 = 1) validated over the full
+    deformation path
   conflicts_with:
-  - Deformation beyond a critical strain amplitude that closes the bulk gap and destroys the topological
-    invariant
-  - Systems where the high-symmetry and low-symmetry phases are separated by a topological phase transition
-    (invariant changes sign along the path)
+  - Deformation beyond a critical strain amplitude that closes the bulk gap and destroys
+    the topological invariant
+  - Systems where the high-symmetry and low-symmetry phases are separated by a topological
+    phase transition (invariant changes sign along the path)
 operator_card:
   operator_class: symmetry_annihilation
-  abstract_form: 'A continuous symmetry-breaking structural deformation is applied to a high-symmetry
-    lattice, converting a second-order perturbative coupling into a first-order process by enabling direct
-    orbital hybridization, while a topological invariant is tracked along the deformation path to confirm
-    phase continuity.
+  abstract_form: 'A continuous symmetry-breaking structural deformation is applied
+    to a high-symmetry lattice, converting a second-order perturbative coupling into
+    a first-order process by enabling direct orbital hybridization, while a topological
+    invariant is tracked along the deformation path to confirm phase continuity.
 
     '
-  before_state: 'A discrete lattice in a high-symmetry (planar) configuration where two orbital sectors
-    are decoupled by symmetry, yielding only a second-order effective coupling whose magnitude is suppressed
-    by the square of a small perturbative parameter.
+  before_state: 'A discrete lattice in a high-symmetry (planar) configuration where
+    two orbital sectors are decoupled by symmetry, yielding only a second-order effective
+    coupling whose magnitude is suppressed by the square of a small perturbative parameter.
 
     '
-  obstacle: 'The symmetry-enforced decoupling between orbital sectors restricts the effective interaction
-    to second-order perturbation theory, producing a gap orders of magnitude too small for any practical
-    observation regime.
+  obstacle: 'The symmetry-enforced decoupling between orbital sectors restricts the
+    effective interaction to second-order perturbation theory, producing a gap orders
+    of magnitude too small for any practical observation regime.
 
     '
-  transformation: 'Adiabatically deform the lattice from the high-symmetry configuration to its stable
-    low-symmetry (buckled) equilibrium, breaking the orbital-sector decoupling symmetry and enabling direct
-    first-order hybridization; track the topological invariant over the full continuous deformation path
-    to verify that the nontrivial phase survives.
+  transformation: 'Adiabatically deform the lattice from the high-symmetry configuration
+    to its stable low-symmetry (buckled) equilibrium, breaking the orbital-sector
+    decoupling symmetry and enabling direct first-order hybridization; track the topological
+    invariant over the full continuous deformation path to verify that the nontrivial
+    phase survives.
 
     '
-  invariant_exploited: 'A Z_2 topological invariant that remains constant (= 1) along the entire adiabatic
-    deformation path, guaranteeing that the topological phase is preserved despite the structural transition;
-    additionally, the group-theoretic orthogonality between formerly decoupled orbital sectors is exactly
-    annihilated by the symmetry-breaking deformation, allowing the coupling to enter at first order with
-    zero signal loss.
+  invariant_exploited: 'A Z_2 topological invariant that remains constant (= 1) along
+    the entire adiabatic deformation path, guaranteeing that the topological phase
+    is preserved despite the structural transition; additionally, the group-theoretic
+    orthogonality between formerly decoupled orbital sectors is exactly annihilated
+    by the symmetry-breaking deformation, allowing the coupling to enter at first
+    order with zero signal loss.
 
     '
-  cost_paid: 'Full first-principles self-consistent relativistic DFT computation over the entire Brillouin
-    zone at multiple deformation steps; the topological invariant must be evaluated on a discretized torus
-    of the Brillouin zone, requiring dense k-point sampling and Wannier-function or parity-eigenvalue
-    post-processing.
+  cost_paid: 'Full first-principles self-consistent relativistic DFT computation over
+    the entire Brillouin zone at multiple deformation steps; the topological invariant
+    must be evaluated on a discretized torus of the Brillouin zone, requiring dense
+    k-point sampling and Wannier-function or parity-eigenvalue post-processing.
 
     '
   preconditions:
-  - The high-symmetry configuration must be a saddle point (not a true minimum) of the total-energy surface,
-    so that a lower-symmetry broken-symmetry configuration exists as the true ground state
-  - The coupling mechanism must have a perturbative expansion whose leading order changes between the
-    two symmetries (second-order in the symmetric phase, first-order in the broken phase)
-  - A topological invariant must be definable for the gapped phase and computable from first-principles
-    wavefunctions
+  - The high-symmetry configuration must be a saddle point (not a true minimum) of
+    the total-energy surface, so that a lower-symmetry broken-symmetry configuration
+    exists as the true ground state
+  - The coupling mechanism must have a perturbative expansion whose leading order
+    changes between the two symmetries (second-order in the symmetric phase, first-order
+    in the broken phase)
+  - A topological invariant must be definable for the gapped phase and computable
+    from first-principles wavefunctions
   failure_modes:
-  - Excessive strain beyond a critical threshold closes the bulk gap and destroys the topological invariant,
-    causing a topological phase transition to a trivial insulator or metal
-  - If the high-symmetry configuration is the true energy minimum (not a saddle), no spontaneous symmetry-breaking
-    deformation occurs and the coupling remains second-order
-  - The DFT exchange-correlation functional may systematically underestimate or overestimate the absolute
-    gap magnitude, though the topological invariant and the qualitative order-of-magnitude enhancement
-    are robust
+  - Excessive strain beyond a critical threshold closes the bulk gap and destroys
+    the topological invariant, causing a topological phase transition to a trivial
+    insulator or metal
+  - If the high-symmetry configuration is the true energy minimum (not a saddle),
+    no spontaneous symmetry-breaking deformation occurs and the coupling remains second-order
+  - The DFT exchange-correlation functional may systematically underestimate or overestimate
+    the absolute gap magnitude, though the topological invariant and the qualitative
+    order-of-magnitude enhancement are robust
 sources:
 - id: ARXIV-1104.1290
   title: Quantum Spin Hall Effect in Silicene and Two-Dimensional Germanium
@@ -182,6 +200,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

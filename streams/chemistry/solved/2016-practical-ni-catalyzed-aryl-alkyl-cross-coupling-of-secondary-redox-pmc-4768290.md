@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4768290
 kind: solved_problem
-title: Practical Ni-Catalyzed Aryl–Alkyl Cross-Coupling of Secondary Redox-Active Esters
+title: Practical Ni-Catalyzed Aryl–Alkyl Cross-Coupling of Secondary Redox-Active
+  Esters
 year: 2016
 streams:
 - chemistry
@@ -12,138 +13,158 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: dd2efbcf82a298ecfc9daa03c3f451fe0a9f93252c26d79835f0c79f04ba271f
-one_sentence_insight: Redox-active NHPI esters of cheap carboxylic acids replace unstable alkyl halides
-  as sp³ partners in mild nickel-catalyzed cross-coupling with aryl zinc reagents.
-the_trick: The NHPI ester accepts a single electron from an aryl–Ni(I) species, triggering radical-anion
-  fragmentation that expels the phthalimide anion and CO₂ to release a free secondary alkyl radical. This
-  radical is captured by a Ni(II) intermediate to form a Ni(III) species that undergoes reductive elimination,
-  forging the new sp²–sp³ C–C bond and closing the catalytic cycle without photoactivation or pre-formed
+one_sentence_insight: Redox-active NHPI esters of cheap carboxylic acids replace unstable
+  alkyl halides as sp³ partners in mild nickel-catalyzed cross-coupling with aryl
+  zinc reagents.
+the_trick: The NHPI ester accepts a single electron from an aryl–Ni(I) species, triggering
+  radical-anion fragmentation that expels the phthalimide anion and CO₂ to release
+  a free secondary alkyl radical. This radical is captured by a Ni(II) intermediate
+  to form a Ni(III) species that undergoes reductive elimination, forging the new
+  sp²–sp³ C–C bond and closing the catalytic cycle without photoactivation or pre-formed
   organometallics.
-counterfactual: Without the redox-active NHPI ester, attempted decarboxylative PET arylation on the same
-  secondary acid substrates produced zero arylated product, proving that the specific electronic properties
-  of the ester are the non-negotiable linchpin enabling single-electron reduction and radical release.
+counterfactual: Without the redox-active NHPI ester, attempted decarboxylative PET
+  arylation on the same secondary acid substrates produced zero arylated product,
+  proving that the specific electronic properties of the ester are the non-negotiable
+  linchpin enabling single-electron reduction and radical release.
 enabling_conditions:
-- NHPI (N-hydroxyphthalimide) ester activation of the carboxylic acid to enable single-electron reduction
-- Monometallic Ni(I)/Ni(II)/Ni(III) catalytic cycle operating thermally at 25 °C without photoactivation
-- Aryl zinc reagent (PhZnCl·LiCl, 3 equiv) as transmetalation partner compatible with mild conditions
+- NHPI (N-hydroxyphthalimide) ester activation of the carboxylic acid to enable single-electron
+  reduction
+- Monometallic Ni(I)/Ni(II)/Ni(III) catalytic cycle operating thermally at 25 °C without
+  photoactivation
+- Aryl zinc reagent (PhZnCl·LiCl, 3 equiv) as transmetalation partner compatible with
+  mild conditions
 - Di-t-Bubipy ligand (40 mol%) paired with inexpensive NiCl₂·glyme (20 mol%) pre-catalyst
-- DMF:THF (2:3) mixed solvent system enabling both polar ester reduction and organozinc compatibility
+- DMF:THF (2:3) mixed solvent system enabling both polar ester reduction and organozinc
+  compatibility
 problem_structure:
-  objects: Carboxylic acid feedstocks converted to NHPI redox-active esters (sp³ carbon electrophile equivalents)
-    and aryl zinc reagents (sp² carbon nucleophile equivalents), coupled through a nickel catalyst with
-    a bipyridyl-type ligand.
-  unknown: The optimal combination of ester activation mode, nickel oxidation-state manifold, and ligand
-    environment that enables catalytic turnover from a carboxylic acid derivative to a new sp²–sp³ C–C
-    bond under mild thermal conditions.
-  constraints: The sp³ partner must derive from a carboxylic acid (not a halide or pre-formed organometallic);
-    the catalytic cycle must operate without photoactivation; the nickel pre-catalyst must be inexpensive;
-    the reaction must tolerate heterocycles, silyl ethers, and fluorinated substrates common in drug-like
-    molecules.
-  objective: Maximize yield and substrate scope of decarboxylative sp²–sp³ cross-coupling while minimizing
-    cost, temperature, and functional-group incompatibility.
-  regime: Mild thermal conditions (25 °C), stoichiometric aryl zinc (3 equiv), catalytic nickel (20 mol%),
-    applicable to secondary alkyl systems derived from aliphatic and heterocyclic carboxylic acids at
-    both millimolar and gram scale.
-  invariants: Nickel cycles through oxidation states I → II → III → I (net change zero per turn); one
-    equivalent of ester produces exactly one equivalent of product plus CO₂ and phthalimide byproducts;
-    the alkyl radical intermediate is discrete and stereochemistry-scrambling (racemization observed).
+  objects: Carboxylic acid feedstocks converted to NHPI redox-active esters (sp³ carbon
+    electrophile equivalents) and aryl zinc reagents (sp² carbon nucleophile equivalents),
+    coupled through a nickel catalyst with a bipyridyl-type ligand.
+  unknown: The optimal combination of ester activation mode, nickel oxidation-state
+    manifold, and ligand environment that enables catalytic turnover from a carboxylic
+    acid derivative to a new sp²–sp³ C–C bond under mild thermal conditions.
+  constraints: The sp³ partner must derive from a carboxylic acid (not a halide or
+    pre-formed organometallic); the catalytic cycle must operate without photoactivation;
+    the nickel pre-catalyst must be inexpensive; the reaction must tolerate heterocycles,
+    silyl ethers, and fluorinated substrates common in drug-like molecules.
+  objective: Maximize yield and substrate scope of decarboxylative sp²–sp³ cross-coupling
+    while minimizing cost, temperature, and functional-group incompatibility.
+  regime: Mild thermal conditions (25 °C), stoichiometric aryl zinc (3 equiv), catalytic
+    nickel (20 mol%), applicable to secondary alkyl systems derived from aliphatic
+    and heterocyclic carboxylic acids at both millimolar and gram scale.
+  invariants: Nickel cycles through oxidation states I → II → III → I (net change
+    zero per turn); one equivalent of ester produces exactly one equivalent of product
+    plus CO₂ and phthalimide byproducts; the alkyl radical intermediate is discrete
+    and stereochemistry-scrambling (racemization observed).
 failed_attempts:
-- approach: Ni-catalyzed sp²–sp³ coupling using alkyl halides or organometallic reagents (boron, silicates)
-    via SET-based cycles
+- approach: Ni-catalyzed sp²–sp³ coupling using alkyl halides or organometallic reagents
+    (boron, silicates) via SET-based cycles
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches required pre-functionalized substrates (alkyl halides or organoboron/silicate
-    species) that were often unstable, expensive, or incompatible with sensitive functional groups in
-    complex molecules, limiting their applicability to drug-like scaffolds.
+  why_it_failed: These approaches required pre-functionalized substrates (alkyl halides
+    or organoboron/silicate species) that were often unstable, expensive, or incompatible
+    with sensitive functional groups in complex molecules, limiting their applicability
+    to drug-like scaffolds.
   span: s:003
-- approach: Decarboxylative PET (photoenzymatic/electron-transfer) arylation on simple secondary acid
-    NHPI esters
+- approach: Decarboxylative PET (photoenzymatic/electron-transfer) arylation on simple
+    secondary acid NHPI esters
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Attempted decarboxylative PET arylation on the NHPI ester of 2-ethylhexanoic acid failed
-    completely to deliver any arylated product, demonstrating that the photochemical pathway could not
-    access the desired radical fragmentation manifold under these substrate conditions.
+  why_it_failed: Attempted decarboxylative PET arylation on the NHPI ester of 2-ethylhexanoic
+    acid failed completely to deliver any arylated product, demonstrating that the
+    photochemical pathway could not access the desired radical fragmentation manifold
+    under these substrate conditions.
   span: s:007
 operator_interface:
   requires:
-  - A substrate convertible to a redox-active ester capable of accepting one electron and fragmenting
-    to release a carbon-centered radical
+  - A substrate convertible to a redox-active ester capable of accepting one electron
+    and fragmenting to release a carbon-centered radical
   - A redox-cycling metal center with accessible M(I)/M(II)/M(III) oxidation states
-  - An aryl (or vinyl) organometallic transmetalation partner compatible with the metal center
+  - An aryl (or vinyl) organometallic transmetalation partner compatible with the
+    metal center
   - A bidentate or tridentate auxiliary ligand stabilizing the high-valent metal intermediate
   produces:
-  - A new sp2-sp3 C-C bond from a carboxylic-acid-derived alkyl fragment and an aryl (or vinyl) partner
+  - A new sp2-sp3 C-C bond from a carboxylic-acid-derived alkyl fragment and an aryl
+    (or vinyl) partner
   - A closed catalytic cycle with net-zero change in metal oxidation state
   - CO2 and phthalimide as stoichiometric byproducts
   conflicts_with:
-  - Substrates whose esters cannot undergo radical-anion fragmentation under the chosen conditions (e.g.,
-    esters lacking sufficient N-O bond weakness)
-  - Sterically encumbered radical precursors where radical capture by the metal center is kinetically
-    blocked
-  - Substrates incompatible with the radical intermediate (e.g., those prone to intramolecular HAT or
-    cyclization before capture)
+  - Substrates whose esters cannot undergo radical-anion fragmentation under the chosen
+    conditions (e.g., esters lacking sufficient N-O bond weakness)
+  - Sterically encumbered radical precursors where radical capture by the metal center
+    is kinetically blocked
+  - Substrates incompatible with the radical intermediate (e.g., those prone to intramolecular
+    HAT or cyclization before capture)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A stable, unreactive feedstock molecule is converted into a redox-active ester that
-    accepts a single electron from a low-valent metal center, triggering radical-anion fragmentation and
-    loss of a small-molecule leaving group to generate a discrete radical intermediate; this radical is
-    then captured by a higher-valent metal species, enabling reductive elimination to forge a new bond
-    between two otherwise incompatible fragments.
+  abstract_form: 'A stable, unreactive feedstock molecule is converted into a redox-active
+    ester that accepts a single electron from a low-valent metal center, triggering
+    radical-anion fragmentation and loss of a small-molecule leaving group to generate
+    a discrete radical intermediate; this radical is then captured by a higher-valent
+    metal species, enabling reductive elimination to forge a new bond between two
+    otherwise incompatible fragments.
 
     '
-  before_state: 'Two chemically inert fragments: (A) a carboxylic-acid-derived species that is thermodynamically
-    stable and kinetically unreactive toward direct bond formation, and (B) an aryl organometallic species
-    bearing a transmetalatable bond. No direct reaction pathway exists between them under mild conditions.
+  before_state: 'Two chemically inert fragments: (A) a carboxylic-acid-derived species
+    that is thermodynamically stable and kinetically unreactive toward direct bond
+    formation, and (B) an aryl organometallic species bearing a transmetalatable bond.
+    No direct reaction pathway exists between them under mild conditions.
 
     '
-  obstacle: 'The stable feedstock (A) lacks a low-energy pathway for single-electron acceptance and subsequent
-    fragmentation into a reactive radical under mild thermal conditions. Prior activated ester types either
-    failed to fragment cleanly or required photoactivation, and alternative activation strategies (e.g.,
-    direct decarboxylative pathways) produced no product at all for the target substrate class.
+  obstacle: 'The stable feedstock (A) lacks a low-energy pathway for single-electron
+    acceptance and subsequent fragmentation into a reactive radical under mild thermal
+    conditions. Prior activated ester types either failed to fragment cleanly or required
+    photoactivation, and alternative activation strategies (e.g., direct decarboxylative
+    pathways) produced no product at all for the target substrate class.
 
     '
-  transformation: 'Convert feedstock (A) into a redox-active ester with a weak N-O bond. The aryl-metal(I)
-    complex donates one electron to the ester, generating a radical anion that fragments (releasing an
-    anionic leaving group and CO2) to yield a carbon-centered radical. This radical and the leaving-group
-    anion are simultaneously captured by the resulting metal(II) species to form a metal(III) intermediate,
-    which undergoes reductive elimination to produce the coupled product and regenerate the metal(I) catalyst.
+  transformation: 'Convert feedstock (A) into a redox-active ester with a weak N-O
+    bond. The aryl-metal(I) complex donates one electron to the ester, generating
+    a radical anion that fragments (releasing an anionic leaving group and CO2) to
+    yield a carbon-centered radical. This radical and the leaving-group anion are
+    simultaneously captured by the resulting metal(II) species to form a metal(III)
+    intermediate, which undergoes reductive elimination to produce the coupled product
+    and regenerate the metal(I) catalyst.
 
     '
-  invariant_exploited: 'The redox-active ester is tuned so that its reduction potential matches the reducing
-    power of the aryl-metal(I) species, enabling thermodynamically favorable single-electron transfer.
-    The N-O bond in the ester is weak enough to undergo mesolytic cleavage post-reduction, and the resulting
-    radical is sufficiently long-lived to diffuse and be captured by the metal center before side reactions
-    occur. The metal center''s accessible M(I)/M(II)/M(III) redox ladder closes the catalytic cycle with
-    net-zero oxidation-state change.
+  invariant_exploited: 'The redox-active ester is tuned so that its reduction potential
+    matches the reducing power of the aryl-metal(I) species, enabling thermodynamically
+    favorable single-electron transfer. The N-O bond in the ester is weak enough to
+    undergo mesolytic cleavage post-reduction, and the resulting radical is sufficiently
+    long-lived to diffuse and be captured by the metal center before side reactions
+    occur. The metal center''s accessible M(I)/M(II)/M(III) redox ladder closes the
+    catalytic cycle with net-zero oxidation-state change.
 
     '
-  cost_paid: 'Three equivalents of the aryl organometallic partner are consumed (two equivalents are stoichiometric
-    waste). A stoichiometric amount of the redox-active ester auxiliary (phthalimide-derived) is consumed
-    and released as byproduct. CO2 is extruded as waste. The reaction requires 16 h at 25 °C, which is
-    longer than some alternative couplings.
+  cost_paid: 'Three equivalents of the aryl organometallic partner are consumed (two
+    equivalents are stoichiometric waste). A stoichiometric amount of the redox-active
+    ester auxiliary (phthalimide-derived) is consumed and released as byproduct. CO2
+    is extruded as waste. The reaction requires 16 h at 25 °C, which is longer than
+    some alternative couplings.
 
     '
   preconditions:
-  - The feedstock acid must be convertible to a redox-active ester with an N-O bond weak enough to undergo
-    mesolytic cleavage after single-electron reduction
-  - The metal catalyst must possess at least three accessible oxidation states spanning the range needed
-    for SET, radical capture, and reductive elimination
-  - The aryl organometallic partner must transmetalate efficiently to the metal center under the reaction
-    conditions
-  - The auxiliary ligand must stabilize the high-valent metal intermediate long enough for reductive elimination
-    to outcompete decomposition
+  - The feedstock acid must be convertible to a redox-active ester with an N-O bond
+    weak enough to undergo mesolytic cleavage after single-electron reduction
+  - The metal catalyst must possess at least three accessible oxidation states spanning
+    the range needed for SET, radical capture, and reductive elimination
+  - The aryl organometallic partner must transmetalate efficiently to the metal center
+    under the reaction conditions
+  - The auxiliary ligand must stabilize the high-valent metal intermediate long enough
+    for reductive elimination to outcompete decomposition
   failure_modes:
-  - If the ester's reduction potential is too negative relative to the metal(I) reductant, no SET occurs
-    and no radical is generated
-  - If the radical intermediate is too sterically encumbered, radical capture by the metal center is kinetically
-    suppressed and yields diminish
-  - If the radical undergoes fast intramolecular side reactions (HAT, cyclization) before metal capture,
-    the desired product is not formed
-  - If the metal center lacks a stable high-valent state under the reaction conditions, reductive elimination
-    cannot occur and the cycle stalls
+  - If the ester's reduction potential is too negative relative to the metal(I) reductant,
+    no SET occurs and no radical is generated
+  - If the radical intermediate is too sterically encumbered, radical capture by the
+    metal center is kinetically suppressed and yields diminish
+  - If the radical undergoes fast intramolecular side reactions (HAT, cyclization)
+    before metal capture, the desired product is not formed
+  - If the metal center lacks a stable high-valent state under the reaction conditions,
+    reductive elimination cannot occur and the cycle stalls
 sources:
 - id: PMC-4768290
-  title: Practical Ni-Catalyzed Aryl–Alkyl Cross-Coupling of Secondary Redox-Active Esters
+  title: Practical Ni-Catalyzed Aryl–Alkyl Cross-Coupling of Secondary Redox-Active
+    Esters
   url: https://doi.org/10.1021/jacs.6b00250
 solves:
 - P-practical-ni-catalyzed-aryl-alkyl-cross-coupling-of-seco
@@ -186,6 +207,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

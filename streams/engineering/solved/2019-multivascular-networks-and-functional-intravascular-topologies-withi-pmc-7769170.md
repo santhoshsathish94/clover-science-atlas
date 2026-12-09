@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-7769170
 kind: solved_problem
-title: Multivascular networks and functional intravascular topologies within biocompatible hydrogels
+title: Multivascular networks and functional intravascular topologies within biocompatible
+  hydrogels
 year: 2019
 streams:
 - engineering
@@ -12,134 +13,154 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: bd5532966d0acaef03fbc5ee3243a233e3708fc4745ddce1c003fac89b61af98
-one_sentence_insight: Adding food-grade photoabsorbers like tartrazine to hydrogel pre-polymers confines
-  photopolymerization to intended layers, enabling stereolithographic fabrication of patent, perfusable
-  vascular channels inside monolithic soft gels.
-the_trick: Tartrazine and similar food dyes absorb excess light in the pre-polymer solution, creating
-  a steep Beer-Lambert intensity decay that drops below the gelation threshold before light can reach
-  spaces designed to remain hollow. This dose-dependent delay in photocrosslinking induction confines
-  solidification to the illuminated layer without altering the final storage modulus at saturating exposures,
-  preserving biocompatibility and optical clarity for downstream imaging.
-counterfactual: Without light-attenuating additives, dilute aqueous PEGDA formulations polymerize indiscriminately
-  throughout the entire volume, filling even 1-mm cylindrical channels and making any perfusable multivascular
-  architecture unachievable.
+one_sentence_insight: Adding food-grade photoabsorbers like tartrazine to hydrogel
+  pre-polymers confines photopolymerization to intended layers, enabling stereolithographic
+  fabrication of patent, perfusable vascular channels inside monolithic soft gels.
+the_trick: Tartrazine and similar food dyes absorb excess light in the pre-polymer
+  solution, creating a steep Beer-Lambert intensity decay that drops below the gelation
+  threshold before light can reach spaces designed to remain hollow. This dose-dependent
+  delay in photocrosslinking induction confines solidification to the illuminated
+  layer without altering the final storage modulus at saturating exposures, preserving
+  biocompatibility and optical clarity for downstream imaging.
+counterfactual: Without light-attenuating additives, dilute aqueous PEGDA formulations
+  polymerize indiscriminately throughout the entire volume, filling even 1-mm cylindrical
+  channels and making any perfusable multivascular architecture unachievable.
 enabling_conditions:
-- Biocompatible photoabsorbers with absorbance spectra matching visible wavelengths used for photopolymerization
-- Dose-dependent gelation kinetics that delay crosslinking onset without reducing final storage modulus
-  at saturating exposure
+- Biocompatible photoabsorbers with absorbance spectra matching visible wavelengths
+  used for photopolymerization
+- Dose-dependent gelation kinetics that delay crosslinking onset without reducing
+  final storage modulus at saturating exposure
 - Optically transparent hydrogel pre-polymers permitting projection stereolithography
-- Mathematical topology algorithms guaranteeing non-intersecting multivascular network designs
-- Washout kinetics fast enough to restore optical clarity post-fabrication (70% tartrazine elution within
-  3 hours for small gels)
+- Mathematical topology algorithms guaranteeing non-intersecting multivascular network
+  designs
+- Washout kinetics fast enough to restore optical clarity post-fabrication (70% tartrazine
+  elution within 3 hours for small gels)
 problem_structure:
-  objects: Monolithic hydrogel volumes containing embedded 3D vascular channel networks defined by parametric
-    topological blueprints (helices, Hilbert curves, bicontinuous cubic lattices, torus knots) fabricated
-    via projection stereolithography.
-  unknown: The spatial distribution of photopolymerized versus un-polymerized regions within a single
-    exposure, i.e., the precise light-dose field that solidifies intended material while leaving designed
-    void spaces patent and perfusable.
-  constraints: Vascular channels must remain open (patent) and non-intersecting within a monolithic gel;
-    multivascular networks must be topologically distinct with no direct fluid connections; hydrogel must
-    be biocompatible and optically transparent for post-fabrication imaging; photoabsorbers must not degrade
-    final mechanical or biological properties.
-  objective: Fabricate complex, entangled, perfusable multivascular architectures inside a single monolithic
-    soft gel with controlled intervascular transport regimes (oxygenation, mixing, valve function) validated
-    against physiological benchmarks.
-  regime: Millimeter-to-centimeter scale soft-lithographic fabrication at low Reynolds numbers (Re ≈ 0.002)
-    where viscous forces dominate, with sub-millimeter vessel diameters (150–300 μm) and inter-vessel
-    distances requiring precise optical confinement.
-  invariants: Final storage modulus is invariant to photoabsorber concentration at saturating exposures;
-    multivascular network topology (non-intersection) is preserved by mathematical design constraints;
-    biocompatibility of food-dye additives is maintained through washout.
+  objects: Monolithic hydrogel volumes containing embedded 3D vascular channel networks
+    defined by parametric topological blueprints (helices, Hilbert curves, bicontinuous
+    cubic lattices, torus knots) fabricated via projection stereolithography.
+  unknown: The spatial distribution of photopolymerized versus un-polymerized regions
+    within a single exposure, i.e., the precise light-dose field that solidifies intended
+    material while leaving designed void spaces patent and perfusable.
+  constraints: Vascular channels must remain open (patent) and non-intersecting within
+    a monolithic gel; multivascular networks must be topologically distinct with no
+    direct fluid connections; hydrogel must be biocompatible and optically transparent
+    for post-fabrication imaging; photoabsorbers must not degrade final mechanical
+    or biological properties.
+  objective: Fabricate complex, entangled, perfusable multivascular architectures
+    inside a single monolithic soft gel with controlled intervascular transport regimes
+    (oxygenation, mixing, valve function) validated against physiological benchmarks.
+  regime: Millimeter-to-centimeter scale soft-lithographic fabrication at low Reynolds
+    numbers (Re ≈ 0.002) where viscous forces dominate, with sub-millimeter vessel
+    diameters (150–300 μm) and inter-vessel distances requiring precise optical confinement.
+  invariants: Final storage modulus is invariant to photoabsorber concentration at
+    saturating exposures; multivascular network topology (non-intersection) is preserved
+    by mathematical design constraints; biocompatibility of food-dye additives is
+    maintained through washout.
 failed_attempts:
 - approach: Extrusion 3D printing of hydrogel vascular networks
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Extrusion deposits voxels serially, making it too slow for complex vascular geometries
-    requiring millions of voxels per time step, and cannot achieve the parallelization needed for intricate
-    multivascular topologies.
+  why_it_failed: Extrusion deposits voxels serially, making it too slow for complex
+    vascular geometries requiring millions of voxels per time step, and cannot achieve
+    the parallelization needed for intricate multivascular topologies.
   span: s:004
 - approach: Photocrosslinking stereolithography without photoabsorbers in dilute hydrogels
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Low mass fractions of crosslinkable groups in dilute aqueous pre-hydrogel solutions demand
-    longer polymerization times, causing light to penetrate beyond intended layers and solidify void spaces
-    meant to remain hollow, making even a single 1-mm cylindrical channel unrealizable.
+  why_it_failed: Low mass fractions of crosslinkable groups in dilute aqueous pre-hydrogel
+    solutions demand longer polymerization times, causing light to penetrate beyond
+    intended layers and solidify void spaces meant to remain hollow, making even a
+    single 1-mm cylindrical channel unrealizable.
   span: s:005
 - approach: Prior methods lacking biocompatible photoabsorbers for light confinement
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No suitable biocompatible photoabsorbers existed that could confine polymerization to
-    desired layers without interfering with final material properties or cell viability, leaving a critical
-    materials gap for stereolithographic vascular fabrication.
+  why_it_failed: No suitable biocompatible photoabsorbers existed that could confine
+    polymerization to desired layers without interfering with final material properties
+    or cell viability, leaving a critical materials gap for stereolithographic vascular
+    fabrication.
   span: s:007
 operator_interface:
   requires:
-  - A volumetric domain where a spatially selective threshold response must be confined to sub-regions
-  - A tunable attenuating agent whose absorption coefficient can be independently calibrated against the
-    actuation threshold
-  - A mathematical topology constraint ensuring sub-regions remain non-intersecting in the embedding space
+  - A volumetric domain where a spatially selective threshold response must be confined
+    to sub-regions
+  - A tunable attenuating agent whose absorption coefficient can be independently
+    calibrated against the actuation threshold
+  - A mathematical topology constraint ensuring sub-regions remain non-intersecting
+    in the embedding space
   produces:
-  - A monolithic solid containing patent (open) internal channels of arbitrary 3D topology, fabricated
-    in a single parallel exposure
-  - '{''Dose-dependent spatial selectivity'': ''sub-threshold regions remain unactuated while supra-threshold
-    regions fully actuate''}'
+  - A monolithic solid containing patent (open) internal channels of arbitrary 3D
+    topology, fabricated in a single parallel exposure
+  - '{''Dose-dependent spatial selectivity'': ''sub-threshold regions remain unactuated
+    while supra-threshold regions fully actuate''}'
   conflicts_with:
-  - Opaque or highly scattering host media where Beer-Lambert attenuation is dominated by scattering rather
-    than absorption
-  - Geometries requiring direct inter-channel fluidic connections (topology constraint violated)
-  - Attenuating agents that chemically degrade under the actuation stimulus, shifting the threshold mid-process
+  - Opaque or highly scattering host media where Beer-Lambert attenuation is dominated
+    by scattering rather than absorption
+  - Geometries requiring direct inter-channel fluidic connections (topology constraint
+    violated)
+  - Attenuating agents that chemically degrade under the actuation stimulus, shifting
+    the threshold mid-process
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Introduce a spatially uniform attenuating agent into a volumetric actuation medium so
-    that exponential decay of stimulus intensity confines the actuated region to a desired sub-domain,
-    leaving adjacent sub-domains below threshold and thus patent.
+  abstract_form: 'Introduce a spatially uniform attenuating agent into a volumetric
+    actuation medium so that exponential decay of stimulus intensity confines the
+    actuated region to a desired sub-domain, leaving adjacent sub-domains below threshold
+    and thus patent.
 
     '
-  before_state: 'A homogeneous actuation medium (pre-polymer solution) in which stimulus (light) penetrates
-    uniformly, causing actuation (polymerization) throughout the entire volume including regions intended
-    to remain void.
+  before_state: 'A homogeneous actuation medium (pre-polymer solution) in which stimulus
+    (light) penetrates uniformly, causing actuation (polymerization) throughout the
+    entire volume including regions intended to remain void.
 
     '
-  obstacle: 'Dilute actuation medium requires prolonged or high-intensity exposure to achieve sufficient
-    actuation density, causing stimulus to penetrate beyond the intended actuation boundary and indiscriminately
-    solidify void sub-regions—making patent internal channels impossible to fabricate by parallel exposure.
+  obstacle: 'Dilute actuation medium requires prolonged or high-intensity exposure
+    to achieve sufficient actuation density, causing stimulus to penetrate beyond
+    the intended actuation boundary and indiscriminately solidify void sub-regions—making
+    patent internal channels impossible to fabricate by parallel exposure.
 
     '
-  transformation: 'Add a calibrated-concentration attenuating agent to the medium so that stimulus intensity
-    decays exponentially with depth (Beer-Lambert law: I(z) = I₀ · exp(−α·c·z)). Tune concentration c
-    so that intensity at the boundary of void sub-regions falls below the actuation threshold, confining
-    actuation to desired layers while preserving void geometry.
+  transformation: 'Add a calibrated-concentration attenuating agent to the medium
+    so that stimulus intensity decays exponentially with depth (Beer-Lambert law:
+    I(z) = I₀ · exp(−α·c·z)). Tune concentration c so that intensity at the boundary
+    of void sub-regions falls below the actuation threshold, confining actuation to
+    desired layers while preserving void geometry.
 
     '
-  invariant_exploited: 'Exponential attenuation law provides a monotonic, concentration-tunable intensity
-    profile; the actuation threshold is a sharp (or steeply sigmoidal) function of accumulated dose, creating
-    a binary spatial partition at the depth where I(z) crosses threshold.
+  invariant_exploited: 'Exponential attenuation law provides a monotonic, concentration-tunable
+    intensity profile; the actuation threshold is a sharp (or steeply sigmoidal) function
+    of accumulated dose, creating a binary spatial partition at the depth where I(z)
+    crosses threshold.
 
     '
-  cost_paid: 'Attenuating agent must be removable or biocompatible (washout kinetics impose temporal limits
-    on optical clarity); agent may partially degrade under actuation stimulus (free-radical sensitivity),
-    shifting the effective threshold during processing; host medium must remain optically transparent
-    for projection-based parallel fabrication.
+  cost_paid: 'Attenuating agent must be removable or biocompatible (washout kinetics
+    impose temporal limits on optical clarity); agent may partially degrade under
+    actuation stimulus (free-radical sensitivity), shifting the effective threshold
+    during processing; host medium must remain optically transparent for projection-based
+    parallel fabrication.
 
     '
   preconditions:
-  - Host medium must be optically transparent or minimally scattering so that absorption (not scattering)
-    dominates attenuation
-  - Actuation threshold must be well-defined and steep enough to produce a sharp spatial boundary
+  - Host medium must be optically transparent or minimally scattering so that absorption
+    (not scattering) dominates attenuation
+  - Actuation threshold must be well-defined and steep enough to produce a sharp spatial
+    boundary
   - Attenuating agent absorption spectrum must overlap the actuation stimulus wavelength
-  - Void sub-region topology must be non-self-intersecting (or explicitly connected) in the embedding
-    space
+  - Void sub-region topology must be non-self-intersecting (or explicitly connected)
+    in the embedding space
   failure_modes:
-  - Attenuating agent degrades during actuation, causing threshold drift and unintended void fill
-  - Scattering-dominated media break the Beer-Lambert exponential profile, making depth-selective confinement
-    unpredictable
-  - Excessively high attenuating agent concentration prevents actuation even in target regions (over-confinement)
-  - Intersecting void topologies create unintended fluidic connections that collapse separate networks
-    into a single connected topology
+  - Attenuating agent degrades during actuation, causing threshold drift and unintended
+    void fill
+  - Scattering-dominated media break the Beer-Lambert exponential profile, making
+    depth-selective confinement unpredictable
+  - Excessively high attenuating agent concentration prevents actuation even in target
+    regions (over-confinement)
+  - Intersecting void topologies create unintended fluidic connections that collapse
+    separate networks into a single connected topology
 sources:
 - id: PMC-7769170
-  title: Multivascular networks and functional intravascular topologies within biocompatible hydrogels
+  title: Multivascular networks and functional intravascular topologies within biocompatible
+    hydrogels
   url: https://doi.org/10.1126/science.aav9750
 solves:
 - P-multivascular-networks-and-functional-intravascular-topo
@@ -182,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

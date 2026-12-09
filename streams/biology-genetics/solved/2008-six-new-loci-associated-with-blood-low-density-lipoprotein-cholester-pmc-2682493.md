@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-2682493
 kind: solved_problem
-title: Six new loci associated with blood low-density lipoprotein cholesterol, high-density lipoprotein
-  cholesterol or triglycerides in humans
+title: Six new loci associated with blood low-density lipoprotein cholesterol, high-density
+  lipoprotein cholesterol or triglycerides in humans
 year: 2008
 streams:
 - biology-genetics
@@ -13,157 +13,182 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: bd93333d03dfbe28a4d376cf3263a13a9c6edc96db13bb63185c7b5dbab1c39f
-one_sentence_insight: Six previously unknown genomic loci containing common noncoding DNA variants are
-  reproducibly associated with blood LDL cholesterol, HDL cholesterol, or triglyceride levels at genome-wide
-  significance.
-the_trick: A three-stage pipeline—initial genome-wide scan in a modest cohort, a cross-study meta-analysis
-  that pooled ~2.2 million SNPs across 8,816 individuals, and a large targeted replication in up to 18,554
-  independent participants—amassed enough statistical power to push modest per-allele effects past the
-  P < 5 × 10⁻⁸ threshold. Functional follow-up in 60 human liver samples then linked one locus (1p13)
-  to SORT1 transcript levels, providing a molecular anchor for at least one new signal.
-counterfactual: Without the combined meta-analysis and large replication cohorts, the modest per-allele
-  effect sizes (e.g., −0.16 s.d. for the 1p13 LDL locus) would likely have fallen below genome-wide significance
-  in any single small sample, leaving these loci undetected. The inverse relationship between allele frequency
-  and effect size (r = −0.49) means the most impactful loci tend to be the rarest and hardest to power
-  for individually.
+one_sentence_insight: Six previously unknown genomic loci containing common noncoding
+  DNA variants are reproducibly associated with blood LDL cholesterol, HDL cholesterol,
+  or triglyceride levels at genome-wide significance.
+the_trick: A three-stage pipeline—initial genome-wide scan in a modest cohort, a cross-study
+  meta-analysis that pooled ~2.2 million SNPs across 8,816 individuals, and a large
+  targeted replication in up to 18,554 independent participants—amassed enough statistical
+  power to push modest per-allele effects past the P < 5 × 10⁻⁸ threshold. Functional
+  follow-up in 60 human liver samples then linked one locus (1p13) to SORT1 transcript
+  levels, providing a molecular anchor for at least one new signal.
+counterfactual: Without the combined meta-analysis and large replication cohorts,
+  the modest per-allele effect sizes (e.g., −0.16 s.d. for the 1p13 LDL locus) would
+  likely have fallen below genome-wide significance in any single small sample, leaving
+  these loci undetected. The inverse relationship between allele frequency and effect
+  size (r = −0.49) means the most impactful loci tend to be the rarest and hardest
+  to power for individually.
 enabling_conditions:
-- Large independent replication cohorts (up to 18,554 participants) enabling fixed-effects meta-analysis
-  across discovery and replication stages
-- Cross-study meta-analysis pooling three GWAS datasets (DGI, FUSION, SardiNIA) to reach ~2.2 million
-  tested SNPs in 8,816 individuals
-- Rigorous genotyping quality control (Hardy-Weinberg equilibrium filtering, call-rate thresholds >90%,
-  error rate <0.7%)
-- Multi-cohort design with independent ancestry-matched samples to avoid winner's-curse inflation
-- Liver transcriptome data from 60 human samples enabling eQTL-style functional follow-up at lead SNPs
+- Large independent replication cohorts (up to 18,554 participants) enabling fixed-effects
+  meta-analysis across discovery and replication stages
+- Cross-study meta-analysis pooling three GWAS datasets (DGI, FUSION, SardiNIA) to
+  reach ~2.2 million tested SNPs in 8,816 individuals
+- Rigorous genotyping quality control (Hardy-Weinberg equilibrium filtering, call-rate
+  thresholds >90%, error rate <0.7%)
+- Multi-cohort design with independent ancestry-matched samples to avoid winner's-curse
+  inflation
+- Liver transcriptome data from 60 human samples enabling eQTL-style functional follow-up
+  at lead SNPs
 problem_structure:
-  objects: Common single-nucleotide polymorphisms (SNPs) genotyped across the human genome, each associated
-    with quantitative blood-lipid traits (LDL cholesterol, HDL cholesterol, triglycerides) measured in
-    standard deviation units per minor allele copy.
-  unknown: Which genomic loci harbor common variants that reproducibly shift lipid-trait means, the per-allele
-    effect sizes in s.d. units, and—where possible—the causal gene and molecular mechanism at each locus.
-  constraints: Genome-wide significance threshold P < 5 × 10⁻⁸ must be met; all discovery and replication
-    samples are of self-reported European ancestry; each candidate SNP is noncoding so causal variants
-    and genes are not directly observable; Hardy-Weinberg equilibrium and call-rate filters exclude low-quality
-    markers.
-  objective: Identify new loci whose minor-allele dosage produces a statistically significant, reproducible
-    shift in at least one lipid trait, quantify the per-allele effect size, and—where feasible—link the
-    locus to a candidate causal gene via expression data.
-  regime: Finite-sample regime with modest per-allele effects (0.05–0.16 s.d.) requiring thousands of
-    participants to achieve genome-wide significance; discovery cohorts of ~2,758 individuals are underpowered
-    alone, necessitating meta-analysis and replication totaling ~30,000 participants.
-  invariants: Allele frequencies and effect sizes are stable across independent European-ancestry cohorts;
-    an inverse correlation (r = −0.49, P = 0.01) between minor-allele frequency and absolute effect size
-    holds across 23 associations, consistent with evolutionary constraint on large-effect alleles.
+  objects: Common single-nucleotide polymorphisms (SNPs) genotyped across the human
+    genome, each associated with quantitative blood-lipid traits (LDL cholesterol,
+    HDL cholesterol, triglycerides) measured in standard deviation units per minor
+    allele copy.
+  unknown: Which genomic loci harbor common variants that reproducibly shift lipid-trait
+    means, the per-allele effect sizes in s.d. units, and—where possible—the causal
+    gene and molecular mechanism at each locus.
+  constraints: Genome-wide significance threshold P < 5 × 10⁻⁸ must be met; all discovery
+    and replication samples are of self-reported European ancestry; each candidate
+    SNP is noncoding so causal variants and genes are not directly observable; Hardy-Weinberg
+    equilibrium and call-rate filters exclude low-quality markers.
+  objective: Identify new loci whose minor-allele dosage produces a statistically
+    significant, reproducible shift in at least one lipid trait, quantify the per-allele
+    effect size, and—where feasible—link the locus to a candidate causal gene via
+    expression data.
+  regime: Finite-sample regime with modest per-allele effects (0.05–0.16 s.d.) requiring
+    thousands of participants to achieve genome-wide significance; discovery cohorts
+    of ~2,758 individuals are underpowered alone, necessitating meta-analysis and
+    replication totaling ~30,000 participants.
+  invariants: Allele frequencies and effect sizes are stable across independent European-ancestry
+    cohorts; an inverse correlation (r = −0.49, P = 0.01) between minor-allele frequency
+    and absolute effect size holds across 23 associations, consistent with evolutionary
+    constraint on large-effect alleles.
 failed_attempts:
 - approach: Single-cohort genome-wide association study (DGI alone, n = 2,758)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The DGI cohort of 2,758 individuals lacked sufficient statistical power to detect loci
-    with modest per-allele effects at genome-wide significance, leaving many true associations below the
-    P < 5 × 10⁻⁸ threshold.
+  why_it_failed: The DGI cohort of 2,758 individuals lacked sufficient statistical
+    power to detect loci with modest per-allele effects at genome-wide significance,
+    leaving many true associations below the P < 5 × 10⁻⁸ threshold.
   span: s:025
 - approach: Prior GWAS evidence for LDLR, HMGCR, and LIPG loci
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Three loci (LDLR, HMGCR, LIPG) had suggestive but not definitive evidence from earlier
-    smaller studies, meaning they could not clear the genome-wide significance bar of P < 5 × 10⁻⁸ in
-    the available sample sizes.
+  why_it_failed: Three loci (LDLR, HMGCR, LIPG) had suggestive but not definitive
+    evidence from earlier smaller studies, meaning they could not clear the genome-wide
+    significance bar of P < 5 × 10⁻⁸ in the available sample sizes.
   span: s:004
 - approach: Functional annotation of noncoding associated SNPs to causal genes
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Each of the six newly identified associated SNPs is noncoding, making it unclear what
-    the causal variants or even the causal genes are; at five of six new loci, lipid-associated SNPs showed
-    no effect on expression of local genes in 60 human liver samples (P > 0.05), leaving the molecular
-    mechanism unidentified.
+  why_it_failed: Each of the six newly identified associated SNPs is noncoding, making
+    it unclear what the causal variants or even the causal genes are; at five of six
+    new loci, lipid-associated SNPs showed no effect on expression of local genes
+    in 60 human liver samples (P > 0.05), leaving the molecular mechanism unidentified.
   span: s:017
 operator_interface:
   requires:
-  - A discovery cohort with genome-wide variant density sufficient to nominate candidate loci above a
-    lenient threshold
-  - At least one independent replication cohort sharing phenotype measurement scale but disjoint in genotype
-  - A fixed-effects meta-analysis framework assuming homogeneous per-allele effect direction and magnitude
-    across cohorts
-  - A functional follow-up tissue or system where local transcript levels can be assayed for conditioning
-    analysis
+  - A discovery cohort with genome-wide variant density sufficient to nominate candidate
+    loci above a lenient threshold
+  - At least one independent replication cohort sharing phenotype measurement scale
+    but disjoint in genotype
+  - A fixed-effects meta-analysis framework assuming homogeneous per-allele effect
+    direction and magnitude across cohorts
+  - A functional follow-up tissue or system where local transcript levels can be assayed
+    for conditioning analysis
   produces:
-  - A set of loci each individually verified at genome-wide significance (P < 5 × 10⁻⁸) via combined discovery-plus-replication
-    evidence
-  - Per-allele effect sizes in standardized units with quantified variance explained per locus
-  - For a subset of loci, a ranked candidate causal gene identified by conditional transcript-level association
+  - A set of loci each individually verified at genome-wide significance (P < 5 ×
+    10⁻⁸) via combined discovery-plus-replication evidence
+  - Per-allele effect sizes in standardized units with quantified variance explained
+    per locus
+  - For a subset of loci, a ranked candidate causal gene identified by conditional
+    transcript-level association
   conflicts_with:
-  - Cohorts with substantially different ancestry or allele-frequency spectra where effect sizes or linkage
-    patterns diverge, breaking the fixed-effects homogeneity assumption
-  - Loci whose causal variants act through long-range regulatory elements far from the associated SNP,
-    where local conditioning analysis cannot resolve the causal gene
+  - Cohorts with substantially different ancestry or allele-frequency spectra where
+    effect sizes or linkage patterns diverge, breaking the fixed-effects homogeneity
+    assumption
+  - Loci whose causal variants act through long-range regulatory elements far from
+    the associated SNP, where local conditioning analysis cannot resolve the causal
+    gene
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a high-dimensional hypothesis-testing problem into a low-power discovery stage
-    that generates candidate signals above a lenient threshold, a meta-analytic aggregation stage that
-    pools evidence across independent samples to boost effective power, and a targeted replication stage
-    that filters false positives by re-testing only the nominated candidates in fresh independent data,
-    thereby decomposing an intractable single-stage detection problem into three tractable stages with
-    complementary error profiles.
+  abstract_form: 'Partition a high-dimensional hypothesis-testing problem into a low-power
+    discovery stage that generates candidate signals above a lenient threshold, a
+    meta-analytic aggregation stage that pools evidence across independent samples
+    to boost effective power, and a targeted replication stage that filters false
+    positives by re-testing only the nominated candidates in fresh independent data,
+    thereby decomposing an intractable single-stage detection problem into three tractable
+    stages with complementary error profiles.
 
     '
-  before_state: 'A large hypothesis space (millions of candidate markers) tested against a quantitative
-    phenotype in a single sample of limited size, where true signals with modest per-unit effect fall
-    below the significance threshold due to insufficient statistical power, and where no independent data
-    exist to distinguish true from spurious associations.
+  before_state: 'A large hypothesis space (millions of candidate markers) tested against
+    a quantitative phenotype in a single sample of limited size, where true signals
+    with modest per-unit effect fall below the significance threshold due to insufficient
+    statistical power, and where no independent data exist to distinguish true from
+    spurious associations.
 
     '
-  obstacle: 'The per-sample statistical power to detect modest-effect signals scales with sample size,
-    so any single cohort of feasible size leaves a large fraction of true signals below the genome-wide
-    significance bar; simultaneously, relaxing the threshold to capture these signals inflates the false-positive
-    rate, creating a power-versus-false-discovery tradeoff that cannot be resolved within a single dataset.
+  obstacle: 'The per-sample statistical power to detect modest-effect signals scales
+    with sample size, so any single cohort of feasible size leaves a large fraction
+    of true signals below the genome-wide significance bar; simultaneously, relaxing
+    the threshold to capture these signals inflates the false-positive rate, creating
+    a power-versus-false-discovery tradeoff that cannot be resolved within a single
+    dataset.
 
     '
-  transformation: '(1) Run a discovery scan at a lenient threshold to nominate a candidate set. (2) Pool
-    discovery results with additional independent datasets via fixed-effects variance-weighted meta-analysis,
-    increasing effective sample size and thus power. (3) Genotype only the nominated candidates in a large
-    independent replication cohort and combine evidence across all stages, applying a strict genome-wide
-    threshold to the combined result. Optionally, (4) apply a conditioning analysis in a functional tissue
-    to rank candidate causal elements within each confirmed locus by testing whether the associated marker
-    remains significant after conditioning on neighboring molecular phenotypes.
+  transformation: '(1) Run a discovery scan at a lenient threshold to nominate a candidate
+    set. (2) Pool discovery results with additional independent datasets via fixed-effects
+    variance-weighted meta-analysis, increasing effective sample size and thus power.
+    (3) Genotype only the nominated candidates in a large independent replication
+    cohort and combine evidence across all stages, applying a strict genome-wide threshold
+    to the combined result. Optionally, (4) apply a conditioning analysis in a functional
+    tissue to rank candidate causal elements within each confirmed locus by testing
+    whether the associated marker remains significant after conditioning on neighboring
+    molecular phenotypes.
 
     '
-  invariant_exploited: 'Independence of genotype across cohorts ensures that false-positive signals in
-    the discovery stage are uncorrelated with genotypes in the replication stage, so the probability of
-    a spurious signal surviving both stages is the product of two small probabilities (multiplicative
-    error suppression). The inverse relationship between allele frequency and effect size (r ≈ −0.49)
-    provides a prior that true loci tend to have modest per-allele effects, justifying the multi-stage
-    design over a single ultra-conservative threshold.
+  invariant_exploited: 'Independence of genotype across cohorts ensures that false-positive
+    signals in the discovery stage are uncorrelated with genotypes in the replication
+    stage, so the probability of a spurious signal surviving both stages is the product
+    of two small probabilities (multiplicative error suppression). The inverse relationship
+    between allele frequency and effect size (r ≈ −0.49) provides a prior that true
+    loci tend to have modest per-allele effects, justifying the multi-stage design
+    over a single ultra-conservative threshold.
 
     '
-  cost_paid: 'Requires access to multiple independent cohorts with overlapping phenotype measurements,
-    multiplying the experimental and genotyping cost by the number of cohorts. The meta-analytic aggregation
-    assumes effect-size homogeneity across cohorts; if cohorts differ in ancestry, environment, or phenotype
-    measurement, the fixed-effects assumption introduces bias. The conditioning analysis for causal-gene
-    identification requires a relevant tissue with sufficient sample size for transcript quantification,
-    which may not be available.
+  cost_paid: 'Requires access to multiple independent cohorts with overlapping phenotype
+    measurements, multiplying the experimental and genotyping cost by the number of
+    cohorts. The meta-analytic aggregation assumes effect-size homogeneity across
+    cohorts; if cohorts differ in ancestry, environment, or phenotype measurement,
+    the fixed-effects assumption introduces bias. The conditioning analysis for causal-gene
+    identification requires a relevant tissue with sufficient sample size for transcript
+    quantification, which may not be available.
 
     '
   preconditions:
-  - A quantitative phenotype measurable consistently across all cohorts on a comparable scale
-  - Genotype data at sufficient marker density in the discovery cohort to capture linkage-disequilibrium
-    signals
-  - At least one fully independent replication cohort with disjoint individuals but overlapping phenotype
-    definition
-  - A significance threshold calibrated to the total number of independent tests (genome-wide) applicable
-    to the combined evidence
+  - A quantitative phenotype measurable consistently across all cohorts on a comparable
+    scale
+  - Genotype data at sufficient marker density in the discovery cohort to capture
+    linkage-disequilibrium signals
+  - At least one fully independent replication cohort with disjoint individuals but
+    overlapping phenotype definition
+  - A significance threshold calibrated to the total number of independent tests (genome-wide)
+    applicable to the combined evidence
   failure_modes:
-  - If all cohorts share a common confounding structure (e.g., population stratification), false positives
-    replicate across stages, defeating the independence assumption
-  - If the true effect size is extremely small relative to sample size, even the combined meta-analysis
-    lacks power, and the locus remains undetected (missing heritability)
-  - If the causal variant is in strong linkage disequilibrium with the tested marker but the marker itself
-    is not causal, the conditioning analysis may incorrectly rank a non-causal gene as causal
-  - Cross-ancestry replication may fail if allele frequencies or linkage-disequilibrium patterns differ
-    substantially between cohorts, as observed when only 2 of 6 loci replicated in a multiethnic sample
+  - If all cohorts share a common confounding structure (e.g., population stratification),
+    false positives replicate across stages, defeating the independence assumption
+  - If the true effect size is extremely small relative to sample size, even the combined
+    meta-analysis lacks power, and the locus remains undetected (missing heritability)
+  - If the causal variant is in strong linkage disequilibrium with the tested marker
+    but the marker itself is not causal, the conditioning analysis may incorrectly
+    rank a non-causal gene as causal
+  - Cross-ancestry replication may fail if allele frequencies or linkage-disequilibrium
+    patterns differ substantially between cohorts, as observed when only 2 of 6 loci
+    replicated in a multiethnic sample
 sources:
 - id: PMC-2682493
-  title: Six new loci associated with blood low-density lipoprotein cholesterol, high-density lipoprotein
-    cholesterol or triglycerides in humans
+  title: Six new loci associated with blood low-density lipoprotein cholesterol, high-density
+    lipoprotein cholesterol or triglycerides in humans
   url: https://doi.org/10.1038/ng.75
 solves:
 - P-six-new-loci-associated-with-blood-low-density-lipoprote
@@ -206,6 +231,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,138 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 80fbaf96173ab9880150d75b7a0c37bde314e416295fe2209c369a3312d65679
-one_sentence_insight: Triangular monolayer WS₂ islands with sulfur-terminated zigzag edges emit room-temperature
-  photoluminescence roughly 25 times stronger at their edges than at their centers.
-the_trick: Direct CVD growth of triangular WS₂ monolayers from ultrathin WO₃ films naturally produces
-  zigzag edges terminated by pure sulfur atoms, which host metallic edge states and localized spin moments.
-  These metallic edge states interact with excitons to dramatically enhance radiative recombination, yielding
-  an edge-to-interior PL intensity ratio of about 25× (880 vs 36 in normalized Raman-referenced intensity).
-counterfactual: Without the specific sulfur-rich zigzag edge chemistry formed during growth—such as in
-  mechanically exfoliated MoS₂ or mechanically scratched WS₂ edges—the PL enhancement drops to roughly
-  three-fold or vanishes entirely, because arbitrary edges lack the metallic edge states and ferromagnetic
-  ordering that drive the exciton enhancement.
+one_sentence_insight: Triangular monolayer WS₂ islands with sulfur-terminated zigzag
+  edges emit room-temperature photoluminescence roughly 25 times stronger at their
+  edges than at their centers.
+the_trick: Direct CVD growth of triangular WS₂ monolayers from ultrathin WO₃ films
+  naturally produces zigzag edges terminated by pure sulfur atoms, which host metallic
+  edge states and localized spin moments. These metallic edge states interact with
+  excitons to dramatically enhance radiative recombination, yielding an edge-to-interior
+  PL intensity ratio of about 25× (880 vs 36 in normalized Raman-referenced intensity).
+counterfactual: Without the specific sulfur-rich zigzag edge chemistry formed during
+  growth—such as in mechanically exfoliated MoS₂ or mechanically scratched WS₂ edges—the
+  PL enhancement drops to roughly three-fold or vanishes entirely, because arbitrary
+  edges lack the metallic edge states and ferromagnetic ordering that drive the exciton
+  enhancement.
 enabling_conditions:
-- Direct CVD sulfurization of ultrathin WO₃ (5–20 Å) on SiO₂/Si at 800 °C under sulfur vapor produces
-  triangular monolayer islands with thermodynamically favored zigzag sulfur-terminated edges
-- Monolayer thickness is required to achieve the direct band gap at the K point (~2.05 eV), which is absent
-  in bilayer or bulk WS₂
-- Sulfur-rich edge chemistry specific to WS₂ (not MoS₂) provides metallic edge states with ferromagnetic
-  stability (0.074 eV per unit cell lower energy)
+- Direct CVD sulfurization of ultrathin WO₃ (5–20 Å) on SiO₂/Si at 800 °C under sulfur
+  vapor produces triangular monolayer islands with thermodynamically favored zigzag
+  sulfur-terminated edges
+- Monolayer thickness is required to achieve the direct band gap at the K point (~2.05
+  eV), which is absent in bilayer or bulk WS₂
+- Sulfur-rich edge chemistry specific to WS₂ (not MoS₂) provides metallic edge states
+  with ferromagnetic stability (0.074 eV per unit cell lower energy)
 problem_structure:
-  objects: Monolayer WS₂ crystalline islands with defined edge geometries (zigzag vs armchair vs mechanical),
-    their excitonic band structure, and spatially resolved photoluminescence and Raman signals.
-  unknown: The spatial distribution and intensity of room-temperature photoluminescence as a function
-    of position relative to island edges, and the electronic mechanism responsible for edge-localized
-    radiative recombination enhancement.
-  constraints: Bulk WS₂ has an indirect band gap (Γ to T) with strong interlayer coupling, forbidding
-    efficient radiative recombination. Only monolayer regions exhibit a direct gap at K. Edge structure
-    must be growth-defined (not mechanically created) to host the required metallic edge states.
-  objective: Demonstrate and quantify room-temperature PL emission from WS₂ monolayers, identify the spatial
-    origin of enhanced emission, and establish the electronic mechanism linking edge structure to exciton
-    radiative recombination.
-  regime: Two-dimensional monolayer limit of a transition metal dichalcogenide, at room temperature, with
-    direct band-gap optics at the K point of the Brillouin zone.
-  invariants: The direct-to-indirect band gap crossover at the monolayer limit is a fundamental property
-    of TMDs. The zigzag edge termination is a thermodynamic consequence of the triangular growth morphology.
-    Raman phonon modes (357 and 419 cm⁻¹) reliably fingerprint monolayer presence.
+  objects: Monolayer WS₂ crystalline islands with defined edge geometries (zigzag
+    vs armchair vs mechanical), their excitonic band structure, and spatially resolved
+    photoluminescence and Raman signals.
+  unknown: The spatial distribution and intensity of room-temperature photoluminescence
+    as a function of position relative to island edges, and the electronic mechanism
+    responsible for edge-localized radiative recombination enhancement.
+  constraints: Bulk WS₂ has an indirect band gap (Γ to T) with strong interlayer coupling,
+    forbidding efficient radiative recombination. Only monolayer regions exhibit a
+    direct gap at K. Edge structure must be growth-defined (not mechanically created)
+    to host the required metallic edge states.
+  objective: Demonstrate and quantify room-temperature PL emission from WS₂ monolayers,
+    identify the spatial origin of enhanced emission, and establish the electronic
+    mechanism linking edge structure to exciton radiative recombination.
+  regime: Two-dimensional monolayer limit of a transition metal dichalcogenide, at
+    room temperature, with direct band-gap optics at the K point of the Brillouin
+    zone.
+  invariants: The direct-to-indirect band gap crossover at the monolayer limit is
+    a fundamental property of TMDs. The zigzag edge termination is a thermodynamic
+    consequence of the triangular growth morphology. Raman phonon modes (357 and 419
+    cm⁻¹) reliably fingerprint monolayer presence.
 failed_attempts:
 - approach: Chemical-route synthesis of WS₂ with structural-only characterization
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior chemical synthesis methods for WS₂ were limited to structural characterization
-    and theoretical band structure calculations, with no optical or photoluminescence measurements ever
-    performed, leaving the direct-gap optical properties of monolayer WS₂ experimentally unverified.
+  why_it_failed: Prior chemical synthesis methods for WS₂ were limited to structural
+    characterization and theoretical band structure calculations, with no optical
+    or photoluminescence measurements ever performed, leaving the direct-gap optical
+    properties of monolayer WS₂ experimentally unverified.
   span: s:003
 - approach: Mechanical exfoliation of MoS₂ monolayers as a proxy for TMD edge PL enhancement
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Mechanically exfoliated MoS₂ monolayers showed only a three-fold PL enhancement attributed
-    to edges, and the authors' own MoS₂ triangular islands exhibited similarly weak PL, indicating that
-    edge effects alone are insufficient and that the specific edge chemistry and electronic structure
-    of WS₂ are critical confounding factors.
+  why_it_failed: Mechanically exfoliated MoS₂ monolayers showed only a three-fold
+    PL enhancement attributed to edges, and the authors' own MoS₂ triangular islands
+    exhibited similarly weak PL, indicating that edge effects alone are insufficient
+    and that the specific edge chemistry and electronic structure of WS₂ are critical
+    confounding factors.
   span: s:008
-- approach: Mechanical scratching to create edges in WS₂ islands for PL enhancement testing
+- approach: Mechanical scratching to create edges in WS₂ islands for PL enhancement
+    testing
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Mechanically scratched edges in WS₂ islands did not exhibit any PL enhancement, demonstrating
-    that the extraordinary edge emission requires the specific thermodynamically stable zigzag sulfur-terminated
-    edge structure formed during growth, not arbitrary edge creation.
+  why_it_failed: Mechanically scratched edges in WS₂ islands did not exhibit any PL
+    enhancement, demonstrating that the extraordinary edge emission requires the specific
+    thermodynamically stable zigzag sulfur-terminated edge structure formed during
+    growth, not arbitrary edge creation.
   span: s:015
 operator_interface:
   requires:
-  - A thin-film system whose bulk phase possesses an indirect gap but whose monolayer limit possesses
-    a direct gap (band inversion with reduced dimensionality)
-  - A growth pathway that thermodynamically selects a specific edge termination (not arbitrary mechanical
-    cutting)
-  - Edge atoms that host metallic or mid-gap electronic states capable of interacting with bound electron-hole
-    pairs
+  - A thin-film system whose bulk phase possesses an indirect gap but whose monolayer
+    limit possesses a direct gap (band inversion with reduced dimensionality)
+  - A growth pathway that thermodynamically selects a specific edge termination (not
+    arbitrary mechanical cutting)
+  - Edge atoms that host metallic or mid-gap electronic states capable of interacting
+    with bound electron-hole pairs
   produces:
-  - Spatially localized enhancement of radiative recombination rate at boundary regions of a 2D direct-gap
-    monolayer, with intensity ratio >10× over the interior
-  - A spectroscopic signature (PL hot-spot) that maps monolayer extent and edge morphology simultaneously
+  - Spatially localized enhancement of radiative recombination rate at boundary regions
+    of a 2D direct-gap monolayer, with intensity ratio >10× over the interior
+  - A spectroscopic signature (PL hot-spot) that maps monolayer extent and edge morphology
+    simultaneously
   conflicts_with:
   - Systems where the monolayer retains an indirect gap (no direct transition to enhance)
-  - Edges created by mechanical scission rather than growth-selected termination (no metallic edge states
-    form)
-  - Chemically dissimilar monolayers whose edge electronic structure lacks mid-gap or metallic states
-    (e.g., armchair-terminated or non-metallic compositions)
+  - Edges created by mechanical scission rather than growth-selected termination (no
+    metallic edge states form)
+  - Chemically dissimilar monolayers whose edge electronic structure lacks mid-gap
+    or metallic states (e.g., armchair-terminated or non-metallic compositions)
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Reducing a layered material to its monolayer limit inverts the band structure from indirect
-    to direct, and simultaneously creating growth-selected boundary terminations that introduce metallic
-    edge states which couple to excitons, yielding a spatially localized enhancement of radiative recombination
-    at edges relative to the interior.
+  abstract_form: 'Reducing a layered material to its monolayer limit inverts the band
+    structure from indirect to direct, and simultaneously creating growth-selected
+    boundary terminations that introduce metallic edge states which couple to excitons,
+    yielding a spatially localized enhancement of radiative recombination at edges
+    relative to the interior.
 
     '
-  before_state: 'A bulk layered material with an indirect band gap (valence maximum and conduction minimum
-    at inequivalent points in the Brillouin zone involving interlayer-coupled states), yielding negligible
-    radiative recombination efficiency.
+  before_state: 'A bulk layered material with an indirect band gap (valence maximum
+    and conduction minimum at inequivalent points in the Brillouin zone involving
+    interlayer-coupled states), yielding negligible radiative recombination efficiency.
 
     '
-  obstacle: 'The indirect band gap suppresses radiative recombination because electron-hole transitions
-    require phonon assistance; reducing thickness alone produces a direct gap but does not by itself guarantee
-    strong room-temperature photoluminescence unless additional many-body or boundary effects amplify
-    the radiative channel.
+  obstacle: 'The indirect band gap suppresses radiative recombination because electron-hole
+    transitions require phonon assistance; reducing thickness alone produces a direct
+    gap but does not by itself guarantee strong room-temperature photoluminescence
+    unless additional many-body or boundary effects amplify the radiative channel.
 
     '
-  transformation: '(1) Constrain the material to a single atomic layer, inverting the band ordering so
-    that the direct transition at a high-symmetry zone boundary becomes the fundamental gap. (2) Grow
-    the monolayer via a thermodynamic pathway that selects a specific edge termination (zigzag, sulfur-terminated)
-    which hosts metallic electronic states with localized spin moments. (3) These edge states interact
-    with excitons, enhancing radiative recombination rate at boundaries by ~25× relative to the interior.
+  transformation: '(1) Constrain the material to a single atomic layer, inverting
+    the band ordering so that the direct transition at a high-symmetry zone boundary
+    becomes the fundamental gap. (2) Grow the monolayer via a thermodynamic pathway
+    that selects a specific edge termination (zigzag, sulfur-terminated) which hosts
+    metallic electronic states with localized spin moments. (3) These edge states
+    interact with excitons, enhancing radiative recombination rate at boundaries by
+    ~25× relative to the interior.
 
     '
-  invariant_exploited: 'The interlayer-coupling-dependent band inversion: reducing dimensionality from
-    bulk to monolayer changes which electronic states participate in the fundamental gap, switching from
-    a momentum-forbidden (indirect) to a momentum-allowed (direct) transition. The growth-selected edge
-    symmetry preserves a specific termination that hosts metallic states, breaking the uniformity assumption
-    of the bulk/interior.
+  invariant_exploited: 'The interlayer-coupling-dependent band inversion: reducing
+    dimensionality from bulk to monolayer changes which electronic states participate
+    in the fundamental gap, switching from a momentum-forbidden (indirect) to a momentum-allowed
+    (direct) transition. The growth-selected edge symmetry preserves a specific termination
+    that hosts metallic states, breaking the uniformity assumption of the bulk/interior.
 
     '
-  cost_paid: 'Requires ultrathin precursor deposition (5–20 Å) and high-temperature sulfurization (800
-    °C), limiting substrate choices and throughput. The enhancement is spatially confined to edge regions
-    (~tens of nm), so total integrated PL gain is bounded by edge length. The mechanism is material-specific
-    (WS₂ zigzag S-edges) and does not generalize to all TMD monolayers (MoS₂ shows only ~3× enhancement
+  cost_paid: 'Requires ultrathin precursor deposition (5–20 Å) and high-temperature
+    sulfurization (800 °C), limiting substrate choices and throughput. The enhancement
+    is spatially confined to edge regions (~tens of nm), so total integrated PL gain
+    is bounded by edge length. The mechanism is material-specific (WS₂ zigzag S-edges)
+    and does not generalize to all TMD monolayers (MoS₂ shows only ~3× enhancement
     under identical conditions).
 
     '
   preconditions:
-  - Material must undergo a direct-to-indirect band gap inversion upon reduction to monolayer thickness
-  - Growth conditions must thermodynamically favor a specific edge termination that hosts metallic or
-    mid-gap electronic states
-  - Exciton binding energy must be large enough to sustain radiative recombination at room temperature
-    (i.e., kT << E_binding)
-  - Spatial resolution of characterization must be sufficient to resolve edge vs. interior PL (sub-micron
-    mapping)
+  - Material must undergo a direct-to-indirect band gap inversion upon reduction to
+    monolayer thickness
+  - Growth conditions must thermodynamically favor a specific edge termination that
+    hosts metallic or mid-gap electronic states
+  - Exciton binding energy must be large enough to sustain radiative recombination
+    at room temperature (i.e., kT << E_binding)
+  - Spatial resolution of characterization must be sufficient to resolve edge vs.
+    interior PL (sub-micron mapping)
   failure_modes:
-  - If the edge termination is armchair or non-metallic (e.g., mechanically cleaved edges), no metallic
-    edge states form and PL enhancement vanishes
-  - If the material does not undergo band inversion at the monolayer limit (remains indirect), no direct-gap
-    PL is available to enhance regardless of edge states
-  - If multilayer regions coexist with monolayer, PL from multilayer regions is quenched, reducing spatial
-    uniformity and complicating device integration
-  - The enhancement is specific to particular edge chemistry; substituting the transition metal or chalcogen
-    without verifying edge electronic structure may eliminate the effect entirely
+  - If the edge termination is armchair or non-metallic (e.g., mechanically cleaved
+    edges), no metallic edge states form and PL enhancement vanishes
+  - If the material does not undergo band inversion at the monolayer limit (remains
+    indirect), no direct-gap PL is available to enhance regardless of edge states
+  - If multilayer regions coexist with monolayer, PL from multilayer regions is quenched,
+    reducing spatial uniformity and complicating device integration
+  - The enhancement is specific to particular edge chemistry; substituting the transition
+    metal or chalcogen without verifying edge electronic structure may eliminate the
+    effect entirely
 sources:
 - id: ARXIV-1208.1325
   title: Extraordinary Room-Temperature Photoluminescence in Triangular WS2 Monolayers
@@ -186,6 +205,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

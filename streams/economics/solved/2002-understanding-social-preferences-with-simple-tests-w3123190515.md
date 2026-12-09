@@ -12,128 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ca4fe42860a35540a303dd0d39cac8428229fed57f69fda4629efc6916e1b7c1
-one_sentence_insight: People are far more motivated to increase total welfare—especially helping the worst-off—than
-  to reduce payoff gaps between themselves and others.
-the_trick: Design 29 games that systematically separate inequality reduction from efficiency gains and
-  from reciprocity motives, so that competing social-preference models make different observable predictions.
-  Embed all candidate models (self-interest, competitive, difference-aversion, social-welfare) as special
-  cases of a single three-parameter utility function, then test in games where those cases diverge.
-counterfactual: Without disentangled game design, inequality reduction and helpful sacrifice remain confounded
-  in every observed departure from self-interest, so difference-aversion models would continue to fit
-  well purely as an artifact of the restricted menu of games rather than reflecting true preferences.
+one_sentence_insight: People are far more motivated to increase total welfare—especially
+  helping the worst-off—than to reduce payoff gaps between themselves and others.
+the_trick: Design 29 games that systematically separate inequality reduction from
+  efficiency gains and from reciprocity motives, so that competing social-preference
+  models make different observable predictions. Embed all candidate models (self-interest,
+  competitive, difference-aversion, social-welfare) as special cases of a single three-parameter
+  utility function, then test in games where those cases diverge.
+counterfactual: Without disentangled game design, inequality reduction and helpful
+  sacrifice remain confounded in every observed departure from self-interest, so difference-aversion
+  models would continue to fit well purely as an artifact of the restricted menu of
+  games rather than reflecting true preferences.
 enabling_conditions:
-- Seven dictator games that isolate distributional preferences by removing strategic interaction and reciprocity
-- Twenty response games that vary whether helping is efficient, inequality-reducing, or both
-- A single three-parameter utility function (rho, sigma, theta) that nests all competing models as special
-  cases
-- Large sample (467 participants, 1697 decisions) enabling statistical discrimination between models
+- Seven dictator games that isolate distributional preferences by removing strategic
+  interaction and reciprocity
+- Twenty response games that vary whether helping is efficient, inequality-reducing,
+  or both
+- A single three-parameter utility function (rho, sigma, theta) that nests all competing
+  models as special cases
+- Large sample (467 participants, 1697 decisions) enabling statistical discrimination
+  between models
 - Use of the strategy method to elicit complete contingent plans across all game variants
 problem_structure:
-  objects: 'Finite strategic games with two players, each offering a menu of payoff allocations (pi_A,
-    pi_B). Games vary along three binary axes: whether helping is efficient (Pareto-improving), whether
-    helping reduces or increases inequality, and whether reciprocity motives are activated by prior moves.'
-  unknown: The true social-preference parameters (rho, sigma, theta) governing each subject's utility,
-    and which model class—self-interest, competitive, difference-aversion, or social-welfare—best explains
-    observed choice distributions across the full game menu.
-  constraints: In standard ultimatum and bargaining games, any departure from self-interest simultaneously
-    reduces inequality and helps the other player, making the two motivations observationally equivalent.
-    Reciprocity motives can masquerade as distributional concern when punishment coincides with inequality
-    reduction. The linear utility form and strategy method impose structural assumptions on elicited preferences.
-  objective: Identify which social-preference model class best predicts observed choices across a maximally
-    varied set of games, by finding games where model predictions diverge and testing which predictions
-    subjects actually follow.
-  regime: Finite-sample experimental regime with 467 participants across 14 sessions in two cities; statistical
-    power sufficient to discriminate between nested model classes at conventional significance levels
-    but not designed for asymptotic identification.
-  invariants: Each subject faces the same set of 29 games with fixed payoff structures; the ordering of
-    model predictions (social-welfare vs. difference-aversion vs. competitive) is invariant to payoff
-    scaling within each game; the confound between inequality reduction and efficiency gains is structurally
-    baked into any game where only two players split a fixed or variable sum.
+  objects: 'Finite strategic games with two players, each offering a menu of payoff
+    allocations (pi_A, pi_B). Games vary along three binary axes: whether helping
+    is efficient (Pareto-improving), whether helping reduces or increases inequality,
+    and whether reciprocity motives are activated by prior moves.'
+  unknown: The true social-preference parameters (rho, sigma, theta) governing each
+    subject's utility, and which model class—self-interest, competitive, difference-aversion,
+    or social-welfare—best explains observed choice distributions across the full
+    game menu.
+  constraints: In standard ultimatum and bargaining games, any departure from self-interest
+    simultaneously reduces inequality and helps the other player, making the two motivations
+    observationally equivalent. Reciprocity motives can masquerade as distributional
+    concern when punishment coincides with inequality reduction. The linear utility
+    form and strategy method impose structural assumptions on elicited preferences.
+  objective: Identify which social-preference model class best predicts observed choices
+    across a maximally varied set of games, by finding games where model predictions
+    diverge and testing which predictions subjects actually follow.
+  regime: Finite-sample experimental regime with 467 participants across 14 sessions
+    in two cities; statistical power sufficient to discriminate between nested model
+    classes at conventional significance levels but not designed for asymptotic identification.
+  invariants: Each subject faces the same set of 29 games with fixed payoff structures;
+    the ordering of model predictions (social-welfare vs. difference-aversion vs.
+    competitive) is invariant to payoff scaling within each game; the confound between
+    inequality reduction and efficiency gains is structurally baked into any game
+    where only two players split a fixed or variable sum.
 failed_attempts:
-- approach: Calibrating difference-aversion models on ultimatum and bargaining games where inequality
-    reduction and efficiency gains are confounded.
+- approach: Calibrating difference-aversion models on ultimatum and bargaining games
+    where inequality reduction and efficiency gains are confounded.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: In ultimatum and bargaining games, any helpful sacrifice also reduces inequality, so
-    difference-aversion predictions coincide with the only observable departures from self-interest; the
-    tight fit reflects the restricted menu of games rather than evidence about true social preferences.
+  why_it_failed: In ultimatum and bargaining games, any helpful sacrifice also reduces
+    inequality, so difference-aversion predictions coincide with the only observable
+    departures from self-interest; the tight fit reflects the restricted menu of games
+    rather than evidence about true social preferences.
   span: s:009
-- approach: Attributing all non-selfish behavior in two-player games to inequality aversion without testing
-    reciprocity as a separate motive.
+- approach: Attributing all non-selfish behavior in two-player games to inequality
+    aversion without testing reciprocity as a separate motive.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Inequality-reducing sacrifices could be attributed to retaliation or reciprocity rather
-    than pure distributional concern, but prior game designs could not separate these two motivations
-    because punishment and inequality reduction were always bundled together.
+  why_it_failed: Inequality-reducing sacrifices could be attributed to retaliation
+    or reciprocity rather than pure distributional concern, but prior game designs
+    could not separate these two motivations because punishment and inequality reduction
+    were always bundled together.
   span: s:009
-- approach: Treating the tight fit of difference-aversion models to existing data as definitive evidence
-    for those models over social-welfare models.
+- approach: Treating the tight fit of difference-aversion models to existing data
+    as definitive evidence for those models over social-welfare models.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The fit may merely reflect the fact that in many games studied, difference-aversion predictions
-    happen to be the only way subjects can depart from self-interest, and to be the same as reciprocity
-    predictions, making the menu of games manifestly misleading for model comparison.
+  why_it_failed: The fit may merely reflect the fact that in many games studied, difference-aversion
+    predictions happen to be the only way subjects can depart from self-interest,
+    and to be the same as reciprocity predictions, making the menu of games manifestly
+    misleading for model comparison.
   span: s:014
 operator_interface:
   requires:
-  - A set of decision environments where candidate models make divergent observable predictions (i.e.,
-    the prediction menu is not degenerate)
+  - A set of decision environments where candidate models make divergent observable
+    predictions (i.e., the prediction menu is not degenerate)
   - A parametric utility family that nests competing hypotheses as special cases
-  - Ability to independently vary efficiency and distributional consequences of each available action
+  - Ability to independently vary efficiency and distributional consequences of each
+    available action
   produces:
-  - A ranked ordering of competing preference models by explanatory power over observed choices
-  - Identified parameter regions (e.g., ρ > σ > 0) that characterize the dominant behavioral type
+  - A ranked ordering of competing preference models by explanatory power over observed
+    choices
+  - Identified parameter regions (e.g., ρ > σ > 0) that characterize the dominant
+    behavioral type
   - Quantified proportion of subjects consistent with each nested model
   conflicts_with:
-  - Environments where all available actions simultaneously reduce inequality and increase efficiency
-    (confounded menu)
-  - Domains requiring explanation of Pareto-damaging behavior without a reciprocity extension
+  - Environments where all available actions simultaneously reduce inequality and
+    increase efficiency (confounded menu)
+  - Domains requiring explanation of Pareto-damaging behavior without a reciprocity
+    extension
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Design a maximally diverse set of decision environments that systematically vary which
-    competing hypotheses predict different observable outcomes, embed all hypotheses as nested special
-    cases of a single parametric model, and identify the dominant hypothesis by comparing fit across the
-    disentangled menu.
+  abstract_form: 'Design a maximally diverse set of decision environments that systematically
+    vary which competing hypotheses predict different observable outcomes, embed all
+    hypotheses as nested special cases of a single parametric model, and identify
+    the dominant hypothesis by comparing fit across the disentangled menu.
 
     '
-  before_state: 'Multiple competing models of an agent''s decision-making all fit existing observational
-    data equally well because the available decision environments confound the predictions of each model—every
-    observable departure from baseline behavior is simultaneously consistent with all hypotheses.
+  before_state: 'Multiple competing models of an agent''s decision-making all fit
+    existing observational data equally well because the available decision environments
+    confound the predictions of each model—every observable departure from baseline
+    behavior is simultaneously consistent with all hypotheses.
 
     '
-  obstacle: 'The prediction menu is degenerate: in the restricted set of available decision environments,
-    the observable consequences of competing hypotheses coincide, making it impossible to discriminate
-    between them regardless of sample size or statistical power.
+  obstacle: 'The prediction menu is degenerate: in the restricted set of available
+    decision environments, the observable consequences of competing hypotheses coincide,
+    making it impossible to discriminate between them regardless of sample size or
+    statistical power.
 
     '
-  transformation: '(1) Construct a wide set of decision environments that orthogonally vary the structural
-    features along which competing models diverge. (2) Embed all competing models as nested parameter
-    regions of a single utility function. (3) Test each model''s predictions in the environments where
-    they diverge. (4) Rank models by explanatory power across the disentangled menu.
+  transformation: '(1) Construct a wide set of decision environments that orthogonally
+    vary the structural features along which competing models diverge. (2) Embed all
+    competing models as nested parameter regions of a single utility function. (3)
+    Test each model''s predictions in the environments where they diverge. (4) Rank
+    models by explanatory power across the disentangled menu.
 
     '
-  invariant_exploited: 'When two hypotheses make identical predictions across all available observations,
-    no amount of data can distinguish them; only by expanding the observation space to include environments
-    where predictions diverge does the identifiability problem become tractable.
+  invariant_exploited: 'When two hypotheses make identical predictions across all
+    available observations, no amount of data can distinguish them; only by expanding
+    the observation space to include environments where predictions diverge does the
+    identifiability problem become tractable.
 
     '
-  cost_paid: 'Requires substantially more decision environments (29 games vs. the 1–2 typically used),
-    larger participant pools (467 participants), and a richer parametric model with more free parameters;
-    some environments may be ecologically unrealistic or costly to implement.
+  cost_paid: 'Requires substantially more decision environments (29 games vs. the
+    1–2 typically used), larger participant pools (467 participants), and a richer
+    parametric model with more free parameters; some environments may be ecologically
+    unrealistic or costly to implement.
 
     '
   preconditions:
-  - Competing hypotheses must be formalizable within a common parametric family (nesting property)
-  - At least two hypotheses must make distinguishable predictions in at least one environment in the expanded
-    menu
-  - Decision environments must be independently constructible with controlled payoff structures
+  - Competing hypotheses must be formalizable within a common parametric family (nesting
+    property)
+  - At least two hypotheses must make distinguishable predictions in at least one
+    environment in the expanded menu
+  - Decision environments must be independently constructible with controlled payoff
+    structures
   failure_modes:
-  - If the expanded menu still fails to include environments where models diverge, the identifiability
-    problem persists
-  - If a dominant hypothesis cannot explain certain observed behaviors (e.g., Pareto-damaging rejections),
-    a complementary mechanism (e.g., reciprocity) must be added
-  - If the parametric family is too restrictive, the true behavioral type may lie outside all nested special
-    cases, leading to misidentification
+  - If the expanded menu still fails to include environments where models diverge,
+    the identifiability problem persists
+  - If a dominant hypothesis cannot explain certain observed behaviors (e.g., Pareto-damaging
+    rejections), a complementary mechanism (e.g., reciprocity) must be added
+  - If the parametric family is too restrictive, the true behavioral type may lie
+    outside all nested special cases, leading to misidentification
 sources:
 - id: W3123190515
   title: Understanding Social Preferences with Simple Tests
@@ -178,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

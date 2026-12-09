@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1808.03975
 kind: solved_problem
-title: Global Existence of Weak Solutions to the Compressible Primitive Equations of Atmospheric Dynamics
-  with Degenerate Viscosities
+title: Global Existence of Weak Solutions to the Compressible Primitive Equations
+  of Atmospheric Dynamics with Degenerate Viscosities
 year: 2018
 streams:
 - earth-climate
@@ -13,159 +13,182 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 2d9fadecf01fd833367c2a1f2ded7a101ffd26bd563d15094e98aa94e8a3e93a
-one_sentence_insight: Global weak solutions to the 3D compressible primitive equations with degenerate
-  viscosities exist by recovering vertical velocity from hydrostatic balance and continuity, then proving
-  compactness via three simultaneous uniform a priori estimates.
-the_trick: Replace the vertical momentum equation with the hydrostatic balance ∂_z P(ρ) = 0, making pressure
-  depth-independent, then recover the vertical velocity w by integrating the horizontal divergence of
-  mass flux from the continuity equation. The Bresch-Desjardins entropy inequality — available because
-  the viscosity coefficients satisfy the structural relation g(ρ) = h'(ρ)ρ − h(ρ) — supplies the critical
-  extra regularity ρ^{1/2} ∈ L^∞(H^1) and ρ^{1/2}∂_z w ∈ L^2 needed to pass to the limit in nonlinear
-  terms involving w.
-counterfactual: Without the Bresch-Desjardins entropy inequality, one loses the critical extra regularity
-  ρ^{1/2} ∈ L^∞(0,T;H^1) and ρ^{1/2}∂_z w ∈ L^2, making it impossible to recover the vertical velocity
-  in the weak limit. The compactness argument collapses because nonlinear terms involving w cannot be
-  controlled.
+one_sentence_insight: Global weak solutions to the 3D compressible primitive equations
+  with degenerate viscosities exist by recovering vertical velocity from hydrostatic
+  balance and continuity, then proving compactness via three simultaneous uniform
+  a priori estimates.
+the_trick: Replace the vertical momentum equation with the hydrostatic balance ∂_z
+  P(ρ) = 0, making pressure depth-independent, then recover the vertical velocity
+  w by integrating the horizontal divergence of mass flux from the continuity equation.
+  The Bresch-Desjardins entropy inequality — available because the viscosity coefficients
+  satisfy the structural relation g(ρ) = h'(ρ)ρ − h(ρ) — supplies the critical extra
+  regularity ρ^{1/2} ∈ L^∞(H^1) and ρ^{1/2}∂_z w ∈ L^2 needed to pass to the limit
+  in nonlinear terms involving w.
+counterfactual: Without the Bresch-Desjardins entropy inequality, one loses the critical
+  extra regularity ρ^{1/2} ∈ L^∞(0,T;H^1) and ρ^{1/2}∂_z w ∈ L^2, making it impossible
+  to recover the vertical velocity in the weak limit. The compactness argument collapses
+  because nonlinear terms involving w cannot be controlled.
 enabling_conditions:
-- Viscosity coefficients satisfy the Bresch-Desjardins structural relation g(ρ) = h'(ρ)ρ − h(ρ) (specifically
-  h(ρ) = ρ, g(ρ) = 0)
-- Domain has product structure Ω_h × (0,1) with periodic horizontal boundaries and no-slip conditions
-  at z=0,1
-- Pressure exponent γ > 1 and initial data satisfy integrability conditions ρ_0^{−1−ϖ}|m_0|^{2+ϖ} ∈ L^1
-  with ϖ > 0
-- Hydrostatic balance ∂_z P(ρ) = 0 makes density depth-independent, enabling explicit recovery of vertical
-  velocity from continuity
+- Viscosity coefficients satisfy the Bresch-Desjardins structural relation g(ρ) =
+  h'(ρ)ρ − h(ρ) (specifically h(ρ) = ρ, g(ρ) = 0)
+- Domain has product structure Ω_h × (0,1) with periodic horizontal boundaries and
+  no-slip conditions at z=0,1
+- Pressure exponent γ > 1 and initial data satisfy integrability conditions ρ_0^{−1−ϖ}|m_0|^{2+ϖ}
+  ∈ L^1 with ϖ > 0
+- Hydrostatic balance ∂_z P(ρ) = 0 makes density depth-independent, enabling explicit
+  recovery of vertical velocity from continuity
 problem_structure:
-  objects: Density field ρ(x,z,t) on a 3D domain Ω = 𝕋² × (0,1), horizontal velocity v(x,z,t), pressure
-    P(ρ) = ρ^γ, and vertically recovered velocity w(x,z,t). Viscosity coefficients h(ρ) and g(ρ) are density-dependent
-    and degenerate (vanish in vacuum).
-  unknown: A global-in-time weak solution (ρ, v, w) satisfying the compressible primitive equations in
-    the distributional sense, with w recovered implicitly from the hydrostatic balance and continuity
-    equation rather than from an independent evolutionary equation.
-  constraints: Hydrostatic balance ∂_z P(ρ) = 0 (no vertical momentum equation). No-slip boundary conditions
-    (∂_z v, w)|_{z=0,1} = (0,0). Periodic horizontal boundaries. Degenerate viscosities vanishing at vacuum.
-    Density-dependent viscosity satisfying the BD structural relation.
-  objective: Prove global existence of weak solutions by constructing a family of ε-regularized approximating
-    problems, establishing three uniform-in-ε a priori estimates (basic energy, Bresch-Desjardins entropy,
-    Mellet-Vasseur bound), and passing to the limit ε → 0 via compactness.
-  regime: Three-dimensional atmospheric dynamics on a periodic horizontal domain with bounded vertical
-    extent, large aspect ratio (horizontal scale ≫ vertical scale), degenerate parabolic regime where
-    viscosities vanish at vacuum.
-  invariants: Total mass ∫ρ dx is conserved. Basic energy inequality bounds kinetic energy ∫ρ|v|², internal
-    energy ∫ρ^γ, and total mass uniformly in time. Bresch-Desjardins entropy provides a secondary conserved/dissipated
-    quantity giving extra regularity on ρ^{1/2}.
+  objects: Density field ρ(x,z,t) on a 3D domain Ω = 𝕋² × (0,1), horizontal velocity
+    v(x,z,t), pressure P(ρ) = ρ^γ, and vertically recovered velocity w(x,z,t). Viscosity
+    coefficients h(ρ) and g(ρ) are density-dependent and degenerate (vanish in vacuum).
+  unknown: A global-in-time weak solution (ρ, v, w) satisfying the compressible primitive
+    equations in the distributional sense, with w recovered implicitly from the hydrostatic
+    balance and continuity equation rather than from an independent evolutionary equation.
+  constraints: Hydrostatic balance ∂_z P(ρ) = 0 (no vertical momentum equation). No-slip
+    boundary conditions (∂_z v, w)|_{z=0,1} = (0,0). Periodic horizontal boundaries.
+    Degenerate viscosities vanishing at vacuum. Density-dependent viscosity satisfying
+    the BD structural relation.
+  objective: Prove global existence of weak solutions by constructing a family of
+    ε-regularized approximating problems, establishing three uniform-in-ε a priori
+    estimates (basic energy, Bresch-Desjardins entropy, Mellet-Vasseur bound), and
+    passing to the limit ε → 0 via compactness.
+  regime: Three-dimensional atmospheric dynamics on a periodic horizontal domain with
+    bounded vertical extent, large aspect ratio (horizontal scale ≫ vertical scale),
+    degenerate parabolic regime where viscosities vanish at vacuum.
+  invariants: Total mass ∫ρ dx is conserved. Basic energy inequality bounds kinetic
+    energy ∫ρ|v|², internal energy ∫ρ^γ, and total mass uniformly in time. Bresch-Desjardins
+    entropy provides a secondary conserved/dissipated quantity giving extra regularity
+    on ρ^{1/2}.
 failed_attempts:
-- approach: Lions-Temam-Wang pressure-coordinate reformulation with constant boundary pressures
+- approach: Lions-Temam-Wang pressure-coordinate reformulation with constant boundary
+    pressures
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Reformulating CPE in pressure coordinates and assuming constant pressures on upper and
-    lower boundaries sidestepped the core difficulty of recovering the vertical velocity w, which has
-    no evolutionary equation and must be reconstructed from density and horizontal velocity via hydrostatic
-    balance and continuity. Constant boundary pressures do not hold in reality where boundary pressures
-    evolve with the flow.
+  why_it_failed: Reformulating CPE in pressure coordinates and assuming constant pressures
+    on upper and lower boundaries sidestepped the core difficulty of recovering the
+    vertical velocity w, which has no evolutionary equation and must be reconstructed
+    from density and horizontal velocity via hydrostatic balance and continuity. Constant
+    boundary pressures do not hold in reality where boundary pressures evolve with
+    the flow.
   span: s:009
-- approach: Two-dimensional results by Gatapov, Kazhikhov, Ersoy, and Ngom in restricted settings
+- approach: Two-dimensional results by Gatapov, Kazhikhov, Ersoy, and Ngom in restricted
+    settings
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior two-dimensional results addressed only restricted settings and did not resolve
-    the three-dimensional existence question. Stability results showing subsequences converge to weak
-    solutions did not resolve the existence question itself.
+  why_it_failed: Prior two-dimensional results addressed only restricted settings
+    and did not resolve the three-dimensional existence question. Stability results
+    showing subsequences converge to weak solutions did not resolve the existence
+    question itself.
   span: s:011
-- approach: Compactness without Bresch-Desjardins entropy (arbitrary density-dependent viscosities)
+- approach: Compactness without Bresch-Desjardins entropy (arbitrary density-dependent
+    viscosities)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Without the BD entropy inequality, one loses the critical extra regularity ρ^{1/2} ∈
-    L^∞(H^1) and ρ^{1/2}∂_z w ∈ L^2, making it impossible to recover the vertical velocity in the weak
-    limit. The vertical velocity is inherently less regular than the horizontal velocity, so without additional
-    structural estimates, compactness arguments fail to pass to the limit in nonlinear terms involving
-    w.
+  why_it_failed: Without the BD entropy inequality, one loses the critical extra regularity
+    ρ^{1/2} ∈ L^∞(H^1) and ρ^{1/2}∂_z w ∈ L^2, making it impossible to recover the
+    vertical velocity in the weak limit. The vertical velocity is inherently less
+    regular than the horizontal velocity, so without additional structural estimates,
+    compactness arguments fail to pass to the limit in nonlinear terms involving w.
   span: s:013
 operator_interface:
   requires:
-  - A constrained system where one variable is algebraically determined by others via a balance law rather
-    than having its own evolutionary equation
-  - A structural relation among coefficient functions enabling a secondary entropy inequality with extra
-    regularity
-  - A product domain with bounded extent in the constrained direction and homogeneous boundary conditions
-    on that boundary
-  - A family of regularized approximating problems parameterized by epsilon with uniform-in-epsilon a
-    priori bounds available
+  - A constrained system where one variable is algebraically determined by others
+    via a balance law rather than having its own evolutionary equation
+  - A structural relation among coefficient functions enabling a secondary entropy
+    inequality with extra regularity
+  - A product domain with bounded extent in the constrained direction and homogeneous
+    boundary conditions on that boundary
+  - A family of regularized approximating problems parameterized by epsilon with uniform-in-epsilon
+    a priori bounds available
   produces:
-  - Global weak existence for the original degenerate system via compactness of the regularized family
-  - Explicit reconstruction formula for the hidden variable as a vertical integral of horizontal divergence
-    of mass flux
-  - Three simultaneous uniform estimates (basic energy, secondary entropy, logarithmic velocity bound)
-    surviving the limit
+  - Global weak existence for the original degenerate system via compactness of the
+    regularized family
+  - Explicit reconstruction formula for the hidden variable as a vertical integral
+    of horizontal divergence of mass flux
+  - Three simultaneous uniform estimates (basic energy, secondary entropy, logarithmic
+    velocity bound) surviving the limit
   conflicts_with:
-  - Coefficient functions violating the structural relation needed for the secondary entropy inequality
+  - Coefficient functions violating the structural relation needed for the secondary
+    entropy inequality
   - Domains lacking a product structure or bounded constrained-direction interval
-  - Boundary conditions that are inhomogeneous or time-varying in the constrained direction without additional
-    compatibility
+  - Boundary conditions that are inhomogeneous or time-varying in the constrained
+    direction without additional compatibility
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a degenerate evolutionary system with a regularized family, recover a hidden
-    variable algebraically from a balance constraint and a conservation law, then establish global weak
-    existence by proving three simultaneous uniform a priori estimates and passing to the limit via compactness.
+  abstract_form: 'Replace a degenerate evolutionary system with a regularized family,
+    recover a hidden variable algebraically from a balance constraint and a conservation
+    law, then establish global weak existence by proving three simultaneous uniform
+    a priori estimates and passing to the limit via compactness.
 
     '
-  before_state: 'A degenerate parabolic system in which one component lacks its own evolutionary equation
-    and must be reconstructed from the remaining components via an algebraic balance constraint and a
-    conservation law; viscosity coefficients vanish in a subset of the state space, destroying uniform
-    parabolicity.
+  before_state: 'A degenerate parabolic system in which one component lacks its own
+    evolutionary equation and must be reconstructed from the remaining components
+    via an algebraic balance constraint and a conservation law; viscosity coefficients
+    vanish in a subset of the state space, destroying uniform parabolicity.
 
     '
-  obstacle: 'The hidden variable has no evolutionary equation and is inherently less regular than the
-    other variables, so standard compactness arguments fail to pass to the limit in nonlinear terms involving
-    it; simultaneously, degenerate coefficients prevent uniform elliptic or parabolic estimates.
+  obstacle: 'The hidden variable has no evolutionary equation and is inherently less
+    regular than the other variables, so standard compactness arguments fail to pass
+    to the limit in nonlinear terms involving it; simultaneously, degenerate coefficients
+    prevent uniform elliptic or parabolic estimates.
 
     '
-  transformation: '(1) Construct a family of strictly parabolic regularizations parameterized by epsilon,
-    ensuring strict positivity and boundedness of the density-like variable. (2) Exploit the algebraic
-    balance constraint to express the hidden variable as an explicit integral of the horizontal divergence
-    of mass flux over the constrained direction. (3) Derive three uniform-in-epsilon a priori estimates:
-    a basic energy bound, a secondary entropy inequality yielding extra regularity for the square root
-    of the density-like variable and the constrained-direction derivative of the hidden variable, and
-    a logarithmic velocity bound. (4) Pass to the limit epsilon to zero using compactness from these estimates,
-    recovering a global weak solution of the original degenerate system.
+  transformation: '(1) Construct a family of strictly parabolic regularizations parameterized
+    by epsilon, ensuring strict positivity and boundedness of the density-like variable.
+    (2) Exploit the algebraic balance constraint to express the hidden variable as
+    an explicit integral of the horizontal divergence of mass flux over the constrained
+    direction. (3) Derive three uniform-in-epsilon a priori estimates: a basic energy
+    bound, a secondary entropy inequality yielding extra regularity for the square
+    root of the density-like variable and the constrained-direction derivative of
+    the hidden variable, and a logarithmic velocity bound. (4) Pass to the limit epsilon
+    to zero using compactness from these estimates, recovering a global weak solution
+    of the original degenerate system.
 
     '
-  invariant_exploited: 'A structural algebraic relation among the coefficient functions (g = h'' * rho
-    - h) that generates a secondary entropy production identity, yielding critical extra regularity (square-root-of-density
-    in H^1 and constrained-direction derivative of the hidden variable in L^2) that is otherwise unavailable;
-    combined with the algebraic balance constraint that makes the hidden variable depth-independent in
-    pressure, enabling its explicit integral recovery.
+  invariant_exploited: 'A structural algebraic relation among the coefficient functions
+    (g = h'' * rho - h) that generates a secondary entropy production identity, yielding
+    critical extra regularity (square-root-of-density in H^1 and constrained-direction
+    derivative of the hidden variable in L^2) that is otherwise unavailable; combined
+    with the algebraic balance constraint that makes the hidden variable depth-independent
+    in pressure, enabling its explicit integral recovery.
 
     '
-  cost_paid: 'Introduction of an epsilon-dependent regularization family requiring passage to the limit;
-    restriction to coefficient functions satisfying the specific structural relation for the secondary
-    entropy; requirement of a product domain with bounded constrained-direction interval and homogeneous
-    boundary conditions; logarithmic velocity bound adds integrability overhead; the recovered hidden
-    variable inherits only weak regularity from the integral formula.
+  cost_paid: 'Introduction of an epsilon-dependent regularization family requiring
+    passage to the limit; restriction to coefficient functions satisfying the specific
+    structural relation for the secondary entropy; requirement of a product domain
+    with bounded constrained-direction interval and homogeneous boundary conditions;
+    logarithmic velocity bound adds integrability overhead; the recovered hidden variable
+    inherits only weak regularity from the integral formula.
 
     '
   preconditions:
-  - The system must possess an algebraic balance constraint that determines one variable implicitly from
-    the others
-  - A conservation law must be available to integrate and explicitly recover the hidden variable
-  - Coefficient functions must satisfy a specific structural relation enabling a secondary entropy inequality
-  - The domain must have a product structure with a bounded interval in the constrained direction
-  - Homogeneous boundary conditions must hold on the constrained-direction boundary for both the hidden
-    variable and the tangential velocity
-  - Initial data must satisfy integrability conditions controlling behavior near the vacuum set
+  - The system must possess an algebraic balance constraint that determines one variable
+    implicitly from the others
+  - A conservation law must be available to integrate and explicitly recover the hidden
+    variable
+  - Coefficient functions must satisfy a specific structural relation enabling a secondary
+    entropy inequality
+  - The domain must have a product structure with a bounded interval in the constrained
+    direction
+  - Homogeneous boundary conditions must hold on the constrained-direction boundary
+    for both the hidden variable and the tangential velocity
+  - Initial data must satisfy integrability conditions controlling behavior near the
+    vacuum set
   failure_modes:
-  - Coefficient functions not satisfying the structural relation for the secondary entropy, causing loss
-    of critical extra regularity for the hidden variable
-  - Domain losing product structure or boundedness in the constrained direction, invalidating the explicit
-    integral recovery formula
-  - Inhomogeneous or incompatible boundary conditions on the constrained-direction boundary
-  - Initial data too singular near vacuum, violating the integrability conditions needed for the energy
-    and entropy bounds
-  - Failure of any one of the three simultaneous uniform estimates, breaking the compactness argument
-    in the nonlinear weak limit
+  - Coefficient functions not satisfying the structural relation for the secondary
+    entropy, causing loss of critical extra regularity for the hidden variable
+  - Domain losing product structure or boundedness in the constrained direction, invalidating
+    the explicit integral recovery formula
+  - Inhomogeneous or incompatible boundary conditions on the constrained-direction
+    boundary
+  - Initial data too singular near vacuum, violating the integrability conditions
+    needed for the energy and entropy bounds
+  - Failure of any one of the three simultaneous uniform estimates, breaking the compactness
+    argument in the nonlinear weak limit
 sources:
 - id: ARXIV-1808.03975
-  title: Global Existence of Weak Solutions to the Compressible Primitive Equations of Atmospheric Dynamics
-    with Degenerate Viscosities
+  title: Global Existence of Weak Solutions to the Compressible Primitive Equations
+    of Atmospheric Dynamics with Degenerate Viscosities
   url: https://arxiv.org/abs/1808.03975
 solves:
 - P-global-existence-of-weak-solutions-to-the-compressible-p
@@ -209,6 +232,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

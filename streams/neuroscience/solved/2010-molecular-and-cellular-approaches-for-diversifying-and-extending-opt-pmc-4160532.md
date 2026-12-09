@@ -12,150 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 79da48ed2308e0288d7efd3d6f4cd8e58b35d51518c618d98dbb0206b80b2e7a
-one_sentence_insight: Appending native ion-channel trafficking motifs (ER export and Golgi export signals)
-  to microbial opsins routes them efficiently to the neuronal plasma membrane, boosting photocurrents
-  roughly twentyfold.
-the_trick: Rather than engineering the opsin's light-sensing retinal pocket or ion-conducting pore, the
-  authors borrowed two short peptide motifs from native mammalian potassium channels—a K-channel ER export
-  signal (FCYENEV) and a Kir2.1-derived trafficking signal (TS)—and appended them to the opsin sequence.
-  These motifs hijack the neuron's own secretory machinery, promoting ER exit and Golgi-to-membrane transport
-  so that far more functional opsin molecules reach the plasma membrane and dendritic processes.
-counterfactual: Without the trafficking motifs, even highly expressed opsins accumulate as globular structures
-  inside the endoplasmic reticulum with poor membrane localization, yielding photocurrents an order of
-  magnitude smaller and requiring substantially more light power to achieve meaningful neuronal inhibition.
+one_sentence_insight: Appending native ion-channel trafficking motifs (ER export and
+  Golgi export signals) to microbial opsins routes them efficiently to the neuronal
+  plasma membrane, boosting photocurrents roughly twentyfold.
+the_trick: Rather than engineering the opsin's light-sensing retinal pocket or ion-conducting
+  pore, the authors borrowed two short peptide motifs from native mammalian potassium
+  channels—a K-channel ER export signal (FCYENEV) and a Kir2.1-derived trafficking
+  signal (TS)—and appended them to the opsin sequence. These motifs hijack the neuron's
+  own secretory machinery, promoting ER exit and Golgi-to-membrane transport so that
+  far more functional opsin molecules reach the plasma membrane and dendritic processes.
+counterfactual: Without the trafficking motifs, even highly expressed opsins accumulate
+  as globular structures inside the endoplasmic reticulum with poor membrane localization,
+  yielding photocurrents an order of magnitude smaller and requiring substantially
+  more light power to achieve meaningful neuronal inhibition.
 enabling_conditions:
-- Microbial opsin must be trafficked through the eukaryotic secretory pathway (ER → Golgi → plasma membrane)
-  when expressed in mammalian neurons.
-- Native mammalian ion channels (e.g., Kir2.1, Kir2.4) possess short, transferable peptide motifs that
-  act as post-ER export and membrane-targeting signals.
-- Whole-cell patch-clamp electrophysiology is available to quantify functional photocurrents at the plasma
-  membrane.
-- Confocal microscopy enables visualization of subcellular opsin localization to diagnose trafficking
-  stalls.
-- Viral delivery (AAV) provides episomal DNA accessible to Cre recombinase for conditional expression
-  schemes.
+- Microbial opsin must be trafficked through the eukaryotic secretory pathway (ER
+  → Golgi → plasma membrane) when expressed in mammalian neurons.
+- Native mammalian ion channels (e.g., Kir2.1, Kir2.4) possess short, transferable
+  peptide motifs that act as post-ER export and membrane-targeting signals.
+- Whole-cell patch-clamp electrophysiology is available to quantify functional photocurrents
+  at the plasma membrane.
+- Confocal microscopy enables visualization of subcellular opsin localization to diagnose
+  trafficking stalls.
+- Viral delivery (AAV) provides episomal DNA accessible to Cre recombinase for conditional
+  expression schemes.
 problem_structure:
-  objects: Microbial opsin proteins (e.g., NpHR, ChR2, bacteriorhodopsin) expressed as recombinant constructs
-    in mammalian neurons, along with short peptide trafficking motifs borrowed from native ion channels.
-  unknown: The optimal combination of intracellular trafficking signals that maximizes functional opsin
-    density at the plasma membrane and the resulting photocurrent magnitude in large metazoan neurons.
-  constraints: Opsins are compact single-chain proteins evolved in small-cell organisms; when expressed
-    in large metazoan neurons they encounter the full eukaryotic secretory pathway and can stall at ER
-    export or Golgi processing checkpoints. The opsin's chromophore-binding and ion-pore domains are fixed;
-    only flanking or appended trafficking motifs can be modified.
-  objective: Maximize functional photocurrent amplitude (picoamperes) and membrane hyperpolarization (millivolts)
-    per opsin-expressing neuron, while extending usable spectral range toward red/far-red wavelengths.
-  regime: Mammalian primary cultured neurons (hippocampal pyramidal neurons at ~14 DIV) and acute brain
-    slices / in vivo adult rodent cortex, where cell volume and process complexity far exceed the microbial
-    opsin's native context.
-  invariants: The opsin's intrinsic photobiophysics (retinal isomerization kinetics, ion selectivity,
-    photocycle timing) remains unchanged; only the number of functional opsins reaching the plasma membrane
-    is modulated by trafficking signals.
+  objects: Microbial opsin proteins (e.g., NpHR, ChR2, bacteriorhodopsin) expressed
+    as recombinant constructs in mammalian neurons, along with short peptide trafficking
+    motifs borrowed from native ion channels.
+  unknown: The optimal combination of intracellular trafficking signals that maximizes
+    functional opsin density at the plasma membrane and the resulting photocurrent
+    magnitude in large metazoan neurons.
+  constraints: Opsins are compact single-chain proteins evolved in small-cell organisms;
+    when expressed in large metazoan neurons they encounter the full eukaryotic secretory
+    pathway and can stall at ER export or Golgi processing checkpoints. The opsin's
+    chromophore-binding and ion-pore domains are fixed; only flanking or appended
+    trafficking motifs can be modified.
+  objective: Maximize functional photocurrent amplitude (picoamperes) and membrane
+    hyperpolarization (millivolts) per opsin-expressing neuron, while extending usable
+    spectral range toward red/far-red wavelengths.
+  regime: Mammalian primary cultured neurons (hippocampal pyramidal neurons at ~14
+    DIV) and acute brain slices / in vivo adult rodent cortex, where cell volume and
+    process complexity far exceed the microbial opsin's native context.
+  invariants: The opsin's intrinsic photobiophysics (retinal isomerization kinetics,
+    ion selectivity, photocycle timing) remains unchanged; only the number of functional
+    opsins reaching the plasma membrane is modulated by trafficking signals.
 failed_attempts:
-- approach: Engineering the opsin chromophore or ion pore to improve photocurrent magnitude
+- approach: Engineering the opsin chromophore or ion pore to improve photocurrent
+    magnitude
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior engineering focused on the opsin's chromophore or ion pore, but the rate-limiting
-    step for functional surface expression was post-translational transport through the secretory pathway,
-    not the opsin's intrinsic photobiophysics.
+  why_it_failed: Prior engineering focused on the opsin's chromophore or ion pore,
+    but the rate-limiting step for functional surface expression was post-translational
+    transport through the secretory pathway, not the opsin's intrinsic photobiophysics.
   span: s:008
-- approach: Wild-type NpHR expression in mammalian hippocampal neurons without trafficking modifications
+- approach: Wild-type NpHR expression in mammalian hippocampal neurons without trafficking
+    modifications
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Wild-type NpHR expressed in hippocampal neurons showed prominent globular ER accumulations
-    and poor membrane localization, severely limiting functional photocurrents at the plasma membrane.
+  why_it_failed: Wild-type NpHR expressed in hippocampal neurons showed prominent
+    globular ER accumulations and poor membrane localization, severely limiting functional
+    photocurrents at the plasma membrane.
   span: s:009
-- approach: Adding only an ER export motif (FCYENEV) without a downstream Golgi/trafficking signal (eNpHR2.0)
+- approach: Adding only an ER export motif (FCYENEV) without a downstream Golgi/trafficking
+    signal (eNpHR2.0)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Confocal imaging of eNpHR2.0-expressing hippocampal neurons revealed persistent intracellular
-    labeling and poor membrane localization despite prior ER export motif addition, indicating that additional
-    post-ER trafficking steps were rate-limiting.
+  why_it_failed: Confocal imaging of eNpHR2.0-expressing hippocampal neurons revealed
+    persistent intracellular labeling and poor membrane localization despite prior
+    ER export motif addition, indicating that additional post-ER trafficking steps
+    were rate-limiting.
   span: s:009
-- approach: Relying solely on cell-type-specific promoters or transgenic lines for targeting specific
-    neuron populations
+- approach: Relying solely on cell-type-specific promoters or transgenic lines for
+    targeting specific neuron populations
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Targeting specific cell types relied entirely on known promoters or transgenic lines,
-    which are unavailable in many organisms or when targeting by anatomical connectivity is desired, leaving
-    no way to achieve topology-based cell-type resolution.
+  why_it_failed: Targeting specific cell types relied entirely on known promoters
+    or transgenic lines, which are unavailable in many organisms or when targeting
+    by anatomical connectivity is desired, leaving no way to achieve topology-based
+    cell-type resolution.
   span: s:013
 operator_interface:
   requires:
-  - A functional protein module that is correctly folded and active but fails to reach its functional
-    destination due to a bottleneck in an intermediate processing pipeline
-  - A characterized set of routing/export signals from a native protein that successfully traverses the
-    same pipeline
-  - The target expression system's secretory/processing pathway is identifiable and its rate-limiting
-    step is diagnosable via subcellular imaging
+  - A functional protein module that is correctly folded and active but fails to reach
+    its functional destination due to a bottleneck in an intermediate processing pipeline
+  - A characterized set of routing/export signals from a native protein that successfully
+    traverses the same pipeline
+  - The target expression system's secretory/processing pathway is identifiable and
+    its rate-limiting step is diagnosable via subcellular imaging
   produces:
-  - A protein module with dramatically increased functional output at the target destination (≥10-fold
-    signal amplification) due to corrected routing, without modification of the module's intrinsic functional
-    domain
-  - Extended operational envelope (e.g., spectral range, potency threshold) enabled by the increased signal
-    magnitude
+  - A protein module with dramatically increased functional output at the target destination
+    (≥10-fold signal amplification) due to corrected routing, without modification
+    of the module's intrinsic functional domain
+  - Extended operational envelope (e.g., spectral range, potency threshold) enabled
+    by the increased signal magnitude
   conflicts_with:
-  - When the protein module stalls at multiple distinct pipeline stages, a single routing signal is insufficient
-    and combinatorial stage-specific signals are required
-  - When the expression system lacks the endosomal/vesicular transport machinery needed for the harvested
-    routing signals to function
+  - When the protein module stalls at multiple distinct pipeline stages, a single
+    routing signal is insufficient and combinatorial stage-specific signals are required
+  - When the expression system lacks the endosomal/vesicular transport machinery needed
+    for the harvested routing signals to function
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Identify a rate-limiting bottleneck in a multi-stage processing pipeline by subcellular
-    imaging, harvest routing/export signals from a native entity that successfully traverses the same
-    pipeline, and surgically append those signals to a functionally competent but misrouted entity—leaving
-    the entity''s intrinsic functional domain untouched—to achieve order-of-magnitude improvement in functional
-    output at the target destination.
+  abstract_form: 'Identify a rate-limiting bottleneck in a multi-stage processing
+    pipeline by subcellular imaging, harvest routing/export signals from a native
+    entity that successfully traverses the same pipeline, and surgically append those
+    signals to a functionally competent but misrouted entity—leaving the entity''s
+    intrinsic functional domain untouched—to achieve order-of-magnitude improvement
+    in functional output at the target destination.
 
     '
-  before_state: 'A functionally competent protein module (correctly folded, active ion channel or enzyme)
-    is expressed in a complex cellular system but accumulates at an intermediate processing stage (e.g.,
-    endoplasmic reticulum), yielding minimal functional output at the intended destination (e.g., plasma
-    membrane).
+  before_state: 'A functionally competent protein module (correctly folded, active
+    ion channel or enzyme) is expressed in a complex cellular system but accumulates
+    at an intermediate processing stage (e.g., endoplasmic reticulum), yielding minimal
+    functional output at the intended destination (e.g., plasma membrane).
 
     '
-  obstacle: 'The rate-limiting bottleneck is not in the module''s intrinsic function (photobiophysics,
-    catalysis) but in post-translational routing through a complex multi-stage secretory/processing pathway;
-    the compact module, evolved for a simpler context, stalls at ER export or Golgi processing steps in
-    the larger host system, preventing sufficient surface accumulation.
+  obstacle: 'The rate-limiting bottleneck is not in the module''s intrinsic function
+    (photobiophysics, catalysis) but in post-translational routing through a complex
+    multi-stage secretory/processing pathway; the compact module, evolved for a simpler
+    context, stalls at ER export or Golgi processing steps in the larger host system,
+    preventing sufficient surface accumulation.
 
     '
-  transformation: '(1) Diagnose the specific pipeline stage at which the module stalls via subcellular
-    imaging. (2) Compare a native entity that succeeds with a closely related native entity that fails
-    to identify distinct routing/export signal motifs at each stage. (3) Append the harvested routing
-    signals (ER export motif + trafficking signal) to the module at structurally compatible positions,
-    leaving the functional domain unmodified. (4) Validate functional output at the destination via electrophysiological
+  transformation: '(1) Diagnose the specific pipeline stage at which the module stalls
+    via subcellular imaging. (2) Compare a native entity that succeeds with a closely
+    related native entity that fails to identify distinct routing/export signal motifs
+    at each stage. (3) Append the harvested routing signals (ER export motif + trafficking
+    signal) to the module at structurally compatible positions, leaving the functional
+    domain unmodified. (4) Validate functional output at the destination via electrophysiological
     or equivalent quantitative assay.
 
     '
-  invariant_exploited: 'The modular architecture of the protein: the functional domain (ion conduction,
-    light sensing) is separable from the routing/trafficking domain, so appending routing signals does
-    not alter the intrinsic functional properties (spectral sensitivity, ion selectivity, kinetics) of
-    the module.
+  invariant_exploited: 'The modular architecture of the protein: the functional domain
+    (ion conduction, light sensing) is separable from the routing/trafficking domain,
+    so appending routing signals does not alter the intrinsic functional properties
+    (spectral sensitivity, ion selectivity, kinetics) of the module.
 
     '
-  cost_paid: 'Requires per-module subcellular imaging to diagnose the exact pipeline stall point; different
-    modules may stall at different stages and thus require different combinatorial signal sets; harvested
-    signals are context-dependent and may not transfer across all expression systems or host cell types.
+  cost_paid: 'Requires per-module subcellular imaging to diagnose the exact pipeline
+    stall point; different modules may stall at different stages and thus require
+    different combinatorial signal sets; harvested signals are context-dependent and
+    may not transfer across all expression systems or host cell types.
 
     '
   preconditions:
-  - The protein module is correctly folded and intrinsically functional (verified by in vitro or heterologous
-    expression assay)
-  - The host system's multi-stage processing pipeline is identifiable and its rate-limiting step is diagnosable
-  - A native entity exists that successfully traverses the same pipeline and whose routing signals can
-    be identified by comparative analysis
-  - The module has structurally compatible termini or linker regions for signal appending without disrupting
-    the functional domain
+  - The protein module is correctly folded and intrinsically functional (verified
+    by in vitro or heterologous expression assay)
+  - The host system's multi-stage processing pipeline is identifiable and its rate-limiting
+    step is diagnosable
+  - A native entity exists that successfully traverses the same pipeline and whose
+    routing signals can be identified by comparative analysis
+  - The module has structurally compatible termini or linker regions for signal appending
+    without disrupting the functional domain
   failure_modes:
-  - The module stalls at multiple distinct pipeline stages simultaneously, requiring combinatorial stage-specific
-    signals beyond a single export motif
-  - The harvested routing signals are incompatible with the host system's vesicular transport machinery,
-    yielding no improvement in destination localization
-  - Signal appending disrupts the module's folding or functional domain conformation, reducing intrinsic
-    activity
-  - The module's expression level overwhelms the endogenous routing machinery, saturating the pipeline
-    regardless of appended signals
+  - The module stalls at multiple distinct pipeline stages simultaneously, requiring
+    combinatorial stage-specific signals beyond a single export motif
+  - The harvested routing signals are incompatible with the host system's vesicular
+    transport machinery, yielding no improvement in destination localization
+  - Signal appending disrupts the module's folding or functional domain conformation,
+    reducing intrinsic activity
+  - The module's expression level overwhelms the endogenous routing machinery, saturating
+    the pipeline regardless of appended signals
 sources:
 - id: PMC-4160532
   title: Molecular and Cellular Approaches for Diversifying and Extending Optogenetics
@@ -200,6 +217,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

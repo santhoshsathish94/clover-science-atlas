@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-126239
 kind: solved_problem
-title: Accurate normalization of real-time quantitative RT-PCR data by geometric averaging of multiple
-  internal control genes
+title: Accurate normalization of real-time quantitative RT-PCR data by geometric averaging
+  of multiple internal control genes
 year: 2002
 streams:
 - biology-genetics
@@ -13,142 +13,164 @@ distillation_status: trusted
 source_tier: A
 license: CC-OA-PMC
 source_sha256: c362e9a7757ab29986c821021b6487d186b8469c865673290c76073ee46fbc50
-one_sentence_insight: Normalizing RT-PCR data to a single housekeeping gene introduces up to 6-fold error,
-  but geometric averaging of multiple validated stable genes eliminates this systematic bias.
-the_trick: Compute a gene-stability measure M from the standard deviation of log-transformed pairwise
-  expression ratios across all candidate control genes, breaking the circularity of needing a reference
-  to validate a reference. Rank genes by M, iteratively exclude the least stable, and determine the optimal
-  count via pairwise variation analysis between successive normalization factors. Average the surviving
-  genes geometrically rather than arithmetically to suppress outlier sensitivity.
-counterfactual: Without the multi-gene stability ranking, researchers continue normalizing to a single
-  housekeeping gene whose expression varies 7- to 23-fold across tissues, making subtle differential expression
-  conclusions unreliable. Without the pairwise variation stopping rule, there is no principled way to
-  decide how many control genes are actually needed.
+one_sentence_insight: Normalizing RT-PCR data to a single housekeeping gene introduces
+  up to 6-fold error, but geometric averaging of multiple validated stable genes eliminates
+  this systematic bias.
+the_trick: Compute a gene-stability measure M from the standard deviation of log-transformed
+  pairwise expression ratios across all candidate control genes, breaking the circularity
+  of needing a reference to validate a reference. Rank genes by M, iteratively exclude
+  the least stable, and determine the optimal count via pairwise variation analysis
+  between successive normalization factors. Average the surviving genes geometrically
+  rather than arithmetically to suppress outlier sensitivity.
+counterfactual: Without the multi-gene stability ranking, researchers continue normalizing
+  to a single housekeeping gene whose expression varies 7- to 23-fold across tissues,
+  making subtle differential expression conclusions unreliable. Without the pairwise
+  variation stopping rule, there is no principled way to decide how many control genes
+  are actually needed.
 enabling_conditions:
-- Multiple candidate housekeeping genes measured in the same samples under identical conditions
+- Multiple candidate housekeeping genes measured in the same samples under identical
+  conditions
 - Log-transformed expression ratios are defined (no zero or near-zero expression values)
 - Candidate genes are not all co-regulated by the experimental treatment
 - Sufficient RNA quantity to run multiple control gene assays per sample
 problem_structure:
-  objects: A set of candidate reference genes, each measured as raw expression values across m biological
-    samples; pairwise log-ratio matrices between genes; a normalization factor mapping raw target gene
-    expression to corrected expression.
-  unknown: The optimal subset of control genes and the correct normalization factor (geometric mean of
-    selected genes) that minimizes systematic error in downstream target gene quantification.
-  constraints: No external ground-truth normalization exists; RNA quantity and enzymatic efficiency vary
-    per sample; housekeeping gene expression is not guaranteed constant across tissues or conditions;
-    log-ratios require strictly positive expression values.
-  objective: Minimize the gene-specific variation coefficient of normalized target gene expression by
-    selecting the most mutually consistent control genes and averaging them geometrically.
-  regime: Finite sample panels (tens of tissue samples) with moderate gene counts (5–15 candidates); expression
-    levels span several orders of magnitude typical of RT-PCR dynamic range.
-  invariants: Perfectly proportional genes yield zero pairwise variation regardless of absolute expression
-    level; the geometric mean is invariant to uniform scaling of all selected genes; the stability ranking
-    depends only on relative co-variation structure, not absolute abundance.
+  objects: A set of candidate reference genes, each measured as raw expression values
+    across m biological samples; pairwise log-ratio matrices between genes; a normalization
+    factor mapping raw target gene expression to corrected expression.
+  unknown: The optimal subset of control genes and the correct normalization factor
+    (geometric mean of selected genes) that minimizes systematic error in downstream
+    target gene quantification.
+  constraints: No external ground-truth normalization exists; RNA quantity and enzymatic
+    efficiency vary per sample; housekeeping gene expression is not guaranteed constant
+    across tissues or conditions; log-ratios require strictly positive expression
+    values.
+  objective: Minimize the gene-specific variation coefficient of normalized target
+    gene expression by selecting the most mutually consistent control genes and averaging
+    them geometrically.
+  regime: Finite sample panels (tens of tissue samples) with moderate gene counts
+    (5–15 candidates); expression levels span several orders of magnitude typical
+    of RT-PCR dynamic range.
+  invariants: Perfectly proportional genes yield zero pairwise variation regardless
+    of absolute expression level; the geometric mean is invariant to uniform scaling
+    of all selected genes; the stability ranking depends only on relative co-variation
+    structure, not absolute abundance.
 failed_attempts:
 - approach: Single housekeeping gene normalization (e.g., GAPD, ACTB, 18S rRNA)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Housekeeping gene expression varies considerably across tissues and conditions (7- to
-    23-fold), so dividing by a single gene's level injects that gene's own biological variation into every
-    normalized target measurement, and no method existed to detect or correct for this confounding.
+  why_it_failed: Housekeeping gene expression varies considerably across tissues and
+    conditions (7- to 23-fold), so dividing by a single gene's level injects that
+    gene's own biological variation into every normalized target measurement, and
+    no method existed to detect or correct for this confounding.
   span: s:027
 - approach: Total RNA mass normalization
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: RNA quality and enzymatic efficiency are unaccounted for by mass measurement, and in
-    many practical cases such as microdissected tissues the RNA quantity is too low to measure reliably,
-    leaving a critical confound unobservable.
+  why_it_failed: RNA quality and enzymatic efficiency are unaccounted for by mass
+    measurement, and in many practical cases such as microdissected tissues the RNA
+    quantity is too low to measure reliably, leaving a critical confound unobservable.
   span: s:006
 - approach: Cell-number normalization
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Cell counting is impractical for solid tissues, making the required observable unavailable
-    in the very sample types where normalization matters most.
+  why_it_failed: Cell counting is impractical for solid tissues, making the required
+    observable unavailable in the very sample types where normalization matters most.
   span: s:006
 - approach: Selecting a single 'best' control gene by its own variation alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Evaluating a single gene's variation ignores inter-gene consistency and cannot break
-    the circularity of needing a normalization metric to validate the gene that provides that metric,
-    leaving no rigorous non-circular ranking method.
+  why_it_failed: Evaluating a single gene's variation ignores inter-gene consistency
+    and cannot break the circularity of needing a normalization metric to validate
+    the gene that provides that metric, leaving no rigorous non-circular ranking method.
   span: s:015
 operator_interface:
   requires:
-  - A set of >= 3 candidate reference measurements, each observed across >= m samples, all on a positive-valued
-    scale (so log-ratios are defined)
-  - Candidate references are assumed to be at least partially co-regulated or mutually independent; at
-    least a majority must NOT co-vary with the experimental condition
+  - A set of >= 3 candidate reference measurements, each observed across >= m samples,
+    all on a positive-valued scale (so log-ratios are defined)
+  - Candidate references are assumed to be at least partially co-regulated or mutually
+    independent; at least a majority must NOT co-vary with the experimental condition
   produces:
-  - A single scalar normalization factor per sample (geometric mean of the most stable subset), reducing
-    inter-sample technical variance while preserving biological signal in target measurements
-  - A ranked stability ordering of all candidate references, enabling principled subset selection
-  - A data-driven stopping criterion (pairwise variation V) determining the minimum number of references
-    needed
+  - A single scalar normalization factor per sample (geometric mean of the most stable
+    subset), reducing inter-sample technical variance while preserving biological
+    signal in target measurements
+  - A ranked stability ordering of all candidate references, enabling principled subset
+    selection
+  - A data-driven stopping criterion (pairwise variation V) determining the minimum
+    number of references needed
   conflicts_with:
-  - When ALL candidate references co-vary with the experimental condition (e.g., all respond to the same
-    treatment), the stability ranking becomes uninformative and the normalization factor absorbs real
-    biological signal
-  - When sample material is too limited to measure multiple references per sample, the multi-reference
-    requirement cannot be met
-  - When any reference measurement is zero or near-zero, log-ratio computation is undefined
+  - When ALL candidate references co-vary with the experimental condition (e.g., all
+    respond to the same treatment), the stability ranking becomes uninformative and
+    the normalization factor absorbs real biological signal
+  - When sample material is too limited to measure multiple references per sample,
+    the multi-reference requirement cannot be met
+  - When any reference measurement is zero or near-zero, log-ratio computation is
+    undefined
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Given a set of noisy candidate nuisance-signal proxies measured across samples, rank
-    them by a pairwise log-ratio stability metric, iteratively exclude the least stable, and aggregate
-    the most stable subset via geometric mean to produce a per-sample normalization factor that cancels
-    multiplicative nuisance variation from target measurements.
+  abstract_form: 'Given a set of noisy candidate nuisance-signal proxies measured
+    across samples, rank them by a pairwise log-ratio stability metric, iteratively
+    exclude the least stable, and aggregate the most stable subset via geometric mean
+    to produce a per-sample normalization factor that cancels multiplicative nuisance
+    variation from target measurements.
 
     '
-  before_state: 'A collection of candidate nuisance-signal proxies, each measured across multiple samples,
-    where each proxy is itself noisy and potentially unstable; a target measurement contaminated by multiplicative
-    nuisance variation that must be removed.
+  before_state: 'A collection of candidate nuisance-signal proxies, each measured
+    across multiple samples, where each proxy is itself noisy and potentially unstable;
+    a target measurement contaminated by multiplicative nuisance variation that must
+    be removed.
 
     '
-  obstacle: 'Circular dependency: validating whether any single proxy is stable requires a known-stable
-    normalization metric, but the proxy''s purpose is to provide that very metric. No non-circular, data-driven
-    method exists to rank proxy stability or determine how many proxies are needed.
+  obstacle: 'Circular dependency: validating whether any single proxy is stable requires
+    a known-stable normalization metric, but the proxy''s purpose is to provide that
+    very metric. No non-circular, data-driven method exists to rank proxy stability
+    or determine how many proxies are needed.
 
     '
-  transformation: '(1) For every pair of candidate proxies (j, k), compute V_jk = std(log2(a_ij / a_ik))
-    across all samples. (2) Define gene-stability measure M_j = mean of all V_jk for proxy j. (3) Iteratively
-    exclude the proxy with the highest M, recompute M for remaining proxies. (4) Determine the minimum
-    number of proxies via pairwise variation V_{n/n+1} between successive normalization factors. (5) Compute
-    the normalization factor as the geometric mean of the selected stable proxies. (6) Divide each target
-    measurement by its sample''s normalization factor.
+  transformation: '(1) For every pair of candidate proxies (j, k), compute V_jk =
+    std(log2(a_ij / a_ik)) across all samples. (2) Define gene-stability measure M_j
+    = mean of all V_jk for proxy j. (3) Iteratively exclude the proxy with the highest
+    M, recompute M for remaining proxies. (4) Determine the minimum number of proxies
+    via pairwise variation V_{n/n+1} between successive normalization factors. (5)
+    Compute the normalization factor as the geometric mean of the selected stable
+    proxies. (6) Divide each target measurement by its sample''s normalization factor.
 
     '
-  invariant_exploited: 'If two proxies are perfectly proportional (ratio constant across samples), their
-    pairwise log-ratio variation is exactly zero. A proxy that is proportional to many other proxies will
-    have a low average pairwise variation, correctly identifying it as stable. The geometric mean is invariant
-    to multiplicative rescaling of the entire set, ensuring the normalization factor is robust to outliers
+  invariant_exploited: 'If two proxies are perfectly proportional (ratio constant
+    across samples), their pairwise log-ratio variation is exactly zero. A proxy that
+    is proportional to many other proxies will have a low average pairwise variation,
+    correctly identifying it as stable. The geometric mean is invariant to multiplicative
+    rescaling of the entire set, ensuring the normalization factor is robust to outliers
     and abundance differences between proxies.
 
     '
-  cost_paid: 'Requires measuring k candidate proxies per sample (k >= 3), multiplying reagent/sample consumption
-    by k relative to single-proxy normalization. Computationally, pairwise variation is O(k^2 * m) where
-    m is the number of samples—negligible for typical k (3–10) and m (tens to hundreds).
+  cost_paid: 'Requires measuring k candidate proxies per sample (k >= 3), multiplying
+    reagent/sample consumption by k relative to single-proxy normalization. Computationally,
+    pairwise variation is O(k^2 * m) where m is the number of samples—negligible for
+    typical k (3–10) and m (tens to hundreds).
 
     '
   preconditions:
-  - At least 3 candidate nuisance-signal proxies are available and measurable per sample
+  - At least 3 candidate nuisance-signal proxies are available and measurable per
+    sample
   - All proxy measurements are strictly positive (so log-ratios are defined)
-  - A majority of candidate proxies are NOT co-regulated with the experimental condition or with each
-    other in a confounding way
-  - Samples are drawn from a population where the proxies' relative stability is consistent (or at least
-    approximately so)
+  - A majority of candidate proxies are NOT co-regulated with the experimental condition
+    or with each other in a confounding way
+  - Samples are drawn from a population where the proxies' relative stability is consistent
+    (or at least approximately so)
   failure_modes:
-  - If all candidate proxies co-vary with the experimental condition, no subset is stable; the normalization
-    factor absorbs real biological signal, producing false negatives
-  - If fewer than 3 candidate proxies are available, the pairwise variation ranking is underdetermined
-    and the stopping criterion cannot be applied
-  - If any proxy measurement is zero or near-zero, log-ratio computation is undefined or numerically unstable
-  - If the true nuisance signal is additive rather than multiplicative, dividing by a geometric-mean factor
-    does not cancel it
+  - If all candidate proxies co-vary with the experimental condition, no subset is
+    stable; the normalization factor absorbs real biological signal, producing false
+    negatives
+  - If fewer than 3 candidate proxies are available, the pairwise variation ranking
+    is underdetermined and the stopping criterion cannot be applied
+  - If any proxy measurement is zero or near-zero, log-ratio computation is undefined
+    or numerically unstable
+  - If the true nuisance signal is additive rather than multiplicative, dividing by
+    a geometric-mean factor does not cancel it
 sources:
 - id: PMC-126239
-  title: Accurate normalization of real-time quantitative RT-PCR data by geometric averaging of multiple
-    internal control genes
+  title: Accurate normalization of real-time quantitative RT-PCR data by geometric
+    averaging of multiple internal control genes
   url: https://doi.org/10.1186/gb-2002-3-7-research0034
 solves:
 - P-accurate-normalization-of-real-time-quantitative-rt-pcr-
@@ -193,6 +215,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

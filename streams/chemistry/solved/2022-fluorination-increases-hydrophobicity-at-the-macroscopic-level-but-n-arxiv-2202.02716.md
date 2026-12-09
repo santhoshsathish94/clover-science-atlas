@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2202.02716
 kind: solved_problem
-title: Fluorination Increases Hydrophobicity at the Macroscopic Level but not at the Microscopic Level
+title: Fluorination Increases Hydrophobicity at the Macroscopic Level but not at the
+  Microscopic Level
 year: 2022
 streams:
 - chemistry
@@ -12,138 +13,161 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 6445b7f41b2ff6a628c6c7a28029b3f066044c2c82844a50fe99bfeedd1ff870
-one_sentence_insight: Fluorination raises macroscopic contact angles but leaves microscopic hydrophobic
-  forces unchanged because the nanoscale plateau force is set by the water–vapor interface, not the polymer
-  surface.
-the_trick: Covalently anchor individual polymer chains at both endpoints via Staudinger ligation and Michael
-  addition, then use single-molecule AFM force spectroscopy in water to unfold collapsed nanospheres and
-  measure the constant-force plateau that directly quantifies hydrophobic interaction strength per unit
-  length. Compare these microscopic plateau forces side-by-side with macroscopic contact-angle measurements
-  on the same materials to cleanly separate solvent-dominated from surface-dominated contributions.
-counterfactual: Without covalent dual-endpoint anchoring, non-specific adsorption artifacts would contaminate
-  force measurements, making it impossible to distinguish true hydrophobic forces from spurious adhesion
-  or desorption events. Without the paired macroscopic-microscopic comparison, one could not demonstrate
-  that fluorination changes surface energy but not the nanoscale hydrophobic driving force.
+one_sentence_insight: Fluorination raises macroscopic contact angles but leaves microscopic
+  hydrophobic forces unchanged because the nanoscale plateau force is set by the water–vapor
+  interface, not the polymer surface.
+the_trick: Covalently anchor individual polymer chains at both endpoints via Staudinger
+  ligation and Michael addition, then use single-molecule AFM force spectroscopy in
+  water to unfold collapsed nanospheres and measure the constant-force plateau that
+  directly quantifies hydrophobic interaction strength per unit length. Compare these
+  microscopic plateau forces side-by-side with macroscopic contact-angle measurements
+  on the same materials to cleanly separate solvent-dominated from surface-dominated
+  contributions.
+counterfactual: Without covalent dual-endpoint anchoring, non-specific adsorption
+  artifacts would contaminate force measurements, making it impossible to distinguish
+  true hydrophobic forces from spurious adhesion or desorption events. Without the
+  paired macroscopic-microscopic comparison, one could not demonstrate that fluorination
+  changes surface energy but not the nanoscale hydrophobic driving force.
 enabling_conditions:
-- RAFT polymerization enabling precise bifunctional chain-end control (methyl ester and thiol)
-- Staudinger ligation and Michael addition chemistry for covalent dual-endpoint anchoring to substrate
-  and AFM tip
-- Worm-like chain model for separating elastic stretching from hydrophobic plateau regime
+- RAFT polymerization enabling precise bifunctional chain-end control (methyl ester
+  and thiol)
+- Staudinger ligation and Michael addition chemistry for covalent dual-endpoint anchoring
+  to substrate and AFM tip
+- Worm-like chain model for separating elastic stretching from hydrophobic plateau
+  regime
 - Toluene control experiment confirming plateau is hydrophobic-collapse signature
 - Six fluorine-substituted PS variants spanning a range of fluorination degrees
 problem_structure:
-  objects: Polymer chains (PS and six FPS variants) collapsed into nanospheres in water, tethered at both
-    endpoints; macroscopic polymer films on flat substrates; AFM tip-sample force geometry.
-  unknown: Whether fluorination changes the microscopic hydrophobic interaction strength (plateau force
-    per unit length) independently of its known effect on macroscopic contact angle.
-  constraints: Each polymer chain must be individually tethered at both ends to avoid ensemble averaging
-    and non-specific artifacts; measurements must be performed in water (hydrophobic regime) and toluene
-    (good-solvent control) to isolate the hydrophobic signature; contact angle is a composite of three
-    interfacial tensions and cannot be decomposed into a single molecular cause.
-  objective: Determine whether the microscopic hydrophobic driving force (SMFS plateau force) differs
-    between fluorinated and non-fluorinated hydrophobic polymers, and reconcile or contrast with macroscopic
-    contact-angle differences.
-  regime: Single-molecule to macroscopic length-scale comparison; polymer nanospheres of 2–8 nm height
-    in aqueous solution; contact angles near 90–100° on flat polymer films.
-  invariants: Water–vapor surface tension (γ_lv ≈ 72.8 mN/m) is identical regardless of polymer surface
-    chemistry; worm-like chain elastic parameters of the polymer backbone are unchanged by fluorination
-    (normalized force-extension curves overlap).
+  objects: Polymer chains (PS and six FPS variants) collapsed into nanospheres in
+    water, tethered at both endpoints; macroscopic polymer films on flat substrates;
+    AFM tip-sample force geometry.
+  unknown: Whether fluorination changes the microscopic hydrophobic interaction strength
+    (plateau force per unit length) independently of its known effect on macroscopic
+    contact angle.
+  constraints: Each polymer chain must be individually tethered at both ends to avoid
+    ensemble averaging and non-specific artifacts; measurements must be performed
+    in water (hydrophobic regime) and toluene (good-solvent control) to isolate the
+    hydrophobic signature; contact angle is a composite of three interfacial tensions
+    and cannot be decomposed into a single molecular cause.
+  objective: Determine whether the microscopic hydrophobic driving force (SMFS plateau
+    force) differs between fluorinated and non-fluorinated hydrophobic polymers, and
+    reconcile or contrast with macroscopic contact-angle differences.
+  regime: Single-molecule to macroscopic length-scale comparison; polymer nanospheres
+    of 2–8 nm height in aqueous solution; contact angles near 90–100° on flat polymer
+    films.
+  invariants: Water–vapor surface tension (γ_lv ≈ 72.8 mN/m) is identical regardless
+    of polymer surface chemistry; worm-like chain elastic parameters of the polymer
+    backbone are unchanged by fluorination (normalized force-extension curves overlap).
 failed_attempts:
-- approach: Physical adsorption of polymers onto AFM substrates by dissolving polymer in solvent and spin-coating
-    onto the surface.
+- approach: Physical adsorption of polymers onto AFM substrates by dissolving polymer
+    in solvent and spin-coating onto the surface.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Physical adsorption produces inhomogeneous surface modification, uncontrolled polymer
-    concentration, temporal instability, and non-specific interactions that introduce uncontrollable artifacts,
-    making it impossible to attribute measured forces unambiguously to hydrophobic interactions rather
-    than spurious adhesion or desorption events.
+  why_it_failed: Physical adsorption produces inhomogeneous surface modification,
+    uncontrolled polymer concentration, temporal instability, and non-specific interactions
+    that introduce uncontrollable artifacts, making it impossible to attribute measured
+    forces unambiguously to hydrophobic interactions rather than spurious adhesion
+    or desorption events.
   span: s:005
-- approach: Macroscopic contact-angle measurements alone to infer microscopic hydrophobic mechanism.
+- approach: Macroscopic contact-angle measurements alone to infer microscopic hydrophobic
+    mechanism.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The contact angle is a composite of three interfacial tensions (γ_sv, γ_lv, γ_sl) linked
-    by Young's equation and cannot be decomposed into a single molecular-level cause, so bulk measurements
-    cannot distinguish whether fluorination changes interfacial water structure or merely the solid surface
-    energy.
+  why_it_failed: The contact angle is a composite of three interfacial tensions (γ_sv,
+    γ_lv, γ_sl) linked by Young's equation and cannot be decomposed into a single
+    molecular-level cause, so bulk measurements cannot distinguish whether fluorination
+    changes interfacial water structure or merely the solid surface energy.
   span: s:011
 operator_interface:
   requires:
-  - A molecular system that can be covalently anchored at both endpoints to a substrate and a probe
-  - Two distinct measurement scales (macroscopic and single-molecule) applicable to the same material
-    system
-  - A solvent in which the molecular system undergoes a conformational transition detectable by force
-    spectroscopy
-  - A control solvent (good solvent) in which the conformational transition is absent, enabling baseline
-    subtraction
+  - A molecular system that can be covalently anchored at both endpoints to a substrate
+    and a probe
+  - Two distinct measurement scales (macroscopic and single-molecule) applicable to
+    the same material system
+  - A solvent in which the molecular system undergoes a conformational transition
+    detectable by force spectroscopy
+  - A control solvent (good solvent) in which the conformational transition is absent,
+    enabling baseline subtraction
   produces:
-  - A scale-resolved decomposition attributing each measured property to either the probe surface or the
-    intervening medium
-  - Quantitative force-extension plateaus whose constancy across chemical variants identifies the dominant
-    contributing phase
-  - A falsifiable criterion distinguishing surface-dominated from solvent-dominated contributions
+  - A scale-resolved decomposition attributing each measured property to either the
+    probe surface or the intervening medium
+  - Quantitative force-extension plateaus whose constancy across chemical variants
+    identifies the dominant contributing phase
+  - A falsifiable criterion distinguishing surface-dominated from solvent-dominated
+    contributions
   conflicts_with:
-  - When the probed molecular scale is below the crossover length where surface-area scaling of interfacial
-    free energy breaks down and volume-scaling (entropy-dominated) behavior takes over
-  - When covalent anchoring is chemically incompatible with the molecular system or when the anchor itself
-    contributes a force signal indistinguishable from the target interaction
+  - When the probed molecular scale is below the crossover length where surface-area
+    scaling of interfacial free energy breaks down and volume-scaling (entropy-dominated)
+    behavior takes over
+  - When covalent anchoring is chemically incompatible with the molecular system or
+    when the anchor itself contributes a force signal indistinguishable from the target
+    interaction
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Measure the same physical property at two distinct length scales using scale-appropriate
-    probes, then compare results to attribute each scale''s observation to a specific contributing subsystem,
-    thereby decomposing a composite phenomenon into scale-resolved causal factors.
+  abstract_form: 'Measure the same physical property at two distinct length scales
+    using scale-appropriate probes, then compare results to attribute each scale''s
+    observation to a specific contributing subsystem, thereby decomposing a composite
+    phenomenon into scale-resolved causal factors.
 
     '
-  before_state: 'A composite physical property (e.g., wettability) is observed at a macroscopic scale
-    and is known to depend on multiple interfacial contributions, but the relative weight of each contribution
-    (surface vs. medium) at different length scales is unknown.
+  before_state: 'A composite physical property (e.g., wettability) is observed at
+    a macroscopic scale and is known to depend on multiple interfacial contributions,
+    but the relative weight of each contribution (surface vs. medium) at different
+    length scales is unknown.
 
     '
-  obstacle: 'A single-scale measurement conflates all contributing subsystems into one observable, making
-    it impossible to determine which subsystem dominates at which scale; additionally, unreliable coupling
-    between the probe and the measured system introduces confounding artifacts.
+  obstacle: 'A single-scale measurement conflates all contributing subsystems into
+    one observable, making it impossible to determine which subsystem dominates at
+    which scale; additionally, unreliable coupling between the probe and the measured
+    system introduces confounding artifacts.
 
     '
-  transformation: '(1) Establish reliable covalent coupling at both endpoints to eliminate non-specific
-    artifacts. (2) Measure the property at the macroscopic scale using a bulk probe sensitive to all interfacial
-    tensions. (3) Measure the property at the single-molecule scale using a force probe that isolates
-    one specific interaction pathway. (4) Compare the two measurements across a controlled set of chemical
-    variants to identify which scale''s observable changes with the variant and which remains invariant,
-    thereby assigning each scale to its dominant contributing subsystem.
+  transformation: '(1) Establish reliable covalent coupling at both endpoints to eliminate
+    non-specific artifacts. (2) Measure the property at the macroscopic scale using
+    a bulk probe sensitive to all interfacial tensions. (3) Measure the property at
+    the single-molecule scale using a force probe that isolates one specific interaction
+    pathway. (4) Compare the two measurements across a controlled set of chemical
+    variants to identify which scale''s observable changes with the variant and which
+    remains invariant, thereby assigning each scale to its dominant contributing subsystem.
 
     '
-  invariant_exploited: 'The property of the intervening medium (e.g., solvent surface tension) is invariant
-    across chemical variants of the probed system, while the property of the probed surface (e.g., solid
-    surface energy) varies; this differential sensitivity across scales acts as a natural filter separating
-    the two contributions.
+  invariant_exploited: 'The property of the intervening medium (e.g., solvent surface
+    tension) is invariant across chemical variants of the probed system, while the
+    property of the probed surface (e.g., solid surface energy) varies; this differential
+    sensitivity across scales acts as a natural filter separating the two contributions.
 
     '
-  cost_paid: 'Requires synthesizing a controlled library of chemical variants with identical backbone
-    topology but different side-group chemistry; requires two independent measurement platforms (macroscopic
-    and single-molecule) with independent calibration; assumes the hydration/interfacial shell model holds
-    at the probed molecular scale.
+  cost_paid: 'Requires synthesizing a controlled library of chemical variants with
+    identical backbone topology but different side-group chemistry; requires two independent
+    measurement platforms (macroscopic and single-molecule) with independent calibration;
+    assumes the hydration/interfacial shell model holds at the probed molecular scale.
 
     '
   preconditions:
-  - The molecular system must undergo a detectable conformational transition in one solvent but not in
-    a control solvent, enabling baseline subtraction.
-  - Both endpoints of the measured molecule must be chemically addressable for covalent anchoring.
-  - The macroscopic probe must be sensitive to at least two distinct interfacial tensions that can vary
-    independently.
-  - The chemical variant series must preserve backbone topology and molar-mass distribution to ensure
-    elastic-reference-frame comparability.
+  - The molecular system must undergo a detectable conformational transition in one
+    solvent but not in a control solvent, enabling baseline subtraction.
+  - Both endpoints of the measured molecule must be chemically addressable for covalent
+    anchoring.
+  - The macroscopic probe must be sensitive to at least two distinct interfacial tensions
+    that can vary independently.
+  - The chemical variant series must preserve backbone topology and molar-mass distribution
+    to ensure elastic-reference-frame comparability.
   failure_modes:
-  - When the probed molecular scale falls below the crossover length where interfacial free energy transitions
-    from surface-area scaling to volume scaling, the proportionality to medium surface tension breaks
-    down and the scale-decomposition logic fails.
-  - When certain chemical modifications are small or electronically distinct enough to penetrate the interfacial
-    shell, they alter the microscopic measurement, violating the assumed invariance of the medium contribution.
-  - When covalent anchoring chemistry is incompatible with the molecular system, residual non-specific
-    adhesion or desorption events contaminate the force signal.
-  - When temperature or pressure shifts the crossover length or hydration thermodynamics, the scale assignment
-    may change, invalidating conclusions drawn at a single thermodynamic state.
+  - When the probed molecular scale falls below the crossover length where interfacial
+    free energy transitions from surface-area scaling to volume scaling, the proportionality
+    to medium surface tension breaks down and the scale-decomposition logic fails.
+  - When certain chemical modifications are small or electronically distinct enough
+    to penetrate the interfacial shell, they alter the microscopic measurement, violating
+    the assumed invariance of the medium contribution.
+  - When covalent anchoring chemistry is incompatible with the molecular system, residual
+    non-specific adhesion or desorption events contaminate the force signal.
+  - When temperature or pressure shifts the crossover length or hydration thermodynamics,
+    the scale assignment may change, invalidating conclusions drawn at a single thermodynamic
+    state.
 sources:
 - id: ARXIV-2202.02716
-  title: Fluorination Increases Hydrophobicity at the Macroscopic Level but not at the Microscopic Level
+  title: Fluorination Increases Hydrophobicity at the Macroscopic Level but not at
+    the Microscopic Level
   url: https://arxiv.org/abs/2202.02716
 solves:
 - P-fluorination-increases-hydrophobicity-at-the-macroscopic
@@ -186,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

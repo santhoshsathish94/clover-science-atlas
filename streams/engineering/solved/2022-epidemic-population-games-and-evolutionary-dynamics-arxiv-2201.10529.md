@@ -12,135 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d8c705f8d93a58f595a9fd7e3825c63eaa1041ceb0ee662df5862c1dba73a009
-one_sentence_insight: A Lyapunov-coupled dynamic payoff mechanism steers strategically interacting agents
-  to the endemic equilibrium with the lowest feasible transmission rate under a cost budget.
-the_trick: The mechanism introduces an auxiliary variable q whose dynamics G are tightly coupled to the
-  SIRS epidemic state through four error terms—linear deviation, logarithmic barrier, transmission-rate
-  error, and recovered-state correction—so that a single composite Lyapunov function over (I, R, x, q)
-  certifies both global convergence to the target equilibrium and provides explicit anytime upper bounds
-  on the infectious fraction I(t). The reward r = qβ + r* feeds the coupled dynamics back into the evolutionary
+one_sentence_insight: A Lyapunov-coupled dynamic payoff mechanism steers strategically
+  interacting agents to the endemic equilibrium with the lowest feasible transmission
+  rate under a cost budget.
+the_trick: The mechanism introduces an auxiliary variable q whose dynamics G are tightly
+  coupled to the SIRS epidemic state through four error terms—linear deviation, logarithmic
+  barrier, transmission-rate error, and recovered-state correction—so that a single
+  composite Lyapunov function over (I, R, x, q) certifies both global convergence
+  to the target equilibrium and provides explicit anytime upper bounds on the infectious
+  fraction I(t). The reward r = qβ + r* feeds the coupled dynamics back into the evolutionary
   game, shifting agent behavior in real time.
-counterfactual: Without the Lyapunov-coupled design, a naïve potential-game reward decoupled from the
-  epidemic state would still converge to the optimal transmission rate asymptotically but would provide
-  no useful anytime upper bound on I(t), leaving the planner blind to transient infection levels during
-  the convergence process.
+counterfactual: Without the Lyapunov-coupled design, a naïve potential-game reward
+  decoupled from the epidemic state would still converge to the optimal transmission
+  rate asymptotically but would provide no useful anytime upper bound on I(t), leaving
+  the planner blind to transient infection levels during the convergence process.
 enabling_conditions:
-- The evolutionary protocol must be Nash-stationary, meaning the protocol variation vanishes if and only
-  if the population state is a best response to the payoff.
-- The protocol must satisfy δ-passivity with the homogeneity condition P(x, αp) ≥ P(x, p) for α ≥ 1, which
-  handles the lack of an a-priori bound on the payoff magnitude since q grows without bound.
-- Assumption 1 (diminishing cost-effectiveness ratio) must hold to guarantee uniqueness of the LP solution
-  x* when n ≥ 3 strategies are available.
-- The model requires exact knowledge of transmission-rate vectors β, cost vectors c, and epidemic parameters
-  σ, γ, ω.
+- The evolutionary protocol must be Nash-stationary, meaning the protocol variation
+  vanishes if and only if the population state is a best response to the payoff.
+- The protocol must satisfy δ-passivity with the homogeneity condition P(x, αp) ≥
+  P(x, p) for α ≥ 1, which handles the lack of an a-priori bound on the payoff magnitude
+  since q grows without bound.
+- Assumption 1 (diminishing cost-effectiveness ratio) must hold to guarantee uniqueness
+  of the LP solution x* when n ≥ 3 strategies are available.
+- The model requires exact knowledge of transmission-rate vectors β, cost vectors
+  c, and epidemic parameters σ, γ, ω.
 problem_structure:
-  objects: A population of bounded-rationality agents choosing among n strategies, each with an inherent
-    cost c_ℓ and a disease-transmission-rate effect β_ℓ. The population state x lives on the probability
-    simplex. A continuous-time SIRS epidemic model tracks infectious fraction I and recovered fraction
-    R, driven by the aggregate transmission rate B = β'x. An auxiliary variable q evolves through coupled
-    dynamics G.
-  unknown: The dynamic payoff mechanism—dynamics G(I, R, x, q) and reward map H(I, R, x, q)—that steers
-    the coupled epidemic-game system to the endemic equilibrium (I*, R*) corresponding to the minimum
-    feasible transmission rate β* subject to a long-term average cost constraint.
-  constraints: Long-term average cost constraint limsup x'r ≤ c*. Well-mixed population with no network
-    structure. Fixed population size N(t) = e^{gt}N(0) with constant birth-death differential g. Deterministic
-    large-population limit for evolutionary dynamics. Strategies ordered so costs decrease and transmission
-    rates increase along the risk spectrum.
-  objective: Prove global convergence of (I, R, B) to (I*, R*, β*) while satisfying the cost budget, and
-    extract explicit anytime upper bounds on I(t) from the Lyapunov function.
-  regime: Deterministic large-population mean-field limit with continuous-time SIRS dynamics coupled to
-    evolutionary game theory. The regime is endemic (not epidemic-suppression), operating at a fixed positive
-    transmission rate rather than driving R₀ below one.
-  invariants: The population state x remains on the probability simplex (sum to one, non-negative). The
-    epidemic state satisfies I + R + S = 1 at all times. The target transmission rate β* is the optimal
-    value of a linear program over the simplex with a cost-budget constraint. The Lyapunov function is
-    non-increasing along trajectories of the closed-loop system.
+  objects: A population of bounded-rationality agents choosing among n strategies,
+    each with an inherent cost c_ℓ and a disease-transmission-rate effect β_ℓ. The
+    population state x lives on the probability simplex. A continuous-time SIRS epidemic
+    model tracks infectious fraction I and recovered fraction R, driven by the aggregate
+    transmission rate B = β'x. An auxiliary variable q evolves through coupled dynamics
+    G.
+  unknown: The dynamic payoff mechanism—dynamics G(I, R, x, q) and reward map H(I,
+    R, x, q)—that steers the coupled epidemic-game system to the endemic equilibrium
+    (I*, R*) corresponding to the minimum feasible transmission rate β* subject to
+    a long-term average cost constraint.
+  constraints: Long-term average cost constraint limsup x'r ≤ c*. Well-mixed population
+    with no network structure. Fixed population size N(t) = e^{gt}N(0) with constant
+    birth-death differential g. Deterministic large-population limit for evolutionary
+    dynamics. Strategies ordered so costs decrease and transmission rates increase
+    along the risk spectrum.
+  objective: Prove global convergence of (I, R, B) to (I*, R*, β*) while satisfying
+    the cost budget, and extract explicit anytime upper bounds on I(t) from the Lyapunov
+    function.
+  regime: Deterministic large-population mean-field limit with continuous-time SIRS
+    dynamics coupled to evolutionary game theory. The regime is endemic (not epidemic-suppression),
+    operating at a fixed positive transmission rate rather than driving R₀ below one.
+  invariants: The population state x remains on the probability simplex (sum to one,
+    non-negative). The epidemic state satisfies I + R + S = 1 at all times. The target
+    transmission rate β* is the optimal value of a linear program over the simplex
+    with a cost-budget constraint. The Lyapunov function is non-increasing along trajectories
+    of the closed-loop system.
 failed_attempts:
-- approach: Prior epidemic control via suppression (vaccination, antidotes, curing rates)
+- approach: Prior epidemic control via suppression (vaccination, antidotes, curing
+    rates)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior work focused on suppressing spread entirely—driving R₀ below one—rather than minimizing
-    the endemic transmission rate under a cost constraint, so the regime and objective were fundamentally
-    different from the problem addressed here.
+  why_it_failed: Prior work focused on suppressing spread entirely—driving R₀ below
+    one—rather than minimizing the endemic transmission rate under a cost constraint,
+    so the regime and objective were fundamentally different from the problem addressed
+    here.
   span: s:025
 - approach: Optimal timing of non-pharmaceutical interventions (lockdowns, quarantine)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These studies did not account for strategic interactions among many bounded-rationality
-    agents who revise their choices over time, making them unable to capture the coupled game-epidemic
-    dynamics that the payoff mechanism must control.
+  why_it_failed: These studies did not account for strategic interactions among many
+    bounded-rationality agents who revise their choices over time, making them unable
+    to capture the coupled game-epidemic dynamics that the payoff mechanism must control.
   span: s:022
-- approach: Naïve potential-game reward r = c̃ + μ(x̌ − x) decoupled from epidemic state
+- approach: Naïve potential-game reward r = c̃ + μ(x̌ − x) decoupled from epidemic
+    state
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: This reward would guarantee asymptotic convergence to β* for large classes of protocols
-    but would impart no useful anytime bounds on I(t), because the reward is not coupled to the epidemic
-    state and therefore cannot enter a Lyapunov function that bounds transient infection levels.
+  why_it_failed: This reward would guarantee asymptotic convergence to β* for large
+    classes of protocols but would impart no useful anytime bounds on I(t), because
+    the reward is not coupled to the epidemic state and therefore cannot enter a Lyapunov
+    function that bounds transient infection levels.
   span: s:016
 operator_interface:
   requires:
-  - A population of bounded-rationality agents whose strategy distribution evolves under a Nash-stationary
-    protocol with δ-passivity and homogeneity
-  - A known convex cost-effectiveness frontier (diminishing cost-effectiveness ratio) enabling a unique
-    LP-optimal target
+  - A population of bounded-rationality agents whose strategy distribution evolves
+    under a Nash-stationary protocol with δ-passivity and homogeneity
+  - A known convex cost-effectiveness frontier (diminishing cost-effectiveness ratio)
+    enabling a unique LP-optimal target
   - Exact or well-estimated system parameters for the underlying dynamical model
-  - A well-mixed (mean-field) interaction topology with a deterministic large-population limit
+  - A well-mixed (mean-field) interaction topology with a deterministic large-population
+    limit
   produces:
   - Asymptotic convergence of the coupled system to the LP-optimal equilibrium
-  - Explicit anytime upper bounds on the transient state deviation (not just asymptotic guarantees)
+  - Explicit anytime upper bounds on the transient state deviation (not just asymptotic
+    guarantees)
   - A certified cost-constraint satisfaction in the long-term average sense
   conflicts_with:
-  - Network-structured or heterogeneous interaction topologies that violate the mean-field assumption
-  - Unknown or time-varying system parameters that invalidate the reference-state construction
-  - Protocols that are not δ-passive or lack the homogeneity condition on the supply rate
+  - Network-structured or heterogeneous interaction topologies that violate the mean-field
+    assumption
+  - Unknown or time-varying system parameters that invalidate the reference-state
+    construction
+  - Protocols that are not δ-passive or lack the homogeneity condition on the supply
+    rate
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A dynamic payoff mechanism, coupled to an external dynamical system through a composite
-    Lyapunov function and an auxiliary integral variable, steers a population of strategic agents to the
-    constrained optimum of a linear program while certifying both asymptotic convergence and transient
-    deviation bounds.
+  abstract_form: 'A dynamic payoff mechanism, coupled to an external dynamical system
+    through a composite Lyapunov function and an auxiliary integral variable, steers
+    a population of strategic agents to the constrained optimum of a linear program
+    while certifying both asymptotic convergence and transient deviation bounds.
 
     '
-  before_state: 'A population of bounded-rationality agents freely selecting among strategies that influence
-    a coupled dynamical system, with no mechanism to steer aggregate behavior toward a constrained optimum
-    or to bound transient deviations.
+  before_state: 'A population of bounded-rationality agents freely selecting among
+    strategies that influence a coupled dynamical system, with no mechanism to steer
+    aggregate behavior toward a constrained optimum or to bound transient deviations.
 
     '
-  obstacle: 'A naïve static or decoupled payoff (e.g., a simple potential-game reward) guarantees asymptotic
-    convergence to the correct equilibrium but provides no useful anytime bound on the transient state,
-    because the payoff is not tightly coupled to the dynamical system''s state trajectory.
+  obstacle: 'A naïve static or decoupled payoff (e.g., a simple potential-game reward)
+    guarantees asymptotic convergence to the correct equilibrium but provides no useful
+    anytime bound on the transient state, because the payoff is not tightly coupled
+    to the dynamical system''s state trajectory.
 
     '
-  transformation: 'Introduce an auxiliary integral variable q driven by dynamics G that penalize deviation
-    from a reference state computed from the current population distribution, set the reward as r = qβ
-    + r* where r* encodes the LP-optimal support, and construct a composite Lyapunov function over the
-    full (dynamical-state, population-state, auxiliary-variable) space whose level sets yield both convergence
-    and transient bounds.
+  transformation: 'Introduce an auxiliary integral variable q driven by dynamics G
+    that penalize deviation from a reference state computed from the current population
+    distribution, set the reward as r = qβ + r* where r* encodes the LP-optimal support,
+    and construct a composite Lyapunov function over the full (dynamical-state, population-state,
+    auxiliary-variable) space whose level sets yield both convergence and transient
+    bounds.
 
     '
-  invariant_exploited: 'The δ-passivity inequality with homogeneity of the supply rate provides a storage
-    function that, when combined with the epidemic-system error terms, forms a single Lyapunov function
-    certifying global convergence; the diminishing cost-effectiveness ratio ensures the LP optimum activates
-    at most two strategies, making the target well-defined and the reward decomposition tractable.
+  invariant_exploited: 'The δ-passivity inequality with homogeneity of the supply
+    rate provides a storage function that, when combined with the epidemic-system
+    error terms, forms a single Lyapunov function certifying global convergence; the
+    diminishing cost-effectiveness ratio ensures the LP optimum activates at most
+    two strategies, making the target well-defined and the reward decomposition tractable.
 
     '
-  cost_paid: 'Requires exact knowledge of all system parameters (transmission rates, costs, dynamical
-    model constants); requires the protocol to satisfy δ-passivity with homogeneity (excluding arbitrary
-    learning rules); requires a well-mixed mean-field topology; the auxiliary variable q grows without
-    bound in general, making the homogeneity condition essential for stability.
+  cost_paid: 'Requires exact knowledge of all system parameters (transmission rates,
+    costs, dynamical model constants); requires the protocol to satisfy δ-passivity
+    with homogeneity (excluding arbitrary learning rules); requires a well-mixed mean-field
+    topology; the auxiliary variable q grows without bound in general, making the
+    homogeneity condition essential for stability.
 
     '
   preconditions:
   - Agents follow a Nash-stationary protocol with δ-passivity and supply-rate homogeneity
-  - The cost-effectiveness ratio is diminishing (Assumption 1), ensuring a unique LP-optimal target
+  - The cost-effectiveness ratio is diminishing (Assumption 1), ensuring a unique
+    LP-optimal target
   - The interaction topology admits a deterministic large-population mean-field limit
   - System parameters are known or accurately estimated
   failure_modes:
-  - Non-mean-field (network) interaction topology invalidates the deterministic evolutionary dynamics
-  - Unknown or drifting parameters cause the reference-state construction to mismatch the true equilibrium
-  - A learning protocol that is not δ-passive or lacks supply-rate homogeneity breaks the Lyapunov certificate
-  - For n ≥ 3 strategies without the diminishing cost-effectiveness ratio, the LP optimum may be non-unique,
-    undermining the target definition
+  - Non-mean-field (network) interaction topology invalidates the deterministic evolutionary
+    dynamics
+  - Unknown or drifting parameters cause the reference-state construction to mismatch
+    the true equilibrium
+  - A learning protocol that is not δ-passive or lacks supply-rate homogeneity breaks
+    the Lyapunov certificate
+  - For n ≥ 3 strategies without the diminishing cost-effectiveness ratio, the LP
+    optimum may be non-unique, undermining the target definition
 sources:
 - id: ARXIV-2201.10529
   title: Epidemic Population Games And Evolutionary Dynamics
@@ -187,6 +212,7 @@ provenance:
     exec_on: eng-10
     box: BoxC
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

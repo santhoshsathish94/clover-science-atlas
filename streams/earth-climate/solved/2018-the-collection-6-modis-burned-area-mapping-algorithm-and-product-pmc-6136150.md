@@ -12,155 +12,180 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 21ac7b7dcbcf9bd43b9182bfad19afadf9f111301db907589a5bb9c88dc20b2f
-one_sentence_insight: Lowering the Bayesian posterior threshold from 0.6 to 0.5 and shrinking the change-detection
-  window from 10 to 8 days recovers 26% more burned area globally, especially small burns.
-the_trick: A burn-sensitive vegetation index VI = (ρ₅ − ρ₇)/(ρ₅ + ρ₇) is computed daily from surface reflectance,
-  and a sliding-window separability analysis pinpoints the day of maximum spectral change. Active fire
-  detections then guide supervised training-sample selection for a per-land-cover Bayesian classifier
-  whose posterior threshold is relaxed to 0.5, while the sliding window is reduced to W = 8 to tolerate
+one_sentence_insight: Lowering the Bayesian posterior threshold from 0.6 to 0.5 and
+  shrinking the change-detection window from 10 to 8 days recovers 26% more burned
+  area globally, especially small burns.
+the_trick: A burn-sensitive vegetation index VI = (ρ₅ − ρ₇)/(ρ₅ + ρ₇) is computed
+  daily from surface reflectance, and a sliding-window separability analysis pinpoints
+  the day of maximum spectral change. Active fire detections then guide supervised
+  training-sample selection for a per-land-cover Bayesian classifier whose posterior
+  threshold is relaxed to 0.5, while the sliding window is reduced to W = 8 to tolerate
   persistent cloud cover.
-counterfactual: Without the relaxed posterior threshold and the reduced sliding window, the algorithm
-  would continue to miss small burns at a rate comparable to C5.1, which already under-reported burned
-  area by approximately 10× in croplands. The strict Hellinger separability test would also cause entire
-  land-cover classes to be classified as unburned even when burning occurred.
+counterfactual: Without the relaxed posterior threshold and the reduced sliding window,
+  the algorithm would continue to miss small burns at a rate comparable to C5.1, which
+  already under-reported burned area by approximately 10× in croplands. The strict
+  Hellinger separability test would also cause entire land-cover classes to be classified
+  as unburned even when burning occurred.
 enabling_conditions:
-- Daily 500-m surface reflectance from Terra and Aqua providing bands 1, 5, and 7 for burn-sensitive index
-  computation
-- Active fire detections available to guide supervised training-sample selection for the Bayesian classifier
-- Cloud-mask override reclassifying observations with ρ₁ ≤ 0.12 as clear, recovering data in low-reflectance
-  wet-soil scenarios
-- Dilation radius Rd coupled to spatial prior parameter σₚ (Rd = 2.5σₚ) for training-classification consistency
-- Relaxed median-based separability test (ΔQₗ ≥ −0.05) replacing strict Hellinger distance criterion
+- Daily 500-m surface reflectance from Terra and Aqua providing bands 1, 5, and 7
+  for burn-sensitive index computation
+- Active fire detections available to guide supervised training-sample selection for
+  the Bayesian classifier
+- Cloud-mask override reclassifying observations with ρ₁ ≤ 0.12 as clear, recovering
+  data in low-reflectance wet-soil scenarios
+- Dilation radius Rd coupled to spatial prior parameter σₚ (Rd = 2.5σₚ) for training-classification
+  consistency
+- Relaxed median-based separability test (ΔQₗ ≥ −0.05) replacing strict Hellinger
+  distance criterion
 problem_structure:
-  objects: Daily 500-m grid-cell time series of surface reflectance (bands 1, 5, 7) from Terra and Aqua
-    satellites, a derived burn-sensitive vegetation index VI, active fire detection masks, and per-land-cover
-    class labels.
-  unknown: A binary burned/unburned map at 500 m resolution for each 3-month quarter, including burn date
-    assignment for each burned grid cell.
-  constraints: Observations are contaminated by clouds, aerosols, and bidirectional reflectance effects;
-    only cloud-free, fire-free, land, and physically valid observations are usable; persistent cloud cover
-    can prevent enough valid observations from filling both pre- and post-burn windows; small burns (≲100
-    ha) produce weak or spatially fragmented spectral signals.
-  objective: Maximize detection of true burned area while minimizing omission errors (missed burns) and
-    commission errors (false alarms), validated against high-resolution Landsat reference maps.
-  regime: Global, multi-year (2000–present), 500 m spatial resolution, 3-month temporal composites, with
-    land-cover heterogeneity spanning croplands, savannas, and boreal forests.
-  invariants: The burn-sensitive VI decreases significantly after burning; the spatial prior probability
-    of burning follows a Gaussian distance-weighting function centered on active fire detections; burned
-    and unburned ΔVI* distributions are estimable per land-cover class via Gaussian kernel density estimation.
+  objects: Daily 500-m grid-cell time series of surface reflectance (bands 1, 5, 7)
+    from Terra and Aqua satellites, a derived burn-sensitive vegetation index VI,
+    active fire detection masks, and per-land-cover class labels.
+  unknown: A binary burned/unburned map at 500 m resolution for each 3-month quarter,
+    including burn date assignment for each burned grid cell.
+  constraints: Observations are contaminated by clouds, aerosols, and bidirectional
+    reflectance effects; only cloud-free, fire-free, land, and physically valid observations
+    are usable; persistent cloud cover can prevent enough valid observations from
+    filling both pre- and post-burn windows; small burns (≲100 ha) produce weak or
+    spatially fragmented spectral signals.
+  objective: Maximize detection of true burned area while minimizing omission errors
+    (missed burns) and commission errors (false alarms), validated against high-resolution
+    Landsat reference maps.
+  regime: Global, multi-year (2000–present), 500 m spatial resolution, 3-month temporal
+    composites, with land-cover heterogeneity spanning croplands, savannas, and boreal
+    forests.
+  invariants: The burn-sensitive VI decreases significantly after burning; the spatial
+    prior probability of burning follows a Gaussian distance-weighting function centered
+    on active fire detections; burned and unburned ΔVI* distributions are estimable
+    per land-cover class via Gaussian kernel density estimation.
 failed_attempts:
 - approach: Sliding window of W = 10 days for change detection in C5.1
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The 10-day window required too many valid observations in both pre- and post-burn sub-windows,
-    so persistent cloud cover prevented enough data from accumulating, leaving grid cells unclassified
-    and compounding omission errors in cloudy regions.
+  why_it_failed: The 10-day window required too many valid observations in both pre-
+    and post-burn sub-windows, so persistent cloud cover prevented enough data from
+    accumulating, leaving grid cells unclassified and compounding omission errors
+    in cloudy regions.
   span: s:019
 - approach: Posterior probability threshold of 0.6 for burned classification in C5.1
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The 0.6 threshold was overly conservative and systematically discarded small burns whose
-    spectral signal was weaker or spatially fragmented, leading to approximately 70% global omission errors.
+  why_it_failed: The 0.6 threshold was overly conservative and systematically discarded
+    small burns whose spectral signal was weaker or spatially fragmented, leading
+    to approximately 70% global omission errors.
   span: s:041
 - approach: Hellinger distance separability test for land-cover classes in C5.1
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The Hellinger distance criterion was too strict, especially when training samples were
-    small, causing entire land-cover classes to be summarily classified as unburned even when some burning
-    had occurred.
+  why_it_failed: The Hellinger distance criterion was too strict, especially when
+    training samples were small, causing entire land-cover classes to be summarily
+    classified as unburned even when some burning had occurred.
   span: s:034
-- approach: Fixed dilation radius Rd = 5 km for unburned training-sample selection in C5.1
+- approach: Fixed dilation radius Rd = 5 km for unburned training-sample selection
+    in C5.1
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The fixed 5 km dilation radius was not coupled to the spatial prior probability parameter
-    σₚ, creating an internal inconsistency between training-sample selection and the Bayesian classification
-    phase that degraded classifier calibration.
+  why_it_failed: The fixed 5 km dilation radius was not coupled to the spatial prior
+    probability parameter σₚ, creating an internal inconsistency between training-sample
+    selection and the Bayesian classification phase that degraded classifier calibration.
   span: s:032
 - approach: MCD45A1 reflectance-only algorithm without active fire data
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without active fire detections to guide training-sample selection, the algorithm was
-    considerably more sensitive to cloud and aerosol contamination than the hybrid MCD64A1, leaving large
-    areas unmapped and compounding omission errors.
+  why_it_failed: Without active fire detections to guide training-sample selection,
+    the algorithm was considerably more sensitive to cloud and aerosol contamination
+    than the hybrid MCD64A1, leaving large areas unmapped and compounding omission
+    errors.
   span: s:010
 operator_interface:
   requires:
-  - A noisy scalar signal observable daily over a sliding temporal window with sufficient valid (non-missing)
-    observations per window
-  - A sparse binary indicator signal (e.g., active detections) usable to seed supervised training samples
-  - A categorical partition of the spatial domain into discrete classes with per-class conditional distributions
-    estimable from training samples
-  - A spatial prior probability field computable from a distance-weighting kernel with tunable bandwidth
+  - A noisy scalar signal observable daily over a sliding temporal window with sufficient
+    valid (non-missing) observations per window
+  - A sparse binary indicator signal (e.g., active detections) usable to seed supervised
+    training samples
+  - A categorical partition of the spatial domain into discrete classes with per-class
+    conditional distributions estimable from training samples
+  - A spatial prior probability field computable from a distance-weighting kernel
+    with tunable bandwidth
   produces:
-  - A per-cell binary label (burned/unburned) with posterior probability calibrated to a tunable decision
-    threshold
+  - A per-cell binary label (burned/unburned) with posterior probability calibrated
+    to a tunable decision threshold
   - A burn-date estimate with temporal uncertainty bounded by the sliding-window width
   - Per-class conditional PDFs enabling future re-classification under updated priors
   conflicts_with:
-  - Regions where the spectral index change is smaller than within-class variance (separability S below
-    detection floor)
-  - Regions where the cloud-mask override threshold misclassifies genuinely dark surfaces as clear, injecting
-    false observations
-  - Spatial classes with too few training samples for stable kernel-density estimation even under relaxed
-    separability
+  - Regions where the spectral index change is smaller than within-class variance
+    (separability S below detection floor)
+  - Regions where the cloud-mask override threshold misclassifies genuinely dark surfaces
+    as clear, injecting false observations
+  - Spatial classes with too few training samples for stable kernel-density estimation
+    even under relaxed separability
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A multi-stage pipeline reduces a noisy spatiotemporal change-detection problem to a
-    sequence of (1) scalar-index extraction, (2) sliding-window separability maximization, (3) supervised
-    training-sample selection guided by a sparse indicator signal, and (4) per-class Bayesian classification
-    with a tunable posterior threshold, unifying heterogeneous land-cover regimes under a single decision
-    rule.
+  abstract_form: 'A multi-stage pipeline reduces a noisy spatiotemporal change-detection
+    problem to a sequence of (1) scalar-index extraction, (2) sliding-window separability
+    maximization, (3) supervised training-sample selection guided by a sparse indicator
+    signal, and (4) per-class Bayesian classification with a tunable posterior threshold,
+    unifying heterogeneous land-cover regimes under a single decision rule.
 
     '
-  before_state: 'A spatiotemporal signal (daily scalar index per grid cell) contaminated by missing observations
-    (clouds), with a sparse binary indicator signal available at a coarser or independent detection rate,
-    and a categorical spatial partition requiring per-class conditional distributions.
+  before_state: 'A spatiotemporal signal (daily scalar index per grid cell) contaminated
+    by missing observations (clouds), with a sparse binary indicator signal available
+    at a coarser or independent detection rate, and a categorical spatial partition
+    requiring per-class conditional distributions.
 
     '
-  obstacle: 'A conservative posterior threshold (0.6) systematically discards weak or fragmented signals
-    (small burns); a strict distributional separability test (Hellinger distance) rejects entire classes
-    when training samples are small; a fixed spatial dilation radius decoupled from the prior bandwidth
-    creates internal inconsistency between training and classification; and persistent missing data (clouds)
-    prevents enough valid observations from accumulating in a wide sliding window.
+  obstacle: 'A conservative posterior threshold (0.6) systematically discards weak
+    or fragmented signals (small burns); a strict distributional separability test
+    (Hellinger distance) rejects entire classes when training samples are small; a
+    fixed spatial dilation radius decoupled from the prior bandwidth creates internal
+    inconsistency between training and classification; and persistent missing data
+    (clouds) prevents enough valid observations from accumulating in a wide sliding
+    window.
 
     '
-  transformation: '(1) Reduce the sliding window from W=10 to W=8 to tolerate more missing-data gaps.
-    (2) Override the missing-data mask for observations below a low-signal threshold (ρ₁ ≤ 0.12), recovering
-    valid data in dark-surface scenarios. (3) Replace the strict distributional separability test with
-    a relaxed median-based criterion (ΔQₗ ≥ −0.05). (4) Couple the training dilation radius to the prior
-    bandwidth (Rd = 2.5σₚ). (5) Lower the posterior decision threshold from 0.6 to 0.5. (6) Suppress spatial
-    expansion (region growing) for one specific class to reduce false positives.
+  transformation: '(1) Reduce the sliding window from W=10 to W=8 to tolerate more
+    missing-data gaps. (2) Override the missing-data mask for observations below a
+    low-signal threshold (ρ₁ ≤ 0.12), recovering valid data in dark-surface scenarios.
+    (3) Replace the strict distributional separability test with a relaxed median-based
+    criterion (ΔQₗ ≥ −0.05). (4) Couple the training dilation radius to the prior
+    bandwidth (Rd = 2.5σₚ). (5) Lower the posterior decision threshold from 0.6 to
+    0.5. (6) Suppress spatial expansion (region growing) for one specific class to
+    reduce false positives.
 
     '
-  invariant_exploited: 'The burn-sensitive spectral index VI = (ρ₅ − ρ₇)/(ρ₅ + ρ₇) exhibits a consistent
-    directional shift (decrease) after the event of interest across all land-cover classes, providing
-    a class-invariant signal direction that survives the change of representation from multi-band reflectance
-    to a single scalar.
+  invariant_exploited: 'The burn-sensitive spectral index VI = (ρ₅ − ρ₇)/(ρ₅ + ρ₇)
+    exhibits a consistent directional shift (decrease) after the event of interest
+    across all land-cover classes, providing a class-invariant signal direction that
+    survives the change of representation from multi-band reflectance to a single
+    scalar.
 
     '
-  cost_paid: 'Lowering the posterior threshold from 0.6 to 0.5 trades increased omission-error reduction
-    for higher commission-error risk; the relaxed separability test admits classes with marginal discriminability,
-    potentially degrading per-class precision; the cloud-mask override may misclassify genuinely dark
-    surfaces as clear; the reduced window W=8 sacrifices some temporal context for robustness to missing
+  cost_paid: 'Lowering the posterior threshold from 0.6 to 0.5 trades increased omission-error
+    reduction for higher commission-error risk; the relaxed separability test admits
+    classes with marginal discriminability, potentially degrading per-class precision;
+    the cloud-mask override may misclassify genuinely dark surfaces as clear; the
+    reduced window W=8 sacrifices some temporal context for robustness to missing
     data.
 
     '
   preconditions:
-  - A scalar index exists whose post-event distribution is stochastically separable from its pre-event
-    distribution in at least a majority of spatial classes
-  - A sparse binary indicator signal is available to seed training samples with acceptable precision
-  - The spatial prior bandwidth σₚ is chosen to match the typical spatial extent of the event of interest
-  - The sliding window W is long enough to accumulate sufficient valid observations even under persistent
-    missing-data conditions
+  - A scalar index exists whose post-event distribution is stochastically separable
+    from its pre-event distribution in at least a majority of spatial classes
+  - A sparse binary indicator signal is available to seed training samples with acceptable
+    precision
+  - The spatial prior bandwidth σₚ is chosen to match the typical spatial extent of
+    the event of interest
+  - The sliding window W is long enough to accumulate sufficient valid observations
+    even under persistent missing-data conditions
   failure_modes:
-  - Events whose spectral signal magnitude is below the within-class variance floor remain undetected
-    regardless of threshold relaxation
-  - The cloud-mask override threshold (ρ₁ ≤ 0.12) may admit genuinely dark contaminated surfaces, injecting
-    false observations into the change-detection pipeline
-  - Regions with extremely persistent missing data (e.g., prolonged cloud cover exceeding 8 consecutive
-    days) still yield unclassified cells even with the reduced window
-  - Classes with very few training samples may produce unstable kernel-density estimates even under the
-    relaxed separability criterion
+  - Events whose spectral signal magnitude is below the within-class variance floor
+    remain undetected regardless of threshold relaxation
+  - The cloud-mask override threshold (ρ₁ ≤ 0.12) may admit genuinely dark contaminated
+    surfaces, injecting false observations into the change-detection pipeline
+  - Regions with extremely persistent missing data (e.g., prolonged cloud cover exceeding
+    8 consecutive days) still yield unclassified cells even with the reduced window
+  - Classes with very few training samples may produce unstable kernel-density estimates
+    even under the relaxed separability criterion
 sources:
 - id: PMC-6136150
   title: The Collection 6 MODIS burned area mapping algorithm and product
@@ -210,6 +235,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

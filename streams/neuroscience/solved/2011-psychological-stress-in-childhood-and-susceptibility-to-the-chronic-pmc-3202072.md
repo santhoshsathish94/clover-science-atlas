@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3202072
 kind: solved_problem
-title: 'Psychological stress in childhood and susceptibility to the chronic diseases of aging: Moving
-  toward a model of behavioral and biological mechanisms'
+title: 'Psychological stress in childhood and susceptibility to the chronic diseases
+  of aging: Moving toward a model of behavioral and biological mechanisms'
 year: 2011
 streams:
 - neuroscience
@@ -13,164 +13,180 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a3f6619508a7650332260cbca50481293db09bd108038d45246f471c7bb102fb
-one_sentence_insight: Childhood stress is epigenetically programmed into monocyte/macrophage lineage cells,
-  creating a pro-inflammatory phenotype that persists for decades and drives chronic diseases of aging.
-the_trick: The model synthesizes fetal-origins literature, lifecourse epidemiology, socioemotional development,
-  stress physiology, and behavioral immunology into a single mechanistic framework. It identifies three
-  concrete molecular embedding mechanisms—epigenetic markings, post-translational modifications, and tissue
-  remodeling—that permanently calibrate immune cells during sensitive developmental periods. Behavioral
-  amplification loops and endocrine dysregulation then reinforce this phenotype across the lifecourse,
-  while a Predictive Adaptive Response framework explains why the same program that was adaptive in perilous
-  ancestral ecologies becomes pathogenic over the extended modern lifespan.
-counterfactual: Without this embedding model, the robust epidemiological associations between childhood
-  adversity and adult chronic disease (e.g., 1.5–2.0 fold greater cardiovascular disease incidence) would
-  remain descriptive correlations with no mechanistic account of how stress enters cells or why disease
-  manifests 4–5 decades later.
+one_sentence_insight: Childhood stress is epigenetically programmed into monocyte/macrophage
+  lineage cells, creating a pro-inflammatory phenotype that persists for decades and
+  drives chronic diseases of aging.
+the_trick: The model synthesizes fetal-origins literature, lifecourse epidemiology,
+  socioemotional development, stress physiology, and behavioral immunology into a
+  single mechanistic framework. It identifies three concrete molecular embedding mechanisms—epigenetic
+  markings, post-translational modifications, and tissue remodeling—that permanently
+  calibrate immune cells during sensitive developmental periods. Behavioral amplification
+  loops and endocrine dysregulation then reinforce this phenotype across the lifecourse,
+  while a Predictive Adaptive Response framework explains why the same program that
+  was adaptive in perilous ancestral ecologies becomes pathogenic over the extended
+  modern lifespan.
+counterfactual: Without this embedding model, the robust epidemiological associations
+  between childhood adversity and adult chronic disease (e.g., 1.5–2.0 fold greater
+  cardiovascular disease incidence) would remain descriptive correlations with no
+  mechanistic account of how stress enters cells or why disease manifests 4–5 decades
+  later.
 enabling_conditions:
-- Large-scale longitudinal epidemiological data (ACE Study, Nurses' Health Study II) establishing dose-response
-  associations between childhood adversity and adult disease
-- Fetal-origins and developmental-origins literature demonstrating sensitive periods during which stress
-  calibrates bodily systems
-- Animal models (prematurely weaned rats, separated mouse pups) providing causal proof-of-principle for
-  early stress altering inflammatory phenotypes
-- Evolutionary Predictive Adaptive Response (PAR) framework explaining why early-calibrated inflammatory
-  readiness was adaptive in ancestral ecologies
-- Molecular immunology evidence for epigenetic markings, post-translational modifications, and tissue
-  remodeling in monocyte/macrophage lineage cells
+- Large-scale longitudinal epidemiological data (ACE Study, Nurses' Health Study II)
+  establishing dose-response associations between childhood adversity and adult disease
+- Fetal-origins and developmental-origins literature demonstrating sensitive periods
+  during which stress calibrates bodily systems
+- Animal models (prematurely weaned rats, separated mouse pups) providing causal proof-of-principle
+  for early stress altering inflammatory phenotypes
+- Evolutionary Predictive Adaptive Response (PAR) framework explaining why early-calibrated
+  inflammatory readiness was adaptive in ancestral ecologies
+- Molecular immunology evidence for epigenetic markings, post-translational modifications,
+  and tissue remodeling in monocyte/macrophage lineage cells
 problem_structure:
-  objects: Monocyte/macrophage lineage immune cells, HPA axis regulatory circuits, epigenetic marks, post-translational
-    modifications, tissue remodeling substrates, behavioral phenotypes (threat vigilance, self-regulation),
-    endocrine and autonomic discharge patterns, and cytokine signaling networks.
-  unknown: The mechanistic map from childhood psychological stress exposure through molecular embedding
-    mechanisms to elevated risk of chronic diseases of aging (cardiovascular disease, autoimmune disorders,
-    premature mortality) manifesting 4–5 decades later.
-  constraints: The embedding must occur during sensitive developmental periods; the pro-inflammatory phenotype
-    must be self-reinforcing across decades via behavioral and endocrine amplification loops; the mechanism
-    must explain both the molecular entry point and the multi-decade incubation period simultaneously.
-  objective: Identify a mechanistic framework that explains how early-life stress is biologically embedded
-    at the cellular level and why the resulting pro-inflammatory phenotype persists across the lifecourse
-    to drive chronic diseases of aging.
-  regime: Lifecourse epidemiological regime spanning 4–5 decades from childhood exposure to adult disease
-    onset, with dose-response relationships observable in cohorts of 17,000–61,000+ individuals.
-  invariants: The pro-inflammatory phenotype once embedded in monocyte/macrophage cells is stable and
-    self-reinforcing; each additional type of childhood adversity multiplicatively increases disease risk
-    by approximately 20%; the phenotype operates as a vestigial Predictive Adaptive Response whose evolutionary
-    logic is conserved even as its modern consequences become pathogenic.
+  objects: Monocyte/macrophage lineage immune cells, HPA axis regulatory circuits,
+    epigenetic marks, post-translational modifications, tissue remodeling substrates,
+    behavioral phenotypes (threat vigilance, self-regulation), endocrine and autonomic
+    discharge patterns, and cytokine signaling networks.
+  unknown: The mechanistic map from childhood psychological stress exposure through
+    molecular embedding mechanisms to elevated risk of chronic diseases of aging (cardiovascular
+    disease, autoimmune disorders, premature mortality) manifesting 4–5 decades later.
+  constraints: The embedding must occur during sensitive developmental periods; the
+    pro-inflammatory phenotype must be self-reinforcing across decades via behavioral
+    and endocrine amplification loops; the mechanism must explain both the molecular
+    entry point and the multi-decade incubation period simultaneously.
+  objective: Identify a mechanistic framework that explains how early-life stress
+    is biologically embedded at the cellular level and why the resulting pro-inflammatory
+    phenotype persists across the lifecourse to drive chronic diseases of aging.
+  regime: Lifecourse epidemiological regime spanning 4–5 decades from childhood exposure
+    to adult disease onset, with dose-response relationships observable in cohorts
+    of 17,000–61,000+ individuals.
+  invariants: The pro-inflammatory phenotype once embedded in monocyte/macrophage
+    cells is stable and self-reinforcing; each additional type of childhood adversity
+    multiplicatively increases disease risk by approximately 20%; the phenotype operates
+    as a vestigial Predictive Adaptive Response whose evolutionary logic is conserved
+    even as its modern consequences become pathogenic.
 failed_attempts:
-- approach: Immediate biological sequelae models of stress (mind-body effects models focused on short-term
-    physiological responses)
+- approach: Immediate biological sequelae models of stress (mind-body effects models
+    focused on short-term physiological responses)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Researchers at the interface of behavioral and biomedical sciences developed models for
-    mind-body effects but focused on the immediate biological sequelae of stress, making it unclear how
-    they would explain pathology developing over a lengthy incubation period of several decades.
+  why_it_failed: Researchers at the interface of behavioral and biomedical sciences
+    developed models for mind-body effects but focused on the immediate biological
+    sequelae of stress, making it unclear how they would explain pathology developing
+    over a lengthy incubation period of several decades.
   span: s:004
-- approach: HPA axis dysregulation models from developmental psychobiology (focused on psychopathology
-    outcomes)
+- approach: HPA axis dysregulation models from developmental psychobiology (focused
+    on psychopathology outcomes)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Developmental psychobiologists made significant progress delineating how early events
-    shape life-long HPA axis response tendencies, but their focus was on how disrupted HPA functioning
-    gives rise to psychopathology, not medical problems, leaving a missing mechanistic link to chronic
-    diseases of aging.
+  why_it_failed: Developmental psychobiologists made significant progress delineating
+    how early events shape life-long HPA axis response tendencies, but their focus
+    was on how disrupted HPA functioning gives rise to psychopathology, not medical
+    problems, leaving a missing mechanistic link to chronic diseases of aging.
   span: s:004
-- approach: Implicit assumption that HPA axis alone could serve as gateway to medical problems without
-    a dedicated mechanistic model
+- approach: Implicit assumption that HPA axis alone could serve as gateway to medical
+    problems without a dedicated mechanistic model
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Little effort had been made to develop a mechanistic model connecting early stress to
-    chronic disease of aging across decades, and no existing framework could simultaneously address how
-    stress enters the body at the cellular level and why the resulting phenotype persists across 4–5 decades,
-    leaving epidemiological correlations unexplained and confounded.
+  why_it_failed: Little effort had been made to develop a mechanistic model connecting
+    early stress to chronic disease of aging across decades, and no existing framework
+    could simultaneously address how stress enters the body at the cellular level
+    and why the resulting phenotype persists across 4–5 decades, leaving epidemiological
+    correlations unexplained and confounded.
   span: s:004
 operator_interface:
   requires:
-  - A sensitive-period window during which an environmental input can permanently calibrate a self-maintaining
-    cellular or systemic state
-  - At least one self-reinforcing feedback loop (behavioral, endocrine, or molecular) that sustains and
-    amplifies the calibrated state over time
-  - A multiplicative or super-additive dose-response relationship between exposure count/intensity and
-    calibrated-state magnitude
-  - An environmental mismatch between the calibration epoch and the epoch in which the calibrated state
-    is evaluated for fitness or pathology
+  - A sensitive-period window during which an environmental input can permanently
+    calibrate a self-maintaining cellular or systemic state
+  - At least one self-reinforcing feedback loop (behavioral, endocrine, or molecular)
+    that sustains and amplifies the calibrated state over time
+  - A multiplicative or super-additive dose-response relationship between exposure
+    count/intensity and calibrated-state magnitude
+  - An environmental mismatch between the calibration epoch and the epoch in which
+    the calibrated state is evaluated for fitness or pathology
   produces:
-  - A persistent calibrated state with a pro-inflammatory or pro-pathogenic bias that amplifies under
-    stress re-exposure and decays slowly or not at all
-  - A multiplicative risk function mapping cumulative exposure count to downstream disease susceptibility
-    over multi-decade latencies
-  - An evolutionary rationale (PAR mismatch) explaining why a state that was adaptive in one environment
-    becomes pathological in another
+  - A persistent calibrated state with a pro-inflammatory or pro-pathogenic bias that
+    amplifies under stress re-exposure and decays slowly or not at all
+  - A multiplicative risk function mapping cumulative exposure count to downstream
+    disease susceptibility over multi-decade latencies
+  - An evolutionary rationale (PAR mismatch) explaining why a state that was adaptive
+    in one environment becomes pathological in another
   conflicts_with:
-  - When the sensitive period has passed and the system retains full plasticity, the calibration is not
-    permanent and the model does not apply
-  - When confounding genetic or environmental variables are unmeasured, the multiplicative risk accumulation
-    may reflect common cause rather than causal embedding
+  - When the sensitive period has passed and the system retains full plasticity, the
+    calibration is not permanent and the model does not apply
+  - When confounding genetic or environmental variables are unmeasured, the multiplicative
+    risk accumulation may reflect common cause rather than causal embedding
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: sensitive_period_calibration_with_feedback_amplification
-  abstract_form: 'A transient input during a developmentally restricted window permanently calibrates
-    a self-maintaining state variable through multiple redundant encoding mechanisms; the calibrated state
-    is then amplified by positive-feedback loops and becomes pathological when the evaluation environment
-    diverges from the calibration environment.
+  abstract_form: 'A transient input during a developmentally restricted window permanently
+    calibrates a self-maintaining state variable through multiple redundant encoding
+    mechanisms; the calibrated state is then amplified by positive-feedback loops
+    and becomes pathological when the evaluation environment diverges from the calibration
+    environment.
 
     '
-  before_state: 'A system with a developmentally open window during which an environmental signal can
-    permanently alter a cellular or systemic set-point, with no prior calibration applied.
+  before_state: 'A system with a developmentally open window during which an environmental
+    signal can permanently alter a cellular or systemic set-point, with no prior calibration
+    applied.
 
     '
-  obstacle: 'The calibrated state persists across multi-decade latencies through redundant encoding mechanisms
-    (multiple independent molecular storage channels), making it invisible to interventions targeting
-    any single channel; additionally, the latency period allows behavioral and endocrine feedback loops
-    to amplify the initial calibration, compounding the effect multiplicatively rather than additively.
+  obstacle: 'The calibrated state persists across multi-decade latencies through redundant
+    encoding mechanisms (multiple independent molecular storage channels), making
+    it invisible to interventions targeting any single channel; additionally, the
+    latency period allows behavioral and endocrine feedback loops to amplify the initial
+    calibration, compounding the effect multiplicatively rather than additively.
 
     '
-  transformation: '(1) During the sensitive period, an environmental stressor triggers permanent calibration
-    of a response-tendency variable via multiple redundant encoding mechanisms (epigenetic, post-translational,
-    structural). (2) The calibrated state is reinforced by positive-feedback loops—behavioral amplification
-    (threat vigilance, poor self-regulation) and endocrine dysregulation—that sustain and amplify the
-    pro-pathogenic bias. (3) The calibrated state is evaluated as a Predictive Adaptive Response: adaptive
-    in the calibration environment but pathological in a divergent evaluation environment with extended
-    duration.
+  transformation: '(1) During the sensitive period, an environmental stressor triggers
+    permanent calibration of a response-tendency variable via multiple redundant encoding
+    mechanisms (epigenetic, post-translational, structural). (2) The calibrated state
+    is reinforced by positive-feedback loops—behavioral amplification (threat vigilance,
+    poor self-regulation) and endocrine dysregulation—that sustain and amplify the
+    pro-pathogenic bias. (3) The calibrated state is evaluated as a Predictive Adaptive
+    Response: adaptive in the calibration environment but pathological in a divergent
+    evaluation environment with extended duration.
 
     '
-  invariant_exploited: 'Multiplicative dose-response accumulation: each additional exposure type multiplies
-    baseline risk by a constant factor (≈1.20×), yielding exponential rather than linear risk growth with
-    exposure count; and evolutionary mismatch invariance: the same calibrated phenotype that was fitness-enhancing
-    in the calibration environment becomes fitness-decreasing in a divergent environment with extended
-    lifespan.
+  invariant_exploited: 'Multiplicative dose-response accumulation: each additional
+    exposure type multiplies baseline risk by a constant factor (≈1.20×), yielding
+    exponential rather than linear risk growth with exposure count; and evolutionary
+    mismatch invariance: the same calibrated phenotype that was fitness-enhancing
+    in the calibration environment becomes fitness-decreasing in a divergent environment
+    with extended lifespan.
 
     '
-  cost_paid: 'Permanence of calibration is irreversible—once the sensitive period closes, the calibrated
-    state cannot be reset by removing the stressor; observational evidence cannot rule out unmeasured
-    confounds (common genetic liability, cumulative disadvantage); direct molecular evidence for each
-    encoding mechanism in the specific context remains incomplete; the model is a synthesis rather than
-    a fully novel mechanistic proof.
+  cost_paid: 'Permanence of calibration is irreversible—once the sensitive period
+    closes, the calibrated state cannot be reset by removing the stressor; observational
+    evidence cannot rule out unmeasured confounds (common genetic liability, cumulative
+    disadvantage); direct molecular evidence for each encoding mechanism in the specific
+    context remains incomplete; the model is a synthesis rather than a fully novel
+    mechanistic proof.
 
     '
   preconditions:
-  - A sensitive or critical developmental period exists during which the system is plastic and can be
-    permanently calibrated
-  - At least one self-reinforcing feedback loop (behavioral, endocrine, or molecular) exists to sustain
-    and amplify the calibrated state
-  - The evaluation environment diverges sufficiently from the calibration environment that the calibrated
-    state becomes maladaptive
-  - The system lifespan extends beyond the latency period so that the calibrated state's downstream consequences
-    manifest
+  - A sensitive or critical developmental period exists during which the system is
+    plastic and can be permanently calibrated
+  - At least one self-reinforcing feedback loop (behavioral, endocrine, or molecular)
+    exists to sustain and amplify the calibrated state
+  - The evaluation environment diverges sufficiently from the calibration environment
+    that the calibrated state becomes maladaptive
+  - The system lifespan extends beyond the latency period so that the calibrated state's
+    downstream consequences manifest
   failure_modes:
-  - If the sensitive period has already passed, the system retains full plasticity and calibration is
-    not permanent
-  - If no positive-feedback amplification loops exist, the calibrated state may decay without reaching
-    pathological thresholds
-  - If the evaluation environment matches the calibration environment, the calibrated state remains adaptive
-    and does not produce pathology
-  - Unmeasured confounds (genetic, cumulative disadvantage) may produce spurious multiplicative risk accumulation
-    without true causal embedding
-  - If only a single encoding mechanism exists, redundancy failure is possible and the calibration may
-    be reversible
+  - If the sensitive period has already passed, the system retains full plasticity
+    and calibration is not permanent
+  - If no positive-feedback amplification loops exist, the calibrated state may decay
+    without reaching pathological thresholds
+  - If the evaluation environment matches the calibration environment, the calibrated
+    state remains adaptive and does not produce pathology
+  - Unmeasured confounds (genetic, cumulative disadvantage) may produce spurious multiplicative
+    risk accumulation without true causal embedding
+  - If only a single encoding mechanism exists, redundancy failure is possible and
+    the calibration may be reversible
 sources:
 - id: PMC-3202072
-  title: 'Psychological stress in childhood and susceptibility to the chronic diseases of aging: Moving
-    toward a model of behavioral and biological mechanisms'
+  title: 'Psychological stress in childhood and susceptibility to the chronic diseases
+    of aging: Moving toward a model of behavioral and biological mechanisms'
   url: https://doi.org/10.1037/a0024768
 solves:
 - P-psychological-stress-in-childhood-and-susceptibility-to-
@@ -212,6 +228,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

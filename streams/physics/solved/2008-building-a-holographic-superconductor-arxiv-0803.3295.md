@@ -12,125 +12,141 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e245002e4de997a4683b3400e8e1850e29261d602f6bd6083f5c51c3cd911291
-one_sentence_insight: A charged scalar field on a Schwarzschild-AdS black hole holographically describes
-  a superconductor with a second-order phase transition and infinite DC conductivity below a critical
-  temperature.
-the_trick: Introduce a charged complex scalar field alongside a Maxwell field on a planar Schwarzschild-AdS
-  black hole, then take a scaling limit where the scalar and Maxwell fields do not backreact on the metric.
-  This decoupled probe approximation allows the black hole to remain neutral while the scalar develops
-  hair below a critical temperature, cleanly separating the superconducting phase transition from gravitational
+one_sentence_insight: A charged scalar field on a Schwarzschild-AdS black hole holographically
+  describes a superconductor with a second-order phase transition and infinite DC
+  conductivity below a critical temperature.
+the_trick: Introduce a charged complex scalar field alongside a Maxwell field on a
+  planar Schwarzschild-AdS black hole, then take a scaling limit where the scalar
+  and Maxwell fields do not backreact on the metric. This decoupled probe approximation
+  allows the black hole to remain neutral while the scalar develops hair below a critical
+  temperature, cleanly separating the superconducting phase transition from gravitational
   backreaction complications.
-counterfactual: Without the black hole horizon (pure AdS with M=0), there are no smooth solutions on the
-  Poincaré patch horizon, making it impossible to describe any finite-temperature superconducting phase
-  transition. Without the probe (non-backreacting) limit, the full Einstein-Maxwell-scalar backreaction
-  makes analytical and numerical solutions intractable.
+counterfactual: Without the black hole horizon (pure AdS with M=0), there are no smooth
+  solutions on the Poincaré patch horizon, making it impossible to describe any finite-temperature
+  superconducting phase transition. Without the probe (non-backreacting) limit, the
+  full Einstein-Maxwell-scalar backreaction makes analytical and numerical solutions
+  intractable.
 enabling_conditions:
-- Scalar field mass squared is negative but above the Breitenlohner-Freedman bound, avoiding bulk instability
-- Probe limit where scalar and Maxwell charges are small in Planck units so backreaction on the metric
-  is negligible
-- Scaling limit holding the product of black hole charge and scalar charge fixed while the scalar charge
-  goes to infinity
-- Planar Schwarzschild-AdS geometry providing a tunable temperature via the black hole horizon
+- Scalar field mass squared is negative but above the Breitenlohner-Freedman bound,
+  avoiding bulk instability
+- Probe limit where scalar and Maxwell charges are small in Planck units so backreaction
+  on the metric is negligible
+- Scaling limit holding the product of black hole charge and scalar charge fixed while
+  the scalar charge goes to infinity
+- Planar Schwarzschild-AdS geometry providing a tunable temperature via the black
+  hole horizon
 problem_structure:
-  objects: Planar Schwarzschild-AdS black hole metric, Maxwell gauge field, charged complex scalar field
-    in 3+1 dimensional bulk gravity; dual boundary CFT operators and condensate.
-  unknown: The critical temperature T_c as a function of charge density, the superfluid density n_s(T),
-    the frequency-dependent conductivity sigma(omega), and the energy gap for charged excitations.
-  constraints: Fields must be smooth on the black hole horizon with ingoing-wave boundary conditions;
-    scalar mass must respect the Breitenlohner-Freedman bound; backreaction must remain negligible (probe
-    limit); solutions must be regular in the bulk.
-  objective: Identify a gravitational dual that exhibits a second-order phase transition to a superconducting
-    state with a gap in the real conductivity, a delta function at zero frequency, and linearly vanishing
-    superfluid density near T_c.
-  regime: Strongly coupled 2+1 dimensional boundary field theory at finite temperature and finite charge
-    density, probed via classical 3+1 dimensional gravity in the probe (non-backreacting) limit.
-  invariants: 'Ferrell-Glover sum rule: the integral of Re[sigma(omega)] over frequency is constant independent
-    of temperature; the area lost from the gap is exactly compensated by the delta function at omega=0.'
+  objects: Planar Schwarzschild-AdS black hole metric, Maxwell gauge field, charged
+    complex scalar field in 3+1 dimensional bulk gravity; dual boundary CFT operators
+    and condensate.
+  unknown: The critical temperature T_c as a function of charge density, the superfluid
+    density n_s(T), the frequency-dependent conductivity sigma(omega), and the energy
+    gap for charged excitations.
+  constraints: Fields must be smooth on the black hole horizon with ingoing-wave boundary
+    conditions; scalar mass must respect the Breitenlohner-Freedman bound; backreaction
+    must remain negligible (probe limit); solutions must be regular in the bulk.
+  objective: Identify a gravitational dual that exhibits a second-order phase transition
+    to a superconducting state with a gap in the real conductivity, a delta function
+    at zero frequency, and linearly vanishing superfluid density near T_c.
+  regime: Strongly coupled 2+1 dimensional boundary field theory at finite temperature
+    and finite charge density, probed via classical 3+1 dimensional gravity in the
+    probe (non-backreacting) limit.
+  invariants: 'Ferrell-Glover sum rule: the integral of Re[sigma(omega)] over frequency
+    is constant independent of temperature; the area lost from the gap is exactly
+    compensated by the delta function at omega=0.'
 failed_attempts:
 - approach: Neutral scalar hair on neutral AdS black holes (Hertog's no-hair theorem)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Hertog showed that neutral AdS black holes can have neutral scalar hair only if the theory
-    is unstable, meaning a neutral black hole background cannot provide a stable dual description of a
-    superconductor without introducing pathological instabilities.
+  why_it_failed: Hertog showed that neutral AdS black holes can have neutral scalar
+    hair only if the theory is unstable, meaning a neutral black hole background cannot
+    provide a stable dual description of a superconductor without introducing pathological
+    instabilities.
   span: s:004
-- approach: Full Einstein-Maxwell-scalar theory with charged black holes (Gubser's proposal)
+- approach: Full Einstein-Maxwell-scalar theory with charged black holes (Gubser's
+    proposal)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The full Einstein-Maxwell-scalar theory involves significant backreaction of the Maxwell
-    and scalar fields on the bulk spacetime metric, making analytical and numerical solutions extremely
-    difficult and preventing a clean tractable model of superconductivity.
+  why_it_failed: The full Einstein-Maxwell-scalar theory involves significant backreaction
+    of the Maxwell and scalar fields on the bulk spacetime metric, making analytical
+    and numerical solutions extremely difficult and preventing a clean tractable model
+    of superconductivity.
   span: s:007
 operator_interface:
   requires:
-  - A gravitational background admitting a horizon at finite temperature (e.g., planar Schwarzschild-AdS
-    black hole)
-  - A charged matter field whose effective mass squared lies above the critical stability bound (BF bound)
-    of the background geometry
-  - A controlled scaling limit in which matter-field backreaction on the background metric is parametrically
-    suppressed
+  - A gravitational background admitting a horizon at finite temperature (e.g., planar
+    Schwarzschild-AdS black hole)
+  - A charged matter field whose effective mass squared lies above the critical stability
+    bound (BF bound) of the background geometry
+  - A controlled scaling limit in which matter-field backreaction on the background
+    metric is parametrically suppressed
   produces:
-  - A second-order phase transition at a critical temperature T_c with an order parameter vanishing continuously
-    below T_c
-  - A frequency-dependent conductivity exhibiting a gap in the real part and a delta-function at zero
-    frequency (infinite DC conductivity) below T_c
-  - A superfluid density vanishing linearly in (T_c - T), consistent with Landau-Ginzburg scaling
+  - A second-order phase transition at a critical temperature T_c with an order parameter
+    vanishing continuously below T_c
+  - A frequency-dependent conductivity exhibiting a gap in the real part and a delta-function
+    at zero frequency (infinite DC conductivity) below T_c
+  - A superfluid density vanishing linearly in (T_c - T), consistent with Landau-Ginzburg
+    scaling
   conflicts_with:
-  - When the condensate grows large enough that backreaction on the background metric can no longer be
-    neglected, the probe approximation breaks down
-  - When the matter-field mass squared falls below the critical stability bound, the background itself
-    becomes unstable and the phase-transition interpretation is lost
+  - When the condensate grows large enough that backreaction on the background metric
+    can no longer be neglected, the probe approximation breaks down
+  - When the matter-field mass squared falls below the critical stability bound, the
+    background itself becomes unstable and the phase-transition interpretation is
+    lost
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: horizon_condensate_phase_transition
-  abstract_form: 'Introduce a finite-temperature gravitational horizon and a charged matter field above
-    the stability bound; in a controlled backreaction-free limit, the matter field develops a horizon-condensate
-    whose onset constitutes a second-order phase transition with a critical temperature set by the charge
-    density.
+  abstract_form: 'Introduce a finite-temperature gravitational horizon and a charged
+    matter field above the stability bound; in a controlled backreaction-free limit,
+    the matter field develops a horizon-condensate whose onset constitutes a second-order
+    phase transition with a critical temperature set by the charge density.
 
     '
-  before_state: 'A gravitational background with a horizon at finite temperature and a massive charged
-    matter field whose effective mass squared is negative but above the critical stability bound; no condensate
-    exists and the system is in a symmetric (normal) phase.
+  before_state: 'A gravitational background with a horizon at finite temperature and
+    a massive charged matter field whose effective mass squared is negative but above
+    the critical stability bound; no condensate exists and the system is in a symmetric
+    (normal) phase.
 
     '
-  obstacle: 'Neutral gravitational backgrounds with horizons cannot support stable matter-field condensates
-    (scalar hair) without introducing pathologies; charged backgrounds with full backreaction are analytically
-    and numerically intractable.
+  obstacle: 'Neutral gravitational backgrounds with horizons cannot support stable
+    matter-field condensates (scalar hair) without introducing pathologies; charged
+    backgrounds with full backreaction are analytically and numerically intractable.
 
     '
-  transformation: 'Take a controlled scaling limit in which the product of the background charge and the
-    matter-field charge is held fixed while the matter-field charge is sent to infinity, decoupling the
-    matter sector from metric backreaction; solve the resulting linearized matter-field equations on the
-    fixed black-hole background to obtain a condensate branch that bifurcates from the normal branch at
-    a critical temperature.
+  transformation: 'Take a controlled scaling limit in which the product of the background
+    charge and the matter-field charge is held fixed while the matter-field charge
+    is sent to infinity, decoupling the matter sector from metric backreaction; solve
+    the resulting linearized matter-field equations on the fixed black-hole background
+    to obtain a condensate branch that bifurcates from the normal branch at a critical
+    temperature.
 
     '
-  invariant_exploited: 'The Breitenlohner-Freedman stability bound on the matter-field mass squared in
-    asymptotically AdS spacetime: a negative mass squared above this bound does not trigger a bulk instability,
-    allowing the condensate to form as a genuine second-order phase transition rather than a catastrophic
-    decay.
+  invariant_exploited: 'The Breitenlohner-Freedman stability bound on the matter-field
+    mass squared in asymptotically AdS spacetime: a negative mass squared above this
+    bound does not trigger a bulk instability, allowing the condensate to form as
+    a genuine second-order phase transition rather than a catastrophic decay.
 
     '
-  cost_paid: 'The probe (test-field) approximation neglects all backreaction of the matter and gauge fields
-    on the background metric; this is valid only when the condensate is small in Planck units, and breaks
-    down as the condensate grows (e.g., diverging as T^{-1/6} for certain operator choices at low temperature).
+  cost_paid: 'The probe (test-field) approximation neglects all backreaction of the
+    matter and gauge fields on the background metric; this is valid only when the
+    condensate is small in Planck units, and breaks down as the condensate grows (e.g.,
+    diverging as T^{-1/6} for certain operator choices at low temperature).
 
     '
   preconditions:
-  - A gravitational background admitting a regular horizon at finite temperature (pure AdS with zero mass
-    does not suffice)
-  - The matter-field effective mass squared must lie above the critical stability bound of the asymptotic
-    geometry
-  - A scaling limit must exist that suppresses backreaction while retaining a non-trivial condensate-to-charge-density
-    ratio
+  - A gravitational background admitting a regular horizon at finite temperature (pure
+    AdS with zero mass does not suffice)
+  - The matter-field effective mass squared must lie above the critical stability
+    bound of the asymptotic geometry
+  - A scaling limit must exist that suppresses backreaction while retaining a non-trivial
+    condensate-to-charge-density ratio
   failure_modes:
-  - When the condensate becomes large, backreaction on the metric is no longer negligible and the probe
-    approximation fails
-  - If the matter-field mass squared drops below the critical stability bound, the background becomes
-    unstable and no controlled phase transition can be defined
-  - Without a horizon (zero-temperature limit), no smooth solutions exist on the Poincaré patch, making
-    finite-temperature thermodynamics inaccessible
+  - When the condensate becomes large, backreaction on the metric is no longer negligible
+    and the probe approximation fails
+  - If the matter-field mass squared drops below the critical stability bound, the
+    background becomes unstable and no controlled phase transition can be defined
+  - Without a horizon (zero-temperature limit), no smooth solutions exist on the Poincaré
+    patch, making finite-temperature thermodynamics inaccessible
 sources:
 - id: ARXIV-0803.3295
   title: Building a Holographic Superconductor
@@ -173,6 +189,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,143 +12,168 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 89d2c7d25fdade7dccd23678526fbaaecec0ae25895f103b301eaa87e42bde71
-one_sentence_insight: The maximum non-contact energy and momentum exchange between two flat media is found
-  by treating each electromagnetic mode as a transmission channel and optimizing reflectivity via calculus
-  of variations.
-the_trick: Recast the fluctuational electrodynamics problem as a Landauer-type transmission problem over
-  individual (ω, q) eigenmodes, each carrying a transmission probability τ ≤ 1. Then apply Euler-Lagrange
-  equations from the calculus of variations to the flux integral, yielding closed-form optimal reflectivity
-  coefficients — zero reflectivity in the evanescent regime and a specific algebraic condition in the
-  radiative regime.
-counterfactual: Without the variational reformulation, one would have to guess or numerically optimize
-  reflectivity profiles mode-by-mode across both propagating and evanescent domains, missing the analytic
-  insight that optimal evanescent reflectivity is identically zero and that the radiative optimum satisfies
-  a specific algebraic relation coupling both media.
+one_sentence_insight: The maximum non-contact energy and momentum exchange between
+  two flat media is found by treating each electromagnetic mode as a transmission
+  channel and optimizing reflectivity via calculus of variations.
+the_trick: Recast the fluctuational electrodynamics problem as a Landauer-type transmission
+  problem over individual (ω, q) eigenmodes, each carrying a transmission probability
+  τ ≤ 1. Then apply Euler-Lagrange equations from the calculus of variations to the
+  flux integral, yielding closed-form optimal reflectivity coefficients — zero reflectivity
+  in the evanescent regime and a specific algebraic condition in the radiative regime.
+counterfactual: Without the variational reformulation, one would have to guess or
+  numerically optimize reflectivity profiles mode-by-mode across both propagating
+  and evanescent domains, missing the analytic insight that optimal evanescent reflectivity
+  is identically zero and that the radiative optimum satisfies a specific algebraic
+  relation coupling both media.
 enabling_conditions:
-- Flat, semi-infinite planar geometry allowing description by scalar reflectivity coefficients R_A and
-  R_B
+- Flat, semi-infinite planar geometry allowing description by scalar reflectivity
+  coefficients R_A and R_B
 - Local (non-nonlocal) material response so that ε(ω) suffices without spatial dispersion
-- Separation distance Δ above the Thomas-Fermi screening length (metals) or interatomic distance (dielectrics)
-- Fluctuational electrodynamics framework valid for thermal electromagnetic fields in equilibrium
-- Vacuum gap between media so that transmission probabilities factorize into simple reflectivity functionals
+- Separation distance Δ above the Thomas-Fermi screening length (metals) or interatomic
+  distance (dielectrics)
+- Fluctuational electrodynamics framework valid for thermal electromagnetic fields
+  in equilibrium
+- Vacuum gap between media so that transmission probabilities factorize into simple
+  reflectivity functionals
 problem_structure:
-  objects: Electromagnetic eigenmodes labeled by frequency ω and in-plane wavevector q, each carrying
-    energy ℏω and momentum ℏq; reflectivity coefficients R_A(ω,q) and R_B(ω,q) for each medium; transmission
-    probability τ_{A→B}(ω,q,Δ) ∈ [0,1]; vacuum gap separation Δ.
-  unknown: The optimal reflectivity functions R_A^opt(ω,q) and R_B^opt(ω,q) that maximize the net ζ-flux
-    (energy or momentum) between the two media, and the resulting upper bound on flux at any separation.
-  constraints: Reflectivity must satisfy |R| ≤ 1 (passive media); modes split into propagating (q < ω/c)
-    and evanescent (q > ω/c) with evanescent modes exponentially damped by e^{-2γΔ}; separation bounded
-    below by non-local screening length; planar geometry only; local material response assumed.
-  objective: Maximize the net ζ-flux integral over (ω,q)-space by choosing optimal reflectivity profiles,
-    then derive the absolute upper bound on non-contact energy and momentum transfer.
-  regime: All separation distances from far-field (Δ ≫ λ_T, where Stefan-Boltzmann law holds) through
-    near-field/subwavelength (Δ ≲ λ_T, where evanescent tunnelling dominates), bounded below by the non-local
-    screening length.
-  invariants: Total number of electromagnetic modes is conserved (unitarity of scattering); transmission
-    probability τ ≤ 1 for passive media; in the far-field limit only propagating modes contribute and
-    the Stefan-Boltzmann law is recovered; the quantum of thermal conductance g₀ = πk_BT/(3ℏ) sets the
-    per-channel scale.
+  objects: Electromagnetic eigenmodes labeled by frequency ω and in-plane wavevector
+    q, each carrying energy ℏω and momentum ℏq; reflectivity coefficients R_A(ω,q)
+    and R_B(ω,q) for each medium; transmission probability τ_{A→B}(ω,q,Δ) ∈ [0,1];
+    vacuum gap separation Δ.
+  unknown: The optimal reflectivity functions R_A^opt(ω,q) and R_B^opt(ω,q) that maximize
+    the net ζ-flux (energy or momentum) between the two media, and the resulting upper
+    bound on flux at any separation.
+  constraints: Reflectivity must satisfy |R| ≤ 1 (passive media); modes split into
+    propagating (q < ω/c) and evanescent (q > ω/c) with evanescent modes exponentially
+    damped by e^{-2γΔ}; separation bounded below by non-local screening length; planar
+    geometry only; local material response assumed.
+  objective: Maximize the net ζ-flux integral over (ω,q)-space by choosing optimal
+    reflectivity profiles, then derive the absolute upper bound on non-contact energy
+    and momentum transfer.
+  regime: All separation distances from far-field (Δ ≫ λ_T, where Stefan-Boltzmann
+    law holds) through near-field/subwavelength (Δ ≲ λ_T, where evanescent tunnelling
+    dominates), bounded below by the non-local screening length.
+  invariants: Total number of electromagnetic modes is conserved (unitarity of scattering);
+    transmission probability τ ≤ 1 for passive media; in the far-field limit only
+    propagating modes contribute and the Stefan-Boltzmann law is recovered; the quantum
+    of thermal conductance g₀ = πk_BT/(3ℏ) sets the per-channel scale.
 failed_attempts:
-- approach: Fluctuational electrodynamics (Polder-van Hove formalism) computing flux for given material
-    properties
+- approach: Fluctuational electrodynamics (Polder-van Hove formalism) computing flux
+    for given material properties
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches could calculate the transfer for a specific pair of media but could
-    not answer the inverse question of what maximum transfer is achievable and what reflectivity profile
-    realizes it, because the flux expression involves coupled integrals over both propagating and evanescent
-    wavevector domains that standard fluctuational electrodynamics does not address as an optimization
+  why_it_failed: These approaches could calculate the transfer for a specific pair
+    of media but could not answer the inverse question of what maximum transfer is
+    achievable and what reflectivity profile realizes it, because the flux expression
+    involves coupled integrals over both propagating and evanescent wavevector domains
+    that standard fluctuational electrodynamics does not address as an optimization
     problem.
   span: s:009
-- approach: Quantum field theory methods for computing radiative transfer between bodies
+- approach: Quantum field theory methods for computing radiative transfer between
+    bodies
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: QFT methods computed flux for given material properties but lacked the functional optimization
-    framework needed to simultaneously extremize over the full reflectivity function R(ω,q) for both polarizations
-    across both radiative and non-radiative regimes.
+  why_it_failed: QFT methods computed flux for given material properties but lacked
+    the functional optimization framework needed to simultaneously extremize over
+    the full reflectivity function R(ω,q) for both polarizations across both radiative
+    and non-radiative regimes.
   span: s:012
 - approach: Mode-by-mode numerical optimization of reflectivity profiles
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Optimizing over the full reflectivity function for both polarizations simultaneously
-    across both propagating and evanescent domains is a functional optimization problem whose dimensionality
-    grows with the continuum of (ω,q) modes, making brute-force numerical search intractable without the
-    variational structure.
+  why_it_failed: Optimizing over the full reflectivity function for both polarizations
+    simultaneously across both propagating and evanescent domains is a functional
+    optimization problem whose dimensionality grows with the continuum of (ω,q) modes,
+    making brute-force numerical search intractable without the variational structure.
   span: s:010
 operator_interface:
   requires:
-  - A bilinear flux integral over a continuum of modes labeled by (frequency, wavevector) with a transmission
-    probability bounded in [0,1]
-  - Reflectivity (or scattering) coefficients expressible as functionals of material response for each
-    mode
-  - A clear separation of mode space into propagating and evanescent (or equivalently, below-threshold
-    and above-threshold) subdomains
-  - Local constitutive response (permittivity or equivalent) valid at all relevant length scales
+  - A bilinear flux integral over a continuum of modes labeled by (frequency, wavevector)
+    with a transmission probability bounded in [0,1]
+  - Reflectivity (or scattering) coefficients expressible as functionals of material
+    response for each mode
+  - A clear separation of mode space into propagating and evanescent (or equivalently,
+    below-threshold and above-threshold) subdomains
+  - Local constitutive response (permittivity or equivalent) valid at all relevant
+    length scales
   produces:
-  - Closed-form optimal coefficient functions (e.g., reflectivity) that extremize the flux integral, split
-    by subdomain
-  - An analytic upper bound on total transfer as a function of separation or coupling strength
-  - A per-mode transmission probability achieving the bound, interpretable as a Landauer channel occupancy
+  - Closed-form optimal coefficient functions (e.g., reflectivity) that extremize
+    the flux integral, split by subdomain
+  - An analytic upper bound on total transfer as a function of separation or coupling
+    strength
+  - A per-mode transmission probability achieving the bound, interpretable as a Landauer
+    channel occupancy
   conflicts_with:
-  - Non-local or spatially dispersive constitutive response invalidates the scalar reflectivity parameterization
-  - Non-planar or curved geometries where simple reflectivity coefficients do not capture mode coupling
-  - Relativistic or ultra-high-velocity regimes where the non-relativistic mode expansion breaks down
+  - Non-local or spatially dispersive constitutive response invalidates the scalar
+    reflectivity parameterization
+  - Non-planar or curved geometries where simple reflectivity coefficients do not
+    capture mode coupling
+  - Relativistic or ultra-high-velocity regimes where the non-relativistic mode expansion
+    breaks down
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Reformulate a bilinear flux between two systems as a Landauer-type integral over independent
-    transmission channels, then apply the Euler-Lagrange equations of the calculus of variations to derive
-    closed-form optimal channel transmission coefficients that extremize the total flux.
+  abstract_form: 'Reformulate a bilinear flux between two systems as a Landauer-type
+    integral over independent transmission channels, then apply the Euler-Lagrange
+    equations of the calculus of variations to derive closed-form optimal channel
+    transmission coefficients that extremize the total flux.
 
     '
-  before_state: 'A flux (energy, momentum, or information) between two systems is expressible as an integral
-    over a continuum of modes, each weighted by a transmission probability that depends on unknown coefficient
-    functions (e.g., reflectivities) of the two systems. The coefficient functions are unconstrained except
-    for physical bounds (0 <= coefficient <= 1).
+  before_state: 'A flux (energy, momentum, or information) between two systems is
+    expressible as an integral over a continuum of modes, each weighted by a transmission
+    probability that depends on unknown coefficient functions (e.g., reflectivities)
+    of the two systems. The coefficient functions are unconstrained except for physical
+    bounds (0 <= coefficient <= 1).
 
     '
-  obstacle: 'The flux is a functional of the coefficient functions over a multi-dimensional mode space
-    that splits into qualitatively distinct subdomains (e.g., propagating vs. evanescent), each with different
-    damping behavior. Direct optimization over the full function space without exploiting the variational
-    structure would require brute-force numerical search mode-by-mode, missing analytic structure.
+  obstacle: 'The flux is a functional of the coefficient functions over a multi-dimensional
+    mode space that splits into qualitatively distinct subdomains (e.g., propagating
+    vs. evanescent), each with different damping behavior. Direct optimization over
+    the full function space without exploiting the variational structure would require
+    brute-force numerical search mode-by-mode, missing analytic structure.
 
     '
-  transformation: '(1) Decompose the flux into a sum/integral over independent channels, each carrying
-    a bounded transmission probability expressed as a functional of the coefficient functions. (2) Apply
-    the fundamental lemma of the calculus of variations to the resulting integral, deriving Euler-Lagrange
-    equations for the real and imaginary parts of each coefficient function. (3) Solve the Euler-Lagrange
-    equations separately in each subdomain, yielding closed-form optimal coefficients (e.g., zero reflectivity
-    in the evanescent subdomain, an algebraic relation in the propagating subdomain).
+  transformation: '(1) Decompose the flux into a sum/integral over independent channels,
+    each carrying a bounded transmission probability expressed as a functional of
+    the coefficient functions. (2) Apply the fundamental lemma of the calculus of
+    variations to the resulting integral, deriving Euler-Lagrange equations for the
+    real and imaginary parts of each coefficient function. (3) Solve the Euler-Lagrange
+    equations separately in each subdomain, yielding closed-form optimal coefficients
+    (e.g., zero reflectivity in the evanescent subdomain, an algebraic relation in
+    the propagating subdomain).
 
     '
-  invariant_exploited: 'The mode decomposition diagonalizes the problem: each (frequency, wavevector)
-    channel contributes independently to the flux, so the variational derivative with respect to the coefficient
-    at each mode point can be taken independently (fundamental lemma). The transmission probability is
-    bounded above by 1, so the unconstrained extremum is physically admissible when it lies within bounds.
+  invariant_exploited: 'The mode decomposition diagonalizes the problem: each (frequency,
+    wavevector) channel contributes independently to the flux, so the variational
+    derivative with respect to the coefficient at each mode point can be taken independently
+    (fundamental lemma). The transmission probability is bounded above by 1, so the
+    unconstrained extremum is physically admissible when it lies within bounds.
 
     '
-  cost_paid: 'The formulation requires local constitutive response (no spatial dispersion), planar geometry
-    (so that modes are labeled by simple wavevectors rather than full scattering matrices), and a mode
-    decomposition that remains valid at all relevant scales. A cutoff wavevector (set by material screening
-    or interatomic spacing) must be imposed to regularize the evanescent integral, which otherwise diverges.
+  cost_paid: 'The formulation requires local constitutive response (no spatial dispersion),
+    planar geometry (so that modes are labeled by simple wavevectors rather than full
+    scattering matrices), and a mode decomposition that remains valid at all relevant
+    scales. A cutoff wavevector (set by material screening or interatomic spacing)
+    must be imposed to regularize the evanescent integral, which otherwise diverges.
 
     '
   preconditions:
-  - Flux is bilinear in mode amplitudes and expressible as an integral over a continuum of independent
-    channels
-  - Each channel's transmission probability is a bounded functional of a small number of coefficient functions
-    (e.g., reflectivities) of the two systems
-  - Mode space admits a clean partition into subdomains with qualitatively different behavior (e.g., propagating
-    vs. evanescent)
-  - Constitutive response is local (no spatial dispersion) and geometry is planar or layered
+  - Flux is bilinear in mode amplitudes and expressible as an integral over a continuum
+    of independent channels
+  - Each channel's transmission probability is a bounded functional of a small number
+    of coefficient functions (e.g., reflectivities) of the two systems
+  - Mode space admits a clean partition into subdomains with qualitatively different
+    behavior (e.g., propagating vs. evanescent)
+  - Constitutive response is local (no spatial dispersion) and geometry is planar
+    or layered
   failure_modes:
-  - Non-local or spatially dispersive material response invalidates the scalar reflectivity parameterization,
-    requiring full scattering-matrix treatment
-  - Non-planar or curved geometries where mode coupling across channels prevents independent per-mode
-    optimization
-  - Relativistic or ultra-high-velocity regimes where the non-relativistic mode expansion and the assumed
-    flux bilinearity break down
-  - Sub-cutoff length scales where the local permittivity description fails and the cutoff itself becomes
-    ill-defined
+  - Non-local or spatially dispersive material response invalidates the scalar reflectivity
+    parameterization, requiring full scattering-matrix treatment
+  - Non-planar or curved geometries where mode coupling across channels prevents independent
+    per-mode optimization
+  - Relativistic or ultra-high-velocity regimes where the non-relativistic mode expansion
+    and the assumed flux bilinearity break down
+  - Sub-cutoff length scales where the local permittivity description fails and the
+    cutoff itself becomes ill-defined
 sources:
 - id: ARXIV-1009.4598
   title: Fundamental limits for non-contact transfers between two bodies
@@ -194,6 +219,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

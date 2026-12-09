@@ -12,119 +12,135 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d0510c9301cc16381e2ba19723e245aa9ad00c8971a1549e6b3125d3ce2fb5c6
-one_sentence_insight: Conformal prediction wraps any black-box model with a calibration layer that produces
-  prediction sets with exact finite-sample coverage guarantees, requiring no distributional assumptions.
-the_trick: Compute a conformal score on held-out calibration data, extract the ⌈(n+1)(1−α)⌉/n empirical
-  quantile q̂, and at test time include every label whose score falls below q̂. The exchangeability of
-  calibration and test points makes the rank of the test point's score uniformly distributed, so coverage
-  holds regardless of model quality or data distribution.
-counterfactual: Without conformal calibration, softmax outputs or variance estimates are taken at face
-  value and may be arbitrarily overfit or untrustworthy, yielding prediction sets with no coverage guarantee
-  whatsoever.
+one_sentence_insight: Conformal prediction wraps any black-box model with a calibration
+  layer that produces prediction sets with exact finite-sample coverage guarantees,
+  requiring no distributional assumptions.
+the_trick: Compute a conformal score on held-out calibration data, extract the ⌈(n+1)(1−α)⌉/n
+  empirical quantile q̂, and at test time include every label whose score falls below
+  q̂. The exchangeability of calibration and test points makes the rank of the test
+  point's score uniformly distributed, so coverage holds regardless of model quality
+  or data distribution.
+counterfactual: Without conformal calibration, softmax outputs or variance estimates
+  are taken at face value and may be arbitrarily overfit or untrustworthy, yielding
+  prediction sets with no coverage guarantee whatsoever.
 enabling_conditions:
 - Calibration and test points must be exchangeable (i.i.d.)
-- A conformal score function s(x,y) must be definable that ranks disagreement with the true label
+- A conformal score function s(x,y) must be definable that ranks disagreement with
+  the true label
 - A finite calibration set of size n must be available and held out from training
-- The score function quality determines set usefulness (adaptive sets require informative scores)
+- The score function quality determines set usefulness (adaptive sets require informative
+  scores)
 problem_structure:
-  objects: Pre-trained model f̂ producing heuristic uncertainty signals; conformal score function s(x,y)
-    ∈ ℝ; calibration set of n i.i.d. pairs (X₁,Y₁),…,(Xₙ,Yₙ); empirical quantile q̂; prediction set C(X_test)
-    ⊆ label space.
-  unknown: The prediction set C(X_test) for each test input such that P(Y_test ∈ C(X_test)) ≥ 1 − α, and
-    the quantile threshold q̂ that achieves this.
-  constraints: Calibration and test points must be i.i.d. (exchangeable); no assumptions on data distribution,
-    model architecture, or score function quality; finite-sample guarantee required (no asymptotics).
-  objective: Construct prediction sets satisfying finite-sample, distribution-free coverage at level 1
-    − α while maximizing informativeness (small set sizes) through score function design.
-  regime: Finite-sample regime with n calibration points; no asymptotic assumptions; works for any sample
-    size though quantile granularity is limited by n.
-  invariants: The coverage guarantee P(Y_test ∈ C(X_test)) ≥ 1 − α holds for any score function and any
-    data distribution as long as exchangeability is maintained; the quantile formula ⌈(n+1)(1−α)⌉/n is
-    distribution-free.
+  objects: Pre-trained model f̂ producing heuristic uncertainty signals; conformal
+    score function s(x,y) ∈ ℝ; calibration set of n i.i.d. pairs (X₁,Y₁),…,(Xₙ,Yₙ);
+    empirical quantile q̂; prediction set C(X_test) ⊆ label space.
+  unknown: The prediction set C(X_test) for each test input such that P(Y_test ∈ C(X_test))
+    ≥ 1 − α, and the quantile threshold q̂ that achieves this.
+  constraints: Calibration and test points must be i.i.d. (exchangeable); no assumptions
+    on data distribution, model architecture, or score function quality; finite-sample
+    guarantee required (no asymptotics).
+  objective: Construct prediction sets satisfying finite-sample, distribution-free
+    coverage at level 1 − α while maximizing informativeness (small set sizes) through
+    score function design.
+  regime: Finite-sample regime with n calibration points; no asymptotic assumptions;
+    works for any sample size though quantile granularity is limited by n.
+  invariants: The coverage guarantee P(Y_test ∈ C(X_test)) ≥ 1 − α holds for any score
+    function and any data distribution as long as exchangeability is maintained; the
+    quantile formula ⌈(n+1)(1−α)⌉/n is distribution-free.
 failed_attempts:
-- approach: Softmax outputs or variance estimates taken at face value as uncertainty measures
+- approach: Softmax outputs or variance estimates taken at face value as uncertainty
+    measures
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These quantities attempt to measure conditional probability or standard deviation but
-    carry no finite-sample guarantee; they can be arbitrarily miscalibrated due to overfitting, distribution
-    shift, or model misspecification.
+  why_it_failed: These quantities attempt to measure conditional probability or standard
+    deviation but carry no finite-sample guarantee; they can be arbitrarily miscalibrated
+    due to overfitting, distribution shift, or model misspecification.
   span: s:010
-- approach: Bayesian approaches relying on correctly specified models and asymptotically large n
+- approach: Bayesian approaches relying on correctly specified models and asymptotically
+    large n
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Bayesian approaches rely on unverifiable assumptions like a correctly specified model
-    and asymptotically large n, which are rarely satisfied in practice.
+  why_it_failed: Bayesian approaches rely on unverifiable assumptions like a correctly
+    specified model and asymptotically large n, which are rarely satisfied in practice.
   span: s:031
 - approach: Quantile regression outputs taken at face value
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Simply taking quantile regression outputs at face value fails because the fitted quantiles
-    may be inaccurate, providing no rigorous coverage guarantee.
+  why_it_failed: Simply taking quantile regression outputs at face value fails because
+    the fitted quantiles may be inaccurate, providing no rigorous coverage guarantee.
   span: s:020
 operator_interface:
   requires:
-  - A pre-trained model producing any real-valued score function s(x,y) (no calibration of the score itself
-    needed)
-  - A held-out calibration set of n i.i.d. (or exchangeable) labeled pairs disjoint from training and
-    test data
+  - A pre-trained model producing any real-valued score function s(x,y) (no calibration
+    of the score itself needed)
+  - A held-out calibration set of n i.i.d. (or exchangeable) labeled pairs disjoint
+    from training and test data
   - A user-specified target error rate alpha in (0,1)
   produces:
-  - Prediction sets C(X_test) with finite-sample marginal coverage guarantee P(Y in C(X)) >= 1 - alpha,
-    distribution-free and model-agnostic
-  - A single scalar threshold q_hat computable in O(n log n) time from sorted calibration scores
+  - Prediction sets C(X_test) with finite-sample marginal coverage guarantee P(Y in
+    C(X)) >= 1 - alpha, distribution-free and model-agnostic
+  - A single scalar threshold q_hat computable in O(n log n) time from sorted calibration
+    scores
   conflicts_with:
-  - Distribution shift between calibration and test distributions (exchangeability violated)
+  - Distribution shift between calibration and test distributions (exchangeability
+    violated)
   - Tasks requiring conditional (per-x) coverage guarantees without additional assumptions
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A universal calibration layer reduces the problem of distribution-free uncertainty quantification
-    to computing a single empirical quantile of held-out scores, converting any black-box model''s heuristic
-    uncertainty into prediction sets with finite-sample coverage guarantees regardless of model quality
-    or data distribution.
+  abstract_form: 'A universal calibration layer reduces the problem of distribution-free
+    uncertainty quantification to computing a single empirical quantile of held-out
+    scores, converting any black-box model''s heuristic uncertainty into prediction
+    sets with finite-sample coverage guarantees regardless of model quality or data
+    distribution.
 
     '
-  before_state: 'A pre-trained model outputs heuristic uncertainty signals (softmax scores, variance estimates,
-    posterior densities) that attempt to measure confidence but carry no finite-sample guarantee; these
-    signals may be arbitrarily miscalibrated due to overfitting, misspecification, or distribution shift.
+  before_state: 'A pre-trained model outputs heuristic uncertainty signals (softmax
+    scores, variance estimates, posterior densities) that attempt to measure confidence
+    but carry no finite-sample guarantee; these signals may be arbitrarily miscalibrated
+    due to overfitting, misspecification, or distribution shift.
 
     '
-  obstacle: 'The gap between a model''s internal uncertainty signal and a rigorous, distribution-free
-    coverage guarantee: no existing approach provides finite-sample validity without unverifiable assumptions
-    (correct model specification, asymptotic n, or known data distribution).
+  obstacle: 'The gap between a model''s internal uncertainty signal and a rigorous,
+    distribution-free coverage guarantee: no existing approach provides finite-sample
+    validity without unverifiable assumptions (correct model specification, asymptotic
+    n, or known data distribution).
 
     '
-  transformation: '(1) Define any score function s(x,y) large when the model is wrong. (2) Compute scores
-    on n fresh i.i.d. calibration pairs. (3) Set q_hat to the ceil((n+1)(1-alpha))/n empirical quantile
-    of those scores. (4) At test time, include all labels y where s(X_test, y) <= q_hat. The exchangeability
-    of calibration and test points makes the rank of the test score uniformly distributed, yielding exact
-    marginal coverage.
+  transformation: '(1) Define any score function s(x,y) large when the model is wrong.
+    (2) Compute scores on n fresh i.i.d. calibration pairs. (3) Set q_hat to the ceil((n+1)(1-alpha))/n
+    empirical quantile of those scores. (4) At test time, include all labels y where
+    s(X_test, y) <= q_hat. The exchangeability of calibration and test points makes
+    the rank of the test score uniformly distributed, yielding exact marginal coverage.
 
     '
-  invariant_exploited: 'Exchangeability (i.i.d.) of calibration and test points: the rank of the test
-    point''s score among the n+1 combined scores is uniformly distributed over {1, ..., n+1}, making the
-    quantile threshold valid regardless of the score function''s quality or the underlying data distribution.
+  invariant_exploited: 'Exchangeability (i.i.d.) of calibration and test points: the
+    rank of the test point''s score among the n+1 combined scores is uniformly distributed
+    over {1, ..., n+1}, making the quantile threshold valid regardless of the score
+    function''s quality or the underlying data distribution.
 
     '
-  cost_paid: 'Requires n fresh held-out calibration pairs (data cost); prediction set sizes are determined
-    entirely by score function quality (if scores are uninformative, sets are large and useless despite
-    valid coverage); no conditional coverage guarantee is implied—only marginal coverage holds; the finite-sample
-    correction ceil((n+1)(1-alpha))/n can be conservative for small n.
+  cost_paid: 'Requires n fresh held-out calibration pairs (data cost); prediction
+    set sizes are determined entirely by score function quality (if scores are uninformative,
+    sets are large and useless despite valid coverage); no conditional coverage guarantee
+    is implied—only marginal coverage holds; the finite-sample correction ceil((n+1)(1-alpha))/n
+    can be conservative for small n.
 
     '
   preconditions:
   - Calibration and test points must be i.i.d. or exchangeable (no distribution shift)
-  - A score function s(x,y) must be definable that is large when the model disagrees with the true label
-  - Sufficient calibration data n to achieve a non-trivial quantile (n >= 1/(1-alpha) for non-vacuous
-    guarantee)
+  - A score function s(x,y) must be definable that is large when the model disagrees
+    with the true label
+  - Sufficient calibration data n to achieve a non-trivial quantile (n >= 1/(1-alpha)
+    for non-vacuous guarantee)
   failure_modes:
-  - Distribution shift between calibration and test sets breaks exchangeability and voids the coverage
-    guarantee
-  - Uninformative score functions yield valid but useless (large) prediction sets containing random samples
-    of the label space
-  - Conditional coverage (per-x guarantee) is not implied; prediction sets may systematically under-cover
-    for specific subpopulations
-  - Very small calibration sets n force the quantile to the maximum observed score, producing overly conservative
-    sets
+  - Distribution shift between calibration and test sets breaks exchangeability and
+    voids the coverage guarantee
+  - Uninformative score functions yield valid but useless (large) prediction sets
+    containing random samples of the label space
+  - Conditional coverage (per-x guarantee) is not implied; prediction sets may systematically
+    under-cover for specific subpopulations
+  - Very small calibration sets n force the quantile to the maximum observed score,
+    producing overly conservative sets
 sources:
 - id: ARXIV-2107.07511
   title: 'Conformal Prediction: A Gentle Introduction'
@@ -168,6 +184,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

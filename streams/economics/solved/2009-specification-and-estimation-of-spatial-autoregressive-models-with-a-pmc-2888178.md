@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-2888178
 kind: solved_problem
-title: Specification and estimation of spatial autoregressive models with autoregressive and heteroskedastic
-  disturbances
+title: Specification and estimation of spatial autoregressive models with autoregressive
+  and heteroskedastic disturbances
 year: 2009
 streams:
 - economics
@@ -13,143 +13,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 24414ce2c65f397d08e86db3bfc65ff5d995f6688cd36f0ca08bc4326d257340
-one_sentence_insight: A generalized method-of-moments estimator for the spatial disturbance parameter
-  in SARAR(1,1) models remains consistent and asymptotically normal even when innovations are heteroskedastic,
-  which prior estimators could not achieve.
-the_trick: Construct two moment conditions from quadratic forms of predicted disturbances and their spatial
-  lags, then minimize a weighted nonlinear least squares objective that stays well-defined even when the
-  spatial weights matrix becomes singular at a trial parameter value. Redefine the parameter space for
-  ρ as (−1/τn, 1/τn) using the spectral radius of the weights matrix rather than the conventional (−1,
-  1) interval, ensuring the key matrix inverse always exists.
-counterfactual: Without the heteroskedasticity-robust moment conditions, the ML estimator becomes inconsistent
-  and the asymptotic distribution of GS2SLS is invalid, leaving applied researchers with no reliable inference
-  tool for spatial models with heterogeneous units. Without the corrected parameter space, row-normalizing
-  the weights matrix to force invertibility can silently misspecify the model.
+one_sentence_insight: A generalized method-of-moments estimator for the spatial disturbance
+  parameter in SARAR(1,1) models remains consistent and asymptotically normal even
+  when innovations are heteroskedastic, which prior estimators could not achieve.
+the_trick: Construct two moment conditions from quadratic forms of predicted disturbances
+  and their spatial lags, then minimize a weighted nonlinear least squares objective
+  that stays well-defined even when the spatial weights matrix becomes singular at
+  a trial parameter value. Redefine the parameter space for ρ as (−1/τn, 1/τn) using
+  the spectral radius of the weights matrix rather than the conventional (−1, 1) interval,
+  ensuring the key matrix inverse always exists.
+counterfactual: Without the heteroskedasticity-robust moment conditions, the ML estimator
+  becomes inconsistent and the asymptotic distribution of GS2SLS is invalid, leaving
+  applied researchers with no reliable inference tool for spatial models with heterogeneous
+  units. Without the corrected parameter space, row-normalizing the weights matrix
+  to force invertibility can silently misspecify the model.
 enabling_conditions:
 - Innovations are independent but may be heteroskedastic with bounded (4+η)-th moments
-- Spectral radius τn of the spatial weights matrix Mn is known or bounded by row/column sums
-- Predicted residuals ũn are n^{1/2}-consistently estimated and asymptotically linear in the true innovations
-- Smallest eigenvalue of the moment-condition matrix Γn is uniformly bounded away from zero
+- Spectral radius τn of the spatial weights matrix Mn is known or bounded by row/column
+  sums
+- Predicted residuals ũn are n^{1/2}-consistently estimated and asymptotically linear
+  in the true innovations
+- Smallest eigenvalue of the moment-condition matrix Γn is uniformly bounded away
+  from zero
 - Weighting matrix ϒ̃n converges to a positive definite limit ϒn
 problem_structure:
-  objects: A spatial autoregressive model with lagged dependent variable, exogenous regressors, and autoregressively
-    correlated disturbances, all governed by spatial weights matrices Wn and Mn over n cross-sectional
-    units.
-  unknown: The disturbance autoregressive parameter ρn, jointly with regression coefficients β and endogenous-lag
-    parameter λ, plus their joint asymptotic distribution for hypothesis testing.
-  constraints: The matrix In − ρnMn must remain nonsingular throughout the parameter space; innovations
-    εi,n are independent across units but may have unit-specific variances (heteroskedasticity); spatial
-    weights matrix elements must not all vanish uniformly as n grows.
-  objective: Consistent estimation of ρn and asymptotically valid joint inference (including HAC-type
-    variance estimates) for all model parameters under heteroskedasticity.
-  regime: Large cross-sectional sample (n → ∞) with fixed-order spatial lags; no time dimension; heteroskedastic
-    innovations permitted.
-  invariants: The moment conditions γ₁ = ρ · γ₁₂ and γ₂ = ρ · γ₂ hold exactly at the true ρ, providing
-    an identifying restriction independent of the variance structure of innovations.
+  objects: A spatial autoregressive model with lagged dependent variable, exogenous
+    regressors, and autoregressively correlated disturbances, all governed by spatial
+    weights matrices Wn and Mn over n cross-sectional units.
+  unknown: The disturbance autoregressive parameter ρn, jointly with regression coefficients
+    β and endogenous-lag parameter λ, plus their joint asymptotic distribution for
+    hypothesis testing.
+  constraints: The matrix In − ρnMn must remain nonsingular throughout the parameter
+    space; innovations εi,n are independent across units but may have unit-specific
+    variances (heteroskedasticity); spatial weights matrix elements must not all vanish
+    uniformly as n grows.
+  objective: Consistent estimation of ρn and asymptotically valid joint inference
+    (including HAC-type variance estimates) for all model parameters under heteroskedasticity.
+  regime: Large cross-sectional sample (n → ∞) with fixed-order spatial lags; no time
+    dimension; heteroskedastic innovations permitted.
+  invariants: The moment conditions γ₁ = ρ · γ₁₂ and γ₂ = ρ · γ₂ hold exactly at the
+    true ρ, providing an identifying restriction independent of the variance structure
+    of innovations.
 failed_attempts:
 - approach: Quasi-maximum likelihood estimation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The quasi-ML estimator requires computing the determinant of an n×n matrix whose entries
-    depend on the unknown parameter, creating severe computational burden for large n, and it becomes
-    inconsistent when innovations are heteroskedastic because the likelihood is misspecified.
+  why_it_failed: The quasi-ML estimator requires computing the determinant of an n×n
+    matrix whose entries depend on the unknown parameter, creating severe computational
+    burden for large n, and it becomes inconsistent when innovations are heteroskedastic
+    because the likelihood is misspecified.
   span: s:003
 - approach: GS2SLS (generalized spatial two-stage least squares)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The asymptotic distribution of the GS2SLS estimator was derived under strict homoskedasticity;
-    when innovations are heteroskedastic the stated variance formula is wrong, invalidating all standard
-    inference procedures built on it.
+  why_it_failed: The asymptotic distribution of the GS2SLS estimator was derived under
+    strict homoskedasticity; when innovations are heteroskedastic the stated variance
+    formula is wrong, invalidating all standard inference procedures built on it.
   span: s:004
-- approach: GM estimator under homoskedasticity with conventional parameter space (−1, 1)
+- approach: GM estimator under homoskedasticity with conventional parameter space
+    (−1, 1)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The original GM estimator was derived only under homoskedastic innovations, and restricting
-    ρ to (−1, 1) can force the spatial weights matrix to be row-normalized to guarantee invertibility
-    of In − ρMn, a procedure with no corresponding rescaling of ρ that can lead to a misspecified model.
+  why_it_failed: The original GM estimator was derived only under homoskedastic innovations,
+    and restricting ρ to (−1, 1) can force the spatial weights matrix to be row-normalized
+    to guarantee invertibility of In − ρMn, a procedure with no corresponding rescaling
+    of ρ that can lead to a misspecified model.
   span: s:007
 operator_interface:
   requires:
-  - A spatial or network weights matrix whose spectral radius τ_n is known or bounded, defining the admissible
-    parameter interval (−1/τ_n, 1/τ_n)
-  - Predicted residuals that are √n-consistently estimated and asymptotically linear in the true innovations
+  - A spatial or network weights matrix whose spectral radius τ_n is known or bounded,
+    defining the admissible parameter interval (−1/τ_n, 1/τ_n)
+  - Predicted residuals that are √n-consistently estimated and asymptotically linear
+    in the true innovations
   - Innovations with bounded (4+η)-th moments (heteroskedasticity permitted)
-  - A positive semidefinite 2×2 weighting matrix ϒ̃_n converging to a positive definite limit
+  - A positive semidefinite 2×2 weighting matrix ϒ̃_n converging to a positive definite
+    limit
   produces:
-  - A √n-consistent and asymptotically normal estimator of the autoregressive parameter ρ under heteroskedastic
-    innovations
-  - Joint asymptotic distribution of ρ̃ and IV regression coefficients, enabling Wald-type joint tests
-    for simultaneous spatial dependencies
+  - A √n-consistent and asymptotically normal estimator of the autoregressive parameter
+    ρ under heteroskedastic innovations
+  - Joint asymptotic distribution of ρ̃ and IV regression coefficients, enabling Wald-type
+    joint tests for simultaneous spatial dependencies
   - HAC-type variance estimator Ψ_n for the quadratic-form moment conditions
   conflicts_with:
-  - Weights matrix whose elements converge uniformly to zero as n → ∞ (identification fails because Γ_n
-    entries vanish)
-  - Row-normalized weights matrix with unboundedly increasing nonzero elements per row (row-sum bound
-    violated)
+  - Weights matrix whose elements converge uniformly to zero as n → ∞ (identification
+    fails because Γ_n entries vanish)
+  - Row-normalized weights matrix with unboundedly increasing nonzero elements per
+    row (row-sum bound violated)
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Estimate a scalar autoregressive parameter from two quadratic-form moment conditions
-    built from predicted residuals and their spatially-lagged counterparts, using weighted nonlinear least
-    squares, under a parameter space defined by the spectral radius of the interaction matrix rather than
-    an arbitrary unit interval.
+  abstract_form: 'Estimate a scalar autoregressive parameter from two quadratic-form
+    moment conditions built from predicted residuals and their spatially-lagged counterparts,
+    using weighted nonlinear least squares, under a parameter space defined by the
+    spectral radius of the interaction matrix rather than an arbitrary unit interval.
 
     '
-  before_state: 'A system of n interdependent units with a known interaction (weights) matrix M_n, observed
-    outcomes contaminated by spatially autocorrelated disturbances, and innovations that are independent
-    but heteroskedastic with bounded (4+η)-th moments. The autoregressive parameter ρ enters multiplicatively
-    with M_n, so the admissible range of ρ is (−1/τ_n, 1/τ_n) where τ_n is the spectral radius of M_n.
+  before_state: 'A system of n interdependent units with a known interaction (weights)
+    matrix M_n, observed outcomes contaminated by spatially autocorrelated disturbances,
+    and innovations that are independent but heteroskedastic with bounded (4+η)-th
+    moments. The autoregressive parameter ρ enters multiplicatively with M_n, so the
+    admissible range of ρ is (−1/τ_n, 1/τ_n) where τ_n is the spectral radius of M_n.
 
     '
-  obstacle: 'Maximum-likelihood estimation requires computing a determinant of an n×n matrix parameterized
-    by ρ, which is computationally infeasible for large n and becomes inconsistent under heteroskedastic
-    innovations. Prior moment-based estimators were derived only under homoskedasticity. Additionally,
-    restricting ρ to (−1, 1) by time-series analogy can force the interaction matrix to be artificially
-    row-normalized, yielding a misspecified model when the true parameter lies outside that interval.
+  obstacle: 'Maximum-likelihood estimation requires computing a determinant of an
+    n×n matrix parameterized by ρ, which is computationally infeasible for large n
+    and becomes inconsistent under heteroskedastic innovations. Prior moment-based
+    estimators were derived only under homoskedasticity. Additionally, restricting
+    ρ to (−1, 1) by time-series analogy can force the interaction matrix to be artificially
+    row-normalized, yielding a misspecified model when the true parameter lies outside
+    that interval.
 
     '
-  transformation: '(1) Redefine the parameter space as (−1/τ_n, 1/τ_n) using the spectral radius (or a
-    simpler row/column-sum bound) of M_n, ensuring I_n − ρM_n is nonsingular throughout. (2) Construct
-    two moment conditions from quadratic forms of predicted residuals ũ and their spatial lags Mũ: γ₁
-    = (1/n) ũ''Mũ and γ₂ = (1/n) ũ''Mũ, yielding a 2-equation system whose solution identifies ρ. (3)
-    Minimize a weighted nonlinear least squares objective in these moments with a 2×2 positive semidefinite
-    weighting matrix, avoiding any determinant computation. (4) Derive the joint asymptotic distribution
-    with IV estimators of regression parameters via HAC-type variance estimation of the quadratic forms.
+  transformation: '(1) Redefine the parameter space as (−1/τ_n, 1/τ_n) using the spectral
+    radius (or a simpler row/column-sum bound) of M_n, ensuring I_n − ρM_n is nonsingular
+    throughout. (2) Construct two moment conditions from quadratic forms of predicted
+    residuals ũ and their spatial lags Mũ: γ₁ = (1/n) ũ''Mũ and γ₂ = (1/n) ũ''Mũ,
+    yielding a 2-equation system whose solution identifies ρ. (3) Minimize a weighted
+    nonlinear least squares objective in these moments with a 2×2 positive semidefinite
+    weighting matrix, avoiding any determinant computation. (4) Derive the joint asymptotic
+    distribution with IV estimators of regression parameters via HAC-type variance
+    estimation of the quadratic forms.
 
     '
-  invariant_exploited: 'The multiplicative coupling ρ · M_n means that rescaling ρ and M_n by reciprocal
-    factors yields an equivalent model; the spectral radius τ_n of M_n defines the exact boundary where
-    I_n − ρM_n becomes singular, providing a sharp, data-driven parameter-space boundary that replaces
-    the arbitrary (−1, 1) restriction. The quadratic-form moment conditions exploit the algebraic identity
-    that at the true ρ, the cross-product γ₁ equals ρ times the second-moment γ₁₂, recovering ρ without
-    requiring distributional assumptions on the innovations.
+  invariant_exploited: 'The multiplicative coupling ρ · M_n means that rescaling ρ
+    and M_n by reciprocal factors yields an equivalent model; the spectral radius
+    τ_n of M_n defines the exact boundary where I_n − ρM_n becomes singular, providing
+    a sharp, data-driven parameter-space boundary that replaces the arbitrary (−1,
+    1) restriction. The quadratic-form moment conditions exploit the algebraic identity
+    that at the true ρ, the cross-product γ₁ equals ρ times the second-moment γ₁₂,
+    recovering ρ without requiring distributional assumptions on the innovations.
 
     '
-  cost_paid: 'Requires √n-consistent preliminary estimates of the regression parameters to form predicted
-    residuals ũ; requires consistent estimation of the projection/instrument matrix for the HAC variance
-    estimator Ψ_n; the weighting matrix ϒ̃_n must converge to a positive definite limit for asymptotic
-    normality; computational cost of spectral radius estimation (or bounding via row/column sums) scales
-    with n but is far cheaper than n×n determinant evaluation.
+  cost_paid: 'Requires √n-consistent preliminary estimates of the regression parameters
+    to form predicted residuals ũ; requires consistent estimation of the projection/instrument
+    matrix for the HAC variance estimator Ψ_n; the weighting matrix ϒ̃_n must converge
+    to a positive definite limit for asymptotic normality; computational cost of spectral
+    radius estimation (or bounding via row/column sums) scales with n but is far cheaper
+    than n×n determinant evaluation.
 
     '
   preconditions:
   - Interaction matrix M_n has known or bounded spectral radius τ_n > 0
-  - Innovations are independent (not necessarily identically distributed) with bounded (4+η)-th moments
-  - Preliminary regression parameter estimates are √n-consistent and asymptotically linear in innovations
-  - Smallest eigenvalue of the moment-condition matrix Γ_n is uniformly bounded away from zero
-  - Weighting matrix ϒ̃_n is positive semidefinite and converges to a positive definite limit
+  - Innovations are independent (not necessarily identically distributed) with bounded
+    (4+η)-th moments
+  - Preliminary regression parameter estimates are √n-consistent and asymptotically
+    linear in innovations
+  - Smallest eigenvalue of the moment-condition matrix Γ_n is uniformly bounded away
+    from zero
+  - Weighting matrix ϒ̃_n is positive semidefinite and converges to a positive definite
+    limit
   failure_modes:
-  - All elements of M_n converge uniformly to zero as n → ∞, causing Γ_n entries to vanish and identification
-    to fail
-  - Row-normalized M_n has an increasing number of nonzero elements per row without uniformly bounded
-    row sums of absolute values, violating the spectral radius bound
-  - Preliminary residual estimates ũ are not √n-consistent or not asymptotically linear in innovations,
-    breaking the asymptotic normality proof
-  - Heteroskedasticity is so severe that (4+η)-th moment bounds are violated, invalidating the HAC variance
-    estimator
+  - All elements of M_n converge uniformly to zero as n → ∞, causing Γ_n entries to
+    vanish and identification to fail
+  - Row-normalized M_n has an increasing number of nonzero elements per row without
+    uniformly bounded row sums of absolute values, violating the spectral radius bound
+  - Preliminary residual estimates ũ are not √n-consistent or not asymptotically linear
+    in innovations, breaking the asymptotic normality proof
+  - Heteroskedasticity is so severe that (4+η)-th moment bounds are violated, invalidating
+    the HAC variance estimator
 sources:
 - id: PMC-2888178
-  title: Specification and estimation of spatial autoregressive models with autoregressive and heteroskedastic
-    disturbances
+  title: Specification and estimation of spatial autoregressive models with autoregressive
+    and heteroskedastic disturbances
   url: https://doi.org/10.1016/j.jeconom.2009.10.025
 solves:
 - P-specification-and-estimation-of-spatial-autoregressive-m
@@ -191,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

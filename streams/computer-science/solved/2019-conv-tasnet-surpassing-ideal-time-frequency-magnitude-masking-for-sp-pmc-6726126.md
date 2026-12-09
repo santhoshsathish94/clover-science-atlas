@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-6726126
 kind: solved_problem
-title: 'Conv-TasNet: Surpassing Ideal Time–Frequency Magnitude Masking for Speech Separation'
+title: 'Conv-TasNet: Surpassing Ideal Time–Frequency Magnitude Masking for Speech
+  Separation'
 year: 2019
 streams:
 - computer-science
@@ -13,139 +14,162 @@ source_tier: A
 license: other-oa
 source_sha256: 8a43fcf0f3ef1c612d65a151f49b7ff87436033d948cfae7d8e5198f6d40a932
 one_sentence_insight: Replacing the STFT with a fully-convolutional time-domain encoder-masker-decoder
-  pipeline lets Conv-TasNet surpass even ideal time-frequency masks in speech separation accuracy.
-the_trick: A learned linear convolutional encoder maps short waveform segments into an overcomplete feature
-  space, a temporal convolutional network with exponentially growing dilation factors estimates multiplicative
-  masks on those features, and a learned transposed convolutional decoder inverts the masked features
-  back to waveforms — all without ever computing an STFT or reconstructing phase.
-counterfactual: Without replacing the STFT, the system remains bottlenecked by phase-reconstruction error
-  that caps accuracy even with ideal magnitude masks, a generic frequency decomposition suboptimal for
-  speech, and long temporal windows that inflate minimum latency beyond real-time feasibility.
+  pipeline lets Conv-TasNet surpass even ideal time-frequency masks in speech separation
+  accuracy.
+the_trick: A learned linear convolutional encoder maps short waveform segments into
+  an overcomplete feature space, a temporal convolutional network with exponentially
+  growing dilation factors estimates multiplicative masks on those features, and a
+  learned transposed convolutional decoder inverts the masked features back to waveforms
+  — all without ever computing an STFT or reconstructing phase.
+counterfactual: Without replacing the STFT, the system remains bottlenecked by phase-reconstruction
+  error that caps accuracy even with ideal magnitude masks, a generic frequency decomposition
+  suboptimal for speech, and long temporal windows that inflate minimum latency beyond
+  real-time feasibility.
 enabling_conditions:
-- Overcomplete encoder representation (N >> L) so non-negative masks can isolate each source without requiring
-  nonnegativity of the encoder features themselves
-- Exponentially increasing dilation factors in the TCN to cover a large temporal receptive field without
-  sequential processing or excessive parameters
-- Depthwise separable convolutions with residual and skip connections to keep model size small enough
-  for low-power platforms
-- Scale-invariant SNR (SI-SNR) training objective with utterance-level permutation invariant training
-  (uPIT) to resolve source ordering
+- Overcomplete encoder representation (N >> L) so non-negative masks can isolate each
+  source without requiring nonnegativity of the encoder features themselves
+- Exponentially increasing dilation factors in the TCN to cover a large temporal receptive
+  field without sequential processing or excessive parameters
+- Depthwise separable convolutions with residual and skip connections to keep model
+  size small enough for low-power platforms
+- Scale-invariant SNR (SI-SNR) training objective with utterance-level permutation
+  invariant training (uPIT) to resolve source ordering
 problem_structure:
-  objects: Single-channel mixed audio waveforms (time-domain signals), learned encoder basis functions,
-    multiplicative mask vectors in [0,1], and decoder basis functions mapping masked features back to
-    waveforms.
-  unknown: A set of C clean source waveforms from a single mixed waveform, equivalently C multiplicative
-    mask vectors that partition the encoder feature space.
-  constraints: Masks must lie in [0,1] and sum to one across sources; encoder representation must be overcomplete
-    (N >> L); speaker identity and ordering are unknown (permutation invariance); mixtures span SNRs from
-    −5 dB to 5 dB at 8 kHz.
-  objective: Maximize scale-invariant signal-to-noise ratio improvement (SI-SNRi) and signal-to-distortion
-    ratio improvement (SDRi) between separated and reference sources.
-  regime: Single-mixture, small-number-of-speakers (2–3) separation at 8 kHz sample rate with short temporal
-    segments (L = 16 samples, 2 ms), targeting real-time causal operation on low-power hardware.
-  invariants: Disjoint masks in [0,1] partition the encoder representation without loss or double-counting;
-    decoder linearity ensures masked reconstructions sum to the full reconstruction; total energy across
-    separated sources equals mixture energy when masks sum to one.
+  objects: Single-channel mixed audio waveforms (time-domain signals), learned encoder
+    basis functions, multiplicative mask vectors in [0,1], and decoder basis functions
+    mapping masked features back to waveforms.
+  unknown: A set of C clean source waveforms from a single mixed waveform, equivalently
+    C multiplicative mask vectors that partition the encoder feature space.
+  constraints: Masks must lie in [0,1] and sum to one across sources; encoder representation
+    must be overcomplete (N >> L); speaker identity and ordering are unknown (permutation
+    invariance); mixtures span SNRs from −5 dB to 5 dB at 8 kHz.
+  objective: Maximize scale-invariant signal-to-noise ratio improvement (SI-SNRi)
+    and signal-to-distortion ratio improvement (SDRi) between separated and reference
+    sources.
+  regime: Single-mixture, small-number-of-speakers (2–3) separation at 8 kHz sample
+    rate with short temporal segments (L = 16 samples, 2 ms), targeting real-time
+    causal operation on low-power hardware.
+  invariants: Disjoint masks in [0,1] partition the encoder representation without
+    loss or double-counting; decoder linearity ensures masked reconstructions sum
+    to the full reconstruction; total energy across separated sources equals mixture
+    energy when masks sum to one.
 failed_attempts:
 - approach: Ideal time-frequency magnitude masking (IBM, IRM, WFM) on STFT spectrograms
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Even oracle-level ideal masks applied to the mixture phase could not perfectly reconstruct
-    clean sources because phase estimation error introduces an irrecoverable ceiling on output quality,
-    making the STFT representation itself the bottleneck rather than the mask-estimation model.
+  why_it_failed: Even oracle-level ideal masks applied to the mixture phase could
+    not perfectly reconstruct clean sources because phase estimation error introduces
+    an irrecoverable ceiling on output quality, making the STFT representation itself
+    the bottleneck rather than the mask-estimation model.
   span: s:005
-- approach: Independent component analysis (ICA) and time-domain non-negative matrix factorization (NMF)
+- approach: Independent component analysis (ICA) and time-domain non-negative matrix
+    factorization (NMF)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These time-domain methods failed to scale or generalize to large data compared to time-frequency
-    approaches, breaking down in regimes with more speakers or less constrained mixtures.
+  why_it_failed: These time-domain methods failed to scale or generalize to large
+    data compared to time-frequency approaches, breaking down in regimes with more
+    speakers or less constrained mixtures.
   span: s:006
 - approach: TasNet with deep LSTM separation module
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The large parameter count of deep LSTMs inflated computational cost beyond what low-power
-    platforms could handle, smaller encoder kernels produced longer outputs making LSTM training unmanageable,
-    and long temporal dependencies caused inconsistent separation accuracy when the input starting point
-    shifted by even a few samples.
+  why_it_failed: The large parameter count of deep LSTMs inflated computational cost
+    beyond what low-power platforms could handle, smaller encoder kernels produced
+    longer outputs making LSTM training unmanageable, and long temporal dependencies
+    caused inconsistent separation accuracy when the input starting point shifted
+    by even a few samples.
   span: s:007
 operator_interface:
   requires:
-  - Input signal is a superposition of C sources in a shared linear channel (additive mixture model)
+  - Input signal is a superposition of C sources in a shared linear channel (additive
+    mixture model)
   - A finite temporal window length L is chosen to bound the encoder segment size
   - Encoder dimension N satisfies N >> L (overcompleteness condition for mask isolation)
   - Training data provides permutation-invariant ground-truth source labels for uPIT
   produces:
-  - C separated source signals in the original signal domain, each reconstructed without phase estimation
-  - Parallelizable inference with temporal receptive field covering O(L * sum(2^k) * R) samples
-  - Mask vectors m_i in [0,1]^N that partition the encoder representation (sum of masks <= 1 element-wise)
+  - C separated source signals in the original signal domain, each reconstructed without
+    phase estimation
+  - Parallelizable inference with temporal receptive field covering O(L * sum(2^k)
+    * R) samples
+  - Mask vectors m_i in [0,1]^N that partition the encoder representation (sum of
+    masks <= 1 element-wise)
   conflicts_with:
-  - Sources requiring non-additive (multiplicative or nonlinear) mixing cannot be separated by element-wise
-    masking
-  - Signals whose informative content spans temporal scales far exceeding the TCN receptive field lose
-    long-range coherence
-  - Reverberant or highly dispersive channels violate the instantaneous linear mixing assumption at the
-    encoder input
+  - Sources requiring non-additive (multiplicative or nonlinear) mixing cannot be
+    separated by element-wise masking
+  - Signals whose informative content spans temporal scales far exceeding the TCN
+    receptive field lose long-range coherence
+  - Reverberant or highly dispersive channels violate the instantaneous linear mixing
+    assumption at the encoder input
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: learned_overcomplete_masked_reconstruction
-  abstract_form: 'Replace a fixed, non-learned signal decomposition with a learned overcomplete linear
-    encoder–masker–decoder pipeline operating entirely in the native signal domain, where multiplicative
-    masks in the learned feature space isolate individual source contributions without requiring phase
-    or auxiliary variable estimation.
+  abstract_form: 'Replace a fixed, non-learned signal decomposition with a learned
+    overcomplete linear encoder–masker–decoder pipeline operating entirely in the
+    native signal domain, where multiplicative masks in the learned feature space
+    isolate individual source contributions without requiring phase or auxiliary variable
+    estimation.
 
     '
-  before_state: 'A mixed signal is decomposed by a fixed, domain-agnostic transform (e.g., a fixed basis
-    expansion) into coefficients that decouple magnitude from phase or other auxiliary variables; separation
-    is attempted by estimating masks or clean coefficients in that transformed domain, then inverting
-    back.
+  before_state: 'A mixed signal is decomposed by a fixed, domain-agnostic transform
+    (e.g., a fixed basis expansion) into coefficients that decouple magnitude from
+    phase or other auxiliary variables; separation is attempted by estimating masks
+    or clean coefficients in that transformed domain, then inverting back.
 
     '
-  obstacle: 'The fixed transform imposes a structural ceiling: (1) decoupling of magnitude from phase
-    introduces an irrecoverable reconstruction error even with oracle masks; (2) the fixed basis is not
-    optimized for the target signal class; (3) high-resolution decomposition demands long temporal windows,
-    inflating minimum latency.
+  obstacle: 'The fixed transform imposes a structural ceiling: (1) decoupling of magnitude
+    from phase introduces an irrecoverable reconstruction error even with oracle masks;
+    (2) the fixed basis is not optimized for the target signal class; (3) high-resolution
+    decomposition demands long temporal windows, inflating minimum latency.
 
     '
-  transformation: '(a) A learned linear encoder maps short overlapping segments of length L into N-dimensional
-    features (N >> L for overcompleteness). (b) A stack of dilated convolutional blocks with exponentially
-    growing dilation factors (1, 2, 4, …, 2^(M-1), repeated R times) processes the feature sequence in
-    parallel, estimating C sigmoid-bounded multiplicative masks m_i ∈ [0,1]^N. (c) Each mask is applied
-    element-wise to the features. (d) A learned linear transposed convolution inverts each masked feature
-    back to the signal domain. The entire pipeline is trained end-to-end by maximizing a scale-invariant
-    objective with permutation-invariant target assignment.
+  transformation: '(a) A learned linear encoder maps short overlapping segments of
+    length L into N-dimensional features (N >> L for overcompleteness). (b) A stack
+    of dilated convolutional blocks with exponentially growing dilation factors (1,
+    2, 4, …, 2^(M-1), repeated R times) processes the feature sequence in parallel,
+    estimating C sigmoid-bounded multiplicative masks m_i ∈ [0,1]^N. (c) Each mask
+    is applied element-wise to the features. (d) A learned linear transposed convolution
+    inverts each masked feature back to the signal domain. The entire pipeline is
+    trained end-to-end by maximizing a scale-invariant objective with permutation-invariant
+    target assignment.
 
     '
-  invariant_exploited: 'Additive linearity of the mixing process in the signal domain: the mixture is
-    the sum of source signals, so a learned overcomplete representation exists in which disjoint element-wise
-    masks can partition the mixture''s encoding into per-source encodings whose linear reconstruction
-    recovers each source without loss (partition identity: sum_i m_i ⊙ w ≈ w when masks are disjoint and
-    complete).
+  invariant_exploited: 'Additive linearity of the mixing process in the signal domain:
+    the mixture is the sum of source signals, so a learned overcomplete representation
+    exists in which disjoint element-wise masks can partition the mixture''s encoding
+    into per-source encodings whose linear reconstruction recovers each source without
+    loss (partition identity: sum_i m_i ⊙ w ≈ w when masks are disjoint and complete).
 
     '
-  cost_paid: '(1) The encoder dimension N must be much larger than L, increasing parameter count in the
-    encoder/decoder layers (though depthwise separable convolutions in the TCN mitigate this). (2) The
-    fixed temporal receptive field of the TCN bounds the maximum temporal context, limiting long-range
-    dependency modeling. (3) End-to-end training requires permutation-invariant training (uPIT) to resolve
-    source ordering, adding a combinatorial assignment step during training.
+  cost_paid: '(1) The encoder dimension N must be much larger than L, increasing parameter
+    count in the encoder/decoder layers (though depthwise separable convolutions in
+    the TCN mitigate this). (2) The fixed temporal receptive field of the TCN bounds
+    the maximum temporal context, limiting long-range dependency modeling. (3) End-to-end
+    training requires permutation-invariant training (uPIT) to resolve source ordering,
+    adding a combinatorial assignment step during training.
 
     '
   preconditions:
-  - Sources mix additively in a shared linear channel (no nonlinear or multiplicative mixing)
-  - Encoder dimension N is chosen to be overcomplete relative to segment length L (N >> L)
-  - The temporal receptive field of the dilated TCN (O(L · 2^M · R)) covers the dominant temporal structure
-    of the sources
-  - Training data provides labeled source signals with permutation-invariant ground truth
+  - Sources mix additively in a shared linear channel (no nonlinear or multiplicative
+    mixing)
+  - Encoder dimension N is chosen to be overcomplete relative to segment length L
+    (N >> L)
+  - The temporal receptive field of the dilated TCN (O(L · 2^M · R)) covers the dominant
+    temporal structure of the sources
+  - Training data provides labeled source signals with permutation-invariant ground
+    truth
   failure_modes:
-  - Long silent pauses or temporal gaps exceeding the TCN receptive field cause speaker tracking to fail
-  - Non-additive mixing (e.g., multiplicative modulation, nonlinear distortion) violates the partition
-    identity and degrades separation
-  - Highly reverberant or dispersive channels introduce temporal spreading that the instantaneous encoder
-    cannot capture, causing mask estimation to degrade
-  - If N is not sufficiently overcomplete relative to L, disjoint masks cannot isolate sources, and the
-    partition identity fails
+  - Long silent pauses or temporal gaps exceeding the TCN receptive field cause speaker
+    tracking to fail
+  - Non-additive mixing (e.g., multiplicative modulation, nonlinear distortion) violates
+    the partition identity and degrades separation
+  - Highly reverberant or dispersive channels introduce temporal spreading that the
+    instantaneous encoder cannot capture, causing mask estimation to degrade
+  - If N is not sufficiently overcomplete relative to L, disjoint masks cannot isolate
+    sources, and the partition identity fails
 sources:
 - id: PMC-6726126
-  title: 'Conv-TasNet: Surpassing Ideal Time–Frequency Magnitude Masking for Speech Separation'
+  title: 'Conv-TasNet: Surpassing Ideal Time–Frequency Magnitude Masking for Speech
+    Separation'
   url: https://doi.org/10.1109/taslp.2019.2915167
 solves:
 - P-conv-tasnet-surpassing-ideal-time-frequency-magnitude-ma
@@ -191,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

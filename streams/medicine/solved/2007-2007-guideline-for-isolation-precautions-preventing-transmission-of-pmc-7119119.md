@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-7119119
 kind: solved_problem
-title: '2007 Guideline for Isolation Precautions: Preventing Transmission of Infectious Agents in Health
-  Care Settings'
+title: '2007 Guideline for Isolation Precautions: Preventing Transmission of Infectious
+  Agents in Health Care Settings'
 year: 2007
 streams:
 - medicine
@@ -13,150 +13,170 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ba178f4484afa8e345b4fe85bcb4c72d8126add8b5b8628f34fba5df854babe5
-one_sentence_insight: A two-tier precaution architecture—universal Standard Precautions for every patient
-  plus syndrome-driven Transmission-Based Precautions layered on top—replaced disease-specific category
-  sprawl and made infection prevention actionable before diagnosis.
-the_trick: 'The guideline collapsed dozens of disease-specific isolation categories into two clean tiers:
-  a universal baseline (Standard Precautions) applied to all patients regardless of diagnosis, and a syndrome-based
-  empiric escalation table (Table 2) that maps presenting clinical signs to the correct precaution set
-  before any lab confirmation arrives. This eliminated the cognitive bottleneck of requiring a precise
-  pathogen identification before any precautions could begin, while adding respiratory hygiene/cough etiquette
-  and safe injection practices as new Standard Precaution components learned from SARS-era failures.'
-counterfactual: Without the two-tier collapse, clinicians would still need to correctly identify the pathogen
-  or syndrome before initiating any precautions, reproducing the 1983-era bottleneck that caused both
-  dangerous under-isolation (e.g., missed SARS source control) and wasteful over-isolation. The syndrome-based
-  empiric table and universal baseline are the load-bearing elements; removing either re-introduces the
-  diagnosis-before-action dependency that the guideline was designed to eliminate.
+one_sentence_insight: A two-tier precaution architecture—universal Standard Precautions
+  for every patient plus syndrome-driven Transmission-Based Precautions layered on
+  top—replaced disease-specific category sprawl and made infection prevention actionable
+  before diagnosis.
+the_trick: 'The guideline collapsed dozens of disease-specific isolation categories
+  into two clean tiers: a universal baseline (Standard Precautions) applied to all
+  patients regardless of diagnosis, and a syndrome-based empiric escalation table
+  (Table 2) that maps presenting clinical signs to the correct precaution set before
+  any lab confirmation arrives. This eliminated the cognitive bottleneck of requiring
+  a precise pathogen identification before any precautions could begin, while adding
+  respiratory hygiene/cough etiquette and safe injection practices as new Standard
+  Precaution components learned from SARS-era failures.'
+counterfactual: Without the two-tier collapse, clinicians would still need to correctly
+  identify the pathogen or syndrome before initiating any precautions, reproducing
+  the 1983-era bottleneck that caused both dangerous under-isolation (e.g., missed
+  SARS source control) and wasteful over-isolation. The syndrome-based empiric table
+  and universal baseline are the load-bearing elements; removing either re-introduces
+  the diagnosis-before-action dependency that the guideline was designed to eliminate.
 enabling_conditions:
-- Accumulated evidence that contaminated environmental surfaces are important transmission sources, justifying
-  PPE-on-entry for Contact and Droplet patients
-- Organizational infrastructure (infection control staffing, nurse staffing levels, safety culture, clinical
-  microbiology lab support) recognized as prerequisites for adherence
-- Recognition that care has shifted beyond acute hospitals to home care, ambulatory clinics, and long-term
-  care facilities, requiring setting-agnostic rules
-- Lessons from 2003 SARS outbreaks demonstrating that failure to implement simple source control (respiratory
-  hygiene/cough etiquette) drives transmission
-- Availability of a syndrome-based empiric precaution table (Table 2) mapping presenting signs to precaution
-  tiers before lab confirmation
+- Accumulated evidence that contaminated environmental surfaces are important transmission
+  sources, justifying PPE-on-entry for Contact and Droplet patients
+- Organizational infrastructure (infection control staffing, nurse staffing levels,
+  safety culture, clinical microbiology lab support) recognized as prerequisites for
+  adherence
+- Recognition that care has shifted beyond acute hospitals to home care, ambulatory
+  clinics, and long-term care facilities, requiring setting-agnostic rules
+- Lessons from 2003 SARS outbreaks demonstrating that failure to implement simple
+  source control (respiratory hygiene/cough etiquette) drives transmission
+- Availability of a syndrome-based empiric precaution table (Table 2) mapping presenting
+  signs to precaution tiers before lab confirmation
 problem_structure:
-  objects: Clinical syndromes (presenting signs such as acute diarrhea, petechial rash with fever, pulmonary
-    infiltrates), pathogen categories (contact, droplet, airborne), precaution tiers (Standard, Contact,
-    Droplet, Airborne, Protective Environment), and care settings (hospital, ambulatory, long-term care,
-    home).
-  unknown: The correct precaution set to assign to any given patient at the moment of presentation, before
-    definitive laboratory diagnosis is available.
-  constraints: Standard Precautions must apply universally to all patients in all settings regardless
-    of diagnosis. Empiric precaution assignment must be derivable from presenting signs alone (no lab
-    confirmation required). PPE selection is driven by anticipated exposure type, not diagnosis alone.
-    Organizational and administrative infrastructure must exist for clinical recommendations to be followed.
-  objective: Minimize health care–associated infections by ensuring that every patient receives appropriate
-    barrier precautions immediately upon presentation, with no diagnostic delay, while avoiding unnecessary
-    over-isolation.
-  regime: All health care settings across the full continuum of care (acute hospitals, ambulatory clinics,
-    long-term care facilities, home care), in the era of emerging and re-emerging pathogens (SARS, MRSA,
-    C. difficile, avian influenza) and bioweapons concerns.
-  invariants: Standard Precautions are always active (baseline = 1 for every patient). Hand hygiene is
-    required after every contact with blood, body fluids, secretions, excretions, mucous membranes, non-intact
-    skin, or contaminated items. PPE is selected by anticipated exposure, never waived. The precaution
-    set is a function of presenting syndrome, never of confirmed diagnosis alone at initiation.
+  objects: Clinical syndromes (presenting signs such as acute diarrhea, petechial
+    rash with fever, pulmonary infiltrates), pathogen categories (contact, droplet,
+    airborne), precaution tiers (Standard, Contact, Droplet, Airborne, Protective
+    Environment), and care settings (hospital, ambulatory, long-term care, home).
+  unknown: The correct precaution set to assign to any given patient at the moment
+    of presentation, before definitive laboratory diagnosis is available.
+  constraints: Standard Precautions must apply universally to all patients in all
+    settings regardless of diagnosis. Empiric precaution assignment must be derivable
+    from presenting signs alone (no lab confirmation required). PPE selection is driven
+    by anticipated exposure type, not diagnosis alone. Organizational and administrative
+    infrastructure must exist for clinical recommendations to be followed.
+  objective: Minimize health care–associated infections by ensuring that every patient
+    receives appropriate barrier precautions immediately upon presentation, with no
+    diagnostic delay, while avoiding unnecessary over-isolation.
+  regime: All health care settings across the full continuum of care (acute hospitals,
+    ambulatory clinics, long-term care facilities, home care), in the era of emerging
+    and re-emerging pathogens (SARS, MRSA, C. difficile, avian influenza) and bioweapons
+    concerns.
+  invariants: Standard Precautions are always active (baseline = 1 for every patient).
+    Hand hygiene is required after every contact with blood, body fluids, secretions,
+    excretions, mucous membranes, non-intact skin, or contaminated items. PPE is selected
+    by anticipated exposure, never waived. The precaution set is a function of presenting
+    syndrome, never of confirmed diagnosis alone at initiation.
 failed_attempts:
 - approach: 1983 Category-Specific and Disease-Specific Isolation System
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The 1983 guideline offered seven-plus disease-specific isolation categories (strict,
-    contact, respiratory, acid-fast bacteria, enteric, drainage/secretion, blood and body fluids), placing
-    an enormous cognitive burden on health care workers who had to correctly identify the pathogen or
-    syndrome before any precautions could begin, leading to both over-isolation and dangerous under-isolation.
+  why_it_failed: The 1983 guideline offered seven-plus disease-specific isolation
+    categories (strict, contact, respiratory, acid-fast bacteria, enteric, drainage/secretion,
+    blood and body fluids), placing an enormous cognitive burden on health care workers
+    who had to correctly identify the pathogen or syndrome before any precautions
+    could begin, leading to both over-isolation and dangerous under-isolation.
   span: s:024
 - approach: 1985–1988 Universal Precautions (HIV/AIDS era)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Universal Precautions applied blood and body fluid precautions to all patients but explicitly
-    excluded feces, nasal secretions, sputum, and sweat from its scope, leaving critical transmission
-    routes for respiratory and enteric pathogens entirely unaddressed.
+  why_it_failed: Universal Precautions applied blood and body fluid precautions to
+    all patients but explicitly excluded feces, nasal secretions, sputum, and sweat
+    from its scope, leaving critical transmission routes for respiratory and enteric
+    pathogens entirely unaddressed.
   span: s:024
 - approach: 1996 Standard Precautions Guideline
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The 1996 guideline introduced Standard Precautions as a major advance but was limited
-    to hospitals and did not account for the growing diversity of care settings, emerging pathogens like
-    SARS, or the administrative and organizational factors that determine whether precautions are actually
-    followed, making it obsolete as care shifted to ambulatory and home settings.
+  why_it_failed: The 1996 guideline introduced Standard Precautions as a major advance
+    but was limited to hospitals and did not account for the growing diversity of
+    care settings, emerging pathogens like SARS, or the administrative and organizational
+    factors that determine whether precautions are actually followed, making it obsolete
+    as care shifted to ambulatory and home settings.
   span: s:015
 operator_interface:
   requires:
   - A heterogeneous set of risk agents or threats that share a common exposure surface
-  - A finite set of observable presenting signals (syndromes, features, or indicators) mappable to risk
-    tiers before ground-truth labels are available
+  - A finite set of observable presenting signals (syndromes, features, or indicators)
+    mappable to risk tiers before ground-truth labels are available
   - A baseline safety protocol applicable to all elements regardless of classification
   produces:
-  - A deterministic two-tier mapping from observable signals to a precaution (or intervention) set, with
-    a universal baseline always active
-  - Elimination of the requirement for precise classification before any protective action is initiated
+  - A deterministic two-tier mapping from observable signals to a precaution (or intervention)
+    set, with a universal baseline always active
+  - Elimination of the requirement for precise classification before any protective
+    action is initiated
   conflicts_with:
-  - Settings where presenting signals are systematically atypical (e.g., neonates, immunocompromised)
-    and the empiric mapping table does not cover the signal distribution
-  - Mass-exposure or saturation scenarios where per-element triage is infeasible and containment of a
-    designated zone becomes the overriding strategy
+  - Settings where presenting signals are systematically atypical (e.g., neonates,
+    immunocompromised) and the empiric mapping table does not cover the signal distribution
+  - Mass-exposure or saturation scenarios where per-element triage is infeasible and
+    containment of a designated zone becomes the overriding strategy
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Collapse a many-category classification problem into a two-tier architecture: a universal
-    baseline applied to all elements unconditionally, plus a small set of signal-driven escalation tiers
-    selected by a lookup table mapping observable features to intervention sets, thereby eliminating the
-    need for precise ground-truth classification before any protective action.
+  abstract_form: 'Collapse a many-category classification problem into a two-tier
+    architecture: a universal baseline applied to all elements unconditionally, plus
+    a small set of signal-driven escalation tiers selected by a lookup table mapping
+    observable features to intervention sets, thereby eliminating the need for precise
+    ground-truth classification before any protective action.
 
     '
-  before_state: 'A system with N distinct risk categories, each requiring a bespoke protective protocol,
-    where the correct protocol cannot be selected until a precise diagnosis (or ground-truth label) is
-    obtained, creating a decision bottleneck at the point of first contact.
+  before_state: 'A system with N distinct risk categories, each requiring a bespoke
+    protective protocol, where the correct protocol cannot be selected until a precise
+    diagnosis (or ground-truth label) is obtained, creating a decision bottleneck
+    at the point of first contact.
 
     '
-  obstacle: 'The cardinality of the category space exceeds the cognitive and operational capacity of the
-    decision-maker at the point of contact, and the time-to-classification (e.g., lab confirmation) introduces
-    a dangerous latency window during which no protection is applied.
+  obstacle: 'The cardinality of the category space exceeds the cognitive and operational
+    capacity of the decision-maker at the point of contact, and the time-to-classification
+    (e.g., lab confirmation) introduces a dangerous latency window during which no
+    protection is applied.
 
     '
-  transformation: '(1) Define a universal baseline protocol applied to every element regardless of category,
-    covering the intersection of all risk surfaces. (2) Retain a small set of escalation tiers (k << N),
-    each triggered by a finite set of observable presenting signals via a deterministic lookup table (syndrome-to-tier
-    mapping). (3) Mandate that the lookup be evaluated at every contact point (e.g., admission, preadmission)
-    so that escalation is initiated before ground-truth confirmation.
+  transformation: '(1) Define a universal baseline protocol applied to every element
+    regardless of category, covering the intersection of all risk surfaces. (2) Retain
+    a small set of escalation tiers (k << N), each triggered by a finite set of observable
+    presenting signals via a deterministic lookup table (syndrome-to-tier mapping).
+    (3) Mandate that the lookup be evaluated at every contact point (e.g., admission,
+    preadmission) so that escalation is initiated before ground-truth confirmation.
 
     '
-  invariant_exploited: 'The intersection of all risk surfaces is non-empty and can be covered by a single
-    baseline protocol (e.g., all body fluids, all hand-contact points), so the baseline alone provides
-    partial protection against every category, reducing the marginal cost of each escalation tier to the
-    incremental risk not covered by baseline.
+  invariant_exploited: 'The intersection of all risk surfaces is non-empty and can
+    be covered by a single baseline protocol (e.g., all body fluids, all hand-contact
+    points), so the baseline alone provides partial protection against every category,
+    reducing the marginal cost of each escalation tier to the incremental risk not
+    covered by baseline.
 
     '
-  cost_paid: 'Over-application of baseline precautions to all elements (including those at zero incremental
-    risk), increasing aggregate resource consumption; and false-positive escalation when presenting signals
-    are atypical or when local prevalence shifts the posterior probability of a triggered tier below the
-    threshold at which escalation is warranted.
+  cost_paid: 'Over-application of baseline precautions to all elements (including
+    those at zero incremental risk), increasing aggregate resource consumption; and
+    false-positive escalation when presenting signals are atypical or when local prevalence
+    shifts the posterior probability of a triggered tier below the threshold at which
+    escalation is warranted.
 
     '
   preconditions:
-  - A non-empty intersection of risk surfaces exists across all categories, enabling a meaningful universal
-    baseline
-  - Observable presenting signals have sufficient discriminative power to map to the correct escalation
-    tier with acceptable sensitivity (even if specificity is imperfect)
-  - The number of escalation tiers k is small enough (k << N) that the lookup table remains cognitively
-    tractable at the point of contact
-  - An administrative infrastructure (staffing, training, audit) exists to sustain adherence to both baseline
-    and escalation protocols
+  - A non-empty intersection of risk surfaces exists across all categories, enabling
+    a meaningful universal baseline
+  - Observable presenting signals have sufficient discriminative power to map to the
+    correct escalation tier with acceptable sensitivity (even if specificity is imperfect)
+  - The number of escalation tiers k is small enough (k << N) that the lookup table
+    remains cognitively tractable at the point of contact
+  - An administrative infrastructure (staffing, training, audit) exists to sustain
+    adherence to both baseline and escalation protocols
   failure_modes:
-  - Atypical presentations (e.g., in subpopulations where the canonical signal is absent) cause the lookup
-    table to under-trigger, leaving the element on baseline-only when escalation is needed
-  - Pathogen or threat landscape shifts faster than the lookup table is updated, creating a coverage gap
-    for novel categories not represented in the table
-  - In saturation or mass-exposure scenarios, per-element triage becomes infeasible and the two-tier architecture
-    degrades to a single undifferentiated containment strategy
-  - Adherence to the universal baseline decays without sustained administrative enforcement, silently
-    reverting the system toward the pre-baseline state
+  - Atypical presentations (e.g., in subpopulations where the canonical signal is
+    absent) cause the lookup table to under-trigger, leaving the element on baseline-only
+    when escalation is needed
+  - Pathogen or threat landscape shifts faster than the lookup table is updated, creating
+    a coverage gap for novel categories not represented in the table
+  - In saturation or mass-exposure scenarios, per-element triage becomes infeasible
+    and the two-tier architecture degrades to a single undifferentiated containment
+    strategy
+  - Adherence to the universal baseline decays without sustained administrative enforcement,
+    silently reverting the system toward the pre-baseline state
 sources:
 - id: PMC-7119119
-  title: '2007 Guideline for Isolation Precautions: Preventing Transmission of Infectious Agents in Health
-    Care Settings'
+  title: '2007 Guideline for Isolation Precautions: Preventing Transmission of Infectious
+    Agents in Health Care Settings'
   url: https://doi.org/10.1016/j.ajic.2007.10.007
 solves:
 - P-2007-guideline-for-isolation-precautions-preventing-tran
@@ -197,6 +217,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

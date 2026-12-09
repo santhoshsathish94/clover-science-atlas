@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1009.4102
 kind: solved_problem
-title: 'The Lazy Flipper: MAP Inference in Higher-Order Graphical Models by Depth-limited Exhaustive Search'
+title: 'The Lazy Flipper: MAP Inference in Higher-Order Graphical Models by Depth-limited
+  Exhaustive Search'
 year: 2010
 streams:
 - computer-science
@@ -12,139 +13,153 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 55564062d258a86310b99c52a3a5ed9a75c00a00aec42ae854d5b11be9fa5e06
-one_sentence_insight: The Lazy Flipper achieves guaranteed Hamming-n optimality for MAP inference by exhaustively
-  searching only connected variable subsets enumerated without redundancy via a dedicated tree structure.
-the_trick: A connected subgraph tree (CS-tree) stores every connected subset of variables exactly once
-  as a unique lexicographic path, eliminating the massive redundancy (e.g., 208-fold for a 6-variable
-  grid subset) that plagues naive sequence enumeration. A tag list ensures that after a successful flip
-  only subsets connected to the flipped variables are revisited, yielding approximately linear scaling
-  in model size.
-counterfactual: Without the CS-tree, one would enumerate all sequences of connected variables, incurring
-  exponential redundancy that makes exhaustive search intractable even for moderate subset sizes. Without
-  tag lists, every subset would be re-evaluated after every flip, destroying the approximately linear
-  scaling in model size.
+one_sentence_insight: The Lazy Flipper achieves guaranteed Hamming-n optimality for
+  MAP inference by exhaustively searching only connected variable subsets enumerated
+  without redundancy via a dedicated tree structure.
+the_trick: A connected subgraph tree (CS-tree) stores every connected subset of variables
+  exactly once as a unique lexicographic path, eliminating the massive redundancy
+  (e.g., 208-fold for a 6-variable grid subset) that plagues naive sequence enumeration.
+  A tag list ensures that after a successful flip only subsets connected to the flipped
+  variables are revisited, yielding approximately linear scaling in model size.
+counterfactual: Without the CS-tree, one would enumerate all sequences of connected
+  variables, incurring exponential redundancy that makes exhaustive search intractable
+  even for moderate subset sizes. Without tag lists, every subset would be re-evaluated
+  after every flip, destroying the approximately linear scaling in model size.
 enabling_conditions:
 - Binary variable domain (each variable takes value in {0,1})
 - Energy function decomposes over a graphical model with local potentials
-- Disconnected subsets can be safely excluded because their components can be flipped independently or
-  sequentially
-- Maximum search depth n_max is fixed and small enough that the number of connected subsets remains tractable
+- Disconnected subsets can be safely excluded because their components can be flipped
+  independently or sequentially
+- Maximum search depth n_max is fixed and small enough that the number of connected
+  subsets remains tractable
 problem_structure:
-  objects: A graphical model (directed or undirected) with m binary variables and higher-order potential
-    functions defined over connected subsets of variables.
-  unknown: A binary configuration c in {0,1}^m that minimizes the total energy E(c), ideally optimal within
-    Hamming distance n_max of the initial configuration.
-  constraints: Only connected subsets of variables are considered for flipping; disconnected subsets are
-    provably unnecessary. Each connected subset must be enumerated exactly once via a unique lexicographic
-    CSR-sequence.
-  objective: 'Minimize the decomposable energy function E: {0,1}^m -> R over all configurations reachable
-    by flipping connected subsets of size at most n_max.'
-  regime: Moderate to large models (hundreds to thousands of binary variables) with fixed small maximum
-    search depth n_max, where runtime scales approximately linearly in model size.
-  invariants: The energy is monotonically non-increasing across flips. The set of connected subsets at
-    each depth is fixed and enumerated without duplication. Tag lists correctly track which subsets are
-    affected by recent flips.
+  objects: A graphical model (directed or undirected) with m binary variables and
+    higher-order potential functions defined over connected subsets of variables.
+  unknown: A binary configuration c in {0,1}^m that minimizes the total energy E(c),
+    ideally optimal within Hamming distance n_max of the initial configuration.
+  constraints: Only connected subsets of variables are considered for flipping; disconnected
+    subsets are provably unnecessary. Each connected subset must be enumerated exactly
+    once via a unique lexicographic CSR-sequence.
+  objective: 'Minimize the decomposable energy function E: {0,1}^m -> R over all configurations
+    reachable by flipping connected subsets of size at most n_max.'
+  regime: Moderate to large models (hundreds to thousands of binary variables) with
+    fixed small maximum search depth n_max, where runtime scales approximately linearly
+    in model size.
+  invariants: The energy is monotonically non-increasing across flips. The set of
+    connected subsets at each depth is fixed and enumerated without duplication. Tag
+    lists correctly track which subsets are affected by recent flips.
 failed_attempts:
 - approach: Iterated Conditional Modes (ICM)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: ICM only flips one variable at a time, which restricts it to Hamming-1 optimality and
-    causes it to get stuck in poor local optima that cannot be escaped by any single-variable change.
+  why_it_failed: ICM only flips one variable at a time, which restricts it to Hamming-1
+    optimality and causes it to get stuck in poor local optima that cannot be escaped
+    by any single-variable change.
   span: s:010
 - approach: Block-ICM on grid graphs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Block-ICM extends single-variable flips to specific fixed-size subsets in regular grid
-    graphs but does not generalize to irregular graph topologies or higher-order models with arbitrary
-    connectivity.
+  why_it_failed: Block-ICM extends single-variable flips to specific fixed-size subsets
+    in regular grid graphs but does not generalize to irregular graph topologies or
+    higher-order models with arbitrary connectivity.
   span: s:010
 - approach: Naive sequence enumeration of connected subsets
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Enumerating all sequences of k connected variables produces massive redundancy because
-    many distinct sequences represent the same variable set, causing a 208-fold blowup for a 6-variable
-    subset on a 2D grid.
+  why_it_failed: Enumerating all sequences of k connected variables produces massive
+    redundancy because many distinct sequences represent the same variable set, causing
+    a 208-fold blowup for a 6-variable subset on a 2D grid.
   span: s:016
 - approach: Randomized search over connected subsets (Jung et al. 2009)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Randomized sampling of connected subsets suffers from the same sequence-level redundancy
-    as naive enumeration, wasting effort on duplicate representations of the same variable set.
+  why_it_failed: Randomized sampling of connected subsets suffers from the same sequence-level
+    redundancy as naive enumeration, wasting effort on duplicate representations of
+    the same variable set.
   span: s:012
 - approach: Message passing (Belief Propagation, Tree-reweighted BP)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Message passing methods provide approximate marginals but offer no guarantee of optimality
-    within any Hamming distance, leaving the solution quality uncontrolled.
+  why_it_failed: Message passing methods provide approximate marginals but offer no
+    guarantee of optimality within any Hamming distance, leaving the solution quality
+    uncontrolled.
   span: s:014
 - approach: Convex relaxation via dual decomposition
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Convex relaxation approaches lack any Hamming-distance optimality guarantee, so the relaxed
-    solution may be far from the true discrete optimum.
+  why_it_failed: Convex relaxation approaches lack any Hamming-distance optimality
+    guarantee, so the relaxed solution may be far from the true discrete optimum.
   span: s:013
 operator_interface:
   requires:
-  - A discrete energy function decomposable over a graph (variables as nodes, potentials as edges/hyperedges)
+  - A discrete energy function decomposable over a graph (variables as nodes, potentials
+    as edges/hyperedges)
   - Binary or small-alphabet variable domains enabling exhaustive subset evaluation
   - A notion of connectivity among variables (graph adjacency) to define valid subsets
   produces:
   - A configuration guaranteed optimal within Hamming distance n_max of the input
   - A tunable quality-runtime tradeoff parameterized by maximum subset search depth
   conflicts_with:
-  - Models where the number of connected subsets of size n_max grows exponentially, making exhaustive
-    enumeration intractable
-  - Continuous or high-cardinality variable domains where exhaustive subset evaluation is infeasible
+  - Models where the number of connected subsets of size n_max grows exponentially,
+    making exhaustive enumeration intractable
+  - Continuous or high-cardinality variable domains where exhaustive subset evaluation
+    is infeasible
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A depth-limited exhaustive search over connected subsets of a discrete optimization
-    landscape, enumerated without redundancy via a canonical tree structure and revisited incrementally
-    via dependency tags, achieving tunable Hamming-ball optimality.
+  abstract_form: 'A depth-limited exhaustive search over connected subsets of a discrete
+    optimization landscape, enumerated without redundancy via a canonical tree structure
+    and revisited incrementally via dependency tags, achieving tunable Hamming-ball
+    optimality.
 
     '
-  before_state: 'An arbitrary initial assignment to a discrete energy landscape defined over a graph-structured
-    variable set, where no single-variable or small-subset flip improves the energy (or where only shallow
-    local optimality has been achieved).
+  before_state: 'An arbitrary initial assignment to a discrete energy landscape defined
+    over a graph-structured variable set, where no single-variable or small-subset
+    flip improves the energy (or where only shallow local optimality has been achieved).
 
     '
-  obstacle: 'Exhaustive search over all variable subsets suffers from (1) massive enumeration redundancy—many
-    orderings represent the same subset—and (2) re-evaluation waste—after each successful flip, unaffected
-    subsets are needlessly re-examined—making brute-force subset optimization intractable even for moderate
-    subset sizes.
+  obstacle: 'Exhaustive search over all variable subsets suffers from (1) massive
+    enumeration redundancy—many orderings represent the same subset—and (2) re-evaluation
+    waste—after each successful flip, unaffected subsets are needlessly re-examined—making
+    brute-force subset optimization intractable even for moderate subset sizes.
 
     '
-  transformation: 'Enumerate every connected variable subset exactly once via a canonical lexicographic
-    tree (CS-tree), greedily flip subsets that reduce energy, and maintain tag lists that track which
-    subsets are affected by recent flips so that only those are revisited, iterating over increasing subset
-    sizes up to a depth bound n_max.
+  transformation: 'Enumerate every connected variable subset exactly once via a canonical
+    lexicographic tree (CS-tree), greedily flip subsets that reduce energy, and maintain
+    tag lists that track which subsets are affected by recent flips so that only those
+    are revisited, iterating over increasing subset sizes up to a depth bound n_max.
 
     '
-  invariant_exploited: 'Disconnected subsets can be decomposed into connected components whose individual
-    flips are at least as good as the joint flip; therefore restricting search to connected subsets loses
-    no optimality within the Hamming ball. The canonical lexicographic ordering of connected subsets ensures
-    each subset is represented exactly once, eliminating permutation redundancy.
+  invariant_exploited: 'Disconnected subsets can be decomposed into connected components
+    whose individual flips are at least as good as the joint flip; therefore restricting
+    search to connected subsets loses no optimality within the Hamming ball. The canonical
+    lexicographic ordering of connected subsets ensures each subset is represented
+    exactly once, eliminating permutation redundancy.
 
     '
-  cost_paid: 'Memory proportional to the number of connected subsets up to size n_max (exponential in
-    n_max but linear in model size for fixed n_max); compute proportional to the number of connected subsets
-    times the cost of evaluating each subset''s energy delta.
+  cost_paid: 'Memory proportional to the number of connected subsets up to size n_max
+    (exponential in n_max but linear in model size for fixed n_max); compute proportional
+    to the number of connected subsets times the cost of evaluating each subset''s
+    energy delta.
 
     '
   preconditions:
   - Variables are connected via a graph structure defining adjacency
-  - Energy function is evaluable (or its delta under a subset flip is computable) in finite time
-  - Variable domains are small enough that exhaustive evaluation of a subset's configurations is feasible
+  - Energy function is evaluable (or its delta under a subset flip is computable)
+    in finite time
+  - Variable domains are small enough that exhaustive evaluation of a subset's configurations
+    is feasible
   failure_modes:
-  - For large n_max the number of connected subsets grows exponentially, making exhaustive search intractable
-    and forcing early termination that sacrifices the optimality guarantee
-  - Memory consumption becomes prohibitive for dense graphs where the number of connected subsets of moderate
-    size is very large
-  - The Hamming-ball optimality guarantee does not extend beyond radius n_max; distant global optima may
-    remain unreachable
+  - For large n_max the number of connected subsets grows exponentially, making exhaustive
+    search intractable and forcing early termination that sacrifices the optimality
+    guarantee
+  - Memory consumption becomes prohibitive for dense graphs where the number of connected
+    subsets of moderate size is very large
+  - The Hamming-ball optimality guarantee does not extend beyond radius n_max; distant
+    global optima may remain unreachable
 sources:
 - id: ARXIV-1009.4102
-  title: 'The Lazy Flipper: MAP Inference in Higher-Order Graphical Models by Depth-limited Exhaustive
-    Search'
+  title: 'The Lazy Flipper: MAP Inference in Higher-Order Graphical Models by Depth-limited
+    Exhaustive Search'
   url: https://arxiv.org/abs/1009.4102
 solves:
 - P-the-lazy-flipper-map-inference-in-higher-order-graphical
@@ -187,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,141 +12,166 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: fc8f3e5a1529614f187a1fcd880a4525738bfdbdceb6a425725de7e6946e5371
-one_sentence_insight: A three-target RT-PCR diagnostic for 2019-nCoV was designed and validated entirely
-  from genomic sequence data and synthetic controls, exploiting SARS-CoV cross-reactivity to bypass the
-  need for any physical virus isolate.
-the_trick: The team leveraged the close genomic relatedness between 2019-nCoV and the already-characterised
-  SARS-CoV to design primers and probes from publicly available sequences, then used SARS-CoV RNA itself
-  as a positive control throughout assay development and validation. A dual-probe RdRp assay—one pan-Sarbeco
-  probe and one 2019-nCoV-specific probe—enabled discrimination between the two viruses without ever handling
-  2019-nCoV material during the design phase.
-counterfactual: Without the pre-existing genomic knowledge of SARS-related coronaviruses accumulated over
-  ~15 years and the willingness to share sequences before formal publication, assay design would have
-  been delayed until virus isolates became available, mirroring the slower 2003 SARS response. Without
-  the intentional cross-reactivity exploited as a control surrogate, no positive control would have existed
-  to validate the laboratory workflow.
+one_sentence_insight: A three-target RT-PCR diagnostic for 2019-nCoV was designed
+  and validated entirely from genomic sequence data and synthetic controls, exploiting
+  SARS-CoV cross-reactivity to bypass the need for any physical virus isolate.
+the_trick: The team leveraged the close genomic relatedness between 2019-nCoV and
+  the already-characterised SARS-CoV to design primers and probes from publicly available
+  sequences, then used SARS-CoV RNA itself as a positive control throughout assay
+  development and validation. A dual-probe RdRp assay—one pan-Sarbeco probe and one
+  2019-nCoV-specific probe—enabled discrimination between the two viruses without
+  ever handling 2019-nCoV material during the design phase.
+counterfactual: Without the pre-existing genomic knowledge of SARS-related coronaviruses
+  accumulated over ~15 years and the willingness to share sequences before formal
+  publication, assay design would have been delayed until virus isolates became available,
+  mirroring the slower 2003 SARS response. Without the intentional cross-reactivity
+  exploited as a control surrogate, no positive control would have existed to validate
+  the laboratory workflow.
 enabling_conditions:
-- Complete 2019-nCoV genome sequence released publicly on 10 January 2020 (GenBank MN908947) before any
-  physical isolate was available
-- 375 curated SARS-related coronavirus sequences in GenBank providing sufficient phylogenetic coverage
-  for conserved primer/probe design
-- Intentional cross-reactivity with SARS-CoV RNA enabling its use as a positive control surrogate
-- Synthetic nucleic acid technology (in vitro transcription) allowing exact 2019-nCoV sequence standards
-  to be manufactured without live virus
-- Precedent of ~15 years of SARS-related coronavirus surveillance and open genomic data sharing
+- Complete 2019-nCoV genome sequence released publicly on 10 January 2020 (GenBank
+  MN908947) before any physical isolate was available
+- 375 curated SARS-related coronavirus sequences in GenBank providing sufficient phylogenetic
+  coverage for conserved primer/probe design
+- Intentional cross-reactivity with SARS-CoV RNA enabling its use as a positive control
+  surrogate
+- Synthetic nucleic acid technology (in vitro transcription) allowing exact 2019-nCoV
+  sequence standards to be manufactured without live virus
+- Precedent of ~15 years of SARS-related coronavirus surveillance and open genomic
+  data sharing
 problem_structure:
-  objects: Viral genomic sequences (375 curated SARS-related CoV entries), synthetic RNA standards (in
-    vitro-transcribed transcripts matching target gene sequences), purified SARS-CoV genomic RNA, and
-    a clinical specimen panel of 297 respiratory samples from five laboratories.
-  unknown: A validated multi-target RT-PCR diagnostic workflow—specifically, primer/probe sets targeting
-    E, RdRp, and N genes with known analytical sensitivity (LOD), confirmed exclusivity against all other
-    respiratory pathogens, and a dual-probe discrimination scheme distinguishing 2019-nCoV from SARS-CoV.
-  constraints: No physical 2019-nCoV isolate or patient sample is available during assay design and initial
-    validation. All controls must be surrogate-based. Primer/probe binding sites must lie in phylogenetically
-    conserved regions to tolerate natural variation. The Poisson distribution governs stochastic detection
-    at low copy numbers, setting a theoretical LOD floor of ~2.9 copies per reaction at 95% detection
-    probability.
-  objective: Maximize analytical sensitivity (minimize LOD toward the Poisson limit) while guaranteeing
-    zero false positives across a comprehensive exclusivity panel, all without requiring live 2019-nCoV
-    material.
-  regime: Early-emergency diagnostic development under zero-isolate conditions, operating at the stochastic
-    limit of low-copy-number RNA detection (single-digit copies per reaction) with a finite clinical validation
-    panel.
-  invariants: Genomic sequence conservation at E, RdRp, and N gene target regions across the SARS-related
-    CoV clade; the Poisson statistical floor on LOD; the binary specificity requirement (zero cross-reactivity
-    with endemic human coronaviruses, influenza, RSV, and other respiratory pathogens).
+  objects: Viral genomic sequences (375 curated SARS-related CoV entries), synthetic
+    RNA standards (in vitro-transcribed transcripts matching target gene sequences),
+    purified SARS-CoV genomic RNA, and a clinical specimen panel of 297 respiratory
+    samples from five laboratories.
+  unknown: A validated multi-target RT-PCR diagnostic workflow—specifically, primer/probe
+    sets targeting E, RdRp, and N genes with known analytical sensitivity (LOD), confirmed
+    exclusivity against all other respiratory pathogens, and a dual-probe discrimination
+    scheme distinguishing 2019-nCoV from SARS-CoV.
+  constraints: No physical 2019-nCoV isolate or patient sample is available during
+    assay design and initial validation. All controls must be surrogate-based. Primer/probe
+    binding sites must lie in phylogenetically conserved regions to tolerate natural
+    variation. The Poisson distribution governs stochastic detection at low copy numbers,
+    setting a theoretical LOD floor of ~2.9 copies per reaction at 95% detection probability.
+  objective: Maximize analytical sensitivity (minimize LOD toward the Poisson limit)
+    while guaranteeing zero false positives across a comprehensive exclusivity panel,
+    all without requiring live 2019-nCoV material.
+  regime: Early-emergency diagnostic development under zero-isolate conditions, operating
+    at the stochastic limit of low-copy-number RNA detection (single-digit copies
+    per reaction) with a finite clinical validation panel.
+  invariants: Genomic sequence conservation at E, RdRp, and N gene target regions
+    across the SARS-related CoV clade; the Poisson statistical floor on LOD; the binary
+    specificity requirement (zero cross-reactivity with endemic human coronaviruses,
+    influenza, RSV, and other respiratory pathogens).
 failed_attempts:
-- approach: Standard RT-PCR assay establishment requiring virus isolates as the primary substrate for
-    primer design, sensitivity titration, and clinical exclusivity testing
+- approach: Standard RT-PCR assay establishment requiring virus isolates as the primary
+    substrate for primer design, sensitivity titration, and clinical exclusivity testing
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The standard workflow for establishing a new RT-PCR diagnostic requires virus isolates
-    as the primary substrate for designing primers, optimising concentrations, determining limits of detection,
-    and running exclusivity tests against clinical panels, but no virus isolates or patient samples were
-    available to the international community at the time of assay design for 2019-nCoV.
+  why_it_failed: The standard workflow for establishing a new RT-PCR diagnostic requires
+    virus isolates as the primary substrate for designing primers, optimising concentrations,
+    determining limits of detection, and running exclusivity tests against clinical
+    panels, but no virus isolates or patient samples were available to the international
+    community at the time of assay design for 2019-nCoV.
   span: s:005
-- approach: Reliance on cultured and distributed virus material as was done during the 2003 SARS outbreak
+- approach: Reliance on cultured and distributed virus material as was done during
+    the 2003 SARS outbreak
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: During the 2003 SARS outbreak the causative agent could be cultured and distributed for
-    assay development, but for 2019-nCoV no virus isolates or samples from infected patients had become
-    available to the international public health community, making this approach infeasible.
+  why_it_failed: During the 2003 SARS outbreak the causative agent could be cultured
+    and distributed for assay development, but for 2019-nCoV no virus isolates or
+    samples from infected patients had become available to the international public
+    health community, making this approach infeasible.
   span: s:006
 operator_interface:
   requires:
-  - A curated phylogenetic sequence alignment of a known relative family (>=N sequences) sharing conserved
-    target regions with the unknown target
-  - A synthetic nucleic acid or known-relative nucleic acid available as a positive-control surrogate
-  - A second, more-specific molecular probe or discriminator that can separate the unknown target from
-    its known relatives
+  - A curated phylogenetic sequence alignment of a known relative family (>=N sequences)
+    sharing conserved target regions with the unknown target
+  - A synthetic nucleic acid or known-relative nucleic acid available as a positive-control
+    surrogate
+  - A second, more-specific molecular probe or discriminator that can separate the
+    unknown target from its known relatives
   produces:
-  - A validated multi-target diagnostic assay with quantified limit-of-detection, exclusivity panel, and
-    discrimination logic—without any physical sample of the unknown target
-  - A dual-colour discrimination rule mapping probe-positive/negative patterns to target identity
+  - A validated multi-target diagnostic assay with quantified limit-of-detection,
+    exclusivity panel, and discrimination logic—without any physical sample of the
+    unknown target
+  - A dual-colour discrimination rule mapping probe-positive/negative patterns to
+    target identity
   conflicts_with:
-  - Unknown target has diverged sufficiently from the known relative that primer/probe binding sites are
-    no longer conserved
-  - No known relative exists to serve as a positive-control surrogate or to enable sequence-based assay
-    design
+  - Unknown target has diverged sufficiently from the known relative that primer/probe
+    binding sites are no longer conserved
+  - No known relative exists to serve as a positive-control surrogate or to enable
+    sequence-based assay design
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce an intractable validation problem for an unknown target T to a tractable problem
-    by exploiting (1) phylogenetic sequence conservation between T and a known relative K to design detection
-    probes from sequence alone, (2) intentional cross-reactivity of those probes with K to use K as a
-    positive-control surrogate, and (3) a secondary higher-specificity discriminator to separate T from
-    K in the detection output.
+  abstract_form: 'Reduce an intractable validation problem for an unknown target T
+    to a tractable problem by exploiting (1) phylogenetic sequence conservation between
+    T and a known relative K to design detection probes from sequence alone, (2) intentional
+    cross-reactivity of those probes with K to use K as a positive-control surrogate,
+    and (3) a secondary higher-specificity discriminator to separate T from K in the
+    detection output.
 
     '
-  before_state: 'An unknown target T exists with no physical isolate available. A known relative K is
-    available both as a physical sample and as a phylogenetic neighbour with a curated sequence alignment.
-    No validated assay for T exists, and the standard workflow (which requires physical T material for
-    probe design, sensitivity titration, and exclusivity testing) is blocked.
+  before_state: 'An unknown target T exists with no physical isolate available. A
+    known relative K is available both as a physical sample and as a phylogenetic
+    neighbour with a curated sequence alignment. No validated assay for T exists,
+    and the standard workflow (which requires physical T material for probe design,
+    sensitivity titration, and exclusivity testing) is blocked.
 
     '
-  obstacle: 'The standard validation pipeline requires physical substrate of the unknown target T at every
-    stage—primer/probe design, sensitivity calibration, and specificity testing—creating a hard dependency
-    on material availability that cannot be bypassed by computational or statistical methods alone.
+  obstacle: 'The standard validation pipeline requires physical substrate of the unknown
+    target T at every stage—primer/probe design, sensitivity calibration, and specificity
+    testing—creating a hard dependency on material availability that cannot be bypassed
+    by computational or statistical methods alone.
 
     '
-  transformation: 'Three-step reduction: (a) Design primers/probes by aligning curated sequences of the
-    known relative family to identify conserved target regions, then validate against T''s genome sequence
-    computationally; (b) exploit the intentional cross-reactivity of the designed probes with K''s physical
-    RNA as a positive-control surrogate, eliminating the need for any T material during development; (c)
-    add a secondary probe specific to T (or a T-discriminating feature) layered on top of the pan-relative
-    probe, creating a dual-signal discrimination rule (both-positive → T; only-pan-positive → K).
+  transformation: 'Three-step reduction: (a) Design primers/probes by aligning curated
+    sequences of the known relative family to identify conserved target regions, then
+    validate against T''s genome sequence computationally; (b) exploit the intentional
+    cross-reactivity of the designed probes with K''s physical RNA as a positive-control
+    surrogate, eliminating the need for any T material during development; (c) add
+    a secondary probe specific to T (or a T-discriminating feature) layered on top
+    of the pan-relative probe, creating a dual-signal discrimination rule (both-positive
+    → T; only-pan-positive → K).
 
     '
-  invariant_exploited: 'Phylogenetic sequence conservation: the target regions (E, RdRp, N genes) are
-    conserved enough between T and K that identical primer/probe binding sites exist in both, guaranteeing
-    cross-reactivity. This conservation is the structural invariant that makes K a valid surrogate for
-    T in both assay design and positive-control validation.
+  invariant_exploited: 'Phylogenetic sequence conservation: the target regions (E,
+    RdRp, N genes) are conserved enough between T and K that identical primer/probe
+    binding sites exist in both, guaranteeing cross-reactivity. This conservation
+    is the structural invariant that makes K a valid surrogate for T in both assay
+    design and positive-control validation.
 
     '
-  cost_paid: '(1) Reliance on sequence conservation means significant mutations in primer/probe binding
-    regions of T would cause false negatives—a fragility proportional to the evolutionary distance between
-    T and K. (2) The dual-probe design adds one extra molecular detection channel (cost: one additional
-    probe, fluorophore, and validation experiment). (3) Sensitivity titration with K''s RNA may not perfectly
-    reflect T''s amplification efficiency, introducing a small calibration offset (observed: LODs of 3.6–3.9
-    copies/reaction vs. theoretical Poisson minimum of 2.9).
+  cost_paid: '(1) Reliance on sequence conservation means significant mutations in
+    primer/probe binding regions of T would cause false negatives—a fragility proportional
+    to the evolutionary distance between T and K. (2) The dual-probe design adds one
+    extra molecular detection channel (cost: one additional probe, fluorophore, and
+    validation experiment). (3) Sensitivity titration with K''s RNA may not perfectly
+    reflect T''s amplification efficiency, introducing a small calibration offset
+    (observed: LODs of 3.6–3.9 copies/reaction vs. theoretical Poisson minimum of
+    2.9).
 
     '
   preconditions:
-  - A curated phylogenetic sequence alignment of the known relative family exists with sufficient coverage
-    (>=N sequences) to identify conserved primer/probe binding sites
-  - The unknown target T's genome sequence is available (even without a physical isolate) to computationally
-    validate primer/probe specificity
-  - A physical sample of the known relative K is available to serve as a positive-control surrogate
-  - A molecular feature exists that can discriminate T from K (e.g., a T-specific nucleotide variant within
-    the amplicon) for the secondary probe
+  - A curated phylogenetic sequence alignment of the known relative family exists
+    with sufficient coverage (>=N sequences) to identify conserved primer/probe binding
+    sites
+  - The unknown target T's genome sequence is available (even without a physical isolate)
+    to computationally validate primer/probe specificity
+  - A physical sample of the known relative K is available to serve as a positive-control
+    surrogate
+  - A molecular feature exists that can discriminate T from K (e.g., a T-specific
+    nucleotide variant within the amplicon) for the secondary probe
   failure_modes:
-  - If T diverges significantly from K at primer/probe binding sites, cross-reactivity fails and K is
-    no longer a valid surrogate, collapsing both the design and validation steps
-  - If no known relative K exists (T is phylogenetically isolated), the entire reduction is inapplicable—no
-    sequence-based design shortcut and no surrogate control
-  - If T and K cannot be discriminated by any molecular feature (no T-specific variant in the amplicon),
-    the dual-probe discrimination step fails, yielding ambiguous positive results
-  - If the conserved region is too short or too variable for robust primer/probe design, sensitivity degrades
-    below the Poisson-limited detection floor
+  - If T diverges significantly from K at primer/probe binding sites, cross-reactivity
+    fails and K is no longer a valid surrogate, collapsing both the design and validation
+    steps
+  - If no known relative K exists (T is phylogenetically isolated), the entire reduction
+    is inapplicable—no sequence-based design shortcut and no surrogate control
+  - If T and K cannot be discriminated by any molecular feature (no T-specific variant
+    in the amplicon), the dual-probe discrimination step fails, yielding ambiguous
+    positive results
+  - If the conserved region is too short or too variable for robust primer/probe design,
+    sensitivity degrades below the Poisson-limited detection floor
 sources:
 - id: PMC-6988269
   title: Detection of 2019 novel coronavirus (2019-nCoV) by real-time RT-PCR
@@ -193,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

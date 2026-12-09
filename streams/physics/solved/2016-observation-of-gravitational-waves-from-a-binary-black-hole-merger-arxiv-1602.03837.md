@@ -12,144 +12,169 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 5c00c368da86e64bfc0dddc83c6de5cbb94b0424ad7a7bd6a8148efe71032836
-one_sentence_insight: A passing gravitational wave differentially stretches and squeezes two 4-km interferometer
-  arms by a sub-proton displacement, detectable only through resonant cavity enhancement and extreme seismic
-  isolation.
-the_trick: Two widely separated Michelson interferometers each use 4-km arms with resonant optical cavities
-  that multiply the gravitational-wave phase shift by a factor of 300, while quadruple-pendulum suspensions
-  suppress ground motion by more than 10 orders of magnitude above 10 Hz. Coincident detection of a transient
-  strain signal sweeping from 35 to 250 Hz across both sites, with GPS-synchronized timing, rules out
-  local noise artifacts and confirms an astrophysical origin.
-counterfactual: Without the 300× cavity enhancement, power recycling, and quadruple-pendulum isolation,
-  photon shot noise and seismic displacement noise floors would have buried a strain of 1.0 × 10⁻²¹ entirely,
-  making direct detection impossible despite theoretical waveform templates being fully in hand.
+one_sentence_insight: A passing gravitational wave differentially stretches and squeezes
+  two 4-km interferometer arms by a sub-proton displacement, detectable only through
+  resonant cavity enhancement and extreme seismic isolation.
+the_trick: Two widely separated Michelson interferometers each use 4-km arms with
+  resonant optical cavities that multiply the gravitational-wave phase shift by a
+  factor of 300, while quadruple-pendulum suspensions suppress ground motion by more
+  than 10 orders of magnitude above 10 Hz. Coincident detection of a transient strain
+  signal sweeping from 35 to 250 Hz across both sites, with GPS-synchronized timing,
+  rules out local noise artifacts and confirms an astrophysical origin.
+counterfactual: Without the 300× cavity enhancement, power recycling, and quadruple-pendulum
+  isolation, photon shot noise and seismic displacement noise floors would have buried
+  a strain of 1.0 × 10⁻²¹ entirely, making direct detection impossible despite theoretical
+  waveform templates being fully in hand.
 enabling_conditions:
-- Resonant optical cavities in each 4-km arm multiplying gravitational-wave phase effect by factor of
-  300
-- Quadruple-pendulum suspension systems providing >10 orders of magnitude seismic isolation above 10 Hz
+- Resonant optical cavities in each 4-km arm multiplying gravitational-wave phase
+  effect by factor of 300
+- Quadruple-pendulum suspension systems providing >10 orders of magnitude seismic
+  isolation above 10 Hz
 - 40-kg fused silica test masses with low mechanical loss to minimize thermal noise
-- Ultrahigh vacuum below 1 μPa in 1.2-m diameter beam tubes to eliminate gas-phase noise
-- Two spatially separated detectors (Hanford WA and Livingston LA) with GPS-synchronized timing better
-  than 10 μs for coincident veto of local transients
-- 1064-nm Nd:YAG laser stabilized in amplitude, frequency, and beam geometry with homodyne readout
+- Ultrahigh vacuum below 1 μPa in 1.2-m diameter beam tubes to eliminate gas-phase
+  noise
+- Two spatially separated detectors (Hanford WA and Livingston LA) with GPS-synchronized
+  timing better than 10 μs for coincident veto of local transients
+- 1064-nm Nd:YAG laser stabilized in amplitude, frequency, and beam geometry with
+  homodyne readout
 problem_structure:
-  objects: Two perpendicular 4-km laser interferometer arms with 40-kg fused silica test masses, resonant
-    optical cavities, and quadruple-pendulum seismic isolation, forming a differential strain measurement
-    apparatus sensitive to transverse-traceless metric perturbations.
-  unknown: The strain amplitude h(t) and frequency evolution of a passing gravitational wave, encoded
-    as a differential arm-length change ΔL(t) = h(t)·L in the phase difference between returning light
-    fields at the beam splitter.
-  constraints: Photon shot noise dominates at high frequencies, thermal noise in mirror coatings and suspensions
-    dominates at intermediate frequencies, and seismic ground motion dominates at low frequencies; all
-    three noise floors must be simultaneously suppressed below a strain of 1.0 × 10⁻²¹ over 4-km baselines.
-  objective: Detect a coincident transient strain signal in two independent detectors whose time-frequency
-    morphology matches general-relativity waveform templates for a binary black hole inspiral-merger-ringdown,
-    with false alarm rate below a 5σ threshold.
-  regime: Weak-field gravitational-wave strain (h ~ 10⁻²¹) measured over kilometer-scale baselines in
-    the 35–250 Hz frequency band, where the source is in the strong-field, high-velocity regime of general
-    relativity near black hole merger.
-  invariants: The differential arm-length relation ΔL(t) = h(t)·L is exact for the long-wavelength limit;
-    the chirp mass inferred from frequency and its time derivative is invariant across the inspiral stage;
-    the remnant black hole mass and spin must be consistent between early-inspiral and late-ringdown determinations
-    as a test of general relativity.
+  objects: Two perpendicular 4-km laser interferometer arms with 40-kg fused silica
+    test masses, resonant optical cavities, and quadruple-pendulum seismic isolation,
+    forming a differential strain measurement apparatus sensitive to transverse-traceless
+    metric perturbations.
+  unknown: The strain amplitude h(t) and frequency evolution of a passing gravitational
+    wave, encoded as a differential arm-length change ΔL(t) = h(t)·L in the phase
+    difference between returning light fields at the beam splitter.
+  constraints: Photon shot noise dominates at high frequencies, thermal noise in mirror
+    coatings and suspensions dominates at intermediate frequencies, and seismic ground
+    motion dominates at low frequencies; all three noise floors must be simultaneously
+    suppressed below a strain of 1.0 × 10⁻²¹ over 4-km baselines.
+  objective: Detect a coincident transient strain signal in two independent detectors
+    whose time-frequency morphology matches general-relativity waveform templates
+    for a binary black hole inspiral-merger-ringdown, with false alarm rate below
+    a 5σ threshold.
+  regime: Weak-field gravitational-wave strain (h ~ 10⁻²¹) measured over kilometer-scale
+    baselines in the 35–250 Hz frequency band, where the source is in the strong-field,
+    high-velocity regime of general relativity near black hole merger.
+  invariants: The differential arm-length relation ΔL(t) = h(t)·L is exact for the
+    long-wavelength limit; the chirp mass inferred from frequency and its time derivative
+    is invariant across the inspiral stage; the remnant black hole mass and spin must
+    be consistent between early-inspiral and late-ringdown determinations as a test
+    of general relativity.
 failed_attempts:
 - approach: Weber resonant mass bar detectors (1960s onward)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Weber bar detectors had narrow bandwidth and limited sensitivity, making them incapable
-    of resolving the broadband chirp signal from a binary black hole merger that sweeps across tens of
-    hertz in a fraction of a second.
+  why_it_failed: Weber bar detectors had narrow bandwidth and limited sensitivity,
+    making them incapable of resolving the broadband chirp signal from a binary black
+    hole merger that sweeps across tens of hertz in a fraction of a second.
   span: s:004
 - approach: International network of cryogenic resonant gravitational-wave detectors
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Cryogenic resonant detectors shared the narrow-bandwidth limitation of bar detectors
-    and could not capture the full frequency sweep of a coalescing binary signal, leaving sensitivity
-    far below the strain amplitude regime where a merger signal would rise above the noise floor.
+  why_it_failed: Cryogenic resonant detectors shared the narrow-bandwidth limitation
+    of bar detectors and could not capture the full frequency sweep of a coalescing
+    binary signal, leaving sensitivity far below the strain amplitude regime where
+    a merger signal would rise above the noise floor.
   span: s:004
-- approach: Initial-generation long-baseline laser interferometers (LIGO, Virgo, GEO, TAMA, early 2000s)
+- approach: Initial-generation long-baseline laser interferometers (LIGO, Virgo, GEO,
+    TAMA, early 2000s)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Initial LIGO detectors were functional but lacked the sensitivity improvements—cavity
-    enhancement, power recycling, and advanced seismic isolation—needed to reach the strain amplitude
-    regime where a binary black hole coalescence signal would rise clearly above the noise floor.
+  why_it_failed: Initial LIGO detectors were functional but lacked the sensitivity
+    improvements—cavity enhancement, power recycling, and advanced seismic isolation—needed
+    to reach the strain amplitude regime where a binary black hole coalescence signal
+    would rise clearly above the noise floor.
   span: s:015
 operator_interface:
   requires:
-  - A weak differential signal coupling to a spatially extended baseline via a tensor strain field
-  - Two or more spatially separated, independently isolated sensing stations with sub-microsecond clock
-    synchronization
+  - A weak differential signal coupling to a spatially extended baseline via a tensor
+    strain field
+  - Two or more spatially separated, independently isolated sensing stations with
+    sub-microsecond clock synchronization
   - A known or searchable template family for the expected transient signal morphology
-  - Noise floors suppressed below the target strain amplitude across the signal bandwidth by at least
-    one order of magnitude
+  - Noise floors suppressed below the target strain amplitude across the signal bandwidth
+    by at least one order of magnitude
   produces:
-  - A statistically significant coincident transient detection with estimated source parameters (chirp
-    mass, sky localization, spin)
-  - A confidence measure (false alarm rate) derived from template-bank matched filtering and time-slide
-    background estimation
+  - A statistically significant coincident transient detection with estimated source
+    parameters (chirp mass, sky localization, spin)
+  - A confidence measure (false alarm rate) derived from template-bank matched filtering
+    and time-slide background estimation
   conflicts_with:
-  - Signal bandwidth falling entirely below the isolation floor of the suspension system
-  - Correlated environmental or instrumental transients between sites that mimic the template morphology
-  - Source population producing strains below the detector noise floor at all frequencies simultaneously
+  - Signal bandwidth falling entirely below the isolation floor of the suspension
+    system
+  - Correlated environmental or instrumental transients between sites that mimic the
+    template morphology
+  - Source population producing strains below the detector noise floor at all frequencies
+    simultaneously
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'A passing tensor strain field differentially modulates two orthogonal baselines, and
-    resonant cavities amplify the induced phase difference by a fixed multiplicative factor while multi-stage
-    mechanical isolation suppresses common-mode noise by >10 orders of magnitude, converting a sub-quantum-scale
-    displacement into a measurable coherent transient across two spatially separated, clock-synchronized
+  abstract_form: 'A passing tensor strain field differentially modulates two orthogonal
+    baselines, and resonant cavities amplify the induced phase difference by a fixed
+    multiplicative factor while multi-stage mechanical isolation suppresses common-mode
+    noise by >10 orders of magnitude, converting a sub-quantum-scale displacement
+    into a measurable coherent transient across two spatially separated, clock-synchronized
     stations.
 
     '
-  before_state: 'A weak, transient, differential strain signal (amplitude ~10⁻²¹) propagating through
-    a noisy environment where instrumental noise floors (seismic, thermal, shot) exceed the signal by
-    many orders of magnitude across all relevant frequency bands, and where single-station detection cannot
-    distinguish the signal from local disturbances.
+  before_state: 'A weak, transient, differential strain signal (amplitude ~10⁻²¹)
+    propagating through a noisy environment where instrumental noise floors (seismic,
+    thermal, shot) exceed the signal by many orders of magnitude across all relevant
+    frequency bands, and where single-station detection cannot distinguish the signal
+    from local disturbances.
 
     '
-  obstacle: 'The target displacement is sub-proton-scale (ΔL ~ 10⁻¹⁸ m over a 4-km baseline), requiring
-    simultaneous suppression of noise across three disjoint frequency bands (seismic <10 Hz, thermal 10–100
-    Hz, shot >100 Hz) while preserving coherent phase sensitivity to a transient chirp sweeping upward
-    in frequency over ~0.2 s.
+  obstacle: 'The target displacement is sub-proton-scale (ΔL ~ 10⁻¹⁸ m over a 4-km
+    baseline), requiring simultaneous suppression of noise across three disjoint frequency
+    bands (seismic <10 Hz, thermal 10–100 Hz, shot >100 Hz) while preserving coherent
+    phase sensitivity to a transient chirp sweeping upward in frequency over ~0.2
+    s.
 
     '
-  transformation: '(1) Encode the differential strain into an optical phase difference between two orthogonal
-    arms via a Michelson topology. (2) Amplify the phase signal by trapping light in resonant cavities
-    (factor ~300) and recycling unused power. (3) Isolate test masses from ground motion via cascaded
-    pendulum stages (>10 orders of magnitude attenuation above 10 Hz). (4) Require temporal and morphological
-    coincidence between two geographically separated detectors with GPS-synchronized clocks, then rank
-    candidates by matched-filter signal-to-noise against a dense template bank.
+  transformation: '(1) Encode the differential strain into an optical phase difference
+    between two orthogonal arms via a Michelson topology. (2) Amplify the phase signal
+    by trapping light in resonant cavities (factor ~300) and recycling unused power.
+    (3) Isolate test masses from ground motion via cascaded pendulum stages (>10 orders
+    of magnitude attenuation above 10 Hz). (4) Require temporal and morphological
+    coincidence between two geographically separated detectors with GPS-synchronized
+    clocks, then rank candidates by matched-filter signal-to-noise against a dense
+    template bank.
 
     '
-  invariant_exploited: 'The tensor nature of the field: a quadrupolar strain stretches one transverse
-    axis while compressing the orthogonal axis, producing a differential (common-mode-rejected) signal
-    in the interferometer that is immune to uniform phase or amplitude fluctuations but maximally sensitive
-    to the antisymmetric strain component.
+  invariant_exploited: 'The tensor nature of the field: a quadrupolar strain stretches
+    one transverse axis while compressing the orthogonal axis, producing a differential
+    (common-mode-rejected) signal in the interferometer that is immune to uniform
+    phase or amplitude fluctuations but maximally sensitive to the antisymmetric strain
+    component.
 
     '
-  cost_paid: 'Extreme engineering complexity (ultrahigh vacuum at 1.2-m diameter, 40-kg fused-silica test
-    masses, quadruple-pendulum suspensions, multi-MW circulating laser power); narrow operational bandwidth
-    limited by cavity finesse and suspension resonance structure; computational cost of matched-filtering
-    ~250,000 waveform templates; localization limited to ~600 deg² with only two stations.
+  cost_paid: 'Extreme engineering complexity (ultrahigh vacuum at 1.2-m diameter,
+    40-kg fused-silica test masses, quadruple-pendulum suspensions, multi-MW circulating
+    laser power); narrow operational bandwidth limited by cavity finesse and suspension
+    resonance structure; computational cost of matched-filtering ~250,000 waveform
+    templates; localization limited to ~600 deg² with only two stations.
 
     '
   preconditions:
-  - The signal must produce a differential (not common-mode) perturbation on two orthogonal baselines
-    of known length L
-  - Noise power spectral density must fall below the signal amplitude within the signal bandwidth after
-    isolation and amplification
-  - Two or more detectors must share a common time reference (GPS) accurate to ≪ signal duration
-  - A template bank or generic transient search must span the expected signal morphology and parameter
-    space
+  - The signal must produce a differential (not common-mode) perturbation on two orthogonal
+    baselines of known length L
+  - Noise power spectral density must fall below the signal amplitude within the signal
+    bandwidth after isolation and amplification
+  - Two or more detectors must share a common time reference (GPS) accurate to ≪ signal
+    duration
+  - A template bank or generic transient search must span the expected signal morphology
+    and parameter space
   failure_modes:
-  - If the signal bandwidth lies entirely below the mechanical isolation resonance, seismic coupling swamps
-    the strain signal regardless of cavity enhancement
-  - If correlated environmental transients (e.g., scattered seismic surface waves) arrive at both sites
-    within the coincidence window, they can mimic a coincident detection without a true astrophysical
-    source
-  - If the source strain amplitude falls below the detector noise floor across all frequencies simultaneously,
-    no amount of template matching can extract the signal from noise
-  - With only two detectors, sky localization degeneracy and parameter bias prevent unambiguous source
-    identification or polarization measurement
+  - If the signal bandwidth lies entirely below the mechanical isolation resonance,
+    seismic coupling swamps the strain signal regardless of cavity enhancement
+  - If correlated environmental transients (e.g., scattered seismic surface waves)
+    arrive at both sites within the coincidence window, they can mimic a coincident
+    detection without a true astrophysical source
+  - If the source strain amplitude falls below the detector noise floor across all
+    frequencies simultaneously, no amount of template matching can extract the signal
+    from noise
+  - With only two detectors, sky localization degeneracy and parameter bias prevent
+    unambiguous source identification or polarization measurement
 sources:
 - id: ARXIV-1602.03837
   title: Observation of Gravitational Waves from a Binary Black Hole Merger
@@ -197,6 +222,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

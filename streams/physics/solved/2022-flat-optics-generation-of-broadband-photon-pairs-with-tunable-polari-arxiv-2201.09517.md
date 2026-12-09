@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2201.09517
 kind: solved_problem
-title: Flat-optics generation of broadband photon pairs with tunable polarization entanglement
+title: Flat-optics generation of broadband photon pairs with tunable polarization
+  entanglement
 year: 2022
 streams:
 - physics
@@ -12,139 +13,157 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 75edf2981c27438db64964ec937deed1feac7bf4f483a7278a35c66b96bb7f18
-one_sentence_insight: Rotating the pump polarization angle on a 400 nm GaP film tunes which of three simultaneous
-  SPDC channels dominate, continuously varying two-photon polarization entanglement from near-maximal
-  to disentangled with no extra optics.
-the_trick: The 400 nm film thickness is so small that phase-matching constraints are effectively absent,
-  allowing all nonzero components of the zinc-blende χ⁽²⁾ tensor of GaP to contribute simultaneously—type-0,
-  type-I, and type-II SPDC processes all fire at once. Because the crystal is cut at 15° to [100], the
-  pump field projects onto all crystallographic axes, so rotating the pump polarization linearly redistributes
-  weight among the three nonlinear channels, directly selecting the output two-photon polarization state.
-counterfactual: Without relaxed phase matching (e.g., in a bulk crystal), only one or two SPDC channels
-  satisfy the strict momentum-conservation condition, locking the polarization state of the generated
-  pairs. Tuning entanglement would then require inserting external polarization-dependent linear elements,
-  which introduce loss and degrade state purity.
+one_sentence_insight: Rotating the pump polarization angle on a 400 nm GaP film tunes
+  which of three simultaneous SPDC channels dominate, continuously varying two-photon
+  polarization entanglement from near-maximal to disentangled with no extra optics.
+the_trick: The 400 nm film thickness is so small that phase-matching constraints are
+  effectively absent, allowing all nonzero components of the zinc-blende χ⁽²⁾ tensor
+  of GaP to contribute simultaneously—type-0, type-I, and type-II SPDC processes all
+  fire at once. Because the crystal is cut at 15° to [100], the pump field projects
+  onto all crystallographic axes, so rotating the pump polarization linearly redistributes
+  weight among the three nonlinear channels, directly selecting the output two-photon
+  polarization state.
+counterfactual: Without relaxed phase matching (e.g., in a bulk crystal), only one
+  or two SPDC channels satisfy the strict momentum-conservation condition, locking
+  the polarization state of the generated pairs. Tuning entanglement would then require
+  inserting external polarization-dependent linear elements, which introduce loss
+  and degrade state purity.
 enabling_conditions:
-- Ultrathin 400 nm GaP film thickness that relaxes phase-matching so all χ⁽²⁾ tensor components contribute
-  simultaneously
-- Crystal cut at 15° to [100] so the pump field has nonzero projections on all crystallographic axes x,
-  y, z
-- Zinc-blende symmetry of GaP providing multiple nonzero χ⁽²⁾ components (χ_xyz, χ_xzy, etc.) that couple
-  differently to pump polarization
-- Continuous-wave tunable-polarization pump laser (638 nm) with a half-wave plate for smooth angle rotation
+- Ultrathin 400 nm GaP film thickness that relaxes phase-matching so all χ⁽²⁾ tensor
+  components contribute simultaneously
+- Crystal cut at 15° to [100] so the pump field has nonzero projections on all crystallographic
+  axes x, y, z
+- Zinc-blende symmetry of GaP providing multiple nonzero χ⁽²⁾ components (χ_xyz, χ_xzy,
+  etc.) that couple differently to pump polarization
+- Continuous-wave tunable-polarization pump laser (638 nm) with a half-wave plate
+  for smooth angle rotation
 problem_structure:
-  objects: A birefringent-free ultrathin nonlinear crystal (400 nm GaP on sapphire), a pump laser with
-    rotatable linear polarization, and the second-harmonic susceptibility tensor χ⁽²⁾ of the zinc-blende
-    lattice. The output is a two-photon polarization density matrix reconstructed via tomography.
-  unknown: The two-photon polarization state (density matrix ρ) as a function of pump polarization angle,
-    specifically the concurrence C and Schmidt number K quantifying entanglement.
-  constraints: The SPDC amplitude for each channel scales as |χ⁽²⁾ · e_s · e_i · e_p|², coupling signal,
-    idler, and pump polarizations to crystal axes. Phase matching is relaxed (not eliminated), so all
-    tensor-allowed channels contribute. Background coincidences from GaP photoluminescence set a noise
-    floor.
-  objective: Maximize the tunability range of concurrence C from near-maximal (C ≈ 1) to disentangled
-    (C ≈ 0) using only the pump polarization angle as a control knob, with no additional intracavity optics.
-  regime: Subwavelength-film nonlinear optics where film thickness (400 nm) is far below the coherence
-    length, placing the system in a regime of enormous spectral acceptance (~50 THz) and relaxed momentum
-    conservation.
-  invariants: Total pair-generation rate is conserved across pump angles (energy conservation in SPDC).
-    The crystal symmetry and χ⁽²⁾ tensor structure are fixed; only the pump polarization projection changes.
-    The Bell-state fidelity bound F > 1.5 (CHSH violation) is achievable only in the maximally entangled
-    regime.
+  objects: A birefringent-free ultrathin nonlinear crystal (400 nm GaP on sapphire),
+    a pump laser with rotatable linear polarization, and the second-harmonic susceptibility
+    tensor χ⁽²⁾ of the zinc-blende lattice. The output is a two-photon polarization
+    density matrix reconstructed via tomography.
+  unknown: The two-photon polarization state (density matrix ρ) as a function of pump
+    polarization angle, specifically the concurrence C and Schmidt number K quantifying
+    entanglement.
+  constraints: The SPDC amplitude for each channel scales as |χ⁽²⁾ · e_s · e_i · e_p|²,
+    coupling signal, idler, and pump polarizations to crystal axes. Phase matching
+    is relaxed (not eliminated), so all tensor-allowed channels contribute. Background
+    coincidences from GaP photoluminescence set a noise floor.
+  objective: Maximize the tunability range of concurrence C from near-maximal (C ≈
+    1) to disentangled (C ≈ 0) using only the pump polarization angle as a control
+    knob, with no additional intracavity optics.
+  regime: Subwavelength-film nonlinear optics where film thickness (400 nm) is far
+    below the coherence length, placing the system in a regime of enormous spectral
+    acceptance (~50 THz) and relaxed momentum conservation.
+  invariants: Total pair-generation rate is conserved across pump angles (energy conservation
+    in SPDC). The crystal symmetry and χ⁽²⁾ tensor structure are fixed; only the pump
+    polarization projection changes. The Bell-state fidelity bound F > 1.5 (CHSH violation)
+    is achievable only in the maximally entangled regime.
 failed_attempts:
 - approach: Bulk SPDC sources with strict phase-matching conditions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Bulk SPDC sources rely on strict phase-matching conditions that restrict which nonlinear
-    interactions contribute, locking the polarization state of the generated pairs to a single fixed configuration.
+  why_it_failed: Bulk SPDC sources rely on strict phase-matching conditions that restrict
+    which nonlinear interactions contribute, locking the polarization state of the
+    generated pairs to a single fixed configuration.
   span: s:003
-- approach: Adding external linear polarization elements to bulk SPDC sources to vary entanglement
+- approach: Adding external linear polarization elements to bulk SPDC sources to vary
+    entanglement
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Introducing external polarization-dependent linear optics to tune entanglement inevitably
-    adds polarization-dependent losses that degrade state purity, making continuous high-fidelity tuning
-    impractical.
+  why_it_failed: Introducing external polarization-dependent linear optics to tune
+    entanglement inevitably adds polarization-dependent losses that degrade state
+    purity, making continuous high-fidelity tuning impractical.
   span: s:015
 - approach: Flat nonlinear platforms (ultrathin films, 2D materials) for quantum optics
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous flat quantum-optics work focused on single-photon sources and linear frequency
-    converters, leaving the relaxed selection rules of ultrathin films unexploited for polarization entanglement
-    generation.
+  why_it_failed: Previous flat quantum-optics work focused on single-photon sources
+    and linear frequency converters, leaving the relaxed selection rules of ultrathin
+    films unexploited for polarization entanglement generation.
   span: s:002
 operator_interface:
   requires:
-  - A nonlinear medium whose susceptibility tensor has multiple nonzero independent components spanning
-    distinct output-polarization selection rules
-  - A geometric thin-film or sub-wavelength confinement regime that relaxes strict phase-matching so all
-    tensor channels contribute simultaneously
-  - A tunable single-parameter input projection (e.g., input polarization angle) that continuously redistributes
-    weight among the tensor channels
+  - A nonlinear medium whose susceptibility tensor has multiple nonzero independent
+    components spanning distinct output-polarization selection rules
+  - A geometric thin-film or sub-wavelength confinement regime that relaxes strict
+    phase-matching so all tensor channels contribute simultaneously
+  - A tunable single-parameter input projection (e.g., input polarization angle) that
+    continuously redistributes weight among the tensor channels
   produces:
-  - A continuous family of bipartite output states parameterized by the input projection angle, spanning
-    from maximally entangled to disentangled
-  - Broadband spectral acceptance yielding ultrashort temporal correlations without external spectral
-    filtering
+  - A continuous family of bipartite output states parameterized by the input projection
+    angle, spanning from maximally entangled to disentangled
+  - Broadband spectral acceptance yielding ultrashort temporal correlations without
+    external spectral filtering
   conflicts_with:
-  - Media with a single dominant susceptibility component (e.g., strictly isotropic or single-axis nonlinear
-    crystals) where rotation cannot redistribute channel weights
-  - Regimes where strict phase-matching is enforced (e.g., thick bulk crystals), collapsing the multichannel
-    superposition to a single channel
-  - Low-flux regimes where intrinsic material photoluminescence background dominates accidental coincidences
-    and degrades state fidelity
+  - Media with a single dominant susceptibility component (e.g., strictly isotropic
+    or single-axis nonlinear crystals) where rotation cannot redistribute channel
+    weights
+  - Regimes where strict phase-matching is enforced (e.g., thick bulk crystals), collapsing
+    the multichannel superposition to a single channel
+  - Low-flux regimes where intrinsic material photoluminescence background dominates
+    accidental coincidences and degrades state fidelity
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'Relaxing a strict spectral selection rule in a thin-film nonlinear medium unlocks simultaneous
-    participation of multiple tensor-coupled interaction channels, allowing a single continuous input-projection
-    parameter to tune the output state across the full spectrum from maximally correlated to uncorrelated.
+  abstract_form: 'Relaxing a strict spectral selection rule in a thin-film nonlinear
+    medium unlocks simultaneous participation of multiple tensor-coupled interaction
+    channels, allowing a single continuous input-projection parameter to tune the
+    output state across the full spectrum from maximally correlated to uncorrelated.
 
     '
-  before_state: 'A nonlinear medium with a multi-component coupling tensor, but constrained by a strict
-    spectral selection rule (e.g., phase-matching) that permits only one interaction channel to contribute,
-    fixing the output state to a single polarization configuration.
+  before_state: 'A nonlinear medium with a multi-component coupling tensor, but constrained
+    by a strict spectral selection rule (e.g., phase-matching) that permits only one
+    interaction channel to contribute, fixing the output state to a single polarization
+    configuration.
 
     '
-  obstacle: 'The strict spectral selection rule collapses the full tensor freedom to a single channel,
-    making it impossible to vary the output correlation structure without introducing lossy external elements
-    that degrade state purity.
+  obstacle: 'The strict spectral selection rule collapses the full tensor freedom
+    to a single channel, making it impossible to vary the output correlation structure
+    without introducing lossy external elements that degrade state purity.
 
     '
-  transformation: 'Reduce the medium thickness below the coherence-length scale so the spectral acceptance
-    becomes enormous, activating all nonzero tensor components simultaneously; then rotate the input projection
-    to redistribute amplitude weights among the now-coherent channels, continuously mapping input orientation
-    to output correlation degree.
+  transformation: 'Reduce the medium thickness below the coherence-length scale so
+    the spectral acceptance becomes enormous, activating all nonzero tensor components
+    simultaneously; then rotate the input projection to redistribute amplitude weights
+    among the now-coherent channels, continuously mapping input orientation to output
+    correlation degree.
 
     '
-  invariant_exploited: 'The crystal symmetry of the susceptibility tensor (e.g., zinc-blende point group)
-    guarantees that multiple independent tensor components are nonzero and couple to distinct output-polarization
-    selection rules, so any input projection angle yields a nontrivial superposition of at least two channels.
+  invariant_exploited: 'The crystal symmetry of the susceptibility tensor (e.g., zinc-blende
+    point group) guarantees that multiple independent tensor components are nonzero
+    and couple to distinct output-polarization selection rules, so any input projection
+    angle yields a nontrivial superposition of at least two channels.
 
     '
-  cost_paid: 'Ultrathin-film geometry reduces total nonlinear conversion efficiency per photon pair; intrinsic
-    material photoluminescence sets an accidental-coincidence floor that limits signal-to-noise ratio
-    in low-flux regimes; spectral bandwidth is very broad, requiring broadband detectors whose efficiency
-    may be spectrally nonuniform.
+  cost_paid: 'Ultrathin-film geometry reduces total nonlinear conversion efficiency
+    per photon pair; intrinsic material photoluminescence sets an accidental-coincidence
+    floor that limits signal-to-noise ratio in low-flux regimes; spectral bandwidth
+    is very broad, requiring broadband detectors whose efficiency may be spectrally
+    nonuniform.
 
     '
   preconditions:
-  - The nonlinear medium must possess a susceptibility tensor with at least two independent nonzero components
-    coupling to distinguishable output selection rules
-  - The medium thickness must be below the coherence length (or equivalently in a regime where phase-matching
-    bandwidth exceeds the pump bandwidth) so that multiple tensor channels contribute simultaneously
-  - The input field must have a continuously tunable projection parameter (e.g., polarization angle) that
-    redistributes weight among the active channels
+  - The nonlinear medium must possess a susceptibility tensor with at least two independent
+    nonzero components coupling to distinguishable output selection rules
+  - The medium thickness must be below the coherence length (or equivalently in a
+    regime where phase-matching bandwidth exceeds the pump bandwidth) so that multiple
+    tensor channels contribute simultaneously
+  - The input field must have a continuously tunable projection parameter (e.g., polarization
+    angle) that redistributes weight among the active channels
   failure_modes:
-  - If the crystal symmetry yields only a single dominant tensor component, input rotation cannot redistribute
-    channel weights and the output state remains fixed
-  - If the medium is too thick (phase-matching enforced), only one channel survives and tunability is
-    lost
-  - If material background emission (e.g., photoluminescence) exceeds the pair-generation rate, the measured
-    concurrence degrades toward the classical floor
-  - If detector efficiency is strongly spectrally dependent, the effective two-photon spectrum narrows
-    asymmetrically, distorting the temporal correlation width and potentially biasing tomographic reconstruction
+  - If the crystal symmetry yields only a single dominant tensor component, input
+    rotation cannot redistribute channel weights and the output state remains fixed
+  - If the medium is too thick (phase-matching enforced), only one channel survives
+    and tunability is lost
+  - If material background emission (e.g., photoluminescence) exceeds the pair-generation
+    rate, the measured concurrence degrades toward the classical floor
+  - If detector efficiency is strongly spectrally dependent, the effective two-photon
+    spectrum narrows asymmetrically, distorting the temporal correlation width and
+    potentially biasing tomographic reconstruction
 sources:
 - id: ARXIV-2201.09517
-  title: Flat-optics generation of broadband photon pairs with tunable polarization entanglement
+  title: Flat-optics generation of broadband photon pairs with tunable polarization
+    entanglement
   url: https://arxiv.org/abs/2201.09517
 solves:
 - P-flat-optics-generation-of-broadband-photon-pairs-with-tu
@@ -186,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,139 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 090f46e5db810396a1de0ae8afe201f9c51bdf8ef77b7871b23d44286081691a
-one_sentence_insight: Generalization error can be predicted from training data alone by computing the
-  difference between two universal description lengths rather than a single absolute one.
-the_trick: Instead of using MDL to find the shortest codelength (which targets compression, not generalization),
-  compute the normalized difference between the universal codelength for the full dataset of size n and
-  a subset of size m, yielding DDL = (C(n) − C(m)) / (n − m). This difference approximates the expected
-  log-loss on unseen test data because the incremental codelength when one more sample is encoded sequentially
-  equals the expected log-loss, so averaging that increment over samples m+1 to n gives a practical estimator
-  computable from training data alone.
-counterfactual: Without DDL, one must resort to cross-validation (wasting 20–25% of data on hold-out sets
-  and introducing variance from reduced training size) or traditional MDL (which selects models that compress
-  well but generalize poorly, and suffers from initialization singularities when m=0 because the maximum
-  likelihood estimate is undefined or arbitrary at the start).
+one_sentence_insight: Generalization error can be predicted from training data alone
+  by computing the difference between two universal description lengths rather than
+  a single absolute one.
+the_trick: Instead of using MDL to find the shortest codelength (which targets compression,
+  not generalization), compute the normalized difference between the universal codelength
+  for the full dataset of size n and a subset of size m, yielding DDL = (C(n) − C(m))
+  / (n − m). This difference approximates the expected log-loss on unseen test data
+  because the incremental codelength when one more sample is encoded sequentially
+  equals the expected log-loss, so averaging that increment over samples m+1 to n
+  gives a practical estimator computable from training data alone.
+counterfactual: Without DDL, one must resort to cross-validation (wasting 20–25% of
+  data on hold-out sets and introducing variance from reduced training size) or traditional
+  MDL (which selects models that compress well but generalize poorly, and suffers
+  from initialization singularities when m=0 because the maximum likelihood estimate
+  is undefined or arbitrary at the start).
 enabling_conditions:
-- The expected log-loss on test data equals the incremental universal codelength C_U,s(n+1) − C_U,s(n),
-  establishing a direct coding–generalization link.
-- Sequential coding additivity holds, so C_U,s(n) = C_U,s(m) + C_U,s(n|m), allowing the difference to
-  be computed from a prefix and a suffix.
-- The fraction α = m/n can be chosen in a broad plateau (roughly 0.1–0.7) where DDL error is near-minimal,
-  making the method robust to the exact choice of m.
-- For neural networks, training on the subset initialized from the full-data solution w(n) produces a
-  weight vector w(m) whose subsequent sequential re-addition of remaining data yields a valid codelength
-  difference.
+- The expected log-loss on test data equals the incremental universal codelength C_U,s(n+1)
+  − C_U,s(n), establishing a direct coding–generalization link.
+- Sequential coding additivity holds, so C_U,s(n) = C_U,s(m) + C_U,s(n|m), allowing
+  the difference to be computed from a prefix and a suffix.
+- The fraction α = m/n can be chosen in a broad plateau (roughly 0.1–0.7) where DDL
+  error is near-minimal, making the method robust to the exact choice of m.
+- For neural networks, training on the subset initialized from the full-data solution
+  w(n) produces a weight vector w(m) whose subsequent sequential re-addition of remaining
+  data yields a valid codelength difference.
 problem_structure:
-  objects: A supervised learning setup with training data (x^n, y^n), a parametric model family indexed
-    by hyperparameters h (model order, hidden units, regularization strength, early stopping time), and
-    a loss function L measuring prediction quality. Universal codelengths C_U,s computed via sequential
-    coding (e.g., KT-estimator) over the data.
-  unknown: The optimal hyperparameter h* that minimizes expected generalization error E[L(y, f(x; θ_h,
-    h))], equivalently the expected log-loss on unseen test data.
-  constraints: Only training data is available; no test set exists. The model family may contain no "correct"
-    model. The maximum likelihood estimate θ_h must be well-defined for the coding scheme to work. The
-    evaluation metric is log-loss (cross-entropy).
-  objective: Minimize regret — the gap between the generalization error of the selected model and the
-    best achievable generalization error over all candidate hyperparameters h.
-  regime: Finite-sample regime where n is large enough for asymptotic approximations of DDL to hold but
-    small enough that cross-validation wastes meaningful data. The optimal α = m/n scales as K² ln n /
-    n, so complex models with many parameters K require larger reserved fractions.
-  invariants: 'Sequential coding additivity: C_U,s(n) = C_U,s(m) + C_U,s(n|m). The KT-estimator probability
-    P̂_m(1|x) = (k_x + 1/2)/(n_x + 1) is always well-defined and positive for any count history, avoiding
-    zero-probability singularities.'
+  objects: A supervised learning setup with training data (x^n, y^n), a parametric
+    model family indexed by hyperparameters h (model order, hidden units, regularization
+    strength, early stopping time), and a loss function L measuring prediction quality.
+    Universal codelengths C_U,s computed via sequential coding (e.g., KT-estimator)
+    over the data.
+  unknown: The optimal hyperparameter h* that minimizes expected generalization error
+    E[L(y, f(x; θ_h, h))], equivalently the expected log-loss on unseen test data.
+  constraints: Only training data is available; no test set exists. The model family
+    may contain no "correct" model. The maximum likelihood estimate θ_h must be well-defined
+    for the coding scheme to work. The evaluation metric is log-loss (cross-entropy).
+  objective: Minimize regret — the gap between the generalization error of the selected
+    model and the best achievable generalization error over all candidate hyperparameters
+    h.
+  regime: Finite-sample regime where n is large enough for asymptotic approximations
+    of DDL to hold but small enough that cross-validation wastes meaningful data.
+    The optimal α = m/n scales as K² ln n / n, so complex models with many parameters
+    K require larger reserved fractions.
+  invariants: 'Sequential coding additivity: C_U,s(n) = C_U,s(m) + C_U,s(n|m). The
+    KT-estimator probability P̂_m(1|x) = (k_x + 1/2)/(n_x + 1) is always well-defined
+    and positive for any count history, avoiding zero-probability singularities.'
 failed_attempts:
 - approach: Traditional Minimum Description Length (MDL)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: MDL selects the model with the shortest codelength, which targets compression rather
-    than minimizing generalization error, and assumes one candidate model is the true data-generating
-    model — an assumption that fails in practice when none of the candidate models is correct.
+  why_it_failed: MDL selects the model with the shortest codelength, which targets
+    compression rather than minimizing generalization error, and assumes one candidate
+    model is the true data-generating model — an assumption that fails in practice
+    when none of the candidate models is correct.
   span: s:005
 - approach: Cross-validation (hold-out method)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Cross-validation holds out a fixed percentage of data (e.g., 20–25%), wasting training
-    samples and introducing variance from the reduced training set, which degrades the quality of the
-    model selected on the smaller subset.
+  why_it_failed: Cross-validation holds out a fixed percentage of data (e.g., 20–25%),
+    wasting training samples and introducing variance from the reduced training set,
+    which degrades the quality of the model selected on the smaller subset.
   span: s:029
 - approach: Predictive MDL (Rissanen's version, m=0)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Predictive MDL requires initializing the model at i=0, where the maximum likelihood estimate
-    θ_h is undefined or poor, leading to long and arbitrary codelengths that corrupt the description length
-    comparison.
+  why_it_failed: Predictive MDL requires initializing the model at i=0, where the
+    maximum likelihood estimate θ_h is undefined or poor, leading to long and arbitrary
+    codelengths that corrupt the description length comparison.
   span: s:028
 - approach: Direct sequential MDL computation for neural networks
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Directly computing predictive MDL for neural networks requires training a separate model
-    for every subset of samples (x^i, y^i) for i = m+1, …, n, which is computationally infeasible for
-    any non-trivial dataset size.
+  why_it_failed: Directly computing predictive MDL for neural networks requires training
+    a separate model for every subset of samples (x^i, y^i) for i = m+1, …, n, which
+    is computationally infeasible for any non-trivial dataset size.
   span: s:033
 operator_interface:
   requires:
-  - A sequential coding scheme where codelength is additive over data subsets (C_full = C_prefix + C_suffix)
+  - A sequential coding scheme where codelength is additive over data subsets (C_full
+    = C_prefix + C_suffix)
   - A parameterized model family indexed by discrete hyperparameters h
-  - A log-loss (cross-entropy) evaluation metric, since DDL estimates expected log-loss specifically
+  - A log-loss (cross-entropy) evaluation metric, since DDL estimates expected log-loss
+    specifically
   - Ability to train on a subset of size m and continue coding from sample m onward
   produces:
-  - A scalar estimate of expected out-of-sample log-loss computable from training data alone
-  - A ranking over candidate hyperparameters h by predicted generalization error (smallest DDL = best)
-  - A robustness plateau over the subset fraction alpha = m/n (broad minimum from ~0.1 to ~0.7)
+  - A scalar estimate of expected out-of-sample log-loss computable from training
+    data alone
+  - A ranking over candidate hyperparameters h by predicted generalization error (smallest
+    DDL = best)
+  - A robustness plateau over the subset fraction alpha = m/n (broad minimum from
+    ~0.1 to ~0.7)
   conflicts_with:
-  - Models with very large parameter count K relative to n, forcing alpha ~ K^2/n and leaving too little
-    training data
-  - Non-log-loss evaluation metrics (e.g., 0-1 accuracy), since DDL specifically estimates expected log-loss
-  - Sub-model training from subset that is not independent of holdout data, causing DDL to degenerate
-    to training error
+  - Models with very large parameter count K relative to n, forcing alpha ~ K^2/n
+    and leaving too little training data
+  - Non-log-loss evaluation metrics (e.g., 0-1 accuracy), since DDL specifically estimates
+    expected log-loss
+  - Sub-model training from subset that is not independent of holdout data, causing
+    DDL to degenerate to training error
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'Estimate a target quantity (generalization error) by computing the normalized difference
-    between two measurements of the same cumulative quantity taken at two different scales (full dataset
-    vs. subset), exploiting the additivity of sequential coding to cancel absolute-scale bias.
+  abstract_form: 'Estimate a target quantity (generalization error) by computing the
+    normalized difference between two measurements of the same cumulative quantity
+    taken at two different scales (full dataset vs. subset), exploiting the additivity
+    of sequential coding to cancel absolute-scale bias.
 
     '
-  before_state: 'A parameterized model family indexed by hyperparameters h, a training dataset of size
-    n, and a cumulative codelength function C(n) that grows with data size but whose absolute value conflates
-    model fit with data volume.
+  before_state: 'A parameterized model family indexed by hyperparameters h, a training
+    dataset of size n, and a cumulative codelength function C(n) that grows with data
+    size but whose absolute value conflates model fit with data volume.
 
     '
-  obstacle: 'The absolute codelength C(n) is dominated by data volume and model complexity, not by out-of-sample
-    predictive quality; direct minimization selects for compression, not generalization. Setting the reference
-    scale to zero (m=0) creates a singularity where the model is undefined.
+  obstacle: 'The absolute codelength C(n) is dominated by data volume and model complexity,
+    not by out-of-sample predictive quality; direct minimization selects for compression,
+    not generalization. Setting the reference scale to zero (m=0) creates a singularity
+    where the model is undefined.
 
     '
-  transformation: 'Compute DDL = (C(n) - C(m)) / (n - m), the average incremental codelength between a
-    subset of size m and the full dataset of size n, which approximates the expected log-loss on unseen
-    data by canceling the absolute-scale offset inherent in C(n).
+  transformation: 'Compute DDL = (C(n) - C(m)) / (n - m), the average incremental
+    codelength between a subset of size m and the full dataset of size n, which approximates
+    the expected log-loss on unseen data by canceling the absolute-scale offset inherent
+    in C(n).
 
     '
-  invariant_exploited: 'Additivity of sequential universal codelength: C(n) = C(m) + C(n|m), so the difference
-    C(n) - C(m) isolates the information contributed by samples m+1..n, which is an unbiased proxy for
-    out-of-sample prediction cost.
+  invariant_exploited: 'Additivity of sequential universal codelength: C(n) = C(m)
+    + C(n|m), so the difference C(n) - C(m) isolates the information contributed by
+    samples m+1..n, which is an unbiased proxy for out-of-sample prediction cost.
 
     '
-  cost_paid: 'A fraction alpha = m/n of data is used only as a reference prefix and does not contribute
-    to final model training; optimal alpha scales as K^2 ln(n) / n, growing with model complexity K. For
-    neural networks, an additional training run on the subset (initialized from the full-data solution)
-    is required.
+  cost_paid: 'A fraction alpha = m/n of data is used only as a reference prefix and
+    does not contribute to final model training; optimal alpha scales as K^2 ln(n)
+    / n, growing with model complexity K. For neural networks, an additional training
+    run on the subset (initialized from the full-data solution) is required.
 
     '
   preconditions:
-  - A sequential (prefix-to-full) coding scheme where codelength is additive over contiguous data subsets
-  - The subset model trained on m samples must be trainable independently of the remaining n-m samples
-    (no data leakage)
-  - The evaluation metric must be log-loss (cross-entropy), since DDL estimates expected log-loss specifically
-  - The subset fraction m must be chosen large enough to avoid initialization singularity but small enough
-    to leave sufficient training data
+  - A sequential (prefix-to-full) coding scheme where codelength is additive over
+    contiguous data subsets
+  - The subset model trained on m samples must be trainable independently of the remaining
+    n-m samples (no data leakage)
+  - The evaluation metric must be log-loss (cross-entropy), since DDL estimates expected
+    log-loss specifically
+  - The subset fraction m must be chosen large enough to avoid initialization singularity
+    but small enough to leave sufficient training data
   failure_modes:
-  - When K/n is large, the required alpha grows, leaving too few samples for effective model fitting
-  - If the sub-model trained on the m-sample prefix is not independent of the holdout data, DDL collapses
-    to training error and loses its generalization-estimation property
-  - The method is tied to log-loss; applying it to non-proper scoring rules (e.g., accuracy) yields no
-    theoretical guarantee
-  - For models where training on a subset initialized from the full-data solution converges to the same
-    optimum, the codelength difference vanishes and DDL becomes uninformative
+  - When K/n is large, the required alpha grows, leaving too few samples for effective
+    model fitting
+  - If the sub-model trained on the m-sample prefix is not independent of the holdout
+    data, DDL collapses to training error and loses its generalization-estimation
+    property
+  - The method is tied to log-loss; applying it to non-proper scoring rules (e.g.,
+    accuracy) yields no theoretical guarantee
+  - For models where training on a subset initialized from the full-data solution
+    converges to the same optimum, the codelength difference vanishes and DDL becomes
+    uninformative
 sources:
 - id: ARXIV-1902.04699
   title: Differential Description Length for Hyperparameter Selection in Machine Learning
@@ -191,6 +212,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,159 +12,177 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 0fa42a2f475507c1317f1a7d7a78526ba7b91924463e9835a747850bbfb0cf3e
-one_sentence_insight: Dynamically producing cue-words during decoding and shrinking the vocabulary to
-  only tokens with lower or equal idf forces concrete, informative responses while cutting compute.
-the_trick: At each decoding step the model predicts a cue-word (the token with the highest idf among upcoming
-  tokens) and then truncates the decoding vocabulary to only those tokens whose idf is less than or equal
-  to the previous cue-word's idf. Because the vocabulary is pre-sorted by idf, this truncation is a simple
-  contiguous column slice of the vocabulary matrix, making it computationally cheap. The vocabulary shrinks
-  monotonically, eventually reducing to a single token, which forces the decoder to commit to increasingly
-  specific semantics.
-counterfactual: Without the shrinking vocabulary, the decoder continues to consider high-frequency, generic
-  tokens like "I think so" throughout the entire generation, producing safe but meaningless responses.
-  A single static cue-word introduced before decoding also fails because it cannot adapt to the evolving
-  semantic context during generation.
+one_sentence_insight: Dynamically producing cue-words during decoding and shrinking
+  the vocabulary to only tokens with lower or equal idf forces concrete, informative
+  responses while cutting compute.
+the_trick: At each decoding step the model predicts a cue-word (the token with the
+  highest idf among upcoming tokens) and then truncates the decoding vocabulary to
+  only those tokens whose idf is less than or equal to the previous cue-word's idf.
+  Because the vocabulary is pre-sorted by idf, this truncation is a simple contiguous
+  column slice of the vocabulary matrix, making it computationally cheap. The vocabulary
+  shrinks monotonically, eventually reducing to a single token, which forces the decoder
+  to commit to increasingly specific semantics.
+counterfactual: Without the shrinking vocabulary, the decoder continues to consider
+  high-frequency, generic tokens like "I think so" throughout the entire generation,
+  producing safe but meaningless responses. A single static cue-word introduced before
+  decoding also fails because it cannot adapt to the evolving semantic context during
+  generation.
 enabling_conditions:
-- Inverse document frequency (idf) provides a reliable proxy for token specificity, where higher idf indicates
-  a more informative word.
-- The vocabulary can be pre-sorted by idf so that truncation is a contiguous slice, enabling efficient
-  implementation via column slicing of the vocabulary matrix.
-- A dynamic cue-word prediction mechanism exists that can estimate the next cue-word from the current
-  hidden state and context at each decoding step.
+- Inverse document frequency (idf) provides a reliable proxy for token specificity,
+  where higher idf indicates a more informative word.
+- The vocabulary can be pre-sorted by idf so that truncation is a contiguous slice,
+  enabling efficient implementation via column slicing of the vocabulary matrix.
+- A dynamic cue-word prediction mechanism exists that can estimate the next cue-word
+  from the current hidden state and context at each decoding step.
 problem_structure:
-  objects: A seq2seq decoder operating over a token vocabulary V sorted by inverse document frequency
-    (idf). Each decoding step produces a cue-word k_t and a generated token y_t, with the active vocabulary
-    V_t being a subset of V.
-  unknown: A mapping from input context to a response sequence that is both sensible (high-probability
-    under natural language) and specialized (containing informative, low-frequency tokens).
-  constraints: The active vocabulary at step t must satisfy V_t = {w_m | I(w_m) <= I(k_{t-1})}, meaning
-    only tokens with idf at most equal to the previous cue-word remain eligible. The vocabulary shrinks
-    monotonically over decoding steps.
-  objective: Maximize response informativeness (specialty) and sensibleness simultaneously while reducing
-    decoding FLOPs by restricting the softmax computation to a shrinking subset of the vocabulary.
-  regime: Short-text open-domain dialogue generation where Zipf's law ensures a small number of high-frequency
-    tokens dominate, making full-vocabulary softmax both uninformative and wasteful.
-  invariants: The vocabulary is monotonically non-increasing in size across decoding steps. The idf ordering
-    of the vocabulary is fixed and precomputed. The final token is constrained to the end-of-sequence
-    token when the vocabulary reduces to size 1.
+  objects: A seq2seq decoder operating over a token vocabulary V sorted by inverse
+    document frequency (idf). Each decoding step produces a cue-word k_t and a generated
+    token y_t, with the active vocabulary V_t being a subset of V.
+  unknown: A mapping from input context to a response sequence that is both sensible
+    (high-probability under natural language) and specialized (containing informative,
+    low-frequency tokens).
+  constraints: The active vocabulary at step t must satisfy V_t = {w_m | I(w_m) <=
+    I(k_{t-1})}, meaning only tokens with idf at most equal to the previous cue-word
+    remain eligible. The vocabulary shrinks monotonically over decoding steps.
+  objective: Maximize response informativeness (specialty) and sensibleness simultaneously
+    while reducing decoding FLOPs by restricting the softmax computation to a shrinking
+    subset of the vocabulary.
+  regime: Short-text open-domain dialogue generation where Zipf's law ensures a small
+    number of high-frequency tokens dominate, making full-vocabulary softmax both
+    uninformative and wasteful.
+  invariants: The vocabulary is monotonically non-increasing in size across decoding
+    steps. The idf ordering of the vocabulary is fixed and precomputed. The final
+    token is constrained to the end-of-sequence token when the vocabulary reduces
+    to size 1.
 failed_attempts:
-- approach: Modifying objective functions (e.g., adding PMI-based mutual information loss) to encourage
-    informative responses
+- approach: Modifying objective functions (e.g., adding PMI-based mutual information
+    loss) to encourage informative responses
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Approaches that modified the training objective still left the decoder free to select
-    high-frequency generic tokens at inference time, because the objective change did not constrain the
-    decoding vocabulary itself.
+  why_it_failed: Approaches that modified the training objective still left the decoder
+    free to select high-frequency generic tokens at inference time, because the objective
+    change did not constrain the decoding vocabulary itself.
   span: s:002
-- approach: Encouraging diversity during beam search (e.g., diverse beam search or sampling strategies)
+- approach: Encouraging diversity during beam search (e.g., diverse beam search or
+    sampling strategies)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Beam-search diversity methods spread probability mass across different decoding paths
-    but did not prevent the decoder from considering uninformative high-frequency tokens, so responses
-    could still be generic.
+  why_it_failed: Beam-search diversity methods spread probability mass across different
+    decoding paths but did not prevent the decoder from considering uninformative
+    high-frequency tokens, so responses could still be generic.
   span: s:002
-- approach: Introducing a single static cue-word before decoding begins (e.g., via PMI bag-of-words)
+- approach: Introducing a single static cue-word before decoding begins (e.g., via
+    PMI bag-of-words)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A single cue-word introduced before decoding restricts the decoder from exploring diverse
-    responses during generation, and the bag-of-words assumption ignores word order, limiting semantic
-    guidance to one fixed anchor.
+  why_it_failed: A single cue-word introduced before decoding restricts the decoder
+    from exploring diverse responses during generation, and the bag-of-words assumption
+    ignores word order, limiting semantic guidance to one fixed anchor.
   span: s:005
-- approach: Dynamic vocabulary methods from neural machine translation assuming multivariate Bernoulli
-    word-occurrence distributions
+- approach: Dynamic vocabulary methods from neural machine translation assuming multivariate
+    Bernoulli word-occurrence distributions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing dynamic vocabulary methods in translation assumed word occurrences were independent
-    (multivariate Bernoulli), which fails to capture the conditional dependencies required for open-domain
-    response generation where context evolves step by step.
+  why_it_failed: Existing dynamic vocabulary methods in translation assumed word occurrences
+    were independent (multivariate Bernoulli), which fails to capture the conditional
+    dependencies required for open-domain response generation where context evolves
+    step by step.
   span: s:008
 operator_interface:
   requires:
-  - A sequential autoregressive decoder producing a probability distribution over a discrete token vocabulary
-    at each step
-  - A precomputed scalar specificity score (e.g., idf) for every token in the vocabulary, enabling total
-    ordering
-  - The vocabulary matrix must be sortable by specificity score so that threshold-based truncation is
-    a contiguous slice
+  - A sequential autoregressive decoder producing a probability distribution over
+    a discrete token vocabulary at each step
+  - A precomputed scalar specificity score (e.g., idf) for every token in the vocabulary,
+    enabling total ordering
+  - The vocabulary matrix must be sortable by specificity score so that threshold-based
+    truncation is a contiguous slice
   produces:
-  - A monotonically shrinking candidate token set at each decoding step, guaranteeing that generated tokens
-    are no more generic than the current semantic anchor
-  - Reduced per-step softmax computation proportional to the size of the remaining vocabulary subset
+  - A monotonically shrinking candidate token set at each decoding step, guaranteeing
+    that generated tokens are no more generic than the current semantic anchor
+  - Reduced per-step softmax computation proportional to the size of the remaining
+    vocabulary subset
   conflicts_with:
-  - Tasks where the correct output requires high-frequency or function words at every position (e.g.,
-    pure syntactic scaffolding)
-  - Domains where the specificity ranking is uninformative or inverted (e.g., highly frequent terms carry
-    the key semantics)
-  - Settings requiring full-vocabulary coverage at every step (e.g., exact-copy or retrieval tasks where
-    any token may be needed)
+  - Tasks where the correct output requires high-frequency or function words at every
+    position (e.g., pure syntactic scaffolding)
+  - Domains where the specificity ranking is uninformative or inverted (e.g., highly
+    frequent terms carry the key semantics)
+  - Settings requiring full-vocabulary coverage at every step (e.g., exact-copy or
+    retrieval tasks where any token may be needed)
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'At each step of a sequential generation process, a scalar specificity score attached
-    to each element of a
+  abstract_form: 'At each step of a sequential generation process, a scalar specificity
+    score attached to each element of a
 
-    discrete output space is used to define a monotonically shrinking subset, restricting the search space
-    to
+    discrete output space is used to define a monotonically shrinking subset, restricting
+    the search space to
 
     elements no more generic than a dynamically selected anchor element.
 
     '
-  before_state: 'A sequential decoder with a fixed, full discrete output space V of size |V|, where every
-    element is
+  before_state: 'A sequential decoder with a fixed, full discrete output space V of
+    size |V|, where every element is
 
-    considered at every decoding step, leading to probability mass concentrated on high-frequency, low-specificity
+    considered at every decoding step, leading to probability mass concentrated on
+    high-frequency, low-specificity
 
     elements (the "safe response" or degenerate-output attractor).
 
     '
-  obstacle: 'The full output space contains a heavy-tailed distribution of element frequencies (Zipf-like),
-    so the decoder
+  obstacle: 'The full output space contains a heavy-tailed distribution of element
+    frequencies (Zipf-like), so the decoder
 
-    defaults to high-frequency, low-information elements unless the search space is dynamically constrained
-    to
+    defaults to high-frequency, low-information elements unless the search space is
+    dynamically constrained to
 
     enforce specificity at each step.
 
     '
-  transformation: '(1) Pre-sort the vocabulary by a scalar specificity metric I(w). (2) At each step t,
-    select an anchor element
+  transformation: '(1) Pre-sort the vocabulary by a scalar specificity metric I(w).
+    (2) At each step t, select an anchor element
 
-    k_t (the element with maximum specificity among upcoming tokens). (3) Truncate the candidate set to
+    k_t (the element with maximum specificity among upcoming tokens). (3) Truncate
+    the candidate set to
 
-    V_t = {w in V | I(w) <= I(k_{t-1})}, which is a contiguous slice of the sorted vocabulary matrix.
-    (4) Repeat,
+    V_t = {w in V | I(w) <= I(k_{t-1})}, which is a contiguous slice of the sorted
+    vocabulary matrix. (4) Repeat,
 
-    yielding a monotonically shrinking candidate set until a termination token is emitted.
-
-    '
-  invariant_exploited: 'The total ordering induced by the scalar specificity metric I(w) ensures that
-    the truncation V_t is always a
-
-    contiguous prefix of the sorted vocabulary, making the shrinkage a simple index-range slice (O(1)
-    to compute)
-
-    and guaranteeing monotone non-increase of the maximum specificity in the candidate set.
+    yielding a monotonically shrinking candidate set until a termination token is
+    emitted.
 
     '
-  cost_paid: 'Elements with specificity above the anchor are permanently excluded from subsequent steps,
-    which can
+  invariant_exploited: 'The total ordering induced by the scalar specificity metric
+    I(w) ensures that the truncation V_t is always a
 
-    eliminate valid high-specificity continuations; the approach also requires a reliable precomputed
-    specificity
+    contiguous prefix of the sorted vocabulary, making the shrinkage a simple index-range
+    slice (O(1) to compute)
+
+    and guaranteeing monotone non-increase of the maximum specificity in the candidate
+    set.
+
+    '
+  cost_paid: 'Elements with specificity above the anchor are permanently excluded
+    from subsequent steps, which can
+
+    eliminate valid high-specificity continuations; the approach also requires a reliable
+    precomputed specificity
 
     ranking and assumes that higher specificity correlates with informativeness.
 
     '
   preconditions:
-  - A scalar specificity metric must be precomputable for every element in the discrete output space
-  - The output space must admit a total ordering by that metric (so truncation is a contiguous slice)
-  - The sequential decoder must support masking or slicing of the output projection matrix at each step
+  - A scalar specificity metric must be precomputable for every element in the discrete
+    output space
+  - The output space must admit a total ordering by that metric (so truncation is
+    a contiguous slice)
+  - The sequential decoder must support masking or slicing of the output projection
+    matrix at each step
   failure_modes:
-  - If the specificity metric is uninformative or inverted for the target domain, the shrinking constraint
-    filters in the wrong tokens and degrades output quality
-  - If the correct output requires revisiting high-specificity tokens after committing to a lower-specificity
-    anchor, those tokens are permanently lost
-  - If the anchor selection is noisy or incorrect early in the sequence, the vocabulary shrinks too aggressively,
-    producing incoherent or overly narrow outputs
+  - If the specificity metric is uninformative or inverted for the target domain,
+    the shrinking constraint filters in the wrong tokens and degrades output quality
+  - If the correct output requires revisiting high-specificity tokens after committing
+    to a lower-specificity anchor, those tokens are permanently lost
+  - If the anchor selection is noisy or incorrect early in the sequence, the vocabulary
+    shrinks too aggressively, producing incoherent or overly narrow outputs
 sources:
 - id: ARXIV-2010.04927
   title: Cue-word Driven Neural Response Generation with a Shrinking Vocabulary
@@ -211,6 +229,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

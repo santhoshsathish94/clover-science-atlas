@@ -12,134 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6185569af7d6d27c2b08dea69e6ca6781e3ae57324db719eea14d886de6bdd76
-one_sentence_insight: Swapping triflyl chloride for trifluoromethyl iodide as the radical source makes
-  single-electron reduction thermodynamically accessible to a visible-light ruthenium photocatalyst, enabling
-  direct C–H trifluoromethylation without pre-functionalization.
-the_trick: The electron-deficient SO₂ group in triflyl chloride dramatically lowers the reduction potential
-  to −0.18 V versus SCE, well within the −0.90 V reducing power of the excited Ru(phen)₃²⁺ photocatalyst,
-  whereas CF₃I sits at −1.52 V and is unreachable. This single reagent substitution converts a thermodynamically
-  dead initiation step into a spontaneous one, and the radical anion fragments cleanly to •CF₃ without
-  generating iodination byproducts.
-counterfactual: Without the SO₂-containing reagent, direct reduction of CF₃I at −1.52 V versus SCE by
-  *Ru(phen)₃²⁺ at −0.90 V versus SCE is thermodynamically prohibitive, so no •CF₃ radicals are generated.
-  Competitive aryl iodination from CF₃–I homolysis would dominate instead of trifluoromethylation.
+one_sentence_insight: Swapping triflyl chloride for trifluoromethyl iodide as the
+  radical source makes single-electron reduction thermodynamically accessible to a
+  visible-light ruthenium photocatalyst, enabling direct C–H trifluoromethylation
+  without pre-functionalization.
+the_trick: The electron-deficient SO₂ group in triflyl chloride dramatically lowers
+  the reduction potential to −0.18 V versus SCE, well within the −0.90 V reducing
+  power of the excited Ru(phen)₃²⁺ photocatalyst, whereas CF₃I sits at −1.52 V and
+  is unreachable. This single reagent substitution converts a thermodynamically dead
+  initiation step into a spontaneous one, and the radical anion fragments cleanly
+  to •CF₃ without generating iodination byproducts.
+counterfactual: Without the SO₂-containing reagent, direct reduction of CF₃I at −1.52
+  V versus SCE by *Ru(phen)₃²⁺ at −0.90 V versus SCE is thermodynamically prohibitive,
+  so no •CF₃ radicals are generated. Competitive aryl iodination from CF₃–I homolysis
+  would dominate instead of trifluoromethylation.
 enabling_conditions:
-- Reduction potential of the CF₃ source must be within reach of the excited photocatalyst (TfCl at −0.18
-  V vs. SCE, accessible by *Ru²⁺ at −0.90 V)
-- Oxidized photocatalyst (Ru³⁺ at +1.31 V) must be a strong enough oxidant to oxidize the cyclohexadienyl
-  radical intermediate (−0.1 V)
-- Inorganic base (K₂HPO₄) must be present to deprotonate the cyclohexadienyl cation and scavenge HCl without
-  being trifluoromethylated itself
-- Visible-light source (household CFL bulb) sufficient to populate the long-lived triplet excited state
-  of Ru(phen)₃²⁺
+- Reduction potential of the CF₃ source must be within reach of the excited photocatalyst
+  (TfCl at −0.18 V vs. SCE, accessible by *Ru²⁺ at −0.90 V)
+- Oxidized photocatalyst (Ru³⁺ at +1.31 V) must be a strong enough oxidant to oxidize
+  the cyclohexadienyl radical intermediate (−0.1 V)
+- Inorganic base (K₂HPO₄) must be present to deprotonate the cyclohexadienyl cation
+  and scavenge HCl without being trifluoromethylated itself
+- Visible-light source (household CFL bulb) sufficient to populate the long-lived
+  triplet excited state of Ru(phen)₃²⁺
 problem_structure:
-  objects: Aromatic C–H bonds on arenes and heteroarenes (five- and six-membered rings), a trifluoromethyl
-    radical source (TfCl), a ruthenium polypyridyl photocatalyst, an inorganic base, and visible photons.
-  unknown: The specific aromatic C–H positions that undergo trifluoromethylation and the yields/regioselectivity
-    achieved for each substrate class.
-  constraints: Substrates lack pre-existing halide or boronic acid handles; the ring must be unactivated
-    (no strong electron-donating or withdrawing groups required); reaction proceeds under mild ambient
-    conditions (room temperature, visible light, no inert atmosphere strictly required).
-  objective: Direct, late-stage installation of a CF₃ group at a specific aromatic C–H position in a single
-    chemical operation, replacing multi-step cross-coupling from pre-functionalized precursors.
-  regime: Room-temperature solution-phase photochemistry with catalytic visible-light excitation; operates
-    on gram-scale substrates including drug-like molecules.
-  invariants: The photocatalyst cycles between Ru²⁺ and Ru³⁺ oxidation states (redox-neutral overall);
-    the base is consumed stoichiometrically to neutralize HCl; the •CF₃ radical is generated and consumed
-    within the same catalytic cycle.
+  objects: Aromatic C–H bonds on arenes and heteroarenes (five- and six-membered rings),
+    a trifluoromethyl radical source (TfCl), a ruthenium polypyridyl photocatalyst,
+    an inorganic base, and visible photons.
+  unknown: The specific aromatic C–H positions that undergo trifluoromethylation and
+    the yields/regioselectivity achieved for each substrate class.
+  constraints: Substrates lack pre-existing halide or boronic acid handles; the ring
+    must be unactivated (no strong electron-donating or withdrawing groups required);
+    reaction proceeds under mild ambient conditions (room temperature, visible light,
+    no inert atmosphere strictly required).
+  objective: Direct, late-stage installation of a CF₃ group at a specific aromatic
+    C–H position in a single chemical operation, replacing multi-step cross-coupling
+    from pre-functionalized precursors.
+  regime: Room-temperature solution-phase photochemistry with catalytic visible-light
+    excitation; operates on gram-scale substrates including drug-like molecules.
+  invariants: The photocatalyst cycles between Ru²⁺ and Ru³⁺ oxidation states (redox-neutral
+    overall); the base is consumed stoichiometrically to neutralize HCl; the •CF₃
+    radical is generated and consumed within the same catalytic cycle.
 failed_attempts:
-- approach: Traditional cross-coupling (catalytic Cu and Pd systems using Ruppert–Prakash or Umemoto's
-    reagent CF₃ sources)
+- approach: Traditional cross-coupling (catalytic Cu and Pd systems using Ruppert–Prakash
+    or Umemoto's reagent CF₃ sources)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: These methods still required a pre-existing halide or boronic acid handle on the aromatic
-    ring, forcing chemists to synthesize multiple differently substituted precursors in parallel to discover
-    the optimal CF₃ substitution position, creating a combinatorial bottleneck in drug discovery.
+  why_it_failed: These methods still required a pre-existing halide or boronic acid
+    handle on the aromatic ring, forcing chemists to synthesize multiple differently
+    substituted precursors in parallel to discover the optimal CF₃ substitution position,
+    creating a combinatorial bottleneck in drug discovery.
   span: s:003
 - approach: Photoredox catalysis using CF₃I as the •CF₃ radical source
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Direct single-electron reduction of CF₃I at −1.52 V versus SCE is far too negative for
-    the excited-state photocatalyst *Ru(phen)₃²⁺ at −0.90 V versus SCE, making the radical initiation
-    step thermodynamically inaccessible; additionally, CF₃–I homolysis caused competitive aryl iodination
-    side reactions that diminished trifluoromethylation efficiency.
+  why_it_failed: Direct single-electron reduction of CF₃I at −1.52 V versus SCE is
+    far too negative for the excited-state photocatalyst *Ru(phen)₃²⁺ at −0.90 V versus
+    SCE, making the radical initiation step thermodynamically inaccessible; additionally,
+    CF₃–I homolysis caused competitive aryl iodination side reactions that diminished
+    trifluoromethylation efficiency.
   span: s:006
 operator_interface:
   requires:
-  - A redox-active mediator whose excited-state reduction potential is more negative than the target substrate's
-    reduction potential (ΔE₁ > 0)
-  - A regenerated oxidized mediator whose oxidation potential exceeds the intermediate radical's oxidation
-    potential (ΔE₂ > 0)
+  - A redox-active mediator whose excited-state reduction potential is more negative
+    than the target substrate's reduction potential (ΔE₁ > 0)
+  - A regenerated oxidized mediator whose oxidation potential exceeds the intermediate
+    radical's oxidation potential (ΔE₂ > 0)
   - A substrate bearing an accessible electron-rich site for radical addition
-  - A non-interfering base to accept the proton released after cationic intermediate formation
+  - A non-interfering base to accept the proton released after cationic intermediate
+    formation
   produces:
-  - A selectively functionalized product at the most electron-rich position of the substrate
+  - A selectively functionalized product at the most electron-rich position of the
+    substrate
   - A closed catalytic redox-neutral cycle with no net redox waste
   conflicts_with:
-  - Substrates with multiple comparably electron-rich sites yield non-selective multi-position functionalization
-  - Substrates or additives that are themselves reducible by the excited mediator quench the catalytic
-    cycle competitively
-  - Reagents whose reduction potential is too negative for the available mediator's excited state (ΔE₁
-    ≤ 0)
+  - Substrates with multiple comparably electron-rich sites yield non-selective multi-position
+    functionalization
+  - Substrates or additives that are themselves reducible by the excited mediator
+    quench the catalytic cycle competitively
+  - Reagents whose reduction potential is too negative for the available mediator's
+    excited state (ΔE₁ ≤ 0)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A two-step sequential single-electron transfer cycle mediated by a redox shuttle whose
-    excited-state and oxidized-state potentials are individually tuned to bracket the reduction potential
-    of a reagent and the oxidation potential of a reactive intermediate, converting a thermodynamically
-    inaccessible direct transformation into two individually exergonic steps within a closed catalytic
+  abstract_form: 'A two-step sequential single-electron transfer cycle mediated by
+    a redox shuttle whose excited-state and oxidized-state potentials are individually
+    tuned to bracket the reduction potential of a reagent and the oxidation potential
+    of a reactive intermediate, converting a thermodynamically inaccessible direct
+    transformation into two individually exergonic steps within a closed catalytic
     loop.
 
     '
-  before_state: 'A target transformation whose direct initiation step is thermodynamically forbidden because
-    the required reduction potential lies far outside the accessible window of the available energy source
-    (excited-state mediator), and where alternative initiation pathways produce competing side reactions.
+  before_state: 'A target transformation whose direct initiation step is thermodynamically
+    forbidden because the required reduction potential lies far outside the accessible
+    window of the available energy source (excited-state mediator), and where alternative
+    initiation pathways produce competing side reactions.
 
     '
-  obstacle: 'The reduction potential of the original reagent is too negative for the available excited-state
-    mediator (ΔE₁ < 0), making single-electron initiation thermodynamically prohibitive; additionally,
-    the original reagent undergoes homolytic fragmentation that generates a competing reactive species
-    causing uncontrolled side reactions.
+  obstacle: 'The reduction potential of the original reagent is too negative for the
+    available excited-state mediator (ΔE₁ < 0), making single-electron initiation
+    thermodynamically prohibitive; additionally, the original reagent undergoes homolytic
+    fragmentation that generates a competing reactive species causing uncontrolled
+    side reactions.
 
     '
-  transformation: 'Substitute the original reagent with a structurally analogous reagent whose electron-withdrawing
-    auxiliary group lowers its reduction potential into the accessible window of the mediator (ΔE₁ > 0),
-    while the auxiliary group''s post-reduction fragmentation is entropically driven and releases a stabilized
-    reactive intermediate; then exploit the oxidized mediator''s high oxidation potential to drive a second
-    SET that converts the addition intermediate to a cation, closed by deprotonation to regenerate the
-    ground-state mediator.
+  transformation: 'Substitute the original reagent with a structurally analogous reagent
+    whose electron-withdrawing auxiliary group lowers its reduction potential into
+    the accessible window of the mediator (ΔE₁ > 0), while the auxiliary group''s
+    post-reduction fragmentation is entropically driven and releases a stabilized
+    reactive intermediate; then exploit the oxidized mediator''s high oxidation potential
+    to drive a second SET that converts the addition intermediate to a cation, closed
+    by deprotonation to regenerate the ground-state mediator.
 
     '
-  invariant_exploited: 'The redox-neutral closure of the catalytic cycle: the oxidized mediator regenerated
-    after the second SET has identical identity to the ground-state mediator before photoexcitation, so
-    the mediator is not consumed; the two-step potential bracketing (E_red(mediator*) < E_red(substrate)
-    and E_ox(mediator_ox) > E_ox(intermediate)) guarantees both SET steps are individually exergonic without
+  invariant_exploited: 'The redox-neutral closure of the catalytic cycle: the oxidized
+    mediator regenerated after the second SET has identical identity to the ground-state
+    mediator before photoexcitation, so the mediator is not consumed; the two-step
+    potential bracketing (E_red(mediator*) < E_red(substrate) and E_ox(mediator_ox)
+    > E_ox(intermediate)) guarantees both SET steps are individually exergonic without
     requiring a single-step potential match.
 
     '
-  cost_paid: 'Requires a stoichiometric base to accept the proton released upon rearomatization; the auxiliary
-    group on the reagent is sacrificed as gaseous byproduct (entropic cost); regioselectivity is governed
-    solely by the substrate''s intrinsic electron-density distribution, so substrates with multiple comparably
-    reactive sites yield statistical mixtures; the mediator''s excited-state lifetime sets the upper bound
-    on SET quantum efficiency.
+  cost_paid: 'Requires a stoichiometric base to accept the proton released upon rearomatization;
+    the auxiliary group on the reagent is sacrificed as gaseous byproduct (entropic
+    cost); regioselectivity is governed solely by the substrate''s intrinsic electron-density
+    distribution, so substrates with multiple comparably reactive sites yield statistical
+    mixtures; the mediator''s excited-state lifetime sets the upper bound on SET quantum
+    efficiency.
 
     '
   preconditions:
-  - A reagent exists (or can be designed) whose reduction potential falls within the reducing window of
-    the available excited-state mediator
-  - The post-reduction fragmentation of the reagent releases a reactive intermediate that is thermodynamically
-    stabilized and kinetically competent for addition to the target substrate
-  - The oxidized mediator regenerated after the second SET is a sufficiently strong oxidant for the addition
-    intermediate
+  - A reagent exists (or can be designed) whose reduction potential falls within the
+    reducing window of the available excited-state mediator
+  - The post-reduction fragmentation of the reagent releases a reactive intermediate
+    that is thermodynamically stabilized and kinetically competent for addition to
+    the target substrate
+  - The oxidized mediator regenerated after the second SET is a sufficiently strong
+    oxidant for the addition intermediate
   - A base is available that is inert to both the reactive intermediate and the mediator
   failure_modes:
-  - If no reagent analogue can be found with a reduction potential within the mediator's window, the first
-    SET remains thermodynamically blocked
-  - If the substrate itself is reducible by the excited mediator at a competitive rate, the catalytic
-    cycle is short-circuited before reagent activation
-  - If the addition intermediate is not oxidizable by the regenerated oxidized mediator, the cycle stalls
-    at the radical stage and unproductive radical dimerization or H-atom abstraction competes
-  - If the substrate presents multiple comparably electron-rich sites, regioselectivity collapses to a
-    statistical mixture
+  - If no reagent analogue can be found with a reduction potential within the mediator's
+    window, the first SET remains thermodynamically blocked
+  - If the substrate itself is reducible by the excited mediator at a competitive
+    rate, the catalytic cycle is short-circuited before reagent activation
+  - If the addition intermediate is not oxidizable by the regenerated oxidized mediator,
+    the cycle stalls at the radical stage and unproductive radical dimerization or
+    H-atom abstraction competes
+  - If the substrate presents multiple comparably electron-rich sites, regioselectivity
+    collapses to a statistical mixture
 sources:
 - id: PMC-3310175
   title: Trifluoromethylation of arenes and heteroarenes by means of photoredox catalysis
@@ -185,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,79 +12,90 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: b728cea4168975e92b8908b75da0e62927ec496869539a4daa199772e8b719eb
-one_sentence_insight: Tokenizing an entire raw electronic health record into a time-ordered sequence lets
-  deep learning models bypass manual feature engineering and predict diverse clinical outcomes with high
-  accuracy.
-the_trick: Every discrete data element in the EHR—medication names, lab values, individual words in free-text
-  notes—is converted into a token and arranged in temporal order, forming a single input sequence per
-  patient. The neural network then learns to simultaneously harmonize heterogeneous data and predict clinical
-  events through direct feature learning, eliminating the need for human-curated variable selection or
-  cross-site data normalization.
-counterfactual: Without tokenization and direct feature learning, predictive models remain limited to
-  a median of 27 hand-picked variables per outcome, requiring custom dataset creation for every prediction
-  task and discarding the vast majority of available patient information.
+one_sentence_insight: Tokenizing an entire raw electronic health record into a time-ordered
+  sequence lets deep learning models bypass manual feature engineering and predict
+  diverse clinical outcomes with high accuracy.
+the_trick: Every discrete data element in the EHR—medication names, lab values, individual
+  words in free-text notes—is converted into a token and arranged in temporal order,
+  forming a single input sequence per patient. The neural network then learns to simultaneously
+  harmonize heterogeneous data and predict clinical events through direct feature
+  learning, eliminating the need for human-curated variable selection or cross-site
+  data normalization.
+counterfactual: Without tokenization and direct feature learning, predictive models
+  remain limited to a median of 27 hand-picked variables per outcome, requiring custom
+  dataset creation for every prediction task and discarding the vast majority of available
+  patient information.
 enabling_conditions:
-- FHIR standard provides a container format to map heterogeneous EHR data into a common structure without
-  semantic harmonization
-- Deep learning architectures (sequence models with attention) can learn representations directly from
-  raw token sequences without predefined feature vectors
-- Large-scale retrospective data from two academic medical centers (216,221 adult patients) available
-  for training and validation
-- Attention mechanisms provide post-hoc interpretability by revealing which tokens the model attends to
-  for each prediction
+- FHIR standard provides a container format to map heterogeneous EHR data into a common
+  structure without semantic harmonization
+- Deep learning architectures (sequence models with attention) can learn representations
+  directly from raw token sequences without predefined feature vectors
+- Large-scale retrospective data from two academic medical centers (216,221 adult
+  patients) available for training and validation
+- Attention mechanisms provide post-hoc interpretability by revealing which tokens
+  the model attends to for each prediction
 problem_structure:
-  objects: A patient's entire electronic health record, represented as a time-ordered sequence of discrete
-    tokens drawn from a large vocabulary (medication names, lab values, diagnosis codes, individual words
-    in free-text notes). Each patient maps to one variable-length token sequence.
-  unknown: A predictive map from the token sequence to clinical outcomes (probability of in-hospital mortality,
-    30-day readmission, length of stay, or discharge diagnosis codes), learned jointly with the data representation.
-  constraints: Data arrives unharmonized across sites with no shared semantic schema; temporal ordering
-    of events must be preserved; the input space is extremely high-dimensional (tens of thousands of possible
-    tokens, median ~86,000–123,000 tokens per patient at discharge); no manual feature selection or cross-site
-    normalization is permitted.
-  objective: Maximize predictive accuracy (AUROC) across multiple diverse clinical tasks simultaneously,
-    outperforming traditional statistical baselines, without task-specific feature engineering.
-  regime: Large-sample regime with hundreds of thousands of patients and billions of data points; high-dimensional
-    sparse token space; multi-task prediction across heterogeneous clinical outcomes at a single institution
-    or across institutions without harmonization.
-  invariants: Temporal ordering of clinical events is preserved in the token sequence; the tokenization
-    mapping from raw data to discrete indices is deterministic; the model architecture and learned representations
-    are shared across prediction tasks without task-specific variable selection.
+  objects: A patient's entire electronic health record, represented as a time-ordered
+    sequence of discrete tokens drawn from a large vocabulary (medication names, lab
+    values, diagnosis codes, individual words in free-text notes). Each patient maps
+    to one variable-length token sequence.
+  unknown: A predictive map from the token sequence to clinical outcomes (probability
+    of in-hospital mortality, 30-day readmission, length of stay, or discharge diagnosis
+    codes), learned jointly with the data representation.
+  constraints: Data arrives unharmonized across sites with no shared semantic schema;
+    temporal ordering of events must be preserved; the input space is extremely high-dimensional
+    (tens of thousands of possible tokens, median ~86,000–123,000 tokens per patient
+    at discharge); no manual feature selection or cross-site normalization is permitted.
+  objective: Maximize predictive accuracy (AUROC) across multiple diverse clinical
+    tasks simultaneously, outperforming traditional statistical baselines, without
+    task-specific feature engineering.
+  regime: Large-sample regime with hundreds of thousands of patients and billions
+    of data points; high-dimensional sparse token space; multi-task prediction across
+    heterogeneous clinical outcomes at a single institution or across institutions
+    without harmonization.
+  invariants: Temporal ordering of clinical events is preserved in the token sequence;
+    the tokenization mapping from raw data to discrete indices is deterministic; the
+    model architecture and learned representations are shared across prediction tasks
+    without task-specific variable selection.
 failed_attempts:
 - approach: Generalized linear models with manually curated predictor variables
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Traditional statistical models relied on a median of only 27 hand-selected variables
-    per outcome, discarding the vast majority of available patient data and limiting predictive accuracy
-    across diverse clinical tasks.
+  why_it_failed: Traditional statistical models relied on a median of only 27 hand-selected
+    variables per outcome, discarding the vast majority of available patient data
+    and limiting predictive accuracy across diverse clinical tasks.
   span: s:010
-- approach: Custom dataset creation with task-specific variable extraction for each prediction outcome
+- approach: Custom dataset creation with task-specific variable extraction for each
+    prediction outcome
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Each clinical outcome required a bespoke dataset with specifically extracted variables,
-    and 80% of modeling effort went into preprocessing and cleaning, making the approach fundamentally
-    unscalable across the many prediction tasks a hospital needs.
+  why_it_failed: Each clinical outcome required a bespoke dataset with specifically
+    extracted variables, and 80% of modeling effort went into preprocessing and cleaning,
+    making the approach fundamentally unscalable across the many prediction tasks
+    a hospital needs.
   span: s:006
-- approach: Deep learning on curated feature subsets from single-center ICU data (e.g., MIMIC)
+- approach: Deep learning on curated feature subsets from single-center ICU data (e.g.,
+    MIMIC)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing deep learning work focused on subsets of features or specific ICU patients from
-    single centers rather than the entire EHR of a general hospital population, limiting generalizability
-    and leaving most available data unused.
+  why_it_failed: Existing deep learning work focused on subsets of features or specific
+    ICU patients from single centers rather than the entire EHR of a general hospital
+    population, limiting generalizability and leaving most available data unused.
   span: s:013
 - approach: Labor-intensive cross-site data normalization and semantic harmonization
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The lack of semantic interoperability meant data from different sites required time-consuming
-    standardization that often accommodated only parts of the original data, and FHIR alone did not ensure
-    semantic consistency.
+  why_it_failed: The lack of semantic interoperability meant data from different sites
+    required time-consuming standardization that often accommodated only parts of
+    the original data, and FHIR alone did not ensure semantic consistency.
   span: s:011
 - approach: Augmented Early Warning Score (aEWS) and HOSPITAL score as clinical baselines
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Traditional scoring systems like aEWS (AUROC 0.85 for mortality) and mHOSPITAL (AUROC
-    0.70 for readmission) were significantly less accurate than the deep learning approach because they
-    relied on a small number of pre-specified variables rather than learning from the full record.
+  why_it_failed: Traditional scoring systems like aEWS (AUROC 0.85 for mortality)
+    and mHOSPITAL (AUROC 0.70 for readmission) were significantly less accurate than
+    the deep learning approach because they relied on a small number of pre-specified
+    variables rather than learning from the full record.
   span: s:023
 operator_interface:
   requires:
@@ -92,63 +103,71 @@ operator_interface:
   - Events carry a total temporal ordering (strict or partial)
   - Sufficient data volume to learn representations without hand-crafted features
   produces:
-  - A fixed-dimensional learned representation summarizing the full variable-length token sequence
-  - Unified prediction head applicable to arbitrary downstream tasks without task-specific feature engineering
+  - A fixed-dimensional learned representation summarizing the full variable-length
+    token sequence
+  - Unified prediction head applicable to arbitrary downstream tasks without task-specific
+    feature engineering
   conflicts_with:
   - Tasks requiring strict bijective invertibility of the input representation
   - Domains with extremely low data volume where learned embeddings cannot converge
   - Settings requiring cross-site transfer without site-specific retraining
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce heterogeneous, multi-modal, high-cardinality input streams of arbitrary schema
-    into a single discrete token sequence, then apply a shared sequence-to-representation learner that
-    simultaneously harmonizes inputs and predicts diverse outputs without task-specific feature engineering.
+  abstract_form: 'Reduce heterogeneous, multi-modal, high-cardinality input streams
+    of arbitrary schema into a single discrete token sequence, then apply a shared
+    sequence-to-representation learner that simultaneously harmonizes inputs and predicts
+    diverse outputs without task-specific feature engineering.
 
     '
-  before_state: 'A heterogeneous information system comprising multiple modalities (categorical, numerical,
-    free-text) with incompatible schemas, requiring per-task manual variable selection and cross-site
-    semantic harmonization before any predictive model can be constructed.
+  before_state: 'A heterogeneous information system comprising multiple modalities
+    (categorical, numerical, free-text) with incompatible schemas, requiring per-task
+    manual variable selection and cross-site semantic harmonization before any predictive
+    model can be constructed.
 
     '
-  obstacle: 'The combinatorial explosion of possible input schemas and variable subsets makes manual feature
-    curation intractable at scale; each new prediction task demands a bespoke dataset with a median of
-    only ~27 curated variables, discarding >99% of available signal and preventing cross-task reuse.
+  obstacle: 'The combinatorial explosion of possible input schemas and variable subsets
+    makes manual feature curation intractable at scale; each new prediction task demands
+    a bespoke dataset with a median of only ~27 curated variables, discarding >99%
+    of available signal and preventing cross-task reuse.
 
     '
-  transformation: 'Map every atomic element of every modality to a token in a shared vocabulary V, concatenate
-    all tokens in temporal order into a single sequence x ∈ V^T, and feed the sequence into a neural sequence
-    model whose learned hidden representation h_T serves as a universal input to arbitrary prediction
-    heads—thereby unifying data harmonization and feature learning into a single end-to-end trainable
+  transformation: 'Map every atomic element of every modality to a token in a shared
+    vocabulary V, concatenate all tokens in temporal order into a single sequence
+    x ∈ V^T, and feed the sequence into a neural sequence model whose learned hidden
+    representation h_T serves as a universal input to arbitrary prediction heads—thereby
+    unifying data harmonization and feature learning into a single end-to-end trainable
     operator.
 
     '
-  invariant_exploited: 'Temporal ordering is preserved as a structural invariant of the sequence; the
-    model exploits sequential compositionality (later tokens attend to earlier ones) to learn which raw
-    elements are predictive without explicit variable selection, implicitly discovering a shared latent
-    feature space across tasks.
+  invariant_exploited: 'Temporal ordering is preserved as a structural invariant of
+    the sequence; the model exploits sequential compositionality (later tokens attend
+    to earlier ones) to learn which raw elements are predictive without explicit variable
+    selection, implicitly discovering a shared latent feature space across tasks.
 
     '
-  cost_paid: 'Massive increase in input dimensionality (tens of thousands of vocabulary tokens, median
-    ~100k tokens per instance) requiring specialized hardware; loss of explicit interpretability of individual
-    features (mitigated but not eliminated by attention attribution); inability to transfer learned representations
-    across sites without retraining due to site-specific token distributions.
+  cost_paid: 'Massive increase in input dimensionality (tens of thousands of vocabulary
+    tokens, median ~100k tokens per instance) requiring specialized hardware; loss
+    of explicit interpretability of individual features (mitigated but not eliminated
+    by attention attribution); inability to transfer learned representations across
+    sites without retraining due to site-specific token distributions.
 
     '
   preconditions:
   - All input modalities can be discretized into a finite shared token vocabulary
   - A total or partial temporal ordering exists over all input events
-  - Data volume is sufficient for the sequence model to learn meaningful representations (thousands of
-    instances minimum)
-  - A fixed prediction horizon or decision point can be defined at which to truncate the sequence
+  - Data volume is sufficient for the sequence model to learn meaningful representations
+    (thousands of instances minimum)
+  - A fixed prediction horizon or decision point can be defined at which to truncate
+    the sequence
   failure_modes:
-  - Vocabulary explosion when token cardinality grows unboundedly (e.g., rare free-text terms), degrading
-    embedding quality
-  - Cross-site distribution shift in token frequencies causes catastrophic transfer failure without site-specific
-    fine-tuning
-  - Extremely long sequences exceed model context length, requiring truncation that discards critical
-    early events
-  - Tasks requiring exact numerical precision (e.g., precise dosage calculation) are poorly served by
-    discrete tokenization of continuous values
+  - Vocabulary explosion when token cardinality grows unboundedly (e.g., rare free-text
+    terms), degrading embedding quality
+  - Cross-site distribution shift in token frequencies causes catastrophic transfer
+    failure without site-specific fine-tuning
+  - Extremely long sequences exceed model context length, requiring truncation that
+    discards critical early events
+  - Tasks requiring exact numerical precision (e.g., precise dosage calculation) are
+    poorly served by discrete tokenization of continuous values
 sources:
 - id: PMC-6550175
   title: Scalable and accurate deep learning with electronic health records
@@ -193,6 +212,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

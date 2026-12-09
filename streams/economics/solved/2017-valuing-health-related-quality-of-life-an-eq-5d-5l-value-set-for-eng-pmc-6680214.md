@@ -12,138 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: eb017bb42c64ac1a54727f5dfc6be5615e89ab00dfcc5ab2f3d3f1b608e38c03
-one_sentence_insight: A hybrid Bayesian model fusing time trade-off and discrete choice experiment data
-  from 996 English respondents produces a complete, coherent value set for all 3,125 EQ-5D-5L health states.
-the_trick: 'The study combines two elicitation methods whose weaknesses are complementary: anchored TTO
-  values (which suffer ceiling/floor clustering) and non-anchored DCE relative rankings (which lack absolute
-  scale). A composite TTO protocol switches to lead-time TTO for states perceived as worse than dead,
-  bounding the minimum at −1, while quadratic restrictions on level parameters enforce monotonicity across
-  all five dimensions. A Bayesian regression fuses the two data sources into final predicted values for
-  every health state.'
-counterfactual: Without the hybrid approach, England would have continued mapping EQ-5D-5L data onto the
-  outdated EQ-5D-3L value set from the early 1990s, which assigned negative values to over one third of
-  its 243 states and had a minimum of −0.594—an internationally implausible outlier.
+one_sentence_insight: A hybrid Bayesian model fusing time trade-off and discrete choice
+  experiment data from 996 English respondents produces a complete, coherent value
+  set for all 3,125 EQ-5D-5L health states.
+the_trick: 'The study combines two elicitation methods whose weaknesses are complementary:
+  anchored TTO values (which suffer ceiling/floor clustering) and non-anchored DCE
+  relative rankings (which lack absolute scale). A composite TTO protocol switches
+  to lead-time TTO for states perceived as worse than dead, bounding the minimum at
+  −1, while quadratic restrictions on level parameters enforce monotonicity across
+  all five dimensions. A Bayesian regression fuses the two data sources into final
+  predicted values for every health state.'
+counterfactual: Without the hybrid approach, England would have continued mapping
+  EQ-5D-5L data onto the outdated EQ-5D-3L value set from the early 1990s, which assigned
+  negative values to over one third of its 243 states and had a minimum of −0.594—an
+  internationally implausible outlier.
 enabling_conditions:
-- Composite TTO protocol with lead-time extension for worse-than-dead states, bounding minimum at −1
+- Composite TTO protocol with lead-time extension for worse-than-dead states, bounding
+  minimum at −1
 - Bayesian hybrid fusion of anchored TTO and non-anchored DCE data
-- Quadratic monotonicity restrictions on level parameters ensuring coherent severity ordering
-- Careful censoring treatment at both ends of the TTO scale (right-censored at 1, left-censored at −1
-  and 0)
+- Quadratic monotonicity restrictions on level parameters ensuring coherent severity
+  ordering
+- Careful censoring treatment at both ends of the TTO scale (right-censored at 1,
+  left-censored at −1 and 0)
 - Face-to-face interviews with 996 randomly selected English general-public respondents
 problem_structure:
-  objects: A five-dimensional health-state descriptor (EQ-5D-5L) with five ordinal levels per dimension,
-    yielding 5^5 = 3,125 unique states. Each state maps to a real-valued utility on a scale anchored at
-    1 (full health) and 0 (dead), with possible negative values (worse than dead).
-  unknown: A complete mapping from all 3,125 health states to utility values, parameterized by 20 dimension-level
-    coefficients estimated from population preference data.
-  constraints: 'Monotonicity: each successive level on any dimension must have disutility at least as
-    large as the previous level (enforced via nonnegative quadratic terms). TTO values are bounded in
-    [−1, 1]. Values at scale endpoints are censored. DCE data provides only ordinal pairwise rankings
-    without absolute anchoring.'
-  objective: Estimate 20 model parameters that produce face-valid, monotonic, and complete utility values
-    for all 3,125 states, minimizing the proportion of implausible worse-than-dead states while preserving
-    sensitivity to health-state severity differences.
-  regime: Finite-sample regime with 912 usable respondents generating 9,120 TTO observations and 196 DCE
-    choice pairs per respondent, covering a combinatorial space of 3,125 states far larger than the 243
-    states in the predecessor instrument.
-  invariants: 'Full health (11111) maps to utility 1.0. Severity ordering is preserved: higher level-sum
-    scores correspond to lower average utility values. The scale is anchored at 0 (dead) and 1 (full health).
-    Monotonicity within each dimension is guaranteed by construction.'
+  objects: A five-dimensional health-state descriptor (EQ-5D-5L) with five ordinal
+    levels per dimension, yielding 5^5 = 3,125 unique states. Each state maps to a
+    real-valued utility on a scale anchored at 1 (full health) and 0 (dead), with
+    possible negative values (worse than dead).
+  unknown: A complete mapping from all 3,125 health states to utility values, parameterized
+    by 20 dimension-level coefficients estimated from population preference data.
+  constraints: 'Monotonicity: each successive level on any dimension must have disutility
+    at least as large as the previous level (enforced via nonnegative quadratic terms).
+    TTO values are bounded in [−1, 1]. Values at scale endpoints are censored. DCE
+    data provides only ordinal pairwise rankings without absolute anchoring.'
+  objective: Estimate 20 model parameters that produce face-valid, monotonic, and
+    complete utility values for all 3,125 states, minimizing the proportion of implausible
+    worse-than-dead states while preserving sensitivity to health-state severity differences.
+  regime: Finite-sample regime with 912 usable respondents generating 9,120 TTO observations
+    and 196 DCE choice pairs per respondent, covering a combinatorial space of 3,125
+    states far larger than the 243 states in the predecessor instrument.
+  invariants: 'Full health (11111) maps to utility 1.0. Severity ordering is preserved:
+    higher level-sum scores correspond to lower average utility values. The scale
+    is anchored at 0 (dead) and 1 (full health). Monotonicity within each dimension
+    is guaranteed by construction.'
 failed_attempts:
 - approach: Mapping EQ-5D-5L data onto the existing EQ-5D-3L value set
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The EQ-5D-3L value set, collected in the early 1990s, assigned negative values to approximately
-    one third of its 243 states with a minimum of −0.594—an internationally implausible outlier that even
-    the UK's own SF-6D value set did not contain. Mapping 3,125 states onto this flawed 243-state value
-    set perpetuated its known face-validity problems and could not capture the finer granularity of the
-    five-level instrument.
+  why_it_failed: The EQ-5D-3L value set, collected in the early 1990s, assigned negative
+    values to approximately one third of its 243 states with a minimum of −0.594—an
+    internationally implausible outlier that even the UK's own SF-6D value set did
+    not contain. Mapping 3,125 states onto this flawed 243-state value set perpetuated
+    its known face-validity problems and could not capture the finer granularity of
+    the five-level instrument.
   span: s:009
 - approach: TTO elicitation alone for all 3,125 states
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: TTO data suffered from ceiling effects at 1, floor effects at −1, clustering at round
-    numbers (0, 0.5, 1), and heterogeneity in how participants used the scale—particularly disagreement
-    about what worse than dead means. These systematic biases made TTO values alone insufficient to produce
-    a coherent value set without censoring corrections and complementary data.
+  why_it_failed: TTO data suffered from ceiling effects at 1, floor effects at −1,
+    clustering at round numbers (0, 0.5, 1), and heterogeneity in how participants
+    used the scale—particularly disagreement about what worse than dead means. These
+    systematic biases made TTO values alone insufficient to produce a coherent value
+    set without censoring corrections and complementary data.
   span: s:029
 - approach: DCE (discrete choice experiment) alone for all 3,125 states
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: DCE data produced only relative rankings between pairs of health states without anchored
-    absolute values, making it impossible to place the resulting utilities on the required scale anchored
-    at 1 (full health) and 0 (dead) without a complementary method providing the absolute anchor.
+  why_it_failed: DCE data produced only relative rankings between pairs of health
+    states without anchored absolute values, making it impossible to place the resulting
+    utilities on the required scale anchored at 1 (full health) and 0 (dead) without
+    a complementary method providing the absolute anchor.
   span: s:013
 operator_interface:
   requires:
-  - A multi-dimensional ordinal state space whose cardinality exceeds feasible direct enumeration
-  - At least two elicitation or measurement modalities with complementary bias structures (one anchored,
-    one relative)
+  - A multi-dimensional ordinal state space whose cardinality exceeds feasible direct
+    enumeration
+  - At least two elicitation or measurement modalities with complementary bias structures
+    (one anchored, one relative)
   - A bounded scale with known ceiling and floor artifacts amenable to censoring
-  - Monotonicity constraints enforceable via parametric restrictions (e.g., nonnegative quadratic increments)
+  - Monotonicity constraints enforceable via parametric restrictions (e.g., nonnegative
+    quadratic increments)
   produces:
   - A complete, coherent value assignment for all states in the combinatorial space
   - Monotonicity guaranteed across all ordinal levels within each dimension
-  - Anchored absolute values fused with relative rankings into a single predictive model
+  - Anchored absolute values fused with relative rankings into a single predictive
+    model
   conflicts_with:
-  - When only a single elicitation modality is available (no complementary bias structure to fuse)
-  - When the state space is too small to benefit from parametric pooling (direct enumeration feasible)
-  - When the ordinal structure is non-monotone by design (quadratic restrictions would impose false constraints)
+  - When only a single elicitation modality is available (no complementary bias structure
+    to fuse)
+  - When the state space is too small to benefit from parametric pooling (direct enumeration
+    feasible)
+  - When the ordinal structure is non-monotone by design (quadratic restrictions would
+    impose false constraints)
 operator_card:
   operator_class: empirical_bayes_shrinkage
-  abstract_form: 'Fuse two or more noisy, biased measurement modalities of a high-cardinality ordinal
-    state space into a single coherent predictive model by applying modality-specific censoring corrections
-    and parametric monotonicity constraints, then combining via Bayesian regression to shrink toward a
-    globally consistent estimate.
+  abstract_form: 'Fuse two or more noisy, biased measurement modalities of a high-cardinality
+    ordinal state space into a single coherent predictive model by applying modality-specific
+    censoring corrections and parametric monotonicity constraints, then combining
+    via Bayesian regression to shrink toward a globally consistent estimate.
 
     '
-  before_state: 'A combinatorial state space of size N^D (D dimensions, N ordinal levels each) with no
-    complete value assignment; two partial, biased measurement sources—one anchored to absolute endpoints
-    but suffering ceiling/floor clustering, the other providing relative rankings without absolute anchoring—each
-    individually insufficient to cover the full space.
+  before_state: 'A combinatorial state space of size N^D (D dimensions, N ordinal
+    levels each) with no complete value assignment; two partial, biased measurement
+    sources—one anchored to absolute endpoints but suffering ceiling/floor clustering,
+    the other providing relative rankings without absolute anchoring—each individually
+    insufficient to cover the full space.
 
     '
-  obstacle: 'The state space grows exponentially with dimensionality, making direct enumeration infeasible;
-    each measurement modality alone carries systematic biases (scale-use heterogeneity, anchoring artifacts,
-    or lack of absolute calibration) that prevent coherent global assignment; naive pooling without censoring
-    or monotonicity constraints produces logically inconsistent orderings.
+  obstacle: 'The state space grows exponentially with dimensionality, making direct
+    enumeration infeasible; each measurement modality alone carries systematic biases
+    (scale-use heterogeneity, anchoring artifacts, or lack of absolute calibration)
+    that prevent coherent global assignment; naive pooling without censoring or monotonicity
+    constraints produces logically inconsistent orderings.
 
     '
-  transformation: '(1) Apply modality-specific censoring at known scale boundaries (right-censor at ceiling,
-    left-censor at floor and at participant-chosen reference points). (2) Parameterize each dimension''s
-    ordinal levels with quadratic increments constrained to be nonnegative, enforcing monotonicity by
-    construction. (3) Estimate each modality''s model separately, then fuse via Bayesian regression to
-    produce a single predictive surface over the full combinatorial space.
+  transformation: '(1) Apply modality-specific censoring at known scale boundaries
+    (right-censor at ceiling, left-censor at floor and at participant-chosen reference
+    points). (2) Parameterize each dimension''s ordinal levels with quadratic increments
+    constrained to be nonnegative, enforcing monotonicity by construction. (3) Estimate
+    each modality''s model separately, then fuse via Bayesian regression to produce
+    a single predictive surface over the full combinatorial space.
 
     '
-  invariant_exploited: 'Monotonicity of the ordinal scale: each successive level within a dimension must
-    carry at least as much disutility as the previous one. This is enforced structurally (nonnegative
-    quadratic terms) rather than learned, reducing the effective parameter space and guaranteeing coherent
-    ordering without post-hoc checks.
+  invariant_exploited: 'Monotonicity of the ordinal scale: each successive level within
+    a dimension must carry at least as much disutility as the previous one. This is
+    enforced structurally (nonnegative quadratic terms) rather than learned, reducing
+    the effective parameter space and guaranteeing coherent ordering without post-hoc
+    checks.
 
     '
-  cost_paid: 'The quadratic monotonicity restriction imposes a parametric shape constraint that may bias
-    level-specific disutilities if the true utility function is non-monotone within a dimension; the Bayesian
-    fusion introduces prior sensitivity; the composite elicitation protocol doubles respondent burden
-    relative to single-method designs; censoring at participant-chosen floors (e.g., 0) requires heuristic
-    detection rules that may misclassify genuine zero-valued states.
+  cost_paid: 'The quadratic monotonicity restriction imposes a parametric shape constraint
+    that may bias level-specific disutilities if the true utility function is non-monotone
+    within a dimension; the Bayesian fusion introduces prior sensitivity; the composite
+    elicitation protocol doubles respondent burden relative to single-method designs;
+    censoring at participant-chosen floors (e.g., 0) requires heuristic detection
+    rules that may misclassify genuine zero-valued states.
 
     '
   preconditions:
-  - The state space has a known ordinal structure with a natural ordering within each dimension
-  - At least two measurement modalities with complementary and identifiable bias structures are available
-  - Scale boundaries (ceiling, floor) are known and artifacts at those boundaries can be distinguished
-    from genuine boundary values
+  - The state space has a known ordinal structure with a natural ordering within each
+    dimension
+  - At least two measurement modalities with complementary and identifiable bias structures
+    are available
+  - Scale boundaries (ceiling, floor) are known and artifacts at those boundaries
+    can be distinguished from genuine boundary values
   - Monotonicity is a valid structural assumption for the quantity being measured
   failure_modes:
-  - When the true underlying function is non-monotone within a dimension, the quadratic constraint forces
-    a false ordering and systematically biases affected states
-  - When only one measurement modality is available, the fusion step degenerates and the remaining modality's
-    biases are uncorrected
-  - When participants systematically use a boundary value (e.g., 0) as both a genuine preference and a
-    floor, censoring rules cannot distinguish the two cases, leading to information loss
-  - When the combinatorial space is small enough for direct enumeration, the parametric pooling adds unnecessary
-    model assumptions without reducing variance
+  - When the true underlying function is non-monotone within a dimension, the quadratic
+    constraint forces a false ordering and systematically biases affected states
+  - When only one measurement modality is available, the fusion step degenerates and
+    the remaining modality's biases are uncorrected
+  - When participants systematically use a boundary value (e.g., 0) as both a genuine
+    preference and a floor, censoring rules cannot distinguish the two cases, leading
+    to information loss
+  - When the combinatorial space is small enough for direct enumeration, the parametric
+    pooling adds unnecessary model assumptions without reducing variance
 sources:
 - id: PMC-6680214
   title: 'Valuing health-related quality of life: An EQ-5D-5L value set for England'
@@ -189,6 +213,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

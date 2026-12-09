@@ -12,134 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4293bfe97c3274a7619254c4ce2c54e4296ac972e6dd2d42d29dae32cdb2463a
-one_sentence_insight: Supersymmetric quantum mechanics reveals that all analytically solvable one-dimensional
-  potentials share shape invariance, enabling fully algebraic spectral computation.
-the_trick: Given a known ground-state wave function, one factorizes the Hamiltonian via a superpotential
-  W(x) into operators A and A†, then constructs a partner Hamiltonian whose spectrum mirrors the original
-  minus the ground state. Iterating this factorization generates an infinite hierarchy of solvable potentials
-  whenever the partner potentials satisfy the shape-invariance condition, collapsing the entire spectral
-  problem into a telescoping sum of remainder functions.
-counterfactual: Without the factorization and shape-invariance framework, each new solvable potential
-  would require solving the Schrödinger equation from scratch by ad hoc methods, with no systematic classification
-  or unified explanation of why certain textbook potentials happen to be exactly solvable.
+one_sentence_insight: Supersymmetric quantum mechanics reveals that all analytically
+  solvable one-dimensional potentials share shape invariance, enabling fully algebraic
+  spectral computation.
+the_trick: Given a known ground-state wave function, one factorizes the Hamiltonian
+  via a superpotential W(x) into operators A and A†, then constructs a partner Hamiltonian
+  whose spectrum mirrors the original minus the ground state. Iterating this factorization
+  generates an infinite hierarchy of solvable potentials whenever the partner potentials
+  satisfy the shape-invariance condition, collapsing the entire spectral problem into
+  a telescoping sum of remainder functions.
+counterfactual: Without the factorization and shape-invariance framework, each new
+  solvable potential would require solving the Schrödinger equation from scratch by
+  ad hoc methods, with no systematic classification or unified explanation of why
+  certain textbook potentials happen to be exactly solvable.
 enabling_conditions:
-- A normalizable ground-state wave function with known analytic form must exist so the superpotential
-  W(x) can be constructed via the Riccati relation.
-- The partner potentials must satisfy the shape-invariance condition V2(x, a0) = V1(x, a1) + R(a1), meaning
-  the functional form is preserved under parameter translation.
-- The superpotential must be nonsingular so that the spectral degeneracy theorem holds and no anomalous
-  negative-energy states appear.
+- A normalizable ground-state wave function with known analytic form must exist so
+  the superpotential W(x) can be constructed via the Riccati relation.
+- The partner potentials must satisfy the shape-invariance condition V2(x, a0) = V1(x,
+  a1) + R(a1), meaning the functional form is preserved under parameter translation.
+- The superpotential must be nonsingular so that the spectral degeneracy theorem holds
+  and no anomalous negative-energy states appear.
 problem_structure:
-  objects: One-dimensional quantum-mechanical Hamiltonians, superpotentials W(x), partner Hamiltonians
-    H1 and H2, bound-state wave functions, and parameter-dependent potential families.
-  unknown: The complete bound-state energy spectrum, eigenfunctions, and S-matrix of a given one-dimensional
-    potential, or equivalently whether a potential belongs to a shape-invariant family.
-  constraints: The superpotential must yield a normalizable ground state; shape invariance requires the
-    partner potential to map back into the same functional family with shifted parameters plus a constant
-    remainder; singular superpotentials can break the degeneracy theorem.
-  objective: Classify all analytically solvable one-dimensional potentials and provide an algebraic method
-    to compute their full spectra without solving differential equations.
-  regime: One-dimensional nonrelativistic quantum mechanics; bound-state and scattering regimes for shape-invariant
-    and near-shape-invariant potentials.
-  invariants: The Witten index Δ = (-1)^F counts unbroken supersymmetry; the spectral relation E_n^(2)
-    = E_{n+1}^(1) is invariant under iteration; reflection and transmission magnitudes |R1|² = |R2|² and
-    |T1|² = |T2|² are preserved between partner potentials.
+  objects: One-dimensional quantum-mechanical Hamiltonians, superpotentials W(x),
+    partner Hamiltonians H1 and H2, bound-state wave functions, and parameter-dependent
+    potential families.
+  unknown: The complete bound-state energy spectrum, eigenfunctions, and S-matrix
+    of a given one-dimensional potential, or equivalently whether a potential belongs
+    to a shape-invariant family.
+  constraints: The superpotential must yield a normalizable ground state; shape invariance
+    requires the partner potential to map back into the same functional family with
+    shifted parameters plus a constant remainder; singular superpotentials can break
+    the degeneracy theorem.
+  objective: Classify all analytically solvable one-dimensional potentials and provide
+    an algebraic method to compute their full spectra without solving differential
+    equations.
+  regime: One-dimensional nonrelativistic quantum mechanics; bound-state and scattering
+    regimes for shape-invariant and near-shape-invariant potentials.
+  invariants: The Witten index Δ = (-1)^F counts unbroken supersymmetry; the spectral
+    relation E_n^(2) = E_{n+1}^(1) is invariant under iteration; reflection and transmission
+    magnitudes |R1|² = |R2|² and |T1|² = |T2|² are preserved between partner potentials.
 failed_attempts:
 - approach: Infeld and Hull factorization method (six ad hoc forms)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The factorization method of Infeld and Hull cataloged six ad hoc factorization forms
-    without a unifying algebraic structure explaining why they worked, leaving no principled way to classify
-    solvable potentials or generate new ones systematically.
+  why_it_failed: The factorization method of Infeld and Hull cataloged six ad hoc
+    factorization forms without a unifying algebraic structure explaining why they
+    worked, leaving no principled way to classify solvable potentials or generate
+    new ones systematically.
   span: s:008
 - approach: Direct ad hoc solution of the Schrödinger equation for each new potential
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Without a structural principle like shape invariance, there was no systematic way to
-    relate spectra of different potentials, no algebraic method for generating hierarchies of solvable
-    Hamiltonians from a single known solution, and no principled approximation scheme for non-solvable
-    potentials.
+  why_it_failed: Without a structural principle like shape invariance, there was no
+    systematic way to relate spectra of different potentials, no algebraic method
+    for generating hierarchies of solvable Hamiltonians from a single known solution,
+    and no principled approximation scheme for non-solvable potentials.
   span: s:009
 - approach: Riccati-equation equivalence method (Bernoulli-era technique)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Both the factorization method and SUSY QM were ultimately reformulations of the Riccati
-    equivalence between a nonlinear first-order equation and a related second-order linear ODE, but the
-    general problem of classifying all shape-invariant potentials beyond the translation case remained
-    unsolved.
+  why_it_failed: Both the factorization method and SUSY QM were ultimately reformulations
+    of the Riccati equivalence between a nonlinear first-order equation and a related
+    second-order linear ODE, but the general problem of classifying all shape-invariant
+    potentials beyond the translation case remained unsolved.
   span: s:008
 operator_interface:
   requires:
-  - A known normalizable ground-state wave function ψ₀(x) with E₀ = 0 (or a known superpotential W(x))
-  - The partner potentials V₁ and V₂ must satisfy the shape-invariance condition V₂(x, a₀) = V₁(x, a₁)
-    + R(a₁) for algebraic iteration to close
+  - A known normalizable ground-state wave function ψ₀(x) with E₀ = 0 (or a known
+    superpotential W(x))
+  - The partner potentials V₁ and V₂ must satisfy the shape-invariance condition V₂(x,
+    a₀) = V₁(x, a₁) + R(a₁) for algebraic iteration to close
   produces:
-  - Complete bound-state spectrum Eₙ = Σₖ R(aₖ) obtained algebraically without solving any differential
-    equation
+  - Complete bound-state spectrum Eₙ = Σₖ R(aₖ) obtained algebraically without solving
+    any differential equation
   - Exact eigenfunctions generated by iterated ladder operators from the ground state
   - Exact S-matrix phase relation between partner potentials for scattering problems
   conflicts_with:
-  - Singular superpotentials where the degeneracy theorem fails and negative-energy states appear
-  - Superpotentials W(x) = gxⁿ with n even, where no normalizable ground state exists and the algebraic
-    SUSY is spontaneously broken
-  - Non-shape-invariant potentials where the iteration does not close and only approximate (SWKB) results
-    are available
+  - Singular superpotentials where the degeneracy theorem fails and negative-energy
+    states appear
+  - Superpotentials W(x) = gxⁿ with n even, where no normalizable ground state exists
+    and the algebraic SUSY is spontaneously broken
+  - Non-shape-invariant potentials where the iteration does not close and only approximate
+    (SWKB) results are available
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A known solution to one instance of a second-order linear differential eigenvalue problem
-    is factorized into a superpotential, which generates a partner problem whose spectrum is identical
-    (minus the ground state), and when the partner potentials are shape-invariant (same functional form
-    with shifted parameters plus a remainder), the entire hierarchy of eigenvalues is obtained by algebraic
-    summation of the remainders, reducing an infinite family of differential-equation problems to a single
-    known solution plus parameter iteration.
+  abstract_form: 'A known solution to one instance of a second-order linear differential
+    eigenvalue problem is factorized into a superpotential, which generates a partner
+    problem whose spectrum is identical (minus the ground state), and when the partner
+    potentials are shape-invariant (same functional form with shifted parameters plus
+    a remainder), the entire hierarchy of eigenvalues is obtained by algebraic summation
+    of the remainders, reducing an infinite family of differential-equation problems
+    to a single known solution plus parameter iteration.
 
     '
-  before_state: 'A collection of seemingly unrelated second-order linear differential eigenvalue problems,
-    each requiring ad hoc solution methods, with no structural principle explaining why certain instances
-    are solvable and others are not.
+  before_state: 'A collection of seemingly unrelated second-order linear differential
+    eigenvalue problems, each requiring ad hoc solution methods, with no structural
+    principle explaining why certain instances are solvable and others are not.
 
     '
-  obstacle: 'Each eigenvalue problem must be solved independently by ad hoc techniques; there is no unifying
-    algebraic structure relating solvable instances, no systematic method to generate new solvable problems
-    from known ones, and no principled classification of which problems are exactly solvable.
+  obstacle: 'Each eigenvalue problem must be solved independently by ad hoc techniques;
+    there is no unifying algebraic structure relating solvable instances, no systematic
+    method to generate new solvable problems from known ones, and no principled classification
+    of which problems are exactly solvable.
 
     '
-  transformation: '(1) Factorize the Hamiltonian via a superpotential W(x) derived from a known ground
-    state into A†A and AA†. (2) Construct the partner Hamiltonian AA† whose spectrum equals the original
-    minus its ground state. (3) Impose shape invariance: the partner potential equals the original potential
-    with shifted parameters plus a parameter-dependent remainder. (4) Iterate: each iteration maps back
-    into the same potential family, so the full spectrum is the cumulative sum of remainders Eₙ = Σₖ R(aₖ),
-    and eigenfunctions are generated by iterated ladder operators.
+  transformation: '(1) Factorize the Hamiltonian via a superpotential W(x) derived
+    from a known ground state into A†A and AA†. (2) Construct the partner Hamiltonian
+    AA† whose spectrum equals the original minus its ground state. (3) Impose shape
+    invariance: the partner potential equals the original potential with shifted parameters
+    plus a parameter-dependent remainder. (4) Iterate: each iteration maps back into
+    the same potential family, so the full spectrum is the cumulative sum of remainders
+    Eₙ = Σₖ R(aₖ), and eigenfunctions are generated by iterated ladder operators.
 
     '
-  invariant_exploited: 'The algebraic identity between the Riccati equation (nonlinear first-order) and
-    the associated second-order linear differential equation, combined with the spectral pairing theorem
-    (eigenvalues of A†A and AA† coincide except for the ground state) and the shape-invariance closure
-    condition that makes the parameter shift form a closed algebraic iteration.
+  invariant_exploited: 'The algebraic identity between the Riccati equation (nonlinear
+    first-order) and the associated second-order linear differential equation, combined
+    with the spectral pairing theorem (eigenvalues of A†A and AA† coincide except
+    for the ground state) and the shape-invariance closure condition that makes the
+    parameter shift form a closed algebraic iteration.
 
     '
-  cost_paid: 'Requires prior knowledge of at least one exact ground-state solution to initiate the factorization;
-    the shape-invariance condition restricts applicability to a specific (though large) class of potentials;
-    for non-shape-invariant cases only approximate semiclassical results (SWKB) are available; the general
-    classification of all shape-invariant potentials beyond translation-type remains open.
+  cost_paid: 'Requires prior knowledge of at least one exact ground-state solution
+    to initiate the factorization; the shape-invariance condition restricts applicability
+    to a specific (though large) class of potentials; for non-shape-invariant cases
+    only approximate semiclassical results (SWKB) are available; the general classification
+    of all shape-invariant potentials beyond translation-type remains open.
 
     '
   preconditions:
-  - At least one normalizable ground-state wave function ψ₀(x) with E₀ = 0 is known (or equivalently a
-    superpotential W(x) is given)
-  - The potential must be expressible in a form where parameter shifts close under the shape-invariance
-    condition (or scaling-type shape invariance for extended classes)
-  - The superpotential must be regular enough to guarantee a normalizable ground state (no spontaneous
-    SUSY breaking)
+  - At least one normalizable ground-state wave function ψ₀(x) with E₀ = 0 is known
+    (or equivalently a superpotential W(x) is given)
+  - The potential must be expressible in a form where parameter shifts close under
+    the shape-invariance condition (or scaling-type shape invariance for extended
+    classes)
+  - The superpotential must be regular enough to guarantee a normalizable ground state
+    (no spontaneous SUSY breaking)
   failure_modes:
-  - Singular superpotentials where the degeneracy theorem fails and negative-energy bound states appear
-    outside the predicted spectrum
-  - Superpotentials growing as W(x) = gxⁿ with n even, where no normalizable ground state exists and the
-    algebraic framework collapses (spontaneous SUSY breaking)
-  - Non-shape-invariant potentials where the iteration does not close, yielding only approximate semiclassical
-    eigenvalues rather than exact ones
-  - The Witten index can display anomalous behavior when both discrete and continuous spectra coexist,
-    complicating the diagnosis of whether the algebraic SUSY is realized or broken
+  - Singular superpotentials where the degeneracy theorem fails and negative-energy
+    bound states appear outside the predicted spectrum
+  - Superpotentials growing as W(x) = gxⁿ with n even, where no normalizable ground
+    state exists and the algebraic framework collapses (spontaneous SUSY breaking)
+  - Non-shape-invariant potentials where the iteration does not close, yielding only
+    approximate semiclassical eigenvalues rather than exact ones
+  - The Witten index can display anomalous behavior when both discrete and continuous
+    spectra coexist, complicating the diagnosis of whether the algebraic SUSY is realized
+    or broken
 sources:
 - id: W2102245148
   title: Supersymmetry and quantum mechanics
@@ -183,6 +200,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

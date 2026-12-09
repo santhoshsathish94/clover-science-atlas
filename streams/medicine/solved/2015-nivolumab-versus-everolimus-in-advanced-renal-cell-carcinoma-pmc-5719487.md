@@ -12,143 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 83f758eb374588d53204ac591e32ab38ac367bc976d69e684f2d1c07a463e669
-one_sentence_insight: Blocking PD-1 with nivolumab cuts the hazard of death by 27% versus everolimus in
-  advanced renal-cell carcinoma, proving checkpoint blockade extends life even when early tumor shrinkage
-  looks similar.
-the_trick: The trial was designed and powered around overall survival as the sole primary endpoint rather
-  than progression-free survival, which allowed nivolumab's delayed but durable immune-mediated responses
-  to manifest as a survival advantage. By choosing everolimus—the current standard of care—as an active
-  comparator instead of placebo or interferon, the survival comparison became directly clinically meaningful.
-  This design choice captured a benefit that prior agents consistently failed to demonstrate when PFS
-  was the primary endpoint.
-counterfactual: Without switching the comparator to everolimus and making OS the primary endpoint, the
-  trial would likely have been underpowered or stopped at a non-superior interim look on PFS, leaving
-  clinicians with no evidence that checkpoint blockade could extend life in this setting.
+one_sentence_insight: Blocking PD-1 with nivolumab cuts the hazard of death by 27%
+  versus everolimus in advanced renal-cell carcinoma, proving checkpoint blockade
+  extends life even when early tumor shrinkage looks similar.
+the_trick: The trial was designed and powered around overall survival as the sole
+  primary endpoint rather than progression-free survival, which allowed nivolumab's
+  delayed but durable immune-mediated responses to manifest as a survival advantage.
+  By choosing everolimus—the current standard of care—as an active comparator instead
+  of placebo or interferon, the survival comparison became directly clinically meaningful.
+  This design choice captured a benefit that prior agents consistently failed to demonstrate
+  when PFS was the primary endpoint.
+counterfactual: Without switching the comparator to everolimus and making OS the primary
+  endpoint, the trial would likely have been underpowered or stopped at a non-superior
+  interim look on PFS, leaving clinicians with no evidence that checkpoint blockade
+  could extend life in this setting.
 enabling_conditions:
-- Active-comparator design using everolimus (approved standard of care after antiangiogenic failure) rather
-  than placebo or interferon-alpha
+- Active-comparator design using everolimus (approved standard of care after antiangiogenic
+  failure) rather than placebo or interferon-alpha
 - Overall survival chosen as the sole primary endpoint, not progression-free survival
-- O'Brien-Fleming alpha-spending function enabling valid early stopping at a planned interim analysis
-- Patient population enriched for clear-cell histology with prior antiangiogenic failure (1-2 regimens)
+- O'Brien-Fleming alpha-spending function enabling valid early stopping at a planned
+  interim analysis
+- Patient population enriched for clear-cell histology with prior antiangiogenic failure
+  (1-2 regimens)
 - PD-L1 expression not required as a predictive biomarker for benefit
 problem_structure:
-  objects: Two treatment arms (anti-PD-1 antibody vs. mTOR inhibitor) applied to a randomized population
-    of patients with advanced clear-cell renal cell carcinoma who have failed prior antiangiogenic therapy.
-    Each patient contributes a time-to-event observation (death or progression) and a categorical response
-    classification (responder vs. non-responder).
-  unknown: The hazard ratio for overall survival comparing nivolumab to everolimus, and whether it crosses
-    a prespecified superiority boundary at a planned interim analysis.
-  constraints: Patients must have histologically confirmed clear-cell RCC, measurable disease, Karnofsky
-    performance status >= 70%, and progression after 1-2 prior antiangiogenic regimens. Randomization
-    is stratified by region, MSKCC risk group, and number of prior therapies. The trial uses an O'Brien-Fleming
-    alpha-spending function with 90% power to detect HR 0.76 at two-sided alpha 0.05, requiring 569 total
-    deaths.
-  objective: Demonstrate statistical superiority of nivolumab over everolimus on overall survival (primary
-    endpoint), with secondary endpoints including progression-free survival, objective response rate,
-    and safety/tolerability.
+  objects: Two treatment arms (anti-PD-1 antibody vs. mTOR inhibitor) applied to a
+    randomized population of patients with advanced clear-cell renal cell carcinoma
+    who have failed prior antiangiogenic therapy. Each patient contributes a time-to-event
+    observation (death or progression) and a categorical response classification (responder
+    vs. non-responder).
+  unknown: The hazard ratio for overall survival comparing nivolumab to everolimus,
+    and whether it crosses a prespecified superiority boundary at a planned interim
+    analysis.
+  constraints: Patients must have histologically confirmed clear-cell RCC, measurable
+    disease, Karnofsky performance status >= 70%, and progression after 1-2 prior
+    antiangiogenic regimens. Randomization is stratified by region, MSKCC risk group,
+    and number of prior therapies. The trial uses an O'Brien-Fleming alpha-spending
+    function with 90% power to detect HR 0.76 at two-sided alpha 0.05, requiring 569
+    total deaths.
+  objective: Demonstrate statistical superiority of nivolumab over everolimus on overall
+    survival (primary endpoint), with secondary endpoints including progression-free
+    survival, objective response rate, and safety/tolerability.
   regime: Phase 3 randomized controlled trial in a heavily pretreated population (post-antiangiogenic
-    failure). The trial operates in a moderate-sample regime (821 patients, 569 required deaths) with
-    a planned interim analysis at approximately 70% information fraction.
-  invariants: The proportional-hazards assumption underlies the Cox model used for the primary OS analysis.
-    Randomization stratification preserves balance across key prognostic axes (region, MSKCC risk, prior
-    therapy count). The O'Brien-Fleming spending function preserves the overall type 1 error rate regardless
-    of when the trial stops.
+    failure). The trial operates in a moderate-sample regime (821 patients, 569 required
+    deaths) with a planned interim analysis at approximately 70% information fraction.
+  invariants: The proportional-hazards assumption underlies the Cox model used for
+    the primary OS analysis. Randomization stratification preserves balance across
+    key prognostic axes (region, MSKCC risk, prior therapy count). The O'Brien-Fleming
+    spending function preserves the overall type 1 error rate regardless of when the
+    trial stops.
 failed_attempts:
-- approach: VEGF-pathway inhibitors (sorafenib, sunitinib, pazopanib, axitinib) used as second-line or
-    third-line therapy with PFS as primary endpoint
+- approach: VEGF-pathway inhibitors (sorafenib, sunitinib, pazopanib, axitinib) used
+    as second-line or third-line therapy with PFS as primary endpoint
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Every approved targeted drug for renal cell carcinoma demonstrated benefit in progression-free
-    survival but not in overall survival compared with standard treatments such as interferon-alpha, placebo,
-    or another antiangiogenic agent, making OS benefit unidentifiable from PFS gains.
+  why_it_failed: Every approved targeted drug for renal cell carcinoma demonstrated
+    benefit in progression-free survival but not in overall survival compared with
+    standard treatments such as interferon-alpha, placebo, or another antiangiogenic
+    agent, making OS benefit unidentifiable from PFS gains.
   span: s:032
-- approach: Axitinib versus sorafenib comparison in the phase 3 AXIS trial (second-line targeted therapy)
+- approach: Axitinib versus sorafenib comparison in the phase 3 AXIS trial (second-line
+    targeted therapy)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Axitinib did not improve median overall survival compared with sorafenib (15.2 vs. 16.5
-    months), demonstrating that swapping one VEGF-pathway inhibitor for another within the same mechanism
-    class cannot break through the OS ceiling.
+  why_it_failed: Axitinib did not improve median overall survival compared with sorafenib
+    (15.2 vs. 16.5 months), demonstrating that swapping one VEGF-pathway inhibitor
+    for another within the same mechanism class cannot break through the OS ceiling.
   span: s:032
-- approach: Trials powered on progression-free survival as the primary endpoint for renal cell carcinoma
-    therapies
+- approach: Trials powered on progression-free survival as the primary endpoint for
+    renal cell carcinoma therapies
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Because prior trials used PFS as the primary endpoint, any survival benefit a new therapy
-    might confer was invisible to the regulatory and clinical community, and the entire second-line and
-    third-line treatment landscape was built on agents that never showed an overall-survival advantage
-    in a phase 3 trial.
+  why_it_failed: Because prior trials used PFS as the primary endpoint, any survival
+    benefit a new therapy might confer was invisible to the regulatory and clinical
+    community, and the entire second-line and third-line treatment landscape was built
+    on agents that never showed an overall-survival advantage in a phase 3 trial.
   span: s:032
 operator_interface:
   requires:
-  - A target system whose failure mode is exhaustion or silencing of an endogenous corrective mechanism
-    (not absence of the mechanism)
-  - A validated active comparator representing the current standard of care (not placebo or inert baseline)
-  - A primary endpoint that captures durable outcome rather than transient intermediate metric
+  - A target system whose failure mode is exhaustion or silencing of an endogenous
+    corrective mechanism (not absence of the mechanism)
+  - A validated active comparator representing the current standard of care (not placebo
+    or inert baseline)
+  - A primary endpoint that captures durable outcome rather than transient intermediate
+    metric
   - A population enriched for prior failure of the dominant therapeutic pathway
   produces:
-  - A statistically significant reduction in hazard of the primary adverse event (HR < 1 with prespecified
-    boundary crossed)
-  - A dissociation between early transient metrics and late durable outcome, demonstrating delayed-onset
-    benefit
-  - Evidence that the endogenous corrective mechanism is sufficient for benefit regardless of biomarker
-    stratification
+  - A statistically significant reduction in hazard of the primary adverse event (HR
+    < 1 with prespecified boundary crossed)
+  - A dissociation between early transient metrics and late durable outcome, demonstrating
+    delayed-onset benefit
+  - Evidence that the endogenous corrective mechanism is sufficient for benefit regardless
+    of biomarker stratification
   conflicts_with:
-  - Systems where the endogenous corrective mechanism is absent or downstream-blocked (e.g., loss of effector
-    cells)
+  - Systems where the endogenous corrective mechanism is absent or downstream-blocked
+    (e.g., loss of effector cells)
   - Settings requiring concurrent immunosuppression (e.g., glucocorticoid dependence)
   - Populations with histologies lacking the target pathway's expression or relevance
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively block a single inhibitory receptor–ligand interaction that suppresses an
-    endogenous corrective mechanism, thereby releasing a delayed but durable response that is invisible
-    to early transient metrics but manifests in long-term outcome.
+  abstract_form: 'Selectively block a single inhibitory receptor–ligand interaction
+    that suppresses an endogenous corrective mechanism, thereby releasing a delayed
+    but durable response that is invisible to early transient metrics but manifests
+    in long-term outcome.
 
     '
-  before_state: 'A system in which an endogenous corrective mechanism exists but is held in check by a
-    specific inhibitory signal; all available interventions target the dominant upstream pathway and produce
-    only transient intermediate improvements without altering the long-term trajectory.
+  before_state: 'A system in which an endogenous corrective mechanism exists but is
+    held in check by a specific inhibitory signal; all available interventions target
+    the dominant upstream pathway and produce only transient intermediate improvements
+    without altering the long-term trajectory.
 
     '
-  obstacle: 'Every prior intervention has demonstrated benefit on a transient intermediate metric (e.g.,
-    short-term progression delay) but has never converted that benefit into a durable long-term outcome
-    gain, because none releases the suppressed endogenous corrective mechanism; the intermediate metric
-    is an unreliable surrogate for the true outcome.
+  obstacle: 'Every prior intervention has demonstrated benefit on a transient intermediate
+    metric (e.g., short-term progression delay) but has never converted that benefit
+    into a durable long-term outcome gain, because none releases the suppressed endogenous
+    corrective mechanism; the intermediate metric is an unreliable surrogate for the
+    true outcome.
 
     '
-  transformation: 'Apply a selective molecular blocker that interrupts exactly one inhibitory receptor–ligand
-    pair, removing the brake on the endogenous corrective mechanism while leaving all other signaling
-    pathways intact; power the evaluation on the durable long-term outcome endpoint rather than the transient
-    intermediate metric.
+  transformation: 'Apply a selective molecular blocker that interrupts exactly one
+    inhibitory receptor–ligand pair, removing the brake on the endogenous corrective
+    mechanism while leaving all other signaling pathways intact; power the evaluation
+    on the durable long-term outcome endpoint rather than the transient intermediate
+    metric.
 
     '
-  invariant_exploited: 'The endogenous corrective mechanism is present and functional but held in check
-    by a single dominant inhibitory signal; removing that one signal is sufficient to restore the mechanism''s
-    activity regardless of the level of the inhibitory ligand''s baseline expression (i.e., the mechanism''s
-    sufficiency is invariant to ligand-expression stratification).
+  invariant_exploited: 'The endogenous corrective mechanism is present and functional
+    but held in check by a single dominant inhibitory signal; removing that one signal
+    is sufficient to restore the mechanism''s activity regardless of the level of
+    the inhibitory ligand''s baseline expression (i.e., the mechanism''s sufficiency
+    is invariant to ligand-expression stratification).
 
     '
-  cost_paid: 'Open-label design introduces performance bias in assessor-dependent endpoints; delayed response
-    kinetics mean early transient metrics do not separate, risking premature trial termination if powered
-    on the wrong endpoint; benefit is absent in populations lacking the target pathway''s cellular machinery;
-    early stopping at interim analysis leaves long-term tail estimates imprecise.
+  cost_paid: 'Open-label design introduces performance bias in assessor-dependent
+    endpoints; delayed response kinetics mean early transient metrics do not separate,
+    risking premature trial termination if powered on the wrong endpoint; benefit
+    is absent in populations lacking the target pathway''s cellular machinery; early
+    stopping at interim analysis leaves long-term tail estimates imprecise.
 
     '
   preconditions:
-  - The endogenous corrective mechanism must be present and capable of activation upon release from its
-    inhibitory brake
-  - The dominant upstream pathway must already be exhausted or failed, so that the comparator represents
-    the current best available option
-  - The durable long-term outcome endpoint must be measurable within a feasible trial duration
-  - The population must be enriched for prior failure of the dominant pathway to ensure clinical relevance
-    of the comparison
+  - The endogenous corrective mechanism must be present and capable of activation
+    upon release from its inhibitory brake
+  - The dominant upstream pathway must already be exhausted or failed, so that the
+    comparator represents the current best available option
+  - The durable long-term outcome endpoint must be measurable within a feasible trial
+    duration
+  - The population must be enriched for prior failure of the dominant pathway to ensure
+    clinical relevance of the comparison
   failure_modes:
-  - If the endogenous corrective mechanism is absent or downstream-blocked (e.g., effector cells depleted),
-    blocking the inhibitory signal has no effect
-  - If the trial is powered on the transient intermediate metric instead of the durable outcome, the delayed
-    benefit is missed and the intervention appears non-superior
-  - If concurrent immunosuppressive therapy is required, the released mechanism is immediately re-suppressed
-  - If the target pathway is not expressed or not relevant in the disease subtype, the intervention is
-    inert
+  - If the endogenous corrective mechanism is absent or downstream-blocked (e.g.,
+    effector cells depleted), blocking the inhibitory signal has no effect
+  - If the trial is powered on the transient intermediate metric instead of the durable
+    outcome, the delayed benefit is missed and the intervention appears non-superior
+  - If concurrent immunosuppressive therapy is required, the released mechanism is
+    immediately re-suppressed
+  - If the target pathway is not expressed or not relevant in the disease subtype,
+    the intervention is inert
 sources:
 - id: PMC-5719487
   title: Nivolumab versus Everolimus in Advanced Renal-Cell Carcinoma
@@ -193,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

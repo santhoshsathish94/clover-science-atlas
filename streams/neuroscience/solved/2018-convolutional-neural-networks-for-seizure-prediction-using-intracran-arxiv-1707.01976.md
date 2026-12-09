@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1707.01976
 kind: solved_problem
-title: Convolutional neural networks for seizure prediction using intracranial and scalp electroencephalogram
+title: Convolutional neural networks for seizure prediction using intracranial and
+  scalp electroencephalogram
 year: 2018
 streams:
 - neuroscience
@@ -12,140 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 81b71705a30216890eb09c12a5b009fcbd93ea063790c869b6359a8223735105
-one_sentence_insight: A standard 2-D CNN fed with STFT spectrograms of raw EEG automatically learns discriminative
-  seizure-prediction features, eliminating per-patient handcrafted feature engineering.
-the_trick: Converting 30-second EEG windows into 2-D STFT matrices (time × frequency) lets convolutional
-  filters simultaneously capture joint time-frequency dynamics across channels, so the network learns
-  its own features instead of relying on expert-crafted ones. A k-of-n post-processing rule (k=8, n=10)
-  then suppresses isolated false alarms by requiring sustained positive predictions before raising an
-  alert.
-counterfactual: Without the STFT-to-image conversion and automatic feature extraction, the system would
-  require per-patient optimization of 44+ features and 91 classifiers, making it infeasible to generalize
-  across patients or datasets. Each new patient would demand a bespoke feature-engineering pipeline with
-  no guarantee the optimal combination transfers.
+one_sentence_insight: A standard 2-D CNN fed with STFT spectrograms of raw EEG automatically
+  learns discriminative seizure-prediction features, eliminating per-patient handcrafted
+  feature engineering.
+the_trick: Converting 30-second EEG windows into 2-D STFT matrices (time × frequency)
+  lets convolutional filters simultaneously capture joint time-frequency dynamics
+  across channels, so the network learns its own features instead of relying on expert-crafted
+  ones. A k-of-n post-processing rule (k=8, n=10) then suppresses isolated false alarms
+  by requiring sustained positive predictions before raising an alert.
+counterfactual: Without the STFT-to-image conversion and automatic feature extraction,
+  the system would require per-patient optimization of 44+ features and 91 classifiers,
+  making it infeasible to generalize across patients or datasets. Each new patient
+  would demand a bespoke feature-engineering pipeline with no guarantee the optimal
+  combination transfers.
 enabling_conditions:
-- STFT spectrogram representation converts raw EEG into a 2-D image-like matrix suitable for standard
-  CNN convolutional filters
-- Multi-channel 3-D convolution kernels (n × 5 × 5) capture spatial channel relationships alongside temporal-frequency
-  dynamics
-- Subject-specific sliding-window step S balances interictal-to-preictal class ratios up to 15.9:1 during
-  training
-- k-of-n post-processing rule (k=8, n=10) suppresses isolated false alarms without complex Kalman filtering
-- Leave-one-out cross-validation protocol enables honest per-patient evaluation without data leakage
+- STFT spectrogram representation converts raw EEG into a 2-D image-like matrix suitable
+  for standard CNN convolutional filters
+- Multi-channel 3-D convolution kernels (n × 5 × 5) capture spatial channel relationships
+  alongside temporal-frequency dynamics
+- Subject-specific sliding-window step S balances interictal-to-preictal class ratios
+  up to 15.9:1 during training
+- k-of-n post-processing rule (k=8, n=10) suppresses isolated false alarms without
+  complex Kalman filtering
+- Leave-one-out cross-validation protocol enables honest per-patient evaluation without
+  data leakage
 problem_structure:
-  objects: Multichannel EEG time-series (intracranial or scalp), segmented into 30-second windows and
-    represented as 2-D STFT spectrograms with time and frequency axes.
-  unknown: A binary map from each EEG window to preictal or interictal state, plus a derived alarm signal
-    indicating imminent seizure onset within a 30-minute prediction horizon.
-  constraints: Severe class imbalance (interictal-to-preictal ratio up to 15.9:1); power line noise at
-    50 or 60 Hz must be excluded; scalp EEG contains substantially more noise than intracranial EEG; maximum
-    recording duration per patient is approximately 3 days.
-  objective: Maximize seizure sensitivity while minimizing false prediction rate per hour, using a single
-    uniform pipeline across all patients and EEG modalities without per-patient tuning.
-  regime: Small-sample, per-patient regime with typically fewer than 10 seizures per patient, evaluated
-    via leave-one-out cross-validation across heterogeneous datasets (Freiburg iEEG, CHB-MIT sEEG, Kaggle
-    iEEG).
-  invariants: The same CNN architecture, preprocessing pipeline, and hyperparameters are applied uniformly
-    across all patients and datasets; only the sliding-window step S is adjusted per subject for class
-    balancing.
+  objects: Multichannel EEG time-series (intracranial or scalp), segmented into 30-second
+    windows and represented as 2-D STFT spectrograms with time and frequency axes.
+  unknown: A binary map from each EEG window to preictal or interictal state, plus
+    a derived alarm signal indicating imminent seizure onset within a 30-minute prediction
+    horizon.
+  constraints: Severe class imbalance (interictal-to-preictal ratio up to 15.9:1);
+    power line noise at 50 or 60 Hz must be excluded; scalp EEG contains substantially
+    more noise than intracranial EEG; maximum recording duration per patient is approximately
+    3 days.
+  objective: Maximize seizure sensitivity while minimizing false prediction rate per
+    hour, using a single uniform pipeline across all patients and EEG modalities without
+    per-patient tuning.
+  regime: Small-sample, per-patient regime with typically fewer than 10 seizures per
+    patient, evaluated via leave-one-out cross-validation across heterogeneous datasets
+    (Freiburg iEEG, CHB-MIT sEEG, Kaggle iEEG).
+  invariants: The same CNN architecture, preprocessing pipeline, and hyperparameters
+    are applied uniformly across all patients and datasets; only the sliding-window
+    step S is adjusted per subject for class balancing.
 failed_attempts:
-- approach: Handcrafted spectral power features with SVM classifiers optimized per patient
+- approach: Handcrafted spectral power features with SVM classifiers optimized per
+    patient
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Each patient required careful optimization of feature sets, classifiers, and hyperparameters;
-    one method used 44 features and 91 cost-sensitive linear SVM classifiers to search for optimal combinations
-    per patient, making the approach impractical for generalization to new patients.
+  why_it_failed: Each patient required careful optimization of feature sets, classifiers,
+    and hyperparameters; one method used 44 features and 91 cost-sensitive linear
+    SVM classifiers to search for optimal combinations per patient, making the approach
+    impractical for generalization to new patients.
   span: s:007
-- approach: Multi-method feature extraction combining 6 different feature extraction methods and 3 machine
-    learning algorithms
+- approach: Multi-method feature extraction combining 6 different feature extraction
+    methods and 3 machine learning algorithms
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Methods claiming 100% sensitivity relied on 6 different feature extraction methods and
-    3 machine learning algorithms, creating an explosion of hyperparameter combinations that could not
-    be reliably tuned for new patients arriving unpredictably in clinical settings.
+  why_it_failed: Methods claiming 100% sensitivity relied on 6 different feature extraction
+    methods and 3 machine learning algorithms, creating an explosion of hyperparameter
+    combinations that could not be reliably tuned for new patients arriving unpredictably
+    in clinical settings.
   span: s:007
-- approach: Wavelet energy and fuzzy rule-based feature engineering with per-patient optimization
+- approach: Wavelet energy and fuzzy rule-based feature engineering with per-patient
+    optimization
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Different patients required different features, different classifiers, and different
-    hyperparameters, meaning no single feature engineering pipeline could generalize; the optimal feature
-    combination for one patient provided no guarantee of working for another or even for future data from
-    the same patient.
+  why_it_failed: Different patients required different features, different classifiers,
+    and different hyperparameters, meaning no single feature engineering pipeline
+    could generalize; the optimal feature combination for one patient provided no
+    guarantee of working for another or even for future data from the same patient.
   span: s:007
 - approach: Multi-resolution N-gram and correlation dimension features with SVM
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Handcrafted features such as correlation dimension, Lyapunov exponents, and multi-resolution
-    N-grams captured only narrow aspects of the EEG signal, and achieving good sensitivity and low false
-    prediction rate required careful per-patient tuning that could not transfer across patients or datasets.
+  why_it_failed: Handcrafted features such as correlation dimension, Lyapunov exponents,
+    and multi-resolution N-grams captured only narrow aspects of the EEG signal, and
+    achieving good sensitivity and low false prediction rate required careful per-patient
+    tuning that could not transfer across patients or datasets.
   span: s:003
 operator_interface:
   requires:
-  - Raw sequential signal convertible to a 2-D time-frequency matrix via a sliding-window spectral transform
+  - Raw sequential signal convertible to a 2-D time-frequency matrix via a sliding-window
+    spectral transform
   - Labeled temporal segments with known class boundaries (pre-event vs. baseline)
   - Class-imbalance ratio quantifiable to set per-instance oversampling step size
   produces:
-  - Per-window binary classification with automatically learned hierarchical spatiotemporal features
-  - Post-processed alarm stream with suppressed isolated false positives via k-of-n temporal consensus
+  - Per-window binary classification with automatically learned hierarchical spatiotemporal
+    features
+  - Post-processed alarm stream with suppressed isolated false positives via k-of-n
+    temporal consensus
   conflicts_with:
-  - Regimes where the discriminative signal is non-stationary over the recording duration (requires recalibration)
+  - Regimes where the discriminative signal is non-stationary over the recording duration
+    (requires recalibration)
   - Tasks requiring per-instance feature interpretability or explicit feature attribution
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: learned_representation_replacement
-  abstract_form: 'A sliding-window spectral transform maps a 1-D sequential signal into a 2-D time-frequency
-    matrix, enabling a hierarchical convolutional network to automatically learn discriminative features
-    that replace per-instance handcrafted feature engineering, followed by a k-of-n temporal consensus
-    rule that suppresses isolated false positives.
+  abstract_form: 'A sliding-window spectral transform maps a 1-D sequential signal
+    into a 2-D time-frequency matrix, enabling a hierarchical convolutional network
+    to automatically learn discriminative features that replace per-instance handcrafted
+    feature engineering, followed by a k-of-n temporal consensus rule that suppresses
+    isolated false positives.
 
     '
-  before_state: 'A 1-D sequential signal with a binary classification task where the optimal feature extraction
-    pipeline is instance-dependent, requiring per-instance optimization of feature sets and classifier
-    hyperparameters to achieve acceptable sensitivity and false-positive rates.
+  before_state: 'A 1-D sequential signal with a binary classification task where the
+    optimal feature extraction pipeline is instance-dependent, requiring per-instance
+    optimization of feature sets and classifier hyperparameters to achieve acceptable
+    sensitivity and false-positive rates.
 
     '
-  obstacle: 'No single handcrafted feature engineering pipeline generalizes across instances; each instance
-    demands different features, different classifiers, and different hyperparameters, making a unified
-    automated pipeline infeasible.
+  obstacle: 'No single handcrafted feature engineering pipeline generalizes across
+    instances; each instance demands different features, different classifiers, and
+    different hyperparameters, making a unified automated pipeline infeasible.
 
     '
-  transformation: '(1) Apply a sliding-window spectral transform to convert each fixed-length 1-D signal
-    segment into a 2-D time-frequency matrix (dimension-preserving in information content, changing the
-    representational geometry). (2) Feed the 2-D matrices into a multi-block convolutional network with
-    batch normalization, ReLU activations, max pooling, and dropout to learn hierarchical features automatically.
-    (3) Apply a k-of-n majority-vote temporal consensus rule over consecutive per-window predictions to
-    suppress isolated false alarms while preserving sustained true detections.
+  transformation: '(1) Apply a sliding-window spectral transform to convert each fixed-length
+    1-D signal segment into a 2-D time-frequency matrix (dimension-preserving in information
+    content, changing the representational geometry). (2) Feed the 2-D matrices into
+    a multi-block convolutional network with batch normalization, ReLU activations,
+    max pooling, and dropout to learn hierarchical features automatically. (3) Apply
+    a k-of-n majority-vote temporal consensus rule over consecutive per-window predictions
+    to suppress isolated false alarms while preserving sustained true detections.
 
     '
-  invariant_exploited: 'Local stationarity of the signal within short windows: joint time-frequency patterns
-    that discriminate the target class are captured by local convolutional filters, and the temporal persistence
-    of true events (vs. sporadic noise) allows a k-of-n consensus threshold to separate sustained signals
-    from isolated false positives.
+  invariant_exploited: 'Local stationarity of the signal within short windows: joint
+    time-frequency patterns that discriminate the target class are captured by local
+    convolutional filters, and the temporal persistence of true events (vs. sporadic
+    noise) allows a k-of-n consensus threshold to separate sustained signals from
+    isolated false positives.
 
     '
-  cost_paid: 'Spectral leakage and time-frequency resolution trade-off inherent to the sliding-window
-    spectral transform; computational cost of training a multi-block convolutional network; latency of
-    n consecutive windows before the k-of-n rule can raise an alarm; sensitivity loss from requiring k-of-n
-    consensus rather than single-window detection.
+  cost_paid: 'Spectral leakage and time-frequency resolution trade-off inherent to
+    the sliding-window spectral transform; computational cost of training a multi-block
+    convolutional network; latency of n consecutive windows before the k-of-n rule
+    can raise an alarm; sensitivity loss from requiring k-of-n consensus rather than
+    single-window detection.
 
     '
   preconditions:
-  - Signal segments of fixed length can be converted to 2-D time-frequency matrices via a sliding-window
-    spectral transform
-  - The discriminative pre-event state persists over multiple consecutive windows (not sub-window transients)
+  - Signal segments of fixed length can be converted to 2-D time-frequency matrices
+    via a sliding-window spectral transform
+  - The discriminative pre-event state persists over multiple consecutive windows
+    (not sub-window transients)
   - Class imbalance ratio is quantifiable to set per-instance oversampling parameters
-  - Power-line or artifact frequency bands are known and can be excluded from the spectral representation
+  - Power-line or artifact frequency bands are known and can be excluded from the
+    spectral representation
   failure_modes:
-  - Discriminative signal characteristics drift over the recording duration, requiring recalibration of
-    the learned features
-  - Pre-event state is too brief (fewer than k consecutive windows) for the k-of-n consensus to trigger,
-    causing missed detections
-  - Recording duration is too short to capture periodic or circadian patterns that could improve prediction
-  - Spectral transform parameters (window size, frequency resolution) are poorly matched to the signal's
-    characteristic timescales
+  - Discriminative signal characteristics drift over the recording duration, requiring
+    recalibration of the learned features
+  - Pre-event state is too brief (fewer than k consecutive windows) for the k-of-n
+    consensus to trigger, causing missed detections
+  - Recording duration is too short to capture periodic or circadian patterns that
+    could improve prediction
+  - Spectral transform parameters (window size, frequency resolution) are poorly matched
+    to the signal's characteristic timescales
 sources:
 - id: ARXIV-1707.01976
-  title: Convolutional neural networks for seizure prediction using intracranial and scalp electroencephalogram
+  title: Convolutional neural networks for seizure prediction using intracranial and
+    scalp electroencephalogram
   url: https://doi.org/10.1016/j.neunet.2018.04.018
 solves:
 - P-convolutional-neural-networks-for-seizure-prediction-usi
@@ -189,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

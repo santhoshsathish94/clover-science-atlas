@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-0812.3910
 kind: solved_problem
-title: Fundamentally different strategies for transcriptional regulation are revealed by information-theoretical
-  analysis of binding motifs
+title: Fundamentally different strategies for transcriptional regulation are revealed
+  by information-theoretical analysis of binding motifs
 year: 2008
 streams:
 - biology-genetics
@@ -13,135 +13,152 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d4e633b09b4c0501e26a194b9076a3914f345fd0a74d3941d446aa62e96ba752
-one_sentence_insight: Bacterial transcription factors carry enough motif information to uniquely address
-  a single genomic site, while eukaryotic factors are information-poor and inevitably bind thousands of
-  spurious sites, forcing combinatorial regulation.
-the_trick: 'Compute each TF binding motif''s information content in bits via the Kullback-Leibler divergence
-  between its position-specific nucleotide frequencies and the genomic background, then compare that value
-  to the information-theoretic minimum log₂(N) needed to uniquely address a position in a genome of size
-  N. This reveals a stark quantitative divide: prokaryotic motifs nearly reach the addressing threshold
-  while eukaryotic motifs fall far short, making spurious binding an inevitable mathematical consequence
-  rather than experimental noise.'
-counterfactual: Without the information-theoretic framework, the widespread non-functional TF binding
-  observed in eukaryotic ChIP experiments would have been dismissed as measurement artifact or attributed
-  solely to chromatin and cofactor effects, rather than recognized as an unavoidable consequence of low-information
-  motifs operating in large genomes.
+one_sentence_insight: Bacterial transcription factors carry enough motif information
+  to uniquely address a single genomic site, while eukaryotic factors are information-poor
+  and inevitably bind thousands of spurious sites, forcing combinatorial regulation.
+the_trick: 'Compute each TF binding motif''s information content in bits via the Kullback-Leibler
+  divergence between its position-specific nucleotide frequencies and the genomic
+  background, then compare that value to the information-theoretic minimum log₂(N)
+  needed to uniquely address a position in a genome of size N. This reveals a stark
+  quantitative divide: prokaryotic motifs nearly reach the addressing threshold while
+  eukaryotic motifs fall far short, making spurious binding an inevitable mathematical
+  consequence rather than experimental noise.'
+counterfactual: Without the information-theoretic framework, the widespread non-functional
+  TF binding observed in eukaryotic ChIP experiments would have been dismissed as
+  measurement artifact or attributed solely to chromatin and cofactor effects, rather
+  than recognized as an unavoidable consequence of low-information motifs operating
+  in large genomes.
 enabling_conditions:
-- Position-specific nucleotide frequency matrices (PWMs) available for hundreds of TFs across multiple
-  kingdoms
+- Position-specific nucleotide frequency matrices (PWMs) available for hundreds of
+  TFs across multiple kingdoms
 - Known genome sizes and background nucleotide compositions for the organisms studied
-- Independence assumption between motif positions (i.i.d. background model) enabling application of Stein's
-  Lemma
-- Large-scale ChIP-chip/ChIP-seq datasets providing empirical validation of predicted spurious hit counts
+- Independence assumption between motif positions (i.i.d. background model) enabling
+  application of Stein's Lemma
+- Large-scale ChIP-chip/ChIP-seq datasets providing empirical validation of predicted
+  spurious hit counts
 problem_structure:
-  objects: Position-specific nucleotide frequency matrices (PWMs) of length L for transcription factor
-    binding motifs; genomic background nucleotide frequencies q(b); genome size N in base pairs.
-  unknown: The information content I (in bits) of each motif and the expected number of spurious genomic
-    matches h = N · 2^(−I), compared against the minimum addressing information I_min = log₂(N).
-  constraints: Motif positions are assumed independent (i.i.d. background); background nucleotide composition
-    is approximately uniform; the framework operates on the full accessible genome unless chromatin reduces
-    effective genome size.
-  objective: Determine whether motif information content is sufficient to uniquely address a single genomic
-    site, or whether it inevitably produces many spurious matches requiring combinatorial multi-site regulation.
-  regime: Genome sizes spanning ~5×10⁶ bp (bacteria) to ~10⁹ bp (multicellular eukaryotes); motif lengths
-    typically 6–20 bp; information content ranging from ~10 to ~31 bits.
-  invariants: The relationship h = N · 2^(−I) linking information content to expected spurious hits; the
-    fundamental gap I_min = log₂(N) that grows with genome size while motif information content remains
-    bounded by motif length and evolutionary constraints.
+  objects: Position-specific nucleotide frequency matrices (PWMs) of length L for
+    transcription factor binding motifs; genomic background nucleotide frequencies
+    q(b); genome size N in base pairs.
+  unknown: The information content I (in bits) of each motif and the expected number
+    of spurious genomic matches h = N · 2^(−I), compared against the minimum addressing
+    information I_min = log₂(N).
+  constraints: Motif positions are assumed independent (i.i.d. background); background
+    nucleotide composition is approximately uniform; the framework operates on the
+    full accessible genome unless chromatin reduces effective genome size.
+  objective: Determine whether motif information content is sufficient to uniquely
+    address a single genomic site, or whether it inevitably produces many spurious
+    matches requiring combinatorial multi-site regulation.
+  regime: Genome sizes spanning ~5×10⁶ bp (bacteria) to ~10⁹ bp (multicellular eukaryotes);
+    motif lengths typically 6–20 bp; information content ranging from ~10 to ~31 bits.
+  invariants: The relationship h = N · 2^(−I) linking information content to expected
+    spurious hits; the fundamental gap I_min = log₂(N) that grows with genome size
+    while motif information content remains bounded by motif length and evolutionary
+    constraints.
 failed_attempts:
-- approach: Attribution of widespread non-functional eukaryotic TF binding to experimental noise, chromatin
-    accessibility, or cofactor availability without a quantitative theoretical framework.
+- approach: Attribution of widespread non-functional eukaryotic TF binding to experimental
+    noise, chromatin accessibility, or cofactor availability without a quantitative
+    theoretical framework.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Researchers lacked a quantitative bridge connecting motif information content to genome-scale
-    statistics, so the massive discrepancy between bound sites and functional sites remained anecdotal
-    and was attributed to biological or technical confounders rather than recognized as an inevitable
-    consequence of low-information motifs in large genomes.
+  why_it_failed: Researchers lacked a quantitative bridge connecting motif information
+    content to genome-scale statistics, so the massive discrepancy between bound sites
+    and functional sites remained anecdotal and was attributed to biological or technical
+    confounders rather than recognized as an inevitable consequence of low-information
+    motifs in large genomes.
   span: s:003
-- approach: Assuming the bacterial paradigm of single-site TF-promoter binding holds universally in eukaryotes.
+- approach: Assuming the bacterial paradigm of single-site TF-promoter binding holds
+    universally in eukaryotes.
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The bacterial model implicitly assumed motifs carry enough information to uniquely address
-    one site, but eukaryotic motifs average only 12.1 bits against a minimum of ~30 bits needed, producing
-    thousands of spurious matches per genome—a combinatorial blowup that makes single-site regulation
-    impossible.
+  why_it_failed: The bacterial model implicitly assumed motifs carry enough information
+    to uniquely address one site, but eukaryotic motifs average only 12.1 bits against
+    a minimum of ~30 bits needed, producing thousands of spurious matches per genome—a
+    combinatorial blowup that makes single-site regulation impossible.
   span: s:002
 operator_interface:
   requires:
-  - A position-specific frequency matrix (or equivalent probabilistic profile) for each recognition element
+  - A position-specific frequency matrix (or equivalent probabilistic profile) for
+    each recognition element
   - A known background composition distribution over the symbol alphabet
   - A known target-space size N (e.g., genome length or search-space cardinality)
   - Independence assumption across positions in the recognition profile (or near-independence)
   produces:
   - A scalar information content I in bits per recognition element
   - A predicted expected number of spurious matches h = N · 2^(−I) in the target space
-  - A binary addressing-capacity verdict (I ≥ log₂ N ⇒ unique addressing possible; I < log₂ N ⇒ combinatorial/multi-site
-    strategy required)
+  - A binary addressing-capacity verdict (I ≥ log₂ N ⇒ unique addressing possible;
+    I < log₂ N ⇒ combinatorial/multi-site strategy required)
   conflicts_with:
-  - Positions within the recognition profile are strongly correlated (violates i.i.d. assumption underlying
-    the false-match bound)
-  - Background symbol distribution is non-stationary or position-dependent (violates uniform background
-    assumption)
-  - The effective search space is dramatically smaller than N due to structural or accessibility constraints
-    not captured by raw size
+  - Positions within the recognition profile are strongly correlated (violates i.i.d.
+    assumption underlying the false-match bound)
+  - Background symbol distribution is non-stationary or position-dependent (violates
+    uniform background assumption)
+  - The effective search space is dramatically smaller than N due to structural or
+    accessibility constraints not captured by raw size
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Quantify the information content of a probabilistic recognition profile via KL-divergence
-    from background, then compare it to the logarithm of the search-space size to determine whether unique
-    addressing is information-theoretically feasible or whether combinatorial multi-element strategies
-    are necessary.
+  abstract_form: 'Quantify the information content of a probabilistic recognition
+    profile via KL-divergence from background, then compare it to the logarithm of
+    the search-space size to determine whether unique addressing is information-theoretically
+    feasible or whether combinatorial multi-element strategies are necessary.
 
     '
-  before_state: 'A set of probabilistic recognition profiles (position-specific frequency matrices) defined
-    over a fixed alphabet, alongside a large discrete search space of size N, with no quantitative link
-    between profile specificity and expected match multiplicity.
+  before_state: 'A set of probabilistic recognition profiles (position-specific frequency
+    matrices) defined over a fixed alphabet, alongside a large discrete search space
+    of size N, with no quantitative link between profile specificity and expected
+    match multiplicity.
 
     '
-  obstacle: 'The information content of each profile is insufficient to uniquely address a single position
-    in the search space (I < log₂ N), producing an exponentially large number of spurious matches that
-    cannot be dismissed as noise but are an inevitable consequence of low-specificity recognition in a
-    large space.
+  obstacle: 'The information content of each profile is insufficient to uniquely address
+    a single position in the search space (I < log₂ N), producing an exponentially
+    large number of spurious matches that cannot be dismissed as noise but are an
+    inevitable consequence of low-specificity recognition in a large space.
 
     '
-  transformation: 'For each profile, compute I = Σᵢ Σ_b pᵢ(b) log₂[pᵢ(b)/q(b)] (KL-divergence summed over
-    positions). Compare I to I_min = log₂(N). Apply Stein''s Lemma to bound the false-match probability
-    below by 2^(−I), yielding expected spurious hits h = N · 2^(−I). Classify each profile as addressing-capable
-    (I ≥ I_min) or combinatorially-dependent (I < I_min).
+  transformation: 'For each profile, compute I = Σᵢ Σ_b pᵢ(b) log₂[pᵢ(b)/q(b)] (KL-divergence
+    summed over positions). Compare I to I_min = log₂(N). Apply Stein''s Lemma to
+    bound the false-match probability below by 2^(−I), yielding expected spurious
+    hits h = N · 2^(−I). Classify each profile as addressing-capable (I ≥ I_min) or
+    combinatorially-dependent (I < I_min).
 
     '
-  invariant_exploited: 'The fundamental tradeoff between information content and false-positive rate in
-    hypothesis testing (Stein''s Lemma / channel coding duality): the probability of a false match is
-    lower-bounded by 2^(−I), making the information content of a recognition profile a hard information-theoretic
-    limit on addressing precision regardless of the recognition mechanism.
+  invariant_exploited: 'The fundamental tradeoff between information content and false-positive
+    rate in hypothesis testing (Stein''s Lemma / channel coding duality): the probability
+    of a false match is lower-bounded by 2^(−I), making the information content of
+    a recognition profile a hard information-theoretic limit on addressing precision
+    regardless of the recognition mechanism.
 
     '
-  cost_paid: 'Requires the i.i.d. independence assumption across positions in the recognition profile;
-    ignores higher-order structural correlations (e.g., dinucleotide biases, cooperative binding, chromatin
-    accessibility) that can dramatically reduce the effective search space below N, making the bound conservative.
+  cost_paid: 'Requires the i.i.d. independence assumption across positions in the
+    recognition profile; ignores higher-order structural correlations (e.g., dinucleotide
+    biases, cooperative binding, chromatin accessibility) that can dramatically reduce
+    the effective search space below N, making the bound conservative.
 
     '
   preconditions:
-  - Position-specific frequency matrix is available or estimable for each recognition element
-  - Background symbol distribution q(b) is known and approximately stationary across the search space
-  - Positions within the recognition profile are approximately independent (or correlations are weak enough
-    not to invalidate the bound)
-  - Search-space size N is known and the space is approximately uniform (no large-scale compositional
-    heterogeneity)
+  - Position-specific frequency matrix is available or estimable for each recognition
+    element
+  - Background symbol distribution q(b) is known and approximately stationary across
+    the search space
+  - Positions within the recognition profile are approximately independent (or correlations
+    are weak enough not to invalidate the bound)
+  - Search-space size N is known and the space is approximately uniform (no large-scale
+    compositional heterogeneity)
   failure_modes:
-  - Strong inter-position correlations within the profile violate the i.i.d. assumption, causing the Stein's
-    Lemma bound to misestimate the false-match rate
-  - Non-uniform background composition (e.g., strong local biases) invalidates the global q(b) assumption
-    and distorts the information content calculation
-  - The framework is purely statistical and says nothing about which specific spurious matches are realized
-    in practice, since physical accessibility, concentration, and cofactor availability modulate actual
-    occupancy
-  - When structural constraints reduce the effective search space far below N, the predicted spurious-hit
-    count overestimates the true number, potentially misclassifying a combinatorial regime as addressing-capable
-    or vice versa
+  - Strong inter-position correlations within the profile violate the i.i.d. assumption,
+    causing the Stein's Lemma bound to misestimate the false-match rate
+  - Non-uniform background composition (e.g., strong local biases) invalidates the
+    global q(b) assumption and distorts the information content calculation
+  - The framework is purely statistical and says nothing about which specific spurious
+    matches are realized in practice, since physical accessibility, concentration,
+    and cofactor availability modulate actual occupancy
+  - When structural constraints reduce the effective search space far below N, the
+    predicted spurious-hit count overestimates the true number, potentially misclassifying
+    a combinatorial regime as addressing-capable or vice versa
 sources:
 - id: ARXIV-0812.3910
-  title: Fundamentally different strategies for transcriptional regulation are revealed by information-theoretical
-    analysis of binding motifs
+  title: Fundamentally different strategies for transcriptional regulation are revealed
+    by information-theoretical analysis of binding motifs
   url: https://arxiv.org/abs/0812.3910
 solves:
 - P-fundamentally-different-strategies-for-transcriptional-r
@@ -183,6 +200,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

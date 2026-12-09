@@ -12,137 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5a3b5ec3e2cdc662decd1e087dc4d49a899f12bbcbc9ec0629fe1afa73038409
-one_sentence_insight: SUNDIALS unifies nonlinear and ODE/DAE solvers under a single modular C architecture
-  where a shared NVECTOR abstraction lets any solver plug into any linear solver or parallel platform
-  without rewriting integrator logic.
-the_trick: The architecture separates the core integrator from linear solver modules and vector kernels
-  through a generic NVECTOR interface, so any vector implementation — serial, parallel, or user-defined
-  — plugs into any solver via a common operation set. This means adding a new linear solver or parallel
-  platform requires only implementing the interface contract, never touching the integrator core.
-counterfactual: Without the modular NVECTOR and linear-solver separation, each new linear solver or parallel
-  platform would demand duplicating and modifying the entire monolithic integrator, as was the case with
-  the earlier Fortran solvers VODE, VODPK, and DASPK. Parallelism would be essentially impossible without
-  a full rewrite because vector operations would remain tied to contiguous Fortran array conventions.
+one_sentence_insight: SUNDIALS unifies nonlinear and ODE/DAE solvers under a single
+  modular C architecture where a shared NVECTOR abstraction lets any solver plug into
+  any linear solver or parallel platform without rewriting integrator logic.
+the_trick: The architecture separates the core integrator from linear solver modules
+  and vector kernels through a generic NVECTOR interface, so any vector implementation
+  — serial, parallel, or user-defined — plugs into any solver via a common operation
+  set. This means adding a new linear solver or parallel platform requires only implementing
+  the interface contract, never touching the integrator core.
+counterfactual: Without the modular NVECTOR and linear-solver separation, each new
+  linear solver or parallel platform would demand duplicating and modifying the entire
+  monolithic integrator, as was the case with the earlier Fortran solvers VODE, VODPK,
+  and DASPK. Parallelism would be essentially impossible without a full rewrite because
+  vector operations would remain tied to contiguous Fortran array conventions.
 enabling_conditions:
-- A machine-independent NVECTOR abstraction with a well-defined operation set (kernels for linear sums,
-  dot products, norms) that decouples all solver logic from memory layout.
-- A clean interface contract between the core integrator and linear solver modules, allowing substitution
-  of dense, banded, diagonal, or Krylov solvers without integrator changes.
-- MPI-based parallel NVECTOR submodule with local/global vector lengths and communicator in the machine
-  environment structure, enabling distributed execution.
-- Cross-language Fortran/C interface routines for backward compatibility with legacy applications.
+- A machine-independent NVECTOR abstraction with a well-defined operation set (kernels
+  for linear sums, dot products, norms) that decouples all solver logic from memory
+  layout.
+- A clean interface contract between the core integrator and linear solver modules,
+  allowing substitution of dense, banded, diagonal, or Krylov solvers without integrator
+  changes.
+- MPI-based parallel NVECTOR submodule with local/global vector lengths and communicator
+  in the machine environment structure, enabling distributed execution.
+- Cross-language Fortran/C interface routines for backward compatibility with legacy
+  applications.
 problem_structure:
-  objects: Systems of nonlinear algebraic equations F(u) = 0, ordinary differential equations du/dt =
-    f(t,u), and differential-algebraic equations, together with their Jacobian matrices, preconditioners,
-    and solution vectors represented through a generic NVECTOR type.
-  unknown: The solution vector u(t) for time-dependent problems or u for nonlinear/algebraic systems,
-    obtained by integrating or iterating with a chosen linear solver and preconditioner.
-  constraints: Vector operations must be expressible through the NVECTOR operation set; linear solver
-    modules must conform to the generic setup/solve interface; BBD preconditioner subdomains must have
-    user-supplied local evaluation and inter-processor communication routines; Krylov stopping tests must
-    satisfy a forcing-term criterion.
-  objective: Efficiently and reliably solve stiff and nonstiff ODE/DAE systems and large nonlinear systems
-    in serial or parallel, with modular extensibility to new linear solvers and platforms.
-  regime: Large-scale scientific computing where systems arise from discretized PDEs, spanning serial
-    to massively parallel regimes, with problem sizes ranging from small dense systems to domain-decomposed
-    PDE grids requiring iterative Krylov methods.
-  invariants: The NVECTOR operation set must faithfully represent all vector operations needed by integrators
-    and linear solvers; the BBD preconditioner maintains block-diagonal structure by construction (off-diagonal
-    coupling is ignored); the integrator core remains unchanged when linear solver modules are swapped.
+  objects: Systems of nonlinear algebraic equations F(u) = 0, ordinary differential
+    equations du/dt = f(t,u), and differential-algebraic equations, together with
+    their Jacobian matrices, preconditioners, and solution vectors represented through
+    a generic NVECTOR type.
+  unknown: The solution vector u(t) for time-dependent problems or u for nonlinear/algebraic
+    systems, obtained by integrating or iterating with a chosen linear solver and
+    preconditioner.
+  constraints: Vector operations must be expressible through the NVECTOR operation
+    set; linear solver modules must conform to the generic setup/solve interface;
+    BBD preconditioner subdomains must have user-supplied local evaluation and inter-processor
+    communication routines; Krylov stopping tests must satisfy a forcing-term criterion.
+  objective: Efficiently and reliably solve stiff and nonstiff ODE/DAE systems and
+    large nonlinear systems in serial or parallel, with modular extensibility to new
+    linear solvers and platforms.
+  regime: Large-scale scientific computing where systems arise from discretized PDEs,
+    spanning serial to massively parallel regimes, with problem sizes ranging from
+    small dense systems to domain-decomposed PDE grids requiring iterative Krylov
+    methods.
+  invariants: The NVECTOR operation set must faithfully represent all vector operations
+    needed by integrators and linear solvers; the BBD preconditioner maintains block-diagonal
+    structure by construction (off-diagonal coupling is ignored); the integrator core
+    remains unchanged when linear solver modules are swapped.
 failed_attempts:
-- approach: Monolithic Fortran solvers (VODE, VODPK, NKSOL, DASPK) with tightly coupled linear algebra,
-    memory management, and integrator logic.
+- approach: Monolithic Fortran solvers (VODE, VODPK, NKSOL, DASPK) with tightly coupled
+    linear algebra, memory management, and integrator logic.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Memory allocation, linear solver logic, and integrator core were interwoven, making substitution
-    of any single component extremely difficult; adding a new linear solver meant modifying the integrator
-    itself.
+  why_it_failed: Memory allocation, linear solver logic, and integrator core were
+    interwoven, making substitution of any single component extremely difficult; adding
+    a new linear solver meant modifying the integrator itself.
   span: s:008
-- approach: Serial C rewrite (CVODE, 1994) porting VODE/VODPK to C for portability but without parallel
-    support.
+- approach: Serial C rewrite (CVODE, 1994) porting VODE/VODPK to C for portability
+    but without parallel support.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The C rewrite solved portability but initially only for serial use; parallelism required
-    yet another separate codebase (PVODE), because vector operations assumed contiguous memory layouts
-    tied to Fortran array conventions.
+  why_it_failed: The C rewrite solved portability but initially only for serial use;
+    parallelism required yet another separate codebase (PVODE), because vector operations
+    assumed contiguous memory layouts tied to Fortran array conventions.
   span: s:007
-- approach: Parallel extension PVODE (1998) as a separate parallel codebase built on top of CVODE.
+- approach: Parallel extension PVODE (1998) as a separate parallel codebase built
+    on top of CVODE.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: PVODE required a separate codebase from CVODE rather than sharing a unified architecture,
-    and preconditioning for large PDE-based problems required domain decomposition with ghost-cell communication
-    for which the old solvers had no clean interface.
+  why_it_failed: PVODE required a separate codebase from CVODE rather than sharing
+    a unified architecture, and preconditioning for large PDE-based problems required
+    domain decomposition with ghost-cell communication for which the old solvers had
+    no clean interface.
   span: s:007
 operator_interface:
   requires:
-  - A vector space equipped with a pluggable vector-operation abstraction (linear sums, dot products,
-    norms) decoupled from memory layout
-  - A linear or nonlinear system whose Jacobian or operator can be accessed via matrix-vector products
-    (exact or difference-quotient)
-  - A domain decomposition or block structure (optional, for preconditioner module) with defined inter-block
-    communication interface
+  - A vector space equipped with a pluggable vector-operation abstraction (linear
+    sums, dot products, norms) decoupled from memory layout
+  - A linear or nonlinear system whose Jacobian or operator can be accessed via matrix-vector
+    products (exact or difference-quotient)
+  - A domain decomposition or block structure (optional, for preconditioner module)
+    with defined inter-block communication interface
   produces:
-  - A composable solver stack where any vector implementation, linear solver, and integrator core can
-    be swapped independently through a shared interface
-  - Block-diagonal preconditioner P = diag(P_1, ..., P_M) enabling parallel subdomain solves with optional
-    inter-processor communication
+  - A composable solver stack where any vector implementation, linear solver, and
+    integrator core can be swapped independently through a shared interface
+  - Block-diagonal preconditioner P = diag(P_1, ..., P_M) enabling parallel subdomain
+    solves with optional inter-processor communication
   conflicts_with:
-  - Systems with extremely strong inter-block coupling where block-diagonal preconditioner ignores essential
-    cross-block dependencies
-  - Stiffness regimes requiring step sizes below numerical stability floor of the chosen integrator method
-  - Custom vector implementations that fail to implement all required kernels in the operation set
+  - Systems with extremely strong inter-block coupling where block-diagonal preconditioner
+    ignores essential cross-block dependencies
+  - Stiffness regimes requiring step sizes below numerical stability floor of the
+    chosen integrator method
+  - Custom vector implementations that fail to implement all required kernels in the
+    operation set
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A monolithic solver is decomposed into three composable layers — a machine-independent
-    vector abstraction, a pluggable linear-solver interface, and a core integrator — so that any combination
-    of vector layout, linear algebra backend, and integration strategy can be selected without modifying
-    the others.
+  abstract_form: 'A monolithic solver is decomposed into three composable layers —
+    a machine-independent vector abstraction, a pluggable linear-solver interface,
+    and a core integrator — so that any combination of vector layout, linear algebra
+    backend, and integration strategy can be selected without modifying the others.
 
     '
-  before_state: 'A tightly coupled solver where memory allocation, linear algebra, and integrator logic
-    are interwoven in a single codebase; adding a new linear solver, parallel platform, or data structure
-    requires rewriting the entire solver.
+  before_state: 'A tightly coupled solver where memory allocation, linear algebra,
+    and integrator logic are interwoven in a single codebase; adding a new linear
+    solver, parallel platform, or data structure requires rewriting the entire solver.
 
     '
-  obstacle: 'Architectural coupling: no clean boundary between vector operations, linear algebra, and
-    integrator core means every new capability (parallelism, new linear solver, exotic data structure)
-    demands duplicating and modifying the entire solver, making extensibility combinatorially expensive.
+  obstacle: 'Architectural coupling: no clean boundary between vector operations,
+    linear algebra, and integrator core means every new capability (parallelism, new
+    linear solver, exotic data structure) demands duplicating and modifying the entire
+    solver, making extensibility combinatorially expensive.
 
     '
-  transformation: 'Introduce a generic vector abstraction (NVECTOR) defining a machine-environment structure,
-    a data-independent vector type, and a fixed operation set (kernels for linear sums, dot products,
-    norms); separate linear solvers behind a generic setup/solve interface; provide a block-diagonal preconditioner
-    module P = diag(I_m − γ J_m) for domain-decomposed problems with user-supplied inter-block communication
+  transformation: 'Introduce a generic vector abstraction (NVECTOR) defining a machine-environment
+    structure, a data-independent vector type, and a fixed operation set (kernels
+    for linear sums, dot products, norms); separate linear solvers behind a generic
+    setup/solve interface; provide a block-diagonal preconditioner module P = diag(I_m
+    − γ J_m) for domain-decomposed problems with user-supplied inter-block communication
     and local evaluation routines.
 
     '
-  invariant_exploited: 'The algebraic independence of vector operations from memory layout: any implementation
-    satisfying the operation-set contract (linearity of sums, consistency of dot products and norms) is
-    interchangeable, enabling O(1) substitution cost per new backend rather than O(n) code duplication.
+  invariant_exploited: 'The algebraic independence of vector operations from memory
+    layout: any implementation satisfying the operation-set contract (linearity of
+    sums, consistency of dot products and norms) is interchangeable, enabling O(1)
+    substitution cost per new backend rather than O(n) code duplication.
 
     '
-  cost_paid: 'Indirection overhead from function-pointer dispatch through the vector operation set; difference-quotient
-    Jacobian approximation cost of (ml_dq + mu_dq + 2) function evaluations per subdomain; block-diagonal
-    preconditioner ignores inter-block coupling, trading preconditioner quality for parallelizability;
-    BBD bandwidth parameters trade setup cost against convergence speed.
+  cost_paid: 'Indirection overhead from function-pointer dispatch through the vector
+    operation set; difference-quotient Jacobian approximation cost of (ml_dq + mu_dq
+    + 2) function evaluations per subdomain; block-diagonal preconditioner ignores
+    inter-block coupling, trading preconditioner quality for parallelizability; BBD
+    bandwidth parameters trade setup cost against convergence speed.
 
     '
   preconditions:
-  - The problem's vector operations must be expressible through the fixed operation set (linear combinations,
-    inner products, norms)
-  - The Jacobian or system operator must be accessible via matrix-vector products, either analytically
-    or by finite differences
-  - For block-diagonal preconditioning, the domain must admit a decomposition into subdomains with manageable
-    inter-block communication
+  - The problem's vector operations must be expressible through the fixed operation
+    set (linear combinations, inner products, norms)
+  - The Jacobian or system operator must be accessible via matrix-vector products,
+    either analytically or by finite differences
+  - For block-diagonal preconditioning, the domain must admit a decomposition into
+    subdomains with manageable inter-block communication
   failure_modes:
-  - Custom vector implementation omits or misimplements a required kernel, causing silent numerical errors
-    or crashes
-  - Inter-block coupling is so strong that the block-diagonal preconditioner yields near-singular preconditioned
-    systems, stalling Krylov convergence
-  - Stiffness forces integrator step sizes below the stability floor, making the solver impractically
-    slow regardless of modular architecture
-  - Krylov forcing-term schedule η_k is poorly chosen relative to nonlinearity severity, causing Inexact
-    Newton divergence
+  - Custom vector implementation omits or misimplements a required kernel, causing
+    silent numerical errors or crashes
+  - Inter-block coupling is so strong that the block-diagonal preconditioner yields
+    near-singular preconditioned systems, stalling Krylov convergence
+  - Stiffness forces integrator step sizes below the stability floor, making the solver
+    impractically slow regardless of modular architecture
+  - Krylov forcing-term schedule η_k is poorly chosen relative to nonlinearity severity,
+    causing Inexact Newton divergence
 sources:
 - id: W2166751342
   title: 'SUNDIALS: Suite of nonlinear and differential/algebraic equation solvers'
@@ -186,6 +204,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

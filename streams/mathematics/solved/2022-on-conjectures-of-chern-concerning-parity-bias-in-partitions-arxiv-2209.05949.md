@@ -12,103 +12,118 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 63bcc21076acd8a5edb89a2fdd245c64ab99e8d4eb3ba8bb9e65ac64f711c94e
-one_sentence_insight: The coefficient of q^n in a certain q-series equals a signed sum of restricted partition
-  counts that is nonnegative because those counts are monotone in the part-set size.
-the_trick: 'Split the k-sum into odd and even terms: odd k contribute positively, while even k contribute
-  a difference of partition counts that is nonnegative by monotonicity of P_{s,m,k}(n) in k. This reduces
-  the entire nonnegativity question to the trivial observation that enlarging the allowed part set can
-  only add more partitions.'
-counterfactual: Without the combinatorial reinterpretation, one would need lengthy q-series analysis and
-  a separate combinatorial argument for the exceptional (a,b)=(1,2) case, leaving Chern's main theorem
-  without a uniform proof.
+one_sentence_insight: The coefficient of q^n in a certain q-series equals a signed
+  sum of restricted partition counts that is nonnegative because those counts are
+  monotone in the part-set size.
+the_trick: 'Split the k-sum into odd and even terms: odd k contribute positively,
+  while even k contribute a difference of partition counts that is nonnegative by
+  monotonicity of P_{s,m,k}(n) in k. This reduces the entire nonnegativity question
+  to the trivial observation that enlarging the allowed part set can only add more
+  partitions.'
+counterfactual: Without the combinatorial reinterpretation, one would need lengthy
+  q-series analysis and a separate combinatorial argument for the exceptional (a,b)=(1,2)
+  case, leaving Chern's main theorem without a uniform proof.
 enabling_conditions:
-- The numerator has the specific structure q^k(1-q^k), which produces a clean sign split by parity of
-  k.
-- The partition-count function P_{s,m,k}(n) is monotone increasing in k for fixed s, m, n, because enlarging
-  the allowed part set can only add more partitions.
+- The numerator has the specific structure q^k(1-q^k), which produces a clean sign
+  split by parity of k.
+- The partition-count function P_{s,m,k}(n) is monotone increasing in k for fixed
+  s, m, n, because enlarging the allowed part set can only add more partitions.
 problem_structure:
-  objects: Integer partitions of n with parts restricted to arithmetic progressions {s, s+m, ..., s+m(k-1)},
-    and formal q-series with coefficients counting such partitions.
-  unknown: Whether the coefficients of the double q-series arising from Chern's rearrangement are all
-    nonnegative, which would unify the proof of his main theorem.
-  constraints: Parameters s, m >= 1 and 1 <= a < b <= m are fixed; the series structure q^k(1-q^k)/(q^s;q^m)_k
-    must be preserved; the proof must hold for all n >= 0.
-  objective: Prove nonnegativity of every coefficient in the inner series, thereby establishing a uniform
-    proof of Chern's conjecture on parity bias in partition counts.
-  regime: All positive integers s, m, n; no asymptotic regime—this is an exact finite-coefficient statement
-    for formal power series.
-  invariants: 'Monotonicity of P_{s,m,k}(n) in k: adding a new allowed part never decreases the partition
-    count, since every partition using fewer parts is still valid.'
+  objects: Integer partitions of n with parts restricted to arithmetic progressions
+    {s, s+m, ..., s+m(k-1)}, and formal q-series with coefficients counting such partitions.
+  unknown: Whether the coefficients of the double q-series arising from Chern's rearrangement
+    are all nonnegative, which would unify the proof of his main theorem.
+  constraints: Parameters s, m >= 1 and 1 <= a < b <= m are fixed; the series structure
+    q^k(1-q^k)/(q^s;q^m)_k must be preserved; the proof must hold for all n >= 0.
+  objective: Prove nonnegativity of every coefficient in the inner series, thereby
+    establishing a uniform proof of Chern's conjecture on parity bias in partition
+    counts.
+  regime: All positive integers s, m, n; no asymptotic regime—this is an exact finite-coefficient
+    statement for formal power series.
+  invariants: 'Monotonicity of P_{s,m,k}(n) in k: adding a new allowed part never
+    decreases the partition count, since every partition using fewer parts is still
+    valid.'
 failed_attempts:
-- approach: Uniform q-series techniques from Chern's Section 2 applied to all (a,b) pairs
+- approach: Uniform q-series techniques from Chern's Section 2 applied to all (a,b)
+    pairs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The q-series approach that worked for all (a,b) except (1,2) could not be extended to
-    cover the exceptional case without first establishing nonnegativity of a specific double series, and
-    the analytic methods available were insufficient to prove that nonnegativity directly.
+  why_it_failed: The q-series approach that worked for all (a,b) except (1,2) could
+    not be extended to cover the exceptional case without first establishing nonnegativity
+    of a specific double series, and the analytic methods available were insufficient
+    to prove that nonnegativity directly.
   span: s:008
-- approach: Pure q-series identities to prove coefficient nonnegativity of the inner series
+- approach: Pure q-series identities to prove coefficient nonnegativity of the inner
+    series
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Even after rearranging the double sum into the inner series, proving coefficient nonnegativity
-    purely through q-series identities remained elusive because no direct combinatorial interpretation
-    of the inner series was known, making analytic methods the only available but insufficient tool.
+  why_it_failed: Even after rearranging the double sum into the inner series, proving
+    coefficient nonnegativity purely through q-series identities remained elusive
+    because no direct combinatorial interpretation of the inner series was known,
+    making analytic methods the only available but insufficient tool.
   span: s:011
 operator_interface:
   requires:
-  - A formal power series whose coefficients are expressible as a signed sum of monotone-indexed counting
-    functions
+  - A formal power series whose coefficients are expressible as a signed sum of monotone-indexed
+    counting functions
   - A numerator factor that admits a clean sign decomposition (e.g., parity split)
   - A monotonicity property in a discrete parameter of the underlying counting functions
   produces:
   - Guaranteed nonnegativity of all coefficients of the target series
   - A uniform proof eliminating case-specific analytic arguments
   conflicts_with:
-  - Numerator factors that do not produce a clean sign split (e.g., no parity or alternating structure)
+  - Numerator factors that do not produce a clean sign split (e.g., no parity or alternating
+    structure)
   - Counting functions that lack monotonicity in the relevant parameter
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a family of coefficient-nonnegativity problems to a single monotonicity property
-    of counting functions by reinterpreting a signed generating-function series as a parity-split difference
-    of monotonically increasing enumeration sequences.
+  abstract_form: 'Reduce a family of coefficient-nonnegativity problems to a single
+    monotonicity property of counting functions by reinterpreting a signed generating-function
+    series as a parity-split difference of monotonically increasing enumeration sequences.
 
     '
-  before_state: 'A formal power series with algebraically defined coefficients whose nonnegativity must
-    be established, where analytic (q-series) methods succeed only for a strict subset of parameter values
-    and fail for exceptional cases.
+  before_state: 'A formal power series with algebraically defined coefficients whose
+    nonnegativity must be established, where analytic (q-series) methods succeed only
+    for a strict subset of parameter values and fail for exceptional cases.
 
     '
-  obstacle: 'The coefficient expression involves a signed sum over a discrete index with no obvious sign
-    structure; analytic techniques cannot uniformly handle all parameter regimes, leaving an exceptional
-    case with no known proof.
+  obstacle: 'The coefficient expression involves a signed sum over a discrete index
+    with no obvious sign structure; analytic techniques cannot uniformly handle all
+    parameter regimes, leaving an exceptional case with no known proof.
 
     '
-  transformation: 'Reinterpret each coefficient as a signed sum of counting functions indexed by a discrete
-    parameter k; split the sum by parity of k; observe that odd-k terms are unconditionally positive while
-    even-k terms reduce to differences of a monotone function evaluated at consecutive indices, which
-    are nonnegative by monotonicity.
+  transformation: 'Reinterpret each coefficient as a signed sum of counting functions
+    indexed by a discrete parameter k; split the sum by parity of k; observe that
+    odd-k terms are unconditionally positive while even-k terms reduce to differences
+    of a monotone function evaluated at consecutive indices, which are nonnegative
+    by monotonicity.
 
     '
-  invariant_exploited: 'Monotonicity of a counting function under extension of its allowed domain (enlarging
-    a set of permitted elements can only increase the count), combined with the sign-alternation structure
-    of the numerator factor enabling a clean parity decomposition.
+  invariant_exploited: 'Monotonicity of a counting function under extension of its
+    allowed domain (enlarging a set of permitted elements can only increase the count),
+    combined with the sign-alternation structure of the numerator factor enabling
+    a clean parity decomposition.
 
     '
-  cost_paid: 'Requires the counting function to be explicitly identifiable from the series coefficients
-    and to satisfy a monotonicity property; the argument is combinatorial and does not extend to numerators
-    lacking a parity or sign-split structure.
+  cost_paid: 'Requires the counting function to be explicitly identifiable from the
+    series coefficients and to satisfy a monotonicity property; the argument is combinatorial
+    and does not extend to numerators lacking a parity or sign-split structure.
 
     '
   preconditions:
-  - The series coefficient must be expressible as a signed sum of counting functions over a discrete index
-  - The counting function must be monotone (non-decreasing) in the summation index for fixed target value
-  - The numerator must factor to produce a clean sign decomposition (e.g., alternating or parity-based)
+  - The series coefficient must be expressible as a signed sum of counting functions
+    over a discrete index
+  - The counting function must be monotone (non-decreasing) in the summation index
+    for fixed target value
+  - The numerator must factor to produce a clean sign decomposition (e.g., alternating
+    or parity-based)
   failure_modes:
-  - If the numerator does not admit a parity or sign-split decomposition, the monotonicity argument cannot
-    be applied
-  - If the counting function is not monotone in the relevant parameter, even-k terms may be negative
-  - The method is specific to structures where the signed sum decomposes into a monotone difference; more
-    general signed series require different combinatorial interpretations
+  - If the numerator does not admit a parity or sign-split decomposition, the monotonicity
+    argument cannot be applied
+  - If the counting function is not monotone in the relevant parameter, even-k terms
+    may be negative
+  - The method is specific to structures where the signed sum decomposes into a monotone
+    difference; more general signed series require different combinatorial interpretations
 sources:
 - id: ARXIV-2209.05949
   title: On conjectures of Chern concerning parity bias in partitions
@@ -153,6 +168,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

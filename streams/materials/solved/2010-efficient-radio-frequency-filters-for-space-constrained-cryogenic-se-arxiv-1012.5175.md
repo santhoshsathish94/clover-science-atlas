@@ -12,146 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: a8115d910a2873d8787321a8c15a0c55d1ee460b54b7641906db8b0ed0806aaf
-one_sentence_insight: Splitting RF filtering across three compact cascaded stages—absorbing tube, powder
-  coil, and discrete RC—achieves GHz-range attenuation inside a 3.5 mm tube that fits 30 lines in a tight
-  cryostat.
-the_trick: Rather than relying on a single bulky high-performance filter element, the design distributes
-  the filtering burden across three geometrically compact stages whose combined RLC response steepens
-  the low-frequency rolloff to −3 dB at 65 kHz while still providing competitive GHz attenuation. Each
-  stage exploits a different physical loss mechanism—magnetic and dielectric absorption in ECCOSORB, inductive
-  rolloff from a copper-powder coil, and a simple RC voltage divider—so their combined transfer function
-  covers a broader frequency range than any single stage alone.
-counterfactual: Without the staged approach, experimenters would be forced to choose between bulky Thermocoax
-  or powder filters that physically cannot accommodate 30 lines in the confined base-plate region of a
-  ³He cryostat, or accept unfiltered lines that inject enough room-temperature noise to completely mask
-  sub-μA superconducting switching currents.
+one_sentence_insight: Splitting RF filtering across three compact cascaded stages—absorbing
+  tube, powder coil, and discrete RC—achieves GHz-range attenuation inside a 3.5 mm
+  tube that fits 30 lines in a tight cryostat.
+the_trick: Rather than relying on a single bulky high-performance filter element,
+  the design distributes the filtering burden across three geometrically compact stages
+  whose combined RLC response steepens the low-frequency rolloff to −3 dB at 65 kHz
+  while still providing competitive GHz attenuation. Each stage exploits a different
+  physical loss mechanism—magnetic and dielectric absorption in ECCOSORB, inductive
+  rolloff from a copper-powder coil, and a simple RC voltage divider—so their combined
+  transfer function covers a broader frequency range than any single stage alone.
+counterfactual: Without the staged approach, experimenters would be forced to choose
+  between bulky Thermocoax or powder filters that physically cannot accommodate 30
+  lines in the confined base-plate region of a ³He cryostat, or accept unfiltered
+  lines that inject enough room-temperature noise to completely mask sub-μA superconducting
+  switching currents.
 enabling_conditions:
-- ECCOSORB CRS 117 must be injectable as a liquid and solidify in situ inside a 3.5 mm tube, enabling
-  conformal microwave absorption without bulky external housing.
-- Constantan wire provides high series resistance (~80 Ω per pair) intrinsically, eliminating the need
-  for a separate resistive element in the first stage.
-- Copper powder mixed into Stycast epoxy forms a compact embedded inductor (~10 μH) that adds inductive
-  rolloff without requiring a discrete bulky coil form.
-- Discrete SMD RC components (511 Ω, 2.7 nF) must remain stable and predictable at cryogenic temperatures
-  (pre-tested at 300 mK).
-- The three stages must be physically stackable within the radial and axial space budget of a ³He cryostat
-  base plate for 30 simultaneous lines.
+- ECCOSORB CRS 117 must be injectable as a liquid and solidify in situ inside a 3.5
+  mm tube, enabling conformal microwave absorption without bulky external housing.
+- Constantan wire provides high series resistance (~80 Ω per pair) intrinsically,
+  eliminating the need for a separate resistive element in the first stage.
+- Copper powder mixed into Stycast epoxy forms a compact embedded inductor (~10 μH)
+  that adds inductive rolloff without requiring a discrete bulky coil form.
+- Discrete SMD RC components (511 Ω, 2.7 nF) must remain stable and predictable at
+  cryogenic temperatures (pre-tested at 300 mK).
+- The three stages must be physically stackable within the radial and axial space
+  budget of a ³He cryostat base plate for 30 simultaneous lines.
 problem_structure:
-  objects: 30 identical multi-stage passive electrical networks (each a cascade of a lossy twisted-pair
-    transmission line, an embedded inductor, and a discrete RC low-pass filter) fabricated inside 3.5
-    mm outer-diameter Cu/Ni tubes, connecting room-temperature electronics to a sub-micronewton superconducting
-    device at ~300 mK.
-  unknown: The combined frequency-dependent transfer function |V_out/V_in|(f) across DC to GHz, and whether
-    the resulting noise floor at the sample is low enough to resolve switching currents below 1 μA.
-  constraints: All 30 filter channels must fit within the confined base-plate volume of a ³He cryostat;
-    each channel outer diameter ≤ 3.5 mm; components must remain electrically stable at 300 mK; attenuation
-    must span from ~65 kHz (−3 dB point) through the GHz range.
-  objective: Maximize RF noise attenuation across the full frequency spectrum (kHz to GHz) subject to
-    a hard geometric volume constraint per channel, such that the superconducting critical current of
-    the device is resolvable.
-  regime: Cryogenic (300 mK to 1 K), multi-channel (30 lines), space-constrained ³He refrigerator; signal
-    currents below 1 μA; frequencies spanning 65 kHz to several GHz.
-  invariants: Each of the 30 channels is electrically identical and independently characterized; the lumped
-    RLC model (R₁–C₁–L–R₂–C₂) is topology-invariant across channels; ECCOSORB filling fraction and wire
-    twist geometry are held constant across all 30 tubes.
+  objects: 30 identical multi-stage passive electrical networks (each a cascade of
+    a lossy twisted-pair transmission line, an embedded inductor, and a discrete RC
+    low-pass filter) fabricated inside 3.5 mm outer-diameter Cu/Ni tubes, connecting
+    room-temperature electronics to a sub-micronewton superconducting device at ~300
+    mK.
+  unknown: The combined frequency-dependent transfer function |V_out/V_in|(f) across
+    DC to GHz, and whether the resulting noise floor at the sample is low enough to
+    resolve switching currents below 1 μA.
+  constraints: All 30 filter channels must fit within the confined base-plate volume
+    of a ³He cryostat; each channel outer diameter ≤ 3.5 mm; components must remain
+    electrically stable at 300 mK; attenuation must span from ~65 kHz (−3 dB point)
+    through the GHz range.
+  objective: Maximize RF noise attenuation across the full frequency spectrum (kHz
+    to GHz) subject to a hard geometric volume constraint per channel, such that the
+    superconducting critical current of the device is resolvable.
+  regime: Cryogenic (300 mK to 1 K), multi-channel (30 lines), space-constrained ³He
+    refrigerator; signal currents below 1 μA; frequencies spanning 65 kHz to several
+    GHz.
+  invariants: Each of the 30 channels is electrically identical and independently
+    characterized; the lumped RLC model (R₁–C₁–L–R₂–C₂) is topology-invariant across
+    channels; ECCOSORB filling fraction and wire twist geometry are held constant
+    across all 30 tubes.
 failed_attempts:
 - approach: Thermocoax filters
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Thermocoax cables achieve high attenuation but each cable occupies significant volume,
-    making it geometrically impractical to install 30 such cables in the confined region near the base
-    plate of a ³He refrigerator.
+  why_it_failed: Thermocoax cables achieve high attenuation but each cable occupies
+    significant volume, making it geometrically impractical to install 30 such cables
+    in the confined region near the base plate of a ³He refrigerator.
   span: s:004
 - approach: Distributed thin-film microwave filters
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Thin-film filters achieved high attenuation at specific frequencies but were relatively
-    bulky and could not be compactly packaged for multi-line installations in space-constrained cryogenic
-    systems.
+  why_it_failed: Thin-film filters achieved high attenuation at specific frequencies
+    but were relatively bulky and could not be compactly packaged for multi-line installations
+    in space-constrained cryogenic systems.
   span: s:004
 - approach: Powder filters with increased performance
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Existing powder filters, while effective, were still too bulky to accommodate 30 signal
-    lines within the limited physical space at the cryostat base plate.
+  why_it_failed: Existing powder filters, while effective, were still too bulky to
+    accommodate 30 signal lines within the limited physical space at the cryostat
+    base plate.
   span: s:004
 - approach: Unfiltered measurement lines
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without any filtering, room-temperature electronic noise propagated down the measurement
-    lines and completely masked the sub-μA superconducting switching current, making the superconducting
-    state unobservable.
+  why_it_failed: Without any filtering, room-temperature electronic noise propagated
+    down the measurement lines and completely masked the sub-μA superconducting switching
+    current, making the superconducting state unobservable.
   span: s:014
 operator_interface:
   requires:
-  - A multi-line signal bundle routed through a geometrically constrained environment where each line
-    carries a weak sub-threshold signal susceptible to out-of-band noise
-  - Access to a lossy absorbing material with known complex permeability/permittivity at the target frequency
+  - A multi-line signal bundle routed through a geometrically constrained environment
+    where each line carries a weak sub-threshold signal susceptible to out-of-band
+    noise
+  - Access to a lossy absorbing material with known complex permeability/permittivity
+    at the target frequency range
+  - Component values (R, C, L) that remain stable across the operating temperature
     range
-  - Component values (R, C, L) that remain stable across the operating temperature range
   produces:
-  - A cascaded low-pass transfer function with a combined −3 dB point orders of magnitude below the signal
-    bandwidth, achieving GHz-range attenuation within a compact form factor
-  - A validated lumped RLC equivalent-circuit model accurate below ~10 MHz for predicting and tuning the
-    low-frequency rolloff
+  - A cascaded low-pass transfer function with a combined −3 dB point orders of magnitude
+    below the signal bandwidth, achieving GHz-range attenuation within a compact form
+    factor
+  - A validated lumped RLC equivalent-circuit model accurate below ~10 MHz for predicting
+    and tuning the low-frequency rolloff
   conflicts_with:
-  - Signal bandwidths extending above the first-stage cutoff frequency (~2 MHz) without accepting the
-    designed attenuation
-  - Environments where the absorbing material's loss tangent degrades or solidifies incompletely at cryogenic
-    temperatures
+  - Signal bandwidths extending above the first-stage cutoff frequency (~2 MHz) without
+    accepting the designed attenuation
+  - Environments where the absorbing material's loss tangent degrades or solidifies
+    incompletely at cryogenic temperatures
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a single high-performance filtering task into a cascade of geometrically compact,
-    complementary stages—each operating at a different frequency scale—whose combined transfer function
-    achieves the target attenuation profile within a constrained physical footprint.
+  abstract_form: 'Decompose a single high-performance filtering task into a cascade
+    of geometrically compact, complementary stages—each operating at a different frequency
+    scale—whose combined transfer function achieves the target attenuation profile
+    within a constrained physical footprint.
 
     '
-  before_state: 'A multi-channel signal bundle must pass through a spatially constrained boundary between
-    a noisy, high-energy environment and a sensitive, low-energy environment, but each available high-performance
-    filtering element is too bulky to accommodate all channels simultaneously.
+  before_state: 'A multi-channel signal bundle must pass through a spatially constrained
+    boundary between a noisy, high-energy environment and a sensitive, low-energy
+    environment, but each available high-performance filtering element is too bulky
+    to accommodate all channels simultaneously.
 
     '
-  obstacle: 'Existing high-performance filtering elements deliver excellent attenuation but occupy too
-    much volume per channel, making it geometrically impossible to install enough of them to filter every
-    line in a space-constrained multi-line setup.
+  obstacle: 'Existing high-performance filtering elements deliver excellent attenuation
+    but occupy too much volume per channel, making it geometrically impossible to
+    install enough of them to filter every line in a space-constrained multi-line
+    setup.
 
     '
-  transformation: 'Partition the total required attenuation across N cascaded stages, each implementing
-    a complementary frequency-band suppression mechanism (lossy transmission-line absorption, embedded
-    inductance, discrete RC rolloff) with a compact geometry; then compose their transfer functions into
-    a single lumped RLC equivalent circuit whose combined −3 dB point and out-of-band rejection meet the
+  transformation: 'Partition the total required attenuation across N cascaded stages,
+    each implementing a complementary frequency-band suppression mechanism (lossy
+    transmission-line absorption, embedded inductance, discrete RC rolloff) with a
+    compact geometry; then compose their transfer functions into a single lumped RLC
+    equivalent circuit whose combined −3 dB point and out-of-band rejection meet the
     specification.
 
     '
-  invariant_exploited: 'Multiplicative composition of transfer functions: the overall attenuation is the
-    product of individual stage attenuations, so cascading stages with non-overlapping dominant frequency
-    ranges yields cumulative suppression without requiring any single stage to be simultaneously broadband
-    and high-performance.
+  invariant_exploited: 'Multiplicative composition of transfer functions: the overall
+    attenuation is the product of individual stage attenuations, so cascading stages
+    with non-overlapping dominant frequency ranges yields cumulative suppression without
+    requiring any single stage to be simultaneously broadband and high-performance.
 
     '
-  cost_paid: 'The lumped RLC model is valid only below ~10 MHz; above that, distributed transmission-line
-    and material-absorption effects dominate and are not captured by the circuit model. The parasitic
-    inter-wire capacitance C₁ carries ±1 nF uncertainty, making the exact −3 dB frequency approximate.
-    Each added stage introduces additional series resistance and potential signal degradation at the passband
-    edge.
+  cost_paid: 'The lumped RLC model is valid only below ~10 MHz; above that, distributed
+    transmission-line and material-absorption effects dominate and are not captured
+    by the circuit model. The parasitic inter-wire capacitance C₁ carries ±1 nF uncertainty,
+    making the exact −3 dB frequency approximate. Each added stage introduces additional
+    series resistance and potential signal degradation at the passband edge.
 
     '
   preconditions:
-  - The noise to be suppressed spans a broad frequency range (from DC to GHz) requiring complementary
-    stage coverage
-  - A lossy absorbing material is available whose electromagnetic properties are stable across the operating
-    temperature range
-  - The physical constraint is geometric (volume per line) rather than thermal or electrical
+  - The noise to be suppressed spans a broad frequency range (from DC to GHz) requiring
+    complementary stage coverage
+  - A lossy absorbing material is available whose electromagnetic properties are stable
+    across the operating temperature range
+  - The physical constraint is geometric (volume per line) rather than thermal or
+    electrical
   - Component values can be pre-characterized at the target operating temperature
   failure_modes:
-  - If the absorbing material fails to solidify or degrades at cryogenic temperatures, Stage 1 loses its
-    lossy transmission-line character and high-frequency attenuation collapses
-  - If the number of channels exceeds the packing density achievable with the chosen wire gauge and tube
-    diameter, the geometric constraint re-emerges unsolved
-  - If the signal bandwidth extends above the first-stage cutoff, the designed attenuation becomes signal
-    attenuation, corrupting the measurement
-  - If component values drift significantly at cryogenic temperatures (untested across all channels),
-    the −3 dB point and rolloff shape shift unpredictably
+  - If the absorbing material fails to solidify or degrades at cryogenic temperatures,
+    Stage 1 loses its lossy transmission-line character and high-frequency attenuation
+    collapses
+  - If the number of channels exceeds the packing density achievable with the chosen
+    wire gauge and tube diameter, the geometric constraint re-emerges unsolved
+  - If the signal bandwidth extends above the first-stage cutoff, the designed attenuation
+    becomes signal attenuation, corrupting the measurement
+  - If component values drift significantly at cryogenic temperatures (untested across
+    all channels), the −3 dB point and rolloff shape shift unpredictably
 sources:
 - id: ARXIV-1012.5175
   title: Efficient Radio Frequency filters for space constrained cryogenic set-ups
@@ -196,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

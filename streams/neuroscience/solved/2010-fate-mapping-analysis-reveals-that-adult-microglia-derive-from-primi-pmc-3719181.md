@@ -12,147 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b9c08106cf6de9dd3689c2b36d2cded68ca413198b497b9bff2c11e4de0309f9
-one_sentence_insight: Adult microglia are a self-maintaining population seeded exclusively by primitive
-  yolk-sac progenitors before embryonic day 8, not replenished by circulating blood monocytes.
-the_trick: The authors combined temporally gated Runx1-Cre-ER^MER lineage tracing—inducing recombination
-  at precisely timed embryonic windows (E7.25–E7.5 versus E8.5–E10.5)—with CSF-1R–deficient knockout mice
-  to permanently tag and track primitive versus definitive hematopoietic progenitors into adulthood. This
-  dual strategy of temporal resolution plus molecular signature (CSF-1R dependence) cleanly separated
-  the two hematopoietic origins and showed that only pre-E8.5 yolk-sac progenitors contribute to the adult
+one_sentence_insight: Adult microglia are a self-maintaining population seeded exclusively
+  by primitive yolk-sac progenitors before embryonic day 8, not replenished by circulating
+  blood monocytes.
+the_trick: The authors combined temporally gated Runx1-Cre-ER^MER lineage tracing—inducing
+  recombination at precisely timed embryonic windows (E7.25–E7.5 versus E8.5–E10.5)—with
+  CSF-1R–deficient knockout mice to permanently tag and track primitive versus definitive
+  hematopoietic progenitors into adulthood. This dual strategy of temporal resolution
+  plus molecular signature (CSF-1R dependence) cleanly separated the two hematopoietic
+  origins and showed that only pre-E8.5 yolk-sac progenitors contribute to the adult
   microglial pool.
-counterfactual: Without the inducible Cre system restricted to a narrow pre-E8.5 window, one could not
-  distinguish whether adult microglia self-renew from embryonic seeds or are continuously replaced by
-  postnatal blood-derived monocytes. The temporal gating is the sole tool that resolves the developmental
-  origin question.
+counterfactual: Without the inducible Cre system restricted to a narrow pre-E8.5 window,
+  one could not distinguish whether adult microglia self-renew from embryonic seeds
+  or are continuously replaced by postnatal blood-derived monocytes. The temporal
+  gating is the sole tool that resolves the developmental origin question.
 enabling_conditions:
-- Inducible Runx1-Cre-ER^MER system allowing tamoxifen-controlled recombination at precise embryonic timepoints
-  (E7.25–E10.5)
-- CSF-1R knockout (Csf1r^{-/-}) and Csf1^{op/op} mice providing a molecular signature distinguishing microglia
-  from circulating monocytes
-- Heartless Ncx1^{-/-} embryos to test whether blood circulation is required for myeloid brain infiltration
-- Congenic bone marrow transplantation and parabiosis to quantify donor chimerism in non-CNS tissues versus
-  microglia
+- Inducible Runx1-Cre-ER^MER system allowing tamoxifen-controlled recombination at
+  precise embryonic timepoints (E7.25–E10.5)
+- CSF-1R knockout (Csf1r^{-/-}) and Csf1^{op/op} mice providing a molecular signature
+  distinguishing microglia from circulating monocytes
+- Heartless Ncx1^{-/-} embryos to test whether blood circulation is required for myeloid
+  brain infiltration
+- Congenic bone marrow transplantation and parabiosis to quantify donor chimerism
+  in non-CNS tissues versus microglia
 problem_structure:
-  objects: Hematopoietic progenitor populations (primitive yolk-sac–derived vs. definitive fetal-liver/bone-marrow–derived),
-    their descendant macrophage lineages, and the CNS microglial compartment in the developing and adult
-    brain.
-  unknown: The developmental origin and ontogeny of adult microglia—specifically, whether they derive
-    from primitive or definitive hematopoietic progenitors and whether they are self-renewing or continuously
-    replenished from blood.
-  constraints: Primitive hematopoiesis (E7.0–E9.0) and definitive hematopoiesis (~E10.5 onward) are temporally
-    segregated windows. Cre recombination is restricted to a ~24-hour post-tamoxifen window. CSF-1R signaling
-    is required for microglia but dispensable for circulating monocytes. Blood circulation onset (~E9.5)
-    gates CNS infiltration.
-  objective: Determine the fractional contribution of primitive versus definitive hematopoietic progenitors
-    to the adult microglial pool under steady-state homeostasis, and establish whether microglia are self-maintaining
-    or blood-replenished.
-  regime: Steady-state homeostatic conditions in the postnatal and adult CNS; embryonic developmental
-    windows E7.25–E10.5 for lineage tracing; adult tissue for endpoint quantification.
-  invariants: The adult microglial pool is maintained by local self-renewal regardless of peripheral hematopoietic
-    chimerism levels. CSF-1R expression is constitutively required for microglial development but not
-    for monocyte survival. The temporal boundary at ~E8.5 separates primitive from definitive hematopoietic
-    programs.
+  objects: Hematopoietic progenitor populations (primitive yolk-sac–derived vs. definitive
+    fetal-liver/bone-marrow–derived), their descendant macrophage lineages, and the
+    CNS microglial compartment in the developing and adult brain.
+  unknown: The developmental origin and ontogeny of adult microglia—specifically,
+    whether they derive from primitive or definitive hematopoietic progenitors and
+    whether they are self-renewing or continuously replenished from blood.
+  constraints: Primitive hematopoiesis (E7.0–E9.0) and definitive hematopoiesis (~E10.5
+    onward) are temporally segregated windows. Cre recombination is restricted to
+    a ~24-hour post-tamoxifen window. CSF-1R signaling is required for microglia but
+    dispensable for circulating monocytes. Blood circulation onset (~E9.5) gates CNS
+    infiltration.
+  objective: Determine the fractional contribution of primitive versus definitive
+    hematopoietic progenitors to the adult microglial pool under steady-state homeostasis,
+    and establish whether microglia are self-maintaining or blood-replenished.
+  regime: Steady-state homeostatic conditions in the postnatal and adult CNS; embryonic
+    developmental windows E7.25–E10.5 for lineage tracing; adult tissue for endpoint
+    quantification.
+  invariants: The adult microglial pool is maintained by local self-renewal regardless
+    of peripheral hematopoietic chimerism levels. CSF-1R expression is constitutively
+    required for microglial development but not for monocyte survival. The temporal
+    boundary at ~E8.5 separates primitive from definitive hematopoietic programs.
 failed_attempts:
 - approach: Adult bone marrow chimera models
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Bone marrow chimera experiments produced conflicting results—some reporting significant
-    donor contribution to microglia and others finding none—because they could not distinguish true hematopoietic
-    engraftment from passive labeling of border-associated macrophages, nor resolve the developmental
-    timing of microglial seeding.
+  why_it_failed: Bone marrow chimera experiments produced conflicting results—some
+    reporting significant donor contribution to microglia and others finding none—because
+    they could not distinguish true hematopoietic engraftment from passive labeling
+    of border-associated macrophages, nor resolve the developmental timing of microglial
+    seeding.
   span: s:004
 - approach: Parabiosis experiments
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Parabiosis experiments yielded contradictory findings about donor cell contribution to
-    microglia and could not separate genuine blood-borne replenishment from confounding labeling of non-microglial
-    macrophage populations at tissue borders.
+  why_it_failed: Parabiosis experiments yielded contradictory findings about donor
+    cell contribution to microglia and could not separate genuine blood-borne replenishment
+    from confounding labeling of non-microglial macrophage populations at tissue borders.
   span: s:004
 - approach: General hematopoietic lineage tracing without temporal gating
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without a genetic tool to permanently tag cells active only during a narrow embryonic
-    window before E8.5, it was impossible to separate the contributions of primitive yolk-sac hematopoiesis
-    from definitive hematopoiesis, leaving the developmental origin of adult microglia unresolvable.
+  why_it_failed: Without a genetic tool to permanently tag cells active only during
+    a narrow embryonic window before E8.5, it was impossible to separate the contributions
+    of primitive yolk-sac hematopoiesis from definitive hematopoiesis, leaving the
+    developmental origin of adult microglia unresolvable.
   span: s:007
 operator_interface:
   requires:
-  - A population whose origin is disputed and whose candidate source populations are temporally ordered
-    in their activation windows
-  - An inducible genetic tagging system with a controllable activation window narrower than the temporal
-    gap between candidate source populations
-  - A molecular dependency (receptor, enzyme, or signaling axis) that is differentially required by candidate
-    source populations
+  - A population whose origin is disputed and whose candidate source populations are
+    temporally ordered in their activation windows
+  - An inducible genetic tagging system with a controllable activation window narrower
+    than the temporal gap between candidate source populations
+  - A molecular dependency (receptor, enzyme, or signaling axis) that is differentially
+    required by candidate source populations
   produces:
-  - A partitioned attribution of the target population's membership to specific temporally-disjoint source
-    compartments, with quantitative fractional contributions
-  - A molecular signature (dependency on a specific signaling axis) that distinguishes the target population
-    from phenotypically similar populations with different origins
+  - A partitioned attribution of the target population's membership to specific temporally-disjoint
+    source compartments, with quantitative fractional contributions
+  - A molecular signature (dependency on a specific signaling axis) that distinguishes
+    the target population from phenotypically similar populations with different origins
   conflicts_with:
-  - When candidate source populations are activated in overlapping or indistinguishable temporal windows,
-    the induction-window gating cannot separate them
-  - When the target population is dynamically replenished under perturbation (e.g., injury or inflammation),
-    steady-state attribution does not generalize to pathological states
+  - When candidate source populations are activated in overlapping or indistinguishable
+    temporal windows, the induction-window gating cannot separate them
+  - When the target population is dynamically replenished under perturbation (e.g.,
+    injury or inflammation), steady-state attribution does not generalize to pathological
+    states
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Apply temporally-gated genetic perturbation to partition a heterogeneous target population''s
-    provenance by selectively tagging and tracking cells from distinct, temporally-ordered source compartments,
-    then cross-validate with differential molecular-dependency knockouts to confirm which source compartment(s)
-    are necessary and sufficient.
+  abstract_form: 'Apply temporally-gated genetic perturbation to partition a heterogeneous
+    target population''s provenance by selectively tagging and tracking cells from
+    distinct, temporally-ordered source compartments, then cross-validate with differential
+    molecular-dependency knockouts to confirm which source compartment(s) are necessary
+    and sufficient.
 
     '
-  before_state: 'A target population exists whose members are phenotypically indistinguishable but may
-    originate from multiple candidate source populations that are active in different, temporally-ordered
-    windows; the fractional contribution of each source to the target is unknown.
+  before_state: 'A target population exists whose members are phenotypically indistinguishable
+    but may originate from multiple candidate source populations that are active in
+    different, temporally-ordered windows; the fractional contribution of each source
+    to the target is unknown.
 
     '
-  obstacle: 'No existing tool can selectively and permanently tag cells from one narrow temporal window
-    while leaving cells from adjacent windows untagged, making it impossible to attribute target-population
-    membership to specific temporally-ordered source compartments; prior bulk-labeling or chimera approaches
-    conflate contributions from overlapping or sequential sources.
+  obstacle: 'No existing tool can selectively and permanently tag cells from one narrow
+    temporal window while leaving cells from adjacent windows untagged, making it
+    impossible to attribute target-population membership to specific temporally-ordered
+    source compartments; prior bulk-labeling or chimera approaches conflate contributions
+    from overlapping or sequential sources.
 
     '
-  transformation: '(1) Deploy an inducible recombination system whose activation window is set to fall
-    within exactly one candidate source compartment''s active period, permanently marking its progeny.
-    (2) Repeat with activation windows shifted to cover each successive candidate source compartment.
-    (3) Quantify labeled fraction in the target population across windows to obtain a sharp partition
-    boundary. (4) Independently knock out a molecular dependency (receptor or signaling axis) required
-    by one candidate source but not others, confirming the partition via differential necessity.
+  transformation: '(1) Deploy an inducible recombination system whose activation window
+    is set to fall within exactly one candidate source compartment''s active period,
+    permanently marking its progeny. (2) Repeat with activation windows shifted to
+    cover each successive candidate source compartment. (3) Quantify labeled fraction
+    in the target population across windows to obtain a sharp partition boundary.
+    (4) Independently knock out a molecular dependency (receptor or signaling axis)
+    required by one candidate source but not others, confirming the partition via
+    differential necessity.
 
     '
-  invariant_exploited: 'Temporal exclusivity of source-compartment activation: the candidate sources are
-    active in non-overlapping time windows, so a sufficiently narrow induction gate acts as a temporal
-    filter that isolates one source''s contribution from all others, exploiting the fact that once a genetic
-    mark is placed it is heritably propagated to all progeny regardless of subsequent cell division or
+  invariant_exploited: 'Temporal exclusivity of source-compartment activation: the
+    candidate sources are active in non-overlapping time windows, so a sufficiently
+    narrow induction gate acts as a temporal filter that isolates one source''s contribution
+    from all others, exploiting the fact that once a genetic mark is placed it is
+    heritably propagated to all progeny regardless of subsequent cell division or
     migration.
 
     '
-  cost_paid: 'Requires precise temporal control of induction (limited recombination window ~24 h), generating
-    multiple animal cohorts at different induction stages, and assumes the molecular-dependency knockout
-    does not indirectly alter the target population''s survival or proliferation in ways that confound
-    attribution.
+  cost_paid: 'Requires precise temporal control of induction (limited recombination
+    window ~24 h), generating multiple animal cohorts at different induction stages,
+    and assumes the molecular-dependency knockout does not indirectly alter the target
+    population''s survival or proliferation in ways that confound attribution.
 
     '
   preconditions:
-  - Candidate source populations are activated in distinct, non-overlapping temporal windows with a resolvable
-    boundary
-  - An inducible genetic tagging system exists with a controllable activation window narrower than the
-    inter-source temporal gap
-  - The genetic mark is stably inherited by all progeny of tagged cells over the full observation period
-  - At least one molecular dependency (receptor, enzyme, transcription factor) is differentially required
-    by candidate source populations but not by the target population's maintenance
+  - Candidate source populations are activated in distinct, non-overlapping temporal
+    windows with a resolvable boundary
+  - An inducible genetic tagging system exists with a controllable activation window
+    narrower than the inter-source temporal gap
+  - The genetic mark is stably inherited by all progeny of tagged cells over the full
+    observation period
+  - At least one molecular dependency (receptor, enzyme, transcription factor) is
+    differentially required by candidate source populations but not by the target
+    population's maintenance
   failure_modes:
-  - If candidate source populations are activated in overlapping or indistinguishable temporal windows,
-    the induction gate cannot isolate their contributions and the partition boundary becomes ambiguous
-  - If the target population is dynamically replenished under perturbation (injury, inflammation, disease),
-    steady-state attribution does not generalize and the measured fractional contributions shift
-  - If the molecular-dependency knockout has pleiotropic effects that alter target-population survival
-    or proliferation independently of its source, the cross-validation signal is confounded
-  - If the recombination window is too broad relative to the inter-source temporal gap, leakage between
-    windows produces false-positive labeling in the wrong compartment
+  - If candidate source populations are activated in overlapping or indistinguishable
+    temporal windows, the induction gate cannot isolate their contributions and the
+    partition boundary becomes ambiguous
+  - If the target population is dynamically replenished under perturbation (injury,
+    inflammation, disease), steady-state attribution does not generalize and the measured
+    fractional contributions shift
+  - If the molecular-dependency knockout has pleiotropic effects that alter target-population
+    survival or proliferation independently of its source, the cross-validation signal
+    is confounded
+  - If the recombination window is too broad relative to the inter-source temporal
+    gap, leakage between windows produces false-positive labeling in the wrong compartment
 sources:
 - id: PMC-3719181
-  title: Fate Mapping Analysis Reveals That Adult Microglia Derive from Primitive Macrophages
+  title: Fate Mapping Analysis Reveals That Adult Microglia Derive from Primitive
+    Macrophages
   url: https://doi.org/10.1126/science.1194637
 solves:
 - P-fate-mapping-analysis-reveals-that-adult-microglia-deriv
@@ -194,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,100 +12,113 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4e835f2e8cad6abac11b37cae5f3bb1bf8723b123f30bda928f23ba79bb855a4
-one_sentence_insight: A removable pyridine auxiliary stabilizes high-energy Pd(IV) intermediates and blocks
-  β-hydride elimination, enabling universal Pd(II)–Pd(IV) C–H arylation across five substrate classes
-  and even unactivated sp³ bonds.
-the_trick: A removable pyridine-based auxiliary ligand (e.g., 8-aminoquinoline or picolinamide) coordinates
-  to palladium, providing an extra coordination site that saturates the metal center and physically blocks
-  β-hydride elimination—the dominant decomposition pathway for Pd(IV) intermediates bearing sp³ C–H bonds.
-  This stabilization also accelerates the rate-determining oxidative addition step, making Pd(IV) formation
-  fast enough for reductive elimination to outcompete decomposition. On the copper side, a hindered alkoxide
-  base and phenanthroline ligand together generate a stable arylcopper intermediate from acidic C–H bonds
-  (pKa < 35 in DMSO), bypassing the need for palladium entirely.
-counterfactual: Without the auxiliary, β-hydride elimination would destroy the Pd(IV) intermediate before
-  reductive elimination could occur, restricting arylation to t-butyl groups where no β-hydrogens exist.
-  Without the hindered alkoxide and phenanthroline on copper, the arylcopper intermediate would not form
-  selectively, and benzyne-mediated pathways would produce regioisomer mixtures instead of clean C–H arylation.
+one_sentence_insight: A removable pyridine auxiliary stabilizes high-energy Pd(IV)
+  intermediates and blocks β-hydride elimination, enabling universal Pd(II)–Pd(IV)
+  C–H arylation across five substrate classes and even unactivated sp³ bonds.
+the_trick: A removable pyridine-based auxiliary ligand (e.g., 8-aminoquinoline or
+  picolinamide) coordinates to palladium, providing an extra coordination site that
+  saturates the metal center and physically blocks β-hydride elimination—the dominant
+  decomposition pathway for Pd(IV) intermediates bearing sp³ C–H bonds. This stabilization
+  also accelerates the rate-determining oxidative addition step, making Pd(IV) formation
+  fast enough for reductive elimination to outcompete decomposition. On the copper
+  side, a hindered alkoxide base and phenanthroline ligand together generate a stable
+  arylcopper intermediate from acidic C–H bonds (pKa < 35 in DMSO), bypassing the
+  need for palladium entirely.
+counterfactual: Without the auxiliary, β-hydride elimination would destroy the Pd(IV)
+  intermediate before reductive elimination could occur, restricting arylation to
+  t-butyl groups where no β-hydrogens exist. Without the hindered alkoxide and phenanthroline
+  on copper, the arylcopper intermediate would not form selectively, and benzyne-mediated
+  pathways would produce regioisomer mixtures instead of clean C–H arylation.
 enabling_conditions:
-- A directing group (anilide, benzamide, carboxylate, pyridine, or removable auxiliary) must coordinate
-  to palladium to enable cyclometallation and subsequent Pd(IV) formation.
-- Silver salts (e.g., silver acetate) are required to regenerate the Pd(II) catalyst via anion exchange
-  after reductive elimination.
-- For copper catalysis, C–H bonds must have pKa < 35 in DMSO so that the hindered alkoxide base can deprotonate
-  them to form the arylcopper intermediate.
-- Aryl iodides are required for the Pd(II)–Pd(IV) cycle; aryl chlorides demand a separate Pd(0)–Pd(II)
-  pathway with bulky phosphine ligands.
+- A directing group (anilide, benzamide, carboxylate, pyridine, or removable auxiliary)
+  must coordinate to palladium to enable cyclometallation and subsequent Pd(IV) formation.
+- Silver salts (e.g., silver acetate) are required to regenerate the Pd(II) catalyst
+  via anion exchange after reductive elimination.
+- For copper catalysis, C–H bonds must have pKa < 35 in DMSO so that the hindered
+  alkoxide base can deprotonate them to form the arylcopper intermediate.
+- Aryl iodides are required for the Pd(II)–Pd(IV) cycle; aryl chlorides demand a separate
+  Pd(0)–Pd(II) pathway with bulky phosphine ligands.
 problem_structure:
-  objects: Organic substrates bearing C–H bonds adjacent to a directing group (anilides, benzamides, carboxylic
-    acids, benzylamines, 2-alkylpyridines), aryl halide coupling partners (ArI or ArCl), and a transition-metal
-    catalyst center (Pd or Cu) with auxiliary or ancillary ligands.
-  unknown: The specific C–H bond position that undergoes selective arylation, the identity and stability
-    of the high-valent metal intermediate (Pd(IV) or arylcopper), and the optimal ligand/auxiliary combination
-    that enables turnover across multiple substrate classes.
-  constraints: The metal center must reach a high oxidation state (Pd(IV)) or a reactive organometallic
-    intermediate (aryl-Cu) without undergoing β-hydride elimination. Coordination sites on the metal must
-    be saturated to block decomposition pathways. For copper, only C–H bonds with pKa < 35 in DMSO are
-    accessible.
-  objective: Maximize the scope of substrates that undergo selective C–H arylation under a single catalytic
-    manifold, while maintaining catalytic turnover (redox-neutral cycle closure) and regioselectivity.
-  regime: Catalytic turnover regime with 5–20 mol% metal loading; stoichiometric oxidant or base present;
-    moderate temperatures in acidic or aprotic solvents; substrates range from electron-rich anilides
-    to unactivated sp³ C–H bonds.
-  invariants: Palladium oxidation state returns to Pd(II) after each full catalytic turnover (net change
-    = 0). The directing group remains intact through cyclometallation and reductive elimination. The aryl
-    group from ArI is transferred intact to the cyclometalated carbon.
+  objects: Organic substrates bearing C–H bonds adjacent to a directing group (anilides,
+    benzamides, carboxylic acids, benzylamines, 2-alkylpyridines), aryl halide coupling
+    partners (ArI or ArCl), and a transition-metal catalyst center (Pd or Cu) with
+    auxiliary or ancillary ligands.
+  unknown: The specific C–H bond position that undergoes selective arylation, the
+    identity and stability of the high-valent metal intermediate (Pd(IV) or arylcopper),
+    and the optimal ligand/auxiliary combination that enables turnover across multiple
+    substrate classes.
+  constraints: The metal center must reach a high oxidation state (Pd(IV)) or a reactive
+    organometallic intermediate (aryl-Cu) without undergoing β-hydride elimination.
+    Coordination sites on the metal must be saturated to block decomposition pathways.
+    For copper, only C–H bonds with pKa < 35 in DMSO are accessible.
+  objective: Maximize the scope of substrates that undergo selective C–H arylation
+    under a single catalytic manifold, while maintaining catalytic turnover (redox-neutral
+    cycle closure) and regioselectivity.
+  regime: Catalytic turnover regime with 5–20 mol% metal loading; stoichiometric oxidant
+    or base present; moderate temperatures in acidic or aprotic solvents; substrates
+    range from electron-rich anilides to unactivated sp³ C–H bonds.
+  invariants: Palladium oxidation state returns to Pd(II) after each full catalytic
+    turnover (net change = 0). The directing group remains intact through cyclometallation
+    and reductive elimination. The aryl group from ArI is transferred intact to the
+    cyclometalated carbon.
 failed_attempts:
 - approach: Tremont's original Pd(II)–Pd(IV) cycle without auxiliary ligand
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Without a second coordinating ligand, the Pd(IV) intermediate was too unstable and prone
-    to β-hydride elimination, which destroyed the intermediate before reductive elimination could form
-    the C–C bond, restricting the method to t-butyl substrates where no β-hydrogens exist.
+  why_it_failed: Without a second coordinating ligand, the Pd(IV) intermediate was
+    too unstable and prone to β-hydride elimination, which destroyed the intermediate
+    before reductive elimination could form the C–C bond, restricting the method to
+    t-butyl substrates where no β-hydrogens exist.
   span: s:007
 - approach: Liebeskind's stoichiometric Cu₂O arylation of arenes and heterocycles
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Liebeskind demonstrated stoichiometric Cu₂O could arylate electron-poor arenes and electron-rich
-    heterocycles under harsh conditions, but the mechanism was unclear and no catalytic copper method
-    existed, leaving the copper pathway unexploitable for general C–H functionalization.
+  why_it_failed: Liebeskind demonstrated stoichiometric Cu₂O could arylate electron-poor
+    arenes and electron-rich heterocycles under harsh conditions, but the mechanism
+    was unclear and no catalytic copper method existed, leaving the copper pathway
+    unexploitable for general C–H functionalization.
   span: s:023
 - approach: Pd(II)–Pd(IV) cycle applied to aryl chlorides
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Oxidative addition of C–Cl bonds to Pd(II) is prohibitively difficult, making aryl chlorides
-    incompatible with the Pd(II)–Pd(IV) cycle; a switch to a Pd(0)–Pd(II) pathway with bulky phosphine
-    ligands was required to access this cheaper coupling partner.
+  why_it_failed: Oxidative addition of C–Cl bonds to Pd(II) is prohibitively difficult,
+    making aryl chlorides incompatible with the Pd(II)–Pd(IV) cycle; a switch to a
+    Pd(0)–Pd(II) pathway with bulky phosphine ligands was required to access this
+    cheaper coupling partner.
   span: s:020
-- approach: Copper-catalyzed arylation without hindered alkoxide base and phenanthroline ligand
+- approach: Copper-catalyzed arylation without hindered alkoxide base and phenanthroline
+    ligand
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Without the phenanthroline ligand and hindered alkoxide base, the copper catalyst is
-    thermally unstable at high temperatures, and slower substrates undergo benzyne-mediated pathways that
-    produce regioisomer mixtures instead of selective C–H arylation.
+  why_it_failed: Without the phenanthroline ligand and hindered alkoxide base, the
+    copper catalyst is thermally unstable at high temperatures, and slower substrates
+    undergo benzyne-mediated pathways that produce regioisomer mixtures instead of
+    selective C–H arylation.
   span: s:025
 operator_interface:
   requires:
-  - A substrate bearing a directing group capable of coordinating to a transition-metal center and enabling
-    intramolecular C–H cleavage to form a metallacyclic intermediate
-  - An oxidant or oxidative coupling partner capable of driving a two-electron metal oxidation (e.g.,
-    ArI for Pd(II)→Pd(IV))
-  - For sp3 C–H targets, a removable auxiliary providing at least one additional coordination site to
-    saturate the metal center
+  - A substrate bearing a directing group capable of coordinating to a transition-metal
+    center and enabling intramolecular C–H cleavage to form a metallacyclic intermediate
+  - An oxidant or oxidative coupling partner capable of driving a two-electron metal
+    oxidation (e.g., ArI for Pd(II)→Pd(IV))
+  - For sp3 C–H targets, a removable auxiliary providing at least one additional coordination
+    site to saturate the metal center
   produces:
-  - A new C–C bond formed at a specific C–H position selected by directing-group geometry, with the metal
-    catalyst regenerated in its original oxidation state
-  - Regioselectivity controlled by the cyclometallation ring size (5- or 6-membered palladacycle) rather
-    than electronic bias of the substrate
+  - A new C–C bond formed at a specific C–H position selected by directing-group geometry,
+    with the metal catalyst regenerated in its original oxidation state
+  - Regioselectivity controlled by the cyclometallation ring size (5- or 6-membered
+    palladacycle) rather than electronic bias of the substrate
   conflicts_with:
-  - Substrates lacking any directing group or chelating capability cannot form the required metallacyclic
-    intermediate
+  - Substrates lacking any directing group or chelating capability cannot form the
+    required metallacyclic intermediate
   - For copper pathway, C–H bonds with pKa > 35 (in DMSO) are unreactive; single electron-withdrawing
     group arenes fail
-  - Substrates prone to β-hydride elimination from the high-valent intermediate without auxiliary stabilization
-    will decompose
+  - Substrates prone to β-hydride elimination from the high-valent intermediate without
+    auxiliary stabilization will decompose
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A removable bidentate auxiliary ligand coordinates to a high-valent metal
+  abstract_form: 'A removable bidentate auxiliary ligand coordinates to a high-valent
+    metal
 
     center, saturating its coordination sphere to block a dominant decomposition
 
@@ -118,7 +131,8 @@ operator_card:
     catalyst.
 
     '
-  before_state: 'A molecular substrate with an inert C–H bond at a specific position, a
+  before_state: 'A molecular substrate with an inert C–H bond at a specific position,
+    a
 
     transition-metal catalyst in a low oxidation state, and an oxidative coupling
 
@@ -140,7 +154,8 @@ operator_card:
     (e.g., t-butyl groups only).
 
     '
-  transformation: 'Attach a removable auxiliary that donates an additional electron-pair to the
+  transformation: 'Attach a removable auxiliary that donates an additional electron-pair
+    to the
 
     metal center, (1) raising the barrier to β-hydride elimination by occupying
 
@@ -157,7 +172,8 @@ operator_card:
     product.
 
     '
-  invariant_exploited: 'Redox bookkeeping invariance: the metal cycles M^n → M^(n+2) → M^n with net
+  invariant_exploited: 'Redox bookkeeping invariance: the metal cycles M^n → M^(n+2)
+    → M^n with net
 
     zero oxidation-state change per turnover, ensuring catalytic closure. The
 
@@ -168,7 +184,8 @@ operator_card:
     reductive elimination.
 
     '
-  cost_paid: 'Two-step auxiliary strategy: covalent attachment and subsequent removal add
+  cost_paid: 'Two-step auxiliary strategy: covalent attachment and subsequent removal
+    add
 
     two extra synthetic steps (install/remove), reducing atom economy. The
 
@@ -182,22 +199,25 @@ operator_card:
 
     '
   preconditions:
-  - Substrate must possess a directing group (or auxiliary attachment point) enabling intramolecular metallacycle
-    formation of 5- or 6-membered ring size
-  - An oxidant or oxidative coupling partner must be available to drive the two-electron metal oxidation
-  - For sp3 C–H activation, a removable auxiliary with at least one additional donor atom must be attachable
-    to the substrate
-  - The metal center must support at least a two-electron redox couple (e.g., Pd(II)/Pd(IV) or Cu(I)/Cu(III))
+  - Substrate must possess a directing group (or auxiliary attachment point) enabling
+    intramolecular metallacycle formation of 5- or 6-membered ring size
+  - An oxidant or oxidative coupling partner must be available to drive the two-electron
+    metal oxidation
+  - For sp3 C–H activation, a removable auxiliary with at least one additional donor
+    atom must be attachable to the substrate
+  - The metal center must support at least a two-electron redox couple (e.g., Pd(II)/Pd(IV)
+    or Cu(I)/Cu(III))
   failure_modes:
-  - Substrates without any chelating or directing capability cannot form the metallacyclic intermediate,
-    leaving the C–H bond inert
-  - If the auxiliary cannot provide sufficient coordination saturation, β-hydride elimination still outcompetes
-    reductive elimination and the intermediate decomposes
-  - For the copper pathway, arenes with only a single electron-withdrawing substituent (pKa > 35 in DMSO)
-    fail to metalate
-  - Bulky or electronically mismatched substrates give product mixtures rather than selective arylation
-  - The auxiliary installation and removal steps may be incompatible with sensitive functional groups
-    elsewhere in the molecule
+  - Substrates without any chelating or directing capability cannot form the metallacyclic
+    intermediate, leaving the C–H bond inert
+  - If the auxiliary cannot provide sufficient coordination saturation, β-hydride
+    elimination still outcompetes reductive elimination and the intermediate decomposes
+  - For the copper pathway, arenes with only a single electron-withdrawing substituent
+    (pKa > 35 in DMSO) fail to metalate
+  - Bulky or electronically mismatched substrates give product mixtures rather than
+    selective arylation
+  - The auxiliary installation and removal steps may be incompatible with sensitive
+    functional groups elsewhere in the molecule
 sources:
 - id: PMC-2846291
   title: Palladium- and Copper-Catalyzed Arylation of Carbon−Hydrogen Bonds
@@ -246,6 +266,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

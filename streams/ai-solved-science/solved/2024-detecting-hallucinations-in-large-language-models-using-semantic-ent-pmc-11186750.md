@@ -12,127 +12,138 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: b23a6feddbdedffe0b13000bc7d6191323694cd2110cbce20335484632924501
-one_sentence_insight: Hallucinations in large language models can be detected by measuring uncertainty
-  over the meanings of generated answers rather than over their specific token sequences.
-the_trick: Sample multiple generations from the LLM, cluster them into semantic equivalence classes using
-  bidirectional entailment (A entails B and B entails A), then compute entropy over the cluster-level
-  probability distribution instead of the token-level distribution. This collapses all paraphrases of
-  the same answer into a single probability mass, isolating genuine meaning-level uncertainty from phrasing
-  noise.
-counterfactual: Without semantic clustering, naive token-level entropy conflates uncertainty about meaning
-  with uncertainty about phrasing, producing misleadingly high entropy scores even when the model is confidently
-  correct but simply varies its wording. The detector would flag confident, correct answers as hallucinations.
+one_sentence_insight: Hallucinations in large language models can be detected by measuring
+  uncertainty over the meanings of generated answers rather than over their specific
+  token sequences.
+the_trick: Sample multiple generations from the LLM, cluster them into semantic equivalence
+  classes using bidirectional entailment (A entails B and B entails A), then compute
+  entropy over the cluster-level probability distribution instead of the token-level
+  distribution. This collapses all paraphrases of the same answer into a single probability
+  mass, isolating genuine meaning-level uncertainty from phrasing noise.
+counterfactual: Without semantic clustering, naive token-level entropy conflates uncertainty
+  about meaning with uncertainty about phrasing, producing misleadingly high entropy
+  scores even when the model is confidently correct but simply varies its wording.
+  The detector would flag confident, correct answers as hallucinations.
 enabling_conditions:
 - Ability to sample multiple independent generations from the LLM at the same input
-- Availability of a bidirectional entailment checker (NLI model or LLM) to cluster semantically equivalent
-  answers
-- Access to token-level probabilities (or an empirical frequency approximation for black-box models)
+- Availability of a bidirectional entailment checker (NLI model or LLM) to cluster
+  semantically equivalent answers
+- Access to token-level probabilities (or an empirical frequency approximation for
+  black-box models)
 - The hallucinations of interest are arbitrary and seed-sensitive rather than systematic
 problem_structure:
-  objects: Sets of sampled text sequences (generations) from a conditional language model, a bidirectional
-    entailment relation over those sequences, and a discrete probability distribution over semantic equivalence
-    classes.
-  unknown: A scalar uncertainty score per input that distinguishes confabulated (arbitrary, seed-sensitive)
-    answers from confident correct answers, without labeled training data.
-  constraints: Must work unsupervised (no labeled confabulation examples), must generalize to unseen domains
-    and questions where ground truth is unknown, and must not require domain-specific knowledge or model
-    fine-tuning.
-  objective: Maximize the AUROC of a binary classifier that separates confabulated from correct answers,
-    using entropy over semantic clusters as the detection statistic.
-  regime: Finite-sample regime with M sampled generations per input; evaluated across model scales from
-    7B to 70B parameters and five diverse QA benchmarks.
-  invariants: The semantic equivalence relation (bidirectional entailment) is invariant to paraphrasing
-    and surface-form variation; the cluster-level probability distribution sums to one regardless of how
-    many paraphrases are generated.
+  objects: Sets of sampled text sequences (generations) from a conditional language
+    model, a bidirectional entailment relation over those sequences, and a discrete
+    probability distribution over semantic equivalence classes.
+  unknown: A scalar uncertainty score per input that distinguishes confabulated (arbitrary,
+    seed-sensitive) answers from confident correct answers, without labeled training
+    data.
+  constraints: Must work unsupervised (no labeled confabulation examples), must generalize
+    to unseen domains and questions where ground truth is unknown, and must not require
+    domain-specific knowledge or model fine-tuning.
+  objective: Maximize the AUROC of a binary classifier that separates confabulated
+    from correct answers, using entropy over semantic clusters as the detection statistic.
+  regime: Finite-sample regime with M sampled generations per input; evaluated across
+    model scales from 7B to 70B parameters and five diverse QA benchmarks.
+  invariants: The semantic equivalence relation (bidirectional entailment) is invariant
+    to paraphrasing and surface-form variation; the cluster-level probability distribution
+    sums to one regardless of how many paraphrases are generated.
 failed_attempts:
 - approach: Naive token-level predictive entropy
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Token-level entropy conflates two distinct sources of variation—uncertainty about the
-    meaning of the answer versus uncertainty about how to phrase that meaning—so even a confidently correct
-    model produces high entropy scores simply because it can express the same fact in many syntactically
-    different ways.
+  why_it_failed: Token-level entropy conflates two distinct sources of variation—uncertainty
+    about the meaning of the answer versus uncertainty about how to phrase that meaning—so
+    even a confidently correct model produces high entropy scores simply because it
+    can express the same fact in many syntactically different ways.
   span: s:039
 - approach: Supervised embedding regression trained on labeled confabulation examples
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Supervised methods assume that future confabulations follow the same patterns seen in
-    training data, which breaks down in new domains or with confabulations that human overseers cannot
-    identify, making the method unable to generalize out-of-distribution.
+  why_it_failed: Supervised methods assume that future confabulations follow the same
+    patterns seen in training data, which breaks down in new domains or with confabulations
+    that human overseers cannot identify, making the method unable to generalize out-of-distribution.
   span: s:014
 - approach: P(True) prompting method
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prompting the LLM to predict whether its own answer is "True" underperforms as a detection
-    signal, especially out-of-distribution, because the model's self-assessment is itself unreliable and
-    confounded by the same confabulation tendencies it is meant to detect.
+  why_it_failed: Prompting the LLM to predict whether its own answer is "True" underperforms
+    as a detection signal, especially out-of-distribution, because the model's self-assessment
+    is itself unreliable and confounded by the same confabulation tendencies it is
+    meant to detect.
   span: s:019
 operator_interface:
   requires:
-  - A generative model that can produce M stochastic samples per input (temperature > 0 or nucleus/top-K
-    sampling)
-  - A binary entailment oracle (NLI model or LLM) capable of bidirectional semantic equivalence checking
-    between arbitrary output pairs
-  - Token-level log-probabilities accessible (for continuous variant) or only sampled outputs (for discrete
-    variant)
+  - A generative model that can produce M stochastic samples per input (temperature
+    > 0 or nucleus/top-K sampling)
+  - A binary entailment oracle (NLI model or LLM) capable of bidirectional semantic
+    equivalence checking between arbitrary output pairs
+  - Token-level log-probabilities accessible (for continuous variant) or only sampled
+    outputs (for discrete variant)
   produces:
-  - A scalar uncertainty score per input reflecting meaning-level disagreement across samples, calibrated
-    to distinguish arbitrary confabulation from confident correctness
+  - A scalar uncertainty score per input reflecting meaning-level disagreement across
+    samples, calibrated to distinguish arbitrary confabulation from confident correctness
   - A partition of sampled outputs into semantic equivalence classes (cluster assignment)
   conflicts_with:
-  - Inputs where the correct answer is inherently ambiguous or multi-valued (aleatoric uncertainty dominates,
-    inflating entropy without indicating error)
-  - Black-box models where even discrete sampling is unavailable or prohibitively expensive (M must be
-    large enough for cluster coverage)
-  - Systematic or deterministic errors that are invariant to sampling seed (entropy remains low despite
-    wrongness)
+  - Inputs where the correct answer is inherently ambiguous or multi-valued (aleatoric
+    uncertainty dominates, inflating entropy without indicating error)
+  - Black-box models where even discrete sampling is unavailable or prohibitively
+    expensive (M must be large enough for cluster coverage)
+  - Systematic or deterministic errors that are invariant to sampling seed (entropy
+    remains low despite wrongness)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: quotient_space_entropy_reindexing
-  abstract_form: 'Re-index a discrete probability distribution from a fine-grained outcome space (syntactic
-    sequences) to a coarser quotient space (semantic equivalence classes) by partitioning outcomes via
-    a bidirectional-entailment relation, then recompute entropy on the induced distribution.
+  abstract_form: 'Re-index a discrete probability distribution from a fine-grained
+    outcome space (syntactic sequences) to a coarser quotient space (semantic equivalence
+    classes) by partitioning outcomes via a bidirectional-entailment relation, then
+    recompute entropy on the induced distribution.
 
     '
-  before_state: 'A probability distribution over a large, fine-grained outcome space where many outcomes
-    are surface-level variants of the same underlying meaning; entropy computed on this space conflates
-    meaning-uncertainty with phrasing-uncertainty.
+  before_state: 'A probability distribution over a large, fine-grained outcome space
+    where many outcomes are surface-level variants of the same underlying meaning;
+    entropy computed on this space conflates meaning-uncertainty with phrasing-uncertainty.
 
     '
-  obstacle: 'The outcome space is too fine-grained: syntactically distinct but semantically identical
-    outcomes inflate entropy, making it impossible to distinguish genuine uncertainty about meaning from
-    mere variation in expression.
+  obstacle: 'The outcome space is too fine-grained: syntactically distinct but semantically
+    identical outcomes inflate entropy, making it impossible to distinguish genuine
+    uncertainty about meaning from mere variation in expression.
 
     '
-  transformation: '(1) Sample M outcomes from the distribution. (2) Partition outcomes into equivalence
-    classes via a symmetric entailment relation (A ↔ B iff A entails B and B entails A). (3) Aggregate
-    probability mass within each class. (4) Compute entropy over the coarser class-level distribution.
+  transformation: '(1) Sample M outcomes from the distribution. (2) Partition outcomes
+    into equivalence classes via a symmetric entailment relation (A ↔ B iff A entails
+    B and B entails A). (3) Aggregate probability mass within each class. (4) Compute
+    entropy over the coarser class-level distribution.
 
     '
-  invariant_exploited: 'Semantic equivalence is a reflexive, symmetric relation (bidirectional entailment),
-    defining a valid partition of the outcome space; probability mass is conserved under the partition
-    (sum of member probabilities equals class probability), so the entropy functional remains well-defined
-    on the quotient.
+  invariant_exploited: 'Semantic equivalence is a reflexive, symmetric relation (bidirectional
+    entailment), defining a valid partition of the outcome space; probability mass
+    is conserved under the partition (sum of member probabilities equals class probability),
+    so the entropy functional remains well-defined on the quotient.
 
     '
-  cost_paid: 'M additional forward passes per input (sampling cost); O(M²) pairwise entailment checks
-    (or O(M) with transitive closure shortcuts); dependence on entailment oracle quality (false merges
-    or splits distort the partition); no guarantee of optimal clustering granularity.
+  cost_paid: 'M additional forward passes per input (sampling cost); O(M²) pairwise
+    entailment checks (or O(M) with transitive closure shortcuts); dependence on entailment
+    oracle quality (false merges or splits distort the partition); no guarantee of
+    optimal clustering granularity.
 
     '
   preconditions:
-  - The generative model must be samplable at non-zero temperature to produce diverse outputs for the
-    same input.
+  - The generative model must be samplable at non-zero temperature to produce diverse
+    outputs for the same input.
   - A reliable bidirectional entailment oracle must exist for the output language/domain.
   - The target errors must be seed-sensitive (arbitrary), not systematic or deterministic.
-  - M must be large enough that each semantic cluster is represented at least once in the sample set.
+  - M must be large enough that each semantic cluster is represented at least once
+    in the sample set.
   failure_modes:
-  - Systematic errors invariant to sampling seed produce low entropy despite incorrectness (false negative).
-  - Overly fine entailment oracle splits a single meaning into multiple clusters, inflating entropy (false
-    positive).
-  - Overly coarse oracle merges distinct meanings into one cluster, deflating entropy (false negative).
-  - Aleatorically ambiguous inputs where multiple correct answers exist yield high entropy without indicating
-    error.
+  - Systematic errors invariant to sampling seed produce low entropy despite incorrectness
+    (false negative).
+  - Overly fine entailment oracle splits a single meaning into multiple clusters,
+    inflating entropy (false positive).
+  - Overly coarse oracle merges distinct meanings into one cluster, deflating entropy
+    (false negative).
+  - Aleatorically ambiguous inputs where multiple correct answers exist yield high
+    entropy without indicating error.
   - Cannot distinguish aleatoric from epistemic uncertainty, limiting diagnostic interpretability.
 sources:
 - id: PMC-11186750
@@ -179,6 +190,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

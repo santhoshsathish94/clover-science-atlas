@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W3043971245
 kind: solved_problem
-title: 'ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual–Inertial, and Multimap SLAM'
+title: 'ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual–Inertial, and
+  Multimap SLAM'
 year: 2021
 streams:
 - computer-science
@@ -12,147 +13,170 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: de448a99afd2c33bcd7ff421b933308b42bd73999baae0b705e4bfea8d6095e5
-one_sentence_insight: ORB-SLAM3 unifies visual, visual-inertial, and multimap SLAM across all camera models
-  by using fast MAP-based IMU initialization and seamless map merging.
-the_trick: A tightly integrated visual-inertial MAP estimator initializes IMU parameters in a few seconds
-  and uses them from the very beginning, rather than waiting for a separate convergence phase. Combined
-  with a novel place-recognition method with improved recall, the system starts new maps when lost and
-  seamlessly merges them into a single Atlas upon revisiting known areas.
-counterfactual: Without the fast MAP-based IMU initialization, the system would need 20–30 seconds for
-  visual-inertial bundle adjustment to converge within 1% scale error, leaving a long window of uncalibrated
-  tracking during which the system could become lost and unable to recover.
+one_sentence_insight: ORB-SLAM3 unifies visual, visual-inertial, and multimap SLAM
+  across all camera models by using fast MAP-based IMU initialization and seamless
+  map merging.
+the_trick: A tightly integrated visual-inertial MAP estimator initializes IMU parameters
+  in a few seconds and uses them from the very beginning, rather than waiting for
+  a separate convergence phase. Combined with a novel place-recognition method with
+  improved recall, the system starts new maps when lost and seamlessly merges them
+  into a single Atlas upon revisiting known areas.
+counterfactual: Without the fast MAP-based IMU initialization, the system would need
+  20–30 seconds for visual-inertial bundle adjustment to converge within 1% scale
+  error, leaving a long window of uncalibrated tracking during which the system could
+  become lost and unable to recover.
 enabling_conditions:
-- Preintegrated IMU measurements formulated on manifolds using Lie group logarithmic maps
-- Abstract camera representation decoupling SLAM code from specific camera models (pin-hole and fisheye)
+- Preintegrated IMU measurements formulated on manifolds using Lie group logarithmic
+  maps
+- Abstract camera representation decoupling SLAM code from specific camera models
+  (pin-hole and fisheye)
 - Covisibility graph structure enabling local welding windows for map merging
 - DBoW2 bag-of-words place recognition with improved recall for loop closure detection
-- MAP estimation framework unifying visual reprojection errors and inertial residuals in a single optimization
+- MAP estimation framework unifying visual reprojection errors and inertial residuals
+  in a single optimization
 problem_structure:
-  objects: Camera frames, 3-D map points, IMU preintegrated measurements (ΔR, Δv, Δp with covariance Σ_I),
-    keyframes, covisibility graphs, and multiple map Atlas entries.
-  unknown: The camera trajectory (poses over time), 3-D structure of the environment, IMU biases, and
-    metric scale — all estimated jointly via MAP estimation.
-  constraints: Real-time operation required; IMU measurements are noisy and biased; visual information
-    can degrade for extended periods; monocular configuration lacks absolute scale; fisheye and pin-hole
-    cameras require different projection models.
-  objective: Maximize the posterior distribution (MAP estimation) by minimizing the sum of squared Mahalanobis
-    distances of inertial residuals plus reprojection errors, weighted by their respective covariance
-    matrices.
-  regime: Real-time online operation across indoor and outdoor environments with varying visual quality;
-    multisession scenarios spanning minutes to hours of sequential operation.
-  invariants: Gravity vector magnitude and direction; IMU bias random-walk model; rigid-body kinematics
-    linking consecutive frames; covisibility graph connectivity preserved during map merging.
+  objects: Camera frames, 3-D map points, IMU preintegrated measurements (ΔR, Δv,
+    Δp with covariance Σ_I), keyframes, covisibility graphs, and multiple map Atlas
+    entries.
+  unknown: The camera trajectory (poses over time), 3-D structure of the environment,
+    IMU biases, and metric scale — all estimated jointly via MAP estimation.
+  constraints: Real-time operation required; IMU measurements are noisy and biased;
+    visual information can degrade for extended periods; monocular configuration lacks
+    absolute scale; fisheye and pin-hole cameras require different projection models.
+  objective: Maximize the posterior distribution (MAP estimation) by minimizing the
+    sum of squared Mahalanobis distances of inertial residuals plus reprojection errors,
+    weighted by their respective covariance matrices.
+  regime: Real-time online operation across indoor and outdoor environments with varying
+    visual quality; multisession scenarios spanning minutes to hours of sequential
+    operation.
+  invariants: Gravity vector magnitude and direction; IMU bias random-walk model;
+    rigid-body kinematics linking consecutive frames; covisibility graph connectivity
+    preserved during map merging.
 failed_attempts:
 - approach: VI-DSO visual-inertial bundle adjustment initialization
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: VI-DSO relied on visual-inertial bundle adjustment that took 20–30 seconds to converge
-    within 1% scale error, meaning the system operated without accurate inertial calibration during a
-    critical startup period where tracking could fail entirely.
+  why_it_failed: VI-DSO relied on visual-inertial bundle adjustment that took 20–30
+    seconds to converge within 1% scale error, meaning the system operated without
+    accurate inertial calibration during a critical startup period where tracking
+    could fail entirely.
   span: s:004
 - approach: ORB-SLAM VI with decoupled IMU initialization phase
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: ORB-SLAM VI treated IMU initialization as a separate phase decoupled from the main SLAM
-    optimization loop, so it could not use inertial information from the very beginning of tracking, degrading
-    accuracy and robustness compared to tightly coupled approaches.
+  why_it_failed: ORB-SLAM VI treated IMU initialization as a separate phase decoupled
+    from the main SLAM optimization loop, so it could not use inertial information
+    from the very beginning of tracking, degrading accuracy and robustness compared
+    to tightly coupled approaches.
   span: s:011
 - approach: Prior multisession SLAM with isolated per-session maps
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior systems used DBoW2 bag-of-words place recognition but lacked a mechanism to seamlessly
-    merge separate maps when revisiting previously mapped areas, so each session produced an isolated
-    map preventing a coherent global representation.
+  why_it_failed: Prior systems used DBoW2 bag-of-words place recognition but lacked
+    a mechanism to seamlessly merge separate maps when revisiting previously mapped
+    areas, so each session produced an isolated map preventing a coherent global representation.
   span: s:009
 - approach: Visual-only SLAM without complementary inertial sensing
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Visual-only systems fail during long periods of poor visual information such as textureless
-    corridors or fast motion blur because they lack any complementary sensing modality to maintain pose
-    estimation when visual features are unavailable.
+  why_it_failed: Visual-only systems fail during long periods of poor visual information
+    such as textureless corridors or fast motion blur because they lack any complementary
+    sensing modality to maintain pose estimation when visual features are unavailable.
   span: s:013
 operator_interface:
   requires:
-  - A stream of noisy incremental measurements from at least two heterogeneous sensing modalities with
-    complementary failure modes
-  - A covariance-weighted residual formulation admitting joint MAP optimization over all state variables
-    simultaneously
-  - A graph-based data-association structure (covisibility or similarity graph) enabling localized sub-map
-    assembly
+  - A stream of noisy incremental measurements from at least two heterogeneous sensing
+    modalities with complementary failure modes
+  - A covariance-weighted residual formulation admitting joint MAP optimization over
+    all state variables simultaneously
+  - A graph-based data-association structure (covisibility or similarity graph) enabling
+    localized sub-map assembly
   produces:
-  - A real-time joint state estimate initialized within seconds of startup, with metric scale recovered
-    from the secondary modality
-  - A seamlessly merged global map assembled from multiple disjoint sub-maps via localized welding and
-    graph propagation
+  - A real-time joint state estimate initialized within seconds of startup, with metric
+    scale recovered from the secondary modality
+  - A seamlessly merged global map assembled from multiple disjoint sub-maps via localized
+    welding and graph propagation
   conflicts_with:
-  - Degenerate motion profiles lacking sufficient excitation in all degrees of freedom (e.g., pure planar
-    translation without rotation) prevent initialization of the secondary modality
-  - Extended periods of complete sensory deprivation exceeding the discard threshold cause active map
-    loss without recovery
+  - Degenerate motion profiles lacking sufficient excitation in all degrees of freedom
+    (e.g., pure planar translation without rotation) prevent initialization of the
+    secondary modality
+  - Extended periods of complete sensory deprivation exceeding the discard threshold
+    cause active map loss without recovery
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Unify three distinct sensing configurations (visual-only, visual–inertial, and multi-session)
-    into a single real-time MAP estimation pipeline by replacing a decoupled two-phase initialization
-    with a tightly coupled joint optimization that uses secondary-modality residuals from the first frame,
-    and by replacing a single monolithic map with a multi-map Atlas whose sub-maps are merged via localized
+  abstract_form: 'Unify three distinct sensing configurations (visual-only, visual–inertial,
+    and multi-session) into a single real-time MAP estimation pipeline by replacing
+    a decoupled two-phase initialization with a tightly coupled joint optimization
+    that uses secondary-modality residuals from the first frame, and by replacing
+    a single monolithic map with a multi-map Atlas whose sub-maps are merged via localized
     graph welding.
 
     '
-  before_state: 'A state estimator operating over a single sensing modality (or a secondary modality bolted
-    on after a slow, separate convergence phase), maintaining one monolithic map that cannot recover from
-    tracking loss and cannot merge across sessions.
+  before_state: 'A state estimator operating over a single sensing modality (or a
+    secondary modality bolted on after a slow, separate convergence phase), maintaining
+    one monolithic map that cannot recover from tracking loss and cannot merge across
+    sessions.
 
     '
-  obstacle: 'The secondary modality''s calibration (scale, bias, gravity) requires 20–30 seconds of joint
-    optimization to converge within acceptable error, leaving a critical startup window where the estimator
-    operates without the secondary modality''s information; additionally, a single-map architecture has
-    no mechanism to survive or recover from extended tracking loss, and no mechanism to merge disjoint
-    sub-maps into a coherent global representation.
+  obstacle: 'The secondary modality''s calibration (scale, bias, gravity) requires
+    20–30 seconds of joint optimization to converge within acceptable error, leaving
+    a critical startup window where the estimator operates without the secondary modality''s
+    information; additionally, a single-map architecture has no mechanism to survive
+    or recover from extended tracking loss, and no mechanism to merge disjoint sub-maps
+    into a coherent global representation.
 
     '
-  transformation: '(1) Reformulate secondary-modality calibration as a set of covariance-weighted residuals
-    appended to the primary-modality MAP objective, enabling joint optimization from the first frame and
-    reducing initialization to a few seconds. (2) Introduce a multi-map architecture: when tracking is
-    lost, spawn a new active map; when place recognition detects a revisit, assemble a welding window
-    from covisibility-graph neighbors, perform local rigid alignment, then propagate corrections across
-    the full map via pose-graph optimization. (3) Abstract the sensing model behind a projection/unprojection
-    interface so that multiple sensor geometries are handled by the same optimization kernel.
+  transformation: '(1) Reformulate secondary-modality calibration as a set of covariance-weighted
+    residuals appended to the primary-modality MAP objective, enabling joint optimization
+    from the first frame and reducing initialization to a few seconds. (2) Introduce
+    a multi-map architecture: when tracking is lost, spawn a new active map; when
+    place recognition detects a revisit, assemble a welding window from covisibility-graph
+    neighbors, perform local rigid alignment, then propagate corrections across the
+    full map via pose-graph optimization. (3) Abstract the sensing model behind a
+    projection/unprojection interface so that multiple sensor geometries are handled
+    by the same optimization kernel.
 
     '
-  invariant_exploited: 'The preintegrated secondary-modality increment (rotation, velocity, position change)
-    is a function only of the raw measurements and bias parameters, independent of the state trajectory;
-    this allows the increment to be treated as a fixed noisy observation whose residual against the predicted
-    state change is a valid MAP term from the very first frame, bypassing the need for a converged separate
-    initialization phase.
+  invariant_exploited: 'The preintegrated secondary-modality increment (rotation,
+    velocity, position change) is a function only of the raw measurements and bias
+    parameters, independent of the state trajectory; this allows the increment to
+    be treated as a fixed noisy observation whose residual against the predicted state
+    change is a valid MAP term from the very first frame, bypassing the need for a
+    converged separate initialization phase.
 
     '
-  cost_paid: 'The welding-window merge is approximate: local alignment is exact within the window but
-    corrections to distant parts of the map are propagated via pose-graph optimization, introducing drift-dependent
-    error proportional to the graph''s longest shortest-path. The 15-second discard threshold for post-initialization
-    maps is a heuristic cutoff that may discard valid maps in scenarios with brief but genuine tracking
-    loss. The abstract camera interface adds a small per-frame dispatch overhead for projection/unprojection
-    calls.
+  cost_paid: 'The welding-window merge is approximate: local alignment is exact within
+    the window but corrections to distant parts of the map are propagated via pose-graph
+    optimization, introducing drift-dependent error proportional to the graph''s longest
+    shortest-path. The 15-second discard threshold for post-initialization maps is
+    a heuristic cutoff that may discard valid maps in scenarios with brief but genuine
+    tracking loss. The abstract camera interface adds a small per-frame dispatch overhead
+    for projection/unprojection calls.
 
     '
   preconditions:
-  - At least two sensing modalities with complementary failure modes must be available (e.g., visual features
-    and inertial measurements)
-  - The secondary modality must provide preintegrated increments with associated covariance matrices over
-    consecutive primary-modality frames
-  - A covisibility or similarity graph over keyframes must be maintained to define welding windows for
-    map merging
-  - Sufficient motion excitation (non-degenerate trajectories with rotation) must occur within the initialization
-    window
+  - At least two sensing modalities with complementary failure modes must be available
+    (e.g., visual features and inertial measurements)
+  - The secondary modality must provide preintegrated increments with associated covariance
+    matrices over consecutive primary-modality frames
+  - A covisibility or similarity graph over keyframes must be maintained to define
+    welding windows for map merging
+  - Sufficient motion excitation (non-degenerate trajectories with rotation) must
+    occur within the initialization window
   failure_modes:
-  - Degenerate motion (pure rotation, planar translation without roll/pitch change) prevents secondary-modality
-    initialization, causing the system to fall back to primary-modality-only operation with unknown scale
-  - Extended sensory deprivation beyond the discard threshold causes the active map to be thrown away;
-    if the environment is never revisited, the information is permanently lost
-  - In scenes with very large depth range relative to baseline, triangulation precision degrades, reducing
-    the accuracy of the primary-modality residuals and weakening the joint MAP estimate
+  - Degenerate motion (pure rotation, planar translation without roll/pitch change)
+    prevents secondary-modality initialization, causing the system to fall back to
+    primary-modality-only operation with unknown scale
+  - Extended sensory deprivation beyond the discard threshold causes the active map
+    to be thrown away; if the environment is never revisited, the information is permanently
+    lost
+  - In scenes with very large depth range relative to baseline, triangulation precision
+    degrades, reducing the accuracy of the primary-modality residuals and weakening
+    the joint MAP estimate
 sources:
 - id: W3043971245
-  title: 'ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual–Inertial, and Multimap SLAM'
+  title: 'ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual–Inertial,
+    and Multimap SLAM'
   url: https://doi.org/10.1109/tro.2021.3075644
 solves:
 - P-orb-slam3-an-accurate-open-source-library-for-visual-vis
@@ -197,6 +221,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

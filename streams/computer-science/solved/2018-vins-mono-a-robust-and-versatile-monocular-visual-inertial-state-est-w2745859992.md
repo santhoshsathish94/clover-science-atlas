@@ -12,158 +12,181 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b237a8dcd9fc57b57c4e5f210d7a58a731f01ddef3b49500179ac565715a3aac
-one_sentence_insight: VINS-Mono fuses a monocular camera with a low-cost IMU into a real-time, metric-scale
-  state estimator by preintegrating IMU measurements and optimizing them jointly with visual features
-  in a sliding window.
-the_trick: Preintegrate raw IMU measurements between consecutive keyframes into three compact residual
-  terms — delta-rotation, delta-velocity, delta-position — and propagate their covariance and bias Jacobians
-  recursively so that the optimizer can correct for bias changes via a first-order linear approximation
-  without ever re-propagating the raw IMU stream. This decouples the IMU contribution from the current
-  pose estimate, making tightly coupled visual-inertial optimization tractable at real-time rates on embedded
-  hardware.
-counterfactual: Without preintegration, every pose adjustment during optimization would require full re-propagation
-  of all raw IMU samples between frames, creating a computational bottleneck that makes real-time tightly
-  coupled VIO infeasible on embedded platforms. The optimizer would also lose the ability to cheaply update
-  bias corrections, forcing expensive iterative re-estimation of the entire inertial trajectory.
+one_sentence_insight: VINS-Mono fuses a monocular camera with a low-cost IMU into
+  a real-time, metric-scale state estimator by preintegrating IMU measurements and
+  optimizing them jointly with visual features in a sliding window.
+the_trick: Preintegrate raw IMU measurements between consecutive keyframes into three
+  compact residual terms — delta-rotation, delta-velocity, delta-position — and propagate
+  their covariance and bias Jacobians recursively so that the optimizer can correct
+  for bias changes via a first-order linear approximation without ever re-propagating
+  the raw IMU stream. This decouples the IMU contribution from the current pose estimate,
+  making tightly coupled visual-inertial optimization tractable at real-time rates
+  on embedded hardware.
+counterfactual: Without preintegration, every pose adjustment during optimization
+  would require full re-propagation of all raw IMU samples between frames, creating
+  a computational bottleneck that makes real-time tightly coupled VIO infeasible on
+  embedded platforms. The optimizer would also lose the ability to cheaply update
+  bias corrections, forcing expensive iterative re-estimation of the entire inertial
+  trajectory.
 enabling_conditions:
-- A low-cost MEMS IMU rigidly calibrated with the monocular camera (extrinsic rotation and translation
-  known or estimable)
-- Sufficient visual texture and parallax to maintain 100–300 tracked features per frame for triangulation
-  and initialization
-- Gravity observable from sustained IMU measurements during initialization, enabling metric scale recovery
-  without external sensors
-- Sliding-window optimization with marginalization to bound computational cost while retaining enough
-  constraints for observability
+- A low-cost MEMS IMU rigidly calibrated with the monocular camera (extrinsic rotation
+  and translation known or estimable)
+- Sufficient visual texture and parallax to maintain 100–300 tracked features per
+  frame for triangulation and initialization
+- Gravity observable from sustained IMU measurements during initialization, enabling
+  metric scale recovery without external sensors
+- Sliding-window optimization with marginalization to bound computational cost while
+  retaining enough constraints for observability
 problem_structure:
-  objects: A sequence of 3D rigid-body poses (position, velocity, orientation), IMU bias states (gyroscope
-    and accelerometer), inverse feature depths, and spatial extrinsic parameters (rotation and translation
-    between camera and IMU), all represented as elements of a nonlinear manifold (SO(3) for orientation,
-    R^3 for position/velocity/bias).
-  unknown: The full state trajectory — camera poses, velocities, IMU biases, feature depths, and temporal
-    extrinsics — at each keyframe, estimated in real time from a sliding window of visual feature observations
-    and preintegrated IMU measurements.
-  constraints: Monocular vision provides only projective (up-to-scale) measurements; absolute scale and
-    gravity direction must be recovered from IMU-visual alignment during initialization. IMU measurements
-    are corrupted by time-varying bias and noise, and double integration amplifies errors quadratically.
-    The system must maintain real-time performance (camera-rate output) on embedded hardware with limited
-    compute.
-  objective: Minimize a joint cost function composed of visual reprojection residuals on the unit sphere
-    tangent plane and IMU preintegrated residuals (position, velocity, rotation increments with bias Jacobians),
-    subject to a sliding-window constraint with marginalization of old states.
-  regime: Real-time online estimation at camera frame rates (roughly 20 Hz) with a bounded sliding window
-    of keyframes; operates across scales from small indoor AR scenarios to medium-scale drone flight to
-    multi-hundred-meter outdoor trajectories.
-  invariants: Gravity direction and magnitude are constant in the world frame and become observable after
-    initialization. Roll and pitch are drift-free because gravity anchors them, so the pose graph can
-    safely fix them during global optimization. The preintegrated IMU residuals are independent of the
-    current state estimate, depending only on bias corrections via first-order Jacobians.
+  objects: A sequence of 3D rigid-body poses (position, velocity, orientation), IMU
+    bias states (gyroscope and accelerometer), inverse feature depths, and spatial
+    extrinsic parameters (rotation and translation between camera and IMU), all represented
+    as elements of a nonlinear manifold (SO(3) for orientation, R^3 for position/velocity/bias).
+  unknown: The full state trajectory — camera poses, velocities, IMU biases, feature
+    depths, and temporal extrinsics — at each keyframe, estimated in real time from
+    a sliding window of visual feature observations and preintegrated IMU measurements.
+  constraints: Monocular vision provides only projective (up-to-scale) measurements;
+    absolute scale and gravity direction must be recovered from IMU-visual alignment
+    during initialization. IMU measurements are corrupted by time-varying bias and
+    noise, and double integration amplifies errors quadratically. The system must
+    maintain real-time performance (camera-rate output) on embedded hardware with
+    limited compute.
+  objective: Minimize a joint cost function composed of visual reprojection residuals
+    on the unit sphere tangent plane and IMU preintegrated residuals (position, velocity,
+    rotation increments with bias Jacobians), subject to a sliding-window constraint
+    with marginalization of old states.
+  regime: Real-time online estimation at camera frame rates (roughly 20 Hz) with a
+    bounded sliding window of keyframes; operates across scales from small indoor
+    AR scenarios to medium-scale drone flight to multi-hundred-meter outdoor trajectories.
+  invariants: Gravity direction and magnitude are constant in the world frame and
+    become observable after initialization. Roll and pitch are drift-free because
+    gravity anchors them, so the pose graph can safely fix them during global optimization.
+    The preintegrated IMU residuals are independent of the current state estimate,
+    depending only on bias corrections via first-order Jacobians.
 failed_attempts:
-- approach: Double integration of raw IMU measurements over extended time periods without proper covariance
-    tracking
+- approach: Double integration of raw IMU measurements over extended time periods
+    without proper covariance tracking
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Double integration of noisy IMU acceleration amplifies bias errors quadratically over
-    time, and without proper covariance propagation the uncertainty grows uncontrollably, making long-term
-    inertial navigation unreliable.
+  why_it_failed: Double integration of noisy IMU acceleration amplifies bias errors
+    quadratically over time, and without proper covariance propagation the uncertainty
+    grows uncontrollably, making long-term inertial navigation unreliable.
   span: s:003
-- approach: Methods that added gyroscope bias calibration but still re-propagated raw IMU data whenever
-    a pose estimate changed during optimization
+- approach: Methods that added gyroscope bias calibration but still re-propagated
+    raw IMU data whenever a pose estimate changed during optimization
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Because IMU state propagation depends on the current pose estimate, every optimization
-    step that adjusts a pose requires re-propagating all IMU data between frames, creating a computational
-    bottleneck that prevents real-time tightly coupled optimization on embedded hardware.
+  why_it_failed: Because IMU state propagation depends on the current pose estimate,
+    every optimization step that adjusts a pose requires re-propagating all IMU data
+    between frames, creating a computational bottleneck that prevents real-time tightly
+    coupled optimization on embedded hardware.
   span: s:015
-- approach: Reinitialization and failure recovery methods based on SVO requiring additional downward-facing
-    distance sensors to recover metric scale
+- approach: Reinitialization and failure recovery methods based on SVO requiring additional
+    downward-facing distance sensors to recover metric scale
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Monocular vision alone cannot observe absolute scale, and these methods required extra
-    downward-facing distance sensors to recover metric scale after failure, adding hardware complexity
-    that defeats the purpose of a minimal sensor suite.
+  why_it_failed: Monocular vision alone cannot observe absolute scale, and these methods
+    required extra downward-facing distance sensors to recover metric scale after
+    failure, adding hardware complexity that defeats the purpose of a minimal sensor
+    suite.
   span: s:003
-- approach: Absence of a unified framework combining robust initialization, tightly coupled optimization,
-    loop closure relocalization, and global pose graph optimization in a single monocular VIO system
+- approach: Absence of a unified framework combining robust initialization, tightly
+    coupled optimization, loop closure relocalization, and global pose graph optimization
+    in a single monocular VIO system
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: No prior system addressed all four stages — initialization, sliding-window optimization,
-    loop closure, and global pose graph — in one monocular VIO pipeline, leaving a gap for versatile deployment
-    across different scales and environments without external infrastructure.
+  why_it_failed: No prior system addressed all four stages — initialization, sliding-window
+    optimization, loop closure, and global pose graph — in one monocular VIO pipeline,
+    leaving a gap for versatile deployment across different scales and environments
+    without external infrastructure.
   span: s:002
 operator_interface:
   requires:
-  - Two complementary noisy sensors whose error modes are structurally orthogonal (one drifts in scale,
-    one drifts in bias)
-  - A compact sufficient-statistic summary exists for the high-rate sensor between low-rate observation
-    events, with analytically computable Jacobians w.r.t. nuisance parameters
-  - A sliding-window or finite-horizon formulation so that the joint optimization remains bounded in dimension
+  - Two complementary noisy sensors whose error modes are structurally orthogonal
+    (one drifts in scale, one drifts in bias)
+  - A compact sufficient-statistic summary exists for the high-rate sensor between
+    low-rate observation events, with analytically computable Jacobians w.r.t. nuisance
+    parameters
+  - A sliding-window or finite-horizon formulation so that the joint optimization
+    remains bounded in dimension
   produces:
-  - A real-time, metric-scale, six-DOF state estimate with bounded drift corrected by a low-DOF global
-    consistency pass
-  - A lightweight global pose graph whose optimization dimension is reduced by fixing drift-free observables
+  - A real-time, metric-scale, six-DOF state estimate with bounded drift corrected
+    by a low-DOF global consistency pass
+  - A lightweight global pose graph whose optimization dimension is reduced by fixing
+    drift-free observables
   conflicts_with:
-  - Environments where the low-rate sensor cannot extract sufficient features for initialization or tracking
-    (degenerate or textureless input)
-  - High-rate sensor noise so large that first-order bias Jacobian approximation is invalid over the inter-frame
-    interval
-  - Scenarios requiring full-state consistency at every output step (motion-only mode trades global consistency
-    for latency)
+  - Environments where the low-rate sensor cannot extract sufficient features for
+    initialization or tracking (degenerate or textureless input)
+  - High-rate sensor noise so large that first-order bias Jacobian approximation is
+    invalid over the inter-frame interval
+  - Scenarios requiring full-state consistency at every output step (motion-only mode
+    trades global consistency for latency)
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Replace a high-rate noisy signal''s full raw history between observation events with
-    a compact precomputed residual (increment summary plus recursively propagated covariance and Jacobians),
-    so that adjusting the state estimate only requires a first-order bias correction on the residual rather
-    than re-processing the entire raw signal history.
+  abstract_form: 'Replace a high-rate noisy signal''s full raw history between observation
+    events with a compact precomputed residual (increment summary plus recursively
+    propagated covariance and Jacobians), so that adjusting the state estimate only
+    requires a first-order bias correction on the residual rather than re-processing
+    the entire raw signal history.
 
     '
-  before_state: 'A state estimator must jointly optimize over poses driven by both a low-rate observation
-    stream and a high-rate noisy measurement stream, where the high-rate stream''s contribution to the
-    cost function depends on the current state estimate — meaning any adjustment to the state invalidates
-    all previously computed high-rate contributions.
+  before_state: 'A state estimator must jointly optimize over poses driven by both
+    a low-rate observation stream and a high-rate noisy measurement stream, where
+    the high-rate stream''s contribution to the cost function depends on the current
+    state estimate — meaning any adjustment to the state invalidates all previously
+    computed high-rate contributions.
 
     '
-  obstacle: 'The high-rate measurement stream''s contribution to the optimization is state-dependent:
-    every pose adjustment requires re-propagating the entire high-rate measurement history between observation
-    events, creating a computational bottleneck that scales with measurement density and prevents real-time
-    tightly coupled optimization.
+  obstacle: 'The high-rate measurement stream''s contribution to the optimization
+    is state-dependent: every pose adjustment requires re-propagating the entire high-rate
+    measurement history between observation events, creating a computational bottleneck
+    that scales with measurement density and prevents real-time tightly coupled optimization.
 
     '
-  transformation: 'Precompute, between consecutive low-rate observation events, a compact residual consisting
-    of (1) an increment summary (net change in position, velocity, and rotation), (2) a covariance matrix,
-    and (3) analytic Jacobians of the increment with respect to the nuisance bias parameters — all computed
-    independently of the current state estimate via recursive propagation. During optimization, the residual
-    is corrected for bias changes via first-order Jacobian approximation: corrected_increment ≈ nominal_increment
-    + J_bias · delta_bias, eliminating the need for re-propagation.
+  transformation: 'Precompute, between consecutive low-rate observation events, a
+    compact residual consisting of (1) an increment summary (net change in position,
+    velocity, and rotation), (2) a covariance matrix, and (3) analytic Jacobians of
+    the increment with respect to the nuisance bias parameters — all computed independently
+    of the current state estimate via recursive propagation. During optimization,
+    the residual is corrected for bias changes via first-order Jacobian approximation:
+    corrected_increment ≈ nominal_increment + J_bias · delta_bias, eliminating the
+    need for re-propagation.
 
     '
-  invariant_exploited: 'The high-rate measurement increments between two fixed observation events are
-    independent of the absolute state at those events (they depend only on the sensor readings and the
-    bias parameters). This factorization allows the increment to be precomputed once and corrected for
-    bias perturbations via a first-order Taylor expansion, exploiting the smooth dependence of the increment
-    on the bias parameters.
+  invariant_exploited: 'The high-rate measurement increments between two fixed observation
+    events are independent of the absolute state at those events (they depend only
+    on the sensor readings and the bias parameters). This factorization allows the
+    increment to be precomputed once and corrected for bias perturbations via a first-order
+    Taylor expansion, exploiting the smooth dependence of the increment on the bias
+    parameters.
 
     '
-  cost_paid: 'First-order approximation error in the bias correction (valid only for small bias deviations
-    from the nominal operating point); recursive covariance propagation adds O(n_imu) overhead during
-    precomputation but is amortized because it runs once per inter-frame interval; the sliding-window
-    formulation bounds the optimization dimension but discards states that fall outside the window, trading
+  cost_paid: 'First-order approximation error in the bias correction (valid only for
+    small bias deviations from the nominal operating point); recursive covariance
+    propagation adds O(n_imu) overhead during precomputation but is amortized because
+    it runs once per inter-frame interval; the sliding-window formulation bounds the
+    optimization dimension but discards states that fall outside the window, trading
     long-term memory for bounded compute.
 
     '
   preconditions:
-  - The high-rate sensor's increment between two observation events must be computable independently of
-    the absolute state at those events (state-independent factorization)
-  - The dependence of the increment on nuisance bias parameters must be smooth enough that a first-order
-    Jacobian approximation is accurate over the expected bias deviation range
-  - A low-rate observation stream must exist to anchor the precomputation intervals and provide absolute
-    reference for correcting high-rate drift
+  - The high-rate sensor's increment between two observation events must be computable
+    independently of the absolute state at those events (state-independent factorization)
+  - The dependence of the increment on nuisance bias parameters must be smooth enough
+    that a first-order Jacobian approximation is accurate over the expected bias deviation
+    range
+  - A low-rate observation stream must exist to anchor the precomputation intervals
+    and provide absolute reference for correcting high-rate drift
   failure_modes:
-  - If the high-rate sensor noise is so large that the first-order bias Jacobian approximation is invalid
-    over the inter-frame interval, the corrected residual diverges from the true increment
-  - If the low-rate observation stream becomes uninformative (e.g., insufficient features for tracking),
-    the anchor is lost and the preintegrated residuals accumulate unbounded drift with no correction mechanism
-  - If the inter-frame interval is too long (low frame rate or dropped frames), higher-order terms in
-    the bias correction become significant and the linearization error grows beyond acceptable bounds
+  - If the high-rate sensor noise is so large that the first-order bias Jacobian approximation
+    is invalid over the inter-frame interval, the corrected residual diverges from
+    the true increment
+  - If the low-rate observation stream becomes uninformative (e.g., insufficient features
+    for tracking), the anchor is lost and the preintegrated residuals accumulate unbounded
+    drift with no correction mechanism
+  - If the inter-frame interval is too long (low frame rate or dropped frames), higher-order
+    terms in the bias correction become significant and the linearization error grows
+    beyond acceptable bounds
 sources:
 - id: W2745859992
   title: 'VINS-Mono: A Robust and Versatile Monocular Visual-Inertial State Estimator'
@@ -211,6 +234,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

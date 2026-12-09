@@ -12,146 +12,166 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 66f8024cd620091e2699e933051efb1a4115bc78a25ee8d1fe67b6677227aaad
-one_sentence_insight: Embedding reflection data, refinement instructions, and results into a single self-contained
-  CIF file with checksums eliminates data fragmentation and enables full independent verification of published
-  crystal structures.
-the_trick: SHELXL embeds .hkl reflection data, .res results, and .fab partial structure factors directly
-  into one CIF file, making it a complete archival unit extractable via SHREDCIF for continued refinement.
-  This single-file approach, combined with a strict no-external-dependencies philosophy, ensures that
-  any reader can reproduce or verify a published structure from the deposited CIF alone without needing
-  access to separate data files or external software.
-counterfactual: Without embedded reflection data, journals requiring only atom coordinates cannot verify
-  whether the underlying data actually supports published claims, as demonstrated by retractions of protein
-  structures where deposited data contradicted ligand-binding assertions. Data fragmentation across multiple
-  file types makes archival incomplete and reproducibility impossible.
+one_sentence_insight: Embedding reflection data, refinement instructions, and results
+  into a single self-contained CIF file with checksums eliminates data fragmentation
+  and enables full independent verification of published crystal structures.
+the_trick: SHELXL embeds .hkl reflection data, .res results, and .fab partial structure
+  factors directly into one CIF file, making it a complete archival unit extractable
+  via SHREDCIF for continued refinement. This single-file approach, combined with
+  a strict no-external-dependencies philosophy, ensures that any reader can reproduce
+  or verify a published structure from the deposited CIF alone without needing access
+  to separate data files or external software.
+counterfactual: Without embedded reflection data, journals requiring only atom coordinates
+  cannot verify whether the underlying data actually supports published claims, as
+  demonstrated by retractions of protein structures where deposited data contradicted
+  ligand-binding assertions. Data fragmentation across multiple file types makes archival
+  incomplete and reproducibility impossible.
 enabling_conditions:
-- CIF format flexible enough to carry reflection data, refinement instructions, and metadata in a single
-  file
-- SHREDCIF utility available to extract .hkl and .ins files from CIF for continued refinement
+- CIF format flexible enough to carry reflection data, refinement instructions, and
+  metadata in a single file
+- SHREDCIF utility available to extract .hkl and .ins files from CIF for continued
+  refinement
 - Checksum mechanism embedded in CIF to detect data corruption
-- SHELXL reads CIF items appended after reflection data to populate output fields, preserving collection
-  metadata
+- SHELXL reads CIF items appended after reflection data to populate output fields,
+  preserving collection metadata
 problem_structure:
-  objects: Crystal structures represented as sets of atoms with fractional coordinates, anisotropic displacement
-    parameters, and occupancies; X-ray or neutron reflection intensity data indexed by Miller indices;
-    refinement instruction files specifying restraints, constraints, and disorder models.
-  unknown: Best-fit atomic positions, displacement parameters, and occupancies that minimize the difference
-    between observed and calculated structure factor amplitudes, plus the absolute structure (Flack parameter)
-    and disorder decomposition.
-  constraints: Displacement parameters must remain positive-definite; bonded atoms must exhibit physically
-    reasonable relative motion (RIGU condition); atoms in different disorder PARTs must maintain correct
-    bonding connectivity; equivalent reflections after Friedel-pair scaling are not independent observations;
-    TWIN matrix elements must be near integers to be meaningful.
-  objective: Minimize the residual between observed and calculated structure factors while maintaining
-    chemical and physical plausibility of the refined model, ensuring archival completeness and reproducibility.
-  regime: Single-crystal X-ray and neutron diffraction at temperatures from cryogenic (9 K) to ambient;
-    structures ranging from simple ordered solids to complex twinned, disordered, or solvent-containing
-    materials.
-  invariants: Crystallographic symmetry operations of the space group; Laue-group classification of unique
-    reflections; checksum integrity of embedded data; positive-definiteness of displacement parameter
-    matrices.
+  objects: Crystal structures represented as sets of atoms with fractional coordinates,
+    anisotropic displacement parameters, and occupancies; X-ray or neutron reflection
+    intensity data indexed by Miller indices; refinement instruction files specifying
+    restraints, constraints, and disorder models.
+  unknown: Best-fit atomic positions, displacement parameters, and occupancies that
+    minimize the difference between observed and calculated structure factor amplitudes,
+    plus the absolute structure (Flack parameter) and disorder decomposition.
+  constraints: Displacement parameters must remain positive-definite; bonded atoms
+    must exhibit physically reasonable relative motion (RIGU condition); atoms in
+    different disorder PARTs must maintain correct bonding connectivity; equivalent
+    reflections after Friedel-pair scaling are not independent observations; TWIN
+    matrix elements must be near integers to be meaningful.
+  objective: Minimize the residual between observed and calculated structure factors
+    while maintaining chemical and physical plausibility of the refined model, ensuring
+    archival completeness and reproducibility.
+  regime: Single-crystal X-ray and neutron diffraction at temperatures from cryogenic
+    (9 K) to ambient; structures ranging from simple ordered solids to complex twinned,
+    disordered, or solvent-containing materials.
+  invariants: Crystallographic symmetry operations of the space group; Laue-group
+    classification of unique reflections; checksum integrity of embedded data; positive-definiteness
+    of displacement parameter matrices.
 failed_attempts:
 - approach: Full-matrix refinement of the Flack parameter for absolute structure determination
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Refining the Flack parameter as a free parameter in full-matrix least-squares refinement
-    led to substantial overestimation of its standard uncertainty, making the parameter unreliable for
-    determining absolute configuration.
+  why_it_failed: Refining the Flack parameter as a free parameter in full-matrix least-squares
+    refinement led to substantial overestimation of its standard uncertainty, making
+    the parameter unreliable for determining absolute configuration.
   span: s:023
-- approach: Using total number of observations (including scaled equivalent reflections) in uncertainty
-    formulas
+- approach: Using total number of observations (including scaled equivalent reflections)
+    in uncertainty formulas
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Standard practice of scaling data to make equivalent reflections (including Friedel opposites)
-    more equal meant these reflections could no longer be regarded as independent observations, yet SHELXL
-    continued using the inflated observation count rather than unique reflections in its uncertainty formula.
+  why_it_failed: Standard practice of scaling data to make equivalent reflections
+    (including Friedel opposites) more equal meant these reflections could no longer
+    be regarded as independent observations, yet SHELXL continued using the inflated
+    observation count rather than unique reflections in its uncertainty formula.
   span: s:024
 - approach: Standard PART-based disorder modeling without cross-PART bonding
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Atoms in different PART numbers were not considered bonded to each other, which broke
-    connectivity for hydrogen-atom generation and restraints in disorder-within-disorder scenarios, making
-    correct modeling of nested disorder impossible.
+  why_it_failed: Atoms in different PART numbers were not considered bonded to each
+    other, which broke connectivity for hydrogen-atom generation and restraints in
+    disorder-within-disorder scenarios, making correct modeling of nested disorder
+    impossible.
   span: s:027
-- approach: Allowing atomic displacement parameters to refine freely without lower-bound enforcement
+- approach: Allowing atomic displacement parameters to refine freely without lower-bound
+    enforcement
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Atomic displacement parameters refining to appreciably negative values caused numerical
-    instability in the refinement, and no systematic solution existed to prevent or correct nonpositive-definite
-    displacement matrices.
+  why_it_failed: Atomic displacement parameters refining to appreciably negative values
+    caused numerical instability in the refinement, and no systematic solution existed
+    to prevent or correct nonpositive-definite displacement matrices.
   span: s:031
 operator_interface:
   requires:
-  - Reflection intensity data indexed to a crystallographic unit cell with known Laue-group symmetry
+  - Reflection intensity data indexed to a crystallographic unit cell with known Laue-group
+    symmetry
   - A starting structural model (atom positions, approximate displacement parameters)
   - CIF-compliant metadata fields for data-collection provenance
   produces:
-  - A single self-contained CIF file embedding reflection data, refinement instructions, and results with
-    checksums for full reproducibility
-  - Refined atomic coordinates and displacement parameters with correctly scaled standard uncertainties
-    (unique-reflection counting)
+  - A single self-contained CIF file embedding reflection data, refinement instructions,
+    and results with checksums for full reproducibility
+  - Refined atomic coordinates and displacement parameters with correctly scaled standard
+    uncertainties (unique-reflection counting)
   - Chemically reasonable displacement ellipsoids enforced by rigid-bond restraints
   conflicts_with:
-  - Twin matrix elements differing by more than 0.1 from integers (TWIN instruction fails)
-  - Disordered solvent modeled by ABIN/SQUEEZE when normal disorder modeling is feasible (over-application)
-  - Low-temperature neutron data where rigid-bond assumption conflicts with zero-point motion amplitude
-    differences between light and heavy atoms
+  - Twin matrix elements differing by more than 0.1 from integers (TWIN instruction
+    fails)
+  - Disordered solvent modeled by ABIN/SQUEEZE when normal disorder modeling is feasible
+    (over-application)
+  - Low-temperature neutron data where rigid-bond assumption conflicts with zero-point
+    motion amplitude differences between light and heavy atoms
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A multi-file, multi-format data pipeline is collapsed into a single self-contained archival
-    container by embedding all intermediate representations (raw observations, refinement instructions,
-    partial results) into one checksummed file, while simultaneously replacing unstable full-matrix parameter
-    estimation with post-hoc Bayesian or constraint-based corrections for specific failure-prone parameters.
+  abstract_form: 'A multi-file, multi-format data pipeline is collapsed into a single
+    self-contained archival container by embedding all intermediate representations
+    (raw observations, refinement instructions, partial results) into one checksummed
+    file, while simultaneously replacing unstable full-matrix parameter estimation
+    with post-hoc Bayesian or constraint-based corrections for specific failure-prone
+    parameters.
 
     '
-  before_state: 'A refinement workflow where observations, model parameters, and refinement instructions
-    are stored in separate interdependent files with no integrity checks; certain parameters (e.g., absolute-structure
-    parameter, displacement parameters for light atoms, cross-partition connectivity) are estimated by
-    a monolithic least-squares procedure that overestimates uncertainty or produces non-physical values.
+  before_state: 'A refinement workflow where observations, model parameters, and refinement
+    instructions are stored in separate interdependent files with no integrity checks;
+    certain parameters (e.g., absolute-structure parameter, displacement parameters
+    for light atoms, cross-partition connectivity) are estimated by a monolithic least-squares
+    procedure that overestimates uncertainty or produces non-physical values.
 
     '
-  obstacle: '(1) Fragmented file formats prevent end-to-end verification of published results from deposited
-    data alone. (2) A monolithic refinement treats all parameters uniformly, so parameters with known
-    statistical pathologies (correlated equivalents inflating observation counts, light-atom displacement
-    parameters drifting negative, disconnected partitions breaking bonding topology) are not individually
-    corrected.
+  obstacle: '(1) Fragmented file formats prevent end-to-end verification of published
+    results from deposited data alone. (2) A monolithic refinement treats all parameters
+    uniformly, so parameters with known statistical pathologies (correlated equivalents
+    inflating observation counts, light-atom displacement parameters drifting negative,
+    disconnected partitions breaking bonding topology) are not individually corrected.
 
     '
-  transformation: '(a) Embed all auxiliary files into a single container with checksums and a self-extraction
-    utility. (b) Replace full-matrix estimation of the absolute-structure parameter with a post-refinement
-    Bayesian or Friedel-quotient estimator. (c) Introduce a cross-partition bonding directive that restores
-    connectivity for H-atom generation and restraints. (d) Apply a threshold-clipping rule on displacement
-    parameters to enforce positive-definiteness. (e) Switch uncertainty denominator from total observations
-    to unique reflections per Laue group.
+  transformation: '(a) Embed all auxiliary files into a single container with checksums
+    and a self-extraction utility. (b) Replace full-matrix estimation of the absolute-structure
+    parameter with a post-refinement Bayesian or Friedel-quotient estimator. (c) Introduce
+    a cross-partition bonding directive that restores connectivity for H-atom generation
+    and restraints. (d) Apply a threshold-clipping rule on displacement parameters
+    to enforce positive-definiteness. (e) Switch uncertainty denominator from total
+    observations to unique reflections per Laue group.
 
     '
-  invariant_exploited: 'The crystallographic Laue-group symmetry guarantees that equivalent reflections
-    (including Friedel opposites) are statistically correlated after scaling, so the number of truly independent
-    observations equals the number of unique reflections per Laue group—not the total count. The rigid-bond
-    physical constraint (relative displacement perpendicular to the bond) provides a low-dimensional subspace
-    projection that regularizes displacement parameters without over-constraining the model.
+  invariant_exploited: 'The crystallographic Laue-group symmetry guarantees that equivalent
+    reflections (including Friedel opposites) are statistically correlated after scaling,
+    so the number of truly independent observations equals the number of unique reflections
+    per Laue group—not the total count. The rigid-bond physical constraint (relative
+    displacement perpendicular to the bond) provides a low-dimensional subspace projection
+    that regularizes displacement parameters without over-constraining the model.
 
     '
-  cost_paid: 'Post-refinement estimation of the absolute-structure parameter sacrifices simultaneous correlation
-    with other parameters (slightly larger standard uncertainty in coupled parameters). Threshold-clipping
-    of displacement parameters introduces a small bias for genuinely anharmonic or low-temperature cases.
-    The single-CIF container increases file size but eliminates external dependencies.
+  cost_paid: 'Post-refinement estimation of the absolute-structure parameter sacrifices
+    simultaneous correlation with other parameters (slightly larger standard uncertainty
+    in coupled parameters). Threshold-clipping of displacement parameters introduces
+    a small bias for genuinely anharmonic or low-temperature cases. The single-CIF
+    container increases file size but eliminates external dependencies.
 
     '
   preconditions:
-  - Reflection data must be indexable to a crystallographic unit cell with known Laue-group symmetry
-  - A starting structural model with approximate atom positions must exist before refinement
-  - The refinement target function must be expressible as a least-squares residual between observed and
-    calculated structure-factor amplitudes
+  - Reflection data must be indexable to a crystallographic unit cell with known Laue-group
+    symmetry
+  - A starting structural model with approximate atom positions must exist before
+    refinement
+  - The refinement target function must be expressible as a least-squares residual
+    between observed and calculated structure-factor amplitudes
   failure_modes:
-  - Twin matrix elements differing by more than 0.1 from integers cause the twinning operator to fail
-    silently
-  - At very low temperatures the rigid-bond restraint conflicts with zero-point motion, producing slightly
-    squashed displacement ellipsoids for light atoms
-  - The ABIN/SQUEEZE solvent-masking approach is misapplied when disordered solvent could be modeled explicitly,
-    yielding unphysical bulk-solvent corrections
-  - Isotropic displacement parameter riding models (1.2× or 1.5× attached-atom U) are unjustified at low
-    temperatures
+  - Twin matrix elements differing by more than 0.1 from integers cause the twinning
+    operator to fail silently
+  - At very low temperatures the rigid-bond restraint conflicts with zero-point motion,
+    producing slightly squashed displacement ellipsoids for light atoms
+  - The ABIN/SQUEEZE solvent-masking approach is misapplied when disordered solvent
+    could be modeled explicitly, yielding unphysical bulk-solvent corrections
+  - Isotropic displacement parameter riding models (1.2× or 1.5× attached-atom U)
+    are unjustified at low temperatures
 sources:
 - id: W1969360633
   title: Crystal structure refinement with SHELXL
@@ -200,6 +220,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

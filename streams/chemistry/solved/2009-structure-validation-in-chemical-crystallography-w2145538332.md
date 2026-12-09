@@ -12,145 +12,169 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 75309207f516288970e83ac767d46b360560299101ab433f459be91f94953051
-one_sentence_insight: Automated CIF validation via checkCIF/PLATON systematically tests every crystallographic
-  file against a battery of empirical criteria, catching structural errors before publication.
-the_trick: The system decomposes validation into three independent axes—completeness, quality, and correctness—and
-  applies a large battery of empirical tests (symmetry recovery, rigid-bond displacement checks, Flack/Hooft
-  comparison, hydrogen-atom verification) to each CIF file. Each test generates a graded ALERT that the
-  investigator must resolve or explain, creating a mandatory quality gate between refinement and publication.
-counterfactual: Without automated validation, erroneous structures—such as a praseodymium complex refined
-  in the wrong space group or borax misidentified as a novel heterocycle due to N/C misassigned as O/B—would
-  reach the published literature unchallenged, propagating false chemistry that other groups would build
-  upon.
+one_sentence_insight: Automated CIF validation via checkCIF/PLATON systematically
+  tests every crystallographic file against a battery of empirical criteria, catching
+  structural errors before publication.
+the_trick: The system decomposes validation into three independent axes—completeness,
+  quality, and correctness—and applies a large battery of empirical tests (symmetry
+  recovery, rigid-bond displacement checks, Flack/Hooft comparison, hydrogen-atom
+  verification) to each CIF file. Each test generates a graded ALERT that the investigator
+  must resolve or explain, creating a mandatory quality gate between refinement and
+  publication.
+counterfactual: Without automated validation, erroneous structures—such as a praseodymium
+  complex refined in the wrong space group or borax misidentified as a novel heterocycle
+  due to N/C misassigned as O/B—would reach the published literature unchallenged,
+  propagating false chemistry that other groups would build upon.
 enabling_conditions:
-- Universal CIF (Crystallographic Information File) format enabling automated parsing of all submitted
-  structural data
-- Web-based IUCr service infrastructure allowing any submitter to run validation remotely without local
-  installation
-- Comprehensive empirical criteria library codifying decades of crystallographic expertise into testable
-  rules
-- PLATON/ADDSYM algorithm capable of detecting missed higher-symmetry space groups from existing data
-- Hirshfeld rigid-bond test providing a quantitative displacement-parameter consistency check for bonded
-  atom pairs
+- Universal CIF (Crystallographic Information File) format enabling automated parsing
+  of all submitted structural data
+- Web-based IUCr service infrastructure allowing any submitter to run validation remotely
+  without local installation
+- Comprehensive empirical criteria library codifying decades of crystallographic expertise
+  into testable rules
+- PLATON/ADDSYM algorithm capable of detecting missed higher-symmetry space groups
+  from existing data
+- Hirshfeld rigid-bond test providing a quantitative displacement-parameter consistency
+  check for bonded atom pairs
 problem_structure:
-  objects: Crystallographic Information Files (CIFs) containing atomic coordinates, displacement parameters,
-    symmetry operations, reflection data, and experimental metadata for small-molecule single-crystal
-    structures.
-  unknown: Whether a given refined structure is complete, adequately measured, and correctly solved—specifically
-    whether the space group, atom-type assignments, hydrogen placement, and absolute configuration are
-    correct.
-  constraints: Validation criteria are empirical rather than derived from first principles; reflection
-    data may be unavailable for borderline cases; the system applies only to high-resolution small-molecule
-    structures, not macromolecules; some ALERTS require expert interpretation that non-specialist authors
-    cannot provide.
-  objective: Produce a graded, prioritized list of ALERTS identifying every detectable deficiency in a
-    CIF file, forcing the investigator to resolve or explain each one before publication.
-  regime: Routine small-molecule single-crystal X-ray crystallography at high resolution, where modern
-    CCD detectors and direct methods make structure determination fast but non-expert users are numerous.
-  invariants: Bonded atoms should exhibit approximately equal mean-square displacement along the bond
-    direction (rigid-bond principle); a correctly solved structure should not be consistent with a higher-symmetry
-    space group; Flack and Hooft parameters should agree for correct absolute-structure assignment; electron
-    density at calculated hydrogen positions should match expectations.
+  objects: Crystallographic Information Files (CIFs) containing atomic coordinates,
+    displacement parameters, symmetry operations, reflection data, and experimental
+    metadata for small-molecule single-crystal structures.
+  unknown: Whether a given refined structure is complete, adequately measured, and
+    correctly solved—specifically whether the space group, atom-type assignments,
+    hydrogen placement, and absolute configuration are correct.
+  constraints: Validation criteria are empirical rather than derived from first principles;
+    reflection data may be unavailable for borderline cases; the system applies only
+    to high-resolution small-molecule structures, not macromolecules; some ALERTS
+    require expert interpretation that non-specialist authors cannot provide.
+  objective: Produce a graded, prioritized list of ALERTS identifying every detectable
+    deficiency in a CIF file, forcing the investigator to resolve or explain each
+    one before publication.
+  regime: Routine small-molecule single-crystal X-ray crystallography at high resolution,
+    where modern CCD detectors and direct methods make structure determination fast
+    but non-expert users are numerous.
+  invariants: Bonded atoms should exhibit approximately equal mean-square displacement
+    along the bond direction (rigid-bond principle); a correctly solved structure
+    should not be consistent with a higher-symmetry space group; Flack and Hooft parameters
+    should agree for correct absolute-structure assignment; electron density at calculated
+    hydrogen positions should match expectations.
 failed_attempts:
-- approach: Reliance on individual crystallographer expertise and journal referees for quality control
+- approach: Reliance on individual crystallographer expertise and journal referees
+    for quality control
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Quality control depended entirely on the individual crystallographer's expertise and
-    on journal referees who might also lack crystallographic training, meaning errors like wrong space
-    groups, missing hydrogen atoms, and misidentified elements went undetected because no systematic quality
-    gate existed between refinement and publication.
+  why_it_failed: Quality control depended entirely on the individual crystallographer's
+    expertise and on journal referees who might also lack crystallographic training,
+    meaning errors like wrong space groups, missing hydrogen atoms, and misidentified
+    elements went undetected because no systematic quality gate existed between refinement
+    and publication.
   span: s:004
-- approach: Empirical validation criteria based on experience and tradition without rigorous scientific
-    underpinning
+- approach: Empirical validation criteria based on experience and tradition without
+    rigorous scientific underpinning
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The validation criteria were largely empirical, based on experience and tradition rather
-    than rigorous scientific underpinning, creating a trade-off between being too critical (generating
-    too many false ALERTS) and being too lenient (missing multiple weak indications of a serious problem).
+  why_it_failed: The validation criteria were largely empirical, based on experience
+    and tradition rather than rigorous scientific underpinning, creating a trade-off
+    between being too critical (generating too many false ALERTS) and being too lenient
+    (missing multiple weak indications of a serious problem).
   span: s:007
-- approach: Ad hoc reflection-data analysis for borderline cases such as missed twinning or ambiguous
-    space-group assignments
+- approach: Ad hoc reflection-data analysis for borderline cases such as missed twinning
+    or ambiguous space-group assignments
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Reflection data were often unavailable for definitive analysis of borderline cases, and
-    many problematic structures simply went unchallenged because no one requested the underlying data
-    from the authors.
+  why_it_failed: Reflection data were often unavailable for definitive analysis of
+    borderline cases, and many problematic structures simply went unchallenged because
+    no one requested the underlying data from the authors.
   span: s:009
 - approach: Formal crystallographic training as a pipeline safeguard
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Formal crystallographic training had disappeared from many institutions, compounding
-    the problem of non-experts performing structure analyses with black-box software and lacking the experience
-    to avoid pitfalls such as incorrect atom-type assignments or missed symmetry.
+  why_it_failed: Formal crystallographic training had disappeared from many institutions,
+    compounding the problem of non-experts performing structure analyses with black-box
+    software and lacking the experience to avoid pitfalls such as incorrect atom-type
+    assignments or missed symmetry.
   span: s:027
 operator_interface:
   requires:
-  - A structured data file (CIF or equivalent) encoding all measured and refined parameters of a model
-  - A library of empirical criteria parameterized by domain-specific thresholds (e.g., displacement tolerances,
-    symmetry expectations)
-  - A reference database or statistical expectations for element types, bond lengths, and density distributions
+  - A structured data file (CIF or equivalent) encoding all measured and refined parameters
+    of a model
+  - A library of empirical criteria parameterized by domain-specific thresholds (e.g.,
+    displacement tolerances, symmetry expectations)
+  - A reference database or statistical expectations for element types, bond lengths,
+    and density distributions
   produces:
-  - A graded, prioritized list of ALERTS flagging completeness gaps, quality deficiencies, and correctness
-    violations
+  - A graded, prioritized list of ALERTS flagging completeness gaps, quality deficiencies,
+    and correctness violations
   - A quality-class assignment (ordinal scale) summarizing overall data/model adequacy
-  - Specific diagnostic flags (e.g., missed symmetry, anomalous displacement, wrong element assignment)
-    with severity levels
+  - Specific diagnostic flags (e.g., missed symmetry, anomalous displacement, wrong
+    element assignment) with severity levels
   conflicts_with:
-  - Low-resolution or macromolecular structures where empirical small-molecule criteria do not apply
-  - Cases where the underlying raw data (e.g., reflection files) are unavailable for definitive resolution
-    of borderline ALERTS
-  - Domains where validation criteria lack empirical calibration or rigorous theoretical underpinning
+  - Low-resolution or macromolecular structures where empirical small-molecule criteria
+    do not apply
+  - Cases where the underlying raw data (e.g., reflection files) are unavailable for
+    definitive resolution of borderline ALERTS
+  - Domains where validation criteria lack empirical calibration or rigorous theoretical
+    underpinning
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A single automated pipeline decomposes a complex quality-assurance problem into three
-    independent sub-questions (completeness, quality, correctness), applies a large battery of empirical
-    criteria to a structured data file, and outputs a graded, prioritized list of actionable alerts that
-    replaces expert-dependent manual review.
+  abstract_form: 'A single automated pipeline decomposes a complex quality-assurance
+    problem into three independent sub-questions (completeness, quality, correctness),
+    applies a large battery of empirical criteria to a structured data file, and outputs
+    a graded, prioritized list of actionable alerts that replaces expert-dependent
+    manual review.
 
     '
-  before_state: 'A structured model (with measured and refined parameters) exists but has undergone no
-    systematic quality gate; errors—wrong symmetry, missing components, misassigned element types—may
-    be present and undetected because quality control depends entirely on scarce human expertise.
+  before_state: 'A structured model (with measured and refined parameters) exists
+    but has undergone no systematic quality gate; errors—wrong symmetry, missing components,
+    misassigned element types—may be present and undetected because quality control
+    depends entirely on scarce human expertise.
 
     '
-  obstacle: 'The number of routine analyses far exceeds the number of qualified experts to review them,
-    and no systematic, automated quality gate exists between model refinement and publication, so errors
-    propagate unchecked into the literature.
+  obstacle: 'The number of routine analyses far exceeds the number of qualified experts
+    to review them, and no systematic, automated quality gate exists between model
+    refinement and publication, so errors propagate unchecked into the literature.
 
     '
-  transformation: 'Apply a comprehensive battery of empirical criteria to the structured data file, testing
-    completeness (all required fields present), quality (resolution, data-to-parameter ratio, displacement
-    quality → ordinal class), and correctness (symmetry consistency, element-type plausibility, displacement-parameter
-    coherence, charge balance) → compile all flagged issues into a severity-graded ALERT list that the
-    analyst must resolve or explain.
+  transformation: 'Apply a comprehensive battery of empirical criteria to the structured
+    data file, testing completeness (all required fields present), quality (resolution,
+    data-to-parameter ratio, displacement quality → ordinal class), and correctness
+    (symmetry consistency, element-type plausibility, displacement-parameter coherence,
+    charge balance) → compile all flagged issues into a severity-graded ALERT list
+    that the analyst must resolve or explain.
 
     '
-  invariant_exploited: 'Multiple independent empirical signatures of structural error—symmetry inconsistency,
-    displacement-parameter mismatch along bonds, element-type density anomalies, charge imbalance—each
-    provide a weak but partially independent signal; combining them in a single battery catches errors
-    that any single criterion would miss, exploiting the statistical independence of failure modes.
+  invariant_exploited: 'Multiple independent empirical signatures of structural error—symmetry
+    inconsistency, displacement-parameter mismatch along bonds, element-type density
+    anomalies, charge imbalance—each provide a weak but partially independent signal;
+    combining them in a single battery catches errors that any single criterion would
+    miss, exploiting the statistical independence of failure modes.
 
     '
-  cost_paid: 'The criteria are largely empirical rather than rigorously derived from first principles,
-    so the system generates false ALERTS (requiring expert interpretation) and cannot resolve borderline
-    cases without access to raw underlying data; the battery is domain-specific and does not transfer
-    to regimes where the empirical thresholds are uncalibrated.
+  cost_paid: 'The criteria are largely empirical rather than rigorously derived from
+    first principles, so the system generates false ALERTS (requiring expert interpretation)
+    and cannot resolve borderline cases without access to raw underlying data; the
+    battery is domain-specific and does not transfer to regimes where the empirical
+    thresholds are uncalibrated.
 
     '
   preconditions:
-  - Input must be a structured data file conforming to a defined schema with all measurable and refined
-    parameters encoded
-  - A calibrated library of empirical criteria with domain-appropriate thresholds must exist
-  - The model must be of sufficient resolution/quality for the empirical criteria to be meaningful (not
-    applicable to very low-resolution or highly disordered cases)
+  - Input must be a structured data file conforming to a defined schema with all measurable
+    and refined parameters encoded
+  - A calibrated library of empirical criteria with domain-appropriate thresholds
+    must exist
+  - The model must be of sufficient resolution/quality for the empirical criteria
+    to be meaningful (not applicable to very low-resolution or highly disordered cases)
   failure_modes:
-  - In domains where empirical criteria are uncalibrated or where physical behavior naturally violates
-    the criteria (e.g., certain bond types with intrinsically large displacement differences), false ALERTS
-    are generated and true errors may be dismissed as noise
-  - Borderline cases (e.g., ambiguous symmetry, weak twinning) cannot be definitively resolved from the
-    structured file alone and require access to raw underlying data that may be unavailable
-  - The system does not scale to regimes where the number of parameters vastly exceeds the calibration
-    basis of the empirical criteria (e.g., very large or very disordered structures)
+  - In domains where empirical criteria are uncalibrated or where physical behavior
+    naturally violates the criteria (e.g., certain bond types with intrinsically large
+    displacement differences), false ALERTS are generated and true errors may be dismissed
+    as noise
+  - Borderline cases (e.g., ambiguous symmetry, weak twinning) cannot be definitively
+    resolved from the structured file alone and require access to raw underlying data
+    that may be unavailable
+  - The system does not scale to regimes where the number of parameters vastly exceeds
+    the calibration basis of the empirical criteria (e.g., very large or very disordered
+    structures)
 sources:
 - id: W2145538332
   title: Structure validation in chemical crystallography
@@ -198,6 +222,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

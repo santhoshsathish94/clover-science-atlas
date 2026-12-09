@@ -12,142 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 8e53d931d9166fd0242dbd9f5ce4301c265f6ba7feccda2ea81ff047cca0c824
-one_sentence_insight: A maximum-likelihood fitting protocol with Kolmogorov-Smirnov testing objectively
-  identifies which geoscience phenomena truly follow power-law tails and where those tails begin and end.
-the_trick: Instead of eyeballing log-log plots, the method scans every candidate lower cut-off (and upper
-  cut-off for truncated cases), fits the exponent by maximum likelihood on each candidate range, computes
-  the KS distance, and assigns a p-value via synthetic bootstrap—thereby objectively selecting the valid
-  power-law window. The procedure extends naturally to double power laws and allows likelihood-ratio comparison
-  against truncated log-normal alternatives.
-counterfactual: Without this protocol, researchers continue to claim power-law distributions based on
-  apparent linearity in log-log space, leading to wrong exponents, missed truncations, and unreliable
-  hazard assessments. The ad-hoc cut-off selection cannot distinguish genuine power laws from power-law-like
-  distributions such as full-tails gamma.
+one_sentence_insight: A maximum-likelihood fitting protocol with Kolmogorov-Smirnov
+  testing objectively identifies which geoscience phenomena truly follow power-law
+  tails and where those tails begin and end.
+the_trick: Instead of eyeballing log-log plots, the method scans every candidate lower
+  cut-off (and upper cut-off for truncated cases), fits the exponent by maximum likelihood
+  on each candidate range, computes the KS distance, and assigns a p-value via synthetic
+  bootstrap—thereby objectively selecting the valid power-law window. The procedure
+  extends naturally to double power laws and allows likelihood-ratio comparison against
+  truncated log-normal alternatives.
+counterfactual: Without this protocol, researchers continue to claim power-law distributions
+  based on apparent linearity in log-log space, leading to wrong exponents, missed
+  truncations, and unreliable hazard assessments. The ad-hoc cut-off selection cannot
+  distinguish genuine power laws from power-law-like distributions such as full-tails
+  gamma.
 enabling_conditions:
-- Maximum-likelihood estimation of the power-law exponent has a closed-form solution for untruncated power
-  laws (beta = 1 + 1/ln(g/a)) and a numerically tractable optimization for truncated cases.
-- The Kolmogorov-Smirnov statistic provides a distribution-free goodness-of-fit measure whose null distribution
-  can be calibrated by synthetic bootstrap from the fitted model.
-- Candidate cut-off values can be exhaustively scanned because the number of distinct data points is finite,
-  making the search space tractable.
+- Maximum-likelihood estimation of the power-law exponent has a closed-form solution
+  for untruncated power laws (beta = 1 + 1/ln(g/a)) and a numerically tractable optimization
+  for truncated cases.
+- The Kolmogorov-Smirnov statistic provides a distribution-free goodness-of-fit measure
+  whose null distribution can be calibrated by synthetic bootstrap from the fitted
+  model.
+- Candidate cut-off values can be exhaustively scanned because the number of distinct
+  data points is finite, making the search space tractable.
 problem_structure:
-  objects: Empirical samples of positive-valued geoscience event sizes (earthquake magnitudes, wildfire
-    areas, cyclone energies, rainfall volumes, sinkhole depths, fireball energies) spanning several orders
-    of magnitude, each modeled as draws from a candidate heavy-tailed distribution.
-  unknown: The valid power-law exponent beta, the lower cut-off a (and upper cut-off b for truncated cases),
-    and the correct distributional family (untruncated power law, truncated power law, double power law,
-    or truncated log-normal).
-  constraints: Observables are incomplete at small x (detection threshold) and bounded at large x (finite
-    system size), so any pure power law must be truncated or modified at both ends; the true underlying
-    density f(x) is unknown and may deviate from any single parametric family.
-  objective: Maximize the p-value of the KS goodness-of-fit test over all candidate cut-off pairs (a,
-    b), thereby identifying the range where the power-law hypothesis is least rejected, then compare competing
-    distributional families via likelihood-ratio tests.
-  regime: Finite-sample regime with n observations spanning multiple orders of magnitude; the power-law
-    regime occupies only a sub-range [a, b] of the full data, and the method operates in the tail region
-    where asymptotic power-law behavior is hypothesized but not guaranteed.
-  invariants: The maximum-likelihood exponent estimator is consistent and asymptotically normal with standard
-    error sigma_beta = (beta - 1) / sqrt(n); the KS distance between empirical and fitted CDFs converges
-    to zero under the true model, and the bootstrap p-value is uniformly distributed under the null hypothesis.
+  objects: Empirical samples of positive-valued geoscience event sizes (earthquake
+    magnitudes, wildfire areas, cyclone energies, rainfall volumes, sinkhole depths,
+    fireball energies) spanning several orders of magnitude, each modeled as draws
+    from a candidate heavy-tailed distribution.
+  unknown: The valid power-law exponent beta, the lower cut-off a (and upper cut-off
+    b for truncated cases), and the correct distributional family (untruncated power
+    law, truncated power law, double power law, or truncated log-normal).
+  constraints: Observables are incomplete at small x (detection threshold) and bounded
+    at large x (finite system size), so any pure power law must be truncated or modified
+    at both ends; the true underlying density f(x) is unknown and may deviate from
+    any single parametric family.
+  objective: Maximize the p-value of the KS goodness-of-fit test over all candidate
+    cut-off pairs (a, b), thereby identifying the range where the power-law hypothesis
+    is least rejected, then compare competing distributional families via likelihood-ratio
+    tests.
+  regime: Finite-sample regime with n observations spanning multiple orders of magnitude;
+    the power-law regime occupies only a sub-range [a, b] of the full data, and the
+    method operates in the tail region where asymptotic power-law behavior is hypothesized
+    but not guaranteed.
+  invariants: The maximum-likelihood exponent estimator is consistent and asymptotically
+    normal with standard error sigma_beta = (beta - 1) / sqrt(n); the KS distance
+    between empirical and fitted CDFs converges to zero under the true model, and
+    the bootstrap p-value is uniformly distributed under the null hypothesis.
 failed_attempts:
-- approach: Eyeballing log-log plots of probability density or complementary cumulative distribution for
-    apparent linear behavior
+- approach: Eyeballing log-log plots of probability density or complementary cumulative
+    distribution for apparent linear behavior
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Apparent linearity in log-log space is visually deceptive because many non-power-law
-    distributions (e.g., log-normal, stretched exponential) can mimic straight-line behavior over limited
-    ranges, leading researchers to claim power laws where none exist or to misidentify the valid range.
+  why_it_failed: Apparent linearity in log-log space is visually deceptive because
+    many non-power-law distributions (e.g., log-normal, stretched exponential) can
+    mimic straight-line behavior over limited ranges, leading researchers to claim
+    power laws where none exist or to misidentify the valid range.
   span: s:011
 - approach: Least-squares regression fitted to straight lines in log-log space
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Least-squares regression applied to probability distributions in log-log coordinates
-    introduces substantial biases and wrong inferences because it weights all data points equally in log-space,
-    ignoring the heteroscedasticity inherent in tail estimation and producing systematically distorted
-    exponent values.
+  why_it_failed: Least-squares regression applied to probability distributions in
+    log-log coordinates introduces substantial biases and wrong inferences because
+    it weights all data points equally in log-space, ignoring the heteroscedasticity
+    inherent in tail estimation and producing systematically distorted exponent values.
   span: s:011
-- approach: Original Clauset et al. method minimizing KS distance to select cut-off a
+- approach: Original Clauset et al. method minimizing KS distance to select cut-off
+    a
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The method is ad-hoc with no justification for why minimizing the KS distance should
-    yield a meaningful cut-off, it cannot be extended to truncated power laws (only prescribed for b approaching
-    infinity), and it fails on simulated data with genuine power-law tails by rejecting the true model.
+  why_it_failed: The method is ad-hoc with no justification for why minimizing the
+    KS distance should yield a meaningful cut-off, it cannot be extended to truncated
+    power laws (only prescribed for b approaching infinity), and it fails on simulated
+    data with genuine power-law tails by rejecting the true model.
   span: s:039
 operator_interface:
   requires:
-  - A one-dimensional non-negative sample of event sizes or magnitudes spanning potentially multiple orders
-    of magnitude
-  - A candidate parametric family (untruncated power law, truncated power law, double power law, or log-normal)
-    specified or selectable
+  - A one-dimensional non-negative sample of event sizes or magnitudes spanning potentially
+    multiple orders of magnitude
+  - A candidate parametric family (untruncated power law, truncated power law, double
+    power law, or log-normal) specified or selectable
   - Sufficient sample size n for the MLE standard error σ_β = (β−1)/√n to be meaningful
   produces:
-  - A statistically validated exponent β with confidence interval and the valid range [a, b] where the
-    power law is not rejected
+  - A statistically validated exponent β with confidence interval and the valid range
+    [a, b] where the power law is not rejected
   - A p-value for each candidate (a, b) pair enabling objective model selection
-  - A likelihood-ratio statistic for discriminating power-law vs. log-normal tail behavior
+  - A likelihood-ratio statistic for discriminating power-law vs. log-normal tail
+    behavior
   conflicts_with:
-  - Data whose true distribution is power-law-like (e.g., full-tails gamma) rather than a pure power law,
-    where the fitted lower cut-off a merely marks where deviations become negligible rather than a physical
-    threshold
-  - Cases where deviations at large x are severe and the tail shape is unknown beyond a truncated power
-    law
-  - Situations requiring mechanistic explanation of why a distribution follows a power law (this operator
-    is purely descriptive)
+  - Data whose true distribution is power-law-like (e.g., full-tails gamma) rather
+    than a pure power law, where the fitted lower cut-off a merely marks where deviations
+    become negligible rather than a physical threshold
+  - Cases where deviations at large x are severe and the tail shape is unknown beyond
+    a truncated power law
+  - Situations requiring mechanistic explanation of why a distribution follows a power
+    law (this operator is purely descriptive)
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Scan all candidate parameter boundaries of a parametric family, fit the shape parameter
-    by maximum likelihood on each sub-range, compute a distributional distance (KS) between empirical
-    and theoretical CDFs, assign a p-value via synthetic bootstrap, and select the sub-range that maximizes
-    the p-value—thereby objectively identifying the valid regime of a candidate distribution without eyeballing
-    or biased regression.
+  abstract_form: 'Scan all candidate parameter boundaries of a parametric family,
+    fit the shape parameter by maximum likelihood on each sub-range, compute a distributional
+    distance (KS) between empirical and theoretical CDFs, assign a p-value via synthetic
+    bootstrap, and select the sub-range that maximizes the p-value—thereby objectively
+    identifying the valid regime of a candidate distribution without eyeballing or
+    biased regression.
 
     '
-  before_state: 'A one-dimensional non-negative sample whose tail behavior is suspected to follow a particular
-    parametric family, but with unknown valid range boundaries and no objective criterion for confirming
-    or rejecting the hypothesis.
+  before_state: 'A one-dimensional non-negative sample whose tail behavior is suspected
+    to follow a particular parametric family, but with unknown valid range boundaries
+    and no objective criterion for confirming or rejecting the hypothesis.
 
     '
-  obstacle: 'Least-squares regression on log-log plots introduces systematic biases in exponent estimation;
-    ad-hoc cutoff selection lacks statistical justification; and prior methods cannot handle truncated
-    or double-regime variants, leading to false power-law claims and wrong exponents.
+  obstacle: 'Least-squares regression on log-log plots introduces systematic biases
+    in exponent estimation; ad-hoc cutoff selection lacks statistical justification;
+    and prior methods cannot handle truncated or double-regime variants, leading to
+    false power-law claims and wrong exponents.
 
     '
-  transformation: 'For each candidate pair of cut-offs (a, b): (1) restrict the sample to [a, b], (2)
-    estimate the shape parameter β by maximizing the per-datum log-likelihood, (3) compute the KS distance
-    between the empirical CDF and the fitted theoretical CDF on [a, b], (4) simulate synthetic data from
-    the fitted model and re-apply the procedure to obtain a bootstrap p-value, (5) select the (a, b) maximizing
-    the p-value, and (6) compare the best power-law fit against a log-normal alternative via likelihood-ratio
-    test.
+  transformation: 'For each candidate pair of cut-offs (a, b): (1) restrict the sample
+    to [a, b], (2) estimate the shape parameter β by maximizing the per-datum log-likelihood,
+    (3) compute the KS distance between the empirical CDF and the fitted theoretical
+    CDF on [a, b], (4) simulate synthetic data from the fitted model and re-apply
+    the procedure to obtain a bootstrap p-value, (5) select the (a, b) maximizing
+    the p-value, and (6) compare the best power-law fit against a log-normal alternative
+    via likelihood-ratio test.
 
     '
-  invariant_exploited: 'The MLE of the power-law exponent depends only on the ratio of the geometric mean
-    to the lower cut-off (β = 1 + 1/ln(g/a)), making the estimator invariant to the specific sample realization
-    given the same tail shape; the KS statistic''s distribution under the null depends only on n and the
-    fitted parameters, enabling exact bootstrap calibration regardless of the underlying data-generating
+  invariant_exploited: 'The MLE of the power-law exponent depends only on the ratio
+    of the geometric mean to the lower cut-off (β = 1 + 1/ln(g/a)), making the estimator
+    invariant to the specific sample realization given the same tail shape; the KS
+    statistic''s distribution under the null depends only on n and the fitted parameters,
+    enabling exact bootstrap calibration regardless of the underlying data-generating
     process beyond the parametric family.
 
     '
-  cost_paid: 'O(n · K · B) computational cost where K is the number of candidate cut-off values scanned
-    and B is the number of bootstrap simulations per candidate; the method assumes the candidate parametric
-    family is correct (model misspecification is undetectable); and the bootstrap p-value is approximate,
-    depending on the number of synthetic replications.
+  cost_paid: 'O(n · K · B) computational cost where K is the number of candidate cut-off
+    values scanned and B is the number of bootstrap simulations per candidate; the
+    method assumes the candidate parametric family is correct (model misspecification
+    is undetectable); and the bootstrap p-value is approximate, depending on the number
+    of synthetic replications.
 
     '
   preconditions:
-  - The sample must be one-dimensional, non-negative, and represent event sizes or magnitudes (not rates
-    or densities)
-  - A candidate parametric tail family must be specified or selectable from a finite set
-  - The sample size must be large enough that the MLE standard error is small relative to the exponent
-    range of interest
+  - The sample must be one-dimensional, non-negative, and represent event sizes or
+    magnitudes (not rates or densities)
+  - A candidate parametric tail family must be specified or selectable from a finite
+    set
+  - The sample size must be large enough that the MLE standard error is small relative
+    to the exponent range of interest
   failure_modes:
-  - When the true distribution is power-law-like but not a pure power law (e.g., full-tails gamma), the
-    fitted lower cut-off a marks where deviations become negligible rather than a true physical threshold,
-    yielding a misleadingly narrow valid range
-  - When deviations at large x are severe and the tail shape is unknown beyond a truncated power law,
-    the method cannot detect the true tail form
-  - The method is purely descriptive and cannot resolve mechanistic origins of the observed distribution
-  - Relations between exponents for different dimensional measures (e.g., linear vs. volumetric) hold
-    only for simple geometric scaling and break down for random cross-section estimation
+  - When the true distribution is power-law-like but not a pure power law (e.g., full-tails
+    gamma), the fitted lower cut-off a marks where deviations become negligible rather
+    than a true physical threshold, yielding a misleadingly narrow valid range
+  - When deviations at large x are severe and the tail shape is unknown beyond a truncated
+    power law, the method cannot detect the true tail form
+  - The method is purely descriptive and cannot resolve mechanistic origins of the
+    observed distribution
+  - Relations between exponents for different dimensional measures (e.g., linear vs.
+    volumetric) hold only for simple geometric scaling and break down for random cross-section
+    estimation
 sources:
 - id: ARXIV-1810.07868
   title: Power-law size distributions in geoscience revisited
@@ -195,6 +217,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

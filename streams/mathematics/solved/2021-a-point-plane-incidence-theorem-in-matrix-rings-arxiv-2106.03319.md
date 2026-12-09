@@ -12,124 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 733b235aae1acbdf8e48d18011491a6546533c1146adc8dd5df7773e86e3a4ab
-one_sentence_insight: The number of matrix sum-product solutions over a finite field concentrates around
-  its random expectation, with error controlled by a spectral gap on a sum-product digraph.
-the_trick: Encode the equation as a directed graph whose adjacency matrix is shown to be normal via a
-  Kronecker–Capelli rank analysis of the linear system MX = Y, then decompose A_G A_G^t into rank-conditioned
-  auxiliary adjacency matrices whose degrees are each bounded by q^{(d+1)n² − (d−1)n − 1}. Normality lets
-  the second-largest eigenvalue be bounded through A_G A_G^t, and the expander mixing lemma converts that
-  spectral bound into a tight incidence estimate.
-counterfactual: Without proving normality of A_G, one cannot reduce bounding |λ₂|² to eigenvalues of A_G
-  A_G^t, so the spectral method stalls entirely. Without the rank-conditioned decomposition, there is
-  no way to bound the eigenvalues of A_G A_G^t by degree estimates on simpler graphs.
+one_sentence_insight: The number of matrix sum-product solutions over a finite field
+  concentrates around its random expectation, with error controlled by a spectral
+  gap on a sum-product digraph.
+the_trick: Encode the equation as a directed graph whose adjacency matrix is shown
+  to be normal via a Kronecker–Capelli rank analysis of the linear system MX = Y,
+  then decompose A_G A_G^t into rank-conditioned auxiliary adjacency matrices whose
+  degrees are each bounded by q^{(d+1)n² − (d−1)n − 1}. Normality lets the second-largest
+  eigenvalue be bounded through A_G A_G^t, and the expander mixing lemma converts
+  that spectral bound into a tight incidence estimate.
+counterfactual: Without proving normality of A_G, one cannot reduce bounding |λ₂|²
+  to eigenvalues of A_G A_G^t, so the spectral method stalls entirely. Without the
+  rank-conditioned decomposition, there is no way to bound the eigenvalues of A_G
+  A_G^t by degree estimates on simpler graphs.
 enabling_conditions:
-- The field F_q has odd prime power order q, ensuring the Kronecker–Capelli rank analysis applies cleanly.
-- The sum-product digraph G is regular (equal in-degree and out-degree q^{dn²}) and connected, which guarantees
-  orthogonality of non-trivial eigenvectors to the all-ones vector.
-- Normality of A_G holds, verified by showing N⁺ = N⁻ for all vertex pairs via rank-based case analysis
-  on the system MX = Y.
+- The field F_q has odd prime power order q, ensuring the Kronecker–Capelli rank analysis
+  applies cleanly.
+- The sum-product digraph G is regular (equal in-degree and out-degree q^{dn²}) and
+  connected, which guarantees orthogonality of non-trivial eigenvectors to the all-ones
+  vector.
+- Normality of A_G holds, verified by showing N⁺ = N⁻ for all vertex pairs via rank-based
+  case analysis on the system MX = Y.
 problem_structure:
-  objects: n×n matrices over a finite field F_q, organized as (d+1)-tuples (A₁,…,A_d,E) forming vertices
-    of a directed graph; subsets A_i, B_i, E, F of M_n(F_q) define the incidence sets.
-  unknown: The number N of solutions to A₁B₁ + ⋯ + A_dB_d = E + F with each variable in a prescribed subset,
-    and a tight upper bound on |N − expected|.
-  constraints: Variables range over arbitrary subsets of M_n(F_q); the field order q must be an odd prime
-    power; the equation is multilinear in the A_i and B_i pairs.
-  objective: Prove that N equals the random expectation |E||F|∏|A_i||B_i| / q^{n²} plus an error term
-    bounded by λ√(|E||F|∏|A_i||B_i|), where λ ≪ q^{dn² − (d−1)n/2 − 1/2}.
-  regime: All dimensions d ≥ 1 and matrix sizes n ≥ 2 simultaneously, over finite fields of odd prime
-    power order q, with subset sizes arbitrary (no density assumptions).
-  invariants: The digraph G is regular with in-degree = out-degree = q^{dn²}; the total edge count is
-    q^{(d+1)n²} · q^{dn²}; normality of A_G (A_G A_G^t = A_G^t A_G) is preserved across all parameter
-    choices.
+  objects: n×n matrices over a finite field F_q, organized as (d+1)-tuples (A₁,…,A_d,E)
+    forming vertices of a directed graph; subsets A_i, B_i, E, F of M_n(F_q) define
+    the incidence sets.
+  unknown: The number N of solutions to A₁B₁ + ⋯ + A_dB_d = E + F with each variable
+    in a prescribed subset, and a tight upper bound on |N − expected|.
+  constraints: Variables range over arbitrary subsets of M_n(F_q); the field order
+    q must be an odd prime power; the equation is multilinear in the A_i and B_i pairs.
+  objective: Prove that N equals the random expectation |E||F|∏|A_i||B_i| / q^{n²}
+    plus an error term bounded by λ√(|E||F|∏|A_i||B_i|), where λ ≪ q^{dn² − (d−1)n/2
+    − 1/2}.
+  regime: All dimensions d ≥ 1 and matrix sizes n ≥ 2 simultaneously, over finite
+    fields of odd prime power order q, with subset sizes arbitrary (no density assumptions).
+  invariants: The digraph G is regular with in-degree = out-degree = q^{dn²}; the
+    total edge count is q^{(d+1)n²} · q^{dn²}; normality of A_G (A_G A_G^t = A_G^t
+    A_G) is preserved across all parameter choices.
 failed_attempts:
-- approach: Direct spectral bounding without establishing normality of the adjacency matrix
+- approach: Direct spectral bounding without establishing normality of the adjacency
+    matrix
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Without proving that A_G is normal, one cannot express |λ₂|² as an eigenvalue of A_G
-    A_G^t, making it impossible to decompose the product into rank-conditioned auxiliary graphs whose
-    eigenvalues can be bounded by degree estimates.
+  why_it_failed: Without proving that A_G is normal, one cannot express |λ₂|² as an
+    eigenvalue of A_G A_G^t, making it impossible to decompose the product into rank-conditioned
+    auxiliary graphs whose eigenvalues can be bounded by degree estimates.
   span: s:017
 - approach: Prior results restricted to specific parameter regimes (d=1, n=2)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Earlier work handled only the special case d=1 and n=2, and the combinatorial complexity
-    of the rank-based case analysis for the Kronecker–Capelli system MX = Y grew with both d and n, preventing
-    a uniform generalization.
+  why_it_failed: Earlier work handled only the special case d=1 and n=2, and the combinatorial
+    complexity of the rank-based case analysis for the Kronecker–Capelli system MX
+    = Y grew with both d and n, preventing a uniform generalization.
   span: s:003
-- approach: Attempting to bound solution counts without decomposing A_G A_G^t into rank-conditioned components
+- approach: Attempting to bound solution counts without decomposing A_G A_G^t into
+    rank-conditioned components
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Without the decomposition into F_{m,k}, H_{m,k}, E_{m,k} adjacency matrices, the second-largest
-    eigenvalue of A_G A_G^t cannot be bounded, because the raw product matrix has no exploitable structure
-    and its spectral norm scales with the full degree q^{dn²} rather than the much smaller q^{(d+1)n²
-    − (d−1)n − 1}.
+  why_it_failed: Without the decomposition into F_{m,k}, H_{m,k}, E_{m,k} adjacency
+    matrices, the second-largest eigenvalue of A_G A_G^t cannot be bounded, because
+    the raw product matrix has no exploitable structure and its spectral norm scales
+    with the full degree q^{dn²} rather than the much smaller q^{(d+1)n² − (d−1)n
+    − 1}.
   span: s:010
 operator_interface:
   requires:
   - A directed graph whose adjacency matrix is normal (A_G A_G^t = A_G^t A_G)
   - Regularity of the digraph (uniform in-degree and out-degree)
-  - A rank-conditioned decomposition of A_G A_G^t into regular auxiliary components with bounded degree
-  - A connectivity guarantee ensuring orthogonality of non-trivial eigenvectors to the all-ones vector
+  - A rank-conditioned decomposition of A_G A_G^t into regular auxiliary components
+    with bounded degree
+  - A connectivity guarantee ensuring orthogonality of non-trivial eigenvectors to
+    the all-ones vector
   produces:
-  - A spectral gap bound |λ₂| ≤ C·q^{dn² - (d-1)n/2 - 1/2} yielding tight incidence/solution-count concentration
-    around the expected value
-  - An expander-mixing-lemma-applicable bound |e(B,C) - d|B||C|/N| ≤ λ√(|B||C|) for arbitrary subsets
+  - A spectral gap bound |λ₂| ≤ C·q^{dn² - (d-1)n/2 - 1/2} yielding tight incidence/solution-count
+    concentration around the expected value
+  - An expander-mixing-lemma-applicable bound |e(B,C) - d|B||C|/N| ≤ λ√(|B||C|) for
+    arbitrary subsets
   conflicts_with:
-  - Structures where the adjacency matrix is non-normal (preventing reduction of |λ₂|² to eigenvalues
-    of A_G A_G^t)
-  - Cases where rank-conditioned auxiliary graphs fail to be regular (preventing eigenvalue bounding via
-    degree estimates)
+  - Structures where the adjacency matrix is non-normal (preventing reduction of |λ₂|²
+    to eigenvalues of A_G A_G^t)
+  - Cases where rank-conditioned auxiliary graphs fail to be regular (preventing eigenvalue
+    bounding via degree estimates)
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'Encode a multi-variable algebraic constraint as a regular directed graph, prove its
-    adjacency matrix is normal via rank-based case analysis, decompose A_G A_G^t into rank-conditioned
-    regular components with bounded degree, and apply the expander mixing lemma to convert the spectral
-    gap into a tight concentration bound on solution counts.
+  abstract_form: 'Encode a multi-variable algebraic constraint as a regular directed
+    graph, prove its adjacency matrix is normal via rank-based case analysis, decompose
+    A_G A_G^t into rank-conditioned regular components with bounded degree, and apply
+    the expander mixing lemma to convert the spectral gap into a tight concentration
+    bound on solution counts.
 
     '
-  before_state: 'A combinatorial counting problem over a high-dimensional algebraic structure (product
-    of finite algebraic objects) where the number of solutions to a multilinear constraint equation must
-    be bounded, with no direct algebraic formula available and the solution space too large for brute-force
-    enumeration.
+  before_state: 'A combinatorial counting problem over a high-dimensional algebraic
+    structure (product of finite algebraic objects) where the number of solutions
+    to a multilinear constraint equation must be bounded, with no direct algebraic
+    formula available and the solution space too large for brute-force enumeration.
 
     '
-  obstacle: 'The second-largest eigenvalue of the constraint digraph cannot be bounded without normality
-    of the adjacency matrix, and verifying normality requires resolving a case analysis on the rank of
-    a parameterized linear system—without which the spectral method stalls entirely.
+  obstacle: 'The second-largest eigenvalue of the constraint digraph cannot be bounded
+    without normality of the adjacency matrix, and verifying normality requires resolving
+    a case analysis on the rank of a parameterized linear system—without which the
+    spectral method stalls entirely.
 
     '
-  transformation: '(1) Define a regular digraph G whose edges encode the constraint equation. (2) Prove
-    normality by showing N⁺ = N⁻ for all vertex pairs via Kronecker–Capelli rank analysis of the induced
-    linear system MX = Y, with case splits on rank(M) vs rank(Y). (3) Decompose A_G A_G^t into rank-conditioned
-    adjacency matrices F_{m,k}, H_{m,k}, E_{m,k}, each shown regular with degree ≪ q^{(d+1)n² - (d-1)n
-    - 1}. (4) Apply the expander mixing lemma to convert the spectral gap into a subset-incidence bound.
+  transformation: '(1) Define a regular digraph G whose edges encode the constraint
+    equation. (2) Prove normality by showing N⁺ = N⁻ for all vertex pairs via Kronecker–Capelli
+    rank analysis of the induced linear system MX = Y, with case splits on rank(M)
+    vs rank(Y). (3) Decompose A_G A_G^t into rank-conditioned adjacency matrices F_{m,k},
+    H_{m,k}, E_{m,k}, each shown regular with degree ≪ q^{(d+1)n² - (d-1)n - 1}. (4)
+    Apply the expander mixing lemma to convert the spectral gap into a subset-incidence
+    bound.
 
     '
-  invariant_exploited: 'Normality of A_G (equivalently, N⁺ = N⁻ for all vertex pairs), which allows |λ₂|²
-    to be read as an eigenvalue of A_G A_G^t; combined with the orthogonality J·v₂ = 0 for non-trivial
-    eigenvectors (guaranteed by regularity + connectivity), this collapses the spectral bound to a degree
-    estimate on rank-conditioned auxiliary graphs.
+  invariant_exploited: 'Normality of A_G (equivalently, N⁺ = N⁻ for all vertex pairs),
+    which allows |λ₂|² to be read as an eigenvalue of A_G A_G^t; combined with the
+    orthogonality J·v₂ = 0 for non-trivial eigenvectors (guaranteed by regularity
+    + connectivity), this collapses the spectral bound to a degree estimate on rank-conditioned
+    auxiliary graphs.
 
     '
-  cost_paid: 'A detailed case analysis over all rank pairs (m, k) of the parameterized linear system,
-    yielding O(n²) cases; the degree bound on each auxiliary graph incurs a loss factor of q^{-(d-1)n/2
-    - 1/2} relative to the trivial bound, which is the irreducible spectral gap.
+  cost_paid: 'A detailed case analysis over all rank pairs (m, k) of the parameterized
+    linear system, yielding O(n²) cases; the degree bound on each auxiliary graph
+    incurs a loss factor of q^{-(d-1)n/2 - 1/2} relative to the trivial bound, which
+    is the irreducible spectral gap.
 
     '
   preconditions:
-  - The underlying algebraic structure must support a well-defined rank function and a Kronecker–Capelli-type
-    solvability criterion for the induced linear system.
-  - The constraint digraph must be regular (uniform in-degree and out-degree) and connected.
-  - The field/order parameter must satisfy whatever parity or size condition the rank-counting lemma requires
-    (here q odd prime power).
+  - The underlying algebraic structure must support a well-defined rank function and
+    a Kronecker–Capelli-type solvability criterion for the induced linear system.
+  - The constraint digraph must be regular (uniform in-degree and out-degree) and
+    connected.
+  - The field/order parameter must satisfy whatever parity or size condition the rank-counting
+    lemma requires (here q odd prime power).
   failure_modes:
-  - If the adjacency matrix is non-normal, |λ₂|² cannot be extracted from A_G A_G^t and the spectral method
-    fails.
-  - If any rank-conditioned auxiliary graph is irregular, its eigenvalues cannot be bounded by its degree,
-    breaking the spectral gap estimate.
-  - If the digraph is disconnected, the orthogonality J·v₂ = 0 fails for some eigenvectors, invalidating
-    the eigenvalue extraction step.
+  - If the adjacency matrix is non-normal, |λ₂|² cannot be extracted from A_G A_G^t
+    and the spectral method fails.
+  - If any rank-conditioned auxiliary graph is irregular, its eigenvalues cannot be
+    bounded by its degree, breaking the spectral gap estimate.
+  - If the digraph is disconnected, the orthogonality J·v₂ = 0 fails for some eigenvectors,
+    invalidating the eigenvalue extraction step.
 sources:
 - id: ARXIV-2106.03319
   title: A point-plane incidence theorem in matrix rings
@@ -176,6 +196,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

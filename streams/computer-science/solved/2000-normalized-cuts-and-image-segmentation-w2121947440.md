@@ -12,132 +12,148 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 46f417c07fffedf23fe0ae3b9fceae9d6f20f386ba1e4cfa497e6aa04bdcd4b2
-one_sentence_insight: Image segmentation can be framed as graph partitioning by a normalized cut criterion
-  that balances inter-group dissimilarity and intra-group similarity, then solved efficiently via a generalized
-  eigenvalue problem.
-the_trick: Relax the discrete indicator vector into a real-valued vector, converting the NP-complete normalized
-  cut minimization into a generalized eigenvalue problem (D − W)x = λDx whose second-smallest eigenvector
-  gives a near-optimal bipartition. A substitution z = D^{1/2}y further reduces this to a standard symmetric
-  eigenvalue problem on a positive semidefinite matrix, enabling fast Lanczos computation on sparse image
-  graphs.
-counterfactual: Without normalization, a plain min-cut criterion would be biased toward isolating small,
-  tightly connected groups rather than finding balanced, meaningful partitions. Without the eigenvalue
-  relaxation, exact minimization remains NP-complete even on regular grids, making brute-force search
-  infeasible for any non-trivial image.
+one_sentence_insight: Image segmentation can be framed as graph partitioning by a
+  normalized cut criterion that balances inter-group dissimilarity and intra-group
+  similarity, then solved efficiently via a generalized eigenvalue problem.
+the_trick: Relax the discrete indicator vector into a real-valued vector, converting
+  the NP-complete normalized cut minimization into a generalized eigenvalue problem
+  (D − W)x = λDx whose second-smallest eigenvector gives a near-optimal bipartition.
+  A substitution z = D^{1/2}y further reduces this to a standard symmetric eigenvalue
+  problem on a positive semidefinite matrix, enabling fast Lanczos computation on
+  sparse image graphs.
+counterfactual: Without normalization, a plain min-cut criterion would be biased toward
+  isolating small, tightly connected groups rather than finding balanced, meaningful
+  partitions. Without the eigenvalue relaxation, exact minimization remains NP-complete
+  even on regular grids, making brute-force search infeasible for any non-trivial
+  image.
 enabling_conditions:
-- Image features can be encoded as edge weights on a sparse weighted graph with a well-chosen similarity
-  kernel (e.g., Gaussian with medium fall-off rate).
-- The normalized Laplacian D^{-1/2}(D − W)D^{-1/2} is positive semidefinite, guaranteeing real non-negative
-  eigenvalues and a valid spectral relaxation.
-- The graph is locally connected and sparse, so Lanczos matrix-vector multiplication costs only O(n) per
-  step.
+- Image features can be encoded as edge weights on a sparse weighted graph with a
+  well-chosen similarity kernel (e.g., Gaussian with medium fall-off rate).
+- The normalized Laplacian D^{-1/2}(D − W)D^{-1/2} is positive semidefinite, guaranteeing
+  real non-negative eigenvalues and a valid spectral relaxation.
+- The graph is locally connected and sparse, so Lanczos matrix-vector multiplication
+  costs only O(n) per step.
 problem_structure:
-  objects: A weighted undirected graph G = (V, E) where nodes represent image pixels or superpixels and
-    edge weights w_ij encode feature similarity (e.g., color, texture, motion proximity). Derived matrices
-    include the symmetric weight matrix W, the diagonal degree matrix D, and the normalized Laplacian
-    L = D^{-1/2}(D − W)D^{-1/2}.
-  unknown: A bipartition (or recursive multi-partition) of the graph nodes into disjoint groups A and
-    B that minimizes the normalized cut criterion Ncut(A, B) = cut(A,B)/assoc(A,V) + cut(A,B)/assoc(B,V).
-  constraints: The partition must be discrete (each node assigned to exactly one group). Exact minimization
-    is NP-complete, proven by reduction from the PARTITION problem, even for graphs on regular grids.
-    The relaxation to real-valued vectors is necessary to bypass this hardness.
-  objective: Minimize the normalized cut criterion Ncut, which simultaneously penalizes total dissimilarity
-    between groups and rewards total similarity within each group, normalized by each group's total connection
-    to the entire graph.
-  regime: Finite sparse graphs arising from medium-resolution images (e.g., 100×120 to 300×400 pixels).
-    The spectral relaxation is tight when the second-smallest eigenvector is approximately piecewise constant
-    on the two groups.
-  invariants: The smallest eigenvalue of L is always 0 with eigenvector proportional to D^{1/2}·1 (the
-    all-ones vector scaled by degrees). The second-smallest eigenvalue λ₂ (the spectral gap) lower-bounds
-    the optimal Ncut, providing a certificate of solution quality.
+  objects: A weighted undirected graph G = (V, E) where nodes represent image pixels
+    or superpixels and edge weights w_ij encode feature similarity (e.g., color, texture,
+    motion proximity). Derived matrices include the symmetric weight matrix W, the
+    diagonal degree matrix D, and the normalized Laplacian L = D^{-1/2}(D − W)D^{-1/2}.
+  unknown: A bipartition (or recursive multi-partition) of the graph nodes into disjoint
+    groups A and B that minimizes the normalized cut criterion Ncut(A, B) = cut(A,B)/assoc(A,V)
+    + cut(A,B)/assoc(B,V).
+  constraints: The partition must be discrete (each node assigned to exactly one group).
+    Exact minimization is NP-complete, proven by reduction from the PARTITION problem,
+    even for graphs on regular grids. The relaxation to real-valued vectors is necessary
+    to bypass this hardness.
+  objective: Minimize the normalized cut criterion Ncut, which simultaneously penalizes
+    total dissimilarity between groups and rewards total similarity within each group,
+    normalized by each group's total connection to the entire graph.
+  regime: Finite sparse graphs arising from medium-resolution images (e.g., 100×120
+    to 300×400 pixels). The spectral relaxation is tight when the second-smallest
+    eigenvector is approximately piecewise constant on the two groups.
+  invariants: The smallest eigenvalue of L is always 0 with eigenvector proportional
+    to D^{1/2}·1 (the all-ones vector scaled by degrees). The second-smallest eigenvalue
+    λ₂ (the spectral gap) lower-bounds the optimal Ncut, providing a certificate of
+    solution quality.
 failed_attempts:
 - approach: Local-property-based segmentation criteria
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Most prior methods relied on criteria built from local properties of the graph, which
-    cannot capture the global impression of a scene that perceptual grouping demands, leading to segmentations
-    that miss meaningful object boundaries.
+  why_it_failed: Most prior methods relied on criteria built from local properties
+    of the graph, which cannot capture the global impression of a scene that perceptual
+    grouping demands, leading to segmentations that miss meaningful object boundaries.
   span: s:002
 - approach: Plain min-cut criterion
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The min-cut criterion is biased toward isolating small, tightly connected clusters rather
-    than finding balanced partitions that reflect true object boundaries, because it only measures total
-    dissimilarity between groups without normalizing by group size.
+  why_it_failed: The min-cut criterion is biased toward isolating small, tightly connected
+    clusters rather than finding balanced partitions that reflect true object boundaries,
+    because it only measures total dissimilarity between groups without normalizing
+    by group size.
   span: s:012
 - approach: Average cut criterion (cut/|A| + cut/|B|)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The average cut criterion has the opposite bias from min-cut—it favors cutting off large
-    groups—making it equally undesirable for finding balanced, meaningful image partitions.
+  why_it_failed: The average cut criterion has the opposite bias from min-cut—it favors
+    cutting off large groups—making it equally undesirable for finding balanced, meaningful
+    image partitions.
   span: s:012
 - approach: Exact brute-force minimization of normalized cut
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Exact minimization of normalized cut is NP-complete, as proven by reduction from the
-    PARTITION problem, even for graphs on regular grids, making brute-force search infeasible for any
-    non-trivial image.
+  why_it_failed: Exact minimization of normalized cut is NP-complete, as proven by
+    reduction from the PARTITION problem, even for graphs on regular grids, making
+    brute-force search infeasible for any non-trivial image.
   span: s:003
 operator_interface:
   requires:
-  - A symmetric non-negative weight matrix W encoding pairwise similarity between n discrete elements
-  - A degree diagonal matrix D derived from W, with all diagonal entries strictly positive
+  - A symmetric non-negative weight matrix W encoding pairwise similarity between
+    n discrete elements
+  - A degree diagonal matrix D derived from W, with all diagonal entries strictly
+    positive
   produces:
-  - A bipartition (or recursive multi-partition) of n elements into groups minimizing normalized inter-group
-    dissimilarity relative to intra-group connectivity
-  - A real-valued spectral embedding (second-smallest eigenvector of the normalized Laplacian) usable
-    as a continuous relaxation coordinate
+  - A bipartition (or recursive multi-partition) of n elements into groups minimizing
+    normalized inter-group dissimilarity relative to intra-group connectivity
+  - A real-valued spectral embedding (second-smallest eigenvector of the normalized
+    Laplacian) usable as a continuous relaxation coordinate
   conflicts_with:
-  - Edge weight function with inappropriate fall-off rate (too slow or too fast) causing eigenvectors
-    to fail to capture meaningful boundaries
+  - Edge weight function with inappropriate fall-off rate (too slow or too fast) causing
+    eigenvectors to fail to capture meaningful boundaries
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'Relax a discrete combinatorial partitioning objective into a continuous generalized
-    eigenvalue problem on a normalized Laplacian, then recover a near-optimal discrete partition by thresholding
-    the second-smallest eigenvector.
+  abstract_form: 'Relax a discrete combinatorial partitioning objective into a continuous
+    generalized eigenvalue problem on a normalized Laplacian, then recover a near-optimal
+    discrete partition by thresholding the second-smallest eigenvector.
 
     '
-  before_state: 'A symmetric non-negative weight matrix W over n nodes with a discrete partitioning objective
-    (normalized cut) that must be minimized over all 2^n possible bipartitions, where naive criteria are
-    biased toward degenerate (too small or too large) partitions.
+  before_state: 'A symmetric non-negative weight matrix W over n nodes with a discrete
+    partitioning objective (normalized cut) that must be minimized over all 2^n possible
+    bipartitions, where naive criteria are biased toward degenerate (too small or
+    too large) partitions.
 
     '
-  obstacle: 'Exact minimization of the normalized partitioning criterion is NP-complete (reducible from
-    PARTITION), and simpler cut criteria (min-cut, average-cut) are biased toward isolating small or large
-    groups rather than balanced, meaningful partitions.
+  obstacle: 'Exact minimization of the normalized partitioning criterion is NP-complete
+    (reducible from PARTITION), and simpler cut criteria (min-cut, average-cut) are
+    biased toward isolating small or large groups rather than balanced, meaningful
+    partitions.
 
     '
-  transformation: 'Substitute z = D^{1/2} y to convert the generalized eigenvalue problem (D − W)x = λDx
-    into the standard symmetric eigenvalue problem Lz = λz where L = D^{−1/2}(D − W)D^{−1/2} is positive
-    semidefinite; compute the second-smallest eigenvector of L and threshold it to obtain a discrete bipartition;
-    recurse on sub-parts.
+  transformation: 'Substitute z = D^{1/2} y to convert the generalized eigenvalue
+    problem (D − W)x = λDx into the standard symmetric eigenvalue problem Lz = λz
+    where L = D^{−1/2}(D − W)D^{−1/2} is positive semidefinite; compute the second-smallest
+    eigenvector of L and threshold it to obtain a discrete bipartition; recurse on
+    sub-parts.
 
     '
-  invariant_exploited: 'The normalized Laplacian L is positive semidefinite with a known trivial eigenvector
-    (D^{1/2}·1 with eigenvalue 0), so the second-smallest eigenvector is the unique non-trivial spectral
-    coordinate orthogonal to the trivial mode, providing the tightest spectral relaxation of the discrete
-    ratio objective.
+  invariant_exploited: 'The normalized Laplacian L is positive semidefinite with a
+    known trivial eigenvector (D^{1/2}·1 with eigenvalue 0), so the second-smallest
+    eigenvector is the unique non-trivial spectral coordinate orthogonal to the trivial
+    mode, providing the tightest spectral relaxation of the discrete ratio objective.
 
     '
-  cost_paid: 'Spectral relaxation replaces exact NP-complete minimization with a polynomial-time eigenvector
-    computation, but the resulting bipartition is only approximate (no optimality guarantee); recursive
-    2-way splitting uses only one eigenvector per split, discarding potentially informative higher eigenvectors;
-    Lanczos iteration cost scales with sparsity but still requires O(k·n) per eigenvector for k Lanczos
+  cost_paid: 'Spectral relaxation replaces exact NP-complete minimization with a polynomial-time
+    eigenvector computation, but the resulting bipartition is only approximate (no
+    optimality guarantee); recursive 2-way splitting uses only one eigenvector per
+    split, discarding potentially informative higher eigenvectors; Lanczos iteration
+    cost scales with sparsity but still requires O(k·n) per eigenvector for k Lanczos
     steps.
 
     '
   preconditions:
-  - Symmetric non-negative weight matrix W with strictly positive diagonal degree entries
-  - Edge weight function chosen with appropriate fall-off rate so that within-group similarity dominates
-    between-group similarity
-  - Graph is sparse enough that Lanczos matrix-vector products are tractable (O(n) per product)
+  - Symmetric non-negative weight matrix W with strictly positive diagonal degree
+    entries
+  - Edge weight function chosen with appropriate fall-off rate so that within-group
+    similarity dominates between-group similarity
+  - Graph is sparse enough that Lanczos matrix-vector products are tractable (O(n)
+    per product)
   failure_modes:
-  - Edge weight function with too slow or too fast fall-off produces eigenvectors that fail to separate
-    meaningful groups
-  - Recursive 2-way splitting cannot exploit subsequent eigenvectors that might yield better partitions,
-    wasting spectral information
-  - Relaxation gap can be large when the graph has near-degenerate spectral structure (e.g., nearly disconnected
-    components of similar size), causing threshold-based bipartition to be suboptimal
+  - Edge weight function with too slow or too fast fall-off produces eigenvectors
+    that fail to separate meaningful groups
+  - Recursive 2-way splitting cannot exploit subsequent eigenvectors that might yield
+    better partitions, wasting spectral information
+  - Relaxation gap can be large when the graph has near-degenerate spectral structure
+    (e.g., nearly disconnected components of similar size), causing threshold-based
+    bipartition to be suboptimal
 sources:
 - id: W2121947440
   title: Normalized cuts and image segmentation
@@ -181,6 +197,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

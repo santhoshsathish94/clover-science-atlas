@@ -12,138 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 4cc7e0ca558db58221f488f4c8e8f9c7c0e2808d57d8dbaec4866d6b28c2d7e8
-one_sentence_insight: AlphaFold predicts near-experimental protein 3D structures from sequence alone by
-  learning triangle-consistent geometric constraints and iteratively refining coordinates, achieving 0.96
-  Å accuracy at CASP14.
-the_trick: The network uses an Evoformer block that processes multiple sequence alignments and a residue-pair
-  representation through triangle multiplicative updates enforcing the triangle inequality on inter-residue
-  distances, combined with axial attention using a missing-edge logit bias. These processed representations
-  feed a structure module that represents the backbone as a "residue gas" of independent rotations and
-  translations, refined iteratively via invariant point attention (IPA) whose queries, keys, and values
-  are augmented with 3D points in local residue frames, making the final output invariant to global rotations
-  and translations.
-counterfactual: Without the triangle multiplicative update enforcing pairwise distance consistency, the
-  network would lack the geometric constraints needed to coarsely find the correct fold, leading to substantially
-  degraded accuracy. Without MSA-derived evolutionary signal, the co-evolutionary information required
-  to identify residue-residue contacts in early network stages would be absent, though refinement into
-  high-accuracy models does not depend crucially on MSA information.
+one_sentence_insight: AlphaFold predicts near-experimental protein 3D structures from
+  sequence alone by learning triangle-consistent geometric constraints and iteratively
+  refining coordinates, achieving 0.96 Å accuracy at CASP14.
+the_trick: The network uses an Evoformer block that processes multiple sequence alignments
+  and a residue-pair representation through triangle multiplicative updates enforcing
+  the triangle inequality on inter-residue distances, combined with axial attention
+  using a missing-edge logit bias. These processed representations feed a structure
+  module that represents the backbone as a "residue gas" of independent rotations
+  and translations, refined iteratively via invariant point attention (IPA) whose
+  queries, keys, and values are augmented with 3D points in local residue frames,
+  making the final output invariant to global rotations and translations.
+counterfactual: Without the triangle multiplicative update enforcing pairwise distance
+  consistency, the network would lack the geometric constraints needed to coarsely
+  find the correct fold, leading to substantially degraded accuracy. Without MSA-derived
+  evolutionary signal, the co-evolutionary information required to identify residue-residue
+  contacts in early network stages would be absent, though refinement into high-accuracy
+  models does not depend crucially on MSA information.
 enabling_conditions:
-- Deep multiple sequence alignments from large databases (UniRef90, BFD, Uniclust30, MGnify) providing
-  co-evolutionary signal, with accuracy thresholding around 30 sequences
-- Triangle-based attention operations on the pair representation enforcing geometric consistency (triangle
-  inequality on distances)
-- Invariant point attention (IPA) operating on a residue-gas representation that is equivariant to global
-  rotations and translations
-- Self-distillation from unlabelled protein sequences enabling learning beyond labelled structures
-- Post-processing with constrained relaxation (OpenMM, Amber99sb force field) removing stereochemical
-  violations without accuracy loss
+- Deep multiple sequence alignments from large databases (UniRef90, BFD, Uniclust30,
+  MGnify) providing co-evolutionary signal, with accuracy thresholding around 30 sequences
+- Triangle-based attention operations on the pair representation enforcing geometric
+  consistency (triangle inequality on distances)
+- Invariant point attention (IPA) operating on a residue-gas representation that is
+  equivariant to global rotations and translations
+- Self-distillation from unlabelled protein sequences enabling learning beyond labelled
+  structures
+- Post-processing with constrained relaxation (OpenMM, Amber99sb force field) removing
+  stereochemical violations without accuracy loss
 problem_structure:
-  objects: A protein of Nres amino acid residues, a multiple sequence alignment (Nseq × Nres array) of
-    homologous sequences, a residue-pair representation (Nres × Nres array) encoding inter-residue relationships,
-    and a 3D backbone represented as per-residue rigid-body frames (rotations and translations).
-  unknown: The 3D atomic coordinates (backbone and side-chain heavy atoms) of the protein, i.e., a mapping
-    from primary amino acid sequence to a spatial conformation in 3D Euclidean space.
-  constraints: Inter-residue distances must satisfy the triangle inequality (d(i,j) + d(j,k) ≥ d(i,k)
-    for all triples). The predicted structure must be invariant to global rotations and translations.
-    Exact peptide bond geometry must be maintained. Stereochemical violations must be removed.
-  objective: Minimize the error between predicted and experimentally determined 3D coordinates, measured
-    by r.m.s.d.₉₅ on backbone and all-atom positions, achieving near-experimental precision (target ~1
-    Å).
-  regime: Proteins of moderate length (up to ~2500 residues) with available homologous sequences; accuracy
-    degrades when MSA depth falls below ~30 sequences or when proteins have few intra-chain contacts.
-  invariants: Global rotation and translation invariance of the structure module output. Triangle inequality
-    on pairwise distance representations. Exact peptide bond geometry enforced in post-processing.
+  objects: A protein of Nres amino acid residues, a multiple sequence alignment (Nseq
+    × Nres array) of homologous sequences, a residue-pair representation (Nres × Nres
+    array) encoding inter-residue relationships, and a 3D backbone represented as
+    per-residue rigid-body frames (rotations and translations).
+  unknown: The 3D atomic coordinates (backbone and side-chain heavy atoms) of the
+    protein, i.e., a mapping from primary amino acid sequence to a spatial conformation
+    in 3D Euclidean space.
+  constraints: Inter-residue distances must satisfy the triangle inequality (d(i,j)
+    + d(j,k) ≥ d(i,k) for all triples). The predicted structure must be invariant
+    to global rotations and translations. Exact peptide bond geometry must be maintained.
+    Stereochemical violations must be removed.
+  objective: Minimize the error between predicted and experimentally determined 3D
+    coordinates, measured by r.m.s.d.₉₅ on backbone and all-atom positions, achieving
+    near-experimental precision (target ~1 Å).
+  regime: Proteins of moderate length (up to ~2500 residues) with available homologous
+    sequences; accuracy degrades when MSA depth falls below ~30 sequences or when
+    proteins have few intra-chain contacts.
+  invariants: Global rotation and translation invariance of the structure module output.
+    Triangle inequality on pairwise distance representations. Exact peptide bond geometry
+    enforced in post-processing.
 failed_attempts:
 - approach: Template-based methods relying on known structural homologs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Template-based methods fell considerably short of experimental accuracy even when strong
-    structural templates were available, because they could not adequately combine evolutionary information
-    from multiple sequence alignments with geometric constraints to iteratively refine predictions into
-    high-accuracy models.
+  why_it_failed: Template-based methods fell considerably short of experimental accuracy
+    even when strong structural templates were available, because they could not adequately
+    combine evolutionary information from multiple sequence alignments with geometric
+    constraints to iteratively refine predictions into high-accuracy models.
   span: s:002
 - approach: Best competing methods at CASP14 (non-AlphaFold predictors)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The best competing methods achieved a median backbone accuracy of 2.8 Å r.m.s.d.₉₅, meaning
-    errors were larger than the width of a single carbon atom (~1.4 Å), indicating that existing approaches
-    could not adequately enforce geometric consistency constraints to iteratively refine predictions to
-    sub-atomic precision.
+  why_it_failed: The best competing methods achieved a median backbone accuracy of
+    2.8 Å r.m.s.d.₉₅, meaning errors were larger than the width of a single carbon
+    atom (~1.4 Å), indicating that existing approaches could not adequately enforce
+    geometric consistency constraints to iteratively refine predictions to sub-atomic
+    precision.
   span: s:002
 operator_interface:
   requires:
-  - A set of homologous sequences aligned into a multiple sequence alignment (MSA) with sufficient depth
-    (≥ ~30 effective sequences) to provide evolutionary co-variation signal
-  - A residue-level pair representation (Nres × Nres) initialized to encode inter-unit relational constraints
+  - A set of homologous sequences aligned into a multiple sequence alignment (MSA)
+    with sufficient depth (≥ ~30 effective sequences) to provide evolutionary co-variation
+    signal
+  - A residue-level pair representation (Nres × Nres) initialized to encode inter-unit
+    relational constraints
   - A local frame (rotation + translation) per residue to anchor 3D coordinate refinement
   produces:
-  - Near-experimental 3D backbone coordinates (median ~1 Å r.m.s.d.) for the target sequence
-  - A geometrically consistent pairwise distance/contact map satisfying triangle inequality constraints
+  - Near-experimental 3D backbone coordinates (median ~1 Å r.m.s.d.) for the target
+    sequence
+  - A geometrically consistent pairwise distance/contact map satisfying triangle inequality
+    constraints
   - Per-residue confidence estimates (self-estimated accuracy / pLDDT)
   conflicts_with:
-  - Targets with MSA depth below ~30 effective sequences where evolutionary signal is too sparse for the
-    Evoformer trunk to coarsely locate the correct fold
-  - Targets dominated by heterotypic contacts with few intra-chain or homotypic contacts, where the triangle-update
-    geometric constraints are underdetermined
-  - Very long sequences (≥ ~2500 residues) where quadratic pair-representation scaling makes inference
-    computationally prohibitive (>18 h on a single GPU)
+  - Targets with MSA depth below ~30 effective sequences where evolutionary signal
+    is too sparse for the Evoformer trunk to coarsely locate the correct fold
+  - Targets dominated by heterotypic contacts with few intra-chain or homotypic contacts,
+    where the triangle-update geometric constraints are underdetermined
+  - Very long sequences (≥ ~2500 residues) where quadratic pair-representation scaling
+    makes inference computationally prohibitive (>18 h on a single GPU)
 operator_card:
   operator_class: equivariant_message_passing
-  abstract_form: 'An iterative message-passing architecture propagates relational constraints through
-    a pair-representation tensor using triangle-based multiplicative updates that enforce geometric consistency,
-    then feeds these into an equivariant coordinate-refinement module whose attention mechanism is invariant
-    to global rotations and translations, jointly converging on a geometrically consistent embedding from
-    noisy initial representations.
+  abstract_form: 'An iterative message-passing architecture propagates relational
+    constraints through a pair-representation tensor using triangle-based multiplicative
+    updates that enforce geometric consistency, then feeds these into an equivariant
+    coordinate-refinement module whose attention mechanism is invariant to global
+    rotations and translations, jointly converging on a geometrically consistent embedding
+    from noisy initial representations.
 
     '
-  before_state: 'A set of homologous sequences aligned into a multiple-sequence alignment, plus an unstructured
-    residue-pair representation with no enforced geometric consistency and a "residue gas" of independent
-    local frames with no coherent global arrangement.
+  before_state: 'A set of homologous sequences aligned into a multiple-sequence alignment,
+    plus an unstructured residue-pair representation with no enforced geometric consistency
+    and a "residue gas" of independent local frames with no coherent global arrangement.
 
     '
-  obstacle: 'Pairwise relational constraints among N units are over-parameterized and mutually inconsistent
-    (violating triangle inequalities), and there is no mechanism to simultaneously enforce geometric consistency
-    across all triples while remaining equivariant to the ambient symmetry group (rotations/translations)
-    during coordinate refinement.
+  obstacle: 'Pairwise relational constraints among N units are over-parameterized
+    and mutually inconsistent (violating triangle inequalities), and there is no mechanism
+    to simultaneously enforce geometric consistency across all triples while remaining
+    equivariant to the ambient symmetry group (rotations/translations) during coordinate
+    refinement.
 
     '
-  transformation: '(1) Axial attention updates the MSA representation row-wise and column-wise to propagate
-    co-evolutionary signal. (2) Triangle multiplicative updates use two edges of each triple to update
-    the third, enforcing triangle-inequality consistency on the pair representation; combined with attention-based
-    updates on the same pair representation for tighter constraints. (3) The structure module represents
-    the output as N independent local frames (rotations + translations); invariant point attention augments
-    queries, keys, and values with 3D points in local frames, making the value output invariant to global
-    SE(3) transformations; an equivariant update then modifies the frames. Steps (2)–(3) are iterated,
-    with intermediate losses at each iteration for deeper supervision.
+  transformation: '(1) Axial attention updates the MSA representation row-wise and
+    column-wise to propagate co-evolutionary signal. (2) Triangle multiplicative updates
+    use two edges of each triple to update the third, enforcing triangle-inequality
+    consistency on the pair representation; combined with attention-based updates
+    on the same pair representation for tighter constraints. (3) The structure module
+    represents the output as N independent local frames (rotations + translations);
+    invariant point attention augments queries, keys, and values with 3D points in
+    local frames, making the value output invariant to global SE(3) transformations;
+    an equivariant update then modifies the frames. Steps (2)–(3) are iterated, with
+    intermediate losses at each iteration for deeper supervision.
 
     '
-  invariant_exploited: 'Triangle inequality on pairwise distances (geometric consistency constraint on
-    a metric space) and SE(3) equivariance/invariance — the attention values are constructed to be invariant
-    to global rotations and translations by anchoring to local residue frames, while the coordinate updates
-    are equivariant.
+  invariant_exploited: 'Triangle inequality on pairwise distances (geometric consistency
+    constraint on a metric space) and SE(3) equivariance/invariance — the attention
+    values are constructed to be invariant to global rotations and translations by
+    anchoring to local residue frames, while the coordinate updates are equivariant.
 
     '
-  cost_paid: 'O(N²) memory and compute for the Nres × Nres pair representation (quadratic in sequence
-    length); O(Nseq × Nres) for MSA processing; iterative refinement with multiple Evoformer blocks and
-    structure-module recycles increases wall-clock cost (e.g., ~18 h for 2500 residues on a single GPU);
-    post-processing with constrained molecular-mechanics relaxation adds further compute.
+  cost_paid: 'O(N²) memory and compute for the Nres × Nres pair representation (quadratic
+    in sequence length); O(Nseq × Nres) for MSA processing; iterative refinement with
+    multiple Evoformer blocks and structure-module recycles increases wall-clock cost
+    (e.g., ~18 h for 2500 residues on a single GPU); post-processing with constrained
+    molecular-mechanics relaxation adds further compute.
 
     '
   preconditions:
-  - A sufficiently deep multiple sequence alignment (≥ ~30 effective sequences) to provide co-evolutionary
-    signal for coarse fold determination
-  - The target must have a well-defined, single dominant conformation (not intrinsically disordered)
-  - Pairwise distance constraints must be approximately satisfiable by a 3D metric embedding (triangle
-    inequalities hold in the true structure)
+  - A sufficiently deep multiple sequence alignment (≥ ~30 effective sequences) to
+    provide co-evolutionary signal for coarse fold determination
+  - The target must have a well-defined, single dominant conformation (not intrinsically
+    disordered)
+  - Pairwise distance constraints must be approximately satisfiable by a 3D metric
+    embedding (triangle inequalities hold in the true structure)
   failure_modes:
-  - MSA depth below ~30 effective sequences causes a threshold effect where the Evoformer cannot coarsely
-    locate the correct fold, leading to substantially degraded accuracy
-  - Targets with predominantly heterotypic (inter-chain) contacts and few intra-chain contacts violate
-    the single-chain geometric consistency assumption
-  - Very long sequences (≥ ~2500 residues) exceed practical compute budgets due to quadratic pair-representation
-    scaling
-  - Proteins with multiple stable conformational states (conformational heterogeneity) are poorly served
-    by a single-structure predictor without ensemble generation
+  - MSA depth below ~30 effective sequences causes a threshold effect where the Evoformer
+    cannot coarsely locate the correct fold, leading to substantially degraded accuracy
+  - Targets with predominantly heterotypic (inter-chain) contacts and few intra-chain
+    contacts violate the single-chain geometric consistency assumption
+  - Very long sequences (≥ ~2500 residues) exceed practical compute budgets due to
+    quadratic pair-representation scaling
+  - Proteins with multiple stable conformational states (conformational heterogeneity)
+    are poorly served by a single-structure predictor without ensemble generation
 sources:
 - id: W3177828909
   title: Highly accurate protein structure prediction with AlphaFold
@@ -194,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

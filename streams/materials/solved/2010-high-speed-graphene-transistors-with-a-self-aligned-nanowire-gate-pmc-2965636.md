@@ -12,137 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: edbee1551649222c44834c1916788953225061025c1d8dfbee19f7c215b81613
-one_sentence_insight: A core/shell nanowire placed on graphene self-defines source and drain contacts,
-  preserving intrinsic mobility while reaching 300 GHz cutoff frequency.
-the_trick: A single Co₂Si/Al₂O₃ core/shell nanowire is dry-transferred onto graphene and a thin Pt film
-  is sputtered across it; the nanowire physically splits the Pt into two isolated source/drain pads whose
-  edges are automatically flush with the gate edge. This eliminates both the dielectric-deposition damage
-  step and the multi-step lithographic alignment, replacing them with one passive physical-assembly operation.
-counterfactual: Without the self-alignment step, misaligned electrodes create large access resistance
-  that cuts peak transconductance by more than 60× and drops gate modulation below 10%, rendering the
-  device useless for RF operation. Direct dielectric deposition onto graphene also introduces lattice
-  defects that collapse carrier mobility from over 200,000 cm²/V·s to a few thousand.
+one_sentence_insight: A core/shell nanowire placed on graphene self-defines source
+  and drain contacts, preserving intrinsic mobility while reaching 300 GHz cutoff
+  frequency.
+the_trick: A single Co₂Si/Al₂O₃ core/shell nanowire is dry-transferred onto graphene
+  and a thin Pt film is sputtered across it; the nanowire physically splits the Pt
+  into two isolated source/drain pads whose edges are automatically flush with the
+  gate edge. This eliminates both the dielectric-deposition damage step and the multi-step
+  lithographic alignment, replacing them with one passive physical-assembly operation.
+counterfactual: Without the self-alignment step, misaligned electrodes create large
+  access resistance that cuts peak transconductance by more than 60× and drops gate
+  modulation below 10%, rendering the device useless for RF operation. Direct dielectric
+  deposition onto graphene also introduces lattice defects that collapse carrier mobility
+  from over 200,000 cm²/V·s to a few thousand.
 enabling_conditions:
-- CVD-grown single-crystalline Co₂Si nanowires with diameters in the 100–300 nm range provide both gate
-  conductor and channel-length-defining spacer.
-- ALD deposition of a uniform 5 nm amorphous Al₂O₃ shell yields a gate dielectric with negligible tunnelling
-  leakage within ±3 V.
-- Dry-transfer assembly avoids any chemical process that could damage the graphene lattice during nanowire
-  placement.
-- Highly resistive Si substrate (>18,000 Ω·cm with 300 nm thermal oxide) minimizes parasitic substrate
-  coupling in RF measurements.
+- CVD-grown single-crystalline Co₂Si nanowires with diameters in the 100–300 nm range
+  provide both gate conductor and channel-length-defining spacer.
+- ALD deposition of a uniform 5 nm amorphous Al₂O₃ shell yields a gate dielectric
+  with negligible tunnelling leakage within ±3 V.
+- Dry-transfer assembly avoids any chemical process that could damage the graphene
+  lattice during nanowire placement.
+- Highly resistive Si substrate (>18,000 Ω·cm with 300 nm thermal oxide) minimizes
+  parasitic substrate coupling in RF measurements.
 problem_structure:
-  objects: A two-dimensional massless Dirac fermion system (graphene sheet), a one-dimensional metallic
-    nanowire (Co₂Si core), a thin-film dielectric shell (Al₂O₃), and metallic source/drain contacts (Pt,
-    Ti/Au) forming a three-terminal field-effect device.
-  unknown: The intrinsic cutoff frequency fT = gm / (2π Cg) of the graphene transistor, which depends
-    on achieving maximum transconductance gm and minimum parasitic capacitance through optimal gate-to-channel
-    coupling and minimal access resistance.
-  constraints: Graphene's carbon lattice must remain undamaged to preserve carrier mobility above 200,000
-    cm²/V·s; gate length is set by nanowire diameter (100–300 nm); gate dielectric must provide sufficient
-    capacitance without tunnelling leakage within ±3 V; source/drain edges must be self-aligned to the
-    gate edge to eliminate access resistance.
-  objective: Maximize intrinsic cutoff frequency fT by simultaneously preserving graphene's intrinsic
-    mobility, minimizing access resistance through self-aligned electrodes, and maintaining effective
-    gate control via a thin dielectric shell.
-  regime: Room-temperature, sub-micron channel-length regime where access resistance dominates total device
-    resistance and intrinsic graphene mobility far exceeds silicon, making parasitic resistance and capacitance
-    the limiting factors rather than channel transport.
-  invariants: Graphene's intrinsic carrier mobility and saturation velocity are preserved as long as no
-    damaging deposition or etching contacts the channel; the nanowire diameter sets the channel length
-    and cannot be reduced below its synthesized value without new fabrication methods.
+  objects: A two-dimensional massless Dirac fermion system (graphene sheet), a one-dimensional
+    metallic nanowire (Co₂Si core), a thin-film dielectric shell (Al₂O₃), and metallic
+    source/drain contacts (Pt, Ti/Au) forming a three-terminal field-effect device.
+  unknown: The intrinsic cutoff frequency fT = gm / (2π Cg) of the graphene transistor,
+    which depends on achieving maximum transconductance gm and minimum parasitic capacitance
+    through optimal gate-to-channel coupling and minimal access resistance.
+  constraints: Graphene's carbon lattice must remain undamaged to preserve carrier
+    mobility above 200,000 cm²/V·s; gate length is set by nanowire diameter (100–300
+    nm); gate dielectric must provide sufficient capacitance without tunnelling leakage
+    within ±3 V; source/drain edges must be self-aligned to the gate edge to eliminate
+    access resistance.
+  objective: Maximize intrinsic cutoff frequency fT by simultaneously preserving graphene's
+    intrinsic mobility, minimizing access resistance through self-aligned electrodes,
+    and maintaining effective gate control via a thin dielectric shell.
+  regime: Room-temperature, sub-micron channel-length regime where access resistance
+    dominates total device resistance and intrinsic graphene mobility far exceeds
+    silicon, making parasitic resistance and capacitance the limiting factors rather
+    than channel transport.
+  invariants: Graphene's intrinsic carrier mobility and saturation velocity are preserved
+    as long as no damaging deposition or etching contacts the channel; the nanowire
+    diameter sets the channel length and cannot be reduced below its synthesized value
+    without new fabrication methods.
 failed_attempts:
-- approach: Direct deposition of high-k dielectric onto graphene via ALD, sputtering, or photoresist-based
-    processes
+- approach: Direct deposition of high-k dielectric onto graphene via ALD, sputtering,
+    or photoresist-based processes
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Any attempt to deposit a dielectric directly onto graphene introduced lattice defects
-    that collapsed carrier mobility from over 200,000 cm²/V·s down toward a few thousand, destroying the
-    very property that made graphene attractive for RF electronics.
+  why_it_failed: Any attempt to deposit a dielectric directly onto graphene introduced
+    lattice defects that collapsed carrier mobility from over 200,000 cm²/V·s down
+    toward a few thousand, destroying the very property that made graphene attractive
+    for RF electronics.
   span: s:002
-- approach: Conventional multi-step lithographic patterning of source/drain and gate electrodes in separate
-    steps
+- approach: Conventional multi-step lithographic patterning of source/drain and gate
+    electrodes in separate steps
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Separate lithography steps for source/drain and gate electrodes left uncontrolled overlaps
-    or gaps, producing large access resistance that dominated total device resistance in short-channel
-    devices and suppressed gate modulation to below 10%.
+  why_it_failed: Separate lithography steps for source/drain and gate electrodes left
+    uncontrolled overlaps or gaps, producing large access resistance that dominated
+    total device resistance in short-channel devices and suppressed gate modulation
+    to below 10%.
   span: s:004
 - approach: Silicon MOSFET self-aligned gate processes transplanted to graphene
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Lithographic self-alignment processes developed for silicon could not be directly transplanted
-    to graphene because the required chemical and plasma steps damaged the carbon lattice, making them
-    incompatible with preserving graphene's intrinsic electronic quality.
+  why_it_failed: Lithographic self-alignment processes developed for silicon could
+    not be directly transplanted to graphene because the required chemical and plasma
+    steps damaged the carbon lattice, making them incompatible with preserving graphene's
+    intrinsic electronic quality.
   span: s:004
 operator_interface:
   requires:
-  - A planar conducting substrate whose intrinsic electronic quality must be preserved (no process step
-    may chemically or physically degrade it)
-  - A quasi-one-dimensional rigid object with sub-device-feature cross-section that can physically partition
-    a deposited conductive film into isolated regions
-  - A shell material on the rigid object that functions as an insulating barrier under the operating bias
-    range
+  - A planar conducting substrate whose intrinsic electronic quality must be preserved
+    (no process step may chemically or physically degrade it)
+  - A quasi-one-dimensional rigid object with sub-device-feature cross-section that
+    can physically partition a deposited conductive film into isolated regions
+  - A shell material on the rigid object that functions as an insulating barrier under
+    the operating bias range
   produces:
-  - Two conductive pads whose edges are automatically flush with the gate edge, eliminating access resistance
-    without a separate alignment lithography step
-  - A gate dielectric layer co-located with the gate conductor, removing the need for a separate dielectric
-    deposition onto the substrate
+  - Two conductive pads whose edges are automatically flush with the gate edge, eliminating
+    access resistance without a separate alignment lithography step
+  - A gate dielectric layer co-located with the gate conductor, removing the need
+    for a separate dielectric deposition onto the substrate
   conflicts_with:
-  - When the cross-section of the rigid partitioning object is too large relative to the target feature
-    size, the minimum achievable channel length is bounded below by that cross-section
-  - When the assembly process requires individual placement of the rigid object, throughput is incompatible
-    with large-array manufacturing
+  - When the cross-section of the rigid partitioning object is too large relative
+    to the target feature size, the minimum achievable channel length is bounded below
+    by that cross-section
+  - When the assembly process requires individual placement of the rigid object, throughput
+    is incompatible with large-array manufacturing
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: physical_body_as_self_aligning_mask_and_functional_layer
-  abstract_form: 'A rigid body with sub-feature-scale cross-section is placed on a sensitive surface and
-    a conductive film is deposited across it; the body physically partitions the film into isolated regions
-    whose boundaries are automatically self-aligned to the body''s edges, while the body''s own surface
-    coating simultaneously serves as a functional insulating layer—replacing two separate fabrication
-    steps (lithographic alignment and dielectric deposition) with a single physical-assembly step.
+  abstract_form: 'A rigid body with sub-feature-scale cross-section is placed on a
+    sensitive surface and a conductive film is deposited across it; the body physically
+    partitions the film into isolated regions whose boundaries are automatically self-aligned
+    to the body''s edges, while the body''s own surface coating simultaneously serves
+    as a functional insulating layer—replacing two separate fabrication steps (lithographic
+    alignment and dielectric deposition) with a single physical-assembly step.
 
     '
-  before_state: 'A sensitive planar surface requiring both (a) precisely aligned electrodes and (b) a
-    deposited insulating layer, where each conventional fabrication step independently degrades or misaligns
-    the surface.
+  before_state: 'A sensitive planar surface requiring both (a) precisely aligned electrodes
+    and (b) a deposited insulating layer, where each conventional fabrication step
+    independently degrades or misaligns the surface.
 
     '
-  obstacle: 'Two independent fabrication processes each introduce a distinct failure mode—chemical/physical
-    damage from dielectric deposition and geometric misalignment from multi-step lithography—and neither
-    can be eliminated without the other, creating a coupled bottleneck that blocks device performance.
+  obstacle: 'Two independent fabrication processes each introduce a distinct failure
+    mode—chemical/physical damage from dielectric deposition and geometric misalignment
+    from multi-step lithography—and neither can be eliminated without the other, creating
+    a coupled bottleneck that blocks device performance.
 
     '
-  transformation: 'Introduce a rigid quasi-1D body with a functional surface coating onto the sensitive
-    surface via a non-destructive transfer; deposit a conductive film across the body so that the body''s
-    physical edges define the boundaries of the resulting isolated conductive regions, achieving self-alignment
-    and functional insulation simultaneously.
+  transformation: 'Introduce a rigid quasi-1D body with a functional surface coating
+    onto the sensitive surface via a non-destructive transfer; deposit a conductive
+    film across the body so that the body''s physical edges define the boundaries
+    of the resulting isolated conductive regions, achieving self-alignment and functional
+    insulation simultaneously.
 
     '
-  invariant_exploited: 'The physical edge of a rigid body provides a deterministic, lithography-free boundary
-    for conductive-film partitioning; the alignment precision is set by the body''s geometry rather than
-    by overlay tolerances of sequential patterning steps.
+  invariant_exploited: 'The physical edge of a rigid body provides a deterministic,
+    lithography-free boundary for conductive-film partitioning; the alignment precision
+    is set by the body''s geometry rather than by overlay tolerances of sequential
+    patterning steps.
 
     '
-  cost_paid: 'Minimum feature size is bounded below by the body''s cross-sectional diameter (here 100–300
-    nm), preventing further scaling; individual-body placement does not scale to large arrays without
-    new high-throughput assembly methods; parasitic pad capacitance from the assembly architecture remains
-    ~100× larger than gate capacitance, limiting extrinsic performance.
+  cost_paid: 'Minimum feature size is bounded below by the body''s cross-sectional
+    diameter (here 100–300 nm), preventing further scaling; individual-body placement
+    does not scale to large arrays without new high-throughput assembly methods; parasitic
+    pad capacitance from the assembly architecture remains ~100× larger than gate
+    capacitance, limiting extrinsic performance.
 
     '
   preconditions:
   - The sensitive surface must tolerate dry-transfer contact without degradation
-  - A rigid body with sub-target-feature cross-section and a conformal functional coating must be available
-  - The conductive film deposition must be thin enough that the body fully partitions it (no bridging
-    over the body)
+  - A rigid body with sub-target-feature cross-section and a conformal functional
+    coating must be available
+  - The conductive film deposition must be thin enough that the body fully partitions
+    it (no bridging over the body)
   failure_modes:
-  - If the body's cross-section is too large relative to the target device dimensions, the minimum channel
-    length is capped and further scaling is impossible
-  - If the conductive film is too thick, it bridges over the body instead of splitting, destroying self-alignment
-  - If the body's coating is defective or non-uniform, the insulating function fails and gate leakage
-    dominates
-  - If the assembly process cannot be parallelized, device yield and throughput remain impractical for
-    manufacturing
+  - If the body's cross-section is too large relative to the target device dimensions,
+    the minimum channel length is capped and further scaling is impossible
+  - If the conductive film is too thick, it bridges over the body instead of splitting,
+    destroying self-alignment
+  - If the body's coating is defective or non-uniform, the insulating function fails
+    and gate leakage dominates
+  - If the assembly process cannot be parallelized, device yield and throughput remain
+    impractical for manufacturing
 sources:
 - id: PMC-2965636
   title: High-speed graphene transistors with a self-aligned nanowire gate
@@ -187,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

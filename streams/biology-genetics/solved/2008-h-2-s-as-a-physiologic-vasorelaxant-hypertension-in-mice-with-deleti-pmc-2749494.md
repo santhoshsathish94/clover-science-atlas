@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-2749494
 kind: solved_problem
-title: 'H 2 S as a Physiologic Vasorelaxant: Hypertension in Mice with Deletion of Cystathionine γ-Lyase'
+title: 'H 2 S as a Physiologic Vasorelaxant: Hypertension in Mice with Deletion of
+  Cystathionine γ-Lyase'
 year: 2008
 streams:
 - biology-genetics
@@ -12,16 +13,19 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 034e9b6d80072b67fbb11af8428bea8d2d051903c22ad170a6f7eb7fe0ccfee7
-one_sentence_insight: Hydrogen sulfide produced by cystathionine γ-lyase in vascular endothelium is a
-  genuine signaling molecule that relaxes blood vessels and lowers blood pressure.
-the_trick: The authors generated CSE-knockout mice, cleanly eliminating the dominant enzyme source of
-  endogenous H₂S, and showed these mutants developed severe age-dependent hypertension. They then demonstrated
-  that CSE is directly activated by calcium-calmodulin upon muscarinic stimulation, mirroring the regulatory
-  logic of eNOS and establishing H₂S as a bona fide endothelium-derived relaxing factor.
-counterfactual: Without the genetic knockout, pharmacologic inhibitors alone could not distinguish which
-  enzyme (CSE vs CBS) produced the physiologically relevant H₂S, nor rule out confounding metabolic changes
-  like hyperhomocysteinemia. H₂S would have remained classified as a toxic metabolic byproduct rather
-  than a regulated signaling gas on par with NO.
+one_sentence_insight: Hydrogen sulfide produced by cystathionine γ-lyase in vascular
+  endothelium is a genuine signaling molecule that relaxes blood vessels and lowers
+  blood pressure.
+the_trick: The authors generated CSE-knockout mice, cleanly eliminating the dominant
+  enzyme source of endogenous H₂S, and showed these mutants developed severe age-dependent
+  hypertension. They then demonstrated that CSE is directly activated by calcium-calmodulin
+  upon muscarinic stimulation, mirroring the regulatory logic of eNOS and establishing
+  H₂S as a bona fide endothelium-derived relaxing factor.
+counterfactual: Without the genetic knockout, pharmacologic inhibitors alone could
+  not distinguish which enzyme (CSE vs CBS) produced the physiologically relevant
+  H₂S, nor rule out confounding metabolic changes like hyperhomocysteinemia. H₂S would
+  have remained classified as a toxic metabolic byproduct rather than a regulated
+  signaling gas on par with NO.
 enabling_conditions:
 - Viable homozygous CSE-knockout mice with confirmed ~80% reduction in tissue H₂S
 - Demonstrated calcium-calmodulin dependence of CSE enzymatic activation
@@ -29,123 +33,141 @@ enabling_conditions:
 - Rigorous exclusion of homocysteine and oxidative stress as confounders
 - Endothelium-stripping experiments isolating the vascular defect to endothelial H₂S
 problem_structure:
-  objects: CSE enzyme, H₂S gas molecule, vascular endothelial cells, calcium-calmodulin complex, muscarinic
-    acetylcholine receptor, blood vessel smooth muscle, ATP-sensitive K⁺ channels.
-  unknown: Whether H₂S is a physiologically regulated vasorelaxant signaling molecule (not merely a toxic
-    byproduct), which enzyme produces it in vivo, and how its release is triggered by endothelial stimulation.
-  constraints: Both CSE and CBS produce H₂S in vitro, so chemical inhibition cannot disentangle their
-    in vivo roles. CSE deficiency alters homocysteine and cysteine levels, creating potential confounds.
-    Residual H₂S persists in knockout tissue, indicating CBS or nonenzymatic sources contribute partially.
-  objective: Establish CSE-derived H₂S as a physiologic endothelium-derived relaxing factor by demonstrating
-    that its genetic elimination causes hypertension and that its production is calcium-calmodulin-gated.
-  regime: Mammalian cardiovascular physiology in vivo; whole-animal blood-pressure regulation at the systemic
-    and organ-vascular level.
-  invariants: NO-mediated relaxation (sodium nitroprusside response) and smooth-muscle contractility (phenylephrine
-    response) remain intact in CSE⁻/⁻ mice, confirming the defect is specific to the H₂S pathway and not
-    a general vascular failure.
+  objects: CSE enzyme, H₂S gas molecule, vascular endothelial cells, calcium-calmodulin
+    complex, muscarinic acetylcholine receptor, blood vessel smooth muscle, ATP-sensitive
+    K⁺ channels.
+  unknown: Whether H₂S is a physiologically regulated vasorelaxant signaling molecule
+    (not merely a toxic byproduct), which enzyme produces it in vivo, and how its
+    release is triggered by endothelial stimulation.
+  constraints: Both CSE and CBS produce H₂S in vitro, so chemical inhibition cannot
+    disentangle their in vivo roles. CSE deficiency alters homocysteine and cysteine
+    levels, creating potential confounds. Residual H₂S persists in knockout tissue,
+    indicating CBS or nonenzymatic sources contribute partially.
+  objective: Establish CSE-derived H₂S as a physiologic endothelium-derived relaxing
+    factor by demonstrating that its genetic elimination causes hypertension and that
+    its production is calcium-calmodulin-gated.
+  regime: Mammalian cardiovascular physiology in vivo; whole-animal blood-pressure
+    regulation at the systemic and organ-vascular level.
+  invariants: NO-mediated relaxation (sodium nitroprusside response) and smooth-muscle
+    contractility (phenylephrine response) remain intact in CSE⁻/⁻ mice, confirming
+    the defect is specific to the H₂S pathway and not a general vascular failure.
 failed_attempts:
-- approach: Pharmacologic CSE inhibition with d,l-propargylglycine to raise blood pressure as indirect
-    evidence of H₂S signaling.
+- approach: Pharmacologic CSE inhibition with d,l-propargylglycine to raise blood
+    pressure as indirect evidence of H₂S signaling.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Chemical inhibitors of CSE cannot distinguish which enzyme (CSE vs CBS) is the physiologic
-    H₂S source in vivo, and inhibitor off-target effects make it impossible to attribute blood-pressure
-    changes specifically to loss of H₂S rather than to metabolic disruption.
+  why_it_failed: Chemical inhibitors of CSE cannot distinguish which enzyme (CSE vs
+    CBS) is the physiologic H₂S source in vivo, and inhibitor off-target effects make
+    it impossible to attribute blood-pressure changes specifically to loss of H₂S
+    rather than to metabolic disruption.
   span: s:012
-- approach: Attributing CSE-knockout phenotypes to hyperhomocysteinemia or oxidative stress secondary
-    to sulfur amino acid accumulation.
+- approach: Attributing CSE-knockout phenotypes to hyperhomocysteinemia or oxidative
+    stress secondary to sulfur amino acid accumulation.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: CSE deficiency raises homocysteine nine-fold, creating a plausible alternative explanation
-    for hypertension; without direct testing (methionine loading in WT, superoxide assays), the phenotype
-    could not be attributed specifically to H₂S loss rather than to confounding metabolic changes.
+  why_it_failed: CSE deficiency raises homocysteine nine-fold, creating a plausible
+    alternative explanation for hypertension; without direct testing (methionine loading
+    in WT, superoxide assays), the phenotype could not be attributed specifically
+    to H₂S loss rather than to confounding metabolic changes.
   span: s:007
-- approach: In vitro demonstration that both CSE and CBS produce H₂S from sulfur amino acid substrates.
+- approach: In vitro demonstration that both CSE and CBS produce H₂S from sulfur amino
+    acid substrates.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: In vitro enzyme assays showed H₂S production capacity but could not reveal whether either
-    enzyme was activated by physiologic endothelial signals (calcium-calmodulin) in real time within intact
-    vessels, leaving the signaling role unobservable.
+  why_it_failed: In vitro enzyme assays showed H₂S production capacity but could not
+    reveal whether either enzyme was activated by physiologic endothelial signals
+    (calcium-calmodulin) in real time within intact vessels, leaving the signaling
+    role unobservable.
   span: s:003
 operator_interface:
   requires:
-  - A candidate signaling molecule whose endogenous production can be attributed to a specific enzyme
-    (not merely a class of reactions)
-  - A viable knockout model (organism or system) in which the target enzyme can be genetically ablated
-    without lethality
+  - A candidate signaling molecule whose endogenous production can be attributed to
+    a specific enzyme (not merely a class of reactions)
+  - A viable knockout model (organism or system) in which the target enzyme can be
+    genetically ablated without lethality
   - At least one pharmacologic agonist of the candidate molecule for rescue experiments
   - A measurable physiologic readout that is sensitive to loss of the candidate molecule
   produces:
-  - Causal attribution of a specific enzyme to a specific physiologic function via genotype-phenotype
-    linkage
-  - Quantitative fold-change in endogenous signaling-molecule levels attributable to the ablated enzyme
-  - Isolation of the signaling deficit to a specific pathway branch by demonstrating preserved function
-    in parallel branches
+  - Causal attribution of a specific enzyme to a specific physiologic function via
+    genotype-phenotype linkage
+  - Quantitative fold-change in endogenous signaling-molecule levels attributable
+    to the ablated enzyme
+  - Isolation of the signaling deficit to a specific pathway branch by demonstrating
+    preserved function in parallel branches
   conflicts_with:
-  - When multiple enzymes produce the same molecule with overlapping expression, single-knockout phenotype
-    is attenuated and cannot establish sole sufficiency
-  - When the knockout alters upstream metabolite pools that independently affect the readout, confounding
-    cannot be resolved without additional dissociation experiments
+  - When multiple enzymes produce the same molecule with overlapping expression, single-knockout
+    phenotype is attenuated and cannot establish sole sufficiency
+  - When the knockout alters upstream metabolite pools that independently affect the
+    readout, confounding cannot be resolved without additional dissociation experiments
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Genetically ablate a single enzymatic node in a multi-pathway signaling network, then
-    demonstrate that the resulting phenotype is rescued by exogenous application of the downstream product,
-    while parallel pathway branches remain intact—thereby establishing causal sufficiency of that node
-    for the observed function.
+  abstract_form: 'Genetically ablate a single enzymatic node in a multi-pathway signaling
+    network, then demonstrate that the resulting phenotype is rescued by exogenous
+    application of the downstream product, while parallel pathway branches remain
+    intact—thereby establishing causal sufficiency of that node for the observed function.
 
     '
-  before_state: 'A signaling molecule is known to be produced by at least two enzymatic routes and to
-    elicit a physiologic response, but pharmacologic inhibitors cannot distinguish which enzyme is the
-    physiologic source, and the molecule''s status as a genuine signaling mediator versus a metabolic
-    byproduct is unresolved.
+  before_state: 'A signaling molecule is known to be produced by at least two enzymatic
+    routes and to elicit a physiologic response, but pharmacologic inhibitors cannot
+    distinguish which enzyme is the physiologic source, and the molecule''s status
+    as a genuine signaling mediator versus a metabolic byproduct is unresolved.
 
     '
-  obstacle: 'Pharmacologic inhibition of the enzyme class is non-selective across parallel enzymatic sources,
-    and genetic ablation of one enzyme may alter upstream metabolite pools that independently affect the
-    readout, making it impossible to attribute the phenotype to loss of the downstream signaling molecule
-    rather than to metabolic confounders.
+  obstacle: 'Pharmacologic inhibition of the enzyme class is non-selective across
+    parallel enzymatic sources, and genetic ablation of one enzyme may alter upstream
+    metabolite pools that independently affect the readout, making it impossible to
+    attribute the phenotype to loss of the downstream signaling molecule rather than
+    to metabolic confounders.
 
     '
-  transformation: '(1) Generate a viable homozygous knockout of the candidate enzyme; (2) confirm loss
-    of enzyme product in multiple tissues; (3) demonstrate age-dependent or stimulus-dependent phenotype;
-    (4) rescue phenotype with exogenous downstream molecule; (5) systematically exclude each plausible
-    metabolic confounder by dissociation experiments (e.g., elevating the confounder independently and
-    showing no phenotype); (6) demonstrate that parallel pathway branches remain functional, isolating
-    the deficit to the ablated node; (7) identify the molecular activation mechanism linking upstream
-    stimulus to enzyme activation.
+  transformation: '(1) Generate a viable homozygous knockout of the candidate enzyme;
+    (2) confirm loss of enzyme product in multiple tissues; (3) demonstrate age-dependent
+    or stimulus-dependent phenotype; (4) rescue phenotype with exogenous downstream
+    molecule; (5) systematically exclude each plausible metabolic confounder by dissociation
+    experiments (e.g., elevating the confounder independently and showing no phenotype);
+    (6) demonstrate that parallel pathway branches remain functional, isolating the
+    deficit to the ablated node; (7) identify the molecular activation mechanism linking
+    upstream stimulus to enzyme activation.
 
     '
-  invariant_exploited: 'The AND-gate (coincidence-detection) activation logic of the enzyme: two upstream
-    signals (e.g., calcium and calmodulin) must both be present to activate catalysis, meaning neither
-    signal alone can substitute for the enzyme''s contribution, making the knockout phenotype unambiguous.
+  invariant_exploited: 'The AND-gate (coincidence-detection) activation logic of the
+    enzyme: two upstream signals (e.g., calcium and calmodulin) must both be present
+    to activate catalysis, meaning neither signal alone can substitute for the enzyme''s
+    contribution, making the knockout phenotype unambiguous.
 
     '
-  cost_paid: 'Generation of a full knockout organism (time, cost, viability constraints); residual production
-    by parallel enzymes attenuates the phenotype (here ~80% reduction, not 100%), requiring additional
-    pharmacologic rescue to confirm sufficiency; each potential confounder must be individually excluded
-    by a dedicated dissociation experiment, multiplying experimental overhead.
+  cost_paid: 'Generation of a full knockout organism (time, cost, viability constraints);
+    residual production by parallel enzymes attenuates the phenotype (here ~80% reduction,
+    not 100%), requiring additional pharmacologic rescue to confirm sufficiency; each
+    potential confounder must be individually excluded by a dedicated dissociation
+    experiment, multiplying experimental overhead.
 
     '
   preconditions:
-  - The candidate enzyme must be individually ablatable without organismal lethality or compensatory developmental
-    compensation
-  - At least one parallel enzymatic source of the same molecule must exist but be distinguishable (lower
-    expression, different regulation)
-  - A pharmacologic form of the downstream signaling molecule must be available for rescue experiments
-  - The physiologic readout must be sensitive enough to detect partial loss of the signaling molecule
+  - The candidate enzyme must be individually ablatable without organismal lethality
+    or compensatory developmental compensation
+  - At least one parallel enzymatic source of the same molecule must exist but be
+    distinguishable (lower expression, different regulation)
+  - A pharmacologic form of the downstream signaling molecule must be available for
+    rescue experiments
+  - The physiologic readout must be sensitive enough to detect partial loss of the
+    signaling molecule
   failure_modes:
-  - If two enzymatic sources are co-expressed at comparable levels in the relevant tissue, single knockout
-    produces only partial loss and the phenotype may be masked by compensation from the second enzyme
-  - If the knockout triggers developmental compensation (e.g., upregulation of the parallel enzyme), the
-    adult phenotype underestimates the acute physiologic role
-  - If the downstream molecule has multiple independent downstream effectors, rescue by exogenous application
-    may not fully replicate the spatial and temporal specificity of endogenous production
-  - If the enzyme's primary substrate is also a signaling molecule, its accumulation upon knockout may
-    produce a phenotype indistinguishable from loss of the downstream product, requiring explicit dissociation
-    experiments
+  - If two enzymatic sources are co-expressed at comparable levels in the relevant
+    tissue, single knockout produces only partial loss and the phenotype may be masked
+    by compensation from the second enzyme
+  - If the knockout triggers developmental compensation (e.g., upregulation of the
+    parallel enzyme), the adult phenotype underestimates the acute physiologic role
+  - If the downstream molecule has multiple independent downstream effectors, rescue
+    by exogenous application may not fully replicate the spatial and temporal specificity
+    of endogenous production
+  - If the enzyme's primary substrate is also a signaling molecule, its accumulation
+    upon knockout may produce a phenotype indistinguishable from loss of the downstream
+    product, requiring explicit dissociation experiments
 sources:
 - id: PMC-2749494
-  title: 'H 2 S as a Physiologic Vasorelaxant: Hypertension in Mice with Deletion of Cystathionine γ-Lyase'
+  title: 'H 2 S as a Physiologic Vasorelaxant: Hypertension in Mice with Deletion
+    of Cystathionine γ-Lyase'
   url: https://doi.org/10.1126/science.1162667
 solves:
 - P-h-2-s-as-a-physiologic-vasorelaxant-hypertension-in-mice
@@ -191,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

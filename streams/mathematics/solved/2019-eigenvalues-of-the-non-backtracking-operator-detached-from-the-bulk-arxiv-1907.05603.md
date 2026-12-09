@@ -12,120 +12,139 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d8da0eccce3b8fd870e08035f68ee7088f2e464c790f8d36d5fd40164e834fdb
-one_sentence_insight: A quadratic-eigenvalue-problem-specific Bauer-Fike theorem replaces the full linearization
-  condition number with a square-root of the Hermitian block's condition number, proving that two real
-  eigenvalues of the non-backtracking operator sit inside the spectral bulk.
-the_trick: The linearization matrix H₀ has a block structure where the top-left block Â is Hermitian (hence
-  unitarily diagonalizable with κ(P) = 1) and the off-diagonal block X is diagonal. A Bauer-Fike theorem
-  tailored to this QEP structure bounds eigenvalue displacement by √(κ(P)·‖X − Y‖) instead of the classical
-  κ(Q)·‖E‖, where Q diagonalizes the full non-Hermitian matrix. Because κ(P) = 1 for the Hermitian block,
-  the bound collapses to √‖X − Y‖, a square-root improvement that keeps the perturbation error below the
-  spectral gap separating insiders from the bulk.
-counterfactual: Without the QEP-specific Bauer-Fike variant, the classical bound κ(Q)‖E‖ can scale as
-  O(√(1/p)) in the dilute regime, which swamps the signal from insiders sitting at distance o(√α) from
-  the bulk edge. The existence of eigenvalues at 1 and near α/β inside the bulk would then be unprovable.
+one_sentence_insight: A quadratic-eigenvalue-problem-specific Bauer-Fike theorem replaces
+  the full linearization condition number with a square-root of the Hermitian block's
+  condition number, proving that two real eigenvalues of the non-backtracking operator
+  sit inside the spectral bulk.
+the_trick: The linearization matrix H₀ has a block structure where the top-left block
+  Â is Hermitian (hence unitarily diagonalizable with κ(P) = 1) and the off-diagonal
+  block X is diagonal. A Bauer-Fike theorem tailored to this QEP structure bounds
+  eigenvalue displacement by √(κ(P)·‖X − Y‖) instead of the classical κ(Q)·‖E‖, where
+  Q diagonalizes the full non-Hermitian matrix. Because κ(P) = 1 for the Hermitian
+  block, the bound collapses to √‖X − Y‖, a square-root improvement that keeps the
+  perturbation error below the spectral gap separating insiders from the bulk.
+counterfactual: Without the QEP-specific Bauer-Fike variant, the classical bound κ(Q)‖E‖
+  can scale as O(√(1/p)) in the dilute regime, which swamps the signal from insiders
+  sitting at distance o(√α) from the bulk edge. The existence of eigenvalues at 1
+  and near α/β inside the bulk would then be unprovable.
 enabling_conditions:
-- Connection probabilities p, q = ω(log n)/n so that degrees concentrate around the mean α
-- The top-left block Â of the linearization matrix is Hermitian (symmetric), giving κ(P) = 1 under unitary
-  diagonalization
+- Connection probabilities p, q = ω(log n)/n so that degrees concentrate around the
+  mean α
+- The top-left block Â of the linearization matrix is Hermitian (symmetric), giving
+  κ(P) = 1 under unitary diagonalization
 - The off-diagonal perturbation X − Y = αI − D has operator norm O(√α) by degree concentration
-- The adjacency matrix has exactly two separated outlier eigenvalues at α and β with |p − q|/(p + q) bounded
-  away from zero
+- The adjacency matrix has exactly two separated outlier eigenvalues at α and β with
+  |p − q|/(p + q) bounded away from zero
 problem_structure:
-  objects: Non-backtracking operator B (2|E| × 2|E| non-Hermitian matrix) of a stochastic block model
-    graph G(n, p, q), its linearization matrix H = [[A, I−D], [I, 0]], and the reference matrix Ĥ₀ = [[Â,
-    (1−α)I], [I, 0]] obtained by replacing the degree matrix D with αI.
-  unknown: The precise locations of all eigenvalues of B, specifically whether two real eigenvalues exist
-    inside the spectral bulk at positions α/β + o(1) and 1, in addition to the two known outliers near
-    α and β.
-  constraints: The graph has two equal-sized blocks with connection probabilities p, q = ω(log n)/n and
-    |p − q|/(p + q) bounded away from zero. The linearization matrix is non-Hermitian, so its eigenvector
-    matrix can be severely ill-conditioned. Degree concentration (‖D − αI‖ = O(√α)) is required for the
-    perturbation framework.
-  objective: Prove that exactly four real outlier eigenvalues of B exist (two outside the bulk near α
-    and β, two inside at α/β and 1) with all remaining eigenvalues within o(√α) of the spectral circle
-    of radius √(α − 1).
-  regime: Dilute-but-connected regime where p, q = ω(log n)/n (degrees grow with n but graph remains sparse),
-    with α = mean degree growing as ω(log n).
-  invariants: The Ihara-Bass determinant identity det(B − zI) = (z² − 1)^{|E|−|V|} det(z²I − zA + D −
-    I) exactly links B's spectrum to the QEP. The Hermitian block Â is unitarily diagonalizable regardless
-    of perturbation, preserving κ(P) = 1.
+  objects: Non-backtracking operator B (2|E| × 2|E| non-Hermitian matrix) of a stochastic
+    block model graph G(n, p, q), its linearization matrix H = [[A, I−D], [I, 0]],
+    and the reference matrix Ĥ₀ = [[Â, (1−α)I], [I, 0]] obtained by replacing the
+    degree matrix D with αI.
+  unknown: The precise locations of all eigenvalues of B, specifically whether two
+    real eigenvalues exist inside the spectral bulk at positions α/β + o(1) and 1,
+    in addition to the two known outliers near α and β.
+  constraints: The graph has two equal-sized blocks with connection probabilities
+    p, q = ω(log n)/n and |p − q|/(p + q) bounded away from zero. The linearization
+    matrix is non-Hermitian, so its eigenvector matrix can be severely ill-conditioned.
+    Degree concentration (‖D − αI‖ = O(√α)) is required for the perturbation framework.
+  objective: Prove that exactly four real outlier eigenvalues of B exist (two outside
+    the bulk near α and β, two inside at α/β and 1) with all remaining eigenvalues
+    within o(√α) of the spectral circle of radius √(α − 1).
+  regime: Dilute-but-connected regime where p, q = ω(log n)/n (degrees grow with n
+    but graph remains sparse), with α = mean degree growing as ω(log n).
+  invariants: The Ihara-Bass determinant identity det(B − zI) = (z² − 1)^{|E|−|V|}
+    det(z²I − zA + D − I) exactly links B's spectrum to the QEP. The Hermitian block
+    Â is unitarily diagonalizable regardless of perturbation, preserving κ(P) = 1.
 failed_attempts:
-- approach: Classical Bauer-Fike theorem applied to the full 2n × 2n non-Hermitian linearization matrix
-    H₀
+- approach: Classical Bauer-Fike theorem applied to the full 2n × 2n non-Hermitian
+    linearization matrix H₀
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The classical Bauer-Fike bound κ(Q)‖E‖ requires the condition number of Q, the eigenvector
-    matrix of the full non-Hermitian linearization. Since H₀ is non-Hermitian, Q can be severely ill-conditioned—in
-    prior work on Erdős-Rényi graphs the bound κ(Q) ≤ O(√(1/p)) was obtained, which blows up in sparse
-    regimes and cannot resolve eigenvalues sitting deep inside the bulk at distance o(√α) from the spectral
-    circle.
+  why_it_failed: The classical Bauer-Fike bound κ(Q)‖E‖ requires the condition number
+    of Q, the eigenvector matrix of the full non-Hermitian linearization. Since H₀
+    is non-Hermitian, Q can be severely ill-conditioned—in prior work on Erdős-Rényi
+    graphs the bound κ(Q) ≤ O(√(1/p)) was obtained, which blows up in sparse regimes
+    and cannot resolve eigenvalues sitting deep inside the bulk at distance o(√α)
+    from the spectral circle.
   span: s:039
 - approach: Direct perturbation analysis in the dilute regime where p, q = Θ(1/n)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: In the dilute regime where degrees are not concentrated around the mean, the perturbation
-    framework itself breaks down because the graph is far from roughly regular, invalidating the degree-concentration
-    assumption that underpins the entire spectral analysis.
+  why_it_failed: In the dilute regime where degrees are not concentrated around the
+    mean, the perturbation framework itself breaks down because the graph is far from
+    roughly regular, invalidating the degree-concentration assumption that underpins
+    the entire spectral analysis.
   span: s:023
 operator_interface:
   requires:
-  - A reference matrix with a Hermitian block (unitarily diagonalizable, κ(P)=1) embedded in a larger
-    non-Hermitian linearization
-  - A perturbation whose norm is provably small relative to the spectral gap separating signal eigenvalues
-    from the bulk
-  - Degree-like concentration so that the perturbation norm scales as O(√α) rather than O(α)
+  - A reference matrix with a Hermitian block (unitarily diagonalizable, κ(P)=1) embedded
+    in a larger non-Hermitian linearization
+  - A perturbation whose norm is provably small relative to the spectral gap separating
+    signal eigenvalues from the bulk
+  - Degree-like concentration so that the perturbation norm scales as O(√α) rather
+    than O(α)
   produces:
-  - Tight O(√perturbation) eigenvalue displacement bounds (square-root improvement over classical Bauer-Fike)
-  - Rigorous isolation of signal eigenvalues inside or outside the spectral bulk with multiplicity preservation
+  - Tight O(√perturbation) eigenvalue displacement bounds (square-root improvement
+    over classical Bauer-Fike)
+  - Rigorous isolation of signal eigenvalues inside or outside the spectral bulk with
+    multiplicity preservation
   conflicts_with:
   - Dilute regime where degrees are not concentrated (perturbation norm is not O(√α))
-  - Reference matrix whose Hermitian block is not unitarily diagonalizable (κ(P) ≫ 1)
+  - Reference matrix whose Hermitian block is not unitarily diagonalizable (κ(P) ≫
+    1)
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'A quadratic-eigenvalue-problem-specific Bauer-Fike theorem replaces the full linearization
-    condition number κ(Q) with √κ(P) of only the Hermitian block, yielding a square-root-tighter eigenvalue
-    displacement bound that resolves signal eigenvalues buried inside the spectral bulk.
+  abstract_form: 'A quadratic-eigenvalue-problem-specific Bauer-Fike theorem replaces
+    the full linearization condition number κ(Q) with √κ(P) of only the Hermitian
+    block, yielding a square-root-tighter eigenvalue displacement bound that resolves
+    signal eigenvalues buried inside the spectral bulk.
 
     '
-  before_state: 'A non-Hermitian linearization matrix H whose spectrum encodes structural information,
-    with a reference matrix H₀ whose spectrum is explicitly computable via a Hermitian block, and a perturbed
-    matrix H differing from H₀ by a small-norm perturbation.
+  before_state: 'A non-Hermitian linearization matrix H whose spectrum encodes structural
+    information, with a reference matrix H₀ whose spectrum is explicitly computable
+    via a Hermitian block, and a perturbed matrix H differing from H₀ by a small-norm
+    perturbation.
 
     '
-  obstacle: 'The classical Bauer-Fike theorem bounds eigenvalue displacement by κ(Q)·‖E‖, where Q diagonalizes
-    the full non-Hermitian linearization; κ(Q) can blow up (e.g., O(√(1/p))) in sparse regimes, making
-    the bound too loose to resolve eigenvalues at distance o(√α) from the bulk edge.
+  obstacle: 'The classical Bauer-Fike theorem bounds eigenvalue displacement by κ(Q)·‖E‖,
+    where Q diagonalizes the full non-Hermitian linearization; κ(Q) can blow up (e.g.,
+    O(√(1/p))) in sparse regimes, making the bound too loose to resolve eigenvalues
+    at distance o(√α) from the bulk edge.
 
     '
-  transformation: 'Exploit the QEP structure of H₀ (Hermitian block Â diagonalized by unitary P with κ(P)=1,
-    diagonal coupling block X) to derive a new Bauer-Fike bound √(κ(P)·‖X−Y‖) = √‖X−Y‖, a square-root
-    improvement over the classical κ(Q)·‖E‖ bound.
+  transformation: 'Exploit the QEP structure of H₀ (Hermitian block Â diagonalized
+    by unitary P with κ(P)=1, diagonal coupling block X) to derive a new Bauer-Fike
+    bound √(κ(P)·‖X−Y‖) = √‖X−Y‖, a square-root improvement over the classical κ(Q)·‖E‖
+    bound.
 
     '
-  invariant_exploited: 'The Hermitian block Â is unitarily diagonalizable (κ(P)=1), so the condition number
-    of the full linearization is never needed; only the norm of the perturbation to the diagonal coupling
-    block matters, and its square root is the effective displacement scale.
+  invariant_exploited: 'The Hermitian block Â is unitarily diagonalizable (κ(P)=1),
+    so the condition number of the full linearization is never needed; only the norm
+    of the perturbation to the diagonal coupling block matters, and its square root
+    is the effective displacement scale.
 
     '
-  cost_paid: 'Requires the reference matrix to have an explicit QEP decomposition with a Hermitian block;
-    requires degree-like concentration to ensure ‖X−Y‖ = O(√α); does not extend to non-Hermitian reference
-    blocks or to regimes without concentration.
+  cost_paid: 'Requires the reference matrix to have an explicit QEP decomposition
+    with a Hermitian block; requires degree-like concentration to ensure ‖X−Y‖ = O(√α);
+    does not extend to non-Hermitian reference blocks or to regimes without concentration.
 
     '
   preconditions:
-  - The linearization matrix must decompose into a Hermitian block and a diagonal coupling block (QEP
-    structure)
-  - The Hermitian block must be unitarily diagonalizable (always true for symmetric/Hermitian matrices)
-  - The perturbation to the coupling block must have norm O(√α) with α controlling the spectral scale
-  - The signal eigenvalues of the reference matrix must be separated from the bulk by more than the perturbation
-    scale
+  - The linearization matrix must decompose into a Hermitian block and a diagonal
+    coupling block (QEP structure)
+  - The Hermitian block must be unitarily diagonalizable (always true for symmetric/Hermitian
+    matrices)
+  - The perturbation to the coupling block must have norm O(√α) with α controlling
+    the spectral scale
+  - The signal eigenvalues of the reference matrix must be separated from the bulk
+    by more than the perturbation scale
   failure_modes:
-  - In the dilute regime (degrees not concentrated), ‖X−Y‖ is not O(√α) and the tight bound degenerates
-  - If the Hermitian block is replaced by a non-Hermitian block, κ(P) is no longer 1 and the square-root
-    improvement vanishes
-  - If the spectral gap between signal eigenvalues and the bulk is smaller than O(α^{1/4}), multiplicity
-    preservation cannot be guaranteed
+  - In the dilute regime (degrees not concentrated), ‖X−Y‖ is not O(√α) and the tight
+    bound degenerates
+  - If the Hermitian block is replaced by a non-Hermitian block, κ(P) is no longer
+    1 and the square-root improvement vanishes
+  - If the spectral gap between signal eigenvalues and the bulk is smaller than O(α^{1/4}),
+    multiplicity preservation cannot be guaranteed
 sources:
 - id: ARXIV-1907.05603
   title: Eigenvalues of the non-backtracking operator detached from the bulk
@@ -172,6 +191,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4996975
 kind: solved_problem
-title: Sixteen years of change in the global terrestrial human footprint and implications for biodiversity
-  conservation
+title: Sixteen years of change in the global terrestrial human footprint and implications
+  for biodiversity conservation
 year: 2016
 streams:
 - earth-climate
@@ -13,141 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: f1224f09f7556d9e38b6f7a007f5cabdc94e93e6a876a7e9cbc80b1605d2cf0e
-one_sentence_insight: Global human footprint grew only 9% over sixteen years despite 23% population growth,
-  yet 75% of Earth's land now faces measurable human pressure.
-the_trick: Eight distinct human pressure variables—built environments, crop land, pasture, population
-  density, night-time lights, railways, roads, and navigable waterways—were each mapped onto a standardized
-  0–10 scale and summed into a single 0–50 composite footprint score at 1 km² resolution. Inter-calibration
-  of night-time lights via second-order quadratics trained on Sicily (negligible infrastructure change)
-  ensured temporal consistency across the 1993 and 2009 snapshots, enabling reliable change detection.
-counterfactual: Without the multi-pressure composite framework, individual pressure types like roads or
-  pasture would remain harder to detect via remote sensing alone, and cumulative threat mapping would
-  lack the temporal consistency needed to reveal divergent footprint trajectories across income levels
-  and biodiversity-rich regions.
+one_sentence_insight: Global human footprint grew only 9% over sixteen years despite
+  23% population growth, yet 75% of Earth's land now faces measurable human pressure.
+the_trick: Eight distinct human pressure variables—built environments, crop land,
+  pasture, population density, night-time lights, railways, roads, and navigable waterways—were
+  each mapped onto a standardized 0–10 scale and summed into a single 0–50 composite
+  footprint score at 1 km² resolution. Inter-calibration of night-time lights via
+  second-order quadratics trained on Sicily (negligible infrastructure change) ensured
+  temporal consistency across the 1993 and 2009 snapshots, enabling reliable change
+  detection.
+counterfactual: Without the multi-pressure composite framework, individual pressure
+  types like roads or pasture would remain harder to detect via remote sensing alone,
+  and cumulative threat mapping would lack the temporal consistency needed to reveal
+  divergent footprint trajectories across income levels and biodiversity-rich regions.
 enabling_conditions:
-- Remotely sensed and bottom-up survey data available for eight pressure variables at 1 km² resolution
-  for two time points (1993 and 2009)
-- Sanderson et al. weighting scheme providing a standardized 0–10 pressure scale per variable
-- DMSP-OLS night-time lights data with inter-calibration equations trained on stable reference regions
-  (Sicily)
-- Gridded Population of the World dataset downscaled to 1 km² with logarithmic scaling for sparse areas
-- Visual interpretation of high-resolution imagery for independent validation of 3,114 plots
+- Remotely sensed and bottom-up survey data available for eight pressure variables
+  at 1 km² resolution for two time points (1993 and 2009)
+- Sanderson et al. weighting scheme providing a standardized 0–10 pressure scale per
+  variable
+- DMSP-OLS night-time lights data with inter-calibration equations trained on stable
+  reference regions (Sicily)
+- Gridded Population of the World dataset downscaled to 1 km² with logarithmic scaling
+  for sparse areas
+- Visual interpretation of high-resolution imagery for independent validation of 3,114
+  plots
 problem_structure:
-  objects: Eight human pressure variables (built environment, crop land, pasture, population density,
-    night-time lights, railways, roads, navigable waterways), each represented as a spatial raster at
-    1 km² resolution over all non-Antarctic land.
-  unknown: The composite human footprint score per 1 km² pixel for two time periods (1993, 2009), and
-    the change trajectory across space and income categories.
-  constraints: Each pressure variable must be mapped onto a common 0–10 scale; night-time lights require
-    inter-calibration across sensor years; three pressure variables are static through time due to data
-    unavailability; the composite must be temporally consistent to allow valid change detection.
-  objective: Produce a globally standardized, temporally consistent composite index of cumulative human
-    pressures and quantify its spatial and temporal change relative to biodiversity and socio-economic
-    drivers.
-  regime: Global terrestrial coverage at 1 km² spatial resolution across a 16-year temporal window (1993–2009),
-    with area-weighted averaging over all non-Antarctic land.
-  invariants: The 0–10 per-variable weighting scale and the 0–50 composite range remain fixed across both
-    time periods; the eight pressure variables and their relative weights are held constant to ensure
-    inter-temporal comparability.
+  objects: Eight human pressure variables (built environment, crop land, pasture,
+    population density, night-time lights, railways, roads, navigable waterways),
+    each represented as a spatial raster at 1 km² resolution over all non-Antarctic
+    land.
+  unknown: The composite human footprint score per 1 km² pixel for two time periods
+    (1993, 2009), and the change trajectory across space and income categories.
+  constraints: Each pressure variable must be mapped onto a common 0–10 scale; night-time
+    lights require inter-calibration across sensor years; three pressure variables
+    are static through time due to data unavailability; the composite must be temporally
+    consistent to allow valid change detection.
+  objective: Produce a globally standardized, temporally consistent composite index
+    of cumulative human pressures and quantify its spatial and temporal change relative
+    to biodiversity and socio-economic drivers.
+  regime: Global terrestrial coverage at 1 km² spatial resolution across a 16-year
+    temporal window (1993–2009), with area-weighted averaging over all non-Antarctic
+    land.
+  invariants: The 0–10 per-variable weighting scale and the 0–50 composite range remain
+    fixed across both time periods; the eight pressure variables and their relative
+    weights are held constant to ensure inter-temporal comparability.
 failed_attempts:
-- approach: Single-pressure remote sensing of individual human impacts (e.g., deforestation or road detection
-    alone)
+- approach: Single-pressure remote sensing of individual human impacts (e.g., deforestation
+    or road detection alone)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Many forms of human pressure such as extensive roads and pasture lands are harder to
-    detect than outright habitat conversion and were often overlooked by space-borne satellites, leaving
-    cumulative threat patterns invisible.
+  why_it_failed: Many forms of human pressure such as extensive roads and pasture
+    lands are harder to detect than outright habitat conversion and were often overlooked
+    by space-borne satellites, leaving cumulative threat patterns invisible.
   span: s:005
 - approach: Cumulative threat mapping without temporally consistent inter-period calibration
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without temporally consistent maps, patterns of change over time could not be reliably
-    analysed, leaving a critical gap in understanding whether human pressures were intensifying or abating
-    in biodiversity-rich regions.
+  why_it_failed: Without temporally consistent maps, patterns of change over time
+    could not be reliably analysed, leaving a critical gap in understanding whether
+    human pressures were intensifying or abating in biodiversity-rich regions.
   span: s:008
-- approach: Reliance on biological traits (body size, trophic level) as predictors of species range loss
+- approach: Reliance on biological traits (body size, trophic level) as predictors
+    of species range loss
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Terrestrial maps of cumulative human pressures proved to be better predictors of species
-    range sizes than biological traits such as body size and trophic level, indicating that trait-based
-    approaches lacked the spatial resolution of pressure data.
+  why_it_failed: Terrestrial maps of cumulative human pressures proved to be better
+    predictors of species range sizes than biological traits such as body size and
+    trophic level, indicating that trait-based approaches lacked the spatial resolution
+    of pressure data.
   span: s:007
 operator_interface:
   requires:
-  - N distinct pressure variables each measurable on a common spatial grid at two or more time points
-  - A shared ordinal scoring scale (0–10) with externally calibrated weights for each variable
-  - At least one stable reference region with negligible change to train inter-calibration equations across
-    time
-  - Bottom-up survey or ground-truth data to validate and supplement top-down remote sensing where satellite
-    detection is weak
+  - N distinct pressure variables each measurable on a common spatial grid at two
+    or more time points
+  - A shared ordinal scoring scale (0–10) with externally calibrated weights for each
+    variable
+  - At least one stable reference region with negligible change to train inter-calibration
+    equations across time
+  - Bottom-up survey or ground-truth data to validate and supplement top-down remote
+    sensing where satellite detection is weak
   produces:
-  - A single composite scalar score (0–50) per spatial unit, temporally consistent across measurement
-    epochs
-  - A conservative estimate of cumulative pressure (biased toward false negatives, not false positives)
+  - A single composite scalar score (0–50) per spatial unit, temporally consistent
+    across measurement epochs
+  - A conservative estimate of cumulative pressure (biased toward false negatives,
+    not false positives)
   - Spatially explicit change trajectories enabling divergence analysis across sub-regions
   conflicts_with:
   - When pressure variables are not independently measurable on the same spatial grid
   - When the weighting scheme lacks external calibration and becomes arbitrary
-  - When unmeasured pressure types dominate the true impact (composite underestimates total pressure)
-  - When inter-calibration reference region itself undergoes significant change during the study period
+  - When unmeasured pressure types dominate the true impact (composite underestimates
+    total pressure)
+  - When inter-calibration reference region itself undergoes significant change during
+    the study period
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce N heterogeneous, incomparable measurement channels into a single ordinal composite
-    score by mapping each channel onto a shared calibrated scale, weighting by externally derived importance,
-    and summing, thereby unifying disparate detection modalities into one inter-comparable index.
+  abstract_form: 'Reduce N heterogeneous, incomparable measurement channels into a
+    single ordinal composite score by mapping each channel onto a shared calibrated
+    scale, weighting by externally derived importance, and summing, thereby unifying
+    disparate detection modalities into one inter-comparable index.
 
     '
-  before_state: 'N distinct pressure variables, each measured via a different sensing modality (optical,
-    radiometric, survey-based), each on its own native scale and with its own detection limitations, and
-    no common framework for cross-variable or cross-temporal comparison.
+  before_state: 'N distinct pressure variables, each measured via a different sensing
+    modality (optical, radiometric, survey-based), each on its own native scale and
+    with its own detection limitations, and no common framework for cross-variable
+    or cross-temporal comparison.
 
     '
-  obstacle: 'Individual measurement channels suffer from modality-specific detection blindness—some pressures
-    are invisible to any single sensing modality—and without a standardized composite framework, temporal
-    comparison across epochs is impossible because each channel''s scale, resolution, and coverage may
-    drift independently.
+  obstacle: 'Individual measurement channels suffer from modality-specific detection
+    blindness—some pressures are invisible to any single sensing modality—and without
+    a standardized composite framework, temporal comparison across epochs is impossible
+    because each channel''s scale, resolution, and coverage may drift independently.
 
     '
-  transformation: 'Map each of N input variables onto a shared 0–10 ordinal scale using externally calibrated
-    weighting functions (linear, logarithmic, or threshold-based per variable), then sum all N scaled
-    values to produce a single composite score in [0, 10N]. For cross-temporal consistency, inter-calibrate
-    sensor-derived variables across epochs using second-order polynomial regression trained on a stable
-    reference region with negligible change.
+  transformation: 'Map each of N input variables onto a shared 0–10 ordinal scale
+    using externally calibrated weighting functions (linear, logarithmic, or threshold-based
+    per variable), then sum all N scaled values to produce a single composite score
+    in [0, 10N]. For cross-temporal consistency, inter-calibrate sensor-derived variables
+    across epochs using second-order polynomial regression trained on a stable reference
+    region with negligible change.
 
     '
-  invariant_exploited: 'Additive decomposability of independent pressure dimensions: the total composite
-    pressure is the sum of individually calibrated sub-pressures, exploiting the assumption that each
-    pressure dimension contributes monotonically and additively to cumulative impact, with no interaction
-    terms required.
+  invariant_exploited: 'Additive decomposability of independent pressure dimensions:
+    the total composite pressure is the sum of individually calibrated sub-pressures,
+    exploiting the assumption that each pressure dimension contributes monotonically
+    and additively to cumulative impact, with no interaction terms required.
 
     '
-  cost_paid: 'Loss of within-dimension granularity (a pixel at score 10 in one dimension is indistinguishable
-    from a pixel at score 10 in another); systematic underestimation due to omitted pressure types (invasive
-    species, pollution, three static variables); conservative bias toward false negatives (RMSE = 0.15
-    on normalized scale, 8.4% of validation plots scored >20% below visual interpretation); reliance on
-    a single stable reference region for inter-calibration, which fails if that region changes.
+  cost_paid: 'Loss of within-dimension granularity (a pixel at score 10 in one dimension
+    is indistinguishable from a pixel at score 10 in another); systematic underestimation
+    due to omitted pressure types (invasive species, pollution, three static variables);
+    conservative bias toward false negatives (RMSE = 0.15 on normalized scale, 8.4%
+    of validation plots scored >20% below visual interpretation); reliance on a single
+    stable reference region for inter-calibration, which fails if that region changes.
 
     '
   preconditions:
-  - Each of the N pressure variables must be independently measurable on a common spatial grid at all
-    time epochs
-  - An external, non-arbitrary weighting scheme must exist to calibrate relative importance across variables
-  - At least one geographically stable reference region with negligible change must be available for cross-epoch
-    sensor inter-calibration
-  - The additive composition assumption must hold (no dominant interaction effects between pressure types)
+  - Each of the N pressure variables must be independently measurable on a common
+    spatial grid at all time epochs
+  - An external, non-arbitrary weighting scheme must exist to calibrate relative importance
+    across variables
+  - At least one geographically stable reference region with negligible change must
+    be available for cross-epoch sensor inter-calibration
+  - The additive composition assumption must hold (no dominant interaction effects
+    between pressure types)
   failure_modes:
-  - If a critical pressure type is unmeasured or omitted, the composite systematically underestimates
-    total pressure and the bias is unquantifiable
-  - If the inter-calibration reference region undergoes change during the study period, cross-temporal
-    consistency is broken and change detection becomes unreliable
-  - If pressure variables are correlated rather than independent, the additive sum double-counts shared
-    variance and inflates the composite score
-  - If the ordinal weighting scheme is arbitrary or contested, the composite score loses its interpretability
-    as a proxy for real-world pressure magnitude
+  - If a critical pressure type is unmeasured or omitted, the composite systematically
+    underestimates total pressure and the bias is unquantifiable
+  - If the inter-calibration reference region undergoes change during the study period,
+    cross-temporal consistency is broken and change detection becomes unreliable
+  - If pressure variables are correlated rather than independent, the additive sum
+    double-counts shared variance and inflates the composite score
+  - If the ordinal weighting scheme is arbitrary or contested, the composite score
+    loses its interpretability as a proxy for real-world pressure magnitude
 sources:
 - id: PMC-4996975
-  title: Sixteen years of change in the global terrestrial human footprint and implications for biodiversity
-    conservation
+  title: Sixteen years of change in the global terrestrial human footprint and implications
+    for biodiversity conservation
   url: https://doi.org/10.1038/ncomms12558
 solves:
 - P-sixteen-years-of-change-in-the-global-terrestrial-human-
@@ -190,6 +211,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

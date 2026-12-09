@@ -12,140 +12,169 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 33c421015d19ce3b91256a2be74d560593f20d75fcf2be890a06b2b7fb9657d4
-one_sentence_insight: Alternating independent commit phases with synchronized distributed Gale-Shapley
-  update phases, triggered by vacancy signals, achieves sublinear regret under vacancy-only feedback.
-the_trick: Agents alternate between committing phases (exploiting current estimates independently) and
-  synchronized updating phases (running a distributed Gale-Shapley on frozen preference snapshots). Deliberate
-  abstention from applying creates vacancy signals that all agents observe, serving as a global coordination
-  trigger to enter the update phase simultaneously.
-counterfactual: Without the coordinated commit-then-update protocol, agents under vacancy-only feedback
-  cannot detect when other agents' preference estimates change, leading to suboptimal lock-in and potentially
-  linear regret. Agents must continually reconsider previously rejected firms with positive probability,
-  preventing O(1) regret.
+one_sentence_insight: Alternating independent commit phases with synchronized distributed
+  Gale-Shapley update phases, triggered by vacancy signals, achieves sublinear regret
+  under vacancy-only feedback.
+the_trick: Agents alternate between committing phases (exploiting current estimates
+  independently) and synchronized updating phases (running a distributed Gale-Shapley
+  on frozen preference snapshots). Deliberate abstention from applying creates vacancy
+  signals that all agents observe, serving as a global coordination trigger to enter
+  the update phase simultaneously.
+counterfactual: Without the coordinated commit-then-update protocol, agents under
+  vacancy-only feedback cannot detect when other agents' preference estimates change,
+  leading to suboptimal lock-in and potentially linear regret. Agents must continually
+  reconsider previously rejected firms with positive probability, preventing O(1)
+  regret.
 enabling_conditions:
-- Markets are alpha-reducible, ensuring invalid preference lists are corrected within a bounded number
-  of switching events.
-- Firms follow the FDRR rejection policy, never strategically rejecting in two consecutive rounds during
-  an updating phase.
-- Vacancy feedback VF(t) is observable to all agents and serves as the sole global coordination signal.
-- Each agent applies to at most the top n firms during an updating phase, bounding total rejections.
+- Markets are alpha-reducible, ensuring invalid preference lists are corrected within
+  a bounded number of switching events.
+- Firms follow the FDRR rejection policy, never strategically rejecting in two consecutive
+  rounds during an updating phase.
+- Vacancy feedback VF(t) is observable to all agents and serves as the sole global
+  coordination signal.
+- Each agent applies to at most the top n firms during an updating phase, bounding
+  total rejections.
 problem_structure:
-  objects: Two-sided matching market with n agents and m firms, each holding estimated preference lists
-    over the other side. Firms post vacancies; agents submit applications. The state includes current
-    matches, estimated preference lists, and observed vacancy signals.
-  unknown: A strategy profile achieving O(nm^2 min{Delta_bar_AG, Delta_underline_FI}^{-2}) cumulative
-    regret while converging to the unique stable matching.
-  constraints: Agents observe only vacancy announcements VF(t), not full hiring updates VFP(t). Firms
-    may strategically abstain from hiring. Preference lists are learned over time through interaction.
-    The market must be alpha-reducible for convergence guarantees.
-  objective: Minimize cumulative regret from suboptimal matches while converging to the unique stable
-    matching in the limit.
-  regime: Finite n agents and m firms in alpha-reducible markets. Regret bound scales polynomially in
-    n and m, inversely with the square of the minimum reducibility gap.
-  invariants: The distributed Gale-Shapley procedure on frozen preference lists always produces a perfect
-    matching within 3n^2 rounds. Each firm rejects an agent at most twice per updating phase (once strategically,
-    once for a real hire). The stable matching is unique under the market assumptions.
+  objects: Two-sided matching market with n agents and m firms, each holding estimated
+    preference lists over the other side. Firms post vacancies; agents submit applications.
+    The state includes current matches, estimated preference lists, and observed vacancy
+    signals.
+  unknown: A strategy profile achieving O(nm^2 min{Delta_bar_AG, Delta_underline_FI}^{-2})
+    cumulative regret while converging to the unique stable matching.
+  constraints: Agents observe only vacancy announcements VF(t), not full hiring updates
+    VFP(t). Firms may strategically abstain from hiring. Preference lists are learned
+    over time through interaction. The market must be alpha-reducible for convergence
+    guarantees.
+  objective: Minimize cumulative regret from suboptimal matches while converging to
+    the unique stable matching in the limit.
+  regime: Finite n agents and m firms in alpha-reducible markets. Regret bound scales
+    polynomially in n and m, inversely with the square of the minimum reducibility
+    gap.
+  invariants: The distributed Gale-Shapley procedure on frozen preference lists always
+    produces a perfect matching within 3n^2 rounds. Each firm rejects an agent at
+    most twice per updating phase (once strategically, once for a real hire). The
+    stable matching is unique under the market assumptions.
 failed_attempts:
-- approach: Independent adaptation under richer feedback where agents observe full hiring updates VFP(t)
+- approach: Independent adaptation under richer feedback where agents observe full
+    hiring updates VFP(t)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Under richer feedback VFP(t) that reveals hiring updates, agents can independently adapt
-    their strategies because they observe exactly when firms change their matches. However, this feedback
-    structure is unavailable in the vacancy-only setting, making independent adaptation impossible.
+  why_it_failed: Under richer feedback VFP(t) that reveals hiring updates, agents
+    can independently adapt their strategies because they observe exactly when firms
+    change their matches. However, this feedback structure is unavailable in the vacancy-only
+    setting, making independent adaptation impossible.
   span: s:002
-- approach: Uncordinated agent switching under vacancy-only feedback without synchronization protocol
+- approach: Uncordinated agent switching under vacancy-only feedback without synchronization
+    protocol
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: When one agent switches its target firm causing cascading rejections, other agents see
-    only vacancies and cannot determine whether their current firm is still available or whether they
-    should reconsider. This coordination failure leads to suboptimal lock-in and in some scenarios prevents
-    achieving O(1) regret.
+  why_it_failed: When one agent switches its target firm causing cascading rejections,
+    other agents see only vacancies and cannot determine whether their current firm
+    is still available or whether they should reconsider. This coordination failure
+    leads to suboptimal lock-in and in some scenarios prevents achieving O(1) regret.
   span: s:004
-- approach: Continuous exploration where agents periodically reconsider previously rejected firms
+- approach: Continuous exploration where agents periodically reconsider previously
+    rejected firms
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Without explicit coordination, agents must continually reconsider previously rejected
-    firms with positive probability, which in some scenarios prevents achieving O(1) regret and leads
-    to suboptimal long-run performance.
+  why_it_failed: Without explicit coordination, agents must continually reconsider
+    previously rejected firms with positive probability, which in some scenarios prevents
+    achieving O(1) regret and leads to suboptimal long-run performance.
   span: s:006
 operator_interface:
   requires:
-  - A multi-agent system where each agent maintains a private preference estimate over a shared set of
-    partners
-  - A partial-observability channel (vacancy-only or equivalent) through which agents receive indirect
-    signals about others' state changes
-  - A market structure satisfying an alpha-reducibility (or equivalent inductive convergence) condition
-    guaranteeing that preference estimates eventually stabilize
-  - A synchronized clock or round structure enabling coordinated phase transitions across all agents
+  - A multi-agent system where each agent maintains a private preference estimate
+    over a shared set of partners
+  - A partial-observability channel (vacancy-only or equivalent) through which agents
+    receive indirect signals about others' state changes
+  - A market structure satisfying an alpha-reducibility (or equivalent inductive convergence)
+    condition guaranteeing that preference estimates eventually stabilize
+  - A synchronized clock or round structure enabling coordinated phase transitions
+    across all agents
   produces:
-  - Convergence to the unique stable matching with regret bounded by O(nm^2 / min{Delta_upper, Delta_lower}^2)
-  - A finite number of switching events proportional to the number of preference-estimate corrections
-  - A coordination protocol that converts a partial-observability channel into a global synchronization
-    signal
+  - Convergence to the unique stable matching with regret bounded by O(nm^2 / min{Delta_upper,
+    Delta_lower}^2)
+  - A finite number of switching events proportional to the number of preference-estimate
+    corrections
+  - A coordination protocol that converts a partial-observability channel into a global
+    synchronization signal
   conflicts_with:
-  - Markets that are not alpha-reducible (or equivalent), where the inductive convergence guarantee fails
-  - Environments where agents cannot observe vacancy signals or any indirect feedback about others' state
-  - Settings where firms violate the no-consecutive-strategic-rejection policy, breaking the 3n^2 convergence
-    bound
+  - Markets that are not alpha-reducible (or equivalent), where the inductive convergence
+    guarantee fails
+  - Environments where agents cannot observe vacancy signals or any indirect feedback
+    about others' state
+  - Settings where firms violate the no-consecutive-strategic-rejection policy, breaking
+    the 3n^2 convergence bound
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A multi-agent learning system under partial observability achieves coordinated convergence
-    to a globally optimal assignment by alternating between independent exploitation phases and synchronized
-    re-computation phases, using deliberately induced observable signals (strategic abstention) as the
-    sole coordination trigger.
+  abstract_form: 'A multi-agent learning system under partial observability achieves
+    coordinated convergence to a globally optimal assignment by alternating between
+    independent exploitation phases and synchronized re-computation phases, using
+    deliberately induced observable signals (strategic abstention) as the sole coordination
+    trigger.
 
     '
-  before_state: 'N agents each hold noisy private estimates of a shared preference ordering over M partners.
-    Agents receive only indirect (vacancy-level) feedback about others'' actions, not full state updates.
-    Without coordination, agents cannot detect when cascading preference changes by other agents invalidate
-    their current assignments, leading to suboptimal lock-in and potentially linear regret.
+  before_state: 'N agents each hold noisy private estimates of a shared preference
+    ordering over M partners. Agents receive only indirect (vacancy-level) feedback
+    about others'' actions, not full state updates. Without coordination, agents cannot
+    detect when cascading preference changes by other agents invalidate their current
+    assignments, leading to suboptimal lock-in and potentially linear regret.
 
     '
-  obstacle: 'Under partial observability, a decentralized coordination failure arises: when one agent''s
-    preference estimate changes and triggers cascading reassignments, other agents observe only indirect
-    signals and cannot determine whether their current assignment is still optimal. This creates an information
-    gap that prevents independent adaptation and can force agents to continually reconsider previously
+  obstacle: 'Under partial observability, a decentralized coordination failure arises:
+    when one agent''s preference estimate changes and triggers cascading reassignments,
+    other agents observe only indirect signals and cannot determine whether their
+    current assignment is still optimal. This creates an information gap that prevents
+    independent adaptation and can force agents to continually reconsider previously
     rejected options, preventing sublinear regret.
 
     '
-  transformation: 'Impose a two-phase alternating protocol: (1) a committing phase where each agent independently
-    exploits its current best estimate until a local trigger fires (preference-list inconsistency, detected
-    strategic rejection via vacancy signal, or new vacancy exceeding a threshold); (2) upon any trigger,
-    all agents synchronously enter a bounded-duration updating phase of exactly C·N^2 rounds, executing
-    a distributed stable-matching algorithm on preference snapshots frozen at the phase boundary. The
-    partial-observability channel is repurposed as a global coordination signal: agents deliberately abstain
-    from action to create observable vacancies that synchronize all agents into the updating phase.
+  transformation: 'Impose a two-phase alternating protocol: (1) a committing phase
+    where each agent independently exploits its current best estimate until a local
+    trigger fires (preference-list inconsistency, detected strategic rejection via
+    vacancy signal, or new vacancy exceeding a threshold); (2) upon any trigger, all
+    agents synchronously enter a bounded-duration updating phase of exactly C·N^2
+    rounds, executing a distributed stable-matching algorithm on preference snapshots
+    frozen at the phase boundary. The partial-observability channel is repurposed
+    as a global coordination signal: agents deliberately abstain from action to create
+    observable vacancies that synchronize all agents into the updating phase.
 
     '
-  invariant_exploited: 'The existence and uniqueness of a stable matching under the market''s preference
-    structure, combined with the alpha-reducibility condition that guarantees each invalid preference
-    estimate is eventually detected and corrected within a bounded number of switching events. The distributed
-    stable-matching algorithm''s convergence within O(N^2) rounds on frozen inputs provides a deterministic
-    termination guarantee for each updating phase.
+  invariant_exploited: 'The existence and uniqueness of a stable matching under the
+    market''s preference structure, combined with the alpha-reducibility condition
+    that guarantees each invalid preference estimate is eventually detected and corrected
+    within a bounded number of switching events. The distributed stable-matching algorithm''s
+    convergence within O(N^2) rounds on frozen inputs provides a deterministic termination
+    guarantee for each updating phase.
 
     '
-  cost_paid: 'Each switching event incurs a synchronization overhead of C·N^2 rounds during which all
-    agents are locked into re-computation (zero exploration). The total regret scales as O(NM^2 / min{gap}^2),
-    where the gap parameters measure how far preferences are from degeneracy. Near-degenerate markets
-    (small gaps) require quadratically more switching events.
+  cost_paid: 'Each switching event incurs a synchronization overhead of C·N^2 rounds
+    during which all agents are locked into re-computation (zero exploration). The
+    total regret scales as O(NM^2 / min{gap}^2), where the gap parameters measure
+    how far preferences are from degeneracy. Near-degenerate markets (small gaps)
+    require quadratically more switching events.
 
     '
   preconditions:
   - A unique stable matching exists for the true preference profile
-  - The market satisfies an alpha-reducibility (or equivalent inductive) condition ensuring preference
-    estimates converge
-  - Agents can observe vacancy-level signals (at minimum, whether a partner slot is open)
-  - Firms follow a bounded strategic-rejection policy (no consecutive rejections in the same phase)
-  - A synchronized round structure exists enabling all agents to enter and exit updating phases simultaneously
+  - The market satisfies an alpha-reducibility (or equivalent inductive) condition
+    ensuring preference estimates converge
+  - Agents can observe vacancy-level signals (at minimum, whether a partner slot is
+    open)
+  - Firms follow a bounded strategic-rejection policy (no consecutive rejections in
+    the same phase)
+  - A synchronized round structure exists enabling all agents to enter and exit updating
+    phases simultaneously
   failure_modes:
-  - In non-alpha-reducible markets, the inductive convergence guarantee fails and agents may cycle indefinitely
-    without reaching the stable matching
-  - If the partial-observability channel is absent or too noisy (vacancy signals indistinguishable from
-    noise), the coordination trigger cannot fire and agents remain in perpetual suboptimal lock-in
-  - If firms violate the bounded-rejection policy, the 3N^2-round convergence bound for the updating phase
-    is invalidated
-  - In near-degenerate markets where preference gaps approach zero, the regret bound becomes vacuous (polynomial
-    in 1/gap)
+  - In non-alpha-reducible markets, the inductive convergence guarantee fails and
+    agents may cycle indefinitely without reaching the stable matching
+  - If the partial-observability channel is absent or too noisy (vacancy signals indistinguishable
+    from noise), the coordination trigger cannot fire and agents remain in perpetual
+    suboptimal lock-in
+  - If firms violate the bounded-rejection policy, the 3N^2-round convergence bound
+    for the updating phase is invalidated
+  - In near-degenerate markets where preference gaps approach zero, the regret bound
+    becomes vacuous (polynomial in 1/gap)
 sources:
 - id: ARXIV-2602.12224
   title: Two-Sided Time-Independent Regret for Matching Markets with Limited Interviews
@@ -190,6 +219,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

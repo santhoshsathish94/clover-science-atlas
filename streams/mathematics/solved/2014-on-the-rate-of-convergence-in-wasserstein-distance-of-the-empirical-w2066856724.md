@@ -12,118 +12,138 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3ae0fe3a48d1a7e3e715e5aaa1e4a6d5ec2683d9085b5c4309f288659df77108
-one_sentence_insight: The expected Wasserstein distance between an empirical measure and its target converges
-  at rate N^{-1/2} for p > d/2 and N^{-p/d} for p < d/2 under sufficient moment conditions.
-the_trick: The authors replace the hard-to-control Wasserstein distance T_p with a simpler dyadic-partition-based
-  distance D_p, proving T_p ≤ κ_{p,d} D_p so the problem reduces to bounding mass differences over a hierarchy
-  of cubes. Each cube's mass fluctuation is then a binomial random variable, allowing standard concentration
+one_sentence_insight: The expected Wasserstein distance between an empirical measure
+  and its target converges at rate N^{-1/2} for p > d/2 and N^{-p/d} for p < d/2 under
+  sufficient moment conditions.
+the_trick: The authors replace the hard-to-control Wasserstein distance T_p with a
+  simpler dyadic-partition-based distance D_p, proving T_p ≤ κ_{p,d} D_p so the problem
+  reduces to bounding mass differences over a hierarchy of cubes. Each cube's mass
+  fluctuation is then a binomial random variable, allowing standard concentration
   inequalities to yield explicit non-asymptotic rates.
-counterfactual: Without the dyadic decomposition, proving sharp non-asymptotic bounds for p ∈ (0, d/2)
-  would likely have remained stuck in the technical complications of direct coupling or empirical process
-  duality methods, which were far from optimal for general p.
+counterfactual: Without the dyadic decomposition, proving sharp non-asymptotic bounds
+  for p ∈ (0, d/2) would likely have remained stuck in the technical complications
+  of direct coupling or empirical process duality methods, which were far from optimal
+  for general p.
 enabling_conditions:
 - Moment condition M_q(μ) < ∞ for some q > p (specifically q > dp/(d-p) when p < d/2)
 - Domain restricted to bounded set (-1,1]^d with dyadic partition hierarchy
-- Poissonization/de-Poissonization technique available to transfer bounds from Poisson to fixed-N sampling
+- Poissonization/de-Poissonization technique available to transfer bounds from Poisson
+  to fixed-N sampling
 problem_structure:
-  objects: Probability measures μ (target) and μ_N (empirical measure from N i.i.d. samples) on ℝ^d, Wasserstein
-    distance T_p, dyadic partitions P_ℓ of (-1,1]^d, annuli B_n, and the auxiliary distance D_p defined
-    via dyadic cube mass differences.
-  unknown: Non-asymptotic upper bound α(N) such that E[T_p(μ_N, μ)] ≤ α(N) for all N ≥ 1, for all p >
-    0 and d ≥ 1.
-  constraints: The target measure μ must have finite q-th moment M_q(μ) < ∞ for some q > p. The dimension
-    d ≥ 1 is arbitrary. The transport order p > 0 is arbitrary. The bound must hold uniformly over all
-    N ≥ 1, not just asymptotically.
-  objective: Prove sharp non-asymptotic L^p-moment bounds on the Wasserstein distance between empirical
-    and true measures, and establish matching lower bounds to confirm optimality.
-  regime: Finite-sample regime (all N ≥ 1), arbitrary dimension d ≥ 1, arbitrary transport order p > 0.
-    The critical threshold is p = d/2, separating a fast N^{-1/2} regime from a slow N^{-p/d} regime.
-  invariants: The total mass of both measures equals 1. The dyadic partition structure provides a scale-invariant
-    hierarchy. The binomial nature of mass fluctuations in each cube is preserved under Poissonization.
+  objects: Probability measures μ (target) and μ_N (empirical measure from N i.i.d.
+    samples) on ℝ^d, Wasserstein distance T_p, dyadic partitions P_ℓ of (-1,1]^d,
+    annuli B_n, and the auxiliary distance D_p defined via dyadic cube mass differences.
+  unknown: Non-asymptotic upper bound α(N) such that E[T_p(μ_N, μ)] ≤ α(N) for all
+    N ≥ 1, for all p > 0 and d ≥ 1.
+  constraints: The target measure μ must have finite q-th moment M_q(μ) < ∞ for some
+    q > p. The dimension d ≥ 1 is arbitrary. The transport order p > 0 is arbitrary.
+    The bound must hold uniformly over all N ≥ 1, not just asymptotically.
+  objective: Prove sharp non-asymptotic L^p-moment bounds on the Wasserstein distance
+    between empirical and true measures, and establish matching lower bounds to confirm
+    optimality.
+  regime: Finite-sample regime (all N ≥ 1), arbitrary dimension d ≥ 1, arbitrary transport
+    order p > 0. The critical threshold is p = d/2, separating a fast N^{-1/2} regime
+    from a slow N^{-p/d} regime.
+  invariants: The total mass of both measures equals 1. The dyadic partition structure
+    provides a scale-invariant hierarchy. The binomial nature of mass fluctuations
+    in each cube is preserved under Poissonization.
 failed_attempts:
 - approach: Direct coupling constructions between empirical and true measures
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Constructing explicit couplings to control the Wasserstein distance directly involved
-    complex optimization over all possible couplings, making the resulting bounds far from optimal for
-    general p.
+  why_it_failed: Constructing explicit couplings to control the Wasserstein distance
+    directly involved complex optimization over all possible couplings, making the
+    resulting bounds far from optimal for general p.
   span: s:006
 - approach: Empirical process duality methods
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Duality arguments to control empirical processes were limited to specific ranges of p
-    and could not extend to p > d/2 or provide sharp concentration for irregular laws.
+  why_it_failed: Duality arguments to control empirical processes were limited to
+    specific ranges of p and could not extend to p > d/2 or provide sharp concentration
+    for irregular laws.
   span: s:006
 - approach: Dereich et al. children formula for recursive dyadic decomposition
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Using the children formula in Dereich et al. led to technical complications without improving
-    the estimates, making it difficult to extend results beyond p ∈ [1, d/2) with d ≥ 3.
+  why_it_failed: Using the children formula in Dereich et al. led to technical complications
+    without improving the estimates, making it difficult to extend results beyond
+    p ∈ [1, d/2) with d ≥ 3.
   span: s:008
 operator_interface:
   requires:
-  - A target measure with finite q-th moment for some q > p (moment condition M_q < ∞)
-  - A metric-measure space admitting a nested dyadic/cube partition hierarchy with controlled diameter
-    decay
+  - A target measure with finite q-th moment for some q > p (moment condition M_q
+    < ∞)
+  - A metric-measure space admitting a nested dyadic/cube partition hierarchy with
+    controlled diameter decay
   - A notion of mass (measure) on each partition cell to compare empirical vs. target
   produces:
-  - Non-asymptotic upper bound E[T_p(mu_N, mu)] <= C * N^{-min(p/d, 1/2)} (up to moment-limited correction)
-  - Concentration inequality bounding P(T_p(mu_N, mu) >= t) via Poissonized binomial tails
+  - Non-asymptotic upper bound E[T_p(mu_N, mu)] <= C * N^{-min(p/d, 1/2)} (up to moment-limited
+    correction)
+  - Concentration inequality bounding P(T_p(mu_N, mu) >= t) via Poissonized binomial
+    tails
   - Sharp rate characterization separating the p < d/2 and p > d/2 regimes
   conflicts_with:
-  - Target measure lacking sufficient moment order (q <= dp/(d-p) for p < d/2) degrades the rate to the
-    moment-limited term
-  - Highly irregular or singular target measures may violate the uniform dyadic mass-balance assumptions
-    needed for tight lower bounds
+  - Target measure lacking sufficient moment order (q <= dp/(d-p) for p < d/2) degrades
+    the rate to the moment-limited term
+  - Highly irregular or singular target measures may violate the uniform dyadic mass-balance
+    assumptions needed for tight lower bounds
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Bound a complex global discrepancy between two measures by decomposing it into a sum
-    of localized discrepancies over a hierarchical family of nested partitions, then controlling each
-    localized term with elementary concentration inequalities and recombining across scales.
+  abstract_form: 'Bound a complex global discrepancy between two measures by decomposing
+    it into a sum of localized discrepancies over a hierarchical family of nested
+    partitions, then controlling each localized term with elementary concentration
+    inequalities and recombining across scales.
 
     '
-  before_state: 'A single global discrepancy functional (optimal-transport cost) between an empirical
-    sample-based measure and a target measure, whose direct evaluation requires solving a complex global
-    optimization over couplings.
+  before_state: 'A single global discrepancy functional (optimal-transport cost) between
+    an empirical sample-based measure and a target measure, whose direct evaluation
+    requires solving a complex global optimization over couplings.
 
     '
-  obstacle: 'The global discrepancy involves a supremum/infimum over all possible couplings, making it
-    intractable to apply standard concentration inequalities directly; prior approaches via duality or
-    explicit coupling construction yield suboptimal or technically blocked bounds.
+  obstacle: 'The global discrepancy involves a supremum/infimum over all possible
+    couplings, making it intractable to apply standard concentration inequalities
+    directly; prior approaches via duality or explicit coupling construction yield
+    suboptimal or technically blocked bounds.
 
     '
-  transformation: '(1) Dominate the global discrepancy by a simpler multiscale surrogate defined as a
-    weighted sum of mass differences over cells of a dyadic partition hierarchy. (2) Decompose the target
-    measure into annular shells at geometrically increasing scales. (3) On each shell-partition cell,
-    apply binomial concentration to bound the empirical-vs-target mass difference. (4) Sum the per-cell
-    bounds across all scales, exploiting geometric decay of cell diameters to obtain a convergent series
-    whose dominant term yields the optimal rate.
+  transformation: '(1) Dominate the global discrepancy by a simpler multiscale surrogate
+    defined as a weighted sum of mass differences over cells of a dyadic partition
+    hierarchy. (2) Decompose the target measure into annular shells at geometrically
+    increasing scales. (3) On each shell-partition cell, apply binomial concentration
+    to bound the empirical-vs-target mass difference. (4) Sum the per-cell bounds
+    across all scales, exploiting geometric decay of cell diameters to obtain a convergent
+    series whose dominant term yields the optimal rate.
 
     '
-  invariant_exploited: 'The hierarchical nesting structure of dyadic partitions: each cell at level ℓ
-    is a union of children at level ℓ+1, so mass differences telescope across scales. Combined with the
-    geometric decay of cell diameters (2^{-ℓ}), this ensures the multiscale sum converges and the dominant
-    contribution comes from a critical scale determined by the interplay of dimension and moment order.
+  invariant_exploited: 'The hierarchical nesting structure of dyadic partitions: each
+    cell at level ℓ is a union of children at level ℓ+1, so mass differences telescope
+    across scales. Combined with the geometric decay of cell diameters (2^{-ℓ}), this
+    ensures the multiscale sum converges and the dominant contribution comes from
+    a critical scale determined by the interplay of dimension and moment order.
 
     '
-  cost_paid: 'The bound T_p ≤ κ_{p,d} · D_p introduces a dimension-dependent constant κ_{p,d} that may
-    be suboptimal; the dyadic surrogate D_p is a relaxation of T_p, so the resulting rate is an upper
-    bound (though shown to be sharp in the paper). Additionally, a moment condition M_q < ∞ with q sufficiently
-    large is required; insufficient moments degrade the rate.
+  cost_paid: 'The bound T_p ≤ κ_{p,d} · D_p introduces a dimension-dependent constant
+    κ_{p,d} that may be suboptimal; the dyadic surrogate D_p is a relaxation of T_p,
+    so the resulting rate is an upper bound (though shown to be sharp in the paper).
+    Additionally, a moment condition M_q < ∞ with q sufficiently large is required;
+    insufficient moments degrade the rate.
 
     '
   preconditions:
-  - Target measure has finite q-th moment for q > p (and q > dp/(d-p) when p < d/2 for the sharp rate)
-  - Underlying space supports a nested dyadic/cube partition with uniformly bounded geometry
-  - Empirical measure is formed from i.i.d. samples from the target (or a Poissonized version amenable
-    to de-Poissonization)
+  - Target measure has finite q-th moment for q > p (and q > dp/(d-p) when p < d/2
+    for the sharp rate)
+  - Underlying space supports a nested dyadic/cube partition with uniformly bounded
+    geometry
+  - Empirical measure is formed from i.i.d. samples from the target (or a Poissonized
+    version amenable to de-Poissonization)
   failure_modes:
-  - If the target measure has heavy tails (infinite q-th moment for required q), the multiscale sum diverges
-    at large scales and the bound becomes vacuous
-  - For p ≥ d/2 the rate saturates at N^{-1/2} (parametric rate); the multiscale decomposition cannot
-    beat the CLT barrier
-  - The dyadic surrogate D_p may be loose for measures with structure aligned to or anti-aligned with
-    the partition grid, yielding suboptimal (though valid) upper bounds
+  - If the target measure has heavy tails (infinite q-th moment for required q), the
+    multiscale sum diverges at large scales and the bound becomes vacuous
+  - For p ≥ d/2 the rate saturates at N^{-1/2} (parametric rate); the multiscale decomposition
+    cannot beat the CLT barrier
+  - The dyadic surrogate D_p may be loose for measures with structure aligned to or
+    anti-aligned with the partition grid, yielding suboptimal (though valid) upper
+    bounds
 sources:
 - id: W2066856724
   title: On the rate of convergence in Wasserstein distance of the empirical measure
@@ -170,6 +190,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

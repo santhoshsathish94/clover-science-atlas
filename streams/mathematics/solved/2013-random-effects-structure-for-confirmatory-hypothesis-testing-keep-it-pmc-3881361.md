@@ -12,123 +12,139 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6995bae93268fc26610e399a32e4f32fa8f4bec55642879bb27a0a1ca411ff76
-one_sentence_insight: Linear mixed-effects models for confirmatory testing must include maximal random
-  effects structure justified by the design, because omitting random slopes catastrophically inflates
-  Type I error rates.
-the_trick: 'Derive the random effects structure directly from the experimental design rather than from
-  data-driven model selection: include a random intercept for every clustering unit and a random slope
-  for every within-unit manipulation. This ensures that variance confounded with the fixed effect of interest
-  is absorbed into the random-effects denominator, so the test statistic correctly accounts for treatment-by-subject
+one_sentence_insight: Linear mixed-effects models for confirmatory testing must include
+  maximal random effects structure justified by the design, because omitting random
+  slopes catastrophically inflates Type I error rates.
+the_trick: 'Derive the random effects structure directly from the experimental design
+  rather than from data-driven model selection: include a random intercept for every
+  clustering unit and a random slope for every within-unit manipulation. This ensures
+  that variance confounded with the fixed effect of interest is absorbed into the
+  random-effects denominator, so the test statistic correctly accounts for treatment-by-subject
   and treatment-by-item variability.'
-counterfactual: Without maximal structure, a random-intercepts-only model dumps random slope variance
-  into the residual, so the denominator of the test does not control for treatment-by-unit variability,
-  producing catastrophically high Type I error rates regardless of how p-values are computed.
+counterfactual: Without maximal structure, a random-intercepts-only model dumps random
+  slope variance into the residual, so the denominator of the test does not control
+  for treatment-by-unit variability, producing catastrophically high Type I error
+  rates regardless of how p-values are computed.
 enabling_conditions:
-- Observations cluster via association with smaller entities (subjects, items), creating non-independence
-  that must be modeled.
-- The experimental design identifies which factors are manipulated within each clustering unit versus
-  between units.
+- Observations cluster via association with smaller entities (subjects, items), creating
+  non-independence that must be modeled.
+- The experimental design identifies which factors are manipulated within each clustering
+  unit versus between units.
 - Random effects are assumed normally distributed and independent across clusters.
-- Within-unit manipulations genuinely exist, making random slopes identifiable and necessary.
+- Within-unit manipulations genuinely exist, making random slopes identifiable and
+  necessary.
 problem_structure:
-  objects: Linear mixed-effects models with fixed effects (experimental manipulations) and random effects
-    (by-subject and by-item intercepts and slopes), plus the variance-covariance structure of those random
-    effects.
-  unknown: The correct random effects structure that ensures valid Type I error control for fixed-effect
-    hypothesis tests, and the fixed-effect coefficients themselves.
-  constraints: Observations are non-independent due to clustering by subjects and items; random slopes
-    for between-unit factors are unidentifiable; convergence may fail for overly complex structures; random
-    effects must be normally distributed.
-  objective: Control the Type I error rate at the nominal level for confirmatory hypothesis tests about
-    fixed effects, while maintaining adequate statistical power.
-  regime: Finite-sample regime typical of psycholinguistic experiments with moderate numbers of subjects
-    and items (tens to hundreds), where asymptotic approximations for random-effects variance components
-    are unreliable.
-  invariants: The design-determined mapping from within-unit manipulations to required random slopes is
-    invariant across datasets; the confounding between random slope variance and the fixed-effect test
-    denominator is structural and cannot be removed by increasing sample size alone.
+  objects: Linear mixed-effects models with fixed effects (experimental manipulations)
+    and random effects (by-subject and by-item intercepts and slopes), plus the variance-covariance
+    structure of those random effects.
+  unknown: The correct random effects structure that ensures valid Type I error control
+    for fixed-effect hypothesis tests, and the fixed-effect coefficients themselves.
+  constraints: Observations are non-independent due to clustering by subjects and
+    items; random slopes for between-unit factors are unidentifiable; convergence
+    may fail for overly complex structures; random effects must be normally distributed.
+  objective: Control the Type I error rate at the nominal level for confirmatory hypothesis
+    tests about fixed effects, while maintaining adequate statistical power.
+  regime: Finite-sample regime typical of psycholinguistic experiments with moderate
+    numbers of subjects and items (tens to hundreds), where asymptotic approximations
+    for random-effects variance components are unreliable.
+  invariants: The design-determined mapping from within-unit manipulations to required
+    random slopes is invariant across datasets; the confounding between random slope
+    variance and the fixed-effect test denominator is structural and cannot be removed
+    by increasing sample size alone.
 failed_attempts:
 - approach: By-subjects ANOVA (F1) only
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The by-subjects ANOVA controlled for subject variability but completely ignored item
-    variability, so a significant F1 could reflect nonzero item variance rather than a true treatment
-    effect, leaving Type I error uncontrolled for item-driven confounds.
+  why_it_failed: The by-subjects ANOVA controlled for subject variability but completely
+    ignored item variability, so a significant F1 could reflect nonzero item variance
+    rather than a true treatment effect, leaving Type I error uncontrolled for item-driven
+    confounds.
   span: s:014
 - approach: By-items ANOVA (F2) only
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The by-items ANOVA controlled for item variability but ignored subject variability, so
-    a significant F2 could reflect nonzero subject variance rather than a true treatment effect, leaving
-    Type I error uncontrolled for subject-driven confounds.
+  why_it_failed: The by-items ANOVA controlled for item variability but ignored subject
+    variability, so a significant F2 could reflect nonzero subject variance rather
+    than a true treatment effect, leaving Type I error uncontrolled for subject-driven
+    confounds.
   span: s:014
 - approach: min-F′ criterion (requiring significance in both F1 and F2)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The min-F′ criterion was overly conservative, especially when treatment-by-subject or
-    treatment-by-item variances were low, causing genuine effects to be missed and power to collapse in
-    regimes where one source of variance was small.
+  why_it_failed: The min-F′ criterion was overly conservative, especially when treatment-by-subject
+    or treatment-by-item variances were low, causing genuine effects to be missed
+    and power to collapse in regimes where one source of variance was small.
   span: s:023
 - approach: Data-driven model selection (forward/backward stepwise) for random effects
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: No accepted criteria existed to guide data-driven selection of random effects structure—choices
-    about α-levels, testing order, and whether to test intercepts were left unprincipled and possibly
-    self-serving, producing inconsistent and under-specified models that departed even from older ANOVA
-    standards.
+  why_it_failed: No accepted criteria existed to guide data-driven selection of random
+    effects structure—choices about α-levels, testing order, and whether to test intercepts
+    were left unprincipled and possibly self-serving, producing inconsistent and under-specified
+    models that departed even from older ANOVA standards.
   span: s:038
 - approach: Random-intercepts-only LMEM (omitting random slopes)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Random-intercepts-only models treat random slope variance as part of the residual, so
-    the denominator of the test does not control for treatment-by-subject or treatment-by-item variability,
-    producing catastrophically high Type I error rates regardless of how p-values are computed.
+  why_it_failed: Random-intercepts-only models treat random slope variance as part
+    of the residual, so the denominator of the test does not control for treatment-by-subject
+    or treatment-by-item variability, producing catastrophically high Type I error
+    rates regardless of how p-values are computed.
   span: s:012
 operator_interface:
   requires:
-  - A design with at least one clustering unit contributing multiple observations (non-independence present)
-  - Identification of which factors are manipulated within vs. between each clustering unit
+  - A design with at least one clustering unit contributing multiple observations
+    (non-independence present)
+  - Identification of which factors are manipulated within vs. between each clustering
+    unit
   - A mixed-effects model fitting engine capable of estimating random slopes and intercepts
   produces:
-  - A random effects structure justified by design (not data) that controls Type I error for fixed-effect
-    tests
-  - Correct partitioning of confounded variance into random-slope components rather than residual
+  - A random effects structure justified by design (not data) that controls Type I
+    error for fixed-effect tests
+  - Correct partitioning of confounded variance into random-slope components rather
+    than residual
   conflicts_with:
   - Designs where a random slope is specified for a between-unit factor (unidentifiable)
-  - Designs with only one observation per subject-item combination (cannot separate interaction from residual)
+  - Designs with only one observation per subject-item combination (cannot separate
+    interaction from residual)
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Specify a maximal set of nuisance variance components (random intercepts and slopes)
-    dictated by the experimental design''s clustering and within-unit manipulation structure, so that
-    the test denominator for the fixed effect of interest is orthogonalized against all confounded sources
-    of variation.
+  abstract_form: 'Specify a maximal set of nuisance variance components (random intercepts
+    and slopes) dictated by the experimental design''s clustering and within-unit
+    manipulation structure, so that the test denominator for the fixed effect of interest
+    is orthogonalized against all confounded sources of variation.
 
     '
-  before_state: 'A mixed-effects model with an under-specified random effects structure (e.g., random
-    intercepts only) where variance attributable to within-unit sensitivity to the manipulated factor
-    is silently absorbed into the residual, inflating the apparent significance of the fixed effect.
+  before_state: 'A mixed-effects model with an under-specified random effects structure
+    (e.g., random intercepts only) where variance attributable to within-unit sensitivity
+    to the manipulated factor is silently absorbed into the residual, inflating the
+    apparent significance of the fixed effect.
 
     '
-  obstacle: 'Omitting random slopes for within-unit manipulations leaves confounded variance in the residual
-    term, causing the test statistic''s denominator to underestimate true variability and producing catastrophically
-    inflated Type I error rates regardless of the p-value computation method.
+  obstacle: 'Omitting random slopes for within-unit manipulations leaves confounded
+    variance in the residual term, causing the test statistic''s denominator to underestimate
+    true variability and producing catastrophically inflated Type I error rates regardless
+    of the p-value computation method.
 
     '
-  transformation: 'For each clustering unit, add a random intercept (absorbing baseline shifts) and a
-    random slope for every fixed effect manipulated within that unit (absorbing unit-specific sensitivity
-    to the manipulation). Do NOT add random slopes for between-unit factors (unidentifiable). If convergence
-    fails, simplify by removing random-effect correlations or dropping non-confounded random intercepts—never
+  transformation: 'For each clustering unit, add a random intercept (absorbing baseline
+    shifts) and a random slope for every fixed effect manipulated within that unit
+    (absorbing unit-specific sensitivity to the manipulation). Do NOT add random slopes
+    for between-unit factors (unidentifiable). If convergence fails, simplify by removing
+    random-effect correlations or dropping non-confounded random intercepts—never
     by dropping confounded random slopes.
 
     '
-  invariant_exploited: 'The algebraic identity that the variance of a within-unit treatment effect across
-    units equals the random-slope variance component; omitting this term from the model forces it into
-    the residual, violating the independence assumption and corrupting the denominator degrees of freedom.
+  invariant_exploited: 'The algebraic identity that the variance of a within-unit
+    treatment effect across units equals the random-slope variance component; omitting
+    this term from the model forces it into the residual, violating the independence
+    assumption and corrupting the denominator degrees of freedom.
 
     '
-  cost_paid: 'Increased number of variance parameters (and potential convergence difficulty) proportional
-    to the number of within-unit factors × clustering units; slight power loss when true random-slope
-    variance is zero, though simulation shows this cost is minimal.
+  cost_paid: 'Increased number of variance parameters (and potential convergence difficulty)
+    proportional to the number of within-unit factors × clustering units; slight power
+    loss when true random-slope variance is zero, though simulation shows this cost
+    is minimal.
 
     '
   preconditions:
@@ -136,9 +152,10 @@ operator_card:
   - The design clearly identifies which factors are within-unit vs. between-unit manipulations
   - Random effects are assumed normally distributed and independent across clusters
   failure_modes:
-  - Specifying a random slope for a between-unit factor yields an unidentifiable model (infinitely many
-    parameterizations fit equally well)
-  - A single observation per subject-item combination makes a subject-by-item interaction unestimable
+  - Specifying a random slope for a between-unit factor yields an unidentifiable model
+    (infinitely many parameterizations fit equally well)
+  - A single observation per subject-item combination makes a subject-by-item interaction
+    unestimable
   - Overly complex maximal structures may fail to converge, requiring principled simplification
 sources:
 - id: PMC-3881361
@@ -185,6 +202,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

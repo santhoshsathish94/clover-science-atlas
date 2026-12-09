@@ -12,166 +12,190 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: 69e4270944e72eaecbdddb51f6b4f71882a7fc2f42742079f45b167d811ff5e9
-one_sentence_insight: Splitting audio into semantic and acoustic token streams lets a language model generate
-  long, coherent, high-quality audio without any transcript or annotation.
-the_trick: A hierarchical three-stage Transformer pipeline first predicts semantic tokens from a pre-trained
-  w2v-BERT model to capture long-term structure, then coarse acoustic tokens from SoundStream conditioned
-  on semantics, then fine acoustic tokens conditioned on coarse acoustics. This decouples the conflicting
-  requirements of reconstruction quality and temporal structure into separate, tractable modeling stages,
-  each operating on a compressed token sequence orders of magnitude shorter than raw waveform samples.
-counterfactual: Without the hybrid split, modeling only acoustic tokens yields unstructured babbling with
-  no long-term consistency, while modeling only semantic tokens produces poor audio reconstruction quality—neither
-  tokenizer alone satisfies both objectives simultaneously.
+one_sentence_insight: Splitting audio into semantic and acoustic token streams lets
+  a language model generate long, coherent, high-quality audio without any transcript
+  or annotation.
+the_trick: A hierarchical three-stage Transformer pipeline first predicts semantic
+  tokens from a pre-trained w2v-BERT model to capture long-term structure, then coarse
+  acoustic tokens from SoundStream conditioned on semantics, then fine acoustic tokens
+  conditioned on coarse acoustics. This decouples the conflicting requirements of
+  reconstruction quality and temporal structure into separate, tractable modeling
+  stages, each operating on a compressed token sequence orders of magnitude shorter
+  than raw waveform samples.
+counterfactual: Without the hybrid split, modeling only acoustic tokens yields unstructured
+  babbling with no long-term consistency, while modeling only semantic tokens produces
+  poor audio reconstruction quality—neither tokenizer alone satisfies both objectives
+  simultaneously.
 enabling_conditions:
-- Pre-trained frozen w2v-BERT (0.6B Conformer) providing semantically meaningful discrete tokens via k-means
-  clustering on layer-7 representations
-- Pre-trained frozen SoundStream neural codec with residual vector quantization producing high-fidelity
-  acoustic tokens at 50 Hz (320-fold downsampling from 16 kHz)
-- Token sequence compression reducing length by 2-3 orders of magnitude versus raw samples, making quadratic
-  self-attention computationally feasible
-- Large-scale diverse unlab-60k training data (60k hours) enabling robustness without curated or transcribed
-  corpora
-- Sufficient compute budget (16 TPUv4s per stage, batch size 256, 1M steps) to train each 0.3B-parameter
-  decoder-only Transformer stage
+- Pre-trained frozen w2v-BERT (0.6B Conformer) providing semantically meaningful discrete
+  tokens via k-means clustering on layer-7 representations
+- Pre-trained frozen SoundStream neural codec with residual vector quantization producing
+  high-fidelity acoustic tokens at 50 Hz (320-fold downsampling from 16 kHz)
+- Token sequence compression reducing length by 2-3 orders of magnitude versus raw
+  samples, making quadratic self-attention computationally feasible
+- Large-scale diverse unlab-60k training data (60k hours) enabling robustness without
+  curated or transcribed corpora
+- Sufficient compute budget (16 TPUv4s per stage, batch size 256, 1M steps) to train
+  each 0.3B-parameter decoder-only Transformer stage
 problem_structure:
-  objects: 'Discrete token sequences at multiple temporal resolutions: semantic tokens (K=1024 k-means
-    clusters over w2v-BERT layer-7 embeddings at ~50 Hz) and acoustic tokens (Q=12 residual vector quantizer
-    layers from SoundStream, codebook size 1024, also at 50 Hz). Raw audio waveform at 16 kHz serves as
-    the ground-truth signal to be reconstructed.'
-  unknown: A conditional distribution over future token sequences given a short prompt, such that detokenized
-    audio is simultaneously high-fidelity, long-term coherent, and consistent with the prompt's speaker
-    identity, prosody, and recording conditions.
-  constraints: No transcript, MIDI, or any strong annotation available at training or inference time.
-    Tokenizers are frozen and pre-trained, so the language model cannot influence their representational
-    quality. Self-attention cost scales quadratically with sequence length, bounding the maximum tractable
-    context window. Acoustic tokens must reconstruct near-original waveform quality; semantic tokens must
-    capture phonetic and syntactic structure.
-  objective: Maximize perceptual audio quality (low CER/WER for speech, low artifacts for music) while
-    maintaining long-term structural coherence (lexical, syntactic, melodic, rhythmic) over arbitrarily
-    long continuations from short prompts.
-  regime: 16 kHz audio, 50 Hz token rate (320-fold compression), sequences of thousands of tokens from
-    3-second prompts extended to minutes. Training on 60k hours of diverse unlabelled audio. Each stage
-    operates on token sequences 2-3 orders of magnitude shorter than raw sample counts.
-  invariants: Speaker identity, recording conditions, and prosodic style are preserved from the prompt
-    across the generated continuation. The conditional independence approximation p(z_t|z_<t, y_<t) ≈
-    p(z_t|z_<t) holds, allowing semantic prediction to proceed without conditioning on past acoustic tokens.
-    The detokenizer is fixed, so reconstruction quality is bounded by SoundStream's codec fidelity regardless
+  objects: 'Discrete token sequences at multiple temporal resolutions: semantic tokens
+    (K=1024 k-means clusters over w2v-BERT layer-7 embeddings at ~50 Hz) and acoustic
+    tokens (Q=12 residual vector quantizer layers from SoundStream, codebook size
+    1024, also at 50 Hz). Raw audio waveform at 16 kHz serves as the ground-truth
+    signal to be reconstructed.'
+  unknown: A conditional distribution over future token sequences given a short prompt,
+    such that detokenized audio is simultaneously high-fidelity, long-term coherent,
+    and consistent with the prompt's speaker identity, prosody, and recording conditions.
+  constraints: No transcript, MIDI, or any strong annotation available at training
+    or inference time. Tokenizers are frozen and pre-trained, so the language model
+    cannot influence their representational quality. Self-attention cost scales quadratically
+    with sequence length, bounding the maximum tractable context window. Acoustic
+    tokens must reconstruct near-original waveform quality; semantic tokens must capture
+    phonetic and syntactic structure.
+  objective: Maximize perceptual audio quality (low CER/WER for speech, low artifacts
+    for music) while maintaining long-term structural coherence (lexical, syntactic,
+    melodic, rhythmic) over arbitrarily long continuations from short prompts.
+  regime: 16 kHz audio, 50 Hz token rate (320-fold compression), sequences of thousands
+    of tokens from 3-second prompts extended to minutes. Training on 60k hours of
+    diverse unlabelled audio. Each stage operates on token sequences 2-3 orders of
+    magnitude shorter than raw sample counts.
+  invariants: Speaker identity, recording conditions, and prosodic style are preserved
+    from the prompt across the generated continuation. The conditional independence
+    approximation p(z_t|z_<t, y_<t) ≈ p(z_t|z_<t) holds, allowing semantic prediction
+    to proceed without conditioning on past acoustic tokens. The detokenizer is fixed,
+    so reconstruction quality is bounded by SoundStream's codec fidelity regardless
     of language model quality.
 failed_attempts:
-- approach: Autoregressive waveform models (WaveNet) with adversarial or diffusion training
+- approach: Autoregressive waveform models (WaveNet) with adversarial or diffusion
+    training
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: WaveNet achieved nearly veridical signal quality but generated unstructured babbling
-    speech when not provided with strong conditioning such as transcripts, because it modeled only local
-    acoustic detail without capturing long-term linguistic or syntactic structure.
+  why_it_failed: WaveNet achieved nearly veridical signal quality but generated unstructured
+    babbling speech when not provided with strong conditioning such as transcripts,
+    because it modeled only local acoustic detail without capturing long-term linguistic
+    or syntactic structure.
   span: s:004
-- approach: GSLM (Gated Speech Language Model) — textless NLP autoregressive modeling of low-bitrate audio
-    tokens
+- approach: GSLM (Gated Speech Language Model) — textless NLP autoregressive modeling
+    of low-bitrate audio tokens
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: GSLM modeled language directly in the speech domain using autoregressive models of low-bitrate
-    audio tokens, showing high temporal coherence but limited acoustic diversity and quality—the generated
-    speech was restricted to a single speaker in a clean setting, failing to generalize across diverse
-    acoustic conditions.
+  why_it_failed: GSLM modeled language directly in the speech domain using autoregressive
+    models of low-bitrate audio tokens, showing high temporal coherence but limited
+    acoustic diversity and quality—the generated speech was restricted to a single
+    speaker in a clean setting, failing to generalize across diverse acoustic conditions.
   span: s:013
-- approach: Jukebox — hierarchical token generation at various temporal resolutions for music
+- approach: Jukebox — hierarchical token generation at various temporal resolutions
+    for music
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Jukebox adopted a hierarchical approach generating tokens at various temporal resolutions,
-    but the resulting music displayed significant artifacts, indicating that the tokenization and modeling
-    were insufficient to capture both fine acoustic detail and coherent structure simultaneously.
+  why_it_failed: Jukebox adopted a hierarchical approach generating tokens at various
+    temporal resolutions, but the resulting music displayed significant artifacts,
+    indicating that the tokenization and modeling were insufficient to capture both
+    fine acoustic detail and coherent structure simultaneously.
   span: s:013
 - approach: Perceiver AR on discrete codes of high-bitrate SoundStream codec
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Perceiver AR trained on discrete codes of a high-bitrate SoundStream codec could generate
-    piano music of high signal-level quality, but temporal structure could be further improved, because
-    acoustic tokens alone lack the phonetic and semantic discriminability needed for long-range coherence.
+  why_it_failed: Perceiver AR trained on discrete codes of a high-bitrate SoundStream
+    codec could generate piano music of high signal-level quality, but temporal structure
+    could be further improved, because acoustic tokens alone lack the phonetic and
+    semantic discriminability needed for long-range coherence.
   span: s:013
 - approach: Standard self-attention language models applied to raw audio waveforms
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Language models demonstrated ability to model high-level long-term structure, but the
-    computational cost of standard self-attention grows quadratically with sequence length, preventing
-    modeling of natural signals in raw form where sequences are extremely long.
+  why_it_failed: Language models demonstrated ability to model high-level long-term
+    structure, but the computational cost of standard self-attention grows quadratically
+    with sequence length, preventing modeling of natural signals in raw form where
+    sequences are extremely long.
   span: s:012
 operator_interface:
   requires:
-  - A signal decomposable into at least two abstraction levels (one capturing long-range structure, one
-    capturing fine detail)
-  - A pre-trained frozen tokenizer per abstraction level that maps continuous signal to discrete token
-    sequences
-  - A frozen detokenizer per level that can reconstruct signal from tokens with acceptable fidelity at
-    that level alone
-  - Token sequence lengths reduced by at least one order of magnitude relative to raw signal length
+  - A signal decomposable into at least two abstraction levels (one capturing long-range
+    structure, one capturing fine detail)
+  - A pre-trained frozen tokenizer per abstraction level that maps continuous signal
+    to discrete token sequences
+  - A frozen detokenizer per level that can reconstruct signal from tokens with acceptable
+    fidelity at that level alone
+  - Token sequence lengths reduced by at least one order of magnitude relative to
+    raw signal length
   produces:
-  - A multi-stage autoregressive model where each stage operates on a tractable token sequence length
-  - Conditional independence between abstraction levels given the higher-level tokens, enabling stage-wise
-    training
-  - Coherent output satisfying both long-range structural consistency and fine-grained local fidelity
+  - A multi-stage autoregressive model where each stage operates on a tractable token
+    sequence length
+  - Conditional independence between abstraction levels given the higher-level tokens,
+    enabling stage-wise training
+  - Coherent output satisfying both long-range structural consistency and fine-grained
+    local fidelity
   conflicts_with:
-  - Signal domains where no single frozen tokenizer captures either abstraction level with sufficient
-    fidelity
-  - Tasks requiring end-to-end joint optimization of tokenizer and generator (frozen tokenizer is a hard
-    constraint)
-  - Regimes where token quantization loss at any level is unacceptable for the downstream task
+  - Signal domains where no single frozen tokenizer captures either abstraction level
+    with sufficient fidelity
+  - Tasks requiring end-to-end joint optimization of tokenizer and generator (frozen
+    tokenizer is a hard constraint)
+  - Regimes where token quantization loss at any level is unacceptable for the downstream
+    task
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a multi-scale sequential signal into a hierarchy of discrete token representations
-    at different abstraction levels, then model each level autoregressively conditioned on all coarser
-    levels, reducing per-stage sequence length and decoupling conflicting fidelity-vs-structure objectives.
+  abstract_form: 'Decompose a multi-scale sequential signal into a hierarchy of discrete
+    token representations at different abstraction levels, then model each level autoregressively
+    conditioned on all coarser levels, reducing per-stage sequence length and decoupling
+    conflicting fidelity-vs-structure objectives.
 
     '
-  before_state: 'A single sequential signal with interdependent requirements at multiple scales (long-range
-    coherence and fine-grained local fidelity) that must all be satisfied simultaneously by one model
-    operating on one representation.
+  before_state: 'A single sequential signal with interdependent requirements at multiple
+    scales (long-range coherence and fine-grained local fidelity) that must all be
+    satisfied simultaneously by one model operating on one representation.
 
     '
-  obstacle: 'No single discrete representation simultaneously captures long-range structural dependencies
-    and fine-grained local detail; a representation rich enough for local fidelity produces sequences
-    too long for tractable attention, while a representation compact enough for tractable attention loses
-    local detail.
+  obstacle: 'No single discrete representation simultaneously captures long-range
+    structural dependencies and fine-grained local detail; a representation rich enough
+    for local fidelity produces sequences too long for tractable attention, while
+    a representation compact enough for tractable attention loses local detail.
 
     '
-  transformation: '(1) Map the continuous signal through K pre-trained frozen tokenizers, each specialized
-    to a distinct abstraction level (semantic vs. coarse acoustic vs. fine acoustic), producing K discrete
-    token sequences of progressively shorter effective length or finer granularity. (2) Define a K-stage
-    autoregressive model where stage k predicts its token sequence conditioned on all token sequences
-    from stages 1..k−1, exploiting conditional independence p(x_k | x_{<k}, x_{<k}^{past}) ≈ p(x_k | x_{<k})
-    to reduce each stage''s effective sequence length. (3) For the finest stage, partition the target
-    into fixed-length non-overlapping chunks so that per-chunk sequence length is constant regardless
-    of total target length.
+  transformation: '(1) Map the continuous signal through K pre-trained frozen tokenizers,
+    each specialized to a distinct abstraction level (semantic vs. coarse acoustic
+    vs. fine acoustic), producing K discrete token sequences of progressively shorter
+    effective length or finer granularity. (2) Define a K-stage autoregressive model
+    where stage k predicts its token sequence conditioned on all token sequences from
+    stages 1..k−1, exploiting conditional independence p(x_k | x_{<k}, x_{<k}^{past})
+    ≈ p(x_k | x_{<k}) to reduce each stage''s effective sequence length. (3) For the
+    finest stage, partition the target into fixed-length non-overlapping chunks so
+    that per-chunk sequence length is constant regardless of total target length.
 
     '
-  invariant_exploited: 'Conditional independence across abstraction levels: given the coarser-level token
-    sequence, the finer-level token distribution is approximately independent of past fine-level tokens,
-    allowing each stage to operate on a shorter sequence without loss of modeling capacity.
+  invariant_exploited: 'Conditional independence across abstraction levels: given
+    the coarser-level token sequence, the finer-level token distribution is approximately
+    independent of past fine-level tokens, allowing each stage to operate on a shorter
+    sequence without loss of modeling capacity.
 
     '
-  cost_paid: '(1) Quantization loss at each tokenizer level—semantic tokens sacrifice acoustic fidelity,
-    acoustic tokens sacrifice phonetic discriminability. (2) K separate model stages must be trained and
-    maintained (K× parameter count, though each stage is smaller). (3) Frozen tokenizers cannot adapt
-    to the generation task, capping maximum achievable fidelity at the tokenizer''s reconstruction ceiling.
-    (4) Chunked fine-stage generation introduces potential discontinuities at chunk boundaries.
+  cost_paid: '(1) Quantization loss at each tokenizer level—semantic tokens sacrifice
+    acoustic fidelity, acoustic tokens sacrifice phonetic discriminability. (2) K
+    separate model stages must be trained and maintained (K× parameter count, though
+    each stage is smaller). (3) Frozen tokenizers cannot adapt to the generation task,
+    capping maximum achievable fidelity at the tokenizer''s reconstruction ceiling.
+    (4) Chunked fine-stage generation introduces potential discontinuities at chunk
+    boundaries.
 
     '
   preconditions:
-  - The signal admits at least two distinct abstraction levels with separable information content (structure
-    vs. detail)
-  - A pre-trained tokenizer exists for each abstraction level that achieves acceptable reconstruction
-    fidelity at that level alone
+  - The signal admits at least two distinct abstraction levels with separable information
+    content (structure vs. detail)
+  - A pre-trained tokenizer exists for each abstraction level that achieves acceptable
+    reconstruction fidelity at that level alone
   - Tokenizers are frozen and decoupled from the generative model (no end-to-end fine-tuning)
-  - The conditional independence approximation holds: coarser tokens capture sufficient context that finer
-      tokens need not attend to past fine tokens beyond their local chunk
+  - The conditional independence approximation holds: coarser tokens capture sufficient
+      context that finer tokens need not attend to past fine tokens beyond their local
+      chunk
   failure_modes:
-  - No available tokenizer captures either abstraction level with sufficient fidelity, making the decomposition
-    vacuous
-  - Conditional independence is violated (fine-level tokens depend strongly on past fine-level tokens
-    beyond the local chunk), causing inter-chunk incoherence
-  - The semantic tokenizer's discrete bottleneck is too coarse, collapsing distinct inputs to identical
-    token sequences and destroying diversity
-  - Recursive self-generation (feeding model output back as input) triggers distribution tail collapse
-    analogous to model collapse in self-consuming generative loops
+  - No available tokenizer captures either abstraction level with sufficient fidelity,
+    making the decomposition vacuous
+  - Conditional independence is violated (fine-level tokens depend strongly on past
+    fine-level tokens beyond the local chunk), causing inter-chunk incoherence
+  - The semantic tokenizer's discrete bottleneck is too coarse, collapsing distinct
+    inputs to identical token sequences and destroying diversity
+  - Recursive self-generation (feeding model output back as input) triggers distribution
+    tail collapse analogous to model collapse in self-consuming generative loops
 sources:
 - id: ARXIV-2209.03143
   title: 'AudioLM: A Language Modeling Approach to Audio Generation'
@@ -218,6 +242,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

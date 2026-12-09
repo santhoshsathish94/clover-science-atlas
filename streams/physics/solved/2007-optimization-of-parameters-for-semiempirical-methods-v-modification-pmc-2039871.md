@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-2039871
 kind: solved_problem
-title: 'Optimization of parameters for semiempirical methods V: Modification of NDDO approximations and
-  application to 70 elements'
+title: 'Optimization of parameters for semiempirical methods V: Modification of NDDO
+  approximations and application to 70 elements'
 year: 2007
 streams:
 - physics
@@ -13,165 +13,188 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 09138456db2ad77c28c10b64dab9cb04d8cf20c2aa205d71e19d5aaaab12ff65
-one_sentence_insight: PM6 replaced the static core-core repulsion with a distance-dependent diatomic function,
-  added d-orbitals for hypervalent elements, and used rule-based reference data to enforce physical behaviors
-  that heats of formation alone could not capture.
-the_trick: The core-core interaction was replaced by a perturbed Voityuk diatomic expression that converges
-  to the exact point-charge limit at large separations, combined with a Lennard-Jones-like repulsive core
-  term scaled by atomic number cubed to prevent catastrophic atom overlaps. Rule-based reference data—expressed
-  as functions of other data rather than discrete values—allowed targeted enforcement of hydrogen bond
-  energies, rare-gas repulsive walls, and structural preferences without distorting the overall error
-  function.
-counterfactual: Without the diatomic core-core modification, Group IA metals would have appeared approximately
-  the size of a hydrogen atom because their single valence electron gave them a core charge identical
-  to hydrogen, producing unacceptably large errors in heats of formation and geometries. Without rule-based
-  reference data, hydrogen bond energies (5 kcal/mol in water dimer) would fall below the acceptable error
-  range and never be enforced by standard weighting.
+one_sentence_insight: PM6 replaced the static core-core repulsion with a distance-dependent
+  diatomic function, added d-orbitals for hypervalent elements, and used rule-based
+  reference data to enforce physical behaviors that heats of formation alone could
+  not capture.
+the_trick: The core-core interaction was replaced by a perturbed Voityuk diatomic
+  expression that converges to the exact point-charge limit at large separations,
+  combined with a Lennard-Jones-like repulsive core term scaled by atomic number cubed
+  to prevent catastrophic atom overlaps. Rule-based reference data—expressed as functions
+  of other data rather than discrete values—allowed targeted enforcement of hydrogen
+  bond energies, rare-gas repulsive walls, and structural preferences without distorting
+  the overall error function.
+counterfactual: Without the diatomic core-core modification, Group IA metals would
+  have appeared approximately the size of a hydrogen atom because their single valence
+  electron gave them a core charge identical to hydrogen, producing unacceptably large
+  errors in heats of formation and geometries. Without rule-based reference data,
+  hydrogen bond energies (5 kcal/mol in water dimer) would fall below the acceptable
+  error range and never be enforced by standard weighting.
 enabling_conditions:
-- Training set expanded from ~800 to over 9,000 species with consistency checks to remove erroneous reference
-  data
-- Ab-initio reference data (HF, B3LYP, B88-PW91) available for elements lacking experimental thermochemistry
-- Voityuk diatomic core-core formalism providing a mathematically tractable distance-dependent replacement
-  for the static MNDO expression
-- Lennard-Jones-like repulsive core term with atomic-number-cubed scaling to prevent catastrophic atom
-  overlaps at short distances
-- d-orbitals added to hypervalent main-group elements following Thiel and Voityuk's demonstration of accuracy
-  gains
+- Training set expanded from ~800 to over 9,000 species with consistency checks to
+  remove erroneous reference data
+- Ab-initio reference data (HF, B3LYP, B88-PW91) available for elements lacking experimental
+  thermochemistry
+- Voityuk diatomic core-core formalism providing a mathematically tractable distance-dependent
+  replacement for the static MNDO expression
+- Lennard-Jones-like repulsive core term with atomic-number-cubed scaling to prevent
+  catastrophic atom overlaps at short distances
+- d-orbitals added to hypervalent main-group elements following Thiel and Voityuk's
+  demonstration of accuracy gains
 problem_structure:
-  objects: Semiempirical quantum-chemical parameters for 70 elements, core-core repulsion functions, reference
-    thermochemical and structural data for ~9,000 molecular species, and rule-based constraints expressed
-    as functions of heats of formation.
-  unknown: Element-specific and element-pair-specific parameters in the NDDO semiempirical Hamiltonian
-    that minimize weighted errors across heats of formation, geometries, and physically enforced behaviors.
-  constraints: NDDO approximations forbid spin-orbit coupling, requiring spin-free atomic energy levels
-    from barycenters. Core-core repulsion must converge to the exact point-charge limit at large interatomic
-    distances. Parameters must simultaneously fit thermochemistry, geometry, and qualitative structural
-    preferences without overfitting any single property.
-  objective: Minimize the average unsigned error in heats of formation across a broad set of compounds
-    while maintaining correct geometries and enforcing physically critical behaviors like hydrogen bond
-    strengths.
-  regime: Main-group and transition-metal thermochemistry across 70 elements, with emphasis on biochemistry-relevant
-    organic compounds; training spans small molecules to transition-metal complexes.
-  invariants: Point-charge convergence of core-core repulsion at large separations. Spin-free atomic energy
-    level consistency. Rule-based constraints must not distort unrelated parameter regions.
+  objects: Semiempirical quantum-chemical parameters for 70 elements, core-core repulsion
+    functions, reference thermochemical and structural data for ~9,000 molecular species,
+    and rule-based constraints expressed as functions of heats of formation.
+  unknown: Element-specific and element-pair-specific parameters in the NDDO semiempirical
+    Hamiltonian that minimize weighted errors across heats of formation, geometries,
+    and physically enforced behaviors.
+  constraints: NDDO approximations forbid spin-orbit coupling, requiring spin-free
+    atomic energy levels from barycenters. Core-core repulsion must converge to the
+    exact point-charge limit at large interatomic distances. Parameters must simultaneously
+    fit thermochemistry, geometry, and qualitative structural preferences without
+    overfitting any single property.
+  objective: Minimize the average unsigned error in heats of formation across a broad
+    set of compounds while maintaining correct geometries and enforcing physically
+    critical behaviors like hydrogen bond strengths.
+  regime: Main-group and transition-metal thermochemistry across 70 elements, with
+    emphasis on biochemistry-relevant organic compounds; training spans small molecules
+    to transition-metal complexes.
+  invariants: Point-charge convergence of core-core repulsion at large separations.
+    Spin-free atomic energy level consistency. Rule-based constraints must not distort
+    unrelated parameter regions.
 failed_attempts:
 - approach: MNDO static core-core repulsion with point-charge modification
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The MNDO core-core repulsion failed catastrophically for Group IA elements whose single
-    valence electron made them appear hydrogen-sized, and for transition metals like molybdenum where
-    Voityuk found unacceptably large errors in heats of formation and geometries.
+  why_it_failed: The MNDO core-core repulsion failed catastrophically for Group IA
+    elements whose single valence electron made them appear hydrogen-sized, and for
+    transition metals like molybdenum where Voityuk found unacceptably large errors
+    in heats of formation and geometries.
   span: s:034
 - approach: AM1 Gaussian stabilizing term added to core-core interaction
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: AM1 attempted to fix the absence of hydrogen bonding by adding a stabilizing Gaussian
-    to the core-core interaction, but this was an over-simplification of a very complicated phenomenon,
-    leaving hydrogen bonding still largely absent.
+  why_it_failed: AM1 attempted to fix the absence of hydrogen bonding by adding a
+    stabilizing Gaussian to the core-core interaction, but this was an over-simplification
+    of a very complicated phenomenon, leaving hydrogen bonding still largely absent.
   span: s:005
-- approach: Limited reference data set (~800 species) with standard weighting for PM3
+- approach: Limited reference data set (~800 species) with standard weighting for
+    PM3
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: With only approximately 800 discrete species in the training set, most cases where the
-    method gave bad results were not discovered until after publication, and simple heats of formation
-    could not enforce physically critical behaviors like hydrogen bond strength because the binding energy
-    of 5 kcal/mol fell below the acceptable error range.
+  why_it_failed: With only approximately 800 discrete species in the training set,
+    most cases where the method gave bad results were not discovered until after publication,
+    and simple heats of formation could not enforce physically critical behaviors
+    like hydrogen bond strength because the binding energy of 5 kcal/mol fell below
+    the acceptable error range.
   span: s:016
 - approach: Voityuk diatomic core-core approximation without repulsive core term
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The Voityuk diatomic approximation failed in rare cases where pairs of atoms approached
-    very closely, because the complete neglect of the unpolarizable core allowed catastrophic overlaps
-    with no repulsive barrier to prevent them.
+  why_it_failed: The Voityuk diatomic approximation failed in rare cases where pairs
+    of atoms approached very closely, because the complete neglect of the unpolarizable
+    core allowed catastrophic overlaps with no repulsive barrier to prevent them.
   span: s:038
 - approach: Incremental patching of NDDO approximations over 30 years without unification
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: NDDO semiempirical methods evolved through incremental patches over 30 years, creating
-    an inevitable lack of consistency between approximation modifications and element-specific parameterizations
-    that had never been unified into a single coherent methodology.
+  why_it_failed: NDDO semiempirical methods evolved through incremental patches over
+    30 years, creating an inevitable lack of consistency between approximation modifications
+    and element-specific parameterizations that had never been unified into a single
+    coherent methodology.
   span: s:004
 operator_interface:
   requires:
-  - A parametric model whose interaction kernel is a fixed analytic function of pairwise distance
-  - A global error function aggregating heterogeneous reference targets (energies, geometries, qualitative
-    constraints)
-  - A basis set or feature space that can be augmented without breaking existing parameter continuity
-  - A training corpus with consistency checks to detect and remove erroneous reference data
+  - A parametric model whose interaction kernel is a fixed analytic function of pairwise
+    distance
+  - A global error function aggregating heterogeneous reference targets (energies,
+    geometries, qualitative constraints)
+  - A basis set or feature space that can be augmented without breaking existing parameter
+    continuity
+  - A training corpus with consistency checks to detect and remove erroneous reference
+    data
   produces:
-  - A pairwise interaction kernel that converges to a known asymptotic limit at large separation and diverges
-    repulsively at short separation
-  - A set of soft constraints expressible as functions of other reference targets, enforceable at arbitrary
-    weight without distorting unrelated parameters
-  - An augmented basis enabling qualitatively new bonding motifs (e.g., hypervalency) at controlled computational
-    cost
+  - A pairwise interaction kernel that converges to a known asymptotic limit at large
+    separation and diverges repulsively at short separation
+  - A set of soft constraints expressible as functions of other reference targets,
+    enforceable at arbitrary weight without distorting unrelated parameters
+  - An augmented basis enabling qualitatively new bonding motifs (e.g., hypervalency)
+    at controlled computational cost
   conflicts_with:
   - Systems where the asymptotic limit of the interaction kernel is not known analytically
-  - Systems where the target property is dominated by effects outside the model's Hamiltonian (e.g., spin-orbit
-    coupling)
-  - Regimes where the augmented basis introduces variational collapse or linear dependence without regularization
+  - Systems where the target property is dominated by effects outside the model's
+    Hamiltonian (e.g., spin-orbit coupling)
+  - Regimes where the augmented basis introduces variational collapse or linear dependence
+    without regularization
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: multi_layer_kernel_and_constraint_co_optimization
-  abstract_form: 'Replace a static pairwise interaction kernel with a distance-dependent function satisfying
-    prescribed asymptotic and short-range limits, augment the basis to admit previously excluded interaction
-    motifs, and inject soft constraints expressed as functions of other reference targets into the global
-    error function to enforce physically critical behaviors invisible to the primary objective.
+  abstract_form: 'Replace a static pairwise interaction kernel with a distance-dependent
+    function satisfying prescribed asymptotic and short-range limits, augment the
+    basis to admit previously excluded interaction motifs, and inject soft constraints
+    expressed as functions of other reference targets into the global error function
+    to enforce physically critical behaviors invisible to the primary objective.
 
     '
-  before_state: 'A parametric model with a fixed, element-independent pairwise repulsion kernel, a minimal
-    basis set, and a global error function composed solely of scalar reference values (e.g., formation
-    energies) with uniform weighting.
+  before_state: 'A parametric model with a fixed, element-independent pairwise repulsion
+    kernel, a minimal basis set, and a global error function composed solely of scalar
+    reference values (e.g., formation energies) with uniform weighting.
 
     '
-  obstacle: 'The static kernel produces qualitatively wrong behavior for certain element classes (e.g.,
-    single-valence-electron species appear too small), weak interactions fall below the noise floor of
-    the global error function and are never optimized, and incremental patches to the kernel and basis
-    have never been co-optimized, creating systematic inconsistencies.
+  obstacle: 'The static kernel produces qualitatively wrong behavior for certain element
+    classes (e.g., single-valence-electron species appear too small), weak interactions
+    fall below the noise floor of the global error function and are never optimized,
+    and incremental patches to the kernel and basis have never been co-optimized,
+    creating systematic inconsistencies.
 
     '
-  transformation: '(1) Replace the static kernel with a diatomic, distance-dependent expression that converges
-    to the exact point-charge limit at large separation and includes a repulsive Lennard-Jones-like term
-    (scaled by Z^(1/3) per atom) to prevent catastrophic short-range overlaps. (2) Augment the basis with
-    additional angular-momentum functions for elements requiring them. (3) Introduce rule-based reference
-    data—quantities expressed as weighted functions of other reference targets—into the global error function,
-    enabling targeted enforcement of weak or qualitative behaviors without distorting unrelated parameter
-    regions.
+  transformation: '(1) Replace the static kernel with a diatomic, distance-dependent
+    expression that converges to the exact point-charge limit at large separation
+    and includes a repulsive Lennard-Jones-like term (scaled by Z^(1/3) per atom)
+    to prevent catastrophic short-range overlaps. (2) Augment the basis with additional
+    angular-momentum functions for elements requiring them. (3) Introduce rule-based
+    reference data—quantities expressed as weighted functions of other reference targets—into
+    the global error function, enabling targeted enforcement of weak or qualitative
+    behaviors without distorting unrelated parameter regions.
 
     '
-  invariant_exploited: 'The exact point-charge Coulomb limit at large interatomic distance provides a
-    rigorous asymptotic anchor; the Lennard-Jones R^{-12} repulsive wall provides a steep, monotonic barrier
-    that is negligible at bonding distances but dominant at compressed distances, exploiting the extreme
-    distance sensitivity of the R^{-12} power law.
+  invariant_exploited: 'The exact point-charge Coulomb limit at large interatomic
+    distance provides a rigorous asymptotic anchor; the Lennard-Jones R^{-12} repulsive
+    wall provides a steep, monotonic barrier that is negligible at bonding distances
+    but dominant at compressed distances, exploiting the extreme distance sensitivity
+    of the R^{-12} power law.
 
     '
-  cost_paid: 'Augmented basis increases computational cost per evaluation; rule-based constraints require
-    careful construction to avoid over-constraining; the repulsive core term introduces an additional
-    length-scale parameter; ab-initio reference data for poorly characterized elements are chosen for
-    robustness rather than maximum accuracy, bounding the achievable precision for those elements.
+  cost_paid: 'Augmented basis increases computational cost per evaluation; rule-based
+    constraints require careful construction to avoid over-constraining; the repulsive
+    core term introduces an additional length-scale parameter; ab-initio reference
+    data for poorly characterized elements are chosen for robustness rather than maximum
+    accuracy, bounding the achievable precision for those elements.
 
     '
   preconditions:
-  - The interaction kernel must be expressible as a function of interatomic distance with a known asymptotic
-    limit
-  - A sufficiently large and curated training corpus must be available to support global parameter optimization
-  - The model Hamiltonian must permit basis augmentation without breaking orthogonality or introducing
-    linear dependence
-  - Soft constraints must be expressible as differentiable functions of other reference targets already
-    in the error function
+  - The interaction kernel must be expressible as a function of interatomic distance
+    with a known asymptotic limit
+  - A sufficiently large and curated training corpus must be available to support
+    global parameter optimization
+  - The model Hamiltonian must permit basis augmentation without breaking orthogonality
+    or introducing linear dependence
+  - Soft constraints must be expressible as differentiable functions of other reference
+    targets already in the error function
   failure_modes:
-  - Elements whose ground-state electronic structure changes under basis augmentation (e.g., spin-state
-    reordering) invalidate previously fitted parameters
-  - Rule-based constraints that depend on lower-level reference geometries propagate errors from those
-    references into the optimized parameters
-  - The repulsive core term, while preventing catastrophic overlap, does not capture directional or polarizable
-    core effects, limiting accuracy for systems with strong core polarization
-  - Properties requiring physics outside the model Hamiltonian (e.g., spin-orbit coupling) cannot be corrected
-    by kernel or basis modifications alone
+  - Elements whose ground-state electronic structure changes under basis augmentation
+    (e.g., spin-state reordering) invalidate previously fitted parameters
+  - Rule-based constraints that depend on lower-level reference geometries propagate
+    errors from those references into the optimized parameters
+  - The repulsive core term, while preventing catastrophic overlap, does not capture
+    directional or polarizable core effects, limiting accuracy for systems with strong
+    core polarization
+  - Properties requiring physics outside the model Hamiltonian (e.g., spin-orbit coupling)
+    cannot be corrected by kernel or basis modifications alone
 sources:
 - id: PMC-2039871
-  title: 'Optimization of parameters for semiempirical methods V: Modification of NDDO approximations
-    and application to 70 elements'
+  title: 'Optimization of parameters for semiempirical methods V: Modification of
+    NDDO approximations and application to 70 elements'
   url: https://doi.org/10.1007/s00894-007-0233-4
 solves:
 - P-optimization-of-parameters-for-semiempirical-methods-v-m
@@ -216,6 +239,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

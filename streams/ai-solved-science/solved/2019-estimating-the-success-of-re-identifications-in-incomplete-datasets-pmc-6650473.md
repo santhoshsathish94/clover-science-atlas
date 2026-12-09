@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-6650473
 kind: solved_problem
-title: Estimating the success of re-identifications in incomplete datasets using generative models
+title: Estimating the success of re-identifications in incomplete datasets using generative
+  models
 year: 2019
 streams:
 - ai-solved-science
@@ -12,143 +13,169 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 44ee14e33f3220a3795d4adf89f2e78703a8845ed75c63ba60c7cfbe3318b090
-one_sentence_insight: A generative Gaussian copula model can accurately estimate whether a specific individual
-  in a heavily incomplete anonymized dataset would be correctly re-identified, achieving AUC scores of
-  0.84 to 0.97 across 210 populations.
-the_trick: Decompose the joint distribution over d attributes into separable marginal distributions (fit
-  per-attribute via maximum likelihood with BIC selection) and a latent Gaussian copula covariance matrix
-  inferred pairwise by minimizing the distance between empirical and model-based mutual information. This
-  reduces the dependency structure to only d(d−1)/2 parameters, making it feasible to estimate individual
-  uniqueness ξ_x from samples as small as 0.1% of the population without enumerating the full attribute
-  space.
-counterfactual: Without this decomposition, estimating uniqueness from a 1% sample would require combinatorially
-  intractable enumeration over all attribute combinations, and population-level uniqueness alone underestimates
-  individual risk by 39% in Brier Score because it assigns the same score to every individual regardless
-  of how distinctive they actually are.
+one_sentence_insight: A generative Gaussian copula model can accurately estimate whether
+  a specific individual in a heavily incomplete anonymized dataset would be correctly
+  re-identified, achieving AUC scores of 0.84 to 0.97 across 210 populations.
+the_trick: Decompose the joint distribution over d attributes into separable marginal
+  distributions (fit per-attribute via maximum likelihood with BIC selection) and
+  a latent Gaussian copula covariance matrix inferred pairwise by minimizing the distance
+  between empirical and model-based mutual information. This reduces the dependency
+  structure to only d(d−1)/2 parameters, making it feasible to estimate individual
+  uniqueness ξ_x from samples as small as 0.1% of the population without enumerating
+  the full attribute space.
+counterfactual: Without this decomposition, estimating uniqueness from a 1% sample
+  would require combinatorially intractable enumeration over all attribute combinations,
+  and population-level uniqueness alone underestimates individual risk by 39% in Brier
+  Score because it assigns the same score to every individual regardless of how distinctive
+  they actually are.
 enabling_conditions:
-- Marginal distributions are well-approximated by a small family (categorical, logarithmic, negative binomial)
-  selectable via BIC
-- Pairwise mutual information is estimable from small samples with permutation-based bias correction
-- The Gaussian copula provides a good approximation of inter-attribute dependency with only d(d−1)/2 parameters
-- Individual uniqueness can be computed from the joint density via numerical integration without full
-  population enumeration
+- Marginal distributions are well-approximated by a small family (categorical, logarithmic,
+  negative binomial) selectable via BIC
+- Pairwise mutual information is estimable from small samples with permutation-based
+  bias correction
+- The Gaussian copula provides a good approximation of inter-attribute dependency
+  with only d(d−1)/2 parameters
+- Individual uniqueness can be computed from the joint density via numerical integration
+  without full population enumeration
 problem_structure:
-  objects: A population of n individuals each described by d categorical or count attributes X₁,…,X_d;
-    a released random sample of size m ≪ n; the joint probability distribution p(x) over the attribute
-    space; marginal CDFs F_j; a latent Gaussian copula covariance matrix Σ.
-  unknown: Individual uniqueness ξ_x (probability that record x is unique in the full population) and
-    correctness κ_x (probability that a re-identification match is the correct person), for each record
-    x in the released sample.
-  constraints: Only a small random sample (as low as 0.1%) of the full population is observed; the full
-    joint distribution is unknown; attribute space is large and combinatorial; dependency structure must
-    be captured with at most d(d−1)/2 parameters; Σ must be symmetric positive definite.
-  objective: Minimize prediction error (MAE for population uniqueness, maximize AUC for individual uniqueness)
-    of ξ_x and κ_x estimated from the incomplete sample, validated against ground-truth full-population
-    values.
-  regime: Sampling fractions from 0.1% to 100% of populations ranging from 7,108 to 9 million individuals
-    with 2 to 47 attributes; the critical regime is small-sample (m ≪ n) where marginal estimation uncertainty
-    dominates.
-  invariants: Marginal distributions sum to one per attribute; the copula covariance matrix Σ is symmetric
-    positive definite; individual uniqueness ξ_x is bounded in [0,1]; population uniqueness equals the
-    expectation of individual uniqueness over all possible records.
+  objects: A population of n individuals each described by d categorical or count
+    attributes X₁,…,X_d; a released random sample of size m ≪ n; the joint probability
+    distribution p(x) over the attribute space; marginal CDFs F_j; a latent Gaussian
+    copula covariance matrix Σ.
+  unknown: Individual uniqueness ξ_x (probability that record x is unique in the full
+    population) and correctness κ_x (probability that a re-identification match is
+    the correct person), for each record x in the released sample.
+  constraints: Only a small random sample (as low as 0.1%) of the full population
+    is observed; the full joint distribution is unknown; attribute space is large
+    and combinatorial; dependency structure must be captured with at most d(d−1)/2
+    parameters; Σ must be symmetric positive definite.
+  objective: Minimize prediction error (MAE for population uniqueness, maximize AUC
+    for individual uniqueness) of ξ_x and κ_x estimated from the incomplete sample,
+    validated against ground-truth full-population values.
+  regime: Sampling fractions from 0.1% to 100% of populations ranging from 7,108 to
+    9 million individuals with 2 to 47 attributes; the critical regime is small-sample
+    (m ≪ n) where marginal estimation uncertainty dominates.
+  invariants: Marginal distributions sum to one per attribute; the copula covariance
+    matrix Σ is symmetric positive definite; individual uniqueness ξ_x is bounded
+    in [0,1]; population uniqueness equals the expectation of individual uniqueness
+    over all possible records.
 failed_attempts:
-- approach: Population-level uniqueness estimation (expected percentage of unique records)
+- approach: Population-level uniqueness estimation (expected percentage of unique
+    records)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Population uniqueness assigns the same score to every individual, ignoring that some
-    people are far more distinctive than others due to rare attribute combinations, making it a poor predictor
-    of whether a specific individual would be correctly re-identified.
+  why_it_failed: Population uniqueness assigns the same score to every individual,
+    ignoring that some people are far more distinctive than others due to rare attribute
+    combinations, making it a poor predictor of whether a specific individual would
+    be correctly re-identified.
   span: s:025
-- approach: Direct individual uniqueness estimation from incomplete samples without copula decomposition
+- approach: Direct individual uniqueness estimation from incomplete samples without
+    copula decomposition
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Computing the joint probability p(x) over d attributes requires modeling the full dependency
-    structure, which becomes intractable when only a small sample of the population is available and the
-    attribute space is large, exhibiting unpredictably large over- and under-estimation errors.
+  why_it_failed: Computing the joint probability p(x) over d attributes requires modeling
+    the full dependency structure, which becomes intractable when only a small sample
+    of the population is available and the attribute space is large, exhibiting unpredictably
+    large over- and under-estimation errors.
   span: s:032
 - approach: Full joint distribution modeling without marginal-copula separation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Without separating marginals from the copula, the number of parameters needed to model
-    the full joint distribution grows exponentially with the number of attributes, making estimation impossible
-    from small samples where only d(d−1)/2 dependency parameters are identifiable.
+  why_it_failed: Without separating marginals from the copula, the number of parameters
+    needed to model the full joint distribution grows exponentially with the number
+    of attributes, making estimation impossible from small samples where only d(d−1)/2
+    dependency parameters are identifiable.
   span: s:013
 operator_interface:
   requires:
-  - A d-dimensional attribute vector per record with known marginal distribution families (categorical,
-    logarithmic, or negative binomial)
-  - A sample of at least ~50 records from the target population to fit marginals and pairwise dependencies
-  - Attribute space of moderate dimensionality d so that d(d-1)/2 pairwise parameters remain estimable
-    from the sample
+  - A d-dimensional attribute vector per record with known marginal distribution families
+    (categorical, logarithmic, or negative binomial)
+  - A sample of at least ~50 records from the target population to fit marginals and
+    pairwise dependencies
+  - Attribute space of moderate dimensionality d so that d(d-1)/2 pairwise parameters
+    remain estimable from the sample
   produces:
-  - Per-record uniqueness score ξ_x ∈ [0,1] and correctness score κ_x ∈ [0,1] from a fitted generative
-    model, without requiring the full population
-  - A calibrated joint density p(x) over the full attribute space parameterized by separable marginals
-    and a copula covariance matrix
+  - Per-record uniqueness score ξ_x ∈ [0,1] and correctness score κ_x ∈ [0,1] from
+    a fitted generative model, without requiring the full population
+  - A calibrated joint density p(x) over the full attribute space parameterized by
+    separable marginals and a copula covariance matrix
   conflicts_with:
-  - Sampling fractions below ~0.1% where marginal estimation uncertainty dominates and copula parameters
-    become unreliable
-  - Dependency structures that are strongly non-Gaussian or higher-order (beyond pairwise), where the
-    Gaussian copula assumption fails to capture the true joint
+  - Sampling fractions below ~0.1% where marginal estimation uncertainty dominates
+    and copula parameters become unreliable
+  - Dependency structures that are strongly non-Gaussian or higher-order (beyond pairwise),
+    where the Gaussian copula assumption fails to capture the true joint
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a high-dimensional joint distribution into separable per-coordinate marginal
-    distributions and a low-parameter latent Gaussian copula, reducing the problem of estimating individual-level
-    uniqueness from a combinatorially intractable joint enumeration to a tractable product of marginal
-    CDFs coupled through a d(d−1)/2 correlation matrix.
+  abstract_form: 'Decompose a high-dimensional joint distribution into separable per-coordinate
+    marginal distributions and a low-parameter latent Gaussian copula, reducing the
+    problem of estimating individual-level uniqueness from a combinatorially intractable
+    joint enumeration to a tractable product of marginal CDFs coupled through a d(d−1)/2
+    correlation matrix.
 
     '
-  before_state: 'A population of n individuals described by d attributes, where only a small random sample
-    (as low as 0.1%) is observed. The joint distribution p(x) over the full attribute space is unknown,
-    and the goal is to predict whether a specific individual''s record can be re-identified. Prior methods
-    can only estimate population-level aggregate uniqueness, assigning the same score to every individual.
+  before_state: 'A population of n individuals described by d attributes, where only
+    a small random sample (as low as 0.1%) is observed. The joint distribution p(x)
+    over the full attribute space is unknown, and the goal is to predict whether a
+    specific individual''s record can be re-identified. Prior methods can only estimate
+    population-level aggregate uniqueness, assigning the same score to every individual.
 
     '
-  obstacle: 'Computing the joint probability p(x) over d attributes requires modeling the full dependency
-    structure, which is combinatorially intractable when only a small sample is available and the attribute
-    space is large. Population-level uniqueness is a poor predictor of individual risk because it ignores
-    heterogeneity in attribute distinctiveness, underestimating individual risk by 39% in Brier Score.
+  obstacle: 'Computing the joint probability p(x) over d attributes requires modeling
+    the full dependency structure, which is combinatorially intractable when only
+    a small sample is available and the attribute space is large. Population-level
+    uniqueness is a poor predictor of individual risk because it ignores heterogeneity
+    in attribute distinctiveness, underestimating individual risk by 39% in Brier
+    Score.
 
     '
-  transformation: 'Factor the joint density as a Gaussian copula C_Σ applied to marginal CDFs F_j: p(x)
-    = C_Σ(F_1(x_1), ..., F_d(x_d)). Fit each marginal independently by maximum likelihood (selecting among
-    categorical, logarithmic, negative binomial via BIC). Infer the copula covariance Σ pairwise by minimizing
-    Euclidean distance between empirical and model-based mutual information, with permutation-based small-sample
-    bias correction, then project onto the set of symmetric positive definite matrices. From the fitted
-    model, compute individual uniqueness ξ_x = (1 − p(x))^(n−1) and correctness κ_x accounting for ties.
+  transformation: 'Factor the joint density as a Gaussian copula C_Σ applied to marginal
+    CDFs F_j: p(x) = C_Σ(F_1(x_1), ..., F_d(x_d)). Fit each marginal independently
+    by maximum likelihood (selecting among categorical, logarithmic, negative binomial
+    via BIC). Infer the copula covariance Σ pairwise by minimizing Euclidean distance
+    between empirical and model-based mutual information, with permutation-based small-sample
+    bias correction, then project onto the set of symmetric positive definite matrices.
+    From the fitted model, compute individual uniqueness ξ_x = (1 − p(x))^(n−1) and
+    correctness κ_x accounting for ties.
 
     '
-  invariant_exploited: 'Sklar''s theorem guarantees that any multivariate distribution can be decomposed
-    into its marginals and a copula, so the dependency structure is fully captured by the copula alone.
-    The Gaussian copula requires only d(d−1)/2 parameters for the full dependency structure, making it
-    estimable from small samples. Mutual information is a monotone function of pairwise correlation in
-    the Gaussian case, enabling pairwise decomposition of the full covariance estimation.
+  invariant_exploited: 'Sklar''s theorem guarantees that any multivariate distribution
+    can be decomposed into its marginals and a copula, so the dependency structure
+    is fully captured by the copula alone. The Gaussian copula requires only d(d−1)/2
+    parameters for the full dependency structure, making it estimable from small samples.
+    Mutual information is a monotone function of pairwise correlation in the Gaussian
+    case, enabling pairwise decomposition of the full covariance estimation.
 
     '
-  cost_paid: 'The Gaussian copula assumption restricts dependency modeling to pairwise correlations and
-    cannot capture higher-order or strongly non-Gaussian interactions. At very small sampling fractions
-    (<0.1%), marginal estimation uncertainty dominates total error. The method requires numerical integration
-    (Gauss-Hermite quadrature) for continuous attributes and a projection step to enforce positive definiteness,
+  cost_paid: 'The Gaussian copula assumption restricts dependency modeling to pairwise
+    correlations and cannot capture higher-order or strongly non-Gaussian interactions.
+    At very small sampling fractions (<0.1%), marginal estimation uncertainty dominates
+    total error. The method requires numerical integration (Gauss-Hermite quadrature)
+    for continuous attributes and a projection step to enforce positive definiteness,
     adding computational overhead proportional to d² per record.
 
     '
   preconditions:
-  - Each attribute's marginal distribution is well-approximated by one of a known parametric family (categorical,
-    logarithmic, negative binomial)
-  - The sample size is at least ~50 records to enable stable marginal and pairwise dependency estimation
-  - Pairwise (not higher-order) dependency structure is a sufficient approximation of the true joint distribution
+  - Each attribute's marginal distribution is well-approximated by one of a known
+    parametric family (categorical, logarithmic, negative binomial)
+  - The sample size is at least ~50 records to enable stable marginal and pairwise
+    dependency estimation
+  - Pairwise (not higher-order) dependency structure is a sufficient approximation
+    of the true joint distribution
   - The population size n is known or estimable
   failure_modes:
-  - At sampling fractions below 0.1%, marginal estimation error dominates and uniqueness predictions become
-    unreliable
-  - When true inter-attribute dependencies are strongly non-Gaussian or involve higher-order interactions
-    beyond pairwise, the Gaussian copula systematically misestimates the joint density
-  - When fewer than 50 records are available, the model refuses to estimate population uniqueness at all
-  - For very high-dimensional attribute spaces (large d), the d(d−1)/2 pairwise parameters may still be
-    unestimable from the available sample
+  - At sampling fractions below 0.1%, marginal estimation error dominates and uniqueness
+    predictions become unreliable
+  - When true inter-attribute dependencies are strongly non-Gaussian or involve higher-order
+    interactions beyond pairwise, the Gaussian copula systematically misestimates
+    the joint density
+  - When fewer than 50 records are available, the model refuses to estimate population
+    uniqueness at all
+  - For very high-dimensional attribute spaces (large d), the d(d−1)/2 pairwise parameters
+    may still be unestimable from the available sample
 sources:
 - id: PMC-6650473
-  title: Estimating the success of re-identifications in incomplete datasets using generative models
+  title: Estimating the success of re-identifications in incomplete datasets using
+    generative models
   url: https://doi.org/10.1038/s41467-019-10933-3
 solves:
 - P-estimating-the-success-of-re-identifications-in-incomple
@@ -190,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

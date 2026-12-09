@@ -12,137 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: fcd7cf9d389129cde422aefca9976db04ed58dd133179adeeecad74163787f78
-one_sentence_insight: Adding hydrogen atoms and rolling a probe ball over van der Waals surfaces exposes
-  serious steric clashes invisible to refinement targets alone.
-the_trick: MolProbity first uses REDUCE to add and optimize hydrogen positions—including correcting Asn/Gln/His
-  180° flips by evaluating all-atom steric overlaps and hydrogen-bond networks—then rolls a 0.5 Å diameter
-  probe ball around van der Waals surfaces via PROBE to detect non-donor–acceptor overlaps exceeding 0.4
-  Å as serious clashes. The resulting clashscore (serious clashes per 1000 atoms) provides a sensitive,
-  refinement-independent local quality metric that can be tracked, targeted, and improved over time.
-counterfactual: Without all-atom contact analysis, the average clashscore remained essentially constant
-  through 2002 because there was no feasible way to measure or target all-atom clashes, and incorrect
-  Asn/Gln/His flips persisted or worsened despite improvements in refinement methods and Ramachandran/rotamer
-  quality.
+one_sentence_insight: Adding hydrogen atoms and rolling a probe ball over van der
+  Waals surfaces exposes serious steric clashes invisible to refinement targets alone.
+the_trick: MolProbity first uses REDUCE to add and optimize hydrogen positions—including
+  correcting Asn/Gln/His 180° flips by evaluating all-atom steric overlaps and hydrogen-bond
+  networks—then rolls a 0.5 Å diameter probe ball around van der Waals surfaces via
+  PROBE to detect non-donor–acceptor overlaps exceeding 0.4 Å as serious clashes.
+  The resulting clashscore (serious clashes per 1000 atoms) provides a sensitive,
+  refinement-independent local quality metric that can be tracked, targeted, and improved
+  over time.
+counterfactual: Without all-atom contact analysis, the average clashscore remained
+  essentially constant through 2002 because there was no feasible way to measure or
+  target all-atom clashes, and incorrect Asn/Gln/His flips persisted or worsened despite
+  improvements in refinement methods and Ramachandran/rotamer quality.
 enabling_conditions:
-- REDUCE program capable of adding and optimizing hydrogen positions including rotational optimization
-  of OH, SH, NH3 groups and His protonation within local hydrogen-bond networks
-- PROBE all-atom contact analysis using a 0.5 Å diameter probe ball rolling on van der Waals surfaces
-  with a 0.4 Å overlap threshold for serious clashes
-- Large curated reference distributions (100,000 residues from 500 quality-filtered files) for Ramachandran
-  and rotamer contours
-- Web-service architecture enabling broad community access to validation without local installation
+- REDUCE program capable of adding and optimizing hydrogen positions including rotational
+  optimization of OH, SH, NH3 groups and His protonation within local hydrogen-bond
+  networks
+- PROBE all-atom contact analysis using a 0.5 Å diameter probe ball rolling on van
+  der Waals surfaces with a 0.4 Å overlap threshold for serious clashes
+- Large curated reference distributions (100,000 residues from 500 quality-filtered
+  files) for Ramachandran and rotamer contours
+- Web-service architecture enabling broad community access to validation without local
+  installation
 problem_structure:
-  objects: Macromolecular atomic coordinate sets (proteins and nucleic acids) with associated electron-density
-    maps, hydrogen positions, and per-residue geometric descriptors (Ramachandran angles, rotamer states,
-    Cβ deviations, ribose puckers).
-  unknown: The set of local structural errors—serious steric clashes, backbone outliers, bad rotamers,
-    backward-fitted side-chain flips, and Cβ deviations—that degrade biological interpretation of a crystal
-    structure.
-  constraints: Most deposited structures lack hydrogen atoms; electron density alone cannot distinguish
-    180° flips of Asn/Gln/His side chains; global refinement targets (R free, resolution) are insensitive
-    to local model accuracy; reference distributions must be periodically updated as the PDB expands.
-  objective: Identify and quantify all local geometric and steric errors at the residue or atom level,
-    independent of refinement targets, and combine them into a single resolution-equivalent composite
-    score (MolProbity score) for ranking and tracking.
-  regime: X-ray crystal structures at resolutions from ~0.5 Å to ~3.5 Å; at ~2.5 Å or better, correcting
-    most outliers yields order-of-magnitude improvement in composite scores.
-  invariants: Van der Waals radii and probe-ball geometry are fixed physical constants; the clashscore
-    threshold (0.4 Å overlap) and probe diameter (0.5 Å) are invariant; covalent bond geometry ideals
-    and Ramachandran reference distributions are fixed once calibrated from the reference set.
+  objects: Macromolecular atomic coordinate sets (proteins and nucleic acids) with
+    associated electron-density maps, hydrogen positions, and per-residue geometric
+    descriptors (Ramachandran angles, rotamer states, Cβ deviations, ribose puckers).
+  unknown: The set of local structural errors—serious steric clashes, backbone outliers,
+    bad rotamers, backward-fitted side-chain flips, and Cβ deviations—that degrade
+    biological interpretation of a crystal structure.
+  constraints: Most deposited structures lack hydrogen atoms; electron density alone
+    cannot distinguish 180° flips of Asn/Gln/His side chains; global refinement targets
+    (R free, resolution) are insensitive to local model accuracy; reference distributions
+    must be periodically updated as the PDB expands.
+  objective: Identify and quantify all local geometric and steric errors at the residue
+    or atom level, independent of refinement targets, and combine them into a single
+    resolution-equivalent composite score (MolProbity score) for ranking and tracking.
+  regime: X-ray crystal structures at resolutions from ~0.5 Å to ~3.5 Å; at ~2.5 Å
+    or better, correcting most outliers yields order-of-magnitude improvement in composite
+    scores.
+  invariants: Van der Waals radii and probe-ball geometry are fixed physical constants;
+    the clashscore threshold (0.4 Å overlap) and probe diameter (0.5 Å) are invariant;
+    covalent bond geometry ideals and Ramachandran reference distributions are fixed
+    once calibrated from the reference set.
 failed_attempts:
-- approach: Global refinement targets (R free, resolution, r.m.s.d. from geometric ideals)
+- approach: Global refinement targets (R free, resolution, r.m.s.d. from geometric
+    ideals)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Refinement targets and global measures such as R free, resolution, and r.m.s.d. from
-    geometric ideals are inherently global and have little to do with local model accuracy, so they cannot
-    identify or target specific local errors like steric clashes or backbone misfitting.
+  why_it_failed: Refinement targets and global measures such as R free, resolution,
+    and r.m.s.d. from geometric ideals are inherently global and have little to do
+    with local model accuracy, so they cannot identify or target specific local errors
+    like steric clashes or backbone misfitting.
   span: s:031
 - approach: All-atom contact analysis on deposited coordinates without added hydrogens
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Most deposited crystal structures lack hydrogen atoms, making all-atom contact analysis
-    simply not feasible with the deposited coordinates alone, so the average clashscore remained constant
-    up to 2002.
+  why_it_failed: Most deposited crystal structures lack hydrogen atoms, making all-atom
+    contact analysis simply not feasible with the deposited coordinates alone, so
+    the average clashscore remained constant up to 2002.
   span: s:036
 - approach: Hydrogen-bond-based flip detection (WHAT IF system)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A hydrogen-bond-based system for detecting Asn/Gln/His flips existed in WHAT IF, but
-    the percentage of incorrect flips remained level or rose slightly prior to 2003, even while refinement
-    methods and Ramachandran/rotamer quality all improved, because hydrogen bonding alone was insufficient
-    to resolve the ambiguity.
+  why_it_failed: A hydrogen-bond-based system for detecting Asn/Gln/His flips existed
+    in WHAT IF, but the percentage of incorrect flips remained level or rose slightly
+    prior to 2003, even while refinement methods and Ramachandran/rotamer quality
+    all improved, because hydrogen bonding alone was insufficient to resolve the ambiguity.
   span: s:036
 operator_interface:
   requires:
-  - A coordinate representation of a multi-body system with known pairwise interaction surfaces
-  - A latent substructure (e.g., light atoms) that can be algorithmically reconstructed from the observed
-    substructure
-  - Reference distributions of geometric quality metrics from a sufficiently large, quality-filtered corpus
+  - A coordinate representation of a multi-body system with known pairwise interaction
+    surfaces
+  - A latent substructure (e.g., light atoms) that can be algorithmically reconstructed
+    from the observed substructure
+  - Reference distributions of geometric quality metrics from a sufficiently large,
+    quality-filtered corpus
   produces:
-  - A per-element and aggregate quality metric independent of the original optimization or refinement
-    targets
-  - A single composite score mapping multi-dimensional quality statistics to a resolution-equivalent scalar
-  - Flagged local outliers ranked by percentile within the relevant resolution or quality stratum
+  - A per-element and aggregate quality metric independent of the original optimization
+    or refinement targets
+  - A single composite score mapping multi-dimensional quality statistics to a resolution-equivalent
+    scalar
+  - Flagged local outliers ranked by percentile within the relevant resolution or
+    quality stratum
   conflicts_with:
-  - Systems where the latent substructure cannot be reliably reconstructed from the observed substructure
-    (reconstruction ambiguity)
+  - Systems where the latent substructure cannot be reliably reconstructed from the
+    observed substructure (reconstruction ambiguity)
   - Reference distributions that are stale or drawn from a non-representative corpus
-  - Regimes where the composite score's monotonic mapping to quality breaks down at extreme parameter
-    values
+  - Regimes where the composite score's monotonic mapping to quality breaks down at
+    extreme parameter values
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reconstruct missing latent substructure, then reduce a multi-criteria local quality
-    assessment problem to a unified interface of probe-based surface-overlap detection, reference-distribution
-    percentile ranking, and a composite scalar score that maps heterogeneous quality metrics onto a single
-    resolution-equivalent axis.
+  abstract_form: 'Reconstruct missing latent substructure, then reduce a multi-criteria
+    local quality assessment problem to a unified interface of probe-based surface-overlap
+    detection, reference-distribution percentile ranking, and a composite scalar score
+    that maps heterogeneous quality metrics onto a single resolution-equivalent axis.
 
     '
-  before_state: 'A multi-body system described by observed coordinates only, with a latent substructure
-    absent from the representation; global aggregate quality measures (e.g., fit-to-data residuals, global
-    RMSD) exist but are insensitive to local errors; no feasible method exists to detect or even measure
-    serious local steric or geometric conflicts.
+  before_state: 'A multi-body system described by observed coordinates only, with
+    a latent substructure absent from the representation; global aggregate quality
+    measures (e.g., fit-to-data residuals, global RMSD) exist but are insensitive
+    to local errors; no feasible method exists to detect or even measure serious local
+    steric or geometric conflicts.
 
     '
-  obstacle: 'Global quality measures are inherently insensitive to local errors, and the latent substructure
-    needed for all-pairs local contact analysis is missing from the representation, making local diagnosis
-    impossible and preventing any refinement-independent quality metric from being defined or targeted.
+  obstacle: 'Global quality measures are inherently insensitive to local errors, and
+    the latent substructure needed for all-pairs local contact analysis is missing
+    from the representation, making local diagnosis impossible and preventing any
+    refinement-independent quality metric from being defined or targeted.
 
     '
-  transformation: '(1) Algorithmically reconstruct the latent substructure from the observed substructure
-    using local interaction optimization. (2) Apply a fixed-diameter probe ball rolling on pairwise interaction
-    surfaces to detect overlaps exceeding a threshold, producing a normalized local conflict count. (3)
-    Evaluate each element''s geometric parameters against multi-dimensional reference distributions from
-    a quality-filtered corpus, flagging percentile outliers. (4) Combine heterogeneous quality metrics
-    into a single composite scalar via log-weighted aggregation, mapping to a resolution-equivalent quality
-    axis.
+  transformation: '(1) Algorithmically reconstruct the latent substructure from the
+    observed substructure using local interaction optimization. (2) Apply a fixed-diameter
+    probe ball rolling on pairwise interaction surfaces to detect overlaps exceeding
+    a threshold, producing a normalized local conflict count. (3) Evaluate each element''s
+    geometric parameters against multi-dimensional reference distributions from a
+    quality-filtered corpus, flagging percentile outliers. (4) Combine heterogeneous
+    quality metrics into a single composite scalar via log-weighted aggregation, mapping
+    to a resolution-equivalent quality axis.
 
     '
-  invariant_exploited: 'The probe-ball overlap threshold is invariant to global scale and refinement targets—it
-    measures only pairwise surface geometry—so it provides a resolution-independent, refinement-independent
-    local quality signal that cannot be gamed by optimizing global fit metrics.
+  invariant_exploited: 'The probe-ball overlap threshold is invariant to global scale
+    and refinement targets—it measures only pairwise surface geometry—so it provides
+    a resolution-independent, refinement-independent local quality signal that cannot
+    be gamed by optimizing global fit metrics.
 
     '
-  cost_paid: 'Computational cost of reconstructing the latent substructure and performing all-pairs probe-ball
-    contact analysis (O(N²) pairwise checks with spatial pruning); dependence on reference distributions
-    that require periodic updating as the corpus expands; the composite score''s monotonic mapping to
-    quality distorts at extreme parameter values, requiring resolution-specific fallback percentiles.
+  cost_paid: 'Computational cost of reconstructing the latent substructure and performing
+    all-pairs probe-ball contact analysis (O(N²) pairwise checks with spatial pruning);
+    dependence on reference distributions that require periodic updating as the corpus
+    expands; the composite score''s monotonic mapping to quality distorts at extreme
+    parameter values, requiring resolution-specific fallback percentiles.
 
     '
   preconditions:
-  - The latent substructure must be deterministically or stochastically reconstructable from the observed
-    substructure with acceptable accuracy
-  - A sufficiently large, quality-filtered reference corpus must exist to define percentile contours for
-    each geometric quality metric
-  - The system must decompose into discrete elements whose pairwise interaction surfaces are well-defined
+  - The latent substructure must be deterministically or stochastically reconstructable
+    from the observed substructure with acceptable accuracy
+  - A sufficiently large, quality-filtered reference corpus must exist to define percentile
+    contours for each geometric quality metric
+  - The system must decompose into discrete elements whose pairwise interaction surfaces
+    are well-defined
   failure_modes:
-  - If the latent substructure reconstruction is ambiguous (multiple equally valid configurations), the
-    reconstructed contacts and hence the quality metric become unreliable
-  - If the reference corpus is too small or biased, percentile rankings are miscalibrated and outlier
-    flags are noisy
-  - The composite scalar score loses monotonicity with true quality at extreme parameter values, requiring
-    resolution-specific or regime-specific fallback metrics
-  - The operator diagnoses but does not automatically correct most flagged errors, requiring a separate
-    correction pipeline for actionable improvement
+  - If the latent substructure reconstruction is ambiguous (multiple equally valid
+    configurations), the reconstructed contacts and hence the quality metric become
+    unreliable
+  - If the reference corpus is too small or biased, percentile rankings are miscalibrated
+    and outlier flags are noisy
+  - The composite scalar score loses monotonicity with true quality at extreme parameter
+    values, requiring resolution-specific or regime-specific fallback metrics
+  - The operator diagnoses but does not automatically correct most flagged errors,
+    requiring a separate correction pipeline for actionable improvement
 sources:
 - id: PMC-2803126
   title: 'MolProbity: all-atom structure validation for macromolecular crystallography'
@@ -188,6 +208,7 @@ provenance:
     exec_on: eng-08
     box: BoxC
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

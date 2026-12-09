@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-8106971
 kind: solved_problem
-title: Automatic detection of coronavirus disease (COVID-19) using X-ray images and deep convolutional
-  neural networks
+title: Automatic detection of coronavirus disease (COVID-19) using X-ray images and
+  deep convolutional neural networks
 year: 2021
 streams:
 - medicine
@@ -13,129 +13,146 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 86effce1dc38c3c3365c5c89ac62a70fc49d0c3500ea866045e910508436a29a
-one_sentence_insight: Pre-trained deep CNNs fine-tuned via transfer learning can automatically classify
-  chest X-rays into four diagnostic classes with high accuracy, offering rapid triage when test kits are
-  scarce.
-the_trick: The authors load CNN architectures (ResNet50, InceptionV3, etc.) whose convolutional layers
-  were already trained on over 14 million ImageNet images, then fine-tune only the final fully connected
-  layers on the small medical dataset. This transfer-learning strategy lets the network reuse robust low-level
-  and mid-level visual features—edges, textures, shapes—learned from general imagery, so it needs far
-  fewer medical examples to learn disease-specific discriminative patterns.
-counterfactual: Without transfer learning, training a 50-layer ResNet from scratch on only 341 SARS-CoV-2
-  X-ray images would cause severe overfitting, because the model has millions of parameters but nowhere
-  near enough data to learn meaningful feature hierarchies. The network would memorize noise in the training
-  set and fail to generalize to new patients.
+one_sentence_insight: Pre-trained deep CNNs fine-tuned via transfer learning can automatically
+  classify chest X-rays into four diagnostic classes with high accuracy, offering
+  rapid triage when test kits are scarce.
+the_trick: The authors load CNN architectures (ResNet50, InceptionV3, etc.) whose
+  convolutional layers were already trained on over 14 million ImageNet images, then
+  fine-tune only the final fully connected layers on the small medical dataset. This
+  transfer-learning strategy lets the network reuse robust low-level and mid-level
+  visual features—edges, textures, shapes—learned from general imagery, so it needs
+  far fewer medical examples to learn disease-specific discriminative patterns.
+counterfactual: Without transfer learning, training a 50-layer ResNet from scratch
+  on only 341 SARS-CoV-2 X-ray images would cause severe overfitting, because the
+  model has millions of parameters but nowhere near enough data to learn meaningful
+  feature hierarchies. The network would memorize noise in the training set and fail
+  to generalize to new patients.
 enabling_conditions:
-- Availability of large pre-trained models (ImageNet-pretrained ResNet50, ResNet101, ResNet152, InceptionV3,
-  Inception-ResNetV2) whose learned features transfer to medical imaging.
-- A sufficiently large and diverse chest X-ray dataset spanning four classes (341 SARS-CoV-2, 2800 normal,
-  2772 bacterial pneumonia, 1493 viral pneumonia) to fine-tune and evaluate.
-- Data augmentation (scaling, shearing, zooming) to artificially expand the small SARS-CoV-2 subset and
-  reduce overfitting during fine-tuning.
+- Availability of large pre-trained models (ImageNet-pretrained ResNet50, ResNet101,
+  ResNet152, InceptionV3, Inception-ResNetV2) whose learned features transfer to medical
+  imaging.
+- A sufficiently large and diverse chest X-ray dataset spanning four classes (341
+  SARS-CoV-2, 2800 normal, 2772 bacterial pneumonia, 1493 viral pneumonia) to fine-tune
+  and evaluate.
+- Data augmentation (scaling, shearing, zooming) to artificially expand the small
+  SARS-CoV-2 subset and reduce overfitting during fine-tuning.
 - 5-fold cross-validation to obtain robust performance estimates despite limited data.
 problem_structure:
-  objects: Chest X-ray images (2D grayscale tensors resized to 224×224 pixels) and pre-trained deep convolutional
-    neural network architectures with millions of learnable parameters.
-  unknown: A mapping from each input X-ray image to one of four diagnostic labels (normal, SARS-CoV-2
-    pneumonia, bacterial pneumonia, viral pneumonia), or equivalently a probability distribution over
-    these classes.
-  constraints: The SARS-CoV-2 training subset is extremely small (341 cases) relative to the other classes,
-    creating a severe data-scarcity constraint. X-ray images are less sensitive than CT scans, limiting
-    the discriminative signal available. Labels require expert radiologist annotation, which is expensive
-    and time-consuming.
-  objective: Maximize classification accuracy (and related metrics like recall and F1) in distinguishing
-    SARS-CoV-2 pneumonia from normal, bacterial, and viral pneumonia across binary sub-tasks.
-  regime: Small-sample medical imaging regime where the number of labeled disease cases (hundreds) is
-    orders of magnitude below the millions of images typically needed to train deep networks from scratch.
-  invariants: The low-level visual features (edges, textures, spatial hierarchies) learned by convolutional
-    layers on natural images are largely transferable to medical X-ray images, since both share fundamental
-    structural patterns.
+  objects: Chest X-ray images (2D grayscale tensors resized to 224×224 pixels) and
+    pre-trained deep convolutional neural network architectures with millions of learnable
+    parameters.
+  unknown: A mapping from each input X-ray image to one of four diagnostic labels
+    (normal, SARS-CoV-2 pneumonia, bacterial pneumonia, viral pneumonia), or equivalently
+    a probability distribution over these classes.
+  constraints: The SARS-CoV-2 training subset is extremely small (341 cases) relative
+    to the other classes, creating a severe data-scarcity constraint. X-ray images
+    are less sensitive than CT scans, limiting the discriminative signal available.
+    Labels require expert radiologist annotation, which is expensive and time-consuming.
+  objective: Maximize classification accuracy (and related metrics like recall and
+    F1) in distinguishing SARS-CoV-2 pneumonia from normal, bacterial, and viral pneumonia
+    across binary sub-tasks.
+  regime: Small-sample medical imaging regime where the number of labeled disease
+    cases (hundreds) is orders of magnitude below the millions of images typically
+    needed to train deep networks from scratch.
+  invariants: The low-level visual features (edges, textures, spatial hierarchies)
+    learned by convolutional layers on natural images are largely transferable to
+    medical X-ray images, since both share fundamental structural patterns.
 failed_attempts:
 - approach: Training deep CNNs from scratch on the limited SARS-CoV-2 X-ray dataset
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Deep CNNs require millions of parameters and vast datasets to learn robust feature representations;
-    with only 341 SARS-CoV-2 images, training from scratch leads to severe overfitting and poor generalization
-    because the model cannot learn meaningful feature hierarchies from such limited data.
+  why_it_failed: Deep CNNs require millions of parameters and vast datasets to learn
+    robust feature representations; with only 341 SARS-CoV-2 images, training from
+    scratch leads to severe overfitting and poor generalization because the model
+    cannot learn meaningful feature hierarchies from such limited data.
   span: s:022
 - approach: Manual feature extraction by domain experts for CAD diagnosis
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Hand-crafting discriminative features from chest X-rays is error-prone and time-consuming,
-    and the space of possible features is too large to explore exhaustively, making manual approaches
-    impractical for robust automated diagnosis.
+  why_it_failed: Hand-crafting discriminative features from chest X-rays is error-prone
+    and time-consuming, and the space of possible features is too large to explore
+    exhaustively, making manual approaches impractical for robust automated diagnosis.
   span: s:009
-- approach: Binary classification on very small datasets (e.g., 50 SARS-CoV-2 vs. 50 normal cases)
+- approach: Binary classification on very small datasets (e.g., 50 SARS-CoV-2 vs.
+    50 normal cases)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The authors' own earlier March 2020 study used only 50 SARS-CoV-2 and 50 normal cases,
-    which is too small to establish robust discriminative boundaries and cannot distinguish SARS-CoV-2
-    from other pneumonia types that share overlapping radiographic features.
+  why_it_failed: The authors' own earlier March 2020 study used only 50 SARS-CoV-2
+    and 50 normal cases, which is too small to establish robust discriminative boundaries
+    and cannot distinguish SARS-CoV-2 from other pneumonia types that share overlapping
+    radiographic features.
   span: s:013
 operator_interface:
   requires:
-  - A large-scale pre-trained feature extractor whose learned representations are domain-general enough
-    to transfer to a small target dataset
-  - Target dataset of sufficient (though small) labeled examples to fine-tune the final classification
-    layers without severe overfitting
-  - Input images resized to the fixed spatial resolution expected by the pre-trained backbone
+  - A large-scale pre-trained feature extractor whose learned representations are
+    domain-general enough to transfer to a small target dataset
+  - Target dataset of sufficient (though small) labeled examples to fine-tune the
+    final classification layers without severe overfitting
+  - Input images resized to the fixed spatial resolution expected by the pre-trained
+    backbone
   produces:
-  - A multi-class probabilistic classifier outputting softmax-normalized class posteriors over the target
-    domain
+  - A multi-class probabilistic classifier outputting softmax-normalized class posteriors
+    over the target domain
   - Automated feature extraction eliminating hand-crafted feature engineering
   conflicts_with:
-  - Target domain so distributionally distant from the pre-training domain that transferred features are
-    uninformative
-  - Target dataset so small (tens of examples) that even fine-tuned deep networks overfit despite transfer
+  - Target domain so distributionally distant from the pre-training domain that transferred
+    features are uninformative
+  - Target dataset so small (tens of examples) that even fine-tuned deep networks
+    overfit despite transfer
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A model pre-trained on a large-scale source task is adapted to a small-target task by
-    retaining its learned feature extractor and replacing only the final task-specific prediction head,
-    thereby reducing the small-data problem to a fine-tuning problem on a rich pre-existing representation.
+  abstract_form: 'A model pre-trained on a large-scale source task is adapted to a
+    small-target task by retaining its learned feature extractor and replacing only
+    the final task-specific prediction head, thereby reducing the small-data problem
+    to a fine-tuning problem on a rich pre-existing representation.
 
     '
-  before_state: 'A deep neural network with a feature extractor pre-trained on a massive source dataset
-    (millions of examples) and a task-specific prediction head; a small target dataset with insufficient
-    examples to train a comparable network from scratch.
+  before_state: 'A deep neural network with a feature extractor pre-trained on a massive
+    source dataset (millions of examples) and a task-specific prediction head; a small
+    target dataset with insufficient examples to train a comparable network from scratch.
 
     '
-  obstacle: 'Training a deep network from scratch on a small target dataset leads to severe overfitting
-    because the parameter count vastly exceeds the available labeled examples, and manual feature engineering
-    is error-prone and domain-expert-dependent.
+  obstacle: 'Training a deep network from scratch on a small target dataset leads
+    to severe overfitting because the parameter count vastly exceeds the available
+    labeled examples, and manual feature engineering is error-prone and domain-expert-dependent.
 
     '
-  transformation: 'Load pre-trained weights into the feature extractor, replace the final fully-connected
-    classification layers with new layers matching the target task''s class count, and fine-tune the entire
-    network end-to-end on the small target dataset with data augmentation and cross-validation.
+  transformation: 'Load pre-trained weights into the feature extractor, replace the
+    final fully-connected classification layers with new layers matching the target
+    task''s class count, and fine-tune the entire network end-to-end on the small
+    target dataset with data augmentation and cross-validation.
 
     '
-  invariant_exploited: 'Hierarchical feature representations learned on large-scale diverse data contain
-    low-level and mid-level visual primitives (edges, textures, shapes) that are domain-general and transferable;
-    only the top-level semantic mapping is task-specific.
+  invariant_exploited: 'Hierarchical feature representations learned on large-scale
+    diverse data contain low-level and mid-level visual primitives (edges, textures,
+    shapes) that are domain-general and transferable; only the top-level semantic
+    mapping is task-specific.
 
     '
-  cost_paid: 'Risk of negative transfer when source and target domains are distributionally distant; fine-tuning
-    compute cost proportional to full-network backpropagation; residual dependence on the quality and
-    breadth of the pre-training corpus; the pre-trained backbone''s inductive biases are inherited and
-    may not suit the target domain.
+  cost_paid: 'Risk of negative transfer when source and target domains are distributionally
+    distant; fine-tuning compute cost proportional to full-network backpropagation;
+    residual dependence on the quality and breadth of the pre-training corpus; the
+    pre-trained backbone''s inductive biases are inherited and may not suit the target
+    domain.
 
     '
   preconditions:
   - A pre-trained model exists on a sufficiently large and diverse source dataset
-  - The target dataset, though small, contains enough labeled examples to fine-tune the prediction head
-    (not train from scratch)
-  - Input representations can be normalized to the fixed resolution expected by the pre-trained architecture
+  - The target dataset, though small, contains enough labeled examples to fine-tune
+    the prediction head (not train from scratch)
+  - Input representations can be normalized to the fixed resolution expected by the
+    pre-trained architecture
   failure_modes:
-  - Severe domain shift between source pre-training data and target data renders transferred features
-    uninformative or misleading
-  - Target dataset too small (e.g., fewer than ~50 examples per class) causing the fine-tuned model to
-    overfit despite transfer
-  - Pre-trained backbone architecture mismatched to target input modality (e.g., natural-image CNN applied
-    to non-visual signals)
+  - Severe domain shift between source pre-training data and target data renders transferred
+    features uninformative or misleading
+  - Target dataset too small (e.g., fewer than ~50 examples per class) causing the
+    fine-tuned model to overfit despite transfer
+  - Pre-trained backbone architecture mismatched to target input modality (e.g., natural-image
+    CNN applied to non-visual signals)
 sources:
 - id: PMC-8106971
-  title: Automatic detection of coronavirus disease (COVID-19) using X-ray images and deep convolutional
-    neural networks
+  title: Automatic detection of coronavirus disease (COVID-19) using X-ray images
+    and deep convolutional neural networks
   url: https://doi.org/10.1007/s10044-021-00984-y
 solves:
 - P-automatic-detection-of-coronavirus-disease-covid-19-usin
@@ -180,6 +197,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

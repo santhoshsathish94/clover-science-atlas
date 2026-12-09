@@ -12,123 +12,140 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e793c96a56ff7e595a804d6ade52629c540e705f335753b249f92f0eee8f0920
-one_sentence_insight: Deep ResNets are linearly growing ensembles whose effective depth is far smaller
-  than nominal depth, so most layers are never fully end-to-end trained.
-the_trick: Remove residual units beyond the effective depth (roughly seventeen units) so every remaining
-  layer is fully end-to-end trained, then compensate for lost capacity by widening convolution stages.
-  This shallow-wide design ensures all sub-networks in the ensemble receive meaningful gradients and contribute
-  fully trained features.
-counterfactual: Without this insight, stacking layers past the effective depth yields sub-networks that
-  are not fully end-to-end trained, wasting parameters and memory while producing worse features that
-  cannot even fit on mainstream 12 GB GPUs for fine-tuning tasks like semantic segmentation.
+one_sentence_insight: Deep ResNets are linearly growing ensembles whose effective
+  depth is far smaller than nominal depth, so most layers are never fully end-to-end
+  trained.
+the_trick: Remove residual units beyond the effective depth (roughly seventeen units)
+  so every remaining layer is fully end-to-end trained, then compensate for lost capacity
+  by widening convolution stages. This shallow-wide design ensures all sub-networks
+  in the ensemble receive meaningful gradients and contribute fully trained features.
+counterfactual: Without this insight, stacking layers past the effective depth yields
+  sub-networks that are not fully end-to-end trained, wasting parameters and memory
+  while producing worse features that cannot even fit on mainstream 12 GB GPUs for
+  fine-tuning tasks like semantic segmentation.
 enabling_conditions:
-- Residual connections provide identity shortcut paths that allow backward gradients to bypass non-linear
-  blocks, making effective depth measurable.
-- Non-linearity of residual mappings f_i prevents exponential sub-network decomposition, limiting the
-  ensemble to linear growth.
-- Weight sharing across sub-networks at different effective depths acts as inherent regularization, allowing
-  wider models to train without extra regularization.
+- Residual connections provide identity shortcut paths that allow backward gradients
+  to bypass non-linear blocks, making effective depth measurable.
+- Non-linearity of residual mappings f_i prevents exponential sub-network decomposition,
+  limiting the ensemble to linear growth.
+- Weight sharing across sub-networks at different effective depths acts as inherent
+  regularization, allowing wider models to train without extra regularization.
 problem_structure:
-  objects: Residual networks composed of stacked residual units, each containing non-linear mappings f_i
-    connected via additive identity shortcuts; sub-networks formed by different effective-depth paths
-    through the network.
-  unknown: The true effective depth l of a deep ResNet (how many residual units backward gradients actually
-    traverse) and the optimal width-depth configuration that maximizes fully end-to-end trained capacity.
-  constraints: Each residual block f_i is non-linear, so f(a+b) ≠ f(a)+f(b), preventing exponential sub-network
-    decomposition. Gradients vanish exponentially with path length, bounding effective depth far below
-    nominal depth. GPU memory limits total trainable parameters.
-  objective: Maximize feature quality (measured by classification accuracy and downstream segmentation
-    IoU) per unit of GPU memory by finding the shallowest architecture where all layers are fully end-to-end
-    trained.
-  regime: Deep supervised visual recognition on large-scale datasets (ImageNet, PASCAL VOC, Cityscapes)
-    under practical GPU memory constraints (12 GB).
-  invariants: The identity shortcut paths in residual connections guarantee a minimum gradient flow regardless
-    of depth. The number of residual units at each effective depth is fixed by the network topology, making
-    the linear ensemble growth an invariant property of the architecture.
+  objects: Residual networks composed of stacked residual units, each containing non-linear
+    mappings f_i connected via additive identity shortcuts; sub-networks formed by
+    different effective-depth paths through the network.
+  unknown: The true effective depth l of a deep ResNet (how many residual units backward
+    gradients actually traverse) and the optimal width-depth configuration that maximizes
+    fully end-to-end trained capacity.
+  constraints: Each residual block f_i is non-linear, so f(a+b) ≠ f(a)+f(b), preventing
+    exponential sub-network decomposition. Gradients vanish exponentially with path
+    length, bounding effective depth far below nominal depth. GPU memory limits total
+    trainable parameters.
+  objective: Maximize feature quality (measured by classification accuracy and downstream
+    segmentation IoU) per unit of GPU memory by finding the shallowest architecture
+    where all layers are fully end-to-end trained.
+  regime: Deep supervised visual recognition on large-scale datasets (ImageNet, PASCAL
+    VOC, Cityscapes) under practical GPU memory constraints (12 GB).
+  invariants: The identity shortcut paths in residual connections guarantee a minimum
+    gradient flow regardless of depth. The number of residual units at each effective
+    depth is fixed by the network topology, making the linear ensemble growth an invariant
+    property of the architecture.
 failed_attempts:
-- approach: Stacking ever-deeper ResNets (up to 1,202 layers on CIFAR-10, 200-layer ResNets on ImageNet)
-    to improve performance through depth alone.
+- approach: Stacking ever-deeper ResNets (up to 1,202 layers on CIFAR-10, 200-layer
+    ResNets on ImageNet) to improve performance through depth alone.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Marginal gains diminish with each additional layer while memory and training costs grow,
-    and layers beyond the effective depth are not fully end-to-end trained, wasting parameters without
-    contributing fully trained features.
+  why_it_failed: Marginal gains diminish with each additional layer while memory and
+    training costs grow, and layers beyond the effective depth are not fully end-to-end
+    trained, wasting parameters without contributing fully trained features.
   span: s:003
-- approach: Treating deep ResNets as exponential ensembles of shallow sub-networks (following Veit et
-    al.'s interpretation).
+- approach: Treating deep ResNets as exponential ensembles of shallow sub-networks
+    (following Veit et al.'s interpretation).
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Because residual blocks contain non-linear mappings f_i(·), the forward pass cannot be
-    decomposed into independent sub-networks since f₂(a+b) ≠ f₂(a)+f₂(b), so the ensemble grows only linearly,
-    not exponentially, invalidating the exponential ensemble assumption.
+  why_it_failed: Because residual blocks contain non-linear mappings f_i(·), the forward
+    pass cannot be decomposed into independent sub-networks since f₂(a+b) ≠ f₂(a)+f₂(b),
+    so the ensemble grows only linearly, not exponentially, invalidating the exponential
+    ensemble assumption.
   span: s:005
-- approach: Relying on very deep ResNets (e.g., 110-layer) for downstream fine-tuning tasks like semantic
-    segmentation.
+- approach: Relying on very deep ResNets (e.g., 110-layer) for downstream fine-tuning
+    tasks like semantic segmentation.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Layers beyond the effective depth act as shallow sub-networks on top of preprocessed
-    representations rather than being fully end-to-end trained, producing features that underperform shallower
-    but fully trained architectures on dense prediction tasks.
+  why_it_failed: Layers beyond the effective depth act as shallow sub-networks on
+    top of preprocessed representations rather than being fully end-to-end trained,
+    producing features that underperform shallower but fully trained architectures
+    on dense prediction tasks.
   span: s:018
 operator_interface:
   requires:
-  - A composite architecture whose forward pass is a chain of residual (identity-plus-nonlinear) blocks
-  - A measurable or estimable effective depth l (the number of blocks through which backward gradients
-    propagate with non-negligible magnitude)
-  - A width parameter (channels or hidden dimension) that can be increased independently of depth
+  - A composite architecture whose forward pass is a chain of residual (identity-plus-nonlinear)
+    blocks
+  - A measurable or estimable effective depth l (the number of blocks through which
+    backward gradients propagate with non-negligible magnitude)
+  - A width parameter (channels or hidden dimension) that can be increased independently
+    of depth
   produces:
-  - A composite architecture where every block is fully end-to-end trained (effective depth equals nominal
-    depth)
-  - Increased model capacity via width scaling while keeping all parameters under active gradient flow
+  - A composite architecture where every block is fully end-to-end trained (effective
+    depth equals nominal depth)
+  - Increased model capacity via width scaling while keeping all parameters under
+    active gradient flow
   conflicts_with:
-  - Tasks where nominal depth below effective depth is required (too-shallow architectures lose feature
-    hierarchy)
-  - Regimes where width scaling is bottlenecked by memory or where wider layers overfit without sufficient
-    regularization
+  - Tasks where nominal depth below effective depth is required (too-shallow architectures
+    lose feature hierarchy)
+  - Regimes where width scaling is bottlenecked by memory or where wider layers overfit
+    without sufficient regularization
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Truncate a residual composite chain at its effective depth l (where backward gradients
-    remain non-negligible) and compensate by widening each retained block, ensuring all parameters receive
-    full end-to-end gradient signal.
+  abstract_form: 'Truncate a residual composite chain at its effective depth l (where
+    backward gradients remain non-negligible) and compensate by widening each retained
+    block, ensuring all parameters receive full end-to-end gradient signal.
 
     '
-  before_state: 'A composite architecture with nominal depth d >> effective depth l, where blocks beyond
-    position l are coupled through non-linear mappings and receive only identity-path gradients, rendering
-    them shallow sub-networks that are not fully end-to-end trained.
+  before_state: 'A composite architecture with nominal depth d >> effective depth
+    l, where blocks beyond position l are coupled through non-linear mappings and
+    receive only identity-path gradients, rendering them shallow sub-networks that
+    are not fully end-to-end trained.
 
     '
-  obstacle: 'In a residual chain y_i = y_{i-1} + f_i(y_{i-1}), backward gradients decay exponentially
-    with path length, so the effective depth l is far smaller than nominal depth d; blocks beyond l contribute
-    parameters and memory cost without being fully trained, capping feature quality.
+  obstacle: 'In a residual chain y_i = y_{i-1} + f_i(y_{i-1}), backward gradients
+    decay exponentially with path length, so the effective depth l is far smaller
+    than nominal depth d; blocks beyond l contribute parameters and memory cost without
+    being fully trained, capping feature quality.
 
     '
-  transformation: '(1) Trace backward gradients through the residual chain to identify effective depth
-    l where gradient magnitude from deeper blocks becomes negligible. (2) Set nominal depth equal to l
-    so every block is fully end-to-end trained. (3) Increase per-block width (channel count) to recover
-    model capacity lost by reducing depth.
+  transformation: '(1) Trace backward gradients through the residual chain to identify
+    effective depth l where gradient magnitude from deeper blocks becomes negligible.
+    (2) Set nominal depth equal to l so every block is fully end-to-end trained. (3)
+    Increase per-block width (channel count) to recover model capacity lost by reducing
+    depth.
 
     '
-  invariant_exploited: 'The additive identity path in residual blocks guarantees a gradient highway from
-    output to input; however, non-linearity f_i(a+b) ≠ f_i(a) + f_i(b) means the ensemble of sub-networks
-    grows linearly, not exponentially, with depth—so only l blocks can be jointly optimized end-to-end.
+  invariant_exploited: 'The additive identity path in residual blocks guarantees a
+    gradient highway from output to input; however, non-linearity f_i(a+b) ≠ f_i(a)
+    + f_i(b) means the ensemble of sub-networks grows linearly, not exponentially,
+    with depth—so only l blocks can be jointly optimized end-to-end.
 
     '
-  cost_paid: 'Wider layers increase per-layer memory and are more prone to overfitting, requiring careful
-    regularization (e.g., dropout on very wide stages); total parameter count may remain similar to the
-    deep model but is redistributed from depth to width.
+  cost_paid: 'Wider layers increase per-layer memory and are more prone to overfitting,
+    requiring careful regularization (e.g., dropout on very wide stages); total parameter
+    count may remain similar to the deep model but is redistributed from depth to
+    width.
 
     '
   preconditions:
-  - The architecture must use residual (identity-plus-nonlinear) connections so that gradient flow can
-    be analytically traced
+  - The architecture must use residual (identity-plus-nonlinear) connections so that
+    gradient flow can be analytically traced
   - The effective depth l must be estimable (via gradient magnitude profiling or ablation)
-  - The task must benefit from wider feature representations (i.e., width is a viable capacity axis)
+  - The task must benefit from wider feature representations (i.e., width is a viable
+    capacity axis)
   failure_modes:
-  - If nominal depth is set below effective depth (too shallow), feature hierarchy is insufficient and
-    downstream task performance degrades
-  - If width is increased without adequate regularization, overfitting negates the capacity gain
-  - Classification accuracy alone may not predict transfer-task (e.g., dense prediction) performance;
-    a model matching on classification can underperform on segmentation
+  - If nominal depth is set below effective depth (too shallow), feature hierarchy
+    is insufficient and downstream task performance degrades
+  - If width is increased without adequate regularization, overfitting negates the
+    capacity gain
+  - Classification accuracy alone may not predict transfer-task (e.g., dense prediction)
+    performance; a model matching on classification can underperform on segmentation
 sources:
 - id: ARXIV-1611.10080
   title: 'Wider or Deeper: Revisiting the ResNet Model for Visual Recognition'
@@ -171,6 +188,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

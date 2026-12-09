@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4401634
 kind: solved_problem
-title: Radiation and dual checkpoint blockade activate non-redundant immune mechanisms in cancer
+title: Radiation and dual checkpoint blockade activate non-redundant immune mechanisms
+  in cancer
 year: 2015
 streams:
 - medicine
@@ -12,148 +13,179 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a55d19837f5ad109ec221e390f5f880375ee3c7cae9e8a23563e3ba94748118e
-one_sentence_insight: Optimal anti-tumor immunity requires three non-redundant arms—radiation, anti-CTLA4,
-  and anti-PD-L1—because each addresses a distinct resistance mechanism the others cannot compensate for.
-the_trick: The authors derived resistant tumor lines from mice that relapsed after radiation plus anti-CTLA4,
-  then used transcriptomic profiling to discover that PD-L1 upregulation on melanoma cells was the dominant
-  resistance driver, ranking among the top 0.2% of genes in the resistance signature. Adding anti-PD-L1/PD-1
-  blockade to the existing dual therapy reinvigorated exhausted PD-1+Eomes+ CD8 T cells back to functional
-  effector states, restoring complete response rates to levels matching triple therapy.
-counterfactual: Without radiation, dual checkpoint blockade alone produced markedly inferior complete
-  response rates, demonstrating that radiation's contribution to TCR repertoire diversification is not
-  substitutable by either antibody alone. Without anti-PD-L1, tumors that initially responded to radiation
-  plus anti-CTLA4 upregulated PD-L1 and drove T cells into a severely exhausted state that neither prior
-  therapy could reverse.
+one_sentence_insight: Optimal anti-tumor immunity requires three non-redundant arms—radiation,
+  anti-CTLA4, and anti-PD-L1—because each addresses a distinct resistance mechanism
+  the others cannot compensate for.
+the_trick: The authors derived resistant tumor lines from mice that relapsed after
+  radiation plus anti-CTLA4, then used transcriptomic profiling to discover that PD-L1
+  upregulation on melanoma cells was the dominant resistance driver, ranking among
+  the top 0.2% of genes in the resistance signature. Adding anti-PD-L1/PD-1 blockade
+  to the existing dual therapy reinvigorated exhausted PD-1+Eomes+ CD8 T cells back
+  to functional effector states, restoring complete response rates to levels matching
+  triple therapy.
+counterfactual: Without radiation, dual checkpoint blockade alone produced markedly
+  inferior complete response rates, demonstrating that radiation's contribution to
+  TCR repertoire diversification is not substitutable by either antibody alone. Without
+  anti-PD-L1, tumors that initially responded to radiation plus anti-CTLA4 upregulated
+  PD-L1 and drove T cells into a severely exhausted state that neither prior therapy
+  could reverse.
 enabling_conditions:
-- Radiation must diversify the TCR repertoire of intratumoral T cells to generate new specificities that
-  antibodies alone cannot produce.
-- Anti-CTLA4 must deplete regulatory T cells to raise the CD8/Treg ratio and permit peripheral T cell
-  clonal expansion.
-- Anti-PD-L1/PD-1 must reinvigorate exhausted PD-1+Eomes+ CD8 T cells into Ki67+GzmB+ effector cells.
-- PD-L1 upregulation on tumor cells must be confirmed as a causal resistance factor (validated by CRISPR
-  knockout).
-- The three mechanisms must be non-redundant, each addressing a bottleneck the others leave open.
+- Radiation must diversify the TCR repertoire of intratumoral T cells to generate
+  new specificities that antibodies alone cannot produce.
+- Anti-CTLA4 must deplete regulatory T cells to raise the CD8/Treg ratio and permit
+  peripheral T cell clonal expansion.
+- Anti-PD-L1/PD-1 must reinvigorate exhausted PD-1+Eomes+ CD8 T cells into Ki67+GzmB+
+  effector cells.
+- PD-L1 upregulation on tumor cells must be confirmed as a causal resistance factor
+  (validated by CRISPR knockout).
+- The three mechanisms must be non-redundant, each addressing a bottleneck the others
+  leave open.
 problem_structure:
-  objects: CD8 T cells, regulatory T cells, melanoma cells expressing PD-L1, TCR clonotypes, and the tumor
-    microenvironment containing exhausted versus reinvigorated immune populations.
-  unknown: The minimal combination of immunotherapeutic interventions that achieves durable complete response
-    by simultaneously addressing all distinct resistance mechanisms (TCR repertoire limitation, Treg suppression,
-    and PD-L1-driven T cell exhaustion).
-  constraints: 'Each therapy addresses a mechanistically distinct bottleneck: radiation diversifies TCR
-    repertoire, anti-CTLA4 raises CD8/Treg ratio, anti-PD-L1 reverses exhaustion. No single therapy can
-    substitute for another''s mechanism. Severely exhausted T cells regain only limited function, and
-    the exhausted pool size caps reinvigoration efficacy.'
-  objective: Identify and validate a triple-therapy combination whose complete response rate exceeds any
-    dual or single therapy, with each component shown to be necessary and non-redundant.
-  regime: Stage IV metastatic melanoma in both clinical (N=22) and murine (bilateral B16-F10) models,
-    with cross-tumor-type validation in pancreatic cancer.
-  invariants: Complete responses are CD8 T cell-dependent and confer immunity to tumor re-challenge. PD-L1
-    upregulation on melanoma cells is tumor-intrinsic (not stromal). The CD8/Treg ratio and reinvigoration
-    fraction are conserved predictive biomarkers of complete response.
+  objects: CD8 T cells, regulatory T cells, melanoma cells expressing PD-L1, TCR clonotypes,
+    and the tumor microenvironment containing exhausted versus reinvigorated immune
+    populations.
+  unknown: The minimal combination of immunotherapeutic interventions that achieves
+    durable complete response by simultaneously addressing all distinct resistance
+    mechanisms (TCR repertoire limitation, Treg suppression, and PD-L1-driven T cell
+    exhaustion).
+  constraints: 'Each therapy addresses a mechanistically distinct bottleneck: radiation
+    diversifies TCR repertoire, anti-CTLA4 raises CD8/Treg ratio, anti-PD-L1 reverses
+    exhaustion. No single therapy can substitute for another''s mechanism. Severely
+    exhausted T cells regain only limited function, and the exhausted pool size caps
+    reinvigoration efficacy.'
+  objective: Identify and validate a triple-therapy combination whose complete response
+    rate exceeds any dual or single therapy, with each component shown to be necessary
+    and non-redundant.
+  regime: Stage IV metastatic melanoma in both clinical (N=22) and murine (bilateral
+    B16-F10) models, with cross-tumor-type validation in pancreatic cancer.
+  invariants: Complete responses are CD8 T cell-dependent and confer immunity to tumor
+    re-challenge. PD-L1 upregulation on melanoma cells is tumor-intrinsic (not stromal).
+    The CD8/Treg ratio and reinvigoration fraction are conserved predictive biomarkers
+    of complete response.
 failed_attempts:
 - approach: Dual checkpoint blockade (anti-CTLA4 + anti-PD-L1) without radiation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Dual checkpoint blockade without radiation proved inferior to triple therapy including
-    radiation, because radiation's contribution to TCR repertoire diversification is a non-redundant mechanism
-    that neither antibody can replicate, leaving the T cell repertoire too narrow for durable tumor control.
+  why_it_failed: Dual checkpoint blockade without radiation proved inferior to triple
+    therapy including radiation, because radiation's contribution to TCR repertoire
+    diversification is a non-redundant mechanism that neither antibody can replicate,
+    leaving the T cell repertoire too narrow for durable tumor control.
   span: s:007
-- approach: Radiation plus anti-CTLA4 alone (dual therapy targeting Treg depletion and repertoire diversification)
+- approach: Radiation plus anti-CTLA4 alone (dual therapy targeting Treg depletion
+    and repertoire diversification)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Tumors that relapsed after radiation plus anti-CTLA4 upregulated PD-L1 on melanoma cells,
-    which drove CD8 T cells into severe exhaustion characterized by PD-1+Eomes co-expression with minimal
-    Ki67 and GzmB markers, creating a resistance regime that neither radiation nor Treg depletion could
-    overcome.
+  why_it_failed: Tumors that relapsed after radiation plus anti-CTLA4 upregulated
+    PD-L1 on melanoma cells, which drove CD8 T cells into severe exhaustion characterized
+    by PD-1+Eomes co-expression with minimal Ki67 and GzmB markers, creating a resistance
+    regime that neither radiation nor Treg depletion could overcome.
   span: s:005
 - approach: Anti-CTLA4 monotherapy
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Anti-CTLA4 predominantly inhibits regulatory T cells to increase the CD8/Treg ratio,
-    but this alone produces only modest peripheral T cell clonal expansion, insufficient to drive durable
-    anti-tumor immunity without repertoire diversification or exhaustion reversal.
+  why_it_failed: Anti-CTLA4 predominantly inhibits regulatory T cells to increase
+    the CD8/Treg ratio, but this alone produces only modest peripheral T cell clonal
+    expansion, insufficient to drive durable anti-tumor immunity without repertoire
+    diversification or exhaustion reversal.
   span: s:008
 - approach: Radiation monotherapy
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Radiation alone diversifies the TCR repertoire of intratumoral T cells but is insufficient
-    to drive peripheral T cell expansion on its own, leaving the systemic immune response too weak to
-    clear distant or metastatic disease.
+  why_it_failed: Radiation alone diversifies the TCR repertoire of intratumoral T
+    cells but is insufficient to drive peripheral T cell expansion on its own, leaving
+    the systemic immune response too weak to clear distant or metastatic disease.
   span: s:008
 operator_interface:
   requires:
-  - A system with at least two independent inhibitory or resistance mechanisms operating in parallel
-  - At least one modality that diversifies the effector repertoire (generates novel specificities)
-  - At least one modality that removes a suppressor population (raises effector-to-suppressor ratio)
+  - A system with at least two independent inhibitory or resistance mechanisms operating
+    in parallel
+  - At least one modality that diversifies the effector repertoire (generates novel
+    specificities)
+  - At least one modality that removes a suppressor population (raises effector-to-suppressor
+    ratio)
   - A measurable exhaustion or inactivation marker on the dominant effector population
   produces:
-  - Complete elimination of all identified resistance mechanisms via simultaneous non-redundant perturbation
-  - Diversified effector repertoire with expanded clonal frequencies in peripheral compartments
+  - Complete elimination of all identified resistance mechanisms via simultaneous
+    non-redundant perturbation
+  - Diversified effector repertoire with expanded clonal frequencies in peripheral
+    compartments
   - Reinvigorated effector cells transitioning from exhausted to functional state
   - Durable immunity confirmed by re-challenge resistance
   conflicts_with:
-  - When the exhausted effector pool is so large that severely exhausted cells regain only limited function
-    after reinvigoration, collapsing the correlation between reinvigoration and response
-  - When additional resistance mechanisms beyond the identified ones exist (e.g., PD-L1 knockout still
-    permits relapse)
+  - When the exhausted effector pool is so large that severely exhausted cells regain
+    only limited function after reinvigoration, collapsing the correlation between
+    reinvigoration and response
+  - When additional resistance mechanisms beyond the identified ones exist (e.g.,
+    PD-L1 knockout still permits relapse)
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Apply a set of mutually non-redundant perturbations, each targeting a distinct resistance
-    mechanism in a multi-mechanism failure system, such that removing any single perturbation causes system
-    failure and the combined action achieves complete resolution.
+  abstract_form: 'Apply a set of mutually non-redundant perturbations, each targeting
+    a distinct resistance mechanism in a multi-mechanism failure system, such that
+    removing any single perturbation causes system failure and the combined action
+    achieves complete resolution.
 
     '
-  before_state: 'A system with multiple independent failure modes, each individually sufficient to prevent
-    recovery. The dominant effector population is large but functionally exhausted (high inhibitory receptor
-    co-expression, low proliferation and cytotoxicity markers). A suppressor subpopulation maintains a
-    low effector-to-suppressor ratio. The effector repertoire is narrow and dominated by few clonotypes.
+  before_state: 'A system with multiple independent failure modes, each individually
+    sufficient to prevent recovery. The dominant effector population is large but
+    functionally exhausted (high inhibitory receptor co-expression, low proliferation
+    and cytotoxicity markers). A suppressor subpopulation maintains a low effector-to-suppressor
+    ratio. The effector repertoire is narrow and dominated by few clonotypes.
 
     '
-  obstacle: 'Each resistance mechanism is non-redundant with the others: removing suppressors does not
-    diversify the repertoire, diversifying the repertoire does not reinvigorate exhausted effectors, and
-    reinvigorating effectors does not remove suppressors. Single-mechanism perturbation leaves at least
-    one resistance pathway intact, causing relapse.
+  obstacle: 'Each resistance mechanism is non-redundant with the others: removing
+    suppressors does not diversify the repertoire, diversifying the repertoire does
+    not reinvigorate exhausted effectors, and reinvigorating effectors does not remove
+    suppressors. Single-mechanism perturbation leaves at least one resistance pathway
+    intact, causing relapse.
 
     '
-  transformation: '(1) Apply a repertoire-diversifying perturbation that broadens the effector clonal
-    repertoire and shapes peripheral expansion. (2) Apply a suppressor-removing perturbation that decreases
-    the suppressor population and raises the effector-to-suppressor ratio. (3) Identify the dominant compensatory
-    inhibitory signal upregulated in resistant states via transcriptomic profiling of relapsed systems,
-    then apply a targeted perturbation that blocks this signal and reinvigorates the exhausted effector
-    pool from an inactivated to a functional state.
+  transformation: '(1) Apply a repertoire-diversifying perturbation that broadens
+    the effector clonal repertoire and shapes peripheral expansion. (2) Apply a suppressor-removing
+    perturbation that decreases the suppressor population and raises the effector-to-suppressor
+    ratio. (3) Identify the dominant compensatory inhibitory signal upregulated in
+    resistant states via transcriptomic profiling of relapsed systems, then apply
+    a targeted perturbation that blocks this signal and reinvigorates the exhausted
+    effector pool from an inactivated to a functional state.
 
     '
-  invariant_exploited: 'Non-redundancy of resistance mechanisms: each perturbation addresses a mechanistically
-    orthogonal failure mode (repertoire diversity, suppressor burden, effector reinvigoration), so their
-    combined action is strictly greater than the sum of individual actions. The exhausted-to-functional
-    transition is reversible upon removal of the dominant inhibitory signal.
+  invariant_exploited: 'Non-redundancy of resistance mechanisms: each perturbation
+    addresses a mechanistically orthogonal failure mode (repertoire diversity, suppressor
+    burden, effector reinvigoration), so their combined action is strictly greater
+    than the sum of individual actions. The exhausted-to-functional transition is
+    reversible upon removal of the dominant inhibitory signal.
 
     '
-  cost_paid: 'Requires identification of each distinct resistance mechanism through iterative resistance-line
-    derivation and transcriptomic profiling. The exhausted effector pool may be so large that severely
-    exhausted cells regain only limited function, reducing reinvigoration-response correlation. Additional
-    resistance mechanisms beyond the identified ones may still permit relapse even after all three perturbations.
+  cost_paid: 'Requires identification of each distinct resistance mechanism through
+    iterative resistance-line derivation and transcriptomic profiling. The exhausted
+    effector pool may be so large that severely exhausted cells regain only limited
+    function, reducing reinvigoration-response correlation. Additional resistance
+    mechanisms beyond the identified ones may still permit relapse even after all
+    three perturbations.
 
     '
   preconditions:
-  - At least two mechanistically distinct resistance modes must be identifiable and independently targetable
-  - The dominant compensatory inhibitory signal in resistant states must be discoverable via differential
-    profiling
-  - The exhausted effector population must retain capacity for functional reinvigoration upon inhibitory
-    signal removal
+  - At least two mechanistically distinct resistance modes must be identifiable and
+    independently targetable
+  - The dominant compensatory inhibitory signal in resistant states must be discoverable
+    via differential profiling
+  - The exhausted effector population must retain capacity for functional reinvigoration
+    upon inhibitory signal removal
   - A measurable biomarker panel (exhaustion fraction, reinvigoration fraction, effector-to-suppressor
     ratio) must exist to predict response
   failure_modes:
-  - When the exhausted effector pool is too large, severely exhausted cells regain only limited function
-    and reinvigoration does not predict response
-  - When resistance mechanisms exist beyond those identified, even triple perturbation permits relapse
-  - When the causal relationship between repertoire diversification and response is correlative rather
-    than causal, the contribution of the diversifying perturbation cannot be optimized
-  - When a parallel resistance mechanism (e.g., physical effector exclusion by stromal barriers) operates
-    independently of the identified inhibitory signals
+  - When the exhausted effector pool is too large, severely exhausted cells regain
+    only limited function and reinvigoration does not predict response
+  - When resistance mechanisms exist beyond those identified, even triple perturbation
+    permits relapse
+  - When the causal relationship between repertoire diversification and response is
+    correlative rather than causal, the contribution of the diversifying perturbation
+    cannot be optimized
+  - When a parallel resistance mechanism (e.g., physical effector exclusion by stromal
+    barriers) operates independently of the identified inhibitory signals
 sources:
 - id: PMC-4401634
-  title: Radiation and dual checkpoint blockade activate non-redundant immune mechanisms in cancer
+  title: Radiation and dual checkpoint blockade activate non-redundant immune mechanisms
+    in cancer
   url: https://doi.org/10.1038/nature14292
 solves:
 - P-radiation-and-dual-checkpoint-blockade-activate-non-redu
@@ -195,6 +227,7 @@ provenance:
     exec_on: eng-10
     box: BoxC
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

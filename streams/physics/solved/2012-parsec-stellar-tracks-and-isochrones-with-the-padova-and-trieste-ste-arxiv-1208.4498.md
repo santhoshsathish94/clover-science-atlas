@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1208.4498
 kind: solved_problem
-title: 'parsec: stellar tracks and isochrones with the PAdova and TRieste Stellar Evolution Code'
+title: 'parsec: stellar tracks and isochrones with the PAdova and TRieste Stellar
+  Evolution Code'
 year: 2012
 streams:
 - physics
@@ -12,156 +13,184 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f7efc9677fafd8f7a73943e3a91ee5e74a96c091ed1acfde26a8d46f9b91b768
-one_sentence_insight: PARSEC computes self-consistent stellar evolutionary tracks for arbitrary chemical
-  compositions by coupling high-temperature OPAL opacities to low-temperature ÆSOPUS molecular opacities
-  and implementing metallicity-dependent convective core overshoot.
-the_trick: The code builds two families of pre-tabulated opacity and equation-of-state grids ("H-rich"
-  and "H-free") spanning 3.2 ≤ log(T/K) ≤ 8.7 and −8 ≤ log(R) ≤ 1, then interpolates in 4–5 dimensions
-  with pre-computed logarithmic derivatives to ensure smooth convergence without calling expensive external
-  codes on-the-fly. For overshoot, it replaces fixed mass thresholds with a metallicity-dependent linear
-  transition between M_O1 and M_O2 = M_O1 + 0.3 M☉, where M_O1 is determined by running preliminary tracks
-  to find the minimum mass maintaining a persistent convective core.
-counterfactual: Without the variable overshoot transition, stars in the 1.0–1.5 M☉ range develop convective
-  cores that grow too large, producing turn-off morphologies not observed in colour-magnitude diagrams
-  and contradicting helioseismology constraints on the solar convective core. Without the coupled OPAL/ÆSOPUS
-  opacity tables, tracks cannot be computed for non-solar abundance patterns such as α-enhanced or α-depleted
+one_sentence_insight: PARSEC computes self-consistent stellar evolutionary tracks
+  for arbitrary chemical compositions by coupling high-temperature OPAL opacities
+  to low-temperature ÆSOPUS molecular opacities and implementing metallicity-dependent
+  convective core overshoot.
+the_trick: The code builds two families of pre-tabulated opacity and equation-of-state
+  grids ("H-rich" and "H-free") spanning 3.2 ≤ log(T/K) ≤ 8.7 and −8 ≤ log(R) ≤ 1,
+  then interpolates in 4–5 dimensions with pre-computed logarithmic derivatives to
+  ensure smooth convergence without calling expensive external codes on-the-fly. For
+  overshoot, it replaces fixed mass thresholds with a metallicity-dependent linear
+  transition between M_O1 and M_O2 = M_O1 + 0.3 M☉, where M_O1 is determined by running
+  preliminary tracks to find the minimum mass maintaining a persistent convective
+  core.
+counterfactual: Without the variable overshoot transition, stars in the 1.0–1.5 M☉
+  range develop convective cores that grow too large, producing turn-off morphologies
+  not observed in colour-magnitude diagrams and contradicting helioseismology constraints
+  on the solar convective core. Without the coupled OPAL/ÆSOPUS opacity tables, tracks
+  cannot be computed for non-solar abundance patterns such as α-enhanced or α-depleted
   mixtures.
 enabling_conditions:
-- OPAL high-temperature opacities (log T ≥ 4.2) and ÆSOPUS low-temperature molecular opacities (log T
-  ≤ 4.1) with a smooth transition interval where logarithmic differences are below 0.05 dex
-- Pre-tabulated opacity and equation-of-state grids with fine spacing (Δ log T = 0.01) and pre-computed
-  logarithmic derivatives for stable interpolation
-- Caffau et al. (2011) updated solar abundances yielding Z☉ = 0.01524, replacing older determinations
-- Nuclear network solving 26 chemical species via 42 reaction rates from JINA reaclib with semi-implicit
-  extrapolation
-- FreeEOS equation-of-state code pre-tabulated for 19 heavy elements in both H-rich and H-free families
+- OPAL high-temperature opacities (log T ≥ 4.2) and ÆSOPUS low-temperature molecular
+  opacities (log T ≤ 4.1) with a smooth transition interval where logarithmic differences
+  are below 0.05 dex
+- Pre-tabulated opacity and equation-of-state grids with fine spacing (Δ log T = 0.01)
+  and pre-computed logarithmic derivatives for stable interpolation
+- Caffau et al. (2011) updated solar abundances yielding Z☉ = 0.01524, replacing older
+  determinations
+- Nuclear network solving 26 chemical species via 42 reaction rates from JINA reaclib
+  with semi-implicit extrapolation
+- FreeEOS equation-of-state code pre-tabulated for 19 heavy elements in both H-rich
+  and H-free families
 problem_structure:
-  objects: Stellar models parameterized by initial mass M, chemical composition (X, Y, Z, individual element
-    abundances), and internal structure variables (temperature T, density R, luminosity L, chemical profiles).
-    Opacity tables κ(T, R, X, Z, R_C) and equation-of-state tables are multi-dimensional interpolation
-    grids.
-  unknown: The full evolutionary track—time series of luminosity, effective temperature, surface composition,
-    internal structure profiles, and phase lifetimes—for a star of given initial mass and arbitrary chemical
-    mixture, from pre-main-sequence through thermally-pulsing AGB or carbon ignition.
-  constraints: Opacities must be chemically consistent for any abundance pattern (not just solar). The
-    transition between high-T OPAL and low-T ÆSOPUS opacities must be smooth (logarithmic differences
-    < 0.05 dex). Convective overshoot parameters must vary with metallicity and helium content. Nuclear
-    equilibrium cannot be assumed; a full 26-species network with 42 rates is required.
-  objective: Produce self-consistent stellar evolutionary tracks and isochrones that match observed colour-magnitude
-    diagrams of open and globular clusters across a wide metallicity range, while maintaining numerical
-    convergence and computational feasibility for large grids.
-  regime: Stellar masses from ~0.1 M☉ to ~300 M☉, metallicities from Z ≈ 0 to supersolar, covering main-sequence
-    through AGB or carbon ignition phases. Temperatures span log(T/K) = 3.2 to 8.7; densities span log(R)
-    = −8 to 1.
-  invariants: Total stellar mass is conserved (modulo stellar winds). Nuclear burning converts hydrogen
-    to helium and heavier elements following the adopted reaction network. The chemical composition at
-    the surface changes due to diffusion, dredge-out, and mass loss, but the total baryon count in the
-    interior is conserved during each evolutionary step.
+  objects: Stellar models parameterized by initial mass M, chemical composition (X,
+    Y, Z, individual element abundances), and internal structure variables (temperature
+    T, density R, luminosity L, chemical profiles). Opacity tables κ(T, R, X, Z, R_C)
+    and equation-of-state tables are multi-dimensional interpolation grids.
+  unknown: The full evolutionary track—time series of luminosity, effective temperature,
+    surface composition, internal structure profiles, and phase lifetimes—for a star
+    of given initial mass and arbitrary chemical mixture, from pre-main-sequence through
+    thermally-pulsing AGB or carbon ignition.
+  constraints: Opacities must be chemically consistent for any abundance pattern (not
+    just solar). The transition between high-T OPAL and low-T ÆSOPUS opacities must
+    be smooth (logarithmic differences < 0.05 dex). Convective overshoot parameters
+    must vary with metallicity and helium content. Nuclear equilibrium cannot be assumed;
+    a full 26-species network with 42 rates is required.
+  objective: Produce self-consistent stellar evolutionary tracks and isochrones that
+    match observed colour-magnitude diagrams of open and globular clusters across
+    a wide metallicity range, while maintaining numerical convergence and computational
+    feasibility for large grids.
+  regime: Stellar masses from ~0.1 M☉ to ~300 M☉, metallicities from Z ≈ 0 to supersolar,
+    covering main-sequence through AGB or carbon ignition phases. Temperatures span
+    log(T/K) = 3.2 to 8.7; densities span log(R) = −8 to 1.
+  invariants: Total stellar mass is conserved (modulo stellar winds). Nuclear burning
+    converts hydrogen to helium and heavier elements following the adopted reaction
+    network. The chemical composition at the surface changes due to diffusion, dredge-out,
+    and mass loss, but the total baryon count in the interior is conserved during
+    each evolutionary step.
 failed_attempts:
-- approach: Fixed-abundance Padova stellar evolution codes (Bressan et al. 1993, Bertelli et al. 1994,
-    Girardi et al. 2000) with opacity tables locked to specific abundance patterns
+- approach: Fixed-abundance Padova stellar evolution codes (Bressan et al. 1993, Bertelli
+    et al. 1994, Girardi et al. 2000) with opacity tables locked to specific abundance
+    patterns
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior codes could not compute tracks for arbitrary chemical mixtures because their opacity
-    tables were computed for fixed abundance patterns, making it impossible to predict stellar evolution
-    for galaxies with α-enhanced or α-depleted patterns, varying CNO abundances, or non-solar heavy element
-    distributions.
+  why_it_failed: Prior codes could not compute tracks for arbitrary chemical mixtures
+    because their opacity tables were computed for fixed abundance patterns, making
+    it impossible to predict stellar evolution for galaxies with α-enhanced or α-depleted
+    patterns, varying CNO abundances, or non-solar heavy element distributions.
   span: s:002
-- approach: Fixed convective overshoot mass thresholds (M_O1 = 1 M☉, M_O2 = 1.5 M☉) independent of metallicity
+- approach: Fixed convective overshoot mass thresholds (M_O1 = 1 M☉, M_O2 = 1.5 M☉)
+    independent of metallicity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A single fixed mass threshold failed because the minimum mass maintaining a persistent
-    convective core (M_O1) varies with metallicity and helium content—reaching ~0.95 M☉ at very low and
-    very high metallicities, 1.1 M☉ at solar metallicity, and 1.15 M☉ at Z = 0.02—producing turn-off morphologies
-    inconsistent with observed colour-magnitude diagrams in the 1.0–1.5 M☉ range.
+  why_it_failed: A single fixed mass threshold failed because the minimum mass maintaining
+    a persistent convective core (M_O1) varies with metallicity and helium content—reaching
+    ~0.95 M☉ at very low and very high metallicities, 1.1 M☉ at solar metallicity,
+    and 1.15 M☉ at Z = 0.02—producing turn-off morphologies inconsistent with observed
+    colour-magnitude diagrams in the 1.0–1.5 M☉ range.
   span: s:030
-- approach: Disconnected OPAL and molecular opacity tables without careful transition matching
+- approach: Disconnected OPAL and molecular opacity tables without careful transition
+    matching
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The transition region between OPAL (high-T, log T ≥ 4.2) and molecular opacities (low-T,
-    log T ≤ 4.1) required careful matching to avoid discontinuities that would destabilize stellar model
-    convergence, and ÆSOPUS solves the equation of state for ~800 chemical species to provide accurate
-    low-T opacities for any specified set of 92 elements.
+  why_it_failed: The transition region between OPAL (high-T, log T ≥ 4.2) and molecular
+    opacities (low-T, log T ≤ 4.1) required careful matching to avoid discontinuities
+    that would destabilize stellar model convergence, and ÆSOPUS solves the equation
+    of state for ~800 chemical species to provide accurate low-T opacities for any
+    specified set of 92 elements.
   span: s:013
 operator_interface:
   requires:
-  - A target chemical composition (X, Y, Z, and heavy-element ratios) within the tabulated grid bounds
-  - A pre-computed opacity/EOS grid spanning the required temperature-density domain with stored logarithmic
-    derivatives
-  - A preliminary run (or equivalent calibration) to determine the metallicity-dependent transition mass
-    M_O1 for the overshoot scheme
+  - A target chemical composition (X, Y, Z, and heavy-element ratios) within the tabulated
+    grid bounds
+  - A pre-computed opacity/EOS grid spanning the required temperature-density domain
+    with stored logarithmic derivatives
+  - A preliminary run (or equivalent calibration) to determine the metallicity-dependent
+    transition mass M_O1 for the overshoot scheme
   produces:
-  - Self-consistent evolutionary tracks for arbitrary chemical mixtures with continuous first derivatives
-    in composition space
-  - A metallicity-dependent convective boundary condition calibrated to reproduce observed turn-off morphologies
+  - Self-consistent evolutionary tracks for arbitrary chemical mixtures with continuous
+    first derivatives in composition space
+  - A metallicity-dependent convective boundary condition calibrated to reproduce
+    observed turn-off morphologies
   conflicts_with:
-  - Chemical compositions outside the tabulated grid bounds (e.g., Z > Z_max or exotic C/O ratios beyond
-    R_C = 1.0)
-  - Regimes where breathing pulses dominate late-stage evolution, as these are independent of the adopted
-    mixing scheme
+  - Chemical compositions outside the tabulated grid bounds (e.g., Z > Z_max or exotic
+    C/O ratios beyond R_C = 1.0)
+  - Regimes where breathing pulses dominate late-stage evolution, as these are independent
+    of the adopted mixing scheme
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a continuous physical parameter space into disjoint sub-domains, each governed
-    by a different high-fidelity model, then splice them with a smooth interpolation kernel (pre-tabulated
-    on a fine grid with stored logarithmic derivatives) to produce a single globally consistent solution;
-    simultaneously, replace a fixed transition threshold with a metallicity-dependent linear ramp calibrated
-    against external observations.
+  abstract_form: 'Decompose a continuous physical parameter space into disjoint sub-domains,
+    each governed by a different high-fidelity model, then splice them with a smooth
+    interpolation kernel (pre-tabulated on a fine grid with stored logarithmic derivatives)
+    to produce a single globally consistent solution; simultaneously, replace a fixed
+    transition threshold with a metallicity-dependent linear ramp calibrated against
+    external observations.
 
     '
-  before_state: 'A physical system whose governing equations require input tables (opacity, equation of
-    state) computed for a fixed set of discrete compositions, with a sharp discontinuity at the boundary
-    between two temperature/density regimes, and a convective boundary condition governed by a single
-    fixed mass threshold independent of composition.
+  before_state: 'A physical system whose governing equations require input tables
+    (opacity, equation of state) computed for a fixed set of discrete compositions,
+    with a sharp discontinuity at the boundary between two temperature/density regimes,
+    and a convective boundary condition governed by a single fixed mass threshold
+    independent of composition.
 
     '
-  obstacle: '(1) The two high-fidelity models cover disjoint sub-domains with a narrow transition zone
-    where neither is individually accurate, and direct switching produces a discontinuity that destabilizes
-    iterative solvers. (2) The fixed transition threshold fails because the critical mass at which a qualitative
-    regime change occurs is itself a function of the composition variable, creating a composition-dependent
+  obstacle: '(1) The two high-fidelity models cover disjoint sub-domains with a narrow
+    transition zone where neither is individually accurate, and direct switching produces
+    a discontinuity that destabilizes iterative solvers. (2) The fixed transition
+    threshold fails because the critical mass at which a qualitative regime change
+    occurs is itself a function of the composition variable, creating a composition-dependent
     boundary that cannot be captured by a single scalar.
 
     '
-  transformation: '(a) Build two families of pre-tabulated grids ("H-rich" and "H-free") spanning the
-    full parameter domain at fine resolution (Δ log T = 0.01), each family covering a different sub-domain
-    of the physical regime; store logarithmic derivatives on the same grid. (b) Interpolate bilinearly
-    in the primary variables and parabolically in composition variables, using stored derivatives to enforce
-    C¹ continuity across the splice boundary. (c) Replace the fixed threshold M_O1 with a composition-dependent
-    value determined by a preliminary calibration run, and introduce a linear ramp of width ΔM = 0.3 between
-    M_O1 and M_O2 = M_O1 + ΔM, with the ramp amplitude calibrated against external observational constraints.
+  transformation: '(a) Build two families of pre-tabulated grids ("H-rich" and "H-free")
+    spanning the full parameter domain at fine resolution (Δ log T = 0.01), each family
+    covering a different sub-domain of the physical regime; store logarithmic derivatives
+    on the same grid. (b) Interpolate bilinearly in the primary variables and parabolically
+    in composition variables, using stored derivatives to enforce C¹ continuity across
+    the splice boundary. (c) Replace the fixed threshold M_O1 with a composition-dependent
+    value determined by a preliminary calibration run, and introduce a linear ramp
+    of width ΔM = 0.3 between M_O1 and M_O2 = M_O1 + ΔM, with the ramp amplitude calibrated
+    against external observational constraints.
 
     '
-  invariant_exploited: 'The logarithmic difference between the two high-fidelity models in the overlap/transition
-    zone is bounded (< 0.05 dex), ensuring that a smooth interpolation does not introduce significant
-    error; the linear overshoot ramp preserves monotonicity of the mixed-core mass as a function of stellar
-    mass at fixed composition.
+  invariant_exploited: 'The logarithmic difference between the two high-fidelity models
+    in the overlap/transition zone is bounded (< 0.05 dex), ensuring that a smooth
+    interpolation does not introduce significant error; the linear overshoot ramp
+    preserves monotonicity of the mixed-core mass as a function of stellar mass at
+    fixed composition.
 
     '
-  cost_paid: 'Pre-computation of O(N_X × N_Y × N_R_C) opacity/EOS tables at fine grid spacing; O(N_el)
-    nuclear network (26 species, 42 reactions) solved at every timestep; preliminary calibration tracks
-    required for each new metallicity to determine M_O1; the linear ramp is acknowledged as a conservative
-    approximation requiring future revision.
+  cost_paid: 'Pre-computation of O(N_X × N_Y × N_R_C) opacity/EOS tables at fine grid
+    spacing; O(N_el) nuclear network (26 species, 42 reactions) solved at every timestep;
+    preliminary calibration tracks required for each new metallicity to determine
+    M_O1; the linear ramp is acknowledged as a conservative approximation requiring
+    future revision.
 
     '
   preconditions:
-  - The two sub-domain models must agree to within a small tolerance in the transition zone (verified
-    a posteriori)
-  - The composition grid must densely enough sample the relevant composition space to avoid interpolation
-    error exceeding physical tolerances
-  - A preliminary calibration run must be available to determine the composition-dependent transition
-    mass
-  - The physical regime change must be monotonic and well-characterized enough to justify a linear interpolation
-    between two calibrated endpoints
+  - The two sub-domain models must agree to within a small tolerance in the transition
+    zone (verified a posteriori)
+  - The composition grid must densely enough sample the relevant composition space
+    to avoid interpolation error exceeding physical tolerances
+  - A preliminary calibration run must be available to determine the composition-dependent
+    transition mass
+  - The physical regime change must be monotonic and well-characterized enough to
+    justify a linear interpolation between two calibrated endpoints
   failure_modes:
-  - Compositions outside the tabulated grid bounds produce extrapolation errors with no controlled bound
-  - Late-stage evolutionary phases (e.g., thermal pulses) where the mixing scheme is not the dominant
-    uncertainty, making the calibrated ramp irrelevant
-  - The linear ramp between M_O1 and M_O2 is a conservative approximation; asteroseismological constraints
-    are ambiguous and may require a non-linear or composition-dependent ramp shape
-  - The preliminary calibration run assumes no microscopic diffusion; including diffusion shifts M_O1
-    and invalidates the pre-calibrated transition mass
+  - Compositions outside the tabulated grid bounds produce extrapolation errors with
+    no controlled bound
+  - Late-stage evolutionary phases (e.g., thermal pulses) where the mixing scheme
+    is not the dominant uncertainty, making the calibrated ramp irrelevant
+  - The linear ramp between M_O1 and M_O2 is a conservative approximation; asteroseismological
+    constraints are ambiguous and may require a non-linear or composition-dependent
+    ramp shape
+  - The preliminary calibration run assumes no microscopic diffusion; including diffusion
+    shifts M_O1 and invalidates the pre-calibrated transition mass
 sources:
 - id: ARXIV-1208.4498
-  title: 'parsec: stellar tracks and isochrones with the PAdova and TRieste Stellar Evolution Code'
+  title: 'parsec: stellar tracks and isochrones with the PAdova and TRieste Stellar
+    Evolution Code'
   url: https://doi.org/10.1111/j.1365-2966.2012.21948.x
 solves:
 - P-parsec-stellar-tracks-and-isochrones-with-the-padova-and
@@ -205,6 +234,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

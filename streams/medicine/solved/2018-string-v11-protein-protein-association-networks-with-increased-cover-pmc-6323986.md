@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6323986
 kind: solved_problem
-title: 'STRING v11: protein–protein association networks with increased coverage, supporting functional
-  discovery in genome-wide experimental datasets'
+title: 'STRING v11: protein–protein association networks with increased coverage,
+  supporting functional discovery in genome-wide experimental datasets'
 year: 2018
 streams:
 - medicine
@@ -13,159 +13,190 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 533d5c9091d2357f960f87632fb7b5e68755947ed3e85e1af07481a697149694
-one_sentence_insight: STRING v11 unifies seven independent evidence channels into a single calibrated
-  protein–protein association network and introduces a genome-wide enrichment test that preserves per-gene
-  quantitative values instead of discarding them.
-the_trick: STRING redefines the basic unit from "physical interaction" to "functional association"—any
-  protein pair whose roles overlap at pathway-level specificity—then scores seven independent evidence
-  channels (genomic context, co-expression, text-mining, experiments, curated databases) separately and
-  calibrates each against KEGG pathway maps as a gold standard, producing a unified 0–1 confidence score.
-  On the analysis side, the Aggregate Fold Change test accepts entire genome-scale datasets with continuous
-  per-gene values, computing gene-set averages and comparing them against randomized sets of the same
-  size, thereby preserving ranking and quantitative information that binary over-representation tests
-  destroy.
-counterfactual: Without multi-channel integration and KEGG-based calibration, users would face fragmented,
-  incomparable interaction databases with no consistent scoring framework, and genome-wide datasets would
-  be forced into truncated binary lists, losing the quantitative ranking information critical for discovering
-  functional enrichment signals.
+one_sentence_insight: STRING v11 unifies seven independent evidence channels into
+  a single calibrated protein–protein association network and introduces a genome-wide
+  enrichment test that preserves per-gene quantitative values instead of discarding
+  them.
+the_trick: STRING redefines the basic unit from "physical interaction" to "functional
+  association"—any protein pair whose roles overlap at pathway-level specificity—then
+  scores seven independent evidence channels (genomic context, co-expression, text-mining,
+  experiments, curated databases) separately and calibrates each against KEGG pathway
+  maps as a gold standard, producing a unified 0–1 confidence score. On the analysis
+  side, the Aggregate Fold Change test accepts entire genome-scale datasets with continuous
+  per-gene values, computing gene-set averages and comparing them against randomized
+  sets of the same size, thereby preserving ranking and quantitative information that
+  binary over-representation tests destroy.
+counterfactual: Without multi-channel integration and KEGG-based calibration, users
+  would face fragmented, incomparable interaction databases with no consistent scoring
+  framework, and genome-wide datasets would be forced into truncated binary lists,
+  losing the quantitative ranking information critical for discovering functional
+  enrichment signals.
 enabling_conditions:
 - Seven independent evidence channels each scored separately before combination
-- KEGG pathway maps available as a gold-standard benchmark for calibrating all channel scores to a common
-  0–1 probability scale
-- eggNOG orthologous groups enabling cross-organism evidence transfer via interolog mapping
-- Re-processed GEO transcriptome and RNAseq data plus ProteomeHD proteomics for co-expression channels
-- Full-text PMC corpus (28,579,637 publications) with entity-count filtering to reduce text-mining noise
-- Benjamini–Hochberg correction applied within each classification framework (GO, KEGG, InterPro)
+- KEGG pathway maps available as a gold-standard benchmark for calibrating all channel
+  scores to a common 0–1 probability scale
+- eggNOG orthologous groups enabling cross-organism evidence transfer via interolog
+  mapping
+- Re-processed GEO transcriptome and RNAseq data plus ProteomeHD proteomics for co-expression
+  channels
+- Full-text PMC corpus (28,579,637 publications) with entity-count filtering to reduce
+  text-mining noise
+- Benjamini–Hochberg correction applied within each classification framework (GO,
+  KEGG, InterPro)
 problem_structure:
-  objects: Protein pairs (nodes and edges in a network), seven evidence channels producing per-pair scores,
-    KEGG pathway gene sets, genome-wide per-gene quantitative measurements (e.g., log fold changes), and
-    randomized gene-set null distributions.
-  unknown: A calibrated confidence score (0–1) for each protein pair representing the probability of a
-    true functional association, and a p-value for each gene set indicating whether its mean quantitative
-    value is significantly extreme relative to random sets.
-  constraints: Evidence channels are independent but heterogeneous in type, scale, and coverage; scores
-    must be calibrated to a common scale via KEGG benchmarking; evidence must be transferable across organisms
-    via orthologous groups; enrichment must respect continuous per-gene values without binarization; cross-framework
+  objects: Protein pairs (nodes and edges in a network), seven evidence channels producing
+    per-pair scores, KEGG pathway gene sets, genome-wide per-gene quantitative measurements
+    (e.g., log fold changes), and randomized gene-set null distributions.
+  unknown: A calibrated confidence score (0–1) for each protein pair representing
+    the probability of a true functional association, and a p-value for each gene
+    set indicating whether its mean quantitative value is significantly extreme relative
+    to random sets.
+  constraints: Evidence channels are independent but heterogeneous in type, scale,
+    and coverage; scores must be calibrated to a common scale via KEGG benchmarking;
+    evidence must be transferable across organisms via orthologous groups; enrichment
+    must respect continuous per-gene values without binarization; cross-framework
     overlap between GO, KEGG, and InterPro prevents joint false-discovery control.
-  objective: Maximize coverage and accuracy of functional association predictions across 5090 organisms
-    while enabling genome-wide enrichment analysis that preserves quantitative ranking information.
-  regime: 'Genome-wide scale: 24.6 million proteins across 5090 organisms, 28.6 million publications for
-    text-mining, 294 proteomics conditions—far beyond single-pathway or single-organism analysis.'
-  invariants: Each evidence channel's raw scores are split into organism-specific and interolog-transferred
-    components; the combined score approximates a calibrated probability; the AFC statistic is the arithmetic
-    mean of per-gene values within a gene set, compared against the null distribution of means from random
-    sets of identical size.
+  objective: Maximize coverage and accuracy of functional association predictions
+    across 5090 organisms while enabling genome-wide enrichment analysis that preserves
+    quantitative ranking information.
+  regime: 'Genome-wide scale: 24.6 million proteins across 5090 organisms, 28.6 million
+    publications for text-mining, 294 proteomics conditions—far beyond single-pathway
+    or single-organism analysis.'
+  invariants: Each evidence channel's raw scores are split into organism-specific
+    and interolog-transferred components; the combined score approximates a calibrated
+    probability; the AFC statistic is the arithmetic mean of per-gene values within
+    a gene set, compared against the null distribution of means from random sets of
+    identical size.
 failed_attempts:
-- approach: Primary interaction databases coordinated through IMEx (curated experimental records only)
+- approach: Primary interaction databases coordinated through IMEx (curated experimental
+    records only)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: IMEx-coordinated databases provide high-quality curated records but cover only experimentally
-    demonstrated interactions, leaving vast regions of the interaction space uncharacterized and unable
-    to incorporate indirect or evolutionary evidence.
+  why_it_failed: IMEx-coordinated databases provide high-quality curated records but
+    cover only experimentally demonstrated interactions, leaving vast regions of the
+    interaction space uncharacterized and unable to incorporate indirect or evolutionary
+    evidence.
   span: s:004
 - approach: Computational prediction efforts with incompatible scoring systems
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Computational prediction efforts filled some coverage gaps but used scoring systems incompatible
-    with other databases, making it impossible to combine or compare evidence across resources on a unified
-    scale.
+  why_it_failed: Computational prediction efforts filled some coverage gaps but used
+    scoring systems incompatible with other databases, making it impossible to combine
+    or compare evidence across resources on a unified scale.
   span: s:004
 - approach: Integrative databases lacking consistent calibration across evidence types
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Existing integrative databases combined some evidence types but lacked consistent calibration,
-    so scores from different channels could not be meaningfully compared or combined into a single confidence
-    metric.
+  why_it_failed: Existing integrative databases combined some evidence types but lacked
+    consistent calibration, so scores from different channels could not be meaningfully
+    compared or combined into a single confidence metric.
   span: s:004
-- approach: Binary over-representation analysis (hypergeometric test) for genome-wide enrichment
+- approach: Binary over-representation analysis (hypergeometric test) for genome-wide
+    enrichment
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: STRING's earlier enrichment analysis forced users to truncate genome-wide datasets into
-    binary query lists, discarding biologically meaningful ranking and per-gene numerical values such
-    as log fold changes, which are critical for detecting functional enrichment in continuous data.
+  why_it_failed: STRING's earlier enrichment analysis forced users to truncate genome-wide
+    datasets into binary query lists, discarding biologically meaningful ranking and
+    per-gene numerical values such as log fold changes, which are critical for detecting
+    functional enrichment in continuous data.
   span: s:019
 operator_interface:
   requires:
-  - Multiple independent evidence channels over the same entity set, each with raw scores on a commensurable
-    scale
-  - A gold-standard reference subset to calibrate each channel's scores into a unified probability-like
-    scale
-  - '{''For enrichment mode'': ''a complete ranked input with per-element continuous values (not a truncated
-    binary list)''}'
-  - A mapping (e.g., orthology or equivalence relation) enabling evidence transfer across disjoint sub-domains
+  - Multiple independent evidence channels over the same entity set, each with raw
+    scores on a commensurable scale
+  - A gold-standard reference subset to calibrate each channel's scores into a unified
+    probability-like scale
+  - '{''For enrichment mode'': ''a complete ranked input with per-element continuous
+    values (not a truncated binary list)''}'
+  - A mapping (e.g., orthology or equivalence relation) enabling evidence transfer
+    across disjoint sub-domains
   produces:
-  - A single calibrated confidence score per pair in [0,1] approximating the probability of a true association
-  - Genome-wide enrichment p-values that preserve continuous input values via set-mean permutation testing
-  - A unified network representation where heterogeneous evidence types are directly comparable
+  - A single calibrated confidence score per pair in [0,1] approximating the probability
+    of a true association
+  - Genome-wide enrichment p-values that preserve continuous input values via set-mean
+    permutation testing
+  - A unified network representation where heterogeneous evidence types are directly
+    comparable
   conflicts_with:
-  - When the gold-standard reference is itself biased or incomplete, calibration inherits and propagates
-    that bias
-  - When input elements span multiple overlapping classification frameworks, cross-framework false-discovery
-    rates are uncontrolled
-  - When the number of elements in a set is very large, the permutation null becomes computationally prohibitive
-  - When evidence channels are not statistically independent, combined scores overcount correlated signal
+  - When the gold-standard reference is itself biased or incomplete, calibration inherits
+    and propagates that bias
+  - When input elements span multiple overlapping classification frameworks, cross-framework
+    false-discovery rates are uncontrolled
+  - When the number of elements in a set is very large, the permutation null becomes
+    computationally prohibitive
+  - When evidence channels are not statistically independent, combined scores overcount
+    correlated signal
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a fragmented multi-source inference problem—where heterogeneous evidence channels
-    use incompatible scoring and inputs may be continuous or binary—into a single calibrated confidence-scored
-    relation space with a unified enrichment test that preserves continuous input values.
+  abstract_form: 'Reduce a fragmented multi-source inference problem—where heterogeneous
+    evidence channels use incompatible scoring and inputs may be continuous or binary—into
+    a single calibrated confidence-scored relation space with a unified enrichment
+    test that preserves continuous input values.
 
     '
-  before_state: 'Multiple independent evidence sources each produce pairwise scores on their own incomparable
-    scales; users hold continuous-valued ranked inputs that must be truncated to binary lists for downstream
-    analysis; no single framework exists to combine or compare evidence types.
+  before_state: 'Multiple independent evidence sources each produce pairwise scores
+    on their own incomparable scales; users hold continuous-valued ranked inputs that
+    must be truncated to binary lists for downstream analysis; no single framework
+    exists to combine or compare evidence types.
 
     '
-  obstacle: 'Heterogeneous evidence channels cannot be directly combined because their scoring scales,
-    coverage, and granularity are incompatible; additionally, the dominant enrichment paradigm forces
-    lossy binarization of continuous genome-wide measurements, discarding ranking and magnitude information
-    critical for discovery.
+  obstacle: 'Heterogeneous evidence channels cannot be directly combined because their
+    scoring scales, coverage, and granularity are incompatible; additionally, the
+    dominant enrichment paradigm forces lossy binarization of continuous genome-wide
+    measurements, discarding ranking and magnitude information critical for discovery.
 
     '
-  transformation: '(1) Define a broad but bounded association unit that subsumes all evidence types under
-    one semantic definition. (2) Score each evidence channel independently, then calibrate all scores
-    against a shared gold-standard reference so that the combined score approximates a calibrated probability.
-    (3) Transfer evidence across disjoint sub-domains via a structural equivalence mapping. (4) Replace
-    binary over-representation testing with a set-mean permutation test that accepts continuous per-element
-    values and compares observed set averages against a null distribution of random sets of the same size.
+  transformation: '(1) Define a broad but bounded association unit that subsumes all
+    evidence types under one semantic definition. (2) Score each evidence channel
+    independently, then calibrate all scores against a shared gold-standard reference
+    so that the combined score approximates a calibrated probability. (3) Transfer
+    evidence across disjoint sub-domains via a structural equivalence mapping. (4)
+    Replace binary over-representation testing with a set-mean permutation test that
+    accepts continuous per-element values and compares observed set averages against
+    a null distribution of random sets of the same size.
 
     '
-  invariant_exploited: 'The mean of a fixed-size subset is a sufficient statistic for comparing set-level
-    signal against a randomization null; the calibration step exploits the assumption that each evidence
-    channel''s raw score is monotonically related to the true association probability, enabling rank-preserving
-    rescaling onto a common scale.
+  invariant_exploited: 'The mean of a fixed-size subset is a sufficient statistic
+    for comparing set-level signal against a randomization null; the calibration step
+    exploits the assumption that each evidence channel''s raw score is monotonically
+    related to the true association probability, enabling rank-preserving rescaling
+    onto a common scale.
 
     '
-  cost_paid: 'Calibration quality is bounded by the gold-standard reference''s own biases and granularity;
-    the database channel receives a uniform score without within-channel discrimination; text-mining scores
-    retain residual citation-frequency bias; the permutation null for enrichment scales poorly with set
-    size; cross-framework multiple-testing correction is not applied, leaving cross-framework FDR uncontrolled.
+  cost_paid: 'Calibration quality is bounded by the gold-standard reference''s own
+    biases and granularity; the database channel receives a uniform score without
+    within-channel discrimination; text-mining scores retain residual citation-frequency
+    bias; the permutation null for enrichment scales poorly with set size; cross-framework
+    multiple-testing correction is not applied, leaving cross-framework FDR uncontrolled.
 
     '
   preconditions:
-  - At least two statistically independent evidence channels exist over the same entity set
-  - A gold-standard reference subset exists that is representative of true associations at the desired
-    granularity
-  - A structural equivalence relation (e.g., orthology) exists for cross-sub-domain evidence transfer
-  - For enrichment mode: input is a complete ranked list with continuous per-element values, not a pre-truncated
-      binary set
+  - At least two statistically independent evidence channels exist over the same entity
+    set
+  - A gold-standard reference subset exists that is representative of true associations
+    at the desired granularity
+  - A structural equivalence relation (e.g., orthology) exists for cross-sub-domain
+    evidence transfer
+  - For enrichment mode: input is a complete ranked list with continuous per-element
+      values, not a pre-truncated binary set
   failure_modes:
-  - If the gold-standard reference is biased or incomplete, all calibrated scores inherit and amplify
-    that bias
-  - If evidence channels are correlated rather than independent, combined scores systematically overcount
-    shared signal
-  - If the association unit is defined too broadly, specificity collapses and false-positive associations
-    increase
-  - If input elements span multiple overlapping classification frameworks, per-framework corrections do
-    not control cross-framework false discovery
-  - For very large gene sets, the permutation-based null becomes computationally intractable and must
-    be approximated
-  - The unified network is context-free: it does not encode sub-domain conditions (e.g., cell type, state),
-      so associations valid in one context may be misleading in another
+  - If the gold-standard reference is biased or incomplete, all calibrated scores
+    inherit and amplify that bias
+  - If evidence channels are correlated rather than independent, combined scores systematically
+    overcount shared signal
+  - If the association unit is defined too broadly, specificity collapses and false-positive
+    associations increase
+  - If input elements span multiple overlapping classification frameworks, per-framework
+    corrections do not control cross-framework false discovery
+  - For very large gene sets, the permutation-based null becomes computationally intractable
+    and must be approximated
+  - The unified network is context-free: it does not encode sub-domain conditions
+      (e.g., cell type, state), so associations valid in one context may be misleading
+      in another
 sources:
 - id: PMC-6323986
-  title: 'STRING v11: protein–protein association networks with increased coverage, supporting functional
-    discovery in genome-wide experimental datasets'
+  title: 'STRING v11: protein–protein association networks with increased coverage,
+    supporting functional discovery in genome-wide experimental datasets'
   url: https://doi.org/10.1093/nar/gky1131
 solves:
 - P-string-v11-protein-protein-association-networks-with-inc
@@ -207,6 +238,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

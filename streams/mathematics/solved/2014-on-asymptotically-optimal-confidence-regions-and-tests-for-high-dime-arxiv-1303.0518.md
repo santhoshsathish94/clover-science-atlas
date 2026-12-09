@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1303.0518
 kind: solved_problem
-title: On asymptotically optimal confidence regions and tests for high-dimensional models
+title: On asymptotically optimal confidence regions and tests for high-dimensional
+  models
 year: 2014
 streams:
 - mathematics
@@ -12,147 +13,166 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 738d40234d11a60d8b3d1dd593a72bb72d5a19af312a4015a46aed567765dd20
-one_sentence_insight: Correcting the lasso's shrinkage bias via an approximate inverse of the Gram matrix
-  yields a Gaussian-limiting estimator, enabling honest confidence intervals and tests even when p far
-  exceeds n.
-the_trick: Rewrite the lasso's Karush–Kuhn–Tucker conditions to isolate the penalty-induced bias term,
-  then multiply through by an approximate inverse Θ̂ of the empirical Gram matrix Σ̂ (built by running
-  p separate nodewise lasso regressions) to cancel the bias and expose a leading Gaussian term. The desparsified
-  estimator b̂ = β̂ + Θ̂ Xᵀ(Y − Xβ̂)/n equals the true parameter plus a mean-zero Gaussian fluctuation
-  plus a remainder that vanishes under sparsity, restoring asymptotic normality.
-counterfactual: Without desparsification, the lasso's ℓ₁ penalty introduces a shrinkage bias that does
-  not vanish at the √n rate, so the estimator has no tractable limiting distribution and standard confidence
-  intervals or p-values cannot be constructed. Bootstrap and subsampling methods also fail because the
-  limiting distribution is non-continuous and depends on the unknown parameter.
+one_sentence_insight: Correcting the lasso's shrinkage bias via an approximate inverse
+  of the Gram matrix yields a Gaussian-limiting estimator, enabling honest confidence
+  intervals and tests even when p far exceeds n.
+the_trick: Rewrite the lasso's Karush–Kuhn–Tucker conditions to isolate the penalty-induced
+  bias term, then multiply through by an approximate inverse Θ̂ of the empirical Gram
+  matrix Σ̂ (built by running p separate nodewise lasso regressions) to cancel the
+  bias and expose a leading Gaussian term. The desparsified estimator b̂ = β̂ + Θ̂
+  Xᵀ(Y − Xβ̂)/n equals the true parameter plus a mean-zero Gaussian fluctuation plus
+  a remainder that vanishes under sparsity, restoring asymptotic normality.
+counterfactual: Without desparsification, the lasso's ℓ₁ penalty introduces a shrinkage
+  bias that does not vanish at the √n rate, so the estimator has no tractable limiting
+  distribution and standard confidence intervals or p-values cannot be constructed.
+  Bootstrap and subsampling methods also fail because the limiting distribution is
+  non-continuous and depends on the unknown parameter.
 enabling_conditions:
 - 'Sparsity of the true parameter vector: s₀ = o(√n / log p)'
 - 'Sparsity of each row of the precision matrix Θ = Σ⁻¹: maxⱼ sⱼ = o(n / log p)'
-- Compatibility condition on the empirical Gram matrix Σ̂ (weaker than restricted eigenvalue)
+- Compatibility condition on the empirical Gram matrix Σ̂ (weaker than restricted
+  eigenvalue)
 - Design covariance Σ has bounded smallest eigenvalue (1/Λ²_min = O(1))
 - Sub-Gaussian or bounded design rows with appropriate moment conditions
 problem_structure:
-  objects: High-dimensional linear regression model Y = Xβ⁰ + ε with design matrix X ∈ ℝⁿˣᵖ, parameter
-    vector β⁰ ∈ ℝᵖ, noise ε, empirical Gram matrix Σ̂ = XᵀX/n, and its approximate inverse Θ̂ constructed
-    via nodewise lasso.
-  unknown: Individual components βⱼ⁰ of the parameter vector (pointwise inference) and groups of components
-    (simultaneous inference), along with their confidence intervals and p-values.
-  constraints: p may far exceed n (p ≫ n); β⁰ is sparse (s₀ ≪ n); the precision matrix Θ = Σ⁻¹ has sparse
-    rows (maxⱼ sⱼ ≪ n); design satisfies compatibility or sub-Gaussian conditions; log(p)/n → 0.
-  objective: Construct confidence intervals and hypothesis tests for individual βⱼ⁰ that are asymptotically
-    valid (correct coverage, correct type-I error) and semiparametrically efficient (asymptotic variance
-    matches the Gauss–Markov bound).
-  regime: High-dimensional asymptotic regime where both n → ∞ and p → ∞ with log(p)/n = o(1), sparsity
-    s₀ = o(√n / log p), and precision-matrix sparsity maxⱼ sⱼ = o(n / log p).
-  invariants: The KKT conditions of the lasso hold exactly at the optimum; the nodewise lasso KKT conditions
-    control the approximation error ‖Σ̂Θ̂ⱼᵀ − eⱼ‖_∞; the asymptotic variance σ²_ε / Var(Xⱼ − X₋ⱼγⱼ) equals
-    the semiparametric efficiency bound for the partially linear submodel.
+  objects: High-dimensional linear regression model Y = Xβ⁰ + ε with design matrix
+    X ∈ ℝⁿˣᵖ, parameter vector β⁰ ∈ ℝᵖ, noise ε, empirical Gram matrix Σ̂ = XᵀX/n,
+    and its approximate inverse Θ̂ constructed via nodewise lasso.
+  unknown: Individual components βⱼ⁰ of the parameter vector (pointwise inference)
+    and groups of components (simultaneous inference), along with their confidence
+    intervals and p-values.
+  constraints: p may far exceed n (p ≫ n); β⁰ is sparse (s₀ ≪ n); the precision matrix
+    Θ = Σ⁻¹ has sparse rows (maxⱼ sⱼ ≪ n); design satisfies compatibility or sub-Gaussian
+    conditions; log(p)/n → 0.
+  objective: Construct confidence intervals and hypothesis tests for individual βⱼ⁰
+    that are asymptotically valid (correct coverage, correct type-I error) and semiparametrically
+    efficient (asymptotic variance matches the Gauss–Markov bound).
+  regime: High-dimensional asymptotic regime where both n → ∞ and p → ∞ with log(p)/n
+    = o(1), sparsity s₀ = o(√n / log p), and precision-matrix sparsity maxⱼ sⱼ = o(n
+    / log p).
+  invariants: The KKT conditions of the lasso hold exactly at the optimum; the nodewise
+    lasso KKT conditions control the approximation error ‖Σ̂Θ̂ⱼᵀ − eⱼ‖_∞; the asymptotic
+    variance σ²_ε / Var(Xⱼ − X₋ⱼγⱼ) equals the semiparametric efficiency bound for
+    the partially linear submodel.
 failed_attempts:
 - approach: Sample splitting with p-value aggregation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Splitting the sample into halves for selection and inference discards data, degrading
-    power and preventing semiparametric efficiency; the resulting tests do not achieve detection rates
-    better than 1/√n in high dimensions.
+  why_it_failed: Splitting the sample into halves for selection and inference discards
+    data, degrading power and preventing semiparametric efficiency; the resulting
+    tests do not achieve detection rates better than 1/√n in high dimensions.
   span: s:005
 - approach: Stability selection for false discovery control
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Stability selection controls false discovery rate but does not produce confidence intervals
-    or p-values for individual coefficients, and the underlying sparse estimators lack a tractable limiting
-    distribution needed for inference.
+  why_it_failed: Stability selection controls false discovery rate but does not produce
+    confidence intervals or p-values for individual coefficients, and the underlying
+    sparse estimators lack a tractable limiting distribution needed for inference.
   span: s:005
 - approach: Conservative confidence regions from ℓ∞-norm bounds on ‖β̂ − β⁰‖_∞
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Confidence regions derived from uniform ℓ∞-norm error bounds are overly conservative
-    because they must account for simultaneous coverage across all p coordinates, yielding intervals far
-    wider than necessary for pointwise inference.
+  why_it_failed: Confidence regions derived from uniform ℓ∞-norm error bounds are
+    overly conservative because they must account for simultaneous coverage across
+    all p coordinates, yielding intervals far wider than necessary for pointwise inference.
   span: s:005
 - approach: Ridge-regression-based inference approach
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The ridge-based approach is clearly suboptimal and inefficient, with detection rate (statistical
-    power) worse than 1/√n, because ridge shrinkage does not exploit sparsity and introduces bias that
-    cannot be corrected at the parametric rate.
+  why_it_failed: The ridge-based approach is clearly suboptimal and inefficient, with
+    detection rate (statistical power) worse than 1/√n, because ridge shrinkage does
+    not exploit sparsity and introduces bias that cannot be corrected at the parametric
+    rate.
   span: s:007
 - approach: SDL-test from independent work
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The SDL-test assumes the design covariance Σ is known and does not handle the realistic
-    case where Σ⁻¹ must be estimated from data, making it inapplicable to general high-dimensional settings
-    where Σ is unknown.
+  why_it_failed: The SDL-test assumes the design covariance Σ is known and does not
+    handle the realistic case where Σ⁻¹ must be estimated from data, making it inapplicable
+    to general high-dimensional settings where Σ is unknown.
   span: s:008
 operator_interface:
   requires:
   - A sparse biased estimator whose penalty subgradient satisfies known KKT conditions
-  - An approximate inverse of the Gram/covariance matrix constructible via per-coordinate sparse regressions
-  - Sparsity of both the target parameter vector and each row of the precision matrix (s_0 = o(sqrt(n)/log
-    p), max_j s_j = o(n/log p))
-  - A design covariance whose smallest eigenvalue is bounded away from zero (1/Lambda_min^2 = O(1))
+  - An approximate inverse of the Gram/covariance matrix constructible via per-coordinate
+    sparse regressions
+  - Sparsity of both the target parameter vector and each row of the precision matrix
+    (s_0 = o(sqrt(n)/log p), max_j s_j = o(n/log p))
+  - A design covariance whose smallest eigenvalue is bounded away from zero (1/Lambda_min^2
+    = O(1))
   produces:
-  - An asymptotically Gaussian, bias-corrected estimator with sqrt(n)-rate convergence enabling pointwise
-    confidence intervals and hypothesis tests
-  - Semiparametric efficiency bound attainment (asymptotic variance equals Gauss-Markov bound for the
-    partially linear submodel)
+  - An asymptotically Gaussian, bias-corrected estimator with sqrt(n)-rate convergence
+    enabling pointwise confidence intervals and hypothesis tests
+  - Semiparametric efficiency bound attainment (asymptotic variance equals Gauss-Markov
+    bound for the partially linear submodel)
   - Studentized pivot for scale-independent inference without knowledge of noise variance
   conflicts_with:
-  - When the precision matrix rows are too dense (max_j s_j exceeds o(n/log p)), the approximate inverse
-    fails to control the remainder
-  - When the covariance has a vanishing smallest eigenvalue, the approximate inverse amplifies noise without
-    bound
-  - When the penalty subgradient structure is unknown or non-convex, KKT rewriting does not apply
+  - When the precision matrix rows are too dense (max_j s_j exceeds o(n/log p)), the
+    approximate inverse fails to control the remainder
+  - When the covariance has a vanishing smallest eigenvalue, the approximate inverse
+    amplifies noise without bound
+  - When the penalty subgradient structure is unknown or non-convex, KKT rewriting
+    does not apply
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Correct a biased sparse estimator by multiplying its penalty-induced subgradient residual
-    with an approximate inverse of the Gram matrix, exploiting KKT conditions to cancel the shrinkage
-    bias and recover an asymptotically unbiased, Gaussian-distributed estimator.
+  abstract_form: 'Correct a biased sparse estimator by multiplying its penalty-induced
+    subgradient residual with an approximate inverse of the Gram matrix, exploiting
+    KKT conditions to cancel the shrinkage bias and recover an asymptotically unbiased,
+    Gaussian-distributed estimator.
 
     '
-  before_state: 'A biased sparse estimator in a high-dimensional regime (p >> n) whose penalty-induced
-    shrinkage does not vanish at the sqrt(n) rate, preventing any tractable limiting distribution for
-    inference.
+  before_state: 'A biased sparse estimator in a high-dimensional regime (p >> n) whose
+    penalty-induced shrinkage does not vanish at the sqrt(n) rate, preventing any
+    tractable limiting distribution for inference.
 
     '
-  obstacle: 'The l1 penalty introduces a shrinkage bias term (the subgradient kappa) that is O_P(1) relative
-    to the sqrt(n) normalization, so the estimator''s distribution depends on the unknown parameter and
-    convergence is non-uniform, blocking standard confidence interval construction.
+  obstacle: 'The l1 penalty introduces a shrinkage bias term (the subgradient kappa)
+    that is O_P(1) relative to the sqrt(n) normalization, so the estimator''s distribution
+    depends on the unknown parameter and convergence is non-uniform, blocking standard
+    confidence interval construction.
 
     '
-  transformation: '(1) Rewrite the KKT conditions of the penalized estimator to isolate the bias term
-    as a subgradient residual. (2) Construct an approximate inverse Theta of the Gram matrix via per-coordinate
-    sparse regressions (nodewise lasso). (3) Multiply the KKT equation by Theta to cancel the bias, yielding
-    a corrected estimator equal to the true parameter plus a leading Gaussian term plus a negligible remainder.
+  transformation: '(1) Rewrite the KKT conditions of the penalized estimator to isolate
+    the bias term as a subgradient residual. (2) Construct an approximate inverse
+    Theta of the Gram matrix via per-coordinate sparse regressions (nodewise lasso).
+    (3) Multiply the KKT equation by Theta to cancel the bias, yielding a corrected
+    estimator equal to the true parameter plus a leading Gaussian term plus a negligible
+    remainder.
 
     '
-  invariant_exploited: 'The KKT subgradient identity: the penalty''s contribution to the estimating equation
-    is exactly characterized by the subdifferential, so multiplying by an approximate inverse of the Gram
-    matrix annihilates the bias term while preserving the Gaussian noise term, provided the approximate
-    inverse satisfies ||Sigma_hat * Theta_j^T - e_j||_inf = O_P(lambda_j / tau_j^2).
+  invariant_exploited: 'The KKT subgradient identity: the penalty''s contribution
+    to the estimating equation is exactly characterized by the subdifferential, so
+    multiplying by an approximate inverse of the Gram matrix annihilates the bias
+    term while preserving the Gaussian noise term, provided the approximate inverse
+    satisfies ||Sigma_hat * Theta_j^T - e_j||_inf = O_P(lambda_j / tau_j^2).
 
     '
-  cost_paid: 'p additional sparse regression problems (one per coordinate) to construct the approximate
-    inverse; a slightly stricter sparsity condition s_0 = o(sqrt(n)/log p) compared to the o(sqrt(n/log
-    p)) needed for mere l1-consistency; variance inflation from the approximate (not exact) inverse of
-    the Gram matrix.
+  cost_paid: 'p additional sparse regression problems (one per coordinate) to construct
+    the approximate inverse; a slightly stricter sparsity condition s_0 = o(sqrt(n)/log
+    p) compared to the o(sqrt(n/log p)) needed for mere l1-consistency; variance inflation
+    from the approximate (not exact) inverse of the Gram matrix.
 
     '
   preconditions:
   - The biased estimator satisfies known KKT/subgradient conditions (convex penalty)
-  - The Gram matrix is approximately invertible with sparse rows in its inverse (row sparsity s_j = o(n/log
-    p))
+  - The Gram matrix is approximately invertible with sparse rows in its inverse (row
+    sparsity s_j = o(n/log p))
   - The smallest eigenvalue of the design covariance is bounded away from zero
-  - The noise has finite variance and the design satisfies sub-Gaussian or bounded-moment conditions
+  - The noise has finite variance and the design satisfies sub-Gaussian or bounded-moment
+    conditions
   failure_modes:
-  - When precision matrix rows are too dense, the approximate inverse cannot control the remainder Delta,
-    destroying asymptotic normality
-  - When the covariance is near-singular (Lambda_min -> 0), the approximate inverse amplifies noise, inflating
-    variance beyond any useful bound
-  - When the penalty is non-convex or the subgradient is unknown, the KKT rewriting step is inapplicable
-  - When the sparsity condition s_0 = o(sqrt(n)/log p) is violated, the remainder Delta does not vanish
-    at the required rate
+  - When precision matrix rows are too dense, the approximate inverse cannot control
+    the remainder Delta, destroying asymptotic normality
+  - When the covariance is near-singular (Lambda_min -> 0), the approximate inverse
+    amplifies noise, inflating variance beyond any useful bound
+  - When the penalty is non-convex or the subgradient is unknown, the KKT rewriting
+    step is inapplicable
+  - When the sparsity condition s_0 = o(sqrt(n)/log p) is violated, the remainder
+    Delta does not vanish at the required rate
 sources:
 - id: ARXIV-1303.0518
-  title: On asymptotically optimal confidence regions and tests for high-dimensional models
+  title: On asymptotically optimal confidence regions and tests for high-dimensional
+    models
   url: https://doi.org/10.1214/14-aos1221
 solves:
 - P-on-asymptotically-optimal-confidence-regions-and-tests-f
@@ -195,6 +215,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

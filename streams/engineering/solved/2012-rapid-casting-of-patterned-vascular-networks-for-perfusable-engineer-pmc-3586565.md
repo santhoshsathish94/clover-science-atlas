@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3586565
 kind: solved_problem
-title: Rapid casting of patterned vascular networks for perfusable engineered three-dimensional tissues
+title: Rapid casting of patterned vascular networks for perfusable engineered three-dimensional
+  tissues
 year: 2012
 streams:
 - engineering
@@ -12,148 +13,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 280d322d815e208dc1e516ee8b1dd3e22f2b546db9db240d9cc2fd90a820541b
-one_sentence_insight: A rigid carbohydrate glass lattice 3D-printed inside living cell-laden hydrogel
-  dissolves away in minutes, leaving behind a seamless, perfusable vascular network.
-the_trick: A sucrose–glucose–dextran glass is stiff enough (Young's modulus ≈ 1 GPa) to self-support an
-  open 3D lattice at room temperature, yet dissolves rapidly in aqueous media near 37 °C, so it can be
-  cast into living tissue and washed away in minutes without harming cells. A thin PDLGA coating on the
-  printed lattice prevents osmotic shock to encapsulated cells during dissolution, bridging the gap between
+one_sentence_insight: A rigid carbohydrate glass lattice 3D-printed inside living
+  cell-laden hydrogel dissolves away in minutes, leaving behind a seamless, perfusable
+  vascular network.
+the_trick: A sucrose–glucose–dextran glass is stiff enough (Young's modulus ≈ 1 GPa)
+  to self-support an open 3D lattice at room temperature, yet dissolves rapidly in
+  aqueous media near 37 °C, so it can be cast into living tissue and washed away in
+  minutes without harming cells. A thin PDLGA coating on the printed lattice prevents
+  osmotic shock to encapsulated cells during dissolution, bridging the gap between
   mechanical rigidity and biocompatibility.
-counterfactual: Without a sacrificial template, dense 3D cell constructs develop a necrotic core because
-  diffusion alone cannot sustain physiologic cell densities (10–500 million cells/mL) beyond roughly 100–200
-  µm from any surface. Cells in the interior starve of oxygen and nutrients regardless of how the surrounding
-  matrix is formulated.
+counterfactual: Without a sacrificial template, dense 3D cell constructs develop a
+  necrotic core because diffusion alone cannot sustain physiologic cell densities
+  (10–500 million cells/mL) beyond roughly 100–200 µm from any surface. Cells in the
+  interior starve of oxygen and nutrients regardless of how the surrounding matrix
+  is formulated.
 enabling_conditions:
-- Carbohydrate glass has Young's modulus ~1 GPa, sufficient to self-support an open 3D lattice at room
-  temperature
+- Carbohydrate glass has Young's modulus ~1 GPa, sufficient to self-support an open
+  3D lattice at room temperature
 - Glass dissolves in minutes in aqueous media at physiological temperature (~37 °C)
-- Glass is optically transparent in 365–550 nm range, avoiding shadowing artifacts during photopolymerization
-- Glucose prevents sucrose recrystallization; dextran reinforces thermal stability of the glass
+- Glass is optically transparent in 365–550 nm range, avoiding shadowing artifacts
+  during photopolymerization
+- Glucose prevents sucrose recrystallization; dextran reinforces thermal stability
+  of the glass
 - PDLGA coating prevents osmotic shock to encapsulated cells during dissolution
-- Filament diameter is tunable via nozzle translational velocity following a power-law relationship
+- Filament diameter is tunable via nozzle translational velocity following a power-law
+  relationship
 problem_structure:
-  objects: A sacrificial rigid lattice (carbohydrate glass) embedded in a cell-laden extracellular matrix
-    (ECM) prepolymer, with tunable filament geometry, junction topology, and channel network architecture.
-  unknown: A monolithic, interconnected, perfusable channel network with smooth walls and branched junctions,
-    formed inside a thick 3D cell-laden hydrogel without seams or lamination artifacts.
-  constraints: The sacrificial material must be simultaneously mechanically rigid (Young's modulus ~1
-    GPa) to hold an open lattice, biocompatible enough to dissolve without harming cells, optically transparent
-    to avoid photopolymerization shadowing, and compatible with diverse ECM chemistries and crosslinking
-    mechanisms (photopolymerization, enzymatic, ionic, thermal).
-  objective: Maximize cell viability and metabolic function in the interior of thick 3D constructs by
-    ensuring every region is within diffusion distance of a perfusable channel, validated by albumin secretion,
-    urea synthesis, and sustained blood perfusion.
-  regime: Physiologically relevant cell densities (10–500 million cells/mL) in centimeter-scale 3D constructs
-    where pure diffusion fails; room-temperature processing with physiological-temperature dissolution.
-  invariants: Channel network must remain open, smooth-walled, and leak-free under both laminar and pulsatile
-    flow; junction topology must support branched flow; ECM material identity and crosslinking chemistry
-    must not alter channel integrity after dissolution.
+  objects: A sacrificial rigid lattice (carbohydrate glass) embedded in a cell-laden
+    extracellular matrix (ECM) prepolymer, with tunable filament geometry, junction
+    topology, and channel network architecture.
+  unknown: A monolithic, interconnected, perfusable channel network with smooth walls
+    and branched junctions, formed inside a thick 3D cell-laden hydrogel without seams
+    or lamination artifacts.
+  constraints: The sacrificial material must be simultaneously mechanically rigid
+    (Young's modulus ~1 GPa) to hold an open lattice, biocompatible enough to dissolve
+    without harming cells, optically transparent to avoid photopolymerization shadowing,
+    and compatible with diverse ECM chemistries and crosslinking mechanisms (photopolymerization,
+    enzymatic, ionic, thermal).
+  objective: Maximize cell viability and metabolic function in the interior of thick
+    3D constructs by ensuring every region is within diffusion distance of a perfusable
+    channel, validated by albumin secretion, urea synthesis, and sustained blood perfusion.
+  regime: Physiologically relevant cell densities (10–500 million cells/mL) in centimeter-scale
+    3D constructs where pure diffusion fails; room-temperature processing with physiological-temperature
+    dissolution.
+  invariants: Channel network must remain open, smooth-walled, and leak-free under
+    both laminar and pulsatile flow; junction topology must support branched flow;
+    ECM material identity and crosslinking chemistry must not alter channel integrity
+    after dissolution.
 failed_attempts:
-- approach: Layer-by-layer assembly (molding trenches into individual layers, then aligning and laminating)
+- approach: Layer-by-layer assembly (molding trenches into individual layers, then
+    aligning and laminating)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Iterative lamination introduced seams and structural artifacts throughout the construct,
-    constrained material and cell-type choices, and was too slow for practical fabrication.
+  why_it_failed: Iterative lamination introduced seams and structural artifacts throughout
+    the construct, constrained material and cell-type choices, and was too slow for
+    practical fabrication.
   span: s:004
 - approach: Bioprinting (dropwise deposition of cells and matrix)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Bioprinting was a slow serial process with fundamental limitations on print resolution,
-    compatible materials, and viable cell types, preventing creation of complex interconnected networks.
+  why_it_failed: Bioprinting was a slow serial process with fundamental limitations
+    on print resolution, compatible materials, and viable cell types, preventing creation
+    of complex interconnected networks.
   span: s:004
 - approach: Sacrificial molding with rigid lattices cast into rubber or plastic
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Earlier proof-of-concept sacrificial approaches used materials that were not cytocompatible
-    and could not be used in the presence of living cells encapsulated in a biologically relevant ECM.
+  why_it_failed: Earlier proof-of-concept sacrificial approaches used materials that
+    were not cytocompatible and could not be used in the presence of living cells
+    encapsulated in a biologically relevant ECM.
   span: s:004
 operator_interface:
   requires:
-  - A rigid sacrificial scaffold material whose Young's modulus exceeds the surrounding medium's by ≥3
-    orders of magnitude yet dissolves completely in the solvent compatible with the target medium
-  - A dissolution-triggering condition (solvent contact, temperature, or pH) that is orthogonal to the
-    setting/crosslinking conditions of the surrounding medium
-  - A coating or barrier layer that prevents osmotic shock from the dissolving scaffold to the surrounding
-    medium during removal
-  - A fabrication method capable of depositing the scaffold material in arbitrary 3D geometries with controlled
-    filament diameter
+  - A rigid sacrificial scaffold material whose Young's modulus exceeds the surrounding
+    medium's by ≥3 orders of magnitude yet dissolves completely in the solvent compatible
+    with the target medium
+  - A dissolution-triggering condition (solvent contact, temperature, or pH) that
+    is orthogonal to the setting/crosslinking conditions of the surrounding medium
+  - A coating or barrier layer that prevents osmotic shock from the dissolving scaffold
+    to the surrounding medium during removal
+  - A fabrication method capable of depositing the scaffold material in arbitrary
+    3D geometries with controlled filament diameter
   produces:
-  - A monolithic surrounding medium containing embedded, interconnected, open channels of arbitrary topology
-    with smooth walls and seamless junctions
-  - Channel network geometry fully specified by the printed scaffold topology, tunable via a single velocity-diameter
-    power law
+  - A monolithic surrounding medium containing embedded, interconnected, open channels
+    of arbitrary topology with smooth walls and seamless junctions
+  - Channel network geometry fully specified by the printed scaffold topology, tunable
+    via a single velocity-diameter power law
   conflicts_with:
-  - Surrounding medium crosslinking conditions (high temperature, aggressive solvents, extreme pH) that
-    degrade or prematurely dissolve the sacrificial scaffold
-  - Scaffold material that is hygroscopic when ambient storage conditions cannot maintain dryness (e.g.,
-    humidity control or vacuum required)
-  - Target geometries requiring feature sizes below the minimum printable filament diameter set by the
-    power-law drawing limit
+  - Surrounding medium crosslinking conditions (high temperature, aggressive solvents,
+    extreme pH) that degrade or prematurely dissolve the sacrificial scaffold
+  - Scaffold material that is hygroscopic when ambient storage conditions cannot maintain
+    dryness (e.g., humidity control or vacuum required)
+  - Target geometries requiring feature sizes below the minimum printable filament
+    diameter set by the power-law drawing limit
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: sacrificial_scaffold_dissolution
-  abstract_form: 'Embed a rigid, dissolution-labile scaffold of arbitrary 3D topology into a deformable
-    medium, then selectively remove the scaffold to leave behind a monolithic medium containing open,
-    interconnected void channels conforming to the scaffold''s geometry.
+  abstract_form: 'Embed a rigid, dissolution-labile scaffold of arbitrary 3D topology
+    into a deformable medium, then selectively remove the scaffold to leave behind
+    a monolithic medium containing open, interconnected void channels conforming to
+    the scaffold''s geometry.
 
     '
-  before_state: 'A dense, continuous medium with no internal channels, unable to support transport through
-    its interior volume; a separate rigid scaffold material exists that can be fabricated into arbitrary
-    3D lattice geometries but has not yet been integrated with the medium.
+  before_state: 'A dense, continuous medium with no internal channels, unable to support
+    transport through its interior volume; a separate rigid scaffold material exists
+    that can be fabricated into arbitrary 3D lattice geometries but has not yet been
+    integrated with the medium.
 
     '
-  obstacle: 'Transport through the interior of a dense medium is limited by passive diffusion over distances
-    exceeding a critical threshold, causing functional failure in the core; prior channel-creation methods
-    either introduce structural seams at layer interfaces or require fabrication conditions incompatible
-    with the medium''s composition or biological payload.
+  obstacle: 'Transport through the interior of a dense medium is limited by passive
+    diffusion over distances exceeding a critical threshold, causing functional failure
+    in the core; prior channel-creation methods either introduce structural seams
+    at layer interfaces or require fabrication conditions incompatible with the medium''s
+    composition or biological payload.
 
     '
-  transformation: '(1) Fabricate a rigid scaffold into the desired 3D channel topology using a material
-    whose stiffness (E_scaffold ≫ E_medium) supports self-standing open lattices at ambient conditions.
-    (2) Encapsulate the scaffold within the medium and set the medium around it. (3) Apply a dissolution
-    condition selective for the scaffold material but inert to the set medium, optionally mediated by
-    a thin barrier coating to prevent osmotic damage during dissolution. (4) The scaffold dissolves and
-    flows out, leaving open, interconnected channels with smooth walls and seamless junctions within the
-    monolithic medium.
+  transformation: '(1) Fabricate a rigid scaffold into the desired 3D channel topology
+    using a material whose stiffness (E_scaffold ≫ E_medium) supports self-standing
+    open lattices at ambient conditions. (2) Encapsulate the scaffold within the medium
+    and set the medium around it. (3) Apply a dissolution condition selective for
+    the scaffold material but inert to the set medium, optionally mediated by a thin
+    barrier coating to prevent osmotic damage during dissolution. (4) The scaffold
+    dissolves and flows out, leaving open, interconnected channels with smooth walls
+    and seamless junctions within the monolithic medium.
 
     '
-  invariant_exploited: 'Exploits a three-order-of-magnitude gap in elastic modulus between scaffold and
-    medium (E_scaffold ~ 1 GPa vs. E_medium ~ kPa–MPa) combined with a sharp solubility asymmetry: the
-    scaffold is a non-crystallizing amorphous glass that is kinetically stable at ambient temperature
-    but dissolves rapidly on contact with aqueous solvent, enabling selective removal without mechanical
+  invariant_exploited: 'Exploits a three-order-of-magnitude gap in elastic modulus
+    between scaffold and medium (E_scaffold ~ 1 GPa vs. E_medium ~ kPa–MPa) combined
+    with a sharp solubility asymmetry: the scaffold is a non-crystallizing amorphous
+    glass that is kinetically stable at ambient temperature but dissolves rapidly
+    on contact with aqueous solvent, enabling selective removal without mechanical
     or chemical damage to the surrounding medium.
 
     '
-  cost_paid: 'An additional material (the scaffold) and an additional fabrication step (scaffold printing)
-    plus a coating step and a dissolution step; the scaffold material must be stored under controlled
-    humidity to prevent premature moisture absorption; the medium''s crosslinking conditions must be compatible
-    with the scaffold''s stability window; resolution is limited by the minimum printable filament diameter
-    governed by a power-law velocity-diameter relationship.
+  cost_paid: 'An additional material (the scaffold) and an additional fabrication
+    step (scaffold printing) plus a coating step and a dissolution step; the scaffold
+    material must be stored under controlled humidity to prevent premature moisture
+    absorption; the medium''s crosslinking conditions must be compatible with the
+    scaffold''s stability window; resolution is limited by the minimum printable filament
+    diameter governed by a power-law velocity-diameter relationship.
 
     '
   preconditions:
-  - A scaffold material exists with stiffness ≫ surrounding medium yet fully soluble in a solvent that
-    does not disrupt the set medium
-  - The surrounding medium can be set (crosslinked, gelled, or solidified) under conditions that do not
-    degrade or prematurely dissolve the scaffold
-  - The desired channel topology is fabricable by the chosen scaffold deposition method at the required
-    feature resolution
-  - An osmotic barrier coating can be applied to the scaffold without blocking its dissolution or altering
-    channel surface properties adversely
+  - A scaffold material exists with stiffness ≫ surrounding medium yet fully soluble
+    in a solvent that does not disrupt the set medium
+  - The surrounding medium can be set (crosslinked, gelled, or solidified) under conditions
+    that do not degrade or prematurely dissolve the scaffold
+  - The desired channel topology is fabricable by the chosen scaffold deposition method
+    at the required feature resolution
+  - An osmotic barrier coating can be applied to the scaffold without blocking its
+    dissolution or altering channel surface properties adversely
   failure_modes:
-  - Medium crosslinking conditions (temperature, pH, reactive species) exceed the scaffold's stability
-    window, causing premature or incomplete dissolution
-  - Scaffold absorbs ambient moisture before encapsulation, losing rigidity and collapsing the intended
-    lattice geometry
-  - Osmotic pressure differential during dissolution overwhelms the barrier coating, causing cell or matrix
-    damage near channel walls
-  - Minimum printable filament diameter (set by the power-law drawing limit) is larger than the desired
-    channel feature size, limiting resolution
-  - Channel topology contains isolated (non-interconnected) voids that cannot be cleared by dissolution
-    flow, leaving trapped scaffold residue
+  - Medium crosslinking conditions (temperature, pH, reactive species) exceed the
+    scaffold's stability window, causing premature or incomplete dissolution
+  - Scaffold absorbs ambient moisture before encapsulation, losing rigidity and collapsing
+    the intended lattice geometry
+  - Osmotic pressure differential during dissolution overwhelms the barrier coating,
+    causing cell or matrix damage near channel walls
+  - Minimum printable filament diameter (set by the power-law drawing limit) is larger
+    than the desired channel feature size, limiting resolution
+  - Channel topology contains isolated (non-interconnected) voids that cannot be cleared
+    by dissolution flow, leaving trapped scaffold residue
 sources:
 - id: PMC-3586565
-  title: Rapid casting of patterned vascular networks for perfusable engineered three-dimensional tissues
+  title: Rapid casting of patterned vascular networks for perfusable engineered three-dimensional
+    tissues
   url: https://doi.org/10.1038/nmat3357
 solves:
 - P-rapid-casting-of-patterned-vascular-networks-for-perfusa
@@ -194,6 +218,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,149 +12,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 15a115794b4ed465aa08062d103a2abd8533327353f7091870e5f5ccc8693208
-one_sentence_insight: FEniCS 1.5 turned automated finite element computing into a production-grade parallel
-  platform by redesigning its symbolic core, enabling multimesh coupling, and scaling past 12 billion
-  degrees of freedom.
-the_trick: A unified architecture where UFL represents equations as symbolic expression trees, mshr builds
-  complex geometries from CSG primitives with Boolean operations, and multimesh methods couple non-matching
-  meshes through Nitsche's method with ghost-penalty stabilization. The symbolic core was restructured
-  to reduce memory and performance overhead, while parallel infrastructure was overhauled with local process-wise
-  DOF indexing and full 64-bit index support.
-counterfactual: Without the UFL symbolic core redesign and the switch to local process-wise DOF indexing,
-  symbolic computation overhead would have remained a limiting factor for parallel scalability via Amdahl's
-  law, especially when combined with high-level algorithms like dolfin-adjoint.
+one_sentence_insight: FEniCS 1.5 turned automated finite element computing into a
+  production-grade parallel platform by redesigning its symbolic core, enabling multimesh
+  coupling, and scaling past 12 billion degrees of freedom.
+the_trick: A unified architecture where UFL represents equations as symbolic expression
+  trees, mshr builds complex geometries from CSG primitives with Boolean operations,
+  and multimesh methods couple non-matching meshes through Nitsche's method with ghost-penalty
+  stabilization. The symbolic core was restructured to reduce memory and performance
+  overhead, while parallel infrastructure was overhauled with local process-wise DOF
+  indexing and full 64-bit index support.
+counterfactual: Without the UFL symbolic core redesign and the switch to local process-wise
+  DOF indexing, symbolic computation overhead would have remained a limiting factor
+  for parallel scalability via Amdahl's law, especially when combined with high-level
+  algorithms like dolfin-adjoint.
 enabling_conditions:
-- Redesigned UFL symbolic core (ufl.core and ufl.corealg) reducing expression-tree overhead
+- Redesigned UFL symbolic core (ufl.core and ufl.corealg) reducing expression-tree
+  overhead
 - Local process-wise DOF indexing replacing global indexing for parallel scalability
 - Full 64-bit index support enabling problems exceeding 2^32 degrees of freedom
 - Parallel interior facet integrals enabling discontinuous Galerkin methods in parallel
 - Nitsche's method with ghost-penalty stabilization for multimesh (CutFEM) coupling
 - CSG-based mesh generation via mshr with Boolean operations on geometric primitives
 problem_structure:
-  objects: Partial differential equations represented as symbolic expression trees (UFL), finite element
-    meshes (including non-matching overlapping meshes), degree-of-freedom maps, and variational forms
-    defined over function spaces.
-  unknown: The discrete solution field (nodal values of the finite element approximation) to a given PDE,
-    and the optimal parallel decomposition enabling that solution at extreme scale.
-  constraints: Equations must be expressible in UFL's symbolic form; meshes must satisfy conformity or
-    be coupled via Nitsche's method with sufficient penalty; parallel decomposition must respect Amdahl's
-    law limits on serial overhead; DOF indices must fit in 64-bit integers.
-  objective: Solve partial differential equations accurately and efficiently at scale, minimizing symbolic
-    computation overhead and maximizing parallel throughput across thousands of cores.
-  regime: Large-scale parallel finite element computing on distributed-memory clusters, ranging from millions
-    to billions of degrees of freedom across thousands of processor cores.
-  invariants: The positive-definiteness of the Nitsche penalty term (α/h)·Σ jump(u)² ensures stability
-    of the multimesh formulation; sparsity patterns remain clustered around the diagonal under improved
-    DOF map ordering; the variational formulation preserves Galerkin orthogonality on each subdomain.
+  objects: Partial differential equations represented as symbolic expression trees
+    (UFL), finite element meshes (including non-matching overlapping meshes), degree-of-freedom
+    maps, and variational forms defined over function spaces.
+  unknown: The discrete solution field (nodal values of the finite element approximation)
+    to a given PDE, and the optimal parallel decomposition enabling that solution
+    at extreme scale.
+  constraints: Equations must be expressible in UFL's symbolic form; meshes must satisfy
+    conformity or be coupled via Nitsche's method with sufficient penalty; parallel
+    decomposition must respect Amdahl's law limits on serial overhead; DOF indices
+    must fit in 64-bit integers.
+  objective: Solve partial differential equations accurately and efficiently at scale,
+    minimizing symbolic computation overhead and maximizing parallel throughput across
+    thousands of cores.
+  regime: Large-scale parallel finite element computing on distributed-memory clusters,
+    ranging from millions to billions of degrees of freedom across thousands of processor
+    cores.
+  invariants: The positive-definiteness of the Nitsche penalty term (α/h)·Σ jump(u)²
+    ensures stability of the multimesh formulation; sparsity patterns remain clustered
+    around the diagonal under improved DOF map ordering; the variational formulation
+    preserves Galerkin orthogonality on each subdomain.
 failed_attempts:
 - approach: Unoptimized symbolic expression tree evaluation in UFL for nonlinear problems
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: For nonlinear equations with large expression trees, the performance and memory overhead
-    of symbolic computations and form compiler algorithms became significant, and this overhead limited
-    parallel scalability according to Amdahl's law, especially when combined with high-level algorithms
-    like dolfin-adjoint that rely extensively on UFL symbolic algorithms.
+  why_it_failed: For nonlinear equations with large expression trees, the performance
+    and memory overhead of symbolic computations and form compiler algorithms became
+    significant, and this overhead limited parallel scalability according to Amdahl's
+    law, especially when combined with high-level algorithms like dolfin-adjoint that
+    rely extensively on UFL symbolic algorithms.
   span: s:006
-- approach: Global (non-process-wise) degree-of-freedom indexing with 32-bit index limits
+- approach: Global (non-process-wise) degree-of-freedom indexing with 32-bit index
+    limits
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Prior DOF indexing was global rather than local to each process, and support for problems
-    exceeding 2^32 DOFs was absent, capping the problem size and degrading parallel performance and memory
-    use during DOF map construction.
+  why_it_failed: Prior DOF indexing was global rather than local to each process,
+    and support for problems exceeding 2^32 DOFs was absent, capping the problem size
+    and degrading parallel performance and memory use during DOF map construction.
   span: s:002
 - approach: Discontinuous Galerkin methods without parallel interior facet integrals
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Discontinuous Galerkin methods could not run in parallel because interior facet integrals
-    were unsupported, removing an entire class of methods from the parallel computing capability of the
-    platform.
+  why_it_failed: Discontinuous Galerkin methods could not run in parallel because
+    interior facet integrals were unsupported, removing an entire class of methods
+    from the parallel computing capability of the platform.
   span: s:002
 - approach: Just-in-time compilation of generated code on large parallel machines
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Just-in-time compilation placed heavy load on the filesystem, which could become a bottleneck
-    on large machines, limiting the scalability of the automated compilation pipeline.
+  why_it_failed: Just-in-time compilation placed heavy load on the filesystem, which
+    could become a bottleneck on large machines, limiting the scalability of the automated
+    compilation pipeline.
   span: s:002
 operator_interface:
   requires:
-  - A variational (weak) formulation expressible as symbolic expression trees over a function space
-  - A domain decomposable into two or more overlapping or non-matching sub-meshes with known intersection
-    geometry
+  - A variational (weak) formulation expressible as symbolic expression trees over
+    a function space
+  - A domain decomposable into two or more overlapping or non-matching sub-meshes
+    with known intersection geometry
   - A parallel runtime supporting process-wise local indexing and 64-bit integer addressing
   - CSG or equivalent constructive primitives for domain geometry specification
   produces:
-  - A globally coupled linear or nonlinear system assembled from non-matching sub-mesh discretizations
-    with Nitsche interface continuity
-  - Scalable parallel solve capability up to >2^32 degrees of freedom with diagonal-clustered sparsity
-    patterns
-  - Symbolic expression trees with reduced memory and computation overhead enabling high-level algorithmic
-    layers (e.g., adjoint optimization)
+  - A globally coupled linear or nonlinear system assembled from non-matching sub-mesh
+    discretizations with Nitsche interface continuity
+  - Scalable parallel solve capability up to >2^32 degrees of freedom with diagonal-clustered
+    sparsity patterns
+  - Symbolic expression trees with reduced memory and computation overhead enabling
+    high-level algorithmic layers (e.g., adjoint optimization)
   conflicts_with:
-  - Problems requiring a single conforming mesh where Nitsche ghost-penalty adds unnecessary stabilization
-    cost
-  - Domains where CSG Boolean operations cannot represent the geometry (e.g., highly irregular boundaries
-    without analytic primitives)
-  - Systems where just-in-time compilation filesystem load dominates (very large core counts with small
-    per-core work)
+  - Problems requiring a single conforming mesh where Nitsche ghost-penalty adds unnecessary
+    stabilization cost
+  - Domains where CSG Boolean operations cannot represent the geometry (e.g., highly
+    irregular boundaries without analytic primitives)
+  - Systems where just-in-time compilation filesystem load dominates (very large core
+    counts with small per-core work)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous computational problem defined over multiple non-matching discretizations
-    of a shared domain is reduced to a single unified variational system by (1) redesigning the symbolic
-    representation layer to eliminate parallel scalability bottlenecks, (2) replacing global indexing
-    with local process-wise addressing to remove memory and address-space ceilings, and (3) coupling sub-problems
-    across mesh interfaces via a penalized weak-form continuity condition (Nitsche''s method with ghost-penalty
-    stabilization).
+  abstract_form: 'A heterogeneous computational problem defined over multiple non-matching
+    discretizations of a shared domain is reduced to a single unified variational
+    system by (1) redesigning the symbolic representation layer to eliminate parallel
+    scalability bottlenecks, (2) replacing global indexing with local process-wise
+    addressing to remove memory and address-space ceilings, and (3) coupling sub-problems
+    across mesh interfaces via a penalized weak-form continuity condition (Nitsche''s
+    method with ghost-penalty stabilization).
 
     '
-  before_state: 'A system of differential equations on a complex domain, discretized by finite elements
-    on one or more meshes, where symbolic computation overhead limits parallel scalability, global DOF
-    indexing caps problem size at 2^32, discontinuous Galerkin methods cannot run in parallel, and no
-    unified framework exists for coupling solutions across non-matching discretizations.
+  before_state: 'A system of differential equations on a complex domain, discretized
+    by finite elements on one or more meshes, where symbolic computation overhead
+    limits parallel scalability, global DOF indexing caps problem size at 2^32, discontinuous
+    Galerkin methods cannot run in parallel, and no unified framework exists for coupling
+    solutions across non-matching discretizations.
 
     '
-  obstacle: 'The symbolic computation layer (expression tree traversal, form compilation) incurs O(tree_size)
-    overhead per evaluation that becomes the serial bottleneck under Amdahl''s law in parallel; simultaneously,
-    global DOF indexing creates a memory and address-space ceiling, and non-matching mesh interfaces lack
-    a variationally consistent coupling mechanism.
+  obstacle: 'The symbolic computation layer (expression tree traversal, form compilation)
+    incurs O(tree_size) overhead per evaluation that becomes the serial bottleneck
+    under Amdahl''s law in parallel; simultaneously, global DOF indexing creates a
+    memory and address-space ceiling, and non-matching mesh interfaces lack a variationally
+    consistent coupling mechanism.
 
     '
-  transformation: 'Three coordinated sub-transformations: (a) redesign the symbolic core so expression
-    tree nodes carry structured attributes reducing traversal overhead; (b) switch from global to process-local
-    DOF indexing with 64-bit support, enabling parallel assembly without global synchronization; (c) formulate
-    the coupled problem on a product function space of independent sub-mesh spaces, imposing interface
-    continuity weakly via Nitsche''s method (symmetric or adjoint-consistent) augmented with ghost-penalty
-    terms on cut cells for coercivity.
+  transformation: 'Three coordinated sub-transformations: (a) redesign the symbolic
+    core so expression tree nodes carry structured attributes reducing traversal overhead;
+    (b) switch from global to process-local DOF indexing with 64-bit support, enabling
+    parallel assembly without global synchronization; (c) formulate the coupled problem
+    on a product function space of independent sub-mesh spaces, imposing interface
+    continuity weakly via Nitsche''s method (symmetric or adjoint-consistent) augmented
+    with ghost-penalty terms on cut cells for coercivity.
 
     '
-  invariant_exploited: 'The variational (weak) formulation''s bilinear structure permits assembly over
-    independent sub-domains and coupling through interface integrals alone — the Galerkin orthogonality
-    and coercivity of the Nitsche-penalized bilinear form guarantee well-posedness of the coupled system
-    without requiring mesh conformity.
+  invariant_exploited: 'The variational (weak) formulation''s bilinear structure permits
+    assembly over independent sub-domains and coupling through interface integrals
+    alone — the Galerkin orthogonality and coercivity of the Nitsche-penalized bilinear
+    form guarantee well-posedness of the coupled system without requiring mesh conformity.
 
     '
-  cost_paid: '(1) Nitsche penalty parameter α/h introduces a mesh-size-dependent stabilization term that
-    must be tuned (α too small → instability; α too large → ill-conditioning). (2) Ghost-penalty terms
-    add non-zero entries to rows far from the physical interface, slightly degrading sparsity. (3) Just-in-time
-    compilation filesystem load remains a bottleneck at extreme core counts. (4) The multimesh C++ interface
-    requires explicit function-space construction, reducing automation compared to single-mesh workflows.
+  cost_paid: '(1) Nitsche penalty parameter α/h introduces a mesh-size-dependent stabilization
+    term that must be tuned (α too small → instability; α too large → ill-conditioning).
+    (2) Ghost-penalty terms add non-zero entries to rows far from the physical interface,
+    slightly degrading sparsity. (3) Just-in-time compilation filesystem load remains
+    a bottleneck at extreme core counts. (4) The multimesh C++ interface requires
+    explicit function-space construction, reducing automation compared to single-mesh
+    workflows.
 
     '
   preconditions:
-  - The problem admits a weak/variational formulation (bilinear or semilinear form on a Sobolev-type space)
-  - Sub-meshes have known, computable intersections (for CutFEM quadrature on cut cells)
-  - The parallel runtime supports process-local indexing and inter-process communication for ghost-layer
-    exchange
-  - Domain geometry is expressible via CSG primitives with Boolean operations (or a pre-existing mesh
-    is provided)
+  - The problem admits a weak/variational formulation (bilinear or semilinear form
+    on a Sobolev-type space)
+  - Sub-meshes have known, computable intersections (for CutFEM quadrature on cut
+    cells)
+  - The parallel runtime supports process-local indexing and inter-process communication
+    for ghost-layer exchange
+  - Domain geometry is expressible via CSG primitives with Boolean operations (or
+    a pre-existing mesh is provided)
   failure_modes:
-  - If the penalty parameter α is insufficiently large relative to the polynomial degree, the ghost-penalty
-    coercivity estimate fails and the coupled system becomes ill-conditioned or indefinite
-  - If sub-mesh intersections are degenerate (e.g., a cut cell has vanishing volume), quadrature rules
-    on cut cells lose accuracy or break down
-  - If the symbolic expression tree is extremely deep (high-order compositions), even the redesigned core
-    may not fully eliminate the serial bottleneck, re-introducing Amdahl's law limitation
-  - If the domain geometry cannot be represented by CSG Boolean operations on primitives, mesh generation
-    fails or produces poor-quality elements at the boundary
+  - If the penalty parameter α is insufficiently large relative to the polynomial
+    degree, the ghost-penalty coercivity estimate fails and the coupled system becomes
+    ill-conditioned or indefinite
+  - If sub-mesh intersections are degenerate (e.g., a cut cell has vanishing volume),
+    quadrature rules on cut cells lose accuracy or break down
+  - If the symbolic expression tree is extremely deep (high-order compositions), even
+    the redesigned core may not fully eliminate the serial bottleneck, re-introducing
+    Amdahl's law limitation
+  - If the domain geometry cannot be represented by CSG Boolean operations on primitives,
+    mesh generation fails or produces poor-quality elements at the boundary
 sources:
 - id: W2212370034
   title: The FEniCS Project Version 1.5
@@ -205,6 +227,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

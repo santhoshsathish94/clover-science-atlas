@@ -12,156 +12,175 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ae30be18e59e756255e6c6f01611fa568067a1755ae6449867ea84da3c03c806
-one_sentence_insight: Common SNPs genotyped on standard arrays collectively explain 45% of height variance,
-  nearly ten times what individually significant GWAS hits captured, proving most heritability is undetected
-  rather than missing.
-the_trick: Instead of testing each SNP individually, fit all ~295K SNPs simultaneously as random effects
-  in a linear mixed model and estimate a genomic relationship matrix from the full SNP set. Correct for
-  incomplete linkage disequilibrium between assayed SNPs and unobserved causal variants using an empirically
-  calibrated constant c derived from regressing relationships at simulated low-MAF causal loci on relationships
+one_sentence_insight: Common SNPs genotyped on standard arrays collectively explain
+  45% of height variance, nearly ten times what individually significant GWAS hits
+  captured, proving most heritability is undetected rather than missing.
+the_trick: Instead of testing each SNP individually, fit all ~295K SNPs simultaneously
+  as random effects in a linear mixed model and estimate a genomic relationship matrix
+  from the full SNP set. Correct for incomplete linkage disequilibrium between assayed
+  SNPs and unobserved causal variants using an empirically calibrated constant c derived
+  from regressing relationships at simulated low-MAF causal loci on relationships
   from the full SNP set.
-counterfactual: Without the LD-correction adjustment, the variance-explained estimate remains at 0.45
-  rather than rising to 0.84, leaving a large unexplained gap relative to the ~0.8 heritability estimate
-  from family studies. The method would systematically underestimate causal-variant contributions whenever
-  causal variants have lower MAF than genotyped SNPs.
+counterfactual: Without the LD-correction adjustment, the variance-explained estimate
+  remains at 0.45 rather than rising to 0.84, leaving a large unexplained gap relative
+  to the ~0.8 heritability estimate from family studies. The method would systematically
+  underestimate causal-variant contributions whenever causal variants have lower MAF
+  than genotyped SNPs.
 enabling_conditions:
-- Large dense SNP array (~295K autosomal SNPs) providing sufficient coverage of common variation
+- Large dense SNP array (~295K autosomal SNPs) providing sufficient coverage of common
+  variation
 - Linear mixed model framework allowing all SNPs to be treated as random effects simultaneously
-- Empirical calibration of LD-correction constant c via regression of simulated causal-locus relationships
-  on full-SNP relationships
-- Assumption of additive genetic effects (narrow-sense heritability) as the relevant genetic architecture
-- Sufficient sample size (~4000 individuals) to yield stable REML estimates with manageable standard errors
+- Empirical calibration of LD-correction constant c via regression of simulated causal-locus
+  relationships on full-SNP relationships
+- Assumption of additive genetic effects (narrow-sense heritability) as the relevant
+  genetic architecture
+- Sufficient sample size (~4000 individuals) to yield stable REML estimates with manageable
+  standard errors
 problem_structure:
-  objects: A genomic relationship matrix A constructed from ~295K SNP genotypes across ~4000 unrelated
-    individuals, a standardized height phenotype vector, and a calibrated LD-correction constant c encoding
-    the MAF gap between assayed SNPs and unobserved causal variants.
-  unknown: The proportion of phenotypic variance explained by all common SNPs collectively (h²_SNP), and
-    by extension the total narrow-sense heritability attributable to causal variants after LD-correction
-    adjustment.
-  constraints: Additive genetic effects only; SNPs must be in linkage disequilibrium with causal variants;
-    causal variant MAF distribution must be assumed (e.g., MAF < 0.1); relationship matrix estimation
-    error scales as 1/N where N is the number of SNPs; individuals must be unrelated (pairwise relationship
-    < 0.025).
-  objective: Estimate the fraction of phenotypic variance explained by additive genetic effects via REML
-    on the genomic relationship matrix, then correct upward for incomplete LD to recover total SNP-based
-    heritability.
-  regime: Finite-sample regime with ~4000 individuals and ~295K SNPs; polygenic architecture where most
-    causal variants have individually undetectable effects; common-variant MAF spectrum with causal variants
-    potentially at lower MAF than array SNPs.
-  invariants: The variance-explained estimate is invariant to the number of SNPs used (10%–100% subsampling)
-    after prediction-error adjustment; robust to removal of outlier individuals; stable across random
-    sample splits; insensitive to inclusion of up to 10 PCA eigenvectors as population-structure covariates.
+  objects: A genomic relationship matrix A constructed from ~295K SNP genotypes across
+    ~4000 unrelated individuals, a standardized height phenotype vector, and a calibrated
+    LD-correction constant c encoding the MAF gap between assayed SNPs and unobserved
+    causal variants.
+  unknown: The proportion of phenotypic variance explained by all common SNPs collectively
+    (h²_SNP), and by extension the total narrow-sense heritability attributable to
+    causal variants after LD-correction adjustment.
+  constraints: Additive genetic effects only; SNPs must be in linkage disequilibrium
+    with causal variants; causal variant MAF distribution must be assumed (e.g., MAF
+    < 0.1); relationship matrix estimation error scales as 1/N where N is the number
+    of SNPs; individuals must be unrelated (pairwise relationship < 0.025).
+  objective: Estimate the fraction of phenotypic variance explained by additive genetic
+    effects via REML on the genomic relationship matrix, then correct upward for incomplete
+    LD to recover total SNP-based heritability.
+  regime: Finite-sample regime with ~4000 individuals and ~295K SNPs; polygenic architecture
+    where most causal variants have individually undetectable effects; common-variant
+    MAF spectrum with causal variants potentially at lower MAF than array SNPs.
+  invariants: The variance-explained estimate is invariant to the number of SNPs used
+    (10%–100% subsampling) after prediction-error adjustment; robust to removal of
+    outlier individuals; stable across random sample splits; insensitive to inclusion
+    of up to 10 PCA eigenvectors as population-structure covariates.
 failed_attempts:
 - approach: Per-SNP GWAS with genome-wide significance threshold
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Testing each SNP individually with a stringent P-value threshold systematically misses
-    causal variants whose individual contribution to phenotypic variance is too small to reach genome-wide
-    significance, capturing only ~5% of variance despite ~80% true heritability.
+  why_it_failed: Testing each SNP individually with a stringent P-value threshold
+    systematically misses causal variants whose individual contribution to phenotypic
+    variance is too small to reach genome-wide significance, capturing only ~5% of
+    variance despite ~80% true heritability.
   span: s:005
 - approach: Gene-by-gene interaction (epistasis) hypotheses
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Non-additive genetic effects such as epistasis do not contribute to narrow-sense heritability
-    and therefore cannot explain the discrepancy between the ~0.8 heritability estimate and the ~5% variance
-    explained by GWAS hits.
+  why_it_failed: Non-additive genetic effects such as epistasis do not contribute
+    to narrow-sense heritability and therefore cannot explain the discrepancy between
+    the ~0.8 heritability estimate and the ~5% variance explained by GWAS hits.
   span: s:003
 - approach: Common disease–rare variant hypothesis
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Rare causal variants with large effects explain little variance collectively and tend
-    not to be significant even if in high LD with an assayed SNP, making them undetectable by standard
-    GWAS power levels.
+  why_it_failed: Rare causal variants with large effects explain little variance collectively
+    and tend not to be significant even if in high LD with an assayed SNP, making
+    them undetectable by standard GWAS power levels.
   span: s:016
 - approach: Inherited epigenetic factors
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Epigenetic mutations that are not stably inherited do not contribute to narrow-sense
-    heritability and therefore cannot account for the missing heritability gap.
+  why_it_failed: Epigenetic mutations that are not stably inherited do not contribute
+    to narrow-sense heritability and therefore cannot account for the missing heritability
+    gap.
   span: s:019
 operator_interface:
   requires:
-  - A large set of noisy per-unit measurements (p >> n regime) where individual signal-to-noise ratios
-    are too low for per-unit significance testing
-  - A known or estimable kernel/relationship matrix aggregating pairwise similarity across all units from
-    the noisy measurements
-  - An additive-effects generative model where total signal variance is the sum of individual unit contributions
-  - A calibration mechanism or external anchor to correct for systematic attenuation in the aggregate
-    kernel
+  - A large set of noisy per-unit measurements (p >> n regime) where individual signal-to-noise
+    ratios are too low for per-unit significance testing
+  - A known or estimable kernel/relationship matrix aggregating pairwise similarity
+    across all units from the noisy measurements
+  - An additive-effects generative model where total signal variance is the sum of
+    individual unit contributions
+  - A calibration mechanism or external anchor to correct for systematic attenuation
+    in the aggregate kernel
   produces:
-  - An unbiased estimate of total signal variance explained by all units collectively, even when no individual
-    unit reaches significance
-  - A corrected aggregate kernel accounting for known attenuation between observed and latent similarity
-    structures
-  - Per-unit shrinkage estimates (BLUPs) whose sum-of-squares recovers the total variance estimate
+  - An unbiased estimate of total signal variance explained by all units collectively,
+    even when no individual unit reaches significance
+  - A corrected aggregate kernel accounting for known attenuation between observed
+    and latent similarity structures
+  - Per-unit shrinkage estimates (BLUPs) whose sum-of-squares recovers the total variance
+    estimate
   conflicts_with:
-  - Non-additive (epistatic or interaction) effects that violate the additive variance decomposition assumed
-    by the linear mixed model
-  - Latent similarity structure that is fundamentally non-linear in the observed measurements, making
-    the linear kernel a poor proxy
-  - Situations where the attenuation constant c cannot be calibrated from external theory or simulation,
-    leaving the correction unidentified
+  - Non-additive (epistatic or interaction) effects that violate the additive variance
+    decomposition assumed by the linear mixed model
+  - Latent similarity structure that is fundamentally non-linear in the observed measurements,
+    making the linear kernel a poor proxy
+  - Situations where the attenuation constant c cannot be calibrated from external
+    theory or simulation, leaving the correction unidentified
 operator_card:
   operator_class: empirical_bayes_shrinkage
-  abstract_form: 'Simultaneously estimate a large number of weakly-informative random effects via a kernel-based
-    linear mixed model, then apply an analytically calibrated multiplicative correction to the kernel
-    to recover the total variance attributable to latent causal units from the attenuated variance captured
-    by observed proxy units.
+  abstract_form: 'Simultaneously estimate a large number of weakly-informative random
+    effects via a kernel-based linear mixed model, then apply an analytically calibrated
+    multiplicative correction to the kernel to recover the total variance attributable
+    to latent causal units from the attenuated variance captured by observed proxy
+    units.
 
     '
-  before_state: 'A high-dimensional parameter vector (p >> n) where each component contributes a small
-    amount to an aggregate observable; per-component tests lack power to clear a multiplicity-corrected
-    significance threshold, leaving the aggregate signal undetected despite a known or suspected large
-    total effect.
+  before_state: 'A high-dimensional parameter vector (p >> n) where each component
+    contributes a small amount to an aggregate observable; per-component tests lack
+    power to clear a multiplicity-corrected significance threshold, leaving the aggregate
+    signal undetected despite a known or suspected large total effect.
 
     '
-  obstacle: 'Sequential per-component hypothesis testing with multiplicity correction systematically misses
-    components whose individual effect sizes fall below the detection threshold, even though their collective
-    contribution is large; additionally, the observed proxy measurements are attenuated versions of the
-    latent causal measurements due to incomplete correlation, compounding the underestimation.
+  obstacle: 'Sequential per-component hypothesis testing with multiplicity correction
+    systematically misses components whose individual effect sizes fall below the
+    detection threshold, even though their collective contribution is large; additionally,
+    the observed proxy measurements are attenuated versions of the latent causal measurements
+    due to incomplete correlation, compounding the underestimation.
 
     '
-  transformation: '(1) Construct a kernel/relationship matrix from all observed proxy measurements using
-    a frequency- or variance-weighted pairwise similarity formula. (2) Fit a linear mixed model treating
-    all component effects as i.i.d. random effects with covariance proportional to the kernel, estimated
-    by REML. (3) Calibrate an attenuation constant c by regressing kernel entries computed at simulated
-    latent-causal loci on kernel entries from the full observed proxy set, exploiting the identity beta
-    = 1 - c/N. (4) Rescale the kernel by 1/(1 - c/N) to correct for proxy-to-causal attenuation, and re-estimate
-    total variance via REML on the corrected kernel.
+  transformation: '(1) Construct a kernel/relationship matrix from all observed proxy
+    measurements using a frequency- or variance-weighted pairwise similarity formula.
+    (2) Fit a linear mixed model treating all component effects as i.i.d. random effects
+    with covariance proportional to the kernel, estimated by REML. (3) Calibrate an
+    attenuation constant c by regressing kernel entries computed at simulated latent-causal
+    loci on kernel entries from the full observed proxy set, exploiting the identity
+    beta = 1 - c/N. (4) Rescale the kernel by 1/(1 - c/N) to correct for proxy-to-causal
+    attenuation, and re-estimate total variance via REML on the corrected kernel.
 
     '
-  invariant_exploited: 'Additive variance decomposition: total phenotypic variance equals the sum of per-component
-    variance contributions under an additive model, so the aggregate kernel-based REML estimate is consistent
-    for total variance even when individual components are unidentifiable. The linear relationship beta
-    = 1 - c/N between regression slope and number of markers arises because var(kernel entries) scales
-    as 1/N while cov(observed, latent kernel) is constant in N.
+  invariant_exploited: 'Additive variance decomposition: total phenotypic variance
+    equals the sum of per-component variance contributions under an additive model,
+    so the aggregate kernel-based REML estimate is consistent for total variance even
+    when individual components are unidentifiable. The linear relationship beta =
+    1 - c/N between regression slope and number of markers arises because var(kernel
+    entries) scales as 1/N while cov(observed, latent kernel) is constant in N.
 
     '
-  cost_paid: 'The correction constant c depends on an assumed distribution of effect sizes and allele
-    frequencies at latent causal loci; misspecification of this distribution biases the corrected variance
-    estimate. The method requires dense genome-wide (or feature-wide) coverage to construct a stable kernel
-    matrix, and the corrected estimate carries inflated standard error relative to the uncorrected estimate
+  cost_paid: 'The correction constant c depends on an assumed distribution of effect
+    sizes and allele frequencies at latent causal loci; misspecification of this distribution
+    biases the corrected variance estimate. The method requires dense genome-wide
+    (or feature-wide) coverage to construct a stable kernel matrix, and the corrected
+    estimate carries inflated standard error relative to the uncorrected estimate
     due to the multiplicative rescaling.
 
     '
   preconditions:
-  - Additive effects model — non-additive (interaction) contributions are absorbed into residual variance
-    and not recovered
-  - Observed proxy measurements must have non-zero correlation with latent causal measurements (imperfect
-    but non-trivial LD or feature correlation)
-  - Sufficient number of proxy measurements (N large) so that sampling variance of kernel entries is small
-    relative to the attenuation bias
-  - Ability to simulate or theoretically derive the MAF (or feature-frequency) distribution at latent
-    causal loci for calibrating c
+  - Additive effects model — non-additive (interaction) contributions are absorbed
+    into residual variance and not recovered
+  - Observed proxy measurements must have non-zero correlation with latent causal
+    measurements (imperfect but non-trivial LD or feature correlation)
+  - Sufficient number of proxy measurements (N large) so that sampling variance of
+    kernel entries is small relative to the attenuation bias
+  - Ability to simulate or theoretically derive the MAF (or feature-frequency) distribution
+    at latent causal loci for calibrating c
   failure_modes:
-  - If causal variants/features have MAF (or frequency) similar to observed proxies, the correction constant
-    c approaches zero and the method reduces to the uncorrected estimate, which underestimates total variance
-  - If the additive assumption is violated (strong epistasis), the kernel-based variance estimate conflates
-    interaction variance with additive variance, producing an inflated or misleading total
-  - If the number of observed proxies is too small, sampling noise in the kernel matrix dominates and
-    the REML estimate has high variance or is biased toward zero
-  - If population structure or confounding is present and not removed by covariates, the kernel absorbs
-    confounding variance, inflating the genetic (or signal) variance estimate
+  - If causal variants/features have MAF (or frequency) similar to observed proxies,
+    the correction constant c approaches zero and the method reduces to the uncorrected
+    estimate, which underestimates total variance
+  - If the additive assumption is violated (strong epistasis), the kernel-based variance
+    estimate conflates interaction variance with additive variance, producing an inflated
+    or misleading total
+  - If the number of observed proxies is too small, sampling noise in the kernel matrix
+    dominates and the REML estimate has high variance or is biased toward zero
+  - If population structure or confounding is present and not removed by covariates,
+    the kernel absorbs confounding variance, inflating the genetic (or signal) variance
+    estimate
 sources:
 - id: PMC-3232052
   title: Common SNPs explain a large proportion of the heritability for human height
@@ -204,6 +223,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

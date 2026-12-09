@@ -12,118 +12,133 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: 1b2d94bdcaaa929747e76ffe3e3ef7fb32803b21ebb980d57bf85a4865a6e326
-one_sentence_insight: The optimal strength of an aversive stimulus for rapid habit-formation depends on
-  the difficulty of the discrimination being learned, not on a fixed universal value.
-the_trick: 'Hull systematically crossed stimulus intensity with three levels of visual discrimination
-  difficulty (easy, medium, hard) across three experimental sets, rather than testing stimulus strength
-  under a single condition. This factorial design revealed a crossover interaction: strong stimuli accelerate
-  learning on easy discriminations but impair it on hard ones, a pattern invisible in any single-condition
-  experiment.'
-counterfactual: Without varying discrimination difficulty, Hull would have observed only the inverted-U
-  curve from Set I and concluded that a medium stimulus (~300 units) was universally optimal, missing
-  the monotonic and reversed stimulus–learning relationships entirely. The interaction effect—the paper's
-  central finding—would have remained undiscovered.
+one_sentence_insight: The optimal strength of an aversive stimulus for rapid habit-formation
+  depends on the difficulty of the discrimination being learned, not on a fixed universal
+  value.
+the_trick: 'Hull systematically crossed stimulus intensity with three levels of visual
+  discrimination difficulty (easy, medium, hard) across three experimental sets, rather
+  than testing stimulus strength under a single condition. This factorial design revealed
+  a crossover interaction: strong stimuli accelerate learning on easy discriminations
+  but impair it on hard ones, a pattern invisible in any single-condition experiment.'
+counterfactual: Without varying discrimination difficulty, Hull would have observed
+  only the inverted-U curve from Set I and concluded that a medium stimulus (~300
+  units) was universally optimal, missing the monotonic and reversed stimulus–learning
+  relationships entirely. The interaction effect—the paper's central finding—would
+  have remained undiscovered.
 enabling_conditions:
-- Calibrated physical stimulus scale via Porter inductorium and Martin's units of stimulation
-- Three discrimination difficulty levels systematically constructed by manipulating box brightness and
-  light access
+- Calibrated physical stimulus scale via Porter inductorium and Martin's units of
+  stimulation
+- Three discrimination difficulty levels systematically constructed by manipulating
+  box brightness and light access
 - Five stimulus intensity levels varied within each discrimination set
-- Quantitative dependent variable (tests-to-perfect-habit criterion) enabling cross-condition comparison
-- Sufficient number of animals per condition to detect monotonic trends despite sampling variability
+- Quantitative dependent variable (tests-to-perfect-habit criterion) enabling cross-condition
+  comparison
+- Sufficient number of animals per condition to detect monotonic trends despite sampling
+  variability
 problem_structure:
-  objects: 'A two-factor design space: stimulus strength S (continuous, calibrated in Martin''s units)
-    crossed with discrimination difficulty D (three discrete levels: easy, medium, hard). Each factor
-    level maps to a measurable learning curve (tests-to-criterion as a function of S).'
-  unknown: The functional relationship T(S, D) between stimulus strength S and tests-to-criterion T, specifically
-    whether the sign of dT/dS changes as a function of D.
-  constraints: Stimulus intensity must be physically calibrated and reproducible. Discrimination difficulty
-    must be held constant within each set while stimulus varies. The criterion (zero errors for three
-    consecutive series of ten tests) is fixed across all conditions. Only non-injurious stimulus levels
-    are tested.
-  objective: Identify the stimulus strength that minimizes tests-to-criterion for each discrimination
-    difficulty, and determine whether the optimal stimulus shifts with difficulty.
-  regime: Small-sample regime (often two pairs of mice per stimulus level in Sets II and III), within-species
-    (dancing mice), single task (white-black visual discrimination), moderate stimulus range (125–500
-    Martin's units).
-  invariants: The apparatus geometry, the criterion definition, and the calibration method are held constant
-    across all sets. Only stimulus intensity and box brightness (discrimination difficulty) are varied.
+  objects: 'A two-factor design space: stimulus strength S (continuous, calibrated
+    in Martin''s units) crossed with discrimination difficulty D (three discrete levels:
+    easy, medium, hard). Each factor level maps to a measurable learning curve (tests-to-criterion
+    as a function of S).'
+  unknown: The functional relationship T(S, D) between stimulus strength S and tests-to-criterion
+    T, specifically whether the sign of dT/dS changes as a function of D.
+  constraints: Stimulus intensity must be physically calibrated and reproducible.
+    Discrimination difficulty must be held constant within each set while stimulus
+    varies. The criterion (zero errors for three consecutive series of ten tests)
+    is fixed across all conditions. Only non-injurious stimulus levels are tested.
+  objective: Identify the stimulus strength that minimizes tests-to-criterion for
+    each discrimination difficulty, and determine whether the optimal stimulus shifts
+    with difficulty.
+  regime: Small-sample regime (often two pairs of mice per stimulus level in Sets
+    II and III), within-species (dancing mice), single task (white-black visual discrimination),
+    moderate stimulus range (125–500 Martin's units).
+  invariants: The apparatus geometry, the criterion definition, and the calibration
+    method are held constant across all sets. Only stimulus intensity and box brightness
+    (discrimination difficulty) are varied.
 failed_attempts:
 - approach: Single-condition stimulus optimization (Set I only, medium discrimination)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Testing stimulus strength only under medium-difficulty discrimination produced an inverted-U
-    curve suggesting a single optimal stimulus (~300 units), but this result confounded stimulus strength
-    with discrimination difficulty. Without varying difficulty, the apparent optimum could not be distinguished
-    from a difficulty-specific artifact, and the true interaction between stimulus intensity and task
-    demands remained invisible.
+  why_it_failed: Testing stimulus strength only under medium-difficulty discrimination
+    produced an inverted-U curve suggesting a single optimal stimulus (~300 units),
+    but this result confounded stimulus strength with discrimination difficulty. Without
+    varying difficulty, the apparent optimum could not be distinguished from a difficulty-specific
+    artifact, and the true interaction between stimulus intensity and task demands
+    remained invisible.
   span: s:024
 - approach: Assuming stronger stimuli always accelerate learning (monotonic prior)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The intuitive expectation that stronger stimuli uniformly speed learning was contradicted
-    by Set I data, where a medium stimulus outperformed both weak and strong stimuli. This contradiction
-    could have been dismissed as noise or misattributed, but Hull recognized it signaled a deeper interaction
-    between stimulus strength and discrimination difficulty that required a multi-set design to resolve.
+  why_it_failed: The intuitive expectation that stronger stimuli uniformly speed learning
+    was contradicted by Set I data, where a medium stimulus outperformed both weak
+    and strong stimuli. This contradiction could have been dismissed as noise or misattributed,
+    but Hull recognized it signaled a deeper interaction between stimulus strength
+    and discrimination difficulty that required a multi-set design to resolve.
   span: s:024
 operator_interface:
   requires:
-  - At least two continuous or ordinal factors whose interaction is suspected but untestable in a single-condition
-    design
+  - At least two continuous or ordinal factors whose interaction is suspected but
+    untestable in a single-condition design
   - A calibrated, reproducible measurement scale for at least one factor
-  - A quantitative dependent variable (e.g., trials-to-criterion) measurable across all factor levels
+  - A quantitative dependent variable (e.g., trials-to-criterion) measurable across
+    all factor levels
   produces:
-  - A sign-reversal or crossover interaction between two factors, demonstrating that the effect of one
-    factor is conditional on the level of the other
+  - A sign-reversal or crossover interaction between two factors, demonstrating that
+    the effect of one factor is conditional on the level of the other
   - Identification of the regime boundary where the dominant factor switches
   conflicts_with:
-  - When only a single level of the moderating factor is available, the interaction cannot be detected
-    and a spurious universal law may be inferred
+  - When only a single level of the moderating factor is available, the interaction
+    cannot be detected and a spurious universal law may be inferred
 operator_card:
   operator_class: amortized_neural_inference
   proposed_operator_class: factorial_interaction_reversal
-  abstract_form: 'Systematically cross two factors across multiple levels of each, then detect a sign-reversal
-    (crossover) in the dependent variable''s response to one factor as a function of the other factor''s
-    level, revealing that the effect direction is conditional rather than universal.
+  abstract_form: 'Systematically cross two factors across multiple levels of each,
+    then detect a sign-reversal (crossover) in the dependent variable''s response
+    to one factor as a function of the other factor''s level, revealing that the effect
+    direction is conditional rather than universal.
 
     '
-  before_state: 'A single-factor experiment yields an ambiguous or inverted-U relationship between an
-    input intensity and a performance metric, with no ability to determine whether the pattern is universal
-    or conditional on an unmeasured third variable.
+  before_state: 'A single-factor experiment yields an ambiguous or inverted-U relationship
+    between an input intensity and a performance metric, with no ability to determine
+    whether the pattern is universal or conditional on an unmeasured third variable.
 
     '
-  obstacle: 'The moderating variable is confounded with the primary factor in any single-condition design;
-    the observed non-monotonic pattern could be mistaken for a universal law, masking a true interaction
-    where the effect direction reverses.
+  obstacle: 'The moderating variable is confounded with the primary factor in any
+    single-condition design; the observed non-monotonic pattern could be mistaken
+    for a universal law, masking a true interaction where the effect direction reverses.
 
     '
-  transformation: 'Construct a factorial design that holds the moderating factor at multiple discrete
-    levels while varying the primary factor across calibrated levels; measure the dependent variable in
-    each cell; compare the slope of the primary factor''s effect across levels of the moderator to detect
-    sign reversal.
+  transformation: 'Construct a factorial design that holds the moderating factor at
+    multiple discrete levels while varying the primary factor across calibrated levels;
+    measure the dependent variable in each cell; compare the slope of the primary
+    factor''s effect across levels of the moderator to detect sign reversal.
 
     '
-  invariant_exploited: 'The monotonicity (or its reversal) of the primary factor''s effect is invariant
-    within each level of the moderator but flips sign across levels, revealing a crossover interaction
-    that is invisible in any single-level slice.
+  invariant_exploited: 'The monotonicity (or its reversal) of the primary factor''s
+    effect is invariant within each level of the moderator but flips sign across levels,
+    revealing a crossover interaction that is invisible in any single-level slice.
 
     '
-  cost_paid: 'Requires at least 2×5 = 10 experimental cells (levels of moderator × levels of primary factor),
-    multiplying the number of trials or subjects needed; the moderating factor must be independently manipulable
-    without altering the primary factor''s calibration.
+  cost_paid: 'Requires at least 2×5 = 10 experimental cells (levels of moderator ×
+    levels of primary factor), multiplying the number of trials or subjects needed;
+    the moderating factor must be independently manipulable without altering the primary
+    factor''s calibration.
 
     '
   preconditions:
-  - The moderating factor can be independently manipulated while the primary factor remains calibrated
-    and held constant within each cell
+  - The moderating factor can be independently manipulated while the primary factor
+    remains calibrated and held constant within each cell
   - A quantitative, comparable dependent variable is measurable across all cells
-  - At least two levels of the moderating factor are available (more is better for detecting the reversal)
+  - At least two levels of the moderating factor are available (more is better for
+    detecting the reversal)
   failure_modes:
-  - If only one level of the moderating factor is tested, the interaction is undetectable and a spurious
-    universal law may be inferred from the inverted-U pattern
-  - If the moderating factor cannot be independently manipulated (e.g., it is inherently correlated with
-    the primary factor), the design degenerates into a confounded single-condition experiment
-  - If the dependent variable is noisy or the sample size per cell is too small, the sign reversal may
-    be obscured by sampling variability
+  - If only one level of the moderating factor is tested, the interaction is undetectable
+    and a spurious universal law may be inferred from the inverted-U pattern
+  - If the moderating factor cannot be independently manipulated (e.g., it is inherently
+    correlated with the primary factor), the design degenerates into a confounded
+    single-condition experiment
+  - If the dependent variable is noisy or the sample size per cell is too small, the
+    sign reversal may be obscured by sampling variability
 sources:
 - id: W1974975426
   title: The relation of strength of stimulus to rapidity of habit‐formation
@@ -169,6 +184,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

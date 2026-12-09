@@ -12,68 +12,79 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: dab48a9108830272abd45e3693999b2b5bf73cc2b95de8dd706819c2daa4212d
-one_sentence_insight: Pfam scales its curated protein-family database by clustering proteomes and selecting
-  representatives, shrinking full alignments to 8–38% of their original size while preserving diversity.
-the_trick: Rather than storing every sequence match to a profile HMM, Pfam groups complete proteomes by
-  shared UniRef50 cluster co-membership at tunable thresholds (75%, 55%, 35%, 15%) and picks one representative
-  proteome per cluster. This yields dramatically smaller yet organism-representative alignment subsets
-  because entire proteomes—including organism-specific copy numbers—are preserved intact.
-counterfactual: Without RP subsampling, the largest family (ABC_tran, PF00005) would force visualization
-  and phylogenetic-tree computation on 363,409 sequences, making browser rendering and neighbour-joining
-  tree construction practically impossible. The database would become unusable for researchers and computationally
-  intractable for infrastructure.
+one_sentence_insight: Pfam scales its curated protein-family database by clustering
+  proteomes and selecting representatives, shrinking full alignments to 8–38% of their
+  original size while preserving diversity.
+the_trick: Rather than storing every sequence match to a profile HMM, Pfam groups
+  complete proteomes by shared UniRef50 cluster co-membership at tunable thresholds
+  (75%, 55%, 35%, 15%) and picks one representative proteome per cluster. This yields
+  dramatically smaller yet organism-representative alignment subsets because entire
+  proteomes—including organism-specific copy numbers—are preserved intact.
+counterfactual: Without RP subsampling, the largest family (ABC_tran, PF00005) would
+  force visualization and phylogenetic-tree computation on 363,409 sequences, making
+  browser rendering and neighbour-joining tree construction practically impossible.
+  The database would become unusable for researchers and computationally intractable
+  for infrastructure.
 enabling_conditions:
-- UniRef50 clustering infrastructure exists to group proteomes by sequence and annotation similarity
-- Complete proteomes (not individual sequences) are available as clustering units, preserving organism-specific
-  copy numbers
-- Profile HMM bit scores provide a fast, scalable alternative ordering to phylogenetic tree computation
-- Co-membership threshold is tunable, allowing users to trade alignment size against diversity coverage
+- UniRef50 clustering infrastructure exists to group proteomes by sequence and annotation
+  similarity
+- Complete proteomes (not individual sequences) are available as clustering units,
+  preserving organism-specific copy numbers
+- Profile HMM bit scores provide a fast, scalable alternative ordering to phylogenetic
+  tree computation
+- Co-membership threshold is tunable, allowing users to trade alignment size against
+  diversity coverage
 problem_structure:
-  objects: Profile hidden Markov models (HMMs) defining protein families, each matched against a rapidly
-    growing sequence database of ~23.2 million sequences and ~7.6 billion residues. Full alignments are
-    sets of sequences matching each HMM above a gathering threshold.
-  unknown: A compact yet representative subset of full alignment sequences per family that preserves organism
-    diversity and copy-number information while reducing storage, rendering, and computation costs.
-  constraints: Alignments must remain biologically meaningful (preserve sequence diversity and organism-specific
-    copy numbers). HTML rendering is capped at 5,000 sequences. Phylogenetic tree computation via neighbour-joining
-    with bootstrapping is computationally infeasible beyond a few thousand sequences.
-  objective: Minimize alignment size (number of stored and displayed sequences per family) subject to
-    retaining sufficient organism-level diversity for visualization, phylogenetic ordering, and biological
-    interpretation.
-  regime: Large-scale regime where the underlying sequence database has grown by 7.3 million sequences
-    (greater than the entire prior database), pushing individual family alignments into the hundreds of
-    thousands of matches.
-  invariants: 'Each representative proteome retains all its sequences for a given family, so organism-specific
-    copy numbers are preserved. The co-membership clustering is monotonic: lower thresholds produce strictly
-    smaller alignment subsets.'
+  objects: Profile hidden Markov models (HMMs) defining protein families, each matched
+    against a rapidly growing sequence database of ~23.2 million sequences and ~7.6
+    billion residues. Full alignments are sets of sequences matching each HMM above
+    a gathering threshold.
+  unknown: A compact yet representative subset of full alignment sequences per family
+    that preserves organism diversity and copy-number information while reducing storage,
+    rendering, and computation costs.
+  constraints: Alignments must remain biologically meaningful (preserve sequence diversity
+    and organism-specific copy numbers). HTML rendering is capped at 5,000 sequences.
+    Phylogenetic tree computation via neighbour-joining with bootstrapping is computationally
+    infeasible beyond a few thousand sequences.
+  objective: Minimize alignment size (number of stored and displayed sequences per
+    family) subject to retaining sufficient organism-level diversity for visualization,
+    phylogenetic ordering, and biological interpretation.
+  regime: Large-scale regime where the underlying sequence database has grown by 7.3
+    million sequences (greater than the entire prior database), pushing individual
+    family alignments into the hundreds of thousands of matches.
+  invariants: 'Each representative proteome retains all its sequences for a given
+    family, so organism-specific copy numbers are preserved. The co-membership clustering
+    is monotonic: lower thresholds produce strictly smaller alignment subsets.'
 failed_attempts:
-- approach: Full neighbour-joining phylogenetic trees with bootstrapping (100 replicas) for alignment
-    ordering
+- approach: Full neighbour-joining phylogenetic trees with bootstrapping (100 replicas)
+    for alignment ordering
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Neighbour-joining tree computation with bootstrapping became computationally infeasible
-    for families with hundreds of thousands of matches, such as ABC_tran with 363,409 sequences, making
-    this ordering method impractical at scale.
+  why_it_failed: Neighbour-joining tree computation with bootstrapping became computationally
+    infeasible for families with hundreds of thousands of matches, such as ABC_tran
+    with 363,409 sequences, making this ordering method impractical at scale.
   span: s:020
 - approach: Browser-based HTML alignment visualization for full alignments
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: HTML element generation for alignments of hundreds of thousands of sequences exceeded
-    what browsers could render, and Java applets like Jalview required local installation, making full
-    alignments practically unviewable.
+  why_it_failed: HTML element generation for alignments of hundreds of thousands of
+    sequences exceeded what browsers could render, and Java applets like Jalview required
+    local installation, making full alignments practically unviewable.
   span: s:012
-- approach: Contextual domain-hits via third-party software for weak sub-threshold matches
+- approach: Contextual domain-hits via third-party software for weak sub-threshold
+    matches
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The third-party software supporting contextual domain-hits was no longer maintained and
-    failed to scale in both time and memory when presented with tens of millions of matches, breaking
-    down entirely at database scale.
+  why_it_failed: The third-party software supporting contextual domain-hits was no
+    longer maintained and failed to scale in both time and memory when presented with
+    tens of millions of matches, breaking down entirely at database scale.
   span: s:029
 - approach: MySQL fulltext indexing for keyword search
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: MySQL fulltext indexing performance deteriorated as the database grew, becoming too slow
-    and unreliable for keyword search across the expanding sequence database.
+  why_it_failed: MySQL fulltext indexing performance deteriorated as the database
+    grew, becoming too slow and unreliable for keyword search across the expanding
+    sequence database.
   span: s:023
 operator_interface:
   requires:
@@ -83,61 +94,67 @@ operator_interface:
   - A scoring or ranking function to order the full (unsubsampled) set
   produces:
   - A tiered hierarchy of representative subsets at multiple co-membership thresholds
-  - Each subset preserves within-unit composition (e.g., copy-number or multiplicity) of the selected
-    units
-  - A monotonic size-reduction guarantee — lower thresholds yield strictly smaller subsets
+  - Each subset preserves within-unit composition (e.g., copy-number or multiplicity)
+    of the selected units
+  - A monotonic size-reduction guarantee — lower thresholds yield strictly smaller
+    subsets
   conflicts_with:
-  - When the target group of interest is entirely absent from the clustering units (e.g., a domain excluded
-    from the proteome set), the operator produces an empty subset
-  - When the underlying set is so dominated by a single unit that removing it collapses diversity, the
-    representative subset loses coverage
+  - When the target group of interest is entirely absent from the clustering units
+    (e.g., a domain excluded from the proteome set), the operator produces an empty
+    subset
+  - When the underlying set is so dominated by a single unit that removing it collapses
+    diversity, the representative subset loses coverage
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a large heterogeneous set into coherent units via co-membership clustering,
-    select one representative unit per cluster at multiple tunable thresholds, and use the union of representatives
-    as a progressively smaller yet structurally faithful proxy for the full set.
+  abstract_form: 'Partition a large heterogeneous set into coherent units via co-membership
+    clustering, select one representative unit per cluster at multiple tunable thresholds,
+    and use the union of representatives as a progressively smaller yet structurally
+    faithful proxy for the full set.
 
     '
-  before_state: 'A monolithic set of N items, each matched to a profile or model, too large for direct
-    visualization, tree computation, or interactive inspection.
+  before_state: 'A monolithic set of N items, each matched to a profile or model,
+    too large for direct visualization, tree computation, or interactive inspection.
 
     '
-  obstacle: 'The full set grows super-linearly with the underlying data corpus, making any O(N) or O(N²)
-    operation (rendering, phylogenetic reconstruction, index maintenance) computationally or practically
-    infeasible.
+  obstacle: 'The full set grows super-linearly with the underlying data corpus, making
+    any O(N) or O(N²) operation (rendering, phylogenetic reconstruction, index maintenance)
+    computationally or practically infeasible.
 
     '
-  transformation: '(1) Cluster higher-level units (e.g., whole-organism groupings) by the fraction of
-    shared sub-units exceeding a threshold T. (2) Select one representative unit per cluster. (3) Extract
-    the subset of items belonging to selected representatives, yielding a tiered family of subsets parameterized
-    by decreasing T. (4) For the full set, replace expensive ordering (e.g., tree-based) with a cheap
-    scalar ranking (e.g., bit-score).
+  transformation: '(1) Cluster higher-level units (e.g., whole-organism groupings)
+    by the fraction of shared sub-units exceeding a threshold T. (2) Select one representative
+    unit per cluster. (3) Extract the subset of items belonging to selected representatives,
+    yielding a tiered family of subsets parameterized by decreasing T. (4) For the
+    full set, replace expensive ordering (e.g., tree-based) with a cheap scalar ranking
+    (e.g., bit-score).
 
     '
-  invariant_exploited: 'Co-membership clustering preserves within-unit composition (multiplicity, copy-number)
-    because entire units are retained or discarded atomically; the representative subset therefore inherits
-    the taxonomic or structural diversity profile of the full set without requiring global non-redundancy
-    filtering.
+  invariant_exploited: 'Co-membership clustering preserves within-unit composition
+    (multiplicity, copy-number) because entire units are retained or discarded atomically;
+    the representative subset therefore inherits the taxonomic or structural diversity
+    profile of the full set without requiring global non-redundancy filtering.
 
     '
-  cost_paid: 'Coverage loss proportional to (1 − p) where p is the fraction of units retained; the lowest
-    threshold tier retains only ~8–12% of items on average, sacrificing rare-variant detection. Units
-    entirely absent from the clustering basis (e.g., a domain class not represented in the proteome set)
-    yield empty subsets.
+  cost_paid: 'Coverage loss proportional to (1 − p) where p is the fraction of units
+    retained; the lowest threshold tier retains only ~8–12% of items on average, sacrificing
+    rare-variant detection. Units entirely absent from the clustering basis (e.g.,
+    a domain class not represented in the proteome set) yield empty subsets.
 
     '
   preconditions:
-  - Items must be assignable to higher-level units (e.g., organisms or genomes) that can be clustered
-    by co-membership of sub-unit profiles
-  - A pairwise co-membership metric between units must be computable (e.g., fraction of shared clusters)
-  - The full set must admit a cheap scalar ranking function to replace expensive structural ordering
+  - Items must be assignable to higher-level units (e.g., organisms or genomes) that
+    can be clustered by co-membership of sub-unit profiles
+  - A pairwise co-membership metric between units must be computable (e.g., fraction
+    of shared clusters)
+  - The full set must admit a cheap scalar ranking function to replace expensive structural
+    ordering
   failure_modes:
-  - A domain or class entirely absent from the clustering basis produces an empty representative subset
-    (no coverage)
-  - Extreme skew in unit sizes (one unit dominating) causes the representative subset to under-represent
-    minority units
-  - Threshold selection is heuristic; no optimality guarantee exists for a given T in preserving specific
-    diversity metrics
+  - A domain or class entirely absent from the clustering basis produces an empty
+    representative subset (no coverage)
+  - Extreme skew in unit sizes (one unit dominating) causes the representative subset
+    to under-represent minority units
+  - Threshold selection is heuristic; no optimality guarantee exists for a given T
+    in preserving specific diversity metrics
 sources:
 - id: PMC-3965110
   title: 'Pfam: the protein families database'
@@ -187,6 +204,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

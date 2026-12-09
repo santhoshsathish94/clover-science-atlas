@@ -12,147 +12,166 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 945ba647a75278584be2a8c4e09548066a98b16e5cd9ed6f6bf0108c62574b5e
-one_sentence_insight: Measuring consumptive blue water footprints against ecologically adjusted availability
-  at monthly resolution reveals 201 basins with 2.67 billion people facing severe scarcity for at least
-  one month per year.
-the_trick: Replace gross withdrawals with consumptive blue water footprints (since 40% of agricultural
-  and 90–95% of industrial/household withdrawals return to rivers), subtract a presumptive 20% environmental
-  flow requirement from natural runoff, and compute the scarcity ratio at monthly rather than annual resolution.
-  Each of these three corrections independently removes a major source of overestimation or blind-spot
-  in prior metrics, and their combination yields a basin-scale indicator that captures seasonal scarcity
-  pulses.
-counterfactual: Without the trick, annual withdrawal-to-runoff ratios would report roughly 2.4 billion
-  people in severe stress but would completely miss the seasonal timing of scarcity — the months when
-  crops fail, fish die, or cities ration water — and would systematically overstate depletion by counting
-  returned flow as consumed.
+one_sentence_insight: Measuring consumptive blue water footprints against ecologically
+  adjusted availability at monthly resolution reveals 201 basins with 2.67 billion
+  people facing severe scarcity for at least one month per year.
+the_trick: Replace gross withdrawals with consumptive blue water footprints (since
+  40% of agricultural and 90–95% of industrial/household withdrawals return to rivers),
+  subtract a presumptive 20% environmental flow requirement from natural runoff, and
+  compute the scarcity ratio at monthly rather than annual resolution. Each of these
+  three corrections independently removes a major source of overestimation or blind-spot
+  in prior metrics, and their combination yields a basin-scale indicator that captures
+  seasonal scarcity pulses.
+counterfactual: Without the trick, annual withdrawal-to-runoff ratios would report
+  roughly 2.4 billion people in severe stress but would completely miss the seasonal
+  timing of scarcity — the months when crops fail, fish die, or cities ration water
+  — and would systematically overstate depletion by counting returned flow as consumed.
 enabling_conditions:
-- Monthly runoff data available from the Composite Runoff V1.0 database calibrated to 1975 mean conditions
-- FAO national withdrawal statistics disaggregable by sector (agriculture, industry, domestic) with known
-  consumptive fractions
-- Basin boundaries defined for 405 river basins covering 66% of global land area and 65% of global population
-- A presumptive environmental flow standard (20% of natural runoff) agreed upon as a defensible ecological
-  threshold
-- Daily soil water balance model capable of computing irrigated versus rainfed crop consumption at 5×5
-  arc-minute resolution
+- Monthly runoff data available from the Composite Runoff V1.0 database calibrated
+  to 1975 mean conditions
+- FAO national withdrawal statistics disaggregable by sector (agriculture, industry,
+  domestic) with known consumptive fractions
+- Basin boundaries defined for 405 river basins covering 66% of global land area and
+  65% of global population
+- A presumptive environmental flow standard (20% of natural runoff) agreed upon as
+  a defensible ecological threshold
+- Daily soil water balance model capable of computing irrigated versus rainfed crop
+  consumption at 5×5 arc-minute resolution
 problem_structure:
-  objects: River basins (405 global basins), monthly natural runoff fields, consumptive blue water footprints
-    per grid cell (agriculture, industry, domestic), environmental flow requirements, and a scarcity ratio
-    defined as footprint divided by availability.
-  unknown: The monthly blue water scarcity ratio per basin — the fraction of ecologically available blue
-    water that is consumed — and its classification into four tiers (low, moderate, significant, severe).
-  constraints: Environmental flow requirement must be subtracted from natural runoff before computing
-    availability (20% presumptive standard). Consumptive fractions differ by sector (60% agricultural,
-    95% industrial, 90% domestic). Natural runoff must be reconstructed by adding back consumptive use
-    to observed runoff. Basin-level aggregation masks sub-basin heterogeneity.
-  objective: Produce a basin-scale, monthly-resolved indicator of blue water scarcity that accurately
-    identifies when and where consumptive demand exceeds ecologically sustainable supply, enabling targeted
-    policy and investment decisions.
-  regime: Global basin-scale hydrology at monthly temporal resolution over a ten-year climatological average
-    (1996–2005), with spatial granularity at 5×5 arc-minute grid cells aggregated to 405 basins.
-  invariants: Natural runoff is conserved by adding back consumptive use to observed runoff. The scarcity
-    ratio is bounded below by zero and unbounded above. Environmental flow requirement is a fixed fraction
-    (20%) of natural runoff, so availability scales linearly with runoff. Tier boundaries are monotone
-    mappings from footprint-to-runoff fractions to scarcity ratios via the identity availability = 0.8
-    × runoff.
+  objects: River basins (405 global basins), monthly natural runoff fields, consumptive
+    blue water footprints per grid cell (agriculture, industry, domestic), environmental
+    flow requirements, and a scarcity ratio defined as footprint divided by availability.
+  unknown: The monthly blue water scarcity ratio per basin — the fraction of ecologically
+    available blue water that is consumed — and its classification into four tiers
+    (low, moderate, significant, severe).
+  constraints: Environmental flow requirement must be subtracted from natural runoff
+    before computing availability (20% presumptive standard). Consumptive fractions
+    differ by sector (60% agricultural, 95% industrial, 90% domestic). Natural runoff
+    must be reconstructed by adding back consumptive use to observed runoff. Basin-level
+    aggregation masks sub-basin heterogeneity.
+  objective: Produce a basin-scale, monthly-resolved indicator of blue water scarcity
+    that accurately identifies when and where consumptive demand exceeds ecologically
+    sustainable supply, enabling targeted policy and investment decisions.
+  regime: Global basin-scale hydrology at monthly temporal resolution over a ten-year
+    climatological average (1996–2005), with spatial granularity at 5×5 arc-minute
+    grid cells aggregated to 405 basins.
+  invariants: Natural runoff is conserved by adding back consumptive use to observed
+    runoff. The scarcity ratio is bounded below by zero and unbounded above. Environmental
+    flow requirement is a fixed fraction (20%) of natural runoff, so availability
+    scales linearly with runoff. Tier boundaries are monotone mappings from footprint-to-runoff
+    fractions to scarcity ratios via the identity availability = 0.8 × runoff.
 failed_attempts:
-- approach: Withdrawal-to-runoff ratio metrics (e.g., Oki and Kanae) using gross water withdrawals rather
-    than consumptive use
+- approach: Withdrawal-to-runoff ratio metrics (e.g., Oki and Kanae) using gross water
+    withdrawals rather than consumptive use
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Gross withdrawals conflate water actually consumed with water returned to rivers and
-    aquifers for reuse — about 40% of agricultural withdrawals and 90–95% of industrial and household
-    withdrawals return to the system — so withdrawal-based metrics systematically overstate real depletion
-    and cannot distinguish consumptive scarcity from mere throughput.
+  why_it_failed: Gross withdrawals conflate water actually consumed with water returned
+    to rivers and aquifers for reuse — about 40% of agricultural withdrawals and 90–95%
+    of industrial and household withdrawals return to the system — so withdrawal-based
+    metrics systematically overstate real depletion and cannot distinguish consumptive
+    scarcity from mere throughput.
   span: s:005
-- approach: Annual-averaging scarcity indicators that compute a single yearly ratio of demand to supply
+- approach: Annual-averaging scarcity indicators that compute a single yearly ratio
+    of demand to supply
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Annual averaging smooths over the seasonal pulses of scarcity that cause real ecological
-    and economic damage; a basin with adequate annual water can face severe scarcity during dry months
-    when crops need irrigation and ecosystems are most vulnerable, and this temporal discontinuity is
-    invisible in a single annual number.
+  why_it_failed: Annual averaging smooths over the seasonal pulses of scarcity that
+    cause real ecological and economic damage; a basin with adequate annual water
+    can face severe scarcity during dry months when crops need irrigation and ecosystems
+    are most vulnerable, and this temporal discontinuity is invisible in a single
+    annual number.
   span: s:032
 - approach: Scarcity metrics that ignore environmental flow requirements entirely
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: By omitting the volume of river flow needed to sustain ecological functions, these metrics
-    declared basins 'not scarce' even when ecosystems were being degraded, because the observable they
-    measured (human withdrawal vs. total runoff) did not include the ecologically necessary flow component
-    that must be subtracted before assessing availability.
+  why_it_failed: By omitting the volume of river flow needed to sustain ecological
+    functions, these metrics declared basins 'not scarce' even when ecosystems were
+    being degraded, because the observable they measured (human withdrawal vs. total
+    runoff) did not include the ecologically necessary flow component that must be
+    subtracted before assessing availability.
   span: s:012
 operator_interface:
   requires:
-  - A spatially and temporally resolved gross-withdrawal dataset that can be decomposed into consumptive
-    and returnable fractions per sector
-  - A baseline natural-flow dataset (pre-depletion) reconstructable by adding back estimated consumptive
-    use to observed flow
-  - A presumptive or empirically derived ecological-flow fraction applicable uniformly or per-region
-  - Monthly (or sub-annual) temporal resolution in both consumption and availability inputs
+  - A spatially and temporally resolved gross-withdrawal dataset that can be decomposed
+    into consumptive and returnable fractions per sector
+  - A baseline natural-flow dataset (pre-depletion) reconstructable by adding back
+    estimated consumptive use to observed flow
+  - A presumptive or empirically derived ecological-flow fraction applicable uniformly
+    or per-region
+  - Monthly (or sub-annual) temporal resolution in both consumption and availability
+    inputs
   produces:
-  - A per-basin, per-month scarcity ratio (consumptive use / available flow) classifiable into discrete
-    severity tiers
-  - A map of which basins experience scarcity and in which specific months, enabling seasonal-targeted
-    intervention
+  - A per-basin, per-month scarcity ratio (consumptive use / available flow) classifiable
+    into discrete severity tiers
+  - A map of which basins experience scarcity and in which specific months, enabling
+    seasonal-targeted intervention
   conflicts_with:
-  - Basins where consumptive use draws primarily from non-renewable (fossil) storage rather than current-period
-    flow, causing overestimation of natural runoff
-  - Systems where water quality (pollution) is a binding constraint, since the operator is purely quantitative
-  - Sub-basin scales finer than the input grid resolution, where averaging masks local hotspots
+  - Basins where consumptive use draws primarily from non-renewable (fossil) storage
+    rather than current-period flow, causing overestimation of natural runoff
+  - Systems where water quality (pollution) is a binding constraint, since the operator
+    is purely quantitative
+  - Sub-basin scales finer than the input grid resolution, where averaging masks local
+    hotspots
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a coarse, biased aggregate metric (gross withdrawal / total supply, annual)
-    with a refined ratio (consumptive use / net-available supply, monthly) by simultaneously correcting
-    three independent sources of systematic bias — overcounting of non-consumed flow, omission of a reserved
-    ecological threshold, and temporal averaging — then re-classifying the corrected ratio into discrete
+  abstract_form: 'Replace a coarse, biased aggregate metric (gross withdrawal / total
+    supply, annual) with a refined ratio (consumptive use / net-available supply,
+    monthly) by simultaneously correcting three independent sources of systematic
+    bias — overcounting of non-consumed flow, omission of a reserved ecological threshold,
+    and temporal averaging — then re-classifying the corrected ratio into discrete
     severity tiers.
 
     '
-  before_state: 'A scalar annual ratio of gross demand to total supply per spatial unit, where demand
-    overcounts by including returnable flow, supply overcounts by ignoring a reserved ecological minimum,
-    and temporal averaging conceals sub-annual deficits.
+  before_state: 'A scalar annual ratio of gross demand to total supply per spatial
+    unit, where demand overcounts by including returnable flow, supply overcounts
+    by ignoring a reserved ecological minimum, and temporal averaging conceals sub-annual
+    deficits.
 
     '
-  obstacle: 'Three independent biases (withdrawal-vs-consumption conflation, ecological-flow blindness,
-    annual-averaging) each individually cause the metric to understate scarcity; correcting only one still
-    leaves the other two, and the biases are multiplicative in their effect on the ratio, so partial correction
-    yields a still-biased indicator.
+  obstacle: 'Three independent biases (withdrawal-vs-consumption conflation, ecological-flow
+    blindness, annual-averaging) each individually cause the metric to understate
+    scarcity; correcting only one still leaves the other two, and the biases are multiplicative
+    in their effect on the ratio, so partial correction yields a still-biased indicator.
 
     '
-  transformation: '(1) Replace gross demand D_gross with consumptive demand D_cons = D_gross × (1 − return_fraction)
-    per sector. (2) Replace total supply S_total with net-available supply S_avail = S_natural − α·S_natural
-    = (1−α)·S_natural, where α is the presumptive ecological-flow fraction. (3) Replace annual aggregation
-    with monthly computation: ratio_m = D_cons,m / S_avail,m for each month m. (4) Map the continuous
-    ratio onto discrete severity tiers via fixed thresholds.
+  transformation: '(1) Replace gross demand D_gross with consumptive demand D_cons
+    = D_gross × (1 − return_fraction) per sector. (2) Replace total supply S_total
+    with net-available supply S_avail = S_natural − α·S_natural = (1−α)·S_natural,
+    where α is the presumptive ecological-flow fraction. (3) Replace annual aggregation
+    with monthly computation: ratio_m = D_cons,m / S_avail,m for each month m. (4)
+    Map the continuous ratio onto discrete severity tiers via fixed thresholds.
 
     '
-  invariant_exploited: 'Additive decomposition of flow into consumptive and returnable components (conservation
-    of mass at basin scale), and the linearity of the ecological-flow deduction (a fixed fraction of natural
-    flow), which together allow each bias correction to be applied independently and multiplicatively
-    to the ratio.
+  invariant_exploited: 'Additive decomposition of flow into consumptive and returnable
+    components (conservation of mass at basin scale), and the linearity of the ecological-flow
+    deduction (a fixed fraction of natural flow), which together allow each bias correction
+    to be applied independently and multiplicatively to the ratio.
 
     '
-  cost_paid: 'Requires sector-specific return-fraction estimates (introducing ~5–10% uncertainty on consumptive
-    fractions for non-agricultural sectors); requires a presumptive ecological-flow fraction (20%) that
-    is a global simplification of a highly variable real quantity; monthly resolution multiplies data
-    requirements by 12× relative to annual; basin-level averaging still masks sub-basin heterogeneity.
+  cost_paid: 'Requires sector-specific return-fraction estimates (introducing ~5–10%
+    uncertainty on consumptive fractions for non-agricultural sectors); requires a
+    presumptive ecological-flow fraction (20%) that is a global simplification of
+    a highly variable real quantity; monthly resolution multiplies data requirements
+    by 12× relative to annual; basin-level averaging still masks sub-basin heterogeneity.
 
     '
   preconditions:
-  - Sector-level return-flow fractions are estimable and approximately stationary over the study period
-  - A pre-depletion natural-flow baseline can be reconstructed (observed flow + estimated consumptive
-    use)
+  - Sector-level return-flow fractions are estimable and approximately stationary
+    over the study period
+  - A pre-depletion natural-flow baseline can be reconstructed (observed flow + estimated
+    consumptive use)
   - The ecological-flow fraction α is approximately uniform or regionally calibrated
-  - Monthly consumption and runoff data are available at sufficient spatial resolution to aggregate to
-    the chosen spatial unit
+  - Monthly consumption and runoff data are available at sufficient spatial resolution
+    to aggregate to the chosen spatial unit
   failure_modes:
-  - When consumptive use draws from non-renewable storage (fossil aquifers), the reconstructed natural
-    flow overestimates renewable availability, understating scarcity
-  - When pollution renders a portion of available flow unusable, the purely quantitative ratio understates
-    real scarcity
-  - When the ecological-flow fraction α is mis-specified for a given ecosystem type, tier boundaries shift
-    and basins may be mis-classified
-  - At sub-basin scales finer than the input grid, spatial averaging conceals local hotspots of severe
-    scarcity
+  - When consumptive use draws from non-renewable storage (fossil aquifers), the reconstructed
+    natural flow overestimates renewable availability, understating scarcity
+  - When pollution renders a portion of available flow unusable, the purely quantitative
+    ratio understates real scarcity
+  - When the ecological-flow fraction α is mis-specified for a given ecosystem type,
+    tier boundaries shift and basins may be mis-classified
+  - At sub-basin scales finer than the input grid, spatial averaging conceals local
+    hotspots of severe scarcity
 sources:
 - id: PMC-3290560
   title: 'Global Monthly Water Scarcity: Blue Water Footprints versus Blue Water Availability'
@@ -199,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,134 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: cc9b8c939aff148038a6382803745bab06fb6901c001c554b372071409af7ec6
-one_sentence_insight: Same-type amino-acid clustering in a protein sequence analytically broadens the
-  variance of its nonspecific binding-energy distribution, making it more promiscuous.
-the_trick: Model sequences as linear chains of two amino-acid types and generate "designed" correlated
-  sequences via stochastic annealing under a tunable pair-wise design potential U(x). Then show analytically,
-  within a Gaussian fluctuation approximation, that the variance σ² of the inter-sequence interaction
-  energy P(E) grows when U is negative (same-type clustering) and shrinks when U is positive (alternating
-  patterns), independently of the sign of the inter-sequence interaction potential V.
-counterfactual: Without the design-potential framework, one cannot predict whether a given sequence pattern
-  enhances or suppresses promiscuity, because there is no analytical bridge from sequence-level correlation
-  statistics to binding-energy variance. If sequences were forced into alternating H-P patterns (positive
-  U), the variance would shrink below the random-sequence baseline, making them less promiscuous.
+one_sentence_insight: Same-type amino-acid clustering in a protein sequence analytically
+  broadens the variance of its nonspecific binding-energy distribution, making it
+  more promiscuous.
+the_trick: Model sequences as linear chains of two amino-acid types and generate "designed"
+  correlated sequences via stochastic annealing under a tunable pair-wise design potential
+  U(x). Then show analytically, within a Gaussian fluctuation approximation, that
+  the variance σ² of the inter-sequence interaction energy P(E) grows when U is negative
+  (same-type clustering) and shrinks when U is positive (alternating patterns), independently
+  of the sign of the inter-sequence interaction potential V.
+counterfactual: Without the design-potential framework, one cannot predict whether
+  a given sequence pattern enhances or suppresses promiscuity, because there is no
+  analytical bridge from sequence-level correlation statistics to binding-energy variance.
+  If sequences were forced into alternating H-P patterns (positive U), the variance
+  would shrink below the random-sequence baseline, making them less promiscuous.
 enabling_conditions:
-- Two-letter amino-acid alphabet (P and H) with fixed average composition φ_p0 and φ_h0, reducing sequence
-  space to a tractable statistical-mechanical model.
-- Pair-wise additive design potential U(x) applied during stochastic annealing at design temperature T_d,
-  enabling controllable generation of diagonal correlations.
-- Gaussian fluctuation approximation for density deviations δφ_p(x) and δν_p(ρ), yielding a closed-form
-  analytical expression for σ² as a sum over Fourier modes.
-- Monte Carlo simulation framework to quantitatively validate the analytical predictions across the full
-  range of U values.
+- Two-letter amino-acid alphabet (P and H) with fixed average composition φ_p0 and
+  φ_h0, reducing sequence space to a tractable statistical-mechanical model.
+- Pair-wise additive design potential U(x) applied during stochastic annealing at
+  design temperature T_d, enabling controllable generation of diagonal correlations.
+- Gaussian fluctuation approximation for density deviations δφ_p(x) and δν_p(ρ), yielding
+  a closed-form analytical expression for σ² as a sum over Fourier modes.
+- Monte Carlo simulation framework to quantitatively validate the analytical predictions
+  across the full range of U values.
 problem_structure:
-  objects: Linear sequences of length L composed of two amino-acid types (P and H) at fixed average composition;
-    pair-wise design potential U(x); inter-sequence interaction potential V(x); interaction-energy distribution
-    P(E) and its variance σ².
-  unknown: The analytical relationship between the strength and sign of sequence-level diagonal correlations
-    (encoded in U) and the variance σ² of nonspecific interaction energies P(E).
-  constraints: Fixed average composition φ_p0 and φ_h0; sequences treated as linear chains ignoring folding;
-    pair-wise additive potentials; Gaussian fluctuation approximation valid at small |U(a)/k_B T_d|.
-  objective: Derive a closed-form expression for σ² as a function of the design potential U and show it
-    increases with same-type clustering, providing a quantitative predictor of promiscuity from sequence
-    patterns.
-  regime: Statistical-mechanical regime of long linear heteropolymer chains with Gaussian density fluctuations;
-    small-to-moderate design potentials where the Gaussian approximation holds; breaks down near a singularity
-    at large negative U.
-  invariants: Average composition φ_p0 and φ_h0 are conserved across all sequences; the sign of U determines
-    the direction of variance change regardless of the sign of V; the entropic baseline 1/(φ_p0·φ_h0)
-    sets the zero-correlation reference.
+  objects: Linear sequences of length L composed of two amino-acid types (P and H)
+    at fixed average composition; pair-wise design potential U(x); inter-sequence
+    interaction potential V(x); interaction-energy distribution P(E) and its variance
+    σ².
+  unknown: The analytical relationship between the strength and sign of sequence-level
+    diagonal correlations (encoded in U) and the variance σ² of nonspecific interaction
+    energies P(E).
+  constraints: Fixed average composition φ_p0 and φ_h0; sequences treated as linear
+    chains ignoring folding; pair-wise additive potentials; Gaussian fluctuation approximation
+    valid at small |U(a)/k_B T_d|.
+  objective: Derive a closed-form expression for σ² as a function of the design potential
+    U and show it increases with same-type clustering, providing a quantitative predictor
+    of promiscuity from sequence patterns.
+  regime: Statistical-mechanical regime of long linear heteropolymer chains with Gaussian
+    density fluctuations; small-to-moderate design potentials where the Gaussian approximation
+    holds; breaks down near a singularity at large negative U.
+  invariants: Average composition φ_p0 and φ_h0 are conserved across all sequences;
+    the sign of U determines the direction of variance change regardless of the sign
+    of V; the entropic baseline 1/(φ_p0·φ_h0) sets the zero-correlation reference.
 failed_attempts:
 - approach: High-throughput experimental PPI data from yeast two-hybrid and affinity-purification/mass-spectrometry
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Experimental PPI snapshots from Y2H and AP/MS reveal binary physical interactions but
-    do not capture dynamical or functional properties, making it impossible to infer sequence-level causes
-    of promiscuity from interaction counts alone.
+  why_it_failed: Experimental PPI snapshots from Y2H and AP/MS reveal binary physical
+    interactions but do not capture dynamical or functional properties, making it
+    impossible to infer sequence-level causes of promiscuity from interaction counts
+    alone.
   span: s:003
 - approach: Bioinformatics identification of diagonal correlations in hub proteins
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Bioinformatics could detect that hub proteins possess higher diagonal correlations than
-    non-hubs, but could not explain the causal mechanism linking sequence patterns to binding-energy distributions,
-    leaving correlation and promiscuity confounded without a theoretical bridge.
+  why_it_failed: Bioinformatics could detect that hub proteins possess higher diagonal
+    correlations than non-hubs, but could not explain the causal mechanism linking
+    sequence patterns to binding-energy distributions, leaving correlation and promiscuity
+    confounded without a theoretical bridge.
   span: s:005
-- approach: Lack of analytical framework connecting sequence correlations to interaction-energy variance
+- approach: Lack of analytical framework connecting sequence correlations to interaction-energy
+    variance
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Without a statistical-mechanical model mapping sequence-level pattern statistics to the
-    variance of interaction energies, no prediction could be made about whether a given sequence pattern
-    would enhance or suppress promiscuity, nor whether the effect depended on the microscopic interaction
-    potential.
+  why_it_failed: Without a statistical-mechanical model mapping sequence-level pattern
+    statistics to the variance of interaction energies, no prediction could be made
+    about whether a given sequence pattern would enhance or suppress promiscuity,
+    nor whether the effect depended on the microscopic interaction potential.
   span: s:018
 operator_interface:
   requires:
-  - A discrete sequence or signal decomposable into two complementary component types with fixed average
-    composition
-  - A pairwise interaction potential (attractive or repulsive) between component types across sequences
-  - A tunable design potential U(x) that biases same-type vs. alternating clustering, with known Fourier
-    transform Û(k)
+  - A discrete sequence or signal decomposable into two complementary component types
+    with fixed average composition
+  - A pairwise interaction potential (attractive or repulsive) between component types
+    across sequences
+  - A tunable design potential U(x) that biases same-type vs. alternating clustering,
+    with known Fourier transform Û(k)
   produces:
-  - A provable monotone relationship between the sign/strength of same-type clustering and the variance
-    σ² of the cross-sequence interaction-energy distribution P(E)
-  - A Fourier-mode-resolved decomposition σ² = Σ_k f(Û(k)) showing which spatial frequency correlations
-    enhance or suppress promiscuity
+  - A provable monotone relationship between the sign/strength of same-type clustering
+    and the variance σ² of the cross-sequence interaction-energy distribution P(E)
+  - A Fourier-mode-resolved decomposition σ² = Σ_k f(Û(k)) showing which spatial frequency
+    correlations enhance or suppress promiscuity
   conflicts_with:
-  - When the Gaussian fluctuation approximation breaks down at large |U|/k_BT_d, the analytical variance
-    formula develops a singularity and loses predictive power
-  - When folded (tertiary) structure induces long-range correlations that the linear-chain model cannot
-    capture, the predicted variance ordering may be inverted or masked
+  - When the Gaussian fluctuation approximation breaks down at large |U|/k_BT_d, the
+    analytical variance formula develops a singularity and loses predictive power
+  - When folded (tertiary) structure induces long-range correlations that the linear-chain
+    model cannot capture, the predicted variance ordering may be inverted or masked
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'A tunable pairwise design potential applied to a two-component linear sequence controls
-    the variance of its interaction-energy distribution with random partners, with the variance increasing
-    monotonically as the potential favors same-type clustering and decreasing as it favors alternating
-    patterns, independent of the sign of the inter-sequence interaction potential.
+  abstract_form: 'A tunable pairwise design potential applied to a two-component linear
+    sequence controls the variance of its interaction-energy distribution with random
+    partners, with the variance increasing monotonically as the potential favors same-type
+    clustering and decreasing as it favors alternating patterns, independent of the
+    sign of the inter-sequence interaction potential.
 
     '
-  before_state: 'A population of linear sequences over two component types with fixed average composition,
-    where sequence-level correlations are uncontrolled and the variance of interaction energies with arbitrary
-    partners is at a baseline determined solely by entropic (compositional) fluctuations.
+  before_state: 'A population of linear sequences over two component types with fixed
+    average composition, where sequence-level correlations are uncontrolled and the
+    variance of interaction energies with arbitrary partners is at a baseline determined
+    solely by entropic (compositional) fluctuations.
 
     '
-  obstacle: 'No analytical framework existed to connect sequence-level pattern statistics (diagonal correlations)
-    to the statistical-mechanical variance of nonspecific interaction energies, making it impossible to
-    predict whether a given sequence pattern would enhance or suppress promiscuity or whether the effect
-    depended on the microscopic interaction potential.
+  obstacle: 'No analytical framework existed to connect sequence-level pattern statistics
+    (diagonal correlations) to the statistical-mechanical variance of nonspecific
+    interaction energies, making it impossible to predict whether a given sequence
+    pattern would enhance or suppress promiscuity or whether the effect depended on
+    the microscopic interaction potential.
 
     '
-  transformation: 'Generate designed sequences by stochastic annealing under a pairwise additive design
-    potential U(x) at design temperature T_d, then compute the variance σ² of the interaction-energy distribution
-    P(E) between designed and random sequences via Gaussian fluctuations of density deviations, yielding
-    a Fourier-mode decomposition σ² = Σ_k [1/(φ_p0·φ_h0 + Û(k)/k_BT_d)]⁻¹ that monotonically tracks the
-    sign of Û(k).
+  transformation: 'Generate designed sequences by stochastic annealing under a pairwise
+    additive design potential U(x) at design temperature T_d, then compute the variance
+    σ² of the interaction-energy distribution P(E) between designed and random sequences
+    via Gaussian fluctuations of density deviations, yielding a Fourier-mode decomposition
+    σ² = Σ_k [1/(φ_p0·φ_h0 + Û(k)/k_BT_d)]⁻¹ that monotonically tracks the sign of
+    Û(k).
 
     '
-  invariant_exploited: 'The variance of the interaction energy decomposes into independent Fourier modes
-    whose contributions depend only on the design potential''s Fourier transform Û(k) and the fixed average
-    composition, making the variance ordering (enhanced vs. suppressed) independent of the sign or functional
-    form of the inter-sequence interaction potential V(x).
+  invariant_exploited: 'The variance of the interaction energy decomposes into independent
+    Fourier modes whose contributions depend only on the design potential''s Fourier
+    transform Û(k) and the fixed average composition, making the variance ordering
+    (enhanced vs. suppressed) independent of the sign or functional form of the inter-sequence
+    interaction potential V(x).
 
     '
-  cost_paid: 'Gaussian fluctuation approximation is accurate only for small |U|/k_BT_d; at large negative
-    design potentials a singularity in the variance formula signals breakdown. The linear-chain model
-    neglects folded-structure effects, underestimating longer-range correlations and potentially mispredicting
-    variance ordering for sequences with strong tertiary structure.
+  cost_paid: 'Gaussian fluctuation approximation is accurate only for small |U|/k_BT_d;
+    at large negative design potentials a singularity in the variance formula signals
+    breakdown. The linear-chain model neglects folded-structure effects, underestimating
+    longer-range correlations and potentially mispredicting variance ordering for
+    sequences with strong tertiary structure.
 
     '
   preconditions:
-  - Sequence is representable as a linear chain of two discrete component types with fixed average composition
+  - Sequence is representable as a linear chain of two discrete component types with
+    fixed average composition
   - Inter-sequence interaction is pairwise additive (no higher-order multi-body terms)
   - Design potential U(x) is pairwise additive and its Fourier transform Û(k) is well-defined
-  - System is in the regime where Gaussian fluctuations of density deviations are a valid approximation
-    (|U|/k_BT_d sufficiently small)
+  - System is in the regime where Gaussian fluctuations of density deviations are
+    a valid approximation (|U|/k_BT_d sufficiently small)
   failure_modes:
-  - At large negative design potential, the Gaussian approximation breaks down and the variance formula
-    develops a singularity, losing predictive power
-  - When folded structure induces long-range spatial correlations, the linear-chain model underestimates
-    variance and may mispredict the promiscuity ordering
-  - The two-component (binary) sequence model cannot capture multi-type amino-acid chemistry or position-specific
-    interaction motifs
+  - At large negative design potential, the Gaussian approximation breaks down and
+    the variance formula develops a singularity, losing predictive power
+  - When folded structure induces long-range spatial correlations, the linear-chain
+    model underestimates variance and may mispredict the promiscuity ordering
+  - The two-component (binary) sequence model cannot capture multi-type amino-acid
+    chemistry or position-specific interaction motifs
 sources:
 - id: ARXIV-1004.5048
   title: Sequence correlations shape protein promiscuity
@@ -185,6 +202,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

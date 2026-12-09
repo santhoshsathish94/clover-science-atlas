@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-6697221
 kind: solved_problem
-title: Committed emissions from existing energy infrastructure jeopardize 1.5 °C climate target
+title: Committed emissions from existing energy infrastructure jeopardize 1.5 °C climate
+  target
 year: 2019
 streams:
 - economics
@@ -12,124 +13,146 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: af2b2517f982bd324cf712ffd09c5134f4199a5b73bc706f48bd41a0d1aedcc4
-one_sentence_insight: Existing fossil fuel infrastructure will emit ~658 Gt CO₂ over its lifetime, exceeding
-  the IPCC's 1.5 °C carbon budget of 420–580 Gt CO₂.
-the_trick: Build a bottom-up, unit-level inventory of every piece of fossil fuel-burning infrastructure
-  worldwide, assign each unit a historically observed lifetime and utilization rate, and integrate forward
-  to get cumulative future emissions. Then compare that total directly against the IPCC's remaining carbon
-  budgets to reveal the gap without relying on opaque model assumptions.
-counterfactual: Without this bottom-up accounting, policymakers relied on integrated assessment models
-  whose aspirational scenarios may reflect optimistic trajectories of technology and demand that are difficult
-  to evaluate, masking the hard physical lock-in already embedded in built infrastructure.
+one_sentence_insight: Existing fossil fuel infrastructure will emit ~658 Gt CO₂ over
+  its lifetime, exceeding the IPCC's 1.5 °C carbon budget of 420–580 Gt CO₂.
+the_trick: Build a bottom-up, unit-level inventory of every piece of fossil fuel-burning
+  infrastructure worldwide, assign each unit a historically observed lifetime and
+  utilization rate, and integrate forward to get cumulative future emissions. Then
+  compare that total directly against the IPCC's remaining carbon budgets to reveal
+  the gap without relying on opaque model assumptions.
+counterfactual: Without this bottom-up accounting, policymakers relied on integrated
+  assessment models whose aspirational scenarios may reflect optimistic trajectories
+  of technology and demand that are difficult to evaluate, masking the hard physical
+  lock-in already embedded in built infrastructure.
 enabling_conditions:
-- Comprehensive unit-level global infrastructure databases (GPED-2018, China CPED, Platts WEPP, vehicle
-  sales from 40 countries) covering all eight fossil fuel sectors through end-2018
-- Observed historical lifetimes and region- and fuel-specific utilization rates available for each infrastructure
-  type
-- IPCC SR1.5 remaining carbon budgets (420–580 Gt CO₂ for 1.5 °C, 1170–1500 Gt CO₂ for 2 °C) established
-  as comparison benchmarks
+- Comprehensive unit-level global infrastructure databases (GPED-2018, China CPED,
+  Platts WEPP, vehicle sales from 40 countries) covering all eight fossil fuel sectors
+  through end-2018
+- Observed historical lifetimes and region- and fuel-specific utilization rates available
+  for each infrastructure type
+- IPCC SR1.5 remaining carbon budgets (420–580 Gt CO₂ for 1.5 °C, 1170–1500 Gt CO₂
+  for 2 °C) established as comparison benchmarks
 problem_structure:
-  objects: Unit-level fossil fuel infrastructure assets (power plants, cement kilns, blast furnaces, vehicles,
-    boilers) each characterized by fuel type, capacity, emission intensity, location, and vintage year.
-  unknown: Cumulative future CO₂ emissions from existing and proposed fossil fuel infrastructure if operated
-    at historical lifetimes and utilization rates, compared against IPCC carbon budgets.
-  constraints: Each unit has a finite remaining lifetime based on observed historical averages; utilization
-    rates are region- and fuel-specific; emissions are CO₂-only (no non-CO₂ forcing); infrastructure ages
-    out with no new units commissioned in the baseline scenario.
-  objective: Quantify total committed emissions from existing infrastructure and determine whether that
-    total is compatible with Paris Agreement temperature targets.
-  regime: Global aggregate over multi-decadal horizons (2019 to ~2060+), bottom-up engineering accounting
-    regime with unit-level granularity summed to planetary totals.
-  invariants: Sectoral committed emissions sum to the total (additive identity); power and industry sectors
-    together account for >75% of committed emissions but <25% of economic value; committed emissions scale
-    linearly with assumed lifetime and utilization rate.
+  objects: Unit-level fossil fuel infrastructure assets (power plants, cement kilns,
+    blast furnaces, vehicles, boilers) each characterized by fuel type, capacity,
+    emission intensity, location, and vintage year.
+  unknown: Cumulative future CO₂ emissions from existing and proposed fossil fuel
+    infrastructure if operated at historical lifetimes and utilization rates, compared
+    against IPCC carbon budgets.
+  constraints: Each unit has a finite remaining lifetime based on observed historical
+    averages; utilization rates are region- and fuel-specific; emissions are CO₂-only
+    (no non-CO₂ forcing); infrastructure ages out with no new units commissioned in
+    the baseline scenario.
+  objective: Quantify total committed emissions from existing infrastructure and determine
+    whether that total is compatible with Paris Agreement temperature targets.
+  regime: Global aggregate over multi-decadal horizons (2019 to ~2060+), bottom-up
+    engineering accounting regime with unit-level granularity summed to planetary
+    totals.
+  invariants: Sectoral committed emissions sum to the total (additive identity); power
+    and industry sectors together account for >75% of committed emissions but <25%
+    of economic value; committed emissions scale linearly with assumed lifetime and
+    utilization rate.
 failed_attempts:
-- approach: Fragmented prior bottom-up studies limited to single sectors or outdated data (e.g., 2010
-    study estimating ~500 Gt CO₂, 2012–2016 power-plant-only studies estimating ~300–340 Gt CO₂)
+- approach: Fragmented prior bottom-up studies limited to single sectors or outdated
+    data (e.g., 2010 study estimating ~500 Gt CO₂, 2012–2016 power-plant-only studies
+    estimating ~300–340 Gt CO₂)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior studies covered only subsets of fossil infrastructure (power plants alone) or used
-    data that predated the massive 2010s infrastructure expansion in China, India, and elsewhere, leaving
-    a nearly decade-long gap with no comprehensive sector-complete accounting.
+  why_it_failed: Prior studies covered only subsets of fossil infrastructure (power
+    plants alone) or used data that predated the massive 2010s infrastructure expansion
+    in China, India, and elsewhere, leaving a nearly decade-long gap with no comprehensive
+    sector-complete accounting.
   span: s:005
-- approach: Integrated assessment models (IAMs) used to assess economic costs of unlocking emissions
+- approach: Integrated assessment models (IAMs) used to assess economic costs of unlocking
+    emissions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: IAMs analyze a very large possibility space and some scenarios may reflect aspirational
-    trajectories of energy demand or technological progress whose likelihood is difficult to evaluate,
-    making it impossible to transparently compare their outputs against physical carbon budgets.
+  why_it_failed: IAMs analyze a very large possibility space and some scenarios may
+    reflect aspirational trajectories of energy demand or technological progress whose
+    likelihood is difficult to evaluate, making it impossible to transparently compare
+    their outputs against physical carbon budgets.
   span: s:020
 operator_interface:
   requires:
-  - A complete or near-complete unit-level inventory of emitting assets with known commission dates, types,
-    and emission intensities
-  - A pre-existing scalar threshold or budget against which cumulative output can be compared
+  - A complete or near-complete unit-level inventory of emitting assets with known
+    commission dates, types, and emission intensities
+  - A pre-existing scalar threshold or budget against which cumulative output can
+    be compared
   - Assignable lifetime distributions and utilization rates per asset class and region
   produces:
-  - A scalar cumulative committed-output figure decomposable by sector, with sensitivity bands over lifetime
-    and utilization parameters
-  - A direct inequality test (committed total vs. budget) yielding a binary compatibility verdict
+  - A scalar cumulative committed-output figure decomposable by sector, with sensitivity
+    bands over lifetime and utilization parameters
+  - A direct inequality test (committed total vs. budget) yielding a binary compatibility
+    verdict
   conflicts_with:
-  - When the system under study is open to new asset commissioning during the projection horizon (the
-    operator assumes no new additions)
-  - When the relevant budget is a net budget that includes negative-emission offsets, making the positive-only
-    comparison non-conservative in the wrong direction
+  - When the system under study is open to new asset commissioning during the projection
+    horizon (the operator assumes no new additions)
+  - When the relevant budget is a net budget that includes negative-emission offsets,
+    making the positive-only comparison non-conservative in the wrong direction
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a heterogeneous aggregate system into individual units, assign each unit a
-    per-unit output rate and remaining lifetime, integrate forward to obtain a cumulative total, then
-    compare that total directly against an external scalar threshold to yield a compatibility verdict.
+  abstract_form: 'Decompose a heterogeneous aggregate system into individual units,
+    assign each unit a per-unit output rate and remaining lifetime, integrate forward
+    to obtain a cumulative total, then compare that total directly against an external
+    scalar threshold to yield a compatibility verdict.
 
     '
-  before_state: 'A large, heterogeneous stock of emitting assets distributed across sectors and regions,
-    with no unified accounting of their future cumulative output; prior estimates are fragmented, sector-specific,
-    or derived from opaque top-down models whose assumptions are difficult to audit.
+  before_state: 'A large, heterogeneous stock of emitting assets distributed across
+    sectors and regions, with no unified accounting of their future cumulative output;
+    prior estimates are fragmented, sector-specific, or derived from opaque top-down
+    models whose assumptions are difficult to audit.
 
     '
-  obstacle: 'The aggregate future emissions of a distributed, multi-sector infrastructure stock cannot
-    be directly compared to a policy threshold because prior estimates are either incomplete (single-sector),
-    outdated (missing recent expansion), or model-dependent (aspirational trajectories embedded in integrated
-    assessment models that mask hard physical lock-in).
+  obstacle: 'The aggregate future emissions of a distributed, multi-sector infrastructure
+    stock cannot be directly compared to a policy threshold because prior estimates
+    are either incomplete (single-sector), outdated (missing recent expansion), or
+    model-dependent (aspirational trajectories embedded in integrated assessment models
+    that mask hard physical lock-in).
 
     '
-  transformation: '(1) Partition the aggregate stock into a complete unit-level inventory across all sectors.
-    (2) Assign each unit a historical lifetime and region-specific utilization rate. (3) For each unit,
-    compute remaining operating years × annual emission rate. (4) Sum across all units to obtain a scalar
-    cumulative total. (5) Compare the total directly against an external threshold budget, yielding a
-    binary compatibility verdict. (6) Vary lifetime and utilization parameters to produce sensitivity
-    bands.
+  transformation: '(1) Partition the aggregate stock into a complete unit-level inventory
+    across all sectors. (2) Assign each unit a historical lifetime and region-specific
+    utilization rate. (3) For each unit, compute remaining operating years × annual
+    emission rate. (4) Sum across all units to obtain a scalar cumulative total. (5)
+    Compare the total directly against an external threshold budget, yielding a binary
+    compatibility verdict. (6) Vary lifetime and utilization parameters to produce
+    sensitivity bands.
 
     '
-  invariant_exploited: 'Additive decomposition: total committed output equals the sum of per-unit committed
-    outputs, which is exact under the assumption of no new commissioning and constant per-unit emission
-    rates over remaining lifetime. This additivity allows a bottom-up aggregate to be constructed without
-    solving coupled system dynamics.
+  invariant_exploited: 'Additive decomposition: total committed output equals the
+    sum of per-unit committed outputs, which is exact under the assumption of no new
+    commissioning and constant per-unit emission rates over remaining lifetime. This
+    additivity allows a bottom-up aggregate to be constructed without solving coupled
+    system dynamics.
 
     '
-  cost_paid: 'Requires exhaustive unit-level data collection (high data-acquisition cost); assumes no
-    new infrastructure is commissioned (non-realistic by design, isolating lock-in); per-unit emission
-    rates are held constant over remaining lifetime (ignores utilization drift, fuel switching, or efficiency
-    improvements); the comparison to a net budget using positive-only emissions is conservative in one
-    direction but not the other.
+  cost_paid: 'Requires exhaustive unit-level data collection (high data-acquisition
+    cost); assumes no new infrastructure is commissioned (non-realistic by design,
+    isolating lock-in); per-unit emission rates are held constant over remaining lifetime
+    (ignores utilization drift, fuel switching, or efficiency improvements); the comparison
+    to a net budget using positive-only emissions is conservative in one direction
+    but not the other.
 
     '
   preconditions:
   - A near-complete unit-level inventory of emitting assets exists or can be compiled
   - Each asset class has an empirically grounded lifetime distribution
   - Region- and fuel-specific utilization rates are available or estimable
-  - An external scalar threshold (budget) is defined and its uncertainty range is known
+  - An external scalar threshold (budget) is defined and its uncertainty range is
+    known
   failure_modes:
-  - If new assets are commissioned during the projection horizon, the cumulative total is a lower bound
-    and the compatibility verdict may be too pessimistic
-  - If per-unit emission rates change over time (e.g., due to retrofits or fuel switching), the constant-rate
-    assumption introduces bias
-  - If the threshold is a net budget that includes negative-emission offsets, the positive-only comparison
-    is not directly valid without adjustment
-  - If the unit-level inventory has systematic coverage gaps (e.g., missing small or informal emitters),
-    the total is biased downward
+  - If new assets are commissioned during the projection horizon, the cumulative total
+    is a lower bound and the compatibility verdict may be too pessimistic
+  - If per-unit emission rates change over time (e.g., due to retrofits or fuel switching),
+    the constant-rate assumption introduces bias
+  - If the threshold is a net budget that includes negative-emission offsets, the
+    positive-only comparison is not directly valid without adjustment
+  - If the unit-level inventory has systematic coverage gaps (e.g., missing small
+    or informal emitters), the total is biased downward
 sources:
 - id: PMC-6697221
-  title: Committed emissions from existing energy infrastructure jeopardize 1.5 °C climate target
+  title: Committed emissions from existing energy infrastructure jeopardize 1.5 °C
+    climate target
   url: https://doi.org/10.1038/s41586-019-1364-3
 solves:
 - P-committed-emissions-from-existing-energy-infrastructure-
@@ -171,6 +194,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

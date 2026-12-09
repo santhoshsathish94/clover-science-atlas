@@ -12,139 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: dc0dfe2504b7b7bbb9759a166393172a329755ad0202705b4c8d2eb169eb25ab
-one_sentence_insight: A formal mapping from each component's solution to every other component's instance
-  turns vague inter-component coupling into a typed directed dependency graph.
-the_trick: Define an explicit instance-mapping function χ that takes the solution configurations of all
-  other components and outputs a concrete problem instance for the target component, then test whether
-  changing one component's solution alters that output. If it does, a dependency edge exists; its type
-  — instance, fitness, or feasibility — is determined by whether the feasible solution set also changes
+one_sentence_insight: A formal mapping from each component's solution to every other
+  component's instance turns vague inter-component coupling into a typed directed
+  dependency graph.
+the_trick: Define an explicit instance-mapping function χ that takes the solution
+  configurations of all other components and outputs a concrete problem instance for
+  the target component, then test whether changing one component's solution alters
+  that output. If it does, a dependency edge exists; its type — instance, fitness,
+  or feasibility — is determined by whether the feasible solution set also changes
   across the altered instances.
-counterfactual: Without the formal mapping χ, there is no algorithmic way to detect whether a dependency
-  exists or classify its type, making it impossible to build a dependency graph or prove NP-completeness
-  of the composite problem via weighted-sum reduction.
+counterfactual: Without the formal mapping χ, there is no algorithmic way to detect
+  whether a dependency exists or classify its type, making it impossible to build
+  a dependency graph or prove NP-completeness of the composite problem via weighted-sum
+  reduction.
 enabling_conditions:
 - Each component has a well-defined instance space, solution space, and feasible subset
 - The instance-mapping function χ is explicitly defined for every component
 - Component objectives are expressible as a weighted sum of individual component objectives
-- At least one component is NP-hard while all components are in NP (for the complexity result)
+- At least one component is NP-hard while all components are in NP (for the complexity
+  result)
 problem_structure:
-  objects: A set of n components P = {P_1, ..., P_n}, each with an instance space I, a solution space
-    S of N-bitstring configurations, a feasible subset F parameterised by instance, an instance-mapping
-    function χ, and a component objective Z.
-  unknown: The directed dependency graph G = (P, D) encoding which components depend on which and the
-    type of each dependency (instance, fitness, feasibility, or time).
-  constraints: Each component's feasible set F^{P_i}(x) is defined only for its own instance x; the instance-mapping
-    χ^{P_i} must consume all other components' solutions; the overall objective is a weighted sum Z^P
-    = Σ α_k Z^{P_k}.
-  objective: Classify every inter-component link by dependency type and prove NP-completeness of the composite
-    decision problem when at least one component is NP-hard.
-  regime: Finite discrete optimisation with a fixed number of components; complexity analysis in the standard
-    NP-completeness framework.
-  invariants: The number and identity of components is fixed; dependency types are mutually exclusive
-    (fitness-dependency requires identical feasible sets, feasibility-dependency requires differing feasible
-    sets); zeroing all but one weight preserves the remaining component's hardness.
+  objects: A set of n components P = {P_1, ..., P_n}, each with an instance space
+    I, a solution space S of N-bitstring configurations, a feasible subset F parameterised
+    by instance, an instance-mapping function χ, and a component objective Z.
+  unknown: The directed dependency graph G = (P, D) encoding which components depend
+    on which and the type of each dependency (instance, fitness, feasibility, or time).
+  constraints: Each component's feasible set F^{P_i}(x) is defined only for its own
+    instance x; the instance-mapping χ^{P_i} must consume all other components' solutions;
+    the overall objective is a weighted sum Z^P = Σ α_k Z^{P_k}.
+  objective: Classify every inter-component link by dependency type and prove NP-completeness
+    of the composite decision problem when at least one component is NP-hard.
+  regime: Finite discrete optimisation with a fixed number of components; complexity
+    analysis in the standard NP-completeness framework.
+  invariants: The number and identity of components is fixed; dependency types are
+    mutually exclusive (fitness-dependency requires identical feasible sets, feasibility-dependency
+    requires differing feasible sets); zeroing all but one weight preserves the remaining
+    component's hardness.
 failed_attempts:
 - approach: Informal multi-component problem formulations (Bonyadi et al. and predecessors)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Earlier formulations treated multi-component problems informally without precise mathematical
-    definitions of how components interact, leaving no way to determine algorithmically whether a dependency
-    exists or what type it is.
+  why_it_failed: Earlier formulations treated multi-component problems informally
+    without precise mathematical definitions of how components interact, leaving no
+    way to determine algorithmically whether a dependency exists or what type it is.
   span: s:001
 - approach: Unstructured coupling without instance-mapping functions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without a formal mapping from one component's solution to another's instance, practitioners
-    could not distinguish a weak fitness-dependency from a stronger feasibility-dependency, and could
-    not prove complexity results about the composite problem.
+  why_it_failed: Without a formal mapping from one component's solution to another's
+    instance, practitioners could not distinguish a weak fitness-dependency from a
+    stronger feasibility-dependency, and could not prove complexity results about
+    the composite problem.
   span: s:008
 - approach: Static decomposition ignoring temporal couplings
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The lack of formalism made it impossible to handle time-dependent couplings where one
-    component's output feeds a data stream into another component across time windows.
+  why_it_failed: The lack of formalism made it impossible to handle time-dependent
+    couplings where one component's output feeds a data stream into another component
+    across time windows.
   span: s:023
 operator_interface:
   requires:
-  - A problem decomposable into a finite set of named components, each with its own instance space, solution
-    space, and feasible subset
-  - A well-defined mapping function from other components' solution configurations to each component's
-    concrete instance
+  - A problem decomposable into a finite set of named components, each with its own
+    instance space, solution space, and feasible subset
+  - A well-defined mapping function from other components' solution configurations
+    to each component's concrete instance
   - A scalar objective per component that can be aggregated via weighted sum
   produces:
-  - A directed dependency graph G=(P,D) with typed edges (instance-, fitness-, feasibility-, time-dependency)
-  - A complexity classification (NP-completeness) of the composite problem when at least one component
-    is NP-hard and all are in NP
+  - A directed dependency graph G=(P,D) with typed edges (instance-, fitness-, feasibility-,
+    time-dependency)
+  - A complexity classification (NP-completeness) of the composite problem when at
+    least one component is NP-hard and all are in NP
   conflicts_with:
-  - Problems where inter-component dependencies create emergent hardness not reducible to any single component's
-    complexity class
-  - Couplings that are purely temporal/streaming without a static instance-mapping function
+  - Problems where inter-component dependencies create emergent hardness not reducible
+    to any single component's complexity class
+  - Couplings that are purely temporal/streaming without a static instance-mapping
+    function
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a composite problem into formally defined sub-problems connected by explicit
+  abstract_form: 'Decompose a composite problem into formally defined sub-problems
+    connected by explicit
 
-    instance-mapping functions, classify every inter-component link by dependency type, and
+    instance-mapping functions, classify every inter-component link by dependency
+    type, and
 
     reduce the composite complexity to the maximum of its parts via weighted-sum aggregation.
 
     '
-  before_state: 'A composite problem with multiple interacting sub-problems whose couplings are informal,
+  before_state: 'A composite problem with multiple interacting sub-problems whose
+    couplings are informal,
 
-    with no precise way to determine whether changing one sub-problem''s solution alters another''s
+    with no precise way to determine whether changing one sub-problem''s solution
+    alters another''s
 
     instance, objective, or feasible set.
 
     '
-  obstacle: 'Without a formal mapping from one sub-problem''s solution to another''s instance, dependency
+  obstacle: 'Without a formal mapping from one sub-problem''s solution to another''s
+    instance, dependency
 
-    types cannot be distinguished algorithmically, no dependency graph can be constructed, and
+    types cannot be distinguished algorithmically, no dependency graph can be constructed,
+    and
 
     complexity results about the composite problem cannot be proved.
 
     '
-  transformation: 'Define an instance-mapping function χ^{P_i} for each component P_i that takes all other
+  transformation: 'Define an instance-mapping function χ^{P_i} for each component
+    P_i that takes all other
 
-    components'' solution configurations and outputs P_i''s concrete instance; test whether varying
+    components'' solution configurations and outputs P_i''s concrete instance; test
+    whether varying
 
-    P_j''s solution changes χ^{P_i}''s output (instance-dependency), whether feasible sets remain
+    P_j''s solution changes χ^{P_i}''s output (instance-dependency), whether feasible
+    sets remain
 
-    identical (fitness-dependency) or differ (feasibility-dependency); assemble a directed typed
+    identical (fitness-dependency) or differ (feasibility-dependency); assemble a
+    directed typed
 
-    dependency graph G=(P,D); define the composite objective as a weighted sum; prove NP-completeness
+    dependency graph G=(P,D); define the composite objective as a weighted sum; prove
+    NP-completeness
 
     by zeroing all weights except one hard component''s.
 
     '
-  invariant_exploited: 'The weighted-sum objective is linear in component weights, so setting all weights
-    to zero
+  invariant_exploited: 'The weighted-sum objective is linear in component weights,
+    so setting all weights to zero
 
-    except one isolates any single component, preserving its hardness as a lower bound on the
+    except one isolates any single component, preserving its hardness as a lower bound
+    on the
 
     composite — a reduction invariant that holds when all components are in NP.
 
     '
-  cost_paid: 'The model is a structural classification framework, not a solver; it requires explicit
+  cost_paid: 'The model is a structural classification framework, not a solver; it
+    requires explicit
 
-    specification of instance-mapping functions for every component pair, which may be
+    specification of instance-mapping functions for every component pair, which may
+    be
 
-    non-trivial to define, and the NP-completeness proof does not capture emergent hardness
+    non-trivial to define, and the NP-completeness proof does not capture emergent
+    hardness
 
     arising purely from inter-component interaction.
 
     '
   preconditions:
-  - The composite problem admits a finite decomposition into named components with well-defined instance
-    and solution spaces
-  - Each component's objective is a real-valued function of its own instance, its feasible solution, and
-    other components' solutions
+  - The composite problem admits a finite decomposition into named components with
+    well-defined instance and solution spaces
+  - Each component's objective is a real-valued function of its own instance, its
+    feasible solution, and other components' solutions
   - All components belong to NP and at least one is NP-hard (for the complexity result)
   failure_modes:
-  - Dependencies that create novel computational hardness beyond any individual component's complexity
-    class are not captured by the weighted-sum reduction
-  - Time-dependent couplings (data streams, time windows) require additional structure beyond the static
-    instance-mapping model
-  - The exhaustive classification of dependency types into instance/fitness/feasibility is conjectured
-    but not proven complete
+  - Dependencies that create novel computational hardness beyond any individual component's
+    complexity class are not captured by the weighted-sum reduction
+  - Time-dependent couplings (data streams, time windows) require additional structure
+    beyond the static instance-mapping model
+  - The exhaustive classification of dependency types into instance/fitness/feasibility
+    is conjectured but not proven complete
 sources:
 - id: ARXIV-1903.03557
   title: A study of problems with multiple interdependent components - Part I
@@ -190,6 +214,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

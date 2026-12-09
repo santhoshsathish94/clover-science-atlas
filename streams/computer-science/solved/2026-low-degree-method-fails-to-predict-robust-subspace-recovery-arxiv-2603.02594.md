@@ -12,140 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d13be5f231e98973858e6f2e6053e49a6760ee0583decfadd475eabb705c3053
-one_sentence_insight: A scale-mixture-of-Gaussians null with anti-concentrated length fools the low-degree
-  polynomial method up to polynomial degree, yet a simple linear-dependence check solves the problem in
-  polynomial time.
-the_trick: The null distribution is built as a product X = λ·g where λ is a random scale drawn from N(0,1)
-  and g is rotationally invariant; this gives anti-concentration of ‖X‖₂, which simultaneously enables
-  exact moment matching up to degree Õ(√log n) via Carathéodory-style geometric arguments and bounds the
-  low-degree advantage at O(√k) for any degree-k polynomial. The same anti-concentration property guarantees
-  that random tuples of null samples are robustly linearly independent, so a simple algorithm that checks
-  whether d+1 sampled points are approximately linearly dependent succeeds with high probability.
-counterfactual: If the null were a standard spherical Gaussian N(0,I), its length would concentrate tightly
-  around √n, destroying the anti-concentration needed for moment matching; a degree-2 polynomial like
-  f(X) = XᵀX would concentrate around n ± O(√n), causing the critical ratio |E[f]|/√Var(f) to blow up
-  and the low-degree bound to collapse.
+one_sentence_insight: A scale-mixture-of-Gaussians null with anti-concentrated length
+  fools the low-degree polynomial method up to polynomial degree, yet a simple linear-dependence
+  check solves the problem in polynomial time.
+the_trick: The null distribution is built as a product X = λ·g where λ is a random
+  scale drawn from N(0,1) and g is rotationally invariant; this gives anti-concentration
+  of ‖X‖₂, which simultaneously enables exact moment matching up to degree Õ(√log
+  n) via Carathéodory-style geometric arguments and bounds the low-degree advantage
+  at O(√k) for any degree-k polynomial. The same anti-concentration property guarantees
+  that random tuples of null samples are robustly linearly independent, so a simple
+  algorithm that checks whether d+1 sampled points are approximately linearly dependent
+  succeeds with high probability.
+counterfactual: If the null were a standard spherical Gaussian N(0,I), its length
+  would concentrate tightly around √n, destroying the anti-concentration needed for
+  moment matching; a degree-2 polynomial like f(X) = XᵀX would concentrate around
+  n ± O(√n), causing the critical ratio |E[f]|/√Var(f) to blow up and the low-degree
+  bound to collapse.
 enabling_conditions:
-- Rotational invariance of the null distribution Q_rot, enabling dimensional reduction to a 2D moment
-  problem
-- Anti-concentration of the length ‖X‖₂ under the scale mixture, providing both moment-matching slack
-  and robust linear independence of random samples
-- Product structure X = λ·g with g having zero-mean odd moments, keeping the low-degree advantage ratio
-  at O(√k) regardless of dimension
-- Planted mass α = 1/poly(n) on a low-dimensional (possibly zero-dimensional) subspace, making the signal
-  detectable by linear-dependence checks but invisible to low-degree polynomials
+- Rotational invariance of the null distribution Q_rot, enabling dimensional reduction
+  to a 2D moment problem
+- Anti-concentration of the length ‖X‖₂ under the scale mixture, providing both moment-matching
+  slack and robust linear independence of random samples
+- Product structure X = λ·g with g having zero-mean odd moments, keeping the low-degree
+  advantage ratio at O(√k) regardless of dimension
+- Planted mass α = 1/poly(n) on a low-dimensional (possibly zero-dimensional) subspace,
+  making the signal detectable by linear-dependence checks but invisible to low-degree
+  polynomials
 problem_structure:
-  objects: 'A null distribution Q_rot over R^n (rotationally invariant scale mixture of Gaussians), a
-    planted distribution P placing α-fraction of mass on a d-dimensional subspace, degree-k multivariate
-    polynomials f: R^n → R, and m i.i.d. samples from either P or Q_rot.'
-  unknown: Whether the low-degree advantage LDA^(m)_{≤k}(P, Q_rot) grows unboundedly (signaling hardness)
-    or stays bounded (signaling tractability), and whether a polynomial-time algorithm exists despite
-    bounded LDA.
-  constraints: The null must be rotationally invariant; the planted distribution has α = 1/poly(n) mass
-    on a d-dimensional subspace; the algorithm must tolerate adversarial relative perturbations ‖X̃ −
-    X‖₂ ≤ ε‖X‖₂, additive perturbations ‖X̃ − X‖₂ ≤ η, and re-randomization of a fraction of samples.
-  objective: Prove a lower bound on moment matching (exact up to degree k = O(√(log n / log log n))) and
-    an upper bound on LDA (bounded for k ≤ n^c / log n), while exhibiting a polynomial-time algorithm
-    that succeeds where LDA predicts hardness.
-  regime: High-dimensional asymptotic regime with n → ∞, sample size m = n^c log n, planted dimension
-    d possibly 0, and polynomial degree k up to n^c / log n.
-  invariants: Rotational invariance of Q_rot is preserved under the product decomposition X = λ·g; the
-    anti-concentration of ‖X‖₂ is invariant to the choice of rotationally invariant g; the ratio |E_Q[f]|/√Var_Q(f)
-    ≤ O(√k) holds for all degree-k polynomials with zero constant term regardless of dimension n.
+  objects: 'A null distribution Q_rot over R^n (rotationally invariant scale mixture
+    of Gaussians), a planted distribution P placing α-fraction of mass on a d-dimensional
+    subspace, degree-k multivariate polynomials f: R^n → R, and m i.i.d. samples from
+    either P or Q_rot.'
+  unknown: Whether the low-degree advantage LDA^(m)_{≤k}(P, Q_rot) grows unboundedly
+    (signaling hardness) or stays bounded (signaling tractability), and whether a
+    polynomial-time algorithm exists despite bounded LDA.
+  constraints: The null must be rotationally invariant; the planted distribution has
+    α = 1/poly(n) mass on a d-dimensional subspace; the algorithm must tolerate adversarial
+    relative perturbations ‖X̃ − X‖₂ ≤ ε‖X‖₂, additive perturbations ‖X̃ − X‖₂ ≤ η,
+    and re-randomization of a fraction of samples.
+  objective: Prove a lower bound on moment matching (exact up to degree k = O(√(log
+    n / log log n))) and an upper bound on LDA (bounded for k ≤ n^c / log n), while
+    exhibiting a polynomial-time algorithm that succeeds where LDA predicts hardness.
+  regime: High-dimensional asymptotic regime with n → ∞, sample size m = n^c log n,
+    planted dimension d possibly 0, and polynomial degree k up to n^c / log n.
+  invariants: Rotational invariance of Q_rot is preserved under the product decomposition
+    X = λ·g; the anti-concentration of ‖X‖₂ is invariant to the choice of rotationally
+    invariant g; the ratio |E_Q[f]|/√Var_Q(f) ≤ O(√k) holds for all degree-k polynomials
+    with zero constant term regardless of dimension n.
 failed_attempts:
-- approach: Low-degree advantage (LDA) method as a universal predictor of computational tractability
+- approach: Low-degree advantage (LDA) method as a universal predictor of computational
+    tractability
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The low-degree method captures concentration properties and tail bounds through high-degree
-    moments but fundamentally fails to capture algorithms based on anti-concentration properties of distributions,
-    which is exactly the mechanism the robust subspace recovery algorithm exploits.
+  why_it_failed: The low-degree method captures concentration properties and tail
+    bounds through high-degree moments but fundamentally fails to capture algorithms
+    based on anti-concentration properties of distributions, which is exactly the
+    mechanism the robust subspace recovery algorithm exploits.
   span: s:023
-- approach: Prior counterexamples via error-correcting code constructions (Buhai, Hsieh, Jain, Kothari)
+- approach: Prior counterexamples via error-correcting code constructions (Buhai,
+    Hsieh, Jain, Kothari)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The earlier counterexample showing LDA failure was based on error-correcting code constructions
-    that were not considered natural statistical problems, leaving open whether LDA fails for genuinely
-    natural algorithmic techniques.
+  why_it_failed: The earlier counterexample showing LDA failure was based on error-correcting
+    code constructions that were not considered natural statistical problems, leaving
+    open whether LDA fails for genuinely natural algorithmic techniques.
   span: s:008
 - approach: Standard spherical Gaussian null N(0,I) for moment-matching constructions
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: A standard spherical Gaussian has length highly concentrated around √n, so low-degree
-    polynomials like f(X) = XᵀX concentrate around n ± O(√n), causing the critical ratio |E[f]|/√Var(f)
-    to grow and destroying the bounded LDA needed for a hardness construction.
+  why_it_failed: A standard spherical Gaussian has length highly concentrated around
+    √n, so low-degree polynomials like f(X) = XᵀX concentrate around n ± O(√n), causing
+    the critical ratio |E[f]|/√Var(f) to grow and destroying the bounded LDA needed
+    for a hardness construction.
   span: s:038
 operator_interface:
   requires:
-  - A null distribution with rotational invariance and anti-concentrated norm (scale-mixture structure)
-  - A planted distribution with small mass fraction alpha on a low-dimensional subspace or point
+  - A null distribution with rotational invariance and anti-concentrated norm (scale-mixture
+    structure)
+  - A planted distribution with small mass fraction alpha on a low-dimensional subspace
+    or point
   - Degree-k polynomial test statistics with zero constant term for LDA bounding
   produces:
-  - A hypothesis-testing pair where LDA is bounded by O(sqrt(k)) up to degree k = n^Omega(1)
-  - A polynomial-time algorithm certifying approximate linear dependence among O(d/alpha) samples
+  - A hypothesis-testing pair where LDA is bounded by O(sqrt(k)) up to degree k =
+    n^Omega(1)
+  - A polynomial-time algorithm certifying approximate linear dependence among O(d/alpha)
+    samples
   - Exact moment matching up to degree O(sqrt(log n / log log n))
   conflicts_with:
-  - Null distributions whose norm is highly concentrated (e.g., standard spherical Gaussian) destroy the
-    anti-concentration needed for moment matching
-  - Problems where the signal occupies a high-codimension non-Gaussian subspace (NGCA regime) where low-degree
-    methods are expected to succeed
+  - Null distributions whose norm is highly concentrated (e.g., standard spherical
+    Gaussian) destroy the anti-concentration needed for moment matching
+  - Problems where the signal occupies a high-codimension non-Gaussian subspace (NGCA
+    regime) where low-degree methods are expected to succeed
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Construct a rotationally invariant scale-mixture null distribution whose anti-concentrated
-    norm enables exact moment matching to a degree-k polynomial, proving that a low-degree test cannot
-    distinguish it from a planted distribution, while a simple sampling algorithm exploits the same anti-concentration
-    to detect the planted structure in polynomial time.
+  abstract_form: 'Construct a rotationally invariant scale-mixture null distribution
+    whose anti-concentrated norm enables exact moment matching to a degree-k polynomial,
+    proving that a low-degree test cannot distinguish it from a planted distribution,
+    while a simple sampling algorithm exploits the same anti-concentration to detect
+    the planted structure in polynomial time.
 
     '
-  before_state: 'A hypothesis-testing problem between a planted distribution P (alpha-fraction of mass
-    on a low-dimensional subspace) and a null distribution Q, where the low-degree advantage LDA_{<=k}(P,
-    Q) is conjectured to predict computational hardness.
+  before_state: 'A hypothesis-testing problem between a planted distribution P (alpha-fraction
+    of mass on a low-dimensional subspace) and a null distribution Q, where the low-degree
+    advantage LDA_{<=k}(P, Q) is conjectured to predict computational hardness.
 
     '
-  obstacle: 'The low-degree polynomial method captures concentration and tail-bound-based algorithms but
-    is fundamentally blind to algorithms that exploit anti-concentration properties of distributions;
-    existing counterexamples were artificial (error-correcting codes), leaving open whether natural statistical
-    problems escape LDA prediction.
+  obstacle: 'The low-degree polynomial method captures concentration and tail-bound-based
+    algorithms but is fundamentally blind to algorithms that exploit anti-concentration
+    properties of distributions; existing counterexamples were artificial (error-correcting
+    codes), leaving open whether natural statistical problems escape LDA prediction.
 
     '
-  transformation: '(1) Construct Q as a scale mixture X = lambda * g with lambda ~ N(0,1) and g rotationally
-    invariant, giving anti-concentration of ||X||_2. (2) Reduce the n-dimensional moment-matching problem
-    to 2D via rotational invariance. (3) Use Carathéodory-style geometric bounds on the moment polytope
-    interior to prove exact matching up to degree O(sqrt(log n / log log n)). (4) Apply Carbery-Wright
-    inequality for two-sided anti-concentration, convert to one-sided bound for Tukey depth validity.
-    (5) Extend LDA bound to k = n^Omega(1) via product-structure exploitation and tensorization. (6) Deploy
-    a simple O(d/alpha)-sample algorithm checking approximate linear dependence among d+1 points, where
-    anti-concentration of Q ensures random tuples are robustly independent (soundness).
+  transformation: '(1) Construct Q as a scale mixture X = lambda * g with lambda ~
+    N(0,1) and g rotationally invariant, giving anti-concentration of ||X||_2. (2)
+    Reduce the n-dimensional moment-matching problem to 2D via rotational invariance.
+    (3) Use Carathéodory-style geometric bounds on the moment polytope interior to
+    prove exact matching up to degree O(sqrt(log n / log log n)). (4) Apply Carbery-Wright
+    inequality for two-sided anti-concentration, convert to one-sided bound for Tukey
+    depth validity. (5) Extend LDA bound to k = n^Omega(1) via product-structure exploitation
+    and tensorization. (6) Deploy a simple O(d/alpha)-sample algorithm checking approximate
+    linear dependence among d+1 points, where anti-concentration of Q ensures random
+    tuples are robustly independent (soundness).
 
     '
-  invariant_exploited: 'Rotational invariance of the null distribution reduces the n-dimensional moment
-    problem to a 2D problem; the product structure X = lambda * g with symmetric g ensures odd moments
-    vanish and even moments scale as O(sqrt(k)); anti-concentration of ||X||_2 (inherited from the Gaussian
-    scale mixture) provides the critical two-sided tail bound via Carbery-Wright that simultaneously enables
+  invariant_exploited: 'Rotational invariance of the null distribution reduces the
+    n-dimensional moment problem to a 2D problem; the product structure X = lambda
+    * g with symmetric g ensures odd moments vanish and even moments scale as O(sqrt(k));
+    anti-concentration of ||X||_2 (inherited from the Gaussian scale mixture) provides
+    the critical two-sided tail bound via Carbery-Wright that simultaneously enables
     moment matching and guarantees linear independence of random samples.
 
     '
-  cost_paid: 'The null must be a scale mixture (not a pure Gaussian), sacrificing the simplicity of a
-    single-parameter family; the moment-matching proof requires Carathéodory-style geometric arguments
-    and Carbery-Wright inequality, adding technical overhead; the LDA bound holds only for polynomials
-    with zero constant term; the construction is specific to subspace-recovery-type problems and does
-    not generalize to all problems where LDA might fail.
+  cost_paid: 'The null must be a scale mixture (not a pure Gaussian), sacrificing
+    the simplicity of a single-parameter family; the moment-matching proof requires
+    Carathéodory-style geometric arguments and Carbery-Wright inequality, adding technical
+    overhead; the LDA bound holds only for polynomials with zero constant term; the
+    construction is specific to subspace-recovery-type problems and does not generalize
+    to all problems where LDA might fail.
 
     '
   preconditions:
-  - Null distribution must be rotationally invariant with anti-concentrated norm (scale-mixture structure)
-  - Planted distribution must have small mass fraction alpha = 1/poly(n) on a low-dimensional subspace
-    or point
+  - Null distribution must be rotationally invariant with anti-concentrated norm (scale-mixture
+    structure)
+  - Planted distribution must have small mass fraction alpha = 1/poly(n) on a low-dimensional
+    subspace or point
   - Degree-k polynomials must have zero constant term for the O(sqrt(k)) LDA bound
   - Dimension n must be sufficiently large for asymptotic bounds to apply
   failure_modes:
-  - If the null distribution has concentrated norm (e.g., standard Gaussian N(0,I)), the anti-concentration
-    argument collapses and moment matching fails at low degree
-  - The construction does not extend to problems where the signal occupies a high-codimension non-Gaussian
-    subspace (NGCA regime), where low-degree methods are conjectured to succeed
-  - The algorithm requires O(d/alpha) samples; if alpha is exponentially small in d, the sample complexity
-    becomes prohibitive
-  - The LDA bound does not capture Sum-of-Squares or Statistical Query hardness; current SoS techniques
-    require degree poly(1/alpha), which may still detect the planted structure
+  - If the null distribution has concentrated norm (e.g., standard Gaussian N(0,I)),
+    the anti-concentration argument collapses and moment matching fails at low degree
+  - The construction does not extend to problems where the signal occupies a high-codimension
+    non-Gaussian subspace (NGCA regime), where low-degree methods are conjectured
+    to succeed
+  - The algorithm requires O(d/alpha) samples; if alpha is exponentially small in
+    d, the sample complexity becomes prohibitive
+  - The LDA bound does not capture Sum-of-Squares or Statistical Query hardness; current
+    SoS techniques require degree poly(1/alpha), which may still detect the planted
+    structure
 sources:
 - id: ARXIV-2603.02594
   title: Low-Degree Method Fails to Predict Robust Subspace Recovery
@@ -194,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

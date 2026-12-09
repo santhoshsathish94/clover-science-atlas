@@ -7,7 +7,7 @@ year: 2009
 streams:
 - medicine
 solved_by: Human
-epistemic_status: trial_evidence
+epistemic_status: replicated
 distillation_status: trusted
 source_tier: A
 license: OA-Verified
@@ -223,6 +223,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

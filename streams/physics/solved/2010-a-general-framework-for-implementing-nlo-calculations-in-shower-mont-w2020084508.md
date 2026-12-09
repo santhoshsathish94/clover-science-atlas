@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2020084508
 kind: solved_problem
-title: 'A general framework for implementing NLO calculations in shower Monte Carlo programs: the POWHEG
-  BOX'
+title: 'A general framework for implementing NLO calculations in shower Monte Carlo
+  programs: the POWHEG BOX'
 year: 2010
 streams:
 - physics
@@ -13,80 +13,95 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 25a3089aa29e65e3b35256ccce31ff8519d481416102dece56b948a1875ce7c1
-one_sentence_insight: The POWHEG BOX automates NLO subtraction and shower-matching so any user-supplied
-  hard process can be consistently interfaced with parton showers without double-counting.
-the_trick: The framework uses the FKS subtraction method to decompose all infrared singular regions into
-  unique emitter-emitted parton pairs, each associated with a single underlying Born configuration, making
-  the bookkeeping process-independent and codeable once. From this decomposition it builds a universal
-  positive-definite upper-bounding function (the B-tilde) that combines Born, virtual, and integrated
-  real contributions, enabling rejection sampling of the hardest emission before handing off to the parton
-  shower.
-counterfactual: Without the FKS-based singular-region decomposition, one faces a combinatorial explosion
-  of dipole types and spectator choices that makes it impossible to cleanly separate real-emission contributions
-  into terms with matching singularity structure, as happened with the Catani-Seymour approach. Without
-  the B-tilde construction, there is no positive-definite weight function from which to generate the hardest
+one_sentence_insight: The POWHEG BOX automates NLO subtraction and shower-matching
+  so any user-supplied hard process can be consistently interfaced with parton showers
+  without double-counting.
+the_trick: The framework uses the FKS subtraction method to decompose all infrared
+  singular regions into unique emitter-emitted parton pairs, each associated with
+  a single underlying Born configuration, making the bookkeeping process-independent
+  and codeable once. From this decomposition it builds a universal positive-definite
+  upper-bounding function (the B-tilde) that combines Born, virtual, and integrated
+  real contributions, enabling rejection sampling of the hardest emission before handing
+  off to the parton shower.
+counterfactual: Without the FKS-based singular-region decomposition, one faces a combinatorial
+  explosion of dipole types and spectator choices that makes it impossible to cleanly
+  separate real-emission contributions into terms with matching singularity structure,
+  as happened with the Catani-Seymour approach. Without the B-tilde construction,
+  there is no positive-definite weight function from which to generate the hardest
   emission, breaking the NLO-shower matching prescription entirely.
 enabling_conditions:
-- FKS subtraction provides a process-independent decomposition of singular regions into unique emitter-emitted
-  pairs with well-defined plus-distribution counterterms.
-- User supplies only matrix-element ingredients (Born, colour-correlated Born, virtual, real squared amplitudes);
-  all subtraction and phase-space mapping is automated.
-- The B-tilde function is guaranteed positive-definite by construction, enabling rejection sampling for
-  the hardest-emission generation.
-- Automated singular-region identification via genflavreglist and find_regions handles flavour permutations
-  and multiplicity bookkeeping generically.
+- FKS subtraction provides a process-independent decomposition of singular regions
+  into unique emitter-emitted pairs with well-defined plus-distribution counterterms.
+- User supplies only matrix-element ingredients (Born, colour-correlated Born, virtual,
+  real squared amplitudes); all subtraction and phase-space mapping is automated.
+- The B-tilde function is guaranteed positive-definite by construction, enabling rejection
+  sampling for the hardest-emission generation.
+- Automated singular-region identification via genflavreglist and find_regions handles
+  flavour permutations and multiplicity bookkeeping generically.
 problem_structure:
-  objects: Partonic scattering amplitudes (Born, virtual, real-emission), colour-correlated Born tensors,
-    FKS dipole counterterms, plus-distribution singular limits, phase-space mappings, and parton-shower
-    evolution histories.
-  unknown: A positive-definite event weight function (B-tilde) and a set of FKS counterterms that together
-    reproduce NLO-accurate differential cross sections while remaining compatible with subsequent parton-shower
-    radiation.
-  constraints: Each FKS counterterm must be singular only in its associated singular region and vanish
-    elsewhere; the B-tilde must be positive-definite everywhere; colour conservation identities (sum of
-    B_ij over partners equals Casimir times B) must hold; soft and collinear limits of real amplitudes
-    must match the counterterms exactly.
-  objective: Construct a general-purpose framework that automatically produces NLO-accurate unweighted
-    events whose hardest emission is generated at NLO precision and whose subsequent shower radiation
-    does not spoil that accuracy.
-  regime: Hadron-collider and e+e- collider energies where fixed-order NLO QCD corrections are significant
-    and parton-shower resummation of soft/collinear radiation is needed for realistic event kinematics.
-  invariants: Total NLO cross section (integrated B-tilde minus integrated real plus integrated counterterms
-    equals the NLO result); colour conservation (Casimir-weighted sum identities); infrared safety of
-    the matched calculation (no double-counting between hard matrix-element emission and shower radiation).
+  objects: Partonic scattering amplitudes (Born, virtual, real-emission), colour-correlated
+    Born tensors, FKS dipole counterterms, plus-distribution singular limits, phase-space
+    mappings, and parton-shower evolution histories.
+  unknown: A positive-definite event weight function (B-tilde) and a set of FKS counterterms
+    that together reproduce NLO-accurate differential cross sections while remaining
+    compatible with subsequent parton-shower radiation.
+  constraints: Each FKS counterterm must be singular only in its associated singular
+    region and vanish elsewhere; the B-tilde must be positive-definite everywhere;
+    colour conservation identities (sum of B_ij over partners equals Casimir times
+    B) must hold; soft and collinear limits of real amplitudes must match the counterterms
+    exactly.
+  objective: Construct a general-purpose framework that automatically produces NLO-accurate
+    unweighted events whose hardest emission is generated at NLO precision and whose
+    subsequent shower radiation does not spoil that accuracy.
+  regime: Hadron-collider and e+e- collider energies where fixed-order NLO QCD corrections
+    are significant and parton-shower resummation of soft/collinear radiation is needed
+    for realistic event kinematics.
+  invariants: Total NLO cross section (integrated B-tilde minus integrated real plus
+    integrated counterterms equals the NLO result); colour conservation (Casimir-weighted
+    sum identities); infrared safety of the matched calculation (no double-counting
+    between hard matrix-element emission and shower radiation).
 failed_attempts:
 - approach: Catani-Seymour dipole subtraction method applied to shower matching
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The large number of dipoles and dipole types, combined with the fact that for each singular
-    region there are several CS dipoles depending on the choice of spectator, made it impossible to simply
-    weight the real cross sections with factors that vanish in all but one singular region, rendering
-    a general-purpose shower interface impractical.
+  why_it_failed: The large number of dipoles and dipole types, combined with the fact
+    that for each singular region there are several CS dipoles depending on the choice
+    of spectator, made it impossible to simply weight the real cross sections with
+    factors that vanish in all but one singular region, rendering a general-purpose
+    shower interface impractical.
   span: s:013
 operator_interface:
   requires:
-  - User-supplied Born-level squared amplitudes B and colour-correlated B_ij for all relevant partonic
-    channels
+  - User-supplied Born-level squared amplitudes B and colour-correlated B_ij for all
+    relevant partonic channels
   - User-supplied virtual corrections V_fin (UV-renormalized, IR-pole-subtracted)
-  - User-supplied real-emission squared amplitudes R for all resolved real-emission flavour structures
+  - User-supplied real-emission squared amplitudes R for all resolved real-emission
+    flavour structures
   - Complete enumeration of real-emission flavour structures with colour connections
-  - A parton-shower program capable of accepting a hardest-emission event as its starting scale
+  - A parton-shower program capable of accepting a hardest-emission event as its starting
+    scale
   produces:
-  - Positive-definite weight function B_tilde guaranteeing NLO-accurate total and differential cross sections
-  - Hardest-emission kinematics sampled from B_tilde, ready for shower evolution without double-counting
+  - Positive-definite weight function B_tilde guaranteeing NLO-accurate total and
+    differential cross sections
+  - Hardest-emission kinematics sampled from B_tilde, ready for shower evolution without
+    double-counting
   - Automated identification of all infrared singular regions with multiplicity factors
   conflicts_with:
-  - Born processes with no coloured initial-state partons (FKS emitter assignment fails)
-  - Real-emission matrix elements with non-trivial colour correlations outside standard FKS dipole topology
-  - Virtual corrections computed in dimensional reduction without careful epsilon-term matching to conventional
-    dimensional regularization
+  - Born processes with no coloured initial-state partons (FKS emitter assignment
+    fails)
+  - Real-emission matrix elements with non-trivial colour correlations outside standard
+    FKS dipole topology
+  - Virtual corrections computed in dimensional reduction without careful epsilon-term
+    matching to conventional dimensional regularization
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A general framework that reduces the problem of consistently combining a fixed-order
+  abstract_form: 'A general framework that reduces the problem of consistently combining
+    a fixed-order
 
     perturbative calculation (whose singular structure is known but whose event kinematics
 
-    are absent) with a probabilistic sequential-emission simulator (whose kinematics are
+    are absent) with a probabilistic sequential-emission simulator (whose kinematics
+    are
 
     realistic but whose accuracy is lower) into a single automated pipeline: the user
 
@@ -94,12 +109,14 @@ operator_card:
 
     all singular-region bookkeeping, subtraction, positive-definite weight construction,
 
-    and hardest-emission generation so that the sequential simulator can take over without
+    and hardest-emission generation so that the sequential simulator can take over
+    without
 
     double-counting or spoiling the higher-order accuracy.
 
     '
-  before_state: 'A fixed-order calculation providing precise inclusive rates but no parton-level
+  before_state: 'A fixed-order calculation providing precise inclusive rates but no
+    parton-level
 
     emission history, and a separate sequential-emission simulator providing realistic
 
@@ -112,7 +129,8 @@ operator_card:
     explosion of emitter-emitted pairings across arbitrary flavour structures.
 
     '
-  obstacle: 'The combinatorial explosion of singular-region identification: for each real-emission
+  obstacle: 'The combinatorial explosion of singular-region identification: for each
+    real-emission
 
     configuration, multiple emitter-emitted pairs can become simultaneously singular,
 
@@ -122,16 +140,20 @@ operator_card:
 
     Additionally, the real cross section cannot be trivially partitioned into terms
 
-    each singular in exactly one region when multiple dipoles share the same singular limit.
+    each singular in exactly one region when multiple dipoles share the same singular
+    limit.
 
     '
-  transformation: '(1) Enumerate all emitter-emitted pairs from the user-supplied real flavour structures,
+  transformation: '(1) Enumerate all emitter-emitted pairs from the user-supplied
+    real flavour structures,
 
     permute each pair into canonical order, and deduplicate under final-state permutations
 
-    while accumulating multiplicity factors—reducing the combinatorial bookkeeping to a
+    while accumulating multiplicity factors—reducing the combinatorial bookkeeping
+    to a
 
-    single automated loop. (2) Construct process-independent counterterms (one per singular
+    single automated loop. (2) Construct process-independent counterterms (one per
+    singular
 
     region) that are singular only in their associated region and vanish elsewhere.
 
@@ -144,9 +166,11 @@ operator_card:
     which evolves softer radiation without double-counting the hardest emission.
 
     '
-  invariant_exploited: 'The factorization of infrared singularities into pairwise emitter-emitted channels
+  invariant_exploited: 'The factorization of infrared singularities into pairwise
+    emitter-emitted channels
 
-    (FKS decomposition), which guarantees that each singular region is associated with
+    (FKS decomposition), which guarantees that each singular region is associated
+    with
 
     a unique underlying Born configuration and that counterterms can be constructed
 
@@ -165,7 +189,8 @@ operator_card:
 
     over unresolved phase space at each Born kinematic point, adding a one-dimensional
 
-    numerical integration cost per event. The framework also requires the user to supply
+    numerical integration cost per event. The framework also requires the user to
+    supply
 
     colour-correlated Born amplitudes B_ij, which are non-trivial to compute for processes
 
@@ -173,24 +198,28 @@ operator_card:
 
     '
   preconditions:
-  - All real-emission flavour structures must be enumerable with well-defined colour connections
-  - Virtual corrections must be provided in a regularization scheme compatible with the FKS pole structure
-    (conventional dimensional regularization preferred)
-  - The Born process must have at least one coloured initial-state parton for standard FKS emitter assignment
-  - A parton shower must be available that accepts a fixed hardest-emission scale and evolves downward
+  - All real-emission flavour structures must be enumerable with well-defined colour
+    connections
+  - Virtual corrections must be provided in a regularization scheme compatible with
+    the FKS pole structure (conventional dimensional regularization preferred)
+  - The Born process must have at least one coloured initial-state parton for standard
+    FKS emitter assignment
+  - A parton shower must be available that accepts a fixed hardest-emission scale
+    and evolves downward
   failure_modes:
-  - Born processes with no coloured initial-state partons (e.g., certain effective-field-theory vertices)
-    where FKS emitter assignment is undefined
-  - Real-emission matrix elements with colour correlations that cannot be decomposed into the standard
-    FKS dipole topology
-  - Mismatch between the regularization scheme of virtual corrections (e.g., dimensional reduction) and
-    the conventional scheme assumed by the FKS counterterms, leading to epsilon-dependent term inconsistencies
-  - Processes where the number of distinct singular regions is so large that the automated enumeration
-    becomes computationally prohibitive despite being formally correct
+  - Born processes with no coloured initial-state partons (e.g., certain effective-field-theory
+    vertices) where FKS emitter assignment is undefined
+  - Real-emission matrix elements with colour correlations that cannot be decomposed
+    into the standard FKS dipole topology
+  - Mismatch between the regularization scheme of virtual corrections (e.g., dimensional
+    reduction) and the conventional scheme assumed by the FKS counterterms, leading
+    to epsilon-dependent term inconsistencies
+  - Processes where the number of distinct singular regions is so large that the automated
+    enumeration becomes computationally prohibitive despite being formally correct
 sources:
 - id: W2020084508
-  title: 'A general framework for implementing NLO calculations in shower Monte Carlo programs: the POWHEG
-    BOX'
+  title: 'A general framework for implementing NLO calculations in shower Monte Carlo
+    programs: the POWHEG BOX'
   url: https://doi.org/10.1007/jhep06(2010)043
 solves:
 - P-a-general-framework-for-implementing-nlo-calculations-in
@@ -233,6 +262,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

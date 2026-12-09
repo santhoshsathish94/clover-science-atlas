@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3592464
 kind: solved_problem
-title: Evaluation of general 16S ribosomal RNA gene PCR primers for classical and next-generation sequencing-based
-  diversity studies
+title: Evaluation of general 16S ribosomal RNA gene PCR primers for classical and
+  next-generation sequencing-based diversity studies
 year: 2012
 streams:
 - earth-climate
@@ -13,122 +13,141 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: e515336b1399264e40fd7a7a7f658d1dcb6074f3a7c09153db20da60cd6d42b2
-one_sentence_insight: Systematic in silico screening of all 175 broad-range 16S rDNA primers and 512 pairs
-  against a curated reference database reveals which primer pairs deliver the broadest taxonomic coverage.
-the_trick: 'The authors exhaustively matched every candidate primer against 376,437 reference sequences
-  at zero and one mismatch stringency, computed per-phylum coverage, then combined forward and reverse
-  primers into pairs filtered by annealing-temperature compatibility and amplicon-length class. This turned
-  a combinatorial primer-selection problem into a tractable two-stage filter: first score individual primers,
-  then evaluate conjunction-based pair coverage.'
-counterfactual: Without this systematic evaluation, researchers would continue selecting primers by convention
-  or habitat-specific precedent, risking under-representation or complete omission of entire phyla and
-  ultimately questionable conclusions about community composition.
+one_sentence_insight: Systematic in silico screening of all 175 broad-range 16S rDNA
+  primers and 512 pairs against a curated reference database reveals which primer
+  pairs deliver the broadest taxonomic coverage.
+the_trick: 'The authors exhaustively matched every candidate primer against 376,437
+  reference sequences at zero and one mismatch stringency, computed per-phylum coverage,
+  then combined forward and reverse primers into pairs filtered by annealing-temperature
+  compatibility and amplicon-length class. This turned a combinatorial primer-selection
+  problem into a tractable two-stage filter: first score individual primers, then
+  evaluate conjunction-based pair coverage.'
+counterfactual: Without this systematic evaluation, researchers would continue selecting
+  primers by convention or habitat-specific precedent, risking under-representation
+  or complete omission of entire phyla and ultimately questionable conclusions about
+  community composition.
 enabling_conditions:
-- A comprehensive curated reference database (SILVA SSURef 108 NR, 376,437 sequences) spanning all three
-  domains of life
+- A comprehensive curated reference database (SILVA SSURef 108 NR, 376,437 sequences)
+  spanning all three domains of life
 - Standardized seven-part primer nomenclature enabling unambiguous cross-study comparison
-- Computational string-matching infrastructure (ARB PT server) capable of exhaustive primer-to-database
-  alignment at controlled mismatch stringency
-- Annealing-temperature compatibility filter (OligoCalc, <5°C threshold) to ensure physically viable primer
-  pairs
+- Computational string-matching infrastructure (ARB PT server) capable of exhaustive
+  primer-to-database alignment at controlled mismatch stringency
+- Annealing-temperature compatibility filter (OligoCalc, <5°C threshold) to ensure
+  physically viable primer pairs
 problem_structure:
-  objects: Sets of short nucleotide sequences (primers) and a large reference database of 16S rDNA sequences,
-    each annotated with taxonomic lineage up to phylum level.
-  unknown: The combined coverage fraction and per-phylum detection profile for each of 512 forward-reverse
-    primer pairs across three domains of life.
-  constraints: 'A database entry counts as covered only if BOTH forward and reverse primers match at their
-    intended positions (conjunction). Entries with unknown status at either primer position are excluded
-    from the denominator. Annealing-temperature difference between pair members must be <5°C. Amplicon
-    length must fall within platform-specific ranges (Group S: 100–400 bp, Group M: 400–1000 bp, Group
-    L: ≥1000 bp).'
-  objective: Maximize combined pair coverage and phylum detection breadth while keeping amplicon length
-    compatible with the target sequencing platform.
-  regime: Finite reference database regime (~376K sequences) with uneven per-phylum representation; coverage
-    estimates are sensitive to database composition bias and cannot capture PCR-specific amplification
-    kinetics.
-  invariants: Primer sequences are fixed strings; coverage is a monotone conjunction (adding a second
-    primer can only reduce or maintain coverage relative to the better-matching primer alone). Per-phylum
-    coverage is bounded by the reference database's representation of that phylum.
+  objects: Sets of short nucleotide sequences (primers) and a large reference database
+    of 16S rDNA sequences, each annotated with taxonomic lineage up to phylum level.
+  unknown: The combined coverage fraction and per-phylum detection profile for each
+    of 512 forward-reverse primer pairs across three domains of life.
+  constraints: 'A database entry counts as covered only if BOTH forward and reverse
+    primers match at their intended positions (conjunction). Entries with unknown
+    status at either primer position are excluded from the denominator. Annealing-temperature
+    difference between pair members must be <5°C. Amplicon length must fall within
+    platform-specific ranges (Group S: 100–400 bp, Group M: 400–1000 bp, Group L:
+    ≥1000 bp).'
+  objective: Maximize combined pair coverage and phylum detection breadth while keeping
+    amplicon length compatible with the target sequencing platform.
+  regime: Finite reference database regime (~376K sequences) with uneven per-phylum
+    representation; coverage estimates are sensitive to database composition bias
+    and cannot capture PCR-specific amplification kinetics.
+  invariants: Primer sequences are fixed strings; coverage is a monotone conjunction
+    (adding a second primer can only reduce or maintain coverage relative to the better-matching
+    primer alone). Per-phylum coverage is bounded by the reference database's representation
+    of that phylum.
 failed_attempts:
 - approach: Habitat-restricted primer evaluation (Nossa et al.)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Evaluating primers within a single habitat confounds primer bias with habitat-specific
-    community composition, making it impossible to distinguish whether low coverage of a taxon reflects
-    primer mismatch or genuine ecological absence.
+  why_it_failed: Evaluating primers within a single habitat confounds primer bias
+    with habitat-specific community composition, making it impossible to distinguish
+    whether low coverage of a taxon reflects primer mismatch or genuine ecological
+    absence.
   span: s:025
 - approach: Minimal primer comparison (Walter et al., four primers only)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Testing only four primers out of 175 available candidates leaves the vast majority of
-    possible primer pairs unevaluated, so the best-performing combination may be missed entirely.
+  why_it_failed: Testing only four primers out of 175 available candidates leaves
+    the vast majority of possible primer pairs unevaluated, so the best-performing
+    combination may be missed entirely.
   span: s:025
-- approach: Coverage evaluation without overall coverage reporting (Huws et al., Baker et al.)
+- approach: Coverage evaluation without overall coverage reporting (Huws et al., Baker
+    et al.)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without reporting overall coverage values, these studies made direct quantitative comparison
-    of primer performance impossible, leaving practitioners unable to rank or select among candidates
-    on a common scale.
+  why_it_failed: Without reporting overall coverage values, these studies made direct
+    quantitative comparison of primer performance impossible, leaving practitioners
+    unable to rank or select among candidates on a common scale.
   span: s:025
 - approach: Selecting primer pairs based on high individual primer coverage alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: 'Primers with high standalone coverage can combine into a pair with poor combined coverage
-    because biases accumulate conjunctively; for example, S-D-Bact-0347-a-S-19 (B: 86.1%) and S-D-Bact-0785-a-A-19
-    (B: 86.4%) individually look promising but as a pair achieve only B: 76.5% and detect just 25 of 59
-    bacterial phyla.'
+  why_it_failed: 'Primers with high standalone coverage can combine into a pair with
+    poor combined coverage because biases accumulate conjunctively; for example, S-D-Bact-0347-a-S-19
+    (B: 86.1%) and S-D-Bact-0785-a-A-19 (B: 86.4%) individually look promising but
+    as a pair achieve only B: 76.5% and detect just 25 of 59 bacterial phyla.'
   span: s:037
-- approach: Using published primer sequences without verification (e.g., Wang and Qian)
+- approach: Using published primer sequences without verification (e.g., Wang and
+    Qian)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Some published primer sequences contained misspellings—such as S-*-Univ-0779-a-S-20 showing
-    0.0% coverage for all domains—making them appear useless when the fault was a transcription error,
-    not a biological mismatch.
+  why_it_failed: Some published primer sequences contained misspellings—such as S-*-Univ-0779-a-S-20
+    showing 0.0% coverage for all domains—making them appear useless when the fault
+    was a transcription error, not a biological mismatch.
   span: s:025
 operator_interface:
   requires:
   - A comprehensive reference database of target sequences with taxonomic annotations
   - A finite, enumerable set of candidate probes or reagents to screen
   - A computable match/mismatch criterion between candidate and reference sequences
-  - A compatibility constraint (e.g., temperature, length) for combining candidates into pairs
+  - A compatibility constraint (e.g., temperature, length) for combining candidates
+    into pairs
   produces:
   - Per-candidate and per-pair coverage fractions stratified by taxonomic group
-  - A ranked, standardized shortlist of candidates or pairs optimal for a given application class
+  - A ranked, standardized shortlist of candidates or pairs optimal for a given application
+    class
   - Quantified bias profiles revealing which groups are systematically missed
   conflicts_with:
-  - When the reference database is itself generated by the same biased process being evaluated (circular
-    bias)
-  - When the number of candidates is too large for exhaustive pairwise enumeration (combinatorial explosion)
-  - When the match criterion cannot capture process-specific biases (e.g., kinetic or enzymatic effects)
+  - When the reference database is itself generated by the same biased process being
+    evaluated (circular bias)
+  - When the number of candidates is too large for exhaustive pairwise enumeration
+    (combinatorial explosion)
+  - When the match criterion cannot capture process-specific biases (e.g., kinetic
+    or enzymatic effects)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Exhaustively evaluate all candidate probes against a comprehensive reference set using
-    a
+  abstract_form: 'Exhaustively evaluate all candidate probes against a comprehensive
+    reference set using a
 
-    conjunctive match criterion, then filter and rank combinations by compatibility constraints
+    conjunctive match criterion, then filter and rank combinations by compatibility
+    constraints
 
-    and application-specific length or performance classes, reducing an unstructured selection
+    and application-specific length or performance classes, reducing an unstructured
+    selection
 
     problem to a standardized, comparable shortlist.
 
     '
-  before_state: 'A large, heterogeneous set of candidate probes with no standardized naming, no
+  before_state: 'A large, heterogeneous set of candidate probes with no standardized
+    naming, no
 
     cross-comparability, and no systematic evaluation of combined performance; selection
 
     is ad hoc and based on convention or single-habitat studies.
 
     '
-  obstacle: 'Individual candidate performance does not predict combined-pair performance because
+  obstacle: 'Individual candidate performance does not predict combined-pair performance
+    because
 
-    biases accumulate conjunctively; without exhaustive pairwise evaluation against a
+    biases accumulate conjunctively; without exhaustive pairwise evaluation against
+    a
 
     comprehensive reference, entire taxonomic or functional groups can be systematically
 
     omitted, and without standardized nomenclature, cross-study comparison is impossible.
 
     '
-  transformation: '(1) Match every candidate against all reference entries at defined stringency levels.
+  transformation: '(1) Match every candidate against all reference entries at defined
+    stringency levels.
 
     (2) Compute per-group coverage as matched/(matched+mismatched), excluding unknowns.
 
@@ -143,17 +162,19 @@ operator_card:
     dimension (e.g., amplicon length). (7) Standardize naming for cross-study comparability.
 
     '
-  invariant_exploited: 'The conjunctive (AND) structure of pair coverage: a reference entry is detected
-    only
+  invariant_exploited: 'The conjunctive (AND) structure of pair coverage: a reference
+    entry is detected only
 
-    if both candidates independently match, making pair coverage a strict lower bound of
+    if both candidates independently match, making pair coverage a strict lower bound
+    of
 
     the minimum of individual coverages—this monotonicity enables safe pruning of
 
     candidates below a coverage threshold before pairwise enumeration.
 
     '
-  cost_paid: 'O(N_candidates × N_references) for individual screening plus O(N_filtered²) for
+  cost_paid: 'O(N_candidates × N_references) for individual screening plus O(N_filtered²)
+    for
 
     pairwise enumeration; reference database size and composition directly bound
 
@@ -165,22 +186,24 @@ operator_card:
   preconditions:
   - A comprehensive, non-redundant reference database with taxonomic or group annotations
   - A well-defined, computable match/mismatch criterion between candidate and reference
-  - A compatibility constraint that prunes the pairwise search space to a tractable size
+  - A compatibility constraint that prunes the pairwise search space to a tractable
+    size
   - Candidates must be enumerable and finite in number
   failure_modes:
-  - Reference database is itself generated by the same biased process being evaluated, creating circular
-    coverage inflation
-  - Uneven reference representation per group causes artificially high or low coverage for under-represented
-    groups
-  - Static match criterion cannot capture dynamic process-specific biases (kinetics, enzymatic efficiency,
-    chimera formation)
-  - Combinatorial explosion when candidate count is too large for exhaustive pairwise enumeration
-  - Conjunction-based pair coverage underestimates true performance when process-level compensation occurs
-    (e.g., one primer's bias offset by another's)
+  - Reference database is itself generated by the same biased process being evaluated,
+    creating circular coverage inflation
+  - Uneven reference representation per group causes artificially high or low coverage
+    for under-represented groups
+  - Static match criterion cannot capture dynamic process-specific biases (kinetics,
+    enzymatic efficiency, chimera formation)
+  - Combinatorial explosion when candidate count is too large for exhaustive pairwise
+    enumeration
+  - Conjunction-based pair coverage underestimates true performance when process-level
+    compensation occurs (e.g., one primer's bias offset by another's)
 sources:
 - id: PMC-3592464
-  title: Evaluation of general 16S ribosomal RNA gene PCR primers for classical and next-generation sequencing-based
-    diversity studies
+  title: Evaluation of general 16S ribosomal RNA gene PCR primers for classical and
+    next-generation sequencing-based diversity studies
   url: https://doi.org/10.1093/nar/gks808
 solves:
 - P-evaluation-of-general-16s-ribosomal-rna-gene-pcr-primers
@@ -227,6 +250,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

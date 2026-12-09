@@ -12,88 +12,102 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 6cc31ad9889672fd094dd2b4aa03324ed29f3fbacd3a14c55b3d6ad89b255ca5
-one_sentence_insight: Generalizing the Bellman-Ford algorithm to directed hypergraphs lets symbolic optimal
-  controller synthesis handle arbitrary cost functions, including negative rewards.
-the_trick: The classical Bellman-Ford algorithm already tolerates negative edge weights and parallelizes
-  relatively easily, but it operates on ordinary directed graphs. The authors extend it to directed hypergraphs—the
-  data structure that naturally arises from the two-step symbolic synthesis pipeline where transitions
-  depend on both state and input—thereby unlocking negative-cost optimal control while preserving parallelism
-  and a tunable memory-speed trade-off.
-counterfactual: Without the hypergraph generalization, the existing symbolic optimal control theory is
-  restricted to non-negative cost functions, making it impossible to encode reward mechanisms such as
-  a UAV being rewarded for lingering over a fire hot spot. Dijkstra's algorithm, the natural shortest-path
-  candidate, cannot handle negative edge weights at all.
+one_sentence_insight: Generalizing the Bellman-Ford algorithm to directed hypergraphs
+  lets symbolic optimal controller synthesis handle arbitrary cost functions, including
+  negative rewards.
+the_trick: The classical Bellman-Ford algorithm already tolerates negative edge weights
+  and parallelizes relatively easily, but it operates on ordinary directed graphs.
+  The authors extend it to directed hypergraphs—the data structure that naturally
+  arises from the two-step symbolic synthesis pipeline where transitions depend on
+  both state and input—thereby unlocking negative-cost optimal control while preserving
+  parallelism and a tunable memory-speed trade-off.
+counterfactual: Without the hypergraph generalization, the existing symbolic optimal
+  control theory is restricted to non-negative cost functions, making it impossible
+  to encode reward mechanisms such as a UAV being rewarded for lingering over a fire
+  hot spot. Dijkstra's algorithm, the natural shortest-path candidate, cannot handle
+  negative edge weights at all.
 enabling_conditions:
-- The discrete optimization step of symbolic synthesis produces a directed hypergraph structure (transitions
-  depend on both state and input), not an ordinary directed graph.
-- The Bellman-Ford algorithm's inherent tolerance for negative edge weights and its amenability to parallelization
-  are preserved under the hypergraph generalization.
-- The cost structure decomposes cleanly into a running cost accumulated per step and a terminal cost applied
-  at hand-over, allowing the generalized algorithm to track both.
+- The discrete optimization step of symbolic synthesis produces a directed hypergraph
+  structure (transitions depend on both state and input), not an ordinary directed
+  graph.
+- The Bellman-Ford algorithm's inherent tolerance for negative edge weights and its
+  amenability to parallelization are preserved under the hypergraph generalization.
+- The cost structure decomposes cleanly into a running cost accumulated per step and
+  a terminal cost applied at hand-over, allowing the generalized algorithm to track
+  both.
 problem_structure:
-  objects: A discrete-time control system defined as a triple (X, U, F) with a finite state set, a finite
-    input set, and a strict transition map. A controller is a strict set-valued map from states to inputs.
-    Running cost g and terminal cost G assign real (possibly negative) values to transitions and states
-    respectively.
-  unknown: The optimal strict controller μ* that minimizes the worst-case closed-loop cost, equivalently
-    the value function V(p) for each initial state p.
-  constraints: The transition map and controller must be strict set-valued maps (no past-dependent or
-    blocking strategies). The cost function may take arbitrary real values including negatives. The closed-loop
-    performance is defined as a supremum over behaviors of an infimum over termination signals, creating
-    a min-max structure.
-  objective: Minimize the worst-case total cost J, which accumulates running costs along a trajectory
-    plus a terminal cost at the hand-over point, over all admissible strict controllers.
-  regime: Finite-state, finite-input discrete systems arising from discretization of continuous-time plants;
-    the curse of dimensionality means memory and runtime grow exponentially with state-space dimension,
-    motivating parallelization and memory-speed trade-offs.
-  invariants: The value function V(p) satisfies a dynamic programming principle (Bellman equation) on
-    the directed hypergraph, ensuring that optimal sub-paths remain optimal regardless of the prefix trajectory.
+  objects: A discrete-time control system defined as a triple (X, U, F) with a finite
+    state set, a finite input set, and a strict transition map. A controller is a
+    strict set-valued map from states to inputs. Running cost g and terminal cost
+    G assign real (possibly negative) values to transitions and states respectively.
+  unknown: The optimal strict controller μ* that minimizes the worst-case closed-loop
+    cost, equivalently the value function V(p) for each initial state p.
+  constraints: The transition map and controller must be strict set-valued maps (no
+    past-dependent or blocking strategies). The cost function may take arbitrary real
+    values including negatives. The closed-loop performance is defined as a supremum
+    over behaviors of an infimum over termination signals, creating a min-max structure.
+  objective: Minimize the worst-case total cost J, which accumulates running costs
+    along a trajectory plus a terminal cost at the hand-over point, over all admissible
+    strict controllers.
+  regime: Finite-state, finite-input discrete systems arising from discretization
+    of continuous-time plants; the curse of dimensionality means memory and runtime
+    grow exponentially with state-space dimension, motivating parallelization and
+    memory-speed trade-offs.
+  invariants: The value function V(p) satisfies a dynamic programming principle (Bellman
+    equation) on the directed hypergraph, ensuring that optimal sub-paths remain optimal
+    regardless of the prefix trajectory.
 failed_attempts:
-- approach: Dijkstra's algorithm for shortest-path computation in the discrete optimization step
+- approach: Dijkstra's algorithm for shortest-path computation in the discrete optimization
+    step
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Dijkstra's algorithm cannot handle negative edge weights at all, so any cost function
-    with negative values—such as rewarding an agent for staying in a region—falls entirely outside its
-    solvable class.
+  why_it_failed: Dijkstra's algorithm cannot handle negative edge weights at all,
+    so any cost function with negative values—such as rewarding an agent for staying
+    in a region—falls entirely outside its solvable class.
   span: s:012
-- approach: Existing symbolic optimal control theory restricted to non-negative cost functions
+- approach: Existing symbolic optimal control theory restricted to non-negative cost
+    functions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The prior theory extensions for near-optimal controller synthesis only support non-negative
-    cost functions, excluding practical scenarios where a reward mechanism (negative cost) is needed,
-    such as a UAV rewarded for flying over a fire hot spot.
+  why_it_failed: The prior theory extensions for near-optimal controller synthesis
+    only support non-negative cost functions, excluding practical scenarios where
+    a reward mechanism (negative cost) is needed, such as a UAV rewarded for flying
+    over a fire hot spot.
   span: s:007
 - approach: Memory-efficient Dijkstra-like algorithm recently proposed in the literature
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Although recently proposed to reduce memory consumption, this algorithm still cannot
-    handle negative costs, and the paper demonstrates that the new generalized Bellman-Ford algorithm
-    outperforms it in a concrete four-dimensional aerial firefighting example.
+  why_it_failed: Although recently proposed to reduce memory consumption, this algorithm
+    still cannot handle negative costs, and the paper demonstrates that the new generalized
+    Bellman-Ford algorithm outperforms it in a concrete four-dimensional aerial firefighting
+    example.
   span: s:014
-- approach: Sequential execution of the two-step symbolic synthesis pipeline (both in theory and software)
+- approach: Sequential execution of the two-step symbolic synthesis pipeline (both
+    in theory and software)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The two steps—solving millions of initial value problems and then solving the discrete
-    optimization—classically execute sequentially, compounding the runtime bottleneck on top of the exponential
-    curse of dimensionality.
+  why_it_failed: The two steps—solving millions of initial value problems and then
+    solving the discrete optimization—classically execute sequentially, compounding
+    the runtime bottleneck on top of the exponential curse of dimensionality.
   span: s:009
 operator_interface:
   requires:
   - A finite directed hypergraph whose hyperedges carry scalar costs that may be negative
-  - A strict set-valued transition map and a strict set-valued controller map (no history dependence,
-    no blocking)
+  - A strict set-valued transition map and a strict set-valued controller map (no
+    history dependence, no blocking)
   - A well-defined terminal-cost function on the state set
   produces:
-  - An optimal strict controller minimizing worst-case total cost (running + terminal) over all closed-loop
-    behaviors
+  - An optimal strict controller minimizing worst-case total cost (running + terminal)
+    over all closed-loop behaviors
   - A tunable memory-speed profile for the relaxation schedule
   conflicts_with:
   - Systems requiring history-dependent or non-strict (blocking) controllers
-  - State spaces so large that even the parallelized hypergraph relaxation exceeds available memory despite
-    the speed-memory trade-off
+  - State spaces so large that even the parallelized hypergraph relaxation exceeds
+    available memory despite the speed-memory trade-off
 operator_card:
   operator_class: fixed_point_or_contraction
-  abstract_form: 'Generalize an iterative edge-relaxation fixed-point algorithm from ordinary
+  abstract_form: 'Generalize an iterative edge-relaxation fixed-point algorithm from
+    ordinary
 
     directed graphs to directed hypergraphs, enabling computation of an optimal
 
@@ -102,14 +116,16 @@ operator_card:
     supporting parallel relaxation and a tunable speed-versus-memory trade-off.
 
     '
-  before_state: 'A finite directed hypergraph with scalar costs on hyperedges, where some
+  before_state: 'A finite directed hypergraph with scalar costs on hyperedges, where
+    some
 
     costs may be negative, together with a strict set-valued transition map and
 
     a terminal-cost function on the state set.
 
     '
-  obstacle: 'The classical shortest-path algorithm (Dijkstra) cannot handle negative edge
+  obstacle: 'The classical shortest-path algorithm (Dijkstra) cannot handle negative
+    edge
 
     costs; the existing iterative alternative (Bellman-Ford) operates only on
 
@@ -135,7 +151,8 @@ operator_card:
     checkpoint-and-restart schedule that trades memory for speed.
 
     '
-  invariant_exploited: 'The Bellman optimality principle: the optimal cost-to-go from any state
+  invariant_exploited: 'The Bellman optimality principle: the optimal cost-to-go from
+    any state
 
     equals the minimum over admissible transitions of the immediate cost plus
 
@@ -146,7 +163,8 @@ operator_card:
     provided hyperedges correctly encode the joint dependence on state and input.
 
     '
-  cost_paid: 'Exponential growth in memory and runtime with state-space dimension (the
+  cost_paid: 'Exponential growth in memory and runtime with state-space dimension
+    (the
 
     curse of dimensionality) is mitigated but not eliminated by parallelization
 
@@ -158,19 +176,23 @@ operator_card:
 
     '
   preconditions:
-  - The transition map must be a strict set-valued map (no history dependence, no blocking).
-  - All scalar costs (running and terminal) must be finite and well-defined on the hyperedge/state sets.
-  - The hypergraph must be finite (or finitely representable via a discretization step).
+  - The transition map must be a strict set-valued map (no history dependence, no
+    blocking).
+  - All scalar costs (running and terminal) must be finite and well-defined on the
+    hyperedge/state sets.
+  - The hypergraph must be finite (or finitely representable via a discretization
+    step).
   failure_modes:
-  - If negative-cost cycles exist in the hypergraph, the optimal value function is unbounded below and
-    the relaxation does not converge.
-  - If the state-space dimension is too large, even the parallelized algorithm exhausts available memory
-    despite the trade-off knob.
-  - Systems requiring non-strict (blocking) or history-dependent controllers fall outside the strict set-valued
-    map formalism and cannot be encoded.
+  - If negative-cost cycles exist in the hypergraph, the optimal value function is
+    unbounded below and the relaxation does not converge.
+  - If the state-space dimension is too large, even the parallelized algorithm exhausts
+    available memory despite the trade-off knob.
+  - Systems requiring non-strict (blocking) or history-dependent controllers fall
+    outside the strict set-valued map formalism and cannot be encoded.
 sources:
 - id: ARXIV-2001.06231
-  title: A generalized Bellman-Ford Algorithm for Application in Symbolic Optimal Control
+  title: A generalized Bellman-Ford Algorithm for Application in Symbolic Optimal
+    Control
   url: https://arxiv.org/abs/2001.06231
 solves:
 - P-a-generalized-bellman-ford-algorithm-for-application-in-
@@ -213,6 +235,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2006.08333
 kind: solved_problem
-title: 'An Algorithm to find Superior Fitness on NK Landscapes under High Complexity: Muddling Through'
+title: 'An Algorithm to find Superior Fitness on NK Landscapes under High Complexity:
+  Muddling Through'
 year: 2020
 streams:
 - ai-solved-science
@@ -12,124 +13,141 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f068a55cb54c0c484c73605fa05acdb1ac92eb0ef2dba42c192c80984b210a7b
-one_sentence_insight: Evaluating moves by cluster-level aggregate fitness instead of single-node fitness
-  lets a search traverse valleys and reach superior peaks on high-complexity NK landscapes.
-the_trick: Partition N decision elements into clusters, then accept a node flip only if the sum of fitness
-  contributions of the focal node's cluster co-members improves, rather than checking the single node's
-  own fitness. Because the acceptance criterion is cluster-local, the walk can drift through lower-fitness
-  configurations and access distant peaks that strictly ascending methods cannot reach, while tracking
-  the best configuration seen along the entire path as the final answer.
-counterfactual: Without clustering, single-node evaluation under high K is too myopic—steepest ascent
-  and centralized search terminate at inferior local peaks, and parallel updating still cannot escape
-  the same basins, leaving significant fitness on the table.
+one_sentence_insight: Evaluating moves by cluster-level aggregate fitness instead
+  of single-node fitness lets a search traverse valleys and reach superior peaks on
+  high-complexity NK landscapes.
+the_trick: Partition N decision elements into clusters, then accept a node flip only
+  if the sum of fitness contributions of the focal node's cluster co-members improves,
+  rather than checking the single node's own fitness. Because the acceptance criterion
+  is cluster-local, the walk can drift through lower-fitness configurations and access
+  distant peaks that strictly ascending methods cannot reach, while tracking the best
+  configuration seen along the entire path as the final answer.
+counterfactual: Without clustering, single-node evaluation under high K is too myopic—steepest
+  ascent and centralized search terminate at inferior local peaks, and parallel updating
+  still cannot escape the same basins, leaving significant fitness on the table.
 enabling_conditions:
-- High complexity regime (K >= 8) where the landscape is sufficiently uncorrelated with many peaks and
-  valleys
-- Partition of decision elements into at least two clusters so that cluster-local evaluation diverges
-  from single-node evaluation
-- Tracking the best configuration encountered along the entire path, not just the final resting point
+- High complexity regime (K >= 8) where the landscape is sufficiently uncorrelated
+  with many peaks and valleys
+- Partition of decision elements into at least two clusters so that cluster-local
+  evaluation diverges from single-node evaluation
+- Tracking the best configuration encountered along the entire path, not just the
+  final resting point
 - Sufficient time budget (e.g., 1000 steps) for the walk to explore distant regions
 problem_structure:
-  objects: Binary decision configurations of N nodes (each 0 or 1), a fitness matrix of 2^(K+1) rows by
-    N columns with uniform random entries, and a partition of nodes into clusters.
-  unknown: The decision configuration (assignment of 0/1 to all N nodes) that maximizes total fitness,
-    which is the sum of each node's fitness contribution divided by N.
-  constraints: Each node's fitness depends on its own value and K other nodes (cyclic neighbors); the
-    number of feasible configurations is 2^N; moves are restricted to single-node flips (Hamming-distance-one
-    neighbors).
-  objective: Maximize total fitness of the decision configuration, or equivalently find configurations
-    of superior fitness compared to competing search algorithms.
-  regime: High complexity (K >= 8) where interdependencies are pervasive, the landscape is highly uncorrelated,
-    and the number of local peaks is large; N = 20 with 10,000 landscapes averaged.
-  invariants: The total number of nodes N and the interdependence parameter K are fixed; each node belongs
-    to exactly one cluster; the fitness matrix is fixed for a given landscape instance.
+  objects: Binary decision configurations of N nodes (each 0 or 1), a fitness matrix
+    of 2^(K+1) rows by N columns with uniform random entries, and a partition of nodes
+    into clusters.
+  unknown: The decision configuration (assignment of 0/1 to all N nodes) that maximizes
+    total fitness, which is the sum of each node's fitness contribution divided by
+    N.
+  constraints: Each node's fitness depends on its own value and K other nodes (cyclic
+    neighbors); the number of feasible configurations is 2^N; moves are restricted
+    to single-node flips (Hamming-distance-one neighbors).
+  objective: Maximize total fitness of the decision configuration, or equivalently
+    find configurations of superior fitness compared to competing search algorithms.
+  regime: High complexity (K >= 8) where interdependencies are pervasive, the landscape
+    is highly uncorrelated, and the number of local peaks is large; N = 20 with 10,000
+    landscapes averaged.
+  invariants: The total number of nodes N and the interdependence parameter K are
+    fixed; each node belongs to exactly one cluster; the fitness matrix is fixed for
+    a given landscape instance.
 failed_attempts:
 - approach: Steepest Ascent (SA)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: SA compares all Hamming-distance-one neighbors and moves to the one with highest fitness,
-    but under high K the landscape has many peaks and the paths to the best peaks require traversing lower-fitness
-    valleys that SA cannot accept, causing it to terminate at inferior local peaks.
+  why_it_failed: SA compares all Hamming-distance-one neighbors and moves to the one
+    with highest fitness, but under high K the landscape has many peaks and the paths
+    to the best peaks require traversing lower-fitness valleys that SA cannot accept,
+    causing it to terminate at inferior local peaks.
   span: s:005
 - approach: Centralized Search (CS)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: CS makes a move to any single-node flip that improves fitness and stops at a local peak;
-    like SA, it is strictly ascending and blind to paths through valleys, so it terminates early at inferior
-    configurations under high complexity.
+  why_it_failed: CS makes a move to any single-node flip that improves fitness and
+    stops at a local peak; like SA, it is strictly ascending and blind to paths through
+    valleys, so it terminates early at inferior configurations under high complexity.
   span: s:005
 - approach: Parallel Updating
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Parallel updating flips multiple nodes simultaneously with probability tau, but it remains
-    strictly ascending and cannot escape the same local basins, so it still cannot reach distant advantageous
-    peaks under high K.
+  why_it_failed: Parallel updating flips multiple nodes simultaneously with probability
+    tau, but it remains strictly ascending and cannot escape the same local basins,
+    so it still cannot reach distant advantageous peaks under high K.
   span: s:008
 operator_interface:
   requires:
-  - A decomposable objective whose global value is the sum of per-element contributions, each depending
-    on a bounded number of other elements
+  - A decomposable objective whose global value is the sum of per-element contributions,
+    each depending on a bounded number of other elements
   - A partition of elements into disjoint groups (clusters) of size >= 2
-  - A stochastic walk mechanism that permits non-improving moves relative to the global objective
+  - A stochastic walk mechanism that permits non-improving moves relative to the global
+    objective
   produces:
-  - A best-visited configuration (not necessarily the final resting point) with fitness at least as high
-    as what strictly ascending single-element search achieves on the same landscape
+  - A best-visited configuration (not necessarily the final resting point) with fitness
+    at least as high as what strictly ascending single-element search achieves on
+    the same landscape
   - Broader Hamming-distance exploration of the configuration space under high interdependence
   conflicts_with:
-  - Low-interdependence regimes where the landscape has few peaks and strictly ascending methods are both
-    faster and more reliable
-  - Problems where the global objective is non-decomposable or where cluster boundaries cannot be meaningfully
-    defined
+  - Low-interdependence regimes where the landscape has few peaks and strictly ascending
+    methods are both faster and more reliable
+  - Problems where the global objective is non-decomposable or where cluster boundaries
+    cannot be meaningfully defined
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a decomposable search space into disjoint groups, evaluate candidate moves
-    by the aggregate contribution of the focal group rather than the focal element alone, and permit non-improving
-    global moves to enable exploration of distant basins while tracking the best-visited configuration.
+  abstract_form: 'Partition a decomposable search space into disjoint groups, evaluate
+    candidate moves by the aggregate contribution of the focal group rather than the
+    focal element alone, and permit non-improving global moves to enable exploration
+    of distant basins while tracking the best-visited configuration.
 
     '
-  before_state: 'A search space of N binary elements with a decomposable objective (sum of per-element
-    contributions, each depending on K other elements), and a search procedure restricted to strictly
-    ascending single-element moves that terminates at the first local peak.
+  before_state: 'A search space of N binary elements with a decomposable objective
+    (sum of per-element contributions, each depending on K other elements), and a
+    search procedure restricted to strictly ascending single-element moves that terminates
+    at the first local peak.
 
     '
-  obstacle: 'Under high interdependence (large K), the landscape becomes highly uncorrelated with many
-    local peaks; strictly ascending single-element evaluation is too myopic to traverse valleys between
-    peaks, causing premature convergence to inferior configurations.
+  obstacle: 'Under high interdependence (large K), the landscape becomes highly uncorrelated
+    with many local peaks; strictly ascending single-element evaluation is too myopic
+    to traverse valleys between peaks, causing premature convergence to inferior configurations.
 
     '
-  transformation: '(1) Partition N elements into C >= 2 disjoint clusters. (2) At each step, select a
-    random element and evaluate the move by the sum of contributions of all co-members in the focal element''s
-    cluster. (3) Accept if the cluster-local sum improves; otherwise try a different element. (4) Permit
-    moves that lower the global objective. (5) Record the best configuration encountered along the entire
+  transformation: '(1) Partition N elements into C >= 2 disjoint clusters. (2) At
+    each step, select a random element and evaluate the move by the sum of contributions
+    of all co-members in the focal element''s cluster. (3) Accept if the cluster-local
+    sum improves; otherwise try a different element. (4) Permit moves that lower the
+    global objective. (5) Record the best configuration encountered along the entire
     walk, not just the final state.
 
     '
-  invariant_exploited: 'The decomposability of the global objective into per-element contributions allows
-    a cluster-local aggregate to serve as a proxy acceptance criterion that is decorrelated from the global
-    gradient, thereby opening access to paths through lower-fitness regions that strictly ascending methods
-    cannot reach.
+  invariant_exploited: 'The decomposability of the global objective into per-element
+    contributions allows a cluster-local aggregate to serve as a proxy acceptance
+    criterion that is decorrelated from the global gradient, thereby opening access
+    to paths through lower-fitness regions that strictly ascending methods cannot
+    reach.
 
     '
-  cost_paid: 'Increased number of moves (time steps) compared to strictly ascending methods; wasted exploration
-    in low-interdependence regimes where fewer peaks exist and the cluster-local criterion is blind to
-    some approach paths to the global optimum.
+  cost_paid: 'Increased number of moves (time steps) compared to strictly ascending
+    methods; wasted exploration in low-interdependence regimes where fewer peaks exist
+    and the cluster-local criterion is blind to some approach paths to the global
+    optimum.
 
     '
   preconditions:
-  - The objective must be decomposable into per-element contributions (each depending on a bounded number
-    of other elements)
+  - The objective must be decomposable into per-element contributions (each depending
+    on a bounded number of other elements)
   - Elements must be partitionable into disjoint clusters of size >= 2
   - A time budget or exhaustion criterion must be specified for the stochastic walk
   failure_modes:
-  - In low-interdependence regimes (small K), the cluster-local criterion is blind to a subset of approach
-    paths to scarce peaks, yielding lower fitness than strictly ascending methods
-  - If clusters are too large, the aggregate evaluation becomes as myopic as global evaluation; if too
-    small, it degenerates to single-element evaluation
-  - The algorithm provides no guarantee of reaching the global optimum; it is a heuristic that trades
-    speed for exploration breadth
+  - In low-interdependence regimes (small K), the cluster-local criterion is blind
+    to a subset of approach paths to scarce peaks, yielding lower fitness than strictly
+    ascending methods
+  - If clusters are too large, the aggregate evaluation becomes as myopic as global
+    evaluation; if too small, it degenerates to single-element evaluation
+  - The algorithm provides no guarantee of reaching the global optimum; it is a heuristic
+    that trades speed for exploration breadth
 sources:
 - id: ARXIV-2006.08333
-  title: 'An Algorithm to find Superior Fitness on NK Landscapes under High Complexity: Muddling Through'
+  title: 'An Algorithm to find Superior Fitness on NK Landscapes under High Complexity:
+    Muddling Through'
   url: https://arxiv.org/abs/2006.08333
 solves:
 - P-an-algorithm-to-find-superior-fitness-on-nk-landscapes-u
@@ -172,6 +190,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

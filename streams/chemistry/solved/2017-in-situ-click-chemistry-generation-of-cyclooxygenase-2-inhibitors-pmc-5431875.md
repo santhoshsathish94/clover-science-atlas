@@ -12,131 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 5ed6e55ddeb08db3190679c0e09e0c85df425d794c1d528cbed4243672e8f6dd
-one_sentence_insight: The COX-2 enzyme active site can serve as a reaction vessel that selectively assembles
-  its own most potent inhibitor from azide and alkyne building blocks via in situ click chemistry.
-the_trick: 'Rather than synthesizing and screening hundreds of compounds, researchers incubated mixtures
-  of azide and alkyne building blocks directly with COX-2, letting the enzyme''s binding pocket template
-  and catalyze formation of only those triazole products that fit best. The enzyme acts as both selector
-  and catalyst: it brings complementary building blocks into proximity and enforces 1,4-regioselectivity,
+one_sentence_insight: The COX-2 enzyme active site can serve as a reaction vessel
+  that selectively assembles its own most potent inhibitor from azide and alkyne building
+  blocks via in situ click chemistry.
+the_trick: 'Rather than synthesizing and screening hundreds of compounds, researchers
+  incubated mixtures of azide and alkyne building blocks directly with COX-2, letting
+  the enzyme''s binding pocket template and catalyze formation of only those triazole
+  products that fit best. The enzyme acts as both selector and catalyst: it brings
+  complementary building blocks into proximity and enforces 1,4-regioselectivity,
   yielding highly potent and selective inhibitors from combinatorial pools.'
-counterfactual: Without the enzyme template, non-selective background reactions would produce triazole
-  products indiscriminately, and control experiments confirmed that no triazole formation occurred in
-  the absence of COX-2 or with a non-specific protein like BSA. The entire selectivity advantage vanishes
-  without the templating active site.
+counterfactual: Without the enzyme template, non-selective background reactions would
+  produce triazole products indiscriminately, and control experiments confirmed that
+  no triazole formation occurred in the absence of COX-2 or with a non-specific protein
+  like BSA. The entire selectivity advantage vanishes without the templating active
+  site.
 enabling_conditions:
-- COX-2 possesses a secondary-binding pocket approximately 25% larger than COX-1, created by isoleucine-to-valine
-  exchange at positions 434 and 523, providing a structural handle for selectivity.
-- Azide building blocks must carry a SO₂CH₃ pharmacophore that anchors into the secondary pocket via hydrogen
-  bonding with R513 and H90, ensuring proper orientation for templated cycloaddition.
-- Building blocks must be small enough to enter the active site; molecular volume below approximately
-  326 Å³ was required for successful in situ click chemistry.
-- The enzyme must remain catalytically active under reaction conditions so that it can template the 1,3-dipolar
+- COX-2 possesses a secondary-binding pocket approximately 25% larger than COX-1,
+  created by isoleucine-to-valine exchange at positions 434 and 523, providing a structural
+  handle for selectivity.
+- Azide building blocks must carry a SO₂CH₃ pharmacophore that anchors into the secondary
+  pocket via hydrogen bonding with R513 and H90, ensuring proper orientation for templated
   cycloaddition.
+- Building blocks must be small enough to enter the active site; molecular volume
+  below approximately 326 Å³ was required for successful in situ click chemistry.
+- The enzyme must remain catalytically active under reaction conditions so that it
+  can template the 1,3-dipolar cycloaddition.
 problem_structure:
-  objects: Pairs of azide and alkyne molecular building blocks, each with a pharmacophore anchor group
-    (SO₂CH₃) and variable structural appendages, plus the COX-2 enzyme active site as a templating reaction
-    vessel.
-  unknown: The optimal azide-alkyne pair whose triazole product achieves maximum potency (lowest IC₅₀)
-    and maximum selectivity (highest COX-1/COX-2 IC₅₀ ratio) for COX-2 inhibition.
-  constraints: COX-1 and COX-2 share >60% sequence homology and nearly superimposable 3D structures; selectivity
-    must exploit only the secondary-binding pocket difference (valine vs. isoleucine at positions 434
-    and 523). Building blocks must fit within the active site volume limit (~326 Å³) and the SO₂CH₃ pharmacophore
-    is mandatory for secondary-pocket anchoring.
-  objective: Maximize the selectivity index (SI = COX-1 IC₅₀ / COX-2 IC₅₀) while maintaining sub-micromolar
-    COX-2 potency, identifying the best-fit triazole product from combinatorial azide-alkyne pools.
-  regime: In vitro enzymatic assay regime with competitive binding across pools of 4 azides × 11 alkynes,
-    validated by in vivo rat paw edema models.
-  invariants: The 1,4-triazole regioselectivity is enforced by the COX-2 active site geometry; the SO₂CH₃
-    pharmacophore must remain anchored to R513 and H90 in the secondary pocket; molecular volume of building
-    blocks must stay below the active-site steric threshold.
+  objects: Pairs of azide and alkyne molecular building blocks, each with a pharmacophore
+    anchor group (SO₂CH₃) and variable structural appendages, plus the COX-2 enzyme
+    active site as a templating reaction vessel.
+  unknown: The optimal azide-alkyne pair whose triazole product achieves maximum potency
+    (lowest IC₅₀) and maximum selectivity (highest COX-1/COX-2 IC₅₀ ratio) for COX-2
+    inhibition.
+  constraints: COX-1 and COX-2 share >60% sequence homology and nearly superimposable
+    3D structures; selectivity must exploit only the secondary-binding pocket difference
+    (valine vs. isoleucine at positions 434 and 523). Building blocks must fit within
+    the active site volume limit (~326 Å³) and the SO₂CH₃ pharmacophore is mandatory
+    for secondary-pocket anchoring.
+  objective: Maximize the selectivity index (SI = COX-1 IC₅₀ / COX-2 IC₅₀) while maintaining
+    sub-micromolar COX-2 potency, identifying the best-fit triazole product from combinatorial
+    azide-alkyne pools.
+  regime: In vitro enzymatic assay regime with competitive binding across pools of
+    4 azides × 11 alkynes, validated by in vivo rat paw edema models.
+  invariants: The 1,4-triazole regioselectivity is enforced by the COX-2 active site
+    geometry; the SO₂CH₃ pharmacophore must remain anchored to R513 and H90 in the
+    secondary pocket; molecular volume of building blocks must stay below the active-site
+    steric threshold.
 failed_attempts:
-- approach: Conventional synthesis and high-throughput screening of large compound libraries
+- approach: Conventional synthesis and high-throughput screening of large compound
+    libraries
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Traditional drug discovery requires laborious synthesis and screening of large compound
-    libraries, which is time-consuming and expensive, and the structural similarity between COX-1 and
-    COX-2 means compounds designed for COX-2 often also bind COX-1, leading to unwanted side effects.
+  why_it_failed: Traditional drug discovery requires laborious synthesis and screening
+    of large compound libraries, which is time-consuming and expensive, and the structural
+    similarity between COX-1 and COX-2 means compounds designed for COX-2 often also
+    bind COX-1, leading to unwanted side effects.
   span: s:006
-- approach: Rational design targeting the secondary-binding pocket with extensive optimization
+- approach: Rational design targeting the secondary-binding pocket with extensive
+    optimization
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: While many COX-2 selective inhibitors exploit the secondary-binding pocket lined by H90,
-    R513, and V523, designing molecules with both high potency and high selectivity requires extensive
-    optimization because the two isoforms share nearly superimposable 3D structures, making discrimination
-    extremely difficult.
+  why_it_failed: While many COX-2 selective inhibitors exploit the secondary-binding
+    pocket lined by H90, R513, and V523, designing molecules with both high potency
+    and high selectivity requires extensive optimization because the two isoforms
+    share nearly superimposable 3D structures, making discrimination extremely difficult.
   span: s:005
 operator_interface:
   requires:
-  - A target with a structurally distinct sub-pocket (≥20% volume difference from a near-homolog) that
-    can selectively bind and orient two complementary building blocks
-  - Building blocks each bearing a pharmacophore that anchors into the distinct sub-pocket with measurable
-    binding affinity (K_a detectable by ITC)
-  - A bioorthogonal click reaction with negligible uncatalyzed background rate under the reaction conditions
-  - Building blocks small enough to enter the active site (molecular volume below a target-dependent threshold)
+  - A target with a structurally distinct sub-pocket (≥20% volume difference from
+    a near-homolog) that can selectively bind and orient two complementary building
+    blocks
+  - Building blocks each bearing a pharmacophore that anchors into the distinct sub-pocket
+    with measurable binding affinity (K_a detectable by ITC)
+  - A bioorthogonal click reaction with negligible uncatalyzed background rate under
+    the reaction conditions
+  - Building blocks small enough to enter the active site (molecular volume below
+    a target-dependent threshold)
   produces:
-  - A small set of high-affinity, high-selectivity product molecules assembled only from best-fit building-block
-    pairs, with regioselectivity enforced by the binding pocket geometry
-  - Selectivity indices exceeding 1000-fold against the near-homolog competitor without iterative optimization
+  - A small set of high-affinity, high-selectivity product molecules assembled only
+    from best-fit building-block pairs, with regioselectivity enforced by the binding
+    pocket geometry
+  - Selectivity indices exceeding 1000-fold against the near-homolog competitor without
+    iterative optimization
   conflicts_with:
   - Targets lacking a structurally distinct sub-pocket relative to competing isoforms
   - Building blocks whose molecular volume exceeds the active-site cavity threshold
-  - Targets whose active site cannot maintain catalytic competence under reaction conditions
+  - Targets whose active site cannot maintain catalytic competence under reaction
+    conditions
   - Pharmacophore removal or modification that abolishes sub-pocket anchoring
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: template_directed_combinatorial_assembly
-  abstract_form: 'A target system serves simultaneously as reaction template and selection filter: a pool
-    of complementary building blocks is incubated with the target, which selectively brings the best-fitting
-    pair into reactive proximity, catalyzing formation of only those products that optimally complement
-    the target''s binding geometry.
+  abstract_form: 'A target system serves simultaneously as reaction template and selection
+    filter: a pool of complementary building blocks is incubated with the target,
+    which selectively brings the best-fitting pair into reactive proximity, catalyzing
+    formation of only those products that optimally complement the target''s binding
+    geometry.
 
     '
-  before_state: 'A large combinatorial pool of two classes of building blocks (A-type and B-type) and
-    a target with a structurally distinct sub-pocket that discriminates between near-homolog competitors.
-    No selective product exists yet.
+  before_state: 'A large combinatorial pool of two classes of building blocks (A-type
+    and B-type) and a target with a structurally distinct sub-pocket that discriminates
+    between near-homolog competitors. No selective product exists yet.
 
     '
-  obstacle: 'Two competing targets share >60% structural homology and nearly identical active-site geometry,
-    making it extremely difficult to design molecules that discriminate between them through conventional
-    synthesis-and-screen approaches; the combinatorial space of candidate molecules is too large for exhaustive
-    optimization.
+  obstacle: 'Two competing targets share >60% structural homology and nearly identical
+    active-site geometry, making it extremely difficult to design molecules that discriminate
+    between them through conventional synthesis-and-screen approaches; the combinatorial
+    space of candidate molecules is too large for exhaustive optimization.
 
     '
-  transformation: 'Incubate the target with a combinatorial library of A-type and B-type building blocks
-    bearing a pharmacophore that anchors into the distinct sub-pocket. The target''s binding site acts
-    as a molecular template, bringing complementary A and B blocks into precise spatial orientation for
-    a bioorthogonal reaction. Only building-block pairs that jointly fit the binding site with optimal
-    geometry are brought into reactive proximity, producing triazole-linked products with high affinity
-    and selectivity. The target thus generates its own most potent inhibitors in situ.
+  transformation: 'Incubate the target with a combinatorial library of A-type and
+    B-type building blocks bearing a pharmacophore that anchors into the distinct
+    sub-pocket. The target''s binding site acts as a molecular template, bringing
+    complementary A and B blocks into precise spatial orientation for a bioorthogonal
+    reaction. Only building-block pairs that jointly fit the binding site with optimal
+    geometry are brought into reactive proximity, producing triazole-linked products
+    with high affinity and selectivity. The target thus generates its own most potent
+    inhibitors in situ.
 
     '
-  invariant_exploited: 'The geometric complementarity between the target''s distinct sub-pocket and the
-    pharmacophore-bearing building blocks creates a binding-affinity-based selection pressure that translates
-    into a reaction-rate enhancement: only correctly oriented pairs react at significant rate, while non-optimal
-    pairs remain kinetically inert. The bioorthogonal reaction itself is invariant to most biological
-    functional groups, ensuring selectivity arises entirely from spatial pre-organization rather than
-    chemical reactivity differences.
+  invariant_exploited: 'The geometric complementarity between the target''s distinct
+    sub-pocket and the pharmacophore-bearing building blocks creates a binding-affinity-based
+    selection pressure that translates into a reaction-rate enhancement: only correctly
+    oriented pairs react at significant rate, while non-optimal pairs remain kinetically
+    inert. The bioorthogonal reaction itself is invariant to most biological functional
+    groups, ensuring selectivity arises entirely from spatial pre-organization rather
+    than chemical reactivity differences.
 
     '
-  cost_paid: 'Requires prior structural knowledge of the target''s distinct sub-pocket to design the pharmacophore-bearing
-    building blocks; building-block molecular volume must stay below a target-dependent threshold; the
-    target must remain catalytically active under reaction conditions; product identification requires
-    analytical separation (e.g., LC/MS) to confirm regioselectivity.
+  cost_paid: 'Requires prior structural knowledge of the target''s distinct sub-pocket
+    to design the pharmacophore-bearing building blocks; building-block molecular
+    volume must stay below a target-dependent threshold; the target must remain catalytically
+    active under reaction conditions; product identification requires analytical separation
+    (e.g., LC/MS) to confirm regioselectivity.
 
     '
   preconditions:
-  - Target possesses a structurally distinct sub-pocket (≥20% volume difference) relative to at least
-    one competing homolog
-  - A pharmacophore exists that selectively anchors into the distinct sub-pocket with measurable binding
-    affinity
+  - Target possesses a structurally distinct sub-pocket (≥20% volume difference) relative
+    to at least one competing homolog
+  - A pharmacophore exists that selectively anchors into the distinct sub-pocket with
+    measurable binding affinity
   - A bioorthogonal click reaction with negligible uncatalyzed background is available
   - Building blocks are small enough to enter the active site without steric exclusion
   failure_modes:
-  - Building block molecular volume exceeds the active-site cavity threshold, preventing entry
-  - Pharmacophore is removed or modified, abolishing sub-pocket anchoring and thus template-directed orientation
-  - Target loses catalytic competence under reaction conditions (denaturation, cofactor loss)
-  - No distinct sub-pocket exists relative to competing homologs, eliminating the selectivity mechanism
-  - Binding affinity of building blocks is too weak to achieve sufficient pre-organization for catalysis
+  - Building block molecular volume exceeds the active-site cavity threshold, preventing
+    entry
+  - Pharmacophore is removed or modified, abolishing sub-pocket anchoring and thus
+    template-directed orientation
+  - Target loses catalytic competence under reaction conditions (denaturation, cofactor
+    loss)
+  - No distinct sub-pocket exists relative to competing homologs, eliminating the
+    selectivity mechanism
+  - Binding affinity of building blocks is too weak to achieve sufficient pre-organization
+    for catalysis
 sources:
 - id: PMC-5431875
   title: In situ click chemistry generation of cyclooxygenase-2 inhibitors
@@ -182,6 +210,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

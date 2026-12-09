@@ -12,116 +12,137 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c659e88d8c857207ace252bfd72337c52be09a7725aa19d3285b6118ee787ee5
-one_sentence_insight: Cabozantinib, by simultaneously blocking VEGF receptors, MET, and AXL, significantly
-  extended survival in advanced hepatocellular carcinoma patients who had progressed on sorafenib.
-the_trick: Tumors escape VEGF-targeted therapy by upregulating MET and AXL under hypoxic stress, rerouting
-  survival signaling around the blocked pathway. Cabozantinib closes these bypass routes by inhibiting
-  all three kinase families at once, preventing the tumor from rerouting around any single blockade.
-counterfactual: Tivantinib, a selective MET inhibitor tested in sorafenib-pretreated patients with high
-  MET expression, failed to improve survival over placebo, demonstrating that blocking a single bypass
-  kinase is insufficient when the primary angiogenic driver and other escape routes remain active.
+one_sentence_insight: Cabozantinib, by simultaneously blocking VEGF receptors, MET,
+  and AXL, significantly extended survival in advanced hepatocellular carcinoma patients
+  who had progressed on sorafenib.
+the_trick: Tumors escape VEGF-targeted therapy by upregulating MET and AXL under hypoxic
+  stress, rerouting survival signaling around the blocked pathway. Cabozantinib closes
+  these bypass routes by inhibiting all three kinase families at once, preventing
+  the tumor from rerouting around any single blockade.
+counterfactual: Tivantinib, a selective MET inhibitor tested in sorafenib-pretreated
+  patients with high MET expression, failed to improve survival over placebo, demonstrating
+  that blocking a single bypass kinase is insufficient when the primary angiogenic
+  driver and other escape routes remain active.
 enabling_conditions:
 - Multi-target kinase inhibition covering VEGFR1/2/3, MET, and AXL simultaneously
 - Preclinical murine models confirming cabozantinib activity in hepatocellular carcinoma
 - Phase 2 randomized discontinuation trial establishing clinical signal post-sorafenib
-- Patients retained Child-Pugh class A liver function and ECOG performance status 0 or 1
+- Patients retained Child-Pugh class A liver function and ECOG performance status
+  0 or 1
 - Dose-modification protocol (60 mg to 40 mg to 20 mg) enabling manageable toxicity
 problem_structure:
-  objects: Tumor cells with heterogeneous receptor tyrosine kinase signaling networks (VEGF, MET, AXL)
-    operating under hypoxic microenvironmental pressure induced by prior antiangiogenic therapy.
-  unknown: Whether simultaneous multi-pathway kinase inhibition can overcome resistance mediated by hypoxia-driven
-    bypass signaling and extend overall survival in a second-line setting.
-  constraints: Patients must have progressed on sorafenib (or up to two prior regimens), retain Child-Pugh
-    class A liver function, and maintain ECOG performance status 0 or 1; the tumor microenvironment is
-    already hypoxic from prior antiangiogenic pressure.
-  objective: Prolongation of median overall survival and progression-free survival relative to placebo,
-    with disease control rate as a secondary measure of stabilization.
-  regime: Second-line systemic therapy in advanced hepatocellular carcinoma; phase 3 randomized controlled
-    trial with interim analysis at 78% of planned events (484 of 621 deaths).
-  invariants: Hypoxia-driven upregulation of MET and AXL is a conserved resistance mechanism across patients;
-    VEGF pathway remains a primary angiogenic driver; epithelial-to-mesenchymal transition is the shared
-    downstream phenotype promoted by both MET and AXL.
+  objects: Tumor cells with heterogeneous receptor tyrosine kinase signaling networks
+    (VEGF, MET, AXL) operating under hypoxic microenvironmental pressure induced by
+    prior antiangiogenic therapy.
+  unknown: Whether simultaneous multi-pathway kinase inhibition can overcome resistance
+    mediated by hypoxia-driven bypass signaling and extend overall survival in a second-line
+    setting.
+  constraints: Patients must have progressed on sorafenib (or up to two prior regimens),
+    retain Child-Pugh class A liver function, and maintain ECOG performance status
+    0 or 1; the tumor microenvironment is already hypoxic from prior antiangiogenic
+    pressure.
+  objective: Prolongation of median overall survival and progression-free survival
+    relative to placebo, with disease control rate as a secondary measure of stabilization.
+  regime: Second-line systemic therapy in advanced hepatocellular carcinoma; phase
+    3 randomized controlled trial with interim analysis at 78% of planned events (484
+    of 621 deaths).
+  invariants: Hypoxia-driven upregulation of MET and AXL is a conserved resistance
+    mechanism across patients; VEGF pathway remains a primary angiogenic driver; epithelial-to-mesenchymal
+    transition is the shared downstream phenotype promoted by both MET and AXL.
 failed_attempts:
-- approach: VEGF-pathway inhibition alone (sorafenib as first-line, then as failed standard)
+- approach: VEGF-pathway inhibition alone (sorafenib as first-line, then as failed
+    standard)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Sorafenib targets the VEGF pathway but tumors escape by upregulating MET and AXL under
-    hypoxic stress, rerouting survival signaling around the blocked pathway; virtually all patients progressed
-    on sorafenib, leaving no proven second-line options.
+  why_it_failed: Sorafenib targets the VEGF pathway but tumors escape by upregulating
+    MET and AXL under hypoxic stress, rerouting survival signaling around the blocked
+    pathway; virtually all patients progressed on sorafenib, leaving no proven second-line
+    options.
   span: s:005
-- approach: Tivantinib — selective allosteric MET inhibitor in sorafenib-pretreated patients with high
-    MET expression
+- approach: Tivantinib — selective allosteric MET inhibitor in sorafenib-pretreated
+    patients with high MET expression
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Tivantinib blocked only MET, a single bypass kinase, but failed to improve overall survival
-    or progression-free survival over placebo, demonstrating that single-target inhibition cannot overcome
-    the multi-pathway redundancy tumors deploy under therapeutic pressure.
+  why_it_failed: Tivantinib blocked only MET, a single bypass kinase, but failed to
+    improve overall survival or progression-free survival over placebo, demonstrating
+    that single-target inhibition cannot overcome the multi-pathway redundancy tumors
+    deploy under therapeutic pressure.
   span: s:023
 operator_interface:
   requires:
-  - A target system with a confirmed primary signaling or control pathway whose inhibition triggers measurable
-    compensatory upregulation of at least one alternative pathway
-  - Identification of the specific bypass pathway(s) activated under pressure on the primary target, with
-    mechanistic evidence that the bypass independently sustains system function
-  - A single agent or intervention capable of simultaneously engaging the primary target and all identified
-    bypass targets with sufficient affinity
+  - A target system with a confirmed primary signaling or control pathway whose inhibition
+    triggers measurable compensatory upregulation of at least one alternative pathway
+  - Identification of the specific bypass pathway(s) activated under pressure on the
+    primary target, with mechanistic evidence that the bypass independently sustains
+    system function
+  - A single agent or intervention capable of simultaneously engaging the primary
+    target and all identified bypass targets with sufficient affinity
   produces:
-  - Sustained suppression of system output (e.g., survival, growth, function) by blocking both the primary
-    pathway and its compensatory escape routes under therapeutic or perturbative pressure
-  - Quantifiable survival or performance benefit over single-target intervention, validated by randomized
-    controlled comparison
+  - Sustained suppression of system output (e.g., survival, growth, function) by blocking
+    both the primary pathway and its compensatory escape routes under therapeutic
+    or perturbative pressure
+  - Quantifiable survival or performance benefit over single-target intervention,
+    validated by randomized controlled comparison
   conflicts_with:
-  - System states where the primary pathway is not the dominant driver or where bypass pathways are constitutively
-    active independent of primary-pathway pressure
-  - Populations with insufficient functional reserve (e.g., organ dysfunction below threshold) to tolerate
-    the compounded toxicity of multi-target inhibition
+  - System states where the primary pathway is not the dominant driver or where bypass
+    pathways are constitutively active independent of primary-pathway pressure
+  - Populations with insufficient functional reserve (e.g., organ dysfunction below
+    threshold) to tolerate the compounded toxicity of multi-target inhibition
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Simultaneously inhibit a primary signaling node and all identified compensatory bypass
-    nodes that the system activates in response to primary-node suppression, thereby closing escape routes
-    that would otherwise restore system function under selective pressure.
+  abstract_form: 'Simultaneously inhibit a primary signaling node and all identified
+    compensatory bypass nodes that the system activates in response to primary-node
+    suppression, thereby closing escape routes that would otherwise restore system
+    function under selective pressure.
 
     '
-  before_state: 'A complex adaptive system (e.g., tumor microenvironment) in which a single dominant pathway
-    has been therapeutically suppressed, triggering upregulation of alternative parallel pathways that
-    restore system function (survival, proliferation, or output) and produce treatment resistance.
+  before_state: 'A complex adaptive system (e.g., tumor microenvironment) in which
+    a single dominant pathway has been therapeutically suppressed, triggering upregulation
+    of alternative parallel pathways that restore system function (survival, proliferation,
+    or output) and produce treatment resistance.
 
     '
-  obstacle: 'Single-pathway inhibition creates selective pressure that induces compensatory bypass signaling
-    through parallel pathways, rendering the intervention ineffective; targeting any single bypass pathway
-    alone is also insufficient because multiple redundant escape routes exist.
+  obstacle: 'Single-pathway inhibition creates selective pressure that induces compensatory
+    bypass signaling through parallel pathways, rendering the intervention ineffective;
+    targeting any single bypass pathway alone is also insufficient because multiple
+    redundant escape routes exist.
 
     '
-  transformation: 'Apply a single multi-target inhibitor that concurrently blocks the primary pathway
-    and all identified bypass pathways, collapsing the system''s ability to reroute around any single
-    blockade and restoring sustained suppression of system output.
+  transformation: 'Apply a single multi-target inhibitor that concurrently blocks
+    the primary pathway and all identified bypass pathways, collapsing the system''s
+    ability to reroute around any single blockade and restoring sustained suppression
+    of system output.
 
     '
-  invariant_exploited: 'The compensatory upregulation of bypass pathways is a deterministic response to
-    primary-pathway suppression (not a stochastic mutation event), so preemptively blocking all known
-    bypass nodes at the time of primary-node inhibition prevents resistance from emerging.
+  invariant_exploited: 'The compensatory upregulation of bypass pathways is a deterministic
+    response to primary-pathway suppression (not a stochastic mutation event), so
+    preemptively blocking all known bypass nodes at the time of primary-node inhibition
+    prevents resistance from emerging.
 
     '
-  cost_paid: 'Multi-target inhibition increases off-target toxicity burden (grade 3–4 adverse events rose
-    from 36% to 68%), necessitating dose reductions in the majority of patients (62%) and discontinuation
-    in 16%; the therapeutic window is narrower than single-target inhibition.
+  cost_paid: 'Multi-target inhibition increases off-target toxicity burden (grade
+    3–4 adverse events rose from 36% to 68%), necessitating dose reductions in the
+    majority of patients (62%) and discontinuation in 16%; the therapeutic window
+    is narrower than single-target inhibition.
 
     '
   preconditions:
-  - The compensatory bypass pathways must be mechanistically identified and validated as functional escape
-    routes under primary-pathway pressure
-  - A single agent must exist (or be engineerable) with sufficient potency and selectivity profile to
-    engage all primary and bypass targets simultaneously
-  - The target population must retain sufficient functional reserve to tolerate compounded multi-target
-    toxicity
+  - The compensatory bypass pathways must be mechanistically identified and validated
+    as functional escape routes under primary-pathway pressure
+  - A single agent must exist (or be engineerable) with sufficient potency and selectivity
+    profile to engage all primary and bypass targets simultaneously
+  - The target population must retain sufficient functional reserve to tolerate compounded
+    multi-target toxicity
   failure_modes:
-  - If a bypass pathway is not identified or not covered by the inhibitor, the system reroutes through
-    the uncovered pathway and resistance emerges (as demonstrated by single-bypass-target failure in prior
-    trials)
-  - If the system acquires novel bypass pathways de novo (e.g., through mutation or microenvironment remodeling)
-    not present at treatment initiation, the multi-target blockade becomes incomplete over time
-  - If the compounded toxicity exceeds the patient population's functional reserve, dose reductions may
-    fall below therapeutic thresholds, nullifying the multi-target advantage
+  - If a bypass pathway is not identified or not covered by the inhibitor, the system
+    reroutes through the uncovered pathway and resistance emerges (as demonstrated
+    by single-bypass-target failure in prior trials)
+  - If the system acquires novel bypass pathways de novo (e.g., through mutation or
+    microenvironment remodeling) not present at treatment initiation, the multi-target
+    blockade becomes incomplete over time
+  - If the compounded toxicity exceeds the patient population's functional reserve,
+    dose reductions may fall below therapeutic thresholds, nullifying the multi-target
+    advantage
 sources:
 - id: PMC-7523244
   title: Cabozantinib in Patients with Advanced and Progressing Hepatocellular Carcinoma
@@ -164,6 +185,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

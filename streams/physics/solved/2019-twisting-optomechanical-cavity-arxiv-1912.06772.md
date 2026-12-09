@@ -12,131 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 576dbd5eaac59cec3338ab6d007ab516b2a59e9cba03013fbab04e3d1056e2dd
-one_sentence_insight: Introducing birefringence into a twistable optical cavity breaks rotational symmetry,
-  allowing mechanical torsion to couple to light via mixing of ordinary and extraordinary rays.
-the_trick: A uniaxial birefringent medium inside a twistable cavity splits degenerate polarisation modes
-  into ordinary and extraordinary rays with distinct refractive indices. The twist angle modulates the
-  permittivity tensor, creating an interaction term that interconverts mechanical angular momentum and
-  Schwinger angular momentum of the optical subsystem.
-counterfactual: Without birefringence, the two orthogonal polarisations remain degenerate and no energy-modulating
-  torque arises from twisting — the rotational symmetry is unbroken and the optomechanical coupling vanishes.
+one_sentence_insight: Introducing birefringence into a twistable optical cavity breaks
+  rotational symmetry, allowing mechanical torsion to couple to light via mixing of
+  ordinary and extraordinary rays.
+the_trick: A uniaxial birefringent medium inside a twistable cavity splits degenerate
+  polarisation modes into ordinary and extraordinary rays with distinct refractive
+  indices. The twist angle modulates the permittivity tensor, creating an interaction
+  term that interconverts mechanical angular momentum and Schwinger angular momentum
+  of the optical subsystem.
+counterfactual: Without birefringence, the two orthogonal polarisations remain degenerate
+  and no energy-modulating torque arises from twisting — the rotational symmetry is
+  unbroken and the optomechanical coupling vanishes.
 enabling_conditions:
-- A uniaxial birefringent medium with distinct ordinary and extraordinary refractive indices (n_o ≠ n_e)
-  must be present inside the cavity.
-- The cavity must be mechanically twistable so that a spatially varying twist angle θ = θ₀y/L can be applied
-  along its length.
-- The twist angle must be small enough for the perturbative expansion in θ₀ to remain valid.
+- A uniaxial birefringent medium with distinct ordinary and extraordinary refractive
+  indices (n_o ≠ n_e) must be present inside the cavity.
+- The cavity must be mechanically twistable so that a spatially varying twist angle
+  θ = θ₀y/L can be applied along its length.
+- The twist angle must be small enough for the perturbative expansion in θ₀ to remain
+  valid.
 problem_structure:
-  objects: An optical cavity of length L containing a uniaxial birefringent medium with permittivity tensor
-    ε, supporting two optical polarisation modes (ordinary and extraordinary) and one torsional mechanical
-    mode.
-  unknown: The torsional optomechanical interaction Hamiltonian coupling mechanical twist to optical Schwinger
-    angular momentum operators, and the resulting steady-state mechanical pumping rate.
-  constraints: Rotational symmetry of a standard (non-birefringent) cavity enforces degeneracy of orthogonal
-    polarisation modes, preventing any twist-dependent energy modulation. The frequency mismatch between
-    light (~10¹⁵ Hz) and mechanical oscillation (~10⁹ Hz) and the mode-volume mismatch must be bridged.
-  objective: Derive a nonzero torsional optomechanical coupling Hamiltonian and demonstrate resonant mechanical
-    pumping by an external optical drive.
-  regime: Weak-twist perturbative regime where θ₀ is small, rotating-wave approximation valid when torsional
-    interaction frequency is far below the optical frequency splitting Δ = ω_o − ω_e, and mechanical mode
-    treated as a harmonic oscillator.
-  invariants: Total electromagnetic plus mechanical energy is conserved in the closed system. The interaction
-    strength scales inversely with cavity length L and is proportional to the birefringence factor (1/n_o²
-    − 1/n_e²), which vanishes identically when n_o = n_e.
+  objects: An optical cavity of length L containing a uniaxial birefringent medium
+    with permittivity tensor ε, supporting two optical polarisation modes (ordinary
+    and extraordinary) and one torsional mechanical mode.
+  unknown: The torsional optomechanical interaction Hamiltonian coupling mechanical
+    twist to optical Schwinger angular momentum operators, and the resulting steady-state
+    mechanical pumping rate.
+  constraints: Rotational symmetry of a standard (non-birefringent) cavity enforces
+    degeneracy of orthogonal polarisation modes, preventing any twist-dependent energy
+    modulation. The frequency mismatch between light (~10¹⁵ Hz) and mechanical oscillation
+    (~10⁹ Hz) and the mode-volume mismatch must be bridged.
+  objective: Derive a nonzero torsional optomechanical coupling Hamiltonian and demonstrate
+    resonant mechanical pumping by an external optical drive.
+  regime: Weak-twist perturbative regime where θ₀ is small, rotating-wave approximation
+    valid when torsional interaction frequency is far below the optical frequency
+    splitting Δ = ω_o − ω_e, and mechanical mode treated as a harmonic oscillator.
+  invariants: Total electromagnetic plus mechanical energy is conserved in the closed
+    system. The interaction strength scales inversely with cavity length L and is
+    proportional to the birefringence factor (1/n_o² − 1/n_e²), which vanishes identically
+    when n_o = n_e.
 failed_attempts:
-- approach: Standard linear optomechanical cavities (suspended mirrors, microdisks, membranes, levitated
-    particles)
+- approach: Standard linear optomechanical cavities (suspended mirrors, microdisks,
+    membranes, levitated particles)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: All existing optomechanical cavities address only linear mechanical displacement — a
-    mirror on a spring, a membrane, or a microdisk — not torsional motion, leaving mechanical angular
-    momentum entirely uncoupled from the optical field.
+  why_it_failed: All existing optomechanical cavities address only linear mechanical
+    displacement — a mirror on a spring, a membrane, or a microdisk — not torsional
+    motion, leaving mechanical angular momentum entirely uncoupled from the optical
+    field.
   span: s:004
-- approach: Relying on rotational symmetry of a standard (non-birefringent) cavity to mediate torsional
-    coupling
+- approach: Relying on rotational symmetry of a standard (non-birefringent) cavity
+    to mediate torsional coupling
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The rotational symmetry of a standard cavity protects the degeneracy of orthogonal polarisation
-    modes, so twisting the cavity produces no energy modulation that could couple to the mechanical twist,
-    and no optomechanical interaction Hamiltonian for torsion can be constructed.
+  why_it_failed: The rotational symmetry of a standard cavity protects the degeneracy
+    of orthogonal polarisation modes, so twisting the cavity produces no energy modulation
+    that could couple to the mechanical twist, and no optomechanical interaction Hamiltonian
+    for torsion can be constructed.
   span: s:019
-- approach: Bridging the frequency and mode-volume mismatch between light and mechanical oscillation via
-    photon flux alone
+- approach: Bridging the frequency and mode-volume mismatch between light and mechanical
+    oscillation via photon flux alone
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The momentum per photon is extremely small (~10⁻²⁷ kg·m/s for visible light) and the
-    mode volumes of light and mechanical oscillation are quite different, requiring large photon flux
-    to drive macroscopic objects, which does not address the fundamental absence of a torsional coupling
-    channel.
+  why_it_failed: The momentum per photon is extremely small (~10⁻²⁷ kg·m/s for visible
+    light) and the mode volumes of light and mechanical oscillation are quite different,
+    requiring large photon flux to drive macroscopic objects, which does not address
+    the fundamental absence of a torsional coupling channel.
   span: s:003
 operator_interface:
   requires:
-  - A medium with broken rotational symmetry (anisotropic permittivity tensor with distinct principal
-    values)
+  - A medium with broken rotational symmetry (anisotropic permittivity tensor with
+    distinct principal values)
   - A mechanical degree of freedom whose motion modulates the anisotropy axis orientation
-  - Two optical modes that are degenerate in the symmetric limit and split under the anisotropy
-  - Weak perturbation regime where the symmetry-breaking parameter is small relative to the mode splitting
+  - Two optical modes that are degenerate in the symmetric limit and split under the
+    anisotropy
+  - Weak perturbation regime where the symmetry-breaking parameter is small relative
+    to the mode splitting
   produces:
-  - A bilinear coupling Hamiltonian between the mechanical oscillator and a composite optical angular-momentum
-    operator
-  - Resonant energy transfer between mechanical rotation and optical mode populations at matched frequencies
-  - A tunable optomechanical coupling strength controlled by the magnitude of the anisotropy
+  - A bilinear coupling Hamiltonian between the mechanical oscillator and a composite
+    optical angular-momentum operator
+  - Resonant energy transfer between mechanical rotation and optical mode populations
+    at matched frequencies
+  - A tunable optomechanical coupling strength controlled by the magnitude of the
+    anisotropy
   conflicts_with:
-  - Isotropic media where the permittivity tensor has no off-diagonal splitting (coupling vanishes identically)
-  - Strong-twist regime where the perturbative expansion in the twist angle breaks down
-  - Systems where the mechanical mode is anharmonic or driven far from the linear restoring regime
+  - Isotropic media where the permittivity tensor has no off-diagonal splitting (coupling
+    vanishes identically)
+  - Strong-twist regime where the perturbative expansion in the twist angle breaks
+    down
+  - Systems where the mechanical mode is anharmonic or driven far from the linear
+    restoring regime
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A spatially-varying rotation applied to an anisotropic medium''s constitutive tensor
-    converts a protected degeneracy between two modes into a position-dependent coupling that mediates
-    energy exchange between a slow mechanical coordinate and a fast internal degree of freedom.
+  abstract_form: 'A spatially-varying rotation applied to an anisotropic medium''s
+    constitutive tensor converts a protected degeneracy between two modes into a position-dependent
+    coupling that mediates energy exchange between a slow mechanical coordinate and
+    a fast internal degree of freedom.
 
     '
-  before_state: 'Two modes of a confined field are degenerate due to a rotational symmetry of the medium;
-    a slow mechanical coordinate exists but is decoupled from the field because twisting the medium produces
-    no energy modulation.
+  before_state: 'Two modes of a confined field are degenerate due to a rotational
+    symmetry of the medium; a slow mechanical coordinate exists but is decoupled from
+    the field because twisting the medium produces no energy modulation.
 
     '
-  obstacle: 'The rotational symmetry of the isotropic medium enforces mode degeneracy, so any rigid-body
-    rotation of the medium leaves the field energy invariant — there is no restoring or interaction torque
-    linking mechanical angular displacement to the field.
+  obstacle: 'The rotational symmetry of the isotropic medium enforces mode degeneracy,
+    so any rigid-body rotation of the medium leaves the field energy invariant — there
+    is no restoring or interaction torque linking mechanical angular displacement
+    to the field.
 
     '
-  transformation: 'Introduce a uniaxial anisotropy that splits the degenerate modes into two distinct
-    eigenmodes, then apply a spatially-linear twist so that the local orientation angle varies along the
-    propagation axis; the resulting position-dependent permittivity perturbation generates an interaction
-    term proportional to (twist angle) × (Schwinger angular momentum of the split modes).
+  transformation: 'Introduce a uniaxial anisotropy that splits the degenerate modes
+    into two distinct eigenmodes, then apply a spatially-linear twist so that the
+    local orientation angle varies along the propagation axis; the resulting position-dependent
+    permittivity perturbation generates an interaction term proportional to (twist
+    angle) × (Schwinger angular momentum of the split modes).
 
     '
-  invariant_exploited: 'The Schwinger boson representation of the two-mode Hilbert space as an SU(2) angular
-    momentum algebra: the pair of split modes maps onto J_+, J_-, J_z operators whose commutation relations
-    mirror those of mechanical angular momentum, enabling a direct bilinear coupling.
+  invariant_exploited: 'The Schwinger boson representation of the two-mode Hilbert
+    space as an SU(2) angular momentum algebra: the pair of split modes maps onto
+    J_+, J_-, J_z operators whose commutation relations mirror those of mechanical
+    angular momentum, enabling a direct bilinear coupling.
 
     '
-  cost_paid: 'Perturbative expansion in the twist angle (valid only for small θ₀); rotating-wave approximation
-    requiring the mechanical frequency to be far below the mode splitting; second-order treatment of the
-    interaction strength limiting validity to weak-coupling regime; harmonic approximation on the mechanical
-    restoring force.
+  cost_paid: 'Perturbative expansion in the twist angle (valid only for small θ₀);
+    rotating-wave approximation requiring the mechanical frequency to be far below
+    the mode splitting; second-order treatment of the interaction strength limiting
+    validity to weak-coupling regime; harmonic approximation on the mechanical restoring
+    force.
 
     '
   preconditions:
-  - The medium must possess a nonzero anisotropy (distinct principal permittivities) to break the protecting
-    symmetry
-  - The twist must vary monotonically along at least one spatial axis to produce a nontrivial perturbation
+  - The medium must possess a nonzero anisotropy (distinct principal permittivities)
+    to break the protecting symmetry
+  - The twist must vary monotonically along at least one spatial axis to produce a
+    nontrivial perturbation
   - The mechanical mode must be approximately harmonic (small-amplitude oscillation)
   - The optical modes must be resolvable (mode splitting larger than the linewidth)
   failure_modes:
-  - If the anisotropy is zero (isotropic medium), the coupling vanishes identically regardless of twist
-    amplitude
-  - For large twist angles the perturbative permittivity expansion breaks down and higher-order terms
-    dominate
-  - In the strong-coupling regime the second-order steady-state pumping formula becomes inaccurate
-  - If the mechanical mode is driven into the anharmonic regime the linear Hamiltonian no longer describes
-    the dynamics
-  - Environmental dissipation (e.g., gas friction) requires a multi-mode Lindblad treatment beyond the
-    single-mode Hamiltonian description
+  - If the anisotropy is zero (isotropic medium), the coupling vanishes identically
+    regardless of twist amplitude
+  - For large twist angles the perturbative permittivity expansion breaks down and
+    higher-order terms dominate
+  - In the strong-coupling regime the second-order steady-state pumping formula becomes
+    inaccurate
+  - If the mechanical mode is driven into the anharmonic regime the linear Hamiltonian
+    no longer describes the dynamics
+  - Environmental dissipation (e.g., gas friction) requires a multi-mode Lindblad
+    treatment beyond the single-mode Hamiltonian description
 sources:
 - id: ARXIV-1912.06772
   title: Twisting Optomechanical Cavity
@@ -184,6 +207,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

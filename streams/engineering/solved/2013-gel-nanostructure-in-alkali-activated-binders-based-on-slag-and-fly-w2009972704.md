@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2009972704
 kind: solved_problem
-title: Gel nanostructure in alkali-activated binders based on slag and fly ash, and effects of accelerated
-  carbonation
+title: Gel nanostructure in alkali-activated binders based on slag and fly ash, and
+  effects of accelerated carbonation
 year: 2013
 streams:
 - engineering
@@ -13,146 +13,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 21a14f7335dc8683e7327d8a2547a2b62ca68b405c70d786c348dcc72fb29b2b
-one_sentence_insight: Alkali-activated slag and fly ash carbonate through fundamentally different mechanisms—slag
-  gels decalcify while fly ash gels mainly precipitate alkali salts from pore solution.
-the_trick: By controlling CO₂ concentration (1.0, 3.0, 5.0 %), curing age (1 vs. 7 days), and crushing
-  specimens for rapid ingress, the authors simultaneously tracked crystalline carbonate polymorphs via
-  XRD and gel structural changes via solid-state ²⁹Si MAS NMR. This multi-technique approach revealed
-  that slag gels undergo C-S-H decalcification forming calcite, vaterite, aragonite, and huntite, while
-  fly ash gels resist decalcification and instead allow sodium salts (nahcolite, heptahydrate) to precipitate
-  from the pore solution with minimal gel change.
-counterfactual: Without distinguishing the decalcification mechanism in slag from the pore-solution precipitation
-  mechanism in fly ash, durability testing protocols would conflate two unrelated degradation pathways,
-  leading to misleading service-life predictions for blended cement systems. Mass-loss or depth-of-carbonation
-  metrics alone cannot reveal whether the binder gel itself is degrading or whether only pore-solution
+one_sentence_insight: Alkali-activated slag and fly ash carbonate through fundamentally
+  different mechanisms—slag gels decalcify while fly ash gels mainly precipitate alkali
+  salts from pore solution.
+the_trick: By controlling CO₂ concentration (1.0, 3.0, 5.0 %), curing age (1 vs. 7
+  days), and crushing specimens for rapid ingress, the authors simultaneously tracked
+  crystalline carbonate polymorphs via XRD and gel structural changes via solid-state
+  ²⁹Si MAS NMR. This multi-technique approach revealed that slag gels undergo C-S-H
+  decalcification forming calcite, vaterite, aragonite, and huntite, while fly ash
+  gels resist decalcification and instead allow sodium salts (nahcolite, heptahydrate)
+  to precipitate from the pore solution with minimal gel change.
+counterfactual: Without distinguishing the decalcification mechanism in slag from
+  the pore-solution precipitation mechanism in fly ash, durability testing protocols
+  would conflate two unrelated degradation pathways, leading to misleading service-life
+  predictions for blended cement systems. Mass-loss or depth-of-carbonation metrics
+  alone cannot reveal whether the binder gel itself is degrading or whether only pore-solution
   chemistry is changing.
 enabling_conditions:
-- Crushed specimens to −74 μm particle size ensuring rapid CO₂ ingress within 1–7 day test window
-- Controlled CO₂ concentrations (1.0, 3.0, 5.0 %) at ±0.2 % precision with 23±2 °C and 65±5 % RH
-- Combined XRD, solid-state ²⁹Si MAS NMR, and ESEM-EDX for simultaneous crystalline phase and gel structure
-  tracking
-- Na₂O dose of 4.0 g per 100 g solid precursor with water/binder ratio of 0.40 for reproducible paste
-  preparation
+- Crushed specimens to −74 μm particle size ensuring rapid CO₂ ingress within 1–7
+  day test window
+- Controlled CO₂ concentrations (1.0, 3.0, 5.0 %) at ±0.2 % precision with 23±2 °C
+  and 65±5 % RH
+- Combined XRD, solid-state ²⁹Si MAS NMR, and ESEM-EDX for simultaneous crystalline
+  phase and gel structure tracking
+- Na₂O dose of 4.0 g per 100 g solid precursor with water/binder ratio of 0.40 for
+  reproducible paste preparation
 problem_structure:
-  objects: Alkali-activated binder gels (C-S-H from slag, N-A-S-H from fly ash, C-A-S-H in blends), calcium
-    carbonate polymorphs (calcite, vaterite, aragonite), magnesium calcium carbonate (huntite), sodium
-    carbonate salts (natron, nahcolite, heptahydrate), and pore solution chemistry.
-  unknown: The mapping from CO₂ concentration, curing age, and binder type to (a) which crystalline carbonate/salt
-    phases form, (b) whether the gel structure decalcifies or remains intact, and (c) the sequential crystallisation
-    pathway governing polymorph selection.
-  constraints: Ostwald step rule governs polymorph crystallisation order (metastable phases form first).
-    CO₂ ingress is reaction-limited in crushed specimens but diffusion-limited in bulk. Sodium salt precipitation
-    depends on pore solution saturation and RH-driven drying fronts. Fly ash N-A-S-H gels are highly polymerised
-    and resist decalcification unlike slag C-S-H gels.
-  objective: Identify and separate the two distinct carbonation mechanisms (gel decalcification vs. pore-solution
-    salt precipitation) and map the conditions under which each carbonate polymorph and sodium salt crystallises.
-  regime: Accelerated carbonation regime with crushed specimens (−74 μm) at 1–7 day exposure, CO₂ concentrations
-    1–5 %, moderate humidity (65±5 % RH), room temperature (23±2 °C)—a reaction-limited regime far from
-    diffusion-limited service conditions.
-  invariants: Total calcium content in slag-derived gels is conserved but redistributed between unreacted
-    C-S-H and CaCO₃ polymorphs. Sodium content in pore solution is conserved but partitioned between dissolved
-    alkali and precipitated sodium carbonate salts. The binder type (slag vs. fly ash vs. blend) determines
-    which gel phases are present and thus which mechanism dominates.
+  objects: Alkali-activated binder gels (C-S-H from slag, N-A-S-H from fly ash, C-A-S-H
+    in blends), calcium carbonate polymorphs (calcite, vaterite, aragonite), magnesium
+    calcium carbonate (huntite), sodium carbonate salts (natron, nahcolite, heptahydrate),
+    and pore solution chemistry.
+  unknown: The mapping from CO₂ concentration, curing age, and binder type to (a)
+    which crystalline carbonate/salt phases form, (b) whether the gel structure decalcifies
+    or remains intact, and (c) the sequential crystallisation pathway governing polymorph
+    selection.
+  constraints: Ostwald step rule governs polymorph crystallisation order (metastable
+    phases form first). CO₂ ingress is reaction-limited in crushed specimens but diffusion-limited
+    in bulk. Sodium salt precipitation depends on pore solution saturation and RH-driven
+    drying fronts. Fly ash N-A-S-H gels are highly polymerised and resist decalcification
+    unlike slag C-S-H gels.
+  objective: Identify and separate the two distinct carbonation mechanisms (gel decalcification
+    vs. pore-solution salt precipitation) and map the conditions under which each
+    carbonate polymorph and sodium salt crystallises.
+  regime: Accelerated carbonation regime with crushed specimens (−74 μm) at 1–7 day
+    exposure, CO₂ concentrations 1–5 %, moderate humidity (65±5 % RH), room temperature
+    (23±2 °C)—a reaction-limited regime far from diffusion-limited service conditions.
+  invariants: Total calcium content in slag-derived gels is conserved but redistributed
+    between unreacted C-S-H and CaCO₃ polymorphs. Sodium content in pore solution
+    is conserved but partitioned between dissolved alkali and precipitated sodium
+    carbonate salts. The binder type (slag vs. fly ash vs. blend) determines which
+    gel phases are present and thus which mechanism dominates.
 failed_attempts:
-- approach: Assuming carbonation behaves like Portland cement systems where calcium silicate hydrate decalcifies
-    uniformly
+- approach: Assuming carbonation behaves like Portland cement systems where calcium
+    silicate hydrate decalcifies uniformly
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Researchers assumed alkali-activated fly ash gels would decalcify like Portland cement
-    C-S-H, but fly ash gels are highly polymerised N-A-S-H and resist decalcification, instead allowing
-    alkali salts to precipitate from the pore solution—meaning mass-loss or depth metrics alone could
-    not distinguish gel degradation from pore-solution chemistry changes.
+  why_it_failed: Researchers assumed alkali-activated fly ash gels would decalcify
+    like Portland cement C-S-H, but fly ash gels are highly polymerised N-A-S-H and
+    resist decalcification, instead allowing alkali salts to precipitate from the
+    pore solution—meaning mass-loss or depth metrics alone could not distinguish gel
+    degradation from pore-solution chemistry changes.
   span: s:003
 - approach: Using unstandardised accelerated carbonation test protocols across studies
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Accelerated carbonation tests for alkali-activated materials had no validated standard,
-    so studies used wildly different CO₂ concentrations, humidity levels, and curing times, making results
-    across studies incomparable and preventing identification of the true carbonation mechanism.
+  why_it_failed: Accelerated carbonation tests for alkali-activated materials had
+    no validated standard, so studies used wildly different CO₂ concentrations, humidity
+    levels, and curing times, making results across studies incomparable and preventing
+    identification of the true carbonation mechanism.
   span: s:004
-- approach: Relying solely on mass-loss or carbonation depth metrics without gel-level structural tracking
+- approach: Relying solely on mass-loss or carbonation depth metrics without gel-level
+    structural tracking
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without solid-state NMR and XRD tracking of gel structure alongside carbonate phase identification,
-    the field could not separate gel decalcification from salt precipitation, leaving durability models
-    built on the wrong physics since the two mechanisms produce similar macroscopic signals but represent
-    fundamentally different degradation pathways.
+  why_it_failed: Without solid-state NMR and XRD tracking of gel structure alongside
+    carbonate phase identification, the field could not separate gel decalcification
+    from salt precipitation, leaving durability models built on the wrong physics
+    since the two mechanisms produce similar macroscopic signals but represent fundamentally
+    different degradation pathways.
   span: s:010
 operator_interface:
   requires:
-  - A multi-phase system whose degradation mechanism is ambiguous (could be bulk-structure decay or surface/solution-phase
-    deposition)
+  - A multi-phase system whose degradation mechanism is ambiguous (could be bulk-structure
+    decay or surface/solution-phase deposition)
   - Ability to independently vary a driving-force concentration and a time-scale parameter
-  - At least two orthogonal characterization modalities sensitive to different phases (crystalline vs.
-    amorphous)
+  - At least two orthogonal characterization modalities sensitive to different phases
+    (crystalline vs. amorphous)
   - Specimen geometry that makes ingress rate experimentally tunable
   produces:
-  - Mechanism-class assignment (bulk-decay vs. solution-precipitation) per phase in a multiphase system
-  - Polymorph-specific phase map as a function of driving-force concentration and exposure time
+  - Mechanism-class assignment (bulk-decay vs. solution-precipitation) per phase in
+    a multiphase system
+  - Polymorph-specific phase map as a function of driving-force concentration and
+    exposure time
   - Kinetic stabilisation boundaries for metastable intermediate phases
   conflicts_with:
-  - Systems where all phases share the same degradation mechanism (no discriminating signal)
-  - Geometries where ingress is strictly diffusion-limited (sharp-interface assumption invalid)
-  - Driving-force concentrations too low to produce measurable phase transitions within the observation
-    window
+  - Systems where all phases share the same degradation mechanism (no discriminating
+    signal)
+  - Geometries where ingress is strictly diffusion-limited (sharp-interface assumption
+    invalid)
+  - Driving-force concentrations too low to produce measurable phase transitions within
+    the observation window
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a multiphase system''s response to an external driving force by independently
-    varying the driving-force magnitude and time-scale, then apply orthogonal characterization probes
-    to assign distinct mechanistic pathways to each phase, revealing that phases assumed to share a mechanism
-    actually follow different multiscale transformation rules.
+  abstract_form: 'Decompose a multiphase system''s response to an external driving
+    force by independently varying the driving-force magnitude and time-scale, then
+    apply orthogonal characterization probes to assign distinct mechanistic pathways
+    to each phase, revealing that phases assumed to share a mechanism actually follow
+    different multiscale transformation rules.
 
     '
-  before_state: 'A multiphase system exposed to an external agent, where all phases are assumed to degrade
-    or transform via a single uniform mechanism inherited from a simpler reference system.
+  before_state: 'A multiphase system exposed to an external agent, where all phases
+    are assumed to degrade or transform via a single uniform mechanism inherited from
+    a simpler reference system.
 
     '
-  obstacle: 'Bulk metrics (mass loss, penetration depth) conflate fundamentally different degradation
-    mechanisms across phases, making it impossible to determine whether the structural backbone is decaying
-    or only the interstitial/solution chemistry is changing.
+  obstacle: 'Bulk metrics (mass loss, penetration depth) conflate fundamentally different
+    degradation mechanisms across phases, making it impossible to determine whether
+    the structural backbone is decaying or only the interstitial/solution chemistry
+    is changing.
 
     '
-  transformation: '(1) Crush the system to a controlled particle size to decouple ingress rate from intrinsic
-    reaction kinetics; (2) sweep the driving-force concentration across a range spanning the transition
-    from one precipitation regime to another; (3) apply two or more orthogonal probes sensitive to different
-    structural classes (crystalline vs. amorphous); (4) map each phase''s response independently, assigning
+  transformation: '(1) Crush the system to a controlled particle size to decouple
+    ingress rate from intrinsic reaction kinetics; (2) sweep the driving-force concentration
+    across a range spanning the transition from one precipitation regime to another;
+    (3) apply two or more orthogonal probes sensitive to different structural classes
+    (crystalline vs. amorphous); (4) map each phase''s response independently, assigning
     a distinct mechanism class per phase based on which probe detects change.
 
     '
-  invariant_exploited: 'Different phases in a multiphase system respond to the same external driving force
-    through different thermodynamic and kinetic pathways (e.g., Ostwald step-rule sequential crystallisation
-    for one phase, direct salt precipitation for another), so orthogonal probes can discriminate mechanisms
-    that bulk metrics collapse into a single signal.
+  invariant_exploited: 'Different phases in a multiphase system respond to the same
+    external driving force through different thermodynamic and kinetic pathways (e.g.,
+    Ostwald step-rule sequential crystallisation for one phase, direct salt precipitation
+    for another), so orthogonal probes can discriminate mechanisms that bulk metrics
+    collapse into a single signal.
 
     '
-  cost_paid: 'Crushing destroys the original microstructure and macroscopic geometry, so the measured
-    ingress kinetics reflect a reaction-limited regime (infinite Thiele modulus) rather than the diffusion-limited
-    regime of the intact system; results cannot be directly extrapolated to full-scale geometries without
-    re-scaling the ingress-front model.
+  cost_paid: 'Crushing destroys the original microstructure and macroscopic geometry,
+    so the measured ingress kinetics reflect a reaction-limited regime (infinite Thiele
+    modulus) rather than the diffusion-limited regime of the intact system; results
+    cannot be directly extrapolated to full-scale geometries without re-scaling the
+    ingress-front model.
 
     '
   preconditions:
-  - System must contain at least two phases with distinguishable structural signatures (one crystalline,
-    one amorphous or differently crystalline)
-  - Driving-force concentration must be independently and precisely controllable across a range that spans
-    at least one regime transition
-  - At least two orthogonal characterization techniques must be available, each sensitive to a different
-    structural class
-  - Observation time window must be long enough for phase transitions to occur but short enough to capture
-    metastable intermediates
+  - System must contain at least two phases with distinguishable structural signatures
+    (one crystalline, one amorphous or differently crystalline)
+  - Driving-force concentration must be independently and precisely controllable across
+    a range that spans at least one regime transition
+  - At least two orthogonal characterization techniques must be available, each sensitive
+    to a different structural class
+  - Observation time window must be long enough for phase transitions to occur but
+    short enough to capture metastable intermediates
   failure_modes:
-  - If all phases share the same degradation mechanism, orthogonal probes yield redundant information
-    and the decomposition adds no discriminating power
-  - If the specimen geometry enforces strict diffusion limitation, the sharp-interface assumption breaks
-    and kinetic regime boundaries shift unpredictably
-  - If the driving-force range is too narrow, regime transitions are not spanned and the polymorph map
-    remains incomplete
-  - Metastable phases stabilised only under specific drying or concentration gradients may not appear
-    outside those narrow conditions, giving false negatives for phase identification
+  - If all phases share the same degradation mechanism, orthogonal probes yield redundant
+    information and the decomposition adds no discriminating power
+  - If the specimen geometry enforces strict diffusion limitation, the sharp-interface
+    assumption breaks and kinetic regime boundaries shift unpredictably
+  - If the driving-force range is too narrow, regime transitions are not spanned and
+    the polymorph map remains incomplete
+  - Metastable phases stabilised only under specific drying or concentration gradients
+    may not appear outside those narrow conditions, giving false negatives for phase
+    identification
 sources:
 - id: W2009972704
-  title: Gel nanostructure in alkali-activated binders based on slag and fly ash, and effects of accelerated
-    carbonation
+  title: Gel nanostructure in alkali-activated binders based on slag and fly ash,
+    and effects of accelerated carbonation
   url: https://doi.org/10.1016/j.cemconres.2013.06.007
 solves:
 - P-gel-nanostructure-in-alkali-activated-binders-based-on-s
@@ -195,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

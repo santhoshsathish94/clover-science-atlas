@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-5826932
 kind: solved_problem
-title: The influence of the molecular packing on the room temperature phosphorescence of purely organic
-  luminogens
+title: The influence of the molecular packing on the room temperature phosphorescence
+  of purely organic luminogens
 year: 2018
 streams:
 - materials
@@ -13,155 +13,175 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 2df4a4f6381a5af2c10c870a2782fba91cc21722f5bb9ac255e20af30c976694
-one_sentence_insight: Electron-withdrawing substituents on aromatic luminogens relieve π–π repulsion,
-  enabling tight intermolecular stacking that stabilizes the triplet state and produces persistent room
-  temperature phosphorescence without noble metals.
-the_trick: Replace electron-donating groups (–OCH₃, –CH₃) on the 10-phenyl ring of a phenothiazine-5,5-dioxide
-  core with electron-withdrawing groups (–Br, –Cl, –F) to decrease π-electron density on the aromatic
-  rings, thereby relieving inter-ring electrostatic repulsion and allowing close face-to-face π–π stacking
-  at centroid–centroid distances of 3.677–3.773 Å. This tight stacking splits the HOMO and LUMO into stabilized
-  and destabilized pairs, yielding a net stabilization of two electrons that lowers the T₁* energy by
-  0.087–0.119 eV, which simultaneously suppresses both radiative and non-radiative decay from the triplet
-  state and extends RTP lifetimes up to 410 ms.
-counterfactual: Without electron-withdrawing substituents, electron-donating groups create dense π-electron
-  clouds that repel adjacent rings, forcing centroid–centroid distances above 4.25 Å and collapsing the
-  triplet-state stabilization to only 0.028–0.057 eV. The result is an RTP lifetime as short as 88 ms—barely
-  distinguishable from ordinary fluorescence and useless for persistent imaging applications.
+one_sentence_insight: Electron-withdrawing substituents on aromatic luminogens relieve
+  π–π repulsion, enabling tight intermolecular stacking that stabilizes the triplet
+  state and produces persistent room temperature phosphorescence without noble metals.
+the_trick: Replace electron-donating groups (–OCH₃, –CH₃) on the 10-phenyl ring of
+  a phenothiazine-5,5-dioxide core with electron-withdrawing groups (–Br, –Cl, –F)
+  to decrease π-electron density on the aromatic rings, thereby relieving inter-ring
+  electrostatic repulsion and allowing close face-to-face π–π stacking at centroid–centroid
+  distances of 3.677–3.773 Å. This tight stacking splits the HOMO and LUMO into stabilized
+  and destabilized pairs, yielding a net stabilization of two electrons that lowers
+  the T₁* energy by 0.087–0.119 eV, which simultaneously suppresses both radiative
+  and non-radiative decay from the triplet state and extends RTP lifetimes up to 410
+  ms.
+counterfactual: Without electron-withdrawing substituents, electron-donating groups
+  create dense π-electron clouds that repel adjacent rings, forcing centroid–centroid
+  distances above 4.25 Å and collapsing the triplet-state stabilization to only 0.028–0.057
+  eV. The result is an RTP lifetime as short as 88 ms—barely distinguishable from
+  ordinary fluorescence and useless for persistent imaging applications.
 enabling_conditions:
-- Phenothiazine-5,5-dioxide core providing n–π* transitions for efficient intersystem crossing from S₁
-  to T₁
-- Substituent electron-withdrawing strength sufficient to reduce inter-ring π-electron repulsion below
-  the threshold for close stacking (centroid–centroid ≤ ~3.8 Å)
-- Crystalline solid-state order enabling regular face-to-face π–π stacking geometry (single crystals or
-  ordered domains)
-- Synergistic auxiliary interactions (C–H···π, C–H···O, C–H···F) further locking the packing and suppressing
-  non-radiative decay
+- Phenothiazine-5,5-dioxide core providing n–π* transitions for efficient intersystem
+  crossing from S₁ to T₁
+- Substituent electron-withdrawing strength sufficient to reduce inter-ring π-electron
+  repulsion below the threshold for close stacking (centroid–centroid ≤ ~3.8 Å)
+- Crystalline solid-state order enabling regular face-to-face π–π stacking geometry
+  (single crystals or ordered domains)
+- Synergistic auxiliary interactions (C–H···π, C–H···O, C–H···F) further locking the
+  packing and suppressing non-radiative decay
 problem_structure:
-  objects: Purely organic luminogen molecules with a phenothiazine-5,5-dioxide core bearing a tunable
-    substituent on the 10-phenyl ring, crystallized into ordered solid-state assemblies with defined intermolecular
-    π–π stacking geometry.
-  unknown: The mapping from substituent electronic character (electron-donating vs. withdrawing) through
-    solid-state packing geometry (centroid–centroid distance, auxiliary interactions) to persistent RTP
-    lifetime (k_P and k_TS decay rates from T₁ to S₀).
-  constraints: All compounds share the same molecular core and therefore nearly identical UV–visible absorption
-    and solution-phase triplet lifetimes (222–268 ms), isolating solid-state packing as the sole controlling
-    variable. The system operates at room temperature in the crystalline phase, where molecular motion
-    is partially active and non-radiative decay channels remain open.
-  objective: Maximize persistent RTP lifetime in single-component organic crystals by identifying and
-    controlling the molecular-to-packing design rule that governs triplet-state stabilization.
-  regime: Room-temperature crystalline solid state; dilute enough to avoid concentration-quenching but
-    ordered enough for defined π–π stacking; purely organic (no noble metals).
-  invariants: Molecular core structure (phenothiazine-5,5-dioxide) is constant across all derivatives;
-    solution-phase phosphorescence lifetimes are nearly identical (222–268 ms), confirming that intrinsic
-    molecular electronics are invariant and only packing modulates RTP.
+  objects: Purely organic luminogen molecules with a phenothiazine-5,5-dioxide core
+    bearing a tunable substituent on the 10-phenyl ring, crystallized into ordered
+    solid-state assemblies with defined intermolecular π–π stacking geometry.
+  unknown: The mapping from substituent electronic character (electron-donating vs.
+    withdrawing) through solid-state packing geometry (centroid–centroid distance,
+    auxiliary interactions) to persistent RTP lifetime (k_P and k_TS decay rates from
+    T₁ to S₀).
+  constraints: All compounds share the same molecular core and therefore nearly identical
+    UV–visible absorption and solution-phase triplet lifetimes (222–268 ms), isolating
+    solid-state packing as the sole controlling variable. The system operates at room
+    temperature in the crystalline phase, where molecular motion is partially active
+    and non-radiative decay channels remain open.
+  objective: Maximize persistent RTP lifetime in single-component organic crystals
+    by identifying and controlling the molecular-to-packing design rule that governs
+    triplet-state stabilization.
+  regime: Room-temperature crystalline solid state; dilute enough to avoid concentration-quenching
+    but ordered enough for defined π–π stacking; purely organic (no noble metals).
+  invariants: Molecular core structure (phenothiazine-5,5-dioxide) is constant across
+    all derivatives; solution-phase phosphorescence lifetimes are nearly identical
+    (222–268 ms), confirming that intrinsic molecular electronics are invariant and
+    only packing modulates RTP.
 failed_attempts:
 - approach: H-aggregation model for triplet exciton stabilization
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: H-aggregation was proposed to stabilize triplet excitons, but it could not explain why
-    compounds with nearly identical molecular electronic structures exhibited wildly different RTP lifetimes,
-    because it did not account for the specific packing geometry controlled by substituent electronics.
+  why_it_failed: H-aggregation was proposed to stabilize triplet excitons, but it
+    could not explain why compounds with nearly identical molecular electronic structures
+    exhibited wildly different RTP lifetimes, because it did not account for the specific
+    packing geometry controlled by substituent electronics.
   span: s:005
 - approach: Crystallization-induced phosphorescence to inhibit non-radiative decay
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Crystallization-induced phosphorescence was invoked to explain RTP by citing rigidification
-    of the matrix, but this mechanism lacked a predictive framework linking specific molecular features
-    to specific packing modes, leaving researchers unable to rationally design new RTP materials.
+  why_it_failed: Crystallization-induced phosphorescence was invoked to explain RTP
+    by citing rigidification of the matrix, but this mechanism lacked a predictive
+    framework linking specific molecular features to specific packing modes, leaving
+    researchers unable to rationally design new RTP materials.
   span: s:005
 - approach: Intermolecular electronic coupling as a general RTP mechanism
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Intermolecular electronic coupling was proposed but could not be systematically controlled
-    or predicted from molecular structure alone, because the critical variable—substituent-controlled
-    π–π stacking distance—was not identified as the governing parameter.
+  why_it_failed: Intermolecular electronic coupling was proposed but could not be
+    systematically controlled or predicted from molecular structure alone, because
+    the critical variable—substituent-controlled π–π stacking distance—was not identified
+    as the governing parameter.
   span: s:005
 - approach: Noble-metal phosphors or host–guest doping strategies
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Reliance on noble metals or complex host–guest doping with careful concentration control
-    could not be translated into a rational, predictive design recipe for purely organic single-component
-    RTP crystals, and these approaches carried costs of toxicity, instability, and complexity.
+  why_it_failed: Reliance on noble metals or complex host–guest doping with careful
+    concentration control could not be translated into a rational, predictive design
+    recipe for purely organic single-component RTP crystals, and these approaches
+    carried costs of toxicity, instability, and complexity.
   span: s:004
 operator_interface:
   requires:
-  - A molecular system with accessible aromatic π-systems whose inter-ring electron density can be tuned
-    by substituent electronics
-  - A crystallizable or ordered-aggregable solid-state matrix permitting controlled face-to-face proximity
-    (centroid–centroid distance tunable into the 3.5–4.0 Å window)
-  - A chromophore core with n–π* character enabling efficient intersystem crossing to populate the triplet
-    manifold
+  - A molecular system with accessible aromatic π-systems whose inter-ring electron
+    density can be tuned by substituent electronics
+  - A crystallizable or ordered-aggregable solid-state matrix permitting controlled
+    face-to-face proximity (centroid–centroid distance tunable into the 3.5–4.0 Å
+    window)
+  - A chromophore core with n–π* character enabling efficient intersystem crossing
+    to populate the triplet manifold
   produces:
-  - A persistent triplet excited state (T₁*) stabilized by net two-electron orbital-splitting energy lowering,
-    yielding macroscopically observable long-lived emission at ambient temperature
-  - A predictive substituent-to-lifetime mapping (electron-withdrawing → closer stacking → longer lifetime)
-    transferable across the molecular series
+  - A persistent triplet excited state (T₁*) stabilized by net two-electron orbital-splitting
+    energy lowering, yielding macroscopically observable long-lived emission at ambient
+    temperature
+  - A predictive substituent-to-lifetime mapping (electron-withdrawing → closer stacking
+    → longer lifetime) transferable across the molecular series
   conflicts_with:
-  - Disordered or amorphous solid-state packing that prevents controlled π–π proximity (e.g., powders,
-    rapidly quenched glasses)
-  - Substituents so strongly electron-withdrawing (e.g., –CF₃) that ground-state packing geometry shifts
-    outside the optimal stacking window without external stimulus
-  - Systems where competing non-radiative decay channels (e.g., low-frequency vibrations, oxygen quenching)
-    dominate over the π–π stabilization energy
+  - Disordered or amorphous solid-state packing that prevents controlled π–π proximity
+    (e.g., powders, rapidly quenched glasses)
+  - Substituents so strongly electron-withdrawing (e.g., –CF₃) that ground-state packing
+    geometry shifts outside the optimal stacking window without external stimulus
+  - Systems where competing non-radiative decay channels (e.g., low-frequency vibrations,
+    oxygen quenching) dominate over the π–π stabilization energy
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Systematically perturb a molecular-level control parameter (substituent electron density)
-    to modulate inter-unit packing geometry, thereby tuning the energy landscape of a collective excited
-    state through controlled orbital splitting in a stacked ensemble.
+  abstract_form: 'Systematically perturb a molecular-level control parameter (substituent
+    electron density) to modulate inter-unit packing geometry, thereby tuning the
+    energy landscape of a collective excited state through controlled orbital splitting
+    in a stacked ensemble.
 
     '
-  before_state: 'A set of molecular units with tunable peripheral substituents that can adopt either loose
-    (repulsive, centroid–centroid > 4.0 Å) or tight (attractive, centroid–centroid < 3.8 Å) face-to-face
-    packing; the excited-state energy manifold is unsplit and short-lived because inter-unit electronic
-    coupling is negligible.
+  before_state: 'A set of molecular units with tunable peripheral substituents that
+    can adopt either loose (repulsive, centroid–centroid > 4.0 Å) or tight (attractive,
+    centroid–centroid < 3.8 Å) face-to-face packing; the excited-state energy manifold
+    is unsplit and short-lived because inter-unit electronic coupling is negligible.
 
     '
-  obstacle: 'The target long-lived excited state requires strong inter-unit electronic coupling (orbital
-    splitting), but the same π-electron density that enables coupling also generates inter-ring electrostatic
-    repulsion that prevents close approach—creating a self-defeating barrier to the desired packing geometry.
+  obstacle: 'The target long-lived excited state requires strong inter-unit electronic
+    coupling (orbital splitting), but the same π-electron density that enables coupling
+    also generates inter-ring electrostatic repulsion that prevents close approach—creating
+    a self-defeating barrier to the desired packing geometry.
 
     '
-  transformation: 'Apply a systematic electronic perturbation (substituent electron-withdrawing strength)
-    that reduces π-electron density on the interacting surfaces, relieving the electrostatic repulsion
-    barrier and permitting close face-to-face approach. In the resulting tight stack, the degenerate frontier
-    orbitals of adjacent units split into bonding/antibonding pairs; the triplet electron configuration
-    (3 stabilized, 1 destabilized) yields a net two-electron energy lowering that simultaneously suppresses
-    radiative and non-radiative decay from the excited state.
+  transformation: 'Apply a systematic electronic perturbation (substituent electron-withdrawing
+    strength) that reduces π-electron density on the interacting surfaces, relieving
+    the electrostatic repulsion barrier and permitting close face-to-face approach.
+    In the resulting tight stack, the degenerate frontier orbitals of adjacent units
+    split into bonding/antibonding pairs; the triplet electron configuration (3 stabilized,
+    1 destabilized) yields a net two-electron energy lowering that simultaneously
+    suppresses radiative and non-radiative decay from the excited state.
 
     '
-  invariant_exploited: 'The net stabilization of a triplet manifold under pairwise orbital splitting:
-    when two identical π-systems interact, each frontier orbital splits into ±δ pairs, and the 3-electron-down
-    / 1-electron-up occupancy of the triplet state gives a net 2δ stabilization—a direct consequence of
-    the orbital degeneracy lifting and the Pauli-constrained electron redistribution in the multiplet.
+  invariant_exploited: 'The net stabilization of a triplet manifold under pairwise
+    orbital splitting: when two identical π-systems interact, each frontier orbital
+    splits into ±δ pairs, and the 3-electron-down / 1-electron-up occupancy of the
+    triplet state gives a net 2δ stabilization—a direct consequence of the orbital
+    degeneracy lifting and the Pauli-constrained electron redistribution in the multiplet.
 
     '
-  cost_paid: 'Requires single-crystal growth or controlled crystallization to achieve ordered packing;
-    the substituent must be chosen within a narrow electronic window (moderate electron-withdrawing strength)
-    to avoid overshooting into geometries where steric bulk or excessive electron deficiency disrupts
-    the stack; synergistic secondary interactions (C–H···π, C–H···O) must also be present for optimal
-    performance, adding a multi-parameter design constraint.
+  cost_paid: 'Requires single-crystal growth or controlled crystallization to achieve
+    ordered packing; the substituent must be chosen within a narrow electronic window
+    (moderate electron-withdrawing strength) to avoid overshooting into geometries
+    where steric bulk or excessive electron deficiency disrupts the stack; synergistic
+    secondary interactions (C–H···π, C–H···O) must also be present for optimal performance,
+    adding a multi-parameter design constraint.
 
     '
   preconditions:
-  - The molecular core must possess aromatic π-systems with frontier orbitals amenable to inter-unit splitting
-  - The core must support efficient intersystem crossing (e.g., via n–π* character) to populate the triplet
-    manifold
-  - The solid-state environment must permit molecular diffusion or rearrangement to reach the thermodynamically
-    favored tight-packing geometry
+  - The molecular core must possess aromatic π-systems with frontier orbitals amenable
+    to inter-unit splitting
+  - The core must support efficient intersystem crossing (e.g., via n–π* character)
+    to populate the triplet manifold
+  - The solid-state environment must permit molecular diffusion or rearrangement to
+    reach the thermodynamically favored tight-packing geometry
   failure_modes:
-  - Amorphous or powder-phase disorder prevents ordered π–π stacking, collapsing the orbital-splitting
-    stabilization to near-zero
-  - Substituents that are too electron-donating maintain repulsive inter-ring distances (>4.2 Å), leaving
-    the triplet state unstabilized and lifetimes short
-  - Substituents that are too electron-withdrawing (e.g., –CF₃) can paradoxically widen centroid–centroid
-    distances due to steric or electronic mismatch, requiring external stimulus (e.g., UV-induced rearrangement)
-    to activate the desired packing
-  - The static substituent model cannot predict stimulus-responsive packing transitions (e.g., photo-induced
-    rearrangement), representing a boundary of the purely ground-state electrostatic design rule
+  - Amorphous or powder-phase disorder prevents ordered π–π stacking, collapsing the
+    orbital-splitting stabilization to near-zero
+  - Substituents that are too electron-donating maintain repulsive inter-ring distances
+    (>4.2 Å), leaving the triplet state unstabilized and lifetimes short
+  - Substituents that are too electron-withdrawing (e.g., –CF₃) can paradoxically
+    widen centroid–centroid distances due to steric or electronic mismatch, requiring
+    external stimulus (e.g., UV-induced rearrangement) to activate the desired packing
+  - The static substituent model cannot predict stimulus-responsive packing transitions
+    (e.g., photo-induced rearrangement), representing a boundary of the purely ground-state
+    electrostatic design rule
 sources:
 - id: PMC-5826932
-  title: The influence of the molecular packing on the room temperature phosphorescence of purely organic
-    luminogens
+  title: The influence of the molecular packing on the room temperature phosphorescence
+    of purely organic luminogens
   url: https://doi.org/10.1038/s41467-018-03236-6
 solves:
 - P-the-influence-of-the-molecular-packing-on-the-room-tempe
@@ -204,6 +224,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

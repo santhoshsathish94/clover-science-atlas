@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-6315036
 kind: solved_problem
-title: Double-slit photoelectron interference in strong-field ionization of the neon dimer
+title: Double-slit photoelectron interference in strong-field ionization of the neon
+  dimer
 year: 2019
 streams:
 - physics
@@ -12,162 +13,184 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e6c725c3e69b31456530edcf28eb855f9c2f20114faf09fa107aeafe4a8fc1d2
-one_sentence_insight: Two-center photoelectron interference survives strong-field tunneling ionization
-  of the neon dimer, and postselecting the dissociation channel switches between gerade and ungerade fringe
-  patterns.
-the_trick: Coincident detection of fragment ions via COLTRIMS reveals the molecular axis orientation for
-  every ionization event, allowing projection of the photoelectron momentum onto the bond axis. The kinetic
-  energy release of the fragments separates gerade from ungerade dissociation channels, so gating on KER
-  isolates events from a single orbital symmetry and preserves a definite phase offset Δϕ, yielding clean
+one_sentence_insight: Two-center photoelectron interference survives strong-field
+  tunneling ionization of the neon dimer, and postselecting the dissociation channel
+  switches between gerade and ungerade fringe patterns.
+the_trick: Coincident detection of fragment ions via COLTRIMS reveals the molecular
+  axis orientation for every ionization event, allowing projection of the photoelectron
+  momentum onto the bond axis. The kinetic energy release of the fragments separates
+  gerade from ungerade dissociation channels, so gating on KER isolates events from
+  a single orbital symmetry and preserves a definite phase offset Δϕ, yielding clean
   interference fringes instead of washed-out averages.
-counterfactual: Without coincidence ion detection, randomly oriented gas-phase molecules would average
-  the molecular-frame interference to a featureless lab-frame distribution. Mixing both dissociation channels
-  would superimpose fringes (Δϕ = 0) with anti-fringes (Δϕ = π), converting the pattern into a flat background
-  and destroying the signal entirely.
+counterfactual: Without coincidence ion detection, randomly oriented gas-phase molecules
+  would average the molecular-frame interference to a featureless lab-frame distribution.
+  Mixing both dissociation channels would superimpose fringes (Δϕ = 0) with anti-fringes
+  (Δϕ = π), converting the pattern into a flat background and destroying the signal
+  entirely.
 enabling_conditions:
-- Neon dimer dissociates rapidly along the bond axis into Ne⁰ and Ne⁺, so the Ne⁺ recoil direction directly
-  encodes the molecular axis at the moment of ionization.
-- The two dissociation channels (gerade ~0.15 eV KER, ungerade ~1.3 eV KER) are energetically separated
-  enough to be gated by ion momentum magnitude.
-- COLTRIMS provides 3D momentum measurement of both electron and ion in coincidence, enabling molecular-frame
-  reconstruction.
-- Normalization by the monomer photoelectron spectrum removes intrinsic tunneling-ionization weighting,
-  exposing the interference modulation.
-- A cold molecular beam with matter-wave diffraction selection raises the Ne₂ fraction from ~2% to ~20%,
-  providing sufficient coincidence statistics.
+- Neon dimer dissociates rapidly along the bond axis into Ne⁰ and Ne⁺, so the Ne⁺
+  recoil direction directly encodes the molecular axis at the moment of ionization.
+- The two dissociation channels (gerade ~0.15 eV KER, ungerade ~1.3 eV KER) are energetically
+  separated enough to be gated by ion momentum magnitude.
+- COLTRIMS provides 3D momentum measurement of both electron and ion in coincidence,
+  enabling molecular-frame reconstruction.
+- Normalization by the monomer photoelectron spectrum removes intrinsic tunneling-ionization
+  weighting, exposing the interference modulation.
+- A cold molecular beam with matter-wave diffraction selection raises the Ne₂ fraction
+  from ~2% to ~20%, providing sufficient coincidence statistics.
 problem_structure:
-  objects: Photoelectron wavefunctions emitted coherently from two atomic centers of a homonuclear dimer,
-    each carrying a definite orbital symmetry (gerade or ungerade) and a phase factor e^(±ik·R/2) set
-    by the internuclear separation vector R.
-  unknown: The molecular-frame photoelectron momentum distribution P(k∥, k⊥) as a function of bond-axis
-    projection k∥, and the internuclear distance R encoded in the fringe spacing.
-  constraints: The electron is born at a tunnel exit displaced from the atomic centers, not at the nuclei
-    themselves. The Coulomb field of the parent ion deforms the electron phase front. For homonuclear
-    dimers, gerade and ungerade channels carry a relative phase offset of Δϕ = π, so mixing them cancels
-    the interference.
-  objective: Resolve and identify clean two-center interference fringes in the molecular-frame photoelectron
-    momentum distribution, separated by orbital symmetry, and extract the internuclear bond length from
-    fringe spacing.
-  regime: Strong-field tunneling ionization regime (Keldysh γ ≈ 0.4–0.72) for a weakly bound van der Waals
-    dimer (Ne₂) at ~60 K, with 40 fs, 780 nm laser pulses at intensities of 7.3×10¹⁴–1.2×10¹⁵ W cm⁻².
-  invariants: The total photoelectron flux (summed over both symmetry channels) is conserved. The fringe
-    spacing is inversely proportional to the internuclear distance R. The gerade channel always has a
-    constructive maximum at k∥ = 0; the ungerade channel always has a destructive minimum there.
+  objects: Photoelectron wavefunctions emitted coherently from two atomic centers
+    of a homonuclear dimer, each carrying a definite orbital symmetry (gerade or ungerade)
+    and a phase factor e^(±ik·R/2) set by the internuclear separation vector R.
+  unknown: The molecular-frame photoelectron momentum distribution P(k∥, k⊥) as a
+    function of bond-axis projection k∥, and the internuclear distance R encoded in
+    the fringe spacing.
+  constraints: The electron is born at a tunnel exit displaced from the atomic centers,
+    not at the nuclei themselves. The Coulomb field of the parent ion deforms the
+    electron phase front. For homonuclear dimers, gerade and ungerade channels carry
+    a relative phase offset of Δϕ = π, so mixing them cancels the interference.
+  objective: Resolve and identify clean two-center interference fringes in the molecular-frame
+    photoelectron momentum distribution, separated by orbital symmetry, and extract
+    the internuclear bond length from fringe spacing.
+  regime: Strong-field tunneling ionization regime (Keldysh γ ≈ 0.4–0.72) for a weakly
+    bound van der Waals dimer (Ne₂) at ~60 K, with 40 fs, 780 nm laser pulses at intensities
+    of 7.3×10¹⁴–1.2×10¹⁵ W cm⁻².
+  invariants: The total photoelectron flux (summed over both symmetry channels) is
+    conserved. The fringe spacing is inversely proportional to the internuclear distance
+    R. The gerade channel always has a constructive maximum at k∥ = 0; the ungerade
+    channel always has a destructive minimum there.
 failed_attempts:
-- approach: Direct extension of weak-field (single-photon) two-center interference to the strong-field
-    tunneling regime
+- approach: Direct extension of weak-field (single-photon) two-center interference
+    to the strong-field tunneling regime
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: In strong-field ionization the electron is born at a tunnel exit displaced from the atomic
-    centers by a distance comparable to the bond length, making the effective slit separation ambiguous,
-    and the Coulomb field of the parent ion causes massive deformation of the electron phase front, potentially
-    scrambling the two-center interference coherence.
+  why_it_failed: In strong-field ionization the electron is born at a tunnel exit
+    displaced from the atomic centers by a distance comparable to the bond length,
+    making the effective slit separation ambiguous, and the Coulomb field of the parent
+    ion causes massive deformation of the electron phase front, potentially scrambling
+    the two-center interference coherence.
   span: s:005
-- approach: Observing two-center interference in lab-frame photoelectron spectra of randomly oriented
-    gas-phase molecules
+- approach: Observing two-center interference in lab-frame photoelectron spectra of
+    randomly oriented gas-phase molecules
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Randomly oriented molecules in a gas-phase target average over all molecular axis directions,
-    washing out the molecular-frame interference fringes in the lab-frame momentum distribution, so the
-    two-center signal is unresolvable without coincidence reconstruction of the molecular axis.
+  why_it_failed: Randomly oriented molecules in a gas-phase target average over all
+    molecular axis directions, washing out the molecular-frame interference fringes
+    in the lab-frame momentum distribution, so the two-center signal is unresolvable
+    without coincidence reconstruction of the molecular axis.
   span: s:013
-- approach: Mixing both dissociation channels (gerade and ungerade) in a single measurement for homonuclear
-    dimers
+- approach: Mixing both dissociation channels (gerade and ungerade) in a single measurement
+    for homonuclear dimers
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Electrons from gerade and ungerade orbitals carry a relative phase difference of Δϕ =
-    π, which converts interference fringes into anti-fringes; mixing both channels superimposes constructive
-    and destructive patterns that cancel, destroying the interference signal entirely.
+  why_it_failed: Electrons from gerade and ungerade orbitals carry a relative phase
+    difference of Δϕ = π, which converts interference fringes into anti-fringes; mixing
+    both channels superimposes constructive and destructive patterns that cancel,
+    destroying the interference signal entirely.
   span: s:013
-- approach: Using only H₂ (or similar one-symmetry molecules) to avoid the gerade/ungerade mixing problem
+- approach: Using only H₂ (or similar one-symmetry molecules) to avoid the gerade/ungerade
+    mixing problem
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: H₂ has only one symmetry type, so it avoids the channel-mixing problem but cannot demonstrate
-    the symmetry-dependent switching between gerade and ungerade interference patterns, limiting the generality
-    of the two-center interference demonstration.
+  why_it_failed: H₂ has only one symmetry type, so it avoids the channel-mixing problem
+    but cannot demonstrate the symmetry-dependent switching between gerade and ungerade
+    interference patterns, limiting the generality of the two-center interference
+    demonstration.
   span: s:013
 operator_interface:
   requires:
-  - A two-center emitter whose bond axis can be reconstructed per-event from a coincident fragment measurement
-  - Two or more distinguishable dissociation channels separable by kinetic energy release, each mapping
-    to a definite orbital symmetry with a known relative phase Δϕ
-  - A single-center reference spectrum (monomer) to divide out the intrinsic emission envelope
-  - Coherent emission from both centers with a fixed phase relationship set by the bond vector R and orbital
-    parity
+  - A two-center emitter whose bond axis can be reconstructed per-event from a coincident
+    fragment measurement
+  - Two or more distinguishable dissociation channels separable by kinetic energy
+    release, each mapping to a definite orbital symmetry with a known relative phase
+    Δϕ
+  - A single-center reference spectrum (monomer) to divide out the intrinsic emission
+    envelope
+  - Coherent emission from both centers with a fixed phase relationship set by the
+    bond vector R and orbital parity
   produces:
-  - Molecular-frame photoelectron momentum distribution with resolved interference fringes whose spacing
-    encodes the internuclear distance
-  - Channel-isolated fringe patterns with definite constructive or destructive character at k∥ = 0, determined
-    by orbital symmetry parity
+  - Molecular-frame photoelectron momentum distribution with resolved interference
+    fringes whose spacing encodes the internuclear distance
+  - Channel-isolated fringe patterns with definite constructive or destructive character
+    at k∥ = 0, determined by orbital symmetry parity
   conflicts_with:
-  - When both symmetry channels are mixed, fringes and anti-fringes cancel and the interference pattern
-    is destroyed
-  - When the bond axis cannot be resolved per-event, the ensemble average washes out the molecular-frame
-    fringe structure
-  - When the strong field shifts potential curves enough that the bond length extracted from fringe spacing
-    disagrees with spectroscopic values
+  - When both symmetry channels are mixed, fringes and anti-fringes cancel and the
+    interference pattern is destroyed
+  - When the bond axis cannot be resolved per-event, the ensemble average washes out
+    the molecular-frame fringe structure
+  - When the strong field shifts potential curves enough that the bond length extracted
+    from fringe spacing disagrees with spectroscopic values
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'Coincident detection of a probe particle and a tagged fragment reconstructs the source-frame
-    orientation for each event, enabling postselection by a conserved quantum number (kinetic energy release)
-    that isolates a single symmetry channel, after which normalization by a single-source reference reveals
-    interference fringes encoding the inter-source separation.
+  abstract_form: 'Coincident detection of a probe particle and a tagged fragment reconstructs
+    the source-frame orientation for each event, enabling postselection by a conserved
+    quantum number (kinetic energy release) that isolates a single symmetry channel,
+    after which normalization by a single-source reference reveals interference fringes
+    encoding the inter-source separation.
 
     '
-  before_state: 'An ensemble of two-center emitters with random orientations, each capable of emitting
-    a probe particle from either of two sites with a definite but unknown relative phase; the lab-frame
-    momentum distribution is a superposition of orientation-averaged patterns with mixed symmetry channels,
-    yielding no visible fringe structure.
+  before_state: 'An ensemble of two-center emitters with random orientations, each
+    capable of emitting a probe particle from either of two sites with a definite
+    but unknown relative phase; the lab-frame momentum distribution is a superposition
+    of orientation-averaged patterns with mixed symmetry channels, yielding no visible
+    fringe structure.
 
     '
-  obstacle: 'Three compounding obstructions: (1) random orientation of the two-center system in the lab
-    frame averages away the interference pattern; (2) mixing of two symmetry channels with opposite intrinsic
-    phase (Δϕ = 0 vs Δϕ = π) converts constructive fringes into destructive anti-fringes, canceling the
-    signal; (3) the probe particle''s emission point is displaced from the source centers by a field-dependent
-    tunnel exit, making the effective slit separation ambiguous.
+  obstacle: 'Three compounding obstructions: (1) random orientation of the two-center
+    system in the lab frame averages away the interference pattern; (2) mixing of
+    two symmetry channels with opposite intrinsic phase (Δϕ = 0 vs Δϕ = π) converts
+    constructive fringes into destructive anti-fringes, canceling the signal; (3)
+    the probe particle''s emission point is displaced from the source centers by a
+    field-dependent tunnel exit, making the effective slit separation ambiguous.
 
     '
-  transformation: 'Step 1 — Coincident fragment detection tags the bond-axis direction for every ionization
-    event, projecting the probe momentum onto the molecular frame. Step 2 — Kinetic energy release of
-    the fragments sorts events into discrete symmetry channels, each with a definite Δϕ. Step 3 — Division
-    by the single-center reference spectrum removes the intrinsic emission envelope, leaving only the
-    two-center interference term 1 + cos(k∥R + Δϕ).
+  transformation: 'Step 1 — Coincident fragment detection tags the bond-axis direction
+    for every ionization event, projecting the probe momentum onto the molecular frame.
+    Step 2 — Kinetic energy release of the fragments sorts events into discrete symmetry
+    channels, each with a definite Δϕ. Step 3 — Division by the single-center reference
+    spectrum removes the intrinsic emission envelope, leaving only the two-center
+    interference term 1 + cos(k∥R + Δϕ).
 
     '
-  invariant_exploited: 'The parity of the initial-state orbital symmetry (gerade Δϕ = 0, ungerade Δϕ =
-    π) is a conserved quantum number that survives ionization and dissociation, allowing postselection
-    by kinetic energy release to isolate a single definite phase offset. The interference phase k∥R is
-    invariant under the strong-field acceleration and Coulomb distortion because both centers experience
-    the same field, so the relative phase between the two emission amplitudes is preserved.
+  invariant_exploited: 'The parity of the initial-state orbital symmetry (gerade Δϕ
+    = 0, ungerade Δϕ = π) is a conserved quantum number that survives ionization and
+    dissociation, allowing postselection by kinetic energy release to isolate a single
+    definite phase offset. The interference phase k∥R is invariant under the strong-field
+    acceleration and Coulomb distortion because both centers experience the same field,
+    so the relative phase between the two emission amplitudes is preserved.
 
     '
-  cost_paid: 'Coincident detection drastically reduces count rate (only events with both fragments detected
-    are usable). Kinetic energy release gating discards events in the intermediate KER region and excludes
-    parts of the ground-state bond-length distribution, biasing the measured bond-length distribution.
-    The monomer normalization assumes the single-center emission envelope is identical in the dimer, which
-    neglects inter-site scattering corrections that reduce fringe contrast.
+  cost_paid: 'Coincident detection drastically reduces count rate (only events with
+    both fragments detected are usable). Kinetic energy release gating discards events
+    in the intermediate KER region and excludes parts of the ground-state bond-length
+    distribution, biasing the measured bond-length distribution. The monomer normalization
+    assumes the single-center emission envelope is identical in the dimer, which neglects
+    inter-site scattering corrections that reduce fringe contrast.
 
     '
   preconditions:
-  - The two-center system must dissociate rapidly enough that the fragment momentum direction is locked
-    to the bond axis at the moment of ionization
-  - The two dissociation channels must be resolvable in kinetic energy release with sufficient separation
-    to avoid channel mixing
-  - The coherence length of the emitted probe must exceed the inter-center separation (i.e., the probe
-    wavepacket must overlap both centers)
-  - A single-center reference spectrum must be available under identical emission conditions
+  - The two-center system must dissociate rapidly enough that the fragment momentum
+    direction is locked to the bond axis at the moment of ionization
+  - The two dissociation channels must be resolvable in kinetic energy release with
+    sufficient separation to avoid channel mixing
+  - The coherence length of the emitted probe must exceed the inter-center separation
+    (i.e., the probe wavepacket must overlap both centers)
+  - A single-center reference spectrum must be available under identical emission
+    conditions
   failure_modes:
-  - If the strong field shifts the potential energy curves asymmetrically, the bond length extracted from
-    fringe spacing disagrees with the field-free spectroscopic value
-  - If the two symmetry channels are not cleanly separated by kinetic energy release, residual mixing
-    reduces fringe contrast toward zero
-  - If the probe emission point displacement varies significantly event-to-event, the effective slit separation
-    becomes uncertain and fringe spacing is smeared
-  - If the inter-site scattering of the outgoing probe is not negligible, the simple two-center superposition
-    model underestimates contrast reduction
+  - If the strong field shifts the potential energy curves asymmetrically, the bond
+    length extracted from fringe spacing disagrees with the field-free spectroscopic
+    value
+  - If the two symmetry channels are not cleanly separated by kinetic energy release,
+    residual mixing reduces fringe contrast toward zero
+  - If the probe emission point displacement varies significantly event-to-event,
+    the effective slit separation becomes uncertain and fringe spacing is smeared
+  - If the inter-site scattering of the outgoing probe is not negligible, the simple
+    two-center superposition model underestimates contrast reduction
 sources:
 - id: PMC-6315036
-  title: Double-slit photoelectron interference in strong-field ionization of the neon dimer
+  title: Double-slit photoelectron interference in strong-field ionization of the
+    neon dimer
   url: https://doi.org/10.1038/s41467-018-07882-8
 solves:
 - P-double-slit-photoelectron-interference-in-strong-field-i
@@ -213,6 +236,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

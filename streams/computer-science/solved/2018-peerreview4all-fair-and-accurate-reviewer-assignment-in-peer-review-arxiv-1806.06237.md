@@ -12,59 +12,67 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 710e9cf11284b65f2456644dd90babb3a9f370a0417defcb2124498bf258bcfb
-one_sentence_insight: Maximizing the review quality of the most disadvantaged paper (max-min fairness)
-  rather than total quality yields assignments that are both fairer and statistically more accurate at
-  recovering true top papers.
-the_trick: Build multiple candidate assignments by incrementally running max-flow on a carefully designed
-  flow network, identifying the most disadvantaged paper first, optimizing its assignment, fixing it,
-  then iterating to the next worst-off paper. Select among the candidates to guarantee a constant-factor
-  multiplicative approximation to max-min fairness while simultaneously achieving near-optimal minimax
-  risk for correct paper acceptance decisions.
-counterfactual: Without max-min fairness, cumulative-objective algorithms assign all competent reviewers
-  to already well-served papers, leaving interdisciplinary or niche submissions with only weak reviewers—a
-  discrimination that compounds through the Matthew effect in academia.
+one_sentence_insight: Maximizing the review quality of the most disadvantaged paper
+  (max-min fairness) rather than total quality yields assignments that are both fairer
+  and statistically more accurate at recovering true top papers.
+the_trick: Build multiple candidate assignments by incrementally running max-flow
+  on a carefully designed flow network, identifying the most disadvantaged paper first,
+  optimizing its assignment, fixing it, then iterating to the next worst-off paper.
+  Select among the candidates to guarantee a constant-factor multiplicative approximation
+  to max-min fairness while simultaneously achieving near-optimal minimax risk for
+  correct paper acceptance decisions.
+counterfactual: Without max-min fairness, cumulative-objective algorithms assign all
+  competent reviewers to already well-served papers, leaving interdisciplinary or
+  niche submissions with only weak reviewers—a discrimination that compounds through
+  the Matthew effect in academia.
 enabling_conditions:
-- A reliable similarity matrix S encoding reviewer-paper competence as a black-box input
-- Hard constraints on paper load (exactly paperload reviewers per paper) and reviewer load (at most maxrevload
-  papers per reviewer)
-- A flow-network formulation that maps reviewer capacities and paper demands into a min-cost or max-flow
-  structure
-- Statistical score models (objective or subjective) linking reviewer scores to downstream accept/reject
-  accuracy
+- A reliable similarity matrix S encoding reviewer-paper competence as a black-box
+  input
+- Hard constraints on paper load (exactly paperload reviewers per paper) and reviewer
+  load (at most maxrevload papers per reviewer)
+- A flow-network formulation that maps reviewer capacities and paper demands into
+  a min-cost or max-flow structure
+- Statistical score models (objective or subjective) linking reviewer scores to downstream
+  accept/reject accuracy
 problem_structure:
-  objects: A similarity matrix S ∈ [0,1]^{num_reviewers × num_papers} encoding each reviewer's competence
-    for each paper, and a binary assignment matrix A ∈ {0,1}^{num_reviewers × num_papers} mapping reviewers
-    to papers.
-  unknown: The optimal assignment matrix A that maximizes the minimum total similarity across all papers
-    (max-min fairness) while achieving near-optimal minimax risk for top-k paper recovery.
-  constraints: Every paper must receive exactly paperload reviewers; no reviewer may exceed maxrevload
-    papers; all entries of A are binary; similarity values are fixed inputs from an external black-box
-    system.
-  objective: Maximize the minimum total similarity any paper receives (max-min fairness), equivalently
-    minimize the worst-case review quality gap, subject to feasibility constraints on reviewer and paper
-    loads.
-  regime: Finite combinatorial regime with moderate numbers of papers and reviewers (thousands of submissions,
-    hundreds of reviewers), where exact optimization is tractable via flow-based methods and statistical
-    guarantees hold under objective or subjective score models.
-  invariants: Each paper receives exactly paperload reviewers; each reviewer is assigned at most maxrevload
-    papers; the total number of assigned pairs equals num_papers × paperload; the similarity matrix S
-    is fixed and not modified by the assignment process.
+  objects: A similarity matrix S ∈ [0,1]^{num_reviewers × num_papers} encoding each
+    reviewer's competence for each paper, and a binary assignment matrix A ∈ {0,1}^{num_reviewers
+    × num_papers} mapping reviewers to papers.
+  unknown: The optimal assignment matrix A that maximizes the minimum total similarity
+    across all papers (max-min fairness) while achieving near-optimal minimax risk
+    for top-k paper recovery.
+  constraints: Every paper must receive exactly paperload reviewers; no reviewer may
+    exceed maxrevload papers; all entries of A are binary; similarity values are fixed
+    inputs from an external black-box system.
+  objective: Maximize the minimum total similarity any paper receives (max-min fairness),
+    equivalently minimize the worst-case review quality gap, subject to feasibility
+    constraints on reviewer and paper loads.
+  regime: Finite combinatorial regime with moderate numbers of papers and reviewers
+    (thousands of submissions, hundreds of reviewers), where exact optimization is
+    tractable via flow-based methods and statistical guarantees hold under objective
+    or subjective score models.
+  invariants: Each paper receives exactly paperload reviewers; each reviewer is assigned
+    at most maxrevload papers; the total number of assigned pairs equals num_papers
+    × paperload; the similarity matrix S is fixed and not modified by the assignment
+    process.
 failed_attempts:
-- approach: Cumulative (total) similarity maximization as used by TPMS, EasyChair, HotCRP, and SIGKDD
+- approach: Cumulative (total) similarity maximization as used by TPMS, EasyChair,
+    HotCRP, and SIGKDD
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Maximizing the sum of similarities across all paper-reviewer pairs can sacrifice the
-    worst-served paper entirely, because a paper with few competent reviewers gets assigned weak ones
-    whose expertise is more valuable elsewhere in the total sum, leaving niche or interdisciplinary submissions
-    systematically disadvantaged.
+  why_it_failed: Maximizing the sum of similarities across all paper-reviewer pairs
+    can sacrifice the worst-served paper entirely, because a paper with few competent
+    reviewers gets assigned weak ones whose expertise is more valuable elsewhere in
+    the total sum, leaving niche or interdisciplinary submissions systematically disadvantaged.
   span: s:019
-- approach: Garg, Immorlica, and Karlin (2010) integer-programming relaxation for max-min fairness via
-    reviewer bids
+- approach: Garg, Immorlica, and Karlin (2010) integer-programming relaxation for
+    max-min fairness via reviewer bids
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Their additive approximation guarantee becomes vacuous for many similarity matrices,
-    the algorithm targets reviewer satisfaction rather than paper quality, and bids alone are a poor proxy
-    for reviewer competence since they lack full-text matching and expertise signals.
+  why_it_failed: Their additive approximation guarantee becomes vacuous for many similarity
+    matrices, the algorithm targets reviewer satisfaction rather than paper quality,
+    and bids alone are a poor proxy for reviewer competence since they lack full-text
+    matching and expertise signals.
   span: s:024
 operator_interface:
   requires:
@@ -72,60 +80,68 @@ operator_interface:
   - A bounded similarity/competence matrix encoding pairwise agent-task quality
   - A well-defined min-quality (max-min) objective over feasible assignments
   produces:
-  - A feasible assignment achieving constant-factor multiplicative approximation to max-min fairness
-  - Near-optimal minimax risk for top-k recovery under objective or subjective score models
+  - A feasible assignment achieving constant-factor multiplicative approximation to
+    max-min fairness
+  - Near-optimal minimax risk for top-k recovery under objective or subjective score
+    models
   conflicts_with:
-  - Similarity matrix is systematically biased or adversarially corrupted (fairness guarantee operates
-    on corrupted input)
+  - Similarity matrix is systematically biased or adversarially corrupted (fairness
+    guarantee operates on corrupted input)
   - Hard fixed-load constraints are relaxed (flow network topology must be re-engineered)
   - Similarity computation is unreliable or poorly reflects true competence
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Replace a cumulative (sum-maximizing) assignment objective with an iterative max-min
-    fairness objective solved via incremental max-flow on a bipartite capacity network, yielding a constant-factor
-    multiplicative approximation that simultaneously achieves near-optimal minimax risk for downstream
-    decision accuracy.
+  abstract_form: 'Replace a cumulative (sum-maximizing) assignment objective with
+    an iterative max-min fairness objective solved via incremental max-flow on a bipartite
+    capacity network, yielding a constant-factor multiplicative approximation that
+    simultaneously achieves near-optimal minimax risk for downstream decision accuracy.
 
     '
-  before_state: 'A bipartite assignment problem where agents have bounded capacity and tasks have fixed
-    demand, with a similarity matrix encoding pairwise quality; the default optimization maximizes total
-    (summed) quality across all tasks, which can systematically starve the worst-served task.
+  before_state: 'A bipartite assignment problem where agents have bounded capacity
+    and tasks have fixed demand, with a similarity matrix encoding pairwise quality;
+    the default optimization maximizes total (summed) quality across all tasks, which
+    can systematically starve the worst-served task.
 
     '
-  obstacle: 'Cumulative (sum-maximizing) objectives allow high-quality agent-task pairs to absorb scarce
-    high-capacity agents, leaving the worst-served task with only weak agents; prior fairness formulations
-    yield additive approximation guarantees that become vacuous (zero or near-zero) for many similarity
-    matrices, providing no meaningful lower bound on worst-case task quality.
+  obstacle: 'Cumulative (sum-maximizing) objectives allow high-quality agent-task
+    pairs to absorb scarce high-capacity agents, leaving the worst-served task with
+    only weak agents; prior fairness formulations yield additive approximation guarantees
+    that become vacuous (zero or near-zero) for many similarity matrices, providing
+    no meaningful lower bound on worst-case task quality.
 
     '
-  transformation: 'Iteratively identify the most disadvantaged task, solve a max-flow on a bipartite capacity
-    network to maximize its quality, fix that assignment, and repeat for the next worst-off task until
-    all tasks are assigned; select the best candidate among multiple incremental solutions by max-min
-    fairness value.
+  transformation: 'Iteratively identify the most disadvantaged task, solve a max-flow
+    on a bipartite capacity network to maximize its quality, fix that assignment,
+    and repeat for the next worst-off task until all tasks are assigned; select the
+    best candidate among multiple incremental solutions by max-min fairness value.
 
     '
-  invariant_exploited: 'The max-flow min-cut theorem guarantees that the incremental flow construction
-    achieves a constant-factor multiplicative approximation to the max-min fairness optimum for any input
-    similarity matrix, because each incremental max-flow step preserves feasibility (capacity and demand
-    constraints) while monotonically raising the minimum task quality.
+  invariant_exploited: 'The max-flow min-cut theorem guarantees that the incremental
+    flow construction achieves a constant-factor multiplicative approximation to the
+    max-min fairness optimum for any input similarity matrix, because each incremental
+    max-flow step preserves feasibility (capacity and demand constraints) while monotonically
+    raising the minimum task quality.
 
     '
-  cost_paid: 'Multiple max-flow solves (one per task in the worst-case ordering) plus candidate selection
-    overhead; the multiplicative approximation factor is constant but not tight (not exact optimality
-    in general); the approach requires the similarity matrix as a reliable black-box input.
+  cost_paid: 'Multiple max-flow solves (one per task in the worst-case ordering) plus
+    candidate selection overhead; the multiplicative approximation factor is constant
+    but not tight (not exact optimality in general); the approach requires the similarity
+    matrix as a reliable black-box input.
 
     '
   preconditions:
   - Similarity matrix entries are bounded and non-negative
-  - Each task requires exactly a fixed number of agents and each agent has a hard load cap
+  - Each task requires exactly a fixed number of agents and each agent has a hard
+    load cap
   - The similarity matrix is a reliable proxy for true agent-task competence
   failure_modes:
-  - If the similarity matrix is systematically biased (e.g., against certain task types), the fairness
-    guarantee operates on corrupted input and perpetuates the bias
-  - If agent-task similarity poorly reflects true competence, both fairness and downstream statistical
-    accuracy degrade
-  - Relaxing hard load or demand constraints requires re-engineering the flow network topology, breaking
-    the multiplicative guarantee
+  - If the similarity matrix is systematically biased (e.g., against certain task
+    types), the fairness guarantee operates on corrupted input and perpetuates the
+    bias
+  - If agent-task similarity poorly reflects true competence, both fairness and downstream
+    statistical accuracy degrade
+  - Relaxing hard load or demand constraints requires re-engineering the flow network
+    topology, breaking the multiplicative guarantee
 sources:
 - id: ARXIV-1806.06237
   title: 'PeerReview4All: Fair and Accurate Reviewer Assignment in Peer Review'
@@ -173,6 +189,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,138 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b91360957922ae1cc5b87719a29c164e4d7531838ff34150583fbbdb44e79231
-one_sentence_insight: Multilevel models dissolve the multiple comparisons problem by shrinking point estimates
-  toward each other, making classical corrections unnecessary.
-the_trick: Instead of keeping point estimates fixed and widening confidence intervals or shrinking p-values
-  to control familywise error, a hierarchical model shifts each group's estimate toward the grand mean
-  via precision-weighted partial pooling. The z-score for any pairwise comparison is multiplied by a correction
-  factor σ²_θ/(σ²_θ + σ²) that is always less than 1, approaching zero when groups are similar, so spurious
-  significant differences are suppressed through shifted estimates rather than inflated uncertainty.
-counterfactual: Without multilevel modeling, researchers must choose between Bonferroni corrections that
-  severely reduce power to detect real effects and FDR procedures that still assume the null hypothesis
-  of exact zero is meaningful when it almost never is. Both approaches fail to exploit cross-group information,
-  leaving each estimate based solely on within-group data.
+one_sentence_insight: Multilevel models dissolve the multiple comparisons problem
+  by shrinking point estimates toward each other, making classical corrections unnecessary.
+the_trick: Instead of keeping point estimates fixed and widening confidence intervals
+  or shrinking p-values to control familywise error, a hierarchical model shifts each
+  group's estimate toward the grand mean via precision-weighted partial pooling. The
+  z-score for any pairwise comparison is multiplied by a correction factor σ²_θ/(σ²_θ
+  + σ²) that is always less than 1, approaching zero when groups are similar, so spurious
+  significant differences are suppressed through shifted estimates rather than inflated
+  uncertainty.
+counterfactual: Without multilevel modeling, researchers must choose between Bonferroni
+  corrections that severely reduce power to detect real effects and FDR procedures
+  that still assume the null hypothesis of exact zero is meaningful when it almost
+  never is. Both approaches fail to exploit cross-group information, leaving each
+  estimate based solely on within-group data.
 enabling_conditions:
-- Groups are assumed to share a common distribution (exchangeability), so partial pooling is justified
-- Group-level variance σ²_θ is estimable from data, allowing the model to learn how much heterogeneity
-  exists
-- Researchers are willing to abandon the Type 1 error paradigm in favor of model-based inference
-- A coherent joint model can represent all relevant research questions as parameters simultaneously
+- Groups are assumed to share a common distribution (exchangeability), so partial
+  pooling is justified
+- Group-level variance σ²_θ is estimable from data, allowing the model to learn how
+  much heterogeneity exists
+- Researchers are willing to abandon the Type 1 error paradigm in favor of model-based
+  inference
+- A coherent joint model can represent all relevant research questions as parameters
+  simultaneously
 problem_structure:
-  objects: A set of J group-level treatment effects θⱼ, each observed with known or estimable sampling
-    variance σ²ⱼ, plus hyperparameters (grand mean μ, group variance σ²_θ) governing the distribution
-    from which the θⱼ are drawn.
-  unknown: The posterior distribution of each θⱼ given all J groups' data, and the resulting pairwise
-    comparisons between groups.
-  constraints: Each group's data provides only within-group information; cross-group information is available
-    only through the shared hierarchical prior. The correction factor on z-scores must be less than 1
-    and must decrease as group-level variance decreases.
-  objective: Produce pairwise comparisons that are appropriately conservative—fewer spurious significant
-    differences—without sacrificing power through blunt interval widening.
-  regime: Finite-sample regime with multiple groups (J ≥ 2), where within-group sampling variance is non-negligible
-    relative to group-level variance, and where classical corrections are either too conservative (Bonferroni)
-    or philosophically misaligned (FDR).
-  invariants: The shrinkage correction factor w = σ²_θ/(σ²_θ + σ²) is always in (0, 1) and equals zero
-    only in the limit σ²_θ → 0. Posterior means are pulled together faster than posterior standard deviations
-    decrease, so the net z-score always shrinks relative to the classical estimate.
+  objects: A set of J group-level treatment effects θⱼ, each observed with known or
+    estimable sampling variance σ²ⱼ, plus hyperparameters (grand mean μ, group variance
+    σ²_θ) governing the distribution from which the θⱼ are drawn.
+  unknown: The posterior distribution of each θⱼ given all J groups' data, and the
+    resulting pairwise comparisons between groups.
+  constraints: Each group's data provides only within-group information; cross-group
+    information is available only through the shared hierarchical prior. The correction
+    factor on z-scores must be less than 1 and must decrease as group-level variance
+    decreases.
+  objective: Produce pairwise comparisons that are appropriately conservative—fewer
+    spurious significant differences—without sacrificing power through blunt interval
+    widening.
+  regime: Finite-sample regime with multiple groups (J ≥ 2), where within-group sampling
+    variance is non-negligible relative to group-level variance, and where classical
+    corrections are either too conservative (Bonferroni) or philosophically misaligned
+    (FDR).
+  invariants: The shrinkage correction factor w = σ²_θ/(σ²_θ + σ²) is always in (0,
+    1) and equals zero only in the limit σ²_θ → 0. Posterior means are pulled together
+    faster than posterior standard deviations decrease, so the net z-score always
+    shrinks relative to the classical estimate.
 failed_attempts:
 - approach: Bonferroni correction (divide α by number of tests)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Dividing the significance level by the number of tests directly targets Type 1 error
-    at the expense of Type 2 error, severely reducing power to detect important effects; for eight sites
-    the threshold drops to 0.0062, which is overly conservative.
+  why_it_failed: Dividing the significance level by the number of tests directly targets
+    Type 1 error at the expense of Type 2 error, severely reducing power to detect
+    important effects; for eight sites the threshold drops to 0.0062, which is overly
+    conservative.
   span: s:012
 - approach: Bootstrapping and permutation tests for familywise error control
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These procedures attempt to account for dependence across tests to reduce familywise
-    error without unduly sacrificing power, but they still operate within the Type 1 error paradigm and
-    fail to model the ensemble of parameters corresponding to the tests of interest.
+  why_it_failed: These procedures attempt to account for dependence across tests to
+    reduce familywise error without unduly sacrificing power, but they still operate
+    within the Type 1 error paradigm and fail to model the ensemble of parameters
+    corresponding to the tests of interest.
   span: s:015
 - approach: FDR procedures (Benjamini-Hochberg, 1995)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: FDR methods control the expected proportion of false positives rather than the familywise
-    rate, making them less conservative, but they remain squarely within the Type 1 error framework and
-    assume the null hypothesis of exact zero is a meaningful starting point when in practice researchers
-    rarely believe any true effect is exactly zero.
+  why_it_failed: FDR methods control the expected proportion of false positives rather
+    than the familywise rate, making them less conservative, but they remain squarely
+    within the Type 1 error framework and assume the null hypothesis of exact zero
+    is a meaningful starting point when in practice researchers rarely believe any
+    true effect is exactly zero.
   span: s:016
 operator_interface:
   requires:
-  - A set of K group-level parameter estimates θⱼ with known or estimable within-group sampling variances
-    σ²ⱼ
-  - A belief (even weak) that the K groups share a common distribution, enabling cross-group information
-    flow
-  - A specified group-level prior variance σ²_θ (or a hyperprior enabling its estimation from data)
+  - A set of K group-level parameter estimates θⱼ with known or estimable within-group
+    sampling variances σ²ⱼ
+  - A belief (even weak) that the K groups share a common distribution, enabling cross-group
+    information flow
+  - A specified group-level prior variance σ²_θ (or a hyperprior enabling its estimation
+    from data)
   produces:
-  - Posterior group means shrunk toward grand mean by precision-weighted factor wⱼ = σ²_θ / (σ²_θ + σ²ⱼ)
-    ∈ (0,1)
-  - Pairwise comparison z-scores multiplied by correction factor ≤ 1, approaching 0 as σ²_θ → 0
-  - Reduced Type S (sign) and Type M (magnitude) error rates relative to uncorrected classical estimates
+  - Posterior group means shrunk toward grand mean by precision-weighted factor wⱼ
+    = σ²_θ / (σ²_θ + σ²ⱼ) ∈ (0,1)
+  - Pairwise comparison z-scores multiplied by correction factor ≤ 1, approaching
+    0 as σ²_θ → 0
+  - Reduced Type S (sign) and Type M (magnitude) error rates relative to uncorrected
+    classical estimates
   conflicts_with:
-  - When groups are truly heterogeneous (σ²_θ ≫ σ²ⱼ), shrinkage is negligible and the operator reverts
-    to no-pooling, offering no multiplicity protection
-  - When the hierarchical structure is misspecified (groups do not share a common distribution), shrinkage
-    introduces bias without reducing variance
-  - When the research context demands strict familywise Type 1 error control (e.g., many true nulls expected),
-    abandoning the Type 1 paradigm is inappropriate
+  - When groups are truly heterogeneous (σ²_θ ≫ σ²ⱼ), shrinkage is negligible and
+    the operator reverts to no-pooling, offering no multiplicity protection
+  - When the hierarchical structure is misspecified (groups do not share a common
+    distribution), shrinkage introduces bias without reducing variance
+  - When the research context demands strict familywise Type 1 error control (e.g.,
+    many true nulls expected), abandoning the Type 1 paradigm is inappropriate
 operator_card:
   operator_class: empirical_bayes_shrinkage
-  abstract_form: 'Replace K independent point estimates with their precision-weighted shrinkage toward
-    a shared grand mean, where the shrinkage weight is determined by the ratio of between-group variance
-    to total variance, thereby reducing pairwise comparison z-scores by a factor always less than 1 without
-    widening confidence intervals.
+  abstract_form: 'Replace K independent point estimates with their precision-weighted
+    shrinkage toward a shared grand mean, where the shrinkage weight is determined
+    by the ratio of between-group variance to total variance, thereby reducing pairwise
+    comparison z-scores by a factor always less than 1 without widening confidence
+    intervals.
 
     '
-  before_state: 'K independent group-level parameter estimates θ̂ⱼ, each with sampling variance σ²ⱼ, treated
-    as unrelated; pairwise comparisons use classical z-scores computed from raw differences and standard
-    errors, with no cross-group information sharing.
+  before_state: 'K independent group-level parameter estimates θ̂ⱼ, each with sampling
+    variance σ²ⱼ, treated as unrelated; pairwise comparisons use classical z-scores
+    computed from raw differences and standard errors, with no cross-group information
+    sharing.
 
     '
-  obstacle: 'The probability of at least one spurious significant result grows with K (familywise error
-    inflation), and classical corrections (e.g., Bonferroni) combat this by uniformly widening intervals
-    or deflating significance thresholds, which destroys power to detect real effects—because they fail
-    to exploit the ensemble structure of the K parameters.
+  obstacle: 'The probability of at least one spurious significant result grows with
+    K (familywise error inflation), and classical corrections (e.g., Bonferroni) combat
+    this by uniformly widening intervals or deflating significance thresholds, which
+    destroys power to detect real effects—because they fail to exploit the ensemble
+    structure of the K parameters.
 
     '
-  transformation: 'Assign each θⱼ a group-level prior N(μ, σ²_θ) with μ and σ²_θ estimated from the data
-    (empirical Bayes) or given hyperpriors (full Bayes). The posterior mean for each group becomes a precision-weighted
-    average of its own data and the grand mean: θ̂ⱼ^post = wⱼ θ̂ⱼ + (1 − wⱼ) μ, where wⱼ = σ²_θ / (σ²_θ
-    + σ²ⱼ). Pairwise differences and their standard errors both scale by the same factor, so the z-score
-    for any comparison is multiplied by a correction factor ≤ 1 that approaches 0 as σ²_θ → 0.
+  transformation: 'Assign each θⱼ a group-level prior N(μ, σ²_θ) with μ and σ²_θ estimated
+    from the data (empirical Bayes) or given hyperpriors (full Bayes). The posterior
+    mean for each group becomes a precision-weighted average of its own data and the
+    grand mean: θ̂ⱼ^post = wⱼ θ̂ⱼ + (1 − wⱼ) μ, where wⱼ = σ²_θ / (σ²_θ + σ²ⱼ). Pairwise
+    differences and their standard errors both scale by the same factor, so the z-score
+    for any comparison is multiplied by a correction factor ≤ 1 that approaches 0
+    as σ²_θ → 0.
 
     '
-  invariant_exploited: 'The precision-weighted linearity of the Gaussian posterior: both the numerator
-    (difference of posterior means) and the denominator (posterior standard error of the difference) scale
-    by the same shrinkage factor wⱼ, guaranteeing the correction factor equals wⱼ < 1 deterministically—no
-    probabilistic concentration inequality is needed.
+  invariant_exploited: 'The precision-weighted linearity of the Gaussian posterior:
+    both the numerator (difference of posterior means) and the denominator (posterior
+    standard error of the difference) scale by the same shrinkage factor wⱼ, guaranteeing
+    the correction factor equals wⱼ < 1 deterministically—no probabilistic concentration
+    inequality is needed.
 
     '
-  cost_paid: 'Estimation of group-level hyperparameters (μ, σ²_θ) from the same data, which introduces
-    additional uncertainty not captured by the clean algebraic correction factor; when σ²_θ is large relative
-    to σ²ⱼ, shrinkage is minimal and the operator provides negligible multiplicity protection, effectively
-    reverting to the uncorrected classical procedure.
+  cost_paid: 'Estimation of group-level hyperparameters (μ, σ²_θ) from the same data,
+    which introduces additional uncertainty not captured by the clean algebraic correction
+    factor; when σ²_θ is large relative to σ²ⱼ, shrinkage is minimal and the operator
+    provides negligible multiplicity protection, effectively reverting to the uncorrected
+    classical procedure.
 
     '
   preconditions:
-  - Groups must be exchangeable or at least share a common distributional form (same phenomenon measured
-    across sites/conditions)
+  - Groups must be exchangeable or at least share a common distributional form (same
+    phenomenon measured across sites/conditions)
   - Within-group sampling variances must be known or reliably estimable
   - The number of groups K ≥ 2 (single-group case is trivially no-pooling)
-  - Group-level variance σ²_θ must be estimable from the data (requires K sufficiently large or informative
-    hyperprior)
+  - Group-level variance σ²_θ must be estimable from the data (requires K sufficiently
+    large or informative hyperprior)
   failure_modes:
-  - When true between-group variance is very large (σ²_θ ≫ σ²ⱼ), wⱼ → 1 and shrinkage vanishes, leaving
-    comparisons as liberal as the uncorrected classical procedure
-  - When the hierarchical model is misspecified (groups are not exchangeable), shrinkage introduces systematic
-    bias toward an inappropriate grand mean
-  - When the research question requires strict familywise error rate control under many true nulls (e.g.,
-    large-scale screening where most effects are exactly zero), abandoning the Type 1 error paradigm removes
-    a guarantee the researcher may need
-  - When group-level variance and grand mean are estimated from data rather than known, the actual correction
-    factor is slightly more complicated than the clean wⱼ formula, and the guarantee that z-scores are
-    reduced by exactly wⱼ no longer holds exactly
+  - When true between-group variance is very large (σ²_θ ≫ σ²ⱼ), wⱼ → 1 and shrinkage
+    vanishes, leaving comparisons as liberal as the uncorrected classical procedure
+  - When the hierarchical model is misspecified (groups are not exchangeable), shrinkage
+    introduces systematic bias toward an inappropriate grand mean
+  - When the research question requires strict familywise error rate control under
+    many true nulls (e.g., large-scale screening where most effects are exactly zero),
+    abandoning the Type 1 error paradigm removes a guarantee the researcher may need
+  - When group-level variance and grand mean are estimated from data rather than known,
+    the actual correction factor is slightly more complicated than the clean wⱼ formula,
+    and the guarantee that z-scores are reduced by exactly wⱼ no longer holds exactly
 sources:
 - id: ARXIV-0907.2478
   title: Why We (Usually) Don't Have to Worry About Multiple Comparisons
@@ -187,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-2840225
 kind: solved_problem
-title: A robust and high-throughput Cre reporting and characterization system for the whole mouse brain
+title: A robust and high-throughput Cre reporting and characterization system for
+  the whole mouse brain
 year: 2009
 streams:
 - neuroscience
@@ -12,151 +13,166 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0bf841983e7a28463fa3aee15f3799d5f69feb89d6b5aa56fa1c6be5e12e1624
-one_sentence_insight: Inserting a strong CAG promoter upstream of a floxed-Stop-flanked fluorescent protein
-  at the Rosa26 locus creates Cre-responder lines whose native fluorescence is bright enough for direct
-  visualization of fine neural structures.
-the_trick: The key mechanism is placing a constitutively strong CAG promoter inside the permissive Rosa26
-  genomic locus so that Cre-mediated excision of the floxed-Stop cassette unleashes high-level transcription
-  of bright fluorescent proteins (ZsGreen, tdTomato) in any Cre-defined cell type. This bypasses the weak
-  endogenous Rosa26 promoter entirely, yielding native fluorescence orders of magnitude brighter than
-  the old Rosa26-EYFP line. The Rosa26 locus itself provides reliable, ubiquitous genomic integration
-  free from positional effects that plague random-locus insertions.
-counterfactual: Without the CAG promoter swap, researchers would remain stuck with Rosa26-EYFP whose native
-  fluorescence is mostly below detection and requires immunohistochemical staining to reveal expression,
-  making in vivo imaging of fine dendritic structures and high-throughput Cre-driver profiling essentially
-  impossible.
+one_sentence_insight: Inserting a strong CAG promoter upstream of a floxed-Stop-flanked
+  fluorescent protein at the Rosa26 locus creates Cre-responder lines whose native
+  fluorescence is bright enough for direct visualization of fine neural structures.
+the_trick: The key mechanism is placing a constitutively strong CAG promoter inside
+  the permissive Rosa26 genomic locus so that Cre-mediated excision of the floxed-Stop
+  cassette unleashes high-level transcription of bright fluorescent proteins (ZsGreen,
+  tdTomato) in any Cre-defined cell type. This bypasses the weak endogenous Rosa26
+  promoter entirely, yielding native fluorescence orders of magnitude brighter than
+  the old Rosa26-EYFP line. The Rosa26 locus itself provides reliable, ubiquitous
+  genomic integration free from positional effects that plague random-locus insertions.
+counterfactual: Without the CAG promoter swap, researchers would remain stuck with
+  Rosa26-EYFP whose native fluorescence is mostly below detection and requires immunohistochemical
+  staining to reveal expression, making in vivo imaging of fine dendritic structures
+  and high-throughput Cre-driver profiling essentially impossible.
 enabling_conditions:
-- Rosa26 locus provides a permissive, ubiquitously accessible genomic integration site free from positional
-  silencing effects.
-- Strong CAG promoter (CMV enhancer + chicken β-actin promoter) drives constitutively high transcription
-  once the floxed-Stop cassette is excised.
-- Bright fluorescent proteins (tdTomato, ZsGreen) available as reporter payloads with superior signal-to-noise
-  over EYFP.
-- WPRE element appended to the transcript to enhance mRNA stability and increase protein yield.
-- PhiC31 integrase system available to cleanly excise the neomycin selection cassette (Ai9→Ai14) and reduce
-  potential interference.
-- Allen Mouse Brain Atlas infrastructure provides standardized tissue processing, ISH, image capture,
-  and data registration for high-throughput profiling.
+- Rosa26 locus provides a permissive, ubiquitously accessible genomic integration
+  site free from positional silencing effects.
+- Strong CAG promoter (CMV enhancer + chicken β-actin promoter) drives constitutively
+  high transcription once the floxed-Stop cassette is excised.
+- Bright fluorescent proteins (tdTomato, ZsGreen) available as reporter payloads with
+  superior signal-to-noise over EYFP.
+- WPRE element appended to the transcript to enhance mRNA stability and increase protein
+  yield.
+- PhiC31 integrase system available to cleanly excise the neomycin selection cassette
+  (Ai9→Ai14) and reduce potential interference.
+- Allen Mouse Brain Atlas infrastructure provides standardized tissue processing,
+  ISH, image capture, and data registration for high-throughput profiling.
 problem_structure:
-  objects: Cre-driver mouse lines expressing Cre recombinase under cell-type-specific promoters; reporter
-    mouse lines carrying floxed-Stop-flanked fluorescent protein cassettes at the Rosa26 locus; fluorescent
-    protein transcripts (EYFP, ZsGreen, tdTomato) as measurable output signals.
-  unknown: The spatial map of Cre-mediated recombination across the entire mouse brain for each Cre-driver
-    line, and the quantitative expression intensity achievable from each reporter construct.
-  constraints: Expression must be cell-type-specific (driven only where Cre is present), constitutively
-    active after recombination, and bright enough for direct visualization without antibody amplification.
-    The reporter must not disrupt endogenous gene function at the Rosa26 locus. Characterization must
-    be reproducible across hundreds of Cre-driver lines using a standardized pipeline.
-  objective: Maximize native fluorescence intensity of Cre-dependent reporters while maintaining cell-type
-    specificity, and establish a high-throughput pipeline for systematic whole-brain profiling of Cre-driver
-    expression patterns.
-  regime: Adult mouse brain; whole-brain scale with single-cell and subcellular (dendritic spine, thin
-    axon) resolution; hundreds of Cre-driver lines profiled in parallel.
-  invariants: The Rosa26 locus remains a stable, ubiquitously permissive integration site across all reporter
-    lines. The CAG promoter drives constitutive transcription regardless of which Cre-driver line is crossed.
-    Fluorescence brightness ranking (Rosa-EYFP < Ai2 < Ai3 < Ai9 = Ai14 < Ai6) holds consistently across
-    Cre lines.
+  objects: Cre-driver mouse lines expressing Cre recombinase under cell-type-specific
+    promoters; reporter mouse lines carrying floxed-Stop-flanked fluorescent protein
+    cassettes at the Rosa26 locus; fluorescent protein transcripts (EYFP, ZsGreen,
+    tdTomato) as measurable output signals.
+  unknown: The spatial map of Cre-mediated recombination across the entire mouse brain
+    for each Cre-driver line, and the quantitative expression intensity achievable
+    from each reporter construct.
+  constraints: Expression must be cell-type-specific (driven only where Cre is present),
+    constitutively active after recombination, and bright enough for direct visualization
+    without antibody amplification. The reporter must not disrupt endogenous gene
+    function at the Rosa26 locus. Characterization must be reproducible across hundreds
+    of Cre-driver lines using a standardized pipeline.
+  objective: Maximize native fluorescence intensity of Cre-dependent reporters while
+    maintaining cell-type specificity, and establish a high-throughput pipeline for
+    systematic whole-brain profiling of Cre-driver expression patterns.
+  regime: Adult mouse brain; whole-brain scale with single-cell and subcellular (dendritic
+    spine, thin axon) resolution; hundreds of Cre-driver lines profiled in parallel.
+  invariants: The Rosa26 locus remains a stable, ubiquitously permissive integration
+    site across all reporter lines. The CAG promoter drives constitutive transcription
+    regardless of which Cre-driver line is crossed. Fluorescence brightness ranking
+    (Rosa-EYFP < Ai2 < Ai3 < Ai9 = Ai14 < Ai6) holds consistently across Cre lines.
 failed_attempts:
 - approach: Endogenous Rosa26 promoter driving EYFP (Rosa26-EYFP reporter line)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The endogenous Rosa26 promoter is too weak in the adult brain, producing only faint signal
-    that requires antibody amplification (immunohistochemistry) to reveal expression, making direct visualization
-    of fine structures impossible.
+  why_it_failed: The endogenous Rosa26 promoter is too weak in the adult brain, producing
+    only faint signal that requires antibody amplification (immunohistochemistry)
+    to reveal expression, making direct visualization of fine structures impossible.
   span: s:005
 - approach: Strong promoters inserted at random genomic loci (Z/EG, Brainbow lines)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Lines with strong promoters inserted at random genomic loci suffered from positional
-    effects and non-uniform expression, meaning the reporter's brightness and cell-type coverage varied
-    unpredictably depending on where the construct landed in the genome.
+  why_it_failed: Lines with strong promoters inserted at random genomic loci suffered
+    from positional effects and non-uniform expression, meaning the reporter's brightness
+    and cell-type coverage varied unpredictably depending on where the construct landed
+    in the genome.
   span: s:005
 - approach: Viral delivery of Cre (rAAV-Cre) to confer strong expression
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Viral approaches introduced variability in titer, serotype, infection efficiency, and
-    particle number per cell, making them unreliable for consistent genetic experiments and preventing
-    reproducible characterization across animals.
+  why_it_failed: Viral approaches introduced variability in titer, serotype, infection
+    efficiency, and particle number per cell, making them unreliable for consistent
+    genetic experiments and preventing reproducible characterization across animals.
   span: s:022
 - approach: Thy1 promoter for high-level transgene expression in neurons
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Thy1 promoter suffers from positional effects, postnatal onset of expression, and
-    lack of ubiquitous neuronal coverage, limiting its usefulness as a universal high-expression driver
-    across all neuron types.
+  why_it_failed: The Thy1 promoter suffers from positional effects, postnatal onset
+    of expression, and lack of ubiquitous neuronal coverage, limiting its usefulness
+    as a universal high-expression driver across all neuron types.
   span: s:004
 operator_interface:
   requires:
-  - A site-specific irreversible molecular excision mechanism (e.g., recombinase-mediated cassette removal)
-  - A permissive genomic locus supporting stable, uniform integration of exogenous cassettes
+  - A site-specific irreversible molecular excision mechanism (e.g., recombinase-mediated
+    cassette removal)
+  - A permissive genomic locus supporting stable, uniform integration of exogenous
+    cassettes
   - A strong constitutive promoter element portable into the permissive locus
   - A selectable marker or screening system for identifying correctly targeted integrations
   produces:
-  - A switchable reporter module yielding constitutively high expression of a detectable signal upon excision
-    of an obstructing cassette
-  - A standardized profiling pipeline enabling systematic characterization across many instances of the
-    excision trigger
+  - A switchable reporter module yielding constitutively high expression of a detectable
+    signal upon excision of an obstructing cassette
+  - A standardized profiling pipeline enabling systematic characterization across
+    many instances of the excision trigger
   conflicts_with:
-  - When the excision trigger itself is expressed heterogeneously or transiently, producing misleading
-    or incomplete activation patterns
-  - When the target tissue or condition has not been validated for the permissive locus's activity, risking
-    silencing or positional effects
+  - When the excision trigger itself is expressed heterogeneously or transiently,
+    producing misleading or incomplete activation patterns
+  - When the target tissue or condition has not been validated for the permissive
+    locus's activity, risking silencing or positional effects
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A site-specific irreversible excision operator removes a blocking cassette flanked by
-    recognition sites at a permissive genomic locus, thereby placing a strong constitutive promoter under
-    direct control of a high-output effector, converting a conditional trigger into a switchable, high-amplitude
-    reporter module.
+  abstract_form: 'A site-specific irreversible excision operator removes a blocking
+    cassette flanked by recognition sites at a permissive genomic locus, thereby placing
+    a strong constitutive promoter under direct control of a high-output effector,
+    converting a conditional trigger into a switchable, high-amplitude reporter module.
 
     '
-  before_state: 'A permissive genomic locus containing a transcriptionally active but weak endogenous
-    promoter, with a downstream effector gene flanked by recognition sites and a stop cassette that prevents
-    its expression regardless of upstream regulatory signals.
+  before_state: 'A permissive genomic locus containing a transcriptionally active
+    but weak endogenous promoter, with a downstream effector gene flanked by recognition
+    sites and a stop cassette that prevents its expression regardless of upstream
+    regulatory signals.
 
     '
-  obstacle: 'The endogenous promoter at the permissive locus is too weak to drive sufficient effector
-    output for detection, while alternative strong promoters inserted at random loci suffer from positional
-    effects and non-uniform expression, making reliable high-amplitude conditional activation impossible.
+  obstacle: 'The endogenous promoter at the permissive locus is too weak to drive
+    sufficient effector output for detection, while alternative strong promoters inserted
+    at random loci suffer from positional effects and non-uniform expression, making
+    reliable high-amplitude conditional activation impossible.
 
     '
-  transformation: 'Replace the weak endogenous promoter with a strong constitutive promoter positioned
-    upstream of the stop-flanked effector at the permissive locus, so that site-specific irreversible
-    excision of the stop cassette unleashes constitutively high transcription of the effector in any cell
-    type expressing the conditional trigger.
+  transformation: 'Replace the weak endogenous promoter with a strong constitutive
+    promoter positioned upstream of the stop-flanked effector at the permissive locus,
+    so that site-specific irreversible excision of the stop cassette unleashes constitutively
+    high transcription of the effector in any cell type expressing the conditional
+    trigger.
 
     '
-  invariant_exploited: 'The permissive locus supports stable, uniform integration and transcriptional
-    competence across diverse cell types; the constitutive promoter''s activity is independent of the
-    locus''s native regulatory context, so the excision event alone determines whether the effector is
-    expressed.
+  invariant_exploited: 'The permissive locus supports stable, uniform integration
+    and transcriptional competence across diverse cell types; the constitutive promoter''s
+    activity is independent of the locus''s native regulatory context, so the excision
+    event alone determines whether the effector is expressed.
 
     '
-  cost_paid: 'Requires generation of targeted genomic integrations (labor-intensive, multi-step cloning
-    and selection); expression level is constitutive and irreversible once triggered, precluding temporal
-    control; potential for subtle phenotypic effects from high-level exogenous expression; characterization
-    limited to conditions and tissues empirically validated.
+  cost_paid: 'Requires generation of targeted genomic integrations (labor-intensive,
+    multi-step cloning and selection); expression level is constitutive and irreversible
+    once triggered, precluding temporal control; potential for subtle phenotypic effects
+    from high-level exogenous expression; characterization limited to conditions and
+    tissues empirically validated.
 
     '
   preconditions:
-  - A permissive genomic locus with demonstrated stable integration and transcriptional competence across
-    target cell types
-  - A site-specific irreversible excision mechanism with recognition sites flanking a stop cassette
-  - A strong constitutive promoter element that functions independently of the locus's native regulatory
-    environment
-  - A detectable effector (e.g., fluorescent protein, optogenetic actuator) whose output can be quantified
-    or imaged
+  - A permissive genomic locus with demonstrated stable integration and transcriptional
+    competence across target cell types
+  - A site-specific irreversible excision mechanism with recognition sites flanking
+    a stop cassette
+  - A strong constitutive promoter element that functions independently of the locus's
+    native regulatory environment
+  - A detectable effector (e.g., fluorescent protein, optogenetic actuator) whose
+    output can be quantified or imaged
   failure_modes:
-  - If the conditional trigger is expressed heterogeneously, transiently, or outside expected cell types,
-    the reporter will produce misleading or unexpected activation patterns
-  - If the permissive locus is silenced or subject to positional effects in certain tissues or developmental
-    stages, expression will be unreliable or absent
-  - If the effector's subcellular distribution is inherently punctate or compartmentalized, process-level
-    tracing or uniform cytoplasmic labeling may be limited
-  - High-level constitutive expression of exogenous proteins may produce subtle phenotypes not detectable
-    in standard viability assays
+  - If the conditional trigger is expressed heterogeneously, transiently, or outside
+    expected cell types, the reporter will produce misleading or unexpected activation
+    patterns
+  - If the permissive locus is silenced or subject to positional effects in certain
+    tissues or developmental stages, expression will be unreliable or absent
+  - If the effector's subcellular distribution is inherently punctate or compartmentalized,
+    process-level tracing or uniform cytoplasmic labeling may be limited
+  - High-level constitutive expression of exogenous proteins may produce subtle phenotypes
+    not detectable in standard viability assays
 sources:
 - id: PMC-2840225
-  title: A robust and high-throughput Cre reporting and characterization system for the whole mouse brain
+  title: A robust and high-throughput Cre reporting and characterization system for
+    the whole mouse brain
   url: https://doi.org/10.1038/nn.2467
 solves:
 - P-a-robust-and-high-throughput-cre-reporting-and-character
@@ -200,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2004.02147
 kind: solved_problem
-title: 'BiSeNet V2: Bilateral Network with Guided Aggregation for Real-Time Semantic Segmentation'
+title: 'BiSeNet V2: Bilateral Network with Guided Aggregation for Real-Time Semantic
+  Segmentation'
 year: 2021
 streams:
 - computer-science
@@ -12,127 +13,150 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 959067f9201fbbe1e1ed3e503e7b37c6f6173f4a9878689a7da29249de422640
-one_sentence_insight: Splitting spatial detail and categorical semantics into two purpose-built parallel
-  branches, then fusing them with a guided aggregation layer, achieves both high accuracy and real-time
-  speed in semantic segmentation.
-the_trick: A wide-and-shallow Detail Branch preserves low-level spatial information at high resolution
-  while a narrow-and-deep Semantic Branch (channel ratio λ ≈ 1/4) efficiently captures global context
-  with large receptive fields. A Bilateral Guided Aggregation Layer merges the two feature maps via sigmoid-gated
-  element-wise multiplication, letting semantic context selectively amplify or suppress detail features
-  bidirectionally.
-counterfactual: Without the bilateral split, a single backbone must encode both fine spatial detail and
-  high-level semantics simultaneously, which inflates computation and memory access cost and forces a
-  direct trade-off between accuracy and inference speed. Existing acceleration shortcuts (shrinking input
-  resolution or pruning channels) destroy low-level detail, causing dramatic accuracy drops.
+one_sentence_insight: Splitting spatial detail and categorical semantics into two
+  purpose-built parallel branches, then fusing them with a guided aggregation layer,
+  achieves both high accuracy and real-time speed in semantic segmentation.
+the_trick: A wide-and-shallow Detail Branch preserves low-level spatial information
+  at high resolution while a narrow-and-deep Semantic Branch (channel ratio λ ≈ 1/4)
+  efficiently captures global context with large receptive fields. A Bilateral Guided
+  Aggregation Layer merges the two feature maps via sigmoid-gated element-wise multiplication,
+  letting semantic context selectively amplify or suppress detail features bidirectionally.
+counterfactual: Without the bilateral split, a single backbone must encode both fine
+  spatial detail and high-level semantics simultaneously, which inflates computation
+  and memory access cost and forces a direct trade-off between accuracy and inference
+  speed. Existing acceleration shortcuts (shrinking input resolution or pruning channels)
+  destroy low-level detail, causing dramatic accuracy drops.
 enabling_conditions:
-- Low-level spatial detail and high-level categorical semantics are separable into complementary signal
-  types that can be processed independently.
+- Low-level spatial detail and high-level categorical semantics are separable into
+  complementary signal types that can be processed independently.
 - A lightweight fusion mechanism (sigmoid-gated element-wise product) can merge heterogeneous-resolution
   feature maps without significant overhead.
-- Auxiliary booster heads can provide additional training supervision at zero inference cost.
+- Auxiliary booster heads can provide additional training supervision at zero inference
+  cost.
 problem_structure:
-  objects: Input images (H×W×3), multi-scale feature maps at different resolutions and channel widths,
-    per-pixel semantic label maps, and learned convolutional weights across two parallel branches.
-  unknown: A per-pixel semantic label assignment (segmentation map) that simultaneously maximizes accuracy
-    (mean IoU) and inference throughput (FPS).
-  constraints: Real-time inference budget (≥30 FPS on a single GPU); the Detail Branch must operate at
-    1/8 input resolution; the Semantic Branch channel capacity is scaled by ratio λ; memory access cost
-    must remain low despite high spatial dimensions in the Detail Branch.
-  objective: Maximize mean Intersection-over-Union (mIoU) on segmentation benchmarks subject to a hard
-    real-time latency constraint on fixed hardware.
-  regime: Real-time dense prediction on standard-resolution urban driving scenes (e.g., Cityscapes 2048×1024)
-    with single-GPU inference budgets.
-  invariants: The Detail Branch always outputs at 1/8 input resolution regardless of scene content; the
-    Semantic Branch receptive field grows monotonically with depth; the guided aggregation gate values
-    are always in (0,1) by construction of the sigmoid.
+  objects: Input images (H×W×3), multi-scale feature maps at different resolutions
+    and channel widths, per-pixel semantic label maps, and learned convolutional weights
+    across two parallel branches.
+  unknown: A per-pixel semantic label assignment (segmentation map) that simultaneously
+    maximizes accuracy (mean IoU) and inference throughput (FPS).
+  constraints: Real-time inference budget (≥30 FPS on a single GPU); the Detail Branch
+    must operate at 1/8 input resolution; the Semantic Branch channel capacity is
+    scaled by ratio λ; memory access cost must remain low despite high spatial dimensions
+    in the Detail Branch.
+  objective: Maximize mean Intersection-over-Union (mIoU) on segmentation benchmarks
+    subject to a hard real-time latency constraint on fixed hardware.
+  regime: Real-time dense prediction on standard-resolution urban driving scenes (e.g.,
+    Cityscapes 2048×1024) with single-GPU inference budgets.
+  invariants: The Detail Branch always outputs at 1/8 input resolution regardless
+    of scene content; the Semantic Branch receptive field grows monotonically with
+    depth; the guided aggregation gate values are always in (0,1) by construction
+    of the sigmoid.
 failed_attempts:
-- approach: Dilation backbones (removing downsampling and upsampling filters to preserve resolution)
+- approach: Dilation backbones (removing downsampling and upsampling filters to preserve
+    resolution)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Removing downsampling operations to retain full spatial resolution causes heavy computation
-    complexity and excessive memory footprint, making real-time inference infeasible.
+  why_it_failed: Removing downsampling operations to retain full spatial resolution
+    causes heavy computation complexity and excessive memory footprint, making real-time
+    inference infeasible.
   span: s:006
 - approach: Encoder-decoder backbones with top-down and skip connections
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The numerous skip and top-down connections between encoder and decoder stages are unfriendly
-    to memory access cost, slowing inference despite achieving good accuracy.
+  why_it_failed: The numerous skip and top-down connections between encoder and decoder
+    stages are unfriendly to memory access cost, slowing inference despite achieving
+    good accuracy.
   span: s:006
 - approach: Input restricting (shrinking input resolution to accelerate inference)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Reducing input resolution discards low-level spatial details and spatial capacity, leading
-    to a considerable accuracy decrease that is unacceptable for high-quality segmentation.
+  why_it_failed: Reducing input resolution discards low-level spatial details and
+    spatial capacity, leading to a considerable accuracy decrease that is unacceptable
+    for high-quality segmentation.
   span: s:007
 - approach: Channel pruning (reducing channel count in early stages)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Pruning channels in early stages sacrifices low-level detail representation, causing
-    dramatic accuracy drops because the network can no longer encode fine spatial boundaries and textures.
+  why_it_failed: Pruning channels in early stages sacrifices low-level detail representation,
+    causing dramatic accuracy drops because the network can no longer encode fine
+    spatial boundaries and textures.
   span: s:007
 operator_interface:
   requires:
-  - A signal decomposable into low-frequency semantic content and high-frequency spatial detail
-  - A resolution hierarchy where at least two distinct spatial scales carry complementary information
+  - A signal decomposable into low-frequency semantic content and high-frequency spatial
+    detail
+  - A resolution hierarchy where at least two distinct spatial scales carry complementary
+    information
   - A fusion point where both pathways can be brought to a common spatial resolution
   produces:
-  - A fused representation encoding both fine-grained spatial detail and global categorical context at
-    a single output resolution
-  - Real-time inference throughput with accuracy comparable to deeper single-pathway architectures
+  - A fused representation encoding both fine-grained spatial detail and global categorical
+    context at a single output resolution
+  - Real-time inference throughput with accuracy comparable to deeper single-pathway
+    architectures
   conflicts_with:
-  - Tasks where detail and semantics are inseparable at every spatial scale, making the bilateral split
-    uninformative
-  - Tasks requiring output resolution finer than the detail branch's final stride allows
+  - Tasks where detail and semantics are inseparable at every spatial scale, making
+    the bilateral split uninformative
+  - Tasks requiring output resolution finer than the detail branch's final stride
+    allows
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a joint estimation problem into two parallel pathways optimized for different
-    information types (high-frequency detail vs. low-frequency context), then fuse via a gated aggregation
-    layer that lets the context pathway modulate the detail pathway''s response.
+  abstract_form: 'Decompose a joint estimation problem into two parallel pathways
+    optimized for different information types (high-frequency detail vs. low-frequency
+    context), then fuse via a gated aggregation layer that lets the context pathway
+    modulate the detail pathway''s response.
 
     '
-  before_state: 'A single monolithic processing pathway must simultaneously encode fine-grained spatial
-    detail and coarse categorical semantics, forcing a trade-off between channel width (needed for detail)
-    and depth/receptive-field size (needed for semantics) under a fixed compute budget.
+  before_state: 'A single monolithic processing pathway must simultaneously encode
+    fine-grained spatial detail and coarse categorical semantics, forcing a trade-off
+    between channel width (needed for detail) and depth/receptive-field size (needed
+    for semantics) under a fixed compute budget.
 
     '
-  obstacle: 'A single backbone carrying both responsibilities incurs superlinear compute cost: wide channels
-    at high resolution are expensive for semantic depth, and deep downsampling destroys spatial detail—no
-    single depth-width configuration optimally serves both information types.
+  obstacle: 'A single backbone carrying both responsibilities incurs superlinear compute
+    cost: wide channels at high resolution are expensive for semantic depth, and deep
+    downsampling destroys spatial detail—no single depth-width configuration optimally
+    serves both information types.
 
     '
-  transformation: 'Split the processing pipeline into (1) a wide-shallow branch preserving high spatial
-    resolution for detail features and (2) a narrow-deep branch with aggressive downsampling for semantic
-    features; fuse by upsampling the semantic branch and applying a sigmoid-gated element-wise product
-    σ(conv(up(sem))) ⊙ detail, letting context modulate detail responses bidirectionally.
+  transformation: 'Split the processing pipeline into (1) a wide-shallow branch preserving
+    high spatial resolution for detail features and (2) a narrow-deep branch with
+    aggressive downsampling for semantic features; fuse by upsampling the semantic
+    branch and applying a sigmoid-gated element-wise product σ(conv(up(sem))) ⊙ detail,
+    letting context modulate detail responses bidirectionally.
 
     '
-  invariant_exploited: 'The approximate separability of spatial detail (high-frequency, local) and categorical
-    semantics (low-frequency, global) in natural signals, allowing each to be processed at its native
-    scale without interference until a final gated fusion step.
+  invariant_exploited: 'The approximate separability of spatial detail (high-frequency,
+    local) and categorical semantics (low-frequency, global) in natural signals, allowing
+    each to be processed at its native scale without interference until a final gated
+    fusion step.
 
     '
-  cost_paid: 'The semantic branch operates at reduced channel capacity (ratio λ < 1), potentially starving
-    it of representational width; the detail branch is capped at a fixed output stride (e.g., 1/8), limiting
-    the finest resolvable detail; the fusion layer adds a small but non-zero overhead; auxiliary training
-    heads add training-time cost (though zero inference cost).
+  cost_paid: 'The semantic branch operates at reduced channel capacity (ratio λ <
+    1), potentially starving it of representational width; the detail branch is capped
+    at a fixed output stride (e.g., 1/8), limiting the finest resolvable detail; the
+    fusion layer adds a small but non-zero overhead; auxiliary training heads add
+    training-time cost (though zero inference cost).
 
     '
   preconditions:
-  - The input signal admits a meaningful decomposition into spatially-local detail and globally-contextual
-    semantics
-  - The two information types can be processed at different spatial resolutions without catastrophic information
-    loss
-  - A common resolution exists at which both pathways' outputs can be meaningfully combined
+  - The input signal admits a meaningful decomposition into spatially-local detail
+    and globally-contextual semantics
+  - The two information types can be processed at different spatial resolutions without
+    catastrophic information loss
+  - A common resolution exists at which both pathways' outputs can be meaningfully
+    combined
   failure_modes:
-  - When detail and semantics are tightly coupled at all scales (e.g., fine-grained texture classification),
-    the bilateral split loses its advantage over a unified pathway
-  - When the channel ratio λ is set too aggressively low, the semantic branch cannot encode sufficient
-    context, degrading fusion quality
-  - When the required output resolution exceeds the detail branch's final stride, fine-grained boundaries
-    are irrecoverably lost
+  - When detail and semantics are tightly coupled at all scales (e.g., fine-grained
+    texture classification), the bilateral split loses its advantage over a unified
+    pathway
+  - When the channel ratio λ is set too aggressively low, the semantic branch cannot
+    encode sufficient context, degrading fusion quality
+  - When the required output resolution exceeds the detail branch's final stride,
+    fine-grained boundaries are irrecoverably lost
 sources:
 - id: ARXIV-2004.02147
-  title: 'BiSeNet V2: Bilateral Network with Guided Aggregation for Real-Time Semantic Segmentation'
+  title: 'BiSeNet V2: Bilateral Network with Guided Aggregation for Real-Time Semantic
+    Segmentation'
   url: https://doi.org/10.1007/s11263-021-01515-2
 solves:
 - P-bisenet-v2-bilateral-network-with-guided-aggregation-for
@@ -176,6 +200,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

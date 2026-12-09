@@ -12,123 +12,145 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 0d260dcc01dd2de6df52060286da94eaa1e763b78a075406696398db9279cf28
-one_sentence_insight: Climate-induced variations in global wildfire danger lengthened fire weather seasons
-  across 25.3% of Earth's vegetated surface, raising global mean season length by 18.7%.
-the_trick: Convert daily weather from three independent reanalysis datasets into three normalized fire
-  danger indices, then define fire weather season length as the count of days each year when danger exceeds
-  half its value range. Average all nine index–dataset combinations into an ensemble mean so no single
-  reanalysis or index dominates the trend signal.
-counterfactual: Without this climate-only metric, changes in fire weather would be confounded with ignition
-  availability, fuel availability, and human suppression, which can prevent dangerous weather from becoming
-  realized burned area. A single index or dataset would also leave the trend estimate vulnerable to reanalysis-specific
+one_sentence_insight: Climate-induced variations in global wildfire danger lengthened
+  fire weather seasons across 25.3% of Earth's vegetated surface, raising global mean
+  season length by 18.7%.
+the_trick: Convert daily weather from three independent reanalysis datasets into three
+  normalized fire danger indices, then define fire weather season length as the count
+  of days each year when danger exceeds half its value range. Average all nine index–dataset
+  combinations into an ensemble mean so no single reanalysis or index dominates the
+  trend signal.
+counterfactual: Without this climate-only metric, changes in fire weather would be
+  confounded with ignition availability, fuel availability, and human suppression,
+  which can prevent dangerous weather from becoming realized burned area. A single
+  index or dataset would also leave the trend estimate vulnerable to reanalysis-specific
   biases.
 enabling_conditions:
-- Three sub-daily global meteorological reanalysis datasets (NCEP, NCEP-DOE II, ECMWF Interim) providing
-  comparable daily inputs across 35 years
-- Three established fire danger indices (US Burning Index, Canadian FWI, Australian McArthur FFI) capturing
-  ignitability, spread rate, and control difficulty
-- Normalization and resampling pipeline allowing the three indices to be combined on a common scale across
-  grids
-- Ensemble averaging across nine index–dataset combinations to reduce single-source dependence
-- Mann–Kendall trend tests with serial autocorrelation correction and Theil–Sen slope estimators for robust
-  trend detection
+- Three sub-daily global meteorological reanalysis datasets (NCEP, NCEP-DOE II, ECMWF
+  Interim) providing comparable daily inputs across 35 years
+- Three established fire danger indices (US Burning Index, Canadian FWI, Australian
+  McArthur FFI) capturing ignitability, spread rate, and control difficulty
+- Normalization and resampling pipeline allowing the three indices to be combined
+  on a common scale across grids
+- Ensemble averaging across nine index–dataset combinations to reduce single-source
+  dependence
+- Mann–Kendall trend tests with serial autocorrelation correction and Theil–Sen slope
+  estimators for robust trend detection
 problem_structure:
-  objects: Daily sub-daily surface meteorological fields (temperature, humidity, pressure, precipitation,
-    snow depth, wind) from three global reanalysis products, mapped onto a spatial grid and converted
-    into three normalized fire danger indices per grid cell per year.
-  unknown: Annual fire weather season length per grid cell and its temporal trend over 1979–2013, expressed
-    as days per year above a half-range threshold.
-  constraints: Fire danger indices describe ignitability and spread potential, not realized burning; actual
-    fire activity may be zero regardless of danger due to missing ignitions, unavailable fuel, or human
-    suppression. Reanalysis datasets differ in temporal resolution (six-hourly vs three-hourly) and spatial
-    coverage, requiring normalization and resampling.
-  objective: Identify and quantify climate-driven trends in fire weather season length globally, independent
-    of ignition, fuel, and suppression effects, and validate the metric against observed burned area and
-    carbon flux.
-  regime: Global land surface over 35 years (1979–2013) at coarse spatial resolution, using daily-to-sub-daily
-    meteorological reanalysis data; trends assessed via non-parametric methods robust to serial autocorrelation.
-  invariants: The half-range threshold definition of fire weather season length is fixed and applied uniformly
-    across all grid cells and years; the ensemble mean across nine index–dataset combinations is the single
-    reported metric per location.
+  objects: Daily sub-daily surface meteorological fields (temperature, humidity, pressure,
+    precipitation, snow depth, wind) from three global reanalysis products, mapped
+    onto a spatial grid and converted into three normalized fire danger indices per
+    grid cell per year.
+  unknown: Annual fire weather season length per grid cell and its temporal trend
+    over 1979–2013, expressed as days per year above a half-range threshold.
+  constraints: Fire danger indices describe ignitability and spread potential, not
+    realized burning; actual fire activity may be zero regardless of danger due to
+    missing ignitions, unavailable fuel, or human suppression. Reanalysis datasets
+    differ in temporal resolution (six-hourly vs three-hourly) and spatial coverage,
+    requiring normalization and resampling.
+  objective: Identify and quantify climate-driven trends in fire weather season length
+    globally, independent of ignition, fuel, and suppression effects, and validate
+    the metric against observed burned area and carbon flux.
+  regime: Global land surface over 35 years (1979–2013) at coarse spatial resolution,
+    using daily-to-sub-daily meteorological reanalysis data; trends assessed via non-parametric
+    methods robust to serial autocorrelation.
+  invariants: The half-range threshold definition of fire weather season length is
+    fixed and applied uniformly across all grid cells and years; the ensemble mean
+    across nine index–dataset combinations is the single reported metric per location.
 failed_attempts:
-- approach: Using landscape-scale fire behaviour models directly to infer climate-driven burned area changes
+- approach: Using landscape-scale fire behaviour models directly to infer climate-driven
+    burned area changes
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Landscape-scale fire behaviour depends on local weather, but biome-level wildfire potential
-    is better represented by fire danger indices tied to daily synoptic weather patterns; direct fire
-    behaviour models conflate weather potential with ignition, fuel, and suppression effects.
+  why_it_failed: Landscape-scale fire behaviour depends on local weather, but biome-level
+    wildfire potential is better represented by fire danger indices tied to daily
+    synoptic weather patterns; direct fire behaviour models conflate weather potential
+    with ignition, fuel, and suppression effects.
   span: s:006
-- approach: Treating fire danger indices as direct predictors of realized burned area without accounting
-    for non-climatic barriers
+- approach: Treating fire danger indices as direct predictors of realized burned area
+    without accounting for non-climatic barriers
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Actual fire activity can fail to appear even when weather is dangerous because fires
-    may not ignite, fuel may be unavailable, or humans may suppress fires, making weather-only metrics
-    insufficient as direct burned-area predictors.
+  why_it_failed: Actual fire activity can fail to appear even when weather is dangerous
+    because fires may not ignite, fuel may be unavailable, or humans may suppress
+    fires, making weather-only metrics insufficient as direct burned-area predictors.
   span: s:022
-- approach: Relying on a single reanalysis dataset or single fire danger index for global trend estimation
+- approach: Relying on a single reanalysis dataset or single fire danger index for
+    global trend estimation
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: A global trend study needed comparable daily inputs across decades, and any single reanalysis
-    or index carries dataset-specific biases; the solution required three datasets crossed with three
-    indices and ensemble averaging to reduce dependence on any single source.
+  why_it_failed: A global trend study needed comparable daily inputs across decades,
+    and any single reanalysis or index carries dataset-specific biases; the solution
+    required three datasets crossed with three indices and ensemble averaging to reduce
+    dependence on any single source.
   span: s:007
 operator_interface:
   requires:
-  - Daily scalar time-series from multiple independent measurement sources over a common spatial grid
+  - Daily scalar time-series from multiple independent measurement sources over a
+    common spatial grid
   - A bounded quantity whose range can be meaningfully normalized to a common scale
-  - Sufficient temporal coverage (multi-decade) for trend detection after autocorrelation correction
+  - Sufficient temporal coverage (multi-decade) for trend detection after autocorrelation
+    correction
   produces:
-  - A single ensemble-mean annual duration metric per spatial cell, normalized and comparable across sources
+  - A single ensemble-mean annual duration metric per spatial cell, normalized and
+    comparable across sources
   - Trend slopes and significance estimates robust to serial autocorrelation
   conflicts_with:
-  - When the measured quantity's occurrence depends on factors outside the measured domain (e.g., ignition,
-    suppression, availability), the duration metric decouples from realized outcomes
+  - When the measured quantity's occurrence depends on factors outside the measured
+    domain (e.g., ignition, suppression, availability), the duration metric decouples
+    from realized outcomes
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a multi-factor, multi-source, multi-index system into a single comparable scalar
-    duration metric by normalizing heterogeneous daily signals to a common scale, applying a uniform half-range
-    threshold-crossing rule per cycle, and ensemble-averaging across all source–index combinations.
+  abstract_form: 'Reduce a multi-factor, multi-source, multi-index system into a single
+    comparable scalar duration metric by normalizing heterogeneous daily signals to
+    a common scale, applying a uniform half-range threshold-crossing rule per cycle,
+    and ensemble-averaging across all source–index combinations.
 
     '
-  before_state: 'Multiple heterogeneous daily time-series from distinct measurement sources, each producing
-    a different scale and distribution of a latent danger/risk signal, with no common unit or comparable
-    threshold.
+  before_state: 'Multiple heterogeneous daily time-series from distinct measurement
+    sources, each producing a different scale and distribution of a latent danger/risk
+    signal, with no common unit or comparable threshold.
 
     '
-  obstacle: 'The target quantity (climate-driven potential) is confounded by factors outside the measurement
-    domain (ignition availability, resource state, active suppression), and no single source or index
-    provides a reliable global trend signal over decades.
+  obstacle: 'The target quantity (climate-driven potential) is confounded by factors
+    outside the measurement domain (ignition availability, resource state, active
+    suppression), and no single source or index provides a reliable global trend signal
+    over decades.
 
     '
-  transformation: '(1) Normalize each daily signal to a common [0,1] scale per spatial cell. (2) For each
-    year, compute the half-range threshold and count days exceeding it, yielding an annual duration. (3)
-    Average all source–index duration estimates into a single ensemble mean per cell per year. (4) Apply
-    autocorrelation-corrected non-parametric trend tests on the ensemble series.
+  transformation: '(1) Normalize each daily signal to a common [0,1] scale per spatial
+    cell. (2) For each year, compute the half-range threshold and count days exceeding
+    it, yielding an annual duration. (3) Average all source–index duration estimates
+    into a single ensemble mean per cell per year. (4) Apply autocorrelation-corrected
+    non-parametric trend tests on the ensemble series.
 
     '
-  invariant_exploited: 'The half-range threshold is invariant to monotone rescaling of the normalized
-    signal, so the duration count is preserved under any consistent linear normalization, enabling cross-source
-    comparability without requiring physical unit alignment.
+  invariant_exploited: 'The half-range threshold is invariant to monotone rescaling
+    of the normalized signal, so the duration count is preserved under any consistent
+    linear normalization, enabling cross-source comparability without requiring physical
+    unit alignment.
 
     '
-  cost_paid: 'Loss of within-season severity information (only duration is retained, not intensity distribution);
-    ensemble averaging dilutes source-specific signal; the metric cannot capture realized outcomes when
-    the underlying process requires factors outside the measured domain.
+  cost_paid: 'Loss of within-season severity information (only duration is retained,
+    not intensity distribution); ensemble averaging dilutes source-specific signal;
+    the metric cannot capture realized outcomes when the underlying process requires
+    factors outside the measured domain.
 
     '
   preconditions:
-  - Each source provides daily-resolution scalar measurements over a shared spatial grid for the full
-    study period
+  - Each source provides daily-resolution scalar measurements over a shared spatial
+    grid for the full study period
   - The latent signal is bounded and its range is estimable from the observed data
-  - Serial autocorrelation in the trend statistic can be mitigated by a known correction procedure
+  - Serial autocorrelation in the trend statistic can be mitigated by a known correction
+    procedure
   failure_modes:
-  - When the latent process requires an external trigger (e.g., ignition) that is absent regardless of
-    signal magnitude, the duration metric overestimates realized outcomes
-  - When within-season intensity variation carries the dominant signal, duration-only aggregation loses
-    critical information
-  - When sources disagree systematically (not just stochastically), ensemble averaging masks structural
-    disagreement rather than resolving it
+  - When the latent process requires an external trigger (e.g., ignition) that is
+    absent regardless of signal magnitude, the duration metric overestimates realized
+    outcomes
+  - When within-season intensity variation carries the dominant signal, duration-only
+    aggregation loses critical information
+  - When sources disagree systematically (not just stochastically), ensemble averaging
+    masks structural disagreement rather than resolving it
 sources:
 - id: PMC-4803474
   title: Climate-induced variations in global wildfire danger from 1979 to 2013
@@ -172,6 +194,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

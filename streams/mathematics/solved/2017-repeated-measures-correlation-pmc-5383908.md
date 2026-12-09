@@ -12,17 +12,20 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 5321c0b09ac0aaddf71d745d50a2070627c7210682b2dc758a3826796686b57e
-one_sentence_insight: Rmcorr finds the common within-individual association for paired repeated measures
-  by adjusting for inter-individual variability via ANCOVA, preserving independence assumptions.
-the_trick: The method uses a one-way ANCOVA where participant identity serves as the factor and the second
-  measure serves as the covariate, which statistically removes between-participant variance by fitting
-  parallel regression lines with varying intercepts. This yields a single common slope (the rmcorr coefficient)
-  that captures the shared within-individual linear association without violating the independence-of-errors
+one_sentence_insight: Rmcorr finds the common within-individual association for paired
+  repeated measures by adjusting for inter-individual variability via ANCOVA, preserving
+  independence assumptions.
+the_trick: The method uses a one-way ANCOVA where participant identity serves as the
+  factor and the second measure serves as the covariate, which statistically removes
+  between-participant variance by fitting parallel regression lines with varying intercepts.
+  This yields a single common slope (the rmcorr coefficient) that captures the shared
+  within-individual linear association without violating the independence-of-errors
   assumption.
-counterfactual: Without the ANCOVA adjustment, simple Pearson correlation or regression applied to non-independent
-  repeated observations produces biased results because errors within the same participant are correlated.
-  Averaging repeated measures per participant to restore independence discards meaningful individual differences
-  and can yield misleading or specious conclusions.
+counterfactual: Without the ANCOVA adjustment, simple Pearson correlation or regression
+  applied to non-independent repeated observations produces biased results because
+  errors within the same participant are correlated. Averaging repeated measures per
+  participant to restore independence discards meaningful individual differences and
+  can yield misleading or specious conclusions.
 enabling_conditions:
 - Two or more continuous paired measures per participant assessed on multiple occasions
 - Linearity of the within-participant relationship between the two measures
@@ -30,53 +33,60 @@ enabling_conditions:
 - Normality of errors (standard GLM assumptions except independence)
 - Sufficient data per participant to estimate within-participant slopes
 problem_structure:
-  objects: Paired continuous measurements (X, Y) collected on multiple occasions for multiple individuals,
-    where each individual contributes a cluster of non-independent observations.
-  unknown: The common within-individual regression slope (rmcorr coefficient r_rm), bounded in [-1, 1],
-    representing the strength and direction of the shared linear association.
-  constraints: Observations within the same participant are non-independent; between-participant variability
-    must be removed without discarding within-participant information; the model must reduce to a standard
-    ANCOVA framework with participant as factor.
-  objective: Estimate a single common slope that best fits the within-participant linear relationship
-    across all individuals, maximizing degrees of freedom and statistical power relative to averaged-data
-    approaches.
-  regime: Finite-sample repeated-measures designs with k occasions per participant and N participants;
-    degrees of freedom scale as (k-1) times the standard Pearson df (N-2).
-  invariants: The rmcorr coefficient sign matches the sign of the common slope beta; the coefficient is
-    bounded by -1 to 1; the parallel-lines structure (same slope, varying intercepts) is preserved across
-    all participants.
+  objects: Paired continuous measurements (X, Y) collected on multiple occasions for
+    multiple individuals, where each individual contributes a cluster of non-independent
+    observations.
+  unknown: The common within-individual regression slope (rmcorr coefficient r_rm),
+    bounded in [-1, 1], representing the strength and direction of the shared linear
+    association.
+  constraints: Observations within the same participant are non-independent; between-participant
+    variability must be removed without discarding within-participant information;
+    the model must reduce to a standard ANCOVA framework with participant as factor.
+  objective: Estimate a single common slope that best fits the within-participant
+    linear relationship across all individuals, maximizing degrees of freedom and
+    statistical power relative to averaged-data approaches.
+  regime: Finite-sample repeated-measures designs with k occasions per participant
+    and N participants; degrees of freedom scale as (k-1) times the standard Pearson
+    df (N-2).
+  invariants: The rmcorr coefficient sign matches the sign of the common slope beta;
+    the coefficient is bounded by -1 to 1; the parallel-lines structure (same slope,
+    varying intercepts) is preserved across all participants.
 failed_attempts:
-- approach: Simple Pearson, Kendall, or Spearman correlation applied directly to repeated measures data
+- approach: Simple Pearson, Kendall, or Spearman correlation applied directly to repeated
+    measures data
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These techniques assume independence of observations, which is violated when each participant
-    provides multiple data points, causing correlated errors within participants to bias the correlation
-    estimate.
+  why_it_failed: These techniques assume independence of observations, which is violated
+    when each participant provides multiple data points, causing correlated errors
+    within participants to bias the correlation estimate.
   span: s:006
 - approach: Averaging repeated measures per participant before computing correlation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Averaging resolves non-independence but discards within-participant variation and individual
-    differences, producing misleading results when meaningful inter-individual variability exists.
+  why_it_failed: Averaging resolves non-independence but discards within-participant
+    variation and individual differences, producing misleading results when meaningful
+    inter-individual variability exists.
   span: s:003
 - approach: MANOVA or repeated measures ANOVA
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods are designed for factorial experimental designs and are not suited for
-    modeling paired continuous data where the goal is to estimate a common within-participant association.
+  why_it_failed: These methods are designed for factorial experimental designs and
+    are not suited for modeling paired continuous data where the goal is to estimate
+    a common within-participant association.
   span: s:006
 - approach: Standard ANCOVA applied in its conventional role
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Conventional ANCOVA adjusts for a nuisance within-participant covariate, which is the
-    opposite of rmcorr's purpose of extracting the within-participant association itself.
+  why_it_failed: Conventional ANCOVA adjusts for a nuisance within-participant covariate,
+    which is the opposite of rmcorr's purpose of extracting the within-participant
+    association itself.
   span: s:006
 - approach: Multilevel (mixed-effects) modeling
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: While flexible, multilevel modeling requires substantially more data and is more challenging
-    to specify and interpret than simpler ANCOVA-based approaches, making it impractical for many repeated-measures
-    correlation problems.
+  why_it_failed: While flexible, multilevel modeling requires substantially more data
+    and is more challenging to specify and interpret than simpler ANCOVA-based approaches,
+    making it impractical for many repeated-measures correlation problems.
   span: s:005
 operator_interface:
   requires:
@@ -85,9 +95,10 @@ operator_interface:
   - Linearity of within-unit association (common or near-common slope)
   - Errors identically distributed and normally distributed within units
   produces:
-  - A single bounded correlation coefficient r_rm in [-1, 1] representing the common within-unit linear
+  - A single bounded correlation coefficient r_rm in [-1, 1] representing the common
+    within-unit linear association
+  - A common regression slope (beta) with sign indicating direction of within-unit
     association
-  - A common regression slope (beta) with sign indicating direction of within-unit association
   - Degrees of freedom scaled by (k-1) multiplier relative to simple Pearson df
   conflicts_with:
   - Heterogeneous slopes across units (rmcorr effect size collapses toward zero)
@@ -95,36 +106,40 @@ operator_interface:
   - Need to model varying slopes across units (requires multilevel modeling instead)
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Remove between-unit mean variance from paired observations via within-unit centering
-    (ANCOVA with unit as factor), then compute the common within-unit regression slope to yield a single
-    association coefficient that respects non-independence of repeated observations.
+  abstract_form: 'Remove between-unit mean variance from paired observations via within-unit
+    centering (ANCOVA with unit as factor), then compute the common within-unit regression
+    slope to yield a single association coefficient that respects non-independence
+    of repeated observations.
 
     '
-  before_state: 'A set of paired observations (X, Y) indexed by unit identity, where observations within
-    the same unit are correlated (non-independent) and between-unit means vary substantially, confounding
-    any naive pooled correlation.
+  before_state: 'A set of paired observations (X, Y) indexed by unit identity, where
+    observations within the same unit are correlated (non-independent) and between-unit
+    means vary substantially, confounding any naive pooled correlation.
 
     '
-  obstacle: 'Standard correlation/regression assumes independence of all observations; repeated observations
-    within a unit violate this, and averaging to restore independence destroys within-unit variance information
-    and can produce ecological fallacy.
+  obstacle: 'Standard correlation/regression assumes independence of all observations;
+    repeated observations within a unit violate this, and averaging to restore independence
+    destroys within-unit variance information and can produce ecological fallacy.
 
     '
-  transformation: 'Center both variables by their respective unit means (equivalent to ANCOVA with unit
-    as categorical factor and one measure as covariate), then regress the centered Y on centered X to
-    extract the common within-unit slope; the coefficient r_rm = sign(beta) * sqrt(1 - SS_error / SS_total_within)
-    summarizes the strength of the shared within-unit linear association.
+  transformation: 'Center both variables by their respective unit means (equivalent
+    to ANCOVA with unit as categorical factor and one measure as covariate), then
+    regress the centered Y on centered X to extract the common within-unit slope;
+    the coefficient r_rm = sign(beta) * sqrt(1 - SS_error / SS_total_within) summarizes
+    the strength of the shared within-unit linear association.
 
     '
-  invariant_exploited: 'Orthogonal decomposition of total variance into between-unit and within-unit components;
-    the within-unit subspace is orthogonal to the unit-mean subspace, allowing clean separation of nuisance
-    (between-unit) variance from signal (within-unit) variance without Frisch–Waugh–Lovell variance inflation
-    (the centering is exact projection, not partialling of collinear covariates).
+  invariant_exploited: 'Orthogonal decomposition of total variance into between-unit
+    and within-unit components; the within-unit subspace is orthogonal to the unit-mean
+    subspace, allowing clean separation of nuisance (between-unit) variance from signal
+    (within-unit) variance without Frisch–Waugh–Lovell variance inflation (the centering
+    is exact projection, not partialling of collinear covariates).
 
     '
-  cost_paid: 'Loss of between-unit variance information (by design); assumption of a single common slope
-    across all units (heterogeneity collapses the coefficient toward zero); degrees of freedom consumed
-    by unit intercepts reduce residual df relative to total N.
+  cost_paid: 'Loss of between-unit variance information (by design); assumption of
+    a single common slope across all units (heterogeneity collapses the coefficient
+    toward zero); degrees of freedom consumed by unit intercepts reduce residual df
+    relative to total N.
 
     '
   preconditions:
@@ -133,10 +148,12 @@ operator_card:
   - Within-unit relationship is approximately linear
   - Errors are normally distributed with equal variance within units
   failure_modes:
-  - Heterogeneous slopes across units cause the common-slope estimate to average toward zero, masking
-    unit-specific relationships
-  - Range restriction in either variable attenuates the coefficient without signaling the cause
-  - Very few repeated measures per unit (k=2) reduces df to near-zero, yielding unstable estimates
+  - Heterogeneous slopes across units cause the common-slope estimate to average toward
+    zero, masking unit-specific relationships
+  - Range restriction in either variable attenuates the coefficient without signaling
+    the cause
+  - Very few repeated measures per unit (k=2) reduces df to near-zero, yielding unstable
+    estimates
   - Non-linear within-unit relationships are poorly captured by a single linear slope
 sources:
 - id: PMC-5383908
@@ -181,6 +198,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

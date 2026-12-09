@@ -12,142 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 9cc846ad790a10ff02806dfa7c1c912c96cdf99b783e67762c731c200d8fa94b
-one_sentence_insight: A unified R toolbox that wraps every stage of the nonlinear least-squares workflow—from
-  visual starting-value preview through residual diagnostics to resampling—eliminates the ad-hoc patchwork
-  researchers previously needed.
-the_trick: The nlstools package bundles a complete diagnostic pipeline (preview, overview, nlsResiduals,
-  nlsContourRSS, nlsJack, nlsBoot) that all operate on standard nls objects without requiring users to
-  restructure their models. Each function addresses one stage of the workflow—initialization, convergence
-  summary, residual assumption checks, joint confidence regions, and robustness—so the entire nonlinear
-  regression process becomes a sequence of composable, validated steps rather than an opaque iterative
-  black box.
-counterfactual: Without the integrated toolbox, researchers frequently fell back on inappropriate linear
-  surrogates like polynomial regression or arbitrary data segmentation, or relied on specialized commercial
-  programs lacking flexibility, because convergence failures and sub-optimal estimates in iterative nonlinear
-  fitting were easy to miss without systematic diagnostics.
+one_sentence_insight: A unified R toolbox that wraps every stage of the nonlinear
+  least-squares workflow—from visual starting-value preview through residual diagnostics
+  to resampling—eliminates the ad-hoc patchwork researchers previously needed.
+the_trick: The nlstools package bundles a complete diagnostic pipeline (preview, overview,
+  nlsResiduals, nlsContourRSS, nlsJack, nlsBoot) that all operate on standard nls
+  objects without requiring users to restructure their models. Each function addresses
+  one stage of the workflow—initialization, convergence summary, residual assumption
+  checks, joint confidence regions, and robustness—so the entire nonlinear regression
+  process becomes a sequence of composable, validated steps rather than an opaque
+  iterative black box.
+counterfactual: Without the integrated toolbox, researchers frequently fell back on
+  inappropriate linear surrogates like polynomial regression or arbitrary data segmentation,
+  or relied on specialized commercial programs lacking flexibility, because convergence
+  failures and sub-optimal estimates in iterative nonlinear fitting were easy to miss
+  without systematic diagnostics.
 enabling_conditions:
-- R's nls() function provides a standard fit object that all diagnostic functions can consume without
-  model restructuring.
-- Beale's criterion gives an algebraic inequality defining joint confidence regions for nonlinear parameters,
-  enabling contour visualization.
-- Resampling methods (jackknife, bootstrap) are computationally feasible for the typical sample sizes
-  encountered in applied nonlinear regression.
+- R's nls() function provides a standard fit object that all diagnostic functions
+  can consume without model restructuring.
+- Beale's criterion gives an algebraic inequality defining joint confidence regions
+  for nonlinear parameters, enabling contour visualization.
+- Resampling methods (jackknife, bootstrap) are computationally feasible for the typical
+  sample sizes encountered in applied nonlinear regression.
 problem_structure:
-  objects: A nonlinear model function f(θ, x) mapping parameters θ ∈ R^p and predictor x to real-valued
-    predictions, observed data y ∈ R^n, and the residual sum of squares RSS(θ) = Σ(y_i − f(θ, x_i))^2
-    as a scalar objective surface over parameter space.
-  unknown: The optimal parameter vector θ̂ minimizing RSS, its standard errors, joint confidence region,
-    and diagnostic indicators of fit quality (residual normality, autocorrelation, influential observations).
-  constraints: Errors are assumed i.i.d. Gaussian with mean zero and constant variance σ²; parameter estimation
-    relies on iterative linearization (Gauss-Newton or similar) that requires reasonable starting values
-    and may converge to local minima; the number of convergence steps exceeding 10–20 signals potential
-    sub-optimality.
-  objective: Minimize RSS(θ) over θ ∈ R^p, then validate the solution through residual diagnostics, joint
-    confidence regions via Beale's criterion, and resampling-based robustness checks.
-  regime: Finite-sample regime typical of applied sciences (pharmacology, ecology, medicine) with moderate
-    n (e.g., n = 36) and small p (e.g., p = 3), where asymptotic t-based approximations are used but cross-validated
-    against bootstrap intervals.
-  invariants: The residual sum of squares at the optimum RSS_min is the fundamental scalar; Beale's threshold
-    RSS_min × [1 + (p/(n−p)) F_{1−α}(p, n−p)] defines a fixed boundary for the joint confidence region;
-    the parameter correlation matrix is invariant to reparameterization of the confidence region geometry.
+  objects: A nonlinear model function f(θ, x) mapping parameters θ ∈ R^p and predictor
+    x to real-valued predictions, observed data y ∈ R^n, and the residual sum of squares
+    RSS(θ) = Σ(y_i − f(θ, x_i))^2 as a scalar objective surface over parameter space.
+  unknown: The optimal parameter vector θ̂ minimizing RSS, its standard errors, joint
+    confidence region, and diagnostic indicators of fit quality (residual normality,
+    autocorrelation, influential observations).
+  constraints: Errors are assumed i.i.d. Gaussian with mean zero and constant variance
+    σ²; parameter estimation relies on iterative linearization (Gauss-Newton or similar)
+    that requires reasonable starting values and may converge to local minima; the
+    number of convergence steps exceeding 10–20 signals potential sub-optimality.
+  objective: Minimize RSS(θ) over θ ∈ R^p, then validate the solution through residual
+    diagnostics, joint confidence regions via Beale's criterion, and resampling-based
+    robustness checks.
+  regime: Finite-sample regime typical of applied sciences (pharmacology, ecology,
+    medicine) with moderate n (e.g., n = 36) and small p (e.g., p = 3), where asymptotic
+    t-based approximations are used but cross-validated against bootstrap intervals.
+  invariants: The residual sum of squares at the optimum RSS_min is the fundamental
+    scalar; Beale's threshold RSS_min × [1 + (p/(n−p)) F_{1−α}(p, n−p)] defines a
+    fixed boundary for the joint confidence region; the parameter correlation matrix
+    is invariant to reparameterization of the confidence region geometry.
 failed_attempts:
-- approach: Inappropriate linear surrogates such as polynomial regression or arbitrary data segmentation
+- approach: Inappropriate linear surrogates such as polynomial regression or arbitrary
+    data segmentation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Researchers abandoned nonlinear modeling entirely and resorted to linear approximations
-    because the iterative nature of nonlinear least-squares made convergence failures and sub-optimal
-    estimates easy to miss without systematic diagnostics, and no integrated toolbox existed to guide
-    the full workflow.
+  why_it_failed: Researchers abandoned nonlinear modeling entirely and resorted to
+    linear approximations because the iterative nature of nonlinear least-squares
+    made convergence failures and sub-optimal estimates easy to miss without systematic
+    diagnostics, and no integrated toolbox existed to guide the full workflow.
   span: s:002
-- approach: Manual trial-and-error for finding suitable starting values without automated preview
+- approach: Manual trial-and-error for finding suitable starting values without automated
+    preview
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Poor starting values or overly complex model equations frequently caused the iterative
-    linearization algorithm to stall or converge to local minima, and self-starting routines existed only
-    for select models (e.g., drc for segmented regression), leaving most users without automation.
+  why_it_failed: Poor starting values or overly complex model equations frequently
+    caused the iterative linearization algorithm to stall or converge to local minima,
+    and self-starting routines existed only for select models (e.g., drc for segmented
+    regression), leaving most users without automation.
   span: s:003
-- approach: Ad-hoc piecing together of diagnostic steps from separate packages or manual computation
+- approach: Ad-hoc piecing together of diagnostic steps from separate packages or
+    manual computation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Beyond initialization, users lacked integrated tools to assess goodness of fit, detect
-    influential observations, compute joint confidence regions, or perform resampling-based inference,
-    so statistical software simply did not include user-friendly routines for the full nonlinear regression
-    workflow.
+  why_it_failed: Beyond initialization, users lacked integrated tools to assess goodness
+    of fit, detect influential observations, compute joint confidence regions, or
+    perform resampling-based inference, so statistical software simply did not include
+    user-friendly routines for the full nonlinear regression workflow.
   span: s:005
 operator_interface:
   requires:
   - A parametric model with a differentiable or linearizable dependence on its parameters
   - Candidate starting values for all parameters (or a self-starting initialization)
-  - An iterative least-squares fitting engine that returns parameter estimates, RSS, and convergence metadata
-  - A residual vector of length n for n observations and p fitted parameters with n > p
+  - An iterative least-squares fitting engine that returns parameter estimates, RSS,
+    and convergence metadata
+  - A residual vector of length n for n observations and p fitted parameters with
+    n > p
   produces:
-  - A consolidated fit summary (parameter estimates, standard errors, t-statistics, p-values, RSS, convergence
-    step count, parameter correlation matrix)
-  - A four-panel residual diagnostic display (raw residuals, standardized residuals, autocorrelation,
-    normal Q-Q)
+  - A consolidated fit summary (parameter estimates, standard errors, t-statistics,
+    p-values, RSS, convergence step count, parameter correlation matrix)
+  - A four-panel residual diagnostic display (raw residuals, standardized residuals,
+    autocorrelation, normal Q-Q)
   - Joint confidence regions via Beale's criterion contour plots
   - Resampling-based confidence intervals (jackknife DFBETAs and bootstrap percentiles)
   conflicts_with:
-  - Models where the iterative fitting engine fails to converge on more than 50% of resampled datasets
-  - Models whose parameter surface is non-elliptical near the optimum, causing Beale contour regions to
-    underestimate true region extent
-  - Over-parameterized models where convergence step count exceeds 10–20, signaling sub-optimal or spurious
-    fits
+  - Models where the iterative fitting engine fails to converge on more than 50% of
+    resampled datasets
+  - Models whose parameter surface is non-elliptical near the optimum, causing Beale
+    contour regions to underestimate true region extent
+  - Over-parameterized models where convergence step count exceeds 10–20, signaling
+    sub-optimal or spurious fits
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A fragmented multi-stage diagnostic workflow for iterative parametric fitting is unified
-    into a single composable pipeline that chains initialization preview, consolidated fit summary, residual
-    diagnostics, joint confidence region computation, and resampling-based robustness checks, all operating
-    on a common fit-object interface without requiring model restructuring.
+  abstract_form: 'A fragmented multi-stage diagnostic workflow for iterative parametric
+    fitting is unified into a single composable pipeline that chains initialization
+    preview, consolidated fit summary, residual diagnostics, joint confidence region
+    computation, and resampling-based robustness checks, all operating on a common
+    fit-object interface without requiring model restructuring.
 
     '
-  before_state: 'An iterative parametric fitting problem where each diagnostic stage (starting-value assessment,
-    convergence checking, residual assumption testing, confidence region computation, influence/resampling
-    analysis) requires separate ad-hoc tooling, manual grid construction, or specialized external software,
-    and where the user cannot systematically verify whether the fit is valid.
+  before_state: 'An iterative parametric fitting problem where each diagnostic stage
+    (starting-value assessment, convergence checking, residual assumption testing,
+    confidence region computation, influence/resampling analysis) requires separate
+    ad-hoc tooling, manual grid construction, or specialized external software, and
+    where the user cannot systematically verify whether the fit is valid.
 
     '
-  obstacle: 'The iterative nature of the fitting procedure means convergence to a global optimum is not
-    guaranteed; poor initialization, overly complex parameter surfaces, or insufficient diagnostic coverage
-    cause silent failures or sub-optimal estimates that go undetected without a unified, stage-by-stage
-    verification pipeline.
+  obstacle: 'The iterative nature of the fitting procedure means convergence to a
+    global optimum is not guaranteed; poor initialization, overly complex parameter
+    surfaces, or insufficient diagnostic coverage cause silent failures or sub-optimal
+    estimates that go undetected without a unified, stage-by-stage verification pipeline.
 
     '
-  transformation: 'Bundle all diagnostic stages into a single toolbox operating on a shared fit-object
-    representation: (1) visual preview of candidate parameter sets against data with RSS computation,
-    (2) consolidated summary of estimates, standard errors, t-statistics, p-values, RSS, convergence steps,
-    and parameter correlation matrix, (3) four-panel residual diagnostic display (raw, standardized, autocorrelation,
-    normality), (4) joint confidence regions via the Beale criterion inequality RSS(θ) < RSS_min[1 + (p/(n−p))·F_{1−α}(p,
-    n−p)], (5) jackknife DFBETA influence measures and bootstrap percentile confidence intervals.
+  transformation: 'Bundle all diagnostic stages into a single toolbox operating on
+    a shared fit-object representation: (1) visual preview of candidate parameter
+    sets against data with RSS computation, (2) consolidated summary of estimates,
+    standard errors, t-statistics, p-values, RSS, convergence steps, and parameter
+    correlation matrix, (3) four-panel residual diagnostic display (raw, standardized,
+    autocorrelation, normality), (4) joint confidence regions via the Beale criterion
+    inequality RSS(θ) < RSS_min[1 + (p/(n−p))·F_{1−α}(p, n−p)], (5) jackknife DFBETA
+    influence measures and bootstrap percentile confidence intervals.
 
     '
-  invariant_exploited: 'The asymptotic normality of parameter estimates under standard regularity conditions,
-    which justifies the t-based confidence intervals and the F-distribution-based Beale criterion threshold;
-    additionally, the residual sum of squares as a scalar objective whose level sets define confidence
-    regions in parameter space.
+  invariant_exploited: 'The asymptotic normality of parameter estimates under standard
+    regularity conditions, which justifies the t-based confidence intervals and the
+    F-distribution-based Beale criterion threshold; additionally, the residual sum
+    of squares as a scalar objective whose level sets define confidence regions in
+    parameter space.
 
     '
-  cost_paid: 'Bootstrap resampling requires refitting the model B times (B typically ≥ 100), each of which
-    may fail to converge; contour-based confidence regions project onto 2-D parameter slices and therefore
-    underestimate the true joint region by ignoring uncertainty in the remaining p−2 dimensions; the pipeline
-    assumes the iterative fitting engine itself is correct and does not address global optimization.
+  cost_paid: 'Bootstrap resampling requires refitting the model B times (B typically
+    ≥ 100), each of which may fail to converge; contour-based confidence regions project
+    onto 2-D parameter slices and therefore underestimate the true joint region by
+    ignoring uncertainty in the remaining p−2 dimensions; the pipeline assumes the
+    iterative fitting engine itself is correct and does not address global optimization.
 
     '
   preconditions:
-  - The parametric model must be expressible as a deterministic function of parameters and input variables
-    plus additive noise
-  - The iterative fitting engine must converge (or nearly converge) for the original dataset
+  - The parametric model must be expressible as a deterministic function of parameters
+    and input variables plus additive noise
+  - The iterative fitting engine must converge (or nearly converge) for the original
+    dataset
   - The number of observations n must exceed the number of parameters p
   - Candidate starting values must be available or derivable from the data structure
   failure_modes:
-  - If the iterative fitting engine fails to converge on more than 50% of bootstrap resamples, the resampling
-    stage aborts with no result
-  - If starting values are so poor that the fit converges to a local minimum, all downstream diagnostics
-    are computed on a spurious solution
-  - Beale contour regions systematically underestimate the true joint confidence region because they do
-    not account for uncertainty in parameters projected out of the 2-D slice
-  - Convergence step counts exceeding 10–20 indicate poor initialization or model complexity but do not
-    automatically trigger correction
+  - If the iterative fitting engine fails to converge on more than 50% of bootstrap
+    resamples, the resampling stage aborts with no result
+  - If starting values are so poor that the fit converges to a local minimum, all
+    downstream diagnostics are computed on a spurious solution
+  - Beale contour regions systematically underestimate the true joint confidence region
+    because they do not account for uncertainty in parameters projected out of the
+    2-D slice
+  - Convergence step counts exceeding 10–20 indicate poor initialization or model
+    complexity but do not automatically trigger correction
 sources:
 - id: W2110339627
   title: 'A Toolbox for Nonlinear Regression in R: The Package nlstools'
@@ -193,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

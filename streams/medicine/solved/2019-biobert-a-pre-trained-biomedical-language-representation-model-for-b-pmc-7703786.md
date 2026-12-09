@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-7703786
 kind: solved_problem
-title: 'BioBERT: a pre-trained biomedical language representation model for biomedical text mining'
+title: 'BioBERT: a pre-trained biomedical language representation model for biomedical
+  text mining'
 year: 2019
 streams:
 - medicine
@@ -12,142 +13,160 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 26d716264dd94438c0e621029979d4d538bd84e8e2993b4f8765abbca5e2f004
-one_sentence_insight: Continuing BERT's masked-language-model pre-training on large biomedical corpora
-  rather than general-domain text closes the domain gap and yields state-of-the-art results across biomedical
-  NER, relation extraction, and question answering.
-the_trick: Take pre-trained BERT weights (from Wikipedia + BooksCorpus) and continue the same masked-language-model
-  objective on PubMed abstracts (4.5B words) and PMC full-text articles (13.5B words), keeping the architecture
-  and WordPiece vocabulary unchanged. This lets the model learn biomedical word distributions and subword
-  compositions without needing a new vocabulary or architecture, then fine-tune with minimal task-specific
+one_sentence_insight: Continuing BERT's masked-language-model pre-training on large
+  biomedical corpora rather than general-domain text closes the domain gap and yields
+  state-of-the-art results across biomedical NER, relation extraction, and question
+  answering.
+the_trick: Take pre-trained BERT weights (from Wikipedia + BooksCorpus) and continue
+  the same masked-language-model objective on PubMed abstracts (4.5B words) and PMC
+  full-text articles (13.5B words), keeping the architecture and WordPiece vocabulary
+  unchanged. This lets the model learn biomedical word distributions and subword compositions
+  without needing a new vocabulary or architecture, then fine-tune with minimal task-specific
   output layers for each downstream task.
-counterfactual: Without biomedical pre-training, BERT's micro-averaged F1 on NER was 2.01 points below
-  state-of-the-art task-specific models and its QA MRR was 7.0 points below the best published results,
-  because general-domain word distributions fail to capture biomedical vocabulary and relationships.
+counterfactual: Without biomedical pre-training, BERT's micro-averaged F1 on NER was
+  2.01 points below state-of-the-art task-specific models and its QA MRR was 7.0 points
+  below the best published results, because general-domain word distributions fail
+  to capture biomedical vocabulary and relationships.
 enabling_conditions:
-- Large-scale open-access biomedical corpora available (PubMed abstracts 4.5B words, PMC full-text 13.5B
-  words)
+- Large-scale open-access biomedical corpora available (PubMed abstracts 4.5B words,
+  PMC full-text 13.5B words)
 - Pre-trained BERT weights exist as a strong general-language initialization
-- WordPiece subword tokenization can decompose unseen biomedical terms into known subword fragments without
-  vocabulary expansion
-- Transformer encoder architecture is task-agnostic enough to support NER, relation extraction, and QA
-  with only lightweight output-layer changes
-- Sufficient compute for continued pre-training (23 days on 8 NVIDIA V100 GPUs for BERT_BASE)
+- WordPiece subword tokenization can decompose unseen biomedical terms into known
+  subword fragments without vocabulary expansion
+- Transformer encoder architecture is task-agnostic enough to support NER, relation
+  extraction, and QA with only lightweight output-layer changes
+- Sufficient compute for continued pre-training (23 days on 8 NVIDIA V100 GPUs for
+  BERT_BASE)
 problem_structure:
-  objects: Biomedical text sequences (sentences, abstracts, full articles) tokenized via WordPiece into
-    subword pieces; a bidirectional Transformer encoder mapping token sequences to contextual embeddings;
-    task-specific output heads (token-level tags, pair-class labels, span predictors).
-  unknown: The optimal contextual token representation for each biomedical text sequence — one that simultaneously
-    supports named entity recognition (BIO2 tagging), relation extraction (pair classification), and extractive
-    question answering (start/end span prediction).
-  constraints: Biomedical vocabulary contains domain-specific proper nouns and terms (e.g., BRCA1, transcriptional)
-    that are rare or absent in general-domain corpora; the model must handle out-of-vocabulary biomedical
-    terms via subword decomposition; computational budget limits model size to BERT_BASE rather than BERT_LARGE.
-  objective: Maximize micro-averaged F1 across NER and RE tasks and mean reciprocal rank (MRR) on QA,
-    matching or exceeding task-specific state-of-the-art models that use hand-crafted architectures and
-    sometimes silver-standard training data.
-  regime: Large-corpus regime with billions of words of domain-specific text available for pre-training;
-    evaluation spans nine NER datasets, three RE datasets, and three BioASQ QA batches, all using gold-standard
-    annotations.
-  invariants: The Transformer encoder architecture, number of layers, and hidden dimensions remain fixed;
-    the WordPiece vocabulary is unchanged from BERT; the masked-language-model pre-training objective
-    is identical to the original BERT objective — only the corpus changes.
+  objects: Biomedical text sequences (sentences, abstracts, full articles) tokenized
+    via WordPiece into subword pieces; a bidirectional Transformer encoder mapping
+    token sequences to contextual embeddings; task-specific output heads (token-level
+    tags, pair-class labels, span predictors).
+  unknown: The optimal contextual token representation for each biomedical text sequence
+    — one that simultaneously supports named entity recognition (BIO2 tagging), relation
+    extraction (pair classification), and extractive question answering (start/end
+    span prediction).
+  constraints: Biomedical vocabulary contains domain-specific proper nouns and terms
+    (e.g., BRCA1, transcriptional) that are rare or absent in general-domain corpora;
+    the model must handle out-of-vocabulary biomedical terms via subword decomposition;
+    computational budget limits model size to BERT_BASE rather than BERT_LARGE.
+  objective: Maximize micro-averaged F1 across NER and RE tasks and mean reciprocal
+    rank (MRR) on QA, matching or exceeding task-specific state-of-the-art models
+    that use hand-crafted architectures and sometimes silver-standard training data.
+  regime: Large-corpus regime with billions of words of domain-specific text available
+    for pre-training; evaluation spans nine NER datasets, three RE datasets, and three
+    BioASQ QA batches, all using gold-standard annotations.
+  invariants: The Transformer encoder architecture, number of layers, and hidden dimensions
+    remain fixed; the WordPiece vocabulary is unchanged from BERT; the masked-language-model
+    pre-training objective is identical to the original BERT objective — only the
+    corpus changes.
 failed_attempts:
-- approach: Task-specific Bi-LSTM-CRF pipelines with Word2Vec or ELMo embeddings trained on general-domain
-    corpora
+- approach: Task-specific Bi-LSTM-CRF pipelines with Word2Vec or ELMo embeddings trained
+    on general-domain corpora
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Each task required its own hand-crafted architecture, and the word representations were
-    pre-trained on general-domain corpora (Wikipedia, BooksCorpus) whose word distributions differ substantially
-    from biomedical text, leaving domain-specific vocabulary and complex biomedical relationships poorly
-    represented.
+  why_it_failed: Each task required its own hand-crafted architecture, and the word
+    representations were pre-trained on general-domain corpora (Wikipedia, BooksCorpus)
+    whose word distributions differ substantially from biomedical text, leaving domain-specific
+    vocabulary and complex biomedical relationships poorly represented.
   span: s:005
-- approach: Applying pre-trained BERT (general-domain) directly to biomedical NLP tasks without domain-adaptive
-    pre-training
+- approach: Applying pre-trained BERT (general-domain) directly to biomedical NLP
+    tasks without domain-adaptive pre-training
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: BERT had never seen biomedical text during pre-training, so despite strong results on
-    general NLP tasks it obtained only performance comparable to previous state-of-the-art on biomedical
-    tasks — not better — because the word distribution shift from general to biomedical text was the core
-    bottleneck.
+  why_it_failed: BERT had never seen biomedical text during pre-training, so despite
+    strong results on general NLP tasks it obtained only performance comparable to
+    previous state-of-the-art on biomedical tasks — not better — because the word
+    distribution shift from general to biomedical text was the core bottleneck.
   span: s:002
 operator_interface:
   requires:
-  - A pre-trained sequence model with a subword vocabulary (e.g., WordPiece) already initialized on a
-    general-domain corpus
-  - A large-scale target-domain corpus (billions of tokens) sharing the same tokenization scheme as the
-    pre-training vocabulary
-  - Downstream tasks expressible as token-level tagging, pair classification, or span extraction on top
-    of a shared encoder
+  - A pre-trained sequence model with a subword vocabulary (e.g., WordPiece) already
+    initialized on a general-domain corpus
+  - A large-scale target-domain corpus (billions of tokens) sharing the same tokenization
+    scheme as the pre-training vocabulary
+  - Downstream tasks expressible as token-level tagging, pair classification, or span
+    extraction on top of a shared encoder
   produces:
-  - A single encoder whose contextual token representations capture target-domain subword distributions,
-    enabling state-of-the-art or near-SOTA performance across multiple heterogeneous downstream tasks
-    with minimal task-specific heads
+  - A single encoder whose contextual token representations capture target-domain
+    subword distributions, enabling state-of-the-art or near-SOTA performance across
+    multiple heterogeneous downstream tasks with minimal task-specific heads
   conflicts_with:
-  - Downstream tasks requiring fundamentally different architectures (e.g., autoregressive generation,
-    graph-structured inputs) not expressible as token tagging or span extraction
-  - Target-domain vocabulary so alien that subword decomposition of the original vocabulary cannot reconstruct
-    domain-specific tokens losslessly
+  - Downstream tasks requiring fundamentally different architectures (e.g., autoregressive
+    generation, graph-structured inputs) not expressible as token tagging or span
+    extraction
+  - Target-domain vocabulary so alien that subword decomposition of the original vocabulary
+    cannot reconstruct domain-specific tokens losslessly
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Continue self-supervised pre-training of a general-purpose sequence encoder on a large
-    target-domain corpus while preserving the original subword vocabulary and architecture, then reduce
-    multiple heterogeneous downstream tasks to minimal task-specific output heads on the same shared encoder.
+  abstract_form: 'Continue self-supervised pre-training of a general-purpose sequence
+    encoder on a large target-domain corpus while preserving the original subword
+    vocabulary and architecture, then reduce multiple heterogeneous downstream tasks
+    to minimal task-specific output heads on the same shared encoder.
 
     '
-  before_state: 'A pre-trained sequence encoder whose learned representations are tuned to a source-domain
-    token distribution, applied to a target domain whose token distribution differs substantially; downstream
-    tasks each require bespoke architectures and hand-crafted pipelines, and the encoder''s representations
-    underperform on target-domain vocabulary and relationships.
+  before_state: 'A pre-trained sequence encoder whose learned representations are
+    tuned to a source-domain token distribution, applied to a target domain whose
+    token distribution differs substantially; downstream tasks each require bespoke
+    architectures and hand-crafted pipelines, and the encoder''s representations underperform
+    on target-domain vocabulary and relationships.
 
     '
-  obstacle: 'The token distribution of the target domain diverges sharply from the source domain used
-    during pre-training, causing the encoder to assign poor contextual representations to domain-specific
-    tokens and relations; separately, each downstream task demands its own architecture, preventing a
-    single model from serving multiple tasks.
+  obstacle: 'The token distribution of the target domain diverges sharply from the
+    source domain used during pre-training, causing the encoder to assign poor contextual
+    representations to domain-specific tokens and relations; separately, each downstream
+    task demands its own architecture, preventing a single model from serving multiple
+    tasks.
 
     '
-  transformation: '(1) Initialize from a source-domain pre-trained encoder. (2) Continue the same self-supervised
-    masked-token-prediction objective on a large target-domain corpus, updating all encoder weights while
-    keeping the subword vocabulary and architecture fixed. (3) For each downstream task, attach a minimal
-    task-specific output layer (token-level tagger, [CLS]-based classifier, or span predictor) and fine-tune
-    end-to-end, reducing all tasks to the same shared encoder backbone.
+  transformation: '(1) Initialize from a source-domain pre-trained encoder. (2) Continue
+    the same self-supervised masked-token-prediction objective on a large target-domain
+    corpus, updating all encoder weights while keeping the subword vocabulary and
+    architecture fixed. (3) For each downstream task, attach a minimal task-specific
+    output layer (token-level tagger, [CLS]-based classifier, or span predictor) and
+    fine-tune end-to-end, reducing all tasks to the same shared encoder backbone.
 
     '
-  invariant_exploited: 'Subword decomposition (WordPiece) provides a lossless, deterministic mapping from
-    arbitrary tokens to sequences of frequent subword pieces, so that domain-specific tokens unseen as
-    whole units can still be represented compositionally without vocabulary expansion; additionally, the
-    bidirectional self-attention mechanism is domain-agnostic, so only the learned weight distributions
-    need to shift, not the architecture.
+  invariant_exploited: 'Subword decomposition (WordPiece) provides a lossless, deterministic
+    mapping from arbitrary tokens to sequences of frequent subword pieces, so that
+    domain-specific tokens unseen as whole units can still be represented compositionally
+    without vocabulary expansion; additionally, the bidirectional self-attention mechanism
+    is domain-agnostic, so only the learned weight distributions need to shift, not
+    the architecture.
 
     '
-  cost_paid: 'Extended pre-training compute (23 days on 8 GPUs for BERT_BASE-scale model on ~18B tokens
-    of target-domain text); use of a smaller model variant (BASE rather than LARGE) due to compute budget;
-    exclusion of ~30% of downstream evaluation instances that are unanswerable under the chosen task formulation
-    (extractive span prediction).
+  cost_paid: 'Extended pre-training compute (23 days on 8 GPUs for BERT_BASE-scale
+    model on ~18B tokens of target-domain text); use of a smaller model variant (BASE
+    rather than LARGE) due to compute budget; exclusion of ~30% of downstream evaluation
+    instances that are unanswerable under the chosen task formulation (extractive
+    span prediction).
 
     '
   preconditions:
-  - A pre-trained encoder with a subword vocabulary exists and its architecture is reusable without modification
-    on the target domain
-  - A sufficiently large target-domain corpus (billions of tokens) is available for continued self-supervised
-    pre-training
-  - The target-domain token distribution, while shifted, is still decomposable into the existing subword
-    vocabulary without catastrophic information loss
-  - Downstream tasks can be formulated as token-level tagging, pair classification, or span extraction
-    on a shared encoder
+  - A pre-trained encoder with a subword vocabulary exists and its architecture is
+    reusable without modification on the target domain
+  - A sufficiently large target-domain corpus (billions of tokens) is available for
+    continued self-supervised pre-training
+  - The target-domain token distribution, while shifted, is still decomposable into
+    the existing subword vocabulary without catastrophic information loss
+  - Downstream tasks can be formulated as token-level tagging, pair classification,
+    or span extraction on a shared encoder
   failure_modes:
-  - If the target domain requires fundamentally different input representations (e.g., 2D molecular graphs,
-    continuous signals), the fixed encoder architecture cannot accommodate them
-  - If the target-domain vocabulary contains tokens whose subword decomposition under the original vocabulary
-    is non-reconstructive or extremely long, representation quality degrades
-  - If the target-domain corpus is too small relative to the pre-training scale, continued pre-training
-    may overfit or catastrophically forget source-domain knowledge without providing sufficient domain
-    adaptation
-  - Tasks requiring generative output, multi-step reasoning, or structured prediction beyond tagging/classification/span-extraction
-    fall outside the minimal-head interface
+  - If the target domain requires fundamentally different input representations (e.g.,
+    2D molecular graphs, continuous signals), the fixed encoder architecture cannot
+    accommodate them
+  - If the target-domain vocabulary contains tokens whose subword decomposition under
+    the original vocabulary is non-reconstructive or extremely long, representation
+    quality degrades
+  - If the target-domain corpus is too small relative to the pre-training scale, continued
+    pre-training may overfit or catastrophically forget source-domain knowledge without
+    providing sufficient domain adaptation
+  - Tasks requiring generative output, multi-step reasoning, or structured prediction
+    beyond tagging/classification/span-extraction fall outside the minimal-head interface
 sources:
 - id: PMC-7703786
-  title: 'BioBERT: a pre-trained biomedical language representation model for biomedical text mining'
+  title: 'BioBERT: a pre-trained biomedical language representation model for biomedical
+    text mining'
   url: https://doi.org/10.1093/bioinformatics/btz682
 solves:
 - P-biobert-a-pre-trained-biomedical-language-representation
@@ -189,6 +208,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

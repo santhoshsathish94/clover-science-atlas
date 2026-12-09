@@ -12,134 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 574ae74466ad3823f18073b8576ffe9f2bc249d5e4d8adf33f8a43fd76f0366c
-one_sentence_insight: A matrix that is the sum of a low-rank part and a sparse corruption can be exactly
-  recovered by solving a single convex program combining nuclear norm and ℓ₁ norm minimization.
-the_trick: Replace the combinatorially intractable search over all possible low-rank-plus-sparse decompositions
-  with a tractable convex relaxation—Principal Component Pursuit—which simultaneously detects corrupted
-  entries and fits the low-rank component by minimizing the sum of the nuclear norm and a scaled ℓ₁ norm
-  subject to the constraint that they add up to the observed matrix. The proof constructs a dual certificate
-  via a novel golfing scheme and a de-randomization argument that certifies optimality of the true decomposition
-  without needing to know which entries are corrupted.
-counterfactual: Without the convex relaxation, one must search over all decompositions of a matrix into
-  low-rank plus sparse parts—an exponentially hard problem with twice as many unknowns as measurements—and
-  no polynomial-time algorithm with strong guarantees existed under broad conditions.
+one_sentence_insight: A matrix that is the sum of a low-rank part and a sparse corruption
+  can be exactly recovered by solving a single convex program combining nuclear norm
+  and ℓ₁ norm minimization.
+the_trick: Replace the combinatorially intractable search over all possible low-rank-plus-sparse
+  decompositions with a tractable convex relaxation—Principal Component Pursuit—which
+  simultaneously detects corrupted entries and fits the low-rank component by minimizing
+  the sum of the nuclear norm and a scaled ℓ₁ norm subject to the constraint that
+  they add up to the observed matrix. The proof constructs a dual certificate via
+  a novel golfing scheme and a de-randomization argument that certifies optimality
+  of the true decomposition without needing to know which entries are corrupted.
+counterfactual: Without the convex relaxation, one must search over all decompositions
+  of a matrix into low-rank plus sparse parts—an exponentially hard problem with twice
+  as many unknowns as measurements—and no polynomial-time algorithm with strong guarantees
+  existed under broad conditions.
 enabling_conditions:
-- The low-rank component L₀ must satisfy an incoherence condition—its singular vectors must be reasonably
-  spread out across all coordinates, not concentrated on a few.
-- The support of the sparse corruption S₀ must be selected uniformly at random, preventing adversarial
-  alignment with L₀'s column space.
+- The low-rank component L₀ must satisfy an incoherence condition—its singular vectors
+  must be reasonably spread out across all coordinates, not concentrated on a few.
+- The support of the sparse corruption S₀ must be selected uniformly at random, preventing
+  adversarial alignment with L₀'s column space.
 problem_structure:
-  objects: A data matrix M of size n₁ × n₂ decomposed as M = L₀ + S₀, where L₀ is a low-rank matrix and
-    S₀ is a sparse matrix with arbitrarily large-magnitude nonzero entries.
-  unknown: The pair (L₀, S₀) given only their sum M, where L₀ has rank r and S₀ has at most m nonzero
+  objects: A data matrix M of size n₁ × n₂ decomposed as M = L₀ + S₀, where L₀ is
+    a low-rank matrix and S₀ is a sparse matrix with arbitrarily large-magnitude nonzero
     entries.
-  constraints: L₀ must satisfy an incoherence condition bounding the energy of its singular vectors on
-    any single coordinate; S₀'s support must be uniformly random; the total number of unknowns (entries
-    of L₀ and S₀) is twice the number of measurements in M.
-  objective: Exact recovery of both L₀ and S₀ with high probability by minimizing ‖L‖_* + λ‖S‖₁ subject
-    to L + S = M, where λ = 1/√n.
-  regime: Asymptotic regime where rank(L₀) ≤ ρ_r n / (μ log² n) and the number of corrupted entries m
-    ≤ ρ_s n², allowing a constant fraction of all entries to be arbitrarily corrupted.
-  invariants: The sum L₀ + S₀ = M is fixed and observed; the rank of L₀ and the sparsity pattern of S₀
-    are the structural invariants that the convex program must simultaneously identify.
+  unknown: The pair (L₀, S₀) given only their sum M, where L₀ has rank r and S₀ has
+    at most m nonzero entries.
+  constraints: L₀ must satisfy an incoherence condition bounding the energy of its
+    singular vectors on any single coordinate; S₀'s support must be uniformly random;
+    the total number of unknowns (entries of L₀ and S₀) is twice the number of measurements
+    in M.
+  objective: Exact recovery of both L₀ and S₀ with high probability by minimizing
+    ‖L‖_* + λ‖S‖₁ subject to L + S = M, where λ = 1/√n.
+  regime: Asymptotic regime where rank(L₀) ≤ ρ_r n / (μ log² n) and the number of
+    corrupted entries m ≤ ρ_s n², allowing a constant fraction of all entries to be
+    arbitrarily corrupted.
+  invariants: The sum L₀ + S₀ = M is fixed and observed; the rank of L₀ and the sparsity
+    pattern of S₀ are the structural invariants that the convex program must simultaneously
+    identify.
 failed_attempts:
 - approach: Influence function techniques for robust PCA
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Influence function methods lack polynomial-time guarantees under broad conditions and
-    cannot handle the fundamental identifiability issue where a matrix like e₁e₁* is simultaneously sparse
-    and low-rank, making it impossible to decide which component is which without additional structural
-    assumptions.
+  why_it_failed: Influence function methods lack polynomial-time guarantees under
+    broad conditions and cannot handle the fundamental identifiability issue where
+    a matrix like e₁e₁* is simultaneously sparse and low-rank, making it impossible
+    to decide which component is which without additional structural assumptions.
   span: s:007
 - approach: Multivariate trimming approaches
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Trimming methods discard entries heuristically but cannot resolve the identifiability
-    problem when corrupted entries cluster in columns aligned with the low-rank component's column space,
-    rendering M's column space indistinguishable from L₀'s alone.
+  why_it_failed: Trimming methods discard entries heuristically but cannot resolve
+    the identifiability problem when corrupted entries cluster in columns aligned
+    with the low-rank component's column space, rendering M's column space indistinguishable
+    from L₀'s alone.
   span: s:007
 - approach: Alternating minimization between low-rank and sparse components
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Alternating minimization requires searching over all possible decompositions into low-rank
-    plus sparse parts, which is exponentially hard since the number of unknowns for L₀ and S₀ together
-    is twice the number of measurements in M, and no polynomial-time algorithm with strong guarantees
-    existed.
+  why_it_failed: Alternating minimization requires searching over all possible decompositions
+    into low-rank plus sparse parts, which is exponentially hard since the number
+    of unknowns for L₀ and S₀ together is twice the number of measurements in M, and
+    no polynomial-time algorithm with strong guarantees existed.
   span: s:014
 - approach: Random sampling of entries to avoid corrupted ones
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior deterministic conditions required the product of two norm-ratio quantities to be
-    small, guaranteeing recovery only when the sparsity fraction ρ_s = O((nr)^{-1/2}), meaning even for
-    constant rank only vanishing fractions of entries could be nonzero before the method breaks down.
+  why_it_failed: Prior deterministic conditions required the product of two norm-ratio
+    quantities to be small, guaranteeing recovery only when the sparsity fraction
+    ρ_s = O((nr)^{-1/2}), meaning even for constant rank only vanishing fractions
+    of entries could be nonzero before the method breaks down.
   span: s:030
 operator_interface:
   requires:
-  - Input matrix M decomposable as L0 + S0 where L0 is low-rank with incoherent singular vectors (spread,
-    not sparse)
-  - Support of S0 is uniformly random (not adversarially aligned with L0's column space)
-  - Observation model is either fully observed or sufficiently dense random subset (m >= O(n^2 log^2 n))
+  - Input matrix M decomposable as L0 + S0 where L0 is low-rank with incoherent singular
+    vectors (spread, not sparse)
+  - Support of S0 is uniformly random (not adversarially aligned with L0's column
+    space)
+  - Observation model is either fully observed or sufficiently dense random subset
+    (m >= O(n^2 log^2 n))
   produces:
-  - Exact decomposition M = L0_hat + S0_hat with L0_hat = L0 and S0_hat = S0 with high probability
+  - Exact decomposition M = L0_hat + S0_hat with L0_hat = L0 and S0_hat = S0 with
+    high probability
   - Certified low-rank component L0_hat recoverable via SVD truncation of L0_hat
-  - Certified sparse corruption map S0_hat identifying corrupted entries and their values
+  - Certified sparse corruption map S0_hat identifying corrupted entries and their
+    values
   conflicts_with:
   - L0 is itself sparse or has sparse singular vectors (incoherence violated)
   - S0 support is adversarially concentrated in columns aligned with L0's column space
   - Rank of L0 exceeds O(n / (mu * log^2 n))
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'A matrix observed as the sum of a low-rank component and a sparse corruption is exactly
-    decomposed by solving a single convex program that minimizes the sum of the nuclear norm (convex envelope
-    of rank) and a weighted ℓ₁ norm (convex envelope of sparsity) subject to an additive constraint, with
-    a universal fixed regularization parameter requiring no tuning.
+  abstract_form: 'A matrix observed as the sum of a low-rank component and a sparse
+    corruption is exactly decomposed by solving a single convex program that minimizes
+    the sum of the nuclear norm (convex envelope of rank) and a weighted ℓ₁ norm (convex
+    envelope of sparsity) subject to an additive constraint, with a universal fixed
+    regularization parameter requiring no tuning.
 
     '
-  before_state: 'A data matrix M = L0 + S0 where L0 has rank r << min(n1, n2) and S0 has at most m nonzero
-    entries with arbitrary magnitudes; the number of unknowns (entries of L0 and S0) is twice the number
-    of observed entries, making naive separation underdetermined.
+  before_state: 'A data matrix M = L0 + S0 where L0 has rank r << min(n1, n2) and
+    S0 has at most m nonzero entries with arbitrary magnitudes; the number of unknowns
+    (entries of L0 and S0) is twice the number of observed entries, making naive separation
+    underdetermined.
 
     '
-  obstacle: 'The decomposition is fundamentally non-unique without structural assumptions (e.g., a rank-1
-    single-entry matrix is both low-rank and sparse), and the combinatorial search over all possible support
-    patterns for S0 and all possible ranks for L0 is NP-hard; prior robust methods (trimming, influence
-    functions, alternating minimization) lacked polynomial-time guarantees under broad conditions.
+  obstacle: 'The decomposition is fundamentally non-unique without structural assumptions
+    (e.g., a rank-1 single-entry matrix is both low-rank and sparse), and the combinatorial
+    search over all possible support patterns for S0 and all possible ranks for L0
+    is NP-hard; prior robust methods (trimming, influence functions, alternating minimization)
+    lacked polynomial-time guarantees under broad conditions.
 
     '
-  transformation: 'Replace the non-convex rank and sparsity objectives with their tightest convex relaxations
-    — the nuclear norm ‖·‖_* for rank and the ℓ₁ norm ‖·‖_1 for sparsity — and solve the constrained convex
-    program min ‖L‖_* + λ‖S‖_1 s.t. L + S = M with λ = 1/√n, then certify optimality of the true decomposition
-    via a dual certificate constructed by a golfing scheme with de-randomization of sign patterns.
+  transformation: 'Replace the non-convex rank and sparsity objectives with their
+    tightest convex relaxations — the nuclear norm ‖·‖_* for rank and the ℓ₁ norm
+    ‖·‖_1 for sparsity — and solve the constrained convex program min ‖L‖_* + λ‖S‖_1
+    s.t. L + S = M with λ = 1/√n, then certify optimality of the true decomposition
+    via a dual certificate constructed by a golfing scheme with de-randomization of
+    sign patterns.
 
     '
-  invariant_exploited: 'The incoherence condition on L0''s singular vectors (they are spread, not concentrated)
-    combined with uniform randomness of S0''s support creates a geometric separation in the dual space:
-    the subgradient of the nuclear norm at L0 and the subgradient of the ℓ₁ norm at S0 occupy orthogonal-ish
-    regions of the dual space, allowing a single dual witness to certify that no feasible perturbation
-    decreases the objective.
+  invariant_exploited: 'The incoherence condition on L0''s singular vectors (they
+    are spread, not concentrated) combined with uniform randomness of S0''s support
+    creates a geometric separation in the dual space: the subgradient of the nuclear
+    norm at L0 and the subgradient of the ℓ₁ norm at S0 occupy orthogonal-ish regions
+    of the dual space, allowing a single dual witness to certify that no feasible
+    perturbation decreases the objective.
 
     '
-  cost_paid: 'Convex relaxation replaces the exact rank function with the nuclear norm, which is tight
-    only under incoherence; the dual certificate construction requires a golfing scheme with de-randomization
-    adding logarithmic factors to the rank bound (rank ≤ O(n / (μ log² n))); the universal λ = 1/√n eliminates
-    tuning but ties the sparsity tolerance to a fixed constant fraction of entries rather than adapting
-    to arbitrary sparsity levels.
+  cost_paid: 'Convex relaxation replaces the exact rank function with the nuclear
+    norm, which is tight only under incoherence; the dual certificate construction
+    requires a golfing scheme with de-randomization adding logarithmic factors to
+    the rank bound (rank ≤ O(n / (μ log² n))); the universal λ = 1/√n eliminates tuning
+    but ties the sparsity tolerance to a fixed constant fraction of entries rather
+    than adapting to arbitrary sparsity levels.
 
     '
   preconditions:
-  - L0 must satisfy an incoherence condition — its singular vectors must have bounded ℓ∞ mass (μ r / n₁
-    upper bound on row/column leverage)
-  - Support of S0 must be selected uniformly at random among all subsets of a given cardinality
-  - Matrix dimensions n1 × n2 with n = max(n1, n2) must be sufficiently large for asymptotic guarantees
+  - L0 must satisfy an incoherence condition — its singular vectors must have bounded
+    ℓ∞ mass (μ r / n₁ upper bound on row/column leverage)
+  - Support of S0 must be selected uniformly at random among all subsets of a given
+    cardinality
+  - Matrix dimensions n1 × n2 with n = max(n1, n2) must be sufficiently large for
+    asymptotic guarantees
   failure_modes:
-  - If L0 is itself sparse or has coherent (concentrated) singular vectors, the decomposition is ambiguous
-    and PCP cannot separate the components
-  - If S0's support is adversarially aligned with L0's column space (e.g., all corruptions in a few columns),
-    recovery is information-theoretically impossible
-  - If rank(L0) exceeds O(n / (μ log² n)), the nuclear norm relaxation becomes too loose and exact recovery
-    fails
-  - For matrix completion variants, observing fewer than O(n^{1.2} r log n) entries may be insufficient
-    for the current proof technique
+  - If L0 is itself sparse or has coherent (concentrated) singular vectors, the decomposition
+    is ambiguous and PCP cannot separate the components
+  - If S0's support is adversarially aligned with L0's column space (e.g., all corruptions
+    in a few columns), recovery is information-theoretically impossible
+  - If rank(L0) exceeds O(n / (μ log² n)), the nuclear norm relaxation becomes too
+    loose and exact recovery fails
+  - For matrix completion variants, observing fewer than O(n^{1.2} r log n) entries
+    may be insufficient for the current proof technique
 sources:
 - id: ARXIV-0912.3599
   title: Robust principal component analysis?
@@ -189,6 +211,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

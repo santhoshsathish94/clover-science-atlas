@@ -12,139 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7d3650a206b32fb479959fecbb28176e96610a1d1a29f5e35fc4825d70af178c
-one_sentence_insight: A near-zero twist angle between WSe₂ and WS₂ monolayers creates a moiré superlattice
-  whose potential is so strong relative to exciton kinetic energy that it reshapes exciton bands into
-  multiple emergent absorption peaks.
-the_trick: Stack two TMD monolayers (WSe₂ on WS₂) at a twist angle below 0.5° using a dry-transfer PET
-  stamp method, then probe the heterostructure by reflection contrast and photoluminescence excitation
-  spectroscopy to resolve three prominent moiré exciton peaks at 1.683, 1.739, and 1.776 eV. The near-zero
-  alignment is essential because the ~4% lattice mismatch only produces a coherent ~8 nm moiré superlattice
-  when the twist angle is essentially zero, yielding a peak-to-peak potential of ~250 meV that dwarfs
-  the ~8 meV exciton kinetic energy.
-counterfactual: Without near-zero twist alignment, a large-twist-angle WSe₂/WS₂ heterostructure shows
-  only a single WSe₂ A exciton peak at 1.715 eV with no emergent moiré exciton states, because the lattice
-  mismatch does not produce a coherent superlattice potential.
+one_sentence_insight: A near-zero twist angle between WSe₂ and WS₂ monolayers creates
+  a moiré superlattice whose potential is so strong relative to exciton kinetic energy
+  that it reshapes exciton bands into multiple emergent absorption peaks.
+the_trick: Stack two TMD monolayers (WSe₂ on WS₂) at a twist angle below 0.5° using
+  a dry-transfer PET stamp method, then probe the heterostructure by reflection contrast
+  and photoluminescence excitation spectroscopy to resolve three prominent moiré exciton
+  peaks at 1.683, 1.739, and 1.776 eV. The near-zero alignment is essential because
+  the ~4% lattice mismatch only produces a coherent ~8 nm moiré superlattice when
+  the twist angle is essentially zero, yielding a peak-to-peak potential of ~250 meV
+  that dwarfs the ~8 meV exciton kinetic energy.
+counterfactual: Without near-zero twist alignment, a large-twist-angle WSe₂/WS₂ heterostructure
+  shows only a single WSe₂ A exciton peak at 1.715 eV with no emergent moiré exciton
+  states, because the lattice mismatch does not produce a coherent superlattice potential.
 enabling_conditions:
-- Near-zero twist angle below 0.5° between WSe₂ and WS₂ monolayers to produce a coherent moiré superlattice
+- Near-zero twist angle below 0.5° between WSe₂ and WS₂ monolayers to produce a coherent
+  moiré superlattice
 - hBN encapsulation to protect clean interfaces and enable sensitive optical probes
-- Dry-transfer PET stamp method with controlled stamp angle adjustment between pickup steps
-- Moiré potential strength (~250 meV peak-to-peak) far exceeding exciton kinetic energy (~8 meV) to enter
-  the strong-coupling regime
-- Polarization-dependent SHG and high-resolution TEM to confirm twist angle and moiré periodicity
+- Dry-transfer PET stamp method with controlled stamp angle adjustment between pickup
+  steps
+- Moiré potential strength (~250 meV peak-to-peak) far exceeding exciton kinetic energy
+  (~8 meV) to enter the strong-coupling regime
+- Polarization-dependent SHG and high-resolution TEM to confirm twist angle and moiré
+  periodicity
 problem_structure:
-  objects: Two atomically thin semiconducting transition-metal dichalcogenide monolayers (WSe₂ and WS₂)
-    stacked with a controlled twist angle, forming a moiré superlattice with ~8 nm hexagonal periodicity.
-    Excitons (bound electron-hole pairs) in the heterostructure are the collective excitations being probed.
-  unknown: The moiré exciton mini-band structure — specifically the energies, oscillator strengths, and
-    spatial localizations of emergent exciton absorption peaks within the moiré superlattice, and the
-    moiré potential parameters (amplitude V and phase φ) that reproduce them.
-  constraints: The twist angle must be near zero (< 0.5°) for the moiré potential to be coherent. The
-    moiré potential must satisfy three-fold rotational symmetry and Hermiticity, reducing to a single
-    independent complex parameter V exp(iφ). The system must maintain clean interfaces (hBN encapsulation)
-    and the strong-coupling regime requires V >> exciton kinetic energy.
-  objective: Observe and resolve multiple emergent moiré exciton absorption peaks in optical spectra,
-    confirm their excitonic nature via PLE, and extract the moiré potential parameters by fitting a tight-binding
-    Hamiltonian to the measured spectrum.
-  regime: Two-dimensional van der Waals heterobilayer at near-zero twist angle, in the strong-coupling
-    regime where the moiré potential (~250 meV) greatly exceeds the exciton kinetic energy (~8 meV) within
-    the first mini-Brillouin zone.
-  invariants: The moiré superlattice periodicity (~8 nm) is fixed by the ~4% lattice mismatch between
-    WSe₂ and WS₂. The total oscillator strength sum rule is preserved across the redistributed spectral
-    weight. The three-fold rotational symmetry of the moiré pattern constrains the Hamiltonian to a single
-    independent coupling parameter.
+  objects: Two atomically thin semiconducting transition-metal dichalcogenide monolayers
+    (WSe₂ and WS₂) stacked with a controlled twist angle, forming a moiré superlattice
+    with ~8 nm hexagonal periodicity. Excitons (bound electron-hole pairs) in the
+    heterostructure are the collective excitations being probed.
+  unknown: The moiré exciton mini-band structure — specifically the energies, oscillator
+    strengths, and spatial localizations of emergent exciton absorption peaks within
+    the moiré superlattice, and the moiré potential parameters (amplitude V and phase
+    φ) that reproduce them.
+  constraints: The twist angle must be near zero (< 0.5°) for the moiré potential
+    to be coherent. The moiré potential must satisfy three-fold rotational symmetry
+    and Hermiticity, reducing to a single independent complex parameter V exp(iφ).
+    The system must maintain clean interfaces (hBN encapsulation) and the strong-coupling
+    regime requires V >> exciton kinetic energy.
+  objective: Observe and resolve multiple emergent moiré exciton absorption peaks
+    in optical spectra, confirm their excitonic nature via PLE, and extract the moiré
+    potential parameters by fitting a tight-binding Hamiltonian to the measured spectrum.
+  regime: Two-dimensional van der Waals heterobilayer at near-zero twist angle, in
+    the strong-coupling regime where the moiré potential (~250 meV) greatly exceeds
+    the exciton kinetic energy (~8 meV) within the first mini-Brillouin zone.
+  invariants: The moiré superlattice periodicity (~8 nm) is fixed by the ~4% lattice
+    mismatch between WSe₂ and WS₂. The total oscillator strength sum rule is preserved
+    across the redistributed spectral weight. The three-fold rotational symmetry of
+    the moiré pattern constrains the Hamiltonian to a single independent coupling
+    parameter.
 failed_attempts:
 - approach: Large-twist-angle WSe₂/WS₂ heterostructure optical spectroscopy
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: At large twist angles the lattice mismatch does not produce a coherent superlattice potential,
-    so only a single WSe₂ A exciton resonance at 1.715 eV appears with no additional moiré exciton peaks,
-    because the moiré period becomes too short and the potential incoherent.
+  why_it_failed: At large twist angles the lattice mismatch does not produce a coherent
+    superlattice potential, so only a single WSe₂ A exciton resonance at 1.715 eV
+    appears with no additional moiré exciton peaks, because the moiré period becomes
+    too short and the potential incoherent.
   span: s:008
 - approach: Electron-doped monolayer TMD systems to probe exciton modifications
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: In monolayer TMD systems, doped electrons reside mostly in the WS₂ layers and have only
-    weak effects on the intra-layer A exciton in WSe₂, causing merely a slight redshift upon electron
-    doping rather than the dramatic spectral restructuring needed to observe moiré exciton bands.
+  why_it_failed: In monolayer TMD systems, doped electrons reside mostly in the WS₂
+    layers and have only weak effects on the intra-layer A exciton in WSe₂, causing
+    merely a slight redshift upon electron doping rather than the dramatic spectral
+    restructuring needed to observe moiré exciton bands.
   span: s:009
 operator_interface:
   requires:
-  - Two crystalline layers with a small but nonzero lattice mismatch (≲5%) to generate a long-period coherent
-    superlattice
-  - Near-zero twist angle alignment (≲0.5°) between the two layers, verified by a symmetry-sensitive probe
-    (e.g., SHG)
-  - Clean, encapsulated interfaces free of contamination or disorder that would smear the superlattice
-    potential
-  - A spectroscopic probe sensitive to both absorption resonances and emission pathways (e.g., reflection
-    contrast + PLE)
+  - Two crystalline layers with a small but nonzero lattice mismatch (≲5%) to generate
+    a long-period coherent superlattice
+  - Near-zero twist angle alignment (≲0.5°) between the two layers, verified by a
+    symmetry-sensitive probe (e.g., SHG)
+  - Clean, encapsulated interfaces free of contamination or disorder that would smear
+    the superlattice potential
+  - A spectroscopic probe sensitive to both absorption resonances and emission pathways
+    (e.g., reflection contrast + PLE)
   produces:
-  - A set of discrete mini-band eigenstates with resolvable spectral peaks whose energies, oscillator
-    strengths, and doping responses encode the spatial localization of each state within the superlattice
-    unit cell
-  - Quantitative extraction of the superlattice potential amplitude and phase from spectral fitting to
-    a tight-binding-like Hamiltonian in reciprocal space
+  - A set of discrete mini-band eigenstates with resolvable spectral peaks whose energies,
+    oscillator strengths, and doping responses encode the spatial localization of
+    each state within the superlattice unit cell
+  - Quantitative extraction of the superlattice potential amplitude and phase from
+    spectral fitting to a tight-binding-like Hamiltonian in reciprocal space
   conflicts_with:
-  - Large twist angles (>1°) where the superlattice potential becomes incoherent and no mini-band structure
-    forms
-  - Systems where the superlattice potential amplitude is comparable to or smaller than the kinetic energy
-    of the excitation (weak-coupling regime), preventing clear spectral separation of mini-bands
-  - Heterostructures with significant lattice relaxation, corrugation, or interlayer hybridization not
-    captured by a simple empirical periodic potential model
+  - Large twist angles (>1°) where the superlattice potential becomes incoherent and
+    no mini-band structure forms
+  - Systems where the superlattice potential amplitude is comparable to or smaller
+    than the kinetic energy of the excitation (weak-coupling regime), preventing clear
+    spectral separation of mini-bands
+  - Heterostructures with significant lattice relaxation, corrugation, or interlayer
+    hybridization not captured by a simple empirical periodic potential model
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: coherent_superlattice_band_folding
-  abstract_form: 'Two periodic lattices with a small lattice mismatch and near-zero relative twist are
-    superposed to create a long-period coherent moiré potential; this potential, when its amplitude far
-    exceeds the kinetic energy of a quasiparticle, folds and reshapes the quasiparticle''s band structure
-    into multiple discrete mini-bands with distinct spectral signatures and spatial localizations.
+  abstract_form: 'Two periodic lattices with a small lattice mismatch and near-zero
+    relative twist are superposed to create a long-period coherent moiré potential;
+    this potential, when its amplitude far exceeds the kinetic energy of a quasiparticle,
+    folds and reshapes the quasiparticle''s band structure into multiple discrete
+    mini-bands with distinct spectral signatures and spatial localizations.
 
     '
-  before_state: 'Two crystalline monolayers, each with its own periodic lattice and a single dominant
-    quasiparticle excitation (e.g., an exciton) at a well-defined energy, stacked with a relative twist
-    angle.
+  before_state: 'Two crystalline monolayers, each with its own periodic lattice and
+    a single dominant quasiparticle excitation (e.g., an exciton) at a well-defined
+    energy, stacked with a relative twist angle.
 
     '
-  obstacle: 'At large twist angles the lattice mismatch produces an incoherent or too-short-period potential
-    that does not restructure the quasiparticle band structure; only a single unperturbed excitation peak
-    is observed, and no emergent mini-band physics is accessible.
+  obstacle: 'At large twist angles the lattice mismatch produces an incoherent or
+    too-short-period potential that does not restructure the quasiparticle band structure;
+    only a single unperturbed excitation peak is observed, and no emergent mini-band
+    physics is accessible.
 
     '
-  transformation: 'Align the two lattices to near-zero twist angle so that the ~4% lattice mismatch generates
-    a coherent moiré superlattice with ~8 nm periodicity. The resulting periodic scalar potential (peak-to-peak
-    ~250 meV) is added to the quasiparticle Hamiltonian in reciprocal space via coupling terms at each
-    moiré reciprocal lattice vector, diagonalizing the resulting matrix to yield discrete mini-band eigenstates.
+  transformation: 'Align the two lattices to near-zero twist angle so that the ~4%
+    lattice mismatch generates a coherent moiré superlattice with ~8 nm periodicity.
+    The resulting periodic scalar potential (peak-to-peak ~250 meV) is added to the
+    quasiparticle Hamiltonian in reciprocal space via coupling terms at each moiré
+    reciprocal lattice vector, diagonalizing the resulting matrix to yield discrete
+    mini-band eigenstates.
 
     '
-  invariant_exploited: 'Three-fold rotational symmetry of the hexagonal moiré superlattice reduces the
-    six reciprocal-lattice coupling vectors to a single independent complex parameter V·exp(iφ), making
-    the Hamiltonian tractable; additionally, the spatial symmetry of the moiré unit cell (high-symmetry
-    stacking sites) localizes different mini-band eigenstates to different real-space positions, enabling
-    discrimination via selective doping.
+  invariant_exploited: 'Three-fold rotational symmetry of the hexagonal moiré superlattice
+    reduces the six reciprocal-lattice coupling vectors to a single independent complex
+    parameter V·exp(iφ), making the Hamiltonian tractable; additionally, the spatial
+    symmetry of the moiré unit cell (high-symmetry stacking sites) localizes different
+    mini-band eigenstates to different real-space positions, enabling discrimination
+    via selective doping.
 
     '
-  cost_paid: 'Requires sub-degree twist-angle fabrication precision and multi-step dry-transfer assembly;
-    the empirical Hamiltonian neglects lattice relaxation, corrugation, and interlayer hybridization,
-    limiting quantitative accuracy; spectroscopic verification requires multiple complementary probes
-    (TEM, reflection contrast, PLE, gate-dependent measurements).
+  cost_paid: 'Requires sub-degree twist-angle fabrication precision and multi-step
+    dry-transfer assembly; the empirical Hamiltonian neglects lattice relaxation,
+    corrugation, and interlayer hybridization, limiting quantitative accuracy; spectroscopic
+    verification requires multiple complementary probes (TEM, reflection contrast,
+    PLE, gate-dependent measurements).
 
     '
   preconditions:
-  - Lattice mismatch between the two layers must be small enough (≲5%) to yield a superlattice period
-    resolvable by the exciton Bohr radius and experimental spectral resolution
-  - Twist angle must be near zero (≲0.5°) to maintain coherence of the moiré potential across the probed
-    area
-  - The moiré potential amplitude must substantially exceed the quasiparticle kinetic energy in the first
-    mini-Brillouin zone (strong-coupling regime) to produce spectrally resolved mini-bands
-  - Interfaces must be clean and encapsulated to prevent disorder from smearing the superlattice potential
+  - Lattice mismatch between the two layers must be small enough (≲5%) to yield a
+    superlattice period resolvable by the exciton Bohr radius and experimental spectral
+    resolution
+  - Twist angle must be near zero (≲0.5°) to maintain coherence of the moiré potential
+    across the probed area
+  - The moiré potential amplitude must substantially exceed the quasiparticle kinetic
+    energy in the first mini-Brillouin zone (strong-coupling regime) to produce spectrally
+    resolved mini-bands
+  - Interfaces must be clean and encapsulated to prevent disorder from smearing the
+    superlattice potential
   failure_modes:
-  - At large twist angles the moiré potential is incoherent and only the unperturbed single-layer excitation
-    spectrum is observed
-  - In the weak-coupling regime (potential amplitude ≲ kinetic energy), mini-bands are not spectrally
-    resolved and merge into a single broadened peak
-  - Lattice reconstruction, corrugation, or strong interlayer hybridization invalidate the simple empirical
-    periodic-potential model and require ab initio treatment
-  - If the twist angle varies spatially across the device, the moiré potential is averaged out and spectral
-    features are washed away
+  - At large twist angles the moiré potential is incoherent and only the unperturbed
+    single-layer excitation spectrum is observed
+  - In the weak-coupling regime (potential amplitude ≲ kinetic energy), mini-bands
+    are not spectrally resolved and merge into a single broadened peak
+  - Lattice reconstruction, corrugation, or strong interlayer hybridization invalidate
+    the simple empirical periodic-potential model and require ab initio treatment
+  - If the twist angle varies spatially across the device, the moiré potential is
+    averaged out and spectral features are washed away
 sources:
 - id: ARXIV-1812.09815
   title: Observation of moiré excitons in WSe2/WS2 heterostructure superlattices
@@ -193,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

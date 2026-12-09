@@ -12,135 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 83b40951ce7dcecdb9f1da92aa752dad2dfb64b3d679b92c11f7d83d1cec341b
-one_sentence_insight: A SISSO-mined one-dimensional tolerance factor τ built from oxidation states and
-  ionic radii predicts perovskite stability at 92% accuracy, far outperforming the 90-year-old Goldschmidt
-  factor.
-the_trick: SISSO exhaustively searches ~3 × 10⁹ candidate descriptors from a minimal feature set of oxidation
-  states and Shannon ionic radii, selecting a single interpretable 1D function τ whose decision boundary
-  at τ < 4.18 cleanly separates perovskite from nonperovskite. Crucially, Platt scaling converts the binary
-  classification into a monotonic probability P(τ) that linearly correlates with DFT decomposition enthalpies,
+one_sentence_insight: A SISSO-mined one-dimensional tolerance factor τ built from
+  oxidation states and ionic radii predicts perovskite stability at 92% accuracy,
+  far outperforming the 90-year-old Goldschmidt factor.
+the_trick: SISSO exhaustively searches ~3 × 10⁹ candidate descriptors from a minimal
+  feature set of oxidation states and Shannon ionic radii, selecting a single interpretable
+  1D function τ whose decision boundary at τ < 4.18 cleanly separates perovskite from
+  nonperovskite. Crucially, Platt scaling converts the binary classification into
+  a monotonic probability P(τ) that linearly correlates with DFT decomposition enthalpies,
   enabling continuous ranking of stability rather than a bounded pass/fail window.
-counterfactual: Without τ's monotonic probability, compounds like LaAlO₃ and NaBeCl₃—which both have Goldschmidt
-  t = 1.0—cannot be distinguished, yet τ assigns P(τ) > 97% to LaAlO₃ and < 10% to NaBeCl₃. Without SISSO's
-  systematic search, the nonlinear x/ln(x) cation-mismatch term and the r_X/r_B octahedral term would
-  never have been discovered from the minimal feature space.
+counterfactual: Without τ's monotonic probability, compounds like LaAlO₃ and NaBeCl₃—which
+  both have Goldschmidt t = 1.0—cannot be distinguished, yet τ assigns P(τ) > 97%
+  to LaAlO₃ and < 10% to NaBeCl₃. Without SISSO's systematic search, the nonlinear
+  x/ln(x) cation-mismatch term and the r_X/r_B octahedral term would never have been
+  discovered from the minimal feature space.
 enabling_conditions:
-- Shannon ionic radii and oxidation states available for all constituent ions across oxides, fluorides,
-  chlorides, bromides, and iodides
-- SISSO algorithm capable of screening ~3 × 10⁹ candidate descriptors at complexity Φ₃ from a compact
-  primary feature set
-- Platt scaling to convert binary classification into a calibrated monotonic probability P(τ)
-- Large experimental dataset of 576 characterized ABX₃ compounds spanning five anion families for training
-  and validation
+- Shannon ionic radii and oxidation states available for all constituent ions across
+  oxides, fluorides, chlorides, bromides, and iodides
+- SISSO algorithm capable of screening ~3 × 10⁹ candidate descriptors at complexity
+  Φ₃ from a compact primary feature set
+- Platt scaling to convert binary classification into a calibrated monotonic probability
+  P(τ)
+- Large experimental dataset of 576 characterized ABX₃ compounds spanning five anion
+  families for training and validation
 problem_structure:
-  objects: ABX₃ perovskite compositions defined by A-site cation, B-site cation, and X-site anion, characterized
-    by oxidation states (n_A, n_B, n_X) and Shannon ionic radii (r_A, r_B, r_X) plus their ratios.
-  unknown: A single scalar descriptor τ that monotonically predicts whether a given ABX₃ composition crystallizes
-    as a perovskite or adopts a nonperovskite structure.
-  constraints: The descriptor must be one-dimensional and interpretable, built only from oxidation states
-    and ionic radii (no DFT or empirical structural data), and must generalize across five anion families
-    (O, F, Cl, Br, I) and both single and double perovskites.
-  objective: Maximize classification accuracy of perovskite vs. nonperovskite while maintaining a monotonic
-    probability P(τ) that correlates with thermodynamic decomposition enthalpy.
-  regime: 576 experimentally characterized ABX₃ compounds spanning oxides, fluorides, chlorides, bromides,
-    and iodides, with a held-out test set of 116 compounds and extension to 1034 single and double perovskites.
-  invariants: Oxidation states and Shannon ionic radii are fixed per ion species; the perovskite structure
-    requires corner-sharing BX₆ octahedra around a larger A-site cation, imposing geometric constraints
-    on radius ratios regardless of which descriptor is used.
+  objects: ABX₃ perovskite compositions defined by A-site cation, B-site cation, and
+    X-site anion, characterized by oxidation states (n_A, n_B, n_X) and Shannon ionic
+    radii (r_A, r_B, r_X) plus their ratios.
+  unknown: A single scalar descriptor τ that monotonically predicts whether a given
+    ABX₃ composition crystallizes as a perovskite or adopts a nonperovskite structure.
+  constraints: The descriptor must be one-dimensional and interpretable, built only
+    from oxidation states and ionic radii (no DFT or empirical structural data), and
+    must generalize across five anion families (O, F, Cl, Br, I) and both single and
+    double perovskites.
+  objective: Maximize classification accuracy of perovskite vs. nonperovskite while
+    maintaining a monotonic probability P(τ) that correlates with thermodynamic decomposition
+    enthalpy.
+  regime: 576 experimentally characterized ABX₃ compounds spanning oxides, fluorides,
+    chlorides, bromides, and iodides, with a held-out test set of 116 compounds and
+    extension to 1034 single and double perovskites.
+  invariants: Oxidation states and Shannon ionic radii are fixed per ion species;
+    the perovskite structure requires corner-sharing BX₆ octahedra around a larger
+    A-site cation, imposing geometric constraints on radius ratios regardless of which
+    descriptor is used.
 failed_attempts:
 - approach: Goldschmidt tolerance factor t (1926)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The purely geometric radius-ratio constraint t indicates when the perovskite structure
-    is possible but not when it is the ground-state structure, yielding a 51% false-positive rate in the
-    expected perovskite window and collapsing to 33% accuracy for iodides.
+  why_it_failed: The purely geometric radius-ratio constraint t indicates when the
+    perovskite structure is possible but not when it is the ground-state structure,
+    yielding a 51% false-positive rate in the expected perovskite window and collapsing
+    to 33% accuracy for iodides.
   span: s:006
 - approach: Two-dimensional structure maps combining t with octahedral factor μ
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Adding the octahedral factor μ as a second dimension improved accuracy only to ~80–85%,
-    still far below τ's 92%, because both descriptors remained rooted in the same geometric intuition
-    without capturing oxidation-state-driven electronic effects.
+  why_it_failed: Adding the octahedral factor μ as a second dimension improved accuracy
+    only to ~80–85%, still far below τ's 92%, because both descriptors remained rooted
+    in the same geometric intuition without capturing oxidation-state-driven electronic
+    effects.
   span: s:011
 - approach: Kernel SVMs, gradient boosted trees, and random forests
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These machine-learned classifiers achieved high accuracy but produced opaque descriptors
-    with no interpretable mechanism, making it impossible to understand which physical quantities drive
-    perovskite stability or to extrapolate to new compositions.
+  why_it_failed: These machine-learned classifiers achieved high accuracy but produced
+    opaque descriptors with no interpretable mechanism, making it impossible to understand
+    which physical quantities drive perovskite stability or to extrapolate to new
+    compositions.
   span: s:034
 operator_interface:
   requires:
-  - A minimal primary feature set of scalar descriptors (e.g., discrete labels and continuous size parameters)
-    from which ratio and nonlinear combinations can be formed
-  - A labeled binary or ordinal ground-truth dataset spanning the relevant feature space with sufficient
-    diversity across sub-domains
-  - A combinatorial expansion budget allowing ~10^8–10^9 candidate descriptors at the target complexity
-    level
+  - A minimal primary feature set of scalar descriptors (e.g., discrete labels and
+    continuous size parameters) from which ratio and nonlinear combinations can be
+    formed
+  - A labeled binary or ordinal ground-truth dataset spanning the relevant feature
+    space with sufficient diversity across sub-domains
+  - A combinatorial expansion budget allowing ~10^8–10^9 candidate descriptors at
+    the target complexity level
   produces:
-  - A single interpretable 1D scalar descriptor whose threshold yields a monotonic probability of class
-    membership, enabling continuous ranking of candidates by stability or feasibility
-  - A decision boundary with quantified confidence bands (high-confidence outside a narrow ambiguous interval)
+  - A single interpretable 1D scalar descriptor whose threshold yields a monotonic
+    probability of class membership, enabling continuous ranking of candidates by
+    stability or feasibility
+  - A decision boundary with quantified confidence bands (high-confidence outside
+    a narrow ambiguous interval)
   conflicts_with:
-  - When primary features lack well-defined scalar values (e.g., entities with no measurable size parameter),
-    the descriptor cannot be evaluated without substitution heuristics
-  - When the target class boundary is inherently multi-dimensional with no dominant 1D projection, accuracy
-    degrades to the level of the best single-feature baseline
+  - When primary features lack well-defined scalar values (e.g., entities with no
+    measurable size parameter), the descriptor cannot be evaluated without substitution
+    heuristics
+  - When the target class boundary is inherently multi-dimensional with no dominant
+    1D projection, accuracy degrades to the level of the best single-feature baseline
 operator_card:
   operator_class: evolutionary_or_program_search
-  abstract_form: 'A combinatorial program-search algorithm (sure independence screening + sparsifying
-    operator) explores ~10^9 candidate symbolic expressions over a minimal primary feature set, selects
-    a single low-complexity interpretable descriptor via domain-overlap ranking and decision-tree boundary
-    fitting, and calibrates it into a monotonic probability via Platt scaling.
+  abstract_form: 'A combinatorial program-search algorithm (sure independence screening
+    + sparsifying operator) explores ~10^9 candidate symbolic expressions over a minimal
+    primary feature set, selects a single low-complexity interpretable descriptor
+    via domain-overlap ranking and decision-tree boundary fitting, and calibrates
+    it into a monotonic probability via Platt scaling.
 
     '
-  before_state: 'A minimal set of primary scalar features (discrete labels and continuous parameters plus
-    their ratios) and a labeled binary dataset; no known functional form maps these features to the target
-    class with high accuracy.
+  before_state: 'A minimal set of primary scalar features (discrete labels and continuous
+    parameters plus their ratios) and a labeled binary dataset; no known functional
+    form maps these features to the target class with high accuracy.
 
     '
-  obstacle: 'The existing hand-derived descriptor is a purely geometric ratio that (a) achieves only ~74%
-    accuracy, (b) collapses to 33–56% under distribution shift to heavier-anion sub-domains, and (c) defines
-    a non-monotonic bounded window rather than a continuous ranking, making it impossible to order candidates
-    by likelihood.
+  obstacle: 'The existing hand-derived descriptor is a purely geometric ratio that
+    (a) achieves only ~74% accuracy, (b) collapses to 33–56% under distribution shift
+    to heavier-anion sub-domains, and (c) defines a non-monotonic bounded window rather
+    than a continuous ranking, making it impossible to order candidates by likelihood.
 
     '
-  transformation: 'Expand the primary feature set to complexity-3 via unary and binary operations (yielding
-    ~3 × 10^9 candidates), screen to the top 100,000 by domain overlap, fit a depth-2 decision tree to
-    identify the optimal single-node boundary, and apply Platt scaling to convert the binary classification
-    into a calibrated monotonic probability P(descriptor).
+  transformation: 'Expand the primary feature set to complexity-3 via unary and binary
+    operations (yielding ~3 × 10^9 candidates), screen to the top 100,000 by domain
+    overlap, fit a depth-2 decision tree to identify the optimal single-node boundary,
+    and apply Platt scaling to convert the binary classification into a calibrated
+    monotonic probability P(descriptor).
 
     '
-  invariant_exploited: 'The ratio x/ln(x) (where x is the ratio of two primary size parameters) diverges
-    as x → 1+, encoding a known structural instability when two constituent sizes become nearly equal;
-    this nonlinear singularity is absent from the linear geometric ratio and is the key discriminant the
-    search discovers.
+  invariant_exploited: 'The ratio x/ln(x) (where x is the ratio of two primary size
+    parameters) diverges as x → 1+, encoding a known structural instability when two
+    constituent sizes become nearly equal; this nonlinear singularity is absent from
+    the linear geometric ratio and is the key discriminant the search discovers.
 
     '
-  cost_paid: 'Combinatorial explosion: ~3 × 10^9 candidate descriptors must be generated, scored, and
-    ranked at complexity Φ₃; the selected descriptor is the 14,467th-ranked candidate, so the search is
-    not trivially efficient but remains tractable because screening is a single pass with no iterative
-    refinement. The resulting 1D descriptor sacrifices ~3% accuracy relative to a 2D residual extension
-    (92% vs. 95%).
+  cost_paid: 'Combinatorial explosion: ~3 × 10^9 candidate descriptors must be generated,
+    scored, and ranked at complexity Φ₃; the selected descriptor is the 14,467th-ranked
+    candidate, so the search is not trivially efficient but remains tractable because
+    screening is a single pass with no iterative refinement. The resulting 1D descriptor
+    sacrifices ~3% accuracy relative to a 2D residual extension (92% vs. 95%).
 
     '
   preconditions:
-  - A minimal primary feature set of ≤10 scalar descriptors (discrete + continuous) from which ratio and
-    nonlinear combinations are physically meaningful
-  - A labeled training set of sufficient size (≥400 samples) spanning multiple sub-domains to prevent
-    overfitting of the single-node boundary
-  - Primary features must be well-defined for all target entities (no missing scalar values without a
-    principled substitution rule)
+  - A minimal primary feature set of ≤10 scalar descriptors (discrete + continuous)
+    from which ratio and nonlinear combinations are physically meaningful
+  - A labeled training set of sufficient size (≥400 samples) spanning multiple sub-domains
+    to prevent overfitting of the single-node boundary
+  - Primary features must be well-defined for all target entities (no missing scalar
+    values without a principled substitution rule)
   failure_modes:
-  - When primary features are undefined or require heuristic substitution (e.g., entities lacking a measurable
-    size parameter), the descriptor cannot be evaluated without introducing uncontrolled approximation
-    error
-  - In the ambiguous interval near the decision boundary (narrow band around τ ≈ 4.18), classification
-    accuracy drops and DFT-based validation also disagrees, indicating an intrinsic physical ambiguity
-    that no 1D descriptor can resolve
-  - The 1D projection assumes a single dominant discriminant; if the true class boundary requires interaction
-    between two independent feature axes with no dominant projection, accuracy plateaus at the single-feature
-    baseline
+  - When primary features are undefined or require heuristic substitution (e.g., entities
+    lacking a measurable size parameter), the descriptor cannot be evaluated without
+    introducing uncontrolled approximation error
+  - In the ambiguous interval near the decision boundary (narrow band around τ ≈ 4.18),
+    classification accuracy drops and DFT-based validation also disagrees, indicating
+    an intrinsic physical ambiguity that no 1D descriptor can resolve
+  - The 1D projection assumes a single dominant discriminant; if the true class boundary
+    requires interaction between two independent feature axes with no dominant projection,
+    accuracy plateaus at the single-feature baseline
 sources:
 - id: PMC-6368436
   title: New tolerance factor to predict the stability of perovskite oxides and halides
@@ -186,6 +203,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

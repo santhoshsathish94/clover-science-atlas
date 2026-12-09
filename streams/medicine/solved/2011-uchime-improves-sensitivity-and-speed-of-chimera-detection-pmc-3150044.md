@@ -12,149 +12,171 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: eee51a7207c1645c4a1f6fac34d80f8e2942532b4844aa890c12c36118f706c9
-one_sentence_insight: UCHIME detects chimeric DNA sequences by splitting a query into chunks, selecting
-  exactly two candidate parents via smoothed identity, and scoring diff-votes across a three-way alignment
-  to classify chimeras with high sensitivity and speed.
-the_trick: Rather than aligning a query against all reference pairs or building a full multiple alignment,
-  UCHIME aggressively prunes to exactly two candidate parents and tests only global-X alignments, which
-  are rarer and easier to classify. This pruning suppresses false positives while maintaining high sensitivity,
-  because classification difficulty drops sharply when the number of competing models is held constant
-  and small-divergence models are discarded.
-counterfactual: Without chunk-based candidate selection and smoothed-identity ranking, the number of chimeric
-  alignments forwarded to classification would explode, causing false-positive rates to rise with every
-  additional model tested while true positives remain at most one per query.
+one_sentence_insight: UCHIME detects chimeric DNA sequences by splitting a query into
+  chunks, selecting exactly two candidate parents via smoothed identity, and scoring
+  diff-votes across a three-way alignment to classify chimeras with high sensitivity
+  and speed.
+the_trick: Rather than aligning a query against all reference pairs or building a
+  full multiple alignment, UCHIME aggressively prunes to exactly two candidate parents
+  and tests only global-X alignments, which are rarer and easier to classify. This
+  pruning suppresses false positives while maintaining high sensitivity, because classification
+  difficulty drops sharply when the number of competing models is held constant and
+  small-divergence models are discarded.
+counterfactual: Without chunk-based candidate selection and smoothed-identity ranking,
+  the number of chimeric alignments forwarded to classification would explode, causing
+  false-positive rates to rise with every additional model tested while true positives
+  remain at most one per query.
 enabling_conditions:
-- A reference database assumed to be chimera-free (or reliable abundance estimates for de novo mode)
-- Chimeras are less abundant than their true parents, enabling abundance-based filtering in de novo mode
-- Short sequences (e.g., 16S rRNA or ITS amplicons) where global-X alignment types are tractable
-- Diff-vote scoring is robust without training; default parameters transfer across input data types
+- A reference database assumed to be chimera-free (or reliable abundance estimates
+  for de novo mode)
+- Chimeras are less abundant than their true parents, enabling abundance-based filtering
+  in de novo mode
+- Short sequences (e.g., 16S rRNA or ITS amplicons) where global-X alignment types
+  are tractable
+- Diff-vote scoring is robust without training; default parameters transfer across
+  input data types
 problem_structure:
-  objects: DNA sequences (query Q and candidate parents A, B) represented as discrete character strings
-    over a small alphabet; three-way column-wise alignments; chunked subsequences of Q; smoothed identity
-    profiles over sliding windows.
-  unknown: A binary classification (chimeric vs. non-chimeric) for each query sequence, plus a continuous
-    confidence score reflecting the strength of evidence for the chimera model.
-  constraints: The query must be decomposable into segments each closer to one of two parents; candidate
-    parents must come from a chimera-free reference set; in de novo mode, parent abundance must exceed
-    λ times query abundance; divergence below 0.8% to the closest parent is discarded as unclassifiable.
-  objective: Maximize sensitivity (true-positive rate) while keeping false-positive error rate low (~0.5%–2%),
-    subject to computational tractability on large sequence datasets.
-  regime: Short-read amplicon sequencing (roughly 200–500 nt per sequence) with substitution noise up
-    to ~1%; reference databases of thousands to millions of sequences; de novo mode operates on abundance-ranked
-    OTU tables.
-  invariants: Each query yields at most one chimera classification; yes-votes must exceed no-votes independently
-    in both left and right segments for a chimera call; identity columns (all three sequences agree) contribute
-    no vote and are invariant to the chimera hypothesis.
+  objects: DNA sequences (query Q and candidate parents A, B) represented as discrete
+    character strings over a small alphabet; three-way column-wise alignments; chunked
+    subsequences of Q; smoothed identity profiles over sliding windows.
+  unknown: A binary classification (chimeric vs. non-chimeric) for each query sequence,
+    plus a continuous confidence score reflecting the strength of evidence for the
+    chimera model.
+  constraints: The query must be decomposable into segments each closer to one of
+    two parents; candidate parents must come from a chimera-free reference set; in
+    de novo mode, parent abundance must exceed λ times query abundance; divergence
+    below 0.8% to the closest parent is discarded as unclassifiable.
+  objective: Maximize sensitivity (true-positive rate) while keeping false-positive
+    error rate low (~0.5%–2%), subject to computational tractability on large sequence
+    datasets.
+  regime: Short-read amplicon sequencing (roughly 200–500 nt per sequence) with substitution
+    noise up to ~1%; reference databases of thousands to millions of sequences; de
+    novo mode operates on abundance-ranked OTU tables.
+  invariants: Each query yields at most one chimera classification; yes-votes must
+    exceed no-votes independently in both left and right segments for a chimera call;
+    identity columns (all three sequences agree) contribute no vote and are invariant
+    to the chimera hypothesis.
 failed_attempts:
-- approach: Pintail and Mallard (sliding-window evolutionary distance against all reference pairs)
+- approach: Pintail and Mallard (sliding-window evolutionary distance against all
+    reference pairs)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: These tools aligned query sequences against all or all pairs of reference sequences and
-    computed evolutionary distance in sliding windows, making them computationally expensive and restricted
-    to 16S-specific pipelines.
+  why_it_failed: These tools aligned query sequences against all or all pairs of reference
+    sequences and computed evolutionary distance in sliding windows, making them computationally
+    expensive and restricted to 16S-specific pipelines.
   span: s:004
 - approach: ChimeraSlayer (multiple alignment of chimera-free reference database)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: ChimeraSlayer required a pre-built multiple alignment of the entire reference database,
-    creating a significant preprocessing bottleneck, and its sensitivity fell rapidly even at a relatively
-    low substitution rate of 1%.
+  why_it_failed: ChimeraSlayer required a pre-built multiple alignment of the entire
+    reference database, creating a significant preprocessing bottleneck, and its sensitivity
+    fell rapidly even at a relatively low substitution rate of 1%.
   span: s:004
 - approach: Perseus (de novo detection)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Perseus offered de novo detection but was extremely slow, requiring over 32 hours on
-    a dataset of just 1124 sequences, making it impractical for large-scale studies.
+  why_it_failed: Perseus offered de novo detection but was extremely slow, requiring
+    over 32 hours on a dataset of just 1124 sequences, making it impractical for large-scale
+    studies.
   span: s:026
 - approach: ChimeraChecker (BLAST-based taxonomic anomaly detection)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: ChimeraChecker was restricted to ITS-specific sequences and relied on BLAST-based taxonomic
-    anomaly detection, limiting its generality and sensitivity across diverse marker genes.
+  why_it_failed: ChimeraChecker was restricted to ITS-specific sequences and relied
+    on BLAST-based taxonomic anomaly detection, limiting its generality and sensitivity
+    across diverse marker genes.
   span: s:004
 - approach: Exhaustive candidate-model testing without pruning
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: With short, noisy sequences the available evidence for chimera detection is often limited
-    to very small numbers of observed differences, making classification harder and false positives more
-    likely when too many candidate models are tested simultaneously.
+  why_it_failed: With short, noisy sequences the available evidence for chimera detection
+    is often limited to very small numbers of observed differences, making classification
+    harder and false positives more likely when too many candidate models are tested
+    simultaneously.
   span: s:008
 operator_interface:
   requires:
-  - A set of sequences where some fraction are hybrid artifacts formed by concatenation of segments from
-    distinct source sequences
-  - Either a reference database with adequate phylogenetic coverage (reference mode) or reliable abundance
-    estimates where true sources are more abundant than artifacts (de novo mode)
-  - Sequences long enough that chunk splitting yields segments with sufficient signal for identity ranking
+  - A set of sequences where some fraction are hybrid artifacts formed by concatenation
+    of segments from distinct source sequences
+  - Either a reference database with adequate phylogenetic coverage (reference mode)
+    or reliable abundance estimates where true sources are more abundant than artifacts
+    (de novo mode)
+  - Sequences long enough that chunk splitting yields segments with sufficient signal
+    for identity ranking
   produces:
-  - A binary or scored classification of each query as chimeric or non-chimeric, with a tunable score
-    threshold
-  - Per-query diff-vote tallies (yes, no, abstain) for each candidate parent pair, enabling downstream
-    filtering or re-examination
+  - A binary or scored classification of each query as chimeric or non-chimeric, with
+    a tunable score threshold
+  - Per-query diff-vote tallies (yes, no, abstain) for each candidate parent pair,
+    enabling downstream filtering or re-examination
   conflicts_with:
-  - When the reference database lacks phylogenetic coverage of the true parents, candidate selection fails
-    and sensitivity collapses
-  - When artifacts are as abundant as or more abundant than true sources, the abundance-ordering assumption
-    in de novo mode breaks down
-  - When sequences are very short, chunk splitting produces segments too short for reliable smoothed-identity
-    ranking
+  - When the reference database lacks phylogenetic coverage of the true parents, candidate
+    selection fails and sensitivity collapses
+  - When artifacts are as abundant as or more abundant than true sources, the abundance-ordering
+    assumption in de novo mode breaks down
+  - When sequences are very short, chunk splitting produces segments too short for
+    reliable smoothed-identity ranking
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a suspect composite signal into fixed-size chunks, independently rank candidate
-    source components via smoothed local identity, prune to exactly two candidates, construct a three-way
-    alignment, and classify via asymmetric diff-vote scoring across left and right segments to determine
-    whether the signal is a hybrid artifact.
+  abstract_form: 'Decompose a suspect composite signal into fixed-size chunks, independently
+    rank candidate source components via smoothed local identity, prune to exactly
+    two candidates, construct a three-way alignment, and classify via asymmetric diff-vote
+    scoring across left and right segments to determine whether the signal is a hybrid
+    artifact.
 
     '
-  before_state: 'A collection of sequences, some of which are genuine and some of which are hybrid artifacts
-    formed by concatenating segments from two or more genuine source sequences, with no explicit labeling
-    of which is which.
+  before_state: 'A collection of sequences, some of which are genuine and some of
+    which are hybrid artifacts formed by concatenating segments from two or more genuine
+    source sequences, with no explicit labeling of which is which.
 
     '
-  obstacle: 'Exhaustively testing all pairs of reference sequences against each query produces a combinatorial
-    explosion of candidate models; with short noisy sequences the evidence for any single model is thin,
-    so testing many models inflates false positives while true positives remain at most one per query.
-    Prior methods either required a pre-built multiple alignment of the entire reference set or were restricted
+  obstacle: 'Exhaustively testing all pairs of reference sequences against each query
+    produces a combinatorial explosion of candidate models; with short noisy sequences
+    the evidence for any single model is thin, so testing many models inflates false
+    positives while true positives remain at most one per query. Prior methods either
+    required a pre-built multiple alignment of the entire reference set or were restricted
     to specific domains, making them slow or inapplicable.
 
     '
-  transformation: '(1) Split the query into non-overlapping chunks and search a reference set with each
-    chunk independently. (2) Compute pairwise identity between query and each candidate, smooth identity
-    over a sliding window, and rank candidates by the number of positions where they achieve the highest
-    smoothed identity; retain only the top two. (3) Build a three-way alignment of query to the two candidates.
-    (4) Classify each alignment column as a diff-vote (yes/no/abstain) for the chimera hypothesis. (5)
-    Declare chimeric only if yes-votes exceed no-votes in both the left and right segments independently,
-    then apply a score threshold.
+  transformation: '(1) Split the query into non-overlapping chunks and search a reference
+    set with each chunk independently. (2) Compute pairwise identity between query
+    and each candidate, smooth identity over a sliding window, and rank candidates
+    by the number of positions where they achieve the highest smoothed identity; retain
+    only the top two. (3) Build a three-way alignment of query to the two candidates.
+    (4) Classify each alignment column as a diff-vote (yes/no/abstain) for the chimera
+    hypothesis. (5) Declare chimeric only if yes-votes exceed no-votes in both the
+    left and right segments independently, then apply a score threshold.
 
     '
-  invariant_exploited: 'A chimera''s left segment is closer to one parent and its right segment is closer
-    to a different parent, creating an asymmetric diff-vote pattern that is detectable only when the two
-    candidate parents are sufficiently diverged from each other; additionally, artifacts tend to be less
-    abundant than their true sources because they undergo fewer successful amplification rounds.
+  invariant_exploited: 'A chimera''s left segment is closer to one parent and its
+    right segment is closer to a different parent, creating an asymmetric diff-vote
+    pattern that is detectable only when the two candidate parents are sufficiently
+    diverged from each other; additionally, artifacts tend to be less abundant than
+    their true sources because they undergo fewer successful amplification rounds.
 
     '
-  cost_paid: 'Restricting to exactly two candidate parents and only global-X alignments sacrifices the
-    ability to detect chimeras involving parents that are both poorly represented in the reference set
-    or that are very similar to each other; the chunk-based splitting may miss breakpoints that fall near
-    chunk boundaries; and the abundance-ordering assumption in de novo mode fails when artifacts are as
-    abundant as true sources.
+  cost_paid: 'Restricting to exactly two candidate parents and only global-X alignments
+    sacrifices the ability to detect chimeras involving parents that are both poorly
+    represented in the reference set or that are very similar to each other; the chunk-based
+    splitting may miss breakpoints that fall near chunk boundaries; and the abundance-ordering
+    assumption in de novo mode fails when artifacts are as abundant as true sources.
 
     '
   preconditions:
-  - A reference database with adequate coverage of true source sequences, or reliable abundance estimates
-    for de novo mode
-  - Sequences of sufficient length that each chunk contains enough positions for smoothed-identity ranking
-    to be informative
-  - Candidate parents must be sufficiently diverged from each other (divergence ≥ ~0.8%) for diff-vote
-    classification to be discriminative
+  - A reference database with adequate coverage of true source sequences, or reliable
+    abundance estimates for de novo mode
+  - Sequences of sufficient length that each chunk contains enough positions for smoothed-identity
+    ranking to be informative
+  - Candidate parents must be sufficiently diverged from each other (divergence ≥
+    ~0.8%) for diff-vote classification to be discriminative
   failure_modes:
-  - When the reference database lacks coverage of the true parents, the top-two candidate selection picks
-    incorrect parents and the chimera is missed or misclassified
-  - When two true parent sequences are nearly identical to each other, the diff-vote signal is too weak
-    and the chimera is classified as non-chimeric
-  - When sequences are very short, chunks are too small for reliable identity ranking, collapsing sensitivity
-  - In de novo mode, when artifacts are as abundant as or more abundant than true sources, the abundance-ordering
-    filter eliminates valid candidate parents
+  - When the reference database lacks coverage of the true parents, the top-two candidate
+    selection picks incorrect parents and the chimera is missed or misclassified
+  - When two true parent sequences are nearly identical to each other, the diff-vote
+    signal is too weak and the chimera is classified as non-chimeric
+  - When sequences are very short, chunks are too small for reliable identity ranking,
+    collapsing sensitivity
+  - In de novo mode, when artifacts are as abundant as or more abundant than true
+    sources, the abundance-ordering filter eliminates valid candidate parents
 sources:
 - id: PMC-3150044
   title: UCHIME improves sensitivity and speed of chimera detection
@@ -202,6 +224,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-6607890
 kind: solved_problem
-title: 'A radical approach to the copper oxidative addition problem: Trifluoromethylation of bromoarenes'
+title: 'A radical approach to the copper oxidative addition problem: Trifluoromethylation
+  of bromoarenes'
 year: 2018
 streams:
 - chemistry
@@ -12,137 +13,157 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3c170dd0812736bbf7156ac2d3b76562fe646afcf6539cf2f68c7d0c3bc17109
-one_sentence_insight: Bypassing copper's slow oxidative addition by generating aryl radicals via silyl-radical
-  halogen abstraction and capturing them with Cu(II) unlocks trifluoromethylation of unactivated aryl
-  bromides.
-the_trick: 'Replace the high-barrier closed-shell two-electron oxidative addition with an open-shell radical-capture
-  pathway: a photoredox-generated silyl radical abstracts bromine from the aryl bromide, and the resulting
-  aryl radical is intercepted by Cu(II) at a near-diffusion-limited rate to form the key Cu(III)–arene
-  intermediate. This sidesteps copper''s worst kinetic weakness while exploiting its best strength—facile
+one_sentence_insight: Bypassing copper's slow oxidative addition by generating aryl
+  radicals via silyl-radical halogen abstraction and capturing them with Cu(II) unlocks
+  trifluoromethylation of unactivated aryl bromides.
+the_trick: 'Replace the high-barrier closed-shell two-electron oxidative addition
+  with an open-shell radical-capture pathway: a photoredox-generated silyl radical
+  abstracts bromine from the aryl bromide, and the resulting aryl radical is intercepted
+  by Cu(II) at a near-diffusion-limited rate to form the key Cu(III)–arene intermediate.
+  This sidesteps copper''s worst kinetic weakness while exploiting its best strength—facile
   Csp2–CF3 reductive elimination.'
-counterfactual: Without the radical-capture bypass, copper catalysis of aryl bromide functionalization
-  remains largely restricted to aryl iodides and activated aryl bromides, because Cu(III)–arene intermediate
-  formation carries a prohibitively high kinetic barrier under conventional two-electron oxidative addition
-  conditions.
+counterfactual: Without the radical-capture bypass, copper catalysis of aryl bromide
+  functionalization remains largely restricted to aryl iodides and activated aryl
+  bromides, because Cu(III)–arene intermediate formation carries a prohibitively high
+  kinetic barrier under conventional two-electron oxidative addition conditions.
 enabling_conditions:
-- Photoredox catalyst with sufficiently oxidizing excited state (E1/2red(*IrIII/IrII) = +1.55 V vs SCE)
-  to oxidize supersilanol
-- Supersilanol (tris-(trimethylsilyl) silanol) as silyl radical source that avoids weak Si–H bonds prone
-  to protodehalogenation
-- Dimesityl sulfonium triflate (dMesSCF3) as CF3 radical precursor that suppresses unproductive CF3 radical
-  addition to diaryl sulfide
-- Cu(II) species (CuBr2·2LiBr) present at sufficient concentration to intercept aryl radicals at near-diffusion-limited
-  rates
+- Photoredox catalyst with sufficiently oxidizing excited state (E1/2red(*IrIII/IrII)
+  = +1.55 V vs SCE) to oxidize supersilanol
+- Supersilanol (tris-(trimethylsilyl) silanol) as silyl radical source that avoids
+  weak Si–H bonds prone to protodehalogenation
+- Dimesityl sulfonium triflate (dMesSCF3) as CF3 radical precursor that suppresses
+  unproductive CF3 radical addition to diaryl sulfide
+- Cu(II) species (CuBr2·2LiBr) present at sufficient concentration to intercept aryl
+  radicals at near-diffusion-limited rates
 - Blue LED irradiation to drive the photoredox cycle at room temperature
 problem_structure:
-  objects: Aryl halide substrate (Ar–Br), Cu oxidation states (Cu(I)/Cu(II)/Cu(III)), silyl radical, CF3
-    radical, photoredox catalyst in Ir(III)/Ir(II) redox couple, and the transient Cu(III)–aryl intermediate
-    bearing both aryl and CF3 ligands.
-  unknown: A viable catalytic cycle that forms the Cu(III)–arene intermediate from unactivated aryl bromides
-    at a rate sufficient to turn over the full catalytic cycle under mild conditions.
-  constraints: Copper's two-electron oxidative addition into Ar–Br bonds has a high kinetic barrier (rate-determining
-    step). Cu(III) reductive elimination is facile and must not be the bottleneck. The CF3 reagent must
-    generate CF3 radicals selectively without side reactions. The silyl radical source must avoid weak
-    Si–H bonds that cause protodehalogenation.
-  objective: Maximize the rate of Cu(III)–arene intermediate formation relative to the conventional oxidative
-    addition pathway, enabling turnover of the full catalytic cycle at room temperature.
-  regime: Room-temperature solution-phase radical chemistry under continuous photoredox irradiation; kinetic
-    regime where radical capture (k ≈ 10^9 M⁻¹s⁻¹) competes with and overwhelms sluggish oxidative addition
-    (k ≈ 10⁻³ M⁻¹s⁻¹).
-  invariants: Copper oxidation state cycles between +1, +2, and +3. The aryl group is conserved from substrate
-    through aryl radical to Cu(III) intermediate to product. The CF3 group is conserved from sulfonium
-    reagent through CF3 radical to final C–CF3 bond.
+  objects: Aryl halide substrate (Ar–Br), Cu oxidation states (Cu(I)/Cu(II)/Cu(III)),
+    silyl radical, CF3 radical, photoredox catalyst in Ir(III)/Ir(II) redox couple,
+    and the transient Cu(III)–aryl intermediate bearing both aryl and CF3 ligands.
+  unknown: A viable catalytic cycle that forms the Cu(III)–arene intermediate from
+    unactivated aryl bromides at a rate sufficient to turn over the full catalytic
+    cycle under mild conditions.
+  constraints: Copper's two-electron oxidative addition into Ar–Br bonds has a high
+    kinetic barrier (rate-determining step). Cu(III) reductive elimination is facile
+    and must not be the bottleneck. The CF3 reagent must generate CF3 radicals selectively
+    without side reactions. The silyl radical source must avoid weak Si–H bonds that
+    cause protodehalogenation.
+  objective: Maximize the rate of Cu(III)–arene intermediate formation relative to
+    the conventional oxidative addition pathway, enabling turnover of the full catalytic
+    cycle at room temperature.
+  regime: Room-temperature solution-phase radical chemistry under continuous photoredox
+    irradiation; kinetic regime where radical capture (k ≈ 10^9 M⁻¹s⁻¹) competes with
+    and overwhelms sluggish oxidative addition (k ≈ 10⁻³ M⁻¹s⁻¹).
+  invariants: Copper oxidation state cycles between +1, +2, and +3. The aryl group
+    is conserved from substrate through aryl radical to Cu(III) intermediate to product.
+    The CF3 group is conserved from sulfonium reagent through CF3 radical to final
+    C–CF3 bond.
 failed_attempts:
-- approach: Ligand tuning to accelerate conventional two-electron oxidative addition of Cu into aryl C–Br
-    bonds
+- approach: Ligand tuning to accelerate conventional two-electron oxidative addition
+    of Cu into aryl C–Br bonds
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Ligand design efforts improved oxidative addition rates for certain substrate classes,
-    but the fundamental kinetic barrier of Cu(III)–arene formation remained prohibitive, leaving unactivated
-    aryl bromides inaccessible because the barrier is intrinsic to copper's electronic structure rather
-    than merely a ligand-steric issue.
+  why_it_failed: Ligand design efforts improved oxidative addition rates for certain
+    substrate classes, but the fundamental kinetic barrier of Cu(III)–arene formation
+    remained prohibitive, leaving unactivated aryl bromides inaccessible because the
+    barrier is intrinsic to copper's electronic structure rather than merely a ligand-steric
+    issue.
   span: s:004
-- approach: Extending nickel or palladium catalysis to trifluoromethylation of aryl halides
+- approach: Extending nickel or palladium catalysis to trifluoromethylation of aryl
+    halides
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Csp2–CF3 reductive elimination is a well-documented challenge for both Pd and Ni; nickel
-    catalysis of trifluoromethylation has not been achieved, and only a single report of palladium-catalyzed
-    trifluoromethylation of aryl chlorides exists, because these metals cannot perform the facile Csp2–CF3
-    reductive elimination that copper handles readily.
+  why_it_failed: Csp2–CF3 reductive elimination is a well-documented challenge for
+    both Pd and Ni; nickel catalysis of trifluoromethylation has not been achieved,
+    and only a single report of palladium-catalyzed trifluoromethylation of aryl chlorides
+    exists, because these metals cannot perform the facile Csp2–CF3 reductive elimination
+    that copper handles readily.
   span: s:005
 operator_interface:
   requires:
-  - A substrate bearing a bond susceptible to homolytic atom abstraction by an externally generated radical
-  - A downstream metal center in an accessible oxidation state capable of near-diffusion-limited radical
-    capture
+  - A substrate bearing a bond susceptible to homolytic atom abstraction by an externally
+    generated radical
+  - A downstream metal center in an accessible oxidation state capable of near-diffusion-limited
+    radical capture
   - An external energy source (e.g., photon) to initiate radical generation catalytically
-  - A sacrificial radical precursor whose conjugate base or byproduct does not quench the radical chain
+  - A sacrificial radical precursor whose conjugate base or byproduct does not quench
+    the radical chain
   produces:
-  - A high-valent metal–substrate adduct formed via radical capture rather than closed-shell oxidative
-    addition
-  - Bypass of the kinetic barrier that governs the rate-determining step of the conventional pathway
+  - A high-valent metal–substrate adduct formed via radical capture rather than closed-shell
+    oxidative addition
+  - Bypass of the kinetic barrier that governs the rate-determining step of the conventional
+    pathway
   conflicts_with:
-  - Substrates whose radical intermediates undergo rapid unproductive side reactions (e.g., HAT from weak
-    X–H bonds in solvent or reagents)
-  - Systems where the downstream metal center cannot trap radicals at rates competitive with radical decay
-    pathways
-  - Reactions requiring strict stereochemical control at the bond-forming step, since radical intermediates
-    are typically planar/rapidly inverting
+  - Substrates whose radical intermediates undergo rapid unproductive side reactions
+    (e.g., HAT from weak X–H bonds in solvent or reagents)
+  - Systems where the downstream metal center cannot trap radicals at rates competitive
+    with radical decay pathways
+  - Reactions requiring strict stereochemical control at the bond-forming step, since
+    radical intermediates are typically planar/rapidly inverting
 operator_card:
   operator_class: problem_reduction_or_unified_interface
   proposed_operator_class: radical_interception_pathway_bypass
-  abstract_form: 'Replace a kinetically blocked direct two-body transformation (A + B → C) with a two-step
-    radical relay: generate a reactive intermediate A• via homolytic atom abstraction from A, then intercept
-    A• with B at a near-diffusion-limited rate to form C, thereby reducing the problem to two individually
-    fast steps whose serial rate product exceeds the single blocked step.
+  abstract_form: 'Replace a kinetically blocked direct two-body transformation (A
+    + B → C) with a two-step radical relay: generate a reactive intermediate A• via
+    homolytic atom abstraction from A, then intercept A• with B at a near-diffusion-limited
+    rate to form C, thereby reducing the problem to two individually fast steps whose
+    serial rate product exceeds the single blocked step.
 
     '
-  before_state: 'A substrate A bearing a bond to a heteroatom X, and a target metal center M in a lower
-    oxidation state. The direct transformation A + M → M–A (oxidative addition) is kinetically blocked
-    by a high activation barrier, making it the rate-determining step.
+  before_state: 'A substrate A bearing a bond to a heteroatom X, and a target metal
+    center M in a lower oxidation state. The direct transformation A + M → M–A (oxidative
+    addition) is kinetically blocked by a high activation barrier, making it the rate-determining
+    step.
 
     '
-  obstacle: 'The direct closed-shell insertion of M into the A–X bond carries a prohibitively high kinetic
-    barrier (rate constant k_ox is orders of magnitude below diffusion), rendering the overall transformation
-    impractically slow regardless of thermodynamic favorability.
+  obstacle: 'The direct closed-shell insertion of M into the A–X bond carries a prohibitively
+    high kinetic barrier (rate constant k_ox is orders of magnitude below diffusion),
+    rendering the overall transformation impractically slow regardless of thermodynamic
+    favorability.
 
     '
-  transformation: '(1) Generate a highly reactive radical species R• via external energy input (SET/photoexcitation).
-    (2) R• abstracts atom X from A–X via homolysis, producing A• at rate k_abs. (3) A• is captured by
-    M at rate k_cap ≈ diffusion limit, forming M–A. The effective rate of M–A formation becomes k_abs[A–X][R•],
+  transformation: '(1) Generate a highly reactive radical species R• via external
+    energy input (SET/photoexcitation). (2) R• abstracts atom X from A–X via homolysis,
+    producing A• at rate k_abs. (3) A• is captured by M at rate k_cap ≈ diffusion
+    limit, forming M–A. The effective rate of M–A formation becomes k_abs[A–X][R•],
     which can exceed k_ox[A–X][M] by many orders of magnitude when k_abs[R•] >> k_ox[M].
 
     '
-  invariant_exploited: 'The near-diffusion-limited rate constant of radical capture by an open-shell metal
-    center (k_cap ~ 10^9 M⁻¹s⁻¹) is invariant across substrate identity, so the bottleneck shifts entirely
-    to the atom-abstraction step, which is tunable by radical choice and external driving force.
+  invariant_exploited: 'The near-diffusion-limited rate constant of radical capture
+    by an open-shell metal center (k_cap ~ 10^9 M⁻¹s⁻¹) is invariant across substrate
+    identity, so the bottleneck shifts entirely to the atom-abstraction step, which
+    is tunable by radical choice and external driving force.
 
     '
-  cost_paid: 'Requires an external energy source (e.g., photon) and a photocatalyst with sufficiently
-    oxidizing excited-state potential; requires a sacrificial radical precursor (stoichiometric reagent)
-    whose byproducts must not interfere; introduces a competing radical decay manifold (HAT, dimerization)
-    that must be suppressed by reagent design.
+  cost_paid: 'Requires an external energy source (e.g., photon) and a photocatalyst
+    with sufficiently oxidizing excited-state potential; requires a sacrificial radical
+    precursor (stoichiometric reagent) whose byproducts must not interfere; introduces
+    a competing radical decay manifold (HAT, dimerization) that must be suppressed
+    by reagent design.
 
     '
   preconditions:
-  - The substrate A–X bond must be susceptible to homolytic atom abstraction by the chosen radical R•
-    (k_abs must be measurable and competitive)
-  - The metal center M must be accessible in an oxidation state one unit above its resting state and must
-    capture radicals at near-diffusion rates
-  - The downstream reductive elimination from M–A must be facile (otherwise the bottleneck merely shifts)
-  - The radical precursor and its byproducts must not undergo unproductive quenching of A• or R•
+  - The substrate A–X bond must be susceptible to homolytic atom abstraction by the
+    chosen radical R• (k_abs must be measurable and competitive)
+  - The metal center M must be accessible in an oxidation state one unit above its
+    resting state and must capture radicals at near-diffusion rates
+  - The downstream reductive elimination from M–A must be facile (otherwise the bottleneck
+    merely shifts)
+  - The radical precursor and its byproducts must not undergo unproductive quenching
+    of A• or R•
   failure_modes:
-  - If the aryl radical A• undergoes rapid HAT from solvent or reagent (weak X–H bonds) faster than capture
-    by M, the productive pathway is lost to protodehalogenation
-  - If the metal center M cannot reach or sustain the required higher oxidation state under reaction conditions,
-    radical capture cannot occur
-  - If multiple equivalent A–X bonds exist in the substrate, uncontrolled polyfunctionalization occurs
-    with poor selectivity
-  - If the photocatalyst's excited-state redox potential is insufficient to oxidize the radical precursor,
-    radical generation stalls entirely
+  - If the aryl radical A• undergoes rapid HAT from solvent or reagent (weak X–H bonds)
+    faster than capture by M, the productive pathway is lost to protodehalogenation
+  - If the metal center M cannot reach or sustain the required higher oxidation state
+    under reaction conditions, radical capture cannot occur
+  - If multiple equivalent A–X bonds exist in the substrate, uncontrolled polyfunctionalization
+    occurs with poor selectivity
+  - If the photocatalyst's excited-state redox potential is insufficient to oxidize
+    the radical precursor, radical generation stalls entirely
 sources:
 - id: PMC-6607890
-  title: 'A radical approach to the copper oxidative addition problem: Trifluoromethylation of bromoarenes'
+  title: 'A radical approach to the copper oxidative addition problem: Trifluoromethylation
+    of bromoarenes'
   url: https://doi.org/10.1126/science.aat4133
 solves:
 - P-a-radical-approach-to-the-copper-oxidative-addition-prob
@@ -183,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

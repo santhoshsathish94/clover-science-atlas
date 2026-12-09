@@ -12,141 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 669492af00d5ff3bf7a32dc563dda52f924a9124aefa8a42a27db62020b3bf92
-one_sentence_insight: Endothelial cells and Lepr+ perivascular stromal cells — not osteoblasts — are the
-  major functional sources of SCF maintaining haematopoietic stem cells in bone marrow.
-the_trick: The authors engineered endogenous Scf knock-in (GFP) and floxed (Scf fl) mouse alleles, then
-  deployed cell-type-specific Cre drivers (Tie2-Cre, Lepr-Cre, Col2.3-Cre, Vav1-Cre) to conditionally
-  delete SCF from each candidate niche population in adult mice. This made it possible to causally test
-  which cellular source of SCF is functionally required for HSC maintenance, rather than relying on correlational
+one_sentence_insight: Endothelial cells and Lepr+ perivascular stromal cells — not
+  osteoblasts — are the major functional sources of SCF maintaining haematopoietic
+  stem cells in bone marrow.
+the_trick: The authors engineered endogenous Scf knock-in (GFP) and floxed (Scf fl)
+  mouse alleles, then deployed cell-type-specific Cre drivers (Tie2-Cre, Lepr-Cre,
+  Col2.3-Cre, Vav1-Cre) to conditionally delete SCF from each candidate niche population
+  in adult mice. This made it possible to causally test which cellular source of SCF
+  is functionally required for HSC maintenance, rather than relying on correlational
   expression data.
-counterfactual: Without a floxed Scf allele, no cell-type-specific deletion could be performed, leaving
-  the field stuck with expression profiling that could not distinguish causal from correlative niche contributions.
-  Had the authors tested only osteoblast-targeted deletion, they would have found no HSC depletion and
-  wrongly concluded osteoblast-derived SCF was the relevant signal.
+counterfactual: Without a floxed Scf allele, no cell-type-specific deletion could
+  be performed, leaving the field stuck with expression profiling that could not distinguish
+  causal from correlative niche contributions. Had the authors tested only osteoblast-targeted
+  deletion, they would have found no HSC depletion and wrongly concluded osteoblast-derived
+  SCF was the relevant signal.
 enabling_conditions:
-- Generation of a floxed Scf allele (Scf fl) permitting Cre-lox conditional deletion of the endogenous
-  gene
-- Generation of Scf GFP knock-in allele enabling live spatial mapping of SCF-expressing cells in tissue
-- Availability of validated cell-type-specific Cre driver lines (Tie2-Cre, Lepr-Cre, Col2.3-Cre, Vav1-Cre)
-  for endothelial, perivascular stromal, osteoblast, and haematopoietic compartments
-- Limit-dilution transplantation assay with Poisson statistics to quantify functional HSC frequency with
-  precision
-- Tamoxifen-inducible Ubc-CreER system to trigger deletion in adult mice and avoid purely developmental
-  interpretations
+- Generation of a floxed Scf allele (Scf fl) permitting Cre-lox conditional deletion
+  of the endogenous gene
+- Generation of Scf GFP knock-in allele enabling live spatial mapping of SCF-expressing
+  cells in tissue
+- Availability of validated cell-type-specific Cre driver lines (Tie2-Cre, Lepr-Cre,
+  Col2.3-Cre, Vav1-Cre) for endothelial, perivascular stromal, osteoblast, and haematopoietic
+  compartments
+- Limit-dilution transplantation assay with Poisson statistics to quantify functional
+  HSC frequency with precision
+- Tamoxifen-inducible Ubc-CreER system to trigger deletion in adult mice and avoid
+  purely developmental interpretations
 problem_structure:
-  objects: Candidate niche cell populations (osteoblasts, endothelial cells, perivascular stromal cells,
-    Nestin+ mesenchymal cells, haematopoietic cells), each potentially expressing SCF; the SCF gene itself
-    as a ligand required non-cell-autonomously for HSC maintenance.
-  unknown: Which specific cell type(s) in the bone marrow niche are the functionally critical source of
-    SCF required to maintain the adult HSC pool, and whether multiple sources contribute additively.
-  constraints: SCF is non-cell-autonomously required for HSC maintenance; membrane-bound SCF is particularly
-    important (soluble-only Sl/Sl^d mice have depleted HSCs); SCF acts locally within the niche as shown
-    by stromal chimera experiments; multiple cell types express Scf by in situ hybridization, making expression
-    data non-discriminatory.
-  objective: Identify the cell type(s) whose conditional deletion of Scf most depletes functional HSCs,
-    quantified by limit-dilution transplantation frequency, and determine whether contributions are additive
-    across populations.
-  regime: Adult homeostatic bone marrow under steady-state haematopoiesis; HSC frequencies in the range
-    of ~1/30,000 to 1/100,000 requiring large-scale transplantation assays for statistical resolution.
-  invariants: SCF is essential for HSC maintenance regardless of source (global deletion is perinatal
-    lethal); HSCs predominantly localize adjacent to sinusoidal vasculature; the niche architecture (spatial
-    proximity of HSCs to SCF+ stromal cells) is conserved across individuals.
+  objects: Candidate niche cell populations (osteoblasts, endothelial cells, perivascular
+    stromal cells, Nestin+ mesenchymal cells, haematopoietic cells), each potentially
+    expressing SCF; the SCF gene itself as a ligand required non-cell-autonomously
+    for HSC maintenance.
+  unknown: Which specific cell type(s) in the bone marrow niche are the functionally
+    critical source of SCF required to maintain the adult HSC pool, and whether multiple
+    sources contribute additively.
+  constraints: SCF is non-cell-autonomously required for HSC maintenance; membrane-bound
+    SCF is particularly important (soluble-only Sl/Sl^d mice have depleted HSCs);
+    SCF acts locally within the niche as shown by stromal chimera experiments; multiple
+    cell types express Scf by in situ hybridization, making expression data non-discriminatory.
+  objective: Identify the cell type(s) whose conditional deletion of Scf most depletes
+    functional HSCs, quantified by limit-dilution transplantation frequency, and determine
+    whether contributions are additive across populations.
+  regime: Adult homeostatic bone marrow under steady-state haematopoiesis; HSC frequencies
+    in the range of ~1/30,000 to 1/100,000 requiring large-scale transplantation assays
+    for statistical resolution.
+  invariants: SCF is essential for HSC maintenance regardless of source (global deletion
+    is perinatal lethal); HSCs predominantly localize adjacent to sinusoidal vasculature;
+    the niche architecture (spatial proximity of HSCs to SCF+ stromal cells) is conserved
+    across individuals.
 failed_attempts:
-- approach: Correlational expression profiling of Scf across candidate niche cell types (osteoblasts,
-    endothelial cells, fibroblasts, Nestin+ mesenchymal cells)
+- approach: Correlational expression profiling of Scf across candidate niche cell
+    types (osteoblasts, endothelial cells, fibroblasts, Nestin+ mesenchymal cells)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Multiple distinct cell populations express Scf by in situ hybridization, but without
-    conditional deletion of the gene from each population, expression data alone cannot establish which
-    source is causally required for HSC maintenance.
+  why_it_failed: Multiple distinct cell populations express Scf by in situ hybridization,
+    but without conditional deletion of the gene from each population, expression
+    data alone cannot establish which source is causally required for HSC maintenance.
   span: s:005
-- approach: Reliance on the osteoblast-niche model as the dominant framework for HSC maintenance
+- approach: Reliance on the osteoblast-niche model as the dominant framework for HSC
+    maintenance
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: None of the factors proposed to be secreted by osteoblasts (including SCF, CXCL12, Angiopoietin-1,
-    Thrombopoietin) had been conditionally deleted from osteoblasts, so there was no direct causal evidence
-    that osteoblasts are a functionally important niche source.
+  why_it_failed: None of the factors proposed to be secreted by osteoblasts (including
+    SCF, CXCL12, Angiopoietin-1, Thrombopoietin) had been conditionally deleted from
+    osteoblasts, so there was no direct causal evidence that osteoblasts are a functionally
+    important niche source.
   span: s:002
-- approach: Observation that most HSCs localize adjacent to sinusoidal blood vessels, suggesting a perivascular
-    niche
+- approach: Observation that most HSCs localize adjacent to sinusoidal blood vessels,
+    suggesting a perivascular niche
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Although spatial localization strongly suggested a perivascular niche, no factor promoting
-    HSC maintenance had been conditionally deleted from any perivascular cell, leaving the identity of
-    the functionally critical niche cell unknown.
+  why_it_failed: Although spatial localization strongly suggested a perivascular niche,
+    no factor promoting HSC maintenance had been conditionally deleted from any perivascular
+    cell, leaving the identity of the functionally critical niche cell unknown.
   span: s:003
 operator_interface:
   requires:
-  - A target factor whose loss-of-function phenotype is already established at whole-system level
-  - A set of candidate source populations that can be individually targeted by orthogonal selective-ablation
-    tools
-  - A quantitative readout sensitive enough to detect partial depletion (not only complete loss)
-  - A validated loss-of-function allele (floxed or equivalent) that recombines only in the presence of
-    the targeting tool
+  - A target factor whose loss-of-function phenotype is already established at whole-system
+    level
+  - A set of candidate source populations that can be individually targeted by orthogonal
+    selective-ablation tools
+  - A quantitative readout sensitive enough to detect partial depletion (not only
+    complete loss)
+  - A validated loss-of-function allele (floxed or equivalent) that recombines only
+    in the presence of the targeting tool
   produces:
   - A ranked causal attribution of the target factor to specific source populations
-  - Quantitative fold-depletion estimates per source population via limit-dilution or equivalent Poisson
-    statistics
-  - Additive or sub-additive decomposition revealing whether sources are independent or partially redundant
+  - Quantitative fold-depletion estimates per source population via limit-dilution
+    or equivalent Poisson statistics
+  - Additive or sub-additive decomposition revealing whether sources are independent
+    or partially redundant
   conflicts_with:
-  - When no selective-ablation tool exists for any candidate population, the operator cannot be instantiated
-  - When the readout saturates (floor effect), additive decomposition of multiple simultaneous ablations
-    becomes unresolvable
-  - When developmental and maintenance roles of the factor are confounded, adult-onset ablation may miss
-    developmental contributions
+  - When no selective-ablation tool exists for any candidate population, the operator
+    cannot be instantiated
+  - When the readout saturates (floor effect), additive decomposition of multiple
+    simultaneous ablations becomes unresolvable
+  - When developmental and maintenance roles of the factor are confounded, adult-onset
+    ablation may miss developmental contributions
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively ablate a single molecular factor from each candidate source population in
-    turn using orthogonal targeting tools, then measure a shared quantitative readout to causally attribute
-    the factor''s function to specific populations, and combine individual ablations to test additivity.
+  abstract_form: 'Selectively ablate a single molecular factor from each candidate
+    source population in turn using orthogonal targeting tools, then measure a shared
+    quantitative readout to causally attribute the factor''s function to specific
+    populations, and combine individual ablations to test additivity.
 
     '
-  before_state: 'A system with a known critical factor whose function is established at the global level,
-    but where multiple candidate populations express the factor and correlational expression data cannot
-    distinguish which population''s expression is functionally required.
+  before_state: 'A system with a known critical factor whose function is established
+    at the global level, but where multiple candidate populations express the factor
+    and correlational expression data cannot distinguish which population''s expression
+    is functionally required.
 
     '
-  obstacle: 'The absence of a selective-ablation tool for the factor in individual candidate populations
-    prevents moving from correlational co-expression to causal attribution; global knockout is perinatally
-    lethal or phenocopies too broadly to resolve population-level contributions.
+  obstacle: 'The absence of a selective-ablation tool for the factor in individual
+    candidate populations prevents moving from correlational co-expression to causal
+    attribution; global knockout is perinatally lethal or phenocopies too broadly
+    to resolve population-level contributions.
 
     '
-  transformation: '(1) Engineer a conditional loss-of-function allele of the target factor that is inert
-    until recombined by a population-specific targeting tool. (2) Validate the allele produces a strong
-    loss-of-function phenotype when globally recombined. (3) Apply each targeting tool individually to
-    delete the factor from one candidate population at a time and measure the quantitative readout. (4)
-    Apply targeting tools in combination to test whether contributions are additive, sub-additive, or
-    epistatic.
+  transformation: '(1) Engineer a conditional loss-of-function allele of the target
+    factor that is inert until recombined by a population-specific targeting tool.
+    (2) Validate the allele produces a strong loss-of-function phenotype when globally
+    recombined. (3) Apply each targeting tool individually to delete the factor from
+    one candidate population at a time and measure the quantitative readout. (4) Apply
+    targeting tools in combination to test whether contributions are additive, sub-additive,
+    or epistatic.
 
     '
-  invariant_exploited: 'Modularity of factor expression across populations: the factor''s function is
-    a sum (or near-sum) over independent population-level contributions, so individual ablations reveal
-    each contribution additively and double ablations reveal their joint contribution.
+  invariant_exploited: 'Modularity of factor expression across populations: the factor''s
+    function is a sum (or near-sum) over independent population-level contributions,
+    so individual ablations reveal each contribution additively and double ablations
+    reveal their joint contribution.
 
     '
-  cost_paid: 'Requires engineering and multi-generation validation of a conditional allele (months to
-    years of mouse breeding); each single ablation requires limit-dilution transplantation with large
-    cell numbers to achieve statistical power; developmental confounds may inflate or deflate apparent
-    adult contributions; the operator cannot detect non-additive or redundant contributions without combinatorial
-    ablation of all candidate pairs.
+  cost_paid: 'Requires engineering and multi-generation validation of a conditional
+    allele (months to years of mouse breeding); each single ablation requires limit-dilution
+    transplantation with large cell numbers to achieve statistical power; developmental
+    confounds may inflate or deflate apparent adult contributions; the operator cannot
+    detect non-additive or redundant contributions without combinatorial ablation
+    of all candidate pairs.
 
     '
   preconditions:
-  - The target factor must be essential enough that its loss produces a measurable quantitative phenotype
-    in the readout system
-  - At least two candidate source populations must be distinguishable by orthogonal selective-ablation
-    tools
-  - The conditional allele must recombine with sufficient efficiency and specificity in each target population
-  - The quantitative readout must have a dynamic range wide enough to detect partial (not only complete)
-    depletion
+  - The target factor must be essential enough that its loss produces a measurable
+    quantitative phenotype in the readout system
+  - At least two candidate source populations must be distinguishable by orthogonal
+    selective-ablation tools
+  - The conditional allele must recombine with sufficient efficiency and specificity
+    in each target population
+  - The quantitative readout must have a dynamic range wide enough to detect partial
+    (not only complete) depletion
   failure_modes:
-  - If no selective-ablation tool exists for any candidate population, the operator cannot decompose contributions
-  - If the factor has partially redundant paralogs or parallel pathways, single ablation may show no phenotype
-    despite the factor being expressed
-  - If developmental and maintenance roles are confounded, conditional deletion in adults may miss a developmental
-    requirement that was established earlier
-  - If two populations are highly overlapping in their targeting-tool expression, individual ablations
-    are not independent and additive decomposition is invalid
+  - If no selective-ablation tool exists for any candidate population, the operator
+    cannot decompose contributions
+  - If the factor has partially redundant paralogs or parallel pathways, single ablation
+    may show no phenotype despite the factor being expressed
+  - If developmental and maintenance roles are confounded, conditional deletion in
+    adults may miss a developmental requirement that was established earlier
+  - If two populations are highly overlapping in their targeting-tool expression,
+    individual ablations are not independent and additive decomposition is invalid
 sources:
 - id: PMC-3270376
   title: Endothelial and perivascular cells maintain haematopoietic stem cells
@@ -192,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

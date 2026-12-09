@@ -12,151 +12,174 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ac4107f16386d39caee012577a26afd98633e7d97c1b4427a239bd3864041a82
-one_sentence_insight: Random fluctuations in empirical covariance matrices can be absorbed into a multiplicative
-  renormalization of the ridge parameter via the S-transform of free probability, yielding closed-form
-  error formulas across many high-dimensional models.
-the_trick: Replace the random empirical covariance with the deterministic population covariance by multiplying
-  the original ridge parameter by the S-transform of the multiplicative noise, converting a hard random-matrix
-  average into a simple algebraic substitution. This works because the spectral properties of a product
-  of two large random matrices are governed by free probability, so the randomness factors out multiplicatively.
-  The result is that a single three-step recipe—Gaussian universality, deterministic equivalence, S-transform
-  renormalization—recovers all previously bespoke derivations in a few lines of algebra.
-counterfactual: Without the deterministic equivalence, each new model variant (linear regression, kernel
-  regression, random feature models with or without additive noise) would require a separate replica,
-  cavity, or linear-pencil derivation, making a unified treatment of scaling exponents and double descent
-  across all these settings intractable.
+one_sentence_insight: Random fluctuations in empirical covariance matrices can be
+  absorbed into a multiplicative renormalization of the ridge parameter via the S-transform
+  of free probability, yielding closed-form error formulas across many high-dimensional
+  models.
+the_trick: Replace the random empirical covariance with the deterministic population
+  covariance by multiplying the original ridge parameter by the S-transform of the
+  multiplicative noise, converting a hard random-matrix average into a simple algebraic
+  substitution. This works because the spectral properties of a product of two large
+  random matrices are governed by free probability, so the randomness factors out
+  multiplicatively. The result is that a single three-step recipe—Gaussian universality,
+  deterministic equivalence, S-transform renormalization—recovers all previously bespoke
+  derivations in a few lines of algebra.
+counterfactual: Without the deterministic equivalence, each new model variant (linear
+  regression, kernel regression, random feature models with or without additive noise)
+  would require a separate replica, cavity, or linear-pencil derivation, making a
+  unified treatment of scaling exponents and double descent across all these settings
+  intractable.
 enabling_conditions:
-- Features are relatively free of the empirical covariance (holds for many random feature models but may
-  fail for strongly structured or adaptive feature constructions)
-- Gaussian universality holds, requiring N to scale linearly with P and data distribution compatible with
-  Gaussian equivalence (no heavy tails)
-- Models are linear in the trainable weights (lazy/NTK regime); nonlinear training dynamics fall outside
-  scope
-- Proportional high-dimensional limit where N and P jointly tend to infinity with fixed ratio q = N/P
+- Features are relatively free of the empirical covariance (holds for many random
+  feature models but may fail for strongly structured or adaptive feature constructions)
+- Gaussian universality holds, requiring N to scale linearly with P and data distribution
+  compatible with Gaussian equivalence (no heavy tails)
+- Models are linear in the trainable weights (lazy/NTK regime); nonlinear training
+  dynamics fall outside scope
+- Proportional high-dimensional limit where N and P jointly tend to infinity with
+  fixed ratio q = N/P
 problem_structure:
-  objects: Population covariance matrix Sigma, empirical covariance matrix Sigma-hat (Wishart-distributed
-    under Gaussian universality), ridge regularization parameter lambda, feature eigenspectrum, target
-    coefficient vector in the eigenbasis, and the S-transform of multiplicative random-matrix noise.
-  unknown: Sharp asymptotic expressions for training error and generalization error as analytic functions
-    of the covariance spectrum, ridge parameter, and aspect ratio q = N/P, plus the scaling exponents
-    governing power-law decay of error with model and data size.
-  constraints: N and P must tend to infinity proportionally (q = N/P fixed). Features must be approximately
-    free of the empirical covariance. Data must satisfy Gaussian universality (matched mean and covariance).
-    The model must be linear in trainable weights.
-  objective: Derive exact closed-form asymptotic training and generalization error formulas, identify
-    scaling exponents from spectral properties, and unify derivations across linear, kernel, and random
-    feature regression models under a single algebraic framework.
-  regime: Proportional high-dimensional asymptotic regime where both feature dimension N and training
-    set size P tend to infinity with their ratio q = N/P held fixed, covering underparameterized (q <
-    1) and overparameterized (q > 1) settings including double descent.
-  invariants: The aspect ratio q = N/P is held fixed throughout the limit. The spectral properties of
-    the multiplicative noise (Wishart matrix) are fully characterized by free probability and remain invariant
-    under the deterministic equivalence replacement. The S-transform of the noise is the sole carrier
-    of finite-size corrections.
+  objects: Population covariance matrix Sigma, empirical covariance matrix Sigma-hat
+    (Wishart-distributed under Gaussian universality), ridge regularization parameter
+    lambda, feature eigenspectrum, target coefficient vector in the eigenbasis, and
+    the S-transform of multiplicative random-matrix noise.
+  unknown: Sharp asymptotic expressions for training error and generalization error
+    as analytic functions of the covariance spectrum, ridge parameter, and aspect
+    ratio q = N/P, plus the scaling exponents governing power-law decay of error with
+    model and data size.
+  constraints: N and P must tend to infinity proportionally (q = N/P fixed). Features
+    must be approximately free of the empirical covariance. Data must satisfy Gaussian
+    universality (matched mean and covariance). The model must be linear in trainable
+    weights.
+  objective: Derive exact closed-form asymptotic training and generalization error
+    formulas, identify scaling exponents from spectral properties, and unify derivations
+    across linear, kernel, and random feature regression models under a single algebraic
+    framework.
+  regime: Proportional high-dimensional asymptotic regime where both feature dimension
+    N and training set size P tend to infinity with their ratio q = N/P held fixed,
+    covering underparameterized (q < 1) and overparameterized (q > 1) settings including
+    double descent.
+  invariants: The aspect ratio q = N/P is held fixed throughout the limit. The spectral
+    properties of the multiplicative noise (Wishart matrix) are fully characterized
+    by free probability and remain invariant under the deterministic equivalence replacement.
+    The S-transform of the noise is the sole carrier of finite-size corrections.
 failed_attempts:
 - approach: Replica method (from statistical physics of disordered systems)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Each new model variant required a bespoke, technically heavy replica calculation that
-    obscured the common structural mechanism underlying all results, preventing a unified algebraic treatment.
+  why_it_failed: Each new model variant required a bespoke, technically heavy replica
+    calculation that obscured the common structural mechanism underlying all results,
+    preventing a unified algebraic treatment.
   span: s:010
 - approach: Cavity method (from statistical physics)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Like the replica method, the cavity method demanded separate laborious derivations for
-    each model class—linear regression, kernel methods, random feature models—without revealing the shared
-    multiplicative-noise structure.
+  why_it_failed: Like the replica method, the cavity method demanded separate laborious
+    derivations for each model class—linear regression, kernel methods, random feature
+    models—without revealing the shared multiplicative-noise structure.
   span: s:010
 - approach: Linear-pencil method
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The linear-pencil approach, while rigorous, still required model-specific derivations
-    and did not provide a unified tool to handle the replacement of random empirical covariance by deterministic
-    population covariance.
+  why_it_failed: The linear-pencil approach, while rigorous, still required model-specific
+    derivations and did not provide a unified tool to handle the replacement of random
+    empirical covariance by deterministic population covariance.
   span: s:010
-- approach: Classical large-P approximation (replacing empirical covariance with population covariance
-    directly)
+- approach: Classical large-P approximation (replacing empirical covariance with population
+    covariance directly)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: In the proportional high-dimensional limit where N and P tend to infinity with q fixed,
-    classical large-P approximations break down and the empirical covariance cannot simply be replaced
-    by the population covariance without a principled multiplicative correction.
+  why_it_failed: In the proportional high-dimensional limit where N and P tend to
+    infinity with q fixed, classical large-P approximations break down and the empirical
+    covariance cannot simply be replaced by the population covariance without a principled
+    multiplicative correction.
   span: s:032
 operator_interface:
   requires:
-  - A random matrix whose spectral statistics factorize as a multiplicative perturbation of a deterministic
-    positive-definite matrix (i.e., Sigma_hat = sqrt(Sigma) W sqrt(Sigma) with W a white Wishart or freely
-    independent analogue).
-  - Proportional high-dimensional scaling where dimension N and sample count P both diverge with fixed
-    ratio q = N/P in (0, 1).
-  - Feature distribution replaceable by a Gaussian with matched first and second moments (Gaussian universality).
+  - A random matrix whose spectral statistics factorize as a multiplicative perturbation
+    of a deterministic positive-definite matrix (i.e., Sigma_hat = sqrt(Sigma) W sqrt(Sigma)
+    with W a white Wishart or freely independent analogue).
+  - Proportional high-dimensional scaling where dimension N and sample count P both
+    diverge with fixed ratio q = N/P in (0, 1).
+  - Feature distribution replaceable by a Gaussian with matched first and second moments
+    (Gaussian universality).
   produces:
-  - Deterministic closed-form expressions for training and generalization error as algebraic functions
-    of the population covariance spectrum and a single renormalized ridge parameter lambda_ren = lambda
-    / S(-q).
-  - Analytic scaling exponents (capacity and source exponents) readable from the eigenspectrum decay rates
-    of the population covariance.
-  - Exact double-descent interpolation curves parameterized by q without replica symmetry breaking.
+  - Deterministic closed-form expressions for training and generalization error as
+    algebraic functions of the population covariance spectrum and a single renormalized
+    ridge parameter lambda_ren = lambda / S(-q).
+  - Analytic scaling exponents (capacity and source exponents) readable from the eigenspectrum
+    decay rates of the population covariance.
+  - Exact double-descent interpolation curves parameterized by q without replica symmetry
+    breaking.
   conflicts_with:
-  - Models with strongly adaptive or data-dependent feature construction where features are not asymptotically
-    free of the empirical covariance.
-  - Nonlinear training dynamics beyond the lazy/NTK regime where the effective kernel changes during optimization.
-  - Heavy-tailed data distributions incompatible with Gaussian universality (e.g., infinite-variance feature
-    distributions).
+  - Models with strongly adaptive or data-dependent feature construction where features
+    are not asymptotically free of the empirical covariance.
+  - Nonlinear training dynamics beyond the lazy/NTK regime where the effective kernel
+    changes during optimization.
+  - Heavy-tailed data distributions incompatible with Gaussian universality (e.g.,
+    infinite-variance feature distributions).
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'Replace a random multiplicative perturbation of a deterministic operator by a deterministic
-    rescaling of a regularization parameter, computed exactly via the S-transform of free probability,
-    thereby converting a hard stochastic average into a simple algebraic substitution.
+  abstract_form: 'Replace a random multiplicative perturbation of a deterministic
+    operator by a deterministic rescaling of a regularization parameter, computed
+    exactly via the S-transform of free probability, thereby converting a hard stochastic
+    average into a simple algebraic substitution.
 
     '
-  before_state: 'A regularized linear inverse problem whose Gram matrix is a random empirical covariance
-    Sigma_hat, obtained as a multiplicative noise perturbation of a known population covariance Sigma,
-    with both dimension N and sample count P diverging at fixed ratio q.
+  before_state: 'A regularized linear inverse problem whose Gram matrix is a random
+    empirical covariance Sigma_hat, obtained as a multiplicative noise perturbation
+    of a known population covariance Sigma, with both dimension N and sample count
+    P diverging at fixed ratio q.
 
     '
-  obstacle: 'The spectral properties of Sigma_hat depend on the random realization, making direct averaging
-    over training sets intractable; prior methods required bespoke replica, cavity, or linear-pencil derivations
-    for each model variant, preventing a unified treatment of scaling exponents.
+  obstacle: 'The spectral properties of Sigma_hat depend on the random realization,
+    making direct averaging over training sets intractable; prior methods required
+    bespoke replica, cavity, or linear-pencil derivations for each model variant,
+    preventing a unified treatment of scaling exponents.
 
     '
-  transformation: '(1) Invoke Gaussian universality to replace the data distribution with a Gaussian of
-    matched covariance, making Sigma_hat Wishart-distributed. (2) Factor Sigma_hat = sqrt(Sigma) W sqrt(Sigma)
-    to isolate the multiplicative noise W. (3) Apply the S-transform of free probability to W, yielding
-    a deterministic equivalence that replaces Sigma_hat by Sigma with the regularization parameter renormalized
-    as lambda_ren = lambda / S_W(-q). (4) Read off all asymptotic quantities from the population spectrum
-    and lambda_ren via Stieltjes calculus.
+  transformation: '(1) Invoke Gaussian universality to replace the data distribution
+    with a Gaussian of matched covariance, making Sigma_hat Wishart-distributed. (2)
+    Factor Sigma_hat = sqrt(Sigma) W sqrt(Sigma) to isolate the multiplicative noise
+    W. (3) Apply the S-transform of free probability to W, yielding a deterministic
+    equivalence that replaces Sigma_hat by Sigma with the regularization parameter
+    renormalized as lambda_ren = lambda / S_W(-q). (4) Read off all asymptotic quantities
+    from the population spectrum and lambda_ren via Stieltjes calculus.
 
     '
-  invariant_exploited: 'Asymptotic freeness of the noise matrix W from the deterministic Sigma in the
-    proportional limit, which makes the spectral convolution a free multiplicative convolution computable
-    exactly by the S-transform (the free-probability analogue of a Fourier transform for multiplicative
-    convolution).
+  invariant_exploited: 'Asymptotic freeness of the noise matrix W from the deterministic
+    Sigma in the proportional limit, which makes the spectral convolution a free multiplicative
+    convolution computable exactly by the S-transform (the free-probability analogue
+    of a Fourier transform for multiplicative convolution).
 
     '
-  cost_paid: 'Gaussian universality assumption (exact only in the proportional high-dimensional limit
-    with sub-Gaussian features); restriction to models linear in trainable parameters (lazy/NTK regime);
-    requirement that features are asymptotically free of the empirical covariance; proportionality constraint
-    q in (0,1) excluding the overparameterized regime without analytic continuation.
+  cost_paid: 'Gaussian universality assumption (exact only in the proportional high-dimensional
+    limit with sub-Gaussian features); restriction to models linear in trainable parameters
+    (lazy/NTK regime); requirement that features are asymptotically free of the empirical
+    covariance; proportionality constraint q in (0,1) excluding the overparameterized
+    regime without analytic continuation.
 
     '
   preconditions:
-  - Empirical covariance must factorize as a multiplicative perturbation of a deterministic covariance
-    (Sigma_hat = sqrt(Sigma) W sqrt(Sigma)).
-  - Dimension-to-sample ratio q = N/P must converge to a fixed constant in (0, 1) as both N and P diverge.
-  - Feature distribution must satisfy Gaussian universality (matched mean and covariance sufficient for
-    spectral equivalence).
-  - Model must be linear in trainable parameters so that the effective kernel is fixed and does not adapt
-    during training.
+  - Empirical covariance must factorize as a multiplicative perturbation of a deterministic
+    covariance (Sigma_hat = sqrt(Sigma) W sqrt(Sigma)).
+  - Dimension-to-sample ratio q = N/P must converge to a fixed constant in (0, 1)
+    as both N and P diverge.
+  - Feature distribution must satisfy Gaussian universality (matched mean and covariance
+    sufficient for spectral equivalence).
+  - Model must be linear in trainable parameters so that the effective kernel is fixed
+    and does not adapt during training.
   failure_modes:
-  - Adaptive or strongly structured feature constructions break asymptotic freeness between features and
-    the empirical covariance, invalidating the deterministic equivalence.
-  - Nonlinear training dynamics (feature learning beyond NTK) cause the effective kernel to evolve, rendering
-    the fixed-Sigma renormalization inapplicable.
-  - Heavy-tailed or non-Gaussian feature distributions violate the universality replacement, so the Wishart
-    spectral law no longer holds.
-  - The proportional limit q in (0,1) must hold; in the overparameterized regime q > 1 the S-transform
-    requires analytic continuation and additional care at the interpolation threshold.
+  - Adaptive or strongly structured feature constructions break asymptotic freeness
+    between features and the empirical covariance, invalidating the deterministic
+    equivalence.
+  - Nonlinear training dynamics (feature learning beyond NTK) cause the effective
+    kernel to evolve, rendering the fixed-Sigma renormalization inapplicable.
+  - Heavy-tailed or non-Gaussian feature distributions violate the universality replacement,
+    so the Wishart spectral law no longer holds.
+  - The proportional limit q in (0,1) must hold; in the overparameterized regime q
+    > 1 the S-transform requires analytic continuation and additional care at the
+    interpolation threshold.
 sources:
 - id: ARXIV-2405.00592
   title: Scaling and renormalization in high-dimensional regression
@@ -202,6 +225,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

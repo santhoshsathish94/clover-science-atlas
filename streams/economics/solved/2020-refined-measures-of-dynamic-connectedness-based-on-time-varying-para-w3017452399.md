@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W3017452399
 kind: solved_problem
-title: Refined Measures of Dynamic Connectedness based on Time-Varying Parameter Vector Autoregressions
+title: Refined Measures of Dynamic Connectedness based on Time-Varying Parameter Vector
+  Autoregressions
 year: 2020
 streams:
 - economics
@@ -12,146 +13,171 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: f89cb032982b36ef3f4fdbbe2c737f63eb68ed6238200204a3eadc794de6ca76
-one_sentence_insight: Replacing fixed rolling-window VARs with a Kalman-filtered time-varying parameter
-  VAR produces connectedness measures that adapt instantly to regime shifts without arbitrary window choices.
-the_trick: The Kalman filter recursively updates the VAR coefficient matrix and variance-covariance matrices
-  at every time step, so the generalized forecast error variance decomposition is computed from continuously
-  evolving coefficients rather than a single static window snapshot. Forgetting factors applied inside
-  the filter control how much weight recent data receives, allowing the model to track structural breaks
-  in real time while remaining numerically stable.
-counterfactual: Without the time-varying parameter structure, analysts remain stuck with rolling-window
-  VARs whose persistence lags behind actual parameter shifts, whose window size is an arbitrary researcher
-  choice, and which discard observations at the start of the sample equal to the window length minus one.
+one_sentence_insight: Replacing fixed rolling-window VARs with a Kalman-filtered time-varying
+  parameter VAR produces connectedness measures that adapt instantly to regime shifts
+  without arbitrary window choices.
+the_trick: The Kalman filter recursively updates the VAR coefficient matrix and variance-covariance
+  matrices at every time step, so the generalized forecast error variance decomposition
+  is computed from continuously evolving coefficients rather than a single static
+  window snapshot. Forgetting factors applied inside the filter control how much weight
+  recent data receives, allowing the model to track structural breaks in real time
+  while remaining numerically stable.
+counterfactual: Without the time-varying parameter structure, analysts remain stuck
+  with rolling-window VARs whose persistence lags behind actual parameter shifts,
+  whose window size is an arbitrary researcher choice, and which discard observations
+  at the start of the sample equal to the window length minus one.
 enabling_conditions:
-- State-space formulation of the VAR allowing coefficients to drift via a random-walk state equation
-- Kalman filter recursion with forgetting factors for numerical stability and adaptive weighting
-- Primiceri (2005) initialization prior using OLS estimates from a burn-in period (first 60 months)
-- Generalized impulse response and GFEVD machinery from Diebold and Yilmaz (2014) applicable to time-varying
-  coefficients
+- State-space formulation of the VAR allowing coefficients to drift via a random-walk
+  state equation
+- Kalman filter recursion with forgetting factors for numerical stability and adaptive
+  weighting
+- Primiceri (2005) initialization prior using OLS estimates from a burn-in period
+  (first 60 months)
+- Generalized impulse response and GFEVD machinery from Diebold and Yilmaz (2014)
+  applicable to time-varying coefficients
 problem_structure:
-  objects: A network of N endogenous variables observed over time, modeled as a VAR(p) system with a time-varying
-    coefficient matrix A_t and time-varying error covariance Sigma_t, all evolving in a state-space framework.
-  unknown: The time-varying generalized forecast error variance decomposition matrix, yielding pairwise
-    directional connectedness, net directional connectedness, and total connectedness at each point in
-    time.
-  constraints: Each row of the normalized GFEVD must sum to exactly 1 (100% of forecast error variance
-    accounted for). Coefficients must remain stable under the Kalman recursion, enforced by forgetting
-    factors kappa_1 and kappa_2. Initialization requires a burn-in period of OLS estimates.
-  objective: Produce connectedness measures that track regime changes in real time, minimize sensitivity
-    to outliers and structural breaks, and eliminate the arbitrary window-size choice inherent in rolling-window
-    approaches.
-  regime: Finite-sample multivariate time series (monthly financial data, N variables, T observations)
-    where parameters undergo structural breaks and crises; Monte Carlo validation at 10,000 replications.
-  invariants: Row-sum normalization of the GFEVD to 100%. The decomposition identity that total forecast
-    error variance equals the sum of all variables' contributions. Net pairwise directional connectedness
-    antisymmetry (NPDC_ij = -NPDC_ji).
+  objects: A network of N endogenous variables observed over time, modeled as a VAR(p)
+    system with a time-varying coefficient matrix A_t and time-varying error covariance
+    Sigma_t, all evolving in a state-space framework.
+  unknown: The time-varying generalized forecast error variance decomposition matrix,
+    yielding pairwise directional connectedness, net directional connectedness, and
+    total connectedness at each point in time.
+  constraints: Each row of the normalized GFEVD must sum to exactly 1 (100% of forecast
+    error variance accounted for). Coefficients must remain stable under the Kalman
+    recursion, enforced by forgetting factors kappa_1 and kappa_2. Initialization
+    requires a burn-in period of OLS estimates.
+  objective: Produce connectedness measures that track regime changes in real time,
+    minimize sensitivity to outliers and structural breaks, and eliminate the arbitrary
+    window-size choice inherent in rolling-window approaches.
+  regime: Finite-sample multivariate time series (monthly financial data, N variables,
+    T observations) where parameters undergo structural breaks and crises; Monte Carlo
+    validation at 10,000 replications.
+  invariants: Row-sum normalization of the GFEVD to 100%. The decomposition identity
+    that total forecast error variance equals the sum of all variables' contributions.
+    Net pairwise directional connectedness antisymmetry (NPDC_ij = -NPDC_ji).
 failed_attempts:
 - approach: Fixed rolling-window VAR estimation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Despite the persistence of the rolling-window VAR, it does not adjust to changes as quickly
-    as the TVP-VAR model, meaning it lags behind actual regime shifts in the data, and different window
-    sizes (50, 100, 150, 200, 250, 300 months) yield qualitatively different connectedness estimates.
+  why_it_failed: Despite the persistence of the rolling-window VAR, it does not adjust
+    to changes as quickly as the TVP-VAR model, meaning it lags behind actual regime
+    shifts in the data, and different window sizes (50, 100, 150, 200, 250, 300 months)
+    yield qualitatively different connectedness estimates.
   span: s:003
 - approach: Arbitrary window-size selection in rolling-window VARs
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The researcher must arbitrarily select the window size, and different window sizes yield
-    qualitatively different connectedness estimates, making results sensitive to an unjustified tuning
-    parameter with no principled selection criterion.
+  why_it_failed: The researcher must arbitrarily select the window size, and different
+    window sizes yield qualitatively different connectedness estimates, making results
+    sensitive to an unjustified tuning parameter with no principled selection criterion.
   span: s:007
 - approach: Rolling-window estimation discarding initial observations
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Rolling-window estimation discards observations at the beginning of the sample equal
-    to the window length minus one, wasting data and reducing effective sample size, which is especially
-    costly in shorter samples.
+  why_it_failed: Rolling-window estimation discards observations at the beginning
+    of the sample equal to the window length minus one, wasting data and reducing
+    effective sample size, which is especially costly in shorter samples.
   span: s:021
 - approach: Rolling-window VAR sensitivity to outliers and structural breaks
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Monte Carlo simulations confirmed that rolling-window VARs are more sensitive to single
-    outliers and structural breaks in parameters than the TVP-VAR, with statistically significant differences
-    in estimation error across all four dependent-variable scenarios tested.
+  why_it_failed: Monte Carlo simulations confirmed that rolling-window VARs are more
+    sensitive to single outliers and structural breaks in parameters than the TVP-VAR,
+    with statistically significant differences in estimation error across all four
+    dependent-variable scenarios tested.
   span: s:007
 operator_interface:
   requires:
-  - A multivariate time series expressible as a linear autoregressive observation equation with latent
-    drifting coefficients
-  - A state-space formulation where the coefficient vector follows a random-walk (or drift) state equation
-  - An initialization window sufficient to seed the prior mean and covariance (burn-in period)
-  - A positive-definite error covariance matrix at each time step for Kalman gain computation
+  - A multivariate time series expressible as a linear autoregressive observation
+    equation with latent drifting coefficients
+  - A state-space formulation where the coefficient vector follows a random-walk (or
+    drift) state equation
+  - An initialization window sufficient to seed the prior mean and covariance (burn-in
+    period)
+  - A positive-definite error covariance matrix at each time step for Kalman gain
+    computation
   produces:
-  - Time-varying coefficient matrix A_t updated at every observation via recursive Kalman filtering
-  - Row-normalized GFEVD table at each time step whose rows sum to exactly 1 (100% variance decomposition
-    identity)
-  - Net and net-pairwise directional connectedness measures derived from the normalized GFEVD
+  - Time-varying coefficient matrix A_t updated at every observation via recursive
+    Kalman filtering
+  - Row-normalized GFEVD table at each time step whose rows sum to exactly 1 (100%
+    variance decomposition identity)
+  - Net and net-pairwise directional connectedness measures derived from the normalized
+    GFEVD
   conflicts_with:
-  - Systems where the coefficient trajectory is truly piecewise-constant with known breakpoints (a structural-break
-    model would be more parsimonious)
-  - Very high-dimensional systems where the Kalman filter state dimension (p^2 × n) causes numerical instability
-    or prohibitive compute cost
-  - Settings where the forgetting factors κ₁, κ₂ are misspecified far outside the stable range (e.g.,
-    κ < 0.90), causing filter divergence or excessive noise
+  - Systems where the coefficient trajectory is truly piecewise-constant with known
+    breakpoints (a structural-break model would be more parsimonious)
+  - Very high-dimensional systems where the Kalman filter state dimension (p^2 × n)
+    causes numerical instability or prohibitive compute cost
+  - Settings where the forgetting factors κ₁, κ₂ are misspecified far outside the
+    stable range (e.g., κ < 0.90), causing filter divergence or excessive noise
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: recursive_state_space_coefficient_adaptation
-  abstract_form: 'Replace a static-window estimator of time-varying linear coefficients with a recursive
-    state-space filter that updates the coefficient matrix at every observation, then recompute a normalized
-    variance-decomposition table from the updated coefficients to yield time-resolved interdependence
-    measures.
+  abstract_form: 'Replace a static-window estimator of time-varying linear coefficients
+    with a recursive state-space filter that updates the coefficient matrix at every
+    observation, then recompute a normalized variance-decomposition table from the
+    updated coefficients to yield time-resolved interdependence measures.
 
     '
-  before_state: 'A multivariate autoregressive system whose coefficients are estimated over a fixed-length
-    sliding window, producing a single static coefficient set per window that cannot adjust to regime
-    changes until the window fully slides past the break point.
+  before_state: 'A multivariate autoregressive system whose coefficients are estimated
+    over a fixed-length sliding window, producing a single static coefficient set
+    per window that cannot adjust to regime changes until the window fully slides
+    past the break point.
 
     '
-  obstacle: 'The fixed-window estimator imposes parameter constancy within each window, so it lags behind
-    actual structural breaks, is sensitive to single outliers, requires an arbitrary window-size choice,
-    and discards observations at the start of the sample.
+  obstacle: 'The fixed-window estimator imposes parameter constancy within each window,
+    so it lags behind actual structural breaks, is sensitive to single outliers, requires
+    an arbitrary window-size choice, and discards observations at the start of the
+    sample.
 
     '
-  transformation: 'Reformulate the autoregressive model as a linear Gaussian state-space system (observation
-    equation + random-walk state equation for the coefficient vector). Apply the Kalman filter recursion—prediction,
-    gain computation, and update—at every time step, optionally with exponential forgetting factors κ₁,
-    κ₂ to control the effective memory length. Feed the resulting time-varying coefficients into a generalized
-    impulse response and variance decomposition pipeline to produce normalized interdependence measures
-    at each point in time.
+  transformation: 'Reformulate the autoregressive model as a linear Gaussian state-space
+    system (observation equation + random-walk state equation for the coefficient
+    vector). Apply the Kalman filter recursion—prediction, gain computation, and update—at
+    every time step, optionally with exponential forgetting factors κ₁, κ₂ to control
+    the effective memory length. Feed the resulting time-varying coefficients into
+    a generalized impulse response and variance decomposition pipeline to produce
+    normalized interdependence measures at each point in time.
 
     '
-  invariant_exploited: 'The row-sum normalization identity of the generalized forecast error variance
-    decomposition: after normalization, each row of the GFEVD table sums to exactly 1 (100%), which holds
-    regardless of whether the underlying coefficients are static or time-varying, ensuring that the decomposition
-    remains a valid variance partition at every time step.
+  invariant_exploited: 'The row-sum normalization identity of the generalized forecast
+    error variance decomposition: after normalization, each row of the GFEVD table
+    sums to exactly 1 (100%), which holds regardless of whether the underlying coefficients
+    are static or time-varying, ensuring that the decomposition remains a valid variance
+    partition at every time step.
 
     '
-  cost_paid: 'Computational cost of running the Kalman filter recursion at every observation (O(n²p) per
-    step for an n-variable, p-lag system) plus the cost of computing GIRFs and GFEVDs at each time step
-    rather than once per window. A burn-in period (e.g., 60 observations) is required to initialize the
-    prior. Two forgetting factors (κ₁, κ₂) must be chosen, though results are empirically stable across
-    a reasonable range.
+  cost_paid: 'Computational cost of running the Kalman filter recursion at every observation
+    (O(n²p) per step for an n-variable, p-lag system) plus the cost of computing GIRFs
+    and GFEVDs at each time step rather than once per window. A burn-in period (e.g.,
+    60 observations) is required to initialize the prior. Two forgetting factors (κ₁,
+    κ₂) must be chosen, though results are empirically stable across a reasonable
+    range.
 
     '
   preconditions:
-  - The data-generating process is well-approximated by a linear autoregressive model with slowly drifting
-    coefficients
-  - The state-space random-walk specification for coefficient drift is a reasonable approximation (coefficients
-    do not jump discontinuously without the filter adapting)
-  - The initialization window is long enough to produce a stable OLS prior for the Kalman filter
-  - The number of variables n and lags p are small enough that the Kalman state dimension remains tractable
+  - The data-generating process is well-approximated by a linear autoregressive model
+    with slowly drifting coefficients
+  - The state-space random-walk specification for coefficient drift is a reasonable
+    approximation (coefficients do not jump discontinuously without the filter adapting)
+  - The initialization window is long enough to produce a stable OLS prior for the
+    Kalman filter
+  - The number of variables n and lags p are small enough that the Kalman state dimension
+    remains tractable
   failure_modes:
-  - If the true coefficient path has sharp discontinuities (regime switches), the random-walk state equation
-    forces gradual adaptation, introducing transient bias
-  - If forgetting factors are set too high (κ → 1), the filter becomes overly smooth and fails to track
-    genuine breaks; if set too low (κ ≪ 0.96), the filter becomes noisy and overfits recent observations
-  - In very high-dimensional systems, the Kalman gain computation and matrix inversions become numerically
-    unstable or computationally prohibitive
-  - The burn-in initialization period discards early observations, reintroducing a (smaller) version of
-    the data-loss problem the method was designed to solve
+  - If the true coefficient path has sharp discontinuities (regime switches), the
+    random-walk state equation forces gradual adaptation, introducing transient bias
+  - If forgetting factors are set too high (κ → 1), the filter becomes overly smooth
+    and fails to track genuine breaks; if set too low (κ ≪ 0.96), the filter becomes
+    noisy and overfits recent observations
+  - In very high-dimensional systems, the Kalman gain computation and matrix inversions
+    become numerically unstable or computationally prohibitive
+  - The burn-in initialization period discards early observations, reintroducing a
+    (smaller) version of the data-loss problem the method was designed to solve
 sources:
 - id: W3017452399
-  title: Refined Measures of Dynamic Connectedness based on Time-Varying Parameter Vector Autoregressions
+  title: Refined Measures of Dynamic Connectedness based on Time-Varying Parameter
+    Vector Autoregressions
   url: https://doi.org/10.3390/jrfm13040084
 solves:
 - P-refined-measures-of-dynamic-connectedness-based-on-time-
@@ -195,6 +221,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,58 +12,69 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 35676cd9d9699998fa6cd04db4f4427cc9ebe9d912847975a3a350aa29d788bf
-one_sentence_insight: Generating synthetic minority samples by interpolating between nearest neighbors
-  in feature space expands the minority decision boundary into majority territory without overfitting.
-the_trick: For each minority sample, find its k nearest minority neighbors, pick one at random, and create
-  a new synthetic point by linearly interpolating along the line segment connecting the sample to that
-  neighbor using a random scalar between 0 and 1. This fills the feature-space gaps between existing minority
-  instances, effectively spreading the minority decision boundary outward rather than merely sharpening
-  it around replicated points.
-counterfactual: Without synthetic generation, over-sampling by simple replication forces a decision tree
-  to carve increasingly narrow and specific regions around each duplicated point, causing overfitting
-  with more terminal nodes while the minority boundary never actually expands into majority-dominated
-  territory.
+one_sentence_insight: Generating synthetic minority samples by interpolating between
+  nearest neighbors in feature space expands the minority decision boundary into majority
+  territory without overfitting.
+the_trick: For each minority sample, find its k nearest minority neighbors, pick one
+  at random, and create a new synthetic point by linearly interpolating along the
+  line segment connecting the sample to that neighbor using a random scalar between
+  0 and 1. This fills the feature-space gaps between existing minority instances,
+  effectively spreading the minority decision boundary outward rather than merely
+  sharpening it around replicated points.
+counterfactual: Without synthetic generation, over-sampling by simple replication
+  forces a decision tree to carve increasingly narrow and specific regions around
+  each duplicated point, causing overfitting with more terminal nodes while the minority
+  boundary never actually expands into majority-dominated territory.
 enabling_conditions:
-- A meaningful distance metric exists in the feature space so that nearest-neighbor relationships between
-  minority samples are well-defined.
-- The minority class has enough samples (T >= k+1) to identify meaningful nearest neighbors for interpolation.
-- Features are continuous (or a variant like SMOTE-NC handles nominal features), since interpolation requires
-  arithmetic on feature values.
-- The minority class is spatially clustered or at least locally coherent, so that interpolation between
-  neighbors produces realistic synthetic points rather than noise.
+- A meaningful distance metric exists in the feature space so that nearest-neighbor
+  relationships between minority samples are well-defined.
+- The minority class has enough samples (T >= k+1) to identify meaningful nearest
+  neighbors for interpolation.
+- Features are continuous (or a variant like SMOTE-NC handles nominal features), since
+  interpolation requires arithmetic on feature values.
+- The minority class is spatially clustered or at least locally coherent, so that
+  interpolation between neighbors produces realistic synthetic points rather than
+  noise.
 problem_structure:
-  objects: A labeled training dataset with two classes of highly unequal size, a feature-space representation
-    of each sample, a base classifier (decision tree, rule learner, or naive Bayes), and a nearest-neighbor
-    structure over the minority subset.
-  unknown: A classifier decision function that maximizes minority-class sensitivity (measured by ROC AUC)
-    without destroying majority-class performance.
-  constraints: Class imbalance ratios can reach 100,000:1; standard accuracy is misleading; the minority
-    decision boundary must expand into majority territory rather than merely sharpen locally; synthetic
-    samples must lie on line segments between real minority instances to remain plausible.
-  objective: Maximize the area under the ROC curve (AUC) for the minority class, evaluated via trapezoidal
-    rule, while maintaining majority-class discrimination.
-  regime: Finite-sample regime with severe class imbalance (minority proportions from ~0.001% to ~35%),
-    moderate to large dataset sizes (hundreds to hundreds of thousands of samples), and feature spaces
-    where Euclidean or similar distance metrics are meaningful.
-  invariants: Synthetic samples always lie on the line segment between two real minority instances (convex
-    combination with coefficient in [0,1]); the total number of generated samples is exactly (N/100) ×
-    T; the minority-to-majority ratio after augmentation is controlled by the over-sampling percentage
-    and optional under-sampling ratio.
+  objects: A labeled training dataset with two classes of highly unequal size, a feature-space
+    representation of each sample, a base classifier (decision tree, rule learner,
+    or naive Bayes), and a nearest-neighbor structure over the minority subset.
+  unknown: A classifier decision function that maximizes minority-class sensitivity
+    (measured by ROC AUC) without destroying majority-class performance.
+  constraints: Class imbalance ratios can reach 100,000:1; standard accuracy is misleading;
+    the minority decision boundary must expand into majority territory rather than
+    merely sharpen locally; synthetic samples must lie on line segments between real
+    minority instances to remain plausible.
+  objective: Maximize the area under the ROC curve (AUC) for the minority class, evaluated
+    via trapezoidal rule, while maintaining majority-class discrimination.
+  regime: Finite-sample regime with severe class imbalance (minority proportions from
+    ~0.001% to ~35%), moderate to large dataset sizes (hundreds to hundreds of thousands
+    of samples), and feature spaces where Euclidean or similar distance metrics are
+    meaningful.
+  invariants: Synthetic samples always lie on the line segment between two real minority
+    instances (convex combination with coefficient in [0,1]); the total number of
+    generated samples is exactly (N/100) × T; the minority-to-majority ratio after
+    augmentation is controlled by the over-sampling percentage and optional under-sampling
+    ratio.
 failed_attempts:
-- approach: Majority-class under-sampling (random removal of majority examples until classes are balanced)
+- approach: Majority-class under-sampling (random removal of majority examples until
+    classes are balanced)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Under-sampling discards potentially useful majority-class information, reducing the learner's
-    ability to model the majority boundary accurately and leaving overall classifier performance suboptimal
-    compared to methods that preserve majority data.
+  why_it_failed: Under-sampling discards potentially useful majority-class information,
+    reducing the learner's ability to model the majority boundary accurately and leaving
+    overall classifier performance suboptimal compared to methods that preserve majority
+    data.
   span: s:008
-- approach: Minority-class over-sampling with replacement (simple replication of existing minority points)
+- approach: Minority-class over-sampling with replacement (simple replication of existing
+    minority points)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Replicating minority points causes a decision tree to create very specific, narrow decision
-    regions around each copy, leading to overfitting with more and more terminal nodes, but the minority
-    decision boundary never actually spreads into the majority class region, so minority recognition does
-    not significantly improve.
+  why_it_failed: Replicating minority points causes a decision tree to create very
+    specific, narrow decision regions around each copy, leading to overfitting with
+    more and more terminal nodes, but the minority decision boundary never actually
+    spreads into the majority class region, so minority recognition does not significantly
+    improve.
   span: s:016
 operator_interface:
   requires:
@@ -71,61 +82,70 @@ operator_interface:
   - A minority class that is sparse but locally clustered (not pure noise)
   - A base learner whose decision boundary can be shaped by training-set density
   produces:
-  - An augmented training set with a denser minority class whose decision boundary extends into majority-dominated
-    regions
+  - An augmented training set with a denser minority class whose decision boundary
+    extends into majority-dominated regions
   - Improved minority-class sensitivity measured by ROC-AUC rather than raw accuracy
   conflicts_with:
-  - Datasets with purely categorical (nominal) features where linear interpolation is undefined without
-    a specialized variant
-  - Minority classes that are scattered as isolated noise points rather than forming local neighborhoods
-  - Scenarios where discarding majority samples (under-sampling) destroys more signal than synthetic expansion
-    recovers
+  - Datasets with purely categorical (nominal) features where linear interpolation
+    is undefined without a specialized variant
+  - Minority classes that are scattered as isolated noise points rather than forming
+    local neighborhoods
+  - Scenarios where discarding majority samples (under-sampling) destroys more signal
+    than synthetic expansion recovers
 operator_card:
   operator_class: dimensional_lifting
-  abstract_form: 'Expand a sparse region of a data manifold by generating new points along line segments
-    between existing points and their nearest neighbors, thereby increasing the effective volume of that
-    region in feature space without simple replication.
+  abstract_form: 'Expand a sparse region of a data manifold by generating new points
+    along line segments between existing points and their nearest neighbors, thereby
+    increasing the effective volume of that region in feature space without simple
+    replication.
 
     '
-  before_state: 'A labeled dataset where one class occupies a sparse, low-density region of feature space,
-    causing any learner to produce a decision boundary that tightly wraps only the existing minority points
-    and ignores minority-like regions embedded within the majority class.
+  before_state: 'A labeled dataset where one class occupies a sparse, low-density
+    region of feature space, causing any learner to produce a decision boundary that
+    tightly wraps only the existing minority points and ignores minority-like regions
+    embedded within the majority class.
 
     '
-  obstacle: 'Simple replication of minority points forces a learner to carve increasingly narrow, overfit
-    decision regions around each copy without ever expanding the minority boundary into majority-dominated
-    territory; the boundary sharpens locally but never spreads [s:016].
+  obstacle: 'Simple replication of minority points forces a learner to carve increasingly
+    narrow, overfit decision regions around each copy without ever expanding the minority
+    boundary into majority-dominated territory; the boundary sharpens locally but
+    never spreads [s:016].
 
     '
-  transformation: 'For each minority sample x_i, select one of its k nearest minority neighbors x_j uniformly
-    at random, then generate a synthetic point x_i'' = x_i + λ(x_j − x_i) where λ ~ Uniform(0,1), filling
-    the convex hull between minority instances and lifting the minority class density into previously
-    empty or majority-dominated regions [s:018].
+  transformation: 'For each minority sample x_i, select one of its k nearest minority
+    neighbors x_j uniformly at random, then generate a synthetic point x_i'' = x_i
+    + λ(x_j − x_i) where λ ~ Uniform(0,1), filling the convex hull between minority
+    instances and lifting the minority class density into previously empty or majority-dominated
+    regions [s:018].
 
     '
-  invariant_exploited: 'The assumption that the minority class forms a connected or locally coherent manifold
-    in feature space, so that linear interpolation between nearby minority points remains within the minority
-    class region — exploiting local convexity of the class manifold.
+  invariant_exploited: 'The assumption that the minority class forms a connected or
+    locally coherent manifold in feature space, so that linear interpolation between
+    nearby minority points remains within the minority class region — exploiting local
+    convexity of the class manifold.
 
     '
-  cost_paid: 'O(T · k · d) nearest-neighbor computation for T minority samples with k neighbors in d dimensions;
-    synthetic points are approximations that may fall on the boundary or in noise regions; hyperparameters
-    (k, over-sampling ratio N) require tuning per dataset [s:031].
+  cost_paid: 'O(T · k · d) nearest-neighbor computation for T minority samples with
+    k neighbors in d dimensions; synthetic points are approximations that may fall
+    on the boundary or in noise regions; hyperparameters (k, over-sampling ratio N)
+    require tuning per dataset [s:031].
 
     '
   preconditions:
   - Features must be continuous or encoded such that linear interpolation is meaningful
-  - The minority class must have enough samples to identify k nearest neighbors (T > k)
+  - The minority class must have enough samples to identify k nearest neighbors (T
+    > k)
   - A distance metric must be defined and appropriate for the feature space
   failure_modes:
-  - If minority samples are isolated noise points, interpolation creates synthetic points in arbitrary
-    regions, degrading the classifier
-  - If the minority class is not locally coherent (e.g., multiple disjoint clusters far apart), nearest-neighbor
-    interpolation only fills within-cluster gaps and misses inter-cluster regions
-  - On datasets where under-sampling alone already achieves near-optimal ROC convex hull, SMOTE adds computational
-    cost without AUC improvement [s:037][s:041]
-  - With purely nominal (categorical) features, linear interpolation is undefined; a specialized variant
-    (SMOTE-NC) is required [s:025]
+  - If minority samples are isolated noise points, interpolation creates synthetic
+    points in arbitrary regions, degrading the classifier
+  - If the minority class is not locally coherent (e.g., multiple disjoint clusters
+    far apart), nearest-neighbor interpolation only fills within-cluster gaps and
+    misses inter-cluster regions
+  - On datasets where under-sampling alone already achieves near-optimal ROC convex
+    hull, SMOTE adds computational cost without AUC improvement [s:037][s:041]
+  - With purely nominal (categorical) features, linear interpolation is undefined;
+    a specialized variant (SMOTE-NC) is required [s:025]
 sources:
 - id: W2148143831
   title: 'SMOTE: Synthetic Minority Over-sampling Technique'
@@ -171,6 +191,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,156 +12,175 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: e03652d7b020bf53f41c773f7d924e8a8030a16e062e97099a18ee8fa45f9c91
-one_sentence_insight: PC-Conv unifies homophilic and heterophilic graph learning by combining a local
-  low-pass filter with a global heat kernel on the complementary graph, exactly expandable via Poisson-Charlier
-  polynomials.
-the_trick: Extend the graph heat equation to the complementary graph Ā = pI − A so that diffusion naturally
-  repels odd-order neighbors and aggregates even-order ones, producing a heterophilic heat kernel e^{tL̃}.
-  Multiply this global heterophilic kernel with a local low-pass filter (I − L̃)^k to form the combined
-  filter g_{k,t}(L̃) = (I − L̃)^k e^{tL̃}, which admits an exact polynomial expansion whose coefficients
-  C_n(k,t) follow a simple two-term recurrence, eliminating any need for eigendecomposition or matrix
-  inversion.
-counterfactual: Without the two-fold decomposition, a single low-pass filter (as in GCN) smooths features
-  across dissimilar neighbors and destroys class boundaries in heterophilic graphs. Without the global
-  heat kernel on the complementary graph, a purely local high-pass filter misses long-range even-order
-  neighbor information that heterophilic structure requires.
+one_sentence_insight: PC-Conv unifies homophilic and heterophilic graph learning by
+  combining a local low-pass filter with a global heat kernel on the complementary
+  graph, exactly expandable via Poisson-Charlier polynomials.
+the_trick: Extend the graph heat equation to the complementary graph Ā = pI − A so
+  that diffusion naturally repels odd-order neighbors and aggregates even-order ones,
+  producing a heterophilic heat kernel e^{tL̃}. Multiply this global heterophilic
+  kernel with a local low-pass filter (I − L̃)^k to form the combined filter g_{k,t}(L̃)
+  = (I − L̃)^k e^{tL̃}, which admits an exact polynomial expansion whose coefficients
+  C_n(k,t) follow a simple two-term recurrence, eliminating any need for eigendecomposition
+  or matrix inversion.
+counterfactual: Without the two-fold decomposition, a single low-pass filter (as in
+  GCN) smooths features across dissimilar neighbors and destroys class boundaries
+  in heterophilic graphs. Without the global heat kernel on the complementary graph,
+  a purely local high-pass filter misses long-range even-order neighbor information
+  that heterophilic structure requires.
 enabling_conditions:
-- Complementary graph construction Ā = pI − A with p constrained to [2, −(1/t)ln α₁) for positive semi-definiteness
-  of the energy functions.
-- Exact Poisson-Charlier polynomial expansion of the combined filter, enabling efficient computation via
-  a scalar recurrence for C_n(k,t) without spectral decomposition.
-- Order invariance of the two-fold optimization, guaranteeing that heterophilic and homophilic aggregation
-  can be performed simultaneously in either order.
-- Identity mapping θ₀·X as a learnable safety net ensuring at least MLP-level performance on extremely
-  heterophilic graphs.
+- Complementary graph construction Ā = pI − A with p constrained to [2, −(1/t)ln α₁)
+  for positive semi-definiteness of the energy functions.
+- Exact Poisson-Charlier polynomial expansion of the combined filter, enabling efficient
+  computation via a scalar recurrence for C_n(k,t) without spectral decomposition.
+- Order invariance of the two-fold optimization, guaranteeing that heterophilic and
+  homophilic aggregation can be performed simultaneously in either order.
+- Identity mapping θ₀·X as a learnable safety net ensuring at least MLP-level performance
+  on extremely heterophilic graphs.
 problem_structure:
-  objects: Graph signals X ∈ ℝ^{N×C} on a graph with normalized Laplacian L, its complementary-graph Laplacian
-    L̃ = (p−2)I + L, spectral filter functions g(λ) acting on eigenvalues of L̃, and learnable polynomial
-    coefficient vectors θ.
-  unknown: A single spectral filter g_{k,t}(L̃) = (I − L̃)^k e^{tL̃} and its polynomial coefficients C_n(k,t)
-    that simultaneously capture homophilic smoothing and heterophilic repulsion across arbitrary graph
-    types.
-  constraints: The combined filter must be expressible as a polynomial in L̃ of degree N with learnable
-    coefficients; the energy functions must remain positive semi-definite (p ∈ [2, −(1/t)ln α₁)); the
-    polynomial expansion must converge exactly as N → ∞; the filter must be order-invariant under swapping
-    heterophilic and homophilic aggregation.
-  objective: Construct a filter-most-expressive graph convolution that approximates any N-order differentiable
-    spectral filter with error of order N+1, achieving state-of-the-art accuracy on both homophilic and
-    heterophilic benchmarks simultaneously.
-  regime: Semi-supervised node classification on finite graphs of arbitrary homophily level, with polynomial
-    truncation order N typically smaller than competing methods' K (e.g., K=10), operating in the sparse-graph
-    regime where |E| ≪ N².
-  invariants: The two-fold optimization is order-invariant (swapping heterophilic-first vs. homophilic-first
-    yields identical output); the Poisson-Charlier coefficients satisfy a fixed two-term recurrence C_n
-    = (k − n − t + 1)C_{n−1} − (n−1)t·C_{n−2}; the combined filter preserves the identity component θ₀·X
-    regardless of graph homophily level.
+  objects: Graph signals X ∈ ℝ^{N×C} on a graph with normalized Laplacian L, its complementary-graph
+    Laplacian L̃ = (p−2)I + L, spectral filter functions g(λ) acting on eigenvalues
+    of L̃, and learnable polynomial coefficient vectors θ.
+  unknown: A single spectral filter g_{k,t}(L̃) = (I − L̃)^k e^{tL̃} and its polynomial
+    coefficients C_n(k,t) that simultaneously capture homophilic smoothing and heterophilic
+    repulsion across arbitrary graph types.
+  constraints: The combined filter must be expressible as a polynomial in L̃ of degree
+    N with learnable coefficients; the energy functions must remain positive semi-definite
+    (p ∈ [2, −(1/t)ln α₁)); the polynomial expansion must converge exactly as N →
+    ∞; the filter must be order-invariant under swapping heterophilic and homophilic
+    aggregation.
+  objective: Construct a filter-most-expressive graph convolution that approximates
+    any N-order differentiable spectral filter with error of order N+1, achieving
+    state-of-the-art accuracy on both homophilic and heterophilic benchmarks simultaneously.
+  regime: Semi-supervised node classification on finite graphs of arbitrary homophily
+    level, with polynomial truncation order N typically smaller than competing methods'
+    K (e.g., K=10), operating in the sparse-graph regime where |E| ≪ N².
+  invariants: The two-fold optimization is order-invariant (swapping heterophilic-first
+    vs. homophilic-first yields identical output); the Poisson-Charlier coefficients
+    satisfy a fixed two-term recurrence C_n = (k − n − t + 1)C_{n−1} − (n−1)t·C_{n−2};
+    the combined filter preserves the identity component θ₀·X regardless of graph
+    homophily level.
 failed_attempts:
 - approach: Homophilic GNNs (GCN, APPNP) using low-pass neighbor aggregation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Low-pass filters smooth features through neighbor aggregation, which works when connected
-    nodes share labels but destroys discriminability when connected nodes have different labels, making
-    these methods unable to generalize to heterophilic graphs.
+  why_it_failed: Low-pass filters smooth features through neighbor aggregation, which
+    works when connected nodes share labels but destroys discriminability when connected
+    nodes have different labels, making these methods unable to generalize to heterophilic
+    graphs.
   span: s:002
-- approach: Heterophilic GNNs with enlarged neighborhoods and over-exploitation of heterophily
+- approach: Heterophilic GNNs with enlarged neighborhoods and over-exploitation of
+    heterophily
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods modify architectures or enlarge neighborhoods to capture heterophily, but
-    the neighborhood size is hard to set and varies per node, and the over-exploitation of heterophily
-    limits generalization, causing them to sacrifice accuracy on homophilic graphs.
+  why_it_failed: These methods modify architectures or enlarge neighborhoods to capture
+    heterophily, but the neighborhood size is hard to set and varies per node, and
+    the over-exploitation of heterophily limits generalization, causing them to sacrifice
+    accuracy on homophilic graphs.
   span: s:004
-- approach: Two-fold filtering methods (BernNet, JacobiConv) with only local heterophilic aggregation
+- approach: Two-fold filtering methods (BernNet, JacobiConv) with only local heterophilic
+    aggregation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods combine local low-pass and local high-pass filters under a two-fold framework,
-    but their heterophilic aggregation part is only localized, which neglects global homophilic information
-    embedded in long-range graph structure.
+  why_it_failed: These methods combine local low-pass and local high-pass filters
+    under a two-fold framework, but their heterophilic aggregation part is only localized,
+    which neglects global homophilic information embedded in long-range graph structure.
   span: s:026
 - approach: Graph heat equation formulated only for homophilic graphs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The graph heat equation captures global information flow via diffusion but had been formulated
-    exclusively for homophilic graphs; its current form hindered application to heterophilic graphs because
-    it aggregated rather than repelled direct neighbors.
+  why_it_failed: The graph heat equation captures global information flow via diffusion
+    but had been formulated exclusively for homophilic graphs; its current form hindered
+    application to heterophilic graphs because it aggregated rather than repelled
+    direct neighbors.
   span: s:014
 operator_interface:
   requires:
-  - A symmetric adjacency matrix A with known spectral bounds on the normalized Laplacian L
+  - A symmetric adjacency matrix A with known spectral bounds on the normalized Laplacian
+    L
   - A tunable scalar p >= 2 controlling complementary-graph self-loop density
   - A decay parameter t and PSD constraint p in [2, -1/t * ln(alpha_1)]
   - Feature matrix X of arbitrary dimensionality (no structural constraint on X)
   produces:
-  - A learnable spectral filter g_{k,t}(L_tilde) that simultaneously captures low-pass (homophilic) and
-    global heat-kernel (heterophilic) responses
-  - Exact polynomial approximation of any N-order differentiable spectral filter with error O(N+1) when
-    N >= K and t not in {1,...,K}
-  - Multi-order output Z* = theta_0 * X + sum_k theta_k * g_k(L_tilde) * X with learnable order weights
+  - A learnable spectral filter g_{k,t}(L_tilde) that simultaneously captures low-pass
+    (homophilic) and global heat-kernel (heterophilic) responses
+  - Exact polynomial approximation of any N-order differentiable spectral filter with
+    error O(N+1) when N >= K and t not in {1,...,K}
+  - Multi-order output Z* = theta_0 * X + sum_k theta_k * g_k(L_tilde) * X with learnable
+    order weights
   conflicts_with:
-  - Graphs where topology-based aggregation is entirely uninformative (identity mapping theta_0 * X is
-    the only viable path)
+  - Graphs where topology-based aggregation is entirely uninformative (identity mapping
+    theta_0 * X is the only viable path)
   - Regimes where p or t violate the PSD constraint p in [2, -1/t * ln(alpha_1)]
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'Construct a complementary operator from the original spectral operator, derive a global
-    diffusion kernel on the complement that repels first-order neighbors and aggregates even-order ones,
-    multiply it with a local low-pass polynomial to form a combined spectral filter, and express the product
-    exactly as a polynomial series whose coefficients satisfy a simple two-term recurrence, enabling efficient
+  abstract_form: 'Construct a complementary operator from the original spectral operator,
+    derive a global diffusion kernel on the complement that repels first-order neighbors
+    and aggregates even-order ones, multiply it with a local low-pass polynomial to
+    form a combined spectral filter, and express the product exactly as a polynomial
+    series whose coefficients satisfy a simple two-term recurrence, enabling efficient
     learnable spectral filtering without eigendecomposition.
 
     '
-  before_state: 'A symmetric operator L with known spectrum, and a signal X on its eigenbasis, where the
-    desired filter response must simultaneously smooth local neighborhoods and aggregate long-range complementary
-    structure, but no single low-pass or high-pass filter can capture both regimes.
+  before_state: 'A symmetric operator L with known spectrum, and a signal X on its
+    eigenbasis, where the desired filter response must simultaneously smooth local
+    neighborhoods and aggregate long-range complementary structure, but no single
+    low-pass or high-pass filter can capture both regimes.
 
     '
-  obstacle: 'A single low-pass filter smooths across dissimilar neighbors and destroys discriminability;
-    a single high-pass or local filter misses global long-range structure. Existing two-fold approaches
-    localize the heterophilic component, neglecting global diffusion information. The heat equation on
-    the original operator cannot be repurposed for complementary aggregation without a structural reformulation.
+  obstacle: 'A single low-pass filter smooths across dissimilar neighbors and destroys
+    discriminability; a single high-pass or local filter misses global long-range
+    structure. Existing two-fold approaches localize the heterophilic component, neglecting
+    global diffusion information. The heat equation on the original operator cannot
+    be repurposed for complementary aggregation without a structural reformulation.
 
     '
-  transformation: '(1) Form the complementary operator L_tilde = (p-2)I + L so that diffusion on L_tilde
-    naturally repels direct neighbors. (2) Expand the heat kernel exp(t * L_tilde) to obtain a global
-    heterophilic aggregation operator that aggregates even-order neighbors. (3) Multiply by a local low-pass
-    polynomial (I - L_tilde)^k to form the combined filter g_{k,t}(L_tilde) = (I - L_tilde)^k * exp(t
-    * L_tilde). (4) Express g_{k,t} exactly as a Poisson-Charlier polynomial series sum_n [(-L_tilde)^n
-    / n!] * C_n(k,t), where C_n satisfies the recurrence C_n = (k - n - t + 1) * C_{n-1} - (n-1)*t * C_{n-2},
-    avoiding eigendecomposition. (5) Introduce learnable weights theta_k over orders k and an identity
-    term theta_0 * X for multi-order expressiveness.
+  transformation: '(1) Form the complementary operator L_tilde = (p-2)I + L so that
+    diffusion on L_tilde naturally repels direct neighbors. (2) Expand the heat kernel
+    exp(t * L_tilde) to obtain a global heterophilic aggregation operator that aggregates
+    even-order neighbors. (3) Multiply by a local low-pass polynomial (I - L_tilde)^k
+    to form the combined filter g_{k,t}(L_tilde) = (I - L_tilde)^k * exp(t * L_tilde).
+    (4) Express g_{k,t} exactly as a Poisson-Charlier polynomial series sum_n [(-L_tilde)^n
+    / n!] * C_n(k,t), where C_n satisfies the recurrence C_n = (k - n - t + 1) * C_{n-1}
+    - (n-1)*t * C_{n-2}, avoiding eigendecomposition. (5) Introduce learnable weights
+    theta_k over orders k and an identity term theta_0 * X for multi-order expressiveness.
 
     '
-  invariant_exploited: 'The Poisson-Charlier polynomial identity: the product of a polynomial (1-lambda)^k
-    and an exponential exp(t*lambda) admits an exact expansion in the Poisson-Charlier basis with scalar
-    coefficients generated by a two-term linear recurrence, eliminating the need for spectral decomposition
-    or matrix inversion. Additionally, the two-fold optimization is order-invariant: swapping the sequence
-    of heterophilic and homophilic aggregation yields the same closed-form solution, proving simultaneous
-    rather than sequential application.
+  invariant_exploited: 'The Poisson-Charlier polynomial identity: the product of a
+    polynomial (1-lambda)^k and an exponential exp(t*lambda) admits an exact expansion
+    in the Poisson-Charlier basis with scalar coefficients generated by a two-term
+    linear recurrence, eliminating the need for spectral decomposition or matrix inversion.
+    Additionally, the two-fold optimization is order-invariant: swapping the sequence
+    of heterophilic and homophilic aggregation yields the same closed-form solution,
+    proving simultaneous rather than sequential application.
 
     '
-  cost_paid: 'Truncation at finite order N introduces approximation error of O(N^{-(N+1)}); the hyperparameter
-    p must satisfy a PSD constraint p in [2, -1/t * ln(alpha_1)]; the generalized normalization parameter
-    eta requires tuning to avoid spectral overcorrelation; computational cost is O(N|E|C) + O(mNKC) +
-    O(K), which is favorable when N < K but still scales with both truncation orders.
+  cost_paid: 'Truncation at finite order N introduces approximation error of O(N^{-(N+1)});
+    the hyperparameter p must satisfy a PSD constraint p in [2, -1/t * ln(alpha_1)];
+    the generalized normalization parameter eta requires tuning to avoid spectral
+    overcorrelation; computational cost is O(N|E|C) + O(mNKC) + O(K), which is favorable
+    when N < K but still scales with both truncation orders.
 
     '
   preconditions:
-  - The input operator L must be a symmetric (or symmetrizable) matrix with real spectrum so that spectral
-    filtering is well-defined
-  - The complementary-graph parameter p must satisfy p >= 2 and the PSD constraint p in [2, -1/t * ln(alpha_1)]
-    for the energy functions to remain positive semi-definite
-  - The truncation order N must satisfy N >= K (number of learnable filter orders) for the spectral expressiveness
-    guarantee
-  - The decay parameter t must not be a positive integer in {1, ..., K} to avoid degeneracy in the polynomial
-    approximation
+  - The input operator L must be a symmetric (or symmetrizable) matrix with real spectrum
+    so that spectral filtering is well-defined
+  - The complementary-graph parameter p must satisfy p >= 2 and the PSD constraint
+    p in [2, -1/t * ln(alpha_1)] for the energy functions to remain positive semi-definite
+  - The truncation order N must satisfy N >= K (number of learnable filter orders)
+    for the spectral expressiveness guarantee
+  - The decay parameter t must not be a positive integer in {1, ..., K} to avoid degeneracy
+    in the polynomial approximation
   failure_modes:
-  - When the graph topology carries no useful structural signal (e.g., random graphs), topology-based
-    aggregation is uninformative and only the identity mapping theta_0 * X remains useful
-  - Violation of the PSD constraint on p causes the energy minimization to become ill-posed and the filter
-    to lose positive semi-definiteness
-  - If t is chosen as a positive integer in {1, ..., K}, the spectral expressiveness guarantee breaks
-    and the filter cannot approximate arbitrary N-order differentiable functions
-  - Extreme heterophily where even-order neighbor aggregation is also uninformative causes the heat-kernel
-    component to add noise rather than signal
+  - When the graph topology carries no useful structural signal (e.g., random graphs),
+    topology-based aggregation is uninformative and only the identity mapping theta_0
+    * X remains useful
+  - Violation of the PSD constraint on p causes the energy minimization to become
+    ill-posed and the filter to lose positive semi-definiteness
+  - If t is chosen as a positive integer in {1, ..., K}, the spectral expressiveness
+    guarantee breaks and the filter cannot approximate arbitrary N-order differentiable
+    functions
+  - Extreme heterophily where even-order neighbor aggregation is also uninformative
+    causes the heat-kernel component to add noise rather than signal
 sources:
 - id: ARXIV-2312.14438
   title: 'PC-Conv: Unifying Homophily and Heterophily with Two-fold Filtering'
@@ -209,6 +228,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

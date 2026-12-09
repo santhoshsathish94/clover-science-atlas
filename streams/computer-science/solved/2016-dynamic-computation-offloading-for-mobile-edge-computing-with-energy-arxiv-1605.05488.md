@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1605.05488
 kind: solved_problem
-title: Dynamic Computation Offloading for Mobile-Edge Computing With Energy Harvesting Devices
+title: Dynamic Computation Offloading for Mobile-Edge Computing With Energy Harvesting
+  Devices
 year: 2016
 streams:
 - computer-science
@@ -12,157 +13,182 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b8bbc0c90a8ca2d6de5d112f4ced7cc24190a39e1344ffac6acc323ed1cf35c2
-one_sentence_insight: A virtual energy queue shift and a minimum-output perturbation decouple time-coupled
-  battery dynamics, reducing an intractable infinite-horizon MDP to a solvable per-slot problem.
-the_trick: The authors impose a non-zero lower bound E_min on per-slot battery output, which eliminates
-  the inter-slot energy causality constraint and creates a modified problem P2 whose optimal value is
-  provably within ν(E_min) of the true optimum, with ν(E_min) → 0 as E_min → 0. They then define a virtual
-  energy queue B̃ = B − θ with a bounded perturbation θ, allowing Lyapunov drift-plus-penalty to decompose
-  the long-horizon problem into independent per-slot deterministic subproblems solvable in closed form
-  or by bisection.
-counterfactual: Without the virtual queue shift and the E_min perturbation, the vanilla Lyapunov technique
-  cannot handle the time-coupled battery energy level, and standard MDP solvers require state/action discretization
-  whose policy table explodes combinatorially—e.g., 20 channel states × 20 battery states × 5 harvestable-energy
-  states makes the table intractable.
+one_sentence_insight: A virtual energy queue shift and a minimum-output perturbation
+  decouple time-coupled battery dynamics, reducing an intractable infinite-horizon
+  MDP to a solvable per-slot problem.
+the_trick: The authors impose a non-zero lower bound E_min on per-slot battery output,
+  which eliminates the inter-slot energy causality constraint and creates a modified
+  problem P2 whose optimal value is provably within ν(E_min) of the true optimum,
+  with ν(E_min) → 0 as E_min → 0. They then define a virtual energy queue B̃ = B −
+  θ with a bounded perturbation θ, allowing Lyapunov drift-plus-penalty to decompose
+  the long-horizon problem into independent per-slot deterministic subproblems solvable
+  in closed form or by bisection.
+counterfactual: Without the virtual queue shift and the E_min perturbation, the vanilla
+  Lyapunov technique cannot handle the time-coupled battery energy level, and standard
+  MDP solvers require state/action discretization whose policy table explodes combinatorially—e.g.,
+  20 channel states × 20 battery states × 5 harvestable-energy states makes the table
+  intractable.
 enabling_conditions:
-- Task arrivals, wireless channels, and energy harvesting processes are i.i.d. across slots, enabling
-  per-slot decomposition without statistical knowledge.
-- '{''Lemma 1 holds'': ''optimal CPU frequencies are identical across all W cycles of a locally executed
-  task, collapsing a W-dimensional optimization to a single scalar.''}'
-- The execution cost penalty φ for a dropped task is at least the deadline τ_d, ensuring the penalty structure
-  is consistent with the deadline constraint.
-- Battery capacity is sufficiently large relative to the deterministic upper bound derived from the algorithm,
-  so the capacity constraint does not bind at the optimum.
+- Task arrivals, wireless channels, and energy harvesting processes are i.i.d. across
+  slots, enabling per-slot decomposition without statistical knowledge.
+- '{''Lemma 1 holds'': ''optimal CPU frequencies are identical across all W cycles
+  of a locally executed task, collapsing a W-dimensional optimization to a single
+  scalar.''}'
+- The execution cost penalty φ for a dropped task is at least the deadline τ_d, ensuring
+  the penalty structure is consistent with the deadline constraint.
+- Battery capacity is sufficiently large relative to the deterministic upper bound
+  derived from the algorithm, so the capacity constraint does not bind at the optimum.
 problem_structure:
-  objects: Slotted-time system with i.i.d. Bernoulli task arrivals, i.i.d. block-fading wireless channels,
-    i.i.d. energy harvesting arrivals, a finite-capacity battery with stochastic dynamics, and a mobile-edge
-    computing server with negligible execution delay.
-  unknown: 'Per-slot joint decisions: offloading indicator (local/MEC/drop), CPU-cycle frequency, transmit
-    power, and energy harvesting split, chosen to minimize long-term average execution cost.'
-  constraints: Energy causality (consumed energy ≤ harvested energy each slot), per-slot battery capacity
-    bound, CPU frequency upper bound, transmit power upper bound, task execution deadline τ_d, and a minimum
-    per-slot battery output E_min introduced in the modified problem P2.
-  objective: Minimize the long-term time-average execution cost, defined as the sum of execution delay
-    and a penalty φ for each dropped task, subject to all structural constraints.
-  regime: Infinite-horizon stochastic regime with i.i.d. arrivals and channels; the optimality gap ν(E_min)
-    vanishes in the limit E_min → 0, and the control parameter V → ∞ yields asymptotic optimality.
-  invariants: Battery level evolves as B^{t+1} = B^t − E_used^t + e^t under energy causality; the virtual
-    queue B̃^t = B^t − θ stabilizes around θ; the Lyapunov drift-plus-penalty framework guarantees mean-rate
-    stability of the virtual queue for any finite V.
+  objects: Slotted-time system with i.i.d. Bernoulli task arrivals, i.i.d. block-fading
+    wireless channels, i.i.d. energy harvesting arrivals, a finite-capacity battery
+    with stochastic dynamics, and a mobile-edge computing server with negligible execution
+    delay.
+  unknown: 'Per-slot joint decisions: offloading indicator (local/MEC/drop), CPU-cycle
+    frequency, transmit power, and energy harvesting split, chosen to minimize long-term
+    average execution cost.'
+  constraints: Energy causality (consumed energy ≤ harvested energy each slot), per-slot
+    battery capacity bound, CPU frequency upper bound, transmit power upper bound,
+    task execution deadline τ_d, and a minimum per-slot battery output E_min introduced
+    in the modified problem P2.
+  objective: Minimize the long-term time-average execution cost, defined as the sum
+    of execution delay and a penalty φ for each dropped task, subject to all structural
+    constraints.
+  regime: Infinite-horizon stochastic regime with i.i.d. arrivals and channels; the
+    optimality gap ν(E_min) vanishes in the limit E_min → 0, and the control parameter
+    V → ∞ yields asymptotic optimality.
+  invariants: Battery level evolves as B^{t+1} = B^t − E_used^t + e^t under energy
+    causality; the virtual queue B̃^t = B^t − θ stabilizes around θ; the Lyapunov
+    drift-plus-penalty framework guarantees mean-rate stability of the virtual queue
+    for any finite V.
 failed_attempts:
-- approach: MAUI, ThinkAir, and stochastic control for wireless channels (battery-powered MEC offloading)
+- approach: MAUI, ThinkAir, and stochastic control for wireless channels (battery-powered
+    MEC offloading)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These approaches assumed battery-powered devices with no renewable energy source, so
-    they did not model or account for the stochastic energy harvesting dynamics that fundamentally change
-    the battery state evolution and introduce inter-slot coupling through energy causality.
+  why_it_failed: These approaches assumed battery-powered devices with no renewable
+    energy source, so they did not model or account for the stochastic energy harvesting
+    dynamics that fundamentally change the battery state evolution and introduce inter-slot
+    coupling through energy causality.
   span: s:007
-- approach: Directional water-filling, OFDMA resource allocation, and sleep control for energy-harvesting
-    communication
+- approach: Directional water-filling, OFDMA resource allocation, and sleep control
+    for energy-harvesting communication
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These prior EH communication works addressed only communication-layer decisions (power
-    allocation, spectrum sharing, sleep scheduling) and did not handle the joint offloading/CPU-frequency/power-control
-    design unique to MEC, leaving the computation offloading dimension entirely unaddressed.
+  why_it_failed: These prior EH communication works addressed only communication-layer
+    decisions (power allocation, spectrum sharing, sleep scheduling) and did not handle
+    the joint offloading/CPU-frequency/power-control design unique to MEC, leaving
+    the computation offloading dimension entirely unaddressed.
   span: s:008
-- approach: Standard MDP solvers (relative value iteration, linear programming) applied to the full joint
-    state-action space
+- approach: Standard MDP solvers (relative value iteration, linear programming) applied
+    to the full joint state-action space
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The system state includes task requests, harvestable energy, battery level, and channel
-    gain, while the action space includes energy harvesting split, CPU frequency, and transmit power;
-    even modest quantization (K=20 channel states, M=20 battery states, E=5 harvestable-energy states)
-    makes the policy table computationally intractable, and no prior method avoided this curse of dimensionality
-    while also requiring zero knowledge of channel, EH, or task statistics.
+  why_it_failed: The system state includes task requests, harvestable energy, battery
+    level, and channel gain, while the action space includes energy harvesting split,
+    CPU frequency, and transmit power; even modest quantization (K=20 channel states,
+    M=20 battery states, E=5 harvestable-energy states) makes the policy table computationally
+    intractable, and no prior method avoided this curse of dimensionality while also
+    requiring zero knowledge of channel, EH, or task statistics.
   span: s:031
 operator_interface:
   requires:
-  - A per-slot cost function that is additively separable across time slots once the coupled state variable
-    is shifted into a virtual queue
-  - A bounded perturbation parameter that can offset the coupled state so the virtual queue remains mean-rate-stable
-  - A tightening constraint (minimum per-slot resource output) whose relaxation gap vanishes as the constraint
-    bound approaches zero
-  - Per-slot subproblem must be deterministically solvable (closed-form or low-dimensional search) given
-    the current virtual queue value
+  - A per-slot cost function that is additively separable across time slots once the
+    coupled state variable is shifted into a virtual queue
+  - A bounded perturbation parameter that can offset the coupled state so the virtual
+    queue remains mean-rate-stable
+  - A tightening constraint (minimum per-slot resource output) whose relaxation gap
+    vanishes as the constraint bound approaches zero
+  - Per-slot subproblem must be deterministically solvable (closed-form or low-dimensional
+    search) given the current virtual queue value
   produces:
-  - A per-slot greedy policy whose long-run cost is within O(1/V) of the true infinite-horizon optimum,
-    where V is a tunable control parameter
-  - A provable bound on the optimality gap as a function of the tightening parameter, with the gap converging
-    to zero
-  - Zero-knowledge-of-statistics operation (no prior distributional knowledge of exogenous stochastic
-    processes required)
+  - A per-slot greedy policy whose long-run cost is within O(1/V) of the true infinite-horizon
+    optimum, where V is a tunable control parameter
+  - A provable bound on the optimality gap as a function of the tightening parameter,
+    with the gap converging to zero
+  - Zero-knowledge-of-statistics operation (no prior distributional knowledge of exogenous
+    stochastic processes required)
   conflicts_with:
-  - When the coupled state variable has no natural scalar shift (e.g., multi-dimensional or vector-valued
-    coupled state), the virtual queue construction does not generalize without additional structure
-  - When the per-slot subproblem remains NP-hard after decoupling, the drift-plus-penalty decomposition
-    does not reduce computational complexity
-  - When the tightening constraint cannot be relaxed to zero without violating feasibility of the original
-    problem
+  - When the coupled state variable has no natural scalar shift (e.g., multi-dimensional
+    or vector-valued coupled state), the virtual queue construction does not generalize
+    without additional structure
+  - When the per-slot subproblem remains NP-hard after decoupling, the drift-plus-penalty
+    decomposition does not reduce computational complexity
+  - When the tightening constraint cannot be relaxed to zero without violating feasibility
+    of the original problem
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'A temporally coupled optimization over an infinite horizon is decomposed into independent
-    per-slot subproblems by (1) introducing a virtual queue that shifts the coupled state by a bounded
-    perturbation, (2) imposing a tightening constraint whose relaxation gap provably vanishes, and (3)
-    minimizing a drift-plus-penalty objective per slot using a tunable control parameter that trades off
-    constraint stability against cost optimality.
+  abstract_form: 'A temporally coupled optimization over an infinite horizon is decomposed
+    into independent per-slot subproblems by (1) introducing a virtual queue that
+    shifts the coupled state by a bounded perturbation, (2) imposing a tightening
+    constraint whose relaxation gap provably vanishes, and (3) minimizing a drift-plus-penalty
+    objective per slot using a tunable control parameter that trades off constraint
+    stability against cost optimality.
 
     '
-  before_state: 'An infinite-horizon stochastic optimization problem whose objective couples consecutive
-    time slots through a cumulative state variable (e.g., a resource buffer level), making the problem
-    a high-dimensional MDP with a state space that grows combinatorially with the number of exogenous
-    stochastic processes.
+  before_state: 'An infinite-horizon stochastic optimization problem whose objective
+    couples consecutive time slots through a cumulative state variable (e.g., a resource
+    buffer level), making the problem a high-dimensional MDP with a state space that
+    grows combinatorially with the number of exogenous stochastic processes.
 
     '
-  obstacle: 'The cumulative state variable creates inter-slot coupling: the feasible action set in each
-    slot depends on the history of past decisions through the state evolution, preventing per-slot decomposition.
-    Standard MDP solvers require state/action discretization whose complexity explodes with the product
-    of all exogenous process dimensions.
+  obstacle: 'The cumulative state variable creates inter-slot coupling: the feasible
+    action set in each slot depends on the history of past decisions through the state
+    evolution, preventing per-slot decomposition. Standard MDP solvers require state/action
+    discretization whose complexity explodes with the product of all exogenous process
+    dimensions.
 
     '
-  transformation: 'Three-step decomposition: (a) prove a structural lemma that collapses a multi-dimensional
-    per-slot action into a single scalar (dimension reduction within each slot); (b) impose a minimum
-    per-slot resource output constraint that severs the inter-slot coupling from the cumulative state,
-    yielding a modified problem whose optimal value is within a vanishing gap of the original; (c) define
-    a virtual queue as the original cumulative state minus a bounded perturbation, then minimize a drift-plus-penalty
-    expression per slot, which is a deterministic problem solvable in closed form or by low-dimensional
-    search given the current virtual queue value.
+  transformation: 'Three-step decomposition: (a) prove a structural lemma that collapses
+    a multi-dimensional per-slot action into a single scalar (dimension reduction
+    within each slot); (b) impose a minimum per-slot resource output constraint that
+    severs the inter-slot coupling from the cumulative state, yielding a modified
+    problem whose optimal value is within a vanishing gap of the original; (c) define
+    a virtual queue as the original cumulative state minus a bounded perturbation,
+    then minimize a drift-plus-penalty expression per slot, which is a deterministic
+    problem solvable in closed form or by low-dimensional search given the current
+    virtual queue value.
 
     '
-  invariant_exploited: 'The drift-plus-penalty framework exploits the telescoping property of the Lyapunov
-    function over time: the expected time-averaged penalty is bounded by the sum of the per-slot drift
-    and a constant divided by the queue length, so minimizing the per-slot drift-plus-penalty greedily
-    yields an O(1/V) optimality gap. The tightening constraint exploits monotone convergence: the gap
-    function is continuous and approaches zero as the constraint bound approaches zero.
+  invariant_exploited: 'The drift-plus-penalty framework exploits the telescoping
+    property of the Lyapunov function over time: the expected time-averaged penalty
+    is bounded by the sum of the per-slot drift and a constant divided by the queue
+    length, so minimizing the per-slot drift-plus-penalty greedily yields an O(1/V)
+    optimality gap. The tightening constraint exploits monotone convergence: the gap
+    function is continuous and approaches zero as the constraint bound approaches
+    zero.
 
     '
-  cost_paid: 'A tunable O(1/V) suboptimality gap in the long-run average cost (where V is the control
-    parameter), plus a tightening gap nu(E_min) that vanishes as E_min approaches zero but is nonzero
-    for any finite E_min. The virtual queue shift introduces a bounded offset in the effective buffer
-    level, which must be validated against physical capacity constraints. The i.i.d. assumption on exogenous
-    processes is required for the stability analysis.
+  cost_paid: 'A tunable O(1/V) suboptimality gap in the long-run average cost (where
+    V is the control parameter), plus a tightening gap nu(E_min) that vanishes as
+    E_min approaches zero but is nonzero for any finite E_min. The virtual queue shift
+    introduces a bounded offset in the effective buffer level, which must be validated
+    against physical capacity constraints. The i.i.d. assumption on exogenous processes
+    is required for the stability analysis.
 
     '
   preconditions:
-  - The coupled state variable must be scalar (or reducible to scalar) so that a single virtual queue
-    suffices
-  - The per-slot cost and constraints must be expressible as a function of the current virtual queue value
-    and the current slot's exogenous randomness only (after decoupling)
-  - A structural lemma or convexity property must exist that reduces the per-slot action space to a tractable
-    dimension
-  - The tightening constraint must be relaxable to zero while preserving feasibility of the original problem
-    in the limit
+  - The coupled state variable must be scalar (or reducible to scalar) so that a single
+    virtual queue suffices
+  - The per-slot cost and constraints must be expressible as a function of the current
+    virtual queue value and the current slot's exogenous randomness only (after decoupling)
+  - A structural lemma or convexity property must exist that reduces the per-slot
+    action space to a tractable dimension
+  - The tightening constraint must be relaxable to zero while preserving feasibility
+    of the original problem in the limit
   failure_modes:
-  - If the coupled state is multi-dimensional, a separate virtual queue per dimension may be needed, and
-    the drift-plus-penalty decomposition may not yield a tractable per-slot problem
-  - If the per-slot subproblem after decoupling remains combinatorially hard, the method reduces to a
-    heuristic without optimality guarantees
-  - If the exogenous processes are non-i.i.d. (e.g., temporally correlated), the Lyapunov stability analysis
-    may not hold, and the O(1/V) bound may not apply
-  - If the tightening constraint cannot be relaxed to zero without rendering the modified problem infeasible,
-    the optimality gap does not vanish
+  - If the coupled state is multi-dimensional, a separate virtual queue per dimension
+    may be needed, and the drift-plus-penalty decomposition may not yield a tractable
+    per-slot problem
+  - If the per-slot subproblem after decoupling remains combinatorially hard, the
+    method reduces to a heuristic without optimality guarantees
+  - If the exogenous processes are non-i.i.d. (e.g., temporally correlated), the Lyapunov
+    stability analysis may not hold, and the O(1/V) bound may not apply
+  - If the tightening constraint cannot be relaxed to zero without rendering the modified
+    problem infeasible, the optimality gap does not vanish
 sources:
 - id: ARXIV-1605.05488
-  title: Dynamic Computation Offloading for Mobile-Edge Computing With Energy Harvesting Devices
+  title: Dynamic Computation Offloading for Mobile-Edge Computing With Energy Harvesting
+    Devices
   url: https://doi.org/10.1109/jsac.2016.2611964
 solves:
 - P-dynamic-computation-offloading-for-mobile-edge-computing
@@ -205,6 +231,7 @@ provenance:
     exec_on: eng-19
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

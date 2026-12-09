@@ -12,67 +12,79 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3b6335a12ef67c9c74c665a09b6d429ba90763c8488c8d5d178f078c36e7a2c2
-one_sentence_insight: A bispecific T-cell engager that physically bridges patient T cells to leukemic
-  blasts doubled median survival over chemotherapy in heavily pretreated adult ALL.
-the_trick: Blinatumomab simultaneously binds CD3 on endogenous cytotoxic T cells and CD19 on B-cell precursor
-  ALL blasts, forming a physical bridge that redirects the patient's own immune system to kill leukemia
-  cells without requiring MHC presentation or prior sensitization. Because the killing mechanism is T-cell-mediated
-  rather than DNA damage or antimetabolite poisoning, it completely circumvents the chemotherapy resistance
-  that had accumulated through prior lines of therapy.
-counterfactual: Without the T-cell-engaging bridge, patients were left with salvage chemotherapy yielding
-  remission rates of only 18–44% and median overall survival of 2–6 months, with 3-to-5-year survival
-  below 10%. No existing targeted agent could bypass chemo-resistance in heavily pretreated disease.
+one_sentence_insight: A bispecific T-cell engager that physically bridges patient
+  T cells to leukemic blasts doubled median survival over chemotherapy in heavily
+  pretreated adult ALL.
+the_trick: Blinatumomab simultaneously binds CD3 on endogenous cytotoxic T cells and
+  CD19 on B-cell precursor ALL blasts, forming a physical bridge that redirects the
+  patient's own immune system to kill leukemia cells without requiring MHC presentation
+  or prior sensitization. Because the killing mechanism is T-cell-mediated rather
+  than DNA damage or antimetabolite poisoning, it completely circumvents the chemotherapy
+  resistance that had accumulated through prior lines of therapy.
+counterfactual: Without the T-cell-engaging bridge, patients were left with salvage
+  chemotherapy yielding remission rates of only 18–44% and median overall survival
+  of 2–6 months, with 3-to-5-year survival below 10%. No existing targeted agent could
+  bypass chemo-resistance in heavily pretreated disease.
 enabling_conditions:
-- CD19 is expressed on over 90% of B-cell precursor ALL blasts, providing a near-universal tumor target
-- Patients retain functional endogenous cytotoxic T cells capable of being redirected against tumor
-- Continuous IV infusion with dose escalation (9 to 28 μg/day) manages cytokine release syndrome and maintains
-  sustained T-cell engagement
-- Randomized phase 3 design with independent data safety monitoring committee enabled early stopping at
-  prespecified efficacy boundary
+- CD19 is expressed on over 90% of B-cell precursor ALL blasts, providing a near-universal
+  tumor target
+- Patients retain functional endogenous cytotoxic T cells capable of being redirected
+  against tumor
+- Continuous IV infusion with dose escalation (9 to 28 μg/day) manages cytokine release
+  syndrome and maintains sustained T-cell engagement
+- Randomized phase 3 design with independent data safety monitoring committee enabled
+  early stopping at prespecified efficacy boundary
 problem_structure:
-  objects: Adult patients (≥18 years) with Ph-negative B-cell precursor ALL who are refractory or relapsed
-    after intensive chemotherapy; bispecific T-cell engager protein construct; endogenous CD3+ cytotoxic
-    T cells; CD19+ leukemic blasts; standard salvage chemotherapy regimens (fludarabine/high-dose cytarabine/G-CSF
-    ± anthracycline).
-  unknown: Whether a single-agent immunotherapy (blinatumomab) can produce superior overall survival,
-    complete remission rates, and event-free survival compared to standard cytotoxic chemotherapy in heavily
-    pretreated relapsed/refractory ALL.
-  constraints: Patients are heavily pretreated and chemo-resistant; 34.7% had prior allogeneic transplant;
-    prior salvage therapy and prior transplant status stratify randomization; only Ph-negative disease
-    is eligible; open-label design (no blinding); two different central laboratories assess MRD by different
-    methods (flow cytometry vs. qPCR).
-  objective: Demonstrate statistically significant improvement in overall survival (primary endpoint)
-    and secondary endpoints including complete remission rate, MRD-negative remission rate, and event-free
-    survival, with blinatumomab versus standard chemotherapy.
-  regime: Phase 3 randomized controlled trial (N=405) in a heavily pretreated, poor-prognosis population
-    where median survival with standard of care is 2–6 months; multinational (101 centers, 21 countries);
-    stopped early after 251 deaths.
-  invariants: CD19 expression on B-cell precursor ALL blasts (>90%); CD3 expression on all cytotoxic T
-    cells; the bispecific construct's simultaneous dual binding is required for T-cell redirection; hazard
-    ratio from Cox proportional-hazards model governs survival comparison; hierarchical testing preserves
-    type I error across primary and secondary endpoints.
+  objects: Adult patients (≥18 years) with Ph-negative B-cell precursor ALL who are
+    refractory or relapsed after intensive chemotherapy; bispecific T-cell engager
+    protein construct; endogenous CD3+ cytotoxic T cells; CD19+ leukemic blasts; standard
+    salvage chemotherapy regimens (fludarabine/high-dose cytarabine/G-CSF ± anthracycline).
+  unknown: Whether a single-agent immunotherapy (blinatumomab) can produce superior
+    overall survival, complete remission rates, and event-free survival compared to
+    standard cytotoxic chemotherapy in heavily pretreated relapsed/refractory ALL.
+  constraints: Patients are heavily pretreated and chemo-resistant; 34.7% had prior
+    allogeneic transplant; prior salvage therapy and prior transplant status stratify
+    randomization; only Ph-negative disease is eligible; open-label design (no blinding);
+    two different central laboratories assess MRD by different methods (flow cytometry
+    vs. qPCR).
+  objective: Demonstrate statistically significant improvement in overall survival
+    (primary endpoint) and secondary endpoints including complete remission rate,
+    MRD-negative remission rate, and event-free survival, with blinatumomab versus
+    standard chemotherapy.
+  regime: Phase 3 randomized controlled trial (N=405) in a heavily pretreated, poor-prognosis
+    population where median survival with standard of care is 2–6 months; multinational
+    (101 centers, 21 countries); stopped early after 251 deaths.
+  invariants: CD19 expression on B-cell precursor ALL blasts (>90%); CD3 expression
+    on all cytotoxic T cells; the bispecific construct's simultaneous dual binding
+    is required for T-cell redirection; hazard ratio from Cox proportional-hazards
+    model governs survival comparison; hierarchical testing preserves type I error
+    across primary and secondary endpoints.
 failed_attempts:
-- approach: Standard salvage chemotherapy (fludarabine/high-dose cytarabine/G-CSF ± anthracycline)
+- approach: Standard salvage chemotherapy (fludarabine/high-dose cytarabine/G-CSF
+    ± anthracycline)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Cytotoxic chemotherapy could not overcome the heavily pretreated, chemo-resistant leukemia
-    biology; remission rates were only 18–44% with short remission durations and median survival of 2–6
-    months, and patients' prior extensive myelosuppressive and immunosuppressive treatments limited further
-    chemotherapy tolerance.
+  why_it_failed: Cytotoxic chemotherapy could not overcome the heavily pretreated,
+    chemo-resistant leukemia biology; remission rates were only 18–44% with short
+    remission durations and median survival of 2–6 months, and patients' prior extensive
+    myelosuppressive and immunosuppressive treatments limited further chemotherapy
+    tolerance.
   span: s:004
 - approach: Inotuzumab ozogamicin (anti-CD22 antibody-drug conjugate)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Inotuzumab ozogamicin achieved higher remission rates than chemotherapy but did not significantly
-    improve overall survival at its prespecified boundary, indicating that delivering a cytotoxic payload
-    via antibody conjugation still could not overcome the survival bottleneck in this population.
+  why_it_failed: Inotuzumab ozogamicin achieved higher remission rates than chemotherapy
+    but did not significantly improve overall survival at its prespecified boundary,
+    indicating that delivering a cytotoxic payload via antibody conjugation still
+    could not overcome the survival bottleneck in this population.
   span: s:023
 - approach: Rituximab (anti-CD20 monoclonal antibody) as monotherapy
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Rituximab had minimal efficacy as monotherapy in B-cell precursor ALL, likely because
-    CD20 expression is inconsistent on B-cell precursor blasts and antibody-mediated mechanisms alone
-    were insufficient to eliminate resistant leukemia without T-cell engagement.
+  why_it_failed: Rituximab had minimal efficacy as monotherapy in B-cell precursor
+    ALL, likely because CD20 expression is inconsistent on B-cell precursor blasts
+    and antibody-mediated mechanisms alone were insufficient to eliminate resistant
+    leukemia without T-cell engagement.
   span: s:023
 operator_interface:
   requires:
@@ -82,7 +94,8 @@ operator_interface:
   - Target antigen not shared with critical healthy tissue at lethal density
   produces:
   - Complete or MRD-negative remission via T-cell-mediated target-cell lysis
-  - Reduced myelosuppression relative to cytotoxic chemotherapy (sparing non-target hematopoietic compartment)
+  - Reduced myelosuppression relative to cytotoxic chemotherapy (sparing non-target
+    hematopoietic compartment)
   - Survival benefit quantifiable as hazard ratio < 1 on overall survival endpoint
   conflicts_with:
   - Target antigen loss or downregulation on malignant cells (immune escape)
@@ -90,7 +103,8 @@ operator_interface:
   - Patient population where the target antigen is absent or heterogeneously expressed
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A bifunctional molecular bridge simultaneously binds a receptor on an endogenous
+  abstract_form: 'A bifunctional molecular bridge simultaneously binds a receptor
+    on an endogenous
 
     effector cell and a surface antigen on a target cell, physically redirecting the
 
@@ -101,9 +115,11 @@ operator_card:
     effector''s native recognition pathway.
 
     '
-  before_state: 'A population of target cells expressing a shared surface antigen, embedded in a
+  before_state: 'A population of target cells expressing a shared surface antigen,
+    embedded in a
 
-    heavily pretreated system where conventional cytotoxic agents have failed due to
+    heavily pretreated system where conventional cytotoxic agents have failed due
+    to
 
     accumulated resistance; endogenous effector cells are present but unable to
 
@@ -119,9 +135,11 @@ operator_card:
     bridge to the target through natural recognition (MHC-restricted or otherwise).
 
     '
-  transformation: 'Introduce a bifunctional molecular construct with two binding arms: one arm binds
+  transformation: 'Introduce a bifunctional molecular construct with two binding arms:
+    one arm binds
 
-    a constitutively expressed receptor on the endogenous effector cell, the other arm
+    a constitutively expressed receptor on the endogenous effector cell, the other
+    arm
 
     binds a surface antigen on the target cell. The construct forms a physical bridge
 
@@ -132,25 +150,30 @@ operator_card:
     bystander into a directed cytotoxic agent against the target.
 
     '
-  invariant_exploited: 'The target antigen is expressed at high density (>90%) on malignant cells but
-    at
+  invariant_exploited: 'The target antigen is expressed at high density (>90%) on
+    malignant cells but at
 
     low or non-lethal density on healthy tissue, creating a therapeutic window. The
 
-    effector cell''s cytotoxic machinery (perforin/granzyme pathway) is invariant to
+    effector cell''s cytotoxic machinery (perforin/granzyme pathway) is invariant
+    to
 
-    the upstream recognition signal — it fires upon receptor engagement regardless of
+    the upstream recognition signal — it fires upon receptor engagement regardless
+    of
 
     whether recognition is MHC-restricted or engager-mediated.
 
     '
-  cost_paid: 'Cytokine release syndrome (4.9% incidence) and neurologic toxicity (9.4%) arise
+  cost_paid: 'Cytokine release syndrome (4.9% incidence) and neurologic toxicity (9.4%)
+    arise
 
     from systemic effector activation; continuous IV infusion is required due to the
 
-    molecule''s short half-life; the survival benefit curve converges with control at
+    molecule''s short half-life; the survival benefit curve converges with control
+    at
 
-    15–18 months, suggesting the effect may not be durable long-term; applicability is
+    15–18 months, suggesting the effect may not be durable long-term; applicability
+    is
 
     restricted to the specific antigen-positive subpopulation.
 
@@ -212,6 +235,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,124 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2ebf7b134906562d62f011cf4e97599dcb3d07c67b06c3c87418b8e6be1efdb9
-one_sentence_insight: Blocking the immune checkpoint CTLA-4 with ipilimumab nearly doubled median survival
-  in advanced melanoma patients compared with vaccine alone.
-the_trick: Instead of trying to stimulate anti-tumor immunity from scratch with a vaccine, ipilimumab
-  removes the CTLA-4 molecular brake that actively suppresses existing T-cell responses against the tumor.
-  This releases a pre-existing but suppressed immune attack, yielding a survival benefit (HR 0.66–0.68)
-  without needing the vaccine component at all.
-counterfactual: Without CTLA-4 blockade, patients whose disease had progressed on standard chemotherapy
-  or interleukin-2 faced a median survival of only 6.4 months with gp100 vaccine alone, and no prior therapy
-  had ever demonstrated a significant overall survival improvement in a phase 3 trial.
+one_sentence_insight: Blocking the immune checkpoint CTLA-4 with ipilimumab nearly
+  doubled median survival in advanced melanoma patients compared with vaccine alone.
+the_trick: Instead of trying to stimulate anti-tumor immunity from scratch with a
+  vaccine, ipilimumab removes the CTLA-4 molecular brake that actively suppresses
+  existing T-cell responses against the tumor. This releases a pre-existing but suppressed
+  immune attack, yielding a survival benefit (HR 0.66–0.68) without needing the vaccine
+  component at all.
+counterfactual: Without CTLA-4 blockade, patients whose disease had progressed on
+  standard chemotherapy or interleukin-2 faced a median survival of only 6.4 months
+  with gp100 vaccine alone, and no prior therapy had ever demonstrated a significant
+  overall survival improvement in a phase 3 trial.
 enabling_conditions:
-- CTLA-4 functions as a down-regulatory checkpoint on T-cell activation, making it a druggable brake
-- Pre-existing anti-tumor T-cell responses are present but suppressed, so releasing the brake is sufficient
-- Ipilimumab is a fully human IgG1 monoclonal antibody with HLA-independent mechanism of action
-- Phase 2 data demonstrated sufficient activity to justify a properly powered phase 3 survival endpoint
+- CTLA-4 functions as a down-regulatory checkpoint on T-cell activation, making it
+  a druggable brake
+- Pre-existing anti-tumor T-cell responses are present but suppressed, so releasing
+  the brake is sufficient
+- Ipilimumab is a fully human IgG1 monoclonal antibody with HLA-independent mechanism
+  of action
+- Phase 2 data demonstrated sufficient activity to justify a properly powered phase
+  3 survival endpoint
 problem_structure:
-  objects: Patients with unresectable stage III/IV melanoma who progressed on prior therapy; CTLA-4 immune
-    checkpoint molecule; T-cell activation pathways; gp100 peptide vaccine (HLA-A*0201-restricted); ipilimumab
-    monoclonal antibody; hazard ratio for death estimated via Cox proportional-hazards model.
-  unknown: Whether CTLA-4 blockade produces a statistically significant improvement in overall survival
-    compared with gp100 vaccine alone, and whether the vaccine component adds incremental benefit.
-  constraints: Patients must be HLA-A*0201-positive (due to gp100 vaccine arm); prior therapy must have
-    failed (dacarbazine, temozolomide, fotemustine, carboplatin, or interleukin-2); intention-to-treat
-    analysis on all 676 randomized patients; double-blind randomized controlled design.
-  objective: Demonstrate a hazard ratio for death significantly below 1.0 (favoring ipilimumab) in overall
-    survival, with durable long-term response tail.
-  regime: Phase 3 randomized controlled trial (N=676) in a population with poor prognosis (>70% M1c visceral
-    metastases, 36% elevated LDH), representing the advanced/refractory disease setting where prior therapies
-    have exhausted benefit.
-  invariants: CTLA-4-mediated T-cell suppression operates independently of HLA type; the immune checkpoint
-    brake is a universal regulatory mechanism across patients regardless of tumor antigen presentation;
-    survival benefit is driven by checkpoint blockade, not vaccine augmentation.
+  objects: Patients with unresectable stage III/IV melanoma who progressed on prior
+    therapy; CTLA-4 immune checkpoint molecule; T-cell activation pathways; gp100
+    peptide vaccine (HLA-A*0201-restricted); ipilimumab monoclonal antibody; hazard
+    ratio for death estimated via Cox proportional-hazards model.
+  unknown: Whether CTLA-4 blockade produces a statistically significant improvement
+    in overall survival compared with gp100 vaccine alone, and whether the vaccine
+    component adds incremental benefit.
+  constraints: Patients must be HLA-A*0201-positive (due to gp100 vaccine arm); prior
+    therapy must have failed (dacarbazine, temozolomide, fotemustine, carboplatin,
+    or interleukin-2); intention-to-treat analysis on all 676 randomized patients;
+    double-blind randomized controlled design.
+  objective: Demonstrate a hazard ratio for death significantly below 1.0 (favoring
+    ipilimumab) in overall survival, with durable long-term response tail.
+  regime: Phase 3 randomized controlled trial (N=676) in a population with poor prognosis
+    (>70% M1c visceral metastases, 36% elevated LDH), representing the advanced/refractory
+    disease setting where prior therapies have exhausted benefit.
+  invariants: CTLA-4-mediated T-cell suppression operates independently of HLA type;
+    the immune checkpoint brake is a universal regulatory mechanism across patients
+    regardless of tumor antigen presentation; survival benefit is driven by checkpoint
+    blockade, not vaccine augmentation.
 failed_attempts:
 - approach: Standard chemotherapy (dacarbazine, temozolomide, fotemustine, carboplatin)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Cytotoxic chemotherapy agents could not overcome the immune checkpoint suppression mechanisms
-    actively down-regulating anti-tumor T-cell responses, and none had demonstrated significant overall
-    survival improvement in a phase 3 randomized controlled trial for metastatic melanoma beyond first-line
-    therapy.
+  why_it_failed: Cytotoxic chemotherapy agents could not overcome the immune checkpoint
+    suppression mechanisms actively down-regulating anti-tumor T-cell responses, and
+    none had demonstrated significant overall survival improvement in a phase 3 randomized
+    controlled trial for metastatic melanoma beyond first-line therapy.
   span: s:005
 - approach: High-dose interleukin-2 immunotherapy
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: High-dose interleukin-2 failed to demonstrate significant overall survival improvement
-    in phase 3 randomized controlled trials, as it attempted to boost immune response without addressing
-    the specific CTLA-4 checkpoint brake that suppresses T-cell activation.
+  why_it_failed: High-dose interleukin-2 failed to demonstrate significant overall
+    survival improvement in phase 3 randomized controlled trials, as it attempted
+    to boost immune response without addressing the specific CTLA-4 checkpoint brake
+    that suppresses T-cell activation.
   span: s:006
 - approach: gp100 peptide vaccine monotherapy
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The gp100 vaccine could prime HLA-A*0201-restricted immune responses but had minimal
-    clinical activity as monotherapy, and in a separate phase 3 trial combined with high-dose interleukin-2
-    showed only a nonsignificant improvement in overall survival compared with interleukin-2 alone.
+  why_it_failed: The gp100 vaccine could prime HLA-A*0201-restricted immune responses
+    but had minimal clinical activity as monotherapy, and in a separate phase 3 trial
+    combined with high-dose interleukin-2 showed only a nonsignificant improvement
+    in overall survival compared with interleukin-2 alone.
   span: s:025
 operator_interface:
   requires:
-  - An active but suppressed effector response already present in the system (the response exists but
-    is held in check by a regulatory brake)
-  - A specific, targetable regulatory molecule whose blockade releases the brake without directly activating
-    the effector
-  - The effector mechanism must be independent of any antigen-presentation or receptor-specific constraints
-    that limit its applicability
+  - An active but suppressed effector response already present in the system (the
+    response exists but is held in check by a regulatory brake)
+  - A specific, targetable regulatory molecule whose blockade releases the brake without
+    directly activating the effector
+  - The effector mechanism must be independent of any antigen-presentation or receptor-specific
+    constraints that limit its applicability
   produces:
-  - Potentiated effector response with durable long-term tail behavior (responses continue improving beyond
-    initial assessment windows)
-  - Survival or outcome benefit quantifiable via hazard-ratio reduction in a proportional-hazards framework
+  - Potentiated effector response with durable long-term tail behavior (responses
+    continue improving beyond initial assessment windows)
+  - Survival or outcome benefit quantifiable via hazard-ratio reduction in a proportional-hazards
+    framework
   conflicts_with:
-  - When no endogenous effector response exists to potentiate (blockade of a brake on an absent signal
-    yields no benefit)
-  - When the regulatory brake is essential for system integrity and its removal causes unacceptable collateral
-    damage (autoimmune or off-target toxicity exceeds therapeutic window)
+  - When no endogenous effector response exists to potentiate (blockade of a brake
+    on an absent signal yields no benefit)
+  - When the regulatory brake is essential for system integrity and its removal causes
+    unacceptable collateral damage (autoimmune or off-target toxicity exceeds therapeutic
+    window)
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively block a specific inhibitory regulatory molecule that suppresses an otherwise
-    active effector pathway, thereby releasing the brake and potentiating the pre-existing effector response
-    without directly activating it.
+  abstract_form: 'Selectively block a specific inhibitory regulatory molecule that
+    suppresses an otherwise active effector pathway, thereby releasing the brake and
+    potentiating the pre-existing effector response without directly activating it.
 
     '
-  before_state: 'An effector pathway exists and is partially active, but its output is actively suppressed
-    by a specific regulatory checkpoint molecule that down-regulates the activation signal, keeping the
-    system below its functional potential.
+  before_state: 'An effector pathway exists and is partially active, but its output
+    is actively suppressed by a specific regulatory checkpoint molecule that down-regulates
+    the activation signal, keeping the system below its functional potential.
 
     '
-  obstacle: 'A regulatory checkpoint mechanism actively suppresses the effector pathway, preventing it
-    from reaching its full response amplitude; prior interventions targeted the effector directly (adding
-    signal) rather than removing the suppression, yielding minimal improvement.
+  obstacle: 'A regulatory checkpoint mechanism actively suppresses the effector pathway,
+    preventing it from reaching its full response amplitude; prior interventions targeted
+    the effector directly (adding signal) rather than removing the suppression, yielding
+    minimal improvement.
 
     '
-  transformation: 'Apply a high-affinity blocker to the specific regulatory checkpoint molecule, competitively
-    or sterically preventing it from engaging its downstream inhibitory targets, thereby disinhibiting
-    the effector pathway and allowing it to operate at its endogenous maximum.
+  transformation: 'Apply a high-affinity blocker to the specific regulatory checkpoint
+    molecule, competitively or sterically preventing it from engaging its downstream
+    inhibitory targets, thereby disinhibiting the effector pathway and allowing it
+    to operate at its endogenous maximum.
 
     '
-  invariant_exploited: 'The effector pathway''s activity is gated by a single dominant regulatory brake;
-    removing that brake reveals the pathway''s latent capacity without requiring any new signal generation,
-    and the brake''s molecular identity is conserved enough for selective blockade.
+  invariant_exploited: 'The effector pathway''s activity is gated by a single dominant
+    regulatory brake; removing that brake reveals the pathway''s latent capacity without
+    requiring any new signal generation, and the brake''s molecular identity is conserved
+    enough for selective blockade.
 
     '
-  cost_paid: 'Removal of the regulatory brake is non-selective with respect to downstream targets, causing
-    collateral overactivation in non-target contexts (systemic toxicity proportional to the breadth of
-    the brake''s normal regulatory scope); the therapeutic window is narrow and dose-limited.
+  cost_paid: 'Removal of the regulatory brake is non-selective with respect to downstream
+    targets, causing collateral overactivation in non-target contexts (systemic toxicity
+    proportional to the breadth of the brake''s normal regulatory scope); the therapeutic
+    window is narrow and dose-limited.
 
     '
   preconditions:
   - A pre-existing effector response must be present but suppressed (not absent)
   - The regulatory brake must be a single, identifiable, druggable molecular entity
-  - The effector mechanism must be independent of antigen-presentation or receptor-specific constraints
-    that would limit generalizability
-  - The system must tolerate transient overactivation of the effector pathway without catastrophic failure
+  - The effector mechanism must be independent of antigen-presentation or receptor-specific
+    constraints that would limit generalizability
+  - The system must tolerate transient overactivation of the effector pathway without
+    catastrophic failure
   failure_modes:
-  - If no endogenous effector response exists, blocking the regulatory brake produces no benefit (releasing
-    a brake on a parked engine)
-  - If the regulatory brake serves essential protective functions beyond the target pathway, its removal
-    causes unacceptable collateral damage exceeding therapeutic benefit
-  - If the effector pathway has redundant or parallel brakes, blocking one may be insufficient (compensatory
-    upregulation of alternative checkpoints)
-  - If the blockade triggers feedback loops that paradoxically strengthen the regulatory suppression,
-    the net effect reverses
+  - If no endogenous effector response exists, blocking the regulatory brake produces
+    no benefit (releasing a brake on a parked engine)
+  - If the regulatory brake serves essential protective functions beyond the target
+    pathway, its removal causes unacceptable collateral damage exceeding therapeutic
+    benefit
+  - If the effector pathway has redundant or parallel brakes, blocking one may be
+    insufficient (compensatory upregulation of alternative checkpoints)
+  - If the blockade triggers feedback loops that paradoxically strengthen the regulatory
+    suppression, the net effect reverses
 sources:
 - id: PMC-3549297
   title: Improved Survival with Ipilimumab in Patients with Metastatic Melanoma
@@ -172,6 +192,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

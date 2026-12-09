@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2314104404
 kind: solved_problem
-title: THE CONSTITUTION AND FUNDAMENTAL PROPERTIES OF SOLIDS AND LIQUIDS. PART I. SOLIDS.
+title: THE CONSTITUTION AND FUNDAMENTAL PROPERTIES OF SOLIDS AND LIQUIDS. PART I.
+  SOLIDS.
 year: 1916
 streams:
 - chemistry
@@ -12,152 +13,173 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: 211e25758bcaac5aeece6e8755c6ad29af96177c80f6d5fe89cd71e362aa14ba
-one_sentence_insight: Every solid and liquid is one giant molecule held together by chemical forces—primary
-  valence where it saturates, residual valence everywhere else—making phase changes chemical reactions.
-the_trick: Use Bragg X-ray diffraction data to show that atoms in crystals bond to far more neighbors
-  than their normal valence allows, proving residual valence is the dominant binding force in condensed
-  matter. Where primary valence can saturate (diamond, zircon), it does; where it cannot (NaCl, calcite),
-  secondary valence takes over entirely, unifying all bonding under one chemical-force continuum.
-counterfactual: Without X-ray diffraction revealing real three-dimensional atomic geometries, chemists
-  would have continued assigning structural formulas to inorganic compounds with no experimental verification
-  and no predictive power. The artificial wall between "chemical affinity" and "forces of cohesion" would
-  have persisted unbroken.
+one_sentence_insight: Every solid and liquid is one giant molecule held together by
+  chemical forces—primary valence where it saturates, residual valence everywhere
+  else—making phase changes chemical reactions.
+the_trick: Use Bragg X-ray diffraction data to show that atoms in crystals bond to
+  far more neighbors than their normal valence allows, proving residual valence is
+  the dominant binding force in condensed matter. Where primary valence can saturate
+  (diamond, zircon), it does; where it cannot (NaCl, calcite), secondary valence takes
+  over entirely, unifying all bonding under one chemical-force continuum.
+counterfactual: Without X-ray diffraction revealing real three-dimensional atomic
+  geometries, chemists would have continued assigning structural formulas to inorganic
+  compounds with no experimental verification and no predictive power. The artificial
+  wall between "chemical affinity" and "forces of cohesion" would have persisted unbroken.
 enabling_conditions:
-- Bragg X-ray diffraction method providing direct 3D atomic positions in crystals (~30 crystal types by
-  1913)
-- Werner's primary vs. residual valence distinction providing conceptual vocabulary for over-coordination
+- Bragg X-ray diffraction method providing direct 3D atomic positions in crystals
+  (~30 crystal types by 1913)
+- Werner's primary vs. residual valence distinction providing conceptual vocabulary
+  for over-coordination
 - Compressibility and latent-heat data enabling quantitative force-range estimation
 - Specific heat measurements confirming equipartition at high temperatures for metals
 problem_structure:
-  objects: Crystal lattices of atoms and ions, characterized by X-ray diffraction; interatomic force laws;
-    thermodynamic observables (compressibility, latent heat of evaporation, specific heat, relaxation
-    times).
-  unknown: The unified binding mechanism that holds all solids and liquids together, and the spatial range
-    and magnitude of interatomic forces.
-  constraints: Primary valence rules (fixed integer coordination) cannot explain observed crystal coordination
-    numbers; forces must be short-range and chemical in nature; equipartition must hold at high temperatures;
-    no subset of atoms can be isolated as "the molecule."
-  objective: Construct a single coherent picture of condensed-matter bonding that explains crystal structures,
-    phase changes, specific heats, and compressibility without separating chemistry from physics.
-  regime: Condensed matter (solids and liquids) at temperatures well above the Debye temperature, where
-    classical equipartition applies; interatomic separations near equilibrium lattice spacings.
-  invariants: Atomic coordination numbers determined by X-ray diffraction; primary valence saturation
-    counts (e.g., carbon always tetravalent in diamond); high-temperature atomic heat approaching 6R ≈
-    5.96 cal/(g·atom).
+  objects: Crystal lattices of atoms and ions, characterized by X-ray diffraction;
+    interatomic force laws; thermodynamic observables (compressibility, latent heat
+    of evaporation, specific heat, relaxation times).
+  unknown: The unified binding mechanism that holds all solids and liquids together,
+    and the spatial range and magnitude of interatomic forces.
+  constraints: Primary valence rules (fixed integer coordination) cannot explain observed
+    crystal coordination numbers; forces must be short-range and chemical in nature;
+    equipartition must hold at high temperatures; no subset of atoms can be isolated
+    as "the molecule."
+  objective: Construct a single coherent picture of condensed-matter bonding that
+    explains crystal structures, phase changes, specific heats, and compressibility
+    without separating chemistry from physics.
+  regime: Condensed matter (solids and liquids) at temperatures well above the Debye
+    temperature, where classical equipartition applies; interatomic separations near
+    equilibrium lattice spacings.
+  invariants: Atomic coordination numbers determined by X-ray diffraction; primary
+    valence saturation counts (e.g., carbon always tetravalent in diamond); high-temperature
+    atomic heat approaching 6R ≈ 5.96 cal/(g·atom).
 failed_attempts:
 - approach: Direct mapping of ordinary valence rules onto crystal structures
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Conventional valence rules (carbon tetravalent, sodium monovalent) cannot account for
-    the actual coordination numbers observed in crystals; NaCl shows each sodium bonded to six chlorines
-    despite being monovalent, a fact no valence-rule mapping can reproduce.
+  why_it_failed: Conventional valence rules (carbon tetravalent, sodium monovalent)
+    cannot account for the actual coordination numbers observed in crystals; NaCl
+    shows each sodium bonded to six chlorines despite being monovalent, a fact no
+    valence-rule mapping can reproduce.
   span: s:007
-- approach: Artificial separation of intermolecular forces (cohesion, surface tension) from intramolecular
-    chemical affinity (Thomson's framework)
+- approach: Artificial separation of intermolecular forces (cohesion, surface tension)
+    from intramolecular chemical affinity (Thomson's framework)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Thomson's framework treated cohesion and chemical affinity as fundamentally different
-    forces, reinforcing an artificial divide that prevented any unified explanation of bonding across
-    all states of matter; no experimental evidence supported the distinction.
+  why_it_failed: Thomson's framework treated cohesion and chemical affinity as fundamentally
+    different forces, reinforcing an artificial divide that prevented any unified
+    explanation of bonding across all states of matter; no experimental evidence supported
+    the distinction.
   span: s:016
 - approach: Werner's primary vs. residual valence without structural grounding
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Werner's distinction between primary and residual valence hinted at a deeper bonding
-    order but lacked access to actual three-dimensional atomic positions in crystals, so it could not
-    be tested or developed into a predictive structural theory.
+  why_it_failed: Werner's distinction between primary and residual valence hinted
+    at a deeper bonding order but lacked access to actual three-dimensional atomic
+    positions in crystals, so it could not be tested or developed into a predictive
+    structural theory.
   span: s:013
-- approach: Lewis's tautomerism invoked to explain fluidity and reactivity of inorganic substances
+- approach: Lewis's tautomerism invoked to explain fluidity and reactivity of inorganic
+    substances
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Lewis invoked tautomerism to explain the fluidity and reactivity of inorganic substances
-    but could not ground the concept in actual atomic arrangement, leaving it as an untestable analogy
-    rather than a structural mechanism.
+  why_it_failed: Lewis invoked tautomerism to explain the fluidity and reactivity
+    of inorganic substances but could not ground the concept in actual atomic arrangement,
+    leaving it as an untestable analogy rather than a structural mechanism.
   span: s:017
-- approach: Unverified structural formulas for complex inorganic compounds (sulfuric acid, alum)
+- approach: Unverified structural formulas for complex inorganic compounds (sulfuric
+    acid, alum)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Structural formulas written for complex inorganic compounds had no experimental verification
-    and served no useful predictive purpose; they implied sharp distinctions between oxide and halide
-    combinations that did not exist in practice.
+  why_it_failed: Structural formulas written for complex inorganic compounds had no
+    experimental verification and served no useful predictive purpose; they implied
+    sharp distinctions between oxide and halide combinations that did not exist in
+    practice.
   span: s:011
 operator_interface:
   requires:
-  - Experimental probe yielding discrete atomic-position data in a condensed-matter system (e.g., diffraction
-    patterns)
-  - A pre-existing classification scheme for pairwise interactions (valence, charge, or bonding type)
-    that is known to be incomplete
-  - Bulk thermodynamic observables (compressibility, latent heat, specific heat) for force-range calibration
+  - Experimental probe yielding discrete atomic-position data in a condensed-matter
+    system (e.g., diffraction patterns)
+  - A pre-existing classification scheme for pairwise interactions (valence, charge,
+    or bonding type) that is known to be incomplete
+  - Bulk thermodynamic observables (compressibility, latent heat, specific heat) for
+    force-range calibration
   produces:
-  - A unified bonding model in which all condensed-matter cohesion is attributed to a single continuum
-    of interaction types (no qualitative distinction between force classes)
-  - Quantitative short-range force envelope (maximum-force distance, negligible-force cutoff) calibrated
-    from thermodynamic data
-  - A single-molecule representation of the entire condensed phase, eliminating the molecule-vs-lattice
-    distinction
+  - A unified bonding model in which all condensed-matter cohesion is attributed to
+    a single continuum of interaction types (no qualitative distinction between force
+    classes)
+  - Quantitative short-range force envelope (maximum-force distance, negligible-force
+    cutoff) calibrated from thermodynamic data
+  - A single-molecule representation of the entire condensed phase, eliminating the
+    molecule-vs-lattice distinction
   conflicts_with:
-  - Systems where quantum exchange effects dominate bonding and cannot be captured by classical electrostatic
-    residual forces
-  - Low-temperature regimes where specific heat deviates from classical equipartition (quantum contributions
-    unaccounted for)
-  - Systems where long-range forces (e.g., Coulomb without screening) extend beyond the short-range cutoff
-    assumed by the force envelope
+  - Systems where quantum exchange effects dominate bonding and cannot be captured
+    by classical electrostatic residual forces
+  - Low-temperature regimes where specific heat deviates from classical equipartition
+    (quantum contributions unaccounted for)
+  - Systems where long-range forces (e.g., Coulomb without screening) extend beyond
+    the short-range cutoff assumed by the force envelope
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a fragmented taxonomy of qualitatively distinct interaction types with a single
-    continuous interaction model, then calibrate the interaction envelope from bulk thermodynamic observables,
-    thereby reducing a multi-regime problem to one solvable under a unified force law.
+  abstract_form: 'Replace a fragmented taxonomy of qualitatively distinct interaction
+    types with a single continuous interaction model, then calibrate the interaction
+    envelope from bulk thermodynamic observables, thereby reducing a multi-regime
+    problem to one solvable under a unified force law.
 
     '
-  before_state: 'A condensed-matter system whose constituents are known to interact, but where the interactions
-    are classified into multiple disjoint categories (e.g., strong short-range bonds vs. weak long-range
-    cohesion) with no principled criterion for the boundary, and where structural formulas are untested
-    hypotheses disconnected from measured atomic geometry.
+  before_state: 'A condensed-matter system whose constituents are known to interact,
+    but where the interactions are classified into multiple disjoint categories (e.g.,
+    strong short-range bonds vs. weak long-range cohesion) with no principled criterion
+    for the boundary, and where structural formulas are untested hypotheses disconnected
+    from measured atomic geometry.
 
     '
-  obstacle: 'The artificial partition between interaction classes prevents a single mathematical model
-    from describing the full system; each class requires its own force law, and no experimental data existed
-    to determine which class dominates at each length scale, leaving structural predictions unverifiable.
+  obstacle: 'The artificial partition between interaction classes prevents a single
+    mathematical model from describing the full system; each class requires its own
+    force law, and no experimental data existed to determine which class dominates
+    at each length scale, leaving structural predictions unverifiable.
 
     '
-  transformation: '(1) Acquire discrete atomic-position data via a diffraction probe. (2) Observe that
-    actual coordination numbers systematically exceed the predictions of the strongest interaction class
-    alone. (3) Declare that all interactions belong to one continuum, with the strongest class saturating
-    where possible and the weaker class filling all remaining bonds. (4) Calibrate the interaction envelope
-    (maximum-force distance, negligible-force cutoff) by comparing two independent bulk thermodynamic
-    observables (compressibility and latent heat). (5) Verify the unified model against specific-heat
-    data at high temperature.
+  transformation: '(1) Acquire discrete atomic-position data via a diffraction probe.
+    (2) Observe that actual coordination numbers systematically exceed the predictions
+    of the strongest interaction class alone. (3) Declare that all interactions belong
+    to one continuum, with the strongest class saturating where possible and the weaker
+    class filling all remaining bonds. (4) Calibrate the interaction envelope (maximum-force
+    distance, negligible-force cutoff) by comparing two independent bulk thermodynamic
+    observables (compressibility and latent heat). (5) Verify the unified model against
+    specific-heat data at high temperature.
 
     '
-  invariant_exploited: 'The short-range nature of interatomic forces: attractive force peaks at 10–30%
-    beyond equilibrium spacing and vanishes at a fixed multiple of the equilibrium distance, a range that
-    is approximately constant across different materials—allowing a single force envelope to be calibrated
-    once and applied broadly.
+  invariant_exploited: 'The short-range nature of interatomic forces: attractive force
+    peaks at 10–30% beyond equilibrium spacing and vanishes at a fixed multiple of
+    the equilibrium distance, a range that is approximately constant across different
+    materials—allowing a single force envelope to be calibrated once and applied broadly.
 
     '
-  cost_paid: 'Quantum-mechanical bonding effects (exchange, zero-point energy) are subsumed into an effective
-    classical electrostatic residual force, losing quantitative accuracy for bond energies (e.g., H₂ formation
-    enthalpy off by ~25%) and failing entirely at low temperatures where specific heat deviates from equipartition.
+  cost_paid: 'Quantum-mechanical bonding effects (exchange, zero-point energy) are
+    subsumed into an effective classical electrostatic residual force, losing quantitative
+    accuracy for bond energies (e.g., H₂ formation enthalpy off by ~25%) and failing
+    entirely at low temperatures where specific heat deviates from equipartition.
 
     '
   preconditions:
-  - A diffraction or equivalent probe that resolves atomic positions in the condensed phase
-  - At least two independent bulk thermodynamic observables sensitive to the interatomic force law (e.g.,
-    compressibility and latent heat of vaporization)
-  - Temperature regime high enough that classical equipartition of vibrational energy holds (T >> Debye
-    temperature)
+  - A diffraction or equivalent probe that resolves atomic positions in the condensed
+    phase
+  - At least two independent bulk thermodynamic observables sensitive to the interatomic
+    force law (e.g., compressibility and latent heat of vaporization)
+  - Temperature regime high enough that classical equipartition of vibrational energy
+    holds (T >> Debye temperature)
   failure_modes:
-  - Quantum exchange effects dominate bonding (low-Z elements, metallic bonds) and cannot be represented
-    as residual electrostatic forces
-  - Low-temperature specific heat deviates from classical equipartition, invalidating the thermodynamic
-    calibration of the force envelope
-  - Systems with genuinely long-range interactions (unscreened Coulomb, dipolar) violate the short-range
-    cutoff assumption
-  - Materials with multiple competing structural phases where the single-molecule assumption obscures
-    phase-boundary thermodynamics
+  - Quantum exchange effects dominate bonding (low-Z elements, metallic bonds) and
+    cannot be represented as residual electrostatic forces
+  - Low-temperature specific heat deviates from classical equipartition, invalidating
+    the thermodynamic calibration of the force envelope
+  - Systems with genuinely long-range interactions (unscreened Coulomb, dipolar) violate
+    the short-range cutoff assumption
+  - Materials with multiple competing structural phases where the single-molecule
+    assumption obscures phase-boundary thermodynamics
 sources:
 - id: W2314104404
-  title: THE CONSTITUTION AND FUNDAMENTAL PROPERTIES OF SOLIDS AND LIQUIDS. PART I. SOLIDS.
+  title: THE CONSTITUTION AND FUNDAMENTAL PROPERTIES OF SOLIDS AND LIQUIDS. PART I.
+    SOLIDS.
   url: https://doi.org/10.1021/ja02268a002
 solves:
 - P-the-constitution-and-fundamental-properties-of-solids-an
@@ -201,6 +223,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

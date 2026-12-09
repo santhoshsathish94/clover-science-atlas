@@ -12,128 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: e2fb5f470595051c4a09ffce7d98ab2911e758b2a79b04e5219150a2bd3ecf85
-one_sentence_insight: Star-group averaging integrates the star-exponential of first-class constraints
-  over the gauge group to produce a constraint-annihilating Wigner distribution entirely on phase space.
-the_trick: Replace the ordinary exponential of each constraint with its star-exponential (built from the
-  Moyal star-product) and integrate over the gauge group with an invariant measure, yielding a Dirac star-delta
-  that enforces the constraints directly inside the star-product algebra. This transplants the group-averaging
-  projector from Hilbert-space operator language into the phase-space Wigner-distribution framework without
-  ever leaving deformation quantization.
-counterfactual: Without star-group averaging, the kinematic Wigner distribution carries no gauge-invariance
-  information, forcing one back into the Hilbert-space operator framework where zero generally lies outside
-  the discrete spectrum of constraint operators, making constraint solution technically intractable.
+one_sentence_insight: Star-group averaging integrates the star-exponential of first-class
+  constraints over the gauge group to produce a constraint-annihilating Wigner distribution
+  entirely on phase space.
+the_trick: Replace the ordinary exponential of each constraint with its star-exponential
+  (built from the Moyal star-product) and integrate over the gauge group with an invariant
+  measure, yielding a Dirac star-delta that enforces the constraints directly inside
+  the star-product algebra. This transplants the group-averaging projector from Hilbert-space
+  operator language into the phase-space Wigner-distribution framework without ever
+  leaving deformation quantization.
+counterfactual: Without star-group averaging, the kinematic Wigner distribution carries
+  no gauge-invariance information, forcing one back into the Hilbert-space operator
+  framework where zero generally lies outside the discrete spectrum of constraint
+  operators, making constraint solution technically intractable.
 enabling_conditions:
-- Existence of a well-defined kinematic Wigner distribution via the Weyl inversion formula on a nuclear
-  domain
-- Constraints are first-class and generate a gauge group G admitting an invariant measure dμ(t)
-- Moyal star-product is available on the phase space, enabling the star-exponential construction
-- For the simplification exp_star = exp, constraints must be at most linear in canonical variables so
-  Moyal corrections vanish
+- Existence of a well-defined kinematic Wigner distribution via the Weyl inversion
+  formula on a nuclear domain
+- Constraints are first-class and generate a gauge group G admitting an invariant
+  measure dμ(t)
+- Moyal star-product is available on the phase space, enabling the star-exponential
+  construction
+- For the simplification exp_star = exp, constraints must be at most linear in canonical
+  variables so Moyal corrections vanish
 problem_structure:
-  objects: Kinematic Wigner distributions ρ(φ,φ') on phase space, first-class constraint functions C_I,
-    star-exponential exp_⋆(it^I C_I), gauge group G with invariant measure dμ(t), and the Moyal star-product
-    algebra on phase-space functions.
-  unknown: The physical Wigner distribution ρ_phys that annihilates all first-class constraints and whose
-    phase-space integral yields the physical inner product.
-  constraints: First-class constraints C_I = 0 must be exactly satisfied; the physical inner product must
-    be positive-semidefinite; the construction must respect gauge invariance without fixing a gauge; the
-    result must reduce to known Dirac quantization outcomes.
-  objective: Construct a gauge-invariant phase-space density (physical Wigner distribution) by projecting
-    the kinematic one through star-group averaging so that constraints are automatically enforced via
-    generalized functions.
-  regime: Finite-dimensional constrained Hamiltonian systems with Abelian or mildly non-Abelian first-class
-    constraint algebras; validated on 2D and 3D parametrized particle models.
-  invariants: The constraint surface C_I = 0 in phase space; gauge-orbit structure under G; the kinematic
-    Wigner distribution before projection; the physical inner product obtained by integrating ρ_phys over
-    all phase space.
+  objects: Kinematic Wigner distributions ρ(φ,φ') on phase space, first-class constraint
+    functions C_I, star-exponential exp_⋆(it^I C_I), gauge group G with invariant
+    measure dμ(t), and the Moyal star-product algebra on phase-space functions.
+  unknown: The physical Wigner distribution ρ_phys that annihilates all first-class
+    constraints and whose phase-space integral yields the physical inner product.
+  constraints: First-class constraints C_I = 0 must be exactly satisfied; the physical
+    inner product must be positive-semidefinite; the construction must respect gauge
+    invariance without fixing a gauge; the result must reduce to known Dirac quantization
+    outcomes.
+  objective: Construct a gauge-invariant phase-space density (physical Wigner distribution)
+    by projecting the kinematic one through star-group averaging so that constraints
+    are automatically enforced via generalized functions.
+  regime: Finite-dimensional constrained Hamiltonian systems with Abelian or mildly
+    non-Abelian first-class constraint algebras; validated on 2D and 3D parametrized
+    particle models.
+  invariants: The constraint surface C_I = 0 in phase space; gauge-orbit structure
+    under G; the kinematic Wigner distribution before projection; the physical inner
+    product obtained by integrating ρ_phys over all phase space.
 failed_attempts:
 - approach: Standard Dirac quantization program (Hilbert-space kernel construction)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Constructing a Hilbert space with a suitable measure on which physically meaningful operators
-    are well-defined is non-trivial, and even after establishing such a space, solving the constraints
-    to isolate physical states remains difficult because zero typically does not belong to the discrete
-    spectrum of the constraint operators.
+  why_it_failed: Constructing a Hilbert space with a suitable measure on which physically
+    meaningful operators are well-defined is non-trivial, and even after establishing
+    such a space, solving the constraints to isolate physical states remains difficult
+    because zero typically does not belong to the discrete spectrum of the constraint
+    operators.
   span: s:006
 - approach: Refined Algebraic Quantization (RAQ) — Hilbert-space rigging map
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: RAQ handles the spectral problem via a rigging map η from kinematic to physical dual
-    space, but the entire machinery lives in Hilbert space; no one had shown how to implement the group-averaging
-    constraint solution directly at the level of the Wigner distribution and star-product algebra, leaving
-    the phase-space formulation of deformation quantization without a constraint-solving mechanism.
+  why_it_failed: RAQ handles the spectral problem via a rigging map η from kinematic
+    to physical dual space, but the entire machinery lives in Hilbert space; no one
+    had shown how to implement the group-averaging constraint solution directly at
+    the level of the Wigner distribution and star-product algebra, leaving the phase-space
+    formulation of deformation quantization without a constraint-solving mechanism.
   span: s:017
 operator_interface:
   requires:
-  - A kinematic (unconstrained) representation of the system with a well-defined bilinear pairing on a
-    dense domain
-  - A set of first-class constraints generating a gauge group G with an invariant measure dμ(t)
-  - A non-commutative associative product (star-product) deforming the classical algebra on phase space
-  - Constraints whose star-exponential is at least formally definable within the deformed algebra
+  - A kinematic (unconstrained) representation of the system with a well-defined bilinear
+    pairing on a dense domain
+  - A set of first-class constraints generating a gauge group G with an invariant
+    measure dμ(t)
+  - A non-commutative associative product (star-product) deforming the classical algebra
+    on phase space
+  - Constraints whose star-exponential is at least formally definable within the deformed
+    algebra
   produces:
-  - A constraint-annihilated (gauge-invariant) bilinear object on phase space obtained by integrating
-    the star-exponential of constraints against the kinematic object over G
-  - A positive-semidefinite inner product extracted by integrating the projected object over the full
-    phase space
+  - A constraint-annihilated (gauge-invariant) bilinear object on phase space obtained
+    by integrating the star-exponential of constraints against the kinematic object
+    over G
+  - A positive-semidefinite inner product extracted by integrating the projected object
+    over the full phase space
   conflicts_with:
-  - Non-compact gauge groups where the invariant measure dμ(t) does not yield a convergent integral
-  - Constraint algebras with non-vanishing structure constants where the star-exponential does not factorize
-    into a simple group integral
-  - Systems where the star-product deformation parameter introduces anomalies that break the classical
-    constraint algebra at the quantum level
+  - Non-compact gauge groups where the invariant measure dμ(t) does not yield a convergent
+    integral
+  - Constraint algebras with non-vanishing structure constants where the star-exponential
+    does not factorize into a simple group integral
+  - Systems where the star-product deformation parameter introduces anomalies that
+    break the classical constraint algebra at the quantum level
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Project a kinematic bilinear object onto a constraint-satisfying subspace by integrating
-    a deformed exponential of constraint generators over a symmetry group with an invariant measure, producing
-    a distributional delta that annihilates all gauge-redundant degrees of freedom within the deformed
-    algebra.
+  abstract_form: 'Project a kinematic bilinear object onto a constraint-satisfying
+    subspace by integrating a deformed exponential of constraint generators over a
+    symmetry group with an invariant measure, producing a distributional delta that
+    annihilates all gauge-redundant degrees of freedom within the deformed algebra.
 
     '
-  before_state: 'A bilinear kinematic object defined on an unconstrained space, carrying gauge-redundant
-    information; the constraint generators have zero outside their discrete spectrum, so no honest eigenstate
-    solution exists within the original space.
+  before_state: 'A bilinear kinematic object defined on an unconstrained space, carrying
+    gauge-redundant information; the constraint generators have zero outside their
+    discrete spectrum, so no honest eigenstate solution exists within the original
+    space.
 
     '
-  obstacle: 'The constraint-solution operator (zero-eigenvalue projector) cannot be constructed as a bounded
-    or even discrete-spectrum operator in the original representation; the kernel must be accessed distributionally,
-    and the algebraic framework (non-commutative product) must be used to encode the projection rather
-    than a Hilbert-space inner product.
+  obstacle: 'The constraint-solution operator (zero-eigenvalue projector) cannot be
+    constructed as a bounded or even discrete-spectrum operator in the original representation;
+    the kernel must be accessed distributionally, and the algebraic framework (non-commutative
+    product) must be used to encode the projection rather than a Hilbert-space inner
+    product.
 
     '
-  transformation: 'Replace ordinary group averaging ∫_G exp(i t^I C_I) dμ(t) with star-group averaging
-    ∫_G exp_⋆(i t^I C_I) dμ(t), where exp_⋆ is the exponential in the deformed (star) product algebra;
-    convolve (star-multiply) the kinematic bilinear object with this star-group-averaged distribution
-    to obtain a constraint-annihilated output.
+  transformation: 'Replace ordinary group averaging ∫_G exp(i t^I C_I) dμ(t) with
+    star-group averaging ∫_G exp_⋆(i t^I C_I) dμ(t), where exp_⋆ is the exponential
+    in the deformed (star) product algebra; convolve (star-multiply) the kinematic
+    bilinear object with this star-group-averaged distribution to obtain a constraint-annihilated
+    output.
 
     '
-  invariant_exploited: 'The invariance of the Haar (invariant) measure on the gauge group G under group
-    translation, combined with the algebraic identity that the group integral of the (star-)exponential
-    of a generator yields a distributional delta supported on the constraint surface—orthogonalizing away
-    all gauge-orbit directions.
+  invariant_exploited: 'The invariance of the Haar (invariant) measure on the gauge
+    group G under group translation, combined with the algebraic identity that the
+    group integral of the (star-)exponential of a generator yields a distributional
+    delta supported on the constraint surface—orthogonalizing away all gauge-orbit
+    directions.
 
     '
-  cost_paid: 'The group integral over G must converge with respect to the chosen measure; for nonlinear
-    constraints the star-exponential generates an infinite series of Moyal correction terms that must
-    be resummed or truncated; the output is distributional (generalized-function valued) rather than a
-    smooth function, requiring careful regularization for downstream evaluation.
+  cost_paid: 'The group integral over G must converge with respect to the chosen measure;
+    for nonlinear constraints the star-exponential generates an infinite series of
+    Moyal correction terms that must be resummed or truncated; the output is distributional
+    (generalized-function valued) rather than a smooth function, requiring careful
+    regularization for downstream evaluation.
 
     '
   preconditions:
-  - The constraint generators form a closed algebra (first-class) under the relevant product (ordinary
-    or star-commutator)
-  - The gauge group G admits an invariant measure dμ(t) for which the group-averaging integral is at least
-    formally well-defined
-  - A consistent star-product deformation exists on the full phase-space algebra, deforming the classical
-    Poisson structure without anomaly
+  - The constraint generators form a closed algebra (first-class) under the relevant
+    product (ordinary or star-commutator)
+  - The gauge group G admits an invariant measure dμ(t) for which the group-averaging
+    integral is at least formally well-defined
+  - A consistent star-product deformation exists on the full phase-space algebra,
+    deforming the classical Poisson structure without anomaly
   failure_modes:
-  - For constraints nonlinear in canonical variables, the star-exponential does not reduce to the ordinary
-    exponential and Moyal corrections introduce obstructions that may prevent constraint annihilation
-  - For non-Abelian constraint algebras with non-trivial structure constants, the star-group-averaging
-    integral may fail to produce a clean delta-distribution due to ordering ambiguities in the star-exponential
-  - If the gauge group is non-compact and the invariant measure is not normalizable, the group-averaging
-    integral diverges and no well-defined projected object is produced
-  - Quantum anomalies (deformation-order obstructions to closing the constraint algebra under the star-commutator)
-    break the invariance that the group-averaging projection relies upon
+  - For constraints nonlinear in canonical variables, the star-exponential does not
+    reduce to the ordinary exponential and Moyal corrections introduce obstructions
+    that may prevent constraint annihilation
+  - For non-Abelian constraint algebras with non-trivial structure constants, the
+    star-group-averaging integral may fail to produce a clean delta-distribution due
+    to ordering ambiguities in the star-exponential
+  - If the gauge group is non-compact and the invariant measure is not normalizable,
+    the group-averaging integral diverges and no well-defined projected object is
+    produced
+  - Quantum anomalies (deformation-order obstructions to closing the constraint algebra
+    under the star-commutator) break the invariance that the group-averaging projection
+    relies upon
 sources:
 - id: ARXIV-1911.00945
   title: 'Deformation quantization of constrained systems: a group averaging approach'
@@ -178,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

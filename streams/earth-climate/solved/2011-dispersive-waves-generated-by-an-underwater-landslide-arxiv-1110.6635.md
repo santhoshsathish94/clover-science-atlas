@@ -12,163 +12,187 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 2e77b7d07c2dde4ac45047faa1d6eedda0109e937d429a217579cdb13af3c177
-one_sentence_insight: Projecting gravity, buoyancy, friction, and drag onto a local curvilinear frame
-  with a curvature-dependent centrifugal term reduces underwater landslide motion to a single ODE coupled
-  to a dispersive wave system.
-the_trick: The authors introduce a curvature-dependent integral term I₃(t) = ∫ ζ(x,t) κ(x) dx into the
-  normal force balance, capturing centrifugal effects when the slide traverses bumps or slope changes
-  on a non-flat bottom. This term, entirely absent from prior models that assumed uniform slopes, is combined
-  with an arc-length parametrization so all forces project cleanly onto the local tangent-normal frame,
-  yielding a closed second-order ODE for the slide barycenter that couples to a conservative modified
+one_sentence_insight: Projecting gravity, buoyancy, friction, and drag onto a local
+  curvilinear frame with a curvature-dependent centrifugal term reduces underwater
+  landslide motion to a single ODE coupled to a dispersive wave system.
+the_trick: The authors introduce a curvature-dependent integral term I₃(t) = ∫ ζ(x,t)
+  κ(x) dx into the normal force balance, capturing centrifugal effects when the slide
+  traverses bumps or slope changes on a non-flat bottom. This term, entirely absent
+  from prior models that assumed uniform slopes, is combined with an arc-length parametrization
+  so all forces project cleanly onto the local tangent-normal frame, yielding a closed
+  second-order ODE for the slide barycenter that couples to a conservative modified
   Peregrine wave system.
-counterfactual: Without the curvature term, the normal force on a landslide sliding over a bump would
-  be underestimated, leading to incorrect friction dissipation and wrong wave amplitude predictions wherever
-  the bathymetry is non-uniform. The slide trajectory and resulting wave field would both be systematically
-  biased in any region of varying bottom slope.
+counterfactual: Without the curvature term, the normal force on a landslide sliding
+  over a bump would be underestimated, leading to incorrect friction dissipation and
+  wrong wave amplitude predictions wherever the bathymetry is non-uniform. The slide
+  trajectory and resulting wave field would both be systematically biased in any region
+  of varying bottom slope.
 enabling_conditions:
-- Bathymetry d₀(x) must be at least C² so curvature κ(x) is well-defined everywhere along the slide path.
-- The landslide shape is prescribed (cosine bump of fixed amplitude and length), reducing its degrees
-  of freedom to a single barycenter coordinate x_c(t).
-- The water-wave model must be in conservative form so dispersive terms vanish naturally as water depth
-  H → 0 near the shore, enabling run-up simulation.
-- The weakly nonlinear, weakly dispersive regime holds, validating the modified Peregrine approximation.
+- Bathymetry d₀(x) must be at least C² so curvature κ(x) is well-defined everywhere
+  along the slide path.
+- The landslide shape is prescribed (cosine bump of fixed amplitude and length), reducing
+  its degrees of freedom to a single barycenter coordinate x_c(t).
+- The water-wave model must be in conservative form so dispersive terms vanish naturally
+  as water depth H → 0 near the shore, enabling run-up simulation.
+- The weakly nonlinear, weakly dispersive regime holds, validating the modified Peregrine
+  approximation.
 problem_structure:
-  objects: A quasi-deformable rigid landslide body (cosine-shaped bump of amplitude A, length ℓ) sliding
-    along a C² curved bathymetry d₀(x), coupled to a free-surface water-wave field described by conservative
-    variables (H, Q) in a modified Peregrine dispersive system.
-  unknown: The time-dependent barycenter position x_c(t) of the landslide (equivalently arc-length s(t)),
-    and the resulting free-surface elevation ζ(x,t) of the generated water waves including shoreline run-up.
-  constraints: The slide trajectory must satisfy Newton's second law projected onto a local curvilinear
-    (τ, n) frame with gravity-buoyancy, basal friction, water drag, added mass, and centrifugal corrections.
-    The water-wave system must remain in conservative form with a time-dependent bottom boundary z = -d₀(x)
-    + ζ₀(x - x_c(t)).
-  objective: 'Solve the coupled landslide-wave system end-to-end: compute slide trajectory, velocity,
-    acceleration, local Froude number, synthetic wave-gauge records, and shoreline run-up on sloping beaches.'
-  regime: One-dimensional, weakly nonlinear and weakly dispersive surface water waves over non-uniform
-    bathymetry with a submerged sliding mass; subcritical Froude number regime.
-  invariants: The conservative form of the m-Peregrine system preserves mass and momentum flux; dispersive
-    terms vanish identically as H → 0 (dry-state compatibility). The slide cross-sectional area S = ½ℓA
-    is constant (rigid-body assumption).
+  objects: A quasi-deformable rigid landslide body (cosine-shaped bump of amplitude
+    A, length ℓ) sliding along a C² curved bathymetry d₀(x), coupled to a free-surface
+    water-wave field described by conservative variables (H, Q) in a modified Peregrine
+    dispersive system.
+  unknown: The time-dependent barycenter position x_c(t) of the landslide (equivalently
+    arc-length s(t)), and the resulting free-surface elevation ζ(x,t) of the generated
+    water waves including shoreline run-up.
+  constraints: The slide trajectory must satisfy Newton's second law projected onto
+    a local curvilinear (τ, n) frame with gravity-buoyancy, basal friction, water
+    drag, added mass, and centrifugal corrections. The water-wave system must remain
+    in conservative form with a time-dependent bottom boundary z = -d₀(x) + ζ₀(x -
+    x_c(t)).
+  objective: 'Solve the coupled landslide-wave system end-to-end: compute slide trajectory,
+    velocity, acceleration, local Froude number, synthetic wave-gauge records, and
+    shoreline run-up on sloping beaches.'
+  regime: One-dimensional, weakly nonlinear and weakly dispersive surface water waves
+    over non-uniform bathymetry with a submerged sliding mass; subcritical Froude
+    number regime.
+  invariants: The conservative form of the m-Peregrine system preserves mass and momentum
+    flux; dispersive terms vanish identically as H → 0 (dry-state compatibility).
+    The slide cross-sectional area S = ½ℓA is constant (rigid-body assumption).
 failed_attempts:
-- approach: 'Prescribed shape and trajectory (category 1): landslide motion specified a priori without
-    solving for forces.'
+- approach: 'Prescribed shape and trajectory (category 1): landslide motion specified
+    a priori without solving for forces.'
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Assuming a known trajectory bypasses the physics of force balance entirely, making it
-    impossible to predict how bottom curvature, friction, or drag actually influence slide motion or wave
-    generation.
+  why_it_failed: Assuming a known trajectory bypasses the physics of force balance
+    entirely, making it impossible to predict how bottom curvature, friction, or drag
+    actually influence slide motion or wave generation.
   span: s:007
-- approach: Translational motion along a flat slope with forces projected onto the horizontal (category
-    2).
+- approach: Translational motion along a flat slope with forces projected onto the
+    horizontal (category 2).
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Projecting forces onto a flat horizontal ignores bottom curvature, so the normal force
-    is computed without centrifugal corrections and friction is mis-estimated wherever the bottom slope
-    changes, producing wrong slide dynamics and wave amplitudes on non-uniform bathymetry.
+  why_it_failed: Projecting forces onto a flat horizontal ignores bottom curvature,
+    so the normal force is computed without centrifugal corrections and friction is
+    mis-estimated wherever the bottom slope changes, producing wrong slide dynamics
+    and wave amplitudes on non-uniform bathymetry.
   span: s:012
 - approach: Two-layer Savage-Hutter-type depth-averaged models (category 3).
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These models are too complex for the precision of available field data, introducing many
-    free parameters and layers that cannot be constrained by observations, making them impractical for
-    the target accuracy.
+  why_it_failed: These models are too complex for the precision of available field
+    data, introducing many free parameters and layers that cannot be constrained by
+    observations, making them impractical for the target accuracy.
   span: s:007
 - approach: Classical Peregrine system with stationary bottom z = -d(x).
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The classical Peregrine system assumes a fixed bottom boundary, so it cannot directly
-    accommodate a moving landslide without modification; a conservative form allowing a time-dependent
-    bottom was needed to capture run-up correctly.
+  why_it_failed: The classical Peregrine system assumes a fixed bottom boundary, so
+    it cannot directly accommodate a moving landslide without modification; a conservative
+    form allowing a time-dependent bottom was needed to capture run-up correctly.
   span: s:009
 operator_interface:
   requires:
   - A curved (non-planar) boundary geometry described by a C^2 profile function
-  - A rigid or quasi-rigid body whose configuration is determined by a single generalized coordinate (barycenter
-    position)
-  - A conservative-form PDE system governing the surrounding medium, capable of accepting a time-dependent
-    boundary
-  - Force decomposition into tangential and normal components relative to the local boundary geometry
+  - A rigid or quasi-rigid body whose configuration is determined by a single generalized
+    coordinate (barycenter position)
+  - A conservative-form PDE system governing the surrounding medium, capable of accepting
+    a time-dependent boundary
+  - Force decomposition into tangential and normal components relative to the local
+    boundary geometry
   produces:
-  - A closed second-order ODE for the body's generalized coordinate, with all forces (including curvature-dependent
-    centrifugal corrections) projected onto the local curvilinear frame
-  - A time-dependent boundary condition for the surrounding PDE, enabling fully coupled body-medium simulation
-  - Correct dissipation accounting via curvature-corrected normal force, even on non-uniform geometry
+  - A closed second-order ODE for the body's generalized coordinate, with all forces
+    (including curvature-dependent centrifugal corrections) projected onto the local
+    curvilinear frame
+  - A time-dependent boundary condition for the surrounding PDE, enabling fully coupled
+    body-medium simulation
+  - Correct dissipation accounting via curvature-corrected normal force, even on non-uniform
+    geometry
   conflicts_with:
-  - Systems requiring full 3D body deformation or fragmentation (rigid-body assumption breaks)
-  - Media governed by strongly nonlinear or strongly dispersive dynamics outside the weakly-nonlinear
-    weakly-dispersive regime
-  - Geometries with discontinuous curvature (C^2 smoothness of boundary profile is violated)
+  - Systems requiring full 3D body deformation or fragmentation (rigid-body assumption
+    breaks)
+  - Media governed by strongly nonlinear or strongly dispersive dynamics outside the
+    weakly-nonlinear weakly-dispersive regime
+  - Geometries with discontinuous curvature (C^2 smoothness of boundary profile is
+    violated)
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'Project a multi-force rigid-body problem from Cartesian coordinates onto a local curvilinear
-    frame defined by a curved boundary, reducing the body''s motion to a single scalar ODE whose coefficients
-    encode geometry-dependent force integrals (including a curvature-corrected normal force), then couple
-    that ODE to a conservative PDE system via a time-dependent boundary condition.
+  abstract_form: 'Project a multi-force rigid-body problem from Cartesian coordinates
+    onto a local curvilinear frame defined by a curved boundary, reducing the body''s
+    motion to a single scalar ODE whose coefficients encode geometry-dependent force
+    integrals (including a curvature-corrected normal force), then couple that ODE
+    to a conservative PDE system via a time-dependent boundary condition.
 
     '
-  before_state: 'A rigid body rests on or slides along a curved (non-planar) boundary surface. Forces
-    (gravity, buoyancy, friction, drag) act in Cartesian coordinates. The boundary geometry varies spatially,
-    so the normal direction and slope angle are position-dependent. Prior models either assumed a flat
-    boundary (ignoring curvature) or prescribed the body trajectory a priori, making it impossible to
+  before_state: 'A rigid body rests on or slides along a curved (non-planar) boundary
+    surface. Forces (gravity, buoyancy, friction, drag) act in Cartesian coordinates.
+    The boundary geometry varies spatially, so the normal direction and slope angle
+    are position-dependent. Prior models either assumed a flat boundary (ignoring
+    curvature) or prescribed the body trajectory a priori, making it impossible to
     self-consistently compute friction and wave generation on realistic geometry.
 
     '
-  obstacle: 'On a curved boundary, the normal force depends on local curvature through centrifugal effects,
-    which prior flat-slope models omit entirely. Without a curvature-corrected normal force, friction
-    dissipation is mis-estimated wherever the boundary slope changes, leading to incorrect body trajectories
-    and wrong wave amplitudes. Additionally, the surrounding medium''s PDE was formulated for a static
-    boundary, so a moving body could not be incorporated without breaking conservation properties needed
+  obstacle: 'On a curved boundary, the normal force depends on local curvature through
+    centrifugal effects, which prior flat-slope models omit entirely. Without a curvature-corrected
+    normal force, friction dissipation is mis-estimated wherever the boundary slope
+    changes, leading to incorrect body trajectories and wrong wave amplitudes. Additionally,
+    the surrounding medium''s PDE was formulated for a static boundary, so a moving
+    body could not be incorporated without breaking conservation properties needed
     for correct far-field and boundary behavior.
 
     '
-  transformation: '(1) Introduce arc-length parametrization s = L(x) to define a local tangent-normal
-    frame (τ, n) at each point on the boundary. (2) Project all forces onto this frame, decomposing gravity-buoyancy
-    into tangential and normal components via the local slope angle θ(x). (3) Add a curvature-dependent
-    centrifugal integral I₃(t) = ∫ ζ(x,t) κ(x) dx to the normal force balance, capturing the centripetal
-    acceleration required when the body traverses a curved path. (4) Assemble all projected forces into
-    a single second-order ODE for the barycenter position s(t). (5) Superpose the static boundary profile
-    and the body profile to produce a time-dependent bottom boundary z = −d₀(x) + ζ₀(x − x_c(t)) for the
-    conservative PDE system, ensuring dispersive terms vanish correctly as the medium depth goes to zero
-    at a shoreline.
+  transformation: '(1) Introduce arc-length parametrization s = L(x) to define a local
+    tangent-normal frame (τ, n) at each point on the boundary. (2) Project all forces
+    onto this frame, decomposing gravity-buoyancy into tangential and normal components
+    via the local slope angle θ(x). (3) Add a curvature-dependent centrifugal integral
+    I₃(t) = ∫ ζ(x,t) κ(x) dx to the normal force balance, capturing the centripetal
+    acceleration required when the body traverses a curved path. (4) Assemble all
+    projected forces into a single second-order ODE for the barycenter position s(t).
+    (5) Superpose the static boundary profile and the body profile to produce a time-dependent
+    bottom boundary z = −d₀(x) + ζ₀(x − x_c(t)) for the conservative PDE system, ensuring
+    dispersive terms vanish correctly as the medium depth goes to zero at a shoreline.
 
     '
-  invariant_exploited: 'The Newtonian force balance is invariant under the choice of coordinate frame;
-    projecting onto the local curvilinear frame preserves the physics while making the geometry-dependent
-    force decomposition explicit. The conservative structure of the PDE system is preserved under the
-    superposition of static and moving boundary profiles, because the total depth H = h + d₀ − ζ remains
-    the conserved variable. The arc-length parametrization preserves the intrinsic metric of the boundary
-    curve, ensuring that tangential and normal components are orthogonal and that the centrifugal term
-    κ(x) is the intrinsic curvature of the boundary.
+  invariant_exploited: 'The Newtonian force balance is invariant under the choice
+    of coordinate frame; projecting onto the local curvilinear frame preserves the
+    physics while making the geometry-dependent force decomposition explicit. The
+    conservative structure of the PDE system is preserved under the superposition
+    of static and moving boundary profiles, because the total depth H = h + d₀ − ζ
+    remains the conserved variable. The arc-length parametrization preserves the intrinsic
+    metric of the boundary curve, ensuring that tangential and normal components are
+    orthogonal and that the centrifugal term κ(x) is the intrinsic curvature of the
+    boundary.
 
     '
-  cost_paid: 'The body is restricted to a rigid (or quasi-deformable with prescribed shape) assumption,
-    so internal deformation, fragmentation, and 3D spreading are not captured. The PDE is restricted to
-    the weakly-nonlinear weakly-dispersive regime, so very steep or very short waves near the body are
-    not accurately resolved. The coupling is purely one-directional through the moving-bottom boundary
-    condition (the wave field does not feed back onto the body forces). The curvature integral I₃ requires
-    C² smoothness of the boundary profile, so kinks or discontinuities in the bathymetry would break the
-    formulation.
+  cost_paid: 'The body is restricted to a rigid (or quasi-deformable with prescribed
+    shape) assumption, so internal deformation, fragmentation, and 3D spreading are
+    not captured. The PDE is restricted to the weakly-nonlinear weakly-dispersive
+    regime, so very steep or very short waves near the body are not accurately resolved.
+    The coupling is purely one-directional through the moving-bottom boundary condition
+    (the wave field does not feed back onto the body forces). The curvature integral
+    I₃ requires C² smoothness of the boundary profile, so kinks or discontinuities
+    in the bathymetry would break the formulation.
 
     '
   preconditions:
-  - Boundary profile must be C²-smooth (curvature κ(x) must be well-defined and finite everywhere)
-  - Body must be describable as a localized rigid or quasi-rigid shape with a single generalized coordinate
-    (barycenter)
-  - Surrounding medium must be governed by a conservative-form PDE that accepts time-dependent boundary
-    conditions
-  - Force decomposition must be expressible in terms of integrals over the body extent of known geometric
-    functions (slope angle, curvature)
+  - Boundary profile must be C²-smooth (curvature κ(x) must be well-defined and finite
+    everywhere)
+  - Body must be describable as a localized rigid or quasi-rigid shape with a single
+    generalized coordinate (barycenter)
+  - Surrounding medium must be governed by a conservative-form PDE that accepts time-dependent
+    boundary conditions
+  - Force decomposition must be expressible in terms of integrals over the body extent
+    of known geometric functions (slope angle, curvature)
   failure_modes:
-  - Boundary curvature is discontinuous or unbounded (e.g., sharp bathymetric steps), causing the centrifugal
-    integral I₃ to diverge or become ill-defined
-  - Body undergoes large internal deformation or fragmentation, violating the rigid-body single-coordinate
-    reduction
-  - Wave amplitude becomes too large for the weakly-nonlinear weakly-dispersive PDE regime, causing the
-    conservative dispersive model to lose accuracy
-  - Two-way coupling is needed (wave forces significantly affect body motion), which the one-directional
-    boundary-condition coupling cannot capture
+  - Boundary curvature is discontinuous or unbounded (e.g., sharp bathymetric steps),
+    causing the centrifugal integral I₃ to diverge or become ill-defined
+  - Body undergoes large internal deformation or fragmentation, violating the rigid-body
+    single-coordinate reduction
+  - Wave amplitude becomes too large for the weakly-nonlinear weakly-dispersive PDE
+    regime, causing the conservative dispersive model to lose accuracy
+  - Two-way coupling is needed (wave forces significantly affect body motion), which
+    the one-directional boundary-condition coupling cannot capture
 sources:
 - id: ARXIV-1110.6635
   title: Dispersive waves generated by an underwater landslide
@@ -215,6 +239,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

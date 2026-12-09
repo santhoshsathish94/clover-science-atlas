@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2099372171
 kind: solved_problem
-title: Fast Stable Direct Fitting and Smoothness Selection for Generalized Additive Models
+title: Fast Stable Direct Fitting and Smoothness Selection for Generalized Additive
+  Models
 year: 2008
 streams:
 - mathematics
@@ -12,137 +13,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7dffbb4339ce28824d1164cbfaa228ea6ca680eb378c248fa738df1760269f0d
-one_sentence_insight: Direct whole-model smoothness selection with exact QR-stabilized derivatives of
-  V-criteria enables reliable, fast GAM fitting where iterative working-model methods diverge.
-the_trick: Optimize whole-model V-type criteria (GCV, AIC) evaluated at P-IRLS convergence with respect
-  to log smoothing parameters, obtaining exact first and second derivatives via an iterative differentiation
-  scheme built on QR-based or pivoted Choleski decompositions. This avoids explicit formation of ill-conditioned
-  matrices and feeds a modified Newton optimizer that guarantees descent directions through eigenvalue
-  replacement.
-counterfactual: Without direct whole-model smoothness selection, performance-oriented iteration diverges
-  or cycles—especially under concurvity—and PQL-based mixed model alternatives are no better, particularly
-  for binary data. Finite-difference optimization of whole-model criteria is computationally inefficient
-  and can suffer from false convergence.
+one_sentence_insight: Direct whole-model smoothness selection with exact QR-stabilized
+  derivatives of V-criteria enables reliable, fast GAM fitting where iterative working-model
+  methods diverge.
+the_trick: Optimize whole-model V-type criteria (GCV, AIC) evaluated at P-IRLS convergence
+  with respect to log smoothing parameters, obtaining exact first and second derivatives
+  via an iterative differentiation scheme built on QR-based or pivoted Choleski decompositions.
+  This avoids explicit formation of ill-conditioned matrices and feeds a modified
+  Newton optimizer that guarantees descent directions through eigenvalue replacement.
+counterfactual: Without direct whole-model smoothness selection, performance-oriented
+  iteration diverges or cycles—especially under concurvity—and PQL-based mixed model
+  alternatives are no better, particularly for binary data. Finite-difference optimization
+  of whole-model criteria is computationally inefficient and can suffer from false
+  convergence.
 enabling_conditions:
-- P-IRLS inner loop converges to a unique coefficient estimate for any given smoothing parameters
-- QR or pivoted Choleski decomposition remains numerically stable (rank deficiency within pivoting tolerance)
-- V-type criteria are differentiable with respect to log smoothing parameters at P-IRLS convergence
+- P-IRLS inner loop converges to a unique coefficient estimate for any given smoothing
+  parameters
+- QR or pivoted Choleski decomposition remains numerically stable (rank deficiency
+  within pivoting tolerance)
+- V-type criteria are differentiable with respect to log smoothing parameters at P-IRLS
+  convergence
 - Penalty matrices S_j are known and fixed (not themselves estimated)
 problem_structure:
-  objects: Penalized deviance objective D(β) + Σ λ_j βᵀ S_j β over basis coefficients β, smoothing parameters
-    λ_j, penalty matrices S_j, design matrix X, and working weights W from the GLM link-variance structure.
-  unknown: Optimal log smoothing parameters ρ_j = log(λ_j) that minimize a whole-model V-type criterion
-    (GCV, V_g, V_g*, or AIC), and the corresponding coefficient estimates β̂ at convergence.
-  constraints: Identifiability constraints on smooth function components; penalty matrices S_j are positive
-    semi-definite; smoothing parameters must remain positive (enforced via log parameterization); P-IRLS
-    must converge for the inner coefficient estimation to be well-defined.
-  objective: Minimize a whole-model V-type smoothness selection criterion (GCV, V_g, V_g*, or AIC) with
-    respect to log smoothing parameters, where the criterion is evaluated at the converged P-IRLS solution.
-  regime: Finite-sample penalized likelihood regime with moderate-to-large n, where concurvity among covariates
-    and binary or count response distributions stress iterative fitting schemes.
-  invariants: The effective degrees of freedom tr(A) where A = X(XᵀW²X + S)⁻¹XᵀW² is invariant to reparameterization
-    of the smoothing parameterization; the QR decomposition of XW provides a numerically stable factorization
-    independent of penalty conditioning.
+  objects: Penalized deviance objective D(β) + Σ λ_j βᵀ S_j β over basis coefficients
+    β, smoothing parameters λ_j, penalty matrices S_j, design matrix X, and working
+    weights W from the GLM link-variance structure.
+  unknown: Optimal log smoothing parameters ρ_j = log(λ_j) that minimize a whole-model
+    V-type criterion (GCV, V_g, V_g*, or AIC), and the corresponding coefficient estimates
+    β̂ at convergence.
+  constraints: Identifiability constraints on smooth function components; penalty
+    matrices S_j are positive semi-definite; smoothing parameters must remain positive
+    (enforced via log parameterization); P-IRLS must converge for the inner coefficient
+    estimation to be well-defined.
+  objective: Minimize a whole-model V-type smoothness selection criterion (GCV, V_g,
+    V_g*, or AIC) with respect to log smoothing parameters, where the criterion is
+    evaluated at the converged P-IRLS solution.
+  regime: Finite-sample penalized likelihood regime with moderate-to-large n, where
+    concurvity among covariates and binary or count response distributions stress
+    iterative fitting schemes.
+  invariants: The effective degrees of freedom tr(A) where A = X(XᵀW²X + S)⁻¹XᵀW²
+    is invariant to reparameterization of the smoothing parameterization; the QR decomposition
+    of XW provides a numerically stable factorization independent of penalty conditioning.
 failed_attempts:
 - approach: Performance Oriented Iteration (POI)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: POI applies GCV or Mallows' Cp to each working linear model rather than the whole model,
-    and it less often converges to fixed β̂, λ̂, diverging or cycling instead, with failure being particularly
-    frequent for binary data.
+  why_it_failed: POI applies GCV or Mallows' Cp to each working linear model rather
+    than the whole model, and it less often converges to fixed β̂, λ̂, diverging or
+    cycling instead, with failure being particularly frequent for binary data.
   span: s:009
 - approach: PQL-based mixed model approach
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: PQL-based mixed model alternatives are no better than POI at converging, and in simulated
-    data with serious concurvity PQL diverges until the linear mixed model estimator fails entirely.
+  why_it_failed: PQL-based mixed model alternatives are no better than POI at converging,
+    and in simulated data with serious concurvity PQL diverges until the linear mixed
+    model estimator fails entirely.
   span: s:009
 - approach: Finite-difference optimization of whole-model V-criteria
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
   why_it_failed: Attempts to optimize whole-model criteria like GCV or AIC using finite-difference-based
-    optimization schemes are computationally inefficient and can suffer from false convergence, failing
-    to locate the AIC optimal model in concurvity-heavy settings.
+    optimization schemes are computationally inefficient and can suffer from false
+    convergence, failing to locate the AIC optimal model in concurvity-heavy settings.
   span: s:002
 - approach: MCMC-based smoothness selection
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: MCMC convergence problems become mixing problems, with markedly reduced acceptance rates
-    dropping to as low as 10% from 75% and increased between-chain variability, making reliable estimation
-    impractical.
+  why_it_failed: MCMC convergence problems become mixing problems, with markedly reduced
+    acceptance rates dropping to as low as 10% from 75% and increased between-chain
+    variability, making reliable estimation impractical.
   span: s:006
 operator_interface:
   requires:
-  - A penalized objective decomposable into a data-fit term plus a sum of penalty terms parameterized
-    by log-scale hyperparameters
-  - An inner iterative solver (P-IRLS or equivalent) that converges to a unique optimum for fixed hyperparameters
-  - A penalty structure admitting QR or pivoted Choleski factorization of the augmented normal-equation
-    matrix
+  - A penalized objective decomposable into a data-fit term plus a sum of penalty
+    terms parameterized by log-scale hyperparameters
+  - An inner iterative solver (P-IRLS or equivalent) that converges to a unique optimum
+    for fixed hyperparameters
+  - A penalty structure admitting QR or pivoted Choleski factorization of the augmented
+    normal-equation matrix
   produces:
-  - Exact first and second derivatives of a whole-model optimality criterion with respect to log-hyperparameters,
-    evaluated at the inner-loop fixed point
-  - A modified-Newton descent direction guaranteed positive-definite via eigenvalue rectification, enabling
-    stable hyperparameter optimization
+  - Exact first and second derivatives of a whole-model optimality criterion with
+    respect to log-hyperparameters, evaluated at the inner-loop fixed point
+  - A modified-Newton descent direction guaranteed positive-definite via eigenvalue
+    rectification, enabling stable hyperparameter optimization
   conflicts_with:
-  - Inner iterative solver fails to converge (e.g., extreme model misspecification or rank deficiency
-    beyond pivoted decomposition capacity)
-  - Hyperparameter space is non-smooth or discontinuous (e.g., discrete model selection or non-differentiable
-    penalties)
+  - Inner iterative solver fails to converge (e.g., extreme model misspecification
+    or rank deficiency beyond pivoted decomposition capacity)
+  - Hyperparameter space is non-smooth or discontinuous (e.g., discrete model selection
+    or non-differentiable penalties)
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Optimize a composite objective by hierarchically differentiating an inner fixed-point
-    solution map with respect to outer hyperparameters via stable matrix factorizations, then applying
-    a modified Newton step with eigenvalue rectification to guarantee descent.
+  abstract_form: 'Optimize a composite objective by hierarchically differentiating
+    an inner fixed-point solution map with respect to outer hyperparameters via stable
+    matrix factorizations, then applying a modified Newton step with eigenvalue rectification
+    to guarantee descent.
 
     '
-  before_state: 'A penalized optimization problem with inner-loop coefficient estimates and outer-loop
-    hyperparameters, where existing iterative schemes for updating hyperparameters (performance-oriented
-    iteration, approximate likelihood methods) diverge or cycle, particularly when covariates exhibit
-    high functional interdependence.
+  before_state: 'A penalized optimization problem with inner-loop coefficient estimates
+    and outer-loop hyperparameters, where existing iterative schemes for updating
+    hyperparameters (performance-oriented iteration, approximate likelihood methods)
+    diverge or cycle, particularly when covariates exhibit high functional interdependence.
 
     '
-  obstacle: 'Working-model-based smoothness selection cannot account for the interplay between hyperparameters
-    and coefficient estimates under concurvity; finite-difference alternatives are inefficient and suffer
-    false convergence; the Hessian of the outer criterion may be indefinite, causing standard Newton steps
-    to ascend.
+  obstacle: 'Working-model-based smoothness selection cannot account for the interplay
+    between hyperparameters and coefficient estimates under concurvity; finite-difference
+    alternatives are inefficient and suffer false convergence; the Hessian of the
+    outer criterion may be indefinite, causing standard Newton steps to ascend.
 
     '
-  transformation: '(1) Evaluate a whole-model optimality criterion at inner-loop convergence rather than
-    at each working-model step. (2) Differentiate the inner fixed-point iteration map to obtain exact
-    first and second derivatives of the criterion w.r.t. log-hyperparameters. (3) Compute all trace and
-    derivative quantities via QR or pivoted Choleski factorizations of the augmented system, avoiding
-    explicit formation of ill-conditioned matrices. (4) Rectify the Hessian eigenvalues to absolute values,
+  transformation: '(1) Evaluate a whole-model optimality criterion at inner-loop convergence
+    rather than at each working-model step. (2) Differentiate the inner fixed-point
+    iteration map to obtain exact first and second derivatives of the criterion w.r.t.
+    log-hyperparameters. (3) Compute all trace and derivative quantities via QR or
+    pivoted Choleski factorizations of the augmented system, avoiding explicit formation
+    of ill-conditioned matrices. (4) Rectify the Hessian eigenvalues to absolute values,
     guaranteeing a positive-definite modified Newton direction.
 
     '
-  invariant_exploited: 'The implicit-function theorem applied to the inner fixed-point map: at convergence,
-    the coefficient estimate is a smooth function of hyperparameters, so its derivatives can be obtained
-    by differentiating the iterative update equation itself rather than by finite differencing the outer
-    criterion. QR/Choleski factorization preserves numerical stability of the augmented system decomposition
-    under varying penalty scales.
+  invariant_exploited: 'The implicit-function theorem applied to the inner fixed-point
+    map: at convergence, the coefficient estimate is a smooth function of hyperparameters,
+    so its derivatives can be obtained by differentiating the iterative update equation
+    itself rather than by finite differencing the outer criterion. QR/Choleski factorization
+    preserves numerical stability of the augmented system decomposition under varying
+    penalty scales.
 
     '
-  cost_paid: 'Leading-order computational cost O(n q^2) per derivative evaluation (n data points, q basis
-    functions), plus iterative inner-loop differentiation until derivative convergence; eigenvalue rectification
-    sacrifices exact Newton curvature information for guaranteed descent, potentially slowing convergence
+  cost_paid: 'Leading-order computational cost O(n q^2) per derivative evaluation
+    (n data points, q basis functions), plus iterative inner-loop differentiation
+    until derivative convergence; eigenvalue rectification sacrifices exact Newton
+    curvature information for guaranteed descent, potentially slowing convergence
     in well-conditioned regimes.
 
     '
   preconditions:
   - Inner-loop solver converges to a unique optimum for any fixed hyperparameter setting
-  - Penalty matrices admit stable QR or pivoted Choleski factorization of the augmented normal-equation
-    system
-  - Outer optimality criterion (GCV, AIC, or similar) is differentiable with respect to log-hyperparameters
-    at the inner-loop solution
+  - Penalty matrices admit stable QR or pivoted Choleski factorization of the augmented
+    normal-equation system
+  - Outer optimality criterion (GCV, AIC, or similar) is differentiable with respect
+    to log-hyperparameters at the inner-loop solution
   failure_modes:
-  - Inner P-IRLS loop itself fails to converge due to extreme model misspecification or data degeneracy
-  - QR decomposition encounters rank deficiency beyond what pivoting can resolve, producing unstable derivative
-    estimates
-  - Outer criterion is non-differentiable or has multiple local optima in hyperparameter space, causing
-    modified Newton to stall at a saddle or local minimum
+  - Inner P-IRLS loop itself fails to converge due to extreme model misspecification
+    or data degeneracy
+  - QR decomposition encounters rank deficiency beyond what pivoting can resolve,
+    producing unstable derivative estimates
+  - Outer criterion is non-differentiable or has multiple local optima in hyperparameter
+    space, causing modified Newton to stall at a saddle or local minimum
 sources:
 - id: W2099372171
-  title: Fast Stable Direct Fitting and Smoothness Selection for Generalized Additive Models
+  title: Fast Stable Direct Fitting and Smoothness Selection for Generalized Additive
+    Models
   url: https://doi.org/10.1111/j.1467-9868.2007.00646.x
 solves:
 - P-fast-stable-direct-fitting-and-smoothness-selection-for-
@@ -183,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

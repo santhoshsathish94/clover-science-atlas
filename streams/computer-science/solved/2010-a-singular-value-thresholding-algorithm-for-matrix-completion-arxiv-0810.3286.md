@@ -12,123 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ec8f30d1849f61cd000695e445b7e567cfa1ff1d72c30b86b31966345427215f
-one_sentence_insight: Nuclear norm minimization for matrix completion can be solved by a simple first-order
-  iteration whose core step is soft-thresholding singular values, scaling to matrices with over a million
-  unknown entries.
-the_trick: Recast the constrained nuclear norm problem as a Lagrange multiplier (Uzawa) saddle-point iteration,
-  where the dual variable update reduces to applying the singular value shrinkage operator to a sparse
-  iterate. Each iteration then costs at most one partial SVD plus a few matrix additions, and the iterates
-  remain sparse and low-rank, enabling massive scale.
-counterfactual: Without the first-order reformulation, interior-point solvers like SDPT3 would be required,
-  but those must solve huge linear systems for the Newton direction and can only handle matrices up to
-  roughly 100×100, making million-entry problems intractable.
+one_sentence_insight: Nuclear norm minimization for matrix completion can be solved
+  by a simple first-order iteration whose core step is soft-thresholding singular
+  values, scaling to matrices with over a million unknown entries.
+the_trick: Recast the constrained nuclear norm problem as a Lagrange multiplier (Uzawa)
+  saddle-point iteration, where the dual variable update reduces to applying the singular
+  value shrinkage operator to a sparse iterate. Each iteration then costs at most
+  one partial SVD plus a few matrix additions, and the iterates remain sparse and
+  low-rank, enabling massive scale.
+counterfactual: Without the first-order reformulation, interior-point solvers like
+  SDPT3 would be required, but those must solve huge linear systems for the Newton
+  direction and can only handle matrices up to roughly 100×100, making million-entry
+  problems intractable.
 enabling_conditions:
-- The target matrix is low-rank or approximately low-rank, so nuclear norm is a tight convex relaxation
-  of rank minimization.
-- The observation set is expressible as a linear projection or linear operator, allowing the Uzawa dual
-  update to remain sparse.
-- The singular value shrinkage operator admits a closed-form solution via SVD, avoiding iterative inner
-  solves.
-- The iterates empirically maintain low and nondecreasing rank, keeping storage and SVD cost minimal.
+- The target matrix is low-rank or approximately low-rank, so nuclear norm is a tight
+  convex relaxation of rank minimization.
+- The observation set is expressible as a linear projection or linear operator, allowing
+  the Uzawa dual update to remain sparse.
+- The singular value shrinkage operator admits a closed-form solution via SVD, avoiding
+  iterative inner solves.
+- The iterates empirically maintain low and nondecreasing rank, keeping storage and
+  SVD cost minimal.
 problem_structure:
-  objects: An unknown n₁×n₂ matrix M of real or complex entries, a set Ω of observed entry indices, and
-    a linear projection operator P_Ω that extracts observed entries.
-  unknown: The full matrix M, recoverable from a small random subset of its entries under a low-rank assumption.
-  constraints: The recovered matrix X must match all observed entries exactly, i.e., P_Ω(X) = P_Ω(M),
-    and X should have minimal nuclear norm (sum of singular values) to enforce low rank.
-  objective: Minimize the nuclear norm ‖X‖_* subject to agreement on observed entries, which is the tightest
-    convex relaxation of the NP-hard rank minimization problem.
-  regime: Large-scale regime where the number of observed entries m is sufficiently large relative to
-    the rank-r degrees of freedom r(2n−r), with n potentially in the tens of thousands.
-  invariants: The observed entries P_Ω(M) are fixed throughout; the dual variable Y remains sparse (supported
-    only on Ω) by induction from Y⁰ = 0; the primal iterates X^k maintain low rank empirically.
+  objects: An unknown n₁×n₂ matrix M of real or complex entries, a set Ω of observed
+    entry indices, and a linear projection operator P_Ω that extracts observed entries.
+  unknown: The full matrix M, recoverable from a small random subset of its entries
+    under a low-rank assumption.
+  constraints: The recovered matrix X must match all observed entries exactly, i.e.,
+    P_Ω(X) = P_Ω(M), and X should have minimal nuclear norm (sum of singular values)
+    to enforce low rank.
+  objective: Minimize the nuclear norm ‖X‖_* subject to agreement on observed entries,
+    which is the tightest convex relaxation of the NP-hard rank minimization problem.
+  regime: Large-scale regime where the number of observed entries m is sufficiently
+    large relative to the rank-r degrees of freedom r(2n−r), with n potentially in
+    the tens of thousands.
+  invariants: The observed entries P_Ω(M) are fixed throughout; the dual variable
+    Y remains sparse (supported only on Ω) by induction from Y⁰ = 0; the primal iterates
+    X^k maintain low rank empirically.
 failed_attempts:
 - approach: Interior-point semidefinite programming solvers (SDPT3, SeDuMi)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Interior-point methods must solve huge systems of linear equations to compute the Newton
-    direction at each iteration, and in practice SDPT3 can only handle n×n matrices with n ≤ 100, making
-    them completely infeasible for matrices with over a million unknown entries.
+  why_it_failed: Interior-point methods must solve huge systems of linear equations
+    to compute the Newton direction at each iteration, and in practice SDPT3 can only
+    handle n×n matrices with n ≤ 100, making them completely infeasible for matrices
+    with over a million unknown entries.
   span: s:009
 - approach: Iterative solvers (e.g., conjugate gradients) applied to the Newton system
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The condition number of the Newton system increases rapidly as one approaches the solution,
-    making iterative solvers for the Newton step unstable and unreliable near convergence.
+  why_it_failed: The condition number of the Newton system increases rapidly as one
+    approaches the solution, making iterative solvers for the Newton step unstable
+    and unreliable near convergence.
   span: s:009
 - approach: General-purpose convex solvers not exploiting low-rank structure
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: None of the existing general-purpose solvers exploit the fact that the solution may have
-    low rank, so they waste computation on full-rank linear algebra operations that scale poorly with
-    matrix dimension.
+  why_it_failed: None of the existing general-purpose solvers exploit the fact that
+    the solution may have low rank, so they waste computation on full-rank linear
+    algebra operations that scale poorly with matrix dimension.
   span: s:009
 operator_interface:
   requires:
-  - A linear observation operator A (or sampling set Omega) mapping the unknown matrix to observed entries
+  - A linear observation operator A (or sampling set Omega) mapping the unknown matrix
+    to observed entries
   - A target matrix known or assumed to be low-rank (or approximately low-rank)
-  - A threshold parameter tau controlling the trade-off between data fidelity and rank reduction
+  - A threshold parameter tau controlling the trade-off between data fidelity and
+    rank reduction
   produces:
-  - A low-rank matrix X that approximately satisfies the linear constraints A(X) = b
+  - A low-rank matrix X that approximately satisfies the linear constraints A(X) =
+    b
   - A sequence of iterates whose rank is empirically nondecreasing and bounded
-  - Convergence to the unique minimizer of the nuclear-norm-regularized constrained problem as tau increases
+  - Convergence to the unique minimizer of the nuclear-norm-regularized constrained
+    problem as tau increases
   conflicts_with:
-  - Nonconvex or combinatorial constraint sets where the Uzawa dual framework does not apply
+  - Nonconvex or combinatorial constraint sets where the Uzawa dual framework does
+    not apply
   - Matrices that are genuinely full-rank, where thresholding destroys essential information
-  - Regimes where tau is too small, causing high-rank iterates and defeating computational efficiency
+  - Regimes where tau is too small, causing high-rank iterates and defeating computational
+    efficiency
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'A nonsmooth convex minimization over a matrix variable subject to linear constraints
-    is solved by recasting it as a saddle-point problem via Lagrange duality, where the primal update
-    reduces to a closed-form proximal (soft-thresholding) operator on singular values and the dual update
-    is a simple additive correction on the sparse residual.
+  abstract_form: 'A nonsmooth convex minimization over a matrix variable subject to
+    linear constraints is solved by recasting it as a saddle-point problem via Lagrange
+    duality, where the primal update reduces to a closed-form proximal (soft-thresholding)
+    operator on singular values and the dual update is a simple additive correction
+    on the sparse residual.
 
     '
-  before_state: 'A constrained optimization problem over a high-dimensional matrix variable with a nonsmooth
-    convex regularizer (promoting low-rank structure) and linear observation constraints, where the feasible
-    set is massively underdetermined.
+  before_state: 'A constrained optimization problem over a high-dimensional matrix
+    variable with a nonsmooth convex regularizer (promoting low-rank structure) and
+    linear observation constraints, where the feasible set is massively underdetermined.
 
     '
-  obstacle: 'The nonsmooth regularizer prevents gradient-based methods, and the natural convex solver
-    (interior-point SDP) requires solving prohibitively large linear systems at each Newton step, scaling
-    as O(n^3) or worse, making it infeasible for matrices with millions of entries.
+  obstacle: 'The nonsmooth regularizer prevents gradient-based methods, and the natural
+    convex solver (interior-point SDP) requires solving prohibitively large linear
+    systems at each Newton step, scaling as O(n^3) or worse, making it infeasible
+    for matrices with millions of entries.
 
     '
-  transformation: 'Introduce a Lagrange multiplier (dual variable) for the linear constraint, apply Uzawa''s
-    method: the primal step is a proximal operator (singular value soft-thresholding D_tau) applied to
-    the current dual iterate, and the dual step is an additive update proportional to the constraint residual
-    projected onto the observed subspace.
+  transformation: 'Introduce a Lagrange multiplier (dual variable) for the linear
+    constraint, apply Uzawa''s method: the primal step is a proximal operator (singular
+    value soft-thresholding D_tau) applied to the current dual iterate, and the dual
+    step is an additive update proportional to the constraint residual projected onto
+    the observed subspace.
 
     '
-  invariant_exploited: 'The singular value soft-thresholding operator D_tau is the exact proximal mapping
-    of the nuclear norm (the tightest convex relaxation of rank), verified by the subgradient optimality
-    condition Y - D_tau(Y) in tau * partial ||D_tau(Y)||_*. The dual variable remains sparse (supported
-    only on observed entries), and the primal iterates remain low-rank, so each iteration costs only a
-    partial SVD plus O(m) additions.
+  invariant_exploited: 'The singular value soft-thresholding operator D_tau is the
+    exact proximal mapping of the nuclear norm (the tightest convex relaxation of
+    rank), verified by the subgradient optimality condition Y - D_tau(Y) in tau *
+    partial ||D_tau(Y)||_*. The dual variable remains sparse (supported only on observed
+    entries), and the primal iterates remain low-rank, so each iteration costs only
+    a partial SVD plus O(m) additions.
 
     '
-  cost_paid: 'One partial SVD per iteration (cost proportional to the number of singular values above
-    the threshold, not the full matrix dimension); a sufficiently large threshold tau is needed to enforce
-    low rank, requiring an outer continuation loop; convergence rate depends on the spectrum of the linear
-    observation operator and is not accelerated beyond first-order.
+  cost_paid: 'One partial SVD per iteration (cost proportional to the number of singular
+    values above the threshold, not the full matrix dimension); a sufficiently large
+    threshold tau is needed to enforce low rank, requiring an outer continuation loop;
+    convergence rate depends on the spectrum of the linear observation operator and
+    is not accelerated beyond first-order.
 
     '
   preconditions:
   - The unknown matrix is low-rank or approximately low-rank relative to its dimensions
-  - The linear observation operator provides enough measurements relative to the degrees of freedom r(n1+n2-r)
-    of a rank-r matrix
-  - The constraint set is expressible as a linear operator equation or convex functional (Uzawa framework
-    applicability)
-  - The threshold tau is chosen large enough to suppress noise-level singular values and maintain low-rank
-    iterates
+  - The linear observation operator provides enough measurements relative to the degrees
+    of freedom r(n1+n2-r) of a rank-r matrix
+  - The constraint set is expressible as a linear operator equation or convex functional
+    (Uzawa framework applicability)
+  - The threshold tau is chosen large enough to suppress noise-level singular values
+    and maintain low-rank iterates
   failure_modes:
-  - If tau is too small, iterates have high rank and many singular vectors must be computed, destroying
-    the efficiency advantage
-  - If the constraint set is nonconvex or combinatorial, the Lagrange dual / Uzawa framework does not
-    apply
-  - If the true matrix is full-rank or the sampling is too sparse relative to rank, the convex relaxation
-    fails to recover the matrix
-  - The low-rank property of iterates is only empirically verified, not proven in full generality
+  - If tau is too small, iterates have high rank and many singular vectors must be
+    computed, destroying the efficiency advantage
+  - If the constraint set is nonconvex or combinatorial, the Lagrange dual / Uzawa
+    framework does not apply
+  - If the true matrix is full-rank or the sampling is too sparse relative to rank,
+    the convex relaxation fails to recover the matrix
+  - The low-rank property of iterates is only empirically verified, not proven in
+    full generality
 sources:
 - id: ARXIV-0810.3286
   title: A Singular Value Thresholding Algorithm for Matrix Completion
@@ -175,6 +196,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,153 +12,174 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 205500e3e34dec0733424d0742c012a36dc5e93a52d4d1724b1281407cb1e77d
-one_sentence_insight: Fully developed turbulent channel flow at high Reynolds number can be simulated
-  by directly integrating filtered Navier-Stokes equations with a mixed-filter strategy and wall-resolved
-  grid.
-the_trick: Use a Gaussian filter in the streamwise and spanwise directions (where pseudospectral derivatives
-  are exact) combined with a sectionally continuous top-hat filter in the wall-normal direction, guaranteeing
-  commutativity of filtering and partial differentiation at grid points. Pair this with a tanh-stretched
-  grid of 63 non-uniform points that concentrates resolution near walls to capture the viscous sublayer
-  where virtually all turbulence kinetic energy production occurs.
-counterfactual: Without the mixed-filter strategy, filtering and differentiation do not commute at grid
-  points, introducing errors in the filtered equations that degrade accuracy. Without the wall-resolved
-  grid, the inner-region dynamics—where nearly all turbulence production takes place—remain unresolved,
-  as in all prior LES calculations that used artificial boundary conditions in the logarithmic region.
+one_sentence_insight: Fully developed turbulent channel flow at high Reynolds number
+  can be simulated by directly integrating filtered Navier-Stokes equations with a
+  mixed-filter strategy and wall-resolved grid.
+the_trick: Use a Gaussian filter in the streamwise and spanwise directions (where
+  pseudospectral derivatives are exact) combined with a sectionally continuous top-hat
+  filter in the wall-normal direction, guaranteeing commutativity of filtering and
+  partial differentiation at grid points. Pair this with a tanh-stretched grid of
+  63 non-uniform points that concentrates resolution near walls to capture the viscous
+  sublayer where virtually all turbulence kinetic energy production occurs.
+counterfactual: Without the mixed-filter strategy, filtering and differentiation do
+  not commute at grid points, introducing errors in the filtered equations that degrade
+  accuracy. Without the wall-resolved grid, the inner-region dynamics—where nearly
+  all turbulence production takes place—remain unresolved, as in all prior LES calculations
+  that used artificial boundary conditions in the logarithmic region.
 enabling_conditions:
-- Gaussian filter in homogeneous (streamwise and spanwise) directions ensures exact pseudospectral derivatives
-  and commutativity with filtering
-- Sectionally continuous top-hat filter in wall-normal direction compatible with non-uniform grid spacing
-- Tanh coordinate transformation with α = 0.98346 and 63 wall-normal points resolves viscous sublayer
-  (y⁺ < 5)
-- Two-component eddy viscosity model (Smagorinsky ν_T for horizontal dissipation plus wall-damped ν_T̄
-  for unresolved near-wall streaks)
-- Block-tridiagonal solver with two-pass data management strategy feasible on available supercomputer
-  memory
+- Gaussian filter in homogeneous (streamwise and spanwise) directions ensures exact
+  pseudospectral derivatives and commutativity with filtering
+- Sectionally continuous top-hat filter in wall-normal direction compatible with non-uniform
+  grid spacing
+- Tanh coordinate transformation with α = 0.98346 and 63 wall-normal points resolves
+  viscous sublayer (y⁺ < 5)
+- Two-component eddy viscosity model (Smagorinsky ν_T for horizontal dissipation plus
+  wall-damped ν_T̄ for unresolved near-wall streaks)
+- Block-tridiagonal solver with two-pass data management strategy feasible on available
+  supercomputer memory
 problem_structure:
-  objects: Three-dimensional incompressible velocity field in a planar channel, filtered via mixed Gaussian/top-hat
-    operators; subgrid-scale stress tensor modeled by eddy viscosity; non-uniform wall-normal grid generated
-    by tanh stretching.
-  unknown: Time-evolving resolved velocity field and pressure satisfying the filtered Navier-Stokes equations
-    with modeled subgrid stress, at Reynolds number 19800 (centerline velocity and half-width basis).
-  constraints: No-slip at both walls, streamwise and spanwise homogeneity (periodic), incompressibility
-    (divergence-free velocity), commutativity of filtering and partial differentiation at grid points,
-    finite computational domain with limited spanwise extent.
-  objective: Achieve statistically converged mean velocity profiles, turbulence statistics, and Reynolds
-    shear stress distributions in agreement with experimental data, while resolving near-wall turbulence
-    production physics.
-  regime: High-Reynolds-number wall-bounded turbulence (Re_τ ≈ 19800 based on centerline velocity and
-    half-width), fully developed, statistically stationary, with thin viscous sublayer (y⁺ < 5) requiring
-    extreme grid clustering near walls.
-  invariants: Total mass flux (mean streamwise pressure gradient balances wall shear), symmetry of Reynolds
-    shear stress about channel centerline, equilibrium balance of total shear stress (viscous plus Reynolds)
-    away from walls.
+  objects: Three-dimensional incompressible velocity field in a planar channel, filtered
+    via mixed Gaussian/top-hat operators; subgrid-scale stress tensor modeled by eddy
+    viscosity; non-uniform wall-normal grid generated by tanh stretching.
+  unknown: Time-evolving resolved velocity field and pressure satisfying the filtered
+    Navier-Stokes equations with modeled subgrid stress, at Reynolds number 19800
+    (centerline velocity and half-width basis).
+  constraints: No-slip at both walls, streamwise and spanwise homogeneity (periodic),
+    incompressibility (divergence-free velocity), commutativity of filtering and partial
+    differentiation at grid points, finite computational domain with limited spanwise
+    extent.
+  objective: Achieve statistically converged mean velocity profiles, turbulence statistics,
+    and Reynolds shear stress distributions in agreement with experimental data, while
+    resolving near-wall turbulence production physics.
+  regime: High-Reynolds-number wall-bounded turbulence (Re_τ ≈ 19800 based on centerline
+    velocity and half-width), fully developed, statistically stationary, with thin
+    viscous sublayer (y⁺ < 5) requiring extreme grid clustering near walls.
+  invariants: Total mass flux (mean streamwise pressure gradient balances wall shear),
+    symmetry of Reynolds shear stress about channel centerline, equilibrium balance
+    of total shear stress (viscous plus Reynolds) away from walls.
 failed_attempts:
 - approach: Top-hat filter applied in all three spatial directions (Schumann and co-workers)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The top-hat filter in all directions does not commute with partial differentiation at
-    grid points, introducing errors in the filtered Navier-Stokes equations that degraded accuracy of
-    the simulation.
+  why_it_failed: The top-hat filter in all directions does not commute with partial
+    differentiation at grid points, introducing errors in the filtered Navier-Stokes
+    equations that degraded accuracy of the simulation.
   span: s:008
-- approach: Artificial boundary conditions in the logarithmic region to bypass the viscous sublayer
+- approach: Artificial boundary conditions in the logarithmic region to bypass the
+    viscous sublayer
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: All prior LES calculations ignored the dynamics of the inner region—the viscous sublayer
-    and buffer layer—where virtually all production of turbulence kinetic energy takes place, masking
-    the near-wall physics entirely by substituting artificial boundary conditions.
+  why_it_failed: All prior LES calculations ignored the dynamics of the inner region—the
+    viscous sublayer and buffer layer—where virtually all production of turbulence
+    kinetic energy takes place, masking the near-wall physics entirely by substituting
+    artificial boundary conditions.
   span: s:005
 - approach: Deardorff's 1970 LES with only 6,720 grid points
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The computational grid resolution in lateral directions was insufficient to resolve experimentally
-    observed coherent structures in the viscous sublayer, leading to overestimated viscous sublayer thickness
-    and consequently insufficient production of resolvable turbulent kinetic energy.
+  why_it_failed: The computational grid resolution in lateral directions was insufficient
+    to resolve experimentally observed coherent structures in the viscous sublayer,
+    leading to overestimated viscous sublayer thickness and consequently insufficient
+    production of resolvable turbulent kinetic energy.
   span: s:006
 operator_interface:
   requires:
-  - A three-dimensional flow domain with at least one inhomogeneous (wall-normal) direction and two homogeneous
-    (periodic) directions
-  - A nonlinear evolution equation admitting a scale-separation into resolvable and subgrid components
-  - Sufficient grid resolution to resolve the near-wall viscous sublayer (y⁺ < 5) in the inhomogeneous
-    direction
+  - A three-dimensional flow domain with at least one inhomogeneous (wall-normal)
+    direction and two homogeneous (periodic) directions
+  - A nonlinear evolution equation admitting a scale-separation into resolvable and
+    subgrid components
+  - Sufficient grid resolution to resolve the near-wall viscous sublayer (y⁺ < 5)
+    in the inhomogeneous direction
   - A characteristic filter width Δ definable as a geometric mean of grid spacings
   produces:
-  - A filtered evolution equation for large-scale motions with commutative filter-derivative operations
+  - A filtered evolution equation for large-scale motions with commutative filter-derivative
+    operations in homogeneous directions
+  - An explicit Leonard stress term computable via pseudospectral differentiation
     in homogeneous directions
-  - An explicit Leonard stress term computable via pseudospectral differentiation in homogeneous directions
-  - A modeled subgrid stress tensor via eddy viscosity proportional to (C_s Δ)² √(S_ij S_ij) plus a wall-damping
-    correction
-  - A block-tridiagonal linear system per Fourier mode pair solvable by two-pass data management
+  - A modeled subgrid stress tensor via eddy viscosity proportional to (C_s Δ)² √(S_ij
+    S_ij) plus a wall-damping correction
+  - A block-tridiagonal linear system per Fourier mode pair solvable by two-pass data
+    management
   conflicts_with:
-  - Domains where all three directions are inhomogeneous (filter-derivative commutativity fails in all
-    directions)
-  - Flows where the spanwise domain is smaller than the dominant coherent structure wavelength (under-resolved
-    large eddies)
-  - Regimes where the Smagorinsky constant C_s is highly sensitive (results degrade with excess energy
-    at high wavenumbers)
+  - Domains where all three directions are inhomogeneous (filter-derivative commutativity
+    fails in all directions)
+  - Flows where the spanwise domain is smaller than the dominant coherent structure
+    wavelength (under-resolved large eddies)
+  - Regimes where the Smagorinsky constant C_s is highly sensitive (results degrade
+    with excess energy at high wavenumbers)
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'Apply a mixed-directional spatial filter—exact-commutativity in homogeneous directions,
-    sectionally continuous in the inhomogeneous direction—to a nonlinear evolution equation, yielding
-    a closed coarse-grained system where resolvable scales are evolved directly and subgrid scales are
-    modeled by an eddy-viscosity constitutive law with a boundary-layer damping correction.
+  abstract_form: 'Apply a mixed-directional spatial filter—exact-commutativity in
+    homogeneous directions, sectionally continuous in the inhomogeneous direction—to
+    a nonlinear evolution equation, yielding a closed coarse-grained system where
+    resolvable scales are evolved directly and subgrid scales are modeled by an eddy-viscosity
+    constitutive law with a boundary-layer damping correction.
 
     '
-  before_state: 'A fully resolved nonlinear evolution equation on a fine grid spanning all active scales,
-    with a near-wall region where production of fluctuating kinetic energy is concentrated and where uniform
-    or isotropic filtering breaks commutativity with differentiation.
+  before_state: 'A fully resolved nonlinear evolution equation on a fine grid spanning
+    all active scales, with a near-wall region where production of fluctuating kinetic
+    energy is concentrated and where uniform or isotropic filtering breaks commutativity
+    with differentiation.
 
     '
-  obstacle: '(1) Isotropic filtering does not commute with partial differentiation at grid points, introducing
-    spurious terms in the filtered equations. (2) Prior coarse-graining approaches bypassed the near-wall
-    production region entirely via artificial boundary conditions, leaving the dominant energy-production
-    mechanism unresolved. (3) No single filter function simultaneously provides exact spectral differentiation
-    in periodic directions and adequate wall-normal resolution.
+  obstacle: '(1) Isotropic filtering does not commute with partial differentiation
+    at grid points, introducing spurious terms in the filtered equations. (2) Prior
+    coarse-graining approaches bypassed the near-wall production region entirely via
+    artificial boundary conditions, leaving the dominant energy-production mechanism
+    unresolved. (3) No single filter function simultaneously provides exact spectral
+    differentiation in periodic directions and adequate wall-normal resolution.
 
     '
-  transformation: 'Construct a composite filter: Gaussian (pseudospectral-exact) in homogeneous directions
-    × sectionally continuous top-hat in the inhomogeneous direction, ensuring ∂f̄/∂x = ∂f̄/∂x at grid
-    points. Decompose the filtered field into resolvable and residual parts. Model the residual stress
-    with a two-component eddy viscosity: a strain-rate-squared Smagorinsky term for the bulk and a wall-damping
-    correction proportional to Δ²√(S₂₂) for the near-wall region. Cluster grid points toward walls via
-    a tanh coordinate transformation with concentration parameter α to resolve the viscous sublayer. Discretize
-    in time with Adams-Bashforth (nonlinear/SGS) and Crank-Nicolson (viscous), then Fourier-transform
-    in homogeneous directions to obtain a block-tridiagonal system per mode pair.
+  transformation: 'Construct a composite filter: Gaussian (pseudospectral-exact) in
+    homogeneous directions × sectionally continuous top-hat in the inhomogeneous direction,
+    ensuring ∂f̄/∂x = ∂f̄/∂x at grid points. Decompose the filtered field into resolvable
+    and residual parts. Model the residual stress with a two-component eddy viscosity:
+    a strain-rate-squared Smagorinsky term for the bulk and a wall-damping correction
+    proportional to Δ²√(S₂₂) for the near-wall region. Cluster grid points toward
+    walls via a tanh coordinate transformation with concentration parameter α to resolve
+    the viscous sublayer. Discretize in time with Adams-Bashforth (nonlinear/SGS)
+    and Crank-Nicolson (viscous), then Fourier-transform in homogeneous directions
+    to obtain a block-tridiagonal system per mode pair.
 
     '
-  invariant_exploited: 'Commutativity of filtering and partial differentiation in translationally invariant
-    (homogeneous/periodic) directions, which allows pseudospectral evaluation of the Leonard stress tensor
-    without commutation error. The wall-normal direction breaks translational invariance, so a different
-    (sectionally continuous) filter is applied there, trading commutativity for wall-resolution.
+  invariant_exploited: 'Commutativity of filtering and partial differentiation in
+    translationally invariant (homogeneous/periodic) directions, which allows pseudospectral
+    evaluation of the Leonard stress tensor without commutation error. The wall-normal
+    direction breaks translational invariance, so a different (sectionally continuous)
+    filter is applied there, trading commutativity for wall-resolution.
 
     '
-  cost_paid: '(1) Subgrid-scale stress is modeled, not resolved—accuracy depends on the Smagorinsky constant
-    C_s and the wall-damping coefficient c, both empirically calibrated. (2) The tanh grid clustering
-    concentrates resolution near walls at the expense of coarser resolution in the channel core. (3) The
-    spanwise domain must be large enough to contain the dominant coherent structures; too small a domain
-    truncates large eddies. (4) The wall-damping term contributes only indirectly to resolvable-stress
-    dissipation, limiting its direct control over near-wall turbulence intensity.
+  cost_paid: '(1) Subgrid-scale stress is modeled, not resolved—accuracy depends on
+    the Smagorinsky constant C_s and the wall-damping coefficient c, both empirically
+    calibrated. (2) The tanh grid clustering concentrates resolution near walls at
+    the expense of coarser resolution in the channel core. (3) The spanwise domain
+    must be large enough to contain the dominant coherent structures; too small a
+    domain truncates large eddies. (4) The wall-damping term contributes only indirectly
+    to resolvable-stress dissipation, limiting its direct control over near-wall turbulence
+    intensity.
 
     '
   preconditions:
-  - At least two homogeneous (periodic or translationally invariant) directions exist so that Fourier-based
-    commutativity holds
-  - The inhomogeneous direction has a boundary layer with a viscous sublayer that must be resolved (y⁺
-    < 5)
-  - A nonlinear evolution equation admits a meaningful scale separation (filter width Δ ≫ grid spacing
-    but ≪ domain size)
-  - The Smagorinsky constant C_s is approximately known or calibratable (results are robust to ~20% perturbations)
+  - At least two homogeneous (periodic or translationally invariant) directions exist
+    so that Fourier-based commutativity holds
+  - The inhomogeneous direction has a boundary layer with a viscous sublayer that
+    must be resolved (y⁺ < 5)
+  - A nonlinear evolution equation admits a meaningful scale separation (filter width
+    Δ ≫ grid spacing but ≪ domain size)
+  - The Smagorinsky constant C_s is approximately known or calibratable (results are
+    robust to ~20% perturbations)
   failure_modes:
-  - If all three directions are inhomogeneous, the mixed-filter commutativity strategy fails and no clean
-    filter-derivative interchange is available
-  - If the homogeneous-direction domain is too small (e.g., spanwise extent below the dominant eddy wavelength),
-    large-scale coherent structures are truncated and statistics are corrupted
-  - If C_s is too low, excess energy accumulates at high wavenumbers (spectral pile-up); if too high,
-    excessive dissipation damps resolvable turbulence
-  - If the wall-damping coefficient c is below a critical minimum, resolvable turbulent kinetic energy
-    decays indefinitely
-  - The method cannot resolve near-wall streaky structures with mean spacing below the grid density (e.g.,
-    Δl ≈ 100 wall units requires finer clustering)
+  - If all three directions are inhomogeneous, the mixed-filter commutativity strategy
+    fails and no clean filter-derivative interchange is available
+  - If the homogeneous-direction domain is too small (e.g., spanwise extent below
+    the dominant eddy wavelength), large-scale coherent structures are truncated and
+    statistics are corrupted
+  - If C_s is too low, excess energy accumulates at high wavenumbers (spectral pile-up);
+    if too high, excessive dissipation damps resolvable turbulence
+  - If the wall-damping coefficient c is below a critical minimum, resolvable turbulent
+    kinetic energy decays indefinitely
+  - The method cannot resolve near-wall streaky structures with mean spacing below
+    the grid density (e.g., Δl ≈ 100 wall units requires finer clustering)
 sources:
 - id: W2003011915
   title: Numerical investigation of turbulent channel flow
@@ -207,6 +228,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

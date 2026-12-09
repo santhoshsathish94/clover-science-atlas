@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5635344
 kind: solved_problem
-title: Identification of autism spectrum disorder using deep learning and the ABIDE dataset
+title: Identification of autism spectrum disorder using deep learning and the ABIDE
+  dataset
 year: 2017
 streams:
 - neuroscience
@@ -12,130 +13,149 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 00ad2332e45baa3ad72fd30577cf97e16b3c98b2f6966e024f7909a1499de8f6
-one_sentence_insight: Stacked denoising autoencoders pretrained on corrupted brain-connectivity vectors
-  and fine-tuned with labels achieved 70% accuracy classifying autism from multi-site fMRI data.
-the_trick: Two denoising autoencoders were trained unsupervised on 19,900-dimensional connectivity feature
-  vectors with 20% and 30% random input corruption, forcing the network to learn robust low-dimensional
-  representations (1,000 then 600 units) that absorb multi-site noise. The encoder weights were then transferred
-  to a multilayer perceptron and fine-tuned with supervised ASD/control labels, combining unsupervised
+one_sentence_insight: Stacked denoising autoencoders pretrained on corrupted brain-connectivity
+  vectors and fine-tuned with labels achieved 70% accuracy classifying autism from
+  multi-site fMRI data.
+the_trick: Two denoising autoencoders were trained unsupervised on 19,900-dimensional
+  connectivity feature vectors with 20% and 30% random input corruption, forcing the
+  network to learn robust low-dimensional representations (1,000 then 600 units) that
+  absorb multi-site noise. The encoder weights were then transferred to a multilayer
+  perceptron and fine-tuned with supervised ASD/control labels, combining unsupervised
   representation learning with discriminative fine-tuning.
-counterfactual: Without autoencoder pre-training, SVM on autoencoder-reduced dimensions dropped to 61–63%,
-  showing that the fine-tuning step on top of learned representations is essential for the deep network's
-  advantage over shallow classifiers.
+counterfactual: Without autoencoder pre-training, SVM on autoencoder-reduced dimensions
+  dropped to 61–63%, showing that the fine-tuning step on top of learned representations
+  is essential for the deep network's advantage over shallow classifiers.
 enabling_conditions:
-- Large multi-site dataset (1,035 subjects across 17 sites) providing sufficient sample diversity for
-  unsupervised pre-training to learn site-invariant features
-- Standardized preprocessing pipeline (C-PAC) producing comparable connectivity matrices across all sites
-- CC200 atlas parcellation reducing brain to 200 regions, yielding a tractable 19,900-dimensional feature
-  space
-- Denoising corruption (20–30% random zeroing) during autoencoder training to prevent trivial identity
-  mapping
+- Large multi-site dataset (1,035 subjects across 17 sites) providing sufficient sample
+  diversity for unsupervised pre-training to learn site-invariant features
+- Standardized preprocessing pipeline (C-PAC) producing comparable connectivity matrices
+  across all sites
+- CC200 atlas parcellation reducing brain to 200 regions, yielding a tractable 19,900-dimensional
+  feature space
+- Denoising corruption (20–30% random zeroing) during autoencoder training to prevent
+  trivial identity mapping
 problem_structure:
-  objects: Symmetric 200×200 functional connectivity matrices derived from pairwise Pearson correlations
-    of regional mean time series, flattened to 19,900-dimensional real-valued feature vectors per subject.
-  unknown: A binary classification map from each 19,900-dimensional connectivity vector to one of two
-    labels (ASD or typically developing control).
-  constraints: Data collected across 17 imaging sites with heterogeneous acquisition parameters; connectivity
-    matrices are symmetric with unit diagonal; features are bounded correlations in [-1, 1]; multi-site
-    variability acts as structured noise.
-  objective: Maximize cross-validated classification accuracy (sensitivity and specificity) for ASD versus
-    control while revealing interpretable neural patterns.
-  regime: High-dimensional regime (19,900 features) with moderate sample size (1,035 subjects), multi-site
-    heterogeneous data, and low base-rate prevalence (2.24%).
-  invariants: Symmetry of the correlation matrix, unit diagonal entries, and the fixed number of unique
-    off-diagonal features N(N−1)/2 = 19,900 for the CC200 atlas.
+  objects: Symmetric 200×200 functional connectivity matrices derived from pairwise
+    Pearson correlations of regional mean time series, flattened to 19,900-dimensional
+    real-valued feature vectors per subject.
+  unknown: A binary classification map from each 19,900-dimensional connectivity vector
+    to one of two labels (ASD or typically developing control).
+  constraints: Data collected across 17 imaging sites with heterogeneous acquisition
+    parameters; connectivity matrices are symmetric with unit diagonal; features are
+    bounded correlations in [-1, 1]; multi-site variability acts as structured noise.
+  objective: Maximize cross-validated classification accuracy (sensitivity and specificity)
+    for ASD versus control while revealing interpretable neural patterns.
+  regime: High-dimensional regime (19,900 features) with moderate sample size (1,035
+    subjects), multi-site heterogeneous data, and low base-rate prevalence (2.24%).
+  invariants: Symmetry of the correlation matrix, unit diagonal entries, and the fixed
+    number of unique off-diagonal features N(N−1)/2 = 19,900 for the CC200 atlas.
 failed_attempts:
-- approach: Supervised linear models (SVM, Gaussian naïve Bayes) with hand-crafted feature selection on
-    brain imaging data
+- approach: Supervised linear models (SVM, Gaussian naïve Bayes) with hand-crafted
+    feature selection on brain imaging data
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Reliable classification above 90% was only achievable in small studies of dozens of participants;
-    accuracy dropped significantly in larger samples and multi-site data, and feature selection procedures
-    introduced experimenter-dependent bias that prevented cross-study comparison.
+  why_it_failed: Reliable classification above 90% was only achievable in small studies
+    of dozens of participants; accuracy dropped significantly in larger samples and
+    multi-site data, and feature selection procedures introduced experimenter-dependent
+    bias that prevented cross-study comparison.
   span: s:008
-- approach: Linear models applied directly to full 7,266×7,266 connectivity matrices from ABIDE
+- approach: Linear models applied directly to full 7,266×7,266 connectivity matrices
+    from ABIDE
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous attempts on ABIDE data achieved at most 60% accuracy using linear models on
-    high-dimensional connectivity matrices, as shallow methods could not handle the increasing dimensionality
-    and multi-site variability.
+  why_it_failed: Previous attempts on ABIDE data achieved at most 60% accuracy using
+    linear models on high-dimensional connectivity matrices, as shallow methods could
+    not handle the increasing dimensionality and multi-site variability.
   span: s:011
 - approach: Participant-specific connectome analysis achieving 67% accuracy
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Even the best prior result of 67% using participant-specific connectomes was limited
-    by shallow model capacity and sensitive multi-site variations that compromised coherence between sites.
+  why_it_failed: Even the best prior result of 67% using participant-specific connectomes
+    was limited by shallow model capacity and sensitive multi-site variations that
+    compromised coherence between sites.
   span: s:012
 operator_interface:
   requires:
-  - High-dimensional input vectors (d >> target latent dim) with redundant or noisy features amenable
-    to corruption-based denoising
-  - Sufficient unlabeled training data to pre-train the autoencoder stack before supervised fine-tuning
-  - A symmetric pairwise-interaction matrix (or similar redundant structure) from which a flat feature
-    vector can be extracted by discarding symmetry duplicates
+  - High-dimensional input vectors (d >> target latent dim) with redundant or noisy
+    features amenable to corruption-based denoising
+  - Sufficient unlabeled training data to pre-train the autoencoder stack before supervised
+    fine-tuning
+  - A symmetric pairwise-interaction matrix (or similar redundant structure) from
+    which a flat feature vector can be extracted by discarding symmetry duplicates
   produces:
-  - A low-dimensional robust latent representation (d → k, k << d) that absorbs site/batch variability
-    without hand-crafted feature engineering
-  - A binary or multi-class discriminative head initialized from encoder weights and fine-tuned end-to-end
+  - A low-dimensional robust latent representation (d → k, k << d) that absorbs site/batch
+    variability without hand-crafted feature engineering
+  - A binary or multi-class discriminative head initialized from encoder weights and
+    fine-tuned end-to-end
   conflicts_with:
-  - When labeled data per site is extremely small, single-site training collapses (52% accuracy observed),
-    indicating the pre-training benefit vanishes below a critical data-per-stratum threshold
-  - When the input dimension is already low or the feature space is not redundant, denoising corruption
-    provides no regularization benefit over direct supervised training
+  - When labeled data per site is extremely small, single-site training collapses
+    (52% accuracy observed), indicating the pre-training benefit vanishes below a
+    critical data-per-stratum threshold
+  - When the input dimension is already low or the feature space is not redundant,
+    denoising corruption provides no regularization benefit over direct supervised
+    training
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: unsupervised_pretrain_transfer
-  abstract_form: 'A two-stage unsupervised-to-supervised pipeline that compresses a high-dimensional symmetric-interaction
-    feature vector through stacked denoising autoencoders (corruption-based bottleneck layers) and transfers
-    the learned encoder weights to initialize a discriminative multilayer perceptron for end-to-end fine-tuning.
+  abstract_form: 'A two-stage unsupervised-to-supervised pipeline that compresses
+    a high-dimensional symmetric-interaction feature vector through stacked denoising
+    autoencoders (corruption-based bottleneck layers) and transfers the learned encoder
+    weights to initialize a discriminative multilayer perceptron for end-to-end fine-tuning.
 
     '
-  before_state: 'A flat feature vector of dimension d (derived from the lower triangle of a symmetric
-    N×N interaction matrix, d = N(N−1)/2) with high inter-feature correlation, multi-source heterogeneity,
-    and no known sparse ground-truth feature subset.
+  before_state: 'A flat feature vector of dimension d (derived from the lower triangle
+    of a symmetric N×N interaction matrix, d = N(N−1)/2) with high inter-feature correlation,
+    multi-source heterogeneity, and no known sparse ground-truth feature subset.
 
     '
-  obstacle: 'Shallow classifiers (linear SVM, Gaussian NB) on the same d-dimensional input suffer from
-    experimenter-dependent feature selection bias and cannot absorb multi-source site variability; accuracy
-    plateaus well below the signal ceiling when d is large relative to sample size and sources are heterogeneous.
+  obstacle: 'Shallow classifiers (linear SVM, Gaussian NB) on the same d-dimensional
+    input suffer from experimenter-dependent feature selection bias and cannot absorb
+    multi-source site variability; accuracy plateaus well below the signal ceiling
+    when d is large relative to sample size and sources are heterogeneous.
 
     '
-  transformation: '(1) Stack two denoising autoencoders with progressively narrower bottlenecks (d → k₁
-    → k₂, k₁=1000, k₂=600), each trained to reconstruct its input from a randomly corrupted version (20%
-    and 30% zeroing respectively). (2) Transfer encoder weights from both autoencoders to initialize a
-    multilayer MLP (d → k₁ → k₂ → C). (3) Fine-tune the full MLP with supervised labels to minimize task
+  transformation: '(1) Stack two denoising autoencoders with progressively narrower
+    bottlenecks (d → k₁ → k₂, k₁=1000, k₂=600), each trained to reconstruct its input
+    from a randomly corrupted version (20% and 30% zeroing respectively). (2) Transfer
+    encoder weights from both autoencoders to initialize a multilayer MLP (d → k₁
+    → k₂ → C). (3) Fine-tune the full MLP with supervised labels to minimize task
     loss.
 
     '
-  invariant_exploited: 'Symmetry of the pairwise interaction matrix (corr[i,j] = corr[j,i]) guarantees
-    that only N(N−1)/2 unique features exist, halving the input dimension without information loss; the
-    denoising corruption enforces that the learned representation is robust to feature-level noise, implicitly
-    discovering a low-rank manifold in the high-dimensional input.
+  invariant_exploited: 'Symmetry of the pairwise interaction matrix (corr[i,j] = corr[j,i])
+    guarantees that only N(N−1)/2 unique features exist, halving the input dimension
+    without information loss; the denoising corruption enforces that the learned representation
+    is robust to feature-level noise, implicitly discovering a low-rank manifold in
+    the high-dimensional input.
 
     '
-  cost_paid: '~32 hours of GPU training (Tesla K40); two-stage unsupervised pre-training adds a separate
-    optimization phase before supervised fine-tuning; the bottleneck compression (19900 → 1000 → 600)
-    is lossy and discards fine-grained interaction structure; positive predictive value remains low (4.3%)
-    at realistic base rates, limiting diagnostic utility.
+  cost_paid: '~32 hours of GPU training (Tesla K40); two-stage unsupervised pre-training
+    adds a separate optimization phase before supervised fine-tuning; the bottleneck
+    compression (19900 → 1000 → 600) is lossy and discards fine-grained interaction
+    structure; positive predictive value remains low (4.3%) at realistic base rates,
+    limiting diagnostic utility.
 
     '
   preconditions:
-  - Input must be a flat vector derived from a symmetric matrix (or similarly redundant structure) where
-    dimensionality reduction via bottleneck is meaningful
-  - Sufficient unlabeled samples across all sources/sites to pre-train the autoencoder stack (pre-training
-    on pooled data is critical)
-  - Corruption probability must be tuned per bottleneck layer (too low → no denoising benefit; too high
-    → information destruction)
+  - Input must be a flat vector derived from a symmetric matrix (or similarly redundant
+    structure) where dimensionality reduction via bottleneck is meaningful
+  - Sufficient unlabeled samples across all sources/sites to pre-train the autoencoder
+    stack (pre-training on pooled data is critical)
+  - Corruption probability must be tuned per bottleneck layer (too low → no denoising
+    benefit; too high → information destruction)
   failure_modes:
-  - When training data per source/site is too small, the model cannot generalize and accuracy drops to
-    near-chance levels (observed 52% in single-site training)
-  - When site-specific confounds dominate the variance, leave-one-site-out evaluation reveals sites where
-    accuracy is significantly below the pooled mean, indicating incomplete absorption of site variability
-  - The denoising autoencoder pre-training provides no advantage over direct supervised training when
-    the input dimension is already low or features are already informative without redundancy
+  - When training data per source/site is too small, the model cannot generalize and
+    accuracy drops to near-chance levels (observed 52% in single-site training)
+  - When site-specific confounds dominate the variance, leave-one-site-out evaluation
+    reveals sites where accuracy is significantly below the pooled mean, indicating
+    incomplete absorption of site variability
+  - The denoising autoencoder pre-training provides no advantage over direct supervised
+    training when the input dimension is already low or features are already informative
+    without redundancy
 sources:
 - id: PMC-5635344
-  title: Identification of autism spectrum disorder using deep learning and the ABIDE dataset
+  title: Identification of autism spectrum disorder using deep learning and the ABIDE
+    dataset
   url: https://doi.org/10.1016/j.nicl.2017.08.017
 solves:
 - P-identification-of-autism-spectrum-disorder-using-deep-le
@@ -177,6 +197,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

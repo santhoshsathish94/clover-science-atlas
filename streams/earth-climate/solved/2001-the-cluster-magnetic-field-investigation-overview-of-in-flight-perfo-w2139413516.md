@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2139413516
 kind: solved_problem
-title: 'The Cluster Magnetic Field Investigation: overview of in-flight performance and initial results'
+title: 'The Cluster Magnetic Field Investigation: overview of in-flight performance
+  and initial results'
 year: 2001
 streams:
 - earth-climate
@@ -12,141 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: ad22e015ad7cf8e26239b60da4e9020190670d23654ca1f9ecfc7dac6cc80300
-one_sentence_insight: Four spacecraft with precisely calibrated fluxgate magnetometers sampling at high
-  rate enable true multi-point reconstruction of dynamic magnetospheric boundaries.
-the_trick: Each spacecraft's FGM instrument samples magnetic field vectors at 201.793 vectors/s from a
-  stable 223 Hz crystal oscillator clock, then applies Gaussian digital filtering to produce lower telemetry
-  rates. An in-flight calibration superposes a 512-step square-wave signal on the ambient field at a frequency
-  matched to the filtering bandwidth, achieving better than 60 dB signal-to-noise ratio, which determines
-  the full 3×3 calibration matrix and offset vector for every magnetometer on all four spacecraft.
-counterfactual: Without four-point measurements, the complex, evolving, and non-stationary structures
-  at the bow shock and magnetopause could only be studied through single-crossing observations and numerical
-  simulations, leaving temporal and spatial variability fundamentally unresolved. Without the in-flight
-  square-wave calibration, sensor offsets, misalignments, and scale-factor errors would remain uncorrected,
-  degrading the accuracy of multi-point gradient and curl calculations.
+one_sentence_insight: Four spacecraft with precisely calibrated fluxgate magnetometers
+  sampling at high rate enable true multi-point reconstruction of dynamic magnetospheric
+  boundaries.
+the_trick: Each spacecraft's FGM instrument samples magnetic field vectors at 201.793
+  vectors/s from a stable 223 Hz crystal oscillator clock, then applies Gaussian digital
+  filtering to produce lower telemetry rates. An in-flight calibration superposes
+  a 512-step square-wave signal on the ambient field at a frequency matched to the
+  filtering bandwidth, achieving better than 60 dB signal-to-noise ratio, which determines
+  the full 3×3 calibration matrix and offset vector for every magnetometer on all
+  four spacecraft.
+counterfactual: Without four-point measurements, the complex, evolving, and non-stationary
+  structures at the bow shock and magnetopause could only be studied through single-crossing
+  observations and numerical simulations, leaving temporal and spatial variability
+  fundamentally unresolved. Without the in-flight square-wave calibration, sensor
+  offsets, misalignments, and scale-factor errors would remain uncorrected, degrading
+  the accuracy of multi-point gradient and curl calculations.
 enabling_conditions:
-- Four spacecraft flying in formation with separations of roughly 1000 km near the bow shock
-- Crystal-oscillator-derived clock ensuring high stability of the 201.793 vectors/s sampling rate
+- Four spacecraft flying in formation with separations of roughly 1000 km near the
+  bow shock
+- Crystal-oscillator-derived clock ensuring high stability of the 201.793 vectors/s
+  sampling rate
 - Gaussian digital filtering to reduce raw sampling to telemetry-compatible rates
-- In-flight 512-step square-wave calibration signal superposed on ambient field at 5.90 Hz
-- Ground processing pipeline to transform raw telemetry into calibrated physical units in geophysical
-  coordinates
+- In-flight 512-step square-wave calibration signal superposed on ambient field at
+  5.90 Hz
+- Ground processing pipeline to transform raw telemetry into calibrated physical units
+  in geophysical coordinates
 problem_structure:
-  objects: Three-component magnetic field vectors sampled at discrete time intervals by fluxgate magnetometers
-    on four spatially separated spacecraft, plus calibration signals and timing metadata.
-  unknown: The calibrated three-dimensional magnetic field vector at each spacecraft, and derived spatial
-    gradients and temporal derivatives across the four-point constellation.
-  constraints: Sensor axis orthogonality deviations, range-dependent scale factors, A–D converter differences,
-    spin-axis alignment offsets, and finite telemetry bandwidth all impose hard calibration and timing
-    constraints.
-  objective: Accurate reconstruction of the magnetic field in physical units with known uncertainty bounds,
-    enabling multi-point analysis of magnetospheric boundary structures.
-  regime: Magnetised plasma in and around Earth's magnetosphere boundaries (bow shock, magnetopause),
-    where structures are non-stationary on multiple time and length scales.
-  invariants: The magnetic field is a key constituent of plasma and plays an active role in all physical
-    processes defining magnetospheric structure and dynamics; its anisotropy is inherent to all magnetised
-    plasma processes.
+  objects: Three-component magnetic field vectors sampled at discrete time intervals
+    by fluxgate magnetometers on four spatially separated spacecraft, plus calibration
+    signals and timing metadata.
+  unknown: The calibrated three-dimensional magnetic field vector at each spacecraft,
+    and derived spatial gradients and temporal derivatives across the four-point constellation.
+  constraints: Sensor axis orthogonality deviations, range-dependent scale factors,
+    A–D converter differences, spin-axis alignment offsets, and finite telemetry bandwidth
+    all impose hard calibration and timing constraints.
+  objective: Accurate reconstruction of the magnetic field in physical units with
+    known uncertainty bounds, enabling multi-point analysis of magnetospheric boundary
+    structures.
+  regime: Magnetised plasma in and around Earth's magnetosphere boundaries (bow shock,
+    magnetopause), where structures are non-stationary on multiple time and length
+    scales.
+  invariants: The magnetic field is a key constituent of plasma and plays an active
+    role in all physical processes defining magnetospheric structure and dynamics;
+    its anisotropy is inherent to all magnetised plasma processes.
 failed_attempts:
 - approach: Single-spacecraft crossing observations of the bow shock and magnetopause
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Single-crossing observations cannot resolve the temporal and spatial variability of complex,
-    evolving, and non-stationary boundary structures because they conflate spatial gradients with temporal
-    changes along a single trajectory.
+  why_it_failed: Single-crossing observations cannot resolve the temporal and spatial
+    variability of complex, evolving, and non-stationary boundary structures because
+    they conflate spatial gradients with temporal changes along a single trajectory.
   span: s:003
 - approach: Two-point magnetic field measurements at magnetospheric boundaries
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Two-point observations identified some temporal and spatial variability but were insufficient
-    to fully separate spatial from temporal structure in boundaries that are non-stationary on several
-    time and length scales.
+  why_it_failed: Two-point observations identified some temporal and spatial variability
+    but were insufficient to fully separate spatial from temporal structure in boundaries
+    that are non-stationary on several time and length scales.
   span: s:003
 - approach: Numerical simulations of bow shock and magnetopause dynamics
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Numerical simulations alone could not capture the full complexity of real magnetospheric
-    boundary structures without empirical multi-point constraints, leaving fundamental questions about
-    structure and dynamics unresolved.
+  why_it_failed: Numerical simulations alone could not capture the full complexity
+    of real magnetospheric boundary structures without empirical multi-point constraints,
+    leaving fundamental questions about structure and dynamics unresolved.
   span: s:003
 operator_interface:
   requires:
-  - A rotating or scanning sensor platform whose orientation changes on a known timescale relative to
-    the signal bandwidth
+  - A rotating or scanning sensor platform whose orientation changes on a known timescale
+    relative to the signal bandwidth
   - Ability to inject a known calibration signal superposed on the ambient measurement
-  - Multiple spatially separated sensors sampling the same field with a shared clock reference
-  - Sensor axes with known nominal geometry but unknown small deviations (misalignment, scale-factor drift)
+  - Multiple spatially separated sensors sampling the same field with a shared clock
+    reference
+  - Sensor axes with known nominal geometry but unknown small deviations (misalignment,
+    scale-factor drift)
   produces:
-  - Calibrated three-component vector time series in a fixed reference frame, with offsets, scale factors,
-    and axis misalignments removed
-  - Multi-point spatial gradient estimates enabling separation of temporal and spatial variability
+  - Calibrated three-component vector time series in a fixed reference frame, with
+    offsets, scale factors, and axis misalignments removed
+  - Multi-point spatial gradient estimates enabling separation of temporal and spatial
+    variability
   conflicts_with:
-  - Ambient field varying at frequencies overlapping the calibration probe frequency (SNR collapse)
-  - Sensor saturation or ranging failure preventing linear superposition of calibration signal
-  - Inter-sensor distances exceeding the spatial correlation length of the phenomenon (aliasing of spatial
-    structure)
+  - Ambient field varying at frequencies overlapping the calibration probe frequency
+    (SNR collapse)
+  - Sensor saturation or ranging failure preventing linear superposition of calibration
+    signal
+  - Inter-sensor distances exceeding the spatial correlation length of the phenomenon
+    (aliasing of spatial structure)
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'A known periodic probe signal superposed on an unknown ambient signal is extracted via
-    orthogonal-basis projection (FFT at the probe frequency), yielding a calibrated linear transfer matrix
-    that removes sensor-specific nuisance parameters (offset, scale, misalignment) from the ambient measurement;
-    multiple spatially separated instances of this calibrated sensor then enable differential reconstruction
+  abstract_form: 'A known periodic probe signal superposed on an unknown ambient signal
+    is extracted via orthogonal-basis projection (FFT at the probe frequency), yielding
+    a calibrated linear transfer matrix that removes sensor-specific nuisance parameters
+    (offset, scale, misalignment) from the ambient measurement; multiple spatially
+    separated instances of this calibrated sensor then enable differential reconstruction
     of spatial gradients.
 
     '
-  before_state: 'A rotating multi-axis sensor platform measures an unknown ambient vector field, but each
-    sensor''s response is corrupted by unknown additive offsets, multiplicative scale-factor errors, and
-    small axis misalignments relative to the platform frame; only single-point or two-point observations
-    are available, making it impossible to separate temporal evolution from spatial structure.
+  before_state: 'A rotating multi-axis sensor platform measures an unknown ambient
+    vector field, but each sensor''s response is corrupted by unknown additive offsets,
+    multiplicative scale-factor errors, and small axis misalignments relative to the
+    platform frame; only single-point or two-point observations are available, making
+    it impossible to separate temporal evolution from spatial structure.
 
     '
-  obstacle: 'The sensor transfer function (3×3 matrix plus offset vector) is unknown and drifts in-flight;
-    the rotating platform mixes vector components into the spin frame; and single-point sampling cannot
-    distinguish temporal variation from spatial advection of a non-stationary, anisotropic field.
+  obstacle: 'The sensor transfer function (3×3 matrix plus offset vector) is unknown
+    and drifts in-flight; the rotating platform mixes vector components into the spin
+    frame; and single-point sampling cannot distinguish temporal variation from spatial
+    advection of a non-stationary, anisotropic field.
 
     '
-  transformation: '(1) Superpose a known square-wave calibration signal at a frequency matched to the
-    digital filter bandwidth onto the ambient measurement; (2) project the combined signal onto the orthogonal
-    Haar/Fourier basis at the calibration frequency to extract the sensor response with >60 dB SNR; (3)
-    solve for the 3×3 calibration matrix and offset vector that invert the sensor response; (4) apply
-    the inverse calibration to raw telemetry to recover the ambient field in the platform frame; (5) use
-    four spatially separated calibrated sensors to compute spatial gradients via finite differences, separating
-    temporal from spatial variability.
+  transformation: '(1) Superpose a known square-wave calibration signal at a frequency
+    matched to the digital filter bandwidth onto the ambient measurement; (2) project
+    the combined signal onto the orthogonal Haar/Fourier basis at the calibration
+    frequency to extract the sensor response with >60 dB SNR; (3) solve for the 3×3
+    calibration matrix and offset vector that invert the sensor response; (4) apply
+    the inverse calibration to raw telemetry to recover the ambient field in the platform
+    frame; (5) use four spatially separated calibrated sensors to compute spatial
+    gradients via finite differences, separating temporal from spatial variability.
 
     '
-  invariant_exploited: 'Orthogonality of the Haar/Fourier basis functions at the known calibration frequency
-    against the broadband ambient signal, enabling clean separation of the probe response from the unknown
-    field; additionally, the known spin-axis rotation provides a second orthogonal decomposition (spin-phase
-    harmonics) for despun component reconstruction.
+  invariant_exploited: 'Orthogonality of the Haar/Fourier basis functions at the known
+    calibration frequency against the broadband ambient signal, enabling clean separation
+    of the probe response from the unknown field; additionally, the known spin-axis
+    rotation provides a second orthogonal decomposition (spin-phase harmonics) for
+    despun component reconstruction.
 
     '
-  cost_paid: 'The calibration probe occupies spectral bandwidth at 5.90 Hz within the measurement band,
-    requiring careful filter design to avoid contaminating ambient signal at that frequency; the 512-step
-    square-wave sequence requires a finite calibration duration; four-point gradient estimation amplifies
-    high-frequency noise by the inverse inter-sensor spacing; and the Gaussian digital filtering introduces
-    a trade-off between temporal resolution and telemetry bandwidth.
+  cost_paid: 'The calibration probe occupies spectral bandwidth at 5.90 Hz within
+    the measurement band, requiring careful filter design to avoid contaminating ambient
+    signal at that frequency; the 512-step square-wave sequence requires a finite
+    calibration duration; four-point gradient estimation amplifies high-frequency
+    noise by the inverse inter-sensor spacing; and the Gaussian digital filtering
+    introduces a trade-off between temporal resolution and telemetry bandwidth.
 
     '
   preconditions:
-  - The ambient field must be approximately stationary over the calibration sequence duration (512 cycles
-    at the probe frequency)
-  - The sensor must operate in a linear regime so that the calibration signal superposes additively on
-    the ambient field
-  - The platform rotation period must be well-separated from the calibration probe frequency to avoid
-    harmonic confusion
-  - Inter-sensor separations must be smaller than the spatial correlation scale of the phenomenon of interest
-    for gradient estimation to be meaningful
+  - The ambient field must be approximately stationary over the calibration sequence
+    duration (512 cycles at the probe frequency)
+  - The sensor must operate in a linear regime so that the calibration signal superposes
+    additively on the ambient field
+  - The platform rotation period must be well-separated from the calibration probe
+    frequency to avoid harmonic confusion
+  - Inter-sensor separations must be smaller than the spatial correlation scale of
+    the phenomenon of interest for gradient estimation to be meaningful
   failure_modes:
-  - If the ambient field contains strong spectral content at or near the calibration probe frequency,
-    the orthogonal projection cannot cleanly separate probe from signal, degrading calibration accuracy
-  - If automatic ranging fails and cannot be overridden, the sensor saturates and the linear superposition
-    assumption breaks
-  - If inter-sensor distances are much larger than the spatial scale of the structure being measured,
-    four-point gradients alias and misrepresent the true spatial structure
-  - Spin-axis offset does not contribute to spin tones and remains undetectable by the primary calibration
-    method, requiring auxiliary techniques (e.g., magnitude comparison with an independent instrument)
+  - If the ambient field contains strong spectral content at or near the calibration
+    probe frequency, the orthogonal projection cannot cleanly separate probe from
+    signal, degrading calibration accuracy
+  - If automatic ranging fails and cannot be overridden, the sensor saturates and
+    the linear superposition assumption breaks
+  - If inter-sensor distances are much larger than the spatial scale of the structure
+    being measured, four-point gradients alias and misrepresent the true spatial structure
+  - Spin-axis offset does not contribute to spin tones and remains undetectable by
+    the primary calibration method, requiring auxiliary techniques (e.g., magnitude
+    comparison with an independent instrument)
 sources:
 - id: W2139413516
-  title: 'The Cluster Magnetic Field Investigation: overview of in-flight performance and initial results'
+  title: 'The Cluster Magnetic Field Investigation: overview of in-flight performance
+    and initial results'
   url: https://doi.org/10.5194/angeo-19-1207-2001
 solves:
 - P-the-cluster-magnetic-field-investigation-overview-of-in-
@@ -191,6 +216,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

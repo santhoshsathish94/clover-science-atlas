@@ -12,140 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: e540d90b5e29088253366234ce0c4a106f03fb124d821a44c4746732abd61a77
-one_sentence_insight: Train a separate deep autoencoder on benign network-traffic snapshots for each IoT
-  device; when the autoencoder cannot reconstruct a snapshot, the device is likely compromised and launching
-  an attack.
-the_trick: Compress 115 behavioral features through narrow hidden layers so the model learns only normal
-  device patterns, then flag anomalies by reconstruction error above a benign-calibrated threshold. A
-  majority vote over a moving window smooths out single-instance false alarms, and training one autoencoder
-  per device captures each device's unique benign traffic profile without needing signatures or labels.
-counterfactual: Without per-device benign training, a single generic detector would struggle with highly
-  heterogeneous IoT behavior, producing either excessive false positives or missed attacks. Without the
-  narrow compression bottleneck, the autoencoder could learn to reconstruct anomalous inputs too, collapsing
-  the reconstruction-error signal that distinguishes attacks from normal traffic.
+one_sentence_insight: Train a separate deep autoencoder on benign network-traffic
+  snapshots for each IoT device; when the autoencoder cannot reconstruct a snapshot,
+  the device is likely compromised and launching an attack.
+the_trick: Compress 115 behavioral features through narrow hidden layers so the model
+  learns only normal device patterns, then flag anomalies by reconstruction error
+  above a benign-calibrated threshold. A majority vote over a moving window smooths
+  out single-instance false alarms, and training one autoencoder per device captures
+  each device's unique benign traffic profile without needing signatures or labels.
+counterfactual: Without per-device benign training, a single generic detector would
+  struggle with highly heterogeneous IoT behavior, producing either excessive false
+  positives or missed attacks. Without the narrow compression bottleneck, the autoencoder
+  could learn to reconstruct anomalous inputs too, collapsing the reconstruction-error
+  signal that distinguishes attacks from normal traffic.
 enabling_conditions:
-- Clean benign traffic collected immediately after device installation before any compromise occurs
-- Port mirroring on the network switch to capture raw traffic without modifying IoT devices
+- Clean benign traffic collected immediately after device installation before any
+  compromise occurs
+- Port mirroring on the network switch to capture raw traffic without modifying IoT
+  devices
 - Per-device autoencoder training that profiles each device's unique behavioral fingerprint
-- 115 traffic statistics computed over five temporal windows (100ms to 1min) to capture multi-scale behavior
-- Anomaly threshold calibrated from benign optimization data using mean plus standard deviation of MSE
+- 115 traffic statistics computed over five temporal windows (100ms to 1min) to capture
+  multi-scale behavior
+- Anomaly threshold calibrated from benign optimization data using mean plus standard
+  deviation of MSE
 - Majority-vote smoothing over a moving window to suppress single-instance false alarms
 problem_structure:
-  objects: Network traffic snapshots represented as 115-dimensional feature vectors summarizing source
-    IP, MAC-IP, channel, and socket behavior over five temporal windows; one deep autoencoder per IoT
-    device mapping these vectors through progressively narrower hidden layers (75%, 50%, 33%, 25% of input
-    dimension) to a compressed code and back.
-  unknown: A binary label (benign vs. anomalous) for each incoming traffic snapshot, determined by whether
-    the reconstruction error exceeds a threshold calibrated on benign data.
-  constraints: Each autoencoder must be trained exclusively on benign data from a single device; the model
-    must operate without attack signatures, labels, or host-side agents; detection must be fully automatic
-    and network-based; the threshold is set as mean + standard deviation of benign MSE values.
-  objective: Maximize true positive rate (detect all attacks) while minimizing false positive rate (avoid
-    flagging benign traffic), achieving near-real-time detection latency.
-  regime: Real-time network monitoring regime with heterogeneous IoT devices producing diverse but individually
-    predictable benign traffic patterns; the method operates in a supervised-anomaly-detection regime
-    where benign training data is abundant but attack data is unavailable at training time.
-  invariants: Benign traffic for each device follows a distribution that the autoencoder can learn and
-    reconstruct; attack traffic deviates from this learned distribution, producing measurably higher reconstruction
-    error; the threshold derived from benign MSE statistics remains stable across monitoring periods for
-    a given device.
+  objects: Network traffic snapshots represented as 115-dimensional feature vectors
+    summarizing source IP, MAC-IP, channel, and socket behavior over five temporal
+    windows; one deep autoencoder per IoT device mapping these vectors through progressively
+    narrower hidden layers (75%, 50%, 33%, 25% of input dimension) to a compressed
+    code and back.
+  unknown: A binary label (benign vs. anomalous) for each incoming traffic snapshot,
+    determined by whether the reconstruction error exceeds a threshold calibrated
+    on benign data.
+  constraints: Each autoencoder must be trained exclusively on benign data from a
+    single device; the model must operate without attack signatures, labels, or host-side
+    agents; detection must be fully automatic and network-based; the threshold is
+    set as mean + standard deviation of benign MSE values.
+  objective: Maximize true positive rate (detect all attacks) while minimizing false
+    positive rate (avoid flagging benign traffic), achieving near-real-time detection
+    latency.
+  regime: Real-time network monitoring regime with heterogeneous IoT devices producing
+    diverse but individually predictable benign traffic patterns; the method operates
+    in a supervised-anomaly-detection regime where benign training data is abundant
+    but attack data is unavailable at training time.
+  invariants: Benign traffic for each device follows a distribution that the autoencoder
+    can learn and reconstruct; attack traffic deviates from this learned distribution,
+    producing measurably higher reconstruction error; the threshold derived from benign
+    MSE statistics remains stable across monitoring periods for a given device.
 failed_attempts:
 - approach: Early-step botnet detection targeting propagation and C&C communication
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior approaches targeted early operational steps such as propagation and C&C communication,
-    which can be bypassed as botnets mutate, making detection unreliable once the botnet evolves past
-    those stages.
+  why_it_failed: Prior approaches targeted early operational steps such as propagation
+    and C&C communication, which can be bypassed as botnets mutate, making detection
+    unreliable once the botnet evolves past those stages.
   span: s:012
 - approach: Host-based detection agents installed on IoT devices
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Host-based detection was unrealistic because IoT manufacturers may not install detectors,
-    some devices cannot be modified, and constrained computation, memory, power, and lifespan make host
-    agents risky or infeasible.
+  why_it_failed: Host-based detection was unrealistic because IoT manufacturers may
+    not install detectors, some devices cannot be modified, and constrained computation,
+    memory, power, and lifespan make host agents risky or infeasible.
   span: s:013
 - approach: Honeypots for botnet characterization and detection
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Honeypots help collect and characterize botnets but are not necessarily useful for detecting
-    compromised endpoints or attacks emanating from them, and they require substantial device, inspection,
-    signature, and mutation-maintenance effort.
+  why_it_failed: Honeypots help collect and characterize botnets but are not necessarily
+    useful for detecting compromised endpoints or attacks emanating from them, and
+    they require substantial device, inspection, signature, and mutation-maintenance
+    effort.
   span: s:014
-- approach: Autoencoders used for feature learning, dimensionality reduction, or semi-manual outlier detection
+- approach: Autoencoders used for feature learning, dimensionality reduction, or semi-manual
+    outlier detection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Earlier autoencoder work used them mainly for feature learning, dimensionality reduction,
-    or semi-manual outlier detection that still depended on human labeling or analyst inspection, failing
-    to provide a fully automatic detection pipeline.
+  why_it_failed: Earlier autoencoder work used them mainly for feature learning, dimensionality
+    reduction, or semi-manual outlier detection that still depended on human labeling
+    or analyst inspection, failing to provide a fully automatic detection pipeline.
   span: s:015
 operator_interface:
   requires:
   - A clean benign-only training corpus captured before any adversarial contamination
-  - Per-entity (per-device) behavioral feature vectors extracted over multiple temporal windows
+  - Per-entity (per-device) behavioral feature vectors extracted over multiple temporal
+    windows
   - A held-out benign optimization set for threshold calibration
-  - Sufficiently regular and predictable benign behavior per entity to learn a compact representation
+  - Sufficiently regular and predictable benign behavior per entity to learn a compact
+    representation
   produces:
-  - A per-entity binary anomaly flag (benign vs. anomalous) with calibrated false-positive rate
-  - A reconstruction-error scalar per observation, thresholded against benign-calibrated mean + std
-  - Majority-vote-smoothed temporal anomaly decisions reducing single-instance false alarms
+  - A per-entity binary anomaly flag (benign vs. anomalous) with calibrated false-positive
+    rate
+  - A reconstruction-error scalar per observation, thresholded against benign-calibrated
+    mean + std
+  - Majority-vote-smoothed temporal anomaly decisions reducing single-instance false
+    alarms
   conflicts_with:
-  - Entities with highly diverse or unpredictable benign behavior (high inbound variability) inflate FPR
-  - High-volume benign traffic can push reconstruction error above threshold, causing false positives
+  - Entities with highly diverse or unpredictable benign behavior (high inbound variability)
+    inflate FPR
+  - High-volume benign traffic can push reconstruction error above threshold, causing
+    false positives
   - Adversarial inputs designed to mimic benign compressed representations evade detection
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'Train a narrow-bottleneck learned compressor on clean reference data only; flag any
-    new observation whose reconstruction error exceeds a statistically calibrated threshold as anomalous,
-    exploiting the fact that the bottleneck forces the model to encode only the dominant reference manifold
-    and fail on out-of-distribution inputs.
+  abstract_form: 'Train a narrow-bottleneck learned compressor on clean reference
+    data only; flag any new observation whose reconstruction error exceeds a statistically
+    calibrated threshold as anomalous, exploiting the fact that the bottleneck forces
+    the model to encode only the dominant reference manifold and fail on out-of-distribution
+    inputs.
 
     '
-  before_state: 'A stream of high-dimensional behavioral feature vectors from a monitored entity, with
-    no labels distinguishing normal from adversarial patterns, and a heterogeneous population of entities
-    each exhibiting distinct benign behavior profiles.
+  before_state: 'A stream of high-dimensional behavioral feature vectors from a monitored
+    entity, with no labels distinguishing normal from adversarial patterns, and a
+    heterogeneous population of entities each exhibiting distinct benign behavior
+    profiles.
 
     '
-  obstacle: 'No signature, label, or universal behavioral model exists for the adversarial patterns; a
-    single generic model cannot capture the diversity of benign behavior across heterogeneous entities,
-    and host-side instrumentation is infeasible on constrained endpoints.
+  obstacle: 'No signature, label, or universal behavioral model exists for the adversarial
+    patterns; a single generic model cannot capture the diversity of benign behavior
+    across heterogeneous entities, and host-side instrumentation is infeasible on
+    constrained endpoints.
 
     '
-  transformation: 'For each entity, train a deep autoencoder (input dim D → hidden layers at 75%, 50%,
-    33%, 25% of D → bottleneck → symmetric decoder) exclusively on benign snapshots. The bottleneck compression
-    forces the network to learn only the dominant benign manifold. At inference, compute per-observation
-    MSE between input and reconstruction; threshold at mean + std of benign optimization MSE; apply majority
-    vote over a moving window to produce a smoothed binary decision.
+  transformation: 'For each entity, train a deep autoencoder (input dim D → hidden
+    layers at 75%, 50%, 33%, 25% of D → bottleneck → symmetric decoder) exclusively
+    on benign snapshots. The bottleneck compression forces the network to learn only
+    the dominant benign manifold. At inference, compute per-observation MSE between
+    input and reconstruction; threshold at mean + std of benign optimization MSE;
+    apply majority vote over a moving window to produce a smoothed binary decision.
 
     '
-  invariant_exploited: 'The information bottleneck of the narrow hidden layers acts as an implicit manifold
-    learner: benign data lies on (or near) the learned low-dimensional manifold and is reconstructed with
-    low error, while adversarial data lies off-manifold and is reconstructed with high error. The benign
-    MSE distribution concentrates, so mean + std provides a tight, data-driven decision boundary without
-    parametric distributional assumptions.
+  invariant_exploited: 'The information bottleneck of the narrow hidden layers acts
+    as an implicit manifold learner: benign data lies on (or near) the learned low-dimensional
+    manifold and is reconstructed with low error, while adversarial data lies off-manifold
+    and is reconstructed with high error. The benign MSE distribution concentrates,
+    so mean + std provides a tight, data-driven decision boundary without parametric
+    distributional assumptions.
 
     '
-  cost_paid: 'One separate model per entity (N models for N entities), increasing storage and training
-    cost linearly with entity count. Requires a clean benign training period before any compromise occurs.
-    The bottleneck compression discards fine-grained benign detail, so entities with intrinsically diverse
-    or high-variance benign behavior suffer higher false-positive rates. Detection latency is bounded
+  cost_paid: 'One separate model per entity (N models for N entities), increasing
+    storage and training cost linearly with entity count. Requires a clean benign
+    training period before any compromise occurs. The bottleneck compression discards
+    fine-grained benign detail, so entities with intrinsically diverse or high-variance
+    benign behavior suffer higher false-positive rates. Detection latency is bounded
     by the majority-vote window length.
 
     '
   preconditions:
   - Clean benign training data must be collected before any adversarial contamination
-  - Each entity must exhibit sufficiently regular and predictable benign behavior for the bottleneck to
-    learn a compact manifold
+  - Each entity must exhibit sufficiently regular and predictable benign behavior
+    for the bottleneck to learn a compact manifold
   - A held-out benign optimization set must be available for threshold calibration
   - Behavioral features must be extractable in real time from the observation stream
   failure_modes:
-  - An entity with highly diverse or unpredictable benign behavior (e.g., variable inbound traffic) produces
-    overlapping benign and anomalous MSE distributions, inflating FPR
-  - Adversarial patterns that happen to lie near the learned benign manifold are reconstructed with low
-    error and evade detection
-  - If benign training data is contaminated with adversarial samples, the learned manifold broadens and
-    the threshold becomes too permissive
-  - High-volume benign traffic spikes can push reconstruction error above the calibrated threshold, causing
-    transient false positives
+  - An entity with highly diverse or unpredictable benign behavior (e.g., variable
+    inbound traffic) produces overlapping benign and anomalous MSE distributions,
+    inflating FPR
+  - Adversarial patterns that happen to lie near the learned benign manifold are reconstructed
+    with low error and evade detection
+  - If benign training data is contaminated with adversarial samples, the learned
+    manifold broadens and the threshold becomes too permissive
+  - High-volume benign traffic spikes can push reconstruction error above the calibrated
+    threshold, causing transient false positives
 sources:
 - id: ARXIV-1805.03409
   title: N-BaIoT—Network-Based Detection of IoT Botnet Attacks Using Deep Autoencoders
@@ -191,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

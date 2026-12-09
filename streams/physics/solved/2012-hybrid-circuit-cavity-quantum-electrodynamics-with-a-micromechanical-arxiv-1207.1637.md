@@ -12,137 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 23862314274e9aa099be56b9dbfb5110ff648c13c8367a4ed0de26609797cf13
-one_sentence_insight: A DC gate voltage on a micromechanical resonator makes its displacement tuneably
-  shift a transmon qubit frequency, enabling quantum-level electromechanical coupling.
-the_trick: Apply a DC voltage V_dc to the mechanical bridge so that its displacement x modulates the qubit's
-  gate capacitance C_g(x), producing a position-dependent gate charge n_x proportional to V_dc times the
-  capacitance derivative. This converts mechanical motion into a tunable coupling strength g_m that scales
-  linearly with V_dc, reaching 9 MHz at 10 V without needing a separate microwave cavity to drive the
-  mechanical mode.
-counterfactual: Without the DC gate voltage bias the electromechanical coupling vanishes entirely (g_m
-  = 0 when V_dc = 0), leaving the mechanical resonator completely decoupled from the qubit and making
-  any quantum state transfer or sideband driving impossible.
+one_sentence_insight: A DC gate voltage on a micromechanical resonator makes its displacement
+  tuneably shift a transmon qubit frequency, enabling quantum-level electromechanical
+  coupling.
+the_trick: Apply a DC voltage V_dc to the mechanical bridge so that its displacement
+  x modulates the qubit's gate capacitance C_g(x), producing a position-dependent
+  gate charge n_x proportional to V_dc times the capacitance derivative. This converts
+  mechanical motion into a tunable coupling strength g_m that scales linearly with
+  V_dc, reaching 9 MHz at 10 V without needing a separate microwave cavity to drive
+  the mechanical mode.
+counterfactual: Without the DC gate voltage bias the electromechanical coupling vanishes
+  entirely (g_m = 0 when V_dc = 0), leaving the mechanical resonator completely decoupled
+  from the qubit and making any quantum state transfer or sideband driving impossible.
 enabling_conditions:
-- Three-layer electron-beam lithography on sapphire producing a suspended aluminum bridge with a 40–100
-  nm vacuum gap above the qubit island
-- Cross-linked PMMA sacrificial layer removed by isotropic O2 ashing to suspend the mechanical bridge
+- Three-layer electron-beam lithography on sapphire producing a suspended aluminum
+  bridge with a 40–100 nm vacuum gap above the qubit island
+- Cross-linked PMMA sacrificial layer removed by isotropic O2 ashing to suspend the
+  mechanical bridge
 - Operation at cryogenic temperatures (~140 mK) with qubit coherence time ~60 ns
-- Gate capacitance derivative ∂_x C_g large enough (26 nF/m) to yield MHz-scale coupling at practical
-  voltages
+- Gate capacitance derivative ∂_x C_g large enough (26 nF/m) to yield MHz-scale coupling
+  at practical voltages
 - Qubit operated at charge sweet spots (n_0 = 0 or 0.5) to suppress 1/f charge noise
 problem_structure:
-  objects: A superconducting transmon qubit (two Josephson junctions, shunt capacitance C_q), a micromechanical
-    aluminum bridge resonator, a microwave cavity, and a DC gate voltage source. The mechanical displacement
-    x couples to the qubit through a voltage-dependent gate capacitance C_g(x).
-  unknown: The electromechanical coupling strength g_m as a function of applied DC voltage V_dc and geometric
-    capacitance derivative ∂_x C_g, and the resulting Jaynes-Cummings-type interaction Hamiltonian in
-    the qubit eigenbasis.
-  constraints: The qubit must remain coherent (T_1 ~ 60 ns limited by quasiparticles). The mechanical
-    Q-factor is limited to ~5500 by clamping losses. The gate capacitance derivative cannot be computed
-    from geometry alone due to non-uniform PMMA sacrificial layer, requiring empirical fitting. High cavity
-    photon numbers destroy qubit operation.
-  objective: Demonstrate coherent quantum interaction between a superconducting qubit and a micromechanical
-    resonator via tunable electromechanical coupling, verified through phonon sidebands in two-tone spectroscopy.
-  regime: Circuit quantum electrodynamics at cryogenic temperatures (~140 mK), single mechanical mode,
-    weak-to-strong electromechanical coupling regime (g_m/2π up to 9 MHz), mechanical frequency ~10 MHz,
-    qubit frequency ~7 GHz.
-  invariants: The coupling g_m scales linearly with V_dc and ∂_x C_g. The mechanical resonator's effective
-    mass and frequency are fixed by geometry. The qubit's charge dispersion and Josephson energies are
-    fixed by fabrication. The total charge n_0 on the qubit island is tunable via external gate but conserved
-    between charge jumps.
+  objects: A superconducting transmon qubit (two Josephson junctions, shunt capacitance
+    C_q), a micromechanical aluminum bridge resonator, a microwave cavity, and a DC
+    gate voltage source. The mechanical displacement x couples to the qubit through
+    a voltage-dependent gate capacitance C_g(x).
+  unknown: The electromechanical coupling strength g_m as a function of applied DC
+    voltage V_dc and geometric capacitance derivative ∂_x C_g, and the resulting Jaynes-Cummings-type
+    interaction Hamiltonian in the qubit eigenbasis.
+  constraints: The qubit must remain coherent (T_1 ~ 60 ns limited by quasiparticles).
+    The mechanical Q-factor is limited to ~5500 by clamping losses. The gate capacitance
+    derivative cannot be computed from geometry alone due to non-uniform PMMA sacrificial
+    layer, requiring empirical fitting. High cavity photon numbers destroy qubit operation.
+  objective: Demonstrate coherent quantum interaction between a superconducting qubit
+    and a micromechanical resonator via tunable electromechanical coupling, verified
+    through phonon sidebands in two-tone spectroscopy.
+  regime: Circuit quantum electrodynamics at cryogenic temperatures (~140 mK), single
+    mechanical mode, weak-to-strong electromechanical coupling regime (g_m/2π up to
+    9 MHz), mechanical frequency ~10 MHz, qubit frequency ~7 GHz.
+  invariants: The coupling g_m scales linearly with V_dc and ∂_x C_g. The mechanical
+    resonator's effective mass and frequency are fixed by geometry. The qubit's charge
+    dispersion and Josephson energies are fixed by fabrication. The total charge n_0
+    on the qubit island is tunable via external gate but conserved between charge
+    jumps.
 failed_attempts:
-- approach: Relying on geometric calculation of the gate capacitance derivative ∂_x C_g from the fabricated
-    structure alone
+- approach: Relying on geometric calculation of the gate capacitance derivative ∂_x
+    C_g from the fabricated structure alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The non-uniform PMMA sacrificial layer during fabrication makes it impossible to calculate
-    ∂_x C_g from geometry alone, requiring empirical fitting to the gate charge periodicity instead.
+  why_it_failed: The non-uniform PMMA sacrificial layer during fabrication makes it
+    impossible to calculate ∂_x C_g from geometry alone, requiring empirical fitting
+    to the gate charge periodicity instead.
   span: s:005
-- approach: Expecting high mechanical Q-factor (>10^5) comparable to state-of-the-art aluminum beams or
-    membranes
+- approach: Expecting high mechanical Q-factor (>10^5) comparable to state-of-the-art
+    aluminum beams or membranes
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The mechanical Q-value of this sample (Q_m ≈ 5500) is significantly lower than typical
-    values (≳10^5) recorded with aluminum beams or membranes, likely due to clamping losses or material
-    changes from oxygen ashing during fabrication.
+  why_it_failed: The mechanical Q-value of this sample (Q_m ≈ 5500) is significantly
+    lower than typical values (≳10^5) recorded with aluminum beams or membranes, likely
+    due to clamping losses or material changes from oxygen ashing during fabrication.
   span: s:012
-- approach: Assuming qubit coherence is limited only by the base temperature of the cryostat
+- approach: Assuming qubit coherence is limited only by the base temperature of the
+    cryostat
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Quasiparticle-induced relaxation limits coherence to ~60 ns because infrared radiation
-    from high-temperature apparatus parts creates an effective quasiparticle temperature of ~200–250 mK
-    despite the qubit being at 140 mK, a parasitic heating channel not captured by the base temperature
-    alone.
+  why_it_failed: Quasiparticle-induced relaxation limits coherence to ~60 ns because
+    infrared radiation from high-temperature apparatus parts creates an effective
+    quasiparticle temperature of ~200–250 mK despite the qubit being at 140 mK, a
+    parasitic heating channel not captured by the base temperature alone.
   span: s:022
 operator_interface:
   requires:
   - A two-level quantum subsystem with a charge- or flux-sensitive transition frequency
   - A mechanical or oscillatory subsystem whose displacement modulates a shared capacitance
-  - An externally tunable DC bias voltage to set coupling strength continuously from zero
+  - An externally tunable DC bias voltage to set coupling strength continuously from
+    zero
   - Operation near a charge-degeneracy sweet spot to suppress low-frequency noise
   produces:
-  - A tunable linear coupling g_m proportional to applied bias voltage between two quantum subsystems
-  - An effective Jaynes-Cummings Hamiltonian enabling quantum state transfer between subsystems
+  - A tunable linear coupling g_m proportional to applied bias voltage between two
+    quantum subsystems
+  - An effective Jaynes-Cummings Hamiltonian enabling quantum state transfer between
+    subsystems
   - Phonon sidebands resolvable via two-tone spectroscopy at dynamical sweet spots
   conflicts_with:
-  - High quasiparticle density causing stochastic charge jumps that destroy coherence faster than feedback
-    correction
+  - High quasiparticle density causing stochastic charge jumps that destroy coherence
+    faster than feedback correction
   - Operating away from charge sweet spots where 1/f noise obscures spectral features
   - High intracavity photon numbers that invalidate the dispersive approximation
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Two physically distinct quantum subsystems with no intrinsic interaction are coupled
-    by routing one subsystem''s state variable through a bias-tunable electrostatic parameter of the other,
-    reducing the hybrid problem to a standard two-mode Jaynes-Cummings Hamiltonian with externally adjustable
-    coupling strength.
+  abstract_form: 'Two physically distinct quantum subsystems with no intrinsic interaction
+    are coupled by routing one subsystem''s state variable through a bias-tunable
+    electrostatic parameter of the other, reducing the hybrid problem to a standard
+    two-mode Jaynes-Cummings Hamiltonian with externally adjustable coupling strength.
 
     '
-  before_state: 'Two quantum subsystems (a discrete two-level system and a continuous mechanical oscillator)
-    that share no direct interaction term in their joint Hamiltonian; each evolves independently under
-    its own local dynamics.
+  before_state: 'Two quantum subsystems (a discrete two-level system and a continuous
+    mechanical oscillator) that share no direct interaction term in their joint Hamiltonian;
+    each evolves independently under its own local dynamics.
 
     '
-  obstacle: 'Dissimilar physical subsystems lack a native coupling channel; even when geometrically proximate,
-    the absence of a shared degree of freedom means no Hamiltonian term connects them, preventing quantum
-    state transfer or entanglement generation.
+  obstacle: 'Dissimilar physical subsystems lack a native coupling channel; even when
+    geometrically proximate, the absence of a shared degree of freedom means no Hamiltonian
+    term connects them, preventing quantum state transfer or entanglement generation.
 
     '
-  transformation: 'Apply a tunable DC bias to the mechanical subsystem so that its displacement modulates
-    a shared capacitance entering the two-level subsystem''s Hamiltonian, generating a linear coupling
-    term g_m ∝ V_bias · ∂C/∂x that scales continuously from zero; then rotate into the two-level subsystem''s
-    eigenbasis to extract an effective Jaynes-Cummings interaction between the two modes.
+  transformation: 'Apply a tunable DC bias to the mechanical subsystem so that its
+    displacement modulates a shared capacitance entering the two-level subsystem''s
+    Hamiltonian, generating a linear coupling term g_m ∝ V_bias · ∂C/∂x that scales
+    continuously from zero; then rotate into the two-level subsystem''s eigenbasis
+    to extract an effective Jaynes-Cummings interaction between the two modes.
 
     '
-  invariant_exploited: 'The linear electrostatic relation between mechanical displacement and gate charge,
-    combined with the charge-periodicity symmetry of the two-level subsystem''s spectrum, ensures that
-    the coupling decomposes cleanly into diagonal and transverse components in the eigenbasis, with the
-    transverse part dominating at appropriate bias points.
+  invariant_exploited: 'The linear electrostatic relation between mechanical displacement
+    and gate charge, combined with the charge-periodicity symmetry of the two-level
+    subsystem''s spectrum, ensures that the coupling decomposes cleanly into diagonal
+    and transverse components in the eigenbasis, with the transverse part dominating
+    at appropriate bias points.
 
     '
-  cost_paid: 'The DC bias voltage introduces a static Stark shift and sensitivity to charge noise; fabrication
-    complexity increases (multi-layer lithography with sacrificial release); mechanical quality factor
-    is typically degraded by surface treatment and clamping losses; coupling strength is bounded by achievable
-    bias voltage and geometric capacitance gradient.
+  cost_paid: 'The DC bias voltage introduces a static Stark shift and sensitivity
+    to charge noise; fabrication complexity increases (multi-layer lithography with
+    sacrificial release); mechanical quality factor is typically degraded by surface
+    treatment and clamping losses; coupling strength is bounded by achievable bias
+    voltage and geometric capacitance gradient.
 
     '
   preconditions:
-  - The two-level subsystem must have a transition frequency sensitive to the shared capacitance (charge
-    or flux sensitivity)
-  - The mechanical subsystem must be fabricated in close proximity with a well-defined displacement-dependent
-    capacitance
-  - The mechanical mode must have sufficient quality factor that its linewidth is narrower than or comparable
-    to the coupling strength
-  - The two-level subsystem must operate at sufficiently low temperature and in a regime where quasiparticle
-    or dephasing rates are below the coupling strength
+  - The two-level subsystem must have a transition frequency sensitive to the shared
+    capacitance (charge or flux sensitivity)
+  - The mechanical subsystem must be fabricated in close proximity with a well-defined
+    displacement-dependent capacitance
+  - The mechanical mode must have sufficient quality factor that its linewidth is
+    narrower than or comparable to the coupling strength
+  - The two-level subsystem must operate at sufficiently low temperature and in a
+    regime where quasiparticle or dephasing rates are below the coupling strength
   failure_modes:
   - When the DC bias is zero the coupling vanishes entirely, leaving subsystems decoupled
-  - Quasiparticle-induced charge jumps cause stochastic background shifts requiring active feedback, limiting
-    coherence to timescales of minutes
-  - Operating away from charge-degeneracy sweet spots introduces strong 1/f noise that broadens transitions
-    beyond the coupling strength
-  - Excessive mechanical dissipation (low Q) prevents reaching the strong-coupling regime g_m > κ_m, γ
-  - High intracavity photon occupation invalidates the dispersive approximation and introduces nonlinear
-    cross-Kerr effects that break the Jaynes-Cummings rotating-wave approximation
+  - Quasiparticle-induced charge jumps cause stochastic background shifts requiring
+    active feedback, limiting coherence to timescales of minutes
+  - Operating away from charge-degeneracy sweet spots introduces strong 1/f noise
+    that broadens transitions beyond the coupling strength
+  - Excessive mechanical dissipation (low Q) prevents reaching the strong-coupling
+    regime g_m > κ_m, γ
+  - High intracavity photon occupation invalidates the dispersive approximation and
+    introduces nonlinear cross-Kerr effects that break the Jaynes-Cummings rotating-wave
+    approximation
 sources:
 - id: ARXIV-1207.1637
   title: Hybrid circuit cavity quantum electrodynamics with a micromechanical resonator
@@ -189,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

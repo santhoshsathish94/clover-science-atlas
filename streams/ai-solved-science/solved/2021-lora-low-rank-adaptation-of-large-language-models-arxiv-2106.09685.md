@@ -12,114 +12,126 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 7850c39b735200103a851a1aaea4349e4f9bcd5021ed195d913a4d4955b156d9
-one_sentence_insight: The weight update during fine-tuning of a large pre-trained model has very low intrinsic
-  rank, so it can be captured by two thin factor matrices instead of a full dense matrix.
-the_trick: Freeze the pre-trained weight matrix W₀ and represent its update as a product of two low-rank
-  matrices ΔW = BA, where B ∈ ℝ^{d×r} and A ∈ ℝ^{r×k} with r much smaller than min(d, k). Only A and B
-  are trained; at deployment the product BA is merged into W₀, yielding zero additional inference latency
-  by construction.
-counterfactual: Without low-rank factorization, every downstream task requires storing and deploying a
-  full copy of the model (e.g., 350 GB per GPT-3 checkpoint), making multi-task serving infeasible both
-  in storage and in training memory.
+one_sentence_insight: The weight update during fine-tuning of a large pre-trained
+  model has very low intrinsic rank, so it can be captured by two thin factor matrices
+  instead of a full dense matrix.
+the_trick: Freeze the pre-trained weight matrix W₀ and represent its update as a product
+  of two low-rank matrices ΔW = BA, where B ∈ ℝ^{d×r} and A ∈ ℝ^{r×k} with r much
+  smaller than min(d, k). Only A and B are trained; at deployment the product BA is
+  merged into W₀, yielding zero additional inference latency by construction.
+counterfactual: Without low-rank factorization, every downstream task requires storing
+  and deploying a full copy of the model (e.g., 350 GB per GPT-3 checkpoint), making
+  multi-task serving infeasible both in storage and in training memory.
 enabling_conditions:
-- Over-parametrized pre-trained models reside on a low intrinsic dimension, and this extends to the weight
-  update ΔW having low intrinsic rank.
-- The pre-trained weight matrix W₀ is frozen, so only the small factor matrices A and B need gradients
-  and optimizer state.
-- The scaling factor α/r decouples rank choice from hyperparameter tuning, allowing rank to be varied
-  without retuning.
-- LoRA matrices can be algebraically merged into W₀ before deployment, eliminating any inference-time
-  overhead.
+- Over-parametrized pre-trained models reside on a low intrinsic dimension, and this
+  extends to the weight update ΔW having low intrinsic rank.
+- The pre-trained weight matrix W₀ is frozen, so only the small factor matrices A
+  and B need gradients and optimizer state.
+- The scaling factor α/r decouples rank choice from hyperparameter tuning, allowing
+  rank to be varied without retuning.
+- LoRA matrices can be algebraically merged into W₀ before deployment, eliminating
+  any inference-time overhead.
 problem_structure:
-  objects: A frozen pre-trained weight matrix W₀ ∈ ℝ^{d×k} inside a large Transformer, and a low-rank
-    update ΔW = BA where B ∈ ℝ^{d×r}, A ∈ ℝ^{r×k}, r ≪ min(d, k).
-  unknown: The low-rank factor matrices A and B that parameterize the weight update ΔW for each downstream
-    task.
-  constraints: W₀ is frozen; ΔW is constrained to rank r; the update must start at zero (B initialized
-    to zero); the scaling α/r must stabilize training across rank choices.
-  objective: Match or exceed full fine-tuning quality while minimizing trainable parameters, memory footprint,
-    and inference latency.
-  regime: Very large pre-trained models (billions of parameters) adapted to many downstream tasks; the
-    regime where r ≪ min(d, k) and the intrinsic rank of ΔW is small relative to matrix dimensions.
-  invariants: The merged weight W₀ + BA is a single matrix identical in shape to W₀, so inference latency
-    and model architecture are invariant to the adaptation process.
+  objects: A frozen pre-trained weight matrix W₀ ∈ ℝ^{d×k} inside a large Transformer,
+    and a low-rank update ΔW = BA where B ∈ ℝ^{d×r}, A ∈ ℝ^{r×k}, r ≪ min(d, k).
+  unknown: The low-rank factor matrices A and B that parameterize the weight update
+    ΔW for each downstream task.
+  constraints: W₀ is frozen; ΔW is constrained to rank r; the update must start at
+    zero (B initialized to zero); the scaling α/r must stabilize training across rank
+    choices.
+  objective: Match or exceed full fine-tuning quality while minimizing trainable parameters,
+    memory footprint, and inference latency.
+  regime: Very large pre-trained models (billions of parameters) adapted to many downstream
+    tasks; the regime where r ≪ min(d, k) and the intrinsic rank of ΔW is small relative
+    to matrix dimensions.
+  invariants: The merged weight W₀ + BA is a single matrix identical in shape to W₀,
+    so inference latency and model architecture are invariant to the adaptation process.
 failed_attempts:
-- approach: Adapter layers (inserting small bottleneck modules between Transformer blocks)
+- approach: Adapter layers (inserting small bottleneck modules between Transformer
+    blocks)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Adapter layers add sequential computation that cannot be parallelized away, introducing
-    20–30% additional inference latency (e.g., 23.9 ms vs. 19.8 ms for Adapter^L on GPT-2 medium) and
-    requiring extra synchronous AllReduce operations when the model is sharded across GPUs.
+  why_it_failed: Adapter layers add sequential computation that cannot be parallelized
+    away, introducing 20–30% additional inference latency (e.g., 23.9 ms vs. 19.8
+    ms for Adapter^L on GPT-2 medium) and requiring extra synchronous AllReduce operations
+    when the model is sharded across GPUs.
   span: s:016
 - approach: Prefix tuning (optimizing virtual input tokens prepended to the sequence)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Prefix tuning is hard to optimize, its performance changes non-monotonically with the
-    number of trainable parameters, and it consumes part of the sequence length, reducing the context
-    available for the actual task.
+  why_it_failed: Prefix tuning is hard to optimize, its performance changes non-monotonically
+    with the number of trainable parameters, and it consumes part of the sequence
+    length, reducing the context available for the actual task.
   span: s:018
 operator_interface:
   requires:
-  - A frozen pre-trained weight matrix W₀ ∈ ℝ^{d×k} whose task-specific update ΔW is hypothesized to have
-    low intrinsic rank r ≪ min(d, k)
-  - The weight matrix must be a dense, differentiable parameter accessible for gradient-based optimization
-    of the factor matrices
+  - A frozen pre-trained weight matrix W₀ ∈ ℝ^{d×k} whose task-specific update ΔW
+    is hypothesized to have low intrinsic rank r ≪ min(d, k)
+  - The weight matrix must be a dense, differentiable parameter accessible for gradient-based
+    optimization of the factor matrices
   produces:
-  - A low-rank update ΔW = BA (B ∈ ℝ^{d×r}, A ∈ ℝ^{r×k}) that can be merged additively into W₀, yielding
-    a single matrix with zero additional inference latency
-  - A checkpoint of size O((d + k) · r) instead of O(d · k), enabling storage and serving of many task-specific
-    variants
+  - A low-rank update ΔW = BA (B ∈ ℝ^{d×r}, A ∈ ℝ^{r×k}) that can be merged additively
+    into W₀, yielding a single matrix with zero additional inference latency
+  - A checkpoint of size O((d + k) · r) instead of O(d · k), enabling storage and
+    serving of many task-specific variants
   conflicts_with:
-  - Tasks requiring a weight update whose intrinsic rank approaches min(d, k), where the low-rank bottleneck
-    becomes the binding approximation constraint
-  - Multi-task batched inference with merged weights, since each task produces a different merged matrix
-    and cannot share a single forward pass
+  - Tasks requiring a weight update whose intrinsic rank approaches min(d, k), where
+    the low-rank bottleneck becomes the binding approximation constraint
+  - Multi-task batched inference with merged weights, since each task produces a different
+    merged matrix and cannot share a single forward pass
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'A high-dimensional parameter update is constrained to a rank-r factorization ΔW = BA,
-    projecting the update space onto a low-rank manifold while leaving the base parameter frozen and merging
-    the update additively at deployment.
+  abstract_form: 'A high-dimensional parameter update is constrained to a rank-r factorization
+    ΔW = BA, projecting the update space onto a low-rank manifold while leaving the
+    base parameter frozen and merging the update additively at deployment.
 
     '
-  before_state: 'A frozen base parameter matrix W₀ ∈ ℝ^{d×k} that must be adapted to a new task, where
-    naive adaptation requires updating all d × k entries, producing a full-size copy per task.
+  before_state: 'A frozen base parameter matrix W₀ ∈ ℝ^{d×k} that must be adapted
+    to a new task, where naive adaptation requires updating all d × k entries, producing
+    a full-size copy per task.
 
     '
-  obstacle: 'The parameter space is O(d·k)-dimensional; storing, training, and deploying a full-rank update
-    per task is infeasible due to memory, compute, and latency constraints, while existing bottleneck
-    methods (sequential insertion, virtual-token optimization) introduce latency or optimization pathologies.
+  obstacle: 'The parameter space is O(d·k)-dimensional; storing, training, and deploying
+    a full-rank update per task is infeasible due to memory, compute, and latency
+    constraints, while existing bottleneck methods (sequential insertion, virtual-token
+    optimization) introduce latency or optimization pathologies.
 
     '
-  transformation: 'Reparametrize the update as ΔW = BA with B ∈ ℝ^{d×r} and A ∈ ℝ^{r×k}, r ≪ min(d, k).
-    Initialize B = 0, A ~ Gaussian so ΔW starts at zero. Scale by α/r. Train only A and B via gradients.
-    At deployment, compute W₀ + (α/r)·BA as a single merged matrix, eliminating any additional inference
-    cost.
+  transformation: 'Reparametrize the update as ΔW = BA with B ∈ ℝ^{d×r} and A ∈ ℝ^{r×k},
+    r ≪ min(d, k). Initialize B = 0, A ~ Gaussian so ΔW starts at zero. Scale by α/r.
+    Train only A and B via gradients. At deployment, compute W₀ + (α/r)·BA as a single
+    merged matrix, eliminating any additional inference cost.
 
     '
-  invariant_exploited: 'The intrinsic rank of the task-specific weight update is empirically very low
-    (often r = 1–4 suffices), meaning the update lives in a low-dimensional subspace of the full d×k matrix
-    space; the Grassmann-distance analysis confirms that increasing r beyond a small threshold does not
-    meaningfully expand the learned subspace.
+  invariant_exploited: 'The intrinsic rank of the task-specific weight update is empirically
+    very low (often r = 1–4 suffices), meaning the update lives in a low-dimensional
+    subspace of the full d×k matrix space; the Grassmann-distance analysis confirms
+    that increasing r beyond a small threshold does not meaningfully expand the learned
+    subspace.
 
     '
-  cost_paid: 'Approximation error from restricting ΔW to rank r; the update cannot express components
-    orthogonal to the learned r-dimensional row/column subspaces. For tasks whose true update has high
-    intrinsic rank, accuracy degrades toward the bottleneck limit.
+  cost_paid: 'Approximation error from restricting ΔW to rank r; the update cannot
+    express components orthogonal to the learned r-dimensional row/column subspaces.
+    For tasks whose true update has high intrinsic rank, accuracy degrades toward
+    the bottleneck limit.
 
     '
   preconditions:
-  - The task-specific weight update ΔW must have low intrinsic rank r ≪ min(d, k) for the chosen target
-    matrices
-  - The base weight matrix W₀ must be frozen and accessible; the update must be additive (not multiplicative
-    or architectural)
-  - The rank hyperparameter r must be chosen large enough to capture the task's intrinsic update dimensionality
+  - The task-specific weight update ΔW must have low intrinsic rank r ≪ min(d, k)
+    for the chosen target matrices
+  - The base weight matrix W₀ must be frozen and accessible; the update must be additive
+    (not multiplicative or architectural)
+  - The rank hyperparameter r must be chosen large enough to capture the task's intrinsic
+    update dimensionality
   failure_modes:
-  - If the true ΔW has high intrinsic rank (e.g., adapting to a fundamentally different domain or language),
-    the rank-r bottleneck becomes the binding constraint and quality degrades
-  - Merged-weight deployment prevents batching multiple task-specific variants in a single forward pass,
-    since each task requires a distinct merged matrix
-  - Applying the low-rank constraint to the wrong subset of weight matrices (e.g., only MLP but not attention)
-    may fail to capture the task-relevant subspace even at high rank
+  - If the true ΔW has high intrinsic rank (e.g., adapting to a fundamentally different
+    domain or language), the rank-r bottleneck becomes the binding constraint and
+    quality degrades
+  - Merged-weight deployment prevents batching multiple task-specific variants in
+    a single forward pass, since each task requires a distinct merged matrix
+  - Applying the low-rank constraint to the wrong subset of weight matrices (e.g.,
+    only MLP but not attention) may fail to capture the task-relevant subspace even
+    at high rank
 sources:
 - id: ARXIV-2106.09685
   title: 'LoRA: Low-Rank Adaptation of Large Language Models'
@@ -165,6 +177,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

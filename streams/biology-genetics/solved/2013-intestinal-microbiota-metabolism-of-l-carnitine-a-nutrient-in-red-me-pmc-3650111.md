@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3650111
 kind: solved_problem
-title: Intestinal microbiota metabolism of l-carnitine, a nutrient in red meat, promotes atherosclerosis
+title: Intestinal microbiota metabolism of l-carnitine, a nutrient in red meat, promotes
+  atherosclerosis
 year: 2013
 streams:
 - biology-genetics
@@ -12,142 +13,166 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c2c90a77cdeedc80cec443ecebe59447c7e807a31cd46b877026d232e4d5cbfc
-one_sentence_insight: Gut bacteria convert dietary L-carnitine from red meat into TMAO, a metabolite that
-  accelerates atherosclerosis by impairing reverse cholesterol transport.
-the_trick: Stable-isotope d3-L-carnitine challenge tests combined with broad-spectrum antibiotic gut sterilization
-  proved that TMAO production from carnitine is obligatorily microbiota-dependent — without gut bacteria,
-  carnitine is inert. Chronic dietary supplementation in Apoe⁻/⁻ mice with and without antibiotic suppression
-  then showed that the atherosclerosis-promoting agent is a microbial metabolite, not the dietary compound
-  itself.
-counterfactual: Without the microbiota-depletion step, one could not distinguish direct carnitine toxicity
-  from a microbially generated metabolite, leaving the causal chain unproven. Antibiotic-suppressed mice
-  on carnitine diets showed even higher plasma carnitine yet zero plaque increase, confirming that carnitine
-  alone is harmless.
+one_sentence_insight: Gut bacteria convert dietary L-carnitine from red meat into
+  TMAO, a metabolite that accelerates atherosclerosis by impairing reverse cholesterol
+  transport.
+the_trick: Stable-isotope d3-L-carnitine challenge tests combined with broad-spectrum
+  antibiotic gut sterilization proved that TMAO production from carnitine is obligatorily
+  microbiota-dependent — without gut bacteria, carnitine is inert. Chronic dietary
+  supplementation in Apoe⁻/⁻ mice with and without antibiotic suppression then showed
+  that the atherosclerosis-promoting agent is a microbial metabolite, not the dietary
+  compound itself.
+counterfactual: Without the microbiota-depletion step, one could not distinguish direct
+  carnitine toxicity from a microbially generated metabolite, leaving the causal chain
+  unproven. Antibiotic-suppressed mice on carnitine diets showed even higher plasma
+  carnitine yet zero plaque increase, confirming that carnitine alone is harmless.
 enabling_conditions:
 - Stable-isotope d3-labeled L-carnitine to trace microbial conversion in vivo
-- Broad-spectrum oral antibiotics (metronidazole + ciprofloxacin) to deplete gut microbiota and re-challenge
-  for recovery
-- 16S rRNA gene amplicon sequencing to identify microbial taxa correlated with plasma TMAO
-- Apoe⁻/⁻ mouse model with controlled dietary carnitine supplementation for atherosclerosis quantification
-- Large independent human cohort (n=2595) with paired plasma carnitine and TMAO measurements for clinical
-  validation
+- Broad-spectrum oral antibiotics (metronidazole + ciprofloxacin) to deplete gut microbiota
+  and re-challenge for recovery
+- 16S rRNA gene amplicon sequencing to identify microbial taxa correlated with plasma
+  TMAO
+- Apoe⁻/⁻ mouse model with controlled dietary carnitine supplementation for atherosclerosis
+  quantification
+- Large independent human cohort (n=2595) with paired plasma carnitine and TMAO measurements
+  for clinical validation
 problem_structure:
-  objects: Dietary L-carnitine (substrate), gut microbial communities (catalysts), trimethylamine (intermediate),
-    TMAO (effector metabolite), hepatic flavin monooxygenases (converter), macrophage cholesterol flux,
-    reverse cholesterol transport rate, aortic plaque burden.
-  unknown: The causal metabolic pathway from dietary L-carnitine to atherosclerotic plaque, the specific
-    microbial taxa responsible for TMA conversion, and the downstream hepatic mechanism by which TMAO
-    impairs reverse cholesterol transport.
-  constraints: L-carnitine is endogenously produced by eukaryotes but only prokaryotes can catabolize
-    it, making host-versus-microbial contributions inseparable without isotope tracing and microbiota
-    depletion. Human challenge cohorts are necessarily small. Specific bacterial enzymatic machinery for
-    carnitine-to-TMA conversion remains unidentified.
-  objective: Demonstrate a complete causal chain — dietary carnitine → gut microbial TMA → hepatic TMAO
-    → impaired reverse cholesterol transport → accelerated atherosclerosis — and validate the TMAO-conditional
-    dependency in a large human cohort.
-  regime: A candidate exposure X (dietary compound) is correlated with a harmful outcome Y (pathological
-    endpoint), but the causal chain is unverified — X may act directly or through an unmeasured intermediary
-    M produced by a removable intermediary population.
-  invariants: 'TMAO production from L-carnitine is obligatorily microbiota-dependent (zero TMAO in germ-free
-    or antibiotic-suppressed subjects regardless of carnitine level). The carnitine-CVD association is
-    completely mediated by TMAO: adjusting for TMAO abolishes the carnitine-event relationship.'
+  objects: Dietary L-carnitine (substrate), gut microbial communities (catalysts),
+    trimethylamine (intermediate), TMAO (effector metabolite), hepatic flavin monooxygenases
+    (converter), macrophage cholesterol flux, reverse cholesterol transport rate,
+    aortic plaque burden.
+  unknown: The causal metabolic pathway from dietary L-carnitine to atherosclerotic
+    plaque, the specific microbial taxa responsible for TMA conversion, and the downstream
+    hepatic mechanism by which TMAO impairs reverse cholesterol transport.
+  constraints: L-carnitine is endogenously produced by eukaryotes but only prokaryotes
+    can catabolize it, making host-versus-microbial contributions inseparable without
+    isotope tracing and microbiota depletion. Human challenge cohorts are necessarily
+    small. Specific bacterial enzymatic machinery for carnitine-to-TMA conversion
+    remains unidentified.
+  objective: Demonstrate a complete causal chain — dietary carnitine → gut microbial
+    TMA → hepatic TMAO → impaired reverse cholesterol transport → accelerated atherosclerosis
+    — and validate the TMAO-conditional dependency in a large human cohort.
+  regime: A candidate exposure X (dietary compound) is correlated with a harmful outcome
+    Y (pathological endpoint), but the causal chain is unverified — X may act directly
+    or through an unmeasured intermediary M produced by a removable intermediary population.
+  invariants: 'TMAO production from L-carnitine is obligatorily microbiota-dependent
+    (zero TMAO in germ-free or antibiotic-suppressed subjects regardless of carnitine
+    level). The carnitine-CVD association is completely mediated by TMAO: adjusting
+    for TMAO abolishes the carnitine-event relationship.'
 failed_attempts:
-- approach: Saturated fat and cholesterol content as the primary driver of meat-CVD risk
+- approach: Saturated fat and cholesterol content as the primary driver of meat-CVD
+    risk
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Meta-analytic data failed to confirm a direct association between dietary saturated fat
-    intake and CVD events, leaving the true proatherogenic exposure in red meat unidentified.
+  why_it_failed: Meta-analytic data failed to confirm a direct association between
+    dietary saturated fat intake and CVD events, leaving the true proatherogenic exposure
+    in red meat unidentified.
   span: s:003
-- approach: Salt content and heterocyclic amines from high-temperature cooking as alternative meat-CVD
-    risk factors
+- approach: Salt content and heterocyclic amines from high-temperature cooking as
+    alternative meat-CVD risk factors
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These exposures had been explored but none addressed the role of the gut microbiome in
-    converting dietary compounds to proatherogenic metabolites, leaving a critical mechanistic layer unexamined.
+  why_it_failed: These exposures had been explored but none addressed the role of
+    the gut microbiome in converting dietary compounds to proatherogenic metabolites,
+    leaving a critical mechanistic layer unexamined.
   span: s:003
-- approach: Direct carnitine supplementation trials without accounting for gut microbiota metabolism
+- approach: Direct carnitine supplementation trials without accounting for gut microbiota
+    metabolism
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Conflicting results from prior carnitine supplementation trials may reflect variations
-    in route of administration — bypassing the gut would avoid microbiota-dependent TMAO generation, making
-    the proatherogenic effect invisible or inconsistent.
+  why_it_failed: Conflicting results from prior carnitine supplementation trials may
+    reflect variations in route of administration — bypassing the gut would avoid
+    microbiota-dependent TMAO generation, making the proatherogenic effect invisible
+    or inconsistent.
   span: s:037
 operator_interface:
   requires:
-  - A candidate exposure X whose apparent causal effect on outcome Y is suspected to be mediated by an
-    unmeasured intermediate M produced by a removable intermediary population
-  - A selective ablation method (antibiotic, genetic knockout, or equivalent) that eliminates the intermediary
-    without directly altering X or Y
-  - A stable-isotope or equivalent tracer to distinguish intermediary-derived product from background
+  - A candidate exposure X whose apparent causal effect on outcome Y is suspected
+    to be mediated by an unmeasured intermediate M produced by a removable intermediary
+    population
+  - A selective ablation method (antibiotic, genetic knockout, or equivalent) that
+    eliminates the intermediary without directly altering X or Y
+  - A stable-isotope or equivalent tracer to distinguish intermediary-derived product
+    from background
   produces:
-  - A verified multiplicative interaction model in which risk(X,Y) = 0 whenever intermediary activity
-    = 0, regardless of X magnitude
-  - Identification of the intermediary population and its functional taxa as the necessary conduit between
-    X and Y
+  - A verified multiplicative interaction model in which risk(X,Y) = 0 whenever intermediary
+    activity = 0, regardless of X magnitude
+  - Identification of the intermediary population and its functional taxa as the necessary
+    conduit between X and Y
   conflicts_with:
-  - When the intermediary population cannot be selectively ablated without collateral damage to the exposure
-    or outcome pathway
-  - When multiple parallel mediators with redundant function exist, so single-pathway ablation does not
-    fully block the effect
+  - When the intermediary population cannot be selectively ablated without collateral
+    damage to the exposure or outcome pathway
+  - When multiple parallel mediators with redundant function exist, so single-pathway
+    ablation does not fully block the effect
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Establish a necessary multiplicative mediation pathway by selectively ablating an intermediary
-    population, showing that the exposure has zero effect on the outcome when the intermediary is removed,
-    while the exposure itself remains elevated.
+  abstract_form: 'Establish a necessary multiplicative mediation pathway by selectively
+    ablating an intermediary population, showing that the exposure has zero effect
+    on the outcome when the intermediary is removed, while the exposure itself remains
+    elevated.
 
     '
-  before_state: 'A candidate exposure X (dietary compound) is correlated with a harmful outcome Y (pathological
-    endpoint), but the causal chain is unverified — X may act directly or through an unmeasured intermediary
-    M produced by a removable intermediary population.
+  before_state: 'A candidate exposure X (dietary compound) is correlated with a harmful
+    outcome Y (pathological endpoint), but the causal chain is unverified — X may
+    act directly or through an unmeasured intermediary M produced by a removable intermediary
+    population.
 
     '
-  obstacle: 'The exposure X is endogenously produced and cannot be selectively removed without removing
-    the outcome context; the intermediary population cannot be genetically modified in the host, only
-    ablated externally; and the intermediary M is a downstream product whose production depends on both
-    X and the intermediary population, creating a confounded association that cannot be resolved by observational
-    correlation alone.
+  obstacle: 'The exposure X is endogenously produced and cannot be selectively removed
+    without removing the outcome context; the intermediary population cannot be genetically
+    modified in the host, only ablated externally; and the intermediary M is a downstream
+    product whose production depends on both X and the intermediary population, creating
+    a confounded association that cannot be resolved by observational correlation
+    alone.
 
     '
-  transformation: '(1) Ablate the intermediary population (broad-spectrum antibiotic sterilization or
-    genetic germ-free rearing). (2) Re-administer the exposure X with a stable-isotope tracer to distinguish
-    intermediary-derived product from background. (3) Measure outcome Y and tracer-derived metabolite
-    M post-ablation. (4) If M ≈ 0 and Y-effect ≈ 0 despite X levels remaining equal or higher, the intermediary
-    is a necessary conduit. (5) Restore the intermediary population and confirm M and Y-effect recovery,
-    closing the causal loop.
+  transformation: '(1) Ablate the intermediary population (broad-spectrum antibiotic
+    sterilization or genetic germ-free rearing). (2) Re-administer the exposure X
+    with a stable-isotope tracer to distinguish intermediary-derived product from
+    background. (3) Measure outcome Y and tracer-derived metabolite M post-ablation.
+    (4) If M ≈ 0 and Y-effect ≈ 0 despite X levels remaining equal or higher, the
+    intermediary is a necessary conduit. (5) Restore the intermediary population and
+    confirm M and Y-effect recovery, closing the causal loop.
 
     '
-  invariant_exploited: 'Multiplicative interaction identity: Risk(X, Y) = f(X) · g(M), where g(0) = 0.
-    When the intermediary is ablated, g(M) collapses to zero, annihilating the X→Y pathway regardless
-    of X magnitude. This is a zero-forcing property of the mediation chain — the intermediary acts as
-    a multiplicative gate, not an additive confound.
+  invariant_exploited: 'Multiplicative interaction identity: Risk(X, Y) = f(X) · g(M),
+    where g(0) = 0. When the intermediary is ablated, g(M) collapses to zero, annihilating
+    the X→Y pathway regardless of X magnitude. This is a zero-forcing property of
+    the mediation chain — the intermediary acts as a multiplicative gate, not an additive
+    confound.
 
     '
-  cost_paid: 'Broad-spectrum ablation of the intermediary population is non-selective and disrupts all
-    functions of that population (not just the pathway under study), requiring a recovery period and limiting
-    the duration of clean causal inference. Isotope tracing requires mass-spectrometry-grade detection
-    limits. The ablation-restore cycle introduces temporal confounds (microbiota composition shifts during
-    recovery).
+  cost_paid: 'Broad-spectrum ablation of the intermediary population is non-selective
+    and disrupts all functions of that population (not just the pathway under study),
+    requiring a recovery period and limiting the duration of clean causal inference.
+    Isotope tracing requires mass-spectrometry-grade detection limits. The ablation-restore
+    cycle introduces temporal confounds (microbiota composition shifts during recovery).
 
     '
   preconditions:
-  - The intermediary population is externally removable (e.g., by antibiotics or germ-free rearing) without
-    directly altering the exposure or the outcome mechanism
-  - The exposure can be traced with a stable-isotope label to distinguish intermediary-derived product
-    from endogenous background
-  - The outcome can be quantified in a controlled model system where the exposure can be dosed independently
-  - The intermediary product (M) is detectable and distinguishable from background levels
+  - The intermediary population is externally removable (e.g., by antibiotics or germ-free
+    rearing) without directly altering the exposure or the outcome mechanism
+  - The exposure can be traced with a stable-isotope label to distinguish intermediary-derived
+    product from endogenous background
+  - The outcome can be quantified in a controlled model system where the exposure
+    can be dosed independently
+  - The intermediary product (M) is detectable and distinguishable from background
+    levels
   failure_modes:
-  - If multiple redundant intermediary populations or parallel metabolic pathways can produce M, single-population
-    ablation will not fully block the effect (partial, not complete, loss of M)
-  - If the exposure X has direct toxic effects on the outcome Y independent of M, ablation of the intermediary
-    will reduce but not eliminate the X→Y association, leading to underestimation of the mediation fraction
-  - If the intermediary population cannot be selectively ablated (e.g., essential commensals are co-killed),
-    collateral damage confounds the causal test
-  - If the tracer isotope is metabolized by non-target pathways, false-positive M signal obscures the
-    mediation test
+  - If multiple redundant intermediary populations or parallel metabolic pathways
+    can produce M, single-population ablation will not fully block the effect (partial,
+    not complete, loss of M)
+  - If the exposure X has direct toxic effects on the outcome Y independent of M,
+    ablation of the intermediary will reduce but not eliminate the X→Y association,
+    leading to underestimation of the mediation fraction
+  - If the intermediary population cannot be selectively ablated (e.g., essential
+    commensals are co-killed), collateral damage confounds the causal test
+  - If the tracer isotope is metabolized by non-target pathways, false-positive M
+    signal obscures the mediation test
 sources:
 - id: PMC-3650111
-  title: Intestinal microbiota metabolism of l-carnitine, a nutrient in red meat, promotes atherosclerosis
+  title: Intestinal microbiota metabolism of l-carnitine, a nutrient in red meat,
+    promotes atherosclerosis
   url: https://doi.org/10.1038/nm.3145
 solves:
 - P-intestinal-microbiota-metabolism-of-l-carnitine-a-nutrie
@@ -188,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

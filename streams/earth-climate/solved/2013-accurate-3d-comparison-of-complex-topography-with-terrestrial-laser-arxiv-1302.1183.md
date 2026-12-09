@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1302.1183
 kind: solved_problem
-title: 'Accurate 3D comparison of complex topography with terrestrial laser scanner: Application to the
-  Rangitikei canyon (N-Z)'
+title: 'Accurate 3D comparison of complex topography with terrestrial laser scanner:
+  Application to the Rangitikei canyon (N-Z)'
 year: 2013
 streams:
 - earth-climate
@@ -13,139 +13,160 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: cbed99ca8930851b11651cfac00ea4065345f74b9791436676a0896761a34d5b
-one_sentence_insight: Projecting laser-scanner point clouds onto locally estimated surface normals and
-  averaging within cylinders eliminates roughness-dependent bias, enabling millimeter-accurate change
-  detection on complex natural terrain.
-the_trick: Instead of measuring distance to a single nearest point, M3C2 defines a cylinder along the
-  local surface normal at each core point, projects both sub-clouds onto that axis, and computes the difference
-  of mean positions—averaging out instrument noise and surface roughness by a factor of √n. The confidence
-  interval is derived analytically from local roughness and point counts, giving statistically rigorous
+one_sentence_insight: Projecting laser-scanner point clouds onto locally estimated
+  surface normals and averaging within cylinders eliminates roughness-dependent bias,
+  enabling millimeter-accurate change detection on complex natural terrain.
+the_trick: Instead of measuring distance to a single nearest point, M3C2 defines a
+  cylinder along the local surface normal at each core point, projects both sub-clouds
+  onto that axis, and computes the difference of mean positions—averaging out instrument
+  noise and surface roughness by a factor of √n. The confidence interval is derived
+  analytically from local roughness and point counts, giving statistically rigorous
   uncertainty without interpolation or meshing.
-counterfactual: Without normal-direction projection and averaging, change detection on rough surfaces
-  remains confounded by point density and surface roughness, making it impossible to distinguish real
-  millimeter-scale erosion from measurement artifacts. Single-point distance methods inherit surface roughness
-  as error, which on self-affine terrain can exceed the actual displacement being measured.
+counterfactual: Without normal-direction projection and averaging, change detection
+  on rough surfaces remains confounded by point density and surface roughness, making
+  it impossible to distinguish real millimeter-scale erosion from measurement artifacts.
+  Single-point distance methods inherit surface roughness as error, which on self-affine
+  terrain can exceed the actual displacement being measured.
 enabling_conditions:
-- Local surface normals can be reliably estimated via PCA at an optimal scale D where the surface appears
-  most planar
-- Point density is sufficient to populate cylinders with ≥30 points per sub-cloud for meaningful averaging
-- Surface roughness within each projection cylinder is approximately Gaussian, validating the parametric
-  confidence interval
-- Co-registration uncertainty between surveys is small relative to scanner noise (e.g., <2 mm with bolt-mounted
-  targets)
-- Vegetation and non-ground returns can be filtered prior to comparison (e.g., CANUPO at 98% accuracy)
+- Local surface normals can be reliably estimated via PCA at an optimal scale D where
+  the surface appears most planar
+- Point density is sufficient to populate cylinders with ≥30 points per sub-cloud
+  for meaningful averaging
+- Surface roughness within each projection cylinder is approximately Gaussian, validating
+  the parametric confidence interval
+- Co-registration uncertainty between surveys is small relative to scanner noise (e.g.,
+  <2 mm with bolt-mounted targets)
+- Vegetation and non-ground returns can be filtered prior to comparison (e.g., CANUPO
+  at 98% accuracy)
 problem_structure:
-  objects: Two 3D point clouds representing the same terrain surface at different times, each containing
-    millions of irregularly spaced points with non-uniform density, occlusion gaps, and self-affine roughness
-    spanning 0.1–10 m scales.
-  unknown: The true surface displacement (change in position along the local normal) at each measurement
-    location, together with a confidence interval quantifying whether the displacement exceeds measurement
-    noise.
-  constraints: No homologous correspondence between clouds can be assumed; surfaces are self-affine with
-    Hurst exponent β from 0.1 to 0.88; point density varies spatially; occlusion creates missing data;
-    scanner noise is ~1.41 mm; registration uncertainty must be minimized independently.
-  objective: Detect and quantify true surface change at millimeter precision while providing statistically
-    rigorous confidence intervals that are independent of point density and surface roughness.
-  regime: Millimeter-scale displacements on rough natural surfaces where roughness amplitude is comparable
-    to or exceeds the displacement signal, requiring projection scales large enough for averaging but
-    small enough to preserve spatial resolution.
-  invariants: The local surface normal direction at each core point (estimated at optimal scale D); the
-    mean of the scanner noise distribution; the co-registration offset between the two surveys.
+  objects: Two 3D point clouds representing the same terrain surface at different
+    times, each containing millions of irregularly spaced points with non-uniform
+    density, occlusion gaps, and self-affine roughness spanning 0.1–10 m scales.
+  unknown: The true surface displacement (change in position along the local normal)
+    at each measurement location, together with a confidence interval quantifying
+    whether the displacement exceeds measurement noise.
+  constraints: No homologous correspondence between clouds can be assumed; surfaces
+    are self-affine with Hurst exponent β from 0.1 to 0.88; point density varies spatially;
+    occlusion creates missing data; scanner noise is ~1.41 mm; registration uncertainty
+    must be minimized independently.
+  objective: Detect and quantify true surface change at millimeter precision while
+    providing statistically rigorous confidence intervals that are independent of
+    point density and surface roughness.
+  regime: Millimeter-scale displacements on rough natural surfaces where roughness
+    amplitude is comparable to or exceeds the displacement signal, requiring projection
+    scales large enough for averaging but small enough to preserve spatial resolution.
+  invariants: The local surface normal direction at each core point (estimated at
+    optimal scale D); the mean of the scanner noise distribution; the co-registration
+    offset between the two surveys.
 failed_attempts:
 - approach: DEM of Difference (DoD)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Griding the point cloud imposes a fixed resolution that limits detail, and interpolation
-    of missing data from occlusion introduces unknown uncertainty that cannot be quantified or controlled.
+  why_it_failed: Griding the point cloud imposes a fixed resolution that limits detail,
+    and interpolation of missing data from occlusion introduces unknown uncertainty
+    that cannot be quantified or controlled.
   span: s:006
 - approach: Cloud-to-Cloud (C2C) closest-point distance
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: For small displacements the measured distance depends on both surface roughness and point
-    density; when roughness equals point spacing, C2C can be worse than doing nothing, making it impossible
-    to separate real change from measurement artifact.
+  why_it_failed: For small displacements the measured distance depends on both surface
+    roughness and point density; when roughness equals point spacing, C2C can be worse
+    than doing nothing, making it impossible to separate real change from measurement
+    artifact.
   span: s:005
 - approach: Cloud-to-Mesh (C2M) distance to reference mesh
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Meshing the reference cloud improves accuracy over C2C but still exhibits large variability
-    (1.00 mm standard deviation vs. 0.15 mm for M3C2 in controlled tests) and requires manual meshing,
-    while still measuring distance to a single point that inherits roughness as error.
+  why_it_failed: Meshing the reference cloud improves accuracy over C2C but still
+    exhibits large variability (1.00 mm standard deviation vs. 0.15 mm for M3C2 in
+    controlled tests) and requires manual meshing, while still measuring distance
+    to a single point that inherits roughness as error.
   span: s:015
 operator_interface:
   requires:
-  - Two co-registered point clouds sampled from the same underlying surface at different times
-  - Locally estimable surface normals (sufficient point density within a neighborhood of radius D/2)
+  - Two co-registered point clouds sampled from the same underlying surface at different
+    times
+  - Locally estimable surface normals (sufficient point density within a neighborhood
+    of radius D/2)
   - Registration uncertainty bounded and known (e.g., < 2 mm via physical targets)
-  - Pre-classification or filtering of non-surface returns (e.g., vegetation) to avoid contaminating sub-clouds
+  - Pre-classification or filtering of non-surface returns (e.g., vegetation) to avoid
+    contaminating sub-clouds
   produces:
-  - Per-core-point signed distance along local normal with statistically rigorous 95% confidence interval
-  - Roughness-independent change detection where LOD scales as 1/sqrt(n) with point count
+  - Per-core-point signed distance along local normal with statistically rigorous
+    95% confidence interval
+  - Roughness-independent change detection where LOD scales as 1/sqrt(n) with point
+    count
   - Multiscale characterization of surface roughness via sigma(d) profile
   conflicts_with:
-  - Surfaces where roughness is strongly non-Gaussian at all accessible projection scales (parametric
-    CI underestimates uncertainty)
-  - Surfaces where optimal normal scale D is smaller than dominant roughness wavelength (normal orientation
-    error exceeds tolerance)
-  - Regions with severe occlusion where one cloud has no points inside the projection cylinder
+  - Surfaces where roughness is strongly non-Gaussian at all accessible projection
+    scales (parametric CI underestimates uncertainty)
+  - Surfaces where optimal normal scale D is smaller than dominant roughness wavelength
+    (normal orientation error exceeds tolerance)
+  - Regions with severe occlusion where one cloud has no points inside the projection
+    cylinder
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Replace a single-point nearest-neighbor distance between two noisy sets on a rough manifold
-    with a normal-direction cylindrical projection and mean-position difference, evaluated at a locally
-    optimized scale, yielding a roughness-independent estimator whose variance decreases as 1/sqrt(n)
-    with sample count.
+  abstract_form: 'Replace a single-point nearest-neighbor distance between two noisy
+    sets on a rough manifold with a normal-direction cylindrical projection and mean-position
+    difference, evaluated at a locally optimized scale, yielding a roughness-independent
+    estimator whose variance decreases as 1/sqrt(n) with sample count.
 
     '
-  before_state: 'Two noisy, irregularly spaced point sets sampled from a self-affine rough surface at
-    different times, with spatially varying point density and roughness, co-registered but lacking any
-    assumed point-to-point correspondence.
+  before_state: 'Two noisy, irregularly spaced point sets sampled from a self-affine
+    rough surface at different times, with spatially varying point density and roughness,
+    co-registered but lacking any assumed point-to-point correspondence.
 
     '
-  obstacle: 'Single-point closest-distance measurements inherit surface roughness and point-spacing noise
-    as measurement error; when roughness amplitude is comparable to point spacing, the measured distance
-    is dominated by geometric artifacts rather than true displacement, making it impossible to distinguish
-    real change from noise.
+  obstacle: 'Single-point closest-distance measurements inherit surface roughness
+    and point-spacing noise as measurement error; when roughness amplitude is comparable
+    to point spacing, the measured distance is dominated by geometric artifacts rather
+    than true displacement, making it impossible to distinguish real change from noise.
 
     '
-  transformation: '(1) Estimate local surface normal via PCA on a neighborhood of radius D/2, selecting
-    D_opt by minimizing the third eigenvalue (planarity criterion). (2) Define a cylinder of diameter
-    d along the estimated normal at each core point. (3) Project both point clouds onto the cylinder axis
-    and compute mean positions. (4) Report the difference of means as the signed distance, with a confidence
-    interval derived from local roughness sigma(d), point counts n1, n2, and registration uncertainty.
+  transformation: '(1) Estimate local surface normal via PCA on a neighborhood of
+    radius D/2, selecting D_opt by minimizing the third eigenvalue (planarity criterion).
+    (2) Define a cylinder of diameter d along the estimated normal at each core point.
+    (3) Project both point clouds onto the cylinder axis and compute mean positions.
+    (4) Report the difference of means as the signed distance, with a confidence interval
+    derived from local roughness sigma(d), point counts n1, n2, and registration uncertainty.
 
     '
-  invariant_exploited: 'The mean of n independent projections onto a fixed axis has variance sigma^2/n
-    (central limit theorem for n > 4), so averaging over a cylinder of sufficient diameter d reduces the
-    roughness-induced noise by sqrt(n), decoupling the measurement from surface roughness amplitude.
+  invariant_exploited: 'The mean of n independent projections onto a fixed axis has
+    variance sigma^2/n (central limit theorem for n > 4), so averaging over a cylinder
+    of sufficient diameter d reduces the roughness-induced noise by sqrt(n), decoupling
+    the measurement from surface roughness amplitude.
 
     '
-  cost_paid: 'Spatial resolution is traded for statistical precision: larger projection diameter d averages
-    over more points (reducing LOD by sqrt(n)) but smooths over genuine sub-d-scale features. The optimal
-    scale D for normal estimation must be chosen per-site and per-region, adding a scale-selection overhead.
-    The parametric confidence interval assumes Gaussian roughness, which fails on strongly non-Gaussian
+  cost_paid: 'Spatial resolution is traded for statistical precision: larger projection
+    diameter d averages over more points (reducing LOD by sqrt(n)) but smooths over
+    genuine sub-d-scale features. The optimal scale D for normal estimation must be
+    chosen per-site and per-region, adding a scale-selection overhead. The parametric
+    confidence interval assumes Gaussian roughness, which fails on strongly non-Gaussian
     (e.g., boulder-armored) surfaces.
 
     '
   preconditions:
   - Two co-registered point clouds with known registration uncertainty
-  - Sufficient point density within the projection cylinder to yield n >= ~30 points per cloud for reliable
-    mean estimation
-  - Surface normals estimable at the chosen scale D (local neighborhood must contain enough points for
-    stable PCA)
-  - Roughness approximately Gaussian at the chosen projection scale d for the parametric CI to be valid
+  - Sufficient point density within the projection cylinder to yield n >= ~30 points
+    per cloud for reliable mean estimation
+  - Surface normals estimable at the chosen scale D (local neighborhood must contain
+    enough points for stable PCA)
+  - Roughness approximately Gaussian at the chosen projection scale d for the parametric
+    CI to be valid
   failure_modes:
-  - On strongly non-Gaussian roughness (e.g., meter-scale boulders), increasing projection scale d paradoxically
-    increases false-positive detection rate because the parametric CI underestimates true uncertainty
-  - When optimal normal scale D is smaller than dominant roughness features, normal orientation errors
-    exceed 10%, corrupting the projection axis
-  - Severe occlusion creates empty cylinders where one or both sub-clouds have insufficient points, requiring
-    multi-pass strategies to maximize coverage
-  - For surfaces with Hurst exponent beta > 0.5, LOD decreases very slowly with projection scale (as d^{-0.07}),
-    providing little statistical benefit from increasing d
+  - On strongly non-Gaussian roughness (e.g., meter-scale boulders), increasing projection
+    scale d paradoxically increases false-positive detection rate because the parametric
+    CI underestimates true uncertainty
+  - When optimal normal scale D is smaller than dominant roughness features, normal
+    orientation errors exceed 10%, corrupting the projection axis
+  - Severe occlusion creates empty cylinders where one or both sub-clouds have insufficient
+    points, requiring multi-pass strategies to maximize coverage
+  - For surfaces with Hurst exponent beta > 0.5, LOD decreases very slowly with projection
+    scale (as d^{-0.07}), providing little statistical benefit from increasing d
 sources:
 - id: ARXIV-1302.1183
-  title: 'Accurate 3D comparison of complex topography with terrestrial laser scanner: Application to
-    the Rangitikei canyon (N-Z)'
+  title: 'Accurate 3D comparison of complex topography with terrestrial laser scanner:
+    Application to the Rangitikei canyon (N-Z)'
   url: https://doi.org/10.1016/j.isprsjprs.2013.04.009
 solves:
 - P-accurate-3d-comparison-of-complex-topography-with-terres
@@ -190,6 +211,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-7337733
 kind: solved_problem
-title: Enhanced secondary pollution offset reduction of primary emissions during COVID-19 lockdown in
-  China
+title: Enhanced secondary pollution offset reduction of primary emissions during COVID-19
+  lockdown in China
 year: 2020
 streams:
 - earth-climate
@@ -13,130 +13,150 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: a4f1483d7693a8a3a87ed9d3b341c0c2337165957f82452f86d10420d74815f8
-one_sentence_insight: A >60% NOₓ cut during China's 2020 lockdown paradoxically raised PM₂.₅ because nonlinear
-  oxidant chemistry amplified secondary aerosol formation enough to offset primary emission reductions.
-the_trick: The authors exploited the unprecedentedly large and unbalanced NOₓ reduction as a natural controlled
-  perturbation, combining ground-based PM₂.₅ chemical composition networks, TROPOMI satellite NO₂ retrievals,
-  and hundreds of parallel WRF-Chem sensitivity simulations. They used the SNAO/EC ratio as a diagnostic
-  to disentangle primary from secondary aerosol dynamics, mapping the nonlinear response surface and identifying
-  a tipping point beyond which further NOₓ cuts would actually decrease oxidizing capacity.
-counterfactual: Without the extreme, unbalanced 60%–70% NOₓ reduction, the nonlinear oxidant feedback
-  (O₃ rise, NO₃ radical enhancement, accelerated sulfate formation) would not have triggered, and PM₂.₅
-  would have declined proportionally with primary emissions. Prior moderate-reduction events (2008 Olympics,
-  2014 APEC) never pushed the system into this nonlinear regime, so the offsetting mechanism remained
-  invisible.
+one_sentence_insight: A >60% NOₓ cut during China's 2020 lockdown paradoxically raised
+  PM₂.₅ because nonlinear oxidant chemistry amplified secondary aerosol formation
+  enough to offset primary emission reductions.
+the_trick: The authors exploited the unprecedentedly large and unbalanced NOₓ reduction
+  as a natural controlled perturbation, combining ground-based PM₂.₅ chemical composition
+  networks, TROPOMI satellite NO₂ retrievals, and hundreds of parallel WRF-Chem sensitivity
+  simulations. They used the SNAO/EC ratio as a diagnostic to disentangle primary
+  from secondary aerosol dynamics, mapping the nonlinear response surface and identifying
+  a tipping point beyond which further NOₓ cuts would actually decrease oxidizing
+  capacity.
+counterfactual: Without the extreme, unbalanced 60%–70% NOₓ reduction, the nonlinear
+  oxidant feedback (O₃ rise, NO₃ radical enhancement, accelerated sulfate formation)
+  would not have triggered, and PM₂.₅ would have declined proportionally with primary
+  emissions. Prior moderate-reduction events (2008 Olympics, 2014 APEC) never pushed
+  the system into this nonlinear regime, so the offsetting mechanism remained invisible.
 enabling_conditions:
-- Extreme and unbalanced NOₓ emission reduction (60%–70% in eastern China) pushing atmosphere into nonlinear
-  chemistry regime
-- High-density ground monitoring network (>1500 stations) with PM₂.₅ chemical composition data from >40
-  cities
-- TROPOMI satellite providing real-time tropospheric NO₂ column retrievals at fine spatial resolution
-- WRF-Chem model capable of running hundreds of parallel sensitivity simulations across NOₓ/VOC reduction
-  scenarios
-- EC as a conserved primary-emission tracer enabling SNAO/EC ratio diagnostic for secondary fraction
+- Extreme and unbalanced NOₓ emission reduction (60%–70% in eastern China) pushing
+  atmosphere into nonlinear chemistry regime
+- High-density ground monitoring network (>1500 stations) with PM₂.₅ chemical composition
+  data from >40 cities
+- TROPOMI satellite providing real-time tropospheric NO₂ column retrievals at fine
+  spatial resolution
+- WRF-Chem model capable of running hundreds of parallel sensitivity simulations across
+  NOₓ/VOC reduction scenarios
+- EC as a conserved primary-emission tracer enabling SNAO/EC ratio diagnostic for
+  secondary fraction
 problem_structure:
-  objects: Coupled atmospheric chemical species (NOₓ, VOCs, O₃, NO₃ radical, SO₂, NH₃) and PM₂.₅ aerosol
-    components partitioned into primary (EC) and secondary (sulfate, nitrate, ammonium, organic matter)
-    fractions, observed across a regional monitoring network and simulated via WRF-Chem.
-  unknown: The nonlinear response surface mapping NOₓ and VOC emission reduction percentages to changes
-    in oxidizing capacity (O₃, NO₃ radical concentrations) and secondary aerosol formation rates, including
-    the tipping point beyond which further NOₓ cuts decrease oxidizing capacity.
-  constraints: EC is primarily from direct emissions and serves as a conserved tracer; nighttime chemistry
-    (midnight to ~9:00 LT) drives NO₃ radical enhancement; regional heterogeneity (BTH vs. YRD) imposes
-    different local NOₓ regimes and solar radiation conditions; the system is nonlinear and non-monotonic
-    in NOₓ reduction.
-  objective: Identify and quantify the tipping point in NOₓ reduction beyond which secondary aerosol formation
-    offsets primary emission cuts, and determine the coupled nonlinear response of O₃, NO₃, and SNAO/EC
-    ratios to emission perturbations.
-  regime: Extreme emission-reduction regime (60%–80% cuts in traffic-related NOₓ) far beyond previously
-    studied moderate reductions, placing the atmosphere in a nonlinear chemical regime where linear source-receptor
-    relationships break down.
-  invariants: Elemental carbon (EC) remains a conserved primary-emission tracer unaffected by secondary
-    chemistry; total anthropogenic emission sectors (traffic, industry, power) maintain fixed proportional
-    contributions; boundary-layer dynamics and nighttime radical chemistry pathways remain structurally
-    unchanged despite concentration shifts.
+  objects: Coupled atmospheric chemical species (NOₓ, VOCs, O₃, NO₃ radical, SO₂,
+    NH₃) and PM₂.₅ aerosol components partitioned into primary (EC) and secondary
+    (sulfate, nitrate, ammonium, organic matter) fractions, observed across a regional
+    monitoring network and simulated via WRF-Chem.
+  unknown: The nonlinear response surface mapping NOₓ and VOC emission reduction percentages
+    to changes in oxidizing capacity (O₃, NO₃ radical concentrations) and secondary
+    aerosol formation rates, including the tipping point beyond which further NOₓ
+    cuts decrease oxidizing capacity.
+  constraints: EC is primarily from direct emissions and serves as a conserved tracer;
+    nighttime chemistry (midnight to ~9:00 LT) drives NO₃ radical enhancement; regional
+    heterogeneity (BTH vs. YRD) imposes different local NOₓ regimes and solar radiation
+    conditions; the system is nonlinear and non-monotonic in NOₓ reduction.
+  objective: Identify and quantify the tipping point in NOₓ reduction beyond which
+    secondary aerosol formation offsets primary emission cuts, and determine the coupled
+    nonlinear response of O₃, NO₃, and SNAO/EC ratios to emission perturbations.
+  regime: Extreme emission-reduction regime (60%–80% cuts in traffic-related NOₓ)
+    far beyond previously studied moderate reductions, placing the atmosphere in a
+    nonlinear chemical regime where linear source-receptor relationships break down.
+  invariants: Elemental carbon (EC) remains a conserved primary-emission tracer unaffected
+    by secondary chemistry; total anthropogenic emission sectors (traffic, industry,
+    power) maintain fixed proportional contributions; boundary-layer dynamics and
+    nighttime radical chemistry pathways remain structurally unchanged despite concentration
+    shifts.
 failed_attempts:
-- approach: Moderate-reduction emission control studies (2008 Beijing Olympics, 2014 APEC meeting)
+- approach: Moderate-reduction emission control studies (2008 Beijing Olympics, 2014
+    APEC meeting)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These studies never observed a pronounced increase in secondary pollutants like O₃ and
-    PM₂.₅ because the emission reductions were too moderate to push the atmospheric system into the nonlinear
-    regime where oxidant feedback amplifies secondary aerosol formation.
+  why_it_failed: These studies never observed a pronounced increase in secondary pollutants
+    like O₃ and PM₂.₅ because the emission reductions were too moderate to push the
+    atmospheric system into the nonlinear regime where oxidant feedback amplifies
+    secondary aerosol formation.
   span: s:007
 - approach: Existing air quality models for characterizing secondary PM
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Existing models still faced challenges accurately characterizing secondary PM because
-    the coupled nonlinear chemistry between NOₓ, VOCs, O₃, and the NO₃ radical was not well constrained
-    under conditions of precipitous emission cuts.
+  why_it_failed: Existing models still faced challenges accurately characterizing
+    secondary PM because the coupled nonlinear chemistry between NOₓ, VOCs, O₃, and
+    the NO₃ radical was not well constrained under conditions of precipitous emission
+    cuts.
   span: s:023
 operator_interface:
   requires:
-  - A coupled nonlinear system with at least one feedback loop whose sign or magnitude changes under large
-    perturbation
-  - At least one observable species that is purely primary (no secondary source) to serve as a ratio denominator
-  - Ability to run or simulate a controlled perturbation large enough to exit the linear-response regime
-  - Spatially resolved measurements or simulations to detect region-dependent sign reversals
+  - A coupled nonlinear system with at least one feedback loop whose sign or magnitude
+    changes under large perturbation
+  - At least one observable species that is purely primary (no secondary source) to
+    serve as a ratio denominator
+  - Ability to run or simulate a controlled perturbation large enough to exit the
+    linear-response regime
+  - Spatially resolved measurements or simulations to detect region-dependent sign
+    reversals
   produces:
-  - Quantified offset fraction showing how much secondary formation cancels primary reduction
+  - Quantified offset fraction showing how much secondary formation cancels primary
+    reduction
   - Identified tipping-point threshold beyond which the feedback reverses sign
-  - Diagnostic ratio (secondary/primary-tracer) that isolates the nonlinear feedback contribution
+  - Diagnostic ratio (secondary/primary-tracer) that isolates the nonlinear feedback
+    contribution
   conflicts_with:
-  - Perturbation magnitude below the nonlinear tipping point, where linear superposition holds and no
-    offset occurs
-  - Systems where the primary tracer itself has a significant secondary source, invalidating the ratio
-    diagnostic
-  - Regions where local chemistry (e.g., radiation levels, precursor availability) suppresses the feedback,
-    yielding no measurable offset
+  - Perturbation magnitude below the nonlinear tipping point, where linear superposition
+    holds and no offset occurs
+  - Systems where the primary tracer itself has a significant secondary source, invalidating
+    the ratio diagnostic
+  - Regions where local chemistry (e.g., radiation levels, precursor availability)
+    suppresses the feedback, yielding no measurable offset
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'A large perturbation to one input of a coupled nonlinear system triggers a compensatory
-    feedback loop that partially or fully offsets the intended output reduction, with a tipping point
-    beyond which the feedback reverses sign.
+  abstract_form: 'A large perturbation to one input of a coupled nonlinear system
+    triggers a compensatory feedback loop that partially or fully offsets the intended
+    output reduction, with a tipping point beyond which the feedback reverses sign.
 
     '
-  before_state: 'A coupled system in a regime where output scales approximately linearly with input; reducing
-    one input proportionally reduces the output.
+  before_state: 'A coupled system in a regime where output scales approximately linearly
+    with input; reducing one input proportionally reduces the output.
 
     '
-  obstacle: 'The system contains a nonlinear feedback loop (e.g., oxidant chemistry) whose response is
-    negligible under moderate perturbation but becomes dominant under extreme perturbation, causing the
-    output to resist proportional reduction.
+  obstacle: 'The system contains a nonlinear feedback loop (e.g., oxidant chemistry)
+    whose response is negligible under moderate perturbation but becomes dominant
+    under extreme perturbation, causing the output to resist proportional reduction.
 
     '
-  transformation: 'Apply a perturbation large enough to push the system past a nonlinear tipping point,
-    then use a primary-tracer ratio diagnostic (secondary species / conserved primary tracer) to isolate
-    and quantify the compensatory feedback contribution, and map the response surface via parallel sensitivity
-    simulations to locate the tipping point.
+  transformation: 'Apply a perturbation large enough to push the system past a nonlinear
+    tipping point, then use a primary-tracer ratio diagnostic (secondary species /
+    conserved primary tracer) to isolate and quantify the compensatory feedback contribution,
+    and map the response surface via parallel sensitivity simulations to locate the
+    tipping point.
 
     '
-  invariant_exploited: 'Conservation of a purely primary tracer (no secondary source) provides a fixed
-    reference against which changes in secondary production can be unambiguously attributed to the nonlinear
-    feedback rather than to dilution or transport.
+  invariant_exploited: 'Conservation of a purely primary tracer (no secondary source)
+    provides a fixed reference against which changes in secondary production can be
+    unambiguously attributed to the nonlinear feedback rather than to dilution or
+    transport.
 
     '
-  cost_paid: 'Requires a perturbation large enough to exit the linear regime (which may be impractical
-    or costly in real systems); the ratio diagnostic assumes the primary tracer has negligible secondary
-    formation; sensitivity simulations are computationally expensive when the response surface is high-dimensional.
+  cost_paid: 'Requires a perturbation large enough to exit the linear regime (which
+    may be impractical or costly in real systems); the ratio diagnostic assumes the
+    primary tracer has negligible secondary formation; sensitivity simulations are
+    computationally expensive when the response surface is high-dimensional.
 
     '
   preconditions:
-  - At least one species in the system is purely primary (no secondary source) to serve as a ratio denominator
-  - The feedback loop involves at least two coupled nonlinear pathways whose interaction is superlinear
-    under large perturbation
-  - Spatially resolved observations or simulations are available to detect region-dependent sign reversals
-    in the feedback
+  - At least one species in the system is purely primary (no secondary source) to
+    serve as a ratio denominator
+  - The feedback loop involves at least two coupled nonlinear pathways whose interaction
+    is superlinear under large perturbation
+  - Spatially resolved observations or simulations are available to detect region-dependent
+    sign reversals in the feedback
   failure_modes:
-  - Perturbation magnitude stays below the nonlinear tipping point, so the system remains in the linear
-    regime and no offset is observed
-  - The primary tracer itself acquires a significant secondary source under the perturbation, corrupting
-    the ratio diagnostic
-  - Regional heterogeneity in precursor availability or radiation causes the feedback to reverse sign
-    in some sub-regions, making a single global offset fraction misleading
+  - Perturbation magnitude stays below the nonlinear tipping point, so the system
+    remains in the linear regime and no offset is observed
+  - The primary tracer itself acquires a significant secondary source under the perturbation,
+    corrupting the ratio diagnostic
+  - Regional heterogeneity in precursor availability or radiation causes the feedback
+    to reverse sign in some sub-regions, making a single global offset fraction misleading
 sources:
 - id: PMC-7337733
-  title: Enhanced secondary pollution offset reduction of primary emissions during COVID-19 lockdown in
-    China
+  title: Enhanced secondary pollution offset reduction of primary emissions during
+    COVID-19 lockdown in China
   url: https://doi.org/10.1093/nsr/nwaa137
 solves:
 - P-enhanced-secondary-pollution-offset-reduction-of-primary
@@ -179,6 +199,7 @@ provenance:
     exec_on: eng-09
     box: BoxC
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

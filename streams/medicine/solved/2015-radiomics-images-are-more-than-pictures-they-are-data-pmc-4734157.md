@@ -12,172 +12,194 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: fbd50b3c90f784f5b49c2dfbb60a1f6ac47acb0a37b20c45c5af990100ff382c
-one_sentence_insight: Radiomics converts routine medical images into hundreds of quantitative texture,
-  shape, and intensity features mined with machine learning to reveal tumor heterogeneity invisible to
-  visual inspection.
-the_trick: Instead of treating images as pictures for human visual reading, radiomics systematically extracts
-  first-order (histogram), second-order (texture), and higher-order (wavelet, fractal) statistical features
-  from segmented tumor volumes, turning pixel arrays into high-dimensional structured data. These features
-  are then combined with clinical and genomic covariates in a bioinformatics pipeline—dimensionality is
-  collapsed by clustering highly correlated features (R² > 0.95) and selecting representatives—so that
-  classifier models can be trained on the resulting compact feature space.
-counterfactual: Without radiomics, tumor heterogeneity at the phenotypic, physiologic, and genomic level
-  remains locked inside pixel arrays accessible only through subjective visual inspection, leaving clinicians
-  blind to spatially resolved in vivo biomarkers that could predict treatment response and resistance.
-  The vast quantitative signal in millions of voxels per scan is discarded, and histopathology error rates
-  as high as 23% persist unmitigated.
+one_sentence_insight: Radiomics converts routine medical images into hundreds of quantitative
+  texture, shape, and intensity features mined with machine learning to reveal tumor
+  heterogeneity invisible to visual inspection.
+the_trick: Instead of treating images as pictures for human visual reading, radiomics
+  systematically extracts first-order (histogram), second-order (texture), and higher-order
+  (wavelet, fractal) statistical features from segmented tumor volumes, turning pixel
+  arrays into high-dimensional structured data. These features are then combined with
+  clinical and genomic covariates in a bioinformatics pipeline—dimensionality is collapsed
+  by clustering highly correlated features (R² > 0.95) and selecting representatives—so
+  that classifier models can be trained on the resulting compact feature space.
+counterfactual: Without radiomics, tumor heterogeneity at the phenotypic, physiologic,
+  and genomic level remains locked inside pixel arrays accessible only through subjective
+  visual inspection, leaving clinicians blind to spatially resolved in vivo biomarkers
+  that could predict treatment response and resistance. The vast quantitative signal
+  in millions of voxels per scan is discarded, and histopathology error rates as high
+  as 23% persist unmitigated.
 enabling_conditions:
-- Standard-of-care digital images (CT, MR, PET) already acquired for virtually every cancer patient, providing
-  an existing big-data source without additional imaging
-- Computer-assisted segmentation with manual curation to achieve reproducible volume-of-interest delineation
-  despite interoperator variability
-- Systematic dimensionality reduction via covariance-based clustering (R² > 0.95 threshold) to collapse
-  hundreds of correlated features into non-redundant representatives
-- Sufficient sample sizes following the 10-patients-per-feature rule of thumb to avoid overfitting in
-  high-dimensional feature spaces
-- Standardization efforts (QIN, QIBA) providing consensus acquisition and reconstruction profiles to reduce
-  non-biologic variance across centers
+- Standard-of-care digital images (CT, MR, PET) already acquired for virtually every
+  cancer patient, providing an existing big-data source without additional imaging
+- Computer-assisted segmentation with manual curation to achieve reproducible volume-of-interest
+  delineation despite interoperator variability
+- Systematic dimensionality reduction via covariance-based clustering (R² > 0.95 threshold)
+  to collapse hundreds of correlated features into non-redundant representatives
+- Sufficient sample sizes following the 10-patients-per-feature rule of thumb to avoid
+  overfitting in high-dimensional feature spaces
+- Standardization efforts (QIN, QIBA) providing consensus acquisition and reconstruction
+  profiles to reduce non-biologic variance across centers
 problem_structure:
-  objects: Three-dimensional digital medical images (CT, MR, PET) represented as voxel intensity arrays;
-    segmented volumes of interest (VOIs) and subvolumes ("habitats") carved from those arrays; high-dimensional
-    feature vectors composed of first-order, second-order, and higher-order statistical descriptors extracted
-    from each VOI.
-  unknown: A mapping from the high-dimensional radiomic feature space (plus clinical and genomic covariates)
-    to clinically meaningful labels—diagnostic class, prognostic outcome, or treatment-response prediction—that
-    cannot be determined by visual inspection alone.
-  constraints: Feature extraction is bounded by segmentation reproducibility (high interoperator variability
-    for indistinct tumor borders); acquisition protocol heterogeneity across centers introduces non-biologic
-    variance; feature dimensionality (up to 662+) must be reduced to satisfy the 10-samples-per-feature
-    sample-size constraint; radiomic features capture correlations, not causal genetic content.
-  objective: Build validated classifier models (supervised or unsupervised) that discriminate diagnostic,
-    prognostic, or predictive outcomes from radiomic features, achieving reproducible performance across
-    independent cohorts while controlling overfitting through dimensionality reduction and adequate cohort
-    sizing.
-  regime: High-dimensional, low-sample-size regime typical of medical imaging studies (hundreds of features,
-    tens to hundreds of patients); requires careful statistical learning to avoid the curse of dimensionality;
-    validated across multi-institutional cohorts to test generalizability.
-  invariants: Tumor heterogeneity is a persistent biological property reflected in image intensity distributions;
-    the spatial and textural statistics of voxel intensities within a segmented VOI are invariant to the
-    visual interpretation method; the mathematical definitions of first-, second-, and higher-order features
-    remain fixed regardless of tumor type or imaging modality.
+  objects: Three-dimensional digital medical images (CT, MR, PET) represented as voxel
+    intensity arrays; segmented volumes of interest (VOIs) and subvolumes ("habitats")
+    carved from those arrays; high-dimensional feature vectors composed of first-order,
+    second-order, and higher-order statistical descriptors extracted from each VOI.
+  unknown: A mapping from the high-dimensional radiomic feature space (plus clinical
+    and genomic covariates) to clinically meaningful labels—diagnostic class, prognostic
+    outcome, or treatment-response prediction—that cannot be determined by visual
+    inspection alone.
+  constraints: Feature extraction is bounded by segmentation reproducibility (high
+    interoperator variability for indistinct tumor borders); acquisition protocol
+    heterogeneity across centers introduces non-biologic variance; feature dimensionality
+    (up to 662+) must be reduced to satisfy the 10-samples-per-feature sample-size
+    constraint; radiomic features capture correlations, not causal genetic content.
+  objective: Build validated classifier models (supervised or unsupervised) that discriminate
+    diagnostic, prognostic, or predictive outcomes from radiomic features, achieving
+    reproducible performance across independent cohorts while controlling overfitting
+    through dimensionality reduction and adequate cohort sizing.
+  regime: High-dimensional, low-sample-size regime typical of medical imaging studies
+    (hundreds of features, tens to hundreds of patients); requires careful statistical
+    learning to avoid the curse of dimensionality; validated across multi-institutional
+    cohorts to test generalizability.
+  invariants: Tumor heterogeneity is a persistent biological property reflected in
+    image intensity distributions; the spatial and textural statistics of voxel intensities
+    within a segmented VOI are invariant to the visual interpretation method; the
+    mathematical definitions of first-, second-, and higher-order features remain
+    fixed regardless of tumor type or imaging modality.
 failed_attempts:
-- approach: Traditional computer-aided diagnosis (CAD) systems designed as standalone FDA-designated tools
-    delivering a single binary answer (presence or absence of a lesion)
+- approach: Traditional computer-aided diagnosis (CAD) systems designed as standalone
+    FDA-designated tools delivering a single binary answer (presence or absence of
+    a lesion)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Traditional CAD systems were fundamentally limited to a single binary output—lesion present
-    or absent—and could not capture the rich, high-dimensional quantitative information embedded in tumor
-    texture, shape, and intensity heterogeneity that radiomics later extracted systematically.
+  why_it_failed: Traditional CAD systems were fundamentally limited to a single binary
+    output—lesion present or absent—and could not capture the rich, high-dimensional
+    quantitative information embedded in tumor texture, shape, and intensity heterogeneity
+    that radiomics later extracted systematically.
   span: s:004
-- approach: Visual interpretation of medical images by radiologists as the sole diagnostic method
+- approach: Visual interpretation of medical images by radiologists as the sole diagnostic
+    method
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Visual interpretation alone could not reveal tumor heterogeneity because spatial and
-    contrast limitations of digital images prevented detailed analysis of subvolumes within tumors, leaving
-    critical prognostic information inaccessible.
+  why_it_failed: Visual interpretation alone could not reveal tumor heterogeneity
+    because spatial and contrast limitations of digital images prevented detailed
+    analysis of subvolumes within tumors, leaving critical prognostic information
+    inaccessible.
   span: s:021
-- approach: Unstandardized multi-center image acquisition and reconstruction protocols feeding into numerical
-    analysis
+- approach: Unstandardized multi-center image acquisition and reconstruction protocols
+    feeding into numerical analysis
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without standardized acquisition and reconstruction protocols across imaging centers,
-    variations in imaging parameters introduced changes in extracted features that were not due to underlying
-    biologic effects, undermining reproducibility and confounding genuine signal with protocol noise.
+  why_it_failed: Without standardized acquisition and reconstruction protocols across
+    imaging centers, variations in imaging parameters introduced changes in extracted
+    features that were not due to underlying biologic effects, undermining reproducibility
+    and confounding genuine signal with protocol noise.
   span: s:017
-- approach: Manual segmentation of volumes of interest without computer assistance or reproducibility
-    benchmarks
+- approach: Manual segmentation of volumes of interest without computer assistance
+    or reproducibility benchmarks
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Segmentation suffered from high interoperator variability with ongoing debate over whether
-    to seek ground truth or reproducibility, making downstream feature extraction unreliable and non-replicable
-    across operators and sites.
+  why_it_failed: Segmentation suffered from high interoperator variability with ongoing
+    debate over whether to seek ground truth or reproducibility, making downstream
+    feature extraction unreliable and non-replicable across operators and sites.
   span: s:024
-- approach: Naive extraction of all available features (hundreds to 600+) without dimensionality reduction
-    in small patient cohorts
+- approach: Naive extraction of all available features (hundreds to 600+) without
+    dimensionality reduction in small patient cohorts
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The sheer dimensionality of extractable features (hundreds to over 600) created a severe
-    overfitting risk in the typically small medical imaging cohorts, and systematic dimensionality reduction
-    strategies had not yet been established to manage this explosion.
+  why_it_failed: The sheer dimensionality of extractable features (hundreds to over
+    600) created a severe overfitting risk in the typically small medical imaging
+    cohorts, and systematic dimensionality reduction strategies had not yet been established
+    to manage this explosion.
   span: s:028
 operator_interface:
   requires:
-  - Segmented region-of-interest volumes from standard-of-care digital scans (discrete voxel arrays with
-    calibrated intensity values)
-  - Sufficient sample size satisfying the 10-samples-per-feature rule of thumb for downstream model fitting
-  - Standardized or harmonized acquisition protocols to minimize non-biologic variance in extracted features
+  - Segmented region-of-interest volumes from standard-of-care digital scans (discrete
+    voxel arrays with calibrated intensity values)
+  - Sufficient sample size satisfying the 10-samples-per-feature rule of thumb for
+    downstream model fitting
+  - Standardized or harmonized acquisition protocols to minimize non-biologic variance
+    in extracted features
   produces:
-  - A reduced-dimension feature vector of quantitative descriptors (first-, second-, and higher-order
-    statistics) per segmented volume, suitable for classifier or clustering input
-  - A searchable database of structured, mineable quantitative representations replacing unstructured
-    image arrays
+  - A reduced-dimension feature vector of quantitative descriptors (first-, second-,
+    and higher-order statistics) per segmented volume, suitable for classifier or
+    clustering input
+  - A searchable database of structured, mineable quantitative representations replacing
+    unstructured image arrays
   conflicts_with:
-  - Regions with indistinct boundaries where segmentation interoperator variability exceeds biologic signal
-    variance
-  - Feature spaces whose dimensionality far exceeds the available sample size even after covariance-based
-    redundancy reduction
-  - Cross-center deployments without acquisition-protocol harmonization, where non-biologic parameter
-    variance dominates extracted features
+  - Regions with indistinct boundaries where segmentation interoperator variability
+    exceeds biologic signal variance
+  - Feature spaces whose dimensionality far exceeds the available sample size even
+    after covariance-based redundancy reduction
+  - Cross-center deployments without acquisition-protocol harmonization, where non-biologic
+    parameter variance dominates extracted features
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: statistical_signature_projection
   dimension_preserving: false
   bijective: false
-  abstract_form: 'Map a high-dimensional discrete signal array (voxel grid) into a low-dimensional structured
-    feature vector by extracting distributional, relational, and transform-domain statistics from segmented
-    subregions, then collapse redundant features via covariance-based clustering to yield a compact, mineable
-    representation.
+  abstract_form: 'Map a high-dimensional discrete signal array (voxel grid) into a
+    low-dimensional structured feature vector by extracting distributional, relational,
+    and transform-domain statistics from segmented subregions, then collapse redundant
+    features via covariance-based clustering to yield a compact, mineable representation.
 
     '
-  before_state: 'A large discrete array (millions of voxels per scan) encoding a complex heterogeneous
-    object, accessible only through visual inspection or ad-hoc pixel-level queries, with no structured
-    quantitative summary available for downstream statistical modeling.
+  before_state: 'A large discrete array (millions of voxels per scan) encoding a complex
+    heterogeneous object, accessible only through visual inspection or ad-hoc pixel-level
+    queries, with no structured quantitative summary available for downstream statistical
+    modeling.
 
     '
-  obstacle: 'The information-bearing signal is embedded in millions of spatially correlated samples whose
-    dimensionality vastly exceeds available sample sizes, and whose raw form cannot be directly consumed
-    by classifiers or hypothesis-testing frameworks without systematic compression and structuring.
+  obstacle: 'The information-bearing signal is embedded in millions of spatially correlated
+    samples whose dimensionality vastly exceeds available sample sizes, and whose
+    raw form cannot be directly consumed by classifiers or hypothesis-testing frameworks
+    without systematic compression and structuring.
 
     '
-  transformation: '(1) Partition the array into semantically or physiologically meaningful subregions
-    (habitats). (2) Extract a large candidate feature set per subregion spanning distributional moments
-    (first-order), spatial co-occurrence textures (second-order), and multi-scale transforms (higher-order).
-    (3) Compute the covariance matrix across all candidate features, identify clusters of highly correlated
-    features (R² > 0.95), and select one representative per cluster by maximum inter-sample variability,
-    yielding a reduced-dimension feature vector.
+  transformation: '(1) Partition the array into semantically or physiologically meaningful
+    subregions (habitats). (2) Extract a large candidate feature set per subregion
+    spanning distributional moments (first-order), spatial co-occurrence textures
+    (second-order), and multi-scale transforms (higher-order). (3) Compute the covariance
+    matrix across all candidate features, identify clusters of highly correlated features
+    (R² > 0.95), and select one representative per cluster by maximum inter-sample
+    variability, yielding a reduced-dimension feature vector.
 
     '
-  invariant_exploited: 'The assumption that distinct underlying generative processes produce statistically
-    distinguishable distributions of local intensity patterns, so that distributional and textural statistics
-    are invariant to irrelevant spatial translations and rotations while remaining sensitive to the pathophysiologic
-    heterogeneity of interest.
+  invariant_exploited: 'The assumption that distinct underlying generative processes
+    produce statistically distinguishable distributions of local intensity patterns,
+    so that distributional and textural statistics are invariant to irrelevant spatial
+    translations and rotations while remaining sensitive to the pathophysiologic heterogeneity
+    of interest.
 
     '
-  cost_paid: 'Computationally expensive segmentation (manual curation after automated edge detection);
-    large candidate feature extraction (hundreds to 600+ features per volume); covariance computation
-    and cluster selection for dimensionality reduction; dependency on acquisition-protocol standardization
-    to prevent non-biologic variance from corrupting features; requirement for large curated cohorts (hundreds
-    of hours of expert annotation) to satisfy sample-size-to-feature ratios.
+  cost_paid: 'Computationally expensive segmentation (manual curation after automated
+    edge detection); large candidate feature extraction (hundreds to 600+ features
+    per volume); covariance computation and cluster selection for dimensionality reduction;
+    dependency on acquisition-protocol standardization to prevent non-biologic variance
+    from corrupting features; requirement for large curated cohorts (hundreds of hours
+    of expert annotation) to satisfy sample-size-to-feature ratios.
 
     '
   preconditions:
-  - Input is a discretely sampled, intensity-calibrated array with identifiable subregions that can be
-    segmented with acceptable reproducibility
-  - Acquisition parameters are standardized or harmonized across the cohort to ensure extracted features
-    reflect biologic rather than protocol variance
-  - Available sample size is at least 10× the number of retained features after dimensionality reduction
+  - Input is a discretely sampled, intensity-calibrated array with identifiable subregions
+    that can be segmented with acceptable reproducibility
+  - Acquisition parameters are standardized or harmonized across the cohort to ensure
+    extracted features reflect biologic rather than protocol variance
+  - Available sample size is at least 10× the number of retained features after dimensionality
+    reduction
   failure_modes:
-  - Segmentation failure on objects with indistinct boundaries, where interoperator variability in region
-    definition exceeds the biologic signal, corrupting all downstream features
-  - Overfitting when the number of retained features approaches or exceeds the sample size, even after
-    covariance-based redundancy collapsing, because the R² > 0.95 threshold may not capture all forms
-    of multicollinearity
-  - Feature drift under non-standardized acquisition, where changes in scanner parameters, reconstruction
-    kernels, or slice thickness introduce variance unrelated to the underlying generative process, breaking
-    the invariance assumption
-  - Correlation-only discovery without causal grounding, where extracted features predict outcomes but
-    cannot be mechanistically attributed to specific underlying processes, limiting interpretability and
-    generalizability
+  - Segmentation failure on objects with indistinct boundaries, where interoperator
+    variability in region definition exceeds the biologic signal, corrupting all downstream
+    features
+  - Overfitting when the number of retained features approaches or exceeds the sample
+    size, even after covariance-based redundancy collapsing, because the R² > 0.95
+    threshold may not capture all forms of multicollinearity
+  - Feature drift under non-standardized acquisition, where changes in scanner parameters,
+    reconstruction kernels, or slice thickness introduce variance unrelated to the
+    underlying generative process, breaking the invariance assumption
+  - Correlation-only discovery without causal grounding, where extracted features
+    predict outcomes but cannot be mechanistically attributed to specific underlying
+    processes, limiting interpretability and generalizability
 sources:
 - id: PMC-4734157
   title: 'Radiomics: Images Are More than Pictures, They Are Data'
@@ -223,6 +245,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

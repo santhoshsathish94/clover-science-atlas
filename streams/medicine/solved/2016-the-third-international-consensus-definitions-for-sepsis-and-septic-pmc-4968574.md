@@ -12,169 +12,206 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 1dbba97f7f1dad54959a1b529ab7644be5d8758fe76024518b7ca1053e59a8c4
-one_sentence_insight: Sepsis is redefined as life-threatening organ dysfunction from a dysregulated host
-  response to infection, measured by a SOFA score increase of two or more points.
-the_trick: The task force replaced inflammation-based SIRS criteria—which flagged too many non-septic
-  patients and missed real sepsis—with an organ-dysfunction-centric metric (SOFA delta ≥ 2) validated
-  against mortality across 1.3 million hospital encounters. A parsimonious three-variable bedside screen
-  (qSOFA) was added for non-ICU settings, and the redundant "severe sepsis" category was eliminated entirely.
-counterfactual: Without the SOFA-delta replacement, the 1-in-8 critically ill patients with infection
-  and new organ failure who lacked two SIRS criteria would continue to be missed, and inconsistent coding
-  would perpetuate wildly divergent incidence and mortality estimates across studies.
+one_sentence_insight: Sepsis is redefined as life-threatening organ dysfunction from
+  a dysregulated host response to infection, measured by a SOFA score increase of
+  two or more points.
+the_trick: The task force replaced inflammation-based SIRS criteria—which flagged
+  too many non-septic patients and missed real sepsis—with an organ-dysfunction-centric
+  metric (SOFA delta ≥ 2) validated against mortality across 1.3 million hospital
+  encounters. A parsimonious three-variable bedside screen (qSOFA) was added for non-ICU
+  settings, and the redundant "severe sepsis" category was eliminated entirely.
+counterfactual: Without the SOFA-delta replacement, the 1-in-8 critically ill patients
+  with infection and new organ failure who lacked two SIRS criteria would continue
+  to be missed, and inconsistent coding would perpetuate wildly divergent incidence
+  and mortality estimates across studies.
 enabling_conditions:
-- Large electronic health record databases (1.3 million encounters) available for validating predictive
-  validity of SOFA versus SIRS discrimination
-- Expert consensus process (19-member task force, 4 face-to-face meetings, iterative voting) to establish
-  content validity before statistical testing
-- Multiple independent external validation datasets (US and non-US) confirming robustness of SOFA and
-  qSOFA thresholds
-- Delphi consensus method to identify and validate septic shock variables across three large registries
+- Large electronic health record databases (1.3 million encounters) available for
+  validating predictive validity of SOFA versus SIRS discrimination
+- Expert consensus process (19-member task force, 4 face-to-face meetings, iterative
+  voting) to establish content validity before statistical testing
+- Multiple independent external validation datasets (US and non-US) confirming robustness
+  of SOFA and qSOFA thresholds
+- Delphi consensus method to identify and validate septic shock variables across three
+  large registries
 problem_structure:
-  objects: Clinical diagnostic criteria (SIRS, SOFA, qSOFA), patient-level physiological measurements
-    (vital signs, lab values, organ scores), and hospital encounter records from electronic health databases.
-  unknown: A single operational definition of sepsis and its severe subset (septic shock) that maximizes
-    discriminant validity (excluding non-septic inflammation) and predictive validity (correlating with
-    mortality) across heterogeneous populations.
-  constraints: No criterion-standard diagnostic test exists for sepsis; definitions must rely on composite
-    clinical scores; the definition must work in both ICU and non-ICU settings; it must be reproducible
-    across diverse datasets and healthcare systems.
-  objective: Maximize the AUROC for predicting hospital mortality while maintaining simplicity for bedside
-    use, replacing a multi-category continuum with two clear binary constructs (sepsis yes/no, septic
-    shock yes/no).
-  regime: Large-population epidemiological regime (millions of hospital encounters) with heterogeneous
-    baseline organ function, requiring a delta-based metric rather than absolute thresholds to account
-    for preexisting dysfunction.
-  invariants: Organ dysfunction caused by dysregulated host response to infection is the invariant core
-    of sepsis regardless of which specific organs fail; the mortality gradient (SOFA delta ≥ 2 → ~10%
-    mortality; vasopressor + lactate > 2 → ~40%+ mortality) is a reproducible invariant across validated
-    datasets.
+  objects: Clinical diagnostic criteria (SIRS, SOFA, qSOFA), patient-level physiological
+    measurements (vital signs, lab values, organ scores), and hospital encounter records
+    from electronic health databases.
+  unknown: A single operational definition of sepsis and its severe subset (septic
+    shock) that maximizes discriminant validity (excluding non-septic inflammation)
+    and predictive validity (correlating with mortality) across heterogeneous populations.
+  constraints: No criterion-standard diagnostic test exists for sepsis; definitions
+    must rely on composite clinical scores; the definition must work in both ICU and
+    non-ICU settings; it must be reproducible across diverse datasets and healthcare
+    systems.
+  objective: Maximize the AUROC for predicting hospital mortality while maintaining
+    simplicity for bedside use, replacing a multi-category continuum with two clear
+    binary constructs (sepsis yes/no, septic shock yes/no).
+  regime: Large-population epidemiological regime (millions of hospital encounters)
+    with heterogeneous baseline organ function, requiring a delta-based metric rather
+    than absolute thresholds to account for preexisting dysfunction.
+  invariants: Organ dysfunction caused by dysregulated host response to infection
+    is the invariant core of sepsis regardless of which specific organs fail; the
+    mortality gradient (SOFA delta ≥ 2 → ~10% mortality; vasopressor + lactate > 2
+    → ~40%+ mortality) is a reproducible invariant across validated datasets.
 failed_attempts:
-- approach: SIRS (Systemic Inflammatory Response Syndrome) criteria requiring 2 or more of abnormal temperature,
-    heart rate, respiratory rate, and white blood cell count
+- approach: SIRS (Systemic Inflammatory Response Syndrome) criteria requiring 2 or
+    more of abnormal temperature, heart rate, respiratory rate, and white blood cell
+    count
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: SIRS criteria measured inflammation rather than dysregulated life-threatening organ response,
-    so they flagged many hospitalized patients who never developed infection or adverse outcomes (poor
-    discriminant validity) while simultaneously missing 1 in 8 critically ill patients with confirmed
-    infection and new organ failure who did not meet the 2-criteria threshold (poor concurrent validity).
+  why_it_failed: SIRS criteria measured inflammation rather than dysregulated life-threatening
+    organ response, so they flagged many hospitalized patients who never developed
+    infection or adverse outcomes (poor discriminant validity) while simultaneously
+    missing 1 in 8 critically ill patients with confirmed infection and new organ
+    failure who did not meet the 2-criteria threshold (poor concurrent validity).
   span: s:018
-- approach: Linear continuum model of sepsis progressing through severe sepsis to septic shock
+- approach: Linear continuum model of sepsis progressing through severe sepsis to
+    septic shock
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The old model wrongly assumed sepsis followed a smooth linear progression, when in reality
-    it involves early simultaneous activation of pro- and anti-inflammatory responses alongside major
-    modifications in cardiovascular, neuronal, autonomic, hormonal, bioenergetic, metabolic, and coagulation
-    pathways, making the continuum boundary between stages arbitrary and non-differentiable.
+  why_it_failed: The old model wrongly assumed sepsis followed a smooth linear progression,
+    when in reality it involves early simultaneous activation of pro- and anti-inflammatory
+    responses alongside major modifications in cardiovascular, neuronal, autonomic,
+    hormonal, bioenergetic, metabolic, and coagulation pathways, making the continuum
+    boundary between stages arbitrary and non-differentiable.
   span: s:003
-- approach: Multiple competing definitions and terminologies used simultaneously across studies and clinical
-    settings
+- approach: Multiple competing definitions and terminologies used simultaneously across
+    studies and clinical settings
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The coexistence of multiple definitions led to major discrepancies in reported incidence
-    and observed mortality rates across studies, making it impossible to compare epidemiological data,
-    design consistent clinical trials, or give clinicians a shared actionable framework.
+  why_it_failed: The coexistence of multiple definitions led to major discrepancies
+    in reported incidence and observed mortality rates across studies, making it impossible
+    to compare epidemiological data, design consistent clinical trials, or give clinicians
+    a shared actionable framework.
   span: s:003
 operator_interface:
   requires:
-  - A multi-dimensional ordinal scoring system already calibrated against a hard outcome (e.g., mortality)
-  - A measurable baseline state per subject to enable delta computation rather than absolute-threshold
-    classification
-  - Large-population validation datasets spanning multiple sites to establish predictive validity of the
-    new criteria
+  - A multi-dimensional ordinal scoring system already calibrated against a hard outcome
+    (e.g., mortality)
+  - A measurable baseline state per subject to enable delta computation rather than
+    absolute-threshold classification
+  - Large-population validation datasets spanning multiple sites to establish predictive
+    validity of the new criteria
   produces:
-  - A binary classification boundary (delta >= threshold) with quantified mortality association, replacing
-    a multi-stage continuum
-  - A parsimonious sub-score (k << n variables) achieving high AUROC for out-of-setting screening
-  - A consensus-backed, internationally endorsed definitional standard eliminating terminological fragmentation
+  - A binary classification boundary (delta >= threshold) with quantified mortality
+    association, replacing a multi-stage continuum
+  - A parsimonious sub-score (k << n variables) achieving high AUROC for out-of-setting
+    screening
+  - A consensus-backed, internationally endorsed definitional standard eliminating
+    terminological fragmentation
   conflicts_with:
-  - Settings where baseline organ-function scores are unmeasurable (no pre-morbid data), making delta
-    computation impossible
-  - Populations where the proxy variables (e.g., mentation, respiratory rate) are confounded by treatment
-    (sedation, mechanical ventilation)
+  - Settings where baseline organ-function scores are unmeasurable (no pre-morbid
+    data), making delta computation impossible
+  - Populations where the proxy variables (e.g., mentation, respiratory rate) are
+    confounded by treatment (sedation, mechanical ventilation)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a multi-stage, inflammation-centric continuum model with a single binary classification
+  abstract_form: 'Replace a multi-stage, inflammation-centric continuum model with
+    a single binary classification
 
-    defined by a delta-threshold on a validated multi-criteria ordinal score, plus a parsimonious
+    defined by a delta-threshold on a validated multi-criteria ordinal score, plus
+    a parsimonious
 
-    sub-score for rapid screening, thereby unifying fragmented definitions into one actionable interface.
+    sub-score for rapid screening, thereby unifying fragmented definitions into one
+    actionable interface.
 
     '
-  before_state: 'A syndrome with multiple competing definitions, a linear-severity continuum (inflammation
-    → organ
+  before_state: 'A syndrome with multiple competing definitions, a linear-severity
+    continuum (inflammation → organ
 
-    failure → shock), and a set of non-specific proxy criteria (vital-sign abnormalities) that flag
+    failure → shock), and a set of non-specific proxy criteria (vital-sign abnormalities)
+    that flag
 
-    both true and false positives at high rates, yielding inconsistent incidence and mortality estimates
+    both true and false positives at high rates, yielding inconsistent incidence and
+    mortality estimates
 
     across sites and studies.
 
     '
-  obstacle: 'The existing proxy criteria measure a general physiological state (inflammation) rather than
-    the
+  obstacle: 'The existing proxy criteria measure a general physiological state (inflammation)
+    rather than the
 
-    clinically relevant endpoint (organ dysfunction attributable to infection), so they simultaneously
+    clinically relevant endpoint (organ dysfunction attributable to infection), so
+    they simultaneously
 
-    over-identify (low specificity) and under-identify (low sensitivity) the target condition, and the
+    over-identify (low specificity) and under-identify (low sensitivity) the target
+    condition, and the
 
-    multi-stage taxonomy creates definitional fragmentation that prevents cross-study comparability.
+    multi-stage taxonomy creates definitional fragmentation that prevents cross-study
+    comparability.
 
     '
-  transformation: '(1) Identify a validated multi-criteria ordinal score whose delta from each subject''s
-    own baseline
+  transformation: '(1) Identify a validated multi-criteria ordinal score whose delta
+    from each subject''s own baseline
 
-    correlates with a hard outcome (mortality) better than the old proxy criteria. (2) Set a threshold
+    correlates with a hard outcome (mortality) better than the old proxy criteria.
+    (2) Set a threshold
 
-    on the delta (≥2 points) calibrated to a clinically meaningful mortality boundary (~10%).
+    on the delta (≥2 points) calibrated to a clinically meaningful mortality boundary
+    (~10%).
 
-    (3) Collapse the multi-stage taxonomy into a single binary label plus one named sub-type defined by
+    (3) Collapse the multi-stage taxonomy into a single binary label plus one named
+    sub-type defined by
 
-    additional quantitative criteria. (4) Derive a parsimonious k-variable sub-score (qSOFA) validated
+    additional quantitative criteria. (4) Derive a parsimonious k-variable sub-score
+    (qSOFA) validated
 
-    to retain high AUROC outside the primary setting. (5) Validate across multiple large, independent
+    to retain high AUROC outside the primary setting. (5) Validate across multiple
+    large, independent
 
     datasets and obtain multi-society consensus endorsement.
 
     '
-  invariant_exploited: 'The monotone relationship between ordinal organ-dysfunction score and hard outcome
-    (mortality) is
+  invariant_exploited: 'The monotone relationship between ordinal organ-dysfunction
+    score and hard outcome (mortality) is
 
-    preserved across heterogeneous populations and sites, allowing a single delta-threshold to serve as
+    preserved across heterogeneous populations and sites, allowing a single delta-threshold
+    to serve as
 
-    a portable, site-invariant classification boundary—provided each subject''s baseline is accounted
-    for.
+    a portable, site-invariant classification boundary—provided each subject''s baseline
+    is accounted for.
 
     '
-  cost_paid: 'Requires pre-existing baseline scores (unavailable for outpatients or first presentations);
+  cost_paid: 'Requires pre-existing baseline scores (unavailable for outpatients or
+    first presentations);
 
-    the full score demands laboratory values (gas exchange, coagulation, bilirubin, creatinine, blood
+    the full score demands laboratory values (gas exchange, coagulation, bilirubin,
+    creatinine, blood
 
-    pressure) that may lag acute changes; the parsimonious sub-score sacrifices sensitivity in ICU
+    pressure) that may lag acute changes; the parsimonious sub-score sacrifices sensitivity
+    in ICU
 
-    settings where treatment confounds its variables; consensus-based validation carries residual
+    settings where treatment confounds its variables; consensus-based validation carries
+    residual
 
     subjectivity and the shock sub-type criteria achieved only 72.2% voting approval.
 
     '
   preconditions:
-  - A multi-criteria ordinal scoring system exists or can be constructed with monotone calibration to
-    a hard outcome
-  - Baseline measurements are available or estimable for each subject to enable delta computation
+  - A multi-criteria ordinal scoring system exists or can be constructed with monotone
+    calibration to a hard outcome
+  - Baseline measurements are available or estimable for each subject to enable delta
+    computation
   - Multiple large, independent validation datasets spanning diverse sites are accessible
-  - A multi-stakeholder consensus process (expert panel + external endorsement) is feasible
+  - A multi-stakeholder consensus process (expert panel + external endorsement) is
+    feasible
   failure_modes:
-  - When baseline organ-function data are unavailable (e.g., first hospital presentation without prior
-    records), the delta-threshold cannot be computed and the operator degenerates to an absolute-threshold
-    rule with degraded specificity
-  - When proxy variables are confounded by concurrent treatment (vasopressors, sedation, mechanical ventilation),
-    the parsimonious sub-score loses discriminative power (AUROC drops from 0.81 to 0.66 in ICU)
-  - When no validated ordinal score exists for the target domain, the operator cannot be instantiated—there
-    is no substitute for a calibrated measurement instrument
-  - When the consensus process is dominated by a single institutional perspective, the resulting definition
-    may lack external validity and fail replication in other populations
+  - When baseline organ-function data are unavailable (e.g., first hospital presentation
+    without prior records), the delta-threshold cannot be computed and the operator
+    degenerates to an absolute-threshold rule with degraded specificity
+  - When proxy variables are confounded by concurrent treatment (vasopressors, sedation,
+    mechanical ventilation), the parsimonious sub-score loses discriminative power
+    (AUROC drops from 0.81 to 0.66 in ICU)
+  - When no validated ordinal score exists for the target domain, the operator cannot
+    be instantiated—there is no substitute for a calibrated measurement instrument
+  - When the consensus process is dominated by a single institutional perspective,
+    the resulting definition may lack external validity and fail replication in other
+    populations
 sources:
 - id: PMC-4968574
-  title: The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3)
+  title: The Third International Consensus Definitions for Sepsis and Septic Shock
+    (Sepsis-3)
   url: https://doi.org/10.1001/jama.2016.0287
 solves:
 - P-the-third-international-consensus-definitions-for-sepsis
@@ -219,6 +256,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

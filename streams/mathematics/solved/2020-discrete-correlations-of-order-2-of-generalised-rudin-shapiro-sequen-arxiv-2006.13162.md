@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2006.13162
 kind: solved_problem
-title: 'Discrete correlations of order 2 of generalised Rudin-Shapiro sequences: a combinatorial approach'
+title: 'Discrete correlations of order 2 of generalised Rudin-Shapiro sequences: a
+  combinatorial approach'
 year: 2020
 streams:
 - mathematics
@@ -12,122 +13,140 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 6ab82cd1ea81dfc5667da20666ba11d454a5622bddf720d77f91e61c548ce01c
-one_sentence_insight: Block-additive sequences built from difference matrices have second-order correlations
-  identical to i.i.d. uniform sequences, with deterministic O(log_k(N)/N) convergence far faster than
-  the random CLT rate.
-the_trick: 'The proof replaces exponential sums with a direct combinatorial "fibre" argument on base-k
-  digit decompositions: for each integer n, one identifies the carry position where adding r first changes
-  a digit, then varies that digit through all k values while keeping everything else fixed. The difference
-  condition on the weight matrix guarantees that within each such fibre of size k, the correlation Δ_r
-  takes each group element exactly k/|G| times, yielding perfect balance without any analytic machinery.'
-counterfactual: Without the difference condition, the weight matrix can produce biased correlations —
-  for example, the Thue–Morse weight matrix fails the condition and does not yield balanced second-order
-  correlations. The fibre-level cancellation that drives the tight error bound would collapse, leaving
-  only weaker analytic estimates.
+one_sentence_insight: Block-additive sequences built from difference matrices have
+  second-order correlations identical to i.i.d. uniform sequences, with deterministic
+  O(log_k(N)/N) convergence far faster than the random CLT rate.
+the_trick: 'The proof replaces exponential sums with a direct combinatorial "fibre"
+  argument on base-k digit decompositions: for each integer n, one identifies the
+  carry position where adding r first changes a digit, then varies that digit through
+  all k values while keeping everything else fixed. The difference condition on the
+  weight matrix guarantees that within each such fibre of size k, the correlation
+  Δ_r takes each group element exactly k/|G| times, yielding perfect balance without
+  any analytic machinery.'
+counterfactual: Without the difference condition, the weight matrix can produce biased
+  correlations — for example, the Thue–Morse weight matrix fails the condition and
+  does not yield balanced second-order correlations. The fibre-level cancellation
+  that drives the tight error bound would collapse, leaving only weaker analytic estimates.
 enabling_conditions:
-- 'The weight function must satisfy the difference condition: for every i ≠ j and every g ∈ G, exactly
-  k/|G| values of h satisfy d(i,h) − d(j,h) = g.'
-- 'The group order must divide the base: |G| divides k, which is enforced by the difference condition
-  itself.'
-- The sequence must be block-additive, defined via a finite abelian group G, base k, and a weight function
-  on digit pairs.
+- 'The weight function must satisfy the difference condition: for every i ≠ j and
+  every g ∈ G, exactly k/|G| values of h satisfy d(i,h) − d(j,h) = g.'
+- 'The group order must divide the base: |G| divides k, which is enforced by the difference
+  condition itself.'
+- The sequence must be block-additive, defined via a finite abelian group G, base
+  k, and a weight function on digit pairs.
 problem_structure:
-  objects: Block-additive sequences u_n defined over a finite abelian group G in base k, where u_n = Σ_i
-    f(x_i, x_{i+1}) and x_i are the base-k digits of n. The weight function f is encoded as a difference
-    matrix D over G.
-  unknown: 'The proportion #{n < N : u_{n+r} − u_n = g} for each shift r and group element g, and its
-    convergence rate to 1/|G|.'
-  constraints: The weight matrix must be a difference matrix (difference condition). The group order |G|
-    must divide the base k. The carry structure in base-k addition of r to n determines which digits interact.
-  objective: Prove that the second-order discrete correlations converge to the i.i.d. uniform value 1/|G|
-    with a deterministic error bound r·k·(1 + log_k(N))/N, independent of the prime factorisation of k.
-  regime: Asymptotic regime N → ∞ for fixed shift r and fixed base k; the error bound is most useful for
-    fixed or slowly growing r relative to N.
-  invariants: Each fibre of size k contains exactly π = k/|G| integers yielding each correlation value
-    g ∈ G. Fibres partition ℕ, so the total count decomposes exactly across fibres. The difference condition
-    is invariant under relabelling of group elements.
+  objects: Block-additive sequences u_n defined over a finite abelian group G in base
+    k, where u_n = Σ_i f(x_i, x_{i+1}) and x_i are the base-k digits of n. The weight
+    function f is encoded as a difference matrix D over G.
+  unknown: 'The proportion #{n < N : u_{n+r} − u_n = g} for each shift r and group
+    element g, and its convergence rate to 1/|G|.'
+  constraints: The weight matrix must be a difference matrix (difference condition).
+    The group order |G| must divide the base k. The carry structure in base-k addition
+    of r to n determines which digits interact.
+  objective: Prove that the second-order discrete correlations converge to the i.i.d.
+    uniform value 1/|G| with a deterministic error bound r·k·(1 + log_k(N))/N, independent
+    of the prime factorisation of k.
+  regime: Asymptotic regime N → ∞ for fixed shift r and fixed base k; the error bound
+    is most useful for fixed or slowly growing r relative to N.
+  invariants: Each fibre of size k contains exactly π = k/|G| integers yielding each
+    correlation value g ∈ G. Fibres partition ℕ, so the total count decomposes exactly
+    across fibres. The difference condition is invariant under relabelling of group
+    elements.
 failed_attempts:
 - approach: Exponential sums (analytic number theory approach)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Exponential-sum methods produced error terms that depended on the prime factorisation
-    of k, specifically N^{-1/d} where d is the number of distinct primes in k's factorisation, making
-    convergence slow for composite k and obscuring the combinatorial mechanism behind the difference condition.
+  why_it_failed: Exponential-sum methods produced error terms that depended on the
+    prime factorisation of k, specifically N^{-1/d} where d is the number of distinct
+    primes in k's factorisation, making convergence slow for composite k and obscuring
+    the combinatorial mechanism behind the difference condition.
   span: s:031
 - approach: Tahay's construction via prime factor decomposition of k
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Tahay's construction used the prime factor decomposition of k, and the resulting construction
-    for composite k differed structurally from the prime-power case, preventing a unified combinatorial
-    explanation of why difference matrices yield balanced correlations.
+  why_it_failed: Tahay's construction used the prime factor decomposition of k, and
+    the resulting construction for composite k differed structurally from the prime-power
+    case, preventing a unified combinatorial explanation of why difference matrices
+    yield balanced correlations.
   span: s:008
 operator_interface:
   requires:
-  - A weight table over a finite state set and finite abelian group satisfying the difference condition
-    (each row-pair difference hits every group element equally often)
-  - A base-k positional numeral representation of the index set with a well-defined carry structure under
-    fixed additive shifts
+  - A weight table over a finite state set and finite abelian group satisfying the
+    difference condition (each row-pair difference hits every group element equally
+    often)
+  - A base-k positional numeral representation of the index set with a well-defined
+    carry structure under fixed additive shifts
   - Divisibility |G| divides k, enforced by the difference condition itself
   produces:
-  - Second-order correlation of the induced sequence converges to uniform at rate O(log_k(N)/N), independent
-    of the arithmetic structure of k
-  - Exact fibre-level balance guaranteeing each correlation class is hit equally within every fibre of
-    size k
+  - Second-order correlation of the induced sequence converges to uniform at rate
+    O(log_k(N)/N), independent of the arithmetic structure of k
+  - Exact fibre-level balance guaranteeing each correlation class is hit equally within
+    every fibre of size k
   conflicts_with:
-  - Weight tables that fail the difference condition (e.g., constant-row matrices) produce biased correlations
+  - Weight tables that fail the difference condition (e.g., constant-row matrices)
+    produce biased correlations
   - Group orders that do not divide the base k admit no valid weight table
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A partition of an index set into equivalence classes (fibres) defined by a carry-localisation
-    rule, combined with an algebraic balance condition on a weight table, yields exact uniformity of a
-    derived correlation function at each scale, with error growing only logarithmically in the index bound.
+  abstract_form: 'A partition of an index set into equivalence classes (fibres) defined
+    by a carry-localisation rule, combined with an algebraic balance condition on
+    a weight table, yields exact uniformity of a derived correlation function at each
+    scale, with error growing only logarithmically in the index bound.
 
     '
-  before_state: 'A deterministic sequence defined by summing a weight function over adjacent digit pairs
-    in a positional numeral system, with no guarantee that its second-order correlations are uniform.
+  before_state: 'A deterministic sequence defined by summing a weight function over
+    adjacent digit pairs in a positional numeral system, with no guarantee that its
+    second-order correlations are uniform.
 
     '
-  obstacle: 'Analytic (exponential-sum) methods for bounding correlations produce error terms coupled
-    to the arithmetic factorisation of the base, and obscure the local digit-level cancellations responsible
-    for uniformity.
+  obstacle: 'Analytic (exponential-sum) methods for bounding correlations produce
+    error terms coupled to the arithmetic factorisation of the base, and obscure the
+    local digit-level cancellations responsible for uniformity.
 
     '
-  transformation: 'For each fixed shift, identify the highest digit position where the carry first changes;
-    vary the next-higher digit over all k values while holding all other digits fixed, forming a fibre
-    of size k. The difference condition on the weight table guarantees that within each fibre, the correlation
-    takes each group element exactly k/|G| times. Fibres partition the index set, so the global count
-    is the uniform expectation plus a boundary error proportional to the number of fibres intersecting
-    the range.
+  transformation: 'For each fixed shift, identify the highest digit position where
+    the carry first changes; vary the next-higher digit over all k values while holding
+    all other digits fixed, forming a fibre of size k. The difference condition on
+    the weight table guarantees that within each fibre, the correlation takes each
+    group element exactly k/|G| times. Fibres partition the index set, so the global
+    count is the uniform expectation plus a boundary error proportional to the number
+    of fibres intersecting the range.
 
     '
-  invariant_exploited: 'The difference condition (a balanced-row-pair-difference property of the weight
-    matrix) ensures that varying a single digit position uniformly over the state set produces exactly
-    equal counts of each correlation value, regardless of the fixed digits — a local algebraic cancellation
-    that is independent of global arithmetic structure.
+  invariant_exploited: 'The difference condition (a balanced-row-pair-difference property
+    of the weight matrix) ensures that varying a single digit position uniformly over
+    the state set produces exactly equal counts of each correlation value, regardless
+    of the fixed digits — a local algebraic cancellation that is independent of global
+    arithmetic structure.
 
     '
-  cost_paid: 'The error bound scales linearly in the shift magnitude r and logarithmically in the index
-    bound N (specifically r·k·(1+log_k(N))/N), so the operator is most effective for fixed or slowly growing
-    shifts; the partition into fibres requires identifying carry positions, which is O(log_k(N)) per element.
+  cost_paid: 'The error bound scales linearly in the shift magnitude r and logarithmically
+    in the index bound N (specifically r·k·(1+log_k(N))/N), so the operator is most
+    effective for fixed or slowly growing shifts; the partition into fibres requires
+    identifying carry positions, which is O(log_k(N)) per element.
 
     '
   preconditions:
-  - The weight table must satisfy the difference condition (every row-pair difference hits each group
-    element equally often), which forces |G| divides k
-  - The index set must admit a positional numeral representation with a well-defined carry structure under
-    addition
-  - The weight function must be block-additive (a sum of pairwise functions of adjacent digits)
+  - The weight table must satisfy the difference condition (every row-pair difference
+    hits each group element equally often), which forces |G| divides k
+  - The index set must admit a positional numeral representation with a well-defined
+    carry structure under addition
+  - The weight function must be block-additive (a sum of pairwise functions of adjacent
+    digits)
   failure_modes:
-  - If the weight table fails the difference condition, fibre-level balance is lost and correlations become
-    biased
-  - If |G| does not divide k, no difference matrix exists and the construction is void
-  - For large shifts r growing proportionally to N, the error bound r·log_k(N)/N does not vanish, so the
-    uniformity guarantee degrades
-  - The fibre argument relies on the carry structure of addition in base k; it does not extend to index
-    sets without such a structure (e.g., multiplicative or tree-indexed settings) without modification
+  - If the weight table fails the difference condition, fibre-level balance is lost
+    and correlations become biased
+  - If |G| does not divide k, no difference matrix exists and the construction is
+    void
+  - For large shifts r growing proportionally to N, the error bound r·log_k(N)/N does
+    not vanish, so the uniformity guarantee degrades
+  - The fibre argument relies on the carry structure of addition in base k; it does
+    not extend to index sets without such a structure (e.g., multiplicative or tree-indexed
+    settings) without modification
 sources:
 - id: ARXIV-2006.13162
-  title: 'Discrete correlations of order 2 of generalised Rudin-Shapiro sequences: a combinatorial approach'
+  title: 'Discrete correlations of order 2 of generalised Rudin-Shapiro sequences:
+    a combinatorial approach'
   url: https://arxiv.org/abs/2006.13162
 solves:
 - P-discrete-correlations-of-order-2-of-generalised-rudin-sh
@@ -169,6 +188,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

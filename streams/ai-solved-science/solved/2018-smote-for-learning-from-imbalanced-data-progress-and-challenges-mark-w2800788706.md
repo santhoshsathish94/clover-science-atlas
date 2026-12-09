@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2800788706
 kind: solved_problem
-title: 'SMOTE for Learning from Imbalanced Data: Progress and Challenges, Marking the 15-year Anniversary'
+title: 'SMOTE for Learning from Imbalanced Data: Progress and Challenges, Marking
+  the 15-year Anniversary'
 year: 2018
 streams:
 - ai-solved-science
@@ -12,124 +13,146 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: d41b877adfe7be7c153f4df2d229365d28b5b7759325c0d19e660baa07756dfa
-one_sentence_insight: SMOTE generates synthetic minority samples by interpolating between existing minority
-  instances and their nearest neighbors, improving classifier generalization on the underrepresented class.
-the_trick: For each minority sample, pick one of its k-nearest minority neighbors, compute the feature-space
-  difference vector, multiply it by a random number drawn uniformly between 0 and 1, and add the result
-  to the original feature vector. This places each new synthetic point somewhere along the line segment
-  connecting two real minority instances, filling in the minority region rather than replicating exact
-  copies.
-counterfactual: Without SMOTE's interpolation, naive oversampling by replication causes the classifier
-  to overfit the minority class instances because it sees the exact same points repeatedly, yielding poor
-  generalization to unseen minority examples.
+one_sentence_insight: SMOTE generates synthetic minority samples by interpolating
+  between existing minority instances and their nearest neighbors, improving classifier
+  generalization on the underrepresented class.
+the_trick: For each minority sample, pick one of its k-nearest minority neighbors,
+  compute the feature-space difference vector, multiply it by a random number drawn
+  uniformly between 0 and 1, and add the result to the original feature vector. This
+  places each new synthetic point somewhere along the line segment connecting two
+  real minority instances, filling in the minority region rather than replicating
+  exact copies.
+counterfactual: Without SMOTE's interpolation, naive oversampling by replication causes
+  the classifier to overfit the minority class instances because it sees the exact
+  same points repeatedly, yielding poor generalization to unseen minority examples.
 enabling_conditions:
-- Minority class instances are dense enough in feature space that k-nearest neighbors are meaningful and
-  informative.
-- Classes are reasonably separable so that interpolation between minority neighbors does not cross into
-  majority-class territory.
-- Feature dimensionality is moderate; in high-dimensional spaces SMOTE has hardly any effect on most classifiers.
-- The training distribution is representative of the test distribution (no severe dataset shift).
+- Minority class instances are dense enough in feature space that k-nearest neighbors
+  are meaningful and informative.
+- Classes are reasonably separable so that interpolation between minority neighbors
+  does not cross into majority-class territory.
+- Feature dimensionality is moderate; in high-dimensional spaces SMOTE has hardly
+  any effect on most classifiers.
+- The training distribution is representative of the test distribution (no severe
+  dataset shift).
 problem_structure:
-  objects: A labeled training set T of feature vectors partitioned into a majority class and a severely
-    underrepresented minority class, with a distance metric defined over the feature space.
-  unknown: A set of synthetic minority-class feature vectors that, when combined with the original data,
-    produce a balanced training set improving classifier sensitivity on the minority class.
-  constraints: Synthetic samples must lie along line segments between existing minority instances (convex
-    hull constraint). Nominal attributes cannot be interpolated and must be selected from observed values.
-    The minority class may exhibit small disjuncts, overlapping regions, and dataset shift.
-  objective: Maximize minority-class recall (sensitivity) while controlling false-positive rate, by improving
-    the classifier's generalization to unseen minority examples rather than memorizing existing ones.
-  regime: Moderate-dimensional, moderate-sample regimes where minority clusters are locally dense and
-    class boundaries are not heavily overlapping; degrades in high-dimensional or heavily overlapping
-    settings.
-  invariants: Each synthetic sample is a convex combination of two real minority instances (lies on the
-    line segment between them). The original minority instances are preserved unchanged in the augmented
-    training set.
+  objects: A labeled training set T of feature vectors partitioned into a majority
+    class and a severely underrepresented minority class, with a distance metric defined
+    over the feature space.
+  unknown: A set of synthetic minority-class feature vectors that, when combined with
+    the original data, produce a balanced training set improving classifier sensitivity
+    on the minority class.
+  constraints: Synthetic samples must lie along line segments between existing minority
+    instances (convex hull constraint). Nominal attributes cannot be interpolated
+    and must be selected from observed values. The minority class may exhibit small
+    disjuncts, overlapping regions, and dataset shift.
+  objective: Maximize minority-class recall (sensitivity) while controlling false-positive
+    rate, by improving the classifier's generalization to unseen minority examples
+    rather than memorizing existing ones.
+  regime: Moderate-dimensional, moderate-sample regimes where minority clusters are
+    locally dense and class boundaries are not heavily overlapping; degrades in high-dimensional
+    or heavily overlapping settings.
+  invariants: Each synthetic sample is a convex combination of two real minority instances
+    (lies on the line segment between them). The original minority instances are preserved
+    unchanged in the augmented training set.
 failed_attempts:
 - approach: Oversampling by replication (duplicating existing minority instances)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Oversampling by replication caused the classifier to overfit the minority class instances
-    because it was literally seeing the same data points over and over again, providing no new information
-    for generalization.
+  why_it_failed: Oversampling by replication caused the classifier to overfit the
+    minority class instances because it was literally seeing the same data points
+    over and over again, providing no new information for generalization.
   span: s:004
 - approach: Undersampling (removing majority-class instances)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Undersampling discards potentially useful majority-class information, and in high-dimensional
-    settings it can be preferable to SMOTE because SMOTE itself has hardly any effect on most classifiers
-    in those regimes.
+  why_it_failed: Undersampling discards potentially useful majority-class information,
+    and in high-dimensional settings it can be preferable to SMOTE because SMOTE itself
+    has hardly any effect on most classifiers in those regimes.
   span: s:017
 - approach: Naive application of oversampling without addressing intrinsic data characteristics
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The skewed class distribution is not the only drawback for performance degradation; its
-    conjunction with small disjuncts, overlapping, and dataset shift compounds the difficulty, making
-    simple oversampling insufficient.
+  why_it_failed: The skewed class distribution is not the only drawback for performance
+    degradation; its conjunction with small disjuncts, overlapping, and dataset shift
+    compounds the difficulty, making simple oversampling insufficient.
   span: s:017
 operator_interface:
   requires:
-  - A labeled dataset with a clearly identified minority class in a metric feature space
+  - A labeled dataset with a clearly identified minority class in a metric feature
+    space
   - A distance metric defined on the feature space (continuous or discretizable)
-  - Minority class samples must form at least loosely connected clusters (not pure noise)
+  - Minority class samples must form at least loosely connected clusters (not pure
+    noise)
   produces:
-  - A rebalanced training set where minority-class density is augmented along inter-sample line segments
-  - Synthetic samples that fill the convex hull interior of minority neighborhoods, improving generalization
-    over replication
+  - A rebalanced training set where minority-class density is augmented along inter-sample
+    line segments
+  - Synthetic samples that fill the convex hull interior of minority neighborhoods,
+    improving generalization over replication
   conflicts_with:
-  - Heavily overlapping class regions where synthetic interpolation crosses decision boundaries
-  - High-dimensional spaces where nearest-neighbor distances become uninformative (curse of dimensionality)
+  - Heavily overlapping class regions where synthetic interpolation crosses decision
+    boundaries
+  - High-dimensional spaces where nearest-neighbor distances become uninformative
+    (curse of dimensionality)
   - Datasets with severe distribution shift between train and test distributions
 operator_card:
   operator_class: density_increment
-  abstract_form: 'Augment the effective density of an underrepresented subset by generating new points
-    via stochastic convex interpolation between each element and a randomly chosen neighbor within that
-    subset, placing synthetic mass along line segments rather than replicating existing points.
+  abstract_form: 'Augment the effective density of an underrepresented subset by generating
+    new points via stochastic convex interpolation between each element and a randomly
+    chosen neighbor within that subset, placing synthetic mass along line segments
+    rather than replicating existing points.
 
     '
-  before_state: 'A labeled dataset where one class occupies a negligibly small volume in feature space
-    relative to the other, causing any learner to minimize empirical risk by ignoring the minority region.
+  before_state: 'A labeled dataset where one class occupies a negligibly small volume
+    in feature space relative to the other, causing any learner to minimize empirical
+    risk by ignoring the minority region.
 
     '
-  obstacle: 'Naive oversampling by exact replication causes the learner to overfit the finite set of minority
-    instances (memorization without generalization), while undersampling discards majority-class information;
-    neither approach enriches the minority region''s effective support in feature space.
+  obstacle: 'Naive oversampling by exact replication causes the learner to overfit
+    the finite set of minority instances (memorization without generalization), while
+    undersampling discards majority-class information; neither approach enriches the
+    minority region''s effective support in feature space.
 
     '
-  transformation: 'For each minority element x_i, select a random neighbor x_nn from its k-nearest minority
-    neighbors, draw gap ~ Uniform(0,1), and emit x_new = x_i + gap · (x_nn − x_i), thereby placing a new
-    sample uniformly along the line segment [x_i, x_nn]. Repeat until the desired oversampling budget
-    N is met.
+  transformation: 'For each minority element x_i, select a random neighbor x_nn from
+    its k-nearest minority neighbors, draw gap ~ Uniform(0,1), and emit x_new = x_i
+    + gap · (x_nn − x_i), thereby placing a new sample uniformly along the line segment
+    [x_i, x_nn]. Repeat until the desired oversampling budget N is met.
 
     '
-  invariant_exploited: 'The convex-combination identity x_new = (1 − gap)·x_i + gap·x_nn guarantees every
-    synthetic point lies within the convex hull of the minority neighborhood, preserving local class-conditional
-    support without introducing out-of-distribution artifacts (assuming non-overlapping local regions).
+  invariant_exploited: 'The convex-combination identity x_new = (1 − gap)·x_i + gap·x_nn
+    guarantees every synthetic point lies within the convex hull of the minority neighborhood,
+    preserving local class-conditional support without introducing out-of-distribution
+    artifacts (assuming non-overlapping local regions).
 
     '
-  cost_paid: 'O(N · k · d) nearest-neighbor computation and generation cost; risk of generating noisy
-    or boundary-crossing synthetic samples when minority clusters are small, scattered, or overlap with
-    the majority class; no variance-inflation penalty (unlike residualization) but introduces a bias-variance
-    trade-off controlled by k and the degree of class overlap.
+  cost_paid: 'O(N · k · d) nearest-neighbor computation and generation cost; risk
+    of generating noisy or boundary-crossing synthetic samples when minority clusters
+    are small, scattered, or overlap with the majority class; no variance-inflation
+    penalty (unlike residualization) but introduces a bias-variance trade-off controlled
+    by k and the degree of class overlap.
 
     '
   preconditions:
-  - A well-defined metric space on the feature representation so that nearest-neighbor queries are meaningful
-  - Minority-class instances must be at least locally clustered (not pure isolated noise) for interpolation
-    to be informative
+  - A well-defined metric space on the feature representation so that nearest-neighbor
+    queries are meaningful
+  - Minority-class instances must be at least locally clustered (not pure isolated
+    noise) for interpolation to be informative
   - The feature dimensionality must be low enough that k-NN distances remain discriminative
   failure_modes:
-  - In heavily overlapping class regions, synthetic samples are generated on both sides of the true decision
-    boundary, degrading rather than improving classification
-  - In high-dimensional spaces, all pairwise distances concentrate, making nearest-neighbor selection
-    nearly random and synthetic samples uninformative
-  - When minority samples form small disjuncts (tiny scattered clusters), interpolation generates noisy
-    instances that blur class boundaries unless paired with a cleaning step (e.g., ENN or Tomek Links)
-  - Under dataset shift (covariate shift, concept drift), synthetic samples inherit the training distribution's
-    bias and may be systematically misaligned with the test distribution
+  - In heavily overlapping class regions, synthetic samples are generated on both
+    sides of the true decision boundary, degrading rather than improving classification
+  - In high-dimensional spaces, all pairwise distances concentrate, making nearest-neighbor
+    selection nearly random and synthetic samples uninformative
+  - When minority samples form small disjuncts (tiny scattered clusters), interpolation
+    generates noisy instances that blur class boundaries unless paired with a cleaning
+    step (e.g., ENN or Tomek Links)
+  - Under dataset shift (covariate shift, concept drift), synthetic samples inherit
+    the training distribution's bias and may be systematically misaligned with the
+    test distribution
 sources:
 - id: W2800788706
-  title: 'SMOTE for Learning from Imbalanced Data: Progress and Challenges, Marking the 15-year Anniversary'
+  title: 'SMOTE for Learning from Imbalanced Data: Progress and Challenges, Marking
+    the 15-year Anniversary'
   url: https://doi.org/10.1613/jair.1.11192
 solves:
 - P-smote-for-learning-from-imbalanced-data-progress-and-cha
@@ -172,6 +195,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

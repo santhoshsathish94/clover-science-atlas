@@ -12,124 +12,141 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: cd3e5653fbb27498f419c4be6f1c25359b0c939e79216476bd7ab0d6ba4d2a85
-one_sentence_insight: Van der Waals epitaxy on a dangling-bond-free mica surface enables large single-crystal
-  few-layer antimonene polygons that remain stable in ambient air for over 30 days.
-the_trick: By choosing fluorophlogopite mica—a substrate whose surface has no dangling bonds—the team
-  sidestepped the conventional epitaxy requirement for lattice matching and shared symmetry between substrate
-  and film. Antimony vapor nucleates and laterally grows into well-defined single-crystal polygons driven
-  purely by weak van der Waals adhesion, achieving growth rates of 0.5 μm/min even with large lattice
-  mismatch.
-counterfactual: Without a dangling-bond-free substrate, antimony vapor deposited on silicon or sapphire
-  produced only irregular microstructures rather than well-defined crystalline polygons, because strong
-  chemical bonding to the substrate imposed symmetry and lattice-matching constraints that antimony could
-  not satisfy.
+one_sentence_insight: Van der Waals epitaxy on a dangling-bond-free mica surface enables
+  large single-crystal few-layer antimonene polygons that remain stable in ambient
+  air for over 30 days.
+the_trick: By choosing fluorophlogopite mica—a substrate whose surface has no dangling
+  bonds—the team sidestepped the conventional epitaxy requirement for lattice matching
+  and shared symmetry between substrate and film. Antimony vapor nucleates and laterally
+  grows into well-defined single-crystal polygons driven purely by weak van der Waals
+  adhesion, achieving growth rates of 0.5 μm/min even with large lattice mismatch.
+counterfactual: Without a dangling-bond-free substrate, antimony vapor deposited on
+  silicon or sapphire produced only irregular microstructures rather than well-defined
+  crystalline polygons, because strong chemical bonding to the substrate imposed symmetry
+  and lattice-matching constraints that antimony could not satisfy.
 enabling_conditions:
-- Substrate (fluorophlogopite mica) must present an ultra-smooth surface with zero dangling bonds to permit
-  van der Waals epitaxy
-- Vapor-phase delivery at controlled temperatures (source 660 °C, substrate 380 °C) with Ar/H₂ carrier
-  gas to regulate nucleation density and adatom mobility
-- Low migration energy barrier on mica enabling rapid lateral adatom transport to nucleus edges for polygon
-  growth
+- Substrate (fluorophlogopite mica) must present an ultra-smooth surface with zero
+  dangling bonds to permit van der Waals epitaxy
+- Vapor-phase delivery at controlled temperatures (source 660 °C, substrate 380 °C)
+  with Ar/H₂ carrier gas to regulate nucleation density and adatom mobility
+- Low migration energy barrier on mica enabling rapid lateral adatom transport to
+  nucleus edges for polygon growth
 problem_structure:
-  objects: Few-layer antimony (Sb) atomic films in the rhombohedral β-phase allotrope, grown as two-dimensional
-    monocrystalline polygons on a layered insulating substrate.
-  unknown: The optimal growth substrate and conditions that yield large-area, phase-pure, ambient-stable
-    few-layer antimonene single crystals with confirmed atomic structure.
-  constraints: The substrate must lack dangling bonds to avoid symmetry and lattice-matching constraints;
-    the resulting film must adopt the thermodynamically stable β-phase (rhombohedral) with ABC stacking;
-    ambient oxidation must be kinetically or thermodynamically suppressed.
-  objective: Maximize lateral domain size and crystalline quality of antimonene polygons while confirming
-    β-phase identity and demonstrating long-term ambient stability.
-  regime: Two-dimensional thin-film regime (1–30 nm thickness), few-layer to monolayer limit, ambient
-    temperature and pressure for stability testing.
-  invariants: The β-phase rhombohedral crystal symmetry (space group R-3m), the ABC stacking sequence,
-    and the characteristic Raman Eg (~111 cm⁻¹) and A₁g (~149 cm⁻¹) bulk peak positions remain invariant
-    across successful growths.
+  objects: Few-layer antimony (Sb) atomic films in the rhombohedral β-phase allotrope,
+    grown as two-dimensional monocrystalline polygons on a layered insulating substrate.
+  unknown: The optimal growth substrate and conditions that yield large-area, phase-pure,
+    ambient-stable few-layer antimonene single crystals with confirmed atomic structure.
+  constraints: The substrate must lack dangling bonds to avoid symmetry and lattice-matching
+    constraints; the resulting film must adopt the thermodynamically stable β-phase
+    (rhombohedral) with ABC stacking; ambient oxidation must be kinetically or thermodynamically
+    suppressed.
+  objective: Maximize lateral domain size and crystalline quality of antimonene polygons
+    while confirming β-phase identity and demonstrating long-term ambient stability.
+  regime: Two-dimensional thin-film regime (1–30 nm thickness), few-layer to monolayer
+    limit, ambient temperature and pressure for stability testing.
+  invariants: The β-phase rhombohedral crystal symmetry (space group R-3m), the ABC
+    stacking sequence, and the characteristic Raman Eg (~111 cm⁻¹) and A₁g (~149 cm⁻¹)
+    bulk peak positions remain invariant across successful growths.
 failed_attempts:
 - approach: Molecular beam epitaxy on Sb₂Te₃ and Bi₂Te₃ substrates
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: MBE growth on Sb₂Te₃ and Bi₂Te₃ yielded only small-size domains, insufficient for transport
-    measurements or device fabrication, because the substrate-lattice coupling limited lateral domain
-    expansion.
+  why_it_failed: MBE growth on Sb₂Te₃ and Bi₂Te₃ yielded only small-size domains,
+    insufficient for transport measurements or device fabrication, because the substrate-lattice
+    coupling limited lateral domain expansion.
   span: s:006
 - approach: Conventional epitaxy requiring lattice matching and shared symmetry
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Conventional epitaxy demands that substrate and epitaxial layer share the same symmetry
-    and very close lattice constants, restrictions that are extremely difficult to satisfy for antimony
-    on common substrates, producing a discontinuous landscape where no substrate-film pair simultaneously
-    meets both criteria.
+  why_it_failed: Conventional epitaxy demands that substrate and epitaxial layer share
+    the same symmetry and very close lattice constants, restrictions that are extremely
+    difficult to satisfy for antimony on common substrates, producing a discontinuous
+    landscape where no substrate-film pair simultaneously meets both criteria.
   span: s:009
 - approach: Growth on silicon or sapphire substrates (dangling-bond surfaces)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Growth on silicon and sapphire, which possess dangling bonds, produced only irregular
-    microstructures rather than well-defined crystalline polygons, because strong chemical bonding imposed
-    symmetry constraints incompatible with antimony's crystal structure.
+  why_it_failed: Growth on silicon and sapphire, which possess dangling bonds, produced
+    only irregular microstructures rather than well-defined crystalline polygons,
+    because strong chemical bonding imposed symmetry constraints incompatible with
+    antimony's crystal structure.
   span: s:011
 operator_interface:
   requires:
-  - A substrate surface with zero dangling bonds (chemically inert, atomically smooth termination)
-  - A vapor-phase precursor deliverable at controlled temperature and carrier-gas stoichiometry
-  - A target material whose bulk crystal symmetry is compatible with lateral (not vertical) registry on
-    the substrate
+  - A substrate surface with zero dangling bonds (chemically inert, atomically smooth
+    termination)
+  - A vapor-phase precursor deliverable at controlled temperature and carrier-gas
+    stoichiometry
+  - A target material whose bulk crystal symmetry is compatible with lateral (not
+    vertical) registry on the substrate
   produces:
-  - Large single-crystal 2D polygons (5–10 μm lateral extent) with confirmed phase identity via diffraction
-    + spectroscopy
-  - Ambient-stable few-layer films (≥30 days) with thickness-resolved vibrational fingerprints
+  - Large single-crystal 2D polygons (5–10 μm lateral extent) with confirmed phase
+    identity via diffraction + spectroscopy
+  - Ambient-stable few-layer films (≥30 days) with thickness-resolved vibrational
+    fingerprints
   conflicts_with:
-  - Substrates with dangling bonds (Si, sapphire bare surface) produce only irregular microstructures
-  - Transfer processes that introduce contamination artifacts (e.g., ~6 wt% O from handling)
+  - Substrates with dangling bonds (Si, sapphire bare surface) produce only irregular
+    microstructures
+  - Transfer processes that introduce contamination artifacts (e.g., ~6 wt% O from
+    handling)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: symmetry_free_interfacial_growth
-  abstract_form: 'Replace a strongly-coupled, symmetry-constrained interface with a weakly-coupled, symmetry-free
-    interface so that a target crystal can nucleate and laterally grow into large single-crystal domains
-    regardless of lattice mismatch with the substrate.
+  abstract_form: 'Replace a strongly-coupled, symmetry-constrained interface with
+    a weakly-coupled, symmetry-free interface so that a target crystal can nucleate
+    and laterally grow into large single-crystal domains regardless of lattice mismatch
+    with the substrate.
 
     '
-  before_state: 'A target material whose crystal symmetry and lattice constants are incompatible with
-    available substrate surfaces, preventing large-domain epitaxial growth; conventional epitaxy demands
-    near-perfect lattice matching and shared symmetry at a chemically bonded interface.
+  before_state: 'A target material whose crystal symmetry and lattice constants are
+    incompatible with available substrate surfaces, preventing large-domain epitaxial
+    growth; conventional epitaxy demands near-perfect lattice matching and shared
+    symmetry at a chemically bonded interface.
 
     '
-  obstacle: 'The rigid lattice-matching and symmetry-alignment constraint of conventional covalent epitaxy
-    acts as a hard barrier: any substrate with dangling bonds imposes strong chemical bonding that enforces
-    registry, making it impossible to grow large single-crystal domains of a material whose lattice parameters
-    do not closely match any common substrate.
+  obstacle: 'The rigid lattice-matching and symmetry-alignment constraint of conventional
+    covalent epitaxy acts as a hard barrier: any substrate with dangling bonds imposes
+    strong chemical bonding that enforces registry, making it impossible to grow large
+    single-crystal domains of a material whose lattice parameters do not closely match
+    any common substrate.
 
     '
-  transformation: 'Select a substrate whose surface presents no dangling bonds (e.g., a layered insulator
-    with a chemically saturated termination), thereby replacing strong covalent substrate–film bonding
-    with weak van der Waals adhesion; deliver the target material in vapor phase at controlled temperature
-    so that adatoms migrate freely along the inert surface, nucleate, and grow laterally into large single-crystal
+  transformation: 'Select a substrate whose surface presents no dangling bonds (e.g.,
+    a layered insulator with a chemically saturated termination), thereby replacing
+    strong covalent substrate–film bonding with weak van der Waals adhesion; deliver
+    the target material in vapor phase at controlled temperature so that adatoms migrate
+    freely along the inert surface, nucleate, and grow laterally into large single-crystal
     polygons without lattice-matching constraints.
 
     '
-  invariant_exploited: 'The absence of surface dangling bonds removes the symmetry and lattice-matching
-    invariants that conventional epitaxy enforces; growth is governed instead by the target material''s
-    own bulk crystal symmetry and the low adatom migration barrier on the inert surface, allowing the
-    film''s equilibrium crystal shape (determined by surface-energy anisotropy) to dictate polygon morphology.
+  invariant_exploited: 'The absence of surface dangling bonds removes the symmetry
+    and lattice-matching invariants that conventional epitaxy enforces; growth is
+    governed instead by the target material''s own bulk crystal symmetry and the low
+    adatom migration barrier on the inert surface, allowing the film''s equilibrium
+    crystal shape (determined by surface-energy anisotropy) to dictate polygon morphology.
 
     '
-  cost_paid: 'Weak van der Waals adhesion yields no rotational or translational registry with the substrate,
-    so the film orientation is set by nucleation statistics rather than substrate symmetry; film thickness
-    control relies on vapor supersaturation and growth time rather than layer-by-layer MBE precision;
-    transfer to device substrates can introduce contamination artifacts.
+  cost_paid: 'Weak van der Waals adhesion yields no rotational or translational registry
+    with the substrate, so the film orientation is set by nucleation statistics rather
+    than substrate symmetry; film thickness control relies on vapor supersaturation
+    and growth time rather than layer-by-layer MBE precision; transfer to device substrates
+    can introduce contamination artifacts.
 
     '
   preconditions:
-  - A substrate with an atomically smooth, chemically saturated (dangling-bond-free) surface termination
-  - A target material deliverable as a vapor at temperatures below substrate decomposition threshold
-  - Adatom surface migration energy barrier low enough to enable lateral growth at the operating temperature
+  - A substrate with an atomically smooth, chemically saturated (dangling-bond-free)
+    surface termination
+  - A target material deliverable as a vapor at temperatures below substrate decomposition
+    threshold
+  - Adatom surface migration energy barrier low enough to enable lateral growth at
+    the operating temperature
   failure_modes:
-  - On substrates with dangling bonds, strong covalent bonding re-imposes lattice-matching constraints
-    and yields only irregular microstructures
-  - If vapor supersaturation is too high, three-dimensional islanding competes with lateral growth, preventing
-    large 2D domains
-  - Post-growth transfer to device platforms can introduce surface contamination (e.g., oxygen) that mimics
-    or accelerates degradation
+  - On substrates with dangling bonds, strong covalent bonding re-imposes lattice-matching
+    constraints and yields only irregular microstructures
+  - If vapor supersaturation is too high, three-dimensional islanding competes with
+    lateral growth, preventing large 2D domains
+  - Post-growth transfer to device platforms can introduce surface contamination (e.g.,
+    oxygen) that mimics or accelerates degradation
 sources:
 - id: PMC-5116078
   title: Two-dimensional antimonene single crystals grown by van der Waals epitaxy
@@ -174,6 +191,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

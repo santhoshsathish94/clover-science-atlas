@@ -12,89 +12,105 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 5d84bf01b65bd9ce93754dd3865c30e68e83bb337cce13f204630ea2a1d5ba9b
-one_sentence_insight: Model-free reinforcement learning algorithms can simulate strategic bidding in multi-unit
-  auctions without closed-form equilibria, with top performers converging to similar strategies.
-the_trick: Replace the intractable search for analytical equilibria with six distinct RL algorithms spanning
-  Q-Learning, Policy Gradient, and Actor-Critic families that learn bidding behavior purely through trial-and-error
-  reward feedback. Each algorithm maps bidder valuations (states) to bids (actions) via repeated single-step
-  episodes, sidestepping the need for any predictive model or theoretical prediction. The convergence
-  of top algorithms to similar strategies provides internal validation without requiring ground-truth
-  equilibrium benchmarks.
-counterfactual: Without model-free RL simulation, researchers would remain stuck comparing auction formats
-  only through theoretical analysis that yields multiple equilibria and no clear revenue or efficiency
-  ranking, or through traditional simulations that require an existing model or theoretical prediction
-  to feed into them—precisely what is missing for multi-unit auctions.
+one_sentence_insight: Model-free reinforcement learning algorithms can simulate strategic
+  bidding in multi-unit auctions without closed-form equilibria, with top performers
+  converging to similar strategies.
+the_trick: Replace the intractable search for analytical equilibria with six distinct
+  RL algorithms spanning Q-Learning, Policy Gradient, and Actor-Critic families that
+  learn bidding behavior purely through trial-and-error reward feedback. Each algorithm
+  maps bidder valuations (states) to bids (actions) via repeated single-step episodes,
+  sidestepping the need for any predictive model or theoretical prediction. The convergence
+  of top algorithms to similar strategies provides internal validation without requiring
+  ground-truth equilibrium benchmarks.
+counterfactual: Without model-free RL simulation, researchers would remain stuck comparing
+  auction formats only through theoretical analysis that yields multiple equilibria
+  and no clear revenue or efficiency ranking, or through traditional simulations that
+  require an existing model or theoretical prediction to feed into them—precisely
+  what is missing for multi-unit auctions.
 enabling_conditions:
 - Known distributional form of bidder valuations (i.i.d. draws from known distributions)
-- Well-defined payment rules for each auction format (DP, GSP, UP) enabling deterministic payoff computation
-  per episode
-- Reward function designed to ensure concave utility and asymmetric penalty structure (overbidding penalized
-  more than unsuccessful bidding)
-- Sufficient computational resources to run repeated single-step episodes across six algorithm families
-  for convergence tracking
+- Well-defined payment rules for each auction format (DP, GSP, UP) enabling deterministic
+  payoff computation per episode
+- Reward function designed to ensure concave utility and asymmetric penalty structure
+  (overbidding penalized more than unsuccessful bidding)
+- Sufficient computational resources to run repeated single-step episodes across six
+  algorithm families for convergence tracking
 problem_structure:
-  objects: A seller holding K units, n buyers each demanding up to k units with privately known diminishing
-    marginal valuations, and three sealed-bid payment rules (Discriminatory Price, Generalized Second-Price,
-    Uniform-Price) mapping bid profiles to allocations and payments.
-  unknown: The optimal bidding strategy (policy mapping valuations to bids) for each bidder under each
-    auction format, and the resulting revenue and efficiency rankings across formats.
-  constraints: Bidders have diminishing marginal values (v1 >= v2 >= ... >= vk), valuations are drawn
-    i.i.d. from known distributions, episodes are single-step (not multi-step), and the environment is
-    non-deterministic due to other bidders' private valuations.
-  objective: Maximize expected payoff (revenue for seller, surplus for bidders) and identify which auction
-    format dominates on revenue and efficiency under learned equilibrium strategies.
-  regime: Finite repeated single-step auction episodes with moderate numbers of units and bidders, where
-    analytical equilibrium computation is intractable but simulation-based learning is feasible.
-  invariants: Each bidder's marginal valuations are ordered (diminishing returns), total units K are fixed
-    per auction, and the payment rule deterministically maps any bid profile to allocations and prices
-    within each format.
+  objects: A seller holding K units, n buyers each demanding up to k units with privately
+    known diminishing marginal valuations, and three sealed-bid payment rules (Discriminatory
+    Price, Generalized Second-Price, Uniform-Price) mapping bid profiles to allocations
+    and payments.
+  unknown: The optimal bidding strategy (policy mapping valuations to bids) for each
+    bidder under each auction format, and the resulting revenue and efficiency rankings
+    across formats.
+  constraints: Bidders have diminishing marginal values (v1 >= v2 >= ... >= vk), valuations
+    are drawn i.i.d. from known distributions, episodes are single-step (not multi-step),
+    and the environment is non-deterministic due to other bidders' private valuations.
+  objective: Maximize expected payoff (revenue for seller, surplus for bidders) and
+    identify which auction format dominates on revenue and efficiency under learned
+    equilibrium strategies.
+  regime: Finite repeated single-step auction episodes with moderate numbers of units
+    and bidders, where analytical equilibrium computation is intractable but simulation-based
+    learning is feasible.
+  invariants: Each bidder's marginal valuations are ordered (diminishing returns),
+    total units K are fixed per auction, and the payment rule deterministically maps
+    any bid profile to allocations and prices within each format.
 failed_attempts:
 - approach: Auction theory and analytical equilibrium analysis
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Economic theory often lacks clear guidance on multi-unit auction outcomes due to multiple
-    equilibria and the absence of closed-form solutions for bidding functions, leaving no definitive revenue
-    or efficiency ranking across formats.
+  why_it_failed: Economic theory often lacks clear guidance on multi-unit auction
+    outcomes due to multiple equilibria and the absence of closed-form solutions for
+    bidding functions, leaving no definitive revenue or efficiency ranking across
+    formats.
   span: s:011
 - approach: Traditional simulation requiring a pre-existing model or theoretical prediction
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Traditional simulation methods require an existing model or theoretical prediction to
-    feed into the simulation, which is precisely what is missing for multi-unit auctions, making comparative
-    assessment impossible.
+  why_it_failed: Traditional simulation methods require an existing model or theoretical
+    prediction to feed into the simulation, which is precisely what is missing for
+    multi-unit auctions, making comparative assessment impossible.
   span: s:006
-- approach: Prior RL applications limited to simple Q-learning on single-unit or knapsack auctions
+- approach: Prior RL applications limited to simple Q-learning on single-unit or knapsack
+    auctions
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Previous RL applications in auction theory were restricted to simple Q-learning on single-unit
-    or knapsack auctions; extending to multi-unit settings compounds the state space, introduces single-step
-    episode structure unlike typical multi-step RL, and causes Q-value instability and divergence.
+  why_it_failed: Previous RL applications in auction theory were restricted to simple
+    Q-learning on single-unit or knapsack auctions; extending to multi-unit settings
+    compounds the state space, introduces single-step episode structure unlike typical
+    multi-step RL, and causes Q-value instability and divergence.
   span: s:012
 - approach: Policy Gradient methods for multi-unit auction bidding
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Policy Gradient methods suffer from high variance in gradient estimates, which delays
-    convergence and negatively impacts exploration in the multi-unit auction environment.
+  why_it_failed: Policy Gradient methods suffer from high variance in gradient estimates,
+    which delays convergence and negatively impacts exploration in the multi-unit
+    auction environment.
   span: s:041
 operator_interface:
   requires:
   - A multi-agent strategic environment with private valuations drawn from known distributions
-  - A well-defined reward function mapping payoffs to bounded scalar signals (concave utility)
+  - A well-defined reward function mapping payoffs to bounded scalar signals (concave
+    utility)
   - A finite set of alternative mechanism/payment rules to compare
   - Single-step or short-horizon episode structure per interaction
   produces:
-  - Learned bidding policies (state-to-action mappings) approximating strategic behavior without closed-form
-    equilibrium
-  - Comparative revenue and efficiency rankings across mechanism variants under matched conditions
+  - Learned bidding policies (state-to-action mappings) approximating strategic behavior
+    without closed-form equilibrium
+  - Comparative revenue and efficiency rankings across mechanism variants under matched
+    conditions
   - Convergence-certified strategy profiles when multiple independent algorithms agree
   conflicts_with:
-  - Environments with extremely large or continuous action/state spaces where tabular Q-learning diverges
-  - Settings where the reward function cannot be designed to penalize overbidding more than underbidding
-    (breaks incentive alignment)
-  - Multi-step sequential auctions where single-step episode assumption no longer holds
+  - Environments with extremely large or continuous action/state spaces where tabular
+    Q-learning diverges
+  - Settings where the reward function cannot be designed to penalize overbidding
+    more than underbidding (breaks incentive alignment)
+  - Multi-step sequential auctions where single-step episode assumption no longer
+    holds
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Replace analytical equilibrium computation in a multi-agent strategic environment with
+  abstract_form: 'Replace analytical equilibrium computation in a multi-agent strategic
+    environment with
 
     model-free reinforcement learning agents that discover near-equilibrium strategies
 
@@ -103,39 +119,46 @@ operator_card:
     substrate to comparatively evaluate alternative mechanism designs.
 
     '
-  before_state: 'A multi-agent allocation problem with private valuations, multiple competing mechanism
+  before_state: 'A multi-agent allocation problem with private valuations, multiple
+    competing mechanism
 
     variants, and no closed-form bidding equilibrium—only multiple or indeterminate
 
     theoretical equilibria that cannot be ranked by revenue or efficiency.
 
     '
-  obstacle: 'The strategic interaction among agents in a multi-unit setting produces a joint
+  obstacle: 'The strategic interaction among agents in a multi-unit setting produces
+    a joint
 
     optimization landscape with multiple equilibria and no analytical bidding function,
 
     making it impossible to predict outcomes or compare mechanisms through pure theory.
 
-    Traditional simulation requires a pre-existing model, which is precisely what is missing.
+    Traditional simulation requires a pre-existing model, which is precisely what
+    is missing.
 
     '
-  transformation: 'Deploy multiple independent model-free RL algorithms (tabular and deep, across Q-Learning,
+  transformation: 'Deploy multiple independent model-free RL algorithms (tabular and
+    deep, across Q-Learning,
 
     Policy Gradient, and Actor-Critic families) as agents in the strategic environment.
 
-    Each agent learns a policy mapping private valuations to bids via a shaped reward function
+    Each agent learns a policy mapping private valuations to bids via a shaped reward
+    function
 
-    that encodes the payoff structure and penalizes overbidding asymmetrically. The learned
+    that encodes the payoff structure and penalizes overbidding asymmetrically. The
+    learned
 
     policies are then used as a data-driven equilibrium proxy to simulate and compare
 
     alternative payment rules under identical conditions.
 
     '
-  invariant_exploited: 'Convergence consistency: sufficiently capable independent learners operating under
-    the
+  invariant_exploited: 'Convergence consistency: sufficiently capable independent
+    learners operating under the
 
-    same reward structure converge to similar strategy profiles in the limit, providing an
+    same reward structure converge to similar strategy profiles in the limit, providing
+    an
 
     emergent equilibrium selection criterion without requiring uniqueness proofs.
 
@@ -151,17 +174,20 @@ operator_card:
     '
   preconditions:
   - Private valuations are drawn i.i.d. from a known or estimable distribution
-  - A reward function can be designed that is concave in payoff and asymmetrically penalizes overbidding
+  - A reward function can be designed that is concave in payoff and asymmetrically
+    penalizes overbidding
   - The number of agents and units is finite and tractable for the chosen RL architecture
-  - Episodes are single-step or short-horizon (no long sequential dependencies across rounds)
+  - Episodes are single-step or short-horizon (no long sequential dependencies across
+    rounds)
   failure_modes:
-  - Tabular Q-learning diverges when the joint state-action space is too large or the environment is highly
-    non-deterministic
-  - Policy gradient methods suffer high variance in gradient estimates, delaying or preventing convergence
-  - Results are scenario-dependent and do not generalize beyond tested configurations of units, bidders,
-    and valuation distributions
-  - The asymmetric penalty design choice for unsuccessful bids can bias learned strategies if the penalty
-    magnitude is poorly calibrated
+  - Tabular Q-learning diverges when the joint state-action space is too large or
+    the environment is highly non-deterministic
+  - Policy gradient methods suffer high variance in gradient estimates, delaying or
+    preventing convergence
+  - Results are scenario-dependent and do not generalize beyond tested configurations
+    of units, bidders, and valuation distributions
+  - The asymmetric penalty design choice for unsuccessful bids can bias learned strategies
+    if the penalty magnitude is poorly calibrated
 sources:
 - id: ARXIV-2404.15633
   title: Artificial Intelligence for Multi-Unit Auction design
@@ -208,6 +234,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

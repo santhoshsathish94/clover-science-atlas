@@ -12,128 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8595a93f74fbb8598d0df338e23c12c34dcb0613e2eacf78df9f583c70ca4206
-one_sentence_insight: Maximally localized Wannier functions are obtained by decomposing a spread functional
-  into gauge-invariant and gauge-dependent parts, then iteratively minimizing the latter over unitary
-  rotations of Bloch states.
-the_trick: The total spread functional Ω is split into Ω_I, which depends only on the band manifold through
-  the projection operator P and is therefore fixed regardless of gauge choice, and Ω̃, which varies with
-  the gauge and can be minimized by iteratively refining unitary matrices U_mn^(k) on a discrete k-mesh.
-  This decomposition converts the ill-defined position-operator problem into a tractable optimization
-  over a compact set of unitary parameters, sidestepping the need to choose a "smooth" gauge by hand.
-counterfactual: Without the decomposition, one would be left with arbitrary, non-unique Wannier functions
-  produced by any smooth gauge choice, with no principled way to select the most compact, chemically meaningful
-  orbitals for a given material. The spread functional itself would remain intractable because the position
-  operator has no well-defined expectation value in the periodic Bloch representation.
+one_sentence_insight: Maximally localized Wannier functions are obtained by decomposing
+  a spread functional into gauge-invariant and gauge-dependent parts, then iteratively
+  minimizing the latter over unitary rotations of Bloch states.
+the_trick: The total spread functional Ω is split into Ω_I, which depends only on
+  the band manifold through the projection operator P and is therefore fixed regardless
+  of gauge choice, and Ω̃, which varies with the gauge and can be minimized by iteratively
+  refining unitary matrices U_mn^(k) on a discrete k-mesh. This decomposition converts
+  the ill-defined position-operator problem into a tractable optimization over a compact
+  set of unitary parameters, sidestepping the need to choose a "smooth" gauge by hand.
+counterfactual: Without the decomposition, one would be left with arbitrary, non-unique
+  Wannier functions produced by any smooth gauge choice, with no principled way to
+  select the most compact, chemically meaningful orbitals for a given material. The
+  spread functional itself would remain intractable because the position operator
+  has no well-defined expectation value in the periodic Bloch representation.
 enabling_conditions:
-- The target band manifold must be isolated by an energy gap from all other bands everywhere in the Brillouin
-  zone (for the standard construction).
-- A conventional self-consistent electronic-structure calculation must provide Bloch eigenstates on a
-  sufficiently dense discrete Monkhorst-Pack k-mesh.
-- The overlap matrix S_k used in the initial projection guess must remain non-singular across the entire
-  Brillouin zone.
+- The target band manifold must be isolated by an energy gap from all other bands
+  everywhere in the Brillouin zone (for the standard construction).
+- A conventional self-consistent electronic-structure calculation must provide Bloch
+  eigenstates on a sufficiently dense discrete Monkhorst-Pack k-mesh.
+- The overlap matrix S_k used in the initial projection guess must remain non-singular
+  across the entire Brillouin zone.
 problem_structure:
-  objects: Bloch eigenstates |ψ_nk⟩ on a discrete k-mesh, unitary gauge-rotation matrices U_mn^(k), projection
-    operator P onto the target band subspace, position operator r, and the resulting real-space Wannier
-    functions w_n(r).
-  unknown: The set of unitary matrices U_mn^(k) at each k-point that minimize the gauge-dependent spread
-    Ω̃, thereby yielding a unique, maximally localized set of Wannier functions.
-  constraints: The unitary matrices must preserve orthonormality of the transformed Bloch states at each
-    k-point. The band manifold must be separated by a gap from other bands (isolated-manifold condition).
-    The position operator r has no well-defined expectation value in the periodic Bloch representation,
-    requiring reformulation via the projection operator P.
-  objective: Minimize the total quadratic spread Ω = Σ_n [⟨r²⟩_n − r̄_n²] over all gauge choices, equivalently
-    minimize the gauge-dependent part Ω̃ while the gauge-invariant part Ω_I remains fixed.
-  regime: Periodic crystalline insulators described by density-functional theory on a finite Monkhorst-Pack
-    k-mesh; metals require a generalized disentangling procedure for non-isolated band subspaces.
-  invariants: The gauge-invariant spread Ω_I = Σ_α Tr_c[(Pr_α Q)(Pr_α Q)†] is fixed by the band manifold
-    alone and does not change under any unitary gauge rotation. The total number of Wannier functions
-    equals the number of bands in the target manifold.
+  objects: Bloch eigenstates |ψ_nk⟩ on a discrete k-mesh, unitary gauge-rotation matrices
+    U_mn^(k), projection operator P onto the target band subspace, position operator
+    r, and the resulting real-space Wannier functions w_n(r).
+  unknown: The set of unitary matrices U_mn^(k) at each k-point that minimize the
+    gauge-dependent spread Ω̃, thereby yielding a unique, maximally localized set
+    of Wannier functions.
+  constraints: The unitary matrices must preserve orthonormality of the transformed
+    Bloch states at each k-point. The band manifold must be separated by a gap from
+    other bands (isolated-manifold condition). The position operator r has no well-defined
+    expectation value in the periodic Bloch representation, requiring reformulation
+    via the projection operator P.
+  objective: Minimize the total quadratic spread Ω = Σ_n [⟨r²⟩_n − r̄_n²] over all
+    gauge choices, equivalently minimize the gauge-dependent part Ω̃ while the gauge-invariant
+    part Ω_I remains fixed.
+  regime: Periodic crystalline insulators described by density-functional theory on
+    a finite Monkhorst-Pack k-mesh; metals require a generalized disentangling procedure
+    for non-isolated band subspaces.
+  invariants: The gauge-invariant spread Ω_I = Σ_α Tr_c[(Pr_α Q)(Pr_α Q)†] is fixed
+    by the band manifold alone and does not change under any unitary gauge rotation.
+    The total number of Wannier functions equals the number of bands in the target
+    manifold.
 failed_attempts:
 - approach: Direct Fourier transform of Hamiltonian eigenstates without gauge optimization
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Simply inserting Hamiltonian eigenstates into the Wannier Fourier transform generally
-    fails to produce well-localized Wannier functions when band degeneracies exist, because the eigenstates
-    are non-analytic in k near degeneracy points, leading to poorly localized functions such as in GaAs
-    at the zone center Γ.
+  why_it_failed: Simply inserting Hamiltonian eigenstates into the Wannier Fourier
+    transform generally fails to produce well-localized Wannier functions when band
+    degeneracies exist, because the eigenstates are non-analytic in k near degeneracy
+    points, leading to poorly localized functions such as in GaAs at the zone center
+    Γ.
   span: s:025
 - approach: Ad hoc smooth gauge choice without a localization criterion
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Wannier functions are strongly non-unique due to the gauge indeterminacy of Bloch orbitals
-    at every k-point, and different smooth gauge choices produce Wannier functions with different shapes
-    and spreads, with no preferred gauge assigned by the Schrödinger equation to select the most physically
-    meaningful set.
+  why_it_failed: Wannier functions are strongly non-unique due to the gauge indeterminacy
+    of Bloch orbitals at every k-point, and different smooth gauge choices produce
+    Wannier functions with different shapes and spreads, with no preferred gauge assigned
+    by the Schrödinger equation to select the most physically meaningful set.
   span: s:018
-- approach: Treating Wannier functions as formal derivations only (effective-mass or spin-Hamiltonian
-    contexts)
+- approach: Treating Wannier functions as formal derivations only (effective-mass
+    or spin-Hamiltonian contexts)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: In solid-state physics, Wannier functions were historically used only for formal derivations
-    such as effective-mass treatments or effective spin Hamiltonians, and actual computations of Wannier
-    functions were rarely performed, leaving the localization problem unaddressed in practice.
+  why_it_failed: In solid-state physics, Wannier functions were historically used
+    only for formal derivations such as effective-mass treatments or effective spin
+    Hamiltonians, and actual computations of Wannier functions were rarely performed,
+    leaving the localization problem unaddressed in practice.
   span: s:004
 operator_interface:
   requires:
   - A discrete k-mesh of Bloch eigenstates from a self-consistent ground-state calculation
-  - A target band manifold separated by a spectral gap from all other bands (or a disentangling procedure
-    for metals)
+  - A target band manifold separated by a spectral gap from all other bands (or a
+    disentangling procedure for metals)
   - A well-defined projection operator P onto the target subspace at every k-point
   produces:
-  - A unique, maximally localized real-space basis (Wannier functions) for the selected band manifold
-  - Gauge-invariant spread functional Omega_I as a positive-definite lower bound on localization
+  - A unique, maximally localized real-space basis (Wannier functions) for the selected
+    band manifold
+  - Gauge-invariant spread functional Omega_I as a positive-definite lower bound on
+    localization
   - Wannier centers providing direct access to Berry-phase and topological invariants
   conflicts_with:
-  - Band manifolds that are not isolated by a gap anywhere in the Brillouin zone (metals without disentangling)
+  - Band manifolds that are not isolated by a gap anywhere in the Brillouin zone (metals
+    without disentangling)
   - k-meshes too coarse to resolve finite-difference derivatives of Bloch states
   - Overlap matrix S_k becoming singular or near-singular at any k-point
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Iteratively minimize a gauge-dependent spread functional over unitary rotations of a
-    subspace basis on a discrete mesh, exploiting a decomposition into a fixed gauge-invariant part and
-    a removable gauge-dependent part to select a unique, maximally compact representation from an otherwise
-    arbitrary family.
+  abstract_form: 'Iteratively minimize a gauge-dependent spread functional over unitary
+    rotations of a subspace basis on a discrete mesh, exploiting a decomposition into
+    a fixed gauge-invariant part and a removable gauge-dependent part to select a
+    unique, maximally compact representation from an otherwise arbitrary family.
 
     '
-  before_state: 'A set of eigenstates on a discrete mesh, each carrying an arbitrary phase or unitary
-    mixing freedom at every mesh point, yielding a non-unique family of real-space transforms with uncontrolled
-    spatial extent.
+  before_state: 'A set of eigenstates on a discrete mesh, each carrying an arbitrary
+    phase or unitary mixing freedom at every mesh point, yielding a non-unique family
+    of real-space transforms with uncontrolled spatial extent.
 
     '
-  obstacle: 'The position operator has ill-defined expectation values in the periodic representation,
-    and the gauge freedom (U(N) for N-band subspaces) means no canonical choice of real-space basis exists
-    from the eigenvalue problem alone; degeneracies at high-symmetry points compound the ambiguity by
-    making band indices non-analytic.
+  obstacle: 'The position operator has ill-defined expectation values in the periodic
+    representation, and the gauge freedom (U(N) for N-band subspaces) means no canonical
+    choice of real-space basis exists from the eigenvalue problem alone; degeneracies
+    at high-symmetry points compound the ambiguity by making band indices non-analytic.
 
     '
-  transformation: 'Decompose the total spread Omega into Omega_I (gauge-invariant, fixed by the projector
-    P) and Omega_tilde (gauge-dependent), then iteratively refine k-dependent unitary matrices U_mn^(k)
-    to minimize Omega_tilde via finite-difference gradients on the mesh, converging to a unique localized
-    basis.
+  transformation: 'Decompose the total spread Omega into Omega_I (gauge-invariant,
+    fixed by the projector P) and Omega_tilde (gauge-dependent), then iteratively
+    refine k-dependent unitary matrices U_mn^(k) to minimize Omega_tilde via finite-difference
+    gradients on the mesh, converging to a unique localized basis.
 
     '
-  invariant_exploited: 'The gauge-invariant part Omega_I = sum_alpha Tr[(P r_alpha Q)(P r_alpha Q)^dagger]
-    is positive-definite and depends only on the band projector P, not on the gauge; this provides a fixed
-    lower bound that separates the intrinsic delocalization (topological) from the removable gauge spread.
+  invariant_exploited: 'The gauge-invariant part Omega_I = sum_alpha Tr[(P r_alpha
+    Q)(P r_alpha Q)^dagger] is positive-definite and depends only on the band projector
+    P, not on the gauge; this provides a fixed lower bound that separates the intrinsic
+    delocalization (topological) from the removable gauge spread.
 
     '
-  cost_paid: 'Post-processing optimization over O(N_k * N_bands^2) unitary parameters on a discrete k-mesh;
-    finite-difference approximation of k-derivatives introduces mesh-spacing error; resulting Wannier
-    functions carry spurious supercell periodicity requiring sufficiently large k-mesh to suppress inter-cell
-    overlap.
+  cost_paid: 'Post-processing optimization over O(N_k * N_bands^2) unitary parameters
+    on a discrete k-mesh; finite-difference approximation of k-derivatives introduces
+    mesh-spacing error; resulting Wannier functions carry spurious supercell periodicity
+    requiring sufficiently large k-mesh to suppress inter-cell overlap.
 
     '
   preconditions:
-  - Target band manifold must be isolated by a direct gap from all other bands everywhere in the Brillouin
-    zone (or a disentangling extension must be applied)
+  - Target band manifold must be isolated by a direct gap from all other bands everywhere
+    in the Brillouin zone (or a disentangling extension must be applied)
   - Overlap matrix S_k must remain non-singular across the entire k-mesh
   - k-mesh must be dense enough that finite differences of Bloch states converge
   failure_modes:
-  - For metals or gapless systems, the isolated-manifold construction fails because no spectral gap separates
-    the target bands
-  - If the overlap matrix becomes singular at any k-point, the projection-based initial guess breaks down
-  - Coarse k-meshes produce Wannier functions with spurious long-range tails due to insufficient resolution
-    of the k-space smoothness
+  - For metals or gapless systems, the isolated-manifold construction fails because
+    no spectral gap separates the target bands
+  - If the overlap matrix becomes singular at any k-point, the projection-based initial
+    guess breaks down
+  - Coarse k-meshes produce Wannier functions with spurious long-range tails due to
+    insufficient resolution of the k-space smoothness
 sources:
 - id: ARXIV-1112.5411
   title: 'Maximally localized Wannier functions: Theory and applications'
@@ -178,6 +192,7 @@ provenance:
     exec_on: eng-19
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

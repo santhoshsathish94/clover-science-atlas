@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4890616
 kind: solved_problem
-title: 'Deep Convolutional Neural Networks for Computer-Aided Detection: CNN Architectures, Dataset Characteristics
-  and Transfer Learning'
+title: 'Deep Convolutional Neural Networks for Computer-Aided Detection: CNN Architectures,
+  Dataset Characteristics and Transfer Learning'
 year: 2016
 streams:
 - ai-solved-science
@@ -13,147 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 3d9ba070cb1fd0f3dbdbd36b6a31c45024d1394a56dbea3ff417d27660072632
-one_sentence_insight: Fine-tuning a deep CNN pre-trained on large-scale natural images to a small medical
-  imaging dataset dramatically outperforms training from scratch, even across completely different visual
-  domains.
-the_trick: Grayscale CT slices are transformed into three-channel RGB images by encoding three different
-  CT window ranges (lung, high-attenuation, low-attenuation) into the red, green, and blue channels, so
-  that any ImageNet pre-trained CNN architecture can be loaded directly without modifying its input layer.
-  All pre-trained layers are then fine-tuned at a learning rate 10× smaller than default while the new
-  final fully-connected layer is randomly initialized and trained at the full learning rate, preserving
-  learned low-level features while adapting high-level semantics to the medical task.
-counterfactual: Without the RGB windowing trick, ImageNet pre-trained weights could not be loaded at all
-  because the input channel count would mismatch (1 vs 3), making transfer learning impossible. Without
-  transfer learning, the small medical datasets (e.g., 905 ILD slices from 120 patients) are far too sparse
-  to train tens of millions of parameters from scratch, leaving models stuck with orders-of-magnitude
-  fewer parameters and poor generalization.
+one_sentence_insight: Fine-tuning a deep CNN pre-trained on large-scale natural images
+  to a small medical imaging dataset dramatically outperforms training from scratch,
+  even across completely different visual domains.
+the_trick: Grayscale CT slices are transformed into three-channel RGB images by encoding
+  three different CT window ranges (lung, high-attenuation, low-attenuation) into
+  the red, green, and blue channels, so that any ImageNet pre-trained CNN architecture
+  can be loaded directly without modifying its input layer. All pre-trained layers
+  are then fine-tuned at a learning rate 10× smaller than default while the new final
+  fully-connected layer is randomly initialized and trained at the full learning rate,
+  preserving learned low-level features while adapting high-level semantics to the
+  medical task.
+counterfactual: Without the RGB windowing trick, ImageNet pre-trained weights could
+  not be loaded at all because the input channel count would mismatch (1 vs 3), making
+  transfer learning impossible. Without transfer learning, the small medical datasets
+  (e.g., 905 ILD slices from 120 patients) are far too sparse to train tens of millions
+  of parameters from scratch, leaving models stuck with orders-of-magnitude fewer
+  parameters and poor generalization.
 enabling_conditions:
-- Availability of a large-scale pre-trained model (ImageNet, 1.2M images, 1000+ classes) whose low-level
-  features (edges, textures, shapes) transfer across visual domains.
-- A domain-specific encoding scheme (CT windowing to RGB) that maps medical grayscale images into the
-  three-channel format expected by pre-trained architectures.
-- Sufficient data augmentation (random translations, rotations, multiple fields-of-view, multi-view aggregation)
-  to partially compensate for small dataset size.
-- A fine-tuning protocol with per-layer learning-rate scaling (10× reduction for pre-trained layers) to
-  prevent catastrophic forgetting of useful pre-trained features.
+- Availability of a large-scale pre-trained model (ImageNet, 1.2M images, 1000+ classes)
+  whose low-level features (edges, textures, shapes) transfer across visual domains.
+- A domain-specific encoding scheme (CT windowing to RGB) that maps medical grayscale
+  images into the three-channel format expected by pre-trained architectures.
+- Sufficient data augmentation (random translations, rotations, multiple fields-of-view,
+  multi-view aggregation) to partially compensate for small dataset size.
+- A fine-tuning protocol with per-layer learning-rate scaling (10× reduction for pre-trained
+  layers) to prevent catastrophic forgetting of useful pre-trained features.
 problem_structure:
-  objects: Grayscale axial CT slices (2D cross-sections of 3D volumetric scans), each representing a thin
-    slab of thoraco-abdominal anatomy. Each slice is a matrix of Hounsfield-unit attenuation values. Lymph
-    node candidates are localized 3D regions proposed by a detection pipeline; ILD slices are annotated
-    image patches labeled with one of six interstitial lung disease subtypes.
-  unknown: 'For LN detection: a binary classification map assigning each candidate region a probability
-    of being a true lymph node versus a false positive, evaluated as sensitivity at a fixed false-positive
-    rate per patient. For ILD classification: a multi-class label (one of six ILD subtypes or healthy)
-    for each annotated image slice.'
-  constraints: Training datasets are extremely small relative to model capacity (905 slices from 120 patients
-    for ILD; comparable scale for LN). Pre-trained CNN architectures expect three-channel RGB input, requiring
-    a lossless encoding of grayscale CT data. Cross-validation must use disjoint patient sets to avoid
-    leakage. The partially-labeled ILD dataset contains many unannotated ILD-positive slices and very
-    few healthy-labeled slices, introducing label noise.
-  objective: Maximize sensitivity (true positive rate) at a fixed operating point of 3 false positives
-    per patient for LN detection; maximize classification accuracy across six ILD subtypes for ILD classification,
-    under cross-validated evaluation.
-  regime: Small-sample regime where the number of labeled training examples is orders of magnitude smaller
-    than the number of model parameters (e.g., ~900 training slices vs. tens of millions of parameters).
-    This is the regime where transfer learning provides the greatest advantage over from-scratch training.
-  invariants: Low-level visual features (edges, corners, textures) learned from natural images are invariant
-    across visual domains and remain useful for medical imaging. The CT windowing transformation preserves
-    all diagnostic information by partitioning the Hounsfield-unit range into three complementary bands,
-    ensuring no information is lost in the RGB encoding.
+  objects: Grayscale axial CT slices (2D cross-sections of 3D volumetric scans), each
+    representing a thin slab of thoraco-abdominal anatomy. Each slice is a matrix
+    of Hounsfield-unit attenuation values. Lymph node candidates are localized 3D
+    regions proposed by a detection pipeline; ILD slices are annotated image patches
+    labeled with one of six interstitial lung disease subtypes.
+  unknown: 'For LN detection: a binary classification map assigning each candidate
+    region a probability of being a true lymph node versus a false positive, evaluated
+    as sensitivity at a fixed false-positive rate per patient. For ILD classification:
+    a multi-class label (one of six ILD subtypes or healthy) for each annotated image
+    slice.'
+  constraints: Training datasets are extremely small relative to model capacity (905
+    slices from 120 patients for ILD; comparable scale for LN). Pre-trained CNN architectures
+    expect three-channel RGB input, requiring a lossless encoding of grayscale CT
+    data. Cross-validation must use disjoint patient sets to avoid leakage. The partially-labeled
+    ILD dataset contains many unannotated ILD-positive slices and very few healthy-labeled
+    slices, introducing label noise.
+  objective: Maximize sensitivity (true positive rate) at a fixed operating point
+    of 3 false positives per patient for LN detection; maximize classification accuracy
+    across six ILD subtypes for ILD classification, under cross-validated evaluation.
+  regime: Small-sample regime where the number of labeled training examples is orders
+    of magnitude smaller than the number of model parameters (e.g., ~900 training
+    slices vs. tens of millions of parameters). This is the regime where transfer
+    learning provides the greatest advantage over from-scratch training.
+  invariants: Low-level visual features (edges, corners, textures) learned from natural
+    images are invariant across visual domains and remain useful for medical imaging.
+    The CT windowing transformation preserves all diagnostic information by partitioning
+    the Hounsfield-unit range into three complementary bands, ensuring no information
+    is lost in the RGB encoding.
 failed_attempts:
 - approach: Training deep CNNs from scratch on small medical imaging datasets
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Medical CNN models trained from scratch were forced to use at least orders of magnitude
-    fewer parameters than ImageNet-scale models (around 150K or 15K parameters versus tens of millions),
-    because the available labeled medical images were far too sparse to train large networks without severe
-    overfitting.
+  why_it_failed: Medical CNN models trained from scratch were forced to use at least
+    orders of magnitude fewer parameters than ImageNet-scale models (around 150K or
+    15K parameters versus tens of millions), because the available labeled medical
+    images were far too sparse to train large networks without severe overfitting.
   span: s:026
-- approach: Using off-the-shelf pre-trained CNN features as static complementary channels without fine-tuning
+- approach: Using off-the-shelf pre-trained CNN features as static complementary channels
+    without fine-tuning
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Treating a pre-trained CNN as a frozen feature extractor missed the opportunity for end-to-end
-    optimization of the network for the medical task, leaving high-level semantic features unadapted to
-    the new domain and underperforming fine-tuned models.
+  why_it_failed: Treating a pre-trained CNN as a frozen feature extractor missed the
+    opportunity for end-to-end optimization of the network for the medical task, leaving
+    high-level semantic features unadapted to the new domain and underperforming fine-tuned
+    models.
   span: s:039
-- approach: Stacked shallow learning (hand-crafted features with shallow classifiers) for lymph node detection
+- approach: Stacked shallow learning (hand-crafted features with shallow classifiers)
+    for lymph node detection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The prior state-of-the-art for LN detection using stacked shallow learning achieved only
-    78% sensitivity at 3 false positives per patient, limited by the representational capacity of hand-crafted
-    features compared to deep learned representations.
+  why_it_failed: The prior state-of-the-art for LN detection using stacked shallow
+    learning achieved only 78% sensitivity at 3 false positives per patient, limited
+    by the representational capacity of hand-crafted features compared to deep learned
+    representations.
   span: s:008
 operator_interface:
   requires:
-  - A source model pre-trained on a large-scale labeled dataset with a fixed input-channel dimensionality
-  - A target dataset whose input representation can be mapped to the same channel dimensionality (e.g.,
-    via multi-window encoding) without information loss
-  - A target task with a different label space requiring replacement of the final classification head
+  - A source model pre-trained on a large-scale labeled dataset with a fixed input-channel
+    dimensionality
+  - A target dataset whose input representation can be mapped to the same channel
+    dimensionality (e.g., via multi-window encoding) without information loss
+  - A target task with a different label space requiring replacement of the final
+    classification head
   produces:
-  - A fine-tuned model whose pre-trained feature layers retain transferable low-level representations
-    while the new head learns task-specific decision boundaries
-  - A learning-rate schedule that preserves pre-trained features (low LR) while rapidly adapting the new
-    head (high LR)
+  - A fine-tuned model whose pre-trained feature layers retain transferable low-level
+    representations while the new head learns task-specific decision boundaries
+  - A learning-rate schedule that preserves pre-trained features (low LR) while rapidly
+    adapting the new head (high LR)
   conflicts_with:
-  - Target modality has no natural multi-channel encoding that matches the pre-trained model's input dimensionality
-  - Target dataset is large enough that training from scratch matches or exceeds transfer-learned performance,
-    making the pre-trained initialization unnecessary overhead
+  - Target modality has no natural multi-channel encoding that matches the pre-trained
+    model's input dimensionality
+  - Target dataset is large enough that training from scratch matches or exceeds transfer-learned
+    performance, making the pre-trained initialization unnecessary overhead
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a data-scarce target learning problem to a data-rich source learning problem
-    by (a) encoding target-domain inputs into the source model''s native input representation, (b) replacing
-    only the task-specific output head, and (c) applying a differential learning-rate schedule that preserves
-    transferable source features while adapting the new head.
+  abstract_form: 'Reduce a data-scarce target learning problem to a data-rich source
+    learning problem by (a) encoding target-domain inputs into the source model''s
+    native input representation, (b) replacing only the task-specific output head,
+    and (c) applying a differential learning-rate schedule that preserves transferable
+    source features while adapting the new head.
 
     '
-  before_state: 'A deep parametric model with tens of millions of parameters must be trained on a target
-    dataset that is orders of magnitude smaller than the number of parameters, making training from scratch
-    statistically infeasible; additionally, the target input representation has a different dimensionality
-    than the source model''s expected input.
+  before_state: 'A deep parametric model with tens of millions of parameters must
+    be trained on a target dataset that is orders of magnitude smaller than the number
+    of parameters, making training from scratch statistically infeasible; additionally,
+    the target input representation has a different dimensionality than the source
+    model''s expected input.
 
     '
-  obstacle: 'The parameter-to-sample ratio of the target problem is so unfavorable that gradient-based
-    optimization from random initialization cannot converge to a useful solution; naive weight transfer
-    is blocked by input-dimension mismatch between source and target domains.
+  obstacle: 'The parameter-to-sample ratio of the target problem is so unfavorable
+    that gradient-based optimization from random initialization cannot converge to
+    a useful solution; naive weight transfer is blocked by input-dimension mismatch
+    between source and target domains.
 
     '
-  transformation: '(1) Map target-domain inputs into the source model''s native input representation via
-    a deterministic encoding (e.g., multi-window channel packing). (2) Load all pre-trained weights except
-    the final classification layer. (3) Initialize the new classification head randomly. (4) Fine-tune
-    with a learning rate for pre-trained layers reduced by a constant factor relative to the new head''s
-    learning rate, so that pre-trained features are preserved while the new head adapts rapidly.
+  transformation: '(1) Map target-domain inputs into the source model''s native input
+    representation via a deterministic encoding (e.g., multi-window channel packing).
+    (2) Load all pre-trained weights except the final classification layer. (3) Initialize
+    the new classification head randomly. (4) Fine-tune with a learning rate for pre-trained
+    layers reduced by a constant factor relative to the new head''s learning rate,
+    so that pre-trained features are preserved while the new head adapts rapidly.
 
     '
-  invariant_exploited: 'Low-level feature representations (edges, textures, spatial hierarchies) learned
-    on a large source dataset are domain-general and transferable to a different target domain; the semantic
-    gap between domains is concentrated in the final decision layers, not in early feature extractors.
+  invariant_exploited: 'Low-level feature representations (edges, textures, spatial
+    hierarchies) learned on a large source dataset are domain-general and transferable
+    to a different target domain; the semantic gap between domains is concentrated
+    in the final decision layers, not in early feature extractors.
 
     '
-  cost_paid: 'A deterministic input-encoding step is required to bridge the channel-dimension gap; the
-    differential learning-rate schedule introduces a hyperparameter (the LR reduction factor) that must
-    be tuned; the approach inherits any domain-specific biases baked into the source pre-training data.
+  cost_paid: 'A deterministic input-encoding step is required to bridge the channel-dimension
+    gap; the differential learning-rate schedule introduces a hyperparameter (the
+    LR reduction factor) that must be tuned; the approach inherits any domain-specific
+    biases baked into the source pre-training data.
 
     '
   preconditions:
-  - A pre-trained source model exists on a dataset at least one order of magnitude larger than the target
-    dataset
-  - The target input can be deterministically encoded into the source model's expected input dimensionality
-    without catastrophic information loss
-  - The target task shares sufficient low-level feature structure with the source task (e.g., both are
-    image classification/detection)
+  - A pre-trained source model exists on a dataset at least one order of magnitude
+    larger than the target dataset
+  - The target input can be deterministically encoded into the source model's expected
+    input dimensionality without catastrophic information loss
+  - The target task shares sufficient low-level feature structure with the source
+    task (e.g., both are image classification/detection)
   failure_modes:
-  - The target modality has no natural encoding into the source model's input representation (e.g., non-spatial
-    or non-raster data), blocking weight transfer entirely
-  - The target dataset is large enough that training from scratch is already effective, making transfer
-    unnecessary and the encoding overhead wasteful
-  - The source and target domains are so semantically distant that even low-level features do not transfer,
-    causing fine-tuning to underperform random initialization
-  - The differential learning-rate factor is poorly chosen: too small freezes useful adaptation, too large
-      destroys transferable features
+  - The target modality has no natural encoding into the source model's input representation
+    (e.g., non-spatial or non-raster data), blocking weight transfer entirely
+  - The target dataset is large enough that training from scratch is already effective,
+    making transfer unnecessary and the encoding overhead wasteful
+  - The source and target domains are so semantically distant that even low-level
+    features do not transfer, causing fine-tuning to underperform random initialization
+  - The differential learning-rate factor is poorly chosen: too small freezes useful
+      adaptation, too large destroys transferable features
 sources:
 - id: PMC-4890616
-  title: 'Deep Convolutional Neural Networks for Computer-Aided Detection: CNN Architectures, Dataset
-    Characteristics and Transfer Learning'
+  title: 'Deep Convolutional Neural Networks for Computer-Aided Detection: CNN Architectures,
+    Dataset Characteristics and Transfer Learning'
   url: https://doi.org/10.1109/tmi.2016.2528162
 solves:
 - P-deep-convolutional-neural-networks-for-computer-aided-de
@@ -196,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

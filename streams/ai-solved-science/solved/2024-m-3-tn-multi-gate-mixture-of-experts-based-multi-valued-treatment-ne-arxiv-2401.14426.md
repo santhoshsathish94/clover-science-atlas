@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2401.14426
 kind: solved_problem
-title: 'M$^3$TN: Multi-gate Mixture-of-Experts based Multi-valued Treatment Network for Uplift Modeling'
+title: 'M$^3$TN: Multi-gate Mixture-of-Experts based Multi-valued Treatment Network
+  for Uplift Modeling'
 year: 2024
 streams:
 - ai-solved-science
@@ -12,135 +13,159 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 63f079ccb75bd0d1cb8d48540d61b546b7f5cd7497c05de550a701eb2fe9021b
-one_sentence_insight: M³TN reparameterizes multi-valued uplift heads to predict treatment effects directly
-  and uses Mixture-of-Experts to share parameters, cutting both error compounding and model size.
-the_trick: Instead of each treatment head independently predicting a full response μₖ(x) and differencing
-  against a control head, M³TN makes treatment-specific heads output the uplift τ̂ᵏ(x) directly, recovering
-  the response additively as μₖ(x) = μ₀(x) + τ̂ᵏ(x). This hard-codes the additive identity into the architecture
-  so uplift error comes from a single head rather than compounding across two. A Multi-gate Mixture-of-Experts
-  layer replaces the shared bottom, letting all heads reuse N expert networks through lightweight per-head
-  gating, so parameter count stays low even as the number of treatment levels grows.
-counterfactual: Without the additive reparameterization, each treatment head builds its own full response
-  prediction independently, so differencing two noisy predictions compounds error variance across K treatment
-  levels and degrades uplift consistency. Without MMoE, every additional treatment head duplicates a large
-  network slice, causing linear parameter growth that hurts training efficiency and model capacity utilization.
+one_sentence_insight: M³TN reparameterizes multi-valued uplift heads to predict treatment
+  effects directly and uses Mixture-of-Experts to share parameters, cutting both error
+  compounding and model size.
+the_trick: Instead of each treatment head independently predicting a full response
+  μₖ(x) and differencing against a control head, M³TN makes treatment-specific heads
+  output the uplift τ̂ᵏ(x) directly, recovering the response additively as μₖ(x) =
+  μ₀(x) + τ̂ᵏ(x). This hard-codes the additive identity into the architecture so uplift
+  error comes from a single head rather than compounding across two. A Multi-gate
+  Mixture-of-Experts layer replaces the shared bottom, letting all heads reuse N expert
+  networks through lightweight per-head gating, so parameter count stays low even
+  as the number of treatment levels grows.
+counterfactual: Without the additive reparameterization, each treatment head builds
+  its own full response prediction independently, so differencing two noisy predictions
+  compounds error variance across K treatment levels and degrades uplift consistency.
+  Without MMoE, every additional treatment head duplicates a large network slice,
+  causing linear parameter growth that hurts training efficiency and model capacity
+  utilization.
 enabling_conditions:
-- Treatment response decomposes additively as μₖ(x) = μ₀(x) + τᵏ(x) in the representation space
-- Standard causal assumptions (ignorability, SUTVA, consistency) hold so CATE is an unbiased estimator
-  of individual uplift
+- Treatment response decomposes additively as μₖ(x) = μ₀(x) + τᵏ(x) in the representation
+  space
+- Standard causal assumptions (ignorability, SUTVA, consistency) hold so CATE is an
+  unbiased estimator of individual uplift
 - Multiple treatment levels share a common control group with observed baseline responses
-- Expert networks can be reused across heads with lightweight linear-plus-softmax gating for task-specific
-  routing
+- Expert networks can be reused across heads with lightweight linear-plus-softmax
+  gating for task-specific routing
 problem_structure:
-  objects: User feature vectors x ∈ ℝᵈ, K+1 treatment arms (one control t=0 and K treatment levels t=1,…,K),
-    potential outcomes y(k) for each arm, conditional mean responses μₖ(x) = E[y(k)|x], and conditional
-    average treatment effects τᵏ(x) = μₖ(x) − μ₀(x).
-  unknown: The uplift function τᵏ(x) for each treatment level k, i.e., the causal effect of treatment
-    k relative to control on an individual's response given features x.
-  constraints: Only one outcome is observed per user (fundamental problem of causal inference), so the
-    true individual treatment effect is never directly observable. The additive identity μₖ(x) = μ₀(x)
-    + τᵏ(x) must hold by construction. Parameter count must scale sub-linearly with K to remain tractable.
-  objective: Minimize MSE on both control and treatment response predictions jointly, with L2 regularization,
-    to recover accurate uplift estimates τ̂ᵏ(x) for each treatment level.
-  regime: Finite-sample regime with K+1 treatment arms, high-dimensional categorical features, and noisy
-    individual-level outcome observations; evaluated on public (MultiTwins) and production-scale datasets.
-  invariants: The additive decomposition μₖ(x) = μ₀(x) + τᵏ(x) is structurally enforced by the architecture.
-    The control head μ₀(x) is shared across all samples regardless of treatment assignment. Expert networks
-    are shared across all heads, so the total expert parameter count is independent of K.
+  objects: User feature vectors x ∈ ℝᵈ, K+1 treatment arms (one control t=0 and K
+    treatment levels t=1,…,K), potential outcomes y(k) for each arm, conditional mean
+    responses μₖ(x) = E[y(k)|x], and conditional average treatment effects τᵏ(x) =
+    μₖ(x) − μ₀(x).
+  unknown: The uplift function τᵏ(x) for each treatment level k, i.e., the causal
+    effect of treatment k relative to control on an individual's response given features
+    x.
+  constraints: Only one outcome is observed per user (fundamental problem of causal
+    inference), so the true individual treatment effect is never directly observable.
+    The additive identity μₖ(x) = μ₀(x) + τᵏ(x) must hold by construction. Parameter
+    count must scale sub-linearly with K to remain tractable.
+  objective: Minimize MSE on both control and treatment response predictions jointly,
+    with L2 regularization, to recover accurate uplift estimates τ̂ᵏ(x) for each treatment
+    level.
+  regime: Finite-sample regime with K+1 treatment arms, high-dimensional categorical
+    features, and noisy individual-level outcome observations; evaluated on public
+    (MultiTwins) and production-scale datasets.
+  invariants: The additive decomposition μₖ(x) = μ₀(x) + τᵏ(x) is structurally enforced
+    by the architecture. The control head μ₀(x) is shared across all samples regardless
+    of treatment assignment. Expert networks are shared across all heads, so the total
+    expert parameter count is independent of K.
 failed_attempts:
-- approach: Naive extension of binary uplift models (MEMENTO, Hydranet) adding one independent response
-    head per treatment arm on a shared bottom
+- approach: Naive extension of binary uplift models (MEMENTO, Hydranet) adding one
+    independent response head per treatment arm on a shared bottom
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Each treatment head independently predicts a full response μₖ(x), and uplift is computed
-    as a post-hoc difference μ̂ₖ(x) − μ̂₀(x); because each response prediction carries its own error,
-    the differencing amplifies noise, and with K treatment levels these errors accumulate, breaking the
-    consistency of the uplift distribution between treatment and control groups.
+  why_it_failed: Each treatment head independently predicts a full response μₖ(x),
+    and uplift is computed as a post-hoc difference μ̂ₖ(x) − μ̂₀(x); because each
+    response prediction carries its own error, the differencing amplifies noise, and
+    with K treatment levels these errors accumulate, breaking the consistency of the
+    uplift distribution between treatment and control groups.
   span: s:012
-- approach: Shared-bottom architecture with per-treatment prediction heads (MEMENTO, Hydranet)
+- approach: Shared-bottom architecture with per-treatment prediction heads (MEMENTO,
+    Hydranet)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Every additional treatment head duplicates a large slice of the network, so parameter
-    count grows linearly with K, hurting training efficiency and model capacity utilization without any
-    parameter sharing mechanism across heads.
+  why_it_failed: Every additional treatment head duplicates a large slice of the network,
+    so parameter count grows linearly with K, hurting training efficiency and model
+    capacity utilization without any parameter sharing mechanism across heads.
   span: s:011
-- approach: Meta-learner-based methods (S-Learner, T-Learner, X-Learner, R-Learner) applied to multi-valued
-    treatments
+- approach: Meta-learner-based methods (S-Learner, T-Learner, X-Learner, R-Learner)
+    applied to multi-valued treatments
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Most existing uplift models target binary treatments only; extending meta-learners to
-    K+1 arms multiplies model parameters and introduces cumulative prediction errors across treatment
-    levels, with few methods addressing the multi-valued setting directly.
+  why_it_failed: Most existing uplift models target binary treatments only; extending
+    meta-learners to K+1 arms multiplies model parameters and introduces cumulative
+    prediction errors across treatment levels, with few methods addressing the multi-valued
+    setting directly.
   span: s:010
 operator_interface:
   requires:
-  - A multi-arm prediction problem where each arm's target can be decomposed as a shared baseline plus
-    an arm-specific delta
-  - A shared input representation (feature vector) that is informative for both the baseline and each
-    arm-specific delta
+  - A multi-arm prediction problem where each arm's target can be decomposed as a
+    shared baseline plus an arm-specific delta
+  - A shared input representation (feature vector) that is informative for both the
+    baseline and each arm-specific delta
   - Additive decomposability of the target (baseline + delta) in the output space
   produces:
-  - Per-arm delta predictions with error variance proportional to a single head's noise rather than the
-    sum of two independent head noises
-  - A shared expert backbone whose parameter count grows sub-linearly with the number of arms
+  - Per-arm delta predictions with error variance proportional to a single head's
+    noise rather than the sum of two independent head noises
+  - A shared expert backbone whose parameter count grows sub-linearly with the number
+    of arms
   conflicts_with:
-  - Targets whose causal or functional structure involves strong non-additive interaction between baseline
-    and arm-specific effects
-  - Arms requiring highly nonlinear routing that a linear-plus-softmax gate cannot capture
+  - Targets whose causal or functional structure involves strong non-additive interaction
+    between baseline and arm-specific effects
+  - Arms requiring highly nonlinear routing that a linear-plus-softmax gate cannot
+    capture
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Reparameterize a multi-output prediction system so that each task-specific head directly
-    predicts the residual (delta) from a shared baseline head, and recover each output additively as baseline
-    + delta, while sharing a mixture-of-experts backbone with per-head lightweight gating to keep parameter
-    growth sub-linear in the number of tasks.
+  abstract_form: 'Reparameterize a multi-output prediction system so that each task-specific
+    head directly predicts the residual (delta) from a shared baseline head, and recover
+    each output additively as baseline + delta, while sharing a mixture-of-experts
+    backbone with per-head lightweight gating to keep parameter growth sub-linear
+    in the number of tasks.
 
     '
-  before_state: 'A K+1-arm prediction system where each arm has its own prediction head independently
-    estimating a full output value, and the quantity of interest (the delta between arm k and arm 0) is
-    computed as a post-hoc difference of two independently predicted values.
+  before_state: 'A K+1-arm prediction system where each arm has its own prediction
+    head independently estimating a full output value, and the quantity of interest
+    (the delta between arm k and arm 0) is computed as a post-hoc difference of two
+    independently predicted values.
 
     '
-  obstacle: 'Post-hoc differencing of two independently predicted outputs compounds prediction noise from
-    both heads, so the variance of the delta estimate is roughly twice the variance of a single prediction;
-    additionally, duplicating a large network slice per arm causes parameter count to grow linearly with
-    K, degrading training efficiency and capacity utilization.
+  obstacle: 'Post-hoc differencing of two independently predicted outputs compounds
+    prediction noise from both heads, so the variance of the delta estimate is roughly
+    twice the variance of a single prediction; additionally, duplicating a large network
+    slice per arm causes parameter count to grow linearly with K, degrading training
+    efficiency and capacity utilization.
 
     '
-  transformation: '(1) Replace the shared-bottom backbone with N shared expert networks and K+1 lightweight
-    gating networks, each producing a task-specific weighted mixture of expert outputs. (2) Reparameterize
-    each treatment-specific head to directly output the delta (uplift) from the baseline rather than the
-    full response, and recover the full response additively as baseline + delta. This isolates delta-prediction
+  transformation: '(1) Replace the shared-bottom backbone with N shared expert networks
+    and K+1 lightweight gating networks, each producing a task-specific weighted mixture
+    of expert outputs. (2) Reparameterize each treatment-specific head to directly
+    output the delta (uplift) from the baseline rather than the full response, and
+    recover the full response additively as baseline + delta. This isolates delta-prediction
     error to a single head and shares expert parameters across all heads.
 
     '
-  invariant_exploited: 'The additive identity μₖ = μ₀ + τₖ holds by definition (the delta is the difference
-    between the arm-k response and the baseline response). Hard-coding this identity into the architecture
-    ensures that the model''s output structure is consistent with the target decomposition, eliminating
-    the variance inflation from independent differencing.
+  invariant_exploited: 'The additive identity μₖ = μ₀ + τₖ holds by definition (the
+    delta is the difference between the arm-k response and the baseline response).
+    Hard-coding this identity into the architecture ensures that the model''s output
+    structure is consistent with the target decomposition, eliminating the variance
+    inflation from independent differencing.
 
     '
-  cost_paid: 'The additive structural constraint is hard-coded, so if the true relationship between baseline
-    and arm-specific effects is non-additive in the representation space, the model introduces systematic
-    bias. The linear-plus-softmax gating may underfit when expert specialization requires highly nonlinear
-    routing.
+  cost_paid: 'The additive structural constraint is hard-coded, so if the true relationship
+    between baseline and arm-specific effects is non-additive in the representation
+    space, the model introduces systematic bias. The linear-plus-softmax gating may
+    underfit when expert specialization requires highly nonlinear routing.
 
     '
   preconditions:
-  - The target quantity for each arm is expressible as an additive delta from a shared baseline (μₖ =
-    μ₀ + τₖ)
-  - A shared input representation exists that is informative for both the baseline and each arm-specific
-    delta
-  - The number of arms K is large enough that parameter sharing provides meaningful efficiency gains
+  - The target quantity for each arm is expressible as an additive delta from a shared
+    baseline (μₖ = μ₀ + τₖ)
+  - A shared input representation exists that is informative for both the baseline
+    and each arm-specific delta
+  - The number of arms K is large enough that parameter sharing provides meaningful
+    efficiency gains
   failure_modes:
-  - Strong non-additive interaction effects between baseline and arm-specific perturbations violate the
-    hard-coded additive structure, introducing bias
-  - Highly nonlinear expert routing requirements exceed the capacity of a linear-plus-softmax gate, causing
-    underfitting in the mixture-of-experts layer
-  - Violations of underlying identifiability assumptions (e.g., ignorability) propagate into biased delta
-    estimates regardless of the architectural reparameterization
+  - Strong non-additive interaction effects between baseline and arm-specific perturbations
+    violate the hard-coded additive structure, introducing bias
+  - Highly nonlinear expert routing requirements exceed the capacity of a linear-plus-softmax
+    gate, causing underfitting in the mixture-of-experts layer
+  - Violations of underlying identifiability assumptions (e.g., ignorability) propagate
+    into biased delta estimates regardless of the architectural reparameterization
 sources:
 - id: ARXIV-2401.14426
-  title: 'M$^3$TN: Multi-gate Mixture-of-Experts based Multi-valued Treatment Network for Uplift Modeling'
+  title: 'M$^3$TN: Multi-gate Mixture-of-Experts based Multi-valued Treatment Network
+    for Uplift Modeling'
   url: https://arxiv.org/abs/2401.14426
 solves:
 - P-m-3-tn-multi-gate-mixture-of-experts-based-multi-valued-
@@ -183,6 +208,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

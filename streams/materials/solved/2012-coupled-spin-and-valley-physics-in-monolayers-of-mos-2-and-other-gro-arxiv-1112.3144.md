@@ -12,148 +12,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 1b57cc87dc189fa21555c7853947bb4ab335029ad80c2752024882093fed812f
-one_sentence_insight: Breaking inversion symmetry in monolayer MoS₂ combined with strong spin-orbit coupling
-  locks spin and valley degrees of freedom together at the K-point band edges.
-the_trick: Thinning bulk 2H-MoS₂ to a single layer reduces the space group from D₆ₕ⁴ to D₃ₕ¹, explicitly
-  breaking inversion symmetry so that the heavy Mo d-orbital spin-orbit coupling L·S can produce a valley-contrasting
-  valence band splitting of 2λ ≈ 0.1–0.5 eV. Because spin-up and spin-down components are fully decoupled
-  at each valley, flipping spin alone or valley alone is energetically forbidden—both must flip together,
-  which requires atomic-scale magnetic scatterers and therefore strongly suppresses relaxation.
-counterfactual: Without inversion symmetry breaking (e.g., bulk 2H-MoS₂ or even-layer films), time-reversal
-  and inversion symmetries together forbid any spin splitting at the K points, destroying the coupled
-  spin-valley physics entirely. Graphene, lacking strong spin-orbit coupling, similarly cannot support
-  any spin-valley locking regardless of its valley structure.
+one_sentence_insight: Breaking inversion symmetry in monolayer MoS₂ combined with
+  strong spin-orbit coupling locks spin and valley degrees of freedom together at
+  the K-point band edges.
+the_trick: Thinning bulk 2H-MoS₂ to a single layer reduces the space group from D₆ₕ⁴
+  to D₃ₕ¹, explicitly breaking inversion symmetry so that the heavy Mo d-orbital spin-orbit
+  coupling L·S can produce a valley-contrasting valence band splitting of 2λ ≈ 0.1–0.5
+  eV. Because spin-up and spin-down components are fully decoupled at each valley,
+  flipping spin alone or valley alone is energetically forbidden—both must flip together,
+  which requires atomic-scale magnetic scatterers and therefore strongly suppresses
+  relaxation.
+counterfactual: Without inversion symmetry breaking (e.g., bulk 2H-MoS₂ or even-layer
+  films), time-reversal and inversion symmetries together forbid any spin splitting
+  at the K points, destroying the coupled spin-valley physics entirely. Graphene,
+  lacking strong spin-orbit coupling, similarly cannot support any spin-valley locking
+  regardless of its valley structure.
 enabling_conditions:
-- Monolayer (odd-layer) thickness that explicitly breaks inversion symmetry by reducing the space group
-  to D₃ₕ¹
-- Heavy transition-metal d-orbitals (Mo or W) providing sufficiently strong spin-orbit coupling (λ ≈ 0.1–0.5
-  eV)
-- Trigonal prismatic coordination splitting Mo d-orbitals into A₁, E, and E' manifolds with z-reflection
-  permitting A₁–E hybridization to open a direct band gap at K
-- C₃ₕ symmetry constraining the low-energy k·p Hamiltonian to a minimal two-band massive Dirac form with
-  valley-contrasting spin splitting
+- Monolayer (odd-layer) thickness that explicitly breaks inversion symmetry by reducing
+  the space group to D₃ₕ¹
+- Heavy transition-metal d-orbitals (Mo or W) providing sufficiently strong spin-orbit
+  coupling (λ ≈ 0.1–0.5 eV)
+- Trigonal prismatic coordination splitting Mo d-orbitals into A₁, E, and E' manifolds
+  with z-reflection permitting A₁–E hybridization to open a direct band gap at K
+- C₃ₕ symmetry constraining the low-energy k·p Hamiltonian to a minimal two-band massive
+  Dirac form with valley-contrasting spin splitting
 problem_structure:
-  objects: Two inequivalent valley indices (τ = ±1) at the K and −K corners of the hexagonal Brillouin
-    zone, electron spin (s_z = ±1), and the orbital d-manifold of the transition-metal atom under trigonal
-    prismatic crystal-field symmetry.
-  unknown: The coupled spin-valley band structure at the K-point valence band edge, specifically the spin-splitting
-    magnitude 2λ, the effective gap Δ' = Δ − τ s_z λ for each valley-spin combination, and the resulting
-    Berry curvature, Hall conductivities, and optical selection rules.
-  constraints: Time-reversal symmetry forces opposite spin splitting signs at K and −K; inversion symmetry
-    must be broken (odd-layer only); C₃ₕ symmetry dictates the two-band k·p form; s_z remains a good quantum
-    number because spin-up and spin-down sectors are fully decoupled.
-  objective: Construct a minimal effective Hamiltonian that captures valley-contrasting spin splitting
-    and derive observable consequences—valley Hall effect, spin Hall effect, spin-dependent optical selection
-    rules, and boundary spin-valley accumulation.
-  regime: Two-dimensional monolayer limit of group-VI dichalcogenides at the K-point band edge, low-energy
-    effective theory near the direct gap, room-temperature operating conditions.
-  invariants: Time-reversal symmetry guarantees Δ'(τ, s_z) = Δ'(−τ, −s_z); s_z is conserved at each valley
-    because spin sectors are decoupled; the spin splitting 2λ is a general consequence of inversion symmetry
-    breaking and does not depend on microscopic model details.
+  objects: Two inequivalent valley indices (τ = ±1) at the K and −K corners of the
+    hexagonal Brillouin zone, electron spin (s_z = ±1), and the orbital d-manifold
+    of the transition-metal atom under trigonal prismatic crystal-field symmetry.
+  unknown: The coupled spin-valley band structure at the K-point valence band edge,
+    specifically the spin-splitting magnitude 2λ, the effective gap Δ' = Δ − τ s_z
+    λ for each valley-spin combination, and the resulting Berry curvature, Hall conductivities,
+    and optical selection rules.
+  constraints: Time-reversal symmetry forces opposite spin splitting signs at K and
+    −K; inversion symmetry must be broken (odd-layer only); C₃ₕ symmetry dictates
+    the two-band k·p form; s_z remains a good quantum number because spin-up and spin-down
+    sectors are fully decoupled.
+  objective: Construct a minimal effective Hamiltonian that captures valley-contrasting
+    spin splitting and derive observable consequences—valley Hall effect, spin Hall
+    effect, spin-dependent optical selection rules, and boundary spin-valley accumulation.
+  regime: Two-dimensional monolayer limit of group-VI dichalcogenides at the K-point
+    band edge, low-energy effective theory near the direct gap, room-temperature operating
+    conditions.
+  invariants: Time-reversal symmetry guarantees Δ'(τ, s_z) = Δ'(−τ, −s_z); s_z is
+    conserved at each valley because spin sectors are decoupled; the spin splitting
+    2λ is a general consequence of inversion symmetry breaking and does not depend
+    on microscopic model details.
 failed_attempts:
 - approach: Graphene-based spintronics exploiting valley degrees of freedom
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Graphene has vanishingly small spin-orbit coupling, making it impossible to explore spin
-    physics or achieve spin-valley locking in that platform.
+  why_it_failed: Graphene has vanishingly small spin-orbit coupling, making it impossible
+    to explore spin physics or achieve spin-valley locking in that platform.
   span: s:005
-- approach: Valley-based information carriers in conventional semiconductors (AlAs, Si)
+- approach: Valley-based information carriers in conventional semiconductors (AlAs,
+    Si)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Conventional semiconductors like AlAs and Si lack the strong spin-orbit coupling needed
-    for spin-valley coupling, so valley index alone cannot be harnessed for integrated spin-valley control.
+  why_it_failed: Conventional semiconductors like AlAs and Si lack the strong spin-orbit
+    coupling needed for spin-valley coupling, so valley index alone cannot be harnessed
+    for integrated spin-valley control.
   span: s:004
 - approach: Bulk or bilayer 2H-MoS₂ for spin-valley physics
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Bulk 2H-MoS₂ preserves inversion symmetry (space group D₆ₕ⁴), which together with time-reversal
-    symmetry forbids any spin splitting at the K points; even in bilayer films the observed valence band
-    splitting arises from interlayer coupling rather than intrinsic spin-orbit effects, and inversion
-    symmetry is still present.
+  why_it_failed: Bulk 2H-MoS₂ preserves inversion symmetry (space group D₆ₕ⁴), which
+    together with time-reversal symmetry forbids any spin splitting at the K points;
+    even in bilayer films the observed valence band splitting arises from interlayer
+    coupling rather than intrinsic spin-orbit effects, and inversion symmetry is still
+    present.
   span: s:012
 operator_interface:
   requires:
-  - A 2D lattice whose point group lacks inversion symmetry (space group must permit a non-centrosymmetric
-    monolayer)
-  - Constituent atoms with sufficiently strong spin-orbit coupling (large atomic-Z *d*- or *f*-orbital
-    manifold) to produce a spin splitting resolvable above thermal energy kT
-  - Band-edge states at a non-Γ point in the Brillouin zone where orbital angular momentum is partially
-    quenched but still carries a good quantum number under the residual point-group symmetry
+  - A 2D lattice whose point group lacks inversion symmetry (space group must permit
+    a non-centrosymmetric monolayer)
+  - Constituent atoms with sufficiently strong spin-orbit coupling (large atomic-Z
+    *d*- or *f*-orbital manifold) to produce a spin splitting resolvable above thermal
+    energy kT
+  - Band-edge states at a non-Γ point in the Brillouin zone where orbital angular
+    momentum is partially quenched but still carries a good quantum number under the
+    residual point-group symmetry
   produces:
-  - Valley-contrasting spin splitting at band edges, locking spin index to valley index so that simultaneous
-    spin-valley flip is required for relaxation
-  - Nonzero Berry curvature of opposite sign at time-reversed valleys, yielding quantized or semiclassical
-    valley/spin Hall conductivities
-  - Spin-dependent optical selection rules enabling circularly polarized light to selectively address
-    a single valley-spin species
+  - Valley-contrasting spin splitting at band edges, locking spin index to valley
+    index so that simultaneous spin-valley flip is required for relaxation
+  - Nonzero Berry curvature of opposite sign at time-reversed valleys, yielding quantized
+    or semiclassical valley/spin Hall conductivities
+  - Spin-dependent optical selection rules enabling circularly polarized light to
+    selectively address a single valley-spin species
   conflicts_with:
-  - Systems with preserved inversion symmetry (even-layer films, bulk centrosymmetric crystals) where
-    time-reversal + inversion together forbid spin splitting
-  - Materials composed of light elements (e.g., carbon, boron) where spin-orbit coupling is too weak to
-    produce a resolvable splitting above kT at operating temperatures
+  - Systems with preserved inversion symmetry (even-layer films, bulk centrosymmetric
+    crystals) where time-reversal + inversion together forbid spin splitting
+  - Materials composed of light elements (e.g., carbon, boron) where spin-orbit coupling
+    is too weak to produce a resolvable splitting above kT at operating temperatures
 operator_card:
   operator_class: symmetry_annihilation
-  abstract_form: 'Deliberate reduction of spatial symmetry (breaking inversion) in a periodic lattice,
-    combined with a strong intra-cell spin-orbit term, annihilates a previously protected degeneracy at
-    specific high-symmetry momentum points, producing a valley-contrasting spin splitting that locks two
-    distinct binary indices together.
+  abstract_form: 'Deliberate reduction of spatial symmetry (breaking inversion) in
+    a periodic lattice, combined with a strong intra-cell spin-orbit term, annihilates
+    a previously protected degeneracy at specific high-symmetry momentum points, producing
+    a valley-contrasting spin splitting that locks two distinct binary indices together.
 
     '
-  before_state: 'A periodic lattice possessing both inversion symmetry and time-reversal symmetry, with
-    a pair of degenerate band-edge states at inequivalent momenta related by time reversal. Spin is a
-    good quantum number but is decoupled from the valley/momentum index; no Berry curvature asymmetry
-    exists between valleys.
+  before_state: 'A periodic lattice possessing both inversion symmetry and time-reversal
+    symmetry, with a pair of degenerate band-edge states at inequivalent momenta related
+    by time reversal. Spin is a good quantum number but is decoupled from the valley/momentum
+    index; no Berry curvature asymmetry exists between valleys.
 
     '
-  obstacle: 'The joint presence of inversion symmetry and time-reversal symmetry enforces Kramers-like
-    degeneracy at each high-symmetry momentum point, forbidding any spin splitting regardless of spin-orbit
-    coupling strength. Additionally, in materials with weak spin-orbit coupling the splitting would be
-    unresolvable even if symmetry were broken.
+  obstacle: 'The joint presence of inversion symmetry and time-reversal symmetry enforces
+    Kramers-like degeneracy at each high-symmetry momentum point, forbidding any spin
+    splitting regardless of spin-orbit coupling strength. Additionally, in materials
+    with weak spin-orbit coupling the splitting would be unresolvable even if symmetry
+    were broken.
 
     '
-  transformation: '(1) Reduce the space group by dimensional confinement to a monolayer, explicitly breaking
-    inversion symmetry while preserving the three-fold rotational and residual mirror symmetries. (2)
-    Construct a minimal k·p Hamiltonian at the target momentum point dictated by the reduced point-group
-    symmetry. (3) Add an intra-atomic L·S spin-orbit coupling term, which is allowed by the reduced symmetry
-    but forbidden by the original inversion symmetry. The result is a valley-contrasting spin splitting
-    of magnitude 2λ with opposite signs at the two time-reversed valleys.
+  transformation: '(1) Reduce the space group by dimensional confinement to a monolayer,
+    explicitly breaking inversion symmetry while preserving the three-fold rotational
+    and residual mirror symmetries. (2) Construct a minimal k·p Hamiltonian at the
+    target momentum point dictated by the reduced point-group symmetry. (3) Add an
+    intra-atomic L·S spin-orbit coupling term, which is allowed by the reduced symmetry
+    but forbidden by the original inversion symmetry. The result is a valley-contrasting
+    spin splitting of magnitude 2λ with opposite signs at the two time-reversed valleys.
 
     '
-  invariant_exploited: 'Time-reversal symmetry is preserved (not broken), enforcing that the spin splitting
-    at +k equals the negative of that at −k (Kramers degeneracy at each valley is lifted, but the two
-    valleys remain related by time reversal). The residual C₃ rotational symmetry dictates the form of
-    the k·p Hamiltonian and ensures that orbital angular momentum remains a good quantum number at the
-    high-symmetry point, making the L·S term the leading spin-orbit coupling. The product of valley index
-    and spin index (τ·s_z) is the invariant that labels the four degenerate-or-split states.
+  invariant_exploited: 'Time-reversal symmetry is preserved (not broken), enforcing
+    that the spin splitting at +k equals the negative of that at −k (Kramers degeneracy
+    at each valley is lifted, but the two valleys remain related by time reversal).
+    The residual C₃ rotational symmetry dictates the form of the k·p Hamiltonian and
+    ensures that orbital angular momentum remains a good quantum number at the high-symmetry
+    point, making the L·S term the leading spin-orbit coupling. The product of valley
+    index and spin index (τ·s_z) is the invariant that labels the four degenerate-or-split
+    states.
 
     '
-  cost_paid: 'The material must be thinned to an odd number of monolayers (exactly one layer for maximal
-    effect), sacrificing bulk mechanical robustness. The spin splitting, while large (~0.1–0.5 eV), is
-    still finite, so at elevated temperatures thermal fluctuations can partially populate both spin-valley
-    branches. The spin Hall conductivity is suppressed relative to the valley Hall conductivity by the
-    ratio λ/Δ, making pure spin transport subdominant. Second-order k·p corrections are neglected (justified
-    as small but not rigorously bounded).
+  cost_paid: 'The material must be thinned to an odd number of monolayers (exactly
+    one layer for maximal effect), sacrificing bulk mechanical robustness. The spin
+    splitting, while large (~0.1–0.5 eV), is still finite, so at elevated temperatures
+    thermal fluctuations can partially populate both spin-valley branches. The spin
+    Hall conductivity is suppressed relative to the valley Hall conductivity by the
+    ratio λ/Δ, making pure spin transport subdominant. Second-order k·p corrections
+    are neglected (justified as small but not rigorously bounded).
 
     '
   preconditions:
-  - The crystal structure must admit a symmetry-lowering transition from a centrosymmetric to a non-centrosymmetric
-    space group (e.g., odd-to-even layer counting in a layered material)
-  - At least one atomic species in the unit cell must have a large enough atomic number to provide strong
-    intra-atomic spin-orbit coupling (λ >> kT at operating temperature)
-  - The band edge of interest must sit at a high-symmetry momentum point (K, K′) where the reduced point
-    group still has nontrivial irreducible representations allowing L·S coupling
+  - The crystal structure must admit a symmetry-lowering transition from a centrosymmetric
+    to a non-centrosymmetric space group (e.g., odd-to-even layer counting in a layered
+    material)
+  - At least one atomic species in the unit cell must have a large enough atomic number
+    to provide strong intra-atomic spin-orbit coupling (λ >> kT at operating temperature)
+  - The band edge of interest must sit at a high-symmetry momentum point (K, K′) where
+    the reduced point group still has nontrivial irreducible representations allowing
+    L·S coupling
   failure_modes:
-  - If inversion symmetry is restored (even-layer films, bulk crystal), the spin splitting vanishes identically
-    and the coupled spin-valley physics is destroyed
-  - If spin-orbit coupling is weak (light-element materials), the splitting 2λ falls below kT and spin-valley
-    locking is thermally washed out
-  - At domain boundaries or defects that break valley-momentum conservation, intervalley scattering can
-    bypass the spin-valley lock, enabling spin flips without simultaneous valley flips
-  - In the conduction band, if the orbital magnetic moment is quenched differently than predicted by the
-    minimal model, the spin-valley locking may be weaker than the valence-band prediction
+  - If inversion symmetry is restored (even-layer films, bulk crystal), the spin splitting
+    vanishes identically and the coupled spin-valley physics is destroyed
+  - If spin-orbit coupling is weak (light-element materials), the splitting 2λ falls
+    below kT and spin-valley locking is thermally washed out
+  - At domain boundaries or defects that break valley-momentum conservation, intervalley
+    scattering can bypass the spin-valley lock, enabling spin flips without simultaneous
+    valley flips
+  - In the conduction band, if the orbital magnetic moment is quenched differently
+    than predicted by the minimal model, the spin-valley locking may be weaker than
+    the valence-band prediction
 sources:
 - id: ARXIV-1112.3144
-  title: Coupled Spin and Valley Physics in Monolayers of MoS 2 and Other Group-VI Dichalcogenides
+  title: Coupled Spin and Valley Physics in Monolayers of MoS 2 and Other Group-VI
+    Dichalcogenides
   url: https://doi.org/10.1103/physrevlett.108.196802
 solves:
 - P-coupled-spin-and-valley-physics-in-monolayers-of-mos-2-a
@@ -195,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

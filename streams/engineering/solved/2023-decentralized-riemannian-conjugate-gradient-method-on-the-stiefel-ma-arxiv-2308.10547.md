@@ -12,129 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 90b0e88cca1105dfed5791c785bb8ce132d6fe145e7daada23f038dc478cd22c
-one_sentence_insight: Replacing expensive vector transports with cheap tangent-space projections enables
-  the first decentralized conjugate gradient method on the Stiefel manifold.
-the_trick: Instead of computing vector transports along geodesics to carry search directions between tangent
-  spaces at successive iterates, the method projects a weighted average of neighbors' search directions
-  directly onto the current tangent space via the projection operator P_{T_{x_{i,k+1}}M}. This single
-  substitution eliminates the costly retraction and transport machinery while naturally enforcing the
-  decentralized consensus requirement, since the neighbor-weighted sum already aggregates information
+one_sentence_insight: Replacing expensive vector transports with cheap tangent-space
+  projections enables the first decentralized conjugate gradient method on the Stiefel
+  manifold.
+the_trick: Instead of computing vector transports along geodesics to carry search
+  directions between tangent spaces at successive iterates, the method projects a
+  weighted average of neighbors' search directions directly onto the current tangent
+  space via the projection operator P_{T_{x_{i,k+1}}M}. This single substitution eliminates
+  the costly retraction and transport machinery while naturally enforcing the decentralized
+  consensus requirement, since the neighbor-weighted sum already aggregates information
   across the communication graph.
-counterfactual: Without projection-based search direction updates, the algorithm would require parallel
-  translation along geodesics or differentiated retractions, dramatically increasing per-iteration cost
-  and making the method impractical for resource-limited distributed agents. No conjugate gradient acceleration
-  would be available, leaving only slower steepest-descent baselines.
+counterfactual: Without projection-based search direction updates, the algorithm would
+  require parallel translation along geodesics or differentiated retractions, dramatically
+  increasing per-iteration cost and making the method impractical for resource-limited
+  distributed agents. No conjugate gradient acceleration would be available, leaving
+  only slower steepest-descent baselines.
 enabling_conditions:
-- The Stiefel manifold must be 1-proximally smooth so that orthogonal projection onto the tangent space
-  is well-behaved and close to geodesic-based transport.
-- The communication graph must be undirected and connected with a doubly stochastic weight matrix whose
-  second largest singular value is strictly less than one.
+- The Stiefel manifold must be 1-proximally smooth so that orthogonal projection onto
+  the tangent space is well-behaved and close to geodesic-based transport.
+- The communication graph must be undirected and connected with a doubly stochastic
+  weight matrix whose second largest singular value is strictly less than one.
 - Each local objective must have L-Lipschitz continuous Riemannian gradient.
-- The extended assumption bounding the inner product of the new gradient with the projected neighbor direction
-  by the inner product with the true vector transport must hold.
-- Initialization must lie within a proximal neighborhood where the induced arithmetic mean is well-defined.
+- The extended assumption bounding the inner product of the new gradient with the
+  projected neighbor direction by the inner product with the true vector transport
+  must hold.
+- Initialization must lie within a proximal neighborhood where the induced arithmetic
+  mean is well-defined.
 problem_structure:
-  objects: Points on the Stiefel manifold St(d,r) — d×r real matrices with orthonormal columns — held
-    locally by n agents communicating over an undirected connected graph. Each agent has a local smooth
-    objective function f_i.
-  unknown: A consensus point x* ∈ St(d,r) that minimizes the average of all local objectives (1/n) Σ f_i(x)
-    subject to all agents agreeing on the same manifold point.
-  constraints: Hard orthogonality constraint x^T x = I_r at every iterate; consensus constraint x_1 =
-    ... = x_n enforced only through distributed communication over a fixed undirected graph with doubly
-    stochastic weights; no central coordinator.
-  objective: Minimize the average local objective (1/n) Σ f_i(x) over the Stiefel manifold, achieving
-    global convergence in the sense that the Riemannian gradient at the induced arithmetic mean converges
-    to zero in the limit inferior.
-  regime: Finite-dimensional smooth non-convex optimization on a compact manifold with a fixed number
-    of agents and finite communication rounds per iteration; convergence is asymptotic in the iteration
-    count k.
-  invariants: Each iterate remains on the Stiefel manifold (orthonormality preserved by retraction); the
-    doubly stochastic weight matrix preserves the average of scalar quantities across consensus rounds;
-    the consensus error ||x_hat - x_bar|| remains bounded within the proximal neighborhood throughout
-    iterations.
+  objects: Points on the Stiefel manifold St(d,r) — d×r real matrices with orthonormal
+    columns — held locally by n agents communicating over an undirected connected
+    graph. Each agent has a local smooth objective function f_i.
+  unknown: A consensus point x* ∈ St(d,r) that minimizes the average of all local
+    objectives (1/n) Σ f_i(x) subject to all agents agreeing on the same manifold
+    point.
+  constraints: Hard orthogonality constraint x^T x = I_r at every iterate; consensus
+    constraint x_1 = ... = x_n enforced only through distributed communication over
+    a fixed undirected graph with doubly stochastic weights; no central coordinator.
+  objective: Minimize the average local objective (1/n) Σ f_i(x) over the Stiefel
+    manifold, achieving global convergence in the sense that the Riemannian gradient
+    at the induced arithmetic mean converges to zero in the limit inferior.
+  regime: Finite-dimensional smooth non-convex optimization on a compact manifold
+    with a fixed number of agents and finite communication rounds per iteration; convergence
+    is asymptotic in the iteration count k.
+  invariants: Each iterate remains on the Stiefel manifold (orthonormality preserved
+    by retraction); the doubly stochastic weight matrix preserves the average of scalar
+    quantities across consensus rounds; the consensus error ||x_hat - x_bar|| remains
+    bounded within the proximal neighborhood throughout iterations.
 failed_attempts:
-- approach: Decentralized Euclidean optimization methods (gradient tracking, primal-dual, EXTRA, ADMM)
+- approach: Decentralized Euclidean optimization methods (gradient tracking, primal-dual,
+    EXTRA, ADMM)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: These methods operate in flat Euclidean space and cannot handle the non-convex orthogonality
-    constraint x^T x = I_r that defines the Stiefel manifold, so they produce iterates that violate the
-    manifold structure.
+  why_it_failed: These methods operate in flat Euclidean space and cannot handle the
+    non-convex orthogonality constraint x^T x = I_r that defines the Stiefel manifold,
+    so they produce iterates that violate the manifold structure.
   span: s:005
-- approach: Existing Riemannian consensus methods requiring asymptotically infinite consensus steps
+- approach: Existing Riemannian consensus methods requiring asymptotically infinite
+    consensus steps
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These methods demand an asymptotically infinite number of consensus steps per iteration
-    for convergence, making them impractical for any finite computational budget in a distributed setting.
+  why_it_failed: These methods demand an asymptotically infinite number of consensus
+    steps per iteration for convergence, making them impractical for any finite computational
+    budget in a distributed setting.
   span: s:005
-- approach: Traditional Riemannian conjugate gradient methods using parallel transport and vector transport
-    along geodesics
+- approach: Traditional Riemannian conjugate gradient methods using parallel transport
+    and vector transport along geodesics
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Computing parallel translations along geodesics, exponential maps, and vector transports
-    is computationally expensive, significantly degrading per-iteration efficiency and hindering applicability
-    in distributed scenarios where each agent has limited resources.
+  why_it_failed: Computing parallel translations along geodesics, exponential maps,
+    and vector transports is computationally expensive, significantly degrading per-iteration
+    efficiency and hindering applicability in distributed scenarios where each agent
+    has limited resources.
   span: s:006
 operator_interface:
   requires:
-  - A connected undirected communication graph with doubly stochastic weight matrix whose second singular
-    value is strictly less than one
-  - A manifold admitting a computationally cheap orthogonal projection onto its tangent space (e.g., Stiefel)
+  - A connected undirected communication graph with doubly stochastic weight matrix
+    whose second singular value is strictly less than one
+  - A manifold admitting a computationally cheap orthogonal projection onto its tangent
+    space (e.g., Stiefel)
   - Local objective functions with Lipschitz-continuous Riemannian gradients
-  - Initialization within a proximal-smoothness neighborhood of the induced arithmetic mean
+  - Initialization within a proximal-smoothness neighborhood of the induced arithmetic
+    mean
   produces:
-  - Convergent distributed search directions on the manifold tangent space without explicit vector transport
-  - Global subsequence convergence of the Riemannian gradient norm to zero at the consensus point
+  - Convergent distributed search directions on the manifold tangent space without
+    explicit vector transport
+  - Global subsequence convergence of the Riemannian gradient norm to zero at the
+    consensus point
   conflicts_with:
   - Disconnected communication topology (consensus impossible)
   - Manifolds lacking 1-proximal smoothness or cheap tangent-space projections
   - Violation of the extended bounded-transport inner-product assumption
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Replace expensive parallel transport of search directions between tangent spaces on
-    a constrained manifold with direct projection of weighted neighbor directions onto the current tangent
-    space, enabling distributed conjugate-gradient optimization under consensus constraints.
+  abstract_form: 'Replace expensive parallel transport of search directions between
+    tangent spaces on a constrained manifold with direct projection of weighted neighbor
+    directions onto the current tangent space, enabling distributed conjugate-gradient
+    optimization under consensus constraints.
 
     '
-  before_state: 'A network of agents each holding a local variable on a non-convex constrained manifold,
-    needing to collaboratively minimize a sum of local objectives while maintaining feasibility and consensus,
-    with search directions that must be communicated across agents at different manifold points.
+  before_state: 'A network of agents each holding a local variable on a non-convex
+    constrained manifold, needing to collaboratively minimize a sum of local objectives
+    while maintaining feasibility and consensus, with search directions that must
+    be communicated across agents at different manifold points.
 
     '
-  obstacle: 'Moving search directions between tangent spaces at different manifold points requires expensive
-    vector transport (parallel translation along geodesics or differentiated retractions), which is computationally
-    prohibitive in distributed settings and has no established convergence theory when combined with conjugate-gradient
+  obstacle: 'Moving search directions between tangent spaces at different manifold
+    points requires expensive vector transport (parallel translation along geodesics
+    or differentiated retractions), which is computationally prohibitive in distributed
+    settings and has no established convergence theory when combined with conjugate-gradient
     momentum.
 
     '
-  transformation: 'Project the weighted sum of neighbor search directions directly onto the current tangent
-    space via the manifold''s orthogonal projection operator, replacing the vector transport step in the
-    conjugate-gradient update with a cheap linear-algebraic projection that simultaneously achieves consensus
-    and tangent-space alignment.
+  transformation: 'Project the weighted sum of neighbor search directions directly
+    onto the current tangent space via the manifold''s orthogonal projection operator,
+    replacing the vector transport step in the conjugate-gradient update with a cheap
+    linear-algebraic projection that simultaneously achieves consensus and tangent-space
+    alignment.
 
     '
-  invariant_exploited: 'The orthogonality structure of the manifold''s tangent-normal decomposition: projecting
-    a direction from a neighbor''s tangent space onto the current tangent space preserves the descent-relevant
-    component while discarding the normal component, and the doubly stochastic consensus weights ensure
-    the projected combination remains a valid descent direction in the limit.
+  invariant_exploited: 'The orthogonality structure of the manifold''s tangent-normal
+    decomposition: projecting a direction from a neighbor''s tangent space onto the
+    current tangent space preserves the descent-relevant component while discarding
+    the normal component, and the doubly stochastic consensus weights ensure the projected
+    combination remains a valid descent direction in the limit.
 
     '
-  cost_paid: 'An extended assumption bounding the inner product between the new gradient and the projected
-    neighbor directions relative to the true vector transport, plus a requirement that the step size decreases
-    to zero and the initialization lies within a proximal-smoothness neighborhood, trading exact transport
-    fidelity for computational tractability.
+  cost_paid: 'An extended assumption bounding the inner product between the new gradient
+    and the projected neighbor directions relative to the true vector transport, plus
+    a requirement that the step size decreases to zero and the initialization lies
+    within a proximal-smoothness neighborhood, trading exact transport fidelity for
+    computational tractability.
 
     '
   preconditions:
-  - The constraint manifold admits a cheap closed-form orthogonal projection onto its tangent space
-  - The communication graph is connected with a doubly stochastic weight matrix having spectral gap
+  - The constraint manifold admits a cheap closed-form orthogonal projection onto
+    its tangent space
+  - The communication graph is connected with a doubly stochastic weight matrix having
+    spectral gap
   - Local objectives have Lipschitz-continuous Riemannian gradients
   - The manifold is proximally smooth with known radius
   failure_modes:
   - Disconnected graph topology prevents consensus and causes divergence
-  - Manifolds without cheap tangent projections (e.g., general embedded submanifolds) negate the computational
-    advantage
+  - Manifolds without cheap tangent projections (e.g., general embedded submanifolds)
+    negate the computational advantage
   - Violation of the extended transport-bound assumption breaks the convergence proof
-  - Step sizes that do not decrease to zero cause oscillation around the consensus point
+  - Step sizes that do not decrease to zero cause oscillation around the consensus
+    point
 sources:
 - id: ARXIV-2308.10547
   title: Decentralized Riemannian Conjugate Gradient Method on the Stiefel Manifold
@@ -180,6 +203,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W3016555942
 kind: solved_problem
-title: 'Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock:
-  2016'
+title: 'Surviving Sepsis Campaign: International Guidelines for Management of Sepsis
+  and Septic Shock: 2016'
 year: 2017
 streams:
 - medicine
@@ -13,136 +13,160 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 43539e1f832e6960b116cab634b253765e7ff42d90a731a9439caf2274327d66
-one_sentence_insight: A transparent GRADE-based consensus framework converted fragmented, low-quality
-  sepsis evidence into 40+ actionable recommendations spanning 12 clinical domains.
-the_trick: The panel pre-defined a four-factor decision framework—evidence quality, certainty of benefit–harm
-  balance, patient values, and resource implications—that maps any evidence profile to either a strong
-  or weak recommendation, eliminating the need for perfect RCT data before acting. A supermajority voting
-  rule (75% of panel, 80% agreement threshold, up to three revision rounds) enforced disciplined consensus
-  without allowing a single expert's opinion to dominate.
-counterfactual: Without the structured consensus framework, clinicians would continue relying on uncoordinated
-  local protocols with no systematic evidence grading, leaving the one-in-four mortality from sepsis and
-  septic shock largely unaddressed.
+one_sentence_insight: A transparent GRADE-based consensus framework converted fragmented,
+  low-quality sepsis evidence into 40+ actionable recommendations spanning 12 clinical
+  domains.
+the_trick: The panel pre-defined a four-factor decision framework—evidence quality,
+  certainty of benefit–harm balance, patient values, and resource implications—that
+  maps any evidence profile to either a strong or weak recommendation, eliminating
+  the need for perfect RCT data before acting. A supermajority voting rule (75% of
+  panel, 80% agreement threshold, up to three revision rounds) enforced disciplined
+  consensus without allowing a single expert's opinion to dominate.
+counterfactual: Without the structured consensus framework, clinicians would continue
+  relying on uncoordinated local protocols with no systematic evidence grading, leaving
+  the one-in-four mortality from sepsis and septic shock largely unaddressed.
 enabling_conditions:
 - Pre-defined GRADE methodology applied uniformly across all 12 clinical domains
 - PICO-structured guideline questions ensuring consistent evidence evaluation
-- Transparent supermajority voting process (75% panel, 80% agreement, three revision rounds)
-- Explicit distinction between strong and weak recommendations based on four decision factors
-- Availability of heterogeneous but non-zero evidence across all critical intervention domains
+- Transparent supermajority voting process (75% panel, 80% agreement, three revision
+  rounds)
+- Explicit distinction between strong and weak recommendations based on four decision
+  factors
+- Availability of heterogeneous but non-zero evidence across all critical intervention
+  domains
 problem_structure:
-  objects: Heterogeneous clinical evidence (RCTs, observational studies, network meta-analyses) spanning
-    fluid resuscitation, antimicrobial timing, vasopressor selection, source control, corticosteroid use,
-    transfusion thresholds, and ventilator strategies, each with varying quality grades and sample sizes.
-  unknown: A set of actionable clinical recommendations (strong or weak) for each of 12 domains that clinicians
-    can implement in hospital settings, mapped from imperfect evidence to decision-ready guidance.
-  constraints: Evidence quality is predominantly low; many interventions lack controlled RCT data; antimicrobial
-    timing studies conflate bacteremia with sepsis; the panel must reach consensus under deep uncertainty;
-    recommendations must be applicable to adult hospital patients with organ-support infrastructure.
-  objective: Maximize the proportion of clinically critical sepsis management decisions covered by evidence-graded,
-    consensus-backed recommendations while maintaining transparency in the evidence-to-recommendation
-    mapping.
-  regime: Moderate-sample regime (e.g., 647 patients across five RCTs for lactate-guided resuscitation)
-    with low-to-moderate evidence quality, where no single domain has overwhelming data but actionable
-    decisions cannot be deferred.
-  invariants: Sepsis is defined by organ dysfunction (not mere bacteremia); the benefit–harm balance must
-    always be explicitly evaluated; the recommendation strength must track evidence quality transparently;
-    all statements must pass the pre-defined consensus threshold.
+  objects: Heterogeneous clinical evidence (RCTs, observational studies, network meta-analyses)
+    spanning fluid resuscitation, antimicrobial timing, vasopressor selection, source
+    control, corticosteroid use, transfusion thresholds, and ventilator strategies,
+    each with varying quality grades and sample sizes.
+  unknown: A set of actionable clinical recommendations (strong or weak) for each
+    of 12 domains that clinicians can implement in hospital settings, mapped from
+    imperfect evidence to decision-ready guidance.
+  constraints: Evidence quality is predominantly low; many interventions lack controlled
+    RCT data; antimicrobial timing studies conflate bacteremia with sepsis; the panel
+    must reach consensus under deep uncertainty; recommendations must be applicable
+    to adult hospital patients with organ-support infrastructure.
+  objective: Maximize the proportion of clinically critical sepsis management decisions
+    covered by evidence-graded, consensus-backed recommendations while maintaining
+    transparency in the evidence-to-recommendation mapping.
+  regime: Moderate-sample regime (e.g., 647 patients across five RCTs for lactate-guided
+    resuscitation) with low-to-moderate evidence quality, where no single domain has
+    overwhelming data but actionable decisions cannot be deferred.
+  invariants: Sepsis is defined by organ dysfunction (not mere bacteremia); the benefit–harm
+    balance must always be explicitly evaluated; the recommendation strength must
+    track evidence quality transparently; all statements must pass the pre-defined
+    consensus threshold.
 failed_attempts:
 - approach: Uncoordinated local protocols without systematic evidence grading
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior guidelines lacked a transparent, reproducible methodology for converting heterogeneous
-    evidence into actionable clinical recommendations, leaving clinicians without systematic best-practice
-    targets across the enormous range of sepsis management decisions.
+  why_it_failed: Prior guidelines lacked a transparent, reproducible methodology for
+    converting heterogeneous evidence into actionable clinical recommendations, leaving
+    clinicians without systematic best-practice targets across the enormous range
+    of sepsis management decisions.
   span: s:003
-- approach: Waiting for high-quality RCT evidence before issuing sepsis management guidance
+- approach: Waiting for high-quality RCT evidence before issuing sepsis management
+    guidance
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The evidence base for many critical interventions was so thin that the guidelines committee
-    explicitly stated there is little available evidence from RCTs to support the 30 mL/kg crystalloid
-    practice, making it an area where research is urgently needed but guidance cannot wait.
+  why_it_failed: The evidence base for many critical interventions was so thin that
+    the guidelines committee explicitly stated there is little available evidence
+    from RCTs to support the 30 mL/kg crystalloid practice, making it an area where
+    research is urgently needed but guidance cannot wait.
   span: s:021
-- approach: Relying on antimicrobial timing studies that indexed delays to blood culture draw time
+- approach: Relying on antimicrobial timing studies that indexed delays to blood culture
+    draw time
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Many antimicrobial timing studies were compromised by small study size, arbitrary index
-    time points, and indexing of outcomes to delays measured against nonphysiologic variables like time
-    of blood culture draw rather than time of sepsis recognition, and many negative studies equated bacteremia
-    with sepsis.
+  why_it_failed: Many antimicrobial timing studies were compromised by small study
+    size, arbitrary index time points, and indexing of outcomes to delays measured
+    against nonphysiologic variables like time of blood culture draw rather than time
+    of sepsis recognition, and many negative studies equated bacteremia with sepsis.
   span: s:011
 operator_interface:
   requires:
-  - A heterogeneous evidence base spanning multiple sub-domains with no single dominant high-quality dataset
+  - A heterogeneous evidence base spanning multiple sub-domains with no single dominant
+    high-quality dataset
   - A pre-defined structured question format (e.g., PICO) to normalize each sub-question
   - A panel of domain experts with a pre-agreed voting threshold and revision protocol
-  - A grading scale for evidence quality and benefit-harm certainty that is independent of any single
-    sub-domain
+  - A grading scale for evidence quality and benefit-harm certainty that is independent
+    of any single sub-domain
   produces:
-  - A stratified set of actionable recommendations (strong vs. weak) with transparent provenance for each
-  - A reproducible consensus record showing which statements passed, failed, or were revised
+  - A stratified set of actionable recommendations (strong vs. weak) with transparent
+    provenance for each
+  - A reproducible consensus record showing which statements passed, failed, or were
+    revised
   - A prioritized action bundle covering all sub-domains simultaneously
   conflicts_with:
-  - Domains where a single high-quality RCT or theorem already provides a definitive answer (grading overhead
-    adds no value)
-  - Settings where the expert panel lacks sufficient domain diversity or the pre-agreed threshold is not
-    enforced
+  - Domains where a single high-quality RCT or theorem already provides a definitive
+    answer (grading overhead adds no value)
+  - Settings where the expert panel lacks sufficient domain diversity or the pre-agreed
+    threshold is not enforced
   - Contexts requiring a single scalar decision rather than a multi-domain bundle
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous, multi-domain decision problem with insufficient high-quality evidence
-    in any single sub-domain is reduced to a unified interface by (1) normalizing each sub-question into
-    a canonical structured format, (2) grading evidence quality and benefit-harm certainty on a common
-    scale, and (3) applying a transparent supermajority voting protocol to produce a stratified set of
-    actionable outputs despite pervasive uncertainty.
+  abstract_form: 'A heterogeneous, multi-domain decision problem with insufficient
+    high-quality evidence in any single sub-domain is reduced to a unified interface
+    by (1) normalizing each sub-question into a canonical structured format, (2) grading
+    evidence quality and benefit-harm certainty on a common scale, and (3) applying
+    a transparent supermajority voting protocol to produce a stratified set of actionable
+    outputs despite pervasive uncertainty.
 
     '
-  before_state: 'A complex decision space spanning many sub-domains, where each sub-domain has its own
-    heterogeneous evidence base of varying (often low) quality, no common grading scale, and no mechanism
-    to aggregate fragmented findings into a coherent set of actionable decisions.
+  before_state: 'A complex decision space spanning many sub-domains, where each sub-domain
+    has its own heterogeneous evidence base of varying (often low) quality, no common
+    grading scale, and no mechanism to aggregate fragmented findings into a coherent
+    set of actionable decisions.
 
     '
-  obstacle: 'The evidence base is too thin, heterogeneous, or low-quality in each individual sub-domain
-    to yield definitive answers, and there is no pre-existing framework to convert this imperfect, multi-domain
-    evidence into actionable guidance—leaving decision-makers without systematic best-practice targets.
+  obstacle: 'The evidence base is too thin, heterogeneous, or low-quality in each
+    individual sub-domain to yield definitive answers, and there is no pre-existing
+    framework to convert this imperfect, multi-domain evidence into actionable guidance—leaving
+    decision-makers without systematic best-practice targets.
 
     '
-  transformation: '(1) Normalize each sub-question into a canonical structured format (PICO). (2) Grade
-    evidence quality and certainty of benefit-harm balance on a common, domain-independent scale (GRADE).
-    (3) Apply a transparent supermajority voting protocol (75% panel, 80% agreement, up to three revision
-    rounds) to each graded statement. (4) Stratify outputs into strong vs. weak recommendations based
-    on four factors: evidence quality, benefit-harm certainty, value certainty, and resource implications.
+  transformation: '(1) Normalize each sub-question into a canonical structured format
+    (PICO). (2) Grade evidence quality and certainty of benefit-harm balance on a
+    common, domain-independent scale (GRADE). (3) Apply a transparent supermajority
+    voting protocol (75% panel, 80% agreement, up to three revision rounds) to each
+    graded statement. (4) Stratify outputs into strong vs. weak recommendations based
+    on four factors: evidence quality, benefit-harm certainty, value certainty, and
+    resource implications.
 
     '
-  invariant_exploited: 'The monotonic relationship between evidence quality, benefit-harm certainty, and
-    recommendation strength is preserved across domains: a statement with high-quality evidence and clear
-    benefit-harm balance always yields a stronger recommendation than one with low-quality evidence and
-    uncertain balance, regardless of the specific sub-domain content.
+  invariant_exploited: 'The monotonic relationship between evidence quality, benefit-harm
+    certainty, and recommendation strength is preserved across domains: a statement
+    with high-quality evidence and clear benefit-harm balance always yields a stronger
+    recommendation than one with low-quality evidence and uncertain balance, regardless
+    of the specific sub-domain content.
 
     '
-  cost_paid: 'Requires a large, diverse expert panel and a multi-round consensus process (organizational
-    cost). Produces stratified rather than definitive recommendations—weak recommendations carry acknowledged
-    low evidence quality. The framework cannot substitute for missing primary data; it only structures
-    what exists.
+  cost_paid: 'Requires a large, diverse expert panel and a multi-round consensus process
+    (organizational cost). Produces stratified rather than definitive recommendations—weak
+    recommendations carry acknowledged low evidence quality. The framework cannot
+    substitute for missing primary data; it only structures what exists.
 
     '
   preconditions:
-  - A multi-domain decision problem where no single sub-domain has definitive high-quality evidence
+  - A multi-domain decision problem where no single sub-domain has definitive high-quality
+    evidence
   - Availability of a domain-expert panel with sufficient diversity to cover all sub-domains
   - A pre-agreed, domain-independent evidence grading scale
   - A pre-agreed voting threshold and revision protocol
   failure_modes:
-  - If the evidence base is uniformly very low quality across all sub-domains, all outputs become weak
-    recommendations with no actionable differentiation
-  - If the panel lacks domain diversity, sub-domains outside panel expertise receive no graded recommendation
-  - If the voting threshold is not enforced or revision rounds are skipped, the output degenerates into
-    unstructured expert opinion
-  - If sub-domains are later discovered to interact non-additively (e.g., one sub-domain recommendation
-    invalidates another), the independent grading per sub-question may produce internally inconsistent
-    bundles
+  - If the evidence base is uniformly very low quality across all sub-domains, all
+    outputs become weak recommendations with no actionable differentiation
+  - If the panel lacks domain diversity, sub-domains outside panel expertise receive
+    no graded recommendation
+  - If the voting threshold is not enforced or revision rounds are skipped, the output
+    degenerates into unstructured expert opinion
+  - If sub-domains are later discovered to interact non-additively (e.g., one sub-domain
+    recommendation invalidates another), the independent grading per sub-question
+    may produce internally inconsistent bundles
 sources:
 - id: W3016555942
-  title: 'Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock:
-    2016'
+  title: 'Surviving Sepsis Campaign: International Guidelines for Management of Sepsis
+    and Septic Shock: 2016'
   url: https://doi.org/10.1007/s00134-017-4683-6
 solves:
 - P-surviving-sepsis-campaign-international-guidelines-for-m
@@ -185,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

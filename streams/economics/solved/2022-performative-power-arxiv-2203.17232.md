@@ -12,130 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f796223e54720ede7eeb086870ed19f4ee5b62fa0b8c7f5057823f8c8b250afb
-one_sentence_insight: A firm's ability to steer participant behavior can be measured as a causal quantity
-  without knowing market internals, products, or prices.
-the_trick: Reframe performativity — previously treated as a nuisance in machine learning — as a measurable
-  power relationship by defining performative power as the supremum over firm actions of the average expected
-  distance between participants' data before and after the firm acts. This converts an abstract economic
-  concept into a causal statistical estimand that requires no equilibrium assumptions or full market specification.
-counterfactual: Without this reframing, antitrust regulators remain stuck defining markets for multisided
-  digital platforms, a task acknowledged as "another hurdle to effective enforcement." No existing concept
-  cleanly captures a platform's steering ability in a way that is measurable without full market knowledge.
+one_sentence_insight: A firm's ability to steer participant behavior can be measured
+  as a causal quantity without knowing market internals, products, or prices.
+the_trick: Reframe performativity — previously treated as a nuisance in machine learning
+  — as a measurable power relationship by defining performative power as the supremum
+  over firm actions of the average expected distance between participants' data before
+  and after the firm acts. This converts an abstract economic concept into a causal
+  statistical estimand that requires no equilibrium assumptions or full market specification.
+counterfactual: Without this reframing, antitrust regulators remain stuck defining
+  markets for multisided digital platforms, a task acknowledged as "another hurdle
+  to effective enforcement." No existing concept cleanly captures a platform's steering
+  ability in a way that is measurable without full market knowledge.
 enabling_conditions:
-- A well-defined population of participants with observable data points before and after firm intervention
+- A well-defined population of participants with observable data points before and
+  after firm intervention
 - A metric (distance function) over participant data to quantify behavioral change
 - A known or bounded action set for the firm
 - Lipschitz continuity of the loss function with respect to the data variable
 - Causal identification of the effect of algorithmic actions on participant data
 problem_structure:
-  objects: A population U of participants, each with data z(u); a firm action set F mapping to classifiers
-    or algorithms; a metric dist over data points; a loss function ℓ that is L_z-Lipschitz in z.
-  unknown: The performative power PP — the supremum over all firm actions of the average expected distance
-    between observed and counterfactual participant data — and its relationship to the gap between ex-ante
-    and ex-post optimization performance.
-  constraints: No knowledge of market structure, prices, products, or equilibrium is required or assumed.
-    In strategic classification, participants best-respond by adjusting features at a known cost function
-    with fixed labels. The loss must be Lipschitz in the data variable for the bound to hold.
-  objective: Prove that the gain of ex-post optimization over ex-ante (supervised) learning is bounded
-    by 4·L_z·PP, and characterize how PP varies with competition, personalization, and outside options.
-  regime: Finite-population causal inference regime with a single firm or C competing firms; as C→∞ with
-    uniform mixture, individual PP vanishes recovering a static economy.
-  invariants: The causal structure of participant data under firm intervention is invariant to market
-    specification; PP is identifiable from observational causal inference alone; any single firm action
-    provides a valid lower bound on PP.
+  objects: A population U of participants, each with data z(u); a firm action set
+    F mapping to classifiers or algorithms; a metric dist over data points; a loss
+    function ℓ that is L_z-Lipschitz in z.
+  unknown: The performative power PP — the supremum over all firm actions of the average
+    expected distance between observed and counterfactual participant data — and its
+    relationship to the gap between ex-ante and ex-post optimization performance.
+  constraints: No knowledge of market structure, prices, products, or equilibrium
+    is required or assumed. In strategic classification, participants best-respond
+    by adjusting features at a known cost function with fixed labels. The loss must
+    be Lipschitz in the data variable for the bound to hold.
+  objective: Prove that the gain of ex-post optimization over ex-ante (supervised)
+    learning is bounded by 4·L_z·PP, and characterize how PP varies with competition,
+    personalization, and outside options.
+  regime: Finite-population causal inference regime with a single firm or C competing
+    firms; as C→∞ with uniform mixture, individual PP vanishes recovering a static
+    economy.
+  invariants: The causal structure of participant data under firm intervention is
+    invariant to market specification; PP is identifiable from observational causal
+    inference alone; any single firm action provides a valid lower bound on PP.
 failed_attempts:
 - approach: Traditional antitrust market definition and market-share analysis
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Traditional antitrust relies on defining relevant markets, computing market shares, and
-    identifying market power relative to a competitive equilibrium, but for multisided digital platforms
-    this requires precisely modeling interactions between participants, products, and prices — a task
-    acknowledged as extremely difficult even by authoritative reports, making market definition "another
-    hurdle to effective enforcement."
+  why_it_failed: Traditional antitrust relies on defining relevant markets, computing
+    market shares, and identifying market power relative to a competitive equilibrium,
+    but for multisided digital platforms this requires precisely modeling interactions
+    between participants, products, and prices — a task acknowledged as extremely
+    difficult even by authoritative reports, making market definition "another hurdle
+    to effective enforcement."
   span: s:003
-- approach: Performative prediction as an optimization challenge (Perdomo et al., 2020)
+- approach: Performative prediction as an optimization challenge (Perdomo et al.,
+    2020)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The performative prediction literature treated performativity purely as an optimization
-    challenge for the learning algorithm, studying how to find better predictors under distribution shift,
-    but no one connected performativity to the economic concept of power or proposed a measurable causal
-    quantity capturing a firm's steering ability without equilibrium assumptions or full market knowledge.
+  why_it_failed: The performative prediction literature treated performativity purely
+    as an optimization challenge for the learning algorithm, studying how to find
+    better predictors under distribution shift, but no one connected performativity
+    to the economic concept of power or proposed a measurable causal quantity capturing
+    a firm's steering ability without equilibrium assumptions or full market knowledge.
   span: s:014
 - approach: Strategic classification with individual best-responding agents
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The strategic classification literature studied individual best-responding agents but
-    focused on single-firm settings without competition or outside options, leaving it unable to capture
-    how multiple firms' strategic interactions shape participant behavior in realistic multi-platform
-    markets.
+  why_it_failed: The strategic classification literature studied individual best-responding
+    agents but focused on single-firm settings without competition or outside options,
+    leaving it unable to capture how multiple firms' strategic interactions shape
+    participant behavior in realistic multi-platform markets.
   span: s:015
 operator_interface:
   requires:
   - A well-defined population U with a metric space on participant data points
   - A specified action set F over which the supremum is taken
-  - A loss function that is L-Lipschitz in the data variable with respect to the chosen metric
-  - A causal model (or at minimum an observational design) enabling counterfactual data comparison
+  - A loss function that is L-Lipschitz in the data variable with respect to the chosen
+    metric
+  - A causal model (or at minimum an observational design) enabling counterfactual
+    data comparison
   produces:
   - A scalar PP in [0, ∞) quantifying maximum average causal steering effect
-  - A Lipschitz-scaled upper bound on the gap between ex-ante and ex-post optimization strategies
+  - A Lipschitz-scaled upper bound on the gap between ex-ante and ex-post optimization
+    strategies
   - A lower bound on PP from observational display-position effects (via DDD)
   conflicts_with:
-  - When the loss function is highly non-smooth or the metric is poorly chosen, the Lipschitz bound becomes
-    vacuous
-  - When participants can manipulate labels (not just features), the strategic-classification instantiation
-    breaks
-  - When firms have heterogeneous objectives or asymmetric information, the Nash equilibrium analysis
-    does not apply
+  - When the loss function is highly non-smooth or the metric is poorly chosen, the
+    Lipschitz bound becomes vacuous
+  - When participants can manipulate labels (not just features), the strategic-classification
+    instantiation breaks
+  - When firms have heterogeneous objectives or asymmetric information, the Nash equilibrium
+    analysis does not apply
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Define a scalar causal estimand as the supremum over an action set of the average expected
-    distance between observed and counterfactual outcomes, then use a Lipschitz-scaled bound on this estimand
-    to certify when a simpler non-steering strategy is near-optimal.
+  abstract_form: 'Define a scalar causal estimand as the supremum over an action set
+    of the average expected distance between observed and counterfactual outcomes,
+    then use a Lipschitz-scaled bound on this estimand to certify when a simpler non-steering
+    strategy is near-optimal.
 
     '
-  before_state: 'A population of agents whose data distribution is influenced by an actor''s decisions,
-    with no formal quantity capturing the actor''s ability to shift that distribution; the actor faces
-    a choice between passive prediction and active steering but lacks a criterion for when steering matters.
+  before_state: 'A population of agents whose data distribution is influenced by an
+    actor''s decisions, with no formal quantity capturing the actor''s ability to
+    shift that distribution; the actor faces a choice between passive prediction and
+    active steering but lacks a criterion for when steering matters.
 
     '
-  obstacle: 'The actor''s steering ability is entangled with unknown structural details of the environment
-    (market internals, equilibrium, product interactions), making it impossible to measure or bound without
-    full specification of the system.
+  obstacle: 'The actor''s steering ability is entangled with unknown structural details
+    of the environment (market internals, equilibrium, product interactions), making
+    it impossible to measure or bound without full specification of the system.
 
     '
-  transformation: 'Reframe the abstract notion of influence as a well-defined causal statistical estimand
-    — the supremum over all feasible actions of the average expected distance between pre-action and post-action
-    data — requiring only a metric on data and a causal model, not equilibrium or structural knowledge.
-    Decompose the resulting performative risk into a passive term and a steering term, then bound the
-    steering gain by 4·L·PP via Lipschitz continuity of the loss.
+  transformation: 'Reframe the abstract notion of influence as a well-defined causal
+    statistical estimand — the supremum over all feasible actions of the average expected
+    distance between pre-action and post-action data — requiring only a metric on
+    data and a causal model, not equilibrium or structural knowledge. Decompose the
+    resulting performative risk into a passive term and a steering term, then bound
+    the steering gain by 4·L·PP via Lipschitz continuity of the loss.
 
     '
-  invariant_exploited: 'The average treatment effect structure: PP is an average of individual-level causal
-    distances, so it is identifiable from causal inference (counterfactual comparisons) without requiring
-    equilibrium assumptions or full structural knowledge of the environment.
+  invariant_exploited: 'The average treatment effect structure: PP is an average of
+    individual-level causal distances, so it is identifiable from causal inference
+    (counterfactual comparisons) without requiring equilibrium assumptions or full
+    structural knowledge of the environment.
 
     '
-  cost_paid: 'The supremum over the action set may be intractable in large or continuous action spaces;
-    the Lipschitz bound requires a known Lipschitz constant and a well-chosen metric; the observational
-    design (DDD) yields only a lower bound, so it cannot certify that PP is small.
+  cost_paid: 'The supremum over the action set may be intractable in large or continuous
+    action spaces; the Lipschitz bound requires a known Lipschitz constant and a well-chosen
+    metric; the observational design (DDD) yields only a lower bound, so it cannot
+    certify that PP is small.
 
     '
   preconditions:
   - A metric space on participant data points with a well-defined distance function
   - A specified action set F over which the supremum is taken
-  - A loss function that is L-Lipschitz in the data variable with respect to the chosen metric
-  - A causal model (or observational design) enabling counterfactual data comparison for each agent
+  - A loss function that is L-Lipschitz in the data variable with respect to the chosen
+    metric
+  - A causal model (or observational design) enabling counterfactual data comparison
+    for each agent
   failure_modes:
-  - When the loss is highly non-smooth or the metric is poorly chosen, the Lipschitz-scaled bound becomes
-    vacuous and provides no useful guarantee
+  - When the loss is highly non-smooth or the metric is poorly chosen, the Lipschitz-scaled
+    bound becomes vacuous and provides no useful guarantee
   - When agents can manipulate both features and labels (not just features), the strategic-classification
     instantiation of PP breaks down
-  - When firms have heterogeneous objectives or asymmetric information, the multi-firm Nash equilibrium
-    analysis does not extend
-  - When the action space is very large, computing the exact supremum is intractable, though any single
-    action gives a valid lower bound
-  - The observational design provides only a lower bound on PP, so a firm with low observed effects might
-    still have high PP through unobserved channels
+  - When firms have heterogeneous objectives or asymmetric information, the multi-firm
+    Nash equilibrium analysis does not extend
+  - When the action space is very large, computing the exact supremum is intractable,
+    though any single action gives a valid lower bound
+  - The observational design provides only a lower bound on PP, so a firm with low
+    observed effects might still have high PP through unobserved channels
 sources:
 - id: ARXIV-2203.17232
   title: Performative Power
@@ -182,6 +202,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

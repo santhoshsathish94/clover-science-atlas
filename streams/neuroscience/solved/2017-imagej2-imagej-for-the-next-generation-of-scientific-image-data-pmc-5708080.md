@@ -12,133 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: be719ff2f927cdcc1483ad55df1f65bc200cb385a93f698aef30f6d45d98000a
-one_sentence_insight: ImageJ2 solved the crisis of a monolithic, UI-coupled scientific image platform
-  by completely decoupling the data model from the user interface and rebuilding the entire codebase as
-  a layered, extensible software stack.
-the_trick: The core architectural trick is the separation of concerns between data model and display,
-  enabling headless operation on servers or clusters without a graphical user interface. This decoupling
-  is realized through a layered stack (SciJava Common, ImgLib2, SCIFIO, ImageJ) where each layer builds
-  on lower layers, and a Context container that replaces global static state with dynamically initialized,
-  injectable services. Full backwards compatibility with the legacy ImageJ 1.x plugin ecosystem is maintained
-  so the redesign does not orphan existing users.
-counterfactual: Without this total redesign, ImageJ would have remained a standalone desktop application
-  unable to handle modern N-dimensional datasets such as light-sheet microscopy or high-content screens,
-  and unable to integrate with external tools like KNIME or CellProfiler. The monolithic coupling would
-  have made headless server or cluster deployment impossible, blocking scalability.
+one_sentence_insight: ImageJ2 solved the crisis of a monolithic, UI-coupled scientific
+  image platform by completely decoupling the data model from the user interface and
+  rebuilding the entire codebase as a layered, extensible software stack.
+the_trick: The core architectural trick is the separation of concerns between data
+  model and display, enabling headless operation on servers or clusters without a
+  graphical user interface. This decoupling is realized through a layered stack (SciJava
+  Common, ImgLib2, SCIFIO, ImageJ) where each layer builds on lower layers, and a
+  Context container that replaces global static state with dynamically initialized,
+  injectable services. Full backwards compatibility with the legacy ImageJ 1.x plugin
+  ecosystem is maintained so the redesign does not orphan existing users.
+counterfactual: Without this total redesign, ImageJ would have remained a standalone
+  desktop application unable to handle modern N-dimensional datasets such as light-sheet
+  microscopy or high-content screens, and unable to integrate with external tools
+  like KNIME or CellProfiler. The monolithic coupling would have made headless server
+  or cluster deployment impossible, blocking scalability.
 enabling_conditions:
-- The SciJava initiative provided a cross-project collaboration framework so cooperating organizations
-  could build on shared infrastructure rather than competing monoliths.
-- ImgLib2 supplied a flexible container model that decouples elements of image representation, enabling
-  algorithm reuse regardless of image type or dimensionality.
-- SCIFIO defined open standards for reading and writing diverse image formats, removing format-specific
-  coupling from the core.
-- The Context class design allowed multiple independently configured application instances to run concurrently,
-  replacing brittle global static state.
-- A compile-time plugin index and PluginService enabled dynamic discovery, letting the community extend
-  functionality without modifying the core.
+- The SciJava initiative provided a cross-project collaboration framework so cooperating
+  organizations could build on shared infrastructure rather than competing monoliths.
+- ImgLib2 supplied a flexible container model that decouples elements of image representation,
+  enabling algorithm reuse regardless of image type or dimensionality.
+- SCIFIO defined open standards for reading and writing diverse image formats, removing
+  format-specific coupling from the core.
+- The Context class design allowed multiple independently configured application instances
+  to run concurrently, replacing brittle global static state.
+- A compile-time plugin index and PluginService enabled dynamic discovery, letting
+  the community extend functionality without modifying the core.
 problem_structure:
-  objects: N-dimensional scientific image datasets (pixel arrays indexed by spatial, temporal, spectral,
-    and other axes), software plugins, file format readers/writers, and user interface layers.
-  unknown: The correct architectural decomposition that allows a single image analysis platform to simultaneously
-    support headless server operation, N-dimensional data, diverse file formats, and a thriving plugin
-    ecosystem without monolithic coupling.
-  constraints: Full backwards compatibility with the existing ImageJ 1.x plugin ecosystem must be preserved.
-    The system must minimize visible conceptual complexity for casual users while retaining full extensibility
-    for experts. The architecture must support concurrent, independently configured application instances.
-  objective: Maximize interoperability, extensibility, and scalability of a scientific image platform
-    across disciplines while keeping the user-facing experience simple through sensible defaults.
-  regime: The regime where image data has grown from simple 2D planes to N-dimensional multimodal acquisitions
-    (hyperspectral, time-series, high-throughput screening) and where computing has shifted from single
-    desktops to distributed servers, clusters, and cloud environments.
-  invariants: The separation between data model and display layer is invariant across all valid configurations.
-    Each Context instance maintains isolated service and state registries. Plugin discovery remains dynamic
-    and does not require core modification.
+  objects: N-dimensional scientific image datasets (pixel arrays indexed by spatial,
+    temporal, spectral, and other axes), software plugins, file format readers/writers,
+    and user interface layers.
+  unknown: The correct architectural decomposition that allows a single image analysis
+    platform to simultaneously support headless server operation, N-dimensional data,
+    diverse file formats, and a thriving plugin ecosystem without monolithic coupling.
+  constraints: Full backwards compatibility with the existing ImageJ 1.x plugin ecosystem
+    must be preserved. The system must minimize visible conceptual complexity for
+    casual users while retaining full extensibility for experts. The architecture
+    must support concurrent, independently configured application instances.
+  objective: Maximize interoperability, extensibility, and scalability of a scientific
+    image platform across disciplines while keeping the user-facing experience simple
+    through sensible defaults.
+  regime: The regime where image data has grown from simple 2D planes to N-dimensional
+    multimodal acquisitions (hyperspectral, time-series, high-throughput screening)
+    and where computing has shifted from single desktops to distributed servers, clusters,
+    and cloud environments.
+  invariants: The separation between data model and display layer is invariant across
+    all valid configurations. Each Context instance maintains isolated service and
+    state registries. Plugin discovery remains dynamic and does not require core modification.
 failed_attempts:
 - approach: Monolithic data-model-to-UI coupling in ImageJ 1.x
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The primary bottleneck was the architectural coupling of the data model to the user interface
-    in ImageJ 1.x, which prevented the software from operating in headless modes required for modern server,
-    cluster, or cloud computing environments.
+  why_it_failed: The primary bottleneck was the architectural coupling of the data
+    model to the user interface in ImageJ 1.x, which prevented the software from operating
+    in headless modes required for modern server, cluster, or cloud computing environments.
   span: s:017
 - approach: Global static state and static function reliance in the original codebase
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The existing codebase relied on global static state and functions, making behavior difficult
-    or impossible to override or enhance in downstream code, which meant adding support for new image
-    formats or scripting languages required modifying the core rather than simply adding plugins.
+  why_it_failed: The existing codebase relied on global static state and functions,
+    making behavior difficult or impossible to override or enhance in downstream code,
+    which meant adding support for new image formats or scripting languages required
+    modifying the core rather than simply adding plugins.
   span: s:037
-- approach: Standalone desktop application architecture unable to handle N-dimensional data
+- approach: Standalone desktop application architecture unable to handle N-dimensional
+    data
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The original architecture lacked the modularity necessary to support N-dimensional image
-    data robustly, which is essential for domains involving multispectral, hyperspectral, or multi-angle
-    data, and the existing ImageJ 1.x infrastructure was insufficient to work effectively with these new
-    modes of image data.
+  why_it_failed: The original architecture lacked the modularity necessary to support
+    N-dimensional image data robustly, which is essential for domains involving multispectral,
+    hyperspectral, or multi-angle data, and the existing ImageJ 1.x infrastructure
+    was insufficient to work effectively with these new modes of image data.
   span: s:018
 operator_interface:
   requires:
-  - A monolithic system whose data model is tightly coupled to its presentation or execution layer
-  - A need to support heterogeneous input/output formats or execution environments (headless, GUI, cluster)
-  - An existing plugin or extension ecosystem that must remain backwards-compatible after refactoring
+  - A monolithic system whose data model is tightly coupled to its presentation or
+    execution layer
+  - A need to support heterogeneous input/output formats or execution environments
+    (headless, GUI, cluster)
+  - An existing plugin or extension ecosystem that must remain backwards-compatible
+    after refactoring
   produces:
-  - A layered stack where each layer depends only on lower layers, enabling independent substitution of
-    any layer
-  - Multiple independently configured runtime instances that share no mutable global state
-  - A unified interface through which external tools can invoke the system without importing its internals
+  - A layered stack where each layer depends only on lower layers, enabling independent
+    substitution of any layer
+  - Multiple independently configured runtime instances that share no mutable global
+    state
+  - A unified interface through which external tools can invoke the system without
+    importing its internals
   conflicts_with:
-  - Systems where tight coupling is required for real-time latency guarantees (layer indirection adds
-    overhead)
-  - Domains where the conceptual complexity of modular layers exceeds the expertise of the target user
-    base without sensible defaults
+  - Systems where tight coupling is required for real-time latency guarantees (layer
+    indirection adds overhead)
+  - Domains where the conceptual complexity of modular layers exceeds the expertise
+    of the target user base without sensible defaults
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a monolithic system into a layered stack of independently replaceable components,
-    unify all external interactions behind a single context-scoped service interface, and eliminate global
-    mutable state so that multiple isolated instances can coexist.
+  abstract_form: 'Decompose a monolithic system into a layered stack of independently
+    replaceable components, unify all external interactions behind a single context-scoped
+    service interface, and eliminate global mutable state so that multiple isolated
+    instances can coexist.
 
     '
-  before_state: 'A single monolithic system in which data representation, computation logic, and presentation
-    are entangled in shared global state; adding new capabilities requires modifying the core, and the
-    system cannot operate without its original presentation layer.
+  before_state: 'A single monolithic system in which data representation, computation
+    logic, and presentation are entangled in shared global state; adding new capabilities
+    requires modifying the core, and the system cannot operate without its original
+    presentation layer.
 
     '
-  obstacle: 'Tight coupling between data model and execution/presentation layer prevents headless operation,
-    blocks support for heterogeneous input dimensions, and forces all extensions to modify core code rather
-    than registering as external plugins.
+  obstacle: 'Tight coupling between data model and execution/presentation layer prevents
+    headless operation, blocks support for heterogeneous input dimensions, and forces
+    all extensions to modify core code rather than registering as external plugins.
 
     '
-  transformation: '(1) Separate the data model from the presentation layer so computation can execute
-    without a GUI. (2) Organize the system into a strict layer hierarchy where each layer depends only
-    on layers below it. (3) Replace global static state with a context container that encapsulates runtime
-    state and dynamically registered services. (4) Introduce a plugin discovery mechanism that allows
-    external code to extend behavior without touching the core.
+  transformation: '(1) Separate the data model from the presentation layer so computation
+    can execute without a GUI. (2) Organize the system into a strict layer hierarchy
+    where each layer depends only on layers below it. (3) Replace global static state
+    with a context container that encapsulates runtime state and dynamically registered
+    services. (4) Introduce a plugin discovery mechanism that allows external code
+    to extend behavior without touching the core.
 
     '
-  invariant_exploited: 'The compositional principle that any system whose operations are closed under
-    a well-defined interface can be decomposed into layers where each layer''s contract depends only on
-    the layer below, preserving correctness under independent substitution of any single layer.
+  invariant_exploited: 'The compositional principle that any system whose operations
+    are closed under a well-defined interface can be decomposed into layers where
+    each layer''s contract depends only on the layer below, preserving correctness
+    under independent substitution of any single layer.
 
     '
-  cost_paid: 'Increased conceptual complexity of the overall architecture; indirection overhead from service
-    lookup and layer traversal; dependency on a collaborative ecosystem to maintain and evolve the lower
-    layers; a learning curve for users who must understand the layered model rather than a single monolithic
-    API.
+  cost_paid: 'Increased conceptual complexity of the overall architecture; indirection
+    overhead from service lookup and layer traversal; dependency on a collaborative
+    ecosystem to maintain and evolve the lower layers; a learning curve for users
+    who must understand the layered model rather than a single monolithic API.
 
     '
   preconditions:
-  - The system's operations can be partitioned into layers with strictly downward-only dependencies
-  - A well-defined service interface exists (or can be defined) through which all external interactions
-    flow
-  - The existing extension ecosystem can be adapted to the new service registration protocol without semantic
-    loss
+  - The system's operations can be partitioned into layers with strictly downward-only
+    dependencies
+  - A well-defined service interface exists (or can be defined) through which all
+    external interactions flow
+  - The existing extension ecosystem can be adapted to the new service registration
+    protocol without semantic loss
   failure_modes:
-  - If the collaborating ecosystem fractures, lower layers become unmaintained and the stack degrades
-    back to a monolith
-  - If the layer hierarchy is violated (upward dependencies introduced), independent substitutability
-    is lost and the system regresses toward tight coupling
-  - If sensible defaults are not provided, the conceptual complexity overwhelms non-expert users and adoption
-    collapses
+  - If the collaborating ecosystem fractures, lower layers become unmaintained and
+    the stack degrades back to a monolith
+  - If the layer hierarchy is violated (upward dependencies introduced), independent
+    substitutability is lost and the system regresses toward tight coupling
+  - If sensible defaults are not provided, the conceptual complexity overwhelms non-expert
+    users and adoption collapses
 sources:
 - id: PMC-5708080
   title: 'ImageJ2: ImageJ for the next generation of scientific image data'
@@ -186,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

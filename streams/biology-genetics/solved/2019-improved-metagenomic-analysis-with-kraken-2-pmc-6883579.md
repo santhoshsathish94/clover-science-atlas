@@ -12,126 +12,145 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: c4c956d9d9dd1d4308dc1765eef7e6677dc91d6522cc423416565fafe065251c
-one_sentence_insight: Kraken 2 replaces a memory-heavy sorted k-mer list with a compact probabilistic
-  hash table keyed by minimizers, cutting memory by roughly 85% and boosting speed fivefold.
-the_trick: Store only distinct ℓ-mer minimizers (shorter substrings of each k-mer) instead of every full
-  k-mer, then pack each minimizer's taxonomy ID into the least significant bits of a 32-bit cell and the
-  remaining bits with a truncated hash code, using linear probing for lookup. This compact hash table
-  uses one third the memory of a standard hash table, and the gap between k and ℓ controls how many entries
+one_sentence_insight: Kraken 2 replaces a memory-heavy sorted k-mer list with a compact
+  probabilistic hash table keyed by minimizers, cutting memory by roughly 85% and
+  boosting speed fivefold.
+the_trick: Store only distinct ℓ-mer minimizers (shorter substrings of each k-mer)
+  instead of every full k-mer, then pack each minimizer's taxonomy ID into the least
+  significant bits of a 32-bit cell and the remaining bits with a truncated hash code,
+  using linear probing for lookup. This compact hash table uses one third the memory
+  of a standard hash table, and the gap between k and ℓ controls how many entries
   are inserted, so a larger gap shrinks the table further.
-counterfactual: Without minimizer subsampling and compact hashing, a 9.1 Gbp reference database would
-  need 72.4 GB under Kraken 1's sorted-list index instead of 10.6 GB under Kraken 2's compact hash table,
-  making large eukaryotic-inclusive databases impractical on commodity hardware.
+counterfactual: Without minimizer subsampling and compact hashing, a 9.1 Gbp reference
+  database would need 72.4 GB under Kraken 1's sorted-list index instead of 10.6 GB
+  under Kraken 2's compact hash table, making large eukaryotic-inclusive databases
+  impractical on commodity hardware.
 enabling_conditions:
-- A taxonomy tree whose LCA values fit in the least significant bits of a 32-bit cell, allowing taxonomy
-  IDs and hash codes to share one word.
-- The ability to subsample k-mers down to distinct ℓ-mer minimizers without unacceptable loss of classification
-  sensitivity, governed by the gap k − ℓ and spaced-seed masking.
-- A sliding-window minimum algorithm with a deque that finds minimizers in average O(1) amortized time
-  per new minimizer.
-- A load-factor target of 70% with pre-estimated distinct minimizer count so the hash table is allocated
-  at the right size from the start.
+- A taxonomy tree whose LCA values fit in the least significant bits of a 32-bit cell,
+  allowing taxonomy IDs and hash codes to share one word.
+- The ability to subsample k-mers down to distinct ℓ-mer minimizers without unacceptable
+  loss of classification sensitivity, governed by the gap k − ℓ and spaced-seed masking.
+- A sliding-window minimum algorithm with a deque that finds minimizers in average
+  O(1) amortized time per new minimizer.
+- A load-factor target of 70% with pre-estimated distinct minimizer count so the hash
+  table is allocated at the right size from the start.
 problem_structure:
-  objects: Genomic k-mers (fixed-length substrings of reference sequences), their derived ℓ-mer minimizers,
-    a taxonomy tree of species and higher taxa, and sequencing reads to be classified.
-  unknown: A mapping from each query read's k-mers (or minimizers) to a taxonomic label via lowest common
-    ancestor, encoded compactly enough to fit in available RAM.
-  constraints: Each 32-bit hash cell must simultaneously encode a taxonomy ID and a truncated hash code;
-    the hash table must tolerate collisions via linear probing; the reference database can span 9+ Gbp
-    of sequence; classification must run on commodity hardware without exceeding available memory.
-  objective: Minimize memory footprint of the classification index while maintaining or improving classification
-    speed and accuracy relative to Kraken 1.
-  regime: Large-scale metagenomic reference databases (multi-Gbp) with millions of distinct k-mers, where
-    memory scales linearly with the number of distinct minimizers stored.
-  invariants: The LCA assigned to a minimizer is the lowest common ancestor of all taxonomic IDs whose
-    genomes contain that minimizer; the taxonomy tree structure and LCA computation are unchanged from
-    Kraken 1.
+  objects: Genomic k-mers (fixed-length substrings of reference sequences), their
+    derived ℓ-mer minimizers, a taxonomy tree of species and higher taxa, and sequencing
+    reads to be classified.
+  unknown: A mapping from each query read's k-mers (or minimizers) to a taxonomic
+    label via lowest common ancestor, encoded compactly enough to fit in available
+    RAM.
+  constraints: Each 32-bit hash cell must simultaneously encode a taxonomy ID and
+    a truncated hash code; the hash table must tolerate collisions via linear probing;
+    the reference database can span 9+ Gbp of sequence; classification must run on
+    commodity hardware without exceeding available memory.
+  objective: Minimize memory footprint of the classification index while maintaining
+    or improving classification speed and accuracy relative to Kraken 1.
+  regime: Large-scale metagenomic reference databases (multi-Gbp) with millions of
+    distinct k-mers, where memory scales linearly with the number of distinct minimizers
+    stored.
+  invariants: The LCA assigned to a minimizer is the lowest common ancestor of all
+    taxonomic IDs whose genomes contain that minimizer; the taxonomy tree structure
+    and LCA computation are unchanged from Kraken 1.
 failed_attempts:
-- approach: Kraken 1's sorted list of k-mer/LCA pairs indexed by minimizers with offset-based binary search
+- approach: Kraken 1's sorted list of k-mer/LCA pairs indexed by minimizers with offset-based
+    binary search
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Kraken 1 stored every full k-mer in a sorted list and used minimizers only to accelerate
-    a limited-range binary search, so the full k-mer set had to be represented in a much larger structure;
-    for a 9.1 Gbp reference database this consumed 72.4 GB of memory, easily exceeding 100 GB when large
-    eukaryotic genomes were included.
+  why_it_failed: Kraken 1 stored every full k-mer in a sorted list and used minimizers
+    only to accelerate a limited-range binary search, so the full k-mer set had to
+    be represented in a much larger structure; for a 9.1 Gbp reference database this
+    consumed 72.4 GB of memory, easily exceeding 100 GB when large eukaryotic genomes
+    were included.
   span: s:005
 - approach: Reduced-sensitivity MiniKraken database or multiple subset indexes
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Users forced to work around Kraken 1's memory ceiling either sacrificed sensitivity by
-    using a reduced MiniKraken database or sacrificed simplicity by building and managing many separate
-    indexes over subsets of the reference sequences, both degrading the classification pipeline.
+  why_it_failed: Users forced to work around Kraken 1's memory ceiling either sacrificed
+    sensitivity by using a reduced MiniKraken database or sacrificed simplicity by
+    building and managing many separate indexes over subsets of the reference sequences,
+    both degrading the classification pipeline.
   span: s:002
 operator_interface:
   requires:
-  - A reference set of symbolic sequences admitting a taxonomic or hierarchical label structure (tree/DAG)
-  - A fixed-width key representation (k-mers or equivalent fixed-length substrings) extractable from each
-    sequence
+  - A reference set of symbolic sequences admitting a taxonomic or hierarchical label
+    structure (tree/DAG)
+  - A fixed-width key representation (k-mers or equivalent fixed-length substrings)
+    extractable from each sequence
   - A canonical ordering or hashing scheme on keys to enable deduplication
   produces:
-  - A compact hash table mapping subsampled key representatives to lowest-common-ancestor labels at ~1/3
-    the memory of a standard hash table
+  - A compact hash table mapping subsampled key representatives to lowest-common-ancestor
+    labels at ~1/3 the memory of a standard hash table
   - O(1) average-time lookup per query key via linear probing on a 32-bit cell
   - A load-factor-controlled table sized to a pre-estimated distinct-key count
   conflicts_with:
-  - Query keys that systematically collide under the compact hash code (false-positive LCA assignment)
+  - Query keys that systematically collide under the compact hash code (false-positive
+    LCA assignment)
   - Reference sets where distinct taxa share near-identical keys (species-level misclassification)
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Replace an exhaustive enumeration of all keys in a reference set with a sparse subsample
-    of canonical key representatives (minimizers), then project each representative into a fixed-width
-    compact hash cell that co-locates a truncated hash fingerprint and a payload label, enabling direct
-    O(1) lookup via linear probing at a fraction of the memory cost.
+  abstract_form: 'Replace an exhaustive enumeration of all keys in a reference set
+    with a sparse subsample of canonical key representatives (minimizers), then project
+    each representative into a fixed-width compact hash cell that co-locates a truncated
+    hash fingerprint and a payload label, enabling direct O(1) lookup via linear probing
+    at a fraction of the memory cost.
 
     '
-  before_state: 'A reference set of symbolic sequences from which every key (or every key''s derived representative)
-    is exhaustively enumerated and stored in a sorted or full hash structure, yielding a data structure
-    whose memory scales linearly with the total number of keys across all sequences.
+  before_state: 'A reference set of symbolic sequences from which every key (or every
+    key''s derived representative) is exhaustively enumerated and stored in a sorted
+    or full hash structure, yielding a data structure whose memory scales linearly
+    with the total number of keys across all sequences.
 
     '
-  obstacle: 'The full key set is too large to fit in available memory: the number of distinct keys grows
-    with the total reference size, and the per-key storage overhead (sorted lists, offset indices, full-width
-    hash entries) multiplies this, making the index infeasible for large reference sets.
+  obstacle: 'The full key set is too large to fit in available memory: the number
+    of distinct keys grows with the total reference size, and the per-key storage
+    overhead (sorted lists, offset indices, full-width hash entries) multiplies this,
+    making the index infeasible for large reference sets.
 
     '
-  transformation: '(1) Subsample: from each k-mer, extract only its lexicographically smallest ℓ-mer (minimizer),
-    reducing the number of stored keys by a factor controlled by (k − ℓ). (2) Deduplicate: store only
-    distinct minimizers, updating each entry''s payload to the LCA of all taxa that produce it. (3) Compact-hash:
-    pack each minimizer into a 32-bit cell where the least-significant bits hold the payload (label ID)
-    and the most-significant bits hold a truncated hash fingerprint, then resolve collisions by linear
-    probing in a table sized to D/α cells (α = target load factor).
+  transformation: '(1) Subsample: from each k-mer, extract only its lexicographically
+    smallest ℓ-mer (minimizer), reducing the number of stored keys by a factor controlled
+    by (k − ℓ). (2) Deduplicate: store only distinct minimizers, updating each entry''s
+    payload to the LCA of all taxa that produce it. (3) Compact-hash: pack each minimizer
+    into a 32-bit cell where the least-significant bits hold the payload (label ID)
+    and the most-significant bits hold a truncated hash fingerprint, then resolve
+    collisions by linear probing in a table sized to D/α cells (α = target load factor).
 
     '
-  invariant_exploited: 'The minimizer of a k-mer is a deterministic function of the k-mer''s content under
-    a canonical ordering, so any query k-mer''s minimizer is guaranteed to match the stored minimizer
-    of any reference k-mer it overlaps—meaning subsampling to minimizers preserves the classification
-    signal while discarding redundant keys.
+  invariant_exploited: 'The minimizer of a k-mer is a deterministic function of the
+    k-mer''s content under a canonical ordering, so any query k-mer''s minimizer is
+    guaranteed to match the stored minimizer of any reference k-mer it overlaps—meaning
+    subsampling to minimizers preserves the classification signal while discarding
+    redundant keys.
 
     '
-  cost_paid: '(1) False-positive rate from compact hash collisions: distinct keys sharing the same truncated
-    fingerprint can be confused, degrading precision. (2) Reduced sensitivity: the effective matching
-    window shrinks from k to ℓ − s (with spaced seeds), so divergent sequences may be missed. (3) Approximate
-    sizing: the distinct-key count is estimated from a sample, so the load factor may deviate from the
-    target if the estimate is poor.
+  cost_paid: '(1) False-positive rate from compact hash collisions: distinct keys
+    sharing the same truncated fingerprint can be confused, degrading precision. (2)
+    Reduced sensitivity: the effective matching window shrinks from k to ℓ − s (with
+    spaced seeds), so divergent sequences may be missed. (3) Approximate sizing: the
+    distinct-key count is estimated from a sample, so the load factor may deviate
+    from the target if the estimate is poor.
 
     '
   preconditions:
-  - Keys must be extractable as fixed-length substrings from the reference sequences (enabling minimizer
-    computation via a sliding-window algorithm).
-  - A canonical ordering on keys must exist so that the minimizer is well-defined and reproducible between
-    index-build and query phases.
-  - The payload (label) must fit in the least-significant bits of the fixed-width cell, bounding the maximum
-    number of distinct labels.
-  - The distinct-key count must be estimable from a small sample to size the hash table at the desired
-    load factor.
+  - Keys must be extractable as fixed-length substrings from the reference sequences
+    (enabling minimizer computation via a sliding-window algorithm).
+  - A canonical ordering on keys must exist so that the minimizer is well-defined
+    and reproducible between index-build and query phases.
+  - The payload (label) must fit in the least-significant bits of the fixed-width
+    cell, bounding the maximum number of distinct labels.
+  - The distinct-key count must be estimable from a small sample to size the hash
+    table at the desired load factor.
   failure_modes:
-  - When distinct keys collide under the truncated hash fingerprint and linear probing encounters the
-    collision before an empty cell, a false-positive label is returned (probabilistic, increasing with
-    load factor).
-  - When reference sequences from different taxa share high key identity (e.g., closely related species),
-    the LCA collapses to a high-level ancestor, preventing species-level discrimination.
-  - When the distinct-key estimate is far from the true count, the load factor deviates from target, causing
-    either excessive memory use or excessive collision rates.
+  - When distinct keys collide under the truncated hash fingerprint and linear probing
+    encounters the collision before an empty cell, a false-positive label is returned
+    (probabilistic, increasing with load factor).
+  - When reference sequences from different taxa share high key identity (e.g., closely
+    related species), the LCA collapses to a high-level ancestor, preventing species-level
+    discrimination.
+  - When the distinct-key estimate is far from the true count, the load factor deviates
+    from target, causing either excessive memory use or excessive collision rates.
 sources:
 - id: PMC-6883579
   title: Improved metagenomic analysis with Kraken 2
@@ -174,6 +193,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,143 +12,168 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 11a7193a5720b9e0a92e5411ed0ccee1faf696250a4544c3dc1d76730b2de401
-one_sentence_insight: Five distinct neurodegenerative diseases each cause atrophy that maps precisely
-  onto a specific, pre-existing large-scale brain network in healthy individuals.
-the_trick: Seed healthy-brain functional connectivity and structural covariance maps from the single most
-  atrophied cortical voxel in each patient syndrome, then compute a Goodness-of-Fit score comparing each
-  healthy network map against all five atrophy maps. Each network fits its own syndrome's atrophy map
-  significantly better than any other, proving diseases target patterned distributed systems rather than
-  acting diffusely.
-counterfactual: Without extracting healthy intrinsic connectivity networks from syndrome-specific seed
-  ROIs and performing quantitative goodness-of-fit comparisons against all five atrophy maps, the hypothesis
-  that diseases target specific networks would remain an untested anatomical observation rather than a
-  demonstrated class-wide phenomenon.
+one_sentence_insight: Five distinct neurodegenerative diseases each cause atrophy
+  that maps precisely onto a specific, pre-existing large-scale brain network in healthy
+  individuals.
+the_trick: Seed healthy-brain functional connectivity and structural covariance maps
+  from the single most atrophied cortical voxel in each patient syndrome, then compute
+  a Goodness-of-Fit score comparing each healthy network map against all five atrophy
+  maps. Each network fits its own syndrome's atrophy map significantly better than
+  any other, proving diseases target patterned distributed systems rather than acting
+  diffusely.
+counterfactual: Without extracting healthy intrinsic connectivity networks from syndrome-specific
+  seed ROIs and performing quantitative goodness-of-fit comparisons against all five
+  atrophy maps, the hypothesis that diseases target specific networks would remain
+  an untested anatomical observation rather than a demonstrated class-wide phenomenon.
 enabling_conditions:
-- Five early-stage dementia syndromes diagnosed clinically and matched for age and severity to isolate
-  early neuroanatomic features
-- Voxel-based morphometry producing whole-brain atrophy maps for each syndrome against 65 healthy controls
-- Task-free fMRI in healthy controls to extract intrinsic functional connectivity networks from single-voxel
-  seed ROIs
-- Structural covariance analysis in healthy controls using seed ROI gray matter intensity as regressor
-- Goodness-of-Fit metric enabling quantitative comparison of all 50 network-vs-atrophy combinations
-- Deliberate exclusion of subcortical and limbic seed regions to avoid multi-network connectivity confounds
+- Five early-stage dementia syndromes diagnosed clinically and matched for age and
+  severity to isolate early neuroanatomic features
+- Voxel-based morphometry producing whole-brain atrophy maps for each syndrome against
+  65 healthy controls
+- Task-free fMRI in healthy controls to extract intrinsic functional connectivity
+  networks from single-voxel seed ROIs
+- Structural covariance analysis in healthy controls using seed ROI gray matter intensity
+  as regressor
+- Goodness-of-Fit metric enabling quantitative comparison of all 50 network-vs-atrophy
+  combinations
+- Deliberate exclusion of subcortical and limbic seed regions to avoid multi-network
+  connectivity confounds
 problem_structure:
-  objects: Five binary atrophy masks (one per syndrome) derived from voxel-wise t-score maps; five continuous
-    network maps (functional connectivity and structural covariance) derived from seed-based ICA and voxel-wise
-    regression in healthy brains; a scalar Goodness-of-Fit score per network-atrophy pair.
-  unknown: Whether each syndrome's atrophy pattern aligns with a specific healthy intrinsic connectivity
-    network more strongly than with any other syndrome's atrophy pattern, and whether the five networks
-    are spatially dissociable.
-  constraints: Patient groups must be matched for age and disease severity; seed ROIs restricted to cortical
-    voxels to avoid subcortical multi-network confounds; FWE-corrected significance thresholds applied
-    to atrophy maps; nuisance covariates (age, gender) regressed out of structural covariance maps.
-  objective: Maximize the Goodness-of-Fit score (mean t-score inside atrophy mask minus mean t-score outside)
-    for each network-atrophy pair, and demonstrate that the source pair significantly exceeds all off-diagonal
-    pairs across all five syndromes.
-  regime: Whole-brain voxel-wise regime with moderate sample sizes (19 healthy controls for fMRI, 65 for
-    VBM and structural covariance); early-stage disease where atrophy is measurable but not end-stage;
-    group-level statistical inference with individual-subject paired t-tests for validation.
-  invariants: Each syndrome produces exactly one peak atrophy voxel used as its seed; each seed yields
-    exactly one functional connectivity network and one structural covariance map; the five networks show
-    minimal spatial overlap (dissociability); the GOF computation is symmetric in that every network is
-    tested against every atrophy map.
+  objects: Five binary atrophy masks (one per syndrome) derived from voxel-wise t-score
+    maps; five continuous network maps (functional connectivity and structural covariance)
+    derived from seed-based ICA and voxel-wise regression in healthy brains; a scalar
+    Goodness-of-Fit score per network-atrophy pair.
+  unknown: Whether each syndrome's atrophy pattern aligns with a specific healthy
+    intrinsic connectivity network more strongly than with any other syndrome's atrophy
+    pattern, and whether the five networks are spatially dissociable.
+  constraints: Patient groups must be matched for age and disease severity; seed ROIs
+    restricted to cortical voxels to avoid subcortical multi-network confounds; FWE-corrected
+    significance thresholds applied to atrophy maps; nuisance covariates (age, gender)
+    regressed out of structural covariance maps.
+  objective: Maximize the Goodness-of-Fit score (mean t-score inside atrophy mask
+    minus mean t-score outside) for each network-atrophy pair, and demonstrate that
+    the source pair significantly exceeds all off-diagonal pairs across all five syndromes.
+  regime: Whole-brain voxel-wise regime with moderate sample sizes (19 healthy controls
+    for fMRI, 65 for VBM and structural covariance); early-stage disease where atrophy
+    is measurable but not end-stage; group-level statistical inference with individual-subject
+    paired t-tests for validation.
+  invariants: Each syndrome produces exactly one peak atrophy voxel used as its seed;
+    each seed yields exactly one functional connectivity network and one structural
+    covariance map; the five networks show minimal spatial overlap (dissociability);
+    the GOF computation is symmetric in that every network is tested against every
+    atrophy map.
 failed_attempts:
-- approach: Neuropathological and transgenic animal model evidence for the network degeneration hypothesis
+- approach: Neuropathological and transgenic animal model evidence for the network
+    degeneration hypothesis
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior evidence came only from limited human neuropathology and transgenic animal models,
-    with direct proof of network-based spread existing only for prion diseases; the hypothesis lacked
-    systematic testing in living humans across multiple diseases simultaneously.
+  why_it_failed: Prior evidence came only from limited human neuropathology and transgenic
+    animal models, with direct proof of network-based spread existing only for prion
+    diseases; the hypothesis lacked systematic testing in living humans across multiple
+    diseases simultaneously.
   span: s:004
-- approach: Single prior VBM study finding group-level gray matter density correlations between functionally
-    related regions
+- approach: Single prior VBM study finding group-level gray matter density correlations
+    between functionally related regions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The single prior VBM study was not designed to assess the functional connectivity–structure
-    relationship and used only landmark-based ROIs, making it impossible to determine whether disease
-    atrophy maps onto specific healthy network architecture.
+  why_it_failed: The single prior VBM study was not designed to assess the functional
+    connectivity–structure relationship and used only landmark-based ROIs, making
+    it impossible to determine whether disease atrophy maps onto specific healthy
+    network architecture.
   span: s:011
-- approach: Intrinsic connectivity network delineation from spontaneous BOLD fluctuations without linking
-    to disease vulnerability
+- approach: Intrinsic connectivity network delineation from spontaneous BOLD fluctuations
+    without linking to disease vulnerability
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Previous studies had delineated intrinsic connectivity networks showing correlated spontaneous
-    BOLD fluctuations within spatially distinct regions, but nobody had linked these networks to disease
-    vulnerability patterns, leaving the relationship between functional connectivity and gray matter structure
-    in disease unknown.
+  why_it_failed: Previous studies had delineated intrinsic connectivity networks showing
+    correlated spontaneous BOLD fluctuations within spatially distinct regions, but
+    nobody had linked these networks to disease vulnerability patterns, leaving the
+    relationship between functional connectivity and gray matter structure in disease
+    unknown.
   span: s:003
 operator_interface:
   requires:
-  - A set of K distinct perturbation patterns, each represented as a spatial map over a common domain
-  - A reference (healthy/baseline) dataset from which intrinsic correlation or covariance structure can
-    be extracted
-  - A scalar seed location (e.g., peak-statistic voxel) identifiable in each perturbation map
+  - A set of K distinct perturbation patterns, each represented as a spatial map over
+    a common domain
+  - A reference (healthy/baseline) dataset from which intrinsic correlation or covariance
+    structure can be extracted
+  - A scalar seed location (e.g., peak-statistic voxel) identifiable in each perturbation
+    map
   - A binarized mask derived from each perturbation map to define inside/outside regions
   produces:
-  - A K×K goodness-of-fit matrix where each row/column pair measures spatial correspondence between one
-    reference network and one perturbation pattern
-  - A diagonal-dominant assignment proving each perturbation pattern aligns maximally with one specific
-    reference network
-  - A dissociability certificate confirming minimal spatial overlap among the K reference networks
+  - A K×K goodness-of-fit matrix where each row/column pair measures spatial correspondence
+    between one reference network and one perturbation pattern
+  - A diagonal-dominant assignment proving each perturbation pattern aligns maximally
+    with one specific reference network
+  - A dissociability certificate confirming minimal spatial overlap among the K reference
+    networks
   conflicts_with:
-  - When perturbation patterns share substantial spatial extent, the diagonal-dominance signal degrades
-    and the assignment becomes ambiguous
-  - When the reference dataset is too small to yield stable correlation/covariance maps, seed-derived
-    networks become noisy and GOF scores lose discriminability
+  - When perturbation patterns share substantial spatial extent, the diagonal-dominance
+    signal degrades and the assignment becomes ambiguous
+  - When the reference dataset is too small to yield stable correlation/covariance
+    maps, seed-derived networks become noisy and GOF scores lose discriminability
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a multi-system attribution problem to a K×K cross-fit matrix by extracting K
-    reference structural templates from a baseline dataset via K distinct seed points, then scoring every
-    template against every perturbation pattern with a scalar inside-vs-outside statistic, yielding a
-    diagonal-dominant assignment that maps each perturbation to exactly one template.
+  abstract_form: 'Reduce a multi-system attribution problem to a K×K cross-fit matrix
+    by extracting K reference structural templates from a baseline dataset via K distinct
+    seed points, then scoring every template against every perturbation pattern with
+    a scalar inside-vs-outside statistic, yielding a diagonal-dominant assignment
+    that maps each perturbation to exactly one template.
 
     '
-  before_state: 'K distinct perturbation patterns exist over a shared domain, but no quantitative framework
-    exists to determine whether each perturbation preferentially targets a specific pre-existing structural
-    or functional sub-network of the unperturbed system.
+  before_state: 'K distinct perturbation patterns exist over a shared domain, but
+    no quantitative framework exists to determine whether each perturbation preferentially
+    targets a specific pre-existing structural or functional sub-network of the unperturbed
+    system.
 
     '
-  obstacle: 'The unperturbed system''s internal architecture (correlation or covariance structure) has
-    never been cross-validated against the perturbation patterns, so the hypothesis that perturbations
-    are non-random and network-targeted remains an untested qualitative observation with no scoring mechanism.
+  obstacle: 'The unperturbed system''s internal architecture (correlation or covariance
+    structure) has never been cross-validated against the perturbation patterns, so
+    the hypothesis that perturbations are non-random and network-targeted remains
+    an untested qualitative observation with no scoring mechanism.
 
     '
-  transformation: '(1) Extract K seed locations from K perturbation maps (one peak per map). (2) For each
-    seed, compute a whole-domain reference map from baseline data using correlation or regression against
-    the seed region. (3) Binarize each perturbation map into a mask. (4) For all K² (reference map, perturbation
-    mask) pairs, compute GOF = mean(statistic inside mask) − mean(statistic outside mask). (5) The resulting
-    K×K matrix is tested for diagonal dominance via paired tests.
+  transformation: '(1) Extract K seed locations from K perturbation maps (one peak
+    per map). (2) For each seed, compute a whole-domain reference map from baseline
+    data using correlation or regression against the seed region. (3) Binarize each
+    perturbation map into a mask. (4) For all K² (reference map, perturbation mask)
+    pairs, compute GOF = mean(statistic inside mask) − mean(statistic outside mask).
+    (5) The resulting K×K matrix is tested for diagonal dominance via paired tests.
 
     '
-  invariant_exploited: 'Each perturbation pattern is assumed to be spatially selective enough that its
-    peak location uniquely identifies a single reference sub-network; the GOF statistic exploits the contrast
-    between within-mask and outside-mask concentration of the reference map''s values, which is maximal
-    only when the reference map and perturbation mask occupy the same spatial support.
+  invariant_exploited: 'Each perturbation pattern is assumed to be spatially selective
+    enough that its peak location uniquely identifies a single reference sub-network;
+    the GOF statistic exploits the contrast between within-mask and outside-mask concentration
+    of the reference map''s values, which is maximal only when the reference map and
+    perturbation mask occupy the same spatial support.
 
     '
-  cost_paid: 'Requires a sufficiently large baseline dataset to produce stable seed-derived reference
-    maps; requires K distinct perturbation patterns with non-overlapping peak locations; the GOF scalar
-    collapses all spatial information into a single number per pair, discarding fine-grained spatial correspondence;
-    the approach is correlative and cannot establish causal propagation direction.
+  cost_paid: 'Requires a sufficiently large baseline dataset to produce stable seed-derived
+    reference maps; requires K distinct perturbation patterns with non-overlapping
+    peak locations; the GOF scalar collapses all spatial information into a single
+    number per pair, discarding fine-grained spatial correspondence; the approach
+    is correlative and cannot establish causal propagation direction.
 
     '
   preconditions:
-  - K distinct perturbation patterns exist, each with a single dominant peak location separable from the
-    others
-  - A baseline (unperturbed) dataset of adequate size supports stable whole-domain correlation or covariance
-    extraction from each seed
-  - Perturbation patterns are spatially selective enough that binarized masks have limited extent, preserving
-    GOF contrast
+  - K distinct perturbation patterns exist, each with a single dominant peak location
+    separable from the others
+  - A baseline (unperturbed) dataset of adequate size supports stable whole-domain
+    correlation or covariance extraction from each seed
+  - Perturbation patterns are spatially selective enough that binarized masks have
+    limited extent, preserving GOF contrast
   - The domain is shared and co-registered across all perturbation and baseline datasets
   failure_modes:
-  - If two perturbation patterns share overlapping spatial extent, their seed-derived reference maps become
-    correlated and diagonal dominance in the GOF matrix breaks down
-  - If the baseline dataset is too small, seed-derived reference maps are noisy and GOF scores lose discriminability
-    across all pairs
-  - If a perturbation pattern is diffuse (no single dominant peak), the seed extraction step is ill-defined
-    and the resulting reference map may not correspond to any coherent sub-network
-  - The method is purely correlative; it cannot distinguish whether a perturbation propagates along a
-    reference network or merely co-occurs with it by a third factor
+  - If two perturbation patterns share overlapping spatial extent, their seed-derived
+    reference maps become correlated and diagonal dominance in the GOF matrix breaks
+    down
+  - If the baseline dataset is too small, seed-derived reference maps are noisy and
+    GOF scores lose discriminability across all pairs
+  - If a perturbation pattern is diffuse (no single dominant peak), the seed extraction
+    step is ill-defined and the resulting reference map may not correspond to any
+    coherent sub-network
+  - The method is purely correlative; it cannot distinguish whether a perturbation
+    propagates along a reference network or merely co-occurs with it by a third factor
 sources:
 - id: PMC-2691647
   title: Neurodegenerative Diseases Target Large-Scale Human Brain Networks
@@ -194,6 +219,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

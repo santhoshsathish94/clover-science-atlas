@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1303.2399
 kind: solved_problem
-title: Starch metabolism and antiflorigenic signals modulate the juvenile-to-adult phase transition in
-  Arabidopsis
+title: Starch metabolism and antiflorigenic signals modulate the juvenile-to-adult
+  phase transition in Arabidopsis
 year: 2013
 streams:
 - biology-genetics
@@ -13,145 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d09efd205afe96c3b59c091266e89640390c94cbd8af05b1b5fe1e682c80638b
-one_sentence_insight: Starch breakdown during the night acts as a quantitative timer that controls how
-  long Arabidopsis remains juvenile before becoming capable of flowering.
-the_trick: The authors designed a photoperiod-transfer assay that moves seedlings from short-day to long-day
-  conditions at successive daily time points, revealing exactly when plants cross the juvenile-to-adult
-  boundary by measuring whether they respond to inductive photoperiods. This cleanly separates juvenile
-  phase duration from the downstream photoperiod-sensitive flowering delay, which prior total-flowering-time
+one_sentence_insight: Starch breakdown during the night acts as a quantitative timer
+  that controls how long Arabidopsis remains juvenile before becoming capable of flowering.
+the_trick: The authors designed a photoperiod-transfer assay that moves seedlings
+  from short-day to long-day conditions at successive daily time points, revealing
+  exactly when plants cross the juvenile-to-adult boundary by measuring whether they
+  respond to inductive photoperiods. This cleanly separates juvenile phase duration
+  from the downstream photoperiod-sensitive flowering delay, which prior total-flowering-time
   measurements conflated.
-counterfactual: Without the transfer assay, juvenile phase length remains invisible because total flowering
-  time conflates juvenility duration with subsequent photoperiod-responsive delay, making it impossible
-  to attribute late flowering specifically to a prolonged juvenile window rather than a slower floral
-  induction step.
+counterfactual: Without the transfer assay, juvenile phase length remains invisible
+  because total flowering time conflates juvenility duration with subsequent photoperiod-responsive
+  delay, making it impossible to attribute late flowering specifically to a prolonged
+  juvenile window rather than a slower floral induction step.
 enabling_conditions:
-- Availability of genetic mutants blocked at specific steps in starch synthesis and starch catabolism
-  (adg1-1, pgm1, sex1, sex4, bam3)
-- A photoperiod-transfer assay capable of resolving juvenile phase length independently from total flowering
-  time
-- Known sugar-signalling and floral-repressor mutants (gin1, gin2, gin6, hst1, tfl1, lhp1) to test parallel
-  pathways converging on the transition
-- Diurnal metabolite measurements (starch and soluble sugar quantification across light/dark cycles) to
-  validate flux predictions
+- Availability of genetic mutants blocked at specific steps in starch synthesis and
+  starch catabolism (adg1-1, pgm1, sex1, sex4, bam3)
+- A photoperiod-transfer assay capable of resolving juvenile phase length independently
+  from total flowering time
+- Known sugar-signalling and floral-repressor mutants (gin1, gin2, gin6, hst1, tfl1,
+  lhp1) to test parallel pathways converging on the transition
+- Diurnal metabolite measurements (starch and soluble sugar quantification across
+  light/dark cycles) to validate flux predictions
 problem_structure:
-  objects: Starch molecules synthesized during the light period and catabolized during the dark period;
-    soluble sugars (maltose, sucrose, glucose) derived from starch turnover; developmental phase state
-    of the plant (juvenile vs. adult competence to flower).
-  unknown: The duration (in days) of the juvenile-to-adult phase transition and the quantitative signal
-    (cumulative starch-derived metabolite output) that determines when phase change occurs.
-  constraints: Starch synthesis is light-dependent and catabolism is dark-dependent; the signal must be
-    a permissive (not instructive) cue; multiple parallel pathways (starch flux, sugar signalling, floral
-    repressors) converge on the same developmental switch; juvenility is operationally defined by photoperiod
-    insensitivity, not by a visible morphological marker.
-  objective: Identify the quantitative metabolic signal and its threshold that governs the timing of the
-    juvenile-to-adult phase transition, and demonstrate that starch catabolism is necessary and rate-limiting
-    for exiting juvenility.
-  regime: Diurnal cycling regime in Arabidopsis thaliana under controlled photoperiods (SD and LD); early
-    post-germination seedling stage spanning roughly 5–20 days after emergence.
-  invariants: Starch accumulates during the light period and is fully remobilized by end of night in WT;
-    the juvenile phase is a unidirectional, non-reversible developmental commitment; photoperiod sensitivity
-    is binary (insensitive juvenile vs. sensitive adult) at any given time point.
+  objects: Starch molecules synthesized during the light period and catabolized during
+    the dark period; soluble sugars (maltose, sucrose, glucose) derived from starch
+    turnover; developmental phase state of the plant (juvenile vs. adult competence
+    to flower).
+  unknown: The duration (in days) of the juvenile-to-adult phase transition and the
+    quantitative signal (cumulative starch-derived metabolite output) that determines
+    when phase change occurs.
+  constraints: Starch synthesis is light-dependent and catabolism is dark-dependent;
+    the signal must be a permissive (not instructive) cue; multiple parallel pathways
+    (starch flux, sugar signalling, floral repressors) converge on the same developmental
+    switch; juvenility is operationally defined by photoperiod insensitivity, not
+    by a visible morphological marker.
+  objective: Identify the quantitative metabolic signal and its threshold that governs
+    the timing of the juvenile-to-adult phase transition, and demonstrate that starch
+    catabolism is necessary and rate-limiting for exiting juvenility.
+  regime: Diurnal cycling regime in Arabidopsis thaliana under controlled photoperiods
+    (SD and LD); early post-germination seedling stage spanning roughly 5–20 days
+    after emergence.
+  invariants: Starch accumulates during the light period and is fully remobilized
+    by end of night in WT; the juvenile phase is a unidirectional, non-reversible
+    developmental commitment; photoperiod sensitivity is binary (insensitive juvenile
+    vs. sensitive adult) at any given time point.
 failed_attempts:
-- approach: Measuring total flowering time under SD or LD conditions as a proxy for juvenility duration
+- approach: Measuring total flowering time under SD or LD conditions as a proxy for
+    juvenility duration
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Total flowering time conflates the length of the juvenile phase with the subsequent photoperiod-sensitive
-    delay, making it impossible to determine whether a late-flowering phenotype is caused by prolonged
-    juvenility or by a slower floral induction step downstream.
+  why_it_failed: Total flowering time conflates the length of the juvenile phase with
+    the subsequent photoperiod-sensitive delay, making it impossible to determine
+    whether a late-flowering phenotype is caused by prolonged juvenility or by a slower
+    floral induction step downstream.
   span: s:017
-- approach: Attributing late flowering of starch-deficient mutants (adg1, pgm1) to slow growth and low
-    photosynthesis
+- approach: Attributing late flowering of starch-deficient mutants (adg1, pgm1) to
+    slow growth and low photosynthesis
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The late-flowering phenotype of starch mutants was attributed to general growth retardation
-    rather than a specific developmental signal, because the experimental design could not distinguish
-    a metabolic timer from a growth-rate confound.
+  why_it_failed: The late-flowering phenotype of starch mutants was attributed to
+    general growth retardation rather than a specific developmental signal, because
+    the experimental design could not distinguish a metabolic timer from a growth-rate
+    confound.
   span: s:034
 - approach: Partial rescue of starch-mutant late flowering by exogenous sucrose supply
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Exogenous sucrose partially rescued the late-flowering phenotype of starch mutants, suggesting
-    a carbohydrate signal, but the rescue was incomplete, leaving the precise mechanism—whether starch
-    catabolism products act as a specific developmental timer or merely as a general carbon source—unresolved.
+  why_it_failed: Exogenous sucrose partially rescued the late-flowering phenotype
+    of starch mutants, suggesting a carbohydrate signal, but the rescue was incomplete,
+    leaving the precise mechanism—whether starch catabolism products act as a specific
+    developmental timer or merely as a general carbon source—unresolved.
   span: s:040
-- approach: Characterizing sugar-signalling and floral-repressor mutants solely by flowering time under
-    inductive photoperiods
+- approach: Characterizing sugar-signalling and floral-repressor mutants solely by
+    flowering time under inductive photoperiods
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Mutants in sugar-signalling (gin1, gin2, gin6) and floral-repressor (hst1, tfl1, lhp1)
-    pathways were characterized for total flowering time but never systematically tested for their effect
-    on juvenility duration specifically, because no assay existed to isolate juvenility length from downstream
-    flowering competence.
+  why_it_failed: Mutants in sugar-signalling (gin1, gin2, gin6) and floral-repressor
+    (hst1, tfl1, lhp1) pathways were characterized for total flowering time but never
+    systematically tested for their effect on juvenility duration specifically, because
+    no assay existed to isolate juvenility length from downstream flowering competence.
   span: s:022
 operator_interface:
   requires:
-  - A system with two or more temporally overlapping processes whose outputs are conflated in a single
-    observable
-  - A controllable external condition that can be switched at discrete time points to gate one process
-    while leaving the other active
-  - A measurable threshold or boundary in the gated process that separates the two overlapping phases
+  - A system with two or more temporally overlapping processes whose outputs are conflated
+    in a single observable
+  - A controllable external condition that can be switched at discrete time points
+    to gate one process while leaving the other active
+  - A measurable threshold or boundary in the gated process that separates the two
+    overlapping phases
   produces:
-  - Isolated duration of the previously hidden phase, disentangled from the conflated observable
-  - Quantitative rate parameters (synthesis, catabolism, threshold) for each contributing process
+  - Isolated duration of the previously hidden phase, disentangled from the conflated
+    observable
+  - Quantitative rate parameters (synthesis, catabolism, threshold) for each contributing
+    process
   conflicts_with:
-  - Systems where the hidden phase has no sharp boundary (gradual continuum rather than discrete transition)
-  - Systems where external condition switching itself perturbs the hidden process being measured
+  - Systems where the hidden phase has no sharp boundary (gradual continuum rather
+    than discrete transition)
+  - Systems where external condition switching itself perturbs the hidden process
+    being measured
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A serial condition-transfer assay combined with targeted perturbation of individual
-    components in a multi-pathway system isolates the duration of a hidden latent phase by testing system
-    responsiveness at successive time points, where each perturbation selectively modulates one contributing
-    pathway''s output rate or threshold.
+  abstract_form: 'A serial condition-transfer assay combined with targeted perturbation
+    of individual components in a multi-pathway system isolates the duration of a
+    hidden latent phase by testing system responsiveness at successive time points,
+    where each perturbation selectively modulates one contributing pathway''s output
+    rate or threshold.
 
     '
-  before_state: 'A system with two temporally overlapping processes (a hidden phase followed by a responsive
-    phase) whose combined output is a single conflated observable; no method exists to measure the hidden
-    phase duration independently.
+  before_state: 'A system with two temporally overlapping processes (a hidden phase
+    followed by a responsive phase) whose combined output is a single conflated observable;
+    no method exists to measure the hidden phase duration independently.
 
     '
-  obstacle: 'The hidden phase produces no direct observable; any measurement of the combined output conflates
-    the hidden phase duration with parameters of the subsequent responsive phase, making it impossible
-    to attribute delays to either component.
+  obstacle: 'The hidden phase produces no direct observable; any measurement of the
+    combined output conflates the hidden phase duration with parameters of the subsequent
+    responsive phase, making it impossible to attribute delays to either component.
 
     '
-  transformation: '(1) Apply a binary condition switch (from non-inductive to inductive) at serial time
-    points after system initiation; (2) measure the combined output as a function of switch time; (3)
-    fit a saturating curve to extract the lag (hidden-phase boundary) and plateau (responsive-phase behavior);
-    (4) systematically perturb each candidate component in the contributing pathways and re-measure the
-    lag to assign causal control to specific pathways.
+  transformation: '(1) Apply a binary condition switch (from non-inductive to inductive)
+    at serial time points after system initiation; (2) measure the combined output
+    as a function of switch time; (3) fit a saturating curve to extract the lag (hidden-phase
+    boundary) and plateau (responsive-phase behavior); (4) systematically perturb
+    each candidate component in the contributing pathways and re-measure the lag to
+    assign causal control to specific pathways.
 
     '
-  invariant_exploited: 'The hidden phase is defined by insensitivity to the inductive condition; therefore
-    any perturbation that changes the lag of the switch-response curve must act through the hidden phase,
-    not the responsive phase—this conditional-sensitivity invariant cleanly separates the two phases without
-    requiring a direct marker.
+  invariant_exploited: 'The hidden phase is defined by insensitivity to the inductive
+    condition; therefore any perturbation that changes the lag of the switch-response
+    curve must act through the hidden phase, not the responsive phase—this conditional-sensitivity
+    invariant cleanly separates the two phases without requiring a direct marker.
 
     '
-  cost_paid: 'Requires a large perturbation panel spanning multiple independent pathways; each perturbation
-    must be individually characterized to confirm it does not alter the responsive phase; the assay assumes
-    the hidden phase has a discrete boundary rather than a gradual continuum.
+  cost_paid: 'Requires a large perturbation panel spanning multiple independent pathways;
+    each perturbation must be individually characterized to confirm it does not alter
+    the responsive phase; the assay assumes the hidden phase has a discrete boundary
+    rather than a gradual continuum.
 
     '
   preconditions:
-  - The system must have a discrete transition between a non-responsive phase and a responsive phase
-  - A controllable external switch must exist that can gate the responsive phase independently of the
-    hidden phase
-  - Multiple independent genetic or chemical perturbations must be available to selectively modulate candidate
-    pathways
-  - The combined output must be measurable as a function of switch timing with sufficient temporal resolution
+  - The system must have a discrete transition between a non-responsive phase and
+    a responsive phase
+  - A controllable external switch must exist that can gate the responsive phase independently
+    of the hidden phase
+  - Multiple independent genetic or chemical perturbations must be available to selectively
+    modulate candidate pathways
+  - The combined output must be measurable as a function of switch timing with sufficient
+    temporal resolution
   failure_modes:
-  - If the hidden phase boundary is gradual rather than discrete, the saturating-curve fit conflates the
-    transition width with the phase duration
-  - If a perturbation affects both the hidden phase and the responsive phase simultaneously, causal attribution
-    to either phase becomes ambiguous
-  - If the external switch itself induces secondary effects (e.g., stress responses), the measured lag
-    reflects perturbation artifacts rather than true phase boundaries
-  - In systems with multiple parallel signalling routes converging on the transition, a single-threshold
-    model may oversimplify the actual regulatory architecture
+  - If the hidden phase boundary is gradual rather than discrete, the saturating-curve
+    fit conflates the transition width with the phase duration
+  - If a perturbation affects both the hidden phase and the responsive phase simultaneously,
+    causal attribution to either phase becomes ambiguous
+  - If the external switch itself induces secondary effects (e.g., stress responses),
+    the measured lag reflects perturbation artifacts rather than true phase boundaries
+  - In systems with multiple parallel signalling routes converging on the transition,
+    a single-threshold model may oversimplify the actual regulatory architecture
 sources:
 - id: ARXIV-1303.2399
-  title: Starch metabolism and antiflorigenic signals modulate the juvenile-to-adult phase transition
-    in Arabidopsis
+  title: Starch metabolism and antiflorigenic signals modulate the juvenile-to-adult
+    phase transition in Arabidopsis
   url: https://arxiv.org/abs/1303.2399
 solves:
 - P-starch-metabolism-and-antiflorigenic-signals-modulate-th
@@ -194,6 +214,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

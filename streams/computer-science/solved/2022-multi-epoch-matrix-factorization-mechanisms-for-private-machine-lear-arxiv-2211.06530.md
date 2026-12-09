@@ -12,134 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f3267f602d3d8363890ba71be968ac7dcfc1e29273aaccded45f12c891afa154
-one_sentence_insight: Requiring the encoder Gram matrix C^T C to be element-wise nonneg collapses multi-epoch
-  sensitivity from an exponential search to a tractable O(bk²) computation.
-the_trick: Impose the element-wise nonnegativity constraint X = C^T C ≥ 0 on the encoder Gram matrix,
-  which guarantees the worst-case perturbation is achieved by a positive unit vector rather than an arbitrary
-  sign pattern. This collapses the sensitivity computation from scanning exponentially many corner vectors
-  (one per sign combination per participation pattern) to simply checking b positive participation patterns,
-  and simultaneously enables a vector-to-scalar reduction so that multi-dimensional gradient sensitivity
-  equals scalar sensitivity.
-counterfactual: Without the C^T C ≥ 0 constraint, one must handle exponentially many Lagrange multipliers
-  (one per corner of the participation polytope) and cannot reduce vector-valued gradient contributions
-  to scalar sensitivity, making optimal factorization intractable for any realistic multi-epoch setting.
+one_sentence_insight: Requiring the encoder Gram matrix C^T C to be element-wise nonneg
+  collapses multi-epoch sensitivity from an exponential search to a tractable O(bk²)
+  computation.
+the_trick: Impose the element-wise nonnegativity constraint X = C^T C ≥ 0 on the encoder
+  Gram matrix, which guarantees the worst-case perturbation is achieved by a positive
+  unit vector rather than an arbitrary sign pattern. This collapses the sensitivity
+  computation from scanning exponentially many corner vectors (one per sign combination
+  per participation pattern) to simply checking b positive participation patterns,
+  and simultaneously enables a vector-to-scalar reduction so that multi-dimensional
+  gradient sensitivity equals scalar sensitivity.
+counterfactual: Without the C^T C ≥ 0 constraint, one must handle exponentially many
+  Lagrange multipliers (one per corner of the participation polytope) and cannot reduce
+  vector-valued gradient contributions to scalar sensitivity, making optimal factorization
+  intractable for any realistic multi-epoch setting.
 enabling_conditions:
 - Element-wise nonnegativity of the encoder Gram matrix C^T C ≥ 0
 - Fixed-epoch-order participation schema with exactly b steps between adjacent participations
 - At most maxpart participations per example across all training steps
 problem_structure:
-  objects: A factorization A = B·C where A is the query (prefix-sum) matrix, B is the decoder, and C is
-    the encoder matrix; participation patterns Π defining which training steps each example contributes
-    to; the delta set Δ consisting of convex-hull corner vectors determined by the participation schema;
-    the Gram matrix X = C^T C.
-  unknown: The optimal encoder-decoder factorization (B, C) minimizing the privacy-utility loss L(B,C)
-    = sens²(C)·‖B‖_F², and the exact sensitivity value sens(C) under multi-participation constraints.
-  constraints: A = B·C must hold exactly; X = C^T C ≥ 0 element-wise for the reduction to apply; participation
-    patterns are fixed with exactly b steps between adjacent participations; each example participates
-    at most maxpart times; sensitivity is a supremum over a convex set (the delta set).
-  objective: Minimize the privacy-utility loss (sensitivity squared times decoder norm squared) subject
-    to exact factorization and nonnegativity constraints, yielding the tightest differential privacy guarantee
-    for a given noise budget.
-  regime: Multi-epoch training with T steps (up to ~10,000+), maxpart participations per example, and
-    d-dimensional gradients; optimal factorization is O(T³) making it practical up to ~8,000 steps, while
-    the FFT mechanism scales to larger T at O(T log T).
-  invariants: The sensitivity under vector-valued contributions equals sensitivity under scalar contributions
-    when C^T C ≥ 0; the sensitivity depends only on submatrices X[π,π] indexed by participation patterns;
-    the total privacy budget (zCDP) scales as maxpart²·ρ regardless of participation schema.
+  objects: A factorization A = B·C where A is the query (prefix-sum) matrix, B is
+    the decoder, and C is the encoder matrix; participation patterns Π defining which
+    training steps each example contributes to; the delta set Δ consisting of convex-hull
+    corner vectors determined by the participation schema; the Gram matrix X = C^T
+    C.
+  unknown: The optimal encoder-decoder factorization (B, C) minimizing the privacy-utility
+    loss L(B,C) = sens²(C)·‖B‖_F², and the exact sensitivity value sens(C) under multi-participation
+    constraints.
+  constraints: A = B·C must hold exactly; X = C^T C ≥ 0 element-wise for the reduction
+    to apply; participation patterns are fixed with exactly b steps between adjacent
+    participations; each example participates at most maxpart times; sensitivity is
+    a supremum over a convex set (the delta set).
+  objective: Minimize the privacy-utility loss (sensitivity squared times decoder
+    norm squared) subject to exact factorization and nonnegativity constraints, yielding
+    the tightest differential privacy guarantee for a given noise budget.
+  regime: Multi-epoch training with T steps (up to ~10,000+), maxpart participations
+    per example, and d-dimensional gradients; optimal factorization is O(T³) making
+    it practical up to ~8,000 steps, while the FFT mechanism scales to larger T at
+    O(T log T).
+  invariants: The sensitivity under vector-valued contributions equals sensitivity
+    under scalar contributions when C^T C ≥ 0; the sensitivity depends only on submatrices
+    X[π,π] indexed by participation patterns; the total privacy budget (zCDP) scales
+    as maxpart²·ρ regardless of participation schema.
 failed_attempts:
 - approach: Single-epoch matrix mechanism (prior DP-FTRL optimal factorization)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior optimal matrix factorization work was restricted to the single-epoch setting where
-    each example participates at most once, which is unnatural for modern ML where many passes over training
-    data are standard practice.
+  why_it_failed: Prior optimal matrix factorization work was restricted to the single-epoch
+    setting where each example participates at most once, which is unnatural for modern
+    ML where many passes over training data are standard practice.
   span: s:005
 - approach: Brute-force sensitivity computation over all corner vectors
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The corner set Δ_corners has size |Π|·2^maxpart, making brute-force enumeration infeasible
-    for moderate maxpart; computing even scalar sensitivity under multiple participations can be NP-hard.
+  why_it_failed: The corner set Δ_corners has size |Π|·2^maxpart, making brute-force
+    enumeration infeasible for moderate maxpart; computing even scalar sensitivity
+    under multiple participations can be NP-hard.
   span: s:025
 - approach: Trivial vector-to-scalar sensitivity reduction (single-participation argument)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The simple argument that equates sensitivity under scalar and vector contributions holds
-    only in the single-participation case; under multiple participations this reduction does not hold
-    in general without structural conditions on C.
+  why_it_failed: The simple argument that equates sensitivity under scalar and vector
+    contributions holds only in the single-participation case; under multiple participations
+    this reduction does not hold in general without structural conditions on C.
   span: s:009
 - approach: DP-SGD with privacy amplification via shuffling or subsampling
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Achieving state-of-the-art privacy-utility tradeoffs requires privacy amplification techniques
-    that demand strong assumptions on data processing which often fail in centralized ML pipelines and
-    are particularly challenging in cross-device federated learning.
+  why_it_failed: Achieving state-of-the-art privacy-utility tradeoffs requires privacy
+    amplification techniques that demand strong assumptions on data processing which
+    often fail in centralized ML pipelines and are particularly challenging in cross-device
+    federated learning.
   span: s:004
 operator_interface:
   requires:
   - A query matrix A (T×T) encoding the linear stream of queries to be answered
-  - A participation schema Pi with bounded maxpart and fixed inter-participation gap b
+  - A participation schema Pi with bounded maxpart and fixed inter-participation gap
+    b
   - Encoder Gram matrix X = C^T C with element-wise nonnegativity (X >= 0)
   produces:
   - A factorization A = B*C with certified sensitivity computable in O(b*k^2)
   - A closed-form Lagrange dual yielding optimal B,C with only T^2 + b multipliers
   - A zCDP privacy guarantee of (maxpart^2 * rho)-zCDP for the released stream
   conflicts_with:
-  - Participation schemas with unbounded or stochastic (Poisson/sampling-with-replacement) participation
-    patterns
-  - Encoder matrices C where C^T C has negative entries (vector-to-scalar reduction fails)
+  - Participation schemas with unbounded or stochastic (Poisson/sampling-with-replacement)
+    participation patterns
+  - Encoder matrices C where C^T C has negative entries (vector-to-scalar reduction
+    fails)
   - Regimes requiring T >> 10000 without switching to the FFT-based approximate mechanism
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'A constrained factorization A = B·C is optimized via its Lagrange dual under a tractable
-    sensitivity constraint, where element-wise nonnegativity of the Gram matrix C^T C collapses an exponential
-    worst-case search into a polynomial-time computation over a finite set of participation patterns.
+  abstract_form: 'A constrained factorization A = B·C is optimized via its Lagrange
+    dual under a tractable sensitivity constraint, where element-wise nonnegativity
+    of the Gram matrix C^T C collapses an exponential worst-case search into a polynomial-time
+    computation over a finite set of participation patterns.
 
     '
-  before_state: 'A linear query matrix A to be factorized into B·C, with a multi-participation schema
-    where each input coordinate participates up to maxpart times. The sensitivity of C over the convex
-    hull of exponentially many corner vectors (|Pi| · 2^maxpart) is intractable to compute, and no reduction
-    from vector-valued to scalar sensitivity is available.
+  before_state: 'A linear query matrix A to be factorized into B·C, with a multi-participation
+    schema where each input coordinate participates up to maxpart times. The sensitivity
+    of C over the convex hull of exponentially many corner vectors (|Pi| · 2^maxpart)
+    is intractable to compute, and no reduction from vector-valued to scalar sensitivity
+    is available.
 
     '
-  obstacle: 'Under multiple participations, computing even scalar sensitivity is NP-hard (it subsumes
-    the ℓ∞→ℓ2 operator norm problem), and the trivial vector-to-scalar reduction that holds for single-participation
-    settings breaks down, requiring exponentially many Lagrange multipliers for the constrained optimization.
+  obstacle: 'Under multiple participations, computing even scalar sensitivity is NP-hard
+    (it subsumes the ℓ∞→ℓ2 operator norm problem), and the trivial vector-to-scalar
+    reduction that holds for single-participation settings breaks down, requiring
+    exponentially many Lagrange multipliers for the constrained optimization.
 
     '
-  transformation: 'Impose element-wise nonnegativity X = C^T C >= 0 on the encoder Gram matrix. This guarantees
-    the worst-case delta is a positive unit vector per participation pattern, reducing sensitivity to
-    max over b patterns of 1^T X[π,π] 1 (O(b·k²) computation). Then formulate the factorization loss as
-    a Lagrange dual with only T² + b multipliers, yielding closed-form optimal B and C. For large T, embed
-    the prefix-sum structure into a circulant matrix diagonalized by DFT for O(T log T) noise generation.
+  transformation: 'Impose element-wise nonnegativity X = C^T C >= 0 on the encoder
+    Gram matrix. This guarantees the worst-case delta is a positive unit vector per
+    participation pattern, reducing sensitivity to max over b patterns of 1^T X[π,π]
+    1 (O(b·k²) computation). Then formulate the factorization loss as a Lagrange dual
+    with only T² + b multipliers, yielding closed-form optimal B and C. For large
+    T, embed the prefix-sum structure into a circulant matrix diagonalized by DFT
+    for O(T log T) noise generation.
 
     '
-  invariant_exploited: 'Nonnegativity of the Gram matrix X = C^T C ensures that the quadratic form δ^T
-    X δ is maximized over the corner polytope at a positive vertex, collapsing the sign search from 2^maxpart
-    per pattern to a single evaluation per pattern. This is a monotonicity/conic-dominance invariant of
-    nonneg bilinear forms over sign-symmetric constraint sets.
+  invariant_exploited: 'Nonnegativity of the Gram matrix X = C^T C ensures that the
+    quadratic form δ^T X δ is maximized over the corner polytope at a positive vertex,
+    collapsing the sign search from 2^maxpart per pattern to a single evaluation per
+    pattern. This is a monotonicity/conic-dominance invariant of nonneg bilinear forms
+    over sign-symmetric constraint sets.
 
     '
-  cost_paid: 'The nonnegativity constraint X >= 0 restricts the feasible encoder set (not all optimal
-    factorizations are guaranteed to satisfy it a priori, though empirically they do). Optimal factorization
-    costs O(T³) per solve, becoming expensive near T ≈ 10000. The FFT fallback sacrifices exact optimality
-    for O(T log T) scalability. The participation schema must be fixed and regular (constant gap b), excluding
+  cost_paid: 'The nonnegativity constraint X >= 0 restricts the feasible encoder set
+    (not all optimal factorizations are guaranteed to satisfy it a priori, though
+    empirically they do). Optimal factorization costs O(T³) per solve, becoming expensive
+    near T ≈ 10000. The FFT fallback sacrifices exact optimality for O(T log T) scalability.
+    The participation schema must be fixed and regular (constant gap b), excluding
     stochastic sampling.
 
     '
   preconditions:
   - Query matrix A is a known linear stream (e.g., prefix-sum or sliding-window)
   - Participation schema has bounded maxpart with fixed inter-participation gap b
-  - Encoder C must satisfy C^T C >= 0 element-wise for the sensitivity reduction to hold
-  - Dimension T is moderate (T < ~10000) for exact optimization, or FFT mechanism is used for large T
+  - Encoder C must satisfy C^T C >= 0 element-wise for the sensitivity reduction to
+    hold
+  - Dimension T is moderate (T < ~10000) for exact optimization, or FFT mechanism
+    is used for large T
   failure_modes:
-  - If C^T C has any negative entry, the vector-to-scalar reduction fails and sensitivity becomes NP-hard
-    to compute exactly
-  - Stochastic or unbounded participation schemas (Poisson sampling, sampling with replacement) fall outside
-    the fixed-gap participation model
-  - For T >> 10000, exact Lagrange dual optimization becomes computationally infeasible without switching
-    to the approximate FFT mechanism
-  - The nonnegativity constraint X >= 0 is sufficient but not necessary; optimal factorizations violating
-    it are excluded from the search space
+  - If C^T C has any negative entry, the vector-to-scalar reduction fails and sensitivity
+    becomes NP-hard to compute exactly
+  - Stochastic or unbounded participation schemas (Poisson sampling, sampling with
+    replacement) fall outside the fixed-gap participation model
+  - For T >> 10000, exact Lagrange dual optimization becomes computationally infeasible
+    without switching to the approximate FFT mechanism
+  - The nonnegativity constraint X >= 0 is sufficient but not necessary; optimal factorizations
+    violating it are excluded from the search space
 sources:
 - id: ARXIV-2211.06530
   title: Multi-Epoch Matrix Factorization Mechanisms for Private Machine Learning
@@ -188,6 +209,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

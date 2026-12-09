@@ -12,133 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 950ca0ef5e6b50b23bcca5ea7e55693c681eab88b5722c09b98c1428e9c8dbcd
-one_sentence_insight: Extra centrosomes cause chromosomal instability by promoting merotelic kinetochore-microtubule
-  attachments during transient multipolar intermediates, not by multipolar division itself.
-the_trick: The authors generated genetically matched tetraploid cells differing only in centrosome number
-  by treating diploid fibroblasts with cytochalasin D to induce tetraploidization, then FACS-sorted to
-  isolate pure populations of tetraploids with exactly 2 centrosomes versus those with >2 centrosomes.
-  This cleanly separated the causal effect of extra centrosomes from confounding genome duplication. A
-  complementary PLK4-overexpression experiment forced extra centrioles to pre-assemble into rosettes before
-  mitosis, bypassing multipolar intermediates entirely and abolishing lagging chromosomes, proving the
-  transient multipolar geometry—not centrosome count per se—is the proximal cause of merotely.
-counterfactual: Without the tetraploid-matching strategy, elevated missegregation in tetraploid cells
-  could have been attributed to genome duplication rather than extra centrosomes, leaving the mechanistic
-  link unresolved. Without the PLK4 rosette bypass, one could not distinguish whether extra centrosomes
-  cause merotely intrinsically or only through the transient multipolar spindle geometry they create.
+one_sentence_insight: Extra centrosomes cause chromosomal instability by promoting
+  merotelic kinetochore-microtubule attachments during transient multipolar intermediates,
+  not by multipolar division itself.
+the_trick: The authors generated genetically matched tetraploid cells differing only
+  in centrosome number by treating diploid fibroblasts with cytochalasin D to induce
+  tetraploidization, then FACS-sorted to isolate pure populations of tetraploids with
+  exactly 2 centrosomes versus those with >2 centrosomes. This cleanly separated the
+  causal effect of extra centrosomes from confounding genome duplication. A complementary
+  PLK4-overexpression experiment forced extra centrioles to pre-assemble into rosettes
+  before mitosis, bypassing multipolar intermediates entirely and abolishing lagging
+  chromosomes, proving the transient multipolar geometry—not centrosome count per
+  se—is the proximal cause of merotely.
+counterfactual: Without the tetraploid-matching strategy, elevated missegregation
+  in tetraploid cells could have been attributed to genome duplication rather than
+  extra centrosomes, leaving the mechanistic link unresolved. Without the PLK4 rosette
+  bypass, one could not distinguish whether extra centrosomes cause merotely intrinsically
+  or only through the transient multipolar spindle geometry they create.
 enabling_conditions:
-- Cytochalasin D-mediated tetraploidization of non-transformed diploid cells (BJ fibroblasts, RPE-1) with
-  transient p53 knockdown to allow survival
-- Sequential FACS sorting to isolate pure tetraploid populations with exactly 2 centrosomes versus >2
-  centrosomes
-- Long-term live-cell imaging with H2B-GFP chromatin markers to track division geometry and progeny fate
-  over multiple generations
-- PLK4 overexpression to force pre-mitotic centriole rosette assembly, bypassing multipolar spindle intermediates
+- Cytochalasin D-mediated tetraploidization of non-transformed diploid cells (BJ fibroblasts,
+  RPE-1) with transient p53 knockdown to allow survival
+- Sequential FACS sorting to isolate pure tetraploid populations with exactly 2 centrosomes
+  versus >2 centrosomes
+- Long-term live-cell imaging with H2B-GFP chromatin markers to track division geometry
+  and progeny fate over multiple generations
+- PLK4 overexpression to force pre-mitotic centriole rosette assembly, bypassing multipolar
+  spindle intermediates
 - Anaphase/telophase FISH for quantitative chromosome missegregation scoring
-- High-resolution fixed-cell microscopy to directly observe merotelic kinetochore-microtubule attachments
-  within multipolar spindles
+- High-resolution fixed-cell microscopy to directly observe merotelic kinetochore-microtubule
+  attachments within multipolar spindles
 problem_structure:
-  objects: Centrosomes (numerical count per cell), mitotic spindles (bipolar vs. multipolar geometry),
-    kinetochore-microtubule attachments (amphitelic, syntelic, merotelic), lagging chromosomes at anaphase,
-    daughter cell viability and proliferative fate, tetraploid vs. diploid genomic states.
-  unknown: The causal mechanism linking extra centrosome number to elevated chromosome missegregation
-    rates (CIN), specifically whether multipolar division or an alternative attachment-error pathway drives
-    the observed instability.
-  constraints: Genome duplication (tetraploidization) is confounded with centrosome amplification and
-    must be controlled. Multipolar division frequencies are too low to account for observed missegregation
-    rates. Progeny of multipolar divisions are predominantly inviable, ruling out multipolar division
-    as a source of persistently unstable lineages. Spindle assembly checkpoint corrects many but not all
-    merotelic attachments.
-  objective: Identify and quantitatively validate the specific mechanism by which extra centrosomes elevate
-    chromosome missegregation frequency in cancer cells, isolating centrosome number as the sole causal
-    variable.
-  regime: Mammalian somatic cell lines (cancer-derived and non-transformed), diploid-to-tetraploid genomic
-    range, single-cell division-level resolution across hundreds to thousands of observed mitotic events.
-  invariants: Tetraploid cells with exactly 2 centrosomes show lagging chromosome rates indistinguishable
-    from diploid controls, confirming genome duplication alone does not elevate CIN. The fraction of cells
-    undergoing multipolar division is always markedly less than the fraction possessing extra centrosomes
-    due to efficient clustering. Merotelic attachment frequency scales with transient multipolar spindle
+  objects: Centrosomes (numerical count per cell), mitotic spindles (bipolar vs. multipolar
+    geometry), kinetochore-microtubule attachments (amphitelic, syntelic, merotelic),
+    lagging chromosomes at anaphase, daughter cell viability and proliferative fate,
+    tetraploid vs. diploid genomic states.
+  unknown: The causal mechanism linking extra centrosome number to elevated chromosome
+    missegregation rates (CIN), specifically whether multipolar division or an alternative
+    attachment-error pathway drives the observed instability.
+  constraints: Genome duplication (tetraploidization) is confounded with centrosome
+    amplification and must be controlled. Multipolar division frequencies are too
+    low to account for observed missegregation rates. Progeny of multipolar divisions
+    are predominantly inviable, ruling out multipolar division as a source of persistently
+    unstable lineages. Spindle assembly checkpoint corrects many but not all merotelic
+    attachments.
+  objective: Identify and quantitatively validate the specific mechanism by which
+    extra centrosomes elevate chromosome missegregation frequency in cancer cells,
+    isolating centrosome number as the sole causal variable.
+  regime: Mammalian somatic cell lines (cancer-derived and non-transformed), diploid-to-tetraploid
+    genomic range, single-cell division-level resolution across hundreds to thousands
+    of observed mitotic events.
+  invariants: Tetraploid cells with exactly 2 centrosomes show lagging chromosome
+    rates indistinguishable from diploid controls, confirming genome duplication alone
+    does not elevate CIN. The fraction of cells undergoing multipolar division is
+    always markedly less than the fraction possessing extra centrosomes due to efficient
+    clustering. Merotelic attachment frequency scales with transient multipolar spindle
     geometry, not with steady-state centrosome number.
 failed_attempts:
-- approach: Multipolar division hypothesis — the prevailing idea that extra centrosomes generate CIN by
-    producing multipolar anaphase divisions with 3 or more poles, each yielding aneuploid daughters.
+- approach: Multipolar division hypothesis — the prevailing idea that extra centrosomes
+    generate CIN by producing multipolar anaphase divisions with 3 or more poles,
+    each yielding aneuploid daughters.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Multipolar division frequencies are far too low to account for observed missegregation
-    rates (MCF-7 missegregates once every 2 divisions but divides multipolarly only once every 50+ divisions),
-    and long-term imaging showed that the vast majority of progeny from multipolar divisions died or arrested,
-    making it impossible for multipolar division to sustain persistently unstable lineages.
+  why_it_failed: Multipolar division frequencies are far too low to account for observed
+    missegregation rates (MCF-7 missegregates once every 2 divisions but divides multipolarly
+    only once every 50+ divisions), and long-term imaging showed that the vast majority
+    of progeny from multipolar divisions died or arrested, making it impossible for
+    multipolar division to sustain persistently unstable lineages.
   span: s:007
-- approach: Uncontrolled tetraploid comparisons — comparing missegregation rates in naturally tetraploid
-    or tetraploidized cells against diploid controls without isolating centrosome number.
+- approach: Uncontrolled tetraploid comparisons — comparing missegregation rates in
+    naturally tetraploid or tetraploidized cells against diploid controls without
+    isolating centrosome number.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Tetraploid cells inherently possess extra centrosomes alongside duplicated genomes, making
-    it impossible to determine whether elevated missegregation is caused by genome duplication or by centrosome
-    amplification without a matched control differing only in centrosome count.
+  why_it_failed: Tetraploid cells inherently possess extra centrosomes alongside duplicated
+    genomes, making it impossible to determine whether elevated missegregation is
+    caused by genome duplication or by centrosome amplification without a matched
+    control differing only in centrosome count.
   span: s:012
 operator_interface:
   requires:
-  - A system where a candidate causal variable is confounded with a co-occurring nuisance variable (e.g.,
-    genome duplication co-occurring with extra structural units)
-  - Ability to generate matched populations that differ in the candidate variable while holding the nuisance
-    variable constant
-  - A sorting or selection mechanism to isolate pure subpopulations differing only in the candidate variable
+  - A system where a candidate causal variable is confounded with a co-occurring nuisance
+    variable (e.g., genome duplication co-occurring with extra structural units)
+  - Ability to generate matched populations that differ in the candidate variable
+    while holding the nuisance variable constant
+  - A sorting or selection mechanism to isolate pure subpopulations differing only
+    in the candidate variable
   produces:
-  - Isolated causal attribution of the candidate variable to the observed effect, with the nuisance variable
-    controlled
+  - Isolated causal attribution of the candidate variable to the observed effect,
+    with the nuisance variable controlled
   - Quantitative effect size (fold-change) attributable solely to the candidate variable
   conflicts_with:
-  - When the nuisance variable cannot be experimentally held constant across matched populations
-  - When the candidate variable and nuisance variable are perfectly collinear and cannot be decorrelated
-    by any sorting or selection procedure
+  - When the nuisance variable cannot be experimentally held constant across matched
+    populations
+  - When the candidate variable and nuisance variable are perfectly collinear and
+    cannot be decorrelated by any sorting or selection procedure
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Generate two or more matched populations that differ in exactly one candidate variable
-    while holding a confounding nuisance variable constant, then sort to isolate pure subpopulations,
-    enabling unambiguous causal attribution of the candidate variable to the observed effect.
+  abstract_form: 'Generate two or more matched populations that differ in exactly
+    one candidate variable while holding a confounding nuisance variable constant,
+    then sort to isolate pure subpopulations, enabling unambiguous causal attribution
+    of the candidate variable to the observed effect.
 
     '
-  before_state: 'A population exhibiting a phenotype (effect E) correlated with a candidate variable C,
-    but where C is confounded with a nuisance variable N that co-occurs with C and could independently
-    cause E. The causal direction C→E vs. N→E is indeterminate.
+  before_state: 'A population exhibiting a phenotype (effect E) correlated with a
+    candidate variable C, but where C is confounded with a nuisance variable N that
+    co-occurs with C and could independently cause E. The causal direction C→E vs.
+    N→E is indeterminate.
 
     '
-  obstacle: 'The candidate variable C and nuisance variable N are experimentally co-occurring (e.g., both
-    arise from the same upstream event), making it impossible to observe C''s effect in isolation from
-    N''s effect using observational comparison alone.
+  obstacle: 'The candidate variable C and nuisance variable N are experimentally co-occurring
+    (e.g., both arise from the same upstream event), making it impossible to observe
+    C''s effect in isolation from N''s effect using observational comparison alone.
 
     '
-  transformation: '(1) Induce the nuisance variable N in a controlled system where C is absent or variable.
-    (2) Sort or select subpopulations to isolate those with N but without C, and those with both N and
-    C. (3) Compare the effect E across sorted subpopulations: if E differs only between N-only and N+C
-    subpopulations, C is causally responsible for E independent of N.
+  transformation: '(1) Induce the nuisance variable N in a controlled system where
+    C is absent or variable. (2) Sort or select subpopulations to isolate those with
+    N but without C, and those with both N and C. (3) Compare the effect E across
+    sorted subpopulations: if E differs only between N-only and N+C subpopulations,
+    C is causally responsible for E independent of N.
 
     '
-  invariant_exploited: 'Conditional independence: once N is held constant by sorting, any residual variance
-    in E must be attributable to C. The sorting operation effectively conditions on N, breaking the confounding
-    path C←→N→E.
+  invariant_exploited: 'Conditional independence: once N is held constant by sorting,
+    any residual variance in E must be attributable to C. The sorting operation effectively
+    conditions on N, breaking the confounding path C←→N→E.
 
     '
-  cost_paid: 'Requires experimental induction of the nuisance variable (e.g., chemical or genetic perturbation),
-    which may introduce secondary perturbations; sorting reduces usable population size; transient suppression
-    of a secondary pathway (e.g., checkpoint knockdown) may be needed to permit induction, adding a further
-    perturbation layer.
+  cost_paid: 'Requires experimental induction of the nuisance variable (e.g., chemical
+    or genetic perturbation), which may introduce secondary perturbations; sorting
+    reduces usable population size; transient suppression of a secondary pathway (e.g.,
+    checkpoint knockdown) may be needed to permit induction, adding a further perturbation
+    layer.
 
     '
   preconditions:
   - The nuisance variable N can be experimentally induced in a controlled manner
-  - The candidate variable C can be independently varied or sorted within N-induced populations
-  - The effect E is measurable at single-cell or single-event resolution to enable sorting
-  - A sorting or selection mechanism exists to isolate subpopulations differing in C while matched on
-    N
+  - The candidate variable C can be independently varied or sorted within N-induced
+    populations
+  - The effect E is measurable at single-cell or single-event resolution to enable
+    sorting
+  - A sorting or selection mechanism exists to isolate subpopulations differing in
+    C while matched on N
   failure_modes:
-  - If N cannot be experimentally induced without also inducing C, the confound remains unbroken
-  - If sorting is imprecise, residual contamination between subpopulations attenuates the measured effect
-    size
-  - If the system has compensatory feedback that normalizes E in sorted populations, the causal signal
-    is masked
-  - If C acts only in combination with N (interaction effect), single-variable sorting underestimates
-    the combined effect
+  - If N cannot be experimentally induced without also inducing C, the confound remains
+    unbroken
+  - If sorting is imprecise, residual contamination between subpopulations attenuates
+    the measured effect size
+  - If the system has compensatory feedback that normalizes E in sorted populations,
+    the causal signal is masked
+  - If C acts only in combination with N (interaction effect), single-variable sorting
+    underestimates the combined effect
 sources:
 - id: PMC-2743290
   title: A mechanism linking extra centrosomes to chromosomal instability
@@ -181,6 +203,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: cellular_in_vitro
 ---
 
 ## 0. One-Sentence Insight & The Trick

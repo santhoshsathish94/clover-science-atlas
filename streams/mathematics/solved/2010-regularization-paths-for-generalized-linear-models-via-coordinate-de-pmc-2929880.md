@@ -12,144 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 0c2fd45591dfdacb48aa78a7718ddaa89ce5a622243e1d1087938ab8aef36c77
-one_sentence_insight: Cyclical coordinate descent along a warm-started regularization path solves elastic-net-penalized
-  generalized linear models far faster than competing methods by exploiting sparsity and closed-form coordinate
-  updates.
-the_trick: Each coordinate update reduces to a soft-thresholding step on the partial residual followed
-  by proportional shrinkage for the ridge component, giving a closed-form solution per coordinate. Sparsity
-  is exploited by maintaining a covariance-updating scheme so that zero coefficients cost only O(N) operations
-  to skip, and warm-starting each λ from the previous solution makes the full path cheaper than solving
-  a single λ from scratch.
-counterfactual: Without the path strategy and warm starts, each λ value would require a fresh full solve,
-  making the computation of 100 λ values on a 72×3571 dataset take far longer than the under-a-second
-  total achieved by the coordinate descent path. Without sparsity exploitation, dense matrix operations
-  on extremely sparse feature matrices (e.g., 0.05% nonzero) become prohibitively expensive.
+one_sentence_insight: Cyclical coordinate descent along a warm-started regularization
+  path solves elastic-net-penalized generalized linear models far faster than competing
+  methods by exploiting sparsity and closed-form coordinate updates.
+the_trick: Each coordinate update reduces to a soft-thresholding step on the partial
+  residual followed by proportional shrinkage for the ridge component, giving a closed-form
+  solution per coordinate. Sparsity is exploited by maintaining a covariance-updating
+  scheme so that zero coefficients cost only O(N) operations to skip, and warm-starting
+  each λ from the previous solution makes the full path cheaper than solving a single
+  λ from scratch.
+counterfactual: Without the path strategy and warm starts, each λ value would require
+  a fresh full solve, making the computation of 100 λ values on a 72×3571 dataset
+  take far longer than the under-a-second total achieved by the coordinate descent
+  path. Without sparsity exploitation, dense matrix operations on extremely sparse
+  feature matrices (e.g., 0.05% nonzero) become prohibitively expensive.
 enabling_conditions:
-- Predictors are standardized and centered so the intercept equals the response mean for all α and λ
-- The elastic-net penalty decomposes into a soft-thresholding (ℓ1) part and a proportional shrinkage (ℓ2)
-  part, yielding a closed-form coordinate update
-- Many coefficients remain exactly zero at moderate-to-large λ, enabling active-set cycling and O(p) gradient
-  updates
-- For logistic and multinomial models, IRLS reduces each step to a penalized weighted least-squares problem
-  solvable by the same coordinate descent machinery
-- The regularization path is traversed from λmax (all coefficients zero) downward, so warm starts are
-  always close to the next solution
+- Predictors are standardized and centered so the intercept equals the response mean
+  for all α and λ
+- The elastic-net penalty decomposes into a soft-thresholding (ℓ1) part and a proportional
+  shrinkage (ℓ2) part, yielding a closed-form coordinate update
+- Many coefficients remain exactly zero at moderate-to-large λ, enabling active-set
+  cycling and O(p) gradient updates
+- For logistic and multinomial models, IRLS reduces each step to a penalized weighted
+  least-squares problem solvable by the same coordinate descent machinery
+- The regularization path is traversed from λmax (all coefficients zero) downward,
+  so warm starts are always close to the next solution
 problem_structure:
-  objects: A feature matrix X (N×p) with real-valued entries, a response vector y (continuous, binary,
-    or multinomial), a regularization parameter λ, and an elastic-net mixing parameter α ∈ [0,1] controlling
-    the ℓ1/ℓ2 penalty blend.
-  unknown: The coefficient vector β(λ) for each λ along a geometrically spaced regularization path from
-    λmax to λmin, for linear, logistic, or multinomial loss.
-  constraints: Coefficients are penalized by Pα = (1−α)/2 · ‖β‖₂² + α‖β‖₁, enforcing sparsity via ℓ1 and
-    shrinkage via ℓ2. Predictors are standardized to unit variance and zero mean. For multinomial models,
-    class-specific parameters must satisfy an identifiability constraint (mean or median centering per
-    Theorem 1).
-  objective: Minimize the penalized negative log-likelihood (or penalized residual sum of squares for
-    linear regression) over β for each fixed λ, then trace the solution path as λ decreases.
-  regime: High-dimensional regime where p can far exceed N (p ≫ N), typical of genomics and text classification.
-    Feature matrices may be extremely sparse (e.g., 0.05% nonzero entries in bag-of-words data).
-  invariants: The intercept β̂₀ = ȳ is invariant across all α and λ values when predictors are centered.
-    At λmax, all slope coefficients are exactly zero. The KKT conditions characterize the optimal active
-    set at each λ.
+  objects: A feature matrix X (N×p) with real-valued entries, a response vector y
+    (continuous, binary, or multinomial), a regularization parameter λ, and an elastic-net
+    mixing parameter α ∈ [0,1] controlling the ℓ1/ℓ2 penalty blend.
+  unknown: The coefficient vector β(λ) for each λ along a geometrically spaced regularization
+    path from λmax to λmin, for linear, logistic, or multinomial loss.
+  constraints: Coefficients are penalized by Pα = (1−α)/2 · ‖β‖₂² + α‖β‖₁, enforcing
+    sparsity via ℓ1 and shrinkage via ℓ2. Predictors are standardized to unit variance
+    and zero mean. For multinomial models, class-specific parameters must satisfy
+    an identifiability constraint (mean or median centering per Theorem 1).
+  objective: Minimize the penalized negative log-likelihood (or penalized residual
+    sum of squares for linear regression) over β for each fixed λ, then trace the
+    solution path as λ decreases.
+  regime: High-dimensional regime where p can far exceed N (p ≫ N), typical of genomics
+    and text classification. Feature matrices may be extremely sparse (e.g., 0.05%
+    nonzero entries in bag-of-words data).
+  invariants: The intercept β̂₀ = ȳ is invariant across all α and λ values when predictors
+    are centered. At λmax, all slope coefficients are exactly zero. The KKT conditions
+    characterize the optimal active set at each λ.
 failed_attempts:
-- approach: Piecewise-linear path algorithm (LARS) exploiting piecewise-linearity of coefficient profiles
-    for the lasso.
+- approach: Piecewise-linear path algorithm (LARS) exploiting piecewise-linearity
+    of coefficient profiles for the lasso.
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The piecewise-linearity property that LARS exploits only holds when both the loss function
-    and the penalty are quadratic or piecewise linear, so the method cannot be applied to logistic or
-    multinomial regression where the loss is a log-likelihood rather than a squared error.
+  why_it_failed: The piecewise-linearity property that LARS exploits only holds when
+    both the loss function and the penalty are quadratic or piecewise linear, so the
+    method cannot be applied to logistic or multinomial regression where the loss
+    is a log-likelihood rather than a squared error.
   span: s:003
-- approach: Coordinate descent for the lasso without warm-starting along a regularization path.
+- approach: Coordinate descent for the lasso without warm-starting along a regularization
+    path.
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Without warm starts, each λ value requires a fresh solve from scratch, which is dramatically
-    slower; there are documented cases where computing the full path down to a small λ is actually faster
-    than solving for that single λ alone.
+  why_it_failed: Without warm starts, each λ value requires a fresh solve from scratch,
+    which is dramatically slower; there are documented cases where computing the full
+    path down to a small λ is actually faster than solving for that single λ alone.
   span: s:004
-- approach: Dense matrix operations on sparse feature matrices (e.g., bag-of-words document classification).
+- approach: Dense matrix operations on sparse feature matrices (e.g., bag-of-words
+    document classification).
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Dense matrix operations become prohibitively expensive when feature matrices are extremely
-    sparse (e.g., 0.05% nonzero values), making the naive covariance computation wasteful compared to
-    a sparsity-aware updating scheme.
+  why_it_failed: Dense matrix operations become prohibitively expensive when feature
+    matrices are extremely sparse (e.g., 0.05% nonzero values), making the naive covariance
+    computation wasteful compared to a sparsity-aware updating scheme.
   span: s:015
 operator_interface:
   requires:
   - Convex penalty decomposable into ℓ1 and ℓ2 components (or pure ℓ1/ℓ2)
-  - Loss function expressible as or reducible to a penalized weighted least-squares subproblem via IRLS
-    or direct quadratic form
-  - Predictors standardized to zero mean and unit variance (or intercept analytically separable)
-  - Feature matrix accessible in dense or sparse format with O(Np) or O(nnz) inner-product cost
+  - Loss function expressible as or reducible to a penalized weighted least-squares
+    subproblem via IRLS or direct quadratic form
+  - Predictors standardized to zero mean and unit variance (or intercept analytically
+    separable)
+  - Feature matrix accessible in dense or sparse format with O(Np) or O(nnz) inner-product
+    cost
   produces:
-  - Full regularization path of coefficient vectors indexed by geometrically decreasing λ from λ_max to
-    λ_min
-  - Exact sparsity pattern (active set) at each λ value with guaranteed KKT satisfaction at convergence
-  - Per-coordinate closed-form update with O(p) amortized cost per changed coefficient via covariance
-    updating
+  - Full regularization path of coefficient vectors indexed by geometrically decreasing
+    λ from λ_max to λ_min
+  - Exact sparsity pattern (active set) at each λ value with guaranteed KKT satisfaction
+    at convergence
+  - Per-coordinate closed-form update with O(p) amortized cost per changed coefficient
+    via covariance updating
   conflicts_with:
   - Non-convex penalties where coordinate-wise subproblem lacks a closed-form solution
-  - Models where IRLS weights change so frequently that covariance-updating overhead exceeds naive recomputation
-    (N ≪ p with logistic loss)
+  - Models where IRLS weights change so frequently that covariance-updating overhead
+    exceeds naive recomputation (N ≪ p with logistic loss)
   - Saturated logistic/multinomial fits where p ≫ N and λ → 0 causes coefficient divergence
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a coupled convex optimization over p variables into a cyclic sequence of closed-form
-    single-coordinate subproblems, each combining soft-thresholding (sparsity) and proportional shrinkage
-    (smoothness), then chain solutions along a geometrically decreasing regularization parameter via warm
-    starts to trace the full solution path at near-single-solve cost.
+  abstract_form: 'Decompose a coupled convex optimization over p variables into a
+    cyclic sequence of closed-form single-coordinate subproblems, each combining soft-thresholding
+    (sparsity) and proportional shrinkage (smoothness), then chain solutions along
+    a geometrically decreasing regularization parameter via warm starts to trace the
+    full solution path at near-single-solve cost.
 
     '
-  before_state: 'A convex objective coupling all p decision variables through a shared loss function and
-    a composite ℓ1 + ℓ2 penalty, with no closed-form joint minimizer available when the loss is non-quadratic
-    (e.g., log-likelihood).
+  before_state: 'A convex objective coupling all p decision variables through a shared
+    loss function and a composite ℓ1 + ℓ2 penalty, with no closed-form joint minimizer
+    available when the loss is non-quadratic (e.g., log-likelihood).
 
     '
-  obstacle: 'Prior path-following algorithms exploit piecewise-linearity of the solution path, which holds
-    only for quadratic losses; for non-quadratic losses (logistic, multinomial) no exact path algorithm
-    existed, and naive per-λ solves are prohibitively expensive in the p ≫ N regime with sparse features.
+  obstacle: 'Prior path-following algorithms exploit piecewise-linearity of the solution
+    path, which holds only for quadratic losses; for non-quadratic losses (logistic,
+    multinomial) no exact path algorithm existed, and naive per-λ solves are prohibitively
+    expensive in the p ≫ N regime with sparse features.
 
     '
-  transformation: '(1) Cyclic coordinate descent: fix all coordinates except one, reduce the subproblem
-    to a one-dimensional convex minimization with closed-form soft-thresholding + proportional-shrinkage
-    update. (2) Covariance updating: maintain inner products of features with the response and with each
-    other, so each coordinate update costs O(p) rather than O(Np). (3) Warm-started path: start at λ_max
-    (all-zero solution), decrease λ geometrically, and initialize each solve from the previous solution,
-    exploiting the fact that the active set changes slowly. (4) IRLS wrapping: for non-quadratic losses,
-    replace the loss with a working quadratic at each outer iteration, reducing to the same penalized
-    weighted least-squares coordinate descent.
+  transformation: '(1) Cyclic coordinate descent: fix all coordinates except one,
+    reduce the subproblem to a one-dimensional convex minimization with closed-form
+    soft-thresholding + proportional-shrinkage update. (2) Covariance updating: maintain
+    inner products of features with the response and with each other, so each coordinate
+    update costs O(p) rather than O(Np). (3) Warm-started path: start at λ_max (all-zero
+    solution), decrease λ geometrically, and initialize each solve from the previous
+    solution, exploiting the fact that the active set changes slowly. (4) IRLS wrapping:
+    for non-quadratic losses, replace the loss with a working quadratic at each outer
+    iteration, reducing to the same penalized weighted least-squares coordinate descent.
 
     '
-  invariant_exploited: 'Separability of the objective across coordinates given the others fixed, combined
-    with the closed-form proximal operator of the elastic-net penalty (soft-thresholding composed with
-    proportional shrinkage). The KKT conditions guarantee that at convergence, inactive coordinates satisfy
-    the threshold exactly, enabling O(N) skip-cost for zero coefficients.
+  invariant_exploited: 'Separability of the objective across coordinates given the
+    others fixed, combined with the closed-form proximal operator of the elastic-net
+    penalty (soft-thresholding composed with proportional shrinkage). The KKT conditions
+    guarantee that at convergence, inactive coordinates satisfy the threshold exactly,
+    enabling O(N) skip-cost for zero coefficients.
 
     '
-  cost_paid: 'Each full path of K λ values costs roughly K times a single coordinate-descent solve, but
-    warm starts make the active set at consecutive λ values nearly identical, so the amortized cost per
-    λ is far below a cold-start solve. The covariance-updating scheme adds O(Np) one-time cost when a
-    new variable enters the active set. For IRLS-wrapped losses, each outer Newton step adds a full coordinate-descent
-    pass, though warm-starting from nearby solutions keeps the number of outer iterations small.
+  cost_paid: 'Each full path of K λ values costs roughly K times a single coordinate-descent
+    solve, but warm starts make the active set at consecutive λ values nearly identical,
+    so the amortized cost per λ is far below a cold-start solve. The covariance-updating
+    scheme adds O(Np) one-time cost when a new variable enters the active set. For
+    IRLS-wrapped losses, each outer Newton step adds a full coordinate-descent pass,
+    though warm-starting from nearby solutions keeps the number of outer iterations
+    small.
 
     '
   preconditions:
-  - Penalty must be convex and decomposable into a sum of per-coordinate terms admitting a closed-form
-    proximal map
-  - Loss must be reducible to a weighted least-squares subproblem (directly or via IRLS) so that coordinate-wise
-    updates remain closed-form
-  - Predictors must be centerable and scalable so the intercept decouples from the penalized coefficients
-  - For the covariance-updating speedup to dominate, N should be comparable to or larger than p, or the
-    feature matrix must be sufficiently sparse
+  - Penalty must be convex and decomposable into a sum of per-coordinate terms admitting
+    a closed-form proximal map
+  - Loss must be reducible to a weighted least-squares subproblem (directly or via
+    IRLS) so that coordinate-wise updates remain closed-form
+  - Predictors must be centerable and scalable so the intercept decouples from the
+    penalized coefficients
+  - For the covariance-updating speedup to dominate, N should be comparable to or
+    larger than p, or the feature matrix must be sufficiently sparse
   failure_modes:
-  - Non-convex penalties (e.g., SCAD, MCP) break the closed-form coordinate update, requiring iterative
-    inner solvers that destroy the O(p) per-coordinate guarantee
-  - When p ≫ N in logistic regression, λ cannot be driven to zero because the saturated likelihood is
-    undefined (coefficients diverge)
-  - Under extreme class imbalance or near-separation, IRLS weights become degenerate and Newton steps
-    may diverge without step-size damping
-  - Coordinate descent converges slowly when predictors are highly correlated and α is near 0 (pure ridge),
-    because the objective has a long narrow valley that cyclic sweeps traverse inefficiently
+  - Non-convex penalties (e.g., SCAD, MCP) break the closed-form coordinate update,
+    requiring iterative inner solvers that destroy the O(p) per-coordinate guarantee
+  - When p ≫ N in logistic regression, λ cannot be driven to zero because the saturated
+    likelihood is undefined (coefficients diverge)
+  - Under extreme class imbalance or near-separation, IRLS weights become degenerate
+    and Newton steps may diverge without step-size damping
+  - Coordinate descent converges slowly when predictors are highly correlated and
+    α is near 0 (pure ridge), because the objective has a long narrow valley that
+    cyclic sweeps traverse inefficiently
 sources:
 - id: PMC-2929880
   title: Regularization Paths for Generalized Linear Models via Coordinate Descent
@@ -197,6 +216,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

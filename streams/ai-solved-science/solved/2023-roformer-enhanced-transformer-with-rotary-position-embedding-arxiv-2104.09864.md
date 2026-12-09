@@ -12,129 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: dc3eb4b955040438a03821f567afbac4e2a840c8fc0d1ee31f025e4813f82d3a
-one_sentence_insight: Rotating query and key vectors by position-dependent angles makes their dot product
-  depend only on relative distance, eliminating the need for additive position terms.
-the_trick: Split the embedding space into d/2 two-dimensional sub-spaces and apply an independent rotation
-  by angle proportional to each token's absolute position in each sub-space. Because rotation matrices
-  are orthogonal and compose additively in angle, the inner product of two rotated vectors automatically
-  factors into a function of relative position m−n alone, with no additive position vector required.
-counterfactual: Without multiplicative rotation, position must be injected additively into embeddings,
-  which either breaks the algebraic factorization needed for relative-position dependency or makes the
-  method incompatible with linear self-attention kernels. Additive terms cannot be factored out of the
-  kernel decomposition, so efficient attention variants lose positional information entirely.
+one_sentence_insight: Rotating query and key vectors by position-dependent angles
+  makes their dot product depend only on relative distance, eliminating the need for
+  additive position terms.
+the_trick: Split the embedding space into d/2 two-dimensional sub-spaces and apply
+  an independent rotation by angle proportional to each token's absolute position
+  in each sub-space. Because rotation matrices are orthogonal and compose additively
+  in angle, the inner product of two rotated vectors automatically factors into a
+  function of relative position m−n alone, with no additive position vector required.
+counterfactual: Without multiplicative rotation, position must be injected additively
+  into embeddings, which either breaks the algebraic factorization needed for relative-position
+  dependency or makes the method incompatible with linear self-attention kernels.
+  Additive terms cannot be factored out of the kernel decomposition, so efficient
+  attention variants lose positional information entirely.
 enabling_conditions:
 - Embedding dimension d must be even so it decomposes into d/2 two-dimensional sub-spaces.
-- Rotation matrices are orthogonal and norm-preserving, so they commute with non-negative kernel functions
-  used in linear attention.
-- The inner product is bilinear, allowing independent 2D rotations in each sub-space to combine into a
-  single block-diagonal orthogonal matrix.
-- Frequencies θ_i = 10000^{-2(i-1)/d} produce a long-term decay property where distant tokens interact
-  more weakly.
+- Rotation matrices are orthogonal and norm-preserving, so they commute with non-negative
+  kernel functions used in linear attention.
+- The inner product is bilinear, allowing independent 2D rotations in each sub-space
+  to combine into a single block-diagonal orthogonal matrix.
+- Frequencies θ_i = 10000^{-2(i-1)/d} produce a long-term decay property where distant
+  tokens interact more weakly.
 problem_structure:
-  objects: Query and key vectors in R^d produced by affine transforms of token embeddings, together with
-    integer position indices m and n. A rotation matrix R^d_Θ parameterized by a set of frequencies {θ_i}.
-  unknown: The encoding functions f_q(x_m, m) and f_k(x_n, n) that map each token embedding and its position
-    to a vector whose inner product depends on position only through the relative offset m−n.
-  constraints: The inner product ⟨f_q(x_m, m), f_k(x_n, n)⟩ must equal some function g(x_m, x_n, m−n)
-    that does not depend on m and n individually. The encoding must remain compatible with both standard
-    softmax self-attention and linear (kernel-decomposed) self-attention.
-  objective: Identify the functional form of f_q and f_k that satisfies the relative-position constraint
-    while preserving norm and enabling efficient attention computation.
-  regime: Finite-dimensional even-dimensional embedding spaces (d divisible by 2) with arbitrary sequence
-    lengths; the long-term decay property holds under the specific frequency schedule θ_i = 10000^{-2(i-1)/d}.
-  invariants: The relative-position inner product ⟨f_q(x_m, m), f_k(x_n, n)⟩ is invariant under simultaneous
-    translation of both positions by any constant offset. Vector norms are preserved because the rotation
-    matrix is orthogonal.
+  objects: Query and key vectors in R^d produced by affine transforms of token embeddings,
+    together with integer position indices m and n. A rotation matrix R^d_Θ parameterized
+    by a set of frequencies {θ_i}.
+  unknown: The encoding functions f_q(x_m, m) and f_k(x_n, n) that map each token
+    embedding and its position to a vector whose inner product depends on position
+    only through the relative offset m−n.
+  constraints: The inner product ⟨f_q(x_m, m), f_k(x_n, n)⟩ must equal some function
+    g(x_m, x_n, m−n) that does not depend on m and n individually. The encoding must
+    remain compatible with both standard softmax self-attention and linear (kernel-decomposed)
+    self-attention.
+  objective: Identify the functional form of f_q and f_k that satisfies the relative-position
+    constraint while preserving norm and enabling efficient attention computation.
+  regime: Finite-dimensional even-dimensional embedding spaces (d divisible by 2)
+    with arbitrary sequence lengths; the long-term decay property holds under the
+    specific frequency schedule θ_i = 10000^{-2(i-1)/d}.
+  invariants: The relative-position inner product ⟨f_q(x_m, m), f_k(x_n, n)⟩ is invariant
+    under simultaneous translation of both positions by any constant offset. Vector
+    norms are preserved because the rotation matrix is orthogonal.
 failed_attempts:
-- approach: Additive absolute sinusoidal or trainable position embeddings (Vaswani et al. 2017)
+- approach: Additive absolute sinusoidal or trainable position embeddings (Vaswani
+    et al. 2017)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Adding absolute position vectors to token embeddings does not explicitly encode relative-position
-    dependency between tokens; the dot product of two position-augmented vectors still mixes absolute
-    positions m and n rather than isolating m−n.
+  why_it_failed: Adding absolute position vectors to token embeddings does not explicitly
+    encode relative-position dependency between tokens; the dot product of two position-augmented
+    vectors still mixes absolute positions m and n rather than isolating m−n.
   span: s:005
-- approach: Trainable relative position embeddings added to specific cross-terms (Shaw et al. 2018; Dai
-    et al. 2019)
+- approach: Trainable relative position embeddings added to specific cross-terms (Shaw
+    et al. 2018; Dai et al. 2019)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods modify individual terms in the four-term expansion of q_m^T k_n in an ad
-    hoc manner without a principled derivation, and the modifications do not yield a clean theoretical
-    interpretation of why the encoding works or a natural decay mechanism.
+  why_it_failed: These methods modify individual terms in the four-term expansion
+    of q_m^T k_n in an ad hoc manner without a principled derivation, and the modifications
+    do not yield a clean theoretical interpretation of why the encoding works or a
+    natural decay mechanism.
   span: s:014
-- approach: Additive relative position methods applied to linear self-attention (e.g., Performer)
+- approach: Additive relative position methods applied to linear self-attention (e.g.,
+    Performer)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Additive position terms cannot be factored out of the kernel decomposition that linear
-    self-attention requires, making these methods fundamentally incompatible with efficient attention
-    architectures.
+  why_it_failed: Additive position terms cannot be factored out of the kernel decomposition
+    that linear self-attention requires, making these methods fundamentally incompatible
+    with efficient attention architectures.
   span: s:008
 operator_interface:
   requires:
   - Even-dimensional embedding space (d divisible by 2) for d/2 sub-space decomposition
-  - A bilinear inner-product scoring function (dot-product or kernel-based) between query and key vectors
+  - A bilinear inner-product scoring function (dot-product or kernel-based) between
+    query and key vectors
   - Position indices as non-negative integers (or reals extendable to rotation angles)
   produces:
-  - Query and key vectors whose inner product depends on content and relative position offset only, not
-    absolute positions
-  - Norm-preserving (orthogonal) transformation compatible with both softmax and linear self-attention
-    kernels
-  - Natural long-term decay of attention magnitude with increasing relative distance under specified frequency
-    schedule
+  - Query and key vectors whose inner product depends on content and relative position
+    offset only, not absolute positions
+  - Norm-preserving (orthogonal) transformation compatible with both softmax and linear
+    self-attention kernels
+  - Natural long-term decay of attention magnitude with increasing relative distance
+    under specified frequency schedule
   conflicts_with:
   - Tasks requiring explicit absolute position awareness in the attention score
   - Odd-dimensional embedding spaces without padding or truncation
-  - Frequency schedules other than the proven geometric decay form, which may not exhibit long-term decay
+  - Frequency schedules other than the proven geometric decay form, which may not
+    exhibit long-term decay
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'Apply a position-indexed block-diagonal orthogonal rotation to query and key vectors
-    in paired 2D sub-spaces, so that their inner product automatically factors into a function of content
-    and relative offset alone, exploiting the group property of rotations.
+  abstract_form: 'Apply a position-indexed block-diagonal orthogonal rotation to query
+    and key vectors in paired 2D sub-spaces, so that their inner product automatically
+    factors into a function of content and relative offset alone, exploiting the group
+    property of rotations.
 
     '
-  before_state: 'A bilinear scoring system where query and key vectors carry no positional information,
-    or where positional information is injected additively into embeddings before scoring, producing attention
-    scores that entangle absolute positions and cannot cleanly isolate relative-distance dependency.
+  before_state: 'A bilinear scoring system where query and key vectors carry no positional
+    information, or where positional information is injected additively into embeddings
+    before scoring, producing attention scores that entangle absolute positions and
+    cannot cleanly isolate relative-distance dependency.
 
     '
-  obstacle: 'Additive position injection into embeddings cannot be factored out of kernel decompositions
-    required by linear attention, and ad-hoc modifications to individual cross-terms of the score expansion
-    lack a principled derivation guaranteeing that position enters only through relative offset.
+  obstacle: 'Additive position injection into embeddings cannot be factored out of
+    kernel decompositions required by linear attention, and ad-hoc modifications to
+    individual cross-terms of the score expansion lack a principled derivation guaranteeing
+    that position enters only through relative offset.
 
     '
-  transformation: 'Decompose the d-dimensional embedding into d/2 two-dimensional sub-spaces; represent
-    each sub-space pair as a complex number; multiply by a rotation matrix R(angle = position × frequency_i)
-    where frequencies follow a geometric schedule; the resulting block-diagonal orthogonal matrix preserves
-    norms and satisfies R(m)^T R(n) = R(m - n), collapsing absolute-position dependence into relative-offset
+  transformation: 'Decompose the d-dimensional embedding into d/2 two-dimensional
+    sub-spaces; represent each sub-space pair as a complex number; multiply by a rotation
+    matrix R(angle = position × frequency_i) where frequencies follow a geometric
+    schedule; the resulting block-diagonal orthogonal matrix preserves norms and satisfies
+    R(m)^T R(n) = R(m - n), collapsing absolute-position dependence into relative-offset
     dependence in the inner product.
 
     '
-  invariant_exploited: 'Orthogonality of the rotation matrix (R^T R = I) guarantees norm preservation
-    and the group identity R(m)^T R(n) = R(m - n), which is the algebraic mechanism that makes the inner
-    product depend solely on relative distance; additionally, the arithmetic-progression structure of
-    rotation angles is the unique solution (up to radial freedom) to the functional equation requiring
-    relative-position-only dependence.
+  invariant_exploited: 'Orthogonality of the rotation matrix (R^T R = I) guarantees
+    norm preservation and the group identity R(m)^T R(n) = R(m - n), which is the
+    algebraic mechanism that makes the inner product depend solely on relative distance;
+    additionally, the arithmetic-progression structure of rotation angles is the unique
+    solution (up to radial freedom) to the functional equation requiring relative-position-only
+    dependence.
 
     '
-  cost_paid: 'Requires even-dimensional embeddings; introduces a fixed frequency hyperparameter schedule
-    whose specific geometric form is needed to guarantee long-term decay; restricts the attention score
-    to relative-position dependency, which may be too restrictive for tasks needing absolute positional
-    cues; adds a small per-token rotation computation (O(d) multiplications) though this is negligible
-    relative to the O(d^2) attention cost.
+  cost_paid: 'Requires even-dimensional embeddings; introduces a fixed frequency hyperparameter
+    schedule whose specific geometric form is needed to guarantee long-term decay;
+    restricts the attention score to relative-position dependency, which may be too
+    restrictive for tasks needing absolute positional cues; adds a small per-token
+    rotation computation (O(d) multiplications) though this is negligible relative
+    to the O(d^2) attention cost.
 
     '
   preconditions:
   - Embedding dimension d must be even (or padded to even) for the d/2 sub-space decomposition
-  - The scoring function must be a bilinear inner product (dot-product or kernel) between transformed
-    query and key vectors
-  - Position indices must be representable as real-valued rotation angles (integer or continuous positions)
+  - The scoring function must be a bilinear inner product (dot-product or kernel)
+    between transformed query and key vectors
+  - Position indices must be representable as real-valued rotation angles (integer
+    or continuous positions)
   failure_modes:
-  - Odd-dimensional embeddings cannot be decomposed into 2D sub-spaces without ad-hoc padding or truncation
-  - Arbitrary frequency schedules may not exhibit the long-term decay property, leading to uninformative
-    attention at large relative distances
-  - Tasks that genuinely require absolute position information in the attention score (e.g., certain structured
-    prediction tasks) are not served by a purely relative-position encoding
+  - Odd-dimensional embeddings cannot be decomposed into 2D sub-spaces without ad-hoc
+    padding or truncation
+  - Arbitrary frequency schedules may not exhibit the long-term decay property, leading
+    to uninformative attention at large relative distances
+  - Tasks that genuinely require absolute position information in the attention score
+    (e.g., certain structured prediction tasks) are not served by a purely relative-position
+    encoding
 sources:
 - id: ARXIV-2104.09864
   title: 'RoFormer: Enhanced transformer with Rotary Position Embedding'
@@ -182,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

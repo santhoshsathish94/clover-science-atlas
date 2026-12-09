@@ -12,114 +12,127 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: fac336cde5ac913d749f71b81d6a723182899b2a8a0a36b02f95a076cc1791eb
-one_sentence_insight: Random subsets of integers are more-than-sums-than-differences sets with positive
-  probability because boundary "fringe" elements alone can generate the imbalance.
-the_trick: Instead of fixing one particular fringe profile near the endpoints, Zhao lets the fringe vary
-  over all possible profiles, classifies each by a minimal MSTD fringe pair, and sums contributions across
-  all such profiles. This decomposition converts a single weak lower bound into a convergent series whose
-  terms are enumerable, yielding both a tight positive limit and a deterministic algorithm for computing
+one_sentence_insight: Random subsets of integers are more-than-sums-than-differences
+  sets with positive probability because boundary "fringe" elements alone can generate
+  the imbalance.
+the_trick: Instead of fixing one particular fringe profile near the endpoints, Zhao
+  lets the fringe vary over all possible profiles, classifies each by a minimal MSTD
+  fringe pair, and sums contributions across all such profiles. This decomposition
+  converts a single weak lower bound into a convergent series whose terms are enumerable,
+  yielding both a tight positive limit and a deterministic algorithm for computing
   it to arbitrary precision.
-counterfactual: Without varying the fringe, one is locked into a single fixed profile that most MSTD sets
-  do not possess, producing only a lower bound of roughly 2×10⁻⁷ with no mechanism to sum contributions
-  or prove convergence. The total probability never stabilizes because there is no decomposition to aggregate.
+counterfactual: Without varying the fringe, one is locked into a single fixed profile
+  that most MSTD sets do not possess, producing only a lower bound of roughly 2×10⁻⁷
+  with no mechanism to sum contributions or prove convergence. The total probability
+  never stabilizes because there is no decomposition to aggregate.
 enabling_conditions:
-- Addition is commutative while subtraction is not, creating an asymmetry that fringe elements near 0
-  and n can exploit to generate more sums than differences.
-- Minimal MSTD fringe pairs form a finite, enumerable set under a natural partial order, making the summation
-  over all profiles computationally tractable.
-- Middle elements are nearly irrelevant for generating sums once the fringe inequality holds, so their
-  contribution factorizes and approaches a simple probabilistic weight.
+- Addition is commutative while subtraction is not, creating an asymmetry that fringe
+  elements near 0 and n can exploit to generate more sums than differences.
+- Minimal MSTD fringe pairs form a finite, enumerable set under a natural partial
+  order, making the summation over all profiles computationally tractable.
+- Middle elements are nearly irrelevant for generating sums once the fringe inequality
+  holds, so their contribution factorizes and approaches a simple probabilistic weight.
 problem_structure:
-  objects: Finite subsets S of {0,1,…,n}, their sumset S+S and difference set S−S, and boundary "fringe"
-    pairs (A,B;k) capturing elements near 0 and n.
-  unknown: The limiting probability ρ that a uniform random subset of {0,1,…,n} is MSTD (|S+S| > |S−S|)
-    as n → ∞, and whether this limit exists.
-  constraints: Each subset must satisfy 0 ∈ S and n ∈ S (or equivalently the fringe must contain 0). The
-    fringe pair inequality |(A+A)∩[0,k]| + |(B+B)∩[0,k]| > 2|(A+B)∩[0,k]| must hold strictly. Middle sums
-    must be fully covered by S+S for the rich-MSTD decomposition to apply.
-  objective: Prove that ρ_n converges to a positive limit ρ > 0 as n → ∞, and compute ρ to arbitrary precision
-    via a deterministic algorithm.
-  regime: Asymptotic regime n → ∞ with uniform random subsets of {0,1,…,n}; fringe width k is fixed or
-    grows slowly relative to n.
-  invariants: The minimal MSTD fringe pair classification is invariant under n; the partial order on fringe
-    pairs and the set of minimal pairs are finite and independent of n. The fringe inequality is a purely
-    local condition on boundary elements.
+  objects: Finite subsets S of {0,1,…,n}, their sumset S+S and difference set S−S,
+    and boundary "fringe" pairs (A,B;k) capturing elements near 0 and n.
+  unknown: The limiting probability ρ that a uniform random subset of {0,1,…,n} is
+    MSTD (|S+S| > |S−S|) as n → ∞, and whether this limit exists.
+  constraints: Each subset must satisfy 0 ∈ S and n ∈ S (or equivalently the fringe
+    must contain 0). The fringe pair inequality |(A+A)∩[0,k]| + |(B+B)∩[0,k]| > 2|(A+B)∩[0,k]|
+    must hold strictly. Middle sums must be fully covered by S+S for the rich-MSTD
+    decomposition to apply.
+  objective: Prove that ρ_n converges to a positive limit ρ > 0 as n → ∞, and compute
+    ρ to arbitrary precision via a deterministic algorithm.
+  regime: Asymptotic regime n → ∞ with uniform random subsets of {0,1,…,n}; fringe
+    width k is fixed or grows slowly relative to n.
+  invariants: The minimal MSTD fringe pair classification is invariant under n; the
+    partial order on fringe pairs and the set of minimal pairs are finite and independent
+    of n. The fringe inequality is a purely local condition on boundary elements.
 failed_attempts:
 - approach: Martin and O'Bryant's fixed-fringe-profile method
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Fixing a single fringe profile near 0 and n produced a valid but extremely weak lower
-    bound of 2×10⁻⁷ because most MSTD sets do not have that particular profile, and the approach offered
-    no decomposition to sum over all profiles, making convergence unprovable.
+  why_it_failed: Fixing a single fringe profile near 0 and n produced a valid but
+    extremely weak lower bound of 2×10⁻⁷ because most MSTD sets do not have that particular
+    profile, and the approach offered no decomposition to sum over all profiles, making
+    convergence unprovable.
   span: s:021
 operator_interface:
   requires:
-  - A finite set whose global property is determined by local boundary behavior plus a bulk region that
-    can be shown to satisfy the property with high probability
-  - '{''A notion of minimal witness (here'': ''minimal MSTD fringe pair) that is finite and enumerable
-    under a partial order''}'
-  - A decomposition of the global property into boundary-local and bulk-local sub-properties that can
-    be summed independently
+  - A finite set whose global property is determined by local boundary behavior plus
+    a bulk region that can be shown to satisfy the property with high probability
+  - '{''A notion of minimal witness (here'': ''minimal MSTD fringe pair) that is finite
+    and enumerable under a partial order''}'
+  - A decomposition of the global property into boundary-local and bulk-local sub-properties
+    that can be summed independently
   produces:
-  - A convergent series decomposition of the global probability as a sum over finitely many minimal boundary
-    witnesses, each contributing a computable proportion
-  - A deterministic algorithm for computing the limiting probability to arbitrary precision (given sufficient
-    computation)
-  - A structural characterization showing the bulk region is nearly unrestricted (inclusion probability
-    approaching a constant)
+  - A convergent series decomposition of the global probability as a sum over finitely
+    many minimal boundary witnesses, each contributing a computable proportion
+  - A deterministic algorithm for computing the limiting probability to arbitrary
+    precision (given sufficient computation)
+  - A structural characterization showing the bulk region is nearly unrestricted (inclusion
+    probability approaching a constant)
   conflicts_with:
-  - When the number of minimal boundary witnesses is infinite or not efficiently enumerable, the decomposition
-    does not terminate
-  - When the bulk region is not asymptotically free (i.e., middle elements strongly constrain the global
-    property), the coverage argument fails
+  - When the number of minimal boundary witnesses is infinite or not efficiently enumerable,
+    the decomposition does not terminate
+  - When the bulk region is not asymptotically free (i.e., middle elements strongly
+    constrain the global property), the coverage argument fails
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a global counting problem over a large structured object into a sum over finitely
-    many minimal boundary configurations, each contributing an independently computable proportion, while
-    showing the bulk region is asymptotically unconstrained.
+  abstract_form: 'Decompose a global counting problem over a large structured object
+    into a sum over finitely many minimal boundary configurations, each contributing
+    an independently computable proportion, while showing the bulk region is asymptotically
+    unconstrained.
 
     '
-  before_state: 'A global property of a large finite object (e.g., a random subset of a linearly ordered
-    set) whose probability of holding is unknown and whose prior lower bound was obtained by fixing a
-    single boundary configuration, yielding a suboptimal and non-convergent estimate.
+  before_state: 'A global property of a large finite object (e.g., a random subset
+    of a linearly ordered set) whose probability of holding is unknown and whose prior
+    lower bound was obtained by fixing a single boundary configuration, yielding a
+    suboptimal and non-convergent estimate.
 
     '
-  obstacle: 'Fixing a single boundary configuration to prove a lower bound is too restrictive: most objects
-    satisfying the global property do not have that particular boundary, so the bound is weak and cannot
-    be summed to establish convergence of the global probability.
+  obstacle: 'Fixing a single boundary configuration to prove a lower bound is too
+    restrictive: most objects satisfying the global property do not have that particular
+    boundary, so the bound is weak and cannot be summed to establish convergence of
+    the global probability.
 
     '
-  transformation: '(1) Define a local boundary inequality that certifies the global property when combined
-    with bulk coverage. (2) Impose a partial order on boundary configurations and enumerate all minimal
-    witnesses satisfying the inequality. (3) Decompose the probability space by minimal boundary witness.
-    (4) Show that for each witness, the bulk region satisfies the coverage condition with probability
-    approaching a constant. (5) Sum contributions over all minimal witnesses to obtain a convergent series
-    for the global probability.
+  transformation: '(1) Define a local boundary inequality that certifies the global
+    property when combined with bulk coverage. (2) Impose a partial order on boundary
+    configurations and enumerate all minimal witnesses satisfying the inequality.
+    (3) Decompose the probability space by minimal boundary witness. (4) Show that
+    for each witness, the bulk region satisfies the coverage condition with probability
+    approaching a constant. (5) Sum contributions over all minimal witnesses to obtain
+    a convergent series for the global probability.
 
     '
-  invariant_exploited: 'The global property decomposes additively across disjoint regions (boundary vs.
-    bulk): boundary contributions to the property inequality are independent of bulk contributions, and
-    the bulk coverage condition becomes asymptotically unconstrained as the object size grows, so each
-    boundary witness contributes a stable proportion.
+  invariant_exploited: 'The global property decomposes additively across disjoint
+    regions (boundary vs. bulk): boundary contributions to the property inequality
+    are independent of bulk contributions, and the bulk coverage condition becomes
+    asymptotically unconstrained as the object size grows, so each boundary witness
+    contributes a stable proportion.
 
     '
-  cost_paid: 'Exponential enumeration of minimal boundary witnesses (finite but large); computational
-    cost of evaluating each witness''s contribution to arbitrary precision; non-constructive guarantee
-    (proves existence of a positive density but does not exhibit explicit dense families).
+  cost_paid: 'Exponential enumeration of minimal boundary witnesses (finite but large);
+    computational cost of evaluating each witness''s contribution to arbitrary precision;
+    non-constructive guarantee (proves existence of a positive density but does not
+    exhibit explicit dense families).
 
     '
   preconditions:
-  - The global property must be certifiable by a local boundary inequality plus a bulk coverage condition
-  - The set of minimal boundary witnesses under the natural partial order must be finite and enumerable
-  - The bulk region must become asymptotically free (its contribution to the property probability approaches
-    a constant independent of boundary choice)
+  - The global property must be certifiable by a local boundary inequality plus a
+    bulk coverage condition
+  - The set of minimal boundary witnesses under the natural partial order must be
+    finite and enumerable
+  - The bulk region must become asymptotically free (its contribution to the property
+    probability approaches a constant independent of boundary choice)
   failure_modes:
-  - If the minimal boundary witnesses are infinite or not efficiently enumerable, the decomposition does
-    not yield a computable series
-  - If the bulk region is strongly constrained (not asymptotically free), the coverage argument fails
-    and the decomposition does not simplify
-  - If the boundary inequality is too weak or too strong, the decomposition either misses most witnesses
-    or includes too few, yielding a vacuous or incorrect bound
+  - If the minimal boundary witnesses are infinite or not efficiently enumerable,
+    the decomposition does not yield a computable series
+  - If the bulk region is strongly constrained (not asymptotically free), the coverage
+    argument fails and the decomposition does not simplify
+  - If the boundary inequality is too weak or too strong, the decomposition either
+    misses most witnesses or includes too few, yielding a vacuous or incorrect bound
 sources:
 - id: ARXIV-0911.2292
   title: Sets Characterized by Missing Sums and Differences
@@ -166,6 +179,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

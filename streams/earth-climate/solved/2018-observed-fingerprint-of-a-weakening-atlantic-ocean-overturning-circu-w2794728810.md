@@ -12,134 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: 9adffce951de33e87d1dc97e3590385eb557bdc35d3933d988eaf1f90a0fb5cd
-one_sentence_insight: A distinct sea-surface temperature fingerprint—subpolar cooling paired with Gulf
-  Stream warming—reveals that the Atlantic overturning circulation weakened by roughly 15 percent since
-  the mid-twentieth century.
-the_trick: The authors isolate a spatially resolved SST fingerprint by normalizing regional trends against
-  the global mean warming signal, which exposes a cooling anomaly in the subpolar gyre and a warming anomaly
-  near the Gulf Stream. They then restrict the analysis to the November–May season, avoiding summer months
-  when a shallow mixed layer caps and hides the cold patch, and calibrate the fingerprint against high-resolution
-  model simulations to reconstruct historical AMOC strength.
-counterfactual: Without the spatial normalization and seasonal filtering, the AMOC-driven cooling signal
-  would remain buried inside global mean warming trends and summer mixed-layer noise, making the 3 ± 1
-  Sv decline undetectable.
+one_sentence_insight: A distinct sea-surface temperature fingerprint—subpolar cooling
+  paired with Gulf Stream warming—reveals that the Atlantic overturning circulation
+  weakened by roughly 15 percent since the mid-twentieth century.
+the_trick: The authors isolate a spatially resolved SST fingerprint by normalizing
+  regional trends against the global mean warming signal, which exposes a cooling
+  anomaly in the subpolar gyre and a warming anomaly near the Gulf Stream. They then
+  restrict the analysis to the November–May season, avoiding summer months when a
+  shallow mixed layer caps and hides the cold patch, and calibrate the fingerprint
+  against high-resolution model simulations to reconstruct historical AMOC strength.
+counterfactual: Without the spatial normalization and seasonal filtering, the AMOC-driven
+  cooling signal would remain buried inside global mean warming trends and summer
+  mixed-layer noise, making the 3 ± 1 Sv decline undetectable.
 enabling_conditions:
-- High-resolution climate model (GFDL CM2.6, 0.1° ocean grid) that reproduces the subpolar cooling / Gulf
-  Stream warming dipole under AMOC slowdown.
-- Availability of long-baseline global SST datasets (HadISST, ERSSTv5, COBE) spanning 1870–2016 for robust
-  trend estimation.
-- Seasonal stratification of the subpolar North Atlantic that exposes the cold anomaly during November–May
-  but masks it in summer.
-- A near-zero regression intercept (0.1 Sv) confirming that AMOC is the dominant driver of the subpolar
-  SST anomaly on multidecadal timescales.
+- High-resolution climate model (GFDL CM2.6, 0.1° ocean grid) that reproduces the
+  subpolar cooling / Gulf Stream warming dipole under AMOC slowdown.
+- Availability of long-baseline global SST datasets (HadISST, ERSSTv5, COBE) spanning
+  1870–2016 for robust trend estimation.
+- Seasonal stratification of the subpolar North Atlantic that exposes the cold anomaly
+  during November–May but masks it in summer.
+- A near-zero regression intercept (0.1 Sv) confirming that AMOC is the dominant driver
+  of the subpolar SST anomaly on multidecadal timescales.
 problem_structure:
-  objects: Sea-surface temperature fields (spatial grids over the North Atlantic), linear trend coefficients
-    per grid cell, global mean SST trend as a normalizing scalar, and a seasonally filtered subset of
-    monthly SST data (November–May).
-  unknown: The time-evolving strength of the Atlantic Meridional Overturning Circulation in Sverdrups,
-    reconstructed indirectly from surface temperature anomalies over 1870–2016.
-  constraints: No direct long-term current measurements exist; the signal must be extracted from noisy
-    SST proxies. The subpolar cold anomaly is seasonally masked by a shallow summer mixed layer. Global
-    mean warming acts as a confounding additive trend that must be removed by normalization.
-  objective: Identify a robust, calibrated linear relationship between a normalized subpolar SST anomaly
-    index and AMOC transport strength, then apply it to reconstruct historical AMOC variability.
-  regime: Multidecadal to centennial timescales (1870–2016) in the North Atlantic basin, using annual-to-seasonal
-    resolution from historical observational records and CMIP5-class model ensembles.
-  invariants: The spatial dipole pattern (subpolar cooling, Gulf Stream warming) persists as a robust
-    fingerprint of AMOC variability across multiple independent SST datasets and model realizations. The
-    regression slope (3.8 Sv K⁻¹) and near-zero intercept remain stable across the calibration ensemble.
+  objects: Sea-surface temperature fields (spatial grids over the North Atlantic),
+    linear trend coefficients per grid cell, global mean SST trend as a normalizing
+    scalar, and a seasonally filtered subset of monthly SST data (November–May).
+  unknown: The time-evolving strength of the Atlantic Meridional Overturning Circulation
+    in Sverdrups, reconstructed indirectly from surface temperature anomalies over
+    1870–2016.
+  constraints: No direct long-term current measurements exist; the signal must be
+    extracted from noisy SST proxies. The subpolar cold anomaly is seasonally masked
+    by a shallow summer mixed layer. Global mean warming acts as a confounding additive
+    trend that must be removed by normalization.
+  objective: Identify a robust, calibrated linear relationship between a normalized
+    subpolar SST anomaly index and AMOC transport strength, then apply it to reconstruct
+    historical AMOC variability.
+  regime: Multidecadal to centennial timescales (1870–2016) in the North Atlantic
+    basin, using annual-to-seasonal resolution from historical observational records
+    and CMIP5-class model ensembles.
+  invariants: The spatial dipole pattern (subpolar cooling, Gulf Stream warming) persists
+    as a robust fingerprint of AMOC variability across multiple independent SST datasets
+    and model realizations. The regression slope (3.8 Sv K⁻¹) and near-zero intercept
+    remain stable across the calibration ensemble.
 failed_attempts:
 - approach: Atlantic Multidecadal Oscillation (AMO) index as a proxy for AMOC variability
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The AMO index conflated subpolar SST variability with tropical SST variability, which
-    degraded the signal-to-noise ratio and made it impossible to isolate AMOC-specific changes from other
-    ocean-driven temperature fluctuations.
+  why_it_failed: The AMO index conflated subpolar SST variability with tropical SST
+    variability, which degraded the signal-to-noise ratio and made it impossible to
+    isolate AMOC-specific changes from other ocean-driven temperature fluctuations.
   span: s:008
 - approach: Annual-mean SST trends without seasonal filtering
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The subpolar cold patch is capped by a warm surface layer during summer months due to
-    a shallow mixed layer, so annual averaging dilutes or entirely masks the winter/spring cooling signal
-    that carries the AMOC fingerprint.
+  why_it_failed: The subpolar cold patch is capped by a warm surface layer during
+    summer months due to a shallow mixed layer, so annual averaging dilutes or entirely
+    masks the winter/spring cooling signal that carries the AMOC fingerprint.
   span: s:004
 - approach: Raw (unnormalized) regional SST trends as AMOC indicators
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without dividing by the global mean SST trend, regional warming signals are dominated
-    by the global warming background, making it impossible to distinguish the AMOC-driven subpolar cooling
-    anomaly from the uniform warming trend.
+  why_it_failed: Without dividing by the global mean SST trend, regional warming signals
+    are dominated by the global warming background, making it impossible to distinguish
+    the AMOC-driven subpolar cooling anomaly from the uniform warming trend.
   span: s:003
 operator_interface:
   requires:
-  - A spatially distributed observable with a known confounding global-mean trend to normalize against
-  - A high-resolution simulation ensemble that reproduces the target dynamical signal and provides a calibration
-    slope
-  - A seasonal or temporal window where the target signal is unmasked by confounding surface effects
+  - A spatially distributed observable with a known confounding global-mean trend
+    to normalize against
+  - A high-resolution simulation ensemble that reproduces the target dynamical signal
+    and provides a calibration slope
+  - A seasonal or temporal window where the target signal is unmasked by confounding
+    surface effects
   produces:
-  - A calibrated scalar time-series of the target dynamical variable, reconstructed from the normalized
-    spatial anomaly index
-  - A spatial fingerprint (dipole anomaly pattern) that serves as a diagnostic signature of the target
-    variable
+  - A calibrated scalar time-series of the target dynamical variable, reconstructed
+    from the normalized spatial anomaly index
+  - A spatial fingerprint (dipole anomaly pattern) that serves as a diagnostic signature
+    of the target variable
   conflicts_with:
-  - When the confounding global-mean trend is zero or near-zero, normalization amplifies noise
-  - When the target dynamical variable is not the dominant driver of the regional anomaly in the calibration
-    model, the linear regression slope is biased
-  - When the seasonal masking window is ambiguous or shifts, the filtered signal loses coherence
+  - When the confounding global-mean trend is zero or near-zero, normalization amplifies
+    noise
+  - When the target dynamical variable is not the dominant driver of the regional
+    anomaly in the calibration model, the linear regression slope is biased
+  - When the seasonal masking window is ambiguous or shifts, the filtered signal loses
+    coherence
 operator_card:
   operator_class: partialling_out
-  abstract_form: 'Residualize a spatially distributed observable against a global-mean confound to isolate
-    a regional anomaly, restrict to a temporal window where the anomaly is unmasked, then calibrate the
-    anomaly index to a target latent variable via a linear regression slope derived from a high-resolution
-    simulation ensemble.
+  abstract_form: 'Residualize a spatially distributed observable against a global-mean
+    confound to isolate a regional anomaly, restrict to a temporal window where the
+    anomaly is unmasked, then calibrate the anomaly index to a target latent variable
+    via a linear regression slope derived from a high-resolution simulation ensemble.
 
     '
-  before_state: 'A spatially distributed observable (e.g., temperature field) contaminated by a uniform
-    global trend and a seasonal surface layer that masks a localized sub-region anomaly; the target latent
-    dynamical variable is unobserved and lacks direct measurements.
+  before_state: 'A spatially distributed observable (e.g., temperature field) contaminated
+    by a uniform global trend and a seasonal surface layer that masks a localized
+    sub-region anomaly; the target latent dynamical variable is unobserved and lacks
+    direct measurements.
 
     '
-  obstacle: 'The target signal is (1) collinear with a global-mean confounding trend and (2) seasonally
-    masked by a shallow surface layer, so the raw observable has a degraded signal-to-noise ratio for
-    the latent variable; prior indices conflated the target anomaly with unrelated regional variability,
-    further reducing discriminability.
+  obstacle: 'The target signal is (1) collinear with a global-mean confounding trend
+    and (2) seasonally masked by a shallow surface layer, so the raw observable has
+    a degraded signal-to-noise ratio for the latent variable; prior indices conflated
+    the target anomaly with unrelated regional variability, further reducing discriminability.
 
     '
-  transformation: 'Step 1 — Normalize the observable by the global-mean trend to residualize out the confound
-    (partialling out the global component). Step 2 — Restrict to a temporal window (Nov–May) where the
-    masking layer is absent, unmasking the sub-regional anomaly. Step 3 — Construct a spatial anomaly
-    index from the residualized, windowed observable. Step 4 — Calibrate the index to the latent variable
-    via a linear regression slope obtained from a high-resolution simulation ensemble.
+  transformation: 'Step 1 — Normalize the observable by the global-mean trend to residualize
+    out the confound (partialling out the global component). Step 2 — Restrict to
+    a temporal window (Nov–May) where the masking layer is absent, unmasking the sub-regional
+    anomaly. Step 3 — Construct a spatial anomaly index from the residualized, windowed
+    observable. Step 4 — Calibrate the index to the latent variable via a linear regression
+    slope obtained from a high-resolution simulation ensemble.
 
     '
-  invariant_exploited: 'The target dynamical signal produces a spatially dipolar anomaly pattern (cooling
-    in one sub-region, warming in another) that is orthogonal to the uniform global-mean warming mode;
-    the seasonal masking is a known, removable nuisance with a fixed temporal window.
+  invariant_exploited: 'The target dynamical signal produces a spatially dipolar anomaly
+    pattern (cooling in one sub-region, warming in another) that is orthogonal to
+    the uniform global-mean warming mode; the seasonal masking is a known, removable
+    nuisance with a fixed temporal window.
 
     '
-  cost_paid: 'Variance inflation from residualization against the global mean (analogous to 1/sin²(θ)
-    Frisch–Waugh–Lovell inflation when the target signal is not perfectly orthogonal to the confound);
-    reliance on a single calibration model whose fidelity to reality is unverified for all spatial features;
-    loss of ~35% of temporal data by seasonal filtering.
+  cost_paid: 'Variance inflation from residualization against the global mean (analogous
+    to 1/sin²(θ) Frisch–Waugh–Lovell inflation when the target signal is not perfectly
+    orthogonal to the confound); reliance on a single calibration model whose fidelity
+    to reality is unverified for all spatial features; loss of ~35% of temporal data
+    by seasonal filtering.
 
     '
   preconditions:
-  - The target latent variable must produce a spatially distinct anomaly pattern that is separable from
-    the global-mean confound in the observable
-  - A high-resolution simulation ensemble must exist that reproduces the anomaly pattern and provides
-    a stable calibration slope
-  - The seasonal masking mechanism must be well-characterized with a fixed, identifiable temporal window
-  - The target variable must be the dominant driver of the regional anomaly on the timescale of interest
-    (otherwise the linear calibration is confounded)
+  - The target latent variable must produce a spatially distinct anomaly pattern that
+    is separable from the global-mean confound in the observable
+  - A high-resolution simulation ensemble must exist that reproduces the anomaly pattern
+    and provides a stable calibration slope
+  - The seasonal masking mechanism must be well-characterized with a fixed, identifiable
+    temporal window
+  - The target variable must be the dominant driver of the regional anomaly on the
+    timescale of interest (otherwise the linear calibration is confounded)
   failure_modes:
-  - If the calibration model does not reproduce all observed spatial features (e.g., missing a warming
-    branch in a different basin), the linear slope is biased for those features
-  - If the global-mean normalization removes genuine target signal (when the target contributes significantly
-    to the global mean), the residualized anomaly underestimates the true change
-  - If the seasonal masking window shifts due to climate change itself, the fixed Nov–May window becomes
-    misaligned and the signal degrades
-  - If a secondary driver (e.g., atmospheric oscillation) becomes dominant over the target variable on
-    decadal timescales, the anomaly index conflates the two and the linear calibration breaks down
+  - If the calibration model does not reproduce all observed spatial features (e.g.,
+    missing a warming branch in a different basin), the linear slope is biased for
+    those features
+  - If the global-mean normalization removes genuine target signal (when the target
+    contributes significantly to the global mean), the residualized anomaly underestimates
+    the true change
+  - If the seasonal masking window shifts due to climate change itself, the fixed
+    Nov–May window becomes misaligned and the signal degrades
+  - If a secondary driver (e.g., atmospheric oscillation) becomes dominant over the
+    target variable on decadal timescales, the anomaly index conflates the two and
+    the linear calibration breaks down
 sources:
 - id: W2794728810
   title: Observed fingerprint of a weakening Atlantic Ocean overturning circulation
@@ -185,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

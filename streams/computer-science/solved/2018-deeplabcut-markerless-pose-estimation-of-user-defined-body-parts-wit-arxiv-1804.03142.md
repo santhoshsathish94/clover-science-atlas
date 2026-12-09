@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1804.03142
 kind: solved_problem
-title: 'DeepLabCut: markerless pose estimation of user-defined body parts with deep learning'
+title: 'DeepLabCut: markerless pose estimation of user-defined body parts with deep
+  learning'
 year: 2018
 streams:
 - computer-science
@@ -12,134 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7484a2eccf996c267b350c287d2b0c6a962aaba9bb988eb22baece6f4908e632
-one_sentence_insight: Transfer learning from ImageNet-pretrained deep residual networks lets researchers
-  label only ~200 frames of their own animal and achieve human-level pose-estimation accuracy without
-  physical markers.
-the_trick: DeepLabCut isolates the deep ResNet feature backbone from DeeperCut and attaches a lightweight
-  per-body-part readout layer, then fine-tunes the entire stack end-to-end from ImageNet-pretrained weights
-  using only a few hundred labeled frames. Because the backbone already encodes rich general-purpose visual
-  features, the network needs minimal task-specific data to learn where each body part appears, sidestepping
+one_sentence_insight: Transfer learning from ImageNet-pretrained deep residual networks
+  lets researchers label only ~200 frames of their own animal and achieve human-level
+  pose-estimation accuracy without physical markers.
+the_trick: DeepLabCut isolates the deep ResNet feature backbone from DeeperCut and
+  attaches a lightweight per-body-part readout layer, then fine-tunes the entire stack
+  end-to-end from ImageNet-pretrained weights using only a few hundred labeled frames.
+  Because the backbone already encodes rich general-purpose visual features, the network
+  needs minimal task-specific data to learn where each body part appears, sidestepping
   the need for hand-crafted skeleton models or thousands of annotations.
-counterfactual: Without transfer learning, each new experimental setup would demand thousands of labeled
-  images and a bespoke appearance model and graph topology, making markerless tracking impractical across
-  the enormous diversity of species and behaviors in the laboratory.
+counterfactual: Without transfer learning, each new experimental setup would demand
+  thousands of labeled images and a bespoke appearance model and graph topology, making
+  markerless tracking impractical across the enormous diversity of species and behaviors
+  in the laboratory.
 enabling_conditions:
-- Availability of large-scale ImageNet-pretrained ResNet weights encoding general-purpose visual features
-- Per-body-part readout layers appended to a shared backbone so each part gets its own score-map prediction
-  head
-- End-to-end fine-tuning of both backbone and readout layers jointly, not just the readout heads
-- Score-map peak amplitude serving as a built-in confidence measure to flag occlusions and ambiguous frames
-- Iterative fine-tuning loop allowing users to selectively label low-confidence frames and retrain
+- Availability of large-scale ImageNet-pretrained ResNet weights encoding general-purpose
+  visual features
+- Per-body-part readout layers appended to a shared backbone so each part gets its
+  own score-map prediction head
+- End-to-end fine-tuning of both backbone and readout layers jointly, not just the
+  readout heads
+- Score-map peak amplitude serving as a built-in confidence measure to flag occlusions
+  and ambiguous frames
+- Iterative fine-tuning loop allowing users to selectively label low-confidence frames
+  and retrain
 problem_structure:
-  objects: Video frames (2D pixel arrays) of freely moving animals, each frame containing one or more
-    articulated bodies with an unknown number of user-defined body parts.
-  unknown: A mapping from each video frame to a set of (x, y) pixel coordinates for every user-defined
-    body part, plus a per-frame confidence score.
-  constraints: Only a few hundred labeled frames available for training; visual conditions vary (illumination,
-    shadows, occlusions, lens distortion); no temporal model or computational body model assumed; the
-    number and identity of tracked parts is user-defined and varies across species and experiments.
-  objective: Minimize the pixel-level error between predicted and human-annotated body-part locations
-    on held-out test frames, reaching the level of inter-human labeling variability.
-  regime: Few-label regime (100–1000 labeled frames) with high-dimensional visual input; the pretrained
-    backbone shifts the effective sample complexity from thousands down to hundreds.
-  invariants: The pretrained ResNet backbone encodes transferable low- and mid-level visual features (edges,
-    textures, object parts) that remain useful across species and experimental setups; the score-map peak
-    amplitude is invariantly tied to prediction confidence regardless of body part identity.
+  objects: Video frames (2D pixel arrays) of freely moving animals, each frame containing
+    one or more articulated bodies with an unknown number of user-defined body parts.
+  unknown: A mapping from each video frame to a set of (x, y) pixel coordinates for
+    every user-defined body part, plus a per-frame confidence score.
+  constraints: Only a few hundred labeled frames available for training; visual conditions
+    vary (illumination, shadows, occlusions, lens distortion); no temporal model or
+    computational body model assumed; the number and identity of tracked parts is
+    user-defined and varies across species and experiments.
+  objective: Minimize the pixel-level error between predicted and human-annotated
+    body-part locations on held-out test frames, reaching the level of inter-human
+    labeling variability.
+  regime: Few-label regime (100–1000 labeled frames) with high-dimensional visual
+    input; the pretrained backbone shifts the effective sample complexity from thousands
+    down to hundreds.
+  invariants: The pretrained ResNet backbone encodes transferable low- and mid-level
+    visual features (edges, textures, object parts) that remain useful across species
+    and experimental setups; the score-map peak amplitude is invariantly tied to prediction
+    confidence regardless of body part identity.
 failed_attempts:
 - approach: Reflective-marker tracking systems
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Reflective markers are physically intrusive, expensive, and force researchers to decide
-    which body parts to track before recording begins, permanently excluding unmarked body parts from
-    analysis and undermining the low-invasiveness advantage of video.
+  why_it_failed: Reflective markers are physically intrusive, expensive, and force
+    researchers to decide which body parts to track before recording begins, permanently
+    excluding unmarked body parts from analysis and undermining the low-invasiveness
+    advantage of video.
   span: s:005
 - approach: Skeleton and active-contour model fitting
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods demand sophisticated, hand-designed body models and graph topologies that
-    are extremely difficult to develop and fit to novel data, severely limiting flexibility across the
-    enormous diversity of species and behaviors encountered in laboratory experiments.
+  why_it_failed: These methods demand sophisticated, hand-designed body models and
+    graph topologies that are extremely difficult to develop and fit to novel data,
+    severely limiting flexibility across the enormous diversity of species and behaviors
+    encountered in laboratory experiments.
   span: s:005
 - approach: Standard image-feature regressors with thresholding heuristics
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Regressors based on standard image features and thresholding heuristics fail in dynamic
-    visual environments with varying backgrounds or when tracking highly articulated objects like a mouse
-    hand, where appearance changes discontinuously with pose.
+  why_it_failed: Regressors based on standard image features and thresholding heuristics
+    fail in dynamic visual environments with varying backgrounds or when tracking
+    highly articulated objects like a mouse hand, where appearance changes discontinuously
+    with pose.
   span: s:034
 - approach: Full DeeperCut architecture trained from scratch
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: While state-of-the-art on multi-human benchmarks, full DeeperCut required thousands of
-    labeled images to train its entire architecture end-to-end, making it inaccessible for typical laboratory
-    experiments where only a few hundred frames can be annotated.
+  why_it_failed: While state-of-the-art on multi-human benchmarks, full DeeperCut
+    required thousands of labeled images to train its entire architecture end-to-end,
+    making it inaccessible for typical laboratory experiments where only a few hundred
+    frames can be annotated.
   span: s:008
 operator_interface:
   requires:
-  - A pretrained deep feature backbone (e.g., ResNet) whose learned filters generalize across visual domains
+  - A pretrained deep feature backbone (e.g., ResNet) whose learned filters generalize
+    across visual domains
   - A small labeled training set (O(100) frames) with per-target pixel annotations
-  - Fixed-resolution input images with consistent aspect ratio or resize-compatible content
+  - Fixed-resolution input images with consistent aspect ratio or resize-compatible
+    content
   produces:
-  - Per-target probability score-maps over pixels, with argmax giving predicted location and peak amplitude
-    giving built-in confidence
-  - Frame-by-frame pose estimates at near-real-time throughput (~30 fps on consumer GPU)
+  - Per-target probability score-maps over pixels, with argmax giving predicted location
+    and peak amplitude giving built-in confidence
+  - Frame-by-frame pose estimates at near-real-time throughput (~30 fps on consumer
+    GPU)
   - A confidence signal enabling iterative active-learning fine-tuning loops
   conflicts_with:
-  - Scenarios requiring temporal coherence across frames (frame-by-frame inference cannot exploit temporal
-    context)
+  - Scenarios requiring temporal coherence across frames (frame-by-frame inference
+    cannot exploit temporal context)
   - Severe occlusion without multi-camera setups or external body-model heuristics
   - Training sets too sparse or noisy to fine-tune the backbone without overfitting
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A task-specific prediction problem is reduced to fine-tuning a small readout head on
-    top of a large pretrained feature backbone, unifying diverse target-localization tasks under a single
-    architecture with minimal per-task labeled data.
+  abstract_form: 'A task-specific prediction problem is reduced to fine-tuning a small
+    readout head on top of a large pretrained feature backbone, unifying diverse target-localization
+    tasks under a single architecture with minimal per-task labeled data.
 
     '
-  before_state: 'A heterogeneous set of target-localization tasks, each requiring a bespoke appearance
-    model, hand-designed structural topology, and thousands of labeled examples to train from scratch.
+  before_state: 'A heterogeneous set of target-localization tasks, each requiring
+    a bespoke appearance model, hand-designed structural topology, and thousands of
+    labeled examples to train from scratch.
 
     '
-  obstacle: 'Each new task instance demands a custom model design (topology + appearance) and a large
-    labeled dataset, making the approach infeasible when tasks are diverse, data is scarce, or the target
-    space is high-dimensional and articulated.
+  obstacle: 'Each new task instance demands a custom model design (topology + appearance)
+    and a large labeled dataset, making the approach infeasible when tasks are diverse,
+    data is scarce, or the target space is high-dimensional and articulated.
 
     '
-  transformation: 'Replace the task-specific feature extractor with a pretrained general-purpose backbone;
-    append a lightweight per-target readout layer that maps backbone features to a probability score-map;
-    fine-tune both backbone and readout end-to-end on a small labeled set, so the backbone''s general
-    features adapt to the task while the readout specializes.
+  transformation: 'Replace the task-specific feature extractor with a pretrained general-purpose
+    backbone; append a lightweight per-target readout layer that maps backbone features
+    to a probability score-map; fine-tune both backbone and readout end-to-end on
+    a small labeled set, so the backbone''s general features adapt to the task while
+    the readout specializes.
 
     '
-  invariant_exploited: 'Low-level visual features learned on a large, diverse source task transfer to
-    a wide range of downstream localization tasks because they encode generic edge, texture, and shape
-    detectors that are task-agnostic; the readout layer then specializes these shared features without
-    re-learning them.
+  invariant_exploited: 'Low-level visual features learned on a large, diverse source
+    task transfer to a wide range of downstream localization tasks because they encode
+    generic edge, texture, and shape detectors that are task-agnostic; the readout
+    layer then specializes these shared features without re-learning them.
 
     '
-  cost_paid: 'Requires a large pretrained backbone (ResNet-50/101) whose weights must be stored and fine-tuned;
-    fine-tuning is end-to-end so compute scales with backbone depth; frame-by-frame inference forgoes
-    temporal modeling that could improve occlusion handling; confidence is a proxy (peak amplitude) not
-    a calibrated posterior.
+  cost_paid: 'Requires a large pretrained backbone (ResNet-50/101) whose weights must
+    be stored and fine-tuned; fine-tuning is end-to-end so compute scales with backbone
+    depth; frame-by-frame inference forgoes temporal modeling that could improve occlusion
+    handling; confidence is a proxy (peak amplitude) not a calibrated posterior.
 
     '
   preconditions:
-  - A pretrained backbone exists whose source-task features are sufficiently general for the target task
-    domain
-  - At least O(100) labeled examples are available to fine-tune both backbone and readout
-  - The target localization task can be expressed as per-target pixel score-map prediction (no temporal
-    or relational constraints required)
+  - A pretrained backbone exists whose source-task features are sufficiently general
+    for the target task domain
+  - At least O(100) labeled examples are available to fine-tune both backbone and
+    readout
+  - The target localization task can be expressed as per-target pixel score-map prediction
+    (no temporal or relational constraints required)
   failure_modes:
-  - Training set too small or noisy causes backbone fine-tuning to overfit, degrading out-of-distribution
-    accuracy
-  - Stochastic frame selection from a small pool may miss rare postures or edge-case configurations
-  - Severe occlusion produces low-confidence score-map peaks that are ambiguous without multi-view or
-    temporal disambiguation
-  - Tasks requiring inter-target relational constraints (e.g., limb connectivity) are not captured by
-    independent per-target score-maps
+  - Training set too small or noisy causes backbone fine-tuning to overfit, degrading
+    out-of-distribution accuracy
+  - Stochastic frame selection from a small pool may miss rare postures or edge-case
+    configurations
+  - Severe occlusion produces low-confidence score-map peaks that are ambiguous without
+    multi-view or temporal disambiguation
+  - Tasks requiring inter-target relational constraints (e.g., limb connectivity)
+    are not captured by independent per-target score-maps
 sources:
 - id: ARXIV-1804.03142
-  title: 'DeepLabCut: markerless pose estimation of user-defined body parts with deep learning'
+  title: 'DeepLabCut: markerless pose estimation of user-defined body parts with deep
+    learning'
   url: https://doi.org/10.1038/s41593-018-0209-y
 solves:
 - P-deeplabcut-markerless-pose-estimation-of-user-defined-bo
@@ -181,6 +204,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

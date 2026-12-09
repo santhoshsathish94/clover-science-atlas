@@ -12,146 +12,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d3d418bf4af1782f04eab5fc8cb8d501f8419ad704ef18083439fa27225ead68
-one_sentence_insight: Poor U.S. states and European regions grow faster than rich ones, but convergence
-  is only about 2 percent per year, so gaps close very slowly.
-the_trick: Regress the log of growth rates on the log of initial income per capita while controlling for
-  sectoral composition (agriculture shares, industry mix) and adding regional dummies, which isolates
-  the conditional convergence coefficient β from confounding structural differences. The neoclassical
-  growth equation with diminishing returns to capital provides the theoretical anchor, and the sectoral
-  controls absorb correlated shocks to agriculture or oil that would otherwise bias β.
-counterfactual: Without controlling for sectoral composition effects, correlated shocks to agriculture
-  or oil differentially affect economies with different sectoral weights, biasing the estimated convergence
-  rate. Without regional dummies, differences in steady-state values across regions confound β, making
-  it impossible to distinguish true convergence from structural heterogeneity.
+one_sentence_insight: Poor U.S. states and European regions grow faster than rich
+  ones, but convergence is only about 2 percent per year, so gaps close very slowly.
+the_trick: Regress the log of growth rates on the log of initial income per capita
+  while controlling for sectoral composition (agriculture shares, industry mix) and
+  adding regional dummies, which isolates the conditional convergence coefficient
+  β from confounding structural differences. The neoclassical growth equation with
+  diminishing returns to capital provides the theoretical anchor, and the sectoral
+  controls absorb correlated shocks to agriculture or oil that would otherwise bias
+  β.
+counterfactual: Without controlling for sectoral composition effects, correlated shocks
+  to agriculture or oil differentially affect economies with different sectoral weights,
+  biasing the estimated convergence rate. Without regional dummies, differences in
+  steady-state values across regions confound β, making it impossible to distinguish
+  true convergence from structural heterogeneity.
 enabling_conditions:
-- Long time-series panel data (47 U.S. states, 1880–1988) providing sufficient cross-sectional and temporal
-  variation
-- Neoclassical growth model with diminishing returns to capital and exogenous technological progress as
-  theoretical foundation
-- Sectoral composition variables (initial agricultural shares, sectoral weights) available to control
-  for correlated structural shocks
+- Long time-series panel data (47 U.S. states, 1880–1988) providing sufficient cross-sectional
+  and temporal variation
+- Neoclassical growth model with diminishing returns to capital and exogenous technological
+  progress as theoretical foundation
+- Sectoral composition variables (initial agricultural shares, sectoral weights) available
+  to control for correlated structural shocks
 - Regional dummies to proxy for unobserved steady-state differences across economies
-- Coefficient stability of β across subperiods, verified at the 5 percent significance level
+- Coefficient stability of β across subperiods, verified at the 5 percent significance
+  level
 problem_structure:
-  objects: Per capita personal income levels and growth rates for N regional economies (47 U.S. states,
-    73 European regions) observed over long time panels; sectoral composition vectors (agricultural shares,
-    industry weights); regional dummy variables; log initial income as the key regressor.
-  unknown: The conditional convergence coefficient β — the rate at which output per effective worker approaches
-    its steady state — and whether β is stable across subperiods and regions.
-  constraints: Diminishing returns to capital, exogenous technological progress, full employment, fixed
-    labor-force-to-population relation, saving rates from utility-maximizing infinite-horizon households.
-    Steady-state values x_i and θ_i may differ across economies and must be held constant to identify
-    β.
-  objective: Identify and estimate β consistently by regressing growth rates on log initial income while
-    controlling for sectoral composition and regional fixed effects, then verify coefficient stability
-    across subperiods and specifications.
-  regime: Long-run neoclassical growth regime with large cross-sectional samples (47–73 regions) and extended
-    time panels (100+ years for U.S. states, 40+ years for European regions), where diminishing returns
-    dominate and technology is exogenous.
-  invariants: The convergence coefficient β is invariant across subperiods (stability accepted at 5 percent
-    level). Pure differences in technology levels do not affect β. Within-region and between-region convergence
-    rates converge toward similar steady-state behavior for U.S. regions.
+  objects: Per capita personal income levels and growth rates for N regional economies
+    (47 U.S. states, 73 European regions) observed over long time panels; sectoral
+    composition vectors (agricultural shares, industry weights); regional dummy variables;
+    log initial income as the key regressor.
+  unknown: The conditional convergence coefficient β — the rate at which output per
+    effective worker approaches its steady state — and whether β is stable across
+    subperiods and regions.
+  constraints: Diminishing returns to capital, exogenous technological progress, full
+    employment, fixed labor-force-to-population relation, saving rates from utility-maximizing
+    infinite-horizon households. Steady-state values x_i and θ_i may differ across
+    economies and must be held constant to identify β.
+  objective: Identify and estimate β consistently by regressing growth rates on log
+    initial income while controlling for sectoral composition and regional fixed effects,
+    then verify coefficient stability across subperiods and specifications.
+  regime: Long-run neoclassical growth regime with large cross-sectional samples (47–73
+    regions) and extended time panels (100+ years for U.S. states, 40+ years for European
+    regions), where diminishing returns dominate and technology is exogenous.
+  invariants: The convergence coefficient β is invariant across subperiods (stability
+    accepted at 5 percent level). Pure differences in technology levels do not affect
+    β. Within-region and between-region convergence rates converge toward similar
+    steady-state behavior for U.S. regions.
 failed_attempts:
-- approach: Unconditional cross-country growth regressions without controlling for steady-state heterogeneity
+- approach: Unconditional cross-country growth regressions without controlling for
+    steady-state heterogeneity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without controlling for differences in steady-state values (x_i and θ_i) across economies
-    due to technology, preferences, and natural resources, the convergence coefficient β is confounded
-    and cannot be cleanly identified from the regression.
+  why_it_failed: Without controlling for differences in steady-state values (x_i and
+    θ_i) across economies due to technology, preferences, and natural resources, the
+    convergence coefficient β is confounded and cannot be cleanly identified from
+    the regression.
   span: s:006
 - approach: Raw cross-sectional dispersion tracking without sectoral controls
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Disturbances such as war and shocks to agriculture or oil affect economies differentially,
-    temporarily raising cross-sectional variance and biasing convergence estimates if sectoral composition
-    effects are not held constant.
+  why_it_failed: Disturbances such as war and shocks to agriculture or oil affect
+    economies differentially, temporarily raising cross-sectional variance and biasing
+    convergence estimates if sectoral composition effects are not held constant.
   span: s:007
 - approach: Convergence estimation without regional dummies or sectoral weight variables
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without regional dummies to proxy for differences in steady-state values and sectoral
-    weight variables to absorb correlated shocks, the estimated β varies substantially across subperiods
-    and cannot be distinguished from compositional effects.
+  why_it_failed: Without regional dummies to proxy for differences in steady-state
+    values and sectoral weight variables to absorb correlated shocks, the estimated
+    β varies substantially across subperiods and cannot be distinguished from compositional
+    effects.
   span: s:010
 operator_interface:
   requires:
-  - Panel or cross-section of units observed at two or more time points with a scalar outcome (e.g., log
-    income per capita)
-  - Exogenous or structural controls for unit-specific steady-state determinants (sectoral composition,
-    regional dummies) that are separable from the convergence coefficient
-  - Diminishing-returns-to-capital or equivalent concavity assumption ensuring a negative feedback from
-    distance-to-frontier
+  - Panel or cross-section of units observed at two or more time points with a scalar
+    outcome (e.g., log income per capita)
+  - Exogenous or structural controls for unit-specific steady-state determinants (sectoral
+    composition, regional dummies) that are separable from the convergence coefficient
+  - Diminishing-returns-to-capital or equivalent concavity assumption ensuring a negative
+    feedback from distance-to-frontier
   produces:
-  - A scalar convergence rate β with standard error, interpretable as the exponential decay rate of the
-    gap to steady state
-  - A decomposition of cross-sectional dispersion into within-group and between-group components, each
-    with its own β estimate
+  - A scalar convergence rate β with standard error, interpretable as the exponential
+    decay rate of the gap to steady state
+  - A decomposition of cross-sectional dispersion into within-group and between-group
+    components, each with its own β estimate
   conflicts_with:
-  - Units whose steady-state parameters differ so substantially that the single-β specification is misspecified
-    (between-region β diverges from within-region β)
-  - Time periods dominated by large structural shocks (war, commodity-price regime changes) that are not
-    captured by the control variables, biasing β toward zero or producing sign reversal
+  - Units whose steady-state parameters differ so substantially that the single-β
+    specification is misspecified (between-region β diverges from within-region β)
+  - Time periods dominated by large structural shocks (war, commodity-price regime
+    changes) that are not captured by the control variables, biasing β toward zero
+    or producing sign reversal
 operator_card:
   operator_class: partialling_out
-  abstract_form: 'Regress the growth rate of a scalar outcome on its initial level while partialling out
-    unit-specific fixed effects and sectoral-composition controls, isolating a single convergence coefficient
-    β from confounding heterogeneity in steady-state targets.
+  abstract_form: 'Regress the growth rate of a scalar outcome on its initial level
+    while partialling out unit-specific fixed effects and sectoral-composition controls,
+    isolating a single convergence coefficient β from confounding heterogeneity in
+    steady-state targets.
 
     '
-  before_state: 'A panel of heterogeneous units (regions, states, countries) each with an observed outcome
-    level at time t=0 and t=T, where units differ in unobserved steady-state determinants (technology,
-    preferences, resource endowments, sectoral mix) that are correlated with both initial levels and subsequent
-    growth, making the raw growth-vs-initial-level slope a biased estimate of the convergence rate.
+  before_state: 'A panel of heterogeneous units (regions, states, countries) each
+    with an observed outcome level at time t=0 and t=T, where units differ in unobserved
+    steady-state determinants (technology, preferences, resource endowments, sectoral
+    mix) that are correlated with both initial levels and subsequent growth, making
+    the raw growth-vs-initial-level slope a biased estimate of the convergence rate.
 
     '
-  obstacle: 'The convergence coefficient β is confounded by cross-unit heterogeneity in steady-state values:
-    without controlling for structural differences (sectoral composition, regional fixed effects), correlated
-    shocks and persistent unit-specific traits inflate or deflate the estimated slope, conflating true
-    conditional convergence with spurious divergence or convergence driven by omitted structural variables.
+  obstacle: 'The convergence coefficient β is confounded by cross-unit heterogeneity
+    in steady-state values: without controlling for structural differences (sectoral
+    composition, regional fixed effects), correlated shocks and persistent unit-specific
+    traits inflate or deflate the estimated slope, conflating true conditional convergence
+    with spurious divergence or convergence driven by omitted structural variables.
 
     '
-  transformation: '(1) Specify a linear growth equation g_i = α − β·log(y_{i,0}) + γ''·S_i + δ_r + ε_i,
-    where S_i is a vector of sectoral-composition weights and δ_r are regional dummies. (2) Estimate β
-    by OLS (or GLS for panel structure), partialling out S_i and δ_r so that β captures only the within-group
-    convergence net of steady-state heterogeneity. (3) Verify stability of β across subperiods and specifications
-    (with/without controls, within-region vs. between-region) to confirm that the partialled-out coefficient
-    is robust.
+  transformation: '(1) Specify a linear growth equation g_i = α − β·log(y_{i,0}) +
+    γ''·S_i + δ_r + ε_i, where S_i is a vector of sectoral-composition weights and
+    δ_r are regional dummies. (2) Estimate β by OLS (or GLS for panel structure),
+    partialling out S_i and δ_r so that β captures only the within-group convergence
+    net of steady-state heterogeneity. (3) Verify stability of β across subperiods
+    and specifications (with/without controls, within-region vs. between-region) to
+    confirm that the partialled-out coefficient is robust.
 
     '
-  invariant_exploited: 'The neoclassical concavity assumption (diminishing returns to capital) guarantees
-    a negative feedback from distance-to-steady-state, so that after partialling out additive unit-specific
-    and sector-specific confounders, the residual slope on initial log-level is identified as the structural
-    convergence rate β. The Frisch–Waugh–Lovell theorem ensures that the coefficient on log(y_{i,0}) in
-    the full regression equals the coefficient from a regression of the residualized growth rate on the
-    residualized initial log-level.
+  invariant_exploited: 'The neoclassical concavity assumption (diminishing returns
+    to capital) guarantees a negative feedback from distance-to-steady-state, so that
+    after partialling out additive unit-specific and sector-specific confounders,
+    the residual slope on initial log-level is identified as the structural convergence
+    rate β. The Frisch–Waugh–Lovell theorem ensures that the coefficient on log(y_{i,0})
+    in the full regression equals the coefficient from a regression of the residualized
+    growth rate on the residualized initial log-level.
 
     '
-  cost_paid: 'Degrees-of-freedom loss from including sectoral-composition controls and regional dummies
-    (k additional parameters reduce residual d.f. by k). Variance inflation of β̂ when sectoral weights
-    are collinear with initial income levels, quantifiable via 1/(1 − R²_j) where R²_j is the R² from
-    regressing log(y_{i,0}) on the control set. Assumes additive separability of controls from the convergence
+  cost_paid: 'Degrees-of-freedom loss from including sectoral-composition controls
+    and regional dummies (k additional parameters reduce residual d.f. by k). Variance
+    inflation of β̂ when sectoral weights are collinear with initial income levels,
+    quantifiable via 1/(1 − R²_j) where R²_j is the R² from regressing log(y_{i,0})
+    on the control set. Assumes additive separability of controls from the convergence
     channel; non-additive interactions between sectoral mix and β are not captured.
 
     '
   preconditions:
-  - Concavity of the production function (or equivalent diminishing-returns mechanism) ensuring a well-defined
-    negative β
-  - Additive separability of unit-specific and sector-specific confounders from the convergence coefficient
-    (no interaction between controls and the convergence channel)
-  - Sufficient within-unit time variation or cross-unit dispersion to identify β after partialling out
-    fixed effects
-  - Control variables (sectoral shares, regional dummies) that are not themselves functions of the convergence
-    process (no bad controls)
+  - Concavity of the production function (or equivalent diminishing-returns mechanism)
+    ensuring a well-defined negative β
+  - Additive separability of unit-specific and sector-specific confounders from the
+    convergence coefficient (no interaction between controls and the convergence channel)
+  - Sufficient within-unit time variation or cross-unit dispersion to identify β after
+    partialling out fixed effects
+  - Control variables (sectoral shares, regional dummies) that are not themselves
+    functions of the convergence process (no bad controls)
   failure_modes:
-  - When steady-state parameters differ so much across groups that the single-β model is misspecified,
-    the between-region β diverges from the within-region β and the pooled estimate is uninterpretable
-  - When large structural shocks (war, commodity booms) are not captured by the control set, β is biased
-    toward zero and the convergence rate is underestimated
-  - When sectoral-composition controls are endogenous to the convergence process (e.g., structural transformation
-    is itself part of the convergence mechanism), partialling them out removes genuine convergence signal
-    and biases β upward
-  - When the number of units is small relative to the number of controls and fixed effects, overfitting
-    inflates the variance of β̂ and the estimate becomes unstable across subperiods
+  - When steady-state parameters differ so much across groups that the single-β model
+    is misspecified, the between-region β diverges from the within-region β and the
+    pooled estimate is uninterpretable
+  - When large structural shocks (war, commodity booms) are not captured by the control
+    set, β is biased toward zero and the convergence rate is underestimated
+  - When sectoral-composition controls are endogenous to the convergence process (e.g.,
+    structural transformation is itself part of the convergence mechanism), partialling
+    them out removes genuine convergence signal and biases β upward
+  - When the number of units is small relative to the number of controls and fixed
+    effects, overfitting inflates the variance of β̂ and the estimate becomes unstable
+    across subperiods
 sources:
 - id: W2013963437
   title: Convergence Across States and Regions
@@ -195,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,135 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 1882015fe974d1de98c093b3d0963cbe6fcb81dcd8407d807b48fe4610000078
-one_sentence_insight: Hopping probe ion conductance microscopy images live-cell surfaces at sub-20 nm
-  resolution by replacing continuous feedback with a discrete point-by-point approach-and-record protocol
-  that never drags the probe across steep topography.
-the_trick: At each pixel the nanopipette is first withdrawn to a height above all surface features, then
-  lowered until the ion current drops by a predefined fraction (0.25–1 %), and the Z-position at that
-  moment is recorded as the sample height. Because the pipette never slides laterally while near the surface,
-  it cannot collide with vertical structures, and an adaptive algorithm that estimates local roughness
-  from square corners further accelerates acquisition by scanning rough regions at high resolution and
-  flat regions at low resolution.
-counterfactual: Without the hopping protocol, conventional raster-scan SICM collides with any vertical
-  feature it encounters, destroying fine cellular processes and producing distorted topography—as demonstrated
-  when the same fixed hippocampal neuron was imaged intact with HPICM and then destroyed by subsequent
-  raster scanning.
+one_sentence_insight: Hopping probe ion conductance microscopy images live-cell surfaces
+  at sub-20 nm resolution by replacing continuous feedback with a discrete point-by-point
+  approach-and-record protocol that never drags the probe across steep topography.
+the_trick: At each pixel the nanopipette is first withdrawn to a height above all
+  surface features, then lowered until the ion current drops by a predefined fraction
+  (0.25–1 %), and the Z-position at that moment is recorded as the sample height.
+  Because the pipette never slides laterally while near the surface, it cannot collide
+  with vertical structures, and an adaptive algorithm that estimates local roughness
+  from square corners further accelerates acquisition by scanning rough regions at
+  high resolution and flat regions at low resolution.
+counterfactual: Without the hopping protocol, conventional raster-scan SICM collides
+  with any vertical feature it encounters, destroying fine cellular processes and
+  producing distorted topography—as demonstrated when the same fixed hippocampal neuron
+  was imaged intact with HPICM and then destroyed by subsequent raster scanning.
 enabling_conditions:
-- A nanopipette whose inner radius is small enough (tens of nm) that the ionic-current occlusion signal
-  is sensitive to sub-20 nm gap distances.
-- A three-dimensional piezo scanner capable of precise, repeatable vertical positioning at each pixel.
-- A stable, low-noise ion-current amplifier able to reliably detect 0.25–1 % current reductions.
-- The sample surface must be reachable from above without overhanging structures taller than the maximum
-  withdrawal height.
+- A nanopipette whose inner radius is small enough (tens of nm) that the ionic-current
+  occlusion signal is sensitive to sub-20 nm gap distances.
+- A three-dimensional piezo scanner capable of precise, repeatable vertical positioning
+  at each pixel.
+- A stable, low-noise ion-current amplifier able to reliably detect 0.25–1 % current
+  reductions.
+- The sample surface must be reachable from above without overhanging structures taller
+  than the maximum withdrawal height.
 problem_structure:
-  objects: A nanopipette tip (radius ~50 nm) immersed in ionic solution, a three-dimensional piezo scanner,
-    and a biological sample surface with arbitrary three-dimensional topography including steep vertical
-    features (stereocilia, dendrites, axons).
-  unknown: The height map Z(x, y) of the sample surface at nanoscale resolution, i.e., the Z-position
-    at each pixel where the pipette current drops to a fixed fraction of the open-pipette reference current.
-  constraints: The probe must remain non-contact at all times to avoid deforming soft, mechanosensitive
-    live-cell surfaces. The pipette current is a monotonic function of the pipette–sample gap, so the
-    height at each pixel is uniquely determined by the current threshold. Lateral movement must occur
-    only at a height above all local surface features.
-  objective: Reconstruct an undistorted, non-contact topographic map of a complex live-cell surface with
-    resolution better than 20 nm, without applying mechanical force to the sample.
-  regime: Nanoscale gap distances (tens to hundreds of nm) between a sub-100 nm nanopipette and a soft
-    biological surface, in physiological ionic solution, on samples with steep vertical features exceeding
-    the pipette radius in height.
-  invariants: The open-pipette reference current I₀ is constant for a given pipette and solution. The
-    fractional current reduction ΔI/I₀ at a given gap is a deterministic, monotonic function of the gap-to-radius
-    ratio, so the threshold current uniquely encodes the gap distance at each pixel.
+  objects: A nanopipette tip (radius ~50 nm) immersed in ionic solution, a three-dimensional
+    piezo scanner, and a biological sample surface with arbitrary three-dimensional
+    topography including steep vertical features (stereocilia, dendrites, axons).
+  unknown: The height map Z(x, y) of the sample surface at nanoscale resolution, i.e.,
+    the Z-position at each pixel where the pipette current drops to a fixed fraction
+    of the open-pipette reference current.
+  constraints: The probe must remain non-contact at all times to avoid deforming soft,
+    mechanosensitive live-cell surfaces. The pipette current is a monotonic function
+    of the pipette–sample gap, so the height at each pixel is uniquely determined
+    by the current threshold. Lateral movement must occur only at a height above all
+    local surface features.
+  objective: Reconstruct an undistorted, non-contact topographic map of a complex
+    live-cell surface with resolution better than 20 nm, without applying mechanical
+    force to the sample.
+  regime: Nanoscale gap distances (tens to hundreds of nm) between a sub-100 nm nanopipette
+    and a soft biological surface, in physiological ionic solution, on samples with
+    steep vertical features exceeding the pipette radius in height.
+  invariants: The open-pipette reference current I₀ is constant for a given pipette
+    and solution. The fractional current reduction ΔI/I₀ at a given gap is a deterministic,
+    monotonic function of the gap-to-radius ratio, so the threshold current uniquely
+    encodes the gap distance at each pixel.
 failed_attempts:
 - approach: Atomic force microscopy (AFM) with mechanical cantilever contact
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: AFM applies a mechanical force through its cantilever to the sample surface, which deforms
-    soft, mechanosensitive eukaryotic cell surfaces, making it unsuitable for imaging the true undistorted
-    topography of live cells.
+  why_it_failed: AFM applies a mechanical force through its cantilever to the sample
+    surface, which deforms soft, mechanosensitive eukaryotic cell surfaces, making
+    it unsuitable for imaging the true undistorted topography of live cells.
   span: s:003
 - approach: Scanning electrochemical microscopy (SECM)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: SECM's relatively large insulation and higher resistance compared to a SICM nanopipette
-    of the same effective diameter made topographic nanoscale imaging of convoluted cell surfaces a very
-    challenging and unresolved task, and it had never achieved true topographic imaging of complex living-cell
-    surfaces.
+  why_it_failed: SECM's relatively large insulation and higher resistance compared
+    to a SICM nanopipette of the same effective diameter made topographic nanoscale
+    imaging of convoluted cell surfaces a very challenging and unresolved task, and
+    it had never achieved true topographic imaging of complex living-cell surfaces.
   span: s:009
 - approach: Conventional raster-scan SICM with continuous feedback
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: In raster-scan SICM the continuous feedback loop cannot react fast enough to steep topography,
-    so when the pipette encounters a vertical structure it inevitably collides with the specimen, destroying
-    fine processes and producing distorted topography.
+  why_it_failed: In raster-scan SICM the continuous feedback loop cannot react fast
+    enough to steep topography, so when the pipette encounters a vertical structure
+    it inevitably collides with the specimen, destroying fine processes and producing
+    distorted topography.
   span: s:003
 operator_interface:
   requires:
-  - A measurable scalar signal that monotonically decreases with decreasing probe–surface separation
+  - A measurable scalar signal that monotonically decreases with decreasing probe–surface
+    separation
   - A probe whose sensing footprint is smaller than the smallest feature to be resolved
-  - Ability to retract the probe to a height above all surface features before each lateral move
-  - A known or calibratable relationship between signal magnitude and probe–surface distance
+  - Ability to retract the probe to a height above all surface features before each
+    lateral move
+  - A known or calibratable relationship between signal magnitude and probe–surface
+    distance
   produces:
-  - Collision-free topographic height map of a complex three-dimensional surface at sub-feature-scale
-    resolution
+  - Collision-free topographic height map of a complex three-dimensional surface at
+    sub-feature-scale resolution
   - Per-pixel height record obtained without sustained probe–surface contact
   conflicts_with:
   - Samples containing isolated features taller than the assumed safe retraction height
   - Features finer than the adaptive-sampling square size, causing roughness misestimation
-  - Surfaces where the scalar proximity signal is non-monotonic or saturated at large separations
+  - Surfaces where the scalar proximity signal is non-monotonic or saturated at large
+    separations
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Replace a continuous feedback control loop with a discrete point-by-point approach-and-record
-    protocol, then accelerate acquisition by adaptively allocating resolution across spatial regions based
-    on locally estimated roughness.
+  abstract_form: 'Replace a continuous feedback control loop with a discrete point-by-point
+    approach-and-record protocol, then accelerate acquisition by adaptively allocating
+    resolution across spatial regions based on locally estimated roughness.
 
     '
-  before_state: 'A continuous-feedback scanning system that maintains a fixed probe–surface separation
-    while raster-scanning, where the feedback loop cannot react fast enough to steep topographic features,
-    causing inevitable collisions with any vertical structure.
+  before_state: 'A continuous-feedback scanning system that maintains a fixed probe–surface
+    separation while raster-scanning, where the feedback loop cannot react fast enough
+    to steep topographic features, causing inevitable collisions with any vertical
+    structure.
 
     '
-  obstacle: 'A continuous feedback loop operating at finite bandwidth cannot track arbitrarily steep topographic
-    gradients; when the probe encounters a vertical feature, the feedback latency guarantees a collision,
-    destroying fine structures and corrupting the topographic record.
+  obstacle: 'A continuous feedback loop operating at finite bandwidth cannot track
+    arbitrarily steep topographic gradients; when the probe encounters a vertical
+    feature, the feedback latency guarantees a collision, destroying fine structures
+    and corrupting the topographic record.
 
     '
-  transformation: '(1) Discretize the scan into independent point-by-point measurements: at each pixel,
-    retract the probe to a height above all known surface features, measure a reference baseline signal,
-    approach until the signal crosses a fixed threshold, and record the position at threshold as the surface
-    height—guaranteeing zero sustained contact. (2) Partition the field of view into equal-sized squares,
-    estimate local roughness at each square''s corners, and allocate higher spatial resolution to rough
-    squares and lower resolution to flat squares. (3) Within each square, set the retraction amplitude
-    to just above the pre-determined local roughness, minimizing unnecessary travel distance.
+  transformation: '(1) Discretize the scan into independent point-by-point measurements:
+    at each pixel, retract the probe to a height above all known surface features,
+    measure a reference baseline signal, approach until the signal crosses a fixed
+    threshold, and record the position at threshold as the surface height—guaranteeing
+    zero sustained contact. (2) Partition the field of view into equal-sized squares,
+    estimate local roughness at each square''s corners, and allocate higher spatial
+    resolution to rough squares and lower resolution to flat squares. (3) Within each
+    square, set the retraction amplitude to just above the pre-determined local roughness,
+    minimizing unnecessary travel distance.
 
     '
-  invariant_exploited: 'The monotonic relationship between probe–surface separation and the measured scalar
-    signal (e.g., conductance occlusion) provides a deterministic, invertible mapping from signal level
-    to distance; by always starting from a known safe height, the approach is guaranteed to be collision-free
-    regardless of topographic steepness.
+  invariant_exploited: 'The monotonic relationship between probe–surface separation
+    and the measured scalar signal (e.g., conductance occlusion) provides a deterministic,
+    invertible mapping from signal level to distance; by always starting from a known
+    safe height, the approach is guaranteed to be collision-free regardless of topographic
+    steepness.
 
     '
-  cost_paid: 'Sequential point-by-point acquisition is inherently slower than continuous raster scanning;
-    the adaptive multiscale partitioning and reduced withdrawal amplitude partially recover speed but
-    introduce a roughness-estimation overhead and a risk of misestimating roughness when features are
-    finer than the sampling square size.
+  cost_paid: 'Sequential point-by-point acquisition is inherently slower than continuous
+    raster scanning; the adaptive multiscale partitioning and reduced withdrawal amplitude
+    partially recover speed but introduce a roughness-estimation overhead and a risk
+    of misestimating roughness when features are finer than the sampling square size.
 
     '
   preconditions:
-  - A scalar proximity signal that is monotonic in probe–surface separation and has a well-defined baseline
-    far from the surface
+  - A scalar proximity signal that is monotonic in probe–surface separation and has
+    a well-defined baseline far from the surface
   - A probe whose sensing footprint is smaller than the smallest feature of interest
-  - A safe retraction height that exceeds the tallest surface feature in the scan region
-  - A threshold signal level that corresponds to a desired probe–surface separation on the order of the
-    probe footprint
+  - A safe retraction height that exceeds the tallest surface feature in the scan
+    region
+  - A threshold signal level that corresponds to a desired probe–surface separation
+    on the order of the probe footprint
   failure_modes:
-  - Isolated features taller than the assumed safe retraction height cause collisions during lateral moves
-    between pixels
-  - Features finer than the adaptive-sampling square size are missed by corner-based roughness estimation,
-    leading to under-resolution
-  - Non-monotonic or noisy proximity signals break the deterministic signal-to-distance mapping, corrupting
-    height records
-  - Extremely flat surfaces waste time on unnecessary high-resolution sampling if roughness estimation
-    is biased upward
+  - Isolated features taller than the assumed safe retraction height cause collisions
+    during lateral moves between pixels
+  - Features finer than the adaptive-sampling square size are missed by corner-based
+    roughness estimation, leading to under-resolution
+  - Non-monotonic or noisy proximity signals break the deterministic signal-to-distance
+    mapping, corrupting height records
+  - Extremely flat surfaces waste time on unnecessary high-resolution sampling if
+    roughness estimation is biased upward
 sources:
 - id: PMC-2702483
   title: Nanoscale live-cell imaging using hopping probe ion conductance microscopy
@@ -185,6 +203,7 @@ provenance:
     exec_on: eng-19
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

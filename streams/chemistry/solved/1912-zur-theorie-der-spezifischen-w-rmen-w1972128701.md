@@ -12,119 +12,139 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: e0e416be2e3957d512ffeb755194c57c0217f3ab4ae07b17fd5d28c428f30f3e
-one_sentence_insight: The specific heat of all monatomic solids is a universal function of T/θ, scaling
-  as T³ at low temperatures rather than vanishing exponentially.
-the_trick: Replace Einstein's single oscillation frequency with a continuous acoustic spectrum whose mode
-  density grows as ν² dν, then integrate the Planck energy over all modes up to a cutoff ν_max fixed by
-  the finite number of atoms (3N degrees of freedom). This borrows the Jeans-style mode-counting from
-  blackbody radiation theory and applies it to elastic continuum vibrations in a solid.
-counterfactual: Without the spectral-density argument, one is forced back to one or two discrete frequencies,
-  which produce exponential low-temperature decay that contradicts the observed T³ law. The continuum
-  mode-counting is the essential ingredient that converts an exponential falloff into a power-law.
+one_sentence_insight: The specific heat of all monatomic solids is a universal function
+  of T/θ, scaling as T³ at low temperatures rather than vanishing exponentially.
+the_trick: Replace Einstein's single oscillation frequency with a continuous acoustic
+  spectrum whose mode density grows as ν² dν, then integrate the Planck energy over
+  all modes up to a cutoff ν_max fixed by the finite number of atoms (3N degrees of
+  freedom). This borrows the Jeans-style mode-counting from blackbody radiation theory
+  and applies it to elastic continuum vibrations in a solid.
+counterfactual: Without the spectral-density argument, one is forced back to one or
+  two discrete frequencies, which produce exponential low-temperature decay that contradicts
+  the observed T³ law. The continuum mode-counting is the essential ingredient that
+  converts an exponential falloff into a power-law.
 enabling_conditions:
-- Elastic continuum approximation valid at wavelengths long compared to interatomic spacing
+- Elastic continuum approximation valid at wavelengths long compared to interatomic
+  spacing
 - Isotropic or averaged elastic constants sufficient to characterize the solid
 - Planck quantum energy formula applicable to each acoustic mode
 - Finite atom count (3N) providing a natural high-frequency cutoff
 problem_structure:
-  objects: Lattice vibrational modes of a crystalline solid, treated as acoustic phonons in an elastic
-    continuum; each mode carries quantized Planck energy hν/(e^{hν/kT} − 1).
-  unknown: The specific heat C as a function of temperature T, expressed as a universal curve in the dimensionless
-    ratio T/θ where θ = hν_max/k.
-  constraints: Total number of vibrational modes must equal exactly 3N (three polarizations per atom);
-    high-temperature limit must recover Dulong-Petit (C = 3NR); low-temperature behavior must match observed
-    power-law decay.
-  objective: Derive a closed-form expression for C(T) that simultaneously reproduces the classical Dulong-Petit
-    law at high T and the experimentally observed T³ scaling at low T.
-  regime: Crystalline monatomic solids across the full temperature range from near absolute zero up to
-    room temperature and above, where the elastic continuum approximation holds.
-  invariants: Total mode count equals 3N regardless of temperature; the dimensionless integral ∫₀^∞ x³/(e^x
-    − 1) dx = π⁴/15 is a universal constant; the high-T limit always recovers C/C_m → 1.
+  objects: Lattice vibrational modes of a crystalline solid, treated as acoustic phonons
+    in an elastic continuum; each mode carries quantized Planck energy hν/(e^{hν/kT}
+    − 1).
+  unknown: The specific heat C as a function of temperature T, expressed as a universal
+    curve in the dimensionless ratio T/θ where θ = hν_max/k.
+  constraints: Total number of vibrational modes must equal exactly 3N (three polarizations
+    per atom); high-temperature limit must recover Dulong-Petit (C = 3NR); low-temperature
+    behavior must match observed power-law decay.
+  objective: Derive a closed-form expression for C(T) that simultaneously reproduces
+    the classical Dulong-Petit law at high T and the experimentally observed T³ scaling
+    at low T.
+  regime: Crystalline monatomic solids across the full temperature range from near
+    absolute zero up to room temperature and above, where the elastic continuum approximation
+    holds.
+  invariants: Total mode count equals 3N regardless of temperature; the dimensionless
+    integral ∫₀^∞ x³/(e^x − 1) dx = π⁴/15 is a universal constant; the high-T limit
+    always recovers C/C_m → 1.
 failed_attempts:
 - approach: Einstein's single-frequency quantum model (1907)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Einstein treated every atom as an independent oscillator with a single frequency ν, which
-    produces an exponential falloff of specific heat near absolute zero because the factor e^{−hν/kT}
-    dominates, contradicting the observed power-law T³ behavior.
+  why_it_failed: Einstein treated every atom as an independent oscillator with a single
+    frequency ν, which produces an exponential falloff of specific heat near absolute
+    zero because the factor e^{−hν/kT} dominates, contradicting the observed power-law
+    T³ behavior.
   span: s:003
 - approach: Nernst-Lindemann two-frequency patch
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Nernst and Lindemann introduced a second oscillation frequency ν₂ alongside ν₁ to improve
-    the fit over a wide temperature range, but this ad hoc modification still predicted exponential vanishing
-    at low T, which is qualitatively wrong, and lacked a clear physical justification for choosing two
-    discrete frequencies.
+  why_it_failed: Nernst and Lindemann introduced a second oscillation frequency ν₂
+    alongside ν₁ to improve the fit over a wide temperature range, but this ad hoc
+    modification still predicted exponential vanishing at low T, which is qualitatively
+    wrong, and lacked a clear physical justification for choosing two discrete frequencies.
   span: s:001
 operator_interface:
   requires:
-  - A system whose degrees of freedom admit a continuum (elastic or wave) approximation at wavelengths
-    longer than the microscopic spacing.
-  - A known or measurable set of long-wavelength propagation constants (e.g., elastic moduli, density)
-    that fix the low-frequency mode density.
-  - A finite total number of microscopic degrees of freedom (3N) to serve as a hard spectral cutoff.
-  - A quantum (or discrete-energy) occupation rule for each mode that reduces to equipartition in the
-    high-temperature limit.
+  - A system whose degrees of freedom admit a continuum (elastic or wave) approximation
+    at wavelengths longer than the microscopic spacing.
+  - A known or measurable set of long-wavelength propagation constants (e.g., elastic
+    moduli, density) that fix the low-frequency mode density.
+  - A finite total number of microscopic degrees of freedom (3N) to serve as a hard
+    spectral cutoff.
+  - A quantum (or discrete-energy) occupation rule for each mode that reduces to equipartition
+    in the high-temperature limit.
   produces:
-  - A single-parameter universal scaling function C(T/θ) that collapses all data for a given material
-    onto one curve.
-  - A provable low-temperature power-law exponent (T³) derived from the mode-density exponent, not fitted.
+  - A single-parameter universal scaling function C(T/θ) that collapses all data for
+    a given material onto one curve.
+  - A provable low-temperature power-law exponent (T³) derived from the mode-density
+    exponent, not fitted.
   - A rigorous high-temperature classical limit recovered analytically.
   conflicts_with:
-  - Systems where the continuum approximation breaks at all relevant wavelengths (e.g., strongly disordered
-    or amorphous media with no well-defined long-wavelength phonon branch).
-  - Systems where the number of degrees of freedom is not sharply defined or where long-range interactions
-    invalidate the local elastic description.
+  - Systems where the continuum approximation breaks at all relevant wavelengths (e.g.,
+    strongly disordered or amorphous media with no well-defined long-wavelength phonon
+    branch).
+  - Systems where the number of degrees of freedom is not sharply defined or where
+    long-range interactions invalidate the local elastic description.
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'Replace a discrete set of identical oscillators with a continuous spectral density of
-    modes (growing as ω² dω) truncated at a cutoff fixed by the finite number of degrees of freedom, then
-    integrate a quantum occupation function over the full spectrum to obtain a single-parameter universal
-    scaling function whose low-temperature behavior is a power law dictated by the spectral-density exponent.
+  abstract_form: 'Replace a discrete set of identical oscillators with a continuous
+    spectral density of modes (growing as ω² dω) truncated at a cutoff fixed by the
+    finite number of degrees of freedom, then integrate a quantum occupation function
+    over the full spectrum to obtain a single-parameter universal scaling function
+    whose low-temperature behavior is a power law dictated by the spectral-density
+    exponent.
 
     '
-  before_state: 'A many-body system modeled as N independent identical oscillators, each carrying a single
-    quantum energy hν/(e^{hν/kT} − 1), yielding an exponentially vanishing heat capacity at low temperature
-    that contradicts experimental data.
+  before_state: 'A many-body system modeled as N independent identical oscillators,
+    each carrying a single quantum energy hν/(e^{hν/kT} − 1), yielding an exponentially
+    vanishing heat capacity at low temperature that contradicts experimental data.
 
     '
-  obstacle: 'The discrete single-frequency (or few-frequency) model produces exponential low-temperature
-    decay because the Boltzmann factor e^{−hν/kT} dominates; the true system has strongly coupled degrees
-    of freedom whose collective modes form a continuum, but direct atom-by-atom diagonalization is intractable.
+  obstacle: 'The discrete single-frequency (or few-frequency) model produces exponential
+    low-temperature decay because the Boltzmann factor e^{−hν/kT} dominates; the true
+    system has strongly coupled degrees of freedom whose collective modes form a continuum,
+    but direct atom-by-atom diagonalization is intractable.
 
     '
-  transformation: '(1) Treat the system as a continuum and count modes below frequency ν using the elastic
-    dispersion, obtaining a mode density ∝ ν². (2) Impose the hard constraint that the total mode count
-    equals 3N, fixing a maximum frequency ν_max. (3) Integrate the quantum occupation function over the
-    full spectrum weighted by the mode density. (4) Substitute x = hν_max/(kT) to collapse the result
-    into a universal function of T/θ with θ = hν_max/k.
+  transformation: '(1) Treat the system as a continuum and count modes below frequency
+    ν using the elastic dispersion, obtaining a mode density ∝ ν². (2) Impose the
+    hard constraint that the total mode count equals 3N, fixing a maximum frequency
+    ν_max. (3) Integrate the quantum occupation function over the full spectrum weighted
+    by the mode density. (4) Substitute x = hν_max/(kT) to collapse the result into
+    a universal function of T/θ with θ = hν_max/k.
 
     '
-  invariant_exploited: 'The asymptotic identity ∫₀^∞ x³/(e^x − 1) dx = π⁴/15, which converts the low-temperature
-    integral into a pure number and yields the T³ power law; and the high-temperature expansion x³/(e^x
-    − 1) ≈ x², which recovers the classical equipartition limit exactly.
+  invariant_exploited: 'The asymptotic identity ∫₀^∞ x³/(e^x − 1) dx = π⁴/15, which
+    converts the low-temperature integral into a pure number and yields the T³ power
+    law; and the high-temperature expansion x³/(e^x − 1) ≈ x², which recovers the
+    classical equipartition limit exactly.
 
     '
-  cost_paid: 'The continuum (elastic) approximation is valid only for wavelengths long compared to the
-    microscopic spacing; short-wavelength modes are discarded by the ν_max cutoff, so the model cannot
-    capture discrete lattice effects (e.g., van Hove singularities, optical branches in multi-atom bases).
-    A single set of elastic constants suffices only for isotropic or simple-crystal materials.
+  cost_paid: 'The continuum (elastic) approximation is valid only for wavelengths
+    long compared to the microscopic spacing; short-wavelength modes are discarded
+    by the ν_max cutoff, so the model cannot capture discrete lattice effects (e.g.,
+    van Hove singularities, optical branches in multi-atom bases). A single set of
+    elastic constants suffices only for isotropic or simple-crystal materials.
 
     '
   preconditions:
-  - The system must have a well-defined long-wavelength continuum limit with linear (or known) dispersion
-    relations.
-  - The total number of microscopic degrees of freedom must be finite and known (or countable) to fix
-    the spectral cutoff.
-  - Each mode must obey a quantum (Bose-Einstein) occupation statistics that reduces to equipartition
-    at high temperature.
+  - The system must have a well-defined long-wavelength continuum limit with linear
+    (or known) dispersion relations.
+  - The total number of microscopic degrees of freedom must be finite and known (or
+    countable) to fix the spectral cutoff.
+  - Each mode must obey a quantum (Bose-Einstein) occupation statistics that reduces
+    to equipartition at high temperature.
   failure_modes:
-  - At temperatures where the de Broglie wavelength of dominant modes becomes comparable to the lattice
-    spacing, the continuum approximation fails and the T³ law breaks down.
-  - For materials with complex unit cells (multiple atoms per basis), a single acoustic branch and single
-    θ are insufficient; optical branches and multiple Debye temperatures are needed.
-  - In strongly anisotropic or disordered media, the mode density is not a simple power of ν, invalidating
-    the ν² density assumption and the resulting clean T³ exponent.
+  - At temperatures where the de Broglie wavelength of dominant modes becomes comparable
+    to the lattice spacing, the continuum approximation fails and the T³ law breaks
+    down.
+  - For materials with complex unit cells (multiple atoms per basis), a single acoustic
+    branch and single θ are insufficient; optical branches and multiple Debye temperatures
+    are needed.
+  - In strongly anisotropic or disordered media, the mode density is not a simple
+    power of ν, invalidating the ν² density assumption and the resulting clean T³
+    exponent.
 sources:
 - id: W1972128701
   title: Zur Theorie der spezifischen Wärmen
@@ -172,6 +192,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

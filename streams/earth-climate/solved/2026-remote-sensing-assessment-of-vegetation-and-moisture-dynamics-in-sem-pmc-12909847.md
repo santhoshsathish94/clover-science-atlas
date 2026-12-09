@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-12909847
 kind: solved_problem
-title: Remote sensing assessment of vegetation and moisture dynamics in semi-arid regions
+title: Remote sensing assessment of vegetation and moisture dynamics in semi-arid
+  regions
 year: 2026
 streams:
 - earth-climate
@@ -12,162 +13,182 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 219391c6d650d9543b4c2432257e5714148ae8a1d9838aa80c177a9181e896a8
-one_sentence_insight: A majority-voting classifier combining NDVI, SAVI, NDWI, and topographic wetness
-  index reveals a 32% vegetation decline and 22% rainfall drop in a semi-arid Algerian watershed over
-  33 years.
-the_trick: Rather than trusting any single spectral index, the method computes three complementary indices—NDVI
-  for vegetation density, SAVI for soil-adjusted vegetation in sparse cover, and NDWI for water content—then
-  classifies each independently via Maximum Likelihood Classification and assigns each pixel the class
-  most frequently voted across all three. A topographic wetness index derived from a 30 m SRTM DEM adds
-  a physical moisture-convergence layer that correlates strongly with observed vegetation density, anchoring
-  the spectral signal to terrain-driven hydrology.
-counterfactual: 'Without majority voting, individual indices would each produce misleading class boundaries
-  in transition zones: NDVI saturates near 0.4 in dense vegetation, SAVI is sensitive to bare-soil background
-  brightness, and NDWI cannot distinguish vegetation density—so any single index alone would misclassify
-  mixed bare-soil, degraded-pasture, and sparse-vegetation pixels.'
+one_sentence_insight: A majority-voting classifier combining NDVI, SAVI, NDWI, and
+  topographic wetness index reveals a 32% vegetation decline and 22% rainfall drop
+  in a semi-arid Algerian watershed over 33 years.
+the_trick: Rather than trusting any single spectral index, the method computes three
+  complementary indices—NDVI for vegetation density, SAVI for soil-adjusted vegetation
+  in sparse cover, and NDWI for water content—then classifies each independently via
+  Maximum Likelihood Classification and assigns each pixel the class most frequently
+  voted across all three. A topographic wetness index derived from a 30 m SRTM DEM
+  adds a physical moisture-convergence layer that correlates strongly with observed
+  vegetation density, anchoring the spectral signal to terrain-driven hydrology.
+counterfactual: 'Without majority voting, individual indices would each produce misleading
+  class boundaries in transition zones: NDVI saturates near 0.4 in dense vegetation,
+  SAVI is sensitive to bare-soil background brightness, and NDWI cannot distinguish
+  vegetation density—so any single index alone would misclassify mixed bare-soil,
+  degraded-pasture, and sparse-vegetation pixels.'
 enabling_conditions:
-- Three spectrally complementary indices (NDVI, SAVI, NDWI) each capture a different physical signal (density,
-  soil-adjusted vegetation, water content) with partially independent error modes.
-- A 30 m SRTM digital elevation model is available to compute a topographic wetness index that provides
-  a physically grounded moisture-convergence covariate.
-- Landsat 5 TM (1987) and Landsat 8 OLI (2020) provide consistent 30 m resolution multispectral imagery
-  spanning 33 years with adequate radiometric calibration for index computation.
-- NASA POWER provides free, gridded climatic time series (precipitation, temperature, relative humidity)
-  enabling correlation analysis without ground-station networks.
-- The semi-arid landscape exhibits strong spatial heterogeneity in land cover, making single-index classification
-  unreliable and majority voting beneficial.
+- Three spectrally complementary indices (NDVI, SAVI, NDWI) each capture a different
+  physical signal (density, soil-adjusted vegetation, water content) with partially
+  independent error modes.
+- A 30 m SRTM digital elevation model is available to compute a topographic wetness
+  index that provides a physically grounded moisture-convergence covariate.
+- Landsat 5 TM (1987) and Landsat 8 OLI (2020) provide consistent 30 m resolution
+  multispectral imagery spanning 33 years with adequate radiometric calibration for
+  index computation.
+- NASA POWER provides free, gridded climatic time series (precipitation, temperature,
+  relative humidity) enabling correlation analysis without ground-station networks.
+- The semi-arid landscape exhibits strong spatial heterogeneity in land cover, making
+  single-index classification unreliable and majority voting beneficial.
 problem_structure:
-  objects: Per-pixel spectral reflectance vectors from Landsat 5 TM (1987) and Landsat 8 OLI (2020) at
-    30 m resolution, a 30 m SRTM digital elevation model, and gridded climatic time series (precipitation,
-    temperature, relative humidity) for 1987–2020.
-  unknown: A spatially explicit land-cover classification map (vegetation density, bare soil, urban, water)
-    for each epoch, plus the spatio-temporal change signal separating climatic from anthropogenic drivers
-    of vegetation and moisture loss.
-  constraints: Semi-arid Mediterranean-Saharan transition zone with 300–400 mm annual precipitation, strong
-    spatial heterogeneity, and only two temporal snapshots (1987, 2020). NDVI saturates at high vegetation
-    density (~0.4). No in-situ ground-truth data widely available. Single NASA POWER station introduces
-    spatial sampling uncertainty.
-  objective: Maximize per-pixel classification accuracy in heterogeneous semi-arid landscapes by reducing
-    per-index error through majority voting, then attribute observed land-cover change to climatic versus
-    anthropogenic causes via correlation with precipitation, temperature, and humidity trends.
-  regime: Two-epoch (1987 vs. 2020) 30 m resolution optical remote sensing over a 746 km² semi-arid watershed
-    with sparse-to-moderate vegetation cover, where spectral indices operate in their mid-range (NDVI
-    −0.40 to 0.55, NDWI −0.2 to 0.455) and TWI spans 3.84 to 17.52.
-  invariants: Watershed boundary (746 km²) and its topographic drainage structure are fixed across epochs.
-    The physical relationship between topographic convergence (high TWI) and soil moisture retention is
-    assumed steady-state. Spectral index formulas (NDVI, SAVI, NDWI) are deterministic functions of reflectance
-    and do not change between epochs.
+  objects: Per-pixel spectral reflectance vectors from Landsat 5 TM (1987) and Landsat
+    8 OLI (2020) at 30 m resolution, a 30 m SRTM digital elevation model, and gridded
+    climatic time series (precipitation, temperature, relative humidity) for 1987–2020.
+  unknown: A spatially explicit land-cover classification map (vegetation density,
+    bare soil, urban, water) for each epoch, plus the spatio-temporal change signal
+    separating climatic from anthropogenic drivers of vegetation and moisture loss.
+  constraints: Semi-arid Mediterranean-Saharan transition zone with 300–400 mm annual
+    precipitation, strong spatial heterogeneity, and only two temporal snapshots (1987,
+    2020). NDVI saturates at high vegetation density (~0.4). No in-situ ground-truth
+    data widely available. Single NASA POWER station introduces spatial sampling uncertainty.
+  objective: Maximize per-pixel classification accuracy in heterogeneous semi-arid
+    landscapes by reducing per-index error through majority voting, then attribute
+    observed land-cover change to climatic versus anthropogenic causes via correlation
+    with precipitation, temperature, and humidity trends.
+  regime: Two-epoch (1987 vs. 2020) 30 m resolution optical remote sensing over a
+    746 km² semi-arid watershed with sparse-to-moderate vegetation cover, where spectral
+    indices operate in their mid-range (NDVI −0.40 to 0.55, NDWI −0.2 to 0.455) and
+    TWI spans 3.84 to 17.52.
+  invariants: Watershed boundary (746 km²) and its topographic drainage structure
+    are fixed across epochs. The physical relationship between topographic convergence
+    (high TWI) and soil moisture retention is assumed steady-state. Spectral index
+    formulas (NDVI, SAVI, NDWI) are deterministic functions of reflectance and do
+    not change between epochs.
 failed_attempts:
-- approach: Independent analysis of spectral indices (NDVI, NDDI, NDWI, soil-moisture indicators) without
-    combining them or incorporating topographic variables, as in Okolong Mayaka (2023) for Haiti.
+- approach: Independent analysis of spectral indices (NDVI, NDDI, NDWI, soil-moisture
+    indicators) without combining them or incorporating topographic variables, as
+    in Okolong Mayaka (2023) for Haiti.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Each index was analyzed in isolation, so errors in any single index propagated directly
-    into the final classification without cross-checking, and the absence of topographic variables meant
-    that elevation-driven moisture convergence—a dominant control on vegetation distribution in semi-arid
-    terrain—was entirely unmodeled, making it impossible to disentangle terrain effects from spectral
-    signal.
+  why_it_failed: Each index was analyzed in isolation, so errors in any single index
+    propagated directly into the final classification without cross-checking, and
+    the absence of topographic variables meant that elevation-driven moisture convergence—a
+    dominant control on vegetation distribution in semi-arid terrain—was entirely
+    unmodeled, making it impossible to disentangle terrain effects from spectral signal.
   span: s:008
-- approach: Combining NDVI with NDTI (Normalized Difference Tillage Index) in Bordj Bou Arreridj without
-    topographic indices, as in Rouibah and Belabbas.
+- approach: Combining NDVI with NDTI (Normalized Difference Tillage Index) in Bordj
+    Bou Arreridj without topographic indices, as in Rouibah and Belabbas.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Topographic indices were omitted entirely, which is a significant weakness in environments
-    where elevation controls moisture distribution and vegetation patterns, leaving a key physical driver
-    of land-cover change unobserved and uncorrected in the classification.
+  why_it_failed: Topographic indices were omitted entirely, which is a significant
+    weakness in environments where elevation controls moisture distribution and vegetation
+    patterns, leaving a key physical driver of land-cover change unobserved and uncorrected
+    in the classification.
   span: s:009
-- approach: Deep-learning gap-filling approach (PhyFill) for improving spectral index completeness.
+- approach: Deep-learning gap-filling approach (PhyFill) for improving spectral index
+    completeness.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: PhyFill improved gap-filling accuracy but introduced high computational complexity and
-    relied on in-situ training data seldom published in open-source form, making it impractical for replication
-    in data-scarce semi-arid regions like the Oued Louza watershed.
+  why_it_failed: PhyFill improved gap-filling accuracy but introduced high computational
+    complexity and relied on in-situ training data seldom published in open-source
+    form, making it impractical for replication in data-scarce semi-arid regions like
+    the Oued Louza watershed.
   span: s:010
-- approach: General Landsat-based vegetation analysis in Algeria using single-index or uncombined spectral
-    approaches.
+- approach: General Landsat-based vegetation analysis in Algeria using single-index
+    or uncombined spectral approaches.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous studies examined vegetation dynamics using Landsat imagery but analyzed spectral
-    indices independently rather than in an integrated framework, so no prior research had incorporated
-    NDVI, SAVI, NDWI, and TWI into a majority-voting model for land-cover classification in this watershed,
-    leaving transition-zone misclassification unaddressed.
+  why_it_failed: Previous studies examined vegetation dynamics using Landsat imagery
+    but analyzed spectral indices independently rather than in an integrated framework,
+    so no prior research had incorporated NDVI, SAVI, NDWI, and TWI into a majority-voting
+    model for land-cover classification in this watershed, leaving transition-zone
+    misclassification unaddressed.
   span: s:007
 operator_interface:
   requires:
-  - Co-registered multi-spectral raster imagery at consistent spatial resolution across two or more temporal
-    epochs
+  - Co-registered multi-spectral raster imagery at consistent spatial resolution across
+    two or more temporal epochs
   - A digital elevation model of comparable or finer resolution to the spectral rasters
-  - At least three independent spectral indices sensitive to complementary physical properties (density,
-    soil-adjusted reflectance, water content)
-  - Per-pixel reflectance values in physically valid range (0–1) after atmospheric and geometric correction
+  - At least three independent spectral indices sensitive to complementary physical
+    properties (density, soil-adjusted reflectance, water content)
+  - Per-pixel reflectance values in physically valid range (0–1) after atmospheric
+    and geometric correction
   produces:
-  - Per-pixel land-cover class label via majority vote across independently classified index maps
+  - Per-pixel land-cover class label via majority vote across independently classified
+    index maps
   - Quantified temporal change in class-area fractions between epochs
   - Topographic moisture-convergence ranking correlated with vegetation density
   conflicts_with:
-  - Scenes where fewer than two of the three spectral indices are computable (e.g., missing SWIR band
-    eliminates NDWI)
-  - Regions with extreme topographic relief where the steady-state TWI assumption (D∞ flow routing on
-    planar surfaces) breaks down
-  - Applications requiring sub-annual temporal resolution, since the method operates on discrete epoch
-    snapshots only
+  - Scenes where fewer than two of the three spectral indices are computable (e.g.,
+    missing SWIR band eliminates NDWI)
+  - Regions with extreme topographic relief where the steady-state TWI assumption
+    (D∞ flow routing on planar surfaces) breaks down
+  - Applications requiring sub-annual temporal resolution, since the method operates
+    on discrete epoch snapshots only
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a single heterogeneous classification problem into three independent sub-problems,
-    each solved by a distinct projection of the input onto a complementary feature axis, then reassemble
-    per-element labels by majority vote to suppress individual sub-classifier errors.
+  abstract_form: 'Decompose a single heterogeneous classification problem into three
+    independent sub-problems, each solved by a distinct projection of the input onto
+    a complementary feature axis, then reassemble per-element labels by majority vote
+    to suppress individual sub-classifier errors.
 
     '
-  before_state: 'A multi-dimensional feature space (spectral reflectance across bands plus topographic
-    covariates) over a spatial domain exhibiting high heterogeneity, where no single scalar projection
-    reliably separates all classes due to saturation, soil-background interference, or missing physical
-    dimensions.
+  before_state: 'A multi-dimensional feature space (spectral reflectance across bands
+    plus topographic covariates) over a spatial domain exhibiting high heterogeneity,
+    where no single scalar projection reliably separates all classes due to saturation,
+    soil-background interference, or missing physical dimensions.
 
     '
-  obstacle: 'Any single spectral projection saturates, confounds, or becomes degenerate in transition
-    zones of a heterogeneous landscape, producing misleading class boundaries that a monolithic classifier
-    cannot resolve without external topographic or multi-index information.
+  obstacle: 'Any single spectral projection saturates, confounds, or becomes degenerate
+    in transition zones of a heterogeneous landscape, producing misleading class boundaries
+    that a monolithic classifier cannot resolve without external topographic or multi-index
+    information.
 
     '
-  transformation: '(1) Project the input feature space onto K ≥ 3 complementary scalar indices, each sensitive
-    to a distinct physical property. (2) Classify each index map independently via a probabilistic classifier
-    (e.g., maximum likelihood). (3) Apply a majority-voting rule across the K classification maps to assign
-    each element the modal class label. (4) Augment with a topographic covariate (TWI) to disambiguate
+  transformation: '(1) Project the input feature space onto K ≥ 3 complementary scalar
+    indices, each sensitive to a distinct physical property. (2) Classify each index
+    map independently via a probabilistic classifier (e.g., maximum likelihood). (3)
+    Apply a majority-voting rule across the K classification maps to assign each element
+    the modal class label. (4) Augment with a topographic covariate (TWI) to disambiguate
     moisture-driven class boundaries that spectral indices alone cannot resolve.
 
     '
-  invariant_exploited: 'Conditional independence of classification errors across complementary spectral
-    projections: the assumption that each index''s errors are uncorrelated or weakly correlated, so that
-    majority voting reduces the expected per-element error rate below that of any individual classifier
-    (Condorcet-style error cancellation).
+  invariant_exploited: 'Conditional independence of classification errors across complementary
+    spectral projections: the assumption that each index''s errors are uncorrelated
+    or weakly correlated, so that majority voting reduces the expected per-element
+    error rate below that of any individual classifier (Condorcet-style error cancellation).
 
     '
-  cost_paid: 'Requires K independent classification passes (K× compute overhead relative to single-index
-    classification); majority voting cannot resolve ties or correct systematic biases shared by multiple
-    indices; temporal resolution is limited to the number of available satellite epochs; TWI assumes steady-state
-    hydrology and ignores subsurface or anthropogenic flow.
+  cost_paid: 'Requires K independent classification passes (K× compute overhead relative
+    to single-index classification); majority voting cannot resolve ties or correct
+    systematic biases shared by multiple indices; temporal resolution is limited to
+    the number of available satellite epochs; TWI assumes steady-state hydrology and
+    ignores subsurface or anthropogenic flow.
 
     '
   preconditions:
-  - At least three spectrally distinct, physically complementary indices must be computable from the available
-    bands
-  - Indices must exhibit weakly correlated error structures (not merely correlated values) for majority
-    voting to reduce error
-  - A digital elevation model of sufficient resolution must be available to compute topographic convergence
-  - The landscape must contain transition zones where individual indices are ambiguous but at least two
-    indices agree on the correct class
+  - At least three spectrally distinct, physically complementary indices must be computable
+    from the available bands
+  - Indices must exhibit weakly correlated error structures (not merely correlated
+    values) for majority voting to reduce error
+  - A digital elevation model of sufficient resolution must be available to compute
+    topographic convergence
+  - The landscape must contain transition zones where individual indices are ambiguous
+    but at least two indices agree on the correct class
   failure_modes:
-  - If all K indices share a systematic bias (e.g., all saturate in dense cover), majority voting amplifies
-    rather than cancels the error
-  - With only two indices, majority voting degenerates to a tie-breaking rule with no error-reduction
-    guarantee
-  - In temporally sparse sampling (two epochs decades apart), intermediate transitions and seasonal dynamics
-    are invisible
-  - TWI's steady-state assumption fails in karst, fractured-bedrock, or heavily managed watersheds where
-    subsurface or diverted flow dominates moisture distribution
+  - If all K indices share a systematic bias (e.g., all saturate in dense cover),
+    majority voting amplifies rather than cancels the error
+  - With only two indices, majority voting degenerates to a tie-breaking rule with
+    no error-reduction guarantee
+  - In temporally sparse sampling (two epochs decades apart), intermediate transitions
+    and seasonal dynamics are invisible
+  - TWI's steady-state assumption fails in karst, fractured-bedrock, or heavily managed
+    watersheds where subsurface or diverted flow dominates moisture distribution
 sources:
 - id: PMC-12909847
-  title: Remote sensing assessment of vegetation and moisture dynamics in semi-arid regions
+  title: Remote sensing assessment of vegetation and moisture dynamics in semi-arid
+    regions
   url: https://doi.org/10.1038/s41598-026-37781-8
 solves:
 - P-remote-sensing-assessment-of-vegetation-and-moisture-dyn
@@ -212,6 +233,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

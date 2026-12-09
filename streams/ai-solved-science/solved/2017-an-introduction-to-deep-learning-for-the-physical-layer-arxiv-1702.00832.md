@@ -12,144 +12,166 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ebb149ec00690c84f9615c2bfc399b8bb60e46e8bc572666d78c853c912c7334
-one_sentence_insight: A communications system can be reinterpreted as a deep neural network autoencoder,
-  enabling joint end-to-end optimization of all transmitter and receiver components in a single training
-  process.
-the_trick: Represent the entire communications pipeline—transmitter, noisy channel, and receiver—as one
-  differentiable deep neural network autoencoder, where the channel is modeled as a stochastic noise layer
-  with fixed variance and the whole system is trained end-to-end via stochastic gradient descent on a
-  chosen loss such as block error rate. This collapses the traditionally modular design chain into a single
-  optimization surface, allowing the network to discover joint coding, modulation, and detection strategies
-  that no individually optimized block could achieve.
-counterfactual: Without the end-to-end autoencoder framing, the transmitter and receiver remain rigidly
-  modular, each optimized in isolation against tractable mathematical models that only approximately capture
-  real-world imperfections like non-linear amplifiers and finite-resolution quantization. This modular
-  separation is known to be sub-optimal for many practical channels and short block lengths, and attempts
-  at joint optimization via factor graphs lead to unwieldy, computationally complex systems.
+one_sentence_insight: A communications system can be reinterpreted as a deep neural
+  network autoencoder, enabling joint end-to-end optimization of all transmitter and
+  receiver components in a single training process.
+the_trick: Represent the entire communications pipeline—transmitter, noisy channel,
+  and receiver—as one differentiable deep neural network autoencoder, where the channel
+  is modeled as a stochastic noise layer with fixed variance and the whole system
+  is trained end-to-end via stochastic gradient descent on a chosen loss such as block
+  error rate. This collapses the traditionally modular design chain into a single
+  optimization surface, allowing the network to discover joint coding, modulation,
+  and detection strategies that no individually optimized block could achieve.
+counterfactual: Without the end-to-end autoencoder framing, the transmitter and receiver
+  remain rigidly modular, each optimized in isolation against tractable mathematical
+  models that only approximately capture real-world imperfections like non-linear
+  amplifiers and finite-resolution quantization. This modular separation is known
+  to be sub-optimal for many practical channels and short block lengths, and attempts
+  at joint optimization via factor graphs lead to unwieldy, computationally complex
+  systems.
 enabling_conditions:
-- Stochastic gradient descent can propagate through the noisy channel layer during training
-- The channel noise model (additive Gaussian with known variance) is differentiable in expectation via
-  sampling
-- A normalization layer enforces physical transmit constraints (e.g., fixed energy) without breaking gradient
-  flow
+- Stochastic gradient descent can propagate through the noisy channel layer during
+  training
+- The channel noise model (additive Gaussian with known variance) is differentiable
+  in expectation via sampling
+- A normalization layer enforces physical transmit constraints (e.g., fixed energy)
+  without breaking gradient flow
 - The message set size M is small enough for one-hot encoding to remain tractable
-- A categorical cross-entropy loss provides a well-defined optimization objective over all possible messages
+- A categorical cross-entropy loss provides a well-defined optimization objective
+  over all possible messages
 problem_structure:
-  objects: Discrete messages s encoded as one-hot vectors in R^M, continuous transmitted signals x in
-    R^n, noisy channel observations y, and probability distributions p over M messages produced by the
-    receiver.
-  unknown: The optimal mappings from messages to transmitted signals (transmitter network) and from noisy
-    observations to message probabilities (receiver network), jointly optimized for end-to-end performance.
-  constraints: Transmitted signals must satisfy physical energy constraints (||x||_2^2 = n). The channel
-    adds zero-mean Gaussian noise with covariance beta*I where beta = (2*R*Eb/N0)^(-1). The receiver output
-    must be a valid probability distribution over M messages.
-  objective: Minimize block error rate (BLER) or equivalently maximize mutual information between transmitted
-    and received messages, optimized end-to-end over both transmitter and receiver parameters.
-  regime: Finite block-length, finite-order modulation regimes where classical information-theoretic optimality
-    (e.g., separation theorems) does not apply and practical imperfections matter.
-  invariants: The transmit energy constraint ||x||_2^2 = n is enforced by a normalization layer. The noise
-    variance beta is determined solely by the signal-to-noise ratio and communication rate, independent
-    of the learned parameters.
+  objects: Discrete messages s encoded as one-hot vectors in R^M, continuous transmitted
+    signals x in R^n, noisy channel observations y, and probability distributions
+    p over M messages produced by the receiver.
+  unknown: The optimal mappings from messages to transmitted signals (transmitter
+    network) and from noisy observations to message probabilities (receiver network),
+    jointly optimized for end-to-end performance.
+  constraints: Transmitted signals must satisfy physical energy constraints (||x||_2^2
+    = n). The channel adds zero-mean Gaussian noise with covariance beta*I where beta
+    = (2*R*Eb/N0)^(-1). The receiver output must be a valid probability distribution
+    over M messages.
+  objective: Minimize block error rate (BLER) or equivalently maximize mutual information
+    between transmitted and received messages, optimized end-to-end over both transmitter
+    and receiver parameters.
+  regime: Finite block-length, finite-order modulation regimes where classical information-theoretic
+    optimality (e.g., separation theorems) does not apply and practical imperfections
+    matter.
+  invariants: The transmit energy constraint ||x||_2^2 = n is enforced by a normalization
+    layer. The noise variance beta is determined solely by the signal-to-noise ratio
+    and communication rate, independent of the learned parameters.
 failed_attempts:
-- approach: Modular signal processing chain with independently optimized blocks (source coding, channel
-    coding, modulation, equalization)
+- approach: Modular signal processing chain with independently optimized blocks (source
+    coding, channel coding, modulation, equalization)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The modular design philosophy creates rigid boundaries that prevent joint optimization,
-    and individually optimized processing blocks are not guaranteed to achieve the best possible end-to-end
-    performance, especially for practical channels with non-linearities and short block lengths.
+  why_it_failed: The modular design philosophy creates rigid boundaries that prevent
+    joint optimization, and individually optimized processing blocks are not guaranteed
+    to achieve the best possible end-to-end performance, especially for practical
+    channels with non-linearities and short block lengths.
   span: s:012
 - approach: Machine learning applied only to individual receiver processing tasks
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Essentially all prior applications of machine learning to communications focused on individual
-    receiver processing tasks alone, while the consideration of the transmitter or a full end-to-end system
-    was entirely missing, leaving the transmitter sub-optimal and unoptimized.
+  why_it_failed: Essentially all prior applications of machine learning to communications
+    focused on individual receiver processing tasks alone, while the consideration
+    of the transmitter or a full end-to-end system was entirely missing, leaving the
+    transmitter sub-optimal and unoptimized.
   span: s:015
 - approach: Joint optimization via factor graphs
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Attempts to jointly optimize components using factor graphs provide some gains but lead
-    to unwieldy and computationally complex systems that are impractical for real deployment.
+  why_it_failed: Attempts to jointly optimize components using factor graphs provide
+    some gains but lead to unwieldy and computationally complex systems that are impractical
+    for real deployment.
   span: s:012
-- approach: Classical signal processing algorithms assuming linear, stationary, Gaussian models
+- approach: Classical signal processing algorithms assuming linear, stationary, Gaussian
+    models
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Traditional signal processing algorithms are provably optimal for tractable mathematical
-    models, but practical systems contain many imperfections and non-linearities—such as non-linear power
-    amplifiers and finite-resolution quantization—that can only be approximately captured by these tractable
-    models.
+  why_it_failed: Traditional signal processing algorithms are provably optimal for
+    tractable mathematical models, but practical systems contain many imperfections
+    and non-linearities—such as non-linear power amplifiers and finite-resolution
+    quantization—that can only be approximately captured by these tractable models.
   span: s:011
 operator_interface:
   requires:
   - A finite discrete message set of size M representable as one-hot vectors in R^M
-  - A differentiable channel model parameterized by a fixed-variance stochastic noise layer inserted into
-    the forward pass
-  - A trainable end-to-end loss function (e.g., categorical cross-entropy or BLER surrogate) defined over
-    the full message set
-  - A normalization layer at the transmitter output to enforce physical output constraints (e.g., fixed
-    energy)
+  - A differentiable channel model parameterized by a fixed-variance stochastic noise
+    layer inserted into the forward pass
+  - A trainable end-to-end loss function (e.g., categorical cross-entropy or BLER
+    surrogate) defined over the full message set
+  - A normalization layer at the transmitter output to enforce physical output constraints
+    (e.g., fixed energy)
   produces:
-  - A jointly optimized transmitter-receiver representation pair (encoder-decoder) that is robust to the
-    modeled channel impairments
-  - Learned signal constellations that converge to recognizable structured geometries without explicit
-    domain knowledge
-  - End-to-end performance at or above modular baselines for the tested operating regimes
+  - A jointly optimized transmitter-receiver representation pair (encoder-decoder)
+    that is robust to the modeled channel impairments
+  - Learned signal constellations that converge to recognizable structured geometries
+    without explicit domain knowledge
+  - End-to-end performance at or above modular baselines for the tested operating
+    regimes
   conflicts_with:
-  - Very large message cardinality M where one-hot encoding and full training-set enumeration become intractable
-  - Channel models that are non-differentiable or cannot be embedded as a stochastic layer in the forward
-    pass
-  - Scenarios requiring strict modular interpretability of individual signal-processing blocks
+  - Very large message cardinality M where one-hot encoding and full training-set
+    enumeration become intractable
+  - Channel models that are non-differentiable or cannot be embedded as a stochastic
+    layer in the forward pass
+  - Scenarios requiring strict modular interpretability of individual signal-processing
+    blocks
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A modular pipeline of independently optimized stages is reinterpreted as a single differentiable
-    autoencoder with a stochastic noise layer injected mid-pipeline, enabling joint end-to-end optimization
-    of all stages via gradient descent on a task-level loss.
+  abstract_form: 'A modular pipeline of independently optimized stages is reinterpreted
+    as a single differentiable autoencoder with a stochastic noise layer injected
+    mid-pipeline, enabling joint end-to-end optimization of all stages via gradient
+    descent on a task-level loss.
 
     '
-  before_state: 'A multi-stage pipeline where each stage (encoding, modulation, channel, equalization,
-    decoding) is designed and optimized in isolation under a modular design philosophy, with rigid boundaries
-    preventing cross-stage gradient flow.
+  before_state: 'A multi-stage pipeline where each stage (encoding, modulation, channel,
+    equalization, decoding) is designed and optimized in isolation under a modular
+    design philosophy, with rigid boundaries preventing cross-stage gradient flow.
 
     '
-  obstacle: 'Individually optimized stages are provably sub-optimal end-to-end for many practical regimes;
-    real-world imperfections and nonlinearities cannot be captured by tractable per-stage mathematical
-    models, and joint optimization via traditional methods (e.g., factor graphs) leads to unwieldy complexity.
+  obstacle: 'Individually optimized stages are provably sub-optimal end-to-end for
+    many practical regimes; real-world imperfections and nonlinearities cannot be
+    captured by tractable per-stage mathematical models, and joint optimization via
+    traditional methods (e.g., factor graphs) leads to unwieldy complexity.
 
     '
-  transformation: 'Replace the entire modular pipeline with a single autoencoder architecture: a feedforward
-    encoder maps discrete inputs through dense layers to a constrained continuous representation; a fixed-variance
-    stochastic noise layer models the channel; a feedforward decoder maps noisy observations to a probability
-    distribution over discrete outputs; the full stack is trained end-to-end via SGD on a categorical
+  transformation: 'Replace the entire modular pipeline with a single autoencoder architecture:
+    a feedforward encoder maps discrete inputs through dense layers to a constrained
+    continuous representation; a fixed-variance stochastic noise layer models the
+    channel; a feedforward decoder maps noisy observations to a probability distribution
+    over discrete outputs; the full stack is trained end-to-end via SGD on a categorical
     loss.
 
     '
-  invariant_exploited: 'The composition of differentiable mappings admits a valid gradient path through
-    the stochastic noise layer (via reparameterization or sampling), allowing the chain rule to propagate
-    task-level loss signals across all stages simultaneously, which modular designs structurally cannot
-    do.
+  invariant_exploited: 'The composition of differentiable mappings admits a valid
+    gradient path through the stochastic noise layer (via reparameterization or sampling),
+    allowing the chain rule to propagate task-level loss signals across all stages
+    simultaneously, which modular designs structurally cannot do.
 
     '
-  cost_paid: 'One-hot encoding of the message set scales as O(M), making the approach intractable for
-    large M; the full training set of all M messages must be enumerated; the learned solution is channel-model-specific
-    and does not generalize without retraining; no theoretical optimality guarantee is provided—only empirical
-    benchmarking against known baselines.
+  cost_paid: 'One-hot encoding of the message set scales as O(M), making the approach
+    intractable for large M; the full training set of all M messages must be enumerated;
+    the learned solution is channel-model-specific and does not generalize without
+    retraining; no theoretical optimality guarantee is provided—only empirical benchmarking
+    against known baselines.
 
     '
   preconditions:
   - The message set is finite and small enough to enumerate as one-hot vectors
-  - The channel can be modeled as an additive stochastic noise layer with known or estimable variance
+  - The channel can be modeled as an additive stochastic noise layer with known or
+    estimable variance
   - A differentiable loss function over the full message set is available for training
-  - A normalization or projection layer exists to enforce physical constraints on the transmitted representation
+  - A normalization or projection layer exists to enforce physical constraints on
+    the transmitted representation
   failure_modes:
-  - One-hot encoding becomes intractable for very large message cardinalities (e.g., high-order modulation
-    or long block lengths)
-  - Non-differentiable or adversarial channel models cannot be embedded as a stochastic layer, breaking
-    the gradient path
-  - The learned solution may overfit to the specific channel model used during training and fail to generalize
-    to unseen channel conditions without retraining
-  - No theoretical guarantee of matching or exceeding optimal modular performance outside the tested operating
-    regimes
+  - One-hot encoding becomes intractable for very large message cardinalities (e.g.,
+    high-order modulation or long block lengths)
+  - Non-differentiable or adversarial channel models cannot be embedded as a stochastic
+    layer, breaking the gradient path
+  - The learned solution may overfit to the specific channel model used during training
+    and fail to generalize to unseen channel conditions without retraining
+  - No theoretical guarantee of matching or exceeding optimal modular performance
+    outside the tested operating regimes
 sources:
 - id: ARXIV-1702.00832
   title: An Introduction to Deep Learning for the Physical Layer
@@ -195,6 +217,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

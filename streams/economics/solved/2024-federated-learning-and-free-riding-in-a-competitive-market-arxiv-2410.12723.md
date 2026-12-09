@@ -12,115 +12,135 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 7d9644dc7a4f584cfcb49cb686efcc8c00a7cdacc70be220149416d572a13633
-one_sentence_insight: Firms in a competitive market still fully contribute data to federated learning
-  because quality-driven profit gains outweigh the competitive damage of helping a rival.
-the_trick: Embed the FL data-contribution decision inside a three-stage Hotelling-style price-competition
-  game so that free-riding is priced through its downstream effect on the rival's product quality, demand,
-  and profit rather than treated as an abstract incentive problem. Backward induction then reveals that
-  the positive own-quality effect always dominates the negative rival-boost effect, making full contribution
+one_sentence_insight: Firms in a competitive market still fully contribute data to
+  federated learning because quality-driven profit gains outweigh the competitive
+  damage of helping a rival.
+the_trick: Embed the FL data-contribution decision inside a three-stage Hotelling-style
+  price-competition game so that free-riding is priced through its downstream effect
+  on the rival's product quality, demand, and profit rather than treated as an abstract
+  incentive problem. Backward induction then reveals that the positive own-quality
+  effect always dominates the negative rival-boost effect, making full contribution
   the equilibrium even under free-riding incentives.
-counterfactual: Without the competitive-market pricing layer, the benefit of free-riding—helping a rival
-  improve quality, expand market share, and raise profits—remains invisible, so one cannot predict when
-  FL formation actually collapses. The dominant firm's reluctance to form FL would appear unexplainable
-  rather than being driven by product substitutability γ and the data gap D₁ − D₂.
+counterfactual: Without the competitive-market pricing layer, the benefit of free-riding—helping
+  a rival improve quality, expand market share, and raise profits—remains invisible,
+  so one cannot predict when FL formation actually collapses. The dominant firm's
+  reluctance to form FL would appear unexplainable rather than being driven by product
+  substitutability γ and the data gap D₁ − D₂.
 enabling_conditions:
-- Concavity of the quality-improvement function f(·), ensuring diminishing returns to data and bounding
-  the free-rider's quality advantage
-- Differentiated-duopoly demand structure with substitution degree γ ∈ [0,1] linking quality improvements
-  to prices and profits
-- No information overlap between firms' datasets and symmetric training effectiveness under FL
+- Concavity of the quality-improvement function f(·), ensuring diminishing returns
+  to data and bounding the free-rider's quality advantage
+- Differentiated-duopoly demand structure with substitution degree γ ∈ [0,1] linking
+  quality improvements to prices and profits
+- No information overlap between firms' datasets and symmetric training effectiveness
+  under FL
 - Zero marginal production cost assumption
 problem_structure:
-  objects: Two competing firms with baseline qualities v₁, v₂, private data holdings D₁, D₂, a concave
-    increasing quality function f(·), and a product-substitutability parameter γ ∈ [0,1] in a linear differentiated-duopoly
-    demand system.
-  unknown: Whether each firm contributes all its data under FL, whether FL forms at all (equilibrium participation),
-    and the threshold conditions on γ and D₂ that determine FL viability.
-  constraints: f(·) must be concave and increasing; γ ∈ [0,1]; zero marginal cost; no data overlap; symmetric
-    FL training; three-stage sequential game (contribute → price → demand realization).
-  objective: Prove that full data contribution is the Nash equilibrium under FL (Lemma 2), derive the
-    Theorem 1 ratio condition for dominant-firm FL participation, and characterize comparative statics
-    of FL formation.
-  regime: Two-firm duopoly with finite data pools; no asymptotic or large-sample regime—results hold for
-    all parameter values satisfying the structural constraints.
-  invariants: The weaker firm always prefers FL (Π₂ᶠˡ > Π₂ᵐˡ unconditionally); the quality function's
-    concavity ensures diminishing returns to pooled data; the equilibrium pricing formula pᵢ = [(2−γ²)vᵢ
-    − γv₋ᵢ] / (4−γ²) is invariant to the FL/ML regime, changing only through quality inputs.
+  objects: Two competing firms with baseline qualities v₁, v₂, private data holdings
+    D₁, D₂, a concave increasing quality function f(·), and a product-substitutability
+    parameter γ ∈ [0,1] in a linear differentiated-duopoly demand system.
+  unknown: Whether each firm contributes all its data under FL, whether FL forms at
+    all (equilibrium participation), and the threshold conditions on γ and D₂ that
+    determine FL viability.
+  constraints: f(·) must be concave and increasing; γ ∈ [0,1]; zero marginal cost;
+    no data overlap; symmetric FL training; three-stage sequential game (contribute
+    → price → demand realization).
+  objective: Prove that full data contribution is the Nash equilibrium under FL (Lemma
+    2), derive the Theorem 1 ratio condition for dominant-firm FL participation, and
+    characterize comparative statics of FL formation.
+  regime: Two-firm duopoly with finite data pools; no asymptotic or large-sample regime—results
+    hold for all parameter values satisfying the structural constraints.
+  invariants: The weaker firm always prefers FL (Π₂ᶠˡ > Π₂ᵐˡ unconditionally); the
+    quality function's concavity ensures diminishing returns to pooled data; the equilibrium
+    pricing formula pᵢ = [(2−γ²)vᵢ − γv₋ᵢ] / (4−γ²) is invariant to the FL/ML regime,
+    changing only through quality inputs.
 failed_attempts:
 - approach: Repeated-game punishment mechanisms to deter free-riding in FL
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These approaches focused on non-competitive settings and did not internalize how free-riding
-    interacts with product-market competition, leaving the downstream profit effects of helping a rival
-    invisible and unable to predict when FL formation actually collapses.
+  why_it_failed: These approaches focused on non-competitive settings and did not
+    internalize how free-riding interacts with product-market competition, leaving
+    the downstream profit effects of helping a rival invisible and unable to predict
+    when FL formation actually collapses.
   span: s:010
 - approach: Fairness metrics and contractual penalties for FL contribution
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Fairness and contract-based approaches treated free-riding as an abstract incentive problem
-    without connecting the FL contribution decision to a differentiated-duopoly demand system where quality
-    improvements feed back into strategic pricing and profit.
+  why_it_failed: Fairness and contract-based approaches treated free-riding as an
+    abstract incentive problem without connecting the FL contribution decision to
+    a differentiated-duopoly demand system where quality improvements feed back into
+    strategic pricing and profit.
   span: s:011
 - approach: Standalone FL contribution models without competitive pricing layer
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without a competitive pricing layer, the benefit of free-riding—helping a rival improve
-    product quality, expand its market share, and raise profits—remains unobservable, so these models
-    cannot identify the conditions under which FL formation collapses or persists.
+  why_it_failed: Without a competitive pricing layer, the benefit of free-riding—helping
+    a rival improve product quality, expand its market share, and raise profits—remains
+    unobservable, so these models cannot identify the conditions under which FL formation
+    collapses or persists.
   span: s:009
 operator_interface:
   requires:
-  - Two or more agents whose private contributions feed a shared quality or capability function
-  - A downstream competitive stage where quality translates into strategic advantage (price, demand, or
-    payoff)
-  - A concave increasing aggregation function mapping pooled contributions to shared quality
-  - A measurable substitutability or interaction parameter governing how much one agent's gain hurts another
+  - Two or more agents whose private contributions feed a shared quality or capability
+    function
+  - A downstream competitive stage where quality translates into strategic advantage
+    (price, demand, or payoff)
+  - A concave increasing aggregation function mapping pooled contributions to shared
+    quality
+  - A measurable substitutability or interaction parameter governing how much one
+    agent's gain hurts another
   produces:
-  - A participation-stability condition (threshold on interaction strength and contribution asymmetry)
-    determining whether collaboration forms
-  - A proof that full contribution is individually rational at the contribution stage despite free-riding
-    incentives
-  - Comparative statics showing which parameter shifts move the system toward or away from collaboration
+  - A participation-stability condition (threshold on interaction strength and contribution
+    asymmetry) determining whether collaboration forms
+  - A proof that full contribution is individually rational at the contribution stage
+    despite free-riding incentives
+  - Comparative statics showing which parameter shifts move the system toward or away
+    from collaboration
   conflicts_with:
-  - Near-perfect substitutability between agents' outputs (interaction parameter approaching its upper
-    bound)
-  - Asymmetric contribution where the weaker agent holds disproportionately more of the critical resource
-  - Non-concave or non-monotone aggregation functions where marginal returns do not diminish
-  - Multi-agent settings where pairwise profit decomposition does not extend to N>2 participants without
-    additional structure
+  - Near-perfect substitutability between agents' outputs (interaction parameter approaching
+    its upper bound)
+  - Asymmetric contribution where the weaker agent holds disproportionately more of
+    the critical resource
+  - Non-concave or non-monotone aggregation functions where marginal returns do not
+    diminish
+  - Multi-agent settings where pairwise profit decomposition does not extend to N>2
+    participants without additional structure
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Embed a resource-pooling decision inside a multi-stage game where backward induction
-    reveals that a concave aggregation of pooled resources always raises the contributor''s own payoff
-    enough to offset the competitive damage of helping a rival, yielding a closed-form threshold on the
-    interaction parameter for collaboration viability.
+  abstract_form: 'Embed a resource-pooling decision inside a multi-stage game where
+    backward induction reveals that a concave aggregation of pooled resources always
+    raises the contributor''s own payoff enough to offset the competitive damage of
+    helping a rival, yielding a closed-form threshold on the interaction parameter
+    for collaboration viability.
 
     '
-  before_state: 'N agents each hold private resources; each faces a binary choice to pool or withhold;
-    a downstream competitive stage converts pooled quality into strategic payoffs; free-riding incentives
-    exist because pooling benefits rivals.
+  before_state: 'N agents each hold private resources; each faces a binary choice
+    to pool or withhold; a downstream competitive stage converts pooled quality into
+    strategic payoffs; free-riding incentives exist because pooling benefits rivals.
 
     '
-  obstacle: 'Without a downstream competitive pricing or payoff layer, the net effect of contributing
-    (own gain minus rival gain) cannot be evaluated, so the contribution decision remains indeterminate
-    and collaboration may spuriously appear unstable.
+  obstacle: 'Without a downstream competitive pricing or payoff layer, the net effect
+    of contributing (own gain minus rival gain) cannot be evaluated, so the contribution
+    decision remains indeterminate and collaboration may spuriously appear unstable.
 
     '
-  transformation: 'Construct a three-stage sequential game (pool → compete → realize payoff), solve the
-    competitive sub-game in closed form via Nash equilibrium, then substitute equilibrium payoffs back
-    into the pooling stage to compare pooled vs. withheld profits, exploiting concavity of the aggregation
-    function to show the own-gain term dominates the rival-gain term.
+  transformation: 'Construct a three-stage sequential game (pool → compete → realize
+    payoff), solve the competitive sub-game in closed form via Nash equilibrium, then
+    substitute equilibrium payoffs back into the pooling stage to compare pooled vs.
+    withheld profits, exploiting concavity of the aggregation function to show the
+    own-gain term dominates the rival-gain term.
 
     '
-  invariant_exploited: 'Concavity of the aggregation function ensures diminishing marginal returns, which
-    bounds the free-rider''s quality advantage and guarantees the ratio of marginal quality gains stays
-    within a finite interval; the Nash-equilibrium profit formula is a smooth quadratic form in qualities,
-    making the sign of the profit difference analytically tractable.
+  invariant_exploited: 'Concavity of the aggregation function ensures diminishing
+    marginal returns, which bounds the free-rider''s quality advantage and guarantees
+    the ratio of marginal quality gains stays within a finite interval; the Nash-equilibrium
+    profit formula is a smooth quadratic form in qualities, making the sign of the
+    profit difference analytically tractable.
 
     '
-  cost_paid: 'Requires closed-form solvability of the downstream competitive sub-game (restricts to linear-quadratic
-    or similar structures); assumes no resource overlap between agents; assumes symmetric training or
-    processing effectiveness; limited to pairwise analysis unless extended.
+  cost_paid: 'Requires closed-form solvability of the downstream competitive sub-game
+    (restricts to linear-quadratic or similar structures); assumes no resource overlap
+    between agents; assumes symmetric training or processing effectiveness; limited
+    to pairwise analysis unless extended.
 
     '
   preconditions:
@@ -129,11 +149,13 @@ operator_card:
   - Payoff is a smooth function of quality differences with a single interaction parameter
   - Agents' resources are non-overlapping (independent information or inputs)
   failure_modes:
-  - Interaction parameter exceeds the derived threshold, causing the dominant agent to reject collaboration
-  - Resource asymmetry reverses (weaker agent holds more), invalidating the assumed profit ordering
+  - Interaction parameter exceeds the derived threshold, causing the dominant agent
+    to reject collaboration
+  - Resource asymmetry reverses (weaker agent holds more), invalidating the assumed
+    profit ordering
   - Aggregation function is non-concave, breaking the dominance of own-gain over rival-gain
-  - Extension to N>2 agents where pairwise decomposition fails and multi-lateral free-riding creates new
-    equilibria
+  - Extension to N>2 agents where pairwise decomposition fails and multi-lateral free-riding
+    creates new equilibria
 sources:
 - id: ARXIV-2410.12723
   title: Federated Learning and Free-riding in a Competitive Market
@@ -178,6 +200,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

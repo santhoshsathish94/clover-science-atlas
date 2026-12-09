@@ -12,136 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 80f05ca496fe615d0eb2ee4cd90ead204bd6289c8272914e72e7325092b386a5
-one_sentence_insight: Green and Tao prove primes contain arbitrarily long arithmetic progressions by embedding
-  them inside a pseudorandom measure of almost primes where Szemerédi's theorem can be applied via a transference
-  principle.
-the_trick: 'The key mechanism is a transference principle: construct a pseudorandom measure ν concentrated
-  on almost primes (verified via Goldston–Yıldırım''s linear forms and correlation conditions), then show
-  that any nonnegative function f dominated by ν with positive relative density inherits the arithmetic-progression
-  count guaranteed by Szemerédi''s theorem. This bypasses the zero-density barrier because Szemerédi''s
+one_sentence_insight: Green and Tao prove primes contain arbitrarily long arithmetic
+  progressions by embedding them inside a pseudorandom measure of almost primes where
+  Szemerédi's theorem can be applied via a transference principle.
+the_trick: 'The key mechanism is a transference principle: construct a pseudorandom
+  measure ν concentrated on almost primes (verified via Goldston–Yıldırım''s linear
+  forms and correlation conditions), then show that any nonnegative function f dominated
+  by ν with positive relative density inherits the arithmetic-progression count guaranteed
+  by Szemerédi''s theorem. This bypasses the zero-density barrier because Szemerédi''s
   theorem is applied relative to ν rather than to the constant measure on the integers.'
-counterfactual: Without the transference principle, Szemerédi's theorem requires positive density, but
-  the primes have density ~1/log N tending to zero, so the theorem simply does not apply to them. Even
-  the W-trick only raises the effective density to ~log log N / log N, which still vanishes asymptotically.
+counterfactual: Without the transference principle, Szemerédi's theorem requires positive
+  density, but the primes have density ~1/log N tending to zero, so the theorem simply
+  does not apply to them. Even the W-trick only raises the effective density to ~log
+  log N / log N, which still vanishes asymptotically.
 enabling_conditions:
-- Existence of a pseudorandom measure ν with E(ν) = 1 + o(1) satisfying the linear forms condition and
-  correlation condition
-- A construction of ν from truncated divisor sums on almost primes whose pseudorandomness can be verified
-  via Goldston–Yıldırım methods
-- The primes (or a large fraction) embeddable as f ≤ ν with E(f) ≥ δ for fixed δ > 0
-- Szemerédi's theorem in its function (measure) form, guaranteeing AP counts for any nonnegative f with
-  E(f) ≥ δ
-- Gowers U^{k-1} norm machinery and the generalized von Neumann theorem to control AP counts relative
-  to ν
+- Existence of a pseudorandom measure ν with E(ν) = 1 + o(1) satisfying the linear
+  forms condition and correlation condition
+- A construction of ν from truncated divisor sums on almost primes whose pseudorandomness
+  can be verified via Goldston–Yıldırım methods
+- The primes (or a large fraction) embeddable as f ≤ ν with E(f) ≥ δ for fixed δ >
+  0
+- Szemerédi's theorem in its function (measure) form, guaranteeing AP counts for any
+  nonnegative f with E(f) ≥ δ
+- Gowers U^{k-1} norm machinery and the generalized von Neumann theorem to control
+  AP counts relative to ν
 problem_structure:
-  objects: The set of prime numbers up to N, arithmetic progressions of length k, pseudorandom measures
-    ν on Z_N, nonnegative functions f dominated by ν, Gowers uniformity norms U^d, and linear forms conditions
-    on measures.
-  unknown: Whether arbitrarily long arithmetic progressions exist within the primes, and a lower bound
-    on their count among primes up to N.
-  constraints: The primes have density ~1/log N → 0, so Szemerédi's theorem (requiring positive density)
-    cannot be applied directly. The measure ν must satisfy both the linear forms condition (joint independence
-    of shifted copies) and the correlation condition (upper bound on higher correlations). The function
-    f must satisfy 0 ≤ f ≤ ν pointwise.
-  objective: Prove that for every k there exist k-term arithmetic progressions in the primes, with a quantitative
-    lower bound of the form (γ(k) + o(1)) N² / log^k N on their count.
-  regime: Asymptotic regime N → ∞ with k fixed; the density of primes vanishes logarithmically, placing
-    the problem in a zero-density setting where classical density-based combinatorial theorems break down.
-  invariants: The expectation E(ν) = 1 + o(1) is preserved; the linear forms condition ensures ν behaves
-    like the constant measure 1 under joint shifts; Gowers U^{d-1} norm monotonicity ‖f‖_{U^{d-1}} ≤ ‖f‖_{U^d}
-    is preserved throughout the Cauchy-Schwarz iteration.
+  objects: The set of prime numbers up to N, arithmetic progressions of length k,
+    pseudorandom measures ν on Z_N, nonnegative functions f dominated by ν, Gowers
+    uniformity norms U^d, and linear forms conditions on measures.
+  unknown: Whether arbitrarily long arithmetic progressions exist within the primes,
+    and a lower bound on their count among primes up to N.
+  constraints: The primes have density ~1/log N → 0, so Szemerédi's theorem (requiring
+    positive density) cannot be applied directly. The measure ν must satisfy both
+    the linear forms condition (joint independence of shifted copies) and the correlation
+    condition (upper bound on higher correlations). The function f must satisfy 0
+    ≤ f ≤ ν pointwise.
+  objective: Prove that for every k there exist k-term arithmetic progressions in
+    the primes, with a quantitative lower bound of the form (γ(k) + o(1)) N² / log^k
+    N on their count.
+  regime: Asymptotic regime N → ∞ with k fixed; the density of primes vanishes logarithmically,
+    placing the problem in a zero-density setting where classical density-based combinatorial
+    theorems break down.
+  invariants: The expectation E(ν) = 1 + o(1) is preserved; the linear forms condition
+    ensures ν behaves like the constant measure 1 under joint shifts; Gowers U^{d-1}
+    norm monotonicity ‖f‖_{U^{d-1}} ≤ ‖f‖_{U^d} is preserved throughout the Cauchy-Schwarz
+    iteration.
 failed_attempts:
 - approach: Direct application of Szemerédi's theorem to the primes
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Szemerédi's theorem requires a subset of the integers with positive density, but the
-    primes have density ~1/log N which tends to zero as N → ∞, so the theorem's hypotheses are not satisfied.
+  why_it_failed: Szemerédi's theorem requires a subset of the integers with positive
+    density, but the primes have density ~1/log N which tends to zero as N → ∞, so
+    the theorem's hypotheses are not satisfied.
   span: s:001
-- approach: Exploiting quantitative bounds in Szemerédi's theorem (Gowers' tower-type bound)
+- approach: Exploiting quantitative bounds in Szemerédi's theorem (Gowers' tower-type
+    bound)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Gowers' bound N₀(δ,k) ≤ 2^{2^{δ^{-c_k}}} is far too large; one would need something just
-    slightly weaker than 2^{c_k δ^{-1}} for the primes' density ~1/log N to exceed the threshold, and
-    Rankin's lower bound on N₀ shows this is hopeless.
+  why_it_failed: Gowers' bound N₀(δ,k) ≤ 2^{2^{δ^{-c_k}}} is far too large; one would
+    need something just slightly weaker than 2^{c_k δ^{-1}} for the primes' density
+    ~1/log N to exceed the threshold, and Rankin's lower bound on N₀ shows this is
+    hopeless.
   span: s:004
 - approach: The W-trick (passing to a subprogression of common difference 2×3×5×⋯×w(N))
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The W-trick raises the effective density of primes to ~log log N / log N, but this still
-    tends to zero as N → ∞, so it does not achieve the positive density required by Szemerédi's theorem.
+  why_it_failed: The W-trick raises the effective density of primes to ~log log N
+    / log N, but this still tends to zero as N → ∞, so it does not achieve the positive
+    density required by Szemerédi's theorem.
   span: s:004
 operator_interface:
   requires:
-  - A pseudorandom measure ν on Z_N satisfying the linear forms condition (joint independence of ν under
-    non-proportional linear forms) and the correlation condition (upper bound via weight functions with
-    bounded moments)
-  - A nonnegative function f dominated pointwise by ν with E(f) ≥ δ > 0 (positive relative density inside
-    the pseudorandom envelope)
-  - The modulus N must be prime and sufficiently large to allow inversion of integers 1,…,k in Z_N
+  - A pseudorandom measure ν on Z_N satisfying the linear forms condition (joint independence
+    of ν under non-proportional linear forms) and the correlation condition (upper
+    bound via weight functions with bounded moments)
+  - A nonnegative function f dominated pointwise by ν with E(f) ≥ δ > 0 (positive
+    relative density inside the pseudorandom envelope)
+  - The modulus N must be prime and sufficiently large to allow inversion of integers
+    1,…,k in Z_N
   produces:
-  - A lower bound E(f(x)f(x+r)⋯f(x+(k−1)r)) ≥ c(k,δ) − o(1) on the count of k-term arithmetic progressions
-    weighted by f, guaranteeing existence of arbitrarily long progressions in the support of f
-  - Gowers U^{k−1} norm control ‖ν‖_{U^{k−1}} = 1 + o(1), certifying that the pseudorandom measure is
-    asymptotically indistinguishable from the uniform measure in all Gowers norms up to order k−1
+  - A lower bound E(f(x)f(x+r)⋯f(x+(k−1)r)) ≥ c(k,δ) − o(1) on the count of k-term
+    arithmetic progressions weighted by f, guaranteeing existence of arbitrarily long
+    progressions in the support of f
+  - Gowers U^{k−1} norm control ‖ν‖_{U^{k−1}} = 1 + o(1), certifying that the pseudorandom
+    measure is asymptotically indistinguishable from the uniform measure in all Gowers
+    norms up to order k−1
   conflicts_with:
-  - When the target set cannot be enveloped by any measure satisfying the linear forms condition with
-    o(1) error (e.g., sets with strong multiplicative structure that violates joint independence of linear
-    forms)
-  - When the required quantitative decay rate o_{k,δ}(1) in the transference step exceeds the available
-    range, making the lower bound vacuous for the target parameters
+  - When the target set cannot be enveloped by any measure satisfying the linear forms
+    condition with o(1) error (e.g., sets with strong multiplicative structure that
+    violates joint independence of linear forms)
+  - When the required quantitative decay rate o_{k,δ}(1) in the transference step
+    exceeds the available range, making the lower bound vacuous for the target parameters
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A transference principle reduces a structured-but-sparse object to a dense object inside
-    a pseudorandom envelope, allowing a dense-regime theorem to be applied relative to the envelope rather
-    than to the uniform measure.
+  abstract_form: 'A transference principle reduces a structured-but-sparse object
+    to a dense object inside a pseudorandom envelope, allowing a dense-regime theorem
+    to be applied relative to the envelope rather than to the uniform measure.
 
     '
-  before_state: 'A target set S embedded in a large finite domain Z_N with natural density tending to
-    zero as N → ∞, making S too sparse for any dense-subset theorem to apply directly.
+  before_state: 'A target set S embedded in a large finite domain Z_N with natural
+    density tending to zero as N → ∞, making S too sparse for any dense-subset theorem
+    to apply directly.
 
     '
-  obstacle: 'The target set has vanishing density (e.g., ~1/log N), so Szemerédi-type theorems requiring
-    positive density cannot be invoked; moreover, the quantitative bounds in those theorems are tower-type,
-    so even a slight density increase (e.g., via a W-trick) is insufficient to make the bounds effective.
+  obstacle: 'The target set has vanishing density (e.g., ~1/log N), so Szemerédi-type
+    theorems requiring positive density cannot be invoked; moreover, the quantitative
+    bounds in those theorems are tower-type, so even a slight density increase (e.g.,
+    via a W-trick) is insufficient to make the bounds effective.
 
     '
-  transformation: 'Construct a pseudorandom measure ν on Z_N with E(ν) = 1 + o(1) that dominates the indicator
-    of a superset of S (i.e., 0 ≤ 1_S ≤ ν with E(1_S) ≥ δ). Verify that ν satisfies (i) the linear forms
-    condition (joint independence under non-proportional linear forms) and (ii) the correlation condition
-    (upper bound via bounded-moment weight functions). Then apply a transference theorem: any nonnegative
-    f ≤ ν with E(f) ≥ δ inherits the arithmetic-progression count lower bound c(k,δ) − o(1) from the dense
-    Szemerédi theorem, because the Gowers U^{k−1} norm of ν is 1 + o(1) and Cauchy-Schwarz iteration controls
-    the AP-counting multilinear form.
+  transformation: 'Construct a pseudorandom measure ν on Z_N with E(ν) = 1 + o(1)
+    that dominates the indicator of a superset of S (i.e., 0 ≤ 1_S ≤ ν with E(1_S)
+    ≥ δ). Verify that ν satisfies (i) the linear forms condition (joint independence
+    under non-proportional linear forms) and (ii) the correlation condition (upper
+    bound via bounded-moment weight functions). Then apply a transference theorem:
+    any nonnegative f ≤ ν with E(f) ≥ δ inherits the arithmetic-progression count
+    lower bound c(k,δ) − o(1) from the dense Szemerédi theorem, because the Gowers
+    U^{k−1} norm of ν is 1 + o(1) and Cauchy-Schwarz iteration controls the AP-counting
+    multilinear form.
 
     '
-  invariant_exploited: 'The Gowers U^{k−1} norm monotonicity and Cauchy-Schwarz inequality provide the
-    algebraic scaffold: ‖f‖_{U^{d−1}} ≤ ‖f‖_{U^d} and |⟨(f_ω)⟩_{U^d}| ≤ ∏_ω ‖f_ω‖_{U^d}, allowing iterative
-    reduction of a k-term AP count to a Gowers norm of the envelope, which is controlled by the linear
-    forms condition.
+  invariant_exploited: 'The Gowers U^{k−1} norm monotonicity and Cauchy-Schwarz inequality
+    provide the algebraic scaffold: ‖f‖_{U^{d−1}} ≤ ‖f‖_{U^d} and |⟨(f_ω)⟩_{U^d}|
+    ≤ ∏_ω ‖f_ω‖_{U^d}, allowing iterative reduction of a k-term AP count to a Gowers
+    norm of the envelope, which is controlled by the linear forms condition.
 
     '
-  cost_paid: 'The decay rate o_{k,δ}(1) in the transferred bound is significantly slower than in the original
-    dense Szemerédi theorem, depending on the decay rates in the linear forms and correlation conditions;
-    the resulting quantitative bound (γ(k)+o(1))N²/log^k N has a very small γ(k), far from the conjectured
-    explicit constant; the construction of ν requires deep sieve-theoretic input (truncated divisor sums
-    and Goldston–Yıldırım-type estimates).
+  cost_paid: 'The decay rate o_{k,δ}(1) in the transferred bound is significantly
+    slower than in the original dense Szemerédi theorem, depending on the decay rates
+    in the linear forms and correlation conditions; the resulting quantitative bound
+    (γ(k)+o(1))N²/log^k N has a very small γ(k), far from the conjectured explicit
+    constant; the construction of ν requires deep sieve-theoretic input (truncated
+    divisor sums and Goldston–Yıldırım-type estimates).
 
     '
   preconditions:
-  - Existence of a pseudorandom measure ν dominating the target set with positive relative density δ >
-    0
-  - The measure ν must satisfy the linear forms condition with o(1) error uniform in shift parameters
-  - The measure ν must satisfy the correlation condition with bounded-moment weight functions
+  - Existence of a pseudorandom measure ν dominating the target set with positive
+    relative density δ > 0
+  - The measure ν must satisfy the linear forms condition with o(1) error uniform
+    in shift parameters
+  - The measure ν must satisfy the correlation condition with bounded-moment weight
+    functions
   - The modulus N must be prime and large enough to invert integers 1,…,k in Z_N
   failure_modes:
-  - If no pseudorandom measure can be constructed that both dominates the target set and satisfies the
-    linear forms condition, the transference step fails entirely
-  - If the target set has too-low relative density inside any feasible envelope, the bound c(k,δ) − o(1)
-    becomes vacuous before the asymptotic regime kicks in
-  - The correlation condition provides only an upper bound, not an asymptotic, so it may be too weak to
-    control higher-order correlations in certain structured settings
-  - The argument requires pointwise domination |f_j| ≤ ν + ν_const in the Gowers norm control step; functions
-    exceeding this envelope cannot be handled
+  - If no pseudorandom measure can be constructed that both dominates the target set
+    and satisfies the linear forms condition, the transference step fails entirely
+  - If the target set has too-low relative density inside any feasible envelope, the
+    bound c(k,δ) − o(1) becomes vacuous before the asymptotic regime kicks in
+  - The correlation condition provides only an upper bound, not an asymptotic, so
+    it may be too weak to control higher-order correlations in certain structured
+    settings
+  - The argument requires pointwise domination |f_j| ≤ ν + ν_const in the Gowers norm
+    control step; functions exceeding this envelope cannot be handled
 sources:
 - id: W2097673562
   title: The primes contain arbitrarily long arithmetic progressions
@@ -189,6 +211,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

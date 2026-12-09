@@ -12,136 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5b7e01a88b931c31698fb4c286f1233f7e9547dfe594ff9bf81fa3d68dcfb074
-one_sentence_insight: A flat slab with both permittivity and permeability equal to −1 amplifies evanescent
-  waves back to full amplitude, defeating the classical diffraction limit to produce a perfect lens.
-the_trick: When ε = −1 and µ = −1 simultaneously, the slab's wave impedance matches free space so there
-  is zero reflection at either interface, and the negative phase velocity inside the slab exactly cancels
-  the positive phase accumulated by light propagating away from the source. Crucially, multiple internal
-  reflections between the two interfaces amplify evanescent waves by exp(+k_z d), perfectly restoring
+one_sentence_insight: A flat slab with both permittivity and permeability equal to
+  −1 amplifies evanescent waves back to full amplitude, defeating the classical diffraction
+  limit to produce a perfect lens.
+the_trick: When ε = −1 and µ = −1 simultaneously, the slab's wave impedance matches
+  free space so there is zero reflection at either interface, and the negative phase
+  velocity inside the slab exactly cancels the positive phase accumulated by light
+  propagating away from the source. Crucially, multiple internal reflections between
+  the two interfaces amplify evanescent waves by exp(+k_z d), perfectly restoring
   the sub-wavelength Fourier components that conventional lenses lose forever.
-counterfactual: Without negative refraction, evanescent waves carrying sub-wavelength image detail decay
-  exponentially with distance and no phase-only correction can recover their lost amplitude, so fine features
-  are permanently erased from the far-field image regardless of lens quality.
+counterfactual: Without negative refraction, evanescent waves carrying sub-wavelength
+  image detail decay exponentially with distance and no phase-only correction can
+  recover their lost amplitude, so fine features are permanently erased from the far-field
+  image regardless of lens quality.
 enabling_conditions:
-- Both ε and µ must equal −1 simultaneously to achieve impedance matching and evanescent amplification
-  at full wavelengths.
-- At optical frequencies where negative µ is unavailable, the electrostatic (quasi-static) limit must
-  hold so that all structure dimensions are much smaller than the wavelength and P-polarised fields depend
-  only on ε = −1.
-- Loss must be negligible; silver's small imaginary part of ε (≈ 0.4) introduces finite absorption that
-  degrades but does not eliminate the effect.
+- Both ε and µ must equal −1 simultaneously to achieve impedance matching and evanescent
+  amplification at full wavelengths.
+- At optical frequencies where negative µ is unavailable, the electrostatic (quasi-static)
+  limit must hold so that all structure dimensions are much smaller than the wavelength
+  and P-polarised fields depend only on ε = −1.
+- Loss must be negligible; silver's small imaginary part of ε (≈ 0.4) introduces finite
+  absorption that degrades but does not eliminate the effect.
 problem_structure:
-  objects: A 2D electromagnetic field from a point source, decomposed into a continuum of Fourier components
-    (propagating waves with real transverse wave vectors and evanescent waves with imaginary transverse
-    wave vectors), a parallel-sided slab of material with prescribed ε and µ, and vacuum regions on either
-    side.
-  unknown: The total transmission coefficient for each Fourier component (propagating and evanescent)
-    through the slab, and whether all components can be made to reconverge at a second focus with original
-    amplitudes intact.
-  constraints: Causality fixes the sign of the wave vector inside the medium (waves must decay away from
-    the interface). Energy conservation forbids amplification of propagating waves but permits amplification
-    of evanescent waves since they carry no net energy. The impedance-matching condition Z = Z₀ requires
-    ε = µ.
+  objects: A 2D electromagnetic field from a point source, decomposed into a continuum
+    of Fourier components (propagating waves with real transverse wave vectors and
+    evanescent waves with imaginary transverse wave vectors), a parallel-sided slab
+    of material with prescribed ε and µ, and vacuum regions on either side.
+  unknown: The total transmission coefficient for each Fourier component (propagating
+    and evanescent) through the slab, and whether all components can be made to reconverge
+    at a second focus with original amplitudes intact.
+  constraints: Causality fixes the sign of the wave vector inside the medium (waves
+    must decay away from the interface). Energy conservation forbids amplification
+    of propagating waves but permits amplification of evanescent waves since they
+    carry no net energy. The impedance-matching condition Z = Z₀ requires ε = µ.
   objective: Show that a slab with ε = −1 and µ = −1 reconstructs every Fourier component—propagating
-    and evanescent—at a distance d beyond the slab, thereby achieving resolution beyond the λ/2 diffraction
-    limit.
-  regime: Two-dimensional scalar wave optics; at optical frequencies the electrostatic limit (all dimensions
-    ≪ λ) with P-polarisation; at microwave frequencies the full double-negative regime is realisable with
-    engineered metamaterials.
-  invariants: The product of exponential decay outside the slab and exponential amplification inside the
-    slab equals unity for each evanescent component, making the restoration scale-invariant. The impedance-matching
-    condition (zero reflection) is preserved exactly at ε = µ = −1.
+    and evanescent—at a distance d beyond the slab, thereby achieving resolution beyond
+    the λ/2 diffraction limit.
+  regime: Two-dimensional scalar wave optics; at optical frequencies the electrostatic
+    limit (all dimensions ≪ λ) with P-polarisation; at microwave frequencies the full
+    double-negative regime is realisable with engineered metamaterials.
+  invariants: The product of exponential decay outside the slab and exponential amplification
+    inside the slab equals unity for each evanescent component, making the restoration
+    scale-invariant. The impedance-matching condition (zero reflection) is preserved
+    exactly at ε = µ = −1.
 failed_attempts:
 - approach: Conventional positive-index lens with phase correction
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A conventional lens can only apply a phase correction to each Fourier component so that
-    propagating waves reassemble into a focus, but it cannot amplify evanescent waves whose amplitudes
-    have decayed exponentially; correcting phase alone is useless when the wave has lost magnitude, so
-    sub-wavelength detail is irrecoverably lost.
+  why_it_failed: A conventional lens can only apply a phase correction to each Fourier
+    component so that propagating waves reassemble into a focus, but it cannot amplify
+    evanescent waves whose amplitudes have decayed exponentially; correcting phase
+    alone is useless when the wave has lost magnitude, so sub-wavelength detail is
+    irrecoverably lost.
   span: s:003
 - approach: Improved lens fabrication or better dielectrics
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The resolution limit k_x² + k_y² < ω²c⁻² is dictated by wave optics itself, not by engineering
-    tolerances, so polishing the lens surface or inventing slightly better dielectrics cannot overcome
-    the fundamental barrier.
+  why_it_failed: The resolution limit k_x² + k_y² < ω²c⁻² is dictated by wave optics
+    itself, not by engineering tolerances, so polishing the lens surface or inventing
+    slightly better dielectrics cannot overcome the fundamental barrier.
   span: s:002
 - approach: Increasing aperture size to capture more information
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Evanescent waves carry high spatial-frequency information but decay exponentially with
-    propagation distance; no increase in aperture size can recover components that have already lost amplitude
-    before reaching the lens.
+  why_it_failed: Evanescent waves carry high spatial-frequency information but decay
+    exponentially with propagation distance; no increase in aperture size can recover
+    components that have already lost amplitude before reaching the lens.
   span: s:004
 operator_interface:
   requires:
-  - A medium whose constitutive parameters satisfy impedance-matching to the surrounding vacuum (Z = Z_0)
-    at all interfaces
-  - A constitutive relation whose real part equals −1 in both relevant channels simultaneously (or in
-    the applicable decoupled limit)
-  - Input signal decomposable into a complete Fourier basis of propagating and evanescent components
+  - A medium whose constitutive parameters satisfy impedance-matching to the surrounding
+    vacuum (Z = Z_0) at all interfaces
+  - A constitutive relation whose real part equals −1 in both relevant channels simultaneously
+    (or in the applicable decoupled limit)
+  - Input signal decomposable into a complete Fourier basis of propagating and evanescent
+    components
   produces:
-  - Perfect amplitude restoration of all Fourier components (propagating and evanescent) at a conjugate
-    focal plane
-  - Sub-wavelength resolution limited only by material loss, not by the classical diffraction barrier
+  - Perfect amplitude restoration of all Fourier components (propagating and evanescent)
+    at a conjugate focal plane
+  - Sub-wavelength resolution limited only by material loss, not by the classical
+    diffraction barrier
   conflicts_with:
-  - Non-negligible imaginary part of constitutive parameters (absorption damps evanescent amplification
-    exponentially with slab thickness)
-  - Operating regime where the assumed constitutive model breaks down (e.g., non-local or spatial-dispersion
-    effects at deep sub-wavelength scales)
+  - Non-negligible imaginary part of constitutive parameters (absorption damps evanescent
+    amplification exponentially with slab thickness)
+  - Operating regime where the assumed constitutive model breaks down (e.g., non-local
+    or spatial-dispersion effects at deep sub-wavelength scales)
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'A matched-impedance slab with simultaneously inverted constitutive parameters applies
-    a negative phase to propagating components and an exponential amplification to evanescent components
-    via multiple internal reflections, exactly cancelling the forward decay and phase accumulation so
-    that all Fourier modes are perfectly reconstructed at a conjugate plane.
+  abstract_form: 'A matched-impedance slab with simultaneously inverted constitutive
+    parameters applies a negative phase to propagating components and an exponential
+    amplification to evanescent components via multiple internal reflections, exactly
+    cancelling the forward decay and phase accumulation so that all Fourier modes
+    are perfectly reconstructed at a conjugate plane.
 
     '
-  before_state: 'A field decomposed into a Fourier basis where high-spatial-frequency (evanescent) components
-    have decayed exponentially with propagation distance and propagating components have accumulated a
-    focusing-defeating phase, so the far-field image is band-limited and sub-wavelength detail is irrecoverably
-    lost.
+  before_state: 'A field decomposed into a Fourier basis where high-spatial-frequency
+    (evanescent) components have decayed exponentially with propagation distance and
+    propagating components have accumulated a focusing-defeating phase, so the far-field
+    image is band-limited and sub-wavelength detail is irrecoverably lost.
 
     '
-  obstacle: 'Evanescent components decay as exp(−k_z z) with distance; a conventional phase-only correction
-    cannot restore lost amplitude, and the propagating-wave cutoff k_x² + k_y² < ω²c⁻² is a hard barrier
-    dictated by wave optics, not by fabrication quality.
+  obstacle: 'Evanescent components decay as exp(−k_z z) with distance; a conventional
+    phase-only correction cannot restore lost amplitude, and the propagating-wave
+    cutoff k_x² + k_y² < ω²c⁻² is a hard barrier dictated by wave optics, not by fabrication
+    quality.
 
     '
-  transformation: 'Insert a slab whose constitutive parameters satisfy ε = −1 and µ = −1 (impedance-matched
-    to free space, zero reflection). Inside the slab, causality forces a negative wave vector, so propagating
-    waves accumulate phase −k_z d that cancels the external +k_z z. Simultaneously, summing all multiple-scattering
-    events at both interfaces yields a transmission coefficient for evanescent waves proportional to exp(+k_z
-    d), exactly inverting their exponential decay.
+  transformation: 'Insert a slab whose constitutive parameters satisfy ε = −1 and
+    µ = −1 (impedance-matched to free space, zero reflection). Inside the slab, causality
+    forces a negative wave vector, so propagating waves accumulate phase −k_z d that
+    cancels the external +k_z z. Simultaneously, summing all multiple-scattering events
+    at both interfaces yields a transmission coefficient for evanescent waves proportional
+    to exp(+k_z d), exactly inverting their exponential decay.
 
     '
-  invariant_exploited: 'The impedance-matching condition Z = √(µ/ε) = Z_0 (independent of the sign of
-    ε and µ) guarantees zero reflection; the negative wave vector forced by causality in a negative-index
-    medium provides the exact phase conjugation needed for both propagating and evanescent reconstruction.
+  invariant_exploited: 'The impedance-matching condition Z = √(µ/ε) = Z_0 (independent
+    of the sign of ε and µ) guarantees zero reflection; the negative wave vector forced
+    by causality in a negative-index medium provides the exact phase conjugation needed
+    for both propagating and evanescent reconstruction.
 
     '
-  cost_paid: 'Finite material loss (nonzero Im ε) introduces absorption that damps evanescent amplification
-    exponentially with slab thickness, limiting the maximum achievable resolution; at optical frequencies,
-    negative µ is unavailable in natural materials, restricting the full mechanism to the electrostatic
-    (quasi-static) limit where only ε = −1 is required for P-polarised fields.
+  cost_paid: 'Finite material loss (nonzero Im ε) introduces absorption that damps
+    evanescent amplification exponentially with slab thickness, limiting the maximum
+    achievable resolution; at optical frequencies, negative µ is unavailable in natural
+    materials, restricting the full mechanism to the electrostatic (quasi-static)
+    limit where only ε = −1 is required for P-polarised fields.
 
     '
   preconditions:
-  - Constitutive parameters must satisfy ε = −1 and µ = −1 (or ε = −1 in the electrostatic decoupled limit)
-    with negligible imaginary part relative to the real part
-  - Slab thickness must be sub-wavelength for the electrostatic limit to hold, or the full double-negative
-    condition must be physically realisable (e.g., at microwave frequencies)
-  - Input field must be decomposable into a Fourier basis (linearity of the medium assumed)
+  - Constitutive parameters must satisfy ε = −1 and µ = −1 (or ε = −1 in the electrostatic
+    decoupled limit) with negligible imaginary part relative to the real part
+  - Slab thickness must be sub-wavelength for the electrostatic limit to hold, or
+    the full double-negative condition must be physically realisable (e.g., at microwave
+    frequencies)
+  - Input field must be decomposable into a Fourier basis (linearity of the medium
+    assumed)
   failure_modes:
-  - Nonzero absorption (Im ε > 0) causes evanescent amplification to saturate, capping resolution at a
-    finite sub-wavelength scale set by the loss tangent
-  - If ε ≠ −1 exactly, impedance mismatch introduces reflections that degrade both propagating and evanescent
-    reconstruction
-  - At deep sub-wavelength scales, non-local and spatial-dispersion effects invalidate the local constitutive
-    relation, breaking the perfect-lens condition
-  - Beyond the electrostatic limit at optical frequencies, absence of negative-µ materials prevents the
-    full double-negative mechanism from operating
+  - Nonzero absorption (Im ε > 0) causes evanescent amplification to saturate, capping
+    resolution at a finite sub-wavelength scale set by the loss tangent
+  - If ε ≠ −1 exactly, impedance mismatch introduces reflections that degrade both
+    propagating and evanescent reconstruction
+  - At deep sub-wavelength scales, non-local and spatial-dispersion effects invalidate
+    the local constitutive relation, breaking the perfect-lens condition
+  - Beyond the electrostatic limit at optical frequencies, absence of negative-µ materials
+    prevents the full double-negative mechanism from operating
 sources:
 - id: W2122765624
   title: Negative Refraction Makes a Perfect Lens
@@ -187,6 +201,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

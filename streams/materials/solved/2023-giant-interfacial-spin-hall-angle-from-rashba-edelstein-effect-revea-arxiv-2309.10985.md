@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2309.10985
 kind: solved_problem
-title: Giant interfacial spin-Hall angle from Rashba-Edelstein effect revealed by the spin-Hall Hanle
-  processes
+title: Giant interfacial spin-Hall angle from Rashba-Edelstein effect revealed by
+  the spin-Hall Hanle processes
 year: 2023
 streams:
 - materials
@@ -13,154 +13,175 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 4544d51ba51bce935e0c21da758b8b0cdd18242e6687a797aba7dc0044226beb
-one_sentence_insight: A ferroelectric interface beneath platinum generates Rashba–Edelstein spin accumulation
-  that triples the effective spin Hall angle, with an interfacial coefficient ten times larger than bulk
-  platinum.
-the_trick: The spin-Hall Hanle effect combines spin Hall injection, Larmor precession under an applied
-  magnetic field, and inverse spin Hall detection into a single measurement whose field and thickness
-  dependence can be simultaneously fitted to extract both the spin Hall angle and spin relaxation time
-  independently. Adding a Rashba–Edelstein boundary condition at the ferroelectric interface introduces
-  an interfacial spin-polarization source term that rescales the apparent spin Hall angle by a factor
-  (1 + 2β/θ_SH), making the interfacial contribution β separable from the bulk value.
-counterfactual: Without the ferroelectric interface, a non-polar substrate like Al₂O₃ provides no interfacial
-  potential gradient, so no Rashba–Edelstein spin accumulation arises and the spin Hall angle stays at
-  the bulk platinum value. Without the Hanle precession component, one cannot disentangle θ_SH from τ_s
-  in a single fit, leaving both parameters confounded.
+one_sentence_insight: A ferroelectric interface beneath platinum generates Rashba–Edelstein
+  spin accumulation that triples the effective spin Hall angle, with an interfacial
+  coefficient ten times larger than bulk platinum.
+the_trick: The spin-Hall Hanle effect combines spin Hall injection, Larmor precession
+  under an applied magnetic field, and inverse spin Hall detection into a single measurement
+  whose field and thickness dependence can be simultaneously fitted to extract both
+  the spin Hall angle and spin relaxation time independently. Adding a Rashba–Edelstein
+  boundary condition at the ferroelectric interface introduces an interfacial spin-polarization
+  source term that rescales the apparent spin Hall angle by a factor (1 + 2β/θ_SH),
+  making the interfacial contribution β separable from the bulk value.
+counterfactual: Without the ferroelectric interface, a non-polar substrate like Al₂O₃
+  provides no interfacial potential gradient, so no Rashba–Edelstein spin accumulation
+  arises and the spin Hall angle stays at the bulk platinum value. Without the Hanle
+  precession component, one cannot disentangle θ_SH from τ_s in a single fit, leaving
+  both parameters confounded.
 enabling_conditions:
-- Epitaxial Pt thin films grown on hexagonal ferroelectric substrates (h-LuFeO₃) with well-defined broken
-  inversion symmetry at the interface
-- Pt film thickness comparable to the spin diffusion length (~0.9 nm) so that SHHE signals are maximally
-  sensitive
-- Simultaneous fitting of magnetoresistance and Hall effect curves across multiple field directions and
-  film thicknesses to separate θ_SH and τ_s
-- Control sample on non-ferroelectric substrate (Al₂O₃) to isolate the ferroelectric polarization as the
-  enhancement source
+- Epitaxial Pt thin films grown on hexagonal ferroelectric substrates (h-LuFeO₃) with
+  well-defined broken inversion symmetry at the interface
+- Pt film thickness comparable to the spin diffusion length (~0.9 nm) so that SHHE
+  signals are maximally sensitive
+- Simultaneous fitting of magnetoresistance and Hall effect curves across multiple
+  field directions and film thicknesses to separate θ_SH and τ_s
+- Control sample on non-ferroelectric substrate (Al₂O₃) to isolate the ferroelectric
+  polarization as the enhancement source
 problem_structure:
-  objects: Spin current density, charge current density, spin accumulation vector at a metal/insulator
-    or metal/ferroelectric interface, spin diffusion equation with interfacial boundary conditions, applied
-    magnetic field causing Larmor precession.
-  unknown: The bulk spin Hall angle θ_SH, the spin relaxation time τ_s, and the interfacial spin Hall
-    angle β from Rashba–Edelstein effect, all to be extracted simultaneously from magnetoresistance and
-    Hall measurements.
-  constraints: The interfacial layer thickness L_R must be much smaller than both the Pt film thickness
-    d and the spin diffusion length λ_s. The spin relaxation time is assumed isotropic and field-independent.
-    The Rashba–Edelstein contribution enters only as a boundary condition at the interface, not as a bulk
-    modification.
-  objective: Quantitatively determine θ_SH, τ_s, and β for each interface by fitting the combined SHHE
-    magnetoresistance and Hall signal, then verify consistency across multiple ferroelectric materials.
-  regime: Thin-film metallic regime where Pt film thickness d is comparable to the spin diffusion length
-    λ_s (~1 nm), in the diffusive spin transport limit with strong spin-orbit coupling in Pt.
-  invariants: The spin relaxation time τ_s ≈ 1.8 ± 0.4 ps is invariant across all ferroelectric interfaces
-    tested (h-LuFeO₃, h-YbFeO₃, LuMnO₃) and also unchanged for the non-ferroelectric Al₂O₃ control, confirming
-    that the ferroelectric interface modifies only the spin accumulation magnitude, not the spin relaxation
-    dynamics.
+  objects: Spin current density, charge current density, spin accumulation vector
+    at a metal/insulator or metal/ferroelectric interface, spin diffusion equation
+    with interfacial boundary conditions, applied magnetic field causing Larmor precession.
+  unknown: The bulk spin Hall angle θ_SH, the spin relaxation time τ_s, and the interfacial
+    spin Hall angle β from Rashba–Edelstein effect, all to be extracted simultaneously
+    from magnetoresistance and Hall measurements.
+  constraints: The interfacial layer thickness L_R must be much smaller than both
+    the Pt film thickness d and the spin diffusion length λ_s. The spin relaxation
+    time is assumed isotropic and field-independent. The Rashba–Edelstein contribution
+    enters only as a boundary condition at the interface, not as a bulk modification.
+  objective: Quantitatively determine θ_SH, τ_s, and β for each interface by fitting
+    the combined SHHE magnetoresistance and Hall signal, then verify consistency across
+    multiple ferroelectric materials.
+  regime: Thin-film metallic regime where Pt film thickness d is comparable to the
+    spin diffusion length λ_s (~1 nm), in the diffusive spin transport limit with
+    strong spin-orbit coupling in Pt.
+  invariants: The spin relaxation time τ_s ≈ 1.8 ± 0.4 ps is invariant across all
+    ferroelectric interfaces tested (h-LuFeO₃, h-YbFeO₃, LuMnO₃) and also unchanged
+    for the non-ferroelectric Al₂O₃ control, confirming that the ferroelectric interface
+    modifies only the spin accumulation magnitude, not the spin relaxation dynamics.
 failed_attempts:
-- approach: Standard bulk spin Hall effect measurements relying on elemental spin-orbit coupling alone
+- approach: Standard bulk spin Hall effect measurements relying on elemental spin-orbit
+    coupling alone
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Conventional spin Hall measurements could not disentangle bulk from interfacial contributions
-    to spin-charge conversion, and the spin relaxation time and spin Hall angle remained confounded parameters
-    that could not be extracted simultaneously and independently for each interface.
+  why_it_failed: Conventional spin Hall measurements could not disentangle bulk from
+    interfacial contributions to spin-charge conversion, and the spin relaxation time
+    and spin Hall angle remained confounded parameters that could not be extracted
+    simultaneously and independently for each interface.
   span: s:003
-- approach: Steady-state spin Hall conversion efficiency measurements without spin dynamics probing
+- approach: Steady-state spin Hall conversion efficiency measurements without spin
+    dynamics probing
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Quantifying interfacial spin accumulation from Rashba–Edelstein effect required a measurement
-    technique sensitive to both the magnitude and dynamics of spin polarization at the interface, which
-    steady-state conversion measurements could not provide.
+  why_it_failed: Quantifying interfacial spin accumulation from Rashba–Edelstein effect
+    required a measurement technique sensitive to both the magnitude and dynamics
+    of spin polarization at the interface, which steady-state conversion measurements
+    could not provide.
   span: s:004
 operator_interface:
   requires:
-  - A thin-film geometry with film thickness comparable to or below the spin diffusion length (d ~ λ_s)
-    so that boundary effects are measurable
-  - An external oscillatory or field-dependent perturbation (e.g., magnetic field) that modulates the
-    internal state and produces a distinguishable signal from the static background
-  - A control sample lacking the interfacial mechanism, enabling differential isolation of the interfacial
-    contribution
-  - Simultaneous access to at least two independent measurement channels (e.g., longitudinal and transverse
-    response) to over-determine the unknown parameters
+  - A thin-film geometry with film thickness comparable to or below the spin diffusion
+    length (d ~ λ_s) so that boundary effects are measurable
+  - An external oscillatory or field-dependent perturbation (e.g., magnetic field)
+    that modulates the internal state and produces a distinguishable signal from the
+    static background
+  - A control sample lacking the interfacial mechanism, enabling differential isolation
+    of the interfacial contribution
+  - Simultaneous access to at least two independent measurement channels (e.g., longitudinal
+    and transverse response) to over-determine the unknown parameters
   produces:
-  - Simultaneous extraction of a bulk transport coefficient and an interfacial coupling coefficient from
-    a single measurement protocol
-  - A multiplicative rescaling law (1 + 2β/θ) that quantifies how an interfacial source term enhances
-    an effective bulk parameter
-  - Separation of interfacial enhancement from bulk properties by showing one parameter changes while
-    the other remains invariant across interface types
+  - Simultaneous extraction of a bulk transport coefficient and an interfacial coupling
+    coefficient from a single measurement protocol
+  - A multiplicative rescaling law (1 + 2β/θ) that quantifies how an interfacial source
+    term enhances an effective bulk parameter
+  - Separation of interfacial enhancement from bulk properties by showing one parameter
+    changes while the other remains invariant across interface types
   conflicts_with:
-  - Film thickness far exceeding the diffusion length (d/λ_s → ∞), where interfacial signal is exponentially
-    suppressed
-  - Film thickness far below the diffusion length (d/λ_s → 0), where the signal vanishes due to insufficient
-    volume for diffusion dynamics
-  - Systems where the interfacial coupling coefficient is comparable to or smaller than the bulk coefficient,
-    making the multiplicative rescaling factor indistinguishable from unity
+  - Film thickness far exceeding the diffusion length (d/λ_s → ∞), where interfacial
+    signal is exponentially suppressed
+  - Film thickness far below the diffusion length (d/λ_s → 0), where the signal vanishes
+    due to insufficient volume for diffusion dynamics
+  - Systems where the interfacial coupling coefficient is comparable to or smaller
+    than the bulk coefficient, making the multiplicative rescaling factor indistinguishable
+    from unity
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'A dynamic probe (field-dependent precession or oscillation) applied to a two-region
-    system (bulk + interface) produces a composite response signal whose field and geometry dependence
-    simultaneously over-determines a bulk coefficient and an interfacial coupling coefficient, revealing
-    a multiplicative rescaling law θ²_eff = θ²_bulk(1 + 2β/θ_bulk) that quantifies interfacial enhancement
-    of an effective bulk parameter.
+  abstract_form: 'A dynamic probe (field-dependent precession or oscillation) applied
+    to a two-region system (bulk + interface) produces a composite response signal
+    whose field and geometry dependence simultaneously over-determines a bulk coefficient
+    and an interfacial coupling coefficient, revealing a multiplicative rescaling
+    law θ²_eff = θ²_bulk(1 + 2β/θ_bulk) that quantifies interfacial enhancement of
+    an effective bulk parameter.
 
     '
-  before_state: 'A thin-film transport system with a heavy-element bulk layer adjacent to a symmetry-breaking
-    interface, where the bulk spin-orbit coupling sets a low intrinsic conversion efficiency and any interfacial
-    contribution is convolved with and indistinguishable from the bulk signal in steady-state measurements.
+  before_state: 'A thin-film transport system with a heavy-element bulk layer adjacent
+    to a symmetry-breaking interface, where the bulk spin-orbit coupling sets a low
+    intrinsic conversion efficiency and any interfacial contribution is convolved
+    with and indistinguishable from the bulk signal in steady-state measurements.
 
     '
-  obstacle: 'The bulk conversion efficiency is capped by an intrinsic material property (spin-orbit coupling
-    strength), and conventional steady-state transport measurements cannot disentangle the interfacial
-    source term from the bulk contribution, nor simultaneously determine the interfacial coupling strength
-    and the relaxation time — both unknowns enter the same transport equations in a degenerate fashion.
+  obstacle: 'The bulk conversion efficiency is capped by an intrinsic material property
+    (spin-orbit coupling strength), and conventional steady-state transport measurements
+    cannot disentangle the interfacial source term from the bulk contribution, nor
+    simultaneously determine the interfacial coupling strength and the relaxation
+    time — both unknowns enter the same transport equations in a degenerate fashion.
 
     '
-  transformation: 'Apply a spatially uniform oscillatory or field-dependent perturbation (magnetic field
-    causing Larmor precession) that modulates the internal polarization during diffusion from the interface.
-    Measure the resulting composite response (magnetoresistance and Hall signal) as a function of both
-    field strength and film thickness. Fit the joint field-and-thickness dependence with a spin-transport
-    model augmented by an interfacial boundary source term, yielding simultaneous extraction of the bulk
-    coefficient θ and interfacial coefficient β. The interfacial term enters as a multiplicative rescaling
-    of the effective bulk parameter.
+  transformation: 'Apply a spatially uniform oscillatory or field-dependent perturbation
+    (magnetic field causing Larmor precession) that modulates the internal polarization
+    during diffusion from the interface. Measure the resulting composite response
+    (magnetoresistance and Hall signal) as a function of both field strength and film
+    thickness. Fit the joint field-and-thickness dependence with a spin-transport
+    model augmented by an interfacial boundary source term, yielding simultaneous
+    extraction of the bulk coefficient θ and interfacial coefficient β. The interfacial
+    term enters as a multiplicative rescaling of the effective bulk parameter.
 
     '
-  invariant_exploited: 'The spin relaxation time τ_s is invariant across different interface types (confirmed
-    by identical τ_s for ferroelectric and non-ferroelectric interfaces), so any change in the measured
-    effective coefficient must originate from the interfacial source term alone. Additionally, the directional
-    anisotropy of the precession signal (response is large for fields perpendicular to spin polarization,
-    zero for parallel) provides an orthogonal constraint that separates the interfacial from bulk contributions.
+  invariant_exploited: 'The spin relaxation time τ_s is invariant across different
+    interface types (confirmed by identical τ_s for ferroelectric and non-ferroelectric
+    interfaces), so any change in the measured effective coefficient must originate
+    from the interfacial source term alone. Additionally, the directional anisotropy
+    of the precession signal (response is large for fields perpendicular to spin polarization,
+    zero for parallel) provides an orthogonal constraint that separates the interfacial
+    from bulk contributions.
 
     '
-  cost_paid: 'Requires epitaxial thin-film growth with precise thickness control, patterning into Hall-bar
-    geometries, and multi-directional magnetic-field-dependent transport measurements. The fitting procedure
-    assumes the interfacial layer thickness is much smaller than both the film thickness and the diffusion
-    length, and treats the interfacial coupling as a single dimensionless coefficient — a simplification
-    that breaks for interfaces with complex microscopic structure or multiple competing interfacial mechanisms.
+  cost_paid: 'Requires epitaxial thin-film growth with precise thickness control,
+    patterning into Hall-bar geometries, and multi-directional magnetic-field-dependent
+    transport measurements. The fitting procedure assumes the interfacial layer thickness
+    is much smaller than both the film thickness and the diffusion length, and treats
+    the interfacial coupling as a single dimensionless coefficient — a simplification
+    that breaks for interfaces with complex microscopic structure or multiple competing
+    interfacial mechanisms.
 
     '
   preconditions:
-  - A two-region system where one region (interface) breaks a symmetry present in the other (bulk), generating
-    an additional source term for the transported quantity
-  - The interfacial layer thickness must be much smaller than both the film thickness and the characteristic
-    diffusion length of the transported quantity
-  - The film thickness must be comparable to the diffusion length (d ~ λ_s) so that boundary effects are
-    measurable in the transport signal
-  - A control sample lacking the symmetry-breaking interface must be available for differential comparison
-  - At least two independent measurement channels or field geometries must be accessible to over-determine
-    the unknown parameters
+  - A two-region system where one region (interface) breaks a symmetry present in
+    the other (bulk), generating an additional source term for the transported quantity
+  - The interfacial layer thickness must be much smaller than both the film thickness
+    and the characteristic diffusion length of the transported quantity
+  - The film thickness must be comparable to the diffusion length (d ~ λ_s) so that
+    boundary effects are measurable in the transport signal
+  - A control sample lacking the symmetry-breaking interface must be available for
+    differential comparison
+  - At least two independent measurement channels or field geometries must be accessible
+    to over-determine the unknown parameters
   failure_modes:
-  - Film thickness far exceeding or far below the diffusion length, causing the interfacial signal to
-    vanish in either limit
-  - Interfacial coupling coefficient β comparable to or smaller than the bulk coefficient θ, making the
-    multiplicative rescaling factor (1 + 2β/θ) indistinguishable from unity within measurement noise
-  - Multiple competing interfacial mechanisms with different symmetries or field dependencies, violating
-    the single-coefficient model assumption
-  - Temperature ranges where the relaxation time changes dramatically, invalidating the assumption of
-    τ_s invariance across interface types
-  - Materials with different spontaneous polarizations or interfacial structures where a single dimensionless
-    interfacial coefficient is insufficient to capture the microscopic physics
+  - Film thickness far exceeding or far below the diffusion length, causing the interfacial
+    signal to vanish in either limit
+  - Interfacial coupling coefficient β comparable to or smaller than the bulk coefficient
+    θ, making the multiplicative rescaling factor (1 + 2β/θ) indistinguishable from
+    unity within measurement noise
+  - Multiple competing interfacial mechanisms with different symmetries or field dependencies,
+    violating the single-coefficient model assumption
+  - Temperature ranges where the relaxation time changes dramatically, invalidating
+    the assumption of τ_s invariance across interface types
+  - Materials with different spontaneous polarizations or interfacial structures where
+    a single dimensionless interfacial coefficient is insufficient to capture the
+    microscopic physics
 sources:
 - id: ARXIV-2309.10985
-  title: Giant interfacial spin-Hall angle from Rashba-Edelstein effect revealed by the spin-Hall Hanle
-    processes
+  title: Giant interfacial spin-Hall angle from Rashba-Edelstein effect revealed by
+    the spin-Hall Hanle processes
   url: https://arxiv.org/abs/2309.10985
 solves:
 - P-giant-interfacial-spin-hall-angle-from-rashba-edelstein-
@@ -206,6 +227,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

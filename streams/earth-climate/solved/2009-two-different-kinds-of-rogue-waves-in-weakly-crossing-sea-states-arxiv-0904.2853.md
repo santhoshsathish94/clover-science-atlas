@@ -12,131 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 589c522afad73f1c6a2c7e3898a341e98d03a36818ac1d9436201cfff3164e19
-one_sentence_insight: The angle between two crossing wave vectors controls rogue wave shape because the
-  effective dispersion coefficient changes sign at a critical angle, splitting behavior into two distinct
-  regimes.
-the_trick: Reduce the full two-dimensional nonlinear Schrödinger equation for weakly-crossing sea states
-  to an effective one-dimensional problem along the interference stripes, where the sign of the dispersion
-  coefficient α(θ) determines whether the nonlinearity is focusing or defocusing along those stripes.
-  This sign change at θ* = arctan(1/√2) creates two fundamentally different rogue wave morphologies—oblique
-  solitons versus breathing structures between dark solitons—rather than a continuous family of shapes.
-counterfactual: Without recognizing the sign change in α(θ), one would expect a single universal rogue
-  wave morphology for all crossing angles, missing the two distinct regimes confirmed by numerical experiments.
-  The morphological transition at the critical angle would remain an unexplained numerical curiosity rather
-  than a predictable consequence of the reduced equation's structure.
+one_sentence_insight: The angle between two crossing wave vectors controls rogue wave
+  shape because the effective dispersion coefficient changes sign at a critical angle,
+  splitting behavior into two distinct regimes.
+the_trick: Reduce the full two-dimensional nonlinear Schrödinger equation for weakly-crossing
+  sea states to an effective one-dimensional problem along the interference stripes,
+  where the sign of the dispersion coefficient α(θ) determines whether the nonlinearity
+  is focusing or defocusing along those stripes. This sign change at θ* = arctan(1/√2)
+  creates two fundamentally different rogue wave morphologies—oblique solitons versus
+  breathing structures between dark solitons—rather than a continuous family of shapes.
+counterfactual: Without recognizing the sign change in α(θ), one would expect a single
+  universal rogue wave morphology for all crossing angles, missing the two distinct
+  regimes confirmed by numerical experiments. The morphological transition at the
+  critical angle would remain an unexplained numerical curiosity rather than a predictable
+  consequence of the reduced equation's structure.
 enabling_conditions:
-- Weak crossing condition |Δk| ≪ |k₀| so that two spectral peaks are close enough for a perturbative reduction
-  to a single carrier wave
-- Long-crested wave approximation allowing dimensional reduction from 2D to effective 1D along interference
-  stripes
-- Fully nonlinear numerical model capable of capturing steep rogue wave profiles beyond linear or weakly
-  nonlinear theory
-- Two spectral peaks centered at k₀ ± Δk/2 with controlled crossing angle θ as the sole geometric parameter
+- Weak crossing condition |Δk| ≪ |k₀| so that two spectral peaks are close enough
+  for a perturbative reduction to a single carrier wave
+- Long-crested wave approximation allowing dimensional reduction from 2D to effective
+  1D along interference stripes
+- Fully nonlinear numerical model capable of capturing steep rogue wave profiles beyond
+  linear or weakly nonlinear theory
+- Two spectral peaks centered at k₀ ± Δk/2 with controlled crossing angle θ as the
+  sole geometric parameter
 problem_structure:
-  objects: Complex wave amplitude A(x₁, x₂, t) governed by a 2D nonlinear Schrödinger equation; two spectral
-    peaks at k₀ ± Δk/2 defining carrier wave vector and separation vector; interference stripes whose
-    orientation relative to the carrier wave is set by θ.
-  unknown: The rogue wave morphology (shape, structure, and temporal evolution) as a function of the crossing
-    angle θ, and the critical angle θ* at which the morphology transitions between two distinct regimes.
-  constraints: Weak crossing |Δk| ≪ |k₀|; long-crested wave assumption; periodic boundary conditions in
-    a 2π × 2π domain; deep-water dispersion relation; the effective dispersion coefficient α(θ) must change
-    sign exactly once.
-  objective: Identify the critical angle θ* = arctan(1/√2) where α(θ) changes sign, and classify the resulting
-    rogue wave structures into two distinct morphological regimes separated by that angle.
-  regime: Weakly-crossing sea states with two nearly parallel spectral peaks in deep water, where the
-    2D NLSE reduction to 1D along interference stripes is valid and modulational instability drives rogue
-    wave formation over timescales of minutes.
-  invariants: The sign of α(θ) is piecewise constant, flipping only at θ*; the interference stripe geometry
-    is preserved under the 1D reduction; rogue wave breathing period in the large-θ regime repeats at
-    approximately 2T₀ where T₀ ≈ 8 s.
+  objects: Complex wave amplitude A(x₁, x₂, t) governed by a 2D nonlinear Schrödinger
+    equation; two spectral peaks at k₀ ± Δk/2 defining carrier wave vector and separation
+    vector; interference stripes whose orientation relative to the carrier wave is
+    set by θ.
+  unknown: The rogue wave morphology (shape, structure, and temporal evolution) as
+    a function of the crossing angle θ, and the critical angle θ* at which the morphology
+    transitions between two distinct regimes.
+  constraints: Weak crossing |Δk| ≪ |k₀|; long-crested wave assumption; periodic boundary
+    conditions in a 2π × 2π domain; deep-water dispersion relation; the effective
+    dispersion coefficient α(θ) must change sign exactly once.
+  objective: Identify the critical angle θ* = arctan(1/√2) where α(θ) changes sign,
+    and classify the resulting rogue wave structures into two distinct morphological
+    regimes separated by that angle.
+  regime: Weakly-crossing sea states with two nearly parallel spectral peaks in deep
+    water, where the 2D NLSE reduction to 1D along interference stripes is valid and
+    modulational instability drives rogue wave formation over timescales of minutes.
+  invariants: The sign of α(θ) is piecewise constant, flipping only at θ*; the interference
+    stripe geometry is preserved under the 1D reduction; rogue wave breathing period
+    in the large-θ regime repeats at approximately 2T₀ where T₀ ≈ 8 s.
 failed_attempts:
-- approach: Benoit-Forbes Index (BFI) as a universal predictor of rogue wave occurrence and morphology
+- approach: Benoit-Forbes Index (BFI) as a universal predictor of rogue wave occurrence
+    and morphology
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The BFI parameter, while relevant, fails to capture the full picture because coherent
-    wave structures depend on additional parameters beyond BFI, and it does not completely characterize
-    freak waves in all situations including 1D waves, very long-crested waves, or crossing sea states.
+  why_it_failed: The BFI parameter, while relevant, fails to capture the full picture
+    because coherent wave structures depend on additional parameters beyond BFI, and
+    it does not completely characterize freak waves in all situations including 1D
+    waves, very long-crested waves, or crossing sea states.
   span: s:004
-- approach: Treating 1D waves, long-crested waves, and crossing sea states as separate isolated problems
-    without a unified geometric framework
+- approach: Treating 1D waves, long-crested waves, and crossing sea states as separate
+    isolated problems without a unified geometric framework
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous studies examined 1D waves, long-crested waves, or crossing sea states separately,
-    but none systematically connected the geometry of spectral crossing to the resulting rogue wave structure,
-    leaving the morphological transition unexplained.
+  why_it_failed: Previous studies examined 1D waves, long-crested waves, or crossing
+    sea states separately, but none systematically connected the geometry of spectral
+    crossing to the resulting rogue wave structure, leaving the morphological transition
+    unexplained.
   span: s:004
-- approach: Assuming a single continuous family of rogue wave morphologies parameterized smoothly by crossing
-    angle
+- approach: Assuming a single continuous family of rogue wave morphologies parameterized
+    smoothly by crossing angle
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Without recognizing that the effective dispersion coefficient α(θ) changes sign at θ*
-    = arctan(1/√2), one would miss that the problem has two fundamentally different nonlinear regimes
-    rather than a continuous family, and numerical simulations would not have revealed the distinct morphological
-    transition.
+  why_it_failed: Without recognizing that the effective dispersion coefficient α(θ)
+    changes sign at θ* = arctan(1/√2), one would miss that the problem has two fundamentally
+    different nonlinear regimes rather than a continuous family, and numerical simulations
+    would not have revealed the distinct morphological transition.
   span: s:010
 operator_interface:
   requires:
-  - A multi-component field whose dynamics decompose into a carrier wave and a slowly varying envelope
-    along a preferred direction
-  - A geometric parameter (e.g., crossing angle) that continuously tunes the effective dispersion relation
-  - Weak-coupling or small-separation condition between spectral components (|Δk| ≪ |k₀|)
+  - A multi-component field whose dynamics decompose into a carrier wave and a slowly
+    varying envelope along a preferred direction
+  - A geometric parameter (e.g., crossing angle) that continuously tunes the effective
+    dispersion relation
+  - Weak-coupling or small-separation condition between spectral components (|Δk|
+    ≪ |k₀|)
   produces:
-  - A sign-definite classification of the effective nonlinearity (focusing vs. defocusing) along the reduced
-    dimension
-  - A critical threshold angle θ* separating two topologically distinct coherent-structure regimes
-  - Predicted morphology (bright soliton fragments vs. dark-soliton-bounded breathers) as a function of
-    geometry alone
+  - A sign-definite classification of the effective nonlinearity (focusing vs. defocusing)
+    along the reduced dimension
+  - A critical threshold angle θ* separating two topologically distinct coherent-structure
+    regimes
+  - Predicted morphology (bright soliton fragments vs. dark-soliton-bounded breathers)
+    as a function of geometry alone
   conflicts_with:
   - Strong crossing where |Δk| ~ |k₀| invalidates the weak-crossing envelope reduction
-  - θ → 0 limit where oblique solitons degenerate into 1D breathers and the 2D reduction loses discriminating
-    power
-  - Wave steepness beyond the breaking threshold where the NLSE envelope model itself breaks down
+  - θ → 0 limit where oblique solitons degenerate into 1D breathers and the 2D reduction
+    loses discriminating power
+  - Wave steepness beyond the breaking threshold where the NLSE envelope model itself
+    breaks down
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'A 2D nonlinear wave envelope equation is dimensionally confined to an effective 1D problem
-    along interference stripes, where a geometric parameter controls the sign of the effective dispersion
-    coefficient, bifurcating the solution space into two topologically distinct coherent-structure regimes.
+  abstract_form: 'A 2D nonlinear wave envelope equation is dimensionally confined
+    to an effective 1D problem along interference stripes, where a geometric parameter
+    controls the sign of the effective dispersion coefficient, bifurcating the solution
+    space into two topologically distinct coherent-structure regimes.
 
     '
-  before_state: 'A 2D field with two closely spaced spectral peaks whose interaction produces oblique
-    interference stripes; the full 2D nonlinear dynamics admit no closed-form classification of emergent
-    coherent structures.
+  before_state: 'A 2D field with two closely spaced spectral peaks whose interaction
+    produces oblique interference stripes; the full 2D nonlinear dynamics admit no
+    closed-form classification of emergent coherent structures.
 
     '
-  obstacle: 'The 2D nonlinear envelope equation cannot be reduced to a single universal morphology because
-    the effective dispersion along the stripe direction depends on the crossing geometry, and no prior
-    framework connected this geometric dependence to a sign change in the nonlinear response.
+  obstacle: 'The 2D nonlinear envelope equation cannot be reduced to a single universal
+    morphology because the effective dispersion along the stripe direction depends
+    on the crossing geometry, and no prior framework connected this geometric dependence
+    to a sign change in the nonlinear response.
 
     '
-  transformation: 'Project the 2D NLSE onto the stripe coordinate via the weak-crossing ansatz, yielding
-    an effective 1D NLSE whose dispersion coefficient α(θ) ∝ (1 − 2 tan²θ) changes sign at θ* = arctan(1/√2),
-    thereby splitting the parameter space into a focusing-along-stripes regime (θ < θ*) and a focusing-across-stripes
-    regime (θ > θ*).
+  transformation: 'Project the 2D NLSE onto the stripe coordinate via the weak-crossing
+    ansatz, yielding an effective 1D NLSE whose dispersion coefficient α(θ) ∝ (1 −
+    2 tan²θ) changes sign at θ* = arctan(1/√2), thereby splitting the parameter space
+    into a focusing-along-stripes regime (θ < θ*) and a focusing-across-stripes regime
+    (θ > θ*).
 
     '
-  invariant_exploited: 'The sign of the effective dispersion coefficient α(θ) is a topological invariant
-    of the reduced 1D problem: it determines whether bright or dark solitons are the stable coherent structures,
-    and it cannot be continuously deformed from positive to negative without passing through the singular
-    point α = 0.
+  invariant_exploited: 'The sign of the effective dispersion coefficient α(θ) is a
+    topological invariant of the reduced 1D problem: it determines whether bright
+    or dark solitons are the stable coherent structures, and it cannot be continuously
+    deformed from positive to negative without passing through the singular point
+    α = 0.
 
     '
-  cost_paid: 'The weak-crossing approximation (|Δk| ≪ |k₀|) restricts validity to small spectral separation;
-    the envelope reduction filters out high-frequency components and assumes slow modulation, breaking
-    down near wave breaking or at large crossing angles where the stripe approximation degenerates.
+  cost_paid: 'The weak-crossing approximation (|Δk| ≪ |k₀|) restricts validity to
+    small spectral separation; the envelope reduction filters out high-frequency components
+    and assumes slow modulation, breaking down near wave breaking or at large crossing
+    angles where the stripe approximation degenerates.
 
     '
   preconditions:
-  - Two spectral peaks separated by |Δk| ≪ |k₀| so that interference stripes are well-defined and slowly
-    varying
+  - Two spectral peaks separated by |Δk| ≪ |k₀| so that interference stripes are well-defined
+    and slowly varying
   - Wave amplitude in the nonlinear (cubic NLSE) regime, not too steep to cause breaking
-  - Long-crested wave assumption along the carrier direction so the envelope varies slowly transversally
+  - Long-crested wave assumption along the carrier direction so the envelope varies
+    slowly transversally
   failure_modes:
-  - At θ → 0 the stripe direction aligns with the carrier, collapsing the 2D problem to a trivially 1D
-    one and losing the morphological dichotomy
-  - At θ ≈ π/2 with strong crossing, the weak-crossing envelope ansatz fails because Δk is no longer small
-    relative to k₀
-  - Near wave breaking (amplitude exceeding ~0.06λ₀ with steep gradients), the NLSE envelope model itself
-    becomes invalid regardless of θ
+  - At θ → 0 the stripe direction aligns with the carrier, collapsing the 2D problem
+    to a trivially 1D one and losing the morphological dichotomy
+  - At θ ≈ π/2 with strong crossing, the weak-crossing envelope ansatz fails because
+    Δk is no longer small relative to k₀
+  - Near wave breaking (amplitude exceeding ~0.06λ₀ with steep gradients), the NLSE
+    envelope model itself becomes invalid regardless of θ
 sources:
 - id: ARXIV-0904.2853
   title: Two different kinds of rogue waves in weakly-crossing sea states
@@ -182,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

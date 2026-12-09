@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3677691
 kind: solved_problem
-title: Compact high-quality CdSe–CdS core–shell nanocrystals with narrow emission linewidths and suppressed
-  blinking
+title: Compact high-quality CdSe–CdS core–shell nanocrystals with narrow emission
+  linewidths and suppressed blinking
 year: 2013
 streams:
 - materials
@@ -13,138 +13,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: cef9d4016736ffc8e6fcd9375102c0043272d7b10215ce1e5afe8401dbb62cc5
-one_sentence_insight: Slow continuous infusion of a low-reactivity sulfur precursor at high temperature
-  grows a highly crystalline thin CdS shell that suppresses blinking without requiring large particle
-  volumes.
-the_trick: Octanethiol's strong carbon–sulfur covalent bond makes it inherently low-reactivity, so shell
-  growth proceeds only at 310 °C and only at a slow, controlled monomer rate. Combined with slow continuous
-  infusion, this produces a highly crystalline CdS shell via epitaxial growth that preserves the wurtzite
-  structure, reducing surface trap states intrinsically rather than relying on thick carrier-isolating
-  shells.
-counterfactual: Without the slow-growth octanethiol route, conventional fast shell growth yields polydisperse
-  samples (~6% size distribution), broader ensemble emission (111 meV vs. 67.1 meV), and persistent blinking.
-  Prior thick-shell approaches required particle volumes ≥750 nm³ to suppress blinking, whereas this method
-  achieves suppression at only ~390 nm³.
+one_sentence_insight: Slow continuous infusion of a low-reactivity sulfur precursor
+  at high temperature grows a highly crystalline thin CdS shell that suppresses blinking
+  without requiring large particle volumes.
+the_trick: Octanethiol's strong carbon–sulfur covalent bond makes it inherently low-reactivity,
+  so shell growth proceeds only at 310 °C and only at a slow, controlled monomer rate.
+  Combined with slow continuous infusion, this produces a highly crystalline CdS shell
+  via epitaxial growth that preserves the wurtzite structure, reducing surface trap
+  states intrinsically rather than relying on thick carrier-isolating shells.
+counterfactual: Without the slow-growth octanethiol route, conventional fast shell
+  growth yields polydisperse samples (~6% size distribution), broader ensemble emission
+  (111 meV vs. 67.1 meV), and persistent blinking. Prior thick-shell approaches required
+  particle volumes ≥750 nm³ to suppress blinking, whereas this method achieves suppression
+  at only ~390 nm³.
 enabling_conditions:
 - Strong C–S covalent bond in octanethiol providing inherently low precursor reactivity
-- High growth temperature (310 °C) sufficient to activate octanethiol but maintain slow monomer supply
-- Slow continuous infusion rate keeping monomer production constant throughout shell growth
-- Small lattice mismatch (3.9%) between CdSe core and CdS shell enabling defect-free epitaxial growth
+- High growth temperature (310 °C) sufficient to activate octanethiol but maintain
+  slow monomer supply
+- Slow continuous infusion rate keeping monomer production constant throughout shell
+  growth
+- Small lattice mismatch (3.9%) between CdSe core and CdS shell enabling defect-free
+  epitaxial growth
 - Wurtzite crystal structure preserved throughout core and shell for high crystallinity
 problem_structure:
-  objects: Colloidal semiconductor nanocrystals (CdSe core, CdS shell) with defined size, shape, crystal
-    phase, and surface ligands, characterized by photoluminescence quantum yield, emission linewidth,
-    single-dot fluorescence intermittency statistics, and particle volume.
-  unknown: A synthesis pathway (precursor chemistry, temperature, growth kinetics) that simultaneously
-    maximizes PL QY, minimizes ensemble emission FWHM, suppresses single-dot blinking, and keeps particle
-    diameter small enough for biological use.
-  constraints: Particle size must remain compact for in vivo applications; shell growth must preserve
-    wurtzite epitaxy; size distribution must stay narrow (~4%) throughout growth; blinking suppression
-    must be intrinsic to the nanocrystal, not dependent on extrinsic solution-phase agents.
-  objective: Maximize photoluminescence quantum yield and on-time fraction while minimizing ensemble FWHM
-    and particle volume, subject to maintaining narrow size distribution and high crystallinity.
-  regime: Colloidal nanocrystal regime with core diameters ~4–5 nm, thin shells ~2–3 nm (~7–10 monolayers),
-    where quantum confinement and surface-to-volume ratio dominate optical and electronic behavior.
-  invariants: Wurtzite crystal structure of the core; small 3.9% lattice mismatch between CdSe and CdS;
-    narrow size distribution maintained throughout shell growth; total particle volume kept below ~400
-    nm³ for biological compactness.
+  objects: Colloidal semiconductor nanocrystals (CdSe core, CdS shell) with defined
+    size, shape, crystal phase, and surface ligands, characterized by photoluminescence
+    quantum yield, emission linewidth, single-dot fluorescence intermittency statistics,
+    and particle volume.
+  unknown: A synthesis pathway (precursor chemistry, temperature, growth kinetics)
+    that simultaneously maximizes PL QY, minimizes ensemble emission FWHM, suppresses
+    single-dot blinking, and keeps particle diameter small enough for biological use.
+  constraints: Particle size must remain compact for in vivo applications; shell growth
+    must preserve wurtzite epitaxy; size distribution must stay narrow (~4%) throughout
+    growth; blinking suppression must be intrinsic to the nanocrystal, not dependent
+    on extrinsic solution-phase agents.
+  objective: Maximize photoluminescence quantum yield and on-time fraction while minimizing
+    ensemble FWHM and particle volume, subject to maintaining narrow size distribution
+    and high crystallinity.
+  regime: Colloidal nanocrystal regime with core diameters ~4–5 nm, thin shells ~2–3
+    nm (~7–10 monolayers), where quantum confinement and surface-to-volume ratio dominate
+    optical and electronic behavior.
+  invariants: Wurtzite crystal structure of the core; small 3.9% lattice mismatch
+    between CdSe and CdS; narrow size distribution maintained throughout shell growth;
+    total particle volume kept below ~400 nm³ for biological compactness.
 failed_attempts:
 - approach: Extrinsic antiblinking agents added to solution environment
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Blinking suppression was not an intrinsic property of the nanocrystals; the weakly bound
-    surface species were easily and almost immediately displaced, causing the blinking state to recover,
-    making the suppression unreliable and non-reproducible.
+  why_it_failed: Blinking suppression was not an intrinsic property of the nanocrystals;
+    the weakly bound surface species were easily and almost immediately displaced,
+    causing the blinking state to recover, making the suppression unreliable and non-reproducible.
   span: s:004
-- approach: Thick CdS shells (>5 nm, ~15 MLs) to physically isolate carriers from surface traps
+- approach: Thick CdS shells (>5 nm, ~15 MLs) to physically isolate carriers from
+    surface traps
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Blinking suppression required particle volumes no less than ~750 nm³ with radiative lifetimes
-    of ~65 ns or longer, producing particles too large and non-compact for biological applications, and
-    conventional fast shell growth introduced polydispersity (~6% size distribution) and irregular shapes
-    that broadened ensemble emission by ~60%.
+  why_it_failed: Blinking suppression required particle volumes no less than ~750
+    nm³ with radiative lifetimes of ~65 ns or longer, producing particles too large
+    and non-compact for biological applications, and conventional fast shell growth
+    introduced polydispersity (~6% size distribution) and irregular shapes that broadened
+    ensemble emission by ~60%.
   span: s:014
 operator_interface:
   requires:
-  - A core material whose lattice mismatch with the shell precursor product is below ~5% to permit coherent
-    epitaxial growth
-  - A shell precursor whose intrinsic reactivity is low enough that monomer supply rate is kinetically
-    limited rather than diffusion-limited
-  - A growth temperature sufficient to activate the low-reactivity precursor without inducing uncontrolled
-    nucleation
+  - A core material whose lattice mismatch with the shell precursor product is below
+    ~5% to permit coherent epitaxial growth
+  - A shell precursor whose intrinsic reactivity is low enough that monomer supply
+    rate is kinetically limited rather than diffusion-limited
+  - A growth temperature sufficient to activate the low-reactivity precursor without
+    inducing uncontrolled nucleation
   produces:
-  - A core/shell nanostructure with size distribution ≤5%, high crystallinity throughout, and suppressed
-    intermittent emission at thin-shell volumes (~50% of prior thick-shell threshold)
-  - Asymmetric power-law on/off statistics (α_on < 1 < α_off) that eliminates ensemble photodarkening
+  - A core/shell nanostructure with size distribution ≤5%, high crystallinity throughout,
+    and suppressed intermittent emission at thin-shell volumes (~50% of prior thick-shell
+    threshold)
+  - Asymmetric power-law on/off statistics (α_on < 1 < α_off) that eliminates ensemble
+    photodarkening
   conflicts_with:
-  - Core/shell lattice mismatch exceeding ~5% where strain-induced defects dominate regardless of growth
-    kinetics
-  - Systems where blinking is governed by extrinsic environmental agents rather than intrinsic surface
-    trap states
+  - Core/shell lattice mismatch exceeding ~5% where strain-induced defects dominate
+    regardless of growth kinetics
+  - Systems where blinking is governed by extrinsic environmental agents rather than
+    intrinsic surface trap states
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: kinetically_gated_epitaxial_shell_consolidation
-  abstract_form: 'A low-reactivity precursor, activated only at a high energy threshold and delivered
-    via slow continuous infusion, drives kinetically controlled epitaxial layer-by-layer growth that consolidates
-    crystallinity throughout a core/shell structure, suppressing defect-mediated intermittent emission
-    without requiring a thick carrier-isolating overlayer.
+  abstract_form: 'A low-reactivity precursor, activated only at a high energy threshold
+    and delivered via slow continuous infusion, drives kinetically controlled epitaxial
+    layer-by-layer growth that consolidates crystallinity throughout a core/shell
+    structure, suppressing defect-mediated intermittent emission without requiring
+    a thick carrier-isolating overlayer.
 
     '
-  before_state: 'A core nanostructure with a target surface, surrounded by a reactive environment that
-    permits rapid, uncontrolled shell deposition, yielding a polycrystalline or defect-rich shell with
-    broad size dispersion and intermittent emission (symmetric power-law on/off statistics with α ≈ 1.5
-    for both states).
+  before_state: 'A core nanostructure with a target surface, surrounded by a reactive
+    environment that permits rapid, uncontrolled shell deposition, yielding a polycrystalline
+    or defect-rich shell with broad size dispersion and intermittent emission (symmetric
+    power-law on/off statistics with α ≈ 1.5 for both states).
 
     '
-  obstacle: 'Fast, uncontrolled shell growth introduces surface and interface defects (trap states) that
-    cause fluorescence intermittency; suppressing these defects by growing a thick carrier-isolating shell
-    (>5 nm) inflates particle volume beyond a threshold (~750 nm³), making the system too large for its
-    intended compact application domain.
+  obstacle: 'Fast, uncontrolled shell growth introduces surface and interface defects
+    (trap states) that cause fluorescence intermittency; suppressing these defects
+    by growing a thick carrier-isolating shell (>5 nm) inflates particle volume beyond
+    a threshold (~750 nm³), making the system too large for its intended compact application
+    domain.
 
     '
-  transformation: 'Select a shell precursor whose intrinsic bond strength makes it inherently low-reactivity,
-    requiring a high activation temperature; deliver it via slow continuous infusion so that monomer production
-    is rate-limited by precursor decomposition rather than by diffusion; grow epitaxially on a core with
-    small lattice mismatch (<5%) to maintain coherent crystal structure throughout the shell at minimal
-    thickness (~2.4 nm, ~7 MLs).
+  transformation: 'Select a shell precursor whose intrinsic bond strength makes it
+    inherently low-reactivity, requiring a high activation temperature; deliver it
+    via slow continuous infusion so that monomer production is rate-limited by precursor
+    decomposition rather than by diffusion; grow epitaxially on a core with small
+    lattice mismatch (<5%) to maintain coherent crystal structure throughout the shell
+    at minimal thickness (~2.4 nm, ~7 MLs).
 
     '
-  invariant_exploited: 'The kinetic separation between precursor activation energy and growth temperature
-    ensures that monomer supply is constant and slow, which—combined with a small lattice mismatch invariant—preserves
-    the wurtzite crystal symmetry coherently across the core/shell interface, reducing trap-state density
-    below the threshold for blinking even when the shell is thin enough for carrier wavefunction delocalization
-    to the surface.
+  invariant_exploited: 'The kinetic separation between precursor activation energy
+    and growth temperature ensures that monomer supply is constant and slow, which—combined
+    with a small lattice mismatch invariant—preserves the wurtzite crystal symmetry
+    coherently across the core/shell interface, reducing trap-state density below
+    the threshold for blinking even when the shell is thin enough for carrier wavefunction
+    delocalization to the surface.
 
     '
-  cost_paid: 'High synthesis temperature (310 °C) is required to activate the low-reactivity precursor;
-    the method is limited to core/shell pairs with lattice mismatch below ~5%; the slow infusion protocol
-    extends synthesis time; the approach does not fully eliminate blinking but reduces it to an asymmetric
-    statistical regime where α_on < 1 (heavy-tailed on-distribution) and α_off > 2 (short off-distribution).
+  cost_paid: 'High synthesis temperature (310 °C) is required to activate the low-reactivity
+    precursor; the method is limited to core/shell pairs with lattice mismatch below
+    ~5%; the slow infusion protocol extends synthesis time; the approach does not
+    fully eliminate blinking but reduces it to an asymmetric statistical regime where
+    α_on < 1 (heavy-tailed on-distribution) and α_off > 2 (short off-distribution).
 
     '
   preconditions:
-  - Core and shell materials must have lattice mismatch below ~5% to permit coherent epitaxial growth
-    without strain-induced defect nucleation
-  - The shell precursor must possess a strong intramolecular bond (e.g., C–S) that kinetically limits
-    monomer release at moderate temperatures
-  - Growth temperature must be high enough to activate the precursor but not so high as to trigger secondary
-    nucleation or Ostwald ripening
-  - Shell precursor infusion rate must be slow enough to maintain monomer-limited (not diffusion-limited)
-    growth kinetics throughout the entire shell deposition
+  - Core and shell materials must have lattice mismatch below ~5% to permit coherent
+    epitaxial growth without strain-induced defect nucleation
+  - The shell precursor must possess a strong intramolecular bond (e.g., C–S) that
+    kinetically limits monomer release at moderate temperatures
+  - Growth temperature must be high enough to activate the precursor but not so high
+    as to trigger secondary nucleation or Ostwald ripening
+  - Shell precursor infusion rate must be slow enough to maintain monomer-limited
+    (not diffusion-limited) growth kinetics throughout the entire shell deposition
   failure_modes:
-  - If lattice mismatch exceeds ~5%, strain-induced defects nucleate at the interface regardless of growth
-    rate, destroying crystallinity and re-enabling blinking
-  - If infusion rate is too fast, monomer concentration spikes cause uncontrolled nucleation and size
-    dispersion, broadening the ensemble emission linewidth
-  - If growth temperature is too low for the chosen precursor, shell growth stalls or proceeds amorphously,
-    leaving surface traps unpassivated
-  - The crystallinity-based blinking suppression mechanism may not generalize to systems where blinking
-    is driven by Auger recombination or charge transfer to extrinsic quenchers rather than surface trap
-    states
+  - If lattice mismatch exceeds ~5%, strain-induced defects nucleate at the interface
+    regardless of growth rate, destroying crystallinity and re-enabling blinking
+  - If infusion rate is too fast, monomer concentration spikes cause uncontrolled
+    nucleation and size dispersion, broadening the ensemble emission linewidth
+  - If growth temperature is too low for the chosen precursor, shell growth stalls
+    or proceeds amorphously, leaving surface traps unpassivated
+  - The crystallinity-based blinking suppression mechanism may not generalize to systems
+    where blinking is driven by Auger recombination or charge transfer to extrinsic
+    quenchers rather than surface trap states
 sources:
 - id: PMC-3677691
-  title: Compact high-quality CdSe–CdS core–shell nanocrystals with narrow emission linewidths and suppressed
-    blinking
+  title: Compact high-quality CdSe–CdS core–shell nanocrystals with narrow emission
+    linewidths and suppressed blinking
   url: https://doi.org/10.1038/nmat3539
 solves:
 - P-compact-high-quality-cdse-cds-core-shell-nanocrystals-wi
@@ -188,6 +205,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

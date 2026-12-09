@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-5561136
 kind: solved_problem
-title: Liquid–liquid phase separation of the microtubule-binding repeats of the Alzheimer-related protein
-  Tau
+title: Liquid–liquid phase separation of the microtubule-binding repeats of the Alzheimer-related
+  protein Tau
 year: 2017
 streams:
 - neuroscience
@@ -13,153 +13,176 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 166f3efc955e354bd2427937e1030a1616a124532ca576df379456e7b4d5967e
-one_sentence_insight: Tau's lysine-rich repeat domain undergoes liquid–liquid phase separation above ~15
-  °C, and this dense liquid droplet state is a necessary prerequisite for polyanion-driven amyloid fibril
-  formation.
-the_trick: 'The authors recognized that Tau''s repeat domain sequence composition—19 lysines, one arginine,
-  and conserved PGGG motifs—encodes lower critical solution temperature (LCST) behavior, meaning the protein
-  naturally demixes into dense liquid droplets when warmed above ~15 °C. Inside those droplets, amyloid-promoting
-  hexapeptides are molecularly crowded together, and polyanions like heparin can template fibrillization
-  only when this concentrated liquid phase exists. The key insight was that LLPS is not a side effect
-  but the mechanistic gateway: it concentrates the sparse aggregation-prone elements past the nucleation
-  threshold.'
-counterfactual: Without the liquid-droplet intermediate, Tau repeats remain as dispersed monomers whose
-  local concentration of hexapeptides never reaches the threshold needed for amyloid nucleation, so heparin
-  binding alone cannot drive fibril formation regardless of polyanion availability.
+one_sentence_insight: Tau's lysine-rich repeat domain undergoes liquid–liquid phase
+  separation above ~15 °C, and this dense liquid droplet state is a necessary prerequisite
+  for polyanion-driven amyloid fibril formation.
+the_trick: 'The authors recognized that Tau''s repeat domain sequence composition—19
+  lysines, one arginine, and conserved PGGG motifs—encodes lower critical solution
+  temperature (LCST) behavior, meaning the protein naturally demixes into dense liquid
+  droplets when warmed above ~15 °C. Inside those droplets, amyloid-promoting hexapeptides
+  are molecularly crowded together, and polyanions like heparin can template fibrillization
+  only when this concentrated liquid phase exists. The key insight was that LLPS is
+  not a side effect but the mechanistic gateway: it concentrates the sparse aggregation-prone
+  elements past the nucleation threshold.'
+counterfactual: Without the liquid-droplet intermediate, Tau repeats remain as dispersed
+  monomers whose local concentration of hexapeptides never reaches the threshold needed
+  for amyloid nucleation, so heparin binding alone cannot drive fibril formation regardless
+  of polyanion availability.
 enabling_conditions:
-- Temperature above ~15 °C to trigger LCST-type phase separation of the lysine-rich repeat domain
-- Low ionic strength (< 200 mM NaCl) to preserve electrostatic coacervation driving LLPS
-- Presence of a polyanion cofactor (heparin or RNA) to template the liquid-to-solid transition within
-  droplets
-- Sufficient Tau concentration (or MARK2 phosphorylation lowering the critical concentration to ~2 μM)
-  to reach the phase boundary
+- Temperature above ~15 °C to trigger LCST-type phase separation of the lysine-rich
+  repeat domain
+- Low ionic strength (< 200 mM NaCl) to preserve electrostatic coacervation driving
+  LLPS
+- Presence of a polyanion cofactor (heparin or RNA) to template the liquid-to-solid
+  transition within droplets
+- Sufficient Tau concentration (or MARK2 phosphorylation lowering the critical concentration
+  to ~2 μM) to reach the phase boundary
 problem_structure:
-  objects: Intrinsically disordered, lysine-rich protein repeat domains (K18/K19 constructs of Tau), polyanions
-    (heparin), and small-molecule phosphorylation sites (S262, S324, S356). The physical objects are macromolecular
-    solutions that can exist in dilute, liquid-droplet, or solid-fibril states.
-  unknown: The intermediate physical state between soluble monomeric Tau and mature amyloid fibrils, and
-    the conditions (temperature, ionic strength, concentration, phosphorylation) under which this state
-    forms and enables fibrillization.
-  constraints: Tau has very few hydrophobic residues and is intrinsically disordered, giving it high aqueous
-    solubility and resistance to spontaneous aggregation. Phase separation is governed by electrostatic
-    coacervation (LCST-type), requiring net attractive interactions that are screened by high ionic strength.
-    LLPS is necessary but not sufficient—polyanion cofactor is still required for the solid transition.
-  objective: Identify the physical phase transition that Tau undergoes en route to amyloid fibrils, establish
-    its thermodynamic and kinetic parameters, and demonstrate mechanistic coupling between that transition
-    and fibrillization.
-  regime: Dilute-to-semidilute protein solutions (2–100 μM) at physiological to mildly elevated temperatures
-    (5–65 °C), in aqueous buffer with variable ionic strength (0–200 mM NaCl). The relevant regime is
-    near the critical temperature and concentration for phase separation.
-  invariants: The amino acid sequence of the repeat domain (19 lysines, 1 arginine, 4 PGGG motifs) is
-    invariant and encodes the LCST propensity. The 3R vs. 4R splice isoform ratio is fixed per construct
-    and determines LLPS capacity. The requirement for a polyanion cofactor for fibrillization is invariant
-    across all tested conditions.
+  objects: Intrinsically disordered, lysine-rich protein repeat domains (K18/K19 constructs
+    of Tau), polyanions (heparin), and small-molecule phosphorylation sites (S262,
+    S324, S356). The physical objects are macromolecular solutions that can exist
+    in dilute, liquid-droplet, or solid-fibril states.
+  unknown: The intermediate physical state between soluble monomeric Tau and mature
+    amyloid fibrils, and the conditions (temperature, ionic strength, concentration,
+    phosphorylation) under which this state forms and enables fibrillization.
+  constraints: Tau has very few hydrophobic residues and is intrinsically disordered,
+    giving it high aqueous solubility and resistance to spontaneous aggregation. Phase
+    separation is governed by electrostatic coacervation (LCST-type), requiring net
+    attractive interactions that are screened by high ionic strength. LLPS is necessary
+    but not sufficient—polyanion cofactor is still required for the solid transition.
+  objective: Identify the physical phase transition that Tau undergoes en route to
+    amyloid fibrils, establish its thermodynamic and kinetic parameters, and demonstrate
+    mechanistic coupling between that transition and fibrillization.
+  regime: Dilute-to-semidilute protein solutions (2–100 μM) at physiological to mildly
+    elevated temperatures (5–65 °C), in aqueous buffer with variable ionic strength
+    (0–200 mM NaCl). The relevant regime is near the critical temperature and concentration
+    for phase separation.
+  invariants: The amino acid sequence of the repeat domain (19 lysines, 1 arginine,
+    4 PGGG motifs) is invariant and encodes the LCST propensity. The 3R vs. 4R splice
+    isoform ratio is fixed per construct and determines LLPS capacity. The requirement
+    for a polyanion cofactor for fibrillization is invariant across all tested conditions.
 failed_attempts:
-- approach: Searching for a specific aggregation trigger (phosphorylation pattern or polyanion) as the
-    sole cause of Tau fibril formation without identifying an intermediate physical state
+- approach: Searching for a specific aggregation trigger (phosphorylation pattern
+    or polyanion) as the sole cause of Tau fibril formation without identifying an
+    intermediate physical state
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Researchers knew polyanions and phosphorylation were required but could not explain why
-    these factors were necessary or what intermediate state they acted upon, because no framework existed
-    for a non-solid, non-dilute liquid-droplet phase between monomers and fibrils.
+  why_it_failed: Researchers knew polyanions and phosphorylation were required but
+    could not explain why these factors were necessary or what intermediate state
+    they acted upon, because no framework existed for a non-solid, non-dilute liquid-droplet
+    phase between monomers and fibrils.
   span: s:006
-- approach: Attempting to explain Tau aggregation through hydrophobic-driven collapse, as is standard
-    for structured proteins
+- approach: Attempting to explain Tau aggregation through hydrophobic-driven collapse,
+    as is standard for structured proteins
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Tau's scarcity of hydrophobic residues and intrinsic disorder meant that classical hydrophobic-collapse
-    models of aggregation did not apply, creating a paradox where a protein that barely aggregates in
-    vitro nonetheless forms dense tangles in disease.
+  why_it_failed: Tau's scarcity of hydrophobic residues and intrinsic disorder meant
+    that classical hydrophobic-collapse models of aggregation did not apply, creating
+    a paradox where a protein that barely aggregates in vitro nonetheless forms dense
+    tangles in disease.
   span: s:006
-- approach: Directly applying the FUS LLPS paradigm (glutamine/asparagine-rich prion-like domains) to
-    Tau without accounting for its fundamentally different sequence composition
+- approach: Directly applying the FUS LLPS paradigm (glutamine/asparagine-rich prion-like
+    domains) to Tau without accounting for its fundamentally different sequence composition
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: No one had demonstrated that Tau's repeat domain, despite its very different amino acid
-    composition (lysine-rich rather than glutamine/asparagine-rich), could undergo LLPS or that this process
-    was mechanistically linked to its aggregation pathway, leaving the applicability of the FUS paradigm
-    untested for Tau.
+  why_it_failed: No one had demonstrated that Tau's repeat domain, despite its very
+    different amino acid composition (lysine-rich rather than glutamine/asparagine-rich),
+    could undergo LLPS or that this process was mechanistically linked to its aggregation
+    pathway, leaving the applicability of the FUS paradigm untested for Tau.
   span: s:020
 operator_interface:
   requires:
-  - A disordered polymer whose sequence encodes complementary charge blocks (net-cationic segments and
-    a polyanionic partner) with a tunable interaction parameter B₂ < 0 under accessible conditions
-  - A controllable external parameter (temperature, ionic strength, or post-translational modification)
-    that can gate the sign of B₂ to switch between miscible and demixed phases
-  - A secondary templating agent capable of nucleating a structural transition within the dense phase
-    (LLPS alone is necessary but not sufficient)
+  - A disordered polymer whose sequence encodes complementary charge blocks (net-cationic
+    segments and a polyanionic partner) with a tunable interaction parameter B₂ <
+    0 under accessible conditions
+  - A controllable external parameter (temperature, ionic strength, or post-translational
+    modification) that can gate the sign of B₂ to switch between miscible and demixed
+    phases
+  - A secondary templating agent capable of nucleating a structural transition within
+    the dense phase (LLPS alone is necessary but not sufficient)
   produces:
-  - A dense liquid phase that concentrates aggregation-prone sub-segments by orders of magnitude above
-    bulk, lowering the kinetic barrier for nucleation of an ordered solid phase
-  - A sharp phase-boundary condition (critical temperature, critical ionic strength, or critical concentration)
-    that acts as a binary gate for downstream structural conversion
+  - A dense liquid phase that concentrates aggregation-prone sub-segments by orders
+    of magnitude above bulk, lowering the kinetic barrier for nucleation of an ordered
+    solid phase
+  - A sharp phase-boundary condition (critical temperature, critical ionic strength,
+    or critical concentration) that acts as a binary gate for downstream structural
+    conversion
   conflicts_with:
-  - Conditions of high ionic strength or temperature outside the LCST window that screen electrostatic
-    attraction and abolish demixing, preventing any downstream conversion
-  - Sequence compositions lacking complementary charge blocks or lacking motifs that promote local structural
-    order within the dense phase
+  - Conditions of high ionic strength or temperature outside the LCST window that
+    screen electrostatic attraction and abolish demixing, preventing any downstream
+    conversion
+  - Sequence compositions lacking complementary charge blocks or lacking motifs that
+    promote local structural order within the dense phase
 operator_card:
   operator_class: density_increment
-  abstract_form: 'A tunable interaction parameter B₂ is driven negative by an external control variable,
-    causing a homogeneous mixture of complementary charged polymers to undergo a phase transition into
-    a dense phase that locally concentrates reactive sub-units above the nucleation threshold for a secondary
-    structural transformation.
+  abstract_form: 'A tunable interaction parameter B₂ is driven negative by an external
+    control variable, causing a homogeneous mixture of complementary charged polymers
+    to undergo a phase transition into a dense phase that locally concentrates reactive
+    sub-units above the nucleation threshold for a secondary structural transformation.
 
     '
-  before_state: 'A homogeneous, well-mixed solution of intrinsically disordered, highly soluble polymer
-    chains with complementary charge patterns but too few hydrophobic contacts to self-associate; the
-    second virial coefficient B₂ > 0 (net repulsion or weak interaction), keeping all chains dispersed
-    at concentrations far below any nucleation threshold.
+  before_state: 'A homogeneous, well-mixed solution of intrinsically disordered, highly
+    soluble polymer chains with complementary charge patterns but too few hydrophobic
+    contacts to self-associate; the second virial coefficient B₂ > 0 (net repulsion
+    or weak interaction), keeping all chains dispersed at concentrations far below
+    any nucleation threshold.
 
     '
-  obstacle: 'The polymer''s intrinsic disorder and low hydrophobicity create a kinetic and thermodynamic
-    barrier to direct nucleation: reactive sub-segments are too dilute and too dynamically screened to
-    encounter each other at the frequency needed for ordered assembly, even in the presence of a potential
-    templating agent.
+  obstacle: 'The polymer''s intrinsic disorder and low hydrophobicity create a kinetic
+    and thermodynamic barrier to direct nucleation: reactive sub-segments are too
+    dilute and too dynamically screened to encounter each other at the frequency needed
+    for ordered assembly, even in the presence of a potential templating agent.
 
     '
-  transformation: 'Modulate an external control parameter (temperature, ionic strength, or charge density
-    via post-translational modification) to drive B₂ below zero, triggering liquid–liquid phase separation.
-    The resulting dense phase increases local concentration of aggregation-prone sub-segments by orders
-    of magnitude, while the coexisting dilute phase remains inert. A secondary templating agent then nucleates
-    an ordered solid phase selectively within the dense compartment.
+  transformation: 'Modulate an external control parameter (temperature, ionic strength,
+    or charge density via post-translational modification) to drive B₂ below zero,
+    triggering liquid–liquid phase separation. The resulting dense phase increases
+    local concentration of aggregation-prone sub-segments by orders of magnitude,
+    while the coexisting dilute phase remains inert. A secondary templating agent
+    then nucleates an ordered solid phase selectively within the dense compartment.
 
     '
-  invariant_exploited: 'The sign of the effective second virial coefficient B₂ is a monotonic function
-    of the external control parameter (e.g., B₂ increases with ionic strength due to Debye–Hückel screening),
-    creating a sharp, tunable phase boundary. The complementary charge architecture of the polymer sequence
-    ensures that the dense phase is electrostatically stabilized rather than precipitated, preserving
-    molecular mobility for subsequent reorganization.
+  invariant_exploited: 'The sign of the effective second virial coefficient B₂ is
+    a monotonic function of the external control parameter (e.g., B₂ increases with
+    ionic strength due to Debye–Hückel screening), creating a sharp, tunable phase
+    boundary. The complementary charge architecture of the polymer sequence ensures
+    that the dense phase is electrostatically stabilized rather than precipitated,
+    preserving molecular mobility for subsequent reorganization.
 
     '
-  cost_paid: 'The dense phase is a non-equilibrium steady state: over time it can undergo a liquid-to-solid
-    transition (kinetic arrest), which is irreversible and destroys the reversibility of the phase boundary.
-    The external control parameter must be maintained within a narrow window (e.g., temperature above
-    critical T_c and ionic strength below critical I_c); drift outside this window collapses the dense
-    phase. Additionally, the dense phase concentrates not only the desired reactive sub-units but also
-    any co-partitioning species, reducing selectivity.
+  cost_paid: 'The dense phase is a non-equilibrium steady state: over time it can
+    undergo a liquid-to-solid transition (kinetic arrest), which is irreversible and
+    destroys the reversibility of the phase boundary. The external control parameter
+    must be maintained within a narrow window (e.g., temperature above critical T_c
+    and ionic strength below critical I_c); drift outside this window collapses the
+    dense phase. Additionally, the dense phase concentrates not only the desired reactive
+    sub-units but also any co-partitioning species, reducing selectivity.
 
     '
   preconditions:
-  - Polymer sequence must contain spatially segregated complementary charge blocks (e.g., cationic-rich
-    and anionic-binding motifs) whose interaction is electrostatically mediated
-  - An external control variable must exist that monotonically tunes B₂ through zero within an experimentally
-    accessible range
-  - A secondary templating or nucleating agent must be available to convert the concentrated dense phase
-    into an ordered solid; concentration alone is insufficient
+  - Polymer sequence must contain spatially segregated complementary charge blocks
+    (e.g., cationic-rich and anionic-binding motifs) whose interaction is electrostatically
+    mediated
+  - An external control variable must exist that monotonically tunes B₂ through zero
+    within an experimentally accessible range
+  - A secondary templating or nucleating agent must be available to convert the concentrated
+    dense phase into an ordered solid; concentration alone is insufficient
   failure_modes:
-  - If ionic strength exceeds the critical screening threshold, B₂ crosses zero, the dense phase dissolves,
-    and no downstream conversion occurs regardless of templating agent presence
-  - If temperature drops below the LCST window, the enthalpic driving force for demixing vanishes and
-    the system reverts to a homogeneous dilute phase
-  - If the polymer sequence lacks complementary charge blocks (e.g., uniform charge sign), electrostatic
-    complex coacervation cannot occur and B₂ remains positive at all accessible conditions
-  - If the dense phase transitions to a kinetically arrested solid before the templating agent acts, the
-    system becomes trapped in an amorphous aggregate rather than forming ordered fibrils
+  - If ionic strength exceeds the critical screening threshold, B₂ crosses zero, the
+    dense phase dissolves, and no downstream conversion occurs regardless of templating
+    agent presence
+  - If temperature drops below the LCST window, the enthalpic driving force for demixing
+    vanishes and the system reverts to a homogeneous dilute phase
+  - If the polymer sequence lacks complementary charge blocks (e.g., uniform charge
+    sign), electrostatic complex coacervation cannot occur and B₂ remains positive
+    at all accessible conditions
+  - If the dense phase transitions to a kinetically arrested solid before the templating
+    agent acts, the system becomes trapped in an amorphous aggregate rather than forming
+    ordered fibrils
 sources:
 - id: PMC-5561136
-  title: Liquid–liquid phase separation of the microtubule-binding repeats of the Alzheimer-related protein
-    Tau
+  title: Liquid–liquid phase separation of the microtubule-binding repeats of the
+    Alzheimer-related protein Tau
   url: https://doi.org/10.1038/s41467-017-00480-0
 solves:
 - P-liquid-liquid-phase-separation-of-the-microtubule-bindin
@@ -202,6 +225,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

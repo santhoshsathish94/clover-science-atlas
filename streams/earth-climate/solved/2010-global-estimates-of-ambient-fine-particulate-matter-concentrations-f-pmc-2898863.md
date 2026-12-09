@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-2898863
 kind: solved_problem
-title: 'Global Estimates of Ambient Fine Particulate Matter Concentrations from Satellite-Based Aerosol
-  Optical Depth: Development and Application'
+title: 'Global Estimates of Ambient Fine Particulate Matter Concentrations from Satellite-Based
+  Aerosol Optical Depth: Development and Application'
 year: 2010
 streams:
 - earth-climate
@@ -13,146 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 6773da4a150f8f74a758c3e9125c29fb3917807bc11b4511bf5f8d4b039a7a59
-one_sentence_insight: A global chemical transport model supplies location-specific conversion factors
-  that translate satellite column aerosol measurements into accurate ground-level PM2.5 estimates worldwide.
-the_trick: Instead of fitting a single empirical regression between total-column AOD and surface PM2.5,
-  the authors used GEOS-Chem to compute daily, grid-cell-specific conversion factors η that encode aerosol
-  vertical distribution, hygroscopic growth, size distribution, and relative humidity. This physics-based
-  η captures why the same column AOD corresponds to very different surface concentrations depending on
-  whether aerosols are concentrated near the ground or lofted aloft, and whether they absorb water or
-  not.
-counterfactual: Without the CTM-derived η, raw merged AOD correlates only r = 0.44 with ground PM2.5 because
-  a single global regression cannot account for regional variation in aerosol vertical profile and composition.
-  The vertical-profile correction is the single most critical step, raising correlation to r = 0.77 against
-  North American monitors.
+one_sentence_insight: A global chemical transport model supplies location-specific
+  conversion factors that translate satellite column aerosol measurements into accurate
+  ground-level PM2.5 estimates worldwide.
+the_trick: Instead of fitting a single empirical regression between total-column AOD
+  and surface PM2.5, the authors used GEOS-Chem to compute daily, grid-cell-specific
+  conversion factors η that encode aerosol vertical distribution, hygroscopic growth,
+  size distribution, and relative humidity. This physics-based η captures why the
+  same column AOD corresponds to very different surface concentrations depending on
+  whether aerosols are concentrated near the ground or lofted aloft, and whether they
+  absorb water or not.
+counterfactual: Without the CTM-derived η, raw merged AOD correlates only r = 0.44
+  with ground PM2.5 because a single global regression cannot account for regional
+  variation in aerosol vertical profile and composition. The vertical-profile correction
+  is the single most critical step, raising correlation to r = 0.77 against North
+  American monitors.
 enabling_conditions:
-- Merged MODIS+MISR AOD product with bias filtration against AERONET sun photometer data achieving ≥95%
-  global geographic coverage
-- GEOS-Chem 3-D chemical transport model resolving six aerosol species at 15-minute time steps to compute
-  vertical profiles and speciation
-- CALIPSO satellite lidar providing independent validation of boundary-layer AOD fraction to within 5%
-- Relative-humidity normalization to standardized conditions (35% for U.S./Canada, 50% for Europe) matching
-  ground monitor protocols
+- Merged MODIS+MISR AOD product with bias filtration against AERONET sun photometer
+  data achieving ≥95% global geographic coverage
+- GEOS-Chem 3-D chemical transport model resolving six aerosol species at 15-minute
+  time steps to compute vertical profiles and speciation
+- CALIPSO satellite lidar providing independent validation of boundary-layer AOD fraction
+  to within 5%
+- Relative-humidity normalization to standardized conditions (35% for U.S./Canada,
+  50% for Europe) matching ground monitor protocols
 problem_structure:
-  objects: Total-column aerosol optical depth (AOD) from satellite retrievals, ground-level PM2.5 mass
-    concentration, CTM-derived conversion factor η (μg/m³ per unit AOD), aerosol vertical profile, relative
-    humidity, and aerosol speciation (sulfate, nitrate, ammonium, carbonaceous, mineral dust, sea salt).
-  unknown: Spatially resolved long-term average surface PM2.5 concentration at approximately 10 km × 10
-    km resolution globally, including regions with no ground monitors.
-  constraints: AOD is a column-integrated quantity that must be partitioned into a boundary-layer surface
-    fraction; the partition varies by region, season, and aerosol type. Satellite retrievals are unavailable
-    in cloudy conditions. Ground monitors are sparse and non-representative of regional averages. η must
-    account for hygroscopic growth at standardized relative humidity.
-  objective: Maximize correlation and minimize bias between satellite-derived PM2.5 estimates and ground-based
-    monitor measurements across both coincident and noncoincident validation sites globally.
-  regime: Global scale over 2001–2006 at 0.1° × 0.1° grid resolution, spanning diverse aerosol regimes
-    (industrial, dusty, biomass burning, marine) with varying boundary-layer depths and humidity conditions.
-  invariants: The multiplicative identity PM2.5 = η × AOD holds by construction; η is physically constrained
-    by aerosol vertical distribution and speciation from the CTM; boundary-layer AOD fraction is validated
-    to within 5% by CALIPSO; combined uncertainty is bounded at ±25% (1 SD).
+  objects: Total-column aerosol optical depth (AOD) from satellite retrievals, ground-level
+    PM2.5 mass concentration, CTM-derived conversion factor η (μg/m³ per unit AOD),
+    aerosol vertical profile, relative humidity, and aerosol speciation (sulfate,
+    nitrate, ammonium, carbonaceous, mineral dust, sea salt).
+  unknown: Spatially resolved long-term average surface PM2.5 concentration at approximately
+    10 km × 10 km resolution globally, including regions with no ground monitors.
+  constraints: AOD is a column-integrated quantity that must be partitioned into a
+    boundary-layer surface fraction; the partition varies by region, season, and aerosol
+    type. Satellite retrievals are unavailable in cloudy conditions. Ground monitors
+    are sparse and non-representative of regional averages. η must account for hygroscopic
+    growth at standardized relative humidity.
+  objective: Maximize correlation and minimize bias between satellite-derived PM2.5
+    estimates and ground-based monitor measurements across both coincident and noncoincident
+    validation sites globally.
+  regime: Global scale over 2001–2006 at 0.1° × 0.1° grid resolution, spanning diverse
+    aerosol regimes (industrial, dusty, biomass burning, marine) with varying boundary-layer
+    depths and humidity conditions.
+  invariants: The multiplicative identity PM2.5 = η × AOD holds by construction; η
+    is physically constrained by aerosol vertical distribution and speciation from
+    the CTM; boundary-layer AOD fraction is validated to within 5% by CALIPSO; combined
+    uncertainty is bounded at ±25% (1 SD).
 failed_attempts:
 - approach: Simple empirical regression between total-column AOD and surface PM2.5
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Locally derived AOD–PM2.5 relationships could not be extended to other regions because
-    aerosol composition, meteorology, and vertical distribution vary dramatically, making any single empirical
-    coefficient non-transferable across geographies.
+  why_it_failed: Locally derived AOD–PM2.5 relationships could not be extended to
+    other regions because aerosol composition, meteorology, and vertical distribution
+    vary dramatically, making any single empirical coefficient non-transferable across
+    geographies.
   span: s:007
-- approach: Use of local meteorological information to filter or adjust AOD for surface PM2.5 estimation
+- approach: Use of local meteorological information to filter or adjust AOD for surface
+    PM2.5 estimation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Ground-based measurements of aerosol vertical profiles and properties had insufficient
-    global coverage to empirically estimate AOD–PM2.5 relationships, and agreement with monitors depended
-    on factors beyond satellite observations alone.
+  why_it_failed: Ground-based measurements of aerosol vertical profiles and properties
+    had insufficient global coverage to empirically estimate AOD–PM2.5 relationships,
+    and agreement with monitors depended on factors beyond satellite observations
+    alone.
   span: s:008
 - approach: Direct use of unfiltered satellite AOD as a proxy for surface PM2.5
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: AOD measures light extinction integrated through the entire atmospheric column while
-    surface PM2.5 depends only on the boundary-layer fraction, and that fraction varies dramatically by
-    region, season, and aerosol type, causing raw AOD to correlate only r = 0.44 with ground measurements.
+  why_it_failed: AOD measures light extinction integrated through the entire atmospheric
+    column while surface PM2.5 depends only on the boundary-layer fraction, and that
+    fraction varies dramatically by region, season, and aerosol type, causing raw
+    AOD to correlate only r = 0.44 with ground measurements.
   span: s:012
 operator_interface:
   requires:
-  - A column-integrated observable that is not directly invertible to the target surface quantity
-  - A mechanistic forward model capable of computing spatially and temporally varying conversion factors
-    between the observable and the target
-  - At least two independent instruments measuring the same column quantity with complementary retrieval
-    biases, plus a reference network for bias filtration
-  - Sufficient successful retrievals per spatial cell (≥50 over the averaging window) to achieve target
-    coverage
+  - A column-integrated observable that is not directly invertible to the target surface
+    quantity
+  - A mechanistic forward model capable of computing spatially and temporally varying
+    conversion factors between the observable and the target
+  - At least two independent instruments measuring the same column quantity with complementary
+    retrieval biases, plus a reference network for bias filtration
+  - Sufficient successful retrievals per spatial cell (≥50 over the averaging window)
+    to achieve target coverage
   produces:
-  - A spatially complete, temporally averaged estimate of the target surface quantity at the resolution
-    of the merged column observable
-  - Per-cell uncertainty quantification decomposable into instrument-retrieval, model-profile, and sampling-error
-    components
-  - A conversion factor field encoding the physical relationship between column and surface quantities,
-    reusable for other surface species
+  - A spatially complete, temporally averaged estimate of the target surface quantity
+    at the resolution of the merged column observable
+  - Per-cell uncertainty quantification decomposable into instrument-retrieval, model-profile,
+    and sampling-error components
+  - A conversion factor field encoding the physical relationship between column and
+    surface quantities, reusable for other surface species
   conflicts_with:
   - Regions with persistent cloud cover preventing sufficient satellite retrievals
-  - Aerosol regimes whose composition or vertical distribution falls outside the forward model's speciation
-    and transport parameterizations
-  - Situations where the forward model's boundary-layer partitioning error exceeds the acceptable uncertainty
-    budget
+  - Aerosol regimes whose composition or vertical distribution falls outside the forward
+    model's speciation and transport parameterizations
+  - Situations where the forward model's boundary-layer partitioning error exceeds
+    the acceptable uncertainty budget
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A non-invertible column-integrated observable is converted to a target surface quantity
-    by multiplying it with a spatially and temporally varying conversion factor computed from a mechanistic
-    forward model that resolves the vertical and compositional structure mediating the observable-to-target
-    relationship.
+  abstract_form: 'A non-invertible column-integrated observable is converted to a
+    target surface quantity by multiplying it with a spatially and temporally varying
+    conversion factor computed from a mechanistic forward model that resolves the
+    vertical and compositional structure mediating the observable-to-target relationship.
 
     '
-  before_state: 'A column-integrated observable (path-integrated through a heterogeneous medium) with
-    near-global coverage but no direct invertibility to the target surface concentration, because the
-    fraction of the column attributable to the surface layer varies by region, season, and medium composition.
+  before_state: 'A column-integrated observable (path-integrated through a heterogeneous
+    medium) with near-global coverage but no direct invertibility to the target surface
+    concentration, because the fraction of the column attributable to the surface
+    layer varies by region, season, and medium composition.
 
     '
-  obstacle: 'The mapping from column-integrated observable to surface target is non-invertible without
-    knowledge of vertical distribution, composition, hygroscopicity, and size distribution — factors that
-    vary spatially and temporally, making any single empirical regression non-transferable across regions.
+  obstacle: 'The mapping from column-integrated observable to surface target is non-invertible
+    without knowledge of vertical distribution, composition, hygroscopicity, and size
+    distribution — factors that vary spatially and temporally, making any single empirical
+    regression non-transferable across regions.
 
     '
-  transformation: '(1) Merge multiple instrument retrievals of the column observable after bias-filtering
-    against a reference network. (2) Compute a daily, location-specific conversion factor η from a mechanistic
-    forward model that resolves species, vertical profile, and humidity at fine temporal steps, evaluated
-    at the satellite overpass time. (3) Apply η multiplicatively to the merged observable to yield the
-    surface target estimate.
+  transformation: '(1) Merge multiple instrument retrievals of the column observable
+    after bias-filtering against a reference network. (2) Compute a daily, location-specific
+    conversion factor η from a mechanistic forward model that resolves species, vertical
+    profile, and humidity at fine temporal steps, evaluated at the satellite overpass
+    time. (3) Apply η multiplicatively to the merged observable to yield the surface
+    target estimate.
 
     '
-  invariant_exploited: 'The multiplicative identity target = η × observable holds because both quantities
-    are linear in the same aerosol mass concentration within the boundary layer; η absorbs all nonlinear
-    dependencies (vertical partitioning, hygroscopic growth, size-dependent extinction efficiency) into
-    a single scalar per grid cell per day, reducing a high-dimensional inverse problem to a pointwise
+  invariant_exploited: 'The multiplicative identity target = η × observable holds
+    because both quantities are linear in the same aerosol mass concentration within
+    the boundary layer; η absorbs all nonlinear dependencies (vertical partitioning,
+    hygroscopic growth, size-dependent extinction efficiency) into a single scalar
+    per grid cell per day, reducing a high-dimensional inverse problem to a pointwise
     multiplication.
 
     '
-  cost_paid: 'Dependence on the mechanistic forward model''s accuracy in vertical profile and speciation
-    (residual error ~5% of boundary-layer AOD fraction per independent satellite-lidar comparison); requirement
-    of ≥50 successful retrievals per cell excluding persistently cloudy regions; systematic overprediction
-    in arid regimes and underprediction in some heavily populated regions; ±25% (1 SD) overall uncertainty.
+  cost_paid: 'Dependence on the mechanistic forward model''s accuracy in vertical
+    profile and speciation (residual error ~5% of boundary-layer AOD fraction per
+    independent satellite-lidar comparison); requirement of ≥50 successful retrievals
+    per cell excluding persistently cloudy regions; systematic overprediction in arid
+    regimes and underprediction in some heavily populated regions; ±25% (1 SD) overall
+    uncertainty.
 
     '
   preconditions:
-  - A mechanistic forward model exists that resolves the relevant species, vertical transport, and optical
-    properties at sufficient temporal and spatial resolution
-  - At least two independent instruments measure the same column quantity with partially complementary
-    retrieval biases
-  - A reference ground-truth network exists (even if sparse) to calibrate and bias-filter instrument retrievals
-  - The target surface quantity is linearly proportional to the boundary-layer fraction of the column-integrated
-    observable
+  - A mechanistic forward model exists that resolves the relevant species, vertical
+    transport, and optical properties at sufficient temporal and spatial resolution
+  - At least two independent instruments measure the same column quantity with partially
+    complementary retrieval biases
+  - A reference ground-truth network exists (even if sparse) to calibrate and bias-filter
+    instrument retrievals
+  - The target surface quantity is linearly proportional to the boundary-layer fraction
+    of the column-integrated observable
   failure_modes:
-  - Forward model misrepresents vertical profile or aerosol speciation in regions outside its training/validation
-    domain, producing large η errors
-  - Persistent cloud cover or high solar zenith angles prevent sufficient retrievals, leaving grid cells
-    unestimated
-  - Aerosol types not represented in the forward model (e.g., unusual mixing states) cause systematic
-    bias in η
-  - The multiplicative identity breaks when the relationship between column loading and surface concentration
-    becomes nonlinear (e.g., very clean or very polluted extremes)
+  - Forward model misrepresents vertical profile or aerosol speciation in regions
+    outside its training/validation domain, producing large η errors
+  - Persistent cloud cover or high solar zenith angles prevent sufficient retrievals,
+    leaving grid cells unestimated
+  - Aerosol types not represented in the forward model (e.g., unusual mixing states)
+    cause systematic bias in η
+  - The multiplicative identity breaks when the relationship between column loading
+    and surface concentration becomes nonlinear (e.g., very clean or very polluted
+    extremes)
 sources:
 - id: PMC-2898863
-  title: 'Global Estimates of Ambient Fine Particulate Matter Concentrations from Satellite-Based Aerosol
-    Optical Depth: Development and Application'
+  title: 'Global Estimates of Ambient Fine Particulate Matter Concentrations from
+    Satellite-Based Aerosol Optical Depth: Development and Application'
   url: https://doi.org/10.1289/ehp.0901623
 solves:
 - P-global-estimates-of-ambient-fine-particulate-matter-conc
@@ -198,6 +220,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

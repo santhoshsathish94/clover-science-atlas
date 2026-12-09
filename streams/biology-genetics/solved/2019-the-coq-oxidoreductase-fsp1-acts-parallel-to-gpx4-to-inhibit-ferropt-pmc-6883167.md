@@ -12,148 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b90721a7e428c349452d884605d4ff7ff9d344f353927c0088def8f6be5ccd24
-one_sentence_insight: Ferroptosis is blocked by two parallel shields—GPX4 detoxifies lipid peroxides while
-  FSP1 regenerates a membrane-localized radical-trapping antioxidant from CoQ, so only dual loss kills
-  the cell.
-the_trick: A synthetic lethal CRISPR/Cas9 screen under RSL3 pressure uncovered FSP1 (formerly AIFM2) as
-  a previously unknown ferroptosis resistance factor whose N-terminal myristoylation anchors it to the
-  plasma membrane. There, FSP1 uses NADH to reduce CoQ into a lipophilic radical-trapping antioxidant
-  that halts lipid peroxidation propagation entirely independently of glutathione, system xc⁻, and GPX4.
-counterfactual: Without FSP1, cells rely solely on GPX4 to neutralize lipid hydroperoxides, making them
-  exquisitely sensitive to GPX4 inhibition—FSP1KO H460 cells show roughly 100-fold sensitization to RSL3.
-  Complete loss of both GPX4 and FSP1 triggers uncontrolled iron-dependent lipid peroxidation and rapid
-  ferroptotic death even in vivo.
+one_sentence_insight: Ferroptosis is blocked by two parallel shields—GPX4 detoxifies
+  lipid peroxides while FSP1 regenerates a membrane-localized radical-trapping antioxidant
+  from CoQ, so only dual loss kills the cell.
+the_trick: A synthetic lethal CRISPR/Cas9 screen under RSL3 pressure uncovered FSP1
+  (formerly AIFM2) as a previously unknown ferroptosis resistance factor whose N-terminal
+  myristoylation anchors it to the plasma membrane. There, FSP1 uses NADH to reduce
+  CoQ into a lipophilic radical-trapping antioxidant that halts lipid peroxidation
+  propagation entirely independently of glutathione, system xc⁻, and GPX4.
+counterfactual: Without FSP1, cells rely solely on GPX4 to neutralize lipid hydroperoxides,
+  making them exquisitely sensitive to GPX4 inhibition—FSP1KO H460 cells show roughly
+  100-fold sensitization to RSL3. Complete loss of both GPX4 and FSP1 triggers uncontrolled
+  iron-dependent lipid peroxidation and rapid ferroptotic death even in vivo.
 enabling_conditions:
-- Synthetic lethal CRISPR/Cas9 screening under pharmacological GPX4 inhibition (RSL3) to expose parallel
-  resistance factors
-- N-terminal myristoylation consensus sequence that targets FSP1 to the plasma membrane where lipid peroxidation
-  initiates
-- FAD-dependent oxidoreductase domain enabling NADH-driven CoQ reduction to a radical-trapping antioxidant
-- Independence from glutathione and system xc⁻ so the pathway remains functional when GPX4 is pharmacologically
-  disabled
+- Synthetic lethal CRISPR/Cas9 screening under pharmacological GPX4 inhibition (RSL3)
+  to expose parallel resistance factors
+- N-terminal myristoylation consensus sequence that targets FSP1 to the plasma membrane
+  where lipid peroxidation initiates
+- FAD-dependent oxidoreductase domain enabling NADH-driven CoQ reduction to a radical-trapping
+  antioxidant
+- Independence from glutathione and system xc⁻ so the pathway remains functional when
+  GPX4 is pharmacologically disabled
 problem_structure:
-  objects: Two enzymatic defense pathways (GPX4 and FSP1) that independently suppress iron-dependent lipid
-    peroxidation in cell membranes; lipid hydroperoxides, CoQ, NADH, and polyunsaturated fatty acid phospholipids
-    as substrates and products.
-  unknown: The identity, subcellular localization, enzymatic mechanism, and genetic independence of the
-    parallel ferroptosis resistance factor that explains variable cancer cell sensitivity to GPX4 inhibitors.
-  constraints: FSP1 must localize to the plasma membrane via myristoylation to intercept lipid peroxidation
-    at its site of propagation; its oxidoreductase activity requires an intact FAD-binding domain (E156);
-    the pathway must operate independently of glutathione, system xc⁻, and mitochondrial function to qualify
-    as a true parallel defense.
-  objective: Identify and mechanistically characterize the second ferroptosis suppressor, validate its
-    independence from GPX4, and demonstrate that dual GPX4/FSP1 loss is synthetically lethal both in vitro
-    and in vivo.
-  regime: Mammalian cancer cell lines under pharmacological ferroptosis induction (GPX4 inhibitors RSL3,
-    ML162, erastin2); extends to in vivo xenograft tumor models and pan-cancer transcriptomic correlation
-    across 800+ cell lines.
-  invariants: Iron dependence of ferroptosis death (rescued by deferoxamine); radical-trapping antioxidant
-    rescue (ferrostatin-1, idebenone); specificity of FSP1 loss for ferroptosis inducers only (not rotenone
-    or H₂O₂); myristoylation-dependent plasma membrane localization as a structural requirement for FSP1
-    function.
+  objects: Two enzymatic defense pathways (GPX4 and FSP1) that independently suppress
+    iron-dependent lipid peroxidation in cell membranes; lipid hydroperoxides, CoQ,
+    NADH, and polyunsaturated fatty acid phospholipids as substrates and products.
+  unknown: The identity, subcellular localization, enzymatic mechanism, and genetic
+    independence of the parallel ferroptosis resistance factor that explains variable
+    cancer cell sensitivity to GPX4 inhibitors.
+  constraints: FSP1 must localize to the plasma membrane via myristoylation to intercept
+    lipid peroxidation at its site of propagation; its oxidoreductase activity requires
+    an intact FAD-binding domain (E156); the pathway must operate independently of
+    glutathione, system xc⁻, and mitochondrial function to qualify as a true parallel
+    defense.
+  objective: Identify and mechanistically characterize the second ferroptosis suppressor,
+    validate its independence from GPX4, and demonstrate that dual GPX4/FSP1 loss
+    is synthetically lethal both in vitro and in vivo.
+  regime: Mammalian cancer cell lines under pharmacological ferroptosis induction
+    (GPX4 inhibitors RSL3, ML162, erastin2); extends to in vivo xenograft tumor models
+    and pan-cancer transcriptomic correlation across 800+ cell lines.
+  invariants: Iron dependence of ferroptosis death (rescued by deferoxamine); radical-trapping
+    antioxidant rescue (ferrostatin-1, idebenone); specificity of FSP1 loss for ferroptosis
+    inducers only (not rotenone or H₂O₂); myristoylation-dependent plasma membrane
+    localization as a structural requirement for FSP1 function.
 failed_attempts:
-- approach: GPX4 as sole gatekeeper hypothesis — the field assumed GPX4 was the only enzyme preventing
-    ferroptosis via glutathione-dependent lipid hydroperoxide reduction.
+- approach: GPX4 as sole gatekeeper hypothesis — the field assumed GPX4 was the only
+    enzyme preventing ferroptosis via glutathione-dependent lipid hydroperoxide reduction.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: GPX4 inhibition killed some cancer lines but not others, yet no alternative antioxidant
-    pathway had been identified or measured, leaving the resistance mechanism completely opaque and unexplained
-    [s:002][s:003].
+  why_it_failed: GPX4 inhibition killed some cancer lines but not others, yet no alternative
+    antioxidant pathway had been identified or measured, leaving the resistance mechanism
+    completely opaque and unexplained [s:002][s:003].
   span: s:002
-- approach: AIFM2 homology-based annotation — FSP1 was named AIFM2 based on sequence homology to the pro-apoptotic
-    protein AIF and assumed to function in apoptosis.
+- approach: AIFM2 homology-based annotation — FSP1 was named AIFM2 based on sequence
+    homology to the pro-apoptotic protein AIF and assumed to function in apoptosis.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: AIFM2 lacked the N-terminal mitochondrial targeting sequence, did not localize to mitochondria,
-    and did not promote apoptosis, so its true function as a ferroptosis suppressor was unidentifiable
-    through apoptotic-pathway reasoning alone [s:003].
+  why_it_failed: AIFM2 lacked the N-terminal mitochondrial targeting sequence, did
+    not localize to mitochondria, and did not promote apoptosis, so its true function
+    as a ferroptosis suppressor was unidentifiable through apoptotic-pathway reasoning
+    alone [s:003].
   span: s:003
-- approach: NQO1 as alternative ferroptosis suppressor — NQO1, a known quinone/CoQ oxidoreductase, was
-    proposed to provide parallel ferroptosis defense.
+- approach: NQO1 as alternative ferroptosis suppressor — NQO1, a known quinone/CoQ
+    oxidoreductase, was proposed to provide parallel ferroptosis defense.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: NQO1 deletion did not affect sensitivity to RSL3, and NQO1-GFP failed to rescue ferroptosis
-    resistance in FSP1KO cells even when artificially targeted to the plasma membrane, proving NQO1 cannot
-    substitute for FSP1 [s:012].
+  why_it_failed: NQO1 deletion did not affect sensitivity to RSL3, and NQO1-GFP failed
+    to rescue ferroptosis resistance in FSP1KO cells even when artificially targeted
+    to the plasma membrane, proving NQO1 cannot substitute for FSP1 [s:012].
   span: s:012
 operator_interface:
   requires:
   - A primary defense pathway whose inhibition exposes a lethal phenotype
-  - A synthetic-lethal selective pressure (chemical inhibitor of the primary pathway) enabling genetic
-    screening
-  - A secondary enzyme with a membrane-targeting signal and a cofactor-dependent catalytic domain
-  - A parallel substrate pool (CoQ) that the secondary enzyme can reduce to a radical-trapping antioxidant
+  - A synthetic-lethal selective pressure (chemical inhibitor of the primary pathway)
+    enabling genetic screening
+  - A secondary enzyme with a membrane-targeting signal and a cofactor-dependent catalytic
+    domain
+  - A parallel substrate pool (CoQ) that the secondary enzyme can reduce to a radical-trapping
+    antioxidant
   produces:
-  - A parallel, independent defense pathway that buffers the same lethal output (lipid peroxidation) without
-    sharing cofactors or intermediates with the primary pathway
-  - Synthetic-lethal interaction between primary and secondary pathway loss, enabling dual-target therapeutic
-    strategy
-  - Quantitative resistance prediction from secondary-pathway expression levels across heterogeneous populations
+  - A parallel, independent defense pathway that buffers the same lethal output (lipid
+    peroxidation) without sharing cofactors or intermediates with the primary pathway
+  - Synthetic-lethal interaction between primary and secondary pathway loss, enabling
+    dual-target therapeutic strategy
+  - Quantitative resistance prediction from secondary-pathway expression levels across
+    heterogeneous populations
   conflicts_with:
-  - When both primary and secondary pathways are simultaneously disabled, no residual defense remains
-    and the system collapses
-  - When the secondary enzyme cannot be recruited to the correct subcellular compartment (loss of membrane
-    targeting), the parallel defense is non-functional
-  - When the secondary enzyme's cofactor-binding site is mutated, catalytic turnover ceases and the pathway
-    is inert
+  - When both primary and secondary pathways are simultaneously disabled, no residual
+    defense remains and the system collapses
+  - When the secondary enzyme cannot be recruited to the correct subcellular compartment
+    (loss of membrane targeting), the parallel defense is non-functional
+  - When the secondary enzyme's cofactor-binding site is mutated, catalytic turnover
+    ceases and the pathway is inert
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A synthetic-lethal genetic screen under selective pressure from a primary-pathway inhibitor
-    identifies a previously unknown secondary defense factor; the factor is then shown to operate via
-    a mechanistically independent parallel pathway that buffers the same lethal output, converting a single-point-of-failure
+  abstract_form: 'A synthetic-lethal genetic screen under selective pressure from
+    a primary-pathway inhibitor identifies a previously unknown secondary defense
+    factor; the factor is then shown to operate via a mechanistically independent
+    parallel pathway that buffers the same lethal output, converting a single-point-of-failure
     system into a redundant two-pathway architecture whose simultaneous loss is lethal.
 
     '
-  before_state: 'A lethal phenotype (e.g., iron-dependent oxidative damage) is governed by a single characterized
-    defense pathway; heterogeneous populations show variable resistance to pathway inhibition, but the
-    source of resistance is unknown and no alternative pathway has been identified.
+  before_state: 'A lethal phenotype (e.g., iron-dependent oxidative damage) is governed
+    by a single characterized defense pathway; heterogeneous populations show variable
+    resistance to pathway inhibition, but the source of resistance is unknown and
+    no alternative pathway has been identified.
 
     '
-  obstacle: 'The field is fixated on the primary pathway as the sole gatekeeper; resistance to its inhibition
-    is opaque because no parallel defense has been discovered, and candidate genes with homology-based
-    annotations lack functional characterization under the relevant selective condition.
+  obstacle: 'The field is fixated on the primary pathway as the sole gatekeeper; resistance
+    to its inhibition is opaque because no parallel defense has been discovered, and
+    candidate genes with homology-based annotations lack functional characterization
+    under the relevant selective condition.
 
     '
-  transformation: 'Apply a genome-wide loss-of-function genetic screen under pharmacological inhibition
-    of the primary pathway to identify genes whose disruption sensitizes the population (synthetic lethality).
-    Validate the hit by targeted knockout, subcellular relocalization mutagenesis, cofactor-binding-site
-    mutagenesis, and in vitro enzymatic assay to establish a mechanistically independent parallel pathway
-    that buffers the same lethal output through distinct cofactors and substrates.
+  transformation: 'Apply a genome-wide loss-of-function genetic screen under pharmacological
+    inhibition of the primary pathway to identify genes whose disruption sensitizes
+    the population (synthetic lethality). Validate the hit by targeted knockout, subcellular
+    relocalization mutagenesis, cofactor-binding-site mutagenesis, and in vitro enzymatic
+    assay to establish a mechanistically independent parallel pathway that buffers
+    the same lethal output through distinct cofactors and substrates.
 
     '
-  invariant_exploited: 'The lethal output (lipid peroxidation propagation) is a shared downstream endpoint
-    that can be suppressed by two mechanistically orthogonal upstream pathways—one cofactor-dependent
-    enzymatic reduction of the peroxide product, the other cofactor-dependent generation of a radical-trapping
-    antioxidant at the site of propagation—so that each pathway''s loss is buffered by the other, and
-    only dual loss is unmasked.
+  invariant_exploited: 'The lethal output (lipid peroxidation propagation) is a shared
+    downstream endpoint that can be suppressed by two mechanistically orthogonal upstream
+    pathways—one cofactor-dependent enzymatic reduction of the peroxide product, the
+    other cofactor-dependent generation of a radical-trapping antioxidant at the site
+    of propagation—so that each pathway''s loss is buffered by the other, and only
+    dual loss is unmasked.
 
     '
-  cost_paid: 'Genome-scale CRISPR screening requires clonal cell populations under selective drug pressure
-    with sufficient library coverage; validation requires multiple orthogonal assays (knockout sensitization,
-    mutagenesis of targeting and catalytic motifs, in vitro enzymology, cross-population expression correlation,
-    in vivo xenograft models); the parallel architecture means single-pathway inhibition yields only partial
-    (~100-fold) sensitization rather than complete kill, necessitating dual-target strategies.
+  cost_paid: 'Genome-scale CRISPR screening requires clonal cell populations under
+    selective drug pressure with sufficient library coverage; validation requires
+    multiple orthogonal assays (knockout sensitization, mutagenesis of targeting and
+    catalytic motifs, in vitro enzymology, cross-population expression correlation,
+    in vivo xenograft models); the parallel architecture means single-pathway inhibition
+    yields only partial (~100-fold) sensitization rather than complete kill, necessitating
+    dual-target strategies.
 
     '
   preconditions:
-  - A primary defense pathway exists and can be pharmacologically inhibited to create selective pressure
-  - The lethal phenotype is specific enough that screen hits are not confounded by general toxicity or
-    apoptosis
-  - The secondary factor has a membrane-targeting signal (e.g., lipid modification) that can be mutated
-    to test spatial requirement
-  - The secondary factor has a conserved cofactor-binding domain amenable to site-directed mutagenesis
+  - A primary defense pathway exists and can be pharmacologically inhibited to create
+    selective pressure
+  - The lethal phenotype is specific enough that screen hits are not confounded by
+    general toxicity or apoptosis
+  - The secondary factor has a membrane-targeting signal (e.g., lipid modification)
+    that can be mutated to test spatial requirement
+  - The secondary factor has a conserved cofactor-binding domain amenable to site-directed
+    mutagenesis
   - The two pathways use non-overlapping cofactors and substrates (no shared intermediates)
   failure_modes:
-  - If both pathways are simultaneously disabled, no residual defense remains and the system collapses
-    to the lethal phenotype
-  - If the secondary factor loses its membrane-targeting signal, it cannot reach the site of the lethal
-    output and the parallel defense is non-functional
-  - If the secondary factor's catalytic domain is mutated, cofactor turnover ceases and the pathway is
-    inert despite correct localization
-  - The secondary pathway does not buffer against lethal insults that act through entirely different mechanisms
-    (e.g., direct oxidant stress unrelated to the shared output)
-  - In organisms where the primary pathway alone is sufficient under basal conditions, secondary-pathway
-    loss produces no observable phenotype until the primary pathway is also challenged
+  - If both pathways are simultaneously disabled, no residual defense remains and
+    the system collapses to the lethal phenotype
+  - If the secondary factor loses its membrane-targeting signal, it cannot reach the
+    site of the lethal output and the parallel defense is non-functional
+  - If the secondary factor's catalytic domain is mutated, cofactor turnover ceases
+    and the pathway is inert despite correct localization
+  - The secondary pathway does not buffer against lethal insults that act through
+    entirely different mechanisms (e.g., direct oxidant stress unrelated to the shared
+    output)
+  - In organisms where the primary pathway alone is sufficient under basal conditions,
+    secondary-pathway loss produces no observable phenotype until the primary pathway
+    is also challenged
 sources:
 - id: PMC-6883167
   title: The CoQ oxidoreductase FSP1 acts parallel to GPX4 to inhibit ferroptosis
@@ -199,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

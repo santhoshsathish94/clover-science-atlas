@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1001.1977
 kind: solved_problem
-title: Improved bounds on metastability thresholds and probabilities for generalized bootstrap percolation
+title: Improved bounds on metastability thresholds and probabilities for generalized
+  bootstrap percolation
 year: 2010
 streams:
 - mathematics
@@ -12,109 +13,132 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f812b83671b027206c2de366331bf7cb3c8c738fe1710fb8775bbbc2a0ebf319
-one_sentence_insight: Relaxing internally spanned rectangles to only the row/column conditions actually
-  used in probability estimates yields uniform metastability bounds for all k-percolation models.
-the_trick: Replace the overly tight "internally spanned rectangle" combinatorial framework with a looser
-  construction that enforces only the row and column occupancy conditions the probability approximations
-  genuinely require, rather than full internal spanning. This decouples the combinatorial bookkeeping
-  from the growth of the neighborhood N_k(x) with k, making the argument uniform across all k ≥ 1.
-counterfactual: Without this relaxation, the nested-rectangle bookkeeping becomes intractable for k ≥
-  3 because the neighborhood size and spanning condition multiply the number of sub-configurations one
-  must track. The logarithmic power in the upper bound remains stuck at 3 (or 2 for Froböse), and the
-  Gravner–Holroyd arguments for k=1,2 do not extend.
+one_sentence_insight: Relaxing internally spanned rectangles to only the row/column
+  conditions actually used in probability estimates yields uniform metastability bounds
+  for all k-percolation models.
+the_trick: Replace the overly tight "internally spanned rectangle" combinatorial framework
+  with a looser construction that enforces only the row and column occupancy conditions
+  the probability approximations genuinely require, rather than full internal spanning.
+  This decouples the combinatorial bookkeeping from the growth of the neighborhood
+  N_k(x) with k, making the argument uniform across all k ≥ 1.
+counterfactual: Without this relaxation, the nested-rectangle bookkeeping becomes
+  intractable for k ≥ 3 because the neighborhood size and spanning condition multiply
+  the number of sub-configurations one must track. The logarithmic power in the upper
+  bound remains stuck at 3 (or 2 for Froböse), and the Gravner–Holroyd arguments for
+  k=1,2 do not extend.
 enabling_conditions:
-- Sharp two-sided probability bounds for Prob(A_k), the probability that a sequence contains no k-gap
-  pattern, narrowing the gap to a multiplicative factor of s^{-(k-1)/k}.
-- Connection between Prob(A_k) and generating functions for partitions without k-consecutive-integer parts,
-  providing an independent number-theoretic verification channel.
-- The row/column occupancy conditions used in probability approximations are strictly weaker than full
-  internal spanning, so the relaxed construction is sufficient for the bounds.
+- Sharp two-sided probability bounds for Prob(A_k), the probability that a sequence
+  contains no k-gap pattern, narrowing the gap to a multiplicative factor of s^{-(k-1)/k}.
+- Connection between Prob(A_k) and generating functions for partitions without k-consecutive-integer
+  parts, providing an independent number-theoretic verification channel.
+- The row/column occupancy conditions used in probability approximations are strictly
+  weaker than full internal spanning, so the relaxed construction is sufficient for
+  the bounds.
 problem_structure:
-  objects: Two-dimensional bootstrap percolation cellular automaton on Z^2 with k-percolation growth rules;
-    internally spanned rectangles; sequences of independent events C_n with Prob(C_n) = 1 - e^{-ns}; generating
-    functions G_k(q) counting partitions without k-consecutive-integer parts.
-  unknown: Tight exponential metastability threshold and probability of indefinite growth for all k ≥
-    1, specifically the multiplicative correction to exp(-2λ_k s^{-1}) where λ_k = π²/(3k(k+1)).
-  constraints: Each site activates only when at least k active sites appear in its (k-1)-cross neighborhood
-    N_k(x); the box is finite L × L; parameters s → 0, q → 1, L → ∞ simultaneously; neighborhood N_k(x)
-    grows with k.
-  objective: Prove two-sided exponential bounds on Prob(indefinite growth) with the tightest possible
-    logarithmic correction factor, uniformly for all k ≥ 1.
-  regime: Asymptotic regime s → 0 (equivalently q → 1) with box size L → ∞, where the metastability threshold
-    is exponential in s^{-1}.
-  invariants: The critical exponent λ_k = π²/(3k(k+1)) is invariant across all k; the leading exponential
-    rate exp(-2λ_k s^{-1}) in the probability of indefinite growth is preserved; the connection Prob(A_k)/(q;q)_∞
-    = G_k(q) links probability to partition asymptotics.
+  objects: Two-dimensional bootstrap percolation cellular automaton on Z^2 with k-percolation
+    growth rules; internally spanned rectangles; sequences of independent events C_n
+    with Prob(C_n) = 1 - e^{-ns}; generating functions G_k(q) counting partitions
+    without k-consecutive-integer parts.
+  unknown: Tight exponential metastability threshold and probability of indefinite
+    growth for all k ≥ 1, specifically the multiplicative correction to exp(-2λ_k
+    s^{-1}) where λ_k = π²/(3k(k+1)).
+  constraints: Each site activates only when at least k active sites appear in its
+    (k-1)-cross neighborhood N_k(x); the box is finite L × L; parameters s → 0, q
+    → 1, L → ∞ simultaneously; neighborhood N_k(x) grows with k.
+  objective: Prove two-sided exponential bounds on Prob(indefinite growth) with the
+    tightest possible logarithmic correction factor, uniformly for all k ≥ 1.
+  regime: Asymptotic regime s → 0 (equivalently q → 1) with box size L → ∞, where
+    the metastability threshold is exponential in s^{-1}.
+  invariants: The critical exponent λ_k = π²/(3k(k+1)) is invariant across all k;
+    the leading exponential rate exp(-2λ_k s^{-1}) in the probability of indefinite
+    growth is preserved; the connection Prob(A_k)/(q;q)_∞ = G_k(q) links probability
+    to partition asymptotics.
 failed_attempts:
 - approach: Internally spanned rectangle combinatorial framework
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The framework enforces full internal spanning of nested rectangles, which is unnecessarily
-    tight; for general k the neighborhood N_k(x) grows with k and the spanning condition multiplies the
-    number of sub-configurations one must track, making the nested-rectangle bookkeeping intractable beyond
-    k=2.
+  why_it_failed: The framework enforces full internal spanning of nested rectangles,
+    which is unnecessarily tight; for general k the neighborhood N_k(x) grows with
+    k and the spanning condition multiplies the number of sub-configurations one must
+    track, making the nested-rectangle bookkeeping intractable beyond k=2.
   span: s:015
 - approach: Gravner–Holroyd arguments for k=1 and k=2 only
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The combinatorics of internally spanned rectangles are tractable only for k=1 and k=2;
-    the arguments do not extend to higher k because the spanning condition and neighborhood growth cause
-    a combinatorial explosion in the number of configurations to track.
+  why_it_failed: The combinatorics of internally spanned rectangles are tractable
+    only for k=1 and k=2; the arguments do not extend to higher k because the spanning
+    condition and neighborhood growth cause a combinatorial explosion in the number
+    of configurations to track.
   span: s:016
 - approach: Logarithmic-asymptotic-only bounds for Prob(A_k)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Only the logarithmic asymptotic level -log Prob(A_k) ~ λ_k s^{-1} was known, with no
-    tight multiplicative bounds; without sharp two-sided probability estimates the percolation upper bound
-    could not be improved beyond the logarithmic power of 3.
+  why_it_failed: Only the logarithmic asymptotic level -log Prob(A_k) ~ λ_k s^{-1}
+    was known, with no tight multiplicative bounds; without sharp two-sided probability
+    estimates the percolation upper bound could not be improved beyond the logarithmic
+    power of 3.
   span: s:017
 operator_interface:
   requires:
   - A threshold parameter s controlling a small-parameter asymptotic regime (s → 0)
-  - A family of independent events parameterized by a rate function with known exponential asymptotics
-  - A combinatorial growth rule whose local neighborhood size scales with a single integer parameter k
-  - Row/column occupancy conditions that can be stated without full internal-spanning bookkeeping
+  - A family of independent events parameterized by a rate function with known exponential
+    asymptotics
+  - A combinatorial growth rule whose local neighborhood size scales with a single
+    integer parameter k
+  - Row/column occupancy conditions that can be stated without full internal-spanning
+    bookkeeping
   produces:
-  - Two-sided exponential bounds on the probability of indefinite growth, uniform in k
+  - Two-sided exponential bounds on the probability of indefinite growth, uniform
+    in k
   - Tight multiplicative bounds on the probability of gap-free event sequences
   - A generating function linking the probability to partition-number asymptotics
   conflicts_with:
-  - Models where the growth rule does not decompose into row/column conditions (e.g., non-local or long-range
-    neighborhoods)
-  - Regimes where s is not small enough for the asymptotic exponential bounds to dominate polynomial corrections
+  - Models where the growth rule does not decompose into row/column conditions (e.g.,
+    non-local or long-range neighborhoods)
+  - Regimes where s is not small enough for the asymptotic exponential bounds to dominate
+    polynomial corrections
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Replace an over-constrained combinatorial certificate (full internal spanning) with
-    a
+  abstract_form: 'Replace an over-constrained combinatorial certificate (full internal
+    spanning) with a
 
-    relaxed certificate enforcing only the occupancy conditions actually invoked by the
+    relaxed certificate enforcing only the occupancy conditions actually invoked by
+    the
 
     probability estimate, then derive tight two-sided exponential bounds on the relaxed
 
     certificate probability via a gap-pattern analysis on independent events.
 
     '
-  before_state: 'A combinatorial growth process on a lattice where a single integer parameter k controls
+  before_state: 'A combinatorial growth process on a lattice where a single integer
+    parameter k controls
 
-    the neighborhood size, and the standard proof technique requires tracking nested sequences
+    the neighborhood size, and the standard proof technique requires tracking nested
+    sequences
 
-    of fully internally-spanned sub-rectangles whose enumeration grows combinatorially with k.
+    of fully internally-spanned sub-rectangles whose enumeration grows combinatorially
+    with k.
 
     '
-  obstacle: 'The full internal-spanning condition is strictly stronger than what the probability
+  obstacle: 'The full internal-spanning condition is strictly stronger than what the
+    probability
 
-    approximation actually needs, making the nested-rectangle bookkeeping intractable for
+    approximation actually needs, making the nested-rectangle bookkeeping intractable
+    for
 
-    k ≥ 3; additionally, only logarithmic-asymptotic-level bounds on the gap-free probability
+    k ≥ 3; additionally, only logarithmic-asymptotic-level bounds on the gap-free
+    probability
 
     are available, leaving a large multiplicative gap in the final percolation estimate.
 
     '
-  transformation: '(1) Weaken the combinatorial certificate from "internally spanned rectangle" to
+  transformation: '(1) Weaken the combinatorial certificate from "internally spanned
+    rectangle" to
 
     "rectangle satisfying only the row/column occupancy conditions used in the probability
 
-    estimate." (2) Independently, prove sharp two-sided bounds on Prob(A_k) — the probability
+    estimate." (2) Independently, prove sharp two-sided bounds on Prob(A_k) — the
+    probability
 
     that a sequence of independent events with rate 1 − e^{−ns} contains no k-consecutive
 
@@ -125,41 +149,46 @@ operator_card:
     certificate to obtain uniform-in-k exponential percolation bounds.
 
     '
-  invariant_exploited: 'The exponential rate function λ_k = π²/(3k(k+1)) governing Prob(A_k) is determined
-    by
+  invariant_exploited: 'The exponential rate function λ_k = π²/(3k(k+1)) governing
+    Prob(A_k) is determined by
 
-    the spectral gap of a transfer-matrix (or equivalently a partition-constrained generating
+    the spectral gap of a transfer-matrix (or equivalently a partition-constrained
+    generating
 
     function), which depends on k only through a simple rational factor — making the
 
     asymptotic analysis uniform across all k without case-by-case combinatorics.
 
     '
-  cost_paid: 'The relaxed certificate is strictly weaker than full internal spanning, so the upper
+  cost_paid: 'The relaxed certificate is strictly weaker than full internal spanning,
+    so the upper
 
     bound on percolation probability carries an extra logarithmic factor (log s^{-1})^{5/2}
 
-    rather than the conjectured O(1) or s^{-1/2} prefactor; the multiplicative gap between
+    rather than the conjectured O(1) or s^{-1/2} prefactor; the multiplicative gap
+    between
 
     the lower and upper bounds on Prob(A_k) is s^{-(k-1)/k}, which widens with k.
 
     '
   preconditions:
-  - The growth rule must be expressible as a local threshold condition on a finite neighborhood whose
-    size scales with a single parameter k
-  - The probability model must assign independent (or near-independent) site states so that gap-pattern
-    probability bounds apply
+  - The growth rule must be expressible as a local threshold condition on a finite
+    neighborhood whose size scales with a single parameter k
+  - The probability model must assign independent (or near-independent) site states
+    so that gap-pattern probability bounds apply
   - The small parameter s must satisfy s → 0 for the exponential asymptotics to dominate
   failure_modes:
-  - If the growth rule couples sites across non-local distances, the row/column relaxation no longer captures
-    the relevant dependencies
-  - For k growing with system size rather than fixed, the uniform-in-k constants degrade and the asymptotic
-    regime s → 0 may not be reached before k-dependent corrections dominate
-  - The partition generating function G_k(q) is not known to be automorphic for k ≥ 3, so modular-form
-    techniques cannot close the remaining multiplicative gap
+  - If the growth rule couples sites across non-local distances, the row/column relaxation
+    no longer captures the relevant dependencies
+  - For k growing with system size rather than fixed, the uniform-in-k constants degrade
+    and the asymptotic regime s → 0 may not be reached before k-dependent corrections
+    dominate
+  - The partition generating function G_k(q) is not known to be automorphic for k
+    ≥ 3, so modular-form techniques cannot close the remaining multiplicative gap
 sources:
 - id: ARXIV-1001.1977
-  title: Improved bounds on metastability thresholds and probabilities for generalized bootstrap percolation
+  title: Improved bounds on metastability thresholds and probabilities for generalized
+    bootstrap percolation
   url: https://arxiv.org/abs/1001.1977
 solves:
 - P-improved-bounds-on-metastability-thresholds-and-probabil
@@ -202,6 +231,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,138 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: CC-OA-PMC
 source_sha256: f761a27f2c052a6ea087d2ccad6bddb6b9bcdcb0110a7c2b928ce270e587fc14
-one_sentence_insight: Screening GCaMP variants directly in cultured neurons—where calcium dynamics are
-  fast and small—rather than in non-neuronal systems yielded sensors bright enough to detect single action
-  potentials in vivo.
-the_trick: The authors generated 447 structure-guided GCaMP point mutants targeting the cpGFP–calmodulin
-  and M13–calmodulin interfaces, then screened them in automated assays inside dissociated hippocampal
-  neurons where calcium transients are fast and low-amplitude. Beneficial mutations were combined additively
-  (up to eight per variant), producing GCaMP6 sensors with 7-fold larger single-spike signals than the
-  prior best.
-counterfactual: Without neuron-based screening, mutagenesis would have been evaluated in non-neuronal
-  expression systems with slower and larger calcium changes, systematically missing the fast, small-amplitude
-  signals that matter for spike detection. The resulting sensors would have appeared adequate in bulk
-  assays yet failed to resolve individual action potentials in vivo.
+one_sentence_insight: Screening GCaMP variants directly in cultured neurons—where
+  calcium dynamics are fast and small—rather than in non-neuronal systems yielded
+  sensors bright enough to detect single action potentials in vivo.
+the_trick: The authors generated 447 structure-guided GCaMP point mutants targeting
+  the cpGFP–calmodulin and M13–calmodulin interfaces, then screened them in automated
+  assays inside dissociated hippocampal neurons where calcium transients are fast
+  and low-amplitude. Beneficial mutations were combined additively (up to eight per
+  variant), producing GCaMP6 sensors with 7-fold larger single-spike signals than
+  the prior best.
+counterfactual: Without neuron-based screening, mutagenesis would have been evaluated
+  in non-neuronal expression systems with slower and larger calcium changes, systematically
+  missing the fast, small-amplitude signals that matter for spike detection. The resulting
+  sensors would have appeared adequate in bulk assays yet failed to resolve individual
+  action potentials in vivo.
 enabling_conditions:
-- Structure-guided mutagenesis at the cpGFP–CaM and M13–CaM interfaces providing a focused library of
-  447 variants
-- High-throughput automated screening platform using dissociated hippocampal neurons in 24-well plates
-  with electrode-triggered action potential trains
-- Additive combinatorial strategy allowing beneficial point mutations to be stacked without compromising
-  baseline fluorescence or maximal response
-- Lentiviral transduction with nuclear mCherry co-expression for per-cell normalization during screening
+- Structure-guided mutagenesis at the cpGFP–CaM and M13–CaM interfaces providing a
+  focused library of 447 variants
+- High-throughput automated screening platform using dissociated hippocampal neurons
+  in 24-well plates with electrode-triggered action potential trains
+- Additive combinatorial strategy allowing beneficial point mutations to be stacked
+  without compromising baseline fluorescence or maximal response
+- Lentiviral transduction with nuclear mCherry co-expression for per-cell normalization
+  during screening
 problem_structure:
-  objects: Genetically encoded calcium indicator proteins (circularly permuted GFP fused to calmodulin
-    and M13 peptide), their amino-acid sequences at defined interface positions, and the calcium-dependent
-    fluorescence signal they produce in response to action potential trains.
-  unknown: The optimal combination of point mutations at cpGFP–CaM and M13–CaM interface positions that
-    maximizes single-spike signal amplitude and temporal resolution without degrading baseline brightness
-    or dynamic range.
-  constraints: Mutations must preserve protein folding and expression in neurons; beneficial mutations
-    must combine additively without epistatic interference; sensor kinetics must match neuronal calcium
-    transient timescales (rise ~100 ms, decay ~100–600 ms depending on variant); baseline fluorescence
-    must remain low enough for ΔF/F₀ to be meaningful.
-  objective: Maximize the detectability of individual action potentials (ΔF/F₀ per spike relative to noise
-    floor) while maintaining fast enough kinetics to resolve spikes at physiological firing rates.
-  regime: Single-spike and small-spike-count regime (1–5 action potentials) in mammalian cortical pyramidal
-    neurons in vivo, where calcium accumulations are small and decay rapidly—distinct from the large,
-    slow calcium elevations seen in non-excitable cells.
-  invariants: The cpGFP–CaM–M13 architecture and its calcium-dependent conformational change mechanism
-    (solvent access modulation and chromophore pKa shift) are conserved; only interface residue identities
-    are optimized, not the overall fold or expression strategy.
+  objects: Genetically encoded calcium indicator proteins (circularly permuted GFP
+    fused to calmodulin and M13 peptide), their amino-acid sequences at defined interface
+    positions, and the calcium-dependent fluorescence signal they produce in response
+    to action potential trains.
+  unknown: The optimal combination of point mutations at cpGFP–CaM and M13–CaM interface
+    positions that maximizes single-spike signal amplitude and temporal resolution
+    without degrading baseline brightness or dynamic range.
+  constraints: Mutations must preserve protein folding and expression in neurons;
+    beneficial mutations must combine additively without epistatic interference; sensor
+    kinetics must match neuronal calcium transient timescales (rise ~100 ms, decay
+    ~100–600 ms depending on variant); baseline fluorescence must remain low enough
+    for ΔF/F₀ to be meaningful.
+  objective: Maximize the detectability of individual action potentials (ΔF/F₀ per
+    spike relative to noise floor) while maintaining fast enough kinetics to resolve
+    spikes at physiological firing rates.
+  regime: Single-spike and small-spike-count regime (1–5 action potentials) in mammalian
+    cortical pyramidal neurons in vivo, where calcium accumulations are small and
+    decay rapidly—distinct from the large, slow calcium elevations seen in non-excitable
+    cells.
+  invariants: The cpGFP–CaM–M13 architecture and its calcium-dependent conformational
+    change mechanism (solvent access modulation and chromophore pKa shift) are conserved;
+    only interface residue identities are optimized, not the overall fold or expression
+    strategy.
 failed_attempts:
-- approach: Structure-guided mutagenesis of GCaMP evaluated in non-neuronal expression systems (e.g.,
-    cultured cell lines or bulk solution assays)
+- approach: Structure-guided mutagenesis of GCaMP evaluated in non-neuronal expression
+    systems (e.g., cultured cell lines or bulk solution assays)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Non-neuronal systems exhibit much slower and larger calcium changes than neurons, so
-    sensors optimized in those systems were never tested against the fast, low-amplitude calcium transients
-    that actually occur during single action potentials in neurons, making the critical performance regime
-    unobservable during screening.
+  why_it_failed: Non-neuronal systems exhibit much slower and larger calcium changes
+    than neurons, so sensors optimized in those systems were never tested against
+    the fast, low-amplitude calcium transients that actually occur during single action
+    potentials in neurons, making the critical performance regime unobservable during
+    screening.
   span: s:004
-- approach: Low-throughput iterative rounds of GCaMP optimization with few variants per round
+- approach: Low-throughput iterative rounds of GCaMP optimization with few variants
+    per round
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Previous optimization rounds were limited by assay throughput, meaning only a small number
-    of variants could be evaluated per round, preventing systematic exploration of the combinatorial mutation
-    space at the cpGFP–CaM and M13–CaM interfaces where beneficial mutations could be combined additively.
+  why_it_failed: Previous optimization rounds were limited by assay throughput, meaning
+    only a small number of variants could be evaluated per round, preventing systematic
+    exploration of the combinatorial mutation space at the cpGFP–CaM and M13–CaM interfaces
+    where beneficial mutations could be combined additively.
   span: s:004
-- approach: Reliance on synthetic calcium indicators (OGB1-AM) loaded by invasive chemical or physical
-    methods
+- approach: Reliance on synthetic calcium indicators (OGB1-AM) loaded by invasive
+    chemical or physical methods
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Synthetic indicators like OGB1-AM required invasive loading that could not target specific
-    cell types genetically and could not be expressed chronically, confounding long-term imaging and cell-type-specific
-    experiments with loading variability and toxicity.
+  why_it_failed: Synthetic indicators like OGB1-AM required invasive loading that
+    could not target specific cell types genetically and could not be expressed chronically,
+    confounding long-term imaging and cell-type-specific experiments with loading
+    variability and toxicity.
   span: s:003
 operator_interface:
   requires:
-  - A modular scaffold whose functional interface is decomposable into discrete, individually mutable
-    contact positions
-  - A target assay environment whose signal dynamics (speed, amplitude) match the regime of interest,
-    not a convenient surrogate
-  - A quantitative readout capable of resolving small per-event signal increments above baseline noise
+  - A modular scaffold whose functional interface is decomposable into discrete, individually
+    mutable contact positions
+  - A target assay environment whose signal dynamics (speed, amplitude) match the
+    regime of interest, not a convenient surrogate
+  - A quantitative readout capable of resolving small per-event signal increments
+    above baseline noise
   - A sufficiently large variant library spanning the relevant interface positions
   produces:
-  - A sensor or detector with maximized per-event signal amplitude and tunable temporal kinetics, validated
-    in the target environment
+  - A sensor or detector with maximized per-event signal amplitude and tunable temporal
+    kinetics, validated in the target environment
   - A Pareto frontier of sensitivity-vs-speed variants selectable by application
   conflicts_with:
-  - When the target environment's signal dynamics are too slow or too large, screening in that environment
-    selects for the wrong kinetic regime and misses fast, low-amplitude events
-  - When beneficial mutations are not additive (epistatic interactions dominate), combinatorial stacking
-    fails and requires exhaustive pairwise screening
+  - When the target environment's signal dynamics are too slow or too large, screening
+    in that environment selects for the wrong kinetic regime and misses fast, low-amplitude
+    events
+  - When beneficial mutations are not additive (epistatic interactions dominate),
+    combinatorial stacking fails and requires exhaustive pairwise screening
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Systematically perturb discrete interface positions of a modular transducer, screen
-    all variants in the target operating environment (not a surrogate), then greedily stack individually
-    beneficial perturbations to maximize signal-to-noise for small-amplitude events.
+  abstract_form: 'Systematically perturb discrete interface positions of a modular
+    transducer, screen all variants in the target operating environment (not a surrogate),
+    then greedily stack individually beneficial perturbations to maximize signal-to-noise
+    for small-amplitude events.
 
     '
-  before_state: 'A modular transducer with known structural interfaces but insufficient sensitivity and
-    kinetics for the target signal regime; screening capacity limited to a small number of variants per
-    round in a non-representative environment.
+  before_state: 'A modular transducer with known structural interfaces but insufficient
+    sensitivity and kinetics for the target signal regime; screening capacity limited
+    to a small number of variants per round in a non-representative environment.
 
     '
-  obstacle: 'The assay environment used for optimization does not match the target operating regime (signal
-    speed, amplitude), so variants tuned in the surrogate environment fail to improve performance on the
-    target events; additionally, low screening throughput prevents exhaustive exploration of the combinatorial
-    mutation space.
+  obstacle: 'The assay environment used for optimization does not match the target
+    operating regime (signal speed, amplitude), so variants tuned in the surrogate
+    environment fail to improve performance on the target events; additionally, low
+    screening throughput prevents exhaustive exploration of the combinatorial mutation
+    space.
 
     '
-  transformation: '(1) Enumerate discrete perturbation sites at all functional interfaces of the transducer.
-    (2) Generate a library of single-site variants. (3) Screen the full library in the target operating
-    environment using a quantitative, high-throughput assay. (4) Identify individually beneficial perturbations.
-    (5) Combinatorially stack beneficial perturbations additively, iterating until no further improvement
+  transformation: '(1) Enumerate discrete perturbation sites at all functional interfaces
+    of the transducer. (2) Generate a library of single-site variants. (3) Screen
+    the full library in the target operating environment using a quantitative, high-throughput
+    assay. (4) Identify individually beneficial perturbations. (5) Combinatorially
+    stack beneficial perturbations additively, iterating until no further improvement
     is found. (6) Select final variants along a sensitivity-vs-speed Pareto frontier.
 
     '
-  invariant_exploited: 'Additivity of beneficial perturbations: the effect of combining multiple favorable
-    interface mutations is approximately the sum of their individual effects, allowing greedy combinatorial
-    search without exhaustive enumeration of the full product space.
+  invariant_exploited: 'Additivity of beneficial perturbations: the effect of combining
+    multiple favorable interface mutations is approximately the sum of their individual
+    effects, allowing greedy combinatorial search without exhaustive enumeration of
+    the full product space.
 
     '
-  cost_paid: 'Large upfront library generation and screening cost (hundreds of variants); requires a high-throughput
-    assay in the target environment; final sensors exhibit a trade-off between sensitivity and temporal
-    resolution (no single variant maximizes both).
+  cost_paid: 'Large upfront library generation and screening cost (hundreds of variants);
+    requires a high-throughput assay in the target environment; final sensors exhibit
+    a trade-off between sensitivity and temporal resolution (no single variant maximizes
+    both).
 
     '
   preconditions:
-  - The transducer's function is mediated by discrete, structurally resolvable interface contacts that
-    can be individually perturbed
-  - Beneficial perturbations at different interface positions interact approximately additively (no dominant
-    epistasis)
-  - A high-throughput quantitative assay exists that can be conducted in the target operating environment
-  - The target signal regime (amplitude, speed) is distinguishable from surrogate environments
+  - The transducer's function is mediated by discrete, structurally resolvable interface
+    contacts that can be individually perturbed
+  - Beneficial perturbations at different interface positions interact approximately
+    additively (no dominant epistasis)
+  - A high-throughput quantitative assay exists that can be conducted in the target
+    operating environment
+  - The target signal regime (amplitude, speed) is distinguishable from surrogate
+    environments
   failure_modes:
-  - If beneficial mutations are strongly epistatic, additive stacking produces non-monotonic or antagonistic
-    combinations, requiring exhaustive pairwise or higher-order screening
-  - If the target environment cannot support high-throughput variant screening (e.g., in vivo only), the
-    throughput bottleneck persists and the search space remains underexplored
-  - If the transducer's sensitivity is limited by a single rate-limiting step not addressable by interface
-    mutations (e.g., intrinsic chromophore photophysics), the operator cannot overcome the ceiling
-  - Over-expression or chronic expression of the engineered transducer may introduce off-target artifacts
-    (e.g., nuclear fluorescence, aberrant responses) not captured during acute screening
+  - If beneficial mutations are strongly epistatic, additive stacking produces non-monotonic
+    or antagonistic combinations, requiring exhaustive pairwise or higher-order screening
+  - If the target environment cannot support high-throughput variant screening (e.g.,
+    in vivo only), the throughput bottleneck persists and the search space remains
+    underexplored
+  - If the transducer's sensitivity is limited by a single rate-limiting step not
+    addressable by interface mutations (e.g., intrinsic chromophore photophysics),
+    the operator cannot overcome the ceiling
+  - Over-expression or chronic expression of the engineered transducer may introduce
+    off-target artifacts (e.g., nuclear fluorescence, aberrant responses) not captured
+    during acute screening
 sources:
 - id: PMC-3777791
   title: Ultrasensitive fluorescent proteins for imaging neuronal activity
@@ -189,6 +213,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

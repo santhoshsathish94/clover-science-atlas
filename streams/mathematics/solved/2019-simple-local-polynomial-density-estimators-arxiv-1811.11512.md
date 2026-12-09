@@ -12,144 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4170dfcfede43617c29f806f97480cc2ecb3378962381d5c49c17cc8ab0d961a
-one_sentence_insight: Smoothing the empirical distribution function with local polynomial regression yields
-  a density estimator that automatically adapts to boundaries without extra tuning parameters.
-the_trick: Instead of smoothing a histogram-type estimator directly, the method smooths the classical
-  empirical CDF—which is tuning-parameter-free and √n-consistent—using local polynomial regression, then
-  reads off the density as the slope coefficient. Because local polynomial fitting inherently adjusts
-  its weighting when the kernel support is truncated, boundary adaptation emerges automatically with no
-  boundary-specific formulas or pre-binning.
-counterfactual: Without this trick, standard kernel density estimators become inconsistent at or near
-  boundary points due to asymmetric kernel truncation, and existing boundary-corrected methods require
-  pre-binning, data transformations, or a priori knowledge of boundary locations, introducing additional
-  tuning parameters that degrade downstream test power.
+one_sentence_insight: Smoothing the empirical distribution function with local polynomial
+  regression yields a density estimator that automatically adapts to boundaries without
+  extra tuning parameters.
+the_trick: Instead of smoothing a histogram-type estimator directly, the method smooths
+  the classical empirical CDF—which is tuning-parameter-free and √n-consistent—using
+  local polynomial regression, then reads off the density as the slope coefficient.
+  Because local polynomial fitting inherently adjusts its weighting when the kernel
+  support is truncated, boundary adaptation emerges automatically with no boundary-specific
+  formulas or pre-binning.
+counterfactual: Without this trick, standard kernel density estimators become inconsistent
+  at or near boundary points due to asymmetric kernel truncation, and existing boundary-corrected
+  methods require pre-binning, data transformations, or a priori knowledge of boundary
+  locations, introducing additional tuning parameters that degrade downstream test
+  power.
 enabling_conditions:
-- The empirical distribution function is tuning-parameter-free and √n-consistent, serving as a clean starting
-  point for local polynomial smoothing.
-- The kernel must be nonnegative, symmetric, and compactly supported on [-1,1] so that truncation at boundaries
-  is well-defined.
-- The CDF F must be p+1 times continuously differentiable in a neighborhood of the evaluation point, with
-  f(x) > 0.
-- Bandwidth conditions nh² → ∞ and nh^(2p+1) = O(1) must hold for the asymptotic bias-variance tradeoff.
-- The recommended polynomial order is p=2 (quadratic), the minimal odd order choice analogous to local
-  linear regression.
+- The empirical distribution function is tuning-parameter-free and √n-consistent,
+  serving as a clean starting point for local polynomial smoothing.
+- The kernel must be nonnegative, symmetric, and compactly supported on [-1,1] so
+  that truncation at boundaries is well-defined.
+- The CDF F must be p+1 times continuously differentiable in a neighborhood of the
+  evaluation point, with f(x) > 0.
+- Bandwidth conditions nh² → ∞ and nh^(2p+1) = O(1) must hold for the asymptotic bias-variance
+  tradeoff.
+- The recommended polynomial order is p=2 (quadratic), the minimal odd order choice
+  analogous to local linear regression.
 problem_structure:
-  objects: A sample of n i.i.d. observations from a continuous random variable with support on a bounded
-    or unbounded domain; the empirical distribution function F̂(x); a kernel function K(·) with compact
-    support; a bandwidth h; and a local polynomial order p.
-  unknown: The density function f(x) = F'(x) at each evaluation point x, including points on or near the
-    boundary of the support.
-  constraints: The density must be estimated nonparametrically without assuming a known functional form;
-    the estimator must remain consistent at boundary points where the kernel support is truncated; only
-    one tuning parameter (bandwidth) should be required; the CDF must be sufficiently smooth (p+1 times
-    differentiable) near x.
-  objective: Construct a single density estimator that is consistent and asymptotically normal at all
-    points in the support (interior and boundary alike), with a data-driven MSE-optimal bandwidth selector
-    and consistent standard errors, all boundary adaptive.
-  regime: Asymptotic regime with n → ∞ and bandwidth h → 0 such that nh² → ∞ and nh^(2p+1) = O(1); finite-sample
-    applications involve n on the order of hundreds to thousands.
-  invariants: The empirical CDF F̂ is always a step function with jumps of size 1/n; the local polynomial
-    slope extraction is a linear operation on the weighted observations; the estimator integrates to one
-    over the support; boundary adaptation is automatic from the kernel truncation geometry without any
-    explicit boundary-detection step.
+  objects: A sample of n i.i.d. observations from a continuous random variable with
+    support on a bounded or unbounded domain; the empirical distribution function
+    F̂(x); a kernel function K(·) with compact support; a bandwidth h; and a local
+    polynomial order p.
+  unknown: The density function f(x) = F'(x) at each evaluation point x, including
+    points on or near the boundary of the support.
+  constraints: The density must be estimated nonparametrically without assuming a
+    known functional form; the estimator must remain consistent at boundary points
+    where the kernel support is truncated; only one tuning parameter (bandwidth) should
+    be required; the CDF must be sufficiently smooth (p+1 times differentiable) near
+    x.
+  objective: Construct a single density estimator that is consistent and asymptotically
+    normal at all points in the support (interior and boundary alike), with a data-driven
+    MSE-optimal bandwidth selector and consistent standard errors, all boundary adaptive.
+  regime: Asymptotic regime with n → ∞ and bandwidth h → 0 such that nh² → ∞ and nh^(2p+1)
+    = O(1); finite-sample applications involve n on the order of hundreds to thousands.
+  invariants: The empirical CDF F̂ is always a step function with jumps of size 1/n;
+    the local polynomial slope extraction is a linear operation on the weighted observations;
+    the estimator integrates to one over the support; boundary adaptation is automatic
+    from the kernel truncation geometry without any explicit boundary-detection step.
 failed_attempts:
 - approach: Standard kernel density estimation (Rosenblatt-Parzen estimator)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Standard KDE relies on symmetric smoothing that becomes truncated when the kernel support
-    extends beyond the data domain, causing inconsistency at or near boundary points because the effective
-    kernel is no longer symmetric.
+  why_it_failed: Standard KDE relies on symmetric smoothing that becomes truncated
+    when the kernel support extends beyond the data domain, causing inconsistency
+    at or near boundary points because the effective kernel is no longer symmetric.
   span: s:014
-- approach: Boundary-corrected kernel methods (e.g., boundary kernels of Jones, Cheng et al. 1997, Zhang
-    and Karunamuni 1998)
+- approach: Boundary-corrected kernel methods (e.g., boundary kernels of Jones, Cheng
+    et al. 1997, Zhang and Karunamuni 1998)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These methods require a priori knowledge of boundary locations and pre-binning of the
-    data, introducing additional tuning parameters beyond the bandwidth that complicate implementation
-    and can reduce the power of downstream tests.
+  why_it_failed: These methods require a priori knowledge of boundary locations and
+    pre-binning of the data, introducing additional tuning parameters beyond the bandwidth
+    that complicate implementation and can reduce the power of downstream tests.
   span: s:006
 - approach: McCrary (2008) manipulation test using Cheng et al. (1997) density estimator
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The test requires choosing two tuning parameters (bin width and bandwidth), and pre-binning
-    reduces the effective sample size by aggregating observations into bins before estimation, which can
-    lead to important reductions in the power of the manipulation test.
+  why_it_failed: The test requires choosing two tuning parameters (bin width and bandwidth),
+    and pre-binning reduces the effective sample size by aggregating observations
+    into bins before estimation, which can lead to important reductions in the power
+    of the manipulation test.
   span: s:035
 - approach: Data transformation or reflection methods for boundary correction
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Transforming data to handle boundaries requires knowing where boundaries are and applying
-    different estimators for interior versus boundary points, creating a practical dilemma between a simple
-    but invalid estimator at boundaries and a valid but complex method.
+  why_it_failed: Transforming data to handle boundaries requires knowing where boundaries
+    are and applying different estimators for interior versus boundary points, creating
+    a practical dilemma between a simple but invalid estimator at boundaries and a
+    valid but complex method.
   span: s:005
 operator_interface:
   requires:
-  - A one-dimensional random variable with a continuous CDF over a known or estimable support
+  - A one-dimensional random variable with a continuous CDF over a known or estimable
+    support
   - A nonnegative, symmetric, compactly supported kernel on [-1,1]
   - A bandwidth parameter h satisfying nh^2 -> infinity and nh^{2p+1} = O(1)
   produces:
-  - A consistent density estimate f_hat(x) valid uniformly across interior and boundary points without
-    boundary-specific corrections
-  - Boundary-adaptive asymptotic bias and variance expansions enabling automatic MSE-optimal bandwidth
-    selection
-  - A consistent standard error estimator for hypothesis testing on density values or density differences
+  - A consistent density estimate f_hat(x) valid uniformly across interior and boundary
+    points without boundary-specific corrections
+  - Boundary-adaptive asymptotic bias and variance expansions enabling automatic MSE-optimal
+    bandwidth selection
+  - A consistent standard error estimator for hypothesis testing on density values
+    or density differences
   conflicts_with:
   - Kernels with unbounded support (e.g., Gaussian) that always truncate at boundaries
   - Discontinuous or non-differentiable CDFs at the evaluation point
   - Polynomial orders p > 2 which exhibit erratic boundary behavior
 operator_card:
   operator_class: density_increment
-  abstract_form: 'Estimate the derivative of a smooth function at any point—including domain boundaries—by
-    fitting a local polynomial to a tuning-parameter-free cumulative integral of the data and reading
-    off the slope coefficient, achieving automatic one-sided smoothing at boundaries without explicit
-    boundary detection or correction.
+  abstract_form: 'Estimate the derivative of a smooth function at any point—including
+    domain boundaries—by fitting a local polynomial to a tuning-parameter-free cumulative
+    integral of the data and reading off the slope coefficient, achieving automatic
+    one-sided smoothing at boundaries without explicit boundary detection or correction.
 
     '
-  before_state: 'A set of n i.i.d. observations from an unknown distribution on a bounded domain, with
-    a target evaluation point x that may lie in the interior or at/near the boundary of the support. Standard
-    symmetric-kernel smoothing produces inconsistent estimates at boundary points due to asymmetric kernel
-    truncation.
+  before_state: 'A set of n i.i.d. observations from an unknown distribution on a
+    bounded domain, with a target evaluation point x that may lie in the interior
+    or at/near the boundary of the support. Standard symmetric-kernel smoothing produces
+    inconsistent estimates at boundary points due to asymmetric kernel truncation.
 
     '
-  obstacle: 'Symmetric smoothing kernels become truncated at domain boundaries, causing systematic bias
-    that does not vanish asymptotically. Existing corrections require a priori knowledge of boundary location,
-    data transformations, pre-binning, or additional tuning parameters beyond the bandwidth, compounding
-    implementation complexity and reducing effective sample size.
+  obstacle: 'Symmetric smoothing kernels become truncated at domain boundaries, causing
+    systematic bias that does not vanish asymptotically. Existing corrections require
+    a priori knowledge of boundary location, data transformations, pre-binning, or
+    additional tuning parameters beyond the bandwidth, compounding implementation
+    complexity and reducing effective sample size.
 
     '
-  transformation: '(1) Construct the empirical CDF F_hat from the raw data (tuning-parameter-free, sqrt(n)-consistent).
-    (2) At each evaluation point x, fit a degree-p polynomial to F_hat via kernel-weighted least squares
-    with bandwidth h. (3) Extract the density estimate as the slope coefficient (first derivative) of
-    the fitted polynomial. At interior points the kernel is fully supported, yielding standard symmetric
-    smoothing; at boundary points the kernel is automatically truncated, yielding one-sided smoothing
-    with no explicit correction formula.
+  transformation: '(1) Construct the empirical CDF F_hat from the raw data (tuning-parameter-free,
+    sqrt(n)-consistent). (2) At each evaluation point x, fit a degree-p polynomial
+    to F_hat via kernel-weighted least squares with bandwidth h. (3) Extract the density
+    estimate as the slope coefficient (first derivative) of the fitted polynomial.
+    At interior points the kernel is fully supported, yielding standard symmetric
+    smoothing; at boundary points the kernel is automatically truncated, yielding
+    one-sided smoothing with no explicit correction formula.
 
     '
-  invariant_exploited: 'The fundamental theorem of calculus identity f = F'' is exploited: the density
-    is the derivative of the CDF. The empirical CDF converges at rate sqrt(n) without any smoothing parameter,
-    so all smoothing bias is concentrated in the local polynomial differentiation step, where boundary
-    adaptation arises naturally from the geometry of the weighted least-squares design matrix.
+  invariant_exploited: 'The fundamental theorem of calculus identity f = F'' is exploited:
+    the density is the derivative of the CDF. The empirical CDF converges at rate
+    sqrt(n) without any smoothing parameter, so all smoothing bias is concentrated
+    in the local polynomial differentiation step, where boundary adaptation arises
+    naturally from the geometry of the weighted least-squares design matrix.
 
     '
-  cost_paid: 'One bandwidth parameter h (vs. two+ for pre-binning methods). Asymptotic variance inflation
-    at boundary points relative to interior points due to reduced effective sample size in the one-sided
-    window. Requires p+1 times continuous differentiability of the CDF near x for bias control. Computational
-    cost is O(n) per evaluation point for the weighted least-squares fit.
+  cost_paid: 'One bandwidth parameter h (vs. two+ for pre-binning methods). Asymptotic
+    variance inflation at boundary points relative to interior points due to reduced
+    effective sample size in the one-sided window. Requires p+1 times continuous differentiability
+    of the CDF near x for bias control. Computational cost is O(n) per evaluation
+    point for the weighted least-squares fit.
 
     '
   preconditions:
-  - The underlying CDF F is (p+1) times continuously differentiable in a neighborhood of the evaluation
-    point
+  - The underlying CDF F is (p+1) times continuously differentiable in a neighborhood
+    of the evaluation point
   - The density f(x) is positive at the evaluation point
   - The kernel is nonnegative, symmetric, continuous, and compactly supported on [-1,1]
   - Bandwidth satisfies nh^2 -> infinity and nh^{2p+1} = O(1)
   failure_modes:
-  - Discontinuity or non-differentiability of the CDF at or near the evaluation point (e.g., atoms in
-    the distribution)
-  - Kernels with unbounded support that always truncate at boundaries, invalidating the asymptotic expansion
-  - Polynomial order p > 2 producing erratic boundary behavior and counter-intuitive weighting
-  - Extremely sparse data near boundaries where the effective one-sided sample is too small for the asymptotic
-    approximation to hold
+  - Discontinuity or non-differentiability of the CDF at or near the evaluation point
+    (e.g., atoms in the distribution)
+  - Kernels with unbounded support that always truncate at boundaries, invalidating
+    the asymptotic expansion
+  - Polynomial order p > 2 producing erratic boundary behavior and counter-intuitive
+    weighting
+  - Extremely sparse data near boundaries where the effective one-sided sample is
+    too small for the asymptotic approximation to hold
 sources:
 - id: ARXIV-1811.11512
   title: Simple Local Polynomial Density Estimators
@@ -195,6 +211,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

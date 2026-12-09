@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-2819174
 kind: solved_problem
-title: Evolution of a Fourth Generation Catalyst for the Amination and Thioetherification of Aryl Halides
+title: Evolution of a Fourth Generation Catalyst for the Amination and Thioetherification
+  of Aryl Halides
 year: 2008
 streams:
 - chemistry
@@ -12,147 +13,166 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4c4986240fc5d66fcea38bdbe01524cd14324fe93f37545d34a93437de3bc44f
-one_sentence_insight: A bidentate ferrocenyl Josiphos ligand combining chelating stability with extreme
-  steric bulk and strong electron donation enables ppm-level palladium catalysis for C–N and C–S bond
-  formation with near-perfect monoarylation selectivity.
-the_trick: 'The CyPFtBu ligand merges two previously incompatible design principles: the bidentate chelation
-  that prevents amine or heterocyclic-nitrogen displacement of the metal center, and the extreme steric
-  bulk plus strong electron donation of dialkylphosphino groups that accelerates reductive elimination.
-  The ferrocenyl-1-ethyl backbone pre-organizes both phosphorus donors toward palladium, so the catalyst
-  survives in the presence of coordinating substrates while still driving fast C–N and C–S bond-forming
-  reductive elimination.'
-counterfactual: Without bidentate chelation, monodentate ligands such as tri-tert-butylphosphine or N-heterocyclic
-  carbenes are displaced by primary amines or basic heterocyclic nitrogen atoms, causing catalyst decomposition,
-  low turnover numbers, and mixtures of mono- and diarylation products. Without the steric bulk of the
-  dialkylphosphino groups, a second arylation event becomes accessible, destroying monoarylation selectivity.
+one_sentence_insight: A bidentate ferrocenyl Josiphos ligand combining chelating stability
+  with extreme steric bulk and strong electron donation enables ppm-level palladium
+  catalysis for C–N and C–S bond formation with near-perfect monoarylation selectivity.
+the_trick: 'The CyPFtBu ligand merges two previously incompatible design principles:
+  the bidentate chelation that prevents amine or heterocyclic-nitrogen displacement
+  of the metal center, and the extreme steric bulk plus strong electron donation of
+  dialkylphosphino groups that accelerates reductive elimination. The ferrocenyl-1-ethyl
+  backbone pre-organizes both phosphorus donors toward palladium, so the catalyst
+  survives in the presence of coordinating substrates while still driving fast C–N
+  and C–S bond-forming reductive elimination.'
+counterfactual: Without bidentate chelation, monodentate ligands such as tri-tert-butylphosphine
+  or N-heterocyclic carbenes are displaced by primary amines or basic heterocyclic
+  nitrogen atoms, causing catalyst decomposition, low turnover numbers, and mixtures
+  of mono- and diarylation products. Without the steric bulk of the dialkylphosphino
+  groups, a second arylation event becomes accessible, destroying monoarylation selectivity.
 enabling_conditions:
-- Bidentate Josiphos backbone (ferrocenyl-1-ethyl) that resists ligand displacement by amines and heterocycles
-- Di-tert-butylphosphino group providing extreme steric bulk and strong electron donation for fast reductive
-  elimination
-- Dicyclohexylphosphino group complementing steric and electronic profile on the opposite arm
-- Lithium hexamethyldisilazide (LiHMDS) base enabling tolerance of protic functional groups
+- Bidentate Josiphos backbone (ferrocenyl-1-ethyl) that resists ligand displacement
+  by amines and heterocycles
+- Di-tert-butylphosphino group providing extreme steric bulk and strong electron donation
+  for fast reductive elimination
+- Dicyclohexylphosphino group complementing steric and electronic profile on the opposite
+  arm
+- Lithium hexamethyldisilazide (LiHMDS) base enabling tolerance of protic functional
+  groups
 - Air-stable ligand handling in solution and as a solid
 problem_structure:
-  objects: Palladium(0) metal centers coordinated to a bidentate phosphine ligand, aryl halide electrophiles
-    (chlorides, bromides, iodides), and nucleophilic heteroatom partners (primary amines, N-H imines,
-    hydrazones, thiols, ammonia).
-  unknown: A single catalyst system that achieves high turnover numbers, broad functional-group tolerance,
-    and near-perfect monoarylation selectivity across all three aryl halide classes and all four nucleophile
-    classes simultaneously.
-  constraints: The catalyst must resist displacement by coordinating substrates (amines, heterocyclic
-    N, thiols), enforce monoarylation over diarylation through steric control, and drive reductive elimination
-    fast enough to outcompete catalyst decomposition at ppm-level palladium loadings.
-  objective: Maximize turnover number and monoarylation selectivity while minimizing palladium loading
-    and expanding functional-group tolerance across C–N and C–S bond-forming reactions.
-  regime: Catalytic regime at 10 ppm to 1 mol% palladium loading, spanning unactivated aryl chlorides
-    through reactive aryl iodides, with both aliphatic and aromatic heteroatom nucleophiles.
-  invariants: The palladium oxidation state cycles between 0 and +2; the bidentate ligand remains coordinated
-    throughout the catalytic cycle; the steric environment around palladium is preserved across all intermediates
-    to enforce monoarylation selectivity.
+  objects: Palladium(0) metal centers coordinated to a bidentate phosphine ligand,
+    aryl halide electrophiles (chlorides, bromides, iodides), and nucleophilic heteroatom
+    partners (primary amines, N-H imines, hydrazones, thiols, ammonia).
+  unknown: A single catalyst system that achieves high turnover numbers, broad functional-group
+    tolerance, and near-perfect monoarylation selectivity across all three aryl halide
+    classes and all four nucleophile classes simultaneously.
+  constraints: The catalyst must resist displacement by coordinating substrates (amines,
+    heterocyclic N, thiols), enforce monoarylation over diarylation through steric
+    control, and drive reductive elimination fast enough to outcompete catalyst decomposition
+    at ppm-level palladium loadings.
+  objective: Maximize turnover number and monoarylation selectivity while minimizing
+    palladium loading and expanding functional-group tolerance across C–N and C–S
+    bond-forming reactions.
+  regime: Catalytic regime at 10 ppm to 1 mol% palladium loading, spanning unactivated
+    aryl chlorides through reactive aryl iodides, with both aliphatic and aromatic
+    heteroatom nucleophiles.
+  invariants: The palladium oxidation state cycles between 0 and +2; the bidentate
+    ligand remains coordinated throughout the catalytic cycle; the steric environment
+    around palladium is preserved across all intermediates to enforce monoarylation
+    selectivity.
 failed_attempts:
 - approach: 'First-generation catalyst: Pd combined with tri-ortho-tolylphosphine'
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Required toxic aminostannane reagents as coupling partners, severely limiting the scope
-    of amines that could be used and introducing handling and environmental hazards incompatible with
-    practical synthesis.
+  why_it_failed: Required toxic aminostannane reagents as coupling partners, severely
+    limiting the scope of amines that could be used and introducing handling and environmental
+    hazards incompatible with practical synthesis.
   span: s:010
-- approach: 'Second-generation catalyst: Pd combined with aromatic bisphosphines (BINAP, DPPF)'
+- approach: 'Second-generation catalyst: Pd combined with aromatic bisphosphines (BINAP,
+    DPPF)'
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Expanded scope to primary amines but lacked the steric bulk and electron-donating strength
-    needed to activate unreactive aryl chlorides at low palladium loadings, leaving a critical gap in
-    catalyst generality.
+  why_it_failed: Expanded scope to primary amines but lacked the steric bulk and electron-donating
+    strength needed to activate unreactive aryl chlorides at low palladium loadings,
+    leaving a critical gap in catalyst generality.
   span: s:010
-- approach: 'Third-generation catalyst: Pd with hindered monodentate ligands (PtBu₃, P(tBu)₃, N-heterocyclic
-    carbenes)'
+- approach: 'Third-generation catalyst: Pd with hindered monodentate ligands (PtBu₃,
+    P(tBu)₃, N-heterocyclic carbenes)'
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Achieved spectacular rates for secondary amines with aryl chlorides (up to 800–900 turnovers
-    with PtBu₃) but the monodentate ligands were displaced by primary amines or basic heterocyclic nitrogen
-    atoms, causing catalyst death, poor selectivity between mono- and diarylation, and requiring high
-    palladium loadings for heteroaromatic substrates.
+  why_it_failed: Achieved spectacular rates for secondary amines with aryl chlorides
+    (up to 800–900 turnovers with PtBu₃) but the monodentate ligands were displaced
+    by primary amines or basic heterocyclic nitrogen atoms, causing catalyst death,
+    poor selectivity between mono- and diarylation, and requiring high palladium loadings
+    for heteroaromatic substrates.
   span: s:017
 operator_interface:
   requires:
-  - A reactive electrophilic substrate bearing a bond that can undergo oxidative addition to a zero-valent
-    metal center
-  - A nucleophilic partner with a heteroatom lone pair capable of forming a metal-amide or metal-thiolate
-    intermediate
+  - A reactive electrophilic substrate bearing a bond that can undergo oxidative addition
+    to a zero-valent metal center
+  - A nucleophilic partner with a heteroatom lone pair capable of forming a metal-amide
+    or metal-thiolate intermediate
   - A strong non-nucleophilic base to deprotonate the nucleophile upon coordination
-  - A bidentate ligand scaffold with tunable steric bulk and strong electron-donating substituents on
-    each donor atom
+  - A bidentate ligand scaffold with tunable steric bulk and strong electron-donating
+    substituents on each donor atom
   produces:
-  - A cross-coupled product with a newly formed bond between the electrophilic carbon and the heteroatom
-    nucleophile
+  - A cross-coupled product with a newly formed bond between the electrophilic carbon
+    and the heteroatom nucleophile
   - Near-perfect selectivity for mono-substitution over poly-substitution products
-  - Catalytic turnover at parts-per-million metal loading with resistance to substrate-induced catalyst
-    death
+  - Catalytic turnover at parts-per-million metal loading with resistance to substrate-induced
+    catalyst death
   conflicts_with:
-  - Substrates where the leaving group forms an unexpectedly strong metal–halide bond that poisons the
-    catalytic cycle (e.g., iodoarene retarding chloro/bromo couplings)
-  - Nucleophile partners whose conjugate base is too weakly basic (low heteroatom basicity index) to drive
-    reductive elimination at practical temperatures
-  - Ligand scaffolds with insufficient steric bulk on donor substituents, permitting poly-substitution
-    or ligand displacement
+  - Substrates where the leaving group forms an unexpectedly strong metal–halide bond
+    that poisons the catalytic cycle (e.g., iodoarene retarding chloro/bromo couplings)
+  - Nucleophile partners whose conjugate base is too weakly basic (low heteroatom
+    basicity index) to drive reductive elimination at practical temperatures
+  - Ligand scaffolds with insufficient steric bulk on donor substituents, permitting
+    poly-substitution or ligand displacement
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Design a bidentate ligand scaffold that simultaneously satisfies two competing constraints—resistance
-    to competitive displacement by substrate nucleophiles (requiring chelation) and acceleration of a
-    key bond-forming step (requiring steric bulk and strong electron donation)—so that a single catalyst
+  abstract_form: 'Design a bidentate ligand scaffold that simultaneously satisfies
+    two competing constraints—resistance to competitive displacement by substrate
+    nucleophiles (requiring chelation) and acceleration of a key bond-forming step
+    (requiring steric bulk and strong electron donation)—so that a single catalyst
     system operates across multiple substrate classes at ultra-low loading.
 
     '
-  before_state: 'A catalytic system where monodentate ligands provide fast bond-forming kinetics but are
-    displaced by substrate nucleophiles, and bidentate ligands resist displacement but lack sufficient
-    steric bulk and electron donation for fast bond-forming steps. No single ligand architecture satisfies
-    both requirements simultaneously.
+  before_state: 'A catalytic system where monodentate ligands provide fast bond-forming
+    kinetics but are displaced by substrate nucleophiles, and bidentate ligands resist
+    displacement but lack sufficient steric bulk and electron donation for fast bond-forming
+    steps. No single ligand architecture satisfies both requirements simultaneously.
 
     '
-  obstacle: 'Two constraints are in direct tension: (1) resistance to displacement by competing nucleophilic
-    substrates requires multidentate chelation, but (2) fast reductive elimination from the metal–heteroatom
-    intermediate requires strong electron donation and extreme steric bulk, which are difficult to achieve
-    within a rigid chelating scaffold without destabilizing the ligand or reducing reactivity.
+  obstacle: 'Two constraints are in direct tension: (1) resistance to displacement
+    by competing nucleophilic substrates requires multidentate chelation, but (2)
+    fast reductive elimination from the metal–heteroatom intermediate requires strong
+    electron donation and extreme steric bulk, which are difficult to achieve within
+    a rigid chelating scaffold without destabilizing the ligand or reducing reactivity.
 
     '
-  transformation: 'Construct a bidentate ligand with a rigid, stable backbone bearing two dissimilar phosphorus-donor
-    arms: one arm carries maximally bulky electron-donating substituents to drive reductive elimination
-    by reducing metal–heteroatom σ-bond polarity, while the other arm provides complementary steric and
-    electronic tuning. The chelating backbone pre-organizes both donors toward the metal center, preventing
-    displacement, while the asymmetric steric environment enforces mono-substitution selectivity.
+  transformation: 'Construct a bidentate ligand with a rigid, stable backbone bearing
+    two dissimilar phosphorus-donor arms: one arm carries maximally bulky electron-donating
+    substituents to drive reductive elimination by reducing metal–heteroatom σ-bond
+    polarity, while the other arm provides complementary steric and electronic tuning.
+    The chelating backbone pre-organizes both donors toward the metal center, preventing
+    displacement, while the asymmetric steric environment enforces mono-substitution
+    selectivity.
 
     '
-  invariant_exploited: 'The linear free-energy relationship between heteroatom basicity and reductive
-    elimination rate, mediated through metal–ligand σ-bond polarity rather than lone-pair donation; combined
-    with the chelate effect (entropic stabilization of bidentate binding) to prevent competitive ligand
-    displacement.
+  invariant_exploited: 'The linear free-energy relationship between heteroatom basicity
+    and reductive elimination rate, mediated through metal–ligand σ-bond polarity
+    rather than lone-pair donation; combined with the chelate effect (entropic stabilization
+    of bidentate binding) to prevent competitive ligand displacement.
 
     '
-  cost_paid: 'Synthetic complexity of the bidentate ligand (multi-step preparation of a dissymmetric ferrocenyl
-    backbone with two distinct phosphino arms); requirement for two equivalents of strong base when protic
-    functional groups are present; reduced reactivity with certain leaving groups (iodoarenes) that retard
-    the catalytic cycle competitively.
+  cost_paid: 'Synthetic complexity of the bidentate ligand (multi-step preparation
+    of a dissymmetric ferrocenyl backbone with two distinct phosphino arms); requirement
+    for two equivalents of strong base when protic functional groups are present;
+    reduced reactivity with certain leaving groups (iodoarenes) that retard the catalytic
+    cycle competitively.
 
     '
   preconditions:
-  - A substrate bearing a bond susceptible to oxidative addition by a low-valent transition metal center
-  - A nucleophilic partner with sufficient heteroatom basicity to enable reductive elimination (alkylamido
-    > arylamido > diarylamido ordering)
-  - A bidentate ligand scaffold with a rigid, stable backbone and at least one arm bearing maximally bulky,
-    strongly electron-donating substituents
-  - A strong non-nucleophilic base present in sufficient stoichiometry to deprotonate the nucleophile
+  - A substrate bearing a bond susceptible to oxidative addition by a low-valent transition
+    metal center
+  - A nucleophilic partner with sufficient heteroatom basicity to enable reductive
+    elimination (alkylamido > arylamido > diarylamido ordering)
+  - A bidentate ligand scaffold with a rigid, stable backbone and at least one arm
+    bearing maximally bulky, strongly electron-donating substituents
+  - A strong non-nucleophilic base present in sufficient stoichiometry to deprotonate
+    the nucleophile
   failure_modes:
-  - Ligand backbone instability or nucleophilic deactivation of the scaffold (as seen with xanthene or
-    arene-chromium carbonyl backbones)
-  - Insufficient steric bulk on donor substituents (e.g., replacing bulky groups with less hindered ones)
-    leading to poly-substitution and catalyst deactivation
-  - Substrate leaving groups that form kinetically persistent metal–halide bonds, poisoning the catalytic
-    cycle and retarding turnover for other substrates
-  - Nucleophile partners with heteroatom basicity below the threshold needed to drive reductive elimination
-    at accessible temperatures
+  - Ligand backbone instability or nucleophilic deactivation of the scaffold (as seen
+    with xanthene or arene-chromium carbonyl backbones)
+  - Insufficient steric bulk on donor substituents (e.g., replacing bulky groups with
+    less hindered ones) leading to poly-substitution and catalyst deactivation
+  - Substrate leaving groups that form kinetically persistent metal–halide bonds,
+    poisoning the catalytic cycle and retarding turnover for other substrates
+  - Nucleophile partners with heteroatom basicity below the threshold needed to drive
+    reductive elimination at accessible temperatures
 sources:
 - id: PMC-2819174
-  title: Evolution of a Fourth Generation Catalyst for the Amination and Thioetherification of Aryl Halides
+  title: Evolution of a Fourth Generation Catalyst for the Amination and Thioetherification
+    of Aryl Halides
   url: https://doi.org/10.1021/ar800098p
 solves:
 - P-evolution-of-a-fourth-generation-catalyst-for-the-aminat
@@ -196,6 +216,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

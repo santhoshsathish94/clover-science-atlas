@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1809.02012
 kind: solved_problem
-title: The peeling process on random planar maps coupled to an O(n) loop model (with an appendix by Linxiao
-  Chen)
+title: The peeling process on random planar maps coupled to an O(n) loop model (with
+  an appendix by Linxiao Chen)
 year: 2018
 streams:
 - mathematics
@@ -13,161 +13,183 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 0a3dc4c4c5e8f309a1adf7db0352097a9bd48c8feb829bf30ae06873de2d5774
-one_sentence_insight: The peeling process extends to loop-decorated planar maps via a gasket decomposition
-  that reduces them to undecorated Boltzmann maps, yielding confined Markov perimeter chains whose scaling
-  limits are ricocheted stable processes.
-the_trick: The gasket decomposition strips away all loop-decorated edges and retains only the connected
-  component of the root, producing an undecorated Boltzmann planar map with modified face weights that
-  satisfy a fixed-point equation. This reduction lets the entire peeling machinery—already developed for
-  undecorated maps—apply to loop-decorated maps after proving that admissibility of the decorated parameters
+one_sentence_insight: The peeling process extends to loop-decorated planar maps via
+  a gasket decomposition that reduces them to undecorated Boltzmann maps, yielding
+  confined Markov perimeter chains whose scaling limits are ricocheted stable processes.
+the_trick: The gasket decomposition strips away all loop-decorated edges and retains
+  only the connected component of the root, producing an undecorated Boltzmann planar
+  map with modified face weights that satisfy a fixed-point equation. This reduction
+  lets the entire peeling machinery—already developed for undecorated maps—apply to
+  loop-decorated maps after proving that admissibility of the decorated parameters
   is equivalent to admissibility of the gasket weights.
-counterfactual: Without the gasket decomposition, shortest paths on loop-decorated maps would intersect
-  loops in complicated ways, making distance statistics intractable at a combinatorial level. The peeling
-  process could not be defined because there would be no clean Markov structure on the perimeter process.
+counterfactual: Without the gasket decomposition, shortest paths on loop-decorated
+  maps would intersect loops in complicated ways, making distance statistics intractable
+  at a combinatorial level. The peeling process could not be defined because there
+  would be no clean Markov structure on the perimeter process.
 enabling_conditions:
-- The rigid O(n) loop model restricts loops to bipartite quadrangulations, entering and exiting through
-  opposite sides, which makes the gasket decomposition well-defined.
-- The fixed-point equation relating gasket weights to original weights admits a bijective correspondence
-  between admissible decorated parameters and admissible undecorated parameters.
-- The perimeter process of the targeted peeling exploration is a Markov chain whose transition probabilities
-  depend only on the gasket weights, enabling standard scaling-limit techniques.
-- The Lamperti representation connects the confined Markov chain to a positive self-similar Markov process
-  constructed from an underlying Lévy process with explicit Laplace exponent.
+- The rigid O(n) loop model restricts loops to bipartite quadrangulations, entering
+  and exiting through opposite sides, which makes the gasket decomposition well-defined.
+- The fixed-point equation relating gasket weights to original weights admits a bijective
+  correspondence between admissible decorated parameters and admissible undecorated
+  parameters.
+- The perimeter process of the targeted peeling exploration is a Markov chain whose
+  transition probabilities depend only on the gasket weights, enabling standard scaling-limit
+  techniques.
+- The Lamperti representation connects the confined Markov chain to a positive self-similar
+  Markov process constructed from an underlying Lévy process with explicit Laplace
+  exponent.
 problem_structure:
-  objects: Random bipartite planar maps decorated by a rigid O(n) loop model, parameterized by face-weight
-    sequence q, edge weight g, and loop weight n in [0,2]. The gasket (undecorated submap) with modified
-    weights q-hat, the perimeter process of a targeted peeling exploration, and associated partition functions
-    F^(p) and W^(p).
-  unknown: The scaling limit of the perimeter process during peeling exploration, the phase classification
-    of parameter triples (q, g, n), distance statistics under first-passage percolation, and the distribution
-    of loop nesting around a marked vertex.
-  constraints: Loops visit only quadrangles and enter/exit through opposite sides (rigidity). The loop
-    weight n is confined to [0,2]. Face weights must satisfy admissibility conditions ensuring the partition
-    function is finite. The perimeter process is confined to positive integers.
-  objective: Establish admissibility criteria and phase classification for (q, g, n), prove scaling convergence
-    of the rescaled perimeter process to a ricocheted stable process, and derive geometric statistics
-    (distances, nesting, winding angles) from the peeling exploration.
-  regime: Large-perimeter asymptotic regime (p → infinity) at non-generic critical parameters where the
-    face-weight tail exponent alpha lies in {3/2 + b, 3/2 - b} with b = arccos(n/2)/pi. The scaling limit
-    is taken in Skorokhod topology after rescaling by p^theta with theta = alpha - 1/2.
-  invariants: The gasket weight sequence q-hat satisfies the fixed-point equation q_k = q-hat_k - n *
-    g^(2k) * W^(k)(q-hat), preserving admissibility. The perimeter process is a Markov chain regardless
-    of the exploration history. The Laplace exponent Psi of the underlying Lévy process is determined
-    solely by the critical exponent b.
+  objects: Random bipartite planar maps decorated by a rigid O(n) loop model, parameterized
+    by face-weight sequence q, edge weight g, and loop weight n in [0,2]. The gasket
+    (undecorated submap) with modified weights q-hat, the perimeter process of a targeted
+    peeling exploration, and associated partition functions F^(p) and W^(p).
+  unknown: The scaling limit of the perimeter process during peeling exploration,
+    the phase classification of parameter triples (q, g, n), distance statistics under
+    first-passage percolation, and the distribution of loop nesting around a marked
+    vertex.
+  constraints: Loops visit only quadrangles and enter/exit through opposite sides
+    (rigidity). The loop weight n is confined to [0,2]. Face weights must satisfy
+    admissibility conditions ensuring the partition function is finite. The perimeter
+    process is confined to positive integers.
+  objective: Establish admissibility criteria and phase classification for (q, g,
+    n), prove scaling convergence of the rescaled perimeter process to a ricocheted
+    stable process, and derive geometric statistics (distances, nesting, winding angles)
+    from the peeling exploration.
+  regime: Large-perimeter asymptotic regime (p → infinity) at non-generic critical
+    parameters where the face-weight tail exponent alpha lies in {3/2 + b, 3/2 - b}
+    with b = arccos(n/2)/pi. The scaling limit is taken in Skorokhod topology after
+    rescaling by p^theta with theta = alpha - 1/2.
+  invariants: The gasket weight sequence q-hat satisfies the fixed-point equation
+    q_k = q-hat_k - n * g^(2k) * W^(k)(q-hat), preserving admissibility. The perimeter
+    process is a Markov chain regardless of the exploration history. The Laplace exponent
+    Psi of the underlying Lévy process is determined solely by the critical exponent
+    b.
 failed_attempts:
-- approach: Borot et al. (2012) recursive gasket decomposition for enumerating the O(n) loop model
+- approach: Borot et al. (2012) recursive gasket decomposition for enumerating the
+    O(n) loop model
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The recursive gasket decomposition established by Borot et al. (2012) was not quite sufficient
-    to rigorously establish admissibility and the precise phase of particular values of (q, g, n), leaving
-    the phase classification incomplete.
+  why_it_failed: The recursive gasket decomposition established by Borot et al. (2012)
+    was not quite sufficient to rigorously establish admissibility and the precise
+    phase of particular values of (q, g, n), leaving the phase classification incomplete.
   span: s:018
 - approach: Combinatorial study of distances on loop-decorated maps
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Studying general distances on loop-decorated maps is hard at a combinatorial level because
-    shortest paths may intersect loops in complicated ways, making the enumeration of geodesics intractable
-    without a probabilistic peeling framework.
+  why_it_failed: Studying general distances on loop-decorated maps is hard at a combinatorial
+    level because shortest paths may intersect loops in complicated ways, making the
+    enumeration of geodesics intractable without a probabilistic peeling framework.
   span: s:008
 - approach: Peeling process from Budd et al. (2015) for undecorated Boltzmann maps
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The peeling process developed by Budd et al. (2015) had been designed for undecorated
-    Boltzmann maps and had not been extended to handle loop decorations, leaving no tool to explore the
-    geometry of loop-decorated maps.
+  why_it_failed: The peeling process developed by Budd et al. (2015) had been designed
+    for undecorated Boltzmann maps and had not been extended to handle loop decorations,
+    leaving no tool to explore the geometry of loop-decorated maps.
   span: s:009
 - approach: Fixed-point equation for gasket weights without converse direction
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The fixed-point equation relating gasket weights to original weights was known, but the
-    converse—that any solution determines a well-defined model—had not been established, leaving admissibility
-    of the decorated model unproven.
+  why_it_failed: The fixed-point equation relating gasket weights to original weights
+    was known, but the converse—that any solution determines a well-defined model—had
+    not been established, leaving admissibility of the decorated model unproven.
   span: s:015
 operator_interface:
   requires:
-  - A decorated structure whose decoration can be locally removed to yield an undecorated base with modified
-    weights satisfying a fixed-point equation
-  - Admissibility of the modified weight sequence (equivalently, admissibility of the original decorated
-    parameters)
-  - A Markovian exploration process on the undecorated base whose transition kernel is determined by the
-    modified weights
+  - A decorated structure whose decoration can be locally removed to yield an undecorated
+    base with modified weights satisfying a fixed-point equation
+  - Admissibility of the modified weight sequence (equivalently, admissibility of
+    the original decorated parameters)
+  - A Markovian exploration process on the undecorated base whose transition kernel
+    is determined by the modified weights
   produces:
-  - A confined Markov chain on positive integers whose scaling limit is a positive self-similar Markov
-    process constructed via Lamperti representation from a spectrally-one-sided Lévy process
-  - Phase classification of the decorated model into finitely many regimes via explicit algebraic criteria
-    on auxiliary functions
-  - Convergence of geometric functionals (distances, nesting counts, winding angles) of the decorated
-    structure to explicit distributional limits derived from the scaling-limit process
+  - A confined Markov chain on positive integers whose scaling limit is a positive
+    self-similar Markov process constructed via Lamperti representation from a spectrally-one-sided
+    Lévy process
+  - Phase classification of the decorated model into finitely many regimes via explicit
+    algebraic criteria on auxiliary functions
+  - Convergence of geometric functionals (distances, nesting counts, winding angles)
+    of the decorated structure to explicit distributional limits derived from the
+    scaling-limit process
   conflicts_with:
-  - Subcritical or generic-critical parameter regimes where the scaling exponent does not yield a non-degenerate
-    positive self-similar limit
-  - Decorations that destroy the Markov property of the boundary exploration (e.g., long-range or non-local
-    decorations)
-  - Cases where the fixed-point equation for modified weights has no admissible solution, breaking the
-    reduction
+  - Subcritical or generic-critical parameter regimes where the scaling exponent does
+    not yield a non-degenerate positive self-similar limit
+  - Decorations that destroy the Markov property of the boundary exploration (e.g.,
+    long-range or non-local decorations)
+  - Cases where the fixed-point equation for modified weights has no admissible solution,
+    breaking the reduction
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a decorated combinatorial structure to an undecorated base with reweighted parameters
-    via a gasket-type decomposition, then apply a confined Markov exploration on the base whose scaling
-    limit is a positive self-similar process, yielding distributional limits for geometric functionals
-    of the original decorated structure.
+  abstract_form: 'Reduce a decorated combinatorial structure to an undecorated base
+    with reweighted parameters via a gasket-type decomposition, then apply a confined
+    Markov exploration on the base whose scaling limit is a positive self-similar
+    process, yielding distributional limits for geometric functionals of the original
+    decorated structure.
 
     '
-  before_state: 'A combinatorial or geometric structure decorated with local constraints (loops, paths,
-    or other substructures) that interact with the underlying geometry in a non-trivial way, making direct
-    analysis of distances, nesting, or winding intractable.
+  before_state: 'A combinatorial or geometric structure decorated with local constraints
+    (loops, paths, or other substructures) that interact with the underlying geometry
+    in a non-trivial way, making direct analysis of distances, nesting, or winding
+    intractable.
 
     '
-  obstacle: 'Shortest paths or exploration processes on the decorated structure intersect decorations
-    in complicated ways, destroying Markovianity of boundary processes and preventing direct combinatorial
-    or probabilistic analysis; additionally, the converse direction of the weight-reweighting fixed-point
-    equation (that any solution yields a well-defined model) has not been established.
+  obstacle: 'Shortest paths or exploration processes on the decorated structure intersect
+    decorations in complicated ways, destroying Markovianity of boundary processes
+    and preventing direct combinatorial or probabilistic analysis; additionally, the
+    converse direction of the weight-reweighting fixed-point equation (that any solution
+    yields a well-defined model) has not been established.
 
     '
-  transformation: '(1) Remove all decoration-intersecting elements and retain only the connected component
-    containing the root, yielding an undecorated base with modified face weights defined by a fixed-point
-    equation. (2) Prove admissibility equivalence between decorated and undecorated parameter sets. (3)
-    Define a targeted exploration (peeling) on the undecorated base that iteratively discovers faces and
-    updates a confined perimeter Markov chain. (4) Rescale the perimeter process and apply the Lamperti
-    representation to obtain a positive self-similar Markov process as the scaling limit. (5) Express
-    geometric functionals of the decorated structure as functionals of the scaling-limit process.
+  transformation: '(1) Remove all decoration-intersecting elements and retain only
+    the connected component containing the root, yielding an undecorated base with
+    modified face weights defined by a fixed-point equation. (2) Prove admissibility
+    equivalence between decorated and undecorated parameter sets. (3) Define a targeted
+    exploration (peeling) on the undecorated base that iteratively discovers faces
+    and updates a confined perimeter Markov chain. (4) Rescale the perimeter process
+    and apply the Lamperti representation to obtain a positive self-similar Markov
+    process as the scaling limit. (5) Express geometric functionals of the decorated
+    structure as functionals of the scaling-limit process.
 
     '
-  invariant_exploited: 'The gasket decomposition preserves the Markov property of the boundary exploration
-    because the decoration is local (enters and exits through a fixed number of boundary points), so the
-    conditional law of the next discovered face depends only on the current perimeter length, not on the
-    full exploration history. The fixed-point equation for modified weights is the algebraic invariant
+  invariant_exploited: 'The gasket decomposition preserves the Markov property of
+    the boundary exploration because the decoration is local (enters and exits through
+    a fixed number of boundary points), so the conditional law of the next discovered
+    face depends only on the current perimeter length, not on the full exploration
+    history. The fixed-point equation for modified weights is the algebraic invariant
     that makes this locality exact.
 
     '
-  cost_paid: 'The reduction discards all decoration-intersecting edges, so geometric functionals that
-    depend on the precise routing through decorated regions (rather than just crossing counts) are lost.
-    The scaling-limit theorem requires non-generic critical parameters; subcritical and generic-critical
-    phases are excluded. The Hausdorff dimension bound derived from the peeling is sharp only at a specific
+  cost_paid: 'The reduction discards all decoration-intersecting edges, so geometric
+    functionals that depend on the precise routing through decorated regions (rather
+    than just crossing counts) are lost. The scaling-limit theorem requires non-generic
+    critical parameters; subcritical and generic-critical phases are excluded. The
+    Hausdorff dimension bound derived from the peeling is sharp only at a specific
     parameter value and weaker than known bounds elsewhere.
 
     '
   preconditions:
-  - Decorations are local (enter/exit through a fixed number of boundary points) so that the gasket decomposition
-    yields a closed fixed-point equation on face weights
-  - The modified weight sequence is admissible (equivalently, the original decorated parameters are admissible)
-  - The model is at a non-generic critical parameter where the scaling exponent yields a non-degenerate
-    positive self-similar limit
-  - The exploration process on the undecorated base has a Markovian perimeter with transition probabilities
-    determined solely by the modified weights
+  - Decorations are local (enter/exit through a fixed number of boundary points) so
+    that the gasket decomposition yields a closed fixed-point equation on face weights
+  - The modified weight sequence is admissible (equivalently, the original decorated
+    parameters are admissible)
+  - The model is at a non-generic critical parameter where the scaling exponent yields
+    a non-degenerate positive self-similar limit
+  - The exploration process on the undecorated base has a Markovian perimeter with
+    transition probabilities determined solely by the modified weights
   failure_modes:
-  - Decorations with long-range or non-local interactions break the Markov property of the perimeter process,
-    invalidating the confined Markov chain analysis
-  - At subcritical or generic-critical parameters, the scaling limit degenerates (exponent is outside
-    the non-generic critical window), so no non-trivial positive self-similar process arises
-  - If the fixed-point equation for modified weights has multiple solutions or no admissible solution,
-    the reduction is ambiguous or undefined
-  - Geometric functionals requiring fine-grained routing through decorated regions (not just crossing
-    counts) cannot be recovered from the gasket alone
+  - Decorations with long-range or non-local interactions break the Markov property
+    of the perimeter process, invalidating the confined Markov chain analysis
+  - At subcritical or generic-critical parameters, the scaling limit degenerates (exponent
+    is outside the non-generic critical window), so no non-trivial positive self-similar
+    process arises
+  - If the fixed-point equation for modified weights has multiple solutions or no
+    admissible solution, the reduction is ambiguous or undefined
+  - Geometric functionals requiring fine-grained routing through decorated regions
+    (not just crossing counts) cannot be recovered from the gasket alone
 sources:
 - id: ARXIV-1809.02012
-  title: The peeling process on random planar maps coupled to an O(n) loop model (with an appendix by
-    Linxiao Chen)
+  title: The peeling process on random planar maps coupled to an O(n) loop model (with
+    an appendix by Linxiao Chen)
   url: https://arxiv.org/abs/1809.02012
 solves:
 - P-the-peeling-process-on-random-planar-maps-coupled-to-an-
@@ -211,6 +233,7 @@ provenance:
     exec_on: eng-09
     box: BoxC
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

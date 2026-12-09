@@ -12,135 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: cc52f14ec4538af0d5f27682ef0d6a48d4a6b5619636910001937f4516244d85
-one_sentence_insight: Averaging 57 globally distributed benthic δ¹⁸O records via iterative graphic correlation
-  produces a high-signal-to-noise reference stack that resolves 24 new isotope stages across 5.3 Myr.
-the_trick: Build a "transitional stack" by averaging all 57 aligned records, then re-align every individual
-  record to that transitional stack—which already has higher signal-to-noise than any single site—and
-  average again. This two-pass iteration dramatically improves alignment accuracy because the transitional
-  stack serves as a cleaner, more representative target than any individual noisy record.
-counterfactual: Without the two-pass re-alignment, individual noisy records would continue to produce
-  inconsistent age models with insufficient signal-to-noise to resolve subtle isotope stages, and prior
-  stacks of fewer than three records could not extend reliably beyond 850 ka.
+one_sentence_insight: Averaging 57 globally distributed benthic δ¹⁸O records via iterative
+  graphic correlation produces a high-signal-to-noise reference stack that resolves
+  24 new isotope stages across 5.3 Myr.
+the_trick: Build a "transitional stack" by averaging all 57 aligned records, then
+  re-align every individual record to that transitional stack—which already has higher
+  signal-to-noise than any single site—and average again. This two-pass iteration
+  dramatically improves alignment accuracy because the transitional stack serves as
+  a cleaner, more representative target than any individual noisy record.
+counterfactual: Without the two-pass re-alignment, individual noisy records would
+  continue to produce inconsistent age models with insufficient signal-to-noise to
+  resolve subtle isotope stages, and prior stacks of fewer than three records could
+  not extend reliably beyond 850 ka.
 enabling_conditions:
-- 57 globally distributed benthic δ¹⁸O records spanning Atlantic, Pacific, and Indian Oceans with sufficient
-  latitudinal, longitudinal, and depth coverage
-- Automated graphic-correlation algorithm that evaluates all possible alignments while penalizing extreme
-  sedimentation rates
-- Deep-ocean mixing timescale (~1 kyr) short enough that all sites record essentially the same global
-  δ¹⁸O signal with negligible phase differences
-- Sample spacings finer than 12 kyr across all contributing records, ensuring adequate temporal resolution
-- Dual age-model constraint combining orbital tuning to 21 June insolation at 65°N with minimization of
-  stacked linear sedimentation-rate variance
+- 57 globally distributed benthic δ¹⁸O records spanning Atlantic, Pacific, and Indian
+  Oceans with sufficient latitudinal, longitudinal, and depth coverage
+- Automated graphic-correlation algorithm that evaluates all possible alignments while
+  penalizing extreme sedimentation rates
+- Deep-ocean mixing timescale (~1 kyr) short enough that all sites record essentially
+  the same global δ¹⁸O signal with negligible phase differences
+- Sample spacings finer than 12 kyr across all contributing records, ensuring adequate
+  temporal resolution
+- Dual age-model constraint combining orbital tuning to 21 June insolation at 65°N
+  with minimization of stacked linear sedimentation-rate variance
 problem_structure:
-  objects: N=57 noisy, unevenly sampled benthic δ¹⁸O time series from globally distributed marine sediment
-    cores, each containing thousands of individual measurements with site-specific noise, resolution,
-    and temporal coverage spanning 5.3 Myr.
-  unknown: A single high-fidelity reference δ¹⁸O stack (the LR04 curve) and a robustly tuned age model
-    (timescale) that together serve as a universal "type section" for cross-site marine climate correlation.
-  constraints: Each record is a noisy, locally biased observation of a shared global signal (ice volume
-    + deep-ocean temperature). Records vary in sedimentation rate, sample spacing, and temporal overlap.
-    Alignment must penalize extreme sedimentation rates. The stack must be coherent with orbital forcing
-    (obliquity and precession) at known frequencies.
-  objective: Maximize signal-to-noise ratio of the composite stack while producing an age model whose
-    linear sedimentation rates are stable (minimum variance) across all 57 sites and whose spectral coherence
-    with orbital targets is statistically significant.
-  regime: Multi-site averaging regime (N=57) over a 5.3-Myr window spanning the Pliocene-Pleistocene transition,
-    where individual record noise is ~0.43% δ¹⁸O but the stack achieves ~0.09% error through variance
-    reduction proportional to sqrt(N).
-  invariants: The global mean benthic δ¹⁸O signal is assumed spatially uniform (supported by ~1 kyr deep-ocean
-    mixing time). Orbital forcing frequencies (obliquity ~41 kyr, precession ~21-23 kyr) are known a priori.
-    The mean δ¹⁸O baseline shifts systematically from Pliocene to Pleistocene values as ice-sheet dynamics
-    change.
+  objects: N=57 noisy, unevenly sampled benthic δ¹⁸O time series from globally distributed
+    marine sediment cores, each containing thousands of individual measurements with
+    site-specific noise, resolution, and temporal coverage spanning 5.3 Myr.
+  unknown: A single high-fidelity reference δ¹⁸O stack (the LR04 curve) and a robustly
+    tuned age model (timescale) that together serve as a universal "type section"
+    for cross-site marine climate correlation.
+  constraints: Each record is a noisy, locally biased observation of a shared global
+    signal (ice volume + deep-ocean temperature). Records vary in sedimentation rate,
+    sample spacing, and temporal overlap. Alignment must penalize extreme sedimentation
+    rates. The stack must be coherent with orbital forcing (obliquity and precession)
+    at known frequencies.
+  objective: Maximize signal-to-noise ratio of the composite stack while producing
+    an age model whose linear sedimentation rates are stable (minimum variance) across
+    all 57 sites and whose spectral coherence with orbital targets is statistically
+    significant.
+  regime: Multi-site averaging regime (N=57) over a 5.3-Myr window spanning the Pliocene-Pleistocene
+    transition, where individual record noise is ~0.43% δ¹⁸O but the stack achieves
+    ~0.09% error through variance reduction proportional to sqrt(N).
+  invariants: The global mean benthic δ¹⁸O signal is assumed spatially uniform (supported
+    by ~1 kyr deep-ocean mixing time). Orbital forcing frequencies (obliquity ~41
+    kyr, precession ~21-23 kyr) are known a priori. The mean δ¹⁸O baseline shifts
+    systematically from Pliocene to Pleistocene values as ice-sheet dynamics change.
 failed_attempts:
 - approach: SPECMAP stack using planktonic δ¹⁸O records
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Planktonic foraminiferal δ¹⁸O records are strongly influenced by local and regional surface-ocean
-    variability (temperature, salinity), which confounds the global ice-volume signal that benthic records
-    capture more faithfully, reducing stack fidelity.
+  why_it_failed: Planktonic foraminiferal δ¹⁸O records are strongly influenced by
+    local and regional surface-ocean variability (temperature, salinity), which confounds
+    the global ice-volume signal that benthic records capture more faithfully, reducing
+    stack fidelity.
   span: s:007
 - approach: Karner et al. (2002) 860-kyr benthic stack from 13 records
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Their alignment technique was inadequate for cores with highly variable sedimentation
-    rates, forcing them to produce a second tropical-only stack of just six records with consistently
-    reduced amplitude, indicating the method could not handle the full heterogeneity of the record set.
+  why_it_failed: Their alignment technique was inadequate for cores with highly variable
+    sedimentation rates, forcing them to produce a second tropical-only stack of just
+    six records with consistently reduced amplitude, indicating the method could not
+    handle the full heterogeneity of the record set.
   span: s:008
-- approach: Huybers and Wunsch (2004) stack of 5 planktonic and 5 benthic records with constant sedimentation
-    rates between isotopic events
+- approach: Huybers and Wunsch (2004) stack of 5 planktonic and 5 benthic records
+    with constant sedimentation rates between isotopic events
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Assuming constant average sedimentation rates between 17 isotopic events introduced jitter
-    and reduced spectral power at higher frequencies, and the small number of contributing records (10
-    total) provided insufficient variance reduction to resolve subtle stages across the full record.
+  why_it_failed: Assuming constant average sedimentation rates between 17 isotopic
+    events introduced jitter and reduced spectral power at higher frequencies, and
+    the small number of contributing records (10 total) provided insufficient variance
+    reduction to resolve subtle stages across the full record.
   span: s:008
 operator_interface:
   requires:
-  - N ≥ 3 noisy observations of a common underlying signal, each sampled above a minimum resolution threshold
-  - A shared target signal (or initial transitional stack) to which each observation can be aligned via
-    a correlation-maximizing procedure with a penalty on extreme deformation rates
-  - Observations must share a common global signal with negligible phase differences relative to the noise
-    floor
+  - N ≥ 3 noisy observations of a common underlying signal, each sampled above a minimum
+    resolution threshold
+  - A shared target signal (or initial transitional stack) to which each observation
+    can be aligned via a correlation-maximizing procedure with a penalty on extreme
+    deformation rates
+  - Observations must share a common global signal with negligible phase differences
+    relative to the noise floor
   produces:
-  - A composite stack whose noise variance is reduced by approximately 1/N relative to any single observation,
-    with alignment error below the noise level of the alignment target
-  - A robust age model constrained by both external periodic forcing and internal variance minimization
-    across all contributing observations
+  - A composite stack whose noise variance is reduced by approximately 1/N relative
+    to any single observation, with alignment error below the noise level of the alignment
+    target
+  - A robust age model constrained by both external periodic forcing and internal
+    variance minimization across all contributing observations
   conflicts_with:
-  - When contributing observations have large systematic phase offsets (regional or site-specific) that
-    violate the common-signal assumption
-  - When observations contain undetected structural discontinuities (gaps, duplications, hiatuses) that
-    corrupt the correlation alignment
+  - When contributing observations have large systematic phase offsets (regional or
+    site-specific) that violate the common-signal assumption
+  - When observations contain undetected structural discontinuities (gaps, duplications,
+    hiatuses) that corrupt the correlation alignment
 operator_card:
   operator_class: fixed_point_or_contraction
-  abstract_form: 'An iterative alignment-and-averaging operator converges a set of noisy observations
-    to a common reference by repeatedly re-aligning each observation to a progressively higher-quality
-    composite target, exploiting the contraction that a higher-SNR target provides for alignment accuracy.
+  abstract_form: 'An iterative alignment-and-averaging operator converges a set of
+    noisy observations to a common reference by repeatedly re-aligning each observation
+    to a progressively higher-quality composite target, exploiting the contraction
+    that a higher-SNR target provides for alignment accuracy.
 
     '
-  before_state: 'N noisy, individually misaligned observations of a shared underlying signal, each with
-    independent additive noise, variable resolution, and unknown temporal offsets relative to the others.
+  before_state: 'N noisy, individually misaligned observations of a shared underlying
+    signal, each with independent additive noise, variable resolution, and unknown
+    temporal offsets relative to the others.
 
     '
-  obstacle: 'Aligning a small number of noisy observations to any single one produces a composite whose
-    signal-to-noise ratio is too low to resolve fine structure or to provide tight alignment constraints,
-    creating a bootstrap problem where the target is noisier than the signal it should help recover.
+  obstacle: 'Aligning a small number of noisy observations to any single one produces
+    a composite whose signal-to-noise ratio is too low to resolve fine structure or
+    to provide tight alignment constraints, creating a bootstrap problem where the
+    target is noisier than the signal it should help recover.
 
     '
-  transformation: '(1) Align each observation to an initial target by maximizing cross-correlation subject
-    to a penalty on extreme deformation rates. (2) Average all aligned observations to form a transitional
-    composite with noise variance reduced by ~1/N. (3) Re-align every observation to this transitional
-    composite (which has higher SNR than any single input), then re-average to produce the final composite.
-    This two-pass procedure is a contraction: the improved target reduces alignment error, which further
-    reduces composite error.
+  transformation: '(1) Align each observation to an initial target by maximizing cross-correlation
+    subject to a penalty on extreme deformation rates. (2) Average all aligned observations
+    to form a transitional composite with noise variance reduced by ~1/N. (3) Re-align
+    every observation to this transitional composite (which has higher SNR than any
+    single input), then re-average to produce the final composite. This two-pass procedure
+    is a contraction: the improved target reduces alignment error, which further reduces
+    composite error.
 
     '
-  invariant_exploited: 'The shared global signal is invariant across observations while noise is independent
-    and zero-mean, so averaging reduces noise variance by ~1/N while preserving the common signal; the
-    improved composite then serves as a tighter alignment target, creating a monotone improvement loop
-    (contraction toward the true signal).
+  invariant_exploited: 'The shared global signal is invariant across observations
+    while noise is independent and zero-mean, so averaging reduces noise variance
+    by ~1/N while preserving the common signal; the improved composite then serves
+    as a tighter alignment target, creating a monotone improvement loop (contraction
+    toward the true signal).
 
     '
-  cost_paid: 'Two full alignment passes over all N observations (2× computational cost); exclusion of
-    observations below a minimum resolution threshold; assumption of negligible inter-site phase differences;
-    residual alignment sensitivity to noise requiring manual inspection for structural anomalies.
+  cost_paid: 'Two full alignment passes over all N observations (2× computational
+    cost); exclusion of observations below a minimum resolution threshold; assumption
+    of negligible inter-site phase differences; residual alignment sensitivity to
+    noise requiring manual inspection for structural anomalies.
 
     '
   preconditions:
-  - At least three observations sharing a common underlying signal with negligible relative phase offsets
-  - Each observation sampled at a resolution finer than the characteristic timescale of the signal's dominant
-    features
+  - At least three observations sharing a common underlying signal with negligible
+    relative phase offsets
+  - Each observation sampled at a resolution finer than the characteristic timescale
+    of the signal's dominant features
   - Independent, zero-mean noise across observations (no shared systematic bias)
-  - A computable correlation metric and a penalty function for deformation rates to regularize alignment
+  - A computable correlation metric and a penalty function for deformation rates to
+    regularize alignment
   failure_modes:
-  - Large systematic phase offsets between observations (e.g., regional delays) violate the common-signal
-    assumption and degrade alignment
-  - Undetected structural discontinuities (gaps, hiatuses, duplicated intervals) in individual observations
-    corrupt the correlation alignment and propagate into the composite
-  - If N is too small or noise is too large, the transitional composite's SNR remains insufficient to
-    improve alignment in the second pass, and the contraction fails to converge
-  - External tuning to a periodic forcing can imprint the forcing's phase relationships onto the age model,
-    making derived phase relationships partly model-dependent rather than data-driven
+  - Large systematic phase offsets between observations (e.g., regional delays) violate
+    the common-signal assumption and degrade alignment
+  - Undetected structural discontinuities (gaps, hiatuses, duplicated intervals) in
+    individual observations corrupt the correlation alignment and propagate into the
+    composite
+  - If N is too small or noise is too large, the transitional composite's SNR remains
+    insufficient to improve alignment in the second pass, and the contraction fails
+    to converge
+  - External tuning to a periodic forcing can imprint the forcing's phase relationships
+    onto the age model, making derived phase relationships partly model-dependent
+    rather than data-driven
 sources:
 - id: W1631559605
   title: A Pliocene‐Pleistocene stack of 57 globally distributed benthic δ 18 O records
@@ -186,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

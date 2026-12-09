@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-5342654
 kind: solved_problem
-title: Wearable/disposable sweat-based glucose monitoring device with multistage transdermal drug delivery
-  module
+title: Wearable/disposable sweat-based glucose monitoring device with multistage transdermal
+  drug delivery module
 year: 2017
 streams:
 - chemistry
@@ -13,141 +13,160 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 6efa441b0ae9656765dc08811c3dea26cedd2c63472caf543905479f3f25a6d3
-one_sentence_insight: A wearable sweat patch that measures glucose can simultaneously trigger staged transdermal
-  drug delivery through thermoresponsive microneedles, closing the loop from sensing to therapy without
-  any blood draw.
-the_trick: Miniaturize the glucose sensor's working electrode so that only ~1 μl of sweat suffices for
-  reliable measurement, then embed two phase-change nanocapsules with distinct melting temperatures (38
-  °C and 43 °C) inside hyaluronic acid microneedles so that a three-channel thermal actuator can release
-  drug in discrete, dose-controlled stages.
-counterfactual: Without the miniaturized electrode geometry and the Nafion interference-screening layer,
-  sweat volume requirements would remain ~20× larger, enzyme delamination under skin deformation would
-  corrupt readings, and interfering molecules like acetaminophen or acetylsalicylic acid in sweat would
-  produce false glucose signals.
+one_sentence_insight: A wearable sweat patch that measures glucose can simultaneously
+  trigger staged transdermal drug delivery through thermoresponsive microneedles,
+  closing the loop from sensing to therapy without any blood draw.
+the_trick: Miniaturize the glucose sensor's working electrode so that only ~1 μl of
+  sweat suffices for reliable measurement, then embed two phase-change nanocapsules
+  with distinct melting temperatures (38 °C and 43 °C) inside hyaluronic acid microneedles
+  so that a three-channel thermal actuator can release drug in discrete, dose-controlled
+  stages.
+counterfactual: Without the miniaturized electrode geometry and the Nafion interference-screening
+  layer, sweat volume requirements would remain ~20× larger, enzyme delamination under
+  skin deformation would corrupt readings, and interfering molecules like acetaminophen
+  or acetylsalicylic acid in sweat would produce false glucose signals.
 enabling_conditions:
-- Porous gold electrode electrodeposited to maximize electrochemically active surface area, enabling ~1
-  μl sweat volume requirement
-- Nafion top layer that screens out negatively charged interferents (acetaminophen, acetylsalicylic acid)
-- GOx immobilized via chitosan/graphene and cross-linked by glutaraldehyde to resist delamination
+- Porous gold electrode electrodeposited to maximize electrochemically active surface
+  area, enabling ~1 μl sweat volume requirement
+- Nafion top layer that screens out negatively charged interferents (acetaminophen,
+  acetylsalicylic acid)
+- GOx immobilized via chitosan/graphene and cross-linked by glutaraldehyde to resist
+  delamination
 - Triple glucose and quadruple pH sensing points for multipoint averaging
-- Simultaneous pH and temperature sensors to correct enzyme-based glucose signal in real time
-- Two phase-change nanocapsules with distinct melting temperatures (38 °C palm oil, 43 °C tridecanoic
-  acid) enabling staged release
+- Simultaneous pH and temperature sensors to correct enzyme-based glucose signal in
+  real time
+- Two phase-change nanocapsules with distinct melting temperatures (38 °C palm oil,
+  43 °C tridecanoic acid) enabling staged release
 problem_structure:
-  objects: A wearable multi-sensor patch (humidity, glucose, pH, temperature) on a stretchable substrate,
-    coupled to a microneedle drug-delivery module containing phase-change nanocapsules loaded with antidiabetic
-    drugs (metformin or chlorpropamide) in a hyaluronic acid hydrogel matrix.
-  unknown: The true glucose concentration in sweat (and by calibrated correlation, in blood), and the
-    appropriate drug dose and release stage to achieve normoglycemic target.
-  constraints: Sweat glucose concentrations are much lower than blood glucose (10 μM–1 mM range). Enzyme
-    activity drifts with pH (4–5) and temperature. Interfering electroactive molecules (acetaminophen,
-    acetylsalicylic acid) are present in sweat. Sweat volume is variable and environment-dependent. Drug
-    release must be triggered only on demand via thermal actuation.
-  objective: Accurately measure glucose from microliter sweat volumes under varying pH and temperature,
-    then map the reading to a staged, dose-controlled transdermal drug release that brings blood glucose
-    to normoglycemic levels.
-  regime: Microliter-scale sweat sampling on human skin under physiological conditions (skin temperature
-    ~32–38 °C, sweat pH 4–6), with glucose concentrations spanning hypoglycemic to hyperglycemic sweat
-    levels (10 μM–1 mM).
-  invariants: The relative sensitivity curve S/S₀ of the GOx enzyme as a function of pH is stable over
-    short measurement windows. The phase-change temperatures of PCN1 (38 °C) and PCN2 (43 °C) are fixed
-    material properties. The Nafion layer's charge-selective exclusion of anionic interferents is constant.
-    The multipoint averaging reduces random noise but does not alter systematic pH bias.
+  objects: A wearable multi-sensor patch (humidity, glucose, pH, temperature) on a
+    stretchable substrate, coupled to a microneedle drug-delivery module containing
+    phase-change nanocapsules loaded with antidiabetic drugs (metformin or chlorpropamide)
+    in a hyaluronic acid hydrogel matrix.
+  unknown: The true glucose concentration in sweat (and by calibrated correlation,
+    in blood), and the appropriate drug dose and release stage to achieve normoglycemic
+    target.
+  constraints: Sweat glucose concentrations are much lower than blood glucose (10
+    μM–1 mM range). Enzyme activity drifts with pH (4–5) and temperature. Interfering
+    electroactive molecules (acetaminophen, acetylsalicylic acid) are present in sweat.
+    Sweat volume is variable and environment-dependent. Drug release must be triggered
+    only on demand via thermal actuation.
+  objective: Accurately measure glucose from microliter sweat volumes under varying
+    pH and temperature, then map the reading to a staged, dose-controlled transdermal
+    drug release that brings blood glucose to normoglycemic levels.
+  regime: Microliter-scale sweat sampling on human skin under physiological conditions
+    (skin temperature ~32–38 °C, sweat pH 4–6), with glucose concentrations spanning
+    hypoglycemic to hyperglycemic sweat levels (10 μM–1 mM).
+  invariants: The relative sensitivity curve S/S₀ of the GOx enzyme as a function
+    of pH is stable over short measurement windows. The phase-change temperatures
+    of PCN1 (38 °C) and PCN2 (43 °C) are fixed material properties. The Nafion layer's
+    charge-selective exclusion of anionic interferents is constant. The multipoint
+    averaging reduces random noise but does not alter systematic pH bias.
 failed_attempts:
 - approach: Large-volume sweat collection with conventional electrode geometries
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior sensors required sweat quantities far larger than what could be reliably collected
-    under natural conditions, making measurement tedious and dependent on environmental factors like exercise
-    intensity and ambient temperature.
+  why_it_failed: Prior sensors required sweat quantities far larger than what could
+    be reliably collected under natural conditions, making measurement tedious and
+    dependent on environmental factors like exercise intensity and ambient temperature.
   span: s:004
 - approach: Bare GOx enzyme immobilized on electrode without protective layers
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Lactic acid secretion lowered sweat pH to 4–5, ambient temperature fluctuated, and mechanical
-    friction or skin deformation delaminated the enzyme from the electrode surface, all of which corrupted
-    readings through condition-dependent systematic bias that single-parameter sensing could not correct.
+  why_it_failed: Lactic acid secretion lowered sweat pH to 4–5, ambient temperature
+    fluctuated, and mechanical friction or skin deformation delaminated the enzyme
+    from the electrode surface, all of which corrupted readings through condition-dependent
+    systematic bias that single-parameter sensing could not correct.
   span: s:002
 - approach: Wearable biosensors without integrated therapy module
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior wearable biosensors could detect metabolites and electrolytes in sweat but none
-    integrated a closed-loop therapy module that responded to measured glucose levels with precise, staged
-    drug delivery, leaving the sensing-to-treatment gap unbridgeable.
+  why_it_failed: Prior wearable biosensors could detect metabolites and electrolytes
+    in sweat but none integrated a closed-loop therapy module that responded to measured
+    glucose levels with precise, staged drug delivery, leaving the sensing-to-treatment
+    gap unbridgeable.
   span: s:004
 operator_interface:
   requires:
-  - A noisy primary sensor signal whose sensitivity drifts as a known function of at least one co-measured
-    nuisance variable
-  - A secondary sensor channel providing real-time nuisance-variable readout with sufficient temporal
-    co-alignment
-  - A downstream actuator or decision layer that can consume corrected scalar outputs for threshold-based
-    triggering
+  - A noisy primary sensor signal whose sensitivity drifts as a known function of
+    at least one co-measured nuisance variable
+  - A secondary sensor channel providing real-time nuisance-variable readout with
+    sufficient temporal co-alignment
+  - A downstream actuator or decision layer that can consume corrected scalar outputs
+    for threshold-based triggering
   produces:
-  - A nuisance-corrected scalar estimate of the target analyte concentration, valid across the measured
-    nuisance-variable range
+  - A nuisance-corrected scalar estimate of the target analyte concentration, valid
+    across the measured nuisance-variable range
   - A threshold-crossing signal suitable for triggering discrete-stage actuation
   conflicts_with:
-  - When the nuisance-variable sensitivity curve itself drifts over time (e.g., enzyme degradation), the
-    correction factor becomes stale and introduces new systematic error
-  - When the target analyte concentration falls outside the sensor's dynamic range (10 μM–1 mM), the correction
-    is undefined
+  - When the nuisance-variable sensitivity curve itself drifts over time (e.g., enzyme
+    degradation), the correction factor becomes stale and introduces new systematic
+    error
+  - When the target analyte concentration falls outside the sensor's dynamic range
+    (10 μM–1 mM), the correction is undefined
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'A primary measurement whose gain varies with a known nuisance parameter is corrected
-    by dividing the raw signal by a calibrated relative-sensitivity curve obtained from a co-located secondary
-    sensor, yielding a nuisance-invariant estimate; the corrected scalar then drives a multi-threshold
-    actuator that releases discrete doses at staged trigger levels.
+  abstract_form: 'A primary measurement whose gain varies with a known nuisance parameter
+    is corrected by dividing the raw signal by a calibrated relative-sensitivity curve
+    obtained from a co-located secondary sensor, yielding a nuisance-invariant estimate;
+    the corrected scalar then drives a multi-threshold actuator that releases discrete
+    doses at staged trigger levels.
 
     '
-  before_state: 'A single-channel sensor produces a raw signal G_meas that conflates the true target concentration
-    with a multiplicative, condition-dependent gain factor S/S₀ driven by a nuisance variable (pH, temperature,
-    or similar). No therapy actuation exists; the system is open-loop.
+  before_state: 'A single-channel sensor produces a raw signal G_meas that conflates
+    the true target concentration with a multiplicative, condition-dependent gain
+    factor S/S₀ driven by a nuisance variable (pH, temperature, or similar). No therapy
+    actuation exists; the system is open-loop.
 
     '
-  obstacle: 'The sensor gain is not constant but varies systematically with a co-varying nuisance parameter,
-    so the raw signal cannot be inverted to recover the true concentration without bias. Additionally,
-    no mechanism exists to convert a corrected scalar reading into a staged therapeutic response.
+  obstacle: 'The sensor gain is not constant but varies systematically with a co-varying
+    nuisance parameter, so the raw signal cannot be inverted to recover the true concentration
+    without bias. Additionally, no mechanism exists to convert a corrected scalar
+    reading into a staged therapeutic response.
 
     '
-  transformation: '(1) Measure the nuisance variable in real time via a dedicated secondary sensor co-located
-    on the same substrate. (2) Divide the raw primary signal by the pre-calibrated relative-sensitivity
-    function S/S₀(pH) to obtain G_corrected = G_meas / (S/S₀). (3) Average multiple redundant sensor instances
-    to reduce variance. (4) Feed the corrected scalar into a multi-threshold comparator that triggers
-    discrete actuation stages at distinct set-points.
+  transformation: '(1) Measure the nuisance variable in real time via a dedicated
+    secondary sensor co-located on the same substrate. (2) Divide the raw primary
+    signal by the pre-calibrated relative-sensitivity function S/S₀(pH) to obtain
+    G_corrected = G_meas / (S/S₀). (3) Average multiple redundant sensor instances
+    to reduce variance. (4) Feed the corrected scalar into a multi-threshold comparator
+    that triggers discrete actuation stages at distinct set-points.
 
     '
-  invariant_exploited: 'The multiplicative separability of the nuisance gain from the true signal: G_meas
-    = G_true × (S/S₀), so division by the known gain curve exactly recovers G_true regardless of nuisance
-    level, provided the gain curve is stable.
+  invariant_exploited: 'The multiplicative separability of the nuisance gain from
+    the true signal: G_meas = G_true × (S/S₀), so division by the known gain curve
+    exactly recovers G_true regardless of nuisance level, provided the gain curve
+    is stable.
 
     '
-  cost_paid: 'Requires two additional sensor channels (pH and temperature) and their associated calibration
-    curves; multi-point averaging increases hardware count (triple glucose + quadruple pH sensors); per-subject
-    calibration of the blood-to-sweat glucose correlation factor is mandatory before clinical translation;
-    the correction is only as good as the stability of the sensitivity curve over the device lifetime.
+  cost_paid: 'Requires two additional sensor channels (pH and temperature) and their
+    associated calibration curves; multi-point averaging increases hardware count
+    (triple glucose + quadruple pH sensors); per-subject calibration of the blood-to-sweat
+    glucose correlation factor is mandatory before clinical translation; the correction
+    is only as good as the stability of the sensitivity curve over the device lifetime.
 
     '
   preconditions:
-  - The nuisance variable's effect on sensor gain is multiplicative and characterized by a stable, pre-measured
-    sensitivity curve S/S₀
-  - A secondary sensor for the nuisance variable is available, co-located, and temporally aligned with
-    the primary sensor
+  - The nuisance variable's effect on sensor gain is multiplicative and characterized
+    by a stable, pre-measured sensitivity curve S/S₀
+  - A secondary sensor for the nuisance variable is available, co-located, and temporally
+    aligned with the primary sensor
   - The target analyte concentration lies within the sensor's dynamic range
-  - A downstream actuator or control layer exists that can accept threshold-triggered commands
+  - A downstream actuator or control layer exists that can accept threshold-triggered
+    commands
   failure_modes:
-  - If the enzyme or sensing element degrades over time, the sensitivity curve S/S₀ drifts, and the correction
-    factor becomes invalid, reintroducing systematic bias
-  - If the nuisance variable varies faster than the secondary sensor's temporal resolution, the correction
-    is misaligned and residual error remains
-  - If the analyte concentration exceeds the sensor's linear range, the multiplicative model G_meas =
-    G_true × (S/S₀) no longer holds and division produces an incorrect estimate
-  - If multiple nuisance variables interact non-multiplicatively, single-variable division is insufficient
-    and a multivariate correction is needed
+  - If the enzyme or sensing element degrades over time, the sensitivity curve S/S₀
+    drifts, and the correction factor becomes invalid, reintroducing systematic bias
+  - If the nuisance variable varies faster than the secondary sensor's temporal resolution,
+    the correction is misaligned and residual error remains
+  - If the analyte concentration exceeds the sensor's linear range, the multiplicative
+    model G_meas = G_true × (S/S₀) no longer holds and division produces an incorrect
+    estimate
+  - If multiple nuisance variables interact non-multiplicatively, single-variable
+    division is insufficient and a multivariate correction is needed
 sources:
 - id: PMC-5342654
-  title: Wearable/disposable sweat-based glucose monitoring device with multistage transdermal drug delivery
-    module
+  title: Wearable/disposable sweat-based glucose monitoring device with multistage
+    transdermal drug delivery module
   url: https://doi.org/10.1126/sciadv.1601314
 solves:
 - P-wearable-disposable-sweat-based-glucose-monitoring-devic
@@ -194,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

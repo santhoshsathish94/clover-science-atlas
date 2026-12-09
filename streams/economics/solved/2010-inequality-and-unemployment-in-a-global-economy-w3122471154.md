@@ -12,132 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a2d559a361ee60752ecaff2d65f3b60f22b331eb4759b750979b6789cb074a09
-one_sentence_insight: Opening trade raises wage inequality and unemployment, but expected welfare gains
-  are still guaranteed for risk-neutral workers because the entire wage distribution collapses to a single
-  sufficient statistic μ.
-the_trick: The authors embed Melitz-style firm productivity heterogeneity inside a Diamond-Mortensen-Pissarides
-  search-and-matching framework with costly worker screening, so that more productive firms screen more
-  intensively, hire higher-ability workforces, and pay higher wages—linking product-market selection directly
-  to labor-market wage dispersion. The key analytical payoff is that the closed-economy wage distribution
-  is Pareto with shape parameter μ, which becomes a sufficient statistic for all scale-invariant inequality
-  measures (CV, Gini, Theil) without depending on search costs or expected income.
-counterfactual: Without the screening-and-matching layer, there is no mechanism to generate equilibrium
-  unemployment alongside continuous wage dispersion, and without costly screening there is no way to explain
-  why firms with identical observed worker characteristics pay different wages. Removing the Pareto structure
-  destroys the sufficient-statistic property, making inequality measures individually dependent on every
-  structural parameter rather than collapsing to one number.
+one_sentence_insight: Opening trade raises wage inequality and unemployment, but expected
+  welfare gains are still guaranteed for risk-neutral workers because the entire wage
+  distribution collapses to a single sufficient statistic μ.
+the_trick: The authors embed Melitz-style firm productivity heterogeneity inside a
+  Diamond-Mortensen-Pissarides search-and-matching framework with costly worker screening,
+  so that more productive firms screen more intensively, hire higher-ability workforces,
+  and pay higher wages—linking product-market selection directly to labor-market wage
+  dispersion. The key analytical payoff is that the closed-economy wage distribution
+  is Pareto with shape parameter μ, which becomes a sufficient statistic for all scale-invariant
+  inequality measures (CV, Gini, Theil) without depending on search costs or expected
+  income.
+counterfactual: Without the screening-and-matching layer, there is no mechanism to
+  generate equilibrium unemployment alongside continuous wage dispersion, and without
+  costly screening there is no way to explain why firms with identical observed worker
+  characteristics pay different wages. Removing the Pareto structure destroys the
+  sufficient-statistic property, making inequality measures individually dependent
+  on every structural parameter rather than collapsing to one number.
 enabling_conditions:
 - Firm productivity drawn from a Pareto distribution with tail index z > 1
-- Match-specific worker ability drawn from a Pareto distribution with tail index k > 1
-- Costly screening with cost function c·a_c^δ where δ > k ensures firms have incentives to screen
+- Match-specific worker ability drawn from a Pareto distribution with tail index k
+  > 1
+- Costly screening with cost function c·a_c^δ where δ > k ensures firms have incentives
+  to screen
 - Nash bargaining between firms and workers with outside option of zero (unemployment)
 - Production function requiring 0 < γk < 1 so that screening investment pays off
-- Two productivity cutoffs (domestic θ_d and export θ_x) governing firm selection under trade
+- Two productivity cutoffs (domestic θ_d and export θ_x) governing firm selection
+  under trade
 problem_structure:
-  objects: Heterogeneous firms with Pareto-drawn productivity θ, workers with match-specific Pareto ability
-    a, firm-level screening cutoffs a_c, and a search-and-matching technology linking the two sides.
-  unknown: The shape parameter μ of the equilibrium wage distribution and its comparative statics with
-    respect to trade openness, ability dispersion, and productivity dispersion.
-  constraints: δ > k (screening curvature must exceed ability dispersion for screening to pay); 0 < γk
-    < 1 (production complementarity); z > 1 (finite mean firm productivity); Pareto tails on both productivity
-    and ability distributions.
-  objective: Characterize the closed-economy wage distribution as Pareto with sufficient statistic μ,
-    then determine how trade liberalization shifts the wage distribution and unemployment rate.
-  regime: General-equilibrium steady state with continuous productivity and ability distributions, search
-    frictions generating endogenous unemployment, and two-sided heterogeneity across firms and workers
-    within sectors.
-  invariants: The wage distribution's shape parameter μ is invariant to search costs b and expected worker
-    income ω; μ depends only on dispersion parameters k, z, γ, δ, and β, making all scale-invariant inequality
-    measures simultaneously determined by μ alone.
+  objects: Heterogeneous firms with Pareto-drawn productivity θ, workers with match-specific
+    Pareto ability a, firm-level screening cutoffs a_c, and a search-and-matching
+    technology linking the two sides.
+  unknown: The shape parameter μ of the equilibrium wage distribution and its comparative
+    statics with respect to trade openness, ability dispersion, and productivity dispersion.
+  constraints: δ > k (screening curvature must exceed ability dispersion for screening
+    to pay); 0 < γk < 1 (production complementarity); z > 1 (finite mean firm productivity);
+    Pareto tails on both productivity and ability distributions.
+  objective: Characterize the closed-economy wage distribution as Pareto with sufficient
+    statistic μ, then determine how trade liberalization shifts the wage distribution
+    and unemployment rate.
+  regime: General-equilibrium steady state with continuous productivity and ability
+    distributions, search frictions generating endogenous unemployment, and two-sided
+    heterogeneity across firms and workers within sectors.
+  invariants: The wage distribution's shape parameter μ is invariant to search costs
+    b and expected worker income ω; μ depends only on dispersion parameters k, z,
+    γ, δ, and β, making all scale-invariant inequality measures simultaneously determined
+    by μ alone.
 failed_attempts:
-- approach: Heterogeneous-firm trade models focused solely on product-market heterogeneity (productivity
-    and firm size) without labor-market heterogeneity
+- approach: Heterogeneous-firm trade models focused solely on product-market heterogeneity
+    (productivity and firm size) without labor-market heterogeneity
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Existing trade models with heterogeneous firms concentrated almost entirely on product-market
-    heterogeneity—productivity and firm size—while largely ignoring labor-market heterogeneity such as
-    workforce composition and wages, leaving firm-level wage premia and workforce composition differences
-    unexplained.
+  why_it_failed: Existing trade models with heterogeneous firms concentrated almost
+    entirely on product-market heterogeneity—productivity and firm size—while largely
+    ignoring labor-market heterogeneity such as workforce composition and wages, leaving
+    firm-level wage premia and workforce composition differences unexplained.
   span: s:005
-- approach: Davidson et al. (2008) two-type matching model with one-to-one firm-worker matching
+- approach: Davidson et al. (2008) two-type matching model with one-to-one firm-worker
+    matching
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Assuming one-to-one matching between firms and workers with only two types of firms and
-    workers precluded endogenous employment determination, continuous productivity and ability distributions,
-    and the resulting non-monotonic relationship between wage inequality and trade openness.
+  why_it_failed: Assuming one-to-one matching between firms and workers with only
+    two types of firms and workers precluded endogenous employment determination,
+    continuous productivity and ability distributions, and the resulting non-monotonic
+    relationship between wage inequality and trade openness.
   span: s:008
 - approach: Models without search frictions or screening mechanisms
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without search frictions there was no mechanism to generate equilibrium unemployment
-    alongside wage dispersion, and without screening there was no way to explain why firms with identical
-    observed worker characteristics would pay different wages, making the three key empirical regularities
-    jointly unidentifiable.
+  why_it_failed: Without search frictions there was no mechanism to generate equilibrium
+    unemployment alongside wage dispersion, and without screening there was no way
+    to explain why firms with identical observed worker characteristics would pay
+    different wages, making the three key empirical regularities jointly unidentifiable.
   span: s:007
 operator_interface:
   requires:
-  - Heterogeneous agent types drawn from a Pareto (or generalized Pareto) distribution with known tail
-    index > 1
-  - A bilateral bargaining protocol with known outside option (e.g., zero for unemployed agents)
+  - Heterogeneous agent types drawn from a Pareto (or generalized Pareto) distribution
+    with known tail index > 1
+  - A bilateral bargaining protocol with known outside option (e.g., zero for unemployed
+    agents)
   - A costly screening or selection technology with convex cost in the selection cutoff
   - A productivity-to-revenue mapping that is monotone in the heterogeneous type parameter
   produces:
-  - A closed-form Pareto wage (or outcome) distribution whose single shape parameter μ is a sufficient
-    statistic for all scale-invariant inequality measures (CV, Gini, Theil)
-  - A monotone mapping from agent productivity to agent outcome (wage), yielding an employer-size premium
-  - A discrete outcome jump at the selection cutoff separating two regimes (e.g., domestic vs. exporting)
+  - A closed-form Pareto wage (or outcome) distribution whose single shape parameter
+    μ is a sufficient statistic for all scale-invariant inequality measures (CV, Gini,
+    Theil)
+  - A monotone mapping from agent productivity to agent outcome (wage), yielding an
+    employer-size premium
+  - A discrete outcome jump at the selection cutoff separating two regimes (e.g.,
+    domestic vs. exporting)
   conflicts_with:
-  - When ability dispersion k approaches or exceeds screening-cost curvature δ, the screening incentive
-    collapses and the workforce-composition channel vanishes
-  - When the bargaining exponent βγ → 0, the surplus split degenerates and wages become insensitive to
-    productivity, destroying the sufficient-statistic property
+  - When ability dispersion k approaches or exceeds screening-cost curvature δ, the
+    screening incentive collapses and the workforce-composition channel vanishes
+  - When the bargaining exponent βγ → 0, the surplus split degenerates and wages become
+    insensitive to productivity, destroying the sufficient-statistic property
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Embed heterogeneous-type agents into a frictional matching framework with costly selection,
-    then reduce the entire equilibrium outcome distribution to a single Pareto shape parameter that serves
-    as a sufficient statistic for all scale-invariant inequality measures.
+  abstract_form: 'Embed heterogeneous-type agents into a frictional matching framework
+    with costly selection, then reduce the entire equilibrium outcome distribution
+    to a single Pareto shape parameter that serves as a sufficient statistic for all
+    scale-invariant inequality measures.
 
     '
-  before_state: 'A population of heterogeneous agents whose types are drawn from a Pareto distribution,
-    interacting with a population of heterogeneous producers whose productivity is also Pareto-distributed.
-    Agents are matched through a frictional process with costly screening. No closed-form characterization
-    of the resulting outcome (wage) distribution exists; inequality must be computed numerically from
+  before_state: 'A population of heterogeneous agents whose types are drawn from a
+    Pareto distribution, interacting with a population of heterogeneous producers
+    whose productivity is also Pareto-distributed. Agents are matched through a frictional
+    process with costly screening. No closed-form characterization of the resulting
+    outcome (wage) distribution exists; inequality must be computed numerically from
     the full joint distribution of types, productivities, and matching outcomes.
 
     '
-  obstacle: 'The joint distribution of agent types, producer types, screening cutoffs, and bargaining
-    outcomes is high-dimensional and non-separable. Without search frictions, equilibrium employment is
-    indeterminate; without costly screening, workforce composition cannot vary across producers; without
-    a bargaining protocol, the surplus split is undefined. Prior frameworks could not simultaneously deliver
-    producer-level outcome premia, equilibrium unemployment, and composition differences from a single
-    tractable structure.
+  obstacle: 'The joint distribution of agent types, producer types, screening cutoffs,
+    and bargaining outcomes is high-dimensional and non-separable. Without search
+    frictions, equilibrium employment is indeterminate; without costly screening,
+    workforce composition cannot vary across producers; without a bargaining protocol,
+    the surplus split is undefined. Prior frameworks could not simultaneously deliver
+    producer-level outcome premia, equilibrium unemployment, and composition differences
+    from a single tractable structure.
 
     '
-  transformation: '(1) Draw producer productivity θ from Pareto(z) and agent ability a from Pareto(k).
-    (2) Each producer pays a convex screening cost c·a_c^δ to set a selection cutoff a_c, hiring only
-    agents above it. (3) Nash bargaining with outside option zero splits revenue r = Υ(θ)·ā^β·h^{βγ} between
-    producer and agents. (4) The equilibrium wage distribution across agents is shown to be Pareto with
-    a single shape parameter μ determined by (k, z, γ, δ, β). (5) All scale-invariant inequality measures
-    (CV = μ/√(1−μ²), Gini = μ/(2+μ), Theil = μ − ln(1+μ)) are expressed as closed-form functions of μ
-    alone.
+  transformation: '(1) Draw producer productivity θ from Pareto(z) and agent ability
+    a from Pareto(k). (2) Each producer pays a convex screening cost c·a_c^δ to set
+    a selection cutoff a_c, hiring only agents above it. (3) Nash bargaining with
+    outside option zero splits revenue r = Υ(θ)·ā^β·h^{βγ} between producer and agents.
+    (4) The equilibrium wage distribution across agents is shown to be Pareto with
+    a single shape parameter μ determined by (k, z, γ, δ, β). (5) All scale-invariant
+    inequality measures (CV = μ/√(1−μ²), Gini = μ/(2+μ), Theil = μ − ln(1+μ)) are
+    expressed as closed-form functions of μ alone.
 
     '
-  invariant_exploited: 'The Pareto distribution is closed under power transformations and truncation:
-    if θ ~ Pareto(z) and a ~ Pareto(k), then any monotone power of θ or a is again Pareto. The Nash-bargaining
-    wage is a power function of the screening cutoff, which is itself a power function of θ. Composing
-    these power maps preserves the Pareto family, collapsing the full equilibrium distribution to a one-parameter
-    family. The shape parameter μ is invariant to search costs and expected income, which shift only the
-    scale (mean) but not the tail index (dispersion).
+  invariant_exploited: 'The Pareto distribution is closed under power transformations
+    and truncation: if θ ~ Pareto(z) and a ~ Pareto(k), then any monotone power of
+    θ or a is again Pareto. The Nash-bargaining wage is a power function of the screening
+    cutoff, which is itself a power function of θ. Composing these power maps preserves
+    the Pareto family, collapsing the full equilibrium distribution to a one-parameter
+    family. The shape parameter μ is invariant to search costs and expected income,
+    which shift only the scale (mean) but not the tail index (dispersion).
 
     '
-  cost_paid: '(1) The Pareto tail assumption is required; heavier or lighter tails break the closed-form
-    sufficient-statistic result. (2) The condition δ > k must hold for screening incentives to be well-defined;
-    otherwise the optimal cutoff diverges. (3) The condition 0 < γk < 1 is required for the production
-    function to be well-behaved. (4) The reduction to a single μ loses all information about the mean
-    wage level and about regime-specific discrete jumps (e.g., at the export cutoff), which must be analyzed
-    separately. (5) The bargaining protocol restricts to Nash splitting with a fixed outside option; alternative
-    protocols (e.g., Rubinstein) would alter the mapping from productivity to wages and potentially break
-    the Pareto closure.
+  cost_paid: '(1) The Pareto tail assumption is required; heavier or lighter tails
+    break the closed-form sufficient-statistic result. (2) The condition δ > k must
+    hold for screening incentives to be well-defined; otherwise the optimal cutoff
+    diverges. (3) The condition 0 < γk < 1 is required for the production function
+    to be well-behaved. (4) The reduction to a single μ loses all information about
+    the mean wage level and about regime-specific discrete jumps (e.g., at the export
+    cutoff), which must be analyzed separately. (5) The bargaining protocol restricts
+    to Nash splitting with a fixed outside option; alternative protocols (e.g., Rubinstein)
+    would alter the mapping from productivity to wages and potentially break the Pareto
+    closure.
 
     '
   preconditions:
@@ -145,17 +167,18 @@ operator_card:
   - Producer productivity distribution is Pareto with tail index z > 1
   - Screening cost is convex in the selection cutoff with curvature δ > k
   - Nash bargaining with known outside option and fixed bargaining power
-  - Production function exhibits constant returns to effective labor with exponent γ satisfying 0 < γk
-    < 1
+  - Production function exhibits constant returns to effective labor with exponent
+    γ satisfying 0 < γk < 1
   failure_modes:
-  - If k ≥ δ, firms have no incentive to screen (optimal cutoff diverges), collapsing the workforce-composition
-    channel and the employer-size wage premium
-  - If the agent-type distribution is not Pareto (e.g., log-normal), the outcome distribution is not Pareto
-    and no single sufficient statistic for inequality exists
-  - If bargaining power βγ → 0, wages become insensitive to productivity, destroying the monotone productivity-to-wage
-    mapping
-  - The non-monotonic relationship between openness and inequality means that the direction of the inequality
-    effect of a policy shock is not determined by μ alone but depends on which cutoffs shift
+  - If k ≥ δ, firms have no incentive to screen (optimal cutoff diverges), collapsing
+    the workforce-composition channel and the employer-size wage premium
+  - If the agent-type distribution is not Pareto (e.g., log-normal), the outcome distribution
+    is not Pareto and no single sufficient statistic for inequality exists
+  - If bargaining power βγ → 0, wages become insensitive to productivity, destroying
+    the monotone productivity-to-wage mapping
+  - The non-monotonic relationship between openness and inequality means that the
+    direction of the inequality effect of a policy shock is not determined by μ alone
+    but depends on which cutoffs shift
 sources:
 - id: W3122471154
   title: Inequality and Unemployment in a Global Economy
@@ -202,6 +225,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,157 +12,181 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: b03edeee280e71987421faa86e4902c04ae774aff29cc2e597f52e9344d29771
-one_sentence_insight: Replacing fixed global brightness-temperature thresholds with dynamically computed,
-  scan-position-specific thresholds derived from local background statistics dramatically reduces both
-  false alarms and missed fire detections in MODIS data.
-the_trick: For each of 1354 sample positions within a MODIS scan, the algorithm averages T4 and ΔT over
-  a large 301-sample × 30-line moving window of cloud-free land pixels, excluding hot fire pixels to prevent
-  background bias. A 5 K offset is added to each local mean to produce adaptive thresholds, which are
-  then clamped to physically motivated floors (310 K daytime, 305 K nighttime for T4; 10 K for ΔT) and
-  ceilings (35 K for ΔT), so the algorithm raises thresholds in warm backgrounds and maintains a minimum
-  in cool ones.
-counterfactual: Without dynamic thresholds, the fixed 310 K daytime and 305 K nighttime T4 thresholds
-  of Collection 5 were too high for many regions, causing a large fraction of small, cool fire pixels
-  to be missed entirely, while the fixed 10 K ΔT threshold was too permissive in other areas, contributing
-  to a commission error rate of approximately 35% in the Brazilian Amazon.
+one_sentence_insight: Replacing fixed global brightness-temperature thresholds with
+  dynamically computed, scan-position-specific thresholds derived from local background
+  statistics dramatically reduces both false alarms and missed fire detections in
+  MODIS data.
+the_trick: For each of 1354 sample positions within a MODIS scan, the algorithm averages
+  T4 and ΔT over a large 301-sample × 30-line moving window of cloud-free land pixels,
+  excluding hot fire pixels to prevent background bias. A 5 K offset is added to each
+  local mean to produce adaptive thresholds, which are then clamped to physically
+  motivated floors (310 K daytime, 305 K nighttime for T4; 10 K for ΔT) and ceilings
+  (35 K for ΔT), so the algorithm raises thresholds in warm backgrounds and maintains
+  a minimum in cool ones.
+counterfactual: Without dynamic thresholds, the fixed 310 K daytime and 305 K nighttime
+  T4 thresholds of Collection 5 were too high for many regions, causing a large fraction
+  of small, cool fire pixels to be missed entirely, while the fixed 10 K ΔT threshold
+  was too permissive in other areas, contributing to a commission error rate of approximately
+  35% in the Brazilian Amazon.
 enabling_conditions:
-- Availability of sufficient cloud-free background pixels (≥2000) within the 301-sample × 30-line moving
-  window to compute reliable local means
-- Exclusion of pixels with T4 > 360 K (daytime) or > 320 K (nighttime) from the background average to
-  prevent intense fires from inflating the local mean
-- A forest clearing rejection test exploiting the distinct spectral signature of clearings (high T11 relative
-  to background, high 0.86-μm reflectance, low T4) to suppress daytime false alarms
-- Relaxed cloud mask thresholds, particularly a new fourth condition for water pixels, to reduce misclassification
-  of thick smoke as cloud
+- Availability of sufficient cloud-free background pixels (≥2000) within the 301-sample
+  × 30-line moving window to compute reliable local means
+- Exclusion of pixels with T4 > 360 K (daytime) or > 320 K (nighttime) from the background
+  average to prevent intense fires from inflating the local mean
+- A forest clearing rejection test exploiting the distinct spectral signature of clearings
+  (high T11 relative to background, high 0.86-μm reflectance, low T4) to suppress
+  daytime false alarms
+- Relaxed cloud mask thresholds, particularly a new fourth condition for water pixels,
+  to reduce misclassification of thick smoke as cloud
 problem_structure:
-  objects: Per-pixel 4-μm brightness temperature (T4), 11-μm brightness temperature (T11), brightness
-    temperature difference ΔT = T4 − T11, 0.86-μm reflectance, and derived fire radiative power (FRP)
-    for each pixel across a 2300 km-wide MODIS swath composed of 1354 cross-track sample positions and
-    multiple along-track lines.
-  unknown: A binary fire/no-fire classification map for every land and water pixel, plus a continuous
-    FRP estimate for confirmed fire pixels, optimized to minimize both commission (false alarm) and omission
-    (missed fire) errors simultaneously across globally diverse biomes.
-  constraints: Thresholds must account for systematic increase in atmospheric path length and absorption
-    with scan angle; background statistics must exclude fire-contaminated pixels; water pixels require
-    more conservative thresholds due to small unmasked islands; fallback to fixed thresholds is mandatory
-    when fewer than 2000 valid background pixels exist.
-  objective: Minimize the combined commission and omission error rate of fire detection across all biomes
-    and seasons, subject to physically bounded and scan-angle-adaptive thresholds that never fall below
-    minimum fire-signature temperatures.
-  regime: Global-scale, multi-biome, multi-season satellite remote sensing regime with heterogeneous surface
-    emissivity and temperature, varying atmospheric water vapor paths across a wide swath, and fire sizes
-    ranging from sub-pixel (detectable only via mid-IR) to landscape-scale.
-  invariants: The Stefan-Boltzmann constant (5.6704 × 10⁻⁸ W m⁻² K⁻⁴) governs the physical relationship
-    between fire temperature and radiated power; the sensor-specific empirical constant a = 3.0 × 10⁻⁹
-    W m⁻² sr⁻¹ μm⁻¹ K⁻⁴ links mid-IR radiance to FRP; the minimum detectable fire area of approximately
-    4 m² for a typical 900-K flaming fire sets the fundamental sensitivity floor.
+  objects: Per-pixel 4-μm brightness temperature (T4), 11-μm brightness temperature
+    (T11), brightness temperature difference ΔT = T4 − T11, 0.86-μm reflectance, and
+    derived fire radiative power (FRP) for each pixel across a 2300 km-wide MODIS
+    swath composed of 1354 cross-track sample positions and multiple along-track lines.
+  unknown: A binary fire/no-fire classification map for every land and water pixel,
+    plus a continuous FRP estimate for confirmed fire pixels, optimized to minimize
+    both commission (false alarm) and omission (missed fire) errors simultaneously
+    across globally diverse biomes.
+  constraints: Thresholds must account for systematic increase in atmospheric path
+    length and absorption with scan angle; background statistics must exclude fire-contaminated
+    pixels; water pixels require more conservative thresholds due to small unmasked
+    islands; fallback to fixed thresholds is mandatory when fewer than 2000 valid
+    background pixels exist.
+  objective: Minimize the combined commission and omission error rate of fire detection
+    across all biomes and seasons, subject to physically bounded and scan-angle-adaptive
+    thresholds that never fall below minimum fire-signature temperatures.
+  regime: Global-scale, multi-biome, multi-season satellite remote sensing regime
+    with heterogeneous surface emissivity and temperature, varying atmospheric water
+    vapor paths across a wide swath, and fire sizes ranging from sub-pixel (detectable
+    only via mid-IR) to landscape-scale.
+  invariants: The Stefan-Boltzmann constant (5.6704 × 10⁻⁸ W m⁻² K⁻⁴) governs the
+    physical relationship between fire temperature and radiated power; the sensor-specific
+    empirical constant a = 3.0 × 10⁻⁹ W m⁻² sr⁻¹ μm⁻¹ K⁻⁴ links mid-IR radiance to
+    FRP; the minimum detectable fire area of approximately 4 m² for a typical 900-K
+    flaming fire sets the fundamental sensitivity floor.
 failed_attempts:
-- approach: Fixed global potential-fire thresholds (T4 > 310 K daytime, T4 > 305 K nighttime, ΔT > 10
-    K) applied uniformly across all regions and scan angles
+- approach: Fixed global potential-fire thresholds (T4 > 310 K daytime, T4 > 305 K
+    nighttime, ΔT > 10 K) applied uniformly across all regions and scan angles
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: 'A single fixed threshold could not simultaneously address regionally diverse failure
-    modes: it was too high for cool-background regions like the southeastern United States where many
-    genuine fire pixels fell below 310 K, and too permissive in warm-background regions like the Brazilian
-    Amazon where small forest clearings mimicked fire signatures, producing a commission error rate of
-    approximately 35%.'
+  why_it_failed: 'A single fixed threshold could not simultaneously address regionally
+    diverse failure modes: it was too high for cool-background regions like the southeastern
+    United States where many genuine fire pixels fell below 310 K, and too permissive
+    in warm-background regions like the Brazilian Amazon where small forest clearings
+    mimicked fire signatures, producing a commission error rate of approximately 35%.'
   span: s:006
-- approach: Collection 5 cloud mask applied without smoke-specific adjustments, treating thick smoke as
-    opaque cloud
+- approach: Collection 5 cloud mask applied without smoke-specific adjustments, treating
+    thick smoke as opaque cloud
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The cloud mask occasionally misclassified thick smoke as cloud, blocking detection of
-    otherwise visible fire pixels in large fires engulfed in smoke, meaning genuine fire observations
-    were lost because the algorithm could not distinguish smoke from true cloud cover.
+  why_it_failed: The cloud mask occasionally misclassified thick smoke as cloud, blocking
+    detection of otherwise visible fire pixels in large fires engulfed in smoke, meaning
+    genuine fire observations were lost because the algorithm could not distinguish
+    smoke from true cloud cover.
   span: s:012
 - approach: No forest clearing rejection test for daytime land fire pixels
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without a dedicated test to reject small forest clearings, the algorithm could not distinguish
-    warm bright clearing surfaces from actual fire pixels, since both exhibited elevated T4 and ΔT signatures,
-    leading to persistent false alarms in tropical deforestation frontiers.
+  why_it_failed: Without a dedicated test to reject small forest clearings, the algorithm
+    could not distinguish warm bright clearing surfaces from actual fire pixels, since
+    both exhibited elevated T4 and ΔT signatures, leading to persistent false alarms
+    in tropical deforestation frontiers.
   span: s:007
 operator_interface:
   requires:
-  - A spatially indexed signal with known per-position systematic bias (e.g., scan-angle-dependent path
-    length) and sufficient local neighborhood size (>= 2000 valid samples) to compute background statistics
-  - A secondary discriminant feature (or set of features) that separates the target class from the dominant
-    confusable class in a complementary spectral or spatial band
+  - A spatially indexed signal with known per-position systematic bias (e.g., scan-angle-dependent
+    path length) and sufficient local neighborhood size (>= 2000 valid samples) to
+    compute background statistics
+  - A secondary discriminant feature (or set of features) that separates the target
+    class from the dominant confusable class in a complementary spectral or spatial
+    band
   produces:
-  - Per-position adaptive detection thresholds that track local background statistics while respecting
-    physically motivated floor/ceiling bounds, reducing both omission and commission errors relative to
-    any single global threshold
-  - A multi-feature rejection gate that eliminates a specific confusable class by exploiting its distinct
-    joint signature in (background-relative intensity, reflectance, absolute intensity) space
+  - Per-position adaptive detection thresholds that track local background statistics
+    while respecting physically motivated floor/ceiling bounds, reducing both omission
+    and commission errors relative to any single global threshold
+  - A multi-feature rejection gate that eliminates a specific confusable class by
+    exploiting its distinct joint signature in (background-relative intensity, reflectance,
+    absolute intensity) space
   conflicts_with:
-  - When the local neighborhood contains fewer than 2000 valid background samples, the operator falls
-    back to fixed global thresholds, losing adaptivity
-  - When the confusable class shares the same joint spectral signature as the target class (no multi-feature
-    separation exists), the rejection test cannot discriminate
+  - When the local neighborhood contains fewer than 2000 valid background samples,
+    the operator falls back to fixed global thresholds, losing adaptivity
+  - When the confusable class shares the same joint spectral signature as the target
+    class (no multi-feature separation exists), the rejection test cannot discriminate
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Replace a single global decision threshold with a locally computed, position-specific
-    threshold derived from large-window background statistics of the signal, then apply a secondary multi-feature
-    rejection gate to suppress a dominant confusable class whose joint signature differs from the target
-    in complementary dimensions.
+  abstract_form: 'Replace a single global decision threshold with a locally computed,
+    position-specific threshold derived from large-window background statistics of
+    the signal, then apply a secondary multi-feature rejection gate to suppress a
+    dominant confusable class whose joint signature differs from the target in complementary
+    dimensions.
 
     '
-  before_state: 'A detection system applies one fixed global threshold to a spatially heterogeneous signal
-    whose local baseline varies systematically with observation geometry, producing high omission error
-    in cool-background regions and high commission error in warm-background regions, while a dominant
-    confusable class with partially overlapping signal characteristics inflates false positives.
+  before_state: 'A detection system applies one fixed global threshold to a spatially
+    heterogeneous signal whose local baseline varies systematically with observation
+    geometry, producing high omission error in cool-background regions and high commission
+    error in warm-background regions, while a dominant confusable class with partially
+    overlapping signal characteristics inflates false positives.
 
     '
-  obstacle: 'No single fixed threshold can simultaneously accommodate the full range of local background
-    variability and suppress a confusable class whose signal partially overlaps the target in the primary
-    discriminant dimension; the background itself varies with observation angle, so even a locally optimal
-    fixed threshold would need to be re-derived per position.
+  obstacle: 'No single fixed threshold can simultaneously accommodate the full range
+    of local background variability and suppress a confusable class whose signal partially
+    overlaps the target in the primary discriminant dimension; the background itself
+    varies with observation angle, so even a locally optimal fixed threshold would
+    need to be re-derived per position.
 
     '
-  transformation: '(1) Compute a moving-window average of the primary discriminant over a large spatial
-    neighborhood centered on each observation position, excluding already-detected high-intensity outliers
-    to prevent signal contamination of the background estimate. (2) Apply a fixed offset to the local
-    mean and clamp to physically motivated floor and ceiling bounds, yielding a per-position adaptive
-    threshold. (3) Apply a secondary rejection test on daytime candidates using a conjunction of three
-    conditions in complementary feature dimensions (background-relative secondary-band intensity, near-infrared
-    reflectance, and absolute primary-band intensity) to eliminate the dominant confusable class.
+  transformation: '(1) Compute a moving-window average of the primary discriminant
+    over a large spatial neighborhood centered on each observation position, excluding
+    already-detected high-intensity outliers to prevent signal contamination of the
+    background estimate. (2) Apply a fixed offset to the local mean and clamp to physically
+    motivated floor and ceiling bounds, yielding a per-position adaptive threshold.
+    (3) Apply a secondary rejection test on daytime candidates using a conjunction
+    of three conditions in complementary feature dimensions (background-relative secondary-band
+    intensity, near-infrared reflectance, and absolute primary-band intensity) to
+    eliminate the dominant confusable class.
 
     '
-  invariant_exploited: 'The target signal (e.g., a thermal anomaly) produces a large positive excursion
-    in the primary discriminant relative to the local background, while the confusable class produces
-    a moderate excursion in the primary discriminant but a distinct joint signature in secondary features
-    (e.g., higher reflectance, lower absolute primary-band intensity); the local background mean is stable
-    enough over the moving window to serve as a per-position baseline, and the offset-plus-clamp construction
-    guarantees the threshold never drops below a physically motivated minimum regardless of how cool the
-    local background is.
+  invariant_exploited: 'The target signal (e.g., a thermal anomaly) produces a large
+    positive excursion in the primary discriminant relative to the local background,
+    while the confusable class produces a moderate excursion in the primary discriminant
+    but a distinct joint signature in secondary features (e.g., higher reflectance,
+    lower absolute primary-band intensity); the local background mean is stable enough
+    over the moving window to serve as a per-position baseline, and the offset-plus-clamp
+    construction guarantees the threshold never drops below a physically motivated
+    minimum regardless of how cool the local background is.
 
     '
-  cost_paid: 'Requires storing and averaging over a large neighborhood (301 samples × 30 lines) per position,
-    increasing memory and compute; the rejection test thresholds were calibrated on a limited regional
-    sample (65 scenes), so generalizability to unseen regions is uncertain; the fallback to fixed thresholds
-    when fewer than 2000 valid background pixels are available reintroduces the original failure mode
+  cost_paid: 'Requires storing and averaging over a large neighborhood (301 samples
+    × 30 lines) per position, increasing memory and compute; the rejection test thresholds
+    were calibrated on a limited regional sample (65 scenes), so generalizability
+    to unseen regions is uncertain; the fallback to fixed thresholds when fewer than
+    2000 valid background pixels are available reintroduces the original failure mode
     in those regions.
 
     '
   preconditions:
-  - The signal of interest produces a large positive excursion in the primary discriminant relative to
-    local background, distinguishable from background noise by a margin larger than the applied offset
-  - The dominant confusable class has a distinct joint signature in at least one secondary feature dimension
-    (e.g., reflectance or a second spectral band) that does not overlap the target class in that dimension
-  - The spatial neighborhood is large enough (>= 2000 valid samples) to produce a stable background mean
-    estimate
-  - The systematic positional bias in the signal (e.g., scan-angle-dependent path length) is smooth enough
-    to be captured by a moving-window average
+  - The signal of interest produces a large positive excursion in the primary discriminant
+    relative to local background, distinguishable from background noise by a margin
+    larger than the applied offset
+  - The dominant confusable class has a distinct joint signature in at least one secondary
+    feature dimension (e.g., reflectance or a second spectral band) that does not
+    overlap the target class in that dimension
+  - The spatial neighborhood is large enough (>= 2000 valid samples) to produce a
+    stable background mean estimate
+  - The systematic positional bias in the signal (e.g., scan-angle-dependent path
+    length) is smooth enough to be captured by a moving-window average
   failure_modes:
-  - When fewer than 2000 valid background pixels are available in the neighborhood, the operator falls
-    back to fixed global thresholds, losing all adaptivity
-  - When the confusable class shares the same joint spectral signature as the target (no multi-feature
-    separation), the rejection test cannot discriminate and commission error persists
-  - When the background contains a high density of genuine target signals, the moving-window average is
-    contaminated by the signal itself, inflating the threshold and causing omission errors (mitigated
-    but not eliminated by excluding high-intensity outliers from the average)
-  - The rejection test thresholds are regionally calibrated and may not generalize to regions where the
-    confusable class has a different joint signature
+  - When fewer than 2000 valid background pixels are available in the neighborhood,
+    the operator falls back to fixed global thresholds, losing all adaptivity
+  - When the confusable class shares the same joint spectral signature as the target
+    (no multi-feature separation), the rejection test cannot discriminate and commission
+    error persists
+  - When the background contains a high density of genuine target signals, the moving-window
+    average is contaminated by the signal itself, inflating the threshold and causing
+    omission errors (mitigated but not eliminated by excluding high-intensity outliers
+    from the average)
+  - The rejection test thresholds are regionally calibrated and may not generalize
+    to regions where the confusable class has a different joint signature
 sources:
 - id: PMC-6110110
   title: The collection 6 MODIS active fire detection algorithm and fire products
@@ -209,6 +233,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,134 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 7ac8484fb3dfb07b6fd9695a57635af12a26a58c2535f979423d4ab739692c9c
-one_sentence_insight: V-sheaf local models are well-behaved p-adic kimberlites whose specialization triples
-  uniquely determine a schematic local model, proving the Scholze–Weinstein conjecture.
-the_trick: 'The proof establishes a specialization principle for kimberlites: a v-sheaf local model is
-  quasi-compact, separated, and flat over Spd O_E, so it is fully determined by its generic fiber, special
-  fiber, and specialization map. The special fiber is then computed via hyperbolic localization using
-  a G_m-action from a regular cocharacter, decomposing the affine flag variety into semi-infinite orbits
-  whose closure relations are equi-dimensional. Nearby cycles for v-sheaves are constructed on the Hecke
-  stack, bridging the diamond and scheme worlds and enabling the test function conjecture.'
-counterfactual: Without the kimberlite specialization principle, there is no functorial bridge between
-  v-sheaf local models and scheme-theoretic local models, leaving the Scholze–Weinstein conjecture open.
-  The Haines–Kottwitz test function conjecture would remain unproven in full generality because nearby
-  cycles for v-sheaves could not be constructed.
+one_sentence_insight: V-sheaf local models are well-behaved p-adic kimberlites whose
+  specialization triples uniquely determine a schematic local model, proving the Scholze–Weinstein
+  conjecture.
+the_trick: 'The proof establishes a specialization principle for kimberlites: a v-sheaf
+  local model is quasi-compact, separated, and flat over Spd O_E, so it is fully determined
+  by its generic fiber, special fiber, and specialization map. The special fiber is
+  then computed via hyperbolic localization using a G_m-action from a regular cocharacter,
+  decomposing the affine flag variety into semi-infinite orbits whose closure relations
+  are equi-dimensional. Nearby cycles for v-sheaves are constructed on the Hecke stack,
+  bridging the diamond and scheme worlds and enabling the test function conjecture.'
+counterfactual: Without the kimberlite specialization principle, there is no functorial
+  bridge between v-sheaf local models and scheme-theoretic local models, leaving the
+  Scholze–Weinstein conjecture open. The Haines–Kottwitz test function conjecture
+  would remain unproven in full generality because nearby cycles for v-sheaves could
+  not be constructed.
 enabling_conditions:
-- Existence of a well-behaved theory of p-adic kimberlites (quasi-compact, separated, flat v-sheaves over
-  Spd O_E) with a fully faithful specialization-triple functor
-- Availability of hyperbolic localization via a G_m-diamond action induced by a regular cocharacter on
-  the affine Grassmannian
-- Construction of nearby cycles functor Psi for v-sheaves on the Hecke stack, preserving constructibility
-  and bounded support
-- Equi-dimensionality of semi-infinite orbit closures in the affine flag variety, governed by Lusztig's
-  semi-infinite Bruhat order
+- Existence of a well-behaved theory of p-adic kimberlites (quasi-compact, separated,
+  flat v-sheaves over Spd O_E) with a fully faithful specialization-triple functor
+- Availability of hyperbolic localization via a G_m-diamond action induced by a regular
+  cocharacter on the affine Grassmannian
+- Construction of nearby cycles functor Psi for v-sheaves on the Hecke stack, preserving
+  constructibility and bounded support
+- Equi-dimensionality of semi-infinite orbit closures in the affine flag variety,
+  governed by Lusztig's semi-infinite Bruhat order
 problem_structure:
-  objects: Connected reductive group G over Q_p, parahoric Z_p-model G_cal, minuscule cocharacter class
-    mu, affine Schubert variety Gr_{G,mu}, affine flag variety Fl_G, v-sheaves and diamonds over Spd O_E,
-    nearby cycles complexes, semi-infinite orbits in the affine flag variety.
-  unknown: Existence and uniqueness of a flat, projective, weakly normal O_E-scheme M^sch_{G,mu} whose
-    generic fiber is Gr_{G,mu} and whose special fiber is reduced; additionally, the trace-of-Frobenius
-    formula for nearby cycles of IC_mu.
-  constraints: The local model must be flat and projective over O_E with reduced special fiber; geometry
-    part requires conditions on G_ad (no odd unitary factors for p=2, no triality factors for p=3); representability
-    by a scheme fails for non-minuscule mu due to Banach–Colmez spaces.
-  objective: Prove existence and uniqueness of schematic local models (representability part of Theorem
-    1.2), establish reducedness/Cohen–Macaulayness/Frobenius splitting of the special fiber (geometry
-    part), and verify the Haines–Kottwitz test function conjecture (Theorem 1.3).
-  regime: p-adic local Shimura varieties for all connected reductive groups over Q_p at all primes p,
-    with minuscule cocharacter class mu; geometry part restricted to p satisfying adjoint-group conditions.
-  invariants: The specialization triple (generic fiber, special fiber, specialization map) is a complete
-    invariant for well-behaved kimberlites; the equi-dimensionality formula dim(S_nu ∩ Fl_{G,mu_I}) =
-    <rho, nu + mu> is invariant across the affine flag variety; the Satake parameter action on nearby
-    cycles is preserved under hyperbolic localization.
+  objects: Connected reductive group G over Q_p, parahoric Z_p-model G_cal, minuscule
+    cocharacter class mu, affine Schubert variety Gr_{G,mu}, affine flag variety Fl_G,
+    v-sheaves and diamonds over Spd O_E, nearby cycles complexes, semi-infinite orbits
+    in the affine flag variety.
+  unknown: Existence and uniqueness of a flat, projective, weakly normal O_E-scheme
+    M^sch_{G,mu} whose generic fiber is Gr_{G,mu} and whose special fiber is reduced;
+    additionally, the trace-of-Frobenius formula for nearby cycles of IC_mu.
+  constraints: The local model must be flat and projective over O_E with reduced special
+    fiber; geometry part requires conditions on G_ad (no odd unitary factors for p=2,
+    no triality factors for p=3); representability by a scheme fails for non-minuscule
+    mu due to Banach–Colmez spaces.
+  objective: Prove existence and uniqueness of schematic local models (representability
+    part of Theorem 1.2), establish reducedness/Cohen–Macaulayness/Frobenius splitting
+    of the special fiber (geometry part), and verify the Haines–Kottwitz test function
+    conjecture (Theorem 1.3).
+  regime: p-adic local Shimura varieties for all connected reductive groups over Q_p
+    at all primes p, with minuscule cocharacter class mu; geometry part restricted
+    to p satisfying adjoint-group conditions.
+  invariants: The specialization triple (generic fiber, special fiber, specialization
+    map) is a complete invariant for well-behaved kimberlites; the equi-dimensionality
+    formula dim(S_nu ∩ Fl_{G,mu_I}) = <rho, nu + mu> is invariant across the affine
+    flag variety; the Satake parameter action on nearby cycles is preserved under
+    hyperbolic localization.
 failed_attempts:
 - approach: Hodge-type embedding construction for Shimura varieties of abelian type
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous constructions relied on Hodge-type embeddings and worked only for Shimura varieties
-    of abelian type with p > 2, leaving out groups and small primes where wild ramification forces weak
-    normalization.
+  why_it_failed: Previous constructions relied on Hodge-type embeddings and worked
+    only for Shimura varieties of abelian type with p > 2, leaving out groups and
+    small primes where wild ramification forces weak normalization.
   span: s:003
 - approach: Purely group-theoretic construction of Pappas–Zhu and Levin
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The Pappas–Zhu and Levin approach handled cases where p does not divide the order of
-    pi_1(G_der), but wild ramification at small p relative to the fundamental group required weak normalization
-    and left structural gaps in the local model.
+  why_it_failed: The Pappas–Zhu and Levin approach handled cases where p does not
+    divide the order of pi_1(G_der), but wild ramification at small p relative to
+    the fundamental group required weak normalization and left structural gaps in
+    the local model.
   span: s:013
-- approach: V-sheaf closure construction of Scholze–Weinstein without specialization principle
+- approach: V-sheaf closure construction of Scholze–Weinstein without specialization
+    principle
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The abstract v-closure operation inside the Beilinson–Drinfeld Grassmannian made it extremely
-    difficult to determine the underlying topological space or special fiber, and there was no specialization
-    principle connecting v-sheaf local models to scheme-theoretic ones, leaving diamonds and schemes disconnected.
+  why_it_failed: The abstract v-closure operation inside the Beilinson–Drinfeld Grassmannian
+    made it extremely difficult to determine the underlying topological space or special
+    fiber, and there was no specialization principle connecting v-sheaf local models
+    to scheme-theoretic ones, leaving diamonds and schemes disconnected.
   span: s:028
 operator_interface:
   requires:
-  - A flat, quasi-compact, separated object over a mixed-characteristic base with a dense generic fiber
-  - A regular cocharacter inducing a multiplicative-group action with isolated fixed and attractor loci
+  - A flat, quasi-compact, separated object over a mixed-characteristic base with
+    a dense generic fiber
+  - A regular cocharacter inducing a multiplicative-group action with isolated fixed
+    and attractor loci
   - A well-defined specialization map from generic fiber to special fiber
   produces:
-  - A fully faithful specialization-triple functor determining the object uniquely from (generic fiber,
-    special fiber, specialization map)
-  - Equi-dimensional closure relations on attractor-locus strata governed by a Bruhat-type order
+  - A fully faithful specialization-triple functor determining the object uniquely
+    from (generic fiber, special fiber, specialization map)
+  - Equi-dimensional closure relations on attractor-locus strata governed by a Bruhat-type
+    order
   - A constructible nearby-cycles functor preserving bounded support
   conflicts_with:
-  - Non-normal Schubert varieties arising from exceptional ramification at small primes relative to the
-    fundamental group
-  - Non-minuscule cocharacter classes where the object fails to be representable by a scheme
+  - Non-normal Schubert varieties arising from exceptional ramification at small primes
+    relative to the fundamental group
+  - Non-minuscule cocharacter classes where the object fails to be representable by
+    a scheme
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A specialization principle for rigid-analytic objects reduces a representability-and-geometry
-    problem to three independently verifiable components (generic fiber, special fiber, specialization
-    map), each attacked by a different technique (torus-action localization, closure-relation analysis,
-    and functorial nearby-cycles construction).
+  abstract_form: 'A specialization principle for rigid-analytic objects reduces a
+    representability-and-geometry problem to three independently verifiable components
+    (generic fiber, special fiber, specialization map), each attacked by a different
+    technique (torus-action localization, closure-relation analysis, and functorial
+    nearby-cycles construction).
 
     '
-  before_state: 'An abstract closure object defined inside a moduli space of shtuka-type data, whose underlying
-    topological space and special fiber are inaccessible by direct scheme-theoretic methods; no functorial
-    bridge exists between the analytic and algebraic categories.
+  before_state: 'An abstract closure object defined inside a moduli space of shtuka-type
+    data, whose underlying topological space and special fiber are inaccessible by
+    direct scheme-theoretic methods; no functorial bridge exists between the analytic
+    and algebraic categories.
 
     '
-  obstacle: 'The closure operation defining the object is purely set-theoretic (v-topology), making it
-    impossible to determine the underlying scheme structure, the special fiber, or to verify representability;
-    prior approaches required restrictive congruence conditions on the prime or abelian-type hypotheses.
+  obstacle: 'The closure operation defining the object is purely set-theoretic (v-topology),
+    making it impossible to determine the underlying scheme structure, the special
+    fiber, or to verify representability; prior approaches required restrictive congruence
+    conditions on the prime or abelian-type hypotheses.
 
     '
-  transformation: '(1) Prove the object is a well-behaved rigid-analytic space (quasi-compact, separated,
-    flat, dense generic fiber), establishing a fully faithful specialization-triple functor that uniquely
-    determines the object from its three components. (2) Apply a multiplicative-group action via a regular
-    cocharacter to decompose the special fiber into semi-infinite orbits whose closure relations are equi-dimensional,
-    identifying the special fiber with an admissible locus. (3) Construct a nearby-cycles functor on the
-    Hecke stack, proving constructibility and enabling a trace-of-Frobenius formula.
+  transformation: '(1) Prove the object is a well-behaved rigid-analytic space (quasi-compact,
+    separated, flat, dense generic fiber), establishing a fully faithful specialization-triple
+    functor that uniquely determines the object from its three components. (2) Apply
+    a multiplicative-group action via a regular cocharacter to decompose the special
+    fiber into semi-infinite orbits whose closure relations are equi-dimensional,
+    identifying the special fiber with an admissible locus. (3) Construct a nearby-cycles
+    functor on the Hecke stack, proving constructibility and enabling a trace-of-Frobenius
+    formula.
 
     '
-  invariant_exploited: 'The equi-dimensionality of semi-infinite orbit closures, governed by a pairing
-    of the half-sum of positive roots with the coweight translation, generalizes the Mirković–Vilonen
-    conjecture to twisted affine flag varieties; the fully faithfulness of the specialization-triple functor
-    exploits the density of the generic fiber in the rigid-analytic topology.
+  invariant_exploited: 'The equi-dimensionality of semi-infinite orbit closures, governed
+    by a pairing of the half-sum of positive roots with the coweight translation,
+    generalizes the Mirković–Vilonen conjecture to twisted affine flag varieties;
+    the fully faithfulness of the specialization-triple functor exploits the density
+    of the generic fiber in the rigid-analytic topology.
 
     '
-  cost_paid: 'The geometry part (reducedness, Cohen–Macaulayness, Frobenius splitting) requires excluding
-    exceptional ramification at small primes (p=2 for odd unitary factors, p=3 for triality factors);
-    for non-minuscule cocharacter classes the object is not representable by a scheme, restricting results
-    to the analytic category.
+  cost_paid: 'The geometry part (reducedness, Cohen–Macaulayness, Frobenius splitting)
+    requires excluding exceptional ramification at small primes (p=2 for odd unitary
+    factors, p=3 for triality factors); for non-minuscule cocharacter classes the
+    object is not representable by a scheme, restricting results to the analytic category.
 
     '
   preconditions:
-  - A connected reductive group over a local field with a chosen parahoric model and minuscule cocharacter
-    class
-  - Existence of a regular cocharacter inducing a multiplicative-group action with well-behaved fixed
-    and attractor loci
-  - A mixed-characteristic base ring with a well-defined specialization map from the generic to the special
-    fiber
+  - A connected reductive group over a local field with a chosen parahoric model and
+    minuscule cocharacter class
+  - Existence of a regular cocharacter inducing a multiplicative-group action with
+    well-behaved fixed and attractor loci
+  - A mixed-characteristic base ring with a well-defined specialization map from the
+    generic to the special fiber
   failure_modes:
-  - Non-normal Schubert varieties at small primes relative to the fundamental group force weak normalization,
-    breaking full normality guarantees
-  - Non-minuscule cocharacter classes produce Banach–Colmez spaces in the special fiber, destroying scheme
-    representability
-  - Absence of a regular cocharacter (e.g., in groups without a suitable coweight) prevents the hyperbolic-localization
-    decomposition of the special fiber
+  - Non-normal Schubert varieties at small primes relative to the fundamental group
+    force weak normalization, breaking full normality guarantees
+  - Non-minuscule cocharacter classes produce Banach–Colmez spaces in the special
+    fiber, destroying scheme representability
+  - Absence of a regular cocharacter (e.g., in groups without a suitable coweight)
+    prevents the hyperbolic-localization decomposition of the special fiber
 sources:
 - id: ARXIV-2201.01234
   title: On the $p$-adic theory of local models
@@ -185,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,17 +12,19 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f26c4a36e13526f103de2afe44c2b98731a107e321249a63baf08dc51a78e398
-one_sentence_insight: In knapsack auctions with public sizes and private values, the uniform-price auction
-  is the unique dominant-strategy incentive-compatible mechanism, yet it generates lower revenue than
-  discriminatory or generalized second-price formats.
-the_trick: The Greedy allocation rule—ranking objects by per-unit bid and packing until the next object
-  doesn't fit—is monotone in each bidder's bid, which by Myerson's Lemma guarantees a unique DSIC payment
-  rule. That unique payment rule turns out to be exactly the uniform-price rule where every winner pays
-  the per-unit bid of the highest losing bidder, making UP the only truthful mechanism in this setting.
-counterfactual: Without the monotonicity guarantee from Myerson's Lemma, one might have assumed (as in
-  prior multi-unit auction literature) that UP would suffer from untruthful bidding and demand reduction,
-  when in fact the knapsack structure flips that intuition entirely. Without uniqueness, multiple payment
-  rules could coexist, leaving designers without a clear canonical mechanism.
+one_sentence_insight: In knapsack auctions with public sizes and private values, the
+  uniform-price auction is the unique dominant-strategy incentive-compatible mechanism,
+  yet it generates lower revenue than discriminatory or generalized second-price formats.
+the_trick: The Greedy allocation rule—ranking objects by per-unit bid and packing
+  until the next object doesn't fit—is monotone in each bidder's bid, which by Myerson's
+  Lemma guarantees a unique DSIC payment rule. That unique payment rule turns out
+  to be exactly the uniform-price rule where every winner pays the per-unit bid of
+  the highest losing bidder, making UP the only truthful mechanism in this setting.
+counterfactual: Without the monotonicity guarantee from Myerson's Lemma, one might
+  have assumed (as in prior multi-unit auction literature) that UP would suffer from
+  untruthful bidding and demand reduction, when in fact the knapsack structure flips
+  that intuition entirely. Without uniqueness, multiple payment rules could coexist,
+  leaving designers without a clear canonical mechanism.
 enabling_conditions:
 - Object sizes are publicly known to all bidders
 - Values are independently drawn from a continuous distribution
@@ -30,90 +32,101 @@ enabling_conditions:
 - Allocation rule is Greedy (sort by per-unit bid, pack until capacity exhausted)
 - Greedy allocation is monotone in each bidder's bid
 problem_structure:
-  objects: A knapsack of fixed capacity K, N indivisible objects each with a known public size k_i and
-    a privately known value v_i, and a set of bidders submitting per-unit bids.
-  unknown: The unique dominant-strategy incentive-compatible payment rule that implements truthful bidding
-    under the Greedy allocation.
-  constraints: Total sizes of selected objects must not exceed capacity K; sizes are public; values are
-    private and independently drawn; the allocation rule is Greedy (not socially optimal).
-  objective: Prove that the uniform-price auction is the unique DSIC mechanism and characterize its revenue
-    relative to DP and GSP alternatives.
-  regime: Finite combinatorial auction setting with indivisible objects; no asymptotic regime—results
-    hold for any finite number of bidders and objects under independent private values.
-  invariants: Monotonicity of the Greedy allocation rule in each bidder's bid; the critical bid for every
-    winner equals the highest losing per-unit bid regardless of whether removing that winner lets additional
-    losers fit.
+  objects: A knapsack of fixed capacity K, N indivisible objects each with a known
+    public size k_i and a privately known value v_i, and a set of bidders submitting
+    per-unit bids.
+  unknown: The unique dominant-strategy incentive-compatible payment rule that implements
+    truthful bidding under the Greedy allocation.
+  constraints: Total sizes of selected objects must not exceed capacity K; sizes are
+    public; values are private and independently drawn; the allocation rule is Greedy
+    (not socially optimal).
+  objective: Prove that the uniform-price auction is the unique DSIC mechanism and
+    characterize its revenue relative to DP and GSP alternatives.
+  regime: Finite combinatorial auction setting with indivisible objects; no asymptotic
+    regime—results hold for any finite number of bidders and objects under independent
+    private values.
+  invariants: Monotonicity of the Greedy allocation rule in each bidder's bid; the
+    critical bid for every winner equals the highest losing per-unit bid regardless
+    of whether removing that winner lets additional losers fit.
 failed_attempts:
 - approach: VCG (Vickrey-Clarke-Groves) mechanism applied to knapsack auctions
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Computing VCG payments requires knowing the socially optimal allocation, which is NP-hard
-    for the knapsack problem, making VCG payments themselves computationally intractable.
+  why_it_failed: Computing VCG payments requires knowing the socially optimal allocation,
+    which is NP-hard for the knapsack problem, making VCG payments themselves computationally
+    intractable.
   span: s:010
 - approach: VCG payments with a tractable Greedy approximation replacing optimal allocation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Even when the optimal allocation is replaced by the Greedy algorithm, VCG payments are
-    no longer necessarily truthful because a highest losing bidder could benefit from overbidding—paying
-    a higher per-unit rate on only a small fraction of their capacity while still netting positive payoff,
-    which is impossible under uniform pricing.
+  why_it_failed: Even when the optimal allocation is replaced by the Greedy algorithm,
+    VCG payments are no longer necessarily truthful because a highest losing bidder
+    could benefit from overbidding—paying a higher per-unit rate on only a small fraction
+    of their capacity while still netting positive payoff, which is impossible under
+    uniform pricing.
   span: s:032
-- approach: Prior knapsack auction literature seeking a truthful equilibrium via broad mechanism design
+- approach: Prior knapsack auction literature seeking a truthful equilibrium via broad
+    mechanism design
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior literature focused almost entirely on broad mechanism design seeking a truthful
-    equilibrium without examining whether any practical auction format achieves truthfulness given a Greedy
-    allocation rule, leaving the specific question of UP versus DP versus GSP unaddressed.
+  why_it_failed: Prior literature focused almost entirely on broad mechanism design
+    seeking a truthful equilibrium without examining whether any practical auction
+    format achieves truthfulness given a Greedy allocation rule, leaving the specific
+    question of UP versus DP versus GSP unaddressed.
   span: s:010
 operator_interface:
   requires:
-  - A single-parameter private-value environment where each agent's type reduces to one scalar (per-unit
-    value)
-  - A monotone allocation rule computable in polynomial time (e.g., greedy ranking by per-unit bid)
+  - A single-parameter private-value environment where each agent's type reduces to
+    one scalar (per-unit value)
+  - A monotone allocation rule computable in polynomial time (e.g., greedy ranking
+    by per-unit bid)
   - Publicly known item sizes or resource consumptions so that per-unit bids are well-defined
   produces:
-  - A unique DSIC payment rule (uniform-price) fully determined by the monotone allocation rule via Myerson's
-    critical-bid characterization
+  - A unique DSIC payment rule (uniform-price) fully determined by the monotone allocation
+    rule via Myerson's critical-bid characterization
   - Dominant-strategy truthful bidding as a weakly dominant strategy for every agent
   conflicts_with:
-  - Multi-parameter or correlated-value environments where per-unit bids are not well-defined or monotonicity
-    fails
-  - Settings requiring revenue maximization rather than incentive compatibility (DP/GSP outperform UP
-    on revenue)
-  - Combinatorial settings where the optimal allocation is NP-hard and no tractable monotone surrogate
-    exists
+  - Multi-parameter or correlated-value environments where per-unit bids are not well-defined
+    or monotonicity fails
+  - Settings requiring revenue maximization rather than incentive compatibility (DP/GSP
+    outperform UP on revenue)
+  - Combinatorial settings where the optimal allocation is NP-hard and no tractable
+    monotone surrogate exists
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A monotone allocation rule over a constrained resource-packing problem uniquely determines
-    a dominant-strategy incentive-compatible payment rule via the critical-bid characterization, yielding
-    a uniform-price mechanism that is the sole DSIC format for the setting.
+  abstract_form: 'A monotone allocation rule over a constrained resource-packing problem
+    uniquely determines a dominant-strategy incentive-compatible payment rule via
+    the critical-bid characterization, yielding a uniform-price mechanism that is
+    the sole DSIC format for the setting.
 
     '
-  before_state: 'A multi-agent allocation problem with private scalar valuations, publicly known resource
-    consumptions, and a finite capacity constraint; multiple candidate auction formats (uniform-price,
-    discriminatory-price, generalized second-price) are available, and the socially optimal allocation
-    is computationally intractable.
+  before_state: 'A multi-agent allocation problem with private scalar valuations,
+    publicly known resource consumptions, and a finite capacity constraint; multiple
+    candidate auction formats (uniform-price, discriminatory-price, generalized second-price)
+    are available, and the socially optimal allocation is computationally intractable.
 
     '
-  obstacle: 'The standard truthful mechanism (VCG) requires computing the optimal allocation, which is
-    NP-hard; substituting a tractable approximate allocation (greedy) into VCG destroys incentive compatibility
-    because non-uniform payments create overbidding incentives for marginal losers.
+  obstacle: 'The standard truthful mechanism (VCG) requires computing the optimal
+    allocation, which is NP-hard; substituting a tractable approximate allocation
+    (greedy) into VCG destroys incentive compatibility because non-uniform payments
+    create overbidding incentives for marginal losers.
 
     '
-  transformation: 'Prove that the greedy allocation rule (rank by per-unit bid, pack until capacity exhausted)
-    is monotone in each agent''s bid, then invoke Myerson''s Lemma to derive the unique DSIC payment rule—shown
-    to be exactly the uniform-price rule where every winner pays the per-unit bid of the highest-ranked
-    loser.
+  transformation: 'Prove that the greedy allocation rule (rank by per-unit bid, pack
+    until capacity exhausted) is monotone in each agent''s bid, then invoke Myerson''s
+    Lemma to derive the unique DSIC payment rule—shown to be exactly the uniform-price
+    rule where every winner pays the per-unit bid of the highest-ranked loser.
 
     '
-  invariant_exploited: 'Monotonicity of the greedy allocation rule: raising an agent''s per-unit bid never
-    removes that agent from the winning set, which is the necessary and sufficient condition for a unique
-    DSIC payment rule to exist.
+  invariant_exploited: 'Monotonicity of the greedy allocation rule: raising an agent''s
+    per-unit bid never removes that agent from the winning set, which is the necessary
+    and sufficient condition for a unique DSIC payment rule to exist.
 
     '
-  cost_paid: 'Allocative efficiency is sacrificed because the greedy rule can leave unused capacity when
-    a smaller subsequent item would fit; revenue is sub-maximal compared to discriminatory-price or GSP
-    formats; the result holds only under independent private values with publicly known sizes.
+  cost_paid: 'Allocative efficiency is sacrificed because the greedy rule can leave
+    unused capacity when a smaller subsequent item would fit; revenue is sub-maximal
+    compared to discriminatory-price or GSP formats; the result holds only under independent
+    private values with publicly known sizes.
 
     '
   preconditions:
@@ -122,12 +135,12 @@ operator_card:
   - A polynomial-time monotone allocation rule exists (greedy suffices)
   - Values are independently drawn from a known continuous distribution
   failure_modes:
-  - Correlated values or private sizes break the single-parameter structure, invalidating Myerson's uniqueness
-    argument
-  - If the allocation rule is non-monotone (e.g., a different packing heuristic), the critical-bid characterization
-    no longer yields a unique DSIC payment
-  - Revenue-maximizing designs (Myerson reserve prices, DP auctions) are incompatible with the DSIC guarantee
-    of uniform pricing
+  - Correlated values or private sizes break the single-parameter structure, invalidating
+    Myerson's uniqueness argument
+  - If the allocation rule is non-monotone (e.g., a different packing heuristic),
+    the critical-bid characterization no longer yields a unique DSIC payment
+  - Revenue-maximizing designs (Myerson reserve prices, DP auctions) are incompatible
+    with the DSIC guarantee of uniform pricing
 sources:
 - id: ARXIV-2403.07928
   title: Strategic Bidding in Knapsack Auctions
@@ -172,6 +185,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

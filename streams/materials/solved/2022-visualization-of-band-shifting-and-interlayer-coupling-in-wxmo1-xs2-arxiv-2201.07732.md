@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2201.07732
 kind: solved_problem
-title: Visualization of Band Shifting and Interlayer Coupling in WxMo1-xS2 Alloys using Near-Field Broadband
-  Absorption Microscopy
+title: Visualization of Band Shifting and Interlayer Coupling in WxMo1-xS2 Alloys
+  using Near-Field Broadband Absorption Microscopy
 year: 2022
 streams:
 - materials
@@ -13,144 +13,163 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 9542f1600936db7e5426946526a07232cb554b8f1253d19437a85ee67789b2ea
-one_sentence_insight: A 150 nm aperture SNOM tip eliminates chromatic aberration in broadband absorption
-  imaging, enabling sub-diffraction spatial mapping of all three exciton bands across composition-graded
-  2D TMD alloys.
-the_trick: By confining broadband white light through a nanoscale metallic aperture, the technique sidesteps
-  the wavelength-dependent focal drift that plagues conventional far-field optics, so every photon energy
-  probes the exact same sub-wavelength spot. Raster-scanning this aperture and recording full transmission
-  spectra pixel-by-pixel reconstructs energy-location diagrams that simultaneously track A, B, and C exciton
-  shifts as a function of local tungsten fraction, including interlayer coupling signatures in bilayer
-  regions.
-counterfactual: Without the aperture confinement, far-field confocal transmittance suffers ~1.5 µm lateral
-  image drift across the spectral range, destroying the spatial-spectral correlation needed to map band
-  shifts on a composition gradient. Photoluminescence alone is blind to higher-energy B and C excitons
-  and fails entirely in defective MoS₂ regions where quantum yield drops to near zero.
+one_sentence_insight: A 150 nm aperture SNOM tip eliminates chromatic aberration in
+  broadband absorption imaging, enabling sub-diffraction spatial mapping of all three
+  exciton bands across composition-graded 2D TMD alloys.
+the_trick: By confining broadband white light through a nanoscale metallic aperture,
+  the technique sidesteps the wavelength-dependent focal drift that plagues conventional
+  far-field optics, so every photon energy probes the exact same sub-wavelength spot.
+  Raster-scanning this aperture and recording full transmission spectra pixel-by-pixel
+  reconstructs energy-location diagrams that simultaneously track A, B, and C exciton
+  shifts as a function of local tungsten fraction, including interlayer coupling signatures
+  in bilayer regions.
+counterfactual: Without the aperture confinement, far-field confocal transmittance
+  suffers ~1.5 µm lateral image drift across the spectral range, destroying the spatial-spectral
+  correlation needed to map band shifts on a composition gradient. Photoluminescence
+  alone is blind to higher-energy B and C excitons and fails entirely in defective
+  MoS₂ regions where quantum yield drops to near zero.
 enabling_conditions:
-- Composition-graded WxMo1-xS2 monolayer grown by one-pot CVD with a continuous tungsten-fraction gradient
-  from pure MoS2 to pure WS2
-- Aperture-type SNOM tip with ~150 nm opening that confines broadband light to a sub-diffraction spot
-  immune to chromatic aberration
-- Broadband xenon lamp source (~1.7 mW) enabling simultaneous excitation of A, B, and C excitons in a
-  single scan
-- Transmission-mode geometry with substrate-referenced normalization to extract quantitative transmittance
-  spectra at each pixel
+- Composition-graded WxMo1-xS2 monolayer grown by one-pot CVD with a continuous tungsten-fraction
+  gradient from pure MoS2 to pure WS2
+- Aperture-type SNOM tip with ~150 nm opening that confines broadband light to a sub-diffraction
+  spot immune to chromatic aberration
+- Broadband xenon lamp source (~1.7 mW) enabling simultaneous excitation of A, B,
+  and C excitons in a single scan
+- Transmission-mode geometry with substrate-referenced normalization to extract quantitative
+  transmittance spectra at each pixel
 problem_structure:
-  objects: Composition-graded 2D transition-metal dichalcogenide (TMD) alloy monolayers and bilayer stacks
-    whose local electronic band structure varies continuously with tungsten fraction x across the sample.
-  unknown: Spatially-resolved map of A, B, and C exciton energies as a function of position (and hence
-    composition x), plus identification of layer-resolved interlayer coupling shifts in bilayer regions.
-  constraints: Spatial resolution must be sub-diffraction to resolve composition gradients; spectral range
-    must cover all three exciton transitions simultaneously; measurement must work in defective or low-quantum-yield
-    regions where emission-based probes fail.
-  objective: Reconstruct energy-location diagrams (exciton energy vs. position) and extract bowing factors
-    b for each exciton branch, then use them to determine local composition and identify layer stacking
-    in bilayer heterostructures.
-  regime: Monolayer-to-bilayer 2D TMD alloys at room temperature, probed across ~1.7–2.5 eV photon range;
-    composition gradient spans x = 0 (pure MoS₂) to x = 1 (pure WS₂) over tens of micrometers.
-  invariants: Total transmittance normalization T(x,y) = I_sample/I_reference at each wavelength; type-II
-    band alignment between WS₂ and MoS₂ (all excitons redshift monotonically from W-rich to Mo-rich);
-    linear composition-position relationship (power-law exponent n ≈ 1).
+  objects: Composition-graded 2D transition-metal dichalcogenide (TMD) alloy monolayers
+    and bilayer stacks whose local electronic band structure varies continuously with
+    tungsten fraction x across the sample.
+  unknown: Spatially-resolved map of A, B, and C exciton energies as a function of
+    position (and hence composition x), plus identification of layer-resolved interlayer
+    coupling shifts in bilayer regions.
+  constraints: Spatial resolution must be sub-diffraction to resolve composition gradients;
+    spectral range must cover all three exciton transitions simultaneously; measurement
+    must work in defective or low-quantum-yield regions where emission-based probes
+    fail.
+  objective: Reconstruct energy-location diagrams (exciton energy vs. position) and
+    extract bowing factors b for each exciton branch, then use them to determine local
+    composition and identify layer stacking in bilayer heterostructures.
+  regime: Monolayer-to-bilayer 2D TMD alloys at room temperature, probed across ~1.7–2.5
+    eV photon range; composition gradient spans x = 0 (pure MoS₂) to x = 1 (pure WS₂)
+    over tens of micrometers.
+  invariants: Total transmittance normalization T(x,y) = I_sample/I_reference at each
+    wavelength; type-II band alignment between WS₂ and MoS₂ (all excitons redshift
+    monotonically from W-rich to Mo-rich); linear composition-position relationship
+    (power-law exponent n ≈ 1).
 failed_attempts:
 - approach: Far-field confocal transmittance microscopy for broadband absorption imaging
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Broadband light cannot be focused to the same spatial spot at all wavelengths due to
-    chromatic aberration, causing ~1.5 µm lateral image drift and defocus across the spectral range, which
-    destroys the pixel-to-pixel spatial-spectral correlation needed to map exciton band shifts on a composition
-    gradient.
+  why_it_failed: Broadband light cannot be focused to the same spatial spot at all
+    wavelengths due to chromatic aberration, causing ~1.5 µm lateral image drift and
+    defocus across the spectral range, which destroys the pixel-to-pixel spatial-spectral
+    correlation needed to map exciton band shifts on a composition gradient.
   span: s:004
 - approach: Photoluminescence (PL) spectroscopy for exciton mapping
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: PL probes only the lowest-energy A exciton and is completely blind to higher-energy B
-    and C excitonic transitions; additionally, in defective MoS₂ regions the quantum yield drops to near
-    zero, causing the PL signal to vanish entirely while absorption features remain measurable.
+  why_it_failed: PL probes only the lowest-energy A exciton and is completely blind
+    to higher-energy B and C excitonic transitions; additionally, in defective MoS₂
+    regions the quantum yield drops to near zero, causing the PL signal to vanish
+    entirely while absorption features remain measurable.
   span: s:003
 - approach: Near-field photoluminescence (NF-PL) mapping for TMD characterization
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: While NF-PL had been used for defect and grain-boundary visualization in TMDs, it still
-    relies on emission and therefore cannot access higher excitons (B, C) or function in low-quantum-yield
-    regions; no prior work combined a-SNOM with broadband absorption transmittance to achieve sub-diffraction
-    spectroscopic exciton mapping.
+  why_it_failed: While NF-PL had been used for defect and grain-boundary visualization
+    in TMDs, it still relies on emission and therefore cannot access higher excitons
+    (B, C) or function in low-quantum-yield regions; no prior work combined a-SNOM
+    with broadband absorption transmittance to achieve sub-diffraction spectroscopic
+    exciton mapping.
   span: s:005
 operator_interface:
   requires:
-  - A spatially-varying sample whose local electronic transitions shift continuously with a graded control
-    parameter (composition, strain, doping)
+  - A spatially-varying sample whose local electronic transitions shift continuously
+    with a graded control parameter (composition, strain, doping)
   - Broadband illumination source spanning all relevant transition energies
-  - A sub-wavelength probe aperture or equivalent near-field confinement to bypass the diffraction limit
+  - A sub-wavelength probe aperture or equivalent near-field confinement to bypass
+    the diffraction limit
   - A reference substrate or baseline for per-wavelength transmittance normalization
   produces:
-  - Spatially-resolved energy-location diagram mapping each spectral feature's energy as a continuous
-    function of position
-  - Quantitative bowing-factor or nonlinear-interaction parameters extracted by fitting a quadratic composition
-    model to the mapped energies
-  - Unambiguous identification of pure-phase vs. mixed-phase regions from flat vs. dispersive spectral
-    bands
+  - Spatially-resolved energy-location diagram mapping each spectral feature's energy
+    as a continuous function of position
+  - Quantitative bowing-factor or nonlinear-interaction parameters extracted by fitting
+    a quadratic composition model to the mapped energies
+  - Unambiguous identification of pure-phase vs. mixed-phase regions from flat vs.
+    dispersive spectral bands
   conflicts_with:
-  - When the spectral feature of interest has negligible oscillator strength or vanishing quantum yield,
-    the absorption dip becomes undetectable even in near-field transmission
-  - When the nonlinear bowing deviation is smaller than the spectral resolution, the quadratic fit becomes
-    degenerate and composition extraction is unreliable
+  - When the spectral feature of interest has negligible oscillator strength or vanishing
+    quantum yield, the absorption dip becomes undetectable even in near-field transmission
+  - When the nonlinear bowing deviation is smaller than the spectral resolution, the
+    quadratic fit becomes degenerate and composition extraction is unreliable
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'A sub-wavelength aperture confines broadband illumination to a spot smaller than the
-    diffraction limit, eliminating wavelength-dependent focal drift; pixel-by-pixel transmission spectra
-    are raster-scanned to produce a spatially-resolved energy-location diagram, from which a quadratic
-    bowing model is fitted to extract nonlinear composition-dependent parameters.
+  abstract_form: 'A sub-wavelength aperture confines broadband illumination to a spot
+    smaller than the diffraction limit, eliminating wavelength-dependent focal drift;
+    pixel-by-pixel transmission spectra are raster-scanned to produce a spatially-resolved
+    energy-location diagram, from which a quadratic bowing model is fitted to extract
+    nonlinear composition-dependent parameters.
 
     '
-  before_state: 'A spatially graded sample whose local electronic transition energies vary continuously
-    with a control parameter, probed by far-field optics that suffer wavelength-dependent focal drift
-    (chromatic aberration), destroying spatial-spectral correlation across the spectral range.
+  before_state: 'A spatially graded sample whose local electronic transition energies
+    vary continuously with a control parameter, probed by far-field optics that suffer
+    wavelength-dependent focal drift (chromatic aberration), destroying spatial-spectral
+    correlation across the spectral range.
 
     '
-  obstacle: 'Far-field broadband imaging cannot maintain a fixed sub-wavelength spot size across a wide
-    spectral range, causing lateral image drift (~1.5 µm) that decorrelates absorption features at different
-    photon energies from the same spatial location; additionally, single-channel probes (e.g., emission-only)
-    are blind to higher-energy transitions, missing critical spectral information.
+  obstacle: 'Far-field broadband imaging cannot maintain a fixed sub-wavelength spot
+    size across a wide spectral range, causing lateral image drift (~1.5 µm) that
+    decorrelates absorption features at different photon energies from the same spatial
+    location; additionally, single-channel probes (e.g., emission-only) are blind
+    to higher-energy transitions, missing critical spectral information.
 
     '
-  transformation: '(1) Confine broadband illumination through a sub-wavelength aperture to produce a chromatic-aberration-free
-    probe spot. (2) Raster-scan the aperture and record full transmission spectra at each pixel, normalizing
-    to a reference to yield position-resolved transmittance T(x,y,λ). (3) Stack spectra along spatial
-    cross-sections to construct an energy-location diagram where absorption dips trace transition energies
-    vs. position. (4) Fit a quadratic bowing equation E(x) = E_A·x + E_B·(1−x) − b·x·(1−x) to extract
-    the nonlinear interaction parameter b for each transition.
+  transformation: '(1) Confine broadband illumination through a sub-wavelength aperture
+    to produce a chromatic-aberration-free probe spot. (2) Raster-scan the aperture
+    and record full transmission spectra at each pixel, normalizing to a reference
+    to yield position-resolved transmittance T(x,y,λ). (3) Stack spectra along spatial
+    cross-sections to construct an energy-location diagram where absorption dips trace
+    transition energies vs. position. (4) Fit a quadratic bowing equation E(x) = E_A·x
+    + E_B·(1−x) − b·x·(1−x) to extract the nonlinear interaction parameter b for each
+    transition.
 
     '
-  invariant_exploited: 'The sub-wavelength aperture acts as a wavelength-independent point-spread function:
-    its transmission is governed by the aperture geometry, not by the diffraction limit, so the probe
-    spot size remains constant across all wavelengths, preserving one-to-one spatial-spectral correspondence.
+  invariant_exploited: 'The sub-wavelength aperture acts as a wavelength-independent
+    point-spread function: its transmission is governed by the aperture geometry,
+    not by the diffraction limit, so the probe spot size remains constant across all
+    wavelengths, preserving one-to-one spatial-spectral correspondence.
 
     '
-  cost_paid: 'Throughput is drastically reduced (point-by-point raster scanning instead of full-field
-    imaging); signal amplitude is low due to the sub-wavelength aperture''s small optical throughput (~1.7
-    mW incident); the quadratic bowing model assumes a single nonlinear interaction parameter and breaks
-    down for higher-order composition dependencies or when the spectral shift is smaller than the linewidth.
+  cost_paid: 'Throughput is drastically reduced (point-by-point raster scanning instead
+    of full-field imaging); signal amplitude is low due to the sub-wavelength aperture''s
+    small optical throughput (~1.7 mW incident); the quadratic bowing model assumes
+    a single nonlinear interaction parameter and breaks down for higher-order composition
+    dependencies or when the spectral shift is smaller than the linewidth.
 
     '
   preconditions:
-  - The sample must exhibit spatially continuous variation in a control parameter that shifts spectral
-    transition energies monotonically
-  - The spectral features of interest must have sufficient oscillator strength to produce detectable absorption
-    dips in transmission
-  - The sub-wavelength aperture must be smaller than the smallest spatial feature to be resolved
+  - The sample must exhibit spatially continuous variation in a control parameter
+    that shifts spectral transition energies monotonically
+  - The spectral features of interest must have sufficient oscillator strength to
+    produce detectable absorption dips in transmission
+  - The sub-wavelength aperture must be smaller than the smallest spatial feature
+    to be resolved
   - A spectrally flat reference measurement must be obtainable for transmittance normalization
   failure_modes:
-  - When the spectral shift at a given transition is smaller than the spectral linewidth (e.g., near the
-    endpoints of the composition range where the bowing curve is flat), the transition cannot be spatially
-    resolved
-  - In regions where the sample is defective or absorbing so strongly that transmitted intensity falls
-    below the noise floor, the transmittance normalization fails
-  - When multiple overlapping transitions with different composition dependences are spectrally unresolved,
-    the quadratic fit becomes ill-conditioned and extracted bowing factors are unreliable
+  - When the spectral shift at a given transition is smaller than the spectral linewidth
+    (e.g., near the endpoints of the composition range where the bowing curve is flat),
+    the transition cannot be spatially resolved
+  - In regions where the sample is defective or absorbing so strongly that transmitted
+    intensity falls below the noise floor, the transmittance normalization fails
+  - When multiple overlapping transitions with different composition dependences are
+    spectrally unresolved, the quadratic fit becomes ill-conditioned and extracted
+    bowing factors are unreliable
 sources:
 - id: ARXIV-2201.07732
-  title: Visualization of Band Shifting and Interlayer Coupling in WxMo1-xS2 Alloys using Near-Field Broadband
-    Absorption Microscopy
+  title: Visualization of Band Shifting and Interlayer Coupling in WxMo1-xS2 Alloys
+    using Near-Field Broadband Absorption Microscopy
   url: https://arxiv.org/abs/2201.07732
 solves:
 - P-visualization-of-band-shifting-and-interlayer-coupling-i
@@ -193,6 +212,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

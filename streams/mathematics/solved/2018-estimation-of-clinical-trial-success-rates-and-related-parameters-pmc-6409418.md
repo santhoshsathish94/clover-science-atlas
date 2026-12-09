@@ -12,117 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 3b169368c2781894486181846cb9436b56090727962ed83db3e16588c36e8921
-one_sentence_insight: Tracing each drug's complete development path and imputing missing intermediate
-  phases recovers a true overall success rate of 13.8%, far higher than prior estimates.
-the_trick: The authors recursively reconstruct each drug-indication pair's full development trajectory,
-  determining the maximum observed phase and imputing successful completion of any logically implied intermediate
-  phases (e.g., assuming Phase 2 succeeded when Phase 1 and Phase 3 records exist but Phase 2 is absent).
-  This path-by-path counting applies a conservation law so that each phase transition probability equals
-  the ratio of programs reaching the next phase (observed plus imputed) to programs entering the current
-  phase, eliminating the downward bias caused by missing records.
-counterfactual: Without path reconstruction, missing Phase 2 records for drugs that clearly progressed
-  to Phase 3 would cause the naive method to undercount Phase 2 entries and overcount failures, biasing
-  the estimated overall POS downward by several percentage points. Prior studies using only observed transitions
-  reported POS values of 9.6–10.4% versus the corrected 13.8%.
+one_sentence_insight: Tracing each drug's complete development path and imputing missing
+  intermediate phases recovers a true overall success rate of 13.8%, far higher than
+  prior estimates.
+the_trick: The authors recursively reconstruct each drug-indication pair's full development
+  trajectory, determining the maximum observed phase and imputing successful completion
+  of any logically implied intermediate phases (e.g., assuming Phase 2 succeeded when
+  Phase 1 and Phase 3 records exist but Phase 2 is absent). This path-by-path counting
+  applies a conservation law so that each phase transition probability equals the
+  ratio of programs reaching the next phase (observed plus imputed) to programs entering
+  the current phase, eliminating the downward bias caused by missing records.
+counterfactual: Without path reconstruction, missing Phase 2 records for drugs that
+  clearly progressed to Phase 3 would cause the naive method to undercount Phase 2
+  entries and overcount failures, biasing the estimated overall POS downward by several
+  percentage points. Prior studies using only observed transitions reported POS values
+  of 9.6–10.4% versus the corrected 13.8%.
 enabling_conditions:
-- Large-scale trial database (406,038 data points, 21,143 compounds) from Citeline covering January 2000
-  to October 2015
-- Mandatory trial pre-registration ensuring relatively complete records for the study period
+- Large-scale trial database (406,038 data points, 21,143 compounds) from Citeline
+  covering January 2000 to October 2015
+- Mandatory trial pre-registration ensuring relatively complete records for the study
+  period
 - Automated algorithm capable of recursive path reconstruction without manual curation
-- Termination heuristic with phase-specific thresholds (360/540/900 days) to classify stalled trials
+- Termination heuristic with phase-specific thresholds (360/540/900 days) to classify
+  stalled trials
 problem_structure:
-  objects: Drug-indication pairs, each with an ordered sequence of clinical trial phases (Phase 1, 2,
-    3, Approval) and associated metadata (sponsor type, therapeutic area, biomarker use, start/end dates).
-  unknown: The true probability of success (POS) for each phase transition and overall, conditioned on
-    entering Phase 1, disaggregated by therapeutic group, sponsor type, biomarker use, and time window.
-  constraints: Trial records are incomplete—14.6% of data points lack end-dates, and intermediate phase
-    records are frequently missing even when later phases are observed. Phase transitions must respect
-    ordering (a drug cannot reach Phase 3 without passing through Phases 1 and 2).
-  objective: Recover unbiased estimates of phase-specific and overall POS by correctly counting both observed
-    and logically implied phase transitions across all development paths.
-  regime: Large-sample regime with over 21,000 compounds and 406,038 data points spanning 15 years, where
-    individual record incompleteness is the dominant source of bias rather than sampling noise.
-  invariants: 'Conservation law: POS(k→k+1) equals the ratio of programs reaching Phase k+1 (observed
-    + imputed) to programs entering Phase k (observed + imputed). The product of phase-specific POS values
-    equals the overall POS from Phase 1 to approval.'
+  objects: Drug-indication pairs, each with an ordered sequence of clinical trial
+    phases (Phase 1, 2, 3, Approval) and associated metadata (sponsor type, therapeutic
+    area, biomarker use, start/end dates).
+  unknown: The true probability of success (POS) for each phase transition and overall,
+    conditioned on entering Phase 1, disaggregated by therapeutic group, sponsor type,
+    biomarker use, and time window.
+  constraints: Trial records are incomplete—14.6% of data points lack end-dates, and
+    intermediate phase records are frequently missing even when later phases are observed.
+    Phase transitions must respect ordering (a drug cannot reach Phase 3 without passing
+    through Phases 1 and 2).
+  objective: Recover unbiased estimates of phase-specific and overall POS by correctly
+    counting both observed and logically implied phase transitions across all development
+    paths.
+  regime: Large-sample regime with over 21,000 compounds and 406,038 data points spanning
+    15 years, where individual record incompleteness is the dominant source of bias
+    rather than sampling noise.
+  invariants: 'Conservation law: POS(k→k+1) equals the ratio of programs reaching
+    Phase k+1 (observed + imputed) to programs entering Phase k (observed + imputed).
+    The product of phase-specific POS values equals the overall POS from Phase 1 to
+    approval.'
 failed_attempts:
-- approach: 'Phase-by-phase counting method: computing each transition probability as the ratio of observed
-    transitions to observed programs in that phase, then multiplying probabilities together'
+- approach: 'Phase-by-phase counting method: computing each transition probability
+    as the ratio of observed transitions to observed programs in that phase, then
+    multiplying probabilities together'
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: When intermediate phase records are absent from the database—for example, if Phase 2
-    records are missing for a drug that clearly progressed from Phase 1 to Phase 3—the naive method undercounts
-    the denominator for that phase and overcounts failures, systematically biasing the estimated POS downward.
+  why_it_failed: When intermediate phase records are absent from the database—for
+    example, if Phase 2 records are missing for a drug that clearly progressed from
+    Phase 1 to Phase 3—the naive method undercounts the denominator for that phase
+    and overcounts failures, systematically biasing the estimated POS downward.
   span: s:011
-- approach: Small-dataset manual analysis limited to at most 17,358 phase transitions for 9,200 compounds
+- approach: Small-dataset manual analysis limited to at most 17,358 phase transitions
+    for 9,200 compounds
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior datasets covered only a fraction of the available ClinicalTrials.gov repository
-    (217,000+ entries), making disaggregated analysis by disease, sponsor type, biomarker use, and time
-    infeasible and limiting statistical power.
+  why_it_failed: Prior datasets covered only a fraction of the available ClinicalTrials.gov
+    repository (217,000+ entries), making disaggregated analysis by disease, sponsor
+    type, biomarker use, and time infeasible and limiting statistical power.
   span: s:004
 operator_interface:
   requires:
-  - A totally ordered discrete phase lattice with known monotonic progression semantics (reaching phase
-    k implies passing through all phases < k)
-  - Sufficient observation window elapsed so that terminal outcomes (success or termination) are determinable
-    for all entries
+  - A totally ordered discrete phase lattice with known monotonic progression semantics
+    (reaching phase k implies passing through all phases < k)
+  - Sufficient observation window elapsed so that terminal outcomes (success or termination)
+    are determinable for all entries
   - Each entry uniquely identifiable by a composite key enabling full trajectory reconstruction
   produces:
-  - Multiplicatively consistent phase-transition probabilities satisfying the chain-rule conservation
-    law
+  - Multiplicatively consistent phase-transition probabilities satisfying the chain-rule
+    conservation law
   - Unbiased overall success probability conditioned on entry into the first phase
   conflicts_with:
-  - Observation window too short for terminal outcomes to be determined (boundary-effect upward bias)
-  - Sub-population sample size too small for reliable path reconstruction (forces fallback to naive counting)
+  - Observation window too short for terminal outcomes to be determined (boundary-effect
+    upward bias)
+  - Sub-population sample size too small for reliable path reconstruction (forces
+    fallback to naive counting)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: monotonic_path_completion_imputation
-  abstract_form: 'Given a totally ordered discrete phase lattice and a set of entries each characterized
-    by its maximum observed phase, impute successful completion of all logically implied intermediate
-    phases, then compute transition probabilities as the ratio of completed-to-entered counts at each
-    phase level, yielding multiplicatively consistent (chain-rule-satisfying) transition rates.
+  abstract_form: 'Given a totally ordered discrete phase lattice and a set of entries
+    each characterized by its maximum observed phase, impute successful completion
+    of all logically implied intermediate phases, then compute transition probabilities
+    as the ratio of completed-to-entered counts at each phase level, yielding multiplicatively
+    consistent (chain-rule-satisfying) transition rates.
 
     '
-  before_state: 'A set of entries, each with a partially observed trajectory through a totally ordered
-    discrete phase lattice; some intermediate phases are missing from the record despite being logically
-    implied by the presence of later-phase records.
+  before_state: 'A set of entries, each with a partially observed trajectory through
+    a totally ordered discrete phase lattice; some intermediate phases are missing
+    from the record despite being logically implied by the presence of later-phase
+    records.
 
     '
-  obstacle: 'Direct counting of observed transitions undercounts the denominator at intermediate phases
-    because entries that skipped a recorded phase (but logically passed through it) are invisible to naive
-    enumeration, producing a downward-biased transition probability at each level and a multiplicatively
-    compounded downward bias in the overall success rate.
+  obstacle: 'Direct counting of observed transitions undercounts the denominator at
+    intermediate phases because entries that skipped a recorded phase (but logically
+    passed through it) are invisible to naive enumeration, producing a downward-biased
+    transition probability at each level and a multiplicatively compounded downward
+    bias in the overall success rate.
 
     '
-  transformation: 'For each entry, determine the maximum observed phase level k_max; impute successful
-    completion of every phase j < k_max that lacks an explicit record; then compute each phase-level transition
-    probability as (count of entries reaching phase j+1, observed + imputed) / (count of entries entering
-    phase j, observed + imputed).
+  transformation: 'For each entry, determine the maximum observed phase level k_max;
+    impute successful completion of every phase j < k_max that lacks an explicit record;
+    then compute each phase-level transition probability as (count of entries reaching
+    phase j+1, observed + imputed) / (count of entries entering phase j, observed
+    + imputed).
 
     '
-  invariant_exploited: 'Monotonic progression semantics: reaching phase k logically entails passing through
-    all phases j < k, establishing a conservation law that the product of phase-level transition probabilities
-    equals the ratio of entries reaching the final phase to entries entering the first phase.
+  invariant_exploited: 'Monotonic progression semantics: reaching phase k logically
+    entails passing through all phases j < k, establishing a conservation law that
+    the product of phase-level transition probabilities equals the ratio of entries
+    reaching the final phase to entries entering the first phase.
 
     '
-  cost_paid: 'Imputation assumes monotonic progression (no legitimate phase-skipping); median-duration
-    substitution for missing end-dates introduces a distributional assumption; the termination heuristic
-    requires a domain-specific elapsed-time threshold that may vary across sub-populations.
+  cost_paid: 'Imputation assumes monotonic progression (no legitimate phase-skipping);
+    median-duration substitution for missing end-dates introduces a distributional
+    assumption; the termination heuristic requires a domain-specific elapsed-time
+    threshold that may vary across sub-populations.
 
     '
   preconditions:
   - Phases form a totally ordered lattice with known monotonic progression semantics
-  - Observation window is long enough that terminal outcomes are determinable for the majority of entries
-  - Entry-level records are sufficiently complete to identify maximum observed phase per entry
-  - Sub-population sample size is large enough for path reconstruction to be statistically meaningful
+  - Observation window is long enough that terminal outcomes are determinable for
+    the majority of entries
+  - Entry-level records are sufficiently complete to identify maximum observed phase
+    per entry
+  - Sub-population sample size is large enough for path reconstruction to be statistically
+    meaningful
   failure_modes:
-  - If the observation window is too short, ongoing entries are misclassified as failures, inflating the
-    denominator and upward-biasing the success rate (boundary effect)
-  - If the underlying process is non-monotonic (entries can legitimately skip phases), imputation introduces
-    false transitions and corrupts the conservation law
-  - For sub-populations with very sparse records, path reconstruction becomes infeasible and the method
-    must fall back to naive counting, reintroducing the original bias
+  - If the observation window is too short, ongoing entries are misclassified as failures,
+    inflating the denominator and upward-biasing the success rate (boundary effect)
+  - If the underlying process is non-monotonic (entries can legitimately skip phases),
+    imputation introduces false transitions and corrupts the conservation law
+  - For sub-populations with very sparse records, path reconstruction becomes infeasible
+    and the method must fall back to naive counting, reintroducing the original bias
 sources:
 - id: PMC-6409418
   title: Estimation of clinical trial success rates and related parameters
@@ -168,6 +193,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

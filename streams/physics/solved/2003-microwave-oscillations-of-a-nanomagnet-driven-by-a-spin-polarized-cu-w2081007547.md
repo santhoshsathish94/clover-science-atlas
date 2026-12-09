@@ -12,136 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c0c2499231e86563ae35ef39def2411d9b87c2d3880d133c64dbfe29aa803732
-one_sentence_insight: A spin-polarized DC current can drive coherent microwave-frequency precession of
-  a nanomagnet's free-layer moment, directly converting electrical current into sustained magnetic oscillations
-  without any external microwave field.
-the_trick: Fabricate a Co/Cu/Co spin-valve nanopillar with an elliptical cross-section (130 nm × 70 nm)
-  so that a spin-polarized DC current exerts torque on the thin free Co layer, and detect the resulting
-  time-varying magnetoresistance via a heterodyne mixer circuit. The heterodyne scheme avoids exposing
-  the sample to any large high-frequency magnetic field that would perturb the very magnetization dynamics
-  being measured, enabling direct spectroscopic observation of the microwave power spectra.
-counterfactual: Without the heterodyne detection scheme—specifically without the absence of a large external
-  HF field that would alter the magnet's dynamics—the coherent oscillatory modes predicted by theory would
-  have remained only indirectly inferred rather than directly measured. Prior experiments could detect
-  that resistance changed but could never spectroscopically resolve the oscillation modes, their frequencies,
+one_sentence_insight: A spin-polarized DC current can drive coherent microwave-frequency
+  precession of a nanomagnet's free-layer moment, directly converting electrical current
+  into sustained magnetic oscillations without any external microwave field.
+the_trick: Fabricate a Co/Cu/Co spin-valve nanopillar with an elliptical cross-section
+  (130 nm × 70 nm) so that a spin-polarized DC current exerts torque on the thin free
+  Co layer, and detect the resulting time-varying magnetoresistance via a heterodyne
+  mixer circuit. The heterodyne scheme avoids exposing the sample to any large high-frequency
+  magnetic field that would perturb the very magnetization dynamics being measured,
+  enabling direct spectroscopic observation of the microwave power spectra.
+counterfactual: Without the heterodyne detection scheme—specifically without the absence
+  of a large external HF field that would alter the magnet's dynamics—the coherent
+  oscillatory modes predicted by theory would have remained only indirectly inferred
+  rather than directly measured. Prior experiments could detect that resistance changed
+  but could never spectroscopically resolve the oscillation modes, their frequencies,
   or their power levels.
 enabling_conditions:
-- Elliptical nanopillar geometry (130 nm × 70 nm) with a Co/Cu/Co spin-valve stack enabling spin-transfer
-  torque on a well-defined single-domain free layer
-- Heterodyne mixer detection circuit (25–100 MHz output filter, ~200 MHz resolution) that measures microwave
-  power without perturbing magnetization dynamics
-- Static in-plane bias field applied a few degrees off the easy axis to break symmetry and produce fundamental-frequency
-  signal
-- DC current bias large enough to exceed the threshold for sustained precession (above ~2.0 mA for sample
-  1)
+- Elliptical nanopillar geometry (130 nm × 70 nm) with a Co/Cu/Co spin-valve stack
+  enabling spin-transfer torque on a well-defined single-domain free layer
+- Heterodyne mixer detection circuit (25–100 MHz output filter, ~200 MHz resolution)
+  that measures microwave power without perturbing magnetization dynamics
+- Static in-plane bias field applied a few degrees off the easy axis to break symmetry
+  and produce fundamental-frequency signal
+- DC current bias large enough to exceed the threshold for sustained precession (above
+  ~2.0 mA for sample 1)
 problem_structure:
-  objects: A ferromagnetic nanoscale spin-valve pillar (fixed Co layer, nonmagnetic Cu spacer, free Co
-    layer) whose free-layer magnetization is a macrospin subject to spin-transfer torque, applied field,
-    anisotropy, and demagnetizing fields.
-  unknown: The spectrum of coherent magnetization-dynamics modes (precession frequencies, harmonic structure,
-    microwave power) driven by a DC spin-polarized current, and the current/field thresholds separating
-    distinct dynamical regimes.
-  constraints: The measurement must not perturb the dynamics with large external HF fields; the free layer
-    is sub-100 nm and assumed single-domain; the applied static field must break easy-axis symmetry to
-    access the fundamental precession frequency; current must remain below thresholds where fixed-layer
-    dynamics contaminate the signal.
-  objective: Directly identify and spectroscopically characterize the microwave-frequency magnetic oscillation
-    modes excited by spin-transfer torque, map their stability as a function of DC current and applied
-    field, and confirm agreement with a single-domain spin-transfer-torque model.
-  regime: Nanoscale ferromagnetic multilayer at room temperature, sub-micron lateral dimensions, DC currents
-    in the 0–6 mA range, static in-plane fields of 0–5 kOe, and microwave frequencies of 1–20 GHz.
-  invariants: Total angular momentum of the coupled fixed-free spin system (modulo spin-transfer torque
-    input); the fixed-layer magnetization direction remains pinned by its large anisotropy and exchange
-    bias; the device resistance depends only on the relative angle between fixed and free layer moments
-    (magnetoresistance).
+  objects: A ferromagnetic nanoscale spin-valve pillar (fixed Co layer, nonmagnetic
+    Cu spacer, free Co layer) whose free-layer magnetization is a macrospin subject
+    to spin-transfer torque, applied field, anisotropy, and demagnetizing fields.
+  unknown: The spectrum of coherent magnetization-dynamics modes (precession frequencies,
+    harmonic structure, microwave power) driven by a DC spin-polarized current, and
+    the current/field thresholds separating distinct dynamical regimes.
+  constraints: The measurement must not perturb the dynamics with large external HF
+    fields; the free layer is sub-100 nm and assumed single-domain; the applied static
+    field must break easy-axis symmetry to access the fundamental precession frequency;
+    current must remain below thresholds where fixed-layer dynamics contaminate the
+    signal.
+  objective: Directly identify and spectroscopically characterize the microwave-frequency
+    magnetic oscillation modes excited by spin-transfer torque, map their stability
+    as a function of DC current and applied field, and confirm agreement with a single-domain
+    spin-transfer-torque model.
+  regime: Nanoscale ferromagnetic multilayer at room temperature, sub-micron lateral
+    dimensions, DC currents in the 0–6 mA range, static in-plane fields of 0–5 kOe,
+    and microwave frequencies of 1–20 GHz.
+  invariants: Total angular momentum of the coupled fixed-free spin system (modulo
+    spin-transfer torque input); the fixed-layer magnetization direction remains pinned
+    by its large anisotropy and exchange bias; the device resistance depends only
+    on the relative angle between fixed and free layer moments (magnetoresistance).
 failed_attempts:
-- approach: Exposing the sample to a large external high-frequency magnetic field to probe spin-transfer-driven
-    oscillations
+- approach: Exposing the sample to a large external high-frequency magnetic field
+    to probe spin-transfer-driven oscillations
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The large external HF magnetic field used in earlier measurement schemes altered the
-    very magnetization dynamics under investigation, making it impossible to distinguish intrinsic spin-transfer-driven
-    precession from field-driven response.
+  why_it_failed: The large external HF magnetic field used in earlier measurement
+    schemes altered the very magnetization dynamics under investigation, making it
+    impossible to distinguish intrinsic spin-transfer-driven precession from field-driven
+    response.
   span: s:003
-- approach: Inferring dynamical states indirectly from resistance switching or domain reversal signatures
+- approach: Inferring dynamical states indirectly from resistance switching or domain
+    reversal signatures
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Earlier studies provided only indirect evidence for dynamical states—such as current-induced
-    switching or resistance changes—but never directly resolved the microwave spectra emitted by a current-driven
-    nanomagnet, leaving oscillation modes, frequencies, and power levels unconfirmed.
+  why_it_failed: Earlier studies provided only indirect evidence for dynamical states—such
+    as current-induced switching or resistance changes—but never directly resolved
+    the microwave spectra emitted by a current-driven nanomagnet, leaving oscillation
+    modes, frequencies, and power levels unconfirmed.
   span: s:001
 operator_interface:
   requires:
-  - A two-state coupled system where a DC drive through one state exerts torque on a second state
-  - A readout observable whose value depends on the relative orientation of the two coupled states
-  - A detection bandwidth sufficient to resolve the expected oscillation frequency range
-  - Ability to apply a static symmetry-breaking bias to expose fundamental-frequency signal
+  - A two-state coupled system where a DC drive through one state exerts torque on
+    a second state
+  - A readout observable whose value depends on the relative orientation of the two
+    coupled states
+  - A detection bandwidth sufficient to resolve the expected oscillation frequency
+    range
+  - Ability to apply a static symmetry-breaking bias to expose fundamental-frequency
+    signal
   produces:
-  - Direct microwave-frequency power spectrum of a driven oscillator without external high-frequency perturbation
-  - Dynamical stability diagram mapping distinct operating regimes as a function of drive amplitude and
-    bias
-  - Fitted physical parameters (effective magnetization, anisotropy, coupling) from frequency-vs-bias
-    dispersion
+  - Direct microwave-frequency power spectrum of a driven oscillator without external
+    high-frequency perturbation
+  - Dynamical stability diagram mapping distinct operating regimes as a function of
+    drive amplitude and bias
+  - Fitted physical parameters (effective magnetization, anisotropy, coupling) from
+    frequency-vs-bias dispersion
   conflicts_with:
-  - When drive amplitude exceeds reproducibility threshold and higher-order modes become sample-dependent
-  - When the single-domain approximation breaks down and multi-mode or non-uniform dynamics dominate
+  - When drive amplitude exceeds reproducibility threshold and higher-order modes
+    become sample-dependent
+  - When the single-domain approximation breaks down and multi-mode or non-uniform
+    dynamics dominate
   - When the symmetry-breaking bias is zero and only even harmonics are detectable
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: non_perturbing_drive_and_spectral_readout
-  abstract_form: 'A DC drive applied through a coupling interface between two coupled bistable states
-    excites sustained coherent oscillation of the second state, and a heterodyne detection scheme extracts
-    the oscillation spectrum without introducing a perturbing field that would alter the dynamics under
-    measurement.
+  abstract_form: 'A DC drive applied through a coupling interface between two coupled
+    bistable states excites sustained coherent oscillation of the second state, and
+    a heterodyne detection scheme extracts the oscillation spectrum without introducing
+    a perturbing field that would alter the dynamics under measurement.
 
     '
-  before_state: 'A two-state coupled system where theory predicts that a steady DC drive can excite coherent
-    oscillatory modes in the second state, but no measurement technique exists that can resolve those
-    modes without a high-frequency probe that perturbs the very dynamics being measured.
+  before_state: 'A two-state coupled system where theory predicts that a steady DC
+    drive can excite coherent oscillatory modes in the second state, but no measurement
+    technique exists that can resolve those modes without a high-frequency probe that
+    perturbs the very dynamics being measured.
 
     '
-  obstacle: 'The only available detection methods require exposing the system to a large external high-frequency
-    field, which alters the magnetization dynamics under investigation, and prior indirect evidence (switching,
-    resistance changes) cannot spectroscopically identify oscillation modes, their frequencies, or their
-    power levels.
+  obstacle: 'The only available detection methods require exposing the system to a
+    large external high-frequency field, which alters the magnetization dynamics under
+    investigation, and prior indirect evidence (switching, resistance changes) cannot
+    spectroscopically identify oscillation modes, their frequencies, or their power
+    levels.
 
     '
-  transformation: '(1) Fabricate a two-state coupled nanostructure with a DC-biased drive path through
-    the first state that exerts torque on the second state. (2) Exploit a readout observable whose value
-    depends on the relative configuration of the two states, converting oscillation into a time-varying
-    electrical signal under DC bias. (3) Apply a static symmetry-breaking bias to expose fundamental-frequency
-    components. (4) Detect the resulting signal via a heterodyne mixer circuit that down-converts to a
-    resolvable bandwidth without applying any large high-frequency field to the sample.
+  transformation: '(1) Fabricate a two-state coupled nanostructure with a DC-biased
+    drive path through the first state that exerts torque on the second state. (2)
+    Exploit a readout observable whose value depends on the relative configuration
+    of the two states, converting oscillation into a time-varying electrical signal
+    under DC bias. (3) Apply a static symmetry-breaking bias to expose fundamental-frequency
+    components. (4) Detect the resulting signal via a heterodyne mixer circuit that
+    down-converts to a resolvable bandwidth without applying any large high-frequency
+    field to the sample.
 
     '
-  invariant_exploited: 'The readout observable (magnetoresistance) depends only on the relative angle
-    between the two coupled states, so oscillation of the driven state produces a measurable electrical
-    signal without requiring any external oscillating probe; the heterodyne detection preserves this non-perturbative
-    property by measuring only the down-converted output.
+  invariant_exploited: 'The readout observable (magnetoresistance) depends only on
+    the relative angle between the two coupled states, so oscillation of the driven
+    state produces a measurable electrical signal without requiring any external oscillating
+    probe; the heterodyne detection preserves this non-perturbative property by measuring
+    only the down-converted output.
 
     '
-  cost_paid: 'Requires nanoscale fabrication with precise layer-by-layer control; limited frequency resolution
-    (~200 MHz) set by the heterodyne filter bandwidth; signal is only measurable above a threshold precession
-    angle (~10°); reproducibility degrades at high drive amplitudes where higher-order or non-uniform
-    modes emerge; the single-domain model used for interpretation does not capture low-frequency background
-    fluctuations in the large-amplitude regime.
+  cost_paid: 'Requires nanoscale fabrication with precise layer-by-layer control;
+    limited frequency resolution (~200 MHz) set by the heterodyne filter bandwidth;
+    signal is only measurable above a threshold precession angle (~10°); reproducibility
+    degrades at high drive amplitudes where higher-order or non-uniform modes emerge;
+    the single-domain model used for interpretation does not capture low-frequency
+    background fluctuations in the large-amplitude regime.
 
     '
   preconditions:
-  - Two coupled states exist where a DC current through one state exerts a torque on the other
-  - A readout observable exists whose value depends on the relative orientation of the two states
-  - A static symmetry-breaking bias can be applied to expose fundamental-frequency signal
-  - The detection bandwidth can be tuned to cover the expected oscillation frequency range
-  - The driven state can be approximated as a single coherent mode (single-domain regime)
+  - Two coupled states exist where a DC current through one state exerts a torque
+    on the other
+  - A readout observable exists whose value depends on the relative orientation of
+    the two states
+  - A static symmetry-breaking bias can be applied to expose fundamental-frequency
+    signal
+  - The detection bandwidth can be tuned to cover the expected oscillation frequency
+    range
+  - The driven state can be approximated as a single coherent mode (single-domain
+    regime)
   failure_modes:
-  - At drive amplitudes beyond a reproducibility threshold, additional modes appear that are sample-dependent
-    and not captured by the single-domain model
-  - When the symmetry-breaking bias is zero, only even harmonics are detectable and the fundamental mode
-    is invisible
-  - When the driven state departs from uniform single-domain precession into large-angle or multi-mode
-    dynamics, the simple frequency formula no longer fits and low-frequency backgrounds obscure the spectrum
-  - If the coupling between the two states is too weak, the drive torque is insufficient to overcome damping
-    and no sustained oscillation is excited
+  - At drive amplitudes beyond a reproducibility threshold, additional modes appear
+    that are sample-dependent and not captured by the single-domain model
+  - When the symmetry-breaking bias is zero, only even harmonics are detectable and
+    the fundamental mode is invisible
+  - When the driven state departs from uniform single-domain precession into large-angle
+    or multi-mode dynamics, the simple frequency formula no longer fits and low-frequency
+    backgrounds obscure the spectrum
+  - If the coupling between the two states is too weak, the drive torque is insufficient
+    to overcome damping and no sustained oscillation is excited
 sources:
 - id: W2081007547
   title: Microwave oscillations of a nanomagnet driven by a spin-polarized current
@@ -187,6 +214,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

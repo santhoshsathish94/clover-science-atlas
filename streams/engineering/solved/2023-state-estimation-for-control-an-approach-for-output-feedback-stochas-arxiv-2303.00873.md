@@ -12,149 +12,176 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 480dbedc287d3fb5dc2f2bbc4892b6268dce2e712205f77564f554f8164602d0
-one_sentence_insight: Pick the best initial-state candidate from a particle filter by scoring each under
-  a fixed nominal controller, sidestepping intractable stochastic dynamic programming.
-the_trick: Instead of optimizing over control sequences directly, the method reparameterizes the decision
-  as a choice of initial state x₀' fed into a given nominal feedback controller κ, letting the control
-  law be determined indirectly through the state selection. Each candidate is then evaluated by rolling
-  out both closed-loop and open-loop trajectories under κ and comparing their constraint-violation rates
-  and expected cost, turning a stochastic optimal control problem into a simple selection problem over
-  a finite particle set.
-counterfactual: Without this decoupling, one must propagate full conditional densities at every time step
-  via stochastic dynamic programming, which is computationally intractable in all but the simplest cases.
-  The optimal control law becomes feedback-only and cannot be precomputed along a horizon because it depends
-  on anticipated measurements and conditional density propagation.
+one_sentence_insight: Pick the best initial-state candidate from a particle filter
+  by scoring each under a fixed nominal controller, sidestepping intractable stochastic
+  dynamic programming.
+the_trick: Instead of optimizing over control sequences directly, the method reparameterizes
+  the decision as a choice of initial state x₀' fed into a given nominal feedback
+  controller κ, letting the control law be determined indirectly through the state
+  selection. Each candidate is then evaluated by rolling out both closed-loop and
+  open-loop trajectories under κ and comparing their constraint-violation rates and
+  expected cost, turning a stochastic optimal control problem into a simple selection
+  problem over a finite particle set.
+counterfactual: Without this decoupling, one must propagate full conditional densities
+  at every time step via stochastic dynamic programming, which is computationally
+  intractable in all but the simplest cases. The optimal control law becomes feedback-only
+  and cannot be precomputed along a horizon because it depends on anticipated measurements
+  and conditional density propagation.
 enabling_conditions:
-- A nominal full-state-feedback control law κ(x) is given, though not necessarily optimal or stabilizing
-- The initial state is represented by a particle density (finite sample set) rather than a parametric
-  distribution
+- A nominal full-state-feedback control law κ(x) is given, though not necessarily
+  optimal or stabilizing
+- The initial state is represented by a particle density (finite sample set) rather
+  than a parametric distribution
 - Disturbances are i.i.d. and their distribution is known or samplable
-- An acceptable probabilistic constraint violation rate ε is specified, allowing statistical rather than
-  hard feasibility
-- The particle filter is sufficiently spread (accessible system) so that different candidates yield meaningfully
-  different control sequences
+- An acceptable probabilistic constraint violation rate ε is specified, allowing statistical
+  rather than hard feasibility
+- The particle filter is sufficiently spread (accessible system) so that different
+  candidates yield meaningfully different control sequences
 problem_structure:
-  objects: Discrete-time nonlinear state-space system with state x, input u, i.i.d. disturbance w; a finite
-    particle set Ξ = {ξⁱ} representing the initial-state density; a nominal feedback controller κ; a finite
-    prediction horizon N; M Monte Carlo sample realizations per candidate.
-  unknown: A single candidate initial state x₀* selected from the particle set that yields finite-horizon
-    feasibility and minimal expected open-loop cost under the nominal controller.
-  constraints: State and input must satisfy hard constraints X and U with at most an acceptable violation
-    rate ε; the selected candidate must belong to the statistically feasible set X₀ᵋ identified via sample-average
-    violation rates; sample complexity M must satisfy M ≥ (1/(2(ε−α)²)) log(L/δ) for confidence 1−δ.
-  objective: Minimize the expected open-loop cost J_c(x₀') = E[Σ ℓₖ(xₖ'', κ(xₖ'))] over the feasible candidate
-    set X₀ᵋ, where cost is averaged over noise realizations and the initial-state distribution.
-  regime: Finite-horizon, finite-particle regime with O(NL log L) per-step complexity; for linear-quadratic-polyhedral
-    special cases the problem reduces exactly to a quadratic program in ℝʳˣ with no sampling needed.
-  invariants: The closed-loop dynamics under κ are fixed once κ is given; the noise distribution W is
-    i.i.d. and known; the particle set Ξ is the sole representation of initial-state uncertainty; the
-    feasibility tolerance α is strictly less than ε.
+  objects: Discrete-time nonlinear state-space system with state x, input u, i.i.d.
+    disturbance w; a finite particle set Ξ = {ξⁱ} representing the initial-state density;
+    a nominal feedback controller κ; a finite prediction horizon N; M Monte Carlo
+    sample realizations per candidate.
+  unknown: A single candidate initial state x₀* selected from the particle set that
+    yields finite-horizon feasibility and minimal expected open-loop cost under the
+    nominal controller.
+  constraints: State and input must satisfy hard constraints X and U with at most
+    an acceptable violation rate ε; the selected candidate must belong to the statistically
+    feasible set X₀ᵋ identified via sample-average violation rates; sample complexity
+    M must satisfy M ≥ (1/(2(ε−α)²)) log(L/δ) for confidence 1−δ.
+  objective: Minimize the expected open-loop cost J_c(x₀') = E[Σ ℓₖ(xₖ'', κ(xₖ'))]
+    over the feasible candidate set X₀ᵋ, where cost is averaged over noise realizations
+    and the initial-state distribution.
+  regime: Finite-horizon, finite-particle regime with O(NL log L) per-step complexity;
+    for linear-quadratic-polyhedral special cases the problem reduces exactly to a
+    quadratic program in ℝʳˣ with no sampling needed.
+  invariants: The closed-loop dynamics under κ are fixed once κ is given; the noise
+    distribution W is i.i.d. and known; the particle set Ξ is the sole representation
+    of initial-state uncertainty; the feasibility tolerance α is strictly less than
+    ε.
 failed_attempts:
 - approach: Stochastic dynamic programming with full conditional density propagation
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Propagating full conditional densities at each time step via stochastic dynamic programming
-    is computationally intractable in all but the simplest cases, because the optimal control law is feedback-only
-    and depends on anticipated measurements and conditional density propagation that cannot be precomputed
-    along a horizon.
+  why_it_failed: Propagating full conditional densities at each time step via stochastic
+    dynamic programming is computationally intractable in all but the simplest cases,
+    because the optimal control law is feedback-only and depends on anticipated measurements
+    and conditional density propagation that cannot be precomputed along a horizon.
   span: s:006
 - approach: Open-loop MPC equivalence exploited in deterministic settings
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Standard MPC relies on open-loop optimization which is computationally manageable, but
-    the equivalence between open-loop and closed-loop solutions breaks down under stochasticity, leaving
-    open-loop formulations unable to capture the feedback structure required for robust constraint satisfaction.
+  why_it_failed: Standard MPC relies on open-loop optimization which is computationally
+    manageable, but the equivalence between open-loop and closed-loop solutions breaks
+    down under stochasticity, leaving open-loop formulations unable to capture the
+    feedback structure required for robust constraint satisfaction.
   span: s:005
-- approach: Wide-sense methods using moment approximations and explicit probing with variance-based cost
-    terms
+- approach: Wide-sense methods using moment approximations and explicit probing with
+    variance-based cost terms
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approximate approaches do not cleanly separate the state-selection decision from
-    the control decision, leaving a persistent gap between intractable optimality and convenient suboptimality
-    without a principled mechanism to bridge the two.
+  why_it_failed: These approximate approaches do not cleanly separate the state-selection
+    decision from the control decision, leaving a persistent gap between intractable
+    optimality and convenient suboptimality without a principled mechanism to bridge
+    the two.
   span: s:008
-- approach: Scenario-based stochastic MPC that drops active learning to permit open-loop solutions
+- approach: Scenario-based stochastic MPC that drops active learning to permit open-loop
+    solutions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: By dropping active learning to permit open-loop solutions, these methods sacrifice the
-    ability to adapt control actions to realized measurements, which is essential when the state is only
-    partially observed and the optimal law is inherently feedback-dependent.
+  why_it_failed: By dropping active learning to permit open-loop solutions, these
+    methods sacrifice the ability to adapt control actions to realized measurements,
+    which is essential when the state is only partially observed and the optimal law
+    is inherently feedback-dependent.
   span: s:008
 operator_interface:
   requires:
-  - A particle-based density representation of the uncertain initial state (finite sample set with known
-    weights)
-  - A nominal feedback controller (not necessarily optimal or stabilizing) defined over the state space
-  - A known stochastic transition function and bounded constraint sets for state and input
-  - A finite prediction horizon N and a specified acceptable violation tolerance ε ∈ [0,1)
+  - A particle-based density representation of the uncertain initial state (finite
+    sample set with known weights)
+  - A nominal feedback controller (not necessarily optimal or stabilizing) defined
+    over the state space
+  - A known stochastic transition function and bounded constraint sets for state and
+    input
+  - A finite prediction horizon N and a specified acceptable violation tolerance ε
+    ∈ [0,1)
   produces:
-  - A single selected initial-state candidate from the particle set that is feasible with high probability
-    and minimizes expected finite-horizon cost under the nominal controller
-  - A probabilistic feasibility guarantee with sample complexity O(log L) for the number of noise realizations
-    per candidate
-  - In the linear-quadratic-polyhedral special case, an exact quadratic-program reduction with no sampling
-    required
+  - A single selected initial-state candidate from the particle set that is feasible
+    with high probability and minimizes expected finite-horizon cost under the nominal
+    controller
+  - A probabilistic feasibility guarantee with sample complexity O(log L) for the
+    number of noise realizations per candidate
+  - In the linear-quadratic-polyhedral special case, an exact quadratic-program reduction
+    with no sampling required
   conflicts_with:
   - Systems where the particle filter is too localized to span diverse feasible trajectories
-  - Systems lacking accessibility from process noise, making control sequences insensitive to the initial-state
-    choice
+  - Systems lacking accessibility from process noise, making control sequences insensitive
+    to the initial-state choice
   - High-dimensional state spaces where the required particle count L grows prohibitively
-  - Problems requiring true optimality rather than suboptimality relative to a given nominal controller
+  - Problems requiring true optimality rather than suboptimality relative to a given
+    nominal controller
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a joint optimization over control sequences and state estimates with a single-level
-    optimization over initial-state candidates, where each candidate is evaluated by rolling out a fixed
-    nominal controller over a finite horizon and scoring the resulting trajectory ensemble.
+  abstract_form: 'Replace a joint optimization over control sequences and state estimates
+    with a single-level optimization over initial-state candidates, where each candidate
+    is evaluated by rolling out a fixed nominal controller over a finite horizon and
+    scoring the resulting trajectory ensemble.
 
     '
-  before_state: 'A partially observed stochastic system with a particle-based initial-state density, a
-    nominal feedback controller, and constraint sets on both state and input, requiring a decision that
-    jointly accounts for state uncertainty and future control action.
+  before_state: 'A partially observed stochastic system with a particle-based initial-state
+    density, a nominal feedback controller, and constraint sets on both state and
+    input, requiring a decision that jointly accounts for state uncertainty and future
+    control action.
 
     '
-  obstacle: 'The optimal solution requires propagating full conditional densities at every time step via
-    stochastic dynamic programming, which is computationally intractable; the standard equivalence between
-    open-loop and closed-loop solutions breaks down under stochasticity, and no prior method cleanly separates
-    the state-selection decision from the control decision.
+  obstacle: 'The optimal solution requires propagating full conditional densities
+    at every time step via stochastic dynamic programming, which is computationally
+    intractable; the standard equivalence between open-loop and closed-loop solutions
+    breaks down under stochasticity, and no prior method cleanly separates the state-selection
+    decision from the control decision.
 
     '
-  transformation: 'For each candidate initial state drawn from the particle set, generate M closed-loop
-    rollouts under the nominal controller to produce control sequences, then replay those control sequences
-    from independently sampled initial states to obtain open-loop evaluation trajectories; compute sample-average
-    constraint violation rates to identify a feasible subset, then select the candidate minimizing the
-    expected open-loop cost over that subset.
+  transformation: 'For each candidate initial state drawn from the particle set, generate
+    M closed-loop rollouts under the nominal controller to produce control sequences,
+    then replay those control sequences from independently sampled initial states
+    to obtain open-loop evaluation trajectories; compute sample-average constraint
+    violation rates to identify a feasible subset, then select the candidate minimizing
+    the expected open-loop cost over that subset.
 
     '
-  invariant_exploited: 'The linearity of the expected cost in the initial-state candidate under linear
-    dynamics and quadratic cost, which reduces the selection problem to a quadratic program; more generally,
-    the concentration of sample-average constraint violation rates around their true probabilities (Hoeffding-type
-    bound) ensures that O(log L) samples suffice for a high-probability feasibility guarantee.
+  invariant_exploited: 'The linearity of the expected cost in the initial-state candidate
+    under linear dynamics and quadratic cost, which reduces the selection problem
+    to a quadratic program; more generally, the concentration of sample-average constraint
+    violation rates around their true probabilities (Hoeffding-type bound) ensures
+    that O(log L) samples suffice for a high-probability feasibility guarantee.
 
     '
-  cost_paid: 'Computational cost of O(N L log L) per time step (parallelizable over both particle index
-    and sample index); inherent suboptimality because the method evaluates a given nominal controller
-    rather than optimizing over all admissible control laws; dependence on particle-filter quality for
-    the richness of the candidate set.
+  cost_paid: 'Computational cost of O(N L log L) per time step (parallelizable over
+    both particle index and sample index); inherent suboptimality because the method
+    evaluates a given nominal controller rather than optimizing over all admissible
+    control laws; dependence on particle-filter quality for the richness of the candidate
+    set.
 
     '
   preconditions:
   - The initial-state uncertainty is representable as a finite weighted particle set
-  - A nominal feedback controller is available (optimality, stability, and recursive feasibility are not
-    required)
+  - A nominal feedback controller is available (optimality, stability, and recursive
+    feasibility are not required)
   - The transition function is known and disturbances are i.i.d. with known distribution
-  - Constraint sets are bounded and the acceptable violation rate ε is specified a priori
+  - Constraint sets are bounded and the acceptable violation rate ε is specified a
+    priori
   failure_modes:
-  - Particle filter collapse or excessive localization prevents discovery of diverse feasible trajectories,
-    starving the candidate set
-  - Lack of system accessibility from process noise renders control sequences insensitive to the initial-state
-    choice, making the selection uninformative
-  - High-dimensional state spaces require exponential growth in particle count, making the approach computationally
-    infeasible
-  - The selected solution is inherently suboptimal relative to the true stochastic optimum because it
-    is constrained to the nominal controller's feedback law
+  - Particle filter collapse or excessive localization prevents discovery of diverse
+    feasible trajectories, starving the candidate set
+  - Lack of system accessibility from process noise renders control sequences insensitive
+    to the initial-state choice, making the selection uninformative
+  - High-dimensional state spaces require exponential growth in particle count, making
+    the approach computationally infeasible
+  - The selected solution is inherently suboptimal relative to the true stochastic
+    optimum because it is constrained to the nominal controller's feedback law
 sources:
 - id: ARXIV-2303.00873
-  title: 'State estimation for control: an approach for output-feedback stochastic MPC'
+  title: 'State estimation for control: an approach for output-feedback stochastic
+    MPC'
   url: https://arxiv.org/abs/2303.00873
 solves:
 - P-state-estimation-for-control-an-approach-for-output-feed
@@ -196,6 +223,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

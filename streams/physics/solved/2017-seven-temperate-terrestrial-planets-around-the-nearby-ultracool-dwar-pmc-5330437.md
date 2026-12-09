@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5330437
 kind: solved_problem
-title: Seven temperate terrestrial planets around the nearby ultracool dwarf star TRAPPIST-1
+title: Seven temperate terrestrial planets around the nearby ultracool dwarf star
+  TRAPPIST-1
 year: 2017
 streams:
 - physics
@@ -12,136 +13,160 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 8c530b9491c9eea48abbb3aed88051f3f6c4f892557678cf9c98b08d7dfd6209
-one_sentence_insight: A 20-day continuous Spitzer light curve at 4.5 μm captured 34 clear transits, unambiguously
-  resolving four new planets from blended signals in a compact system.
-the_trick: The near-continuous, high-precision Spitzer photometry at 4.5 μm—where stellar limb-darkening
-  is minimal—produced a dense, unfragmented light curve in which each planet's transits repeated enough
-  times to establish unambiguous periodicity. Combined with ground-based follow-up, this allowed a global
-  MCMC fit that simultaneously constrained orbital parameters and transit timing variations arising from
-  near-resonant gravitational interactions between planets.
-counterfactual: Without the 20-day continuous Spitzer campaign, the four new planets would have remained
-  buried in ambiguous, blended transit-like signals indistinguishable from noise or stellar variability,
-  and the system would have remained at three known planets.
+one_sentence_insight: A 20-day continuous Spitzer light curve at 4.5 μm captured 34
+  clear transits, unambiguously resolving four new planets from blended signals in
+  a compact system.
+the_trick: The near-continuous, high-precision Spitzer photometry at 4.5 μm—where
+  stellar limb-darkening is minimal—produced a dense, unfragmented light curve in
+  which each planet's transits repeated enough times to establish unambiguous periodicity.
+  Combined with ground-based follow-up, this allowed a global MCMC fit that simultaneously
+  constrained orbital parameters and transit timing variations arising from near-resonant
+  gravitational interactions between planets.
+counterfactual: Without the 20-day continuous Spitzer campaign, the four new planets
+  would have remained buried in ambiguous, blended transit-like signals indistinguishable
+  from noise or stellar variability, and the system would have remained at three known
+  planets.
 enabling_conditions:
-- 20-day continuous, near-uninterrupted photometric monitoring from a space-based platform (Spitzer) free
-  from atmospheric noise and day/night gaps
-- Observation at 4.5 μm where stellar limb-darkening is minimal, reducing model degeneracy in transit
-  shape fitting
-- Compact multi-planet system with near-resonant orbital periods producing large TTV amplitudes (2–30+
-  minutes) that encode planet masses
-- Sufficient number of unique transits per planet within the observation window, with consistent transit
-  shapes enabling period identification
-- Ground-based follow-up photometry (TRAPPIST-South, TRAPPIST-North, UKIRT, WHT, Liverpool) supplementing
-  Spitzer coverage
+- 20-day continuous, near-uninterrupted photometric monitoring from a space-based
+  platform (Spitzer) free from atmospheric noise and day/night gaps
+- Observation at 4.5 μm where stellar limb-darkening is minimal, reducing model degeneracy
+  in transit shape fitting
+- Compact multi-planet system with near-resonant orbital periods producing large TTV
+  amplitudes (2–30+ minutes) that encode planet masses
+- Sufficient number of unique transits per planet within the observation window, with
+  consistent transit shapes enabling period identification
+- Ground-based follow-up photometry (TRAPPIST-South, TRAPPIST-North, UKIRT, WHT, Liverpool)
+  supplementing Spitzer coverage
 problem_structure:
-  objects: Photometric time-series light curves (flux vs. time) of an ultracool dwarf star, containing
-    superimposed periodic transit dips from multiple orbiting planets, plus derived transit timing measurements
-    (mid-transit epochs) and N-body dynamical state vectors (masses, periods, eccentricity vectors).
-  unknown: The number of planets, their orbital periods, transit depths, mid-transit timings, and—via
-    TTV modeling—the planet masses and eccentricities.
-  constraints: Sparse, fragmented, moderate-SNR ground-based photometry; blended transit signals from
-    multiple planets overlapping in time; limb-darkening model dependence; degeneracy among period solutions;
-    TTV solutions non-unique when non-circular orbits are permitted.
-  objective: Uniquely identify each planet's orbital period from the set of observed transit-like dips,
-    then constrain planet masses and eccentricities by fitting the gravitational TTV signal, all while
-    ensuring long-term dynamical stability.
-  regime: A compact, near-resonant multi-planet system (period ratios close to small-integer ratios) around
-    a very low-mass star (0.08 M☉), observed over a window (20 days) comparable to but shorter than the
-    outer planets' orbital periods, with transit SNR sufficient for timing but marginal for shape discrimination.
-  invariants: Orbital period ratios remain near-resonant (8:5, 5:3, 3:2, 3:2, 4:3); transit depths and
-    durations are consistent across repeated observations of the same planet; the total number of transits
-    observed per planet is conserved across the combined ground + space dataset.
+  objects: Photometric time-series light curves (flux vs. time) of an ultracool dwarf
+    star, containing superimposed periodic transit dips from multiple orbiting planets,
+    plus derived transit timing measurements (mid-transit epochs) and N-body dynamical
+    state vectors (masses, periods, eccentricity vectors).
+  unknown: The number of planets, their orbital periods, transit depths, mid-transit
+    timings, and—via TTV modeling—the planet masses and eccentricities.
+  constraints: Sparse, fragmented, moderate-SNR ground-based photometry; blended transit
+    signals from multiple planets overlapping in time; limb-darkening model dependence;
+    degeneracy among period solutions; TTV solutions non-unique when non-circular
+    orbits are permitted.
+  objective: Uniquely identify each planet's orbital period from the set of observed
+    transit-like dips, then constrain planet masses and eccentricities by fitting
+    the gravitational TTV signal, all while ensuring long-term dynamical stability.
+  regime: A compact, near-resonant multi-planet system (period ratios close to small-integer
+    ratios) around a very low-mass star (0.08 M☉), observed over a window (20 days)
+    comparable to but shorter than the outer planets' orbital periods, with transit
+    SNR sufficient for timing but marginal for shape discrimination.
+  invariants: Orbital period ratios remain near-resonant (8:5, 5:3, 3:2, 3:2, 4:3);
+    transit depths and durations are consistent across repeated observations of the
+    same planet; the total number of transits observed per planet is conserved across
+    the combined ground + space dataset.
 failed_attempts:
-- approach: Ground-based photometric follow-up alone (February–March 2016 and May–June 2016 with TRAPPIST-South,
-    TRAPPIST-North, UKIRT, WHT, Liverpool telescopes)
+- approach: Ground-based photometric follow-up alone (February–March 2016 and May–June
+    2016 with TRAPPIST-South, TRAPPIST-North, UKIRT, WHT, Liverpool telescopes)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The ground-based observations were too sparse and the photometric precision too low to
-    resolve the periodicity of the new transit-like signals; the team could discard eleven candidate periods
-    for TRAPPIST-1d but was left with several transit-like signals of unknown origin that could not be
-    assigned to any single period, leaving too many degenerate period solutions.
+  why_it_failed: The ground-based observations were too sparse and the photometric
+    precision too low to resolve the periodicity of the new transit-like signals;
+    the team could discard eleven candidate periods for TRAPPIST-1d but was left with
+    several transit-like signals of unknown origin that could not be assigned to any
+    single period, leaving too many degenerate period solutions.
   span: s:004
-- approach: Original detection of TRAPPIST-1d from only two transit signals at moderate signal-to-noise
+- approach: Original detection of TRAPPIST-1d from only two transit signals at moderate
+    signal-to-noise
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Two transit signals at moderate signal-to-noise were insufficient to confirm periodicity
-    or distinguish the signal from blended transits of other planets; a subsequent high-precision VLT/HAWK-I
-    observation revealed the signal was actually a triple blend of planets c, e, and f, not a single planet.
+  why_it_failed: Two transit signals at moderate signal-to-noise were insufficient
+    to confirm periodicity or distinguish the signal from blended transits of other
+    planets; a subsequent high-precision VLT/HAWK-I observation revealed the signal
+    was actually a triple blend of planets c, e, and f, not a single planet.
   span: s:003
 operator_interface:
   requires:
-  - A continuous or near-continuous observation window whose duration exceeds the longest periodicity
-    in the signal set
-  - Per-event signal-to-noise sufficient to measure event shape parameters (depth, duration, midpoint)
-    with sub-event-interval precision
-  - A forward model predicting observable event signatures from a parameterized multi-component hypothesis
+  - A continuous or near-continuous observation window whose duration exceeds the
+    longest periodicity in the signal set
+  - Per-event signal-to-noise sufficient to measure event shape parameters (depth,
+    duration, midpoint) with sub-event-interval precision
+  - A forward model predicting observable event signatures from a parameterized multi-component
+    hypothesis
   produces:
-  - A unique assignment of each detected event to a distinct periodic component with constrained period,
-    epoch, and shape parameters
-  - Secondary dynamical quantities (e.g., mutual-interaction-induced timing offsets) encoding otherwise
-    unobservable interaction parameters
+  - A unique assignment of each detected event to a distinct periodic component with
+    constrained period, epoch, and shape parameters
+  - Secondary dynamical quantities (e.g., mutual-interaction-induced timing offsets)
+    encoding otherwise unobservable interaction parameters
   conflicts_with:
-  - Observation window shorter than the longest orbital period, leaving insufficient cycles to break period
-    aliases
-  - Signal density so high that event shapes are fully blended even in high-precision data, making per-event
-    decomposition ill-posed
+  - Observation window shorter than the longest orbital period, leaving insufficient
+    cycles to break period aliases
+  - Signal density so high that event shapes are fully blended even in high-precision
+    data, making per-event decomposition ill-posed
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A dense forest of overlapping periodic signals is disentangled by exploiting a long,
+  abstract_form: 'A dense forest of overlapping periodic signals is disentangled by
+    exploiting a long,
 
-    high-fidelity observation window that resolves each signal''s unique period and shape,
+    high-fidelity observation window that resolves each signal''s unique period and
+    shape,
 
     then a hierarchical fitting pipeline (per-event → global joint → interaction-level)
 
     progressively reduces the multi-body parameter space to a unique solution.
 
     '
-  before_state: 'A set of N periodic signals with unknown periods, epochs, and amplitudes, observed
+  before_state: 'A set of N periodic signals with unknown periods, epochs, and amplitudes,
+    observed
 
     through a sparse, noisy sampling window that produces blended, ambiguous event-like
 
-    detections; the number of candidate period assignments is combinatorially large and
+    detections; the number of candidate period assignments is combinatorially large
+    and
 
     degenerate under the available data.
 
     '
-  obstacle: 'The observation window is too short and too sparsely sampled relative to the signal
+  obstacle: 'The observation window is too short and too sparsely sampled relative
+    to the signal
 
-    periods, so distinct period hypotheses produce nearly identical likelihoods under the
+    periods, so distinct period hypotheses produce nearly identical likelihoods under
+    the
 
     noisy data; the degeneracy cannot be broken by any single-event analysis alone.
 
     '
-  transformation: '(1) Acquire a near-continuous, high-precision observation stream whose duration exceeds
+  transformation: '(1) Acquire a near-continuous, high-precision observation stream
+    whose duration exceeds
 
     the longest signal period, resolving each periodicity unambiguously through repeated,
 
-    shape-consistent events. (2) Fit each event individually to extract shape and midpoint
+    shape-consistent events. (2) Fit each event individually to extract shape and
+    midpoint
 
     parameters. (3) Search for periodicities in the extracted midpoints and cross-match
 
-    shape parameters to assign events to distinct components. (4) Perform a global joint
+    shape parameters to assign events to distinct components. (4) Perform a global
+    joint
 
     fit of all events with all components as free parameters, using MCMC with convergence
 
-    diagnostics. (5) Exploit secondary timing offsets induced by mutual interactions between
+    diagnostics. (5) Exploit secondary timing offsets induced by mutual interactions
+    between
 
-    components to infer otherwise unobservable interaction parameters (e.g., masses) via
+    components to infer otherwise unobservable interaction parameters (e.g., masses)
+    via
 
     N-body dynamical modeling.
 
     '
-  invariant_exploited: 'Each periodic component produces events with a consistent shape (depth, duration)
-    at
+  invariant_exploited: 'Each periodic component produces events with a consistent
+    shape (depth, duration) at
 
     strictly periodic midpoints; the near-resonant architecture of the system amplifies
 
-    mutual-interaction-induced timing deviations above the measurement noise floor, making
+    mutual-interaction-induced timing deviations above the measurement noise floor,
+    making
 
     interaction parameters identifiable from timing alone.
 
     '
-  cost_paid: 'A 20-day continuous space-based observation campaign (high telescope-time cost);
+  cost_paid: 'A 20-day continuous space-based observation campaign (high telescope-time
+    cost);
 
     computationally expensive global MCMC (2 × 100,000 steps) and N-body integrations;
 
@@ -152,24 +177,25 @@ operator_card:
     '
   preconditions:
   - Observation window duration must exceed the longest signal period in the set
-  - Per-event signal-to-noise must be high enough to measure event midpoints with precision sufficient
-    to detect periodicity and timing offsets
-  - A parameterized forward model of event shape (e.g., limb-darkened transit model) must exist for the
-    observation band
-  - The number of distinct periodic components must be finite and identifiable from the number of resolved
-    events
+  - Per-event signal-to-noise must be high enough to measure event midpoints with
+    precision sufficient to detect periodicity and timing offsets
+  - A parameterized forward model of event shape (e.g., limb-darkened transit model)
+    must exist for the observation band
+  - The number of distinct periodic components must be finite and identifiable from
+    the number of resolved events
   failure_modes:
-  - If the observation window is shorter than the longest period, period aliases remain degenerate and
-    the solution is non-unique
-  - If signal density is so high that events are fully blended even in high-precision data, per-event
-    shape decomposition becomes ill-posed
-  - If mutual-interaction timing offsets are below the measurement noise floor, interaction parameters
-    (e.g., masses) remain unconstrained
-  - If the system is far from resonance, interaction-induced timing offsets are too small to enable mass
-    inference from timing alone
+  - If the observation window is shorter than the longest period, period aliases remain
+    degenerate and the solution is non-unique
+  - If signal density is so high that events are fully blended even in high-precision
+    data, per-event shape decomposition becomes ill-posed
+  - If mutual-interaction timing offsets are below the measurement noise floor, interaction
+    parameters (e.g., masses) remain unconstrained
+  - If the system is far from resonance, interaction-induced timing offsets are too
+    small to enable mass inference from timing alone
 sources:
 - id: PMC-5330437
-  title: Seven temperate terrestrial planets around the nearby ultracool dwarf star TRAPPIST-1
+  title: Seven temperate terrestrial planets around the nearby ultracool dwarf star
+    TRAPPIST-1
   url: https://doi.org/10.1038/nature21360
 solves:
 - P-seven-temperate-terrestrial-planets-around-the-nearby-ul
@@ -211,6 +237,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

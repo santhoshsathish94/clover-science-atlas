@@ -12,117 +12,135 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: be2f61e5615bb4ba481bd5defda45d4a1b6bd6b465aa7030e7e2c884bf491991
-one_sentence_insight: SHOP2 replaced blind forward search with domain-specific HTN methods that prune
-  the search space to only reachable, meaningful nodes.
-the_trick: A recursive decomposition algorithm breaks compound tasks into subtasks via domain-specific
-  methods, while primitive tasks are solved by applying operators whose preconditions match the current
-  state. A `:sort-by` construct lets domain authors rank alternative variable bindings by a heuristic
-  criterion, so the most promising branch is explored first.
-counterfactual: Without HTN methods the planner must explore the entire classical search space, including
-  vast regions of irrelevant or unreachable states. Systems like TLPlan and TALPlanner that only avoid
-  "bad" states still explore enormous portions of the space, unlike SHOP2 which actively guides exploration
-  through domain knowledge.
+one_sentence_insight: SHOP2 replaced blind forward search with domain-specific HTN
+  methods that prune the search space to only reachable, meaningful nodes.
+the_trick: A recursive decomposition algorithm breaks compound tasks into subtasks
+  via domain-specific methods, while primitive tasks are solved by applying operators
+  whose preconditions match the current state. A `:sort-by` construct lets domain
+  authors rank alternative variable bindings by a heuristic criterion, so the most
+  promising branch is explored first.
+counterfactual: Without HTN methods the planner must explore the entire classical
+  search space, including vast regions of irrelevant or unreachable states. Systems
+  like TLPlan and TALPlanner that only avoid "bad" states still explore enormous portions
+  of the space, unlike SHOP2 which actively guides exploration through domain knowledge.
 enabling_conditions:
-- Domain-specific HTN methods must be manually crafted for each domain to accurately represent the problem
-  structure.
-- A translator program exists to automatically convert PDDL operators into SHOP2 domain descriptions,
-  eliminating manual translation errors.
-- The `:sort-by` heuristic construct is available to rank method choices and variable bindings toward
-  promising solutions.
-- The planning procedure is proved sound and complete, guaranteeing a correct plan is found if one exists
-  within the provided methods.
+- Domain-specific HTN methods must be manually crafted for each domain to accurately
+  represent the problem structure.
+- A translator program exists to automatically convert PDDL operators into SHOP2 domain
+  descriptions, eliminating manual translation errors.
+- The `:sort-by` heuristic construct is available to rank method choices and variable
+  bindings toward promising solutions.
+- The planning procedure is proved sound and complete, guaranteeing a correct plan
+  is found if one exists within the provided methods.
 problem_structure:
-  objects: Tasks (primitive and compound), operators with preconditions and add/delete effects, domain
-    methods that decompose compound tasks into subtasks, and a current state of fluent literals.
-  unknown: A sequence of operator instances (a plan) that transforms the initial state into a state satisfying
-    the goal, respecting partial ordering constraints among subtasks.
-  constraints: Operator preconditions must hold in the current state; subtask ordering constraints must
-    be respected; temporal domains require start-time and duration bookkeeping via MTP; numeric fluents
-    must satisfy assignment equations like fuel = fuel - (dist * burn).
-  objective: Find a correct, sound plan (sequence of actions) that achieves the goal from the initial
-    state, ideally with minimal search by exploiting domain-specific decomposition methods.
-  regime: Classical and temporal deterministic planning with mixed symbolic and numeric state, operating
-    in domains where hand-crafted HTN methods can encode standard operating procedures.
-  invariants: The set of remaining tasks T shrinks monotonically as tasks are decomposed or solved; each
-    applied operator deterministically updates the state by deleting del(a) and adding add(a); soundness
-    and completeness of the planning procedure are preserved across all steps.
+  objects: Tasks (primitive and compound), operators with preconditions and add/delete
+    effects, domain methods that decompose compound tasks into subtasks, and a current
+    state of fluent literals.
+  unknown: A sequence of operator instances (a plan) that transforms the initial state
+    into a state satisfying the goal, respecting partial ordering constraints among
+    subtasks.
+  constraints: Operator preconditions must hold in the current state; subtask ordering
+    constraints must be respected; temporal domains require start-time and duration
+    bookkeeping via MTP; numeric fluents must satisfy assignment equations like fuel
+    = fuel - (dist * burn).
+  objective: Find a correct, sound plan (sequence of actions) that achieves the goal
+    from the initial state, ideally with minimal search by exploiting domain-specific
+    decomposition methods.
+  regime: Classical and temporal deterministic planning with mixed symbolic and numeric
+    state, operating in domains where hand-crafted HTN methods can encode standard
+    operating procedures.
+  invariants: The set of remaining tasks T shrinks monotonically as tasks are decomposed
+    or solved; each applied operator deterministically updates the state by deleting
+    del(a) and adding add(a); soundness and completeness of the planning procedure
+    are preserved across all steps.
 failed_attempts:
 - approach: SHOP (SHOP2's predecessor) with hand-written domain descriptions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Hand-written domain descriptions often contained mistakes, leading to incorrect solutions
-    and disqualification from competitions, because there was no reliable mechanism to translate standard
-    PDDL operators into a format usable by the HTN planner without manual error.
+  why_it_failed: Hand-written domain descriptions often contained mistakes, leading
+    to incorrect solutions and disqualification from competitions, because there was
+    no reliable mechanism to translate standard PDDL operators into a format usable
+    by the HTN planner without manual error.
   span: s:010
 - approach: Classical forward-search planners exploring the full state space
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Classical planners explored large parts of the search space that were irrelevant or "bad,"
-    whereas SHOP2 restricts its search space to only those nodes reachable using its HTN methods, avoiding
-    the combinatorial explosion of unguided exploration.
+  why_it_failed: Classical planners explored large parts of the search space that
+    were irrelevant or "bad," whereas SHOP2 restricts its search space to only those
+    nodes reachable using its HTN methods, avoiding the combinatorial explosion of
+    unguided exploration.
   span: s:018
 - approach: TLPlan and TALPlanner using temporal logic to avoid bad states
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: These planners used temporal logic to avoid bad states but could still explore vast portions
-    of the search space, unlike SHOP2 which uses HTN methods to actively guide exploration toward meaningful
-    nodes.
+  why_it_failed: These planners used temporal logic to avoid bad states but could
+    still explore vast portions of the search space, unlike SHOP2 which uses HTN methods
+    to actively guide exploration toward meaningful nodes.
   span: s:018
 operator_interface:
   requires:
-  - A task set T with a designated subset of compound tasks admitting at least one decomposition method
-    each
-  - A state representation supporting precondition matching and add/delete effect application
+  - A task set T with a designated subset of compound tasks admitting at least one
+    decomposition method each
+  - A state representation supporting precondition matching and add/delete effect
+    application
   - A well-defined primitive-task predicate distinguishing atomic from compound tasks
   produces:
-  - A partially ordered plan P of primitive actions whose cumulative effects satisfy all task preconditions
+  - A partially ordered plan P of primitive actions whose cumulative effects satisfy
+    all task preconditions
   - A soundness-and-completeness guarantee conditional on method correctness
   conflicts_with:
   - Domains where compound tasks lack any valid decomposition method (planner stalls)
-  - Domains requiring global optimization over exponentially many method-selection paths without effective
-    heuristic sorting
+  - Domains requiring global optimization over exponentially many method-selection
+    paths without effective heuristic sorting
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A compound task is recursively decomposed into subtasks via domain-specific methods,
-    reducing an exponential flat search space to a pruned hierarchy where only method-reachable nodes
-    are explored.
+  abstract_form: 'A compound task is recursively decomposed into subtasks via domain-specific
+    methods, reducing an exponential flat search space to a pruned hierarchy where
+    only method-reachable nodes are explored.
 
     '
-  before_state: 'A flat set of tasks T over a state space S, where solving any compound task requires
-    searching over all possible action sequences without structural guidance, yielding exponential branching.
+  before_state: 'A flat set of tasks T over a state space S, where solving any compound
+    task requires searching over all possible action sequences without structural
+    guidance, yielding exponential branching.
 
     '
-  obstacle: 'Blind forward search over the full action space explores vast regions of irrelevant or unreachable
-    states, making real-world-scale planning intractable within practical time bounds.
+  obstacle: 'Blind forward search over the full action space explores vast regions
+    of irrelevant or unreachable states, making real-world-scale planning intractable
+    within practical time bounds.
 
     '
-  transformation: 'Nondeterministically select a task t from T; if t is compound, choose a method m decomposing
-    t into subtasks sub(m), replace t with sub(m) in T, and propagate ordering constraints; if t is primitive,
-    find a matching action a whose preconditions hold in s, apply del(a)/add(a) to s, append a to plan
-    P, and remove t from T. Repeat until T is empty.
+  transformation: 'Nondeterministically select a task t from T; if t is compound,
+    choose a method m decomposing t into subtasks sub(m), replace t with sub(m) in
+    T, and propagate ordering constraints; if t is primitive, find a matching action
+    a whose preconditions hold in s, apply del(a)/add(a) to s, append a to plan P,
+    and remove t from T. Repeat until T is empty.
 
     '
-  invariant_exploited: 'The decomposition hierarchy guarantees that every node in the search tree is reachable
-    by at least one valid method sequence, so the search space is restricted to the set of method-feasible
-    states rather than the full state space.
+  invariant_exploited: 'The decomposition hierarchy guarantees that every node in
+    the search tree is reachable by at least one valid method sequence, so the search
+    space is restricted to the set of method-feasible states rather than the full
+    state space.
 
     '
-  cost_paid: 'Domain-specific methods must be manually authored for each domain; incorrect or incomplete
-    methods silently produce wrong plans or cause failure. Heuristic sorting via :sort-by is required
-    to avoid exponential method-selection branching in large domains.
+  cost_paid: 'Domain-specific methods must be manually authored for each domain; incorrect
+    or incomplete methods silently produce wrong plans or cause failure. Heuristic
+    sorting via :sort-by is required to avoid exponential method-selection branching
+    in large domains.
 
     '
   preconditions:
   - Every compound task in T must have at least one applicable decomposition method
-  - The method set must be complete enough that at least one method sequence leads to a valid plan when
-    one exists
-  - Precondition matching on primitive tasks must be decidable in the given state representation
+  - The method set must be complete enough that at least one method sequence leads
+    to a valid plan when one exists
+  - Precondition matching on primitive tasks must be decidable in the given state
+    representation
   failure_modes:
-  - If the method set is incomplete (no method covers a reachable solution), the planner fails to find
-    a valid plan despite one existing
-  - If methods are incorrect (preconditions/effects misstated), the planner produces unsound plans
-  - Without effective heuristic sorting, method-selection branching causes combinatorial explosion in
-    domains with many alternative decompositions
+  - If the method set is incomplete (no method covers a reachable solution), the planner
+    fails to find a valid plan despite one existing
+  - If methods are incorrect (preconditions/effects misstated), the planner produces
+    unsound plans
+  - Without effective heuristic sorting, method-selection branching causes combinatorial
+    explosion in domains with many alternative decompositions
 sources:
 - id: W2147357263
   title: 'SHOP2: An HTN Planning System'
@@ -167,6 +185,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

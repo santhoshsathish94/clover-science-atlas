@@ -12,59 +12,71 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: eeebf074f1177d9e24ebf9f6d915ee2afee03c1f48ac8f3f246da45ffb6f1230
-one_sentence_insight: Gas adsorption on a solid surface saturates because each elementary surface site
-  holds at most one molecule, so uptake rises with pressure only until every site is filled.
-the_trick: 'Replace the vague notion of long-range surface attraction with a kinetic balance: molecules
-  strike the surface at a calculable rate from kinetic theory, stick with a coefficient close to unity
-  on bare sites, and evaporate at a rate proportional to the fraction of surface still uncovered. At equilibrium
-  the condensation and evaporation rates cancel, yielding a single closed-form relation between pressure
-  and adsorbed amount that naturally produces low-pressure linearity and high-pressure saturation.'
-counterfactual: Without the one-molecule-per-site picture, adsorption appears as an unbounded coating
-  process with no natural stopping point, making it impossible to explain why uptake plateaus at a definite
-  monolayer limit. The gradual transition-layer model cannot account for stepwise site filling, definite
-  molecular orientation, or crystal-face-dependent saturation.
+one_sentence_insight: Gas adsorption on a solid surface saturates because each elementary
+  surface site holds at most one molecule, so uptake rises with pressure only until
+  every site is filled.
+the_trick: 'Replace the vague notion of long-range surface attraction with a kinetic
+  balance: molecules strike the surface at a calculable rate from kinetic theory,
+  stick with a coefficient close to unity on bare sites, and evaporate at a rate proportional
+  to the fraction of surface still uncovered. At equilibrium the condensation and
+  evaporation rates cancel, yielding a single closed-form relation between pressure
+  and adsorbed amount that naturally produces low-pressure linearity and high-pressure
+  saturation.'
+counterfactual: Without the one-molecule-per-site picture, adsorption appears as an
+  unbounded coating process with no natural stopping point, making it impossible to
+  explain why uptake plateaus at a definite monolayer limit. The gradual transition-layer
+  model cannot account for stepwise site filling, definite molecular orientation,
+  or crystal-face-dependent saturation.
 enabling_conditions:
-- Surface forces are short-ranged (effective range of order 10⁻⁸ cm) and saturable, so a single molecular
-  layer blocks further condensation.
-- Each elementary space on the crystal surface holds at most one adsorbed molecule or atom, giving a finite
-  saturation capacity.
-- Experiments use large, flat, clean surfaces (mica, glass, platinum) at low pressures to isolate monolayer
-  adsorption from capillary condensation and multilayer effects.
-- Molecular impact rate is calculable from kinetic theory using pressure, molecular weight, temperature,
-  and the gas constant.
+- Surface forces are short-ranged (effective range of order 10⁻⁸ cm) and saturable,
+  so a single molecular layer blocks further condensation.
+- Each elementary space on the crystal surface holds at most one adsorbed molecule
+  or atom, giving a finite saturation capacity.
+- Experiments use large, flat, clean surfaces (mica, glass, platinum) at low pressures
+  to isolate monolayer adsorption from capillary condensation and multilayer effects.
+- Molecular impact rate is calculable from kinetic theory using pressure, molecular
+  weight, temperature, and the gas constant.
 problem_structure:
-  objects: A solid surface modeled as a discrete lattice of elementary spaces (adsorption sites), gas-phase
-    molecules characterized by pressure, molecular weight, and temperature, and the adsorbed film treated
-    as a two-dimensional population of occupied versus bare sites.
-  unknown: The equilibrium adsorbed amount q as a function of gas pressure p, and the saturation capacity
-    N0 corresponding to one molecule per elementary space.
-  constraints: Each elementary space holds at most one molecule; surface forces are short-ranged and saturable;
-    the sticking coefficient α is close to unity on bare sites and effectively zero on covered sites;
-    the system is at thermodynamic equilibrium between condensation and evaporation fluxes.
-  objective: Derive a closed-form pressure-adsorption relation that reproduces low-pressure proportionality,
-    high-pressure saturation, and a definite monolayer limit, all from a single kinetic balance.
-  regime: Low-to-moderate pressures on clean plane surfaces where monolayer adsorption dominates and capillary
-    condensation, multilayer growth, and surface roughness are negligible.
-  invariants: The total number of elementary spaces N0 per unit area is fixed by the crystal lattice;
-    at saturation the occupied fraction approaches unity regardless of further pressure increase; the
-    ratio of evaporation to condensation rates at equilibrium equals the bare-to-covered site ratio.
+  objects: A solid surface modeled as a discrete lattice of elementary spaces (adsorption
+    sites), gas-phase molecules characterized by pressure, molecular weight, and temperature,
+    and the adsorbed film treated as a two-dimensional population of occupied versus
+    bare sites.
+  unknown: The equilibrium adsorbed amount q as a function of gas pressure p, and
+    the saturation capacity N0 corresponding to one molecule per elementary space.
+  constraints: Each elementary space holds at most one molecule; surface forces are
+    short-ranged and saturable; the sticking coefficient α is close to unity on bare
+    sites and effectively zero on covered sites; the system is at thermodynamic equilibrium
+    between condensation and evaporation fluxes.
+  objective: Derive a closed-form pressure-adsorption relation that reproduces low-pressure
+    proportionality, high-pressure saturation, and a definite monolayer limit, all
+    from a single kinetic balance.
+  regime: Low-to-moderate pressures on clean plane surfaces where monolayer adsorption
+    dominates and capillary condensation, multilayer growth, and surface roughness
+    are negligible.
+  invariants: The total number of elementary spaces N0 per unit area is fixed by the
+    crystal lattice; at saturation the occupied fraction approaches unity regardless
+    of further pressure increase; the ratio of evaporation to condensation rates at
+    equilibrium equals the bare-to-covered site ratio.
 failed_attempts:
-- approach: Eucken's transition-layer model treating the surface boundary as a miniature atmosphere with
-    gradually varying density
+- approach: Eucken's transition-layer model treating the surface boundary as a miniature
+    atmosphere with gradually varying density
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Eucken described the surface region as molecules attracted to the solid by action at
-    a distance, producing a gradual density gradient rather than a discrete saturated layer, which could
-    not explain why adsorption stops at exactly one molecular thickness or why different crystal faces
-    yield distinct elementary spaces.
+  why_it_failed: Eucken described the surface region as molecules attracted to the
+    solid by action at a distance, producing a gradual density gradient rather than
+    a discrete saturated layer, which could not explain why adsorption stops at exactly
+    one molecular thickness or why different crystal faces yield distinct elementary
+    spaces.
   span: s:003
-- approach: Bakker's inverse-exponential attraction model for surface tension and adsorption
+- approach: Bakker's inverse-exponential attraction model for surface tension and
+    adsorption
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Bakker used an inverse exponential attraction law to explain surface-tension phenomena,
-    but this long-range force picture obscured the short-range saturation of surface forces whose effective
-    range is of the order of 10⁻⁸ cm, making it impossible to predict monolayer saturation or definite
-    molecular orientation on the surface.
+  why_it_failed: Bakker used an inverse exponential attraction law to explain surface-tension
+    phenomena, but this long-range force picture obscured the short-range saturation
+    of surface forces whose effective range is of the order of 10⁻⁸ cm, making it
+    impossible to predict monolayer saturation or definite molecular orientation on
+    the surface.
   span: s:004
 operator_interface:
   requires:
@@ -73,64 +85,71 @@ operator_interface:
   - Known molecular flux rate from external driving (pressure, concentration)
   - Single-molecule-per-site occupancy constraint (or known extension)
   produces:
-  - A saturating input-output response curve parameterized by site density and relative lifetime
+  - A saturating input-output response curve parameterized by site density and relative
+    lifetime
   - Low-pressure linear regime and high-pressure plateau as diagnostic signatures
   - A maximum capacity bound equal to the number of available sites
   conflicts_with:
   - Sites that can hold multiple molecules without extension to multi-layer occupancy
   - Surfaces with long-range interactions violating site independence
-  - Heterogeneous site distributions requiring a distribution of binding constants rather than a single
-    relative life
+  - Heterogeneous site distributions requiring a distribution of binding constants
+    rather than a single relative life
 operator_card:
   operator_class: fixed_point_or_contraction
-  abstract_form: 'Model a bounded set of discrete sites as a lattice of finite capacity, then derive a
-    saturating equilibrium by balancing an incoming flux rate against a departure rate proportional to
-    the fraction of still-empty sites, yielding a rational function that contracts toward a fixed saturation
+  abstract_form: 'Model a bounded set of discrete sites as a lattice of finite capacity,
+    then derive a saturating equilibrium by balancing an incoming flux rate against
+    a departure rate proportional to the fraction of still-empty sites, yielding a
+    rational function that contracts toward a fixed saturation bound.
+
+    '
+  before_state: 'A continuous external flux impinging on a boundary whose interaction
+    with the incoming quantity is modeled as a gradual, unbounded transition layer
+    extending into the bulk, with no natural capacity limit.
+
+    '
+  obstacle: 'Long-range attraction models predict unbounded accumulation and cannot
+    explain why uptake stops at a definite finite value, nor why uptake is proportional
+    to driving force at low intensity but plateaus at high intensity.
+
+    '
+  transformation: 'Discretize the boundary into a finite lattice of elementary sites,
+    each holding at most one unit; compute the incoming flux from kinetic or transport
+    theory; let the departure rate scale with the fraction of bare (unoccupied) sites;
+    set incoming flux equal to departure flux at equilibrium to obtain a rational
+    saturation function.
+
+    '
+  invariant_exploited: 'Conservation of site count — the total number of discrete
+    sites is fixed, so occupied fraction plus bare fraction equals one, which closes
+    the rate-balance equation and forces the rational-function form with a hard upper
     bound.
 
     '
-  before_state: 'A continuous external flux impinging on a boundary whose interaction with the incoming
-    quantity is modeled as a gradual, unbounded transition layer extending into the bulk, with no natural
-    capacity limit.
-
-    '
-  obstacle: 'Long-range attraction models predict unbounded accumulation and cannot explain why uptake
-    stops at a definite finite value, nor why uptake is proportional to driving force at low intensity
-    but plateaus at high intensity.
-
-    '
-  transformation: 'Discretize the boundary into a finite lattice of elementary sites, each holding at
-    most one unit; compute the incoming flux from kinetic or transport theory; let the departure rate
-    scale with the fraction of bare (unoccupied) sites; set incoming flux equal to departure flux at equilibrium
-    to obtain a rational saturation function.
-
-    '
-  invariant_exploited: 'Conservation of site count — the total number of discrete sites is fixed, so occupied
-    fraction plus bare fraction equals one, which closes the rate-balance equation and forces the rational-function
-    form with a hard upper bound.
-
-    '
-  cost_paid: 'Assumes site independence (no lateral interactions between occupied sites), single-molecule
-    occupancy per site, and short-range interaction range; heterogeneous or multi-layer scenarios require
-    distributional or multi-parameter extensions that increase model complexity.
+  cost_paid: 'Assumes site independence (no lateral interactions between occupied
+    sites), single-molecule occupancy per site, and short-range interaction range;
+    heterogeneous or multi-layer scenarios require distributional or multi-parameter
+    extensions that increase model complexity.
 
     '
   preconditions:
-  - The domain of accumulation must be decomposable into a finite number of discrete, countable sites
-  - The interaction range between the incoming quantity and each site must be short enough that sites
-    are approximately independent
-  - Each site must accommodate at most one unit (or the extension to multi-unit occupancy must be specified)
-  - The incoming flux must be calculable from bulk properties (e.g., pressure, temperature) via an independent
-    transport theory
+  - The domain of accumulation must be decomposable into a finite number of discrete,
+    countable sites
+  - The interaction range between the incoming quantity and each site must be short
+    enough that sites are approximately independent
+  - Each site must accommodate at most one unit (or the extension to multi-unit occupancy
+    must be specified)
+  - The incoming flux must be calculable from bulk properties (e.g., pressure, temperature)
+    via an independent transport theory
   failure_modes:
-  - When sites are heterogeneous with a distribution of binding energies, a single relative-lifetime parameter
-    is insufficient and the rational function must be replaced by a distribution-weighted integral
-  - When one site can hold multiple units, the saturation bound shifts and the simple rational form underestimates
-    high-driving-force uptake
-  - When interaction range is long (comparable to inter-site spacing), site independence breaks and cooperative
-    effects produce non-Langmuir isotherm shapes
-  - When a second layer begins to form beyond the primary saturation, the model's hard capacity bound
-    is violated and must be extended to multi-layer kinetics
+  - When sites are heterogeneous with a distribution of binding energies, a single
+    relative-lifetime parameter is insufficient and the rational function must be
+    replaced by a distribution-weighted integral
+  - When one site can hold multiple units, the saturation bound shifts and the simple
+    rational form underestimates high-driving-force uptake
+  - When interaction range is long (comparable to inter-site spacing), site independence
+    breaks and cooperative effects produce non-Langmuir isotherm shapes
+  - When a second layer begins to form beyond the primary saturation, the model's
+    hard capacity bound is violated and must be extended to multi-layer kinetics
 sources:
 - id: W1986113254
   title: THE ADSORPTION OF GASES ON PLANE SURFACES OF GLASS, MICA AND PLATINUM.
@@ -176,6 +195,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,129 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c4df1d45f5f861b2364dd56b30bda30eb6c3d3794d56097c43d2012a450178d5
-one_sentence_insight: Apparent returns to scale at aggregate levels are largely artifacts of input reallocation
-  across heterogeneous firms, not true increasing returns.
-the_trick: Decompose aggregate production into firm-level gross-output equations and derive explicit aggregation
-  formulas that separate a technology term from a reallocation term, showing that aggregate demand instruments
-  need not lead to equiproportionate input changes across heterogeneous firms within an aggregate. This
-  decomposition reveals that procyclical productivity can arise purely from composition shifts even when
-  every individual firm exhibits constant returns.
-counterfactual: Without the heterogeneity-aware aggregation correction, macroeconomists would continue
-  to misinterpret procyclical productivity as evidence of increasing returns and imperfect competition,
-  when in fact the data are consistent with constant returns at the firm level and apparent scale economies
-  are aggregation artifacts.
+one_sentence_insight: Apparent returns to scale at aggregate levels are largely artifacts
+  of input reallocation across heterogeneous firms, not true increasing returns.
+the_trick: Decompose aggregate production into firm-level gross-output equations and
+  derive explicit aggregation formulas that separate a technology term from a reallocation
+  term, showing that aggregate demand instruments need not lead to equiproportionate
+  input changes across heterogeneous firms within an aggregate. This decomposition
+  reveals that procyclical productivity can arise purely from composition shifts even
+  when every individual firm exhibits constant returns.
+counterfactual: Without the heterogeneity-aware aggregation correction, macroeconomists
+  would continue to misinterpret procyclical productivity as evidence of increasing
+  returns and imperfect competition, when in fact the data are consistent with constant
+  returns at the firm level and apparent scale economies are aggregation artifacts.
 enabling_conditions:
 - Firm-level gross-output data available to avoid value-added subtraction bias
-- Sufficient firm heterogeneity within aggregates to generate measurable reallocation effects
-- Valid instruments for aggregate demand that are uncorrelated with firm-level error terms
+- Sufficient firm heterogeneity within aggregates to generate measurable reallocation
+  effects
+- Valid instruments for aggregate demand that are uncorrelated with firm-level error
+  terms
 - Elasticity of substitution between capital and labor is nonzero (supported by data)
 problem_structure:
-  objects: Firm-level production functions mapping inputs (labor, capital, intermediates) to gross output,
-    each parameterized by a firm-specific returns-to-scale coefficient γ; aggregate industry-level production
-    formed as a weighted sum over heterogeneous firms.
-  unknown: The true returns-to-scale parameter at the firm level, disentangled from aggregation-induced
-    reallocation effects that contaminate industry-level estimates.
-  constraints: Aggregate demand shocks do not produce equiproportionate input changes across heterogeneous
-    firms; value-added measures introduce bias by subtracting intermediate inputs; firm-level production
-    functions must be well-behaved with non-severe measurement error.
-  objective: Identify whether U.S. industries exhibit increasing, constant, or decreasing returns to scale
-    by separating genuine technology parameters from reallocation artifacts in aggregate data.
-  regime: Two-digit U.S. industry-level data with substantial cross-firm heterogeneity; estimates vary
-    with level of aggregation, placing the problem in a multi-scale regime where micro-to-macro aggregation
-    bias dominates.
-  invariants: Each firm's individual returns-to-scale parameter γ is invariant to aggregation level; the
-    technology component of aggregate growth is separable from the reallocation component; constant returns
-    at the firm level imply no change in firm-level productivity regardless of scale.
+  objects: Firm-level production functions mapping inputs (labor, capital, intermediates)
+    to gross output, each parameterized by a firm-specific returns-to-scale coefficient
+    γ; aggregate industry-level production formed as a weighted sum over heterogeneous
+    firms.
+  unknown: The true returns-to-scale parameter at the firm level, disentangled from
+    aggregation-induced reallocation effects that contaminate industry-level estimates.
+  constraints: Aggregate demand shocks do not produce equiproportionate input changes
+    across heterogeneous firms; value-added measures introduce bias by subtracting
+    intermediate inputs; firm-level production functions must be well-behaved with
+    non-severe measurement error.
+  objective: Identify whether U.S. industries exhibit increasing, constant, or decreasing
+    returns to scale by separating genuine technology parameters from reallocation
+    artifacts in aggregate data.
+  regime: Two-digit U.S. industry-level data with substantial cross-firm heterogeneity;
+    estimates vary with level of aggregation, placing the problem in a multi-scale
+    regime where micro-to-macro aggregation bias dominates.
+  invariants: Each firm's individual returns-to-scale parameter γ is invariant to
+    aggregation level; the technology component of aggregate growth is separable from
+    the reallocation component; constant returns at the firm level imply no change
+    in firm-level productivity regardless of scale.
 failed_attempts:
-- approach: Applying firm-level production theory directly to aggregate industry data without accounting
-    for cross-firm heterogeneity
+- approach: Applying firm-level production theory directly to aggregate industry data
+    without accounting for cross-firm heterogeneity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Returns-to-scale estimates differed at different levels of aggregation, were sometimes
-    strongly diminishing, and diverged substantially between value-added and gross-output measures—all
-    three puzzles are inconsistent with a representative-firm paradigm because substantial heterogeneity
-    across firms confounds the mapping from aggregate data to firm-level technology parameters.
+  why_it_failed: Returns-to-scale estimates differed at different levels of aggregation,
+    were sometimes strongly diminishing, and diverged substantially between value-added
+    and gross-output measures—all three puzzles are inconsistent with a representative-firm
+    paradigm because substantial heterogeneity across firms confounds the mapping
+    from aggregate data to firm-level technology parameters.
   span: s:011
 - approach: Using value-added data as the production measure instead of gross output
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Value added equals gross output minus intermediate inputs, and this subtraction introduces
-    aggregation bias that produces substantially different returns-to-scale estimates compared to gross-output
-    measures, making the true scale parameter unidentifiable from value-added data alone.
+  why_it_failed: Value added equals gross output minus intermediate inputs, and this
+    subtraction introduces aggregation bias that produces substantially different
+    returns-to-scale estimates compared to gross-output measures, making the true
+    scale parameter unidentifiable from value-added data alone.
   span: s:008
-- approach: Interpreting procyclical productivity as evidence of increasing returns and imperfect competition
-    à la Hall (1988, 1990)
+- approach: Interpreting procyclical productivity as evidence of increasing returns
+    and imperfect competition à la Hall (1988, 1990)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The observed procyclicality of productivity is consistent with constant returns at the
-    firm level combined with reallocation of inputs across heterogeneous firms, so attributing it to increasing
-    returns and imperfect competition conflates a composition effect with a technology effect.
+  why_it_failed: The observed procyclicality of productivity is consistent with constant
+    returns at the firm level combined with reallocation of inputs across heterogeneous
+    firms, so attributing it to increasing returns and imperfect competition conflates
+    a composition effect with a technology effect.
   span: s:003
 operator_interface:
   requires:
-  - A set of heterogeneous sub-units whose individual production or response functions are well-behaved
-    and estimable
-  - Gross-output (not merely value-added) measurements at the sub-unit level to avoid subtraction-induced
-    aggregation bias
-  - Valid instruments for aggregate demand that are uncorrelated with sub-unit error terms
+  - A set of heterogeneous sub-units whose individual production or response functions
+    are well-behaved and estimable
+  - Gross-output (not merely value-added) measurements at the sub-unit level to avoid
+    subtraction-induced aggregation bias
+  - Valid instruments for aggregate demand that are uncorrelated with sub-unit error
+    terms
   produces:
-  - A decomposition of aggregate growth into a technology term and a reallocation term, isolating true
-    scale parameters from compositional artifacts
-  - Bias-corrected returns-to-scale estimates that are consistent across levels of aggregation
+  - A decomposition of aggregate growth into a technology term and a reallocation
+    term, isolating true scale parameters from compositional artifacts
+  - Bias-corrected returns-to-scale estimates that are consistent across levels of
+    aggregation
   conflicts_with:
-  - Sub-unit heterogeneity is negligible (all units respond equiproportionately), making the decomposition
-    degenerate and the reallocation term zero
-  - Instruments are weak or correlated with sub-unit errors, amplifying rather than correcting bias
+  - Sub-unit heterogeneity is negligible (all units respond equiproportionately),
+    making the decomposition degenerate and the reallocation term zero
+  - Instruments are weak or correlated with sub-unit errors, amplifying rather than
+    correcting bias
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'Decompose an aggregate quantity into a weighted sum of heterogeneous sub-unit contributions,
-    separating a technology (parameter) term from a reallocation (compositional) term so that aggregate-level
-    estimates reflect true micro-level parameters rather than shifts in sub-unit weights.
+  abstract_form: 'Decompose an aggregate quantity into a weighted sum of heterogeneous
+    sub-unit contributions, separating a technology (parameter) term from a reallocation
+    (compositional) term so that aggregate-level estimates reflect true micro-level
+    parameters rather than shifts in sub-unit weights.
 
     '
-  before_state: 'An aggregate observable (e.g., aggregate output or productivity) computed from a population
-    of heterogeneous sub-units, each with its own scale parameter and response function, where the aggregate
-    is treated as if produced by a single representative unit.
+  before_state: 'An aggregate observable (e.g., aggregate output or productivity)
+    computed from a population of heterogeneous sub-units, each with its own scale
+    parameter and response function, where the aggregate is treated as if produced
+    by a single representative unit.
 
     '
-  obstacle: 'Heterogeneous sub-units respond non-uniformly to aggregate-level perturbations, so the aggregate-level
-    estimate conflates true scale parameters with weight-shifting (reallocation) effects, producing estimates
-    that vary with aggregation level and contradict micro-level evidence.
+  obstacle: 'Heterogeneous sub-units respond non-uniformly to aggregate-level perturbations,
+    so the aggregate-level estimate conflates true scale parameters with weight-shifting
+    (reallocation) effects, producing estimates that vary with aggregation level and
+    contradict micro-level evidence.
 
     '
-  transformation: 'Express the aggregate as a share-weighted sum of sub-unit equations; decompose aggregate
-    growth into (1) a technology term capturing within-unit parameter changes and (2) a reallocation term
-    capturing between-unit weight shifts; estimate scale parameters at the sub-unit level using gross-output
-    measures to avoid subtraction-induced bias, then re-aggregate with corrections.
+  transformation: 'Express the aggregate as a share-weighted sum of sub-unit equations;
+    decompose aggregate growth into (1) a technology term capturing within-unit parameter
+    changes and (2) a reallocation term capturing between-unit weight shifts; estimate
+    scale parameters at the sub-unit level using gross-output measures to avoid subtraction-induced
+    bias, then re-aggregate with corrections.
 
     '
-  invariant_exploited: 'Additive decomposability of aggregate output into sub-unit outputs with fixed
-    share weights, combined with the algebraic identity that aggregate growth equals the share-weighted
-    sum of sub-unit growth rates plus a covariance (reallocation) term between shares and sub-unit growth
-    rates.
+  invariant_exploited: 'Additive decomposability of aggregate output into sub-unit
+    outputs with fixed share weights, combined with the algebraic identity that aggregate
+    growth equals the share-weighted sum of sub-unit growth rates plus a covariance
+    (reallocation) term between shares and sub-unit growth rates.
 
     '
-  cost_paid: 'Requires sub-unit-level data (gross output, not just value added) and valid instruments
-    for aggregate demand; introduces sensitivity to measurement error in sub-unit data and to instrument
-    strength; corrections are largest for sub-populations with high heterogeneity and diminish when reallocation
-    effects are small.
+  cost_paid: 'Requires sub-unit-level data (gross output, not just value added) and
+    valid instruments for aggregate demand; introduces sensitivity to measurement
+    error in sub-unit data and to instrument strength; corrections are largest for
+    sub-populations with high heterogeneity and diminish when reallocation effects
+    are small.
 
     '
   preconditions:
-  - Sub-unit production or response functions are individually well-behaved (e.g., constant or estimable
-    returns to scale)
-  - Gross-output measurements are available at the sub-unit level (value-added alone introduces subtraction
-    bias)
-  - Aggregate demand instruments are valid (uncorrelated with sub-unit error terms) and sufficiently strong
+  - Sub-unit production or response functions are individually well-behaved (e.g.,
+    constant or estimable returns to scale)
+  - Gross-output measurements are available at the sub-unit level (value-added alone
+    introduces subtraction bias)
+  - Aggregate demand instruments are valid (uncorrelated with sub-unit error terms)
+    and sufficiently strong
   - Sub-unit heterogeneity is non-negligible (otherwise the decomposition is trivial)
   failure_modes:
-  - Weak or invalid instruments cause the reallocation correction to amplify rather than reduce bias
-  - Severe measurement error in sub-unit data propagates into the decomposition and corrupts both technology
-    and reallocation terms
-  - When sub-units respond equiproportionately (homogeneous case), the reallocation term vanishes and
-    the decomposition adds complexity without correcting any bias
-  - Elasticity of substitution between key inputs is assumed non-zero; if the true value is near zero,
-    the aggregation correction is misspecified
+  - Weak or invalid instruments cause the reallocation correction to amplify rather
+    than reduce bias
+  - Severe measurement error in sub-unit data propagates into the decomposition and
+    corrupts both technology and reallocation terms
+  - When sub-units respond equiproportionately (homogeneous case), the reallocation
+    term vanishes and the decomposition adds complexity without correcting any bias
+  - Elasticity of substitution between key inputs is assumed non-zero; if the true
+    value is near zero, the aggregation correction is misspecified
 sources:
 - id: W1991009982
   title: 'Returns to Scale in U.S. Production: Estimates and Implications'
@@ -179,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

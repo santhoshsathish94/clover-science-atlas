@@ -12,142 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 71069e0a959708492890034a8aa9cb17f6750036810841a95be7b80f9d764246
-one_sentence_insight: The Dali server scales protein structural comparison to the full PDB by walking
-  through a precomputed sparse similarity network, focusing search on neighbours of neighbours rather
-  than exhaustively comparing against every entry.
-the_trick: Instead of comparing a query against every PDB structure, the server maintains a sparse network
-  of precomputed pairwise structural similarities and uses a walking strategy that selects new comparison
-  targets from the neighbours of neighbours found so far. Transitive alignments induced by intermediate
-  structures serve as starting points for refinement, avoiding optimization from scratch and making each
-  comparison dramatically cheaper.
-counterfactual: Without the walking strategy, one-versus-all comparison against the full PDB is computationally
-  unaffordable at modern scale, and overly aggressive pruning of the search space risks losing biologically
-  interesting remote homologs, making it impossible to scale structural comparison as the PDB grew a hundred
-  times larger.
+one_sentence_insight: The Dali server scales protein structural comparison to the
+  full PDB by walking through a precomputed sparse similarity network, focusing search
+  on neighbours of neighbours rather than exhaustively comparing against every entry.
+the_trick: Instead of comparing a query against every PDB structure, the server maintains
+  a sparse network of precomputed pairwise structural similarities and uses a walking
+  strategy that selects new comparison targets from the neighbours of neighbours found
+  so far. Transitive alignments induced by intermediate structures serve as starting
+  points for refinement, avoiding optimization from scratch and making each comparison
+  dramatically cheaper.
+counterfactual: Without the walking strategy, one-versus-all comparison against the
+  full PDB is computationally unaffordable at modern scale, and overly aggressive
+  pruning of the search space risks losing biologically interesting remote homologs,
+  making it impossible to scale structural comparison as the PDB grew a hundred times
+  larger.
 enabling_conditions:
-- A precomputed sparse network of pairwise structural similarities within the PDB stored in an internal
-  database
-- Approximate transitivity of structural similarity so that alignments induced by intermediate structures
-  provide useful starting points
-- Fast filters capable of identifying a shortlist of about 100 promising candidates from the full PDB
-  before full comparison
-- Non-metric Z-score similarity measure that tolerates structural plasticity (shifts, rotations, deformations
-  of secondary structure elements)
+- A precomputed sparse network of pairwise structural similarities within the PDB
+  stored in an internal database
+- Approximate transitivity of structural similarity so that alignments induced by
+  intermediate structures provide useful starting points
+- Fast filters capable of identifying a shortlist of about 100 promising candidates
+  from the full PDB before full comparison
+- Non-metric Z-score similarity measure that tolerates structural plasticity (shifts,
+  rotations, deformations of secondary structure elements)
 problem_structure:
-  objects: Protein 3D structures represented as chains of backbone atoms (N, CA, C, O) with minimum length
-    30 amino acids, stored as entries in the Protein Data Bank (PDB).
-  unknown: A ranked list of up to 500 structural neighbours of a query structure, ordered by Z-score,
-    along with per-residue structure conservation values indicating evolutionary continuity.
-  constraints: Structural similarity is non-metric (matches cannot be retrieved in strictly decreasing
-    Z-score order), optimization from seed alignments may not converge to the global optimum, and the
-    precomputed similarity network may be disconnected or only approximately transitive.
-  objective: Retrieve a comprehensive set of structurally similar PDB entries with high Z-scores while
-    keeping the number of full structural comparisons tractable, then compute per-residue conservation
-    to identify functionally important sites.
-  regime: Modern PDB scale (hundred times larger than when the server started, with hundreds of new entries
-    weekly), where exhaustive one-versus-all comparison is unaffordable and the similarity network is
-    sparse.
-  invariants: Homologous proteins should rank at the top of the match list; conserved residues cluster
-    in 3D space around active sites and ligands; structural similarity at the boundary between divergent
-    and convergent folds is family-specific.
+  objects: Protein 3D structures represented as chains of backbone atoms (N, CA, C,
+    O) with minimum length 30 amino acids, stored as entries in the Protein Data Bank
+    (PDB).
+  unknown: A ranked list of up to 500 structural neighbours of a query structure,
+    ordered by Z-score, along with per-residue structure conservation values indicating
+    evolutionary continuity.
+  constraints: Structural similarity is non-metric (matches cannot be retrieved in
+    strictly decreasing Z-score order), optimization from seed alignments may not
+    converge to the global optimum, and the precomputed similarity network may be
+    disconnected or only approximately transitive.
+  objective: Retrieve a comprehensive set of structurally similar PDB entries with
+    high Z-scores while keeping the number of full structural comparisons tractable,
+    then compute per-residue conservation to identify functionally important sites.
+  regime: Modern PDB scale (hundred times larger than when the server started, with
+    hundreds of new entries weekly), where exhaustive one-versus-all comparison is
+    unaffordable and the similarity network is sparse.
+  invariants: Homologous proteins should rank at the top of the match list; conserved
+    residues cluster in 3D space around active sites and ligands; structural similarity
+    at the boundary between divergent and convergent folds is family-specific.
 failed_attempts:
-- approach: Exhaustive one-versus-all comparison of a query structure against every PDB entry
+- approach: Exhaustive one-versus-all comparison of a query structure against every
+    PDB entry
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: One-versus-all comparison is not affordable at the scale of the modern PDB, which has
-    grown a hundred times larger than when the server started, with hundreds of new entries added every
-    week.
+  why_it_failed: One-versus-all comparison is not affordable at the scale of the modern
+    PDB, which has grown a hundred times larger than when the server started, with
+    hundreds of new entries added every week.
   span: s:021
-- approach: Overly aggressive pruning of the search space to reduce computational cost
+- approach: Overly aggressive pruning of the search space to reduce computational
+    cost
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Overly aggressive pruning of the search space may lose interesting matches, creating
-    a fundamental speed-versus-sensitivity tradeoff that makes it impossible to reliably discover remote
-    evolutionary connections.
+  why_it_failed: Overly aggressive pruning of the search space may lose interesting
+    matches, creating a fundamental speed-versus-sensitivity tradeoff that makes it
+    impossible to reliably discover remote evolutionary connections.
   span: s:021
-- approach: Structural alignment methods relying on RMSD criteria or metric similarity measures
+- approach: Structural alignment methods relying on RMSD criteria or metric similarity
+    measures
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Measures of structural similarity are not metric, meaning matches cannot be retrieved
-    in strictly decreasing order of Z-scores, and optimization from a seed alignment may or may not converge
-    to the global optimum, adding uncertainty to the ranking.
+  why_it_failed: Measures of structural similarity are not metric, meaning matches
+    cannot be retrieved in strictly decreasing order of Z-scores, and optimization
+    from a seed alignment may or may not converge to the global optimum, adding uncertainty
+    to the ranking.
   span: s:017
 operator_interface:
   requires:
-  - A precomputed sparse graph of pairwise similarities over a large indexed corpus, where edges encode
-    approximate transitivity of the similarity relation
-  - A fast approximate filter capable of producing a shortlist of promising candidates from the full corpus
-    at sublinear cost
-  - A seed alignment (or partial correspondence) between two elements that can be composed to induce a
-    candidate alignment for a third element
+  - A precomputed sparse graph of pairwise similarities over a large indexed corpus,
+    where edges encode approximate transitivity of the similarity relation
+  - A fast approximate filter capable of producing a shortlist of promising candidates
+    from the full corpus at sublinear cost
+  - A seed alignment (or partial correspondence) between two elements that can be
+    composed to induce a candidate alignment for a third element
   produces:
-  - A ranked list of up to N nearest neighbours in the similarity graph, ordered by a non-metric score,
-    retrieved without exhaustive all-pairs comparison
-  - A refined alignment for each discovered neighbour, seeded by transitive composition rather than cold-start
-    optimization
+  - A ranked list of up to N nearest neighbours in the similarity graph, ordered by
+    a non-metric score, retrieved without exhaustive all-pairs comparison
+  - A refined alignment for each discovered neighbour, seeded by transitive composition
+    rather than cold-start optimization
   conflicts_with:
-  - When the sparse similarity graph is disconnected or has low connectivity, the walk cannot reach true
-    neighbours and recall collapses
-  - When the similarity relation is highly non-transitive, induced seed alignments are poor and refinement
-    may fail to converge to the global optimum
+  - When the sparse similarity graph is disconnected or has low connectivity, the
+    walk cannot reach true neighbours and recall collapses
+  - When the similarity relation is highly non-transitive, induced seed alignments
+    are poor and refinement may fail to converge to the global optimum
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A two-phase search operator that first uses a fast approximate filter to identify a
-    shortlist of candidates from a large corpus, then expands the search via a graph walk over a precomputed
-    sparse similarity network, seeding each new comparison by transitive composition of existing alignments
-    rather than optimizing from scratch.
+  abstract_form: 'A two-phase search operator that first uses a fast approximate filter
+    to identify a shortlist of candidates from a large corpus, then expands the search
+    via a graph walk over a precomputed sparse similarity network, seeding each new
+    comparison by transitive composition of existing alignments rather than optimizing
+    from scratch.
 
     '
-  before_state: 'A large indexed corpus of pairwise similarity scores stored as a sparse graph, and a
-    single query element whose nearest neighbours in a non-metric similarity space are unknown.
+  before_state: 'A large indexed corpus of pairwise similarity scores stored as a
+    sparse graph, and a single query element whose nearest neighbours in a non-metric
+    similarity space are unknown.
 
     '
-  obstacle: 'Exhaustive all-pairs comparison scales linearly with corpus size and is computationally infeasible;
-    aggressive pruning risks missing true neighbours; the similarity measure is non-metric so neighbours
-    cannot be retrieved in strictly decreasing score order, and optimization from a cold start may not
-    converge to the global optimum.
+  obstacle: 'Exhaustive all-pairs comparison scales linearly with corpus size and
+    is computationally infeasible; aggressive pruning risks missing true neighbours;
+    the similarity measure is non-metric so neighbours cannot be retrieved in strictly
+    decreasing score order, and optimization from a cold start may not converge to
+    the global optimum.
 
     '
-  transformation: 'Phase 1 — Fast filter: apply a cheap approximate scoring function to the full corpus
-    to produce a shortlist of ~100 candidates; full structural comparison is run only on the shortlist.
-    Phase 2 — Graph walk: starting from the best shortlist hits, select targets from the second-neighbour
-    shell (neighbours of neighbours) in the precomputed sparse similarity graph; for each candidate pair
-    (Q,P) and (P,R), compose the existing alignments to induce a seed alignment (Q,R), refine it, and
-    add R to the first shell if the induced alignment exceeds previously found ones. Terminate when no
-    new second-shell neighbours exist or a cap on hits/comparisons is reached.
+  transformation: 'Phase 1 — Fast filter: apply a cheap approximate scoring function
+    to the full corpus to produce a shortlist of ~100 candidates; full structural
+    comparison is run only on the shortlist. Phase 2 — Graph walk: starting from the
+    best shortlist hits, select targets from the second-neighbour shell (neighbours
+    of neighbours) in the precomputed sparse similarity graph; for each candidate
+    pair (Q,P) and (P,R), compose the existing alignments to induce a seed alignment
+    (Q,R), refine it, and add R to the first shell if the induced alignment exceeds
+    previously found ones. Terminate when no new second-shell neighbours exist or
+    a cap on hits/comparisons is reached.
 
     '
-  invariant_exploited: 'Approximate transitivity of the similarity relation: if Q is similar to P and
-    P is similar to R, then Q and R are likely similar enough that the alignment (Q,P)∘(P,R) provides
-    a useful seed, even though the similarity measure is not a metric and does not satisfy the triangle
-    inequality in a strict sense.
+  invariant_exploited: 'Approximate transitivity of the similarity relation: if Q
+    is similar to P and P is similar to R, then Q and R are likely similar enough
+    that the alignment (Q,P)∘(P,R) provides a useful seed, even though the similarity
+    measure is not a metric and does not satisfy the triangle inequality in a strict
+    sense.
 
     '
-  cost_paid: '(1) The sparse graph must be precomputed and maintained, costing O(N²) pairwise comparisons
-    once over the corpus (amortized over queries). (2) The walk may miss true neighbours if the graph
-    is disconnected or if the ''high road'' heuristic (maximize min(Z(Q,P), Z(P,R))) prunes a necessary
-    intermediate. (3) Refinement from a seed alignment may converge to a local rather than global optimum.
-    (4) The fast filter introduces a recall bottleneck: true neighbours absent from the shortlist are
-    never reached unless discovered via the walk.
+  cost_paid: '(1) The sparse graph must be precomputed and maintained, costing O(N²)
+    pairwise comparisons once over the corpus (amortized over queries). (2) The walk
+    may miss true neighbours if the graph is disconnected or if the ''high road''
+    heuristic (maximize min(Z(Q,P), Z(P,R))) prunes a necessary intermediate. (3)
+    Refinement from a seed alignment may converge to a local rather than global optimum.
+    (4) The fast filter introduces a recall bottleneck: true neighbours absent from
+    the shortlist are never reached unless discovered via the walk.
 
     '
   preconditions:
-  - A precomputed sparse similarity graph over the corpus exists and is approximately connected (every
-    cluster of true neighbours shares at least one graph edge path of length ≤ 2)
-  - The similarity relation exhibits approximate transitivity at the scale of the graph edges (neighbour-of-neighbour
-    is a plausible candidate)
-  - A fast approximate filter exists that achieves high recall at low computational cost relative to full
-    comparison
-  - A refinement procedure exists that can improve a seed alignment toward a local optimum
+  - A precomputed sparse similarity graph over the corpus exists and is approximately
+    connected (every cluster of true neighbours shares at least one graph edge path
+    of length ≤ 2)
+  - The similarity relation exhibits approximate transitivity at the scale of the
+    graph edges (neighbour-of-neighbour is a plausible candidate)
+  - A fast approximate filter exists that achieves high recall at low computational
+    cost relative to full comparison
+  - A refinement procedure exists that can improve a seed alignment toward a local
+    optimum
   failure_modes:
-  - Graph disconnection — if the sparse similarity graph has isolated components, the walk cannot reach
-    true neighbours in other components, causing systematic false negatives
-  - Non-transitivity collapse — if the similarity relation is highly non-transitive (e.g., structurally
-    diverse families), induced seed alignments are uninformative and refinement fails to improve scores
-  - Filter recall failure — if the fast filter's shortlist excludes true neighbours and the walk cannot
-    discover them through graph connectivity, those neighbours are permanently lost
-  - Local-optimum trap — refinement from a poor seed alignment converges to a local optimum below the
-    threshold for inclusion, causing the walk to prune a branch that contains the true best match
+  - Graph disconnection — if the sparse similarity graph has isolated components,
+    the walk cannot reach true neighbours in other components, causing systematic
+    false negatives
+  - Non-transitivity collapse — if the similarity relation is highly non-transitive
+    (e.g., structurally diverse families), induced seed alignments are uninformative
+    and refinement fails to improve scores
+  - Filter recall failure — if the fast filter's shortlist excludes true neighbours
+    and the walk cannot discover them through graph connectivity, those neighbours
+    are permanently lost
+  - Local-optimum trap — refinement from a poor seed alignment converges to a local
+    optimum below the threshold for inclusion, causing the walk to prune a branch
+    that contains the true best match
 sources:
 - id: PMC-2896194
   title: 'Dali server: conservation mapping in 3D'
@@ -193,6 +215,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

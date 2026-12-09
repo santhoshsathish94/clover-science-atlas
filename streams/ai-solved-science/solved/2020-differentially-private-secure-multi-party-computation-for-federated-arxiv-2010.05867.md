@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2010.05867
 kind: solved_problem
-title: Differentially Private Secure Multi-Party Computation for Federated Learning in Financial Applications
+title: Differentially Private Secure Multi-Party Computation for Federated Learning
+  in Financial Applications
 year: 2020
 streams:
 - ai-solved-science
@@ -12,148 +13,176 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 15b365921963fd8eaf9a91b51271d7d0dd6b9ecb45d1ba69686d4946d88dddf6
-one_sentence_insight: Stacking differential privacy noise on top of secure multi-party computation inside
-  a federated learning loop lets mutually distrustful parties train an accurate shared model without any
-  participant ever learning another's raw or noisy weights.
-the_trick: 'Each client encrypts its model weights before transmission so the server can compute a weighted
-  average on ciphertexts without ever decrypting individual contributions (MPC layer), while simultaneously
-  adding Laplace noise calibrated to the global sensitivity Δ/(n·k·α·ε) so that even the final aggregate
-  output leaks nothing about any single participant''s contribution (DP layer). The two layers are complementary:
-  MPC hides individual inputs from the server, and DP hides individual contributions from the aggregate
-  output, closing a collusion gap that neither technique closes alone.'
-counterfactual: Without MPC, the server sees each client's noisy weights directly and can attempt inference
-  from individual messages; without differential privacy, a coalition of all-but-one parties can subtract
-  their known contributions from the aggregate to recover the last party's exact weights—so either technique
-  alone leaves a residual privacy gap that the other cannot fill.
+one_sentence_insight: Stacking differential privacy noise on top of secure multi-party
+  computation inside a federated learning loop lets mutually distrustful parties train
+  an accurate shared model without any participant ever learning another's raw or
+  noisy weights.
+the_trick: 'Each client encrypts its model weights before transmission so the server
+  can compute a weighted average on ciphertexts without ever decrypting individual
+  contributions (MPC layer), while simultaneously adding Laplace noise calibrated
+  to the global sensitivity Δ/(n·k·α·ε) so that even the final aggregate output leaks
+  nothing about any single participant''s contribution (DP layer). The two layers
+  are complementary: MPC hides individual inputs from the server, and DP hides individual
+  contributions from the aggregate output, closing a collusion gap that neither technique
+  closes alone.'
+counterfactual: Without MPC, the server sees each client's noisy weights directly
+  and can attempt inference from individual messages; without differential privacy,
+  a coalition of all-but-one parties can subtract their known contributions from the
+  aggregate to recover the last party's exact weights—so either technique alone leaves
+  a residual privacy gap that the other cannot fill.
 enabling_conditions:
-- Logistic regression with a 1-Lipschitz loss function so global sensitivity has a closed-form bound of
-  2/(n·k·α)
-- Equal regularization parameter α shared across all parties so the sensitivity formula remains valid
-- Semi-honest adversary model where parties follow the protocol specification but may attempt inference
-  or collusion
-- Each party holds a local dataset large enough that the smallest local dataset size k provides a meaningful
-  sensitivity denominator
-- At most 30 protocol iterations suffice for convergence on the target class-imbalanced dataset
+- Logistic regression with a 1-Lipschitz loss function so global sensitivity has a
+  closed-form bound of 2/(n·k·α)
+- Equal regularization parameter α shared across all parties so the sensitivity formula
+  remains valid
+- Semi-honest adversary model where parties follow the protocol specification but
+  may attempt inference or collusion
+- Each party holds a local dataset large enough that the smallest local dataset size
+  k provides a meaningful sensitivity denominator
+- At most 30 protocol iterations suffice for convergence on the target class-imbalanced
+  dataset
 problem_structure:
-  objects: A set of n parties, each holding a local dataset of feature-label pairs; a shared logistic-regression
-    weight vector w ∈ ℝ^d; encrypted ciphertexts of noisy weight vectors; Laplace-distributed noise scalars
-    η drawn from scale λ = Δ/(n·k·α·ε).
-  unknown: The shared model weight vector W that maximizes predictive accuracy (e.g., fraud detection)
-    while satisfying ε-differential privacy on the aggregate output and MPC secrecy on individual contributions.
-  constraints: Raw data never leaves its owner's local machine; the server is semi-honest (follows protocol
-    but may collude or infer); the global sensitivity bound 2/(n·k·α) assumes a 1-Lipschitz loss and uniform
-    regularization; the privacy budget ε controls the noise-to-accuracy trade-off.
-  objective: Minimize model loss (log-loss for logistic regression) on the aggregated model subject to
-    the constraint that the output distribution satisfies ε-differential privacy and individual encrypted
-    weights remain computationally hidden from the server.
-  regime: Finite-party, finite-dataset regime with moderate n (tens of financial institutions), small-to-medium
-    local dataset sizes, and a bounded number of communication rounds (≤30 iterations); the dataset is
-    extremely class-imbalanced (credit-card fraud).
-  invariants: The federated average decomposes exactly as the true mean plus the mean of added Laplace
-    noise; the ε-differential privacy guarantee holds for any two neighboring datasets differing by one
-    element regardless of the number of MPC rounds; the MPC layer ensures the server's view is simulatable
-    given only the final aggregate.
+  objects: A set of n parties, each holding a local dataset of feature-label pairs;
+    a shared logistic-regression weight vector w ∈ ℝ^d; encrypted ciphertexts of noisy
+    weight vectors; Laplace-distributed noise scalars η drawn from scale λ = Δ/(n·k·α·ε).
+  unknown: The shared model weight vector W that maximizes predictive accuracy (e.g.,
+    fraud detection) while satisfying ε-differential privacy on the aggregate output
+    and MPC secrecy on individual contributions.
+  constraints: Raw data never leaves its owner's local machine; the server is semi-honest
+    (follows protocol but may collude or infer); the global sensitivity bound 2/(n·k·α)
+    assumes a 1-Lipschitz loss and uniform regularization; the privacy budget ε controls
+    the noise-to-accuracy trade-off.
+  objective: Minimize model loss (log-loss for logistic regression) on the aggregated
+    model subject to the constraint that the output distribution satisfies ε-differential
+    privacy and individual encrypted weights remain computationally hidden from the
+    server.
+  regime: Finite-party, finite-dataset regime with moderate n (tens of financial institutions),
+    small-to-medium local dataset sizes, and a bounded number of communication rounds
+    (≤30 iterations); the dataset is extremely class-imbalanced (credit-card fraud).
+  invariants: The federated average decomposes exactly as the true mean plus the mean
+    of added Laplace noise; the ε-differential privacy guarantee holds for any two
+    neighboring datasets differing by one element regardless of the number of MPC
+    rounds; the MPC layer ensures the server's view is simulatable given only the
+    final aggregate.
 failed_attempts:
-- approach: Differential privacy alone (adding calibrated noise to model weights before transmission without
-    encryption)
+- approach: Differential privacy alone (adding calibrated noise to model weights before
+    transmission without encryption)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Differential privacy alone introduces a direct accuracy–privacy trade-off where a smaller
-    privacy parameter ε gives stronger privacy but degrades model accuracy, and critically the server
-    still sees each client's noisy weights directly, leaving a message-level inference channel open.
+  why_it_failed: Differential privacy alone introduces a direct accuracy–privacy trade-off
+    where a smaller privacy parameter ε gives stronger privacy but degrades model
+    accuracy, and critically the server still sees each client's noisy weights directly,
+    leaving a message-level inference channel open.
   span: s:013
-- approach: Secure multi-party computation alone (encrypting weights so the server computes aggregates
-    without decrypting individual inputs)
+- approach: Secure multi-party computation alone (encrypting weights so the server
+    computes aggregates without decrypting individual inputs)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: MPC alone guarantees that parties learn only the final result, but for certain computations
-    the exact final result itself leaks information—for example, if all but one employee know their own
-    salaries, they can subtract their sum from the average to recover the last employee's salary—so output-level
-    collusion remains exploitable.
+  why_it_failed: MPC alone guarantees that parties learn only the final result, but
+    for certain computations the exact final result itself leaks information—for example,
+    if all but one employee know their own salaries, they can subtract their sum from
+    the average to recover the last employee's salary—so output-level collusion remains
+    exploitable.
   span: s:014
-- approach: Heavier cryptographic tools applied to a non-financial dataset without end-to-end simulation
-    (Jayaraman et al.)
+- approach: Heavier cryptographic tools applied to a non-financial dataset without
+    end-to-end simulation (Jayaraman et al.)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior work applied heavier cryptographic tools to a non-financial dataset without an
-    end-to-end simulation, leaving the practical viability for finance—especially on realistic, class-imbalanced
-    datasets—unproven and the combined protocol's accuracy untested.
+  why_it_failed: Prior work applied heavier cryptographic tools to a non-financial
+    dataset without an end-to-end simulation, leaving the practical viability for
+    finance—especially on realistic, class-imbalanced datasets—unproven and the combined
+    protocol's accuracy untested.
   span: s:022
 operator_interface:
   requires:
   - Each participant holds a local dataset and can train a local model independently
-  - A bounded global sensitivity Δ is computable from known protocol parameters (n, k, α)
-  - A semi-honest adversary model holds (participants follow protocol but may infer from messages)
+  - A bounded global sensitivity Δ is computable from known protocol parameters (n,
+    k, α)
+  - A semi-honest adversary model holds (participants follow protocol but may infer
+    from messages)
   - A privacy budget ε is chosen to balance utility against noise magnitude
   - The aggregation function is linear or can be evaluated on encrypted values
   produces:
-  - A shared aggregate model that is differentially private (ε-indistinguishable for neighboring datasets)
-  - A guarantee that no individual participant's noisy weights are revealed to the server or to any coalition
+  - A shared aggregate model that is differentially private (ε-indistinguishable for
+    neighboring datasets)
+  - A guarantee that no individual participant's noisy weights are revealed to the
+    server or to any coalition
   - Convergence of the iterative protocol within a bounded number of rounds
   conflicts_with:
-  - Malicious adversaries who actively deviate from the protocol specification (breaks MPC layer)
-  - Parties with wildly heterogeneous dataset sizes or regularization parameters (breaks global sensitivity
-    bound)
-  - Non-convex or non-Lipschitz loss landscapes where the sensitivity formula does not hold
-  - Extremely small ε values where injected noise overwhelms the signal and destroys utility
+  - Malicious adversaries who actively deviate from the protocol specification (breaks
+    MPC layer)
+  - Parties with wildly heterogeneous dataset sizes or regularization parameters (breaks
+    global sensitivity bound)
+  - Non-convex or non-Lipschitz loss landscapes where the sensitivity formula does
+    not hold
+  - Extremely small ε values where injected noise overwhelms the signal and destroys
+    utility
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Stack a randomized noise-perturbation layer on top of a black-box secure-aggregation
-    layer so that a coordinating entity can compute a function over distributed inputs without learning
-    any individual input, and no coalition of participants can invert the aggregate to recover a specific
-    input.
+  abstract_form: 'Stack a randomized noise-perturbation layer on top of a black-box
+    secure-aggregation layer so that a coordinating entity can compute a function
+    over distributed inputs without learning any individual input, and no coalition
+    of participants can invert the aggregate to recover a specific input.
 
     '
-  before_state: 'N mutually distrustful parties each hold a private local state; a coordinating server
-    is supposed to compute an aggregate (e.g., mean) of their states, but either the server can see individual
-    contributions or a coalition can subtract known contributions from the aggregate to recover the remaining
-    party''s state.
+  before_state: 'N mutually distrustful parties each hold a private local state; a
+    coordinating server is supposed to compute an aggregate (e.g., mean) of their
+    states, but either the server can see individual contributions or a coalition
+    can subtract known contributions from the aggregate to recover the remaining party''s
+    state.
 
     '
-  obstacle: 'Any single privacy mechanism alone leaves a residual information leak: encryption hides individual
-    inputs from the server but the exact aggregate output itself can be inverted by a coalition; noise
-    on outputs prevents inversion but does not hide individual noisy inputs from the server. The two leak
-    vectors are orthogonal and must be closed simultaneously.
+  obstacle: 'Any single privacy mechanism alone leaves a residual information leak:
+    encryption hides individual inputs from the server but the exact aggregate output
+    itself can be inverted by a coalition; noise on outputs prevents inversion but
+    does not hide individual noisy inputs from the server. The two leak vectors are
+    orthogonal and must be closed simultaneously.
 
     '
-  transformation: '(1) Each party adds calibrated random noise (scale proportional to global sensitivity
-    / privacy budget) to its local state before transmission. (2) Each party then encrypts the noisy state
-    under a secure-aggregation scheme so the server computes only the aggregate on ciphertexts. (3) The
-    aggregate is redistributed and the process iterates, composing the noise-perturbation and encryption
+  transformation: '(1) Each party adds calibrated random noise (scale proportional
+    to global sensitivity / privacy budget) to its local state before transmission.
+    (2) Each party then encrypts the noisy state under a secure-aggregation scheme
+    so the server computes only the aggregate on ciphertexts. (3) The aggregate is
+    redistributed and the process iterates, composing the noise-perturbation and encryption
     layers multiplicatively across rounds.
 
     '
-  invariant_exploited: 'The composability of differential privacy under post-processing: once the output
-    is ε-differentially private, any further computation on it (including coalition subtraction) cannot
-    reduce the privacy guarantee below ε. This makes the noise layer immune to the collusion attack that
-    motivates the encryption layer, and vice versa—the two guarantees are non-overlapping and jointly
-    exhaustive.
+  invariant_exploited: 'The composability of differential privacy under post-processing:
+    once the output is ε-differentially private, any further computation on it (including
+    coalition subtraction) cannot reduce the privacy guarantee below ε. This makes
+    the noise layer immune to the collusion attack that motivates the encryption layer,
+    and vice versa—the two guarantees are non-overlapping and jointly exhaustive.
 
     '
-  cost_paid: 'A utility–privacy trade-off governed by ε: smaller ε injects larger noise (scale λ = Δ/ε),
-    degrading aggregate accuracy. Additionally, the encryption layer imposes computational overhead on
-    the server for homomorphic operations, and the protocol requires multiple communication rounds (up
-    to ~30) for convergence.
+  cost_paid: 'A utility–privacy trade-off governed by ε: smaller ε injects larger
+    noise (scale λ = Δ/ε), degrading aggregate accuracy. Additionally, the encryption
+    layer imposes computational overhead on the server for homomorphic operations,
+    and the protocol requires multiple communication rounds (up to ~30) for convergence.
 
     '
   preconditions:
-  - A computable upper bound on global sensitivity Δ exists (requires known bounds on local dataset size,
-    regularization, and loss Lipschitz constant)
-  - The adversary model is semi-honest (protocol-following but inference-attempting), not fully malicious
+  - A computable upper bound on global sensitivity Δ exists (requires known bounds
+    on local dataset size, regularization, and loss Lipschitz constant)
+  - The adversary model is semi-honest (protocol-following but inference-attempting),
+    not fully malicious
   - The aggregation function is linear or otherwise computable on encrypted values
-  - All parties use consistent regularization parameters so the sensitivity formula remains valid
+  - All parties use consistent regularization parameters so the sensitivity formula
+    remains valid
   failure_modes:
-  - A fully malicious adversary who deviates from the protocol can break the encryption layer's guarantees
-  - Heterogeneous local dataset sizes or regularization parameters invalidate the global sensitivity bound,
-    causing underestimation of noise and privacy loss
-  - Non-convex or non-Lipschitz loss functions break the sensitivity formula, making the noise calibration
-    incorrect
-  - Very small ε causes noise to dominate signal, collapsing model utility to chance level
-  - The protocol assumes a fixed number of participants; dynamic entry/exit changes n and invalidates
-    the sensitivity bound mid-protocol
+  - A fully malicious adversary who deviates from the protocol can break the encryption
+    layer's guarantees
+  - Heterogeneous local dataset sizes or regularization parameters invalidate the
+    global sensitivity bound, causing underestimation of noise and privacy loss
+  - Non-convex or non-Lipschitz loss functions break the sensitivity formula, making
+    the noise calibration incorrect
+  - Very small ε causes noise to dominate signal, collapsing model utility to chance
+    level
+  - The protocol assumes a fixed number of participants; dynamic entry/exit changes
+    n and invalidates the sensitivity bound mid-protocol
 sources:
 - id: ARXIV-2010.05867
-  title: Differentially Private Secure Multi-Party Computation for Federated Learning in Financial Applications
+  title: Differentially Private Secure Multi-Party Computation for Federated Learning
+    in Financial Applications
   url: https://arxiv.org/abs/2010.05867
 solves:
 - P-differentially-private-secure-multi-party-computation-fo
@@ -196,6 +225,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

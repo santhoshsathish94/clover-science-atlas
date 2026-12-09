@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1312.7377
 kind: solved_problem
-title: Designing Fully Distributed Consensus Protocols for Linear Multi-Agent Systems With Directed Graphs
+title: Designing Fully Distributed Consensus Protocols for Linear Multi-Agent Systems
+  With Directed Graphs
 year: 2014
 streams:
 - engineering
@@ -12,128 +13,143 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 430084c05b68d38f7489ce9ec319b3052dd7d90eeae98304962a3afffca69403
-one_sentence_insight: Time-varying adaptive coupling weights driven by local neighbor disagreements eliminate
-  any need for global graph eigenvalue information in distributed consensus.
-the_trick: Each agent maintains a time-varying coupling weight c_i(t) that grows according to a monotonically
-  increasing function of its local disagreement measure, absorbing the unknown spectral gap of the Laplacian
-  into the adaptation dynamics. This extra degree of freedom replaces the fixed gain that previously required
-  global eigenvalue knowledge, so each agent can tune its own coupling strength purely from locally observed
-  neighbor states.
-counterfactual: Without adaptive coupling weights, each agent must know the minimum real part of the nonzero
-  Laplacian eigenvalues—a global quantity requiring full knowledge of the communication graph topology.
-  This makes fully distributed implementation impossible, especially for critically unstable agent dynamics
-  like double integrators.
+one_sentence_insight: Time-varying adaptive coupling weights driven by local neighbor
+  disagreements eliminate any need for global graph eigenvalue information in distributed
+  consensus.
+the_trick: Each agent maintains a time-varying coupling weight c_i(t) that grows according
+  to a monotonically increasing function of its local disagreement measure, absorbing
+  the unknown spectral gap of the Laplacian into the adaptation dynamics. This extra
+  degree of freedom replaces the fixed gain that previously required global eigenvalue
+  knowledge, so each agent can tune its own coupling strength purely from locally
+  observed neighbor states.
+counterfactual: Without adaptive coupling weights, each agent must know the minimum
+  real part of the nonzero Laplacian eigenvalues—a global quantity requiring full
+  knowledge of the communication graph topology. This makes fully distributed implementation
+  impossible, especially for critically unstable agent dynamics like double integrators.
 enabling_conditions:
-- (A, B) must be stabilizable so the algebraic Riccati equation admits a positive-definite solution P
-- The directed communication graph must contain a directed spanning tree rooted at the leader, ensuring
-  L1 is a nonsingular M-matrix with all eigenvalues having positive real parts
-- The leader's input is assumed zero (or negligible), so the leader state evolves independently of follower
-  actions
+- (A, B) must be stabilizable so the algebraic Riccati equation admits a positive-definite
+  solution P
+- The directed communication graph must contain a directed spanning tree rooted at
+  the leader, ensuring L1 is a nonsingular M-matrix with all eigenvalues having positive
+  real parts
+- The leader's input is assumed zero (or negligible), so the leader state evolves
+  independently of follower actions
 problem_structure:
-  objects: N+1 continuous-time linear agents with dynamics ẋ_i = Ax_i + Bu_i, a directed communication
-    graph G with adjacency weights a_ij, the grounded Laplacian submatrix L1 ∈ R^{N×N}, and time-varying
-    coupling weights c_i(t).
-  unknown: The distributed control gains K, Γ, and the adaptation law for c_i(t) such that consensus is
-    achieved without global graph information.
-  constraints: Each agent uses only its own state and its neighbors' relative states; no agent knows the
-    full graph topology or any eigenvalue of L1; the graph must contain a directed spanning tree rooted
-    at the leader.
-  objective: Prove that lim_{t→∞} ||x_i(t) − x_0(t)|| = 0 for all followers i, using a Lyapunov-based
-    stability argument with adaptive coupling.
-  regime: Continuous-time finite-dimensional linear multi-agent systems over fixed directed graphs; asymptotic
-    convergence regime (t → ∞).
-  invariants: Each c_i(t) is monotonically non-decreasing and bounded above; the consensus error ξ → 0
-    is the unique invariant set under LaSalle's principle; the M-matrix property of L1 is preserved under
-    the spanning-tree topology.
+  objects: N+1 continuous-time linear agents with dynamics ẋ_i = Ax_i + Bu_i, a directed
+    communication graph G with adjacency weights a_ij, the grounded Laplacian submatrix
+    L1 ∈ R^{N×N}, and time-varying coupling weights c_i(t).
+  unknown: The distributed control gains K, Γ, and the adaptation law for c_i(t) such
+    that consensus is achieved without global graph information.
+  constraints: Each agent uses only its own state and its neighbors' relative states;
+    no agent knows the full graph topology or any eigenvalue of L1; the graph must
+    contain a directed spanning tree rooted at the leader.
+  objective: Prove that lim_{t→∞} ||x_i(t) − x_0(t)|| = 0 for all followers i, using
+    a Lyapunov-based stability argument with adaptive coupling.
+  regime: Continuous-time finite-dimensional linear multi-agent systems over fixed
+    directed graphs; asymptotic convergence regime (t → ∞).
+  invariants: Each c_i(t) is monotonically non-decreasing and bounded above; the consensus
+    error ξ → 0 is the unique invariant set under LaSalle's principle; the M-matrix
+    property of L1 is preserved under the spanning-tree topology.
 failed_attempts:
-- approach: Static coupling protocol with fixed gain c requiring knowledge of min_i Re(λ_i) of the Laplacian
-    L1
+- approach: Static coupling protocol with fixed gain c requiring knowledge of min_i
+    Re(λ_i) of the Laplacian L1
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The coupling gain c must satisfy c ≥ 1/min_i Re(λ_i), but this eigenvalue is a global
-    graph property that no individual agent can compute from local neighbor information alone, making
-    the protocol impossible to implement in a fully distributed fashion.
+  why_it_failed: The coupling gain c must satisfy c ≥ 1/min_i Re(λ_i), but this eigenvalue
+    is a global graph property that no individual agent can compute from local neighbor
+    information alone, making the protocol impossible to implement in a fully distributed
+    fashion.
   span: s:015
 - approach: Adaptive consensus protocols designed for undirected communication graphs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing adaptive protocols assumed undirected graph topologies where the Laplacian is
-    symmetric, and these constructions did not extend to general directed leader-follower graphs where
-    asymmetric communication breaks the symmetry needed for the prior Lyapunov arguments.
+  why_it_failed: Existing adaptive protocols assumed undirected graph topologies where
+    the Laplacian is symmetric, and these constructions did not extend to general
+    directed leader-follower graphs where asymmetric communication breaks the symmetry
+    needed for the prior Lyapunov arguments.
   span: s:012
 operator_interface:
   requires:
-  - Agent dynamics (A, B) must be stabilizable so that the algebraic Riccati inequality admits a positive-definite
-    solution P
-  - Communication digraph must contain a directed spanning tree rooted at the leader so that the reduced
-    Laplacian L1 is a nonsingular M-matrix
-  - Each agent must have access to its own state and the relative states of its in-neighbors (local neighborhood
-    observability)
+  - Agent dynamics (A, B) must be stabilizable so that the algebraic Riccati inequality
+    admits a positive-definite solution P
+  - Communication digraph must contain a directed spanning tree rooted at the leader
+    so that the reduced Laplacian L1 is a nonsingular M-matrix
+  - Each agent must have access to its own state and the relative states of its in-neighbors
+    (local neighborhood observability)
   produces:
-  - Asymptotic consensus (or leader-following) with fully distributed adaptive coupling weights that converge
-    to finite steady-state values
-  - A Lyapunov certificate V1 whose derivative is negative semi-definite, guaranteeing stability without
-    global eigenvalue information
+  - Asymptotic consensus (or leader-following) with fully distributed adaptive coupling
+    weights that converge to finite steady-state values
+  - A Lyapunov certificate V1 whose derivative is negative semi-definite, guaranteeing
+    stability without global eigenvalue information
   conflicts_with:
-  - Communication digraph lacking a directed spanning tree from the leader (L1 loses M-matrix property,
-    eigenvalues may have non-positive real parts)
-  - Leader with nonzero unbounded input (protocol assumes zero leader input; bounded nonzero input extension
-    remains open)
+  - Communication digraph lacking a directed spanning tree from the leader (L1 loses
+    M-matrix property, eigenvalues may have non-positive real parts)
+  - Leader with nonzero unbounded input (protocol assumes zero leader input; bounded
+    nonzero input extension remains open)
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'Replace a static coupling gain—whose required magnitude depends on a global spectral
-    property of the interconnection topology—with a time-varying adaptive gain driven by a monotonically
-    increasing function of local disagreement, so that each node''s gain self-tunes to absorb the unknown
-    spectral gap through purely local feedback.
+  abstract_form: 'Replace a static coupling gain—whose required magnitude depends
+    on a global spectral property of the interconnection topology—with a time-varying
+    adaptive gain driven by a monotonically increasing function of local disagreement,
+    so that each node''s gain self-tunes to absorb the unknown spectral gap through
+    purely local feedback.
 
     '
-  before_state: 'A network of N+1 agents with identical linear dynamics coupled over a directed graph,
-    where the static consensus protocol requires each agent to know the minimum real part of the nonzero
-    eigenvalues of the reduced Laplacian (a global graph invariant) to set the coupling strength.
+  before_state: 'A network of N+1 agents with identical linear dynamics coupled over
+    a directed graph, where the static consensus protocol requires each agent to know
+    the minimum real part of the nonzero eigenvalues of the reduced Laplacian (a global
+    graph invariant) to set the coupling strength.
 
     '
-  obstacle: 'The minimum real part of the nonzero Laplacian eigenvalues is a global spectral quantity:
-    computing it requires every agent to know the entire communication topology, which is infeasible in
-    fully distributed settings where agents have only local neighborhood information.
+  obstacle: 'The minimum real part of the nonzero Laplacian eigenvalues is a global
+    spectral quantity: computing it requires every agent to know the entire communication
+    topology, which is infeasible in fully distributed settings where agents have
+    only local neighborhood information.
 
     '
-  transformation: 'Introduce time-varying coupling weights c_i(t) adapted via the differential law ċ_i
-    = c_i² ξ_i^T Γ ξ_i, where ξ_i is the local relative-state disagreement and Γ is derived from the solution
-    of a local algebraic Riccati inequality. The monotonically increasing adaptation function ρ_i(·) provides
-    extra design freedom that absorbs the unknown spectral gap, replacing the static gain condition c
-    ≥ 1/min Re(λ_i) with a self-tuning mechanism requiring only local information.
+  transformation: 'Introduce time-varying coupling weights c_i(t) adapted via the
+    differential law ċ_i = c_i² ξ_i^T Γ ξ_i, where ξ_i is the local relative-state
+    disagreement and Γ is derived from the solution of a local algebraic Riccati inequality.
+    The monotonically increasing adaptation function ρ_i(·) provides extra design
+    freedom that absorbs the unknown spectral gap, replacing the static gain condition
+    c ≥ 1/min Re(λ_i) with a self-tuning mechanism requiring only local information.
 
     '
-  invariant_exploited: 'The reduced Laplacian L1 of a digraph with a directed spanning tree is a nonsingular
-    M-matrix, guaranteeing the existence of a positive diagonal matrix G such that GL1 + L1^T G is positive
-    definite. This M-matrix property enables construction of a weighted quadratic Lyapunov function whose
-    derivative can be bounded negative semi-definite without explicit knowledge of eigenvalues.
+  invariant_exploited: 'The reduced Laplacian L1 of a digraph with a directed spanning
+    tree is a nonsingular M-matrix, guaranteeing the existence of a positive diagonal
+    matrix G such that GL1 + L1^T G is positive definite. This M-matrix property enables
+    construction of a weighted quadratic Lyapunov function whose derivative can be
+    bounded negative semi-definite without explicit knowledge of eigenvalues.
 
     '
-  cost_paid: 'Each agent must solve a local algebraic Riccati inequality (or equivalently an LMI) to obtain
-    the gain matrices K and Γ; the adaptive weights c_i(t) are additional dynamic states that must converge
-    (adding N scalar ODEs); the Lyapunov analysis requires the mean value theorem for integrals and Young''s
-    inequality to bound cross-terms, yielding a conservative lower bound on the auxiliary scalar α.
+  cost_paid: 'Each agent must solve a local algebraic Riccati inequality (or equivalently
+    an LMI) to obtain the gain matrices K and Γ; the adaptive weights c_i(t) are additional
+    dynamic states that must converge (adding N scalar ODEs); the Lyapunov analysis
+    requires the mean value theorem for integrals and Young''s inequality to bound
+    cross-terms, yielding a conservative lower bound on the auxiliary scalar α.
 
     '
   preconditions:
-  - Pair (A, B) is stabilizable so that the Riccati inequality A^T P^{-1} + P^{-1} A - 2 P^{-1} B B^T
-    P^{-1} ≤ 0 admits P > 0
-  - The directed communication graph contains a spanning tree rooted at the leader, ensuring L1 is a nonsingular
-    M-matrix with all eigenvalues having positive real parts
-  - Leader input is zero (or negligible); the protocol drives followers to the leader's free-response
-    trajectory
+  - Pair (A, B) is stabilizable so that the Riccati inequality A^T P^{-1} + P^{-1}
+    A - 2 P^{-1} B B^T P^{-1} ≤ 0 admits P > 0
+  - The directed communication graph contains a spanning tree rooted at the leader,
+    ensuring L1 is a nonsingular M-matrix with all eigenvalues having positive real
+    parts
+  - Leader input is zero (or negligible); the protocol drives followers to the leader's
+    free-response trajectory
   failure_modes:
-  - If the digraph lacks a directed spanning tree from the leader, L1 is singular or has eigenvalues with
-    non-positive real parts, destroying the M-matrix property and invalidating the Lyapunov construction
-  - If the leader has a nonzero or unbounded input, the consensus error dynamics acquire a forcing term
-    not accounted for in the Lyapunov derivative bound
-  - The adaptation law drives c_i to a finite limit only under the stated graph and stabilizability conditions;
-    without them, c_i may diverge or the disagreement ξ may fail to converge to zero
+  - If the digraph lacks a directed spanning tree from the leader, L1 is singular
+    or has eigenvalues with non-positive real parts, destroying the M-matrix property
+    and invalidating the Lyapunov construction
+  - If the leader has a nonzero or unbounded input, the consensus error dynamics acquire
+    a forcing term not accounted for in the Lyapunov derivative bound
+  - The adaptation law drives c_i to a finite limit only under the stated graph and
+    stabilizability conditions; without them, c_i may diverge or the disagreement
+    ξ may fail to converge to zero
 sources:
 - id: ARXIV-1312.7377
-  title: Designing Fully Distributed Consensus Protocols for Linear Multi-Agent Systems With Directed
-    Graphs
+  title: Designing Fully Distributed Consensus Protocols for Linear Multi-Agent Systems
+    With Directed Graphs
   url: https://doi.org/10.1109/tac.2014.2350391
 solves:
 - P-designing-fully-distributed-consensus-protocols-for-line
@@ -175,6 +191,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

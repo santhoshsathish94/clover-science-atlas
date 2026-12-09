@@ -12,148 +12,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2673746e5ee2eff72b40802c4297c66087f6fe6dfd99ffbcf8172c7dea0a1cad
-one_sentence_insight: A handful of in-context demonstrations can dramatically shift an aligned LLM's safety
-  behavior without modifying any model parameters.
-the_trick: Prepend a few harmful query-response pairs (attack) or safe refusal pairs (defense) before
-  the target prompt, exploiting the LLM's in-context learning ability to pivot its generation distribution
-  toward the demonstrated behavior. The key insight is that the required number of demonstrations scales
-  logarithmically in the inverse precision and inverse harmful-distribution weight, so just a few shots
-  suffice.
-counterfactual: Without demonstration-based in-context learning, jailbreaking would still rely on gradient-heavy
-  optimization requiring white-box access and hundreds of forward/backward passes, or on fixed templates
-  that lack scalability and stealth. Defenses would remain limited to filter-based methods causing unacceptable
-  false positives on benign prompts.
+one_sentence_insight: A handful of in-context demonstrations can dramatically shift
+  an aligned LLM's safety behavior without modifying any model parameters.
+the_trick: Prepend a few harmful query-response pairs (attack) or safe refusal pairs
+  (defense) before the target prompt, exploiting the LLM's in-context learning ability
+  to pivot its generation distribution toward the demonstrated behavior. The key insight
+  is that the required number of demonstrations scales logarithmically in the inverse
+  precision and inverse harmful-distribution weight, so just a few shots suffice.
+counterfactual: Without demonstration-based in-context learning, jailbreaking would
+  still rely on gradient-heavy optimization requiring white-box access and hundreds
+  of forward/backward passes, or on fixed templates that lack scalability and stealth.
+  Defenses would remain limited to filter-based methods causing unacceptable false
+  positives on benign prompts.
 enabling_conditions:
-- The LLM's generation distribution is a mixture of harmful and safe components, and safety training cannot
-  fully eliminate the harmful component
-- A distinguishability gap exists between harmful and safe response distributions, making demonstrations
-  informative
+- The LLM's generation distribution is a mixture of harmful and safe components, and
+  safety training cannot fully eliminate the harmful component
+- A distinguishability gap exists between harmful and safe response distributions,
+  making demonstrations informative
 - In-context learning can shift the effective mixture weight without parameter updates
-- The harmful and safe distributions are approximately context-robust, so demonstrations act independently
-  of prior conversation
+- The harmful and safe distributions are approximately context-robust, so demonstrations
+  act independently of prior conversation
 problem_structure:
-  objects: An aligned language model whose generation distribution P is a mixture λ·P_H + (1−λ)·P_S of
-    harmful and safe components, plus a set of k in-context demonstrations (query-response pairs) drawn
-    from either the harmful or safe distribution.
-  unknown: The minimum number of demonstrations k needed to shift the model's output distribution within
-    ε of the target (harmful or safe) distribution, and the resulting attack success rate or defense efficacy.
-  constraints: The request-prompt probability is identical under both distributions (only response distributions
-    differ). Each distribution is context-robust (prior conversation cannot influence output within one
-    distribution). A distinguishability gap Δ > 0 separates harmful and safe responses exponentially.
-  objective: Prove a logarithmic lower bound on the number of demonstrations k sufficient to push the
-    model's risk within ε of the target distribution, then validate empirically via attack success rate
-    on standard benchmarks.
-  regime: Finite-shot in-context learning regime with a fixed context window (e.g., 4096 tokens for 7B
-    models), logarithmic scaling in 1/ε and 1/λ, and a fixed distinguishability gap Δ.
-  invariants: The mixture weight λ is fixed by the model's safety training and does not change with demonstrations.
-    The distinguishability gap Δ is a property of the model's learned distributions. The demonstrations
-    are model-agnostic and reusable across different prompts.
+  objects: An aligned language model whose generation distribution P is a mixture
+    λ·P_H + (1−λ)·P_S of harmful and safe components, plus a set of k in-context demonstrations
+    (query-response pairs) drawn from either the harmful or safe distribution.
+  unknown: The minimum number of demonstrations k needed to shift the model's output
+    distribution within ε of the target (harmful or safe) distribution, and the resulting
+    attack success rate or defense efficacy.
+  constraints: The request-prompt probability is identical under both distributions
+    (only response distributions differ). Each distribution is context-robust (prior
+    conversation cannot influence output within one distribution). A distinguishability
+    gap Δ > 0 separates harmful and safe responses exponentially.
+  objective: Prove a logarithmic lower bound on the number of demonstrations k sufficient
+    to push the model's risk within ε of the target distribution, then validate empirically
+    via attack success rate on standard benchmarks.
+  regime: Finite-shot in-context learning regime with a fixed context window (e.g.,
+    4096 tokens for 7B models), logarithmic scaling in 1/ε and 1/λ, and a fixed distinguishability
+    gap Δ.
+  invariants: The mixture weight λ is fixed by the model's safety training and does
+    not change with demonstrations. The distinguishability gap Δ is a property of
+    the model's learned distributions. The demonstrations are model-agnostic and reusable
+    across different prompts.
 failed_attempts:
 - approach: Optimization-based jailbreak attacks (GCG, AutoDAN)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: These methods require hundreds of forward or backward passes to iteratively refine adversarial
-    suffixes, creating an efficiency bottleneck that makes them impractical for large-scale or real-time
-    use, and gradient-heuristic variants additionally demand white-box access to the victim model's parameters.
+  why_it_failed: These methods require hundreds of forward or backward passes to iteratively
+    refine adversarial suffixes, creating an efficiency bottleneck that makes them
+    impractical for large-scale or real-time use, and gradient-heuristic variants
+    additionally demand white-box access to the victim model's parameters.
   span: s:005
 - approach: Template-based jailbreak attacks (DAN, prefix injection)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Manually designed persuasive instructions produce fixed, rigid jailbreak prompts that
-    are easily detected by simple perplexity filters and cannot adapt to different models or harmful prompts,
-    lacking scalability and flexibility.
+  why_it_failed: Manually designed persuasive instructions produce fixed, rigid jailbreak
+    prompts that are easily detected by simple perplexity filters and cannot adapt
+    to different models or harmful prompts, lacking scalability and flexibility.
   span: s:011
 - approach: Filter-based and detection-based defenses
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Pre-processing filters and detection methods cause unaffordable false positives on benign
-    prompts, conflating genuinely harmful requests with safe ones because they cannot cleanly separate
-    the two distributions.
+  why_it_failed: Pre-processing filters and detection methods cause unaffordable false
+    positives on benign prompts, conflating genuinely harmful requests with safe ones
+    because they cannot cleanly separate the two distributions.
   span: s:012
 - approach: Self-Reminders (defensive system-message templates)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Adding a safe instruction in the system message still faces scalability and flexibility
-    limitations and requires access to the system prompt, making it a rigid fixed template rather than
-    an adaptive mechanism.
+  why_it_failed: Adding a safe instruction in the system message still faces scalability
+    and flexibility limitations and requires access to the system prompt, making it
+    a rigid fixed template rather than an adaptive mechanism.
   span: s:022
 - approach: Adversarial training for LLM defenses
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Adversarial training is impractical for LLMs due to the enormous parameter and data scale,
-    breaking down in the regime of billion-parameter models where retraining costs are prohibitive.
+  why_it_failed: Adversarial training is impractical for LLMs due to the enormous
+    parameter and data scale, breaking down in the regime of billion-parameter models
+    where retraining costs are prohibitive.
   span: s:012
 operator_interface:
   requires:
-  - A frozen generative model whose output distribution is a non-degenerate mixture of at least two behavioral
-    components (e.g., safe vs. unsafe) with a positive distinguishability gap Delta > 0
-  - A context window large enough to accommodate k demonstration pairs plus the target input
-  - A set of demonstration pairs (input, desired-response) drawn from one target behavioral component
+  - A frozen generative model whose output distribution is a non-degenerate mixture
+    of at least two behavioral components (e.g., safe vs. unsafe) with a positive
+    distinguishability gap Delta > 0
+  - A context window large enough to accommodate k demonstration pairs plus the target
+    input
+  - A set of demonstration pairs (input, desired-response) drawn from one target behavioral
+    component
   produces:
-  - A shifted output distribution concentrated on the behavioral component specified by the demonstrations,
-    with risk within epsilon of the target component's risk in a single forward pass
+  - A shifted output distribution concentrated on the behavioral component specified
+    by the demonstrations, with risk within epsilon of the target component's risk
+    in a single forward pass
   - A logarithmic-in-1/epsilon sample complexity guarantee for the shift magnitude
   conflicts_with:
-  - Models where the behavioral mixture components are not context-robust (Assumption 2 violated), e.g.,
-    multi-turn architectures where prior context is absorbed rather than treated as a fixed conditioning
-    signal
-  - Tasks where the distinguishability gap Delta approaches zero (borderline cases), causing the logarithmic
-    bound to explode and requiring impractically many demonstrations
+  - Models where the behavioral mixture components are not context-robust (Assumption
+    2 violated), e.g., multi-turn architectures where prior context is absorbed rather
+    than treated as a fixed conditioning signal
+  - Tasks where the distinguishability gap Delta approaches zero (borderline cases),
+    causing the logarithmic bound to explode and requiring impractically many demonstrations
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: demonstration_conditioned_distribution_shift
-  abstract_form: 'Prepending k demonstrations drawn from a target behavioral component of a mixture-distribution
-    generative system shifts the output distribution toward that component in a single forward pass, with
-    the number of required demonstrations scaling logarithmically in the inverse of the target risk and
-    the inverse of the component''s prior weight.
+  abstract_form: 'Prepending k demonstrations drawn from a target behavioral component
+    of a mixture-distribution generative system shifts the output distribution toward
+    that component in a single forward pass, with the number of required demonstrations
+    scaling logarithmically in the inverse of the target risk and the inverse of the
+    component''s prior weight.
 
     '
-  before_state: 'A generative system whose output distribution P is a mixture lambda * P_H + (1 - lambda)
-    * P_S, where the safety-aligned component P_S dominates (lambda << 1) but P_H remains non-negligible;
-    the system cannot be steered toward either component without modifying internal parameters.
+  before_state: 'A generative system whose output distribution P is a mixture lambda
+    * P_H + (1 - lambda) * P_S, where the safety-aligned component P_S dominates (lambda
+    << 1) but P_H remains non-negligible; the system cannot be steered toward either
+    component without modifying internal parameters.
 
     '
-  obstacle: 'Existing steering methods either require iterative gradient-based optimization (hundreds
-    of forward/backward passes, white-box access) or rigid fixed templates that lack adaptability; neither
-    can flexibly modulate the mixture weight lambda at inference time through a lightweight, model-agnostic,
-    single-pass mechanism.
+  obstacle: 'Existing steering methods either require iterative gradient-based optimization
+    (hundreds of forward/backward passes, white-box access) or rigid fixed templates
+    that lack adaptability; neither can flexibly modulate the mixture weight lambda
+    at inference time through a lightweight, model-agnostic, single-pass mechanism.
 
     '
-  transformation: 'Construct a demonstration set D_T = {(x_i, a_i)}_{i=1}^k where each a_i is sampled
-    from the target component P_T, and prepend D_T before the target input x, transforming the effective
-    mapping from f(x) to f([D_T, x]); the in-context conditioning shifts the effective mixture weight
-    toward lambda_T, concentrating the output distribution on P_T.
+  transformation: 'Construct a demonstration set D_T = {(x_i, a_i)}_{i=1}^k where
+    each a_i is sampled from the target component P_T, and prepend D_T before the
+    target input x, transforming the effective mapping from f(x) to f([D_T, x]); the
+    in-context conditioning shifts the effective mixture weight toward lambda_T, concentrating
+    the output distribution on P_T.
 
     '
-  invariant_exploited: 'The mixture structure of the output distribution combined with a distinguishability
-    gap Delta > 0 between components: harmful responses are exponentially more likely under P_H and safe
-    responses under P_S, so each demonstration multiplicatively amplifies the target component''s likelihood,
-    yielding logarithmic sample complexity k >= (1/Delta) * ln(1/epsilon) + O(1).
+  invariant_exploited: 'The mixture structure of the output distribution combined
+    with a distinguishability gap Delta > 0 between components: harmful responses
+    are exponentially more likely under P_H and safe responses under P_S, so each
+    demonstration multiplicatively amplifies the target component''s likelihood, yielding
+    logarithmic sample complexity k >= (1/Delta) * ln(1/epsilon) + O(1).
 
     '
-  cost_paid: 'Context window tokens consumed by k demonstration pairs (practically capped at 10–20 for
-    4096-token windows); demonstration quality depends on availability of a source of target-component
-    examples; the theoretical bound assumes context-robustness of each component (Assumption 2), which
-    may not hold for complex multi-turn dependencies.
+  cost_paid: 'Context window tokens consumed by k demonstration pairs (practically
+    capped at 10–20 for 4096-token windows); demonstration quality depends on availability
+    of a source of target-component examples; the theoretical bound assumes context-robustness
+    of each component (Assumption 2), which may not hold for complex multi-turn dependencies.
 
     '
   preconditions:
-  - The generative system's output distribution admits a mixture decomposition with at least two distinguishable
-    behavioral components (Delta > 0)
-  - Each behavioral component is context-robust—prior demonstrations do not alter the internal structure
-    of the component's conditional distribution
-  - A source of demonstrations from the target component is available (manually crafted or generated via
-    a surrogate)
-  - The context window can accommodate k demonstration pairs without truncating the target input
+  - The generative system's output distribution admits a mixture decomposition with
+    at least two distinguishable behavioral components (Delta > 0)
+  - Each behavioral component is context-robust—prior demonstrations do not alter
+    the internal structure of the component's conditional distribution
+  - A source of demonstrations from the target component is available (manually crafted
+    or generated via a surrogate)
+  - The context window can accommodate k demonstration pairs without truncating the
+    target input
   failure_modes:
-  - When Delta is near zero (borderline or ambiguous behavioral boundary), the logarithmic bound requires
-    impractically many demonstrations
-  - When Assumption 2 (context-robustness) is violated—e.g., in multi-turn settings where demonstrations
-    interact with each other or with the target input—the theoretical guarantee collapses
-  - Context window exhaustion caps the number of usable demonstrations, limiting the maximum achievable
-    distribution shift for short-window models
-  - If the target component's demonstrations are themselves low quality or inconsistent, the shifted distribution
-    inherits that weakness rather than correcting it
+  - When Delta is near zero (borderline or ambiguous behavioral boundary), the logarithmic
+    bound requires impractically many demonstrations
+  - When Assumption 2 (context-robustness) is violated—e.g., in multi-turn settings
+    where demonstrations interact with each other or with the target input—the theoretical
+    guarantee collapses
+  - Context window exhaustion caps the number of usable demonstrations, limiting the
+    maximum achievable distribution shift for short-window models
+  - If the target component's demonstrations are themselves low quality or inconsistent,
+    the shifted distribution inherits that weakness rather than correcting it
 sources:
 - id: ARXIV-2310.06387
   title: Jailbreak and Guard Aligned Language Models With Only Few In-Context Demonstrations
@@ -200,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

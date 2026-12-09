@@ -2,8 +2,9 @@
 schema_version: '2.1'
 id: W2150516764
 kind: solved_problem
-title: A description of the global land-surface precipitation data products of the Global Precipitation
-  Climatology Centre with sample applications including centennial (trend) analysis from 1901–present
+title: A description of the global land-surface precipitation data products of the
+  Global Precipitation Climatology Centre with sample applications including centennial
+  (trend) analysis from 1901–present
 year: 2013
 streams:
 - earth-climate
@@ -13,139 +14,162 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 8d352a476de78626183ecd4ee81276e92ff561122005597bdd374ed7453ebe68
-one_sentence_insight: GPCC built the world's largest precipitation database from 85,000+ stations and
-  interpolated anomalies against a dense background climatology to produce reliable centennial gridded
-  products.
-the_trick: Instead of interpolating absolute precipitation totals from whatever sparse stations report
-  in a given month, GPCC computes station-level anomalies relative to a background climatology field (GPCC-CLIM)
-  built from 67,298 well-recorded stations, then adds the interpolated anomaly field back onto that climatology.
-  This decouples the interpolation from real-time station sparsity, dramatically reducing sampling error
-  in undersampled months and data-poor regions.
-counterfactual: Without anomaly interpolation and the massive offline data acquisition, GPCC would have
-  been limited to roughly 6,325–8,000 near-real-time GTS stations, making centennial trend analysis and
-  reliable monitoring in data-sparse regions impossible.
+one_sentence_insight: GPCC built the world's largest precipitation database from 85,000+
+  stations and interpolated anomalies against a dense background climatology to produce
+  reliable centennial gridded products.
+the_trick: Instead of interpolating absolute precipitation totals from whatever sparse
+  stations report in a given month, GPCC computes station-level anomalies relative
+  to a background climatology field (GPCC-CLIM) built from 67,298 well-recorded stations,
+  then adds the interpolated anomaly field back onto that climatology. This decouples
+  the interpolation from real-time station sparsity, dramatically reducing sampling
+  error in undersampled months and data-poor regions.
+counterfactual: Without anomaly interpolation and the massive offline data acquisition,
+  GPCC would have been limited to roughly 6,325–8,000 near-real-time GTS stations,
+  making centennial trend analysis and reliable monitoring in data-sparse regions
+  impossible.
 enabling_conditions:
-- Aggregation of 85,000+ stations from eight major sources (GTS feeds, national archives, CRU, FAO, GHCN,
-  regional projects) into a unified relational database
-- Construction of a dense background climatology (GPCC-CLIM) from stations with at least 10 years of uninterrupted
-  records (67,298 stations for best-covered month)
-- Modified SPHEREMAP gridding method accounting for station distance, elevation, and clustering to produce
-  smooth anomaly fields
-- Multiple product tiers (First Guess, Monitoring, Full Data Reanalysis, Climatology) balancing timeliness
-  against quality for different use cases
+- Aggregation of 85,000+ stations from eight major sources (GTS feeds, national archives,
+  CRU, FAO, GHCN, regional projects) into a unified relational database
+- Construction of a dense background climatology (GPCC-CLIM) from stations with at
+  least 10 years of uninterrupted records (67,298 stations for best-covered month)
+- Modified SPHEREMAP gridding method accounting for station distance, elevation, and
+  clustering to produce smooth anomaly fields
+- Multiple product tiers (First Guess, Monitoring, Full Data Reanalysis, Climatology)
+  balancing timeliness against quality for different use cases
 problem_structure:
-  objects: Monthly precipitation totals recorded at discrete point locations (rain gauges) distributed
-    irregularly across global land surfaces, each with associated metadata (latitude, longitude, elevation,
-    period of record, source quality index).
-  unknown: A continuous gridded map of area-mean monthly precipitation over all land surfaces at resolutions
-    from 0.5° to 2.5°, extending back to 1901, for each calendar month.
-  constraints: Station density varies enormously by month and region (from ~6,325 in real-time to ~46,711
-    in reanalysis for the same month); station locations are highly non-uniform (dense in Europe, sparse
-    in Africa and South America); high-latitude cells require meridian-convergence weighting; coastal
-    cells require land-surface proportion weighting; data quality varies by source and era.
-  objective: Minimize sampling error and interpolation uncertainty in the gridded precipitation field
-    while maximizing spatial and temporal coverage, subject to the constraint of available station density.
-  regime: Global land surface, monthly temporal resolution, spanning 1901–present (centennial), with station
-    counts ranging from ~6,000 to ~85,000 depending on month and data source availability.
-  invariants: The background climatology (GPCC-CLIM) is fixed once constructed from long-record stations;
-    the anomaly-interpolation framework ensures that the spatial correlation structure of deviations from
-    climatology is preserved regardless of real-time station sparsity; area-mean aggregation conserves
-    total precipitation weighted by cosine-latitude and land proportion.
+  objects: Monthly precipitation totals recorded at discrete point locations (rain
+    gauges) distributed irregularly across global land surfaces, each with associated
+    metadata (latitude, longitude, elevation, period of record, source quality index).
+  unknown: A continuous gridded map of area-mean monthly precipitation over all land
+    surfaces at resolutions from 0.5° to 2.5°, extending back to 1901, for each calendar
+    month.
+  constraints: Station density varies enormously by month and region (from ~6,325
+    in real-time to ~46,711 in reanalysis for the same month); station locations are
+    highly non-uniform (dense in Europe, sparse in Africa and South America); high-latitude
+    cells require meridian-convergence weighting; coastal cells require land-surface
+    proportion weighting; data quality varies by source and era.
+  objective: Minimize sampling error and interpolation uncertainty in the gridded
+    precipitation field while maximizing spatial and temporal coverage, subject to
+    the constraint of available station density.
+  regime: Global land surface, monthly temporal resolution, spanning 1901–present
+    (centennial), with station counts ranging from ~6,000 to ~85,000 depending on
+    month and data source availability.
+  invariants: The background climatology (GPCC-CLIM) is fixed once constructed from
+    long-record stations; the anomaly-interpolation framework ensures that the spatial
+    correlation structure of deviations from climatology is preserved regardless of
+    real-time station sparsity; area-mean aggregation conserves total precipitation
+    weighted by cosine-latitude and land proportion.
 failed_attempts:
-- approach: Direct interpolation of absolute precipitation from sparse near-real-time GTS station networks
+- approach: Direct interpolation of absolute precipitation from sparse near-real-time
+    GTS station networks
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Near-real-time GTS feeds provided only about 6,325 stations for a given month, while
-    the full data reanalysis for the same month could draw on 46,711 stations, meaning the sparse real-time
-    network introduced large sampling errors especially in data-poor regions and undersampled months.
+  why_it_failed: Near-real-time GTS feeds provided only about 6,325 stations for a
+    given month, while the full data reanalysis for the same month could draw on 46,711
+    stations, meaning the sparse real-time network introduced large sampling errors
+    especially in data-poor regions and undersampled months.
   span: s:009
-- approach: Reliance on fragmented, uncoordinated data archives held by separate institutions (CRU ~11,800
-    stations, FAO ~13,500 stations, national contributions from 158 countries)
+- approach: Reliance on fragmented, uncoordinated data archives held by separate institutions
+    (CRU ~11,800 stations, FAO ~13,500 stations, national contributions from 158 countries)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without a unified database integrating all sources, any gridded product would suffer
-    from high uncertainty in regions with sparse real-time coverage, as data archives were scattered across
-    national archives, international projects, and institutional collections with no common quality framework.
+  why_it_failed: Without a unified database integrating all sources, any gridded product
+    would suffer from high uncertainty in regions with sparse real-time coverage,
+    as data archives were scattered across national archives, international projects,
+    and institutional collections with no common quality framework.
   span: s:007
 operator_interface:
   requires:
-  - A dense background climatology field constructed from a much larger station network than the real-time
-    analysis network
-  - Per-station anomalies computable relative to the background climatology (i.e., each station has >=
-    10 years of data to anchor its climatology)
-  - A distance-weighted interpolation kernel that accounts for geometric clustering and a secondary covariate
-    (e.g., elevation)
+  - A dense background climatology field constructed from a much larger station network
+    than the real-time analysis network
+  - Per-station anomalies computable relative to the background climatology (i.e.,
+    each station has >= 10 years of data to anchor its climatology)
+  - A distance-weighted interpolation kernel that accounts for geometric clustering
+    and a secondary covariate (e.g., elevation)
   - A land-surface proportion mask and latitude grid for area-weighted coarsening
   produces:
-  - A gridded anomaly field superimposed on the background climatology, yielding a complete analysis field
-    with reduced sampling error relative to direct interpolation of raw values
-  - Multiple product tiers at different timeliness-quality tradeoffs (near-real-time first guess, regular
-    monitoring, full historical reanalysis)
-  - Area-averaged values on coarser grids with meridian-convergence and partial-land-proportion corrections
+  - A gridded anomaly field superimposed on the background climatology, yielding a
+    complete analysis field with reduced sampling error relative to direct interpolation
+    of raw values
+  - Multiple product tiers at different timeliness-quality tradeoffs (near-real-time
+    first guess, regular monitoring, full historical reanalysis)
+  - Area-averaged values on coarser grids with meridian-convergence and partial-land-proportion
+    corrections
   conflicts_with:
-  - Regions where the real-time station count drops far below the climatology station count (e.g., 9,726
-    vs 42,670), causing the anomaly signal to be dominated by interpolation noise
-  - Direct comparison of products with different station densities or quality tiers without accounting
-    for systematic sampling-error differences
+  - Regions where the real-time station count drops far below the climatology station
+    count (e.g., 9,726 vs 42,670), causing the anomaly signal to be dominated by interpolation
+    noise
+  - Direct comparison of products with different station densities or quality tiers
+    without accounting for systematic sampling-error differences
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Decompose a sparse noisy signal into a dense background reference plus a sparse anomaly
-    residual, interpolate only the residual across the sparse observation set, then recombine with the
-    background to produce a full-field estimate with reduced sampling variance.
+  abstract_form: 'Decompose a sparse noisy signal into a dense background reference
+    plus a sparse anomaly residual, interpolate only the residual across the sparse
+    observation set, then recombine with the background to produce a full-field estimate
+    with reduced sampling variance.
 
     '
-  before_state: 'A target field observed at a sparse, irregularly distributed set of sample points, where
-    the sample density varies widely across the domain and across time steps, and where direct interpolation
-    of raw values would inherit large sampling errors proportional to 1/sqrt(N_local).
+  before_state: 'A target field observed at a sparse, irregularly distributed set
+    of sample points, where the sample density varies widely across the domain and
+    across time steps, and where direct interpolation of raw values would inherit
+    large sampling errors proportional to 1/sqrt(N_local).
 
     '
-  obstacle: 'The real-time observation network is orders of magnitude sparser than the full historical
-    network available for climatology construction, so direct interpolation of absolute values from the
-    sparse network produces high-variance, spatially inhomogeneous estimates, especially in data-poor
-    regions and undersampled periods.
+  obstacle: 'The real-time observation network is orders of magnitude sparser than
+    the full historical network available for climatology construction, so direct
+    interpolation of absolute values from the sparse network produces high-variance,
+    spatially inhomogeneous estimates, especially in data-poor regions and undersampled
+    periods.
 
     '
-  transformation: '(1) Construct a dense background field from the large historical network (climatology).
-    (2) For each analysis period, compute per-station anomalies relative to the background. (3) Interpolate
-    the anomaly field using a distance-weighted spherical scatterdata kernel (modified SPHEREMAP) that
-    accounts for station clustering and elevation. (4) Superimpose the interpolated anomaly field onto
-    the background field to recover the full analysis. (5) Coarsen to target grids via latitude- and land-proportion-weighted
-    area averaging.
+  transformation: '(1) Construct a dense background field from the large historical
+    network (climatology). (2) For each analysis period, compute per-station anomalies
+    relative to the background. (3) Interpolate the anomaly field using a distance-weighted
+    spherical scatterdata kernel (modified SPHEREMAP) that accounts for station clustering
+    and elevation. (4) Superimpose the interpolated anomaly field onto the background
+    field to recover the full analysis. (5) Coarsen to target grids via latitude-
+    and land-proportion-weighted area averaging.
 
     '
-  invariant_exploited: 'The spatial covariance structure of the anomaly field is much smoother and more
-    spatially homogeneous than that of the raw field, because the background climatology absorbs the dominant
-    spatial mean and seasonal cycle. Interpolating the residual therefore requires far fewer samples to
-    achieve a given accuracy, since the anomaly variance is a small fraction of the total variance.
+  invariant_exploited: 'The spatial covariance structure of the anomaly field is much
+    smoother and more spatially homogeneous than that of the raw field, because the
+    background climatology absorbs the dominant spatial mean and seasonal cycle. Interpolating
+    the residual therefore requires far fewer samples to achieve a given accuracy,
+    since the anomaly variance is a small fraction of the total variance.
 
     '
-  cost_paid: 'Requires construction and maintenance of a dense background climatology from a separate,
-    larger station set (67,298+ stations vs ~6,000–10,000 real-time stations). The anomaly approach introduces
-    a dependency on climatology quality: biases in the background field propagate additively into every
-    analysis period. The modified SPHEREMAP kernel doubles its search window when fewer than 16 nearest
+  cost_paid: 'Requires construction and maintenance of a dense background climatology
+    from a separate, larger station set (67,298+ stations vs ~6,000–10,000 real-time
+    stations). The anomaly approach introduces a dependency on climatology quality:
+    biases in the background field propagate additively into every analysis period.
+    The modified SPHEREMAP kernel doubles its search window when fewer than 16 nearest
     stations are found, adding computational overhead in sparse regions.
 
     '
   preconditions:
-  - A background reference field must exist from a denser observation network covering the same domain
-  - The anomaly field (signal minus background) must have lower spatial variance than the raw field, so
-    that sparse sampling of anomalies is less damaging than sparse sampling of raw values
-  - Station anomalies must be computable, requiring each station to have sufficient overlap with the climatology
-    period
-  - The interpolation kernel must account for non-uniform station clustering to avoid over-weighting dense
-    clusters
+  - A background reference field must exist from a denser observation network covering
+    the same domain
+  - The anomaly field (signal minus background) must have lower spatial variance than
+    the raw field, so that sparse sampling of anomalies is less damaging than sparse
+    sampling of raw values
+  - Station anomalies must be computable, requiring each station to have sufficient
+    overlap with the climatology period
+  - The interpolation kernel must account for non-uniform station clustering to avoid
+    over-weighting dense clusters
   failure_modes:
-  - When the real-time station count drops drastically (e.g., by a factor of 4–5), the anomaly interpolation
-    reverts toward the background climatology, erasing genuine temporal anomalies and producing artificially
-    smooth analyses
-  - In regions where the background climatology is itself poorly constrained (few qualifying stations),
-    the anomaly-plus-background reconstruction inherits and amplifies climatology errors
-  - Direct cross-product comparison without accounting for differing station densities introduces systematic
-    biases that are misinterpreted as physical signals
+  - When the real-time station count drops drastically (e.g., by a factor of 4–5),
+    the anomaly interpolation reverts toward the background climatology, erasing genuine
+    temporal anomalies and producing artificially smooth analyses
+  - In regions where the background climatology is itself poorly constrained (few
+    qualifying stations), the anomaly-plus-background reconstruction inherits and
+    amplifies climatology errors
+  - Direct cross-product comparison without accounting for differing station densities
+    introduces systematic biases that are misinterpreted as physical signals
 sources:
 - id: W2150516764
-  title: A description of the global land-surface precipitation data products of the Global Precipitation
-    Climatology Centre with sample applications including centennial (trend) analysis from 1901–present
+  title: A description of the global land-surface precipitation data products of the
+    Global Precipitation Climatology Centre with sample applications including centennial
+    (trend) analysis from 1901–present
   url: https://doi.org/10.5194/essd-5-71-2013
 solves:
 - P-a-description-of-the-global-land-surface-precipitation-d
@@ -188,6 +212,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

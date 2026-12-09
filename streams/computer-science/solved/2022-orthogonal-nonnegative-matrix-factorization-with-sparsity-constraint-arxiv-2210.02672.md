@@ -12,135 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: db747304799c559fe9b360d26a386ea2c5641ce2e7537e0063fff85d89d13ef4
-one_sentence_insight: Sparsity-constrained orthogonal NMF can be recast as a capacity-constrained facility
-  location problem and solved by deterministic annealing with control-barrier functions.
-the_trick: The method replaces hard binary assignment variables with soft probability distributions computed
-  via a Gibbs distribution at each inverse-temperature step, turning a combinatorial problem into a continuous
-  one. Capacity inequality constraints are then enforced at every temperature step by reformulating the
-  relaxed problem as a constrained dynamic control problem and solving a quadratic program with control-barrier
-  functions that guarantee constraint satisfaction and descent of a free-energy Lyapunov function.
-counterfactual: Without the CBF-based control reformulation, standard deterministic annealing has no mechanism
-  to enforce inequality capacity constraints, and penalty-based or SLSQP alternatives either fail to guarantee
-  constraint satisfaction or scale poorly with problem size.
+one_sentence_insight: Sparsity-constrained orthogonal NMF can be recast as a capacity-constrained
+  facility location problem and solved by deterministic annealing with control-barrier
+  functions.
+the_trick: The method replaces hard binary assignment variables with soft probability
+  distributions computed via a Gibbs distribution at each inverse-temperature step,
+  turning a combinatorial problem into a continuous one. Capacity inequality constraints
+  are then enforced at every temperature step by reformulating the relaxed problem
+  as a constrained dynamic control problem and solving a quadratic program with control-barrier
+  functions that guarantee constraint satisfaction and descent of a free-energy Lyapunov
+  function.
+counterfactual: Without the CBF-based control reformulation, standard deterministic
+  annealing has no mechanism to enforce inequality capacity constraints, and penalty-based
+  or SLSQP alternatives either fail to guarantee constraint satisfaction or scale
+  poorly with problem size.
 enabling_conditions:
-- Nonnegative data matrix X where columns represent consumer locations and facility locations are the
-  latent features
-- Per-feature capacity bounds c_bar_j that limit how many data points each feature can serve
-- Deterministic annealing schedule with geometrically increasing inverse temperature beta
-- Free-energy Lyapunov function whose descent certifies convergence to KKT points via LaSalle's Invariance
-  Principle
+- Nonnegative data matrix X where columns represent consumer locations and facility
+  locations are the latent features
+- Per-feature capacity bounds c_bar_j that limit how many data points each feature
+  can serve
+- Deterministic annealing schedule with geometrically increasing inverse temperature
+  beta
+- Free-energy Lyapunov function whose descent certifies convergence to KKT points
+  via LaSalle's Invariance Principle
 problem_structure:
-  objects: A nonnegative data matrix X of shape d×n, a feature matrix W of shape d×k, and an assignment
-    matrix H of shape k×n encoding which features serve which data points.
-  unknown: The feature matrix W, the assignment matrix H, and the true number of features k-star, all
-    determined simultaneously.
-  constraints: Nonnegativity of W and H, orthogonality H H^T = I_k, per-feature l0-sparsity bounds sum_i
-    H_{j,i} <= c_bar_j, and probability simplex constraints on soft assignments.
-  objective: Minimize reconstruction error ||X - WH||_F^2 subject to all structural constraints, while
-    identifying the true rank via phase transitions.
-  regime: Finite-dimensional regime with d features, n data points, and k candidate features; annealing
-    proceeds from high-entropy (beta near 0) to low-entropy (beta large) limits.
-  invariants: Soft assignments p_{j|i} sum to 1 over features for each data point, capacity constraints
-    sum_i p_{j|i} <= c_bar_j hold at every temperature step, and the free-energy Lyapunov function V decreases
-    monotonically.
+  objects: A nonnegative data matrix X of shape d×n, a feature matrix W of shape d×k,
+    and an assignment matrix H of shape k×n encoding which features serve which data
+    points.
+  unknown: The feature matrix W, the assignment matrix H, and the true number of features
+    k-star, all determined simultaneously.
+  constraints: Nonnegativity of W and H, orthogonality H H^T = I_k, per-feature l0-sparsity
+    bounds sum_i H_{j,i} <= c_bar_j, and probability simplex constraints on soft assignments.
+  objective: Minimize reconstruction error ||X - WH||_F^2 subject to all structural
+    constraints, while identifying the true rank via phase transitions.
+  regime: Finite-dimensional regime with d features, n data points, and k candidate
+    features; annealing proceeds from high-entropy (beta near 0) to low-entropy (beta
+    large) limits.
+  invariants: Soft assignments p_{j|i} sum to 1 over features for each data point,
+    capacity constraints sum_i p_{j|i} <= c_bar_j hold at every temperature step,
+    and the free-energy Lyapunov function V decreases monotonically.
 failed_attempts:
 - approach: Iterative projection and gradient descent ONMF methods
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Existing ONMF methods could not impose distinct l0-sparsity bounds per feature while
-    maintaining orthogonality, and the combinatorial hardness of binary assignment variables made the
-    problem NP-hard with no convergence guarantees from heuristics.
+  why_it_failed: Existing ONMF methods could not impose distinct l0-sparsity bounds
+    per feature while maintaining orthogonality, and the combinatorial hardness of
+    binary assignment variables made the problem NP-hard with no convergence guarantees
+    from heuristics.
   span: s:006
 - approach: Multiplicative update and EM-like ONMF algorithms
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Most approaches were highly sensitive to initialization of W and H and required the number
-    of features k to be fixed a priori, even though computational time, reconstruction error, and their
-    trade-offs depend critically on k.
+  why_it_failed: Most approaches were highly sensitive to initialization of W and
+    H and required the number of features k to be fixed a priori, even though computational
+    time, reconstruction error, and their trade-offs depend critically on k.
   span: s:006
 - approach: Penalty-based constraint enforcement in deterministic annealing
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: When capacity constraints were added to facility-location formulations, penalty-based
-    approaches failed to guarantee constraint satisfaction, leaving the relaxed solution violating the
-    hard inequality bounds.
+  why_it_failed: When capacity constraints were added to facility-location formulations,
+    penalty-based approaches failed to guarantee constraint satisfaction, leaving
+    the relaxed solution violating the hard inequality bounds.
   span: s:028
 - approach: SLSQP-based constrained optimization within annealing
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: SLSQP scaled poorly with problem size, making it impractical for large-scale facility-location
-    reformulations where the number of assignment variables grows with n times k.
+  why_it_failed: SLSQP scaled poorly with problem size, making it impractical for
+    large-scale facility-location reformulations where the number of assignment variables
+    grows with n times k.
   span: s:028
 operator_interface:
   requires:
-  - A nonnegative input matrix or metric-space embedding where pairwise distances are meaningful
+  - A nonnegative input matrix or metric-space embedding where pairwise distances
+    are meaningful
   - Per-feature capacity bounds (upper limits on assignment mass) specified a priori
-  - A geometric annealing schedule with tunable initial inverse-temperature, growth factor, and maximum
-    temperature
-  - A free-energy (Lyapunov) function that is bounded below and whose descent can be certified
+  - A geometric annealing schedule with tunable initial inverse-temperature, growth
+    factor, and maximum temperature
+  - A free-energy (Lyapunov) function that is bounded below and whose descent can
+    be certified
   produces:
-  - Soft assignment matrix converging to near-binary orthogonal factorization as inverse-temperature increases
-  - Guaranteed satisfaction of inequality capacity constraints at every annealing step via CBF-enforced
-    controls
+  - Soft assignment matrix converging to near-binary orthogonal factorization as inverse-temperature
+    increases
+  - Guaranteed satisfaction of inequality capacity constraints at every annealing
+    step via CBF-enforced controls
   - Data-driven rank selection via phase-transition detection in the annealing trajectory
   - Initialization-invariant solution due to high-entropy starting regime
   conflicts_with:
-  - Problems where tight capacity constraints prevent convergence to binary assignments even at infinite
-    inverse-temperature
-  - Settings requiring exact hard combinatorial assignments without post-processing relaxation
-  - Scenarios where the annealing schedule parameters cannot be tuned and no adaptive step-sizing is available
+  - Problems where tight capacity constraints prevent convergence to binary assignments
+    even at infinite inverse-temperature
+  - Settings requiring exact hard combinatorial assignments without post-processing
+    relaxation
+  - Scenarios where the annealing schedule parameters cannot be tuned and no adaptive
+    step-sizing is available
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'A constrained variational problem with combinatorial assignment structure is relaxed
-    to a continuous free-energy minimization over probability distributions, solved by deterministic annealing
-    with control-barrier functions enforcing inequality constraints at each temperature step, guaranteeing
-    descent to KKT points of the original constrained problem.
+  abstract_form: 'A constrained variational problem with combinatorial assignment
+    structure is relaxed to a continuous free-energy minimization over probability
+    distributions, solved by deterministic annealing with control-barrier functions
+    enforcing inequality constraints at each temperature step, guaranteeing descent
+    to KKT points of the original constrained problem.
 
     '
-  before_state: 'A set of items to be partitioned into groups with hard combinatorial assignment constraints
-    (each item to exactly one group), per-group capacity upper bounds, and orthogonality/mutual-exclusivity
-    requirements, making the feasible set discrete and NP-hard.
+  before_state: 'A set of items to be partitioned into groups with hard combinatorial
+    assignment constraints (each item to exactly one group), per-group capacity upper
+    bounds, and orthogonality/mutual-exclusivity requirements, making the feasible
+    set discrete and NP-hard.
 
     '
-  obstacle: 'The combinatorial assignment variables are binary, creating a discrete feasible set that
-    resists gradient-based optimization; adding inequality capacity constraints compounds the difficulty
-    because standard annealing or penalty methods cannot guarantee constraint satisfaction, and convex
-    solvers scale poorly with problem size.
+  obstacle: 'The combinatorial assignment variables are binary, creating a discrete
+    feasible set that resists gradient-based optimization; adding inequality capacity
+    constraints compounds the difficulty because standard annealing or penalty methods
+    cannot guarantee constraint satisfaction, and convex solvers scale poorly with
+    problem size.
 
     '
-  transformation: 'Relax binary assignments to soft probability distributions parameterized by a Gibbs
-    distribution at inverse-temperature β; at each β, treat assignment and location variables as dynamical
-    states and solve a quadratic program with control-barrier functions that simultaneously enforce capacity
-    inequalities, probability simplex membership, and descent of a Lyapunov-like free-energy function;
-    increase β geometrically to harden assignments progressively.
+  transformation: 'Relax binary assignments to soft probability distributions parameterized
+    by a Gibbs distribution at inverse-temperature β; at each β, treat assignment
+    and location variables as dynamical states and solve a quadratic program with
+    control-barrier functions that simultaneously enforce capacity inequalities, probability
+    simplex membership, and descent of a Lyapunov-like free-energy function; increase
+    β geometrically to harden assignments progressively.
 
     '
-  invariant_exploited: 'The maximum-entropy principle guarantees that at each fixed β the optimal soft
-    assignment is the unique Gibbs distribution minimizing free energy subject to the assignment structure;
-    the orthogonality constraint is preserved through a bijective reparameterization (H = ĤΘ with ĤĤᵀ
-    = I), and LaSalle''s Invariance Principle certifies convergence to KKT points of the original constrained
-    problem.
+  invariant_exploited: 'The maximum-entropy principle guarantees that at each fixed
+    β the optimal soft assignment is the unique Gibbs distribution minimizing free
+    energy subject to the assignment structure; the orthogonality constraint is preserved
+    through a bijective reparameterization (H = ĤΘ with ĤĤᵀ = I), and LaSalle''s Invariance
+    Principle certifies convergence to KKT points of the original constrained problem.
 
     '
-  cost_paid: 'Each annealing step requires solving a quadratic program (CBF-constrained control update);
-    the geometric annealing schedule introduces hyperparameters (β₀, β_max, growth factor ζ, step size
-    dt) whose tuning affects solution quality; when capacity constraints are tight, soft assignments may
-    not converge to exact binary vectors, requiring post-processing projection.
+  cost_paid: 'Each annealing step requires solving a quadratic program (CBF-constrained
+    control update); the geometric annealing schedule introduces hyperparameters (β₀,
+    β_max, growth factor ζ, step size dt) whose tuning affects solution quality; when
+    capacity constraints are tight, soft assignments may not converge to exact binary
+    vectors, requiring post-processing projection.
 
     '
   preconditions:
-  - Input data must be embeddable in a metric space where squared Euclidean distances are well-defined
-    and nonnegative
-  - Per-feature capacity bounds must be specified and must be feasible (total capacity ≥ number of items)
+  - Input data must be embeddable in a metric space where squared Euclidean distances
+    are well-defined and nonnegative
+  - Per-feature capacity bounds must be specified and must be feasible (total capacity
+    ≥ number of items)
   - The free-energy function must be bounded below so that LaSalle's theorem applies
-  - The annealing schedule must start at sufficiently low β (high entropy) to ensure initialization invariance
+  - The annealing schedule must start at sufficiently low β (high entropy) to ensure
+    initialization invariance
   failure_modes:
-  - When capacity constraints are extremely tight relative to data geometry, soft assignments remain fractional
-    even at β→∞, preventing clean binary factorization
-  - Poorly chosen annealing schedule (too aggressive β growth or too small step size) causes constraint
-    violation or premature convergence to suboptimal local minima
-  - The method assumes a single global free-energy landscape; highly multimodal or degenerate data geometries
-    may produce spurious phase transitions that mislead rank selection
+  - When capacity constraints are extremely tight relative to data geometry, soft
+    assignments remain fractional even at β→∞, preventing clean binary factorization
+  - Poorly chosen annealing schedule (too aggressive β growth or too small step size)
+    causes constraint violation or premature convergence to suboptimal local minima
+  - The method assumes a single global free-energy landscape; highly multimodal or
+    degenerate data geometries may produce spurious phase transitions that mislead
+    rank selection
 sources:
 - id: ARXIV-2210.02672
   title: Orthogonal Nonnegative Matrix Factorization with Sparsity Constraints
@@ -188,6 +211,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

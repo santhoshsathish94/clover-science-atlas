@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6941312
 kind: solved_problem
-title: The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary
-  classification evaluation
+title: The advantages of the Matthews correlation coefficient (MCC) over F1 score
+  and accuracy in binary classification evaluation
 year: 2020
 streams:
 - ai-solved-science
@@ -13,135 +13,150 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: c77af14f1513211837da38339da0e2c592c81b21c05c510c6bde7778586cbcaf
-one_sentence_insight: MCC scores a binary classifier only when all four confusion-matrix cells are handled
-  proportionally, immune to the inflated results accuracy and F1 produce on imbalanced data.
-the_trick: MCC is the Pearson product-moment correlation coefficient computed between actual and predicted
-  class labels, so it consumes all four confusion-matrix entries—TP, TN, FP, FN—simultaneously rather
-  than ignoring true negatives (as F1 does) or being dominated by the majority class (as accuracy does).
-  This correlation formulation naturally penalizes classifiers that succeed on one class while failing
-  on the other, producing a score near zero for coin-tossing behavior and a high score only when both
-  classes are correctly classified in proportion to their sizes.
-counterfactual: Without MCC's four-cell correlation structure, a classifier on a 91% positive dataset
-  that predicts every sample positive still scores accuracy = 0.91 and looks excellent, while MCC correctly
-  returns 0, exposing the classifier as no better than random guessing.
+one_sentence_insight: MCC scores a binary classifier only when all four confusion-matrix
+  cells are handled proportionally, immune to the inflated results accuracy and F1
+  produce on imbalanced data.
+the_trick: MCC is the Pearson product-moment correlation coefficient computed between
+  actual and predicted class labels, so it consumes all four confusion-matrix entries—TP,
+  TN, FP, FN—simultaneously rather than ignoring true negatives (as F1 does) or being
+  dominated by the majority class (as accuracy does). This correlation formulation
+  naturally penalizes classifiers that succeed on one class while failing on the other,
+  producing a score near zero for coin-tossing behavior and a high score only when
+  both classes are correctly classified in proportion to their sizes.
+counterfactual: Without MCC's four-cell correlation structure, a classifier on a 91%
+  positive dataset that predicts every sample positive still scores accuracy = 0.91
+  and looks excellent, while MCC correctly returns 0, exposing the classifier as no
+  better than random guessing.
 enabling_conditions:
-- All four confusion-matrix entries (TP, TN, FP, FN) are available and meaningful for the evaluation task.
-- The metric must be symmetric under class-label swapping to avoid arbitrary positive/negative assignment
-  bias.
-- Degenerate cases where a row or column of the confusion matrix is zero must be handled via an epsilon-limit
-  convention.
+- All four confusion-matrix entries (TP, TN, FP, FN) are available and meaningful
+  for the evaluation task.
+- The metric must be symmetric under class-label swapping to avoid arbitrary positive/negative
+  assignment bias.
+- Degenerate cases where a row or column of the confusion matrix is zero must be handled
+  via an epsilon-limit convention.
 problem_structure:
-  objects: A 2×2 confusion matrix M with entries TP, FN, TN, FP derived from binary classifier predictions
-    on a dataset of n samples, where n⁺ = TP + FN and n⁻ = TN + FP.
-  unknown: A single scalar evaluation score that truthfully reflects classifier quality across both classes,
-    independent of class-imbalance ratio.
-  constraints: The score must use all four confusion-matrix entries symmetrically; it must return zero
-    for a coin-tossing or trivial-majority classifier; it must be bounded in [−1, +1]; it must be invariant
-    under swapping of positive and negative labels.
-  objective: Identify a confusion-matrix-based scalar metric that produces a high score only when the
-    classifier correctly handles both classes proportionally, and that does not inflate on imbalanced
-    datasets.
-  regime: Binary classification evaluation with arbitrary class imbalance, applicable to finite-sample
-    settings including highly skewed distributions common in medical and biological datasets.
-  invariants: The sum TP + FN + TN + FP equals the total sample count n; the Pearson correlation structure
-    guarantees MCC = 0 for random predictions regardless of class distribution; MCC is invariant under
-    simultaneous row-column permutation of the confusion matrix.
+  objects: A 2×2 confusion matrix M with entries TP, FN, TN, FP derived from binary
+    classifier predictions on a dataset of n samples, where n⁺ = TP + FN and n⁻ =
+    TN + FP.
+  unknown: A single scalar evaluation score that truthfully reflects classifier quality
+    across both classes, independent of class-imbalance ratio.
+  constraints: The score must use all four confusion-matrix entries symmetrically;
+    it must return zero for a coin-tossing or trivial-majority classifier; it must
+    be bounded in [−1, +1]; it must be invariant under swapping of positive and negative
+    labels.
+  objective: Identify a confusion-matrix-based scalar metric that produces a high
+    score only when the classifier correctly handles both classes proportionally,
+    and that does not inflate on imbalanced datasets.
+  regime: Binary classification evaluation with arbitrary class imbalance, applicable
+    to finite-sample settings including highly skewed distributions common in medical
+    and biological datasets.
+  invariants: The sum TP + FN + TN + FP equals the total sample count n; the Pearson
+    correlation structure guarantees MCC = 0 for random predictions regardless of
+    class distribution; MCC is invariant under simultaneous row-column permutation
+    of the confusion matrix.
 failed_attempts:
 - approach: Accuracy (ratio of correctly classified samples to total samples)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: On an unbalanced dataset a trivial majority classifier that labels every sample as the
-    largest class achieves accuracy ≈ 1, giving a completely unreliable estimate of classifier quality
-    because accuracy is dominated by the majority class and cannot distinguish genuine skill from class-frequency
-    exploitation.
+  why_it_failed: On an unbalanced dataset a trivial majority classifier that labels
+    every sample as the largest class achieves accuracy ≈ 1, giving a completely unreliable
+    estimate of classifier quality because accuracy is dominated by the majority class
+    and cannot distinguish genuine skill from class-frequency exploitation.
   span: s:026
 - approach: F1 score (harmonic mean of precision and recall)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: F1 is entirely independent of true negatives, so a classifier that correctly identifies
-    every positive but misclassifies every negative can still score well, and it is not symmetric under
-    class swapping—renaming positive to negative changes the score, making it an unreliable and asymmetric
-    evaluation measure.
+  why_it_failed: F1 is entirely independent of true negatives, so a classifier that
+    correctly identifies every positive but misclassifies every negative can still
+    score well, and it is not symmetric under class swapping—renaming positive to
+    negative changes the score, making it an unreliable and asymmetric evaluation
+    measure.
   span: s:013
 - approach: Cohen's kappa statistic
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Cohen's kappa suffers from high sensitivity to marginal-total distributions, meaning
-    its value fluctuates unpredictably with changes in class prevalence even when classifier behavior
-    remains constant, making it an unstable evaluation metric.
+  why_it_failed: Cohen's kappa suffers from high sensitivity to marginal-total distributions,
+    meaning its value fluctuates unpredictably with changes in class prevalence even
+    when classifier behavior remains constant, making it an unstable evaluation metric.
   span: s:014
 - approach: Confusion entropy, K measure, and informedness/markedness
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These newer alternative proposals have not achieved enough diffusion to become standard
-    evaluation measures, leaving researchers without a widely adopted replacement for accuracy and F1
-    despite the known flaws of those metrics.
+  why_it_failed: These newer alternative proposals have not achieved enough diffusion
+    to become standard evaluation measures, leaving researchers without a widely adopted
+    replacement for accuracy and F1 despite the known flaws of those metrics.
   span: s:015
 operator_interface:
   requires:
-  - A binary classification outcome represented as a 2×2 contingency matrix (TP, TN, FP, FN) with all
-    four cells populated or handled via ε-limit
-  - Both classes must be identifiable and labeled (no ordinal or multi-class extension without decomposition)
+  - A binary classification outcome represented as a 2×2 contingency matrix (TP, TN,
+    FP, FN) with all four cells populated or handled via ε-limit
+  - Both classes must be identifiable and labeled (no ordinal or multi-class extension
+    without decomposition)
   produces:
-  - A single scalar in [−1, +1] that is zero if and only if the classifier is no better than random, positive
-    only when both classes are correctly classified proportionally, and negative when the classifier systematically
-    inverts one class
+  - A single scalar in [−1, +1] that is zero if and only if the classifier is no better
+    than random, positive only when both classes are correctly classified proportionally,
+    and negative when the classifier systematically inverts one class
   - Symmetry under class-label swap (MCC is invariant to renaming positive ↔ negative)
   conflicts_with:
-  - When one entire row or column of the contingency matrix is zero, MCC is undefined without ε-regularization
-    and may exhibit large fluctuations under extreme class imbalance
-  - When a single scalar summary is insufficient and the evaluation requires threshold-independent curves
-    (PR AUC, ROC AUC), MCC alone is inadequate
+  - When one entire row or column of the contingency matrix is zero, MCC is undefined
+    without ε-regularization and may exhibit large fluctuations under extreme class
+    imbalance
+  - When a single scalar summary is insufficient and the evaluation requires threshold-independent
+    curves (PR AUC, ROC AUC), MCC alone is inadequate
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace two asymmetric, information-losing scalar evaluation functions (one dominated
-    by majority-class frequency, one blind to true negatives) with a single symmetric correlation coefficient
-    computed over all four cells of a 2×2 contingency matrix, unifying accuracy and precision-recall evaluation
-    into one balanced measure.
+  abstract_form: 'Replace two asymmetric, information-losing scalar evaluation functions
+    (one dominated by majority-class frequency, one blind to true negatives) with
+    a single symmetric correlation coefficient computed over all four cells of a 2×2
+    contingency matrix, unifying accuracy and precision-recall evaluation into one
+    balanced measure.
 
     '
-  before_state: 'A binary classification system evaluated by two popular scalar metrics: one that collapses
-    the contingency matrix into a diagonal-sum ratio (dominated by the majority class) and one that is
-    a harmonic mean of two ratios that entirely ignore one diagonal cell (true negatives) and are asymmetric
-    under class relabeling.
+  before_state: 'A binary classification system evaluated by two popular scalar metrics:
+    one that collapses the contingency matrix into a diagonal-sum ratio (dominated
+    by the majority class) and one that is a harmonic mean of two ratios that entirely
+    ignore one diagonal cell (true negatives) and are asymmetric under class relabeling.
 
     '
-  obstacle: 'Both existing scalar evaluation functions produce inflated scores on imbalanced data because
-    they either weight by marginal class frequency or discard one quadrant of the contingency matrix,
-    making it impossible to distinguish a genuinely balanced classifier from a trivial majority-class
-    predictor.
+  obstacle: 'Both existing scalar evaluation functions produce inflated scores on
+    imbalanced data because they either weight by marginal class frequency or discard
+    one quadrant of the contingency matrix, making it impossible to distinguish a
+    genuinely balanced classifier from a trivial majority-class predictor.
 
     '
-  transformation: 'Compute the Pearson product-moment correlation coefficient between the binary actual-label
-    vector and the binary predicted-label vector, which algebraically equals (TP·TN − FP·FN) / √[(TP+FP)(TP+FN)(TN+FP)(TN+FN)],
-    thereby incorporating all four contingency-matrix cells symmetrically.
+  transformation: 'Compute the Pearson product-moment correlation coefficient between
+    the binary actual-label vector and the binary predicted-label vector, which algebraically
+    equals (TP·TN − FP·FN) / √[(TP+FP)(TP+FN)(TN+FP)(TN+FN)], thereby incorporating
+    all four contingency-matrix cells symmetrically.
 
     '
-  invariant_exploited: 'The Pearson correlation between two binary (0/1) random variables is algebraically
-    identical to the Matthews φ-coefficient of the 2×2 contingency table, exploiting the identity that
-    correlation of indicator variables equals the normalized cross-product difference of joint frequencies.
+  invariant_exploited: 'The Pearson correlation between two binary (0/1) random variables
+    is algebraically identical to the Matthews φ-coefficient of the 2×2 contingency
+    table, exploiting the identity that correlation of indicator variables equals
+    the normalized cross-product difference of joint frequencies.
 
     '
-  cost_paid: 'The formula requires all four contingency cells to be nonzero (or ε-regularized); under
-    extreme class imbalance the denominator can approach zero, producing high-variance estimates that
-    may need Bayesian or mathematical corrections.
+  cost_paid: 'The formula requires all four contingency cells to be nonzero (or ε-regularized);
+    under extreme class imbalance the denominator can approach zero, producing high-variance
+    estimates that may need Bayesian or mathematical corrections.
 
     '
   preconditions:
-  - Classification outcomes are binary (two classes) and representable as a 2×2 contingency matrix
-  - Both class labels are fixed and meaningful (the metric is symmetric under swap, but both classes must
-    exist in the ground truth)
+  - Classification outcomes are binary (two classes) and representable as a 2×2 contingency
+    matrix
+  - Both class labels are fixed and meaningful (the metric is symmetric under swap,
+    but both classes must exist in the ground truth)
   failure_modes:
-  - When one row or column of the contingency matrix is identically zero, the denominator vanishes and
-    MCC is undefined without ε-limiting
-  - Under extreme class imbalance (e.g., 999:1 ratio), MCC can exhibit large stochastic fluctuations even
-    for a well-performing classifier
-  - MCC is a single-threshold scalar; it cannot replace threshold-independent evaluation curves when the
-    full operating characteristic is needed
+  - When one row or column of the contingency matrix is identically zero, the denominator
+    vanishes and MCC is undefined without ε-limiting
+  - Under extreme class imbalance (e.g., 999:1 ratio), MCC can exhibit large stochastic
+    fluctuations even for a well-performing classifier
+  - MCC is a single-threshold scalar; it cannot replace threshold-independent evaluation
+    curves when the full operating characteristic is needed
 sources:
 - id: PMC-6941312
-  title: The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary
-    classification evaluation
+  title: The advantages of the Matthews correlation coefficient (MCC) over F1 score
+    and accuracy in binary classification evaluation
   url: https://doi.org/10.1186/s12864-019-6413-7
 solves:
 - P-the-advantages-of-the-matthews-correlation-coefficient-m
@@ -183,6 +198,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

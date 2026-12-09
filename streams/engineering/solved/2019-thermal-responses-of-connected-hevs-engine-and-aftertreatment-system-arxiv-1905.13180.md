@@ -12,132 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 2d5ffcb208a7e0d630c7d6fe9eed2a74f15d4deca471359ffa1d8f97baa6a15b
-one_sentence_insight: Eco-driving speed optimization for connected HEVs saves about 16% fuel but slows
-  engine and catalyst warm-up, raising tailpipe HC emissions by 3.4% on average.
-the_trick: A two-stage sequential optimization first plans a smooth speed trajectory via a predicted green
-  window from a shockwave profile model, then runs dynamic programming to find the optimal engine-battery
-  power split. Crucially, the framework explicitly evaluates the thermal response—coolant and catalyst
-  temperatures—after optimizing fuel economy, exposing the emission trade-off that a fuel-only planner
-  would miss. The DP power split partially compensates by running the engine during stops to charge the
-  battery, raising thermal mass temperatures compared to rule-based control.
-counterfactual: Without the sequential framework, a planner optimizing only fuel economy would produce
-  smoother speed profiles that reduce engine heat generation, delaying catalyst light-off past 200°C and
-  worsening HC conversion efficiency. The emission penalty of eco-driving would remain invisible because
-  no prior study jointly tracked speed, power split, and thermal state.
+one_sentence_insight: Eco-driving speed optimization for connected HEVs saves about
+  16% fuel but slows engine and catalyst warm-up, raising tailpipe HC emissions by
+  3.4% on average.
+the_trick: A two-stage sequential optimization first plans a smooth speed trajectory
+  via a predicted green window from a shockwave profile model, then runs dynamic programming
+  to find the optimal engine-battery power split. Crucially, the framework explicitly
+  evaluates the thermal response—coolant and catalyst temperatures—after optimizing
+  fuel economy, exposing the emission trade-off that a fuel-only planner would miss.
+  The DP power split partially compensates by running the engine during stops to charge
+  the battery, raising thermal mass temperatures compared to rule-based control.
+counterfactual: Without the sequential framework, a planner optimizing only fuel economy
+  would produce smoother speed profiles that reduce engine heat generation, delaying
+  catalyst light-off past 200°C and worsening HC conversion efficiency. The emission
+  penalty of eco-driving would remain invisible because no prior study jointly tracked
+  speed, power split, and thermal state.
 enabling_conditions:
-- V2I communication providing real-time vehicle positions and signal phasing for shockwave-based green
-  window prediction
-- Experimentally validated thermal models for engine coolant and three-way catalytic converter temperatures
-- Dynamic programming with full driving cycle knowledge to compute globally optimal power split
-- Hybrid electric vehicle architecture allowing engine-off stops with battery-powered auxiliary loads
+- V2I communication providing real-time vehicle positions and signal phasing for shockwave-based
+  green window prediction
+- Experimentally validated thermal models for engine coolant and three-way catalytic
+  converter temperatures
+- Dynamic programming with full driving cycle knowledge to compute globally optimal
+  power split
+- Hybrid electric vehicle architecture allowing engine-off stops with battery-powered
+  auxiliary loads
 problem_structure:
-  objects: Discrete-time speed trajectory v(k), engine-battery power split P_eng(k) and P_batt(k), engine
-    coolant temperature T_cl(k), catalyst temperature T_cat(k), battery state of charge SOC(k), and catalyst
-    conversion efficiencies for HC, CO, and NOx as static functions of T_cat.
-  unknown: Optimal speed trajectory and power split sequence that minimizes cumulative fuel consumption
-    while tracking the thermal penalty on aftertreatment light-off and emission conversion efficiency.
-  constraints: Battery SOC dynamics with terminal cost, engine operating only at optimal operating line
-    or fully off, constant auxiliary load P_aux, catalyst light-off threshold near 200°C, and speed profiles
-    constrained to four trigonometric modes within the green window.
-  objective: Minimize total fuel consumption over the driving cycle subject to SOC feasibility, then evaluate
-    the resulting thermal and emission trade-off as a secondary criterion.
-  regime: Warm/hot ambient conditions (T_amb ≈ 30°C) with pre-warmed engine (T_cl > 50°C), urban signalized
-    intersection scenarios with moderate queuing, and driving cycles of finite horizon where DP is computed
-    offline.
-  invariants: Energy conservation in the power loop (traction plus auxiliary demand equals engine plus
-    battery output), monotonic relationship between catalyst temperature and conversion efficiency for
-    each pollutant, and the physical coupling that lower engine power reduces both fuel consumption and
-    waste heat into the coolant.
+  objects: Discrete-time speed trajectory v(k), engine-battery power split P_eng(k)
+    and P_batt(k), engine coolant temperature T_cl(k), catalyst temperature T_cat(k),
+    battery state of charge SOC(k), and catalyst conversion efficiencies for HC, CO,
+    and NOx as static functions of T_cat.
+  unknown: Optimal speed trajectory and power split sequence that minimizes cumulative
+    fuel consumption while tracking the thermal penalty on aftertreatment light-off
+    and emission conversion efficiency.
+  constraints: Battery SOC dynamics with terminal cost, engine operating only at optimal
+    operating line or fully off, constant auxiliary load P_aux, catalyst light-off
+    threshold near 200°C, and speed profiles constrained to four trigonometric modes
+    within the green window.
+  objective: Minimize total fuel consumption over the driving cycle subject to SOC
+    feasibility, then evaluate the resulting thermal and emission trade-off as a secondary
+    criterion.
+  regime: Warm/hot ambient conditions (T_amb ≈ 30°C) with pre-warmed engine (T_cl
+    > 50°C), urban signalized intersection scenarios with moderate queuing, and driving
+    cycles of finite horizon where DP is computed offline.
+  invariants: Energy conservation in the power loop (traction plus auxiliary demand
+    equals engine plus battery output), monotonic relationship between catalyst temperature
+    and conversion efficiency for each pollutant, and the physical coupling that lower
+    engine power reduces both fuel consumption and waste heat into the coolant.
 failed_attempts:
-- approach: Speed trajectory optimization focused exclusively on traction-related losses without tracking
-    thermal state
+- approach: Speed trajectory optimization focused exclusively on traction-related
+    losses without tracking thermal state
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior CAV research optimized speed profiles to reduce traction losses but did not monitor
-    engine coolant or catalyst temperatures, making the emission penalty of smoother driving completely
-    invisible because the thermal loop was unobserved.
+  why_it_failed: Prior CAV research optimized speed profiles to reduce traction losses
+    but did not monitor engine coolant or catalyst temperatures, making the emission
+    penalty of smoother driving completely invisible because the thermal loop was
+    unobserved.
   span: s:002
 - approach: Rule-based power-split controllers that turn off the engine during stops
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Rule-based controllers shut down the engine at idle and rely solely on the battery for
-    auxiliary loads, which starves the thermal loop of heat during stops and causes catalyst temperature
-    to decay below light-off, a regime breakdown that compounds over repeated stop-and-go cycles.
+  why_it_failed: Rule-based controllers shut down the engine at idle and rely solely
+    on the battery for auxiliary loads, which starves the thermal loop of heat during
+    stops and causes catalyst temperature to decay below light-off, a regime breakdown
+    that compounds over repeated stop-and-go cycles.
   span: s:013
 operator_interface:
   requires:
-  - A two-timescale system where a fast control variable (power split) and a slow state variable (thermal
-    temperature) are coupled through a shared energy balance
-  - A predictive model of the external disturbance (traffic signal phasing / queue dynamics) available
-    via communication or estimation
-  - A monotone or near-monotone mapping from the fast control to the slow state (reducing control effort
-    reduces heat input)
+  - A two-timescale system where a fast control variable (power split) and a slow
+    state variable (thermal temperature) are coupled through a shared energy balance
+  - A predictive model of the external disturbance (traffic signal phasing / queue
+    dynamics) available via communication or estimation
+  - A monotone or near-monotone mapping from the fast control to the slow state (reducing
+    control effort reduces heat input)
   produces:
-  - A Pareto-aware control policy that optimizes the fast objective while explicitly quantifying the slow-state
-    penalty, enabling constraint-aware trade-off selection
-  - Per-step thermal state trajectories (coolant and catalyst temperatures) as side-outputs of the optimization,
-    not as post-hoc checks
+  - A Pareto-aware control policy that optimizes the fast objective while explicitly
+    quantifying the slow-state penalty, enabling constraint-aware trade-off selection
+  - Per-step thermal state trajectories (coolant and catalyst temperatures) as side-outputs
+    of the optimization, not as post-hoc checks
   conflicts_with:
-  - Cold-start regimes where the slow state is far below its operating threshold and the fast control
-    is thermally constrained (power split must prioritize warm-up, inverting the objective)
-  - Systems where the slow state has non-monotone or threshold-dependent response to the fast control
-    (e.g., phase-change thermal buffers)
+  - Cold-start regimes where the slow state is far below its operating threshold and
+    the fast control is thermally constrained (power split must prioritize warm-up,
+    inverting the objective)
+  - Systems where the slow state has non-monotone or threshold-dependent response
+    to the fast control (e.g., phase-change thermal buffers)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a coupled fast-control / slow-state optimization into a sequential two-stage
-    procedure—first optimizing the fast trajectory under an external constraint window, then optimizing
-    the fast control policy given the fixed trajectory—while explicitly evaluating the slow-state response
-    as a diagnostic side-output to expose hidden penalties invisible to the fast objective alone.
+  abstract_form: 'Decompose a coupled fast-control / slow-state optimization into
+    a sequential two-stage procedure—first optimizing the fast trajectory under an
+    external constraint window, then optimizing the fast control policy given the
+    fixed trajectory—while explicitly evaluating the slow-state response as a diagnostic
+    side-output to expose hidden penalties invisible to the fast objective alone.
 
     '
-  before_state: 'A single-objective controller optimizes only the fast variable (e.g., fuel consumption)
-    over a coupled system whose slow state variable (e.g., temperature) evolves on a longer timescale
-    and whose performance depends nonlinearly on that slow state.
+  before_state: 'A single-objective controller optimizes only the fast variable (e.g.,
+    fuel consumption) over a coupled system whose slow state variable (e.g., temperature)
+    evolves on a longer timescale and whose performance depends nonlinearly on that
+    slow state.
 
     '
-  obstacle: 'The fast objective and the slow-state constraint are coupled through shared dynamics, but
-    the fast objective is blind to the slow-state penalty; optimizing only the fast variable silently
-    degrades the slow-state-dependent performance metric, creating a hidden trade-off that cannot be seen
-    without joint evaluation.
+  obstacle: 'The fast objective and the slow-state constraint are coupled through
+    shared dynamics, but the fast objective is blind to the slow-state penalty; optimizing
+    only the fast variable silently degrades the slow-state-dependent performance
+    metric, creating a hidden trade-off that cannot be seen without joint evaluation.
 
     '
-  transformation: '(1) Use a predictive model of the external constraint window to plan the fast trajectory
-    (Stage I). (2) Fix the trajectory and solve the fast control allocation via dynamic programming over
-    the discrete control space (Stage II). (3) Propagate the slow-state dynamics forward under the Stage-II
-    control policy to compute the slow-state trajectory as a diagnostic output, revealing the penalty
-    on the slow-state-dependent metric.
+  transformation: '(1) Use a predictive model of the external constraint window to
+    plan the fast trajectory (Stage I). (2) Fix the trajectory and solve the fast
+    control allocation via dynamic programming over the discrete control space (Stage
+    II). (3) Propagate the slow-state dynamics forward under the Stage-II control
+    policy to compute the slow-state trajectory as a diagnostic output, revealing
+    the penalty on the slow-state-dependent metric.
 
     '
-  invariant_exploited: 'Timescale separation: the fast control variable can be optimized conditionally
-    on a fixed trajectory without loss of optimality in the fast objective, while the slow state evolves
-    quasi-statically relative to the fast decisions, making sequential decomposition near-optimal for
-    the fast objective and exact for exposing the slow-state penalty.
+  invariant_exploited: 'Timescale separation: the fast control variable can be optimized
+    conditionally on a fixed trajectory without loss of optimality in the fast objective,
+    while the slow state evolves quasi-statically relative to the fast decisions,
+    making sequential decomposition near-optimal for the fast objective and exact
+    for exposing the slow-state penalty.
 
     '
-  cost_paid: 'Sub-optimality of the sequential decomposition relative to a joint fast+slow optimization
-    (the slow-state penalty is exposed but not actively constrained during Stage II); reliance on a predictive
-    model of the external constraint window whose accuracy bounds Stage-I quality; computational cost
-    of forward-propagating the slow-state model as a post-optimization diagnostic.
+  cost_paid: 'Sub-optimality of the sequential decomposition relative to a joint fast+slow
+    optimization (the slow-state penalty is exposed but not actively constrained during
+    Stage II); reliance on a predictive model of the external constraint window whose
+    accuracy bounds Stage-I quality; computational cost of forward-propagating the
+    slow-state model as a post-optimization diagnostic.
 
     '
   preconditions:
-  - Timescale separation between fast control dynamics and slow state dynamics (ratio >> 1)
-  - A predictive or communicable model of the external constraint window (e.g., signal phasing, queue
-    dynamics)
+  - Timescale separation between fast control dynamics and slow state dynamics (ratio
+    >> 1)
+  - A predictive or communicable model of the external constraint window (e.g., signal
+    phasing, queue dynamics)
   - Monotone coupling from fast control effort to slow-state heat/input generation
   - Discrete or discretizable fast control space amenable to dynamic programming
   failure_modes:
-  - Cold-start or far-from-equilibrium initial conditions where the slow state is below a critical threshold
-    and the fast control must prioritize slow-state warming, inverting the decomposition order
-  - Non-monotone or hysteretic slow-state dynamics (e.g., phase-change thermal storage) that break the
-    quasi-static assumption
-  - External constraint window prediction error large enough to invalidate the Stage-I trajectory, compounding
-    into Stage-II sub-optimality
-  - Very smooth fast trajectories where the slow-state penalty exceeds a hard constraint boundary, making
-    the exposed penalty a violation rather than a trade-off
+  - Cold-start or far-from-equilibrium initial conditions where the slow state is
+    below a critical threshold and the fast control must prioritize slow-state warming,
+    inverting the decomposition order
+  - Non-monotone or hysteretic slow-state dynamics (e.g., phase-change thermal storage)
+    that break the quasi-static assumption
+  - External constraint window prediction error large enough to invalidate the Stage-I
+    trajectory, compounding into Stage-II sub-optimality
+  - Very smooth fast trajectories where the slow-state penalty exceeds a hard constraint
+    boundary, making the exposed penalty a violation rather than a trade-off
 sources:
 - id: ARXIV-1905.13180
-  title: Thermal Responses of Connected HEVs Engine and Aftertreatment Systems to Eco-Driving
+  title: Thermal Responses of Connected HEVs Engine and Aftertreatment Systems to
+    Eco-Driving
   url: https://arxiv.org/abs/1905.13180
 solves:
 - P-thermal-responses-of-connected-hevs-engine-and-aftertrea
@@ -181,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

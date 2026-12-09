@@ -12,122 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 361e6c4c595d5208a4fc8cf2d2890a65da1fceb658f9bced00a04885c690a513
-one_sentence_insight: All interlayer exciton transitions in MoSe₂-WSe₂ heterostacks emit with 99±1% in-plane
-  dipole character, regardless of stacking type, power, or temperature.
-the_trick: Back focal plane imaging captures the far-field angular emission pattern of interlayer excitons,
-  which encodes the dipole orientation. Fitting this pattern to a transfer-matrix source-term model that
-  accounts for the full multilayer dielectric environment (hBN, heterostack, SiO₂, Si) quantitatively
-  extracts the in-plane versus out-of-plane dipole ratio from a single angular parameter α.
-counterfactual: Without the transfer-matrix treatment of wavelength-dependent refractive indices and interference
-  in the multilayer stack, the differing far-field patterns of intralayer (~1.645 eV) and interlayer (~1.4
-  eV) excitons would be misread as indicating different dipole orientations, when both are in fact 99±1%
-  in-plane.
+one_sentence_insight: All interlayer exciton transitions in MoSe₂-WSe₂ heterostacks
+  emit with 99±1% in-plane dipole character, regardless of stacking type, power, or
+  temperature.
+the_trick: Back focal plane imaging captures the far-field angular emission pattern
+  of interlayer excitons, which encodes the dipole orientation. Fitting this pattern
+  to a transfer-matrix source-term model that accounts for the full multilayer dielectric
+  environment (hBN, heterostack, SiO₂, Si) quantitatively extracts the in-plane versus
+  out-of-plane dipole ratio from a single angular parameter α.
+counterfactual: Without the transfer-matrix treatment of wavelength-dependent refractive
+  indices and interference in the multilayer stack, the differing far-field patterns
+  of intralayer (~1.645 eV) and interlayer (~1.4 eV) excitons would be misread as
+  indicating different dipole orientations, when both are in fact 99±1% in-plane.
 enabling_conditions:
-- Cryogenic BFP imaging (1.7–20 K) with high-NA objective (0.81) resolving s- and p-polarized far-field
-  emission
-- Transfer-matrix source-term model (Benisty et al.) incorporating measured layer thicknesses and refractive
-  indices of the full dielectric stack
-- Validation on intralayer MoSe₂ excitons with known selection rules confirming model accuracy before
-  applying to interlayer case
+- Cryogenic BFP imaging (1.7–20 K) with high-NA objective (0.81) resolving s- and
+  p-polarized far-field emission
+- Transfer-matrix source-term model (Benisty et al.) incorporating measured layer
+  thicknesses and refractive indices of the full dielectric stack
+- Validation on intralayer MoSe₂ excitons with known selection rules confirming model
+  accuracy before applying to interlayer case
 problem_structure:
-  objects: Interlayer excitons in van der Waals heterobilayers (MoSe₂-WSe₂) embedded in a multilayer dielectric
-    stack (hBN/heterostack/hBN/SiO₂/Si), characterized by transition dipole moments with in-plane and
-    out-of-plane components.
-  unknown: The relative fraction η of in-plane versus out-of-plane transition dipole moment strength for
-    each interlayer exciton transition, parameterized by the dipole angle α from the out-of-plane normal.
-  constraints: The far-field emission pattern is reshaped by wavelength-dependent interference in the
-    multilayer dielectric stack, so raw BFP images cannot be read naively. Intralayer and interlayer excitons
-    emit at different wavelengths, producing different angular patterns even for identical dipole orientations.
-  objective: Extract the in-plane dipole fraction η = sin²(α) for each observed interlayer exciton transition
-    by fitting the model-predicted s- and p-polarized far-field intensity profiles to measured BFP images.
-  regime: Cryogenic temperatures (1.7–20 K), monolayer-scale van der Waals heterostructures encapsulated
-    in hBN on Si/SiO₂ substrates, with emission wavelengths spanning ~1.4 eV (interlayer) to ~1.645 eV
-    (intralayer).
-  invariants: The dipole orientation η is invariant across stacking type (H-type and R-type), excitation
-    power (890 nW to 1.16 mW), and temperature (1.7–20 K), all yielding 99±1% in-plane character.
+  objects: Interlayer excitons in van der Waals heterobilayers (MoSe₂-WSe₂) embedded
+    in a multilayer dielectric stack (hBN/heterostack/hBN/SiO₂/Si), characterized
+    by transition dipole moments with in-plane and out-of-plane components.
+  unknown: The relative fraction η of in-plane versus out-of-plane transition dipole
+    moment strength for each interlayer exciton transition, parameterized by the dipole
+    angle α from the out-of-plane normal.
+  constraints: The far-field emission pattern is reshaped by wavelength-dependent
+    interference in the multilayer dielectric stack, so raw BFP images cannot be read
+    naively. Intralayer and interlayer excitons emit at different wavelengths, producing
+    different angular patterns even for identical dipole orientations.
+  objective: Extract the in-plane dipole fraction η = sin²(α) for each observed interlayer
+    exciton transition by fitting the model-predicted s- and p-polarized far-field
+    intensity profiles to measured BFP images.
+  regime: Cryogenic temperatures (1.7–20 K), monolayer-scale van der Waals heterostructures
+    encapsulated in hBN on Si/SiO₂ substrates, with emission wavelengths spanning
+    ~1.4 eV (interlayer) to ~1.645 eV (intralayer).
+  invariants: The dipole orientation η is invariant across stacking type (H-type and
+    R-type), excitation power (890 nW to 1.16 mW), and temperature (1.7–20 K), all
+    yielding 99±1% in-plane character.
 failed_attempts:
-- approach: Naive readout of dipole orientation from raw back focal plane emission patterns without dielectric
-    stack modeling
+- approach: Naive readout of dipole orientation from raw back focal plane emission
+    patterns without dielectric stack modeling
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The multilayer dielectric environment reshapes the angular intensity distribution through
-    wavelength-dependent interference, so intralayer and interlayer excitons produce different far-field
-    patterns even when both have identical in-plane dipole orientation, making it impossible to distinguish
-    dipole character from environmental artifacts without a full transfer-matrix model.
+  why_it_failed: The multilayer dielectric environment reshapes the angular intensity
+    distribution through wavelength-dependent interference, so intralayer and interlayer
+    excitons produce different far-field patterns even when both have identical in-plane
+    dipole orientation, making it impossible to distinguish dipole character from
+    environmental artifacts without a full transfer-matrix model.
   span: s:013
-- approach: Room-temperature BFP measurements on single molecules and TMD monolayer intralayer excitons
-    extrapolated to the interlayer exciton case
+- approach: Room-temperature BFP measurements on single molecules and TMD monolayer
+    intralayer excitons extrapolated to the interlayer exciton case
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior BFP work addressed only intralayer excitons in monolayers or single molecules at
-    room temperature and did not cover the interlayer exciton case in heterostacks or the low-temperature
-    regime where interlayer excitons dominate, leaving the relevant physical regime entirely unmeasured.
+  why_it_failed: Prior BFP work addressed only intralayer excitons in monolayers or
+    single molecules at room temperature and did not cover the interlayer exciton
+    case in heterostacks or the low-temperature regime where interlayer excitons dominate,
+    leaving the relevant physical regime entirely unmeasured.
   span: s:006
 operator_interface:
   requires:
-  - A multilayer dielectric stack with known layer thicknesses and wavelength-dependent refractive indices
+  - A multilayer dielectric stack with known layer thicknesses and wavelength-dependent
+    refractive indices
   - Angular far-field emission intensity resolved in both s- and p-polarization channels
-  - A single-parameter dipole orientation model (angle α between dipole and surface normal)
+  - A single-parameter dipole orientation model (angle α between dipole and surface
+    normal)
   produces:
-  - Quantitative in-plane vs. out-of-plane transition dipole fraction η = sin²(α) with uncertainty bounds
-  - Polarization-resolved far-field intensity profiles I_p,s(α, θ_out) for arbitrary emitter orientation
+  - Quantitative in-plane vs. out-of-plane transition dipole fraction η = sin²(α)
+    with uncertainty bounds
+  - Polarization-resolved far-field intensity profiles I_p,s(α, θ_out) for arbitrary
+    emitter orientation
   conflicts_with:
-  - Emitter ensembles with strong inter-emitter correlations or coherent condensation where the incoherent-dipole
-    superposition assumption breaks
-  - Layer thicknesses or refractive indices unknown or highly anisotropic beyond isotropic uniaxial approximation
+  - Emitter ensembles with strong inter-emitter correlations or coherent condensation
+    where the incoherent-dipole superposition assumption breaks
+  - Layer thicknesses or refractive indices unknown or highly anisotropic beyond isotropic
+    uniaxial approximation
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'Fit a single-parameter angular emission model—derived from transfer-matrix propagation
-    through a known multilayer dielectric stack—to polarization-resolved far-field intensity patterns,
-    extracting the intrinsic orientation of an embedded dipole source by deconvolving the environment-induced
-    distortion from the raw angular signal.
+  abstract_form: 'Fit a single-parameter angular emission model—derived from transfer-matrix
+    propagation through a known multilayer dielectric stack—to polarization-resolved
+    far-field intensity patterns, extracting the intrinsic orientation of an embedded
+    dipole source by deconvolving the environment-induced distortion from the raw
+    angular signal.
 
     '
-  before_state: 'A dipole emitter embedded in a multilayer dielectric stack produces a far-field angular
-    emission pattern that is a convolution of the intrinsic dipole orientation and environment-dependent
-    interference/refraction effects; the raw pattern does not directly reveal the dipole orientation.
+  before_state: 'A dipole emitter embedded in a multilayer dielectric stack produces
+    a far-field angular emission pattern that is a convolution of the intrinsic dipole
+    orientation and environment-dependent interference/refraction effects; the raw
+    pattern does not directly reveal the dipole orientation.
 
     '
-  obstacle: 'Wavelength-dependent refractive indices and thin-film interference in the multilayer stack
-    reshape the far-field angular intensity distribution, so that emitters at different wavelengths—or
-    with different environments—produce different patterns even when their intrinsic dipole orientations
-    are identical, confounding naive readout.
+  obstacle: 'Wavelength-dependent refractive indices and thin-film interference in
+    the multilayer stack reshape the far-field angular intensity distribution, so
+    that emitters at different wavelengths—or with different environments—produce
+    different patterns even when their intrinsic dipole orientations are identical,
+    confounding naive readout.
 
     '
-  transformation: 'Construct a forward model I_{p,s}(α, θ_out) via transfer-matrix propagation of dipole
-    source terms through the full dielectric stack, parameterized by a single dipole-tilt angle α; fit
-    this model to measured polarization-resolved far-field intensities to extract α and hence η = sin²(α).
+  transformation: 'Construct a forward model I_{p,s}(α, θ_out) via transfer-matrix
+    propagation of dipole source terms through the full dielectric stack, parameterized
+    by a single dipole-tilt angle α; fit this model to measured polarization-resolved
+    far-field intensities to extract α and hence η = sin²(α).
 
     '
-  invariant_exploited: 'The far-field radiation pattern of a dipole in a planar multilayer stack is fully
-    determined by a single orientation angle α and the known stack transfer matrix; the s- and p-polarization
-    channels provide independent constraints that break the degeneracy between dipole orientation and
-    environment-induced pattern distortion.
+  invariant_exploited: 'The far-field radiation pattern of a dipole in a planar multilayer
+    stack is fully determined by a single orientation angle α and the known stack
+    transfer matrix; the s- and p-polarization channels provide independent constraints
+    that break the degeneracy between dipole orientation and environment-induced pattern
+    distortion.
 
     '
-  cost_paid: 'Requires precise independent measurement of all layer thicknesses (via AFM or reflectometry)
-    and refractive indices; assumes isotropic incoherent dipole ensemble; accuracy degrades if layer thicknesses
-    vary laterally across the probed area or if the emitter has significant momentum-space spread beyond
-    the incoherent approximation.
+  cost_paid: 'Requires precise independent measurement of all layer thicknesses (via
+    AFM or reflectometry) and refractive indices; assumes isotropic incoherent dipole
+    ensemble; accuracy degrades if layer thicknesses vary laterally across the probed
+    area or if the emitter has significant momentum-space spread beyond the incoherent
+    approximation.
 
     '
   preconditions:
-  - Full multilayer dielectric stack geometry (layer thicknesses and refractive indices) independently
-    characterized
-  - Far-field emission collected with polarization resolution (s- and p-channels) over a range of emission
-    angles
-  - Emitter ensemble is incoherent and isotropically distributed in momentum space (no condensation or
-    strong correlations)
+  - Full multilayer dielectric stack geometry (layer thicknesses and refractive indices)
+    independently characterized
+  - Far-field emission collected with polarization resolution (s- and p-channels)
+    over a range of emission angles
+  - Emitter ensemble is incoherent and isotropically distributed in momentum space
+    (no condensation or strong correlations)
   failure_modes:
-  - Lateral inhomogeneity in layer thickness across the collection area smears the fitted angular pattern,
-    biasing α
-  - Coherent emitter ensembles (e.g., polariton condensates) violate the incoherent-dipole superposition
-    assumption, invalidating the source-term model
-  - Highly anisotropic or biaxial dielectric layers break the isotropic transfer-matrix formulation, requiring
-    a generalized matrix approach
+  - Lateral inhomogeneity in layer thickness across the collection area smears the
+    fitted angular pattern, biasing α
+  - Coherent emitter ensembles (e.g., polariton condensates) violate the incoherent-dipole
+    superposition assumption, invalidating the source-term model
+  - Highly anisotropic or biaxial dielectric layers break the isotropic transfer-matrix
+    formulation, requiring a generalized matrix approach
 sources:
 - id: ARXIV-2111.01886
-  title: Optical dipole orientation of interlayer excitons in MoSe$_{2}$-WSe$_{2}$ heterostacks
+  title: Optical dipole orientation of interlayer excitons in MoSe$_{2}$-WSe$_{2}$
+    heterostacks
   url: https://arxiv.org/abs/2111.01886
 solves:
 - P-optical-dipole-orientation-of-interlayer-excitons-in-mos
@@ -170,6 +190,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

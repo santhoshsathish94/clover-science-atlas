@@ -12,131 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d68f4605eb8e315cbc9913fb9bc100c9c7bf3ca4b4aacbf97aebb171919b2d60
-one_sentence_insight: A single pixel modification, optimized via differential evolution, can fool deep
-  neural networks into misclassification with 67.97% success on CIFAR-10 and 16.04% on ImageNet.
-the_trick: Encode the one-pixel perturbation as a 5-element tuple (x-coordinate, y-coordinate, RGB values)
-  and evolve a population of 400 candidate solutions using differential evolution, which requires only
-  black-box probability labels without gradients or architecture knowledge. DE's diversity-preserving
-  mutation and crossover mechanisms navigate the highly constrained search space by combining random parent
-  differences, avoiding the local-minima traps that defeat gradient-based or greedy methods.
-counterfactual: Without DE's population-based diversity preservation, gradient-based or greedy search
-  methods would fail because the strict one-pixel constraint makes the problem non-differentiable and
-  extremely constrained, trapping local optimizers in local minima. Prior work that mentioned one-pixel
-  modification never systematically measured its effectiveness, leaving the vulnerability unquantified.
+one_sentence_insight: A single pixel modification, optimized via differential evolution,
+  can fool deep neural networks into misclassification with 67.97% success on CIFAR-10
+  and 16.04% on ImageNet.
+the_trick: Encode the one-pixel perturbation as a 5-element tuple (x-coordinate, y-coordinate,
+  RGB values) and evolve a population of 400 candidate solutions using differential
+  evolution, which requires only black-box probability labels without gradients or
+  architecture knowledge. DE's diversity-preserving mutation and crossover mechanisms
+  navigate the highly constrained search space by combining random parent differences,
+  avoiding the local-minima traps that defeat gradient-based or greedy methods.
+counterfactual: Without DE's population-based diversity preservation, gradient-based
+  or greedy search methods would fail because the strict one-pixel constraint makes
+  the problem non-differentiable and extremely constrained, trapping local optimizers
+  in local minima. Prior work that mentioned one-pixel modification never systematically
+  measured its effectiveness, leaving the vulnerability unquantified.
 enabling_conditions:
-- Black-box access to network probability labels (no gradients or architecture knowledge required)
-- Differential evolution's population-based search with diversity-preserving mutation (scale parameter
-  F=0.5)
+- Black-box access to network probability labels (no gradients or architecture knowledge
+  required)
+- Differential evolution's population-based search with diversity-preserving mutation
+  (scale parameter F=0.5)
 - Low-dimensional encoding of perturbation as a 5-element tuple (x, y, R, G, B)
-- Early stopping criterion based on confidence thresholds (90% target class or 5% true class)
+- Early stopping criterion based on confidence thresholds (90% target class or 5%
+  true class)
 problem_structure:
-  objects: A digital image represented as a 2D grid of RGB pixel values (e.g., 32×32 for CIFAR-10, 227×227
-    for ImageNet) and a deep neural network classifier mapping images to class probability distributions.
-  unknown: The optimal single-pixel location (x, y coordinates) and replacement RGB value that maximally
-    increases the probability of a target class (or minimizes the true class probability).
-  constraints: Exactly one pixel may be modified per image; the perturbation is non-differentiable with
-    respect to pixel location; only black-box probability labels are available as feedback; no access
-    to gradients or internal network architecture.
-  objective: Maximize the target class probability (targeted attack) or minimize the true class probability
-    (non-targeted attack) by finding the best single-pixel modification.
-  regime: Extreme low-dimensional attack regime (5 degrees of freedom) operating on high-dimensional input
-    spaces (3,072 dimensions for CIFAR-10, 154,818 for ImageNet), in a black-box adversarial setting.
-  invariants: The number of modified pixels is fixed at exactly one; the search space dimensionality is
-    fixed at 5 (x, y, R, G, B); the network architecture and parameters remain unchanged during the attack.
+  objects: A digital image represented as a 2D grid of RGB pixel values (e.g., 32×32
+    for CIFAR-10, 227×227 for ImageNet) and a deep neural network classifier mapping
+    images to class probability distributions.
+  unknown: The optimal single-pixel location (x, y coordinates) and replacement RGB
+    value that maximally increases the probability of a target class (or minimizes
+    the true class probability).
+  constraints: Exactly one pixel may be modified per image; the perturbation is non-differentiable
+    with respect to pixel location; only black-box probability labels are available
+    as feedback; no access to gradients or internal network architecture.
+  objective: Maximize the target class probability (targeted attack) or minimize the
+    true class probability (non-targeted attack) by finding the best single-pixel
+    modification.
+  regime: Extreme low-dimensional attack regime (5 degrees of freedom) operating on
+    high-dimensional input spaces (3,072 dimensions for CIFAR-10, 154,818 for ImageNet),
+    in a black-box adversarial setting.
+  invariants: The number of modified pixels is fixed at exactly one; the search space
+    dimensionality is fixed at 5 (x, y, R, G, B); the network architecture and parameters
+    remain unchanged during the attack.
 failed_attempts:
-- approach: Gradient-based methods (fast gradient sign algorithm, Jacobian saliency maps)
+- approach: Gradient-based methods (fast gradient sign algorithm, Jacobian saliency
+    maps)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: These methods require differentiable networks and internal model information, but the
-    one-pixel constraint makes the problem non-differentiable and extremely constrained, causing gradient
-    descent to get trapped in local minima.
+  why_it_failed: These methods require differentiable networks and internal model
+    information, but the one-pixel constraint makes the problem non-differentiable
+    and extremely constrained, causing gradient descent to get trapped in local minima.
   span: s:011
 - approach: Multi-pixel perturbation attacks modifying many pixels with small noise
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Prior attacks modified many pixels with small perturbations covering about 4% of total
-    pixels, creating detectable noise patterns visible to human eyes or image processing defenses, failing
-    to demonstrate vulnerability under extreme pixel constraints.
+  why_it_failed: Prior attacks modified many pixels with small perturbations covering
+    about 4% of total pixels, creating detectable noise patterns visible to human
+    eyes or image processing defenses, failing to demonstrate vulnerability under
+    extreme pixel constraints.
   span: s:010
 - approach: Greedy search algorithms for pixel selection
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Greedy search algorithms get trapped in local minima on the highly constrained one-pixel
-    search space, unable to escape suboptimal pixel-location and color combinations.
+  why_it_failed: Greedy search algorithms get trapped in local minima on the highly
+    constrained one-pixel search space, unable to escape suboptimal pixel-location
+    and color combinations.
   span: s:022
 - approach: Narodytska et al. one-pixel mention without systematic evaluation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior work by Narodytska et al. mentioned one-pixel modification only as a starting point
-    but never systematically measured its effectiveness or obtained quantitative success rates, leaving
-    the vulnerability unquantified.
+  why_it_failed: Prior work by Narodytska et al. mentioned one-pixel modification
+    only as a starting point but never systematically measured its effectiveness or
+    obtained quantitative success rates, leaving the vulnerability unquantified.
   span: s:013
 operator_interface:
   requires:
-  - A black-box target system that accepts a single low-dimensional perturbation vector and returns scalar
-    fitness (probability/confidence) labels
-  - A continuous encoding of the perturbation (position + value) into a fixed-length real-valued vector
+  - A black-box target system that accepts a single low-dimensional perturbation vector
+    and returns scalar fitness (probability/confidence) labels
+  - A continuous encoding of the perturbation (position + value) into a fixed-length
+    real-valued vector
   - A bounded search space with known dimensionality for population initialization
   produces:
-  - A single-element perturbation (position + value) that maximally reduces target-system confidence in
-    the true label, found without gradient access
-  - A population of evolved candidate solutions representing locally optimal perturbation directions
+  - A single-element perturbation (position + value) that maximally reduces target-system
+    confidence in the true label, found without gradient access
+  - A population of evolved candidate solutions representing locally optimal perturbation
+    directions
   conflicts_with:
-  - Target systems that enforce strict input quantization incompatible with continuous DE encoding
-  - Search spaces where the fitness landscape is fully flat (no gradient signal for any single-element
-    perturbation)
+  - Target systems that enforce strict input quantization incompatible with continuous
+    DE encoding
+  - Search spaces where the fitness landscape is fully flat (no gradient signal for
+    any single-element perturbation)
 operator_card:
   operator_class: evolutionary_or_program_search
-  abstract_form: 'Encode a minimal-dimensional perturbation as a continuous candidate vector, then evolve
-    a population of candidates via mutation-difference-survival dynamics using only black-box scalar fitness
-    feedback, to find a single-element input modification that maximally degrades a target system''s confidence.
+  abstract_form: 'Encode a minimal-dimensional perturbation as a continuous candidate
+    vector, then evolve a population of candidates via mutation-difference-survival
+    dynamics using only black-box scalar fitness feedback, to find a single-element
+    input modification that maximally degrades a target system''s confidence.
 
     '
-  before_state: 'A target system (classifier, detector, or decision function) that accepts high-dimensional
-    inputs and produces confidence scores, with no accessible internal gradients or architecture information,
-    and with a constraint that only one element of the input may be modified.
+  before_state: 'A target system (classifier, detector, or decision function) that
+    accepts high-dimensional inputs and produces confidence scores, with no accessible
+    internal gradients or architecture information, and with a constraint that only
+    one element of the input may be modified.
 
     '
-  obstacle: 'The extreme sparsity constraint (single-element modification) renders the search space non-differentiable
-    and highly multimodal, causing gradient-based or greedy methods to become trapped in local minima;
-    additionally, black-box access eliminates gradient signals entirely.
+  obstacle: 'The extreme sparsity constraint (single-element modification) renders
+    the search space non-differentiable and highly multimodal, causing gradient-based
+    or greedy methods to become trapped in local minima; additionally, black-box access
+    eliminates gradient signals entirely.
 
     '
-  transformation: 'Represent each candidate perturbation as a 5-dimensional continuous vector (2 position
-    coordinates + 3 value channels). Initialize a population of N candidates uniformly over the position
-    domain and normally over the value domain. At each generation, produce offspring via DE/best mutation
-    v_i = x_r1 + F*(x_r2 - x_r3), evaluate offspring fitness via black-box probability queries, and retain
-    offspring only if fitness improves over the parent. Iterate for T generations with early stopping
-    on a confidence threshold.
+  transformation: 'Represent each candidate perturbation as a 5-dimensional continuous
+    vector (2 position coordinates + 3 value channels). Initialize a population of
+    N candidates uniformly over the position domain and normally over the value domain.
+    At each generation, produce offspring via DE/best mutation v_i = x_r1 + F*(x_r2
+    - x_r3), evaluate offspring fitness via black-box probability queries, and retain
+    offspring only if fitness improves over the parent. Iterate for T generations
+    with early stopping on a confidence threshold.
 
     '
-  invariant_exploited: 'The diversity-preserving mechanism of differential evolution (random difference
-    vectors between population members) provides implicit exploration of the combinatorial pixel-selection
-    subproblem through continuous relaxation, allowing the population to simultaneously explore multiple
-    discrete positions without explicit combinatorial enumeration.
+  invariant_exploited: 'The diversity-preserving mechanism of differential evolution
+    (random difference vectors between population members) provides implicit exploration
+    of the combinatorial pixel-selection subproblem through continuous relaxation,
+    allowing the population to simultaneously explore multiple discrete positions
+    without explicit combinatorial enumeration.
 
     '
-  cost_paid: 'O(N × T) black-box queries to the target system (e.g., 400 × 100 = 40,000 queries), plus
-    the approximation gap from continuous relaxation of a discrete position choice — the evolved continuous
-    coordinates must be rounded to valid discrete positions, potentially degrading the optimal solution
-    found.
+  cost_paid: 'O(N × T) black-box queries to the target system (e.g., 400 × 100 = 40,000
+    queries), plus the approximation gap from continuous relaxation of a discrete
+    position choice — the evolved continuous coordinates must be rounded to valid
+    discrete positions, potentially degrading the optimal solution found.
 
     '
   preconditions:
-  - Target system must accept perturbed inputs and return scalar confidence or probability labels (black-box
-    query access)
-  - Perturbation dimensionality must be low enough that the continuous encoding remains a meaningful proxy
-    for the discrete search space
-  - The target system's decision boundary must have at least one direction reachable by a single-element
-    perturbation (i.e., the system is not trivially robust to single-element changes)
+  - Target system must accept perturbed inputs and return scalar confidence or probability
+    labels (black-box query access)
+  - Perturbation dimensionality must be low enough that the continuous encoding remains
+    a meaningful proxy for the discrete search space
+  - The target system's decision boundary must have at least one direction reachable
+    by a single-element perturbation (i.e., the system is not trivially robust to
+    single-element changes)
   failure_modes:
-  - On high-resolution inputs (e.g., 227×227), the search space grows quadratically, reducing success
-    rate to ~16% as the single pixel's influence on the output diminishes relative to total input dimensionality
-  - For class pairs with large semantic distance (e.g., cat → automobile), no single-pixel perturbation
-    exists that crosses the decision boundary, making the attack fundamentally impossible regardless of
-    search quality
-  - If the target system enforces input normalization or quantization that clips the evolved continuous
-    values, the effective perturbation may differ from what was optimized, degrading fitness
+  - On high-resolution inputs (e.g., 227×227), the search space grows quadratically,
+    reducing success rate to ~16% as the single pixel's influence on the output diminishes
+    relative to total input dimensionality
+  - For class pairs with large semantic distance (e.g., cat → automobile), no single-pixel
+    perturbation exists that crosses the decision boundary, making the attack fundamentally
+    impossible regardless of search quality
+  - If the target system enforces input normalization or quantization that clips the
+    evolved continuous values, the effective perturbation may differ from what was
+    optimized, degrading fitness
 sources:
 - id: ARXIV-1710.08864
   title: One Pixel Attack for Fooling Deep Neural Networks
@@ -185,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

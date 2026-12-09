@@ -12,140 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: e1facd9a08f1850ad6f7c0b9990726ad6408b799ba7658c2e4ef3d77f770e6a6
-one_sentence_insight: Any payoff relationship enforceable in a discounted repeated game can already be
-  achieved by a simple two-point reactive learning strategy, so extra memory adds no power.
-the_trick: Replace the intractable analysis of transition probabilities over full behavioral strategies
-  with a "generalized next-round correction condition" on an enforcement potential Ψ, which is both necessary
-  and sufficient for autocratic enforcement. This reformulation reduces verification of any payoff constraint
-  to polynomial-time linear programming, sidestepping the combinatorial explosion of memory-state spaces.
-counterfactual: Without this reformulation, one would remain stuck analyzing exponentially growing memory-one
-  transition matrices, unable to determine which constraints are enforceable or at what minimum discount
-  factor, leaving open problems about autocratic strategies in discounted games unresolved.
+one_sentence_insight: Any payoff relationship enforceable in a discounted repeated
+  game can already be achieved by a simple two-point reactive learning strategy, so
+  extra memory adds no power.
+the_trick: Replace the intractable analysis of transition probabilities over full
+  behavioral strategies with a "generalized next-round correction condition" on an
+  enforcement potential Ψ, which is both necessary and sufficient for autocratic enforcement.
+  This reformulation reduces verification of any payoff constraint to polynomial-time
+  linear programming, sidestepping the combinatorial explosion of memory-state spaces.
+counterfactual: Without this reformulation, one would remain stuck analyzing exponentially
+  growing memory-one transition matrices, unable to determine which constraints are
+  enforceable or at what minimum discount factor, leaving open problems about autocratic
+  strategies in discounted games unresolved.
 enabling_conditions:
-- Reactive learning strategies condition on own previous mixed action and opponent last pure action, collapsing
-  history into a carried state
-- Enforcement potential Ψ is bounded on the compact simplex Δ(S_X), guaranteeing the boundary condition
-  for λ < 1
-- The generalized next-round correction condition is both necessary and sufficient, closing the gap left
-  by the pointwise condition
-- Verification reduces to linear programming, making enforceability decidable in polynomial time
+- Reactive learning strategies condition on own previous mixed action and opponent
+  last pure action, collapsing history into a carried state
+- Enforcement potential Ψ is bounded on the compact simplex Δ(S_X), guaranteeing the
+  boundary condition for λ < 1
+- The generalized next-round correction condition is both necessary and sufficient,
+  closing the gap left by the pointwise condition
+- Verification reduces to linear programming, making enforceability decidable in polynomial
+  time
 problem_structure:
-  objects: Discounted repeated two-player games with finite action sets, behavioral strategies of arbitrary
-    memory depth, payoff constraint functions φ(s_X, s_Y), enforcement potentials Ψ(τ_X), and discount
-    factor λ ∈ (0, 1].
-  unknown: The complete characterization of which payoff constraints φ ≡ 0 are enforceable, the minimum
-    discount factor λ_min for each constraint, and the minimal strategy complexity (two-point reactive
-    learning) needed to achieve enforcement.
-  constraints: Enforcement must hold against all opponent strategies (autocratic), the boundary condition
-    lim λ^t Ψ(τ_X^t) = 0 must hold, and strategies are restricted to reactive learning form mapping own
-    mixed action and opponent last pure action to a new mixed action.
-  objective: Prove necessary and sufficient conditions for autocratic enforceability of arbitrary constraints,
-    show two-point sufficiency, and compute λ_min via LP.
-  regime: Finite-action discounted repeated games with discount factor λ ∈ (0, 1], arbitrary constraint
-    functions φ, and strategies of unbounded memory depth.
-  invariants: The reachable set M_X of mixed actions under a reactive learning strategy is compact; the
-    enforcement potential Ψ is bounded on Δ(S_X); the generalized correction condition is invariant to
-    memory depth beyond two points.
+  objects: Discounted repeated two-player games with finite action sets, behavioral
+    strategies of arbitrary memory depth, payoff constraint functions φ(s_X, s_Y),
+    enforcement potentials Ψ(τ_X), and discount factor λ ∈ (0, 1].
+  unknown: The complete characterization of which payoff constraints φ ≡ 0 are enforceable,
+    the minimum discount factor λ_min for each constraint, and the minimal strategy
+    complexity (two-point reactive learning) needed to achieve enforcement.
+  constraints: Enforcement must hold against all opponent strategies (autocratic),
+    the boundary condition lim λ^t Ψ(τ_X^t) = 0 must hold, and strategies are restricted
+    to reactive learning form mapping own mixed action and opponent last pure action
+    to a new mixed action.
+  objective: Prove necessary and sufficient conditions for autocratic enforceability
+    of arbitrary constraints, show two-point sufficiency, and compute λ_min via LP.
+  regime: Finite-action discounted repeated games with discount factor λ ∈ (0, 1],
+    arbitrary constraint functions φ, and strategies of unbounded memory depth.
+  invariants: The reachable set M_X of mixed actions under a reactive learning strategy
+    is compact; the enforcement potential Ψ is bounded on Δ(S_X); the generalized
+    correction condition is invariant to memory depth beyond two points.
 failed_attempts:
 - approach: Transition probability analysis of memory-one strategies
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The standard method for discovering ZD strategies relied on studying transition probabilities
-    of memory-one strategies, but this technique becomes prohibitive when dealing with strategies of broad
-    cognitive complexity—longer memory, richer action spaces, or non-affine constraints—because the state
-    space grows combinatorially.
+  why_it_failed: The standard method for discovering ZD strategies relied on studying
+    transition probabilities of memory-one strategies, but this technique becomes
+    prohibitive when dealing with strategies of broad cognitive complexity—longer
+    memory, richer action spaces, or non-affine constraints—because the state space
+    grows combinatorially.
   span: s:010
 - approach: Pointwise next-round correction condition (Eq. mainEquation2016)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The pointwise next-round correction condition is sufficient but not necessary for enforcement;
-    Example 3.3 shows a strategy enforcing π_X = 0 by randomizing equally that satisfies the generalized
-    but not the pointwise condition, because u_X(s_X, s_Y) depends on s_Y making the required equations
-    inconsistent.
+  why_it_failed: The pointwise next-round correction condition is sufficient but not
+    necessary for enforcement; Example 3.3 shows a strategy enforcing π_X = 0 by randomizing
+    equally that satisfies the generalized but not the pointwise condition, because
+    u_X(s_X, s_Y) depends on s_Y making the required equations inconsistent.
   span: s:033
 - approach: Unbounded memory-depth search for more powerful ZD strategies
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Longer-memory ZD strategies were developed, yet any advantage over memory-one strategies
-    remained unclear; without a complete characterization, one could not determine whether the search
-    for more powerful strategies was even worthwhile.
+  why_it_failed: Longer-memory ZD strategies were developed, yet any advantage over
+    memory-one strategies remained unclear; without a complete characterization, one
+    could not determine whether the search for more powerful strategies was even worthwhile.
   span: s:006
 operator_interface:
   requires:
-  - A two-player repeated game with a well-defined stage-game payoff matrix and a discount factor lambda
-    in [0,1]
-  - A target constraint function phi(s_X, s_Y) mapping joint pure-action profiles to reals, with the goal
-    of enforcing E[phi] = 0
-  - The strategy class restricted to reactive learning strategies (conditioning on own previous mixed
-    action and opponent last pure action)
+  - A two-player repeated game with a well-defined stage-game payoff matrix and a
+    discount factor lambda in [0,1]
+  - A target constraint function phi(s_X, s_Y) mapping joint pure-action profiles
+    to reals, with the goal of enforcing E[phi] = 0
+  - The strategy class restricted to reactive learning strategies (conditioning on
+    own previous mixed action and opponent last pure action)
   produces:
-  - A necessary-and-sufficient generalized next-round correction condition on an enforcement potential
-    Psi for autocratic enforceability
-  - A two-point reactive learning strategy achieving enforcement whenever any strategy can
-  - An explicit minimum discount factor lambda_min formula and a polynomial-time LP for verification and
-    construction
+  - A necessary-and-sufficient generalized next-round correction condition on an enforcement
+    potential Psi for autocratic enforceability
+  - A two-point reactive learning strategy achieving enforcement whenever any strategy
+    can
+  - An explicit minimum discount factor lambda_min formula and a polynomial-time LP
+    for verification and construction
   conflicts_with:
-  - Strategies depending on full joint-action histories (not right-invariant) fall outside the reactive
-    learning strategy class
-  - At lambda = 1 the boundary condition lim lambda^t Psi(tau_X^t) = 0 must be verified separately; the
-    framework does not automatically guarantee it
+  - Strategies depending on full joint-action histories (not right-invariant) fall
+    outside the reactive learning strategy class
+  - At lambda = 1 the boundary condition lim lambda^t Psi(tau_X^t) = 0 must be verified
+    separately; the framework does not automatically guarantee it
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A unilateral agent in a repeated interaction enforces an arbitrary (not necessarily
-    affine) constraint on long-run payoff relationships by constructing a two-point reactive strategy
-    whose enforcement potential satisfies a generalized next-round correction condition, reducing the
-    enforceability question to polynomial-time linear programming.
+  abstract_form: 'A unilateral agent in a repeated interaction enforces an arbitrary
+    (not necessarily affine) constraint on long-run payoff relationships by constructing
+    a two-point reactive strategy whose enforcement potential satisfies a generalized
+    next-round correction condition, reducing the enforceability question to polynomial-time
+    linear programming.
 
     '
-  before_state: 'A repeated two-player interaction where one player seeks to unilaterally enforce a constraint
-    phi(s_X, s_Y) = 0 on discounted long-run payoffs, with the space of candidate strategies being all
-    behavioral strategies of arbitrary memory and cognitive complexity, making direct analysis intractable
-    due to combinatorially growing state spaces.
+  before_state: 'A repeated two-player interaction where one player seeks to unilaterally
+    enforce a constraint phi(s_X, s_Y) = 0 on discounted long-run payoffs, with the
+    space of candidate strategies being all behavioral strategies of arbitrary memory
+    and cognitive complexity, making direct analysis intractable due to combinatorially
+    growing state spaces.
 
     '
-  obstacle: 'The standard transition-probability analysis of memory-one strategies does not generalize
-    to richer strategy classes; the pointwise next-round correction condition is sufficient but not necessary,
-    leaving a gap between known-enforceable and actually-enforceable constraints; and the minimum discount
-    factor threshold for arbitrary-memory strategies was unknown.
+  obstacle: 'The standard transition-probability analysis of memory-one strategies
+    does not generalize to richer strategy classes; the pointwise next-round correction
+    condition is sufficient but not necessary, leaving a gap between known-enforceable
+    and actually-enforceable constraints; and the minimum discount factor threshold
+    for arbitrary-memory strategies was unknown.
 
     '
-  transformation: '(1) Restrict attention to reactive learning strategies—behavioral strategies that are
-    right-invariant, rolling full histories into a single carried mixed-action state. (2) Replace the
-    pointwise correction condition with a generalized integral-form correction condition on an enforcement
-    potential Psi defined over the simplex of mixed actions, proven both necessary and sufficient for
-    autocratic enforcement. (3) Prove that any enforceable constraint is implementable by a two-point
-    reactive learning strategy (reachable set of at most two mixed actions), collapsing the search space.
-    (4) Reduce enforceability verification, lambda_min computation, and strategy construction to polynomial-time
-    LP.
+  transformation: '(1) Restrict attention to reactive learning strategies—behavioral
+    strategies that are right-invariant, rolling full histories into a single carried
+    mixed-action state. (2) Replace the pointwise correction condition with a generalized
+    integral-form correction condition on an enforcement potential Psi defined over
+    the simplex of mixed actions, proven both necessary and sufficient for autocratic
+    enforcement. (3) Prove that any enforceable constraint is implementable by a two-point
+    reactive learning strategy (reachable set of at most two mixed actions), collapsing
+    the search space. (4) Reduce enforceability verification, lambda_min computation,
+    and strategy construction to polynomial-time LP.
 
     '
-  invariant_exploited: 'The right-invariance (history-rolling) structure of reactive learning strategies:
-    the enforcement potential Psi depends only on the player''s own previous mixed action, not on the
-    full joint history, so the recursive telescoping of the discounted constraint sum collapses to a boundary
-    term that vanishes under discounting.
+  invariant_exploited: 'The right-invariance (history-rolling) structure of reactive
+    learning strategies: the enforcement potential Psi depends only on the player''s
+    own previous mixed action, not on the full joint history, so the recursive telescoping
+    of the discounted constraint sum collapses to a boundary term that vanishes under
+    discounting.
 
     '
-  cost_paid: 'The characterization is exact for reactive learning strategies but does not extend to arbitrary
-    behavioral strategies depending on full joint histories; at lambda = 1 an additional boundary-condition
-    check is required; in non-additive games the enforceable region may be a two-dimensional convex set
-    requiring more complex constructions than simple mixtures.
+  cost_paid: 'The characterization is exact for reactive learning strategies but does
+    not extend to arbitrary behavioral strategies depending on full joint histories;
+    at lambda = 1 an additional boundary-condition check is required; in non-additive
+    games the enforceable region may be a two-dimensional convex set requiring more
+    complex constructions than simple mixtures.
 
     '
   preconditions:
-  - Two-player repeated game with well-defined stage payoffs and a discount factor lambda in [0,1]
-  - Strategy class restricted to reactive learning strategies (right-invariant behavioral strategies on
-    opponent-action histories)
-  - Enforcement potential Psi must be bounded on the compact simplex of mixed actions (automatic for lambda
-    < 1)
+  - Two-player repeated game with well-defined stage payoffs and a discount factor
+    lambda in [0,1]
+  - Strategy class restricted to reactive learning strategies (right-invariant behavioral
+    strategies on opponent-action histories)
+  - Enforcement potential Psi must be bounded on the compact simplex of mixed actions
+    (automatic for lambda < 1)
   failure_modes:
-  - Strategies requiring dependence on full joint-action histories (not right-invariant) are outside the
-    characterized class
-  - At lambda = 1 the boundary condition lim_{t->inf} lambda^t Psi(tau_X^t) = 0 must hold and is not automatically
-    guaranteed
-  - The pointwise (Eq. mainEquation2016) correction condition remains insufficient; strategies enforceable
-    only via the generalized condition are missed by the pointwise test
-  - In non-additive (non-bilinear) games the enforceable payoff region can be a two-dimensional convex
-    set, requiring constructions beyond simple mixtures of known strategies
+  - Strategies requiring dependence on full joint-action histories (not right-invariant)
+    are outside the characterized class
+  - At lambda = 1 the boundary condition lim_{t->inf} lambda^t Psi(tau_X^t) = 0 must
+    hold and is not automatically guaranteed
+  - The pointwise (Eq. mainEquation2016) correction condition remains insufficient;
+    strategies enforceable only via the generalized condition are missed by the pointwise
+    test
+  - In non-additive (non-bilinear) games the enforceable payoff region can be a two-dimensional
+    convex set, requiring constructions beyond simple mixtures of known strategies
 sources:
 - id: ARXIV-2511.19828
   title: Expectation-enforcing strategies for repeated games
@@ -194,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

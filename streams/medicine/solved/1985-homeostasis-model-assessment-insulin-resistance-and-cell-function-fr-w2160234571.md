@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2160234571
 kind: solved_problem
-title: 'Homeostasis model assessment: insulin resistance and ?-cell function from fasting plasma glucose
-  and insulin concentrations in man'
+title: 'Homeostasis model assessment: insulin resistance and ?-cell function from
+  fasting plasma glucose and insulin concentrations in man'
 year: 1985
 streams:
 - medicine
@@ -13,132 +13,152 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: fc39304bc5a35b76be36e9318ca16e4c3d3c2acd10577d18591f3679b3c95ef5
-one_sentence_insight: Fasting glucose and insulin are steady-state outputs of a feedback loop, so a calibrated
-  model can invert them to recover both insulin resistance and β-cell function simultaneously.
-the_trick: Build a computer-solved grid of predicted steady-state glucose and insulin values for every
-  combination of β-cell function and insulin resistance, then plot a patient's fasting pair onto the grid
-  and read off both parameters at the intersection. The β-cell curve is anchored to near-steady-state
-  C-peptide responses during hyperglycaemic clamps, yielding a linear glucose-to-insulin relation (insulin
-  = 5 × (glucose − 3.5)) that calibrates the grid without any dynamic clamp.
-counterfactual: Without the model-based inversion, assessing insulin resistance and β-cell function required
-  separate invasive procedures — euglycaemic clamp, hyperglycaemic clamp, and intravenous glucose tolerance
-  test — each demanding hours of inpatient metabolic-ward time and continuous sampling. No single fasting
-  blood draw could simultaneously quantify both defects.
+one_sentence_insight: Fasting glucose and insulin are steady-state outputs of a feedback
+  loop, so a calibrated model can invert them to recover both insulin resistance and
+  β-cell function simultaneously.
+the_trick: Build a computer-solved grid of predicted steady-state glucose and insulin
+  values for every combination of β-cell function and insulin resistance, then plot
+  a patient's fasting pair onto the grid and read off both parameters at the intersection.
+  The β-cell curve is anchored to near-steady-state C-peptide responses during hyperglycaemic
+  clamps, yielding a linear glucose-to-insulin relation (insulin = 5 × (glucose −
+  3.5)) that calibrates the grid without any dynamic clamp.
+counterfactual: Without the model-based inversion, assessing insulin resistance and
+  β-cell function required separate invasive procedures — euglycaemic clamp, hyperglycaemic
+  clamp, and intravenous glucose tolerance test — each demanding hours of inpatient
+  metabolic-ward time and continuous sampling. No single fasting blood draw could
+  simultaneously quantify both defects.
 enabling_conditions:
-- A previously published computer model of glucose–insulin homeostatic feedback exists and can be solved
-  for steady-state predictions.
-- Near-steady-state C-peptide responses during hyperglycaemic clamps at 7.5, 10, and 15 mmol/l provide
-  a linear glucose-to-insulin dose-response with intercept at 3.5 mmol/l.
-- Fasting plasma glucose and insulin concentrations are measurable from a routine outpatient blood draw.
-- The basal state is the simplest aspect of the feedback loop, admitting a unique steady-state solution
-  for each parameter pair.
+- A previously published computer model of glucose–insulin homeostatic feedback exists
+  and can be solved for steady-state predictions.
+- Near-steady-state C-peptide responses during hyperglycaemic clamps at 7.5, 10, and
+  15 mmol/l provide a linear glucose-to-insulin dose-response with intercept at 3.5
+  mmol/l.
+- Fasting plasma glucose and insulin concentrations are measurable from a routine
+  outpatient blood draw.
+- The basal state is the simplest aspect of the feedback loop, admitting a unique
+  steady-state solution for each parameter pair.
 problem_structure:
-  objects: A glucose–insulin homeostatic feedback loop with two unknown parameters (β-cell function and
-    insulin resistance) and two observable outputs (fasting plasma glucose and fasting plasma insulin
-    concentrations).
-  unknown: Two scalar parameters — the degree of insulin resistance and the fraction of normal β-cell
-    function — to be simultaneously estimated from a single pair of fasting measurements.
-  constraints: At steady state, insulin secretion must equal insulin clearance; the β-cell glucose-to-insulin
-    dose-response is approximately linear with a fixed intercept at 3.5 mmol/l; the feedback loop admits
-    a unique basal equilibrium for each parameter combination.
-  objective: Invert the observed fasting glucose–insulin pair through the calibrated model to recover
-    quantitative estimates of both insulin resistance and β-cell function, validated against clamp-based
-    gold standards.
-  regime: Basal steady-state regime in adult humans; fasting plasma concentrations measured in a clinical
-    outpatient setting; validation cohort of normal and Type 2 diabetic subjects.
-  invariants: The product of insulin resistance and steady-state insulin concentration is conserved along
-    the β-cell response curve; the glucose threshold intercept at 3.5 mmol/l is invariant across the calibrated
-    β-cell dose-response.
+  objects: A glucose–insulin homeostatic feedback loop with two unknown parameters
+    (β-cell function and insulin resistance) and two observable outputs (fasting plasma
+    glucose and fasting plasma insulin concentrations).
+  unknown: Two scalar parameters — the degree of insulin resistance and the fraction
+    of normal β-cell function — to be simultaneously estimated from a single pair
+    of fasting measurements.
+  constraints: At steady state, insulin secretion must equal insulin clearance; the
+    β-cell glucose-to-insulin dose-response is approximately linear with a fixed intercept
+    at 3.5 mmol/l; the feedback loop admits a unique basal equilibrium for each parameter
+    combination.
+  objective: Invert the observed fasting glucose–insulin pair through the calibrated
+    model to recover quantitative estimates of both insulin resistance and β-cell
+    function, validated against clamp-based gold standards.
+  regime: Basal steady-state regime in adult humans; fasting plasma concentrations
+    measured in a clinical outpatient setting; validation cohort of normal and Type
+    2 diabetic subjects.
+  invariants: The product of insulin resistance and steady-state insulin concentration
+    is conserved along the β-cell response curve; the glucose threshold intercept
+    at 3.5 mmol/l is invariant across the calibrated β-cell dose-response.
 failed_attempts:
 - approach: Euglycaemic hyperinsulinaemic clamp and hyperglycaemic clamp
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Each clamp assesses only one dimension (insulin resistance or β-cell response) and requires
-    a separate invasive procedure for the other, demanding hours of intravenous infusions, continuous
-    blood sampling, and metabolic-ward admission.
+  why_it_failed: Each clamp assesses only one dimension (insulin resistance or β-cell
+    response) and requires a separate invasive procedure for the other, demanding
+    hours of intravenous infusions, continuous blood sampling, and metabolic-ward
+    admission.
   span: s:011
 - approach: Insulin-receptor binding assays on monocytes and erythrocytes
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Receptor numbers and binding affinity showed no correlation with any measure of insulin
-    resistance (all ρ < 0.55, not significant), making receptor-level assays useless as proxies for the
-    functional defect.
+  why_it_failed: Receptor numbers and binding affinity showed no correlation with
+    any measure of insulin resistance (all ρ < 0.55, not significant), making receptor-level
+    assays useless as proxies for the functional defect.
   span: s:023
 - approach: Fasting insulin concentration alone as a proxy for insulin resistance
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Fasting insulin correlated with clamp resistance (ρ = 0.81, p < 0.0001) but gave no information
-    about β-cell function, leaving the second defect entirely unmeasured.
+  why_it_failed: Fasting insulin correlated with clamp resistance (ρ = 0.81, p < 0.0001)
+    but gave no information about β-cell function, leaving the second defect entirely
+    unmeasured.
   span: s:020
 operator_interface:
   requires:
-  - A measurable steady-state output pair (two observable scalars) from a closed feedback loop with two
-    unknown internal parameters
-  - A calibrated reference model mapping each parameter pair to a unique predicted output pair
-  - At least one parameter curve anchored to an independent experimental calibration (dose-response or
-    clamp)
+  - A measurable steady-state output pair (two observable scalars) from a closed feedback
+    loop with two unknown internal parameters
+  - A calibrated reference model mapping each parameter pair to a unique predicted
+    output pair
+  - At least one parameter curve anchored to an independent experimental calibration
+    (dose-response or clamp)
   - The system must be at or near steady state at the time of observation
   produces:
-  - Two quantitative parameter estimates (one per unknown) readable from a pre-computed prediction grid
-    at the observed output point
+  - Two quantitative parameter estimates (one per unknown) readable from a pre-computed
+    prediction grid at the observed output point
   - Normalized parameter values relative to a reference population baseline
   conflicts_with:
-  - When the feedback loop is not at steady state (transient dynamics contaminate the output pair)
-  - When assay noise or biological pulsatility exceeds the dynamic range of the output pair
-  - When the two parameters are not independently identifiable from the single output pair (degenerate
-    grid)
+  - When the feedback loop is not at steady state (transient dynamics contaminate
+    the output pair)
+  - When assay noise or biological pulsatility exceeds the dynamic range of the output
+    pair
+  - When the two parameters are not independently identifiable from the single output
+    pair (degenerate grid)
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'Invert a steady-state feedback-loop model by pre-computing a prediction grid over all
-    combinations of two unknown parameters, then reading off both parameters from a single observed output
-    pair at the grid intersection — replacing two separate invasive probing procedures with one non-invasive
-    measurement and a lookup.
+  abstract_form: 'Invert a steady-state feedback-loop model by pre-computing a prediction
+    grid over all combinations of two unknown parameters, then reading off both parameters
+    from a single observed output pair at the grid intersection — replacing two separate
+    invasive probing procedures with one non-invasive measurement and a lookup.
 
     '
-  before_state: 'A closed-loop system with two unknown internal parameters (one gain, one set-point offset)
-    whose steady-state outputs are jointly observable as a pair of scalar measurements; no direct access
-    to either parameter individually.
+  before_state: 'A closed-loop system with two unknown internal parameters (one gain,
+    one set-point offset) whose steady-state outputs are jointly observable as a pair
+    of scalar measurements; no direct access to either parameter individually.
 
     '
-  obstacle: 'The two parameters are confounded in the observed output pair — each observed value is a
-    function of both parameters simultaneously, so neither can be read off directly; existing methods
-    require separate invasive procedures targeting each parameter one at a time.
+  obstacle: 'The two parameters are confounded in the observed output pair — each
+    observed value is a function of both parameters simultaneously, so neither can
+    be read off directly; existing methods require separate invasive procedures targeting
+    each parameter one at a time.
 
     '
-  transformation: '(1) Encode the feedback-loop steady-state equations as a parametric model. (2) Sweep
-    both parameters over their plausible ranges to generate a 2-D prediction grid of output pairs. (3)
-    Calibrate one parameter curve against an independent experimental anchor. (4) Map the observed output
-    pair onto the grid; the grid intersection yields both parameter estimates simultaneously.
+  transformation: '(1) Encode the feedback-loop steady-state equations as a parametric
+    model. (2) Sweep both parameters over their plausible ranges to generate a 2-D
+    prediction grid of output pairs. (3) Calibrate one parameter curve against an
+    independent experimental anchor. (4) Map the observed output pair onto the grid;
+    the grid intersection yields both parameter estimates simultaneously.
 
     '
-  invariant_exploited: 'The steady-state condition of the feedback loop provides a deterministic, injective
-    mapping from each (parameter₁, parameter₂) pair to a unique (output₁, output₂) pair, making the inverse
-    well-defined and the two parameters identifiable from a single observation.
+  invariant_exploited: 'The steady-state condition of the feedback loop provides a
+    deterministic, injective mapping from each (parameter₁, parameter₂) pair to a
+    unique (output₁, output₂) pair, making the inverse well-defined and the two parameters
+    identifiable from a single observation.
 
     '
-  cost_paid: 'Approximately 31–32% coefficient of variation in each parameter estimate due to assay noise,
-    biological pulsatility, and the narrow dynamic range of the observed outputs; precision is adequate
-    for population-level stratification but limited for individual diagnosis.
+  cost_paid: 'Approximately 31–32% coefficient of variation in each parameter estimate
+    due to assay noise, biological pulsatility, and the narrow dynamic range of the
+    observed outputs; precision is adequate for population-level stratification but
+    limited for individual diagnosis.
 
     '
   preconditions:
   - The system is at or near steady state at the time of measurement
-  - The feedback-loop model structure is known and its steady-state equations are solvable
+  - The feedback-loop model structure is known and its steady-state equations are
+    solvable
   - At least one parameter dimension is anchored by an independent experimental calibration
-  - The two observed outputs span enough dynamic range to resolve both parameters (non-degenerate Jacobian)
+  - The two observed outputs span enough dynamic range to resolve both parameters
+    (non-degenerate Jacobian)
   failure_modes:
-  - Transient (non-steady-state) measurements violate the steady-state assumption and produce biased parameter
-    estimates
-  - High biological or assay noise in either observed output collapses the grid resolution, making the
-    two parameters indistinguishable
-  - If the feedback-loop model is structurally misspecified (wrong topology or wrong nonlinearity), the
-    grid is systematically wrong and both estimates are biased
-  - When one parameter is at an extreme (e.g., near-zero or saturating), the output pair becomes insensitive
-    to that parameter, causing a degenerate or unbounded estimate
+  - Transient (non-steady-state) measurements violate the steady-state assumption
+    and produce biased parameter estimates
+  - High biological or assay noise in either observed output collapses the grid resolution,
+    making the two parameters indistinguishable
+  - If the feedback-loop model is structurally misspecified (wrong topology or wrong
+    nonlinearity), the grid is systematically wrong and both estimates are biased
+  - When one parameter is at an extreme (e.g., near-zero or saturating), the output
+    pair becomes insensitive to that parameter, causing a degenerate or unbounded
+    estimate
 sources:
 - id: W2160234571
-  title: 'Homeostasis model assessment: insulin resistance and ?-cell function from fasting plasma glucose
-    and insulin concentrations in man'
+  title: 'Homeostasis model assessment: insulin resistance and ?-cell function from
+    fasting plasma glucose and insulin concentrations in man'
   url: https://doi.org/10.1007/bf00280883
 solves:
 - P-homeostasis-model-assessment-insulin-resistance-and-cell
@@ -179,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: cellular_in_vitro
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,124 +12,139 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 6f79729015e089b163d54dbdc706ae10070ea6ad23b88bfc1792a4377d9459f3
-one_sentence_insight: A hyperbolic cosine potential function replaces complex Markov chain machinery to
-  prove tight load-gap bounds for batched balanced allocations across arbitrary batch sizes and weighted
-  balls.
-the_trick: The authors define a smoothed potential function Φ(t) = Σ cosh(γ x̃ᵢ) where the smoothing parameter
-  γ is tuned to the batch size b, then show this potential exhibits negative drift over each batch. By
-  relating three cosh-potentials with different γ values, they interpolate between a general O(b/n · log
-  n) bound and a tighter O(b/n + log n) bound, revealing a phase transition at b = n log n.
-counterfactual: Without the cosh-potential framework, the proof would remain locked to the sophisticated
-  Markov chain coupling arguments of Berenbrink et al., which resist extension to weighted balls, arbitrary
-  batch sizes beyond b = n, and generalized process classes like (1+β) or graphical allocations.
+one_sentence_insight: A hyperbolic cosine potential function replaces complex Markov
+  chain machinery to prove tight load-gap bounds for batched balanced allocations
+  across arbitrary batch sizes and weighted balls.
+the_trick: The authors define a smoothed potential function Φ(t) = Σ cosh(γ x̃ᵢ) where
+  the smoothing parameter γ is tuned to the batch size b, then show this potential
+  exhibits negative drift over each batch. By relating three cosh-potentials with
+  different γ values, they interpolate between a general O(b/n · log n) bound and
+  a tighter O(b/n + log n) bound, revealing a phase transition at b = n log n.
+counterfactual: Without the cosh-potential framework, the proof would remain locked
+  to the sophisticated Markov chain coupling arguments of Berenbrink et al., which
+  resist extension to weighted balls, arbitrary batch sizes beyond b = n, and generalized
+  process classes like (1+β) or graphical allocations.
 enabling_conditions:
-- Weight distribution must have a finite moment generating function (excludes heavy-tailed distributions)
-- Allocation process must bias away from heavy bins without concentrating excessive probability on any
-  single bin
+- Weight distribution must have a finite moment generating function (excludes heavy-tailed
+  distributions)
+- Allocation process must bias away from heavy bins without concentrating excessive
+  probability on any single bin
 - Batch size b must satisfy b ≥ n for the stale-information regime
 - Tight bound O(b/n + log n) requires b ∈ [n, n³]
 problem_structure:
-  objects: m balls (jobs) with optional weights allocated into n bins (servers) in parallel batches of
-    size b; allocation governed by a process class C₁ or C₂ that samples bins and places balls probabilistically
-    based on current loads.
-  unknown: The maximum load gap (difference between heaviest bin and average load) as a function of batch
-    size b and number of bins n.
-  constraints: Balls within a batch must use stale load information from the batch start; weights are
-    independent samples from a distribution with finite MGF; process must satisfy bounded-bias and no-single-bin-dominance
-    conditions.
-  objective: Prove tight upper and lower bounds on the gap Θ(b/n + log n) for b ∈ [n, n log n] and Θ(b/n)
-    for b ≥ n log n.
-  regime: Asymptotic regime with n bins, m balls, batch size b ∈ [n, n³]; the phase transition at b =
-    n log n separates logarithmic from linear-in-b/n gap scaling.
-  invariants: Total load Σ xᵢ = m is conserved; the centered loads x̃ᵢ = xᵢ − m/n sum to zero; the potential
-    function Φ(t) = Σ cosh(γ x̃ᵢ) serves as a Lyapunov-like quantity whose drift controls maximum load.
+  objects: m balls (jobs) with optional weights allocated into n bins (servers) in
+    parallel batches of size b; allocation governed by a process class C₁ or C₂ that
+    samples bins and places balls probabilistically based on current loads.
+  unknown: The maximum load gap (difference between heaviest bin and average load)
+    as a function of batch size b and number of bins n.
+  constraints: Balls within a batch must use stale load information from the batch
+    start; weights are independent samples from a distribution with finite MGF; process
+    must satisfy bounded-bias and no-single-bin-dominance conditions.
+  objective: Prove tight upper and lower bounds on the gap Θ(b/n + log n) for b ∈
+    [n, n log n] and Θ(b/n) for b ≥ n log n.
+  regime: Asymptotic regime with n bins, m balls, batch size b ∈ [n, n³]; the phase
+    transition at b = n log n separates logarithmic from linear-in-b/n gap scaling.
+  invariants: Total load Σ xᵢ = m is conserved; the centered loads x̃ᵢ = xᵢ − m/n
+    sum to zero; the potential function Φ(t) = Σ cosh(γ x̃ᵢ) serves as a Lyapunov-like
+    quantity whose drift controls maximum load.
 failed_attempts:
-- approach: Sophisticated Markov chain coupling and majorization arguments (Berenbrink et al.)
+- approach: Sophisticated Markov chain coupling and majorization arguments (Berenbrink
+    et al.)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The Markov chain tools were tailored to TwoChoice with b = n and could not extend to
-    weighted balls, where standard coupling and majorization results fail or become significantly harder,
-    nor to generalized process classes with fewer samples or correlated samples.
+  why_it_failed: The Markov chain tools were tailored to TwoChoice with b = n and
+    could not extend to weighted balls, where standard coupling and majorization results
+    fail or become significantly harder, nor to generalized process classes with fewer
+    samples or correlated samples.
   span: s:025
 - approach: Sequential-update coupling for unweighted balls
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The standard sequential coupling assumes balls are placed one at a time with full load
-    visibility, but in the batched setting all balls in a batch must rely on stale load information from
-    the batch start, breaking the sequential dependency structure these tools require.
+  why_it_failed: The standard sequential coupling assumes balls are placed one at
+    a time with full load visibility, but in the batched setting all balls in a batch
+    must rely on stale load information from the batch start, breaking the sequential
+    dependency structure these tools require.
   span: s:003
 - approach: Direct extension of TwoChoice analysis to larger batch sizes b > n
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: For b ≫ n, the stale information from the start of the batch introduces complex dependencies
-    whose compounding effect scales superlinearly, and the previous Markov chain arguments lacked the
-    analytical machinery to bound these dependencies tightly for b > n.
+  why_it_failed: For b ≫ n, the stale information from the start of the batch introduces
+    complex dependencies whose compounding effect scales superlinearly, and the previous
+    Markov chain arguments lacked the analytical machinery to bound these dependencies
+    tightly for b > n.
   span: s:025
 operator_interface:
   requires:
-  - Items arrive in synchronized batches of size b >= n with stale (batch-start) load information
-  - Allocation process samples a constant number of bins per item and biases selection away from heavily
-    loaded bins
+  - Items arrive in synchronized batches of size b >= n with stale (batch-start) load
+    information
+  - Allocation process samples a constant number of bins per item and biases selection
+    away from heavily loaded bins
   - Item weights have a finite moment generating function (light-tailed weight distribution)
   - No single bin receives excessive probability mass (bounded per-bin bias condition)
   produces:
   - Maximum-load gap of O(b/n + log n) for b in [n, n^3], tight for b >= n log n
   - Phase transition at b ~ n log n between logarithmic and linear-in-b/n gap scaling
-  - Applicability to weighted items, (1+beta)-processes, and graphical allocations on expanders
+  - Applicability to weighted items, (1+beta)-processes, and graphical allocations
+    on expanders
   conflicts_with:
   - Heavy-tailed weight distributions (infinite MGF) cause the cosh potential to diverge
   - Batch sizes b >> n^3 fall outside the tight-bound regime
   - Processes concentrating probability on a single bin violate the bounded-bias precondition
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'A hyperbolic-cosine potential function over centered load variables, tuned to the batch-size
-    parameter, yields negative drift that concentrates the maximum deviation of a batched stochastic allocation
-    process, with a phase transition in the gap scaling at a critical batch-size threshold.
+  abstract_form: 'A hyperbolic-cosine potential function over centered load variables,
+    tuned to the batch-size parameter, yields negative drift that concentrates the
+    maximum deviation of a batched stochastic allocation process, with a phase transition
+    in the gap scaling at a critical batch-size threshold.
 
     '
-  before_state: 'A system of n bins receiving m items in synchronized batches of size b, where each batch''s
-    placement decisions use stale load information from the batch start, and items may carry heterogeneous
-    weights drawn from a light-tailed distribution.
+  before_state: 'A system of n bins receiving m items in synchronized batches of size
+    b, where each batch''s placement decisions use stale load information from the
+    batch start, and items may carry heterogeneous weights drawn from a light-tailed
+    distribution.
 
     '
-  obstacle: 'Prior analyses relied on bespoke Markov-chain coupling arguments tailored to specific process
-    types and batch sizes, which fail to generalize to arbitrary b >= n, weighted items, or reduced-sample
-    processes because stale batch information introduces complex inter-batch dependencies that coupling
-    cannot easily bound.
+  obstacle: 'Prior analyses relied on bespoke Markov-chain coupling arguments tailored
+    to specific process types and batch sizes, which fail to generalize to arbitrary
+    b >= n, weighted items, or reduced-sample processes because stale batch information
+    introduces complex inter-batch dependencies that coupling cannot easily bound.
 
     '
-  transformation: 'Replace the discrete Markov-chain state analysis with a smooth exponential potential
-    Phi(t) = sum_i cosh(gamma * x_i_t) over centered loads, where the smoothing parameter gamma is calibrated
-    to the batch size b; derive negative drift of Phi per batch via the allocation process''s probability
-    vector, then relate three cosh potentials at different gamma values to interpolate between the log
-    n and b/n gap regimes.
+  transformation: 'Replace the discrete Markov-chain state analysis with a smooth
+    exponential potential Phi(t) = sum_i cosh(gamma * x_i_t) over centered loads,
+    where the smoothing parameter gamma is calibrated to the batch size b; derive
+    negative drift of Phi per batch via the allocation process''s probability vector,
+    then relate three cosh potentials at different gamma values to interpolate between
+    the log n and b/n gap regimes.
 
     '
-  invariant_exploited: 'The convexity and exponential growth of cosh amplifies deviations of heavily loaded
-    bins, creating a restoring drift proportional to the load gap; the linear structure of the allocation
-    probability vector (p_i proportional to rank) ensures the expected potential change is analytically
-    tractable, and the interplay of three gamma scales captures the phase transition.
+  invariant_exploited: 'The convexity and exponential growth of cosh amplifies deviations
+    of heavily loaded bins, creating a restoring drift proportional to the load gap;
+    the linear structure of the allocation probability vector (p_i proportional to
+    rank) ensures the expected potential change is analytically tractable, and the
+    interplay of three gamma scales captures the phase transition.
 
     '
-  cost_paid: 'Requires the weight distribution to have a finite moment generating function (excludes heavy-tailed
-    weights); the tight bound is proven only for b in [n, n^3]; the smoothing parameter gamma must be
-    carefully tuned to b, adding a layer of parametric calibration absent in simpler potential-function
-    analyses.
+  cost_paid: 'Requires the weight distribution to have a finite moment generating
+    function (excludes heavy-tailed weights); the tight bound is proven only for b
+    in [n, n^3]; the smoothing parameter gamma must be carefully tuned to b, adding
+    a layer of parametric calibration absent in simpler potential-function analyses.
 
     '
   preconditions:
-  - Items arrive in synchronized batches of size b >= n with load information frozen at batch start
-  - Each item samples a constant number of bins and allocates with bias away from the most loaded sampled
-    bin
+  - Items arrive in synchronized batches of size b >= n with load information frozen
+    at batch start
+  - Each item samples a constant number of bins and allocates with bias away from
+    the most loaded sampled bin
   - Weight distribution has a finite moment generating function (light tails)
   - No single bin receives excessive allocation probability (bounded per-bin bias)
   failure_modes:
-  - Heavy-tailed weight distributions (e.g., power-law with infinite variance) cause the cosh potential
-    to diverge, invalidating the drift bound
-  - Batch sizes far exceeding n^3 fall outside the proven tight-bound regime, leaving only the weaker
-    O(b/n * log n) guarantee
-  - Allocation processes that concentrate too much probability on a single bin violate the bounded-bias
-    condition and may fail to achieve any sublinear gap
+  - Heavy-tailed weight distributions (e.g., power-law with infinite variance) cause
+    the cosh potential to diverge, invalidating the drift bound
+  - Batch sizes far exceeding n^3 fall outside the proven tight-bound regime, leaving
+    only the weaker O(b/n * log n) guarantee
+  - Allocation processes that concentrate too much probability on a single bin violate
+    the bounded-bias condition and may fail to achieve any sublinear gap
 sources:
 - id: ARXIV-2203.13902
   title: 'Balanced Allocations in Batches: Simplified and Generalized'
@@ -176,6 +191,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

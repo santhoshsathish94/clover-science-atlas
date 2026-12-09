@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1904.00592
 kind: solved_problem
-title: 'ResUNet-a: A deep learning framework for semantic segmentation of remotely sensed data'
+title: 'ResUNet-a: A deep learning framework for semantic segmentation of remotely
+  sensed data'
 year: 2020
 streams:
 - computer-science
@@ -12,156 +13,183 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ff183bb06f9582b2dbb27f8eab26d2a5d8a7accc3fe40c49684191c459d5a366
-one_sentence_insight: ResUNet-a chains boundary, distance, and segmentation predictions sequentially so
-  each geometric inference refines the next, achieving state-of-the-art pixel-level classification of
-  aerial imagery.
-the_trick: The conditioned multi-task output layer feeds the predicted distance map and boundary logits
-  forward into the segmentation head, so the final pixel-class decision is informed by intermediate geometric
-  reasoning rather than made in isolation from raw features. This progressive chaining—distance map first,
-  then boundary, then segmentation—creates a refinement cascade where each stage's output is concatenated
+one_sentence_insight: ResUNet-a chains boundary, distance, and segmentation predictions
+  sequentially so each geometric inference refines the next, achieving state-of-the-art
+  pixel-level classification of aerial imagery.
+the_trick: The conditioned multi-task output layer feeds the predicted distance map
+  and boundary logits forward into the segmentation head, so the final pixel-class
+  decision is informed by intermediate geometric reasoning rather than made in isolation
+  from raw features. This progressive chaining—distance map first, then boundary,
+  then segmentation—creates a refinement cascade where each stage's output is concatenated
   with the global-context pooling features before the next prediction is made.
-counterfactual: Without the conditioned chaining, the network must infer boundaries and class membership
-  simultaneously from raw encoder features, losing the progressive geometric refinement that makes the
-  conditioned variant superior. Without atrous convolutions at multiple dilation rates, the receptive
-  field per layer shrinks, degrading multi-scale object understanding in dense urban scenes.
+counterfactual: Without the conditioned chaining, the network must infer boundaries
+  and class membership simultaneously from raw encoder features, losing the progressive
+  geometric refinement that makes the conditioned variant superior. Without atrous
+  convolutions at multiple dilation rates, the receptive field per layer shrinks,
+  degrading multi-scale object understanding in dense urban scenes.
 enabling_conditions:
-- Symmetric encoder-decoder backbone with skip connections preserving fine spatial detail lost during
-  downsampling
-- Residual building blocks (ResBlock-a) that eliminate vanishing and exploding gradient problems in deep
-  networks
-- Parallel atrous convolutions with varying dilation rates inside each residual block to widen receptive
-  fields
-- Pyramid Scene Parsing Pooling (PSPPooling) at four spatial scales to inject global context at the bottleneck
-- Novel Tanimoto Dice loss with squared denominators and a complement term for class-imbalance robustness
-  and faster convergence
+- Symmetric encoder-decoder backbone with skip connections preserving fine spatial
+  detail lost during downsampling
+- Residual building blocks (ResBlock-a) that eliminate vanishing and exploding gradient
+  problems in deep networks
+- Parallel atrous convolutions with varying dilation rates inside each residual block
+  to widen receptive fields
+- Pyramid Scene Parsing Pooling (PSPPooling) at four spatial scales to inject global
+  context at the bottleneck
+- Novel Tanimoto Dice loss with squared denominators and a complement term for class-imbalance
+  robustness and faster convergence
 problem_structure:
-  objects: Very high resolution (VHR) aerial or satellite images represented as multi-spectral pixel grids,
-    each pixel to be assigned a semantic class label from a fixed urban taxonomy (buildings, roads, trees,
-    etc.).
-  unknown: A per-pixel categorical label map (segmentation mask) over the full image, plus auxiliary geometric
-    maps (boundary logits, distance transform, color reconstruction) that jointly inform the segmentation.
-  constraints: High within-class spectral variability (same class built with different materials) and
-    low between-class variability (rooftops, sidewalks, roads share similar signatures). Occlusions and
-    cast shadows from 3D urban structure add noise. Class distributions are heavily imbalanced (small
-    classes like vehicles vs. large classes like impervious surfaces).
-  objective: Maximize pixel-level segmentation accuracy (measured by F1 / IoU per class and overall) while
-    handling class imbalance and capturing multi-scale context from fine textures to whole-scene layout.
-  regime: Monotemporal VHR remote sensing (e.g., ISPRS Potsdam, 5 cm/pixel, 6 spectral bands). Deep CNN
-    regime with tens to hundreds of millions of parameters; batch training with multi-scale augmentation.
-  invariants: Spatial adjacency of pixels (local smoothness of labels), encoder-decoder symmetry (skip
-    connections preserve spatial resolution at each level), and residual identity paths (constant Hessian
-    condition number enabling stable deep training).
+  objects: Very high resolution (VHR) aerial or satellite images represented as multi-spectral
+    pixel grids, each pixel to be assigned a semantic class label from a fixed urban
+    taxonomy (buildings, roads, trees, etc.).
+  unknown: A per-pixel categorical label map (segmentation mask) over the full image,
+    plus auxiliary geometric maps (boundary logits, distance transform, color reconstruction)
+    that jointly inform the segmentation.
+  constraints: High within-class spectral variability (same class built with different
+    materials) and low between-class variability (rooftops, sidewalks, roads share
+    similar signatures). Occlusions and cast shadows from 3D urban structure add noise.
+    Class distributions are heavily imbalanced (small classes like vehicles vs. large
+    classes like impervious surfaces).
+  objective: Maximize pixel-level segmentation accuracy (measured by F1 / IoU per
+    class and overall) while handling class imbalance and capturing multi-scale context
+    from fine textures to whole-scene layout.
+  regime: Monotemporal VHR remote sensing (e.g., ISPRS Potsdam, 5 cm/pixel, 6 spectral
+    bands). Deep CNN regime with tens to hundreds of millions of parameters; batch
+    training with multi-scale augmentation.
+  invariants: Spatial adjacency of pixels (local smoothness of labels), encoder-decoder
+    symmetry (skip connections preserve spatial resolution at each level), and residual
+    identity paths (constant Hessian condition number enabling stable deep training).
 failed_attempts:
-- approach: Sherrah (2016) — fully convolutional network with atrous convolutions but no downsampling
+- approach: Sherrah (2016) — fully convolutional network with atrous convolutions
+    but no downsampling
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Relied on pretrained networks and categorical cross-entropy loss, which does not handle
-    class imbalance well, and lacked a symmetric encoder-decoder structure for multi-scale feature aggregation.
+  why_it_failed: Relied on pretrained networks and categorical cross-entropy loss,
+    which does not handle class imbalance well, and lacked a symmetric encoder-decoder
+    structure for multi-scale feature aggregation.
   span: s:016
 - approach: Liu et al. (2017a) — Hourglass encoder-decoder architecture
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Did not use features from all spatial contexts in the decoder branch, and the decoder
-    was asymmetric to the encoder, losing fine-grained multi-scale information needed for sharp segmentation
-    boundaries.
+  why_it_failed: Did not use features from all spatial contexts in the decoder branch,
+    and the decoder was asymmetric to the encoder, losing fine-grained multi-scale
+    information needed for sharp segmentation boundaries.
   span: s:017
-- approach: Marmanis et al. (2018) — separate boundary-prediction CNN feeding a segmentation CNN
+- approach: Marmanis et al. (2018) — separate boundary-prediction CNN feeding a segmentation
+    CNN
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The boundary prediction was isolated from the main features; the request for boundary
-    information did not influence the encoder's learned representations, so boundary and segmentation
-    reasoning never co-adapted.
+  why_it_failed: The boundary prediction was isolated from the main features; the
+    request for boundary information did not influence the encoder's learned representations,
+    so boundary and segmentation reasoning never co-adapted.
   span: s:018
 - approach: Pan et al. (2018b) — DenseNet blocks with pyramid pooling
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Lacked a symmetric encoder-decoder structure, and the pooling operated at different scales
-    than what a ResUNet-a-style architecture requires, preventing coherent multi-scale context injection.
+  why_it_failed: Lacked a symmetric encoder-decoder structure, and the pooling operated
+    at different scales than what a ResUNet-a-style architecture requires, preventing
+    coherent multi-scale context injection.
   span: s:019
 - approach: Liu et al. (2018) — self-cascaded units with multi-context aggregation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Fused features at different network depths in a fundamentally different way from the
-    symmetric encoder-decoder paradigm, making it incompatible with the skip-connection and atrous-convolution
-    design that ResUNet-a requires.
+  why_it_failed: Fused features at different network depths in a fundamentally different
+    way from the symmetric encoder-decoder paradigm, making it incompatible with the
+    skip-connection and atrous-convolution design that ResUNet-a requires.
   span: s:020
 operator_interface:
   requires:
-  - A spatially-structured input tensor (H×W×C) with per-element ground-truth labels for dense prediction
-  - Class-imbalanced label distribution (the Dice-complement loss is motivated by and tuned for this regime)
-  - Sufficient input resolution to benefit from multi-scale atrous receptive fields (at least 256×256)
+  - A spatially-structured input tensor (H×W×C) with per-element ground-truth labels
+    for dense prediction
+  - Class-imbalanced label distribution (the Dice-complement loss is motivated by
+    and tuned for this regime)
+  - Sufficient input resolution to benefit from multi-scale atrous receptive fields
+    (at least 256×256)
   produces:
   - Per-element categorical label map at full input resolution with sharpened boundaries
-  - Intermediate geometric predictions (distance transform, boundary logits) that can be consumed by downstream
-    structured-prediction or post-processing stages
+  - Intermediate geometric predictions (distance transform, boundary logits) that
+    can be consumed by downstream structured-prediction or post-processing stages
   conflicts_with:
-  - Tasks requiring temporal or multi-frame fusion (architecture is monotemporal by design)
-  - Input domains where global context pooling is meaningless (e.g., unordered sets, graph-structured
-    data without spatial embedding)
+  - Tasks requiring temporal or multi-frame fusion (architecture is monotemporal by
+    design)
+  - Input domains where global context pooling is meaningless (e.g., unordered sets,
+    graph-structured data without spatial embedding)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A symmetric encoder-decoder network with parallel dilated convolutions at multiple receptive-field
-    radii, multi-scale global-context pooling at the bottleneck, and a conditioned multi-task output chain
-    that sequentially refines geometric intermediate predictions into a final dense label map.
+  abstract_form: 'A symmetric encoder-decoder network with parallel dilated convolutions
+    at multiple receptive-field radii, multi-scale global-context pooling at the bottleneck,
+    and a conditioned multi-task output chain that sequentially refines geometric
+    intermediate predictions into a final dense label map.
 
     '
-  before_state: 'A dense input tensor of arbitrary spatial extent with per-element categorical ground
-    truth exhibiting high within-class variability, low between-class separability, and severe class imbalance;
-    no single receptive field captures both fine boundaries and global context.
+  before_state: 'A dense input tensor of arbitrary spatial extent with per-element
+    categorical ground truth exhibiting high within-class variability, low between-class
+    separability, and severe class imbalance; no single receptive field captures both
+    fine boundaries and global context.
 
     '
-  obstacle: 'No single convolutional receptive field simultaneously resolves fine-grained boundaries and
-    global scene context; prior architectures address one facet (atrous dilation OR encoder-decoder symmetry
-    OR global pooling OR multi-task supervision) but never compose all four, leaving a multi-scale context-segmentation
-    gap compounded by class imbalance.
+  obstacle: 'No single convolutional receptive field simultaneously resolves fine-grained
+    boundaries and global scene context; prior architectures address one facet (atrous
+    dilation OR encoder-decoder symmetry OR global pooling OR multi-task supervision)
+    but never compose all four, leaving a multi-scale context-segmentation gap compounded
+    by class imbalance.
 
     '
-  transformation: '(1) Symmetric encoder-decoder with residual building blocks provides gradual resolution
-    transitions and skip connections preserving fine detail. (2) Inside each residual block, up to three
-    parallel atrous convolutions with distinct dilation rates widen the effective receptive field without
-    increasing parameter count or losing resolution. (3) A pyramid pooling layer aggregates context at
-    four spatial fractions (1/1, 1/2, 1/4, 1/8) at the bottleneck, injecting global scene understanding.
-    (4) A conditioned multi-task output chain predicts a distance transform, then boundaries, then the
-    final segmentation, each stage consuming the previous stage''s output concatenated with pooled context,
-    creating a progressive geometric refinement pipeline. (5) A Dice loss with squared denominator and
-    complement term handles class imbalance and accelerates convergence.
+  transformation: '(1) Symmetric encoder-decoder with residual building blocks provides
+    gradual resolution transitions and skip connections preserving fine detail. (2)
+    Inside each residual block, up to three parallel atrous convolutions with distinct
+    dilation rates widen the effective receptive field without increasing parameter
+    count or losing resolution. (3) A pyramid pooling layer aggregates context at
+    four spatial fractions (1/1, 1/2, 1/4, 1/8) at the bottleneck, injecting global
+    scene understanding. (4) A conditioned multi-task output chain predicts a distance
+    transform, then boundaries, then the final segmentation, each stage consuming
+    the previous stage''s output concatenated with pooled context, creating a progressive
+    geometric refinement pipeline. (5) A Dice loss with squared denominator and complement
+    term handles class imbalance and accelerates convergence.
 
     '
-  invariant_exploited: 'Residual blocks maintain a well-conditioned Hessian (constant condition number
-    property), enabling stable gradient flow through deep stacks; atrous convolutions preserve spatial
-    resolution while expanding receptive field, exploiting the identity that dilated convolution is a
-    reparameterization of a larger-kernel convolution with zero-padding; the conditioned multi-task chain
-    exploits the algebraic fact that geometric intermediates (distance maps, boundary logits) are lower-entropy
-    summaries of the same feature map, so feeding them forward reduces the effective search space for
-    the final classification head.
+  invariant_exploited: 'Residual blocks maintain a well-conditioned Hessian (constant
+    condition number property), enabling stable gradient flow through deep stacks;
+    atrous convolutions preserve spatial resolution while expanding receptive field,
+    exploiting the identity that dilated convolution is a reparameterization of a
+    larger-kernel convolution with zero-padding; the conditioned multi-task chain
+    exploits the algebraic fact that geometric intermediates (distance maps, boundary
+    logits) are lower-entropy summaries of the same feature map, so feeding them forward
+    reduces the effective search space for the final classification head.
 
     '
-  cost_paid: 'Up to 160M trainable parameters (d7 variant with 32 initial filters); parallel atrous branches
-    increase per-block FLOPs proportional to the number of dilation rates; the conditioned multi-task
-    chain introduces sequential dependency at inference (cannot parallelize the four output heads); PSPPooling
-    adds a non-trivial bottleneck computation; the architecture is monotemporal and cannot natively fuse
+  cost_paid: 'Up to 160M trainable parameters (d7 variant with 32 initial filters);
+    parallel atrous branches increase per-block FLOPs proportional to the number of
+    dilation rates; the conditioned multi-task chain introduces sequential dependency
+    at inference (cannot parallelize the four output heads); PSPPooling adds a non-trivial
+    bottleneck computation; the architecture is monotemporal and cannot natively fuse
     temporal or multi-spectral inputs without external modification.
 
     '
   preconditions:
-  - Input must be a regular spatial grid (image) where multi-scale convolution and pooling are meaningful
-  - Ground-truth labels must be available at full spatial resolution for supervised training
-  - Class distribution should be imbalanced enough to motivate Dice-based loss (the loss is not optimized
-    for balanced datasets)
-  - Input resolution must be large enough that multi-scale receptive fields provide discriminative power
-    over a single-scale baseline
+  - Input must be a regular spatial grid (image) where multi-scale convolution and
+    pooling are meaningful
+  - Ground-truth labels must be available at full spatial resolution for supervised
+    training
+  - Class distribution should be imbalanced enough to motivate Dice-based loss (the
+    loss is not optimized for balanced datasets)
+  - Input resolution must be large enough that multi-scale receptive fields provide
+    discriminative power over a single-scale baseline
   failure_modes:
-  - On very small inputs (below ~64×64), the pyramid pooling and multi-scale atrous branches collapse
-    to redundant single-scale processing, wasting parameters
-  - On tasks requiring temporal or sequential reasoning, the monotemporal architecture provides no mechanism
-    for cross-frame context
-  - The conditioned multi-task chain cannot be trivially parallelized; if the intermediate tasks (distance,
-    boundary) are poorly predicted, errors cascade into the final segmentation
-  - PSPPooling tends to produce spatially uniform regions in auxiliary heads (distance map, color reconstruction),
-    limiting its usefulness for fine-grained geometric prediction in those heads
+  - On very small inputs (below ~64×64), the pyramid pooling and multi-scale atrous
+    branches collapse to redundant single-scale processing, wasting parameters
+  - On tasks requiring temporal or sequential reasoning, the monotemporal architecture
+    provides no mechanism for cross-frame context
+  - The conditioned multi-task chain cannot be trivially parallelized; if the intermediate
+    tasks (distance, boundary) are poorly predicted, errors cascade into the final
+    segmentation
+  - PSPPooling tends to produce spatially uniform regions in auxiliary heads (distance
+    map, color reconstruction), limiting its usefulness for fine-grained geometric
+    prediction in those heads
 sources:
 - id: ARXIV-1904.00592
-  title: 'ResUNet-a: A deep learning framework for semantic segmentation of remotely sensed data'
+  title: 'ResUNet-a: A deep learning framework for semantic segmentation of remotely
+    sensed data'
   url: https://doi.org/10.1016/j.isprsjprs.2020.01.013
 solves:
 - P-resunet-a-a-deep-learning-framework-for-semantic-segment
@@ -206,6 +234,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

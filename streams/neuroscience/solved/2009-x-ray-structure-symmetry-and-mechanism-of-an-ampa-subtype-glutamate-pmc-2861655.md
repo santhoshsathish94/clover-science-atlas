@@ -12,140 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 596dae621de34ccadfc4b2bbe557269386460574ad268d48285553f70ce9bbbd
-one_sentence_insight: The AMPA receptor's extracellular domains have 2-fold symmetry while its ion channel
-  has 4-fold symmetry, creating two structurally distinct subunit pairs that gate differently.
-the_trick: The team crystallized a full-length eukaryotic iGluR (GluA2cryst) bound to a competitive antagonist
-  in a specific detergent, then solved the structure by molecular replacement using isolated ATD and LBD
-  crystal structures as search probes. The unexpected 2-fold-to-4-fold symmetry mismatch was confirmed
-  by cysteine crosslinking experiments at three independent interfaces, and the NMDA receptor architecture
+one_sentence_insight: The AMPA receptor's extracellular domains have 2-fold symmetry
+  while its ion channel has 4-fold symmetry, creating two structurally distinct subunit
+  pairs that gate differently.
+the_trick: The team crystallized a full-length eukaryotic iGluR (GluA2cryst) bound
+  to a competitive antagonist in a specific detergent, then solved the structure by
+  molecular replacement using isolated ATD and LBD crystal structures as search probes.
+  The unexpected 2-fold-to-4-fold symmetry mismatch was confirmed by cysteine crosslinking
+  experiments at three independent interfaces, and the NMDA receptor architecture
   was predicted by superposition.
-counterfactual: Without resolving the symmetry mismatch, one would incorrectly assume all four subunits
-  are conformationally equivalent, misinterpreting the gating mechanics and mis-predicting NMDA receptor
-  subunit arrangement. The distinct A/C versus B/D subunit conformations would remain invisible, collapsing
-  the mechanistic model of ligand-gated ion channel opening.
+counterfactual: Without resolving the symmetry mismatch, one would incorrectly assume
+  all four subunits are conformationally equivalent, misinterpreting the gating mechanics
+  and mis-predicting NMDA receptor subunit arrangement. The distinct A/C versus B/D
+  subunit conformations would remain invisible, collapsing the mechanistic model of
+  ligand-gated ion channel opening.
 enabling_conditions:
-- Fluorescence-detection size exclusion chromatography (FSEC) to screen monodisperse, stable receptor
-  constructs
-- Competitive antagonist ZK 200775 to lock the receptor in a closed, crystallizable state
+- Fluorescence-detection size exclusion chromatography (FSEC) to screen monodisperse,
+  stable receptor constructs
+- Competitive antagonist ZK 200775 to lock the receptor in a closed, crystallizable
+  state
 - n-undecyl-β-D-thiomaltoside detergent to maintain native-like lipid environment
 - Modified GluA2cryst construct with flexible loops truncated for crystal packing
-- Molecular replacement using previously solved isolated ATD and LBD structures as search probes
-- Multi-domain NCS averaging, solvent flattening, and histogram matching to improve phases at 3.6 Å
+- Molecular replacement using previously solved isolated ATD and LBD structures as
+  search probes
+- Multi-domain NCS averaging, solvent flattening, and histogram matching to improve
+  phases at 3.6 Å
 problem_structure:
-  objects: A tetrameric membrane protein (AMPA receptor) composed of four modular subunits, each containing
-    an extracellular amino-terminal domain (ATD), ligand-binding domain (LBD), transmembrane domain (TMD),
-    and cytoplasmic C-terminal tail, arranged around a central ion-conducting pore.
-  unknown: The full-length atomic architecture of an intact iGluR, including subunit arrangement (which
-    subunit sits where), the symmetry relationship between extracellular and transmembrane domains, and
-    the structural coupling between ligand binding and channel gating.
-  constraints: The receptor is an obligate tetramer with modular domain composition and flexible inter-domain
-    linkers. Prior EM data indicated overall 2-fold symmetry and a ~4-fold symmetric ion channel, implying
-    a symmetry mismatch. The protein is eukaryotic, membrane-embedded, and highly glycosylated, making
-    crystallization extremely difficult.
-  objective: Determine the atomic-resolution quaternary structure of a full-length iGluR, identify the
-    subunit arrangement, resolve the symmetry mismatch, and infer the gating mechanism linking agonist
-    binding to pore opening.
-  regime: Full-length eukaryotic membrane protein crystallography at moderate resolution (3.6 Å), requiring
-    molecular replacement with domain-level search models and validation by anomalous scattering and biochemical
-    crosslinking.
-  invariants: Tetrameric stoichiometry is conserved. The ATD and LBD each form dimers with 2-fold symmetry.
-    The ion channel pore exhibits approximate 4-fold symmetry. The SYTANLAAF motif at the M3 helix forms
-    the activation gate. Ligand binding closes the LBD clamshell in all subunits.
+  objects: A tetrameric membrane protein (AMPA receptor) composed of four modular
+    subunits, each containing an extracellular amino-terminal domain (ATD), ligand-binding
+    domain (LBD), transmembrane domain (TMD), and cytoplasmic C-terminal tail, arranged
+    around a central ion-conducting pore.
+  unknown: The full-length atomic architecture of an intact iGluR, including subunit
+    arrangement (which subunit sits where), the symmetry relationship between extracellular
+    and transmembrane domains, and the structural coupling between ligand binding
+    and channel gating.
+  constraints: The receptor is an obligate tetramer with modular domain composition
+    and flexible inter-domain linkers. Prior EM data indicated overall 2-fold symmetry
+    and a ~4-fold symmetric ion channel, implying a symmetry mismatch. The protein
+    is eukaryotic, membrane-embedded, and highly glycosylated, making crystallization
+    extremely difficult.
+  objective: Determine the atomic-resolution quaternary structure of a full-length
+    iGluR, identify the subunit arrangement, resolve the symmetry mismatch, and infer
+    the gating mechanism linking agonist binding to pore opening.
+  regime: Full-length eukaryotic membrane protein crystallography at moderate resolution
+    (3.6 Å), requiring molecular replacement with domain-level search models and validation
+    by anomalous scattering and biochemical crosslinking.
+  invariants: Tetrameric stoichiometry is conserved. The ATD and LBD each form dimers
+    with 2-fold symmetry. The ion channel pore exhibits approximate 4-fold symmetry.
+    The SYTANLAAF motif at the M3 helix forms the activation gate. Ligand binding
+    closes the LBD clamshell in all subunits.
 failed_attempts:
-- approach: Study of isolated extracellular domains (ATD and LBD) separately by crystallography and solution
-    methods
+- approach: Study of isolated extracellular domains (ATD and LBD) separately by crystallography
+    and solution methods
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Isolated domain studies showed that ATDs and LBDs each assemble as dimers, but fragmentary
-    approaches could not reveal the full-length architecture, subunit arrangement, or the symmetry relationship
-    between extracellular and transmembrane domains.
+  why_it_failed: Isolated domain studies showed that ATDs and LBDs each assemble as
+    dimers, but fragmentary approaches could not reveal the full-length architecture,
+    subunit arrangement, or the symmetry relationship between extracellular and transmembrane
+    domains.
   span: s:007
 - approach: Low-resolution electron microscopy of intact receptors
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: EM showed overall 2-fold symmetry and a ~4-fold symmetric ion channel, but lacked the
-    atomic resolution needed to determine subunit arrangement, domain connectivity, or the precise conformational
-    differences between subunit pairs.
+  why_it_failed: EM showed overall 2-fold symmetry and a ~4-fold symmetric ion channel,
+    but lacked the atomic resolution needed to determine subunit arrangement, domain
+    connectivity, or the precise conformational differences between subunit pairs.
   span: s:007
 - approach: Crystallization of full-length wild-type eukaryotic iGluR constructs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The receptor's modular composition with flexible linkers between ATD, LBD, TMD, and C-terminal
-    domains made it notoriously difficult to obtain ordered crystals without construct engineering, detergent
-    optimization, and ligand-induced conformational locking.
+  why_it_failed: The receptor's modular composition with flexible linkers between
+    ATD, LBD, TMD, and C-terminal domains made it notoriously difficult to obtain
+    ordered crystals without construct engineering, detergent optimization, and ligand-induced
+    conformational locking.
   span: s:009
 operator_interface:
   requires:
-  - A modular multi-domain macromolecular assembly whose individual domains can be independently crystallized
-    or modeled
-  - A competitive or orthosteric ligand to stabilize a homogeneous conformational state for crystallization
-  - At least two independently solved domain structures to serve as molecular-replacement search probes
-  - Ability to introduce anomalous-scattering labels (e.g., SeMet or heavy-atom conjugates) at defined
-    positions
+  - A modular multi-domain macromolecular assembly whose individual domains can be
+    independently crystallized or modeled
+  - A competitive or orthosteric ligand to stabilize a homogeneous conformational
+    state for crystallization
+  - At least two independently solved domain structures to serve as molecular-replacement
+    search probes
+  - Ability to introduce anomalous-scattering labels (e.g., SeMet or heavy-atom conjugates)
+    at defined positions
   produces:
-  - A full-length atomic-resolution architecture revealing subunit stoichiometry, arrangement, and inter-domain
-    symmetry relationships
-  - A validated subunit-arrangement map confirmed by independent biophysical crosslinking at multiple
-    interfaces
-  - A geometric model of symmetry mismatch that predicts conformational asymmetry between subunit pairs
-    and enables gating-mechanism inference
+  - A full-length atomic-resolution architecture revealing subunit stoichiometry,
+    arrangement, and inter-domain symmetry relationships
+  - A validated subunit-arrangement map confirmed by independent biophysical crosslinking
+    at multiple interfaces
+  - A geometric model of symmetry mismatch that predicts conformational asymmetry
+    between subunit pairs and enables gating-mechanism inference
   conflicts_with:
-  - Systems where all subunits are conformationally equivalent (no symmetry mismatch to resolve)
-  - Systems where domain-domain linkers are too flexible to yield interpretable density even after crystallization
-  - Oligomeric assemblies that do not maintain tetrameric or higher-order quaternary structure in detergent
-    micelles
+  - Systems where all subunits are conformationally equivalent (no symmetry mismatch
+    to resolve)
+  - Systems where domain-domain linkers are too flexible to yield interpretable density
+    even after crystallization
+  - Oligomeric assemblies that do not maintain tetrameric or higher-order quaternary
+    structure in detergent micelles
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Solve the structure of a large modular assembly by independently resolving each sub-module,
-    then computationally stitching them together via molecular replacement and validating the composite
-    architecture through independent biophysical probes at multiple interfaces.
+  abstract_form: 'Solve the structure of a large modular assembly by independently
+    resolving each sub-module, then computationally stitching them together via molecular
+    replacement and validating the composite architecture through independent biophysical
+    probes at multiple interfaces.
 
     '
-  before_state: 'A multi-domain oligomeric assembly whose individual domains have been characterized in
-    isolation but whose full-length architecture, subunit arrangement, and inter-domain symmetry relationships
-    are unknown.
+  before_state: 'A multi-domain oligomeric assembly whose individual domains have
+    been characterized in isolation but whose full-length architecture, subunit arrangement,
+    and inter-domain symmetry relationships are unknown.
 
     '
-  obstacle: 'The full assembly is too compositionally heterogeneous and conformationally flexible to crystallize
-    or model directly; fragmentary approaches (isolated domains, low-resolution imaging) cannot reveal
-    how sub-modules are arranged relative to each other or whether global symmetry is preserved across
-    layers.
+  obstacle: 'The full assembly is too compositionally heterogeneous and conformationally
+    flexible to crystallize or model directly; fragmentary approaches (isolated domains,
+    low-resolution imaging) cannot reveal how sub-modules are arranged relative to
+    each other or whether global symmetry is preserved across layers.
 
     '
-  transformation: '(1) Screen conditions computationally and experimentally to stabilize a homogeneous
-    conformational state amenable to crystallization. (2) Use independently solved sub-module structures
-    as search probes in molecular replacement to phase the full assembly. (3) Validate the resulting composite
-    model with anomalous-scattering labels at defined positions and with covalent crosslinking at multiple
-    inter-subunit interfaces. (4) Exploit the validated architecture to predict homolog arrangement by
-    structural superposition.
+  transformation: '(1) Screen conditions computationally and experimentally to stabilize
+    a homogeneous conformational state amenable to crystallization. (2) Use independently
+    solved sub-module structures as search probes in molecular replacement to phase
+    the full assembly. (3) Validate the resulting composite model with anomalous-scattering
+    labels at defined positions and with covalent crosslinking at multiple inter-subunit
+    interfaces. (4) Exploit the validated architecture to predict homolog arrangement
+    by structural superposition.
 
     '
-  invariant_exploited: 'Partial symmetry: the assembly retains enough symmetry (e.g., 2-fold) to constrain
-    the search and phase the structure, while the deliberate mismatch between symmetry orders at different
-    layers (e.g., 2-fold extracellular vs. 4-fold transmembrane) is itself the structural signal that
-    reveals conformational asymmetry and functional coupling between layers.
+  invariant_exploited: 'Partial symmetry: the assembly retains enough symmetry (e.g.,
+    2-fold) to constrain the search and phase the structure, while the deliberate
+    mismatch between symmetry orders at different layers (e.g., 2-fold extracellular
+    vs. 4-fold transmembrane) is itself the structural signal that reveals conformational
+    asymmetry and functional coupling between layers.
 
     '
-  cost_paid: 'Requires crystallization of a stabilized (often antagonist-bound) conformational state,
-    which may not represent the functional (active) state; resolution is limited by crystal order (3.6
-    Å in this case), leaving flexible linker regions and cytoplasmic segments unresolvable; gating mechanism
-    must be inferred by superposition rather than observed directly.
+  cost_paid: 'Requires crystallization of a stabilized (often antagonist-bound) conformational
+    state, which may not represent the functional (active) state; resolution is limited
+    by crystal order (3.6 Å in this case), leaving flexible linker regions and cytoplasmic
+    segments unresolvable; gating mechanism must be inferred by superposition rather
+    than observed directly.
 
     '
   preconditions:
-  - At least two structurally characterized sub-domains available as molecular-replacement probes
+  - At least two structurally characterized sub-domains available as molecular-replacement
+    probes
   - A ligand or condition that locks the assembly into a single dominant conformation
   - Ability to introduce site-specific anomalous-scatterer labels for phase validation
-  - The assembly must maintain quaternary structure in a crystallizable environment (e.g., detergent micelle)
+  - The assembly must maintain quaternary structure in a crystallizable environment
+    (e.g., detergent micelle)
   failure_modes:
-  - If no stabilizing ligand or detergent yields ordered crystals, molecular replacement has no search
-    probes and the full assembly remains unsolved
-  - If inter-domain linkers are too flexible, the stitched model will have gaps at domain junctions, obscuring
-    the coupling mechanism
-  - If the assembly is conformationally heterogeneous (multiple states coexist), crystallization selects
-    one state arbitrarily, potentially misrepresenting the functional mechanism
-  - If the symmetry mismatch is absent (all layers share the same symmetry), the method still works but
-    the key insight about conformational asymmetry between subunit pairs does not arise
+  - If no stabilizing ligand or detergent yields ordered crystals, molecular replacement
+    has no search probes and the full assembly remains unsolved
+  - If inter-domain linkers are too flexible, the stitched model will have gaps at
+    domain junctions, obscuring the coupling mechanism
+  - If the assembly is conformationally heterogeneous (multiple states coexist), crystallization
+    selects one state arbitrarily, potentially misrepresenting the functional mechanism
+  - If the symmetry mismatch is absent (all layers share the same symmetry), the method
+    still works but the key insight about conformational asymmetry between subunit
+    pairs does not arise
 sources:
 - id: PMC-2861655
   title: X-ray structure, symmetry and mechanism of an AMPA-subtype glutamate receptor
@@ -195,6 +218,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

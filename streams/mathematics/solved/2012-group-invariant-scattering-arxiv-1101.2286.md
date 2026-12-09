@@ -12,127 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4e9643598d4b86649e42b4a21161fc794a6ab920169816a5339edaecfa20fc88
-one_sentence_insight: Cascading wavelet convolutions with pointwise modulus operations yields translation-invariant
-  coefficients that stay Lipschitz-stable under smooth deformations, unlike the Fourier modulus.
-the_trick: Replace the Fourier modulus—which is translation-invariant but blows up at high frequencies—with
-  a path-ordered cascade where each stage takes the modulus of a wavelet convolution, demodulating energy
-  to lower frequencies while the modulus operator commutes with diffeomorphism actions. Iterating this
-  convolution-modulus pair along frequency paths recovers high-frequency information in a stable, translation-invariant
+one_sentence_insight: Cascading wavelet convolutions with pointwise modulus operations
+  yields translation-invariant coefficients that stay Lipschitz-stable under smooth
+  deformations, unlike the Fourier modulus.
+the_trick: Replace the Fourier modulus—which is translation-invariant but blows up
+  at high frequencies—with a path-ordered cascade where each stage takes the modulus
+  of a wavelet convolution, demodulating energy to lower frequencies while the modulus
+  operator commutes with diffeomorphism actions. Iterating this convolution-modulus
+  pair along frequency paths recovers high-frequency information in a stable, translation-invariant
   form.
-counterfactual: Without iterating modulus operations, any linear translation-invariant functional of a
-  single wavelet transform is identically zero because wavelets integrate to zero, so one recovers only
-  the Fourier modulus and its high-frequency instabilities. Non-linear demodulations that do not commute
-  with diffeomorphism actions (e.g., phase registration) produce commutator norms that remain bounded
-  away from zero even for arbitrarily small dilations.
+counterfactual: Without iterating modulus operations, any linear translation-invariant
+  functional of a single wavelet transform is identically zero because wavelets integrate
+  to zero, so one recovers only the Fourier modulus and its high-frequency instabilities.
+  Non-linear demodulations that do not commute with diffeomorphism actions (e.g.,
+  phase registration) produce commutator norms that remain bounded away from zero
+  even for arbitrarily small dilations.
 enabling_conditions:
-- Wavelets must satisfy the Littlewood-Paley unitary condition so that the windowed scattering transform
-  preserves the L2 norm.
-- The modulus operator must be applied pointwise (not a non-commuting non-linearity like phase registration)
-  to guarantee commutation with diffeomorphism actions.
-- Convolutions and modulus operations must be cascaded in a path-ordered product so that each modulus
-  stage demodulates to lower frequencies, enabling iterative recovery of high-frequency structure.
+- Wavelets must satisfy the Littlewood-Paley unitary condition so that the windowed
+  scattering transform preserves the L2 norm.
+- The modulus operator must be applied pointwise (not a non-commuting non-linearity
+  like phase registration) to guarantee commutation with diffeomorphism actions.
+- Convolutions and modulus operations must be cascaded in a path-ordered product so
+  that each modulus stage demodulates to lower frequencies, enabling iterative recovery
+  of high-frequency structure.
 problem_structure:
-  objects: Square-integrable functions f in L²(R^d) acted upon by translations and C² diffeomorphisms;
-    dyadic wavelet filters ψ_λ indexed by scale-frequency paths; complex-valued intermediate scattering
-    coefficients.
-  unknown: A map Φ from L²(R^d) to a collection of coefficients indexed by frequency paths, simultaneously
-    translation-invariant and Lipschitz continuous to C² diffeomorphism actions, while retaining discriminative
-    high-frequency information.
-  constraints: Translation invariance (Φ(L_c f) = Φ(f) for all c ∈ R^d); Lipschitz continuity to diffeomorphisms
-    (output change bounded by ‖∇τ‖_∞ and ‖Hτ‖_∞, not by sup|τ|); L² norm preservation via Littlewood-Paley
-    condition.
-  objective: Prove existence of a stable, translation-invariant, deformation-robust representation that
-    preserves L² energy and discriminates signals with identical power spectra.
-  regime: Finite-dimensional Euclidean spaces R^d and compact Lie groups G; all frequency scales from
-    arbitrarily low to arbitrarily high; finite window size 2^J converging to infinite window.
-  invariants: Translation invariance of scattering coefficients; L² norm preservation (energy conservation
-    across paths); Lipschitz bound depending only on displacement gradients, not displacement amplitude.
+  objects: Square-integrable functions f in L²(R^d) acted upon by translations and
+    C² diffeomorphisms; dyadic wavelet filters ψ_λ indexed by scale-frequency paths;
+    complex-valued intermediate scattering coefficients.
+  unknown: A map Φ from L²(R^d) to a collection of coefficients indexed by frequency
+    paths, simultaneously translation-invariant and Lipschitz continuous to C² diffeomorphism
+    actions, while retaining discriminative high-frequency information.
+  constraints: Translation invariance (Φ(L_c f) = Φ(f) for all c ∈ R^d); Lipschitz
+    continuity to diffeomorphisms (output change bounded by ‖∇τ‖_∞ and ‖Hτ‖_∞, not
+    by sup|τ|); L² norm preservation via Littlewood-Paley condition.
+  objective: Prove existence of a stable, translation-invariant, deformation-robust
+    representation that preserves L² energy and discriminates signals with identical
+    power spectra.
+  regime: Finite-dimensional Euclidean spaces R^d and compact Lie groups G; all frequency
+    scales from arbitrarily low to arbitrarily high; finite window size 2^J converging
+    to infinite window.
+  invariants: Translation invariance of scattering coefficients; L² norm preservation
+    (energy conservation across paths); Lipschitz bound depending only on displacement
+    gradients, not displacement amplitude.
 failed_attempts:
 - approach: Fourier modulus |f̂| as a translation-invariant operator
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The Fourier modulus is translation-invariant but not Lipschitz continuous to diffeomorphisms
-    because a small scaling deformation τ(x) = sx translates a central frequency ξ to (1−s)ξ, and since
-    |ξ| can be arbitrarily large, the output changes by an unbounded amount relative to the small deformation.
+  why_it_failed: The Fourier modulus is translation-invariant but not Lipschitz continuous
+    to diffeomorphisms because a small scaling deformation τ(x) = sx translates a
+    central frequency ξ to (1−s)ξ, and since |ξ| can be arbitrarily large, the output
+    changes by an unbounded amount relative to the small deformation.
   span: s:003
 - approach: Single wavelet transform W[λ]f = f ⋆ ψ_λ integrated linearly
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A single wavelet transform is not translation-invariant, and any linear translation-invariant
-    functional of it is necessarily zero because the wavelet integrates to zero, making the approach identically
-    uninformative.
+  why_it_failed: A single wavelet transform is not translation-invariant, and any
+    linear translation-invariant functional of it is necessarily zero because the
+    wavelet integrates to zero, making the approach identically uninformative.
   span: s:028
 - approach: Non-linear demodulation M[λ] via phase registration (equation 14)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: A non-linear demodulation that does not commute with diffeomorphism actions—such as phase
-    registration—produces a commutator norm with a dilation equal to 2 even for arbitrarily small dilations,
-    causing unbounded instabilities.
+  why_it_failed: A non-linear demodulation that does not commute with diffeomorphism
+    actions—such as phase registration—produces a commutator norm with a dilation
+    equal to 2 even for arbitrarily small dilations, causing unbounded instabilities.
   span: s:030
 operator_interface:
   requires:
   - Input signal in L²(R^d) or L²(G) for compact Lie group G
-  - Wavelet family satisfying Littlewood-Paley unitary condition (partition of unity in frequency)
-  - Wavelets regular and localized enough for Lipschitz continuity to diffeomorphism actions
+  - Wavelet family satisfying Littlewood-Paley unitary condition (partition of unity
+    in frequency)
+  - Wavelets regular and localized enough for Lipschitz continuity to diffeomorphism
+    actions
   produces:
   - Translation-invariant multi-scale coefficients indexed by frequency paths
-  - Lipschitz continuity to C² diffeomorphism actions (bound depends on ‖∇τ‖_∞ and ‖Hτ‖_∞, not sup|τ|)
+  - Lipschitz continuity to C² diffeomorphism actions (bound depends on ‖∇τ‖_∞ and
+    ‖Hτ‖_∞, not sup|τ|)
   - L² norm preservation (energy partition across paths)
   - High-order moment discrimination beyond power spectrum
   conflicts_with:
-  - Wavelets not satisfying Littlewood-Paley unitary condition (norm preservation fails)
+  - Wavelets not satisfying Littlewood-Paley unitary condition (norm preservation
+    fails)
   - Signals with frequency content outside wavelet bands (information loss)
   - Strong L² convergence for infinite-length paths (open conjecture)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A path-ordered cascade of alternating convolution with zero-mean band-pass filters and
-    pointwise modulus operations produces a multi-scale, translation-invariant, deformation-stable representation
-    that decomposes a signal''s energy across frequency paths while preserving Lipschitz continuity to
-    diffeomorphism actions.
+  abstract_form: 'A path-ordered cascade of alternating convolution with zero-mean
+    band-pass filters and pointwise modulus operations produces a multi-scale, translation-invariant,
+    deformation-stable representation that decomposes a signal''s energy across frequency
+    paths while preserving Lipschitz continuity to diffeomorphism actions.
 
     '
-  before_state: 'A signal f in L²(R^d) whose translation-invariant representation must remain stable under
-    C² diffeomorphism deformations, but whose Fourier modulus |f̂| exhibits unbounded sensitivity at high
-    frequencies (a small scaling deformation translates frequency ξ to (1-s)ξ, causing unbounded output
-    change).
+  before_state: 'A signal f in L²(R^d) whose translation-invariant representation
+    must remain stable under C² diffeomorphism deformations, but whose Fourier modulus
+    |f̂| exhibits unbounded sensitivity at high frequencies (a small scaling deformation
+    translates frequency ξ to (1-s)ξ, causing unbounded output change).
 
     '
-  obstacle: 'Any linear translation-invariant functional of a single zero-mean band-pass filter output
-    is necessarily zero (∫ψ = 0 forces vanishing), and any non-linear demodulation that does not commute
-    with diffeomorphism actions introduces commutator norms of order 2 even for arbitrarily small dilations,
-    destroying Lipschitz stability.
+  obstacle: 'Any linear translation-invariant functional of a single zero-mean band-pass
+    filter output is necessarily zero (∫ψ = 0 forces vanishing), and any non-linear
+    demodulation that does not commute with diffeomorphism actions introduces commutator
+    norms of order 2 even for arbitrarily small dilations, destroying Lipschitz stability.
 
     '
-  transformation: 'Iterated path-ordered product U[p]f = |⋯||f ⋆ ψ_{λ₁}| ⋆ ψ_{λ₂}| ⋯| ⋆ ψ_{λₘ}|, where
-    each modulus step demodulates to lower frequencies (creating interferences between components within
-    the filter band), each subsequent convolution captures those lower-frequency interferences, and a
-    final low-pass averaging over window 2^J yields translation-invariant coefficients indexed by frequency
-    path p = (λ₁, …, λₘ).
+  transformation: 'Iterated path-ordered product U[p]f = |⋯||f ⋆ ψ_{λ₁}| ⋆ ψ_{λ₂}|
+    ⋯| ⋆ ψ_{λₘ}|, where each modulus step demodulates to lower frequencies (creating
+    interferences between components within the filter band), each subsequent convolution
+    captures those lower-frequency interferences, and a final low-pass averaging over
+    window 2^J yields translation-invariant coefficients indexed by frequency path
+    p = (λ₁, …, λₘ).
 
     '
-  invariant_exploited: 'Translation invariance of the pointwise modulus (|h(x-c)| = |h(x)|), combined
-    with the nonexpansiveness of modulus and the Lipschitz continuity of convolution with regular localized
-    filters, ensures each stage commutes with diffeomorphism actions up to controlled deformation of the
-    filter band, preserving stability through the cascade.
+  invariant_exploited: 'Translation invariance of the pointwise modulus (|h(x-c)|
+    = |h(x)|), combined with the nonexpansiveness of modulus and the Lipschitz continuity
+    of convolution with regular localized filters, ensures each stage commutes with
+    diffeomorphism actions up to controlled deformation of the filter band, preserving
+    stability through the cascade.
 
     '
-  cost_paid: 'Exponential growth in number of paths with cascade depth m (|Λ_∞|^m paths at order m), requiring
-    truncation at finite depth J; loss of phase information at each modulus step; open conjecture on strong
-    L² convergence for infinite-length paths; computation scales as O(m · N · |Λ|) for N-point signals.
+  cost_paid: 'Exponential growth in number of paths with cascade depth m (|Λ_∞|^m
+    paths at order m), requiring truncation at finite depth J; loss of phase information
+    at each modulus step; open conjecture on strong L² convergence for infinite-length
+    paths; computation scales as O(m · N · |Λ|) for N-point signals.
 
     '
   preconditions:
-  - Wavelet family {ψ_λ} forms a partition of unity in frequency (Littlewood-Paley condition)
-  - Wavelets are regular and localized (compact support or rapid decay) to ensure Lipschitz continuity
-    to diffeomorphisms
+  - Wavelet family {ψ_λ} forms a partition of unity in frequency (Littlewood-Paley
+    condition)
+  - Wavelets are regular and localized (compact support or rapid decay) to ensure
+    Lipschitz continuity to diffeomorphisms
   - Signal frequency content lies within the union of wavelet bands
   - Cascade depth m is finite (or window size 2^J is finite for windowed scattering)
   failure_modes:
   - Wavelets not satisfying Littlewood-Paley unitary condition break L² norm preservation
   - Signal energy outside wavelet frequency bands is lost (no information recovery)
-  - Strong L² convergence for infinite-length paths remains an open conjecture (only pointwise convergence
-    established)
-  - Exponential path proliferation with depth makes deep cascades computationally expensive without truncation
+  - Strong L² convergence for infinite-length paths remains an open conjecture (only
+    pointwise convergence established)
+  - Exponential path proliferation with depth makes deep cascades computationally
+    expensive without truncation
 sources:
 - id: ARXIV-1101.2286
   title: Group Invariant Scattering
@@ -176,6 +193,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

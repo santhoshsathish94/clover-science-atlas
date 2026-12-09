@@ -12,134 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 15806691ec24cd792638c7bee7ba62f99eadcfb9999a46050652a0d423dddd11
-one_sentence_insight: A diffusing guiding field creates a moving spinodal front whose position-dependent
-  velocity dictates local pattern wavelength, enabling programmable Liesegang banding.
-the_trick: Couple a non-autonomous Cahn-Hilliard equation to a second diffusion equation for a guiding
-  field ε(x,t), so the spinodal boundary sweeps through space as a front whose velocity v_f(x_f) is analytically
-  solvable. Pulled-front theory then maps each local front velocity to a local wavelength via λ_n ≈ 9.642
-  / [v_f(x_n)]^{1/3}, turning band spacing into a direct readout of the guiding-field profile.
-counterfactual: Without a spatially varying, time-evolving guiding field—i.e., with uniform ε—the spinodal
-  condition is met everywhere simultaneously, producing a single global decomposition with one fixed wavelength
-  and no spatial banding control. Inverse or equidistant Liesegang patterns become impossible to generate.
+one_sentence_insight: A diffusing guiding field creates a moving spinodal front whose
+  position-dependent velocity dictates local pattern wavelength, enabling programmable
+  Liesegang banding.
+the_trick: Couple a non-autonomous Cahn-Hilliard equation to a second diffusion equation
+  for a guiding field ε(x,t), so the spinodal boundary sweeps through space as a front
+  whose velocity v_f(x_f) is analytically solvable. Pulled-front theory then maps
+  each local front velocity to a local wavelength via λ_n ≈ 9.642 / [v_f(x_n)]^{1/3},
+  turning band spacing into a direct readout of the guiding-field profile.
+counterfactual: Without a spatially varying, time-evolving guiding field—i.e., with
+  uniform ε—the spinodal condition is met everywhere simultaneously, producing a single
+  global decomposition with one fixed wavelength and no spatial banding control. Inverse
+  or equidistant Liesegang patterns become impossible to generate.
 enabling_conditions:
-- The guiding field ε(x,t) must diffuse much faster than C-particle diffusion so the front remains quasi-stationary
-  relative to concentration relaxation.
-- The front velocity must be slow enough that pulled-front theory (linearized instability behind the front)
-  applies locally at each band position.
-- Boundary conditions must create a monotonic guiding-field gradient (e.g., fixed ε=+1 at one end, zero-flux
-  at the other) to produce a single well-defined moving front.
+- The guiding field ε(x,t) must diffuse much faster than C-particle diffusion so the
+  front remains quasi-stationary relative to concentration relaxation.
+- The front velocity must be slow enough that pulled-front theory (linearized instability
+  behind the front) applies locally at each band position.
+- Boundary conditions must create a monotonic guiding-field gradient (e.g., fixed
+  ε=+1 at one end, zero-flux at the other) to produce a single well-defined moving
+  front.
 problem_structure:
-  objects: A 1D concentration field c(x,t) of phase-separating particles, a scalar guiding field ε(x,t)
-    obeying its own diffusion equation, and the derived instability front position x_f(t) where ε crosses
-    the spinodal threshold 3c₀².
-  unknown: The spatial positions x_n of precipitation bands (equivalently, the local wavelength λ_n between
-    consecutive bands) as a function of the guiding-field profile and its diffusion parameters.
-  constraints: The guiding field evolves by linear diffusion with diffusivity D; the concentration obeys
-    the Cahn-Hilliard equation with a time- and space-dependent double-well parameter ε(x,t); boundary
-    conditions fix ε at one end and impose zero-flux at the other; the mean concentration c₀ is spatially
-    uniform.
-  objective: Predict the band spacing λ_n analytically from the front velocity profile v_f(x_f) obtained
-    by solving the guiding-field diffusion equation, and demonstrate that prescribed guiding-field profiles
-    yield prescribed banding patterns.
-  regime: One-dimensional, long-time asymptotic regime where the front has moved well beyond the initial
-    transient but has not yet reached the far boundary; rescaled variables (L, D, L²/D) collapse data
-    across parameter sets.
-  invariants: The rescaled front-velocity curve (L/D)v_f = (π/2) cot[(π/2)(1 − x_f/L)] is universal—independent
-    of c₀ and of individual D, L values—depending only on the rescaled front position x_f/L.
+  objects: A 1D concentration field c(x,t) of phase-separating particles, a scalar
+    guiding field ε(x,t) obeying its own diffusion equation, and the derived instability
+    front position x_f(t) where ε crosses the spinodal threshold 3c₀².
+  unknown: The spatial positions x_n of precipitation bands (equivalently, the local
+    wavelength λ_n between consecutive bands) as a function of the guiding-field profile
+    and its diffusion parameters.
+  constraints: The guiding field evolves by linear diffusion with diffusivity D; the
+    concentration obeys the Cahn-Hilliard equation with a time- and space-dependent
+    double-well parameter ε(x,t); boundary conditions fix ε at one end and impose
+    zero-flux at the other; the mean concentration c₀ is spatially uniform.
+  objective: Predict the band spacing λ_n analytically from the front velocity profile
+    v_f(x_f) obtained by solving the guiding-field diffusion equation, and demonstrate
+    that prescribed guiding-field profiles yield prescribed banding patterns.
+  regime: One-dimensional, long-time asymptotic regime where the front has moved well
+    beyond the initial transient but has not yet reached the far boundary; rescaled
+    variables (L, D, L²/D) collapse data across parameter sets.
+  invariants: The rescaled front-velocity curve (L/D)v_f = (π/2) cot[(π/2)(1 − x_f/L)]
+    is universal—independent of c₀ and of individual D, L values—depending only on
+    the rescaled front position x_f/L.
 failed_attempts:
 - approach: Uniform (homogeneous) quenching of the Cahn-Hilliard parameter ε
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: When ε changes uniformly everywhere at once, the spinodal condition |c₀| ≤ √(ε/3) is
-    satisfied simultaneously at all spatial points, triggering a single global instability with one fixed
-    wavelength rather than a moving front with position-dependent band spacing.
+  why_it_failed: When ε changes uniformly everywhere at once, the spinodal condition
+    |c₀| ≤ √(ε/3) is satisfied simultaneously at all spatial points, triggering a
+    single global instability with one fixed wavelength rather than a moving front
+    with position-dependent band spacing.
   span: s:010
-- approach: Static control via reagent concentration, gel type, container shape, or applied electric fields
+- approach: Static control via reagent concentration, gel type, container shape, or
+    applied electric fields
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods offered only limited, static tuning of band characteristics and could not
-    dynamically dictate band spacing, number of bands, or band widths in a predictable, programmable way.
+  why_it_failed: These methods offered only limited, static tuning of band characteristics
+    and could not dynamically dictate band spacing, number of bands, or band widths
+    in a predictable, programmable way.
   span: s:006
-- approach: Spinodal decomposition framework applied to explain experimentally observed inverse or equidistant
-    Liesegang banding
+- approach: Spinodal decomposition framework applied to explain experimentally observed
+    inverse or equidistant Liesegang banding
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The existing spinodal framework successfully explained regular banding and effects of
-    electrolyte concentration or electric fields, but lacked any mechanism to produce spatially varying
-    front velocities, making inverse or equidistant banding theoretically inaccessible.
+  why_it_failed: The existing spinodal framework successfully explained regular banding
+    and effects of electrolyte concentration or electric fields, but lacked any mechanism
+    to produce spatially varying front velocities, making inverse or equidistant banding
+    theoretically inaccessible.
   span: s:007
 operator_interface:
   requires:
-  - A spatially extended system with a scalar order parameter obeying a conserved-gradient (Cahn-Hilliard-type)
-    dynamics
-  - A secondary diffusing field whose spinodal boundary can be swept through the domain by boundary or
-    initial conditions
-  - Separation of timescales between guiding-field diffusion and order-parameter relaxation (quasi-stationarity)
-  - Front velocity must be slow enough that pulled-front (linearized) wavelength selection applies locally
+  - A spatially extended system with a scalar order parameter obeying a conserved-gradient
+    (Cahn-Hilliard-type) dynamics
+  - A secondary diffusing field whose spinodal boundary can be swept through the domain
+    by boundary or initial conditions
+  - Separation of timescales between guiding-field diffusion and order-parameter relaxation
+    (quasi-stationarity)
+  - Front velocity must be slow enough that pulled-front (linearized) wavelength selection
+    applies locally
   produces:
-  - A spatially varying pattern wavelength profile λ_n(x) determined analytically by the local front velocity
-  - Predictable band spacing (regular, equidistant, or inverse) controlled entirely by the guiding-field
-    boundary profile
-  - Universality under rescaling by system length L, diffusivity D, and timescale L²/D
+  - A spatially varying pattern wavelength profile λ_n(x) determined analytically
+    by the local front velocity
+  - Predictable band spacing (regular, equidistant, or inverse) controlled entirely
+    by the guiding-field boundary profile
+  - Universality under rescaling by system length L, diffusivity D, and timescale
+    L²/D
   conflicts_with:
-  - Guiding-field diffusion rate comparable to or slower than order-parameter diffusion (breaks quasi-stationarity)
-  - Very high front acceleration regimes (initial plug) where pulled-front theory is invalid
-  - Boundary-proximity regimes where front deceleration violates the asymptotic velocity formula
+  - Guiding-field diffusion rate comparable to or slower than order-parameter diffusion
+    (breaks quasi-stationarity)
+  - Very high front acceleration regimes (initial plug) where pulled-front theory
+    is invalid
+  - Boundary-proximity regimes where front deceleration violates the asymptotic velocity
+    formula
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'Couple a slow-diffusing control field to a fast phase-separating order parameter so
-    that the spatial gradient of the control field creates a moving instability front whose local velocity
-    dictates a position-dependent pattern wavelength, converting a uniform quench into a spatially programmable
-    banding sequence.
+  abstract_form: 'Couple a slow-diffusing control field to a fast phase-separating
+    order parameter so that the spatial gradient of the control field creates a moving
+    instability front whose local velocity dictates a position-dependent pattern wavelength,
+    converting a uniform quench into a spatially programmable banding sequence.
 
     '
-  before_state: 'A spatially extended conserved order parameter in a homogeneous stable phase, with a
-    uniform (spatially constant) control parameter that, when quenched, triggers a single global instability
-    at one fixed wavelength with no spatial banding control.
+  before_state: 'A spatially extended conserved order parameter in a homogeneous stable
+    phase, with a uniform (spatially constant) control parameter that, when quenched,
+    triggers a single global instability at one fixed wavelength with no spatial banding
+    control.
 
     '
-  obstacle: 'A spatially uniform control parameter quenches simultaneously everywhere, producing a single
-    global spinodal decomposition with one fixed wavelength; there is no mechanism to create a moving
-    front with position-dependent velocity, hence no way to control local pattern spacing or produce non-uniform
-    banding.
+  obstacle: 'A spatially uniform control parameter quenches simultaneously everywhere,
+    producing a single global spinodal decomposition with one fixed wavelength; there
+    is no mechanism to create a moving front with position-dependent velocity, hence
+    no way to control local pattern spacing or produce non-uniform banding.
 
     '
-  transformation: 'Introduce a second field that obeys its own diffusion equation and couples to the order
-    parameter''s stability condition (spinodal boundary). The diffusing field creates a moving front defined
-    by the locus where the spinodal condition is met. The front velocity, determined analytically from
-    the diffusion equation, sets the local wavelength via a universal pulled-front scaling law λ ∝ v_f^{-1/3}.
-    By prescribing the boundary profile of the diffusing field, one controls the front velocity profile
-    and hence the band spacing profile.
+  transformation: 'Introduce a second field that obeys its own diffusion equation
+    and couples to the order parameter''s stability condition (spinodal boundary).
+    The diffusing field creates a moving front defined by the locus where the spinodal
+    condition is met. The front velocity, determined analytically from the diffusion
+    equation, sets the local wavelength via a universal pulled-front scaling law λ
+    ∝ v_f^{-1/3}. By prescribing the boundary profile of the diffusing field, one
+    controls the front velocity profile and hence the band spacing profile.
 
     '
-  invariant_exploited: 'The pulled-front universality class: for any front propagating into a linearly
-    unstable state, the selected wavelength is a universal function of front velocity (λ ∝ v_f^{-1/3}),
-    independent of microscopic details. This allows the complex coupled nonlinear PDE system to be reduced
-    to an analytic velocity-to-wavelength map.
+  invariant_exploited: 'The pulled-front universality class: for any front propagating
+    into a linearly unstable state, the selected wavelength is a universal function
+    of front velocity (λ ∝ v_f^{-1/3}), independent of microscopic details. This allows
+    the complex coupled nonlinear PDE system to be reduced to an analytic velocity-to-wavelength
+    map.
 
     '
-  cost_paid: 'Requires solving a coupled nonlinear PDE system (Cahn-Hilliard + diffusion) numerically
-    for verification; the analytic front trajectory involves an infinite transcendental series; quasi-stationarity
-    assumption breaks at initial and final plugs where front acceleration/deceleration is large; agreement
-    is approximate (not exact) and degrades for slow front velocities.
+  cost_paid: 'Requires solving a coupled nonlinear PDE system (Cahn-Hilliard + diffusion)
+    numerically for verification; the analytic front trajectory involves an infinite
+    transcendental series; quasi-stationarity assumption breaks at initial and final
+    plugs where front acceleration/deceleration is large; agreement is approximate
+    (not exact) and degrades for slow front velocities.
 
     '
   preconditions:
-  - The order parameter must obey conserved-gradient dynamics (Cahn-Hilliard type) with a tunable stability
-    parameter
-  - The guiding field must diffuse on a timescale separable from (faster than) the order-parameter relaxation
-  - The spinodal boundary must be a monotonic function of the guiding field so that a single-valued front
-    position exists
-  - The system must be large enough relative to the selected wavelength for the continuum pulled-front
-    theory to apply
+  - The order parameter must obey conserved-gradient dynamics (Cahn-Hilliard type)
+    with a tunable stability parameter
+  - The guiding field must diffuse on a timescale separable from (faster than) the
+    order-parameter relaxation
+  - The spinodal boundary must be a monotonic function of the guiding field so that
+    a single-valued front position exists
+  - The system must be large enough relative to the selected wavelength for the continuum
+    pulled-front theory to apply
   failure_modes:
-  - Initial plug — a wide region of constant concentration at pattern onset where the front is highly
-    accelerating and quasi-stationarity fails
-  - Final plug — boundary-proximity region where front deceleration violates the asymptotic velocity formula
-  - Guiding-field diffusion too slow relative to order-parameter diffusion — quasi-stationarity breaks
-    down everywhere
-  - Very small system sizes where continuum pulled-front theory does not apply at the scale of individual
-    bands
+  - Initial plug — a wide region of constant concentration at pattern onset where
+    the front is highly accelerating and quasi-stationarity fails
+  - Final plug — boundary-proximity region where front deceleration violates the asymptotic
+    velocity formula
+  - Guiding-field diffusion too slow relative to order-parameter diffusion — quasi-stationarity
+    breaks down everywhere
+  - Very small system sizes where continuum pulled-front theory does not apply at
+    the scale of individual bands
 sources:
 - id: ARXIV-0706.0687
   title: 'Guiding-fields for phase-separation: Controlling Liesegang patterns'
@@ -186,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5114852
 kind: solved_problem
-title: 'Native functionality in triple catalytic cross-coupling: sp 3 C–H bonds as latent nucleophiles'
+title: 'Native functionality in triple catalytic cross-coupling: sp 3 C–H bonds as
+  latent nucleophiles'
 year: 2016
 streams:
 - chemistry
@@ -12,149 +13,170 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a5428d0f6c578c53e44a1849d6295c57d6b9ac9133f294d3bb212ade44afef1e
-one_sentence_insight: Combining photoredox-generated electrophilic amine radical cations with nickel catalysis
-  lets unactivated sp³ C–H bonds act directly as nucleophiles in cross-coupling.
-the_trick: The HAT catalyst 3-acetoxyquinuclidine is electronically tuned by an electron-withdrawing acetoxy
-  group so that its derived radical cation is sufficiently electrophilic to selectively abstract only
-  the most hydridic, electron-rich C–H bonds via polarity-matching. This kinetic selectivity, combined
-  with intersection of the resulting carbon radical into a nickel catalytic cycle, achieves regioselectivity
-  rivaling enzymatic systems without directing groups or pre-functionalized organometallic reagents.
-counterfactual: Without the electron-withdrawing acetoxy group, plain quinuclidine gave diminished reactivity,
-  demonstrating that electronic tuning of the HAT catalyst is essential for both selectivity and efficiency.
-  The radical cation would lack sufficient electrophilicity to kinetically discriminate among diverse
-  C–H bonds, collapsing regioselectivity.
+one_sentence_insight: Combining photoredox-generated electrophilic amine radical cations
+  with nickel catalysis lets unactivated sp³ C–H bonds act directly as nucleophiles
+  in cross-coupling.
+the_trick: The HAT catalyst 3-acetoxyquinuclidine is electronically tuned by an electron-withdrawing
+  acetoxy group so that its derived radical cation is sufficiently electrophilic to
+  selectively abstract only the most hydridic, electron-rich C–H bonds via polarity-matching.
+  This kinetic selectivity, combined with intersection of the resulting carbon radical
+  into a nickel catalytic cycle, achieves regioselectivity rivaling enzymatic systems
+  without directing groups or pre-functionalized organometallic reagents.
+counterfactual: Without the electron-withdrawing acetoxy group, plain quinuclidine
+  gave diminished reactivity, demonstrating that electronic tuning of the HAT catalyst
+  is essential for both selectivity and efficiency. The radical cation would lack
+  sufficient electrophilicity to kinetically discriminate among diverse C–H bonds,
+  collapsing regioselectivity.
 enabling_conditions:
-- Photoredox catalyst with long-lived excited state (τ = 2.3 µs) and sufficient oxidizing power (+1.21
-  V vs SCE)
+- Photoredox catalyst with long-lived excited state (τ = 2.3 µs) and sufficient oxidizing
+  power (+1.21 V vs SCE)
 - Electron-withdrawing acetoxy substituent on quinuclidine to tune HAT catalyst electrophilicity
-- Polarity-matching between electrophilic radical cation and hydridic C–H bonds for kinetic selectivity
+- Polarity-matching between electrophilic radical cation and hydridic C–H bonds for
+  kinetic selectivity
 - Nickel catalytic cycle compatible with radical intersection for C–C bond formation
 - Substrate C–H bonds must be sufficiently electron-rich (α-amino, α-oxy, or benzylic)
 problem_structure:
-  objects: Organic molecules containing multiple sp³ C–H bonds of varying electron density (methyl, methylene,
-    methine adjacent to N, O, or aryl groups), aryl halide electrophiles, and a network of three interlocking
-    catalytic cycles (photoredox, HAT, nickel).
-  unknown: A selective mapping from a specific C–H bond site to a new C–C bond, achieving both site-selectivity
-    (which C–H is activated) and chemoselectivity (which halide undergoes coupling) across diverse substrates.
-  constraints: No directing groups or pre-installed organometallic functionality allowed. Selectivity
-    must arise from intrinsic electronic properties of C–H bonds (polarity-matching). The HAT step must
-    be kinetically selective among similar bonds. The radical intermediate must intersect productively
-    with the nickel cycle before side reactions.
-  objective: Maximize regioselective C–H arylation yield across diverse substrates while maintaining chemoselectivity
-    (C–Br over C–Cl) and avoiding directing-group pre-activation steps.
-  regime: Ambient-temperature solution-phase photoredox conditions with visible-light excitation; operates
-    on small organic molecules with multiple competing C–H sites in the kinetic (not thermodynamic) selectivity
-    regime.
-  invariants: 'The polarity-matching principle governs selectivity: electron-rich (hydridic) C–H bonds
-    adjacent to N or O are preferentially abstracted by the electrophilic radical cation, while electron-deficient
-    and neutral C–H bonds remain unreactive. The N-protecting group modulates C–H electron density and
-    thus reactivity.'
+  objects: Organic molecules containing multiple sp³ C–H bonds of varying electron
+    density (methyl, methylene, methine adjacent to N, O, or aryl groups), aryl halide
+    electrophiles, and a network of three interlocking catalytic cycles (photoredox,
+    HAT, nickel).
+  unknown: A selective mapping from a specific C–H bond site to a new C–C bond, achieving
+    both site-selectivity (which C–H is activated) and chemoselectivity (which halide
+    undergoes coupling) across diverse substrates.
+  constraints: No directing groups or pre-installed organometallic functionality allowed.
+    Selectivity must arise from intrinsic electronic properties of C–H bonds (polarity-matching).
+    The HAT step must be kinetically selective among similar bonds. The radical intermediate
+    must intersect productively with the nickel cycle before side reactions.
+  objective: Maximize regioselective C–H arylation yield across diverse substrates
+    while maintaining chemoselectivity (C–Br over C–Cl) and avoiding directing-group
+    pre-activation steps.
+  regime: Ambient-temperature solution-phase photoredox conditions with visible-light
+    excitation; operates on small organic molecules with multiple competing C–H sites
+    in the kinetic (not thermodynamic) selectivity regime.
+  invariants: 'The polarity-matching principle governs selectivity: electron-rich
+    (hydridic) C–H bonds adjacent to N or O are preferentially abstracted by the electrophilic
+    radical cation, while electron-deficient and neutral C–H bonds remain unreactive.
+    The N-protecting group modulates C–H electron density and thus reactivity.'
 failed_attempts:
 - approach: Directing-group-mediated sp³ C–H functionalization
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Directing groups require installation and removal steps that negate the efficiency gain
-    of direct C–H activation, adding synthetic overhead and waste rather than eliminating pre-functionalization.
+  why_it_failed: Directing groups require installation and removal steps that negate
+    the efficiency gain of direct C–H activation, adding synthetic overhead and waste
+    rather than eliminating pre-functionalization.
   span: s:004
 - approach: Inductive deactivation for C–H selectivity control
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Inductive deactivation offers only coarse control over C–H selectivity, insufficient
-    to discriminate among diverse combinations of methyl, methylene, and methine groups found in complex
-    organic molecules.
+  why_it_failed: Inductive deactivation offers only coarse control over C–H selectivity,
+    insufficient to discriminate among diverse combinations of methyl, methylene,
+    and methine groups found in complex organic molecules.
   span: s:004
 - approach: Small-molecule HAT catalysis without transition metal intersection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Although HAT had been used for Minisci reactions, conjugate additions, and radical–radical
-    couplings, small-molecule HAT catalysts had not achieved enzymatic-level selectivity, and no general
-    strategy for HAT–transition metal cross-coupling had been realized.
+  why_it_failed: Although HAT had been used for Minisci reactions, conjugate additions,
+    and radical–radical couplings, small-molecule HAT catalysts had not achieved enzymatic-level
+    selectivity, and no general strategy for HAT–transition metal cross-coupling had
+    been realized.
   span: s:005
 operator_interface:
   requires:
-  - A substrate bearing at least one electron-rich (hydridic) C–H bond distinguishable in electron density
-    from competing sites
-  - A photocatalyst whose excited-state oxidation potential exceeds the ionization potential of the HAT
-    catalyst
-  - A transition-metal catalyst (e.g., Ni) capable of intersecting with a freely diffusing carbon radical
-    and an aryl electrophile
-  - A HAT catalyst whose radical cation is electrophilic enough to enforce polarity-matched kinetic selectivity
+  - A substrate bearing at least one electron-rich (hydridic) C–H bond distinguishable
+    in electron density from competing sites
+  - A photocatalyst whose excited-state oxidation potential exceeds the ionization
+    potential of the HAT catalyst
+  - A transition-metal catalyst (e.g., Ni) capable of intersecting with a freely diffusing
+    carbon radical and an aryl electrophile
+  - A HAT catalyst whose radical cation is electrophilic enough to enforce polarity-matched
+    kinetic selectivity
   produces:
-  - A site-selective carbon radical generated at the most hydridic C–H bond, ready for cross-coupling
-  - A C–C bond formed between a formerly unactivated sp³ C–H site and an aryl/vinyl electrophile, with
-    regioselectivity governed by C–H bond polarity
+  - A site-selective carbon radical generated at the most hydridic C–H bond, ready
+    for cross-coupling
+  - A C–C bond formed between a formerly unactivated sp³ C–H site and an aryl/vinyl
+    electrophile, with regioselectivity governed by C–H bond polarity
   conflicts_with:
-  - Substrates lacking sufficiently electron-rich C–H bonds (all C–H sites are electron-neutral or electron-deficient)
-  - Electrophiles whose oxidative-addition potential is incompatible with the nickel cycle under photoredox
-    conditions
-  - Cases where the HAT catalyst radical cation is insufficiently electrophilic to discriminate among
-    C–H sites (selectivity collapse)
+  - Substrates lacking sufficiently electron-rich C–H bonds (all C–H sites are electron-neutral
+    or electron-deficient)
+  - Electrophiles whose oxidative-addition potential is incompatible with the nickel
+    cycle under photoredox conditions
+  - Cases where the HAT catalyst radical cation is insufficiently electrophilic to
+    discriminate among C–H sites (selectivity collapse)
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A three-cycle tandem catalytic system is designed so that an externally tuned electrophilic
-    abstractor kinetically selects the most electron-rich site among a set of chemically similar targets
-    via polarity-matching, then hands off a reactive intermediate to a second catalytic cycle for productive
-    bond formation—achieving site-selectivity through deliberate electronic complementarity between catalyst
+  abstract_form: 'A three-cycle tandem catalytic system is designed so that an externally
+    tuned electrophilic abstractor kinetically selects the most electron-rich site
+    among a set of chemically similar targets via polarity-matching, then hands off
+    a reactive intermediate to a second catalytic cycle for productive bond formation—achieving
+    site-selectivity through deliberate electronic complementarity between catalyst
     and substrate rather than through steric or geometric encoding.
 
     '
-  before_state: 'A substrate containing multiple chemically similar but electronically differentiated
-    reactive sites (varying in electron density / hydricity), with no pre-installed functional handle
-    distinguishing them, and a coupling partner requiring a transition-metal catalyst for activation.
+  before_state: 'A substrate containing multiple chemically similar but electronically
+    differentiated reactive sites (varying in electron density / hydricity), with
+    no pre-installed functional handle distinguishing them, and a coupling partner
+    requiring a transition-metal catalyst for activation.
 
     '
-  obstacle: 'Among many similar reactive sites, no intrinsic mechanism exists to kinetically discriminate
-    one site over the others; prior approaches required either temporary steric/directing auxiliaries
-    (adding install/remove overhead) or offered only coarse inductive selectivity, and no small-molecule
-    system had achieved enzymatic-level site-selectivity for this class of transformation.
+  obstacle: 'Among many similar reactive sites, no intrinsic mechanism exists to kinetically
+    discriminate one site over the others; prior approaches required either temporary
+    steric/directing auxiliaries (adding install/remove overhead) or offered only
+    coarse inductive selectivity, and no small-molecule system had achieved enzymatic-level
+    site-selectivity for this class of transformation.
 
     '
-  transformation: '(1) An external energy input (photoexcitation) generates a highly electrophilic abstractor
-    whose electron demand is tuned by a deliberate electronic substituent effect on the abstractor scaffold.
-    (2) This abstractor engages all candidate sites in rapid reversible HAT, but the activation barrier
-    for each site scales inversely with the site''s electron density (polarity-matching: electrophilic
-    abstractor + hydridic C–H = low barrier). (3) The resulting site-selective radical intermediate is
-    intercepted by a second, independent catalytic cycle operating on a separate substrate, converting
-    the selective abstraction into a stable new bond.
+  transformation: '(1) An external energy input (photoexcitation) generates a highly
+    electrophilic abstractor whose electron demand is tuned by a deliberate electronic
+    substituent effect on the abstractor scaffold. (2) This abstractor engages all
+    candidate sites in rapid reversible HAT, but the activation barrier for each site
+    scales inversely with the site''s electron density (polarity-matching: electrophilic
+    abstractor + hydridic C–H = low barrier). (3) The resulting site-selective radical
+    intermediate is intercepted by a second, independent catalytic cycle operating
+    on a separate substrate, converting the selective abstraction into a stable new
+    bond.
 
     '
-  invariant_exploited: 'Polarity-matching in hydrogen-atom transfer: the activation barrier for abstraction
-    correlates with the electron density (hydricity) of the C–H bond, so an electrophilic abstractor systematically
-    favors electron-rich sites. The electronic tuning of the abstractor''s redox potential shifts the
-    entire selectivity landscape, making the selectivity a designed property of the catalyst–substrate
+  invariant_exploited: 'Polarity-matching in hydrogen-atom transfer: the activation
+    barrier for abstraction correlates with the electron density (hydricity) of the
+    C–H bond, so an electrophilic abstractor systematically favors electron-rich sites.
+    The electronic tuning of the abstractor''s redox potential shifts the entire selectivity
+    landscape, making the selectivity a designed property of the catalyst–substrate
     electronic complementarity rather than an emergent accident.
 
     '
-  cost_paid: 'Requires three distinct catalytic species operating in tandem (photocatalyst, HAT catalyst,
-    transition-metal catalyst), each with its own optimization surface. The photocatalyst must have a
-    sufficiently long-lived excited state and oxidizing potential. The HAT catalyst''s radical cation
-    must be electrophilic enough to enforce selectivity but not so reactive as to abstract indiscriminately.
-    Substrate scope is limited to sites with sufficient electron density; electron-neutral or electron-deficient
-    sites are inert.
+  cost_paid: 'Requires three distinct catalytic species operating in tandem (photocatalyst,
+    HAT catalyst, transition-metal catalyst), each with its own optimization surface.
+    The photocatalyst must have a sufficiently long-lived excited state and oxidizing
+    potential. The HAT catalyst''s radical cation must be electrophilic enough to
+    enforce selectivity but not so reactive as to abstract indiscriminately. Substrate
+    scope is limited to sites with sufficient electron density; electron-neutral or
+    electron-deficient sites are inert.
 
     '
   preconditions:
-  - At least one C–H (or analogous X–H) bond in the substrate must be measurably more electron-rich (hydridic)
-    than competing sites
-  - The HAT catalyst's oxidation potential must be accessible by the photocatalyst's excited-state oxidizing
-    power
-  - A second catalytic cycle must be available that can intercept freely diffusing carbon radicals and
-    couple them with an electrophilic partner
-  - The electronic difference between competing sites must be large enough that the tuned abstractor can
-    kinetically discriminate (ΔΔG‡ > ~1.5 kcal/mol for >3:1 selectivity)
+  - At least one C–H (or analogous X–H) bond in the substrate must be measurably more
+    electron-rich (hydridic) than competing sites
+  - The HAT catalyst's oxidation potential must be accessible by the photocatalyst's
+    excited-state oxidizing power
+  - A second catalytic cycle must be available that can intercept freely diffusing
+    carbon radicals and couple them with an electrophilic partner
+  - The electronic difference between competing sites must be large enough that the
+    tuned abstractor can kinetically discriminate (ΔΔG‡ > ~1.5 kcal/mol for >3:1 selectivity)
   failure_modes:
-  - All candidate sites have similar electron density (no polarity differentiation), causing selectivity
-    collapse to statistical mixtures
-  - The HAT catalyst radical cation is too reactive (over-oxidized), abstracting from all sites indiscriminately
-  - The HAT catalyst radical cation is insufficiently electrophilic (under-tuned), failing to abstract
-    at any site within the reaction timescale
-  - The substrate's electron-rich site is incompatible with the second catalytic cycle (e.g., radical
-    quenched by coordinating heteroatoms)
-  - The photocatalyst's excited state is quenched by a competing pathway before SET to the HAT catalyst
-    can occur
+  - All candidate sites have similar electron density (no polarity differentiation),
+    causing selectivity collapse to statistical mixtures
+  - The HAT catalyst radical cation is too reactive (over-oxidized), abstracting from
+    all sites indiscriminately
+  - The HAT catalyst radical cation is insufficiently electrophilic (under-tuned),
+    failing to abstract at any site within the reaction timescale
+  - The substrate's electron-rich site is incompatible with the second catalytic cycle
+    (e.g., radical quenched by coordinating heteroatoms)
+  - The photocatalyst's excited state is quenched by a competing pathway before SET
+    to the HAT catalyst can occur
 sources:
 - id: PMC-5114852
-  title: 'Native functionality in triple catalytic cross-coupling: sp 3 C–H bonds as latent nucleophiles'
+  title: 'Native functionality in triple catalytic cross-coupling: sp 3 C–H bonds
+    as latent nucleophiles'
   url: https://doi.org/10.1126/science.aaf6635
 solves:
 - P-native-functionality-in-triple-catalytic-cross-coupling-
@@ -198,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

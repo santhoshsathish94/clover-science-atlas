@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2002570697
 kind: solved_problem
-title: Estimates of global terrestrial isoprene emissions using MEGAN (Model of Emissions of Gases and
-  Aerosols from Nature)
+title: Estimates of global terrestrial isoprene emissions using MEGAN (Model of Emissions
+  of Gases and Aerosols from Nature)
 year: 2006
 streams:
 - earth-climate
@@ -13,181 +13,223 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: bd2c5cd7087b0c496562524ed4d6f134881f79a50546aac3c273947108398633
-one_sentence_insight: MEGAN replaces static biogenic emission inventories with a mechanistic model that
-  multiplies a base emission factor by dynamic temperature, light, leaf-age, and soil-moisture activity
-  factors computed inside a canopy environment model.
-the_trick: Isoprene emission responds non-linearly to both light and temperature, and because sunlit and
-  shaded leaves experience very different microclimates within the same canopy, using canopy-averaged
-  values systematically underestimates fluxes. MEGAN resolves this by computing sun/shade leaf PPFD and
-  temperature at each canopy depth for each hour via a canopy environment model, then feeding those resolved
-  values into separate activity-factor equations. A second key insight is that the optimum emission temperature
-  shifts with the 240-hour canopy temperature history, allowing the model to adapt to local climate rather
-  than assuming a fixed thermal optimum.
-counterfactual: Without the canopy environment model, MEGAN's simplified alternative (PCEEA) still captures
-  annual global totals within roughly 5% but can miss local hourly estimates by over 25%, meaning regional
-  and temporal detail collapses. Without the adaptive optimum temperature, emissions would be systematically
-  overestimated in cool climates and underestimated in warm ones.
+one_sentence_insight: MEGAN replaces static biogenic emission inventories with a mechanistic
+  model that multiplies a base emission factor by dynamic temperature, light, leaf-age,
+  and soil-moisture activity factors computed inside a canopy environment model.
+the_trick: Isoprene emission responds non-linearly to both light and temperature,
+  and because sunlit and shaded leaves experience very different microclimates within
+  the same canopy, using canopy-averaged values systematically underestimates fluxes.
+  MEGAN resolves this by computing sun/shade leaf PPFD and temperature at each canopy
+  depth for each hour via a canopy environment model, then feeding those resolved
+  values into separate activity-factor equations. A second key insight is that the
+  optimum emission temperature shifts with the 240-hour canopy temperature history,
+  allowing the model to adapt to local climate rather than assuming a fixed thermal
+  optimum.
+counterfactual: Without the canopy environment model, MEGAN's simplified alternative
+  (PCEEA) still captures annual global totals within roughly 5% but can miss local
+  hourly estimates by over 25%, meaning regional and temporal detail collapses. Without
+  the adaptive optimum temperature, emissions would be systematically overestimated
+  in cool climates and underestimated in warm ones.
 enabling_conditions:
-- Availability of leaf-level enclosure emission factors compiled across 867 ecoregions and mapped to plant
-  functional types
-- Hourly meteorological drivers (solar radiation, temperature, wind speed, humidity, soil moisture) and
-  leaf area index as canopy model inputs
-- Non-linear empirical response functions for temperature, light, leaf age, and soil moisture calibrated
-  from field measurements
-- Computational capacity to run a multi-layer canopy environment model at hourly temporal resolution per
-  grid cell
+- Availability of leaf-level enclosure emission factors compiled across 867 ecoregions
+  and mapped to plant functional types
+- Hourly meteorological drivers (solar radiation, temperature, wind speed, humidity,
+  soil moisture) and leaf area index as canopy model inputs
+- Non-linear empirical response functions for temperature, light, leaf age, and soil
+  moisture calibrated from field measurements
+- Computational capacity to run a multi-layer canopy environment model at hourly temporal
+  resolution per grid cell
 problem_structure:
-  objects: Plant functional types mapped to ecoregions, each carrying a base emission factor; canopy layers
-    with sunlit and shaded leaf fractions; hourly meteorological state vectors (solar radiation, air temperature,
-    wind speed, humidity, soil moisture); leaf area index profiles.
-  unknown: The hourly, grid-cell-resolved isoprene emission flux (mass per unit ground area per unit time)
-    as a function of vegetation type, canopy structure, and weather.
-  constraints: Emission factors are non-negative and bounded by enclosure measurements; leaf age factor
-    ramps from zero at budbreak; soil moisture factor drops to zero below wilting point; canopy resistance
-    factor for isoprene is narrowly bounded (0.93–0.99); temperature and light responses are non-linear
-    and coupled through the canopy environment model.
-  objective: Produce a mechanistic, dynamically coupled estimate of global terrestrial isoprene emissions
-    that can be driven by any weather or land-cover model at hourly resolution, replacing static off-line
-    inventories.
-  regime: Global scale with ~1 km² grid cells; hourly temporal resolution; spans temperate to tropical
-    biomes; emission factors calibrated primarily on temperate species but extrapolated to tropics where
-    ~80% of global emissions originate.
-  invariants: Total landscape emission equals the sum of per-PFT emissions within a grid cell; the canopy
-    environment model conserves energy and radiation balance across layers; the temperature response factor
-    equals Eopt exactly when hourly temperature equals the optimum temperature.
+  objects: Plant functional types mapped to ecoregions, each carrying a base emission
+    factor; canopy layers with sunlit and shaded leaf fractions; hourly meteorological
+    state vectors (solar radiation, air temperature, wind speed, humidity, soil moisture);
+    leaf area index profiles.
+  unknown: The hourly, grid-cell-resolved isoprene emission flux (mass per unit ground
+    area per unit time) as a function of vegetation type, canopy structure, and weather.
+  constraints: Emission factors are non-negative and bounded by enclosure measurements;
+    leaf age factor ramps from zero at budbreak; soil moisture factor drops to zero
+    below wilting point; canopy resistance factor for isoprene is narrowly bounded
+    (0.93–0.99); temperature and light responses are non-linear and coupled through
+    the canopy environment model.
+  objective: Produce a mechanistic, dynamically coupled estimate of global terrestrial
+    isoprene emissions that can be driven by any weather or land-cover model at hourly
+    resolution, replacing static off-line inventories.
+  regime: Global scale with ~1 km² grid cells; hourly temporal resolution; spans temperate
+    to tropical biomes; emission factors calibrated primarily on temperate species
+    but extrapolated to tropics where ~80% of global emissions originate.
+  invariants: Total landscape emission equals the sum of per-PFT emissions within
+    a grid cell; the canopy environment model conserves energy and radiation balance
+    across layers; the temperature response factor equals Eopt exactly when hourly
+    temperature equals the optimum temperature.
 failed_attempts:
-- approach: Guenther et al. (1995) model with simplified canopy environment assuming leaf temperature
-    equals air temperature and estimating PPFD at only a few canopy depths
+- approach: Guenther et al. (1995) model with simplified canopy environment assuming
+    leaf temperature equals air temperature and estimating PPFD at only a few canopy
+    depths
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Because isoprene emission responds non-linearly to light and temperature, and sunlit
-    leaves can be a degree or more warmer than ambient air while shaded leaves are cooler, using canopy
-    or daily average PPFD and temperature results in significant underestimation of emissions, especially
-    at regional and hourly scales.
+  why_it_failed: Because isoprene emission responds non-linearly to light and temperature,
+    and sunlit leaves can be a degree or more warmer than ambient air while shaded
+    leaves are cooler, using canopy or daily average PPFD and temperature results
+    in significant underestimation of emissions, especially at regional and hourly
+    scales.
   span: s:010
-- approach: Static off-line emission inventories disconnected from weather and land-cover drivers inside
-    regional and global models
+- approach: Static off-line emission inventories disconnected from weather and land-cover
+    drivers inside regional and global models
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior emission models were typically used as static, off-line inventories that could
-    not respond dynamically to changing weather or land-cover conditions, making them unable to capture
-    the temporal and spatial variability of biogenic emissions that feed into atmospheric chemistry simulations.
+  why_it_failed: Prior emission models were typically used as static, off-line inventories
+    that could not respond dynamically to changing weather or land-cover conditions,
+    making them unable to capture the temporal and spatial variability of biogenic
+    emissions that feed into atmospheric chemistry simulations.
   span: s:002
-- approach: Emission factor calibration relying almost entirely on temperate-zone field measurements applied
-    to tropical regions
+- approach: Emission factor calibration relying almost entirely on temperate-zone
+    field measurements applied to tropical regions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Only three of twenty key publications included tropical field measurements, yet the tropics
-    contribute roughly 80% of global annual isoprene emissions, meaning the temperature and light response
-    algorithms had never been validated where most isoprene is actually emitted, leaving large unquantified
-    extrapolation errors.
+  why_it_failed: Only three of twenty key publications included tropical field measurements,
+    yet the tropics contribute roughly 80% of global annual isoprene emissions, meaning
+    the temperature and light response algorithms had never been validated where most
+    isoprene is actually emitted, leaving large unquantified extrapolation errors.
   span: s:003
 operator_interface:
   requires:
-  - Spatial grid with per-cell land-cover classification into discrete functional types
-  - Time-resolved meteorological forcing (solar radiation, temperature, wind, humidity, soil moisture)
-  - Per-type base emission factor calibrated from in-situ measurements for each functional type
+  - Spatial grid with per-cell land-cover classification into discrete functional
+    types
+  - Time-resolved meteorological forcing (solar radiation, temperature, wind, humidity,
+    soil moisture)
+  - Per-type base emission factor calibrated from in-situ measurements for each functional
+    type
   - Leaf area index field to drive the canopy environment sub-model
   produces:
-  - Hourly, per-grid-cell, per-functional-type emission flux as a product of base factor and multiplicative
-    activity factors
-  - Dynamic emission estimates that respond to weather and land-cover changes without re-calibration
-  - A simplified fallback mode (PCEEA) that preserves annual totals within ~5% at reduced computational
-    cost
+  - Hourly, per-grid-cell, per-functional-type emission flux as a product of base
+    factor and multiplicative activity factors
+  - Dynamic emission estimates that respond to weather and land-cover changes without
+    re-calibration
+  - A simplified fallback mode (PCEEA) that preserves annual totals within ~5% at
+    reduced computational cost
   conflicts_with:
-  - Regions with no measured emission factors for the dominant functional type (extrapolation regime)
-  - Chemical compounds whose canopy resistance factor varies widely (outside 0.93–0.99 range)
-  - Situations where sub-daily meteorological forcing is unavailable (canopy environment model degrades)
+  - Regions with no measured emission factors for the dominant functional type (extrapolation
+    regime)
+  - Chemical compounds whose canopy resistance factor varies widely (outside 0.93–0.99
+    range)
+  - Situations where sub-daily meteorological forcing is unavailable (canopy environment
+    model degrades)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a spatially heterogeneous, nonlinearly driven flux into a base rate per discrete
+  abstract_form: 'Decompose a spatially heterogeneous, nonlinearly driven flux into
+    a base rate per discrete
 
-    sub-unit multiplied by a product of independent activity factors, each computed at fine
+    sub-unit multiplied by a product of independent activity factors, each computed
+    at fine
 
-    temporal and vertical resolution within a sub-unit model, then aggregate across sub-units
+    temporal and vertical resolution within a sub-unit model, then aggregate across
+    sub-units
 
     and grid cells to yield a dynamic, multi-scale flux estimate.
 
     '
-  before_state: 'A static, off-line emission inventory parameterised as a simple function of instantaneous
+  before_state: 'A static, off-line emission inventory parameterised as a simple function
+    of instantaneous
 
-    ambient temperature and light, calibrated predominantly on data from one climate zone, with
+    ambient temperature and light, calibrated predominantly on data from one climate
+    zone, with
 
-    no dynamic response to canopy structure, leaf phenology, soil moisture, or thermal history.
+    no dynamic response to canopy structure, leaf phenology, soil moisture, or thermal
+    history.
 
     '
-  obstacle: 'The target quantity depends non-linearly on two strongly correlated drivers (light and
+  obstacle: 'The target quantity depends non-linearly on two strongly correlated drivers
+    (light and
 
-    temperature), and canopy-averaged values of these drivers systematically underestimate the
+    temperature), and canopy-averaged values of these drivers systematically underestimate
+    the
 
-    true flux because sunlit and shaded sub-units experience materially different conditions.
+    true flux because sunlit and shaded sub-units experience materially different
+    conditions.
 
     Additionally, the calibration database is geographically biased, leaving the dominant
 
     emission regions unvalidated.
 
     '
-  transformation: '(1) Partition the landscape into discrete functional types per grid cell, each with
-    a
+  transformation: '(1) Partition the landscape into discrete functional types per
+    grid cell, each with a
 
-    base emission factor from measurement databases. (2) For each type, run a canopy environment
+    base emission factor from measurement databases. (2) For each type, run a canopy
+    environment
 
-    sub-model that resolves hourly photosynthetic photon flux density and temperature at multiple
+    sub-model that resolves hourly photosynthetic photon flux density and temperature
+    at multiple
 
-    canopy depths for sunlit and shaded leaves, driven by meteorological forcing and leaf area
+    canopy depths for sunlit and shaded leaves, driven by meteorological forcing and
+    leaf area
 
-    index. (3) Compute a set of multiplicative activity factors—temperature (with an adaptive
+    index. (3) Compute a set of multiplicative activity factors—temperature (with
+    an adaptive
 
-    optimum that shifts based on a 240-hour thermal history), light, leaf age, soil moisture,
+    optimum that shifts based on a 240-hour thermal history), light, leaf age, soil
+    moisture,
 
-    and canopy resistance—each evaluated at the resolved sub-canopy conditions. (4) Multiply
+    and canopy resistance—each evaluated at the resolved sub-canopy conditions. (4)
+    Multiply
 
-    base factor by all activity factors and sum across functional types within each grid cell.
+    base factor by all activity factors and sum across functional types within each
+    grid cell.
 
     '
-  invariant_exploited: 'Multiplicative separability of the flux: the total emission is the product of
-    a static
+  invariant_exploited: 'Multiplicative separability of the flux: the total emission
+    is the product of a static
 
-    base rate and independent environmental response functions, allowing each factor to be
+    base rate and independent environmental response functions, allowing each factor
+    to be
 
-    parameterised and validated independently while preserving the product structure. The
+    parameterised and validated independently while preserving the product structure.
+    The
 
     adaptive optimum temperature exploits the empirical observation that the temperature
 
     response curve shifts with long-term climate, encoding a form of acclimation invariance.
 
     '
-  cost_paid: 'Computational cost of running a canopy environment sub-model at every hour and every grid
+  cost_paid: 'Computational cost of running a canopy environment sub-model at every
+    hour and every grid
 
-    cell (mitigated by a simplified fallback that preserves annual totals within ~5% but can
+    cell (mitigated by a simplified fallback that preserves annual totals within ~5%
+    but can
 
-    miss local hourly estimates by >25%). Residual uncertainty from geographic gaps in the
+    miss local hourly estimates by >25%). Residual uncertainty from geographic gaps
+    in the
 
-    emission factor database, which cannot be resolved algorithmically and propagates directly
+    emission factor database, which cannot be resolved algorithmically and propagates
+    directly
 
     into flux estimates.
 
     '
   preconditions:
-  - Land-cover classification into discrete functional types with per-type base emission factors available
-    from measurements
-  - Time-resolved meteorological forcing fields (solar radiation, temperature, wind speed, humidity, soil
-    moisture) at sufficient temporal resolution (hourly)
-  - Leaf area index field available per grid cell to drive the canopy environment sub-model
+  - Land-cover classification into discrete functional types with per-type base emission
+    factors available from measurements
+  - Time-resolved meteorological forcing fields (solar radiation, temperature, wind
+    speed, humidity, soil moisture) at sufficient temporal resolution (hourly)
+  - Leaf area index field available per grid cell to drive the canopy environment
+    sub-model
   - A 240-hour thermal history buffer for the adaptive optimum temperature computation
   failure_modes:
-  - In regions where no emission factor measurements exist for the dominant functional type, the base
-    factor is extrapolated and the flux estimate carries unquantifiable bias
-  - For compounds whose canopy resistance factor varies widely (e.g., <0.1 to >0.6), the near-constant
-    resistance simplification valid for one compound class does not transfer
-  - When sub-daily meteorological forcing is unavailable or coarse, the canopy environment sub-model cannot
-    resolve sun/shade leaf conditions and the nonlinearity bias re-emerges
-  - Interannual weather variability can cause >50% local monthly deviations even when annual global totals
-    vary by only ~8%, limiting predictive skill at fine temporal and spatial scales
+  - In regions where no emission factor measurements exist for the dominant functional
+    type, the base factor is extrapolated and the flux estimate carries unquantifiable
+    bias
+  - For compounds whose canopy resistance factor varies widely (e.g., <0.1 to >0.6),
+    the near-constant resistance simplification valid for one compound class does
+    not transfer
+  - When sub-daily meteorological forcing is unavailable or coarse, the canopy environment
+    sub-model cannot resolve sun/shade leaf conditions and the nonlinearity bias re-emerges
+  - Interannual weather variability can cause >50% local monthly deviations even when
+    annual global totals vary by only ~8%, limiting predictive skill at fine temporal
+    and spatial scales
 sources:
 - id: W2002570697
-  title: Estimates of global terrestrial isoprene emissions using MEGAN (Model of Emissions of Gases and
-    Aerosols from Nature)
+  title: Estimates of global terrestrial isoprene emissions using MEGAN (Model of
+    Emissions of Gases and Aerosols from Nature)
   url: https://doi.org/10.5194/acp-6-3181-2006
 solves:
 - P-estimates-of-global-terrestrial-isoprene-emissions-using
@@ -232,6 +274,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-7164555
 kind: solved_problem
-title: Quantifying SARS-CoV-2 transmission suggests epidemic control with digital contact tracing
+title: Quantifying SARS-CoV-2 transmission suggests epidemic control with digital
+  contact tracing
 year: 2020
 streams:
 - computer-science
@@ -12,153 +13,172 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 0925d676cf1ae8959c2fc762ea4987562667ad568e900dd5e5476350065910d4
-one_sentence_insight: Manual contact tracing cannot control SARS-CoV-2 because presymptomatic transmission
-  accounts for 46% of spread, making any delayed intervention mathematically incapable of reducing the
-  reproduction number below one.
-the_trick: Decompose the basic reproduction number R₀ into four additive, route-specific contributions—presymptomatic,
-  symptomatic, asymptomatic, and environmental—via a renewal-equation infectiousness model β(τ), then
-  analytically derive the minimum combined success rate of case isolation and contact tracing needed to
-  achieve R < 1 as a function of intervention delay. This decomposition reveals that presymptomatic spread
-  alone nearly sustains epidemic growth and that a 3-day notification delay makes manual tracing mathematically
-  futile under any parameter combination, while instantaneous digital tracing eliminates the delay and
-  makes control feasible.
-counterfactual: Without the route-specific decomposition, policymakers cannot see that presymptomatic
-  transmission alone (46% of R₀) is almost sufficient to sustain growth, nor that a 3-day delay renders
-  manual tracing incapable of control regardless of effort or resources. The additive decomposition is
-  what transforms a vague sense of urgency into a precise, actionable threshold for intervention speed
-  and coverage.
+one_sentence_insight: Manual contact tracing cannot control SARS-CoV-2 because presymptomatic
+  transmission accounts for 46% of spread, making any delayed intervention mathematically
+  incapable of reducing the reproduction number below one.
+the_trick: Decompose the basic reproduction number R₀ into four additive, route-specific
+  contributions—presymptomatic, symptomatic, asymptomatic, and environmental—via a
+  renewal-equation infectiousness model β(τ), then analytically derive the minimum
+  combined success rate of case isolation and contact tracing needed to achieve R
+  < 1 as a function of intervention delay. This decomposition reveals that presymptomatic
+  spread alone nearly sustains epidemic growth and that a 3-day notification delay
+  makes manual tracing mathematically futile under any parameter combination, while
+  instantaneous digital tracing eliminates the delay and makes control feasible.
+counterfactual: Without the route-specific decomposition, policymakers cannot see
+  that presymptomatic transmission alone (46% of R₀) is almost sufficient to sustain
+  growth, nor that a 3-day delay renders manual tracing incapable of control regardless
+  of effort or resources. The additive decomposition is what transforms a vague sense
+  of urgency into a precise, actionable threshold for intervention speed and coverage.
 enabling_conditions:
-- 40 well-characterized source-recipient transmission pairs with known symptom onset dates and exposure
-  intervals to infer the generation time distribution
-- Empirical doubling time r = 0.14 per day (5.0-day doubling) from early epidemic growth data
-- Bayesian priors for asymptomatic proportion and relative infectiousness informed by Singapore outbreak
-  and Diamond Princess observations
-- Renewal-equation framework linking intervention delay and success rates to exponential growth rate r
-- Mobile phone proximity recording capability enabling instantaneous contact notification without human-mediated
-  delay
+- 40 well-characterized source-recipient transmission pairs with known symptom onset
+  dates and exposure intervals to infer the generation time distribution
+- Empirical doubling time r = 0.14 per day (5.0-day doubling) from early epidemic
+  growth data
+- Bayesian priors for asymptomatic proportion and relative infectiousness informed
+  by Singapore outbreak and Diamond Princess observations
+- Renewal-equation framework linking intervention delay and success rates to exponential
+  growth rate r
+- Mobile phone proximity recording capability enabling instantaneous contact notification
+  without human-mediated delay
 problem_structure:
-  objects: A time-varying infectiousness profile β(τ) decomposed into four additive route-specific curves
-    (presymptomatic, symptomatic, asymptomatic, environmental), a generation time distribution (Weibull,
-    median 5.0 days), and intervention parameters (isolation success rate, tracing success rate, notification
-    delay).
-  unknown: The minimum combined success rate of case isolation and contact tracing as a function of intervention
-    delay required to drive the effective reproduction number R below 1, and the relative contribution
-    of each transmission route to R₀.
-  constraints: R₀ must decompose additively into route-specific contributions; the generation time distribution
-    is fixed by empirical transmission-pair data; intervention delay is a hard parameter that shifts the
-    feasibility threshold; exponential growth assumption holds only in early epidemic phase before interventions
-    alter contact patterns.
-  objective: Determine whether epidemic control (R < 1) is achievable under given intervention delay and
-    success rates, and identify the minimum adoption/speed requirements for digital contact tracing to
-    suffice.
-  regime: Early exponential epidemic growth phase with constant growth rate r = 0.14/day, before interventions
-    significantly alter contact patterns; calibrated to Hubei early-2020 conditions with R₀ ≈ 2.0.
-  invariants: The additive decomposition R₀ = R_P + R_S + R_A + R_E is exact by construction; the generation
-    time distribution median (5.0 days) and SD (1.9 days) are fixed by empirical data; the relationship
-    between intervention delay and the feasibility threshold is monotone—longer delays strictly raise
-    the required success rate.
+  objects: A time-varying infectiousness profile β(τ) decomposed into four additive
+    route-specific curves (presymptomatic, symptomatic, asymptomatic, environmental),
+    a generation time distribution (Weibull, median 5.0 days), and intervention parameters
+    (isolation success rate, tracing success rate, notification delay).
+  unknown: The minimum combined success rate of case isolation and contact tracing
+    as a function of intervention delay required to drive the effective reproduction
+    number R below 1, and the relative contribution of each transmission route to
+    R₀.
+  constraints: R₀ must decompose additively into route-specific contributions; the
+    generation time distribution is fixed by empirical transmission-pair data; intervention
+    delay is a hard parameter that shifts the feasibility threshold; exponential growth
+    assumption holds only in early epidemic phase before interventions alter contact
+    patterns.
+  objective: Determine whether epidemic control (R < 1) is achievable under given
+    intervention delay and success rates, and identify the minimum adoption/speed
+    requirements for digital contact tracing to suffice.
+  regime: Early exponential epidemic growth phase with constant growth rate r = 0.14/day,
+    before interventions significantly alter contact patterns; calibrated to Hubei
+    early-2020 conditions with R₀ ≈ 2.0.
+  invariants: The additive decomposition R₀ = R_P + R_S + R_A + R_E is exact by construction;
+    the generation time distribution median (5.0 days) and SD (1.9 days) are fixed
+    by empirical data; the relationship between intervention delay and the feasibility
+    threshold is monotone—longer delays strictly raise the required success rate.
 failed_attempts:
 - approach: Manual contact tracing via post-symptomatic questionnaires
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Manual tracing relies on identifying contacts after symptom onset, but 46% of SARS-CoV-2
-    transmissions occur from presymptomatic individuals who have not yet shown symptoms, meaning the critical
-    transmission events happen before the observable signal (symptoms) that triggers the tracing process.
+  why_it_failed: Manual tracing relies on identifying contacts after symptom onset,
+    but 46% of SARS-CoV-2 transmissions occur from presymptomatic individuals who
+    have not yet shown symptoms, meaning the critical transmission events happen before
+    the observable signal (symptoms) that triggers the tracing process.
   span: s:006
-- approach: Combined manual isolation and contact tracing with 3-day notification delay
+- approach: Combined manual isolation and contact tracing with 3-day notification
+    delay
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: When modeled with a 3-day notification delay, no parameter combination—no matter how
-    high the success rates of isolation and tracing—led to epidemic control, because the generation time
-    of 5.0 days is too short relative to the delay for manual intervention to interrupt transmission chains.
+  why_it_failed: When modeled with a 3-day notification delay, no parameter combination—no
+    matter how high the success rates of isolation and tracing—led to epidemic control,
+    because the generation time of 5.0 days is too short relative to the delay for
+    manual intervention to interrupt transmission chains.
   span: s:007
 - approach: Relying on serial intervals rather than generation time distributions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Serial intervals conflate the incubation period with the generation time and are confounded
-    by symptom-dependent detection, making them unreliable for estimating the true timing of transmission
-    events needed to evaluate intervention speed requirements.
+  why_it_failed: Serial intervals conflate the incubation period with the generation
+    time and are confounded by symptom-dependent detection, making them unreliable
+    for estimating the true timing of transmission events needed to evaluate intervention
+    speed requirements.
   span: s:005
 operator_interface:
   requires:
-  - A scalar aggregate quantity (e.g., total reproduction number) that is additively decomposable into
-    mutually exclusive, mechanistically distinct sub-routes
-  - A known or estimable temporal kernel (generation-time distribution) governing the rate at which each
-    sub-route contributes over the causal lag
-  - A measurable or parameterizable intervention-delay parameter that shifts the timing of each sub-route's
-    contribution
+  - A scalar aggregate quantity (e.g., total reproduction number) that is additively
+    decomposable into mutually exclusive, mechanistically distinct sub-routes
+  - A known or estimable temporal kernel (generation-time distribution) governing
+    the rate at which each sub-route contributes over the causal lag
+  - A measurable or parameterizable intervention-delay parameter that shifts the timing
+    of each sub-route's contribution
   produces:
-  - A vector of route-specific contributions whose sum equals the aggregate, enabling per-route intervention
-    targeting
-  - An analytical threshold surface mapping intervention-delay × success-rate to the sign of the exponential
-    growth rate, identifying feasible vs. infeasible control regimes
+  - A vector of route-specific contributions whose sum equals the aggregate, enabling
+    per-route intervention targeting
+  - An analytical threshold surface mapping intervention-delay × success-rate to the
+    sign of the exponential growth rate, identifying feasible vs. infeasible control
+    regimes
   conflicts_with:
-  - When sub-route contributions are not additively separable (e.g., strong nonlinear coupling between
-    routes), the decomposition loses interpretability
-  - When the temporal kernel is non-stationary or the system is far from exponential-growth regime, the
-    renewal-equation parameterization breaks down
+  - When sub-route contributions are not additively separable (e.g., strong nonlinear
+    coupling between routes), the decomposition loses interpretability
+  - When the temporal kernel is non-stationary or the system is far from exponential-growth
+    regime, the renewal-equation parameterization breaks down
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a scalar aggregate rate into additive, mechanistically distinct sub-route
-    contributions via a shared temporal kernel, then analytically derive per-route intervention thresholds
-    as a function of delay, identifying which sub-routes are controllable at a given intervention speed.
+  abstract_form: 'Decompose a scalar aggregate rate into additive, mechanistically
+    distinct sub-route contributions via a shared temporal kernel, then analytically
+    derive per-route intervention thresholds as a function of delay, identifying which
+    sub-routes are controllable at a given intervention speed.
 
     '
-  before_state: 'A single aggregate rate (e.g., total reproduction number) with no internal structure,
-    treated as a monolithic quantity; interventions can only be evaluated against the aggregate, making
-    it impossible to determine which mechanistic sub-routes drive the rate or which are addressable by
-    a given intervention.
+  before_state: 'A single aggregate rate (e.g., total reproduction number) with no
+    internal structure, treated as a monolithic quantity; interventions can only be
+    evaluated against the aggregate, making it impossible to determine which mechanistic
+    sub-routes drive the rate or which are addressable by a given intervention.
 
     '
-  obstacle: 'The aggregate rate is dominated by sub-routes whose temporal profile (onset relative to detection)
-    makes them unreachable by any intervention operating at a delay comparable to or longer than the sub-route''s
-    contribution window; without decomposition, the infeasibility is invisible because the aggregate rate
+  obstacle: 'The aggregate rate is dominated by sub-routes whose temporal profile
+    (onset relative to detection) makes them unreachable by any intervention operating
+    at a delay comparable to or longer than the sub-route''s contribution window;
+    without decomposition, the infeasibility is invisible because the aggregate rate
     appears controllable in principle.
 
     '
-  transformation: '(1) Parameterize a temporal kernel (generation-time distribution) from pairwise observational
-    data. (2) Express the aggregate rate as a sum of integrals of a route-specific infectiousness profile
-    over the kernel, each integral yielding a sub-route contribution. (3) Apply a renewal-equation framework
-    to compute the exponential growth rate as a function of intervention success rates and delay, yielding
-    an analytical threshold surface that separates feasible from infeasible control regimes per sub-route.
+  transformation: '(1) Parameterize a temporal kernel (generation-time distribution)
+    from pairwise observational data. (2) Express the aggregate rate as a sum of integrals
+    of a route-specific infectiousness profile over the kernel, each integral yielding
+    a sub-route contribution. (3) Apply a renewal-equation framework to compute the
+    exponential growth rate as a function of intervention success rates and delay,
+    yielding an analytical threshold surface that separates feasible from infeasible
+    control regimes per sub-route.
 
     '
-  invariant_exploited: 'Additive separability of transmission routes under a shared temporal kernel: the
-    total expected number of secondary cases is the sum of route-specific integrals, each weighted by
-    the same generation-time distribution, allowing independent parameterization and intervention targeting
-    without cross-route interaction terms.
+  invariant_exploited: 'Additive separability of transmission routes under a shared
+    temporal kernel: the total expected number of secondary cases is the sum of route-specific
+    integrals, each weighted by the same generation-time distribution, allowing independent
+    parameterization and intervention targeting without cross-route interaction terms.
 
     '
-  cost_paid: 'Requires estimation of a multi-parameter infectiousness profile (symptomatic onset distribution,
-    presymptomatic fraction, asymptomatic proportion, environmental fraction) from limited pairwise data,
-    introducing wide credible intervals on sub-route fractions (e.g., presymptomatic fraction CI spanning
-    0.11–0.58); the additive decomposition assumes no nonlinear coupling between routes, which may not
-    hold under strong behavioral feedback or contact-network heterogeneity.
+  cost_paid: 'Requires estimation of a multi-parameter infectiousness profile (symptomatic
+    onset distribution, presymptomatic fraction, asymptomatic proportion, environmental
+    fraction) from limited pairwise data, introducing wide credible intervals on sub-route
+    fractions (e.g., presymptomatic fraction CI spanning 0.11–0.58); the additive
+    decomposition assumes no nonlinear coupling between routes, which may not hold
+    under strong behavioral feedback or contact-network heterogeneity.
 
     '
   preconditions:
-  - The aggregate rate must be additively decomposable into mechanistically distinct, mutually exclusive
-    sub-routes sharing a common temporal kernel
-  - The temporal kernel (generation-time distribution) must be estimable from pairwise transmission data
-    or prior distributions
-  - The system must be approximately in exponential-growth regime for the renewal-equation framework to
-    yield a closed-form growth rate
-  - Intervention delay must be a well-defined, measurable parameter that can be varied independently per
-    sub-route
+  - The aggregate rate must be additively decomposable into mechanistically distinct,
+    mutually exclusive sub-routes sharing a common temporal kernel
+  - The temporal kernel (generation-time distribution) must be estimable from pairwise
+    transmission data or prior distributions
+  - The system must be approximately in exponential-growth regime for the renewal-equation
+    framework to yield a closed-form growth rate
+  - Intervention delay must be a well-defined, measurable parameter that can be varied
+    independently per sub-route
   failure_modes:
-  - When sub-routes are nonlinearly coupled (e.g., one route's suppression shifts contacts to another
-    route), the additive decomposition overestimates total intervention efficacy
-  - When intervention delay exceeds the temporal kernel's effective support, all sub-route contributions
-    become unreachable and the threshold surface has no feasible region, rendering any success-rate combination
-    ineffective
-  - When the temporal kernel is non-stationary (e.g., contact patterns change over time), the renewal-equation
-    parameterization loses validity and the decomposition becomes stale
-  - When observational data on pairwise transmission is too sparse or biased, sub-route fraction estimates
-    carry such wide uncertainty that the threshold surface cannot discriminate between feasible and infeasible
-    regimes
+  - When sub-routes are nonlinearly coupled (e.g., one route's suppression shifts
+    contacts to another route), the additive decomposition overestimates total intervention
+    efficacy
+  - When intervention delay exceeds the temporal kernel's effective support, all sub-route
+    contributions become unreachable and the threshold surface has no feasible region,
+    rendering any success-rate combination ineffective
+  - When the temporal kernel is non-stationary (e.g., contact patterns change over
+    time), the renewal-equation parameterization loses validity and the decomposition
+    becomes stale
+  - When observational data on pairwise transmission is too sparse or biased, sub-route
+    fraction estimates carry such wide uncertainty that the threshold surface cannot
+    discriminate between feasible and infeasible regimes
 sources:
 - id: PMC-7164555
-  title: Quantifying SARS-CoV-2 transmission suggests epidemic control with digital contact tracing
+  title: Quantifying SARS-CoV-2 transmission suggests epidemic control with digital
+    contact tracing
   url: https://doi.org/10.1126/science.abb6936
 solves:
 - P-quantifying-sars-cov-2-transmission-suggests-epidemic-co
@@ -201,6 +221,7 @@ provenance:
     exec_on: eng-03
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

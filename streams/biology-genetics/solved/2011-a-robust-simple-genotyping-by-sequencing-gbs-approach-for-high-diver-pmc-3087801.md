@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3087801
 kind: solved_problem
-title: A Robust, Simple Genotyping-by-Sequencing (GBS) Approach for High Diversity Species
+title: A Robust, Simple Genotyping-by-Sequencing (GBS) Approach for High Diversity
+  Species
 year: 2011
 streams:
 - biology-genetics
@@ -12,141 +13,164 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: b6054a3b28fdec74ed59ed76dcdc3664781476f9952ebaf8d5a69080bf00be91
-one_sentence_insight: Methylation-sensitive restriction enzyme digestion before multiplexed sequencing
-  reduces genome complexity, enabling high-density SNP genotyping in large, diverse genomes without a
-  complete reference.
-the_trick: ApeKI cuts at a degenerate 5-bp recognition site (GCWGC) and is partially methylation-sensitive,
-  so it preferentially avoids repetitive, methylated regions and samples only gene-rich euchromatin. Barcoded
-  adapters are ligated directly to the sticky ends in a single-well protocol with no fragment size selection,
-  and barcode lengths are modulated (4–8 bp) with balanced base composition to prevent Illumina phasing
-  errors that plagued earlier restriction-enzyme methods.
-counterfactual: Without restriction-enzyme complexity reduction, large-genome species like maize would
-  require expensive target enrichment or hybridization capture methods that are time-consuming, technologically
-  challenging, and cost-prohibitive for large sample sets. Without variable-length barcodes, the invariant
-  restriction-site sequence at read starts violates Illumina's phasing model, causing a substantial decline
+one_sentence_insight: Methylation-sensitive restriction enzyme digestion before multiplexed
+  sequencing reduces genome complexity, enabling high-density SNP genotyping in large,
+  diverse genomes without a complete reference.
+the_trick: ApeKI cuts at a degenerate 5-bp recognition site (GCWGC) and is partially
+  methylation-sensitive, so it preferentially avoids repetitive, methylated regions
+  and samples only gene-rich euchromatin. Barcoded adapters are ligated directly to
+  the sticky ends in a single-well protocol with no fragment size selection, and barcode
+  lengths are modulated (4–8 bp) with balanced base composition to prevent Illumina
+  phasing errors that plagued earlier restriction-enzyme methods.
+counterfactual: Without restriction-enzyme complexity reduction, large-genome species
+  like maize would require expensive target enrichment or hybridization capture methods
+  that are time-consuming, technologically challenging, and cost-prohibitive for large
+  sample sets. Without variable-length barcodes, the invariant restriction-site sequence
+  at read starts violates Illumina's phasing model, causing a substantial decline
   in base-calling quality.
 enabling_conditions:
-- Methylation-sensitive restriction enzyme (ApeKI) that avoids repetitive, methylated genomic regions
+- Methylation-sensitive restriction enzyme (ApeKI) that avoids repetitive, methylated
+  genomic regions
 - Degenerate 5-bp recognition site (GCWGC) yielding a manageable fraction of the genome
-- Variable-length barcoded adapters (4–8 bp) with balanced base composition to prevent phasing errors
+- Variable-length barcoded adapters (4–8 bp) with balanced base composition to prevent
+  phasing errors
 - Single-well digestion-and-ligation protocol enabling 96-sample multiplexing
 - Unphosphorylated adapters that destabilize adapter-dimer formation
-- Barcode positioned upstream of cut-site, eliminating a second Illumina indexing read
+- Barcode positioned upstream of cut-site, eliminating a second Illumina indexing
+  read
 problem_structure:
-  objects: Genomic DNA fragments produced by restriction-enzyme digestion, each tagged with a sample-specific
-    barcode and a common adapter; sequence reads (86 bp single-end) derived from those fragments; biallelic
-    SNP tags mapped to a genetic framework map.
-  unknown: The set of biallelic SNP loci across many individuals in a high-diversity, large genome, together
-    with their genetic (chromosomal) positions relative to a framework map.
-  constraints: No complete reference genome is assumed; the reference covers at most ~70% of species-wide
-    genome space due to transposon-mediated presence/absence variation; DNA input must be accurately quantified
-    (a procedural bottleneck); Illumina phasing model requires random bases at read start; barcode error
-    tolerance requires ≥3 mutational steps between any pair.
-  objective: Maximize the number of reliably genotyped, genetically mapped biallelic markers per unit
-    cost while maintaining high alignment rates and low sample-to-sample coverage variation.
-  regime: Large-genome, high-diversity species (e.g., maize, barley) with >1 substitution per 100 nucleotides,
-    assayed across dozens to hundreds of individuals at low per-sample cost using next-generation sequencing.
-  invariants: Each read retains its sample barcode throughout pooling and PCR; the ApeKI recognition site
-    is not regenerated after ligation; barcode-to-sample assignment is deterministic and error-tolerant
-    by design (≥3 mutational steps between barcodes).
+  objects: Genomic DNA fragments produced by restriction-enzyme digestion, each tagged
+    with a sample-specific barcode and a common adapter; sequence reads (86 bp single-end)
+    derived from those fragments; biallelic SNP tags mapped to a genetic framework
+    map.
+  unknown: The set of biallelic SNP loci across many individuals in a high-diversity,
+    large genome, together with their genetic (chromosomal) positions relative to
+    a framework map.
+  constraints: No complete reference genome is assumed; the reference covers at most
+    ~70% of species-wide genome space due to transposon-mediated presence/absence
+    variation; DNA input must be accurately quantified (a procedural bottleneck);
+    Illumina phasing model requires random bases at read start; barcode error tolerance
+    requires ≥3 mutational steps between any pair.
+  objective: Maximize the number of reliably genotyped, genetically mapped biallelic
+    markers per unit cost while maintaining high alignment rates and low sample-to-sample
+    coverage variation.
+  regime: Large-genome, high-diversity species (e.g., maize, barley) with >1 substitution
+    per 100 nucleotides, assayed across dozens to hundreds of individuals at low per-sample
+    cost using next-generation sequencing.
+  invariants: Each read retains its sample barcode throughout pooling and PCR; the
+    ApeKI recognition site is not regenerated after ligation; barcode-to-sample assignment
+    is deterministic and error-tolerant by design (≥3 mutational steps between barcodes).
 failed_attempts:
-- approach: Enrichment strategies (long-range PCR, molecular inversion probes, DNA hybridization/sequence
-    capture)
+- approach: Enrichment strategies (long-range PCR, molecular inversion probes, DNA
+    hybridization/sequence capture)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: These methods are time-consuming, technologically challenging, and cost-prohibitive for
-    assaying large numbers of samples in species with large genomes, making per-sample cost scale poorly
-    with sample number and genome size.
+  why_it_failed: These methods are time-consuming, technologically challenging, and
+    cost-prohibitive for assaying large numbers of samples in species with large genomes,
+    making per-sample cost scale poorly with sample number and genome size.
   span: s:006
-- approach: Original RAD protocol (random shearing + fragment size selection + two-step adapter ligation)
+- approach: Original RAD protocol (random shearing + fragment size selection + two-step
+    adapter ligation)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: RAD library preparation requires random shearing, fragment size selection (300–700 bp),
-    end-polishing, and a second adapter ligation step, making it substantially more complicated and less
-    amenable to high-throughput multiplexing than the single-well GBS protocol.
+  why_it_failed: RAD library preparation requires random shearing, fragment size selection
+    (300–700 bp), end-polishing, and a second adapter ligation step, making it substantially
+    more complicated and less amenable to high-throughput multiplexing than the single-well
+    GBS protocol.
   span: s:039
 - approach: Same-length barcodes with restriction-enzyme-digested samples on Illumina
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The invariant restriction-site recognition sequence at the beginning of each read violated
-    the Illumina phasing model, which depends on detecting 12 random nucleotides at the start of each
-    sequence, causing a substantial decline in read quality and base-calling errors.
+  why_it_failed: The invariant restriction-site recognition sequence at the beginning
+    of each read violated the Illumina phasing model, which depends on detecting 12
+    random nucleotides at the start of each sequence, causing a substantial decline
+    in read quality and base-calling errors.
   span: s:031
 operator_interface:
   requires:
   - A genomic sample with sufficient diversity that fixed-site assays cannot cover
-  - Availability of a methylation-sensitive restriction enzyme with a short degenerate recognition motif
-    that under-samples repetitive regions
-  - A sequencing platform whose base-calling model requires variable-length random nucleotides at read
-    start to avoid phasing errors
-  - A reference genome (partial or complete) or a genetic linkage map for downstream tag placement
+  - Availability of a methylation-sensitive restriction enzyme with a short degenerate
+    recognition motif that under-samples repetitive regions
+  - A sequencing platform whose base-calling model requires variable-length random
+    nucleotides at read start to avoid phasing errors
+  - A reference genome (partial or complete) or a genetic linkage map for downstream
+    tag placement
   produces:
-  - A reduced-complexity, multiplexed set of sequence tags covering a reproducible but sparse fraction
-    of the genome
-  - Per-sample barcoded reads suitable for biallelic SNP discovery and genetic mapping without whole-genome
-    sequencing cost
-  - Genetically mapped tag positions via binomial co-segregation tests against a framework map
+  - A reduced-complexity, multiplexed set of sequence tags covering a reproducible
+    but sparse fraction of the genome
+  - Per-sample barcoded reads suitable for biallelic SNP discovery and genetic mapping
+    without whole-genome sequencing cost
+  - Genetically mapped tag positions via binomial co-segregation tests against a framework
+    map
   conflicts_with:
   - Species with very low genetic diversity where fixed-site assays are already efficient
-  - Samples where high-molecular-weight DNA cannot be accurately quantified, leading to high coverage
-    variance
-  - Genomes where the chosen restriction enzyme's recognition site is too frequent in repetitive elements,
-    defeating complexity reduction
+  - Samples where high-molecular-weight DNA cannot be accurately quantified, leading
+    to high coverage variance
+  - Genomes where the chosen restriction enzyme's recognition site is too frequent
+    in repetitive elements, defeating complexity reduction
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'A stochastic, motif-triggered projection operator selects a sparse, methylation-biased
-    subset of a high-dimensional combinatorial space by exploiting a short degenerate recognition pattern
-    to preferentially sample low-copy regions, then applies variable-length symbolic identifiers to enable
-    multiplexed parallel readout without a dense full-space scan.
+  abstract_form: 'A stochastic, motif-triggered projection operator selects a sparse,
+    methylation-biased subset of a high-dimensional combinatorial space by exploiting
+    a short degenerate recognition pattern to preferentially sample low-copy regions,
+    then applies variable-length symbolic identifiers to enable multiplexed parallel
+    readout without a dense full-space scan.
 
     '
-  before_state: 'A large, highly diverse, repetitive combinatorial space (genome) where fixed-position
-    probes cannot reliably bind due to excessive variability, and where exhaustive enumeration is cost-prohibitive.
+  before_state: 'A large, highly diverse, repetitive combinatorial space (genome)
+    where fixed-position probes cannot reliably bind due to excessive variability,
+    and where exhaustive enumeration is cost-prohibitive.
 
     '
-  obstacle: 'The space is too large and too heterogeneous for any fixed-position dense assay; repetitive
-    subspaces dominate and corrupt signal; prior sparse-sampling protocols require multi-step size selection
-    and suffer systematic read-start phasing errors from invariant prefix sequences.
+  obstacle: 'The space is too large and too heterogeneous for any fixed-position dense
+    assay; repetitive subspaces dominate and corrupt signal; prior sparse-sampling
+    protocols require multi-step size selection and suffer systematic read-start phasing
+    errors from invariant prefix sequences.
 
     '
-  transformation: 'Apply a methylation-sensitive stochastic cut operator defined by a short degenerate
-    recognition motif to partition the space into a sparse set of fragments concentrated in low-copy,
-    unmethylated regions; ligate variable-length balanced-composition symbolic identifiers directly to
-    fragment ends in a single reaction vessel; pool, amplify, and read out in parallel; then map each
-    identifier back to genomic position via statistical co-segregation tests.
+  transformation: 'Apply a methylation-sensitive stochastic cut operator defined by
+    a short degenerate recognition motif to partition the space into a sparse set
+    of fragments concentrated in low-copy, unmethylated regions; ligate variable-length
+    balanced-composition symbolic identifiers directly to fragment ends in a single
+    reaction vessel; pool, amplify, and read out in parallel; then map each identifier
+    back to genomic position via statistical co-segregation tests.
 
     '
-  invariant_exploited: 'Methylation-sensitive enzymatic cleavage preferentially spares repetitive (hypermethylated)
-    regions, creating a natural low-rank projection onto the low-copy subspace; the degenerate 5-bp recognition
-    motif ensures stochastic but reproducible sampling across individuals; variable-length barcodes break
-    the invariant-prefix symmetry that causes phasing errors in cyclic sequencing chemistries.
+  invariant_exploited: 'Methylation-sensitive enzymatic cleavage preferentially spares
+    repetitive (hypermethylated) regions, creating a natural low-rank projection onto
+    the low-copy subspace; the degenerate 5-bp recognition motif ensures stochastic
+    but reproducible sampling across individuals; variable-length barcodes break the
+    invariant-prefix symmetry that causes phasing errors in cyclic sequencing chemistries.
 
     '
-  cost_paid: 'Only ~2–3% of the full space is sampled per experiment; ~17% of reads are too short for
-    full-length mapping; DNA input quantification introduces 23–43% coefficient of variation in coverage;
-    the projection is stochastic and non-exhaustive, requiring statistical (binomial) rather than deterministic
-    tag placement.
+  cost_paid: 'Only ~2–3% of the full space is sampled per experiment; ~17% of reads
+    are too short for full-length mapping; DNA input quantification introduces 23–43%
+    coefficient of variation in coverage; the projection is stochastic and non-exhaustive,
+    requiring statistical (binomial) rather than deterministic tag placement.
 
     '
   preconditions:
-  - The target space must contain a sufficiently frequent degenerate recognition motif whose methylation
-    state correlates with copy number
-  - The readout platform must support variable-length random nucleotides at read start without phasing
-    degradation
-  - A partial reference or genetic linkage map must exist to anchor sampled fragments to positions
-  - Input material must be quantifiable with sufficient accuracy to normalize multiplexed coverage
+  - The target space must contain a sufficiently frequent degenerate recognition motif
+    whose methylation state correlates with copy number
+  - The readout platform must support variable-length random nucleotides at read start
+    without phasing degradation
+  - A partial reference or genetic linkage map must exist to anchor sampled fragments
+    to positions
+  - Input material must be quantifiable with sufficient accuracy to normalize multiplexed
+    coverage
   failure_modes:
-  - If the recognition motif is too frequent in repetitive elements, the low-rank projection fails to
-    suppress redundancy
-  - If barcode lengths are fixed or base composition is unbalanced, platform-specific phasing errors corrupt
-    identifier decoding
-  - If DNA quantification is inaccurate, coverage variance across samples becomes too high for reliable
-    genotype calling
-  - If the space is too small or too homogeneous, the sparse projection discards too much information
-    relative to a dense assay
+  - If the recognition motif is too frequent in repetitive elements, the low-rank
+    projection fails to suppress redundancy
+  - If barcode lengths are fixed or base composition is unbalanced, platform-specific
+    phasing errors corrupt identifier decoding
+  - If DNA quantification is inaccurate, coverage variance across samples becomes
+    too high for reliable genotype calling
+  - If the space is too small or too homogeneous, the sparse projection discards too
+    much information relative to a dense assay
 sources:
 - id: PMC-3087801
-  title: A Robust, Simple Genotyping-by-Sequencing (GBS) Approach for High Diversity Species
+  title: A Robust, Simple Genotyping-by-Sequencing (GBS) Approach for High Diversity
+    Species
   url: https://doi.org/10.1371/journal.pone.0019379
 solves:
 - P-a-robust-simple-genotyping-by-sequencing-gbs-approach-fo
@@ -193,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

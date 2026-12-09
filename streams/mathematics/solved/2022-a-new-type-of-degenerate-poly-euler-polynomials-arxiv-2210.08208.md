@@ -12,121 +12,134 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: fe14776e2fb53a4597a502be7b1c060563b625751a692bfdaa98e44b53d1b1cb
-one_sentence_insight: Inserting the polylogarithm Li_k(1−e^{−2t}) into the Euler generating function and
-  expanding via Stirling numbers of the second kind yields explicit triple-sum formulas for a new family
-  of poly-Euler polynomials.
-the_trick: The authors decompose Li_k(1−e^{−2t}) into a double series by expanding (1−e^{−2t})^m via Stirling
-  numbers of the second kind, converting a transcendental composition into a tractable power series in
-  t. This double series is then factored so that one factor is the classical Euler-polynomial generating
-  function and the other is a purely combinatorial series, allowing Cauchy product extraction of explicit
+one_sentence_insight: Inserting the polylogarithm Li_k(1−e^{−2t}) into the Euler generating
+  function and expanding via Stirling numbers of the second kind yields explicit triple-sum
+  formulas for a new family of poly-Euler polynomials.
+the_trick: The authors decompose Li_k(1−e^{−2t}) into a double series by expanding
+  (1−e^{−2t})^m via Stirling numbers of the second kind, converting a transcendental
+  composition into a tractable power series in t. This double series is then factored
+  so that one factor is the classical Euler-polynomial generating function and the
+  other is a purely combinatorial series, allowing Cauchy product extraction of explicit
   coefficient formulas.
-counterfactual: Without the Stirling-number bridge, the composition Li_k(1−e^{−2t}) remains an opaque
-  transcendental function of t whose power-series coefficients cannot be extracted by any known method.
-  The generating function stays unexpanded, leaving the poly-Euler polynomials defined but computationally
-  inaccessible.
+counterfactual: Without the Stirling-number bridge, the composition Li_k(1−e^{−2t})
+  remains an opaque transcendental function of t whose power-series coefficients cannot
+  be extracted by any known method. The generating function stays unexpanded, leaving
+  the poly-Euler polynomials defined but computationally inaccessible.
 enabling_conditions:
-- Li_1(1−e^{−2t}) = 2t exactly, so the k=1 case collapses to the classical Euler generating function,
-  providing a clean base-case anchor.
-- Stirling numbers of the second kind S_2(n,m) provide a finite combinatorial expansion of (e^{−2t}−1)^m,
-  converting the transcendental composition into a double power series.
-- The Euler denominator 1/(e^t+1) already appears in the classical Euler-polynomial generating function,
-  so factoring it out isolates a known series.
+- Li_1(1−e^{−2t}) = 2t exactly, so the k=1 case collapses to the classical Euler generating
+  function, providing a clean base-case anchor.
+- Stirling numbers of the second kind S_2(n,m) provide a finite combinatorial expansion
+  of (e^{−2t}−1)^m, converting the transcendental composition into a double power
+  series.
+- The Euler denominator 1/(e^t+1) already appears in the classical Euler-polynomial
+  generating function, so factoring it out isolates a known series.
 problem_structure:
-  objects: Formal power series in t with polynomial coefficients in x; polylogarithm functions Li_k; Stirling
-    numbers of the second kind S_2(n,m); classical Euler and Bernoulli polynomials and numbers; binomial
-    coefficients.
-  unknown: Explicit closed-form coefficient formulas for E_n^{(k)}(x) expressed as finite sums over Stirling
-    numbers, binomial coefficients, and classical Euler or Bernoulli numbers.
-  constraints: The generating function must reduce to classical Euler polynomials at k=1; all identities
-    must hold as formal power-series equalities; the polylogarithm argument 1−e^{−2t} must remain within
-    its convergence domain for formal manipulation.
-  objective: Derive explicit triple-sum formulas for E_n^{(k)}(x), prove structural identities (derivative
-    rule, binomial expansion, recurrence to poly-Bernoulli polynomials), and verify consistency at k=1.
-  regime: Formal power-series regime in a single variable t with integer index n and integer parameter
-    k ≥ 1; no asymptotic or large-n regime is analyzed.
-  invariants: The k=1 specialization to classical Euler polynomials E_n(x); the derivative identity d/dx
-    E_n^{(k)}(x) = n E_{n−1}^{(k)}(x); the binomial expansion E_n^{(k)}(x) = Σ_l C(n,l) E_{n−l}^{(k)}
-    x^l.
+  objects: Formal power series in t with polynomial coefficients in x; polylogarithm
+    functions Li_k; Stirling numbers of the second kind S_2(n,m); classical Euler
+    and Bernoulli polynomials and numbers; binomial coefficients.
+  unknown: Explicit closed-form coefficient formulas for E_n^{(k)}(x) expressed as
+    finite sums over Stirling numbers, binomial coefficients, and classical Euler
+    or Bernoulli numbers.
+  constraints: The generating function must reduce to classical Euler polynomials
+    at k=1; all identities must hold as formal power-series equalities; the polylogarithm
+    argument 1−e^{−2t} must remain within its convergence domain for formal manipulation.
+  objective: Derive explicit triple-sum formulas for E_n^{(k)}(x), prove structural
+    identities (derivative rule, binomial expansion, recurrence to poly-Bernoulli
+    polynomials), and verify consistency at k=1.
+  regime: Formal power-series regime in a single variable t with integer index n and
+    integer parameter k ≥ 1; no asymptotic or large-n regime is analyzed.
+  invariants: The k=1 specialization to classical Euler polynomials E_n(x); the derivative
+    identity d/dx E_n^{(k)}(x) = n E_{n−1}^{(k)}(x); the binomial expansion E_n^{(k)}(x)
+    = Σ_l C(n,l) E_{n−l}^{(k)} x^l.
 failed_attempts:
 - approach: Poly-Bernoulli construction via Li_k(1−e^{−t})/(e^t−1)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: This construction uses the standard exponential kernel e^t and the argument 1−e^{−t},
-    which is structurally incompatible with the Euler-type denominator 1/(t(e^t+1)) and the argument 1−e^{−2t};
-    the resulting generating function cannot be factored into a known polynomial family plus a combinatorial
-    remainder.
+  why_it_failed: This construction uses the standard exponential kernel e^t and the
+    argument 1−e^{−t}, which is structurally incompatible with the Euler-type denominator
+    1/(t(e^t+1)) and the argument 1−e^{−2t}; the resulting generating function cannot
+    be factored into a known polynomial family plus a combinatorial remainder.
   span: s:018
-- approach: Type-2 degenerate poly-Euler polynomials via modified polyexponential Ei_k(log(1+2t))/(t(e_λ(t)+1))
+- approach: Type-2 degenerate poly-Euler polynomials via modified polyexponential
+    Ei_k(log(1+2t))/(t(e_λ(t)+1))
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: This approach substitutes the degenerate exponential e_λ(t) and a different poly-function
-    (polyexponential rather than polylogarithm), producing a generating function whose series expansion
-    does not connect to the classical Euler-polynomial generating function through a clean Stirling-number
-    factorization.
+  why_it_failed: This approach substitutes the degenerate exponential e_λ(t) and a
+    different poly-function (polyexponential rather than polylogarithm), producing
+    a generating function whose series expansion does not connect to the classical
+    Euler-polynomial generating function through a clean Stirling-number factorization.
   span: s:021
 operator_interface:
   requires:
-  - A generating function expressible as a product of a known-series factor and a transcendental-composite
-    factor
-  - The transcendental factor admits a power-series expansion via a known combinatorial basis (e.g., Stirling
-    numbers)
-  - A parameter specialization exists that recovers a classical base case (sanity anchor)
+  - A generating function expressible as a product of a known-series factor and a
+    transcendental-composite factor
+  - The transcendental factor admits a power-series expansion via a known combinatorial
+    basis (e.g., Stirling numbers)
+  - A parameter specialization exists that recovers a classical base case (sanity
+    anchor)
   produces:
-  - Explicit multi-sum closed-form formulas for polynomial coefficients in terms of known combinatorial
-    quantities
-  - Structural identities (derivative rules, recurrences, binomial expansions) derivable from the generating-function
-    factorization
+  - Explicit multi-sum closed-form formulas for polynomial coefficients in terms of
+    known combinatorial quantities
+  - Structural identities (derivative rules, recurrences, binomial expansions) derivable
+    from the generating-function factorization
   conflicts_with:
-  - Generating functions whose transcendental factor lacks a tractable power-series decomposition in the
-    formal variable
-  - Cases where the combinatorial basis expansion diverges or has uncontrolled growth at the evaluation
-    boundary
+  - Generating functions whose transcendental factor lacks a tractable power-series
+    decomposition in the formal variable
+  - Cases where the combinatorial basis expansion diverges or has uncontrolled growth
+    at the evaluation boundary
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A composite generating function is re-expressed as a product of a known-series factor
-    and a combinatorial-basis-expanded factor, enabling closed-form coefficient extraction via convolution.
+  abstract_form: 'A composite generating function is re-expressed as a product of
+    a known-series factor and a combinatorial-basis-expanded factor, enabling closed-form
+    coefficient extraction via convolution.
 
     '
-  before_state: 'A generating function whose transcendental factor is a composition of a special function
-    with an exponential argument, yielding an opaque power series resistant to direct coefficient extraction.
+  before_state: 'A generating function whose transcendental factor is a composition
+    of a special function with an exponential argument, yielding an opaque power series
+    resistant to direct coefficient extraction.
 
     '
-  obstacle: 'The transcendental factor cannot be expanded term-by-term in the formal variable because
-    it is a composition of a transcendental function with an exponential, so no known series identity
-    applies directly to read off coefficients.
+  obstacle: 'The transcendental factor cannot be expanded term-by-term in the formal
+    variable because it is a composition of a transcendental function with an exponential,
+    so no known series identity applies directly to read off coefficients.
 
     '
-  transformation: 'Expand the transcendental factor into a double series using a combinatorial basis (Stirling
-    numbers of the second kind), then factor the full generating function into a product of a recognized
-    generating function and a purely combinatorial series; extract coefficients via Cauchy product convolution.
+  transformation: 'Expand the transcendental factor into a double series using a combinatorial
+    basis (Stirling numbers of the second kind), then factor the full generating function
+    into a product of a recognized generating function and a purely combinatorial
+    series; extract coefficients via Cauchy product convolution.
 
     '
-  invariant_exploited: 'The algebraic identity expressing powers of (e^t − 1) as a Stirling-number-weighted
-    power series in t, which converts a transcendental composition into a tractable double sum; additionally,
-    the specialization at a boundary parameter value collapses the transcendental factor to a linear term,
-    recovering a classical base case.
+  invariant_exploited: 'The algebraic identity expressing powers of (e^t − 1) as a
+    Stirling-number-weighted power series in t, which converts a transcendental composition
+    into a tractable double sum; additionally, the specialization at a boundary parameter
+    value collapses the transcendental factor to a linear term, recovering a classical
+    base case.
 
     '
-  cost_paid: 'The resulting explicit formulas are multi-fold sums (triple sums over binomial coefficients,
-    Stirling numbers, and known polynomial values), so computational complexity grows factorially with
-    the polynomial degree; no convergence analysis is provided at the boundary of the polylogarithm series.
+  cost_paid: 'The resulting explicit formulas are multi-fold sums (triple sums over
+    binomial coefficients, Stirling numbers, and known polynomial values), so computational
+    complexity grows factorially with the polynomial degree; no convergence analysis
+    is provided at the boundary of the polylogarithm series.
 
     '
   preconditions:
-  - The transcendental factor must admit a power-series expansion in the formal variable via a known combinatorial
-    basis
-  - A second factor in the generating function must match a recognized generating function with known
-    coefficients
-  - A parameter specialization must exist that recovers a classical (non-deformed) base case for verification
+  - The transcendental factor must admit a power-series expansion in the formal variable
+    via a known combinatorial basis
+  - A second factor in the generating function must match a recognized generating
+    function with known coefficients
+  - A parameter specialization must exist that recovers a classical (non-deformed)
+    base case for verification
   failure_modes:
-  - If the transcendental factor has no tractable power-series decomposition in the formal variable, the
-    factorization step fails and coefficients remain inaccessible
-  - If the combinatorial basis expansion has uncontrolled growth or divergence at the evaluation boundary,
-    the resulting formulas are formally valid but computationally intractable
-  - If no parameter specialization recovers a classical base case, the sanity-check anchor is lost and
-    errors in the expansion go undetected
+  - If the transcendental factor has no tractable power-series decomposition in the
+    formal variable, the factorization step fails and coefficients remain inaccessible
+  - If the combinatorial basis expansion has uncontrolled growth or divergence at
+    the evaluation boundary, the resulting formulas are formally valid but computationally
+    intractable
+  - If no parameter specialization recovers a classical base case, the sanity-check
+    anchor is lost and errors in the expansion go undetected
 sources:
 - id: ARXIV-2210.08208
   title: A new type of degenerate poly-Euler polynomials
@@ -172,6 +185,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

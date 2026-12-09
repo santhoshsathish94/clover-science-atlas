@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-5636267
 kind: solved_problem
-title: The coefficient of determination R 2 and intra-class correlation coefficient from generalized linear
-  mixed-effects models revisited and expanded
+title: The coefficient of determination R 2 and intra-class correlation coefficient
+  from generalized linear mixed-effects models revisited and expanded
 year: 2017
 streams:
 - mathematics
@@ -13,124 +13,145 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 5f49daa4eb2b0288b36a04d5a64b03622b9b66308e0bd8352f740432dcfb443b
-one_sentence_insight: The delta method maps latent-scale variances to observation-scale variances for
-  any GLMM distribution, enabling universal R² and ICC computation beyond Poisson and binomial.
-the_trick: A first-order Taylor series expansion of the inverse link function converts latent-scale variance
-  into observation-scale variance via the squared derivative of the link, sidestepping the inability to
-  analytically separate overdispersion from distribution-specific variance. For log-linked families, the
-  trigamma function provides an even sharper estimate, and a second-order correction handles Jensen's
+one_sentence_insight: The delta method maps latent-scale variances to observation-scale
+  variances for any GLMM distribution, enabling universal R² and ICC computation beyond
+  Poisson and binomial.
+the_trick: A first-order Taylor series expansion of the inverse link function converts
+  latent-scale variance into observation-scale variance via the squared derivative
+  of the link, sidestepping the inability to analytically separate overdispersion
+  from distribution-specific variance. For log-linked families, the trigamma function
+  provides an even sharper estimate, and a second-order correction handles Jensen's
   inequality bias when back-transforming means.
-counterfactual: Without the delta method, researchers are confined to distribution-specific theoretical
-  variances (like π²/3 for logistic) that may yield inconsistent R² values and cannot be generalized to
-  gamma, negative binomial, or other common biological distributions. Back-transforming the mean alone
-  fails because Jensen's inequality guarantees the transformed mean does not equal the mean of the transformation.
+counterfactual: Without the delta method, researchers are confined to distribution-specific
+  theoretical variances (like π²/3 for logistic) that may yield inconsistent R² values
+  and cannot be generalized to gamma, negative binomial, or other common biological
+  distributions. Back-transforming the mean alone fails because Jensen's inequality
+  guarantees the transformed mean does not equal the mean of the transformation.
 enabling_conditions:
-- The inverse link function must be differentiable so its derivative exists for the Taylor expansion.
-- The latent-scale variance components (random effects, overdispersion) must be estimable from the fitted
-  GLMM.
-- For log-linked distributions, the mean parameter λ should exceed approximately 2 for trigamma accuracy.
+- The inverse link function must be differentiable so its derivative exists for the
+  Taylor expansion.
+- The latent-scale variance components (random effects, overdispersion) must be estimable
+  from the fitted GLMM.
+- For log-linked distributions, the mean parameter λ should exceed approximately 2
+  for trigamma accuracy.
 problem_structure:
-  objects: Generalized linear mixed-effects models with non-Gaussian response distributions (Poisson,
-    binomial, gamma, negative binomial), each paired with a link function mapping a latent linear predictor
-    to the observation scale.
-  unknown: The observation-level residual variance σ²_obs and the resulting variance-partition ratios
-    (R² for fixed and random effects, ICC) on the observation scale.
-  constraints: Variance in non-Gaussian distributions is a function of the mean, not constant; overdispersion
-    cannot always be algebraically separated from distribution-specific variance; Jensen's inequality
-    prevents naive back-transformation of latent-scale quantities.
-  objective: Produce a single unified formula for σ²_obs applicable to any distribution-link combination,
-    then compute R² and ICC as ratios of variance components to total variance.
-  regime: Finite-sample regime typical of biological and ecological datasets; accuracy of the delta method
-    degrades for extreme parameter values or highly nonlinear link functions.
-  invariants: The total variance decomposes additively on the latent scale into fixed-effect, random-effect,
-    and residual components; the delta method scaling factor (squared derivative of the inverse link)
-    is distribution-independent once the link is fixed.
+  objects: Generalized linear mixed-effects models with non-Gaussian response distributions
+    (Poisson, binomial, gamma, negative binomial), each paired with a link function
+    mapping a latent linear predictor to the observation scale.
+  unknown: The observation-level residual variance σ²_obs and the resulting variance-partition
+    ratios (R² for fixed and random effects, ICC) on the observation scale.
+  constraints: Variance in non-Gaussian distributions is a function of the mean, not
+    constant; overdispersion cannot always be algebraically separated from distribution-specific
+    variance; Jensen's inequality prevents naive back-transformation of latent-scale
+    quantities.
+  objective: Produce a single unified formula for σ²_obs applicable to any distribution-link
+    combination, then compute R² and ICC as ratios of variance components to total
+    variance.
+  regime: Finite-sample regime typical of biological and ecological datasets; accuracy
+    of the delta method degrades for extreme parameter values or highly nonlinear
+    link functions.
+  invariants: The total variance decomposes additively on the latent scale into fixed-effect,
+    random-effect, and residual components; the delta method scaling factor (squared
+    derivative of the inverse link) is distribution-independent once the link is fixed.
 failed_attempts:
-- approach: Distribution-specific theoretical variance (e.g., π²/3 for logistic, μ for Poisson) used directly
-    as σ²_obs without mapping to the observation scale.
+- approach: Distribution-specific theoretical variance (e.g., π²/3 for logistic, μ
+    for Poisson) used directly as σ²_obs without mapping to the observation scale.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: For many non-Gaussian families the observation-level variance cannot be cleanly separated
-    into overdispersion and distribution-specific variance, making the theoretical variance an incomplete
-    or inconsistent proxy for total residual variance on the observation scale.
+  why_it_failed: For many non-Gaussian families the observation-level variance cannot
+    be cleanly separated into overdispersion and distribution-specific variance, making
+    the theoretical variance an incomplete or inconsistent proxy for total residual
+    variance on the observation scale.
   span: s:008
-- approach: Naive back-transformation of the latent-scale mean via the inverse link function to compute
-    observation-scale quantities.
+- approach: Naive back-transformation of the latent-scale mean via the inverse link
+    function to compute observation-scale quantities.
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Jensen's inequality guarantees that the expectation of a nonlinear transformation does
-    not equal the transformation of the expectation, so back-transforming the mean without a curvature
-    correction introduces systematic bias in variance estimates.
+  why_it_failed: Jensen's inequality guarantees that the expectation of a nonlinear
+    transformation does not equal the transformation of the expectation, so back-transforming
+    the mean without a curvature correction introduces systematic bias in variance
+    estimates.
   span: s:021
-- approach: Restricting R² and ICC computation exclusively to Poisson and binomial GLMMs where distribution-specific
-    variance formulas were tractable.
+- approach: Restricting R² and ICC computation exclusively to Poisson and binomial
+    GLMMs where distribution-specific variance formulas were tractable.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Common biological data types such as body size (gamma) and parasite loads (negative binomial)
-    were left without any variance-explained summary, because the prior methods had no mechanism to handle
-    families where variance-mean separation is not analytically available.
+  why_it_failed: Common biological data types such as body size (gamma) and parasite
+    loads (negative binomial) were left without any variance-explained summary, because
+    the prior methods had no mechanism to handle families where variance-mean separation
+    is not analytically available.
   span: s:004
 operator_interface:
   requires:
   - A fitted mixed-effects model with known distribution family and link function
-  - Estimated variance components on the latent (link) scale (random-effect variances, overdispersion)
-  - A differentiable inverse link function g⁻¹ (or a known trigamma closed form for log-link families)
+  - Estimated variance components on the latent (link) scale (random-effect variances,
+    overdispersion)
+  - A differentiable inverse link function g⁻¹ (or a known trigamma closed form for
+    log-link families)
   produces:
   - Observation-scale variance σ²_obs for any distribution family and link function
   - Proportional variance decomposition (R² and ICC) on the observation scale
   conflicts_with:
-  - Distributions where the inverse link is non-differentiable or where first-order Taylor error dominates
-    (extreme parameter values, λ ≤ 2 for trigamma)
-  - Models where latent-scale variance components are not additively separable (e.g., certain correlated
-    random-effects structures)
+  - Distributions where the inverse link is non-differentiable or where first-order
+    Taylor error dominates (extreme parameter values, λ ≤ 2 for trigamma)
+  - Models where latent-scale variance components are not additively separable (e.g.,
+    certain correlated random-effects structures)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: nonlinear_scale_variance_projection
-  abstract_form: 'Map variance components from a latent (link) scale to the observation scale via local
-    linearization of the inverse link function, then compute proportional variance ratios to yield a scale-consistent
-    decomposition of explained vs. unexplained variation.
+  abstract_form: 'Map variance components from a latent (link) scale to the observation
+    scale via local linearization of the inverse link function, then compute proportional
+    variance ratios to yield a scale-consistent decomposition of explained vs. unexplained
+    variation.
 
     '
-  before_state: 'A fitted model whose variance components (random effects, overdispersion, residual) are
-    defined only on a latent scale connected to observations through a nonlinear link function, making
-    direct variance decomposition on the observation scale impossible.
+  before_state: 'A fitted model whose variance components (random effects, overdispersion,
+    residual) are defined only on a latent scale connected to observations through
+    a nonlinear link function, making direct variance decomposition on the observation
+    scale impossible.
 
     '
-  obstacle: 'The observation-scale variance is a nonlinear function of the latent-scale mean (mean-dependent
-    variance), and naive back-transformation of the mean via the inverse link introduces Jensen''s inequality
-    bias, so the latent-to-observation variance mapping is neither additive nor straightforward.
+  obstacle: 'The observation-scale variance is a nonlinear function of the latent-scale
+    mean (mean-dependent variance), and naive back-transformation of the mean via
+    the inverse link introduces Jensen''s inequality bias, so the latent-to-observation
+    variance mapping is neither additive nor straightforward.
 
     '
-  transformation: 'Apply a first-order Taylor expansion (delta method) of the inverse link function g⁻¹
-    around the latent mean to approximate the observation-scale variance as [g⁻¹′(μ)]² × Var(latent);
-    for log-link families, substitute the exact trigamma function for higher accuracy; apply second-order
-    delta method or simulation to correct the mean for Jensen''s inequality bias.
+  transformation: 'Apply a first-order Taylor expansion (delta method) of the inverse
+    link function g⁻¹ around the latent mean to approximate the observation-scale
+    variance as [g⁻¹′(μ)]² × Var(latent); for log-link families, substitute the exact
+    trigamma function for higher accuracy; apply second-order delta method or simulation
+    to correct the mean for Jensen''s inequality bias.
 
     '
-  invariant_exploited: 'Local linearity of a differentiable function: for any smooth g⁻¹, Var(g⁻¹(X))
-    ≈ [g⁻¹′(E[X])]² Var(X) to first order, enabling a deterministic algebraic mapping from latent to observation
-    scale without requiring closed-form distribution-specific variance separation.
+  invariant_exploited: 'Local linearity of a differentiable function: for any smooth
+    g⁻¹, Var(g⁻¹(X)) ≈ [g⁻¹′(E[X])]² Var(X) to first order, enabling a deterministic
+    algebraic mapping from latent to observation scale without requiring closed-form
+    distribution-specific variance separation.
 
     '
-  cost_paid: 'First-order Taylor truncation error (grows with curvature of g⁻¹ and spread of latent distribution);
-    second-order bias correction adds computational overhead; trigamma alternative is exact only for specific
-    distribution families and degrades for small means (λ ≤ 2).
+  cost_paid: 'First-order Taylor truncation error (grows with curvature of g⁻¹ and
+    spread of latent distribution); second-order bias correction adds computational
+    overhead; trigamma alternative is exact only for specific distribution families
+    and degrades for small means (λ ≤ 2).
 
     '
   preconditions:
   - The inverse link function g⁻¹ must be differentiable at the latent mean
-  - Latent-scale variance components must be additively decomposable (fixed + random + overdispersion)
+  - Latent-scale variance components must be additively decomposable (fixed + random
+    + overdispersion)
   - The latent distribution must have finite variance
   failure_modes:
-  - Highly nonlinear link functions or extreme parameter values where first-order Taylor approximation
-    is inaccurate
-  - Distribution families where overdispersion cannot be separated from distribution-specific variance
-    even on the latent scale
-  - Trigamma approximation applied outside its valid regime (e.g., λ ≤ 2 for log-link families)
+  - Highly nonlinear link functions or extreme parameter values where first-order
+    Taylor approximation is inaccurate
+  - Distribution families where overdispersion cannot be separated from distribution-specific
+    variance even on the latent scale
+  - Trigamma approximation applied outside its valid regime (e.g., λ ≤ 2 for log-link
+    families)
 sources:
 - id: PMC-5636267
-  title: The coefficient of determination R 2 and intra-class correlation coefficient from generalized
-    linear mixed-effects models revisited and expanded
+  title: The coefficient of determination R 2 and intra-class correlation coefficient
+    from generalized linear mixed-effects models revisited and expanded
   url: https://doi.org/10.1098/rsif.2017.0213
 solves:
 - P-the-coefficient-of-determination-r-2-and-intra-class-cor
@@ -143,9 +164,10 @@ breaks_obstacle:
 depends_on:
 - id: PMC-4368045
   span: s:002
-  reason: This paper explicitly extends Nakagawa & Schielzeth's R²_GLMM framework (the prior work) to
-    random slopes models; the recalled node confirms the trace-of-ZΣ Z′ generalization of latent variance
-    components that feeds into the total latent variance computed here.
+  reason: This paper explicitly extends Nakagawa & Schielzeth's R²_GLMM framework
+    (the prior work) to random slopes models; the recalled node confirms the trace-of-ZΣ
+    Z′ generalization of latent variance components that feeds into the total latent
+    variance computed here.
 combines_with:
 - W1951724000
 provenance:
@@ -178,6 +200,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

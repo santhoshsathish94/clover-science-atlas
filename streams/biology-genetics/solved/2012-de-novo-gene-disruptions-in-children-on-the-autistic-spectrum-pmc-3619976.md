@@ -12,147 +12,168 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 88ff07862d8186763e2f5f69b3d59930c46b86eb5ab8f1287b6714321f9c4806
-one_sentence_insight: Only gene-disrupting de novo mutations (nonsense, splice-site, frameshift) are twice
-  as frequent in autistic children versus unaffected siblings, pointing to roughly 350–400 autism susceptibility
-  genes.
-the_trick: By sequencing complete family quads (affected child, unaffected sibling, both parents) and
-  applying strict multinomial-likelihood and chi-square germline-model filters with PCR validation, the
-  team isolated de novo mutations and then classified each by functional type. This revealed that only
-  mutations likely to destroy gene function—nonsense, splice-site, and frameshift indels—carry a statistically
-  significant excess in affected children (59 vs. 28, p = 0.001), while missense and synonymous mutations
-  show no differential.
-counterfactual: Had the study counted all de novo mutations indiscriminately, the null result for missense
-  mutations (207 probands vs. 207 siblings) would have diluted the strong LGD signal, masking the true
-  contribution of gene-disrupting events to autism. Without the within-family quad design, chance parental
-  allele undersampling would have inflated false-positive de novo calls, destroying the signal-to-noise
+one_sentence_insight: Only gene-disrupting de novo mutations (nonsense, splice-site,
+  frameshift) are twice as frequent in autistic children versus unaffected siblings,
+  pointing to roughly 350–400 autism susceptibility genes.
+the_trick: By sequencing complete family quads (affected child, unaffected sibling,
+  both parents) and applying strict multinomial-likelihood and chi-square germline-model
+  filters with PCR validation, the team isolated de novo mutations and then classified
+  each by functional type. This revealed that only mutations likely to destroy gene
+  function—nonsense, splice-site, and frameshift indels—carry a statistically significant
+  excess in affected children (59 vs. 28, p = 0.001), while missense and synonymous
+  mutations show no differential.
+counterfactual: Had the study counted all de novo mutations indiscriminately, the
+  null result for missense mutations (207 probands vs. 207 siblings) would have diluted
+  the strong LGD signal, masking the true contribution of gene-disrupting events to
+  autism. Without the within-family quad design, chance parental allele undersampling
+  would have inflated false-positive de novo calls, destroying the signal-to-noise
   ratio needed to detect real differences.
 enabling_conditions:
-- Simons Simplex Collection providing 343 family quads with affected proband, unaffected sibling, and
-  both parents for within-family comparison
-- Whole-exome sequencing with extended 43.8 Mb target (20 bp flanking regions) to capture splice-site
-  mutations alongside 36.0 Mb coding sequence
-- Rigorous de novo filtering pipeline combining multinomial likelihood test, chi-square germline-model
-  test, and de Bruijn graph microassembly for indel confirmation
-- Experimental PCR validation of every candidate de novo call across all family members, achieving 89/89
-  SNV and 47/49 indel confirmation rates
-- Functional classification of mutations into synonymous, missense, nonsense, splice-site, and frameshift
-  categories enabling type-specific comparison
+- Simons Simplex Collection providing 343 family quads with affected proband, unaffected
+  sibling, and both parents for within-family comparison
+- Whole-exome sequencing with extended 43.8 Mb target (20 bp flanking regions) to
+  capture splice-site mutations alongside 36.0 Mb coding sequence
+- Rigorous de novo filtering pipeline combining multinomial likelihood test, chi-square
+  germline-model test, and de Bruijn graph microassembly for indel confirmation
+- Experimental PCR validation of every candidate de novo call across all family members,
+  achieving 89/89 SNV and 47/49 indel confirmation rates
+- Functional classification of mutations into synonymous, missense, nonsense, splice-site,
+  and frameshift categories enabling type-specific comparison
 problem_structure:
-  objects: De novo single-nucleotide variants (SNVs) and small insertions/deletions (indels) arising in
-    the germline of a single affected child, classified by functional impact on the encoded protein (synonymous,
-    missense, nonsense, splice-site, frameshift). Each mutation is observed within a family quad context
-    (proband, unaffected sibling, father, mother).
-  unknown: The set and relative frequency of de novo likely gene-disrupting (LGD) mutations that contribute
-    to autism susceptibility, and the total number of such susceptibility genes (estimated at 350–400).
-  constraints: Each de novo call must survive a multinomial likelihood threshold and chi-square germline-model
-    test to exclude parental allele undersampling artifacts. Only mutations within the 43.8 Mb exome-capture
-    target (including 20 bp splice flanks) at ≥20× coverage are observable. The Simons Simplex Collection
-    is skewed toward higher-functioning cases with a 6:1 male-to-female ratio, limiting generalizability.
-  objective: Identify whether specific classes of de novo mutations are enriched in affected children
-    relative to unaffected siblings within the same families, thereby isolating the functional class of
-    de novo events that contributes to autism risk.
-  regime: Whole-exome scale (~36–44 Mb coding target) across 343 simplex families, with per-individual
-    coverage at ≥20× and a de novo SNV rate of approximately 2.0 × 10⁻⁸ per base pair (~120 mutations
-    per diploid genome per generation).
-  invariants: Each family contributes exactly one affected proband and one unaffected sibling sharing
-    the same parental germline, so any de novo mutation in the proband absent in the sibling and both
-    parents is by definition a new germline event. Paternal age is the dominant driver of de novo SNV
-    count (confirmed by haplotype tracing and age-bin analysis, p = 0.013).
+  objects: De novo single-nucleotide variants (SNVs) and small insertions/deletions
+    (indels) arising in the germline of a single affected child, classified by functional
+    impact on the encoded protein (synonymous, missense, nonsense, splice-site, frameshift).
+    Each mutation is observed within a family quad context (proband, unaffected sibling,
+    father, mother).
+  unknown: The set and relative frequency of de novo likely gene-disrupting (LGD)
+    mutations that contribute to autism susceptibility, and the total number of such
+    susceptibility genes (estimated at 350–400).
+  constraints: Each de novo call must survive a multinomial likelihood threshold and
+    chi-square germline-model test to exclude parental allele undersampling artifacts.
+    Only mutations within the 43.8 Mb exome-capture target (including 20 bp splice
+    flanks) at ≥20× coverage are observable. The Simons Simplex Collection is skewed
+    toward higher-functioning cases with a 6:1 male-to-female ratio, limiting generalizability.
+  objective: Identify whether specific classes of de novo mutations are enriched in
+    affected children relative to unaffected siblings within the same families, thereby
+    isolating the functional class of de novo events that contributes to autism risk.
+  regime: Whole-exome scale (~36–44 Mb coding target) across 343 simplex families,
+    with per-individual coverage at ≥20× and a de novo SNV rate of approximately 2.0
+    × 10⁻⁸ per base pair (~120 mutations per diploid genome per generation).
+  invariants: Each family contributes exactly one affected proband and one unaffected
+    sibling sharing the same parental germline, so any de novo mutation in the proband
+    absent in the sibling and both parents is by definition a new germline event.
+    Paternal age is the dominant driver of de novo SNV count (confirmed by haplotype
+    tracing and age-bin analysis, p = 0.013).
 failed_attempts:
-- approach: Copy number variation (CNV) studies identifying broad genomic deletions and duplications
+- approach: Copy number variation (CNV) studies identifying broad genomic deletions
+    and duplications
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: CNV studies identified broad genomic regions spanning many genes but could not resolve
-    which specific gene within a deleted or duplicated segment was causal, leaving researchers to rely
-    on educated guessing or network analysis rather than direct gene-level attribution.
+  why_it_failed: CNV studies identified broad genomic regions spanning many genes
+    but could not resolve which specific gene within a deleted or duplicated segment
+    was causal, leaving researchers to rely on educated guessing or network analysis
+    rather than direct gene-level attribution.
   span: s:003
 - approach: Unclassified de novo mutation counting without functional-type stratification
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without whole-exome sequencing of family quads, there was no way to classify de novo
-    mutations by functional type—synonymous, missense, nonsense, splice-site, or frameshift—and therefore
-    no way to test whether only certain mutation classes contributed to autism, making the critical distinction
-    between gene-disrupting and functionally neutral events unobservable.
+  why_it_failed: Without whole-exome sequencing of family quads, there was no way
+    to classify de novo mutations by functional type—synonymous, missense, nonsense,
+    splice-site, or frameshift—and therefore no way to test whether only certain mutation
+    classes contributed to autism, making the critical distinction between gene-disrupting
+    and functionally neutral events unobservable.
   span: s:004
-- approach: Naive de novo calling without rigorous likelihood thresholds or experimental validation
+- approach: Naive de novo calling without rigorous likelihood thresholds or experimental
+    validation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Chance undersampling of a parental allele could make a common polymorphism appear as
-    a de novo mutation, so without rigorous likelihood thresholds and experimental validation, the signal-to-noise
-    ratio would have been too low to detect real differences between affected and unaffected children.
+  why_it_failed: Chance undersampling of a parental allele could make a common polymorphism
+    appear as a de novo mutation, so without rigorous likelihood thresholds and experimental
+    validation, the signal-to-noise ratio would have been too low to detect real differences
+    between affected and unaffected children.
   span: s:008
 operator_interface:
   requires:
-  - A matched-pair or within-family design where each case unit has a genetically related control unit
-    sharing the same parental background
-  - Ability to classify each observed event into discrete functional-consequence categories (e.g., by
-    predicted impact on the product of a generative process)
-  - Sufficient per-unit coverage or sampling depth to call events reliably in every family member
+  - A matched-pair or within-family design where each case unit has a genetically
+    related control unit sharing the same parental background
+  - Ability to classify each observed event into discrete functional-consequence categories
+    (e.g., by predicted impact on the product of a generative process)
+  - Sufficient per-unit coverage or sampling depth to call events reliably in every
+    family member
   produces:
-  - A per-category differential count between cases and controls, with statistical significance per category
-    rather than a single undifferentiated aggregate
-  - A ranked list of candidate causal events filtered to the category (or categories) showing significant
-    excess in cases
+  - A per-category differential count between cases and controls, with statistical
+    significance per category rather than a single undifferentiated aggregate
+  - A ranked list of candidate causal events filtered to the category (or categories)
+    showing significant excess in cases
   conflicts_with:
-  - Designs lacking a genetically matched control (e.g., unrelated case-only cohorts), where within-family
-    differencing is impossible
-  - Systems where the functional-consequence classification is ambiguous or continuous (e.g., regulatory
-    variants with graded effects), preventing clean categorical stratification
+  - Designs lacking a genetically matched control (e.g., unrelated case-only cohorts),
+    where within-family differencing is impossible
+  - Systems where the functional-consequence classification is ambiguous or continuous
+    (e.g., regulatory variants with graded effects), preventing clean categorical
+    stratification
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: functional_stratified_differential_counting
-  abstract_form: 'Partition heterogeneous events into functional-consequence categories, then apply a
-    within-family differential count test per category to isolate the category carrying a significant
-    case-control excess while discarding categories at baseline rate.
+  abstract_form: 'Partition heterogeneous events into functional-consequence categories,
+    then apply a within-family differential count test per category to isolate the
+    category carrying a significant case-control excess while discarding categories
+    at baseline rate.
 
     '
-  before_state: 'A heterogeneous pool of candidate events (mutations, structural variants, etc.) observed
-    in cases and matched controls, with no principled way to distinguish which subset is causal because
-    all events are mixed together in a single aggregate count.
+  before_state: 'A heterogeneous pool of candidate events (mutations, structural variants,
+    etc.) observed in cases and matched controls, with no principled way to distinguish
+    which subset is causal because all events are mixed together in a single aggregate
+    count.
 
     '
-  obstacle: 'When causal events are a minority subset of a larger pool of functionally neutral events,
-    an undifferentiated aggregate count dilutes the causal signal toward the null; the signal-to-noise
-    ratio decreases as the proportion of neutral events increases, making the true effect undetectable
-    regardless of sample size.
+  obstacle: 'When causal events are a minority subset of a larger pool of functionally
+    neutral events, an undifferentiated aggregate count dilutes the causal signal
+    toward the null; the signal-to-noise ratio decreases as the proportion of neutral
+    events increases, making the true effect undetectable regardless of sample size.
 
     '
-  transformation: '(1) Classify each event into discrete functional-consequence bins based on predicted
-    impact on the generative product (e.g., loss-of-function vs. missense vs. synonymous). (2) Count events
-    per bin in cases and matched controls independently. (3) Apply a binomial or rate-ratio test per bin
-    under the null of equal rates. (4) Report only bins with statistically significant excess in cases
-    as candidate causal signals.
+  transformation: '(1) Classify each event into discrete functional-consequence bins
+    based on predicted impact on the generative product (e.g., loss-of-function vs.
+    missense vs. synonymous). (2) Count events per bin in cases and matched controls
+    independently. (3) Apply a binomial or rate-ratio test per bin under the null
+    of equal rates. (4) Report only bins with statistically significant excess in
+    cases as candidate causal signals.
 
     '
-  invariant_exploited: 'Functional-consequence categories are approximately orthogonal with respect to
-    causal contribution: events in a neutral category (e.g., synonymous) are expected to occur at equal
-    rates in cases and controls under the null, providing a built-in negative control; events in a damaging
-    category are expected to be enriched in cases if causal. The within-family design further cancels
-    shared genetic background, isolating the de novo component.
+  invariant_exploited: 'Functional-consequence categories are approximately orthogonal
+    with respect to causal contribution: events in a neutral category (e.g., synonymous)
+    are expected to occur at equal rates in cases and controls under the null, providing
+    a built-in negative control; events in a damaging category are expected to be
+    enriched in cases if causal. The within-family design further cancels shared genetic
+    background, isolating the de novo component.
 
     '
-  cost_paid: 'Requires family-level (or matched-pair) sequencing of all members, multiplying per-unit
-    cost by family size. Requires a validated functional-consequence annotation pipeline whose accuracy
-    bounds the stratification quality. Statistical power is reduced for any individual category relative
-    to an undifferentiated test, but the gain in signal specificity more than compensates when the causal
-    fraction is small.
+  cost_paid: 'Requires family-level (or matched-pair) sequencing of all members, multiplying
+    per-unit cost by family size. Requires a validated functional-consequence annotation
+    pipeline whose accuracy bounds the stratification quality. Statistical power is
+    reduced for any individual category relative to an undifferentiated test, but
+    the gain in signal specificity more than compensates when the causal fraction
+    is small.
 
     '
   preconditions:
-  - Events must be classifiable into at least two discrete functional-consequence categories with known
-    baseline (null) rates
-  - A matched-pair or within-family design must be available so that shared background variation cancels
-  - Per-unit event-calling accuracy must be high enough that misclassification does not blur category
-    boundaries (false-positive rate per call must be low)
+  - Events must be classifiable into at least two discrete functional-consequence
+    categories with known baseline (null) rates
+  - A matched-pair or within-family design must be available so that shared background
+    variation cancels
+  - Per-unit event-calling accuracy must be high enough that misclassification does
+    not blur category boundaries (false-positive rate per call must be low)
   failure_modes:
-  - If the causal signal is distributed across multiple categories (e.g., both loss-of-function and specific
-    missense classes contribute), stratification into too-few bins will miss the signal in the finer-grained
-    bin, and stratification into too-many bins will lose power to multiple-testing correction
-  - If functional-consequence annotation is inaccurate (e.g., a variant called synonymous is actually
-    splice-disrupting), the stratification boundary is wrong and signal leaks across bins
-  - If the matched-control design is absent or the genetic background is not shared, the within-family
-    differencing that cancels confounders is unavailable, and the operator reduces to a simple case-control
-    rate comparison with no noise cancellation
+  - If the causal signal is distributed across multiple categories (e.g., both loss-of-function
+    and specific missense classes contribute), stratification into too-few bins will
+    miss the signal in the finer-grained bin, and stratification into too-many bins
+    will lose power to multiple-testing correction
+  - If functional-consequence annotation is inaccurate (e.g., a variant called synonymous
+    is actually splice-disrupting), the stratification boundary is wrong and signal
+    leaks across bins
+  - If the matched-control design is absent or the genetic background is not shared,
+    the within-family differencing that cancels confounders is unavailable, and the
+    operator reduces to a simple case-control rate comparison with no noise cancellation
 sources:
 - id: PMC-3619976
   title: De Novo Gene Disruptions in Children on the Autistic Spectrum
@@ -197,6 +218,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

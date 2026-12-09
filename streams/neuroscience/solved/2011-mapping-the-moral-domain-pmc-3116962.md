@@ -12,145 +12,168 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 48a4a5a1c5002573409e9320be3760698a9e6d87ee65600ec3ab98f99a0d1076
-one_sentence_insight: Morality spans five evolutionarily grounded foundations—harm, fairness, loyalty,
-  authority, purity—measured by a validated 30-item scale across 34,476 people.
-the_trick: Instead of defining morality by specific content (justice, rights), the authors defined it
-  by function—interlocking psychological mechanisms that suppress selfishness and enable cooperative social
-  life—then identified five evolutionarily plausible foundations common across cultures. They built a
-  dual-format questionnaire (relevance and judgment items) validated through exhaustive combinatorial
-  item selection against external criteria, and confirmed a five-factor structure via comparative structural
-  equation modeling across 11 world regions.
-counterfactual: Without the functionalist redefinition, moral psychology would have remained confined
-  to harm and fairness dilemmas, missing the binding foundations that predict political ideology, intergroup
-  attitudes, and prejudice with an average incremental ΔR² = 8% beyond broad values scales. Without the
-  dual-format item design and combinatorial selection, the scale would have suffered from item redundancy
+one_sentence_insight: Morality spans five evolutionarily grounded foundations—harm,
+  fairness, loyalty, authority, purity—measured by a validated 30-item scale across
+  34,476 people.
+the_trick: Instead of defining morality by specific content (justice, rights), the
+  authors defined it by function—interlocking psychological mechanisms that suppress
+  selfishness and enable cooperative social life—then identified five evolutionarily
+  plausible foundations common across cultures. They built a dual-format questionnaire
+  (relevance and judgment items) validated through exhaustive combinatorial item selection
+  against external criteria, and confirmed a five-factor structure via comparative
+  structural equation modeling across 11 world regions.
+counterfactual: Without the functionalist redefinition, moral psychology would have
+  remained confined to harm and fairness dilemmas, missing the binding foundations
+  that predict political ideology, intergroup attitudes, and prejudice with an average
+  incremental ΔR² = 8% beyond broad values scales. Without the dual-format item design
+  and combinatorial selection, the scale would have suffered from item redundancy
   inflating internal consistency at the cost of conceptual breadth.
 enabling_conditions:
 - Function-based definition of morality decoupled from Enlightenment content restrictions
 - Evolutionary psychology and anthropology providing candidate universal foundations
 - Large heterogeneous web-based samples (up to 34,476) enabling robust factor analysis
-- Novel combinatorial item selection criterion maximizing external validity over internal consistency
+- Novel combinatorial item selection criterion maximizing external validity over internal
+  consistency
 - Dual response formats (relevance and judgment) reducing response-set variance
 - Comparative structural equation modeling framework for model selection
 problem_structure:
-  objects: Moral intuitions as evolved psychological mechanisms; questionnaire items as observable indicators;
-    latent moral foundations as unobservable constructs; criterion scales as external validity anchors.
-  unknown: The number, content, and cross-cultural stability of latent moral foundations, plus a reliable
-    measurement instrument capturing the full moral domain.
-  constraints: Items must cover each foundation's full conceptual scope without redundancy; the scale
-    must distinguish moral values from general values; factor structure must hold across diverse cultural
-    and political populations; internal consistency is deliberately traded for breadth.
-  objective: Identify a parsimonious yet comprehensive factor structure of moral concerns and validate
-    it through convergent, discriminant, incremental, and cross-cultural predictive validity.
-  regime: Large-sample psychometric regime (N > 30,000) with cross-cultural generalization; web-based
-    convenience sampling with demographic skew toward U.S., white, male, educated participants.
-  invariants: Five intercorrelated but separable moral foundations; same-foundation correlations substantially
-    exceed different-foundation correlations (ratio ≈ 3.4); five-factor model outperforms one-, two-,
-    and three-factor alternatives across all tested regions.
+  objects: Moral intuitions as evolved psychological mechanisms; questionnaire items
+    as observable indicators; latent moral foundations as unobservable constructs;
+    criterion scales as external validity anchors.
+  unknown: The number, content, and cross-cultural stability of latent moral foundations,
+    plus a reliable measurement instrument capturing the full moral domain.
+  constraints: Items must cover each foundation's full conceptual scope without redundancy;
+    the scale must distinguish moral values from general values; factor structure
+    must hold across diverse cultural and political populations; internal consistency
+    is deliberately traded for breadth.
+  objective: Identify a parsimonious yet comprehensive factor structure of moral concerns
+    and validate it through convergent, discriminant, incremental, and cross-cultural
+    predictive validity.
+  regime: Large-sample psychometric regime (N > 30,000) with cross-cultural generalization;
+    web-based convenience sampling with demographic skew toward U.S., white, male,
+    educated participants.
+  invariants: Five intercorrelated but separable moral foundations; same-foundation
+    correlations substantially exceed different-foundation correlations (ratio ≈ 3.4);
+    five-factor model outperforms one-, two-, and three-factor alternatives across
+    all tested regions.
 failed_attempts:
-- approach: Kohlberg and Turiel stage-based moral reasoning frameworks restricting the moral domain to
-    justice, rights, and welfare
+- approach: Kohlberg and Turiel stage-based moral reasoning frameworks restricting
+    the moral domain to justice, rights, and welfare
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These frameworks treated group-level concerns like authority, loyalty, and tradition
-    as immature "law and order" thinking (Stage 4) that mature reasoners should transcend, making them
-    structurally unable to capture moral concerns about purity, hierarchy, and group binding that large
-    populations actually consider moral.
+  why_it_failed: These frameworks treated group-level concerns like authority, loyalty,
+    and tradition as immature "law and order" thinking (Stage 4) that mature reasoners
+    should transcend, making them structurally unable to capture moral concerns about
+    purity, hierarchy, and group binding that large populations actually consider
+    moral.
   span: s:004
-- approach: Enlightenment-derived operationalization of morality as harm, fairness, rights, and welfare
-    (Kant through Mill to Rawls)
+- approach: Enlightenment-derived operationalization of morality as harm, fairness,
+    rights, and welfare (Kant through Mill to Rawls)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: This philosophical tradition privileged individual autonomy and worked well among educated,
-    politically liberal Westerners but failed to capture moral concerns about spiritual purity, hierarchical
-    role fulfillment, and group loyalty found cross-culturally and among conservatives.
+  why_it_failed: This philosophical tradition privileged individual autonomy and worked
+    well among educated, politically liberal Westerners but failed to capture moral
+    concerns about spiritual purity, hierarchical role fulfillment, and group loyalty
+    found cross-culturally and among conservatives.
   span: s:003
 - approach: Broad values inventories such as the Schwartz Values Scale
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These inventories covered broader ground but mixed moral values with non-moral ones like
-    hedonism and achievement, and were not grounded in an evolutionary theory explaining why certain moral
-    intuitions exist, making it impossible to distinguish which values were specifically moral versus
-    general guiding principles.
+  why_it_failed: These inventories covered broader ground but mixed moral values with
+    non-moral ones like hedonism and achievement, and were not grounded in an evolutionary
+    theory explaining why certain moral intuitions exist, making it impossible to
+    distinguish which values were specifically moral versus general guiding principles.
   span: s:011
 operator_interface:
   requires:
-  - A domain previously defined only by a narrow philosophical tradition with no functional criterion
-    for membership
-  - A candidate set of sub-dimensions grounded in an independent theoretical framework (e.g., evolutionary
-    or functional)
-  - Large heterogeneous samples sufficient for stable factor-analytic model comparison and item-combination
-    search
+  - A domain previously defined only by a narrow philosophical tradition with no functional
+    criterion for membership
+  - A candidate set of sub-dimensions grounded in an independent theoretical framework
+    (e.g., evolutionary or functional)
+  - Large heterogeneous samples sufficient for stable factor-analytic model comparison
+    and item-combination search
   produces:
-  - A validated multi-factor measurement instrument whose factors are empirically distinguishable (same-factor
-    >> different-factor correlations) and incrementally predictive beyond existing broad measures
-  - A revised domain definition that is function-based rather than content-based, admitting previously
-    excluded phenomena
+  - A validated multi-factor measurement instrument whose factors are empirically
+    distinguishable (same-factor >> different-factor correlations) and incrementally
+    predictive beyond existing broad measures
+  - A revised domain definition that is function-based rather than content-based,
+    admitting previously excluded phenomena
   conflicts_with:
-  - Populations for whom the identified sub-dimensions do not map onto culturally salient domain boundaries
-  - Domains where sub-dimensions are genuinely unidimensional (five-factor model offers no fit improvement
-    over one-factor)
-  - Sampling frames with severe demographic skew that inflate cross-context generalizability claims
+  - Populations for whom the identified sub-dimensions do not map onto culturally
+    salient domain boundaries
+  - Domains where sub-dimensions are genuinely unidimensional (five-factor model offers
+    no fit improvement over one-factor)
+  - Sampling frames with severe demographic skew that inflate cross-context generalizability
+    claims
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: functional_redefinition_with_empirical_factor_decomposition
-  abstract_form: 'Replace a content-based domain definition with a function-based definition, then discover
-    the latent factor structure of that function empirically via comparative model fitting and exhaustive
-    item-combination optimization against external criteria.
+  abstract_form: 'Replace a content-based domain definition with a function-based
+    definition, then discover the latent factor structure of that function empirically
+    via comparative model fitting and exhaustive item-combination optimization against
+    external criteria.
 
     '
-  before_state: 'A domain is circumscribed by a philosophical tradition that privileges a narrow subset
-    of phenomena (e.g., justice, rights, welfare). Existing instruments measure only this subset, systematically
-    excluding phenomena that large populations treat as within-domain. No criterion exists for deciding
-    which candidate values or norms belong to the domain versus outside it.
+  before_state: 'A domain is circumscribed by a philosophical tradition that privileges
+    a narrow subset of phenomena (e.g., justice, rights, welfare). Existing instruments
+    measure only this subset, systematically excluding phenomena that large populations
+    treat as within-domain. No criterion exists for deciding which candidate values
+    or norms belong to the domain versus outside it.
 
     '
-  obstacle: 'The inherited domain definition is circular: it defines the domain by its content, then uses
-    the domain to validate which content is in-scope, creating a closed loop that excludes alternative
-    phenomena by fiat rather than evidence. Broad measures (e.g., general values inventories) capture
-    the excluded phenomena but conflate them with non-domain constructs, offering no principled boundary.
+  obstacle: 'The inherited domain definition is circular: it defines the domain by
+    its content, then uses the domain to validate which content is in-scope, creating
+    a closed loop that excludes alternative phenomena by fiat rather than evidence.
+    Broad measures (e.g., general values inventories) capture the excluded phenomena
+    but conflate them with non-domain constructs, offering no principled boundary.
 
     '
-  transformation: '(1) Redefine the domain functionally—as whatever set of mechanisms serves a specified
-    adaptive function—thereby admitting all candidate phenomena. (2) Survey an independent theoretical
-    framework to generate a candidate set of sub-dimensions. (3) Build measurement items for each candidate
-    sub-dimension in multiple response formats. (4) Select items by exhaustively testing every combination
-    against external criteria to maximize convergent + discriminant validity rather than internal consistency
-    alone. (5) Compare factor-analytic models (1-factor through k-factor) via structural equation modeling
-    to identify the empirically optimal number of intercorrelated sub-dimensions. (6) Validate incremental
-    predictive power beyond existing broad measures.
+  transformation: '(1) Redefine the domain functionally—as whatever set of mechanisms
+    serves a specified adaptive function—thereby admitting all candidate phenomena.
+    (2) Survey an independent theoretical framework to generate a candidate set of
+    sub-dimensions. (3) Build measurement items for each candidate sub-dimension in
+    multiple response formats. (4) Select items by exhaustively testing every combination
+    against external criteria to maximize convergent + discriminant validity rather
+    than internal consistency alone. (5) Compare factor-analytic models (1-factor
+    through k-factor) via structural equation modeling to identify the empirically
+    optimal number of intercorrelated sub-dimensions. (6) Validate incremental predictive
+    power beyond existing broad measures.
 
     '
-  invariant_exploited: 'The discriminant-validity identity: if two measurement formats targeting the same
-    latent sub-dimension correlate substantially more strongly with each other than formats targeting
-    different sub-dimensions (same-factor r >> different-factor r), then the sub-dimensions are empirically
-    separable regardless of their philosophical provenance. This ratio-based separability criterion is
+  invariant_exploited: 'The discriminant-validity identity: if two measurement formats
+    targeting the same latent sub-dimension correlate substantially more strongly
+    with each other than formats targeting different sub-dimensions (same-factor r
+    >> different-factor r), then the sub-dimensions are empirically separable regardless
+    of their philosophical provenance. This ratio-based separability criterion is
     invariant to the content of the sub-dimensions.
 
     '
-  cost_paid: 'Deliberately lower internal consistency (Cronbach''s alpha) per sub-dimension because items
-    are chosen for conceptual breadth rather than redundancy; larger sample sizes required for stable
-    factor comparison and exhaustive item-combination search; cross-context validation requires demographically
-    diverse samples that may be unavailable.
+  cost_paid: 'Deliberately lower internal consistency (Cronbach''s alpha) per sub-dimension
+    because items are chosen for conceptual breadth rather than redundancy; larger
+    sample sizes required for stable factor comparison and exhaustive item-combination
+    search; cross-context validation requires demographically diverse samples that
+    may be unavailable.
 
     '
   preconditions:
-  - A candidate set of sub-dimensions can be generated from an independent theoretical framework (not
-    circularly from the domain itself)
-  - Each candidate sub-dimension is measurable via multiple response formats (abstract and contextualized)
-  - Sample size is large enough for stable structural equation model comparison across competing factor
-    solutions
-  - External criterion scales exist (or can be constructed) to validate each sub-dimension beyond internal
-    consistency
+  - A candidate set of sub-dimensions can be generated from an independent theoretical
+    framework (not circularly from the domain itself)
+  - Each candidate sub-dimension is measurable via multiple response formats (abstract
+    and contextualized)
+  - Sample size is large enough for stable structural equation model comparison across
+    competing factor solutions
+  - External criterion scales exist (or can be constructed) to validate each sub-dimension
+    beyond internal consistency
   failure_modes:
-  - If the functional definition is too broad, the domain becomes incoherent (everything is in-domain,
-    nothing is distinctive)
-  - If the candidate sub-dimensions are not empirically separable (same-factor r ≈ different-factor r),
-    the factor structure collapses toward fewer factors, losing granularity
-  - If the sampling frame is demographically skewed, cross-context generalizability of the factor structure
-    is overstated
-  - If external criteria are themselves contaminated by the narrow inherited definition, incremental validity
-    is underestimated
+  - If the functional definition is too broad, the domain becomes incoherent (everything
+    is in-domain, nothing is distinctive)
+  - If the candidate sub-dimensions are not empirically separable (same-factor r ≈
+    different-factor r), the factor structure collapses toward fewer factors, losing
+    granularity
+  - If the sampling frame is demographically skewed, cross-context generalizability
+    of the factor structure is overstated
+  - If external criteria are themselves contaminated by the narrow inherited definition,
+    incremental validity is underestimated
 sources:
 - id: PMC-3116962
   title: Mapping the moral domain
@@ -195,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

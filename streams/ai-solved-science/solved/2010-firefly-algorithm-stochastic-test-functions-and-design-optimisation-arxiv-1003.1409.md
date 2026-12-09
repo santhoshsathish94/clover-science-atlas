@@ -12,111 +12,124 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4427c63338ba476dd78f54caa1c4a06c5a6389c0ee08f4b5d48182f4762c07f1
-one_sentence_insight: Brighter (better) fireflies attract dimmer ones with exponentially decaying force,
-  balancing global exploration and local exploitation in nonlinear optimization.
-the_trick: 'Make attractiveness proportional to brightness and let it decay exponentially with distance
-  via exp(−γr), so nearby fireflies interact strongly while distant ones barely influence each other.
-  The single parameter γ smoothly controls the exploration-exploitation tradeoff: small γ behaves like
-  global particle swarm optimization, large γ collapses to nearest-neighbor-only attraction. This spatial
-  locality lets the swarm escape local optima by allowing subgroups to explore independently before converging.'
-counterfactual: Without the exponential distance decay, attractiveness becomes constant and every firefly
-  is pulled toward the global best regardless of distance, degenerating into standard particle swarm optimization
-  that loses the spatial locality needed to escape local optima. The algorithm would converge prematurely
-  on poor basins.
+one_sentence_insight: Brighter (better) fireflies attract dimmer ones with exponentially
+  decaying force, balancing global exploration and local exploitation in nonlinear
+  optimization.
+the_trick: 'Make attractiveness proportional to brightness and let it decay exponentially
+  with distance via exp(−γr), so nearby fireflies interact strongly while distant
+  ones barely influence each other. The single parameter γ smoothly controls the exploration-exploitation
+  tradeoff: small γ behaves like global particle swarm optimization, large γ collapses
+  to nearest-neighbor-only attraction. This spatial locality lets the swarm escape
+  local optima by allowing subgroups to explore independently before converging.'
+counterfactual: Without the exponential distance decay, attractiveness becomes constant
+  and every firefly is pulled toward the global best regardless of distance, degenerating
+  into standard particle swarm optimization that loses the spatial locality needed
+  to escape local optima. The algorithm would converge prematurely on poor basins.
 enabling_conditions:
 - Objective function is evaluable (brightness can be computed at any point)
 - Search space is bounded or has known practical bounds for distance computation
 - Light absorption coefficient γ is tunable to control convergence regime
 - Randomization term (Gaussian noise) is available to prevent total collapse of diversity
 problem_structure:
-  objects: A population of n candidate solutions (fireflies) in a d-dimensional search space, each characterized
-    by a position vector and a brightness value determined by the objective function.
-  unknown: The global optimum position x* that minimizes (or maximizes) a nonlinear, possibly multimodal,
-    possibly stochastic objective function.
-  constraints: Design variables may have nonlinear inequality constraints (as in the pressure vessel problem);
-    the landscape may contain singularities, stochastic noise, or multiple global optima.
-  objective: Minimize the objective function f(x) to find the global optimum, or equivalently maximize
-    brightness (fitness) across the firefly population.
-  regime: Finite-population metaheuristic regime with moderate function-evaluation budgets (hundreds to
-    thousands of evaluations); no smoothness or convexity assumptions on the landscape.
-  invariants: The brightest firefly never moves (it is the current best); population size n remains fixed;
-    attractiveness is always non-negative and monotonically decreasing with distance.
+  objects: A population of n candidate solutions (fireflies) in a d-dimensional search
+    space, each characterized by a position vector and a brightness value determined
+    by the objective function.
+  unknown: The global optimum position x* that minimizes (or maximizes) a nonlinear,
+    possibly multimodal, possibly stochastic objective function.
+  constraints: Design variables may have nonlinear inequality constraints (as in the
+    pressure vessel problem); the landscape may contain singularities, stochastic
+    noise, or multiple global optima.
+  objective: Minimize the objective function f(x) to find the global optimum, or equivalently
+    maximize brightness (fitness) across the firefly population.
+  regime: Finite-population metaheuristic regime with moderate function-evaluation
+    budgets (hundreds to thousands of evaluations); no smoothness or convexity assumptions
+    on the landscape.
+  invariants: The brightest firefly never moves (it is the current best); population
+    size n remains fixed; attractiveness is always non-negative and monotonically
+    decreasing with distance.
 failed_attempts:
 - approach: Deterministic hill-climbing and local search algorithms
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Deterministic algorithms are almost all local search methods that efficiently find local
-    optima but risk being trapped at local optima while global optima are out of reach, and they fail
-    entirely on stochastic test functions where the landscape is constantly changing.
+  why_it_failed: Deterministic algorithms are almost all local search methods that
+    efficiently find local optima but risk being trapped at local optima while global
+    optima are out of reach, and they fail entirely on stochastic test functions where
+    the landscape is constantly changing.
   span: s:004
 - approach: Standard particle swarm optimization (without distance-decayed attractiveness)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Without exponential distance decay in attractiveness, the algorithm degenerates into
-    PSO where all fireflies are attracted to the global best regardless of distance, losing the spatial
-    locality that enables escaping local optima.
+  why_it_failed: Without exponential distance decay in attractiveness, the algorithm
+    degenerates into PSO where all fireflies are attracted to the global best regardless
+    of distance, losing the spatial locality that enables escaping local optima.
   span: s:013
 operator_interface:
   requires:
-  - A totally ordered scalar fitness landscape (brightness) defined on a metric space with a well-defined
-    distance function
+  - A totally ordered scalar fitness landscape (brightness) defined on a metric space
+    with a well-defined distance function
   - A tunable light-absorption coefficient γ controlling the spatial locality of interactions
   - A population of candidate solutions initialized in the search space
   produces:
-  - A population of candidate solutions concentrated near global or near-global optima of the objective
-    function
-  - An exploration-exploitation trade-off controlled by a single scalar parameter γ
+  - A population of candidate solutions concentrated near global or near-global optima
+    of the objective function
+  - An exploration-exploitation trade-off controlled by a single scalar parameter
+    γ
   conflicts_with:
-  - Fitness landscapes where brightness is not monotone with objective quality (e.g., multi-objective
-    Pareto fronts without scalarization)
-  - Search spaces where Euclidean distance is not meaningful or where the metric is degenerate
+  - Fitness landscapes where brightness is not monotone with objective quality (e.g.,
+    multi-objective Pareto fronts without scalarization)
+  - Search spaces where Euclidean distance is not meaningful or where the metric is
+    degenerate
 operator_card:
   operator_class: evolutionary_or_program_search
-  abstract_form: 'A population-based stochastic search where agents are attracted to higher-fitness agents
-    via a distance-decaying kernel, combining directed attraction with random perturbation to explore
-    multimodal landscapes.
+  abstract_form: 'A population-based stochastic search where agents are attracted
+    to higher-fitness agents via a distance-decaying kernel, combining directed attraction
+    with random perturbation to explore multimodal landscapes.
 
     '
-  before_state: 'A population of N candidate solutions scattered across a multimodal, potentially NP-hard
-    search space with a totally ordered scalar fitness function and no known global optimum.
+  before_state: 'A population of N candidate solutions scattered across a multimodal,
+    potentially NP-hard search space with a totally ordered scalar fitness function
+    and no known global optimum.
 
     '
-  obstacle: 'Deterministic local-search methods converge to the nearest local optimum and cannot escape;
-    purely stochastic methods lack directed attraction and converge too slowly; existing swarm methods
-    (e.g., PSO) attract all agents toward the global best regardless of distance, losing spatial locality
-    needed to escape local optima.
+  obstacle: 'Deterministic local-search methods converge to the nearest local optimum
+    and cannot escape; purely stochastic methods lack directed attraction and converge
+    too slowly; existing swarm methods (e.g., PSO) attract all agents toward the global
+    best regardless of distance, losing spatial locality needed to escape local optima.
 
     '
-  transformation: 'Each agent moves toward brighter (higher-fitness) agents with an attraction force β(r)
-    = β₀ exp(−γ r²) that decays exponentially with distance, plus a Gaussian randomization term α ε. The
-    single parameter γ interpolates between global attraction (γ → 0, equivalent to PSO) and purely local
-    nearest-neighbor interaction (γ → ∞, Dirac-delta attraction).
+  transformation: 'Each agent moves toward brighter (higher-fitness) agents with an
+    attraction force β(r) = β₀ exp(−γ r²) that decays exponentially with distance,
+    plus a Gaussian randomization term α ε. The single parameter γ interpolates between
+    global attraction (γ → 0, equivalent to PSO) and purely local nearest-neighbor
+    interaction (γ → ∞, Dirac-delta attraction).
 
     '
-  invariant_exploited: 'Monotonicity of the fitness-to-brightness mapping: brighter agents are guaranteed
-    to be at least as good, so directed attraction toward brighter agents is a sound heuristic for gradient-free
-    improvement. The exponential kernel ensures that the attraction field is dominated by nearby agents,
-    preserving spatial locality.
+  invariant_exploited: 'Monotonicity of the fitness-to-brightness mapping: brighter
+    agents are guaranteed to be at least as good, so directed attraction toward brighter
+    agents is a sound heuristic for gradient-free improvement. The exponential kernel
+    ensures that the attraction field is dominated by nearby agents, preserving spatial
+    locality.
 
     '
-  cost_paid: 'O(N²) pairwise comparisons per iteration for all-to-all brightness comparison; O(N · T)
-    total function evaluations for N agents over T generations; no convergence guarantee (lacks theoretical
-    framework); sensitive to tuning of γ, α, and β₀.
+  cost_paid: 'O(N²) pairwise comparisons per iteration for all-to-all brightness comparison;
+    O(N · T) total function evaluations for N agents over T generations; no convergence
+    guarantee (lacks theoretical framework); sensitive to tuning of γ, α, and β₀.
 
     '
   preconditions:
   - The objective function must be evaluable as a scalar fitness value for each candidate
   - A meaningful distance metric must be defined on the search space
-  - The search space must be bounded or effectively bounded by the exponential decay of the attraction
-    kernel
+  - The search space must be bounded or effectively bounded by the exponential decay
+    of the attraction kernel
   failure_modes:
-  - When γ → 0 the algorithm degenerates to PSO, losing spatial locality and becoming trapped in local
-    optima
-  - When γ → ∞ the algorithm becomes a Dirac-delta nearest-neighbor search, losing global exploration
-    capability
-  - No theoretical convergence guarantee exists; performance depends heavily on parameter tuning
-  - For stochastic (time-varying) landscapes, convergence analysis is undefined and the algorithm may
-    oscillate without settling
+  - When γ → 0 the algorithm degenerates to PSO, losing spatial locality and becoming
+    trapped in local optima
+  - When γ → ∞ the algorithm becomes a Dirac-delta nearest-neighbor search, losing
+    global exploration capability
+  - No theoretical convergence guarantee exists; performance depends heavily on parameter
+    tuning
+  - For stochastic (time-varying) landscapes, convergence analysis is undefined and
+    the algorithm may oscillate without settling
 sources:
 - id: ARXIV-1003.1409
   title: Firefly algorithm, stochastic test functions and design optimisation
@@ -161,6 +174,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

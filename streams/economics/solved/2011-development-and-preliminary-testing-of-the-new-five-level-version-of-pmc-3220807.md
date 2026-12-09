@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3220807
 kind: solved_problem
-title: Development and preliminary testing of the new five-level version of EQ-5D (EQ-5D-5L)
+title: Development and preliminary testing of the new five-level version of EQ-5D
+  (EQ-5D-5L)
 year: 2011
 streams:
 - economics
@@ -12,150 +13,177 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 4cc80a7aa98ad7443d84984baf97ed4f9c6ea590f6a92a6f0089e27fb7486a7b
-one_sentence_insight: Anchoring new severity labels at the 25th, 50th, and 75th centiles of a visual analog
-  scale expands a three-level health instrument to five levels while preserving its validated five-dimension
-  architecture.
-the_trick: The EuroQol Group ran a response-scaling exercise where lay respondents placed 10–12 candidate
-  labels on a 40 cm VAS anchored at 0 ("no problems") and 100 ("unable to"), then selected labels whose
-  median scores fell closest to the 25th, 50th, and 75th centiles. This produced empirically calibrated,
-  cross-linguistically consistent severity gradations without inventing new dimensions or relying on subjective
-  wording choices. Focus groups in the UK and Spain then confirmed face validity and preferred the "slight–moderate–severe"
-  wording as more colloquial.
-counterfactual: Without centile-anchored scaling, label selection would have remained subjective and non-replicable
-  across languages, risking semantically ambiguous or psychometrically poorly distributed gradations.
-  The instrument would have retained its three-level granularity, leaving substantial population segments
-  clustered at the "no problems" ceiling and unable to detect small but clinically meaningful health changes.
+one_sentence_insight: Anchoring new severity labels at the 25th, 50th, and 75th centiles
+  of a visual analog scale expands a three-level health instrument to five levels
+  while preserving its validated five-dimension architecture.
+the_trick: The EuroQol Group ran a response-scaling exercise where lay respondents
+  placed 10–12 candidate labels on a 40 cm VAS anchored at 0 ("no problems") and 100
+  ("unable to"), then selected labels whose median scores fell closest to the 25th,
+  50th, and 75th centiles. This produced empirically calibrated, cross-linguistically
+  consistent severity gradations without inventing new dimensions or relying on subjective
+  wording choices. Focus groups in the UK and Spain then confirmed face validity and
+  preferred the "slight–moderate–severe" wording as more colloquial.
+counterfactual: Without centile-anchored scaling, label selection would have remained
+  subjective and non-replicable across languages, risking semantically ambiguous or
+  psychometrically poorly distributed gradations. The instrument would have retained
+  its three-level granularity, leaving substantial population segments clustered at
+  the "no problems" ceiling and unable to detect small but clinically meaningful health
+  changes.
 enabling_conditions:
-- A validated five-dimension architecture (Mobility, Self-Care, Usual Activities, Pain/Discomfort, Anxiety/Depression)
-  confirmed over 25 years of use, providing a stable structural foundation.
-- A quantitative response-scaling method (VAS-based median scoring) that maps candidate labels onto a
-  severity continuum, replacing subjective word selection with reproducible centile-anchored criteria.
-- Cross-linguistic validation in at least two languages (English and Spanish) demonstrating semantic equivalence
-  of selected labels, with median VAS scores converging across populations.
-- A manageable candidate label pool (10–12 per dimension) that respondents could reliably evaluate without
-  cognitive overload.
+- A validated five-dimension architecture (Mobility, Self-Care, Usual Activities,
+  Pain/Discomfort, Anxiety/Depression) confirmed over 25 years of use, providing a
+  stable structural foundation.
+- A quantitative response-scaling method (VAS-based median scoring) that maps candidate
+  labels onto a severity continuum, replacing subjective word selection with reproducible
+  centile-anchored criteria.
+- Cross-linguistic validation in at least two languages (English and Spanish) demonstrating
+  semantic equivalence of selected labels, with median VAS scores converging across
+  populations.
+- A manageable candidate label pool (10–12 per dimension) that respondents could reliably
+  evaluate without cognitive overload.
 problem_structure:
-  objects: A set of five health dimensions, each with an ordered severity scale; candidate severity labels
-    (words or short phrases); a continuous visual analog scale (0–100) serving as a severity continuum;
-    median VAS scores computed from lay respondent ratings.
-  unknown: The optimal set of five severity labels per dimension whose median VAS scores are closest to
-    the 25th, 50th, 50th, and 75th centiles of the severity continuum, while being face-valid and cross-linguistically
-    consistent.
-  constraints: The five-dimension architecture must be preserved (no new dimensions). Each dimension must
-    have exactly five ordered levels. Labels must be understandable to lay respondents across languages.
-    The candidate pool per dimension is limited to roughly 10–12 labels due to respondent cognitive load.
-    Labels must avoid colloquial, high-register, or modifier-heavy wording ("very," "quite") that creates
-    confusion.
-  objective: Maximize sensitivity and minimize ceiling effects by distributing severity labels evenly
-    across the health continuum, while maintaining face validity, content validity, and cross-linguistic
-    semantic equivalence.
-  regime: 'Small-sample psychometric regime (response scaling: UK n=40, Spain n=37; focus groups: 67 total
-    participants) with over-representation of higher education levels relative to general population benchmarks.'
-  invariants: The five-dimension structure (Mobility, Self-Care, Usual Activities, Pain/Discomfort, Anxiety/Depression)
-    is invariant. The VAS endpoints (0 = "no problems," 100 = "unable to") are fixed anchors. The ordering
-    of severity levels within each dimension is preserved. The target centiles (25th, 50th, 75th) are
+  objects: A set of five health dimensions, each with an ordered severity scale; candidate
+    severity labels (words or short phrases); a continuous visual analog scale (0–100)
+    serving as a severity continuum; median VAS scores computed from lay respondent
+    ratings.
+  unknown: The optimal set of five severity labels per dimension whose median VAS
+    scores are closest to the 25th, 50th, 50th, and 75th centiles of the severity
+    continuum, while being face-valid and cross-linguistically consistent.
+  constraints: The five-dimension architecture must be preserved (no new dimensions).
+    Each dimension must have exactly five ordered levels. Labels must be understandable
+    to lay respondents across languages. The candidate pool per dimension is limited
+    to roughly 10–12 labels due to respondent cognitive load. Labels must avoid colloquial,
+    high-register, or modifier-heavy wording ("very," "quite") that creates confusion.
+  objective: Maximize sensitivity and minimize ceiling effects by distributing severity
+    labels evenly across the health continuum, while maintaining face validity, content
+    validity, and cross-linguistic semantic equivalence.
+  regime: 'Small-sample psychometric regime (response scaling: UK n=40, Spain n=37;
+    focus groups: 67 total participants) with over-representation of higher education
+    levels relative to general population benchmarks.'
+  invariants: The five-dimension structure (Mobility, Self-Care, Usual Activities,
+    Pain/Discomfort, Anxiety/Depression) is invariant. The VAS endpoints (0 = "no
+    problems," 100 = "unable to") are fixed anchors. The ordering of severity levels
+    within each dimension is preserved. The target centiles (25th, 50th, 75th) are
     fixed selection criteria.
 failed_attempts:
-- approach: Ad-hoc insertion of two additional severity words between "no problems" and "unable to" without
-    a quantitative scaling method
+- approach: Ad-hoc insertion of two additional severity words between "no problems"
+    and "unable to" without a quantitative scaling method
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Simply inserting additional severity words risked producing semantically ambiguous, culturally
-    inconsistent, or psychometrically poorly distributed gradations because there was no quantitative
-    method to map candidate labels onto a severity continuum, leaving selection subjective and non-replicable
-    across languages and populations.
+  why_it_failed: Simply inserting additional severity words risked producing semantically
+    ambiguous, culturally inconsistent, or psychometrically poorly distributed gradations
+    because there was no quantitative method to map candidate labels onto a severity
+    continuum, leaving selection subjective and non-replicable across languages and
+    populations.
   span: s:010
-- approach: Experimental five-level versions prepared by individual research teams rather than official
-    EuroQol Group initiatives
+- approach: Experimental five-level versions prepared by individual research teams
+    rather than official EuroQol Group initiatives
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior experimental versions lacked systematic cross-linguistic validation, meaning label
-    equivalence across languages and populations was never established, making it impossible to confirm
-    that the instrument measured the same construct consistently across countries.
+  why_it_failed: Prior experimental versions lacked systematic cross-linguistic validation,
+    meaning label equivalence across languages and populations was never established,
+    making it impossible to confirm that the instrument measured the same construct
+    consistently across countries.
   span: s:041
-- approach: Using modifiers like "very" or "quite" or excessively colloquial/high-register language in
-    candidate labels
+- approach: Using modifiers like "very" or "quite" or excessively colloquial/high-register
+    language in candidate labels
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Early pilot testing revealed that labels using modifiers like "very" or "quite," or excessively
-    colloquial or high-register language, created confusion among respondents, and the feasible limit
-    for a single respondent was about 10–12 candidate labels per dimension, constraining the expressive
-    range of the label pool.
+  why_it_failed: Early pilot testing revealed that labels using modifiers like "very"
+    or "quite," or excessively colloquial or high-register language, created confusion
+    among respondents, and the feasible limit for a single respondent was about 10–12
+    candidate labels per dimension, constraining the expressive range of the label
+    pool.
   span: s:014
 operator_interface:
   requires:
-  - An ordinal scale with a validated coarse-grained dimension set whose construct is assumed continuous
-  - A bounded continuous anchor scale (e.g., VAS from 0 to 100) on which candidate labels can be rated
-  - A candidate label pool (10–12 per dimension) drawn from existing instruments, literature, or informal
-    elicitation
+  - An ordinal scale with a validated coarse-grained dimension set whose construct
+    is assumed continuous
+  - A bounded continuous anchor scale (e.g., VAS from 0 to 100) on which candidate
+    labels can be rated
+  - A candidate label pool (10–12 per dimension) drawn from existing instruments,
+    literature, or informal elicitation
   - A lay respondent sample capable of reliably mapping labels onto the anchor scale
   produces:
-  - A finer-grained ordinal scale with empirically calibrated intermediate levels evenly distributed across
-    the severity continuum
-  - Cross-linguistically consistent label-to-severity mappings validated by median-score convergence across
-    languages
+  - A finer-grained ordinal scale with empirically calibrated intermediate levels
+    evenly distributed across the severity continuum
+  - Cross-linguistically consistent label-to-severity mappings validated by median-score
+    convergence across languages
   - Preservation of the original dimension architecture (no new dimensions introduced)
   conflicts_with:
-  - The underlying construct is not continuous or is interpreted idiosyncratically by respondents
-  - Cultural or linguistic differences cause non-equivalent label interpretations beyond the tested language
-    pairs
-  - The coarse-grained dimension set itself has conceptual boundary overlaps that finer granularity cannot
-    resolve
+  - The underlying construct is not continuous or is interpreted idiosyncratically
+    by respondents
+  - Cultural or linguistic differences cause non-equivalent label interpretations
+    beyond the tested language pairs
+  - The coarse-grained dimension set itself has conceptual boundary overlaps that
+    finer granularity cannot resolve
 operator_card:
   operator_class: density_increment
-  abstract_form: 'A coarse ordinal scale with k levels is refined to k'' > k levels by inserting intermediate
-    labels whose empirical severity scores, measured via respondent placement on a bounded continuous
-    anchor, are anchored to evenly spaced quantile targets (e.g., 25th, 50th, 75th centiles), thereby
-    increasing resolution without altering the dimension structure.
+  abstract_form: 'A coarse ordinal scale with k levels is refined to k'' > k levels
+    by inserting intermediate labels whose empirical severity scores, measured via
+    respondent placement on a bounded continuous anchor, are anchored to evenly spaced
+    quantile targets (e.g., 25th, 50th, 75th centiles), thereby increasing resolution
+    without altering the dimension structure.
 
     '
-  before_state: 'An ordinal measurement scale with k coarse levels per dimension, where a large fraction
-    of the population clusters at the least-severe level (ceiling effect), preventing detection of small
-    but meaningful changes in the measured construct.
+  before_state: 'An ordinal measurement scale with k coarse levels per dimension,
+    where a large fraction of the population clusters at the least-severe level (ceiling
+    effect), preventing detection of small but meaningful changes in the measured
+    construct.
 
     '
-  obstacle: 'Simply inserting additional ordinal labels without a quantitative calibration method risks
-    producing semantically ambiguous, culturally inconsistent, or psychometrically poorly distributed
-    gradations; subjective label selection is non-replicable across languages and populations.
+  obstacle: 'Simply inserting additional ordinal labels without a quantitative calibration
+    method risks producing semantically ambiguous, culturally inconsistent, or psychometrically
+    poorly distributed gradations; subjective label selection is non-replicable across
+    languages and populations.
 
     '
-  transformation: '(1) Generate a candidate label pool per dimension from existing instruments and informal
-    elicitation. (2) Have respondents rate each candidate on a bounded continuous anchor scale. (3) Compute
-    median anchor scores per label. (4) Select labels whose medians are closest to evenly spaced quantile
-    targets (25th, 50th, 75th centiles of the anchor). (5) Validate selected labels via focus-group face/content
-    validity testing. (6) Retain original dimension architecture unchanged.
+  transformation: '(1) Generate a candidate label pool per dimension from existing
+    instruments and informal elicitation. (2) Have respondents rate each candidate
+    on a bounded continuous anchor scale. (3) Compute median anchor scores per label.
+    (4) Select labels whose medians are closest to evenly spaced quantile targets
+    (25th, 50th, 75th centiles of the anchor). (5) Validate selected labels via focus-group
+    face/content validity testing. (6) Retain original dimension architecture unchanged.
 
     '
-  invariant_exploited: 'The assumption that the underlying construct is continuous and that lay respondents
-    can map linguistic labels onto a shared severity continuum; the median of anchor-scale placements
-    is a robust estimator of the perceived severity of each label, enabling quantile-target matching without
-    parametric distributional assumptions.
+  invariant_exploited: 'The assumption that the underlying construct is continuous
+    and that lay respondents can map linguistic labels onto a shared severity continuum;
+    the median of anchor-scale placements is a robust estimator of the perceived severity
+    of each label, enabling quantile-target matching without parametric distributional
+    assumptions.
 
     '
-  cost_paid: 'Requires a dedicated response-scaling exercise with respondent samples per language/culture;
-    assumes the construct is continuous (fails if severity is genuinely discrete or multimodal); small
-    validation samples limit generalizability; does not resolve conceptual boundary overlaps in the original
-    dimension set; cross-linguistic equivalence is only verified for tested language pairs.
+  cost_paid: 'Requires a dedicated response-scaling exercise with respondent samples
+    per language/culture; assumes the construct is continuous (fails if severity is
+    genuinely discrete or multimodal); small validation samples limit generalizability;
+    does not resolve conceptual boundary overlaps in the original dimension set; cross-linguistic
+    equivalence is only verified for tested language pairs.
 
     '
   preconditions:
   - The measured construct is assumed to lie on a continuous severity continuum
   - A bounded continuous anchor scale (0 = least severe, max = most severe) is available
-  - A candidate label pool of manageable size (≈10–12 per dimension) exists or can be generated
+  - A candidate label pool of manageable size (≈10–12 per dimension) exists or can
+    be generated
   - Respondents can reliably and consistently map labels onto the anchor scale
-  - The original dimension set is validated and worth preserving (not conceptually broken)
+  - The original dimension set is validated and worth preserving (not conceptually
+    broken)
   failure_modes:
-  - The underlying construct is not continuous or is bimodal, making evenly spaced quantile targets inappropriate
-  - Respondents interpret severity labels idiosyncratically rather than along a shared continuum, breaking
-    the median-as-severity assumption
-  - Cultural or linguistic differences cause non-equivalent label interpretations beyond the tested language
-    pairs, producing measurement non-equivalence
-  - The original dimension set has conceptual boundary overlaps (e.g., two dimensions measuring overlapping
-    constructs) that finer granularity cannot resolve and may exacerbate
-  - The candidate label pool is too small or poorly chosen, leaving no label close to a target quantile
+  - The underlying construct is not continuous or is bimodal, making evenly spaced
+    quantile targets inappropriate
+  - Respondents interpret severity labels idiosyncratically rather than along a shared
+    continuum, breaking the median-as-severity assumption
+  - Cultural or linguistic differences cause non-equivalent label interpretations
+    beyond the tested language pairs, producing measurement non-equivalence
+  - The original dimension set has conceptual boundary overlaps (e.g., two dimensions
+    measuring overlapping constructs) that finer granularity cannot resolve and may
+    exacerbate
+  - The candidate label pool is too small or poorly chosen, leaving no label close
+    to a target quantile
 sources:
 - id: PMC-3220807
-  title: Development and preliminary testing of the new five-level version of EQ-5D (EQ-5D-5L)
+  title: Development and preliminary testing of the new five-level version of EQ-5D
+    (EQ-5D-5L)
   url: https://doi.org/10.1007/s11136-011-9903-x
 solves:
 - P-development-and-preliminary-testing-of-the-new-five-leve
@@ -196,6 +224,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

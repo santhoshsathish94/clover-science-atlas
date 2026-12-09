@@ -12,140 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 347b9f6c99346325e5d8c113f356ce2dad276baab11b10c8843f1c26d32ed2f7
-one_sentence_insight: Applying the Hilbert transform before eigendecomposing the Gram matrix lets ROCK
-  PCA cleanly separate spatial patterns from temporal modes in global soil-moisture data, revealing an
-  ENSO-linked oscillation that standard PCA buries.
-the_trick: The Hilbert transform converts each real-valued pixel time series into a complex analytic signal,
-  which encodes phase information and disentangles spatial structure from temporal structure in the eigendecomposition.
-  By eigendecomposing the t×t Hermitian Gram matrix instead of the n×n covariance matrix, computational
-  cost drops from quadratic in pixels to quadratic in time steps, and kernelizing this Gram-based complex
-  PCA captures nonlinear relationships. A final promax oblique rotation relaxes orthogonality constraints
-  so that principal components align with physically meaningful geophysical signals rather than merely
-  maximizing variance.
-counterfactual: Without the Hilbert transform, spatial and temporal eigenvectors remain entangled and
-  physically uninterpretable, collapsing distinct modes into a single dominant component. Without the
-  promax rotation, orthogonality constraints force PCs to represent maximum variance rather than meaningful
-  geophysical signals like seasonal sub-cycles or ENSO anomalies.
+one_sentence_insight: Applying the Hilbert transform before eigendecomposing the Gram
+  matrix lets ROCK PCA cleanly separate spatial patterns from temporal modes in global
+  soil-moisture data, revealing an ENSO-linked oscillation that standard PCA buries.
+the_trick: The Hilbert transform converts each real-valued pixel time series into
+  a complex analytic signal, which encodes phase information and disentangles spatial
+  structure from temporal structure in the eigendecomposition. By eigendecomposing
+  the t×t Hermitian Gram matrix instead of the n×n covariance matrix, computational
+  cost drops from quadratic in pixels to quadratic in time steps, and kernelizing
+  this Gram-based complex PCA captures nonlinear relationships. A final promax oblique
+  rotation relaxes orthogonality constraints so that principal components align with
+  physically meaningful geophysical signals rather than merely maximizing variance.
+counterfactual: Without the Hilbert transform, spatial and temporal eigenvectors remain
+  entangled and physically uninterpretable, collapsing distinct modes into a single
+  dominant component. Without the promax rotation, orthogonality constraints force
+  PCs to represent maximum variance rather than meaningful geophysical signals like
+  seasonal sub-cycles or ENSO anomalies.
 enabling_conditions:
-- Time dimension t is much smaller than spatial dimension n, making Gram-matrix eigendecomposition tractable
-- The Hilbert transform is applicable to each pixel time series, assuming approximate stationarity within
-  the analysis window
-- A kernel feature map can be chosen to capture the dominant nonlinear structure in the data
-- The promax rotation parameter sigma and number of retained PCs can be tuned to maximize interpretability
+- Time dimension t is much smaller than spatial dimension n, making Gram-matrix eigendecomposition
+  tractable
+- The Hilbert transform is applicable to each pixel time series, assuming approximate
+  stationarity within the analysis window
+- A kernel feature map can be chosen to capture the dominant nonlinear structure in
+  the data
+- The promax rotation parameter sigma and number of retained PCs can be tuned to maximize
+  interpretability
 problem_structure:
-  objects: A three-dimensional spatio-temporal data cube (rows × columns × time steps) reshaped into a
-    t×n matrix where each column is a centered pixel time series, then lifted to complex form via the
-    Hilbert transform. The key algebraic object is the Hermitian Gram matrix K_h = X_h X_h^H ∈ C^{t×t},
-    optionally kernelized via a feature map φ.
-  unknown: The set of principal temporal eigenvectors (temporal modes) and their corresponding spatial
-    projections that decompose the spatio-temporal variability into interpretable geophysical signals—annual
-    cycles, sub-annual resonances, and interannual climate oscillations.
-  constraints: Orthogonality of eigenvectors is relaxed by promax rotation; the Gram matrix is Hermitian
-    by construction; column-wise centering removes the mean; the Hilbert transform assumes even-length
-    or properly padded time series; kernel choice and stationarity assumptions constrain validity.
-  objective: Maximize interpretability of principal components as distinct geophysical modes (seasonal,
-    sub-seasonal, interannual) while explaining a high fraction of total variance, subject to computational
-    tractability.
-  regime: 'Large-n, moderate-t regime: millions of spatial pixels with hundreds to thousands of time steps
-    (e.g., 7 years of 3-day SMOS data yields ~850 time steps). The Gram trick is essential when n >> t.'
-  invariants: Total variance explained is preserved under the eigendecomposition; the Gram matrix shares
-    nonzero eigenvalues with the covariance matrix; the Hilbert transform preserves the amplitude spectrum
-    while shifting phase by 90 degrees for positive frequencies.
+  objects: A three-dimensional spatio-temporal data cube (rows × columns × time steps)
+    reshaped into a t×n matrix where each column is a centered pixel time series,
+    then lifted to complex form via the Hilbert transform. The key algebraic object
+    is the Hermitian Gram matrix K_h = X_h X_h^H ∈ C^{t×t}, optionally kernelized
+    via a feature map φ.
+  unknown: The set of principal temporal eigenvectors (temporal modes) and their corresponding
+    spatial projections that decompose the spatio-temporal variability into interpretable
+    geophysical signals—annual cycles, sub-annual resonances, and interannual climate
+    oscillations.
+  constraints: Orthogonality of eigenvectors is relaxed by promax rotation; the Gram
+    matrix is Hermitian by construction; column-wise centering removes the mean; the
+    Hilbert transform assumes even-length or properly padded time series; kernel choice
+    and stationarity assumptions constrain validity.
+  objective: Maximize interpretability of principal components as distinct geophysical
+    modes (seasonal, sub-seasonal, interannual) while explaining a high fraction of
+    total variance, subject to computational tractability.
+  regime: 'Large-n, moderate-t regime: millions of spatial pixels with hundreds to
+    thousands of time steps (e.g., 7 years of 3-day SMOS data yields ~850 time steps).
+    The Gram trick is essential when n >> t.'
+  invariants: Total variance explained is preserved under the eigendecomposition;
+    the Gram matrix shares nonzero eigenvalues with the covariance matrix; the Hilbert
+    transform preserves the amplitude spectrum while shifting phase by 90 degrees
+    for positive frequencies.
 failed_attempts:
 - approach: Standard PCA (EOF analysis) on the covariance matrix
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Diagonalizing the n×n covariance matrix C = (1/t) X̃^T X̃ is computationally prohibitive
-    when the number of spatial pixels n is very large, making the method infeasible for global-scale soil-moisture
-    grids.
+  why_it_failed: Diagonalizing the n×n covariance matrix C = (1/t) X̃^T X̃ is computationally
+    prohibitive when the number of spatial pixels n is very large, making the method
+    infeasible for global-scale soil-moisture grids.
   span: s:006
 - approach: Standard PCA eigenvector interpretation in projection space
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Even when computed, eigenvectors and eigenvalues lose clear physical meaning in terms
-    of spatial and temporal coordinates—they become entangled and hard to interpret geophysically, preventing
-    clean separation of distinct climate modes.
+  why_it_failed: Even when computed, eigenvectors and eigenvalues lose clear physical
+    meaning in terms of spatial and temporal coordinates—they become entangled and
+    hard to interpret geophysically, preventing clean separation of distinct climate
+    modes.
   span: s:007
 - approach: Kernel PCA without Hilbert transform or rotation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Kernel PCA can capture nonlinear data features but still leaves spatial and temporal
-    components intertwined, failing to produce interpretable decompositions of the spatio-temporal signal.
+  why_it_failed: Kernel PCA can capture nonlinear data features but still leaves spatial
+    and temporal components intertwined, failing to produce interpretable decompositions
+    of the spatio-temporal signal.
   span: s:008
 - approach: PCA with strict orthogonality constraint
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The orthogonality constraint inherent to PCA methods forces the basis to represent maximum
-    variance rather than a physically meaningful decomposition, obscuring signals like seasonal sub-cycles
-    or ENSO anomalies that are not orthogonal in variance.
+  why_it_failed: The orthogonality constraint inherent to PCA methods forces the basis
+    to represent maximum variance rather than a physically meaningful decomposition,
+    obscuring signals like seasonal sub-cycles or ENSO anomalies that are not orthogonal
+    in variance.
   span: s:010
 operator_interface:
   requires:
   - A real-valued data matrix of shape t × n where t (time steps) << n (spatial channels)
-  - Column-wise centered time series with approximately stationary statistics within the analysis window
+  - Column-wise centered time series with approximately stationary statistics within
+    the analysis window
   - A chosen kernel function for the feature map φ (e.g., polynomial or RBF)
   produces:
-  - Complex-valued temporal eigenvectors (t-dimensional) encoding phase-resolved oscillatory modes
-  - Spatial loading patterns as absolute values of projected eigenvectors, disentangled from temporal
-    structure
-  - Obliquely rotated components that maximize interpretability rather than variance alone
+  - Complex-valued temporal eigenvectors (t-dimensional) encoding phase-resolved oscillatory
+    modes
+  - Spatial loading patterns as absolute values of projected eigenvectors, disentangled
+    from temporal structure
+  - Obliquely rotated components that maximize interpretability rather than variance
+    alone
   conflicts_with:
   - Non-stationary signals within the analysis window (Hilbert transform assumes quasi-stationarity)
   - Cases where t >> n (defeats the Gram-matrix computational advantage)
-  - Analyses requiring strictly orthogonal components (promax rotation intentionally breaks orthogonality)
+  - Analyses requiring strictly orthogonal components (promax rotation intentionally
+    breaks orthogonality)
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A real-valued t×n data matrix is mapped to a complex analytic signal via the Hilbert
-    transform, then eigendecomposed in the low-dimensional Gram (t×t) space rather than the high-dimensional
-    covariance (n×n) space, and finally rotated obliquely to yield physically interpretable, phase-resolved
-    temporal modes with disentangled spatial loadings.
+  abstract_form: 'A real-valued t×n data matrix is mapped to a complex analytic signal
+    via the Hilbert transform, then eigendecomposed in the low-dimensional Gram (t×t)
+    space rather than the high-dimensional covariance (n×n) space, and finally rotated
+    obliquely to yield physically interpretable, phase-resolved temporal modes with
+    disentangled spatial loadings.
 
     '
-  before_state: 'A real-valued t×n data matrix whose columns are spatially indexed, centered time series,
-    with entangled spatial and temporal variance structures that standard PCA cannot separate into interpretable
-    modes.
+  before_state: 'A real-valued t×n data matrix whose columns are spatially indexed,
+    centered time series, with entangled spatial and temporal variance structures
+    that standard PCA cannot separate into interpretable modes.
 
     '
-  obstacle: 'Diagonalizing the n×n covariance matrix is computationally prohibitive when n >> t, and even
-    when feasible, eigenvectors mix spatial and temporal information into uninterpretable combinations;
-    orthogonality constraints further force components to represent maximum variance rather than meaningful
-    physical signals.
+  obstacle: 'Diagonalizing the n×n covariance matrix is computationally prohibitive
+    when n >> t, and even when feasible, eigenvectors mix spatial and temporal information
+    into uninterpretable combinations; orthogonality constraints further force components
+    to represent maximum variance rather than meaningful physical signals.
 
     '
-  transformation: '(1) Apply the Hilbert transform to each column, forming a complex analytic signal X̃_h
-    = X̃ + i·H(X̃). (2) Map through a kernel feature map φ to capture nonlinear structure. (3) Eigendecompose
-    the Hermitian Gram matrix K_h = P̃_h P̃_h^H ∈ ℂ^{t×t} (cost O(t²n) instead of O(n²t)). (4) Apply promax
-    oblique rotation with tunable σ to relax orthogonality and maximize component interpretability.
+  transformation: '(1) Apply the Hilbert transform to each column, forming a complex
+    analytic signal X̃_h = X̃ + i·H(X̃). (2) Map through a kernel feature map φ to
+    capture nonlinear structure. (3) Eigendecompose the Hermitian Gram matrix K_h
+    = P̃_h P̃_h^H ∈ ℂ^{t×t} (cost O(t²n) instead of O(n²t)). (4) Apply promax oblique
+    rotation with tunable σ to relax orthogonality and maximize component interpretability.
 
     '
-  invariant_exploited: 'The primal-dual identity between the Gram matrix G = X̃X̃ᵀ (t×t) and the covariance
-    C = X̃ᵀX̃ (n×n): they share nonzero eigenvalues, so eigendecomposing the smaller Gram matrix yields
-    the same spectral content at drastically lower cost. The Hilbert transform encodes instantaneous phase,
-    making temporal oscillatory modes appear as distinct complex eigenvectors separable from spatial structure.
+  invariant_exploited: 'The primal-dual identity between the Gram matrix G = X̃X̃ᵀ
+    (t×t) and the covariance C = X̃ᵀX̃ (n×n): they share nonzero eigenvalues, so eigendecomposing
+    the smaller Gram matrix yields the same spectral content at drastically lower
+    cost. The Hilbert transform encodes instantaneous phase, making temporal oscillatory
+    modes appear as distinct complex eigenvectors separable from spatial structure.
 
     '
-  cost_paid: 'The Hilbert transform assumes quasi-stationarity within the analysis window; the promax
-    rotation introduces a tuning parameter σ and a choice of how many PCs to retain, neither fully automated;
-    the kernel choice adds a hyperparameter; the method is limited to t << n for computational advantage;
-    and the 7-year analysis window caps detectable periodicity.
+  cost_paid: 'The Hilbert transform assumes quasi-stationarity within the analysis
+    window; the promax rotation introduces a tuning parameter σ and a choice of how
+    many PCs to retain, neither fully automated; the kernel choice adds a hyperparameter;
+    the method is limited to t << n for computational advantage; and the 7-year analysis
+    window caps detectable periodicity.
 
     '
   preconditions:
-  - Time dimension t must be much smaller than spatial dimension n for the Gram-matrix trick to yield
-    computational savings
-  - Each column time series must be approximately stationary within the analysis window for the Hilbert
-    transform to produce meaningful phase information
-  - A kernel function must be chosen that captures the relevant nonlinear structure of the data
+  - Time dimension t must be much smaller than spatial dimension n for the Gram-matrix
+    trick to yield computational savings
+  - Each column time series must be approximately stationary within the analysis window
+    for the Hilbert transform to produce meaningful phase information
+  - A kernel function must be chosen that captures the relevant nonlinear structure
+    of the data
   failure_modes:
-  - Non-stationary signals (e.g., rapid land-use change, regime shifts) violate the Hilbert transform's
-    quasi-stationarity assumption, corrupting phase encoding
-  - When t is comparable to or larger than n, the Gram matrix offers no computational advantage over direct
-    covariance eigendecomposition
-  - Poor choice of promax σ or number of retained PCs can collapse or over-rotate components, destroying
-    the interpretability gain
-  - Short analysis windows relative to long-period climate oscillations truncate detectable modes
+  - Non-stationary signals (e.g., rapid land-use change, regime shifts) violate the
+    Hilbert transform's quasi-stationarity assumption, corrupting phase encoding
+  - When t is comparable to or larger than n, the Gram matrix offers no computational
+    advantage over direct covariance eigendecomposition
+  - Poor choice of promax σ or number of retained PCs can collapse or over-rotate
+    components, destroying the interpretability gain
+  - Short analysis windows relative to long-period climate oscillations truncate detectable
+    modes
 sources:
 - id: ARXIV-2012.04996
   title: Nonlinear Complex PCA for spatio-temporal analysis of global soil moisture
@@ -193,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2910856350
 kind: solved_problem
-title: A Eu 3+ -Eu 2+ ion redox shuttle imparts operational durability to Pb-I perovskite solar cells
+title: A Eu 3+ -Eu 2+ ion redox shuttle imparts operational durability to Pb-I perovskite
+  solar cells
 year: 2019
 streams:
 - engineering
@@ -12,143 +13,166 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 78be571c8a64014e067c6c2ba927a223d13cac0df47ccc585d91c3860623b7e7
-one_sentence_insight: A Eu³⁺/Eu²⁺ ion pair acts as a non-consumed redox shuttle that cyclically oxidizes
-  Pb⁰ defects and reduces I⁰ defects, imparting long-term operational durability to perovskite solar cells.
-the_trick: Eu³⁺ has a redox potential precisely tuned to selectively oxidize metallic Pb⁰ back to Pb²⁺
-  without over-oxidizing I⁻ ions, while its reduction product Eu²⁺ then reduces I⁰ defects back to I⁻,
-  regenerating Eu³⁺ to continue the cycle. This closed-loop shuttle is thermodynamically non-volatile
-  and not net-consumed, so defect elimination persists over the full device lifespan rather than fading
-  after a sacrificial burst.
-counterfactual: Without the redox shuttle, Pb⁰ and I⁰ defects accumulate as deep recombination centers
-  and degradation initiators, causing rapid performance loss. Prior sacrificial additives that target
-  only one defect type are consumed soon after they act, leaving the other defect type unaddressed and
-  the device vulnerable.
+one_sentence_insight: A Eu³⁺/Eu²⁺ ion pair acts as a non-consumed redox shuttle that
+  cyclically oxidizes Pb⁰ defects and reduces I⁰ defects, imparting long-term operational
+  durability to perovskite solar cells.
+the_trick: Eu³⁺ has a redox potential precisely tuned to selectively oxidize metallic
+  Pb⁰ back to Pb²⁺ without over-oxidizing I⁻ ions, while its reduction product Eu²⁺
+  then reduces I⁰ defects back to I⁻, regenerating Eu³⁺ to continue the cycle. This
+  closed-loop shuttle is thermodynamically non-volatile and not net-consumed, so defect
+  elimination persists over the full device lifespan rather than fading after a sacrificial
+  burst.
+counterfactual: Without the redox shuttle, Pb⁰ and I⁰ defects accumulate as deep recombination
+  centers and degradation initiators, causing rapid performance loss. Prior sacrificial
+  additives that target only one defect type are consumed soon after they act, leaving
+  the other defect type unaddressed and the device vulnerable.
 enabling_conditions:
-- Eu³⁺/Eu²⁺ redox potential sits in a narrow window that oxidizes Pb⁰ but does not oxidize I⁻, unlike
-  stronger oxidizers such as Fe³⁺.
-- Eu²⁺ ionic radius (117 pm) closely matches Pb²⁺ (119 pm), enabling incorporation near grain boundaries
-  without lattice disruption.
-- Eu(acac)₃ precursor is soluble in PbI₂/DMF and concentrates at grain boundaries during two-step deposition,
-  placing the shuttle where defects form.
-- Charge conservation stoichiometry (two I⁰ reduced per one Pb⁰ oxidized) is satisfied, keeping the cycle
-  balanced.
+- Eu³⁺/Eu²⁺ redox potential sits in a narrow window that oxidizes Pb⁰ but does not
+  oxidize I⁻, unlike stronger oxidizers such as Fe³⁺.
+- Eu²⁺ ionic radius (117 pm) closely matches Pb²⁺ (119 pm), enabling incorporation
+  near grain boundaries without lattice disruption.
+- Eu(acac)₃ precursor is soluble in PbI₂/DMF and concentrates at grain boundaries
+  during two-step deposition, placing the shuttle where defects form.
+- Charge conservation stoichiometry (two I⁰ reduced per one Pb⁰ oxidized) is satisfied,
+  keeping the cycle balanced.
 problem_structure:
-  objects: 'Point defects in a soft ionic crystal lattice: metallic Pb⁰ (under-coordinated lead), I⁰ (neutral
-    iodine interstitials or radical species), and the Eu³⁺/Eu²⁺ redox couple acting as a mobile electron-transfer
-    mediator at grain boundaries.'
-  unknown: A sustained defect-elimination mechanism that simultaneously suppresses both Pb⁰ and I⁰ deep-trap
-    densities over thousands of hours of operation without net consumption of the additive.
-  constraints: Charge conservation requires that electrons released by Pb⁰ → Pb²⁺ oxidation equal electrons
-    consumed by I⁰ → I⁻ reduction (stoichiometric ratio ΔI⁰/ΔPb⁰ = 2). The redox mediator must have a
-    potential window that selectively addresses each defect without side reactions. The additive must
-    be non-volatile and lattice-compatible.
-  objective: Minimize defect density N_defects and maximize operational PCE retention under continuous
-    illumination, thermal stress, and maximum-power-point tracking over 1500+ hours.
-  regime: Polycrystalline thin-film regime with grain boundaries as dominant defect-segregation sites;
-    ambient-to-85 °C operating temperatures; 1-sun illumination flux; device lifetimes of 10³–10⁴ hours.
-  invariants: Net Eu³⁺ + Eu²⁺ concentration is conserved (the shuttle is not consumed). Total lead content
-    (Pb²⁺ + Pb⁰) is conserved during defect elimination. Charge balance between oxidation and reduction
-    half-reactions is maintained at every cycle.
+  objects: 'Point defects in a soft ionic crystal lattice: metallic Pb⁰ (under-coordinated
+    lead), I⁰ (neutral iodine interstitials or radical species), and the Eu³⁺/Eu²⁺
+    redox couple acting as a mobile electron-transfer mediator at grain boundaries.'
+  unknown: A sustained defect-elimination mechanism that simultaneously suppresses
+    both Pb⁰ and I⁰ deep-trap densities over thousands of hours of operation without
+    net consumption of the additive.
+  constraints: Charge conservation requires that electrons released by Pb⁰ → Pb²⁺
+    oxidation equal electrons consumed by I⁰ → I⁻ reduction (stoichiometric ratio
+    ΔI⁰/ΔPb⁰ = 2). The redox mediator must have a potential window that selectively
+    addresses each defect without side reactions. The additive must be non-volatile
+    and lattice-compatible.
+  objective: Minimize defect density N_defects and maximize operational PCE retention
+    under continuous illumination, thermal stress, and maximum-power-point tracking
+    over 1500+ hours.
+  regime: Polycrystalline thin-film regime with grain boundaries as dominant defect-segregation
+    sites; ambient-to-85 °C operating temperatures; 1-sun illumination flux; device
+    lifetimes of 10³–10⁴ hours.
+  invariants: Net Eu³⁺ + Eu²⁺ concentration is conserved (the shuttle is not consumed).
+    Total lead content (Pb²⁺ + Pb⁰) is conserved during defect elimination. Charge
+    balance between oxidation and reduction half-reactions is maintained at every
+    cycle.
 failed_attempts:
-- approach: Sacrificial single-defect additives (agents targeting only Pb⁰ or only I⁰)
+- approach: Sacrificial single-defect additives (agents targeting only Pb⁰ or only
+    I⁰)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Sacrificial agents are consumed after a single reaction burst and cannot sustain defect
-    elimination over the device lifespan, leaving the other defect type unaddressed and performance degradation
-    resuming.
+  why_it_failed: Sacrificial agents are consumed after a single reaction burst and
+    cannot sustain defect elimination over the device lifespan, leaving the other
+    defect type unaddressed and performance degradation resuming.
   span: s:004
 - approach: Strong oxidizer Fe³⁺ to eliminate Pb⁰ defects
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Fe³⁺ has a redox potential strong enough to oxidize both Pb⁰ and I⁻ simultaneously, introducing
-    additional I⁰ defects and dramatically decreasing device PCE rather than improving it.
+  why_it_failed: Fe³⁺ has a redox potential strong enough to oxidize both Pb⁰ and
+    I⁻ simultaneously, introducing additional I⁰ defects and dramatically decreasing
+    device PCE rather than improving it.
   span: s:011
 - approach: Redox-inert Y³⁺ ion as a dopant additive
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Y³⁺ lacks any redox activity, so it cannot participate in electron transfer to eliminate
-    defects; its Pb⁰ intensity ratio of 5.4% was comparable to the undoped reference, confirming zero
-    defect-elimination capability.
+  why_it_failed: Y³⁺ lacks any redox activity, so it cannot participate in electron
+    transfer to eliminate defects; its Pb⁰ intensity ratio of 5.4% was comparable
+    to the undoped reference, confirming zero defect-elimination capability.
   span: s:010
 - approach: Simple mixing of Pb and iodine powder to reform PbI₂
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Despite a thermodynamically favorable standard molar Gibbs formation energy of −173.6
-    kJ/mol, kinetic barriers at room temperature prevent spontaneous defect recombination, yielding only
-    limited PbI₂ formation.
+  why_it_failed: Despite a thermodynamically favorable standard molar Gibbs formation
+    energy of −173.6 kJ/mol, kinetic barriers at room temperature prevent spontaneous
+    defect recombination, yielding only limited PbI₂ formation.
   span: s:006
 operator_interface:
   requires:
-  - A pair of distinct defect species whose elimination half-reactions are individually thermodynamically
-    feasible but kinetically blocked without mediation
-  - A mediator species whose redox potentials sit strictly between the two defect half-reaction potentials
-    (E_oxidation_of_defect_A < E_mediator < E_reduction_of_defect_B)
-  - Charge conservation stoichiometry linking the two defect types (electron count balance)
-  - The mediator must be nonvolatile and non-segregating under operating conditions to sustain cycling
+  - A pair of distinct defect species whose elimination half-reactions are individually
+    thermodynamically feasible but kinetically blocked without mediation
+  - A mediator species whose redox potentials sit strictly between the two defect
+    half-reaction potentials (E_oxidation_of_defect_A < E_mediator < E_reduction_of_defect_B)
+  - Charge conservation stoichiometry linking the two defect types (electron count
+    balance)
+  - The mediator must be nonvolatile and non-segregating under operating conditions
+    to sustain cycling
   produces:
   - Simultaneous elimination of both defect species with net-zero mediator consumption
-  - Sustained defect density reduction over operational lifetime rather than transient passivation
+  - Sustained defect density reduction over operational lifetime rather than transient
+    passivation
   conflicts_with:
-  - Mediator redox potential too aggressive — causes overoxidation of the benign species (e.g., Fe³⁺ oxidizing
-    I⁻ to I⁰), introducing new defects
-  - Mediator redox potential too mild — fails to activate either half-reaction (e.g., redox-inert Y³⁺)
-  - Mediator is volatile or mobile under operating conditions — net consumption breaks the cycle
+  - Mediator redox potential too aggressive — causes overoxidation of the benign species
+    (e.g., Fe³⁺ oxidizing I⁻ to I⁰), introducing new defects
+  - Mediator redox potential too mild — fails to activate either half-reaction (e.g.,
+    redox-inert Y³⁺)
+  - Mediator is volatile or mobile under operating conditions — net consumption breaks
+    the cycle
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'A cyclic two-half-reaction shuttle in which a mediator species alternately oxidizes
-    defect type A (becoming reduced mediator) and reduces defect type B (regenerating the original mediator),
-    achieving sustained elimination of both defect types with zero net mediator consumption.
+  abstract_form: 'A cyclic two-half-reaction shuttle in which a mediator species alternately
+    oxidizes defect type A (becoming reduced mediator) and reduces defect type B (regenerating
+    the original mediator), achieving sustained elimination of both defect types with
+    zero net mediator consumption.
 
     '
-  before_state: 'A system containing two coexisting defect species (A and B) that are individually stable
-    against spontaneous recombination due to kinetic barriers, and whose simultaneous elimination requires
-    a mediator whose redox potentials selectively straddle both defect half-reactions.
+  before_state: 'A system containing two coexisting defect species (A and B) that
+    are individually stable against spontaneous recombination due to kinetic barriers,
+    and whose simultaneous elimination requires a mediator whose redox potentials
+    selectively straddle both defect half-reactions.
 
     '
-  obstacle: 'Prior strategies either (a) target only one defect type and are consumed sacrificially, leaving
-    the other unaddressed, or (b) use an overly aggressive mediator that oxidizes both the benign ground-state
-    species and the defect, creating new defects and worsening the system. No prior approach achieved
-    selective, simultaneous, and non-consumed elimination of both defect types.
+  obstacle: 'Prior strategies either (a) target only one defect type and are consumed
+    sacrificially, leaving the other unaddressed, or (b) use an overly aggressive
+    mediator that oxidizes both the benign ground-state species and the defect, creating
+    new defects and worsening the system. No prior approach achieved selective, simultaneous,
+    and non-consumed elimination of both defect types.
 
     '
-  transformation: 'Introduce a redox-active mediator M with potential E_M such that: (1) M_ox selectively
-    oxidizes defect A → A_ox while M_ox is reduced to M_red; (2) M_red selectively reduces defect B →
-    B_benign while M_red is re-oxidized to M_ox. The two half-reactions form a closed catalytic cycle
-    with stoichiometric charge balance (electron count from A-oxidation equals electron count consumed
+  transformation: 'Introduce a redox-active mediator M with potential E_M such that:
+    (1) M_ox selectively oxidizes defect A → A_ox while M_ox is reduced to M_red;
+    (2) M_red selectively reduces defect B → B_benign while M_red is re-oxidized to
+    M_ox. The two half-reactions form a closed catalytic cycle with stoichiometric
+    charge balance (electron count from A-oxidation equals electron count consumed
     by B-reduction). The mediator is regenerated each cycle and is not net consumed.
 
     '
-  invariant_exploited: 'Charge conservation (electron stoichiometry) enforces a fixed ratio between the
-    two defect elimination half-reactions, and the precise placement of the mediator''s redox potential
-    within the gap between the two defect potentials ensures selectivity — the mediator is thermodynamically
-    capable of reacting with each defect but not with the benign ground-state species.
+  invariant_exploited: 'Charge conservation (electron stoichiometry) enforces a fixed
+    ratio between the two defect elimination half-reactions, and the precise placement
+    of the mediator''s redox potential within the gap between the two defect potentials
+    ensures selectivity — the mediator is thermodynamically capable of reacting with
+    each defect but not with the benign ground-state species.
 
     '
-  cost_paid: 'The mediator must be identified or designed with redox potentials precisely within a narrow
-    selectivity window; if the window is too narrow or operating conditions shift the potentials, selectivity
-    is lost. The mediator must also be nonvolatile and immobilized (or have suitable site occupancy) to
-    prevent net loss from the system.
+  cost_paid: 'The mediator must be identified or designed with redox potentials precisely
+    within a narrow selectivity window; if the window is too narrow or operating conditions
+    shift the potentials, selectivity is lost. The mediator must also be nonvolatile
+    and immobilized (or have suitable site occupancy) to prevent net loss from the
+    system.
 
     '
   preconditions:
-  - Two distinct defect species exist whose elimination half-reactions are individually feasible but kinetically
-    hindered
-  - A mediator species exists (or can be designed) with redox potential strictly between the two defect
-    half-reaction potentials
-  - Charge stoichiometry between the two half-reactions is integer-rational (electron balance closes)
-  - The mediator is nonvolatile and stable under operating conditions (temperature, illumination, chemical
-    environment)
+  - Two distinct defect species exist whose elimination half-reactions are individually
+    feasible but kinetically hindered
+  - A mediator species exists (or can be designed) with redox potential strictly between
+    the two defect half-reaction potentials
+  - Charge stoichiometry between the two half-reactions is integer-rational (electron
+    balance closes)
+  - The mediator is nonvolatile and stable under operating conditions (temperature,
+    illumination, chemical environment)
   failure_modes:
-  - Mediator potential too high — oxidizes the benign species instead of (or in addition to) defect A,
-    creating new defects (analogous to overoxidation)
-  - Mediator potential too low — cannot drive either half-reaction, rendering the shuttle inert
-  - Mediator is consumed by a parasitic side reaction or physically lost (volatilization, segregation),
-    breaking the catalytic cycle
-  - Kinetic barriers at grain boundaries or interfaces prevent one half-reaction from proceeding, causing
-    one defect type to accumulate and poison the cycle
+  - Mediator potential too high — oxidizes the benign species instead of (or in addition
+    to) defect A, creating new defects (analogous to overoxidation)
+  - Mediator potential too low — cannot drive either half-reaction, rendering the
+    shuttle inert
+  - Mediator is consumed by a parasitic side reaction or physically lost (volatilization,
+    segregation), breaking the catalytic cycle
+  - Kinetic barriers at grain boundaries or interfaces prevent one half-reaction from
+    proceeding, causing one defect type to accumulate and poison the cycle
 sources:
 - id: W2910856350
-  title: A Eu 3+ -Eu 2+ ion redox shuttle imparts operational durability to Pb-I perovskite solar cells
+  title: A Eu 3+ -Eu 2+ ion redox shuttle imparts operational durability to Pb-I perovskite
+    solar cells
   url: https://doi.org/10.1126/science.aau5701
 solves:
 - P-a-eu-3-eu-2-ion-redox-shuttle-imparts-operational-durabi
@@ -192,6 +216,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

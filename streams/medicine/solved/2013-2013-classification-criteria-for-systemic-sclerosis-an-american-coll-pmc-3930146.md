@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3930146
 kind: solved_problem
-title: '2013 Classification Criteria for Systemic Sclerosis: An American College of Rheumatology/European
-  League Against Rheumatism Collaborative Initiative'
+title: '2013 Classification Criteria for Systemic Sclerosis: An American College of
+  Rheumatology/European League Against Rheumatism Collaborative Initiative'
 year: 2013
 streams:
 - medicine
@@ -13,148 +13,170 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3006d5e5e723d3cedbc5d42b28250b03407c4be4a7df9479ebe73be2c9b5ac66
-one_sentence_insight: A weighted additive scoring system with a single sufficient criterion and a threshold
-  of 9 points classifies systemic sclerosis with sensitivity 0.91 and specificity 0.92, substantially
-  outperforming prior criteria.
-the_trick: Rather than requiring a single dominant feature, the system clusters manifestations across
-  three disease hallmarks—vasculopathy, autoantibodies, and fibrosis—into seven weighted items, then reduces
-  23 candidate items to 7 through conjoint analysis and iterative expert consensus. A threshold score
-  of 9 balances sensitivity and specificity, while a sufficient criterion (proximal skin thickening alone)
-  catches cases that additive scoring alone would miss.
-counterfactual: Without the sufficient criterion for proximal skin thickening and without incorporating
-  nailfold capillaroscopy and SSc-specific autoantibodies, early and limited cutaneous SSc cases—roughly
-  20% of limited cutaneous patients excluded by the 1980 criteria—would remain undetected in clinical
-  studies.
+one_sentence_insight: A weighted additive scoring system with a single sufficient
+  criterion and a threshold of 9 points classifies systemic sclerosis with sensitivity
+  0.91 and specificity 0.92, substantially outperforming prior criteria.
+the_trick: Rather than requiring a single dominant feature, the system clusters manifestations
+  across three disease hallmarks—vasculopathy, autoantibodies, and fibrosis—into seven
+  weighted items, then reduces 23 candidate items to 7 through conjoint analysis and
+  iterative expert consensus. A threshold score of 9 balances sensitivity and specificity,
+  while a sufficient criterion (proximal skin thickening alone) catches cases that
+  additive scoring alone would miss.
+counterfactual: Without the sufficient criterion for proximal skin thickening and
+  without incorporating nailfold capillaroscopy and SSc-specific autoantibodies, early
+  and limited cutaneous SSc cases—roughly 20% of limited cutaneous patients excluded
+  by the 1980 criteria—would remain undetected in clinical studies.
 enabling_conditions:
-- Availability of SSc-specific autoantibody assays (anti-topoisomerase I, anti-centromere, anti-RNA polymerase
-  III) not known in 1980
+- Availability of SSc-specific autoantibody assays (anti-topoisomerase I, anti-centromere,
+  anti-RNA polymerase III) not known in 1980
 - Recognition of nailfold capillaroscopy as a diagnostic feature of SSc vasculopathy
-- Large multi-center validation cohort (238 SSc cases, 137 controls) with expert consensus panel for threshold
-  calibration
-- Conjoint analysis methodology enabling systematic weight assignment from expert pairwise comparisons
-- Delphi consensus process to reduce 168 candidate items to a manageable 23, then to 7 final items
+- Large multi-center validation cohort (238 SSc cases, 137 controls) with expert consensus
+  panel for threshold calibration
+- Conjoint analysis methodology enabling systematic weight assignment from expert
+  pairwise comparisons
+- Delphi consensus process to reduce 168 candidate items to a manageable 23, then
+  to 7 final items
 problem_structure:
-  objects: A set of clinical manifestations (skin thickening, fingertip lesions, telangiectasia, nailfold
-    capillary abnormalities, ILD/PAH, Raynaud's phenomenon, SSc-related autoantibodies), each assigned
-    a real-valued weight, plus a binary sufficient criterion (proximal skin thickening).
-  unknown: A classification function mapping a patient's clinical feature profile to a binary label (SSc
-    vs. non-SSc), parameterized by item weights and a decision threshold.
-  constraints: Two exclusionary criteria (alternative diagnosis better explains manifestations; skin thickening
-    spares fingers). No gold-standard diagnostic test exists, so expert consensus must substitute. Items
-    must be feasible in daily practice and align with clinical diagnostic reasoning.
-  objective: Maximize sensitivity and specificity simultaneously for classifying individuals as having
-    SSc in clinical research studies, subject to feasibility and interpretability constraints.
-  regime: Heterogeneous disease population spanning early and late presentations, limited and diffuse
-    cutaneous subtypes, validated in a mixed cohort with disease duration as low as ≤3 years.
-  invariants: The three pathogenic hallmarks of SSc (fibrosis, autoantibodies, vasculopathy) must each
-    be represented in the criteria. All patients classified by the 1980 ARA criteria must also be classified
-    by the new criteria (monotonicity with respect to prior standard).
+  objects: A set of clinical manifestations (skin thickening, fingertip lesions, telangiectasia,
+    nailfold capillary abnormalities, ILD/PAH, Raynaud's phenomenon, SSc-related autoantibodies),
+    each assigned a real-valued weight, plus a binary sufficient criterion (proximal
+    skin thickening).
+  unknown: A classification function mapping a patient's clinical feature profile
+    to a binary label (SSc vs. non-SSc), parameterized by item weights and a decision
+    threshold.
+  constraints: Two exclusionary criteria (alternative diagnosis better explains manifestations;
+    skin thickening spares fingers). No gold-standard diagnostic test exists, so expert
+    consensus must substitute. Items must be feasible in daily practice and align
+    with clinical diagnostic reasoning.
+  objective: Maximize sensitivity and specificity simultaneously for classifying individuals
+    as having SSc in clinical research studies, subject to feasibility and interpretability
+    constraints.
+  regime: Heterogeneous disease population spanning early and late presentations,
+    limited and diffuse cutaneous subtypes, validated in a mixed cohort with disease
+    duration as low as ≤3 years.
+  invariants: The three pathogenic hallmarks of SSc (fibrosis, autoantibodies, vasculopathy)
+    must each be represented in the criteria. All patients classified by the 1980
+    ARA criteria must also be classified by the new criteria (monotonicity with respect
+    to prior standard).
 failed_attempts:
-- approach: 1980 ARA classification criteria (scleroderma proximal to MCP joints, sclerodactyly, digital
-    pitting scars, bilateral basilar pulmonary fibrosis)
+- approach: 1980 ARA classification criteria (scleroderma proximal to MCP joints,
+    sclerodactyly, digital pitting scars, bilateral basilar pulmonary fibrosis)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The 1980 criteria were developed in patients with longstanding disease and therefore
-    systematically excluded early presentations and about 20% of patients with limited cutaneous disease.
-    They did not incorporate advances in SSc-specific autoantibodies or nailfold capillaroscopy findings,
-    achieving only 0.75 sensitivity and 0.72 specificity.
+  why_it_failed: The 1980 criteria were developed in patients with longstanding disease
+    and therefore systematically excluded early presentations and about 20% of patients
+    with limited cutaneous disease. They did not incorporate advances in SSc-specific
+    autoantibodies or nailfold capillaroscopy findings, achieving only 0.75 sensitivity
+    and 0.72 specificity.
   span: s:006
 - approach: 2001 Leroy and Medsger proposed revision
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The 2001 proposal attempted revisions but still underperformed compared to what was needed,
-    failing to adequately capture the broader spectrum of SSc manifestations including vascular and immunologic
-    hallmarks.
+  why_it_failed: The 2001 proposal attempted revisions but still underperformed compared
+    to what was needed, failing to adequately capture the broader spectrum of SSc
+    manifestations including vascular and immunologic hallmarks.
   span: s:021
 - approach: Ad-hoc expert judgment without structured item reduction or weight calibration
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without a gold standard diagnostic test for SSc, developing robust classification criteria
-    required balancing expert clinical judgment with data-driven methods while avoiding circularity of
-    reasoning, making it impossible to identify true item weights and thresholds without systematic conjoint
-    analysis.
+  why_it_failed: Without a gold standard diagnostic test for SSc, developing robust
+    classification criteria required balancing expert clinical judgment with data-driven
+    methods while avoiding circularity of reasoning, making it impossible to identify
+    true item weights and thresholds without systematic conjoint analysis.
   span: s:031
 operator_interface:
   requires:
-  - A heterogeneous domain with a known multi-hallmark structure (≥2 distinct pathophysiological axes)
-    whose manifestations can be enumerated as candidate items
-  - A sufficiently large expert panel (≥8 domain experts) capable of performing pairwise conjoint comparisons
-    on hypothetical cases
-  - A validation cohort with both true-positive and true-negative cases to calibrate the decision threshold
-  - Absence of a single gold-standard diagnostic test (otherwise a weighted scoring system is unnecessary)
+  - A heterogeneous domain with a known multi-hallmark structure (≥2 distinct pathophysiological
+    axes) whose manifestations can be enumerated as candidate items
+  - A sufficiently large expert panel (≥8 domain experts) capable of performing pairwise
+    conjoint comparisons on hypothetical cases
+  - A validation cohort with both true-positive and true-negative cases to calibrate
+    the decision threshold
+  - Absence of a single gold-standard diagnostic test (otherwise a weighted scoring
+    system is unnecessary)
   produces:
-  - A weighted additive scoring system with a single sufficient criterion and a calibrated threshold that
-    achieves ≥0.90 sensitivity and specificity on held-out validation data
-  - A reduced item set (from O(100) candidates to O(10)) that retains ≥90% of the discriminative information
-    of the full item set
-  - A classification rule that subsumes all cases identified by the prior criteria while additionally
-    capturing early/limited presentations missed previously
+  - A weighted additive scoring system with a single sufficient criterion and a calibrated
+    threshold that achieves ≥0.90 sensitivity and specificity on held-out validation
+    data
+  - A reduced item set (from O(100) candidates to O(10)) that retains ≥90% of the
+    discriminative information of the full item set
+  - A classification rule that subsumes all cases identified by the prior criteria
+    while additionally capturing early/limited presentations missed previously
   conflicts_with:
-  - Domains where a single pathognomonic biomarker exists (weighted scoring adds noise without benefit)
-  - Populations whose clinical presentation distribution differs substantially from the calibration cohort
-    (threshold miscalibration)
-  - Settings requiring real-time point-of-care diagnosis rather than research classification (the criteria
-    are intentionally less sensitive than full clinical diagnosis)
+  - Domains where a single pathognomonic biomarker exists (weighted scoring adds noise
+    without benefit)
+  - Populations whose clinical presentation distribution differs substantially from
+    the calibration cohort (threshold miscalibration)
+  - Settings requiring real-time point-of-care diagnosis rather than research classification
+    (the criteria are intentionally less sensitive than full clinical diagnosis)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A large set of heterogeneous candidate features is reduced via expert conjoint analysis
-    to a small weighted additive scoring system with a single sufficient criterion and a calibrated threshold,
-    unifying multiple disease hallmarks into one classification rule.
+  abstract_form: 'A large set of heterogeneous candidate features is reduced via expert
+    conjoint analysis to a small weighted additive scoring system with a single sufficient
+    criterion and a calibrated threshold, unifying multiple disease hallmarks into
+    one classification rule.
 
     '
-  before_state: 'A heterogeneous domain with many candidate manifestations spanning multiple pathophysiological
-    axes, no single dominant diagnostic feature, and a prior classification rule that systematically excludes
-    early or atypical presentations due to its narrow feature set.
+  before_state: 'A heterogeneous domain with many candidate manifestations spanning
+    multiple pathophysiological axes, no single dominant diagnostic feature, and a
+    prior classification rule that systematically excludes early or atypical presentations
+    due to its narrow feature set.
 
     '
-  obstacle: 'The prior classification rule was built on a narrow feature set reflecting only late-stage
-    presentations, systematically excluding early/atypical cases; expanding the feature set naively introduces
-    overfitting and inter-item redundancy without a principled reduction mechanism.
+  obstacle: 'The prior classification rule was built on a narrow feature set reflecting
+    only late-stage presentations, systematically excluding early/atypical cases;
+    expanding the feature set naively introduces overfitting and inter-item redundancy
+    without a principled reduction mechanism.
 
     '
-  transformation: '(1) Enumerate all candidate items via Delphi consensus (O(100) → O(20)). (2) Assign
-    preliminary weights via pairwise conjoint analysis among domain experts. (3) Reduce items by merging
-    semantically overlapping pairs and deleting low-frequency items (O(20) → O(7)). (4) Simplify weights
-    by dividing by a common factor and rounding to integers. (5) Calibrate a single threshold on a set
-    of difficult-to-classify cases validated against expert consensus. (6) Designate one high-specificity
-    item as a sufficient criterion that alone meets the threshold.
+  transformation: '(1) Enumerate all candidate items via Delphi consensus (O(100)
+    → O(20)). (2) Assign preliminary weights via pairwise conjoint analysis among
+    domain experts. (3) Reduce items by merging semantically overlapping pairs and
+    deleting low-frequency items (O(20) → O(7)). (4) Simplify weights by dividing
+    by a common factor and rounding to integers. (5) Calibrate a single threshold
+    on a set of difficult-to-classify cases validated against expert consensus. (6)
+    Designate one high-specificity item as a sufficient criterion that alone meets
+    the threshold.
 
     '
-  invariant_exploited: 'Additive separability of weighted items: the total score is a linear combination
-    of item scores, so each item''s marginal contribution is independent and the threshold partitions
-    the score space into a single decision boundary. The sufficient criterion exploits the fact that one
-    item''s weight equals the full threshold, making additional items redundant for that pathway.
+  invariant_exploited: 'Additive separability of weighted items: the total score is
+    a linear combination of item scores, so each item''s marginal contribution is
+    independent and the threshold partitions the score space into a single decision
+    boundary. The sufficient criterion exploits the fact that one item''s weight equals
+    the full threshold, making additional items redundant for that pathway.
 
     '
-  cost_paid: '(1) Expert elicitation cost: 8+ domain experts required for conjoint analysis, plus 22+
-    experts for threshold calibration on difficult cases. (2) Delphi iteration cost: multiple rounds of
-    anonymous voting and face-to-face consensus to reduce O(100) candidates. (3) Weight simplification
-    introduces rounding error (division by 5 and rounding to integers), which shifts the effective threshold
-    slightly from the conjoint-optimal value. (4) Validation is limited to the demographic and geographic
-    distribution of the calibration cohort.
+  cost_paid: '(1) Expert elicitation cost: 8+ domain experts required for conjoint
+    analysis, plus 22+ experts for threshold calibration on difficult cases. (2) Delphi
+    iteration cost: multiple rounds of anonymous voting and face-to-face consensus
+    to reduce O(100) candidates. (3) Weight simplification introduces rounding error
+    (division by 5 and rounding to integers), which shifts the effective threshold
+    slightly from the conjoint-optimal value. (4) Validation is limited to the demographic
+    and geographic distribution of the calibration cohort.
 
     '
   preconditions:
-  - Multiple distinct pathophysiological axes exist and their manifestations are enumerable as discrete
-    items
-  - Domain experts can reliably perform pairwise comparisons of hypothetical cases (conjoint analysis
-    feasibility)
-  - A validation cohort with both true-positive and true-negative cases is available for threshold calibration
-  - No single gold-standard diagnostic test exists that would obviate the need for a composite scoring
-    rule
+  - Multiple distinct pathophysiological axes exist and their manifestations are enumerable
+    as discrete items
+  - Domain experts can reliably perform pairwise comparisons of hypothetical cases
+    (conjoint analysis feasibility)
+  - A validation cohort with both true-positive and true-negative cases is available
+    for threshold calibration
+  - No single gold-standard diagnostic test exists that would obviate the need for
+    a composite scoring rule
   failure_modes:
-  - Threshold miscalibration when applied to populations with different disease prevalence or presentation
-    distributions than the calibration cohort
-  - Sufficient-criterion false positives if the designated high-specificity item has lower specificity
-    in a new population than in the calibration cohort
-  - Item redundancy if semantically overlapping items are not merged, inflating scores for multi-manifestation
-    presentations and degrading specificity
-  - Expert disagreement during conjoint analysis if the domain lacks sufficient consensus on relative
-    item importance, leading to unstable weights
+  - Threshold miscalibration when applied to populations with different disease prevalence
+    or presentation distributions than the calibration cohort
+  - Sufficient-criterion false positives if the designated high-specificity item has
+    lower specificity in a new population than in the calibration cohort
+  - Item redundancy if semantically overlapping items are not merged, inflating scores
+    for multi-manifestation presentations and degrading specificity
+  - Expert disagreement during conjoint analysis if the domain lacks sufficient consensus
+    on relative item importance, leading to unstable weights
 sources:
 - id: PMC-3930146
-  title: '2013 Classification Criteria for Systemic Sclerosis: An American College of Rheumatology/European
-    League Against Rheumatism Collaborative Initiative'
+  title: '2013 Classification Criteria for Systemic Sclerosis: An American College
+    of Rheumatology/European League Against Rheumatism Collaborative Initiative'
   url: https://doi.org/10.1002/art.38098
 solves:
 - P-2013-classification-criteria-for-systemic-sclerosis-an-a
@@ -194,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

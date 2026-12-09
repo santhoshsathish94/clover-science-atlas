@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4033041
 kind: solved_problem
-title: Deciphering microbial interactions and detecting keystone species with co-occurrence networks
+title: Deciphering microbial interactions and detecting keystone species with co-occurrence
+  networks
 year: 2014
 streams:
 - earth-climate
@@ -12,143 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 4305c126943003fbf2a3bfca1f65c1d154300d49a340a70e0e9f4bc5e04e9ad2
-one_sentence_insight: Co-occurrence networks from microbial survey data can recover true interaction networks
-  only under limited conditions, degrading sharply with habitat filtering or high interaction density.
-the_trick: Simulate communities with known generalized Lotka-Volterra interaction matrices so the ground-truth
-  interaction network is fully specified, then construct co-occurrence networks from the simulated abundance
-  data and measure sensitivity and specificity against the known edges. By systematically varying experimental
-  and ecological parameters, the framework maps exactly which conditions cause co-occurrence to diverge
-  from true interaction structure.
-counterfactual: Without a simulation-based validation framework with known ground truth, researchers would
-  continue applying ecological interpretations to co-occurrence networks with no way to determine whether
-  spurious correlations from indirect interactions or habitat filtering are contaminating their results.
+one_sentence_insight: Co-occurrence networks from microbial survey data can recover
+  true interaction networks only under limited conditions, degrading sharply with
+  habitat filtering or high interaction density.
+the_trick: Simulate communities with known generalized Lotka-Volterra interaction
+  matrices so the ground-truth interaction network is fully specified, then construct
+  co-occurrence networks from the simulated abundance data and measure sensitivity
+  and specificity against the known edges. By systematically varying experimental
+  and ecological parameters, the framework maps exactly which conditions cause co-occurrence
+  to diverge from true interaction structure.
+counterfactual: Without a simulation-based validation framework with known ground
+  truth, researchers would continue applying ecological interpretations to co-occurrence
+  networks with no way to determine whether spurious correlations from indirect interactions
+  or habitat filtering are contaminating their results.
 enabling_conditions:
-- Generalized Lotka-Volterra modeling provides controllable ground-truth interaction matrices for benchmarking
-- Sensitivity and specificity metrics enable quantitative comparison of co-occurrence edges against known
-  interaction edges
-- Systematic parameter sweeps across experimental and ecological variables isolate degradation factors
-- Multiple interaction network topologies (ER, WS, BA, Klemm-Eguiluz) allow testing structural robustness
-- Leave-one-out removal simulation provides ground-truth keystone species labels for topological validation
+- Generalized Lotka-Volterra modeling provides controllable ground-truth interaction
+  matrices for benchmarking
+- Sensitivity and specificity metrics enable quantitative comparison of co-occurrence
+  edges against known interaction edges
+- Systematic parameter sweeps across experimental and ecological variables isolate
+  degradation factors
+- Multiple interaction network topologies (ER, WS, BA, Klemm-Eguiluz) allow testing
+  structural robustness
+- Leave-one-out removal simulation provides ground-truth keystone species labels for
+  topological validation
 problem_structure:
-  objects: Multispecies microbial communities represented as site-abundance matrices, generalized Lotka-Volterra
-    interaction matrices encoding pairwise species effects, and co-occurrence networks derived from correlation
-    or association metrics on abundance data.
-  unknown: The mapping from co-occurrence network edges to true interaction network edges, including which
-    parameter regimes preserve fidelity and which degrade inference, plus identification of keystone species
-    via topological features.
-  constraints: Co-occurrence can arise from indirect interactions through shared neighbors or shared habitat
-    preferences rather than direct biological interaction; relative abundance data introduces compositional
-    artifacts; interaction density and topology affect the degree of spurious correlation contamination.
-  objective: Maximize sensitivity and specificity of co-occurrence networks in recovering true interaction
-    edges, and identify topological features that reliably classify keystone species.
-  regime: Finite-sample regime with 25–100+ sampling sites, species richness from 10 to hundreds, and
-    interaction densities spanning sparse to dense networks across multiple topological families.
-  invariants: True interaction matrix topology and sign structure are fixed by the simulation; specificity
-    plateaus at approximately 25 sampling sites; Pearson and Spearman consistently yield highest sensitivity
-    among tested metrics.
+  objects: Multispecies microbial communities represented as site-abundance matrices,
+    generalized Lotka-Volterra interaction matrices encoding pairwise species effects,
+    and co-occurrence networks derived from correlation or association metrics on
+    abundance data.
+  unknown: The mapping from co-occurrence network edges to true interaction network
+    edges, including which parameter regimes preserve fidelity and which degrade inference,
+    plus identification of keystone species via topological features.
+  constraints: Co-occurrence can arise from indirect interactions through shared neighbors
+    or shared habitat preferences rather than direct biological interaction; relative
+    abundance data introduces compositional artifacts; interaction density and topology
+    affect the degree of spurious correlation contamination.
+  objective: Maximize sensitivity and specificity of co-occurrence networks in recovering
+    true interaction edges, and identify topological features that reliably classify
+    keystone species.
+  regime: Finite-sample regime with 25–100+ sampling sites, species richness from
+    10 to hundreds, and interaction densities spanning sparse to dense networks across
+    multiple topological families.
+  invariants: True interaction matrix topology and sign structure are fixed by the
+    simulation; specificity plateaus at approximately 25 sampling sites; Pearson and
+    Spearman consistently yield highest sensitivity among tested metrics.
 failed_attempts:
-- approach: Direct experimental construction of microbial assemblages to validate community-wide interactions
+- approach: Direct experimental construction of microbial assemblages to validate
+    community-wide interactions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Constructed assemblies of organisms may not reflect the complex wild ecosystem, and many
-    organisms of interest are uncultured with no closely related cultivars or sequence relatives, making
-    experimental validation of community-wide interactions nearly impossible.
+  why_it_failed: Constructed assemblies of organisms may not reflect the complex wild
+    ecosystem, and many organisms of interest are uncultured with no closely related
+    cultivars or sequence relatives, making experimental validation of community-wide
+    interactions nearly impossible.
   span: s:006
-- approach: Applying ecological interpretations to co-occurrence networks from survey data without validation
+- approach: Applying ecological interpretations to co-occurrence networks from survey
+    data without validation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Co-occurrence can arise from indirect interactions through shared neighbors or shared
-    habitat preferences rather than direct biological interaction, and no prior framework quantified when
-    this contamination becomes severe enough to invalidate ecological conclusions.
+  why_it_failed: Co-occurrence can arise from indirect interactions through shared
+    neighbors or shared habitat preferences rather than direct biological interaction,
+    and no prior framework quantified when this contamination becomes severe enough
+    to invalidate ecological conclusions.
   span: s:041
-- approach: Using co-occurrence networks to identify keystone species without simulation-based calibration
+- approach: Using co-occurrence networks to identify keystone species without simulation-based
+    calibration
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The physiological capabilities and ecological niches of organisms in microbial surveys
-    frequently cannot be predicted due to the lack of closely related cultivars or sequence relatives,
-    leaving no independent way to verify whether topological features in co-occurrence networks actually
-    identify keystone species.
+  why_it_failed: The physiological capabilities and ecological niches of organisms
+    in microbial surveys frequently cannot be predicted due to the lack of closely
+    related cultivars or sequence relatives, leaving no independent way to verify
+    whether topological features in co-occurrence networks actually identify keystone
+    species.
   span: s:005
 operator_interface:
   requires:
-  - A generative model capable of producing ground-truth interaction matrices with controlled topology,
-    density, and sign structure
-  - Ability to simulate steady-state abundance vectors from the generative model across multiple sampling
-    sites
-  - A known parameterization of nuisance factors (e.g., habitat filtering strength, interaction density)
-    to sweep systematically
+  - A generative model capable of producing ground-truth interaction matrices with
+    controlled topology, density, and sign structure
+  - Ability to simulate steady-state abundance vectors from the generative model across
+    multiple sampling sites
+  - A known parameterization of nuisance factors (e.g., habitat filtering strength,
+    interaction density) to sweep systematically
   produces:
-  - A calibrated map of sensitivity and specificity as functions of experimental and structural parameters,
-    quantifying when inferred networks recover true edges
-  - A validated set of parameter thresholds (e.g., minimum sampling sites, maximum interaction density)
-    below which inferred-network interpretation is unreliable
-  - Topological feature rankings (via ablation) that correlate with inferred-network centrality measures,
-    enabling keystone identification under validated conditions
+  - A calibrated map of sensitivity and specificity as functions of experimental and
+    structural parameters, quantifying when inferred networks recover true edges
+  - A validated set of parameter thresholds (e.g., minimum sampling sites, maximum
+    interaction density) below which inferred-network interpretation is unreliable
+  - Topological feature rankings (via ablation) that correlate with inferred-network
+    centrality measures, enabling keystone identification under validated conditions
   conflicts_with:
-  - When nuisance factors (e.g., shared environmental preference) exceed ~20–30% of system components,
-    specificity collapses and the inferred network becomes uninterpretable
-  - When interaction density is very high, higher-order indirect paths dominate and specificity drops
-    regardless of sampling effort
-  - When the generative model's assumed interaction topology does not match the true system topology,
-    calibration thresholds are misleading
+  - When nuisance factors (e.g., shared environmental preference) exceed ~20–30% of
+    system components, specificity collapses and the inferred network becomes uninterpretable
+  - When interaction density is very high, higher-order indirect paths dominate and
+    specificity drops regardless of sampling effort
+  - When the generative model's assumed interaction topology does not match the true
+    system topology, calibration thresholds are misleading
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: simulation_calibrated_inference_validation
-  abstract_form: 'Simulate a generative model with known ground-truth interaction structure, infer a network
-    from simulated outputs using the same pipeline applied to real data, then measure sensitivity and
-    specificity as functions of systematically varied structural and experimental parameters to map the
-    regime where inference is reliable.
+  abstract_form: 'Simulate a generative model with known ground-truth interaction
+    structure, infer a network from simulated outputs using the same pipeline applied
+    to real data, then measure sensitivity and specificity as functions of systematically
+    varied structural and experimental parameters to map the regime where inference
+    is reliable.
 
     '
-  before_state: 'An inferred network (edges detected via correlation or association metrics from observational
-    survey data) whose edges may reflect direct interactions, indirect correlations through shared neighbors,
-    or shared environmental preferences, with no way to distinguish these sources.
+  before_state: 'An inferred network (edges detected via correlation or association
+    metrics from observational survey data) whose edges may reflect direct interactions,
+    indirect correlations through shared neighbors, or shared environmental preferences,
+    with no way to distinguish these sources.
 
     '
-  obstacle: 'The inferred network conflates direct and indirect relationships; without ground-truth interaction
-    data, there is no way to quantify how much of the inferred structure is genuine versus artifact, making
-    ecological or mechanistic interpretation unjustified.
+  obstacle: 'The inferred network conflates direct and indirect relationships; without
+    ground-truth interaction data, there is no way to quantify how much of the inferred
+    structure is genuine versus artifact, making ecological or mechanistic interpretation
+    unjustified.
 
     '
-  transformation: '(1) Parameterize a generative model with a known interaction matrix of controlled topology,
-    density, and sign. (2) Simulate observable outputs (abundance vectors) across multiple sampling sites
-    under the model. (3) Apply the same inference pipeline to simulated outputs to produce an inferred
-    network. (4) Compare inferred edges to ground-truth edges via sensitivity and specificity. (5) Sweep
-    experimental parameters (sample size, metric choice) and structural parameters (density, topology,
+  transformation: '(1) Parameterize a generative model with a known interaction matrix
+    of controlled topology, density, and sign. (2) Simulate observable outputs (abundance
+    vectors) across multiple sampling sites under the model. (3) Apply the same inference
+    pipeline to simulated outputs to produce an inferred network. (4) Compare inferred
+    edges to ground-truth edges via sensitivity and specificity. (5) Sweep experimental
+    parameters (sample size, metric choice) and structural parameters (density, topology,
     nuisance-factor prevalence) to map the reliability landscape.
 
     '
-  invariant_exploited: 'The known ground-truth interaction matrix provides an exact reference against
-    which inference accuracy is measurable; by controlling nuisance factors parametrically, their confounding
-    contribution is isolated and quantified rather than merely suspected.
+  invariant_exploited: 'The known ground-truth interaction matrix provides an exact
+    reference against which inference accuracy is measurable; by controlling nuisance
+    factors parametrically, their confounding contribution is isolated and quantified
+    rather than merely suspected.
 
     '
-  cost_paid: 'Requires a generative model whose assumptions (interaction dynamics, topology family, steady-state
-    assumption) may not match the real system; calibration thresholds are conditional on model correctness.
-    Computational cost scales with the number of parameter combinations swept and the number of simulated
-    communities per combination.
+  cost_paid: 'Requires a generative model whose assumptions (interaction dynamics,
+    topology family, steady-state assumption) may not match the real system; calibration
+    thresholds are conditional on model correctness. Computational cost scales with
+    the number of parameter combinations swept and the number of simulated communities
+    per combination.
 
     '
   preconditions:
-  - A generative model exists that can produce interaction matrices with tunable topology, density, and
-    sign structure
-  - The generative model can simulate observable outputs (e.g., steady-state abundances) from the interaction
-    matrix
-  - The inference pipeline applied to simulated data is identical to the pipeline applied to real data
-  - Nuisance factors (e.g., shared environmental preference) can be parameterized and injected into the
-    generative model
+  - A generative model exists that can produce interaction matrices with tunable topology,
+    density, and sign structure
+  - The generative model can simulate observable outputs (e.g., steady-state abundances)
+    from the interaction matrix
+  - The inference pipeline applied to simulated data is identical to the pipeline
+    applied to real data
+  - Nuisance factors (e.g., shared environmental preference) can be parameterized
+    and injected into the generative model
   failure_modes:
-  - If the generative model's dynamics or topology are qualitatively wrong for the real system, calibrated
-    thresholds do not transfer and may give false confidence
-  - When nuisance factors exceed ~20–30% of components, specificity collapses and the framework correctly
-    diagnoses unreliability but cannot rescue inference
-  - At very low system size (few components), interaction-rich regimes cause specificity to drop dramatically,
-    limiting applicability to small systems
-  - Leave-one-out ablation for keystone detection assumes additive removal effects and may fail under
-    compensatory or nonlinear dynamics
+  - If the generative model's dynamics or topology are qualitatively wrong for the
+    real system, calibrated thresholds do not transfer and may give false confidence
+  - When nuisance factors exceed ~20–30% of components, specificity collapses and
+    the framework correctly diagnoses unreliability but cannot rescue inference
+  - At very low system size (few components), interaction-rich regimes cause specificity
+    to drop dramatically, limiting applicability to small systems
+  - Leave-one-out ablation for keystone detection assumes additive removal effects
+    and may fail under compensatory or nonlinear dynamics
 sources:
 - id: PMC-4033041
-  title: Deciphering microbial interactions and detecting keystone species with co-occurrence networks
+  title: Deciphering microbial interactions and detecting keystone species with co-occurrence
+    networks
   url: https://doi.org/10.3389/fmicb.2014.00219
 solves:
 - P-deciphering-microbial-interactions-and-detecting-keyston
@@ -190,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,131 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 84430318e0412fcbb4d99c5ffef9ae790861bb066274c72699b09ee119aa3c71
-one_sentence_insight: Separating visible and hidden sectors onto distinct branes in extra dimensions forces
-  supersymmetry-breaking masses to arise solely from the calculable super-Weyl anomaly, which is automatically
-  flavor-universal.
-the_trick: Place Standard Model fields on one 3-brane and the supersymmetry-breaking sector on another
-  (or in the bulk) of a higher-dimensional spacetime, so that the supergravity Kähler potential and superpotential
-  split additively into purely visible and purely hidden parts. This geometric sequestering kills all
-  tree-level gravitational couplings between the sectors, leaving only the one-loop super-Weyl anomaly
-  as the leading source of soft masses—a contribution that is finite, calculable, and depends solely on
-  gauge quantum numbers, guaranteeing flavor universality.
-counterfactual: Without brane separation, the Kähler potential generically couples visible and hidden
-  sector fields, producing tree-level scalar masses with off-diagonal flavor-violating entries that cannot
-  be made degenerate without fine-tuning. The supersymmetric flavor problem—especially constraints from
-  processes like μ → eγ—becomes intractable because every new coupling introduces uncontrolled flavor
-  structure.
+one_sentence_insight: Separating visible and hidden sectors onto distinct branes in
+  extra dimensions forces supersymmetry-breaking masses to arise solely from the calculable
+  super-Weyl anomaly, which is automatically flavor-universal.
+the_trick: Place Standard Model fields on one 3-brane and the supersymmetry-breaking
+  sector on another (or in the bulk) of a higher-dimensional spacetime, so that the
+  supergravity Kähler potential and superpotential split additively into purely visible
+  and purely hidden parts. This geometric sequestering kills all tree-level gravitational
+  couplings between the sectors, leaving only the one-loop super-Weyl anomaly as the
+  leading source of soft masses—a contribution that is finite, calculable, and depends
+  solely on gauge quantum numbers, guaranteeing flavor universality.
+counterfactual: Without brane separation, the Kähler potential generically couples
+  visible and hidden sector fields, producing tree-level scalar masses with off-diagonal
+  flavor-violating entries that cannot be made degenerate without fine-tuning. The
+  supersymmetric flavor problem—especially constraints from processes like μ → eγ—becomes
+  intractable because every new coupling introduces uncontrolled flavor structure.
 enabling_conditions:
-- At least one extra dimension compactified roughly one to two orders of magnitude below the four-dimensional
-  Planck scale, so bulk propagators connecting the two branes are exponentially suppressed.
-- No bulk states that couple directly to both visible and hidden sectors beyond gravitational mediation;
-  any such state would reintroduce tree-level flavor-violating operators.
-- The super-Weyl anomaly must be the dominant supersymmetry-breaking messenger, requiring that tree-level
-  gravitational contributions to scalar masses vanish or be negligible.
+- At least one extra dimension compactified roughly one to two orders of magnitude
+  below the four-dimensional Planck scale, so bulk propagators connecting the two
+  branes are exponentially suppressed.
+- No bulk states that couple directly to both visible and hidden sectors beyond gravitational
+  mediation; any such state would reintroduce tree-level flavor-violating operators.
+- The super-Weyl anomaly must be the dominant supersymmetry-breaking messenger, requiring
+  that tree-level gravitational contributions to scalar masses vanish or be negligible.
 problem_structure:
-  objects: Four-dimensional N=1 supergravity coupled to a visible sector (Standard Model superfields on
-    a 3-brane) and a hidden sector (supersymmetry-breaking auxiliary fields F^Φ on a separate 3-brane
-    or in the bulk), with at least one compact extra dimension. The key dynamical objects are the Kähler
-    potential K, superpotential W, and gauge kinetic function f, each of which must decompose additively
-    between sectors.
-  unknown: The soft supersymmetry-breaking spectrum—gaugino masses, scalar mass-squared matrices, and
-    trilinear A-terms—for visible sector superfields, expressed in terms of hidden-sector supersymmetry-breaking
-    parameters and visible-sector gauge quantum numbers.
-  constraints: Scalar masses must exceed ~100 GeV from direct experimental bounds yet remain near a TeV
-    for naturalness. Flavor-violating observables (e.g., μ → eγ) demand extreme degeneracy of squark and
-    slepton mass matrices. CP-violating phases in A and B parameters must be small to satisfy neutron
-    electric dipole moment bounds. The Kähler potential must not generate dangerous dimension-four flavor-violating
-    operators at tree level.
-  objective: Produce a calculable, flavor-universal soft supersymmetry-breaking mass spectrum that simultaneously
-    satisfies experimental mass bounds, flavor constraints, and CP constraints, while remaining simple
-    and predictive without model-dependent fine-tuning.
-  regime: Weakly coupled four-dimensional supergravity with compactified extra dimensions at a scale one
-    to two orders of magnitude below M_Planck; one-loop anomaly regime where the super-Weyl anomaly dominates
-    over suppressed gravitational-strength tree-level contributions.
-  invariants: The one-loop beta-function coefficients b_0 and anomalous dimensions γ_i of the visible
-    sector gauge theory are the sole determinants of anomaly-mediated masses, making the spectrum universal
-    within each gauge representation and independent of hidden-sector dynamics beyond the single auxiliary
-    field F^Φ.
+  objects: Four-dimensional N=1 supergravity coupled to a visible sector (Standard
+    Model superfields on a 3-brane) and a hidden sector (supersymmetry-breaking auxiliary
+    fields F^Φ on a separate 3-brane or in the bulk), with at least one compact extra
+    dimension. The key dynamical objects are the Kähler potential K, superpotential
+    W, and gauge kinetic function f, each of which must decompose additively between
+    sectors.
+  unknown: The soft supersymmetry-breaking spectrum—gaugino masses, scalar mass-squared
+    matrices, and trilinear A-terms—for visible sector superfields, expressed in terms
+    of hidden-sector supersymmetry-breaking parameters and visible-sector gauge quantum
+    numbers.
+  constraints: Scalar masses must exceed ~100 GeV from direct experimental bounds
+    yet remain near a TeV for naturalness. Flavor-violating observables (e.g., μ →
+    eγ) demand extreme degeneracy of squark and slepton mass matrices. CP-violating
+    phases in A and B parameters must be small to satisfy neutron electric dipole
+    moment bounds. The Kähler potential must not generate dangerous dimension-four
+    flavor-violating operators at tree level.
+  objective: Produce a calculable, flavor-universal soft supersymmetry-breaking mass
+    spectrum that simultaneously satisfies experimental mass bounds, flavor constraints,
+    and CP constraints, while remaining simple and predictive without model-dependent
+    fine-tuning.
+  regime: Weakly coupled four-dimensional supergravity with compactified extra dimensions
+    at a scale one to two orders of magnitude below M_Planck; one-loop anomaly regime
+    where the super-Weyl anomaly dominates over suppressed gravitational-strength
+    tree-level contributions.
+  invariants: The one-loop beta-function coefficients b_0 and anomalous dimensions
+    γ_i of the visible sector gauge theory are the sole determinants of anomaly-mediated
+    masses, making the spectrum universal within each gauge representation and independent
+    of hidden-sector dynamics beyond the single auxiliary field F^Φ.
 failed_attempts:
-- approach: Standard hidden sector with generic Kähler potential coupling visible and hidden fields
+- approach: Standard hidden sector with generic Kähler potential coupling visible
+    and hidden fields
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The Kähler potential K generically couples visible and hidden sector fields, producing
-    tree-level scalar masses with off-diagonal flavor-violating entries; early papers obscured this by
-    assuming a minimal form K = |Σ|² + Q†e^{-V}Q, which hid dangerous dimension-four operators that reintroduce
-    uncontrolled flavor violation.
+  why_it_failed: The Kähler potential K generically couples visible and hidden sector
+    fields, producing tree-level scalar masses with off-diagonal flavor-violating
+    entries; early papers obscured this by assuming a minimal form K = |Σ|² + Q†e^{-V}Q,
+    which hid dangerous dimension-four operators that reintroduce uncontrolled flavor
+    violation.
   span: s:015
-- approach: Gauge-mediated supersymmetry breaking (communicating via gauge couplings through a hidden
-    sector)
+- approach: Gauge-mediated supersymmetry breaking (communicating via gauge couplings
+    through a hidden sector)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Gauge mediation addresses flavor by routing supersymmetry breaking through gauge interactions,
-    but its spectrum success is model-dependent, with the greatest danger being negative mass-squared
-    contributions that can produce tachyonic sfermions; attempts to fix flavor inadequacies lead to more
-    complicated models, defeating the requirement of simplicity.
+  why_it_failed: Gauge mediation addresses flavor by routing supersymmetry breaking
+    through gauge interactions, but its spectrum success is model-dependent, with
+    the greatest danger being negative mass-squared contributions that can produce
+    tachyonic sfermions; attempts to fix flavor inadequacies lead to more complicated
+    models, defeating the requirement of simplicity.
   span: s:006
 - approach: Four-dimensional supergravity with non-additive Kähler potential
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: In four-dimensional supergravity the Kähler potential is not simply additive between
-    visible and hidden sectors, so gravitational mediation generically produces uncontrolled flavor violation;
-    the fundamental bottleneck is that no choice of K can simultaneously sequester the sectors and yield
-    calculable soft masses without introducing new flavor structure.
+  why_it_failed: In four-dimensional supergravity the Kähler potential is not simply
+    additive between visible and hidden sectors, so gravitational mediation generically
+    produces uncontrolled flavor violation; the fundamental bottleneck is that no
+    choice of K can simultaneously sequester the sectors and yield calculable soft
+    masses without introducing new flavor structure.
   span: s:013
 operator_interface:
   requires:
-  - Two subsystems (visible and hidden) that can be geometrically or dimensionally separated so their
-    coupling functions become strictly additive
-  - A quantum anomaly (measure non-invariance or symmetry-breaking at loop level) present in the coupling
-    between the subsystems
-  - At least one extra degree of freedom (spatial dimension, brane, or scale hierarchy) enabling the separation
+  - Two subsystems (visible and hidden) that can be geometrically or dimensionally
+    separated so their coupling functions become strictly additive
+  - A quantum anomaly (measure non-invariance or symmetry-breaking at loop level)
+    present in the coupling between the subsystems
+  - At least one extra degree of freedom (spatial dimension, brane, or scale hierarchy)
+    enabling the separation
   produces:
-  - Flavor-universal soft masses determined solely by gauge quantum numbers (beta-function coefficients
-    and anomalous dimensions), eliminating off-diagonal flavor-violating entries
-  - Finite, calculable leading-order contributions from the anomaly, independent of unknown UV completion
-    details
+  - Flavor-universal soft masses determined solely by gauge quantum numbers (beta-function
+    coefficients and anomalous dimensions), eliminating off-diagonal flavor-violating
+    entries
+  - Finite, calculable leading-order contributions from the anomaly, independent of
+    unknown UV completion details
   conflicts_with:
-  - Direct bulk or tree-level couplings between subsystems that reintroduce uncontrolled flavor violation
-  - Subsystems with infrared-free gauge interactions where anomaly contributions yield negative mass-squared
-    (tachyonic) states
+  - Direct bulk or tree-level couplings between subsystems that reintroduce uncontrolled
+    flavor violation
+  - Subsystems with infrared-free gauge interactions where anomaly contributions yield
+    negative mass-squared (tachyonic) states
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Confining interacting subsystems to disjoint geometric loci in an extended space eliminates
-    direct tree-level couplings, leaving only calculable loop-level anomaly-mediated interactions as the
-    leading effective coupling.
+  abstract_form: 'Confining interacting subsystems to disjoint geometric loci in an
+    extended space eliminates direct tree-level couplings, leaving only calculable
+    loop-level anomaly-mediated interactions as the leading effective coupling.
 
     '
-  before_state: 'Two interacting subsystems coupled through a generic non-additive potential or kernel,
-    where direct tree-level interactions generate uncontrolled symmetry-breaking or cross-talk terms.
+  before_state: 'Two interacting subsystems coupled through a generic non-additive
+    potential or kernel, where direct tree-level interactions generate uncontrolled
+    symmetry-breaking or cross-talk terms.
 
     '
-  obstacle: 'The generic coupling function mixes the subsystems, producing tree-level terms that violate
-    desired symmetries (e.g., flavor universality) and depend on unknown high-energy details.
+  obstacle: 'The generic coupling function mixes the subsystems, producing tree-level
+    terms that violate desired symmetries (e.g., flavor universality) and depend on
+    unknown high-energy details.
 
     '
-  transformation: 'Embed the subsystems into separate loci (e.g., distinct branes or dimensions) within
-    a higher-dimensional or extended geometry, forcing the global coupling function to decompose into
-    a sum of independent subsystem functions.
+  transformation: 'Embed the subsystems into separate loci (e.g., distinct branes
+    or dimensions) within a higher-dimensional or extended geometry, forcing the global
+    coupling function to decompose into a sum of independent subsystem functions.
 
     '
-  invariant_exploited: 'The quantum measure anomaly (e.g., super-Weyl or conformal anomaly) which survives
-    the geometric separation and provides a finite, calculable link between the subsystems determined
-    by topological or group-theoretic invariants.
+  invariant_exploited: 'The quantum measure anomaly (e.g., super-Weyl or conformal
+    anomaly) which survives the geometric separation and provides a finite, calculable
+    link between the subsystems determined by topological or group-theoretic invariants.
 
     '
-  cost_paid: 'Suppression of tree-level interactions, requiring reliance on loop-level anomaly contributions
-    which are smaller in magnitude but uniquely free of flavor-violating or symmetry-breaking contamination.
+  cost_paid: 'Suppression of tree-level interactions, requiring reliance on loop-level
+    anomaly contributions which are smaller in magnitude but uniquely free of flavor-violating
+    or symmetry-breaking contamination.
 
     '
   preconditions:
-  - Subsystems must be separable by a geometric or dimensional gap that suppresses direct bulk propagation.
-  - The effective theory must possess a relevant anomaly (such as a beta-function or conformal anomaly)
-    to mediate the interaction.
+  - Subsystems must be separable by a geometric or dimensional gap that suppresses
+    direct bulk propagation.
+  - The effective theory must possess a relevant anomaly (such as a beta-function
+    or conformal anomaly) to mediate the interaction.
   failure_modes:
-  - Residual bulk couplings or unsuppressed overlap between subsystem loci reintroduce tree-level symmetry
-    violations.
-  - Infrared-free sectors within the confined subsystems generate negative mass-squared contributions
-    (instabilities) via the anomaly.
+  - Residual bulk couplings or unsuppressed overlap between subsystem loci reintroduce
+    tree-level symmetry violations.
+  - Infrared-free sectors within the confined subsystems generate negative mass-squared
+    contributions (instabilities) via the anomaly.
 sources:
 - id: W1998924215
   title: Out of this world supersymmetry breaking
@@ -180,6 +198,7 @@ provenance:
     exec_on: eng-19
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

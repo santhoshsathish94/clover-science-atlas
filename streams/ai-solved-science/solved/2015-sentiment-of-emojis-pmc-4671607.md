@@ -12,119 +12,136 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 5b10688aac6d91ba5d3ca20a532ea85752af5e2de0cf20cd7b14733ce065993c
-one_sentence_insight: Emoji sentiment for 751 emojis can be reliably computed by aggregating human-labeled
-  tweet sentiments into per-emoji probability distributions.
-the_trick: By engaging 83 native-speaker annotators to label over 1.6 million tweets across 13 European
-  languages, each emoji accumulates a discrete probability distribution (p₋, p₀, p₊) from the tweets in
-  which it appears. The sentiment score is then computed as p₊ − p₋, converting crowd-sourced tweet-level
-  labels into a stable per-emoji scalar without any model training.
-counterfactual: Without large-scale human annotation of tweets containing emojis, no emoji sentiment resource
-  could exist, since emojis had never been exploited for sentiment analysis before this work. The hundreds
-  of unknown emojis would remain without any systematic emotional characterization.
+one_sentence_insight: Emoji sentiment for 751 emojis can be reliably computed by aggregating
+  human-labeled tweet sentiments into per-emoji probability distributions.
+the_trick: By engaging 83 native-speaker annotators to label over 1.6 million tweets
+  across 13 European languages, each emoji accumulates a discrete probability distribution
+  (p₋, p₀, p₊) from the tweets in which it appears. The sentiment score is then computed
+  as p₊ − p₋, converting crowd-sourced tweet-level labels into a stable per-emoji
+  scalar without any model training.
+counterfactual: Without large-scale human annotation of tweets containing emojis,
+  no emoji sentiment resource could exist, since emojis had never been exploited for
+  sentiment analysis before this work. The hundreds of unknown emojis would remain
+  without any systematic emotional characterization.
 enabling_conditions:
-- Large-scale multilingual tweet corpus (1.6M+ tweets in 13 European languages) providing sufficient emoji
-  occurrences for statistical aggregation
-- Crowd of 83 native-speaker annotators capable of labeling tweets as negative, neutral, or positive
-- Emoji frequency threshold (≥5 occurrences) ensuring reliable probability estimates per emoji
-- Cross-language universality of emoji sentiment allowing a single joint ranking to generalize
+- Large-scale multilingual tweet corpus (1.6M+ tweets in 13 European languages) providing
+  sufficient emoji occurrences for statistical aggregation
+- Crowd of 83 native-speaker annotators capable of labeling tweets as negative, neutral,
+  or positive
+- Emoji frequency threshold (≥5 occurrences) ensuring reliable probability estimates
+  per emoji
+- Cross-language universality of emoji sentiment allowing a single joint ranking to
+  generalize
 problem_structure:
-  objects: A set of 751+ emojis, each appearing in a multilingual corpus of tweets; each tweet carries
-    a discrete sentiment label c ∈ {−1, 0, +1} assigned by human annotators.
-  unknown: A sentiment score s ∈ [−1, +1] for each emoji, derived from the empirical distribution of tweet-level
-    sentiment labels in which that emoji occurs.
-  constraints: Each emoji's sentiment is a function of observed tweet co-occurrences only; no ground-truth
-    emotional labels exist a priori. Frequency threshold (N ≥ 5) is required for statistical reliability.
-    Cross-language correlations are biased toward languages with more tweets.
-  objective: Produce a validated emoji sentiment lexicon (ranking of 751 emojis by sentiment score) that
-    is universal across European languages and representative of real-world emoji usage.
-  regime: 'Large-sample regime: millions of tweets, hundreds of emojis, 13 languages; statistical aggregation
-    over observed co-occurrence frequencies rather than asymptotic or analytical derivation.'
-  invariants: The probability distribution (p₋, p₀, p₊) for each emoji sums to 1. The sentiment score
-    p₊ − p₋ is bounded in [−1, +1]. The ranking is stable across languages (all significant except Albanian).
+  objects: A set of 751+ emojis, each appearing in a multilingual corpus of tweets;
+    each tweet carries a discrete sentiment label c ∈ {−1, 0, +1} assigned by human
+    annotators.
+  unknown: A sentiment score s ∈ [−1, +1] for each emoji, derived from the empirical
+    distribution of tweet-level sentiment labels in which that emoji occurs.
+  constraints: Each emoji's sentiment is a function of observed tweet co-occurrences
+    only; no ground-truth emotional labels exist a priori. Frequency threshold (N
+    ≥ 5) is required for statistical reliability. Cross-language correlations are
+    biased toward languages with more tweets.
+  objective: Produce a validated emoji sentiment lexicon (ranking of 751 emojis by
+    sentiment score) that is universal across European languages and representative
+    of real-world emoji usage.
+  regime: 'Large-sample regime: millions of tweets, hundreds of emojis, 13 languages;
+    statistical aggregation over observed co-occurrence frequencies rather than asymptotic
+    or analytical derivation.'
+  invariants: The probability distribution (p₋, p₀, p₊) for each emoji sums to 1.
+    The sentiment score p₊ − p₋ is bounded in [−1, +1]. The ranking is stable across
+    languages (all significant except Albanian).
 failed_attempts:
-- approach: English-centric sentiment resources like SentiWordNet applied to emoji analysis
+- approach: English-centric sentiment resources like SentiWordNet applied to emoji
+    analysis
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Most sentiment-analysis research and resources like SentiWordNet were built exclusively
-    for English text, leaving no coverage for emojis or for the multilingual contexts in which emojis
-    are predominantly used.
+  why_it_failed: Most sentiment-analysis research and resources like SentiWordNet
+    were built exclusively for English text, leaving no coverage for emojis or for
+    the multilingual contexts in which emojis are predominantly used.
   span: s:009
 - approach: Small-set emoticon features added to sentiment classifiers
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Only a small set of well-known emoticons with clear emotional content had been used as
-    additional features, leaving the hundreds of newer emojis with unknown emotional content entirely
-    unaddressed.
+  why_it_failed: Only a small set of well-known emoticons with clear emotional content
+    had been used as additional features, leaving the hundreds of newer emojis with
+    unknown emotional content entirely unaddressed.
   span: s:010
 - approach: Mapping graphical emoticons from Unicode 8.0 to nine emotional categories
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: This approach covered only a limited set of graphical emoticons mapped to nine categories,
-    far short of the hundreds of emojis requiring sentiment characterization, and no large-scale multilingual
-    annotation had been attempted.
+  why_it_failed: This approach covered only a limited set of graphical emoticons mapped
+    to nine categories, far short of the hundreds of emojis requiring sentiment characterization,
+    and no large-scale multilingual annotation had been attempted.
   span: s:011
 operator_interface:
   requires:
-  - A large corpus of items co-occurring with each target symbol, each item carrying a discrete categorical
-    label from a finite set
-  - Sufficient per-symbol occurrence count (≥ threshold) to yield a statistically stable empirical distribution
+  - A large corpus of items co-occurring with each target symbol, each item carrying
+    a discrete categorical label from a finite set
+  - Sufficient per-symbol occurrence count (≥ threshold) to yield a statistically
+    stable empirical distribution
   - Multiple independent annotators per item to establish label reliability
   produces:
-  - A bounded scalar score in [-1, +1] per symbol, derived as the signed difference of two tail probabilities
-    of the empirical distribution
-  - A ranked lexicon of symbols ordered by computed score, validated against an external frequency-based
-    reference
+  - A bounded scalar score in [-1, +1] per symbol, derived as the signed difference
+    of two tail probabilities of the empirical distribution
+  - A ranked lexicon of symbols ordered by computed score, validated against an external
+    frequency-based reference
   conflicts_with:
-  - Symbols with occurrence counts below the minimum threshold, where the empirical distribution is too
-    noisy for reliable estimation
-  - Contexts where the co-occurrence distribution is confounded by non-random sampling or selection bias
-    in the corpus
+  - Symbols with occurrence counts below the minimum threshold, where the empirical
+    distribution is too noisy for reliable estimation
+  - Contexts where the co-occurrence distribution is confounded by non-random sampling
+    or selection bias in the corpus
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: empirical_distribution_scoring
-  abstract_form: 'Aggregate crowd-labeled categorical observations co-occurring with each of many target
-    symbols into per-symbol empirical probability distributions, then reduce each distribution to a single
-    bounded scalar score via a signed tail-probability contrast.
+  abstract_form: 'Aggregate crowd-labeled categorical observations co-occurring with
+    each of many target symbols into per-symbol empirical probability distributions,
+    then reduce each distribution to a single bounded scalar score via a signed tail-probability
+    contrast.
 
     '
-  before_state: 'A large set of symbols with unknown scalar properties, each appearing in a corpus of
-    items that carry crowd-assigned discrete labels; no per-symbol property estimates exist.
+  before_state: 'A large set of symbols with unknown scalar properties, each appearing
+    in a corpus of items that carry crowd-assigned discrete labels; no per-symbol
+    property estimates exist.
 
     '
-  obstacle: 'The number of symbols is too large for exhaustive individual expert assessment, and no prior
-    mapping from symbols to scalar properties exists; the only signal is the distribution of item-level
-    labels in which each symbol co-occurs.
+  obstacle: 'The number of symbols is too large for exhaustive individual expert assessment,
+    and no prior mapping from symbols to scalar properties exists; the only signal
+    is the distribution of item-level labels in which each symbol co-occurs.
 
     '
-  transformation: 'For each symbol, count co-occurring labeled items to form an empirical discrete distribution
-    (p_-, p_0, p_+); compute the scalar score as p_+ − p_−, mapping each symbol to a value in [−1, +1].
-    Filter by minimum occurrence count to retain only statistically reliable entries.
+  transformation: 'For each symbol, count co-occurring labeled items to form an empirical
+    discrete distribution (p_-, p_0, p_+); compute the scalar score as p_+ − p_−,
+    mapping each symbol to a value in [−1, +1]. Filter by minimum occurrence count
+    to retain only statistically reliable entries.
 
     '
-  invariant_exploited: 'The assumption that the conditional distribution of item-level labels given a
-    symbol is stable across contexts and languages — i.e., the symbol''s co-occurrence distribution is
-    an approximately language-invariant signal of its latent property.
+  invariant_exploited: 'The assumption that the conditional distribution of item-level
+    labels given a symbol is stable across contexts and languages — i.e., the symbol''s
+    co-occurrence distribution is an approximately language-invariant signal of its
+    latent property.
 
     '
-  cost_paid: 'Large-scale human annotation effort (83 annotators, >1.6 M items); minimum occurrence threshold
-    excludes low-frequency symbols; scores are correlational and cannot establish causality between symbol
-    frequency and property value; cross-language validation is biased toward languages with higher corpus
-    representation.
+  cost_paid: 'Large-scale human annotation effort (83 annotators, >1.6 M items); minimum
+    occurrence threshold excludes low-frequency symbols; scores are correlational
+    and cannot establish causality between symbol frequency and property value; cross-language
+    validation is biased toward languages with higher corpus representation.
 
     '
   preconditions:
-  - Each symbol must co-occur with enough labeled items (≥ minimum threshold) to form a stable empirical
-    distribution
-  - Item-level labels must be assigned by multiple independent annotators with acceptable inter-annotator
-    agreement
-  - The co-occurrence distribution must not be dominated by a single context or language that does not
-    generalize
+  - Each symbol must co-occur with enough labeled items (≥ minimum threshold) to form
+    a stable empirical distribution
+  - Item-level labels must be assigned by multiple independent annotators with acceptable
+    inter-annotator agreement
+  - The co-occurrence distribution must not be dominated by a single context or language
+    that does not generalize
   failure_modes:
-  - Low-frequency symbols fall below the occurrence threshold and receive no reliable score
-  - If the corpus sampling is non-random (e.g., topic-biased), the empirical distribution reflects corpus
-    bias rather than the symbol's true property
-  - Cross-language generalization fails when a language's corpus is too small or its usage conventions
-    diverge from the pooled distribution
+  - Low-frequency symbols fall below the occurrence threshold and receive no reliable
+    score
+  - If the corpus sampling is non-random (e.g., topic-biased), the empirical distribution
+    reflects corpus bias rather than the symbol's true property
+  - Cross-language generalization fails when a language's corpus is too small or its
+    usage conventions diverge from the pooled distribution
 sources:
 - id: PMC-4671607
   title: Sentiment of Emojis
@@ -169,6 +186,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

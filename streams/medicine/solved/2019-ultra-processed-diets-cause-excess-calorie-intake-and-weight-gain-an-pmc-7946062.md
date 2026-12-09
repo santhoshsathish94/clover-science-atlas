@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-7946062
 kind: solved_problem
-title: 'Ultra-Processed Diets Cause Excess Calorie Intake and Weight Gain: An Inpatient Randomized Controlled
-  Trial of Ad Libitum Food Intake'
+title: 'Ultra-Processed Diets Cause Excess Calorie Intake and Weight Gain: An Inpatient
+  Randomized Controlled Trial of Ad Libitum Food Intake'
 year: 2019
 streams:
 - medicine
@@ -13,155 +13,178 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 48fb70bf3bcd08845a2287bc609492e804438d6dcb0009f30cd14559324a91c0
-one_sentence_insight: Ultra-processed foods cause excess calorie intake and weight gain even when diets
-  are matched for calories, macronutrients, sugar, sodium, and fiber, because the processing itself drives
-  overeating.
-the_trick: The researchers used a tightly controlled inpatient crossover design where 20 adults consumed
-  ad libitum meals from either an ultra-processed or unprocessed diet for 14 days each, with meals matched
-  on nearly every nutritional parameter except degree of processing. This isolated processing as the sole
-  causal variable, revealing a 508±106 kcal/d excess intake and 0.9 kg weight gain during the ultra-processed
+one_sentence_insight: Ultra-processed foods cause excess calorie intake and weight
+  gain even when diets are matched for calories, macronutrients, sugar, sodium, and
+  fiber, because the processing itself drives overeating.
+the_trick: The researchers used a tightly controlled inpatient crossover design where
+  20 adults consumed ad libitum meals from either an ultra-processed or unprocessed
+  diet for 14 days each, with meals matched on nearly every nutritional parameter
+  except degree of processing. This isolated processing as the sole causal variable,
+  revealing a 508±106 kcal/d excess intake and 0.9 kg weight gain during the ultra-processed
   phase.
-counterfactual: Had the diets been allowed to differ naturally in sugar, fat, and sodium content — as
-  real-world ultra-processed versus unprocessed diets typically do — the observed energy intake differences
-  would likely have been even larger than the measured 508 kcal/d. Without the matched-meal inpatient
-  design, confounding by macronutrient composition would make it impossible to attribute overeating to
+counterfactual: Had the diets been allowed to differ naturally in sugar, fat, and
+  sodium content — as real-world ultra-processed versus unprocessed diets typically
+  do — the observed energy intake differences would likely have been even larger than
+  the measured 508 kcal/d. Without the matched-meal inpatient design, confounding
+  by macronutrient composition would make it impossible to attribute overeating to
   processing itself.
 enabling_conditions:
-- Inpatient metabolic ward setting at NIH Clinical Center with full control over all food offered
+- Inpatient metabolic ward setting at NIH Clinical Center with full control over all
+  food offered
 - Crossover RCT design with 20 weight-stable adults randomized to diet order
-- Meals matched for presented calories, energy density, macronutrients, fiber, sugars, and sodium
+- Meals matched for presented calories, energy density, macronutrients, fiber, sugars,
+  and sodium
 - Ad libitum feeding with up to 60 minutes per meal allowing natural intake regulation
-- Doubly labeled water measurement of energy expenditure to verify energy balance identity
+- Doubly labeled water measurement of energy expenditure to verify energy balance
+  identity
 problem_structure:
-  objects: Two diet conditions (ultra-processed vs unprocessed) defined by NOVA classification, each composed
-    of meals matched on presented calories, energy density, macronutrients, fiber, sugars, and sodium
-    but differing in degree of industrial processing.
-  unknown: The causal effect of ultra-processing degree on ad libitum energy intake (kcal/d) and body
-    weight change (kg), independent of macronutrient composition.
-  constraints: Diets must be matched on presented calories, energy density, macronutrients, fiber, sugars,
-    and sodium; subjects consume ad libitum; inpatient setting controls all food access; crossover design
-    with no washout period.
-  objective: Determine whether ultra-processed food consumption causes excess energy intake and weight
-    gain beyond what macronutrient matching explains, establishing a causal link between processing degree
-    and obesity.
-  regime: Short-term (28-day) controlled inpatient metabolic ward regime in weight-stable adults with
-    BMI ~27 kg/m², not free-living chronic conditions.
-  invariants: Presented energy density, macronutrient ratios, fiber content, sugar content, and sodium
-    content are held constant across diet conditions; protein intake remains remarkably stable between
-    diets (difference −2±12 kcal/d, p=0.85).
+  objects: Two diet conditions (ultra-processed vs unprocessed) defined by NOVA classification,
+    each composed of meals matched on presented calories, energy density, macronutrients,
+    fiber, sugars, and sodium but differing in degree of industrial processing.
+  unknown: The causal effect of ultra-processing degree on ad libitum energy intake
+    (kcal/d) and body weight change (kg), independent of macronutrient composition.
+  constraints: Diets must be matched on presented calories, energy density, macronutrients,
+    fiber, sugars, and sodium; subjects consume ad libitum; inpatient setting controls
+    all food access; crossover design with no washout period.
+  objective: Determine whether ultra-processed food consumption causes excess energy
+    intake and weight gain beyond what macronutrient matching explains, establishing
+    a causal link between processing degree and obesity.
+  regime: Short-term (28-day) controlled inpatient metabolic ward regime in weight-stable
+    adults with BMI ~27 kg/m², not free-living chronic conditions.
+  invariants: Presented energy density, macronutrient ratios, fiber content, sugar
+    content, and sodium content are held constant across diet conditions; protein
+    intake remains remarkably stable between diets (difference −2±12 kcal/d, p=0.85).
 failed_attempts:
-- approach: Observational and epidemiological studies linking ultra-processed food consumption to obesity
+- approach: Observational and epidemiological studies linking ultra-processed food
+    consumption to obesity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Free-living dietary assessment methods are insufficient to accurately measure energy
-    intake, and adherence to study diets cannot be guaranteed outside the laboratory, making it impossible
-    to isolate processing degree from confounding nutritional variables.
+  why_it_failed: Free-living dietary assessment methods are insufficient to accurately
+    measure energy intake, and adherence to study diets cannot be guaranteed outside
+    the laboratory, making it impossible to isolate processing degree from confounding
+    nutritional variables.
   span: s:041
-- approach: Theoretical models proposing ultra-processed foods disrupt gut-brain signaling or influence
-    food reinforcement
+- approach: Theoretical models proposing ultra-processed foods disrupt gut-brain signaling
+    or influence food reinforcement
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Researchers theorized mechanisms such as supernormal appetitive properties, disrupted
-    gut-brain signaling, or food reinforcement distinct from palatability, but no randomized controlled
-    trial had ever demonstrated deleterious effects of increasing ultra-processed foods in the diet to
-    validate these hypotheses.
+  why_it_failed: Researchers theorized mechanisms such as supernormal appetitive properties,
+    disrupted gut-brain signaling, or food reinforcement distinct from palatability,
+    but no randomized controlled trial had ever demonstrated deleterious effects of
+    increasing ultra-processed foods in the diet to validate these hypotheses.
   span: s:009
-- approach: Diet wars between competing dietary factions (low-carb, keto, paleo, high-protein, low-fat,
-    plant-based)
+- approach: Diet wars between competing dietary factions (low-carb, keto, paleo, high-protein,
+    low-fat, plant-based)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The proliferation of competing dietary camps created substantial public confusion and
-    mistrust in nutrition science, with each faction emphasizing different macronutrient ratios rather
-    than processing degree, leaving the causal role of ultra-processing untested.
+  why_it_failed: The proliferation of competing dietary camps created substantial
+    public confusion and mistrust in nutrition science, with each faction emphasizing
+    different macronutrient ratios rather than processing degree, leaving the causal
+    role of ultra-processing untested.
   span: s:004
 - approach: NOVA classification system as basis for diet recommendations
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Critics argued the NOVA classification system was too imprecise to form an adequate basis
-    for diet recommendations, preventing it from being used as a rigorous experimental variable in controlled
-    trials.
+  why_it_failed: Critics argued the NOVA classification system was too imprecise to
+    form an adequate basis for diet recommendations, preventing it from being used
+    as a rigorous experimental variable in controlled trials.
   span: s:006
 operator_interface:
   requires:
-  - A target variable that is confounded with multiple co-varying nuisance variables in observational
-    data
-  - Ability to construct two treatment conditions matched on all nuisance variables except the target
+  - A target variable that is confounded with multiple co-varying nuisance variables
+    in observational data
+  - Ability to construct two treatment conditions matched on all nuisance variables
+    except the target
   - A controlled environment where all inputs to the system are known and measurable
   - A within-subject or paired design enabling each unit to serve as its own control
   produces:
-  - Causal attribution of the target variable as the sole driver of the observed outcome difference
-  - Quantified magnitude of the target variable's effect isolated from all nuisance variables
-  - Identification of secondary mechanistic pathways (e.g., eating rate, macronutrient-specific intake)
-    that mediate the effect
+  - Causal attribution of the target variable as the sole driver of the observed outcome
+    difference
+  - Quantified magnitude of the target variable's effect isolated from all nuisance
+    variables
+  - Identification of secondary mechanistic pathways (e.g., eating rate, macronutrient-specific
+    intake) that mediate the effect
   conflicts_with:
   - When nuisance variables cannot be fully matched (residual confounding remains)
-  - When the system under study cannot be placed in a controlled environment (external validity collapses)
-  - When carryover effects between treatment phases cannot be washed out (crossover contamination)
+  - When the system under study cannot be placed in a controlled environment (external
+    validity collapses)
+  - When carryover effects between treatment phases cannot be washed out (crossover
+    contamination)
 operator_card:
   operator_class: partialling_out
-  abstract_form: 'Construct two treatment conditions identical in all measurable nuisance dimensions except
-    one target dimension, then measure the outcome difference under ad-libitum (self-selected intensity)
-    consumption to isolate the target variable''s causal contribution.
+  abstract_form: 'Construct two treatment conditions identical in all measurable nuisance
+    dimensions except one target dimension, then measure the outcome difference under
+    ad-libitum (self-selected intensity) consumption to isolate the target variable''s
+    causal contribution.
 
     '
-  before_state: 'A target variable (X) is hypothesized to cause an outcome (Y), but X is entangled with
-    multiple co-varying nuisance variables (Z₁, Z₂, …, Zₖ) in all naturally occurring observations. Observational
-    or free-living measurement cannot separate X''s effect from Z''s effects because Z cannot be held
-    constant outside controlled conditions.
+  before_state: 'A target variable (X) is hypothesized to cause an outcome (Y), but
+    X is entangled with multiple co-varying nuisance variables (Z₁, Z₂, …, Zₖ) in
+    all naturally occurring observations. Observational or free-living measurement
+    cannot separate X''s effect from Z''s effects because Z cannot be held constant
+    outside controlled conditions.
 
     '
-  obstacle: 'The target variable X is collinear with nuisance variables Z in all available data-generating
-    processes. Standard observational controls (regression adjustment, stratification) fail because the
-    nuisance variables are not independently manipulable in free-living settings, and measurement error
-    in the nuisance variables is unacceptably high. The causal question "does X itself matter beyond Z?"
-    is structurally unanswerable without a design that orthogonalizes X from Z.
+  obstacle: 'The target variable X is collinear with nuisance variables Z in all available
+    data-generating processes. Standard observational controls (regression adjustment,
+    stratification) fail because the nuisance variables are not independently manipulable
+    in free-living settings, and measurement error in the nuisance variables is unacceptably
+    high. The causal question "does X itself matter beyond Z?" is structurally unanswerable
+    without a design that orthogonalizes X from Z.
 
     '
-  transformation: '(1) Enumerate all measurable nuisance dimensions Z₁…Zₖ. (2) Construct two treatment
-    arms matched on every Z dimension within tight tolerance, differing only in X. (3) Place subjects
-    in a controlled environment where all inputs are known. (4) Allow ad-libitum (unconstrained) consumption
-    so the system''s own regulatory dynamics reveal the causal pull of X. (5) Measure outcome difference
-    ΔY = Y(X-high) − Y(X-low) as the isolated causal effect. (6) Use within-subject crossover to eliminate
-    between-subject variance.
+  transformation: '(1) Enumerate all measurable nuisance dimensions Z₁…Zₖ. (2) Construct
+    two treatment arms matched on every Z dimension within tight tolerance, differing
+    only in X. (3) Place subjects in a controlled environment where all inputs are
+    known. (4) Allow ad-libitum (unconstrained) consumption so the system''s own regulatory
+    dynamics reveal the causal pull of X. (5) Measure outcome difference ΔY = Y(X-high)
+    − Y(X-low) as the isolated causal effect. (6) Use within-subject crossover to
+    eliminate between-subject variance.
 
     '
-  invariant_exploited: 'The ceteris paribus (all-else-equal) identity: when all nuisance variables Z are
-    held fixed by design, any residual outcome difference ΔY must be attributable to the single differing
-    dimension X. This is the experimental analogue of Frisch–Waugh–Lovell partialling-out, but achieved
-    by physical design rather than statistical residualization, eliminating the 1/sin²(θ) variance inflation
+  invariant_exploited: 'The ceteris paribus (all-else-equal) identity: when all nuisance
+    variables Z are held fixed by design, any residual outcome difference ΔY must
+    be attributable to the single differing dimension X. This is the experimental
+    analogue of Frisch–Waugh–Lovell partialling-out, but achieved by physical design
+    rather than statistical residualization, eliminating the 1/sin²(θ) variance inflation
     that afflicts statistical orthogonalization of collinear covariates.
 
     '
-  cost_paid: '(1) Extreme resource cost of controlled-environment experimentation (inpatient facility,
-    28+ days per subject, n=20 yields wide confidence intervals). (2) External validity loss: results
-    may not generalize to free-living settings where nuisance variables cannot be matched. (3) Carryover
-    contamination risk in crossover designs without adequate washout. (4) Residual matching imperfections
-    (e.g., ~54% vs ~1% added sugar, ~85% higher non-beverage energy density) mean the isolation is approximate,
-    not exact — the effective 1/sin²(θ) variance inflation is nonzero but unquantifiable.
+  cost_paid: '(1) Extreme resource cost of controlled-environment experimentation
+    (inpatient facility, 28+ days per subject, n=20 yields wide confidence intervals).
+    (2) External validity loss: results may not generalize to free-living settings
+    where nuisance variables cannot be matched. (3) Carryover contamination risk in
+    crossover designs without adequate washout. (4) Residual matching imperfections
+    (e.g., ~54% vs ~1% added sugar, ~85% higher non-beverage energy density) mean
+    the isolation is approximate, not exact — the effective 1/sin²(θ) variance inflation
+    is nonzero but unquantifiable.
 
     '
   preconditions:
-  - All nuisance variables Z must be identifiable, measurable, and physically matchable within tolerance
+  - All nuisance variables Z must be identifiable, measurable, and physically matchable
+    within tolerance
   - The target variable X must be independently manipulable without altering Z
-  - Subjects must be stable enough (weight-stable, metabolically stable) to serve as paired within-subject
-    controls
-  - The controlled environment must not fundamentally alter the system's behavior relative to the target
-    setting
-  - Outcome measurement must be precise enough to detect the effect size above within-subject noise
+  - Subjects must be stable enough (weight-stable, metabolically stable) to serve
+    as paired within-subject controls
+  - The controlled environment must not fundamentally alter the system's behavior
+    relative to the target setting
+  - Outcome measurement must be precise enough to detect the effect size above within-subject
+    noise
   failure_modes:
-  - Residual confounding when nuisance variables cannot be fully matched (e.g., texture, color, aroma
-    differences that are unmeasurable)
-  - Carryover effects in crossover designs when the first treatment phase permanently alters the system's
-    set-point
-  - External validity collapse when the controlled environment itself changes the mechanism (e.g., mandated
-    exercise preventing metabolic deterioration)
-  - Ceiling/floor effects when ad-libitum consumption is constrained by the controlled environment (e.g.,
-    meal time limits)
-  - Small sample size in high-cost designs yields low statistical power for subgroup or interaction effects
+  - Residual confounding when nuisance variables cannot be fully matched (e.g., texture,
+    color, aroma differences that are unmeasurable)
+  - Carryover effects in crossover designs when the first treatment phase permanently
+    alters the system's set-point
+  - External validity collapse when the controlled environment itself changes the
+    mechanism (e.g., mandated exercise preventing metabolic deterioration)
+  - Ceiling/floor effects when ad-libitum consumption is constrained by the controlled
+    environment (e.g., meal time limits)
+  - Small sample size in high-cost designs yields low statistical power for subgroup
+    or interaction effects
 sources:
 - id: PMC-7946062
-  title: 'Ultra-Processed Diets Cause Excess Calorie Intake and Weight Gain: An Inpatient Randomized Controlled
-    Trial of Ad Libitum Food Intake'
+  title: 'Ultra-Processed Diets Cause Excess Calorie Intake and Weight Gain: An Inpatient
+    Randomized Controlled Trial of Ad Libitum Food Intake'
   url: https://doi.org/10.1016/j.cmet.2019.05.008
 solves:
 - P-ultra-processed-diets-cause-excess-calorie-intake-and-we
@@ -203,6 +226,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

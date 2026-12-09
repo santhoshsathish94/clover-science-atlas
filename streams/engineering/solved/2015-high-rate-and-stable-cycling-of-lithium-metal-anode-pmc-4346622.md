@@ -12,148 +12,170 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: d815ed8397ec3c185c46576eb175813b547bf7081fd4dd78a133c26f51bd53fe
-one_sentence_insight: A 4 M LiFSI-DME electrolyte eliminates lithium dendrites and achieves 99.1% Coulombic
-  efficiency by starving free solvent and quadrupling interfacial Li⁺ supply.
-the_trick: Shift from the conductivity-optimal ~1 M salt concentration to 4 M, where nearly all DME molecules
-  are coordinated to Li⁺ cations, leaving virtually no free solvent to react with freshly plated lithium.
-  The excess Li⁺ cations (4× per unit volume) compensate for the lower bulk ionic conductivity, ensuring
-  sufficient charge carriers reach the electrode surface even at high current densities. The resulting
-  anion-rich electric double layer forces FSI⁻ anions to decompose into a compact, inorganic-rich SEI
-  that is highly conductive and self-limiting, preventing dendrite nucleation.
-counterfactual: At 1 M LiFSI-DME, abundant free DME solvent molecules in the electric double layer react
-  with plated lithium during stripping, producing a thick resistive SEI and progressive Coulombic efficiency
-  loss—after 300 cycles less and less lithium is recoverable. Carbonate-based electrolytes (e.g., LiPF₆
-  in PC) react so aggressively with lithium metal that dendritic growth is immediate and severe.
+one_sentence_insight: A 4 M LiFSI-DME electrolyte eliminates lithium dendrites and
+  achieves 99.1% Coulombic efficiency by starving free solvent and quadrupling interfacial
+  Li⁺ supply.
+the_trick: Shift from the conductivity-optimal ~1 M salt concentration to 4 M, where
+  nearly all DME molecules are coordinated to Li⁺ cations, leaving virtually no free
+  solvent to react with freshly plated lithium. The excess Li⁺ cations (4× per unit
+  volume) compensate for the lower bulk ionic conductivity, ensuring sufficient charge
+  carriers reach the electrode surface even at high current densities. The resulting
+  anion-rich electric double layer forces FSI⁻ anions to decompose into a compact,
+  inorganic-rich SEI that is highly conductive and self-limiting, preventing dendrite
+  nucleation.
+counterfactual: At 1 M LiFSI-DME, abundant free DME solvent molecules in the electric
+  double layer react with plated lithium during stripping, producing a thick resistive
+  SEI and progressive Coulombic efficiency loss—after 300 cycles less and less lithium
+  is recoverable. Carbonate-based electrolytes (e.g., LiPF₆ in PC) react so aggressively
+  with lithium metal that dendritic growth is immediate and severe.
 enabling_conditions:
-- Ether solvent (DME) with the lowest reduction potential (−1.68 V vs. Li/Li⁺) among linear ethers, making
-  direct solvent-Li reaction thermodynamically unlikely
-- LiFSI salt with weak anion-cation interaction yielding high Li⁺ transference number (0.5–0.6) and high
-  solubility in polar solvents
-- Concentration high enough (≥4 M) that nearly all solvent molecules are coordinated to Li⁺, leaving minimal
-  free solvent for parasitic reactions
-- Current density and cycling protocol compatible with the reduced bulk conductivity of the concentrated
-  electrolyte
+- Ether solvent (DME) with the lowest reduction potential (−1.68 V vs. Li/Li⁺) among
+  linear ethers, making direct solvent-Li reaction thermodynamically unlikely
+- LiFSI salt with weak anion-cation interaction yielding high Li⁺ transference number
+  (0.5–0.6) and high solubility in polar solvents
+- Concentration high enough (≥4 M) that nearly all solvent molecules are coordinated
+  to Li⁺, leaving minimal free solvent for parasitic reactions
+- Current density and cycling protocol compatible with the reduced bulk conductivity
+  of the concentrated electrolyte
 problem_structure:
-  objects: Lithium metal electrode surface, electrolyte solution (salt + solvent), solid-electrolyte interphase
-    (SEI) layer, Li⁺ cations in the electric double layer, plated lithium morphology (dendritic vs. nodular).
-  unknown: The electrolyte composition (salt identity, solvent identity, molar concentration) that simultaneously
-    suppresses dendrite growth and maximizes Coulombic efficiency over thousands of plating/stripping
-    cycles.
-  constraints: Lithium is thermodynamically unstable with all organic solvents, so some SEI formation
-    is unavoidable. Ionic conductivity peaks at ~1 M and decreases at higher concentrations. The SEI must
-    be ionically conductive to sustain plating. The system must operate at practical current densities
-    (≥4 mA cm⁻²) without interfacial Li⁺ depletion.
-  objective: Maximize Coulombic efficiency and cycle life while maintaining dendrite-free lithium morphology
-    at industrially relevant current densities.
-  regime: Repeated plating and stripping of lithium metal at moderate-to-high current densities (0.5–10
-    mA cm⁻²) over thousands of cycles in a coin-cell geometry with excess lithium reservoir.
-  invariants: Total lithium inventory is conserved minus irreversible SEI consumption and dead lithium.
-    The SEI composition stabilizes after initial cycles. The solvation structure at 4 M is fundamentally
-    different from dilute solutions—most solvent is coordinated, not free.
+  objects: Lithium metal electrode surface, electrolyte solution (salt + solvent),
+    solid-electrolyte interphase (SEI) layer, Li⁺ cations in the electric double layer,
+    plated lithium morphology (dendritic vs. nodular).
+  unknown: The electrolyte composition (salt identity, solvent identity, molar concentration)
+    that simultaneously suppresses dendrite growth and maximizes Coulombic efficiency
+    over thousands of plating/stripping cycles.
+  constraints: Lithium is thermodynamically unstable with all organic solvents, so
+    some SEI formation is unavoidable. Ionic conductivity peaks at ~1 M and decreases
+    at higher concentrations. The SEI must be ionically conductive to sustain plating.
+    The system must operate at practical current densities (≥4 mA cm⁻²) without interfacial
+    Li⁺ depletion.
+  objective: Maximize Coulombic efficiency and cycle life while maintaining dendrite-free
+    lithium morphology at industrially relevant current densities.
+  regime: Repeated plating and stripping of lithium metal at moderate-to-high current
+    densities (0.5–10 mA cm⁻²) over thousands of cycles in a coin-cell geometry with
+    excess lithium reservoir.
+  invariants: Total lithium inventory is conserved minus irreversible SEI consumption
+    and dead lithium. The SEI composition stabilizes after initial cycles. The solvation
+    structure at 4 M is fundamentally different from dilute solutions—most solvent
+    is coordinated, not free.
 failed_attempts:
 - approach: Organic carbonate electrolytes with LiPF₆ salt (standard Li-ion paradigm)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Carbonate solvents react rapidly with the polarized lithium metal interface, producing
-    extensive dendritic lithium deposition as confirmed by SEM imaging of 1 M LiPF₆ in PC, because the
-    carbonate reduction chemistry is fundamentally incompatible with bare lithium metal surfaces.
+  why_it_failed: Carbonate solvents react rapidly with the polarized lithium metal
+    interface, producing extensive dendritic lithium deposition as confirmed by SEM
+    imaging of 1 M LiPF₆ in PC, because the carbonate reduction chemistry is fundamentally
+    incompatible with bare lithium metal surfaces.
   span: s:008
 - approach: Dilute ether-based electrolytes (e.g., 1 M LiTFSI-DME)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Dilute ether electrolytes inhibited dendrites but achieved only ~71% Coulombic efficiency
-    because at ~1 M concentration the electric double layer contains a considerable amount of free solvent
-    molecules; during high-rate plating, Li⁺ cations near the interface are depleted faster than bulk
-    diffusion replenishes them, so solvent molecules instead react with freshly plated lithium, consuming
-    both the deposit and the electrolyte in a vicious cycle of SEI thickening and efficiency loss.
+  why_it_failed: Dilute ether electrolytes inhibited dendrites but achieved only ~71%
+    Coulombic efficiency because at ~1 M concentration the electric double layer contains
+    a considerable amount of free solvent molecules; during high-rate plating, Li⁺
+    cations near the interface are depleted faster than bulk diffusion replenishes
+    them, so solvent molecules instead react with freshly plated lithium, consuming
+    both the deposit and the electrolyte in a vicious cycle of SEI thickening and
+    efficiency loss.
   span: s:018
 - approach: Conductivity-optimal ~1 M salt concentration paradigm
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The ~1 M concentration was chosen because ionic conductivity peaks there, but this optimization
-    ignores that at high current densities the interfacial Li⁺ supply rate becomes the bottleneck; the
-    trade-off between bulk conductivity and interfacial cation availability was never resolved, leaving
-    rapid plating conditions fundamentally underserved.
+  why_it_failed: The ~1 M concentration was chosen because ionic conductivity peaks
+    there, but this optimization ignores that at high current densities the interfacial
+    Li⁺ supply rate becomes the bottleneck; the trade-off between bulk conductivity
+    and interfacial cation availability was never resolved, leaving rapid plating
+    conditions fundamentally underserved.
   span: s:018
 operator_interface:
   requires:
-  - A reactive solvent system where free (uncoordinated) solvent molecules parasitically react with a
-    deposited active phase at high flux
-  - A salt-solvent pair where anion reduction potential is lower than solvent reduction potential, enabling
-    anion-derived passivation layer formation
-  - A transport regime where bulk carrier depletion at the interface outpaces diffusive replenishment
-    at target operating rate
+  - A reactive solvent system where free (uncoordinated) solvent molecules parasitically
+    react with a deposited active phase at high flux
+  - A salt-solvent pair where anion reduction potential is lower than solvent reduction
+    potential, enabling anion-derived passivation layer formation
+  - A transport regime where bulk carrier depletion at the interface outpaces diffusive
+    replenishment at target operating rate
   produces:
-  - A compact, inorganic-rich interphase layer that suppresses morphological instability (dendrite-free
-    deposition) and sustains high coulombic efficiency over extended cycling
-  - A carrier-supersaturated interfacial environment where local concentration exceeds bulk, decoupling
-    interfacial supply from bulk transport limitations
+  - A compact, inorganic-rich interphase layer that suppresses morphological instability
+    (dendrite-free deposition) and sustains high coulombic efficiency over extended
+    cycling
+  - A carrier-supersaturated interfacial environment where local concentration exceeds
+    bulk, decoupling interfacial supply from bulk transport limitations
   conflicts_with:
-  - Systems requiring high bulk ionic/electronic conductivity (e.g., extreme power density applications)
-    where the concentration-induced viscosity and conductivity penalty is prohibitive
-  - Systems where the solvent has a reduction potential lower than the anion, preventing anion-derived
-    passivation and forcing solvent decomposition instead
+  - Systems requiring high bulk ionic/electronic conductivity (e.g., extreme power
+    density applications) where the concentration-induced viscosity and conductivity
+    penalty is prohibitive
+  - Systems where the solvent has a reduction potential lower than the anion, preventing
+    anion-derived passivation and forcing solvent decomposition instead
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: carrier_supersaturation_via_solvent_coordination
-  abstract_form: 'Increase carrier concentration beyond the conductivity-optimal regime so that excess
-    carriers saturate the reactive interface, displacing parasitic reactants from the electric double
-    layer and forcing formation of a passivating layer from the displaced species instead.
+  abstract_form: 'Increase carrier concentration beyond the conductivity-optimal regime
+    so that excess carriers saturate the reactive interface, displacing parasitic
+    reactants from the electric double layer and forcing formation of a passivating
+    layer from the displaced species instead.
 
     '
-  before_state: 'A dilute reactive system where abundant free solvent (or secondary reactant) molecules
-    occupy the interfacial region, react parasitically with freshly deposited material, and deplete the
-    active carrier species faster than bulk diffusion can replenish them, producing a thick, resistive,
-    non-passivating degradation layer and progressive loss of reversible capacity.
+  before_state: 'A dilute reactive system where abundant free solvent (or secondary
+    reactant) molecules occupy the interfacial region, react parasitically with freshly
+    deposited material, and deplete the active carrier species faster than bulk diffusion
+    can replenish them, producing a thick, resistive, non-passivating degradation
+    layer and progressive loss of reversible capacity.
 
     '
-  obstacle: 'At conductivity-optimal (dilute) concentrations, the interfacial region is dominated by free
-    solvent molecules that react with the active phase faster than carriers can be resupplied, creating
-    a self-amplifying cycle of parasitic consumption, resistive layer growth, and morphological instability
-    (dendritic or porous growth).
+  obstacle: 'At conductivity-optimal (dilute) concentrations, the interfacial region
+    is dominated by free solvent molecules that react with the active phase faster
+    than carriers can be resupplied, creating a self-amplifying cycle of parasitic
+    consumption, resistive layer growth, and morphological instability (dendritic
+    or porous growth).
 
     '
-  transformation: 'Quadruple the carrier salt concentration far beyond the conductivity peak, forcing
-    nearly all solvent molecules to coordinate with carriers. This (1) starves the interface of free parasitic
-    reactants, (2) quadruples the local carrier reservoir so interfacial supply exceeds consumption even
-    with reduced bulk mobility, and (3) forces the displaced anionic species into the double layer where
-    they undergo controlled sacrificial reduction to form a thin, conductive, inorganic-rich passivation
+  transformation: 'Quadruple the carrier salt concentration far beyond the conductivity
+    peak, forcing nearly all solvent molecules to coordinate with carriers. This (1)
+    starves the interface of free parasitic reactants, (2) quadruples the local carrier
+    reservoir so interfacial supply exceeds consumption even with reduced bulk mobility,
+    and (3) forces the displaced anionic species into the double layer where they
+    undergo controlled sacrificial reduction to form a thin, conductive, inorganic-rich
+    passivation layer.
+
+    '
+  invariant_exploited: 'The trade-off between bulk transport coefficient (conductivity)
+    and total carrier number density is non-monotonic: beyond a critical concentration,
+    the linear increase in available carriers per unit volume outweighs the sub-linear
+    decrease in mobility, so the product (carrier flux capacity) at the interface
+    is maximized despite lower bulk conductivity. Additionally, the anion reduction
+    potential being lower than the solvent reduction potential ensures that when free
+    solvent is scarce, anions are preferentially reduced to form a stable passivation
     layer.
 
     '
-  invariant_exploited: 'The trade-off between bulk transport coefficient (conductivity) and total carrier
-    number density is non-monotonic: beyond a critical concentration, the linear increase in available
-    carriers per unit volume outweighs the sub-linear decrease in mobility, so the product (carrier flux
-    capacity) at the interface is maximized despite lower bulk conductivity. Additionally, the anion reduction
-    potential being lower than the solvent reduction potential ensures that when free solvent is scarce,
-    anions are preferentially reduced to form a stable passivation layer.
-
-    '
-  cost_paid: 'Bulk ionic conductivity drops to approximately one-third of the dilute optimum (5.7 vs 16.9
-    mS/cm), increasing ohmic losses and limiting extreme-rate power applications. Electrolyte viscosity
-    increases significantly, complicating wetting and processing. The solvent''s limited oxidative stability
-    window constrains compatibility with high-voltage cathode materials.
+  cost_paid: 'Bulk ionic conductivity drops to approximately one-third of the dilute
+    optimum (5.7 vs 16.9 mS/cm), increasing ohmic losses and limiting extreme-rate
+    power applications. Electrolyte viscosity increases significantly, complicating
+    wetting and processing. The solvent''s limited oxidative stability window constrains
+    compatibility with high-voltage cathode materials.
 
     '
   preconditions:
   - The salt must be highly soluble at the target concentration without precipitation
-  - The anion reduction potential must be lower (more easily reduced) than the solvent reduction potential
-    to ensure anion-derived SEI formation when free solvent is scarce
-  - The solvent must coordinate strongly enough to the carrier cation that a large fraction becomes non-free
-    at the target concentration
-  - The operating current density must be high enough that interfacial depletion (not bulk supply) is
-    the dominant failure mode
+  - The anion reduction potential must be lower (more easily reduced) than the solvent
+    reduction potential to ensure anion-derived SEI formation when free solvent is
+    scarce
+  - The solvent must coordinate strongly enough to the carrier cation that a large
+    fraction becomes non-free at the target concentration
+  - The operating current density must be high enough that interfacial depletion (not
+    bulk supply) is the dominant failure mode
   failure_modes:
-  - If the anion is not preferentially reduced relative to the solvent, the passivation layer remains
-    solvent-derived and resistive, negating the benefit
-  - If the salt cannot dissolve at the required concentration, precipitation or phase separation destroys
-    uniform transport
-  - At extremely high current densities beyond the supersaturation buffer, interfacial depletion can still
-    occur despite the 4× carrier excess
-  - The imperfect coulombic efficiency (~99%) means the passivation layer thickness grows monotonically,
-    guaranteeing finite-lifetime failure
-  - If the solvent's oxidative stability limit is below the cathode operating potential, the electrolyte
-    decomposes at the cathode regardless of anode protection
+  - If the anion is not preferentially reduced relative to the solvent, the passivation
+    layer remains solvent-derived and resistive, negating the benefit
+  - If the salt cannot dissolve at the required concentration, precipitation or phase
+    separation destroys uniform transport
+  - At extremely high current densities beyond the supersaturation buffer, interfacial
+    depletion can still occur despite the 4× carrier excess
+  - The imperfect coulombic efficiency (~99%) means the passivation layer thickness
+    grows monotonically, guaranteeing finite-lifetime failure
+  - If the solvent's oxidative stability limit is below the cathode operating potential,
+    the electrolyte decomposes at the cathode regardless of anode protection
 sources:
 - id: PMC-4346622
   title: High rate and stable cycling of lithium metal anode
@@ -198,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

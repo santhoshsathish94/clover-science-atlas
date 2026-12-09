@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3235709
 kind: solved_problem
-title: Flexible, foldable, actively multiplexed, high-density electrode array for mapping brain activity
-  in vivo
+title: Flexible, foldable, actively multiplexed, high-density electrode array for
+  mapping brain activity in vivo
 year: 2011
 streams:
 - neuroscience
@@ -13,145 +13,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d95a33e3bd7ecb0cb8c68470da6fb9ec9ded91d1a44fdc26f907494d8239c1b1
-one_sentence_insight: Placing a buffer and multiplexer transistor at every electrode on a flexible nanomembrane
-  cuts wire count ninefold while enabling 500 μm spacing over 10 mm × 9 mm.
-the_trick: 'Two thin-film transistors are fabricated per unit-cell on a flexible silicon nanomembrane:
-  one buffers the biological signal locally at the electrode site, and the second acts as a column multiplexer
-  so that all electrodes sharing a column route their signals through a single output wire. Because single-crystal
-  silicon nanomembranes provide carrier mobility of ~350 cm²/Vs and on/off ratios exceeding 10³, each
-  multiplexing step takes under 5 μs, sustaining >10 kS/s per electrode with crosstalk below −65 dB. This
-  collapses the wire count by a factor equal to the number of rows (9× for the 360-channel array), making
-  submillimeter spacing over a large cortical area physically feasible.'
-counterfactual: Without on-array active multiplexing, every electrode at 500 μm spacing across a 10 mm
-  × 9 mm area would need its own dedicated wire routed through the skull — thousands of wires in a space
-  that cannot accommodate them. This is precisely why clinical subdural arrays have remained stuck at
-  ~10 mm spacing with ~3 mm diameter electrodes, unable to resolve microseizures or fine spatial neural
-  dynamics.
+one_sentence_insight: Placing a buffer and multiplexer transistor at every electrode
+  on a flexible nanomembrane cuts wire count ninefold while enabling 500 μm spacing
+  over 10 mm × 9 mm.
+the_trick: 'Two thin-film transistors are fabricated per unit-cell on a flexible silicon
+  nanomembrane: one buffers the biological signal locally at the electrode site, and
+  the second acts as a column multiplexer so that all electrodes sharing a column
+  route their signals through a single output wire. Because single-crystal silicon
+  nanomembranes provide carrier mobility of ~350 cm²/Vs and on/off ratios exceeding
+  10³, each multiplexing step takes under 5 μs, sustaining >10 kS/s per electrode
+  with crosstalk below −65 dB. This collapses the wire count by a factor equal to
+  the number of rows (9× for the 360-channel array), making submillimeter spacing
+  over a large cortical area physically feasible.'
+counterfactual: Without on-array active multiplexing, every electrode at 500 μm spacing
+  across a 10 mm × 9 mm area would need its own dedicated wire routed through the
+  skull — thousands of wires in a space that cannot accommodate them. This is precisely
+  why clinical subdural arrays have remained stuck at ~10 mm spacing with ~3 mm diameter
+  electrodes, unable to resolve microseizures or fine spatial neural dynamics.
 enabling_conditions:
-- Single-crystal silicon nanomembrane transistors with ~350 cm²/Vs mobility and >10³ on/off ratio enabling
-  sub-5 μs multiplexing
-- Multi-layer encapsulation (doped Si ~260 nm, polyimide ~1.2 μm, epoxy ~4 μm, Pt ~50 nm) achieving ~20
-  kOhm impedance at 1 kHz in conductive bio-fluid
-- Substrate thinning from 76 μm to 25 μm total thickness yielding ~10× bending stiffness reduction while
-  keeping strain below Si fracture limit (~1%)
-- Foldable geometry around ~700 μm silicone rubber enabling double-sided access to sulcal interiors
+- Single-crystal silicon nanomembrane transistors with ~350 cm²/Vs mobility and >10³
+  on/off ratio enabling sub-5 μs multiplexing
+- Multi-layer encapsulation (doped Si ~260 nm, polyimide ~1.2 μm, epoxy ~4 μm, Pt
+  ~50 nm) achieving ~20 kOhm impedance at 1 kHz in conductive bio-fluid
+- Substrate thinning from 76 μm to 25 μm total thickness yielding ~10× bending stiffness
+  reduction while keeping strain below Si fracture limit (~1%)
+- Foldable geometry around ~700 μm silicone rubber enabling double-sided access to
+  sulcal interiors
 problem_structure:
-  objects: A two-dimensional grid of electrodes (M rows × N columns) on a flexible substrate, each electrode
-    coupled to neural tissue; each electrode paired with two thin-film transistors (buffer + multiplexer)
-    forming an active pixel circuit.
-  unknown: The routing architecture and transistor parameters that simultaneously maximize spatial resolution
-    (minimum inter-electrode spacing) and recording area while keeping the number of wires exiting the
-    skull within physically available space.
-  constraints: Wire count must scale sublinearly with electrode count; total wire bundle must fit through
-    a cranial opening of limited cross-section; electrode spacing must be ≤500 μm to resolve microseizures
-    and ocular dominance columns; recording area must cover ~80 mm × 80 mm for clinical seizure localization;
-    device must be mechanically compliant enough to avoid chronic tissue damage from brain pulsation.
-  objective: Minimize wire count per electrode while maintaining per-electrode sampling rate >10 kS/s,
-    crosstalk <−65 dB, and signal fidelity sufficient to resolve submillimeter neural dynamics over a
-    large cortical area.
-  regime: 'Large-area, high-density regime: thousands of electrodes over tens of square millimeters at
-    submillimeter spacing — a regime where wire-count scaling (linear in electrode count for passive arrays)
-    becomes the dominant bottleneck rather than signal quality or fabrication yield.'
-  invariants: Each electrode must maintain electrical isolation from bio-fluid (encapsulation integrity);
-    transistor mobility and on/off ratio must remain sufficient for multiplexing speed regardless of substrate
-    thinning; bending strain in Si and SiO₂ must stay below ~1% fracture strain at the folded geometry.
+  objects: A two-dimensional grid of electrodes (M rows × N columns) on a flexible
+    substrate, each electrode coupled to neural tissue; each electrode paired with
+    two thin-film transistors (buffer + multiplexer) forming an active pixel circuit.
+  unknown: The routing architecture and transistor parameters that simultaneously
+    maximize spatial resolution (minimum inter-electrode spacing) and recording area
+    while keeping the number of wires exiting the skull within physically available
+    space.
+  constraints: Wire count must scale sublinearly with electrode count; total wire
+    bundle must fit through a cranial opening of limited cross-section; electrode
+    spacing must be ≤500 μm to resolve microseizures and ocular dominance columns;
+    recording area must cover ~80 mm × 80 mm for clinical seizure localization; device
+    must be mechanically compliant enough to avoid chronic tissue damage from brain
+    pulsation.
+  objective: Minimize wire count per electrode while maintaining per-electrode sampling
+    rate >10 kS/s, crosstalk <−65 dB, and signal fidelity sufficient to resolve submillimeter
+    neural dynamics over a large cortical area.
+  regime: 'Large-area, high-density regime: thousands of electrodes over tens of square
+    millimeters at submillimeter spacing — a regime where wire-count scaling (linear
+    in electrode count for passive arrays) becomes the dominant bottleneck rather
+    than signal quality or fabrication yield.'
+  invariants: Each electrode must maintain electrical isolation from bio-fluid (encapsulation
+    integrity); transistor mobility and on/off ratio must remain sufficient for multiplexing
+    speed regardless of substrate thinning; bending strain in Si and SiO₂ must stay
+    below ~1% fracture strain at the folded geometry.
 failed_attempts:
 - approach: Passive subdural electrode grids (conventional clinical ECoG arrays)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Every passive electrode requires its own individual wire routed out of the skull, so
-    covering the clinically needed 80 mm × 80 mm area at high resolution would demand thousands of wires
-    in a space that physically cannot accommodate them, forcing spacing to remain at ~10 mm with ~3 mm
-    diameter electrodes.
+  why_it_failed: Every passive electrode requires its own individual wire routed out
+    of the skull, so covering the clinically needed 80 mm × 80 mm area at high resolution
+    would demand thousands of wires in a space that physically cannot accommodate
+    them, forcing spacing to remain at ~10 mm with ~3 mm diameter electrodes.
   span: s:004
 - approach: Rigid penetrating microelectrode arrays (e.g., Utah array)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These rigid devices provide high resolution only over small cortical patches (~4 mm ×
-    4 mm), suffer signal degradation within 6–12 months, and cause hemorrhage and chronic inflammation
-    because rigid penetrating electrodes cannot flex with the brain's natural pulsation, swelling, and
-    contraction.
+  why_it_failed: These rigid devices provide high resolution only over small cortical
+    patches (~4 mm × 4 mm), suffer signal degradation within 6–12 months, and cause
+    hemorrhage and chronic inflammation because rigid penetrating electrodes cannot
+    flex with the brain's natural pulsation, swelling, and contraction.
   span: s:005
 operator_interface:
   requires:
-  - A sensor array whose element count N exceeds the available physical interconnect channels W (N >>
-    W)
-  - Each element produces a signal that can be locally buffered with sufficient gain and bandwidth before
-    multiplexing
-  - A row-column (or similar factorable) addressing topology allowing M × N elements to share N output
-    lines via M-to-1 multiplexing
-  - Substrate mechanical compliance sufficient to conform to a curved or dynamic target surface without
-    fracture
+  - A sensor array whose element count N exceeds the available physical interconnect
+    channels W (N >> W)
+  - Each element produces a signal that can be locally buffered with sufficient gain
+    and bandwidth before multiplexing
+  - A row-column (or similar factorable) addressing topology allowing M × N elements
+    to share N output lines via M-to-1 multiplexing
+  - Substrate mechanical compliance sufficient to conform to a curved or dynamic target
+    surface without fracture
   produces:
   - N-element sensing density over a fixed footprint using only N/M output interconnects
-  - Per-element local amplification eliminating long-wire signal degradation before multiplexing
-  - Conformal or foldable geometry enabling access to surfaces unreachable by rigid planar interfaces
+  - Per-element local amplification eliminating long-wire signal degradation before
+    multiplexing
+  - Conformal or foldable geometry enabling access to surfaces unreachable by rigid
+    planar interfaces
   conflicts_with:
-  - When per-element temporal resolution must exceed the inverse of (M × multiplexing_step_time), the
-    shared-wire architecture caps effective sampling rate
-  - When inter-element crosstalk through shared multiplexing lines exceeds acceptable SNR thresholds for
-    the target signal amplitude
-  - When the target surface geometry cannot be approximated by a developable or foldable manifold compatible
-    with the substrate bending radius
+  - When per-element temporal resolution must exceed the inverse of (M × multiplexing_step_time),
+    the shared-wire architecture caps effective sampling rate
+  - When inter-element crosstalk through shared multiplexing lines exceeds acceptable
+    SNR thresholds for the target signal amplitude
+  - When the target surface geometry cannot be approximated by a developable or foldable
+    manifold compatible with the substrate bending radius
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: active_multiplexed_density_scaling
-  abstract_form: 'Embed a local buffer and a column-select gate at each of N sensing elements on a compliant
-    substrate, reducing the external interconnect count from N to N/M by time-division multiplexing along
-    M-element columns, while simultaneously conforming the sensor plane to a curved or foldable target
-    geometry.
+  abstract_form: 'Embed a local buffer and a column-select gate at each of N sensing
+    elements on a compliant substrate, reducing the external interconnect count from
+    N to N/M by time-division multiplexing along M-element columns, while simultaneously
+    conforming the sensor plane to a curved or foldable target geometry.
 
     '
-  before_state: 'A dense array of N sensing elements (N >> available interconnect channels W) on a rigid
-    or semi-rigid planar substrate, where each element requires a dedicated wire to an external readout,
-    making the physical footprint of the wiring infeasible within the target interface volume.
+  before_state: 'A dense array of N sensing elements (N >> available interconnect
+    channels W) on a rigid or semi-rigid planar substrate, where each element requires
+    a dedicated wire to an external readout, making the physical footprint of the
+    wiring infeasible within the target interface volume.
 
     '
-  obstacle: 'The number of required interconnects scales linearly with element count (O(N)), but the physical
-    space available for wiring scales sub-linearly with footprint area, creating a hard combinatorial
-    bottleneck that caps achievable spatial resolution for a given area.
+  obstacle: 'The number of required interconnects scales linearly with element count
+    (O(N)), but the physical space available for wiring scales sub-linearly with footprint
+    area, creating a hard combinatorial bottleneck that caps achievable spatial resolution
+    for a given area.
 
     '
-  transformation: '(1) Place two active devices per unit-cell on a flexible substrate: a buffer transistor
-    amplifies the local signal at the element site, and a multiplexer transistor gates the buffered signal
-    onto a shared column wire. (2) Address elements via row-select / column-read, reducing wire count
-    by factor M (number of rows). (3) Thin the substrate to reduce bending stiffness by ~10×, enabling
-    conformal contact or folding around curved surfaces.
+  transformation: '(1) Place two active devices per unit-cell on a flexible substrate:
+    a buffer transistor amplifies the local signal at the element site, and a multiplexer
+    transistor gates the buffered signal onto a shared column wire. (2) Address elements
+    via row-select / column-read, reducing wire count by factor M (number of rows).
+    (3) Thin the substrate to reduce bending stiffness by ~10×, enabling conformal
+    contact or folding around curved surfaces.
 
     '
-  invariant_exploited: 'Time-division multiplexing exploits the fact that only one element per column
-    is active at any instant, so the column wire carries a single signal at a time; high carrier mobility
-    in single-crystal nanomembrane transistors (< 5 μs switching) ensures the multiplexing period is short
-    enough that per-element effective sampling rate remains above the signal bandwidth.
+  invariant_exploited: 'Time-division multiplexing exploits the fact that only one
+    element per column is active at any instant, so the column wire carries a single
+    signal at a time; high carrier mobility in single-crystal nanomembrane transistors
+    (< 5 μs switching) ensures the multiplexing period is short enough that per-element
+    effective sampling rate remains above the signal bandwidth.
 
     '
-  cost_paid: 'Per-element effective sampling rate is reduced by factor M relative to a fully parallel
-    readout (each element is sampled once every M multiplexing steps); residual crosstalk between adjacent
-    column lines (~−65 dB) sets a floor on minimum detectable signal amplitude; fabrication complexity
-    increases from single-layer passive interconnect to multi-layer active-matrix with encapsulation.
+  cost_paid: 'Per-element effective sampling rate is reduced by factor M relative
+    to a fully parallel readout (each element is sampled once every M multiplexing
+    steps); residual crosstalk between adjacent column lines (~−65 dB) sets a floor
+    on minimum detectable signal amplitude; fabrication complexity increases from
+    single-layer passive interconnect to multi-layer active-matrix with encapsulation.
 
     '
   preconditions:
-  - Element count N must factor as M × N_col where M is the multiplexing fan-in and N_col ≤ available
-    interconnect channels
+  - Element count N must factor as M × N_col where M is the multiplexing fan-in and
+    N_col ≤ available interconnect channels
   - Per-element signal bandwidth must be less than 1 / (M × multiplexing_switching_time)
-  - Substrate bending radius must exceed the minimum bend radius at which device strain stays below the
-    fracture strain of the active semiconductor layer (~1%)
-  - Local buffer gain and noise floor must preserve signal-to-noise ratio before multiplexing, since multiplexing
-    cannot recover SNR lost at the element
+  - Substrate bending radius must exceed the minimum bend radius at which device strain
+    stays below the fracture strain of the active semiconductor layer (~1%)
+  - Local buffer gain and noise floor must preserve signal-to-noise ratio before multiplexing,
+    since multiplexing cannot recover SNR lost at the element
   failure_modes:
-  - If multiplexing switch speed is insufficient for the target signal bandwidth, temporal resolution
-    degrades below the signal's Nyquist requirement
-  - If substrate thickness reduction pushes device strain above the semiconductor fracture strain, mechanical
-    failure occurs under conformal deformation
-  - If encapsulation pinholes or VIA leakage paths admit conductive fluid, inter-element shorts corrupt
-    multiplexed readout on entire columns
-  - If the target surface curvature exceeds the foldable geometry's design radius, conformal contact is
-    lost and electrode-tissue impedance rises unpredictably
+  - If multiplexing switch speed is insufficient for the target signal bandwidth,
+    temporal resolution degrades below the signal's Nyquist requirement
+  - If substrate thickness reduction pushes device strain above the semiconductor
+    fracture strain, mechanical failure occurs under conformal deformation
+  - If encapsulation pinholes or VIA leakage paths admit conductive fluid, inter-element
+    shorts corrupt multiplexed readout on entire columns
+  - If the target surface curvature exceeds the foldable geometry's design radius,
+    conformal contact is lost and electrode-tissue impedance rises unpredictably
 sources:
 - id: PMC-3235709
-  title: Flexible, foldable, actively multiplexed, high-density electrode array for mapping brain activity
-    in vivo
+  title: Flexible, foldable, actively multiplexed, high-density electrode array for
+    mapping brain activity in vivo
   url: https://doi.org/10.1038/nn.2973
 solves:
 - P-flexible-foldable-actively-multiplexed-high-density-elec
@@ -193,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

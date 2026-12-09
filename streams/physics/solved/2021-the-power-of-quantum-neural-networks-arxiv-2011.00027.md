@@ -12,142 +12,159 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d1ad4c66e52092b93f61e517e5bda04e3488e9b00237165057924d1bcbccc312
-one_sentence_insight: The Fisher information matrix provides a unified, computable diagnostic that simultaneously
-  measures quantum neural network capacity and trainability, revealing a clear advantage over classical
-  networks.
-the_trick: 'Use the Fisher information matrix — which encodes the local geometry of a model''s parameter
-  space — to define a data-aware effective dimension that replaces hard-to-compute capacity measures like
-  VC-dimension. Connect the eigenvalue spectrum of this same matrix to barren plateaus: a flat, concentrated
-  spectrum signals vanishing gradients, while a spread-out spectrum guarantees trainability, giving one
-  diagnostic for both expressibility and optimisability.'
-counterfactual: Without the Fisher-information lens, capacity assessment falls back on VC-dimension or
-  memory-capacity measures that are computationally intractable, require infinite-data assumptions, and
-  yield vacuous bounds for overparameterised models. Trainability analysis via the Hessian alone reveals
-  barren plateaus but offers no constructive path forward or unified comparison framework.
+one_sentence_insight: The Fisher information matrix provides a unified, computable
+  diagnostic that simultaneously measures quantum neural network capacity and trainability,
+  revealing a clear advantage over classical networks.
+the_trick: 'Use the Fisher information matrix — which encodes the local geometry of
+  a model''s parameter space — to define a data-aware effective dimension that replaces
+  hard-to-compute capacity measures like VC-dimension. Connect the eigenvalue spectrum
+  of this same matrix to barren plateaus: a flat, concentrated spectrum signals vanishing
+  gradients, while a spread-out spectrum guarantees trainability, giving one diagnostic
+  for both expressibility and optimisability.'
+counterfactual: Without the Fisher-information lens, capacity assessment falls back
+  on VC-dimension or memory-capacity measures that are computationally intractable,
+  require infinite-data assumptions, and yield vacuous bounds for overparameterised
+  models. Trainability analysis via the Hessian alone reveals barren plateaus but
+  offers no constructive path forward or unified comparison framework.
 enabling_conditions:
-- A higher-order feature map using RZ and RZZ gates that structurally avoids barren-plateau-inducing degeneracies
-  in the quantum circuit
-- The Fisher information matrix must be full-rank (or near-full-rank) for the generalisation bound to
-  apply directly
-- Parameter sampling must be dense enough (100+ uniform samples on Θ) to reliably estimate the Fisher
-  spectrum
-- Classical and quantum models must be matched in parameter count, input size, and output size for a fair
-  comparison
+- A higher-order feature map using RZ and RZZ gates that structurally avoids barren-plateau-inducing
+  degeneracies in the quantum circuit
+- The Fisher information matrix must be full-rank (or near-full-rank) for the generalisation
+  bound to apply directly
+- Parameter sampling must be dense enough (100+ uniform samples on Θ) to reliably
+  estimate the Fisher spectrum
+- Classical and quantum models must be matched in parameter count, input size, and
+  output size for a fair comparison
 problem_structure:
-  objects: Parameterised quantum circuits (variational ansatz with RY-gates and CNOT layers on S qubits),
-    classical feedforward neural networks, Fisher information matrices, eigenvalue spectra, effective
-    dimension scalars, and feature maps encoding classical data into quantum states.
-  unknown: The effective capacity (effective dimension) and trainability (barren-plateau resilience) of
-    a given model architecture, quantified through the Fisher information spectrum and a rigorous generalisation
-    bound.
-  constraints: The Fisher information matrix must be positive semi-definite; the barren-plateau trace
-    bound requires entries bounded by ω_S which decays exponentially with qubit count; the generalisation
-    bound requires full-rank Fisher information or a partitioning workaround with a discretisation parameter
-    κ.
-  objective: Prove a tight generalisation bound controlled by effective dimension, demonstrate that quantum
-    neural networks achieve higher effective dimension and flatter Fisher spectra than matched classical
-    networks, and show resilience against barren plateaus at scale.
-  regime: Finite-data regime (n samples, d parameters) where VC-dimension bounds are vacuous; moderate
-    qubit counts (up to 27 on real hardware); parameter dimension d on the order of 8–64 where barren-plateau
-    onset is measurable but not yet exponential.
-  invariants: The Fisher information matrix is always positive semi-definite; its trace equals the expected
-    squared score (Fisher identity); the effective dimension is bounded above by the matrix rank d; the
-    barren-plateau trace bound d(ω_S + ω_S²) holds regardless of parameter sampling as long as entries
-    are bounded by ω_S.
+  objects: Parameterised quantum circuits (variational ansatz with RY-gates and CNOT
+    layers on S qubits), classical feedforward neural networks, Fisher information
+    matrices, eigenvalue spectra, effective dimension scalars, and feature maps encoding
+    classical data into quantum states.
+  unknown: The effective capacity (effective dimension) and trainability (barren-plateau
+    resilience) of a given model architecture, quantified through the Fisher information
+    spectrum and a rigorous generalisation bound.
+  constraints: The Fisher information matrix must be positive semi-definite; the barren-plateau
+    trace bound requires entries bounded by ω_S which decays exponentially with qubit
+    count; the generalisation bound requires full-rank Fisher information or a partitioning
+    workaround with a discretisation parameter κ.
+  objective: Prove a tight generalisation bound controlled by effective dimension,
+    demonstrate that quantum neural networks achieve higher effective dimension and
+    flatter Fisher spectra than matched classical networks, and show resilience against
+    barren plateaus at scale.
+  regime: Finite-data regime (n samples, d parameters) where VC-dimension bounds are
+    vacuous; moderate qubit counts (up to 27 on real hardware); parameter dimension
+    d on the order of 8–64 where barren-plateau onset is measurable but not yet exponential.
+  invariants: The Fisher information matrix is always positive semi-definite; its
+    trace equals the expected squared score (Fisher identity); the effective dimension
+    is bounded above by the matrix rank d; the barren-plateau trace bound d(ω_S +
+    ω_S²) holds regardless of parameter sampling as long as entries are bounded by
+    ω_S.
 failed_attempts:
-- approach: Vapnik-Chervonenkis (VC) dimension as a complexity measure for neural network capacity
+- approach: Vapnik-Chervonenkis (VC) dimension as a complexity measure for neural
+    network capacity
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The VC-dimension is notoriously difficult to compute in practice, requires unrealistic
-    assumptions such as access to infinite data, and scales with the number of parameters while ignoring
-    the data distribution, making generalisation bounds typically vacuous for modern overparameterised
-    deep networks.
+  why_it_failed: The VC-dimension is notoriously difficult to compute in practice,
+    requires unrealistic assumptions such as access to infinite data, and scales with
+    the number of parameters while ignoring the data distribution, making generalisation
+    bounds typically vacuous for modern overparameterised deep networks.
   span: s:004
 - approach: Memory capacity as a measure of quantum advantage over classical networks
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Memory capacity is closely related to the VC-dimension and suffers from the same criticisms
-    — it is hard to compute, demands unrealistic data assumptions, and cannot meaningfully distinguish
-    quantum from classical models in the overparameterised regime.
+  why_it_failed: Memory capacity is closely related to the VC-dimension and suffers
+    from the same criticisms — it is hard to compute, demands unrealistic data assumptions,
+    and cannot meaningfully distinguish quantum from classical models in the overparameterised
+    regime.
   span: s:005
 - approach: Hessian-based analysis of loss landscape for diagnosing barren plateaus
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Hessian-based analyses showed that entries vanish exponentially in models suffering from
-    barren plateaus, but this provided no practical diagnostic tool, no constructive path forward, and
-    no unified framework applicable to both quantum and classical models simultaneously.
+  why_it_failed: Hessian-based analyses showed that entries vanish exponentially in
+    models suffering from barren plateaus, but this provided no practical diagnostic
+    tool, no constructive path forward, and no unified framework applicable to both
+    quantum and classical models simultaneously.
   span: s:030
 operator_interface:
   requires:
-  - A parameterised model whose Fisher information matrix can be empirically estimated via sampling over
-    parameter space and i.i.d. data
-  - A feature map or encoding that produces a differentiable output with respect to model parameters
+  - A parameterised model whose Fisher information matrix can be empirically estimated
+    via sampling over parameter space and i.i.d. data
+  - A feature map or encoding that produces a differentiable output with respect to
+    model parameters
   - A resolution parameter γ and data size n specified to compute effective dimension
   produces:
-  - A data-aware effective dimension as a rigorous upper bound on generalisation error (Theorem 3.2)
-  - A spectral diagnostic distinguishing barren-plateau-prone from barren-plateau-resilient architectures
-    via Fisher eigenvalue uniformity
-  - A unified capacity and trainability metric applicable to both quantum and classical parameterised
-    models
+  - A data-aware effective dimension as a rigorous upper bound on generalisation error
+    (Theorem 3.2)
+  - A spectral diagnostic distinguishing barren-plateau-prone from barren-plateau-resilient
+    architectures via Fisher eigenvalue uniformity
+  - A unified capacity and trainability metric applicable to both quantum and classical
+    parameterised models
   conflicts_with:
-  - Models whose Fisher information matrix is rank-deficient (full-rank assumption of Theorem 3.2 fails;
-    requires parameter-space partitioning with careful κ tuning)
-  - Feature maps that induce exponentially decaying Fisher spectra with system size (barren plateau regime
-    where the diagnostic confirms untrainability rather than enabling it)
+  - Models whose Fisher information matrix is rank-deficient (full-rank assumption
+    of Theorem 3.2 fails; requires parameter-space partitioning with careful κ tuning)
+  - Feature maps that induce exponentially decaying Fisher spectra with system size
+    (barren plateau regime where the diagnostic confirms untrainability rather than
+    enabling it)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: fisher_spectral_capacity_trainability_diagnostic
-  abstract_form: 'Replace intractable combinatorial capacity measures with the eigenvalue spectrum of
-    the Fisher information matrix, yielding a single calculable object that simultaneously upper-bounds
-    generalisation error (via effective dimension) and diagnoses trainability (via spectral uniformity
-    vs. concentration near zero).
+  abstract_form: 'Replace intractable combinatorial capacity measures with the eigenvalue
+    spectrum of the Fisher information matrix, yielding a single calculable object
+    that simultaneously upper-bounds generalisation error (via effective dimension)
+    and diagnoses trainability (via spectral uniformity vs. concentration near zero).
 
     '
-  before_state: 'A parameterised model with d parameters whose capacity and trainability are assessed
-    by separate, intractable measures (VC-dimension, memory capacity, Hessian analysis) that either require
-    unrealistic assumptions, ignore data distribution, or provide no constructive diagnostic.
+  before_state: 'A parameterised model with d parameters whose capacity and trainability
+    are assessed by separate, intractable measures (VC-dimension, memory capacity,
+    Hessian analysis) that either require unrealistic assumptions, ignore data distribution,
+    or provide no constructive diagnostic.
 
     '
-  obstacle: 'No existing complexity measure simultaneously captures expressibility and trainability in
-    a data-aware, computable way; VC-dimension and memory capacity yield vacuous bounds for overparameterised
-    models, and Hessian-based barren-plateau analyses provide no practical forward diagnostic.
+  obstacle: 'No existing complexity measure simultaneously captures expressibility
+    and trainability in a data-aware, computable way; VC-dimension and memory capacity
+    yield vacuous bounds for overparameterised models, and Hessian-based barren-plateau
+    analyses provide no practical forward diagnostic.
 
     '
-  transformation: 'Compute the Fisher information matrix F(θ) by sampling parameters uniformly on Θ and
-    evaluating over i.i.d. data pairs; extract its eigenvalue spectrum {λ_i}; define effective dimension
-    as det-normalised Fisher information scaled by γ and log n to obtain a rigorous generalisation bound;
-    diagnose barren plateaus by checking whether the spectrum concentrates near zero (barren) or remains
-    evenly spread (resilient) as system size grows.
+  transformation: 'Compute the Fisher information matrix F(θ) by sampling parameters
+    uniformly on Θ and evaluating over i.i.d. data pairs; extract its eigenvalue spectrum
+    {λ_i}; define effective dimension as det-normalised Fisher information scaled
+    by γ and log n to obtain a rigorous generalisation bound; diagnose barren plateaus
+    by checking whether the spectrum concentrates near zero (barren) or remains evenly
+    spread (resilient) as system size grows.
 
     '
-  invariant_exploited: 'The Fisher information matrix encodes the local geometry of the model''s parameter
-    space in a way that is invariant to reparameterisation of the data distribution; its trace bound tr(E[F])
-    ≤ d(ω_S + ω_S²) with ω_S → 0 exponentially in system size provides an algebraic certificate for barren
-    plateaus, while spectral uniformity of F is the invariant that distinguishes trainable from untrainable
-    architectures.
+  invariant_exploited: 'The Fisher information matrix encodes the local geometry of
+    the model''s parameter space in a way that is invariant to reparameterisation
+    of the data distribution; its trace bound tr(E[F]) ≤ d(ω_S + ω_S²) with ω_S →
+    0 exponentially in system size provides an algebraic certificate for barren plateaus,
+    while spectral uniformity of F is the invariant that distinguishes trainable from
+    untrainable architectures.
 
     '
-  cost_paid: 'Empirical estimation of the Fisher information matrix requires O(d) parameter samples and
-    O(n) data points; the full-rank assumption of the generalisation bound (Theorem 3.2) must hold or
-    be relaxed via parameter-space partitioning introducing a discretisation parameter κ; the barren-plateau
-    trace bound is an upper bound and may be loose for models near the transition regime.
+  cost_paid: 'Empirical estimation of the Fisher information matrix requires O(d)
+    parameter samples and O(n) data points; the full-rank assumption of the generalisation
+    bound (Theorem 3.2) must hold or be relaxed via parameter-space partitioning introducing
+    a discretisation parameter κ; the barren-plateau trace bound is an upper bound
+    and may be loose for models near the transition regime.
 
     '
   preconditions:
-  - The model must be differentiable with respect to its parameters so that the Fisher information matrix
-    is well-defined
-  - Parameters must be samplable from a known distribution (e.g., uniform on Θ = [−1,1]^d) for empirical
-    Fisher estimation
-  - The Fisher information matrix must have full rank for the direct generalisation bound to apply without
-    partitioning
+  - The model must be differentiable with respect to its parameters so that the Fisher
+    information matrix is well-defined
+  - Parameters must be samplable from a known distribution (e.g., uniform on Θ = [−1,1]^d)
+    for empirical Fisher estimation
+  - The Fisher information matrix must have full rank for the direct generalisation
+    bound to apply without partitioning
   failure_modes:
-  - Rank-deficient Fisher information matrix (common in classical nonlinear feedforward networks) invalidates
-    the direct generalisation bound; partitioning workaround introduces sensitivity to κ
-  - Feature maps that structurally induce exponentially decaying Fisher spectra (e.g., simple angle encoding)
-    place the model in a barren plateau regime where the diagnostic confirms failure rather than preventing
-    it
-  - In the limit n → ∞ all models converge to maximum rank of their Fisher matrix, erasing the effective-dimension
-    advantage for finite-data comparisons
+  - Rank-deficient Fisher information matrix (common in classical nonlinear feedforward
+    networks) invalidates the direct generalisation bound; partitioning workaround
+    introduces sensitivity to κ
+  - Feature maps that structurally induce exponentially decaying Fisher spectra (e.g.,
+    simple angle encoding) place the model in a barren plateau regime where the diagnostic
+    confirms failure rather than preventing it
+  - In the limit n → ∞ all models converge to maximum rank of their Fisher matrix,
+    erasing the effective-dimension advantage for finite-data comparisons
 sources:
 - id: ARXIV-2011.00027
   title: The power of quantum neural networks
@@ -193,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

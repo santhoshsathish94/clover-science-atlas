@@ -12,60 +12,74 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 213ba00a3c75c34c4fb3e3d0a2c823ef5b556dc8c12a5d723d3a25dc4032ae97
-one_sentence_insight: When chores barely outnumber agents, enumerating heavy-agent core subsets and solving
-  a min-cost matching yields WEF1 + fPO allocations in polynomial time.
-the_trick: With positive costs and fixed bundle sizes, fractional Pareto optimality reduces to minimizing
-  the product of assigned costs, which is a min-cost flow problem solvable in polynomial time. Meanwhile,
-  agents receiving at most one chore automatically satisfy all WEF1 constraints because removing their
-  single chore leaves zero residual cost, so only "heavy" agents with two or more chores generate nontrivial
-  constraints—letting the algorithm enumerate just their core subsets and match the remaining chores.
-counterfactual: Without the quota-surplus parameterization, the search space over all allocations is exponential
-  in the number of chores, and deciding whether a quota-respecting EF1 + PO allocation exists becomes
-  strongly NP-hard even with only two agent types and positive integer costs.
+one_sentence_insight: When chores barely outnumber agents, enumerating heavy-agent
+  core subsets and solving a min-cost matching yields WEF1 + fPO allocations in polynomial
+  time.
+the_trick: With positive costs and fixed bundle sizes, fractional Pareto optimality
+  reduces to minimizing the product of assigned costs, which is a min-cost flow problem
+  solvable in polynomial time. Meanwhile, agents receiving at most one chore automatically
+  satisfy all WEF1 constraints because removing their single chore leaves zero residual
+  cost, so only "heavy" agents with two or more chores generate nontrivial constraints—letting
+  the algorithm enumerate just their core subsets and match the remaining chores.
+counterfactual: Without the quota-surplus parameterization, the search space over
+  all allocations is exponential in the number of chores, and deciding whether a quota-respecting
+  EF1 + PO allocation exists becomes strongly NP-hard even with only two agent types
+  and positive integer costs.
 enabling_conditions:
 - Positive cost functions (strictly positive disutilities for every agent-chore pair)
-- Bounded surplus where m ≤ n + s for a fixed constant s, ensuring S(q) = m − n is bounded
+- Bounded surplus where m ≤ n + s for a fixed constant s, ensuring S(q) = m − n is
+  bounded
 - Additive cost functions across agents
 - Entitlement-normalized (weighted) envy-freeness rather than unweighted EF1
 problem_structure:
-  objects: A set of n agents with additive cost functions and entitlement weights, a set of m indivisible
-    chores (negative-value tasks), and a quota vector specifying how many chores each agent receives.
-  unknown: A complete allocation of all chores to agents that simultaneously satisfies WEF1 and fractional
-    Pareto optimality, or a proof that none exists for a given quota vector.
-  constraints: WEF1 requires that after removing each agent's most costly chore, her entitlement-normalized
-    residual cost does not exceed her normalized cost for any other agent's bundle. fPO rules out any
-    fractional reallocation that Pareto-dominates the current allocation. Quotas fix exact bundle sizes,
-    coupling the combinatorial assignment to a feasibility check.
-  objective: Find an allocation minimizing the product of assigned costs (equivalently, maximizing Nash
-    welfare in log-space) subject to WEF1 satisfaction, or determine infeasibility for a given quota vector.
-  regime: Polynomial-time regime where the number of chores exceeds the number of agents by at most a
-    fixed constant s (surplus S(q) = m − n ≤ s), with both n and m part of the input.
-  invariants: The product-minimizing allocation B^q at each quota vector is the unique fPO baseline; the
-    guard chore (most costly in a bundle) determines the residual cost after WEF1 removal; regular agents
-    (one chore) always satisfy WEF1 trivially with zero residual.
+  objects: A set of n agents with additive cost functions and entitlement weights,
+    a set of m indivisible chores (negative-value tasks), and a quota vector specifying
+    how many chores each agent receives.
+  unknown: A complete allocation of all chores to agents that simultaneously satisfies
+    WEF1 and fractional Pareto optimality, or a proof that none exists for a given
+    quota vector.
+  constraints: WEF1 requires that after removing each agent's most costly chore, her
+    entitlement-normalized residual cost does not exceed her normalized cost for any
+    other agent's bundle. fPO rules out any fractional reallocation that Pareto-dominates
+    the current allocation. Quotas fix exact bundle sizes, coupling the combinatorial
+    assignment to a feasibility check.
+  objective: Find an allocation minimizing the product of assigned costs (equivalently,
+    maximizing Nash welfare in log-space) subject to WEF1 satisfaction, or determine
+    infeasibility for a given quota vector.
+  regime: Polynomial-time regime where the number of chores exceeds the number of
+    agents by at most a fixed constant s (surplus S(q) = m − n ≤ s), with both n and
+    m part of the input.
+  invariants: The product-minimizing allocation B^q at each quota vector is the unique
+    fPO baseline; the guard chore (most costly in a bundle) determines the residual
+    cost after WEF1 removal; regular agents (one chore) always satisfy WEF1 trivially
+    with zero residual.
 failed_attempts:
 - approach: Maximum Nash welfare (MNW) allocations for goods, transferred to chores
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: For indivisible goods, MNW allocations are EF1 and PO with polynomial-time algorithms,
-    but the structural properties that make this work—moving an item helps the receiver and hurts no one—fail
-    for chores because removing a chore from one agent helps that agent but burdens another, so the goods-based
-    arguments do not transfer.
+  why_it_failed: For indivisible goods, MNW allocations are EF1 and PO with polynomial-time
+    algorithms, but the structural properties that make this work—moving an item helps
+    the receiver and hurts no one—fail for chores because removing a chore from one
+    agent helps that agent but burdens another, so the goods-based arguments do not
+    transfer.
   span: s:004
-- approach: Restricted-instance algorithms (bivalued chores, three agents, two disutility functions, two
-    chore types)
+- approach: Restricted-instance algorithms (bivalued chores, three agents, two disutility
+    functions, two chore types)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior positive results for chores were limited to highly restricted instances such as
-    bivalued chore instances, three agents or at most two disutility functions, or two chore types, leaving
-    the general additive-chores case with arbitrary n and m completely unresolved.
+  why_it_failed: Prior positive results for chores were limited to highly restricted
+    instances such as bivalued chore instances, three agents or at most two disutility
+    functions, or two chore types, leaving the general additive-chores case with arbitrary
+    n and m completely unresolved.
   span: s:017
-- approach: Direct search over all allocations for WEF1 + fPO with unbounded quota surplus
+- approach: Direct search over all allocations for WEF1 + fPO with unbounded quota
+    surplus
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: When the quota surplus S(q) is unbounded, the enumeration over core sets becomes exponential,
-    and deciding whether a quota-respecting EF1 + PO allocation exists is strongly NP-hard even with positive
-    integer costs and only two agent types, making brute-force or enumeration approaches intractable.
+  why_it_failed: When the quota surplus S(q) is unbounded, the enumeration over core
+    sets becomes exponential, and deciding whether a quota-respecting EF1 + PO allocation
+    exists is strongly NP-hard even with positive integer costs and only two agent
+    types, making brute-force or enumeration approaches intractable.
   span: s:015
 operator_interface:
   requires:
@@ -77,45 +91,52 @@ operator_interface:
   - A WEF1 + fPO allocation in m^{O(s)} * poly(n,m) time
   - Certificate of fPO via product-minimality check Phi(A) = Phi(B^q)
   conflicts_with:
-  - Unbounded surplus S(q) where enumeration becomes exponential and problem is strongly NP-hard
-  - Zero-cost entries where product-minimality equivalence for fPO may fail without preprocessing
+  - Unbounded surplus S(q) where enumeration becomes exponential and problem is strongly
+    NP-hard
+  - Zero-cost entries where product-minimality equivalence for fPO may fail without
+    preprocessing
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a jointly constrained combinatorial search over exponentially many assignments
-    to a polynomial-time enumeration over a bounded surplus parameter, where each enumeration branch is
-    resolved by a min-cost flow computation whose objective is the logarithm of a product, converting
-    multiplicative optimality into additive flow cost.
+  abstract_form: 'Reduce a jointly constrained combinatorial search over exponentially
+    many assignments to a polynomial-time enumeration over a bounded surplus parameter,
+    where each enumeration branch is resolved by a min-cost flow computation whose
+    objective is the logarithm of a product, converting multiplicative optimality
+    into additive flow cost.
 
     '
-  before_state: 'A bipartite assignment problem with n agents and m > n indivisible negative-cost items,
-    where two simultaneous global constraints (a pairwise fairness condition coupling every agent pair
-    and a global efficiency condition quantified over all fractional reallocations) must be satisfied
-    jointly, making the feasible set intractably large.
+  before_state: 'A bipartite assignment problem with n agents and m > n indivisible
+    negative-cost items, where two simultaneous global constraints (a pairwise fairness
+    condition coupling every agent pair and a global efficiency condition quantified
+    over all fractional reallocations) must be satisfied jointly, making the feasible
+    set intractably large.
 
     '
-  obstacle: 'The pairwise fairness constraints couple every pair of agents, and the global efficiency
-    constraint requires checking against all fractional reallocations; together they create a search space
-    exponential in m, and no structural monotonicity (as exists for positive-value items) allows greedy
-    or exchange-based shortcuts.
+  obstacle: 'The pairwise fairness constraints couple every pair of agents, and the
+    global efficiency constraint requires checking against all fractional reallocations;
+    together they create a search space exponential in m, and no structural monotonicity
+    (as exists for positive-value items) allows greedy or exchange-based shortcuts.
 
     '
-  transformation: '(1) Fix a quota vector partitioning agents into heavy (>=2 items), regular (1 item),
-    and empty (0 items). (2) Compute the product-minimizing baseline allocation via min-cost flow with
-    log-cost edges, establishing the unique fPO target. (3) Enumerate all core subsets for heavy agents
-    (bounded by m^{S(q)} where S(q) is the surplus beyond one item per agent). (4) For each core guess,
-    build a filtered bipartite graph whose edge constraints encode the pairwise fairness conditions, and
-    solve a min-cost perfect matching. (5) Accept only matchings whose product equals the baseline, certifying
-    fPO.
+  transformation: '(1) Fix a quota vector partitioning agents into heavy (>=2 items),
+    regular (1 item), and empty (0 items). (2) Compute the product-minimizing baseline
+    allocation via min-cost flow with log-cost edges, establishing the unique fPO
+    target. (3) Enumerate all core subsets for heavy agents (bounded by m^{S(q)} where
+    S(q) is the surplus beyond one item per agent). (4) For each core guess, build
+    a filtered bipartite graph whose edge constraints encode the pairwise fairness
+    conditions, and solve a min-cost perfect matching. (5) Accept only matchings whose
+    product equals the baseline, certifying fPO.
 
     '
-  invariant_exploited: 'With strictly positive costs and fixed bundle sizes, fractional Pareto optimality
-    is equivalent to minimizing the product of assigned costs, which is additively separable under logarithms
-    and thus solvable by min-cost flow; additionally, any agent receiving at most one item trivially satisfies
-    all pairwise fairness constraints because removing their sole item leaves zero residual cost.
+  invariant_exploited: 'With strictly positive costs and fixed bundle sizes, fractional
+    Pareto optimality is equivalent to minimizing the product of assigned costs, which
+    is additively separable under logarithms and thus solvable by min-cost flow; additionally,
+    any agent receiving at most one item trivially satisfies all pairwise fairness
+    constraints because removing their sole item leaves zero residual cost.
 
     '
-  cost_paid: 'Enumeration over m^{S(q)} core-set tuples, where S(q) = sum_i max(q_i - 1, 0) is the surplus;
-    this is polynomial only when S(q) is bounded by a constant, and becomes exponential otherwise.
+  cost_paid: 'Enumeration over m^{S(q)} core-set tuples, where S(q) = sum_i max(q_i
+    - 1, 0) is the surplus; this is polynomial only when S(q) is bounded by a constant,
+    and becomes exponential otherwise.
 
     '
   preconditions:
@@ -124,12 +145,12 @@ operator_card:
   - Cost functions are additive across items for each agent
   - Entitlement weights are positive and normalized
   failure_modes:
-  - When S(q) is unbounded, the enumeration is exponential and the decision problem is strongly NP-hard
-    even with two agent types and positive integer costs
-  - When zero-cost entries are present, the product-minimality equivalence for fPO may fail without a
-    separate preprocessing step
-  - When the number of heavy agents grows with input size, the enumeration factor m^{S(q)} is no longer
-    polynomial
+  - When S(q) is unbounded, the enumeration is exponential and the decision problem
+    is strongly NP-hard even with two agent types and positive integer costs
+  - When zero-cost entries are present, the product-minimality equivalence for fPO
+    may fail without a separate preprocessing step
+  - When the number of heavy agents grows with input size, the enumeration factor
+    m^{S(q)} is no longer polynomial
 sources:
 - id: ARXIV-2612.00556
   title: Computing Fair and Efficient Indivisible Chore Allocations with Bounded Surplus
@@ -174,6 +195,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

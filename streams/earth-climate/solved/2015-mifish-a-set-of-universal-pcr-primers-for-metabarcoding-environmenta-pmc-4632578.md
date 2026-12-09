@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4632578
 kind: solved_problem
-title: 'MiFish, a set of universal PCR primers for metabarcoding environmental DNA from fishes: detection
-  of more than 230 subtropical marine species'
+title: 'MiFish, a set of universal PCR primers for metabarcoding environmental DNA
+  from fishes: detection of more than 230 subtropical marine species'
 year: 2015
 streams:
 - earth-climate
@@ -13,142 +13,167 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 53d4c02db3b35cb1bb80a1e5fe9ddd6552bf4cc8cd94ab4224991c524e4bc1a2
-one_sentence_insight: A short hypervariable region in the 12S rRNA gene, flanked by structurally conserved
-  stems, serves as a universal barcode for fish eDNA metabarcoding across 880+ species.
-the_trick: The authors exploited the secondary structure of 12S rRNA by placing primers on structurally
-  constrained stem regions (stems 15/16 and 24/25) that show no length variation across 880 species, thereby
-  amplifying the hypervariable loop region between them without needing degenerate bases. This structural
-  insight allowed non-degenerate primer design using specific base-substitution rules (G/C at 3′-ends,
-  G instead of A for C/T variation) that achieve universal amplification across all major fish lineages.
-counterfactual: Without this structural insight, researchers would have been forced to use degenerate
-  primers, which failed when combined with tailed PCR protocols needed for high-throughput sequencing,
-  or region-specific primers requiring prior knowledge of local fauna, limiting universal application.
+one_sentence_insight: A short hypervariable region in the 12S rRNA gene, flanked by
+  structurally conserved stems, serves as a universal barcode for fish eDNA metabarcoding
+  across 880+ species.
+the_trick: The authors exploited the secondary structure of 12S rRNA by placing primers
+  on structurally constrained stem regions (stems 15/16 and 24/25) that show no length
+  variation across 880 species, thereby amplifying the hypervariable loop region between
+  them without needing degenerate bases. This structural insight allowed non-degenerate
+  primer design using specific base-substitution rules (G/C at 3′-ends, G instead
+  of A for C/T variation) that achieve universal amplification across all major fish
+  lineages.
+counterfactual: Without this structural insight, researchers would have been forced
+  to use degenerate primers, which failed when combined with tailed PCR protocols
+  needed for high-throughput sequencing, or region-specific primers requiring prior
+  knowledge of local fauna, limiting universal application.
 enabling_conditions:
 - 880 whole mitogenome sequences available for alignment and structural analysis
-- Secondary structure of 12S rRNA provides conserved stem regions flanking hypervariable loops
+- Secondary structure of 12S rRNA provides conserved stem regions flanking hypervariable
+  loops
 - Two-step tailed PCR protocol compatible with Illumina MiSeq high-throughput sequencing
 - Custom BLAST database covering 4230 fish species for taxonomic assignment
 problem_structure:
-  objects: Mitochondrial 12S rRNA gene sequences from fish mitogenomes, PCR primers, environmental DNA
-    samples from seawater, and high-throughput sequencing reads.
-  unknown: A universal primer pair that amplifies a hypervariable region across all major fish lineages
-    (Agnatha, Chondrichthyes, Actinopterygii, Sarcopterygii) while providing sufficient sequence variation
-    for species-level identification.
-  constraints: Amplified region must be short enough for degraded eDNA (<200 bp), flanked by regions conserved
-    enough for universal primer binding, variable enough for species discrimination, and compatible with
-    non-degenerate primer design for tailed PCR protocols.
-  objective: Design primers achieving broad taxonomic coverage (all four fish lineages) with species-level
-    resolution, validated across 880+ species and deployable in natural environmental samples.
-  regime: Metabarcoding regime with degraded environmental DNA, requiring short amplicons (<200 bp) and
-    high-throughput sequencing (2×150 bp paired-end reads) across diverse marine fish assemblages.
-  invariants: Stem regions 15/16 and 24/25 in 12S rRNA secondary structure show no length variation across
-    880 fish species, providing conserved primer binding sites invariant to taxonomic divergence.
+  objects: Mitochondrial 12S rRNA gene sequences from fish mitogenomes, PCR primers,
+    environmental DNA samples from seawater, and high-throughput sequencing reads.
+  unknown: A universal primer pair that amplifies a hypervariable region across all
+    major fish lineages (Agnatha, Chondrichthyes, Actinopterygii, Sarcopterygii) while
+    providing sufficient sequence variation for species-level identification.
+  constraints: Amplified region must be short enough for degraded eDNA (<200 bp),
+    flanked by regions conserved enough for universal primer binding, variable enough
+    for species discrimination, and compatible with non-degenerate primer design for
+    tailed PCR protocols.
+  objective: Design primers achieving broad taxonomic coverage (all four fish lineages)
+    with species-level resolution, validated across 880+ species and deployable in
+    natural environmental samples.
+  regime: Metabarcoding regime with degraded environmental DNA, requiring short amplicons
+    (<200 bp) and high-throughput sequencing (2×150 bp paired-end reads) across diverse
+    marine fish assemblages.
+  invariants: Stem regions 15/16 and 24/25 in 12S rRNA secondary structure show no
+    length variation across 880 fish species, providing conserved primer binding sites
+    invariant to taxonomic divergence.
 failed_attempts:
 - approach: Species-specific primers requiring prior knowledge of local fauna
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Species-specific primers could only detect known local species and failed in ecosystems
-    with unknown composition, making them inapplicable to novel or diverse environments where comprehensive
-    biodiversity assessment was needed.
+  why_it_failed: Species-specific primers could only detect known local species and
+    failed in ecosystems with unknown composition, making them inapplicable to novel
+    or diverse environments where comprehensive biodiversity assessment was needed.
   span: s:005
-- approach: Degenerate primers designed to accommodate sequence variation using ambiguous bases
+- approach: Degenerate primers designed to accommodate sequence variation using ambiguous
+    bases
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Degenerate primers did not amplify target eDNA when used with tailed PCR protocols required
-    for high-throughput sequencing, creating a fundamental incompatibility between primer design and modern
-    sequencing workflows.
+  why_it_failed: Degenerate primers did not amplify target eDNA when used with tailed
+    PCR protocols required for high-throughput sequencing, creating a fundamental
+    incompatibility between primer design and modern sequencing workflows.
   span: s:032
 - approach: Universal vertebrate primers targeting COI gene barcode region
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Universal vertebrate primers showed taxonomic bias, failing to amplify certain groups
-    like ocean sunfish and elasmobranchs, and the amplified regions often showed little sequence variability,
-    making species assignment impossible.
+  why_it_failed: Universal vertebrate primers showed taxonomic bias, failing to amplify
+    certain groups like ocean sunfish and elasmobranchs, and the amplified regions
+    often showed little sequence variability, making species assignment impossible.
   span: s:005
 - approach: COI gene as barcode marker for fish metabarcoding
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The COI gene lacked a short hypervariable region flanked by conserved regions suitable
-    for universal primer binding across 880 fish species, making it unsuitable for the required broad
-    taxonomic coverage with species-level resolution.
+  why_it_failed: The COI gene lacked a short hypervariable region flanked by conserved
+    regions suitable for universal primer binding across 880 fish species, making
+    it unsuitable for the required broad taxonomic coverage with species-level resolution.
   span: s:030
 operator_interface:
   requires:
   - A large aligned reference set spanning all target lineages of the target class
-  - A target locus exhibiting secondary-structure-constrained conserved flanking regions around a hypervariable
-    interior
-  - Interior region short enough to survive degradation in the sample matrix (≲200 bp)
+  - A target locus exhibiting secondary-structure-constrained conserved flanking regions
+    around a hypervariable interior
+  - Interior region short enough to survive degradation in the sample matrix (≲200
+    bp)
   - A reference database with sufficient taxonomic coverage for downstream assignment
   produces:
-  - A single non-degenerate primer pair achieving broad taxonomic amplification across all major lineages
-  - Species-level taxonomic assignments via LOD-scored BLAST hits at a defined identity threshold
+  - A single non-degenerate primer pair achieving broad taxonomic amplification across
+    all major lineages
+  - Species-level taxonomic assignments via LOD-scored BLAST hits at a defined identity
+    threshold
   - Quantitative read-count-based relative abundance estimates per taxon
   conflicts_with:
-  - Lineages with systematic mismatches at primer binding sites requiring supplementary probe sets
-  - Closely related taxa with zero edit distance in the amplified region (indistinguishable without additional
-    markers)
+  - Lineages with systematic mismatches at primer binding sites requiring supplementary
+    probe sets
+  - Closely related taxa with zero edit distance in the amplified region (indistinguishable
+    without additional markers)
   - Sample matrices where eDNA fragment length is shorter than the amplified region
-  - Target classes lacking a locus with conserved structural flanks around a variable interior
+  - Target classes lacking a locus with conserved structural flanks around a variable
+    interior
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Exploit a structural constraint (secondary-structure stem conservation) to place fixed,
-    non-degenerate probes on conserved flanking regions of a hypervariable interior, converting a many-target
-    simultaneous amplification problem into a single-probe-pair universal capture with post-hoc discriminant
-    scoring.
+  abstract_form: 'Exploit a structural constraint (secondary-structure stem conservation)
+    to place fixed, non-degenerate probes on conserved flanking regions of a hypervariable
+    interior, converting a many-target simultaneous amplification problem into a single-probe-pair
+    universal capture with post-hoc discriminant scoring.
 
     '
-  before_state: 'A heterogeneous mixture of target sequences from many lineages, each requiring either
-    species-specific probes (requiring prior knowledge of the mixture) or degenerate probes (which fail
-    under tailed-PCR protocols), with no single probe set achieving broad coverage.
+  before_state: 'A heterogeneous mixture of target sequences from many lineages, each
+    requiring either species-specific probes (requiring prior knowledge of the mixture)
+    or degenerate probes (which fail under tailed-PCR protocols), with no single probe
+    set achieving broad coverage.
 
     '
-  obstacle: 'The target sequences exhibit high interspecific variability in the interior region but are
-    flanked by structurally constrained (base-paired stem) regions that are invariant across all lineages;
-    degenerate bases at variable positions are incompatible with adapter-tagged PCR, and no existing conserved-flank/variable-interior
+  obstacle: 'The target sequences exhibit high interspecific variability in the interior
+    region but are flanked by structurally constrained (base-paired stem) regions
+    that are invariant across all lineages; degenerate bases at variable positions
+    are incompatible with adapter-tagged PCR, and no existing conserved-flank/variable-interior
     locus was identified for the target class.
 
     '
-  transformation: '(1) Align a large reference set to identify a locus whose flanking regions are constrained
-    by secondary structure (Watson–Crick pairing on stems) and thus show zero length variation, while
-    the interior loop is hypervariable. (2) Design non-degenerate probes on the conserved stems using
-    positional rules (G/C at 3′-ends, G for C/T ambiguity, T for A/G ambiguity, 40–60% GC). (3) For subclades
-    with residual mismatches, design a supplementary probe set correcting the specific mismatch positions.
-    (4) Apply LOD-scored discriminant assignment to amplified products for species-level identification.
+  transformation: '(1) Align a large reference set to identify a locus whose flanking
+    regions are constrained by secondary structure (Watson–Crick pairing on stems)
+    and thus show zero length variation, while the interior loop is hypervariable.
+    (2) Design non-degenerate probes on the conserved stems using positional rules
+    (G/C at 3′-ends, G for C/T ambiguity, T for A/G ambiguity, 40–60% GC). (3) For
+    subclades with residual mismatches, design a supplementary probe set correcting
+    the specific mismatch positions. (4) Apply LOD-scored discriminant assignment
+    to amplified products for species-level identification.
 
     '
-  invariant_exploited: 'Watson–Crick base-pairing constraint on RNA secondary-structure stems enforces
-    sequence conservation in flanking regions across all lineages, providing a universal binding site
-    invariant to the hypervariability of the intervening loop—exploiting structural conservation as a
-    proxy for sequence conservation without requiring identity at every position.
+  invariant_exploited: 'Watson–Crick base-pairing constraint on RNA secondary-structure
+    stems enforces sequence conservation in flanking regions across all lineages,
+    providing a universal binding site invariant to the hypervariability of the intervening
+    loop—exploiting structural conservation as a proxy for sequence conservation without
+    requiring identity at every position.
 
     '
-  cost_paid: '(1) Requires a large aligned reference set (880+ mitogenomes) to identify the structural
-    locus. (2) Supplementary probe sets needed for lineages with systematic mismatches, increasing multiplex
-    complexity. (3) Closely related taxa with zero edit distance in the amplified region are indistinguishable,
-    requiring additional markers. (4) PCR amplification bias across taxa means relative read counts are
-    not perfectly proportional to true abundance. (5) Reference database coverage limits species-level
-    assignment to taxa present in the database.
+  cost_paid: '(1) Requires a large aligned reference set (880+ mitogenomes) to identify
+    the structural locus. (2) Supplementary probe sets needed for lineages with systematic
+    mismatches, increasing multiplex complexity. (3) Closely related taxa with zero
+    edit distance in the amplified region are indistinguishable, requiring additional
+    markers. (4) PCR amplification bias across taxa means relative read counts are
+    not perfectly proportional to true abundance. (5) Reference database coverage
+    limits species-level assignment to taxa present in the database.
 
     '
   preconditions:
-  - A molecular locus exists with secondary-structure-constrained conserved flanking regions around a
-    hypervariable interior across all target lineages
-  - The hypervariable interior is short enough (≲200 bp) to be amplified from degraded environmental fragments
-  - A sufficiently large and taxonomically representative reference alignment is available for structural
-    analysis
-  - Downstream sequencing depth is sufficient to detect low-abundance targets after dereplication
+  - A molecular locus exists with secondary-structure-constrained conserved flanking
+    regions around a hypervariable interior across all target lineages
+  - The hypervariable interior is short enough (≲200 bp) to be amplified from degraded
+    environmental fragments
+  - A sufficiently large and taxonomically representative reference alignment is available
+    for structural analysis
+  - Downstream sequencing depth is sufficient to detect low-abundance targets after
+    dereplication
   failure_modes:
-  - Lineages with systematic mismatches at primer binding sites escape amplification unless a supplementary
-    probe set is added
-  - Taxon pairs with zero edit distance in the amplified region cannot be discriminated without additional
-    markers
-  - Species absent from the reference database receive only higher-level taxonomic assignment
-  - PCR bias causes differential amplification efficiency across taxa, distorting relative abundance estimates
+  - Lineages with systematic mismatches at primer binding sites escape amplification
+    unless a supplementary probe set is added
+  - Taxon pairs with zero edit distance in the amplified region cannot be discriminated
+    without additional markers
+  - Species absent from the reference database receive only higher-level taxonomic
+    assignment
+  - PCR bias causes differential amplification efficiency across taxa, distorting
+    relative abundance estimates
   - If eDNA fragment length is shorter than the amplified region, no product is generated
 sources:
 - id: PMC-4632578
-  title: 'MiFish, a set of universal PCR primers for metabarcoding environmental DNA from fishes: detection
-    of more than 230 subtropical marine species'
+  title: 'MiFish, a set of universal PCR primers for metabarcoding environmental DNA
+    from fishes: detection of more than 230 subtropical marine species'
   url: https://doi.org/10.1098/rsos.150088
 solves:
 - P-mifish-a-set-of-universal-pcr-primers-for-metabarcoding-
@@ -192,6 +217,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

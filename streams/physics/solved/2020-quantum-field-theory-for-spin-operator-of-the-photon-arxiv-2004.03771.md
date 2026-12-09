@@ -12,128 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 4a85e5492b0c2d268ef016e2c704b60e858b7bd0a535f11abd1b1e504af6cbba
-one_sentence_insight: Covariantly quantizing the gauge field in Lorenz gauge yields full photon spin and
-  orbital angular momentum operators that satisfy the standard SU(2) commutation relations, mirroring
-  the Dirac fermion case.
-the_trick: The authors replace the standard gauge-invariant Maxwell Lagrangian with the gauge-fixed Lorenz
-  gauge form, which assigns a canonical conjugate momentum to every component of the four-potential including
-  the scalar potential. This enables construction of spin operators that include longitudinal and scalar
-  (virtual) photon contributions, which are mathematically necessary to close the SU(2) angular momentum
-  algebra. The unphysical gauge-dependent pieces are then separated from observable transverse spin via
-  a gauge-flow re-decomposition in the combined Dirac-Maxwell system.
-counterfactual: Without longitudinal and scalar photons in the operator definition, the observable photon
-  spin components commute with each other, failing to form a proper quantum angular momentum algebra.
-  This would leave photon spin fundamentally different from fermion spin and unable to satisfy the SU(2)
-  structure.
+one_sentence_insight: Covariantly quantizing the gauge field in Lorenz gauge yields
+  full photon spin and orbital angular momentum operators that satisfy the standard
+  SU(2) commutation relations, mirroring the Dirac fermion case.
+the_trick: The authors replace the standard gauge-invariant Maxwell Lagrangian with
+  the gauge-fixed Lorenz gauge form, which assigns a canonical conjugate momentum
+  to every component of the four-potential including the scalar potential. This enables
+  construction of spin operators that include longitudinal and scalar (virtual) photon
+  contributions, which are mathematically necessary to close the SU(2) angular momentum
+  algebra. The unphysical gauge-dependent pieces are then separated from observable
+  transverse spin via a gauge-flow re-decomposition in the combined Dirac-Maxwell
+  system.
+counterfactual: Without longitudinal and scalar photons in the operator definition,
+  the observable photon spin components commute with each other, failing to form a
+  proper quantum angular momentum algebra. This would leave photon spin fundamentally
+  different from fermion spin and unable to satisfy the SU(2) structure.
 enabling_conditions:
-- Lorenz gauge fixing of the Maxwell Lagrangian to assign canonical momenta to all four-potential components
-- Equal-time commutation relations postulated for covariant field variables including scalar potential
-- Noether's theorem applied to the gauge-fixed Lagrangian to derive spin and orbital angular momentum
-  operators
-- Combined Dirac-Maxwell system framework to absorb gauge-dependent contributions and recover physical
-  observables
+- Lorenz gauge fixing of the Maxwell Lagrangian to assign canonical momenta to all
+  four-potential components
+- Equal-time commutation relations postulated for covariant field variables including
+  scalar potential
+- Noether's theorem applied to the gauge-fixed Lagrangian to derive spin and orbital
+  angular momentum operators
+- Combined Dirac-Maxwell system framework to absorb gauge-dependent contributions
+  and recover physical observables
 problem_structure:
-  objects: The electromagnetic four-potential A^mu and its canonical conjugate momentum pi^mu, treated
-    as covariant quantum field operators in a gauge-fixed Lorenz gauge formulation.
-  unknown: Quantum spin and orbital angular momentum operators for the photon that satisfy the SU(2) commutation
-    relations [S_i, S_j] = i*hbar*eps_ijk*S_k.
-  constraints: Operators must satisfy standard angular momentum algebra; the full operators need not be
-    gauge invariant but must connect to gauge-invariant observables in the combined Dirac-Maxwell system.
-  objective: Construct explicit quantum field-theoretic spin and OAM operators for the photon that close
-    under the SU(2) Lie algebra, resolving the asymmetry with fermionic spin.
-  regime: Relativistic quantum field theory of the electromagnetic field in free space, covariant quantization
-    in Lorenz gauge.
-  invariants: Total angular momentum of the combined Dirac-Maxwell system is conserved; the SU(2) commutation
-    algebra is the structural invariant that must hold for any valid spin operator.
+  objects: The electromagnetic four-potential A^mu and its canonical conjugate momentum
+    pi^mu, treated as covariant quantum field operators in a gauge-fixed Lorenz gauge
+    formulation.
+  unknown: Quantum spin and orbital angular momentum operators for the photon that
+    satisfy the SU(2) commutation relations [S_i, S_j] = i*hbar*eps_ijk*S_k.
+  constraints: Operators must satisfy standard angular momentum algebra; the full
+    operators need not be gauge invariant but must connect to gauge-invariant observables
+    in the combined Dirac-Maxwell system.
+  objective: Construct explicit quantum field-theoretic spin and OAM operators for
+    the photon that close under the SU(2) Lie algebra, resolving the asymmetry with
+    fermionic spin.
+  regime: Relativistic quantum field theory of the electromagnetic field in free space,
+    covariant quantization in Lorenz gauge.
+  invariants: Total angular momentum of the combined Dirac-Maxwell system is conserved;
+    the SU(2) commutation algebra is the structural invariant that must hold for any
+    valid spin operator.
 failed_attempts:
-- approach: Classical electrodynamics spin derived from duality symmetry of Maxwell's equations using
-    only transverse fields
+- approach: Classical electrodynamics spin derived from duality symmetry of Maxwell's
+    equations using only transverse fields
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The observable spin constructed from transverse fields only lacked longitudinal and scalar
-    photon contributions, causing all spin component commutators to vanish identically and failing to
-    reproduce the SU(2) angular momentum algebra.
+  why_it_failed: The observable spin constructed from transverse fields only lacked
+    longitudinal and scalar photon contributions, causing all spin component commutators
+    to vanish identically and failing to reproduce the SU(2) angular momentum algebra.
   span: s:014
-- approach: Treating the longitudinal potential as a redundant gauge variable and excluding it from the
-    canonical quantization procedure
+- approach: Treating the longitudinal potential as a redundant gauge variable and
+    excluding it from the canonical quantization procedure
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The standard Maxwell Lagrangian does not provide a canonical conjugate momentum for the
-    scalar potential A^0, making it impossible to define equal-time commutation relations for all field
-    components and thus impossible to construct spin operators satisfying the required algebra.
+  why_it_failed: The standard Maxwell Lagrangian does not provide a canonical conjugate
+    momentum for the scalar potential A^0, making it impossible to define equal-time
+    commutation relations for all field components and thus impossible to construct
+    spin operators satisfying the required algebra.
   span: s:017
 operator_interface:
   requires:
-  - A Lagrangian density whose kinetic term is non-degenerate in all field components (no gauge redundancy
-    in the chosen gauge slice)
-  - A well-defined equal-time commutation algebra between field variables and their conjugate momenta
-  - A continuous global symmetry (rotational) whose Noether current can be decomposed into spin and orbital
-    parts
+  - A Lagrangian density whose kinetic term is non-degenerate in all field components
+    (no gauge redundancy in the chosen gauge slice)
+  - A well-defined equal-time commutation algebra between field variables and their
+    conjugate momenta
+  - A continuous global symmetry (rotational) whose Noether current can be decomposed
+    into spin and orbital parts
   produces:
-  - A set of operators satisfying the full SU(2) angular momentum commutation algebra [S_i, S_j] = i epsilon_ijk
-    S_k
-  - A clean separation of total angular momentum into spin and orbital contributions at the operator level
-  - A decomposition into gauge-invariant observable sector and gauge-dependent hidden sector
+  - A set of operators satisfying the full SU(2) angular momentum commutation algebra
+    [S_i, S_j] = i epsilon_ijk S_k
+  - A clean separation of total angular momentum into spin and orbital contributions
+    at the operator level
+  - A decomposition into gauge-invariant observable sector and gauge-dependent hidden
+    sector
   conflicts_with:
-  - Any requirement that all operators be simultaneously gauge-invariant and satisfy the full algebra
-    (the two are mutually exclusive)
-  - Systems where the gauge-fixing condition is incompatible with the quantization surface (e.g., non-perturbative
-    or topologically non-trivial sectors)
+  - Any requirement that all operators be simultaneously gauge-invariant and satisfy
+    the full algebra (the two are mutually exclusive)
+  - Systems where the gauge-fixing condition is incompatible with the quantization
+    surface (e.g., non-perturbative or topologically non-trivial sectors)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Extend a degenerate variational principle with a gauge-fixing term to obtain non-degenerate
-    conjugate momenta for all field components, then apply Noether''s theorem to extract symmetry generators
-    that satisfy the full Lie algebra—accepting that the complete algebra is realized only in the enlarged
-    (gauge-fixed) space, while the physical sub-sector realizes only a degenerate (abelian) sub-algebra.
+  abstract_form: 'Extend a degenerate variational principle with a gauge-fixing term
+    to obtain non-degenerate conjugate momenta for all field components, then apply
+    Noether''s theorem to extract symmetry generators that satisfy the full Lie algebra—accepting
+    that the complete algebra is realized only in the enlarged (gauge-fixed) space,
+    while the physical sub-sector realizes only a degenerate (abelian) sub-algebra.
 
     '
-  before_state: 'A field theory with a gauge-symmetric Lagrangian whose kinetic structure is degenerate:
-    at least one field component lacks a conjugate momentum, so the canonical phase space is under-determined.
-    Symmetry generators constructed from the physical (transverse) sector alone fail to close under the
-    expected Lie algebra—commutators of distinct generators vanish or are ill-defined.
+  before_state: 'A field theory with a gauge-symmetric Lagrangian whose kinetic structure
+    is degenerate: at least one field component lacks a conjugate momentum, so the
+    canonical phase space is under-determined. Symmetry generators constructed from
+    the physical (transverse) sector alone fail to close under the expected Lie algebra—commutators
+    of distinct generators vanish or are ill-defined.
 
     '
-  obstacle: 'Gauge invariance forces the conjugate momentum of one field component to vanish as a constraint,
-    reducing the physical phase space. Operators built solely on the reduced (gauge-invariant) subspace
-    cannot satisfy the full non-abelian algebra because the constraint eliminates the very degrees of
-    freedom needed to close the commutator.
+  obstacle: 'Gauge invariance forces the conjugate momentum of one field component
+    to vanish as a constraint, reducing the physical phase space. Operators built
+    solely on the reduced (gauge-invariant) subspace cannot satisfy the full non-abelian
+    algebra because the constraint eliminates the very degrees of freedom needed to
+    close the commutator.
 
     '
-  transformation: '(1) Replace the degenerate Lagrangian with a gauge-fixed version that renders the kinetic
-    matrix non-degenerate, yielding conjugate momenta for all components. (2) Impose equal-time commutation
-    relations on the full (unconstrained) set. (3) Apply Noether''s theorem for the continuous symmetry
-    to extract candidate generators. (4) Verify that these generators satisfy the full algebra in the
-    enlarged space. (5) Decompose into a gauge-invariant observable sub-sector (which recovers classical
-    results but has a degenerate algebra) and a gauge-dependent complement (which supplies the missing
-    algebra closure).
+  transformation: '(1) Replace the degenerate Lagrangian with a gauge-fixed version
+    that renders the kinetic matrix non-degenerate, yielding conjugate momenta for
+    all components. (2) Impose equal-time commutation relations on the full (unconstrained)
+    set. (3) Apply Noether''s theorem for the continuous symmetry to extract candidate
+    generators. (4) Verify that these generators satisfy the full algebra in the enlarged
+    space. (5) Decompose into a gauge-invariant observable sub-sector (which recovers
+    classical results but has a degenerate algebra) and a gauge-dependent complement
+    (which supplies the missing algebra closure).
 
     '
-  invariant_exploited: 'The SU(2) Lie algebra structure and the Noether correspondence between continuous
-    rotational symmetry and angular momentum conservation. The key identity is that the full covariant
-    phase space, though larger than the physical one, carries a faithful representation of the algebra;
-    the constraint (gauge condition) then projects onto the physical subspace without destroying the algebraic
-    structure at the full-space level.
+  invariant_exploited: 'The SU(2) Lie algebra structure and the Noether correspondence
+    between continuous rotational symmetry and angular momentum conservation. The
+    key identity is that the full covariant phase space, though larger than the physical
+    one, carries a faithful representation of the algebra; the constraint (gauge condition)
+    then projects onto the physical subspace without destroying the algebraic structure
+    at the full-space level.
 
     '
-  cost_paid: 'Introduction of unphysical (longitudinal and scalar) degrees of freedom that are not gauge-invariant
-    observables. The full operators are not physical observables; only their transverse projections are.
-    Consistency requires either a BRST/Gupti-Salecker mechanism or explicit pairing with a matter sector
-    to cancel unphysical contributions in physical expectation values.
+  cost_paid: 'Introduction of unphysical (longitudinal and scalar) degrees of freedom
+    that are not gauge-invariant observables. The full operators are not physical
+    observables; only their transverse projections are. Consistency requires either
+    a BRST/Gupti-Salecker mechanism or explicit pairing with a matter sector to cancel
+    unphysical contributions in physical expectation values.
 
     '
   preconditions:
-  - The gauge-fixing term must preserve Lorentz covariance (or the chosen covariance) of the theory.
-  - The symmetry whose generators are sought must be an exact global symmetry of the gauge-fixed action
-    (not broken by the gauge-fixing term).
-  - The field content must admit a clean decomposition into physical (transverse) and unphysical (longitudinal/scalar)
-    modes.
+  - The gauge-fixing term must preserve Lorentz covariance (or the chosen covariance)
+    of the theory.
+  - The symmetry whose generators are sought must be an exact global symmetry of the
+    gauge-fixed action (not broken by the gauge-fixing term).
+  - The field content must admit a clean decomposition into physical (transverse)
+    and unphysical (longitudinal/scalar) modes.
   failure_modes:
-  - If the gauge-fixing condition breaks the global symmetry being quantized, the Noether current is no
-    longer conserved and the extracted generators do not satisfy the algebra.
-  - In theories with second-class constraints or anomalous gauge symmetries, the enlarged phase space
-    may be inconsistent (e.g., anomalies prevent simultaneous imposition of gauge condition and symmetry).
-  - When the physical subspace is defined by a condition that does not commute with the symmetry generators,
-    the decomposition into observable and hidden sectors becomes ambiguous or ill-defined.
+  - If the gauge-fixing condition breaks the global symmetry being quantized, the
+    Noether current is no longer conserved and the extracted generators do not satisfy
+    the algebra.
+  - In theories with second-class constraints or anomalous gauge symmetries, the enlarged
+    phase space may be inconsistent (e.g., anomalies prevent simultaneous imposition
+    of gauge condition and symmetry).
+  - When the physical subspace is defined by a condition that does not commute with
+    the symmetry generators, the decomposition into observable and hidden sectors
+    becomes ambiguous or ill-defined.
 sources:
 - id: ARXIV-2004.03771
   title: Quantum field theory for spin operator of the photon
@@ -179,6 +201,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

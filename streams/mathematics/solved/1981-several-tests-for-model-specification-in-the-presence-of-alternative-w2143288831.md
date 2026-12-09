@@ -12,116 +12,136 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2427fe40d3450a4bbd5e7fa6265c08d348ce6aee1693efcc09e4bf8b0df5966a
-one_sentence_insight: Davidson and MacKinnon reduce non-nested hypothesis testing to a single auxiliary
-  regression by embedding the alternative into the null via a mixing parameter α whose t-statistic is
-  the test.
-the_trick: Introduce a convex-combination embedding yᵢ = (1−α)fᵢ + αgᵢ + εᵢ so that α = 0 under H₀ and
-  α = 1 under H₁, collapsing the non-nested comparison into a standard coefficient test. For nonlinear
-  nulls, linearize the embedding around the Jacobian of f to produce the P-test, which avoids a second
-  nonlinear regression while preserving asymptotic N(0,1) validity.
-counterfactual: Without the embedding trick, testing non-nested models requires the full CPD likelihood-ratio
-  machinery, which is computationally heavier and does not naturally extend to testing against multiple
-  alternatives simultaneously. The naive shortcut (C-test) produces an asymptotically biased variance
-  estimate, so its t-statistic under-rejects and is invalid.
+one_sentence_insight: Davidson and MacKinnon reduce non-nested hypothesis testing
+  to a single auxiliary regression by embedding the alternative into the null via
+  a mixing parameter α whose t-statistic is the test.
+the_trick: Introduce a convex-combination embedding yᵢ = (1−α)fᵢ + αgᵢ + εᵢ so that
+  α = 0 under H₀ and α = 1 under H₁, collapsing the non-nested comparison into a standard
+  coefficient test. For nonlinear nulls, linearize the embedding around the Jacobian
+  of f to produce the P-test, which avoids a second nonlinear regression while preserving
+  asymptotic N(0,1) validity.
+counterfactual: Without the embedding trick, testing non-nested models requires the
+  full CPD likelihood-ratio machinery, which is computationally heavier and does not
+  naturally extend to testing against multiple alternatives simultaneously. The naive
+  shortcut (C-test) produces an asymptotically biased variance estimate, so its t-statistic
+  under-rejects and is invalid.
 enabling_conditions:
 - H₀ and H₁ are non-nested (neither model is contained within the other)
 - Both models are estimated by maximum likelihood under their own hypotheses
-- The Jacobian Fᵢ of f with respect to β exists and has full column rank (for P-test linearization)
+- The Jacobian Fᵢ of f with respect to β exists and has full column rank (for P-test
+  linearization)
 - Sample size is large enough for asymptotic N(0,1) approximation of the t-statistic
 - H₀ is true when interpreting the test size (the t-statistic is conditional on H₀)
 problem_structure:
-  objects: Two competing parametric regression models H₀ (y = f(X,β) + ε) and H₁ (y = g(Z,γ) + ε), their
-    ML estimates β̂ and γ̃, fitted values f and g, the Jacobian F of f w.r.t. β, and the projection matrix
-    M₀ = I − F(FᵀF)⁻¹Fᵀ.
-  unknown: The mixing parameter α in the embedding regression, whose significance determines whether H₀
-    or H₁ is preferred.
-  constraints: H₀ and H₁ must be non-nested; β̂ is fixed at its H₀ estimate (not re-estimated jointly);
-    the variance of α̂ must account for estimation error in f via the projection M₀.
-  objective: Construct a test statistic (t-statistic on α) that is asymptotically N(0,1) under H₀ and
-    has power against H₁, without requiring a full likelihood-ratio framework.
-  regime: Large-sample (asymptotic) regime; results are first-order asymptotic with n → ∞, valid for nonlinear
-    least-squares or ML estimation under standard regularity conditions.
-  invariants: Under H₀, α = 0 regardless of the specific alternative H₁; the CPD statistic and the J/P-test
-    statistics are asymptotically perfectly negatively correlated (correlation = −1), confirming they
-    capture the same discriminating signal.
+  objects: Two competing parametric regression models H₀ (y = f(X,β) + ε) and H₁ (y
+    = g(Z,γ) + ε), their ML estimates β̂ and γ̃, fitted values f and g, the Jacobian
+    F of f w.r.t. β, and the projection matrix M₀ = I − F(FᵀF)⁻¹Fᵀ.
+  unknown: The mixing parameter α in the embedding regression, whose significance
+    determines whether H₀ or H₁ is preferred.
+  constraints: H₀ and H₁ must be non-nested; β̂ is fixed at its H₀ estimate (not re-estimated
+    jointly); the variance of α̂ must account for estimation error in f via the projection
+    M₀.
+  objective: Construct a test statistic (t-statistic on α) that is asymptotically
+    N(0,1) under H₀ and has power against H₁, without requiring a full likelihood-ratio
+    framework.
+  regime: Large-sample (asymptotic) regime; results are first-order asymptotic with
+    n → ∞, valid for nonlinear least-squares or ML estimation under standard regularity
+    conditions.
+  invariants: Under H₀, α = 0 regardless of the specific alternative H₁; the CPD statistic
+    and the J/P-test statistics are asymptotically perfectly negatively correlated
+    (correlation = −1), confirming they capture the same discriminating signal.
 failed_attempts:
 - approach: CPD (Pesaran–Deaton) test via full likelihood-ratio framework
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The CPD test required a full auxiliary regression and likelihood-ratio machinery that
-    was computationally demanding, especially for nonlinear models, and could not easily accommodate testing
-    against several alternatives simultaneously.
+  why_it_failed: The CPD test required a full auxiliary regression and likelihood-ratio
+    machinery that was computationally demanding, especially for nonlinear models,
+    and could not easily accommodate testing against several alternatives simultaneously.
   span: s:003
-- approach: 'Naive shortcut regression (equation 4): yᵢ − fᵢ = α(gᵢ − fᵢ) + εᵢ with raw t-statistic'
+- approach: 'Naive shortcut regression (equation 4): yᵢ − fᵢ = α(gᵢ − fᵢ) + εᵢ with
+    raw t-statistic'
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The variance estimate from equation (4) is asymptotically biased because f is estimated
-    rather than known, inflating the residual variance and causing the test's asymptotic size to fall
-    below its nominal size, so it systematically under-rejects.
+  why_it_failed: The variance estimate from equation (4) is asymptotically biased
+    because f is estimated rather than known, inflating the residual variance and
+    causing the test's asymptotic size to fall below its nominal size, so it systematically
+    under-rejects.
   span: s:005
 - approach: Durbin's correction insight applied ad hoc to equation (4)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Durbin showed the t-statistic from equation (4) is not valid without correction, but
-    the correction itself still required the complex CPD framework, leaving the computational bottleneck
-    unresolved for nonlinear models.
+  why_it_failed: Durbin showed the t-statistic from equation (4) is not valid without
+    correction, but the correction itself still required the complex CPD framework,
+    leaving the computational bottleneck unresolved for nonlinear models.
   span: s:011
 operator_interface:
   requires:
-  - Two competing generative models whose fitted-value vectors are non-collinear (neither nests the other)
-  - Consistent parameter estimates under each model (so fitted values converge to population counterparts)
+  - Two competing generative models whose fitted-value vectors are non-collinear (neither
+    nests the other)
+  - Consistent parameter estimates under each model (so fitted values converge to
+    population counterparts)
   - A projection matrix computable from the null model's Jacobian (or design matrix)
   produces:
-  - A scalar mixing coefficient α̂ whose t-statistic is asymptotically N(0,1) under the null, enabling
-    a standard hypothesis test
+  - A scalar mixing coefficient α̂ whose t-statistic is asymptotically N(0,1) under
+    the null, enabling a standard hypothesis test
   - A χ² joint statistic when extended to multiple competing models simultaneously
   conflicts_with:
-  - When one model nests the other, α is not identified in the usual way and the test degenerates
-  - When neither model is true, the asymptotic distribution of α̂ is unspecified without knowledge of
-    the true DGP
+  - When one model nests the other, α is not identified in the usual way and the test
+    degenerates
+  - When neither model is true, the asymptotic distribution of α̂ is unspecified without
+    knowledge of the true DGP
 operator_card:
   operator_class: partialling_out
-  abstract_form: 'Embed a competing model''s fitted values into the null model via a scalar mixing parameter
-    α, project out the null model''s column space using M₀ = I − F(FᵀF)⁻¹Fᵀ, and test α = 0 with a t-statistic
-    whose variance is corrected by the projection residual norm ‖M₀(g − f)‖².
+  abstract_form: 'Embed a competing model''s fitted values into the null model via
+    a scalar mixing parameter α, project out the null model''s column space using
+    M₀ = I − F(FᵀF)⁻¹Fᵀ, and test α = 0 with a t-statistic whose variance is corrected
+    by the projection residual norm ‖M₀(g − f)‖².
 
     '
-  before_state: 'Two fitted-value vectors f (from model H₀) and g (from model H₁) in ℝⁿ, neither derivable
-    from the other, with no direct test statistic available for comparing them.
+  before_state: 'Two fitted-value vectors f (from model H₀) and g (from model H₁)
+    in ℝⁿ, neither derivable from the other, with no direct test statistic available
+    for comparing them.
 
     '
-  obstacle: 'The naive difference regression y − f = α(g − f) + ε yields an asymptotically biased variance
-    estimate because f is estimated rather than known, causing the t-statistic to under-reject (size distortion).
+  obstacle: 'The naive difference regression y − f = α(g − f) + ε yields an asymptotically
+    biased variance estimate because f is estimated rather than known, causing the
+    t-statistic to under-reject (size distortion).
 
     '
-  transformation: 'Construct the embedding regression y = (1−α)f + αg + ε, linearize f via its Jacobian
-    F to obtain a regression linear in parameters, then apply the Frisch–Waugh–Lovell projection M₀ to
-    isolate α̂ = [M₀(g−f)ᵀ(y−f)] / [M₀(g−f)ᵀM₀(g−f)], whose t-statistic uses the corrected variance σ₀²‖M₀(g−f)‖²/n.
+  transformation: 'Construct the embedding regression y = (1−α)f + αg + ε, linearize
+    f via its Jacobian F to obtain a regression linear in parameters, then apply the
+    Frisch–Waugh–Lovell projection M₀ to isolate α̂ = [M₀(g−f)ᵀ(y−f)] / [M₀(g−f)ᵀM₀(g−f)],
+    whose t-statistic uses the corrected variance σ₀²‖M₀(g−f)‖²/n.
 
     '
-  invariant_exploited: 'The projection matrix M₀ annihilates the null model''s column space, so the residual
-    M₀(g−f) is orthogonal to F; this orthogonality ensures the variance of α̂ depends only on the component
-    of (g−f) outside the null space, yielding a valid N(0,1) t-statistic without the bias that plagues
-    the unprojected regression.
+  invariant_exploited: 'The projection matrix M₀ annihilates the null model''s column
+    space, so the residual M₀(g−f) is orthogonal to F; this orthogonality ensures
+    the variance of α̂ depends only on the component of (g−f) outside the null space,
+    yielding a valid N(0,1) t-statistic without the bias that plagues the unprojected
+    regression.
 
     '
-  cost_paid: '1/sin²(θ) variance inflation where θ is the angle between the null model''s column space
-    and the alternative''s fitted-value direction g−f; as g−f becomes nearly collinear with span(F), ‖M₀(g−f)‖
-    → 0 and the test loses power (Frisch–Waugh–Lovell degeneracy).
+  cost_paid: '1/sin²(θ) variance inflation where θ is the angle between the null model''s
+    column space and the alternative''s fitted-value direction g−f; as g−f becomes
+    nearly collinear with span(F), ‖M₀(g−f)‖ → 0 and the test loses power (Frisch–Waugh–Lovell
+    degeneracy).
 
     '
   preconditions:
-  - Models H₀ and H₁ are non-nested (neither fitted-value vector lies in the other's column space)
-  - Parameter estimates under both models are consistent (√n-consistent suffices for asymptotic validity)
-  - The Jacobian F of the null model's fitted function with respect to its parameters has full column
-    rank
+  - Models H₀ and H₁ are non-nested (neither fitted-value vector lies in the other's
+    column space)
+  - Parameter estimates under both models are consistent (√n-consistent suffices for
+    asymptotic validity)
+  - The Jacobian F of the null model's fitted function with respect to its parameters
+    has full column rank
   failure_modes:
   - When H₀ nests H₁ or vice versa, α is unidentified and the test statistic is degenerate
-  - When neither model is true, the asymptotic distribution of α̂ is indeterminate without knowledge of
-    the true DGP
-  - When g − f is nearly collinear with span(F), variance inflation 1/sin²(θ) causes severe power loss
-  - The C-test variant (unprojected regression) retains the biased-variance failure; only the J- and P-tests
-    (with projection) are asymptotically valid
+  - When neither model is true, the asymptotic distribution of α̂ is indeterminate
+    without knowledge of the true DGP
+  - When g − f is nearly collinear with span(F), variance inflation 1/sin²(θ) causes
+    severe power loss
+  - The C-test variant (unprojected regression) retains the biased-variance failure;
+    only the J- and P-tests (with projection) are asymptotically valid
 sources:
 - id: W2143288831
   title: Several Tests for Model Specification in the Presence of Alternative Hypotheses
@@ -167,6 +187,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

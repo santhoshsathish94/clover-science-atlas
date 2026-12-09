@@ -12,144 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: aad4379ff1c92735c1530e998b7c3399ee65b32a923c4b0e460640bb6b7f481b
-one_sentence_insight: Femtosecond laser writing enhances a crystal's local etch rate by over 100,000 times
-  without cracking, enabling arbitrary 3D nanopores inside bulk crystals.
-the_trick: Instead of trying to ablate or machine the crystal directly, the method uses multiphoton absorption
-  from tightly focused femtosecond laser pulses to create point defects that super-enhance chemical reactivity
-  while leaving the lattice crystalline and stress-free. A selective acid etchant then removes only these
-  defect-rich regions, amplifying a sub-diffraction-volume modification into a well-defined nanopore with
+one_sentence_insight: Femtosecond laser writing enhances a crystal's local etch rate
+  by over 100,000 times without cracking, enabling arbitrary 3D nanopores inside bulk
+  crystals.
+the_trick: Instead of trying to ablate or machine the crystal directly, the method
+  uses multiphoton absorption from tightly focused femtosecond laser pulses to create
+  point defects that super-enhance chemical reactivity while leaving the lattice crystalline
+  and stress-free. A selective acid etchant then removes only these defect-rich regions,
+  amplifying a sub-diffraction-volume modification into a well-defined nanopore with
   near-zero lateral undercut into pristine material.
-counterfactual: Without the etch-selectivity approach, any laser energy sufficient to modify the crystal
-  bulk produces amorphous phases and high-pressure stress waves that propagate cracks, making centimeter-scale
-  volume nanostructuring impossible. The crystal fractures before any useful 3D feature can be defined.
+counterfactual: Without the etch-selectivity approach, any laser energy sufficient
+  to modify the crystal bulk produces amorphous phases and high-pressure stress waves
+  that propagate cracks, making centimeter-scale volume nanostructuring impossible.
+  The crystal fractures before any useful 3D feature can be defined.
 enabling_conditions:
-- Crystal must be transparent at the laser wavelength (1030 nm) to allow tight multiphoton focusing at
-  depth
-- Multiphoton absorption must create point defects without amorphization or stress-induced cracking
-- A wet etchant must exist that achieves selectivity >10^5 between modified and pristine regions
-- Circular polarization decouples scanning direction from field polarization to produce near-circular
-  pore cross-sections
-- Vertical access etching channels must be pre-written to supply acid to deep pores during long etching
-  times
+- Crystal must be transparent at the laser wavelength (1030 nm) to allow tight multiphoton
+  focusing at depth
+- Multiphoton absorption must create point defects without amorphization or stress-induced
+  cracking
+- A wet etchant must exist that achieves selectivity >10^5 between modified and pristine
+  regions
+- Circular polarization decouples scanning direction from field polarization to produce
+  near-circular pore cross-sections
+- Vertical access etching channels must be pre-written to supply acid to deep pores
+  during long etching times
 problem_structure:
-  objects: A transparent crystalline dielectric (e.g., YAG or sapphire) treated as a continuous solid
-    lattice; femtosecond laser focal volume as a sub-diffraction energy-deposition voxel; acid etchant
-    as a spatially selective dissolution agent.
-  unknown: The 3D spatial map of etch-rate modification within the crystal volume, parameterized by laser
-    power, scanning strategy, and polarization, that yields void nanopores of controlled diameter, aspect
-    ratio, and length without fracture.
-  constraints: Feature size must reach ~100 nm (sub-wavelength). Processing depth is limited by objective
-    working distance (~0.2 mm effective). Etch selectivity must exceed ~10^5 to keep lateral undercut
-    below pore radius for mm-scale pores. No amorphization or crack propagation is permitted.
-  objective: Maximize etching selectivity between laser-modified and pristine crystal while maintaining
-    pore geometry fidelity (circular cross-section, controlled aspect ratio) and eliminating brittle fracture,
-    enabling arbitrary 3D void lattices.
-  regime: Sub-wavelength, bulk-transparent dielectric regime at room temperature; femtosecond multiphoton
-    absorption regime where nonlinear absorption confines energy deposition to a focal voxel smaller than
-    the diffraction limit.
-  invariants: Crystal remains crystalline (no amorphization) in both modified and pristine regions. Lattice
-    integrity is preserved (no cracks). Pore cross-sectional shape is determined by polarization state,
-    not scanning direction. Etch selectivity ratio S = v_modified / v_pristine remains constant for a
-    given laser-crystal-etchant combination.
+  objects: A transparent crystalline dielectric (e.g., YAG or sapphire) treated as
+    a continuous solid lattice; femtosecond laser focal volume as a sub-diffraction
+    energy-deposition voxel; acid etchant as a spatially selective dissolution agent.
+  unknown: The 3D spatial map of etch-rate modification within the crystal volume,
+    parameterized by laser power, scanning strategy, and polarization, that yields
+    void nanopores of controlled diameter, aspect ratio, and length without fracture.
+  constraints: Feature size must reach ~100 nm (sub-wavelength). Processing depth
+    is limited by objective working distance (~0.2 mm effective). Etch selectivity
+    must exceed ~10^5 to keep lateral undercut below pore radius for mm-scale pores.
+    No amorphization or crack propagation is permitted.
+  objective: Maximize etching selectivity between laser-modified and pristine crystal
+    while maintaining pore geometry fidelity (circular cross-section, controlled aspect
+    ratio) and eliminating brittle fracture, enabling arbitrary 3D void lattices.
+  regime: Sub-wavelength, bulk-transparent dielectric regime at room temperature;
+    femtosecond multiphoton absorption regime where nonlinear absorption confines
+    energy deposition to a focal voxel smaller than the diffraction limit.
+  invariants: Crystal remains crystalline (no amorphization) in both modified and
+    pristine regions. Lattice integrity is preserved (no cracks). Pore cross-sectional
+    shape is determined by polarization state, not scanning direction. Etch selectivity
+    ratio S = v_modified / v_pristine remains constant for a given laser-crystal-etchant
+    combination.
 failed_attempts:
-- approach: UV photolithography extended to 3D via infrared femtosecond two-photon polymerization
+- approach: UV photolithography extended to 3D via infrared femtosecond two-photon
+    polymerization
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Two-photon 3D lithography worked for soft polymers but could not be extended to hard
-    optical crystals because the rigid lattice cannot undergo the photoresist-like polymerization or dissolution
-    mechanism.
+  why_it_failed: Two-photon 3D lithography worked for soft polymers but could not
+    be extended to hard optical crystals because the rigid lattice cannot undergo
+    the photoresist-like polymerization or dissolution mechanism.
   span: s:004
 - approach: Direct 3D machining via laser-induced dielectric breakdown in crystals
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Dielectric breakdown deposits enough energy to create amorphous and void sub-micron structures,
-    but the process generates high-pressure stress waves that cause extended lattice damage and crack
-    propagation, destroying the surrounding crystal.
+  why_it_failed: Dielectric breakdown deposits enough energy to create amorphous and
+    void sub-micron structures, but the process generates high-pressure stress waves
+    that cause extended lattice damage and crack propagation, destroying the surrounding
+    crystal.
   span: s:005
 - approach: Any direct-energy-deposition method for bulk crystal nanostructuring
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Any approach depositing sufficient energy to modify the crystal bulk inevitably accumulates
-    stress beyond the fracture threshold, causing brittle crack propagation that scales with processed
-    volume and prevents large-scale 3D structuring.
+  why_it_failed: Any approach depositing sufficient energy to modify the crystal bulk
+    inevitably accumulates stress beyond the fracture threshold, causing brittle crack
+    propagation that scales with processed volume and prevents large-scale 3D structuring.
   span: s:006
 operator_interface:
   requires:
-  - A rigid substrate whose bulk is transparent at the treatment wavelength to permit deep volumetric
-    focusing
-  - A post-treatment selective removal agent (etchant, solvent, or reactive phase) whose action rate differs
-    by orders of magnitude between the treated and untreated substrate states
-  - Treatment energy calibrated to induce sub-amorphization defect density sufficient to alter chemical
-    reactivity but insufficient to generate fracture-inducing stress waves
+  - A rigid substrate whose bulk is transparent at the treatment wavelength to permit
+    deep volumetric focusing
+  - A post-treatment selective removal agent (etchant, solvent, or reactive phase)
+    whose action rate differs by orders of magnitude between the treated and untreated
+    substrate states
+  - Treatment energy calibrated to induce sub-amorphization defect density sufficient
+    to alter chemical reactivity but insufficient to generate fracture-inducing stress
+    waves
   produces:
-  - A three-dimensional void or modified-phase architecture with sub-wavelength feature sizes embedded
-    within the bulk of the original rigid substrate, with independently controllable cross-section, aspect
-    ratio, spacing, and depth extent
-  - A selectivity ratio exceeding the geometric requirement (pore length / feature radius) such that lateral
-    undercut during removal remains a small fraction of the feature half-width
+  - A three-dimensional void or modified-phase architecture with sub-wavelength feature
+    sizes embedded within the bulk of the original rigid substrate, with independently
+    controllable cross-section, aspect ratio, spacing, and depth extent
+  - A selectivity ratio exceeding the geometric requirement (pore length / feature
+    radius) such that lateral undercut during removal remains a small fraction of
+    the feature half-width
   conflicts_with:
-  - Substrates opaque at the treatment wavelength, preventing volumetric energy deposition below the surface
-  - Substrates where defect-induced chemical reactivity change is below the selectivity threshold needed
-    to prevent undercut destruction during selective removal
-  - Anisotropic substrates where birefringence splits the focal volume, producing unintended multi-void
-    artifacts along the writing axis
+  - Substrates opaque at the treatment wavelength, preventing volumetric energy deposition
+    below the surface
+  - Substrates where defect-induced chemical reactivity change is below the selectivity
+    threshold needed to prevent undercut destruction during selective removal
+  - Anisotropic substrates where birefringence splits the focal volume, producing
+    unintended multi-void artifacts along the writing axis
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reframe a direct mechanical machining problem (which triggers fracture through stress
-    accumulation) into a two-stage indirect process: first deposit sub-amorphization energy to locally
-    alter a scalar material property (chemical reactivity), then exploit a large selectivity ratio in
-    a selective removal step to convert the property contrast into spatial architecture without mechanical
+  abstract_form: 'Reframe a direct mechanical machining problem (which triggers fracture
+    through stress accumulation) into a two-stage indirect process: first deposit
+    sub-amorphization energy to locally alter a scalar material property (chemical
+    reactivity), then exploit a large selectivity ratio in a selective removal step
+    to convert the property contrast into spatial architecture without mechanical
     stress.
 
     '
-  before_state: 'A homogeneous rigid substrate in which any direct energy deposition sufficient to modify
-    the bulk inevitably generates stress waves exceeding the fracture threshold, making volumetric sub-surface
-    patterning impossible.
+  before_state: 'A homogeneous rigid substrate in which any direct energy deposition
+    sufficient to modify the bulk inevitably generates stress waves exceeding the
+    fracture threshold, making volumetric sub-surface patterning impossible.
 
     '
-  obstacle: 'The energy required to locally modify the material''s internal structure also generates mechanical
-    stress that propagates cracks, because the material''s brittleness couples all forms of energy deposition
-    to fracture-inducing strain fields.
+  obstacle: 'The energy required to locally modify the material''s internal structure
+    also generates mechanical stress that propagates cracks, because the material''s
+    brittleness couples all forms of energy deposition to fracture-inducing strain
+    fields.
 
     '
-  transformation: '(1) Apply spatially localized sub-amorphization energy (multiphoton absorption below
-    the damage threshold) to create point defects that enhance a scalar chemical reactivity by >10^5×
-    relative to the pristine state, without phase change or stress accumulation. (2) Apply a selective
-    removal agent that preferentially dissolves the defect-enhanced regions at a rate >10^5× faster than
-    the pristine regions, converting the reactivity contrast into a void architecture whose lateral extent
-    is bounded by the ratio of feature length to selectivity ratio.
+  transformation: '(1) Apply spatially localized sub-amorphization energy (multiphoton
+    absorption below the damage threshold) to create point defects that enhance a
+    scalar chemical reactivity by >10^5× relative to the pristine state, without phase
+    change or stress accumulation. (2) Apply a selective removal agent that preferentially
+    dissolves the defect-enhanced regions at a rate >10^5× faster than the pristine
+    regions, converting the reactivity contrast into a void architecture whose lateral
+    extent is bounded by the ratio of feature length to selectivity ratio.
 
     '
-  invariant_exploited: 'The multiphoton absorption nonlinearity confines energy deposition to a sub-diffraction
-    focal volume, keeping total deposited energy below the amorphization and fracture thresholds while
-    still producing a sufficient defect density to shift chemical reactivity by orders of magnitude—exploiting
-    the gap between the threshold for chemical activation and the threshold for mechanical damage.
+  invariant_exploited: 'The multiphoton absorption nonlinearity confines energy deposition
+    to a sub-diffraction focal volume, keeping total deposited energy below the amorphization
+    and fracture thresholds while still producing a sufficient defect density to shift
+    chemical reactivity by orders of magnitude—exploiting the gap between the threshold
+    for chemical activation and the threshold for mechanical damage.
 
     '
-  cost_paid: 'A two-stage sequential process (write then etch) replaces a single-step direct machining;
-    etching time scales linearly with feature depth divided by the modified etch rate; the working depth
-    is limited by the focal cone geometry and material transparency window; the selectivity ratio, while
-    >10^5, is specific to the material–wavelength–etchant triple and does not generalize universally.
+  cost_paid: 'A two-stage sequential process (write then etch) replaces a single-step
+    direct machining; etching time scales linearly with feature depth divided by the
+    modified etch rate; the working depth is limited by the focal cone geometry and
+    material transparency window; the selectivity ratio, while >10^5, is specific
+    to the material–wavelength–etchant triple and does not generalize universally.
 
     '
   preconditions:
-  - The substrate must be optically transparent at the treatment wavelength to allow tight volumetric
-    focusing below the surface
-  - The defect-induced chemical reactivity enhancement must exceed the selectivity threshold (feature_length
-    / feature_radius) to prevent undercut destruction during selective removal
-  - The treatment energy must remain below the amorphization and fracture thresholds to avoid stress-wave
-    generation
-  - The substrate must be isotropic (or the focal geometry must compensate for anisotropy) to avoid unintended
-    focal splitting
+  - The substrate must be optically transparent at the treatment wavelength to allow
+    tight volumetric focusing below the surface
+  - The defect-induced chemical reactivity enhancement must exceed the selectivity
+    threshold (feature_length / feature_radius) to prevent undercut destruction during
+    selective removal
+  - The treatment energy must remain below the amorphization and fracture thresholds
+    to avoid stress-wave generation
+  - The substrate must be isotropic (or the focal geometry must compensate for anisotropy)
+    to avoid unintended focal splitting
   failure_modes:
-  - If the substrate is opaque at the treatment wavelength, volumetric energy deposition is impossible
-    and only surface modification occurs
-  - If the selectivity ratio falls below the geometric threshold, lateral undercut during selective removal
-    destroys the intended feature geometry
-  - If treatment energy exceeds the amorphization threshold, phase change and stress waves cause crack
-    propagation, defeating the purpose
-  - In birefringent substrates, focal splitting produces multiple unintended voids along the propagation
-    axis, corrupting the designed architecture
+  - If the substrate is opaque at the treatment wavelength, volumetric energy deposition
+    is impossible and only surface modification occurs
+  - If the selectivity ratio falls below the geometric threshold, lateral undercut
+    during selective removal destroys the intended feature geometry
+  - If treatment energy exceeds the amorphization threshold, phase change and stress
+    waves cause crack propagation, defeating the purpose
+  - In birefringent substrates, focal splitting produces multiple unintended voids
+    along the propagation axis, corrupting the designed architecture
 sources:
 - id: ARXIV-1904.08264
   title: Three-dimensional femtosecond laser nanolithography of crystals
@@ -195,6 +214,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

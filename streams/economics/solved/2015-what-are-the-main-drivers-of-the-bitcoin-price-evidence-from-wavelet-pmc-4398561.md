@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4398561
 kind: solved_problem
-title: What Are the Main Drivers of the Bitcoin Price? Evidence from Wavelet Coherence Analysis
+title: What Are the Main Drivers of the Bitcoin Price? Evidence from Wavelet Coherence
+  Analysis
 year: 2015
 streams:
 - economics
@@ -12,151 +13,182 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e1d5f2eeade7d0dea5f6dc209575424abcfd9d9ce3bae6a2be22abe6c86e5569
-one_sentence_insight: Bitcoin's price drivers shift over time and frequency, with speculative search interest
-  and Chinese market contagion dominating fundamental variables like transaction usage.
-the_trick: Apply continuous wavelet coherence — a squared correlation localized simultaneously in time
-  and frequency — to Bitcoin price and candidate drivers, using phase arrows to detect lead-lag directionality
-  and partial wavelet coherence to isolate spurious cross-correlations from genuine ones. Transform all
-  series to uniform quantiles first so that multimodal distributions satisfy the near-Gaussian requirement
-  for reliable Monte Carlo significance testing against red-noise nulls.
-counterfactual: Without wavelet coherence, one would compute a single global Pearson correlation over
-  the entire sample, missing that search queries led price in early 2012 but were led by price by late
-  2013, and that the Chinese market decoupled from USD markets only during specific episodes.
+one_sentence_insight: Bitcoin's price drivers shift over time and frequency, with
+  speculative search interest and Chinese market contagion dominating fundamental
+  variables like transaction usage.
+the_trick: Apply continuous wavelet coherence — a squared correlation localized simultaneously
+  in time and frequency — to Bitcoin price and candidate drivers, using phase arrows
+  to detect lead-lag directionality and partial wavelet coherence to isolate spurious
+  cross-correlations from genuine ones. Transform all series to uniform quantiles
+  first so that multimodal distributions satisfy the near-Gaussian requirement for
+  reliable Monte Carlo significance testing against red-noise nulls.
+counterfactual: Without wavelet coherence, one would compute a single global Pearson
+  correlation over the entire sample, missing that search queries led price in early
+  2012 but were led by price by late 2013, and that the Chinese market decoupled from
+  USD markets only during specific episodes.
 enabling_conditions:
-- All series transformed to uniform distributions via quantile mapping to satisfy near-Gaussian assumption
-  for significance testing
-- Morlet wavelet chosen to balance time and frequency localization for the sample period
+- All series transformed to uniform distributions via quantile mapping to satisfy
+  near-Gaussian assumption for significance testing
+- Morlet wavelet chosen to balance time and frequency localization for the sample
+  period
 - Red-noise (AR(1)) null hypothesis with Monte Carlo simulation for significance contours
-- Partial wavelet coherence framework available to control for confounding variables one at a time
-- Sufficient daily data density (2011–2014) to resolve scales from ~2 days to ~128 days
+- Partial wavelet coherence framework available to control for confounding variables
+  one at a time
+- Sufficient daily data density (2011–2014) to resolve scales from ~2 days to ~128
+  days
 problem_structure:
-  objects: Time series of Bitcoin price index and candidate driver series (fundamental, speculative, safe-haven,
-    cross-market), each transformed to uniform quantiles, analyzed via continuous wavelet transforms using
-    the Morlet wavelet.
-  unknown: The time-frequency-resolved coherence map R²(u,s) between Bitcoin price and each candidate
-    driver, plus lead-lag phase relationships and partial coherence controlling for confounders.
-  constraints: Cone of influence restricts reliable estimates at boundaries and highest frequencies; multimodal
-    price distribution violates Gaussian assumption unless quantile-transformed; partial coherence controls
-    only one variable at a time; correlation does not imply causation.
-  objective: Identify which drivers co-move with Bitcoin price at which time-frequency scales, determine
-    lead-lag directionality via phase arrows, and isolate genuine from spurious relationships via partial
-    coherence.
-  regime: Finite daily sample (September 2011 – February 2014, ~900 observations), multi-scale resolution
-    from ~2-day to ~128-day periods, non-stationary and regime-shifting financial time series.
-  invariants: Squared coherence bounded in [0,1]; phase arrows encode relative direction (in-phase, anti-phase,
-    lead, lag); partial coherence collapses to zero under perfect mediation by the control variable.
+  objects: Time series of Bitcoin price index and candidate driver series (fundamental,
+    speculative, safe-haven, cross-market), each transformed to uniform quantiles,
+    analyzed via continuous wavelet transforms using the Morlet wavelet.
+  unknown: The time-frequency-resolved coherence map R²(u,s) between Bitcoin price
+    and each candidate driver, plus lead-lag phase relationships and partial coherence
+    controlling for confounders.
+  constraints: Cone of influence restricts reliable estimates at boundaries and highest
+    frequencies; multimodal price distribution violates Gaussian assumption unless
+    quantile-transformed; partial coherence controls only one variable at a time;
+    correlation does not imply causation.
+  objective: Identify which drivers co-move with Bitcoin price at which time-frequency
+    scales, determine lead-lag directionality via phase arrows, and isolate genuine
+    from spurious relationships via partial coherence.
+  regime: Finite daily sample (September 2011 – February 2014, ~900 observations),
+    multi-scale resolution from ~2-day to ~128-day periods, non-stationary and regime-shifting
+    financial time series.
+  invariants: Squared coherence bounded in [0,1]; phase arrows encode relative direction
+    (in-phase, anti-phase, lead, lag); partial coherence collapses to zero under perfect
+    mediation by the control variable.
 failed_attempts:
 - approach: Network topology and digital behavioral trace analysis of Bitcoin bubbles
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior work modeled Bitcoin's network structure or used digital traces to study bubbles,
-    but none provided a time-frequency-resolved analysis of which external drivers co-move with price
-    and how those relationships evolve.
+  why_it_failed: Prior work modeled Bitcoin's network structure or used digital traces
+    to study bubbles, but none provided a time-frequency-resolved analysis of which
+    external drivers co-move with price and how those relationships evolve.
   span: s:006
 - approach: Standard Pearson or Spearman correlation over the full sample period
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: A single static correlation number conflates fundamentally different regimes because
-    relationships flip direction over time — for instance, search queries led price in the first third
-    of the sample but were led by price in the last third.
+  why_it_failed: A single static correlation number conflates fundamentally different
+    regimes because relationships flip direction over time — for instance, search
+    queries led price in the first third of the sample but were led by price in the
+    last third.
   span: s:037
 - approach: Cross wavelet power (unnormalized covariance measure)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Simple covariance measures like cross wavelet power are unbounded and thus hard to interpret
-    as correlation strength, making it impossible to distinguish strong from weak co-movement on a common
-    scale.
+  why_it_failed: Simple covariance measures like cross wavelet power are unbounded
+    and thus hard to interpret as correlation strength, making it impossible to distinguish
+    strong from weak co-movement on a common scale.
   span: s:010
 - approach: Raw wavelet coherence without distributional transformation
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Bitcoin's multimodal price distribution violates the Gaussian assumption required for
-    reliable wavelet-based significance testing, meaning raw series would produce misleading coherence
-    estimates unless transformed to uniform quantiles first.
+  why_it_failed: Bitcoin's multimodal price distribution violates the Gaussian assumption
+    required for reliable wavelet-based significance testing, meaning raw series would
+    produce misleading coherence estimates unless transformed to uniform quantiles
+    first.
   span: s:021
 - approach: Naive pairwise coherence without controlling for confounders
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without partial coherence, one cannot determine whether the CNY market's apparent influence
-    on USD prices is genuine or merely reflects a shared third factor — the CNY volume effect vanished
-    once USD volume was controlled.
+  why_it_failed: Without partial coherence, one cannot determine whether the CNY market's
+    apparent influence on USD prices is genuine or merely reflects a shared third
+    factor — the CNY volume effect vanished once USD volume was controlled.
   span: s:042
 operator_interface:
   requires:
-  - Two or more real-valued time series sampled at uniform intervals over a common window
-  - All series transformed to near-Gaussian (e.g., uniform-quantile) distributions for valid significance
-    testing
-  - Sufficient sample length to resolve the lowest frequency of interest outside the cone of influence
+  - Two or more real-valued time series sampled at uniform intervals over a common
+    window
+  - All series transformed to near-Gaussian (e.g., uniform-quantile) distributions
+    for valid significance testing
+  - Sufficient sample length to resolve the lowest frequency of interest outside the
+    cone of influence
   - '{''For partial coherence'': ''a candidate confounding series available for residualization''}'
   produces:
-  - A bounded [0,1] squared coherence map R²(u,s) localized simultaneously in time and frequency
+  - A bounded [0,1] squared coherence map R²(u,s) localized simultaneously in time
+    and frequency
   - Phase arrows φ(u,s) encoding lead-lag directionality at each time-scale point
-  - Partial coherence R²_{y,x₁|x₂}(u,s) isolating unique pairwise association after controlling for a
-    third series
+  - Partial coherence R²_{y,x₁|x₂}(u,s) isolating unique pairwise association after
+    controlling for a third series
   - Monte Carlo significance contours against a red-noise null at each (u,s) point
   conflicts_with:
-  - Series with structural breaks in the dependent variable (e.g., index composition changes)
-  - Relationships whose dominant dynamics fall inside the cone of influence at sample boundaries
-  - Multivariate confounding involving more than one additional control variable (partial coherence handles
-    only one)
+  - Series with structural breaks in the dependent variable (e.g., index composition
+    changes)
+  - Relationships whose dominant dynamics fall inside the cone of influence at sample
+    boundaries
+  - Multivariate confounding involving more than one additional control variable (partial
+    coherence handles only one)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a bivariate association into a time-frequency coherence map via normalized
-    cross-wavelet transform, then optionally residualize against a confounding series to isolate unique
-    pairwise coupling at each scale.
+  abstract_form: 'Decompose a bivariate association into a time-frequency coherence
+    map via normalized cross-wavelet transform, then optionally residualize against
+    a confounding series to isolate unique pairwise coupling at each scale.
 
     '
-  before_state: 'Two (or more) real-valued time series whose pairwise relationship may vary in strength,
-    sign, and directionality across different time windows and frequency bands, with a single global correlation
-    measure that conflates all regimes into one number.
+  before_state: 'Two (or more) real-valued time series whose pairwise relationship
+    may vary in strength, sign, and directionality across different time windows and
+    frequency bands, with a single global correlation measure that conflates all regimes
+    into one number.
 
     '
-  obstacle: 'A single global correlation statistic cannot detect regime-dependent sign flips, lead-lag
-    reversals, or scale-specific coupling; raw cross-covariance is unbounded and uninterpretable; non-Gaussian
-    marginal distributions invalidate standard significance thresholds; and apparent pairwise coupling
-    may be spurious due to a shared third factor.
+  obstacle: 'A single global correlation statistic cannot detect regime-dependent
+    sign flips, lead-lag reversals, or scale-specific coupling; raw cross-covariance
+    is unbounded and uninterpretable; non-Gaussian marginal distributions invalidate
+    standard significance thresholds; and apparent pairwise coupling may be spurious
+    due to a shared third factor.
 
     '
-  transformation: '(1) Map each series to uniform quantiles to enforce near-Gaussian marginals. (2) Compute
-    the continuous wavelet transform of each series with a complex-valued mother wavelet (e.g., Morlet),
-    projecting onto scaled and shifted basis functions. (3) Form the cross-wavelet transform as the element-wise
-    product of one series'' transform and the conjugate of the other''s. (4) Normalize by smoothed individual
-    wavelet power spectra to obtain squared coherence R²(u,s) ∈ [0,1]. (5) Extract phase arrows from the
-    argument of the smoothed cross-wavelet to determine lead-lag. (6) Test each (u,s) point against an
-    AR(1) red-noise null via Monte Carlo simulation. (7) Optionally apply partial coherence formula R²_{y,x₁|x₂}
-    = |R_{yx₁} − R_{yx₂}R_{y₂x₁}|² / [(1−R²_{yx₂})(1−R²_{x₂x₁})] to residualize out a confounding series.
+  transformation: '(1) Map each series to uniform quantiles to enforce near-Gaussian
+    marginals. (2) Compute the continuous wavelet transform of each series with a
+    complex-valued mother wavelet (e.g., Morlet), projecting onto scaled and shifted
+    basis functions. (3) Form the cross-wavelet transform as the element-wise product
+    of one series'' transform and the conjugate of the other''s. (4) Normalize by
+    smoothed individual wavelet power spectra to obtain squared coherence R²(u,s)
+    ∈ [0,1]. (5) Extract phase arrows from the argument of the smoothed cross-wavelet
+    to determine lead-lag. (6) Test each (u,s) point against an AR(1) red-noise null
+    via Monte Carlo simulation. (7) Optionally apply partial coherence formula R²_{y,x₁|x₂}
+    = |R_{yx₁} − R_{yx₂}R_{y₂x₁}|² / [(1−R²_{yx₂})(1−R²_{x₂x₁})] to residualize out
+    a confounding series.
 
     '
-  invariant_exploited: 'The normalization step exploits the algebraic identity that dividing the cross-wavelet
-    power by the geometric mean of individual wavelet powers yields a quantity bounded in [0,1], analogous
-    to the Cauchy-Schwarz bound on correlation; the partial coherence formula exploits the partial-correlation
-    identity that conditioning on a perfectly mediating variable drives the residual coherence to zero.
+  invariant_exploited: 'The normalization step exploits the algebraic identity that
+    dividing the cross-wavelet power by the geometric mean of individual wavelet powers
+    yields a quantity bounded in [0,1], analogous to the Cauchy-Schwarz bound on correlation;
+    the partial coherence formula exploits the partial-correlation identity that conditioning
+    on a perfectly mediating variable drives the residual coherence to zero.
 
     '
-  cost_paid: 'Cone-of-influence edge effects render the lowest frequencies and boundary regions unreliable;
-    the Morlet wavelet trades time resolution against frequency resolution (fixed Heisenberg uncertainty);
-    Monte Carlo significance testing adds computational overhead proportional to the number of (u,s) grid
-    points; partial coherence controls for only one additional variable at a time, leaving higher-order
-    confounding unaddressed; quantile mapping destroys amplitude information and may distort genuinely
-    non-stationary scale relationships.
+  cost_paid: 'Cone-of-influence edge effects render the lowest frequencies and boundary
+    regions unreliable; the Morlet wavelet trades time resolution against frequency
+    resolution (fixed Heisenberg uncertainty); Monte Carlo significance testing adds
+    computational overhead proportional to the number of (u,s) grid points; partial
+    coherence controls for only one additional variable at a time, leaving higher-order
+    confounding unaddressed; quantile mapping destroys amplitude information and may
+    distort genuinely non-stationary scale relationships.
 
     '
   preconditions:
   - All input series are real-valued, uniformly sampled, and share a common time window
-  - Each series is transformed to a near-Gaussian marginal distribution (e.g., via rank-based quantile
-    mapping) before wavelet analysis
-  - The sample length is sufficient to resolve the frequency band of interest outside the cone of influence
-  - For partial coherence: a single candidate confounding series is identified and available
+  - Each series is transformed to a near-Gaussian marginal distribution (e.g., via
+    rank-based quantile mapping) before wavelet analysis
+  - The sample length is sufficient to resolve the frequency band of interest outside
+    the cone of influence
+  - For partial coherence: a single candidate confounding series is identified and
+      available
   failure_modes:
-  - Structural breaks in the dependent variable (e.g., index reconstitution) produce spurious coherence
-    at all scales
-  - Dominant dynamics occurring at the sample boundaries are masked by the cone of influence
-  - Phase arrows suggest lead-lag but do not establish causal direction; reverse causation is indistinguishable
-  - Multivariate confounding beyond one control variable remains undetected by the partial coherence formula
-  - Quantile mapping may erase genuine amplitude-scale interactions that are economically meaningful
+  - Structural breaks in the dependent variable (e.g., index reconstitution) produce
+    spurious coherence at all scales
+  - Dominant dynamics occurring at the sample boundaries are masked by the cone of
+    influence
+  - Phase arrows suggest lead-lag but do not establish causal direction; reverse causation
+    is indistinguishable
+  - Multivariate confounding beyond one control variable remains undetected by the
+    partial coherence formula
+  - Quantile mapping may erase genuine amplitude-scale interactions that are economically
+    meaningful
 sources:
 - id: PMC-4398561
-  title: What Are the Main Drivers of the Bitcoin Price? Evidence from Wavelet Coherence Analysis
+  title: What Are the Main Drivers of the Bitcoin Price? Evidence from Wavelet Coherence
+    Analysis
   url: https://doi.org/10.1371/journal.pone.0123923
 solves:
 - P-what-are-the-main-drivers-of-the-bitcoin-price-evidence-
@@ -203,6 +235,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,118 +12,136 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: fc31d6d3b6fe5a75c629c6cd679a34a0743af1c01b0569d6fecb0b292572f8ae
-one_sentence_insight: Monotonicity of controlled dynamical systems can be characterized by an infinitesimal
-  tangent-cone test on a doubled state space, enabling systematic analysis of feedback interconnections
-  built from monotone components.
-the_trick: Lift a single controlled system into a "doubled" system on X × X driven by two independent
-  inputs, then prove that monotonicity is equivalent to forward invariance of the cone-difference set
-  Γ under this doubled dynamics. This invariance reduces to an infinitesimal tangent-cone condition on
-  f, which for cooperative systems collapses to simple sign checks on partial derivatives.
-counterfactual: Without the doubling-and-invariance machinery, there is no clean infinitesimal test for
-  monotonicity of controlled systems, and no way to compose monotone subsystems in cascades or closed
-  feedback loops while preserving order-preservation guarantees.
+one_sentence_insight: Monotonicity of controlled dynamical systems can be characterized
+  by an infinitesimal tangent-cone test on a doubled state space, enabling systematic
+  analysis of feedback interconnections built from monotone components.
+the_trick: Lift a single controlled system into a "doubled" system on X × X driven
+  by two independent inputs, then prove that monotonicity is equivalent to forward
+  invariance of the cone-difference set Γ under this doubled dynamics. This invariance
+  reduces to an infinitesimal tangent-cone condition on f, which for cooperative systems
+  collapses to simple sign checks on partial derivatives.
+counterfactual: Without the doubling-and-invariance machinery, there is no clean infinitesimal
+  test for monotonicity of controlled systems, and no way to compose monotone subsystems
+  in cascades or closed feedback loops while preserving order-preservation guarantees.
 enabling_conditions:
-- State space X is an ordered subset of R^n with a closed convex cone K inducing the partial order
-- Input space U carries its own cone K_u and inputs are Lebesgue measurable, essentially bounded functions
-  ordered pointwise
-- The vector field f is continuous in (x, u) and locally Lipschitz in x locally uniformly on u
-- For cascade composition, each subsystem must be monotone with respect to its own cone and the cone induced
-  by the upstream output
-- For the small-gain theorem, both state spaces must have bounded order and globally asymptotically stable
-  equilibria under constant inputs must exist
+- State space X is an ordered subset of R^n with a closed convex cone K inducing the
+  partial order
+- Input space U carries its own cone K_u and inputs are Lebesgue measurable, essentially
+  bounded functions ordered pointwise
+- The vector field f is continuous in (x, u) and locally Lipschitz in x locally uniformly
+  on u
+- For cascade composition, each subsystem must be monotone with respect to its own
+  cone and the cone induced by the upstream output
+- For the small-gain theorem, both state spaces must have bounded order and globally
+  asymptotically stable equilibria under constant inputs must exist
 problem_structure:
-  objects: 'Controlled dynamical systems (state space X ⊂ R^n with partial order cone K, input space U
-    with cone K_u, vector field f), their trajectories φ(t, x, u), the doubled system on X × X, and the
-    cone-difference set Γ = {(ξ₁, ξ₂) : ξ₁ ⪰ ξ₂}.'
-  unknown: Whether a given controlled system is monotone (order-preserving), and whether interconnections
-    (cascades, feedback loops) of monotone subsystems inherit monotonicity and stability.
-  constraints: f must be locally Lipschitz in x locally uniformly on u; the tangent-cone invariance theorem
-    requires F to be locally Lipschitz, compact-valued, and locally bounded; cascade composition requires
-    each subsystem monotone w.r.t. its own cone; small-gain requires bounded order and globally asymptotically
-    stable equilibria.
-  objective: Establish an infinitesimal characterization of monotonicity for controlled systems and prove
-    composition theorems (cascade and feedback) that guarantee order-preservation and convergence in interconnections
-    of monotone subsystems.
-  regime: Finite-dimensional continuous-time dynamical systems with external inputs, operating in the
-    regime of well-posed solutions (Lipschitz regularity) and bounded order on the state space.
-  invariants: Forward invariance of the cone-difference set Γ under the doubled dynamics; the partial
-    order relation ⪰ induced by K is preserved along trajectories when inputs are ordered; static I/O
-    characteristics are continuous monotone maps.
+  objects: 'Controlled dynamical systems (state space X ⊂ R^n with partial order cone
+    K, input space U with cone K_u, vector field f), their trajectories φ(t, x, u),
+    the doubled system on X × X, and the cone-difference set Γ = {(ξ₁, ξ₂) : ξ₁ ⪰
+    ξ₂}.'
+  unknown: Whether a given controlled system is monotone (order-preserving), and whether
+    interconnections (cascades, feedback loops) of monotone subsystems inherit monotonicity
+    and stability.
+  constraints: f must be locally Lipschitz in x locally uniformly on u; the tangent-cone
+    invariance theorem requires F to be locally Lipschitz, compact-valued, and locally
+    bounded; cascade composition requires each subsystem monotone w.r.t. its own cone;
+    small-gain requires bounded order and globally asymptotically stable equilibria.
+  objective: Establish an infinitesimal characterization of monotonicity for controlled
+    systems and prove composition theorems (cascade and feedback) that guarantee order-preservation
+    and convergence in interconnections of monotone subsystems.
+  regime: Finite-dimensional continuous-time dynamical systems with external inputs,
+    operating in the regime of well-posed solutions (Lipschitz regularity) and bounded
+    order on the state space.
+  invariants: Forward invariance of the cone-difference set Γ under the doubled dynamics;
+    the partial order relation ⪰ induced by K is preserved along trajectories when
+    inputs are ordered; static I/O characteristics are continuous monotone maps.
 failed_attempts:
-- approach: Classical autonomous monotone systems theory (Hirsch, Smale) applied directly to systems with
-    inputs
+- approach: Classical autonomous monotone systems theory (Hirsch, Smale) applied directly
+    to systems with inputs
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The classical theory of monotone systems provides powerful convergence results for autonomous
-    systems but has no native concept of inputs or outputs, making it impossible to ask whether larger
-    inputs produce ordered outputs or to build cascades and feedback loops from monotone subsystems.
+  why_it_failed: The classical theory of monotone systems provides powerful convergence
+    results for autonomous systems but has no native concept of inputs or outputs,
+    making it impossible to ask whether larger inputs produce ordered outputs or to
+    build cascades and feedback loops from monotone subsystems.
   span: s:002
 - approach: Individual subsystem monotonicity verification without composition theorems
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Even if monotonicity could be verified for each subsystem individually, there was no
-    theorem guaranteeing that a cascade or feedback interconnection of monotone systems would itself be
-    monotone or stable, leaving the key engineering question unanswered.
+  why_it_failed: Even if monotonicity could be verified for each subsystem individually,
+    there was no theorem guaranteeing that a cascade or feedback interconnection of
+    monotone systems would itself be monotone or stable, leaving the key engineering
+    question unanswered.
   span: s:011
 operator_interface:
   requires:
-  - State space X is a subset of R^n equipped with a closed convex partial-order cone K
+  - State space X is a subset of R^n equipped with a closed convex partial-order cone
+    K
   - Input space U carries its own ordering cone K_u
-  - Dynamics f is continuous in (x, u) and locally Lipschitz in x locally uniformly on u
-  - For cascade composition, each subsystem must be monotone w.r.t. its own cone and the cone induced
-    by the upstream output
-  - For small-gain feedback, globally asymptotically stable equilibria under constant inputs must exist
-    on both state spaces
+  - Dynamics f is continuous in (x, u) and locally Lipschitz in x locally uniformly
+    on u
+  - For cascade composition, each subsystem must be monotone w.r.t. its own cone and
+    the cone induced by the upstream output
+  - For small-gain feedback, globally asymptotically stable equilibria under constant
+    inputs must exist on both state spaces
   produces:
-  - An infinitesimal tangent-cone criterion (Theorem 1) certifying order-preservation of trajectories
-    under ordered inputs
-  - '{''A cascade composition guarantee'': ''product of monotone subsystems is monotone w.r.t. product
-    cone''}'
-  - Static I/S and I/O characteristics enabling a small-gain theorem for SISO feedback interconnections
-  - '{''Convergence guarantee'': ''bounded-order trajectories converge to equilibria (no stable periodic
-    orbits)''}'
+  - An infinitesimal tangent-cone criterion (Theorem 1) certifying order-preservation
+    of trajectories under ordered inputs
+  - '{''A cascade composition guarantee'': ''product of monotone subsystems is monotone
+    w.r.t. product cone''}'
+  - Static I/S and I/O characteristics enabling a small-gain theorem for SISO feedback
+    interconnections
+  - '{''Convergence guarantee'': ''bounded-order trajectories converge to equilibria
+    (no stable periodic orbits)''}'
   conflicts_with:
-  - Systems with stable periodic or chaotic dynamics under constant input (monotone systems cannot sustain
-    them)
-  - Feedback interconnections of monotone systems without a verified small-gain condition (feedback of
-    monotone systems need not be monotone)
-  - Discontinuous or set-valued dynamics where the tangent-cone invariance theorem (locally Lipschitz,
-    compact-valued) fails
+  - Systems with stable periodic or chaotic dynamics under constant input (monotone
+    systems cannot sustain them)
+  - Feedback interconnections of monotone systems without a verified small-gain condition
+    (feedback of monotone systems need not be monotone)
+  - Discontinuous or set-valued dynamics where the tangent-cone invariance theorem
+    (locally Lipschitz, compact-valued) fails
 operator_card:
   operator_class: dimensional_lifting
-  abstract_form: 'Lift a single ordered-input dynamical system into a doubled system on X × X driven by
-    two independent inputs, then prove that order-preservation of the original system is equivalent to
-    forward invariance of the cone-difference set under the doubled dynamics, reducing to an infinitesimal
-    tangent-cone condition on the vector field.
+  abstract_form: 'Lift a single ordered-input dynamical system into a doubled system
+    on X × X driven by two independent inputs, then prove that order-preservation
+    of the original system is equivalent to forward invariance of the cone-difference
+    set under the doubled dynamics, reducing to an infinitesimal tangent-cone condition
+    on the vector field.
 
     '
-  before_state: 'A controlled dynamical system ẋ = f(x, u) on an ordered state space with external inputs,
-    where no native notion of input-ordering or interconnection stability exists.
+  before_state: 'A controlled dynamical system ẋ = f(x, u) on an ordered state space
+    with external inputs, where no native notion of input-ordering or interconnection
+    stability exists.
 
     '
-  obstacle: 'Classical monotonicity theory applies only to autonomous (uncontrolled) systems; there is
-    no infinitesimal test for whether ordered inputs produce ordered trajectories, and no theorem guaranteeing
-    that cascades or feedback loops of ordered subsystems preserve order-preservation.
+  obstacle: 'Classical monotonicity theory applies only to autonomous (uncontrolled)
+    systems; there is no infinitesimal test for whether ordered inputs produce ordered
+    trajectories, and no theorem guaranteeing that cascades or feedback loops of ordered
+    subsystems preserve order-preservation.
 
     '
-  transformation: 'Construct the doubled system on X × X with dynamics (ẋ₁, ẋ₂) = (f(x₁, u₁), f(x₂, u₂))
-    driven by independent inputs (u₁, u₂). Prove that monotonicity of the original system is equivalent
-    to forward invariance of the cone-difference set Γ = {(ξ₁, ξ₂) : ξ₁ ⪰ ξ₂} under this doubled flow.
-    Apply a tangent-cone invariance theorem to reduce the invariance condition to an infinitesimal sign/tangency
-    test on f. Then prove cascade composition (product of monotone subsystems is monotone w.r.t. product
-    cone) and derive static gain characteristics yielding a small-gain theorem for feedback.
+  transformation: 'Construct the doubled system on X × X with dynamics (ẋ₁, ẋ₂) =
+    (f(x₁, u₁), f(x₂, u₂)) driven by independent inputs (u₁, u₂). Prove that monotonicity
+    of the original system is equivalent to forward invariance of the cone-difference
+    set Γ = {(ξ₁, ξ₂) : ξ₁ ⪰ ξ₂} under this doubled flow. Apply a tangent-cone invariance
+    theorem to reduce the invariance condition to an infinitesimal sign/tangency test
+    on f. Then prove cascade composition (product of monotone subsystems is monotone
+    w.r.t. product cone) and derive static gain characteristics yielding a small-gain
+    theorem for feedback.
 
     '
-  invariant_exploited: 'Forward invariance of a closed convex cone-difference set Γ under the lifted dynamics
-    is equivalent to the original system''s order-preservation property. The tangent cone T_ξ Γ provides
-    an infinitesimal certificate, converting a global trajectory-ordering condition into a pointwise algebraic
-    condition on f and its partial derivatives.
+  invariant_exploited: 'Forward invariance of a closed convex cone-difference set
+    Γ under the lifted dynamics is equivalent to the original system''s order-preservation
+    property. The tangent cone T_ξ Γ provides an infinitesimal certificate, converting
+    a global trajectory-ordering condition into a pointwise algebraic condition on
+    f and its partial derivatives.
 
     '
-  cost_paid: 'The state dimension doubles (from n to 2n) in the verification construction; the infinitesimal
-    test requires differentiability (or at least local Lipschitz continuity) of f in x; the small-gain
-    theorem requires globally asymptotically stable equilibria under constant inputs, which is a strong
-    convergence assumption not available for all monotone systems.
+  cost_paid: 'The state dimension doubles (from n to 2n) in the verification construction;
+    the infinitesimal test requires differentiability (or at least local Lipschitz
+    continuity) of f in x; the small-gain theorem requires globally asymptotically
+    stable equilibria under constant inputs, which is a strong convergence assumption
+    not available for all monotone systems.
 
     '
   preconditions:
@@ -131,17 +149,18 @@ operator_card:
   - Input space U with its own ordering cone K_u
   - f continuous in (x, u) and locally Lipschitz in x locally uniformly on u
   - For cascade composition, each subsystem monotone w.r.t. its respective cone
-  - For small-gain feedback, bounded order on both state spaces and existence of static I/O characteristics
-    with globally asymptotically stable equilibria
+  - For small-gain feedback, bounded order on both state spaces and existence of static
+    I/O characteristics with globally asymptotically stable equilibria
   failure_modes:
-  - If f is discontinuous or set-valued, the tangent-cone invariance theorem (requiring locally Lipschitz,
-    compact-valued maps) does not apply
-  - Feedback interconnections of monotone systems are not automatically monotone; without the small-gain
-    condition, order-preservation and stability can fail
-  - Systems exhibiting stable periodic or chaotic orbits under constant input fall outside the monotone
-    framework entirely
-  - Time-varying linearizations A(t) require careful handling; the cooperative-system sign test on Jacobians
-    holds for time-invariant linearizations but may not extend to time-varying cases
+  - If f is discontinuous or set-valued, the tangent-cone invariance theorem (requiring
+    locally Lipschitz, compact-valued maps) does not apply
+  - Feedback interconnections of monotone systems are not automatically monotone;
+    without the small-gain condition, order-preservation and stability can fail
+  - Systems exhibiting stable periodic or chaotic orbits under constant input fall
+    outside the monotone framework entirely
+  - Time-varying linearizations A(t) require careful handling; the cooperative-system
+    sign test on Jacobians holds for time-invariant linearizations but may not extend
+    to time-varying cases
 sources:
 - id: W2147741970
   title: Monotone control systems
@@ -188,6 +207,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

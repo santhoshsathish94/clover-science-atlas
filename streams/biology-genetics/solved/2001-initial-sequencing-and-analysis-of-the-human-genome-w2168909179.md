@@ -12,132 +12,148 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: 73520d6a90c2d7550ea672ade04f2a9dbfd4c8b5a5d2fb42b6673a13042fdafc
-one_sentence_insight: Sequencing the human genome was solved by anchoring shotgun reads to a pre-built
-  physical map of overlapping large-insert clones, keeping all assembly local and avoiding long-range
-  misassembly.
-the_trick: By constructing a physical map of fingerprinted BAC/PAC clones that tile the genome, each clone's
-  sequence could be assembled in isolation from its own high-redundancy reads, eliminating long-range
-  misassembly risk entirely. A dedicated computational program (GigAssembler) then merged overlapping
-  initial contigs from adjacent clones by aligning only contig ends, preventing spurious repeat-driven
-  joins across clone boundaries.
-counterfactual: Without the hierarchical clone-by-clone anchoring, a whole-genome shotgun approach would
-  face severe long-range misassembly because short repetitive elements scattered across 3 billion base
-  pairs would cause the assembler to join unrelated genomic regions. The sequence information would no
-  longer be local, making it impossible to constrain the assembly to a known physical order.
+one_sentence_insight: Sequencing the human genome was solved by anchoring shotgun
+  reads to a pre-built physical map of overlapping large-insert clones, keeping all
+  assembly local and avoiding long-range misassembly.
+the_trick: By constructing a physical map of fingerprinted BAC/PAC clones that tile
+  the genome, each clone's sequence could be assembled in isolation from its own high-redundancy
+  reads, eliminating long-range misassembly risk entirely. A dedicated computational
+  program (GigAssembler) then merged overlapping initial contigs from adjacent clones
+  by aligning only contig ends, preventing spurious repeat-driven joins across clone
+  boundaries.
+counterfactual: Without the hierarchical clone-by-clone anchoring, a whole-genome
+  shotgun approach would face severe long-range misassembly because short repetitive
+  elements scattered across 3 billion base pairs would cause the assembler to join
+  unrelated genomic regions. The sequence information would no longer be local, making
+  it impossible to constrain the assembly to a known physical order.
 enabling_conditions:
-- Large-insert BAC and PAC libraries providing 100–200 kb contiguous genomic fragments at ~65-fold genome
-  coverage
-- Restriction-enzyme fingerprinting of clones to build a physical tiling-path map before sequencing began
-- Coordinated division of chromosomal regions across twenty centres in six countries with uniform quality
-  standards (≥4-fold coverage per clone)
-- PHRAP for within-clone read assembly and GigAssembler for cross-clone contig merging with end-restricted
-  alignment
-- STS marker data from multiple independent maps for post-assembly validation and error detection
+- Large-insert BAC and PAC libraries providing 100–200 kb contiguous genomic fragments
+  at ~65-fold genome coverage
+- Restriction-enzyme fingerprinting of clones to build a physical tiling-path map
+  before sequencing began
+- Coordinated division of chromosomal regions across twenty centres in six countries
+  with uniform quality standards (≥4-fold coverage per clone)
+- PHRAP for within-clone read assembly and GigAssembler for cross-clone contig merging
+  with end-restricted alignment
+- STS marker data from multiple independent maps for post-assembly validation and
+  error detection
 problem_structure:
-  objects: ~3 billion base pairs of genomic DNA organized into 23 chromosome pairs; large-insert BAC/PAC
-    clones (100–200 kb each) as physical tiling units; raw sequencing reads; initial sequence contigs;
-    merged contigs and scaffolds.
-  unknown: The complete draft nucleotide sequence of the human genome at genome-wide scale, including
-    gene locations, regulatory regions, and chromosome structure, with quantified accuracy and completeness.
-  constraints: No single technology can read 3 billion bases in one pass; short repetitive elements create
-    ambiguity in global assembly; clone rearrangements during library preparation introduce artifacts;
-    segmental duplications produce near-identical sequences that confound alignment; each clone must achieve
-    ≥4-fold average coverage with no clone below 3-fold.
-  objective: Produce a high-quality, genome-wide draft sequence of sufficient accuracy and contiguity
-    to enable biomedical research, with quantified completeness (target ~88% genome coverage) and characterized
-    misassembly rates.
-  regime: Mammalian-scale genome (~3 Gbp) with high repeat content, requiring hierarchical decomposition
-    into ~100 kb clone-sized subproblems, each solved by shotgun sequencing at high local redundancy (≥4-fold),
-    then merged computationally.
-  invariants: Each clone's sequence is assembled in isolation, preserving locality of sequence information;
-    the physical map provides a fixed reference order and orientation for clone placement; STS markers
-    serve as invariant landmarks for cross-map validation; base-quality scores ≥99% accuracy are maintained
-    per read.
+  objects: ~3 billion base pairs of genomic DNA organized into 23 chromosome pairs;
+    large-insert BAC/PAC clones (100–200 kb each) as physical tiling units; raw sequencing
+    reads; initial sequence contigs; merged contigs and scaffolds.
+  unknown: The complete draft nucleotide sequence of the human genome at genome-wide
+    scale, including gene locations, regulatory regions, and chromosome structure,
+    with quantified accuracy and completeness.
+  constraints: No single technology can read 3 billion bases in one pass; short repetitive
+    elements create ambiguity in global assembly; clone rearrangements during library
+    preparation introduce artifacts; segmental duplications produce near-identical
+    sequences that confound alignment; each clone must achieve ≥4-fold average coverage
+    with no clone below 3-fold.
+  objective: Produce a high-quality, genome-wide draft sequence of sufficient accuracy
+    and contiguity to enable biomedical research, with quantified completeness (target
+    ~88% genome coverage) and characterized misassembly rates.
+  regime: Mammalian-scale genome (~3 Gbp) with high repeat content, requiring hierarchical
+    decomposition into ~100 kb clone-sized subproblems, each solved by shotgun sequencing
+    at high local redundancy (≥4-fold), then merged computationally.
+  invariants: Each clone's sequence is assembled in isolation, preserving locality
+    of sequence information; the physical map provides a fixed reference order and
+    orientation for clone placement; STS markers serve as invariant landmarks for
+    cross-map validation; base-quality scores ≥99% accuracy are maintained per read.
 failed_attempts:
-- approach: Whole-genome shotgun sequencing (direct random fragmentation and computational assembly of
-    the entire genome)
+- approach: Whole-genome shotgun sequencing (direct random fragmentation and computational
+    assembly of the entire genome)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Short repetitive elements scattered across the 3-billion-base-pair genome cause the computational
-    assembler to join unrelated regions, creating a severe risk of long-range misassembly that cannot
-    be resolved without a physical map to constrain clone order.
+  why_it_failed: Short repetitive elements scattered across the 3-billion-base-pair
+    genome cause the computational assembler to join unrelated regions, creating a
+    severe risk of long-range misassembly that cannot be resolved without a physical
+    map to constrain clone order.
   span: s:005
 - approach: 1995 proposal for a two-phase draft human genome via whole-genome shotgun
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The proposal was rejected after vigorous debate as premature because it had not been
-    proven that high-quality, long-range sequencing of a mammalian-scale genome was feasible with existing
-    technology, representing a regime where the problem size exceeded demonstrated capability.
+  why_it_failed: The proposal was rejected after vigorous debate as premature because
+    it had not been proven that high-quality, long-range sequencing of a mammalian-scale
+    genome was feasible with existing technology, representing a regime where the
+    problem size exceeded demonstrated capability.
   span: s:004
 operator_interface:
   requires:
   - A decomposable target whose total size exceeds any single-pass read length
-  - A constructible physical map (fingerprint or equivalent tiling scaffold) that partitions the target
-    into independently assemblable units
+  - A constructible physical map (fingerprint or equivalent tiling scaffold) that
+    partitions the target into independently assemblable units
   - Sufficient overlap between adjacent partition units to enable end-restricted alignment
   produces:
-  - A draft assembly of the full target with contiguity bounded by the physical map resolution
-  - Localized assembly guarantees — each unit's internal assembly is free of long-range misassembly by
-    construction
+  - A draft assembly of the full target with contiguity bounded by the physical map
+    resolution
+  - Localized assembly guarantees — each unit's internal assembly is free of long-range
+    misassembly by construction
   - A scaffold graph with explicit gap positions for downstream finishing
   conflicts_with:
-  - Regions where near-identical repeats exceed the partition unit length, making end-restricted alignment
-    ambiguous
-  - Targets where library preparation causes structural rearrangement of partition units, invalidating
-    the physical map
+  - Regions where near-identical repeats exceed the partition unit length, making
+    end-restricted alignment ambiguous
+  - Targets where library preparation causes structural rearrangement of partition
+    units, invalidating the physical map
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition an intractably large sequential target into overlapping sub-units via a pre-built
-    physical map, solve each sub-unit independently at high local redundancy, then merge solutions by
-    aligning only boundary-adjacent segments, thereby eliminating long-range combinatorial ambiguity while
-    preserving global coverage.
+  abstract_form: 'Partition an intractably large sequential target into overlapping
+    sub-units via a pre-built physical map, solve each sub-unit independently at high
+    local redundancy, then merge solutions by aligning only boundary-adjacent segments,
+    thereby eliminating long-range combinatorial ambiguity while preserving global
+    coverage.
 
     '
-  before_state: 'A monolithic target of size N that exceeds the maximum read length L (N >> L), with no
-    reliable method to assemble it in a single pass; naive whole-target decomposition into small fragments
-    produces combinatorial explosion of possible long-range joins due to repetitive sub-sequences.
+  before_state: 'A monolithic target of size N that exceeds the maximum read length
+    L (N >> L), with no reliable method to assemble it in a single pass; naive whole-target
+    decomposition into small fragments produces combinatorial explosion of possible
+    long-range joins due to repetitive sub-sequences.
 
     '
-  obstacle: 'Repetitive elements distributed across the target create spurious alignment signals that
-    cause a global assembler to join unrelated regions, making long-range reconstruction unreliable; no
-    single-pass technology can read the full target length.
+  obstacle: 'Repetitive elements distributed across the target create spurious alignment
+    signals that cause a global assembler to join unrelated regions, making long-range
+    reconstruction unreliable; no single-pass technology can read the full target
+    length.
 
     '
-  transformation: '(1) Construct a physical map by fingerprinting large-insert clones that tile the target
-    with ~65-fold coverage. (2) Select a minimal tiling path of clones. (3) Independently shotgun-sequence
-    each clone to ≥4-fold local redundancy and assemble within-clone contigs. (4) Merge adjacent clone
-    contigs by aligning only contig ends (not internal sequences), producing merged contigs and scaffolds.
+  transformation: '(1) Construct a physical map by fingerprinting large-insert clones
+    that tile the target with ~65-fold coverage. (2) Select a minimal tiling path
+    of clones. (3) Independently shotgun-sequence each clone to ≥4-fold local redundancy
+    and assemble within-clone contigs. (4) Merge adjacent clone contigs by aligning
+    only contig ends (not internal sequences), producing merged contigs and scaffolds.
     (5) Validate scaffold order/orientation against independent marker data.
 
     '
-  invariant_exploited: 'Locality of sequence information — by restricting assembly to within-clone scope,
-    the combinatorial space of long-range misjoins is eliminated by construction; the physical map provides
-    an external ordering constraint that is independent of sequence content, breaking the symmetry that
-    repetitive elements would otherwise exploit.
+  invariant_exploited: 'Locality of sequence information — by restricting assembly
+    to within-clone scope, the combinatorial space of long-range misjoins is eliminated
+    by construction; the physical map provides an external ordering constraint that
+    is independent of sequence content, breaking the symmetry that repetitive elements
+    would otherwise exploit.
 
     '
-  cost_paid: 'Requires construction and maintenance of a physical map (experimental overhead proportional
-    to genome size); introduces gaps at clone boundaries that require a separate finishing phase; segmental-duplication-rich
-    regions resist both map placement and end-restricted alignment, leaving ~0.3% of sequence unplaced
+  cost_paid: 'Requires construction and maintenance of a physical map (experimental
+    overhead proportional to genome size); introduces gaps at clone boundaries that
+    require a separate finishing phase; segmental-duplication-rich regions resist
+    both map placement and end-restricted alignment, leaving ~0.3% of sequence unplaced
     and ~8.6 potential misassembly instances per Mb.
 
     '
   preconditions:
   - Target must be decomposable into large-insert clones of size >> repeat-unit length
-  - A fingerprinting or equivalent tiling method must exist to order clones without full sequence
-  - Adjacent clones must share sufficient overlap (≥ a few kb) for end-restricted alignment to detect
-    adjacency
-  - Computational infrastructure must exist to merge contigs across clones with boundary-only alignment
-    constraints
+  - A fingerprinting or equivalent tiling method must exist to order clones without
+    full sequence
+  - Adjacent clones must share sufficient overlap (≥ a few kb) for end-restricted
+    alignment to detect adjacency
+  - Computational infrastructure must exist to merge contigs across clones with boundary-only
+    alignment constraints
   failure_modes:
-  - In regions where near-identical repeats exceed clone length, end-restricted alignment cannot disambiguate
-    correct joins, producing false merges
-  - Structural rearrangements during library preparation (e.g., chimeric clones) invalidate the physical
-    map ordering for affected regions
-  - Regions with extremely low clone coverage or high gap density remain unsequenced, requiring targeted
-    finishing effort
-  - The approach cannot resolve haplotype phasing — it produces a consensus sequence that may collapse
-    heterozygous regions
+  - In regions where near-identical repeats exceed clone length, end-restricted alignment
+    cannot disambiguate correct joins, producing false merges
+  - Structural rearrangements during library preparation (e.g., chimeric clones) invalidate
+    the physical map ordering for affected regions
+  - Regions with extremely low clone coverage or high gap density remain unsequenced,
+    requiring targeted finishing effort
+  - The approach cannot resolve haplotype phasing — it produces a consensus sequence
+    that may collapse heterozygous regions
 sources:
 - id: W2168909179
   title: Initial sequencing and analysis of the human genome
@@ -185,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

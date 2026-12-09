@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-8165596
 kind: solved_problem
-title: 'Novel coronavirus 2019-nCoV (COVID-19): early estimation of epidemiological parameters and epidemic
-  size estimates'
+title: 'Novel coronavirus 2019-nCoV (COVID-19): early estimation of epidemiological
+  parameters and epidemic size estimates'
 year: 2021
 streams:
 - mathematics
@@ -13,160 +13,187 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 17c4a8c1fb00b7bc819b7e9a8590c4fea3d0c2b1df81347e43d3e2d518b74a3c
-one_sentence_insight: Fitting a deterministic SEIR metapopulation model to multi-city case counts with
-  airline mobility data jointly identified the transmission rate, infectious period, and hidden epidemic
-  size for early SARS-CoV-2.
-the_trick: The authors treated the ODE mean trajectory as the expected value of a Poisson-distributed
-  daily case count, enabling maximum-likelihood estimation via Nelder–Mead optimization over four free
-  parameters simultaneously. By coupling cities through airline booking volumes and fitting to both domestic
-  and international case data, the spatial–temporal structure broke the degeneracy between transmission
-  rate and infectious period that would otherwise plague a single-city time series.
-counterfactual: Without the metapopulation structure and international case data, a single-city time series
-  could not jointly identify the transmission rate and infectious period, leaving the case ascertainment
-  ratio in Wuhan far less constrained and the hidden epidemic size essentially unidentifiable.
+one_sentence_insight: Fitting a deterministic SEIR metapopulation model to multi-city
+  case counts with airline mobility data jointly identified the transmission rate,
+  infectious period, and hidden epidemic size for early SARS-CoV-2.
+the_trick: The authors treated the ODE mean trajectory as the expected value of a
+  Poisson-distributed daily case count, enabling maximum-likelihood estimation via
+  Nelder–Mead optimization over four free parameters simultaneously. By coupling cities
+  through airline booking volumes and fitting to both domestic and international case
+  data, the spatial–temporal structure broke the degeneracy between transmission rate
+  and infectious period that would otherwise plague a single-city time series.
+counterfactual: Without the metapopulation structure and international case data,
+  a single-city time series could not jointly identify the transmission rate and infectious
+  period, leaving the case ascertainment ratio in Wuhan far less constrained and the
+  hidden epidemic size essentially unidentifiable.
 enabling_conditions:
-- Daily confirmed-case counts available for multiple Chinese cities and international destinations during
-  the early exponential growth phase
-- Airline passenger booking data (January 2017) providing a quantitative inter-city and international
-  connectivity matrix
-- Latent period fixed at 4 days from SARS analogy, reducing the free-parameter count enough for stable
-  optimization
-- Market closure date (1 January 2020) providing a clean start boundary with no further zoonotic spillover
-  assumed
-- Poisson observation model bridging deterministic ODE output to noisy integer case counts without full
-  stochastic simulation
+- Daily confirmed-case counts available for multiple Chinese cities and international
+  destinations during the early exponential growth phase
+- Airline passenger booking data (January 2017) providing a quantitative inter-city
+  and international connectivity matrix
+- Latent period fixed at 4 days from SARS analogy, reducing the free-parameter count
+  enough for stable optimization
+- Market closure date (1 January 2020) providing a clean start boundary with no further
+  zoonotic spillover assumed
+- Poisson observation model bridging deterministic ODE output to noisy integer case
+  counts without full stochastic simulation
 problem_structure:
-  objects: A deterministic SEIR metapopulation ODE system with one compartment set per city, coupled through
-    an airline-mobility adjacency matrix; daily confirmed-case count vectors observed per city and per
-    destination country.
-  unknown: Four scalar parameters for Wuhan (transmission rate β, removal rate γ, case ascertainment ratio,
-    initial infected count) plus the implied R₀ = β/γ and total hidden epidemic size.
-  constraints: Latent period fixed at 4 days; 100% case ascertainment assumed outside Wuhan; no zoonotic
-    re-introduction after 1 January 2020; mobility driven solely by air travel (no rail or road); homogeneous
-    mixing within each city node.
-  objective: Maximize the Poisson log-likelihood of observed daily case counts given the ODE mean trajectory,
-    then derive R₀ and hidden epidemic size as deterministic functions of the fitted parameters.
-  regime: Early exponential growth phase (1–22 January 2020) with low absolute case counts in Wuhan and
-    very low counts internationally, where stochastic variation is large relative to the mean but the
-    Poisson observation model absorbs it.
-  invariants: R₀ = β/γ is conserved across the fit; the fraction of transmissions to prevent equals 1
-    − 1/R₀; the doubling time formula Td = (t₂ − t₁)·log(2)/log(q₂/q₁) links cumulative case counts to
-    exponential growth rate.
+  objects: A deterministic SEIR metapopulation ODE system with one compartment set
+    per city, coupled through an airline-mobility adjacency matrix; daily confirmed-case
+    count vectors observed per city and per destination country.
+  unknown: Four scalar parameters for Wuhan (transmission rate β, removal rate γ,
+    case ascertainment ratio, initial infected count) plus the implied R₀ = β/γ and
+    total hidden epidemic size.
+  constraints: Latent period fixed at 4 days; 100% case ascertainment assumed outside
+    Wuhan; no zoonotic re-introduction after 1 January 2020; mobility driven solely
+    by air travel (no rail or road); homogeneous mixing within each city node.
+  objective: Maximize the Poisson log-likelihood of observed daily case counts given
+    the ODE mean trajectory, then derive R₀ and hidden epidemic size as deterministic
+    functions of the fitted parameters.
+  regime: Early exponential growth phase (1–22 January 2020) with low absolute case
+    counts in Wuhan and very low counts internationally, where stochastic variation
+    is large relative to the mean but the Poisson observation model absorbs it.
+  invariants: R₀ = β/γ is conserved across the fit; the fraction of transmissions
+    to prevent equals 1 − 1/R₀; the doubling time formula Td = (t₂ − t₁)·log(2)/log(q₂/q₁)
+    links cumulative case counts to exponential growth rate.
 failed_attempts:
-- approach: Reliance on analogy with SARS and MERS-CoV for latent period and transmission parameters
+- approach: Reliance on analogy with SARS and MERS-CoV for latent period and transmission
+    parameters
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: No prior epidemiological studies from China had been published in January 2020 describing
-    the latent period of SARS-CoV-2, forcing modellers to borrow parameters from related viruses whose
-    transmission dynamics and incubation periods may differ substantially.
+  why_it_failed: No prior epidemiological studies from China had been published in
+    January 2020 describing the latent period of SARS-CoV-2, forcing modellers to
+    borrow parameters from related viruses whose transmission dynamics and incubation
+    periods may differ substantially.
   span: s:034
-- approach: Standard deterministic ODE approach assuming homogeneous reproductive numbers
+- approach: Standard deterministic ODE approach assuming homogeneous reproductive
+    numbers
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Earlier novel coronavirus outbreaks (SARS and MERS-CoV) showed substantial heterogeneity
-    in reproductive numbers between individuals, but the standard deterministic ODE approach assumes homogeneity,
-    which may bias parameter estimates.
+  why_it_failed: Earlier novel coronavirus outbreaks (SARS and MERS-CoV) showed substantial
+    heterogeneity in reproductive numbers between individuals, but the standard deterministic
+    ODE approach assumes homogeneity, which may bias parameter estimates.
   span: s:028
 - approach: Deterministic mean trajectory ignoring intrinsic stochasticity of epidemics
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The deterministic mean trajectory does not allow for stochastic jumps, which is particularly
-    problematic when case counts are low and stochastic variation dominates overall dynamics, making the
-    ODE approximation unreliable in the early growth regime.
+  why_it_failed: The deterministic mean trajectory does not allow for stochastic jumps,
+    which is particularly problematic when case counts are low and stochastic variation
+    dominates overall dynamics, making the ODE approximation unreliable in the early
+    growth regime.
   span: s:033
 - approach: Using prior SARS R₀ estimates (range 1.1–4.2) as a guide for SARS-CoV-2
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior SARS estimates mixed time periods before and after control measures were implemented,
-    making them unreliable for inferring the early-growth-phase reproductive number of a novel pathogen.
+  why_it_failed: Prior SARS estimates mixed time periods before and after control
+    measures were implemented, making them unreliable for inferring the early-growth-phase
+    reproductive number of a novel pathogen.
   span: s:025
-- approach: Treating reported case counts as a clean signal unaffected by changing case definitions
+- approach: Treating reported case counts as a clean signal unaffected by changing
+    case definitions
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: As the case definition was relaxed during the early Wuhan outbreak, a greater number
-    of cases were reported, introducing a discontinuity in the observation process that could confound
-    estimates of epidemic growth.
+  why_it_failed: As the case definition was relaxed during the early Wuhan outbreak,
+    a greater number of cases were reported, introducing a discontinuity in the observation
+    process that could confound estimates of epidemic growth.
   span: s:035
 operator_interface:
   requires:
-  - A deterministic ODE/PDE forward model whose mean trajectory can be evaluated at observation times
-  - Noisy count or rate observations approximately Poisson-distributed around the model mean
-  - A known or fixed connectivity/coupling structure across subpopulations (e.g., mobility matrix)
-  - At least two spatially or temporally distinct observation streams to break parameter degeneracy
+  - A deterministic ODE/PDE forward model whose mean trajectory can be evaluated at
+    observation times
+  - Noisy count or rate observations approximately Poisson-distributed around the
+    model mean
+  - A known or fixed connectivity/coupling structure across subpopulations (e.g.,
+    mobility matrix)
+  - At least two spatially or temporally distinct observation streams to break parameter
+    degeneracy
   produces:
-  - Joint maximum-likelihood estimates of transmission and removal rates with bootstrap confidence intervals
-  - Estimated hidden-state magnitude (unobserved infected fraction) via the ascertainment ratio
-  - Derived summary quantities (e.g., reproduction number, doubling time) with uncertainty bands
+  - Joint maximum-likelihood estimates of transmission and removal rates with bootstrap
+    confidence intervals
+  - Estimated hidden-state magnitude (unobserved infected fraction) via the ascertainment
+    ratio
+  - Derived summary quantities (e.g., reproduction number, doubling time) with uncertainty
+    bands
   conflicts_with:
-  - Observation regime where case counts are so low that Poisson approximation to the observation model
-    is invalid (stochastic jumps dominate)
-  - Systems where the coupling structure is unknown or time-varying in ways not captured by the assumed
-    mobility matrix
-  - Settings where the observation process itself changes over time (e.g., evolving case definitions),
-    violating the fixed-observation-model assumption
+  - Observation regime where case counts are so low that Poisson approximation to
+    the observation model is invalid (stochastic jumps dominate)
+  - Systems where the coupling structure is unknown or time-varying in ways not captured
+    by the assumed mobility matrix
+  - Settings where the observation process itself changes over time (e.g., evolving
+    case definitions), violating the fixed-observation-model assumption
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A deterministic mean-field forward model coupled across subpopulations is fitted to
-    noisy count observations via a Poisson observation link, reducing a high-dimensional hidden-state
-    estimation problem to a low-dimensional maximum-likelihood optimization over mechanistic parameters,
-    with uncertainty quantified by parametric bootstrap resampling.
+  abstract_form: 'A deterministic mean-field forward model coupled across subpopulations
+    is fitted to noisy count observations via a Poisson observation link, reducing
+    a high-dimensional hidden-state estimation problem to a low-dimensional maximum-likelihood
+    optimization over mechanistic parameters, with uncertainty quantified by parametric
+    bootstrap resampling.
 
     '
-  before_state: 'A multi-subpopulation dynamical system with unobserved internal state variables, observed
-    only through noisy, incomplete, and potentially undercounted proxy measurements, with no direct way
-    to identify key mechanistic parameters from a single observation stream.
+  before_state: 'A multi-subpopulation dynamical system with unobserved internal state
+    variables, observed only through noisy, incomplete, and potentially undercounted
+    proxy measurements, with no direct way to identify key mechanistic parameters
+    from a single observation stream.
 
     '
-  obstacle: 'The hidden state dimensionality far exceeds the observable signal; a single noisy time series
-    cannot simultaneously identify multiple mechanistic parameters (transmission rate, removal rate, ascertainment
-    ratio, initial conditions) due to degeneracy in the likelihood surface.
+  obstacle: 'The hidden state dimensionality far exceeds the observable signal; a
+    single noisy time series cannot simultaneously identify multiple mechanistic parameters
+    (transmission rate, removal rate, ascertainment ratio, initial conditions) due
+    to degeneracy in the likelihood surface.
 
     '
-  transformation: '(1) Couple subpopulation ODEs through a known external connectivity matrix to create
-    a joint forward model. (2) Treat daily observed counts as Poisson draws around the ODE mean, converting
-    the deterministic trajectory into a likelihood function. (3) Optimize the low-dimensional parameter
-    vector via Nelder–Mead to find the MLE. (4) Quantify uncertainty by parametric bootstrap: simulate
-    from the fitted model, re-fit, and extract quantiles.
+  transformation: '(1) Couple subpopulation ODEs through a known external connectivity
+    matrix to create a joint forward model. (2) Treat daily observed counts as Poisson
+    draws around the ODE mean, converting the deterministic trajectory into a likelihood
+    function. (3) Optimize the low-dimensional parameter vector via Nelder–Mead to
+    find the MLE. (4) Quantify uncertainty by parametric bootstrap: simulate from
+    the fitted model, re-fit, and extract quantiles.
 
     '
-  invariant_exploited: 'The ratio β/γ (transmission rate over removal rate) is invariant to the observation
-    scale (ascertainment ratio), allowing its identification from the shape of the growth curve even when
-    the absolute case count is unobserved. The spatial coupling structure provides additional independent
-    constraints that break the degeneracy between transmission rate and infectious period that would persist
-    in a single-population fit.
+  invariant_exploited: 'The ratio β/γ (transmission rate over removal rate) is invariant
+    to the observation scale (ascertainment ratio), allowing its identification from
+    the shape of the growth curve even when the absolute case count is unobserved.
+    The spatial coupling structure provides additional independent constraints that
+    break the degeneracy between transmission rate and infectious period that would
+    persist in a single-population fit.
 
     '
-  cost_paid: 'The Poisson observation model ignores intrinsic stochasticity of the underlying epidemic
-    process, which is a poor approximation when case counts are low and stochastic jumps dominate. The
-    deterministic ODE forward model assumes homogeneous mixing within each subpopulation, ignoring individual-level
-    heterogeneity in reproductive numbers. The fixed connectivity matrix (derived from historical booking
-    data) does not adapt to behavioral changes during the epidemic. The parametric bootstrap assumes the
-    fitted model is correctly specified, so model misspecification is not captured in the confidence intervals.
+  cost_paid: 'The Poisson observation model ignores intrinsic stochasticity of the
+    underlying epidemic process, which is a poor approximation when case counts are
+    low and stochastic jumps dominate. The deterministic ODE forward model assumes
+    homogeneous mixing within each subpopulation, ignoring individual-level heterogeneity
+    in reproductive numbers. The fixed connectivity matrix (derived from historical
+    booking data) does not adapt to behavioral changes during the epidemic. The parametric
+    bootstrap assumes the fitted model is correctly specified, so model misspecification
+    is not captured in the confidence intervals.
 
     '
   preconditions:
-  - A mechanistic forward model with a small number of free parameters (≤ ~5) relative to the number of
-    independent observation streams
-  - Observation counts that are large enough for the Poisson approximation to the observation process
-    to be reasonable (typically > ~10 per observation point)
-  - A known or well-estimated coupling structure across subpopulations that does not change dramatically
-    during the observation window
-  - A stable observation process (fixed case definition, consistent reporting) during the fitting window
+  - A mechanistic forward model with a small number of free parameters (≤ ~5) relative
+    to the number of independent observation streams
+  - Observation counts that are large enough for the Poisson approximation to the
+    observation process to be reasonable (typically > ~10 per observation point)
+  - A known or well-estimated coupling structure across subpopulations that does not
+    change dramatically during the observation window
+  - A stable observation process (fixed case definition, consistent reporting) during
+    the fitting window
   failure_modes:
-  - When case counts are very low (early epidemic or small populations), Poisson observation noise dominates
-    and the MLE becomes unstable or biased
-  - When the true system is highly stochastic (small population, superspreading), the deterministic mean
-    trajectory systematically misrepresents the dynamics
-  - When the observation process changes during the fitting window (e.g., case definition relaxed, testing
-    capacity expanded), the fixed observation model absorbs the change as a spurious parameter shift
-  - When the assumed connectivity matrix is wrong or incomplete (e.g., missing a major transport mode),
-    inter-subpopulation coupling is misestimated, biasing all parameters
-  - When the forward model structure is misspecified (e.g., wrong compartmental structure), the MLE converges
-    to a biased pseudo-true parameter value with underestimated uncertainty
+  - When case counts are very low (early epidemic or small populations), Poisson observation
+    noise dominates and the MLE becomes unstable or biased
+  - When the true system is highly stochastic (small population, superspreading),
+    the deterministic mean trajectory systematically misrepresents the dynamics
+  - When the observation process changes during the fitting window (e.g., case definition
+    relaxed, testing capacity expanded), the fixed observation model absorbs the change
+    as a spurious parameter shift
+  - When the assumed connectivity matrix is wrong or incomplete (e.g., missing a major
+    transport mode), inter-subpopulation coupling is misestimated, biasing all parameters
+  - When the forward model structure is misspecified (e.g., wrong compartmental structure),
+    the MLE converges to a biased pseudo-true parameter value with underestimated
+    uncertainty
 sources:
 - id: PMC-8165596
-  title: 'Novel coronavirus 2019-nCoV (COVID-19): early estimation of epidemiological parameters and epidemic
-    size estimates'
+  title: 'Novel coronavirus 2019-nCoV (COVID-19): early estimation of epidemiological
+    parameters and epidemic size estimates'
   url: https://doi.org/10.1098/rstb.2020.0265
 solves:
 - P-novel-coronavirus-2019-ncov-covid-19-early-estimation-of
@@ -209,6 +236,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

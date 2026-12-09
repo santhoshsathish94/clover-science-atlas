@@ -12,71 +12,79 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 009bbca982c5c1065e001701c46a083a9180a55fbe5b3692694a0803d674f66e
-one_sentence_insight: Regressing the product of two traits' GWAS z-scores on LD Score yields a slope proportional
-  to genetic covariance, enabling estimation from summary statistics alone.
-the_trick: Sample overlap inflates z-score products uniformly across all markers regardless of LD Score,
-  so it shifts only the regression intercept and never biases the slope — the genetic correlation estimate
-  is immune to sample overlap. By replacing χ² with the cross-trait z-score product z₁ⱼz₂ⱼ, the expected
-  value becomes a linear function of LD Score whose slope encodes genetic covariance while confounders
-  are absorbed into the intercept.
-counterfactual: Without this trick, estimating genetic correlation requires individual-level genotype
-  data (difficult to obtain due to informed consent limitations) or genome-wide significant SNPs (which
-  capture only a small fraction of heritability for most complex polygenic traits). Methods relying on
-  significant SNPs alone miss the vast majority of heritability distributed across thousands of small-effect
-  variants.
+one_sentence_insight: Regressing the product of two traits' GWAS z-scores on LD Score
+  yields a slope proportional to genetic covariance, enabling estimation from summary
+  statistics alone.
+the_trick: Sample overlap inflates z-score products uniformly across all markers regardless
+  of LD Score, so it shifts only the regression intercept and never biases the slope
+  — the genetic correlation estimate is immune to sample overlap. By replacing χ²
+  with the cross-trait z-score product z₁ⱼz₂ⱼ, the expected value becomes a linear
+  function of LD Score whose slope encodes genetic covariance while confounders are
+  absorbed into the intercept.
+counterfactual: Without this trick, estimating genetic correlation requires individual-level
+  genotype data (difficult to obtain due to informed consent limitations) or genome-wide
+  significant SNPs (which capture only a small fraction of heritability for most complex
+  polygenic traits). Methods relying on significant SNPs alone miss the vast majority
+  of heritability distributed across thousands of small-effect variants.
 enabling_conditions:
-- GWAS summary statistics (z-scores, sample sizes, standard errors) are available for both traits without
-  requiring individual-level genotypes.
-- A reference panel with LD information (LD Scores per SNP) is available to serve as the regression predictor.
-- Traits are polygenic, with heritability distributed across many SNPs of small individual effect, so
-  that LD Score variation carries signal.
-- Sample overlap between the two GWAS studies is either unknown or variable, but the method must remain
-  unbiased regardless.
+- GWAS summary statistics (z-scores, sample sizes, standard errors) are available
+  for both traits without requiring individual-level genotypes.
+- A reference panel with LD information (LD Scores per SNP) is available to serve
+  as the regression predictor.
+- Traits are polygenic, with heritability distributed across many SNPs of small individual
+  effect, so that LD Score variation carries signal.
+- Sample overlap between the two GWAS studies is either unknown or variable, but the
+  method must remain unbiased regardless.
 problem_structure:
-  objects: Per-SNP z-score vectors from two GWAS studies, LD Score values from a reference panel, SNP-heritability
-    estimates, and sample-size scalars for each study.
-  unknown: The genetic covariance ρg between two traits, and derived genetic correlation rg = ρg / √(h²₁
-    · h²₂), estimated from summary statistics alone.
-  constraints: No access to individual-level genotype data. Sample overlap between studies is unknown
-    and potentially large. Population stratification and phenotypic correlation act as confounders that
-    must not bias the slope estimate. LD induces correlation among nearby SNPs, requiring block-based
-    variance estimation.
-  objective: Recover an unbiased estimate of genetic covariance (and hence genetic correlation) as the
-    regression slope of z₁ⱼz₂ⱼ on LD Score, with standard errors from block jackknife.
-  regime: Large-scale GWAS regime with hundreds of thousands to millions of SNPs, sample sizes in the
-    thousands to hundreds of thousands, and polygenic architectures where each SNP explains a tiny fraction
-    of heritability.
-  invariants: The intercept of the z₁ⱼz₂ⱼ regression absorbs all sample-overlap and phenotypic-correlation
-    contributions regardless of their magnitude, leaving the slope invariant to these confounders. The
-    slope is proportional to genetic covariance scaled by √(N₁N₂)/M, a deterministic function of known
-    quantities.
+  objects: Per-SNP z-score vectors from two GWAS studies, LD Score values from a reference
+    panel, SNP-heritability estimates, and sample-size scalars for each study.
+  unknown: The genetic covariance ρg between two traits, and derived genetic correlation
+    rg = ρg / √(h²₁ · h²₂), estimated from summary statistics alone.
+  constraints: No access to individual-level genotype data. Sample overlap between
+    studies is unknown and potentially large. Population stratification and phenotypic
+    correlation act as confounders that must not bias the slope estimate. LD induces
+    correlation among nearby SNPs, requiring block-based variance estimation.
+  objective: Recover an unbiased estimate of genetic covariance (and hence genetic
+    correlation) as the regression slope of z₁ⱼz₂ⱼ on LD Score, with standard errors
+    from block jackknife.
+  regime: Large-scale GWAS regime with hundreds of thousands to millions of SNPs,
+    sample sizes in the thousands to hundreds of thousands, and polygenic architectures
+    where each SNP explains a tiny fraction of heritability.
+  invariants: The intercept of the z₁ⱼz₂ⱼ regression absorbs all sample-overlap and
+    phenotypic-correlation contributions regardless of their magnitude, leaving the
+    slope invariant to these confounders. The slope is proportional to genetic covariance
+    scaled by √(N₁N₂)/M, a deterministic function of known quantities.
 failed_attempts:
 - approach: Family studies measuring multiple traits on the same individuals
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Family studies require measuring multiple traits on the same individuals, making them
-    impractical for scaling to many traits — especially low-prevalence diseases that are costly to measure.
+  why_it_failed: Family studies require measuring multiple traits on the same individuals,
+    making them impractical for scaling to many traits — especially low-prevalence
+    diseases that are costly to measure.
   span: s:004
 - approach: Methods focusing on genome-wide significant SNPs (e.g., Mendelian randomization)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: For most complex traits heritability is distributed over thousands of variants with small
-    effects, and the proportion of heritability captured by genome-wide significant SNPs at current sample
-    sizes is small, leaving the vast majority of genetic signal unobserved.
+  why_it_failed: For most complex traits heritability is distributed over thousands
+    of variants with small effects, and the proportion of heritability captured by
+    genome-wide significant SNPs at current sample sizes is small, leaving the vast
+    majority of genetic signal unobserved.
   span: s:005
-- approach: REML and polygenic score approaches requiring individual-level genotype data
+- approach: REML and polygenic score approaches requiring individual-level genotype
+    data
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Individual genotype data are difficult to obtain due to informed consent limitations,
-    restricting these methods to only a few traits, and polygenic score methods are additionally biased
-    in the presence of sample overlap.
+  why_it_failed: Individual genotype data are difficult to obtain due to informed
+    consent limitations, restricting these methods to only a few traits, and polygenic
+    score methods are additionally biased in the presence of sample overlap.
   span: s:006
 operator_interface:
   requires:
   - Two GWAS summary-statistics files with per-SNP z-scores for the same set of markers
-  - A reference-panel LD Score for each marker (precomputed from an external haplotype panel)
-  - Both traits must be polygenic (heritability distributed across many variants, not concentrated in
-    a few)
+  - A reference-panel LD Score for each marker (precomputed from an external haplotype
+    panel)
+  - Both traits must be polygenic (heritability distributed across many variants,
+    not concentrated in a few)
   - Sample sizes N₁, N₂ and number of reference SNPs M must be known scalars
   produces:
   - A scalar genetic correlation r_g ∈ [−1, 1] between two traits
@@ -84,62 +92,68 @@ operator_interface:
   - Optionally, reduced SE (~30%) when intercept is constrained to its known value
   conflicts_with:
   - Recently-admixed populations where LD reference panel is mismatched
-  - Traits where genome-wide significant SNPs capture a large fraction of heritability (significant-SNP
-    methods are more powerful)
-  - Biased sampling designs (e.g., BMI-matched case-control) that attenuate estimates even without sample
-    overlap
-  - Traits with very low heritability or very small sample sizes where the slope signal is indistinguishable
-    from noise
+  - Traits where genome-wide significant SNPs capture a large fraction of heritability
+    (significant-SNP methods are more powerful)
+  - Biased sampling designs (e.g., BMI-matched case-control) that attenuate estimates
+    even without sample overlap
+  - Traits with very low heritability or very small sample sizes where the slope signal
+    is indistinguishable from noise
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Regressing the element-wise product of two noisy per-marker test statistics on a per-marker
-    complexity covariate isolates the shared signal in the slope while confounding factors (overlap, stratification)
-    are absorbed entirely into the intercept.
+  abstract_form: 'Regressing the element-wise product of two noisy per-marker test
+    statistics on a per-marker complexity covariate isolates the shared signal in
+    the slope while confounding factors (overlap, stratification) are absorbed entirely
+    into the intercept.
 
     '
-  before_state: 'Two sets of per-marker noisy effect-size estimates (z-scores) from separate studies,
-    each contaminated by study-specific confounders (sample overlap, population stratification) that inflate
-    all markers uniformly, plus a per-marker complexity covariate (LD Score) that varies across markers.
+  before_state: 'Two sets of per-marker noisy effect-size estimates (z-scores) from
+    separate studies, each contaminated by study-specific confounders (sample overlap,
+    population stratification) that inflate all markers uniformly, plus a per-marker
+    complexity covariate (LD Score) that varies across markers.
 
     '
-  obstacle: 'The confounding factors inflate z-score products uniformly across all markers regardless
-    of the complexity covariate, making it impossible to distinguish shared genetic signal from confounding
-    by inspecting raw z-score products alone; additionally, individual-level data needed for direct covariance
-    estimation are inaccessible.
+  obstacle: 'The confounding factors inflate z-score products uniformly across all
+    markers regardless of the complexity covariate, making it impossible to distinguish
+    shared genetic signal from confounding by inspecting raw z-score products alone;
+    additionally, individual-level data needed for direct covariance estimation are
+    inaccessible.
 
     '
-  transformation: 'Form the element-wise product z₁ⱼ · z₂ⱼ for each marker j, then perform a weighted
-    linear regression of this product on the complexity covariate ℓⱼ. The slope encodes the shared covariance
-    signal (scaled by √(N₁N₂)/M), while all uniform confounders shift only the intercept. Normalize by
-    per-study heritability to obtain a correlation coefficient.
+  transformation: 'Form the element-wise product z₁ⱼ · z₂ⱼ for each marker j, then
+    perform a weighted linear regression of this product on the complexity covariate
+    ℓⱼ. The slope encodes the shared covariance signal (scaled by √(N₁N₂)/M), while
+    all uniform confounders shift only the intercept. Normalize by per-study heritability
+    to obtain a correlation coefficient.
 
     '
-  invariant_exploited: 'Uniform confounders (sample overlap, phenotypic correlation) contribute a constant
-    additive term to E[z₁ⱼz₂ⱼ] that is independent of ℓⱼ, hence they are perfectly orthogonal to the regressor
-    and load entirely on the intercept — the slope is immune to these confounders by construction.
+  invariant_exploited: 'Uniform confounders (sample overlap, phenotypic correlation)
+    contribute a constant additive term to E[z₁ⱼz₂ⱼ] that is independent of ℓⱼ, hence
+    they are perfectly orthogonal to the regressor and load entirely on the intercept
+    — the slope is immune to these confounders by construction.
 
     '
-  cost_paid: 'Requires an external reference panel to compute LD Scores; requires larger sample sizes
-    than individual-level methods to achieve equivalent standard-error precision; block jackknife over
-    200 blocks adds computational overhead; FGLS two-step iteration adds a second pass; not applicable
-    to admixed populations without a matched reference.
+  cost_paid: 'Requires an external reference panel to compute LD Scores; requires
+    larger sample sizes than individual-level methods to achieve equivalent standard-error
+    precision; block jackknife over 200 blocks adds computational overhead; FGLS two-step
+    iteration adds a second pass; not applicable to admixed populations without a
+    matched reference.
 
     '
   preconditions:
-  - Both traits must be polygenic with heritability distributed across many markers (not concentrated
-    in a few large-effect loci)
+  - Both traits must be polygenic with heritability distributed across many markers
+    (not concentrated in a few large-effect loci)
   - A reference LD panel must be available and representative of the study populations
   - Per-SNP z-scores must be available from both studies for the same set of markers
   - Sample sizes and number of reference markers must be known
   failure_modes:
-  - In recently-admixed populations where the LD reference panel does not match the study population,
-    LD Scores are miscalibrated and the slope is biased
-  - For traits where a small number of loci capture most heritability, the polygenic signal-to-noise ratio
-    is too low and significant-SNP methods dominate
-  - Biased sampling designs (e.g., covariate-matched case-control) attenuate the genetic correlation estimate
-    even in the absence of sample overlap
-  - Very low heritability or small sample sizes cause the slope to be indistinguishable from zero, yielding
-    uninformative estimates
+  - In recently-admixed populations where the LD reference panel does not match the
+    study population, LD Scores are miscalibrated and the slope is biased
+  - For traits where a small number of loci capture most heritability, the polygenic
+    signal-to-noise ratio is too low and significant-SNP methods dominate
+  - Biased sampling designs (e.g., covariate-matched case-control) attenuate the genetic
+    correlation estimate even in the absence of sample overlap
+  - Very low heritability or small sample sizes cause the slope to be indistinguishable
+    from zero, yielding uninformative estimates
 sources:
 - id: PMC-4797329
   title: An atlas of genetic correlations across human diseases and traits
@@ -188,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

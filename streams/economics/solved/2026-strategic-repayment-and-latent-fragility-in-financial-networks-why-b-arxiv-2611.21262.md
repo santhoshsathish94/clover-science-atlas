@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2611.21262
 kind: solved_problem
-title: 'Strategic Repayment and Latent Fragility in Financial Networks: Why Banks Delay Payments They
-  Can Make'
+title: 'Strategic Repayment and Latent Fragility in Financial Networks: Why Banks
+  Delay Payments They Can Make'
 year: 2026
 streams:
 - economics
@@ -13,143 +13,166 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f714f93e7b7b47923da3a78b0156b801d954e69d27895ed139e16631a352e63e
-one_sentence_insight: A bank can rationally withhold cash it can afford to pay because missed incoming
-  receipts raise its precautionary reserve target, creating a self-reinforcing cycle where reduced outgoing
-  payments cause further missed receipts and even.
-the_trick: Model each bank's optimal reserve as a critical quantile of its funding-need distribution,
-  then show that the affine scale response of funding need to missed receipts yields a piecewise-affine
-  best response with exactly two parameters per bank—a baseline reserve and a confidence sensitivity—that
-  fully determines the clearing rule. This collapses a complex stochastic optimisation into a system of
-  clipped affine equations with an amplification matrix, enabling exact lattice results on equilibrium
-  existence, uniqueness via spectral radius, and SCC-localised multiplicity.
-counterfactual: Without the confidence-dependent reserve channel, a bank's outgoing payment responds one-for-one
-  to received cash with no amplification, and the strategic complementarity that sustains multiple equilibria
-  or system-wide freezes disappears entirely.
+one_sentence_insight: A bank can rationally withhold cash it can afford to pay because
+  missed incoming receipts raise its precautionary reserve target, creating a self-reinforcing
+  cycle where reduced outgoing payments cause further missed receipts and even.
+the_trick: Model each bank's optimal reserve as a critical quantile of its funding-need
+  distribution, then show that the affine scale response of funding need to missed
+  receipts yields a piecewise-affine best response with exactly two parameters per
+  bank—a baseline reserve and a confidence sensitivity—that fully determines the clearing
+  rule. This collapses a complex stochastic optimisation into a system of clipped
+  affine equations with an amplification matrix, enabling exact lattice results on
+  equilibrium existence, uniqueness via spectral radius, and SCC-localised multiplicity.
+counterfactual: Without the confidence-dependent reserve channel, a bank's outgoing
+  payment responds one-for-one to received cash with no amplification, and the strategic
+  complementarity that sustains multiple equilibria or system-wide freezes disappears
+  entirely.
 enabling_conditions:
-- Scale-family assumption on funding need (affine response to missed receipts via fixed coefficient)
-- Two-date settlement timing with a temporary funding need arising between early settlement and deferred
-  obligations
+- Scale-family assumption on funding need (affine response to missed receipts via
+  fixed coefficient)
+- Two-date settlement timing with a temporary funding need arising between early settlement
+  and deferred obligations
 - Strict concavity of the bank's objective in retained reserves
-- Deferral cost (late interest plus private continuation-value loss) strictly below the insurance value
-  threshold
+- Deferral cost (late interest plus private continuation-value loss) strictly below
+  the insurance value threshold
 problem_structure:
-  objects: A directed interbank network of banks with bilateral liabilities, external cash holdings, and
-    total obligations; each bank chooses an early repayment fraction in [0,1]. Funding needs are random
-    variables whose distribution scales affinely with missed incoming receipts.
-  unknown: The equilibrium vector of repayment fractions across all banks, and the exact conditions under
-    which full settlement and system-wide freeze coexist as equilibria on the same network.
-  constraints: Each bank's payment is clipped to [0, available cash]; available cash equals external cash
-    plus incoming payments; desired reserves rise with missed receipts through the confidence channel;
-    the amplification matrix M = (I + D_nu) M_0 governs propagation.
-  objective: Characterise the complete lattice of equilibria of the clipped affine system, prove uniqueness
-    when the spectral radius of M is below one, and localise multiplicity to strongly connected components
-    where the spectral radius exceeds one.
-  regime: Finite interbank networks with fixed bilateral liabilities and opening cash; the regime spans
-    from subcritical (rho < 1, unique equilibrium) to supercritical (rho >= 1, multiple equilibria) propagation
-    of payment delays.
-  invariants: The bilateral liability matrix and external cash vector are fixed; the funding-need shock
-    distribution shape is invariant to counterparty actions (only the scale responds); the clipping operator
-    preserves isotonicity of the best-response map.
+  objects: A directed interbank network of banks with bilateral liabilities, external
+    cash holdings, and total obligations; each bank chooses an early repayment fraction
+    in [0,1]. Funding needs are random variables whose distribution scales affinely
+    with missed incoming receipts.
+  unknown: The equilibrium vector of repayment fractions across all banks, and the
+    exact conditions under which full settlement and system-wide freeze coexist as
+    equilibria on the same network.
+  constraints: Each bank's payment is clipped to [0, available cash]; available cash
+    equals external cash plus incoming payments; desired reserves rise with missed
+    receipts through the confidence channel; the amplification matrix M = (I + D_nu)
+    M_0 governs propagation.
+  objective: Characterise the complete lattice of equilibria of the clipped affine
+    system, prove uniqueness when the spectral radius of M is below one, and localise
+    multiplicity to strongly connected components where the spectral radius exceeds
+    one.
+  regime: Finite interbank networks with fixed bilateral liabilities and opening cash;
+    the regime spans from subcritical (rho < 1, unique equilibrium) to supercritical
+    (rho >= 1, multiple equilibria) propagation of payment delays.
+  invariants: The bilateral liability matrix and external cash vector are fixed; the
+    funding-need shock distribution shape is invariant to counterparty actions (only
+    the scale responds); the clipping operator preserves isotonicity of the best-response
+    map.
 failed_attempts:
 - approach: Eisenberg-Noe proportional-clearing framework
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The proportional-clearing framework treats repayment as purely mechanical—each bank pays
-    as much as resources allow—so it cannot capture deliberate strategic withholding of cash a bank can
-    afford to pay.
+  why_it_failed: The proportional-clearing framework treats repayment as purely mechanical—each
+    bank pays as much as resources allow—so it cannot capture deliberate strategic
+    withholding of cash a bank can afford to pay.
   span: s:003
 - approach: Separate payment-timing incentive models and precautionary reserve models
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Payment-timing incentive models and precautionary reserve models existed separately,
-    but neither derived the repayment rule from optimal reserve choice and then used it to characterise
-    exactly when the same liabilities support both full settlement and a freeze.
+  why_it_failed: Payment-timing incentive models and precautionary reserve models
+    existed separately, but neither derived the repayment rule from optimal reserve
+    choice and then used it to characterise exactly when the same liabilities support
+    both full settlement and a freeze.
   span: s:009
-- approach: Direct modelling of confidence-dependent stress without a tractable link to reserve retention
+- approach: Direct modelling of confidence-dependent stress without a tractable link
+    to reserve retention
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without a tractable link between confidence-dependent stress and the reserve-retention
-    decision, amplification of delays through strategic complementarities could not be quantified, and
-    the coexistence of multiple equilibria could not be pinned down with exact conditions.
+  why_it_failed: Without a tractable link between confidence-dependent stress and
+    the reserve-retention decision, amplification of delays through strategic complementarities
+    could not be quantified, and the coexistence of multiple equilibria could not
+    be pinned down with exact conditions.
   span: s:007
 operator_interface:
   requires:
   - A directed network with known bilateral obligations and opening endowments
-  - Per-node scale-family funding-need distribution with affine response coefficient ψ_i to missed receipts
-  - Per-node cost parameters (δ_i, χ_i) yielding a well-defined critical fractile c_i ∈ (0,1)
+  - Per-node scale-family funding-need distribution with affine response coefficient
+    ψ_i to missed receipts
+  - Per-node cost parameters (δ_i, χ_i) yielding a well-defined critical fractile
+    c_i ∈ (0,1)
   - Clipping operator [0,1] on the best-response map (bounded strategy space)
   produces:
   - A complete lattice of equilibria (least and greatest fixed points guaranteed)
-  - Exact uniqueness condition ρ(M) < 1 on the amplification matrix M = (I + D_ν) M_0
+  - Exact uniqueness condition ρ(M) < 1 on the amplification matrix M = (I + D_ν)
+    M_0
   - SCC-localized decomposition of multiplicity regions
   - Closed-form amplification factor (1 + ν_i) per node quantifying shock propagation
   conflicts_with:
-  - Nonlinear (non-scale-family) stress responses where the affine structure of funding need breaks down
-  - Nodes where δ_i ≥ χ_i (deferral cost exceeds insurance value), collapsing the best response to mechanical
-    proportional clearing
-  - Networks whose topology changes endogenously at fixed bank-level totals, invalidating the fixed M
-    matrix
+  - Nonlinear (non-scale-family) stress responses where the affine structure of funding
+    need breaks down
+  - Nodes where δ_i ≥ χ_i (deferral cost exceeds insurance value), collapsing the
+    best response to mechanical proportional clearing
+  - Networks whose topology changes endogenously at fixed bank-level totals, invalidating
+    the fixed M matrix
 operator_card:
   operator_class: fixed_point_or_contraction
-  abstract_form: 'A system of clipped affine best-response maps on a lattice, where each agent''s optimal
-    action depends on aggregate actions through a confidence-amplified feedback channel, admits a complete
-    lattice of equilibria whose uniqueness is governed by the spectral radius of the amplification matrix.
+  abstract_form: 'A system of clipped affine best-response maps on a lattice, where
+    each agent''s optimal action depends on aggregate actions through a confidence-amplified
+    feedback channel, admits a complete lattice of equilibria whose uniqueness is
+    governed by the spectral radius of the amplification matrix.
 
     '
-  before_state: 'A network of agents with heterogeneous obligations, endowments, and risk parameters,
-    where each agent faces a stochastic funding need that scales affinely with missed incoming payments
-    from neighbours. Without the confidence channel, each agent''s action responds linearly to received
-    resources with no amplification.
+  before_state: 'A network of agents with heterogeneous obligations, endowments, and
+    risk parameters, where each agent faces a stochastic funding need that scales
+    affinely with missed incoming payments from neighbours. Without the confidence
+    channel, each agent''s action responds linearly to received resources with no
+    amplification.
 
     '
-  obstacle: 'Strategic complementarity: an agent''s decision to withhold resources raises neighbours''
-    precautionary targets, which further reduces their payments, which raises the focal agent''s precautionary
-    target—a self-reinforcing loop that can sustain multiple equilibria (including a full freeze) on the
-    same network with the same primitives.
+  obstacle: 'Strategic complementarity: an agent''s decision to withhold resources
+    raises neighbours'' precautionary targets, which further reduces their payments,
+    which raises the focal agent''s precautionary target—a self-reinforcing loop that
+    can sustain multiple equilibria (including a full freeze) on the same network
+    with the same primitives.
 
     '
-  transformation: '(1) Impose a scale-family structure on each agent''s funding-need distribution so that
-    the optimal reserve is a critical fractile of a fixed-shape distribution scaled by missed receipts.
-    (2) Derive a piecewise-affine clipped best response B_i = clip((e_i − h_i + z_i + ν_i z_i) / p_i)
-    with two per-agent parameters (baseline reserve h_i, confidence sensitivity ν_i). (3) Assemble the
-    system B(s) = clip(g + Ms) with amplification matrix M = (I + D_ν) M_0. (4) Apply Knaster–Tarski lattice
-    fixed-point theory to guarantee existence; apply spectral radius condition ρ(M) < 1 for uniqueness;
-    decompose multiplicity by strongly connected components.
+  transformation: '(1) Impose a scale-family structure on each agent''s funding-need
+    distribution so that the optimal reserve is a critical fractile of a fixed-shape
+    distribution scaled by missed receipts. (2) Derive a piecewise-affine clipped
+    best response B_i = clip((e_i − h_i + z_i + ν_i z_i) / p_i) with two per-agent
+    parameters (baseline reserve h_i, confidence sensitivity ν_i). (3) Assemble the
+    system B(s) = clip(g + Ms) with amplification matrix M = (I + D_ν) M_0. (4) Apply
+    Knaster–Tarski lattice fixed-point theory to guarantee existence; apply spectral
+    radius condition ρ(M) < 1 for uniqueness; decompose multiplicity by strongly connected
+    components.
 
     '
-  invariant_exploited: 'The scale-family assumption makes the funding-need distribution''s shape invariant
-    to counterparty actions—only its scale shifts—so the critical fractile c_i = Ḡ_i^{-1}(δ_i / χ_i) is
-    a constant, rendering the best response affine in the state variables before clipping.
+  invariant_exploited: 'The scale-family assumption makes the funding-need distribution''s
+    shape invariant to counterparty actions—only its scale shifts—so the critical
+    fractile c_i = Ḡ_i^{-1}(δ_i / χ_i) is a constant, rendering the best response
+    affine in the state variables before clipping.
 
     '
-  cost_paid: 'The scale-family restriction excludes nonlinear stress responses (e.g., fat-tailed or regime-switching
-    funding needs); the clipping introduces piecewise-linearity that replaces constant interior slopes
-    with one-sided derivatives at boundaries; the spectral-radius uniqueness test requires computing ρ(M)
-    on each SCC, which is O(|SCC|^3) in the worst case.
+  cost_paid: 'The scale-family restriction excludes nonlinear stress responses (e.g.,
+    fat-tailed or regime-switching funding needs); the clipping introduces piecewise-linearity
+    that replaces constant interior slopes with one-sided derivatives at boundaries;
+    the spectral-radius uniqueness test requires computing ρ(M) on each SCC, which
+    is O(|SCC|^3) in the worst case.
 
     '
   preconditions:
-  - Funding need scales affinely with missed receipts (scale-family assumption with fixed coefficient
-    ψ_i)
-  - Deferral cost δ_i is strictly less than insurance value χ_i for each agent (otherwise no strategic
-    deviation)
-  - Strategy space is bounded [0,1] so the clipping operator is well-defined and the map is isotone on
-    a complete lattice
+  - Funding need scales affinely with missed receipts (scale-family assumption with
+    fixed coefficient ψ_i)
+  - Deferral cost δ_i is strictly less than insurance value χ_i for each agent (otherwise
+    no strategic deviation)
+  - Strategy space is bounded [0,1] so the clipping operator is well-defined and the
+    map is isotone on a complete lattice
   - Network topology is fixed during the settlement round (no endogenous rewiring)
   failure_modes:
-  - Nonlinear stress response violates the scale-family assumption, breaking the affine best-response
-    structure and requiring a non-parametric reserve function
-  - δ_i ≥ χ_i for some agent collapses its best response to mechanical proportional clearing, removing
-    the confidence channel for that node
-  - Clipping active at boundaries changes the local slope, so the constant amplification matrix M no longer
-    captures the true Jacobian and the spectral-radius condition becomes only a sufficient (not necessary)
-    uniqueness criterion
-  - Endogenous network rewiring at fixed bank-level totals changes M, potentially sustaining additional
-    partial-freeze equilibria not captured by the original SCC decomposition
+  - Nonlinear stress response violates the scale-family assumption, breaking the affine
+    best-response structure and requiring a non-parametric reserve function
+  - δ_i ≥ χ_i for some agent collapses its best response to mechanical proportional
+    clearing, removing the confidence channel for that node
+  - Clipping active at boundaries changes the local slope, so the constant amplification
+    matrix M no longer captures the true Jacobian and the spectral-radius condition
+    becomes only a sufficient (not necessary) uniqueness criterion
+  - Endogenous network rewiring at fixed bank-level totals changes M, potentially
+    sustaining additional partial-freeze equilibria not captured by the original SCC
+    decomposition
 sources:
 - id: ARXIV-2611.21262
-  title: 'Strategic Repayment and Latent Fragility in Financial Networks: Why Banks Delay Payments They
-    Can Make'
+  title: 'Strategic Repayment and Latent Fragility in Financial Networks: Why Banks
+    Delay Payments They Can Make'
   url: https://arxiv.org/abs/2611.21262
 solves:
 - P-strategic-repayment-and-latent-fragility-in-financial-ne
@@ -195,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

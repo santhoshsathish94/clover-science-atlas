@@ -12,147 +12,172 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ea1661c5535acc14f7711b2721f536455d662a1fb8da0e0a94eb7a6f15413d46
-one_sentence_insight: The CF₂H group acts as a genuine hydrogen bond donor and bioisostere of OH, but
-  its blue-shifting IR signature reveals a fundamentally different electronic mechanism.
-the_trick: Matched molecular pairs—o-nitrophenol vs. o-nitro-α,α-difluorotoluene and their non-hydrogen-bonding
-  para-bromo references—enabled direct side-by-side comparison of CF₂H and OH hydrogen bonding across
-  crystallography, IR, and NMR. The Q descriptor from energy partitioning analysis separated blue-shifting
-  from red-shifting hydrogen bonds by quantifying the near-cancellation of electronegativity-equalization
-  and nuclear-repulsion terms, providing a theoretical framework that explained why CF₂H hydrogen bonding
-  produces frequency-increasing rather than frequency-decreasing IR signatures.
-counterfactual: Without the two fluorine atoms, a plain CH₃ group lacks sufficient C–H acidity and polarity
-  (σI drops from 0.33 toward zero) to act as a hydrogen bond donor at all. Without matched-pair design,
-  confounding effects from adjacent heteroatoms (as in Zafrani et al.'s OCF₂H and SCF₂H measurements)
-  make it impossible to isolate whether the CF₂H group itself or its neighboring atom drives the interaction.
+one_sentence_insight: The CF₂H group acts as a genuine hydrogen bond donor and bioisostere
+  of OH, but its blue-shifting IR signature reveals a fundamentally different electronic
+  mechanism.
+the_trick: Matched molecular pairs—o-nitrophenol vs. o-nitro-α,α-difluorotoluene and
+  their non-hydrogen-bonding para-bromo references—enabled direct side-by-side comparison
+  of CF₂H and OH hydrogen bonding across crystallography, IR, and NMR. The Q descriptor
+  from energy partitioning analysis separated blue-shifting from red-shifting hydrogen
+  bonds by quantifying the near-cancellation of electronegativity-equalization and
+  nuclear-repulsion terms, providing a theoretical framework that explained why CF₂H
+  hydrogen bonding produces frequency-increasing rather than frequency-decreasing
+  IR signatures.
+counterfactual: Without the two fluorine atoms, a plain CH₃ group lacks sufficient
+  C–H acidity and polarity (σI drops from 0.33 toward zero) to act as a hydrogen bond
+  donor at all. Without matched-pair design, confounding effects from adjacent heteroatoms
+  (as in Zafrani et al.'s OCF₂H and SCF₂H measurements) make it impossible to isolate
+  whether the CF₂H group itself or its neighboring atom drives the interaction.
 enabling_conditions:
-- Matched molecular pair design with non-hydrogen-bonding reference compounds to isolate the CF₂H contribution
-- Multi-technique convergence (X-ray crystallography, IR spectroscopy, ¹H and ¹⁹F NMR) on the same molecular
-  series
-- DFT calculations at M06-2X/6-31+G(d,p) level with energy partitioning analysis via the Q descriptor
-- Concentration-dependent NMR studies (1–500 mM) to distinguish intramolecular from intermolecular hydrogen
-  bonding
+- Matched molecular pair design with non-hydrogen-bonding reference compounds to isolate
+  the CF₂H contribution
+- Multi-technique convergence (X-ray crystallography, IR spectroscopy, ¹H and ¹⁹F
+  NMR) on the same molecular series
+- DFT calculations at M06-2X/6-31+G(d,p) level with energy partitioning analysis via
+  the Q descriptor
+- Concentration-dependent NMR studies (1–500 mM) to distinguish intramolecular from
+  intermolecular hydrogen bonding
 problem_structure:
-  objects: Matched pairs of organic molecules differing only in the hydrogen-bond donor group (OH vs.
-    CF₂H), their crystalline dimers, solution-phase conformers, and computed dimer interaction energies
-    partitioned into electronegativity-equalization and nuclear-repulsion components.
-  unknown: Whether CF₂H can function as a hydrogen bond donor comparable to OH, what the fundamental electronic
-    nature of CF₂H hydrogen bonding is (red-shifting vs. blue-shifting), and how it influences conformational
-    preferences in solution.
-  constraints: CF₂H has greater steric bulk (Charton parameter 0.52 vs. 0.32 for OH) and much weaker resonance
-    donation but comparable inductive withdrawal (σI = 0.33 vs. 0.52). The Q descriptor is highly sensitive
-    to the level of theory because near-equal-opposite energy terms nearly cancel. Crystal packing requires
-    ~0.14 Å more space for CF₂H than OH.
-  objective: Establish CF₂H as a bona fide hydrogen bond donor and bioisostere of OH through direct structural,
-    spectroscopic, and computational evidence, and provide a theoretical framework (Q descriptor) that
-    explains the blue-shifting character of CF₂H hydrogen bonds.
-  regime: Condensed phase (crystalline solid and dilute-to-concentrated CHCl₃ solution), ground electronic
-    state, moderate-strength hydrogen bonds (dimerization energies ~3–11 kcal/mol), room temperature.
-  invariants: 'The Q descriptor is negative for all hydrogen-bonding interactions studied, consistent
-    with charge-transfer character. The blue-shifting vs. red-shifting distinction correlates with the
-    magnitude of |Q|: blue-shifting bonds have |Q| >> 100 while red-shifting bonds have |Q| < 50. Intramolecular
-    CF₂H hydrogen bonding produces concentration-independent NMR deshielding.'
+  objects: Matched pairs of organic molecules differing only in the hydrogen-bond
+    donor group (OH vs. CF₂H), their crystalline dimers, solution-phase conformers,
+    and computed dimer interaction energies partitioned into electronegativity-equalization
+    and nuclear-repulsion components.
+  unknown: Whether CF₂H can function as a hydrogen bond donor comparable to OH, what
+    the fundamental electronic nature of CF₂H hydrogen bonding is (red-shifting vs.
+    blue-shifting), and how it influences conformational preferences in solution.
+  constraints: CF₂H has greater steric bulk (Charton parameter 0.52 vs. 0.32 for OH)
+    and much weaker resonance donation but comparable inductive withdrawal (σI = 0.33
+    vs. 0.52). The Q descriptor is highly sensitive to the level of theory because
+    near-equal-opposite energy terms nearly cancel. Crystal packing requires ~0.14
+    Å more space for CF₂H than OH.
+  objective: Establish CF₂H as a bona fide hydrogen bond donor and bioisostere of
+    OH through direct structural, spectroscopic, and computational evidence, and provide
+    a theoretical framework (Q descriptor) that explains the blue-shifting character
+    of CF₂H hydrogen bonds.
+  regime: Condensed phase (crystalline solid and dilute-to-concentrated CHCl₃ solution),
+    ground electronic state, moderate-strength hydrogen bonds (dimerization energies
+    ~3–11 kcal/mol), room temperature.
+  invariants: 'The Q descriptor is negative for all hydrogen-bonding interactions
+    studied, consistent with charge-transfer character. The blue-shifting vs. red-shifting
+    distinction correlates with the magnitude of |Q|: blue-shifting bonds have |Q|
+    >> 100 while red-shifting bonds have |Q| < 50. Intramolecular CF₂H hydrogen bonding
+    produces concentration-independent NMR deshielding.'
 failed_attempts:
-- approach: Gas-phase experiments and argon matrix isolation at 15 K to study CF₂H hydrogen bonding
+- approach: Gas-phase experiments and argon matrix isolation at 15 K to study CF₂H
+    hydrogen bonding
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Gas-phase and cryogenic matrix isolation conditions cannot probe intermolecular CF₂H
-    hydrogen bonding in solution or in the crystalline state with full spectroscopic and structural detail,
-    leaving the condensed-phase behavior uncharacterized.
+  why_it_failed: Gas-phase and cryogenic matrix isolation conditions cannot probe
+    intermolecular CF₂H hydrogen bonding in solution or in the crystalline state with
+    full spectroscopic and structural detail, leaving the condensed-phase behavior
+    uncharacterized.
   span: s:004
-- approach: Indirect inference from red-shifted carbonyl stretching frequencies in solid-state IR spectra
+- approach: Indirect inference from red-shifted carbonyl stretching frequencies in
+    solid-state IR spectra
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Inferring CF₂H hydrogen bonding from carbonyl frequency shifts measures the acceptor
-    response, not the donor interaction directly, and cannot distinguish whether the CF₂H group or other
-    crystal-packing forces drive the observed shifts.
+  why_it_failed: Inferring CF₂H hydrogen bonding from carbonyl frequency shifts measures
+    the acceptor response, not the donor interaction directly, and cannot distinguish
+    whether the CF₂H group or other crystal-packing forces drive the observed shifts.
   span: s:004
-- approach: Zafrani et al. determination of CF₂H hydrogen bond acidity from ¹H NMR chemical shifts of
-    OCF₂H and SCF₂H protons
+- approach: Zafrani et al. determination of CF₂H hydrogen bond acidity from ¹H NMR
+    chemical shifts of OCF₂H and SCF₂H protons
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The influence of neighboring oxygen or sulfur atoms on the measured hydrogen bonding
-    ability may have been considerable, making it unclear whether the CF₂H group itself or the adjacent
-    heteroatom drove the interaction.
+  why_it_failed: The influence of neighboring oxygen or sulfur atoms on the measured
+    hydrogen bonding ability may have been considerable, making it unclear whether
+    the CF₂H group itself or the adjacent heteroatom drove the interaction.
   span: s:005
-- approach: Absence of a theoretical framework to explain blue-shifting IR signatures in CF₂H hydrogen
-    bonds
+- approach: Absence of a theoretical framework to explain blue-shifting IR signatures
+    in CF₂H hydrogen bonds
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Without a quantitative descriptor distinguishing blue-shifting from red-shifting hydrogen
-    bonds, the fundamental nature of CF₂H hydrogen bonding could not be classified or predicted, leaving
-    the mechanism unexplained despite experimental observations of anomalous frequency increases.
+  why_it_failed: Without a quantitative descriptor distinguishing blue-shifting from
+    red-shifting hydrogen bonds, the fundamental nature of CF₂H hydrogen bonding could
+    not be classified or predicted, leaving the mechanism unexplained despite experimental
+    observations of anomalous frequency increases.
   span: s:008
 operator_interface:
   requires:
-  - A matched pair of structurally isosteric systems differing only in the functional group under study,
-    plus a non-interacting reference pair for each
-  - Multiple independent spectroscopic or structural observables sensitive to the interaction (e.g., vibrational
-    frequency shift, NMR chemical shift, crystallographic geometry)
-  - A theoretical energy-partitioning framework capable of decomposing interaction energy into competing
-    terms whose ratio classifies the interaction type
+  - A matched pair of structurally isosteric systems differing only in the functional
+    group under study, plus a non-interacting reference pair for each
+  - Multiple independent spectroscopic or structural observables sensitive to the
+    interaction (e.g., vibrational frequency shift, NMR chemical shift, crystallographic
+    geometry)
+  - A theoretical energy-partitioning framework capable of decomposing interaction
+    energy into competing terms whose ratio classifies the interaction type
   produces:
-  - A diagnostic classification (red-shifting vs. blue-shifting) of the interaction based on the sign
-    and magnitude of a dimensionless energy-partitioning ratio Q
-  - Quantitative energetic comparison between two interaction types via matched-pair differential measurement
-    across independent techniques
+  - A diagnostic classification (red-shifting vs. blue-shifting) of the interaction
+    based on the sign and magnitude of a dimensionless energy-partitioning ratio Q
+  - Quantitative energetic comparison between two interaction types via matched-pair
+    differential measurement across independent techniques
   conflicts_with:
-  - When the two competing energy-partitioning terms are nearly equal in magnitude, the ratio Q becomes
-    numerically unstable and highly sensitive to the level of theory or experimental precision
-  - When steric bulk differences between the matched pair are large enough to perturb the geometry of
-    the interaction, confounding the differential measurement
+  - When the two competing energy-partitioning terms are nearly equal in magnitude,
+    the ratio Q becomes numerically unstable and highly sensitive to the level of
+    theory or experimental precision
+  - When steric bulk differences between the matched pair are large enough to perturb
+    the geometry of the interaction, confounding the differential measurement
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: matched_pair_differential_diagnostic
-  abstract_form: 'Construct structurally matched pairs (one test, one non-interacting reference) for two
-    variants of a system, measure a shared observable differentially across both pairs, and classify the
-    interaction by the sign and magnitude of a dimensionless energy-partitioning ratio that separates
-    two qualitatively distinct regimes.
+  abstract_form: 'Construct structurally matched pairs (one test, one non-interacting
+    reference) for two variants of a system, measure a shared observable differentially
+    across both pairs, and classify the interaction by the sign and magnitude of a
+    dimensionless energy-partitioning ratio that separates two qualitatively distinct
+    regimes.
 
     '
-  before_state: 'Two structurally analogous systems whose interaction with a shared environment produces
-    qualitatively different spectroscopic signatures (frequency shift direction), but no framework exists
-    to explain or predict which regime applies or why.
+  before_state: 'Two structurally analogous systems whose interaction with a shared
+    environment produces qualitatively different spectroscopic signatures (frequency
+    shift direction), but no framework exists to explain or predict which regime applies
+    or why.
 
     '
-  obstacle: 'The interaction produces a counter-intuitive observable signature (frequency increase rather
-    than decrease) compared to the well-studied case, and prior measurement approaches (gas-phase, matrix
-    isolation, indirect inference) cannot disentangle whether the interacting group itself or an adjacent
-    substituent drives the effect.
+  obstacle: 'The interaction produces a counter-intuitive observable signature (frequency
+    increase rather than decrease) compared to the well-studied case, and prior measurement
+    approaches (gas-phase, matrix isolation, indirect inference) cannot disentangle
+    whether the interacting group itself or an adjacent substituent drives the effect.
 
     '
-  transformation: '(1) Design matched pairs isolating the variable of interest while holding the scaffold
-    constant; (2) measure the same observable across all four systems (two test + two reference) using
-    multiple independent techniques; (3) compute a dimensionless energy-partitioning ratio Q = (numerator
-    term) / (denominator term) whose sign is universal but whose magnitude discriminates between the two
+  transformation: '(1) Design matched pairs isolating the variable of interest while
+    holding the scaffold constant; (2) measure the same observable across all four
+    systems (two test + two reference) using multiple independent techniques; (3)
+    compute a dimensionless energy-partitioning ratio Q = (numerator term) / (denominator
+    term) whose sign is universal but whose magnitude discriminates between the two
     interaction regimes.
 
     '
-  invariant_exploited: 'The energy-partitioning decomposition guarantees that the numerator and denominator
-    terms have opposite signs for all charge-transfer-dominated interactions, making Q universally negative;
-    the magnitude |Q| then serves as a regime discriminator because one regime is characterized by near-cancellation
+  invariant_exploited: 'The energy-partitioning decomposition guarantees that the
+    numerator and denominator terms have opposite signs for all charge-transfer-dominated
+    interactions, making Q universally negative; the magnitude |Q| then serves as
+    a regime discriminator because one regime is characterized by near-cancellation
     of the two terms (large |Q|) while the other is not (small |Q|).
 
     '
-  cost_paid: 'Requires four synthesized compounds per comparison (two test + two reference); the energy-partitioning
-    ratio Q is numerically sensitive to the level of theory when |Q| is large because near-equal-opposite
-    terms amplify computational error; steric bulk differences between matched variants may require additional
-    geometric correction.
+  cost_paid: 'Requires four synthesized compounds per comparison (two test + two reference);
+    the energy-partitioning ratio Q is numerically sensitive to the level of theory
+    when |Q| is large because near-equal-opposite terms amplify computational error;
+    steric bulk differences between matched variants may require additional geometric
+    correction.
 
     '
   preconditions:
-  - Two system variants must be structurally isosteric (similar size, similar electronic character) so
-    that the matched-pair differential isolates the interaction variable
-  - A non-interacting reference variant must be synthesizable for each test variant to serve as a baseline
-  - At least two independent observables must be available to cross-validate the interaction assignment
-  - A theoretical framework must exist that decomposes the interaction energy into at least two competing
-    terms of opposite sign
+  - Two system variants must be structurally isosteric (similar size, similar electronic
+    character) so that the matched-pair differential isolates the interaction variable
+  - A non-interacting reference variant must be synthesizable for each test variant
+    to serve as a baseline
+  - At least two independent observables must be available to cross-validate the interaction
+    assignment
+  - A theoretical framework must exist that decomposes the interaction energy into
+    at least two competing terms of opposite sign
   failure_modes:
-  - When the two competing energy terms are nearly equal in magnitude, Q becomes numerically unstable
-    and cannot be reliably assigned (as noted for certain dimer geometries)
-  - When steric bulk differences between matched variants exceed ~0.14 Å, the differential measurement
-    is confounded by packing or conformational effects unrelated to the interaction
-  - When only a single observable is available, the interaction classification cannot be cross-validated
-    and may reflect an artifact of that specific probe
+  - When the two competing energy terms are nearly equal in magnitude, Q becomes numerically
+    unstable and cannot be reliably assigned (as noted for certain dimer geometries)
+  - When steric bulk differences between matched variants exceed ~0.14 Å, the differential
+    measurement is confounded by packing or conformational effects unrelated to the
+    interaction
+  - When only a single observable is available, the interaction classification cannot
+    be cross-validated and may reflect an artifact of that specific probe
 sources:
 - id: PMC-6535088
   title: CF 2 H, a Hydrogen Bond Donor
@@ -195,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

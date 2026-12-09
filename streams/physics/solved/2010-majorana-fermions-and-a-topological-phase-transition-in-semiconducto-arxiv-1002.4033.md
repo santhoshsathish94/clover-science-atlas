@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1002.4033
 kind: solved_problem
-title: Majorana Fermions and a Topological Phase Transition in Semiconductor-Superconductor Heterostructures
+title: Majorana Fermions and a Topological Phase Transition in Semiconductor-Superconductor
+  Heterostructures
 year: 2010
 streams:
 - physics
@@ -12,143 +13,166 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f56da5ce51cff83e915d83d663c1613c7dd40443b94ab923ed15084edad108f8
-one_sentence_insight: A semiconductor nanowire with strong spin-orbit coupling, proximity-induced s-wave
-  pairing, and an in-plane Zeeman field undergoes a topological phase transition detectable by counting
-  odd versus even zero-energy Andreev crossings.
-the_trick: At superconducting phase difference φ = π the Bogoliubov–de Gennes Hamiltonian becomes purely
-  real, and particle-hole symmetry (σ_y τ_y) forces the four-component Nambu spinor to factorize into
-  v = λ u with λ = ±1, collapsing the 4×4 eigenvalue problem to a 2×2 matrix. The resulting discriminant
-  C₀ = μ² + Δ₀² − V_x² cleanly separates the trivial phase (C₀ > 0, even zero-energy crossings) from the
-  topological phase (C₀ < 0, odd zero-energy crossings), providing a single-number topological invariant.
-counterfactual: Without particle-hole symmetry reducing the BdG system from 4×4 to 2×2, the discriminant
-  C₀ would not emerge as a clean sign-discriminating parameter, and no simple invariant would distinguish
-  the two phases. One would be left with a full four-band root-finding problem whose decaying-solution
-  count does not flip in a controlled, measurable way.
+one_sentence_insight: A semiconductor nanowire with strong spin-orbit coupling, proximity-induced
+  s-wave pairing, and an in-plane Zeeman field undergoes a topological phase transition
+  detectable by counting odd versus even zero-energy Andreev crossings.
+the_trick: At superconducting phase difference φ = π the Bogoliubov–de Gennes Hamiltonian
+  becomes purely real, and particle-hole symmetry (σ_y τ_y) forces the four-component
+  Nambu spinor to factorize into v = λ u with λ = ±1, collapsing the 4×4 eigenvalue
+  problem to a 2×2 matrix. The resulting discriminant C₀ = μ² + Δ₀² − V_x² cleanly
+  separates the trivial phase (C₀ > 0, even zero-energy crossings) from the topological
+  phase (C₀ < 0, odd zero-energy crossings), providing a single-number topological
+  invariant.
+counterfactual: Without particle-hole symmetry reducing the BdG system from 4×4 to
+  2×2, the discriminant C₀ would not emerge as a clean sign-discriminating parameter,
+  and no simple invariant would distinguish the two phases. One would be left with
+  a full four-band root-finding problem whose decaying-solution count does not flip
+  in a controlled, measurable way.
 enabling_conditions:
-- Strong Rashba spin-orbit coupling α in the semiconductor (e.g., InAs) to create helical bands.
-- Large g-factor mismatch between superconductor (g_Nb ~ 1) and semiconductor (g_InAs ≲ 35) so that in-plane
-  field B_x ≲ 0.1 T opens a Zeeman gap V_x ≲ 1 K in the wire without suppressing superconductivity in
-  Nb (H_c^Nb ~ 0.2 T).
-- Proximity-induced s-wave pairing Δ₀ at a clean short junction (L ≪ ξ) forming a domain wall.
-- Embedding the wire in a SQUID loop so the Josephson current I_n = −(2e/ℏ) ∂E_n(φ)/∂φ is measurable as
-  a transport readout.
-- Particle-hole symmetry Θ = σ_y τ_y K preserved to protect the zero-energy Majorana crossing.
+- Strong Rashba spin-orbit coupling α in the semiconductor (e.g., InAs) to create
+  helical bands.
+- Large g-factor mismatch between superconductor (g_Nb ~ 1) and semiconductor (g_InAs
+  ≲ 35) so that in-plane field B_x ≲ 0.1 T opens a Zeeman gap V_x ≲ 1 K in the wire
+  without suppressing superconductivity in Nb (H_c^Nb ~ 0.2 T).
+- Proximity-induced s-wave pairing Δ₀ at a clean short junction (L ≪ ξ) forming a
+  domain wall.
+- Embedding the wire in a SQUID loop so the Josephson current I_n = −(2e/ℏ) ∂E_n(φ)/∂φ
+  is measurable as a transport readout.
+- Particle-hole symmetry Θ = σ_y τ_y K preserved to protect the zero-energy Majorana
+  crossing.
 problem_structure:
-  objects: One-dimensional semiconductor nanowire described by a Bogoliubov–de Gennes (BdG) Hamiltonian
-    with Rashba spin-orbit coupling α, chemical potential μ, Zeeman field V_x, and spatially varying proximity-induced
-    s-wave pairing Δ(x) with phase φ across a junction at x = L. The Nambu spinor Ψ = (u_↑, u_↓, v_↓,
-    −v_↑) lives in a four-component particle-hole space.
-  unknown: Whether the system is in a topological phase hosting zero-energy Majorana bound states or a
-    trivial phase without them, determined by the sign of the discriminant C₀ = μ² + Δ₀² − V_x² and equivalently
-    by the parity (odd vs. even) of zero-energy Andreev bound-state crossings as φ is threaded through
-    0 to 2π.
-  constraints: Particle-hole symmetry Θ = σ_y τ_y K must be preserved. The superconductor must remain
-    superconducting (B_x below H_c^Nb). The wire must be in the quasi-1D regime with the in-plane field
-    opening a gap at zero momentum to eliminate fermion doubling. The junction must be short (L ≪ ξ) to
-    form a clean domain wall, and the wire segments must be long (L₁ ≫ ξ) so Majorana tunneling is negligible.
-  objective: Identify a tunable topological phase boundary (C₀ = 0) and provide a direct transport signature—odd
-    versus even zero-energy Andreev crossings and the fractional Josephson current—to experimentally distinguish
-    the topological phase from the trivial phase.
-  regime: Quasi-one-dimensional semiconductor with strong Rashba spin-orbit coupling, proximitized by
-    a conventional s-wave superconductor, at temperatures well below the induced pairing gap, in the clean
-    or weakly disordered limit, with wire length much longer than the superconducting coherence length.
-  invariants: The topological invariant sign(C₀) = sign(μ² + Δ₀² − V_x²) is quantized and robust to continuous
-    deformations that do not close the bulk gap. The parity of zero-energy Andreev crossings (odd in topological,
-    even in trivial) is protected by particle-hole symmetry. The root-product constraint ∏ z_i = 4C₀ with
-    ∑ z_i = 0 from the quartic characteristic equation is exact.
+  objects: One-dimensional semiconductor nanowire described by a Bogoliubov–de Gennes
+    (BdG) Hamiltonian with Rashba spin-orbit coupling α, chemical potential μ, Zeeman
+    field V_x, and spatially varying proximity-induced s-wave pairing Δ(x) with phase
+    φ across a junction at x = L. The Nambu spinor Ψ = (u_↑, u_↓, v_↓, −v_↑) lives
+    in a four-component particle-hole space.
+  unknown: Whether the system is in a topological phase hosting zero-energy Majorana
+    bound states or a trivial phase without them, determined by the sign of the discriminant
+    C₀ = μ² + Δ₀² − V_x² and equivalently by the parity (odd vs. even) of zero-energy
+    Andreev bound-state crossings as φ is threaded through 0 to 2π.
+  constraints: Particle-hole symmetry Θ = σ_y τ_y K must be preserved. The superconductor
+    must remain superconducting (B_x below H_c^Nb). The wire must be in the quasi-1D
+    regime with the in-plane field opening a gap at zero momentum to eliminate fermion
+    doubling. The junction must be short (L ≪ ξ) to form a clean domain wall, and
+    the wire segments must be long (L₁ ≫ ξ) so Majorana tunneling is negligible.
+  objective: Identify a tunable topological phase boundary (C₀ = 0) and provide a
+    direct transport signature—odd versus even zero-energy Andreev crossings and the
+    fractional Josephson current—to experimentally distinguish the topological phase
+    from the trivial phase.
+  regime: Quasi-one-dimensional semiconductor with strong Rashba spin-orbit coupling,
+    proximitized by a conventional s-wave superconductor, at temperatures well below
+    the induced pairing gap, in the clean or weakly disordered limit, with wire length
+    much longer than the superconducting coherence length.
+  invariants: The topological invariant sign(C₀) = sign(μ² + Δ₀² − V_x²) is quantized
+    and robust to continuous deformations that do not close the bulk gap. The parity
+    of zero-energy Andreev crossings (odd in topological, even in trivial) is protected
+    by particle-hole symmetry. The root-product constraint ∏ z_i = 4C₀ with ∑ z_i
+    = 0 from the quartic characteristic equation is exact.
 failed_attempts:
-- approach: Heterostructure proposal by Sau et al. and Alicea without a concrete experimental read-out
-    scheme
+- approach: Heterostructure proposal by Sau et al. and Alicea without a concrete experimental
+    read-out scheme
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The original proposals for a semiconductor-superconductor heterostructure lacked a concrete
-    transport or spectroscopic signature that could unambiguously distinguish the topological phase from
-    the trivial phase, leaving no experimental handle to confirm or refute the predicted Majorana modes.
+  why_it_failed: The original proposals for a semiconductor-superconductor heterostructure
+    lacked a concrete transport or spectroscopic signature that could unambiguously
+    distinguish the topological phase from the trivial phase, leaving no experimental
+    handle to confirm or refute the predicted Majorana modes.
   span: s:004
-- approach: Applying a uniform in-plane magnetic field without accounting for g-factor mismatch
+- approach: Applying a uniform in-plane magnetic field without accounting for g-factor
+    mismatch
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The in-plane field needed to open a Zeeman gap in the semiconductor would simultaneously
-    suppress superconductivity in the superconductor unless the large g-factor mismatch (g_Nb ~ 1 versus
-    g_InAs ≲ 35) is exploited, restricting B_x to ≲ 0.1 T to keep Nb superconducting while still opening
-    a usable Zeeman gap in the wire.
+  why_it_failed: The in-plane field needed to open a Zeeman gap in the semiconductor
+    would simultaneously suppress superconductivity in the superconductor unless the
+    large g-factor mismatch (g_Nb ~ 1 versus g_InAs ≲ 35) is exploited, restricting
+    B_x to ≲ 0.1 T to keep Nb superconducting while still opening a usable Zeeman
+    gap in the wire.
   span: s:005
 - approach: Quasi-1D geometry without eliminating fermion doubling
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: In a quasi-one-dimensional geometry, multiple Fermi points produce fermion doubling that
-    confounds the identification of a single pair of Majorana modes; the in-plane magnetic field must
-    open a gap at zero momentum to lift the degeneracy and isolate the topological sector.
+  why_it_failed: In a quasi-one-dimensional geometry, multiple Fermi points produce
+    fermion doubling that confounds the identification of a single pair of Majorana
+    modes; the in-plane magnetic field must open a gap at zero momentum to lift the
+    degeneracy and isolate the topological sector.
   span: s:005
 operator_interface:
   requires:
-  - A BdG-type Hamiltonian possessing an anti-unitary particle-hole symmetry that renders the matrix real
-    at a specific phase value
-  - A tunable control parameter (Zeeman field, gate voltage, or coupling strength) that continuously drives
-    a discriminant through zero
-  - A spatial junction or domain wall where boundary conditions connect two distinct bulk regions
+  - A BdG-type Hamiltonian possessing an anti-unitary particle-hole symmetry that
+    renders the matrix real at a specific phase value
+  - A tunable control parameter (Zeeman field, gate voltage, or coupling strength)
+    that continuously drives a discriminant through zero
+  - A spatial junction or domain wall where boundary conditions connect two distinct
+    bulk regions
   produces:
-  - A sign-definite topological discriminant whose sign change counts as a parity flip in the zero-energy
-    spectral crossings
-  - A transport observable (Josephson current phase dependence) that is maximal or vanishing depending
-    on the topological sector
+  - A sign-definite topological discriminant whose sign change counts as a parity
+    flip in the zero-energy spectral crossings
+  - A transport observable (Josephson current phase dependence) that is maximal or
+    vanishing depending on the topological sector
   conflicts_with:
-  - When the control parameter cannot be tuned independently in one subsystem without suppressing the
-    order parameter in the coupled subsystem (e.g., insufficient g-factor mismatch)
-  - When finite-size overlap of boundary-localized modes lifts the zero-energy degeneracy, destroying
-    the parity-counting readout
+  - When the control parameter cannot be tuned independently in one subsystem without
+    suppressing the order parameter in the coupled subsystem (e.g., insufficient g-factor
+    mismatch)
+  - When finite-size overlap of boundary-localized modes lifts the zero-energy degeneracy,
+    destroying the parity-counting readout
 operator_card:
   operator_class: symmetry_annihilation
-  abstract_form: 'An anti-unitary symmetry constraint at a special parameter value reduces a 4-component
-    eigenvalue problem to a 2-component one, yielding a scalar discriminant whose sign change counts the
-    parity of zero-energy bound-state crossings at a domain wall.
+  abstract_form: 'An anti-unitary symmetry constraint at a special parameter value
+    reduces a 4-component eigenvalue problem to a 2-component one, yielding a scalar
+    discriminant whose sign change counts the parity of zero-energy bound-state crossings
+    at a domain wall.
 
     '
-  before_state: 'A coupled two-region system described by a 4×4 matrix eigenvalue problem with a continuous
-    tunable parameter, where the topological phase boundary is not analytically identifiable from the
-    full spectrum.
+  before_state: 'A coupled two-region system described by a 4×4 matrix eigenvalue
+    problem with a continuous tunable parameter, where the topological phase boundary
+    is not analytically identifiable from the full spectrum.
 
     '
-  obstacle: 'The full 4-component problem does not admit a simple scalar order parameter distinguishing
-    topologically distinct phases; direct spectral analysis of the 4×4 BdG matrix does not reveal a clean
-    parity-counting invariant for zero-energy states at the junction.
+  obstacle: 'The full 4-component problem does not admit a simple scalar order parameter
+    distinguishing topologically distinct phases; direct spectral analysis of the
+    4×4 BdG matrix does not reveal a clean parity-counting invariant for zero-energy
+    states at the junction.
 
     '
-  transformation: 'At the special phase value where the Hamiltonian becomes real, the anti-unitary particle-hole
-    symmetry forces a factorization v = λu (λ = ±1), reducing the 4×4 characteristic equation to a 2×2
-    problem whose root-product constraint ∏z_i = 4C₀ yields a single scalar discriminant C₀ whose sign
-    determines the number of decaying solutions and hence the parity of zero-energy crossings.
+  transformation: 'At the special phase value where the Hamiltonian becomes real,
+    the anti-unitary particle-hole symmetry forces a factorization v = λu (λ = ±1),
+    reducing the 4×4 characteristic equation to a 2×2 problem whose root-product constraint
+    ∏z_i = 4C₀ yields a single scalar discriminant C₀ whose sign determines the number
+    of decaying solutions and hence the parity of zero-energy crossings.
 
     '
-  invariant_exploited: 'Anti-unitary particle-hole symmetry Θ = σ_y τ_y K at φ = π, which constrains the
-    Nambu spinor to a real subspace and halves the matrix dimension, making the discriminant C₀ = μ² +
-    Δ² − V_x² the sole topological invariant.
+  invariant_exploited: 'Anti-unitary particle-hole symmetry Θ = σ_y τ_y K at φ = π,
+    which constrains the Nambu spinor to a real subspace and halves the matrix dimension,
+    making the discriminant C₀ = μ² + Δ² − V_x² the sole topological invariant.
 
     '
-  cost_paid: 'The reduction is exact only at the single phase value φ = π; away from φ = π the full 4×4
-    problem must be solved. The scheme also requires a large g-factor mismatch between the two materials
-    so the control parameter can be tuned in one subsystem without destroying the order parameter in the
-    other, and requires the wire length to satisfy L₁ ≫ ξ to suppress spurious Majorana hybridization.
+  cost_paid: 'The reduction is exact only at the single phase value φ = π; away from
+    φ = π the full 4×4 problem must be solved. The scheme also requires a large g-factor
+    mismatch between the two materials so the control parameter can be tuned in one
+    subsystem without destroying the order parameter in the other, and requires the
+    wire length to satisfy L₁ ≫ ξ to suppress spurious Majorana hybridization.
 
     '
   preconditions:
-  - The Hamiltonian must possess an anti-unitary particle-hole symmetry that becomes manifest (renders
-    the matrix real) at a specific accessible parameter value
-  - A continuous control parameter must exist that can drive the discriminant through zero without closing
-    the bulk gap in the coupled subsystem
-  - The junction must form a clean domain wall (spatial extent much less than the coherence length) so
-    that boundary-localized zero modes are well-separated
+  - The Hamiltonian must possess an anti-unitary particle-hole symmetry that becomes
+    manifest (renders the matrix real) at a specific accessible parameter value
+  - A continuous control parameter must exist that can drive the discriminant through
+    zero without closing the bulk gap in the coupled subsystem
+  - The junction must form a clean domain wall (spatial extent much less than the
+    coherence length) so that boundary-localized zero modes are well-separated
   failure_modes:
-  - If the control parameter simultaneously suppresses the order parameter in the coupled subsystem (e.g.,
-    magnetic field exceeding the critical field of the superconductor), the BdG framework breaks down
-    before the topological transition is reached
-  - If the wire is too short, overlapping boundary modes lift the zero-energy degeneracy and the parity-counting
-    readout becomes ambiguous
-  - If particle-hole symmetry is broken (e.g., by disorder that does not preserve the BdG structure),
-    the 4×4-to-2×2 reduction fails and no clean scalar discriminant emerges
+  - If the control parameter simultaneously suppresses the order parameter in the
+    coupled subsystem (e.g., magnetic field exceeding the critical field of the superconductor),
+    the BdG framework breaks down before the topological transition is reached
+  - If the wire is too short, overlapping boundary modes lift the zero-energy degeneracy
+    and the parity-counting readout becomes ambiguous
+  - If particle-hole symmetry is broken (e.g., by disorder that does not preserve
+    the BdG structure), the 4×4-to-2×2 reduction fails and no clean scalar discriminant
+    emerges
 sources:
 - id: ARXIV-1002.4033
-  title: Majorana Fermions and a Topological Phase Transition in Semiconductor-Superconductor Heterostructures
+  title: Majorana Fermions and a Topological Phase Transition in Semiconductor-Superconductor
+    Heterostructures
   url: https://doi.org/10.1103/physrevlett.105.077001
 solves:
 - P-majorana-fermions-and-a-topological-phase-transition-in-
@@ -191,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

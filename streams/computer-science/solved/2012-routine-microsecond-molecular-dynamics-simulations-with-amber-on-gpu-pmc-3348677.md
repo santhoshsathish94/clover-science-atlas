@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3348677
 kind: solved_problem
-title: Routine Microsecond Molecular Dynamics Simulations with AMBER on GPUs. 1. Generalized Born
+title: Routine Microsecond Molecular Dynamics Simulations with AMBER on GPUs. 1. Generalized
+  Born
 year: 2012
 streams:
 - computer-science
@@ -12,170 +13,191 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: b3d97722ae7cd0421fdd1d2916e24cb16c489929b8f9cb05284368aa51819681
-one_sentence_insight: Porting the entire molecular dynamics loop onto CUDA GPUs with mixed-precision force
-  accumulation enables microsecond biomolecular simulations on a single desktop workstation.
-the_trick: The implementation computes nonbonded force contributions in single precision for speed but
-  accumulates them into double-precision registers, preventing the rounding-error drift that destabilizes
-  purely single-precision simulations. The full MD loop—including SHAKE constraints, Langevin thermostats,
-  and time-step integration—runs on the GPU to eliminate costly CPU-GPU communication over the PCIe bus.
-counterfactual: Without the double-precision accumulator, purely single-precision force summation causes
-  catastrophic cancellation when small contributions fall below the ULP of a large running total, leading
-  to energy non-conservation and trajectory instability in NVE ensembles. Conversely, full double-precision
-  computation on contemporary GPUs incurs severe throughput penalties due to the much lower DP-to-SP ratio
-  on those architectures.
+one_sentence_insight: Porting the entire molecular dynamics loop onto CUDA GPUs with
+  mixed-precision force accumulation enables microsecond biomolecular simulations
+  on a single desktop workstation.
+the_trick: The implementation computes nonbonded force contributions in single precision
+  for speed but accumulates them into double-precision registers, preventing the rounding-error
+  drift that destabilizes purely single-precision simulations. The full MD loop—including
+  SHAKE constraints, Langevin thermostats, and time-step integration—runs on the GPU
+  to eliminate costly CPU-GPU communication over the PCIe bus.
+counterfactual: Without the double-precision accumulator, purely single-precision
+  force summation causes catastrophic cancellation when small contributions fall below
+  the ULP of a large running total, leading to energy non-conservation and trajectory
+  instability in NVE ensembles. Conversely, full double-precision computation on contemporary
+  GPUs incurs severe throughput penalties due to the much lower DP-to-SP ratio on
+  those architectures.
 enabling_conditions:
-- CUDA architecture exposing fine-grained SIMD parallelism suitable for mapping MD force-evaluation threads
-  to GPU warps
-- Mixed-precision arithmetic support allowing single-precision computation with double-precision accumulation
-  in GPU kernels
-- Pre-existing Fortran MD codebase (PMEMD) extensible via conditional-compilation directives without full
-  rewrite
-- CURAND library providing deterministic parallel random number generation for reproducible stochastic
-  thermostats
-- Mass-market GPU availability in standard workstations, eliminating the need for custom supercomputing
-  hardware
+- CUDA architecture exposing fine-grained SIMD parallelism suitable for mapping MD
+  force-evaluation threads to GPU warps
+- Mixed-precision arithmetic support allowing single-precision computation with double-precision
+  accumulation in GPU kernels
+- Pre-existing Fortran MD codebase (PMEMD) extensible via conditional-compilation
+  directives without full rewrite
+- CURAND library providing deterministic parallel random number generation for reproducible
+  stochastic thermostats
+- Mass-market GPU availability in standard workstations, eliminating the need for
+  custom supercomputing hardware
 problem_structure:
-  objects: Atomic trajectories of biomolecular systems (300–30,000 atoms) evolving under Newtonian equations
-    of motion with implicit-solvent (Generalized Born) forces, bonded constraints (SHAKE), and stochastic
-    thermostats (Langevin).
-  unknown: The time-evolved positions and velocities of all atoms over microsecond timescales, computed
-    as a sequence of discrete force-evaluation and integration steps.
-  constraints: Force evaluation must conserve energy in NVE ensembles to numerical precision matching
-    double-precision CPU codes; SHAKE constraint residuals must remain below 10⁻⁶ Å; system size is bounded
-    by GPU device memory due to O(N²) nonbonded interaction buffers.
-  objective: Maximize simulation throughput (nanoseconds per day) on a single GPU while maintaining numerical
-    stability equivalent to full double-precision reference implementations.
-  regime: Microsecond-timescale biomolecular MD with 10³–10⁴ atoms on commodity GPU hardware (pre-Fermi
-    and Fermi architectures), where single-GPU strong scaling is the target rather than weak scaling across
-    clusters.
-  invariants: Total energy in NVE microcanonical ensemble; bond-length constraints enforced by SHAKE;
-    reproducibility of stochastic trajectories via deterministic RNG seeding.
+  objects: Atomic trajectories of biomolecular systems (300–30,000 atoms) evolving
+    under Newtonian equations of motion with implicit-solvent (Generalized Born) forces,
+    bonded constraints (SHAKE), and stochastic thermostats (Langevin).
+  unknown: The time-evolved positions and velocities of all atoms over microsecond
+    timescales, computed as a sequence of discrete force-evaluation and integration
+    steps.
+  constraints: Force evaluation must conserve energy in NVE ensembles to numerical
+    precision matching double-precision CPU codes; SHAKE constraint residuals must
+    remain below 10⁻⁶ Å; system size is bounded by GPU device memory due to O(N²)
+    nonbonded interaction buffers.
+  objective: Maximize simulation throughput (nanoseconds per day) on a single GPU
+    while maintaining numerical stability equivalent to full double-precision reference
+    implementations.
+  regime: Microsecond-timescale biomolecular MD with 10³–10⁴ atoms on commodity GPU
+    hardware (pre-Fermi and Fermi architectures), where single-GPU strong scaling
+    is the target rather than weak scaling across clusters.
+  invariants: Total energy in NVE microcanonical ensemble; bond-length constraints
+    enforced by SHAKE; reproducibility of stochastic trajectories via deterministic
+    RNG seeding.
 failed_attempts:
 - approach: Custom-purpose MD hardware (Anton, FASTRUN, MDGRAPE, ATOMS)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These specialized machines were prohibitively expensive and unavailable as standard workstation
-    equipment, which prevented sustained community development and limited their impact to a handful of
-    groups.
+  why_it_failed: These specialized machines were prohibitively expensive and unavailable
+    as standard workstation equipment, which prevented sustained community development
+    and limited their impact to a handful of groups.
   span: s:004
 - approach: GPU programming via graphics pipelines (OpenGL/DirectX)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Describing scientific algorithms through graphics APIs required extensive 3D graphics
-    expertise and was hardware-specific, making it impractical for general-purpose MD computation.
+  why_it_failed: Describing scientific algorithms through graphics APIs required extensive
+    3D graphics expertise and was hardware-specific, making it impractical for general-purpose
+    MD computation.
   span: s:017
 - approach: Full single-precision GPU computation (SPSP model)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Accumulating single-precision force contributions into a single-precision running total
-    causes sub-ULP contributions to be silently discarded, leading to substantial energy drift and trajectory
-    instabilities in NVE simulations.
+  why_it_failed: Accumulating single-precision force contributions into a single-precision
+    running total causes sub-ULP contributions to be silently discarded, leading to
+    substantial energy drift and trajectory instabilities in NVE simulations.
   span: s:040
 - approach: Full double-precision GPU computation (DPDP model)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Contemporary GPU architectures offered significantly reduced double-precision throughput
-    relative to single precision, making full DP computation incur severe performance penalties that negated
-    the GPU advantage.
+  why_it_failed: Contemporary GPU architectures offered significantly reduced double-precision
+    throughput relative to single precision, making full DP computation incur severe
+    performance penalties that negated the GPU advantage.
   span: s:016
 operator_interface:
   requires:
-  - A fine-grained parallelizable computation whose per-element work is arithmetic-dense and embarrassingly
-    parallel across independent units
-  - A target accelerator with high single-precision throughput but limited or absent double-precision
-    throughput
-  - An existing serial reference implementation in a high-level language that can be extended with device
-    kernels via conditional compilation
-  - A problem where the dominant cost is local computation (O(N²) or O(N·k) neighbor lists) rather than
-    inter-node communication
+  - A fine-grained parallelizable computation whose per-element work is arithmetic-dense
+    and embarrassingly parallel across independent units
+  - A target accelerator with high single-precision throughput but limited or absent
+    double-precision throughput
+  - An existing serial reference implementation in a high-level language that can
+    be extended with device kernels via conditional compilation
+  - A problem where the dominant cost is local computation (O(N²) or O(N·k) neighbor
+    lists) rather than inter-node communication
   produces:
-  - Numerically stable force/gradient accumulation matching double-precision reference energy conservation
-    in microcanonical ensembles
-  - Transparent drop-in acceleration where the user-facing interface is unchanged (only the executable
-    name differs)
-  - Deterministic and reproducible stochastic components (thermostats, random forces) across runs via
-    parallelized RNG
+  - Numerically stable force/gradient accumulation matching double-precision reference
+    energy conservation in microcanonical ensembles
+  - Transparent drop-in acceleration where the user-facing interface is unchanged
+    (only the executable name differs)
+  - Deterministic and reproducible stochastic components (thermostats, random forces)
+    across runs via parallelized RNG
   conflicts_with:
-  - Systems whose working set exceeds device global memory capacity (O(N²) buffers cap system size)
-  - Algorithms requiring iterative constraint solves at sub-float32-ULP tolerances unless those sub-steps
-    are explicitly promoted to double precision
-  - Multi-device scaling where inter-device communication latency dominates local compute time
+  - Systems whose working set exceeds device global memory capacity (O(N²) buffers
+    cap system size)
+  - Algorithms requiring iterative constraint solves at sub-float32-ULP tolerances
+    unless those sub-steps are explicitly promoted to double precision
+  - Multi-device scaling where inter-device communication latency dominates local
+    compute time
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A computationally intensive iterative simulation is reduced to a unified device-kernel
-    interface by (a) mapping fine-grained parallel work units onto SIMD thread blocks, (b) adopting a
-    mixed-precision strategy where per-element contributions are computed in low precision but accumulated
-    in high precision to preserve numerical stability, and (c) wrapping the entire computation loop—including
-    constraints, thermostats, and integration—inside device kernels to minimize host-device communication,
-    thereby making a previously supercomputer-only workload runnable on commodity hardware with a transparent
-    interface change.
+  abstract_form: 'A computationally intensive iterative simulation is reduced to a
+    unified device-kernel interface by (a) mapping fine-grained parallel work units
+    onto SIMD thread blocks, (b) adopting a mixed-precision strategy where per-element
+    contributions are computed in low precision but accumulated in high precision
+    to preserve numerical stability, and (c) wrapping the entire computation loop—including
+    constraints, thermostats, and integration—inside device kernels to minimize host-device
+    communication, thereby making a previously supercomputer-only workload runnable
+    on commodity hardware with a transparent interface change.
 
     '
-  before_state: 'A fine-grained parallel iterative computation (millions of interacting units, millions
-    of time steps) that requires double-precision arithmetic for numerical stability but whose only available
-    high-performance execution targets are expensive, custom-built hardware or large CPU clusters with
-    specialized interconnects. Commodity accelerators exist but are programmable only through graphics-specific
-    abstractions and lack sufficient double-precision throughput.
+  before_state: 'A fine-grained parallel iterative computation (millions of interacting
+    units, millions of time steps) that requires double-precision arithmetic for numerical
+    stability but whose only available high-performance execution targets are expensive,
+    custom-built hardware or large CPU clusters with specialized interconnects. Commodity
+    accelerators exist but are programmable only through graphics-specific abstractions
+    and lack sufficient double-precision throughput.
 
     '
-  obstacle: 'Three compounding barriers: (1) the only existing high-performance solutions are bespoke
-    hardware unavailable as standard equipment, preventing community adoption and sustained development;
-    (2) commodity accelerators require low-precision arithmetic for throughput, but low-precision accumulation
-    of many small contributions into a large running total causes catastrophic precision loss (sub-ULP
-    contributions are silently dropped), destabilizing the simulation; (3) host-device communication latency
-    makes it impractical to shuttle data back and forth for every sub-step of the iterative loop.
+  obstacle: 'Three compounding barriers: (1) the only existing high-performance solutions
+    are bespoke hardware unavailable as standard equipment, preventing community adoption
+    and sustained development; (2) commodity accelerators require low-precision arithmetic
+    for throughput, but low-precision accumulation of many small contributions into
+    a large running total causes catastrophic precision loss (sub-ULP contributions
+    are silently dropped), destabilizing the simulation; (3) host-device communication
+    latency makes it impractical to shuttle data back and forth for every sub-step
+    of the iterative loop.
 
     '
-  transformation: '(a) Map each independent work unit (e.g., pairwise interaction) to a thread within
-    a SIMD warp, exploiting data-parallel structure of the computation. (b) Introduce a three-tier precision
-    model: compute per-element contributions in single precision (fast), accumulate into a double-precision
-    running total (stable), and promote any sub-step involving catastrophic cancellation (e.g., constraint
-    distance differences at ~1e-6 relative scale) to full double precision unconditionally. (c) Fuse the
-    entire outer iteration loop—including constraint solving, thermostat integration, and force evaluation—into
-    device-resident kernels so that intermediate state never crosses the host-device boundary. (d) Expose
-    the result through the same user-facing interface as the original serial code, differing only in executable
+  transformation: '(a) Map each independent work unit (e.g., pairwise interaction)
+    to a thread within a SIMD warp, exploiting data-parallel structure of the computation.
+    (b) Introduce a three-tier precision model: compute per-element contributions
+    in single precision (fast), accumulate into a double-precision running total (stable),
+    and promote any sub-step involving catastrophic cancellation (e.g., constraint
+    distance differences at ~1e-6 relative scale) to full double precision unconditionally.
+    (c) Fuse the entire outer iteration loop—including constraint solving, thermostat
+    integration, and force evaluation—into device-resident kernels so that intermediate
+    state never crosses the host-device boundary. (d) Expose the result through the
+    same user-facing interface as the original serial code, differing only in executable
     name.
 
     '
-  invariant_exploited: 'The IEEE 754 floating-point model: a double-precision accumulator has ~15.9 decimal
-    digits of precision versus ~7.2 for single precision, so contributions below the single-precision
-    ULP of the running total (which are silently lost in pure single-precision accumulation) are faithfully
-    retained when the accumulator is promoted to double precision. This exploits the fact that the dominant
-    numerical instability arises specifically from accumulation order, not from individual force evaluations,
-    so mixed precision suffices.
+  invariant_exploited: 'The IEEE 754 floating-point model: a double-precision accumulator
+    has ~15.9 decimal digits of precision versus ~7.2 for single precision, so contributions
+    below the single-precision ULP of the running total (which are silently lost in
+    pure single-precision accumulation) are faithfully retained when the accumulator
+    is promoted to double precision. This exploits the fact that the dominant numerical
+    instability arises specifically from accumulation order, not from individual force
+    evaluations, so mixed precision suffices.
 
     '
-  cost_paid: '(1) Working-set ceiling: O(N²) nonbonded interaction buffers must fit in device global memory,
-    capping system size (e.g., ~54,000 atoms on a 6 GB device). (2) Code complexity: conditional compilation
-    directives and dual-precision code paths increase maintenance burden. (3) Multi-device scaling penalty:
-    inter-device communication over PCIe introduces latency that limits strong-scaling efficiency. (4)
-    The mixed-precision model is an approximation—energy conservation matches double-precision reference
-    but is not bit-identical to it.
+  cost_paid: '(1) Working-set ceiling: O(N²) nonbonded interaction buffers must fit
+    in device global memory, capping system size (e.g., ~54,000 atoms on a 6 GB device).
+    (2) Code complexity: conditional compilation directives and dual-precision code
+    paths increase maintenance burden. (3) Multi-device scaling penalty: inter-device
+    communication over PCIe introduces latency that limits strong-scaling efficiency.
+    (4) The mixed-precision model is an approximation—energy conservation matches
+    double-precision reference but is not bit-identical to it.
 
     '
   preconditions:
-  - The computation exhibits fine-grained data parallelism where independent units perform similar arithmetic
-    (SIMD-friendly).
-  - The dominant numerical instability arises from accumulation order rather than from individual element
-    computations, making mixed-precision accumulation sufficient.
+  - The computation exhibits fine-grained data parallelism where independent units
+    perform similar arithmetic (SIMD-friendly).
+  - The dominant numerical instability arises from accumulation order rather than
+    from individual element computations, making mixed-precision accumulation sufficient.
   - The working set of the problem fits within device global memory (or can be tiled/streamed).
-  - A serial reference implementation exists in a language extensible with device kernels (e.g., Fortran/C
-    with CUDA).
-  - The target accelerator offers significantly higher single-precision than double-precision throughput,
-    making mixed precision necessary for performance.
+  - A serial reference implementation exists in a language extensible with device
+    kernels (e.g., Fortran/C with CUDA).
+  - The target accelerator offers significantly higher single-precision than double-precision
+    throughput, making mixed precision necessary for performance.
   failure_modes:
-  - System size exceeds device memory capacity, making O(N²) buffers infeasible without algorithmic changes
-    (e.g., cutoffs, tree methods).
-  - Sub-steps other than accumulation involve catastrophic cancellation at sub-float32-ULP scales (e.g.,
-    iterative constraint solvers computing tiny distance differences), requiring those sub-steps to be
-    promoted to double precision or the simulation becomes unstable.
-  - Multi-device parallelism where communication latency dominates local compute, negating the acceleration
-    benefit.
-  - Algorithms whose numerical structure does not decompose into independent per-element contributions
-    followed by a single accumulation step, making the mixed-precision model inapplicable without redesign.
+  - System size exceeds device memory capacity, making O(N²) buffers infeasible without
+    algorithmic changes (e.g., cutoffs, tree methods).
+  - Sub-steps other than accumulation involve catastrophic cancellation at sub-float32-ULP
+    scales (e.g., iterative constraint solvers computing tiny distance differences),
+    requiring those sub-steps to be promoted to double precision or the simulation
+    becomes unstable.
+  - Multi-device parallelism where communication latency dominates local compute,
+    negating the acceleration benefit.
+  - Algorithms whose numerical structure does not decompose into independent per-element
+    contributions followed by a single accumulation step, making the mixed-precision
+    model inapplicable without redesign.
 sources:
 - id: PMC-3348677
-  title: Routine Microsecond Molecular Dynamics Simulations with AMBER on GPUs. 1. Generalized Born
+  title: Routine Microsecond Molecular Dynamics Simulations with AMBER on GPUs. 1.
+    Generalized Born
   url: https://doi.org/10.1021/ct200909j
 solves:
 - P-routine-microsecond-molecular-dynamics-simulations-with-
@@ -219,6 +241,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

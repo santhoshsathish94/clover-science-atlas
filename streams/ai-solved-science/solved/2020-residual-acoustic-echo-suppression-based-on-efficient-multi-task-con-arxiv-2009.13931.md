@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2009.13931
 kind: solved_problem
-title: Residual acoustic echo suppression based on efficient multi-task convolutional neural network
+title: Residual acoustic echo suppression based on efficient multi-task convolutional
+  neural network
 year: 2020
 streams:
 - ai-solved-science
@@ -12,160 +13,185 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 7c9ae1b605914de56cfcbe6801ea36f633b10d46e29ab80542a70ca68b6e7950
-one_sentence_insight: A lightweight multi-task CNN with a phase-sensitive mask target and an asymmetric
-  suppression loss can simultaneously suppress residual acoustic echo and preserve near-end speech quality
-  in real time on personal devices.
-the_trick: Replace the symmetric MSE loss with a parametric leaky ReLU that penalizes echo leakage more
-  heavily than near-end distortion, and add a double-talk detection auxiliary task whose attention signal
-  lets the mask-prediction branch focus on genuinely ambiguous frames. The phase-sensitive mask target
-  encodes both amplitude and phase relationships without requiring explicit phase inputs, keeping the
-  model compact enough for real-time deployment.
-counterfactual: Without the asymmetric suppression loss, a standard MSE objective treats positive and
-  negative mask deviations identically, making it impossible to control the trade-off between echo suppression
-  and near-end preservation, leading to either residual echo or damaged speech. Without the DTD auxiliary
-  task, the network must guess during double-talk frames without any confidence signal, degrading both
+one_sentence_insight: A lightweight multi-task CNN with a phase-sensitive mask target
+  and an asymmetric suppression loss can simultaneously suppress residual acoustic
+  echo and preserve near-end speech quality in real time on personal devices.
+the_trick: Replace the symmetric MSE loss with a parametric leaky ReLU that penalizes
+  echo leakage more heavily than near-end distortion, and add a double-talk detection
+  auxiliary task whose attention signal lets the mask-prediction branch focus on genuinely
+  ambiguous frames. The phase-sensitive mask target encodes both amplitude and phase
+  relationships without requiring explicit phase inputs, keeping the model compact
+  enough for real-time deployment.
+counterfactual: Without the asymmetric suppression loss, a standard MSE objective
+  treats positive and negative mask deviations identically, making it impossible to
+  control the trade-off between echo suppression and near-end preservation, leading
+  to either residual echo or damaged speech. Without the DTD auxiliary task, the network
+  must guess during double-talk frames without any confidence signal, degrading both
   echo removal and speech quality.
 enabling_conditions:
-- A subband NLMS adaptive filter provides a reasonably clean linear echo estimate so the CNN only handles
-  residual nonlinear echo
-- Phase-sensitive mask target encodes phase alignment implicitly, removing the need for computationally
-  expensive phase-spectrum inputs
-- Depthwise and pointwise convolutions (MobileNetV2-style) keep the model at 1.2M parameters and 6.9 MFLOPs
-  for real-time CPU deployment
-- Double-talk detection labels are available or derivable from magnitude thresholds to train the auxiliary
-  task
+- A subband NLMS adaptive filter provides a reasonably clean linear echo estimate
+  so the CNN only handles residual nonlinear echo
+- Phase-sensitive mask target encodes phase alignment implicitly, removing the need
+  for computationally expensive phase-spectrum inputs
+- Depthwise and pointwise convolutions (MobileNetV2-style) keep the model at 1.2M
+  parameters and 6.9 MFLOPs for real-time CPU deployment
+- Double-talk detection labels are available or derivable from magnitude thresholds
+  to train the auxiliary task
 problem_structure:
-  objects: Time-frequency representations of microphone signal, far-end reference signal, and adaptive-filter
-    output error, each expressed as log-magnitude spectra via STFT with 64 frequency bins and 20-frame
-    temporal context windows reshaped to 2×40×32 tensors.
-  unknown: A per-bin phase-sensitive mask value g(l,k) in [0,1] that, when multiplied by the AF output
-    spectrum, recovers the near-end speech spectrum while suppressing residual echo.
-  constraints: The mask must be real-valued and bounded to [0,1]; the network must operate in real time
-    on resource-constrained devices; double-talk frames create inherent ambiguity where both echo suppression
-    and speech preservation are simultaneously desired; the phase relationship between near-end and echo
-    signals affects the optimal mask value.
-  objective: Minimize an asymmetric suppression loss that penalizes under-suppression of echo more heavily
-    than over-suppression of near-end signal, combined with a focal loss for double-talk detection, with
-    learnable task weights.
-  regime: Real-time frame-by-frame processing on personal devices with CPU-only inference; room impulse
-    responses with reverberation times 0.3–0.6 s and room sizes 4.2–6.5 m; single-talk and double-talk
-    scenarios at various signal-to-echo ratios.
-  invariants: The far-end reference signal is always available and known; the adaptive filter output error
-    contains the residual echo plus near-end speech; the phase-sensitive mask target is deterministically
-    computable from ground-truth near-end and AF output spectra during training.
+  objects: Time-frequency representations of microphone signal, far-end reference
+    signal, and adaptive-filter output error, each expressed as log-magnitude spectra
+    via STFT with 64 frequency bins and 20-frame temporal context windows reshaped
+    to 2×40×32 tensors.
+  unknown: A per-bin phase-sensitive mask value g(l,k) in [0,1] that, when multiplied
+    by the AF output spectrum, recovers the near-end speech spectrum while suppressing
+    residual echo.
+  constraints: The mask must be real-valued and bounded to [0,1]; the network must
+    operate in real time on resource-constrained devices; double-talk frames create
+    inherent ambiguity where both echo suppression and speech preservation are simultaneously
+    desired; the phase relationship between near-end and echo signals affects the
+    optimal mask value.
+  objective: Minimize an asymmetric suppression loss that penalizes under-suppression
+    of echo more heavily than over-suppression of near-end signal, combined with a
+    focal loss for double-talk detection, with learnable task weights.
+  regime: Real-time frame-by-frame processing on personal devices with CPU-only inference;
+    room impulse responses with reverberation times 0.3–0.6 s and room sizes 4.2–6.5
+    m; single-talk and double-talk scenarios at various signal-to-echo ratios.
+  invariants: The far-end reference signal is always available and known; the adaptive
+    filter output error contains the residual echo plus near-end speech; the phase-sensitive
+    mask target is deterministically computable from ground-truth near-end and AF
+    output spectra during training.
 failed_attempts:
-- approach: Two-hidden-layer ANN estimating residual echo from far-end signals and their nonlinear transformations
+- approach: Two-hidden-layer ANN estimating residual echo from far-end signals and
+    their nonlinear transformations
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The shallow ANN lacked sufficient capacity to model the nonlinear echo path accurately,
-    limiting mask prediction quality and leaving substantial residual echo unaddressed.
+  why_it_failed: The shallow ANN lacked sufficient capacity to model the nonlinear
+    echo path accurately, limiting mask prediction quality and leaving substantial
+    residual echo unaddressed.
   span: s:004
 - approach: Deeper DNN operating on magnitude spectra without phase information
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Because the DNN operated on magnitude spectra without phase information, it could hardly
-    preserve the near-end signal while removing all echo, since the phase relationship between near-end
-    and echo components was entirely unobservable to the model.
+  why_it_failed: Because the DNN operated on magnitude spectra without phase information,
+    it could hardly preserve the near-end signal while removing all echo, since the
+    phase relationship between near-end and echo components was entirely unobservable
+    to the model.
   span: s:004
 - approach: Adding phase spectrum as an extra input feature to the DNN
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Adding phase spectrum as an extra input feature made the model overwhelmingly complicated
-    for deployment on personal terminals, as the increased input dimensionality and model size exceeded
-    real-time computational budgets.
+  why_it_failed: Adding phase spectrum as an extra input feature made the model overwhelmingly
+    complicated for deployment on personal terminals, as the increased input dimensionality
+    and model size exceeded real-time computational budgets.
   span: s:004
 - approach: Standard symmetric MSE loss for mask prediction
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Standard MSE loss is symmetric—it counts positive and negative deviations identically—so
-    it cannot express the asymmetric priority that echo removal should generally outweigh near-end preservation,
-    making it impossible to control the trade-off between echo suppression and near-end fidelity.
+  why_it_failed: Standard MSE loss is symmetric—it counts positive and negative deviations
+    identically—so it cannot express the asymmetric priority that echo removal should
+    generally outweigh near-end preservation, making it impossible to control the
+    trade-off between echo suppression and near-end fidelity.
   span: s:017
 operator_interface:
   requires:
-  - A noisy signal decomposable into a known reference component and an unknown target component in a
-    joint time-frequency representation
-  - A front-end linear estimator whose residual error still contains a nonlinear interference component
-  - A scalar or low-dimensional side-information signal (e.g., activity state) available as an auxiliary
-    task target
+  - A noisy signal decomposable into a known reference component and an unknown target
+    component in a joint time-frequency representation
+  - A front-end linear estimator whose residual error still contains a nonlinear interference
+    component
+  - A scalar or low-dimensional side-information signal (e.g., activity state) available
+    as an auxiliary task target
   produces:
-  - A per-bin multiplicative mask in [0,1] encoding both amplitude and phase alignment between reference
-    and target
-  - Asymmetrically penalized reconstruction error with tunable suppression-vs-preservation trade-off
-  - A lightweight (sub-2M-parameter) deployable model with real-time factor well below 1.0
+  - A per-bin multiplicative mask in [0,1] encoding both amplitude and phase alignment
+    between reference and target
+  - Asymmetrically penalized reconstruction error with tunable suppression-vs-preservation
+    trade-off
+  - A lightweight (sub-2M-parameter) deployable model with real-time factor well below
+    1.0
   conflicts_with:
-  - When the front-end linear estimator is so poor that residual interference dominates the target signal,
-    the mask prediction task becomes ill-conditioned
-  - When the auxiliary task (e.g., activity detection) is highly unreliable, the conditional attention
-    misdirects the mask branch and degrades both tasks
+  - When the front-end linear estimator is so poor that residual interference dominates
+    the target signal, the mask prediction task becomes ill-conditioned
+  - When the auxiliary task (e.g., activity detection) is highly unreliable, the conditional
+    attention misdirects the mask branch and degrades both tasks
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'A lightweight multi-task network jointly predicts a phase-sensitive multiplicative mask
-    to cancel a known interference component from a mixed signal while an auxiliary classification branch
-    provides conditional attention that focuses the mask-prediction branch on genuinely ambiguous frames,
-    with an asymmetric parametric loss that penalizes interference leakage more heavily than target distortion.
+  abstract_form: 'A lightweight multi-task network jointly predicts a phase-sensitive
+    multiplicative mask to cancel a known interference component from a mixed signal
+    while an auxiliary classification branch provides conditional attention that focuses
+    the mask-prediction branch on genuinely ambiguous frames, with an asymmetric parametric
+    loss that penalizes interference leakage more heavily than target distortion.
 
     '
-  before_state: 'A mixed signal composed of a known reference component (linearly estimated and partially
-    removed) plus residual nonlinear interference plus a desired target signal, represented in a joint
-    time-frequency domain without explicit phase features.
+  before_state: 'A mixed signal composed of a known reference component (linearly
+    estimated and partially removed) plus residual nonlinear interference plus a desired
+    target signal, represented in a joint time-frequency domain without explicit phase
+    features.
 
     '
-  obstacle: 'A symmetric scalar loss cannot express the asymmetric priority between removing interference
-    and preserving the target; magnitude-only features discard phase alignment needed for clean separation;
-    and a single-task mask predictor cannot adapt its confidence during inherently ambiguous mixed-state
-    frames, while a model large enough to capture temporal and spectral complexity is infeasible on resource-constrained
-    hardware.
+  obstacle: 'A symmetric scalar loss cannot express the asymmetric priority between
+    removing interference and preserving the target; magnitude-only features discard
+    phase alignment needed for clean separation; and a single-task mask predictor
+    cannot adapt its confidence during inherently ambiguous mixed-state frames, while
+    a model large enough to capture temporal and spectral complexity is infeasible
+    on resource-constrained hardware.
 
     '
-  transformation: '(1) Reformulate the prediction target as a phase-sensitive mask that encodes both amplitude
-    ratio and cosine of the phase difference between target and mixed signal, eliminating the need for
-    explicit phase inputs. (2) Replace symmetric MSE with a parametric leaky-ReLU loss on the mask error,
-    applying a heavier penalty (weight 1) to under-suppression of interference and a lighter penalty (weight
-    α < 1) to over-suppression of the target. (3) Split the network into two branches sharing a depthwise-separable
-    convolutional backbone: a mask-prediction branch and an auxiliary activity-classification branch trained
-    with focal loss; the auxiliary output feeds a conditional attention signal into the mask branch so
-    that the network confidently sets extreme masks during unambiguous frames and concentrates capacity
-    on ambiguous frames.
+  transformation: '(1) Reformulate the prediction target as a phase-sensitive mask
+    that encodes both amplitude ratio and cosine of the phase difference between target
+    and mixed signal, eliminating the need for explicit phase inputs. (2) Replace
+    symmetric MSE with a parametric leaky-ReLU loss on the mask error, applying a
+    heavier penalty (weight 1) to under-suppression of interference and a lighter
+    penalty (weight α < 1) to over-suppression of the target. (3) Split the network
+    into two branches sharing a depthwise-separable convolutional backbone: a mask-prediction
+    branch and an auxiliary activity-classification branch trained with focal loss;
+    the auxiliary output feeds a conditional attention signal into the mask branch
+    so that the network confidently sets extreme masks during unambiguous frames and
+    concentrates capacity on ambiguous frames.
 
     '
-  invariant_exploited: 'The multiplicative structure of the time-frequency representation: the mixed signal''s
-    STFT is the sum of target and interference components, so a per-bin scalar mask in [0,1] applied to
-    the mixed signal can in principle recover the target if the mask equals the ratio of target magnitude
-    to mixed magnitude modulated by the cosine of their phase difference. The phase-sensitive mask target
+  invariant_exploited: 'The multiplicative structure of the time-frequency representation:
+    the mixed signal''s STFT is the sum of target and interference components, so
+    a per-bin scalar mask in [0,1] applied to the mixed signal can in principle recover
+    the target if the mask equals the ratio of target magnitude to mixed magnitude
+    modulated by the cosine of their phase difference. The phase-sensitive mask target
     embeds this ratio implicitly, making explicit phase features unnecessary.
 
     '
-  cost_paid: 'The phase-sensitive mask is truncated to [0,1], discarding bins where the cosine of the
-    phase difference is negative (i.e., where target and interference are more than 90° out of phase),
-    which limits maximum achievable suppression in those bins. The asymmetric loss parameter α is a fixed
-    hyperparameter requiring per-scenario tuning. The depthwise-separable backbone, while 44× smaller
-    than a dense baseline, may underfit highly complex acoustic environments. The auxiliary task''s activity-detection
-    threshold is a fixed heuristic that may not generalize across all conditions.
+  cost_paid: 'The phase-sensitive mask is truncated to [0,1], discarding bins where
+    the cosine of the phase difference is negative (i.e., where target and interference
+    are more than 90° out of phase), which limits maximum achievable suppression in
+    those bins. The asymmetric loss parameter α is a fixed hyperparameter requiring
+    per-scenario tuning. The depthwise-separable backbone, while 44× smaller than
+    a dense baseline, may underfit highly complex acoustic environments. The auxiliary
+    task''s activity-detection threshold is a fixed heuristic that may not generalize
+    across all conditions.
 
     '
   preconditions:
-  - A known reference signal is available and correlated with the interference component in the mixed
-    signal
-  - A front-end linear estimator has already removed the linearly predictable portion of the interference,
-    leaving only a residual nonlinear component
-  - The mixed signal can be decomposed into a time-frequency representation (e.g., STFT) with sufficient
-    resolution to separate target and interference bins
-  - An auxiliary activity-state label (or reliable proxy) is available for training the conditional attention
-    branch
+  - A known reference signal is available and correlated with the interference component
+    in the mixed signal
+  - A front-end linear estimator has already removed the linearly predictable portion
+    of the interference, leaving only a residual nonlinear component
+  - The mixed signal can be decomposed into a time-frequency representation (e.g.,
+    STFT) with sufficient resolution to separate target and interference bins
+  - An auxiliary activity-state label (or reliable proxy) is available for training
+    the conditional attention branch
   failure_modes:
-  - If the front-end linear estimator performs poorly, the residual interference is too large and spectrally
-    complex for the mask predictor to cancel, leading to persistent echo leakage regardless of mask accuracy
-  - If the auxiliary activity classifier is unreliable (e.g., due to mismatched detection thresholds),
-    the conditional attention misroutes frames, causing the mask branch to either over-suppress during
-    single-talk or under-suppress during double-talk
-  - The fixed suppression ratio α cannot adapt to varying signal-to-interference ratios within a single
-    utterance, requiring manual tuning or extension to a learned adaptive schedule
-  - The truncation of the phase-sensitive mask to [0,1] means bins with large negative phase cosine are
-    forced to zero, potentially destroying target content in those bins
+  - If the front-end linear estimator performs poorly, the residual interference is
+    too large and spectrally complex for the mask predictor to cancel, leading to
+    persistent echo leakage regardless of mask accuracy
+  - If the auxiliary activity classifier is unreliable (e.g., due to mismatched detection
+    thresholds), the conditional attention misroutes frames, causing the mask branch
+    to either over-suppress during single-talk or under-suppress during double-talk
+  - The fixed suppression ratio α cannot adapt to varying signal-to-interference ratios
+    within a single utterance, requiring manual tuning or extension to a learned adaptive
+    schedule
+  - The truncation of the phase-sensitive mask to [0,1] means bins with large negative
+    phase cosine are forced to zero, potentially destroying target content in those
+    bins
 sources:
 - id: ARXIV-2009.13931
-  title: Residual acoustic echo suppression based on efficient multi-task convolutional neural network
+  title: Residual acoustic echo suppression based on efficient multi-task convolutional
+    neural network
   url: https://arxiv.org/abs/2009.13931
 solves:
 - P-residual-acoustic-echo-suppression-based-on-efficient-mu
@@ -213,6 +239,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

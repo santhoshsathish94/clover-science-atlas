@@ -12,140 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 43defd9e082d2ca281f3446002f20bea11008a37d5052b5fb101c58d44f9cb07
-one_sentence_insight: Graphene's massless Dirac fermions and chiral quasiparticles enable a condensed-matter
-  test of the Klein paradox, showing perfect transmission at normal incidence through arbitrarily high
-  electrostatic barriers.
-the_trick: Graphene's two-sublattice crystal structure produces a conical energy spectrum with linear
-  dispersion E = ℏkv_F, making low-energy quasiparticles behave as massless Dirac fermions with Fermi
-  velocity v_F ≈ 10⁶ m/s. This Dirac-like dispersion allows electrostatic barriers of experimentally accessible
-  heights to mimic the extreme relativistic potentials required for Klein tunneling, while the conserved
-  chirality (pseudospin locked to momentum direction) enforces perfect transmission at normal incidence
-  regardless of barrier height or width.
-counterfactual: Without chirality, a non-chiral zero-gap semiconductor would exhibit exponentially decaying
-  transmission with barrier width, just like conventional Schrödinger tunneling, rather than the perfect
-  transmission at normal incidence. The pseudospin-matching condition that enables Klein tunneling in
-  single-layer graphene would be absent, making backscattering allowed and destroying the anisotropic
-  transparency.
+one_sentence_insight: Graphene's massless Dirac fermions and chiral quasiparticles
+  enable a condensed-matter test of the Klein paradox, showing perfect transmission
+  at normal incidence through arbitrarily high electrostatic barriers.
+the_trick: Graphene's two-sublattice crystal structure produces a conical energy spectrum
+  with linear dispersion E = ℏkv_F, making low-energy quasiparticles behave as massless
+  Dirac fermions with Fermi velocity v_F ≈ 10⁶ m/s. This Dirac-like dispersion allows
+  electrostatic barriers of experimentally accessible heights to mimic the extreme
+  relativistic potentials required for Klein tunneling, while the conserved chirality
+  (pseudospin locked to momentum direction) enforces perfect transmission at normal
+  incidence regardless of barrier height or width.
+counterfactual: Without chirality, a non-chiral zero-gap semiconductor would exhibit
+  exponentially decaying transmission with barrier width, just like conventional Schrödinger
+  tunneling, rather than the perfect transmission at normal incidence. The pseudospin-matching
+  condition that enables Klein tunneling in single-layer graphene would be absent,
+  making backscattering allowed and destroying the anisotropic transparency.
 enabling_conditions:
-- Linear (conical) energy dispersion E = ℏkv_F near Brillouin zone edges producing massless Dirac fermion
-  behavior
-- Two equivalent carbon sublattices A and B generating conserved pseudospin chirality locked to momentum
-  direction
-- Electrostatic gating capability to create tunable p–n junction barriers in a single atomic layer
-- Barrier smoothness on the scale of the Fermi wavelength to preserve pseudospin coherence across the
-  interface
+- Linear (conical) energy dispersion E = ℏkv_F near Brillouin zone edges producing
+  massless Dirac fermion behavior
+- Two equivalent carbon sublattices A and B generating conserved pseudospin chirality
+  locked to momentum direction
+- Electrostatic gating capability to create tunable p–n junction barriers in a single
+  atomic layer
+- Barrier smoothness on the scale of the Fermi wavelength to preserve pseudospin coherence
+  across the interface
 problem_structure:
-  objects: Massless Dirac fermions (quasiparticles) in a two-dimensional honeycomb lattice with two-sublattice
-    pseudospin degree of freedom, electrostatic scalar potential barriers, and transmission/reflection
-    amplitudes at planar interfaces.
-  unknown: Transmission probability T as a function of incidence angle φ, barrier height V₀, barrier width
-    D, and Fermi wavelength λ, and its dependence on the chirality quantum number of the host material.
-  constraints: Pseudospin conservation at the interface enforces strict matching conditions on wavefunction
-    continuity; chirality is a topological invariant of the band structure (spin-1/2-like for single-layer,
-    spin-1-like for bilayer); backscattering is forbidden when pseudospin directions match across the
-    junction.
-  objective: Determine the angular dependence of transmission probability through high electrostatic barriers
-    and identify the conditions under which perfect transmission (T = 1) occurs, distinguishing single-layer
-    from bilayer graphene behavior.
-  regime: Low-energy excitations near the Brillouin zone K/K' points in 2D; barrier heights V₀ comparable
-    to or exceeding Fermi energy E; barrier widths D on the order of or larger than the Fermi wavelength
-    λ ≈ 50 nm; room-temperature condensed-matter scale with v_F ≈ 10⁶ m/s replacing the speed of light.
-  invariants: Pseudospin chirality (spin-1/2-like in single-layer, spin-1-like in bilayer) is conserved
-    during transport; the conical dispersion relation is preserved near the Dirac points; the minimal
-    conductivity ≈ e²/h is a chirality-protected invariant in disordered single-layer graphene.
+  objects: Massless Dirac fermions (quasiparticles) in a two-dimensional honeycomb
+    lattice with two-sublattice pseudospin degree of freedom, electrostatic scalar
+    potential barriers, and transmission/reflection amplitudes at planar interfaces.
+  unknown: Transmission probability T as a function of incidence angle φ, barrier
+    height V₀, barrier width D, and Fermi wavelength λ, and its dependence on the
+    chirality quantum number of the host material.
+  constraints: Pseudospin conservation at the interface enforces strict matching conditions
+    on wavefunction continuity; chirality is a topological invariant of the band structure
+    (spin-1/2-like for single-layer, spin-1-like for bilayer); backscattering is forbidden
+    when pseudospin directions match across the junction.
+  objective: Determine the angular dependence of transmission probability through
+    high electrostatic barriers and identify the conditions under which perfect transmission
+    (T = 1) occurs, distinguishing single-layer from bilayer graphene behavior.
+  regime: Low-energy excitations near the Brillouin zone K/K' points in 2D; barrier
+    heights V₀ comparable to or exceeding Fermi energy E; barrier widths D on the
+    order of or larger than the Fermi wavelength λ ≈ 50 nm; room-temperature condensed-matter
+    scale with v_F ≈ 10⁶ m/s replacing the speed of light.
+  invariants: Pseudospin chirality (spin-1/2-like in single-layer, spin-1-like in
+    bilayer) is conserved during transport; the conical dispersion relation is preserved
+    near the Dirac points; the minimal conductivity ≈ e²/h is a chirality-protected
+    invariant in disordered single-layer graphene.
 failed_attempts:
-- approach: Direct experimental tests of the Klein paradox using elementary particles in high-energy physics
+- approach: Direct experimental tests of the Klein paradox using elementary particles
+    in high-energy physics
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The required barrier heights—exceeding twice the electron rest energy (2mc²)—could not
-    be realized in conventional particle physics experiments, making direct observation of the paradox
-    experimentally impossible.
+  why_it_failed: The required barrier heights—exceeding twice the electron rest energy
+    (2mc²)—could not be realized in conventional particle physics experiments, making
+    direct observation of the paradox experimentally impossible.
   span: s:001
-- approach: Conventional nonrelativistic quantum tunneling through Schrödinger-equation barriers
+- approach: Conventional nonrelativistic quantum tunneling through Schrödinger-equation
+    barriers
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: In conventional nonrelativistic tunneling, transmission probability T decays exponentially
-    with increasing barrier height V₀, making high-barrier penetration essentially unobservable and preventing
-    any analogue of the paradoxical perfect transmission.
+  why_it_failed: In conventional nonrelativistic tunneling, transmission probability
+    T decays exponentially with increasing barrier height V₀, making high-barrier
+    penetration essentially unobservable and preventing any analogue of the paradoxical
+    perfect transmission.
   span: s:002
-- approach: Search for a condensed-matter system with massless Dirac fermion dispersion and chiral quasiparticles
+- approach: Search for a condensed-matter system with massless Dirac fermion dispersion
+    and chiral quasiparticles
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No condensed-matter system with the requisite massless Dirac fermion dispersion and chiral
-    quasiparticles had been identified prior to graphene, leaving a gap between theoretical prediction
-    and experimental accessibility.
+  why_it_failed: No condensed-matter system with the requisite massless Dirac fermion
+    dispersion and chiral quasiparticles had been identified prior to graphene, leaving
+    a gap between theoretical prediction and experimental accessibility.
   span: s:003
 operator_interface:
   requires:
-  - A two-component (or multi-component) wave equation with linear dispersion and conserved discrete internal
-    quantum number (pseudospin/chirality)
-  - A potential barrier whose height exceeds the carrier energy, creating an electron-to-hole conversion
-    region
+  - A two-component (or multi-component) wave equation with linear dispersion and
+    conserved discrete internal quantum number (pseudospin/chirality)
+  - A potential barrier whose height exceeds the carrier energy, creating an electron-to-hole
+    conversion region
   - Interfaces smooth on the scale of the carrier wavelength (atomic-scale or gentler)
   produces:
-  - Angle-resolved transmission probability T(phi) with perfect transmission at normal incidence for spin-1/2-like
-    chirality
+  - Angle-resolved transmission probability T(phi) with perfect transmission at normal
+    incidence for spin-1/2-like chirality
   - Complete suppression of backscattering in disordered smooth-potential regions
   - A minimal conductivity floor of order e^2/h independent of disorder strength
   conflicts_with:
-  - Systems with spin-1-like (or higher) chirality where pseudospin continuity cannot be satisfied at
-    normal incidence, yielding T = 0 for wide barriers
-  - Barriers with roughness on the scale of the carrier wavelength, which break pseudospin conservation
-    and restore backscattering
-  - Device applications requiring high on/off current ratio, since perfect transmission at normal incidence
-    prevents electrostatic confinement
+  - Systems with spin-1-like (or higher) chirality where pseudospin continuity cannot
+    be satisfied at normal incidence, yielding T = 0 for wide barriers
+  - Barriers with roughness on the scale of the carrier wavelength, which break pseudospin
+    conservation and restore backscattering
+  - Device applications requiring high on/off current ratio, since perfect transmission
+    at normal incidence prevents electrostatic confinement
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: chirality_protected_transmission
-  abstract_form: 'A conserved discrete internal quantum number (pseudospin) tied to the direction of motion
-    in a linear-dispersion wave equation enforces perfect transmission through a high potential barrier
-    at normal incidence by requiring only that the internal state be continuous across the interface,
-    bypassing the exponential decay that governs scalar-particle tunneling.
+  abstract_form: 'A conserved discrete internal quantum number (pseudospin) tied to
+    the direction of motion in a linear-dispersion wave equation enforces perfect
+    transmission through a high potential barrier at normal incidence by requiring
+    only that the internal state be continuous across the interface, bypassing the
+    exponential decay that governs scalar-particle tunneling.
 
     '
-  before_state: 'A scalar wave (or particle) encounters a potential barrier of height V₀ > E, where conventional
-    tunneling probability decays exponentially with barrier width and height, making high-barrier penetration
-    negligible.
+  before_state: 'A scalar wave (or particle) encounters a potential barrier of height
+    V₀ > E, where conventional tunneling probability decays exponentially with barrier
+    width and height, making high-barrier penetration negligible.
 
     '
-  obstacle: 'The exponential suppression of transmission through high or wide barriers is a consequence
-    of the scalar Schrödinger equation lacking an internal degree of freedom that can be matched across
-    the interface; no amount of barrier tuning circumvents this decay for a single-component wave function.
+  obstacle: 'The exponential suppression of transmission through high or wide barriers
+    is a consequence of the scalar Schrödinger equation lacking an internal degree
+    of freedom that can be matched across the interface; no amount of barrier tuning
+    circumvents this decay for a single-component wave function.
 
     '
-  transformation: 'Map the scalar tunneling problem onto a two-component (spinor) wave equation with linear
-    dispersion, where each component carries a pseudospin locked parallel (or antiparallel) to momentum.
-    At the barrier interface, the pseudospin of the incoming electron state is matched to the transmitted
-    hole state by continuity of the spinor, yielding a transmission amplitude that equals unity at normal
-    incidence regardless of barrier height or width.
+  transformation: 'Map the scalar tunneling problem onto a two-component (spinor)
+    wave equation with linear dispersion, where each component carries a pseudospin
+    locked parallel (or antiparallel) to momentum. At the barrier interface, the pseudospin
+    of the incoming electron state is matched to the transmitted hole state by continuity
+    of the spinor, yielding a transmission amplitude that equals unity at normal incidence
+    regardless of barrier height or width.
 
     '
-  invariant_exploited: 'Conservation of pseudospin (chirality) — the discrete internal quantum number
-    rigidly tied to the ratio of spinor components to the direction of propagation — is preserved across
-    the interface for normally incident particles, making the transmission matrix element independent
-    of barrier parameters.
+  invariant_exploited: 'Conservation of pseudospin (chirality) — the discrete internal
+    quantum number rigidly tied to the ratio of spinor components to the direction
+    of propagation — is preserved across the interface for normally incident particles,
+    making the transmission matrix element independent of barrier parameters.
 
     '
-  cost_paid: 'Anisotropy of transmission: T drops below unity for any oblique incidence angle, with T
-    = cos²φ / [1 − cos²(q_xD) sin²φ]; the perfect-transmission guarantee holds only at exactly normal
-    incidence, so any angular spread or disorder-induced scattering off the normal direction reduces the
-    average transmission.
+  cost_paid: 'Anisotropy of transmission: T drops below unity for any oblique incidence
+    angle, with T = cos²φ / [1 − cos²(q_xD) sin²φ]; the perfect-transmission guarantee
+    holds only at exactly normal incidence, so any angular spread or disorder-induced
+    scattering off the normal direction reduces the average transmission.
 
     '
   preconditions:
-  - The quasiparticle dispersion must be linear (conical) so that group velocity is locked to pseudospin
-    direction
-  - The barrier interface must be smooth on the scale of the carrier wavelength to preserve pseudospin
-    continuity
-  - The system must support both electron-like and hole-like branches of the spectrum so that the pseudospin
-    can be matched across the barrier
+  - The quasiparticle dispersion must be linear (conical) so that group velocity is
+    locked to pseudospin direction
+  - The barrier interface must be smooth on the scale of the carrier wavelength to
+    preserve pseudospin continuity
+  - The system must support both electron-like and hole-like branches of the spectrum
+    so that the pseudospin can be matched across the barrier
   failure_modes:
-  - Higher-chirality systems (spin-1-like) cannot satisfy pseudospin continuity at normal incidence, yielding
-    T = 0 for wide barriers instead of T = 1
-  - Atomic-scale roughness or short-wavelength disorder breaks pseudospin conservation, restoring backscattering
-    and exponential localization
-  - Device applications requiring carrier confinement (high on/off ratio) are fundamentally limited because
-    smooth barriers cannot localize normally incident carriers
+  - Higher-chirality systems (spin-1-like) cannot satisfy pseudospin continuity at
+    normal incidence, yielding T = 0 for wide barriers instead of T = 1
+  - Atomic-scale roughness or short-wavelength disorder breaks pseudospin conservation,
+    restoring backscattering and exponential localization
+  - Device applications requiring carrier confinement (high on/off ratio) are fundamentally
+    limited because smooth barriers cannot localize normally incident carriers
 sources:
 - id: W2068824512
   title: Chiral tunnelling and the Klein paradox in graphene
@@ -190,6 +202,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,133 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: cc0ba3cf4a1ba6d3b9dacd100f64932e0c2c14626f47235e1f6d2bad77d245c5
-one_sentence_insight: Intersecting protected groups can destroy all fair-share guarantees, but laminar
-  (nested) group structures with identical valuations and chores admit a factor-2 approximation found
-  efficiently.
-the_trick: Define each group's valuation as the maximum welfare its members can extract from any bundle,
-  then measure fairness against a proportional share (divisible items) or anyprice share (indivisible
-  items) scaled by the group's relative size. This definition makes the fairness metric well-defined even
-  when agents within a group hold different valuations, and the laminar restriction—requiring groups to
-  be either disjoint or nested—prevents the double-counting conflicts that arise from overlapping membership.
-counterfactual: Without the laminar restriction, even constant-factor approximations to fair group shares
-  become impossible for goods with identical valuations, because an item allocated to satisfy one group's
-  fairness requirement simultaneously counts toward another group's share, creating irreconcilable conflicts.
+one_sentence_insight: Intersecting protected groups can destroy all fair-share guarantees,
+  but laminar (nested) group structures with identical valuations and chores admit
+  a factor-2 approximation found efficiently.
+the_trick: Define each group's valuation as the maximum welfare its members can extract
+  from any bundle, then measure fairness against a proportional share (divisible items)
+  or anyprice share (indivisible items) scaled by the group's relative size. This
+  definition makes the fairness metric well-defined even when agents within a group
+  hold different valuations, and the laminar restriction—requiring groups to be either
+  disjoint or nested—prevents the double-counting conflicts that arise from overlapping
+  membership.
+counterfactual: Without the laminar restriction, even constant-factor approximations
+  to fair group shares become impossible for goods with identical valuations, because
+  an item allocated to satisfy one group's fairness requirement simultaneously counts
+  toward another group's share, creating irreconcilable conflicts.
 enabling_conditions:
 - Laminar (nested or disjoint) group structure among protected groups
 - Identical valuations across all agents
 - Chores (negative-valued items) rather than goods for the factor-2 guarantee
 - Divisible items for exact proportional-share via linear programming
 problem_structure:
-  objects: A set of indivisible or divisible items, a set of agents with additive valuations, and a family
-    of protected groups (possibly overlapping) each designated as a fairness beneficiary.
-  unknown: An allocation of items to agents that satisfies every protected group's fairness threshold
-    (proportional share or anyprice share) within a provable approximation factor, or a proof that no
-    such allocation exists.
-  constraints: Group valuations defined as max over members; entitlements proportional to group size;
-    items indivisible in the hard case; group family may be laminar or arbitrary; valuations may be identical
-    or heterogeneous.
-  objective: Maximize the minimum approximation ratio across all groups' fairness requirements, or prove
-    impossibility of any constant-factor guarantee.
-  regime: Finite combinatorial regime with arbitrary numbers of agents, items, and overlapping groups;
-    results are exact (no asymptotics) and hinge on the combinatorial structure of group intersections.
-  invariants: Total welfare is fixed by the item set; each group's entitlement is fixed by its relative
-    size; the laminar property (disjoint-or-nested) is preserved under the constructive algorithm.
+  objects: A set of indivisible or divisible items, a set of agents with additive
+    valuations, and a family of protected groups (possibly overlapping) each designated
+    as a fairness beneficiary.
+  unknown: An allocation of items to agents that satisfies every protected group's
+    fairness threshold (proportional share or anyprice share) within a provable approximation
+    factor, or a proof that no such allocation exists.
+  constraints: Group valuations defined as max over members; entitlements proportional
+    to group size; items indivisible in the hard case; group family may be laminar
+    or arbitrary; valuations may be identical or heterogeneous.
+  objective: Maximize the minimum approximation ratio across all groups' fairness
+    requirements, or prove impossibility of any constant-factor guarantee.
+  regime: Finite combinatorial regime with arbitrary numbers of agents, items, and
+    overlapping groups; results are exact (no asymptotics) and hinge on the combinatorial
+    structure of group intersections.
+  invariants: Total welfare is fixed by the item set; each group's entitlement is
+    fixed by its relative size; the laminar property (disjoint-or-nested) is preserved
+    under the constructive algorithm.
 failed_attempts:
 - approach: Reduction to unequal-entitlement allocation among disjoint agents
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: When protected groups are disjoint the problem reduces to allocating to agents with unequal
-    entitlements, but the moment groups intersect the reduction breaks down completely because an item
-    given to satisfy a sub-group's share also contributes to the parent group's share, and the two requirements
-    can conflict irreconcilably.
+  why_it_failed: When protected groups are disjoint the problem reduces to allocating
+    to agents with unequal entitlements, but the moment groups intersect the reduction
+    breaks down completely because an item given to satisfy a sub-group's share also
+    contributes to the parent group's share, and the two requirements can conflict
+    irreconcilably.
   span: s:012
-- approach: Direct extension of individual fairness notions (envy-freeness, maximin share) to group-level
-    fairness
+- approach: Direct extension of individual fairness notions (envy-freeness, maximin
+    share) to group-level fairness
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior work addressed either individual fairness or allocations with unequal entitlements
-    among disjoint agents; these frameworks lack the vocabulary to express fairness for overlapping groups
-    whose members share items, leaving the intersecting-group case entirely uncovered.
+  why_it_failed: Prior work addressed either individual fairness or allocations with
+    unequal entitlements among disjoint agents; these frameworks lack the vocabulary
+    to express fairness for overlapping groups whose members share items, leaving
+    the intersecting-group case entirely uncovered.
   span: s:005
-- approach: Attempting constant-factor approximation for goods under arbitrary (non-laminar) group structures
+- approach: Attempting constant-factor approximation for goods under arbitrary (non-laminar)
+    group structures
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The paper demonstrates explicit examples where no allocation—even one approximating fairness
-    within any constant multiplicative factor—exists when groups intersect arbitrarily, and this impossibility
-    persists even when all agents have identical valuations, arising purely from the combinatorial structure
-    of overlapping group membership.
+  why_it_failed: The paper demonstrates explicit examples where no allocation—even
+    one approximating fairness within any constant multiplicative factor—exists when
+    groups intersect arbitrarily, and this impossibility persists even when all agents
+    have identical valuations, arising purely from the combinatorial structure of
+    overlapping group membership.
   span: s:003
 operator_interface:
   requires:
   - A set of agents with additive valuations over a set of items (goods or chores)
-  - A family of protected groups whose intersection structure is laminar (any two groups are disjoint
-    or nested)
-  - A well-defined group valuation function (e.g., max over members) and a group entitlement proportional
-    to relative size
+  - A family of protected groups whose intersection structure is laminar (any two
+    groups are disjoint or nested)
+  - A well-defined group valuation function (e.g., max over members) and a group entitlement
+    proportional to relative size
   produces:
-  - For laminar groups with identical valuations and chores, a factor-2 approximation of every group's
-    anyprice share, computable in polynomial time
-  - For laminar groups with divisible items, an exact proportional-share allocation computable via linear
-    programming
-  - For disjoint groups, a 3/5-approximation of the anyprice share via reduction to unequal-entitlement
-    allocation
+  - For laminar groups with identical valuations and chores, a factor-2 approximation
+    of every group's anyprice share, computable in polynomial time
+  - For laminar groups with divisible items, an exact proportional-share allocation
+    computable via linear programming
+  - For disjoint groups, a 3/5-approximation of the anyprice share via reduction to
+    unequal-entitlement allocation
   conflicts_with:
-  - Non-laminar (arbitrarily intersecting) group structures where even constant-factor approximations
-    are provably impossible for goods
-  - Heterogeneous valuations where the max-based group valuation creates intra-group efficiency vs. inter-group
-    fairness tension
-  - Indivisible goods even under laminar groups, where no constant-factor approximation exists
+  - Non-laminar (arbitrarily intersecting) group structures where even constant-factor
+    approximations are provably impossible for goods
+  - Heterogeneous valuations where the max-based group valuation creates intra-group
+    efficiency vs. inter-group fairness tension
+  - Indivisible goods even under laminar groups, where no constant-factor approximation
+    exists
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A fairness-guaranteed allocation mechanism for overlapping coalition structures that
-    defines group valuations via max-member welfare, scales entitlements by relative group size, and exploits
-    laminar (nested-or-disjoint) hierarchy to decompose a multi-level fair-share constraint into a tractable
-    recursive sub-problem with bounded approximation loss.
+  abstract_form: 'A fairness-guaranteed allocation mechanism for overlapping coalition
+    structures that defines group valuations via max-member welfare, scales entitlements
+    by relative group size, and exploits laminar (nested-or-disjoint) hierarchy to
+    decompose a multi-level fair-share constraint into a tractable recursive sub-problem
+    with bounded approximation loss.
 
     '
-  before_state: 'A set of agents with additive valuations over items, together with a family of protected
-    groups that may overlap arbitrarily, each with an entitlement proportional to its relative size and
-    a fairness threshold (proportional or anyprice share) scaled by that entitlement.
+  before_state: 'A set of agents with additive valuations over items, together with
+    a family of protected groups that may overlap arbitrarily, each with an entitlement
+    proportional to its relative size and a fairness threshold (proportional or anyprice
+    share) scaled by that entitlement.
 
     '
-  obstacle: 'When protected groups intersect non-laminarly, an item allocated to satisfy one group''s
-    fairness requirement simultaneously counts toward another group''s share, creating irreconcilable
-    conflicts; even with identical valuations, no constant-factor approximation to fair group shares exists
-    under arbitrary intersection patterns.
+  obstacle: 'When protected groups intersect non-laminarly, an item allocated to satisfy
+    one group''s fairness requirement simultaneously counts toward another group''s
+    share, creating irreconcilable conflicts; even with identical valuations, no constant-factor
+    approximation to fair group shares exists under arbitrary intersection patterns.
 
     '
-  transformation: '(1) Define each group''s valuation as the maximum welfare its members can extract from
-    any bundle. (2) Scale each group''s fairness threshold by its relative size. (3) Restrict the group
-    family to a laminar (nested-or-disjoint) hierarchy, enabling recursive decomposition from leaves to
-    root. (4) At each level, solve the residual allocation problem for the sub-problem''s items and agents,
-    achieving a factor-2 approximation for chores or exact proportional share for divisible items.
+  transformation: '(1) Define each group''s valuation as the maximum welfare its members
+    can extract from any bundle. (2) Scale each group''s fairness threshold by its
+    relative size. (3) Restrict the group family to a laminar (nested-or-disjoint)
+    hierarchy, enabling recursive decomposition from leaves to root. (4) At each level,
+    solve the residual allocation problem for the sub-problem''s items and agents,
+    achieving a factor-2 approximation for chores or exact proportional share for
+    divisible items.
 
     '
-  invariant_exploited: 'The laminar property guarantees that any two groups are either disjoint or nested,
-    so the welfare contribution of any item to different groups'' shares is either independent (disjoint
-    case) or hierarchically ordered (nested case), preventing the double-counting conflict that causes
-    impossibility under arbitrary intersections.
+  invariant_exploited: 'The laminar property guarantees that any two groups are either
+    disjoint or nested, so the welfare contribution of any item to different groups''
+    shares is either independent (disjoint case) or hierarchically ordered (nested
+    case), preventing the double-counting conflict that causes impossibility under
+    arbitrary intersections.
 
     '
-  cost_paid: 'A multiplicative factor-2 approximation loss for indivisible chores; complete impossibility
-    (no constant approximation) for indivisible goods even under laminar groups; NP-hardness of optimal
-    APS-approximation even when groups form a simple partition; restriction to laminar group structures
-    excludes arbitrary overlapping hierarchies.
+  cost_paid: 'A multiplicative factor-2 approximation loss for indivisible chores;
+    complete impossibility (no constant approximation) for indivisible goods even
+    under laminar groups; NP-hardness of optimal APS-approximation even when groups
+    form a simple partition; restriction to laminar group structures excludes arbitrary
+    overlapping hierarchies.
 
     '
   preconditions:
   - Additive valuations over items for all agents
   - Group family must form a laminar (nested-or-disjoint) hierarchy for positive results
   - Identical valuations across agents for the chore factor-2 result
-  - Well-defined group valuation function (max over members) and entitlement proportional to relative
-    group size
+  - Well-defined group valuation function (max over members) and entitlement proportional
+    to relative group size
   failure_modes:
-  - Non-laminar group intersections cause impossibility of any constant-factor fair-share approximation
-    for goods
-  - Heterogeneous valuations create tension between the max-based group valuation and intra-group efficiency
-  - Indivisible goods under laminar groups admit no constant-factor approximation despite the structural
-    restriction
-  - Strategic misreporting of group membership by agents can undermine the fairness guarantees
+  - Non-laminar group intersections cause impossibility of any constant-factor fair-share
+    approximation for goods
+  - Heterogeneous valuations create tension between the max-based group valuation
+    and intra-group efficiency
+  - Indivisible goods under laminar groups admit no constant-factor approximation
+    despite the structural restriction
+  - Strategic misreporting of group membership by agents can undermine the fairness
+    guarantees
 sources:
 - id: ARXIV-2204.06820
   title: On allocations that give intersecting groups their fair share
@@ -185,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

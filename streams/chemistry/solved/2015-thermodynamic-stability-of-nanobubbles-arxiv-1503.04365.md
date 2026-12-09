@@ -12,142 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d502cc180335552b7c0f9ac875c4a794c986e8750b797b56aa7c3518505b2ab5
-one_sentence_insight: Nanobubble stability requires both a surface tension that drops with supersaturation
-  to shrink the critical radius and a pinned contact rim that geometrically decouples volume from radius,
-  eliminating the runaway dissolution feedback.
-the_trick: 'The classical instability is not thermodynamic but purely geometric: bubble volume necessarily
-  increases with radius, so any fluctuation that grows the radius triggers a positive-feedback dissolution
-  cascade. Pinning the contact line on a hydrophobic surface fixes the rim radius r, which decouples volume
-  from curvature radius R, turning the entropy saddle point into a true maximum. A supersaturation-dependent
-  surface tension γ(s) = γ†(s‡ − s)/(s‡ − 1) then shrinks the critical radius to nanoscopic values consistent
-  with experiment.'
-counterfactual: Without the pinned contact rim, even a free hemispherical bubble or one with a mobile
-  contact line on a hydrophobic surface remains thermodynamically unstable, because volume still grows
-  monotonically with radius and the positive-feedback mechanism persists regardless of the surface tension
-  model.
+one_sentence_insight: Nanobubble stability requires both a surface tension that drops
+  with supersaturation to shrink the critical radius and a pinned contact rim that
+  geometrically decouples volume from radius, eliminating the runaway dissolution
+  feedback.
+the_trick: 'The classical instability is not thermodynamic but purely geometric: bubble
+  volume necessarily increases with radius, so any fluctuation that grows the radius
+  triggers a positive-feedback dissolution cascade. Pinning the contact line on a
+  hydrophobic surface fixes the rim radius r, which decouples volume from curvature
+  radius R, turning the entropy saddle point into a true maximum. A supersaturation-dependent
+  surface tension γ(s) = γ†(s‡ − s)/(s‡ − 1) then shrinks the critical radius to nanoscopic
+  values consistent with experiment.'
+counterfactual: Without the pinned contact rim, even a free hemispherical bubble or
+  one with a mobile contact line on a hydrophobic surface remains thermodynamically
+  unstable, because volume still grows monotonically with radius and the positive-feedback
+  mechanism persists regardless of the surface tension model.
 enabling_conditions:
-- Contact line must be immobilized (pinned) on a hydrophobic surface so that rim radius r is fixed and
-  decoupled from curvature radius R.
-- Surface tension must decrease with supersaturation, validated by Lennard-Jones simulations giving spinodal
-  ratios s‡ = 3–6.
-- The bubble geometry must satisfy r² + h² − 2Rh = 0, allowing volume to depend on both R and h independently
-  rather than on R alone.
-- The total entropy functional must include ideal-gas bulk entropy, reservoir terms, liquid-vapor interfacial
-  energy, and solid-gas interfacial energy to admit a true maximum.
+- Contact line must be immobilized (pinned) on a hydrophobic surface so that rim radius
+  r is fixed and decoupled from curvature radius R.
+- Surface tension must decrease with supersaturation, validated by Lennard-Jones simulations
+  giving spinodal ratios s‡ = 3–6.
+- The bubble geometry must satisfy r² + h² − 2Rh = 0, allowing volume to depend on
+  both R and h independently rather than on R alone.
+- The total entropy functional must include ideal-gas bulk entropy, reservoir terms,
+  liquid-vapor interfacial energy, and solid-gas interfacial energy to admit a true
+  maximum.
 problem_structure:
-  objects: Gas bubble (nanoscopic, 10–200 nm radius) on a hydrophobic surface immersed in a liquid reservoir;
-    characterized by curvature radius R, height h, contact rim radius r, internal gas molecule count N,
-    and interfacial areas. The surrounding liquid is a dissolved-gas reservoir at supersaturation ratio
-    s.
-  unknown: Whether a thermodynamically stable equilibrium exists for the bubble at the nanoscale, and
-    what the critical radius R_crit is as a function of supersaturation s and surface tension γ(s).
-  constraints: Volume must satisfy the geometric constraint r² + h² − 2Rh = 0 for a spherical-cap bubble.
-    The contact rim radius r is fixed by surface pinning. The system must satisfy simultaneous diffusive
-    equilibrium (∂S/∂N = 0) and mechanical equilibrium (∂S/∂V = 0) at the critical point. Surface tension
-    must vanish at the spinodal (γ → 0 as s → s‡).
-  objective: Identify conditions under which the critical radius is a true entropy maximum (stable equilibrium)
-    rather than a saddle point (unstable equilibrium), and derive R_crit(s) consistent with experimental
-    nanobubble sizes.
-  regime: Nanoscale (10–200 nm bubbles), moderate supersaturation (s ≈ 3–6), near-ambient pressure, hydrophobic
-    surfaces with pinned contact lines. The regime is below the macroscopic scale where classical nucleation
-    theory predicts instability.
-  invariants: Total gas molecule number N is conserved in the closed subsystem (exchanged only with the
-    reservoir). The contact rim radius r is invariant under equilibrium fluctuations when pinned. The
-    spinodal supersaturation s‡ is a material constant bounding the valid range of s.
+  objects: Gas bubble (nanoscopic, 10–200 nm radius) on a hydrophobic surface immersed
+    in a liquid reservoir; characterized by curvature radius R, height h, contact
+    rim radius r, internal gas molecule count N, and interfacial areas. The surrounding
+    liquid is a dissolved-gas reservoir at supersaturation ratio s.
+  unknown: Whether a thermodynamically stable equilibrium exists for the bubble at
+    the nanoscale, and what the critical radius R_crit is as a function of supersaturation
+    s and surface tension γ(s).
+  constraints: Volume must satisfy the geometric constraint r² + h² − 2Rh = 0 for
+    a spherical-cap bubble. The contact rim radius r is fixed by surface pinning.
+    The system must satisfy simultaneous diffusive equilibrium (∂S/∂N = 0) and mechanical
+    equilibrium (∂S/∂V = 0) at the critical point. Surface tension must vanish at
+    the spinodal (γ → 0 as s → s‡).
+  objective: Identify conditions under which the critical radius is a true entropy
+    maximum (stable equilibrium) rather than a saddle point (unstable equilibrium),
+    and derive R_crit(s) consistent with experimental nanobubble sizes.
+  regime: Nanoscale (10–200 nm bubbles), moderate supersaturation (s ≈ 3–6), near-ambient
+    pressure, hydrophobic surfaces with pinned contact lines. The regime is below
+    the macroscopic scale where classical nucleation theory predicts instability.
+  invariants: Total gas molecule number N is conserved in the closed subsystem (exchanged
+    only with the reservoir). The contact rim radius r is invariant under equilibrium
+    fluctuations when pinned. The spinodal supersaturation s‡ is a material constant
+    bounding the valid range of s.
 failed_attempts:
 - approach: Classical nucleation theory with constant surface tension γ† = 0.072 N/m
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Treating surface tension as a fixed constant forces the critical radius to be macroscopic
-    (orders of magnitude larger than observed nanobubble radii) and requires absurdly high supersaturation
-    ratios of s = 10–100 to shrink it, which is inconsistent with experimental conditions.
+  why_it_failed: Treating surface tension as a fixed constant forces the critical
+    radius to be macroscopic (orders of magnitude larger than observed nanobubble
+    radii) and requires absurdly high supersaturation ratios of s = 10–100 to shrink
+    it, which is inconsistent with experimental conditions.
   span: s:020
 - approach: Free spherical bubble thermodynamics (no surface pinning)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: For any free bubble, volume necessarily increases with radius, so the critical radius
-    is always an entropy saddle point (unstable equilibrium); a fluctuation that increases R lowers internal
-    pressure, drawing in dissolved gas, which further amplifies the fluctuation in a runaway positive-feedback
-    cycle that no bulk thermodynamic adjustment can break.
+  why_it_failed: For any free bubble, volume necessarily increases with radius, so
+    the critical radius is always an entropy saddle point (unstable equilibrium);
+    a fluctuation that increases R lowers internal pressure, drawing in dissolved
+    gas, which further amplifies the fluctuation in a runaway positive-feedback cycle
+    that no bulk thermodynamic adjustment can break.
   span: s:009
-- approach: Recognizing surface tension must decrease with supersaturation without connecting it to a
-    stability mechanism
+- approach: Recognizing surface tension must decrease with supersaturation without
+    connecting it to a stability mechanism
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior work noted that γ must decrease with supersaturation (since the nucleation barrier
-    vanishes at the spinodal) but did not identify that the instability is purely geometric rather than
-    thermodynamic, so reducing γ alone could not stabilize a free bubble.
+  why_it_failed: Prior work noted that γ must decrease with supersaturation (since
+    the nucleation barrier vanishes at the spinodal) but did not identify that the
+    instability is purely geometric rather than thermodynamic, so reducing γ alone
+    could not stabilize a free bubble.
   span: s:022
-- approach: Reduced surface tension γ(s) applied to a free or mobile-contact-line bubble
+- approach: Reduced surface tension γ(s) applied to a free or mobile-contact-line
+    bubble
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Even with a supersaturation-dependent γ(s) that reduces R_crit to nanoscopic values,
-    the critical radius remains an entropy minimum (unstable) for a free spherical bubble, as proven generally
-    for any non-linear γ(s) model; the geometric coupling of volume to radius is the root cause, not the
-    magnitude of surface tension.
+  why_it_failed: Even with a supersaturation-dependent γ(s) that reduces R_crit to
+    nanoscopic values, the critical radius remains an entropy minimum (unstable) for
+    a free spherical bubble, as proven generally for any non-linear γ(s) model; the
+    geometric coupling of volume to radius is the root cause, not the magnitude of
+    surface tension.
   span: s:033
 operator_interface:
   requires:
-  - A system whose instability arises from a geometric coupling between an extensive quantity and a shape
-    parameter (not from bulk thermodynamic or dynamic instability)
+  - A system whose instability arises from a geometric coupling between an extensive
+    quantity and a shape parameter (not from bulk thermodynamic or dynamic instability)
   - A boundary condition that can be immobilized or pinned to break that coupling
-  - A state-dependent constitutive coefficient (e.g., boundary coefficient) that varies with a control
-    parameter and can be calibrated or measured
+  - A state-dependent constitutive coefficient (e.g., boundary coefficient) that varies
+    with a control parameter and can be calibrated or measured
   produces:
-  - A stable equilibrium (true entropy or energy maximum/minimum) replacing a saddle-point or unstable
-    equilibrium
-  - A reduced characteristic length scale set by the state-dependent coefficient rather than the unscaled
-    bulk coefficient
+  - A stable equilibrium (true entropy or energy maximum/minimum) replacing a saddle-point
+    or unstable equilibrium
+  - A reduced characteristic length scale set by the state-dependent coefficient rather
+    than the unscaled bulk coefficient
   conflicts_with:
-  - Systems where the instability is driven by bulk dynamics or transport rather than geometric coupling
-  - Geometries where boundary constraints cannot be imposed (e.g., fully free or mobile boundaries)
+  - Systems where the instability is driven by bulk dynamics or transport rather than
+    geometric coupling
+  - Geometries where boundary constraints cannot be imposed (e.g., fully free or mobile
+    boundaries)
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Replace a fixed constitutive coefficient with a state-dependent one and impose a boundary
-    constraint that decouples an extensive quantity from a shape parameter, converting a saddle-point
-    equilibrium into a true variational extremum.
+  abstract_form: 'Replace a fixed constitutive coefficient with a state-dependent
+    one and impose a boundary constraint that decouples an extensive quantity from
+    a shape parameter, converting a saddle-point equilibrium into a true variational
+    extremum.
 
     '
-  before_state: 'A two-parameter system at a critical equilibrium where both first-derivative conditions
-    (diffusive and mechanical) are satisfied, but the Hessian has a saddle signature: a fluctuation in
-    the shape parameter monotonically increases the extensive quantity, creating a positive-feedback runaway.
+  before_state: 'A two-parameter system at a critical equilibrium where both first-derivative
+    conditions (diffusive and mechanical) are satisfied, but the Hessian has a saddle
+    signature: a fluctuation in the shape parameter monotonically increases the extensive
+    quantity, creating a positive-feedback runaway.
 
     '
-  obstacle: 'The geometric coupling between the extensive quantity and the shape parameter is monotonic
-    and unavoidable for any free configuration, making the critical equilibrium a saddle point of the
-    total entropy (or free energy) regardless of the functional form of the state-dependent coefficient.
+  obstacle: 'The geometric coupling between the extensive quantity and the shape parameter
+    is monotonic and unavoidable for any free configuration, making the critical equilibrium
+    a saddle point of the total entropy (or free energy) regardless of the functional
+    form of the state-dependent coefficient.
 
     '
-  transformation: '(1) Replace the constant coefficient γ† with a state-dependent function γ(s) that decreases
-    with the control parameter s, reducing the critical scale proportionally. (2) Pin one boundary degree
-    of freedom (the contact rim radius r), so the geometry satisfies a constraint r² + h² − 2Rh = 0 that
-    makes the extensive quantity depend on two independent shape parameters, breaking the monotonic volume-radius
-    coupling and allowing the Hessian to acquire a true maximum.
+  transformation: '(1) Replace the constant coefficient γ† with a state-dependent
+    function γ(s) that decreases with the control parameter s, reducing the critical
+    scale proportionally. (2) Pin one boundary degree of freedom (the contact rim
+    radius r), so the geometry satisfies a constraint r² + h² − 2Rh = 0 that makes
+    the extensive quantity depend on two independent shape parameters, breaking the
+    monotonic volume-radius coupling and allowing the Hessian to acquire a true maximum.
 
     '
-  invariant_exploited: 'The variational structure of the entropy functional: when the number of independent
-    geometric degrees of freedom exceeds the number of equilibrium conditions, the Hessian can transition
-    from indefinite (saddle) to definite (extremum) without changing the bulk thermodynamics.
+  invariant_exploited: 'The variational structure of the entropy functional: when
+    the number of independent geometric degrees of freedom exceeds the number of equilibrium
+    conditions, the Hessian can transition from indefinite (saddle) to definite (extremum)
+    without changing the bulk thermodynamics.
 
     '
-  cost_paid: 'Requires an externally imposed boundary constraint (surface pinning) that may not be available
-    in all geometries; requires empirical or simulation-based calibration of the state-dependent coefficient
-    function; assumes ideal-gas equation of state for quantitative accuracy.
+  cost_paid: 'Requires an externally imposed boundary constraint (surface pinning)
+    that may not be available in all geometries; requires empirical or simulation-based
+    calibration of the state-dependent coefficient function; assumes ideal-gas equation
+    of state for quantitative accuracy.
 
     '
   preconditions:
-  - The instability must be purely geometric (monotonic coupling between extensive quantity and shape
-    parameter), not driven by bulk transport or dynamic effects
-  - A boundary degree of freedom must be immobilizable (pinned) to break the geometric coupling
-  - The state-dependent coefficient must decrease sufficiently with the control parameter to bring the
-    critical scale into the target regime
+  - The instability must be purely geometric (monotonic coupling between extensive
+    quantity and shape parameter), not driven by bulk transport or dynamic effects
+  - A boundary degree of freedom must be immobilizable (pinned) to break the geometric
+    coupling
+  - The state-dependent coefficient must decrease sufficiently with the control parameter
+    to bring the critical scale into the target regime
   failure_modes:
-  - If the boundary constraint cannot be imposed (free or mobile boundary), the system remains unstable
-    regardless of the coefficient model
-  - If the state-dependent coefficient does not decrease to zero at the spinodal, the critical radius
-    cannot be reduced to the target scale
-  - If the system has additional instabilities (e.g., spinodal decomposition of the bulk phase), the geometric
-    stability mechanism is irrelevant
+  - If the boundary constraint cannot be imposed (free or mobile boundary), the system
+    remains unstable regardless of the coefficient model
+  - If the state-dependent coefficient does not decrease to zero at the spinodal,
+    the critical radius cannot be reduced to the target scale
+  - If the system has additional instabilities (e.g., spinodal decomposition of the
+    bulk phase), the geometric stability mechanism is irrelevant
 sources:
 - id: ARXIV-1503.04365
   title: Thermodynamic Stability of Nanobubbles
@@ -192,6 +212,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

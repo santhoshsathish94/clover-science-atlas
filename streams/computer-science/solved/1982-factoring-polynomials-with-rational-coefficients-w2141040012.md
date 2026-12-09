@@ -12,121 +12,138 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 683c0f3370e810bdad7aaaf65ac1de74740094c0f4444248a641157ac6836d20
-one_sentence_insight: Factoring integer polynomials into irreducible pieces can be solved in polynomial
-  time by encoding candidate factors into a lattice whose short vectors reveal the true factor via GCD.
-the_trick: Build a lattice whose basis combines multiples of a prime power p^k with a guessed modular
-  factor h, so that any sufficiently short vector in the lattice is guaranteed to be divisible by the
-  true irreducible factor h₀ of f. Apply a polynomial-time lattice basis reduction algorithm to find such
-  short vectors, then recover h₀ by computing the GCD of f with the short vectors found.
-counterfactual: Without lattice basis reduction, one would need to search exponentially many candidate
-  factors or rely on unproved number-theoretic hypotheses, as was the case for the polynomial-time reducibility
-  to integer factoring shown by Adleman and Odlyzko under deep unproved assumptions.
+one_sentence_insight: Factoring integer polynomials into irreducible pieces can be
+  solved in polynomial time by encoding candidate factors into a lattice whose short
+  vectors reveal the true factor via GCD.
+the_trick: Build a lattice whose basis combines multiples of a prime power p^k with
+  a guessed modular factor h, so that any sufficiently short vector in the lattice
+  is guaranteed to be divisible by the true irreducible factor h₀ of f. Apply a polynomial-time
+  lattice basis reduction algorithm to find such short vectors, then recover h₀ by
+  computing the GCD of f with the short vectors found.
+counterfactual: Without lattice basis reduction, one would need to search exponentially
+  many candidate factors or rely on unproved number-theoretic hypotheses, as was the
+  case for the polynomial-time reducibility to integer factoring shown by Adleman
+  and Odlyzko under deep unproved assumptions.
 enabling_conditions:
-- A polynomial-time lattice basis reduction algorithm exists with guaranteed bounds on reduced basis vector
-  lengths (inequalities 1.7–1.9).
-- Modular factorization over F_p is efficiently achievable via Berlekamp's algorithm, providing the guessed
-  factor h to seed the lattice.
-- Hensel lifting extends modular factors from F_p to Z/p^kZ, enabling the lattice modulus p^k to be tuned
-  for the divisibility guarantee.
-- Mignotte's bound on factor coefficients provides a computable degree bound m and a prime-size bound
-  P to parameterize the lattice construction.
+- A polynomial-time lattice basis reduction algorithm exists with guaranteed bounds
+  on reduced basis vector lengths (inequalities 1.7–1.9).
+- Modular factorization over F_p is efficiently achievable via Berlekamp's algorithm,
+  providing the guessed factor h to seed the lattice.
+- Hensel lifting extends modular factors from F_p to Z/p^kZ, enabling the lattice
+  modulus p^k to be tuned for the divisibility guarantee.
+- Mignotte's bound on factor coefficients provides a computable degree bound m and
+  a prime-size bound P to parameterize the lattice construction.
 problem_structure:
-  objects: Primitive polynomials f ∈ Z[X] of degree n, integer lattices L ⊂ R^m with integer bases, modular
-    factorizations of f mod p^k, and GCD operations over Z[X].
-  unknown: The complete irreducible factorization of f into irreducible factors in Z[X], or equivalently
-    each irreducible factor h₀ extracted one at a time.
-  constraints: f must be primitive (GCD of coefficients equals 1); the lattice determinant is fixed at
-    p^(kl); short vectors must satisfy the norm bound p^m / (sqrt(2^m) · ||h||) to guarantee divisibility
-    by h₀; all arithmetic must stay within polynomial bit-length bounds.
-  objective: Produce a provably correct factorization of f into irreducible factors in Z[X] using O(n^124
-    · n^9 · (log|f|)^3) bit operations, unconditionally (no unproved hypotheses).
-  regime: Single-variable polynomials of arbitrary degree n over the rationals, with bit-complexity measured
-    in log|f| and degree n; the lattice dimension scales with the degree bound m derived from Mignotte's
-    bound.
-  invariants: The lattice determinant d(L) = p^(kl) is fixed by construction; the GCD of f with any sufficiently
-    short lattice vector is non-trivial (Proposition 2.7); the product D = ∏ d_i in the reduction algorithm
-    strictly decreases, guaranteeing termination.
+  objects: Primitive polynomials f ∈ Z[X] of degree n, integer lattices L ⊂ R^m with
+    integer bases, modular factorizations of f mod p^k, and GCD operations over Z[X].
+  unknown: The complete irreducible factorization of f into irreducible factors in
+    Z[X], or equivalently each irreducible factor h₀ extracted one at a time.
+  constraints: f must be primitive (GCD of coefficients equals 1); the lattice determinant
+    is fixed at p^(kl); short vectors must satisfy the norm bound p^m / (sqrt(2^m)
+    · ||h||) to guarantee divisibility by h₀; all arithmetic must stay within polynomial
+    bit-length bounds.
+  objective: Produce a provably correct factorization of f into irreducible factors
+    in Z[X] using O(n^124 · n^9 · (log|f|)^3) bit operations, unconditionally (no
+    unproved hypotheses).
+  regime: Single-variable polynomials of arbitrary degree n over the rationals, with
+    bit-complexity measured in log|f| and degree n; the lattice dimension scales with
+    the degree bound m derived from Mignotte's bound.
+  invariants: The lattice determinant d(L) = p^(kl) is fixed by construction; the
+    GCD of f with any sufficiently short lattice vector is non-trivial (Proposition
+    2.7); the product D = ∏ d_i in the reduction algorithm strictly decreases, guaranteeing
+    termination.
 failed_attempts:
-- approach: Diophantine approximation methods for irreducibility testing and factoring (Cantor, Ferguson,
-    Forcade, Brentjes, Zassenhaus)
+- approach: Diophantine approximation methods for irreducibility testing and factoring
+    (Cantor, Ferguson, Forcade, Brentjes, Zassenhaus)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These methods depended on Diophantine approximation techniques but none had been proven
-    to run in polynomial time unconditionally, leaving the fundamental factoring problem without a deterministic
-    polynomial-time guarantee.
+  why_it_failed: These methods depended on Diophantine approximation techniques but
+    none had been proven to run in polynomial time unconditionally, leaving the fundamental
+    factoring problem without a deterministic polynomial-time guarantee.
   span: s:002
-- approach: Reduction of polynomial factoring in Z[X] to integer factoring (Adleman and Odlyzko)
+- approach: Reduction of polynomial factoring in Z[X] to integer factoring (Adleman
+    and Odlyzko)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The polynomial-time reducibility was proved only under the assumption of several deep
-    and unproved hypotheses from number theory, so it did not yield an unconditional polynomial-time algorithm
-    for factoring polynomials.
+  why_it_failed: The polynomial-time reducibility was proved only under the assumption
+    of several deep and unproved hypotheses from number theory, so it did not yield
+    an unconditional polynomial-time algorithm for factoring polynomials.
   span: s:002
 operator_interface:
   requires:
-  - A primitive polynomial over Z[X] (content-1 integer coefficients) of known degree n
-  - A prime p such that f mod p is squarefree (or a bound P enabling choice of suitable p)
-  - A guessed modular factor h of f mod p^k obtainable via a modular factorization subroutine
+  - A primitive polynomial over Z[X] (content-1 integer coefficients) of known degree
+    n
+  - A prime p such that f mod p is squarefree (or a bound P enabling choice of suitable
+    p)
+  - A guessed modular factor h of f mod p^k obtainable via a modular factorization
+    subroutine
   - A degree bound m and Mignotte-type coefficient bound on irreducible factors
   produces:
-  - An irreducible factor h0 of f in Z[X] extracted as gcd of sufficiently short reduced lattice vectors
+  - An irreducible factor h0 of f in Z[X] extracted as gcd of sufficiently short reduced
+    lattice vectors
   - Polynomial-time bit-complexity guarantee O(n^c * (log|f|)^d) for complete factorization
   conflicts_with:
-  - When f mod p is not squarefree and no larger prime can be found within polynomial bit-budget
-  - When the lattice dimension or coefficient bit-length grows super-polynomially (e.g., extremely high
-    degree with huge coefficients)
+  - When f mod p is not squarefree and no larger prime can be found within polynomial
+    bit-budget
+  - When the lattice dimension or coefficient bit-length grows super-polynomially
+    (e.g., extremely high degree with huge coefficients)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a hard factorization problem over a ring R to finding short vectors in a lattice
-    constructed from a guessed modular solution, then extract the true factor via GCD with the original
-    object.
+  abstract_form: 'Reduce a hard factorization problem over a ring R to finding short
+    vectors in a lattice constructed from a guessed modular solution, then extract
+    the true factor via GCD with the original object.
 
     '
-  before_state: 'A primitive polynomial f in Z[X] of degree n with no known unconditional polynomial-time
-    method to decompose it into irreducible factors; modular factorization over F_p is easy but lifting
-    to Z[X] requires bridging a gap between modular and integer arithmetic.
+  before_state: 'A primitive polynomial f in Z[X] of degree n with no known unconditional
+    polynomial-time method to decompose it into irreducible factors; modular factorization
+    over F_p is easy but lifting to Z[X] requires bridging a gap between modular and
+    integer arithmetic.
 
     '
-  obstacle: 'No deterministic unconditional mechanism exists to find short vectors in lattices encoding
-    arithmetic information about polynomial factors, leaving the modular-to-integer factorization gap
-    unbridgeable in polynomial time.
+  obstacle: 'No deterministic unconditional mechanism exists to find short vectors
+    in lattices encoding arithmetic information about polynomial factors, leaving
+    the modular-to-integer factorization gap unbridgeable in polynomial time.
 
     '
-  transformation: '(1) Construct a lattice L whose basis encodes both a guessed modular factor h mod p^k
-    and powers of p^k, so that short vectors in L are guaranteed divisible by the true irreducible factor
-    h0. (2) Apply a polynomial-time lattice basis reduction algorithm (Gram-Schmidt orthogonalization
-    with swap-and-reduce iterations) to obtain a reduced basis with provable length bounds. (3) Extract
-    h0 = gcd(f, b_i) for any sufficiently short reduced basis vector b_i. (4) Recurse on f/h0 and h0 for
-    complete factorization.
+  transformation: '(1) Construct a lattice L whose basis encodes both a guessed modular
+    factor h mod p^k and powers of p^k, so that short vectors in L are guaranteed
+    divisible by the true irreducible factor h0. (2) Apply a polynomial-time lattice
+    basis reduction algorithm (Gram-Schmidt orthogonalization with swap-and-reduce
+    iterations) to obtain a reduced basis with provable length bounds. (3) Extract
+    h0 = gcd(f, b_i) for any sufficiently short reduced basis vector b_i. (4) Recurse
+    on f/h0 and h0 for complete factorization.
 
     '
-  invariant_exploited: 'The determinant-volume-to-shortest-vector relationship in lattices: a reduced
-    basis satisfies ||b_1||^2 <= 2^{n-1} * lambda_1(L)^2, guaranteeing that the shortest vector (and hence
-    a multiple of h0) is found within a factor of 2^{(n-1)/2} of optimal; combined with the divisibility
-    proposition (Prop 2.7) that any lattice vector short enough relative to p^m is divisible by h0.
+  invariant_exploited: 'The determinant-volume-to-shortest-vector relationship in
+    lattices: a reduced basis satisfies ||b_1||^2 <= 2^{n-1} * lambda_1(L)^2, guaranteeing
+    that the shortest vector (and hence a multiple of h0) is found within a factor
+    of 2^{(n-1)/2} of optimal; combined with the divisibility proposition (Prop 2.7)
+    that any lattice vector short enough relative to p^m is divisible by h0.
 
     '
-  cost_paid: 'Exponent in bit-complexity is large (O(n^{124} * n^9 * (log|f|)^3)); lattice reduction runs
-    in polynomial time but with a high-degree polynomial in n; requires choosing p large enough (via Mignotte
-    bound) and performing Hensel lifting to modulus p^k, all of which inflate intermediate integer bit-lengths
+  cost_paid: 'Exponent in bit-complexity is large (O(n^{124} * n^9 * (log|f|)^3));
+    lattice reduction runs in polynomial time but with a high-degree polynomial in
+    n; requires choosing p large enough (via Mignotte bound) and performing Hensel
+    lifting to modulus p^k, all of which inflate intermediate integer bit-lengths
     to O(n^3 + n^2 log|f| + n log p).
 
     '
   preconditions:
   - Input polynomial is primitive (content 1) in Z[X]
-  - A prime p is chosen so that f mod p is squarefree (or p > bound P from Mignotte's coefficient bound)
+  - A prime p is chosen so that f mod p is squarefree (or p > bound P from Mignotte's
+    coefficient bound)
   - A modular factorization algorithm (e.g., Berlekamp) is available over F_p
   - Hensel lifting from F_p to Z/p^k is available
   - Degree bound m and coefficient norm bound |f| are known or computable
   failure_modes:
-  - If f mod p is not squarefree and no suitable larger prime is found within polynomial bit-budget, the
-    modular factorization step fails
-  - If the lattice dimension or coefficient bit-length grows super-polynomially, the reduction algorithm
-    exceeds polynomial time
-  - If the guessed modular factor h does not lift correctly via Hensel lifting to p^k, the lattice construction
-    does not encode the true factor
-  - For polynomials with repeated factors, the squarefree decomposition step (via gcd(f, f')) must succeed
-    first; failure there propagates
+  - If f mod p is not squarefree and no suitable larger prime is found within polynomial
+    bit-budget, the modular factorization step fails
+  - If the lattice dimension or coefficient bit-length grows super-polynomially, the
+    reduction algorithm exceeds polynomial time
+  - If the guessed modular factor h does not lift correctly via Hensel lifting to
+    p^k, the lattice construction does not encode the true factor
+  - For polynomials with repeated factors, the squarefree decomposition step (via
+    gcd(f, f')) must succeed first; failure there propagates
 sources:
 - id: W2141040012
   title: Factoring polynomials with rational coefficients
@@ -172,6 +189,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

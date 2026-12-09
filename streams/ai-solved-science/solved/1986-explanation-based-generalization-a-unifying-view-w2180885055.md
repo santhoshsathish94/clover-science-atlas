@@ -12,128 +12,148 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5409f35442bd10832eeba42f8c0ad80fbc6fcd054b7e4597c37ce08a134965d7
-one_sentence_insight: A single deductive proof that one example satisfies a goal can be regressed backward
-  to yield a justified, operational generalization without needing many examples.
-the_trick: The method separates three explicit inputs—goal concept, domain theory, and operationality
-  criterion—so that a single domain-independent mechanism handles tasks that previously required bespoke
-  algorithms. It constructs a proof tree showing the example satisfies the goal, then regresses the goal
-  backward through that proof, unifying each conjunct with rule consequents and applying consistent substitutions
+one_sentence_insight: A single deductive proof that one example satisfies a goal can
+  be regressed backward to yield a justified, operational generalization without needing
+  many examples.
+the_trick: The method separates three explicit inputs—goal concept, domain theory,
+  and operationality criterion—so that a single domain-independent mechanism handles
+  tasks that previously required bespoke algorithms. It constructs a proof tree showing
+  the example satisfies the goal, then regresses the goal backward through that proof,
+  unifying each conjunct with rule consequents and applying consistent substitutions
   to produce a generalized sufficient condition in operational terms.
-counterfactual: Without the operationality criterion, the input goal concept definition itself would always
-  be a correct output, leaving nothing to learn. Without the explicit separation of domain theory from
-  the goal, the system cannot perform goal regression and has no valid basis for generalizing beyond the
-  single example.
+counterfactual: Without the operationality criterion, the input goal concept definition
+  itself would always be a correct output, leaving nothing to learn. Without the explicit
+  separation of domain theory from the goal, the system cannot perform goal regression
+  and has no valid basis for generalizing beyond the single example.
 enabling_conditions:
-- A domain theory strong enough to construct a complete deductive proof for the training example
-- An operationality criterion that defines which predicates are acceptable in the output definition
-- A goal concept expressible in terms of domain-theory rules so that backward regression is well-defined
+- A domain theory strong enough to construct a complete deductive proof for the training
+  example
+- An operationality criterion that defines which predicates are acceptable in the
+  output definition
+- A goal concept expressible in terms of domain-theory rules so that backward regression
+  is well-defined
 - A training example concrete enough to anchor every branch of the proof tree
 problem_structure:
-  objects: A goal concept (predicate to learn), a training example (specific instance), a domain theory
-    (set of deductive rules), and an operationality criterion (acceptability filter on output predicates).
-  unknown: A generalized concept definition—a sufficient condition for the goal concept—expressed entirely
-    in operational terms.
-  constraints: The output must be a valid generalization of the single training example, must be a sufficient
-    (not necessary) condition for the goal, and must satisfy the operationality criterion. The domain
-    theory must be correct and complete enough to support proof construction.
-  objective: Produce a provably correct generalization from one example by regressing the goal through
-    a deductive proof tree until all leaves meet the operationality criterion.
-  regime: Single-example, knowledge-rich regime where a complete domain theory exists and deductive reasoning
-    is tractable; not a statistical or many-sample regime.
-  invariants: The explanation structure (proof tree) is invariant under regression—it serves as a permanent
-    justification for the learned definition. The substitutions applied during regression are consistent
-    across all branches of the proof.
+  objects: A goal concept (predicate to learn), a training example (specific instance),
+    a domain theory (set of deductive rules), and an operationality criterion (acceptability
+    filter on output predicates).
+  unknown: A generalized concept definition—a sufficient condition for the goal concept—expressed
+    entirely in operational terms.
+  constraints: The output must be a valid generalization of the single training example,
+    must be a sufficient (not necessary) condition for the goal, and must satisfy
+    the operationality criterion. The domain theory must be correct and complete enough
+    to support proof construction.
+  objective: Produce a provably correct generalization from one example by regressing
+    the goal through a deductive proof tree until all leaves meet the operationality
+    criterion.
+  regime: Single-example, knowledge-rich regime where a complete domain theory exists
+    and deductive reasoning is tractable; not a statistical or many-sample regime.
+  invariants: The explanation structure (proof tree) is invariant under regression—it
+    serves as a permanent justification for the learned definition. The substitutions
+    applied during regression are consistent across all branches of the proof.
 failed_attempts:
-- approach: Similarity-based methods searching over feature spaces guided by inductive bias
+- approach: Similarity-based methods searching over feature spaces guided by inductive
+    bias
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Similarity-based methods require many examples and search through concept definitions
-    built from features common to those examples, but they cannot exploit domain-specific knowledge to
-    extract valid generalizations from individual examples, and their heuristic focusing criteria can
-    miss truly relevant constraints derivable from domain theory.
+  why_it_failed: Similarity-based methods require many examples and search through
+    concept definitions built from features common to those examples, but they cannot
+    exploit domain-specific knowledge to extract valid generalizations from individual
+    examples, and their heuristic focusing criteria can miss truly relevant constraints
+    derivable from domain theory.
   span: s:002
 - approach: ANALOGY-style causal explanation without general inference rules
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: ANALOGY could construct plausible causal explanations but lacked general inference rules,
-    so it could not perform goal regression and had no valid basis for generalizing beyond the specific
-    example it explained.
+  why_it_failed: ANALOGY could construct plausible causal explanations but lacked
+    general inference rules, so it could not perform goal regression and had no valid
+    basis for generalizing beyond the specific example it explained.
   span: s:015
 - approach: Naive constant-to-variable replacement (Mitchell, 1983)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Simply replacing constants with variables in the explanation is insufficient because
-    the SAFE-TO-STACK example shows one must regress the goal concept through the explanation structure
-    to compose terms from different parts of the proof, not just abstract away specific values.
+  why_it_failed: Simply replacing constants with variables in the explanation is insufficient
+    because the SAFE-TO-STACK example shows one must regress the goal concept through
+    the explanation structure to compose terms from different parts of the proof,
+    not just abstract away specific values.
   span: s:014
 - approach: Absence of a unified mechanism separating goal, theory, and operationality
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Multiple researchers had independently proposed different explanation-based methods for
-    different tasks, but no single mechanism existed that explicitly separated the goal concept, domain
-    theory, and operationality criterion as independent inputs, preventing unification of the approach.
+  why_it_failed: Multiple researchers had independently proposed different explanation-based
+    methods for different tasks, but no single mechanism existed that explicitly separated
+    the goal concept, domain theory, and operationality criterion as independent inputs,
+    preventing unification of the approach.
   span: s:021
 operator_interface:
   requires:
-  - A formal domain theory (axioms/rules) sufficient to construct a deductive proof for the given example
+  - A formal domain theory (axioms/rules) sufficient to construct a deductive proof
+    for the given example
   - A goal concept expressible as a logical predicate over the domain theory
   - An operationality criterion defining which predicates are acceptable in the output
   produces:
-  - A generalized sufficient condition for the goal concept, expressed in operational predicates, valid
-    for all instances matching the regressed form
+  - A generalized sufficient condition for the goal concept, expressed in operational
+    predicates, valid for all instances matching the regressed form
   - A proof tree serving as built-in justification for the generalization
   conflicts_with:
-  - Domain theory is incomplete or incorrect (generalization is valid relative to theory but may be wrong
-    relative to reality)
+  - Domain theory is incomplete or incorrect (generalization is valid relative to
+    theory but may be wrong relative to reality)
   - No valid proof can be constructed from the given example under the domain theory
-  - Operationality criterion is too loose (output trivially equals input goal) or too restrictive (no
-    valid generalization exists)
+  - Operationality criterion is too loose (output trivially equals input goal) or
+    too restrictive (no valid generalization exists)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Given a single example, a goal predicate, a formal theory, and an acceptability criterion,
-    construct a deductive proof that the example satisfies the goal, then regress the goal backward through
-    the proof to produce a generalized sufficient condition expressed in acceptable terms—unifying previously
-    disparate task-specific learning procedures into one domain-independent mechanism.
+  abstract_form: 'Given a single example, a goal predicate, a formal theory, and an
+    acceptability criterion, construct a deductive proof that the example satisfies
+    the goal, then regress the goal backward through the proof to produce a generalized
+    sufficient condition expressed in acceptable terms—unifying previously disparate
+    task-specific learning procedures into one domain-independent mechanism.
 
     '
-  before_state: 'A set of heterogeneous learning tasks (structural definition, heuristic construction,
-    rule extraction) each requiring bespoke algorithms, with no shared mechanism for generalizing from
-    a single example using domain knowledge.
+  before_state: 'A set of heterogeneous learning tasks (structural definition, heuristic
+    construction, rule extraction) each requiring bespoke algorithms, with no shared
+    mechanism for generalizing from a single example using domain knowledge.
 
     '
-  obstacle: 'Similarity-based methods require many examples and cannot exploit domain-specific deductive
-    structure; earlier explanation-based methods lacked general inference rules (goal regression) and
-    could not produce valid generalizations from a single example.
+  obstacle: 'Similarity-based methods require many examples and cannot exploit domain-specific
+    deductive structure; earlier explanation-based methods lacked general inference
+    rules (goal regression) and could not produce valid generalizations from a single
+    example.
 
     '
-  transformation: '(1) Construct a proof tree showing the example satisfies the goal via domain-theory
-    rules until all leaves satisfy the operationality criterion. (2) Regress the goal backward through
-    the proof tree by unifying each conjunct with rule consequents and applying consistent substitutions,
-    yielding a generalized operational definition.
+  transformation: '(1) Construct a proof tree showing the example satisfies the goal
+    via domain-theory rules until all leaves satisfy the operationality criterion.
+    (2) Regress the goal backward through the proof tree by unifying each conjunct
+    with rule consequents and applying consistent substitutions, yielding a generalized
+    operational definition.
 
     '
-  invariant_exploited: 'Deductive soundness: if the domain theory is correct and the proof is valid, any
-    instance satisfying the regressed sufficient condition necessarily satisfies the goal—generalization
-    correctness is guaranteed by the proof structure itself.
+  invariant_exploited: 'Deductive soundness: if the domain theory is correct and the
+    proof is valid, any instance satisfying the regressed sufficient condition necessarily
+    satisfies the goal—generalization correctness is guaranteed by the proof structure
+    itself.
 
     '
-  cost_paid: 'Requires a complete and correct domain theory; proof construction can be as expensive as
-    theorem proving; single-example scope precludes statistical discovery of exceptions or noise handling.
+  cost_paid: 'Requires a complete and correct domain theory; proof construction can
+    be as expensive as theorem proving; single-example scope precludes statistical
+    discovery of exceptions or noise handling.
 
     '
   preconditions:
-  - A formal domain theory (set of inference rules) capable of proving the goal for the given example
-  - The goal concept must be expressible as a logical predicate decomposable via the domain theory
-  - An operationality criterion must be specified to terminate proof construction and define acceptable
-    output predicates
+  - A formal domain theory (set of inference rules) capable of proving the goal for
+    the given example
+  - The goal concept must be expressible as a logical predicate decomposable via the
+    domain theory
+  - An operationality criterion must be specified to terminate proof construction
+    and define acceptable output predicates
   failure_modes:
   - Domain theory is too weak to construct a proof, making goal regression impossible
-  - Domain theory contains errors, yielding a generalization valid relative to the theory but incorrect
-    relative to reality
-  - Operationality criterion is mis-specified (too loose yields trivial identity; too restrictive yields
-    no valid output)
-  - Single-example scope cannot discover exceptions, handle noisy data, or require statistical reasoning
-    over distributions
+  - Domain theory contains errors, yielding a generalization valid relative to the
+    theory but incorrect relative to reality
+  - Operationality criterion is mis-specified (too loose yields trivial identity;
+    too restrictive yields no valid output)
+  - Single-example scope cannot discover exceptions, handle noisy data, or require
+    statistical reasoning over distributions
 sources:
 - id: W2180885055
   title: 'Explanation-Based Generalization: A Unifying View'
@@ -180,6 +200,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

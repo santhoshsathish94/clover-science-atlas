@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2501.06270
 kind: solved_problem
-title: 'Sectorial Exclusion Criteria in the Marxist Analysis of the Average Rate of Profit: The United
-  States Case (1960-2020)'
+title: 'Sectorial Exclusion Criteria in the Marxist Analysis of the Average Rate of
+  Profit: The United States Case (1960-2020)'
 year: 2025
 streams:
 - economics
@@ -13,130 +13,146 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 97f44d9dbfa48c29d64e73a379e95e41cfc894e6df7b357f7050782680d6a052
-one_sentence_insight: Marxist average rate of profit estimates were systematically distorted because researchers
-  lacked a theoretically grounded criterion for which sectors to include, and this paper supplies that
-  criterion.
-the_trick: Classify each economic sector as productive or unproductive by asking whether its labor directly
-  creates surplus-value or merely redistributes existing value through pure circulation, then compute
-  the average rate of profit only over the productive subset. This three-part test—productive labor status,
-  location in the circuit of capital, and direct link to surplus-value production—filters out finance,
-  commercial trade, and government, yielding a trend that is internally consistent with Marx's predicted
-  long-run decline.
-counterfactual: Without the exclusion criterion, all sectors are lumped together indiscriminately, which
-  can produce a non-declining ARoP trend and lead to qualitatively wrong conclusions about whether capitalism's
-  profitability is sustainable. Different researchers would continue producing non-comparable estimates
-  with no shared theoretical basis for sector inclusion.
+one_sentence_insight: Marxist average rate of profit estimates were systematically
+  distorted because researchers lacked a theoretically grounded criterion for which
+  sectors to include, and this paper supplies that criterion.
+the_trick: Classify each economic sector as productive or unproductive by asking whether
+  its labor directly creates surplus-value or merely redistributes existing value
+  through pure circulation, then compute the average rate of profit only over the
+  productive subset. This three-part test—productive labor status, location in the
+  circuit of capital, and direct link to surplus-value production—filters out finance,
+  commercial trade, and government, yielding a trend that is internally consistent
+  with Marx's predicted long-run decline.
+counterfactual: Without the exclusion criterion, all sectors are lumped together indiscriminately,
+  which can produce a non-declining ARoP trend and lead to qualitatively wrong conclusions
+  about whether capitalism's profitability is sustainable. Different researchers would
+  continue producing non-comparable estimates with no shared theoretical basis for
+  sector inclusion.
 enabling_conditions:
-- Marx's theoretical distinction between productive and unproductive labor provides a qualitative sorting
-  criterion rooted in the theory itself
-- BEA input-output data disaggregated into 68 consolidated economic activities enables sector-level classification
-- Multiple independent time-series decomposition methods (Daubechies wavelet, EMD, Hodrick-Prescott) converge
-  on the same declining trend, providing robustness
-- Hybrid sectors can be classified by examining whether their dominant function serves capital reproduction
-  or household consumption
+- Marx's theoretical distinction between productive and unproductive labor provides
+  a qualitative sorting criterion rooted in the theory itself
+- BEA input-output data disaggregated into 68 consolidated economic activities enables
+  sector-level classification
+- Multiple independent time-series decomposition methods (Daubechies wavelet, EMD,
+  Hodrick-Prescott) converge on the same declining trend, providing robustness
+- Hybrid sectors can be classified by examining whether their dominant function serves
+  capital reproduction or household consumption
 problem_structure:
-  objects: 68 U.S. economic sectors, each characterized by capital stock (constant + variable) and surplus-value
-    production; a binary classification map assigning each sector to productive or unproductive; time-series
-    of sectoral profit rates from 1960 to 2020.
-  unknown: The long-term trend of the aggregate average rate of profit (ARoP) computed over the theoretically
-    correct subset of productive sectors.
-  constraints: Sectors must be classified using Marxist categories (productive labor, circuit-of-capital
-    location, surplus-value link); pure circulation sectors create no value by definition; government
-    is excluded as non-profit-oriented; hybrid sectors require dominant-function classification; capital
-    composition is assumed to change slowly over time due to data unavailability.
-  objective: Produce a theoretically consistent, comparable ARoP estimate whose long-run trend confirms
-    or refutes Marx's tendency of the rate of profit to fall.
-  regime: 61 annual observations (1960–2020) for the U.S. economy; insufficient resolution for Kondratieff-scale
-    cycles; additive seasonal decomposition assumed stable.
-  invariants: Pure circulation sectors never create surplus-value regardless of period; the productive/unproductive
-    classification is qualitative and stable unless a hybrid sector's dominant function shifts; surplus-value
-    originates only from productive labor.
+  objects: 68 U.S. economic sectors, each characterized by capital stock (constant
+    + variable) and surplus-value production; a binary classification map assigning
+    each sector to productive or unproductive; time-series of sectoral profit rates
+    from 1960 to 2020.
+  unknown: The long-term trend of the aggregate average rate of profit (ARoP) computed
+    over the theoretically correct subset of productive sectors.
+  constraints: Sectors must be classified using Marxist categories (productive labor,
+    circuit-of-capital location, surplus-value link); pure circulation sectors create
+    no value by definition; government is excluded as non-profit-oriented; hybrid
+    sectors require dominant-function classification; capital composition is assumed
+    to change slowly over time due to data unavailability.
+  objective: Produce a theoretically consistent, comparable ARoP estimate whose long-run
+    trend confirms or refutes Marx's tendency of the rate of profit to fall.
+  regime: 61 annual observations (1960–2020) for the U.S. economy; insufficient resolution
+    for Kondratieff-scale cycles; additive seasonal decomposition assumed stable.
+  invariants: Pure circulation sectors never create surplus-value regardless of period;
+    the productive/unproductive classification is qualitative and stable unless a
+    hybrid sector's dominant function shifts; surplus-value originates only from productive
+    labor.
 failed_attempts:
-- approach: Naive Marxist Calculation (nMc) — including all economic sectors without differentiating productive
-    from unproductive labor
+- approach: Naive Marxist Calculation (nMc) — including all economic sectors without
+    differentiating productive from unproductive labor
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: By lumping pure circulation sectors (finance, commercial trade) together with value-creating
-    sectors (manufacturing, agriculture), the nMc conflated surplus-value creation with surplus-value
-    redistribution, making it impossible to identify the true trend in profit generation and producing
-    non-comparable, potentially misleading estimates across studies.
+  why_it_failed: By lumping pure circulation sectors (finance, commercial trade) together
+    with value-creating sectors (manufacturing, agriculture), the nMc conflated surplus-value
+    creation with surplus-value redistribution, making it impossible to identify the
+    true trend in profit generation and producing non-comparable, potentially misleading
+    estimates across studies.
   span: s:002
 - approach: Ad hoc sector inclusion without a consistent theoretical criterion
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Different researchers included different sectors without a shared qualitative basis rooted
-    in Marxist categories, so the resulting ARoP estimates were not comparable and some found no long-term
-    decline at all, failing to reflect actual capital accumulation dynamics.
+  why_it_failed: Different researchers included different sectors without a shared
+    qualitative basis rooted in Marxist categories, so the resulting ARoP estimates
+    were not comparable and some found no long-term decline at all, failing to reflect
+    actual capital accumulation dynamics.
   span: s:001
 operator_interface:
   requires:
-  - A heterogeneous set of sub-units each characterized by a contribution metric and a resource-investment
-    metric
-  - A theoretically grounded binary classification criterion that partitions sub-units into contributing
-    vs. non-contributing categories
-  - Sufficient temporal observations to extract a long-run trend from the resulting aggregate
+  - A heterogeneous set of sub-units each characterized by a contribution metric and
+    a resource-investment metric
+  - A theoretically grounded binary classification criterion that partitions sub-units
+    into contributing vs. non-contributing categories
+  - Sufficient temporal observations to extract a long-run trend from the resulting
+    aggregate
   produces:
-  - A filtered aggregate ratio computed over only the qualifying sub-unit subset, with a consistent long-run
-    trend extractable by multiple independent decomposition methods
+  - A filtered aggregate ratio computed over only the qualifying sub-unit subset,
+    with a consistent long-run trend extractable by multiple independent decomposition
+    methods
   conflicts_with:
-  - Sub-units whose classification is ambiguous or shifts over time (hybrid categories that migrate between
-    classes)
-  - Cases where the excluded sub-units are deeply coupled to included sub-units such that exclusion severs
-    essential feedback loops
+  - Sub-units whose classification is ambiguous or shifts over time (hybrid categories
+    that migrate between classes)
+  - Cases where the excluded sub-units are deeply coupled to included sub-units such
+    that exclusion severs essential feedback loops
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Apply a theory-grounded binary classification to partition a heterogeneous set of sub-units
-    into contributing and non-contributing categories, then compute a weighted aggregate ratio over only
-    the contributing subset and extract its long-run trend via multiple independent decomposition methods.
+  abstract_form: 'Apply a theory-grounded binary classification to partition a heterogeneous
+    set of sub-units into contributing and non-contributing categories, then compute
+    a weighted aggregate ratio over only the contributing subset and extract its long-run
+    trend via multiple independent decomposition methods.
 
     '
-  before_state: 'A heterogeneous collection of sub-units, each with a contribution metric and a resource
-    metric, aggregated indiscriminately into a single ratio whose long-run trend is ambiguous or theoretically
-    inconsistent because the aggregation includes sub-units that do not generate the measured contribution.
+  before_state: 'A heterogeneous collection of sub-units, each with a contribution
+    metric and a resource metric, aggregated indiscriminately into a single ratio
+    whose long-run trend is ambiguous or theoretically inconsistent because the aggregation
+    includes sub-units that do not generate the measured contribution.
 
     '
-  obstacle: 'No principled criterion exists for deciding which sub-units belong in the aggregate, so different
-    analysts include different subsets, producing non-comparable results and potentially masking or fabricating
-    the true long-run trend.
+  obstacle: 'No principled criterion exists for deciding which sub-units belong in
+    the aggregate, so different analysts include different subsets, producing non-comparable
+    results and potentially masking or fabricating the true long-run trend.
 
     '
-  transformation: '(1) Define a binary classification rule grounded in the system''s own theoretical categories
-    (e.g., whether a sub-unit directly generates the measured quantity or merely redistributes it). (2)
-    Apply the rule to each sub-unit, including a tie-breaking procedure for hybrid sub-units based on
-    their dominant function. (3) Compute the aggregate ratio as a capital-weighted (or resource-weighted)
-    average over only the qualifying subset. (4) Extract the long-run trend using three or more independent
-    time-series decomposition methods and verify consistency.
+  transformation: '(1) Define a binary classification rule grounded in the system''s
+    own theoretical categories (e.g., whether a sub-unit directly generates the measured
+    quantity or merely redistributes it). (2) Apply the rule to each sub-unit, including
+    a tie-breaking procedure for hybrid sub-units based on their dominant function.
+    (3) Compute the aggregate ratio as a capital-weighted (or resource-weighted) average
+    over only the qualifying subset. (4) Extract the long-run trend using three or
+    more independent time-series decomposition methods and verify consistency.
 
     '
-  invariant_exploited: 'The theoretical principle that only sub-units directly generating the measured
-    quantity should enter the aggregate denominator; excluding non-generating sub-units preserves the
-    internal consistency between the aggregate''s trend and the theory''s predicted direction.
+  invariant_exploited: 'The theoretical principle that only sub-units directly generating
+    the measured quantity should enter the aggregate denominator; excluding non-generating
+    sub-units preserves the internal consistency between the aggregate''s trend and
+    the theory''s predicted direction.
 
     '
-  cost_paid: 'Requires a domain-specific theoretical criterion to define the classification boundary;
-    hybrid sub-units demand case-by-case adjudication; the filtered aggregate may be sensitive to boundary
-    cases and to temporal drift in sub-unit classification; the short sample size limits resolution of
-    long-cycle oscillations.
+  cost_paid: 'Requires a domain-specific theoretical criterion to define the classification
+    boundary; hybrid sub-units demand case-by-case adjudication; the filtered aggregate
+    may be sensitive to boundary cases and to temporal drift in sub-unit classification;
+    the short sample size limits resolution of long-cycle oscillations.
 
     '
   preconditions:
-  - A theoretically justified binary criterion exists for classifying each sub-unit as contributing or
-    non-contributing to the measured quantity
-  - Sub-unit-level data for both contribution and resource investment are available over a sufficient
-    time span
+  - A theoretically justified binary criterion exists for classifying each sub-unit
+    as contributing or non-contributing to the measured quantity
+  - Sub-unit-level data for both contribution and resource investment are available
+    over a sufficient time span
   - Hybrid sub-units can be classified by identifying their dominant function
   failure_modes:
-  - Hybrid sub-units shift their dominant classification over time, making the partition unstable
-  - Excluded sub-units become deeply coupled to included sub-units, so exclusion severs essential feedback
-    and biases the aggregate
-  - The theoretical criterion itself becomes inapplicable due to structural changes in the system (e.g.,
-    a previously non-contributing category becomes a primary contributor)
-  - The time series is too short to resolve the relevant cycle length, or the additive decomposition assumption
-    fails under structural breaks
+  - Hybrid sub-units shift their dominant classification over time, making the partition
+    unstable
+  - Excluded sub-units become deeply coupled to included sub-units, so exclusion severs
+    essential feedback and biases the aggregate
+  - The theoretical criterion itself becomes inapplicable due to structural changes
+    in the system (e.g., a previously non-contributing category becomes a primary
+    contributor)
+  - The time series is too short to resolve the relevant cycle length, or the additive
+    decomposition assumption fails under structural breaks
 sources:
 - id: ARXIV-2501.06270
-  title: 'Sectorial Exclusion Criteria in the Marxist Analysis of the Average Rate of Profit: The United
-    States Case (1960-2020)'
+  title: 'Sectorial Exclusion Criteria in the Marxist Analysis of the Average Rate
+    of Profit: The United States Case (1960-2020)'
   url: https://arxiv.org/abs/2501.06270
 solves:
 - P-sectorial-exclusion-criteria-in-the-marxist-analysis-of-
@@ -177,6 +193,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

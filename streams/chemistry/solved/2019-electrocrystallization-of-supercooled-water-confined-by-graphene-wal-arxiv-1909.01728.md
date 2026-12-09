@@ -12,139 +12,160 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: fa82772c5d2dde2f0e1afc186d01639d8398ba1c63add0bef064a99e6f6218a9
-one_sentence_insight: A uniform lateral electric field of 0.5 V/Å applied to supercooled graphene-confined
-  water drives rapid crystallization into defect-containing cubic ice within 5 ns.
-the_trick: The electric field aligns water's molecular dipole moments, which promotes structural ordering
-  and overcomes the kinetic barrier to nucleation that normally prevents crystallization at 268 K and
-  0.94 g/cm³. This dipole alignment sharpens the radial distribution function and produces tetrahedral
-  angular ordering, enabling cubic ice to nucleate on a 5 ns timescale rather than remaining trapped in
-  the metastable liquid indefinitely.
-counterfactual: Without the applied field, supercooled water at the same temperature and density remains
-  disordered—no long-range translational or orientational order develops on the simulation timescale.
-  The system stays kinetically trapped in the metastable liquid state because the free-energy barrier
-  to nucleation is too high to be crossed spontaneously.
+one_sentence_insight: A uniform lateral electric field of 0.5 V/Å applied to supercooled
+  graphene-confined water drives rapid crystallization into defect-containing cubic
+  ice within 5 ns.
+the_trick: The electric field aligns water's molecular dipole moments, which promotes
+  structural ordering and overcomes the kinetic barrier to nucleation that normally
+  prevents crystallization at 268 K and 0.94 g/cm³. This dipole alignment sharpens
+  the radial distribution function and produces tetrahedral angular ordering, enabling
+  cubic ice to nucleate on a 5 ns timescale rather than remaining trapped in the metastable
+  liquid indefinitely.
+counterfactual: Without the applied field, supercooled water at the same temperature
+  and density remains disordered—no long-range translational or orientational order
+  develops on the simulation timescale. The system stays kinetically trapped in the
+  metastable liquid state because the free-energy barrier to nucleation is too high
+  to be crossed spontaneously.
 enabling_conditions:
-- Water confined between two graphene planes at sub-nanometer slit width (d = 40.38 Å) providing nano-confinement
-  geometry
-- Supercooled state at T = 268 K and density 0.94 g/cm³ prepared by rapid quenching from 350 K
-- Uniform external electric field of E = 0.5 V/Å applied laterally (Y-direction) to couple to molecular
-  dipoles
-- TIP4P/Ice water model with PPPM long-range electrostatics (r_c = 13 Å cutoff) accurately capturing hydrogen-bond
-  geometry
-- NVT ensemble at fixed temperature allowing field-driven ordering without thermal fluctuation escape
+- Water confined between two graphene planes at sub-nanometer slit width (d = 40.38
+  Å) providing nano-confinement geometry
+- Supercooled state at T = 268 K and density 0.94 g/cm³ prepared by rapid quenching
+  from 350 K
+- Uniform external electric field of E = 0.5 V/Å applied laterally (Y-direction) to
+  couple to molecular dipoles
+- TIP4P/Ice water model with PPPM long-range electrostatics (r_c = 13 Å cutoff) accurately
+  capturing hydrogen-bond geometry
+- NVT ensemble at fixed temperature allowing field-driven ordering without thermal
+  fluctuation escape
 problem_structure:
-  objects: 1530 TIP4P/Ice water molecules confined between two fixed graphene planes (1152 carbon atoms)
-    separated by 40.38 Å along Z, with periodic boundary conditions in X and Y. Each water molecule carries
-    a dipole moment coupled to an externally applied uniform electric field.
-  unknown: Whether a uniform external electric field can drive crystallization of supercooled confined
-    water, and if so, which crystalline phase forms, on what timescale, and with what degree of structural
-    order.
-  constraints: Fixed temperature T = 268 K (NVT ensemble), fixed density 0.94 g/cm³, graphene walls are
-    rigid and structureless, TIP4P/Ice pairwise potential governs intermolecular forces, PPPM handles
-    long-range electrostatics with 13 Å real-space cutoff, simulation timescale limited to ~10 ns.
-  objective: Identify whether field-induced crystallization (electrocrystallization) occurs, characterize
-    the resulting phase via global and local Steinhardt order parameters (Q̄₄, Q̄₆), and determine the
-    crystallization timescale and defect structure.
-  regime: Nanoscale confinement (40 Å slit), deeply supercooled liquid (40 K below melting), short-timescale
-    molecular dynamics (~5–10 ns), field strengths comparable to biopolymer surface fields (~0.5 V/Å).
-  invariants: Total number of water molecules (1530), graphene wall separation (40.38 Å), system density
-    (0.94 g/cm³), temperature (268 K), and the tetrahedral hydrogen-bond geometry of the TIP4P/Ice model
-    are all conserved throughout the simulation.
+  objects: 1530 TIP4P/Ice water molecules confined between two fixed graphene planes
+    (1152 carbon atoms) separated by 40.38 Å along Z, with periodic boundary conditions
+    in X and Y. Each water molecule carries a dipole moment coupled to an externally
+    applied uniform electric field.
+  unknown: Whether a uniform external electric field can drive crystallization of
+    supercooled confined water, and if so, which crystalline phase forms, on what
+    timescale, and with what degree of structural order.
+  constraints: Fixed temperature T = 268 K (NVT ensemble), fixed density 0.94 g/cm³,
+    graphene walls are rigid and structureless, TIP4P/Ice pairwise potential governs
+    intermolecular forces, PPPM handles long-range electrostatics with 13 Å real-space
+    cutoff, simulation timescale limited to ~10 ns.
+  objective: Identify whether field-induced crystallization (electrocrystallization)
+    occurs, characterize the resulting phase via global and local Steinhardt order
+    parameters (Q̄₄, Q̄₆), and determine the crystallization timescale and defect
+    structure.
+  regime: Nanoscale confinement (40 Å slit), deeply supercooled liquid (40 K below
+    melting), short-timescale molecular dynamics (~5–10 ns), field strengths comparable
+    to biopolymer surface fields (~0.5 V/Å).
+  invariants: Total number of water molecules (1530), graphene wall separation (40.38
+    Å), system density (0.94 g/cm³), temperature (268 K), and the tetrahedral hydrogen-bond
+    geometry of the TIP4P/Ice model are all conserved throughout the simulation.
 failed_attempts:
-- approach: Spontaneous crystallization of supercooled water without external driving force
+- approach: Spontaneous crystallization of supercooled water without external driving
+    force
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Supercooled water at T = 268 K sits in a metastable state where the free-energy barrier
-    to nucleation is too high for spontaneous crystallization on laboratory or simulation timescales,
-    so the system remains trapped in the disordered liquid indefinitely.
+  why_it_failed: Supercooled water at T = 268 K sits in a metastable state where the
+    free-energy barrier to nucleation is too high for spontaneous crystallization
+    on laboratory or simulation timescales, so the system remains trapped in the disordered
+    liquid indefinitely.
   span: s:008
-- approach: Standard Steinhardt-Nelson-Ronchetti order parameters (q_l) for phase identification
+- approach: Standard Steinhardt-Nelson-Ronchetti order parameters (q_l) for phase
+    identification
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Standard order parameters are insensitive to distinguishing proton-ordered hexagonal
-    (Ih) from cubic (Ic) ices, making it impossible to identify which crystalline phase actually forms
-    even if nucleation were to occur.
+  why_it_failed: Standard order parameters are insensitive to distinguishing proton-ordered
+    hexagonal (Ih) from cubic (Ic) ices, making it impossible to identify which crystalline
+    phase actually forms even if nucleation were to occur.
   span: s:013
-- approach: Relying on bulk thermodynamic predictions to determine the crystallization product
+- approach: Relying on bulk thermodynamic predictions to determine the crystallization
+    product
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Bulk thermodynamics predicts hexagonal ice as the most stable phase at the given density
-    and temperature, but the kinetically trapped cubic ice product is a non-equilibrium phase that bulk
-    equilibrium arguments cannot predict or explain.
+  why_it_failed: Bulk thermodynamics predicts hexagonal ice as the most stable phase
+    at the given density and temperature, but the kinetically trapped cubic ice product
+    is a non-equilibrium phase that bulk equilibrium arguments cannot predict or explain.
   span: s:018
 operator_interface:
   requires:
-  - A metastable disordered phase trapped behind a kinetic free-energy barrier (no spontaneous transition
-    on accessible timescales)
-  - Constituents possessing a permanent dipole or polarizable moment that couples linearly to an external
-    vector field
-  - A confining geometry with at least two planar boundaries restricting the system to quasi-2D or thin-film
-    topology
-  - A quantitative order-parameter metric capable of distinguishing the target ordered phase from competing
-    polymorphs
+  - A metastable disordered phase trapped behind a kinetic free-energy barrier (no
+    spontaneous transition on accessible timescales)
+  - Constituents possessing a permanent dipole or polarizable moment that couples
+    linearly to an external vector field
+  - A confining geometry with at least two planar boundaries restricting the system
+    to quasi-2D or thin-film topology
+  - A quantitative order-parameter metric capable of distinguishing the target ordered
+    phase from competing polymorphs
   produces:
-  - A kinetically trapped ordered phase selected by field-induced dipole alignment rather than thermodynamic
-    stability
-  - Quantitative phase identification via global orientational order parameters calibrated against known
-    reference structures
-  - A reproducible crystallization timescale set by the field strength and constituent dipole magnitude
+  - A kinetically trapped ordered phase selected by field-induced dipole alignment
+    rather than thermodynamic stability
+  - Quantitative phase identification via global orientational order parameters calibrated
+    against known reference structures
+  - A reproducible crystallization timescale set by the field strength and constituent
+    dipole magnitude
   conflicts_with:
   - Field strength too weak to overcome the kinetic barrier (no ordering induced)
-  - Field strength too strong, disrupting the local coordination geometry required for the target phase
-  - System size exceeding the spatial cutoff of the long-range interaction solver, degrading field accuracy
-  - Thermodynamic conditions where the kinetically selected phase spontaneously recrystallizes into the
-    equilibrium phase
+  - Field strength too strong, disrupting the local coordination geometry required
+    for the target phase
+  - System size exceeding the spatial cutoff of the long-range interaction solver,
+    degrading field accuracy
+  - Thermodynamic conditions where the kinetically selected phase spontaneously recrystallizes
+    into the equilibrium phase
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'A uniform external vector field applied to a confined metastable assembly of polarizable
-    units drives kinetic ordering into a non-equilibrium structured phase by aligning constituent dipoles,
-    overcoming a free-energy nucleation barrier that the confinement geometry alone cannot surmount.
+  abstract_form: 'A uniform external vector field applied to a confined metastable
+    assembly of polarizable units drives kinetic ordering into a non-equilibrium structured
+    phase by aligning constituent dipoles, overcoming a free-energy nucleation barrier
+    that the confinement geometry alone cannot surmount.
 
     '
-  before_state: 'A disordered, metastable assembly of polarizable units confined between two planar boundaries,
-    trapped in a local free-energy minimum with no spontaneous transition to an ordered phase on accessible
-    timescales.
+  before_state: 'A disordered, metastable assembly of polarizable units confined between
+    two planar boundaries, trapped in a local free-energy minimum with no spontaneous
+    transition to an ordered phase on accessible timescales.
 
     '
-  obstacle: 'The kinetic free-energy barrier to nucleation is too high for spontaneous ordering within
-    the confinement; standard local order parameters are degenerate across competing ordered phases, making
-    phase identification ambiguous even if nucleation occurs.
+  obstacle: 'The kinetic free-energy barrier to nucleation is too high for spontaneous
+    ordering within the confinement; standard local order parameters are degenerate
+    across competing ordered phases, making phase identification ambiguous even if
+    nucleation occurs.
 
     '
-  transformation: 'Apply a uniform external vector field (lateral to the confinement planes) that couples
-    linearly to the dipole moments of the constituents, inducing global alignment that lowers the effective
-    nucleation barrier and drives structural ordering over a characteristic timescale.
+  transformation: 'Apply a uniform external vector field (lateral to the confinement
+    planes) that couples linearly to the dipole moments of the constituents, inducing
+    global alignment that lowers the effective nucleation barrier and drives structural
+    ordering over a characteristic timescale.
 
     '
-  invariant_exploited: 'The tetrahedral (or equivalent local) coordination symmetry of the constituents
-    is preserved under moderate field strengths; the field breaks rotational symmetry of the ensemble
-    without breaking the local bonding geometry, allowing the field-selected phase to maintain its characteristic
-    local order while achieving long-range translational order.
+  invariant_exploited: 'The tetrahedral (or equivalent local) coordination symmetry
+    of the constituents is preserved under moderate field strengths; the field breaks
+    rotational symmetry of the ensemble without breaking the local bonding geometry,
+    allowing the field-selected phase to maintain its characteristic local order while
+    achieving long-range translational order.
 
     '
-  cost_paid: 'The field must be strong enough to align dipoles but weak enough to preserve local coordination
-    geometry; the resulting ordered phase is kinetically (not thermodynamically) selected and may be defective;
-    long-range electrostatic interactions require particle-mesh or cutoff methods whose accuracy is bounded
+  cost_paid: 'The field must be strong enough to align dipoles but weak enough to
+    preserve local coordination geometry; the resulting ordered phase is kinetically
+    (not thermodynamically) selected and may be defective; long-range electrostatic
+    interactions require particle-mesh or cutoff methods whose accuracy is bounded
     by system size relative to the interaction cutoff.
 
     '
   preconditions:
-  - Constituents must possess a permanent or field-induced dipole moment that couples to the external
-    field
-  - The system must be in a metastable state with a kinetic barrier exceeding thermal energy on the observation
-    timescale
+  - Constituents must possess a permanent or field-induced dipole moment that couples
+    to the external field
+  - The system must be in a metastable state with a kinetic barrier exceeding thermal
+    energy on the observation timescale
   - Confining boundaries must be rigid or slow relative to the ordering timescale
-  - A calibrated order-parameter metric must exist that discriminates the target phase from competing
-    polymorphs
+  - A calibrated order-parameter metric must exist that discriminates the target phase
+    from competing polymorphs
   failure_modes:
-  - Field too weak — dipole alignment insufficient to overcome the nucleation barrier; system remains
-    disordered
-  - Field too strong — local coordination geometry disrupted, preventing formation of the target crystalline
-    phase
-  - System too large for the interaction solver cutoff — long-range field and interaction errors accumulate,
-    corrupting the ordering dynamics
-  - Kinetically selected phase is thermodynamically unstable and recrystallizes into the equilibrium phase
-    under changed conditions
+  - Field too weak — dipole alignment insufficient to overcome the nucleation barrier;
+    system remains disordered
+  - Field too strong — local coordination geometry disrupted, preventing formation
+    of the target crystalline phase
+  - System too large for the interaction solver cutoff — long-range field and interaction
+    errors accumulate, corrupting the ordering dynamics
+  - Kinetically selected phase is thermodynamically unstable and recrystallizes into
+    the equilibrium phase under changed conditions
 sources:
 - id: ARXIV-1909.01728
   title: Electrocrystallization of Supercooled Water Confined by Graphene Walls
@@ -189,6 +210,7 @@ provenance:
     exec_on: eng-09
     box: BoxC
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

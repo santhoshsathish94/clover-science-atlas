@@ -12,130 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 4da155079af863aa913e21fd0f9771e6d599137d34b8865341d55528c417334a
-one_sentence_insight: Optimal inspection timing—periodic versus random—depends on whether the agent's
-  work makes the project's survival probability more or less convex over time.
-the_trick: Global deviations (sustained shirking) change the curvature of the survival probability function,
-  and this curvature change determines whether predictable or random inspections most cheaply deter deviation.
-  The principal exploits the fact that cost depends on survival probability under working while incentive
-  power depends on survival probability under deviation, so the curvature gap between the two regimes
+one_sentence_insight: Optimal inspection timing—periodic versus random—depends on
+  whether the agent's work makes the project's survival probability more or less convex
+  over time.
+the_trick: Global deviations (sustained shirking) change the curvature of the survival
+  probability function, and this curvature change determines whether predictable or
+  random inspections most cheaply deter deviation. The principal exploits the fact
+  that cost depends on survival probability under working while incentive power depends
+  on survival probability under deviation, so the curvature gap between the two regimes
   selects the optimal timing structure.
-counterfactual: Without accounting for how the agent's action path reshapes survival-probability curvature,
-  a principal might default to uniform random inspections even in innovation settings where periodic inspections
-  are strictly cheaper. The critical distinction between innovation and maintenance tasks would remain
-  invisible.
+counterfactual: Without accounting for how the agent's action path reshapes survival-probability
+  curvature, a principal might default to uniform random inspections even in innovation
+  settings where periodic inspections are strictly cheaper. The critical distinction
+  between innovation and maintenance tasks would remain invisible.
 enabling_conditions:
 - Principal can commit to an inspection timing policy before the agent chooses effort
-- Agent's sustained shirking measurably alters the curvature (second derivative) of the project survival
-  probability
-- Evidence state is absorbing (or recovery rate is low enough that past shirking cannot be forgotten before
-  a predictable inspection)
-- Task regime (innovation vs. maintenance) is identifiable from the relative rates of breakthrough acceleration
-  versus breakdown delay
+- Agent's sustained shirking measurably alters the curvature (second derivative) of
+  the project survival probability
+- Evidence state is absorbing (or recovery rate is low enough that past shirking cannot
+  be forgotten before a predictable inspection)
+- Task regime (innovation vs. maintenance) is identifiable from the relative rates
+  of breakthrough acceleration versus breakdown delay
 problem_structure:
-  objects: A continuous-time project with two competing exit events (breakthrough and breakdown) arriving
-    at task-dependent rates; a hidden binary evidence state tracking whether shirking left detectable
-    traces; an inspection timing policy (deterministic schedule or stochastic hazard process) chosen by
-    the principal.
-  unknown: The cheapest inspection timing policy—periodic, random, or hybrid—that induces continuous effort
-    from the agent at minimum expected cost.
-  constraints: The agent privately chooses effort at each instant; inspections are costly and reveal evidence
-    of past shirking; the agent faces a global deviation incentive (sustained shirking) whose attractiveness
-    depends on the curvature of the survival probability, not just local incentives; evidence is either
-    perfectly absorbing or stochastically recoverable.
-  objective: Minimize the principal's expected inspection cost subject to the agent's incentive compatibility
-    constraint holding at every point in time against both local and global deviations.
-  regime: Continuous-time infinite-horizon moral hazard with exponential exit rates; the key parameter
-    regime is the ratio of breakthrough rate to breakdown rate (innovation vs. maintenance) and the evidence
-    recovery rate under imperfect inspection technology.
-  invariants: The survival probability under any effort path is an exponential of integrated exit rates;
-    the curvature ordering (second derivative of survival probability) is determined entirely by the ratio
-    of exit rates under working versus shirking, which is task-regime invariant.
+  objects: A continuous-time project with two competing exit events (breakthrough
+    and breakdown) arriving at task-dependent rates; a hidden binary evidence state
+    tracking whether shirking left detectable traces; an inspection timing policy
+    (deterministic schedule or stochastic hazard process) chosen by the principal.
+  unknown: The cheapest inspection timing policy—periodic, random, or hybrid—that
+    induces continuous effort from the agent at minimum expected cost.
+  constraints: The agent privately chooses effort at each instant; inspections are
+    costly and reveal evidence of past shirking; the agent faces a global deviation
+    incentive (sustained shirking) whose attractiveness depends on the curvature of
+    the survival probability, not just local incentives; evidence is either perfectly
+    absorbing or stochastically recoverable.
+  objective: Minimize the principal's expected inspection cost subject to the agent's
+    incentive compatibility constraint holding at every point in time against both
+    local and global deviations.
+  regime: Continuous-time infinite-horizon moral hazard with exponential exit rates;
+    the key parameter regime is the ratio of breakthrough rate to breakdown rate (innovation
+    vs. maintenance) and the evidence recovery rate under imperfect inspection technology.
+  invariants: The survival probability under any effort path is an exponential of
+    integrated exit rates; the curvature ordering (second derivative of survival probability)
+    is determined entirely by the ratio of exit rates under working versus shirking,
+    which is task-regime invariant.
 failed_attempts:
-- approach: Current-action monitoring literature focusing on revealing the agent's instantaneous effort
-    level
+- approach: Current-action monitoring literature focusing on revealing the agent's
+    instantaneous effort level
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Much of the existing literature on monitoring focuses on revealing the agent's current
-    action, so the agent's incentive depends only on the current monitoring intensity, leaving global
-    deviations—sustained shirking that reshapes survival-probability curvature—entirely unaddressed.
+  why_it_failed: Much of the existing literature on monitoring focuses on revealing
+    the agent's current action, so the agent's incentive depends only on the current
+    monitoring intensity, leaving global deviations—sustained shirking that reshapes
+    survival-probability curvature—entirely unaddressed.
   span: s:026
 - approach: Varas (2020) endogenous inspection timing with local incentive constraints
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Varas (2020) finds that binding incentive constraints are local, making constant-hazard-rate
-    (random) inspections optimal, but that framework does not account for breakthroughs and breakdowns,
-    nor does it capture global deviations where the agent shirks for a sustained duration, so the curvature
-    mechanism that distinguishes innovation from maintenance tasks is invisible.
+  why_it_failed: Varas (2020) finds that binding incentive constraints are local,
+    making constant-hazard-rate (random) inspections optimal, but that framework does
+    not account for breakthroughs and breakdowns, nor does it capture global deviations
+    where the agent shirks for a sustained duration, so the curvature mechanism that
+    distinguishes innovation from maintenance tasks is invisible.
   span: s:028
 operator_interface:
   requires:
-  - A principal-agent structure with a continuous-time project whose survival probability is a function
-    of cumulative agent effort deviation
-  - A binary or stochastic evidence state that tracks undetected deviation and is (absorbing or decaying)
+  - A principal-agent structure with a continuous-time project whose survival probability
+    is a function of cumulative agent effort deviation
+  - A binary or stochastic evidence state that tracks undetected deviation and is
+    (absorbing or decaying)
   - Commitment to an inspection timing policy by the principal
-  - Known or estimable rates governing the two exit modes (success and failure) under effort vs shirking
+  - Known or estimable rates governing the two exit modes (success and failure) under
+    effort vs shirking
   produces:
-  - An optimal inspection timing policy (periodic, random, or hybrid) determined by the sign of the curvature
-    change induced by deviation
-  - A regime classification (innovation vs maintenance) based on which exit rate dominates under effort
-  - '{''A cost-minimal deterrence guarantee'': ''no cheaper inspection schedule induces continuous effort''}'
+  - An optimal inspection timing policy (periodic, random, or hybrid) determined by
+    the sign of the curvature change induced by deviation
+  - A regime classification (innovation vs maintenance) based on which exit rate dominates
+    under effort
+  - '{''A cost-minimal deterrence guarantee'': ''no cheaper inspection schedule induces
+    continuous effort''}'
   conflicts_with:
-  - When evidence is fully recoverable at high rate, curvature-based timing loses discriminating power
-    and randomization becomes universally optimal
-  - When the agent can time temporary shirking to exploit predictable inspection gaps, the periodic policy
-    fails unless evidence decay is accounted for
+  - When evidence is fully recoverable at high rate, curvature-based timing loses
+    discriminating power and randomization becomes universally optimal
+  - When the agent can time temporary shirking to exploit predictable inspection gaps,
+    the periodic policy fails unless evidence decay is accounted for
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A principal designs a cost-minimal inspection schedule whose temporal structure (deterministic
-    vs stochastic) is determined by the curvature change that an agent''s sustained deviation induces
-    in a survival-probability function, exploiting the Arrow-Pratt ordering of that curvature to select
-    the cheapest deterrent policy.
+  abstract_form: 'A principal designs a cost-minimal inspection schedule whose temporal
+    structure (deterministic vs stochastic) is determined by the curvature change
+    that an agent''s sustained deviation induces in a survival-probability function,
+    exploiting the Arrow-Pratt ordering of that curvature to select the cheapest deterrent
+    policy.
 
     '
-  before_state: 'A principal must motivate an agent on a continuous-time project with two competing exit
-    modes (success and failure), where the agent privately chooses effort levels over time and inspections
-    are costly. The optimal timing of inspections is undetermined.
+  before_state: 'A principal must motivate an agent on a continuous-time project with
+    two competing exit modes (success and failure), where the agent privately chooses
+    effort levels over time and inspections are costly. The optimal timing of inspections
+    is undetermined.
 
     '
-  obstacle: 'Prior frameworks restrict incentive constraints to local deviations (single-period shirking),
-    which always favors constant-hazard random inspections. Global deviations (sustained shirking) alter
-    the curvature of the survival-probability function, but this curvature effect was unmodeled, making
-    it impossible to distinguish when deterministic timing is strictly cheaper.
+  obstacle: 'Prior frameworks restrict incentive constraints to local deviations (single-period
+    shirking), which always favors constant-hazard random inspections. Global deviations
+    (sustained shirking) alter the curvature of the survival-probability function,
+    but this curvature effect was unmodeled, making it impossible to distinguish when
+    deterministic timing is strictly cheaper.
 
     '
-  transformation: 'Compute the second derivative (curvature) of the survival-probability function under
-    effort versus deviation. The sign of the curvature change—whether deviation makes the survival curve
-    more or less convex—determines whether periodic (deterministic) or random (constant-hazard) inspections
-    are cost-minimal. Under imperfect detection, a spacing-apart motive adds a second curvature channel
-    that can reinforce or override the primary ordering.
+  transformation: 'Compute the second derivative (curvature) of the survival-probability
+    function under effort versus deviation. The sign of the curvature change—whether
+    deviation makes the survival curve more or less convex—determines whether periodic
+    (deterministic) or random (constant-hazard) inspections are cost-minimal. Under
+    imperfect detection, a spacing-apart motive adds a second curvature channel that
+    can reinforce or override the primary ordering.
 
     '
-  invariant_exploited: 'The Arrow-Pratt curvature ordering of exponential survival functions: for two
-    exit rates λ₁ > λ₂, the second-derivative-to-value ratio S''''/S = λ² is strictly ordered, so the
-    curvature comparison is invariant to the time horizon and depends only on which exit rate dominates
-    under effort.
+  invariant_exploited: 'The Arrow-Pratt curvature ordering of exponential survival
+    functions: for two exit rates λ₁ > λ₂, the second-derivative-to-value ratio S''''/S
+    = λ² is strictly ordered, so the curvature comparison is invariant to the time
+    horizon and depends only on which exit rate dominates under effort.
 
     '
-  cost_paid: 'The principal must commit to an inspection schedule ex ante (commitment cost). Under imperfect
-    detection technology, the analysis requires tracking a stochastic evidence-accumulation process, increasing
-    the state space and computational complexity of the optimal policy beyond the closed-form perfect-detection
-    case.
+  cost_paid: 'The principal must commit to an inspection schedule ex ante (commitment
+    cost). Under imperfect detection technology, the analysis requires tracking a
+    stochastic evidence-accumulation process, increasing the state space and computational
+    complexity of the optimal policy beyond the closed-form perfect-detection case.
 
     '
   preconditions:
-  - The project survival probability is an exponential (or log-linear) function of cumulative deviation,
-    ensuring a well-defined curvature ordering
-  - The agent's deviation is persistent (absorbing or slowly decaying evidence), so that global deviations
-    are the binding incentive constraint
-  - The principal can commit to an inspection timing policy before the agent chooses effort
-  - Two distinct exit modes (success and failure) with effort-dependent rates are identifiable
+  - The project survival probability is an exponential (or log-linear) function of
+    cumulative deviation, ensuring a well-defined curvature ordering
+  - The agent's deviation is persistent (absorbing or slowly decaying evidence), so
+    that global deviations are the binding incentive constraint
+  - The principal can commit to an inspection timing policy before the agent chooses
+    effort
+  - Two distinct exit modes (success and failure) with effort-dependent rates are
+    identifiable
   failure_modes:
-  - If evidence fully recovers at a high rate, the curvature signal from past deviation vanishes and the
-    operator's discrimination between periodic and random timing collapses
-  - If the two exit rates are equal under effort and deviation (no curvature change), the operator is
-    indifferent and any timing policy is equally costly
-  - Under imperfect detection with low breakdown-reduction rates, the spacing-apart motive can dominate
-    the primary curvature channel, producing a hybrid policy outside the binary periodic-vs-random classification
+  - If evidence fully recovers at a high rate, the curvature signal from past deviation
+    vanishes and the operator's discrimination between periodic and random timing
+    collapses
+  - If the two exit rates are equal under effort and deviation (no curvature change),
+    the operator is indifferent and any timing policy is equally costly
+  - Under imperfect detection with low breakdown-reduction rates, the spacing-apart
+    motive can dominate the primary curvature channel, producing a hybrid policy outside
+    the binary periodic-vs-random classification
 sources:
 - id: ARXIV-2304.01385
   title: Should the Timing of Inspections be Predictable?
@@ -182,6 +201,7 @@ provenance:
     exec_on: eng-09
     box: BoxC
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

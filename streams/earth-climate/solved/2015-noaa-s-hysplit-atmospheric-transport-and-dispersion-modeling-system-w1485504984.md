@@ -12,140 +12,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: bc974814f31dee446a2cfc44bcead3e90da10f1db6239dccad51d499f215c715
-one_sentence_insight: HYSPLIT tracks atmospheric pollutants across local to global scales by switching
-  between Lagrangian particles, puffs, and a global Eulerian grid depending on transport distance.
-the_trick: The model releases 3D particles or puffs that are carried by the wind field, then converts
-  them between representations—particles to puffs, puffs to particles, or to a global Eulerian model—based
-  on how far they have traveled. Near the source, fine-grained particles preserve plume detail; at longer
-  range, puffs or the Eulerian grid capture broad distribution with far fewer computational elements.
-  This hybrid switching keeps accuracy high where it matters and cost low where it does not.
-counterfactual: Without the hybrid approach, a pure Lagrangian model would need an impractically large
-  number of particles to represent plume spread at long range, while a pure Eulerian model would lose
-  fine-scale plume structure near emission sources.
+one_sentence_insight: HYSPLIT tracks atmospheric pollutants across local to global
+  scales by switching between Lagrangian particles, puffs, and a global Eulerian grid
+  depending on transport distance.
+the_trick: The model releases 3D particles or puffs that are carried by the wind field,
+  then converts them between representations—particles to puffs, puffs to particles,
+  or to a global Eulerian model—based on how far they have traveled. Near the source,
+  fine-grained particles preserve plume detail; at longer range, puffs or the Eulerian
+  grid capture broad distribution with far fewer computational elements. This hybrid
+  switching keeps accuracy high where it matters and cost low where it does not.
+counterfactual: Without the hybrid approach, a pure Lagrangian model would need an
+  impractically large number of particles to represent plume spread at long range,
+  while a pure Eulerian model would lose fine-scale plume structure near emission
+  sources.
 enabling_conditions:
-- Access to multi-resolution meteorological grids (e.g., NGM, WRF, ECMWF) that can be nested from fine
-  to coarse automatically
-- Vertical mixing parameterizations (heat diffusivity, friction velocity/PBL, TKE, or direct meteorological
-  input) that drive dispersion rates consistently across scales
+- Access to multi-resolution meteorological grids (e.g., NGM, WRF, ECMWF) that can
+  be nested from fine to coarse automatically
+- Vertical mixing parameterizations (heat diffusivity, friction velocity/PBL, TKE,
+  or direct meteorological input) that drive dispersion rates consistently across
+  scales
 - A global Eulerian model (GEM) module available as a transfer target for aged particles
-- Meteorological data with sufficient temporal and spatial resolution to compute mean wind velocities
-  and turbulent statistics at each particle position
+- Meteorological data with sufficient temporal and spatial resolution to compute mean
+  wind velocities and turbulent statistics at each particle position
 problem_structure:
-  objects: Three-dimensional Lagrangian particles or puffs representing discrete parcels of pollutant
-    mass, advected through a time-varying 3D wind field defined on one or more nested meteorological grids.
-  unknown: The spatiotemporal concentration field of a released pollutant, including its transport pathways,
-    dispersion rates, chemical transformation, and deposition onto surfaces.
-  constraints: Transport must conserve mass of each chemical species; vertical mixing is governed by boundary-layer
-    parameterizations tied to atmospheric stability; meteorological data arrive on discrete grids with
-    finite resolution and update frequency; nonlinear chemistry cannot be computed between isolated Lagrangian
+  objects: Three-dimensional Lagrangian particles or puffs representing discrete parcels
+    of pollutant mass, advected through a time-varying 3D wind field defined on one
+    or more nested meteorological grids.
+  unknown: The spatiotemporal concentration field of a released pollutant, including
+    its transport pathways, dispersion rates, chemical transformation, and deposition
+    onto surfaces.
+  constraints: Transport must conserve mass of each chemical species; vertical mixing
+    is governed by boundary-layer parameterizations tied to atmospheric stability;
+    meteorological data arrive on discrete grids with finite resolution and update
+    frequency; nonlinear chemistry cannot be computed between isolated Lagrangian
     elements without an Eulerian framework.
-  objective: Accurately predict pollutant concentration at receptor locations and identify source–receptor
-    relationships across local to global scales, validated against field tracer experiments.
-  regime: Spans local (km-scale, near-source plume detail) to global (10,000+ km, hemispheric transport)
-    with temporal scales from seconds (turbulent dispersion) to days (long-range advection and deposition).
-  invariants: Total mass of each released species is conserved (modulo deposition and chemical transformation);
-    the advection step conserves momentum by averaging velocity at initial and first-guess positions;
-    turbulent dispersion adds zero-mean random displacement preserving the mean trajectory.
+  objective: Accurately predict pollutant concentration at receptor locations and
+    identify source–receptor relationships across local to global scales, validated
+    against field tracer experiments.
+  regime: Spans local (km-scale, near-source plume detail) to global (10,000+ km,
+    hemispheric transport) with temporal scales from seconds (turbulent dispersion)
+    to days (long-range advection and deposition).
+  invariants: Total mass of each released species is conserved (modulo deposition
+    and chemical transformation); the advection step conserves momentum by averaging
+    velocity at initial and first-guess positions; turbulent dispersion adds zero-mean
+    random displacement preserving the mean trajectory.
 failed_attempts:
-- approach: Gaussian dispersion models assuming steady-state, homogeneous, and stationary turbulence
+- approach: Gaussian dispersion models assuming steady-state, homogeneous, and stationary
+    turbulence
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These models estimated concentrations from wind data at a single site under the assumption
-    of steady-state, homogeneous turbulence, and broke down entirely when weather conditions changed,
-    making them unable to handle realistic time-varying atmospheric conditions.
+  why_it_failed: These models estimated concentrations from wind data at a single
+    site under the assumption of steady-state, homogeneous turbulence, and broke down
+    entirely when weather conditions changed, making them unable to handle realistic
+    time-varying atmospheric conditions.
   span: s:008
-- approach: HYSPLIT version 1 relying on twice-daily rawinsonde data with segmented pollutant puffs
+- approach: HYSPLIT version 1 relying on twice-daily rawinsonde data with segmented
+    pollutant puffs
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The model depended on rawinsonde data taken only twice daily with very limited spatial
-    resolution (~400 km) and temporal resolution (~12 h), so nocturnal wind shear was crudely handled
-    by splitting puffs into 300-m subpuffs and vertical mixing was either complete during the day or absent
-    at night, failing to represent realistic time-varying conditions.
+  why_it_failed: The model depended on rawinsonde data taken only twice daily with
+    very limited spatial resolution (~400 km) and temporal resolution (~12 h), so
+    nocturnal wind shear was crudely handled by splitting puffs into 300-m subpuffs
+    and vertical mixing was either complete during the day or absent at night, failing
+    to represent realistic time-varying conditions.
   span: s:010
 - approach: Purely Lagrangian framework for nonlinear chemistry (e.g., ozone formation)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Chemical transformations could not interact between isolated puffs, and nonlinear chemistry
-    like ozone formation was extremely difficult to incorporate into a purely Lagrangian framework because
-    each puff evolved independently without access to neighboring concentrations.
+  why_it_failed: Chemical transformations could not interact between isolated puffs,
+    and nonlinear chemistry like ozone formation was extremely difficult to incorporate
+    into a purely Lagrangian framework because each puff evolved independently without
+    access to neighboring concentrations.
   span: s:013
 operator_interface:
   requires:
-  - A time-varying 3D velocity field on one or more nested grids of sufficient temporal and spatial resolution
-    to resolve relevant flow features
-  - A scalar or multi-species concentration field (or point-source release specification) to be transported
-  - A vertical-mixing parameterization providing diffusivity, TKE, or PBL-height profiles at each time
-    step
+  - A time-varying 3D velocity field on one or more nested grids of sufficient temporal
+    and spatial resolution to resolve relevant flow features
+  - A scalar or multi-species concentration field (or point-source release specification)
+    to be transported
+  - A vertical-mixing parameterization providing diffusivity, TKE, or PBL-height profiles
+    at each time step
   produces:
-  - A concentration or deposition field at arbitrary receptor locations, resolved from local to global
-    scale, with computational cost sub-linear in transport distance
-  - Forward and backward trajectories of air-mass origin with quantified turbulent-dispersion uncertainty
+  - A concentration or deposition field at arbitrary receptor locations, resolved
+    from local to global scale, with computational cost sub-linear in transport distance
+  - Forward and backward trajectories of air-mass origin with quantified turbulent-dispersion
+    uncertainty
   conflicts_with:
-  - Meteorological data whose resolution is too coarse to resolve the dominant flow features at the scale
-    of interest
-  - Scenarios requiring fully coupled nonlinear chemistry among interacting Lagrangian elements without
-    switching to an Eulerian submodule
-  - Long-range transport where particle count is insufficient and no puff or Eulerian conversion is available
+  - Meteorological data whose resolution is too coarse to resolve the dominant flow
+    features at the scale of interest
+  - Scenarios requiring fully coupled nonlinear chemistry among interacting Lagrangian
+    elements without switching to an Eulerian submodule
+  - Long-range transport where particle count is insufficient and no puff or Eulerian
+    conversion is available
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A transport problem is partitioned across spatial scales by switching between Lagrangian
-    (particle/puff) and Eulerian (fixed-grid) representations at a distance-dependent threshold, so that
-    each scale uses the representation whose resolution-to-cost ratio is optimal for that regime.
+  abstract_form: 'A transport problem is partitioned across spatial scales by switching
+    between Lagrangian (particle/puff) and Eulerian (fixed-grid) representations at
+    a distance-dependent threshold, so that each scale uses the representation whose
+    resolution-to-cost ratio is optimal for that regime.
 
     '
-  before_state: 'A single-scale transport model—either purely Lagrangian (requiring an impractically large
-    number of discrete elements to maintain statistical coverage at long range) or purely Eulerian (losing
-    fine-scale plume structure near the source due to grid dilution)—applied uniformly across all transport
-    distances.
+  before_state: 'A single-scale transport model—either purely Lagrangian (requiring
+    an impractically large number of discrete elements to maintain statistical coverage
+    at long range) or purely Eulerian (losing fine-scale plume structure near the
+    source due to grid dilution)—applied uniformly across all transport distances.
 
     '
-  obstacle: 'The computational cost of resolving fine-scale structure scales unfavorably with transport
-    distance in a fixed-representation framework: Lagrangian element count must grow to cover expanding
-    plume volume, while Eulerian grid resolution must shrink to retain near-source detail, making a single
-    representation infeasible across local-to-global scales.
+  obstacle: 'The computational cost of resolving fine-scale structure scales unfavorably
+    with transport distance in a fixed-representation framework: Lagrangian element
+    count must grow to cover expanding plume volume, while Eulerian grid resolution
+    must shrink to retain near-source detail, making a single representation infeasible
+    across local-to-global scales.
 
     '
-  transformation: '(1) Decompose the transport domain into near-field and far-field zones separated by
-    a configurable distance or age threshold. (2) In the near-field, advect discrete Lagrangian elements
-    (particles or puffs) through a mean wind field via averaged-velocity advection and add stochastic
-    turbulent dispersion via a Langevin equation parameterized by local velocity variance and Lagrangian
-    time scales. (3) At the zone boundary, convert Lagrangian elements to a coarser representation (puffs
-    from particles, or transfer to an Eulerian global module) so that computational elements are consolidated.
-    (4) Nest multiple meteorological grids of decreasing resolution, automatically switching the forcing
-    field as elements traverse grid boundaries. (5) Offload nonlinear chemistry to an Eulerian submodule
-    operating on the fixed grid, decoupling chemical interaction from Lagrangian transport.
+  transformation: '(1) Decompose the transport domain into near-field and far-field
+    zones separated by a configurable distance or age threshold. (2) In the near-field,
+    advect discrete Lagrangian elements (particles or puffs) through a mean wind field
+    via averaged-velocity advection and add stochastic turbulent dispersion via a
+    Langevin equation parameterized by local velocity variance and Lagrangian time
+    scales. (3) At the zone boundary, convert Lagrangian elements to a coarser representation
+    (puffs from particles, or transfer to an Eulerian global module) so that computational
+    elements are consolidated. (4) Nest multiple meteorological grids of decreasing
+    resolution, automatically switching the forcing field as elements traverse grid
+    boundaries. (5) Offload nonlinear chemistry to an Eulerian submodule operating
+    on the fixed grid, decoupling chemical interaction from Lagrangian transport.
 
     '
-  invariant_exploited: 'The additivity of mean advection and turbulent dispersion (the Langevin decomposition
-    separates the deterministic mean from the zero-mean stochastic fluctuation), and the scale-separation
-    assumption that plume statistics at distance can be adequately represented by a lower-dimensional
-    or coarser element without loss of the quantities of interest (e.g., integrated concentration, deposition
+  invariant_exploited: 'The additivity of mean advection and turbulent dispersion
+    (the Langevin decomposition separates the deterministic mean from the zero-mean
+    stochastic fluctuation), and the scale-separation assumption that plume statistics
+    at distance can be adequately represented by a lower-dimensional or coarser element
+    without loss of the quantities of interest (e.g., integrated concentration, deposition
     footprint).
 
     '
-  cost_paid: 'Approximation error at representation-switching boundaries (particle-to-puff conversion
-    loses sub-puff-scale structure; puff-to-Eulerian transfer loses individual-element identity); additional
-    computational overhead for managing conversion logic and maintaining consistency across nested grids;
-    dependence on the quality and resolution of external meteorological forcing data.
+  cost_paid: 'Approximation error at representation-switching boundaries (particle-to-puff
+    conversion loses sub-puff-scale structure; puff-to-Eulerian transfer loses individual-element
+    identity); additional computational overhead for managing conversion logic and
+    maintaining consistency across nested grids; dependence on the quality and resolution
+    of external meteorological forcing data.
 
     '
   preconditions:
-  - A time-varying 3D velocity field available on at least one grid with sufficient resolution to resolve
-    the dominant advection features
-  - A vertical-mixing parameterization (e.g., diffusivity profile, TKE, or PBL-height-based) providing
-    sub-grid turbulence statistics
-  - A configurable distance or age threshold at which representation switching is triggered
-  - For chemistry coupling, an Eulerian grid on which nonlinear rate equations can be integrated independently
-    of Lagrangian element positions
+  - A time-varying 3D velocity field available on at least one grid with sufficient
+    resolution to resolve the dominant advection features
+  - A vertical-mixing parameterization (e.g., diffusivity profile, TKE, or PBL-height-based)
+    providing sub-grid turbulence statistics
+  - A configurable distance or age threshold at which representation switching is
+    triggered
+  - For chemistry coupling, an Eulerian grid on which nonlinear rate equations can
+    be integrated independently of Lagrangian element positions
   failure_modes:
-  - Meteorological forcing resolution too coarse to resolve relevant flow features, causing systematic
-    trajectory bias regardless of dispersion model sophistication
-  - Nonlinear chemistry among interacting Lagrangian elements that cannot be decoupled into an Eulerian
-    submodule (e.g., sub-puff-scale chemical interactions)
-  - Particle count insufficient at long range when no puff or Eulerian conversion pathway is available,
-    leading to undersampled plume statistics
-  - Discontinuity artifacts at representation-switching boundaries when conversion criteria are poorly
-    calibrated to the local flow regime
+  - Meteorological forcing resolution too coarse to resolve relevant flow features,
+    causing systematic trajectory bias regardless of dispersion model sophistication
+  - Nonlinear chemistry among interacting Lagrangian elements that cannot be decoupled
+    into an Eulerian submodule (e.g., sub-puff-scale chemical interactions)
+  - Particle count insufficient at long range when no puff or Eulerian conversion
+    pathway is available, leading to undersampled plume statistics
+  - Discontinuity artifacts at representation-switching boundaries when conversion
+    criteria are poorly calibrated to the local flow regime
 sources:
 - id: W1485504984
   title: NOAA’s HYSPLIT Atmospheric Transport and Dispersion Modeling System
@@ -193,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

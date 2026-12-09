@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4849281
 kind: solved_problem
-title: Epithelial-to-mesenchymal transition is dispensable for metastasis but induces chemoresistance
-  in pancreatic cancer
+title: Epithelial-to-mesenchymal transition is dispensable for metastasis but induces
+  chemoresistance in pancreatic cancer
 year: 2015
 streams:
 - medicine
@@ -13,153 +13,174 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 811253a064a421373afb44627cb97e1db748d54a95c190c9b5aadae16b8da0d2
-one_sentence_insight: Deleting EMT transcription factors Twist1 or Snai1 in pancreatic cancer mouse models
-  did not reduce metastasis but upregulated drug transporters, making tumors more sensitive to gemcitabine
-  chemotherapy.
-the_trick: The authors crossed conditional knockout alleles of Twist1 and Snai1 into established genetically
-  engineered mouse models of PDAC (KPC and KTC), enabling precise epithelium-specific deletion of EMT
-  transcription factors while preserving the intact tumor microenvironment, immune surveillance, and physiological
-  drug pharmacokinetics. This in vivo genetic precision revealed that EMT suppression upregulates nucleoside
-  transporters ENT1 and CNT3 on cancer cells, enhancing gemcitabine uptake—a mechanism completely invisible
-  in cell culture where transporter expression patterns are flat regardless of EMT status.
-counterfactual: Without the GEMM-based conditional knockout approach, researchers would have remained
-  trapped in in vitro assays where EMT-induced morphological changes cannot be causally linked to metastasis
-  or drug response, and the transporter upregulation mechanism would have gone undetected because ENT1/CNT3
-  expression differences only manifest in the tumor microenvironment, not on plastic.
+one_sentence_insight: Deleting EMT transcription factors Twist1 or Snai1 in pancreatic
+  cancer mouse models did not reduce metastasis but upregulated drug transporters,
+  making tumors more sensitive to gemcitabine chemotherapy.
+the_trick: The authors crossed conditional knockout alleles of Twist1 and Snai1 into
+  established genetically engineered mouse models of PDAC (KPC and KTC), enabling
+  precise epithelium-specific deletion of EMT transcription factors while preserving
+  the intact tumor microenvironment, immune surveillance, and physiological drug pharmacokinetics.
+  This in vivo genetic precision revealed that EMT suppression upregulates nucleoside
+  transporters ENT1 and CNT3 on cancer cells, enhancing gemcitabine uptake—a mechanism
+  completely invisible in cell culture where transporter expression patterns are flat
+  regardless of EMT status.
+counterfactual: Without the GEMM-based conditional knockout approach, researchers
+  would have remained trapped in in vitro assays where EMT-induced morphological changes
+  cannot be causally linked to metastasis or drug response, and the transporter upregulation
+  mechanism would have gone undetected because ENT1/CNT3 expression differences only
+  manifest in the tumor microenvironment, not on plastic.
 enabling_conditions:
-- Pre-existing KPC and KTC genetically engineered mouse models with defined driver mutations (Kras^G12D,
-  P53^R172H, Tgfbr2 loss)
-- Conditional fl/fl alleles of Twist1 and Snai1 available for Cre-loxP mediated epithelium-specific deletion
+- Pre-existing KPC and KTC genetically engineered mouse models with defined driver
+  mutations (Kras^G12D, P53^R172H, Tgfbr2 loss)
+- Conditional fl/fl alleles of Twist1 and Snai1 available for Cre-loxP mediated epithelium-specific
+  deletion
 - Pdx1-Cre driver enabling embryonic-stage recombination before tumor initiation
-- In vivo imaging (7T MRI) and lineage tracing (R26-LSL-EYFP) for longitudinal tumor and metastasis quantification
-- Two independent GEMM backgrounds (KPC and KTC) allowing cross-model validation of the same finding
+- In vivo imaging (7T MRI) and lineage tracing (R26-LSL-EYFP) for longitudinal tumor
+  and metastasis quantification
+- Two independent GEMM backgrounds (KPC and KTC) allowing cross-model validation of
+  the same finding
 problem_structure:
-  objects: Epithelial cancer cells in a genetically engineered tumor microenvironment, characterized by
-    expression levels of EMT transcription factors (Twist1, Snai1) and downstream nucleoside transporters
-    (ENT1, CNT3, ENT2).
-  unknown: The causal functional contribution of the EMT transcriptional program to (a) metastatic dissemination
-    and (b) chemotherapeutic drug sensitivity in vivo.
-  constraints: EMT transcription factors are pleiotropic—deleting one node (Twist1 or Snai1) also suppresses
-    downstream EMT effectors (Zeb1, Sox4, Slug, Zeb2), creating confounded loss-of-function. The tumor
-    microenvironment, stromal architecture, and immune infiltrate must remain intact to preserve physiological
-    drug pharmacokinetics and transporter expression.
-  objective: Determine whether EMT is a causal driver of metastasis or a causal modulator of drug sensitivity,
-    and identify the molecular mechanism linking EMT status to therapeutic response.
-  regime: In vivo murine PDAC with intact immune surveillance, stromal desmoplasia, and physiological
-    nucleoside transporter expression—conditions that cannot be recapitulated in standard two-dimensional
-    cell culture.
-  invariants: Tumor initiation rate, histopathological grade, desmoplastic stroma density, vessel density,
-    hypoxia levels, CD3+ T-cell infiltration, and apoptosis rates are invariant to EMT transcription factor
-    deletion, establishing that EMT does not govern tumor initiation or microenvironment remodeling.
+  objects: Epithelial cancer cells in a genetically engineered tumor microenvironment,
+    characterized by expression levels of EMT transcription factors (Twist1, Snai1)
+    and downstream nucleoside transporters (ENT1, CNT3, ENT2).
+  unknown: The causal functional contribution of the EMT transcriptional program to
+    (a) metastatic dissemination and (b) chemotherapeutic drug sensitivity in vivo.
+  constraints: EMT transcription factors are pleiotropic—deleting one node (Twist1
+    or Snai1) also suppresses downstream EMT effectors (Zeb1, Sox4, Slug, Zeb2), creating
+    confounded loss-of-function. The tumor microenvironment, stromal architecture,
+    and immune infiltrate must remain intact to preserve physiological drug pharmacokinetics
+    and transporter expression.
+  objective: Determine whether EMT is a causal driver of metastasis or a causal modulator
+    of drug sensitivity, and identify the molecular mechanism linking EMT status to
+    therapeutic response.
+  regime: In vivo murine PDAC with intact immune surveillance, stromal desmoplasia,
+    and physiological nucleoside transporter expression—conditions that cannot be
+    recapitulated in standard two-dimensional cell culture.
+  invariants: Tumor initiation rate, histopathological grade, desmoplastic stroma
+    density, vessel density, hypoxia levels, CD3+ T-cell infiltration, and apoptosis
+    rates are invariant to EMT transcription factor deletion, establishing that EMT
+    does not govern tumor initiation or microenvironment remodeling.
 failed_attempts:
-- approach: In vitro gain/loss-of-function assays overexpressing or silencing Twist, Snail, or Zeb1 in
-    cultured PDAC cell lines
+- approach: In vitro gain/loss-of-function assays overexpressing or silencing Twist,
+    Snail, or Zeb1 in cultured PDAC cell lines
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Cell culture experiments cannot establish causal connections between EMT and metastasis
-    in vivo because the induced mesenchymal morphology is an artifact of plastic adherence and does not
-    reflect the heterogeneous partial-EMT states found in actual tumors, and drug transporter expression
-    patterns in culture are flat regardless of EMT status, making the key mechanistic finding completely
-    undetectable.
+  why_it_failed: Cell culture experiments cannot establish causal connections between
+    EMT and metastasis in vivo because the induced mesenchymal morphology is an artifact
+    of plastic adherence and does not reflect the heterogeneous partial-EMT states
+    found in actual tumors, and drug transporter expression patterns in culture are
+    flat regardless of EMT status, making the key mechanistic finding completely undetectable.
   span: s:002
-- approach: Human correlative studies linking EMT marker frequency to patient survival outcomes
+- approach: Human correlative studies linking EMT marker frequency to patient survival
+    outcomes
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Correlation between EMT+ cell frequency and poor survival cannot distinguish whether
-    EMT drives metastatic burden or impairs drug response, because both mechanisms co-vary with EMT status
-    and cannot be separated without genetic perturbation in a controlled in vivo model.
+  why_it_failed: Correlation between EMT+ cell frequency and poor survival cannot
+    distinguish whether EMT drives metastatic burden or impairs drug response, because
+    both mechanisms co-vary with EMT status and cannot be separated without genetic
+    perturbation in a controlled in vivo model.
   span: s:007
-- approach: In vitro drug sensitivity assays comparing EMT-high versus EMT-low cultured cells
+- approach: In vitro drug sensitivity assays comparing EMT-high versus EMT-low cultured
+    cells
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: In tissue culture on plastic, ENT1/ENT2/ENT3 showed similar expression and CNT1/CNT3
-    were undetected regardless of EMT status, so the transporter-mediated drug sensitization mechanism
-    only manifests in the in vivo tumor microenvironment and is invisible to culture-based assays; the
-    authors noted that increased drug sensitivity in culture likely reflected proliferation rate differences
-    rather than transporter biology.
+  why_it_failed: In tissue culture on plastic, ENT1/ENT2/ENT3 showed similar expression
+    and CNT1/CNT3 were undetected regardless of EMT status, so the transporter-mediated
+    drug sensitization mechanism only manifests in the in vivo tumor microenvironment
+    and is invisible to culture-based assays; the authors noted that increased drug
+    sensitivity in culture likely reflected proliferation rate differences rather
+    than transporter biology.
   span: s:008
 operator_interface:
   requires:
-  - A conditional genetic knockout system that can selectively ablate a candidate regulatory program in
-    a specific tissue within an intact organism
-  - A prevailing hypothesis attributing a clinical phenotype to the ablated program, testable by loss-of-function
-    in vivo
-  - At least two independent genetic backgrounds or perturbation alleles to confirm the null result is
-    not model-specific
-  - A measurable downstream molecular readout (e.g., transporter expression) that can be assayed in the
-    intact tissue context
+  - A conditional genetic knockout system that can selectively ablate a candidate
+    regulatory program in a specific tissue within an intact organism
+  - A prevailing hypothesis attributing a clinical phenotype to the ablated program,
+    testable by loss-of-function in vivo
+  - At least two independent genetic backgrounds or perturbation alleles to confirm
+    the null result is not model-specific
+  - A measurable downstream molecular readout (e.g., transporter expression) that
+    can be assayed in the intact tissue context
   produces:
-  - Causal disproof of the prevailing hypothesis (program is dispensable for phenotype X) within the intact
-    organism
-  - Identification of a previously unrecognized downstream molecular consequence of the ablated program
-    (e.g., altered drug sensitivity via transporter regulation)
-  - A context-dependent mechanistic finding that may be invisible in reductionist in vitro assays
+  - Causal disproof of the prevailing hypothesis (program is dispensable for phenotype
+    X) within the intact organism
+  - Identification of a previously unrecognized downstream molecular consequence of
+    the ablated program (e.g., altered drug sensitivity via transporter regulation)
+  - A context-dependent mechanistic finding that may be invisible in reductionist
+    in vitro assays
   conflicts_with:
-  - In vitro culture conditions where the downstream molecular readout (e.g., transporter expression)
-    does not manifest, causing the key mechanistic finding to vanish
-  - Systems where redundant or compensatory factors within the ablated program fully substitute for the
-    deleted component, masking the true phenotype
+  - In vitro culture conditions where the downstream molecular readout (e.g., transporter
+    expression) does not manifest, causing the key mechanistic finding to vanish
+  - Systems where redundant or compensatory factors within the ablated program fully
+    substitute for the deleted component, masking the true phenotype
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Genetically ablate a candidate regulatory program in an intact system to causally test
-    whether it drives an assumed phenotype, revealing that the program''s true functional consequence
-    lies in a different, previously unmeasured downstream pathway.
+  abstract_form: 'Genetically ablate a candidate regulatory program in an intact system
+    to causally test whether it drives an assumed phenotype, revealing that the program''s
+    true functional consequence lies in a different, previously unmeasured downstream
+    pathway.
 
     '
-  before_state: 'A regulatory program (e.g., a transcriptional program) is strongly correlated with a
-    clinical outcome (e.g., poor prognosis), and a prevailing hypothesis attributes causation of that
-    outcome to the program, but all supporting evidence is correlative or derived from reductionist in
-    vitro assays that cannot establish in vivo causation.
+  before_state: 'A regulatory program (e.g., a transcriptional program) is strongly
+    correlated with a clinical outcome (e.g., poor prognosis), and a prevailing hypothesis
+    attributes causation of that outcome to the program, but all supporting evidence
+    is correlative or derived from reductionist in vitro assays that cannot establish
+    in vivo causation.
 
     '
-  obstacle: 'The causal link between the regulatory program and the assumed phenotype cannot be established
-    in vitro because the in vitro context does not faithfully reproduce the in vivo tissue architecture,
-    microenvironment, or downstream molecular expression patterns, making extrapolation of culture-based
-    gain/loss-of-function results to the organism invalid.
+  obstacle: 'The causal link between the regulatory program and the assumed phenotype
+    cannot be established in vitro because the in vitro context does not faithfully
+    reproduce the in vivo tissue architecture, microenvironment, or downstream molecular
+    expression patterns, making extrapolation of culture-based gain/loss-of-function
+    results to the organism invalid.
 
     '
-  transformation: 'Cross conditional knockout alleles of the program''s key regulators into a genetically
-    engineered disease model, enabling tissue-specific, temporally controlled deletion of the program
-    within an intact organism; then systematically phenotype all major disease-relevant endpoints (initiation,
-    progression, dissemination, therapy response) to identify which endpoints are and are not affected
-    by the ablation.
+  transformation: 'Cross conditional knockout alleles of the program''s key regulators
+    into a genetically engineered disease model, enabling tissue-specific, temporally
+    controlled deletion of the program within an intact organism; then systematically
+    phenotype all major disease-relevant endpoints (initiation, progression, dissemination,
+    therapy response) to identify which endpoints are and are not affected by the
+    ablation.
 
     '
-  invariant_exploited: 'The assumption that if a regulatory program truly causes a phenotype, its genetic
-    ablation in the intact system must abolish that phenotype; conversely, if ablation does not alter
-    the phenotype, the correlation is non-causal and the program must act through a different downstream
-    mechanism.
+  invariant_exploited: 'The assumption that if a regulatory program truly causes a
+    phenotype, its genetic ablation in the intact system must abolish that phenotype;
+    conversely, if ablation does not alter the phenotype, the correlation is non-causal
+    and the program must act through a different downstream mechanism.
 
     '
-  cost_paid: 'Generation of multiple genetically engineered mouse lines (≥2 backgrounds × ≥2 knockout
-    alleles), extensive longitudinal phenotyping across histopathology, lineage tracing, metastasis counting,
-    and drug-response monitoring; the downstream molecular mechanism discovered after ablation may be
-    context-dependent and invisible in simplified assay systems, requiring in vivo validation of the new
-    mechanism as well.
+  cost_paid: 'Generation of multiple genetically engineered mouse lines (≥2 backgrounds
+    × ≥2 knockout alleles), extensive longitudinal phenotyping across histopathology,
+    lineage tracing, metastasis counting, and drug-response monitoring; the downstream
+    molecular mechanism discovered after ablation may be context-dependent and invisible
+    in simplified assay systems, requiring in vivo validation of the new mechanism
+    as well.
 
     '
   preconditions:
-  - A conditional (tissue-specific, inducible) genetic knockout system is available for the candidate
-    program's regulators
-  - A robust in vivo disease model exists with quantifiable endpoints for the assumed phenotype and for
-    therapy response
-  - The candidate program's regulators are individually deletable without compensatory redundancy that
-    fully masks the ablation
-  - Downstream molecular readouts (e.g., transporter or enzyme expression) can be measured in the intact
-    tissue context
+  - A conditional (tissue-specific, inducible) genetic knockout system is available
+    for the candidate program's regulators
+  - A robust in vivo disease model exists with quantifiable endpoints for the assumed
+    phenotype and for therapy response
+  - The candidate program's regulators are individually deletable without compensatory
+    redundancy that fully masks the ablation
+  - Downstream molecular readouts (e.g., transporter or enzyme expression) can be
+    measured in the intact tissue context
   failure_modes:
-  - Redundant regulators within the program fully compensate for the deletion, producing a false-negative
-    (program appears dispensable when it is not)
-  - The downstream molecular consequence of ablation is context-dependent and only manifests in the intact
-    tissue, making it undetectable in reductionist assays and thus unactionable without in vivo follow-up
-  - The ablation triggers developmental or homeostatic compensation during organism development (rather
-    than in the disease context), confounding the causal test
-  - The assumed phenotype has multiple independent causes, so ablation of one contributor does not abolish
-    it, but this is misinterpreted as the program being irrelevant rather than merely non-redundant
+  - Redundant regulators within the program fully compensate for the deletion, producing
+    a false-negative (program appears dispensable when it is not)
+  - The downstream molecular consequence of ablation is context-dependent and only
+    manifests in the intact tissue, making it undetectable in reductionist assays
+    and thus unactionable without in vivo follow-up
+  - The ablation triggers developmental or homeostatic compensation during organism
+    development (rather than in the disease context), confounding the causal test
+  - The assumed phenotype has multiple independent causes, so ablation of one contributor
+    does not abolish it, but this is misinterpreted as the program being irrelevant
+    rather than merely non-redundant
 sources:
 - id: PMC-4849281
-  title: Epithelial-to-mesenchymal transition is dispensable for metastasis but induces chemoresistance
-    in pancreatic cancer
+  title: Epithelial-to-mesenchymal transition is dispensable for metastasis but induces
+    chemoresistance in pancreatic cancer
   url: https://doi.org/10.1038/nature16064
 solves:
 - P-epithelial-to-mesenchymal-transition-is-dispensable-for-
@@ -199,6 +220,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

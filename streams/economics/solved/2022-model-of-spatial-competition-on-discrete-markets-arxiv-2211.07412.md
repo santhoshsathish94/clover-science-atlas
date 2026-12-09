@@ -12,73 +12,85 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: db2a1eed8e601de05657bd870061c5b1258462bac7645e0fd917bd7fc935f510
-one_sentence_insight: Coupling buyer random walks on a graph to adaptive seller pricing reproduces Hotelling
-  fixed prices, Edgeworth cycles, and a measurable competition dimension from topology alone.
-the_trick: The authors couple a Markov-chain buyer distribution to a price-adaptive game so that the spatial
-  topology of the market enters the equilibrium conditions, turning graph structure into a measurable
-  economic variable. Buyers are random walkers whose transition matrix depends on delivered prices; their
-  stationary distribution feeds back into sellers' payoff calculations and price updates, creating a closed
-  dynamical loop. This feedback—prices shape buyer flows, buyer flows shape payoffs, payoffs drive price
-  changes—generates both fixed-point and cyclic equilibria from a single mechanism.
-counterfactual: Without the feedback loop between buyer distribution and prices, the model would collapse
-  to a static Hotelling setup with no capacity for cycles, bounded rationality, or topology-dependent
-  competition scaling. Buyer locations would remain fixed or exogenous, so the model could never capture
-  how prices attract or repel buyers who then change the competitive landscape.
+one_sentence_insight: Coupling buyer random walks on a graph to adaptive seller pricing
+  reproduces Hotelling fixed prices, Edgeworth cycles, and a measurable competition
+  dimension from topology alone.
+the_trick: The authors couple a Markov-chain buyer distribution to a price-adaptive
+  game so that the spatial topology of the market enters the equilibrium conditions,
+  turning graph structure into a measurable economic variable. Buyers are random walkers
+  whose transition matrix depends on delivered prices; their stationary distribution
+  feeds back into sellers' payoff calculations and price updates, creating a closed
+  dynamical loop. This feedback—prices shape buyer flows, buyer flows shape payoffs,
+  payoffs drive price changes—generates both fixed-point and cyclic equilibria from
+  a single mechanism.
+counterfactual: Without the feedback loop between buyer distribution and prices, the
+  model would collapse to a static Hotelling setup with no capacity for cycles, bounded
+  rationality, or topology-dependent competition scaling. Buyer locations would remain
+  fixed or exogenous, so the model could never capture how prices attract or repel
+  buyers who then change the competitive landscape.
 enabling_conditions:
-- Buyers modeled as random walkers on an undirected graph with a transition matrix dependent on delivered
-  prices
-- A bounded-rationality parameter w controlling the fraction of fully informed buyers versus lazy walkers
-  gated by a price-difference threshold
-- Aperiodicity of the Markov chain on a connected graph guaranteeing a unique stationary distribution
-- Two price-update rules (One-Step and Best Response) enabling both convergence and cyclic dynamics
-- Normalized seller distance d'' as a control parameter governing regime transitions between fixed-point
-  and cyclic equilibria
+- Buyers modeled as random walkers on an undirected graph with a transition matrix
+  dependent on delivered prices
+- A bounded-rationality parameter w controlling the fraction of fully informed buyers
+  versus lazy walkers gated by a price-difference threshold
+- Aperiodicity of the Markov chain on a connected graph guaranteeing a unique stationary
+  distribution
+- Two price-update rules (One-Step and Best Response) enabling both convergence and
+  cyclic dynamics
+- Normalized seller distance d'' as a control parameter governing regime transitions
+  between fixed-point and cyclic equilibria
 problem_structure:
-  objects: An undirected graph with sellers placed at nodes, buyers as random walkers on the same graph,
-    a price-dependent transition matrix Pi, delivered prices P_{i,alpha} = d_{i,alpha} + p_alpha, and
-    a stationary buyer distribution phi*.
-  unknown: The equilibrium price vector and buyer distribution on arbitrary graph topologies, including
-    whether the system converges to fixed prices or enters cyclic (Edgeworth) oscillations, and the scaling
-    exponent m_d of average price with market size.
-  constraints: The Markov chain must be aperiodic on a connected graph to guarantee a unique stationary
-    distribution. Sellers are restricted to two competitors. Buyer information level w and price-difference
-    threshold Delta_p_T bound the rationality regime. Seller positions are fixed on the graph.
-  objective: Identify the dynamical equilibrium (fixed-point or cyclic) of coupled price-buyer dynamics
-    as a function of graph topology, seller distance, and buyer rationality, and extract a measurable
-    competition dimension m_d from price scaling.
-  regime: Finite discrete graphs of arbitrary topology, ranging from simple chains to real city street
-    networks, with market size N controlling the asymptotic scaling regime.
-  invariants: The stationary distribution phi* is unique for a given transition matrix on a connected
-    aperiodic graph. The normalized seller distance d'' is invariant under rescaling and governs regime
-    membership. The delivered-price ordering determines buyer flow direction at each node.
+  objects: An undirected graph with sellers placed at nodes, buyers as random walkers
+    on the same graph, a price-dependent transition matrix Pi, delivered prices P_{i,alpha}
+    = d_{i,alpha} + p_alpha, and a stationary buyer distribution phi*.
+  unknown: The equilibrium price vector and buyer distribution on arbitrary graph
+    topologies, including whether the system converges to fixed prices or enters cyclic
+    (Edgeworth) oscillations, and the scaling exponent m_d of average price with market
+    size.
+  constraints: The Markov chain must be aperiodic on a connected graph to guarantee
+    a unique stationary distribution. Sellers are restricted to two competitors. Buyer
+    information level w and price-difference threshold Delta_p_T bound the rationality
+    regime. Seller positions are fixed on the graph.
+  objective: Identify the dynamical equilibrium (fixed-point or cyclic) of coupled
+    price-buyer dynamics as a function of graph topology, seller distance, and buyer
+    rationality, and extract a measurable competition dimension m_d from price scaling.
+  regime: Finite discrete graphs of arbitrary topology, ranging from simple chains
+    to real city street networks, with market size N controlling the asymptotic scaling
+    regime.
+  invariants: The stationary distribution phi* is unique for a given transition matrix
+    on a connected aperiodic graph. The normalized seller distance d'' is invariant
+    under rescaling and governs regime membership. The delivered-price ordering determines
+    buyer flow direction at each node.
 failed_attempts:
 - approach: Hotelling linear-city model with continuous space and perfect rationality
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Hotelling model's continuous-space assumption locks it to simple geometries and cannot
-    represent real street networks or feature-similarity graphs, and it cannot handle bounded-rational
-    buyers or dynamic price adjustment.
+  why_it_failed: The Hotelling model's continuous-space assumption locks it to simple
+    geometries and cannot represent real street networks or feature-similarity graphs,
+    and it cannot handle bounded-rational buyers or dynamic price adjustment.
   span: s:003
 - approach: Bertrand's original paradox predicting zero profit with two sellers
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Bertrand's original paradox predicted zero profit even with two sellers, and Edgeworth's
-    capacity-constrained fix introduced cycles but remained abstract without a mechanism to connect topology
-    to equilibrium structure.
+  why_it_failed: Bertrand's original paradox predicted zero profit even with two sellers,
+    and Edgeworth's capacity-constrained fix introduced cycles but remained abstract
+    without a mechanism to connect topology to equilibrium structure.
   span: s:003
-- approach: Integrating bounded rationality and information costs into the Hotelling framework
+- approach: Integrating bounded rationality and information costs into the Hotelling
+    framework
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Incorporating bounded rationality and information costs into the Hotelling framework
-    proved extremely difficult and was explicitly flagged as challenging to integrate within the existing
-    continuous-space paradigm.
+  why_it_failed: Incorporating bounded rationality and information costs into the
+    Hotelling framework proved extremely difficult and was explicitly flagged as challenging
+    to integrate within the existing continuous-space paradigm.
   span: s:004
 - approach: Static or exogenous buyer-location models
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Buyer locations were treated as fixed or exogenous, so the model could never capture
-    how prices attract or repel buyers who then change the competitive landscape, and no prior approach
-    offered a single dynamical mechanism producing both convergence and cycles.
+  why_it_failed: Buyer locations were treated as fixed or exogenous, so the model
+    could never capture how prices attract or repel buyers who then change the competitive
+    landscape, and no prior approach offered a single dynamical mechanism producing
+    both convergence and cycles.
   span: s:005
 operator_interface:
   requires:
@@ -92,26 +104,32 @@ operator_interface:
   conflicts_with:
   - More than two competing agents without extension or verification
   - Simultaneous co-evolution of agent positions and prices (no fixed topology)
-  - Disconnected or periodic graphs where the Markov chain lacks a unique stationary distribution
+  - Disconnected or periodic graphs where the Markov chain lacks a unique stationary
+    distribution
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'Couple a Markov-chain agent distribution on a graph to a price-adaptive game so that
+  abstract_form: 'Couple a Markov-chain agent distribution on a graph to a price-adaptive
+    game so that
 
     the stationary distribution feeds back into payoff-driven strategy updates, producing
 
-    fixed-point or cyclic equilibria controlled by graph topology and an information parameter.
+    fixed-point or cyclic equilibria controlled by graph topology and an information
+    parameter.
 
     '
-  before_state: 'A static spatial competition model with fixed agent positions on a continuous or
+  before_state: 'A static spatial competition model with fixed agent positions on
+    a continuous or
 
-    regular geometry, exogenous agent locations, and no dynamical price-formation process;
+    regular geometry, exogenous agent locations, and no dynamical price-formation
+    process;
 
     equilibria are unique Nash prices but cannot represent arbitrary network structure,
 
     bounded rationality, or cyclic behavior.
 
     '
-  obstacle: 'Buyer locations are treated as fixed or exogenous, so the model cannot capture how
+  obstacle: 'Buyer locations are treated as fixed or exogenous, so the model cannot
+    capture how
 
     strategy-driven agent flows reshape the competitive landscape; incorporating bounded
 
@@ -120,26 +138,30 @@ operator_card:
     blocked.
 
     '
-  transformation: 'Replace exogenous agent locations with random walkers whose transition matrix Π depends
+  transformation: 'Replace exogenous agent locations with random walkers whose transition
+    matrix Π depends
 
     on delivered cost (distance + price); iterate the Markov chain to its unique stationary
 
-    distribution φ*; compute agent payoffs from φ* and update strategies via a bounded or
+    distribution φ*; compute agent payoffs from φ* and update strategies via a bounded
+    or
 
     unbounded rule; close the feedback loop so that strategy changes reshape Π, which
 
     reshapes φ*, which reshapes payoffs.
 
     '
-  invariant_exploited: 'Aperiodicity of the lazy random walk on a connected graph guarantees a unique
-    stationary
+  invariant_exploited: 'Aperiodicity of the lazy random walk on a connected graph
+    guarantees a unique stationary
 
-    distribution φ* by the Perron–Frobenius theorem, providing a well-defined fixed point
+    distribution φ* by the Perron–Frobenius theorem, providing a well-defined fixed
+    point
 
     at each strategy-update step even though the full coupled system may oscillate.
 
     '
-  cost_paid: 'Power-iteration to compute φ* at every strategy-update step (O(|E|) per iteration);
+  cost_paid: 'Power-iteration to compute φ* at every strategy-update step (O(|E|)
+    per iteration);
 
     restriction to two competing agents for analytical tractability; discrete graph
 
@@ -149,18 +171,20 @@ operator_card:
 
     '
   preconditions:
-  - The underlying graph must be connected and undirected so the Markov chain is aperiodic and irreducible
+  - The underlying graph must be connected and undirected so the Markov chain is aperiodic
+    and irreducible
   - A well-defined shortest-path metric d_{ij} must exist on the graph
-  - The information parameter w and price-difference threshold Δp_T must be specified to determine the
-    rational vs. bounded-rational agent mix
+  - The information parameter w and price-difference threshold Δp_T must be specified
+    to determine the rational vs. bounded-rational agent mix
   failure_modes:
-  - When competing agents occupy adjacent nodes on the same side of the graph, no stable fixed point exists
-  - Extension to more than two competing agents is untested and may not preserve uniqueness of φ* under
-    coupled updates
-  - Simultaneous co-evolution of agent positions and prices breaks the fixed-graph assumption underlying
-    the Markov-chain stationary distribution
-  - For w below a critical threshold w_c = 1 − 2/(2 + Δp_T), the system enters a cyclic regime with no
-    convergent equilibrium
+  - When competing agents occupy adjacent nodes on the same side of the graph, no
+    stable fixed point exists
+  - Extension to more than two competing agents is untested and may not preserve uniqueness
+    of φ* under coupled updates
+  - Simultaneous co-evolution of agent positions and prices breaks the fixed-graph
+    assumption underlying the Markov-chain stationary distribution
+  - For w below a critical threshold w_c = 1 − 2/(2 + Δp_T), the system enters a cyclic
+    regime with no convergent equilibrium
 sources:
 - id: ARXIV-2211.07412
   title: Model of spatial competition on discrete markets
@@ -207,6 +231,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

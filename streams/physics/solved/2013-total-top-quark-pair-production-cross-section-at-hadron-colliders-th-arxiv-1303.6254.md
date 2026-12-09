@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1303.6254
 kind: solved_problem
-title: Total Top-Quark Pair-Production Cross Section at Hadron Colliders Through O (α S 4)
+title: Total Top-Quark Pair-Production Cross Section at Hadron Colliders Through O
+  (α S 4)
 year: 2013
 streams:
 - physics
@@ -12,122 +13,142 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e41b3a78e746d342887d01eaa2e05c77e47a51d6dc87f47cad6319e53f581a92
-one_sentence_insight: The last missing NNLO QCD correction to total top-quark pair production was computed
-  by applying a new subtraction scheme for double-real radiation, completing the full theoretical prediction
-  and reducing uncertainty to about 3%.
-the_trick: The authors split the NNLO correction into an analytically known threshold approximation and
-  a numerically computed remainder, then fitted the difference with smooth functions constrained to vanish
-  at threshold. This bridging strategy—combined with a novel subtraction scheme for double-real radiation—allowed
-  them to cover the full kinematic range from threshold to high energy without needing a single closed-form
-  analytic result.
-counterfactual: Without this calculation, the total inclusive top-pair cross-section at hadron colliders
-  would remain incomplete at NNLO, leaving a dominant gluon-gluon channel unaccounted for and degrading
-  the precision needed for parton distribution function extraction and Standard Model tests.
+one_sentence_insight: The last missing NNLO QCD correction to total top-quark pair
+  production was computed by applying a new subtraction scheme for double-real radiation,
+  completing the full theoretical prediction and reducing uncertainty to about 3%.
+the_trick: The authors split the NNLO correction into an analytically known threshold
+  approximation and a numerically computed remainder, then fitted the difference with
+  smooth functions constrained to vanish at threshold. This bridging strategy—combined
+  with a novel subtraction scheme for double-real radiation—allowed them to cover
+  the full kinematic range from threshold to high energy without needing a single
+  closed-form analytic result.
+counterfactual: Without this calculation, the total inclusive top-pair cross-section
+  at hadron colliders would remain incomplete at NNLO, leaving a dominant gluon-gluon
+  channel unaccounted for and degrading the precision needed for parton distribution
+  function extraction and Standard Model tests.
 enabling_conditions:
-- Known analytic threshold approximation F_beta_i providing the exact behavior near beta to 0
-- Novel subtraction scheme for double-real radiation corrections applicable to massive initial states
-- Two-loop virtual corrections and one-loop squared amplitudes already computed for the gg channel
+- Known analytic threshold approximation F_beta_i providing the exact behavior near
+  beta to 0
+- Novel subtraction scheme for double-real radiation corrections applicable to massive
+  initial states
+- Two-loop virtual corrections and one-loop squared amplitudes already computed for
+  the gg channel
 - Numerical evaluation at 80 points across beta in (0,1) to constrain the fit functions
 - High-energy logarithmic constraint c1 ln(rho) anchoring the beta to 1 endpoint
 problem_structure:
-  objects: Partonic cross-section sigma_gg^(2) as a function of the relative top-quark velocity beta;
-    threshold expansion coefficients F_i; fit functions F_fit_i; pole mass m; parton distribution functions;
-    soft-gluon resummation factors.
-  unknown: The finite NNLO correction sigma_gg^(2) across the full kinematic range beta in (0,1), decomposed
-    into threshold and remainder parts.
-  constraints: Fit functions must vanish at threshold (beta to 0) to match exact threshold behavior; result
-    must reproduce logarithmic behavior c1 ln(rho) at high energy (beta to 1); all infrared and collinear
-    poles must cancel or be subtracted consistently across virtual, real-virtual, and double-real sectors.
-  objective: Compute the complete NNLO QCD correction to the gluon-gluon initiated top-pair cross-section
-    and implement it for phenomenological prediction at hadron colliders.
-  regime: Full kinematic range from threshold (beta to 0, where threshold resummation dominates) to high
-    energy (beta to 1, where logarithmic terms dominate), at NNLO in perturbative QCD with massive top
-    quarks (m approximately 173 GeV).
-  invariants: Total cross-section must be consistent with known threshold expansion coefficients; high-energy
-    logarithmic structure c1 ln(rho) is fixed by the BFKL-like evolution; color and spin structure of
-    the gg initial state is preserved throughout all correction sectors.
+  objects: Partonic cross-section sigma_gg^(2) as a function of the relative top-quark
+    velocity beta; threshold expansion coefficients F_i; fit functions F_fit_i; pole
+    mass m; parton distribution functions; soft-gluon resummation factors.
+  unknown: The finite NNLO correction sigma_gg^(2) across the full kinematic range
+    beta in (0,1), decomposed into threshold and remainder parts.
+  constraints: Fit functions must vanish at threshold (beta to 0) to match exact threshold
+    behavior; result must reproduce logarithmic behavior c1 ln(rho) at high energy
+    (beta to 1); all infrared and collinear poles must cancel or be subtracted consistently
+    across virtual, real-virtual, and double-real sectors.
+  objective: Compute the complete NNLO QCD correction to the gluon-gluon initiated
+    top-pair cross-section and implement it for phenomenological prediction at hadron
+    colliders.
+  regime: Full kinematic range from threshold (beta to 0, where threshold resummation
+    dominates) to high energy (beta to 1, where logarithmic terms dominate), at NNLO
+    in perturbative QCD with massive top quarks (m approximately 173 GeV).
+  invariants: Total cross-section must be consistent with known threshold expansion
+    coefficients; high-energy logarithmic structure c1 ln(rho) is fixed by the BFKL-like
+    evolution; color and spin structure of the gg initial state is preserved throughout
+    all correction sectors.
 failed_attempts:
-- approach: Standard subtraction methods designed for massless initial-state partons applied to the massive
-    gg channel
+- approach: Standard subtraction methods designed for massless initial-state partons
+    applied to the massive gg channel
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Standard subtraction methods used for massless particles were insufficient for handling
-    the singularities in the massive gg channel because the large top-quark mass introduces specific kinematic
-    thresholds and singular behaviors not present in massless parton scattering.
+  why_it_failed: Standard subtraction methods used for massless particles were insufficient
+    for handling the singularities in the massive gg channel because the large top-quark
+    mass introduces specific kinematic thresholds and singular behaviors not present
+    in massless parton scattering.
   span: s:004
-- approach: Direct analytic computation of the full double-real radiation correction for gg to t-tbar
-    without a threshold-splitting strategy
+- approach: Direct analytic computation of the full double-real radiation correction
+    for gg to t-tbar without a threshold-splitting strategy
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The double-real radiation corrections—where two partons are radiated in the final state—presented
-    a major technical hurdle requiring new computational approaches distinct from those used for massless
-    processes, making a direct full-range analytic solution intractable.
+  why_it_failed: The double-real radiation corrections—where two partons are radiated
+    in the final state—presented a major technical hurdle requiring new computational
+    approaches distinct from those used for massless processes, making a direct full-range
+    analytic solution intractable.
   span: s:005
 operator_interface:
   requires:
-  - A target quantity decomposable into an analytically known asymptotic limit plus a numerically computable
-    remainder
-  - A continuous control parameter spanning from a singular boundary to a regular regime
-  - A well-defined subtraction or regularization scheme for handling overlapping singularities in intermediate
-    contributions
+  - A target quantity decomposable into an analytically known asymptotic limit plus
+    a numerically computable remainder
+  - A continuous control parameter spanning from a singular boundary to a regular
+    regime
+  - A well-defined subtraction or regularization scheme for handling overlapping singularities
+    in intermediate contributions
   produces:
-  - A smooth interpolating function over the full parameter range that exactly reproduces the known asymptotic
-    boundary behavior
+  - A smooth interpolating function over the full parameter range that exactly reproduces
+    the known asymptotic boundary behavior
   - Quantified residual uncertainty from scale variation and fit quality
   conflicts_with:
-  - When no analytically tractable asymptotic limit exists at any boundary of the parameter domain
-  - When the remainder does not vanish smoothly at the singular boundary, breaking the additive decomposition
+  - When no analytically tractable asymptotic limit exists at any boundary of the
+    parameter domain
+  - When the remainder does not vanish smoothly at the singular boundary, breaking
+    the additive decomposition
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a multi-scale quantity into an analytically known asymptotic limit and a numerically
-    computed remainder, fit the remainder with smooth functions constrained to vanish at the singular
-    boundary, and recombine to obtain a globally valid interpolating function.
+  abstract_form: 'Decompose a multi-scale quantity into an analytically known asymptotic
+    limit and a numerically computed remainder, fit the remainder with smooth functions
+    constrained to vanish at the singular boundary, and recombine to obtain a globally
+    valid interpolating function.
 
     '
-  before_state: 'A target quantity defined over a continuous parameter domain with a singular boundary
-    where exact asymptotic behavior is known analytably, but the full-domain behavior is intractable due
-    to overlapping singularities in intermediate contributions.
+  before_state: 'A target quantity defined over a continuous parameter domain with
+    a singular boundary where exact asymptotic behavior is known analytably, but the
+    full-domain behavior is intractable due to overlapping singularities in intermediate
+    contributions.
 
     '
-  obstacle: 'Direct computation over the full domain is blocked by simultaneous singularities (e.g., soft
-    and collinear divergences) in multi-component contributions, and no single analytic or numerical method
-    covers both the singular boundary and the regular interior.
+  obstacle: 'Direct computation over the full domain is blocked by simultaneous singularities
+    (e.g., soft and collinear divergences) in multi-component contributions, and no
+    single analytic or numerical method covers both the singular boundary and the
+    regular interior.
 
     '
-  transformation: '(1) Identify the analytically known asymptotic limit at the singular boundary. (2)
-    Compute the full quantity numerically at discrete interior points. (3) Subtract the known asymptotic
-    form to isolate the remainder. (4) Fit the remainder with smooth basis functions constrained to vanish
-    at the singular boundary. (5) Recombine the asymptotic form and the fit to produce a globally valid
-    smooth function.
+  transformation: '(1) Identify the analytically known asymptotic limit at the singular
+    boundary. (2) Compute the full quantity numerically at discrete interior points.
+    (3) Subtract the known asymptotic form to isolate the remainder. (4) Fit the remainder
+    with smooth basis functions constrained to vanish at the singular boundary. (5)
+    Recombine the asymptotic form and the fit to produce a globally valid smooth function.
 
     '
-  invariant_exploited: 'The additive decomposition of the target into a singular-limit part and a regular
-    remainder is exact; the constraint that the remainder vanishes at the boundary guarantees that the
-    recombined function inherits the exact asymptotic behavior without contamination from the fit ansatz.
+  invariant_exploited: 'The additive decomposition of the target into a singular-limit
+    part and a regular remainder is exact; the constraint that the remainder vanishes
+    at the boundary guarantees that the recombined function inherits the exact asymptotic
+    behavior without contamination from the fit ansatz.
 
     '
-  cost_paid: 'Numerical evaluation at ~80 discrete points across the parameter domain; choice of fit-function
-    basis introduces a model-dependent systematic uncertainty; the subtraction scheme for overlapping
-    singularities requires careful construction of counter-terms.
+  cost_paid: 'Numerical evaluation at ~80 discrete points across the parameter domain;
+    choice of fit-function basis introduces a model-dependent systematic uncertainty;
+    the subtraction scheme for overlapping singularities requires careful construction
+    of counter-terms.
 
     '
   preconditions:
-  - An analytically tractable asymptotic limit exists at the singular boundary of the parameter domain
-  - The remainder (full minus asymptotic) is smooth and well-approximated by a finite basis of vanishing-at-boundary
-    functions
-  - A consistent regularization/subtraction scheme exists for each order of the perturbative or multi-scale
-    expansion
+  - An analytically tractable asymptotic limit exists at the singular boundary of
+    the parameter domain
+  - The remainder (full minus asymptotic) is smooth and well-approximated by a finite
+    basis of vanishing-at-boundary functions
+  - A consistent regularization/subtraction scheme exists for each order of the perturbative
+    or multi-scale expansion
   failure_modes:
   - No known analytic asymptotic form at any boundary, leaving no anchor for the decomposition
-  - The remainder does not vanish at the singular boundary (e.g., due to unexpected subleading singularities),
-    invalidating the additive split
-  - The fit basis is too rigid to capture the true remainder, introducing uncontrolled interpolation error
-    in the interior
-  - Overlapping singularities at multiple scales cannot be simultaneously regulated by the chosen subtraction
-    scheme
+  - The remainder does not vanish at the singular boundary (e.g., due to unexpected
+    subleading singularities), invalidating the additive split
+  - The fit basis is too rigid to capture the true remainder, introducing uncontrolled
+    interpolation error in the interior
+  - Overlapping singularities at multiple scales cannot be simultaneously regulated
+    by the chosen subtraction scheme
 sources:
 - id: ARXIV-1303.6254
-  title: Total Top-Quark Pair-Production Cross Section at Hadron Colliders Through O (α S 4)
+  title: Total Top-Quark Pair-Production Cross Section at Hadron Colliders Through
+    O (α S 4)
   url: https://doi.org/10.1103/physrevlett.110.252004
 solves:
 - P-total-top-quark-pair-production-cross-section-at-hadron-
@@ -170,6 +191,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

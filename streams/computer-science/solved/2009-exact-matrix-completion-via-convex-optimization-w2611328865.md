@@ -12,135 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 1836959044d36dfddbf1d7ac2aa065887919383fc181b0c2fa31321c28dc4fe4
-one_sentence_insight: A low-rank matrix has far fewer degrees of freedom than entries, so observing a
-  small random fraction suffices to recover it all via nuclear norm minimization.
-the_trick: Replace the NP-hard rank function (which counts nonzero singular values and creates a combinatorial
-  search) with the nuclear norm — the sum of all singular values — which is the tightest convex relaxation
-  of rank. This converts an intractable discrete optimization into a single convex program whose unique
-  solution provably equals the true low-rank matrix under incoherence conditions, with a dual certificate
+one_sentence_insight: A low-rank matrix has far fewer degrees of freedom than entries,
+  so observing a small random fraction suffices to recover it all via nuclear norm
+  minimization.
+the_trick: Replace the NP-hard rank function (which counts nonzero singular values
+  and creates a combinatorial search) with the nuclear norm — the sum of all singular
+  values — which is the tightest convex relaxation of rank. This converts an intractable
+  discrete optimization into a single convex program whose unique solution provably
+  equals the true low-rank matrix under incoherence conditions, with a dual certificate
   certifying optimality.
-counterfactual: Without the nuclear norm relaxation, one must minimize rank directly subject to data constraints,
-  which is NP-hard with all known exact algorithms requiring time doubly exponential in the matrix dimension.
-  No polynomial-time method can recover the matrix, making large-scale completion infeasible in both theory
-  and practice.
+counterfactual: Without the nuclear norm relaxation, one must minimize rank directly
+  subject to data constraints, which is NP-hard with all known exact algorithms requiring
+  time doubly exponential in the matrix dimension. No polynomial-time method can recover
+  the matrix, making large-scale completion infeasible in both theory and practice.
 enabling_conditions:
-- The true matrix has low rank r relative to its dimensions n1 x n2, giving only r(n1+n2-r) degrees of
-  freedom.
-- Observed entries are sampled uniformly at random (or Bernoulli), ensuring no systematic bias in which
-  entries are visible.
-- The row and column spaces of the true matrix are incoherent (spread out, not concentrated on a few coordinates),
-  formalized as coherence mu_0 = O(1).
-- The number of observed entries m exceeds C * n^(6/5) * r * log n, which is above the degrees-of-freedom
-  barrier by a logarithmic factor.
+- The true matrix has low rank r relative to its dimensions n1 x n2, giving only r(n1+n2-r)
+  degrees of freedom.
+- Observed entries are sampled uniformly at random (or Bernoulli), ensuring no systematic
+  bias in which entries are visible.
+- The row and column spaces of the true matrix are incoherent (spread out, not concentrated
+  on a few coordinates), formalized as coherence mu_0 = O(1).
+- The number of observed entries m exceeds C * n^(6/5) * r * log n, which is above
+  the degrees-of-freedom barrier by a logarithmic factor.
 - The rank r satisfies r <= n^(1/5) for the n^(6/5) sampling bound to hold.
 problem_structure:
-  objects: An n1 x n2 matrix M of rank r with real entries, a set Omega of m uniformly random observed
-    entry positions, and the tangent space T and its orthogonal complement T_perp defined by the singular
-    vector subspaces of M.
-  unknown: All n1*n2 entries of M, given only m observed entries at random positions in Omega.
-  constraints: Observed entries must be matched exactly (X_ij = M_ij for all (i,j) in Omega). The true
-    matrix must be low-rank (rank r) and incoherent (singular vectors spread uniformly, not sparse or
-    concentrated).
-  objective: Minimize the nuclear norm ||X||_* (sum of singular values) subject to agreement on observed
-    entries, proving the true M is the unique minimizer with high probability.
-  regime: Asymptotic regime where n is large, rank r satisfies r <= n^(1/5), and sample size m scales
-    as n^(6/5) * r * log n — above the degrees-of-freedom barrier r(n1+n2-r) by a polylogarithmic factor.
-  invariants: The rank r of M, the singular vector subspaces U (column space) and V (row space), and the
-    coherence parameters mu_0 and mu_1 characterizing how spread out the singular vectors are.
+  objects: An n1 x n2 matrix M of rank r with real entries, a set Omega of m uniformly
+    random observed entry positions, and the tangent space T and its orthogonal complement
+    T_perp defined by the singular vector subspaces of M.
+  unknown: All n1*n2 entries of M, given only m observed entries at random positions
+    in Omega.
+  constraints: Observed entries must be matched exactly (X_ij = M_ij for all (i,j)
+    in Omega). The true matrix must be low-rank (rank r) and incoherent (singular
+    vectors spread uniformly, not sparse or concentrated).
+  objective: Minimize the nuclear norm ||X||_* (sum of singular values) subject to
+    agreement on observed entries, proving the true M is the unique minimizer with
+    high probability.
+  regime: Asymptotic regime where n is large, rank r satisfies r <= n^(1/5), and sample
+    size m scales as n^(6/5) * r * log n — above the degrees-of-freedom barrier r(n1+n2-r)
+    by a polylogarithmic factor.
+  invariants: The rank r of M, the singular vector subspaces U (column space) and
+    V (row space), and the coherence parameters mu_0 and mu_1 characterizing how spread
+    out the singular vectors are.
 failed_attempts:
-- approach: Direct rank minimization (minimize rank(X) subject to X_ij = M_ij on observed entries)
+- approach: Direct rank minimization (minimize rank(X) subject to X_ij = M_ij on observed
+    entries)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Minimizing rank directly is NP-hard because rank is a discontinuous, combinatorial function
-    counting nonzero singular values; all known exact algorithms require time doubly exponential in the
-    matrix dimension n, making them useless for any nontrivial problem size.
+  why_it_failed: Minimizing rank directly is NP-hard because rank is a discontinuous,
+    combinatorial function counting nonzero singular values; all known exact algorithms
+    require time doubly exponential in the matrix dimension n, making them useless
+    for any nontrivial problem size.
   span: s:005
-- approach: Prior nuclear norm recovery via restricted isometry properties (Candès-Plan style, ref [29])
+- approach: Prior nuclear norm recovery via restricted isometry properties (Candès-Plan
+    style, ref [29])
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The earlier approach assumed measurements were random projections of the full data matrix
-    and relied on restricted isometry conditions, but in the entry-sampling problem most entries are simply
-    unavailable — there is no isometry to exploit — and the resulting sample bound (m > constant * 2nr
-    log n) was much weaker than the n^(1.2) r log n achieved here.
+  why_it_failed: The earlier approach assumed measurements were random projections
+    of the full data matrix and relied on restricted isometry conditions, but in the
+    entry-sampling problem most entries are simply unavailable — there is no isometry
+    to exploit — and the resulting sample bound (m > constant * 2nr log n) was much
+    weaker than the n^(1.2) r log n achieved here.
   span: s:011
 - approach: Noisy nuclear norm variant with l1-type penalty for approximate recovery
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The noisy variant using l1-type penalties produced reconstruction error scaling as O(n)
-    in the Frobenius norm, which grows with matrix size and is therefore useless for exact recovery even
-    in principle.
+  why_it_failed: The noisy variant using l1-type penalties produced reconstruction
+    error scaling as O(n) in the Frobenius norm, which grows with matrix size and
+    is therefore useless for exact recovery even in principle.
   span: s:012
 operator_interface:
   requires:
-  - A matrix of dimension n1×n2 with rank r ≤ n^{1/5} and low coherence μ₀ = O(1) (singular vectors incoherent
-    with standard basis)
-  - m ≥ C·μ₀·n^{6/5}·r·log n uniformly random observed entries with known sampling probability p = m/(n₁n₂)
-  - Ability to compute or approximate the SVD of the candidate matrix for nuclear norm evaluation
+  - A matrix of dimension n1×n2 with rank r ≤ n^{1/5} and low coherence μ₀ = O(1)
+    (singular vectors incoherent with standard basis)
+  - m ≥ C·μ₀·n^{6/5}·r·log n uniformly random observed entries with known sampling
+    probability p = m/(n₁n₂)
+  - Ability to compute or approximate the SVD of the candidate matrix for nuclear
+    norm evaluation
   produces:
-  - Exact recovery of all n₁n₂ entries of the rank-r matrix with probability ≥ 1 − c·n^{−3}·log n
-  - A dual certificate Y ∈ ℝ^{n₁×n₂} certifying optimality via subgradient conditions on the tangent space
-    T
+  - Exact recovery of all n₁n₂ entries of the rank-r matrix with probability ≥ 1 −
+    c·n^{−3}·log n
+  - A dual certificate Y ∈ ℝ^{n₁×n₂} certifying optimality via subgradient conditions
+    on the tangent space T
   conflicts_with:
-  - Matrices with high coherence (e.g., column space aligned with standard basis vectors) where μ₀ scales
-    as n/r
-  - Ranks r > n^{1/5} where the n^{6/5} sampling bound no longer holds and required samples grow superlinearly
-  - Non-uniform or adversarial sampling patterns that violate the Bernoulli/random-entry model assumptions
+  - Matrices with high coherence (e.g., column space aligned with standard basis vectors)
+    where μ₀ scales as n/r
+  - Ranks r > n^{1/5} where the n^{6/5} sampling bound no longer holds and required
+    samples grow superlinearly
+  - Non-uniform or adversarial sampling patterns that violate the Bernoulli/random-entry
+    model assumptions
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'Replace a combinatorial objective (counting nonzero spectral components) with its tightest
-    convex envelope (sum of singular values), then certify global optimality via a dual certificate constructed
-    in the tangent space of the true solution, proving that the convex program recovers the exact low-complexity
-    object from a random subset of observations.
+  abstract_form: 'Replace a combinatorial objective (counting nonzero spectral components)
+    with its tightest convex envelope (sum of singular values), then certify global
+    optimality via a dual certificate constructed in the tangent space of the true
+    solution, proving that the convex program recovers the exact low-complexity object
+    from a random subset of observations.
 
     '
-  before_state: 'A partially observed matrix with n² entries, of which only m ≪ n² are known; the underlying
-    object has rank r with (2n−r)r degrees of freedom, but the search space is combinatorially hard (NP-hard
-    rank minimization).
+  before_state: 'A partially observed matrix with n² entries, of which only m ≪ n²
+    are known; the underlying object has rank r with (2n−r)r degrees of freedom, but
+    the search space is combinatorially hard (NP-hard rank minimization).
 
     '
-  obstacle: 'The rank function is discontinuous and non-convex, making direct minimization NP-hard with
-    doubly exponential algorithms; prior convex approaches required isometry conditions (restricted isometry
-    property) that do not hold under random entry sampling where most entries are simply absent rather
-    than projected.
+  obstacle: 'The rank function is discontinuous and non-convex, making direct minimization
+    NP-hard with doubly exponential algorithms; prior convex approaches required isometry
+    conditions (restricted isometry property) that do not hold under random entry
+    sampling where most entries are simply absent rather than projected.
 
     '
-  transformation: 'Substitute rank(X) with ‖X‖_* = Σ σ_k(X) (the nuclear norm, tightest convex relaxation
-    of rank on the spectral unit ball), solve the convex program min ‖X‖_* s.t. R_Ω(X) = R_Ω(M), and verify
-    optimality by constructing a dual certificate Y satisfying P_T(Y) = E (the canonical subgradient on
-    the tangent space) and ‖P_{T⊥}(Y)‖ ≤ 1, where T is the tangent space of the true solution''s row and
-    column spaces.
+  transformation: 'Substitute rank(X) with ‖X‖_* = Σ σ_k(X) (the nuclear norm, tightest
+    convex relaxation of rank on the spectral unit ball), solve the convex program
+    min ‖X‖_* s.t. R_Ω(X) = R_Ω(M), and verify optimality by constructing a dual certificate
+    Y satisfying P_T(Y) = E (the canonical subgradient on the tangent space) and ‖P_{T⊥}(Y)‖
+    ≤ 1, where T is the tangent space of the true solution''s row and column spaces.
 
     '
-  invariant_exploited: 'The tangent space decomposition ℝ^{n₁×n₂} = T ⊕ T⊥ where T = {P_U X + X P_V −
-    P_U X P_V} captures all first-order perturbations consistent with the observed subspace; the true
-    matrix lies entirely in T (so P_{T⊥}(M) = 0), and the subgradient of the nuclear norm at M is characterized
-    by P_T(Y) = Σ u_k v_k* with spectral norm control on T⊥.
+  invariant_exploited: 'The tangent space decomposition ℝ^{n₁×n₂} = T ⊕ T⊥ where T
+    = {P_U X + X P_V − P_U X P_V} captures all first-order perturbations consistent
+    with the observed subspace; the true matrix lies entirely in T (so P_{T⊥}(M) =
+    0), and the subgradient of the nuclear norm at M is characterized by P_T(Y) =
+    Σ u_k v_k* with spectral norm control on T⊥.
 
     '
-  cost_paid: 'O(m·r) per iteration for projected gradient or SDP-based solvers; requires m ≥ C·n^{6/5}·r·log
-    n samples (a factor of n^{1/5} above the information-theoretic minimum of r(n₁+n₂−r)); probabilistic
-    concentration via Rudelson''s selection theorem and noncommutative Khintchine inequalities adds logarithmic
-    overhead; coherence μ₀ must be O(1) for the bound to be tight.
+  cost_paid: 'O(m·r) per iteration for projected gradient or SDP-based solvers; requires
+    m ≥ C·n^{6/5}·r·log n samples (a factor of n^{1/5} above the information-theoretic
+    minimum of r(n₁+n₂−r)); probabilistic concentration via Rudelson''s selection
+    theorem and noncommutative Khintchine inequalities adds logarithmic overhead;
+    coherence μ₀ must be O(1) for the bound to be tight.
 
     '
   preconditions:
-  - The underlying matrix has rank r ≤ n^{1/5} and low incoherence μ₀ = O(1) (singular vectors spread
-    uniformly, not aligned with basis vectors)
-  - Observations are sampled uniformly at random (Bernoulli or uniform-without-replacement) with known
-    probability p
-  - The number of observations satisfies m ≥ C·μ₀·n^{6/5}·r·log n for the dual certificate construction
-    to succeed with high probability
-  - The sampling operator restricted to the tangent space T is injective (no nonzero tangent-space perturbation
-    vanishes on all observed entries)
+  - The underlying matrix has rank r ≤ n^{1/5} and low incoherence μ₀ = O(1) (singular
+    vectors spread uniformly, not aligned with basis vectors)
+  - Observations are sampled uniformly at random (Bernoulli or uniform-without-replacement)
+    with known probability p
+  - The number of observations satisfies m ≥ C·μ₀·n^{6/5}·r·log n for the dual certificate
+    construction to succeed with high probability
+  - The sampling operator restricted to the tangent space T is injective (no nonzero
+    tangent-space perturbation vanishes on all observed entries)
   failure_modes:
-  - High-coherence matrices (e.g., sparse or spike-like singular vectors) where μ₀ ~ n/r cause the sampling
-    bound to degrade proportionally and the dual certificate norm control to fail
-  - Rank exceeding n^{1/5} where the n^{6/5} bound no longer applies and the required sample complexity
-    grows faster than the proven guarantee covers
-  - Non-random or adversarial sampling patterns that violate the independence assumptions underlying Rudelson's
-    theorem and the concentration inequalities
-  - Noisy observations without additional regularization, where the strict subgradient inequality ‖P_{T⊥}(Y)‖
-    < 1 cannot be maintained and exact recovery is replaced by O(n) Frobenius error
+  - High-coherence matrices (e.g., sparse or spike-like singular vectors) where μ₀
+    ~ n/r cause the sampling bound to degrade proportionally and the dual certificate
+    norm control to fail
+  - Rank exceeding n^{1/5} where the n^{6/5} bound no longer applies and the required
+    sample complexity grows faster than the proven guarantee covers
+  - Non-random or adversarial sampling patterns that violate the independence assumptions
+    underlying Rudelson's theorem and the concentration inequalities
+  - Noisy observations without additional regularization, where the strict subgradient
+    inequality ‖P_{T⊥}(Y)‖ < 1 cannot be maintained and exact recovery is replaced
+    by O(n) Frobenius error
 sources:
 - id: W2611328865
   title: Exact Matrix Completion via Convex Optimization
@@ -187,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

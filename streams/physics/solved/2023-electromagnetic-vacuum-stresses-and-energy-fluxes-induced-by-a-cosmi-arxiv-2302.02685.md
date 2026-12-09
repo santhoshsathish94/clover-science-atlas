@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2302.02685
 kind: solved_problem
-title: Electromagnetic vacuum stresses and energy fluxes induced by a cosmic string in de Sitter spacetime
+title: Electromagnetic vacuum stresses and energy fluxes induced by a cosmic string
+  in de Sitter spacetime
 year: 2023
 streams:
 - physics
@@ -12,141 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: b238af0e75dbe8edff5f5a5e19d718d5ead15e1164473a6fd33615a9dc086403
-one_sentence_insight: A cosmic string in de Sitter spacetime induces anisotropic vacuum stresses and a
-  radial energy flux for D≥4, but conformal invariance kills both effects for D=3.
-the_trick: The authors split the regularized mode sum into a j=0 term that exactly reproduces the pure
-  de Sitter VEV and j≥1 terms encoding the cosmic-string topology, using a Bessel-function summation identity.
-  Because both parts share identical ultraviolet divergences at r>0, the topological contribution is extracted
-  as a finite cutoff limit of their difference, bypassing any need to renormalize the bulk de Sitter piece
-  separately.
-counterfactual: Without the separation trick, one faces a single divergent mode sum mixing curvature and
-  topology effects, requiring full renormalization of the pure de Sitter background before any string-induced
-  signal can be isolated — a process that obscures the clean topological contribution and may introduce
-  scheme-dependent ambiguities.
+one_sentence_insight: A cosmic string in de Sitter spacetime induces anisotropic vacuum
+  stresses and a radial energy flux for D≥4, but conformal invariance kills both effects
+  for D=3.
+the_trick: The authors split the regularized mode sum into a j=0 term that exactly
+  reproduces the pure de Sitter VEV and j≥1 terms encoding the cosmic-string topology,
+  using a Bessel-function summation identity. Because both parts share identical ultraviolet
+  divergences at r>0, the topological contribution is extracted as a finite cutoff
+  limit of their difference, bypassing any need to renormalize the bulk de Sitter
+  piece separately.
+counterfactual: Without the separation trick, one faces a single divergent mode sum
+  mixing curvature and topology effects, requiring full renormalization of the pure
+  de Sitter background before any string-induced signal can be isolated — a process
+  that obscures the clean topological contribution and may introduce scheme-dependent
+  ambiguities.
 enabling_conditions:
-- The local geometry away from the string core (r>0) is identical to pure de Sitter, guaranteeing that
-  UV divergences cancel exactly in the difference.
-- A closed-form summation identity for q·Σ' e^{-w} I_{qm}(w) exists, splitting the azimuthal mode sum
-  into a pure-dS term and a topological remainder.
-- Conformal invariance of the electromagnetic field holds only for D=3, making the D≥4 breakdown of conformality
-  the source of qualitatively new physics (nonzero radial flux).
+- The local geometry away from the string core (r>0) is identical to pure de Sitter,
+  guaranteeing that UV divergences cancel exactly in the difference.
+- A closed-form summation identity for q·Σ' e^{-w} I_{qm}(w) exists, splitting the
+  azimuthal mode sum into a pure-dS term and a topological remainder.
+- Conformal invariance of the electromagnetic field holds only for D=3, making the
+  D≥4 breakdown of conformality the source of qualitatively new physics (nonzero radial
+  flux).
 problem_structure:
-  objects: Electromagnetic field mode functions (Hankel and Bessel functions) on a (D+1)-dimensional locally
-    de Sitter background with a conical defect characterized by an angle deficit 2π−φ₀; the energy-momentum
-    tensor components built from these modes.
-  unknown: The finite, renormalized topological part of the vacuum expectation value of the energy-momentum
-    tensor ⟨T_i^i⟩_t, including energy density, radial energy flux, and anisotropic stress components
-    as functions of radial distance r and the deficit parameter q.
-  constraints: Covariant conservation ∇_i⟨T_l^i⟩_t = 0 must hold; the Minkowskian limit (α→∞) must reproduce
-    known flat-space cosmic-string results; for D=3 conformal invariance forces the radial flux to vanish;
-    all components diverge as r→0 (string core).
-  objective: Derive closed-form expressions for the topological VEV of each energy-momentum tensor component
-    in arbitrary D≥3, verify conservation laws, and identify the dimensional transition at D=3 where conformal
-    invariance suppresses the flux.
-  regime: Arbitrary spatial dimension D≥3 (corresponding to 4≤D+1≤10 spacetime dimensions), arbitrary
-    planar angle deficit parameter q=2π/φ₀, outside the string core (r>0), in a locally de Sitter expanding
-    background with Hubble parameter 1/α.
-  invariants: The covariant conservation law ∇_i⟨T_l^i⟩_t = 0 provides two independent relations among
-    components; the trace relation ⟨T_i^i⟩_t = (3−D)⟨L⟩_t links diagonal components to the Lagrangian
-    VEV; the Minkowskian limit recovers the known r^{-(D+1)} scaling.
+  objects: Electromagnetic field mode functions (Hankel and Bessel functions) on a
+    (D+1)-dimensional locally de Sitter background with a conical defect characterized
+    by an angle deficit 2π−φ₀; the energy-momentum tensor components built from these
+    modes.
+  unknown: The finite, renormalized topological part of the vacuum expectation value
+    of the energy-momentum tensor ⟨T_i^i⟩_t, including energy density, radial energy
+    flux, and anisotropic stress components as functions of radial distance r and
+    the deficit parameter q.
+  constraints: Covariant conservation ∇_i⟨T_l^i⟩_t = 0 must hold; the Minkowskian
+    limit (α→∞) must reproduce known flat-space cosmic-string results; for D=3 conformal
+    invariance forces the radial flux to vanish; all components diverge as r→0 (string
+    core).
+  objective: Derive closed-form expressions for the topological VEV of each energy-momentum
+    tensor component in arbitrary D≥3, verify conservation laws, and identify the
+    dimensional transition at D=3 where conformal invariance suppresses the flux.
+  regime: Arbitrary spatial dimension D≥3 (corresponding to 4≤D+1≤10 spacetime dimensions),
+    arbitrary planar angle deficit parameter q=2π/φ₀, outside the string core (r>0),
+    in a locally de Sitter expanding background with Hubble parameter 1/α.
+  invariants: The covariant conservation law ∇_i⟨T_l^i⟩_t = 0 provides two independent
+    relations among components; the trace relation ⟨T_i^i⟩_t = (3−D)⟨L⟩_t links diagonal
+    components to the Lagrangian VEV; the Minkowskian limit recovers the known r^{-(D+1)}
+    scaling.
 failed_attempts:
-- approach: Direct mode summation without separating pure de Sitter from topological contributions
+- approach: Direct mode summation without separating pure de Sitter from topological
+    contributions
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The direct mode sum for the VEV of the energy-momentum tensor is ultraviolet divergent,
-    and because the local geometry at r>0 coincides with pure de Sitter, the divergences are identical
-    in both cases — one cannot subtract a flat-space reference and must instead explicitly renormalize
-    the pure dS part before isolating the finite topological signal.
+  why_it_failed: The direct mode sum for the VEV of the energy-momentum tensor is
+    ultraviolet divergent, and because the local geometry at r>0 coincides with pure
+    de Sitter, the divergences are identical in both cases — one cannot subtract a
+    flat-space reference and must instead explicitly renormalize the pure dS part
+    before isolating the finite topological signal.
   span: s:014
 - approach: Image-sum Green function method restricted to integer q=2π/φ₀
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous approaches for scalar fields in Friedmann-Robertson-Walker models relied on
-    image-sum representations of the Green function that only work for special values of the planar angle
-    deficit where q is an integer, a restriction that does not generalize to arbitrary q or to electromagnetic
-    fields in general dimensionalities.
+  why_it_failed: Previous approaches for scalar fields in Friedmann-Robertson-Walker
+    models relied on image-sum representations of the Green function that only work
+    for special values of the planar angle deficit where q is an integer, a restriction
+    that does not generalize to arbitrary q or to electromagnetic fields in general
+    dimensionalities.
   span: s:007
-- approach: Extending Minkowski-space cosmic string results to include cosmological expansion
+- approach: Extending Minkowski-space cosmic string results to include cosmological
+    expansion
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior work on cosmic strings in Minkowski spacetime could not address the combined effects
-    of cosmological expansion and nontrivial topology on the quantum vacuum, as the expanding background
-    fundamentally alters the mode structure and vacuum state definition.
+  why_it_failed: Prior work on cosmic strings in Minkowski spacetime could not address
+    the combined effects of cosmological expansion and nontrivial topology on the
+    quantum vacuum, as the expanding background fundamentally alters the mode structure
+    and vacuum state definition.
   span: s:007
 operator_interface:
   requires:
-  - A background geometry admitting a complete orthogonal mode decomposition with known quantum numbers
-  - A reference (defect-free) configuration whose divergent VEV can be computed in closed form or asymptotically
-  - A discrete quantum number whose summation range is controlled by a topological or geometric parameter
-    admitting a known summation identity
+  - A background geometry admitting a complete orthogonal mode decomposition with
+    known quantum numbers
+  - A reference (defect-free) configuration whose divergent VEV can be computed in
+    closed form or asymptotically
+  - A discrete quantum number whose summation range is controlled by a topological
+    or geometric parameter admitting a known summation identity
   produces:
-  - A finite, regularized VEV of the energy-momentum tensor decomposed into a reference part and a topology-induced
-    part
-  - Closed-form integral representations (single-parameter integrals of special functions) for the topological
-    contribution in arbitrary dimension
+  - A finite, regularized VEV of the energy-momentum tensor decomposed into a reference
+    part and a topology-induced part
+  - Closed-form integral representations (single-parameter integrals of special functions)
+    for the topological contribution in arbitrary dimension
   - Covariant conservation identities as built-in consistency checks on the output
   conflicts_with:
-  - Evaluation at or arbitrarily close to the defect core where all components diverge as a power law
-    in the radial coordinate
-  - Cases where no closed-form summation identity exists for the discrete quantum number sum (non-integer
-    or irrational ratio of circumference to deficit angle)
+  - Evaluation at or arbitrarily close to the defect core where all components diverge
+    as a power law in the radial coordinate
+  - Cases where no closed-form summation identity exists for the discrete quantum
+    number sum (non-integer or irrational ratio of circumference to deficit angle)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A divergent discrete-mode sum over a topologically nontrivial background is split via
-    a known summation identity into a reference-geometry part (j=0) and a topology-induced part (j≥1);
-    because both parts share identical ultraviolet divergences at every point away from the defect, their
-    difference is finite without additional renormalization, yielding a closed-form topological observable
-    as a single-parameter integral of special functions.
+  abstract_form: 'A divergent discrete-mode sum over a topologically nontrivial background
+    is split via a known summation identity into a reference-geometry part (j=0) and
+    a topology-induced part (j≥1); because both parts share identical ultraviolet
+    divergences at every point away from the defect, their difference is finite without
+    additional renormalization, yielding a closed-form topological observable as a
+    single-parameter integral of special functions.
 
     '
-  before_state: 'A regularized (cutoff-dependent) mode sum for a quantum field''s stress-energy tensor
-    in a background that combines global curvature with a conical/topological defect, where the sum over
-    a discrete quantum number runs over a range set by the defect''s angular deficit parameter.
+  before_state: 'A regularized (cutoff-dependent) mode sum for a quantum field''s
+    stress-energy tensor in a background that combines global curvature with a conical/topological
+    defect, where the sum over a discrete quantum number runs over a range set by
+    the defect''s angular deficit parameter.
 
     '
-  obstacle: 'The mode sum is ultraviolet-divergent, and the divergence structure is identical to the defect-free
-    (pure curvature) background at all points away from the defect core, so naive subtraction of a flat-space
-    reference fails; moreover, prior image-method approaches required the deficit parameter to be a rational
+  obstacle: 'The mode sum is ultraviolet-divergent, and the divergence structure is
+    identical to the defect-free (pure curvature) background at all points away from
+    the defect core, so naive subtraction of a flat-space reference fails; moreover,
+    prior image-method approaches required the deficit parameter to be a rational
     fraction allowing integer-mode periodicity, which does not generalize.
 
     '
-  transformation: 'Apply a closed-form summation identity for the discrete quantum number (a Bessel-function
-    sum identity parameterized by the deficit angle) that decomposes the sum into a finite set of terms
-    indexed by an integer j: the j=0 term exactly reproduces the defect-free reference VEV, while j≥1
-    terms constitute the topology-induced contribution; take the cutoff to zero on the difference, which
-    is finite by construction because the divergent parts cancel identically.
+  transformation: 'Apply a closed-form summation identity for the discrete quantum
+    number (a Bessel-function sum identity parameterized by the deficit angle) that
+    decomposes the sum into a finite set of terms indexed by an integer j: the j=0
+    term exactly reproduces the defect-free reference VEV, while j≥1 terms constitute
+    the topology-induced contribution; take the cutoff to zero on the difference,
+    which is finite by construction because the divergent parts cancel identically.
 
     '
-  invariant_exploited: 'The local geometry at any point away from the defect core is identical to the
-    defect-free background, guaranteeing that ultraviolet divergences (which are local and short-distance)
-    are the same in both the full and reference computations; this local-geometry identity is the invariant
-    that makes the difference finite.
+  invariant_exploited: 'The local geometry at any point away from the defect core
+    is identical to the defect-free background, guaranteeing that ultraviolet divergences
+    (which are local and short-distance) are the same in both the full and reference
+    computations; this local-geometry identity is the invariant that makes the difference
+    finite.
 
     '
-  cost_paid: 'A cutoff regularization parameter must be introduced and then removed (b→0 limit); the summation
-    identity converts a discrete sum into a finite set of terms plus a continuous integral, trading one
-    computational form for another; the result is expressed as single-parameter integrals of Macdonald
-    functions that must be evaluated numerically or asymptotically for specific dimensions and deficit
+  cost_paid: 'A cutoff regularization parameter must be introduced and then removed
+    (b→0 limit); the summation identity converts a discrete sum into a finite set
+    of terms plus a continuous integral, trading one computational form for another;
+    the result is expressed as single-parameter integrals of Macdonald functions that
+    must be evaluated numerically or asymptotically for specific dimensions and deficit
     angles.
 
     '
   preconditions:
-  - A complete orthogonal mode decomposition exists for the field in the defect background with known
-    quantum numbers and dispersion relation
-  - A closed-form summation identity is available for the discrete quantum number sum, parameterized by
-    the topological deficit angle
-  - The defect-free reference VEV (or its divergent structure) is computable in the same background geometry
+  - A complete orthogonal mode decomposition exists for the field in the defect background
+    with known quantum numbers and dispersion relation
+  - A closed-form summation identity is available for the discrete quantum number
+    sum, parameterized by the topological deficit angle
+  - The defect-free reference VEV (or its divergent structure) is computable in the
+    same background geometry
   - The evaluation point is away from the defect core (r > 0)
   failure_modes:
-  - At the defect core (r→0) all components diverge as inverse powers of the radial coordinate, requiring
-    a finite-core model with boundary matching
-  - No closed-form summation identity exists for arbitrary (non-rational or irrational) deficit angles,
-    blocking the decomposition step
-  - For dimensions where conformal invariance holds (D=3), the topological energy flux vanishes identically,
-    providing no new information beyond the known conformal anomaly
+  - At the defect core (r→0) all components diverge as inverse powers of the radial
+    coordinate, requiring a finite-core model with boundary matching
+  - No closed-form summation identity exists for arbitrary (non-rational or irrational)
+    deficit angles, blocking the decomposition step
+  - For dimensions where conformal invariance holds (D=3), the topological energy
+    flux vanishes identically, providing no new information beyond the known conformal
+    anomaly
 sources:
 - id: ARXIV-2302.02685
-  title: Electromagnetic vacuum stresses and energy fluxes induced by a cosmic string in de Sitter spacetime
+  title: Electromagnetic vacuum stresses and energy fluxes induced by a cosmic string
+    in de Sitter spacetime
   url: https://arxiv.org/abs/2302.02685
 solves:
 - P-electromagnetic-vacuum-stresses-and-energy-fluxes-induce
@@ -191,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

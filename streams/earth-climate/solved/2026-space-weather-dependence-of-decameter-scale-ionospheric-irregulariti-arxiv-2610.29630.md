@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2610.29630
 kind: solved_problem
-title: Space weather dependence of decameter-scale ionospheric irregularities spatial distribution
+title: Space weather dependence of decameter-scale ionospheric irregularities spatial
+  distribution
 year: 2026
 streams:
 - earth-climate
@@ -12,163 +13,187 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: ae119bca39a00427d80db3004d65513947bb1538a416b2a2e42e9813f97c302d
-one_sentence_insight: Bayes factorization splits the unobservable irregularity probability into two radar-estimable
-  factors, enabling a neural-network forecast up to 7–9 hours ahead.
-the_trick: The authors decompose the unobservable probability of ionospheric irregularities P(IS|θ_s)
-  into P(IS|OBS,θ_s)·P(OBS|θ_s), where both factors are directly estimable from radar detection data under
-  the assumption that P(OBS|IS,θ_s)≈1 for wide-beam HF radars. This decomposition is then fed into a graph-neural-network-inspired
-  architecture operating in geomagnetic coordinates with a carefully selected minimal set of space weather
-  inputs processed as temporal sequences rather than instantaneous snapshots.
-counterfactual: Without the Bayes factorization, one would need to observe irregularities everywhere simultaneously—an
-  impossibility given the sparse 11-radar network—and would be forced to conflate detection gaps with
-  physical absence, corrupting any spatial model.
+one_sentence_insight: Bayes factorization splits the unobservable irregularity probability
+  into two radar-estimable factors, enabling a neural-network forecast up to 7–9 hours
+  ahead.
+the_trick: The authors decompose the unobservable probability of ionospheric irregularities
+  P(IS|θ_s) into P(IS|OBS,θ_s)·P(OBS|θ_s), where both factors are directly estimable
+  from radar detection data under the assumption that P(OBS|IS,θ_s)≈1 for wide-beam
+  HF radars. This decomposition is then fed into a graph-neural-network-inspired architecture
+  operating in geomagnetic coordinates with a carefully selected minimal set of space
+  weather inputs processed as temporal sequences rather than instantaneous snapshots.
+counterfactual: Without the Bayes factorization, one would need to observe irregularities
+  everywhere simultaneously—an impossibility given the sparse 11-radar network—and
+  would be forced to conflate detection gaps with physical absence, corrupting any
+  spatial model.
 enabling_conditions:
-- Wide-beam HF radar geometry ensures P(OBS|IS,θ_s)≈1, making the Bayes factorization valid
-- Sparse 11-radar SuperDARN/SECIRA network spanning 2010–2025 provides sufficient training data (~12.5
-  million records)
-- FITACF detection algorithm provides intermediate-quality IS classification between overly permissive
-  and overly restrictive alternatives
-- Minimal optimal set of space weather parameters (a_p, K_p, AE, F10.7, P_sw, E_sw, B_z, T_sw) selected
-  via systematic importance analysis
-- Geomagnetic coordinate system (MLAT, MLT) enables spatial interpolation across radar gaps via graph-inspired
-  architecture
+- Wide-beam HF radar geometry ensures P(OBS|IS,θ_s)≈1, making the Bayes factorization
+  valid
+- Sparse 11-radar SuperDARN/SECIRA network spanning 2010–2025 provides sufficient
+  training data (~12.5 million records)
+- FITACF detection algorithm provides intermediate-quality IS classification between
+  overly permissive and overly restrictive alternatives
+- Minimal optimal set of space weather parameters (a_p, K_p, AE, F10.7, P_sw, E_sw,
+  B_z, T_sw) selected via systematic importance analysis
+- Geomagnetic coordinate system (MLAT, MLT) enables spatial interpolation across radar
+  gaps via graph-inspired architecture
 problem_structure:
-  objects: Ray-traced HF radar echoes from 11 coherent-scatter radars, mapped to geomagnetic coordinates
-    (MLAT, MLT) and gridded hourly; space weather time series (geomagnetic indices, solar indices, solar-wind/IMF
-    parameters) as input features.
-  unknown: The spatial probability map P(IS|θ_s) — probability of observing decameter-scale ionospheric
-    irregularities at each (MLAT, MLT) grid cell as a function of space weather conditions θ_s, including
-    lead times up to 7–9 hours.
-  constraints: Radar coverage is sparse (11 stations) and intermittent; irregularities cannot be observed
-    where no radar beam reaches; IS-detection algorithm choice introduces systematic biases; data spans
-    varying solar activity levels with unequal per-radar record lengths (2–8 years).
-  objective: Maximize predictive accuracy of P(IS|θ_s) across spatial grid cells and forecast lead times,
-    validated on held-out 2024–2025 data.
-  regime: High-latitude ionosphere, decameter-scale irregularities, HF radio band (3–30 MHz), 2010–2025
-    solar cycle coverage spanning low to high activity, hourly temporal resolution on 1-degree geomagnetic
-    latitude grids.
-  invariants: P(OBS|IS,θ_s)≈1 holds for wide-beam HF radars where refraction ensures field-aligned orthogonality
-    somewhere along the propagation path; the multiplicative Bayes decomposition P(IS)=P(IS|OBS)·P(OBS)
-    is exact under this assumption; probability bounds 0≤P(IS)≤P(OBS)≤1 are preserved.
+  objects: Ray-traced HF radar echoes from 11 coherent-scatter radars, mapped to geomagnetic
+    coordinates (MLAT, MLT) and gridded hourly; space weather time series (geomagnetic
+    indices, solar indices, solar-wind/IMF parameters) as input features.
+  unknown: The spatial probability map P(IS|θ_s) — probability of observing decameter-scale
+    ionospheric irregularities at each (MLAT, MLT) grid cell as a function of space
+    weather conditions θ_s, including lead times up to 7–9 hours.
+  constraints: Radar coverage is sparse (11 stations) and intermittent; irregularities
+    cannot be observed where no radar beam reaches; IS-detection algorithm choice
+    introduces systematic biases; data spans varying solar activity levels with unequal
+    per-radar record lengths (2–8 years).
+  objective: Maximize predictive accuracy of P(IS|θ_s) across spatial grid cells and
+    forecast lead times, validated on held-out 2024–2025 data.
+  regime: High-latitude ionosphere, decameter-scale irregularities, HF radio band
+    (3–30 MHz), 2010–2025 solar cycle coverage spanning low to high activity, hourly
+    temporal resolution on 1-degree geomagnetic latitude grids.
+  invariants: P(OBS|IS,θ_s)≈1 holds for wide-beam HF radars where refraction ensures
+    field-aligned orthogonality somewhere along the propagation path; the multiplicative
+    Bayes decomposition P(IS)=P(IS|OBS)·P(OBS) is exact under this assumption; probability
+    bounds 0≤P(IS)≤P(OBS)≤1 are preserved.
 failed_attempts:
 - approach: Empirical spherical-harmonic approximation models
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These models require dense observational networks that do not exist for the HF band at
-    high latitudes—only 11 radars provide regular coverage, making it impossible to fit spatial harmonics
-    with sufficient resolution.
+  why_it_failed: These models require dense observational networks that do not exist
+    for the HF band at high latitudes—only 11 radars provide regular coverage, making
+    it impossible to fit spatial harmonics with sufficient resolution.
   span: s:009
 - approach: Physical models of irregularity formation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Physical models depend on poorly constrained microphysical processes governing irregularity
-    formation, making their parameters unidentifiable from available observations.
+  why_it_failed: Physical models depend on poorly constrained microphysical processes
+    governing irregularity formation, making their parameters unidentifiable from
+    available observations.
   span: s:005
 - approach: Regression-based instantaneous parameter–irregularity coupling models
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Assuming instantaneous coupling between space weather parameters and irregularity occurrence
-    misses the temporal dynamics—different parameters affect irregularities at different lags, which a
-    snapshot model cannot capture.
+  why_it_failed: Assuming instantaneous coupling between space weather parameters
+    and irregularity occurrence misses the temporal dynamics—different parameters
+    affect irregularities at different lags, which a snapshot model cannot capture.
   span: s:012
 - approach: Neural networks with direct spatial coordinate inputs (MLAT/MLT as features)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Networks that take spatial coordinates as direct inputs can only predict at locations
-    seen during training, preventing interpolation to regions with no radar coverage.
+  why_it_failed: Networks that take spatial coordinates as direct inputs can only
+    predict at locations seen during training, preventing interpolation to regions
+    with no radar coverage.
   span: s:014
 - approach: 36-class classifier (36C) for IS detection
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The 36C algorithm systematically underestimates high-latitude ionospheric scatter, biasing
-    the probability maps and corrupting downstream spatial models.
+  why_it_failed: The 36C algorithm systematically underestimates high-latitude ionospheric
+    scatter, biasing the probability maps and corrupting downstream spatial models.
   span: s:035
 - approach: Convection Algorithm (CA) for IS detection
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The CA algorithm shows overly restrictive convection-boundary dynamics, suppressing detection
-    of valid irregularity signals and distorting the spatial distribution.
+  why_it_failed: The CA algorithm shows overly restrictive convection-boundary dynamics,
+    suppressing detection of valid irregularity signals and distorting the spatial
+    distribution.
   span: s:039
 operator_interface:
   requires:
-  - A target event whose occurrence probability can be multiplicatively decomposed via Bayes' theorem
-    into a detection-conditional factor and a detection-probability factor, with P(detection|event) ≈
-    1 in the relevant regime
-  - A sparse, inhomogeneous sensor network whose footprints partially overlap, yielding per-cell binary
-    or probabilistic observations
-  - A set of driving parameters exhibiting multi-lag temporal influence on the target, requiring sequence
-    (not snapshot) input
-  - A natural curvilinear coordinate system in which the spatial field is approximately smooth and interpolable
+  - A target event whose occurrence probability can be multiplicatively decomposed
+    via Bayes' theorem into a detection-conditional factor and a detection-probability
+    factor, with P(detection|event) ≈ 1 in the relevant regime
+  - A sparse, inhomogeneous sensor network whose footprints partially overlap, yielding
+    per-cell binary or probabilistic observations
+  - A set of driving parameters exhibiting multi-lag temporal influence on the target,
+    requiring sequence (not snapshot) input
+  - A natural curvilinear coordinate system in which the spatial field is approximately
+    smooth and interpolable
   produces:
-  - A continuous probability field P(event|parameters, location) on a regular grid, including locations
-    with zero sensor coverage
-  - Lead-time-resolved forecasts (0–9 h) with lead-time-dependent feature relevance rankings
+  - A continuous probability field P(event|parameters, location) on a regular grid,
+    including locations with zero sensor coverage
+  - Lead-time-resolved forecasts (0–9 h) with lead-time-dependent feature relevance
+    rankings
   - Per-parameter temporal-importance profiles that shift with forecast horizon
   conflicts_with:
-  - Regimes where P(detection|event) deviates significantly from 1 (e.g., narrow-beam sensors, high-frequency
-    observations, or geometrically atypical event morphologies)
-  - Spatial regions or parameter regimes outside the training distribution (extrapolation beyond the sensor
-    network footprint or beyond the solar-activity range spanned by training data)
-  - Targets whose temporal dynamics are purely instantaneous with no lag structure, where sequence encoding
-    adds noise without signal
+  - Regimes where P(detection|event) deviates significantly from 1 (e.g., narrow-beam
+    sensors, high-frequency observations, or geometrically atypical event morphologies)
+  - Spatial regions or parameter regimes outside the training distribution (extrapolation
+    beyond the sensor network footprint or beyond the solar-activity range spanned
+    by training data)
+  - Targets whose temporal dynamics are purely instantaneous with no lag structure,
+    where sequence encoding adds noise without signal
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'An unobservable event probability is multiplicatively factored via Bayes'' theorem into
-    a detection-conditional factor and a detection-probability factor—both estimable from sparse, inhomogeneous
-    sensor data—then a multiscale sequence-processing network operating in a curvilinear coordinate system
-    interpolates the factored probabilities across unobserved spatial locations and forecast horizons.
+  abstract_form: 'An unobservable event probability is multiplicatively factored via
+    Bayes'' theorem into a detection-conditional factor and a detection-probability
+    factor—both estimable from sparse, inhomogeneous sensor data—then a multiscale
+    sequence-processing network operating in a curvilinear coordinate system interpolates
+    the factored probabilities across unobserved spatial locations and forecast horizons.
 
     '
-  before_state: 'A target event whose occurrence probability is a function of external driving parameters
-    and spatial location, observed only through a sparse, inhomogeneous sensor network with partial and
-    intermittent coverage; no direct observations exist for most spatial cells, and detection gaps are
-    confounded with physical absence.
+  before_state: 'A target event whose occurrence probability is a function of external
+    driving parameters and spatial location, observed only through a sparse, inhomogeneous
+    sensor network with partial and intermittent coverage; no direct observations
+    exist for most spatial cells, and detection gaps are confounded with physical
+    absence.
 
     '
-  obstacle: 'The target probability cannot be estimated directly because the sensor network covers only
-    a fraction of the domain and operates intermittently, conflating detection gaps with physical absence;
-    additionally, the driving parameters influence the target at heterogeneous, parameter-dependent temporal
-    lags that instantaneous regression cannot capture.
+  obstacle: 'The target probability cannot be estimated directly because the sensor
+    network covers only a fraction of the domain and operates intermittently, conflating
+    detection gaps with physical absence; additionally, the driving parameters influence
+    the target at heterogeneous, parameter-dependent temporal lags that instantaneous
+    regression cannot capture.
 
     '
-  transformation: '(1) Bayes-factor the unobservable target probability into P(detection|parameters) ×
-    P(event|detection, parameters), exploiting P(detection|event) ≈ 1 in the relevant regime so both factors
-    are estimable from sensor data alone. (2) Feed temporal sequences of driving parameters (not instantaneous
-    snapshots) into a graph-inspired network operating in a curvilinear coordinate system, enabling the
-    model to learn lag-dependent parameter importance and to interpolate spatially to unobserved locations.
+  transformation: '(1) Bayes-factor the unobservable target probability into P(detection|parameters)
+    × P(event|detection, parameters), exploiting P(detection|event) ≈ 1 in the relevant
+    regime so both factors are estimable from sensor data alone. (2) Feed temporal
+    sequences of driving parameters (not instantaneous snapshots) into a graph-inspired
+    network operating in a curvilinear coordinate system, enabling the model to learn
+    lag-dependent parameter importance and to interpolate spatially to unobserved
+    locations.
 
     '
-  invariant_exploited: 'The near-certainty P(detection|event) ≈ 1 in the relevant observation regime,
-    which makes the Bayes factorization exact and converts an unobservable target into a product of two
-    observable-conditioned factors; additionally, the smoothness of the target field in curvilinear (geomagnetic)
-    coordinates enables spatial interpolation across sensor gaps.
+  invariant_exploited: 'The near-certainty P(detection|event) ≈ 1 in the relevant
+    observation regime, which makes the Bayes factorization exact and converts an
+    unobservable target into a product of two observable-conditioned factors; additionally,
+    the smoothness of the target field in curvilinear (geomagnetic) coordinates enables
+    spatial interpolation across sensor gaps.
 
     '
   cost_paid: 'Requires a carefully calibrated detection algorithm whose false-positive/false-negative
-    trade-off directly biases the conditional factor; requires temporal sequences of driving parameters
-    (increasing input dimensionality and training complexity); spatial interpolation quality degrades
-    outside the convex hull of the sensor network footprint; the P(detection|event) ≈ 1 assumption must
-    be re-validated per regime.
+    trade-off directly biases the conditional factor; requires temporal sequences
+    of driving parameters (increasing input dimensionality and training complexity);
+    spatial interpolation quality degrades outside the convex hull of the sensor network
+    footprint; the P(detection|event) ≈ 1 assumption must be re-validated per regime.
 
     '
   preconditions:
-  - P(detection|event) ≈ 1 holds in the relevant observation regime (wide-beam sensors, appropriate frequency/geometry)
-  - A natural curvilinear coordinate system exists in which the target field is approximately smooth
-  - Driving parameters exhibit multi-lag temporal influence on the target (not purely instantaneous coupling)
-  - Training data spans sufficient dynamic range (e.g., high and low activity periods) to calibrate parameter
-    importance
+  - P(detection|event) ≈ 1 holds in the relevant observation regime (wide-beam sensors,
+    appropriate frequency/geometry)
+  - A natural curvilinear coordinate system exists in which the target field is approximately
+    smooth
+  - Driving parameters exhibit multi-lag temporal influence on the target (not purely
+    instantaneous coupling)
+  - Training data spans sufficient dynamic range (e.g., high and low activity periods)
+    to calibrate parameter importance
   failure_modes:
-  - P(detection|event) deviates from 1 (narrow-beam sensors, high-frequency regime, atypical event geometry),
-    invalidating the Bayes factorization
-  - Spatial extrapolation beyond the sensor network footprint, where interpolation has no support
-  - Purely instantaneous target dynamics where sequence encoding adds noise without signal
-  - Detection algorithm choice introduces systematic bias (overly permissive or overly restrictive classifiers
-    distort the conditional factor)
-  - Training data does not span the full dynamic range of driving parameters (e.g., missing extreme solar-activity
-    periods)
+  - P(detection|event) deviates from 1 (narrow-beam sensors, high-frequency regime,
+    atypical event geometry), invalidating the Bayes factorization
+  - Spatial extrapolation beyond the sensor network footprint, where interpolation
+    has no support
+  - Purely instantaneous target dynamics where sequence encoding adds noise without
+    signal
+  - Detection algorithm choice introduces systematic bias (overly permissive or overly
+    restrictive classifiers distort the conditional factor)
+  - Training data does not span the full dynamic range of driving parameters (e.g.,
+    missing extreme solar-activity periods)
 sources:
 - id: ARXIV-2610.29630
-  title: Space weather dependence of decameter-scale ionospheric irregularities spatial distribution
+  title: Space weather dependence of decameter-scale ionospheric irregularities spatial
+    distribution
   url: https://arxiv.org/abs/2610.29630
 solves:
 - P-space-weather-dependence-of-decameter-scale-ionospheric-
@@ -212,6 +237,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

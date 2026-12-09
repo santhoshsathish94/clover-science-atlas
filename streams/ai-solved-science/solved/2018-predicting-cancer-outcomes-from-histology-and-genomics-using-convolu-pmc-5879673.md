@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5879673
 kind: solved_problem
-title: Predicting cancer outcomes from histology and genomics using convolutional networks
+title: Predicting cancer outcomes from histology and genomics using convolutional
+  networks
 year: 2018
 streams:
 - ai-solved-science
@@ -12,142 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: b2987742a34f2b906a2890b3738403fa2cb0c0542c9bd8ab93cc52ab990cb596
-one_sentence_insight: Survival convolutional neural networks learn time-to-event prognostic patterns directly
-  from histology images and genomic biomarkers, surpassing human expert accuracy.
-the_trick: The network replaces a fixed-time binary classifier with a Cox proportional hazards output
-  layer, so the model learns a continuous risk score rather than a yes/no label at one arbitrary cutoff.
-  Random resampling of high-power fields each training epoch, combined with a prediction-time rule that
-  takes the second-highest median ROI risk, handles intratumoral heterogeneity and filters outlier patches
+one_sentence_insight: Survival convolutional neural networks learn time-to-event prognostic
+  patterns directly from histology images and genomic biomarkers, surpassing human
+  expert accuracy.
+the_trick: The network replaces a fixed-time binary classifier with a Cox proportional
+  hazards output layer, so the model learns a continuous risk score rather than a
+  yes/no label at one arbitrary cutoff. Random resampling of high-power fields each
+  training epoch, combined with a prediction-time rule that takes the second-highest
+  median ROI risk, handles intratumoral heterogeneity and filters outlier patches
   without discarding aggressive-disease signal.
-counterfactual: Without the sampling and ranking procedure, the median c index dropped from 0.754 to 0.696,
-  confirming that the heterogeneity-handling mechanism was essential rather than decorative. A binary
-  classification approach at a fixed time point would also exclude all patients with incomplete follow-up
-  from training entirely.
+counterfactual: Without the sampling and ranking procedure, the median c index dropped
+  from 0.754 to 0.696, confirming that the heterogeneity-handling mechanism was essential
+  rather than decorative. A binary classification approach at a fixed time point would
+  also exclude all patients with incomplete follow-up from training entirely.
 enabling_conditions:
-- Whole-slide H&E-stained tissue digitized at 20× with expert-identified regions of interest containing
-  viable tumor
-- Color normalization to a gold-standard H&E calibration image to reduce staining variation
-- Cox proportional hazards layer enabling end-to-end training on censored time-to-event data
-- Random HPF resampling and augmentation each epoch to address intratumoral heterogeneity and limited
-  labeled data
-- Genomic biomarkers (IDH mutation status, 1p/19q codeletion) available for joint integration in GSCNN
+- Whole-slide H&E-stained tissue digitized at 20× with expert-identified regions of
+  interest containing viable tumor
+- Color normalization to a gold-standard H&E calibration image to reduce staining
+  variation
+- Cox proportional hazards layer enabling end-to-end training on censored time-to-event
+  data
+- Random HPF resampling and augmentation each epoch to address intratumoral heterogeneity
+  and limited labeled data
+- Genomic biomarkers (IDH mutation status, 1p/19q codeletion) available for joint
+  integration in GSCNN
 problem_structure:
-  objects: Whole-slide H&E-stained tissue images decomposed into 256×256-pixel high-power fields, each
-    ROI represented as a set of sampled patches, and a vector of genomic biomarkers per patient.
-  unknown: A continuous risk score per patient that correctly orders patients by time-to-event (overall
-    survival), learned as a map from image patches and genomic features to a Cox proportional hazards
-    score.
-  constraints: Right-censored survival times (some patients have incomplete follow-up), intratumoral heterogeneity
-    requiring aggregation across spatially diverse patches, limited labeled cohort size (769 gliomas)
-    relative to CNN parameter count, and staining/orientation variation across slides.
-  objective: Maximize Harrell's c index (concordance between predicted risk ordering and observed survival
-    ordering) via minimization of the Cox partial negative log-likelihood over network parameters.
-  regime: Small-to-medium cohort regime (hundreds of patients) with very high-dimensional inputs (whole-slide
-    images), where each image patch is a pixel array whose semantic meaning depends on spatial context.
-  invariants: Relative risk ordering of patients must be preserved regardless of which HPFs are sampled;
-    the Cox partial likelihood depends only on the ordering of risk scores relative to event times, not
-    on absolute risk calibration.
+  objects: Whole-slide H&E-stained tissue images decomposed into 256×256-pixel high-power
+    fields, each ROI represented as a set of sampled patches, and a vector of genomic
+    biomarkers per patient.
+  unknown: A continuous risk score per patient that correctly orders patients by time-to-event
+    (overall survival), learned as a map from image patches and genomic features to
+    a Cox proportional hazards score.
+  constraints: Right-censored survival times (some patients have incomplete follow-up),
+    intratumoral heterogeneity requiring aggregation across spatially diverse patches,
+    limited labeled cohort size (769 gliomas) relative to CNN parameter count, and
+    staining/orientation variation across slides.
+  objective: Maximize Harrell's c index (concordance between predicted risk ordering
+    and observed survival ordering) via minimization of the Cox partial negative log-likelihood
+    over network parameters.
+  regime: Small-to-medium cohort regime (hundreds of patients) with very high-dimensional
+    inputs (whole-slide images), where each image patch is a pixel array whose semantic
+    meaning depends on spatial context.
+  invariants: Relative risk ordering of patients must be preserved regardless of which
+    HPFs are sampled; the Cox partial likelihood depends only on the ordering of risk
+    scores relative to event times, not on absolute risk calibration.
 failed_attempts:
 - approach: Binary classification at a fixed time point for survival prediction
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Treating survival as a binary label at a fixed cutoff creates a hard discontinuity —
-    patients just inside versus just outside the threshold receive opposite labels despite nearly identical
-    biology — and all subjects with incomplete follow-up are discarded from training entirely.
+  why_it_failed: Treating survival as a binary label at a fixed cutoff creates a hard
+    discontinuity — patients just inside versus just outside the threshold receive
+    opposite labels despite nearly identical biology — and all subjects with incomplete
+    follow-up are discarded from training entirely.
   span: s:006
 - approach: Early neural network Cox regression on tabular features
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Neural network Cox regression was tested on datasets with only tens of features and subsequent
-    analysis found no improvement over basic linear Cox regression, indicating the added network capacity
-    provided no benefit when the input space was already low-dimensional and linearly separable.
+  why_it_failed: Neural network Cox regression was tested on datasets with only tens
+    of features and subsequent analysis found no improvement over basic linear Cox
+    regression, indicating the added network capacity provided no benefit when the
+    input space was already low-dimensional and linearly separable.
   span: s:006
 - approach: Cox regression combined with CNNs for lung cancer histology survival prediction
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The prior CNN-Cox approach for lung cancer histology achieved only marginally better
-    than random accuracy (c index 0.629), because a single pixel's meaning depends entirely on spatial
-    context and convolutional networks with over 100 million free parameters require large cohorts that
-    were not available.
+  why_it_failed: The prior CNN-Cox approach for lung cancer histology achieved only
+    marginally better than random accuracy (c index 0.629), because a single pixel's
+    meaning depends entirely on spatial context and convolutional networks with over
+    100 million free parameters require large cohorts that were not available.
   span: s:007
 operator_interface:
   requires:
-  - A large unlabeled or weakly labeled input set decomposable into spatially localized patches sampled
-    from a coherent whole
-  - Per-sample time-to-event labels with right-censoring indicators (not binary fixed-time outcomes)
-  - A differentiable partial-likelihood loss (e.g., Cox) compatible with gradient-based optimization of
-    a feature extractor
-  - Sufficient intra-sample heterogeneity that a single patch cannot represent the full signal
+  - A large unlabeled or weakly labeled input set decomposable into spatially localized
+    patches sampled from a coherent whole
+  - Per-sample time-to-event labels with right-censoring indicators (not binary fixed-time
+    outcomes)
+  - A differentiable partial-likelihood loss (e.g., Cox) compatible with gradient-based
+    optimization of a feature extractor
+  - Sufficient intra-sample heterogeneity that a single patch cannot represent the
+    full signal
   produces:
-  - A continuous per-sample risk score ordered by predicted time-to-event, learned end-to-end from raw
-    localized features
-  - A robust patient-level aggregate risk derived from multiple patch-level predictions via median-then-rank
-    selection
+  - A continuous per-sample risk score ordered by predicted time-to-event, learned
+    end-to-end from raw localized features
+  - A robust patient-level aggregate risk derived from multiple patch-level predictions
+    via median-then-rank selection
   conflicts_with:
-  - Tasks where the prognostic signal is uniform across all patches (no intra-sample heterogeneity to
-    exploit)
-  - Settings with very few samples per class, where the feature extractor cannot learn meaningful representations
-    before the risk layer
+  - Tasks where the prognostic signal is uniform across all patches (no intra-sample
+    heterogeneity to exploit)
+  - Settings with very few samples per class, where the feature extractor cannot learn
+    meaningful representations before the risk layer
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'A learned feature extractor amortizes expensive per-sample inference by mapping high-dimensional
-    localized inputs into a low-dimensional risk score through a differentiable partial-likelihood loss,
-    with a rank-based aggregation rule that suppresses outlier patch predictions while preserving the
-    most aggressive signal.
-
-    '
-  before_state: 'Each sample is represented as a set of spatially localized patches drawn from a larger
-    whole; the target is a continuous time-to-event outcome with right-censoring; no reliable fixed-size
-    feature vector exists a priori because the informative signal is distributed heterogeneously across
-    patches.
-
-    '
-  obstacle: 'Direct application of a standard classifier fails because (a) the target is censored time-to-event
-    rather than a binary label, (b) intra-sample heterogeneity means any single patch is an unreliable
-    proxy, and (c) the feature space is too large relative to the labeled cohort, causing premature convergence
-    to a suboptimal landscape where the model memorizes noise instead of learning generalizable risk structure.
-
-    '
-  transformation: '(1) Replace fixed-size classification with a convolutional feature extractor followed
-    by a Cox proportional-hazards output layer, so the loss is the Cox partial likelihood over censored
-    survival data. (2) At each training iteration, randomly resample and augment patches from each sample,
-    amortizing the cost of stochastic patch selection across epochs. (3) At inference, compute per-patch
-    risk scores, take the median within each region, then select the second-highest median across regions
-    as the sample-level risk, filtering outlier patches while retaining the most aggressive sub-region
+  abstract_form: 'A learned feature extractor amortizes expensive per-sample inference
+    by mapping high-dimensional localized inputs into a low-dimensional risk score
+    through a differentiable partial-likelihood loss, with a rank-based aggregation
+    rule that suppresses outlier patch predictions while preserving the most aggressive
     signal.
 
     '
-  invariant_exploited: 'The Cox partial likelihood is invariant to the baseline hazard function, so the
-    network need only learn the ordering of risk scores, not calibrate absolute survival curves; additionally,
-    the median is robust to outlier patch scores, so the second-highest-median rule preserves the true
-    aggressive signal while discarding spurious high-risk patches.
+  before_state: 'Each sample is represented as a set of spatially localized patches
+    drawn from a larger whole; the target is a continuous time-to-event outcome with
+    right-censoring; no reliable fixed-size feature vector exists a priori because
+    the informative signal is distributed heterogeneously across patches.
 
     '
-  cost_paid: 'Requires large cohorts (hundreds of samples) to train the feature extractor without overfitting;
-    inference cost scales with the number of patches sampled per sample (nine in the source); the rank-based
-    aggregation is a heuristic that may discard genuinely informative outlier regions; ROI selection still
-    requires expert guidance, limiting full automation.
+  obstacle: 'Direct application of a standard classifier fails because (a) the target
+    is censored time-to-event rather than a binary label, (b) intra-sample heterogeneity
+    means any single patch is an unreliable proxy, and (c) the feature space is too
+    large relative to the labeled cohort, causing premature convergence to a suboptimal
+    landscape where the model memorizes noise instead of learning generalizable risk
+    structure.
+
+    '
+  transformation: '(1) Replace fixed-size classification with a convolutional feature
+    extractor followed by a Cox proportional-hazards output layer, so the loss is
+    the Cox partial likelihood over censored survival data. (2) At each training iteration,
+    randomly resample and augment patches from each sample, amortizing the cost of
+    stochastic patch selection across epochs. (3) At inference, compute per-patch
+    risk scores, take the median within each region, then select the second-highest
+    median across regions as the sample-level risk, filtering outlier patches while
+    retaining the most aggressive sub-region signal.
+
+    '
+  invariant_exploited: 'The Cox partial likelihood is invariant to the baseline hazard
+    function, so the network need only learn the ordering of risk scores, not calibrate
+    absolute survival curves; additionally, the median is robust to outlier patch
+    scores, so the second-highest-median rule preserves the true aggressive signal
+    while discarding spurious high-risk patches.
+
+    '
+  cost_paid: 'Requires large cohorts (hundreds of samples) to train the feature extractor
+    without overfitting; inference cost scales with the number of patches sampled
+    per sample (nine in the source); the rank-based aggregation is a heuristic that
+    may discard genuinely informative outlier regions; ROI selection still requires
+    expert guidance, limiting full automation.
 
     '
   preconditions:
-  - Input decomposes into spatially localized patches whose informative content varies across regions
-    (intra-sample heterogeneity)
-  - Per-sample labels are time-to-event with censoring indicators, not binary fixed-time outcomes
-  - A differentiable partial-likelihood loss (e.g., Cox) can be appended to the feature extractor for
-    end-to-end training
-  - Cohort size is large enough relative to the feature extractor's parameter count to avoid overfitting
+  - Input decomposes into spatially localized patches whose informative content varies
+    across regions (intra-sample heterogeneity)
+  - Per-sample labels are time-to-event with censoring indicators, not binary fixed-time
+    outcomes
+  - A differentiable partial-likelihood loss (e.g., Cox) can be appended to the feature
+    extractor for end-to-end training
+  - Cohort size is large enough relative to the feature extractor's parameter count
+    to avoid overfitting
   failure_modes:
-  - When intra-sample heterogeneity is absent (all patches carry the same signal), the median-then-rank
-    aggregation adds noise without benefit
-  - When the cohort is too small, the feature extractor converges to a degenerate solution and the risk
-    layer cannot learn meaningful ordering
-  - When the most informative region is a single outlier patch, the second-highest-median rule may discard
-    it, underestimating risk
-  - When the target is not time-to-event (e.g., binary classification at a fixed horizon), the Cox layer
-    is inapplicable and must be replaced, losing the censoring-aware loss
+  - When intra-sample heterogeneity is absent (all patches carry the same signal),
+    the median-then-rank aggregation adds noise without benefit
+  - When the cohort is too small, the feature extractor converges to a degenerate
+    solution and the risk layer cannot learn meaningful ordering
+  - When the most informative region is a single outlier patch, the second-highest-median
+    rule may discard it, underestimating risk
+  - When the target is not time-to-event (e.g., binary classification at a fixed horizon),
+    the Cox layer is inapplicable and must be replaced, losing the censoring-aware
+    loss
 sources:
 - id: PMC-5879673
-  title: Predicting cancer outcomes from histology and genomics using convolutional networks
+  title: Predicting cancer outcomes from histology and genomics using convolutional
+    networks
   url: https://doi.org/10.1073/pnas.1717139115
 solves:
 - P-predicting-cancer-outcomes-from-histology-and-genomics-u
@@ -187,6 +211,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

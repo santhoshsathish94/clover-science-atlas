@@ -12,116 +12,135 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 4fbf583696e0b267760dcd78b5db8df38fbe2211fe4b4e7d0d6b5fbd6ca342cf
-one_sentence_insight: A rank-based shortcut distribution that biases toward nearby and likely targets
-  yields a provably efficient greedy search bound in any metric space.
-the_trick: The shortcut distribution ℓ_x(y) ∝ μ(y)/r_x(y) simultaneously steers toward objects that are
-  close to the current node and likely to be the target, creating a phase structure where each phase terminates
-  with constant probability. This enables a stochastic-dominance argument that bounds total search cost
-  by 6c³(μ)·H(μ)·H_max(μ) without needing to know the target in advance.
-counterfactual: Without this specific rank-based distribution, optimizing greedy forwarding remains NP-hard
-  even on simple 2D grids, so no polynomial-time algorithm can find optimal shortcuts in full generality.
-  Arbitrary shortcut distributions lack the structural regularity needed for phase-based analysis.
+one_sentence_insight: A rank-based shortcut distribution that biases toward nearby
+  and likely targets yields a provably efficient greedy search bound in any metric
+  space.
+the_trick: The shortcut distribution ℓ_x(y) ∝ μ(y)/r_x(y) simultaneously steers toward
+  objects that are close to the current node and likely to be the target, creating
+  a phase structure where each phase terminates with constant probability. This enables
+  a stochastic-dominance argument that bounds total search cost by 6c³(μ)·H(μ)·H_max(μ)
+  without needing to know the target in advance.
+counterfactual: Without this specific rank-based distribution, optimizing greedy forwarding
+  remains NP-hard even on simple 2D grids, so no polynomial-time algorithm can find
+  optimal shortcuts in full generality. Arbitrary shortcut distributions lack the
+  structural regularity needed for phase-based analysis.
 enabling_conditions:
 - Finite target set T ensuring a doubling constant c(μ) exists
-- Restriction to 1-SWND (single shortcut distribution per node) to make the problem tractable
-- Memoryless selection policy depending only on current object, enabling transfer from SWND to CSTC
+- Restriction to 1-SWND (single shortcut distribution per node) to make the problem
+  tractable
+- Memoryless selection policy depending only on current object, enabling transfer
+  from SWND to CSTC
 - Target distribution μ known or estimable to construct the rank-based distribution
 problem_structure:
-  objects: Objects embedded in a metric space (M, d) with a target distribution μ, local edges, and shortcut
-    edges forming a small-world network.
-  unknown: An optimal or near-optimal shortcut edge distribution ℓ_x(y) for each node x that minimizes
-    expected greedy search cost.
-  constraints: Greedy forwarding must always move to the neighbor closest to the target; shortcut distribution
-    must be computable without knowing the target; metric space may be arbitrary but must admit a doubling
-    measure.
-  objective: Minimize expected number of hops (search cost) for greedy forwarding to reach an unknown
-    target, or prove an upper bound on that cost.
-  regime: Finite metric spaces with arbitrary target distributions; recovers O(log² n) for uniform targets
-    on k-dimensional grids as a special case.
-  invariants: The doubling constant c(μ) of the target distribution is invariant across the metric space;
-    the phase structure (defined by rank ranges 2^j μ(t) ≤ r_t(v) ≤ 2^{j+1} μ(t)) partitions the search
-    into at most log₂(1/μ(t)) phases.
+  objects: Objects embedded in a metric space (M, d) with a target distribution μ,
+    local edges, and shortcut edges forming a small-world network.
+  unknown: An optimal or near-optimal shortcut edge distribution ℓ_x(y) for each node
+    x that minimizes expected greedy search cost.
+  constraints: Greedy forwarding must always move to the neighbor closest to the target;
+    shortcut distribution must be computable without knowing the target; metric space
+    may be arbitrary but must admit a doubling measure.
+  objective: Minimize expected number of hops (search cost) for greedy forwarding
+    to reach an unknown target, or prove an upper bound on that cost.
+  regime: Finite metric spaces with arbitrary target distributions; recovers O(log²
+    n) for uniform targets on k-dimensional grids as a special case.
+  invariants: The doubling constant c(μ) of the target distribution is invariant across
+    the metric space; the phase structure (defined by rank ranges 2^j μ(t) ≤ r_t(v)
+    ≤ 2^{j+1} μ(t)) partitions the search into at most log₂(1/μ(t)) phases.
 failed_attempts:
-- approach: Direct optimization of greedy forwarding via reduction from DominatingSet to the decision
-    version of SWND, showing NP-hardness even on 2D grids with Manhattan distance.
+- approach: Direct optimization of greedy forwarding via reduction from DominatingSet
+    to the decision version of SWND, showing NP-hardness even on 2D grids with Manhattan
+    distance.
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The optimization problem is NP-hard, meaning no efficient algorithm can find optimal
-    shortcut distributions in full generality, blocking any attempt at universal optimization.
+  why_it_failed: The optimization problem is NP-hard, meaning no efficient algorithm
+    can find optimal shortcut distributions in full generality, blocking any attempt
+    at universal optimization.
   span: s:002
-- approach: Prior work on uniform target distributions giving O(log² n) bounds for k-dimensional grids
-    using Kleinberg's original setup.
+- approach: Prior work on uniform target distributions giving O(log² n) bounds for
+    k-dimensional grids using Kleinberg's original setup.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These bounds do not extend to heterogeneous (non-uniform) target distributions or general
-    metric spaces, leaving the broader problem unsolved.
+  why_it_failed: These bounds do not extend to heterogeneous (non-uniform) target
+    distributions or general metric spaces, leaving the broader problem unsolved.
   span: s:008
-- approach: Attempting to analyze arbitrary shortcut distributions without structural restrictions.
+- approach: Attempting to analyze arbitrary shortcut distributions without structural
+    restrictions.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Arbitrary shortcut distributions lack structure amenable to analysis, and the NP-hardness
-    barrier blocks any attempt at universal optimization over all possible distributions.
+  why_it_failed: Arbitrary shortcut distributions lack structure amenable to analysis,
+    and the NP-hardness barrier blocks any attempt at universal optimization over
+    all possible distributions.
   span: s:004
 operator_interface:
   requires:
   - A finite metric space with a known target probability distribution mu
-  - A doubling-measure parameter c(mu) that is finite (guaranteed for finite target sets)
-  - Ability to compute rank r_x(y) = mu(B_x(d(x,y))) for each candidate y relative to x
+  - A doubling-measure parameter c(mu) that is finite (guaranteed for finite target
+    sets)
+  - Ability to compute rank r_x(y) = mu(B_x(d(x,y))) for each candidate y relative
+    to x
   produces:
-  - A per-node shortcut distribution ell_x(y) proportional to mu(y)/r_x(y) enabling greedy forwarding
-  - A provable expected-cost bound of 6*c^3(mu)*H(mu)*H_max(mu) for any source-target pair
+  - A per-node shortcut distribution ell_x(y) proportional to mu(y)/r_x(y) enabling
+    greedy forwarding
+  - A provable expected-cost bound of 6*c^3(mu)*H(mu)*H_max(mu) for any source-target
+    pair
   - A memoryless selection policy transferable to oracle/comparison-based search settings
   conflicts_with:
-  - Target distributions with extremely high max-entropy H_max(mu) (e.g., a single target with probability
-    epsilon) render the bound vacuous
-  - Metric spaces where the doubling constant c(mu) is very large (poor embedding geometry) degrade the
-    bound
-  - Instances requiring globally optimal shortcut design (NP-hard; this operator is a tractable restriction,
-    not an optimum)
+  - Target distributions with extremely high max-entropy H_max(mu) (e.g., a single
+    target with probability epsilon) render the bound vacuous
+  - Metric spaces where the doubling constant c(mu) is very large (poor embedding
+    geometry) degrade the bound
+  - Instances requiring globally optimal shortcut design (NP-hard; this operator is
+    a tractable restriction, not an optimum)
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'A rank-based probability distribution over candidates—proportional to target likelihood
-    divided by the cumulative probability mass within the candidate''s distance ball—converts an NP-hard
-    optimal routing problem into a tractable greedy policy whose expected cost is bounded via phase-based
-    stochastic dominance and doubling-measure geometry.
+  abstract_form: 'A rank-based probability distribution over candidates—proportional
+    to target likelihood divided by the cumulative probability mass within the candidate''s
+    distance ball—converts an NP-hard optimal routing problem into a tractable greedy
+    policy whose expected cost is bounded via phase-based stochastic dominance and
+    doubling-measure geometry.
 
     '
-  before_state: 'A finite metric space with a known target distribution mu, where the goal is to find
-    an unknown target via greedy forwarding, but optimizing the shortcut edge distribution is NP-hard
-    even on simple grids.
+  before_state: 'A finite metric space with a known target distribution mu, where
+    the goal is to find an unknown target via greedy forwarding, but optimizing the
+    shortcut edge distribution is NP-hard even on simple grids.
 
     '
-  obstacle: 'The optimal shortcut distribution for greedy forwarding is NP-hard to compute (reduction
-    from DominatingSet), and arbitrary distributions lack structure amenable to probabilistic analysis,
-    blocking any polynomial-time algorithm in full generality.
+  obstacle: 'The optimal shortcut distribution for greedy forwarding is NP-hard to
+    compute (reduction from DominatingSet), and arbitrary distributions lack structure
+    amenable to probabilistic analysis, blocking any polynomial-time algorithm in
+    full generality.
 
     '
-  transformation: 'Restrict to a single per-node shortcut distribution ell_x(y) proportional to mu(y)/r_x(y),
-    where r_x(y) is the rank of y (the probability mass within distance d(x,y) of x). Partition the search
-    into phases indexed by dyadic scales of r_t(v) relative to mu(t); bound each phase''s termination
-    probability using the doubling property, then sum geometrically distributed phase lengths.
+  transformation: 'Restrict to a single per-node shortcut distribution ell_x(y) proportional
+    to mu(y)/r_x(y), where r_x(y) is the rank of y (the probability mass within distance
+    d(x,y) of x). Partition the search into phases indexed by dyadic scales of r_t(v)
+    relative to mu(t); bound each phase''s termination probability using the doubling
+    property, then sum geometrically distributed phase lengths.
 
     '
-  invariant_exploited: 'The doubling-measure property mu(B(x,2r)) <= c * mu(B(x,r)) ensures that nearby
-    candidates always have non-negligible shortcut probability, enabling a uniform lower bound on phase
-    termination probability that yields geometric stochastic dominance.
+  invariant_exploited: 'The doubling-measure property mu(B(x,2r)) <= c * mu(B(x,r))
+    ensures that nearby candidates always have non-negligible shortcut probability,
+    enabling a uniform lower bound on phase termination probability that yields geometric
+    stochastic dominance.
 
     '
-  cost_paid: 'Suboptimality relative to the NP-hard optimum; the bound scales with c^3(mu) * H(mu) * H_max(mu),
-    which can be loose when the doubling constant is large or the target distribution has high max-entropy.
+  cost_paid: 'Suboptimality relative to the NP-hard optimum; the bound scales with
+    c^3(mu) * H(mu) * H_max(mu), which can be loose when the doubling constant is
+    large or the target distribution has high max-entropy.
 
     '
   preconditions:
   - Finite target set T with known probability distribution mu
   - Finite doubling-measure constant c(mu) for the metric space under mu
-  - Ability to compute or approximate rank r_x(y) = mu(B_x(d(x,y))) for candidate selection
+  - Ability to compute or approximate rank r_x(y) = mu(B_x(d(x,y))) for candidate
+    selection
   failure_modes:
-  - Extremely high max-entropy H_max(mu) (near-uniform over exponentially many targets) makes the cost
-    bound vacuous
-  - Large doubling constant c(mu) (e.g., high-dimensional or expander-like geometries) inflates the bound
-    cubically
-  - The distribution is not optimal; adversarial instances exist where a different shortcut distribution
-    achieves strictly lower expected cost
+  - Extremely high max-entropy H_max(mu) (near-uniform over exponentially many targets)
+    makes the cost bound vacuous
+  - Large doubling constant c(mu) (e.g., high-dimensional or expander-like geometries)
+    inflates the bound cubically
+  - The distribution is not optimal; adversarial instances exist where a different
+    shortcut distribution achieves strictly lower expected cost
 sources:
 - id: ARXIV-1107.3059
   title: From Small-World Networks to Comparison-Based Search
@@ -167,6 +186,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

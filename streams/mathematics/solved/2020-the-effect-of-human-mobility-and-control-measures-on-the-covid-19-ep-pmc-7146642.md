@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-7146642
 kind: solved_problem
-title: The effect of human mobility and control measures on the COVID-19 epidemic in China
+title: The effect of human mobility and control measures on the COVID-19 epidemic
+  in China
 year: 2020
 streams:
 - mathematics
@@ -12,137 +13,160 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 8317b9e1b04d48e94fba0d04fa7f2816f055bdd0b1e8a7f077a3e4fecd16041f
-one_sentence_insight: Human movement volume out of Wuhan alone predicted 89% of early case variation across
-  Chinese provinces, but lost explanatory power once local interventions took hold.
-the_trick: The authors paired real-time Baidu mobility flux data with a naïve negative-binomial GLM of
-  daily case counts, showing that a log-linear regression of cumulative cases on cumulative mobility out
-  of Wuhan achieved R² = 0.89 across provinces. This relationship held only before local interventions;
-  after 1 February 2020, local factors dominated and the mobility signal decayed, revealing a clean temporal
-  boundary on the model's validity.
-counterfactual: Without real-time mobility data, the 515 Wuhan-linked cases before 31 January versus only
-  39 after would have no quantitative anchor, making it impossible to separate importation effects from
-  local transmission or to rule out testing-capacity artifacts as the sole driver of observed patterns.
+one_sentence_insight: Human movement volume out of Wuhan alone predicted 89% of early
+  case variation across Chinese provinces, but lost explanatory power once local interventions
+  took hold.
+the_trick: The authors paired real-time Baidu mobility flux data with a naïve negative-binomial
+  GLM of daily case counts, showing that a log-linear regression of cumulative cases
+  on cumulative mobility out of Wuhan achieved R² = 0.89 across provinces. This relationship
+  held only before local interventions; after 1 February 2020, local factors dominated
+  and the mobility signal decayed, revealing a clean temporal boundary on the model's
+  validity.
+counterfactual: Without real-time mobility data, the 515 Wuhan-linked cases before
+  31 January versus only 39 after would have no quantitative anchor, making it impossible
+  to separate importation effects from local transmission or to rule out testing-capacity
+  artifacts as the sole driver of observed patterns.
 enabling_conditions:
-- Real-time Baidu mobility data available at city-level resolution during the epidemic window
-- Detailed line-list case reports with travel history and symptom onset dates enabling incubation-period
-  calibration
-- Sharp temporal discontinuity (Wuhan cordon sanitaire on 23 January 2020) creating a natural before/after
-  contrast
-- Sufficient inter-province variation in mobility volume to power a cross-province regression
+- Real-time Baidu mobility data available at city-level resolution during the epidemic
+  window
+- Detailed line-list case reports with travel history and symptom onset dates enabling
+  incubation-period calibration
+- Sharp temporal discontinuity (Wuhan cordon sanitaire on 23 January 2020) creating
+  a natural before/after contrast
+- Sufficient inter-province variation in mobility volume to power a cross-province
+  regression
 problem_structure:
-  objects: Province-level daily confirmed case counts, real-time inter-city mobility fluxes (Baidu data),
-    travel-history line lists with symptom onset dates, and province-level epidemic growth rates estimated
-    from exponential fits.
-  unknown: The mapping from cumulative human mobility out of Wuhan to cumulative case counts in each receiving
-    province, and the temporal boundary at which local transmission supersedes importation as the dominant
-    driver.
-  constraints: Testing capacity increased on 20 January 2020 (confound), early testing was biased toward
-    Wuhan travelers (surveillance artifact), multiple interventions were implemented simultaneously (non-identifiability
-    of individual measures), and the incubation period (mean 5.1 days, SD 3.0 days) sets a minimum lag
-    between exposure and observable case.
-  objective: Maximize explanatory power (R², delta-BIC) of a predictive model for inter-province case
-    counts by identifying whether mobility or testing capacity is the dominant covariate, and determine
-    the temporal regime where each dominates.
-  regime: Early exponential-growth phase of an epidemic confined to a single source city, with province-level
-    data spanning roughly 9 January to 10 February 2020, before community transmission saturates.
-  invariants: The mean incubation period (5.1 days) is stable across cases with known exposure dates;
-    the epidemic doubling time outside Hubei (4.0 days, range 3.6–5.0) is relatively uniform across provinces;
-    the sex ratio shifts from male-dominated (travel-linked cases) to approximately 1:1 (community cases),
-    marking the importation-to-local transition.
+  objects: Province-level daily confirmed case counts, real-time inter-city mobility
+    fluxes (Baidu data), travel-history line lists with symptom onset dates, and province-level
+    epidemic growth rates estimated from exponential fits.
+  unknown: The mapping from cumulative human mobility out of Wuhan to cumulative case
+    counts in each receiving province, and the temporal boundary at which local transmission
+    supersedes importation as the dominant driver.
+  constraints: Testing capacity increased on 20 January 2020 (confound), early testing
+    was biased toward Wuhan travelers (surveillance artifact), multiple interventions
+    were implemented simultaneously (non-identifiability of individual measures),
+    and the incubation period (mean 5.1 days, SD 3.0 days) sets a minimum lag between
+    exposure and observable case.
+  objective: Maximize explanatory power (R², delta-BIC) of a predictive model for
+    inter-province case counts by identifying whether mobility or testing capacity
+    is the dominant covariate, and determine the temporal regime where each dominates.
+  regime: Early exponential-growth phase of an epidemic confined to a single source
+    city, with province-level data spanning roughly 9 January to 10 February 2020,
+    before community transmission saturates.
+  invariants: The mean incubation period (5.1 days) is stable across cases with known
+    exposure dates; the epidemic doubling time outside Hubei (4.0 days, range 3.6–5.0)
+    is relatively uniform across provinces; the sex ratio shifts from male-dominated
+    (travel-linked cases) to approximately 1:1 (community cases), marking the importation-to-local
+    transition.
 failed_attempts:
-- approach: Direct estimation of travel-related infections from early case reports without mobility data
+- approach: Direct estimation of travel-related infections from early case reports
+    without mobility data
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Initial testing was focused mainly on travelers from Wuhan, which biased estimates of
-    travel-related infections upward and made it impossible to separate true importation effects from
-    surveillance artifacts.
+  why_it_failed: Initial testing was focused mainly on travelers from Wuhan, which
+    biased estimates of travel-related infections upward and made it impossible to
+    separate true importation effects from surveillance artifacts.
   span: s:004
-- approach: Qualitative assessment of the Wuhan cordon sanitaire's impact using only case count timelines
+- approach: Qualitative assessment of the Wuhan cordon sanitaire's impact using only
+    case count timelines
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No framework existed to quantitatively link mobility volume to epidemic seeding in distant
-    provinces, and the cordon sanitaire's effect could only be described as an average delay of roughly
-    3 days without a predictive model.
+  why_it_failed: No framework existed to quantitatively link mobility volume to epidemic
+    seeding in distant provinces, and the cordon sanitaire's effect could only be
+    described as an average delay of roughly 3 days without a predictive model.
   span: s:003
-- approach: Attributing observed epidemic patterns to increased testing capacity after 20 January 2020
+- approach: Attributing observed epidemic patterns to increased testing capacity after
+    20 January 2020
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The alternative hypothesis that observed case patterns were merely testing artifacts
-    could not be ruled out without a covariate (mobility) that produced a delta-BIC improvement greater
-    than 250 over testing-only models.
+  why_it_failed: The alternative hypothesis that observed case patterns were merely
+    testing artifacts could not be ruled out without a covariate (mobility) that produced
+    a delta-BIC improvement greater than 250 over testing-only models.
   span: s:015
 operator_interface:
   requires:
-  - A quantifiable real-time flux metric from a single dominant source node to all downstream nodes
-  - A well-defined temporal cutoff separating the pre-intervention from post-intervention regime
-  - Daily or sub-daily case-count time series per downstream node with sufficient granularity to estimate
-    growth rates
-  - An independent covariate (e.g., testing capacity) available to rule out alternative explanations for
-    observed patterns
+  - A quantifiable real-time flux metric from a single dominant source node to all
+    downstream nodes
+  - A well-defined temporal cutoff separating the pre-intervention from post-intervention
+    regime
+  - Daily or sub-daily case-count time series per downstream node with sufficient
+    granularity to estimate growth rates
+  - An independent covariate (e.g., testing capacity) available to rule out alternative
+    explanations for observed patterns
   produces:
-  - A log-linear regression (R²) quantifying how much of inter-node variance in cumulative cases is explained
-    by source-node flux alone
-  - A delta-BIC statistic confirming the flux variable dominates over alternative covariates in model
-    selection
-  - A temporal boundary marker (one mean + one SD of the relevant latency distribution post-intervention)
-    beyond which the flux-based explanatory model loses validity
+  - A log-linear regression (R²) quantifying how much of inter-node variance in cumulative
+    cases is explained by source-node flux alone
+  - A delta-BIC statistic confirming the flux variable dominates over alternative
+    covariates in model selection
+  - A temporal boundary marker (one mean + one SD of the relevant latency distribution
+    post-intervention) beyond which the flux-based explanatory model loses validity
   conflicts_with:
-  - When multiple simultaneous interventions are applied, individual intervention effects cannot be disentangled
-    by this operator alone
-  - When the source node is no longer the dominant seeding source (e.g., community transmission dominates),
-    the flux variable becomes irrelevant and the model loses predictive power
+  - When multiple simultaneous interventions are applied, individual intervention
+    effects cannot be disentangled by this operator alone
+  - When the source node is no longer the dominant seeding source (e.g., community
+    transmission dominates), the flux variable becomes irrelevant and the model loses
+    predictive power
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'A log-linear regression of cumulative outcome counts on a single quantifiable source-flux
-    variable identifies the dominant seeding mechanism and establishes a temporal boundary beyond which
-    local factors supersede the source-driven explanatory model.
+  abstract_form: 'A log-linear regression of cumulative outcome counts on a single
+    quantifiable source-flux variable identifies the dominant seeding mechanism and
+    establishes a temporal boundary beyond which local factors supersede the source-driven
+    explanatory model.
 
     '
-  before_state: 'A set of downstream nodes exhibiting heterogeneous growth in a diffusive quantity, with
-    no quantified link between a single upstream source and the observed inter-node variance; alternative
-    explanations (e.g., differential surveillance intensity) are untested.
+  before_state: 'A set of downstream nodes exhibiting heterogeneous growth in a diffusive
+    quantity, with no quantified link between a single upstream source and the observed
+    inter-node variance; alternative explanations (e.g., differential surveillance
+    intensity) are untested.
 
     '
-  obstacle: 'The observed inter-node variance in outcome magnitude is confounded by unmeasured covariates
-    (e.g., testing capacity, local interventions), making it impossible to attribute variance to the source-flux
-    mechanism without a model-selection criterion that explicitly compares the flux hypothesis against
-    alternatives.
+  obstacle: 'The observed inter-node variance in outcome magnitude is confounded by
+    unmeasured covariates (e.g., testing capacity, local interventions), making it
+    impossible to attribute variance to the source-flux mechanism without a model-selection
+    criterion that explicitly compares the flux hypothesis against alternatives.
 
     '
-  transformation: 'Fit a log-linear model log(C_i) = a + b·log(M_i) where C_i is cumulative outcome in
-    node i and M_i is cumulative flux from the source to node i; compute delta-BIC to confirm the flux
-    variable dominates competing covariates; estimate a temporal regime boundary as (intervention date
-    + mean latency + one SD of latency) beyond which the correlation between flux and outcome decays.
+  transformation: 'Fit a log-linear model log(C_i) = a + b·log(M_i) where C_i is cumulative
+    outcome in node i and M_i is cumulative flux from the source to node i; compute
+    delta-BIC to confirm the flux variable dominates competing covariates; estimate
+    a temporal regime boundary as (intervention date + mean latency + one SD of latency)
+    beyond which the correlation between flux and outcome decays.
 
     '
-  invariant_exploited: 'Power-law scaling between source-flux magnitude and downstream outcome magnitude,
-    which holds during the pre-saturation phase when the source is the dominant seeding mechanism and
-    local transmission has not yet amplified independently.
+  invariant_exploited: 'Power-law scaling between source-flux magnitude and downstream
+    outcome magnitude, which holds during the pre-saturation phase when the source
+    is the dominant seeding mechanism and local transmission has not yet amplified
+    independently.
 
     '
-  cost_paid: 'The model is valid only in the pre-saturation regime; once local transmission amplifies,
-    the flux variable becomes irrelevant and the model loses explanatory power. Additionally, the log-linear
-    specification assumes a single power-law exponent across all nodes, which may not hold if nodes differ
-    in secondary transmission rates.
+  cost_paid: 'The model is valid only in the pre-saturation regime; once local transmission
+    amplifies, the flux variable becomes irrelevant and the model loses explanatory
+    power. Additionally, the log-linear specification assumes a single power-law exponent
+    across all nodes, which may not hold if nodes differ in secondary transmission
+    rates.
 
     '
   preconditions:
-  - A single dominant source node whose flux to all downstream nodes is quantifiable in real time
+  - A single dominant source node whose flux to all downstream nodes is quantifiable
+    in real time
   - A well-defined intervention date that sharply reduces the flux
-  - A latency distribution (mean + SD) for the diffusive quantity to delineate the pre/post regime boundary
-  - An independent covariate available for model comparison via information criteria (e.g., delta-BIC)
+  - A latency distribution (mean + SD) for the diffusive quantity to delineate the
+    pre/post regime boundary
+  - An independent covariate available for model comparison via information criteria
+    (e.g., delta-BIC)
   failure_modes:
-  - When multiple interventions are applied simultaneously, the operator cannot isolate individual intervention
-    effects
-  - When the source node ceases to be the dominant seeding source (community transmission dominates),
-    the flux-outcome correlation decays and the model becomes uninformative
-  - When the power-law exponent varies across nodes (heterogeneous secondary transmission), the single-exponent
-    log-linear fit degrades
-  - When the source-flux metric is biased (e.g., testing focused on travelers from the source), the estimated
-    exponent and R² are inflated
+  - When multiple interventions are applied simultaneously, the operator cannot isolate
+    individual intervention effects
+  - When the source node ceases to be the dominant seeding source (community transmission
+    dominates), the flux-outcome correlation decays and the model becomes uninformative
+  - When the power-law exponent varies across nodes (heterogeneous secondary transmission),
+    the single-exponent log-linear fit degrades
+  - When the source-flux metric is biased (e.g., testing focused on travelers from
+    the source), the estimated exponent and R² are inflated
 sources:
 - id: PMC-7146642
-  title: The effect of human mobility and control measures on the COVID-19 epidemic in China
+  title: The effect of human mobility and control measures on the COVID-19 epidemic
+    in China
   url: https://doi.org/10.1126/science.abb4218
 solves:
 - P-the-effect-of-human-mobility-and-control-measures-on-the
@@ -184,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

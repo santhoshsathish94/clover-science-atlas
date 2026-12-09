@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5483381
 kind: solved_problem
-title: Metal-Catalyzed Nitrogen-Atom Transfer Methods for the Oxidation of Aliphatic C–H Bonds
+title: Metal-Catalyzed Nitrogen-Atom Transfer Methods for the Oxidation of Aliphatic
+  C–H Bonds
 year: 2012
 streams:
 - chemistry
@@ -12,145 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 799775046b96f1b8e6946b9d0bb97f89b2b910bd86717f9c1312617279c83cdc
-one_sentence_insight: A strapped, chelating dicarboxylate ligand on dirhodium prevents oxidative catalyst
-  degradation, enabling selective C–H amination across diverse nitrogen sources at sub-mol% loadings.
-the_trick: The Rh₂(esp)₂ catalyst uses a rigid, four-point chelating dicarboxylate whose gem-dimethylated
-  α-carbon centers lock the ligand geometry so that no ligand exchange occurs even after hours of exposure
-  to PhI(OAc)₂. This chelate also stabilizes the mixed-valent [Rh₂(esp)₂]⁺ intermediate long enough for
-  the byproduct tBuCO₂H to reduce it back to the active Rh(II,II) dimer, sustaining catalytic turnover.
-counterfactual: Without the esp chelate, simple Rh₂(OAc)₄ undergoes rapid ligand exchange within 60 seconds
-  of PhI(OAc)₂ addition, leaving the dirhodium centers exposed to oxidative degradation and collapsing
-  turnover numbers. The reaction stalls before meaningful C–H functionalization can occur.
+one_sentence_insight: A strapped, chelating dicarboxylate ligand on dirhodium prevents
+  oxidative catalyst degradation, enabling selective C–H amination across diverse
+  nitrogen sources at sub-mol% loadings.
+the_trick: The Rh₂(esp)₂ catalyst uses a rigid, four-point chelating dicarboxylate
+  whose gem-dimethylated α-carbon centers lock the ligand geometry so that no ligand
+  exchange occurs even after hours of exposure to PhI(OAc)₂. This chelate also stabilizes
+  the mixed-valent [Rh₂(esp)₂]⁺ intermediate long enough for the byproduct tBuCO₂H
+  to reduce it back to the active Rh(II,II) dimer, sustaining catalytic turnover.
+counterfactual: Without the esp chelate, simple Rh₂(OAc)₄ undergoes rapid ligand exchange
+  within 60 seconds of PhI(OAc)₂ addition, leaving the dirhodium centers exposed to
+  oxidative degradation and collapsing turnover numbers. The reaction stalls before
+  meaningful C–H functionalization can occur.
 enabling_conditions:
-- Chelating dicarboxylate ligand (esp) with rigid gem-dimethylated α-carbon geometry preventing ligand
-  metathesis
-- Hypervalent iodine oxidant (PhI(OAc)₂ or PhI(O₂CtBu)₂) generating iminoiodinane nitrene precursors in
-  situ
+- Chelating dicarboxylate ligand (esp) with rigid gem-dimethylated α-carbon geometry
+  preventing ligand metathesis
+- Hypervalent iodine oxidant (PhI(OAc)₂ or PhI(O₂CtBu)₂) generating iminoiodinane
+  nitrene precursors in situ
 - Mixed-valent [Rh₂(esp)₂]⁺ stabilized by chelate for sustained catalytic cycling
-- Carboxylic acid byproduct (tBuCO₂H) available to reduce oxidized catalyst back to active state
+- Carboxylic acid byproduct (tBuCO₂H) available to reduce oxidized catalyst back to
+  active state
 problem_structure:
-  objects: Dirhodium or diruthenium carboxylate lantern complexes bearing nitrogen-atom-transfer precursors
-    (amine derivatives) and hypervalent iodine oxidants, acting on substrates with multiple differentially
-    substituted C–H bonds.
-  unknown: The selective insertion site and product identity (amine vs. aziridine vs. ketone) when a nitrenoid
-    intermediate encounters a poly-C–H substrate under catalytic metal-mediated oxidation.
-  constraints: Catalyst must survive oxidative conditions without ligand exchange; nitrenoid must be generated
-    in situ from unstable iminoiodinane precursors; chemoselectivity between C–H insertion and C=C aziridination
-    must be controlled by catalyst architecture and substrate geometry.
-  objective: Maximize site-selective C–H amination yield across diverse nitrogen sources and substrate
-    classes while maintaining catalyst turnover at sub-mol% loadings.
-  regime: Catalytic regime with loadings as low as 0.15–2 mol% metal; operates at ambient to moderate
-    temperatures in solution-phase organic media with stoichiometric hypervalent iodine oxidant.
-  invariants: The dirhodium center must maintain its Rh(II,II) dimeric oxidation state through the catalytic
-    cycle; the chelate ligand geometry must remain intact throughout turnover; nitrogen atom count is
-    conserved from amine derivative to final amination product.
+  objects: Dirhodium or diruthenium carboxylate lantern complexes bearing nitrogen-atom-transfer
+    precursors (amine derivatives) and hypervalent iodine oxidants, acting on substrates
+    with multiple differentially substituted C–H bonds.
+  unknown: The selective insertion site and product identity (amine vs. aziridine
+    vs. ketone) when a nitrenoid intermediate encounters a poly-C–H substrate under
+    catalytic metal-mediated oxidation.
+  constraints: Catalyst must survive oxidative conditions without ligand exchange;
+    nitrenoid must be generated in situ from unstable iminoiodinane precursors; chemoselectivity
+    between C–H insertion and C=C aziridination must be controlled by catalyst architecture
+    and substrate geometry.
+  objective: Maximize site-selective C–H amination yield across diverse nitrogen sources
+    and substrate classes while maintaining catalyst turnover at sub-mol% loadings.
+  regime: Catalytic regime with loadings as low as 0.15–2 mol% metal; operates at
+    ambient to moderate temperatures in solution-phase organic media with stoichiometric
+    hypervalent iodine oxidant.
+  invariants: The dirhodium center must maintain its Rh(II,II) dimeric oxidation state
+    through the catalytic cycle; the chelate ligand geometry must remain intact throughout
+    turnover; nitrogen atom count is conserved from amine derivative to final amination
+    product.
 failed_attempts:
 - approach: Simple dirhodium tetracarboxylate Rh₂(OAc)₄ as catalyst
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Rh₂(OAc)₄ undergoes rapid ligand exchange within 60 seconds of PhI(OAc)₂ addition, as
-    demonstrated by isotopic labeling experiments where Rh₂(O₂¹³CMe)₄ liberates Me¹³CO₂H, rendering the
-    dirhodium centers vulnerable to oxidative degradation and collapsing catalytic efficiency.
+  why_it_failed: Rh₂(OAc)₄ undergoes rapid ligand exchange within 60 seconds of PhI(OAc)₂
+    addition, as demonstrated by isotopic labeling experiments where Rh₂(O₂¹³CMe)₄
+    liberates Me¹³CO₂H, rendering the dirhodium centers vulnerable to oxidative degradation
+    and collapsing catalytic efficiency.
   span: s:015
-- approach: Stoichiometric sulfonyliminoiodinane (RSO₂N=IPh) reagents with transition metal salts (Mn,
-    Fe, Rh)
+- approach: Stoichiometric sulfonyliminoiodinane (RSO₂N=IPh) reagents with transition
+    metal salts (Mn, Fe, Rh)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The preparation of iminoiodinane oxidants suffered from severe scope and stability limitations,
-    restricting their general applicability across diverse nitrogen sources and substrate architectures
-    despite demonstrated utility for alkene and saturated hydrocarbon functionalization.
+  why_it_failed: The preparation of iminoiodinane oxidants suffered from severe scope
+    and stability limitations, restricting their general applicability across diverse
+    nitrogen sources and substrate architectures despite demonstrated utility for
+    alkene and saturated hydrocarbon functionalization.
   span: s:008
 - approach: Strongly donating amidate ligands on dirhodium complexes
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Strongly donating amidate ligands on dirhodium complexes are rapidly oxidized under reaction
-    conditions, while electron-withdrawn carboxylate frameworks are labile to ligand exchange, leaving
-    no stable ligand architecture for sustained catalysis.
+  why_it_failed: Strongly donating amidate ligands on dirhodium complexes are rapidly
+    oxidized under reaction conditions, while electron-withdrawn carboxylate frameworks
+    are labile to ligand exchange, leaving no stable ligand architecture for sustained
+    catalysis.
   span: s:029
 - approach: Dirhodium-catalyzed intramolecular C–H amination on unsaturated substrates
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Substituted alkenes are particularly reactive toward electrophilic nitrenoids, so unsaturated
-    substrates preferentially yield aziridine products via C=C addition rather than the desired C–H insertion
-    products, creating a chemoselectivity cliff that cannot be tuned by catalyst structure alone.
+  why_it_failed: Substituted alkenes are particularly reactive toward electrophilic
+    nitrenoids, so unsaturated substrates preferentially yield aziridine products
+    via C=C addition rather than the desired C–H insertion products, creating a chemoselectivity
+    cliff that cannot be tuned by catalyst structure alone.
   span: s:022
 operator_interface:
   requires:
-  - A multidentate chelating scaffold whose binding geometry spans both catalytic centers without torsional
-    strain, preventing ligand metathesis under oxidizing conditions
-  - A transient reactive intermediate that can be generated in situ from a stable precursor and an external
-    oxidant, avoiding isolation of the unstable species
-  - A catalytic center capable of sustaining a mixed-valent oxidized state long enough for re-reduction
-    by a reaction byproduct
+  - A multidentate chelating scaffold whose binding geometry spans both catalytic
+    centers without torsional strain, preventing ligand metathesis under oxidizing
+    conditions
+  - A transient reactive intermediate that can be generated in situ from a stable
+    precursor and an external oxidant, avoiding isolation of the unstable species
+  - A catalytic center capable of sustaining a mixed-valent oxidized state long enough
+    for re-reduction by a reaction byproduct
   produces:
-  - Selective functionalization of a specific bond type among multiple competing reactive sites, governed
-    by catalyst geometry and mechanism type
-  - Catalytic turnover sustained over multiple cycles via a closed redox loop between reduced and oxidized
-    catalytic states
+  - Selective functionalization of a specific bond type among multiple competing reactive
+    sites, governed by catalyst geometry and mechanism type
+  - Catalytic turnover sustained over multiple cycles via a closed redox loop between
+    reduced and oxidized catalytic states
   conflicts_with:
-  - Substrates containing competing reactive sites (e.g., unsaturated bonds) that kinetically outcompete
-    the target bond under electrophilic conditions
-  - Catalytic centers lacking sufficient chelate rigidity, where ligand exchange under oxidizing conditions
-    causes irreversible degradation
-  - Substrate classes where the dominant product pathway diverges from the desired bond-selective outcome
-    (e.g., secondary alcohols yielding oxidation rather than functionalization products)
+  - Substrates containing competing reactive sites (e.g., unsaturated bonds) that
+    kinetically outcompete the target bond under electrophilic conditions
+  - Catalytic centers lacking sufficient chelate rigidity, where ligand exchange under
+    oxidizing conditions causes irreversible degradation
+  - Substrate classes where the dominant product pathway diverges from the desired
+    bond-selective outcome (e.g., secondary alcohols yielding oxidation rather than
+    functionalization products)
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A geometrically constrained catalytic scaffold is designed to kinetically stabilize
-    a reactive intermediate-generating center under harsh conditions, enabling selective bond transformation
-    by exploiting differential mechanistic pathways (concerted vs. stepwise) to steer product selectivity.
+  abstract_form: 'A geometrically constrained catalytic scaffold is designed to kinetically
+    stabilize a reactive intermediate-generating center under harsh conditions, enabling
+    selective bond transformation by exploiting differential mechanistic pathways
+    (concerted vs. stepwise) to steer product selectivity.
 
     '
-  before_state: 'A catalytic center with labile ligands that undergo rapid exchange upon exposure to the
-    oxidizing environment, degrading the active site before catalytic turnover can occur; reactive intermediates
-    exist only as unstable species that cannot be isolated or stored.
+  before_state: 'A catalytic center with labile ligands that undergo rapid exchange
+    upon exposure to the oxidizing environment, degrading the active site before catalytic
+    turnover can occur; reactive intermediates exist only as unstable species that
+    cannot be isolated or stored.
 
     '
-  obstacle: 'The catalytic center''s ligand framework is thermodynamically and kinetically vulnerable
-    to displacement by the oxidant, causing irreversible oxidative degradation; additionally, competing
-    reactive sites in the substrate create a selectivity problem where the desired bond transformation
-    is kinetically outpaced by side reactions.
+  obstacle: 'The catalytic center''s ligand framework is thermodynamically and kinetically
+    vulnerable to displacement by the oxidant, causing irreversible oxidative degradation;
+    additionally, competing reactive sites in the substrate create a selectivity problem
+    where the desired bond transformation is kinetically outpaced by side reactions.
 
     '
-  transformation: 'Replace the labile ligand scaffold with a rigid, multidentate chelating architecture
-    whose binding geometry spans both catalytic centers without torsional strain, thereby kinetically
-    blocking ligand metathesis; simultaneously generate the reactive intermediate in situ from a stable
-    precursor and external oxidant to bypass isolation instability; exploit the distinct mechanistic pathway
-    (concerted asynchronous vs. stepwise radical) of each catalytic metal to achieve divergent selectivity
-    outcomes.
+  transformation: 'Replace the labile ligand scaffold with a rigid, multidentate chelating
+    architecture whose binding geometry spans both catalytic centers without torsional
+    strain, thereby kinetically blocking ligand metathesis; simultaneously generate
+    the reactive intermediate in situ from a stable precursor and external oxidant
+    to bypass isolation instability; exploit the distinct mechanistic pathway (concerted
+    asynchronous vs. stepwise radical) of each catalytic metal to achieve divergent
+    selectivity outcomes.
 
     '
-  invariant_exploited: 'Chelate cooperativity and conformational rigidity: a multidentate ligand whose
-    optimal geometry simultaneously satisfies both catalytic centers without strain creates a kinetic
-    barrier to ligand exchange that is orders of magnitude higher than for monodentate or simple bridging
-    ligands, preserving the active site under oxidizing conditions.
+  invariant_exploited: 'Chelate cooperativity and conformational rigidity: a multidentate
+    ligand whose optimal geometry simultaneously satisfies both catalytic centers
+    without strain creates a kinetic barrier to ligand exchange that is orders of
+    magnitude higher than for monodentate or simple bridging ligands, preserving the
+    active site under oxidizing conditions.
 
     '
-  cost_paid: 'The rigid chelate architecture restricts the range of accessible substrate geometries at
-    the catalytic center, limiting enantioselective control to specific substrate classes (benzylic, allylic)
-    and reducing turnover for substrates that require different coordination geometries; the in situ generation
-    step introduces a competing one-electron oxidation pathway that produces byproducts.
+  cost_paid: 'The rigid chelate architecture restricts the range of accessible substrate
+    geometries at the catalytic center, limiting enantioselective control to specific
+    substrate classes (benzylic, allylic) and reducing turnover for substrates that
+    require different coordination geometries; the in situ generation step introduces
+    a competing one-electron oxidation pathway that produces byproducts.
 
     '
   preconditions:
-  - A catalytic center with at least two metal sites that can be bridged by a single rigid multidentate
-    ligand without geometric strain
-  - A stable precursor molecule that can react with an external oxidant to generate the reactive intermediate
-    in situ at a rate compatible with catalytic turnover
-  - A reaction byproduct capable of re-reducing the oxidized catalytic center back to its active state,
-    closing the redox cycle
+  - A catalytic center with at least two metal sites that can be bridged by a single
+    rigid multidentate ligand without geometric strain
+  - A stable precursor molecule that can react with an external oxidant to generate
+    the reactive intermediate in situ at a rate compatible with catalytic turnover
+  - A reaction byproduct capable of re-reducing the oxidized catalytic center back
+    to its active state, closing the redox cycle
   failure_modes:
-  - Substrates with competing reactive sites (e.g., unsaturated bonds) that are kinetically more reactive
-    toward the electrophilic intermediate than the target bond, collapsing selectivity
-  - Substrate classes where the dominant reaction pathway produces an undesired product type (e.g., oxidation
-    instead of functionalization) due to inherent substrate reactivity
-  - Catalytic centers where the mixed-valent oxidized state is not stabilized long enough for re-reduction,
-    breaking the catalytic cycle
-  - Enantioselective transformations requiring chiral induction at the catalytic center, where geometric
-    constraints of the rigid scaffold limit asymmetric control to narrow substrate scope
+  - Substrates with competing reactive sites (e.g., unsaturated bonds) that are kinetically
+    more reactive toward the electrophilic intermediate than the target bond, collapsing
+    selectivity
+  - Substrate classes where the dominant reaction pathway produces an undesired product
+    type (e.g., oxidation instead of functionalization) due to inherent substrate
+    reactivity
+  - Catalytic centers where the mixed-valent oxidized state is not stabilized long
+    enough for re-reduction, breaking the catalytic cycle
+  - Enantioselective transformations requiring chiral induction at the catalytic center,
+    where geometric constraints of the rigid scaffold limit asymmetric control to
+    narrow substrate scope
 sources:
 - id: PMC-5483381
-  title: Metal-Catalyzed Nitrogen-Atom Transfer Methods for the Oxidation of Aliphatic C–H Bonds
+  title: Metal-Catalyzed Nitrogen-Atom Transfer Methods for the Oxidation of Aliphatic
+    C–H Bonds
   url: https://doi.org/10.1021/ar200318q
 solves:
 - P-metal-catalyzed-nitrogen-atom-transfer-methods-for-the-o
@@ -193,6 +217,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

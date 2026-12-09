@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3760275
 kind: solved_problem
-title: Inertial Focusing for Tumor Antigen–Dependent and –Independent Sorting of Rare Circulating Tumor
-  Cells
+title: Inertial Focusing for Tumor Antigen–Dependent and –Independent Sorting of Rare
+  Circulating Tumor Cells
 year: 2013
 streams:
 - engineering
@@ -13,159 +13,184 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ac1c08b3bde92bb0c71811c37f16fb1e7070b5a3f0d12ea0bb3f3f940226116d
-one_sentence_insight: Inertial focusing aligns rare tumor cells into a predictable single-file stream
-  so that even a tiny magnetic bead load deterministically deflects them into a collection outlet.
-the_trick: Inertial focusing in asymmetric curved microchannels positions each nucleated cell at a precise,
-  reproducible lateral streamline, eliminating random cell positions and inter-cell collisions. Because
-  every cell starts from a known position, the magnetic force from just 5–20 micrometer beads produces
-  a deterministic, linearly predictable deflection distance, making fractionation by small magnetic loads
-  possible without hundreds of beads per cell.
-counterfactual: Without inertial focusing, cells enter the magnetophoretic zone at random lateral positions,
-  so magnetic deflection becomes unpredictable due to varying initial positions and cell-cell collisions,
-  making it impossible to sort by small magnetic bead loads.
+one_sentence_insight: Inertial focusing aligns rare tumor cells into a predictable
+  single-file stream so that even a tiny magnetic bead load deterministically deflects
+  them into a collection outlet.
+the_trick: Inertial focusing in asymmetric curved microchannels positions each nucleated
+  cell at a precise, reproducible lateral streamline, eliminating random cell positions
+  and inter-cell collisions. Because every cell starts from a known position, the
+  magnetic force from just 5–20 micrometer beads produces a deterministic, linearly
+  predictable deflection distance, making fractionation by small magnetic loads possible
+  without hundreds of beads per cell.
+counterfactual: Without inertial focusing, cells enter the magnetophoretic zone at
+  random lateral positions, so magnetic deflection becomes unpredictable due to varying
+  initial positions and cell-cell collisions, making it impossible to sort by small
+  magnetic bead loads.
 enabling_conditions:
-- Deterministic lateral displacement debulking removes red blood cells and platelets before focusing,
-  reducing background to nucleated cells only
-- Asymmetric curved microchannel geometry produces a stable inertial lift force that focuses cells into
-  a single predictable streamline
-- Hematocrit below 0.4 percent and nucleated cell concentration below 3e6 per ml prevent cell-cell interactions
-  that would disrupt focusing
-- Quadrupole magnetic circuit provides a controlled field gradient for deterministic magnetophoretic deflection
-- Flow rate between 50 and 150 microliters per minute balances magnetic residence time against throughput
+- Deterministic lateral displacement debulking removes red blood cells and platelets
+  before focusing, reducing background to nucleated cells only
+- Asymmetric curved microchannel geometry produces a stable inertial lift force that
+  focuses cells into a single predictable streamline
+- Hematocrit below 0.4 percent and nucleated cell concentration below 3e6 per ml prevent
+  cell-cell interactions that would disrupt focusing
+- Quadrupole magnetic circuit provides a controlled field gradient for deterministic
+  magnetophoretic deflection
+- Flow rate between 50 and 150 microliters per minute balances magnetic residence
+  time against throughput
 problem_structure:
-  objects: Rare circulating tumor cells suspended in whole blood, each optionally tagged with 1-micrometer
-    magnetic beads; micropost arrays for size-based debulking; asymmetric curved microchannels for inertial
-    focusing; quadrupole magnetic circuit for deflection.
-  unknown: The deterministic mapping from magnetic bead load per cell to lateral deflection distance,
-    and the resulting binary sort decision (tumor vs. non-tumor) at single-cell resolution.
-  constraints: Cells must be processed at high throughput (1e7 cells/s) from large blood volumes (8 ml/hour);
-    bead load is limited to 5–20 beads of 1 micrometer per cell; cell concentration must stay below 3e6/ml
-    to maintain single-file focusing; hematocrit below 0.4 percent after debulking.
-  objective: Maximize recovery efficiency of rare tumor cells while maintaining sufficient purity for
-    downstream single-cell molecular analysis, in both antigen-positive and antigen-negative selection
-    modes.
-  regime: Low-concentration, high-throughput laminar microfluidic regime with dilute nucleated cells in
-    whole blood; inertial focusing operates at finite Reynolds number where inertial lift forces dominate
-    over Brownian diffusion.
-  invariants: Cell size determines debulking cutoff at micropost arrays; inertial equilibrium position
-    is fixed by channel cross-section and flow rate; magnetic deflection distance scales linearly with
-    bead load under fixed flow and field geometry.
+  objects: Rare circulating tumor cells suspended in whole blood, each optionally
+    tagged with 1-micrometer magnetic beads; micropost arrays for size-based debulking;
+    asymmetric curved microchannels for inertial focusing; quadrupole magnetic circuit
+    for deflection.
+  unknown: The deterministic mapping from magnetic bead load per cell to lateral deflection
+    distance, and the resulting binary sort decision (tumor vs. non-tumor) at single-cell
+    resolution.
+  constraints: Cells must be processed at high throughput (1e7 cells/s) from large
+    blood volumes (8 ml/hour); bead load is limited to 5–20 beads of 1 micrometer
+    per cell; cell concentration must stay below 3e6/ml to maintain single-file focusing;
+    hematocrit below 0.4 percent after debulking.
+  objective: Maximize recovery efficiency of rare tumor cells while maintaining sufficient
+    purity for downstream single-cell molecular analysis, in both antigen-positive
+    and antigen-negative selection modes.
+  regime: Low-concentration, high-throughput laminar microfluidic regime with dilute
+    nucleated cells in whole blood; inertial focusing operates at finite Reynolds
+    number where inertial lift forces dominate over Brownian diffusion.
+  invariants: Cell size determines debulking cutoff at micropost arrays; inertial
+    equilibrium position is fixed by channel cross-section and flow rate; magnetic
+    deflection distance scales linearly with bead load under fixed flow and field
+    geometry.
 failed_attempts:
-- approach: Micropost CTC-Chip with anti-EpCAM antibody-coated microposts under laminar flow
+- approach: Micropost CTC-Chip with anti-EpCAM antibody-coated microposts under laminar
+    flow
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The micropost chip relied on surface-bound antibodies against EpCAM, so tumor cells that
-    underwent epithelial-mesenchymal transition and downregulated EpCAM were invisible to the capture
-    surface, and captured cells remained immobilized within the chamber rather than being available for
-    downstream single-cell analysis.
+  why_it_failed: The micropost chip relied on surface-bound antibodies against EpCAM,
+    so tumor cells that underwent epithelial-mesenchymal transition and downregulated
+    EpCAM were invisible to the capture surface, and captured cells remained immobilized
+    within the chamber rather than being available for downstream single-cell analysis.
   span: s:005
-- approach: Herringbone CTC-Chip using microvortices to direct cells toward antibody-coated surfaces
+- approach: Herringbone CTC-Chip using microvortices to direct cells toward antibody-coated
+    surfaces
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Like the micropost chip, the herringbone design required antigen-dependent surface functionalization
-    and trapped cells in a fixed chamber, preventing standard cytopathological imaging or single-cell
-    molecular characterization, and operated at only 1–2 ml of blood per hour.
+  why_it_failed: Like the micropost chip, the herringbone design required antigen-dependent
+    surface functionalization and trapped cells in a fixed chamber, preventing standard
+    cytopathological imaging or single-cell molecular characterization, and operated
+    at only 1–2 ml of blood per hour.
   span: s:005
-- approach: Traditional magnetophoresis requiring hundreds of beads per cell or very large beads
+- approach: Traditional magnetophoresis requiring hundreds of beads per cell or very
+    large beads
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Without precise cell positioning, magnetic deflection force had to be made large enough
-    to overcome random initial positions and collisions, forcing the use of hundreds of beads per cell
-    or very large beads, which damaged cells and limited applicability to small magnetic loads.
+  why_it_failed: Without precise cell positioning, magnetic deflection force had to
+    be made large enough to overcome random initial positions and collisions, forcing
+    the use of hundreds of beads per cell or very large beads, which damaged cells
+    and limited applicability to small magnetic loads.
   span: s:028
 - approach: EpCAM-based positive selection alone (e.g., CellSearch)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Tumor cells undergoing epithelial-mesenchymal transition downregulate EpCAM expression,
-    making them indistinguishable from non-tumor cells by this marker, so positive selection systematically
-    missed a biologically important subpopulation of CTCs.
+  why_it_failed: Tumor cells undergoing epithelial-mesenchymal transition downregulate
+    EpCAM expression, making them indistinguishable from non-tumor cells by this marker,
+    so positive selection systematically missed a biologically important subpopulation
+    of CTCs.
   span: s:004
 - approach: Bulk depletion of hematopoietic cells for antigen-independent CTC isolation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Antigen-independent approaches that depleted hematopoietic cells in bulk suffered from
-    poor yields and low purity, and the multi-step batch processing inherent in these methods caused substantial
-    loss of the already extremely rare CTCs.
+  why_it_failed: Antigen-independent approaches that depleted hematopoietic cells
+    in bulk suffered from poor yields and low purity, and the multi-step batch processing
+    inherent in these methods caused substantial loss of the already extremely rare
+    CTCs.
   span: s:004
 operator_interface:
   requires:
-  - A heterogeneous mixture of distinguishable entities (differing in size, surface-marker density, or
-    physical-property load) within a shared fluidic or signal domain
-  - A sequential multi-stage architecture where each stage reduces the search space for the next
-  - A pre-labeling or pre-conditioning step that tags target entities with a detectable physical handle
-    (e.g., magnetic moment, spectral tag)
-  - A transport regime (flow rate, field strength) tuned so that entity positions are deterministic rather
-    than stochastic at the decision stage
+  - A heterogeneous mixture of distinguishable entities (differing in size, surface-marker
+    density, or physical-property load) within a shared fluidic or signal domain
+  - A sequential multi-stage architecture where each stage reduces the search space
+    for the next
+  - A pre-labeling or pre-conditioning step that tags target entities with a detectable
+    physical handle (e.g., magnetic moment, spectral tag)
+  - A transport regime (flow rate, field strength) tuned so that entity positions
+    are deterministic rather than stochastic at the decision stage
   produces:
-  - A purified subset of target entities sorted by a tunable physical-property threshold, with controllable
-    sensitivity-to-specificity trade-off
-  - A continuous-flow output stream amenable to downstream single-entity characterization without batch
-    interruption
+  - A purified subset of target entities sorted by a tunable physical-property threshold,
+    with controllable sensitivity-to-specificity trade-off
+  - A continuous-flow output stream amenable to downstream single-entity characterization
+    without batch interruption
   conflicts_with:
-  - When target entities lack any distinguishing physical or molecular handle for selective tagging
-  - When entity concentration is too high for single-file alignment (causing collisions that randomize
-    positions)
-  - When the required selectivity threshold falls below the noise floor of the detection modality (e.g.,
-    marker expression near zero)
+  - When target entities lack any distinguishing physical or molecular handle for
+    selective tagging
+  - When entity concentration is too high for single-file alignment (causing collisions
+    that randomize positions)
+  - When the required selectivity threshold falls below the noise floor of the detection
+    modality (e.g., marker expression near zero)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A sequential multi-stage pipeline applies progressively finer-grained filters — first
-    by bulk physical property (size), then by spatial ordering (deterministic positioning), then by selective
-    physical-property threshold (magnetic load) — to isolate a rare target subpopulation from a high-background
-    heterogeneous mixture in a single continuous flow.
+  abstract_form: 'A sequential multi-stage pipeline applies progressively finer-grained
+    filters — first by bulk physical property (size), then by spatial ordering (deterministic
+    positioning), then by selective physical-property threshold (magnetic load) —
+    to isolate a rare target subpopulation from a high-background heterogeneous mixture
+    in a single continuous flow.
 
     '
-  before_state: 'A heterogeneous mixture containing a very rare target subpopulation (concentration ratio
-    ~1:10⁶ or worse) embedded in a high-abundance background, with no direct single-step filter capable
-    of cleanly separating target from background due to overlapping bulk properties or stochastic positioning.
+  before_state: 'A heterogeneous mixture containing a very rare target subpopulation
+    (concentration ratio ~1:10⁶ or worse) embedded in a high-abundance background,
+    with no direct single-step filter capable of cleanly separating target from background
+    due to overlapping bulk properties or stochastic positioning.
 
     '
-  obstacle: 'The target entities are too rare and too similar in bulk properties to the background for
-    any single sorting stage to achieve high purity and yield simultaneously; additionally, stochastic
-    spatial distribution of entities in the processing domain makes selective deflection unpredictable,
-    and sequential batch processing accumulates target loss at each step.
+  obstacle: 'The target entities are too rare and too similar in bulk properties to
+    the background for any single sorting stage to achieve high purity and yield simultaneously;
+    additionally, stochastic spatial distribution of entities in the processing domain
+    makes selective deflection unpredictable, and sequential batch processing accumulates
+    target loss at each step.
 
     '
-  transformation: 'Decompose the sorting problem into three sequential stages operating at different scales:
-    (1) coarse bulk-property filtration (size-based) to reduce volume by orders of magnitude, (2) deterministic
-    spatial alignment (inertial focusing into a single-file streamline) to convert stochastic positions
-    into predictable ones, (3) selective physical-property deflection (magnetophoretic displacement proportional
-    to tagged load) to partition aligned entities into target and non-target streams. Each stage''s output
-    becomes the next stage''s input in a single continuous flow.
+  transformation: 'Decompose the sorting problem into three sequential stages operating
+    at different scales: (1) coarse bulk-property filtration (size-based) to reduce
+    volume by orders of magnitude, (2) deterministic spatial alignment (inertial focusing
+    into a single-file streamline) to convert stochastic positions into predictable
+    ones, (3) selective physical-property deflection (magnetophoretic displacement
+    proportional to tagged load) to partition aligned entities into target and non-target
+    streams. Each stage''s output becomes the next stage''s input in a single continuous
+    flow.
 
     '
-  invariant_exploited: 'Deterministic laminar transport at controlled Reynolds number ensures that entity
-    trajectories are reproducible functions of initial position and applied force; the linearity of magnetic
-    deflection with respect to magnetic load under fixed flow conditions provides a predictable, tunable
-    partition boundary.
+  invariant_exploited: 'Deterministic laminar transport at controlled Reynolds number
+    ensures that entity trajectories are reproducible functions of initial position
+    and applied force; the linearity of magnetic deflection with respect to magnetic
+    load under fixed flow conditions provides a predictable, tunable partition boundary.
 
     '
-  cost_paid: 'Requires precise flow-rate control (narrow operating window for inertial focusing: hematocrit
-    <0.4%, specific flow-rate range, concentration <3×10⁶ entities/ml); throughput is bounded by the need
-    for single-file alignment; negative-selection mode leaves substantial background contamination (~2.5
-    log reduction); positive-selection mode fails when target entities lack the target marker.
+  cost_paid: 'Requires precise flow-rate control (narrow operating window for inertial
+    focusing: hematocrit <0.4%, specific flow-rate range, concentration <3×10⁶ entities/ml);
+    throughput is bounded by the need for single-file alignment; negative-selection
+    mode leaves substantial background contamination (~2.5 log reduction); positive-selection
+    mode fails when target entities lack the target marker.
 
     '
   preconditions:
-  - Target entities must be distinguishable from background by at least one physical or molecular property
-    (size, surface-marker density, magnetic-tag load)
-  - Entity concentration must be low enough to permit deterministic single-file alignment without collisions
+  - Target entities must be distinguishable from background by at least one physical
+    or molecular property (size, surface-marker density, magnetic-tag load)
+  - Entity concentration must be low enough to permit deterministic single-file alignment
+    without collisions
   - Flow regime must remain laminar and within the inertial-focusing operating window
-  - A labeling step must attach a sufficient number of detectable tags to target entities to exceed the
-    deflection threshold
+  - A labeling step must attach a sufficient number of detectable tags to target entities
+    to exceed the deflection threshold
   failure_modes:
-  - When target entities express near-zero levels of the selection marker, positive-selection capture
-    efficiency collapses (e.g., 10.9% recovery)
-  - When background entities express reduced levels of the depletion marker, negative-selection purity
-    degrades (residual contamination ~32,000 entities/ml)
-  - When entity concentration exceeds the single-file alignment threshold, collisions randomize positions
-    and magnetic deflection becomes unpredictable
-  - When flow rate drifts outside the inertial-focusing window, entities fail to align and selective deflection
-    loses determinism
+  - When target entities express near-zero levels of the selection marker, positive-selection
+    capture efficiency collapses (e.g., 10.9% recovery)
+  - When background entities express reduced levels of the depletion marker, negative-selection
+    purity degrades (residual contamination ~32,000 entities/ml)
+  - When entity concentration exceeds the single-file alignment threshold, collisions
+    randomize positions and magnetic deflection becomes unpredictable
+  - When flow rate drifts outside the inertial-focusing window, entities fail to align
+    and selective deflection loses determinism
 sources:
 - id: PMC-3760275
-  title: Inertial Focusing for Tumor Antigen–Dependent and –Independent Sorting of Rare Circulating Tumor
-    Cells
+  title: Inertial Focusing for Tumor Antigen–Dependent and –Independent Sorting of
+    Rare Circulating Tumor Cells
   url: https://doi.org/10.1126/scitranslmed.3005616
 solves:
 - P-inertial-focusing-for-tumor-antigen-dependent-and-indepe
@@ -209,6 +234,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

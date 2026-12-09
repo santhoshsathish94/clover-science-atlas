@@ -12,146 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9a628b929b4fd44c5e672eb2b38f2f534a4096c9fa1f9efd1965eee3385f08db
-one_sentence_insight: Replacing hand-crafted discrete prompt words with a small set of end-to-end learnable
-  continuous vectors—while freezing the entire pre-trained vision-language model—yields a stronger, more
-  robust few-shot classifier.
-the_trick: Model the context tokens in a prompt template (e.g., "a photo of a [CLASS]") as trainable 512-dimensional
-  continuous vectors instead of fixed vocabulary words, and back-propagate classification cross-entropy
-  gradients through the frozen text encoder to update only those vectors. Because the vectors live in
-  continuous embedding space, gradient descent can explore the full space of possible contexts rather
-  than being restricted to discrete token choices, automatically discovering task-relevant prompt wording
-  from as few as one labeled example per class.
-counterfactual: Without learnable context vectors, practitioners must manually engineer prompt templates,
-  a brittle process where even adding a single word like "a" before the class name can shift accuracy
-  by over 5% on Caltech101, and even extensive manual tuning yields suboptimal results inaccessible to
-  non-experts.
+one_sentence_insight: Replacing hand-crafted discrete prompt words with a small set
+  of end-to-end learnable continuous vectors—while freezing the entire pre-trained
+  vision-language model—yields a stronger, more robust few-shot classifier.
+the_trick: Model the context tokens in a prompt template (e.g., "a photo of a [CLASS]")
+  as trainable 512-dimensional continuous vectors instead of fixed vocabulary words,
+  and back-propagate classification cross-entropy gradients through the frozen text
+  encoder to update only those vectors. Because the vectors live in continuous embedding
+  space, gradient descent can explore the full space of possible contexts rather than
+  being restricted to discrete token choices, automatically discovering task-relevant
+  prompt wording from as few as one labeled example per class.
+counterfactual: Without learnable context vectors, practitioners must manually engineer
+  prompt templates, a brittle process where even adding a single word like "a" before
+  the class name can shift accuracy by over 5% on Caltech101, and even extensive manual
+  tuning yields suboptimal results inaccessible to non-experts.
 enabling_conditions:
-- CLIP's text encoder is pre-trained on 400 million image-text pairs, providing a rich frozen embedding
-  space whose representations are already semantically meaningful and suitable for gradient-based optimization.
-- The cosine-similarity prediction head with a learned temperature parameter produces smooth, differentiable
-  gradients that flow cleanly through the frozen encoder to the context vectors.
-- A warmup learning-rate schedule (fixed low LR for the first epoch) prevents explosive early gradients
-  that would destabilize training in the extreme low-data regime of 1–2 shots.
+- CLIP's text encoder is pre-trained on 400 million image-text pairs, providing a
+  rich frozen embedding space whose representations are already semantically meaningful
+  and suitable for gradient-based optimization.
+- The cosine-similarity prediction head with a learned temperature parameter produces
+  smooth, differentiable gradients that flow cleanly through the frozen encoder to
+  the context vectors.
+- A warmup learning-rate schedule (fixed low LR for the first epoch) prevents explosive
+  early gradients that would destabilize training in the extreme low-data regime of
+  1–2 shots.
 problem_structure:
-  objects: A frozen pre-trained vision-language model (CLIP) with an image encoder and text encoder, a
-    prompt template consisting of M learnable 512-dimensional context vectors followed by a fixed class-token
-    word embedding, and a cosine-similarity classification head with a learned temperature parameter.
-  unknown: The optimal set of M continuous context vectors (each 512-D) that, when prepended to class-name
-    embeddings, produce text-derived classification weights maximizing few-shot downstream accuracy across
-    all target classes.
-  constraints: The entire pre-trained model (both image and text encoders) is frozen; only the context
-    vectors are updated. The class token must remain a fixed word embedding. Context vectors are shared
-    across classes (unified) or learned per class (class-specific). Training uses only 1–16 labeled examples
-    per class.
-  objective: Minimize standard cross-entropy loss between predicted class probabilities (via cosine similarity
-    between image features and text-derived weights) and ground-truth labels, over a small set of few-shot
-    training images.
-  regime: Extreme few-shot regime (1–16 labeled examples per class) across 11 diverse datasets spanning
-    generic objects, fine-grained categories, textures, and satellite imagery, with the pre-trained model
-    operating far from its original training distribution.
-  invariants: The pre-trained CLIP model parameters remain unchanged throughout training. Cosine similarity
-    between image features and class weights is bounded in [-1, 1]. The softmax of temperature-scaled
-    cosine similarities always produces a valid probability distribution summing to 1.
+  objects: A frozen pre-trained vision-language model (CLIP) with an image encoder
+    and text encoder, a prompt template consisting of M learnable 512-dimensional
+    context vectors followed by a fixed class-token word embedding, and a cosine-similarity
+    classification head with a learned temperature parameter.
+  unknown: The optimal set of M continuous context vectors (each 512-D) that, when
+    prepended to class-name embeddings, produce text-derived classification weights
+    maximizing few-shot downstream accuracy across all target classes.
+  constraints: The entire pre-trained model (both image and text encoders) is frozen;
+    only the context vectors are updated. The class token must remain a fixed word
+    embedding. Context vectors are shared across classes (unified) or learned per
+    class (class-specific). Training uses only 1–16 labeled examples per class.
+  objective: Minimize standard cross-entropy loss between predicted class probabilities
+    (via cosine similarity between image features and text-derived weights) and ground-truth
+    labels, over a small set of few-shot training images.
+  regime: Extreme few-shot regime (1–16 labeled examples per class) across 11 diverse
+    datasets spanning generic objects, fine-grained categories, textures, and satellite
+    imagery, with the pre-trained model operating far from its original training distribution.
+  invariants: The pre-trained CLIP model parameters remain unchanged throughout training.
+    Cosine similarity between image features and class weights is bounded in [-1,
+    1]. The softmax of temperature-scaled cosine similarities always produces a valid
+    probability distribution summing to 1.
 failed_attempts:
 - approach: Traditional discrete-label visual recognition training
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Converting class names into fixed discrete indices for cross-entropy loss leaves the
-    rich semantics in text largely unexploited and limits systems to closed-set concepts, making it impossible
-    to leverage the language knowledge already encoded in vision-language models.
+  why_it_failed: Converting class names into fixed discrete indices for cross-entropy
+    loss leaves the rich semantics in text largely unexploited and limits systems
+    to closed-set concepts, making it impossible to leverage the language knowledge
+    already encoded in vision-language models.
   span: s:004
 - approach: CLIP zero-shot prompting with hand-crafted prompt templates
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The quality of classification weights depends entirely on manually designed prompt templates,
-    and the discrete nature of word choice means that small wording changes (e.g., adding "a") cause large,
-    unpredictable accuracy swings, making the search space non-smooth and inaccessible to gradient-based
-    optimization.
+  why_it_failed: The quality of classification weights depends entirely on manually
+    designed prompt templates, and the discrete nature of word choice means that small
+    wording changes (e.g., adding "a") cause large, unpredictable accuracy swings,
+    making the search space non-smooth and inaccessible to gradient-based optimization.
   span: s:005
 - approach: Manual prompt engineering requiring domain expertise
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Identifying the right prompt template requires significant domain expertise and extensive
-    iterative manual tuning across task-relevant context words and sentence structures, a combinatorial
-    search over wording choices that is extremely time-consuming and yields suboptimal results even after
-    exhaustive effort.
+  why_it_failed: Identifying the right prompt template requires significant domain
+    expertise and extensive iterative manual tuning across task-relevant context words
+    and sentence structures, a combinatorial search over wording choices that is extremely
+    time-consuming and yields suboptimal results even after exhaustive effort.
   span: s:006
-- approach: Discrete prompt searching methods (text mining, paraphrasing, gradient-based token selection)
+- approach: Discrete prompt searching methods (text mining, paraphrasing, gradient-based
+    token selection)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Existing NLP prompt methods operate over discrete vocabulary tokens, restricting optimization
-    to the finite set of existing words and preventing exploration of the full continuous embedding space
-    where task-relevant context representations may not correspond to any single vocabulary token.
+  why_it_failed: Existing NLP prompt methods operate over discrete vocabulary tokens,
+    restricting optimization to the finite set of existing words and preventing exploration
+    of the full continuous embedding space where task-relevant context representations
+    may not correspond to any single vocabulary token.
   span: s:015
 operator_interface:
   requires:
-  - A pre-trained dual-encoder (image + text) whose shared embedding space is already aligned and frozen
-  - A prompt template structure with a fixed class-token slot and M free context-vector slots in the embedding
-    dimension
+  - A pre-trained dual-encoder (image + text) whose shared embedding space is already
+    aligned and frozen
+  - A prompt template structure with a fixed class-token slot and M free context-vector
+    slots in the embedding dimension
   - A small labeled training set (≥1 shot per class) to supply classification gradients
-  - Stable gradient flow through the frozen encoder (warmup or equivalent LR schedule to prevent early
-    divergence)
+  - Stable gradient flow through the frozen encoder (warmup or equivalent LR schedule
+    to prevent early divergence)
   produces:
-  - A set of M×D learnable context vectors (D = embedding dimension) that replace discrete prompt words,
-    yielding optimized classification weight vectors
-  - Few-shot classification weights that outperform hand-crafted discrete prompts, with improved robust
-    to distribution shift
+  - A set of M×D learnable context vectors (D = embedding dimension) that replace
+    discrete prompt words, yielding optimized classification weight vectors
+  - Few-shot classification weights that outperform hand-crafted discrete prompts,
+    with improved robust to distribution shift
   conflicts_with:
-  - Tasks where training labels are noisy or incorrect (degrades optimization of context vectors)
-  - Extremely low-data regimes when class-specific context is used (too many parameters per class relative
-    to available samples)
-  - Scenarios requiring maximum domain generalization at the cost of source-domain accuracy (longer context
-    sequences trade off)
+  - Tasks where training labels are noisy or incorrect (degrades optimization of context
+    vectors)
+  - Extremely low-data regimes when class-specific context is used (too many parameters
+    per class relative to available samples)
+  - Scenarios requiring maximum domain generalization at the cost of source-domain
+    accuracy (longer context sequences trade off)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: discrete_to_continuous_parameter_relaxation
-  abstract_form: 'Replace fixed discrete tokens in a structured input sequence with a small set of trainable
-    continuous vectors in the same embedding space, then optimize those vectors end-to-end via task-loss
-    gradients while keeping the downstream encoder frozen—converting a brittle discrete search problem
-    into a smooth continuous optimization problem.
+  abstract_form: 'Replace fixed discrete tokens in a structured input sequence with
+    a small set of trainable continuous vectors in the same embedding space, then
+    optimize those vectors end-to-end via task-loss gradients while keeping the downstream
+    encoder frozen—converting a brittle discrete search problem into a smooth continuous
+    optimization problem.
 
     '
-  before_state: 'A frozen encoder accepts a sequence of discrete tokens drawn from a fixed vocabulary;
-    classification weights are derived from the encoder output of a hand-crafted template whose wording
-    must be manually selected.
+  before_state: 'A frozen encoder accepts a sequence of discrete tokens drawn from
+    a fixed vocabulary; classification weights are derived from the encoder output
+    of a hand-crafted template whose wording must be manually selected.
 
     '
-  obstacle: 'The discrete vocabulary constrains the search space to a finite set of token combinations;
-    performance is highly sensitive to exact wording, and no gradient signal can flow through discrete
-    token choices, making automated optimization of the input representation impossible without modifying
-    the encoder.
+  obstacle: 'The discrete vocabulary constrains the search space to a finite set of
+    token combinations; performance is highly sensitive to exact wording, and no gradient
+    signal can flow through discrete token choices, making automated optimization
+    of the input representation impossible without modifying the encoder.
 
     '
-  transformation: 'Substitute M discrete context tokens with M learnable D-dimensional vectors (D = encoder
-    embedding dimension), initialized from a zero-mean Gaussian; pass the mixed sequence (continuous vectors
-    + frozen class-token embeddings) through the frozen encoder; back-propagate task-loss gradients to
-    update only the M×D context parameters, exploring the full continuous embedding space rather than
+  transformation: 'Substitute M discrete context tokens with M learnable D-dimensional
+    vectors (D = encoder embedding dimension), initialized from a zero-mean Gaussian;
+    pass the mixed sequence (continuous vectors + frozen class-token embeddings) through
+    the frozen encoder; back-propagate task-loss gradients to update only the M×D
+    context parameters, exploring the full continuous embedding space rather than
     the discrete vocabulary.
 
     '
-  invariant_exploited: 'The frozen encoder''s embedding space is already semantically structured (trained
-    on large-scale paired data); any point in this continuous space is a valid input, so gradient-based
-    optimization in the ambient space is meaningful without re-training the encoder—the encoder acts as
-    a fixed differentiable readout from embedding space to task-relevant features.
+  invariant_exploited: 'The frozen encoder''s embedding space is already semantically
+    structured (trained on large-scale paired data); any point in this continuous
+    space is a valid input, so gradient-based optimization in the ambient space is
+    meaningful without re-training the encoder—the encoder acts as a fixed differentiable
+    readout from embedding space to task-relevant features.
 
     '
-  cost_paid: 'M×D additional trainable parameters (typically small relative to the frozen encoder); a
-    warmup learning-rate schedule to stabilize early gradients; a small labeled dataset (1–16 shots per
-    class) to avoid overfitting the context vectors; reduced domain generalization when M is large.
+  cost_paid: 'M×D additional trainable parameters (typically small relative to the
+    frozen encoder); a warmup learning-rate schedule to stabilize early gradients;
+    a small labeled dataset (1–16 shots per class) to avoid overfitting the context
+    vectors; reduced domain generalization when M is large.
 
     '
   preconditions:
-  - A pre-trained dual-encoder with a shared, aligned embedding space of known dimension D
+  - A pre-trained dual-encoder with a shared, aligned embedding space of known dimension
+    D
   - A prompt template with a designated class-token slot and M free context slots
   - At least a few labeled examples per class to provide gradient signal
-  - A learning-rate schedule (e.g., warmup + cosine annealing) to prevent early gradient explosion
+  - A learning-rate schedule (e.g., warmup + cosine annealing) to prevent early gradient
+    explosion
   failure_modes:
-  - Noisy or incorrect training labels corrupt the gradient signal, degrading context vectors below hand-crafted
-    baselines
-  - Class-specific context vectors (independent per class) overfit in extremely low-data regimes (<8 shots)
-    due to parameter explosion
-  - Very long context sequences (large M) improve source-domain accuracy but hurt out-of-distribution
-    generalization, creating an irreducible trade-off
+  - Noisy or incorrect training labels corrupt the gradient signal, degrading context
+    vectors below hand-crafted baselines
+  - Class-specific context vectors (independent per class) overfit in extremely low-data
+    regimes (<8 shots) due to parameter explosion
+  - Very long context sequences (large M) improve source-domain accuracy but hurt
+    out-of-distribution generalization, creating an irreducible trade-off
 sources:
 - id: ARXIV-2109.01134
   title: Learning to Prompt for Vision-Language Models
@@ -198,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

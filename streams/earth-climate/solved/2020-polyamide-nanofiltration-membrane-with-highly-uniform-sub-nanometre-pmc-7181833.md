@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-7181833
 kind: solved_problem
-title: Polyamide nanofiltration membrane with highly uniform sub-nanometre pores for sub-1 Å precision
-  separation
+title: Polyamide nanofiltration membrane with highly uniform sub-nanometre pores for
+  sub-1 Å precision separation
 year: 2020
 streams:
 - earth-climate
@@ -13,149 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 6b3ad61e3b29fd07e7288b04dbfeaec4d9ad7023c4744b0ae2b0c9e50206b637
-one_sentence_insight: A self-assembled anionic surfactant network at the water-oil interface homogenizes
-  amine monomer transport during interfacial polymerization, producing polyamide membranes with sub-nanometre
-  uniform pores that separate ions differing by less than one Angstrom.
-the_trick: Adding SDS to the aqueous amine solution creates a dynamic, negatively charged network at the
-  water/hexane interface that electrostatically attracts positively charged PIP molecules and lowers the
-  Gibbs free energy barrier for their trans-interface diffusion. This dual effect—accelerating transport
-  and homogenizing the diffusive flux spatially—yields a spatially uniform polymerization rate, which
-  translates directly into a narrow pore size distribution in the resulting polyamide active layer.
-counterfactual: Without SDS regulation, conventional interfacial polymerization produces a spatially heterogeneous
-  pore size distribution because amine diffusion across the interface is slow, uneven, and rate-limiting.
-  Ions with nearly identical hydrated radii (e.g., Li⁺ at 2.4 Å and Ba²⁺ at 2.9 Å) show virtually indistinguishable
-  rejection rates (19% vs. 17%), making sub-Angstrom precision separation impossible.
+one_sentence_insight: A self-assembled anionic surfactant network at the water-oil
+  interface homogenizes amine monomer transport during interfacial polymerization,
+  producing polyamide membranes with sub-nanometre uniform pores that separate ions
+  differing by less than one Angstrom.
+the_trick: Adding SDS to the aqueous amine solution creates a dynamic, negatively
+  charged network at the water/hexane interface that electrostatically attracts positively
+  charged PIP molecules and lowers the Gibbs free energy barrier for their trans-interface
+  diffusion. This dual effect—accelerating transport and homogenizing the diffusive
+  flux spatially—yields a spatially uniform polymerization rate, which translates
+  directly into a narrow pore size distribution in the resulting polyamide active
+  layer.
+counterfactual: Without SDS regulation, conventional interfacial polymerization produces
+  a spatially heterogeneous pore size distribution because amine diffusion across
+  the interface is slow, uneven, and rate-limiting. Ions with nearly identical hydrated
+  radii (e.g., Li⁺ at 2.4 Å and Ba²⁺ at 2.9 Å) show virtually indistinguishable rejection
+  rates (19% vs. 17%), making sub-Angstrom precision separation impossible.
 enabling_conditions:
-- SDS concentration must remain below its critical micelle concentration to prevent micelle formation
-  and SDS integration into the polymer network
-- The surfactant must be anionic (negatively charged) to electrostatically attract positively charged
-  piperazine molecules; cationic or zwitterionic surfactants do not work
-- The amine monomer (PIP) must be only weakly partitioned into the organic phase so that trans-interface
-  diffusion is genuinely rate-limiting
-- The organic solvent (hexane) must permit fast reaction between the amine and acyl chloride once they
-  meet at the interface
+- SDS concentration must remain below its critical micelle concentration to prevent
+  micelle formation and SDS integration into the polymer network
+- The surfactant must be anionic (negatively charged) to electrostatically attract
+  positively charged piperazine molecules; cationic or zwitterionic surfactants do
+  not work
+- The amine monomer (PIP) must be only weakly partitioned into the organic phase so
+  that trans-interface diffusion is genuinely rate-limiting
+- The organic solvent (hexane) must permit fast reaction between the amine and acyl
+  chloride once they meet at the interface
 problem_structure:
-  objects: A thin-film-composite polyamide selective layer formed at a liquid-liquid interface via interfacial
-    polymerization, characterized by a distribution of free-volume pore sizes; amine monomers (PIP) diffusing
-    across a water/hexane interface; an interfacial surfactant assembly (SDS network) modulating the diffusion
-    energy landscape.
-  unknown: The pore size distribution function of the polyamide active layer, specifically its width (homogeneity)
-    and mean radius, which together determine whether two solutes whose hydrated radii differ by less
-    than 1 Å can be resolved by size-exclusion rejection.
-  constraints: PIP partitions only weakly from water into hexane, making trans-interface diffusion the
-    rate-limiting step. The reaction between PIP and TMC in hexane is fast relative to diffusion. SDS
-    must stay below CMC to avoid bulk micellization. The surfactant charge must be anionic to attract
-    cationic PIP. The PA layer thickness is constrained to roughly 30–40 nm.
-  objective: Maximize the rejection difference between two solutes whose hydrated radii differ by less
-    than 1 Å, achieving a step-wise transition from low to near-perfect rejection over a solute size window
-    smaller than 0.5 Å (sub-1 Å precision selectivity).
-  regime: Sub-nanometre pore regime in pressure-driven nanofiltration; solute hydrated radii in the 2–5
-    Å range; thin-film composite polyamide layers of 30–40 nm thickness; interfacial polymerization at
-    a planar water/hexane boundary.
-  invariants: The Schotten-Baumann reaction stoichiometry between amine and acyl chloride is fixed. The
-    crosslinking degree of the PA network (76% conventional, 81% SARIP) is an intrinsic structural property.
-    The SDS areal density at the interface (~1.1 nm⁻²) is set by its surface excess concentration. The
-    fundamental rate-limiting step (trans-interface amine diffusion) is invariant unless the energy barrier
+  objects: A thin-film-composite polyamide selective layer formed at a liquid-liquid
+    interface via interfacial polymerization, characterized by a distribution of free-volume
+    pore sizes; amine monomers (PIP) diffusing across a water/hexane interface; an
+    interfacial surfactant assembly (SDS network) modulating the diffusion energy
+    landscape.
+  unknown: The pore size distribution function of the polyamide active layer, specifically
+    its width (homogeneity) and mean radius, which together determine whether two
+    solutes whose hydrated radii differ by less than 1 Å can be resolved by size-exclusion
+    rejection.
+  constraints: PIP partitions only weakly from water into hexane, making trans-interface
+    diffusion the rate-limiting step. The reaction between PIP and TMC in hexane is
+    fast relative to diffusion. SDS must stay below CMC to avoid bulk micellization.
+    The surfactant charge must be anionic to attract cationic PIP. The PA layer thickness
+    is constrained to roughly 30–40 nm.
+  objective: Maximize the rejection difference between two solutes whose hydrated
+    radii differ by less than 1 Å, achieving a step-wise transition from low to near-perfect
+    rejection over a solute size window smaller than 0.5 Å (sub-1 Å precision selectivity).
+  regime: Sub-nanometre pore regime in pressure-driven nanofiltration; solute hydrated
+    radii in the 2–5 Å range; thin-film composite polyamide layers of 30–40 nm thickness;
+    interfacial polymerization at a planar water/hexane boundary.
+  invariants: The Schotten-Baumann reaction stoichiometry between amine and acyl chloride
+    is fixed. The crosslinking degree of the PA network (76% conventional, 81% SARIP)
+    is an intrinsic structural property. The SDS areal density at the interface (~1.1
+    nm⁻²) is set by its surface excess concentration. The fundamental rate-limiting
+    step (trans-interface amine diffusion) is invariant unless the energy barrier
     is modified.
 failed_attempts:
 - approach: Conventional interfacial polymerization without interfacial regulation
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Uncontrolled and spatially non-uniform diffusion of PIP across the water/organic interface
-    produces a polyamide layer with multiscale heterogeneity and a wide pore size distribution, so solutes
-    of nearly identical size experience nearly identical rejection with no sharp sieving transition.
+  why_it_failed: Uncontrolled and spatially non-uniform diffusion of PIP across the
+    water/organic interface produces a polyamide layer with multiscale heterogeneity
+    and a wide pore size distribution, so solutes of nearly identical size experience
+    nearly identical rejection with no sharp sieving transition.
   span: s:005
 - approach: Increasing PIP concentration to accelerate polymerization kinetics
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Higher PIP concentration increases crosslinking density and reduces the molecular weight
-    cut-off, but it does not narrow the pore size distribution or improve the ability to differentiate
-    monovalent from divalent ions because the fundamental heterogeneity of the diffusion-limited polymerization
-    process remains unchanged.
+  why_it_failed: Higher PIP concentration increases crosslinking density and reduces
+    the molecular weight cut-off, but it does not narrow the pore size distribution
+    or improve the ability to differentiate monovalent from divalent ions because
+    the fundamental heterogeneity of the diffusion-limited polymerization process
+    remains unchanged.
   span: s:021
-- approach: Adding surfactants solely to promote support wetting or water/oil interface spreading
+- approach: Adding surfactants solely to promote support wetting or water/oil interface
+    spreading
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior surfactant use targeted macroscopic wetting and spreading rather than regulating
-    the molecular-scale trans-interface diffusion of amine monomers, so the pore size heterogeneity of
-    the polyamide layer was never addressed and sub-Angstrom selectivity was never achieved.
+  why_it_failed: Prior surfactant use targeted macroscopic wetting and spreading rather
+    than regulating the molecular-scale trans-interface diffusion of amine monomers,
+    so the pore size heterogeneity of the polyamide layer was never addressed and
+    sub-Angstrom selectivity was never achieved.
   span: s:010
 operator_interface:
   requires:
-  - A rate-limiting transport step whose bottleneck is a high free-energy barrier for a reactant crossing
-    a phase boundary
-  - A mediator species that self-assembles into a dynamic interfacial network with selective electrostatic
-    or chemical affinity for the rate-limiting reactant
-  - The mediator concentration must remain below its self-assembly saturation threshold (e.g., CMC) to
-    avoid bulk-phase integration
-  - The downstream reaction at the interface must be fast relative to the transport step so that homogenized
-    flux translates into uniform product distribution
+  - A rate-limiting transport step whose bottleneck is a high free-energy barrier
+    for a reactant crossing a phase boundary
+  - A mediator species that self-assembles into a dynamic interfacial network with
+    selective electrostatic or chemical affinity for the rate-limiting reactant
+  - The mediator concentration must remain below its self-assembly saturation threshold
+    (e.g., CMC) to avoid bulk-phase integration
+  - The downstream reaction at the interface must be fast relative to the transport
+    step so that homogenized flux translates into uniform product distribution
   produces:
   - Spatially uniform product distribution with narrow size or property dispersion
-  - Sharp threshold-like transition in selectivity over a sub-unit-width input parameter range
+  - Sharp threshold-like transition in selectivity over a sub-unit-width input parameter
+    range
   - Reduced variance in local reaction rate across the interface
   conflicts_with:
-  - Mediator concentration exceeding self-assembly saturation threshold causes bulk integration and loss
-    of interfacial regulation
-  - Absence of selective affinity between mediator and rate-limiting reactant (e.g., wrong charge sign)
-    eliminates the transport-homogenization mechanism
-  - Systems where the reaction step (not transport) is rate-limiting, since homogenizing an already-fast
-    step does not improve uniformity
+  - Mediator concentration exceeding self-assembly saturation threshold causes bulk
+    integration and loss of interfacial regulation
+  - Absence of selective affinity between mediator and rate-limiting reactant (e.g.,
+    wrong charge sign) eliminates the transport-homogenization mechanism
+  - Systems where the reaction step (not transport) is rate-limiting, since homogenizing
+    an already-fast step does not improve uniformity
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Introduce a self-assembled interfacial mediator network that selectively lowers the
-    free-energy barrier for a rate-limiting reactant''s phase-boundary crossing, thereby homogenizing
-    the spatial flux profile and converting a heterogeneous stochastic process into a spatially uniform
-    one.
+  abstract_form: 'Introduce a self-assembled interfacial mediator network that selectively
+    lowers the free-energy barrier for a rate-limiting reactant''s phase-boundary
+    crossing, thereby homogenizing the spatial flux profile and converting a heterogeneous
+    stochastic process into a spatially uniform one.
 
     '
-  before_state: 'A reactant must cross a phase boundary to reach a fast reaction zone, but its partition
-    coefficient is low, producing a high free-energy barrier, slow and spatially heterogeneous flux, and
-    a resulting product with broad, non-uniform property distribution.
+  before_state: 'A reactant must cross a phase boundary to reach a fast reaction zone,
+    but its partition coefficient is low, producing a high free-energy barrier, slow
+    and spatially heterogeneous flux, and a resulting product with broad, non-uniform
+    property distribution.
 
     '
-  obstacle: 'The rate-limiting transport step has a high and spatially variable free-energy barrier, causing
-    stochastic fluctuations in local reactant supply that compound into macroscopic heterogeneity in the
-    product''s structural or functional properties.
+  obstacle: 'The rate-limiting transport step has a high and spatially variable free-energy
+    barrier, causing stochastic fluctuations in local reactant supply that compound
+    into macroscopic heterogeneity in the product''s structural or functional properties.
 
     '
-  transformation: 'A mediator species self-assembles into a dynamic network at the phase boundary. The
-    network''s selective affinity (electrostatic, chemical) for the rate-limiting reactant creates a lower-energy
-    transport pathway along the mediator, reducing the free-energy barrier and simultaneously homogenizing
-    the spatial distribution of the diffusive flux. The fast downstream reaction then converts this uniform
-    flux into a uniform product.
+  transformation: 'A mediator species self-assembles into a dynamic network at the
+    phase boundary. The network''s selective affinity (electrostatic, chemical) for
+    the rate-limiting reactant creates a lower-energy transport pathway along the
+    mediator, reducing the free-energy barrier and simultaneously homogenizing the
+    spatial distribution of the diffusive flux. The fast downstream reaction then
+    converts this uniform flux into a uniform product.
 
     '
-  invariant_exploited: 'The free-energy landscape of the rate-limiting transport step is the sole determinant
-    of both the mean rate and the spatial variance of the flux; lowering the barrier uniformly across
-    the interface reduces both simultaneously, exploiting the coupling between mean-field energetics and
-    fluctuation homogeneity.
+  invariant_exploited: 'The free-energy landscape of the rate-limiting transport step
+    is the sole determinant of both the mean rate and the spatial variance of the
+    flux; lowering the barrier uniformly across the interface reduces both simultaneously,
+    exploiting the coupling between mean-field energetics and fluctuation homogeneity.
 
     '
-  cost_paid: 'Requires identification and precise concentration control of a mediator species with selective
-    affinity; the mediator must remain below its self-assembly saturation threshold to avoid parasitic
-    bulk-phase incorporation; the mechanism is specific to systems where transport (not reaction) is rate-limiting.
+  cost_paid: 'Requires identification and precise concentration control of a mediator
+    species with selective affinity; the mediator must remain below its self-assembly
+    saturation threshold to avoid parasitic bulk-phase incorporation; the mechanism
+    is specific to systems where transport (not reaction) is rate-limiting.
 
     '
   preconditions:
-  - A phase-boundary transport step with a high free-energy barrier that is rate-limiting relative to
-    the downstream reaction
-  - A mediator species capable of forming a self-assembled dynamic network at the interface with selective
-    affinity for the rate-limiting reactant
+  - A phase-boundary transport step with a high free-energy barrier that is rate-limiting
+    relative to the downstream reaction
+  - A mediator species capable of forming a self-assembled dynamic network at the
+    interface with selective affinity for the rate-limiting reactant
   - Mediator concentration strictly below the self-assembly saturation threshold
-  - Downstream reaction kinetics fast enough that homogenized flux translates into uniform product
+  - Downstream reaction kinetics fast enough that homogenized flux translates into
+    uniform product
   failure_modes:
-  - Mediator concentration exceeds saturation threshold, causing bulk-phase integration that reverses
-    the homogenization benefit
-  - Mediator lacks selective affinity for the rate-limiting reactant (e.g., wrong charge sign), yielding
-    no barrier reduction
-  - The reaction step rather than transport is rate-limiting, making flux homogenization irrelevant to
-    product uniformity
-  - Mediator network is too rigid or disordered to provide a uniform lowered-energy pathway
+  - Mediator concentration exceeds saturation threshold, causing bulk-phase integration
+    that reverses the homogenization benefit
+  - Mediator lacks selective affinity for the rate-limiting reactant (e.g., wrong
+    charge sign), yielding no barrier reduction
+  - The reaction step rather than transport is rate-limiting, making flux homogenization
+    irrelevant to product uniformity
+  - Mediator network is too rigid or disordered to provide a uniform lowered-energy
+    pathway
 sources:
 - id: PMC-7181833
-  title: Polyamide nanofiltration membrane with highly uniform sub-nanometre pores for sub-1 Å precision
-    separation
+  title: Polyamide nanofiltration membrane with highly uniform sub-nanometre pores
+    for sub-1 Å precision separation
   url: https://doi.org/10.1038/s41467-020-15771-2
 solves:
 - P-polyamide-nanofiltration-membrane-with-highly-uniform-su
@@ -198,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

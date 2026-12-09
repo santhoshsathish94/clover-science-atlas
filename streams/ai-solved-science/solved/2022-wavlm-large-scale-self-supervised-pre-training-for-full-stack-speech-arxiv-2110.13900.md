@@ -12,123 +12,143 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: 66a01a8893d2a1aa9125b99876cb50381dc009a8fe8cbf29dcb8492226cc4281
-one_sentence_insight: WavLM unifies full-stack speech processing by jointly pre-training masked speech
-  prediction and denoising on noisy mixtures, enabling a single model to excel at ASR, speaker identification,
-  separation, and diarization.
-the_trick: During pre-training, randomly mix overlapping speech or noise into the input while keeping
-  pseudo-labels derived from the original clean utterance as prediction targets, forcing the model to
-  identify the main speaker and recover content from corrupted signals. This dual objective—masked prediction
-  for content and denoising for speaker discrimination—teaches the model to disentangle multiple facets
-  of speech simultaneously.
-counterfactual: Without denoising simulation, models pre-trained only on clean single-speaker audiobook
-  data fail at multi-speaker tasks; speech separation models built on HuBERT achieve only marginal improvement
-  over training from scratch.
+one_sentence_insight: WavLM unifies full-stack speech processing by jointly pre-training
+  masked speech prediction and denoising on noisy mixtures, enabling a single model
+  to excel at ASR, speaker identification, separation, and diarization.
+the_trick: During pre-training, randomly mix overlapping speech or noise into the
+  input while keeping pseudo-labels derived from the original clean utterance as prediction
+  targets, forcing the model to identify the main speaker and recover content from
+  corrupted signals. This dual objective—masked prediction for content and denoising
+  for speaker discrimination—teaches the model to disentangle multiple facets of speech
+  simultaneously.
+counterfactual: Without denoising simulation, models pre-trained only on clean single-speaker
+  audiobook data fail at multi-speaker tasks; speech separation models built on HuBERT
+  achieve only marginal improvement over training from scratch.
 enabling_conditions:
-- Pseudo-label generation via k-means clustering on MFCC or latent representations from a prior iteration
-  network
-- Gated relative position bias in Transformer to adaptively condition positional attention on speech content
-- Scaled training data to 94k hours combining Libri-Light, GigaSpeech, and VoxPopuli for domain robustness
-- Overflow prevention via constant attention score scaling (c=32) to enable stable fp16 training
+- Pseudo-label generation via k-means clustering on MFCC or latent representations
+  from a prior iteration network
+- Gated relative position bias in Transformer to adaptively condition positional attention
+  on speech content
+- Scaled training data to 94k hours combining Libri-Light, GigaSpeech, and VoxPopuli
+  for domain robustness
+- Overflow prevention via constant attention score scaling (c=32) to enable stable
+  fp16 training
 problem_structure:
-  objects: Raw speech waveforms, pseudo-label sequences from k-means clustering, mixed/noisy speech inputs,
-    Transformer hidden states, relative position bias tensors.
-  unknown: A universal speech representation that simultaneously encodes spoken content, speaker identity,
-    and paralinguistic information for diverse downstream tasks.
-  constraints: Input mixtures must have less than 50% overlap; pseudo-labels are derived from clean originals;
-    training relies on unlabeled audio with no task-specific supervision; fp16 numerical stability required.
-  objective: Maximize cross-task transfer by learning representations that preserve ASR capability while
-    adding speaker discrimination and denoising robustness, measured on the SUPERB benchmark.
-  regime: Large-scale self-supervised pre-training regime with 94k hours of unlabeled speech spanning
-    audiobooks, podcasts, YouTube, and parliamentary recordings.
-  invariants: The main speaker is always the first utterance in a mixture; pseudo-label targets remain
-    fixed to clean speech regardless of input corruption; softmax attention is invariant under uniform
-    translation of scores.
+  objects: Raw speech waveforms, pseudo-label sequences from k-means clustering, mixed/noisy
+    speech inputs, Transformer hidden states, relative position bias tensors.
+  unknown: A universal speech representation that simultaneously encodes spoken content,
+    speaker identity, and paralinguistic information for diverse downstream tasks.
+  constraints: Input mixtures must have less than 50% overlap; pseudo-labels are derived
+    from clean originals; training relies on unlabeled audio with no task-specific
+    supervision; fp16 numerical stability required.
+  objective: Maximize cross-task transfer by learning representations that preserve
+    ASR capability while adding speaker discrimination and denoising robustness, measured
+    on the SUPERB benchmark.
+  regime: Large-scale self-supervised pre-training regime with 94k hours of unlabeled
+    speech spanning audiobooks, podcasts, YouTube, and parliamentary recordings.
+  invariants: The main speaker is always the first utterance in a mixture; pseudo-label
+    targets remain fixed to clean speech regardless of input corruption; softmax attention
+    is invariant under uniform translation of scores.
 failed_attempts:
 - approach: HuBERT and wav2vec 2.0 pre-trained on clean single-speaker audiobook data
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These models were pre-trained only on single-speaker clean audio, so they never learned
-    to discriminate between speakers or handle overlapping speech, making them unsatisfactory for multi-speaker
-    tasks like diarization and separation.
+  why_it_failed: These models were pre-trained only on single-speaker clean audio,
+    so they never learned to discriminate between speakers or handle overlapping speech,
+    making them unsatisfactory for multi-speaker tasks like diarization and separation.
   span: s:005
 - approach: Using Libri-Light audiobook data as the sole pre-training corpus
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Massive audiobook data mismatches real-world acoustic scenarios, and model performance
-    degrades when test conditions differ from the narrow domain of read speech found in audiobooks.
+  why_it_failed: Massive audiobook data mismatches real-world acoustic scenarios,
+    and model performance degrades when test conditions differ from the narrow domain
+    of read speech found in audiobooks.
   span: s:005
 - approach: Training separate task-specific models for each speech processing task
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Building different pre-trained models for different downstream tasks is infeasible given
-    the enormous computational resources required, and many non-ASR tasks lack sufficient supervised data
-    for independent training.
+  why_it_failed: Building different pre-trained models for different downstream tasks
+    is infeasible given the enormous computational resources required, and many non-ASR
+    tasks lack sufficient supervised data for independent training.
   span: s:004
 operator_interface:
   requires:
-  - Sequential or frame-level input signals decomposable into discrete latent units (tokens or frames)
+  - Sequential or frame-level input signals decomposable into discrete latent units
+    (tokens or frames)
   - A prior iteration of the same architecture to generate pseudo-labels via clustering
-  - Access to auxiliary or secondary signals for corruption simulation (noise, overlapping sources)
+  - Access to auxiliary or secondary signals for corruption simulation (noise, overlapping
+    sources)
   produces:
-  - A single set of contextualized latent representations simultaneously encoding content, speaker identity,
-    and paralinguistic information
-  - Downstream-task-agnostic embeddings that transfer to both content-focused and identity-focused tasks
-    without task-specific pre-training
+  - A single set of contextualized latent representations simultaneously encoding
+    content, speaker identity, and paralinguistic information
+  - Downstream-task-agnostic embeddings that transfer to both content-focused and
+    identity-focused tasks without task-specific pre-training
   conflicts_with:
-  - Tasks requiring strictly clean single-source input without simulated corruption at inference
-  - Regimes where pseudo-label quality from clustering is too low to provide meaningful supervision targets
+  - Tasks requiring strictly clean single-source input without simulated corruption
+    at inference
+  - Regimes where pseudo-label quality from clustering is too low to provide meaningful
+    supervision targets
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A single self-supervised pre-training procedure jointly optimizes masked-unit prediction
-    and denoising-by-corruption-simulation so that one learned representation serves multiple heterogeneous
-    downstream tasks that previously required separate specialized models.
+  abstract_form: 'A single self-supervised pre-training procedure jointly optimizes
+    masked-unit prediction and denoising-by-corruption-simulation so that one learned
+    representation serves multiple heterogeneous downstream tasks that previously
+    required separate specialized models.
 
     '
-  before_state: 'A set of heterogeneous tasks (content extraction, identity verification, source separation,
-    temporal segmentation) each requiring its own task-specific model trained from scratch on task-specific
-    labeled data, with pre-trained representations specialized to only one task family.
+  before_state: 'A set of heterogeneous tasks (content extraction, identity verification,
+    source separation, temporal segmentation) each requiring its own task-specific
+    model trained from scratch on task-specific labeled data, with pre-trained representations
+    specialized to only one task family.
 
     '
-  obstacle: 'Pre-training on clean single-source data with a single prediction objective produces representations
-    that encode only one facet of the signal (content), leaving other facets (identity, paralinguistics)
-    unlearned; multi-facet tasks then demand separate models, multiplying compute cost and fragmenting
-    the representation space.
+  obstacle: 'Pre-training on clean single-source data with a single prediction objective
+    produces representations that encode only one facet of the signal (content), leaving
+    other facets (identity, paralinguistics) unlearned; multi-facet tasks then demand
+    separate models, multiplying compute cost and fragmenting the representation space.
 
     '
-  transformation: 'During pre-training, corrupt the input by mixing in secondary signals or noise while
-    keeping pseudo-label targets derived from the original clean signal; the model must recover the clean
-    signal''s latent labels from the corrupted input, forcing it to disentangle and encode multiple signal
-    facets simultaneously. Add a content-conditioned gated positional bias to improve sequence-order modeling
+  transformation: 'During pre-training, corrupt the input by mixing in secondary signals
+    or noise while keeping pseudo-label targets derived from the original clean signal;
+    the model must recover the clean signal''s latent labels from the corrupted input,
+    forcing it to disentangle and encode multiple signal facets simultaneously. Add
+    a content-conditioned gated positional bias to improve sequence-order modeling
     within the shared architecture.
 
     '
-  invariant_exploited: 'The information-theoretic decomposition of a multi-source signal into content,
-    speaker, and paralinguistic subspaces is approximately disentangleable: by presenting a mixture and
-    asking for the primary source''s latent labels, the model is implicitly forced to isolate and encode
-    each subspace, exploiting the near-orthogonality of these information channels.
+  invariant_exploited: 'The information-theoretic decomposition of a multi-source
+    signal into content, speaker, and paralinguistic subspaces is approximately disentangleable:
+    by presenting a mixture and asking for the primary source''s latent labels, the
+    model is implicitly forced to isolate and encode each subspace, exploiting the
+    near-orthogonality of these information channels.
 
     '
-  cost_paid: 'Requires a prior training iteration to generate pseudo-labels via clustering; requires careful
-    tuning of corruption overlap ratio (<50%) and noise mixing strategy; scales to 94k hours of training
-    data with significant GPU compute; fp16 overflow prevention adds a constant scaling factor to attention
-    scores.
+  cost_paid: 'Requires a prior training iteration to generate pseudo-labels via clustering;
+    requires careful tuning of corruption overlap ratio (<50%) and noise mixing strategy;
+    scales to 94k hours of training data with significant GPU compute; fp16 overflow
+    prevention adds a constant scaling factor to attention scores.
 
     '
   preconditions:
-  - Input signals are decomposable into discrete frame-level or token-level units suitable for masking
-  - A prior model iteration exists to produce pseudo-labels via k-means or similar clustering on latent
-    representations
-  - Auxiliary signals (noise recordings, secondary utterances) are available for corruption simulation
-  - Sufficient unlabeled data volume (tens of thousands of hours) to cover diverse acoustic domains
+  - Input signals are decomposable into discrete frame-level or token-level units
+    suitable for masking
+  - A prior model iteration exists to produce pseudo-labels via k-means or similar
+    clustering on latent representations
+  - Auxiliary signals (noise recordings, secondary utterances) are available for corruption
+    simulation
+  - Sufficient unlabeled data volume (tens of thousands of hours) to cover diverse
+    acoustic domains
   failure_modes:
-  - If corruption overlap exceeds ~50%, the primary source becomes too ambiguous and pseudo-label targets
-    become uninformative
-  - If pseudo-label quality from clustering is poor (e.g., wrong number of clusters or degenerate MFCC
-    features), the prediction loss provides noisy gradients that degrade representation quality
-  - Tasks requiring strictly noise-free inference without any simulated corruption during pre-training
-    may see no benefit or slight degradation from the denoising objective
-  - Domain mismatch between pre-training data and deployment data still degrades performance if the expanded
-    data mix does not cover the target domain
+  - If corruption overlap exceeds ~50%, the primary source becomes too ambiguous and
+    pseudo-label targets become uninformative
+  - If pseudo-label quality from clustering is poor (e.g., wrong number of clusters
+    or degenerate MFCC features), the prediction loss provides noisy gradients that
+    degrade representation quality
+  - Tasks requiring strictly noise-free inference without any simulated corruption
+    during pre-training may see no benefit or slight degradation from the denoising
+    objective
+  - Domain mismatch between pre-training data and deployment data still degrades performance
+    if the expanded data mix does not cover the target domain
 sources:
 - id: ARXIV-2110.13900
   title: 'WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing'
@@ -177,6 +197,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

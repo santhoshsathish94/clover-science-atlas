@@ -12,133 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c4a9b400b1b1960cc64db802235d4d84a9187ded2818df1d9c6c808efa871ec0
-one_sentence_insight: Athena enforces divergence-free magnetic fields exactly by storing B on cell faces
-  and computing corner-centered EMFs from face-centered Godunov fluxes via a consistent averaging procedure.
-the_trick: 'The code bridges a geometric mismatch: Riemann solvers return area-averaged electric fields
-  at cell faces, but the constrained transport update requires line-averaged EMFs at cell corners. Athena
-  computes each corner EMF as a weighted average of four surrounding face-centered electric fields, augmented
-  by upwind derivative corrections selected by the contact mode velocity sign, ensuring the discrete induction
-  equation remains a pure curl and preserves ∇·B = 0 to machine precision.'
-counterfactual: Without this averaging framework, one must fall back on Hodge projection (adding costly
-  elliptic solves each timestep) or nonconservative formulations that allow divergence errors to propagate
-  and damp rather than being exactly eliminated, corrupting long-term MHD solutions.
+one_sentence_insight: Athena enforces divergence-free magnetic fields exactly by storing
+  B on cell faces and computing corner-centered EMFs from face-centered Godunov fluxes
+  via a consistent averaging procedure.
+the_trick: 'The code bridges a geometric mismatch: Riemann solvers return area-averaged
+  electric fields at cell faces, but the constrained transport update requires line-averaged
+  EMFs at cell corners. Athena computes each corner EMF as a weighted average of four
+  surrounding face-centered electric fields, augmented by upwind derivative corrections
+  selected by the contact mode velocity sign, ensuring the discrete induction equation
+  remains a pure curl and preserves ∇·B = 0 to machine precision.'
+counterfactual: Without this averaging framework, one must fall back on Hodge projection
+  (adding costly elliptic solves each timestep) or nonconservative formulations that
+  allow divergence errors to propagate and damp rather than being exactly eliminated,
+  corrupting long-term MHD solutions.
 enabling_conditions:
 - Staggered-grid discretization with face-centered magnetic field storage
-- Consistent averaging from face-centered to corner-centered electric fields with upwind corrections
-- Modular Riemann solver and reconstruction scheme framework (HLLD, Roe, exact; PLM, PPM)
+- Consistent averaging from face-centered to corner-centered electric fields with
+  upwind corrections
+- Modular Riemann solver and reconstruction scheme framework (HLLD, Roe, exact; PLM,
+  PPM)
 - Directionally split updates with transverse source terms maintaining consistency
 problem_structure:
-  objects: Conserved fluid variables (density, momentum, energy) as cell-centered volume averages; magnetic
-    field components as face-centered area averages; electric fields at faces and corners; Riemann fluxes
-    at cell interfaces.
-  unknown: Time-evolved state of mass, momentum, energy, and magnetic field on the staggered grid, subject
-    to exact preservation of the divergence-free constraint.
-  constraints: The divergence-free condition ∇·B = 0 must hold exactly at all times (not approximately).
-    The discrete induction equation must be a pure curl. The method must remain second-order accurate
-    and compatible with static and adaptive mesh refinement.
-  objective: Evolve the MHD system with higher-order spatial accuracy while maintaining ∇·B = 0 to machine
-    precision, without adding elliptic solves or allowing constraint violations to grow.
-  regime: Astrophysical magnetohydrodynamics in 2D and 3D Cartesian or curvilinear coordinates, with smooth
-    and discontinuous solutions including shocks, contact discontinuities, and Alfvén waves.
-  invariants: Conservation of mass, momentum, and energy (discrete integral form). Exact preservation
-    of ∇·B = 0 at every timestep, guaranteed by the curl-based discrete induction equation.
+  objects: Conserved fluid variables (density, momentum, energy) as cell-centered
+    volume averages; magnetic field components as face-centered area averages; electric
+    fields at faces and corners; Riemann fluxes at cell interfaces.
+  unknown: Time-evolved state of mass, momentum, energy, and magnetic field on the
+    staggered grid, subject to exact preservation of the divergence-free constraint.
+  constraints: The divergence-free condition ∇·B = 0 must hold exactly at all times
+    (not approximately). The discrete induction equation must be a pure curl. The
+    method must remain second-order accurate and compatible with static and adaptive
+    mesh refinement.
+  objective: Evolve the MHD system with higher-order spatial accuracy while maintaining
+    ∇·B = 0 to machine precision, without adding elliptic solves or allowing constraint
+    violations to grow.
+  regime: Astrophysical magnetohydrodynamics in 2D and 3D Cartesian or curvilinear
+    coordinates, with smooth and discontinuous solutions including shocks, contact
+    discontinuities, and Alfvén waves.
+  invariants: Conservation of mass, momentum, and energy (discrete integral form).
+    Exact preservation of ∇·B = 0 at every timestep, guaranteed by the curl-based
+    discrete induction equation.
 failed_attempts:
 - approach: Hodge projection to enforce ∇·B = 0
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Hodge projection requires solving an elliptic partial differential equation at each timestep
-    to project out divergence errors, adding significant computational cost that scales poorly with grid
-    resolution.
+  why_it_failed: Hodge projection requires solving an elliptic partial differential
+    equation at each timestep to project out divergence errors, adding significant
+    computational cost that scales poorly with grid resolution.
   span: s:002
 - approach: Nonconservative MHD formulations
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Nonconservative formulations allow divergence errors to propagate and damp over time
-    rather than being exactly preserved, meaning constraint violations accumulate and corrupt the solution
-    in long-duration simulations.
+  why_it_failed: Nonconservative formulations allow divergence errors to propagate
+    and damp over time rather than being exactly preserved, meaning constraint violations
+    accumulate and corrupt the solution in long-duration simulations.
   span: s:002
-- approach: Direct use of Evans & Hawley (1988) CT without consistent EMF averaging from Godunov fluxes
+- approach: Direct use of Evans & Hawley (1988) CT without consistent EMF averaging
+    from Godunov fluxes
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The geometric mismatch between face-centered electric fields returned by Riemann solvers
-    and corner-centered EMFs required by the CT update cannot be bridged without a consistent averaging
-    procedure, breaking the second-order accuracy guarantee of the Godunov framework.
+  why_it_failed: The geometric mismatch between face-centered electric fields returned
+    by Riemann solvers and corner-centered EMFs required by the CT update cannot be
+    bridged without a consistent averaging procedure, breaking the second-order accuracy
+    guarantee of the Godunov framework.
   span: s:013
 operator_interface:
   requires:
-  - A staggered-grid layout where constraint-carrying variables live on lower-dimensional cells (faces/edges)
-    while advected variables live on higher-dimensional cells (volumes)
-  - A local Riemann or flux solver that returns face-averaged fluxes of the constraint-carrying quantity
-  - The discrete divergence of the constraint-carrying field must be zero at the initial time level
-  - A consistent averaging stencil mapping face-averaged fluxes to corner/vertex-averaged circulation
-    values
+  - A staggered-grid layout where constraint-carrying variables live on lower-dimensional
+    cells (faces/edges) while advected variables live on higher-dimensional cells
+    (volumes)
+  - A local Riemann or flux solver that returns face-averaged fluxes of the constraint-carrying
+    quantity
+  - The discrete divergence of the constraint-carrying field must be zero at the initial
+    time level
+  - A consistent averaging stencil mapping face-averaged fluxes to corner/vertex-averaged
+    circulation values
   produces:
-  - Exact discrete preservation of the divergence-free constraint to machine precision at every timestep,
-    provided it held initially
-  - Second-order (or higher) convergence for smooth solutions when paired with higher-order reconstruction
+  - Exact discrete preservation of the divergence-free constraint to machine precision
+    at every timestep, provided it held initially
+  - Second-order (or higher) convergence for smooth solutions when paired with higher-order
+    reconstruction
   conflicts_with:
-  - Riemann solvers that produce negative densities or pressures under strong rarefactions (e.g., Roe
-    solver on Einfeldt tests)
-  - Grid topologies that lack a well-defined staggered face/edge/corner hierarchy (e.g., unstructured
-    meshes without discrete exterior calculus)
+  - Riemann solvers that produce negative densities or pressures under strong rarefactions
+    (e.g., Roe solver on Einfeldt tests)
+  - Grid topologies that lack a well-defined staggered face/edge/corner hierarchy
+    (e.g., unstructured meshes without discrete exterior calculus)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A staggered discretization with a consistent averaging procedure that bridges geometrically
-    mismatched flux representations (face-averaged vs. corner-averaged), reducing the enforcement of a
-    differential constraint to an exact discrete identity (curl-of-curl vanishing) within a modular higher-order
+  abstract_form: 'A staggered discretization with a consistent averaging procedure
+    that bridges geometrically mismatched flux representations (face-averaged vs.
+    corner-averaged), reducing the enforcement of a differential constraint to an
+    exact discrete identity (curl-of-curl vanishing) within a modular higher-order
     Godunov framework.
 
     '
-  before_state: 'A system of conservation laws coupled with a vector-field induction equation subject
-    to a divergence-free constraint, discretized on a grid where the constraint-carrying field and the
-    advected fields naturally live on different geometric stencils (volumes vs. faces). Riemann solvers
-    return face-averaged fluxes, but the constraint-preserving update requires corner-averaged circulation
-    values.
+  before_state: 'A system of conservation laws coupled with a vector-field induction
+    equation subject to a divergence-free constraint, discretized on a grid where
+    the constraint-carrying field and the advected fields naturally live on different
+    geometric stencils (volumes vs. faces). Riemann solvers return face-averaged fluxes,
+    but the constraint-preserving update requires corner-averaged circulation values.
 
     '
-  obstacle: 'Two coupled obstructions: (1) numerical discretization introduces spurious divergence errors
-    that grow and corrupt the solution over time; (2) a geometric mismatch between the face-centered fluxes
-    produced by the Riemann solver and the corner-centered circulation values required by the constraint-preserving
-    update, preventing direct composition of the flux solver with the constraint-preserving integrator.
+  obstacle: 'Two coupled obstructions: (1) numerical discretization introduces spurious
+    divergence errors that grow and corrupt the solution over time; (2) a geometric
+    mismatch between the face-centered fluxes produced by the Riemann solver and the
+    corner-centered circulation values required by the constraint-preserving update,
+    preventing direct composition of the flux solver with the constraint-preserving
+    integrator.
 
     '
-  transformation: '(a) Stagger the grid so constraint-carrying variables are stored as face-centered area
-    averages while advected variables are cell-centered volume averages. (b) Compute corner-centered circulation
-    values as a weighted average of four surrounding face-centered fluxes, augmented by upwind derivative
-    corrections selected by the sign of the characteristic contact speed. (c) Evolve the constraint-carrying
-    field via a discrete curl of these corner values, which is identically divergence-free by the discrete
-    vector identity curl(∇φ) ≡ 0.
+  transformation: '(a) Stagger the grid so constraint-carrying variables are stored
+    as face-centered area averages while advected variables are cell-centered volume
+    averages. (b) Compute corner-centered circulation values as a weighted average
+    of four surrounding face-centered fluxes, augmented by upwind derivative corrections
+    selected by the sign of the characteristic contact speed. (c) Evolve the constraint-carrying
+    field via a discrete curl of these corner values, which is identically divergence-free
+    by the discrete vector identity curl(∇φ) ≡ 0.
 
     '
-  invariant_exploited: 'The discrete identity that the curl of any gradient field is identically zero
-    (equivalently, the divergence of a discrete curl vanishes exactly on the staggered grid). This reduces
-    constraint enforcement from a soft projection (Hodge decomposition) to an exact algebraic identity
-    preserved at every timestep.
+  invariant_exploited: 'The discrete identity that the curl of any gradient field
+    is identically zero (equivalently, the divergence of a discrete curl vanishes
+    exactly on the staggered grid). This reduces constraint enforcement from a soft
+    projection (Hodge decomposition) to an exact algebraic identity preserved at every
+    timestep.
 
     '
-  cost_paid: 'Approximately 10× more arithmetic work per cell compared to a minimal nonconservative update,
-    due to the staggered storage, multi-flux averaging stencil, and upwind derivative corrections. Partially
-    offset by improved cache utilization from the modular data layout. The Roe solver variant can produce
-    negative pressures/densities under strong rarefactions, requiring a fallback to a more diffusive solver
-    (HLLE).
+  cost_paid: 'Approximately 10× more arithmetic work per cell compared to a minimal
+    nonconservative update, due to the staggered storage, multi-flux averaging stencil,
+    and upwind derivative corrections. Partially offset by improved cache utilization
+    from the modular data layout. The Roe solver variant can produce negative pressures/densities
+    under strong rarefactions, requiring a fallback to a more diffusive solver (HLLE).
 
     '
   preconditions:
-  - The discrete divergence of the constraint-carrying field must be zero at the initial time level (the
-    constraint is preserved, not corrected)
-  - The grid must admit a well-defined staggered hierarchy of cells, faces, and corners (structured or
-    AMR with consistent refinement)
-  - The flux solver must return face-averaged fluxes that can be consistently averaged to corner values
-    via the prescribed stencil
-  - The contact-mode characteristic speed must be well-defined to select the correct upwind derivative
-    correction
+  - The discrete divergence of the constraint-carrying field must be zero at the initial
+    time level (the constraint is preserved, not corrected)
+  - The grid must admit a well-defined staggered hierarchy of cells, faces, and corners
+    (structured or AMR with consistent refinement)
+  - The flux solver must return face-averaged fluxes that can be consistently averaged
+    to corner values via the prescribed stencil
+  - The contact-mode characteristic speed must be well-defined to select the correct
+    upwind derivative correction
   failure_modes:
-  - If the Roe solver encounters a strong rarefaction (Einfeldt-type), it produces negative densities
-    or pressures, breaking the flux computation and requiring a fallback to a more diffusive solver
-  - Higher-order WENO reconstruction does not outperform second-order Godunov methods on problems dominated
-    by shocks and discontinuities, negating the accuracy benefit of the extended stencil
-  - On unstructured grids lacking a natural staggered face/corner hierarchy, the discrete curl identity
-    no longer holds exactly, and the constraint is only approximately preserved
+  - If the Roe solver encounters a strong rarefaction (Einfeldt-type), it produces
+    negative densities or pressures, breaking the flux computation and requiring a
+    fallback to a more diffusive solver
+  - Higher-order WENO reconstruction does not outperform second-order Godunov methods
+    on problems dominated by shocks and discontinuities, negating the accuracy benefit
+    of the extended stencil
+  - On unstructured grids lacking a natural staggered face/corner hierarchy, the discrete
+    curl identity no longer holds exactly, and the constraint is only approximately
+    preserved
 sources:
 - id: W2116091257
   title: 'Athena: A New Code for Astrophysical MHD'
@@ -185,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

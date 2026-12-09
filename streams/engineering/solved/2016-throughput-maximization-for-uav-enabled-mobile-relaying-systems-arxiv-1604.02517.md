@@ -12,135 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: fc0152c13eb2a7c76acab3cdbca16c249ac452511fcc42deb78c061161f800e9
-one_sentence_insight: A UAV relay at fixed altitude maximizes end-to-end throughput by jointly optimizing
-  its 3D trajectory and transmit powers, exploiting predictable distance-driven channel variation instead
-  of random fading.
-the_trick: The tightly coupled non-convex joint problem is decomposed into two tractable sub-problems—power
-  allocation with a fixed trajectory (convex via Lagrange duality, yielding staircase water-filling) and
-  trajectory optimization with fixed power (solved by successive convex approximation)—then solved alternately
-  until convergence. This alternating scheme sidesteps the intractability of solving both variable families
+one_sentence_insight: A UAV relay at fixed altitude maximizes end-to-end throughput
+  by jointly optimizing its 3D trajectory and transmit powers, exploiting predictable
+  distance-driven channel variation instead of random fading.
+the_trick: The tightly coupled non-convex joint problem is decomposed into two tractable
+  sub-problems—power allocation with a fixed trajectory (convex via Lagrange duality,
+  yielding staircase water-filling) and trajectory optimization with fixed power (solved
+  by successive convex approximation)—then solved alternately until convergence. This
+  alternating scheme sidesteps the intractability of solving both variable families
   simultaneously.
-counterfactual: Without mobility control, a static relay cannot proactively construct favorable channels;
-  buffer-aided static relaying relies on random channel fading for opportunistic link selection, which
-  is strictly less capable than proactive mobility-based channel construction. Without the decomposition,
-  the joint non-convex problem cannot be solved by any standard convex optimization technique.
+counterfactual: Without mobility control, a static relay cannot proactively construct
+  favorable channels; buffer-aided static relaying relies on random channel fading
+  for opportunistic link selection, which is strictly less capable than proactive
+  mobility-based channel construction. Without the decomposition, the joint non-convex
+  problem cannot be solved by any standard convex optimization technique.
 enabling_conditions:
-- Direct source-destination link is negligible (severe blockage), forcing all traffic through the relay.
-- Relay operates in decode-store-and-forward mode with a sufficiently large buffer, creating a well-defined
-  information-causality constraint.
-- Channel follows deterministic free-space path loss dependent only on relay position, making channel
-  variation predictable from trajectory.
-- UAV flies at fixed altitude, reducing the trajectory optimization to two horizontal coordinates.
-- Time horizon is discretized into slots short enough that UAV position is approximately constant within
-  each slot.
+- Direct source-destination link is negligible (severe blockage), forcing all traffic
+  through the relay.
+- Relay operates in decode-store-and-forward mode with a sufficiently large buffer,
+  creating a well-defined information-causality constraint.
+- Channel follows deterministic free-space path loss dependent only on relay position,
+  making channel variation predictable from trajectory.
+- UAV flies at fixed altitude, reducing the trajectory optimization to two horizontal
+  coordinates.
+- Time horizon is discretized into slots short enough that UAV position is approximately
+  constant within each slot.
 problem_structure:
-  objects: 'Three-node cooperative wireless system: fixed source S at (0,0,0), fixed destination D at
-    (D,0,0), and a mobile UAV relay at altitude H with horizontal coordinates (x[n], y[n]). Discrete-time
-    slots n = 1..N with slot duration delta_t. Distance-dependent free-space path-loss channels gamma_sr[n]
-    and gamma_rd[n].'
-  unknown: The relay trajectory {x[n], y[n]} and the source/relay transmit power allocations {p_s[n]},
-    {p_r[n]} over N time slots.
-  constraints: Maximum UAV speed V, fixed or free initial/final relay positions, average transmit power
-    budgets P_bar_s and P_bar_r, information-causality constraint from decode-store-and-forward (relay
-    can only forward data already received), and non-negative power allocations.
-  objective: Maximize end-to-end throughput (sum of minimum of source-relay and relay-destination rates
-    across slots) over the finite time horizon.
-  regime: Finite-horizon discrete-time regime with N slots; free-space path-loss channel model; fixed
-    altitude; no random fading exploited.
-  invariants: Total transmit energy per node is bounded by average power budgets. The relay buffer causality
-    ensures forwarded data was previously received. The UAV altitude H is constant throughout the mission.
+  objects: 'Three-node cooperative wireless system: fixed source S at (0,0,0), fixed
+    destination D at (D,0,0), and a mobile UAV relay at altitude H with horizontal
+    coordinates (x[n], y[n]). Discrete-time slots n = 1..N with slot duration delta_t.
+    Distance-dependent free-space path-loss channels gamma_sr[n] and gamma_rd[n].'
+  unknown: The relay trajectory {x[n], y[n]} and the source/relay transmit power allocations
+    {p_s[n]}, {p_r[n]} over N time slots.
+  constraints: Maximum UAV speed V, fixed or free initial/final relay positions, average
+    transmit power budgets P_bar_s and P_bar_r, information-causality constraint from
+    decode-store-and-forward (relay can only forward data already received), and non-negative
+    power allocations.
+  objective: Maximize end-to-end throughput (sum of minimum of source-relay and relay-destination
+    rates across slots) over the finite time horizon.
+  regime: Finite-horizon discrete-time regime with N slots; free-space path-loss channel
+    model; fixed altitude; no random fading exploited.
+  invariants: Total transmit energy per node is bounded by average power budgets.
+    The relay buffer causality ensures forwarded data was previously received. The
+    UAV altitude H is constant throughout the mission.
 failed_attempts:
 - approach: Static relay placement with fixed locations
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Most existing relaying schemes are based on relays with fixed locations or static relaying,
-    which cannot exploit mobility as a degree of freedom for performance enhancement, leaving a critical
-    optimization dimension unused.
+  why_it_failed: Most existing relaying schemes are based on relays with fixed locations
+    or static relaying, which cannot exploit mobility as a degree of freedom for performance
+    enhancement, leaving a critical optimization dimension unused.
   span: s:002
 - approach: Buffer-aided static relaying relying on random channel fading
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Buffer-aided static relaying techniques rely on random channel fading for opportunistic
-    link selections, which is reactive rather than proactive, making them strictly less capable than proactive
-    mobility-based channel construction.
+  why_it_failed: Buffer-aided static relaying techniques rely on random channel fading
+    for opportunistic link selections, which is reactive rather than proactive, making
+    them strictly less capable than proactive mobility-based channel construction.
   span: s:010
-- approach: Direct joint optimization of trajectory and power (P1) via standard convex methods
+- approach: Direct joint optimization of trajectory and power (P1) via standard convex
+    methods
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The joint problem (P1) is non-convex because trajectory and power variables are tightly
-    coupled through distance-dependent free-space path-loss channels, making it impossible to solve directly
-    with standard convex optimization techniques.
+  why_it_failed: The joint problem (P1) is non-convex because trajectory and power
+    variables are tightly coupled through distance-dependent free-space path-loss
+    channels, making it impossible to solve directly with standard convex optimization
+    techniques.
   span: s:020
 operator_interface:
   requires:
-  - A joint optimization problem whose variables partition into two blocks, each block convex when the
-    other is held fixed
-  - A convex sub-problem admitting strong duality (Slater's condition satisfiable) for at least one block
-  - A non-convex sub-problem whose constraints admit a tractable convex lower bound at each iteration
-  - A finite time horizon with discretized dynamics so that per-slot channel/state expressions are well-defined
+  - A joint optimization problem whose variables partition into two blocks, each block
+    convex when the other is held fixed
+  - A convex sub-problem admitting strong duality (Slater's condition satisfiable)
+    for at least one block
+  - A non-convex sub-problem whose constraints admit a tractable convex lower bound
+    at each iteration
+  - A finite time horizon with discretized dynamics so that per-slot channel/state
+    expressions are well-defined
   produces:
-  - A locally optimal solution to the original joint non-convex problem via alternating block iteration
-  - Closed-form or near-closed-form optimal power allocation structure (staircase water-filling) for the
-    convex block
-  - Monotonically improving lower bound on the objective at each SCA iteration for the non-convex block
+  - A locally optimal solution to the original joint non-convex problem via alternating
+    block iteration
+  - Closed-form or near-closed-form optimal power allocation structure (staircase
+    water-filling) for the convex block
+  - Monotonically improving lower bound on the objective at each SCA iteration for
+    the non-convex block
   conflicts_with:
-  - Problems where both blocks are simultaneously non-convex with no tractable convex lower bound
-  - Problems requiring global optimality guarantees (alternating scheme yields only local optima)
-  - Continuous-time dynamics where per-slot discretization introduces unbounded approximation error
+  - Problems where both blocks are simultaneously non-convex with no tractable convex
+    lower bound
+  - Problems requiring global optimality guarantees (alternating scheme yields only
+    local optima)
+  - Continuous-time dynamics where per-slot discretization introduces unbounded approximation
+    error
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A coupled non-convex optimization over two interacting variable blocks is decomposed
-    into two sub-problems—each convex when the other block is fixed—and solved by alternating iteration
-    until convergence to a local optimum.
+  abstract_form: 'A coupled non-convex optimization over two interacting variable
+    blocks is decomposed into two sub-problems—each convex when the other block is
+    fixed—and solved by alternating iteration until convergence to a local optimum.
 
     '
-  before_state: 'A joint optimization problem over two variable blocks (one governing resource allocation,
-    one governing a controllable dynamic configuration) whose coupling through a shared nonlinear constraint
-    renders the full problem non-convex and intractable by direct methods.
+  before_state: 'A joint optimization problem over two variable blocks (one governing
+    resource allocation, one governing a controllable dynamic configuration) whose
+    coupling through a shared nonlinear constraint renders the full problem non-convex
+    and intractable by direct methods.
 
     '
-  obstacle: 'The two variable blocks are tightly coupled through a nonlinear, distance-dependent interaction
-    term, so fixing one block does not trivially solve the other; the joint feasible set is non-convex
-    and standard convex solvers cannot be applied directly.
+  obstacle: 'The two variable blocks are tightly coupled through a nonlinear, distance-dependent
+    interaction term, so fixing one block does not trivially solve the other; the
+    joint feasible set is non-convex and standard convex solvers cannot be applied
+    directly.
 
     '
-  transformation: 'Partition the variable set into two blocks. For block A (resource allocation), introduce
-    slack variables to absorb the coupling constraints, verify Slater''s condition, and solve via Lagrange
-    duality to obtain a closed-form water-filling structure. For block B (dynamic configuration), apply
-    successive convex approximation: at each iteration, replace the non-convex constraint with a proven
-    convex lower bound and maximize the bound over the block variables. Alternate between blocks A and
-    B until the objective converges.
+  transformation: 'Partition the variable set into two blocks. For block A (resource
+    allocation), introduce slack variables to absorb the coupling constraints, verify
+    Slater''s condition, and solve via Lagrange duality to obtain a closed-form water-filling
+    structure. For block B (dynamic configuration), apply successive convex approximation:
+    at each iteration, replace the non-convex constraint with a proven convex lower
+    bound and maximize the bound over the block variables. Alternate between blocks
+    A and B until the objective converges.
 
     '
-  invariant_exploited: 'Block-wise convexity: when one block is held fixed, the remaining sub-problem
-    is convex (verified via Slater''s condition and strong duality). The alternating scheme monotonically
-    improves the objective because each sub-step maximizes over a superset of the feasible set (exact
-    for block A, lower-bound for block B).
+  invariant_exploited: 'Block-wise convexity: when one block is held fixed, the remaining
+    sub-problem is convex (verified via Slater''s condition and strong duality). The
+    alternating scheme monotonically improves the objective because each sub-step
+    maximizes over a superset of the feasible set (exact for block A, lower-bound
+    for block B).
 
     '
-  cost_paid: 'Only local optimality is guaranteed (no global certificate for the joint non-convex problem).
-    Each SCA iteration for block B requires solving a convex surrogate, adding O(L) convex solves where
-    L is the number of SCA iterations. The alternating loop adds further outer iterations. The closed-form
-    water-filling structure for block A holds only under monotone channel-gain ordering; general trajectories
-    with non-monotone profiles lose this closed form.
+  cost_paid: 'Only local optimality is guaranteed (no global certificate for the joint
+    non-convex problem). Each SCA iteration for block B requires solving a convex
+    surrogate, adding O(L) convex solves where L is the number of SCA iterations.
+    The alternating loop adds further outer iterations. The closed-form water-filling
+    structure for block A holds only under monotone channel-gain ordering; general
+    trajectories with non-monotone profiles lose this closed form.
 
     '
   preconditions:
-  - The joint variable set admits a partition into two blocks such that each block is convex when the
-    other is fixed
-  - At least one block satisfies Slater's constraint qualification, enabling strong duality
-  - The non-convex block's constraints admit a convex lower bound expressible in closed form at each SCA
-    iteration
-  - The problem is discretized over a finite horizon so that per-slot expressions are well-defined and
-    bounded
+  - The joint variable set admits a partition into two blocks such that each block
+    is convex when the other is fixed
+  - At least one block satisfies Slater's constraint qualification, enabling strong
+    duality
+  - The non-convex block's constraints admit a convex lower bound expressible in closed
+    form at each SCA iteration
+  - The problem is discretized over a finite horizon so that per-slot expressions
+    are well-defined and bounded
   failure_modes:
-  - If both blocks are simultaneously non-convex with no tractable convex relaxation, the decomposition
-    fails
-  - If the coupling term is so strong that fixing one block yields a trivial or degenerate sub-problem,
-    the alternating scheme stalls
-  - If the SCA lower bound is loose (large gap between bound and true constraint), convergence to a useful
-    local optimum is not guaranteed
-  - If the problem requires global optimality, the alternating scheme provides no certificate of globality
+  - If both blocks are simultaneously non-convex with no tractable convex relaxation,
+    the decomposition fails
+  - If the coupling term is so strong that fixing one block yields a trivial or degenerate
+    sub-problem, the alternating scheme stalls
+  - If the SCA lower bound is loose (large gap between bound and true constraint),
+    convergence to a useful local optimum is not guaranteed
+  - If the problem requires global optimality, the alternating scheme provides no
+    certificate of globality
 sources:
 - id: ARXIV-1604.02517
   title: Throughput Maximization for UAV-Enabled Mobile Relaying Systems
@@ -186,6 +209,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

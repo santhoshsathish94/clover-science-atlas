@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1809.06467
 kind: solved_problem
-title: Atmospheric variability driven by radiative cloud feedback in brown dwarfs and directly imaged
-  extrasolar giant planets
+title: Atmospheric variability driven by radiative cloud feedback in brown dwarfs
+  and directly imaged extrasolar giant planets
 year: 2018
 streams:
 - earth-climate
@@ -13,151 +13,173 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: fcfa67b9fb1cd543ca1351ac05cacf0e68a52c8e7113ea2db1d3473ff6ed049b
-one_sentence_insight: Radiative cloud feedback—where cloud opacity reshapes the thermal structure, which
-  in turn governs cloud formation and dissipation—spontaneously drives atmospheric variability without
-  any external forcing.
-the_trick: Build a time-dependent 1D column model that self-consistently couples radiative heating/cooling,
-  convective mixing, and condensation/evaporation of silicate clouds with gravitational settling, then
-  discard the equilibrium assumption entirely. By letting the system evolve forward in time, cloud settling
-  continuously depletes the cloud layer while the stratification it creates below cloud base blocks convective
-  replenishment, producing an intrinsic oscillation between cloud formation and dissipation that never
-  reaches steady state.
-counterfactual: Without time-dependence—i.e., assuming radiative-convective equilibrium—the model predicts
-  a static, unchanging atmosphere and completely misses the observed near-IR brightness variability common
-  among L and T dwarfs. The feedback loop between cloud opacity and thermal structure would be invisible
-  because equilibrium solutions absorb it into a single fixed point.
+one_sentence_insight: Radiative cloud feedback—where cloud opacity reshapes the thermal
+  structure, which in turn governs cloud formation and dissipation—spontaneously drives
+  atmospheric variability without any external forcing.
+the_trick: Build a time-dependent 1D column model that self-consistently couples radiative
+  heating/cooling, convective mixing, and condensation/evaporation of silicate clouds
+  with gravitational settling, then discard the equilibrium assumption entirely. By
+  letting the system evolve forward in time, cloud settling continuously depletes
+  the cloud layer while the stratification it creates below cloud base blocks convective
+  replenishment, producing an intrinsic oscillation between cloud formation and dissipation
+  that never reaches steady state.
+counterfactual: Without time-dependence—i.e., assuming radiative-convective equilibrium—the
+  model predicts a static, unchanging atmosphere and completely misses the observed
+  near-IR brightness variability common among L and T dwarfs. The feedback loop between
+  cloud opacity and thermal structure would be invisible because equilibrium solutions
+  absorb it into a single fixed point.
 enabling_conditions:
-- Time-dependent (non-equilibrium) integration scheme, specifically third-order Adams-Bashforth, to capture
-  transient oscillations
-- Self-consistent coupling of radiative transfer (two-stream grey atmosphere with Mie-theory cloud opacity)
-  to convective mixing (vertical diffusion with mixing-length parameterization) and microphysics (condensation/evaporation
-  with gravitational settling)
-- Condensation timescale (~10 s) much shorter than settling or thermal evolution timescales, enabling
-  rapid cloud response to supersaturation
-- Sufficiently deep vapor reservoir below the condensation level to allow episodic convective replenishment
-  after cloud dissipation
+- Time-dependent (non-equilibrium) integration scheme, specifically third-order Adams-Bashforth,
+  to capture transient oscillations
+- Self-consistent coupling of radiative transfer (two-stream grey atmosphere with
+  Mie-theory cloud opacity) to convective mixing (vertical diffusion with mixing-length
+  parameterization) and microphysics (condensation/evaporation with gravitational
+  settling)
+- Condensation timescale (~10 s) much shorter than settling or thermal evolution timescales,
+  enabling rapid cloud response to supersaturation
+- Sufficiently deep vapor reservoir below the condensation level to allow episodic
+  convective replenishment after cloud dissipation
 problem_structure:
-  objects: Vertical column of atmosphere parameterized by temperature profile T(z), vapor mixing ratio
-    q(z), and cloud mixing ratio q_c(z), coupled through radiative heating rates, convective diffusion
-    coefficients, and condensation/settling source terms.
-  unknown: Time-evolving temperature, vapor, and cloud profiles that reveal whether spontaneous variability
-    emerges from the coupled radiative-convective-microphysical system.
-  constraints: Hydrostatic equilibrium, grey radiative transfer with Rosseland-mean opacity, mixing-length
-    convection parameterization, Mie-theory cloud opacity, gravitational settling of cloud particles,
-    no latent heat release, no horizontal advection (1D geometry).
-  objective: Identify whether a self-consistent, time-dependent 1D model produces spontaneous atmospheric
-    variability (oscillations in cloud cover and temperature) without external forcing, and characterize
-    the mechanism and parameter dependence of that variability.
-  regime: Cool substellar atmospheres (brown dwarfs and directly imaged giant planets) where silicate
-    clouds form, radiative timescales are comparable to dynamical timescales, and the atmosphere is optically
-    thick enough for grey radiative transfer to be meaningful.
-  invariants: Total column mass is conserved; vapor mass is redistributed between gas phase and condensed
-    phase; energy is conserved through radiative heating/cooling and convective transport (latent heat
-    release neglected).
+  objects: Vertical column of atmosphere parameterized by temperature profile T(z),
+    vapor mixing ratio q(z), and cloud mixing ratio q_c(z), coupled through radiative
+    heating rates, convective diffusion coefficients, and condensation/settling source
+    terms.
+  unknown: Time-evolving temperature, vapor, and cloud profiles that reveal whether
+    spontaneous variability emerges from the coupled radiative-convective-microphysical
+    system.
+  constraints: Hydrostatic equilibrium, grey radiative transfer with Rosseland-mean
+    opacity, mixing-length convection parameterization, Mie-theory cloud opacity,
+    gravitational settling of cloud particles, no latent heat release, no horizontal
+    advection (1D geometry).
+  objective: Identify whether a self-consistent, time-dependent 1D model produces
+    spontaneous atmospheric variability (oscillations in cloud cover and temperature)
+    without external forcing, and characterize the mechanism and parameter dependence
+    of that variability.
+  regime: Cool substellar atmospheres (brown dwarfs and directly imaged giant planets)
+    where silicate clouds form, radiative timescales are comparable to dynamical timescales,
+    and the atmosphere is optically thick enough for grey radiative transfer to be
+    meaningful.
+  invariants: Total column mass is conserved; vapor mass is redistributed between
+    gas phase and condensed phase; energy is conserved through radiative heating/cooling
+    and convective transport (latent heat release neglected).
 failed_attempts:
-- approach: Radiative-convective equilibrium 1D models predicting static temperature-pressure profiles
+- approach: Radiative-convective equilibrium 1D models predicting static temperature-pressure
+    profiles
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Equilibrium models assume the atmosphere has settled into a steady state, which by construction
-    eliminates any time-dependent behavior; radiative cloud feedback is inherently a non-steady process
-    involving cycles of cloud formation, stratification, and dissipation that equilibrium solutions cannot
-    represent.
+  why_it_failed: Equilibrium models assume the atmosphere has settled into a steady
+    state, which by construction eliminates any time-dependent behavior; radiative
+    cloud feedback is inherently a non-steady process involving cycles of cloud formation,
+    stratification, and dissipation that equilibrium solutions cannot represent.
   span: s:005
-- approach: Local hydrodynamics simulations (Freytag+Jones, Allard+2012) showing gravity waves from convective-interior
-    interactions
+- approach: Local hydrodynamics simulations (Freytag+Jones, Allard+2012) showing gravity
+    waves from convective-interior interactions
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Local-scale hydrodynamics captured small-scale cloud patchiness driven by gravity waves,
-    but the dynamics at local scales differ substantially from global scales and cannot produce the large-scale
-    brightness variations needed to explain observed light curves.
+  why_it_failed: Local-scale hydrodynamics captured small-scale cloud patchiness driven
+    by gravity waves, but the dynamics at local scales differ substantially from global
+    scales and cannot produce the large-scale brightness variations needed to explain
+    observed light curves.
   span: s:004
-- approach: Absence of any global dynamical model with explicit cloud radiative feedback to atmospheric
-    flows
+- approach: Absence of any global dynamical model with explicit cloud radiative feedback
+    to atmospheric flows
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: No existing global dynamical model of brown dwarfs had explicitly implemented clouds
-    and their radiative feedback to atmospheric flows, leaving the key coupling between cloud opacity
-    and thermal structure untested in a self-consistent framework.
+  why_it_failed: No existing global dynamical model of brown dwarfs had explicitly
+    implemented clouds and their radiative feedback to atmospheric flows, leaving
+    the key coupling between cloud opacity and thermal structure untested in a self-consistent
+    framework.
   span: s:005
 operator_interface:
   requires:
-  - A system with at least two coupled state variables (e.g., opacity and thermal structure) linked by
-    a nonlinear feedback loop
-  - A slow depletion or removal process (settling, advection, diffusion) that is never perfectly balanced
-    by a fast replenishment process
-  - A stratification or stability criterion that can be toggled between convectively unstable and stable
-    by the feedback variable
+  - A system with at least two coupled state variables (e.g., opacity and thermal
+    structure) linked by a nonlinear feedback loop
+  - A slow depletion or removal process (settling, advection, diffusion) that is never
+    perfectly balanced by a fast replenishment process
+  - A stratification or stability criterion that can be toggled between convectively
+    unstable and stable by the feedback variable
   produces:
-  - Spontaneous, self-sustaining oscillations or chaotic variability in the coupled state variables without
-    external periodic forcing
-  - A predicted amplitude and timescale spectrum of variability determined by the ratio of depletion to
-    replenishment timescales
+  - Spontaneous, self-sustaining oscillations or chaotic variability in the coupled
+    state variables without external periodic forcing
+  - A predicted amplitude and timescale spectrum of variability determined by the
+    ratio of depletion to replenishment timescales
   conflicts_with:
-  - When the feedback variable saturates (e.g., opacity becomes so high the system is permanently opaque),
-    the settle-and-replenish cycle breaks down and the model enters an unphysical chaotic regime
-  - When the system is forced to equilibrium (steady-state assumption imposed), the operator cannot generate
-    variability by construction
+  - When the feedback variable saturates (e.g., opacity becomes so high the system
+    is permanently opaque), the settle-and-replenish cycle breaks down and the model
+    enters an unphysical chaotic regime
+  - When the system is forced to equilibrium (steady-state assumption imposed), the
+    operator cannot generate variability by construction
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'A nonlinear feedback loop between a slowly-varying structural variable and a fast transport
-    variable, where the structural variable modifies the stability criterion governing the transport variable,
-    creating a self-sustaining oscillation cycle (build-up → stabilization → depletion → destabilization
-    → re-build-up) that prevents the system from reaching equilibrium.
+  abstract_form: 'A nonlinear feedback loop between a slowly-varying structural variable
+    and a fast transport variable, where the structural variable modifies the stability
+    criterion governing the transport variable, creating a self-sustaining oscillation
+    cycle (build-up → stabilization → depletion → destabilization → re-build-up) that
+    prevents the system from reaching equilibrium.
 
     '
-  before_state: 'A system assumed to be in static radiative-convective (or analogous) equilibrium, where
-    a structural variable (e.g., opacity, density, concentration) is prescribed or held fixed, and the
-    transport variable (e.g., temperature, velocity, flux) is solved as a steady-state response.
+  before_state: 'A system assumed to be in static radiative-convective (or analogous)
+    equilibrium, where a structural variable (e.g., opacity, density, concentration)
+    is prescribed or held fixed, and the transport variable (e.g., temperature, velocity,
+    flux) is solved as a steady-state response.
 
     '
-  obstacle: 'The equilibrium assumption eliminates all time dependence, making it impossible to capture
-    spontaneous variability arising from the persistent imbalance between a slow depletion process and
-    a fast replenishment process mediated by the structural variable''s effect on stability.
+  obstacle: 'The equilibrium assumption eliminates all time dependence, making it
+    impossible to capture spontaneous variability arising from the persistent imbalance
+    between a slow depletion process and a fast replenishment process mediated by
+    the structural variable''s effect on stability.
 
     '
-  transformation: 'Replace the equilibrium solver with a time-dependent integrator that self-consistently
-    evolves both the structural variable and the transport variable forward in time, coupling them through
-    (1) the structural variable''s effect on local heating/cooling rates, (2) the resulting modification
-    of the stability criterion (lapse rate vs. adiabatic gradient), and (3) the stability-gated transport
+  transformation: 'Replace the equilibrium solver with a time-dependent integrator
+    that self-consistently evolves both the structural variable and the transport
+    variable forward in time, coupling them through (1) the structural variable''s
+    effect on local heating/cooling rates, (2) the resulting modification of the stability
+    criterion (lapse rate vs. adiabatic gradient), and (3) the stability-gated transport
     that either replenishes or starves the structural variable.
 
     '
-  invariant_exploited: 'The stability criterion (e.g., superadiabaticity sign) acts as a binary switch:
-    when the structural variable is high, the sub-layer is stabilized and transport is suppressed; when
-    it depletes, the layer destabilizes and transport resumes. This switch, combined with the timescale
-    separation between fast condensation/transport and slow settling, guarantees that the system cannot
-    settle into a fixed point—the depletion always outpaces replenishment until a threshold is crossed,
-    triggering a new cycle.
+  invariant_exploited: 'The stability criterion (e.g., superadiabaticity sign) acts
+    as a binary switch: when the structural variable is high, the sub-layer is stabilized
+    and transport is suppressed; when it depletes, the layer destabilizes and transport
+    resumes. This switch, combined with the timescale separation between fast condensation/transport
+    and slow settling, guarantees that the system cannot settle into a fixed point—the
+    depletion always outpaces replenishment until a threshold is crossed, triggering
+    a new cycle.
 
     '
-  cost_paid: '(1) Time-dependent integration is computationally more expensive than a single equilibrium
-    solve; (2) the grey/two-stream radiative approximation and mixing-length parameterization introduce
-    systematic errors in heating rates; (3) the 1D column geometry cannot capture horizontal advection
-    or global circulation that would modulate local variability; (4) latent heat release and wavelength-dependent
+  cost_paid: '(1) Time-dependent integration is computationally more expensive than
+    a single equilibrium solve; (2) the grey/two-stream radiative approximation and
+    mixing-length parameterization introduce systematic errors in heating rates; (3)
+    the 1D column geometry cannot capture horizontal advection or global circulation
+    that would modulate local variability; (4) latent heat release and wavelength-dependent
     opacity effects are neglected.
 
     '
   preconditions:
-  - At least two state variables coupled by a nonlinear feedback where one variable modifies the stability
-    criterion of the other
-  - A timescale separation between a fast formation/transport process and a slow depletion/removal process
-  - A stability threshold (e.g., adiabatic gradient) that can be crossed in both directions by the feedback
-    variable
-  - Sufficient energy or entropy reservoir to sustain repeated cycling (the system must not exhaust its
-    driving potential)
+  - At least two state variables coupled by a nonlinear feedback where one variable
+    modifies the stability criterion of the other
+  - A timescale separation between a fast formation/transport process and a slow depletion/removal
+    process
+  - A stability threshold (e.g., adiabatic gradient) that can be crossed in both directions
+    by the feedback variable
+  - Sufficient energy or entropy reservoir to sustain repeated cycling (the system
+    must not exhaust its driving potential)
   failure_modes:
-  - When the structural variable saturates at a maximum (e.g., opacity becomes permanently high), the
-    cycling breaks down and the system enters a static opaque or chaotic regime
-  - When the timescale separation vanishes (depletion and replenishment rates become comparable), oscillations
-    damp and the system returns to a quasi-steady state
-  - When the feedback is purely damping (structural variable increase suppresses the driver that creates
-    it, with no overshoot), the system monotonically relaxes to equilibrium rather than oscillating
-  - In multi-dimensional settings, horizontal advection can synchronize or desynchronize local oscillators,
-    destroying the coherent global variability predicted by the 1D model
+  - When the structural variable saturates at a maximum (e.g., opacity becomes permanently
+    high), the cycling breaks down and the system enters a static opaque or chaotic
+    regime
+  - When the timescale separation vanishes (depletion and replenishment rates become
+    comparable), oscillations damp and the system returns to a quasi-steady state
+  - When the feedback is purely damping (structural variable increase suppresses the
+    driver that creates it, with no overshoot), the system monotonically relaxes to
+    equilibrium rather than oscillating
+  - In multi-dimensional settings, horizontal advection can synchronize or desynchronize
+    local oscillators, destroying the coherent global variability predicted by the
+    1D model
 sources:
 - id: ARXIV-1809.06467
-  title: Atmospheric variability driven by radiative cloud feedback in brown dwarfs and directly imaged
-    extrasolar giant planets
+  title: Atmospheric variability driven by radiative cloud feedback in brown dwarfs
+    and directly imaged extrasolar giant planets
   url: https://arxiv.org/abs/1809.06467
 solves:
 - P-atmospheric-variability-driven-by-radiative-cloud-feedba
@@ -201,6 +223,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

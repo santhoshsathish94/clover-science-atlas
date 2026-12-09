@@ -12,137 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 4390b858b37a69ca81911bc69c6a207cfafee5c653dfc6631aab4719d580a386
-one_sentence_insight: Confining interconversion reactions to the dilute phase steepens the diffusive gradient
-  around droplets, accelerating Ostwald ripening by an arbitrarily large factor while preserving the R
-  ~ t^(1/3) scaling law.
-the_trick: 'The key move is spatial segregation of chemical activity: reactions that interconvert sticky
-  and nonsticky molecules are restricted exclusively to the dilute phase (s_l = 0), never inside dense
-  droplets. This creates a reaction-diffusion lengthscale ℓ_g that steepens the sticky-molecule concentration
-  gradient near droplet interfaces, enhancing the effective diffusion constant to D_eff = (1 + k_s→ns
-  / k_ns→s) D_g. Because reactions never consume sticky material inside droplets, the only effect is a
-  boosted supply flux toward growing droplets, yielding acceleration without altering the conservation-law
-  exponent.'
-counterfactual: If reactions proceed inside droplets (s_l > 0), they convert sticky phase-separating material
-  into inert nonsticky material, directly opposing droplet growth and triggering size control or arrested
-  ripening instead of acceleration. The acceleration mechanism collapses because the dense-phase reaction
-  term cancels the very growth the steepened gradient was meant to promote.
+one_sentence_insight: Confining interconversion reactions to the dilute phase steepens
+  the diffusive gradient around droplets, accelerating Ostwald ripening by an arbitrarily
+  large factor while preserving the R ~ t^(1/3) scaling law.
+the_trick: 'The key move is spatial segregation of chemical activity: reactions that
+  interconvert sticky and nonsticky molecules are restricted exclusively to the dilute
+  phase (s_l = 0), never inside dense droplets. This creates a reaction-diffusion
+  lengthscale ℓ_g that steepens the sticky-molecule concentration gradient near droplet
+  interfaces, enhancing the effective diffusion constant to D_eff = (1 + k_s→ns /
+  k_ns→s) D_g. Because reactions never consume sticky material inside droplets, the
+  only effect is a boosted supply flux toward growing droplets, yielding acceleration
+  without altering the conservation-law exponent.'
+counterfactual: If reactions proceed inside droplets (s_l > 0), they convert sticky
+  phase-separating material into inert nonsticky material, directly opposing droplet
+  growth and triggering size control or arrested ripening instead of acceleration.
+  The acceleration mechanism collapses because the dense-phase reaction term cancels
+  the very growth the steepened gradient was meant to promote.
 enabling_conditions:
-- Reactions must be excluded from the dense phase (s_l = 0), so sticky material inside droplets is never
-  converted to nonsticky form.
-- Dense-phase reaction rate must satisfy s_l ℓ_l² / D_g ≪ (φ_s^∞ − φ_s,g^L) and s_l ℓ_l² / D_g ≪ (1 +
-  ℓ_g/ℓ_l)(λ_s,g / ℓ_g).
-- System size must be large enough to reach R ≫ ℓ_l, ℓ_g so the Lifshitz-Slyozov asymptotic regime applies.
-- Effective supersaturation must remain positive (φ_eff^∞ − φ_s,g^∘ > 0) to permit net droplet growth.
+- Reactions must be excluded from the dense phase (s_l = 0), so sticky material inside
+  droplets is never converted to nonsticky form.
+- Dense-phase reaction rate must satisfy s_l ℓ_l² / D_g ≪ (φ_s^∞ − φ_s,g^L) and s_l
+  ℓ_l² / D_g ≪ (1 + ℓ_g/ℓ_l)(λ_s,g / ℓ_g).
+- System size must be large enough to reach R ≫ ℓ_l, ℓ_g so the Lifshitz-Slyozov asymptotic
+  regime applies.
+- Effective supersaturation must remain positive (φ_eff^∞ − φ_s,g^∘ > 0) to permit
+  net droplet growth.
 problem_structure:
-  objects: A binary mixture of sticky (phase-separating) and nonsticky (inert) molecular species dispersed
-    in a dilute phase, with droplets of the sticky species embedded in a supersaturated background. Chemical
-    catalysts consume fixed fuel concentrations to drive interconversion reactions between the two species,
-    characterized by rate constants k_s→ns and k_ns→s.
-  unknown: The effective diffusion constant D_eff governing the Lifshitz-Slyozov coarsening prefactor,
-    and the conditions under which activity accelerates rather than arrests ripening.
-  constraints: Total concentration φ_s + φ_ns is conserved by interconversion reactions, locking the coarsening
-    exponent at R ~ t^(1/3). Reactions inside droplets (s_l > 0) convert sticky to nonsticky material,
-    opposing growth. The Lifshitz-Slyozov asymptotic regime requires R ≫ ℓ_l, ℓ_g.
-  objective: Identify the regime and spatial localization of chemical activity that maximizes the ripening
-    rate prefactor while preserving the conservation-law scaling exponent.
-  regime: Late-stage Lifshitz-Slyozov coarsening in three dimensions, where droplet radius R greatly exceeds
-    both the dense-phase reaction lengthscale ℓ_l and the dilute-phase reaction-diffusion lengthscale
-    ℓ_g.
-  invariants: Total molecular concentration φ_s + φ_ns is strictly conserved regardless of reaction activity,
-    which enforces the R³ ∝ t scaling law and restricts tunability to the rate prefactor only.
+  objects: A binary mixture of sticky (phase-separating) and nonsticky (inert) molecular
+    species dispersed in a dilute phase, with droplets of the sticky species embedded
+    in a supersaturated background. Chemical catalysts consume fixed fuel concentrations
+    to drive interconversion reactions between the two species, characterized by rate
+    constants k_s→ns and k_ns→s.
+  unknown: The effective diffusion constant D_eff governing the Lifshitz-Slyozov coarsening
+    prefactor, and the conditions under which activity accelerates rather than arrests
+    ripening.
+  constraints: Total concentration φ_s + φ_ns is conserved by interconversion reactions,
+    locking the coarsening exponent at R ~ t^(1/3). Reactions inside droplets (s_l
+    > 0) convert sticky to nonsticky material, opposing growth. The Lifshitz-Slyozov
+    asymptotic regime requires R ≫ ℓ_l, ℓ_g.
+  objective: Identify the regime and spatial localization of chemical activity that
+    maximizes the ripening rate prefactor while preserving the conservation-law scaling
+    exponent.
+  regime: Late-stage Lifshitz-Slyozov coarsening in three dimensions, where droplet
+    radius R greatly exceeds both the dense-phase reaction lengthscale ℓ_l and the
+    dilute-phase reaction-diffusion lengthscale ℓ_g.
+  invariants: Total molecular concentration φ_s + φ_ns is strictly conserved regardless
+    of reaction activity, which enforces the R³ ∝ t scaling law and restricts tunability
+    to the rate prefactor only.
 failed_attempts:
 - approach: Passive Ostwald ripening without chemical activity
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Passive Lifshitz-Slyozov ripening is thermodynamically inevitable but inherently too
-    slow to meet biological timing requirements, such as pyrenoid recoarsening after cell division in
-    algae.
+  why_it_failed: Passive Lifshitz-Slyozov ripening is thermodynamically inevitable
+    but inherently too slow to meet biological timing requirements, such as pyrenoid
+    recoarsening after cell division in algae.
   span: s:004
 - approach: Activity-driven reactions allowed inside dense droplets (s_l > 0)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Reactions inside droplets convert sticky phase-separating material into inert nonsticky
-    material, which directly opposes growth and triggers size control, Turing patterns, or arrested ripening
-    rather than acceleration.
+  why_it_failed: Reactions inside droplets convert sticky phase-separating material
+    into inert nonsticky material, which directly opposes growth and triggers size
+    control, Turing patterns, or arrested ripening rather than acceleration.
   span: s:018
 - approach: Attempting to beat the R ~ t^(1/3) scaling exponent via activity
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Mass conservation of total concentration φ_s + φ_ns is unaffected by interconversion
-    reactions, making the t^(1/3) exponent an inviolable constraint; only the prefactor can be tuned,
-    not the exponent itself.
+  why_it_failed: Mass conservation of total concentration φ_s + φ_ns is unaffected
+    by interconversion reactions, making the t^(1/3) exponent an inviolable constraint;
+    only the prefactor can be tuned, not the exponent itself.
   span: s:019
 operator_interface:
   requires:
-  - A conserved total concentration field split into an active (transporting) and an inert (non-transporting)
-    species
-  - Spatial separation of interconversion reactions from the dense-phase interior (reaction zone excluded
-    from dense phase)
+  - A conserved total concentration field split into an active (transporting) and
+    an inert (non-transporting) species
+  - Spatial separation of interconversion reactions from the dense-phase interior
+    (reaction zone excluded from dense phase)
   - A pre-existing coarsening instability with a known passive scaling exponent
-  - System size large enough that the characteristic domain radius exceeds both reaction-diffusion lengthscales
+  - System size large enough that the characteristic domain radius exceeds both reaction-diffusion
+    lengthscales
   produces:
-  - An enhanced effective transport coefficient tunable by the ratio of forward to reverse reaction rates
-  - Preservation of the original coarsening scaling exponent with an arbitrarily large prefactor
-  - A reaction-diffusion lengthscale that sets the minimum domain size for the enhanced regime
+  - An enhanced effective transport coefficient tunable by the ratio of forward to
+    reverse reaction rates
+  - Preservation of the original coarsening scaling exponent with an arbitrarily large
+    prefactor
+  - A reaction-diffusion lengthscale that sets the minimum domain size for the enhanced
+    regime
   conflicts_with:
-  - Reactions occurring inside the dense phase (triggers size control or arrested coarsening)
+  - Reactions occurring inside the dense phase (triggers size control or arrested
+    coarsening)
   - System size below the reaction-diffusion lengthscale (enhancement regime inaccessible)
   - Effective supersaturation driven to zero or negative by reaction stoichiometry
-  - Coalescence-dominated regimes where the same scaling exponent masks diffusive transport
+  - Coalescence-dominated regimes where the same scaling exponent masks diffusive
+    transport
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'Spatially segregating a bidirectional interconversion reaction to the low-density phase
-    of a two-phase system steepens the concentration gradient of the transporting species toward growing
-    domains, multiplicatively enhancing the effective transport coefficient while preserving the conservation-law-imposed
+  abstract_form: 'Spatially segregating a bidirectional interconversion reaction to
+    the low-density phase of a two-phase system steepens the concentration gradient
+    of the transporting species toward growing domains, multiplicatively enhancing
+    the effective transport coefficient while preserving the conservation-law-imposed
     coarsening exponent.
 
     '
-  before_state: 'A two-phase system where a conserved total concentration field undergoes passive coarsening
-    governed by a fixed transport coefficient; interconversion reactions (if present) operate uniformly
-    in both phases, and the coarsening rate is set solely by the bare diffusivity.
+  before_state: 'A two-phase system where a conserved total concentration field undergoes
+    passive coarsening governed by a fixed transport coefficient; interconversion
+    reactions (if present) operate uniformly in both phases, and the coarsening rate
+    is set solely by the bare diffusivity.
 
     '
-  obstacle: 'Conservation of total concentration rigidly fixes the coarsening scaling exponent, leaving
-    only the prefactor tunable; reactions inside the dense phase convert the transporting species into
-    an inert form, opposing domain growth and triggering arrested coarsening or size control rather than
-    acceleration.
+  obstacle: 'Conservation of total concentration rigidly fixes the coarsening scaling
+    exponent, leaving only the prefactor tunable; reactions inside the dense phase
+    convert the transporting species into an inert form, opposing domain growth and
+    triggering arrested coarsening or size control rather than acceleration.
 
     '
-  transformation: 'Confine interconversion reactions exclusively to the dilute phase so that the forward
-    reaction steepens the concentration gradient of the transporting species near domain interfaces (enhancing
-    diffusive flux inward) while the reverse reaction replenishes it, yielding an effective transport
-    coefficient D_eff = (1 + k_forward/k_reverse) × D_bare, with the dense-phase reaction rate driven
-    to zero.
+  transformation: 'Confine interconversion reactions exclusively to the dilute phase
+    so that the forward reaction steepens the concentration gradient of the transporting
+    species near domain interfaces (enhancing diffusive flux inward) while the reverse
+    reaction replenishes it, yielding an effective transport coefficient D_eff = (1
+    + k_forward/k_reverse) × D_bare, with the dense-phase reaction rate driven to
+    zero.
 
     '
-  invariant_exploited: 'Conservation of total concentration (sum of active and inert species) is invariant
-    under interconversion, so the coarsening exponent R ~ t^(1/3) is preserved; the ratio k_forward/k_reverse
-    acts as a dimensionless gain factor on the transport prefactor without violating this conservation
-    law.
+  invariant_exploited: 'Conservation of total concentration (sum of active and inert
+    species) is invariant under interconversion, so the coarsening exponent R ~ t^(1/3)
+    is preserved; the ratio k_forward/k_reverse acts as a dimensionless gain factor
+    on the transport prefactor without violating this conservation law.
 
     '
-  cost_paid: 'Energy consumed by sustained catalytic fuel cycling; a minimum system size (R >> reaction-diffusion
-    lengthscale) must be reached before the enhanced regime activates; the dense-phase reaction rate must
-    be suppressed below a threshold set by the interfacial tension and domain size, imposing a spatial
-    selectivity constraint on the reaction zone.
+  cost_paid: 'Energy consumed by sustained catalytic fuel cycling; a minimum system
+    size (R >> reaction-diffusion lengthscale) must be reached before the enhanced
+    regime activates; the dense-phase reaction rate must be suppressed below a threshold
+    set by the interfacial tension and domain size, imposing a spatial selectivity
+    constraint on the reaction zone.
 
     '
   preconditions:
-  - Two species exist that differ in their phase-separating propensity (one "sticky," one "inert")
-  - Interconversion reactions can be spatially restricted to the dilute phase (dense-phase reaction rate
-    negligible)
-  - The system is sufficiently large that domain radii exceed both the dilute-phase and dense-phase reaction-diffusion
-    lengthscales
-  - Effective supersaturation remains positive after accounting for reaction-driven depletion
+  - Two species exist that differ in their phase-separating propensity (one "sticky,"
+    one "inert")
+  - Interconversion reactions can be spatially restricted to the dilute phase (dense-phase
+    reaction rate negligible)
+  - The system is sufficiently large that domain radii exceed both the dilute-phase
+    and dense-phase reaction-diffusion lengthscales
+  - Effective supersaturation remains positive after accounting for reaction-driven
+    depletion
   failure_modes:
-  - Reactions penetrate the dense phase, converting the transporting species into inert material and causing
-    arrested coarsening or size control instead of acceleration
-  - System too small to reach the asymptotic regime where domain radii exceed reaction-diffusion lengthscales,
-    leaving the enhancement invisible
-  - Effective supersaturation driven to zero or negative by reaction stoichiometry, preventing net domain
-    growth entirely
-  - Coalescence dominates over diffusive transport, masking the enhancement since coalescence shares the
-    same scaling exponent but a different rate law
+  - Reactions penetrate the dense phase, converting the transporting species into
+    inert material and causing arrested coarsening or size control instead of acceleration
+  - System too small to reach the asymptotic regime where domain radii exceed reaction-diffusion
+    lengthscales, leaving the enhancement invisible
+  - Effective supersaturation driven to zero or negative by reaction stoichiometry,
+    preventing net domain growth entirely
+  - Coalescence dominates over diffusive transport, masking the enhancement since
+    coalescence shares the same scaling exponent but a different rate law
 sources:
 - id: ARXIV-2506.04493
   title: Accelerated Ostwald ripening by chemical activity
@@ -187,6 +208,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

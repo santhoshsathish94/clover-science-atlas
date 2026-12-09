@@ -12,143 +12,170 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: c39d923468c49b636ef8956228bc2ac17e7f0ebf39f63ab00366b8bdf5db3ed9
-one_sentence_insight: A single quantum dot in a near-unity-beta microcavity binds two incoming photons
-  into a temporal bound state, directly observed via photon-number-resolved delay measurements.
-the_trick: Tune a quantum dot into a high-finesse one-sided open Fabry–Pérot cavity so the Purcell-enhanced
-  decay rate Γ dominates all loss channels (β = 0.934), making the emitter a deterministic, strongly nonlinear
-  scatterer. Then use photon-number-resolved Hanbury Brown–Twiss detection with superconducting nanowire
-  detectors to separate the distinct scattering delays and pulse-width ratios for one-, two-, and three-photon
+one_sentence_insight: A single quantum dot in a near-unity-beta microcavity binds
+  two incoming photons into a temporal bound state, directly observed via photon-number-resolved
+  delay measurements.
+the_trick: Tune a quantum dot into a high-finesse one-sided open Fabry–Pérot cavity
+  so the Purcell-enhanced decay rate Γ dominates all loss channels (β = 0.934), making
+  the emitter a deterministic, strongly nonlinear scatterer. Then use photon-number-resolved
+  Hanbury Brown–Twiss detection with superconducting nanowire detectors to separate
+  the distinct scattering delays and pulse-width ratios for one-, two-, and three-photon
   components, revealing the bound-state fingerprint.
-counterfactual: Without near-unity β, most photons would leak into loss channels rather than interacting
-  with the emitter, washing out the photon-number-dependent nonlinear response. Without photon-number-resolved
-  detection, the distinct delays for one-, two-, and three-photon components would average together, erasing
-  the bound-state signature entirely.
+counterfactual: Without near-unity β, most photons would leak into loss channels rather
+  than interacting with the emitter, washing out the photon-number-dependent nonlinear
+  response. Without photon-number-resolved detection, the distinct delays for one-,
+  two-, and three-photon components would average together, erasing the bound-state
+  signature entirely.
 enabling_conditions:
-- Near-unity beta-factor (β = 0.934) achieved by lateral nano-positioning of the quantum dot relative
-  to the cavity optical axis
-- Open-access tunable Fabry–Pérot microcavity with bottom DBR mirror nearly 100% reflective (κ_loss/(2π)
-  ≤ 0.72 GHz)
-- InGaAs quantum dot in n-i-p diode heterostructure enabling DC-Stark tuning into resonance
-- Weak coherent Gaussian pulses with average photon number n̄ ≪ 1 to stay in the unsaturated regime (n̄_c
-  = 0.1338)
-- Superconducting nanowire single-photon detectors providing photon-number resolution in HBT geometry
-- Cryogenic operation with ultra-low-loss optics and precise spectral tuning of cavity and emitter
+- Near-unity beta-factor (β = 0.934) achieved by lateral nano-positioning of the quantum
+  dot relative to the cavity optical axis
+- Open-access tunable Fabry–Pérot microcavity with bottom DBR mirror nearly 100% reflective
+  (κ_loss/(2π) ≤ 0.72 GHz)
+- InGaAs quantum dot in n-i-p diode heterostructure enabling DC-Stark tuning into
+  resonance
+- Weak coherent Gaussian pulses with average photon number n̄ ≪ 1 to stay in the unsaturated
+  regime (n̄_c = 0.1338)
+- Superconducting nanowire single-photon detectors providing photon-number resolution
+  in HBT geometry
+- Cryogenic operation with ultra-low-loss optics and precise spectral tuning of cavity
+  and emitter
 problem_structure:
-  objects: A single two-level quantum emitter (quantum dot) coupled to a one-sided open Fabry–Pérot microcavity
-    mode; incoming weak coherent Gaussian optical pulses; photon-number-resolved detection operators (G^(1),
-    G^(2), G^(3) correlation functions).
-  unknown: The photon-number-resolved Wigner delay (group delay) and pulse-width ratio for one-, two-,
-    and three-photon scattering components, which encode the presence or absence of photon–photon bound
-    states mediated by the emitter.
-  constraints: The emitter must saturate at sub-photon-per-lifetime powers (n̄ ≪ n̄_c = 1/(8β)); β must
-    be near unity so cavity decay is channeled through the emitter; the emitter linewidth γ must be much
-    smaller than the Purcell-enhanced rate Γ; the bare cavity Wigner delay must be independently characterized
-    and subtracted; input pulses must be longer than the emitter lifetime (σΓ ≫ 1) to stay in the Gaussian
-    approximation regime.
-  objective: Resolve photon-number-dependent scattering delays and pulse-shape distortions that match
-    analytical predictions from the single-photon and two-photon scattering matrices derived from the
-    Jaynes–Cummings Hamiltonian, confirming a temporal photonic bound state.
-  regime: Strong-coupling cavity QED in the weak-excitation limit (n̄ ≪ 1), near-unity β regime, resonant
-    excitation, cryogenic temperatures, single artificial atom in a confined optical mode.
-  invariants: The total cavity loss rate κ, the Purcell-enhanced decay rate Γ, the coupling rate g, and
-    the β-factor are fixed by cavity-emitter geometry and remain constant during measurement; the bare
-    cavity Wigner delay Δτ_C = 4/κ serves as a fixed reference for subtracting non-interacting contributions.
+  objects: A single two-level quantum emitter (quantum dot) coupled to a one-sided
+    open Fabry–Pérot microcavity mode; incoming weak coherent Gaussian optical pulses;
+    photon-number-resolved detection operators (G^(1), G^(2), G^(3) correlation functions).
+  unknown: The photon-number-resolved Wigner delay (group delay) and pulse-width ratio
+    for one-, two-, and three-photon scattering components, which encode the presence
+    or absence of photon–photon bound states mediated by the emitter.
+  constraints: The emitter must saturate at sub-photon-per-lifetime powers (n̄ ≪ n̄_c
+    = 1/(8β)); β must be near unity so cavity decay is channeled through the emitter;
+    the emitter linewidth γ must be much smaller than the Purcell-enhanced rate Γ;
+    the bare cavity Wigner delay must be independently characterized and subtracted;
+    input pulses must be longer than the emitter lifetime (σΓ ≫ 1) to stay in the
+    Gaussian approximation regime.
+  objective: Resolve photon-number-dependent scattering delays and pulse-shape distortions
+    that match analytical predictions from the single-photon and two-photon scattering
+    matrices derived from the Jaynes–Cummings Hamiltonian, confirming a temporal photonic
+    bound state.
+  regime: Strong-coupling cavity QED in the weak-excitation limit (n̄ ≪ 1), near-unity
+    β regime, resonant excitation, cryogenic temperatures, single artificial atom
+    in a confined optical mode.
+  invariants: The total cavity loss rate κ, the Purcell-enhanced decay rate Γ, the
+    coupling rate g, and the β-factor are fixed by cavity-emitter geometry and remain
+    constant during measurement; the bare cavity Wigner delay Δτ_C = 4/κ serves as
+    a fixed reference for subtracting non-interacting contributions.
 failed_attempts:
 - approach: Two-sided cavity geometry for photon–photon interaction
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: In a two-sided cavity, half the light escapes through the back mirror without ever encountering
-    the atom, diluting the nonlinear interaction and preventing the β-factor from approaching unity, which
-    is essential for strong photon–photon coupling mediated by a single emitter.
+  why_it_failed: In a two-sided cavity, half the light escapes through the back mirror
+    without ever encountering the atom, diluting the nonlinear interaction and preventing
+    the β-factor from approaching unity, which is essential for strong photon–photon
+    coupling mediated by a single emitter.
   span: s:011
-- approach: Detection without photon-number resolution (standard HBT without number-resolving detectors)
+- approach: Detection without photon-number resolution (standard HBT without number-resolving
+    detectors)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without photon-number resolution, the distinct scattering delays for one-, two-, and
-    three-photon components would be averaged together in the measurement, erasing the bound-state fingerprint
-    that manifests as progressively shorter delays for higher photon numbers.
+  why_it_failed: Without photon-number resolution, the distinct scattering delays
+    for one-, two-, and three-photon components would be averaged together in the
+    measurement, erasing the bound-state fingerprint that manifests as progressively
+    shorter delays for higher photon numbers.
   span: s:022
-- approach: Operating with emitter linewidth γ comparable to or larger than the Purcell-enhanced rate
-    Γ
+- approach: Operating with emitter linewidth γ comparable to or larger than the Purcell-enhanced
+    rate Γ
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The bound-state mechanism requires γ ≪ Γ so that the emitter acts as a strongly nonlinear
-    scatterer; if γ is too large, the photon–photon interaction is weakened relative to cavity loss and
-    the nonlinear response fades into the linear regime.
+  why_it_failed: The bound-state mechanism requires γ ≪ Γ so that the emitter acts
+    as a strongly nonlinear scatterer; if γ is too large, the photon–photon interaction
+    is weakened relative to cavity loss and the nonlinear response fades into the
+    linear regime.
   span: s:016
 operator_interface:
   requires:
-  - A two-level quantum scatterer coupled to a confined mode with near-unity branching ratio β → 1 (β
-    ≳ 0.9)
-  - Input signal in the weak-excitation regime (mean quanta per pulse n̄ ≪ n̄_c = 1/(8β))
+  - A two-level quantum scatterer coupled to a confined mode with near-unity branching
+    ratio β → 1 (β ≳ 0.9)
+  - Input signal in the weak-excitation regime (mean quanta per pulse n̄ ≪ n̄_c =
+    1/(8β))
   - Detection capable of resolving individual quanta (photon-number-resolved or equivalent)
-  - Emitter linewidth γ ≪ Purcell-enhanced decay rate Γ, with cavity loss κ well-characterized for background
-    subtraction
+  - Emitter linewidth γ ≪ Purcell-enhanced decay rate Γ, with cavity loss κ well-characterized
+    for background subtraction
   produces:
-  - Photon-number-resolved group delays and pulse-width ratios distinguishing single-, two-, and three-quantum
-    scattering components
-  - Analytical scattering-matrix predictions (delays, correlations) parameterized by Γ and κ
-  - A verified bound-state signature (shorter delay for correlated pairs than for single quanta)
+  - Photon-number-resolved group delays and pulse-width ratios distinguishing single-,
+    two-, and three-quantum scattering components
+  - Analytical scattering-matrix predictions (delays, correlations) parameterized
+    by Γ and κ
+  - A verified bound-state signature (shorter delay for correlated pairs than for
+    single quanta)
   conflicts_with:
-  - Input pulse duration too short (σΓ ≲ 1) causing higher-order spectral distortion beyond Gaussian approximation
-  - Mean excitation number n̄ approaching or exceeding saturation threshold n̄_c = 1/(8β), washing out
-    nonlinear response
-  - Branching ratio β significantly below unity, reducing effective interaction strength relative to loss
+  - Input pulse duration too short (σΓ ≲ 1) causing higher-order spectral distortion
+    beyond Gaussian approximation
+  - Mean excitation number n̄ approaching or exceeding saturation threshold n̄_c =
+    1/(8β), washing out nonlinear response
+  - Branching ratio β significantly below unity, reducing effective interaction strength
+    relative to loss
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Confining a propagating field into a single-mode resonator coupled to a saturable two-level
-    scatterer with near-unity emission branching ratio converts linear propagation into a strongly nonlinear,
-    photon-number-dependent scattering channel whose distinct temporal signatures are resolvable via number-resolved
+  abstract_form: 'Confining a propagating field into a single-mode resonator coupled
+    to a saturable two-level scatterer with near-unity emission branching ratio converts
+    linear propagation into a strongly nonlinear, photon-number-dependent scattering
+    channel whose distinct temporal signatures are resolvable via number-resolved
     detection.
 
     '
-  before_state: 'A weak coherent field of indistinguishable quanta propagating through a linear, low-loss
-    channel where each quantum scatters independently and identically, producing no measurable interaction
-    between quanta.
+  before_state: 'A weak coherent field of indistinguishable quanta propagating through
+    a linear, low-loss channel where each quantum scatters independently and identically,
+    producing no measurable interaction between quanta.
 
     '
-  obstacle: 'Parallel loss channels (β ≪ 1) dilute the interaction so that most quanta bypass the nonlinear
-    scatterer entirely, and number-blind detection averages distinct multi-quantum responses into a single
-    indistinguishable signal, erasing any bound-state or correlation fingerprint.
+  obstacle: 'Parallel loss channels (β ≪ 1) dilute the interaction so that most quanta
+    bypass the nonlinear scatterer entirely, and number-blind detection averages distinct
+    multi-quantum responses into a single indistinguishable signal, erasing any bound-state
+    or correlation fingerprint.
 
     '
-  transformation: '(1) Confine the field into a single-mode open resonator with one mirror nearly opaque
-    so that the branching ratio β = Γ/(Γ + κ_loss) approaches unity, forcing essentially every quantum
-    through the two-level scatterer. (2) Operate in the weak-excitation regime (n̄ ≪ n̄_c) so the scatterer
-    remains in the few-quantum nonlinear response. (3) Apply number-resolved correlation detection (G^(1),
-    G^(2), G^(3)) to decompose the scattered output into photon-number-resolved delay and pulse-width
-    components, each matching a distinct pole of the multi-quantum scattering matrix.
+  transformation: '(1) Confine the field into a single-mode open resonator with one
+    mirror nearly opaque so that the branching ratio β = Γ/(Γ + κ_loss) approaches
+    unity, forcing essentially every quantum through the two-level scatterer. (2)
+    Operate in the weak-excitation regime (n̄ ≪ n̄_c) so the scatterer remains in
+    the few-quantum nonlinear response. (3) Apply number-resolved correlation detection
+    (G^(1), G^(2), G^(3)) to decompose the scattered output into photon-number-resolved
+    delay and pulse-width components, each matching a distinct pole of the multi-quantum
+    scattering matrix.
 
     '
-  invariant_exploited: 'The two-level system''s saturation nonlinearity: once a single quantum occupies
-    the emitter, subsequent quanta scatter differently (phase-shifted, delayed), creating a photon-number-dependent
-    effective potential. The poles of the one- and two-quantum scattering matrices (at −iΓ/2 and λ_±)
-    encode distinct group delays that are invariant under the scattering process and directly observable
+  invariant_exploited: 'The two-level system''s saturation nonlinearity: once a single
+    quantum occupies the emitter, subsequent quanta scatter differently (phase-shifted,
+    delayed), creating a photon-number-dependent effective potential. The poles of
+    the one- and two-quantum scattering matrices (at −iΓ/2 and λ_±) encode distinct
+    group delays that are invariant under the scattering process and directly observable
     in the temporal domain.
 
     '
-  cost_paid: 'Requires cryogenic operation, ultra-high-finesse low-loss optics, precise spectral tuning
-    of emitter to cavity resonance, and nanometer-scale positioning accuracy. The weak-excitation constraint
-    (n̄ ≪ 1/(8β)) limits throughput to the single-quantum-per-pulse regime. Detection requires photon-number-resolving
-    hardware with sub-picosecond timing resolution.
+  cost_paid: 'Requires cryogenic operation, ultra-high-finesse low-loss optics, precise
+    spectral tuning of emitter to cavity resonance, and nanometer-scale positioning
+    accuracy. The weak-excitation constraint (n̄ ≪ 1/(8β)) limits throughput to the
+    single-quantum-per-pulse regime. Detection requires photon-number-resolving hardware
+    with sub-picosecond timing resolution.
 
     '
   preconditions:
-  - A two-level quantum system with resolvable transition frequency tunable into resonance with a confined
-    mode
+  - A two-level quantum system with resolvable transition frequency tunable into resonance
+    with a confined mode
   - Cavity branching ratio β close to unity (β ≳ 0.9) so that loss channels are negligible
   - Emitter linewidth γ much smaller than Purcell-enhanced rate Γ (γ ≪ Γ)
-  - Input pulse bandwidth narrow enough that σΓ ≫ 1 (adiabatic/Gaussian approximation valid)
-  - Detection system capable of resolving individual quanta and their arrival-time correlations
+  - Input pulse bandwidth narrow enough that σΓ ≫ 1 (adiabatic/Gaussian approximation
+    valid)
+  - Detection system capable of resolving individual quanta and their arrival-time
+    correlations
   failure_modes:
-  - If β drops below ~0.5, parallel loss dominates and the nonlinear interaction is washed out; multi-quantum
-    delays converge to the linear limit
-  - If n̄ ≥ n̄_c = 1/(8β), the emitter saturates and higher-photon-number components become indistinguishable
-    from the classical linear response
-  - If the input pulse is too broadband (σΓ ≲ 1), the Gaussian-pulse approximation breaks down and higher-order
-    spectral distortion corrupts delay extraction
-  - If emitter spectral diffusion or dephasing broadens γ beyond Γ, the Purcell advantage is lost and
-    the scattering matrix poles shift unpredictably
+  - If β drops below ~0.5, parallel loss dominates and the nonlinear interaction is
+    washed out; multi-quantum delays converge to the linear limit
+  - If n̄ ≥ n̄_c = 1/(8β), the emitter saturates and higher-photon-number components
+    become indistinguishable from the classical linear response
+  - If the input pulse is too broadband (σΓ ≲ 1), the Gaussian-pulse approximation
+    breaks down and higher-order spectral distortion corrupts delay extraction
+  - If emitter spectral diffusion or dephasing broadens γ beyond Γ, the Purcell advantage
+    is lost and the scattering matrix poles shift unpredictably
 sources:
 - id: ARXIV-2205.03309
   title: Direct observation of photon bound states using a single artificial atom
@@ -194,6 +221,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

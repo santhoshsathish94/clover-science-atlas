@@ -12,149 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 782ca66b74db657797a4c4aaf910f6518f93c8ca0a68d1b109e9a1f55ebcdd94
-one_sentence_insight: Multilevel atoms in ordered 2D arrays can exhibit directional superradiance at achievable
-  lattice spacings because long-wavelength transitions enable subwavelength geometry and effective few-level
-  reductions.
-the_trick: Exploit decay-rate hierarchies and Clebsch-Gordan selection rules to collapse each atom's complex
-  multilevel structure into an effective few-level toy model, then apply a second-order cumulant expansion
-  that truncates the operator hierarchy at O(N³) cost instead of exponential scaling. Combine these two
-  reductions with a directional superradiance criterion derived from eigenvalues of the dissipative interaction
-  matrix to predict burst onset as a function of lattice constant and detection angle.
-counterfactual: Without the cumulant expansion and level-structure simplification, the full Hilbert space
-  scales exponentially with atom number, making predictions for experimentally realistic 2D arrays of
-  multilevel atoms completely intractable.
+one_sentence_insight: Multilevel atoms in ordered 2D arrays can exhibit directional
+  superradiance at achievable lattice spacings because long-wavelength transitions
+  enable subwavelength geometry and effective few-level reductions.
+the_trick: Exploit decay-rate hierarchies and Clebsch-Gordan selection rules to collapse
+  each atom's complex multilevel structure into an effective few-level toy model,
+  then apply a second-order cumulant expansion that truncates the operator hierarchy
+  at O(N³) cost instead of exponential scaling. Combine these two reductions with
+  a directional superradiance criterion derived from eigenvalues of the dissipative
+  interaction matrix to predict burst onset as a function of lattice constant and
+  detection angle.
+counterfactual: Without the cumulant expansion and level-structure simplification,
+  the full Hilbert space scales exponentially with atom number, making predictions
+  for experimentally realistic 2D arrays of multilevel atoms completely intractable.
 enabling_conditions:
-- Alkaline-earth(-like) atoms with long-wavelength infrared transitions (e.g., 1389 nm for Yb ³D₁ → ³P₀)
-  that permit subwavelength lattice spacing and strong collective coupling.
-- Clear decay-rate hierarchies where weak channels (e.g., ³D₁ → ³P₂ at ~0.03 × 10⁶ s⁻¹) can be neglected
-  without affecting the initial superradiant burst.
-- Sufficiently large Zeeman splitting (B ≫ NℏΓ₀/μ_B, roughly ~100 G) to keep decay channels spectrally
-  resolved and prevent channel mixing.
-- Ordered 2D lattice geometry with tunable lattice constant d, enabling geometric resonances (Umklapp
-  scattering) that produce directional superradiance islands.
+- Alkaline-earth(-like) atoms with long-wavelength infrared transitions (e.g., 1389
+  nm for Yb ³D₁ → ³P₀) that permit subwavelength lattice spacing and strong collective
+  coupling.
+- Clear decay-rate hierarchies where weak channels (e.g., ³D₁ → ³P₂ at ~0.03 × 10⁶
+  s⁻¹) can be neglected without affecting the initial superradiant burst.
+- Sufficiently large Zeeman splitting (B ≫ NℏΓ₀/μ_B, roughly ~100 G) to keep decay
+  channels spectrally resolved and prevent channel mixing.
+- Ordered 2D lattice geometry with tunable lattice constant d, enabling geometric
+  resonances (Umklapp scattering) that produce directional superradiance islands.
 problem_structure:
-  objects: N multilevel atoms (alkaline-earth-like) arranged in a 2D ordered array with lattice constant
-    d, each possessing multiple excited states with distinct decay channels, coupled through position-dependent
-    coherent and dissipative free-space photon-mediated interactions described by a dissipative matrix
-    Γ_jl.
-  unknown: Whether directional superradiance (a burst whose peak rate scales as N²) appears in a given
-    detection direction as a function of lattice constant d, and how the multilevel structure modifies
-    burst properties including onset, directionality, and revival at specific "island" distances.
-  constraints: Free-space geometry breaks permutational symmetry, so collective spin operators are insufficient.
-    Each atom couples to every other atom via position-dependent phase factors e^{ik₀R·(r_l − r_j)} modulated
-    by the dissipative matrix. Multilevel decay channels must satisfy selection rules (Clebsch-Gordan
-    coefficients) and decay-rate hierarchies. Zeeman splitting must resolve channels spectrally.
-  objective: Identify the criterion (Eq. 10) for directional superradiance onset — a condition on eigenvalues
-    of the dissipative interaction matrix Γ evaluated at each lattice constant and detection angle — and
-    verify burst predictions via full dynamics computed at O(N³) cost.
-  regime: Free-space 2D ordered arrays of N multilevel atoms at subwavelength-to-wavelength lattice constants
-    (d ranging from ~0.1λ to several λ), with N up to ~144 atoms (12×12 arrays), in the transient superradiant
-    burst regime before steady-state or long-time cascaded decay effects dominate.
-  invariants: Total photon emission rate summed over all channels is conserved. The dissipative matrix
-    Γ_jl encodes fixed single-atom decay rates and geometry-dependent inter-atom couplings. Clebsch-Gordan
-    selection rules fix which decay channels are allowed. The directional superradiance criterion S >
-    1 is a necessary condition derived from the initial positive slope of the emission rate.
+  objects: N multilevel atoms (alkaline-earth-like) arranged in a 2D ordered array
+    with lattice constant d, each possessing multiple excited states with distinct
+    decay channels, coupled through position-dependent coherent and dissipative free-space
+    photon-mediated interactions described by a dissipative matrix Γ_jl.
+  unknown: Whether directional superradiance (a burst whose peak rate scales as N²)
+    appears in a given detection direction as a function of lattice constant d, and
+    how the multilevel structure modifies burst properties including onset, directionality,
+    and revival at specific "island" distances.
+  constraints: Free-space geometry breaks permutational symmetry, so collective spin
+    operators are insufficient. Each atom couples to every other atom via position-dependent
+    phase factors e^{ik₀R·(r_l − r_j)} modulated by the dissipative matrix. Multilevel
+    decay channels must satisfy selection rules (Clebsch-Gordan coefficients) and
+    decay-rate hierarchies. Zeeman splitting must resolve channels spectrally.
+  objective: Identify the criterion (Eq. 10) for directional superradiance onset —
+    a condition on eigenvalues of the dissipative interaction matrix Γ evaluated at
+    each lattice constant and detection angle — and verify burst predictions via full
+    dynamics computed at O(N³) cost.
+  regime: Free-space 2D ordered arrays of N multilevel atoms at subwavelength-to-wavelength
+    lattice constants (d ranging from ~0.1λ to several λ), with N up to ~144 atoms
+    (12×12 arrays), in the transient superradiant burst regime before steady-state
+    or long-time cascaded decay effects dominate.
+  invariants: Total photon emission rate summed over all channels is conserved. The
+    dissipative matrix Γ_jl encodes fixed single-atom decay rates and geometry-dependent
+    inter-atom couplings. Clebsch-Gordan selection rules fix which decay channels
+    are allowed. The directional superradiance criterion S > 1 is a necessary condition
+    derived from the initial positive slope of the emission rate.
 failed_attempts:
-- approach: Permutational symmetry reduction to collective spin operators (cavity QED / pointlike ensemble
-    methods)
+- approach: Permutational symmetry reduction to collective spin operators (cavity
+    QED / pointlike ensemble methods)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: In extended free-space systems, broken permutational symmetry means each atom interacts
-    with every other atom via position-dependent coherent and dissipative couplings, causing the Hilbert
-    space dimension to grow exponentially with N, rendering exact dynamics computationally infeasible
-    for realistic array sizes.
+  why_it_failed: In extended free-space systems, broken permutational symmetry means
+    each atom interacts with every other atom via position-dependent coherent and
+    dissipative couplings, causing the Hilbert space dimension to grow exponentially
+    with N, rendering exact dynamics computationally infeasible for realistic array
+    sizes.
   span: s:006
 - approach: Full multilevel treatment without decay-rate hierarchy simplification
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Alkaline-earth atoms have multiple decay channels from a single excited state (e.g.,
-    ³D₁ decays to ³P₀, ³P₁, and ³P₂ at different rates) and cascaded decays add further complexity, making
-    the combined problem of multilevel structure, free-space geometry, and realistic array sizes intractable
-    without prior framework.
+  why_it_failed: Alkaline-earth atoms have multiple decay channels from a single excited
+    state (e.g., ³D₁ decays to ³P₀, ³P₁, and ³P₂ at different rates) and cascaded
+    decays add further complexity, making the combined problem of multilevel structure,
+    free-space geometry, and realistic array sizes intractable without prior framework.
   span: s:013
 - approach: Direct numerical solution of the full N-body Lindblad master equation
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Prior theoretical studies of Dicke superradiance in extended systems were greatly limited
-    by exponential scaling of the Hilbert space, preventing any framework from simultaneously handling
-    multilevel structure, free-space geometry, and realistic array sizes.
+  why_it_failed: Prior theoretical studies of Dicke superradiance in extended systems
+    were greatly limited by exponential scaling of the Hilbert space, preventing any
+    framework from simultaneously handling multilevel structure, free-space geometry,
+    and realistic array sizes.
   span: s:006
 operator_interface:
   requires:
-  - A many-body system whose inter-element coupling matrix is determined by pairwise geometric distances
-    and a known interaction kernel
-  - A clear separation of timescales or rates among internal decay/relaxation channels (hierarchy ratio
-    >> 1 between dominant and subdominant channels)
-  - An initial-state preparation that populates a single collective excitation manifold (e.g., all elements
-    in one excited state)
+  - A many-body system whose inter-element coupling matrix is determined by pairwise
+    geometric distances and a known interaction kernel
+  - A clear separation of timescales or rates among internal decay/relaxation channels
+    (hierarchy ratio >> 1 between dominant and subdominant channels)
+  - An initial-state preparation that populates a single collective excitation manifold
+    (e.g., all elements in one excited state)
   produces:
-  - A reduced few-level effective model per element that preserves the dominant collective emission channel
-  - A polynomial-cost (O(N^3)) dynamical prediction of collective burst onset direction and threshold
-    lattice constant
-  - A necessary-condition criterion (spectral eigenvalue threshold) for directional burst emergence as
-    a function of geometry
+  - A reduced few-level effective model per element that preserves the dominant collective
+    emission channel
+  - A polynomial-cost (O(N^3)) dynamical prediction of collective burst onset direction
+    and threshold lattice constant
+  - A necessary-condition criterion (spectral eigenvalue threshold) for directional
+    burst emergence as a function of geometry
   conflicts_with:
   - Long-time or steady-state dynamics where neglected slow channels accumulate population
-  - Regimes where spectral linewidths of distinct decay channels overlap (insufficient external splitting
-    to resolve channels)
-  - Deep sub-wavelength spacing where strong near-field correlations invalidate the second-order cumulant
-    truncation
+  - Regimes where spectral linewidths of distinct decay channels overlap (insufficient
+    external splitting to resolve channels)
+  - Deep sub-wavelength spacing where strong near-field correlations invalidate the
+    second-order cumulant truncation
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'Coarse-grain a many-body system with a complex multi-channel internal structure and
-    position-dependent pairwise couplings into an effective few-channel model with polynomial-cost dynamics,
-    by exploiting rate hierarchies to truncate internal degrees of freedom and a cumulant expansion to
-    truncate inter-body correlations.
+  abstract_form: 'Coarse-grain a many-body system with a complex multi-channel internal
+    structure and position-dependent pairwise couplings into an effective few-channel
+    model with polynomial-cost dynamics, by exploiting rate hierarchies to truncate
+    internal degrees of freedom and a cumulant expansion to truncate inter-body correlations.
 
     '
-  before_state: 'N interacting elements, each with M internal states and multiple decay channels at disparate
-    rates, coupled through a full position-dependent N×M × N×M dissipative and coherent interaction matrix,
-    yielding an exponentially large Hilbert space.
+  before_state: 'N interacting elements, each with M internal states and multiple
+    decay channels at disparate rates, coupled through a full position-dependent N×M
+    × N×M dissipative and coherent interaction matrix, yielding an exponentially large
+    Hilbert space.
 
     '
-  obstacle: 'Broken permutational symmetry in a spatially extended array forces every element to couple
-    independently to every other, causing the joint state space to scale exponentially with N; simultaneously,
-    each element''s multi-channel internal structure multiplies the effective state count, making exact
-    or even truncated exact dynamics intractable for realistic N.
+  obstacle: 'Broken permutational symmetry in a spatially extended array forces every
+    element to couple independently to every other, causing the joint state space
+    to scale exponentially with N; simultaneously, each element''s multi-channel internal
+    structure multiplies the effective state count, making exact or even truncated
+    exact dynamics intractable for realistic N.
 
     '
-  transformation: '(1) Project each element''s M-level internal structure onto an effective few-level
-    subsystem by discarding channels whose rates fall below a threshold relative to the dominant channel
-    and separating cascaded pathways on timescales slower than the collective transient. (2) Apply a second-order
-    cumulant expansion to the many-body master equation, factorizing higher-order correlation functions
-    into products of single- and two-body reduced density matrices, reducing the dynamical cost from exponential
-    to O(N^3). (3) Derive a directional burst-onset criterion from the largest eigenvalue of the coarse-grained
-    dissipative coupling matrix evaluated along each detection direction.
+  transformation: '(1) Project each element''s M-level internal structure onto an
+    effective few-level subsystem by discarding channels whose rates fall below a
+    threshold relative to the dominant channel and separating cascaded pathways on
+    timescales slower than the collective transient. (2) Apply a second-order cumulant
+    expansion to the many-body master equation, factorizing higher-order correlation
+    functions into products of single- and two-body reduced density matrices, reducing
+    the dynamical cost from exponential to O(N^3). (3) Derive a directional burst-onset
+    criterion from the largest eigenvalue of the coarse-grained dissipative coupling
+    matrix evaluated along each detection direction.
 
     '
-  invariant_exploited: 'The hierarchy of decay rates (dominant channel rate >> subdominant channel rate)
-    provides a natural coarse-graining scale that justifies projecting out weak channels without altering
-    the fast collective transient; the cumulant expansion exploits the near-Gaussian character of the
-    reduced density matrix at short times, where higher-order correlations have not yet developed.
+  invariant_exploited: 'The hierarchy of decay rates (dominant channel rate >> subdominant
+    channel rate) provides a natural coarse-graining scale that justifies projecting
+    out weak channels without altering the fast collective transient; the cumulant
+    expansion exploits the near-Gaussian character of the reduced density matrix at
+    short times, where higher-order correlations have not yet developed.
 
     '
-  cost_paid: 'Neglect of weak decay channels and slow cascaded pathways (valid only for the initial burst,
-    not long-time dynamics); second-order cumulant truncation loses accuracy in the deep sub-wavelength
-    regime where strong many-body correlations develop; the directional criterion is a necessary condition
-    (initial-slope test) and does not predict burst shape, duration, or total emitted energy.
+  cost_paid: 'Neglect of weak decay channels and slow cascaded pathways (valid only
+    for the initial burst, not long-time dynamics); second-order cumulant truncation
+    loses accuracy in the deep sub-wavelength regime where strong many-body correlations
+    develop; the directional criterion is a necessary condition (initial-slope test)
+    and does not predict burst shape, duration, or total emitted energy.
 
     '
   preconditions:
-  - A clear separation (ratio >> 1) between the dominant decay rate and subdominant channel rates for
-    each element
-  - An external field (e.g., magnetic) sufficient to spectrally resolve distinct decay channels so they
-    do not mix
-  - Pairwise coupling kernel determined by inter-element distances (not higher-order many-body forces)
+  - A clear separation (ratio >> 1) between the dominant decay rate and subdominant
+    channel rates for each element
+  - An external field (e.g., magnetic) sufficient to spectrally resolve distinct decay
+    channels so they do not mix
+  - Pairwise coupling kernel determined by inter-element distances (not higher-order
+    many-body forces)
   - Initial state populating a single collective excitation manifold across all elements
   failure_modes:
-  - Long-time dynamics where neglected slow channels repopulate and invalidate the effective few-level
-    reduction
-  - Spectral overlap of decay channels (insufficient external splitting) causing channel mixing that breaks
-    the rate-hierarchy truncation
-  - Deep sub-wavelength spacing where strong near-field correlations make the second-order cumulant expansion
-    inaccurate
-  - Systems where the coupling is not pairwise-distance-dependent (e.g., three-body or medium-mediated
-    forces), invalidating the Gamma_jl matrix structure
+  - Long-time dynamics where neglected slow channels repopulate and invalidate the
+    effective few-level reduction
+  - Spectral overlap of decay channels (insufficient external splitting) causing channel
+    mixing that breaks the rate-hierarchy truncation
+  - Deep sub-wavelength spacing where strong near-field correlations make the second-order
+    cumulant expansion inaccurate
+  - Systems where the coupling is not pairwise-distance-dependent (e.g., three-body
+    or medium-mediated forces), invalidating the Gamma_jl matrix structure
 sources:
 - id: ARXIV-2304.00093
   title: Dicke superradiance in ordered arrays of multilevel atoms
@@ -200,6 +218,7 @@ provenance:
     exec_on: eng-18
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

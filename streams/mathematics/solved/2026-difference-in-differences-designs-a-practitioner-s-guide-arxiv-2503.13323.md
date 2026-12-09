@@ -12,123 +12,141 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: af6480db9291a579f7e7c927eb2bd71d3d5a6ed38278563f6d5b8bfa311c21f1
-one_sentence_insight: Every complex difference-in-differences design decomposes into elementary 2×2 building
-  blocks identified by the same parallel-trends assumption.
-the_trick: Fix the causal target parameter (e.g., the ATT) upfront, then enumerate which 2×2 treated-vs-untreated
-  comparisons contribute to it, estimate each block separately from sample means, and aggregate with explicit,
-  pre-chosen weights. This "forward-engineering" replaces the reverse-engineering habit of starting with
-  a regression and retroactively seeking assumptions that justify it.
-counterfactual: Without the decomposition, a single two-way fixed-effects regression silently mixes heterogeneous
-  treatment effects across cohorts and time periods, producing estimates that can be misleading in magnitude
-  or even of the wrong sign. The researcher cannot tell whether the estimator is non-robust or simply
-  targeting a different parameter than intended.
+one_sentence_insight: Every complex difference-in-differences design decomposes into
+  elementary 2×2 building blocks identified by the same parallel-trends assumption.
+the_trick: Fix the causal target parameter (e.g., the ATT) upfront, then enumerate
+  which 2×2 treated-vs-untreated comparisons contribute to it, estimate each block
+  separately from sample means, and aggregate with explicit, pre-chosen weights. This
+  "forward-engineering" replaces the reverse-engineering habit of starting with a
+  regression and retroactively seeking assumptions that justify it.
+counterfactual: Without the decomposition, a single two-way fixed-effects regression
+  silently mixes heterogeneous treatment effects across cohorts and time periods,
+  producing estimates that can be misleading in magnitude or even of the wrong sign.
+  The researcher cannot tell whether the estimator is non-robust or simply targeting
+  a different parameter than intended.
 enabling_conditions:
-- Parallel trends holds within each identified 2×2 building block (treated and comparison groups share
-  the same untreated outcome trend).
-- Adequate effective sample size exists within each 2×2 block to compute stable group-period means.
-- The target parameter (e.g., ATT) and its weighting scheme are specified before estimation, not chosen
-  post hoc.
+- Parallel trends holds within each identified 2×2 building block (treated and comparison
+  groups share the same untreated outcome trend).
+- Adequate effective sample size exists within each 2×2 block to compute stable group-period
+  means.
+- The target parameter (e.g., ATT) and its weighting scheme are specified before estimation,
+  not chosen post hoc.
 problem_structure:
-  objects: Group-period outcome means Y_{g,t} indexed by treatment group g and time period t, treatment
-    assignment indicators D_i and Post_t, and their interaction D_i × Post_t forming 2×2 comparison blocks.
-  unknown: The average treatment effect on the treated (ATT) at each post-treatment period, defined as
-    the weighted average difference between treated units' observed outcomes and their counterfactual
-    untreated outcomes.
-  constraints: Parallel trends must hold within each 2×2 block as a substantive restriction on untreated
-    outcome trends; weighting choices (population vs. unweighted) alter the target parameter itself and
-    must be fixed before estimation.
-  objective: Identify and estimate the causal ATT by decomposing a complex multi-group, multi-period design
-    into valid 2×2 building blocks and aggregating them with explicit weights.
-  regime: Finite-sample quasi-experimental settings with multiple treated cohorts adopting at staggered
-    times, multiple pre- and post-treatment periods, and potentially heterogeneous treatment effects across
-    groups and time.
-  invariants: The algebraic identity that the 2×2 DiD estimate computed from four cell means equals the
-    interaction coefficient from the saturated OLS regression; the parallel-trends assumption as the sole
-    identifying restriction within each elementary block.
+  objects: Group-period outcome means Y_{g,t} indexed by treatment group g and time
+    period t, treatment assignment indicators D_i and Post_t, and their interaction
+    D_i × Post_t forming 2×2 comparison blocks.
+  unknown: The average treatment effect on the treated (ATT) at each post-treatment
+    period, defined as the weighted average difference between treated units' observed
+    outcomes and their counterfactual untreated outcomes.
+  constraints: Parallel trends must hold within each 2×2 block as a substantive restriction
+    on untreated outcome trends; weighting choices (population vs. unweighted) alter
+    the target parameter itself and must be fixed before estimation.
+  objective: Identify and estimate the causal ATT by decomposing a complex multi-group,
+    multi-period design into valid 2×2 building blocks and aggregating them with explicit
+    weights.
+  regime: Finite-sample quasi-experimental settings with multiple treated cohorts
+    adopting at staggered times, multiple pre- and post-treatment periods, and potentially
+    heterogeneous treatment effects across groups and time.
+  invariants: The algebraic identity that the 2×2 DiD estimate computed from four
+    cell means equals the interaction coefficient from the saturated OLS regression;
+    the parallel-trends assumption as the sole identifying restriction within each
+    elementary block.
 failed_attempts:
-- approach: Two-way fixed-effects (TWFE) linear regression applied as a single omnibus estimator to complex
-    staggered-adoption designs
+- approach: Two-way fixed-effects (TWFE) linear regression applied as a single omnibus
+    estimator to complex staggered-adoption designs
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: TWFE regressions can fail to estimate any meaningful causal parameter when designs involve
-    staggered adoption and heterogeneous treatment effects, producing estimates that are misleading in
-    magnitude and potentially of the wrong sign because already-treated units contaminate the comparison
-    group in later periods.
+  why_it_failed: TWFE regressions can fail to estimate any meaningful causal parameter
+    when designs involve staggered adoption and heterogeneous treatment effects, producing
+    estimates that are misleading in magnitude and potentially of the wrong sign because
+    already-treated units contaminate the comparison group in later periods.
   span: s:004
-- approach: Reverse-engineering—starting with a familiar regression specification and retroactively deriving
-    assumptions under which it has causal meaning
+- approach: Reverse-engineering—starting with a familiar regression specification
+    and retroactively deriving assumptions under which it has causal meaning
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The interpretation of common regression estimators changes across specifications, making
-    it impossible to distinguish genuine non-robustness from a silently shifting target parameter, so
-    practitioners could not tell what causal question their estimator actually answered.
+  why_it_failed: The interpretation of common regression estimators changes across
+    specifications, making it impossible to distinguish genuine non-robustness from
+    a silently shifting target parameter, so practitioners could not tell what causal
+    question their estimator actually answered.
   span: s:006
 operator_interface:
   requires:
-  - A panel or repeated-cross-section dataset with at least two groups and two time periods
-  - A substantively justified assumption that untreated potential outcome trends are equal across groups
-    (parallel trends)
-  - A pre-specified target parameter (e.g., ATT) with explicit weighting scheme chosen before estimation
+  - A panel or repeated-cross-section dataset with at least two groups and two time
+    periods
+  - A substantively justified assumption that untreated potential outcome trends are
+    equal across groups (parallel trends)
+  - A pre-specified target parameter (e.g., ATT) with explicit weighting scheme chosen
+    before estimation
   produces:
-  - A causal estimand identified from observable group-period means under parallel trends
-  - A decomposition of any complex multi-group, multi-period design into elementary 2×2 building blocks
-    with explicit aggregation weights
+  - A causal estimand identified from observable group-period means under parallel
+    trends
+  - A decomposition of any complex multi-group, multi-period design into elementary
+    2×2 building blocks with explicit aggregation weights
   conflicts_with:
-  - When parallel trends is implausible or violated, the estimator is biased with no statistical test
-    to detect it
-  - When treatment effects are heterogeneous and TWFE is used without explicit block decomposition, the
-    estimator can have the wrong sign
+  - When parallel trends is implausible or violated, the estimator is biased with
+    no statistical test to detect it
+  - When treatment effects are heterogeneous and TWFE is used without explicit block
+    decomposition, the estimator can have the wrong sign
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Decompose a complex multi-group, multi-period observational panel into elementary 2×2
-    treated-vs-untreated comparison blocks, each identified by differencing out a shared time-trend assumption,
-    then aggregate block-level estimates with explicit weights to recover a pre-specified target parameter.
+  abstract_form: 'Decompose a complex multi-group, multi-period observational panel
+    into elementary 2×2 treated-vs-untreated comparison blocks, each identified by
+    differencing out a shared time-trend assumption, then aggregate block-level estimates
+    with explicit weights to recover a pre-specified target parameter.
 
     '
-  before_state: 'A complex observational panel with multiple groups, multiple time periods, staggered
-    or heterogeneous treatment adoption, and no randomization; a single regression estimator (e.g., two-way
-    fixed effects) is applied but its causal interpretation is ambiguous or potentially sign-flipped under
-    treatment effect heterogeneity.
+  before_state: 'A complex observational panel with multiple groups, multiple time
+    periods, staggered or heterogeneous treatment adoption, and no randomization;
+    a single regression estimator (e.g., two-way fixed effects) is applied but its
+    causal interpretation is ambiguous or potentially sign-flipped under treatment
+    effect heterogeneity.
 
     '
-  obstacle: 'Heterogeneous treatment effects across groups and time periods cause a single pooled regression
-    to produce a weighted average of 2×2 contrasts with implicit, potentially negative weights on some
-    blocks, yielding an estimate that does not correspond to any well-defined causal parameter.
+  obstacle: 'Heterogeneous treatment effects across groups and time periods cause
+    a single pooled regression to produce a weighted average of 2×2 contrasts with
+    implicit, potentially negative weights on some blocks, yielding an estimate that
+    does not correspond to any well-defined causal parameter.
 
     '
-  transformation: '(1) Fix the target parameter and its weighting scheme upfront. (2) Enumerate all valid
-    2×2 treated-vs-untreated building blocks from the panel structure. (3) For each block, compute the
-    difference-of-differences from four observable group-period means under the parallel-trends assumption.
-    (4) Aggregate block estimates with explicit, pre-specified weights to recover the target parameter.
+  transformation: '(1) Fix the target parameter and its weighting scheme upfront.
+    (2) Enumerate all valid 2×2 treated-vs-untreated building blocks from the panel
+    structure. (3) For each block, compute the difference-of-differences from four
+    observable group-period means under the parallel-trends assumption. (4) Aggregate
+    block estimates with explicit, pre-specified weights to recover the target parameter.
 
     '
-  invariant_exploited: 'The algebraic identity that the difference-of-two-differences of four cell means
-    equals the interaction coefficient in a saturated 2×2 regression, combined with the parallel-trends
-    assumption that cancels the unobserved counterfactual trend, allowing identification from observables
-    alone.
+  invariant_exploited: 'The algebraic identity that the difference-of-two-differences
+    of four cell means equals the interaction coefficient in a saturated 2×2 regression,
+    combined with the parallel-trends assumption that cancels the unobserved counterfactual
+    trend, allowing identification from observables alone.
 
     '
-  cost_paid: 'Requires substantive (not statistical) justification of the parallel-trends assumption,
-    which cannot be tested from data alone; computational cost of enumerating and estimating many 2×2
-    blocks in large staggered-adoption designs; sensitivity of the final estimate to the choice of aggregation
-    weights, which changes the causal question being answered.
+  cost_paid: 'Requires substantive (not statistical) justification of the parallel-trends
+    assumption, which cannot be tested from data alone; computational cost of enumerating
+    and estimating many 2×2 blocks in large staggered-adoption designs; sensitivity
+    of the final estimate to the choice of aggregation weights, which changes the
+    causal question being answered.
 
     '
   preconditions:
-  - Parallel trends must hold for each 2×2 building block (equal untreated outcome trends between treated
-    and comparison groups absent treatment)
-  - The target parameter and weighting scheme must be specified before estimation, not chosen post hoc
-  - Each 2×2 block must have adequate effective sample size in all four cells for stable estimation
+  - Parallel trends must hold for each 2×2 building block (equal untreated outcome
+    trends between treated and comparison groups absent treatment)
+  - The target parameter and weighting scheme must be specified before estimation,
+    not chosen post hoc
+  - Each 2×2 block must have adequate effective sample size in all four cells for
+    stable estimation
   failure_modes:
-  - Parallel trends is violated (e.g., selection on time-varying unobservables), producing biased estimates
-    undetectable by any statistical test
-  - Implicit negative weights in a pooled TWFE regression under heterogeneous effects yield an estimate
-    of the wrong sign relative to any well-defined causal parameter
-  - The parallel-trends assumption holds under one functional form of the outcome (e.g., levels) but fails
-    under another (e.g., logs), making the estimate sensitive to outcome transformation
-  - Different weighting choices (unweighted vs. population-weighted) yield substantively different—and
-    potentially sign-reversed—estimates, revealing that the "answer" depends on which causal question
-    was asked
+  - Parallel trends is violated (e.g., selection on time-varying unobservables), producing
+    biased estimates undetectable by any statistical test
+  - Implicit negative weights in a pooled TWFE regression under heterogeneous effects
+    yield an estimate of the wrong sign relative to any well-defined causal parameter
+  - The parallel-trends assumption holds under one functional form of the outcome
+    (e.g., levels) but fails under another (e.g., logs), making the estimate sensitive
+    to outcome transformation
+  - Different weighting choices (unweighted vs. population-weighted) yield substantively
+    different—and potentially sign-reversed—estimates, revealing that the "answer"
+    depends on which causal question was asked
 sources:
 - id: ARXIV-2503.13323
   title: 'Difference-in-Differences Designs: A Practitioner’s Guide'
@@ -174,6 +192,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,131 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0f08f64c082ad4822ac84c363040797a4191c8cecc31af1eb8faa2413c5dcd9a
-one_sentence_insight: Copper's very low carbon solubility makes CVD graphene growth self-limiting, producing
-  predominantly monolayer films continuous across grain boundaries over centimeter-scale areas.
-the_trick: Use copper foil as a CVD substrate with methane/hydrogen at temperatures up to 1000 °C; because
-  carbon barely dissolves in copper, growth stops at monolayer rather than precipitating multilayer graphite
-  on cooling. The surface-catalyzed mechanism means carbon adsorbs and segregates on the copper surface,
-  so cooling does not trigger uncontrolled graphite precipitation, and the result is continuous monolayer
-  graphene even across grain boundaries.
-counterfactual: On nickel, where carbon solubility is relatively high, cooling from growth temperature
-  causes excess dissolved carbon to precipitate as thick graphite films ranging from one to a few tens
-  of layers, even with fast-cooling tricks to suppress precipitation. No existing pathway could simultaneously
-  deliver large-area, uniform, transferable monolayer graphene films.
+one_sentence_insight: Copper's very low carbon solubility makes CVD graphene growth
+  self-limiting, producing predominantly monolayer films continuous across grain boundaries
+  over centimeter-scale areas.
+the_trick: Use copper foil as a CVD substrate with methane/hydrogen at temperatures
+  up to 1000 °C; because carbon barely dissolves in copper, growth stops at monolayer
+  rather than precipitating multilayer graphite on cooling. The surface-catalyzed
+  mechanism means carbon adsorbs and segregates on the copper surface, so cooling
+  does not trigger uncontrolled graphite precipitation, and the result is continuous
+  monolayer graphene even across grain boundaries.
+counterfactual: On nickel, where carbon solubility is relatively high, cooling from
+  growth temperature causes excess dissolved carbon to precipitate as thick graphite
+  films ranging from one to a few tens of layers, even with fast-cooling tricks to
+  suppress precipitation. No existing pathway could simultaneously deliver large-area,
+  uniform, transferable monolayer graphene films.
 enabling_conditions:
-- Copper's very low carbon solubility prevents bulk dissolution of carbon, making growth self-limiting
-  to monolayer
-- CVD temperatures up to 1000 °C with methane/hydrogen gas mixture enable surface-catalyzed decomposition
-  and adsorption
-- Copper foil annealing produces very large grains, reducing grain-boundary density and enabling continuous
-  film across boundaries
-- Polymer-assisted transfer process allows the as-grown graphene to be moved to SiO₂/Si or glass substrates
-  for device integration
-- Process is compatible with 300 mm copper films on silicon, matching standard silicon-fab formats
+- Copper's very low carbon solubility prevents bulk dissolution of carbon, making
+  growth self-limiting to monolayer
+- CVD temperatures up to 1000 °C with methane/hydrogen gas mixture enable surface-catalyzed
+  decomposition and adsorption
+- Copper foil annealing produces very large grains, reducing grain-boundary density
+  and enabling continuous film across boundaries
+- Polymer-assisted transfer process allows the as-grown graphene to be moved to SiO₂/Si
+  or glass substrates for device integration
+- Process is compatible with 300 mm copper films on silicon, matching standard silicon-fab
+  formats
 problem_structure:
-  objects: Carbon atoms, metal substrate surfaces (Cu vs Ni), grain boundaries, surface steps, and growing
-    graphene domains on centimeter-scale foils.
-  unknown: The substrate and growth conditions that yield continuous, uniform, monolayer graphene over
-    large areas with low defect density and transferability to arbitrary substrates.
-  constraints: Carbon solubility in the substrate metal governs whether growth is surface-limited (self-limiting)
-    or bulk-limited (precipitation-driven). Film must be continuous across grain boundaries, transferable,
-    and compatible with silicon processing formats.
-  objective: Grow large-area (centimeter-scale), uniform monolayer graphene with low defect density on
-    a transferable metal substrate compatible with silicon fabrication.
-  regime: Atmospheric-pressure CVD regime at temperatures up to 1000 °C, centimeter-scale lateral dimensions,
-    monolayer-to-few-layer thickness range.
-  invariants: Layer count is governed by surface saturation (θ_max = 1) rather than bulk carbon concentration
-    or foil thickness; growth time beyond saturation and foil thickness (12.5–50 µm) do not change the
-    monolayer outcome.
+  objects: Carbon atoms, metal substrate surfaces (Cu vs Ni), grain boundaries, surface
+    steps, and growing graphene domains on centimeter-scale foils.
+  unknown: The substrate and growth conditions that yield continuous, uniform, monolayer
+    graphene over large areas with low defect density and transferability to arbitrary
+    substrates.
+  constraints: Carbon solubility in the substrate metal governs whether growth is
+    surface-limited (self-limiting) or bulk-limited (precipitation-driven). Film must
+    be continuous across grain boundaries, transferable, and compatible with silicon
+    processing formats.
+  objective: Grow large-area (centimeter-scale), uniform monolayer graphene with low
+    defect density on a transferable metal substrate compatible with silicon fabrication.
+  regime: Atmospheric-pressure CVD regime at temperatures up to 1000 °C, centimeter-scale
+    lateral dimensions, monolayer-to-few-layer thickness range.
+  invariants: Layer count is governed by surface saturation (θ_max = 1) rather than
+    bulk carbon concentration or foil thickness; growth time beyond saturation and
+    foil thickness (12.5–50 µm) do not change the monolayer outcome.
 failed_attempts:
 - approach: Exfoliation from natural graphite
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Exfoliation produced only small flakes, fundamentally incompatible with the large-area
-    films needed for transistor scaling and transparent electrodes, and could not meet silicon device
-    scaling requirements for power reduction and performance.
+  why_it_failed: Exfoliation produced only small flakes, fundamentally incompatible
+    with the large-area films needed for transistor scaling and transparent electrodes,
+    and could not meet silicon device scaling requirements for power reduction and
+    performance.
   span: s:002
 - approach: CVD growth on nickel substrates
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Nickel's relatively high carbon solubility caused dissolved carbon to precipitate as
-    multilayer graphite upon cooling, yielding films with a wide range of layer thicknesses from one to
-    a few tens of layers, even with fast-cooling tricks to suppress precipitation.
+  why_it_failed: Nickel's relatively high carbon solubility caused dissolved carbon
+    to precipitate as multilayer graphite upon cooling, yielding films with a wide
+    range of layer thicknesses from one to a few tens of layers, even with fast-cooling
+    tricks to suppress precipitation.
   span: s:012
 - approach: Graphene grown on SiC substrates
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Graphene grown on SiC could not be transferred to alternative substrates for device fabrication,
-    leaving metal-substrate growth as the only viable pathway for transferable large-area films.
+  why_it_failed: Graphene grown on SiC could not be transferred to alternative substrates
+    for device fabrication, leaving metal-substrate growth as the only viable pathway
+    for transferable large-area films.
   span: s:004
 operator_interface:
   requires:
-  - A substrate whose bulk capacity for the growth species is negligibly small relative to surface adsorption
-    capacity
-  - A supply mechanism delivering growth species to the surface at a rate enabling saturation within the
-    process window
-  - A post-growth transfer pathway compatible with the target substrate and downstream processing
+  - A substrate whose bulk capacity for the growth species is negligibly small relative
+    to surface adsorption capacity
+  - A supply mechanism delivering growth species to the surface at a rate enabling
+    saturation within the process window
+  - A post-growth transfer pathway compatible with the target substrate and downstream
+    processing
   produces:
-  - A uniform monolayer film whose layer count is invariant to substrate thickness and process duration
-    beyond saturation
-  - Film continuity across substrate grain boundaries and surface steps over macroscopic lateral scales
+  - A uniform monolayer film whose layer count is invariant to substrate thickness
+    and process duration beyond saturation
+  - Film continuity across substrate grain boundaries and surface steps over macroscopic
+    lateral scales
   conflicts_with:
-  - Substrates with high bulk solubility for the growth species, where cooling triggers uncontrolled precipitation
-    of multilayer films
-  - Process durations far below the surface-saturation timescale, leaving incomplete coverage
-  - Target substrates or transfer conditions incompatible with the polymer-assisted transfer process
+  - Substrates with high bulk solubility for the growth species, where cooling triggers
+    uncontrolled precipitation of multilayer films
+  - Process durations far below the surface-saturation timescale, leaving incomplete
+    coverage
+  - Target substrates or transfer conditions incompatible with the polymer-assisted
+    transfer process
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Confining a growth process to a single surface layer by selecting a host medium whose
-    bulk capacity for the growth species is negligibly small, making layer accumulation self-limiting
-    at one unit regardless of substrate thickness or process duration.
+  abstract_form: 'Confining a growth process to a single surface layer by selecting
+    a host medium whose bulk capacity for the growth species is negligibly small,
+    making layer accumulation self-limiting at one unit regardless of substrate thickness
+    or process duration.
 
     '
-  before_state: 'A growth process on a substrate where the host material can absorb significant quantities
-    of the growth species into its bulk, causing uncontrolled multilayer accumulation upon cooling or
-    saturation, with layer count depending on substrate thickness, cooling rate, and dissolved-species
-    concentration.
+  before_state: 'A growth process on a substrate where the host material can absorb
+    significant quantities of the growth species into its bulk, causing uncontrolled
+    multilayer accumulation upon cooling or saturation, with layer count depending
+    on substrate thickness, cooling rate, and dissolved-species concentration.
 
     '
-  obstacle: 'The host substrate''s high bulk solubility for the growth species creates a subsurface reservoir
-    that continuously feeds additional layers during cooling, making film thickness non-uniform and uncontrollable
-    even with rapid-cooling interventions.
+  obstacle: 'The host substrate''s high bulk solubility for the growth species creates
+    a subsurface reservoir that continuously feeds additional layers during cooling,
+    making film thickness non-uniform and uncontrollable even with rapid-cooling interventions.
 
     '
-  transformation: 'Replace the high-solubility host with a low-solubility host so that growth species
-    remain adsorbed on the surface; once the surface reaches monolayer saturation, no subsurface reservoir
-    exists to nucleate further layers, confining the output to exactly one layer independent of substrate
-    thickness or process time beyond saturation.
+  transformation: 'Replace the high-solubility host with a low-solubility host so
+    that growth species remain adsorbed on the surface; once the surface reaches monolayer
+    saturation, no subsurface reservoir exists to nucleate further layers, confining
+    the output to exactly one layer independent of substrate thickness or process
+    time beyond saturation.
 
     '
-  invariant_exploited: 'The near-zero bulk solubility of the growth species in the chosen host acts as
-    a hard capacity constraint: the absence of a subsurface reservoir makes the surface-saturation state
-    an absorbing fixed point—once reached, the system cannot transition to multilayer growth regardless
-    of continued supply or thermal cycling.
+  invariant_exploited: 'The near-zero bulk solubility of the growth species in the
+    chosen host acts as a hard capacity constraint: the absence of a subsurface reservoir
+    makes the surface-saturation state an absorbing fixed point—once reached, the
+    system cannot transition to multilayer growth regardless of continued supply or
+    thermal cycling.
 
     '
-  cost_paid: 'Requires a post-growth transfer step to move the film from the catalytic/growth substrate
-    to the target substrate, introducing potential transfer-induced defects, polymer residue, and mechanical
-    handling limitations; also requires the growth substrate to be annealed to large grain sizes, adding
-    a thermal processing step.
+  cost_paid: 'Requires a post-growth transfer step to move the film from the catalytic/growth
+    substrate to the target substrate, introducing potential transfer-induced defects,
+    polymer residue, and mechanical handling limitations; also requires the growth
+    substrate to be annealed to large grain sizes, adding a thermal processing step.
 
     '
   preconditions:
-  - The host material's equilibrium bulk solubility for the growth species must be negligibly small compared
-    to its surface adsorption capacity at the operating temperature
-  - The growth species must be deliverable to the surface in a reactive form (e.g., via gas-phase decomposition)
-    at temperatures compatible with the host
-  - The surface must be able to achieve complete monolayer coverage within the available process window
+  - The host material's equilibrium bulk solubility for the growth species must be
+    negligibly small compared to its surface adsorption capacity at the operating
+    temperature
+  - The growth species must be deliverable to the surface in a reactive form (e.g.,
+    via gas-phase decomposition) at temperatures compatible with the host
+  - The surface must be able to achieve complete monolayer coverage within the available
+    process window
   failure_modes:
-  - If the host has non-negligible bulk solubility, cooling triggers precipitation from the subsurface
-    reservoir, producing uncontrolled multilayer films with thickness varying by orders of magnitude
-  - If the process duration is far shorter than the surface-saturation timescale, coverage remains incomplete
-    and the film is discontinuous
-  - If the growth mechanism is not purely surface-mediated (e.g., partial dissolution occurs), the self-limiting
-    guarantee breaks and layer count becomes process-dependent
+  - If the host has non-negligible bulk solubility, cooling triggers precipitation
+    from the subsurface reservoir, producing uncontrolled multilayer films with thickness
+    varying by orders of magnitude
+  - If the process duration is far shorter than the surface-saturation timescale,
+    coverage remains incomplete and the film is discontinuous
+  - If the growth mechanism is not purely surface-mediated (e.g., partial dissolution
+    occurs), the self-limiting guarantee breaks and layer count becomes process-dependent
 sources:
 - id: W2092188263
-  title: Large-Area Synthesis of High-Quality and Uniform Graphene Films on Copper Foils
+  title: Large-Area Synthesis of High-Quality and Uniform Graphene Films on Copper
+    Foils
   url: https://doi.org/10.1126/science.1171245
 solves:
 - P-large-area-synthesis-of-high-quality-and-uniform-graphen
@@ -179,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,148 +12,166 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: c050dcae3b22acf0909c5dfdf41d30b97fdf645c6560aea8b98792bb2a275609
-one_sentence_insight: Per-cell modality weights learned by cross-modality neighbor-prediction accuracy
-  let RNA and protein data fuse into one graph that separates cell types invisible to either modality
-  alone.
-the_trick: For each cell, independently predict its molecular profile from each modality's nearest neighbors,
-  compare prediction accuracy, and convert the relative accuracy into softmax-based modality weights that
-  blend the two similarity graphs into a single weighted-nearest-neighbor graph. This gives every cell
-  its own adaptive modality weighting without any prior knowledge of which modality matters more.
-counterfactual: Without WNN, transcriptome-only clustering blends CD8⁺ and CD4⁺ T cells together (944
-  incorrect edges in the RNA KNN graph versus only 12 in the protein KNN graph), making it impossible
-  to separate functionally distinct populations that are molecularly similar at the RNA level. No fixed
-  weighting scheme can substitute because the relative utility of each modality varies across individual
-  cells within the same dataset.
+one_sentence_insight: Per-cell modality weights learned by cross-modality neighbor-prediction
+  accuracy let RNA and protein data fuse into one graph that separates cell types
+  invisible to either modality alone.
+the_trick: For each cell, independently predict its molecular profile from each modality's
+  nearest neighbors, compare prediction accuracy, and convert the relative accuracy
+  into softmax-based modality weights that blend the two similarity graphs into a
+  single weighted-nearest-neighbor graph. This gives every cell its own adaptive modality
+  weighting without any prior knowledge of which modality matters more.
+counterfactual: Without WNN, transcriptome-only clustering blends CD8⁺ and CD4⁺ T
+  cells together (944 incorrect edges in the RNA KNN graph versus only 12 in the protein
+  KNN graph), making it impossible to separate functionally distinct populations that
+  are molecularly similar at the RNA level. No fixed weighting scheme can substitute
+  because the relative utility of each modality varies across individual cells within
+  the same dataset.
 enabling_conditions:
-- Simultaneous measurement of at least two modalities (e.g., RNA and surface protein) on the same cells
-  via technologies like CITE-seq
-- Availability of low-dimensional embeddings per modality (e.g., from PCA or CCA) to compute within-modality
-  nearest neighbors
-- Sufficient k (number of nearest neighbors, typically 20) to produce stable neighbor-averaged predictions
-- At least one modality being informative for each cell type so that cross-modality prediction accuracy
-  is discriminative
+- Simultaneous measurement of at least two modalities (e.g., RNA and surface protein)
+  on the same cells via technologies like CITE-seq
+- Availability of low-dimensional embeddings per modality (e.g., from PCA or CCA)
+  to compute within-modality nearest neighbors
+- Sufficient k (number of nearest neighbors, typically 20) to produce stable neighbor-averaged
+  predictions
+- At least one modality being informative for each cell type so that cross-modality
+  prediction accuracy is discriminative
 problem_structure:
-  objects: A set of N cells, each measured in M modalities (e.g., RNA expression vector and protein abundance
-    vector), with per-modality low-dimensional embeddings and k-nearest-neighbor graphs computed independently
-    in each modality's space.
-  unknown: A per-cell, per-modality weight vector (non-negative, summing to 1) that determines how much
-    each modality contributes to the joint neighbor graph for that cell.
-  constraints: Weights must be non-negative and sum to 1 per cell (softmax constraint). Modalities may
-    differ in quality, information content, and relevance across cells within the same dataset. No prior
-    knowledge of modality importance is assumed.
-  objective: Construct a single joint neighbor graph that maximizes correct cell-type co-clustering by
-    adaptively weighting each modality per cell according to its local prediction accuracy.
-  regime: High-dimensional sparse single-cell data (thousands of genes, tens to hundreds of proteins)
-    with tens of thousands of cells; the method operates in pre-computed low-dimensional embedding spaces
-    where local neighborhood structure is meaningful.
-  invariants: Per-cell weights always sum to 1. When one modality is corrupted by noise, its weight decreases
-    dose-dependently toward 0, gracefully defaulting to the remaining informative modality. The softmax
-    mechanism guarantees smooth, differentiable transitions in modality reliance.
+  objects: A set of N cells, each measured in M modalities (e.g., RNA expression vector
+    and protein abundance vector), with per-modality low-dimensional embeddings and
+    k-nearest-neighbor graphs computed independently in each modality's space.
+  unknown: A per-cell, per-modality weight vector (non-negative, summing to 1) that
+    determines how much each modality contributes to the joint neighbor graph for
+    that cell.
+  constraints: Weights must be non-negative and sum to 1 per cell (softmax constraint).
+    Modalities may differ in quality, information content, and relevance across cells
+    within the same dataset. No prior knowledge of modality importance is assumed.
+  objective: Construct a single joint neighbor graph that maximizes correct cell-type
+    co-clustering by adaptively weighting each modality per cell according to its
+    local prediction accuracy.
+  regime: High-dimensional sparse single-cell data (thousands of genes, tens to hundreds
+    of proteins) with tens of thousands of cells; the method operates in pre-computed
+    low-dimensional embedding spaces where local neighborhood structure is meaningful.
+  invariants: Per-cell weights always sum to 1. When one modality is corrupted by
+    noise, its weight decreases dose-dependently toward 0, gracefully defaulting to
+    the remaining informative modality. The softmax mechanism guarantees smooth, differentiable
+    transitions in modality reliance.
 failed_attempts:
-- approach: Independent analysis of each modality separately (RNA-only or protein-only KNN clustering)
+- approach: Independent analysis of each modality separately (RNA-only or protein-only
+    KNN clustering)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: 'Each modality has blind spots: RNA-based neighbors for CD8⁺ T cells included 944 incorrect
-    CD8⁺/CD4⁺ edges because T cells have minimal RNA content and high RNase expression, while protein-based
-    neighbors for dendritic cells were intermixed because the antibody panel lacked cDC markers. No single
-    modality captures all cell-type distinctions.'
+  why_it_failed: 'Each modality has blind spots: RNA-based neighbors for CD8⁺ T cells
+    included 944 incorrect CD8⁺/CD4⁺ edges because T cells have minimal RNA content
+    and high RNase expression, while protein-based neighbors for dendritic cells were
+    intermixed because the antibody panel lacked cDC markers. No single modality captures
+    all cell-type distinctions.'
   span: s:016
 - approach: MOFA+ (multi-omics factor analysis)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: MOFA+ integrates modalities into a shared latent space via factor analysis but does not
-    learn cell-specific modality weights, so it cannot adapt to cells where one modality is far more informative
-    than the other, and it underperformed on key markers such as CD25 and CD57.
+  why_it_failed: MOFA+ integrates modalities into a shared latent space via factor
+    analysis but does not learn cell-specific modality weights, so it cannot adapt
+    to cells where one modality is far more informative than the other, and it underperformed
+    on key markers such as CD25 and CD57.
   span: s:029
 - approach: totalVI (deep neural network with hierarchical Bayesian model)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: totalVI uses a deep generative model to integrate modalities into a latent space but
-    similarly lacks per-cell modality weighting, causing it to underperform WNN on critical immune markers
-    like CD25 (regulatory T cells) and CD57 (effector T cells).
+  why_it_failed: totalVI uses a deep generative model to integrate modalities into
+    a latent space but similarly lacks per-cell modality weighting, causing it to
+    underperform WNN on critical immune markers like CD25 (regulatory T cells) and
+    CD57 (effector T cells).
   span: s:029
 - approach: Fixed or global modality weighting scheme
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The relative utility of each modality varies not just across datasets but across individual
-    cells within the same dataset, so any fixed weighting scheme conflates cells where one modality dominates
-    with cells where the other modality dominates, producing a single graph that is wrong for a substantial
-    fraction of cells.
+  why_it_failed: The relative utility of each modality varies not just across datasets
+    but across individual cells within the same dataset, so any fixed weighting scheme
+    conflates cells where one modality dominates with cells where the other modality
+    dominates, producing a single graph that is wrong for a substantial fraction of
+    cells.
   span: s:005
 operator_interface:
   requires:
-  - Two or more distinct feature representations of the same element set, each reduced to a comparable
-    low-dimensional embedding
-  - A neighborhood parameter k small enough that neighbors are within-modality coherent but large enough
-    for stable averaging
-  - A bandwidth parameter h for the softmax kernel, or a principled method to set it from the accuracy
-    distribution
+  - Two or more distinct feature representations of the same element set, each reduced
+    to a comparable low-dimensional embedding
+  - A neighborhood parameter k small enough that neighbors are within-modality coherent
+    but large enough for stable averaging
+  - A bandwidth parameter h for the softmax kernel, or a principled method to set
+    it from the accuracy distribution
   produces:
-  - A single fused similarity graph where each element's neighborhood is drawn from the most informative
-    modality for that element
-  - Per-element non-negative modality weights summing to 1, enabling graceful degradation when one modality
-    is noisy
+  - A single fused similarity graph where each element's neighborhood is drawn from
+    the most informative modality for that element
+  - Per-element non-negative modality weights summing to 1, enabling graceful degradation
+    when one modality is noisy
   conflicts_with:
-  - When all modalities are equally uninformative for a given element, weights become near-uniform and
-    the fused graph provides no advantage over any single modality
-  - When a modality contains systematic non-random noise (e.g., non-specific binding), the prediction-accuracy
-    signal is corrupted and weights may be assigned to the wrong modality
+  - When all modalities are equally uninformative for a given element, weights become
+    near-uniform and the fused graph provides no advantage over any single modality
+  - When a modality contains systematic non-random noise (e.g., non-specific binding),
+    the prediction-accuracy signal is corrupted and weights may be assigned to the
+    wrong modality
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a heterogeneous multi-source fusion problem to a per-element adaptive weighting
-    problem by independently scoring each source''s neighbor-prediction accuracy and converting relative
-    scores into softmax-normalized weights that blend source-specific similarity graphs into a single
-    unified graph.
+  abstract_form: 'Reduce a heterogeneous multi-source fusion problem to a per-element
+    adaptive weighting problem by independently scoring each source''s neighbor-prediction
+    accuracy and converting relative scores into softmax-normalized weights that blend
+    source-specific similarity graphs into a single unified graph.
 
     '
-  before_state: 'A set of elements, each measured in two or more distinct feature spaces of potentially
-    different dimensionality, quality, and information content. Each feature space yields its own k-nearest-neighbor
-    graph, but these graphs disagree because each modality has blind spots—regions where it cannot distinguish
-    between classes that the other modality can.
+  before_state: 'A set of elements, each measured in two or more distinct feature
+    spaces of potentially different dimensionality, quality, and information content.
+    Each feature space yields its own k-nearest-neighbor graph, but these graphs disagree
+    because each modality has blind spots—regions where it cannot distinguish between
+    classes that the other modality can.
 
     '
-  obstacle: 'No fixed or global weighting scheme can optimally combine modalities because the relative
-    informativeness of each modality varies per element within the same dataset; a single static weight
-    either over-relies on a noisy modality for some elements or under-relies on an informative one for
-    others, leaving class boundaries blurred in the fused representation.
+  obstacle: 'No fixed or global weighting scheme can optimally combine modalities
+    because the relative informativeness of each modality varies per element within
+    the same dataset; a single static weight either over-relies on a noisy modality
+    for some elements or under-relies on an informative one for others, leaving class
+    boundaries blurred in the fused representation.
 
     '
-  transformation: 'For each element, independently predict its profile in each modality''s feature space
-    by averaging the profiles of that modality''s k nearest neighbors; compare each prediction to the
-    element''s actual measurement to obtain a prediction accuracy per modality; apply a softmax with a
-    cell-specific bandwidth kernel to convert accuracies into non-negative weights summing to 1; construct
-    a single fused similarity graph as the weighted average of normalized per-modality similarity matrices
-    using these weights.
+  transformation: 'For each element, independently predict its profile in each modality''s
+    feature space by averaging the profiles of that modality''s k nearest neighbors;
+    compare each prediction to the element''s actual measurement to obtain a prediction
+    accuracy per modality; apply a softmax with a cell-specific bandwidth kernel to
+    convert accuracies into non-negative weights summing to 1; construct a single
+    fused similarity graph as the weighted average of normalized per-modality similarity
+    matrices using these weights.
 
     '
-  invariant_exploited: 'The softmax normalization enforces a simplex constraint (non-negative, sum-to-one)
-    that guarantees a convex combination of similarity graphs, while the neighbor-prediction accuracy
-    acts as a local, element-specific proxy for modality informativeness that requires no ground-truth
-    labels or prior knowledge of which modality is better.
+  invariant_exploited: 'The softmax normalization enforces a simplex constraint (non-negative,
+    sum-to-one) that guarantees a convex combination of similarity graphs, while the
+    neighbor-prediction accuracy acts as a local, element-specific proxy for modality
+    informativeness that requires no ground-truth labels or prior knowledge of which
+    modality is better.
 
     '
-  cost_paid: 'Two separate k-NN computations (one per modality) plus cross-modality neighbor averaging
-    and a per-element softmax; computational overhead is O(n·k·d) per modality, which is comparable to
-    standard single-modality k-NN construction. The bandwidth parameter h introduces a hyperparameter
-    that controls weight sharpness but is shown to be robust across a range of values.
+  cost_paid: 'Two separate k-NN computations (one per modality) plus cross-modality
+    neighbor averaging and a per-element softmax; computational overhead is O(n·k·d)
+    per modality, which is comparable to standard single-modality k-NN construction.
+    The bandwidth parameter h introduces a hyperparameter that controls weight sharpness
+    but is shown to be robust across a range of values.
 
     '
   preconditions:
-  - Each modality must be embeddable into a low-dimensional space where Euclidean (or similar) distance
-    is meaningful
-  - At least one modality must be informative for each element, or the softmax will assign near-uniform
-    weights and provide no fusion benefit
-  - The number of modalities is small (typically 2–3); the method does not scale to many modalities without
-    modification
+  - Each modality must be embeddable into a low-dimensional space where Euclidean
+    (or similar) distance is meaningful
+  - At least one modality must be informative for each element, or the softmax will
+    assign near-uniform weights and provide no fusion benefit
+  - The number of modalities is small (typically 2–3); the method does not scale to
+    many modalities without modification
   failure_modes:
-  - When both modalities are equally uninformative for a subset of elements, prediction accuracies are
-    similar and weights become near-uniform, yielding no improvement over single-modality analysis
-  - When a modality contains systematic (non-random) noise such as non-specific binding or batch artifacts,
-    the neighbor-prediction accuracy is misleading and the softmax may assign excessive weight to the
-    corrupted modality
-  - When the bandwidth parameter h is set too small, weights saturate to one-hot (winner-take-all), discarding
-    partial information from the less-informative modality; when set too large, weights approach uniform,
-    negating the adaptive advantage
+  - When both modalities are equally uninformative for a subset of elements, prediction
+    accuracies are similar and weights become near-uniform, yielding no improvement
+    over single-modality analysis
+  - When a modality contains systematic (non-random) noise such as non-specific binding
+    or batch artifacts, the neighbor-prediction accuracy is misleading and the softmax
+    may assign excessive weight to the corrupted modality
+  - When the bandwidth parameter h is set too small, weights saturate to one-hot (winner-take-all),
+    discarding partial information from the less-informative modality; when set too
+    large, weights approach uniform, negating the adaptive advantage
 sources:
 - id: PMC-8238499
   title: Integrated analysis of multimodal single-cell data
@@ -198,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

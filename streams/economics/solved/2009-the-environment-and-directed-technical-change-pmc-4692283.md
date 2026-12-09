@@ -12,155 +12,170 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9f7f7a68c3aec5d83556d7b8628714b4bff7ac5db0b2d55021e69a65d35c39fe
-one_sentence_insight: A temporary burst of clean-research subsidies can permanently redirect innovation
-  away from dirty technologies and avert environmental disaster, but only when clean and dirty inputs
-  are sufficiently substitutable.
-the_trick: Decompose the direction of technical change into a market-size effect (innovation flows to
-  the larger sector) and a price effect (innovation flows to the higher-price sector), then show that
-  when the elasticity of substitution ε exceeds 1/(1−α), the market-size effect dominates once clean technology
-  catches up, making the redirect self-sustaining. This reduces the policy question to a single threshold
-  condition on ε that separates temporary from permanent intervention regimes.
-counterfactual: Without directed technical change—i.e., if researchers were randomly allocated across
-  sectors—a temporary subsidy cannot redirect innovation at all, and environmental disaster is unavoidable
-  regardless of substitutability. The entire policy lever depends on researchers responding to profit
-  signals.
+one_sentence_insight: A temporary burst of clean-research subsidies can permanently
+  redirect innovation away from dirty technologies and avert environmental disaster,
+  but only when clean and dirty inputs are sufficiently substitutable.
+the_trick: Decompose the direction of technical change into a market-size effect (innovation
+  flows to the larger sector) and a price effect (innovation flows to the higher-price
+  sector), then show that when the elasticity of substitution ε exceeds 1/(1−α), the
+  market-size effect dominates once clean technology catches up, making the redirect
+  self-sustaining. This reduces the policy question to a single threshold condition
+  on ε that separates temporary from permanent intervention regimes.
+counterfactual: Without directed technical change—i.e., if researchers were randomly
+  allocated across sectors—a temporary subsidy cannot redirect innovation at all,
+  and environmental disaster is unavoidable regardless of substitutability. The entire
+  policy lever depends on researchers responding to profit signals.
 enabling_conditions:
-- Clean and dirty inputs must be sufficiently substitutable (ε ≥ 1/(1−α)) for temporary policy to suffice
-  permanently
-- Researchers must be free to choose sectors based on profit incentives (directed technical change, not
-  random allocation)
-- Environmental degradation must follow a linear accumulation law S_{t+1} = −ξY_d + (1+δ)S_t with a finite
-  disaster threshold
-- The initial technology gap A_dt/A_ct must not be so large that the transition period becomes prohibitively
-  long
+- Clean and dirty inputs must be sufficiently substitutable (ε ≥ 1/(1−α)) for temporary
+  policy to suffice permanently
+- Researchers must be free to choose sectors based on profit incentives (directed
+  technical change, not random allocation)
+- Environmental degradation must follow a linear accumulation law S_{t+1} = −ξY_d
+  + (1+δ)S_t with a finite disaster threshold
+- The initial technology gap A_dt/A_ct must not be so large that the transition period
+  becomes prohibitively long
 problem_structure:
-  objects: Two-sector directed-technical-change growth model with clean and dirty intermediate inputs,
-    monopolistically competitive machine producers, endogenous productivity levels A_ct and A_dt, environmental
-    stock S_t, and profit-maximizing researchers allocating effort across sectors.
-  unknown: The optimal policy structure (carbon tax plus research subsidy schedule) and the critical elasticity
-    threshold ε* = 1/(1−α) that determines whether temporary or permanent intervention prevents environmental
-    disaster.
-  constraints: Environmental stock S_t must remain positive (S_t > 0 for all t); disaster is defined as
-    S_t = 0 at some finite t. Dirty output Y_d evolves as a function of the productivity gap, price ratio,
-    and market-size ratio raised to exponents involving α and ε.
-  objective: Identify the policy instrument combination and timing that maximizes long-run welfare while
-    keeping S_t positive, and characterize the substitutability threshold ε* that separates temporary
-    from permanent intervention regimes.
-  regime: Endogenous growth regime with continuous innovation; the model operates in continuous time with
-    exponential productivity growth and linear environmental dynamics. The critical regime boundary is
-    at ε* = 1/(1−α).
-  invariants: The profit ratio Π_ct/Π_dt decomposes multiplicatively into a productivity-gap term, a price-ratio
-    term, and a market-size term. The exponent φ = (1−α)(1−ε) governs whether the productivity gap reinforces
-    or dampens innovation concentration.
+  objects: Two-sector directed-technical-change growth model with clean and dirty
+    intermediate inputs, monopolistically competitive machine producers, endogenous
+    productivity levels A_ct and A_dt, environmental stock S_t, and profit-maximizing
+    researchers allocating effort across sectors.
+  unknown: The optimal policy structure (carbon tax plus research subsidy schedule)
+    and the critical elasticity threshold ε* = 1/(1−α) that determines whether temporary
+    or permanent intervention prevents environmental disaster.
+  constraints: Environmental stock S_t must remain positive (S_t > 0 for all t); disaster
+    is defined as S_t = 0 at some finite t. Dirty output Y_d evolves as a function
+    of the productivity gap, price ratio, and market-size ratio raised to exponents
+    involving α and ε.
+  objective: Identify the policy instrument combination and timing that maximizes
+    long-run welfare while keeping S_t positive, and characterize the substitutability
+    threshold ε* that separates temporary from permanent intervention regimes.
+  regime: Endogenous growth regime with continuous innovation; the model operates
+    in continuous time with exponential productivity growth and linear environmental
+    dynamics. The critical regime boundary is at ε* = 1/(1−α).
+  invariants: The profit ratio Π_ct/Π_dt decomposes multiplicatively into a productivity-gap
+    term, a price-ratio term, and a market-size term. The exponent φ = (1−α)(1−ε)
+    governs whether the productivity gap reinforces or dampens innovation concentration.
 failed_attempts:
-- approach: Computable general equilibrium (CGE) climate models treating technology as exogenous
+- approach: Computable general equilibrium (CGE) climate models treating technology
+    as exogenous
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing climate-economics models treated technology as exogenous, making them unable
-    to capture how policy changes the direction of innovation or explain why researchers migrate between
-    sectors.
+  why_it_failed: Existing climate-economics models treated technology as exogenous,
+    making them unable to capture how policy changes the direction of innovation or
+    explain why researchers migrate between sectors.
   span: s:002
 - approach: Nordhaus answer (modest, gradual intervention suffices)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The Nordhaus answer assumed modest gradual interventions suffice but lacked a model of
-    directed technical change to explain why different policy prescriptions arise or under what conditions
-    each is correct.
+  why_it_failed: The Nordhaus answer assumed modest gradual interventions suffice
+    but lacked a model of directed technical change to explain why different policy
+    prescriptions arise or under what conditions each is correct.
   span: s:005
 - approach: Stern answer (permanent, extensive intervention required)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The Stern answer called for permanent extensive intervention but could not identify the
-    structural condition (elasticity of substitution) that determines whether permanence is actually necessary.
+  why_it_failed: The Stern answer called for permanent extensive intervention but
+    could not identify the structural condition (elasticity of substitution) that
+    determines whether permanence is actually necessary.
   span: s:005
 - approach: Greenpeace answer (halt growth entirely)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The Greenpeace answer demanded halting growth entirely, reflecting the absence of any
-    framework linking environmental regulation to endogenous R&D allocation across sectors.
+  why_it_failed: The Greenpeace answer demanded halting growth entirely, reflecting
+    the absence of any framework linking environmental regulation to endogenous R&D
+    allocation across sectors.
   span: s:005
 - approach: Carbon-tax-only policy for both emission control and research redirection
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Using only a carbon tax for both emission control and research redirection creates excessive
-    distortions in production; optimal policy requires separate instruments—a carbon tax for emissions
-    and research subsidies for redirecting innovation direction.
+  why_it_failed: Using only a carbon tax for both emission control and research redirection
+    creates excessive distortions in production; optimal policy requires separate
+    instruments—a carbon tax for emissions and research subsidies for redirecting
+    innovation direction.
   span: s:008
 operator_interface:
   requires:
-  - A two-sector system where agents allocate effort based on a profit-ratio signal decomposable into
-    productivity-gap, price, and market-size terms
-  - A critical threshold parameter (here ε*) separating qualitatively distinct dynamical regimes
-  - An exogenous intervention (subsidy) that can temporarily shift the allocation signal past the lock-in
-    basin
+  - A two-sector system where agents allocate effort based on a profit-ratio signal
+    decomposable into productivity-gap, price, and market-size terms
+  - A critical threshold parameter (here ε*) separating qualitatively distinct dynamical
+    regimes
+  - An exogenous intervention (subsidy) that can temporarily shift the allocation
+    signal past the lock-in basin
   produces:
-  - A provable transition-time bound T after which the intervention can be withdrawn without reverting
-    to the inferior equilibrium
-  - A decomposition of the allocation signal into competing forces (market-size vs. productivity-gap)
-    with explicit dominance conditions
+  - A provable transition-time bound T after which the intervention can be withdrawn
+    without reverting to the inferior equilibrium
+  - A decomposition of the allocation signal into competing forces (market-size vs.
+    productivity-gap) with explicit dominance conditions
   conflicts_with:
-  - When the initial productivity gap is so large that the transition time T exceeds the disaster threshold
-    horizon
-  - When the system parameter falls below the critical threshold (weak-substitute regime), making permanent
-    intervention necessary
+  - When the initial productivity gap is so large that the transition time T exceeds
+    the disaster threshold horizon
+  - When the system parameter falls below the critical threshold (weak-substitute
+    regime), making permanent intervention necessary
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'A temporary external perturbation to a self-reinforcing allocation signal redirects
-    a competitive search process past a critical threshold, after which endogenous market-size feedback
-    sustains the new equilibrium without continued intervention.
+  abstract_form: 'A temporary external perturbation to a self-reinforcing allocation
+    signal redirects a competitive search process past a critical threshold, after
+    which endogenous market-size feedback sustains the new equilibrium without continued
+    intervention.
 
     '
-  before_state: 'A two-channel competitive allocation system where agents choose between channel A (initially
-    inferior) and channel B (initially superior). The allocation signal for each channel is a product
-    of a productivity-gap term, a price term, and a market-size term. When the productivity-gap term has
-    a negative exponent (reinforcing feedback), the initially superior channel attracts all effort, creating
-    a self-reinforcing lock-in that drives a coupled state variable toward a catastrophic boundary.
+  before_state: 'A two-channel competitive allocation system where agents choose between
+    channel A (initially inferior) and channel B (initially superior). The allocation
+    signal for each channel is a product of a productivity-gap term, a price term,
+    and a market-size term. When the productivity-gap term has a negative exponent
+    (reinforcing feedback), the initially superior channel attracts all effort, creating
+    a self-reinforcing lock-in that drives a coupled state variable toward a catastrophic
+    boundary.
 
     '
-  obstacle: 'The reinforcing feedback loop (negative exponent on productivity gap) creates a stable inferior
-    equilibrium: the superior channel''s advantage compounds, making the inferior channel permanently
-    uncompetitive regardless of its intrinsic potential. No amount of passive price adjustment can reverse
-    the lock-in because the market-size effect is dominated by the productivity-gap effect in the pre-transition
+  obstacle: 'The reinforcing feedback loop (negative exponent on productivity gap)
+    creates a stable inferior equilibrium: the superior channel''s advantage compounds,
+    making the inferior channel permanently uncompetitive regardless of its intrinsic
+    potential. No amount of passive price adjustment can reverse the lock-in because
+    the market-size effect is dominated by the productivity-gap effect in the pre-transition
     regime.
 
     '
-  transformation: 'Apply a temporary proportional boost to the allocation signal of the inferior channel,
-    raising its effective productivity ratio until it crosses a critical threshold. At this threshold,
-    the sign of the net allocation drift reverses: the market-size effect (which scales with the now-larger
-    inferior channel) dominates the productivity-gap effect, making the new equilibrium self-sustaining.
+  transformation: 'Apply a temporary proportional boost to the allocation signal of
+    the inferior channel, raising its effective productivity ratio until it crosses
+    a critical threshold. At this threshold, the sign of the net allocation drift
+    reverses: the market-size effect (which scales with the now-larger inferior channel)
+    dominates the productivity-gap effect, making the new equilibrium self-sustaining.
     The intervention is then withdrawn.
 
     '
-  invariant_exploited: 'The multiplicative decomposition of the allocation signal into three terms with
-    distinct scaling exponents. The critical threshold ε* = 1/(1−α) marks the exact point where the exponent
-    on the productivity-gap term (φ = (1−α)(1−ε)) becomes sufficiently negative that the market-size term''s
-    growth overtakes it, flipping the stability of the allocation fixed point.
+  invariant_exploited: 'The multiplicative decomposition of the allocation signal
+    into three terms with distinct scaling exponents. The critical threshold ε* =
+    1/(1−α) marks the exact point where the exponent on the productivity-gap term
+    (φ = (1−α)(1−ε)) becomes sufficiently negative that the market-size term''s growth
+    overtakes it, flipping the stability of the allocation fixed point.
 
     '
-  cost_paid: 'A finite transition period T during which both channels receive research effort (subsidized),
-    slowing growth in the initially superior channel. T increases with the initial productivity gap and
-    with the substitutability parameter ε. The intervention requires sustained fiscal resources proportional
-    to the gap during the transition window.
+  cost_paid: 'A finite transition period T during which both channels receive research
+    effort (subsidized), slowing growth in the initially superior channel. T increases
+    with the initial productivity gap and with the substitutability parameter ε. The
+    intervention requires sustained fiscal resources proportional to the gap during
+    the transition window.
 
     '
   preconditions:
-  - The allocation signal must be multiplicatively separable into productivity-gap, price, and market-size
-    components with known exponents
-  - A critical threshold parameter must exist that separates the self-sustaining regime from the permanently-unstable
-    regime
-  - The reinforcing feedback exponent must be negative (agents build on existing advantage) to create
-    the lock-in that the intervention must overcome
-  - The disaster threshold (catastrophic boundary) must be reachable in finite time under laissez-faire
-    dynamics
+  - The allocation signal must be multiplicatively separable into productivity-gap,
+    price, and market-size components with known exponents
+  - A critical threshold parameter must exist that separates the self-sustaining regime
+    from the permanently-unstable regime
+  - The reinforcing feedback exponent must be negative (agents build on existing advantage)
+    to create the lock-in that the intervention must overcome
+  - The disaster threshold (catastrophic boundary) must be reachable in finite time
+    under laissez-faire dynamics
   failure_modes:
-  - When the system parameter falls below the critical threshold, the market-size effect never dominates
-    and the intervention must be permanent
-  - When the initial productivity gap is so large that the transition time T exceeds the time-to-disaster,
-    the intervention arrives too late
-  - When the multiplicative decomposition breaks down (e.g., nonlinear coupling between sectors), the
-    clean threshold separation between regimes is lost
-  - When the environmental state variable has hysteresis or tipping-point dynamics, the linear disaster
-    threshold no longer defines a reversible boundary
+  - When the system parameter falls below the critical threshold, the market-size
+    effect never dominates and the intervention must be permanent
+  - When the initial productivity gap is so large that the transition time T exceeds
+    the time-to-disaster, the intervention arrives too late
+  - When the multiplicative decomposition breaks down (e.g., nonlinear coupling between
+    sectors), the clean threshold separation between regimes is lost
+  - When the environmental state variable has hysteresis or tipping-point dynamics,
+    the linear disaster threshold no longer defines a reversible boundary
 sources:
 - id: PMC-4692283
   title: The Environment and Directed Technical Change
@@ -206,6 +221,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

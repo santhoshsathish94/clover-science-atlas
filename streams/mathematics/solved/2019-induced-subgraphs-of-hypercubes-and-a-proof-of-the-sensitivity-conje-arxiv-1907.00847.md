@@ -12,131 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: caac3da89360857af1f829196de1931fc44a7a98e77fac71b26951d961a181ee
-one_sentence_insight: A recursively built symmetric matrix with eigenvalues ±√n forces any large enough
-  principal submatrix to inherit a large eigenvalue, proving every induced subgraph of the hypercube above
-  half its vertices has a vertex of.
-the_trick: 'Construct a sequence of 2^n × 2^n symmetric matrices A_n with entries in {-1, 0, 1} satisfying
-  A_n² = nI, so their eigenvalues are exactly ±√n with equal multiplicity 2^{n-1}. Then apply Cauchy''s
-  Interlace Theorem: any principal submatrix of size 2^{n-1}+1 must have its largest eigenvalue at least
-  √n, and a simple eigenvector argument bounds that eigenvalue by the maximum degree of the corresponding
-  graph.'
-counterfactual: Without the spectral matrix construction, no algebraic tool existed to extract eigenvalue
-  information from principal submatrices tied to the hypercube's adjacency structure, leaving the best
-  known lower bound on Δ(H) at only logarithmic in n. The thirty-year gap between logarithmic and √n would
-  have persisted.
+one_sentence_insight: A recursively built symmetric matrix with eigenvalues ±√n forces
+  any large enough principal submatrix to inherit a large eigenvalue, proving every
+  induced subgraph of the hypercube above half its vertices has a vertex of.
+the_trick: 'Construct a sequence of 2^n × 2^n symmetric matrices A_n with entries
+  in {-1, 0, 1} satisfying A_n² = nI, so their eigenvalues are exactly ±√n with equal
+  multiplicity 2^{n-1}. Then apply Cauchy''s Interlace Theorem: any principal submatrix
+  of size 2^{n-1}+1 must have its largest eigenvalue at least √n, and a simple eigenvector
+  argument bounds that eigenvalue by the maximum degree of the corresponding graph.'
+counterfactual: Without the spectral matrix construction, no algebraic tool existed
+  to extract eigenvalue information from principal submatrices tied to the hypercube's
+  adjacency structure, leaving the best known lower bound on Δ(H) at only logarithmic
+  in n. The thirty-year gap between logarithmic and √n would have persisted.
 enabling_conditions:
-- Existence of a recursively constructible symmetric matrix A_n with A_n² = nI and entries in {-1, 0,
-  1}
-- Cauchy's Interlace Theorem linking eigenvalues of principal submatrices to the full matrix
-- Gotsman–Linial equivalence translating the Sensitivity Conjecture into a pure graph-theoretic statement
-  about induced subgraphs of hypercubes
-- Eigenvector argument bounding λ₁(A) by Δ(H) for any symmetric matrix supported on H's edges
+- Existence of a recursively constructible symmetric matrix A_n with A_n² = nI and
+  entries in {-1, 0, 1}
+- Cauchy's Interlace Theorem linking eigenvalues of principal submatrices to the full
+  matrix
+- Gotsman–Linial equivalence translating the Sensitivity Conjecture into a pure graph-theoretic
+  statement about induced subgraphs of hypercubes
+- Eigenvector argument bounding λ₁(A) by Δ(H) for any symmetric matrix supported on
+  H's edges
 problem_structure:
-  objects: Induced subgraphs H of the n-dimensional hypercube Q^n, symmetric matrices A_n with entries
-    in {-1, 0, 1}, principal submatrices, and Boolean functions f with associated complexity measures
-    (sensitivity, block sensitivity, degree).
-  unknown: The tightest lower bound h(n) on the maximum degree Δ(H) of any induced subgraph H of Q^n with
-    |V(H)| > 2^{n-1}, equivalently the tightest polynomial relation s(f) ≥ h(deg(f)).
-  constraints: H must be an induced subgraph of Q^n (edges inherited from the hypercube). The matrix A_n
-    must be symmetric with entries in {-1, 0, 1} and satisfy A_n² = nI. The submatrix size must exceed
-    2^{n-1} to force interlacing past the √n eigenvalue.
-  objective: Prove that Δ(H) ≥ √n for all induced subgraphs H of Q^n with at least 2^{n-1}+1 vertices,
-    establishing s(f) ≥ √deg(f) and resolving the Sensitivity Conjecture.
-  regime: Asymptotic in dimension n of the hypercube; the bound √n is tight when n is a perfect square.
-    The problem is non-asymptotic in the sense that it must hold for every finite n ≥ 1.
-  invariants: A_n² = nI is preserved under the recursive construction. Trace(A_n) = 0 forces equal eigenvalue
-    multiplicities. The interlacing property of principal submatrix eigenvalues is invariant under matrix
-    size. The hypercube Q^n has exactly 2^n vertices and is vertex-transitive.
+  objects: Induced subgraphs H of the n-dimensional hypercube Q^n, symmetric matrices
+    A_n with entries in {-1, 0, 1}, principal submatrices, and Boolean functions f
+    with associated complexity measures (sensitivity, block sensitivity, degree).
+  unknown: The tightest lower bound h(n) on the maximum degree Δ(H) of any induced
+    subgraph H of Q^n with |V(H)| > 2^{n-1}, equivalently the tightest polynomial
+    relation s(f) ≥ h(deg(f)).
+  constraints: H must be an induced subgraph of Q^n (edges inherited from the hypercube).
+    The matrix A_n must be symmetric with entries in {-1, 0, 1} and satisfy A_n² =
+    nI. The submatrix size must exceed 2^{n-1} to force interlacing past the √n eigenvalue.
+  objective: Prove that Δ(H) ≥ √n for all induced subgraphs H of Q^n with at least
+    2^{n-1}+1 vertices, establishing s(f) ≥ √deg(f) and resolving the Sensitivity
+    Conjecture.
+  regime: Asymptotic in dimension n of the hypercube; the bound √n is tight when n
+    is a perfect square. The problem is non-asymptotic in the sense that it must hold
+    for every finite n ≥ 1.
+  invariants: A_n² = nI is preserved under the recursive construction. Trace(A_n)
+    = 0 forces equal eigenvalue multiplicities. The interlacing property of principal
+    submatrix eigenvalues is invariant under matrix size. The hypercube Q^n has exactly
+    2^n vertices and is vertex-transitive.
 failed_attempts:
-- approach: Direct combinatorial lower bound on Δ(H) via counting and extremal graph arguments (Chung,
-    Füredi, Graham, Seymour 1988)
+- approach: Direct combinatorial lower bound on Δ(H) via counting and extremal graph
+    arguments (Chung, Füredi, Graham, Seymour 1988)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Purely combinatorial techniques could only achieve a logarithmic lower bound on Δ(H)
-    for induced subgraphs just above 2^{n-1} vertices, leaving a massive gap to the √n truth because no
-    algebraic or spectral information about the hypercube's adjacency structure was exploited.
+  why_it_failed: Purely combinatorial techniques could only achieve a logarithmic
+    lower bound on Δ(H) for induced subgraphs just above 2^{n-1} vertices, leaving
+    a massive gap to the √n truth because no algebraic or spectral information about
+    the hypercube's adjacency structure was exploited.
   span: s:002
-- approach: Exponential upper bound on block sensitivity in terms of sensitivity (Kenyon and Kutin)
+- approach: Exponential upper bound on block sensitivity in terms of sensitivity (Kenyon
+    and Kutin)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The best known upper bound on bs(f) in terms of s(f) was exponential, bs(f) = O(e^{s(f)}√s(f)),
-    which is far too loose to establish any polynomial relationship between sensitivity and block sensitivity.
+  why_it_failed: The best known upper bound on bs(f) in terms of s(f) was exponential,
+    bs(f) = O(e^{s(f)}√s(f)), which is far too loose to establish any polynomial relationship
+    between sensitivity and block sensitivity.
   span: s:006
 - approach: Quadratic separation constructions (Rubinstein, Virza, Ambainis–Sun)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Known constructions only achieved quadratic separations like bs(f) = ½s(f)², which demonstrated
-    a gap but did not close it, leaving the polynomial relationship between sensitivity and block sensitivity
-    unresolved.
+  why_it_failed: Known constructions only achieved quadratic separations like bs(f)
+    = ½s(f)², which demonstrated a gap but did not close it, leaving the polynomial
+    relationship between sensitivity and block sensitivity unresolved.
   span: s:006
 operator_interface:
   requires:
-  - A recursively constructed symmetric matrix family whose square is a scalar multiple of the identity
-    (A_n^2 = nI), yielding exactly two eigenvalue magnitudes with known multiplicities
-  - A target subgraph whose vertex set exceeds half the total vertex count of the ambient structure, guaranteeing
-    a principal submatrix large enough to inherit a large eigenvalue via interlacing
-  - A support condition linking the matrix to the graph (non-zero entries only on edges or diagonal),
-    so that the largest eigenvalue upper-bounds the maximum degree
+  - A recursively constructed symmetric matrix family whose square is a scalar multiple
+    of the identity (A_n^2 = nI), yielding exactly two eigenvalue magnitudes with
+    known multiplicities
+  - A target subgraph whose vertex set exceeds half the total vertex count of the
+    ambient structure, guaranteeing a principal submatrix large enough to inherit
+    a large eigenvalue via interlacing
+  - A support condition linking the matrix to the graph (non-zero entries only on
+    edges or diagonal), so that the largest eigenvalue upper-bounds the maximum degree
   produces:
-  - A tight lower bound on the maximum degree (or largest eigenvalue) of any sufficiently large induced
-    subgraph, expressed as the square root of the ambient dimension parameter
-  - A polynomial relationship between two previously unrelated complexity or structural measures connected
-    through the degree bound
+  - A tight lower bound on the maximum degree (or largest eigenvalue) of any sufficiently
+    large induced subgraph, expressed as the square root of the ambient dimension
+    parameter
+  - A polynomial relationship between two previously unrelated complexity or structural
+    measures connected through the degree bound
   conflicts_with:
-  - Structures where no symmetric matrix with a clean spectral decomposition (e.g., A^2 = cI) can be recursively
-    constructed to match the adjacency support of the target graph family
-  - Regimes where the required subgraph size is strictly below the half-plus-one threshold, causing interlacing
-    to fail to force a large eigenvalue
+  - Structures where no symmetric matrix with a clean spectral decomposition (e.g.,
+    A^2 = cI) can be recursively constructed to match the adjacency support of the
+    target graph family
+  - Regimes where the required subgraph size is strictly below the half-plus-one threshold,
+    causing interlacing to fail to force a large eigenvalue
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'Construct a recursively defined symmetric matrix with a known two-valued spectrum, extract
-    a principal submatrix of critical size via interlacing to inherit a large eigenvalue, then translate
-    that eigenvalue into a structural lower bound on the target object.
+  abstract_form: 'Construct a recursively defined symmetric matrix with a known two-valued
+    spectrum, extract a principal submatrix of critical size via interlacing to inherit
+    a large eigenvalue, then translate that eigenvalue into a structural lower bound
+    on the target object.
 
     '
-  before_state: 'A family of discrete structures parameterized by a dimension n, where a combinatorial
-    quantity (e.g., maximum degree of a large induced subgraph) is conjectured to grow at least as a function
-    of n, but only weak (e.g., logarithmic) lower bounds are known.
+  before_state: 'A family of discrete structures parameterized by a dimension n, where
+    a combinatorial quantity (e.g., maximum degree of a large induced subgraph) is
+    conjectured to grow at least as a function of n, but only weak (e.g., logarithmic)
+    lower bounds are known.
 
     '
-  obstacle: 'No direct combinatorial or probabilistic argument can reach the tight algebraic lower bound;
-    the gap between the best known bound and the conjectured bound is exponential, and no existing algebraic
-    object connects the structure''s adjacency pattern to a matrix with a controlled spectrum.
+  obstacle: 'No direct combinatorial or probabilistic argument can reach the tight
+    algebraic lower bound; the gap between the best known bound and the conjectured
+    bound is exponential, and no existing algebraic object connects the structure''s
+    adjacency pattern to a matrix with a controlled spectrum.
 
     '
-  transformation: '(1) Define a recursive block-symmetric matrix sequence A_n via A_n = [[A_{n-1}, I],
-    [I, -A_{n-1}]] with base case A_1, ensuring A_n^2 = nI so eigenvalues are exactly ±√n with equal multiplicity.
-    (2) Apply Cauchy''s interlacing theorem: any principal submatrix of size m > half the dimension inherits
-    a largest eigenvalue ≥ √n. (3) Apply an eigenvector argument: for any symmetric matrix supported on
-    a graph''s edges, the largest eigenvalue is at most the maximum degree, converting the spectral bound
-    into a combinatorial bound.
+  transformation: '(1) Define a recursive block-symmetric matrix sequence A_n via
+    A_n = [[A_{n-1}, I], [I, -A_{n-1}]] with base case A_1, ensuring A_n^2 = nI so
+    eigenvalues are exactly ±√n with equal multiplicity. (2) Apply Cauchy''s interlacing
+    theorem: any principal submatrix of size m > half the dimension inherits a largest
+    eigenvalue ≥ √n. (3) Apply an eigenvector argument: for any symmetric matrix supported
+    on a graph''s edges, the largest eigenvalue is at most the maximum degree, converting
+    the spectral bound into a combinatorial bound.
 
     '
-  invariant_exploited: 'The algebraic identity A_n^2 = nI (a consequence of the recursive anti-commuting
-    block structure) forces the spectrum to be exactly two-valued with known multiplicities, making interlacing
-    tight and eliminating spectral spread as a source of loss.
+  invariant_exploited: 'The algebraic identity A_n^2 = nI (a consequence of the recursive
+    anti-commuting block structure) forces the spectrum to be exactly two-valued with
+    known multiplicities, making interlacing tight and eliminating spectral spread
+    as a source of loss.
 
     '
-  cost_paid: 'The construction is specific to structures whose adjacency or adjacency-like pattern can
-    be embedded as a support of the recursively built matrix; the bound obtained (√n) is tight only at
-    specific parameter values (perfect squares), and the method does not generalize to arbitrary graph
-    families lacking such a recursive spectral matrix.
+  cost_paid: 'The construction is specific to structures whose adjacency or adjacency-like
+    pattern can be embedded as a support of the recursively built matrix; the bound
+    obtained (√n) is tight only at specific parameter values (perfect squares), and
+    the method does not generalize to arbitrary graph families lacking such a recursive
+    spectral matrix.
 
     '
   preconditions:
-  - A recursive matrix construction exists whose square is a scalar multiple of the identity, yielding
-    a two-valued spectrum with known multiplicities tied to the dimension parameter
-  - The target subgraph or substructure has size strictly exceeding half the ambient vertex count, ensuring
-    the principal submatrix is large enough for interlacing to force a large eigenvalue
-  - A support condition holds: the matrix has zero entries at positions corresponding to non-edges, so
-      the eigenvalue-to-degree inequality applies
+  - A recursive matrix construction exists whose square is a scalar multiple of the
+    identity, yielding a two-valued spectrum with known multiplicities tied to the
+    dimension parameter
+  - The target subgraph or substructure has size strictly exceeding half the ambient
+    vertex count, ensuring the principal submatrix is large enough for interlacing
+    to force a large eigenvalue
+  - A support condition holds: the matrix has zero entries at positions corresponding
+      to non-edges, so the eigenvalue-to-degree inequality applies
   failure_modes:
-  - If no recursive matrix with A^2 = cI can be constructed for the given structure family, the spectral
-    machinery has no entry point
-  - If the target substructure size is exactly at or below the half-threshold, interlacing does not guarantee
-    inheritance of the large eigenvalue, and the bound collapses
-  - The method yields a bound only at the specific eigenvalue magnitude √n; refining to other thresholds
-    requires different matrix families or additional constructions not provided by this operator
+  - If no recursive matrix with A^2 = cI can be constructed for the given structure
+    family, the spectral machinery has no entry point
+  - If the target substructure size is exactly at or below the half-threshold, interlacing
+    does not guarantee inheritance of the large eigenvalue, and the bound collapses
+  - The method yields a bound only at the specific eigenvalue magnitude √n; refining
+    to other thresholds requires different matrix families or additional constructions
+    not provided by this operator
 sources:
 - id: ARXIV-1907.00847
   title: Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture
@@ -181,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

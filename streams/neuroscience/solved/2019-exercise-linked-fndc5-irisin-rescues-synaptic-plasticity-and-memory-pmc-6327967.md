@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-6327967
 kind: solved_problem
-title: Exercise-linked FNDC5/irisin rescues synaptic plasticity and memory defects in Alzheimer’s models
+title: Exercise-linked FNDC5/irisin rescues synaptic plasticity and memory defects
+  in Alzheimer’s models
 year: 2019
 streams:
 - neuroscience
@@ -12,147 +13,166 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 669b5946f7a6793667b0f8ce33d053fa12506d48e888bdf2f260176c0b52c75e
-one_sentence_insight: Exercise-induced myokine FNDC5/irisin is depleted in Alzheimer's hippocampi and
-  CSF, and restoring it rescues synaptic plasticity and memory in AD mouse models.
-the_trick: Rather than targeting amyloid plaques directly, the authors identified that physical exercise
-  elevates hippocampal FNDC5/irisin, which activates the cAMP/PKA/CREB memory-signaling cascade and simultaneously
-  blocks Aβ oligomer-induced eIF2α phosphorylation and translational arrest. This dual action—boosting
-  a pro-plasticity signal while suppressing a stress-induced protein-synthesis shutdown—preserves synapses
-  and cognition even in the presence of amyloid pathology.
-counterfactual: Without FNDC5/irisin signaling—demonstrated by lentiviral shRNA knockdown of brain FNDC5
-  or peripheral anti-FNDC5 antibody blockade—the protective effects of exercise on LTP and novel object
-  recognition memory in AD mice were completely abolished, proving FNDC5/irisin is both necessary and
-  sufficient for exercise-mediated neuroprotection.
+one_sentence_insight: Exercise-induced myokine FNDC5/irisin is depleted in Alzheimer's
+  hippocampi and CSF, and restoring it rescues synaptic plasticity and memory in AD
+  mouse models.
+the_trick: Rather than targeting amyloid plaques directly, the authors identified
+  that physical exercise elevates hippocampal FNDC5/irisin, which activates the cAMP/PKA/CREB
+  memory-signaling cascade and simultaneously blocks Aβ oligomer-induced eIF2α phosphorylation
+  and translational arrest. This dual action—boosting a pro-plasticity signal while
+  suppressing a stress-induced protein-synthesis shutdown—preserves synapses and cognition
+  even in the presence of amyloid pathology.
+counterfactual: Without FNDC5/irisin signaling—demonstrated by lentiviral shRNA knockdown
+  of brain FNDC5 or peripheral anti-FNDC5 antibody blockade—the protective effects
+  of exercise on LTP and novel object recognition memory in AD mice were completely
+  abolished, proving FNDC5/irisin is both necessary and sufficient for exercise-mediated
+  neuroprotection.
 enabling_conditions:
-- Validated anti-FNDC5/irisin antibody confirmed against recombinant irisin and mass spectrometry (peptide
-  DNEPNNNK at 29 kDa), resolving prior detection controversy
-- Convergent loss-of-function (shRNA knockdown, antibody blockade) and gain-of-function (AdFNDC5 overexpression,
-  recombinant irisin, exercise) across multiple AD mouse models
-- Demonstration that Aβ oligomers actively suppress FNDC5/irisin at mRNA and protein levels, establishing
-  a bidirectional pathological loop
-- PKA-dependence confirmed via selective inhibitor myristoylated PKI 14-22, anchoring the cAMP/PKA/CREB
-  signaling axis
+- Validated anti-FNDC5/irisin antibody confirmed against recombinant irisin and mass
+  spectrometry (peptide DNEPNNNK at 29 kDa), resolving prior detection controversy
+- Convergent loss-of-function (shRNA knockdown, antibody blockade) and gain-of-function
+  (AdFNDC5 overexpression, recombinant irisin, exercise) across multiple AD mouse
+  models
+- Demonstration that Aβ oligomers actively suppress FNDC5/irisin at mRNA and protein
+  levels, establishing a bidirectional pathological loop
+- PKA-dependence confirmed via selective inhibitor myristoylated PKI 14-22, anchoring
+  the cAMP/PKA/CREB signaling axis
 problem_structure:
-  objects: FNDC5/irisin myokine (precursor protein and cleaved peptide), Aβ oligomers, hippocampal synaptic
-    terminals, eIF2α/ATF4 stress-translational axis, cAMP/PKA/CREB plasticity-signaling cascade, lentiviral
-    vectors (AdFNDC5, shRNA), neutralizing antibodies.
-  unknown: The specific endogenous circulating molecule mediating exercise's neuroprotective effect on
-    hippocampal synaptic plasticity and memory in the context of amyloid pathology, and its downstream
-    signaling mechanism.
-  constraints: The mediator must be exercise-inducible, capable of crossing or acting within the CNS,
-    and must oppose Aβ oligomer-induced synaptic failure. Detection requires antibodies that distinguish
-    irisin from its FNDC5 precursor. The mechanism must operate through a receptor-mediated signaling
-    pathway, not simple ligand sequestration.
-  objective: Identify a causal molecular mediator of exercise-induced neuroprotection, demonstrate its
-    sufficiency (overexpression rescues phenotype) and necessity (knockdown/blockade abolishes protection),
-    and map its downstream signaling pathway in AD-relevant synaptic contexts.
-  regime: Late-stage amyloid pathology in transgenic AD mouse models (APP/PS1 ΔE9, APP/PS1 M146L) combined
-    with acute Aβ oligomer infusion; human post-mortem hippocampal tissue and CSF from late-stage AD patients
-    versus age-matched controls.
-  invariants: Baseline hippocampal LTP magnitude and novel object recognition memory performance in wild-type
-    mice depend on endogenous FNDC5/irisin levels. The cAMP/PKA/CREB pathway is the canonical memory-consolidation
-    cascade. Aβ oligomers consistently suppress protein synthesis via eIF2α phosphorylation regardless
-    of irisin status.
+  objects: FNDC5/irisin myokine (precursor protein and cleaved peptide), Aβ oligomers,
+    hippocampal synaptic terminals, eIF2α/ATF4 stress-translational axis, cAMP/PKA/CREB
+    plasticity-signaling cascade, lentiviral vectors (AdFNDC5, shRNA), neutralizing
+    antibodies.
+  unknown: The specific endogenous circulating molecule mediating exercise's neuroprotective
+    effect on hippocampal synaptic plasticity and memory in the context of amyloid
+    pathology, and its downstream signaling mechanism.
+  constraints: The mediator must be exercise-inducible, capable of crossing or acting
+    within the CNS, and must oppose Aβ oligomer-induced synaptic failure. Detection
+    requires antibodies that distinguish irisin from its FNDC5 precursor. The mechanism
+    must operate through a receptor-mediated signaling pathway, not simple ligand
+    sequestration.
+  objective: Identify a causal molecular mediator of exercise-induced neuroprotection,
+    demonstrate its sufficiency (overexpression rescues phenotype) and necessity (knockdown/blockade
+    abolishes protection), and map its downstream signaling pathway in AD-relevant
+    synaptic contexts.
+  regime: Late-stage amyloid pathology in transgenic AD mouse models (APP/PS1 ΔE9,
+    APP/PS1 M146L) combined with acute Aβ oligomer infusion; human post-mortem hippocampal
+    tissue and CSF from late-stage AD patients versus age-matched controls.
+  invariants: Baseline hippocampal LTP magnitude and novel object recognition memory
+    performance in wild-type mice depend on endogenous FNDC5/irisin levels. The cAMP/PKA/CREB
+    pathway is the canonical memory-consolidation cascade. Aβ oligomers consistently
+    suppress protein synthesis via eIF2α phosphorylation regardless of irisin status.
 failed_attempts:
 - approach: Anti-FNDC5/irisin antibody-based detection of brain irisin levels
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Existing antibodies could not reliably distinguish irisin from its precursor FNDC5, making
-    it impossible to confirm whether measured signal represented the active cleaved peptide or the uncleaved
-    precursor, casting doubt on all reported brain irisin levels.
+  why_it_failed: Existing antibodies could not reliably distinguish irisin from its
+    precursor FNDC5, making it impossible to confirm whether measured signal represented
+    the active cleaved peptide or the uncleaved precursor, casting doubt on all reported
+    brain irisin levels.
   span: s:007
-- approach: Amyloid-targeted therapies aimed at reducing plaques to restore synapse function
+- approach: Amyloid-targeted therapies aimed at reducing plaques to restore synapse
+    function
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior therapies targeting amyloid plaques alone had failed to restore synapse function,
-    because plaque reduction does not address the downstream synaptic collapse or identify an endogenous
-    protective signaling pathway that could actively oppose it.
+  why_it_failed: Prior therapies targeting amyloid plaques alone had failed to restore
+    synapse function, because plaque reduction does not address the downstream synaptic
+    collapse or identify an endogenous protective signaling pathway that could actively
+    oppose it.
   span: s:029
 - approach: Irisin downstream receptor identification for mechanistic signaling understanding
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The cellular receptor for irisin remained unidentified, which limited mechanistic understanding
-    of how irisin signals in the brain and prevented full mapping of its downstream cascade.
+  why_it_failed: The cellular receptor for irisin remained unidentified, which limited
+    mechanistic understanding of how irisin signals in the brain and prevented full
+    mapping of its downstream cascade.
   span: s:031
 operator_interface:
   requires:
-  - A measurable endogenous signaling molecule whose levels are reduced in the pathological state
-  - A known downstream antagonistic stress pathway that can be counterbalanced by the molecule's signaling
-    cascade
-  - Ability to perform both loss-of-function (knockdown/blockade) and gain-of-function (overexpression/exogenous
-    supplementation) perturbations
-  - A quantifiable readout of the functional deficit (e.g., plasticity or memory assay) to verify rescue
+  - A measurable endogenous signaling molecule whose levels are reduced in the pathological
+    state
+  - A known downstream antagonistic stress pathway that can be counterbalanced by
+    the molecule's signaling cascade
+  - Ability to perform both loss-of-function (knockdown/blockade) and gain-of-function
+    (overexpression/exogenous supplementation) perturbations
+  - A quantifiable readout of the functional deficit (e.g., plasticity or memory assay)
+    to verify rescue
   produces:
-  - Causal attribution of a complex physiological benefit to a single molecular mediator via bidirectional
-    perturbation
-  - Quantitative demonstration that restoring the deficient signal reactivates a downstream pro-function
-    cascade and suppresses an antagonistic stress cascade
+  - Causal attribution of a complex physiological benefit to a single molecular mediator
+    via bidirectional perturbation
+  - Quantitative demonstration that restoring the deficient signal reactivates a downstream
+    pro-function cascade and suppresses an antagonistic stress cascade
   conflicts_with:
-  - When the downstream receptor for the signaling molecule remains unidentified, the precise molecular
-    mechanism of signal transduction cannot be fully specified
-  - When the molecule's deficit is stage-specific (e.g., only late-stage), early-stage application may
-    fail to detect or rescue
+  - When the downstream receptor for the signaling molecule remains unidentified,
+    the precise molecular mechanism of signal transduction cannot be fully specified
+  - When the molecule's deficit is stage-specific (e.g., only late-stage), early-stage
+    application may fail to detect or rescue
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Identify a specific endogenous signaling molecule whose concentration is depleted in
-    a pathological state, then restore or supplement it to reactivate a pro-function downstream cascade
-    while simultaneously suppressing an antagonistic stress cascade, and verify causality through convergent
-    bidirectional perturbation (knockdown abolishes benefit; overexpression restores function).
+  abstract_form: 'Identify a specific endogenous signaling molecule whose concentration
+    is depleted in a pathological state, then restore or supplement it to reactivate
+    a pro-function downstream cascade while simultaneously suppressing an antagonistic
+    stress cascade, and verify causality through convergent bidirectional perturbation
+    (knockdown abolishes benefit; overexpression restores function).
 
     '
-  before_state: 'A system exhibiting functional deficit (e.g., impaired plasticity, degraded memory) driven
-    by an unidentified or untargeted pathological insult, with a specific endogenous protective signal
-    depleted below functional threshold.
+  before_state: 'A system exhibiting functional deficit (e.g., impaired plasticity,
+    degraded memory) driven by an unidentified or untargeted pathological insult,
+    with a specific endogenous protective signal depleted below functional threshold.
 
     '
-  obstacle: 'The pathological insult acts through a stress-signaling cascade that suppresses pro-function
-    signaling; the endogenous molecule that normally counterbalances this suppression is itself depleted
-    in the disease state, and no direct therapeutic target for the stress cascade alone has succeeded.
+  obstacle: 'The pathological insult acts through a stress-signaling cascade that
+    suppresses pro-function signaling; the endogenous molecule that normally counterbalances
+    this suppression is itself depleted in the disease state, and no direct therapeutic
+    target for the stress cascade alone has succeeded.
 
     '
-  transformation: '(1) Measure and confirm depletion of a specific endogenous signaling molecule in the
-    pathological state. (2) Show that exogenous supplementation or overexpression of this molecule reactivates
-    the pro-function cascade (via a specific downstream kinase/transcription-factor pathway) and blocks
-    the stress cascade. (3) Show that loss-of-function (genetic knockdown or antibody blockade) of the
-    same molecule abolishes the protective effect of an upstream stimulus, establishing necessity. (4)
-    Converge evidence across multiple perturbation modalities (central, peripheral, behavioral) to confirm
-    the molecule is the critical mediator.
+  transformation: '(1) Measure and confirm depletion of a specific endogenous signaling
+    molecule in the pathological state. (2) Show that exogenous supplementation or
+    overexpression of this molecule reactivates the pro-function cascade (via a specific
+    downstream kinase/transcription-factor pathway) and blocks the stress cascade.
+    (3) Show that loss-of-function (genetic knockdown or antibody blockade) of the
+    same molecule abolishes the protective effect of an upstream stimulus, establishing
+    necessity. (4) Converge evidence across multiple perturbation modalities (central,
+    peripheral, behavioral) to confirm the molecule is the critical mediator.
 
     '
-  invariant_exploited: 'Antagonistic-pathway cancellation: the pro-function cascade (kinase → transcription
-    factor → protein synthesis) and the stress cascade (stress kinase → stress transcription factor →
-    protein synthesis inhibition) are mutually antagonistic; restoring the upstream activator of the pro-function
-    cascade is sufficient to suppress the stress cascade output, even without direct molecular interaction
-    between the supplement and the stressor.
+  invariant_exploited: 'Antagonistic-pathway cancellation: the pro-function cascade
+    (kinase → transcription factor → protein synthesis) and the stress cascade (stress
+    kinase → stress transcription factor → protein synthesis inhibition) are mutually
+    antagonistic; restoring the upstream activator of the pro-function cascade is
+    sufficient to suppress the stress cascade output, even without direct molecular
+    interaction between the supplement and the stressor.
 
     '
-  cost_paid: 'Requires identification and validation of a specific antibody or molecular probe (non-trivial
-    specificity challenges); requires both loss-of-function and gain-of-function experiments across multiple
-    delivery routes; the downstream receptor remains unidentified, leaving the precise molecular binding
-    event unresolved; the protective effect is stage-dependent and may not generalize to early disease.
+  cost_paid: 'Requires identification and validation of a specific antibody or molecular
+    probe (non-trivial specificity challenges); requires both loss-of-function and
+    gain-of-function experiments across multiple delivery routes; the downstream receptor
+    remains unidentified, leaving the precise molecular binding event unresolved;
+    the protective effect is stage-dependent and may not generalize to early disease.
 
     '
   preconditions:
-  - A specific endogenous molecule must be identifiable, quantifiable, and its depletion confirmed in
-    the pathological state
-  - The molecule must act through a defined downstream signaling cascade that can be pharmacologically
-    or genetically dissected
-  - An antagonistic stress pathway must be identifiable whose output can be measured and shown to be suppressed
-    by reactivation of the pro-function cascade
-  - Bidirectional perturbation tools (knockdown reagents, overexpression vectors, neutralizing antibodies)
-    must be available and specific
+  - A specific endogenous molecule must be identifiable, quantifiable, and its depletion
+    confirmed in the pathological state
+  - The molecule must act through a defined downstream signaling cascade that can
+    be pharmacologically or genetically dissected
+  - An antagonistic stress pathway must be identifiable whose output can be measured
+    and shown to be suppressed by reactivation of the pro-function cascade
+  - Bidirectional perturbation tools (knockdown reagents, overexpression vectors,
+    neutralizing antibodies) must be available and specific
   failure_modes:
-  - If the downstream receptor for the signaling molecule is unknown, the precise molecular mechanism
-    of rescue cannot be fully specified or engineered
-  - If the molecule's depletion is stage-specific (e.g., only late-stage), early intervention may be ineffective
-    or undetectable
-  - If the molecule acts through multiple parallel pathways, single-pathway blockade experiments may overestimate
-    its mechanistic specificity
-  - If the antibody or probe cannot distinguish the active form from its precursor, measured levels and
-    blockade results may be confounded
+  - If the downstream receptor for the signaling molecule is unknown, the precise
+    molecular mechanism of rescue cannot be fully specified or engineered
+  - If the molecule's depletion is stage-specific (e.g., only late-stage), early intervention
+    may be ineffective or undetectable
+  - If the molecule acts through multiple parallel pathways, single-pathway blockade
+    experiments may overestimate its mechanistic specificity
+  - If the antibody or probe cannot distinguish the active form from its precursor,
+    measured levels and blockade results may be confounded
 sources:
 - id: PMC-6327967
-  title: Exercise-linked FNDC5/irisin rescues synaptic plasticity and memory defects in Alzheimer’s models
+  title: Exercise-linked FNDC5/irisin rescues synaptic plasticity and memory defects
+    in Alzheimer’s models
   url: https://doi.org/10.1038/s41591-018-0275-4
 solves:
 - P-exercise-linked-fndc5-irisin-rescues-synaptic-plasticity
@@ -194,6 +214,7 @@ provenance:
     exec_on: eng-04
     box: BoxB
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

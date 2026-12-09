@@ -12,130 +12,148 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 99d4a8274f0b9f1c819531fe4a90736a6b4061cc19d8b57e410a183919938400
-one_sentence_insight: Single glioblastomas contain diverse transcriptional subtypes coexisting within
-  one tumor, invisible to bulk averaging methods.
-the_trick: Isolate individual cells from freshly resected tumors and generate full-length transcriptomes
-  via SMART-seq, then score each cell independently against meta-signatures, CNV profiles, stemness gradients,
-  and TCGA subtype classifiers. This per-cell resolution reveals that every tumor is a heterogeneous mixture
-  of transcriptional programs—cell cycle, hypoxia, immune response, oligodendrocyte function, and multiple
-  subtype identities—that bulk profiling averages into a single dominant signal.
-counterfactual: Without single-cell resolution, bulk population-level data detects only the dominant transcriptional
-  program and masks prognostically relevant intratumoral heterogeneity, making targeted therapy strategies
-  based on bulk averages misleading.
+one_sentence_insight: Single glioblastomas contain diverse transcriptional subtypes
+  coexisting within one tumor, invisible to bulk averaging methods.
+the_trick: Isolate individual cells from freshly resected tumors and generate full-length
+  transcriptomes via SMART-seq, then score each cell independently against meta-signatures,
+  CNV profiles, stemness gradients, and TCGA subtype classifiers. This per-cell resolution
+  reveals that every tumor is a heterogeneous mixture of transcriptional programs—cell
+  cycle, hypoxia, immune response, oligodendrocyte function, and multiple subtype
+  identities—that bulk profiling averages into a single dominant signal.
+counterfactual: Without single-cell resolution, bulk population-level data detects
+  only the dominant transcriptional program and masks prognostically relevant intratumoral
+  heterogeneity, making targeted therapy strategies based on bulk averages misleading.
 enabling_conditions:
 - Fresh dissociation of resected tumor tissue preserving viable single cells
 - SMART-seq full-length transcriptome protocol yielding ~6000 genes per cell
 - CD45+ depletion to remove inflammatory infiltrate before isolation
-- CNV inference from large-region averaged expression to separate malignant from normal cells
-- Pre-validated TCGA subtype classifiers and GSC/DGC-derived stemness signatures applicable at single-cell
-  level
+- CNV inference from large-region averaged expression to separate malignant from normal
+  cells
+- Pre-validated TCGA subtype classifiers and GSC/DGC-derived stemness signatures applicable
+  at single-cell level
 problem_structure:
-  objects: Individual cells from primary glioblastoma tumors, each represented as a full-length transcriptome
-    vector over ~6000 genes, plus inferred copy-number profiles over large genomic regions.
-  unknown: The distribution of transcriptional subtypes, stemness states, and functional programs (cell
-    cycle, hypoxia, immune response) present within each tumor at single-cell resolution.
-  constraints: All tumors are IDH1/2 wild-type primary glioblastomas; every tumor cell carries chromosome
-    7 gain and chromosome 10 loss; CNV inference from RNA grossly underappreciates focal alterations and
-    point mutations; hypoxia signatures may be confounded by tissue processing artifacts.
-  objective: Quantify intratumoral transcriptional heterogeneity per cell, map stemness gradients, score
-    subtype classifiers individually, and correlate heterogeneity metrics with patient survival.
-  regime: Small-sample single-cell regime (96–192 cells per tumor, 672 total) with ~6000 genes per cell;
-    population-level validation via TCGA Kaplan-Meier survival curves.
-  invariants: Chromosome 7 gain and chromosome 10 loss are present in every tumor cell across all five
-    tumors; stemness-differentiation axis is continuous rather than discrete; cell cycle activity anti-correlates
-    with stemness score.
+  objects: Individual cells from primary glioblastoma tumors, each represented as
+    a full-length transcriptome vector over ~6000 genes, plus inferred copy-number
+    profiles over large genomic regions.
+  unknown: The distribution of transcriptional subtypes, stemness states, and functional
+    programs (cell cycle, hypoxia, immune response) present within each tumor at single-cell
+    resolution.
+  constraints: All tumors are IDH1/2 wild-type primary glioblastomas; every tumor
+    cell carries chromosome 7 gain and chromosome 10 loss; CNV inference from RNA
+    grossly underappreciates focal alterations and point mutations; hypoxia signatures
+    may be confounded by tissue processing artifacts.
+  objective: Quantify intratumoral transcriptional heterogeneity per cell, map stemness
+    gradients, score subtype classifiers individually, and correlate heterogeneity
+    metrics with patient survival.
+  regime: Small-sample single-cell regime (96–192 cells per tumor, 672 total) with
+    ~6000 genes per cell; population-level validation via TCGA Kaplan-Meier survival
+    curves.
+  invariants: Chromosome 7 gain and chromosome 10 loss are present in every tumor
+    cell across all five tumors; stemness-differentiation axis is continuous rather
+    than discrete; cell cycle activity anti-correlates with stemness score.
 failed_attempts:
-- approach: Bulk DNA and RNA profiling of whole tumors for genetic and transcriptional classification
+- approach: Bulk DNA and RNA profiling of whole tumors for genetic and transcriptional
+    classification
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Bulk profiling averages signals across all cells, so a tumor classified as proneural
-    at the population level could simultaneously contain cells conforming to classical, mesenchymal, or
-    neural subtypes—information completely lost in aggregate.
+  why_it_failed: Bulk profiling averages signals across all cells, so a tumor classified
+    as proneural at the population level could simultaneously contain cells conforming
+    to classical, mesenchymal, or neural subtypes—information completely lost in aggregate.
   span: s:004
 - approach: In vitro glioblastoma culture models for studying proliferative landscape
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: In vitro models showed almost 100% of cells scoring positively for the cell cycle module,
-    contrasting markedly with in vivo proportions ranging from 1.4% to 21.9%, meaning culture-based models
-    misrepresented the proliferative landscape.
+  why_it_failed: In vitro models showed almost 100% of cells scoring positively for
+    the cell cycle module, contrasting markedly with in vivo proportions ranging from
+    1.4% to 21.9%, meaning culture-based models misrepresented the proliferative landscape.
   span: s:011
-- approach: Targeted therapy strategies based on bulk-average receptor tyrosine kinase expression
+- approach: Targeted therapy strategies based on bulk-average receptor tyrosine kinase
+    expression
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Mosaic expression of receptor tyrosine kinases such as EGFR, PDGFRA, and FGFR1 varied
-    across individual cells, making targeted therapy strategies based on bulk averages misleading.
+  why_it_failed: Mosaic expression of receptor tyrosine kinases such as EGFR, PDGFRA,
+    and FGFR1 varied across individual cells, making targeted therapy strategies based
+    on bulk averages misleading.
   span: s:009
 operator_interface:
   requires:
-  - Individual unit-level (single-cell) expression profiles from a heterogeneous population, with sufficient
-    gene coverage per unit for region-averaged signal extraction
-  - A set of reference gene signatures (subtype classifiers, stemness markers, meta-signature gene sets)
-    defined at the population or culture-model level
+  - Individual unit-level (single-cell) expression profiles from a heterogeneous population,
+    with sufficient gene coverage per unit for region-averaged signal extraction
+  - A set of reference gene signatures (subtype classifiers, stemness markers, meta-signature
+    gene sets) defined at the population or culture-model level
   produces:
-  - Per-unit continuous scores along multiple independent axes (subtype, stemness, cell-cycle, hypoxia,
-    immune) revealing within-population heterogeneity invisible to aggregate averaging
-  - Per-unit inferred large-scale copy-number status enabling separation of malignant from non-malignant
-    subpopulations
+  - Per-unit continuous scores along multiple independent axes (subtype, stemness,
+    cell-cycle, hypoxia, immune) revealing within-population heterogeneity invisible
+    to aggregate averaging
+  - Per-unit inferred large-scale copy-number status enabling separation of malignant
+    from non-malignant subpopulations
   conflicts_with:
-  - When the dominant biological signal is focal (point mutations, small indels) rather than large-scale
-    copy-number variation, region-averaged expression inference is blind to the relevant alterations
-  - When tissue processing artifacts (e.g., hypoxia induction during dissociation) confound the transcriptional
-    programs being scored, meta-signature assignments may reflect ex vivo stress rather than in vivo state
+  - When the dominant biological signal is focal (point mutations, small indels) rather
+    than large-scale copy-number variation, region-averaged expression inference is
+    blind to the relevant alterations
+  - When tissue processing artifacts (e.g., hypoxia induction during dissociation)
+    confound the transcriptional programs being scored, meta-signature assignments
+    may reflect ex vivo stress rather than in vivo state
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose an aggregate population-level measurement into individual unit-level profiles,
-    score each unit against multiple independent reference signature sets, and reconstruct the full heterogeneity
-    spectrum that is destroyed by averaging.
+  abstract_form: 'Decompose an aggregate population-level measurement into individual
+    unit-level profiles, score each unit against multiple independent reference signature
+    sets, and reconstruct the full heterogeneity spectrum that is destroyed by averaging.
 
     '
-  before_state: 'A heterogeneous population whose members occupy distinct but overlapping states along
-    multiple axes, measured only as a single aggregate profile (bulk average) that reflects the dominant
-    state and obscures minority subpopulations.
+  before_state: 'A heterogeneous population whose members occupy distinct but overlapping
+    states along multiple axes, measured only as a single aggregate profile (bulk
+    average) that reflects the dominant state and obscures minority subpopulations.
 
     '
-  obstacle: 'Population-level averaging collapses a mixture of distinct transcriptional programs into
-    a single composite signal, making it impossible to detect minority subtypes, continuous gradients,
-    or co-existing programs within one sample; the aggregate is uninformative about within-sample diversity.
+  obstacle: 'Population-level averaging collapses a mixture of distinct transcriptional
+    programs into a single composite signal, making it impossible to detect minority
+    subtypes, continuous gradients, or co-existing programs within one sample; the
+    aggregate is uninformative about within-sample diversity.
 
     '
-  transformation: '(1) Isolate individual units from the population. (2) Profile each unit independently
-    to obtain a per-unit high-dimensional measurement vector. (3) Infer large-scale structural features
-    per unit by averaging expression over broad genomic regions (suppressing gene-specific noise to recover
-    copy-number signal). (4) Score each unit against multiple orthogonal reference signature sets (subtype
-    classifiers, stemness markers, functional meta-signatures) to produce a multi-axis per-unit phenotype
-    vector. (5) Quantify within-sample heterogeneity as the distribution of per-unit scores across signature
-    axes.
+  transformation: '(1) Isolate individual units from the population. (2) Profile each
+    unit independently to obtain a per-unit high-dimensional measurement vector. (3)
+    Infer large-scale structural features per unit by averaging expression over broad
+    genomic regions (suppressing gene-specific noise to recover copy-number signal).
+    (4) Score each unit against multiple orthogonal reference signature sets (subtype
+    classifiers, stemness markers, functional meta-signatures) to produce a multi-axis
+    per-unit phenotype vector. (5) Quantify within-sample heterogeneity as the distribution
+    of per-unit scores across signature axes.
 
     '
-  invariant_exploited: 'Large-scale copy-number alterations are shared across all cells in a clonal population
-    and are detectable as coherent shifts in region-averaged expression, providing a stable anchor to
-    distinguish malignant from non-malignant cells even when individual gene expression is noisy; additionally,
-    distinct transcriptional programs are approximately orthogonal in high-dimensional expression space,
-    allowing independent scoring axes to resolve co-existing subtypes.
+  invariant_exploited: 'Large-scale copy-number alterations are shared across all
+    cells in a clonal population and are detectable as coherent shifts in region-averaged
+    expression, providing a stable anchor to distinguish malignant from non-malignant
+    cells even when individual gene expression is noisy; additionally, distinct transcriptional
+    programs are approximately orthogonal in high-dimensional expression space, allowing
+    independent scoring axes to resolve co-existing subtypes.
 
     '
-  cost_paid: 'Per-unit profiling yields ~6,000 genes per cell (vs. full transcriptome in bulk), reducing
-    per-unit gene coverage; region-averaged CNV inference is blind to focal alterations and point mutations;
-    dissociation-induced stress may distort hypoxia and immediate-early gene signatures; continuous stemness
-    gradients are only partially captured by discrete culture-derived reference signatures.
+  cost_paid: 'Per-unit profiling yields ~6,000 genes per cell (vs. full transcriptome
+    in bulk), reducing per-unit gene coverage; region-averaged CNV inference is blind
+    to focal alterations and point mutations; dissociation-induced stress may distort
+    hypoxia and immediate-early gene signatures; continuous stemness gradients are
+    only partially captured by discrete culture-derived reference signatures.
 
     '
   preconditions:
-  - Individual units can be physically isolated from the population while preserving their transcriptional
-    state (e.g., rapid dissociation without prolonged culture)
-  - Reference gene signatures exist for the axes of interest, derived from independent population-level
-    or culture-model analyses
-  - The dominant heterogeneity signal is transcriptional and detectable at the level of individual gene
-    expression (not purely epigenetic or post-translational)
+  - Individual units can be physically isolated from the population while preserving
+    their transcriptional state (e.g., rapid dissociation without prolonged culture)
+  - Reference gene signatures exist for the axes of interest, derived from independent
+    population-level or culture-model analyses
+  - The dominant heterogeneity signal is transcriptional and detectable at the level
+    of individual gene expression (not purely epigenetic or post-translational)
   failure_modes:
-  - Focal genomic alterations (point mutations, small indels) are invisible to region-averaged expression-based
-    CNV inference, so cells differing only by focal events are indistinguishable
-  - Tissue processing artifacts (e.g., hypoxia induced during enzymatic dissociation) create spurious
-    transcriptional programs that confound meta-signature assignment
-  - When the population is too homogeneous (all cells in one state), per-unit profiling adds cost without
-    revealing additional structure
-  - Reference signatures derived from in vitro culture models capture only phenotypic extremes and fail
-    to represent the full continuous spectrum of in vivo cellular states
+  - Focal genomic alterations (point mutations, small indels) are invisible to region-averaged
+    expression-based CNV inference, so cells differing only by focal events are indistinguishable
+  - Tissue processing artifacts (e.g., hypoxia induced during enzymatic dissociation)
+    create spurious transcriptional programs that confound meta-signature assignment
+  - When the population is too homogeneous (all cells in one state), per-unit profiling
+    adds cost without revealing additional structure
+  - Reference signatures derived from in vitro culture models capture only phenotypic
+    extremes and fail to represent the full continuous spectrum of in vivo cellular
+    states
 sources:
 - id: PMC-4123637
   title: Single-cell RNA-seq highlights intratumoral heterogeneity in primary glioblastoma
@@ -183,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

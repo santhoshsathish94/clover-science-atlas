@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2210.15966
 kind: solved_problem
-title: Some algebraic identity and its relations to Stirling numbers of the second kind
+title: Some algebraic identity and its relations to Stirling numbers of the second
+  kind
 year: 2022
 streams:
 - mathematics
@@ -12,125 +13,145 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 2b545108e814006a303efa4e821fb5ed59ba82e3186418b269b081bdfaa48611
-one_sentence_insight: A single polynomial identity equating an inclusion-exclusion sum to a sequential
-  first-occupancy decomposition unifies Euler's formula, Ruiz's identity, and yields a new positive-term
-  formula for Stirling numbers of the second kind.
-the_trick: Restrict to x ≥ d, divide both sides by x^n, and reinterpret each side as the probability that
-  all d boxes are occupied after n balls are thrown — one side via inclusion-exclusion, the other via
-  conditioning on the exact time-steps at which each box first receives a ball. Since both sides are polynomials
-  of degree n−d agreeing on infinitely many points, equality extends to all real x by polynomial identity,
-  and evaluating at x = 0 extracts a new closed-form for S(n,d).
-counterfactual: Without the probabilistic reinterpretation, one is forced to manipulate generating functions
-  or induct on n and d simultaneously, which obscures the combinatorial structure and makes the Stirling-number
-  corollary invisible. The clean decomposition into inclusion-exclusion versus sequential occupancy —
-  and the subsequent polynomial extension — has no natural substitute.
+one_sentence_insight: A single polynomial identity equating an inclusion-exclusion
+  sum to a sequential first-occupancy decomposition unifies Euler's formula, Ruiz's
+  identity, and yields a new positive-term formula for Stirling numbers of the second
+  kind.
+the_trick: Restrict to x ≥ d, divide both sides by x^n, and reinterpret each side
+  as the probability that all d boxes are occupied after n balls are thrown — one
+  side via inclusion-exclusion, the other via conditioning on the exact time-steps
+  at which each box first receives a ball. Since both sides are polynomials of degree
+  n−d agreeing on infinitely many points, equality extends to all real x by polynomial
+  identity, and evaluating at x = 0 extracts a new closed-form for S(n,d).
+counterfactual: Without the probabilistic reinterpretation, one is forced to manipulate
+  generating functions or induct on n and d simultaneously, which obscures the combinatorial
+  structure and makes the Stirling-number corollary invisible. The clean decomposition
+  into inclusion-exclusion versus sequential occupancy — and the subsequent polynomial
+  extension — has no natural substitute.
 enabling_conditions:
-- Both sides of the identity are polynomials in x of degree n−d, so agreement on an infinite set (x ≥
-  d) forces global equality.
-- The probabilistic model (n balls, d boxes, escape probability) is valid only for x ≥ d, which is exactly
-  the regime needed to bootstrap the polynomial argument.
-- The constant term of f_{d,n}(x) isolates cleanly by forcing j_d = n, decoupling the Stirling extraction
-  from the full identity.
+- Both sides of the identity are polynomials in x of degree n−d, so agreement on an
+  infinite set (x ≥ d) forces global equality.
+- The probabilistic model (n balls, d boxes, escape probability) is valid only for
+  x ≥ d, which is exactly the regime needed to bootstrap the polynomial argument.
+- The constant term of f_{d,n}(x) isolates cleanly by forcing j_d = n, decoupling
+  the Stirling extraction from the full identity.
 problem_structure:
-  objects: Two families of polynomials f_{d,n}(x) and g_{d,n}(x) in a real variable x, indexed by positive
-    integers n ≥ d. g_{d,n} is an alternating binomial power sum; f_{d,n} is a sum over ordered time-step
-    tuples with products of powers of (x − r). Stirling numbers of the second kind S(n,d) are the target
-    combinatorial quantity.
-  unknown: A closed-form positive-term representation of S(n,d) that does not rely on inclusion-exclusion
-    or recursive recurrences, plus a unified identity generalizing both Euler's formula and Ruiz's identity.
-  constraints: n ≥ d must hold (otherwise S(n,d) = 0 by definition). The probabilistic interpretation
-    requires x ≥ d. The polynomial extension step requires both sides to have the same degree n−d.
-  objective: Prove f_{d,n}(x) = g_{d,n}(x) for all real x, then specialize to recover known identities
-    and derive a new formula for S(n,d).
-  regime: Finite n and d with n ≥ d; the identity is exact (no asymptotics). The polynomial extension
-    covers all real x, but the probabilistic proof is valid only for x ≥ d.
-  invariants: Both f_{d,n} and g_{d,n} are polynomials of degree exactly n−d in x. The constant term of
-    g_{d,n}(x) equals (−1)^d d! S(n,d) via Euler's formula. The constant term of f_{d,n}(x) receives contributions
-    only from tuples with j_d = n.
+  objects: Two families of polynomials f_{d,n}(x) and g_{d,n}(x) in a real variable
+    x, indexed by positive integers n ≥ d. g_{d,n} is an alternating binomial power
+    sum; f_{d,n} is a sum over ordered time-step tuples with products of powers of
+    (x − r). Stirling numbers of the second kind S(n,d) are the target combinatorial
+    quantity.
+  unknown: A closed-form positive-term representation of S(n,d) that does not rely
+    on inclusion-exclusion or recursive recurrences, plus a unified identity generalizing
+    both Euler's formula and Ruiz's identity.
+  constraints: n ≥ d must hold (otherwise S(n,d) = 0 by definition). The probabilistic
+    interpretation requires x ≥ d. The polynomial extension step requires both sides
+    to have the same degree n−d.
+  objective: Prove f_{d,n}(x) = g_{d,n}(x) for all real x, then specialize to recover
+    known identities and derive a new formula for S(n,d).
+  regime: Finite n and d with n ≥ d; the identity is exact (no asymptotics). The polynomial
+    extension covers all real x, but the probabilistic proof is valid only for x ≥
+    d.
+  invariants: Both f_{d,n} and g_{d,n} are polynomials of degree exactly n−d in x.
+    The constant term of g_{d,n}(x) equals (−1)^d d! S(n,d) via Euler's formula. The
+    constant term of f_{d,n}(x) receives contributions only from tuples with j_d =
+    n.
 failed_attempts:
 - approach: Euler's formula as a direct route to a positive-term Stirling formula
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Euler's formula expresses S(n,d) as an alternating sum of r^n terms, but extracting a
-    positive-term combinatorial formula from it requires non-trivial algebraic manipulation that obscures
-    the underlying structure.
+  why_it_failed: Euler's formula expresses S(n,d) as an alternating sum of r^n terms,
+    but extracting a positive-term combinatorial formula from it requires non-trivial
+    algebraic manipulation that obscures the underlying structure.
   span: s:003
 - approach: Induction proof of Ruiz's identity for general x
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The known induction proof of Ruiz's identity for all real x gives no structural insight
-    into why the identity holds or how to generalize it, leaving the combinatorial content hidden.
+  why_it_failed: The known induction proof of Ruiz's identity for all real x gives
+    no structural insight into why the identity holds or how to generalize it, leaving
+    the combinatorial content hidden.
   span: s:003
-- approach: Purely algebraic derivation connecting g_{d,n} to Stirling numbers via binomial expansion
-    and Euler's formula
+- approach: Purely algebraic derivation connecting g_{d,n} to Stirling numbers via
+    binomial expansion and Euler's formula
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The algebraic route that expands g_{d,n} using binomial expansion and Euler's formula
-    to relate it to Stirling numbers obscures the combinatorial content and provides no direct combinatorial
-    or probabilistic interpretation.
+  why_it_failed: The algebraic route that expands g_{d,n} using binomial expansion
+    and Euler's formula to relate it to Stirling numbers obscures the combinatorial
+    content and provides no direct combinatorial or probabilistic interpretation.
   span: s:016
 operator_interface:
   requires:
   - A counting problem expressible as "all k categories are covered after n trials"
-  - A parameter x admitting a probabilistic interpretation for sufficiently large values (x >= k)
+  - A parameter x admitting a probabilistic interpretation for sufficiently large
+    values (x >= k)
   - Both sides of the target identity must be polynomials in x of bounded degree
   produces:
-  - A polynomial identity valid for all real x, proved by agreement on an infinite subset
-  - A positive-term combinatorial formula extracted by evaluating at a specific point (x=0)
-  - Unification of multiple known identities as special cases (n=d recovers Ruiz; general n recovers Euler)
+  - A polynomial identity valid for all real x, proved by agreement on an infinite
+    subset
+  - A positive-term combinatorial formula extracted by evaluating at a specific point
+    (x=0)
+  - Unification of multiple known identities as special cases (n=d recovers Ruiz;
+    general n recovers Euler)
   conflicts_with:
-  - Cases where the two sides are not polynomially related (e.g., different growth rates or transcendental
-    terms)
-  - Problems where the event "all categories covered" has no natural probabilistic model (no free parameter
-    to divide by)
+  - Cases where the two sides are not polynomially related (e.g., different growth
+    rates or transcendental terms)
+  - Problems where the event "all categories covered" has no natural probabilistic
+    model (no free parameter to divide by)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Two distinct algebraic expressions for the same quantity are shown equal by interpreting
-    both as probabilities of a single event computed via two independent methods, then extending from
-    a restricted domain to all values by polynomial identity.
+  abstract_form: 'Two distinct algebraic expressions for the same quantity are shown
+    equal by interpreting both as probabilities of a single event computed via two
+    independent methods, then extending from a restricted domain to all values by
+    polynomial identity.
 
     '
-  before_state: 'Two polynomial expressions in a free parameter x — one an alternating binomial power
-    sum, one a structured sum over ordered index tuples — that are known to agree at isolated points but
-    lack a unified explanation for their equality.
+  before_state: 'Two polynomial expressions in a free parameter x — one an alternating
+    binomial power sum, one a structured sum over ordered index tuples — that are
+    known to agree at isolated points but lack a unified explanation for their equality.
 
     '
-  obstacle: 'Direct algebraic manipulation of the alternating sum obscures combinatorial content and yields
-    no positive-term formula; inductive proofs of special cases give no structural insight into why the
-    identity holds or how to generalize.
+  obstacle: 'Direct algebraic manipulation of the alternating sum obscures combinatorial
+    content and yields no positive-term formula; inductive proofs of special cases
+    give no structural insight into why the identity holds or how to generalize.
 
     '
-  transformation: '(1) Restrict the free parameter to a domain where both sides admit a probabilistic
-    interpretation (divide by x^n to get probabilities). (2) Compute the same event probability via Method
-    A (inclusion-exclusion) and Method B (sequential first-occupancy decomposition). (3) Conclude polynomial
-    equality by agreement on infinitely many points. (4) Evaluate at a specific point to extract a new
-    closed-form positive-term expression.
+  transformation: '(1) Restrict the free parameter to a domain where both sides admit
+    a probabilistic interpretation (divide by x^n to get probabilities). (2) Compute
+    the same event probability via Method A (inclusion-exclusion) and Method B (sequential
+    first-occupancy decomposition). (3) Conclude polynomial equality by agreement
+    on infinitely many points. (4) Evaluate at a specific point to extract a new closed-form
+    positive-term expression.
 
     '
-  invariant_exploited: 'A polynomial of degree D is uniquely determined by its values on any set of D+1
-    points; therefore agreement on an infinite subset (x >= d) forces global equality — the polynomial
-    identity principle.
+  invariant_exploited: 'A polynomial of degree D is uniquely determined by its values
+    on any set of D+1 points; therefore agreement on an infinite subset (x >= d) forces
+    global equality — the polynomial identity principle.
 
     '
-  cost_paid: 'The probabilistic interpretation is only valid for x >= d (a restricted domain); the extension
-    to all real x is free but the combinatorial extraction (evaluating at x=0) requires isolating the
-    constant term, which restricts which index tuples contribute.
+  cost_paid: 'The probabilistic interpretation is only valid for x >= d (a restricted
+    domain); the extension to all real x is free but the combinatorial extraction
+    (evaluating at x=0) requires isolating the constant term, which restricts which
+    index tuples contribute.
 
     '
   preconditions:
   - Both sides must be polynomials in the free parameter of the same degree
-  - A parameter domain exists where both sides admit a shared probabilistic or combinatorial interpretation
-  - The event being modeled has a natural inclusion-exclusion decomposition AND a sequential decomposition
+  - A parameter domain exists where both sides admit a shared probabilistic or combinatorial
+    interpretation
+  - The event being modeled has a natural inclusion-exclusion decomposition AND a
+    sequential decomposition
   failure_modes:
-  - If the two sides are not polynomially related (e.g., involve transcendental functions), the extension
-    step fails
-  - If no shared probabilistic model exists for the restricted domain, the dual-computation strategy is
-    unavailable
-  - The positive-term extraction via constant-term evaluation only works when the target quantity appears
-    as a specific coefficient; other coefficients yield different (possibly less useful) formulas
+  - If the two sides are not polynomially related (e.g., involve transcendental functions),
+    the extension step fails
+  - If no shared probabilistic model exists for the restricted domain, the dual-computation
+    strategy is unavailable
+  - The positive-term extraction via constant-term evaluation only works when the
+    target quantity appears as a specific coefficient; other coefficients yield different
+    (possibly less useful) formulas
 sources:
 - id: ARXIV-2210.15966
-  title: Some algebraic identity and its relations to Stirling numbers of the second kind
+  title: Some algebraic identity and its relations to Stirling numbers of the second
+    kind
   url: https://arxiv.org/abs/2210.15966
 solves:
 - P-some-algebraic-identity-and-its-relations-to-stirling-nu
@@ -174,6 +195,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,65 +12,73 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c1d8021db27886ce16235871a924e6a5c9c6daeb18b4835024bca85f29c54a5a
-one_sentence_insight: A single atomic layer of graphene absorbs exactly πα ≈ 2.3% of visible light, a
-  value set entirely by the fine structure constant rather than any material-specific parameter.
-the_trick: The authors fabricated large (>100 μm) suspended graphene membranes by depositing a perforated
-  Cu/Au scaffold with 20–50 μm apertures onto graphene crystals, enabling direct optical transmission
-  measurements that were previously impossible. They then measured wavelength-independent opacity of πα
-  across the visible spectrum and confirmed it with optical-microscope imaging of partially covered apertures,
-  while extending Dirac-fermion theory to show finite-energy corrections remain below 2% even at visible
-  frequencies.
-counterfactual: Without the scaffold fabrication method, graphene membranes were limited to a few microns
-  and formed largely by chance, making reliable optical transmission spectroscopy impossible. Without
-  the theoretical extension to finite energies, the Dirac approximation was believed to break down at
-  visible frequencies, leaving no prediction to test.
+one_sentence_insight: A single atomic layer of graphene absorbs exactly πα ≈ 2.3%
+  of visible light, a value set entirely by the fine structure constant rather than
+  any material-specific parameter.
+the_trick: The authors fabricated large (>100 μm) suspended graphene membranes by
+  depositing a perforated Cu/Au scaffold with 20–50 μm apertures onto graphene crystals,
+  enabling direct optical transmission measurements that were previously impossible.
+  They then measured wavelength-independent opacity of πα across the visible spectrum
+  and confirmed it with optical-microscope imaging of partially covered apertures,
+  while extending Dirac-fermion theory to show finite-energy corrections remain below
+  2% even at visible frequencies.
+counterfactual: Without the scaffold fabrication method, graphene membranes were limited
+  to a few microns and formed largely by chance, making reliable optical transmission
+  spectroscopy impossible. Without the theoretical extension to finite energies, the
+  Dirac approximation was believed to break down at visible frequencies, leaving no
+  prediction to test.
 enabling_conditions:
-- Macroscopic suspended graphene membranes (>100 μm) fabricated via perforated Cu/Au scaffold with >50%
-  success rate
+- Macroscopic suspended graphene membranes (>100 μm) fabricated via perforated Cu/Au
+  scaffold with >50% success rate
 - Hydrocarbon contamination removed by hydrogen-argon annealing at 200 °C
-- Dirac-fermion calculation extended to include finite-energy corrections and next-nearest-neighbour hopping,
-  showing corrections below 2% for green light
-- Photon energy much larger than both temperature and Fermi energy (satisfied in visible-light experiments
-  on undoped graphene)
+- Dirac-fermion calculation extended to include finite-energy corrections and next-nearest-neighbour
+  hopping, showing corrections below 2% for green light
+- Photon energy much larger than both temperature and Fermi energy (satisfied in visible-light
+  experiments on undoped graphene)
 problem_structure:
-  objects: A single atomic layer (or few layers) of graphene — a 2D material with linear (conical) Dirac
-    dispersion ε = ħv_F|k| — suspended over sub-millimetre apertures, illuminated by broadband visible
-    light (250–1200 nm).
-  unknown: The fraction of visible light absorbed (or equivalently the dynamic conductivity G) of a single
-    graphene layer, and whether it equals the universal value e²/4h predicted for 2D Dirac fermions.
-  constraints: The electronic spectrum must be treated as 2D Dirac fermions; photon energy must exceed
-    temperature and Fermi energy; surface hydrocarbon contamination must be eliminated; the linear dispersion
-    approximation must hold at visible frequencies (E up to ~2.5 eV).
-  objective: Determine whether graphene's optical opacity is a universal constant expressible through
-    fundamental constants (α, e, h, c) alone, independent of material-specific parameters like Fermi velocity.
-  regime: 2D condensed-matter electrodynamics at visible photon energies (1.6–5 eV), well above the Dirac-sea
-    level but below the scale where band warping or interband transitions to higher bands would invalidate
-    the linear dispersion.
-  invariants: The dynamic conductivity G₀ = e²/4h is universal — independent of Fermi velocity, lattice
-    details, and sample geometry — because v_F cancels in the ratio of absorbed to incident power derived
-    from Fermi's golden rule. Each additional graphene layer adds exactly πα to the opacity.
+  objects: A single atomic layer (or few layers) of graphene — a 2D material with
+    linear (conical) Dirac dispersion ε = ħv_F|k| — suspended over sub-millimetre
+    apertures, illuminated by broadband visible light (250–1200 nm).
+  unknown: The fraction of visible light absorbed (or equivalently the dynamic conductivity
+    G) of a single graphene layer, and whether it equals the universal value e²/4h
+    predicted for 2D Dirac fermions.
+  constraints: The electronic spectrum must be treated as 2D Dirac fermions; photon
+    energy must exceed temperature and Fermi energy; surface hydrocarbon contamination
+    must be eliminated; the linear dispersion approximation must hold at visible frequencies
+    (E up to ~2.5 eV).
+  objective: Determine whether graphene's optical opacity is a universal constant
+    expressible through fundamental constants (α, e, h, c) alone, independent of material-specific
+    parameters like Fermi velocity.
+  regime: 2D condensed-matter electrodynamics at visible photon energies (1.6–5 eV),
+    well above the Dirac-sea level but below the scale where band warping or interband
+    transitions to higher bands would invalidate the linear dispersion.
+  invariants: The dynamic conductivity G₀ = e²/4h is universal — independent of Fermi
+    velocity, lattice details, and sample geometry — because v_F cancels in the ratio
+    of absorbed to incident power derived from Fermi's golden rule. Each additional
+    graphene layer adds exactly πα to the opacity.
 failed_attempts:
 - approach: Small-scale chance-fabricated graphene membranes (few microns)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Earlier fabrication procedures relied largely on chance and produced membranes of only
-    a few microns in size, far too small for reliable optical transmission spectroscopy, making the absorption
-    measurement impossible.
+  why_it_failed: Earlier fabrication procedures relied largely on chance and produced
+    membranes of only a few microns in size, far too small for reliable optical transmission
+    spectroscopy, making the absorption measurement impossible.
   span: s:004
 - approach: Low-energy Dirac-fermion conductivity theory (E ≤ 1 eV)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The theoretical understanding of graphene's dynamic conductivity was limited to the infrared
-    region (E ≤ 1 eV), and it was widely believed that at visible photon energies the band structure warps
-    and becomes nonlinear, causing the Dirac-fermion approximation and the universal value G₀ = e²/4h
-    to break down.
+  why_it_failed: The theoretical understanding of graphene's dynamic conductivity
+    was limited to the infrared region (E ≤ 1 eV), and it was widely believed that
+    at visible photon energies the band structure warps and becomes nonlinear, causing
+    the Dirac-fermion approximation and the universal value G₀ = e²/4h to break down.
   span: s:014
 - approach: Unannealed graphene membranes exposed to air
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Surface contamination by hydrocarbons, practically unavoidable for samples exposed to
-    air, introduced spurious absorption that could obscure the intrinsic graphene signal, particularly
-    in the violet part of the spectrum, making it impossible to isolate the πα contribution.
+  why_it_failed: Surface contamination by hydrocarbons, practically unavoidable for
+    samples exposed to air, introduced spurious absorption that could obscure the
+    intrinsic graphene signal, particularly in the violet part of the spectrum, making
+    it impossible to isolate the πα contribution.
   span: s:007
 operator_interface:
   requires:
@@ -78,99 +86,119 @@ operator_interface:
   - Photon energy well above thermal and Fermi energy scales (ħω ≫ k_BT, E_F)
   - Known or negligible substrate/dielectric screening environment
   produces:
-  - A universal absorption fraction expressible in terms of fundamental constants alone (πα for linear
-    dispersion)
+  - A universal absorption fraction expressible in terms of fundamental constants
+    alone (πα for linear dispersion)
   - A layer-count scaling law (N·πα for N layers) enabling film-thickness metrology
   conflicts_with:
-  - Photon energies approaching or below the Fermi energy where Pauli blocking suppresses absorption
-  - Systems with parabolic (non-linear) dispersion where the absorption constant differs (e.g., 2πα for
-    bilayer)
-  - Samples with residual surface contamination that adds wavelength-dependent spurious absorption
+  - Photon energies approaching or below the Fermi energy where Pauli blocking suppresses
+    absorption
+  - Systems with parabolic (non-linear) dispersion where the absorption constant differs
+    (e.g., 2πα for bilayer)
+  - Samples with residual surface contamination that adds wavelength-dependent spurious
+    absorption
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: universal_constant_projection
-  abstract_form: 'A confined quantum system whose low-energy excitations obey a linear (conical) dispersion
+  abstract_form: 'A confined quantum system whose low-energy excitations obey a linear
+    (conical) dispersion
 
-    relation exhibits a transport or absorption observable that depends solely on a fundamental
+    relation exhibits a transport or absorption observable that depends solely on
+    a fundamental
 
     dimensionless constant of the underlying field theory, independent of all material-specific
 
     parameters (velocity, lattice spacing, band curvature).
 
     '
-  before_state: 'A 2D-confined quantum system with a conical energy-momentum dispersion ε = v_F|k|,
+  before_state: 'A 2D-confined quantum system with a conical energy-momentum dispersion
+    ε = v_F|k|,
 
     where the absorption coefficient is expected to depend on material-specific parameters
 
-    (Fermi velocity, lattice cutoff, band warping) and has not been measured at the relevant
+    (Fermi velocity, lattice cutoff, band warping) and has not been measured at the
+    relevant
 
     energy scale.
 
     '
-  obstacle: '(1) The sample is too small for conventional transmission spectroscopy; (2) theoretical
+  obstacle: '(1) The sample is too small for conventional transmission spectroscopy;
+    (2) theoretical
 
-    predictions for the universal conductivity are restricted to energies below a regime where
+    predictions for the universal conductivity are restricted to energies below a
+    regime where
 
     nonlinear band corrections are believed to invalidate the linear-dispersion approximation;
 
-    (3) unavoidable surface contamination introduces spurious absorption that obscures the
+    (3) unavoidable surface contamination introduces spurious absorption that obscures
+    the
 
     intrinsic signal.
 
     '
-  transformation: '(a) Fabricate macroscopic suspended membranes by depositing a perforated scaffold over
+  transformation: '(a) Fabricate macroscopic suspended membranes by depositing a perforated
+    scaffold over
 
     identified crystalline domains, enabling direct optical transmission measurement.
 
-    (b) Anneal to remove contaminant overlayer. (c) Measure transmission across a broad
+    (b) Anneal to remove contaminant overlayer. (c) Measure transmission across a
+    broad
 
     spectral range and compare against bare-aperture references. (d) Extend the linear-dispersion
 
     theoretical calculation to include finite-energy corrections (triangular warping,
 
-    next-nearest-neighbour hopping), demonstrating that corrections remain <2% at the measured
+    next-nearest-neighbour hopping), demonstrating that corrections remain <2% at
+    the measured
 
-    energies. The result is that the absorption fraction equals a universal constant expression
+    energies. The result is that the absorption fraction equals a universal constant
+    expression
 
     (πα) with all material parameters cancelling.
 
     '
-  invariant_exploited: 'The ratio of absorbed power to incident power for 2D Dirac fermions is invariant
-    under
+  invariant_exploited: 'The ratio of absorbed power to incident power for 2D Dirac
+    fermions is invariant under
 
-    changes in Fermi velocity and field amplitude — both cancel identically in P = W_a/W_i —
+    changes in Fermi velocity and field amplitude — both cancel identically in P =
+    W_a/W_i —
 
-    leaving only the fine-structure constant α = e²/(ħc). This is a consequence of the
+    leaving only the fine-structure constant α = e²/(ħc). This is a consequence of
+    the
 
-    scale-free nature of the conical dispersion and the universality of minimal coupling in
+    scale-free nature of the conical dispersion and the universality of minimal coupling
+    in
 
     QED.
 
     '
-  cost_paid: 'Requires macroscopic suspended-membrane fabrication with >50% success rate; requires
+  cost_paid: 'Requires macroscopic suspended-membrane fabrication with >50% success
+    rate; requires
 
-    hydrogen-argon annealing to eliminate contamination; the universality holds only to
+    hydrogen-argon annealing to eliminate contamination; the universality holds only
+    to
 
-    O(E²) corrections that grow at finite energy, limiting metrological precision of α
+    O(E²) corrections that grow at finite energy, limiting metrological precision
+    of α
 
     extraction to ~4% at visible frequencies.
 
     '
   preconditions:
-  - The system must have a linear (conical) low-energy dispersion with at least two inequivalent Dirac
-    cones (valley degeneracy)
+  - The system must have a linear (conical) low-energy dispersion with at least two
+    inequivalent Dirac cones (valley degeneracy)
   - Photon energy must satisfy ħω ≫ k_BT and ħω ≫ E_F (Pauli blocking negligible)
-  - The sample must be suspended or on a low-index substrate to avoid dielectric screening corrections
+  - The sample must be suspended or on a low-index substrate to avoid dielectric screening
+    corrections
   - Surface contamination must be removed or accounted for
   failure_modes:
-  - If the dispersion is parabolic rather than linear (e.g., bilayer graphene at low energy), the universal
-    constant changes (2πα instead of πα)
-  - At finite doping or low photon energy, Pauli blocking suppresses interband absorption and the universal
-    value is lost
-  - Strong band warping or higher-order hopping terms at very high energies introduce corrections that
-    break the exact πα relation
-  - Residual contamination or substrate dielectric effects introduce wavelength-dependent deviations that
-    mask the universal plateau
+  - If the dispersion is parabolic rather than linear (e.g., bilayer graphene at low
+    energy), the universal constant changes (2πα instead of πα)
+  - At finite doping or low photon energy, Pauli blocking suppresses interband absorption
+    and the universal value is lost
+  - Strong band warping or higher-order hopping terms at very high energies introduce
+    corrections that break the exact πα relation
+  - Residual contamination or substrate dielectric effects introduce wavelength-dependent
+    deviations that mask the universal plateau
 sources:
 - id: ARXIV-0803.3718
   title: Fine Structure Constant Defines Visual Transparency of Graphene
@@ -220,6 +248,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

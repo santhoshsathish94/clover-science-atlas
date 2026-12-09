@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4524551
 kind: solved_problem
-title: Identification of Genetic Factors that Modify Clinical Onset of Huntington’s Disease
+title: Identification of Genetic Factors that Modify Clinical Onset of Huntington’s
+  Disease
 year: 2015
 streams:
 - neuroscience
@@ -12,132 +13,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 25f9229d1b0e025abb66365e4612a351f9c9e110d4c0123298ef8ce6728386c2
-one_sentence_insight: Residualizing age at onset on CAG length and running GWAS on the residual reveals
-  two chromosome loci that shift HD onset by up to 6.1 years via DNA repair pathways.
-the_trick: The authors computed a residual phenotype by subtracting each subject's CAG-predicted onset
-  age from their actual onset age, stripping away the dominant genetic signal that otherwise masks all
-  secondary variation. They then ran genome-wide association on this residual across cohorts totaling
-  4,082 subjects, which elevated modest modifier effects above the noise floor and yielded genome-wide
-  significant loci on chromosomes 15 and 8.
-counterfactual: Without residualization, the CAG-length signal dominates every statistical test, burying
-  modifier loci with effect sizes of 1–6 years beneath the variance explained by repeat length alone.
-  Candidate-gene studies that skipped this step had already failed to reach genome-wide significance,
-  producing only weak and inconsistent results.
+one_sentence_insight: Residualizing age at onset on CAG length and running GWAS on
+  the residual reveals two chromosome loci that shift HD onset by up to 6.1 years
+  via DNA repair pathways.
+the_trick: The authors computed a residual phenotype by subtracting each subject's
+  CAG-predicted onset age from their actual onset age, stripping away the dominant
+  genetic signal that otherwise masks all secondary variation. They then ran genome-wide
+  association on this residual across cohorts totaling 4,082 subjects, which elevated
+  modest modifier effects above the noise floor and yielded genome-wide significant
+  loci on chromosomes 15 and 8.
+counterfactual: Without residualization, the CAG-length signal dominates every statistical
+  test, burying modifier loci with effect sizes of 1–6 years beneath the variance
+  explained by repeat length alone. Candidate-gene studies that skipped this step
+  had already failed to reach genome-wide significance, producing only weak and inconsistent
+  results.
 enabling_conditions:
-- Fully penetrant Mendelian architecture where CAG expansion (≥40 repeats) is necessary and sufficient,
-  allowing clean regression of its effect
-- A calibrated log-linear model (intercept 7.01, slope −0.073) relating CAG length to predicted onset
-  age, enabling precise residual computation
-- Large multi-cohort aggregation (n = 4,082 in meta-analysis) providing sufficient power to detect modest
-  modifier effects
-- European-ancestry homogeneity reducing population stratification confounding in the residual phenotype
-- Independent replication cohorts (GWA1+GWA2 vs. GWA3) enabling meta-analytic confirmation of discovered
-  loci
+- Fully penetrant Mendelian architecture where CAG expansion (≥40 repeats) is necessary
+  and sufficient, allowing clean regression of its effect
+- A calibrated log-linear model (intercept 7.01, slope −0.073) relating CAG length
+  to predicted onset age, enabling precise residual computation
+- Large multi-cohort aggregation (n = 4,082 in meta-analysis) providing sufficient
+  power to detect modest modifier effects
+- European-ancestry homogeneity reducing population stratification confounding in
+  the residual phenotype
+- Independent replication cohorts (GWA1+GWA2 vs. GWA3) enabling meta-analytic confirmation
+  of discovered loci
 problem_structure:
-  objects: Individuals carrying a fully penetrant HTT CAG expansion (≥40 repeats); genome-wide SNP genotypes;
-    age at motor onset as a continuous phenotype; CAG repeat length as the dominant covariate.
-  unknown: The set of common genetic variants (SNPs) whose minor alleles shift age at motor onset beyond
-    what CAG length predicts, and the biological pathways through which they act.
-  constraints: CAG length is necessary and sufficient for disease; its effect on onset is log-linear and
-    dominates variance; modifier loci must have modest effect sizes (1–6 years); the study population
-    is restricted to European ancestry; genome-wide significance threshold is p < 5 × 10⁻⁸.
-  objective: Identify genome-wide significant loci that modify residual age at motor onset after conditioning
-    on CAG length, then map those loci to biological pathways and candidate genes.
-  regime: Large-sample GWAS regime (n ≈ 4,000) with a single dominant covariate (CAG length) whose variance
-    must be regressed out before secondary signals become detectable; effect sizes are small relative
-    to the dominant signal.
-  invariants: Every subject carries the fully penetrant CAG expansion; the CAG-length-to-onset relationship
-    is monotonic and log-linear; modifier effects are additive on the residual scale; the two chr15 signals
-    have opposing directions (one accelerates, one delays onset).
+  objects: Individuals carrying a fully penetrant HTT CAG expansion (≥40 repeats);
+    genome-wide SNP genotypes; age at motor onset as a continuous phenotype; CAG repeat
+    length as the dominant covariate.
+  unknown: The set of common genetic variants (SNPs) whose minor alleles shift age
+    at motor onset beyond what CAG length predicts, and the biological pathways through
+    which they act.
+  constraints: CAG length is necessary and sufficient for disease; its effect on onset
+    is log-linear and dominates variance; modifier loci must have modest effect sizes
+    (1–6 years); the study population is restricted to European ancestry; genome-wide
+    significance threshold is p < 5 × 10⁻⁸.
+  objective: Identify genome-wide significant loci that modify residual age at motor
+    onset after conditioning on CAG length, then map those loci to biological pathways
+    and candidate genes.
+  regime: Large-sample GWAS regime (n ≈ 4,000) with a single dominant covariate (CAG
+    length) whose variance must be regressed out before secondary signals become detectable;
+    effect sizes are small relative to the dominant signal.
+  invariants: Every subject carries the fully penetrant CAG expansion; the CAG-length-to-onset
+    relationship is monotonic and log-linear; modifier effects are additive on the
+    residual scale; the two chr15 signals have opposing directions (one accelerates,
+    one delays onset).
 failed_attempts:
-- approach: Candidate-gene studies testing pre-selected genes for association with HD onset age
+- approach: Candidate-gene studies testing pre-selected genes for association with
+    HD onset age
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Candidate-gene studies relied on biased gene selection without genome-wide coverage,
-    yielding weak and inconsistent results that never reached genome-wide significance, likely due to
-    lack of statistical power, variable phenotype definitions, and population stratification.
+  why_it_failed: Candidate-gene studies relied on biased gene selection without genome-wide
+    coverage, yielding weak and inconsistent results that never reached genome-wide
+    significance, likely due to lack of statistical power, variable phenotype definitions,
+    and population stratification.
   span: s:023
-- approach: Standard GWAS design searching for alleles that increase disease risk in a fully penetrant
-    Mendelian disorder
+- approach: Standard GWAS design searching for alleles that increase disease risk
+    in a fully penetrant Mendelian disorder
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: In a fully penetrant Mendelian disorder the causal CAG expansion dominates all genetic
-    signal, masking any secondary modifier loci; without a phenotype that strips away the CAG-length effect,
-    modifier loci with modest effect sizes remain statistically invisible.
+  why_it_failed: In a fully penetrant Mendelian disorder the causal CAG expansion
+    dominates all genetic signal, masking any secondary modifier loci; without a phenotype
+    that strips away the CAG-length effect, modifier loci with modest effect sizes
+    remain statistically invisible.
   span: s:005
-- approach: Unbiased genetic-linkage modifier searches in HD sib pairs (North America, Europe, Australia)
-    and Venezuelan families
+- approach: Unbiased genetic-linkage modifier searches in HD sib pairs (North America,
+    Europe, Australia) and Venezuelan families
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Two prior linkage studies yielded genome-wide significant peaks (6q23-q24, LOD 4.05;
-    2p25, LOD 4.29), but none of the top association signals from the European GWA analysis corresponded
-    to any of those linkage regions, indicating the linkage hits did not replicate as association signals.
+  why_it_failed: Two prior linkage studies yielded genome-wide significant peaks (6q23-q24,
+    LOD 4.05; 2p25, LOD 4.29), but none of the top association signals from the European
+    GWA analysis corresponded to any of those linkage regions, indicating the linkage
+    hits did not replicate as association signals.
   span: s:023
 operator_interface:
   requires:
-  - A known dominant causal variable with a calibrated quantitative model mapping it to the outcome
-  - A secondary heritable or systematic factor whose effect is smaller than the dominant factor's variance
-    contribution
-  - Sufficient sample size so that residual variance from the secondary factor is detectable above noise
+  - A known dominant causal variable with a calibrated quantitative model mapping
+    it to the outcome
+  - A secondary heritable or systematic factor whose effect is smaller than the dominant
+    factor's variance contribution
+  - Sufficient sample size so that residual variance from the secondary factor is
+    detectable above noise
   produces:
-  - A residual phenotype orthogonal to the dominant causal variable, isolating secondary modifier effects
-    for genome-wide or large-scale association testing
+  - A residual phenotype orthogonal to the dominant causal variable, isolating secondary
+    modifier effects for genome-wide or large-scale association testing
   - Independent modifier signals resolvable by conditional analysis on the residual
   conflicts_with:
-  - When the dominant causal variable's model is misspecified, residual retains confounded variance and
-    false modifier signals emerge
-  - When the secondary factor's effect is collinear with the dominant variable, residualization amplifies
-    noise via variance inflation
+  - When the dominant causal variable's model is misspecified, residual retains confounded
+    variance and false modifier signals emerge
+  - When the secondary factor's effect is collinear with the dominant variable, residualization
+    amplifies noise via variance inflation
 operator_card:
   operator_class: partialling_out
-  abstract_form: 'Regress out a known dominant covariate from the outcome via a calibrated parametric
-    model, then test for secondary associations on the residual, thereby isolating weak modifier effects
-    that are statistically invisible in the raw outcome.
+  abstract_form: 'Regress out a known dominant covariate from the outcome via a calibrated
+    parametric model, then test for secondary associations on the residual, thereby
+    isolating weak modifier effects that are statistically invisible in the raw outcome.
 
     '
-  before_state: 'A noisy outcome variable dominated by a single strong causal predictor whose variance
-    contribution swamps all secondary sources of variation, making secondary signals undetectable by standard
-    association testing.
+  before_state: 'A noisy outcome variable dominated by a single strong causal predictor
+    whose variance contribution swamps all secondary sources of variation, making
+    secondary signals undetectable by standard association testing.
 
     '
-  obstacle: 'The dominant causal predictor accounts for the majority of outcome variance, so any secondary
-    modifier with a modest effect size falls below the detection threshold of genome-wide or large-scale
-    association tests; candidate-gene approaches are biased and underpowered.
+  obstacle: 'The dominant causal predictor accounts for the majority of outcome variance,
+    so any secondary modifier with a modest effect size falls below the detection
+    threshold of genome-wide or large-scale association tests; candidate-gene approaches
+    are biased and underpowered.
 
     '
-  transformation: 'Fit a calibrated parametric model of the outcome on the dominant predictor, compute
-    the residual (actual minus predicted), then run association testing on the residual phenotype instead
-    of the raw outcome, optionally followed by conditional analysis to resolve independent secondary signals.
+  transformation: 'Fit a calibrated parametric model of the outcome on the dominant
+    predictor, compute the residual (actual minus predicted), then run association
+    testing on the residual phenotype instead of the raw outcome, optionally followed
+    by conditional analysis to resolve independent secondary signals.
 
     '
-  invariant_exploited: 'Additive decomposition of outcome variance into a dominant predictable component
-    and a residual component; the residual is orthogonal to the dominant predictor by construction, so
-    any remaining association in the residual is attributable to secondary factors rather than the dominant
-    cause.
+  invariant_exploited: 'Additive decomposition of outcome variance into a dominant
+    predictable component and a residual component; the residual is orthogonal to
+    the dominant predictor by construction, so any remaining association in the residual
+    is attributable to secondary factors rather than the dominant cause.
 
     '
-  cost_paid: 'Variance inflation by 1/sin²(θ) (Frisch–Waugh–Lovell) when the secondary modifier is partially
-    collinear with the dominant predictor; loss of statistical power from discarding the dominant predictor''s
-    information; dependence on correct specification of the dominant-predictor model (misspecification
-    leaks confounded variance into the residual).
+  cost_paid: 'Variance inflation by 1/sin²(θ) (Frisch–Waugh–Lovell) when the secondary
+    modifier is partially collinear with the dominant predictor; loss of statistical
+    power from discarding the dominant predictor''s information; dependence on correct
+    specification of the dominant-predictor model (misspecification leaks confounded
+    variance into the residual).
 
     '
   preconditions:
-  - A well-calibrated parametric model for the dominant predictor's effect on the outcome exists (correct
-    functional form and parameters)
-  - The secondary modifier's effect is additive and approximately independent of the dominant predictor
-  - Sample size is large enough that residual variance from the secondary factor exceeds noise floor after
-    removing the dominant component
+  - A well-calibrated parametric model for the dominant predictor's effect on the
+    outcome exists (correct functional form and parameters)
+  - The secondary modifier's effect is additive and approximately independent of the
+    dominant predictor
+  - Sample size is large enough that residual variance from the secondary factor exceeds
+    noise floor after removing the dominant component
   failure_modes:
-  - Misspecification of the dominant-predictor model leaves systematic variance in the residual, producing
-    spurious modifier hits
-  - If the secondary modifier is strongly collinear with the dominant predictor, residualization amplifies
-    noise and the modifier becomes undetectable or produces inflated false positives
-  - Non-linear or interaction effects between the dominant predictor and the secondary modifier are not
-    captured by simple additive residualization
+  - Misspecification of the dominant-predictor model leaves systematic variance in
+    the residual, producing spurious modifier hits
+  - If the secondary modifier is strongly collinear with the dominant predictor, residualization
+    amplifies noise and the modifier becomes undetectable or produces inflated false
+    positives
+  - Non-linear or interaction effects between the dominant predictor and the secondary
+    modifier are not captured by simple additive residualization
 sources:
 - id: PMC-4524551
-  title: Identification of Genetic Factors that Modify Clinical Onset of Huntington’s Disease
+  title: Identification of Genetic Factors that Modify Clinical Onset of Huntington’s
+    Disease
   url: https://doi.org/10.1016/j.cell.2015.07.003
 solves:
 - P-identification-of-genetic-factors-that-modify-clinical-o
@@ -178,6 +200,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

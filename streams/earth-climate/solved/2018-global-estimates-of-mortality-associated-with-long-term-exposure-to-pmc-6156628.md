@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-6156628
 kind: solved_problem
-title: Global estimates of mortality associated with long-term exposure to outdoor fine particulate matter
+title: Global estimates of mortality associated with long-term exposure to outdoor
+  fine particulate matter
 year: 2018
 streams:
 - earth-climate
@@ -12,140 +13,159 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 9686edd7bd03a689a11a54124e70a71708aa24cbaa65e1e996f695abde134166
-one_sentence_insight: By restricting the exposure–response model exclusively to outdoor PM₂.₅ cohort data
-  and employing a flexible nonlinear hazard-ratio function, the GEMM predicts 8.9 million premature deaths
-  in 2015, a figure 120% larger than previous estimates.
-the_trick: Replace the Integrated Exposure-Response model's assumption of equal toxicity across indoor
-  and outdoor sources with a pooled ensemble of nonlinear log-transformed hazard ratios derived solely
-  from 41 outdoor cohorts, covering 97% of the global population's exposure range. Adopt a fixed counterfactual
-  concentration of 2.4 µg/m³ (the lowest observed in any cohort) rather than a uniform random variable
-  spanning 2.4–5.9 µg/m³, eliminating uncertainty about the shape of the concentration–mortality association
-  at low levels.
-counterfactual: Without restricting to outdoor-only data, the model must assume equal toxicity per total
-  inhaled dose across fundamentally different particle sources (e.g., cigarette smoke vs. ambient air),
-  introducing unverified equivalence assumptions that propagate into global burden estimates. Without
-  a fixed counterfactual, the uniform random variable between 2.4 and 5.9 µg/m³ leaves the shape of the
-  low-concentration association undetermined, adding arbitrary uncertainty to the risk function's baseline.
+one_sentence_insight: By restricting the exposure–response model exclusively to outdoor
+  PM₂.₅ cohort data and employing a flexible nonlinear hazard-ratio function, the
+  GEMM predicts 8.9 million premature deaths in 2015, a figure 120% larger than previous
+  estimates.
+the_trick: Replace the Integrated Exposure-Response model's assumption of equal toxicity
+  across indoor and outdoor sources with a pooled ensemble of nonlinear log-transformed
+  hazard ratios derived solely from 41 outdoor cohorts, covering 97% of the global
+  population's exposure range. Adopt a fixed counterfactual concentration of 2.4 µg/m³
+  (the lowest observed in any cohort) rather than a uniform random variable spanning
+  2.4–5.9 µg/m³, eliminating uncertainty about the shape of the concentration–mortality
+  association at low levels.
+counterfactual: Without restricting to outdoor-only data, the model must assume equal
+  toxicity per total inhaled dose across fundamentally different particle sources
+  (e.g., cigarette smoke vs. ambient air), introducing unverified equivalence assumptions
+  that propagate into global burden estimates. Without a fixed counterfactual, the
+  uniform random variable between 2.4 and 5.9 µg/m³ leaves the shape of the low-concentration
+  association undetermined, adding arbitrary uncertainty to the risk function's baseline.
 enabling_conditions:
-- Availability of a high-exposure outdoor cohort (Chinese men, up to 84 µg/m³) extending the empirical
-  exposure range to cover 97% of the global population.
-- Collaboration among 15 research groups to pool subject-level data from 41 outdoor cohorts, enabling
-  a purely outdoor-based exposure–response function.
-- Flexibility to use a nonlinear supralinear-at-low-exposure hazard ratio form rather than forcing linearity
-  within cohorts.
+- Availability of a high-exposure outdoor cohort (Chinese men, up to 84 µg/m³) extending
+  the empirical exposure range to cover 97% of the global population.
+- Collaboration among 15 research groups to pool subject-level data from 41 outdoor
+  cohorts, enabling a purely outdoor-based exposure–response function.
+- Flexibility to use a nonlinear supralinear-at-low-exposure hazard ratio form rather
+  than forcing linearity within cohorts.
 problem_structure:
-  objects: A hazard-ratio function R(z) mapping outdoor PM₂.₅ concentration z (µg/m³) to relative mortality
-    risk, parameterized by a log-transformed concentration term modulated by a logistic weighting function.
-    Population-level inputs include age-specific baseline mortality rates, population counts, and concentration
-    distributions across geographies.
-  unknown: The functional form and parameters of R(z) for non-communicable diseases and lower respiratory
-    infections, and the resulting population-attributable fraction of premature mortality attributable
-    to outdoor PM₂.₅ exposure above 2.4 µg/m³.
-  constraints: R(z) must be derived exclusively from outdoor cohort data (no indoor or active-smoking
-    sources). The counterfactual is fixed at 2.4 µg/m³ with no hazard change below this level. The function
-    must cover the full global exposure range (up to ~84 µg/m³) using only empirically observed outdoor
-    concentrations.
-  objective: Estimate the global number of premature deaths attributable to long-term outdoor PM₂.₅ exposure
-    by computing population-attributable fractions from R(z) applied to age-specific baseline mortality
-    and population distributions.
-  regime: Global population-level epidemiological regime spanning PM₂.₅ concentrations from ~2.4 µg/m³
-    (cleanest observed cohort) to ~84 µg/m³ (highest observed cohort), with 97% of the world's population
-    exposed above 10 µg/m³.
-  invariants: The hazard ratio R(z) is a monotone non-decreasing function of concentration z. The counterfactual
-    concentration (2.4 µg/m³) is invariant across all geographies and age groups. The model assumes no
-    threshold effect below the counterfactual.
+  objects: A hazard-ratio function R(z) mapping outdoor PM₂.₅ concentration z (µg/m³)
+    to relative mortality risk, parameterized by a log-transformed concentration term
+    modulated by a logistic weighting function. Population-level inputs include age-specific
+    baseline mortality rates, population counts, and concentration distributions across
+    geographies.
+  unknown: The functional form and parameters of R(z) for non-communicable diseases
+    and lower respiratory infections, and the resulting population-attributable fraction
+    of premature mortality attributable to outdoor PM₂.₅ exposure above 2.4 µg/m³.
+  constraints: R(z) must be derived exclusively from outdoor cohort data (no indoor
+    or active-smoking sources). The counterfactual is fixed at 2.4 µg/m³ with no hazard
+    change below this level. The function must cover the full global exposure range
+    (up to ~84 µg/m³) using only empirically observed outdoor concentrations.
+  objective: Estimate the global number of premature deaths attributable to long-term
+    outdoor PM₂.₅ exposure by computing population-attributable fractions from R(z)
+    applied to age-specific baseline mortality and population distributions.
+  regime: Global population-level epidemiological regime spanning PM₂.₅ concentrations
+    from ~2.4 µg/m³ (cleanest observed cohort) to ~84 µg/m³ (highest observed cohort),
+    with 97% of the world's population exposed above 10 µg/m³.
+  invariants: The hazard ratio R(z) is a monotone non-decreasing function of concentration
+    z. The counterfactual concentration (2.4 µg/m³) is invariant across all geographies
+    and age groups. The model assumes no threshold effect below the counterfactual.
 failed_attempts:
-- approach: Integrated Exposure-Response (IER) model combining outdoor and indoor/non-outdoor sources
+- approach: Integrated Exposure-Response (IER) model combining outdoor and indoor/non-outdoor
+    sources
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The IER model relied on combining outdoor air pollution data with indoor sources like
-    secondhand smoke, household solid fuel use, and active smoking to cover the full global exposure range,
-    requiring strong and contentious assumptions about equal toxicity per total inhaled dose across fundamentally
-    different particle sources.
+  why_it_failed: The IER model relied on combining outdoor air pollution data with
+    indoor sources like secondhand smoke, household solid fuel use, and active smoking
+    to cover the full global exposure range, requiring strong and contentious assumptions
+    about equal toxicity per total inhaled dose across fundamentally different particle
+    sources.
   span: s:006
-- approach: IER equal-toxicity dose-equivalence assumption (e.g., one cigarette ≈ 667 µg/m³ for 24 hours)
+- approach: IER equal-toxicity dose-equivalence assumption (e.g., one cigarette ≈
+    667 µg/m³ for 24 hours)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The IER assumed the particle dose from smoking a single cigarette was equivalent to breathing
-    an ambient atmosphere of 667 µg/m³ for 24 hours, conflating large short-term intake with continuous
-    low-level exposure, which introduced significant unverified uncertainty into global burden estimates.
+  why_it_failed: The IER assumed the particle dose from smoking a single cigarette
+    was equivalent to breathing an ambient atmosphere of 667 µg/m³ for 24 hours, conflating
+    large short-term intake with continuous low-level exposure, which introduced significant
+    unverified uncertainty into global burden estimates.
   span: s:007
-- approach: IER counterfactual modeled as uniform random variable between 2.4 and 5.9 µg/m³
+- approach: IER counterfactual modeled as uniform random variable between 2.4 and
+    5.9 µg/m³
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The IER formulation relied on a counterfactual uncertainty distribution defined as a
-    uniform random variable between 2.4 µg/m³ and 5.9 µg/m³ due to a lack of knowledge about the shape
-    of the concentration–mortality association at lower levels, leaving the baseline risk function structurally
-    undetermined.
+  why_it_failed: The IER formulation relied on a counterfactual uncertainty distribution
+    defined as a uniform random variable between 2.4 µg/m³ and 5.9 µg/m³ due to a
+    lack of knowledge about the shape of the concentration–mortality association at
+    lower levels, leaving the baseline risk function structurally undetermined.
   span: s:008
 operator_interface:
   requires:
-  - A set of cohort studies spanning the full exposure range of interest with measured outcome rates
-  - A parametric hazard-ratio functional form flexible enough to capture supralinear-to-linear shape transitions
-  - A well-defined minimum observed exposure level to serve as empirical counterfactual floor
+  - A set of cohort studies spanning the full exposure range of interest with measured
+    outcome rates
+  - A parametric hazard-ratio functional form flexible enough to capture supralinear-to-linear
+    shape transitions
+  - A well-defined minimum observed exposure level to serve as empirical counterfactual
+    floor
   produces:
-  - A continuous exposure-response function R(z) valid across the full observed concentration range without
-    source-mixing assumptions
+  - A continuous exposure-response function R(z) valid across the full observed concentration
+    range without source-mixing assumptions
   - Population-attributable mortality fractions decomposable by cause, age, and geography
   conflicts_with:
-  - When cohort data do not cover the high-exposure tail, extrapolation beyond the observed range is unvalidated
-  - When the hazard-ratio function is forced to be linear (IER-style), the supralinear low-dose regime
-    is missed
+  - When cohort data do not cover the high-exposure tail, extrapolation beyond the
+    observed range is unvalidated
+  - When the hazard-ratio function is forced to be linear (IER-style), the supralinear
+    low-dose regime is missed
 operator_card:
   operator_class: empirical_bayes_shrinkage
-  abstract_form: 'Replace a parametric model that borrows strength from heterogeneous, non-comparable
-    data sources (assumed exchangeable) with a pooled ensemble fit restricted to a single homogeneous
-    data-generating regime, using a flexible nonlinear transformation to capture regime-dependent curvature
-    without imposing cross-regime equivalence.
+  abstract_form: 'Replace a parametric model that borrows strength from heterogeneous,
+    non-comparable data sources (assumed exchangeable) with a pooled ensemble fit
+    restricted to a single homogeneous data-generating regime, using a flexible nonlinear
+    transformation to capture regime-dependent curvature without imposing cross-regime
+    equivalence.
 
     '
-  before_state: 'A risk model built by concatenating exposure-response data from multiple heterogeneous
-    sources (outdoor, indoor, active, passive), requiring a strong equivalence assumption to map doses
-    across sources into a single scale, with an arbitrary uniform counterfactual distribution introducing
-    unresolvable low-dose uncertainty.
+  before_state: 'A risk model built by concatenating exposure-response data from multiple
+    heterogeneous sources (outdoor, indoor, active, passive), requiring a strong equivalence
+    assumption to map doses across sources into a single scale, with an arbitrary
+    uniform counterfactual distribution introducing unresolvable low-dose uncertainty.
 
     '
-  obstacle: 'The high-exposure regime is unobserved in the homogeneous cohort data; the only available
-    bridge to that regime passes through heterogeneous sources whose dose-equivalence assumption is untestable
-    and physically implausible (different particle compositions, dosing rates, and exposure durations).
+  obstacle: 'The high-exposure regime is unobserved in the homogeneous cohort data;
+    the only available bridge to that regime passes through heterogeneous sources
+    whose dose-equivalence assumption is untestable and physically implausible (different
+    particle compositions, dosing rates, and exposure durations).
 
     '
-  transformation: '(1) Restrict the fitting data to a single-source cohort ensemble covering the widest
-    possible exposure range. (2) Fit a flexible hazard-ratio function R(z) = exp{θ · log(1 + z/α) · ω(z)}
-    where ω(z) is a logistic weighting function controlling the transition from supralinear to near-linear
-    shape. (3) Replace the arbitrary counterfactual distribution with a fixed empirical floor (minimum
-    observed concentration across all cohorts). (4) Pool ensemble predictions into a single algebraic
-    surrogate via standard survival-analysis software.
+  transformation: '(1) Restrict the fitting data to a single-source cohort ensemble
+    covering the widest possible exposure range. (2) Fit a flexible hazard-ratio function
+    R(z) = exp{θ · log(1 + z/α) · ω(z)} where ω(z) is a logistic weighting function
+    controlling the transition from supralinear to near-linear shape. (3) Replace
+    the arbitrary counterfactual distribution with a fixed empirical floor (minimum
+    observed concentration across all cohorts). (4) Pool ensemble predictions into
+    a single algebraic surrogate via standard survival-analysis software.
 
     '
-  invariant_exploited: 'Within a single-source cohort ensemble, the hazard ratio is a function of concentration
-    alone (no source-composition confound), so the exposure-response curve is identified without cross-source
-    exchangeability; the log(1 + z/α)·ω(z) form preserves monotonicity while allowing curvature to vary
-    with exposure level.
+  invariant_exploited: 'Within a single-source cohort ensemble, the hazard ratio is
+    a function of concentration alone (no source-composition confound), so the exposure-response
+    curve is identified without cross-source exchangeability; the log(1 + z/α)·ω(z)
+    form preserves monotonicity while allowing curvature to vary with exposure level.
 
     '
-  cost_paid: 'Coverage gap at high exposures if the single-source ensemble lacks a high-exposure cohort;
-    the fixed counterfactual floor eliminates low-dose uncertainty but also eliminates the ability to
-    model sub-floor risk; the ensemble-to-surrogate simplification introduces approximation error relative
-    to the full ensemble.
+  cost_paid: 'Coverage gap at high exposures if the single-source ensemble lacks a
+    high-exposure cohort; the fixed counterfactual floor eliminates low-dose uncertainty
+    but also eliminates the ability to model sub-floor risk; the ensemble-to-surrogate
+    simplification introduces approximation error relative to the full ensemble.
 
     '
   preconditions:
-  - At least one cohort in the ensemble must span the upper end of the exposure distribution of interest
-  - Cohorts must share a common outcome definition (e.g., all-cause or cause-specific mortality)
-  - The exposure variable must be measured with sufficient resolution to distinguish the counterfactual
-    floor from the lowest cohort mean
+  - At least one cohort in the ensemble must span the upper end of the exposure distribution
+    of interest
+  - Cohorts must share a common outcome definition (e.g., all-cause or cause-specific
+    mortality)
+  - The exposure variable must be measured with sufficient resolution to distinguish
+    the counterfactual floor from the lowest cohort mean
   failure_modes:
-  - If no cohort covers the high-exposure tail, the model extrapolates the parametric form beyond its
-    empirical support, and predictions become model-form-dependent rather than data-driven
-  - If the true exposure-response is non-monotone or has a threshold, the monotone log-transform form
-    cannot represent it
-  - If cohorts differ in confounding structure (e.g., smoking prevalence), pooling without individual-level
-    adjustment introduces residual confounding
+  - If no cohort covers the high-exposure tail, the model extrapolates the parametric
+    form beyond its empirical support, and predictions become model-form-dependent
+    rather than data-driven
+  - If the true exposure-response is non-monotone or has a threshold, the monotone
+    log-transform form cannot represent it
+  - If cohorts differ in confounding structure (e.g., smoking prevalence), pooling
+    without individual-level adjustment introduces residual confounding
 sources:
 - id: PMC-6156628
-  title: Global estimates of mortality associated with long-term exposure to outdoor fine particulate
-    matter
+  title: Global estimates of mortality associated with long-term exposure to outdoor
+    fine particulate matter
   url: https://doi.org/10.1073/pnas.1803222115
 solves:
 - P-global-estimates-of-mortality-associated-with-long-term-
@@ -190,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

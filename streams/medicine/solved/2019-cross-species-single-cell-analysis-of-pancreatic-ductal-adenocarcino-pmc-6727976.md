@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6727976
 kind: solved_problem
-title: Cross-Species Single-Cell Analysis of Pancreatic Ductal Adenocarcinoma Reveals Antigen-Presenting
-  Cancer-Associated Fibroblasts
+title: Cross-Species Single-Cell Analysis of Pancreatic Ductal Adenocarcinoma Reveals
+  Antigen-Presenting Cancer-Associated Fibroblasts
 year: 2019
 streams:
 - medicine
@@ -13,147 +13,174 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a7164b994f80474e0fd8dcc7d7733a51a840ff296cef0194356043d4ddad3d75
-one_sentence_insight: Single-cell profiling of human and mouse PDAC reveals a third cancer-associated
-  fibroblast subtype—apCAFs—that present antigen via MHCII without co-stimulation, likely inducing T cell
-  anergy rather than productive immunity.
-the_trick: Negative-depletion FACS (removing CD45+, CD31+, EpCAM+ cells) concentrated rare fibroblasts
-  from the dense desmoplastic stroma, enabling deep single-cell transcriptomic profiling that resolved
-  three interconvertible CAF states instead of averaging them. Cross-species parallel analysis of human
-  and KPC mouse tumors, combined with VIPER regulon activity inference and functional OTII TCR transgenic
-  T cell co-culture assays, confirmed apCAFs as genuine mesenchymal cells with antigen-presenting capacity
+one_sentence_insight: Single-cell profiling of human and mouse PDAC reveals a third
+  cancer-associated fibroblast subtype—apCAFs—that present antigen via MHCII without
+  co-stimulation, likely inducing T cell anergy rather than productive immunity.
+the_trick: Negative-depletion FACS (removing CD45+, CD31+, EpCAM+ cells) concentrated
+  rare fibroblasts from the dense desmoplastic stroma, enabling deep single-cell transcriptomic
+  profiling that resolved three interconvertible CAF states instead of averaging them.
+  Cross-species parallel analysis of human and KPC mouse tumors, combined with VIPER
+  regulon activity inference and functional OTII TCR transgenic T cell co-culture
+  assays, confirmed apCAFs as genuine mesenchymal cells with antigen-presenting capacity
   but lacking co-stimulatory molecules.
-counterfactual: Without single-cell resolution, apCAFs would remain buried inside bulk CAF transcriptomes
-  where their MHCII signal is diluted by dominant myCAF and iCAF populations, and the immunological implication—that
-  a stromal cell can decoy CD4+ T cells—would never surface. Indiscriminate stroma-targeted therapies
-  would continue to fail because functionally distinct CAF subtypes with opposing roles remain unresolved.
+counterfactual: Without single-cell resolution, apCAFs would remain buried inside
+  bulk CAF transcriptomes where their MHCII signal is diluted by dominant myCAF and
+  iCAF populations, and the immunological implication—that a stromal cell can decoy
+  CD4+ T cells—would never surface. Indiscriminate stroma-targeted therapies would
+  continue to fail because functionally distinct CAF subtypes with opposing roles
+  remain unresolved.
 enabling_conditions:
-- Negative-depletion FACS enrichment overcoming the 1.75% fibroblast yield in unsorted viable tumor fractions
-- Cross-species parallel single-cell RNA sequencing (human and KPC mouse) enabling corroboration of known
-  subtypes and discovery of novel ones
-- VIPER regulon activity inference linking each CAF subtype to distinct transcription-factor signaling
-  programs (IL1R1/STAT3, TGFB1/SMAD2, Irf5/Stat1/Nfe2l3)
-- PCR genotyping for mutant Kras and Trp53 alleles ruling out EMT-derived cancer cell contamination of
-  apCAFs
-- Functional antigen-presentation assay using MHCII-EGFP knock-in mice and OTII TCR transgenic T cells
-  confirming TCR ligation capacity
+- Negative-depletion FACS enrichment overcoming the 1.75% fibroblast yield in unsorted
+  viable tumor fractions
+- Cross-species parallel single-cell RNA sequencing (human and KPC mouse) enabling
+  corroboration of known subtypes and discovery of novel ones
+- VIPER regulon activity inference linking each CAF subtype to distinct transcription-factor
+  signaling programs (IL1R1/STAT3, TGFB1/SMAD2, Irf5/Stat1/Nfe2l3)
+- PCR genotyping for mutant Kras and Trp53 alleles ruling out EMT-derived cancer cell
+  contamination of apCAFs
+- Functional antigen-presentation assay using MHCII-EGFP knock-in mice and OTII TCR
+  transgenic T cells confirming TCR ligation capacity
 problem_structure:
-  objects: Heterogeneous population of cancer-associated fibroblasts within the PDAC tumor microenvironment,
-    each cell characterized by a high-dimensional transcriptomic profile across thousands of genes, plus
-    surface protein markers (PDPN, Ly6C, MHCII) and transcription-factor regulon activity states.
-  unknown: The complete partition of the CAF population into functionally distinct subtypes, the gene-regulatory
-    program defining each subtype, and the immunological function (if any) of each subtype within the
-    tumor.
-  constraints: Fibroblasts comprise only 1.75% of viable dissociated tumor cells due to dense desmoplastic
-    stroma; bulk averaging dilutes rare subpopulations; CAF subtypes are interconvertible (plastic) rather
-    than terminally fixed; apCAFs express some ductal markers (Msln, Clu, Krt19) requiring genotyping
-    to exclude EMT contamination.
-  objective: Identify all CAF subtypes at single-cell resolution, assign each a distinct transcription-factor
-    regulon and gene signature, validate subtype identity through orthogonal methods (RNA ISH, flow cytometry,
-    PCR genotyping), and determine functional immunological consequences of each subtype.
-  regime: Single-cell resolution regime with approximately 21,200 human and 11,260 mouse viable cells
-    profiled; fibroblast-enriched fractions of 962 human and 8,443 mouse cells; validation across twenty
-    independent KPC mouse tumors.
-  invariants: The three CAF subtype proportions (iCAF ~44.4%, myCAF ~45.3%, apCAF ~10.3%) sum to 1.0 within
-    the PDPN+ gated population; none of the three subtypes harbor mutant Kras or Trp53 alleles; apCAFs
-    consistently lack co-stimulatory molecules CD80, CD86, and CD40 across all validated samples.
+  objects: Heterogeneous population of cancer-associated fibroblasts within the PDAC
+    tumor microenvironment, each cell characterized by a high-dimensional transcriptomic
+    profile across thousands of genes, plus surface protein markers (PDPN, Ly6C, MHCII)
+    and transcription-factor regulon activity states.
+  unknown: The complete partition of the CAF population into functionally distinct
+    subtypes, the gene-regulatory program defining each subtype, and the immunological
+    function (if any) of each subtype within the tumor.
+  constraints: Fibroblasts comprise only 1.75% of viable dissociated tumor cells due
+    to dense desmoplastic stroma; bulk averaging dilutes rare subpopulations; CAF
+    subtypes are interconvertible (plastic) rather than terminally fixed; apCAFs express
+    some ductal markers (Msln, Clu, Krt19) requiring genotyping to exclude EMT contamination.
+  objective: Identify all CAF subtypes at single-cell resolution, assign each a distinct
+    transcription-factor regulon and gene signature, validate subtype identity through
+    orthogonal methods (RNA ISH, flow cytometry, PCR genotyping), and determine functional
+    immunological consequences of each subtype.
+  regime: Single-cell resolution regime with approximately 21,200 human and 11,260
+    mouse viable cells profiled; fibroblast-enriched fractions of 962 human and 8,443
+    mouse cells; validation across twenty independent KPC mouse tumors.
+  invariants: The three CAF subtype proportions (iCAF ~44.4%, myCAF ~45.3%, apCAF
+    ~10.3%) sum to 1.0 within the PDPN+ gated population; none of the three subtypes
+    harbor mutant Kras or Trp53 alleles; apCAFs consistently lack co-stimulatory molecules
+    CD80, CD86, and CD40 across all validated samples.
 failed_attempts:
-- approach: Bulk transcriptomics of PDAC tumors averaging signals across all stromal cells
+- approach: Bulk transcriptomics of PDAC tumors averaging signals across all stromal
+    cells
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Bulk averaging across all stromal cells made it impossible to resolve rare CAF subpopulations
-    or assign distinct gene signatures to individual subtypes, because the MHCII signal from apCAFs was
-    diluted by the dominant myCAF and iCAF populations.
+  why_it_failed: Bulk averaging across all stromal cells made it impossible to resolve
+    rare CAF subpopulations or assign distinct gene signatures to individual subtypes,
+    because the MHCII signal from apCAFs was diluted by the dominant myCAF and iCAF
+    populations.
   span: s:005
-- approach: Previous single-cell studies of human PDAC focused primarily on epithelial and endocrine lineages
+- approach: Previous single-cell studies of human PDAC focused primarily on epithelial
+    and endocrine lineages
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior single-cell studies analyzed too few stromal cells to allow comprehensive delineation
-    of immune and fibroblast populations, leaving the full complement of CAF subtypes unobserved.
+  why_it_failed: Prior single-cell studies analyzed too few stromal cells to allow
+    comprehensive delineation of immune and fibroblast populations, leaving the full
+    complement of CAF subtypes unobserved.
   span: s:037
-- approach: Indiscriminate therapeutic ablation of αSMA+ CAFs or Hedgehog pathway inhibition
+- approach: Indiscriminate therapeutic ablation of αSMA+ CAFs or Hedgehog pathway
+    inhibition
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Therapeutic strategies targeting CAFs indiscriminately actually shortened survival by
-    eliminating tumor-restraining CAF populations alongside tumor-promoting ones, because functionally
-    distinct subtypes with opposing roles were conflated into a single target.
+  why_it_failed: Therapeutic strategies targeting CAFs indiscriminately actually shortened
+    survival by eliminating tumor-restraining CAF populations alongside tumor-promoting
+    ones, because functionally distinct subtypes with opposing roles were conflated
+    into a single target.
   span: s:004
 operator_interface:
   requires:
-  - A heterogeneous population where a rare subpopulation is diluted below detection threshold in bulk
-    measurements
-  - Ability to physically enrich the target subpopulation via negative-depletion sorting (removal of dominant
-    lineages)
-  - Cross-species or multi-condition transcriptomic data with sufficient depth to resolve rare clusters
-  - Orthogonal validation channels (spatial, genotypic, functional) to confirm discovered subpopulation
-    is genuine and not artifact
+  - A heterogeneous population where a rare subpopulation is diluted below detection
+    threshold in bulk measurements
+  - Ability to physically enrich the target subpopulation via negative-depletion sorting
+    (removal of dominant lineages)
+  - Cross-species or multi-condition transcriptomic data with sufficient depth to
+    resolve rare clusters
+  - Orthogonal validation channels (spatial, genotypic, functional) to confirm discovered
+    subpopulation is genuine and not artifact
   produces:
-  - A catalog of functionally distinct subpopulation states with subtype-specific regulatory programs
-  - Evidence that each subpopulation is a genuine cell state (not doublet or EMT artifact) via genotypic
-    and spatial validation
-  - Functional characterization of discovered subpopulations (e.g., antigen-presentation capacity, signaling
-    pathway activity)
-  - Quantitative subtype proportions across a population of samples via flow cytometry gating
+  - A catalog of functionally distinct subpopulation states with subtype-specific
+    regulatory programs
+  - Evidence that each subpopulation is a genuine cell state (not doublet or EMT artifact)
+    via genotypic and spatial validation
+  - Functional characterization of discovered subpopulations (e.g., antigen-presentation
+    capacity, signaling pathway activity)
+  - Quantitative subtype proportions across a population of samples via flow cytometry
+    gating
   conflicts_with:
-  - When the rare subpopulation lacks species-conserved marker genes, cross-species corroboration fails
-  - When subpopulation markers overlap with contaminating lineages, negative-depletion enrichment cannot
-    cleanly isolate them
-  - When the discovered subpopulation is a transient culture-adapted state rather than an in-vivo state,
-    plasticity confounds functional interpretation
+  - When the rare subpopulation lacks species-conserved marker genes, cross-species
+    corroboration fails
+  - When subpopulation markers overlap with contaminating lineages, negative-depletion
+    enrichment cannot cleanly isolate them
+  - When the discovered subpopulation is a transient culture-adapted state rather
+    than an in-vivo state, plasticity confounds functional interpretation
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a heterogeneous population into functionally distinct sub-states by combining
-    selective depletion of dominant components, cross-context parallel profiling, and orthogonal validation
-    to resolve rare sub-states invisible to aggregate averaging.
+  abstract_form: 'Decompose a heterogeneous population into functionally distinct
+    sub-states by combining selective depletion of dominant components, cross-context
+    parallel profiling, and orthogonal validation to resolve rare sub-states invisible
+    to aggregate averaging.
 
     '
-  before_state: 'A heterogeneous mixture of components where a rare sub-state is diluted below detection
-    threshold in aggregate measurements, and known sub-states may be incomplete.
+  before_state: 'A heterogeneous mixture of components where a rare sub-state is diluted
+    below detection threshold in aggregate measurements, and known sub-states may
+    be incomplete.
 
     '
-  obstacle: 'Bulk averaging over a heterogeneous population obscures rare sub-states whose signal is swamped
-    by dominant components; prior sub-state catalogs may be incomplete because profiling depth or resolution
-    was insufficient to resolve minority populations.
+  obstacle: 'Bulk averaging over a heterogeneous population obscures rare sub-states
+    whose signal is swamped by dominant components; prior sub-state catalogs may be
+    incomplete because profiling depth or resolution was insufficient to resolve minority
+    populations.
 
     '
-  transformation: '(1) Selectively deplete dominant components to enrich the target fraction; (2) profile
-    at single-unit resolution in parallel across multiple contexts/species to identify co-varying gene/regulatory
-    programs; (3) infer master regulators per cluster via regulon activity; (4) validate each discovered
-    sub-state through orthogonal channels (spatial co-expression, genotypic exclusion of contamination,
-    functional assay) to confirm it is a genuine state rather than artifact.
+  transformation: '(1) Selectively deplete dominant components to enrich the target
+    fraction; (2) profile at single-unit resolution in parallel across multiple contexts/species
+    to identify co-varying gene/regulatory programs; (3) infer master regulators per
+    cluster via regulon activity; (4) validate each discovered sub-state through orthogonal
+    channels (spatial co-expression, genotypic exclusion of contamination, functional
+    assay) to confirm it is a genuine state rather than artifact.
 
     '
-  invariant_exploited: 'Sub-states within a heterogeneous population are defined by distinct regulatory
-    programs (transcription-factor regulons) that are invariant across species and samples, enabling cross-context
-    cluster corroboration; the additive partition identity (subtype proportions sum to unity) constrains
-    the decomposition.
+  invariant_exploited: 'Sub-states within a heterogeneous population are defined by
+    distinct regulatory programs (transcription-factor regulons) that are invariant
+    across species and samples, enabling cross-context cluster corroboration; the
+    additive partition identity (subtype proportions sum to unity) constrains the
+    decomposition.
 
     '
-  cost_paid: 'Negative-depletion sorting sacrifices unknown or co-expressed lineages; cross-species analysis
-    requires conserved marker orthology; regulon inference depends on accuracy of upstream network reconstruction
-    (ARACNe); functional assays require specialized animal models (e.g., TCR-transgenic, fluorescent knock-in);
+  cost_paid: 'Negative-depletion sorting sacrifices unknown or co-expressed lineages;
+    cross-species analysis requires conserved marker orthology; regulon inference
+    depends on accuracy of upstream network reconstruction (ARACNe); functional assays
+    require specialized animal models (e.g., TCR-transgenic, fluorescent knock-in);
     discovered sub-states may be plastic and culture-sensitive, limiting in-vivo extrapolation.
 
     '
   preconditions:
-  - The rare sub-state must be physically separable from dominant lineages by surface-marker depletion
-  - Sufficient cells must be profiled to achieve statistical power for rare-cluster detection (typically
-    >10^4 cells)
-  - Orthogonal validation channels (spatial, genotypic, functional) must be available to rule out doublets
-    and contamination
-  - At least two independent contexts (species, conditions) must share enough marker conservation for
-    cross-validation
+  - The rare sub-state must be physically separable from dominant lineages by surface-marker
+    depletion
+  - Sufficient cells must be profiled to achieve statistical power for rare-cluster
+    detection (typically >10^4 cells)
+  - Orthogonal validation channels (spatial, genotypic, functional) must be available
+    to rule out doublets and contamination
+  - At least two independent contexts (species, conditions) must share enough marker
+    conservation for cross-validation
   failure_modes:
-  - Rare sub-state markers are not conserved across contexts, preventing cross-species corroboration
-  - Sub-state is a transient in-vitro artifact that does not persist in the native microenvironment
-  - Depletion antibodies cross-react with the target sub-state, removing it during enrichment
-  - Regulon inference is confounded by batch effects or ambient RNA contamination, producing spurious
-    clusters
-  - Functional assay lacks the necessary reporter system (e.g., no TCR-transgenic model available), leaving
-    the sub-state's function unvalidated
+  - Rare sub-state markers are not conserved across contexts, preventing cross-species
+    corroboration
+  - Sub-state is a transient in-vitro artifact that does not persist in the native
+    microenvironment
+  - Depletion antibodies cross-react with the target sub-state, removing it during
+    enrichment
+  - Regulon inference is confounded by batch effects or ambient RNA contamination,
+    producing spurious clusters
+  - Functional assay lacks the necessary reporter system (e.g., no TCR-transgenic
+    model available), leaving the sub-state's function unvalidated
 sources:
 - id: PMC-6727976
-  title: Cross-Species Single-Cell Analysis of Pancreatic Ductal Adenocarcinoma Reveals Antigen-Presenting
-    Cancer-Associated Fibroblasts
+  title: Cross-Species Single-Cell Analysis of Pancreatic Ductal Adenocarcinoma Reveals
+    Antigen-Presenting Cancer-Associated Fibroblasts
   url: https://doi.org/10.1158/2159-8290.cd-19-0094
 solves:
 - P-cross-species-single-cell-analysis-of-pancreatic-ductal-
@@ -199,6 +226,7 @@ provenance:
     exec_on: eng-19
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

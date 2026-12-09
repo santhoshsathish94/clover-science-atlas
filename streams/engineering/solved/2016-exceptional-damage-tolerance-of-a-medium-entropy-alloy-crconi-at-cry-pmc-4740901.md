@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4740901
 kind: solved_problem
-title: Exceptional damage-tolerance of a medium-entropy alloy CrCoNi at cryogenic temperatures
+title: Exceptional damage-tolerance of a medium-entropy alloy CrCoNi at cryogenic
+  temperatures
 year: 2016
 streams:
 - engineering
@@ -12,140 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 785bfb97e836521f699ea3c7358f24d9910cb00d181042408639dbb275a404f2
-one_sentence_insight: Removing manganese and iron from the five-component Cantor alloy yields a three-component
-  CrCoNi medium-entropy alloy whose continuous strain hardening and nano-twinning deliver unprecedented
-  strength, ductility, and fracture toughness at cryogenic temperatures.
-the_trick: Eliminating manganese from the five-component CrMnFeCoNi high-entropy alloy removes Mn-rich
-  oxide inclusions (such as MnCr₂O₄) that serve as void-initiation sites during fracture, while the remaining
-  face-centred cubic single-phase structure is preserved. This cleaner microstructure enables earlier
-  and denser deformation nano-twinning at cryogenic temperatures, which combined with pronounced dislocation
-  glide on {111} planes produces a high strain-hardening exponent (n ≈ 0.4) that continuously delays necking
-  and plastic instability, simultaneously boosting strength, ductility, and fracture toughness.
-counterfactual: Without removing Mn and Fe, the five-component CrMnFeCoNi alloy retains a higher density
-  of oxide inclusions that nucleate voids, reducing tensile strength by roughly 15–25%, ductility by 27–30%,
-  and work of fracture by 31–50% depending on temperature. Adding more elements to maximize configurational
-  entropy does not suppress intermetallic phase formation and can produce brittle multi-phase microstructures,
+one_sentence_insight: Removing manganese and iron from the five-component Cantor alloy
+  yields a three-component CrCoNi medium-entropy alloy whose continuous strain hardening
+  and nano-twinning deliver unprecedented strength, ductility, and fracture toughness
+  at cryogenic temperatures.
+the_trick: Eliminating manganese from the five-component CrMnFeCoNi high-entropy alloy
+  removes Mn-rich oxide inclusions (such as MnCr₂O₄) that serve as void-initiation
+  sites during fracture, while the remaining face-centred cubic single-phase structure
+  is preserved. This cleaner microstructure enables earlier and denser deformation
+  nano-twinning at cryogenic temperatures, which combined with pronounced dislocation
+  glide on {111} planes produces a high strain-hardening exponent (n ≈ 0.4) that continuously
+  delays necking and plastic instability, simultaneously boosting strength, ductility,
+  and fracture toughness.
+counterfactual: Without removing Mn and Fe, the five-component CrMnFeCoNi alloy retains
+  a higher density of oxide inclusions that nucleate voids, reducing tensile strength
+  by roughly 15–25%, ductility by 27–30%, and work of fracture by 31–50% depending
+  on temperature. Adding more elements to maximize configurational entropy does not
+  suppress intermetallic phase formation and can produce brittle multi-phase microstructures,
   as demonstrated by the 20-element Cantor variant.
 enabling_conditions:
-- Face-centred cubic single-phase crystal structure maintained in the ternary CrCoNi composition
-- High-purity (>99.9%) elemental starting materials arc-melted under argon to minimize oxide inclusion
-  formation
-- Low stacking-fault energy of the FCC lattice enabling deformation nano-twinning at cryogenic temperatures
-- Continuous strain hardening (n ≈ 0.4 at 77 K) that suppresses plastic instability and necking
-- Removal of manganese specifically, which is known to increase inclusion density in multi-component alloys
+- Face-centred cubic single-phase crystal structure maintained in the ternary CrCoNi
+  composition
+- High-purity (>99.9%) elemental starting materials arc-melted under argon to minimize
+  oxide inclusion formation
+- Low stacking-fault energy of the FCC lattice enabling deformation nano-twinning
+  at cryogenic temperatures
+- Continuous strain hardening (n ≈ 0.4 at 77 K) that suppresses plastic instability
+  and necking
+- Removal of manganese specifically, which is known to increase inclusion density
+  in multi-component alloys
 problem_structure:
-  objects: Equiatomic ternary metallic solid solution (CrCoNi) with face-centred cubic crystal structure,
-    characterized by dislocation glide systems on {111} slip planes, deformation nano-twins, and grain-boundary
-    microstructure. Mechanical test specimens include uniaxial tensile bars and compact-tension C(T) fracture-toughness
-    samples.
-  unknown: The simultaneous optimization of ultimate tensile strength (σ_UTS), uniform elongation (ductility),
-    and plane-strain fracture toughness (K_Ic) as functions of temperature, and the microstructural mechanisms
-    (dislocation density, nano-twin fraction, inclusion density) that govern each.
-  constraints: The alloy must remain a single-phase solid solution (no intermetallic precipitates). Configurational
-    entropy alone is insufficient to guarantee single-phase stability. Inclusion density is bounded below
-    by thermodynamic oxide formation of reactive elements. ASTM E1820 validity requirements for J-field
-    dominance and plane-strain conditions must be satisfied (B, b₀ > 10 J_Q / σ₀).
-  objective: Maximize damage tolerance—defined as the product of strength, ductility, and fracture toughness—across
-    the temperature range from room temperature (293 K) to cryogenic (77 K), while maintaining single-phase
-    FCC structural stability.
-  regime: Polycrystalline face-centred cubic metallic regime at temperatures from 293 K down to 77 K (liquid-nitrogen
-    range), with quasi-static uniaxial and fracture-mechanics loading. The material operates in a regime
-    where deformation twinning becomes increasingly active as temperature decreases, transitioning from
-    pure dislocation slip at room temperature to combined slip-and-twinning plasticity at cryogenic temperatures.
-  invariants: Face-centred cubic single-phase crystal symmetry is preserved across all tested temperatures.
-    The equiatomic Cr:Co:Ni stoichiometry is maintained. Dislocation glide remains on {111} planes in
-    <110> directions (the characteristic FCC slip system). The fundamental deformation mechanism sequence—dislocation
-    glide followed by nano-twinning—remains consistent, with only the relative contributions shifting
-    with temperature.
+  objects: Equiatomic ternary metallic solid solution (CrCoNi) with face-centred cubic
+    crystal structure, characterized by dislocation glide systems on {111} slip planes,
+    deformation nano-twins, and grain-boundary microstructure. Mechanical test specimens
+    include uniaxial tensile bars and compact-tension C(T) fracture-toughness samples.
+  unknown: The simultaneous optimization of ultimate tensile strength (σ_UTS), uniform
+    elongation (ductility), and plane-strain fracture toughness (K_Ic) as functions
+    of temperature, and the microstructural mechanisms (dislocation density, nano-twin
+    fraction, inclusion density) that govern each.
+  constraints: The alloy must remain a single-phase solid solution (no intermetallic
+    precipitates). Configurational entropy alone is insufficient to guarantee single-phase
+    stability. Inclusion density is bounded below by thermodynamic oxide formation
+    of reactive elements. ASTM E1820 validity requirements for J-field dominance and
+    plane-strain conditions must be satisfied (B, b₀ > 10 J_Q / σ₀).
+  objective: Maximize damage tolerance—defined as the product of strength, ductility,
+    and fracture toughness—across the temperature range from room temperature (293
+    K) to cryogenic (77 K), while maintaining single-phase FCC structural stability.
+  regime: Polycrystalline face-centred cubic metallic regime at temperatures from
+    293 K down to 77 K (liquid-nitrogen range), with quasi-static uniaxial and fracture-mechanics
+    loading. The material operates in a regime where deformation twinning becomes
+    increasingly active as temperature decreases, transitioning from pure dislocation
+    slip at room temperature to combined slip-and-twinning plasticity at cryogenic
+    temperatures.
+  invariants: Face-centred cubic single-phase crystal symmetry is preserved across
+    all tested temperatures. The equiatomic Cr:Co:Ni stoichiometry is maintained.
+    Dislocation glide remains on {111} planes in <110> directions (the characteristic
+    FCC slip system). The fundamental deformation mechanism sequence—dislocation glide
+    followed by nano-twinning—remains consistent, with only the relative contributions
+    shifting with temperature.
 failed_attempts:
-- approach: Maximizing configurational entropy by adding more elements (e.g., 20-element Cantor alloy)
-    to stabilize single-phase solid solutions
+- approach: Maximizing configurational entropy by adding more elements (e.g., 20-element
+    Cantor alloy) to stabilize single-phase solid solutions
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Increasing the number of constituent elements does not necessarily minimize the total
-    Gibbs free energy of a multi-component solid solution and can actually promote the formation of undesirable
-    intermetallic phases; Cantor et al. demonstrated that a 20-element equiatomic alloy crystallized as
-    a brittle multi-phase microstructure, proving that high configurational entropy alone cannot suppress
-    intermetallic phase formation.
+  why_it_failed: Increasing the number of constituent elements does not necessarily
+    minimize the total Gibbs free energy of a multi-component solid solution and can
+    actually promote the formation of undesirable intermetallic phases; Cantor et
+    al. demonstrated that a 20-element equiatomic alloy crystallized as a brittle
+    multi-phase microstructure, proving that high configurational entropy alone cannot
+    suppress intermetallic phase formation.
   span: s:006
-- approach: Using the five-component CrMnFeCoNi Cantor alloy directly for cryogenic structural applications
-    without addressing inclusion chemistry
+- approach: Using the five-component CrMnFeCoNi Cantor alloy directly for cryogenic
+    structural applications without addressing inclusion chemistry
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The presence of manganese in the five-component alloy increases the number of Cr-rich
-    and Mn-rich oxide inclusions (specifically MnCr₂O₄ particles identified by EDX analysis) that act
-    as void-initiation sites during fracture, degrading ductility and fracture toughness without the inclusion
-    density being directly controlled or observable in the alloy design heuristic.
+  why_it_failed: The presence of manganese in the five-component alloy increases the
+    number of Cr-rich and Mn-rich oxide inclusions (specifically MnCr₂O₄ particles
+    identified by EDX analysis) that act as void-initiation sites during fracture,
+    degrading ductility and fracture toughness without the inclusion density being
+    directly controlled or observable in the alloy design heuristic.
   span: s:012
 operator_interface:
   requires:
-  - A multi-component system whose configurational entropy stabilizes a single-phase structure despite
-    constituent heterogeneity
-  - At least one constituent that preferentially forms brittle secondary-phase inclusions acting as failure-initiation
-    sites
-  - A deformation mechanism (e.g., stress-activated phase transformation or twinning) whose contribution
-    increases under the target operating condition (e.g., low temperature)
+  - A multi-component system whose configurational entropy stabilizes a single-phase
+    structure despite constituent heterogeneity
+  - At least one constituent that preferentially forms brittle secondary-phase inclusions
+    acting as failure-initiation sites
+  - A deformation mechanism (e.g., stress-activated phase transformation or twinning)
+    whose contribution increases under the target operating condition (e.g., low temperature)
   produces:
-  - Simultaneously high strength, ductility, and fracture toughness via sustained strain-hardening that
-    delays plastic instability
-  - A damage-tolerant system whose mechanical performance improves rather than degrades under extreme
-    conditions
+  - Simultaneously high strength, ductility, and fracture toughness via sustained
+    strain-hardening that delays plastic instability
+  - A damage-tolerant system whose mechanical performance improves rather than degrades
+    under extreme conditions
   conflicts_with:
-  - Operating conditions or loading regimes that suppress the stress-activated toughening mechanism (e.g.,
-    strain rates too high for nano-twin nucleation)
-  - Compositional reduction that removes a constituent critical for single-phase structural stability,
-    causing multi-phase precipitation
+  - Operating conditions or loading regimes that suppress the stress-activated toughening
+    mechanism (e.g., strain rates too high for nano-twin nucleation)
+  - Compositional reduction that removes a constituent critical for single-phase structural
+    stability, causing multi-phase precipitation
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selective removal of a specific component from a multi-component system that acts as
-    a defect-initiation site, while preserving the stabilizing structural phase and activating a condition-dependent
-    secondary toughening mechanism, to break a performance trade-off.
+  abstract_form: 'Selective removal of a specific component from a multi-component
+    system that acts as a defect-initiation site, while preserving the stabilizing
+    structural phase and activating a condition-dependent secondary toughening mechanism,
+    to break a performance trade-off.
 
     '
-  before_state: 'A multi-component system stabilized in a single-phase structure by high configurational
-    entropy, but containing a specific constituent that preferentially forms brittle secondary-phase inclusions
-    acting as failure-initiation sites, creating a strength–toughness trade-off.
+  before_state: 'A multi-component system stabilized in a single-phase structure by
+    high configurational entropy, but containing a specific constituent that preferentially
+    forms brittle secondary-phase inclusions acting as failure-initiation sites, creating
+    a strength–toughness trade-off.
 
     '
-  obstacle: 'A specific constituent preferentially forms brittle secondary-phase inclusions that nucleate
-    catastrophic failure, and the performance trade-off between strength and toughness cannot be resolved
-    by adjusting external parameters alone because the defect-initiation sites are intrinsic to the composition.
+  obstacle: 'A specific constituent preferentially forms brittle secondary-phase inclusions
+    that nucleate catastrophic failure, and the performance trade-off between strength
+    and toughness cannot be resolved by adjusting external parameters alone because
+    the defect-initiation sites are intrinsic to the composition.
 
     '
-  transformation: 'Identify and selectively remove the specific constituent responsible for defect-initiating
-    inclusions from the multi-component system, reducing to a lower-component variant that retains the
-    single-phase structural stability while eliminating the dominant failure-initiation pathway and enabling
-    a stress-activated secondary mechanism (e.g., deformation-induced phase transformation) whose contribution
+  transformation: 'Identify and selectively remove the specific constituent responsible
+    for defect-initiating inclusions from the multi-component system, reducing to
+    a lower-component variant that retains the single-phase structural stability while
+    eliminating the dominant failure-initiation pathway and enabling a stress-activated
+    secondary mechanism (e.g., deformation-induced phase transformation) whose contribution
     increases under the target operating condition.
 
     '
-  invariant_exploited: 'Configurational entropy of the remaining components is still sufficient to stabilize
-    the single-phase structure, and the stress-activated secondary mechanism (e.g., nano-twinning) has
-    a positive temperature derivative, so lowering temperature progressively enhances rather than degrades
-    damage tolerance.
+  invariant_exploited: 'Configurational entropy of the remaining components is still
+    sufficient to stabilize the single-phase structure, and the stress-activated secondary
+    mechanism (e.g., nano-twinning) has a positive temperature derivative, so lowering
+    temperature progressively enhances rather than degrades damage tolerance.
 
     '
-  cost_paid: 'Loss of the removed constituent''s specific contributions (e.g., solid-solution strengthening
-    from one element), requiring compensating mechanisms; compositional search space grows combinatorially
-    with the number of candidate constituents to remove.
+  cost_paid: 'Loss of the removed constituent''s specific contributions (e.g., solid-solution
+    strengthening from one element), requiring compensating mechanisms; compositional
+    search space grows combinatorially with the number of candidate constituents to
+    remove.
 
     '
   preconditions:
-  - The multi-component system must be single-phase, stabilized by configurational entropy, before perturbation
-  - The failure-initiating constituent must be identifiable and its removal must not destabilize the single-phase
-    structure
-  - A secondary toughening mechanism must exist whose activation threshold is crossed under the target
-    operating condition
+  - The multi-component system must be single-phase, stabilized by configurational
+    entropy, before perturbation
+  - The failure-initiating constituent must be identifiable and its removal must not
+    destabilize the single-phase structure
+  - A secondary toughening mechanism must exist whose activation threshold is crossed
+    under the target operating condition
   failure_modes:
-  - Removal of too many constituents destabilizes the single-phase structure, causing multi-phase precipitation
-    and embrittlement
-  - The removed constituent was critical for a different performance metric (e.g., yield strength), leading
-    to degradation in that metric
-  - The stress-activated secondary mechanism is suppressed under certain loading conditions (e.g., very
-    high strain rates), eliminating the toughening benefit
+  - Removal of too many constituents destabilizes the single-phase structure, causing
+    multi-phase precipitation and embrittlement
+  - The removed constituent was critical for a different performance metric (e.g.,
+    yield strength), leading to degradation in that metric
+  - The stress-activated secondary mechanism is suppressed under certain loading conditions
+    (e.g., very high strain rates), eliminating the toughening benefit
 sources:
 - id: PMC-4740901
-  title: Exceptional damage-tolerance of a medium-entropy alloy CrCoNi at cryogenic temperatures
+  title: Exceptional damage-tolerance of a medium-entropy alloy CrCoNi at cryogenic
+    temperatures
   url: https://doi.org/10.1038/ncomms10602
 solves:
 - P-exceptional-damage-tolerance-of-a-medium-entropy-alloy-c
@@ -187,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

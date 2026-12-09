@@ -12,146 +12,170 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6e523cdab184d569c558a4dc6d794e21dca37ebd8d43db3309c5a49f44c78e2f
-one_sentence_insight: Countries that export complex, sophisticated products systematically have lower
-  income inequality than countries exporting simple goods, and this relationship survives all major controls.
-the_trick: The authors construct a bipartite country–product network from Revealed Comparative Advantage
-  data, then extract the second eigenvector of a ubiquity-weighted, diversity-normalized country-country
-  similarity matrix to produce the Economic Complexity Index (ECI). This single structural metric simultaneously
-  encodes product sophistication, knowledge intensity, and institutional embeddedness, achieving R²=0.58
-  against Gini coefficients—far outperforming GDP per capita (R²=0.36) and all other aggregate measures.
-counterfactual: Without the ECI measure, development economists would remain stuck with Kuznets' inverted-U
-  hypothesis, which fails empirically when Latin American countries are excluded and when East-Asian economies
-  grow while reducing inequality. Aggregate sectoral shares and concentration indices cannot capture the
-  sophistication gradient that drives the inequality-complexity relationship.
+one_sentence_insight: Countries that export complex, sophisticated products systematically
+  have lower income inequality than countries exporting simple goods, and this relationship
+  survives all major controls.
+the_trick: The authors construct a bipartite country–product network from Revealed
+  Comparative Advantage data, then extract the second eigenvector of a ubiquity-weighted,
+  diversity-normalized country-country similarity matrix to produce the Economic Complexity
+  Index (ECI). This single structural metric simultaneously encodes product sophistication,
+  knowledge intensity, and institutional embeddedness, achieving R²=0.58 against Gini
+  coefficients—far outperforming GDP per capita (R²=0.36) and all other aggregate
+  measures.
+counterfactual: Without the ECI measure, development economists would remain stuck
+  with Kuznets' inverted-U hypothesis, which fails empirically when Latin American
+  countries are excluded and when East-Asian economies grow while reducing inequality.
+  Aggregate sectoral shares and concentration indices cannot capture the sophistication
+  gradient that drives the inequality-complexity relationship.
 enabling_conditions:
-- Binary country-product matrix M constructed from Revealed Comparative Advantage (RCA ≥ 1) thresholds
-- Ubiquity-weighted normalization that downweights common products and upweights rare ones
-- Diversity normalization per country preventing large exporters from dominating the eigenvector
-- Second eigenvector extraction isolating sophistication ranking from overall trade volume (first eigenvector)
-- Panel data spanning 79 countries across five decades (1963–2008) enabling fixed-effects validation
+- Binary country-product matrix M constructed from Revealed Comparative Advantage
+  (RCA ≥ 1) thresholds
+- Ubiquity-weighted normalization that downweights common products and upweights rare
+  ones
+- Diversity normalization per country preventing large exporters from dominating the
+  eigenvector
+- Second eigenvector extraction isolating sophistication ranking from overall trade
+  volume (first eigenvector)
+- Panel data spanning 79 countries across five decades (1963–2008) enabling fixed-effects
+  validation
 - World Bank Governance Indicators available as institutional controls in cross-section
 problem_structure:
-  objects: A sparse binary country–product adjacency matrix M (countries × products), a diagonal ubiquity
-    matrix, a diagonal diversity matrix, and the resulting normalized country–country similarity matrix
-    W whose spectral decomposition yields the ECI ranking.
-  unknown: The structural predictor of income inequality (Gini coefficient) that encodes productive sophistication
-    beyond aggregate income, and the eigenvector of W that ranks countries by complexity.
-  constraints: Gini data is sparse (60+ countries only from 1970 onward in EHII), forcing decade-averaged
-    panels. Institutional variables are cross-sectional only, not panel. Countries with population below
-    1.5 million or exports below $1 billion are excluded. Export data ignores domestic production for
-    non-traded goods.
-  objective: Identify a single structural metric (ECI) that maximizes explanatory power for Gini coefficient
-    variance in bivariate and multivariate regression, validated by Clarke test for non-nested model comparison
-    and panel fixed-effects regressions.
-  regime: Cross-country panel regime spanning 79 countries over five decades (1963–2008), with sparse
-    temporal coverage requiring decade-averaging and cross-sectional institutional controls.
-  invariants: The bipartite network structure of country-product connections is invariant to country labeling.
-    The second eigenvector of W is orthogonal to the first (which approximates uniform trade volume),
-    ensuring ECI captures sophistication independent of scale. RCA binarization preserves the ordinal
-    ranking of comparative advantage.
+  objects: A sparse binary country–product adjacency matrix M (countries × products),
+    a diagonal ubiquity matrix, a diagonal diversity matrix, and the resulting normalized
+    country–country similarity matrix W whose spectral decomposition yields the ECI
+    ranking.
+  unknown: The structural predictor of income inequality (Gini coefficient) that encodes
+    productive sophistication beyond aggregate income, and the eigenvector of W that
+    ranks countries by complexity.
+  constraints: Gini data is sparse (60+ countries only from 1970 onward in EHII),
+    forcing decade-averaged panels. Institutional variables are cross-sectional only,
+    not panel. Countries with population below 1.5 million or exports below $1 billion
+    are excluded. Export data ignores domestic production for non-traded goods.
+  objective: Identify a single structural metric (ECI) that maximizes explanatory
+    power for Gini coefficient variance in bivariate and multivariate regression,
+    validated by Clarke test for non-nested model comparison and panel fixed-effects
+    regressions.
+  regime: Cross-country panel regime spanning 79 countries over five decades (1963–2008),
+    with sparse temporal coverage requiring decade-averaging and cross-sectional institutional
+    controls.
+  invariants: The bipartite network structure of country-product connections is invariant
+    to country labeling. The second eigenvector of W is orthogonal to the first (which
+    approximates uniform trade volume), ensuring ECI captures sophistication independent
+    of scale. RCA binarization preserves the ordinal ranking of comparative advantage.
 failed_attempts:
 - approach: Kuznets inverted-U hypothesis (inequality rises then falls with income)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The inverted-U curve breaks down empirically when Latin American countries are excluded
-    from the sample and when East-Asian economies grow while simultaneously reducing inequality, showing
-    the relationship is not a universal function of income level.
+  why_it_failed: The inverted-U curve breaks down empirically when Latin American
+    countries are excluded from the sample and when East-Asian economies grow while
+    simultaneously reducing inequality, showing the relationship is not a universal
+    function of income level.
   span: s:013
 - approach: Aggregate GDP per capita as sole predictor of inequality
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: GDP per capita explained only R²=0.36 of Gini variance in bivariate regression, significantly
-    underperforming the ECI (R²=0.58), because aggregate income cannot capture the sophistication gradient
-    of a country's productive structure.
+  why_it_failed: GDP per capita explained only R²=0.36 of Gini variance in bivariate
+    regression, significantly underperforming the ECI (R²=0.58), because aggregate
+    income cannot capture the sophistication gradient of a country's productive structure.
   span: s:034
 - approach: Coarse sectoral shares (agriculture vs. manufacturing vs. services)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Traditional measures captured only coarse sectoral shares or aggregate diversity/concentration
-    indices, none of which accounted for the sophistication of individual products a country actually
-    exports, making them too coarse-grained to detect the complexity-inequality link.
+  why_it_failed: Traditional measures captured only coarse sectoral shares or aggregate
+    diversity/concentration indices, none of which accounted for the sophistication
+    of individual products a country actually exports, making them too coarse-grained
+    to detect the complexity-inequality link.
   span: s:004
 - approach: Aggregate diversity and concentration indices (Herfindahl, entropy)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Aggregate concentration and diversity indices failed to capture product-level sophistication;
-    the Clarke test confirmed ECI is significantly preferred over Herfindahl, entropy, and Fitness as
-    a Gini predictor in 15 out of 16 model comparisons.
+  why_it_failed: Aggregate concentration and diversity indices failed to capture product-level
+    sophistication; the Clarke test confirmed ECI is significantly preferred over
+    Herfindahl, entropy, and Fitness as a Gini predictor in 15 out of 16 model comparisons.
   span: s:036
 - approach: Institutional variables as panel predictors of inequality
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: World Bank Governance Indicators were available but sparse in time coverage, limiting
-    their inclusion to cross-sectional rather than panel regressions, which prevented causal identification
-    through institutional channels over time.
+  why_it_failed: World Bank Governance Indicators were available but sparse in time
+    coverage, limiting their inclusion to cross-sectional rather than panel regressions,
+    which prevented causal identification through institutional channels over time.
   span: s:039
 operator_interface:
   requires:
-  - A bipartite entity–attribute adjacency matrix with binary or thresholded entries encoding revealed
-    advantage
-  - Per-entity diversity (row sum) and per-attribute ubiquity (column sum) computable from the matrix
+  - A bipartite entity–attribute adjacency matrix with binary or thresholded entries
+    encoding revealed advantage
+  - Per-entity diversity (row sum) and per-attribute ubiquity (column sum) computable
+    from the matrix
   - A downstream scalar outcome variable regressed on the extracted spectral coordinate
   produces:
-  - A single scalar ranking per entity encoding structural sophistication, extracted as the second eigenvector
-    of a normalized entity–entity similarity matrix
-  - A variance-decomposition coefficient (semi-partial R²) quantifying the unique explanatory power of
-    the spectral coordinate after nuisance controls
+  - A single scalar ranking per entity encoding structural sophistication, extracted
+    as the second eigenvector of a normalized entity–entity similarity matrix
+  - A variance-decomposition coefficient (semi-partial R²) quantifying the unique
+    explanatory power of the spectral coordinate after nuisance controls
   conflicts_with:
-  - When the bipartite matrix is dense (near-complete connectivity), ubiquity normalization collapses
-    and the second eigenvector degenerates toward noise
-  - When entity count is too small relative to attribute count, the normalized matrix becomes rank-deficient
-    and eigenvector extraction is unstable
+  - When the bipartite matrix is dense (near-complete connectivity), ubiquity normalization
+    collapses and the second eigenvector degenerates toward noise
+  - When entity count is too small relative to attribute count, the normalized matrix
+    becomes rank-deficient and eigenvector extraction is unstable
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'Construct a normalized bipartite adjacency, extract its second eigenvector to obtain
-    a single scalar structural ranking that encodes latent sophistication beyond aggregate size, then
-    regress a downstream outcome on this coordinate controlling for nuisance covariates.
+  abstract_form: 'Construct a normalized bipartite adjacency, extract its second eigenvector
+    to obtain a single scalar structural ranking that encodes latent sophistication
+    beyond aggregate size, then regress a downstream outcome on this coordinate controlling
+    for nuisance covariates.
 
     '
-  before_state: 'A sparse bipartite entity–attribute matrix with binary entries, where entities vary in
-    both the number of attributes they possess (diversity) and the rarity of those attributes (ubiquity),
-    but no single scalar summary captures the joint structure.
+  before_state: 'A sparse bipartite entity–attribute matrix with binary entries, where
+    entities vary in both the number of attributes they possess (diversity) and the
+    rarity of those attributes (ubiquity), but no single scalar summary captures the
+    joint structure.
 
     '
-  obstacle: 'Aggregate scalar measures (total size, entropy, concentration) are blind to the co-occurrence
-    structure of which entities possess which rare attributes; they cannot distinguish a large entity
-    holding common attributes from a small entity holding rare ones, and non-nested model comparisons
-    against such aggregates are intractable without a unified coordinate.
+  obstacle: 'Aggregate scalar measures (total size, entropy, concentration) are blind
+    to the co-occurrence structure of which entities possess which rare attributes;
+    they cannot distinguish a large entity holding common attributes from a small
+    entity holding rare ones, and non-nested model comparisons against such aggregates
+    are intractable without a unified coordinate.
 
     '
-  transformation: '(1) Threshold the bipartite matrix to binary via a revealed-advantage criterion. (2)
-    Normalize each entity–entity product connection by inverse ubiquity and divide by entity diversity,
-    yielding a doubly-stochastic-like similarity matrix. (3) Extract the eigenvector associated with the
-    second-largest eigenvalue; this eigenvector is the structural sophistication ranking. (4) Regress
-    the downstream outcome on this ranking plus nuisance controls, using semi-partial R² to isolate unique
-    explanatory power.
+  transformation: '(1) Threshold the bipartite matrix to binary via a revealed-advantage
+    criterion. (2) Normalize each entity–entity product connection by inverse ubiquity
+    and divide by entity diversity, yielding a doubly-stochastic-like similarity matrix.
+    (3) Extract the eigenvector associated with the second-largest eigenvalue; this
+    eigenvector is the structural sophistication ranking. (4) Regress the downstream
+    outcome on this ranking plus nuisance controls, using semi-partial R² to isolate
+    unique explanatory power.
 
     '
-  invariant_exploited: 'The second eigenvector of a normalized bipartite projection is orthogonal to the
-    all-ones (diversity) direction by construction, so it isolates the sophistication axis from the size
-    axis without requiring explicit orthogonalization—spectral orthogonality automatically partials out
-    aggregate scale.
+  invariant_exploited: 'The second eigenvector of a normalized bipartite projection
+    is orthogonal to the all-ones (diversity) direction by construction, so it isolates
+    the sophistication axis from the size axis without requiring explicit orthogonalization—spectral
+    orthogonality automatically partials out aggregate scale.
 
     '
-  cost_paid: 'O(n·m) to construct the normalized matrix (n entities, m attributes); O(n³) or O(n²m) for
-    eigenvector extraction; information loss from binarizing continuous advantage data; decade-averaging
-    of sparse outcome data smooths temporal dynamics; exclusion of small entities truncates the sample.
+  cost_paid: 'O(n·m) to construct the normalized matrix (n entities, m attributes);
+    O(n³) or O(n²m) for eigenvector extraction; information loss from binarizing continuous
+    advantage data; decade-averaging of sparse outcome data smooths temporal dynamics;
+    exclusion of small entities truncates the sample.
 
     '
   preconditions:
-  - The bipartite matrix must be sufficiently sparse and heterogeneous in ubiquity for the inverse-ubiquity
-    weighting to discriminate rare from common attributes
-  - Entity count must exceed attribute count (or at least be large enough) for the second eigenvector
-    to be well-separated from noise eigenvalues
-  - The downstream outcome must have sufficient cross-entity variance and the nuisance covariates must
-    be approximately uncorrelated with the spectral coordinate (or controlled for explicitly)
+  - The bipartite matrix must be sufficiently sparse and heterogeneous in ubiquity
+    for the inverse-ubiquity weighting to discriminate rare from common attributes
+  - Entity count must exceed attribute count (or at least be large enough) for the
+    second eigenvector to be well-separated from noise eigenvalues
+  - The downstream outcome must have sufficient cross-entity variance and the nuisance
+    covariates must be approximately uncorrelated with the spectral coordinate (or
+    controlled for explicitly)
   failure_modes:
-  - When all entities export nearly the same set of attributes (high ubiquity everywhere), the normalized
-    matrix approaches rank-1 and the second eigenvector captures noise rather than structure
-  - When the bipartite matrix is dominated by a single hub entity or hub attribute, the eigenvector ranking
-    becomes degenerate and loses discriminating power
-  - The correlational nature of the regression means the spectral coordinate may proxy for unmeasured
-    confounders (e.g., institutional quality) rather than encoding a causal structural mechanism
+  - When all entities export nearly the same set of attributes (high ubiquity everywhere),
+    the normalized matrix approaches rank-1 and the second eigenvector captures noise
+    rather than structure
+  - When the bipartite matrix is dominated by a single hub entity or hub attribute,
+    the eigenvector ranking becomes degenerate and loses discriminating power
+  - The correlational nature of the regression means the spectral coordinate may proxy
+    for unmeasured confounders (e.g., institutional quality) rather than encoding
+    a causal structural mechanism
 sources:
 - id: ARXIV-1505.07907
   title: Linking Economic Complexity, Institutions, and Income Inequality
@@ -195,6 +219,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

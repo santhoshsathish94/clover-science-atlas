@@ -12,134 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 6a2e28476e851d727df12715e1465e1b3941a88d84aa573677d13ce59909de5f
-one_sentence_insight: VoxelMorph amortizes per-pair registration optimization into a single global CNN
-  training, making new registrations a sub-second forward pass.
-the_trick: A convolutional network g_θ(f, m) maps a pair of 3D volumes directly to a displacement field
-  u, and its parameters θ are trained by minimizing the same energy function (image similarity plus smoothness)
-  that traditional methods optimize independently for each pair. This amortizes the costly per-pair iterative
-  optimization into one global parameter optimization over the entire training dataset, so that at test
-  time registration becomes a single fast forward pass through the network.
-counterfactual: Without amortization, every new image pair still requires solving a full iterative optimization
-  from scratch, which on CPU can take tens of minutes to over two hours per pair, making population-scale
-  studies of thousands of scans computationally impractical.
+one_sentence_insight: VoxelMorph amortizes per-pair registration optimization into
+  a single global CNN training, making new registrations a sub-second forward pass.
+the_trick: A convolutional network g_θ(f, m) maps a pair of 3D volumes directly to
+  a displacement field u, and its parameters θ are trained by minimizing the same
+  energy function (image similarity plus smoothness) that traditional methods optimize
+  independently for each pair. This amortizes the costly per-pair iterative optimization
+  into one global parameter optimization over the entire training dataset, so that
+  at test time registration becomes a single fast forward pass through the network.
+counterfactual: Without amortization, every new image pair still requires solving
+  a full iterative optimization from scratch, which on CPU can take tens of minutes
+  to over two hours per pair, making population-scale studies of thousands of scans
+  computationally impractical.
 enabling_conditions:
 - Inputs are already affinely aligned as a preprocessing step
-- A differentiable spatial transformer (trilinear interpolation) allows gradient backpropagation through
-  the warping operation
-- The unsupervised loss (image similarity + diffusion smoothness) is identical in form to the per-pair
-  energy, so global training optimizes the same objective
-- The network's receptive field at the smallest encoder layer is at least as large as the maximum expected
-  inter-subject displacement
+- A differentiable spatial transformer (trilinear interpolation) allows gradient backpropagation
+  through the warping operation
+- The unsupervised loss (image similarity + diffusion smoothness) is identical in
+  form to the per-pair energy, so global training optimizes the same objective
+- The network's receptive field at the smallest encoder layer is at least as large
+  as the maximum expected inter-subject displacement
 - Sufficient training data (volume pairs) exists to learn a useful amortized mapping
 problem_structure:
-  objects: A pair of n-dimensional volumetric images (fixed volume f and moving volume m), a dense displacement
-    field u mapping one volume onto the other, and a composed deformation map φ = Id + u.
-  unknown: The displacement field u (or equivalently the deformation map φ) that best aligns the moving
-    volume to the fixed volume while remaining spatially smooth.
-  constraints: The deformation must be diffeomorphic-quality (less than 1% of voxels with non-positive
-    Jacobian determinants). The displacement field must be spatially smooth, enforced by a diffusion regularizer
-    penalizing squared gradients. Inputs are assumed affinely pre-aligned.
-  objective: Minimize the registration energy L_sim + λ L_smooth, where L_sim measures image intensity
-    similarity (MSE or negative local cross-correlation) and L_smooth penalizes spatial roughness of the
-    displacement field via its gradients.
-  regime: Population-scale neuroimaging studies involving thousands of 3D volumetric pairs (e.g., brain
-    MRIs at 160×192×224 resolution), where per-pair optimization is prohibitively slow.
-  invariants: Anatomical correspondence between the two volumes is preserved; the deformation is a continuous,
-    invertible spatial map; the smoothness penalty ensures locally coherent displacements.
+  objects: A pair of n-dimensional volumetric images (fixed volume f and moving volume
+    m), a dense displacement field u mapping one volume onto the other, and a composed
+    deformation map φ = Id + u.
+  unknown: The displacement field u (or equivalently the deformation map φ) that best
+    aligns the moving volume to the fixed volume while remaining spatially smooth.
+  constraints: The deformation must be diffeomorphic-quality (less than 1% of voxels
+    with non-positive Jacobian determinants). The displacement field must be spatially
+    smooth, enforced by a diffusion regularizer penalizing squared gradients. Inputs
+    are assumed affinely pre-aligned.
+  objective: Minimize the registration energy L_sim + λ L_smooth, where L_sim measures
+    image intensity similarity (MSE or negative local cross-correlation) and L_smooth
+    penalizes spatial roughness of the displacement field via its gradients.
+  regime: Population-scale neuroimaging studies involving thousands of 3D volumetric
+    pairs (e.g., brain MRIs at 160×192×224 resolution), where per-pair optimization
+    is prohibitively slow.
+  invariants: Anatomical correspondence between the two volumes is preserved; the
+    deformation is a continuous, invertible spatial map; the smoothness penalty ensures
+    locally coherent displacements.
 failed_attempts:
 - approach: Traditional per-pair iterative optimization (e.g., ANTs, NiftyReg)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Each new volume pair requires solving a full iterative optimization from scratch, costing
-    tens of minutes to over two hours on CPU or minutes on GPU, which scales linearly with dataset size
-    and makes population-wide studies of thousands of scans computationally infeasible.
+  why_it_failed: Each new volume pair requires solving a full iterative optimization
+    from scratch, costing tens of minutes to over two hours on CPU or minutes on GPU,
+    which scales linearly with dataset size and makes population-wide studies of thousands
+    of scans computationally infeasible.
   span: s:003
 - approach: GPU-accelerated per-pair optimization
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: GPU acceleration reduces wall-clock time per registration but does not eliminate the
-    per-pair cost; it merely shifts the bottleneck, still requiring one dedicated GPU for every single
-    registration, which remains impractical at population scale.
+  why_it_failed: GPU acceleration reduces wall-clock time per registration but does
+    not eliminate the per-pair cost; it merely shifts the bottleneck, still requiring
+    one dedicated GPU for every single registration, which remains impractical at
+    population scale.
   span: s:014
-- approach: Supervised learning with ground-truth warp fields from classical registration tools
+- approach: Supervised learning with ground-truth warp fields from classical registration
+    tools
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Ground-truth warp fields must be obtained by running classical registration tools, which
-    are cumbersome to acquire and restrict the types of deformations the network can learn, limiting generalization.
+  why_it_failed: Ground-truth warp fields must be obtained by running classical registration
+    tools, which are cumbersome to acquire and restrict the types of deformations
+    the network can learn, limiting generalization.
   span: s:016
 - approach: Earlier unsupervised learning methods for registration
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior unsupervised approaches were demonstrated only on limited subsets such as 2D slices
-    or 3D subregions and supported only small transformations, failing to handle full-volume registration
-    with large inter-subject deformations.
+  why_it_failed: Prior unsupervised approaches were demonstrated only on limited subsets
+    such as 2D slices or 3D subregions and supported only small transformations, failing
+    to handle full-volume registration with large inter-subject deformations.
   span: s:017
 operator_interface:
   requires:
-  - Inputs must be pre-aligned (affine registration applied) so residual displacements fall within the
-    network receptive field
-  - A differentiable similarity metric and a differentiable smoothness regularizer must be defined on
-    the output space
-  - A training corpus of input pairs with known correspondence (or at least co-registered pairs) must
-    be available for amortized optimization
+  - Inputs must be pre-aligned (affine registration applied) so residual displacements
+    fall within the network receptive field
+  - A differentiable similarity metric and a differentiable smoothness regularizer
+    must be defined on the output space
+  - A training corpus of input pairs with known correspondence (or at least co-registered
+    pairs) must be available for amortized optimization
   produces:
-  - A dense displacement field mapping one input to the other in a single forward pass (sub-second on
-    GPU)
-  - A diffeomorphic-quality deformation (non-positive Jacobian fraction < 1%) suitable for downstream
-    spatial normalization
+  - A dense displacement field mapping one input to the other in a single forward
+    pass (sub-second on GPU)
+  - A diffeomorphic-quality deformation (non-positive Jacobian fraction < 1%) suitable
+    for downstream spatial normalization
   conflicts_with:
-  - Tasks requiring per-instance optimality guarantees beyond the amortized approximation (amortization
-    gap)
-  - Deformation ranges exceeding the network receptive field set by encoder depth and kernel size
+  - Tasks requiring per-instance optimality guarantees beyond the amortized approximation
+    (amortization gap)
+  - Deformation ranges exceeding the network receptive field set by encoder depth
+    and kernel size
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'Replace a family of per-instance iterative optimization problems—each minimizing a shared
-    energy functional over a high-dimensional output space—with a single global optimization over a parametric
-    function approximator, so that solving any new instance reduces to one forward evaluation of the learned
-    map.
+  abstract_form: 'Replace a family of per-instance iterative optimization problems—each
+    minimizing a shared energy functional over a high-dimensional output space—with
+    a single global optimization over a parametric function approximator, so that
+    solving any new instance reduces to one forward evaluation of the learned map.
 
     '
-  before_state: 'A collection of problem instances, each requiring independent iterative minimization
-    of an energy functional E(u; data) = L_sim(u) + λ L_smooth(u) over a dense output field u, where each
-    solve is computationally expensive and cannot share information with other instances.
+  before_state: 'A collection of problem instances, each requiring independent iterative
+    minimization of an energy functional E(u; data) = L_sim(u) + λ L_smooth(u) over
+    a dense output field u, where each solve is computationally expensive and cannot
+    share information with other instances.
 
     '
-  obstacle: 'The per-instance optimization cannot be amortized: every new pair demands a fresh iterative
-    solve from scratch, making population-scale deployment infeasible due to cumulative wall-clock cost
-    (tens of minutes to hours per instance on CPU).
+  obstacle: 'The per-instance optimization cannot be amortized: every new pair demands
+    a fresh iterative solve from scratch, making population-scale deployment infeasible
+    due to cumulative wall-clock cost (tens of minutes to hours per instance on CPU).
 
     '
-  transformation: 'Parameterize the solution map as g_θ(f, m) → u, where θ are shared network weights.
-    Train θ by minimizing the expected energy E_θ = E_dataset[L_sim(g_θ(f,m)) + λ L_smooth(g_θ(f,m))]
-    via stochastic gradient descent. At inference, evaluate g_θ on a new pair in a single forward pass,
-    collapsing the per-instance iterative loop into one function evaluation.
+  transformation: 'Parameterize the solution map as g_θ(f, m) → u, where θ are shared
+    network weights. Train θ by minimizing the expected energy E_θ = E_dataset[L_sim(g_θ(f,m))
+    + λ L_smooth(g_θ(f,m))] via stochastic gradient descent. At inference, evaluate
+    g_θ on a new pair in a single forward pass, collapsing the per-instance iterative
+    loop into one function evaluation.
 
     '
-  invariant_exploited: 'The energy landscape across instances shares common structure (similar optimal
-    deformation statistics, smoothness priors, and similarity metrics), so a single parametric family
-    g_θ can capture the conditional expectation of the optimal solution across the training distribution,
-    enabling amortization of the optimization cost.
+  invariant_exploited: 'The energy landscape across instances shares common structure
+    (similar optimal deformation statistics, smoothness priors, and similarity metrics),
+    so a single parametric family g_θ can capture the conditional expectation of the
+    optimal solution across the training distribution, enabling amortization of the
+    optimization cost.
 
     '
-  cost_paid: 'Amortization gap: the learned map approximates the expected optimal deformation rather than
-    the per-instance optimum, introducing a suboptimality gap that can be partially recovered by instance-specific
-    refinement. Additionally, a training corpus and one-time global optimization over θ are required,
-    and the receptive field of the network upper-bounds the range of deformations it can represent.
+  cost_paid: 'Amortization gap: the learned map approximates the expected optimal
+    deformation rather than the per-instance optimum, introducing a suboptimality
+    gap that can be partially recovered by instance-specific refinement. Additionally,
+    a training corpus and one-time global optimization over θ are required, and the
+    receptive field of the network upper-bounds the range of deformations it can represent.
 
     '
   preconditions:
-  - Inputs are pre-aligned so that residual displacements are within the network receptive field
-  - A differentiable similarity loss and smoothness regularizer are available for training
+  - Inputs are pre-aligned so that residual displacements are within the network receptive
+    field
+  - A differentiable similarity loss and smoothness regularizer are available for
+    training
   - A training set of co-registered or approximately aligned instance pairs exists
-  - The distribution of optimal solutions across instances has sufficient shared structure for amortization
-    to be effective
+  - The distribution of optimal solutions across instances has sufficient shared structure
+    for amortization to be effective
   failure_modes:
-  - Deformation range exceeds the network receptive field, causing systematic under-registration of large
-    displacements
-  - Training distribution is too narrow or heterogeneous, causing the amortized map to produce poor generalization
-    on out-of-distribution instances
-  - Per-instance optimality is required (e.g., for theoretical guarantees on diffeomorphic quality), which
-    the amortized approximation cannot provide without post-hoc refinement
+  - Deformation range exceeds the network receptive field, causing systematic under-registration
+    of large displacements
+  - Training distribution is too narrow or heterogeneous, causing the amortized map
+    to produce poor generalization on out-of-distribution instances
+  - Per-instance optimality is required (e.g., for theoretical guarantees on diffeomorphic
+    quality), which the amortized approximation cannot provide without post-hoc refinement
 sources:
 - id: ARXIV-1809.05231
   title: 'VoxelMorph: A Learning Framework for Deformable Medical Image Registration'
@@ -182,6 +199,7 @@ provenance:
     exec_on: eng-15
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

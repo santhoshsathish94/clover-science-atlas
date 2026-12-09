@@ -12,129 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2893ce321ca1c804f95eb4260cf0ab81f48816b3fa7a0aa10372b428724581c7
-one_sentence_insight: Exposing graphene to gentle atomic fluorine from XeF₂ decomposition at 70 °C on
-  inert Au grids produces stoichiometric fluorographene, a 2D Teflon analogue with a 3 eV gap and extreme
-  insulating resistivity.
-the_trick: Using XeF₂ as a controlled atomic-fluorine source at a mild 70 °C avoids the ion-bombardment
-  damage of plasma methods and the silicon etching that makes standard SiO₂ substrates incompatible. Suspended
-  graphene on chemically inert Au/Quantifoil grids allows fluorine to attack both faces simultaneously,
-  converting sp² carbon to sp³ C–F bonding without introducing structural defects.
-counterfactual: Without XeF₂, plasma fluorination would bombard and rupture the graphene membrane, while
-  bulk GrF fluorination introduces CF₂/CF₃ defects that prevent stoichiometry. Standard Si/SiO₂ wafers
-  would be etched away by XeF₂ before fluorination could even begin.
+one_sentence_insight: Exposing graphene to gentle atomic fluorine from XeF₂ decomposition
+  at 70 °C on inert Au grids produces stoichiometric fluorographene, a 2D Teflon analogue
+  with a 3 eV gap and extreme insulating resistivity.
+the_trick: Using XeF₂ as a controlled atomic-fluorine source at a mild 70 °C avoids
+  the ion-bombardment damage of plasma methods and the silicon etching that makes
+  standard SiO₂ substrates incompatible. Suspended graphene on chemically inert Au/Quantifoil
+  grids allows fluorine to attack both faces simultaneously, converting sp² carbon
+  to sp³ C–F bonding without introducing structural defects.
+counterfactual: Without XeF₂, plasma fluorination would bombard and rupture the graphene
+  membrane, while bulk GrF fluorination introduces CF₂/CF₃ defects that prevent stoichiometry.
+  Standard Si/SiO₂ wafers would be etched away by XeF₂ before fluorination could even
+  begin.
 enabling_conditions:
-- XeF₂ decomposes at 70 °C to release atomic fluorine without ion bombardment or silicon etching
-- Au/Quantifoil grids are chemically inert to XeF₂ and allow double-sided fluorination of suspended graphene
-- Large (>100 μm) single-crystal graphene membranes survive the gentle 70 °C process intact
-- Raman spectroscopy provides real-time monitoring of fluorination progress via 2D-peak disappearance
+- XeF₂ decomposes at 70 °C to release atomic fluorine without ion bombardment or silicon
+  etching
+- Au/Quantifoil grids are chemically inert to XeF₂ and allow double-sided fluorination
+  of suspended graphene
+- Large (>100 μm) single-crystal graphene membranes survive the gentle 70 °C process
+  intact
+- Raman spectroscopy provides real-time monitoring of fluorination progress via 2D-peak
+  disappearance
 problem_structure:
-  objects: Single-layer sp²-bonded carbon lattice (graphene) suspended over inert substrate; atomic fluorine
-    generated from XeF₂ thermal decomposition; resulting sp³ C–F bonded 2D membrane (fluorographene).
-  unknown: Whether complete, defect-free, stoichiometric CF fluorination of a monolayer graphene membrane
-    can be achieved, and what the resulting electronic bandgap, resistivity, mechanical modulus, and thermal
-    stability are.
-  constraints: Fluorinating agent must not etch the substrate; fluorination must proceed without ion damage;
-    the membrane must remain intact and suspended; stoichiometry must reach CF (F/C = 1) with no CF₂ or
-    CF₃ defect bonding; sp²-to-sp³ conversion must preserve hexagonal lattice symmetry.
-  objective: Produce a stoichiometric, fully fluorinated 2D carbon sheet with a well-defined wide optical
-    gap, ultra-high resistivity, graphene-level mechanical strength, and Teflon-like chemical and thermal
-    inertness.
-  regime: Monolayer 2D crystalline membrane at near-ambient to moderate temperatures (70–200 °C), sub-micron
-    to micron lateral scale, probed by Raman, TEM, AFM, and electrical transport.
-  invariants: Hexagonal lattice symmetry is preserved (TEM diffraction confirms d ≈ 2.48 Å); carbon atom
-    count is conserved; the 2D membrane topology remains intact throughout fluorination; mechanical Young's
-    modulus stays near 100 N/m confirming minimal structural damage.
+  objects: Single-layer sp²-bonded carbon lattice (graphene) suspended over inert
+    substrate; atomic fluorine generated from XeF₂ thermal decomposition; resulting
+    sp³ C–F bonded 2D membrane (fluorographene).
+  unknown: Whether complete, defect-free, stoichiometric CF fluorination of a monolayer
+    graphene membrane can be achieved, and what the resulting electronic bandgap,
+    resistivity, mechanical modulus, and thermal stability are.
+  constraints: Fluorinating agent must not etch the substrate; fluorination must proceed
+    without ion damage; the membrane must remain intact and suspended; stoichiometry
+    must reach CF (F/C = 1) with no CF₂ or CF₃ defect bonding; sp²-to-sp³ conversion
+    must preserve hexagonal lattice symmetry.
+  objective: Produce a stoichiometric, fully fluorinated 2D carbon sheet with a well-defined
+    wide optical gap, ultra-high resistivity, graphene-level mechanical strength,
+    and Teflon-like chemical and thermal inertness.
+  regime: Monolayer 2D crystalline membrane at near-ambient to moderate temperatures
+    (70–200 °C), sub-micron to micron lateral scale, probed by Raman, TEM, AFM, and
+    electrical transport.
+  invariants: Hexagonal lattice symmetry is preserved (TEM diffraction confirms d
+    ≈ 2.48 Å); carbon atom count is conserved; the 2D membrane topology remains intact
+    throughout fluorination; mechanical Young's modulus stays near 100 N/m confirming
+    minimal structural damage.
 failed_attempts:
-- approach: Mechanical exfoliation of monolayers from commercial bulk graphite fluoride (GrF)
+- approach: Mechanical exfoliation of monolayers from commercial bulk graphite fluoride
+    (GrF)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Harsh fluorination conditions used to synthesize bulk GrF introduced numerous structural
-    defects including CF₂ and CF₃ bonding, producing extremely fragile membranes prone to rupture whose
-    Raman spectra matched partially fluorinated graphene rather than the stoichiometric CF target.
+  why_it_failed: Harsh fluorination conditions used to synthesize bulk GrF introduced
+    numerous structural defects including CF₂ and CF₃ bonding, producing extremely
+    fragile membranes prone to rupture whose Raman spectra matched partially fluorinated
+    graphene rather than the stoichiometric CF target.
   span: s:006
-- approach: Plasma-based fluorination (analogous to methods used for hydrogenation of graphene)
+- approach: Plasma-based fluorination (analogous to methods used for hydrogenation
+    of graphene)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Plasma fluorination involves ion bombardment that damages and ruptures the ultrathin
-    graphene membrane, destroying the sample before stoichiometric fluorination can be achieved.
+  why_it_failed: Plasma fluorination involves ion bombardment that damages and ruptures
+    the ultrathin graphene membrane, destroying the sample before stoichiometric fluorination
+    can be achieved.
   span: s:006
 - approach: Fluorination on standard Si/SiO₂ wafer substrates
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: XeF₂ rapidly etches silicon and diffuses through SiO₂, making standard Si/SiO₂ wafers
-    chemically incompatible as fluorination substrates — the substrate itself is destroyed before the
-    graphene can be fluorinated.
+  why_it_failed: XeF₂ rapidly etches silicon and diffuses through SiO₂, making standard
+    Si/SiO₂ wafers chemically incompatible as fluorination substrates — the substrate
+    itself is destroyed before the graphene can be fluorinated.
   span: s:008
 operator_interface:
   requires:
-  - A 2D membrane suspended over a chemically inert support (not etchable or diffusible by the reagent)
-  - A reagent that decomposes to release a highly reactive atomic species at moderate temperature without
-    ion bombardment
-  - A substrate-free or inert-substrate geometry enabling reagent access to both membrane faces simultaneously
+  - A 2D membrane suspended over a chemically inert support (not etchable or diffusible
+    by the reagent)
+  - A reagent that decomposes to release a highly reactive atomic species at moderate
+    temperature without ion bombardment
+  - A substrate-free or inert-substrate geometry enabling reagent access to both membrane
+    faces simultaneously
   produces:
-  - A stoichiometric 2D insulator with a wide bandgap, inherited mechanical strength, and chemical inertness
-  - A complete electronic-phase transition from semimetal to wide-gap insulator confirmed by optical,
-    transport, and spectroscopic signatures
+  - A stoichiometric 2D insulator with a wide bandgap, inherited mechanical strength,
+    and chemical inertness
+  - A complete electronic-phase transition from semimetal to wide-gap insulator confirmed
+    by optical, transport, and spectroscopic signatures
   conflicts_with:
-  - Substrates that are etched or permeated by the reactive reagent (e.g., Si/SiO₂ with XeF₂)
-  - Reagent conditions that induce ion bombardment or temperatures sufficient to amorphize the membrane
-  - Precursor routes that introduce structural defects enabling non-stoichiometric bonding configurations
+  - Substrates that are etched or permeated by the reactive reagent (e.g., Si/SiO₂
+    with XeF₂)
+  - Reagent conditions that induce ion bombardment or temperatures sufficient to amorphize
+    the membrane
+  - Precursor routes that introduce structural defects enabling non-stoichiometric
+    bonding configurations
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: gentle_reagent_phase_conversion
-  abstract_form: 'A gentle, defect-free chemical phase conversion of a 2D membrane is achieved by replacing
-    a destructive or defect-prone synthesis route with a mild reagent that releases reactive atomic species
-    at low temperature on a chemically inert, reagent-transparent support, enabling complete stoichiometric
-    transformation from both sides simultaneously.
+  abstract_form: 'A gentle, defect-free chemical phase conversion of a 2D membrane
+    is achieved by replacing a destructive or defect-prone synthesis route with a
+    mild reagent that releases reactive atomic species at low temperature on a chemically
+    inert, reagent-transparent support, enabling complete stoichiometric transformation
+    from both sides simultaneously.
 
     '
-  before_state: 'A 2D membrane with a gapless electronic spectrum, supported on a substrate that is chemically
-    incompatible with the required reactive agent, or accessible only via harsh bulk synthesis routes
-    that introduce structural defects and non-stoichiometric bonding.
+  before_state: 'A 2D membrane with a gapless electronic spectrum, supported on a
+    substrate that is chemically incompatible with the required reactive agent, or
+    accessible only via harsh bulk synthesis routes that introduce structural defects
+    and non-stoichiometric bonding.
 
     '
-  obstacle: 'Three coupled barriers block direct synthesis of a stoichiometric derivative: (1) bulk precursor
-    routes produce defect-rich, non-stoichiometric products due to harsh fluorination conditions; (2)
-    plasma-based activation risks ion-bombardment damage to the membrane; (3) the reactive agent etches
-    or diffuses through conventional substrates, making standard platforms unusable.
+  obstacle: 'Three coupled barriers block direct synthesis of a stoichiometric derivative:
+    (1) bulk precursor routes produce defect-rich, non-stoichiometric products due
+    to harsh fluorination conditions; (2) plasma-based activation risks ion-bombardment
+    damage to the membrane; (3) the reactive agent etches or diffuses through conventional
+    substrates, making standard platforms unusable.
 
     '
-  transformation: 'Replace the destructive synthesis pathway with a mild molecular precursor that thermally
-    decomposes at low temperature to release atomic reactive species; suspend the membrane on a chemically
-    inert support transparent to both the precursor and its decomposition products; expose both membrane
-    faces simultaneously to the atomic species, converting the bonding configuration from sp² to sp³ in
+  transformation: 'Replace the destructive synthesis pathway with a mild molecular
+    precursor that thermally decomposes at low temperature to release atomic reactive
+    species; suspend the membrane on a chemically inert support transparent to both
+    the precursor and its decomposition products; expose both membrane faces simultaneously
+    to the atomic species, converting the bonding configuration from sp² to sp³ in
     a single stoichiometric step without ion damage.
 
     '
-  invariant_exploited: 'The hexagonal lattice symmetry of the 2D membrane is preserved under uniform bilateral
-    sp²→sp³ conversion because the reagent accesses both faces equally, maintaining translational and
-    rotational symmetry; the inert support does not participate in or catalyze side reactions, so the
-    only reaction pathway is the intended stoichiometric addition.
+  invariant_exploited: 'The hexagonal lattice symmetry of the 2D membrane is preserved
+    under uniform bilateral sp²→sp³ conversion because the reagent accesses both faces
+    equally, maintaining translational and rotational symmetry; the inert support
+    does not participate in or catalyze side reactions, so the only reaction pathway
+    is the intended stoichiometric addition.
 
     '
-  cost_paid: 'The moderate processing temperature (70 °C) limits throughput; the reagent is consumed stoichiometrically
-    and cannot be recycled in situ; the resulting wide-bandgap insulator sacrifices the original electronic
-    functionality (zero-gap transport) for chemical and mechanical robustness; thermal stability is bounded
-    above ~400 °C before defect-mediated decomposition initiates.
+  cost_paid: 'The moderate processing temperature (70 °C) limits throughput; the reagent
+    is consumed stoichiometrically and cannot be recycled in situ; the resulting wide-bandgap
+    insulator sacrifices the original electronic functionality (zero-gap transport)
+    for chemical and mechanical robustness; thermal stability is bounded above ~400
+    °C before defect-mediated decomposition initiates.
 
     '
   preconditions:
-  - The 2D membrane must be large (>100 μm) and crystalline enough to survive transfer onto an inert support
-    without tearing
-  - The reactive agent must decompose at a temperature low enough to avoid membrane damage but high enough
-    to drive the conversion to completion
-  - The support material must be chemically inert to both the precursor and its decomposition products
-    (no etching, no diffusion)
+  - The 2D membrane must be large (>100 μm) and crystalline enough to survive transfer
+    onto an inert support without tearing
+  - The reactive agent must decompose at a temperature low enough to avoid membrane
+    damage but high enough to drive the conversion to completion
+  - The support material must be chemically inert to both the precursor and its decomposition
+    products (no etching, no diffusion)
   - The membrane must be accessible from both sides (suspended geometry, not substrate-backed)
   failure_modes:
-  - If the support is etched or permeated by the reagent, the membrane is destroyed or contaminated before
-    conversion completes
-  - If the temperature is too high or the reagent too aggressive, ion-bombardment-like damage amorphizes
-    the lattice
-  - Incomplete exposure time or reagent depletion leaves partially converted regions with residual gapless
-    domains, yielding a non-stoichiometric mixture rather than a uniform phase
-  - Annealing above the decomposition threshold creates fluorine vacancies that form a broad impurity
-    band, reducing the effective gap and introducing spurious conductivity
+  - If the support is etched or permeated by the reagent, the membrane is destroyed
+    or contaminated before conversion completes
+  - If the temperature is too high or the reagent too aggressive, ion-bombardment-like
+    damage amorphizes the lattice
+  - Incomplete exposure time or reagent depletion leaves partially converted regions
+    with residual gapless domains, yielding a non-stoichiometric mixture rather than
+    a uniform phase
+  - Annealing above the decomposition threshold creates fluorine vacancies that form
+    a broad impurity band, reducing the effective gap and introducing spurious conductivity
 sources:
 - id: ARXIV-1006.3016
   title: 'Fluorographene: A Two‐Dimensional Counterpart of Teflon'
@@ -178,6 +205,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

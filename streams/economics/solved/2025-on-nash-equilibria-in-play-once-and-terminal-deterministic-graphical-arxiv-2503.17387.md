@@ -12,110 +12,125 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 5f7401db2a018c33005da7556de5288c12b194c6695f7a426e803d22bee28246
-one_sentence_insight: Play-once deterministic graphical games always have a pure stationary Nash equilibrium
-  because each player's single decision point eliminates off-path threats.
-the_trick: By restricting each player to exactly one controlled position, the proof constructs a shortest
-  path from the initial vertex to a terminal and identifies the last pre-terminal position as the sole
-  decision-maker whose best terminal move locks in equilibrium. Players on the path cannot reach a terminal
-  in one deviation (shortest-path property), so any unilateral deviation yields infinity, which all players
-  in a terminal game dislike.
-counterfactual: Without the play-once restriction, a player controlling multiple positions can use off-path
-  decisions to create credible threats that sustain non-equilibrium cycles, as demonstrated by an explicit
-  3-player counterexample where player 2 controls two positions and no stationary profile is stable.
+one_sentence_insight: Play-once deterministic graphical games always have a pure stationary
+  Nash equilibrium because each player's single decision point eliminates off-path
+  threats.
+the_trick: By restricting each player to exactly one controlled position, the proof
+  constructs a shortest path from the initial vertex to a terminal and identifies
+  the last pre-terminal position as the sole decision-maker whose best terminal move
+  locks in equilibrium. Players on the path cannot reach a terminal in one deviation
+  (shortest-path property), so any unilateral deviation yields infinity, which all
+  players in a terminal game dislike.
+counterfactual: Without the play-once restriction, a player controlling multiple positions
+  can use off-path decisions to create credible threats that sustain non-equilibrium
+  cycles, as demonstrated by an explicit 3-player counterexample where player 2 controls
+  two positions and no stationary profile is stable.
 enabling_conditions:
 - Each player controls exactly one position (play-once constraint)
 - Finite directed graph with deterministic transitions and perfect information
 - Linear preference orders with infinity as worst outcome (terminal game condition)
-- Shortest-path structure guarantees no intermediate player can reach a terminal in one deviation
+- Shortest-path structure guarantees no intermediate player can reach a terminal in
+  one deviation
 problem_structure:
-  objects: Finite n-person deterministic graphical games defined as directed graphs with position sets
-    partitioned among players, a designated initial vertex, terminal vertices, and linear preference orders
-    over terminal outcomes plus infinity.
-  unknown: Existence of a pure stationary Nash equilibrium situation (a strategy profile yielding a stable
-    outcome no player can unilaterally improve).
-  constraints: Each player controls exactly one position (play-once games); or all players strictly prefer
-    every terminal to infinity (terminal games with at most 3 terminals). Deterministic transitions, perfect
-    information, finite graph.
-  objective: Prove that a pure stationary Nash equilibrium always exists under the play-once restriction,
-    and for terminal games with at most 3 terminals.
-  regime: Finite combinatorial regime on directed graphs with arbitrary finite numbers of players, positions,
-    and terminals; no asymptotic or continuous parameter.
-  invariants: The shortest-path distance from the initial vertex to the nearest terminal is invariant
-    under the equilibrium construction; the partition of positions among players (each owning exactly
-    one) is the structural invariant enabling the proof.
+  objects: Finite n-person deterministic graphical games defined as directed graphs
+    with position sets partitioned among players, a designated initial vertex, terminal
+    vertices, and linear preference orders over terminal outcomes plus infinity.
+  unknown: Existence of a pure stationary Nash equilibrium situation (a strategy profile
+    yielding a stable outcome no player can unilaterally improve).
+  constraints: Each player controls exactly one position (play-once games); or all
+    players strictly prefer every terminal to infinity (terminal games with at most
+    3 terminals). Deterministic transitions, perfect information, finite graph.
+  objective: Prove that a pure stationary Nash equilibrium always exists under the
+    play-once restriction, and for terminal games with at most 3 terminals.
+  regime: Finite combinatorial regime on directed graphs with arbitrary finite numbers
+    of players, positions, and terminals; no asymptotic or continuous parameter.
+  invariants: The shortest-path distance from the initial vertex to the nearest terminal
+    is invariant under the equilibrium construction; the partition of positions among
+    players (each owning exactly one) is the structural invariant enabling the proof.
 failed_attempts:
-- approach: Extending 2-person DG game Nash-solvability (via tight game form theory) to arbitrary n-person
-    DG games.
+- approach: Extending 2-person DG game Nash-solvability (via tight game form theory)
+    to arbitrary n-person DG games.
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: For n>2, strategic interactions across multiple decision points per player create situations
-    where no stationary strategy profile is stable; explicit counterexamples exist for n=3 and n=4 where
-    players controlling multiple positions use off-path decisions to sustain non-equilibrium outcomes.
+  why_it_failed: For n>2, strategic interactions across multiple decision points per
+    player create situations where no stationary strategy profile is stable; explicit
+    counterexamples exist for n=3 and n=4 where players controlling multiple positions
+    use off-path decisions to sustain non-equilibrium outcomes.
   span: s:008
-- approach: Minimal counterexample argument with five structural conditions (NoDE, NoDummy, NoFt, No1M,
-    No3M) for general terminal games.
+- approach: Minimal counterexample argument with five structural conditions (NoDE,
+    NoDummy, NoFt, No1M, No3M) for general terminal games.
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The minimal counterexample approach only succeeds for terminal games with at most 3 terminals;
-    the five technical conditions cannot be shown to be jointly contradictory for larger terminal sets,
-    leaving the general terminal case open.
+  why_it_failed: The minimal counterexample approach only succeeds for terminal games
+    with at most 3 terminals; the five technical conditions cannot be shown to be
+    jointly contradictory for larger terminal sets, leaving the general terminal case
+    open.
   span: s:040
 operator_interface:
   requires:
-  - A finite directed graph with designated terminal vertices and player-controlled positions
+  - A finite directed graph with designated terminal vertices and player-controlled
+    positions
   - Each player controls at most one decision position (or a bounded number of terminals)
   - Perfect information and deterministic transitions (no chance moves)
   - Linear preference orders over terminal outcomes plus a worst outcome (infinity)
   produces:
-  - A pure stationary Nash equilibrium situation constructible in polynomial time via shortest-path search
+  - A pure stationary Nash equilibrium situation constructible in polynomial time
+    via shortest-path search
   - A constructive certificate of equilibrium (the specific situation sigma)
   conflicts_with:
-  - Games where any player controls two or more positions with conflicting off-path incentives
+  - Games where any player controls two or more positions with conflicting off-path
+    incentives
   - Games with stochastic transitions or incomplete information
   - Terminal games with more than three terminals (general case remains open)
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'In a multi-agent sequential decision system where each agent controls exactly one decision
-    node, a shortest-path-to-goal construction yields a pure Nash equilibrium by exploiting the impossibility
-    of off-path credible threats.
+  abstract_form: 'In a multi-agent sequential decision system where each agent controls
+    exactly one decision node, a shortest-path-to-goal construction yields a pure
+    Nash equilibrium by exploiting the impossibility of off-path credible threats.
 
     '
-  before_state: 'A finite multi-agent game on a directed graph where n agents each control positions,
-    outcomes are terminal vertices or infinity (cyclic play), and for n>2 no equilibrium is guaranteed
-    to exist due to agents'' ability to condition deviations on multiple decision points.
+  before_state: 'A finite multi-agent game on a directed graph where n agents each
+    control positions, outcomes are terminal vertices or infinity (cyclic play), and
+    for n>2 no equilibrium is guaranteed to exist due to agents'' ability to condition
+    deviations on multiple decision points.
 
     '
-  obstacle: 'When agents control multiple decision positions, they can use off-path decisions to create
-    credible threats that sustain non-equilibrium outcomes, making equilibrium existence undecidable in
-    general for n>2.
+  obstacle: 'When agents control multiple decision positions, they can use off-path
+    decisions to create credible threats that sustain non-equilibrium outcomes, making
+    equilibrium existence undecidable in general for n>2.
 
     '
-  transformation: 'Restrict to the subclass where each agent controls exactly one position; then construct
-    a candidate equilibrium by finding a shortest path from the initial node to any terminal, assigning
-    the last pre-terminal agent their best terminal move, and assigning all other agents non-terminating
-    moves off the path.
+  transformation: 'Restrict to the subclass where each agent controls exactly one
+    position; then construct a candidate equilibrium by finding a shortest path from
+    the initial node to any terminal, assigning the last pre-terminal agent their
+    best terminal move, and assigning all other agents non-terminating moves off the
+    path.
 
     '
-  invariant_exploited: 'The single-position constraint guarantees that any deviation by a non-terminal
-    agent on the shortest path cannot reach a terminal in one move (otherwise the path would not be shortest),
-    so deviations yield the worst outcome (infinity), which no agent prefers over any terminal.
+  invariant_exploited: 'The single-position constraint guarantees that any deviation
+    by a non-terminal agent on the shortest path cannot reach a terminal in one move
+    (otherwise the path would not be shortest), so deviations yield the worst outcome
+    (infinity), which no agent prefers over any terminal.
 
     '
-  cost_paid: 'The result applies only to the restricted subclass (one position per agent, or at most three
-    terminals); the general n-person case remains open and requires fundamentally different techniques.
+  cost_paid: 'The result applies only to the restricted subclass (one position per
+    agent, or at most three terminals); the general n-person case remains open and
+    requires fundamentally different techniques.
 
     '
   preconditions:
   - Finite directed graph with well-defined terminal vertices
-  - Each agent controls exactly one decision position (play-once) OR number of terminals is at most three
-    (terminal game)
+  - Each agent controls exactly one decision position (play-once) OR number of terminals
+    is at most three (terminal game)
   - Perfect information and deterministic transitions
   - All agents strictly prefer every terminal to infinity (for terminal-game variant)
   failure_modes:
-  - An agent controls two or more positions with conflicting off-path incentives, enabling non-equilibrium
-    cycles
-  - Stochastic or incomplete-information extensions break the deterministic shortest-path construction
-  - Terminal games with four or more terminals resist both constructive and minimal-counterexample approaches
+  - An agent controls two or more positions with conflicting off-path incentives,
+    enabling non-equilibrium cycles
+  - Stochastic or incomplete-information extensions break the deterministic shortest-path
+    construction
+  - Terminal games with four or more terminals resist both constructive and minimal-counterexample
+    approaches
 sources:
 - id: ARXIV-2503.17387
   title: On Nash Equilibria in Play-Once and Terminal Deterministic Graphical Games
@@ -160,6 +175,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

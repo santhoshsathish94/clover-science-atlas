@@ -12,133 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 436d1b645be0422118df0748e3d215f398e4b472a38fa583f2d0d45c32fed179
-one_sentence_insight: A simple stacked bidirectional LSTM with pre-trained embeddings, dropout, and per-dataset
-  hyperparameter tuning beats far more complex architectures on Chinese word segmentation.
-the_trick: Stack the backward LSTM on top of the forward LSTM's hidden states (not concatenating parallel
-  outputs), feed only two pre-trained wang2vec embeddings per position (character and bigram), and apply
-  three best practices—frozen pre-trained embeddings, dropout on recurrent connections, and momentum-based
-  averaged SGD with per-dataset grid search. The combination of these techniques, rather than any single
+one_sentence_insight: A simple stacked bidirectional LSTM with pre-trained embeddings,
+  dropout, and per-dataset hyperparameter tuning beats far more complex architectures
+  on Chinese word segmentation.
+the_trick: Stack the backward LSTM on top of the forward LSTM's hidden states (not
+  concatenating parallel outputs), feed only two pre-trained wang2vec embeddings per
+  position (character and bigram), and apply three best practices—frozen pre-trained
+  embeddings, dropout on recurrent connections, and momentum-based averaged SGD with
+  per-dataset grid search. The combination of these techniques, rather than any single
   architectural novelty, closes the gap to state-of-the-art on six of seven benchmarks.
-counterfactual: Without systematic hyperparameter tuning and best practices, performance differences between
-  complex and simple architectures are masked by suboptimal initialization or learning-rate choices, making
-  rigorous comparison impossible. Pre-trained embeddings alone account for roughly 0.78% average F1 improvement,
-  primarily by boosting out-of-vocabulary recall by about 10%.
+counterfactual: Without systematic hyperparameter tuning and best practices, performance
+  differences between complex and simple architectures are masked by suboptimal initialization
+  or learning-rate choices, making rigorous comparison impossible. Pre-trained embeddings
+  alone account for roughly 0.78% average F1 improvement, primarily by boosting out-of-vocabulary
+  recall by about 10%.
 enabling_conditions:
-- Pre-trained wang2vec character and bigram embeddings that capture subword order information and improve
-  OOV recall
-- Stacked (not concatenated) bidirectional LSTM so the backward layer processes the forward layer's hidden
-  states for richer context integration
-- Dropout applied to recurrent LSTM connections with fresh masks sampled at every connection
-- Momentum-based averaged SGD (μ = 0.95) with normalized gradients and asynchronous updates
-- Per-dataset hyperparameter tuning of learning rate, decay steps, input dropout, and LSTM dropout via
-  grid search
+- Pre-trained wang2vec character and bigram embeddings that capture subword order
+  information and improve OOV recall
+- Stacked (not concatenated) bidirectional LSTM so the backward layer processes the
+  forward layer's hidden states for richer context integration
+- Dropout applied to recurrent LSTM connections with fresh masks sampled at every
+  connection
+- Momentum-based averaged SGD (μ = 0.95) with normalized gradients and asynchronous
+  updates
+- Per-dataset hyperparameter tuning of learning rate, decay steps, input dropout,
+  and LSTM dropout via grid search
 problem_structure:
-  objects: A sequence of Chinese characters (discrete tokens) mapped to dense vector embeddings; a sequence
-    of BIES (Begin/Inside/End/Single) tag predictions produced by a recurrent neural network.
-  unknown: A per-character BIES tag assignment that partitions a continuous character sequence into word
-    boundaries, maximizing F1 score across benchmark datasets.
-  constraints: No explicit word boundaries exist in the input text; out-of-vocabulary words never seen
-    in training must still be segmented correctly; annotation inconsistency in training data introduces
-    irreducible label noise (~one-third of errors).
-  objective: Maximize F1 score for word segmentation on each benchmark dataset, with statistical significance
-    verified by bootstrap resampling (p < 0.05).
-  regime: Finite supervised regime with moderate training corpora (tens of thousands of sentences per
-    dataset); OOV rate varies across datasets from low (MSR) to moderate (AS, PKU).
-  invariants: Each character position receives exactly two embedding features (unigram + bigram); the
-    tag sequence must form a valid BIES parse (every word is one of S, B+I*, B+I*+E); model architecture
-    is fixed at two stacked LSTM layers of 256 hidden units each.
+  objects: A sequence of Chinese characters (discrete tokens) mapped to dense vector
+    embeddings; a sequence of BIES (Begin/Inside/End/Single) tag predictions produced
+    by a recurrent neural network.
+  unknown: A per-character BIES tag assignment that partitions a continuous character
+    sequence into word boundaries, maximizing F1 score across benchmark datasets.
+  constraints: No explicit word boundaries exist in the input text; out-of-vocabulary
+    words never seen in training must still be segmented correctly; annotation inconsistency
+    in training data introduces irreducible label noise (~one-third of errors).
+  objective: Maximize F1 score for word segmentation on each benchmark dataset, with
+    statistical significance verified by bootstrap resampling (p < 0.05).
+  regime: Finite supervised regime with moderate training corpora (tens of thousands
+    of sentences per dataset); OOV rate varies across datasets from low (MSR) to moderate
+    (AS, PKU).
+  invariants: Each character position receives exactly two embedding features (unigram
+    + bigram); the tag sequence must form a valid BIES parse (every word is one of
+    S, B+I*, B+I*+E); model architecture is fixed at two stacked LSTM layers of 256
+    hidden units each.
 failed_attempts:
-- approach: Word-candidate bi-LSTM architectures that learn word representations through characters of
-    word candidates
+- approach: Word-candidate bi-LSTM architectures that learn word representations through
+    characters of word candidates
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These models added architectural complexity without applying standard deep learning best
-    practices like pre-trained embeddings, dropout, or systematic hyperparameter tuning, so their apparent
-    performance was unreliable and could not be distinguished from simpler well-tuned models.
+  why_it_failed: These models added architectural complexity without applying standard
+    deep learning best practices like pre-trained embeddings, dropout, or systematic
+    hyperparameter tuning, so their apparent performance was unreliable and could
+    not be distinguished from simpler well-tuned models.
   span: s:002
 - approach: Gating mechanisms and transition matrices between adjacent tags
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Complex gating and transition-matrix designs failed to account for the dominant error
-    sources—out-of-vocabulary words and annotation inconsistency—which no architectural change can fix,
-    and they lacked proper tuning to demonstrate any genuine advantage.
+  why_it_failed: Complex gating and transition-matrix designs failed to account for
+    the dominant error sources—out-of-vocabulary words and annotation inconsistency—which
+    no architectural change can fix, and they lacked proper tuning to demonstrate
+    any genuine advantage.
   span: s:016
-- approach: Complex neural architectures evaluated without pre-trained embeddings, dropout, or hyperparameter
-    tuning
+- approach: Complex neural architectures evaluated without pre-trained embeddings,
+    dropout, or hyperparameter tuning
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without best practices, performance differences between architectures were confounded
-    by suboptimal hyperparameters or initialization choices, making it impossible to determine whether
-    architectural innovations actually mattered or whether simpler models with proper tuning could match
-    them.
+  why_it_failed: Without best practices, performance differences between architectures
+    were confounded by suboptimal hyperparameters or initialization choices, making
+    it impossible to determine whether architectural innovations actually mattered
+    or whether simpler models with proper tuning could match them.
   span: s:005
 operator_interface:
   requires:
-  - Sequential input decomposable into discrete positional tokens with local co-occurrence features (e.g.,
-    bigrams)
-  - Pre-trained token-level embedding vectors available or trainable from a large corpus
-  - Per-dataset hyperparameter budget sufficient for grid search over learning rate, dropout, and decay
-    steps
+  - Sequential input decomposable into discrete positional tokens with local co-occurrence
+    features (e.g., bigrams)
+  - Pre-trained token-level embedding vectors available or trainable from a large
+    corpus
+  - Per-dataset hyperparameter budget sufficient for grid search over learning rate,
+    dropout, and decay steps
   produces:
-  - Per-token categorical label sequence (e.g., BIES tags) with state-of-the-art F1 on standard benchmarks
-  - Improved out-of-vocabulary recall (~10% average gain) via embedding-space nearest-neighbor generalization
+  - Per-token categorical label sequence (e.g., BIES tags) with state-of-the-art F1
+    on standard benchmarks
+  - Improved out-of-vocabulary recall (~10% average gain) via embedding-space nearest-neighbor
+    generalization
   conflicts_with:
-  - Tasks where >1/3 of residual errors are annotation-inconsistency artifacts (no architecture can fix
-    label noise)
-  - Domains requiring world knowledge or semantic disambiguation absent from training distribution
+  - Tasks where >1/3 of residual errors are annotation-inconsistency artifacts (no
+    architecture can fix label noise)
+  - Domains requiring world knowledge or semantic disambiguation absent from training
+    distribution
 operator_card:
   operator_class: amortized_neural_inference
   proposed_operator_class: rigorous_tuning_reveals_simple_model_sufficiency
-  abstract_form: 'A simple stacked sequential model, when subjected to rigorous hyperparameter tuning
-    and standard regularization best practices (pre-trained initialization, stochastic masking on recurrent
-    paths, momentum-averaged optimization), matches or exceeds the performance of more complex architectures,
-    revealing that prior apparent superiority of complex models was an artifact of inadequate tuning rather
+  abstract_form: 'A simple stacked sequential model, when subjected to rigorous hyperparameter
+    tuning and standard regularization best practices (pre-trained initialization,
+    stochastic masking on recurrent paths, momentum-averaged optimization), matches
+    or exceeds the performance of more complex architectures, revealing that prior
+    apparent superiority of complex models was an artifact of inadequate tuning rather
     than genuine architectural advantage.
 
     '
-  before_state: 'A landscape of increasingly complex model architectures proposed for a sequential prediction
-    task, with performance comparisons confounded by inconsistent hyperparameter choices, missing regularization,
-    and absent pre-trained representations.
+  before_state: 'A landscape of increasingly complex model architectures proposed
+    for a sequential prediction task, with performance comparisons confounded by inconsistent
+    hyperparameter choices, missing regularization, and absent pre-trained representations.
 
     '
-  obstacle: 'Performance differences between simple and complex architectures are masked by suboptimal
-    hyperparameters, initialization variance, and lack of standard regularization—making it impossible
-    to determine whether architectural complexity genuinely helps or merely compensates for poor tuning.
+  obstacle: 'Performance differences between simple and complex architectures are
+    masked by suboptimal hyperparameters, initialization variance, and lack of standard
+    regularization—making it impossible to determine whether architectural complexity
+    genuinely helps or merely compensates for poor tuning.
 
     '
-  transformation: 'Apply three orthogonal best practices to a minimal stacked bidirectional architecture:
-    (1) initialize token embeddings from a pre-trained embedding model and optionally freeze them, (2)
-    apply dropout independently at every recurrent connection with fresh masks per step, (3) tune learning
-    rate, gradient decay schedule, and dropout rates per dataset via grid search under momentum-based
-    averaged SGD with normalized gradients.
+  transformation: 'Apply three orthogonal best practices to a minimal stacked bidirectional
+    architecture: (1) initialize token embeddings from a pre-trained embedding model
+    and optionally freeze them, (2) apply dropout independently at every recurrent
+    connection with fresh masks per step, (3) tune learning rate, gradient decay schedule,
+    and dropout rates per dataset via grid search under momentum-based averaged SGD
+    with normalized gradients.
 
     '
-  invariant_exploited: 'The sequential compositionality of the task—local token features (unigram + bigram)
-    combined with bidirectional context aggregation—is sufficient to capture the full dependency structure,
-    making additional architectural complexity (gating, transition matrices, word-candidate representations)
-    redundant when the base model is properly tuned.
+  invariant_exploited: 'The sequential compositionality of the task—local token features
+    (unigram + bigram) combined with bidirectional context aggregation—is sufficient
+    to capture the full dependency structure, making additional architectural complexity
+    (gating, transition matrices, word-candidate representations) redundant when the
+    base model is properly tuned.
 
     '
-  cost_paid: 'Per-dataset hyperparameter grid search cost (learning rate, decay steps, two dropout rates);
-    pre-trained embedding training cost; inability to resolve out-of-vocabulary compounds whose components
-    are individually frequent but never co-occur in training; irreducible error floor set by annotation
-    inconsistency (~1/3 of residual errors).
+  cost_paid: 'Per-dataset hyperparameter grid search cost (learning rate, decay steps,
+    two dropout rates); pre-trained embedding training cost; inability to resolve
+    out-of-vocabulary compounds whose components are individually frequent but never
+    co-occur in training; irreducible error floor set by annotation inconsistency
+    (~1/3 of residual errors).
 
     '
   preconditions:
-  - Input is a sequential token stream with decomposable local features (e.g., character + bigram)
+  - Input is a sequential token stream with decomposable local features (e.g., character
+    + bigram)
   - A sufficiently large training corpus exists to pre-train meaningful token embeddings
   - A labeled benchmark set exists to enable per-dataset hyperparameter tuning
-  - Residual errors are dominated by model capacity or OOV issues rather than label noise
+  - Residual errors are dominated by model capacity or OOV issues rather than label
+    noise
   failure_modes:
-  - Out-of-vocabulary compound tokens whose constituent parts are individually frequent but never co-occur
-    in training data
-  - Cases where correct segmentation requires world knowledge or semantic reasoning absent from the training
-    distribution
-  - Tasks where annotation inconsistency in training data constitutes >1/3 of residual errors, creating
-    an irreducible ceiling no architecture can breach
-  - Domains where the sequential dependency structure is genuinely more complex than local-token-plus-bidirectional-context
-    can capture, requiring architectures with explicit structural priors
+  - Out-of-vocabulary compound tokens whose constituent parts are individually frequent
+    but never co-occur in training data
+  - Cases where correct segmentation requires world knowledge or semantic reasoning
+    absent from the training distribution
+  - Tasks where annotation inconsistency in training data constitutes >1/3 of residual
+    errors, creating an irreducible ceiling no architecture can breach
+  - Domains where the sequential dependency structure is genuinely more complex than
+    local-token-plus-bidirectional-context can capture, requiring architectures with
+    explicit structural priors
 sources:
 - id: ARXIV-1808.06511
   title: State-of-the-art Chinese Word Segmentation with Bi-LSTMs
@@ -187,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

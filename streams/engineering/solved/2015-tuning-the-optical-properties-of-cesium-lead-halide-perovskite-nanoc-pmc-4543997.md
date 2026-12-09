@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4543997
 kind: solved_problem
-title: Tuning the Optical Properties of Cesium Lead Halide Perovskite Nanocrystals by Anion Exchange Reactions
+title: Tuning the Optical Properties of Cesium Lead Halide Perovskite Nanocrystals
+  by Anion Exchange Reactions
 year: 2015
 streams:
 - engineering
@@ -12,146 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: f44b410d58604bb027a917381be1d4a36cddedd2d0de99217483ead7658b7ce9
-one_sentence_insight: Injecting highly soluble halide precursors into pre-made CsPbBr₃ nanocrystals at
-  room temperature enables continuous, reversible photoluminescence tuning across the full visible spectrum
-  while preserving cubic structure.
-the_trick: Dissolving halide salts as tetrabutylammonium or oleylammonium halides in nonpolar solvents
-  solves the solubility bottleneck, allowing rapid anion displacement at room temperature within seconds.
-  The emission energy is then controlled simply by the molar ratio of added halide to bromide already
-  in the nanocrystals, following predictable Vegard's-law titration curves.
-counterfactual: Without postsynthetic exchange, each target halide composition would require a separate
-  high-temperature colloidal synthesis run with variable quality, and directly synthesized CsPbCl₃ and
-  CsPbI₃ nanocrystals suffer from PLQY of ~1% and ~30% respectively plus extreme moisture sensitivity.
+one_sentence_insight: Injecting highly soluble halide precursors into pre-made CsPbBr₃
+  nanocrystals at room temperature enables continuous, reversible photoluminescence
+  tuning across the full visible spectrum while preserving cubic structure.
+the_trick: Dissolving halide salts as tetrabutylammonium or oleylammonium halides
+  in nonpolar solvents solves the solubility bottleneck, allowing rapid anion displacement
+  at room temperature within seconds. The emission energy is then controlled simply
+  by the molar ratio of added halide to bromide already in the nanocrystals, following
+  predictable Vegard's-law titration curves.
+counterfactual: Without postsynthetic exchange, each target halide composition would
+  require a separate high-temperature colloidal synthesis run with variable quality,
+  and directly synthesized CsPbCl₃ and CsPbI₃ nanocrystals suffer from PLQY of ~1%
+  and ~30% respectively plus extreme moisture sensitivity.
 enabling_conditions:
-- Halide precursors must be highly soluble in nonpolar solvents (TBA-X or OLAM-X in toluene/chloroform)
-- Starting CsPbBr₃ nanocrystals must be pre-synthesized with high PLQY (78%) and cubic morphology
+- Halide precursors must be highly soluble in nonpolar solvents (TBA-X or OLAM-X in
+  toluene/chloroform)
+- Starting CsPbBr₃ nanocrystals must be pre-synthesized with high PLQY (78%) and cubic
+  morphology
 - Exchange must occur at room temperature to avoid thermal degradation of nanocrystals
-- Ligand compatibility (oleylamine coating) minimizes surface interference during anion substitution
+- Ligand compatibility (oleylamine coating) minimizes surface interference during
+  anion substitution
 problem_structure:
-  objects: Colloidal CsPbX₃ perovskite nanocrystals (cubic, ~8.4 nm) with tunable halide composition X
-    = Cl, Br, I, and halide precursor salts dissolved in nonpolar solvent.
-  unknown: The halide composition map (molar ratio of added halide to Br⁻) that yields a target emission
-    energy between 1.88 eV and 3.03 eV, and the precursor type/direction that enables successful exchange.
-  constraints: Nanocrystals are unstable in polar solvents; exchange is restricted to nonpolar toluene.
-    Ionic radius differences between halides limit lattice strain tolerance. Hard/soft acid-base matching
-    constrains which cation-halide precursor pairs work for which exchange directions.
-  objective: Maximize photoluminescence quantum yield and spectral tunability while preserving cubic crystal
-    structure and narrow emission linewidths across all halide compositions.
-  regime: Colloidal nanocrystal regime (~8 nm), room-temperature postsynthetic processing, cubic perovskite
-    phase (Pm3̅m), Vegard's-law linear interpolation regime.
-  invariants: Cubic crystal symmetry (Pm3̅m) is preserved throughout exchange. Nanocrystal morphology
-    (cubic shape) is maintained. Lattice parameter shifts linearly with halide composition per Vegard's
-    law.
+  objects: Colloidal CsPbX₃ perovskite nanocrystals (cubic, ~8.4 nm) with tunable
+    halide composition X = Cl, Br, I, and halide precursor salts dissolved in nonpolar
+    solvent.
+  unknown: The halide composition map (molar ratio of added halide to Br⁻) that yields
+    a target emission energy between 1.88 eV and 3.03 eV, and the precursor type/direction
+    that enables successful exchange.
+  constraints: Nanocrystals are unstable in polar solvents; exchange is restricted
+    to nonpolar toluene. Ionic radius differences between halides limit lattice strain
+    tolerance. Hard/soft acid-base matching constrains which cation-halide precursor
+    pairs work for which exchange directions.
+  objective: Maximize photoluminescence quantum yield and spectral tunability while
+    preserving cubic crystal structure and narrow emission linewidths across all halide
+    compositions.
+  regime: Colloidal nanocrystal regime (~8 nm), room-temperature postsynthetic processing,
+    cubic perovskite phase (Pm3̅m), Vegard's-law linear interpolation regime.
+  invariants: Cubic crystal symmetry (Pm3̅m) is preserved throughout exchange. Nanocrystal
+    morphology (cubic shape) is maintained. Lattice parameter shifts linearly with
+    halide composition per Vegard's law.
 failed_attempts:
 - approach: Direct Cl⁻ ↔ I⁻ exchange skipping Br⁻ intermediate
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Direct exchange between chloride and iodide always resulted in complete dissolution of
-    the nanocrystals with total loss of photoluminescence, likely because the large ionic radius difference
-    creates insurmountable lattice strain in a single step.
+  why_it_failed: Direct exchange between chloride and iodide always resulted in complete
+    dissolution of the nanocrystals with total loss of photoluminescence, likely because
+    the large ionic radius difference creates insurmountable lattice strain in a single
+    step.
   span: s:023
-- approach: Using lead halide salts (PbX₂) or octadecylammonium halides (ODA-X) as precursors
+- approach: Using lead halide salts (PbX₂) or octadecylammonium halides (ODA-X) as
+    precursors
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These precursors have low solubility in toluene, making exchange reactions extremely
-    slow (requiring at least 1 day) and often incomplete, producing broadened PL spectra; heating to 90
-    °C to improve solubility caused rapid nanocrystal degradation.
+  why_it_failed: These precursors have low solubility in toluene, making exchange
+    reactions extremely slow (requiring at least 1 day) and often incomplete, producing
+    broadened PL spectra; heating to 90 °C to improve solubility caused rapid nanocrystal
+    degradation.
   span: s:019
 - approach: Using tetrabutylammonium halides (TBA-X) for all exchange directions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: TBA-X precursors worked only for Br⁻ → Cl⁻ and I⁻ → Br⁻ routes but failed in reverse
-    directions because the soft TBA⁺ cation preferentially binds softer halides, creating a hard/soft
-    acid-base mismatch that blocks certain exchange pathways.
+  why_it_failed: TBA-X precursors worked only for Br⁻ → Cl⁻ and I⁻ → Br⁻ routes but
+    failed in reverse directions because the soft TBA⁺ cation preferentially binds
+    softer halides, creating a hard/soft acid-base mismatch that blocks certain exchange
+    pathways.
   span: s:017
 - approach: Using methylammonium halides (MA-X) as precursors
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The small MA⁺ cation can also exchange with Cs⁺ in the nanocrystals, altering the A-site
-    composition and shifting the PL peak independently of the intended halide exchange, confounding the
-    target emission energy.
+  why_it_failed: The small MA⁺ cation can also exchange with Cs⁺ in the nanocrystals,
+    altering the A-site composition and shifting the PL peak independently of the
+    intended halide exchange, confounding the target emission energy.
   span: s:028
 operator_interface:
   requires:
-  - A stable host structure with a single dominant component in a substitutable lattice site
-  - A guest species whose ionic/atomic radius differs moderately from the host (not maximally)
-  - A delivery medium in which the guest precursor is highly soluble and chemically compatible with the
-    host's surface ligands
-  - A substitutable site where guest-host size mismatch stays within the coherent tolerance of the host
-    lattice
+  - A stable host structure with a single dominant component in a substitutable lattice
+    site
+  - A guest species whose ionic/atomic radius differs moderately from the host (not
+    maximally)
+  - A delivery medium in which the guest precursor is highly soluble and chemically
+    compatible with the host's surface ligands
+  - A substitutable site where guest-host size mismatch stays within the coherent
+    tolerance of the host lattice
   produces:
-  - A continuous composition-tunable output whose key property (e.g., bandgap, lattice parameter) follows
-    a predictable linear interpolation between host and guest endpoints
-  - Preservation of the host's structural phase, morphology, and functional quality (e.g., quantum yield,
-    crystallinity) after substitution
+  - A continuous composition-tunable output whose key property (e.g., bandgap, lattice
+    parameter) follows a predictable linear interpolation between host and guest endpoints
+  - Preservation of the host's structural phase, morphology, and functional quality
+    (e.g., quantum yield, crystallinity) after substitution
   conflicts_with:
-  - Guest species whose size or charge differs maximally from the host, causing lattice strain beyond
-    coherent tolerance and structural collapse
-  - Guest precursors with low solubility in the required processing medium, leading to incomplete or kinetically
-    stalled substitution
-  - Guest cations that can also substitute at a second, non-target lattice site, introducing unintended
-    multi-site compositional drift
+  - Guest species whose size or charge differs maximally from the host, causing lattice
+    strain beyond coherent tolerance and structural collapse
+  - Guest precursors with low solubility in the required processing medium, leading
+    to incomplete or kinetically stalled substitution
+  - Guest cations that can also substitute at a second, non-target lattice site, introducing
+    unintended multi-site compositional drift
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selective post-hoc substitution of one component in a multi-component structure by a
-    chemically compatible guest, exploiting solubility-matched delivery to drive rapid site-specific replacement
-    while preserving the host''s structural phase and morphology, with the resulting property following
-    a predictable linear interpolation between host and guest endpoints.
+  abstract_form: 'Selective post-hoc substitution of one component in a multi-component
+    structure by a chemically compatible guest, exploiting solubility-matched delivery
+    to drive rapid site-specific replacement while preserving the host''s structural
+    phase and morphology, with the resulting property following a predictable linear
+    interpolation between host and guest endpoints.
 
     '
-  before_state: 'A stable, well-characterized host structure (single dominant component in a substitutable
-    site) with known structural phase, morphology, and functional quality, but fixed at one endpoint of
-    a tunable property range.
+  before_state: 'A stable, well-characterized host structure (single dominant component
+    in a substitutable site) with known structural phase, morphology, and functional
+    quality, but fixed at one endpoint of a tunable property range.
 
     '
-  obstacle: 'The substitutable site is kinetically and thermodynamically locked once the host structure
-    is formed; direct substitution requires either a separate full re-synthesis for each target composition
-    (each with its own quality variability) or a reactive precursor that is incompatible with the medium
-    in which the host is stable, leading to slow, incomplete, or destructive exchange.
+  obstacle: 'The substitutable site is kinetically and thermodynamically locked once
+    the host structure is formed; direct substitution requires either a separate full
+    re-synthesis for each target composition (each with its own quality variability)
+    or a reactive precursor that is incompatible with the medium in which the host
+    is stable, leading to slow, incomplete, or destructive exchange.
 
     '
-  transformation: 'Deliver a highly soluble guest precursor into the host''s processing medium at ambient
-    conditions, driving rapid site-specific displacement of the host component by the guest component;
-    the composition of the resulting structure is controlled by the molar ratio of guest to host component,
-    and the resulting property follows a linear interpolation (Vegard-type) between the host and guest
+  transformation: 'Deliver a highly soluble guest precursor into the host''s processing
+    medium at ambient conditions, driving rapid site-specific displacement of the
+    host component by the guest component; the composition of the resulting structure
+    is controlled by the molar ratio of guest to host component, and the resulting
+    property follows a linear interpolation (Vegard-type) between the host and guest
     endpoints.
 
     '
-  invariant_exploited: 'Linear interpolation of a structural parameter (lattice constant) with composition
-    (Vegard''s law), which in turn governs a target property (bandgap) via a monotonic relationship; additionally,
-    the preservation of the host''s structural symmetry (space group) under moderate compositional change,
-    allowing the same phase to accommodate a continuous range of guest fractions.
+  invariant_exploited: 'Linear interpolation of a structural parameter (lattice constant)
+    with composition (Vegard''s law), which in turn governs a target property (bandgap)
+    via a monotonic relationship; additionally, the preservation of the host''s structural
+    symmetry (space group) under moderate compositional change, allowing the same
+    phase to accommodate a continuous range of guest fractions.
 
     '
-  cost_paid: 'Substitution efficiency is not unity and depends on the size mismatch and chemical affinity
-    between guest and host; larger mismatches require more precursor to achieve the same compositional
-    shift, and maximal mismatches cause complete structural failure. The substitution is also irreversible
-    under the same conditions—once the guest is incorporated, reverting to the original host requires
-    a second exchange cycle.
+  cost_paid: 'Substitution efficiency is not unity and depends on the size mismatch
+    and chemical affinity between guest and host; larger mismatches require more precursor
+    to achieve the same compositional shift, and maximal mismatches cause complete
+    structural failure. The substitution is also irreversible under the same conditions—once
+    the guest is incorporated, reverting to the original host requires a second exchange
+    cycle.
 
     '
   preconditions:
-  - The host structure must be stable in the delivery medium (no dissolution or degradation upon guest
-    precursor injection)
-  - The guest precursor must be highly soluble in that medium and chemically compatible with the host's
-    surface chemistry
-  - The guest and host components must have a moderate size/charge mismatch that stays within the coherent
-    tolerance of the host lattice
-  - The substitutable site must be the only reactive site (no competing second-site substitution by the
-    guest species)
+  - The host structure must be stable in the delivery medium (no dissolution or degradation
+    upon guest precursor injection)
+  - The guest precursor must be highly soluble in that medium and chemically compatible
+    with the host's surface chemistry
+  - The guest and host components must have a moderate size/charge mismatch that stays
+    within the coherent tolerance of the host lattice
+  - The substitutable site must be the only reactive site (no competing second-site
+    substitution by the guest species)
   failure_modes:
-  - Guest-host size mismatch exceeds the coherent lattice tolerance, causing amorphization or dissolution
-    of the host structure
-  - Guest precursor has low solubility in the required medium, leading to kinetically stalled or incomplete
-    substitution with broadened, unpredictable output
-  - Guest species can also substitute at a second, non-target lattice site, introducing unintended multi-site
-    compositional drift and property deviation from the predicted linear interpolation
-  - Hard/soft acid-base mismatch between the guest cation and the target anion site restricts the substitution
-    to specific directional pairs, blocking reverse or cross-substitution routes
+  - Guest-host size mismatch exceeds the coherent lattice tolerance, causing amorphization
+    or dissolution of the host structure
+  - Guest precursor has low solubility in the required medium, leading to kinetically
+    stalled or incomplete substitution with broadened, unpredictable output
+  - Guest species can also substitute at a second, non-target lattice site, introducing
+    unintended multi-site compositional drift and property deviation from the predicted
+    linear interpolation
+  - Hard/soft acid-base mismatch between the guest cation and the target anion site
+    restricts the substitution to specific directional pairs, blocking reverse or
+    cross-substitution routes
 sources:
 - id: PMC-4543997
-  title: Tuning the Optical Properties of Cesium Lead Halide Perovskite Nanocrystals by Anion Exchange
-    Reactions
+  title: Tuning the Optical Properties of Cesium Lead Halide Perovskite Nanocrystals
+    by Anion Exchange Reactions
   url: https://doi.org/10.1021/jacs.5b05602
 solves:
 - P-tuning-the-optical-properties-of-cesium-lead-halide-pero
@@ -195,6 +218,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

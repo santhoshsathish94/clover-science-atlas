@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-7095854
 kind: solved_problem
-title: A newly discovered human pneumovirus isolated from young children with respiratory tract disease
+title: A newly discovered human pneumovirus isolated from young children with respiratory
+  tract disease
 year: 2001
 streams:
 - medicine
@@ -12,136 +13,160 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 248329276d033f1595a591536b51cc21333b013beee091e34fd241ce7c5f645c
-one_sentence_insight: A novel human paramyxovirus (hMPV) was isolated from children by growing it in trypsin-supplemented
-  primary monkey kidney cells and identifying it through unbiased RAP-PCR sequencing.
-the_trick: The team bypassed the absence of any known primer set by using random-primer RAP-PCR to amplify
-  viral RNA fragments, then BLASTed the translated amino-acid sequences against GenBank, which revealed
-  homology to avian pneumovirus and pointed toward a new metapneumovirus. This was combined with culture
-  in primary tMK cells supplemented with 0.02% trypsin and no serum, a condition strictly required for
-  hMPV replication that standard continuous cell lines could not provide.
-counterfactual: Without trypsin supplementation and primary tMK cells, hMPV would not replicate in culture
-  at all — it grows poorly or not at all in Vero, A549, MDCK, and CEF cells. Without RAP-PCR, the absence
-  of matching primers for any known paramyxovirus would have left the viral identity completely unresolved.
+one_sentence_insight: A novel human paramyxovirus (hMPV) was isolated from children
+  by growing it in trypsin-supplemented primary monkey kidney cells and identifying
+  it through unbiased RAP-PCR sequencing.
+the_trick: The team bypassed the absence of any known primer set by using random-primer
+  RAP-PCR to amplify viral RNA fragments, then BLASTed the translated amino-acid sequences
+  against GenBank, which revealed homology to avian pneumovirus and pointed toward
+  a new metapneumovirus. This was combined with culture in primary tMK cells supplemented
+  with 0.02% trypsin and no serum, a condition strictly required for hMPV replication
+  that standard continuous cell lines could not provide.
+counterfactual: Without trypsin supplementation and primary tMK cells, hMPV would
+  not replicate in culture at all — it grows poorly or not at all in Vero, A549, MDCK,
+  and CEF cells. Without RAP-PCR, the absence of matching primers for any known paramyxovirus
+  would have left the viral identity completely unresolved.
 enabling_conditions:
 - Primary tertiary monkey kidney (tMK) cells as a permissive host for hMPV replication
 - Trypsin supplementation (0.02%) in serum-free Eagle's MEM culture medium
 - Extended incubation period of up to 14 days to accommodate slow replication kinetics
-- Random-primer RAP-PCR strategy to generate sequence fragments without prior primer knowledge
-- BLAST amino-acid-level comparison against GenBank to detect distant homology to avian pneumovirus
-- Availability of guinea pig and ferret models for serological confirmation and animal passaging
+- Random-primer RAP-PCR strategy to generate sequence fragments without prior primer
+  knowledge
+- BLAST amino-acid-level comparison against GenBank to detect distant homology to
+  avian pneumovirus
+- Availability of guinea pig and ferret models for serological confirmation and animal
+  passaging
 problem_structure:
-  objects: Clinical nasopharyngeal aspirate samples from pediatric patients, viral RNA extracts, cultured
-    viral supernatants, animal sera (guinea pig, ferret), and reference sequence databases (GenBank).
-  unknown: The identity, genomic sequence, phylogenetic placement, and epidemiological prevalence of an
-    unknown viral pathogen causing respiratory tract infection in young children.
-  constraints: No known primer set matches the pathogen; the virus replicates only in a narrow cell type
-    (tMK); replication is strictly trypsin-dependent; growth is extremely slow (10–14 days for cytopathic
-    effect); sequence homology to any known human pathogen is too low for conventional PCR detection.
-  objective: Isolate, characterize, and phylogenetically place a novel viral agent responsible for unexplained
-    pediatric respiratory tract disease, and establish its seroprevalence in the human population.
-  regime: Clinical virology discovery regime with a single unknown pathogen among a diverse panel of known
-    respiratory viruses; low-homology detection requiring unbiased sequence generation rather than targeted
-    amplification.
-  invariants: The virus is enveloped (chloroform-sensitive), lacks hemagglutinating activity, has a gene
-    order of 3′-N-P-M-F-M2-SH-G-L-5′ consistent with Metapneumoviridae, and is serologically uniform across
-    all 28 isolates.
+  objects: Clinical nasopharyngeal aspirate samples from pediatric patients, viral
+    RNA extracts, cultured viral supernatants, animal sera (guinea pig, ferret), and
+    reference sequence databases (GenBank).
+  unknown: The identity, genomic sequence, phylogenetic placement, and epidemiological
+    prevalence of an unknown viral pathogen causing respiratory tract infection in
+    young children.
+  constraints: No known primer set matches the pathogen; the virus replicates only
+    in a narrow cell type (tMK); replication is strictly trypsin-dependent; growth
+    is extremely slow (10–14 days for cytopathic effect); sequence homology to any
+    known human pathogen is too low for conventional PCR detection.
+  objective: Isolate, characterize, and phylogenetically place a novel viral agent
+    responsible for unexplained pediatric respiratory tract disease, and establish
+    its seroprevalence in the human population.
+  regime: Clinical virology discovery regime with a single unknown pathogen among
+    a diverse panel of known respiratory viruses; low-homology detection requiring
+    unbiased sequence generation rather than targeted amplification.
+  invariants: The virus is enveloped (chloroform-sensitive), lacks hemagglutinating
+    activity, has a gene order of 3′-N-P-M-F-M2-SH-G-L-5′ consistent with Metapneumoviridae,
+    and is serologically uniform across all 28 isolates.
 failed_attempts:
 - approach: Virus isolation using continuous cell lines (Vero, A549, MDCK, CEF)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: hMPV replicated very poorly or not at all in continuous cell lines such as Vero, A549,
-    MDCK, and CEF, making these standard virology workhorses completely unable to detect the virus [s:005].
+  why_it_failed: hMPV replicated very poorly or not at all in continuous cell lines
+    such as Vero, A549, MDCK, and CEF, making these standard virology workhorses completely
+    unable to detect the virus [s:005].
   span: s:005
 - approach: Standard short-duration culture protocols without extended incubation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: hMPV displayed very slow replication kinetics with cytopathic effects appearing only
-    at days 10–14 post-inoculation, meaning routine short-duration cultures would discard the samples
-    before any visible growth could be detected [s:005].
+  why_it_failed: hMPV displayed very slow replication kinetics with cytopathic effects
+    appearing only at days 10–14 post-inoculation, meaning routine short-duration
+    cultures would discard the samples before any visible growth could be detected
+    [s:005].
   span: s:005
 - approach: Culture without trypsin supplementation in the medium
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: hMPV replication was strictly trypsin-dependent, and many earlier diagnostic protocols
-    did not supplement culture media with trypsin, so the virus simply could not replicate under standard
-    culture conditions [s:006][s:025].
+  why_it_failed: hMPV replication was strictly trypsin-dependent, and many earlier
+    diagnostic protocols did not supplement culture media with trypsin, so the virus
+    simply could not replicate under standard culture conditions [s:006][s:025].
   span: s:006
-- approach: RT-PCR with known-virus primer panels (hPIV 1–4, mumps, measles, hRSV, SV-5, Sendai, NDV)
+- approach: RT-PCR with known-virus primer panels (hPIV 1–4, mumps, measles, hRSV,
+    SV-5, Sendai, NDV)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: All standard RT-PCR primer sets designed for known paramyxoviruses returned negative
-    results, and the low nucleotide sequence homology to any known human pathogen ruled out detection
-    by conventional targeted molecular methods [s:007][s:025].
+  why_it_failed: All standard RT-PCR primer sets designed for known paramyxoviruses
+    returned negative results, and the low nucleotide sequence homology to any known
+    human pathogen ruled out detection by conventional targeted molecular methods
+    [s:007][s:025].
   span: s:007
 operator_interface:
   requires:
-  - A sample population exhibiting a consistent but unexplained phenotype against a known diagnostic panel
-  - A permissive growth or amplification environment identified by trial-and-error or domain knowledge
-  - Sufficient sample quantity for random-primer or unbiased amplification followed by homology search
+  - A sample population exhibiting a consistent but unexplained phenotype against
+    a known diagnostic panel
+  - A permissive growth or amplification environment identified by trial-and-error
+    or domain knowledge
+  - Sufficient sample quantity for random-primer or unbiased amplification followed
+    by homology search
   produces:
-  - A phylogenetically placed novel agent with confirmed serological uniformity and host-range data
+  - A phylogenetically placed novel agent with confirmed serological uniformity and
+    host-range data
   - A set of targeted diagnostic primers enabling specific detection in future samples
   conflicts_with:
-  - When the agent cannot replicate in any available culture system regardless of conditions
-  - When the agent's sequence homology to all known taxa is below BLAST detection threshold at both nucleotide
-    and amino-acid level
+  - When the agent cannot replicate in any available culture system regardless of
+    conditions
+  - When the agent's sequence homology to all known taxa is below BLAST detection
+    threshold at both nucleotide and amino-acid level
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: unbiased_agent_discovery_via_permissive_culture_and_random_amplification
-  abstract_form: 'Discover an unknown entity by combining a permissive-but-non-standard growth condition
-    with unbiased random-primer amplification and homology search, bypassing the requirement for pre-existing
-    detection reagents.
+  abstract_form: 'Discover an unknown entity by combining a permissive-but-non-standard
+    growth condition with unbiased random-primer amplification and homology search,
+    bypassing the requirement for pre-existing detection reagents.
 
     '
-  before_state: 'A population of samples consistently exhibits a phenotype (e.g., disease) that is invisible
-    to all existing targeted diagnostic assays; the causal agent is unknown and no specific reagents exist
-    for its detection.
+  before_state: 'A population of samples consistently exhibits a phenotype (e.g.,
+    disease) that is invisible to all existing targeted diagnostic assays; the causal
+    agent is unknown and no specific reagents exist for its detection.
 
     '
-  obstacle: 'Every available detection method is keyed to a known hypothesis space (specific primers,
-    antibodies, or growth conditions for known agents); the target agent falls outside this hypothesis
-    space, and its growth requirements differ from all standard conditions, creating a double blindness
-    — undetectable by assay and unculturable by standard conditions.
+  obstacle: 'Every available detection method is keyed to a known hypothesis space
+    (specific primers, antibodies, or growth conditions for known agents); the target
+    agent falls outside this hypothesis space, and its growth requirements differ
+    from all standard conditions, creating a double blindness — undetectable by assay
+    and unculturable by standard conditions.
 
     '
-  transformation: '(1) Identify or discover a permissive growth environment through systematic screening
-    of non-standard conditions (cell type, supplements, duration). (2) Apply random-primer amplification
-    to nucleic acid extracted under these conditions, producing unbiased sequence fragments without requiring
-    any prior knowledge of the target. (3) Translate fragments to amino-acid level and search against
-    comprehensive sequence databases to find distant homology. (4) Design targeted primers from homology
-    hits to complete genome coverage and phylogenetic placement.
+  transformation: '(1) Identify or discover a permissive growth environment through
+    systematic screening of non-standard conditions (cell type, supplements, duration).
+    (2) Apply random-primer amplification to nucleic acid extracted under these conditions,
+    producing unbiased sequence fragments without requiring any prior knowledge of
+    the target. (3) Translate fragments to amino-acid level and search against comprehensive
+    sequence databases to find distant homology. (4) Design targeted primers from
+    homology hits to complete genome coverage and phylogenetic placement.
 
     '
-  invariant_exploited: 'Conservation of core genomic architecture (gene order, amino-acid motifs) across
-    evolutionary distance — even when nucleotide-level similarity is undetectable, amino-acid-level homology
-    in conserved genes (polymerase, nucleoprotein) remains above BLAST detection threshold, enabling database-mediated
-    identification without prior hypothesis.
+  invariant_exploited: 'Conservation of core genomic architecture (gene order, amino-acid
+    motifs) across evolutionary distance — even when nucleotide-level similarity is
+    undetectable, amino-acid-level homology in conserved genes (polymerase, nucleoprotein)
+    remains above BLAST detection threshold, enabling database-mediated identification
+    without prior hypothesis.
 
     '
-  cost_paid: 'Extended culture duration (up to 14 days vs. standard 3–5 days), requirement for primary
-    or non-standard cell cultures (higher cost, lower throughput, batch variability), and a multi-stage
-    pipeline (culture → serology → RAP-PCR → targeted PCR → phylogenetics) spanning months rather than
-    a single assay run.
+  cost_paid: 'Extended culture duration (up to 14 days vs. standard 3–5 days), requirement
+    for primary or non-standard cell cultures (higher cost, lower throughput, batch
+    variability), and a multi-stage pipeline (culture → serology → RAP-PCR → targeted
+    PCR → phylogenetics) spanning months rather than a single assay run.
 
     '
   preconditions:
-  - The agent must be cultivable in at least one accessible in-vitro system under discoverable conditions
-  - The agent must share sufficient amino-acid-level sequence conservation with at least one database-represented
-    relative for BLAST detection
-  - Sufficient viral load must accumulate in culture to yield amplifiable nucleic acid for random-primer
-    PCR
+  - The agent must be cultivable in at least one accessible in-vitro system under
+    discoverable conditions
+  - The agent must share sufficient amino-acid-level sequence conservation with at
+    least one database-represented relative for BLAST detection
+  - Sufficient viral load must accumulate in culture to yield amplifiable nucleic
+    acid for random-primer PCR
   failure_modes:
-  - The agent is non-cultivable in any available system (obligate intracellular parasite with no permissive
-    line)
-  - The agent is evolutionarily so divergent that no database entry shares detectable amino-acid homology
-    (orphan lineage)
-  - The agent's replication kinetics are slower than the culture window or it is outcompeted by contaminants
-    in non-sterile primary cultures
-  - Random-primer amplification yields only host-derived bands with no cross-kingdom homology hits, leaving
-    the agent unidentified
+  - The agent is non-cultivable in any available system (obligate intracellular parasite
+    with no permissive line)
+  - The agent is evolutionarily so divergent that no database entry shares detectable
+    amino-acid homology (orphan lineage)
+  - The agent's replication kinetics are slower than the culture window or it is outcompeted
+    by contaminants in non-sterile primary cultures
+  - Random-primer amplification yields only host-derived bands with no cross-kingdom
+    homology hits, leaving the agent unidentified
 sources:
 - id: PMC-7095854
-  title: A newly discovered human pneumovirus isolated from young children with respiratory tract disease
+  title: A newly discovered human pneumovirus isolated from young children with respiratory
+    tract disease
   url: https://doi.org/10.1038/89098
 solves:
 - P-a-newly-discovered-human-pneumovirus-isolated-from-young
@@ -181,6 +206,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

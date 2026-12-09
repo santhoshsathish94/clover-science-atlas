@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-6573036
 kind: solved_problem
-title: Simulating human exposure to indoor airborne microplastics using a Breathing Thermal Manikin
+title: Simulating human exposure to indoor airborne microplastics using a Breathing
+  Thermal Manikin
 year: 2019
 streams:
 - earth-climate
@@ -12,143 +13,170 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 87d5885b3242367c9e8efa6b55cab2799eda16a5861ec1c203b610ba3f610730
-one_sentence_insight: Humans are ubiquitously exposed to indoor airborne microplastics, with polyester
-  dominating at 81% of identified synthetic particles across measured apartments.
-the_trick: A Breathing Thermal Manikin heated to 1.5 Met metabolic output creates a realistic warm-air
-  boundary layer that draws inhaled air from the same lower-room zone a real person would breathe from,
-  paired with automated FPA-µFTIR-Imaging spectroscopy (MPhunter software) that eliminates analyst pre-sorting
-  bias across millions of spectra. Together these ensure both the exposure dose and the particle identification
+one_sentence_insight: Humans are ubiquitously exposed to indoor airborne microplastics,
+  with polyester dominating at 81% of identified synthetic particles across measured
+  apartments.
+the_trick: A Breathing Thermal Manikin heated to 1.5 Met metabolic output creates
+  a realistic warm-air boundary layer that draws inhaled air from the same lower-room
+  zone a real person would breathe from, paired with automated FPA-µFTIR-Imaging spectroscopy
+  (MPhunter software) that eliminates analyst pre-sorting bias across millions of
+  spectra. Together these ensure both the exposure dose and the particle identification
   reflect reality rather than sampling artifacts.
-counterfactual: Without the manikin's thermal boundary layer, a conventional static air sampler would
-  miss the locally mixed airstream near the breathing zone, systematically underestimating or misrepresenting
-  the actual inhaled particle dose. Without MPhunter automation, manual spectral sorting would reintroduce
-  analyst-dependent selection bias, defeating the purpose of high-resolution spectroscopic imaging.
+counterfactual: Without the manikin's thermal boundary layer, a conventional static
+  air sampler would miss the locally mixed airstream near the breathing zone, systematically
+  underestimating or misrepresenting the actual inhaled particle dose. Without MPhunter
+  automation, manual spectral sorting would reintroduce analyst-dependent selection
+  bias, defeating the purpose of high-resolution spectroscopic imaging.
 enabling_conditions:
-- Breathing Thermal Manikin with realistic sensible heat output (105 W) and controlled breathing mechanics
-  (14.26 breaths/min, 0.82 L tidal volume)
-- FPA-µFTIR-Imaging spectroscopy with focal-plane array detector enabling full-window automated scanning
-- MPhunter software correlating raw and derivative spectra against 100+ reference spectra without analyst
-  intervention
-- Silver membrane filters with 0.8 µm pore size capturing particles down to 11 µm major dimension
-- HEPA-filtered laboratory environment and contamination controls limiting background to ~4.2% of measured
-  particles
+- Breathing Thermal Manikin with realistic sensible heat output (105 W) and controlled
+  breathing mechanics (14.26 breaths/min, 0.82 L tidal volume)
+- FPA-µFTIR-Imaging spectroscopy with focal-plane array detector enabling full-window
+  automated scanning
+- MPhunter software correlating raw and derivative spectra against 100+ reference
+  spectra without analyst intervention
+- Silver membrane filters with 0.8 µm pore size capturing particles down to 11 µm
+  major dimension
+- HEPA-filtered laboratory environment and contamination controls limiting background
+  to ~4.2% of measured particles
 problem_structure:
-  objects: Airborne microplastic particles (fibres and fragments) suspended in indoor air, collected on
-    membrane filters, characterized by spectroscopic polymer identification and morphometric dimensions
-    (major/minor axis, length-to-width ratio).
-  unknown: Concentration (particles m⁻³), polymer type distribution, and size distribution (D50 major
-    and minor dimension) of microplastics in the human breathing zone across different indoor environments.
-  constraints: Detection limited to particles ≥11 µm major dimension (5.5 µm minor); contamination from
-    procedural blanks at 7.7 ± 3.8 particles per blank; only three apartments sampled with three consecutive
-    (non-replicate) 24-hour samples each; spectral database limited to 100+ reference polymer spectra.
-  objective: Quantify real-world human exposure dose to airborne microplastics in the breathing zone and
-    characterize particle size and polymer type distributions to assess inhalation health risk.
-  regime: Indoor residential environments with natural ventilation; particle sizes from ~11 µm to tens
-    of micrometres; 24-hour integrated sampling at ~0.7 L/min flow rate yielding ~16.8 m³ per sample.
-  invariants: Polymer identity of each detected particle is determined by spectral fingerprint matching
-    independent of analyst; particle morphology (fibre vs fragment) classified by length-to-width ratio
-    threshold of 3; sampling volume and flow rate held constant across all locations.
+  objects: Airborne microplastic particles (fibres and fragments) suspended in indoor
+    air, collected on membrane filters, characterized by spectroscopic polymer identification
+    and morphometric dimensions (major/minor axis, length-to-width ratio).
+  unknown: Concentration (particles m⁻³), polymer type distribution, and size distribution
+    (D50 major and minor dimension) of microplastics in the human breathing zone across
+    different indoor environments.
+  constraints: Detection limited to particles ≥11 µm major dimension (5.5 µm minor);
+    contamination from procedural blanks at 7.7 ± 3.8 particles per blank; only three
+    apartments sampled with three consecutive (non-replicate) 24-hour samples each;
+    spectral database limited to 100+ reference polymer spectra.
+  objective: Quantify real-world human exposure dose to airborne microplastics in
+    the breathing zone and characterize particle size and polymer type distributions
+    to assess inhalation health risk.
+  regime: Indoor residential environments with natural ventilation; particle sizes
+    from ~11 µm to tens of micrometres; 24-hour integrated sampling at ~0.7 L/min
+    flow rate yielding ~16.8 m³ per sample.
+  invariants: Polymer identity of each detected particle is determined by spectral
+    fingerprint matching independent of analyst; particle morphology (fibre vs fragment)
+    classified by length-to-width ratio threshold of 3; sampling volume and flow rate
+    held constant across all locations.
 failed_attempts:
 - approach: Manual particle sorting followed by ATR-FTIR spectroscopic identification
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Manual sorting introduced analyst-dependent selection bias and could only examine fibres
-    down to a major dimension of 50 µm, missing the smaller particles most relevant to deep-lung deposition.
+  why_it_failed: Manual sorting introduced analyst-dependent selection bias and could
+    only examine fibres down to a major dimension of 50 µm, missing the smaller particles
+    most relevant to deep-lung deposition.
   span: s:020
-- approach: Standard static air samplers placed in rooms without thermal boundary layer simulation
+- approach: Standard static air samplers placed in rooms without thermal boundary
+    layer simulation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Static samplers do not replicate the warm-air boundary layer flow around a human body,
-    so they fail to capture the locally mixed airstream in the actual breathing zone, yielding exposure
-    measurements that do not reflect what a real person inhales.
+  why_it_failed: Static samplers do not replicate the warm-air boundary layer flow
+    around a human body, so they fail to capture the locally mixed airstream in the
+    actual breathing zone, yielding exposure measurements that do not reflect what
+    a real person inhales.
   span: s:029
 - approach: High-resolution FPA-µFTIR-Imaging without automated analysis software
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Each scan produces approximately 22.5 GB or 3.2 million spectra, overwhelming conventional
-    analysis software and requiring substantial manual work that reintroduced the very analyst bias the
-    technique was meant to eliminate.
+  why_it_failed: Each scan produces approximately 22.5 GB or 3.2 million spectra,
+    overwhelming conventional analysis software and requiring substantial manual work
+    that reintroduced the very analyst bias the technique was meant to eliminate.
   span: s:034
 operator_interface:
   requires:
-  - A physical emission or shedding source producing detectable particles in a bounded domain
-  - A reference spectral library covering the target particle classes with sufficient spectral resolution
-  - A controlled-volume sampling geometry that replicates the relevant boundary-layer flow of the real
-    receiver
-  - A known detection-limit floor below which particles are invisible to the measurement apparatus
+  - A physical emission or shedding source producing detectable particles in a bounded
+    domain
+  - A reference spectral library covering the target particle classes with sufficient
+    spectral resolution
+  - A controlled-volume sampling geometry that replicates the relevant boundary-layer
+    flow of the real receiver
+  - A known detection-limit floor below which particles are invisible to the measurement
+    apparatus
   produces:
-  - Unbiased particle-type identification and size distribution free of analyst pre-sorting bias
-  - Quantified concentration-size inverse scaling relationship (R² reported) across sampling locations
+  - Unbiased particle-type identification and size distribution free of analyst pre-sorting
+    bias
+  - Quantified concentration-size inverse scaling relationship (R² reported) across
+    sampling locations
   - Reproducible exposure-dose estimates grounded in realistic inhalation-zone airflow
   conflicts_with:
-  - When target particles are below the apparatus detection-limit floor (e.g., sub-micrometric or nanoparticle
-    regime), the operator returns zero signal and cannot distinguish absence from undetectability
-  - When the reference spectral library lacks coverage for a particle class, those particles are silently
-    omitted, producing a biased low estimate
+  - When target particles are below the apparatus detection-limit floor (e.g., sub-micrometric
+    or nanoparticle regime), the operator returns zero signal and cannot distinguish
+    absence from undetectability
+  - When the reference spectral library lacks coverage for a particle class, those
+    particles are silently omitted, producing a biased low estimate
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: biomimetic_boundary_layer_sampling_with_automated_spectral_classification
-  abstract_form: 'A biomimetic receiver that replicates the thermal-boundary-layer flow of the real target
-    organism, combined with automated derivative-based spectral matching against a reference library,
-    replaces manual pre-sorting and static sampling to yield unbiased particle-type identification and
-    concentration-size scaling in a bounded domain.
+  abstract_form: 'A biomimetic receiver that replicates the thermal-boundary-layer
+    flow of the real target organism, combined with automated derivative-based spectral
+    matching against a reference library, replaces manual pre-sorting and static sampling
+    to yield unbiased particle-type identification and concentration-size scaling
+    in a bounded domain.
 
     '
-  before_state: 'A bounded domain containing a heterogeneous mixture of particulate matter of unknown
-    composition and size, with a receiver whose inhalation zone is subject to a thermal boundary layer
-    that a static sampler cannot replicate, and where the spectral data volume from high-resolution scanning
-    exceeds manual analysis capacity.
+  before_state: 'A bounded domain containing a heterogeneous mixture of particulate
+    matter of unknown composition and size, with a receiver whose inhalation zone
+    is subject to a thermal boundary layer that a static sampler cannot replicate,
+    and where the spectral data volume from high-resolution scanning exceeds manual
+    analysis capacity.
 
     '
-  obstacle: 'Two coupled obstructions: (1) static samplers fail to capture the locally mixed airstream
-    near the receiver''s breathing zone, systematically misrepresenting the inhaled dose; (2) manual spectral
-    pre-sorting introduces analyst-dependent selection bias and cannot scale to millions of spectra, defeating
-    the purpose of high-resolution automated detection.
+  obstacle: 'Two coupled obstructions: (1) static samplers fail to capture the locally
+    mixed airstream near the receiver''s breathing zone, systematically misrepresenting
+    the inhaled dose; (2) manual spectral pre-sorting introduces analyst-dependent
+    selection bias and cannot scale to millions of spectra, defeating the purpose
+    of high-resolution automated detection.
 
     '
-  transformation: 'Replace the static sampler with a thermally actuated manikin that generates a realistic
-    convective boundary layer and controlled volumetric flow, ensuring inhaled air is drawn from the same
-    lower-domain region as the real receiver; simultaneously replace manual spectral sorting with automated
-    pixel-level matching of raw, first-derivative, and second-derivative spectra against a curated reference
+  transformation: 'Replace the static sampler with a thermally actuated manikin that
+    generates a realistic convective boundary layer and controlled volumetric flow,
+    ensuring inhaled air is drawn from the same lower-domain region as the real receiver;
+    simultaneously replace manual spectral sorting with automated pixel-level matching
+    of raw, first-derivative, and second-derivative spectra against a curated reference
     library, eliminating analyst bias and scaling to full-domain scans.
 
     '
-  invariant_exploited: 'The thermal boundary layer around a heated body creates a reproducible convective
-    flow structure (governed by Rayleigh-number scaling) that is invariant across sampling sessions when
-    metabolic rate and geometry are held fixed; the spectral derivative correlations are invariant to
-    baseline offsets and multiplicative scattering, exploiting the fact that polymer-specific absorption
+  invariant_exploited: 'The thermal boundary layer around a heated body creates a
+    reproducible convective flow structure (governed by Rayleigh-number scaling) that
+    is invariant across sampling sessions when metabolic rate and geometry are held
+    fixed; the spectral derivative correlations are invariant to baseline offsets
+    and multiplicative scattering, exploiting the fact that polymer-specific absorption
     features persist in derivative space.
 
     '
-  cost_paid: 'A hard detection-limit floor (11 µm major dimension) means sub-threshold particles are invisible;
-    contamination from procedural blanks (4.2% of measured particles) is uncorrected; the thermal manikin
-    approximates but cannot replicate branching airway geometry, so deposition fractions remain approximate;
-    the reference library must be pre-built and maintained, limiting identification to covered polymer
+  cost_paid: 'A hard detection-limit floor (11 µm major dimension) means sub-threshold
+    particles are invisible; contamination from procedural blanks (4.2% of measured
+    particles) is uncorrected; the thermal manikin approximates but cannot replicate
+    branching airway geometry, so deposition fractions remain approximate; the reference
+    library must be pre-built and maintained, limiting identification to covered polymer
     classes.
 
     '
   preconditions:
-  - The particle population must contain species whose spectral signatures are represented in the reference
-    library
-  - The thermal boundary layer of the manikin must be calibrated to match the metabolic heat output and
-    posture of the real receiver
-  - The sampling volume and duration must be sufficient to accumulate detectable particle counts above
-    the contamination floor
-  - The spectral scanning resolution must be fine enough to resolve particles down to the desired detection-limit
-    floor
+  - The particle population must contain species whose spectral signatures are represented
+    in the reference library
+  - The thermal boundary layer of the manikin must be calibrated to match the metabolic
+    heat output and posture of the real receiver
+  - The sampling volume and duration must be sufficient to accumulate detectable particle
+    counts above the contamination floor
+  - The spectral scanning resolution must be fine enough to resolve particles down
+    to the desired detection-limit floor
   failure_modes:
-  - If the reference library lacks a polymer class present in the sample, those particles are silently
-    missed, biasing concentration and composition estimates downward
-  - If ambient contamination exceeds the in-situ particle concentration, the signal-to-contamination ratio
-    collapses and results become uninterpretable
-  - If the manikin's thermal output or breathing parameters are mis-calibrated relative to the real receiver,
-    the boundary-layer flow diverges and the sampled air volume does not represent the true inhalation
-    zone
-  - At very low concentrations (near the detection floor), Poisson counting noise dominates and the inverse
-    concentration-size scaling relationship becomes statistically unreliable
+  - If the reference library lacks a polymer class present in the sample, those particles
+    are silently missed, biasing concentration and composition estimates downward
+  - If ambient contamination exceeds the in-situ particle concentration, the signal-to-contamination
+    ratio collapses and results become uninterpretable
+  - If the manikin's thermal output or breathing parameters are mis-calibrated relative
+    to the real receiver, the boundary-layer flow diverges and the sampled air volume
+    does not represent the true inhalation zone
+  - At very low concentrations (near the detection floor), Poisson counting noise
+    dominates and the inverse concentration-size scaling relationship becomes statistically
+    unreliable
 sources:
 - id: PMC-6573036
-  title: Simulating human exposure to indoor airborne microplastics using a Breathing Thermal Manikin
+  title: Simulating human exposure to indoor airborne microplastics using a Breathing
+    Thermal Manikin
   url: https://doi.org/10.1038/s41598-019-45054-w
 solves:
 - P-simulating-human-exposure-to-indoor-airborne-microplasti
@@ -192,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,130 +12,146 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 450fc87f148d90e25dcb733b826690567e839cbeb5522f534aaee910d404c70a
-one_sentence_insight: Thinning MoS₂ to a single S-Mo-S monolayer flips it from an indirect-gap to a direct-gap
-  semiconductor, boosting light emission over a thousandfold.
-the_trick: Quantum confinement raises the indirect-gap energy by more than 0.6 eV while shifting the direct
-  gap by only ~0.1 eV, because the indirect-gap states carry far larger out-of-plane effective masses
-  and therefore respond much more strongly to reduced layer thickness. This differential shift causes
-  the indirect gap to cross above the direct gap at the monolayer limit, leaving only the bright K-point
-  transition available. Zone-folding in the monolayer Brillouin zone further projects out the indirect
-  valley states, reinforcing the crossover.
-counterfactual: If both gaps shifted equally under confinement, the indirect gap would remain below the
-  direct gap at every thickness, monolayer MoS₂ would stay a dark indirect emitter, and the >1000× photoluminescence
-  enhancement would never occur.
+one_sentence_insight: Thinning MoS₂ to a single S-Mo-S monolayer flips it from an
+  indirect-gap to a direct-gap semiconductor, boosting light emission over a thousandfold.
+the_trick: Quantum confinement raises the indirect-gap energy by more than 0.6 eV
+  while shifting the direct gap by only ~0.1 eV, because the indirect-gap states carry
+  far larger out-of-plane effective masses and therefore respond much more strongly
+  to reduced layer thickness. This differential shift causes the indirect gap to cross
+  above the direct gap at the monolayer limit, leaving only the bright K-point transition
+  available. Zone-folding in the monolayer Brillouin zone further projects out the
+  indirect valley states, reinforcing the crossover.
+counterfactual: If both gaps shifted equally under confinement, the indirect gap would
+  remain below the direct gap at every thickness, monolayer MoS₂ would stay a dark
+  indirect emitter, and the >1000× photoluminescence enhancement would never occur.
 enabling_conditions:
-- Mechanical exfoliation producing clean mono- through six-layer MoS₂ crystals with well-defined thickness
-  control
-- Suspended samples on pre-patterned oxide-Si substrates to eliminate substrate-induced PL quenching
-- Three complementary spectroscopies (absorption, photoluminescence, photoconductivity) jointly resolving
-  both indirect and direct gaps
-- Large asymmetry in out-of-plane effective masses between indirect-gap and direct-gap band states
+- Mechanical exfoliation producing clean mono- through six-layer MoS₂ crystals with
+  well-defined thickness control
+- Suspended samples on pre-patterned oxide-Si substrates to eliminate substrate-induced
+  PL quenching
+- Three complementary spectroscopies (absorption, photoluminescence, photoconductivity)
+  jointly resolving both indirect and direct gaps
+- Large asymmetry in out-of-plane effective masses between indirect-gap and direct-gap
+  band states
 problem_structure:
-  objects: Layered van-der-Waals semiconductor (MoS₂) with S-Mo-S trigonal-prismatic units; bulk crystal
-    momentum-space band structure with valence band maximum at Σ-point and conduction band minimum along
-    Σ–K; monolayer Brillouin zone with K, H, and A high-symmetry points; layer-number-dependent quantum-well
-    confinement potential.
-  unknown: The layer-number dependence of both the indirect and direct band gaps, and whether a crossover
-    from indirect to direct gap occurs at the monolayer limit.
-  constraints: Bulk MoS₂ has an indirect gap (1.29 eV) well below the direct gap (~1.8 eV at K-point);
-    radiative recombination in the bulk requires phonon assistance due to momentum mismatch; absorption
-    spectroscopy alone lacks sensitivity to resolve weak indirect exciton features at room temperature;
-    interlayer coupling restores bulk character for thicker samples.
-  objective: Identify the critical layer number at which the indirect-to-direct band-gap crossover occurs
-    and confirm it through multiple independent optical spectroscopies.
-  regime: Atomically thin limit (N = 1–6 layers) of a quasi-two-dimensional transition-metal dichalcogenide;
-    room-temperature optical spectroscopy; crossover between bulk three-dimensional and monolayer two-dimensional
-    electronic structure.
-  invariants: The direct gap at the K-point remains nearly constant (~1.8–1.9 eV) across all layer numbers
-    because K-point states are primarily in-plane and weakly affected by out-of-plane confinement; the
-    crystal symmetry and trigonal prismatic coordination of each S-Mo-S unit are preserved regardless
-    of layer number.
+  objects: Layered van-der-Waals semiconductor (MoS₂) with S-Mo-S trigonal-prismatic
+    units; bulk crystal momentum-space band structure with valence band maximum at
+    Σ-point and conduction band minimum along Σ–K; monolayer Brillouin zone with K,
+    H, and A high-symmetry points; layer-number-dependent quantum-well confinement
+    potential.
+  unknown: The layer-number dependence of both the indirect and direct band gaps,
+    and whether a crossover from indirect to direct gap occurs at the monolayer limit.
+  constraints: Bulk MoS₂ has an indirect gap (1.29 eV) well below the direct gap (~1.8
+    eV at K-point); radiative recombination in the bulk requires phonon assistance
+    due to momentum mismatch; absorption spectroscopy alone lacks sensitivity to resolve
+    weak indirect exciton features at room temperature; interlayer coupling restores
+    bulk character for thicker samples.
+  objective: Identify the critical layer number at which the indirect-to-direct band-gap
+    crossover occurs and confirm it through multiple independent optical spectroscopies.
+  regime: Atomically thin limit (N = 1–6 layers) of a quasi-two-dimensional transition-metal
+    dichalcogenide; room-temperature optical spectroscopy; crossover between bulk
+    three-dimensional and monolayer two-dimensional electronic structure.
+  invariants: The direct gap at the K-point remains nearly constant (~1.8–1.9 eV)
+    across all layer numbers because K-point states are primarily in-plane and weakly
+    affected by out-of-plane confinement; the crystal symmetry and trigonal prismatic
+    coordination of each S-Mo-S unit are preserved regardless of layer number.
 failed_attempts:
 - approach: Absorption spectroscopy alone to resolve the indirect gap in thin layers
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Weak exciton binding at room temperature meant that absorption spectra lacked the sensitivity
-    to resolve the indirect absorption edge in atomically thin MoS₂, leaving the indirect-gap evolution
-    unmeasured by this method alone.
+  why_it_failed: Weak exciton binding at room temperature meant that absorption spectra
+    lacked the sensitivity to resolve the indirect absorption edge in atomically thin
+    MoS₂, leaving the indirect-gap evolution unmeasured by this method alone.
   span: s:012
-- approach: Prior DFT calculations predicting confinement-induced gap evolution without experimental confirmation
+- approach: Prior DFT calculations predicting confinement-induced gap evolution without
+    experimental confirmation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Previous theoretical calculations predicted the gap evolution under quantum confinement
-    but had not been confirmed experimentally across a systematic thickness series, leaving the critical
-    unknown of whether the indirect gap would shift fast enough relative to the direct gap to produce
-    a crossover at the monolayer limit.
+  why_it_failed: Previous theoretical calculations predicted the gap evolution under
+    quantum confinement but had not been confirmed experimentally across a systematic
+    thickness series, leaving the critical unknown of whether the indirect gap would
+    shift fast enough relative to the direct gap to produce a crossover at the monolayer
+    limit.
   span: s:006
 - approach: Relying on bulk MoS₂ radiative recombination for light emission
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Bulk MoS₂ has its valence band maximum at Σ and conduction band minimum along Σ–K, creating
-    a momentum mismatch that requires phonon assistance for radiative recombination, making bulk MoS₂
-    an extremely poor light emitter with negligible photoluminescence quantum yield.
+  why_it_failed: Bulk MoS₂ has its valence band maximum at Σ and conduction band minimum
+    along Σ–K, creating a momentum mismatch that requires phonon assistance for radiative
+    recombination, making bulk MoS₂ an extremely poor light emitter with negligible
+    photoluminescence quantum yield.
   span: s:016
 operator_interface:
   requires:
-  - A system whose competing energy bands have significantly different effective masses along the confined
-    direction
-  - A tunable discrete parameter (e.g., layer count N) that continuously varies the confinement length
-    L
-  - Spectroscopic access to both the indirect and direct transition energies across the parameter sweep
+  - A system whose competing energy bands have significantly different effective masses
+    along the confined direction
+  - A tunable discrete parameter (e.g., layer count N) that continuously varies the
+    confinement length L
+  - Spectroscopic access to both the indirect and direct transition energies across
+    the parameter sweep
   produces:
-  - A direct-gap semiconductor regime at the confinement limit where the formerly lower indirect gap has
-    been pushed above the direct gap
-  - A sharp, threshold-like enhancement in radiative efficiency at the crossover layer number
+  - A direct-gap semiconductor regime at the confinement limit where the formerly
+    lower indirect gap has been pushed above the direct gap
+  - A sharp, threshold-like enhancement in radiative efficiency at the crossover layer
+    number
   conflicts_with:
-  - Conditions where interlayer coupling is strong enough to restore bulk-like band dispersion at the
-    target thickness
-  - Environments where extrinsic quenching (e.g., substrate coupling) masks the intrinsic direct-gap emission
-    before the crossover can be observed
+  - Conditions where interlayer coupling is strong enough to restore bulk-like band
+    dispersion at the target thickness
+  - Environments where extrinsic quenching (e.g., substrate coupling) masks the intrinsic
+    direct-gap emission before the crossover can be observed
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Reducing a quasi-two-dimensional system to its monolayer limit exploits the inverse-mass-squared
-    scaling of quantum confinement energy to differentially upshift competing band-edge states, forcing
-    a direct-to-indirect gap crossover.
+  abstract_form: 'Reducing a quasi-two-dimensional system to its monolayer limit exploits
+    the inverse-mass-squared scaling of quantum confinement energy to differentially
+    upshift competing band-edge states, forcing a direct-to-indirect gap crossover.
 
     '
-  before_state: 'A layered system with an indirect band gap where the conduction-band minimum and valence-band
-    maximum reside at distinct momenta in the bulk Brillouin zone, requiring phonon assistance for radiative
-    recombination and yielding negligible emission efficiency.
+  before_state: 'A layered system with an indirect band gap where the conduction-band
+    minimum and valence-band maximum reside at distinct momenta in the bulk Brillouin
+    zone, requiring phonon assistance for radiative recombination and yielding negligible
+    emission efficiency.
 
     '
-  obstacle: 'The indirect gap lies below the direct gap by a large margin (~0.5 eV), and both gaps are
-    expected to shift under confinement; if they shift equally, the ordering never reverses and the system
-    remains a poor emitter at all thicknesses.
+  obstacle: 'The indirect gap lies below the direct gap by a large margin (~0.5 eV),
+    and both gaps are expected to shift under confinement; if they shift equally,
+    the ordering never reverses and the system remains a poor emitter at all thicknesses.
 
     '
-  transformation: 'Apply quantum confinement by reducing the out-of-plane dimension to a single unit cell,
-    exploiting the fact that indirect-gap states carry a much larger out-of-plane effective mass than
-    direct-gap states, so their confinement energy scales as ~1/m* is far greater for the indirect channel;
-    simultaneously, zone-folding projects the indirect valley out of the reduced Brillouin zone.
+  transformation: 'Apply quantum confinement by reducing the out-of-plane dimension
+    to a single unit cell, exploiting the fact that indirect-gap states carry a much
+    larger out-of-plane effective mass than direct-gap states, so their confinement
+    energy scales as ~1/m* is far greater for the indirect channel; simultaneously,
+    zone-folding projects the indirect valley out of the reduced Brillouin zone.
 
     '
-  invariant_exploited: 'The anisotropy of effective masses along the confined axis: confinement energy
-    scales inversely with effective mass, so states with heavier out-of-plane mass are shifted far more
-    than states with lighter out-of-plane mass, guaranteeing differential gap evolution under thickness
-    reduction.
+  invariant_exploited: 'The anisotropy of effective masses along the confined axis:
+    confinement energy scales inversely with effective mass, so states with heavier
+    out-of-plane mass are shifted far more than states with lighter out-of-plane mass,
+    guaranteeing differential gap evolution under thickness reduction.
 
     '
-  cost_paid: 'The direct gap is not perfectly invariant—it shifts by ~0.1 eV—so the crossover is not infinitely
-    robust; additionally, the zone-folding picture assumes nearest-neighbor interlayer coupling only,
-    and substrate-induced quenching can suppress the intrinsic emission enhancement.
+  cost_paid: 'The direct gap is not perfectly invariant—it shifts by ~0.1 eV—so the
+    crossover is not infinitely robust; additionally, the zone-folding picture assumes
+    nearest-neighbor interlayer coupling only, and substrate-induced quenching can
+    suppress the intrinsic emission enhancement.
 
     '
   preconditions:
-  - The system must possess at least two competing band-edge transitions with significantly different
-    out-of-plane effective masses
-  - The confinement length must be tunable in discrete steps (e.g., layer number) to map the gap evolution
-  - Interlayer coupling must be weak enough (van-der-Waals or similar) that each layer's electronic structure
-    is approximately preserved
+  - The system must possess at least two competing band-edge transitions with significantly
+    different out-of-plane effective masses
+  - The confinement length must be tunable in discrete steps (e.g., layer number)
+    to map the gap evolution
+  - Interlayer coupling must be weak enough (van-der-Waals or similar) that each layer's
+    electronic structure is approximately preserved
   failure_modes:
-  - If both competing bands have similar out-of-plane effective masses, confinement shifts them equally
-    and no crossover occurs
-  - If interlayer coupling is strong (e.g., covalent bonding between layers), the bulk band structure
-    is restored even at few-layer thicknesses, preventing the monolayer limit from being reached electronically
-  - Extrinsic quenching mechanisms (substrate coupling, defect states) can suppress radiative efficiency
-    below the crossover threshold, masking the intrinsic direct-gap behavior
+  - If both competing bands have similar out-of-plane effective masses, confinement
+    shifts them equally and no crossover occurs
+  - If interlayer coupling is strong (e.g., covalent bonding between layers), the
+    bulk band structure is restored even at few-layer thicknesses, preventing the
+    monolayer limit from being reached electronically
+  - Extrinsic quenching mechanisms (substrate coupling, defect states) can suppress
+    radiative efficiency below the crossover threshold, masking the intrinsic direct-gap
+    behavior
 sources:
 - id: W2017871657
   title: 'Atomically Thin MoS 2: A New Direct-Gap Semiconductor'
@@ -180,6 +196,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

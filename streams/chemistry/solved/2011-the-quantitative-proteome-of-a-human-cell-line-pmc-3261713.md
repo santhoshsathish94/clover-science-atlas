@@ -12,131 +12,148 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: 7fe1338f90d0b972778b88a83dec619e8d1c6eb7dde15d882e09e4184e3df540
-one_sentence_insight: A single human cell line expresses at least 10,000 proteins spanning seven orders
-  of magnitude, revealing a fundamental split between high-copy structural proteins and low-copy regulatory
-  proteins.
-the_trick: The team split the proteome digest into 16 manageable fractions via off-gel isoelectric focusing,
-  then applied directed mass spectrometry with rolling inclusion lists to maximize coverage per fraction.
-  Heavy-isotope-labeled AQUA reference peptides spiked at three known concentration tiers calibrated relative
-  spectral indices into absolute copy numbers per cell.
-counterfactual: Without the multi-tier AQUA spike-in calibration, relative abundance indices would remain
-  arbitrary unitless scales with no anchor to physical copy numbers, making cross-species comparison and
-  systems-biology modeling impossible. Without fractionation, the seven-order-of-magnitude dynamic range
-  would overwhelm any single chromatographic or spectral acquisition window.
+one_sentence_insight: A single human cell line expresses at least 10,000 proteins
+  spanning seven orders of magnitude, revealing a fundamental split between high-copy
+  structural proteins and low-copy regulatory proteins.
+the_trick: The team split the proteome digest into 16 manageable fractions via off-gel
+  isoelectric focusing, then applied directed mass spectrometry with rolling inclusion
+  lists to maximize coverage per fraction. Heavy-isotope-labeled AQUA reference peptides
+  spiked at three known concentration tiers calibrated relative spectral indices into
+  absolute copy numbers per cell.
+counterfactual: Without the multi-tier AQUA spike-in calibration, relative abundance
+  indices would remain arbitrary unitless scales with no anchor to physical copy numbers,
+  making cross-species comparison and systems-biology modeling impossible. Without
+  fractionation, the seven-order-of-magnitude dynamic range would overwhelm any single
+  chromatographic or spectral acquisition window.
 enabling_conditions:
-- Off-gel isoelectric focusing at pH 3–10 reduces peptide-mixture complexity to 16 manageable fractions
-- Rolling inclusion lists for directed MS enable deep coverage when target masses exceed 500
-- 144 heavy-isotope AQUA peptides covering 84 proteins at three concentration tiers (0.5, 5, 50 pmol/μl)
-  provide calibration anchors
-- Mayu software controls protein-level FDR without error-propagation inflation from peptide-level FDR
+- Off-gel isoelectric focusing at pH 3–10 reduces peptide-mixture complexity to 16
+  manageable fractions
+- Rolling inclusion lists for directed MS enable deep coverage when target masses
+  exceed 500
+- 144 heavy-isotope AQUA peptides covering 84 proteins at three concentration tiers
+  (0.5, 5, 50 pmol/μl) provide calibration anchors
+- Mayu software controls protein-level FDR without error-propagation inflation from
+  peptide-level FDR
 - XPRESS algorithm extracts heavy-to-light ratios from complex fractionated spectra
 problem_structure:
-  objects: Tryptic peptide mixtures derived from whole-cell lysates, each peptide characterized by mass,
-    charge, retention time, and spectral intensity; proteins represented as sets of proteotypic peptides
-    with known theoretical observability.
-  unknown: Absolute copy number per cell for each of >10,000 proteins, spanning a dynamic range of seven
-    orders of magnitude (from ~10 to ~20,000,000 copies per cell).
-  constraints: LC-MS/MS dynamic range and scan speed are finite; unfractionated digests exceed single-run
-    coverage capacity; epitope tagging is non-portable to mammalian cells and perturbs the proteome; relative
-    spectral indices require external calibration to become absolute quantities.
-  objective: Maximize protein identifications at controlled FDR while converting relative MS-derived abundance
-    indices into absolute molar copy numbers per cell.
-  regime: Whole-mammalian-cell proteome complexity (~10,000+ proteins, 7 orders of magnitude dynamic range)
-    far exceeding single-celled organisms where prior MS-based quantification was established.
-  invariants: Total protein mass per cell is fixed by cell volume and dry-weight fraction; proteotypic
-    peptide observability is a deterministic function of protein sequence; heavy-to-light isotope ratios
-    are invariant to ionization efficiency differences.
+  objects: Tryptic peptide mixtures derived from whole-cell lysates, each peptide
+    characterized by mass, charge, retention time, and spectral intensity; proteins
+    represented as sets of proteotypic peptides with known theoretical observability.
+  unknown: Absolute copy number per cell for each of >10,000 proteins, spanning a
+    dynamic range of seven orders of magnitude (from ~10 to ~20,000,000 copies per
+    cell).
+  constraints: LC-MS/MS dynamic range and scan speed are finite; unfractionated digests
+    exceed single-run coverage capacity; epitope tagging is non-portable to mammalian
+    cells and perturbs the proteome; relative spectral indices require external calibration
+    to become absolute quantities.
+  objective: Maximize protein identifications at controlled FDR while converting relative
+    MS-derived abundance indices into absolute molar copy numbers per cell.
+  regime: Whole-mammalian-cell proteome complexity (~10,000+ proteins, 7 orders of
+    magnitude dynamic range) far exceeding single-celled organisms where prior MS-based
+    quantification was established.
+  invariants: Total protein mass per cell is fixed by cell volume and dry-weight fraction;
+    proteotypic peptide observability is a deterministic function of protein sequence;
+    heavy-to-light isotope ratios are invariant to ionization efficiency differences.
 failed_attempts:
 - approach: Epitope tagging of proteins with antibodies for quantitative Western blotting
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Epitope tagging is not generally portable to mammalian cells and perturbs the proteome
-    by the presence of tagged proteins, limiting it to yeast where 3868 proteins were characterized but
-    not scalable to higher eukaryotes.
+  why_it_failed: Epitope tagging is not generally portable to mammalian cells and
+    perturbs the proteome by the presence of tagged proteins, limiting it to yeast
+    where 3868 proteins were characterized but not scalable to higher eukaryotes.
   span: s:004
 - approach: Single-run shotgun LC-MS/MS on unfractionated whole-cell tryptic digest
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: LC-MS/MS systems at the dynamic range and scan speed then achievable were incapable of
-    covering a whole unfractionated proteome digest in a single run due to the enormous peptide-mixture
-    complexity of a human cell.
+  why_it_failed: LC-MS/MS systems at the dynamic range and scan speed then achievable
+    were incapable of covering a whole unfractionated proteome digest in a single
+    run due to the enormous peptide-mixture complexity of a human cell.
   span: s:006
-- approach: MS-based relative quantification strategies established for low-complexity single-celled proteomes
+- approach: MS-based relative quantification strategies established for low-complexity
+    single-celled proteomes
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Previous MS-based quantification strategies were established for low-to-medium complexity
-    proteomes such as single-celled species and were not directly scalable to the more complex proteomes
-    of multicellular species, particularly mammals.
+  why_it_failed: Previous MS-based quantification strategies were established for
+    low-to-medium complexity proteomes such as single-celled species and were not
+    directly scalable to the more complex proteomes of multicellular species, particularly
+    mammals.
   span: s:005
 operator_interface:
   requires:
-  - A complex mixture whose component dynamic range exceeds the single-pass detection window by multiple
-    orders of magnitude
-  - A set of known-concentration reference standards spanning at least two concentration tiers within
-    the expected abundance range
-  - A fractionation axis (e.g., charge, size, hydrophobicity) orthogonal to the detection axis, reducing
-    per-fraction complexity below the detection window
+  - A complex mixture whose component dynamic range exceeds the single-pass detection
+    window by multiple orders of magnitude
+  - A set of known-concentration reference standards spanning at least two concentration
+    tiers within the expected abundance range
+  - A fractionation axis (e.g., charge, size, hydrophobicity) orthogonal to the detection
+    axis, reducing per-fraction complexity below the detection window
   produces:
-  - Absolute per-component copy numbers (or concentrations) anchored to physical reference standards,
-    on a scale comparable across experiments and species
-  - A calibrated abundance index (monotone in true concentration) for every component detected in every
-    fraction
+  - Absolute per-component copy numbers (or concentrations) anchored to physical reference
+    standards, on a scale comparable across experiments and species
+  - A calibrated abundance index (monotone in true concentration) for every component
+    detected in every fraction
   conflicts_with:
-  - Components lacking any detectable signature peptide (e.g., membrane-embedded species with poor ionization
-    or accessibility)
-  - Systems where the fractionation axis is degenerate with the detection axis (no complexity reduction
-    achieved)
-  - Reference standards whose concentration tiers do not bracket the full dynamic range of the mixture
+  - Components lacking any detectable signature peptide (e.g., membrane-embedded species
+    with poor ionization or accessibility)
+  - Systems where the fractionation axis is degenerate with the detection axis (no
+    complexity reduction achieved)
+  - Reference standards whose concentration tiers do not bracket the full dynamic
+    range of the mixture
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a high-complexity mixture along an orthogonal axis into sub-populations each
-    tractable by a single-pass detector, then reassemble component-level absolute quantities by calibrating
-    each sub-population''s relative readout against known-concentration reference standards spiked at
-    multiple tiers.
+  abstract_form: 'Partition a high-complexity mixture along an orthogonal axis into
+    sub-populations each tractable by a single-pass detector, then reassemble component-level
+    absolute quantities by calibrating each sub-population''s relative readout against
+    known-concentration reference standards spiked at multiple tiers.
 
     '
-  before_state: 'A single heterogeneous mixture whose component abundances span many orders of magnitude,
-    exceeding the dynamic range and identification capacity of any single measurement pass.
+  before_state: 'A single heterogeneous mixture whose component abundances span many
+    orders of magnitude, exceeding the dynamic range and identification capacity of
+    any single measurement pass.
 
     '
-  obstacle: 'The combined complexity (number of distinct components) and dynamic range (spread of abundances)
-    of the mixture overwhelms the single-pass detection window, so no single acquisition can simultaneously
-    identify and quantify all components at usable signal-to-noise.
+  obstacle: 'The combined complexity (number of distinct components) and dynamic range
+    (spread of abundances) of the mixture overwhelms the single-pass detection window,
+    so no single acquisition can simultaneously identify and quantify all components
+    at usable signal-to-noise.
 
     '
-  transformation: '(1) Partition the mixture along an orthogonal separation axis into K sub-populations,
-    each with complexity below the detection window. (2) Measure each sub-population independently, recording
-    relative signal indices per component. (3) Introduce known-concentration reference standards at multiple
-    tiers into each sub-population. (4) Map each relative index to an absolute scale via the heavy-to-light
-    ratio of the reference standard in the same sub-population, then aggregate across sub-populations
-    to yield a single absolute abundance per component.
+  transformation: '(1) Partition the mixture along an orthogonal separation axis into
+    K sub-populations, each with complexity below the detection window. (2) Measure
+    each sub-population independently, recording relative signal indices per component.
+    (3) Introduce known-concentration reference standards at multiple tiers into each
+    sub-population. (4) Map each relative index to an absolute scale via the heavy-to-light
+    ratio of the reference standard in the same sub-population, then aggregate across
+    sub-populations to yield a single absolute abundance per component.
 
     '
-  invariant_exploited: 'Monotonicity of the relative detection index with respect to true concentration,
-    combined with the linearity of the heavy-to-light ratio with respect to known spike-in concentration,
-    provides a calibration anchor that is invariant to sub-population-specific measurement noise.
+  invariant_exploited: 'Monotonicity of the relative detection index with respect
+    to true concentration, combined with the linearity of the heavy-to-light ratio
+    with respect to known spike-in concentration, provides a calibration anchor that
+    is invariant to sub-population-specific measurement noise.
 
     '
-  cost_paid: 'K-fold increase in measurement passes (one per fraction), plus synthesis and spiking of
-    reference standards; detection floor is set by the lowest spike-in tier, so components below that
-    tier remain unquantified; components with poor detectability along the separation axis (e.g., extreme
-    charge or hydrophobicity) are systematically underrepresented.
+  cost_paid: 'K-fold increase in measurement passes (one per fraction), plus synthesis
+    and spiking of reference standards; detection floor is set by the lowest spike-in
+    tier, so components below that tier remain unquantified; components with poor
+    detectability along the separation axis (e.g., extreme charge or hydrophobicity)
+    are systematically underrepresented.
 
     '
   preconditions:
-  - An orthogonal fractionation axis exists that reduces per-fraction complexity below the single-pass
-    detection window
-  - At least a minimal set of reference standards with known concentrations spanning the expected abundance
-    range is available
-  - The relative detection index is monotone in true concentration (not necessarily linear) within each
-    fraction
+  - An orthogonal fractionation axis exists that reduces per-fraction complexity below
+    the single-pass detection window
+  - At least a minimal set of reference standards with known concentrations spanning
+    the expected abundance range is available
+  - The relative detection index is monotone in true concentration (not necessarily
+    linear) within each fraction
   failure_modes:
-  - Components whose physicochemical properties place them outside the effective range of the fractionation
-    axis are lost entirely (e.g., membrane-embedded species in isoelectric fractionation)
-  - If the reference standard tiers do not bracket the full abundance range, extrapolation introduces
-    uncontrolled error at the extremes
-  - Saturation of the detection window within a single fraction (too many co-eluting components) degrades
-    the relative index, breaking monotonicity locally
+  - Components whose physicochemical properties place them outside the effective range
+    of the fractionation axis are lost entirely (e.g., membrane-embedded species in
+    isoelectric fractionation)
+  - If the reference standard tiers do not bracket the full abundance range, extrapolation
+    introduces uncontrolled error at the extremes
+  - Saturation of the detection window within a single fraction (too many co-eluting
+    components) degrades the relative index, breaking monotonicity locally
 sources:
 - id: PMC-3261713
   title: The quantitative proteome of a human cell line
@@ -182,6 +199,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

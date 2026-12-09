@@ -12,120 +12,136 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 91d9d56a2562d7076d1b4e31c64365557ea73f0d94c9f51c94d0e861bcb9e463
-one_sentence_insight: Forward-looking buyers who strategically delay purchases multiplicatively bias naive
-  demand-gradient estimators from two-price switchback experiments, and a third price point is necessary
-  to cancel the distortion.
-the_trick: Add a third price level (p − 2ε) to the switchback experiment so that two adjacent demand gaps
-  Δ₁ and Δ₂ can be formed. The linear combination (2Δ₁ − Δ₂)/ε algebraically cancels the first-order forward-looking
-  distortion factor, recovering the true demand gradient without knowing buyer patience.
-counterfactual: Without the third price, the observed sales gap conflates the true demand gradient with
-  unknown buyer patience, making the gradient unidentifiable from two-price data alone. A seller acting
-  on the biased estimate could reverse the sign of the implied revenue gradient and decrease prices when
-  an increase would improve revenue.
+one_sentence_insight: Forward-looking buyers who strategically delay purchases multiplicatively
+  bias naive demand-gradient estimators from two-price switchback experiments, and
+  a third price point is necessary to cancel the distortion.
+the_trick: Add a third price level (p − 2ε) to the switchback experiment so that two
+  adjacent demand gaps Δ₁ and Δ₂ can be formed. The linear combination (2Δ₁ − Δ₂)/ε
+  algebraically cancels the first-order forward-looking distortion factor, recovering
+  the true demand gradient without knowing buyer patience.
+counterfactual: Without the third price, the observed sales gap conflates the true
+  demand gradient with unknown buyer patience, making the gradient unidentifiable
+  from two-price data alone. A seller acting on the biased estimate could reverse
+  the sign of the implied revenue gradient and decrease prices when an increase would
+  improve revenue.
 enabling_conditions:
 - Seller can post three distinct price levels in the switchback design
-- Buyers form rational expectations about the known randomization distribution of prices
-- Price discount step ε is small enough for the local linear (Taylor) approximation to hold
-- Experiment horizon δ is short enough that intertemporal substitution effects remain first-order
+- Buyers form rational expectations about the known randomization distribution of
+  prices
+- Price discount step ε is small enough for the local linear (Taylor) approximation
+  to hold
+- Experiment horizon δ is short enough that intertemporal substitution effects remain
+  first-order
 problem_structure:
-  objects: A demand function D(p) mapping posted prices to purchase rates; a discrete-time price randomization
-    process with three levels (p, p−ε, p−2ε) and known probabilities; forward-looking buyers with patience
-    parameter γ who compare immediate utility against discounted future utility.
-  unknown: The true demand gradient D′(p) at the original price, which is confounded with buyer patience
-    γ in two-price observations.
-  constraints: Buyer patience γ is heterogeneous, unknown, and may be arbitrarily correlated with buyer
-    valuations. Same-day versus delayed sales may be indistinguishable. Demand may be time-varying. The
-    experiment operates in discrete time intervals with known randomization probabilities.
-  objective: Construct an estimator of D′(p) that is unbiased in the limit ε → 0, δ → 0, without requiring
-    knowledge of γ or its distribution.
-  regime: 'Local differential regime: ε → 0 (infinitesimal price perturbation) and δ → 0 (short experiment
-    horizon), with stationary or time-varying demand and heterogeneous buyer patience.'
-  invariants: The multiplicative bias factor (1 + γ/(1−γ)q) is identical across adjacent price gaps to
-    first order in ε, enabling its cancellation via a linear combination of two gaps.
+  objects: A demand function D(p) mapping posted prices to purchase rates; a discrete-time
+    price randomization process with three levels (p, p−ε, p−2ε) and known probabilities;
+    forward-looking buyers with patience parameter γ who compare immediate utility
+    against discounted future utility.
+  unknown: The true demand gradient D′(p) at the original price, which is confounded
+    with buyer patience γ in two-price observations.
+  constraints: Buyer patience γ is heterogeneous, unknown, and may be arbitrarily
+    correlated with buyer valuations. Same-day versus delayed sales may be indistinguishable.
+    Demand may be time-varying. The experiment operates in discrete time intervals
+    with known randomization probabilities.
+  objective: Construct an estimator of D′(p) that is unbiased in the limit ε → 0,
+    δ → 0, without requiring knowledge of γ or its distribution.
+  regime: 'Local differential regime: ε → 0 (infinitesimal price perturbation) and
+    δ → 0 (short experiment horizon), with stationary or time-varying demand and heterogeneous
+    buyer patience.'
+  invariants: The multiplicative bias factor (1 + γ/(1−γ)q) is identical across adjacent
+    price gaps to first order in ε, enabling its cancellation via a linear combination
+    of two gaps.
 failed_attempts:
 - approach: Static strategic-equilibrium methods from two-sided markets and matching
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior work on strategic behavior in experiments considers static equilibria with cross-sectional
-    data, exploiting structural relationships between global treatment and control to reduce bias; these
-    methods do not address the dynamic intertemporal interference that arises when buyers anticipate future
-    price changes across time periods.
+  why_it_failed: Prior work on strategic behavior in experiments considers static
+    equilibria with cross-sectional data, exploiting structural relationships between
+    global treatment and control to reduce bias; these methods do not address the
+    dynamic intertemporal interference that arises when buyers anticipate future price
+    changes across time periods.
   span: s:006
 - approach: Two-price switchback experiment with naive difference-in-means estimator
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: When buyer patience γ is unknown, the true demand gradient cannot be recovered from two-price
-    data because a given observed sales gap is equally consistent with a steep demand curve and low patience
-    or a flat demand curve and high patience; no rescaling or correction can disentangle these two unknowns
-    from two-price observations alone.
+  why_it_failed: When buyer patience γ is unknown, the true demand gradient cannot
+    be recovered from two-price data because a given observed sales gap is equally
+    consistent with a steep demand curve and low patience or a flat demand curve and
+    high patience; no rescaling or correction can disentangle these two unknowns from
+    two-price observations alone.
   span: s:014
 operator_interface:
   requires:
-  - A scalar response function observed at three distinct levels of a single control variable, equally
-    spaced by step size ε
-  - The confounding distortion enters the observed response as a multiplicative factor that is linear
-    in the unknown nuisance parameter and the step size
-  - The response function is locally smooth (differentiable) so that finite differences converge to derivatives
-    as ε → 0
-  - The nuisance parameter is constant (or at least identically distributed) across the three observation
-    levels
+  - A scalar response function observed at three distinct levels of a single control
+    variable, equally spaced by step size ε
+  - The confounding distortion enters the observed response as a multiplicative factor
+    that is linear in the unknown nuisance parameter and the step size
+  - The response function is locally smooth (differentiable) so that finite differences
+    converge to derivatives as ε → 0
+  - The nuisance parameter is constant (or at least identically distributed) across
+    the three observation levels
   produces:
-  - An unbiased estimate of the first derivative of the response function at the center level, free of
-    the unknown nuisance parameter, in the limit ε → 0
+  - An unbiased estimate of the first derivative of the response function at the center
+    level, free of the unknown nuisance parameter, in the limit ε → 0
   conflicts_with:
-  - When fewer than three distinct control levels are available, identification is impossible
-  - When the nuisance parameter varies non-uniformly across observation levels in a way not captured by
-    the linear-in-ε structure
-  - When the response function is non-differentiable or has discontinuities at the scale of ε
+  - When fewer than three distinct control levels are available, identification is
+    impossible
+  - When the nuisance parameter varies non-uniformly across observation levels in
+    a way not captured by the linear-in-ε structure
+  - When the response function is non-differentiable or has discontinuities at the
+    scale of ε
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'A linear combination of finite differences at three equally spaced levels cancels a
-    multiplicative nuisance factor, recovering the true first derivative of the underlying response function
-    without knowledge of the nuisance parameter.
+  abstract_form: 'A linear combination of finite differences at three equally spaced
+    levels cancels a multiplicative nuisance factor, recovering the true first derivative
+    of the underlying response function without knowledge of the nuisance parameter.
 
     '
-  before_state: 'A scalar response function observed at three equally spaced control levels, where each
-    observed difference is multiplicatively inflated by an unknown factor (1 + c·k·ε) for k = 1, 2 at
-    adjacent levels, with c an unknown constant nuisance parameter.
+  before_state: 'A scalar response function observed at three equally spaced control
+    levels, where each observed difference is multiplicatively inflated by an unknown
+    factor (1 + c·k·ε) for k = 1, 2 at adjacent levels, with c an unknown constant
+    nuisance parameter.
 
     '
-  obstacle: 'Two observations yield one equation in two unknowns (the true derivative and the nuisance
-    parameter), making both unidentifiable; no rescaling or correction from two data points can disentangle
-    them.
+  obstacle: 'Two observations yield one equation in two unknowns (the true derivative
+    and the nuisance parameter), making both unidentifiable; no rescaling or correction
+    from two data points can disentangle them.
 
     '
-  transformation: 'Form the linear combination (2·Δ₁ − Δ₂)/ε where Δ₁ and Δ₂ are adjacent-level demand
-    gaps at the three prices; the first-order nuisance contributions cancel algebraically, leaving the
-    true derivative in the limit ε → 0.
+  transformation: 'Form the linear combination (2·Δ₁ − Δ₂)/ε where Δ₁ and Δ₂ are adjacent-level
+    demand gaps at the three prices; the first-order nuisance contributions cancel
+    algebraically, leaving the true derivative in the limit ε → 0.
 
     '
-  invariant_exploited: 'The nuisance distortion enters each adjacent gap as a term linear in the step
-    index k (specifically proportional to k·q·ε), so the combination 2·(k=1 term) − (k=2 term) annihilates
-    the nuisance while preserving the signal term.
+  invariant_exploited: 'The nuisance distortion enters each adjacent gap as a term
+    linear in the step index k (specifically proportional to k·q·ε), so the combination
+    2·(k=1 term) − (k=2 term) annihilates the nuisance while preserving the signal
+    term.
 
     '
-  cost_paid: 'One additional experimental arm (a third control level) is required, increasing experimental
-    cost by ~50% relative to the two-level design; the estimator is exact only in the limit ε → 0, so
-    finite ε introduces O(ε) residual bias from higher-order Taylor terms.
+  cost_paid: 'One additional experimental arm (a third control level) is required,
+    increasing experimental cost by ~50% relative to the two-level design; the estimator
+    is exact only in the limit ε → 0, so finite ε introduces O(ε) residual bias from
+    higher-order Taylor terms.
 
     '
   preconditions:
-  - Three distinct, equally spaced levels of the control variable must be available in the experimental
-    design
-  - The confounding bias must enter multiplicatively with a factor that is linear in the step index and
-    the step size ε
+  - Three distinct, equally spaced levels of the control variable must be available
+    in the experimental design
+  - The confounding bias must enter multiplicatively with a factor that is linear
+    in the step index and the step size ε
   - The underlying response function must be differentiable at the center level
-  - The nuisance parameter must be constant across the three observation levels (or at least identically
-    distributed)
+  - The nuisance parameter must be constant across the three observation levels (or
+    at least identically distributed)
   failure_modes:
-  - If only two control levels are available, the nuisance parameter and the true derivative remain jointly
-    unidentifiable
-  - If the nuisance distortion is nonlinear in ε (e.g., quadratic), the linear combination does not fully
-    cancel it, leaving residual bias of higher order
-  - If the response function has a kink or discontinuity within the ε-neighborhood, finite differences
-    do not converge to a well-defined derivative
-  - If the nuisance parameter varies across levels in a way not proportional to the step index, the cancellation
-    is incomplete
+  - If only two control levels are available, the nuisance parameter and the true
+    derivative remain jointly unidentifiable
+  - If the nuisance distortion is nonlinear in ε (e.g., quadratic), the linear combination
+    does not fully cancel it, leaving residual bias of higher order
+  - If the response function has a kink or discontinuity within the ε-neighborhood,
+    finite differences do not converge to a well-defined derivative
+  - If the nuisance parameter varies across levels in a way not proportional to the
+    step index, the cancellation is incomplete
 sources:
 - id: ARXIV-2410.14904
   title: Switchback Price Experiments with Forward-Looking Demand
@@ -170,6 +186,7 @@ provenance:
     exec_on: eng-09
     box: BoxC
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

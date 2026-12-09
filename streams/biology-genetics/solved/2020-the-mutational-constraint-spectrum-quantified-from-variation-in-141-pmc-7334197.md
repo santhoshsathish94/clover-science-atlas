@@ -12,154 +12,175 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: bdfa3b8035efc2b48c609123a632b1df90ee5e482387e1d659f1264783b49f85
-one_sentence_insight: Comparing observed versus mutationally expected loss-of-function variants across
-  141,456 human genomes reveals a continuous spectrum of gene intolerance to inactivation.
-the_trick: Aggregate exome and genome sequences from over 141,000 individuals, apply a rigorous variant-level
-  filter (LOFTEE) to remove annotation artefacts, and build a refined mutational model incorporating methylation
-  context and base-level coverage to predict expected neutral pLoF counts per gene. The ratio of observed
-  to expected counts, summarized as the 90% upper bound (LOEUF), places every gene on a continuous constraint
-  spectrum rather than a binary classification.
-counterfactual: Without a mutational model that accounts for methylation, coverage, and rigorous variant
-  filtering, the expected counts would be systematically wrong, causing the observed/expected ratio to
-  conflate sequencing and annotation artefacts with genuine biological selection. The resulting metric
-  would be unreliable and could not distinguish true constraint from technical noise.
+one_sentence_insight: Comparing observed versus mutationally expected loss-of-function
+  variants across 141,456 human genomes reveals a continuous spectrum of gene intolerance
+  to inactivation.
+the_trick: Aggregate exome and genome sequences from over 141,000 individuals, apply
+  a rigorous variant-level filter (LOFTEE) to remove annotation artefacts, and build
+  a refined mutational model incorporating methylation context and base-level coverage
+  to predict expected neutral pLoF counts per gene. The ratio of observed to expected
+  counts, summarized as the 90% upper bound (LOEUF), places every gene on a continuous
+  constraint spectrum rather than a binary classification.
+counterfactual: Without a mutational model that accounts for methylation, coverage,
+  and rigorous variant filtering, the expected counts would be systematically wrong,
+  causing the observed/expected ratio to conflate sequencing and annotation artefacts
+  with genuine biological selection. The resulting metric would be unreliable and
+  could not distinguish true constraint from technical noise.
 enabling_conditions:
-- Sample size of 141,456 individuals (gnomAD) more than doubling prior ExAC scale, providing statistical
-  power for small genes
-- LOFTEE variant-level filtering removing annotation artefacts (terminal truncations, rescued splice variants)
-  disproportionately from common variants
-- Refined mutational model incorporating methylation context, base-level coverage correction, and LOFTEE,
-  validated against synonymous variant counts (r = 0.979)
-- Uniform processing pipeline (BWA-Picard-GATK) with stringent sample QC removing related individuals
-  and low-quality samples
-- Poisson-based confidence interval framework enabling continuous LOEUF metric as the 90% upper bound
-  of the observed/expected ratio
+- Sample size of 141,456 individuals (gnomAD) more than doubling prior ExAC scale,
+  providing statistical power for small genes
+- LOFTEE variant-level filtering removing annotation artefacts (terminal truncations,
+  rescued splice variants) disproportionately from common variants
+- Refined mutational model incorporating methylation context, base-level coverage
+  correction, and LOFTEE, validated against synonymous variant counts (r = 0.979)
+- Uniform processing pipeline (BWA-Picard-GATK) with stringent sample QC removing
+  related individuals and low-quality samples
+- Poisson-based confidence interval framework enabling continuous LOEUF metric as
+  the 90% upper bound of the observed/expected ratio
 problem_structure:
-  objects: Protein-coding genes, predicted loss-of-function (pLoF) variants (stop-gained, essential splice,
-    frameshift), per-gene mutational expectations under neutrality, and per-sample variant call sets from
-    exome and genome sequencing.
-  unknown: A continuous per-gene metric (LOEUF) quantifying the degree of purifying selection against
-    heterozygous loss-of-function variation, replacing a previously binary classification.
-  constraints: pLoF variants are enriched for false positives (mapping errors, genotyping errors, annotation
-    errors) relative to synonymous variants; deleterious variants are maintained at very low population
-    frequencies requiring large sample sizes; selection is blind to post-reproductive phenotypes; approximately
-    30% of coding genes remain underpowered even at gnomAD scale.
-  objective: Produce a calibrated, continuous spectrum of gene-level LoF intolerance validated against
-    orthogonal measures (mouse lethality, CRISPR essentiality, structural variant deletion, protein interaction
-    count, tissue expression breadth) and applicable to disease gene discovery.
-  regime: Large-population cohort regime (10^5 individuals) where rare deleterious variants are observed
-    at low frequency; mutational models are validated in the regime where synonymous variant counts are
-    accurately predicted (r = 0.979).
-  invariants: The mutational model accurately predicts synonymous variant counts across genes, establishing
-    a null baseline; the median observed/expected ratio of 48% across all genes reflects a stable population-level
-    signature of purifying selection; LOEUF correlates consistently with independent biological measures
-    of gene essentiality.
+  objects: Protein-coding genes, predicted loss-of-function (pLoF) variants (stop-gained,
+    essential splice, frameshift), per-gene mutational expectations under neutrality,
+    and per-sample variant call sets from exome and genome sequencing.
+  unknown: A continuous per-gene metric (LOEUF) quantifying the degree of purifying
+    selection against heterozygous loss-of-function variation, replacing a previously
+    binary classification.
+  constraints: pLoF variants are enriched for false positives (mapping errors, genotyping
+    errors, annotation errors) relative to synonymous variants; deleterious variants
+    are maintained at very low population frequencies requiring large sample sizes;
+    selection is blind to post-reproductive phenotypes; approximately 30% of coding
+    genes remain underpowered even at gnomAD scale.
+  objective: Produce a calibrated, continuous spectrum of gene-level LoF intolerance
+    validated against orthogonal measures (mouse lethality, CRISPR essentiality, structural
+    variant deletion, protein interaction count, tissue expression breadth) and applicable
+    to disease gene discovery.
+  regime: Large-population cohort regime (10^5 individuals) where rare deleterious
+    variants are observed at low frequency; mutational models are validated in the
+    regime where synonymous variant counts are accurately predicted (r = 0.979).
+  invariants: The mutational model accurately predicts synonymous variant counts across
+    genes, establishing a null baseline; the median observed/expected ratio of 48%
+    across all genes reflects a stable population-level signature of purifying selection;
+    LOEUF correlates consistently with independent biological measures of gene essentiality.
 failed_attempts:
-- approach: ExAC pLI metric — binary classification of genes as LoF-haploinsufficient vs. tolerant
+- approach: ExAC pLI metric — binary classification of genes as LoF-haploinsufficient
+    vs. tolerant
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The smaller ExAC sample size forced a transformation of observed and expected values
-    into a dichotomous metric (pLI) rather than a continuous measure, because for small genes the expected
-    number of mutations remained very low even at 60,000 individuals, making it impossible to comprehensively
-    characterize the degree of selection against pLoF variants.
+  why_it_failed: The smaller ExAC sample size forced a transformation of observed
+    and expected values into a dichotomous metric (pLI) rather than a continuous measure,
+    because for small genes the expected number of mutations remained very low even
+    at 60,000 individuals, making it impossible to comprehensively characterize the
+    degree of selection against pLoF variants.
   span: s:007
-- approach: ExAC mutational model without methylation correction, coverage correction, or LOFTEE filtering
+- approach: ExAC mutational model without methylation correction, coverage correction,
+    or LOFTEE filtering
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The previous mutational model lacked methylation context, base-level coverage correction,
-    and rigorous variant-level filtering (LOFTEE), so the expected counts were systematically biased and
-    the observed/expected ratio conflated sequencing and annotation artefacts with genuine biological
-    constraint.
+  why_it_failed: The previous mutational model lacked methylation context, base-level
+    coverage correction, and rigorous variant-level filtering (LOFTEE), so the expected
+    counts were systematically biased and the observed/expected ratio conflated sequencing
+    and annotation artefacts with genuine biological constraint.
   span: s:019
 operator_interface:
   requires:
-  - A large population sample (N >> prior state of the art) with uniform quality-controlled variant calls
-  - A mutational model that accounts for local sequence context (e.g., methylation), base-level coverage,
-    and variant-type-specific rates to compute expected counts under neutrality
-  - A rigorous variant-level filtering step (e.g., LOFTEE) that removes annotation artefacts enriched
-    among deleterious variants, validated against orthogonal disease annotations
-  - Per-unit (gene-level) annotation of variant consequence classes with sufficient mutational target
-    size to yield non-trivial expected counts
+  - A large population sample (N >> prior state of the art) with uniform quality-controlled
+    variant calls
+  - A mutational model that accounts for local sequence context (e.g., methylation),
+    base-level coverage, and variant-type-specific rates to compute expected counts
+    under neutrality
+  - A rigorous variant-level filtering step (e.g., LOFTEE) that removes annotation
+    artefacts enriched among deleterious variants, validated against orthogonal disease
+    annotations
+  - Per-unit (gene-level) annotation of variant consequence classes with sufficient
+    mutational target size to yield non-trivial expected counts
   produces:
-  - A continuous per-unit constraint metric (observed/expected upper-bound ratio) placing each unit on
-    a spectrum from fully tolerant to fully intolerant, replacing binary classification
-  - A validated continuous ranking that correlates with orthogonal measures of functional importance (e.g.,
-    lethality, essentiality, interaction count, expression breadth)
-  - A calibrated null expectation per unit under neutrality, enabling downstream enrichment tests in disease
-    or trait contexts
+  - A continuous per-unit constraint metric (observed/expected upper-bound ratio)
+    placing each unit on a spectrum from fully tolerant to fully intolerant, replacing
+    binary classification
+  - A validated continuous ranking that correlates with orthogonal measures of functional
+    importance (e.g., lethality, essentiality, interaction count, expression breadth)
+  - A calibrated null expectation per unit under neutrality, enabling downstream enrichment
+    tests in disease or trait contexts
   conflicts_with:
-  - Units with very small mutational target size where expected counts remain near zero even at large
-    sample sizes, yielding uninformative confidence intervals
-  - Selection pressures acting only on homozygous variants (recessive constraint), which are invisible
-    to heterozygous depletion metrics
-  - Phenotypes manifesting exclusively after reproductive age, where purifying selection is too weak to
-    deplete variants
-  - Populations with strong demographic confounders (bottlenecks, admixture) that inflate or deflate observed
-    counts independent of selection
+  - Units with very small mutational target size where expected counts remain near
+    zero even at large sample sizes, yielding uninformative confidence intervals
+  - Selection pressures acting only on homozygous variants (recessive constraint),
+    which are invisible to heterozygous depletion metrics
+  - Phenotypes manifesting exclusively after reproductive age, where purifying selection
+    is too weak to deplete variants
+  - Populations with strong demographic confounders (bottlenecks, admixture) that
+    inflate or deflate observed counts independent of selection
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce a continuous per-unit constraint spectrum to a single scalar by computing the
-    ratio of observed to mutational-model-expected counts under a null of neutrality, then taking a confidence-bound
-    quantile of that ratio to produce a robust, continuous ranking.
+  abstract_form: 'Reduce a continuous per-unit constraint spectrum to a single scalar
+    by computing the ratio of observed to mutational-model-expected counts under a
+    null of neutrality, then taking a confidence-bound quantile of that ratio to produce
+    a robust, continuous ranking.
 
     '
-  before_state: 'A large population-scale catalogue of deleterious variants annotated per unit (gene),
-    with no principled way to distinguish genuine biological depletion from sequencing or annotation artefacts,
-    and a prior constraint metric that is dichotomous (binary) due to insufficient sample size and an
-    unrefined mutational model.
+  before_state: 'A large population-scale catalogue of deleterious variants annotated
+    per unit (gene), with no principled way to distinguish genuine biological depletion
+    from sequencing or annotation artefacts, and a prior constraint metric that is
+    dichotomous (binary) due to insufficient sample size and an unrefined mutational
+    model.
 
     '
-  obstacle: '(1) Small sample sizes force a binary classification rather than a continuous spectrum because
-    expected counts are too low for stable estimation. (2) Deleterious variant classes are enriched for
-    annotation artefacts (mapping errors, splice-rescue, terminal truncations), inflating observed counts
-    and conflating technical noise with biological signal. (3) A naive mutational model ignoring methylation
-    context and base-level coverage produces systematically biased expected counts, corrupting the observed/expected
-    ratio.
+  obstacle: '(1) Small sample sizes force a binary classification rather than a continuous
+    spectrum because expected counts are too low for stable estimation. (2) Deleterious
+    variant classes are enriched for annotation artefacts (mapping errors, splice-rescue,
+    terminal truncations), inflating observed counts and conflating technical noise
+    with biological signal. (3) A naive mutational model ignoring methylation context
+    and base-level coverage produces systematically biased expected counts, corrupting
+    the observed/expected ratio.
 
     '
-  transformation: 'Three-step reduction: (a) Apply a first-principles variant-level filter (random forest
-    + LOFTEE) to remove artefacts disproportionately among deleterious variants, yielding a high-confidence
-    observed count per unit. (b) Construct a refined mutational model incorporating local sequence context
-    (methylation), base-level coverage correction, and the same variant-level filter to compute a calibrated
-    expected count per unit under neutrality. (c) Compute the observed/expected ratio per unit and take
-    the 90% upper bound of its confidence interval (LOEUF), producing a continuous constraint metric that
-    replaces the prior binary classification.
+  transformation: 'Three-step reduction: (a) Apply a first-principles variant-level
+    filter (random forest + LOFTEE) to remove artefacts disproportionately among deleterious
+    variants, yielding a high-confidence observed count per unit. (b) Construct a
+    refined mutational model incorporating local sequence context (methylation), base-level
+    coverage correction, and the same variant-level filter to compute a calibrated
+    expected count per unit under neutrality. (c) Compute the observed/expected ratio
+    per unit and take the 90% upper bound of its confidence interval (LOEUF), producing
+    a continuous constraint metric that replaces the prior binary classification.
 
     '
-  invariant_exploited: 'Under mutational neutrality, the expected number of deleterious variants per unit
-    is a deterministic function of the unit''s mutational target size, local sequence context, and coverage—these
-    are invariant to selection. Deviation of observed from expected counts therefore isolates the signature
-    of purifying selection. The mutational model is validated by its ability to accurately predict a neutral
-    class of variants (synonymous variants, r = 0.979), confirming that the model captures the relevant
-    mutational processes without confounding selection.
+  invariant_exploited: 'Under mutational neutrality, the expected number of deleterious
+    variants per unit is a deterministic function of the unit''s mutational target
+    size, local sequence context, and coverage—these are invariant to selection. Deviation
+    of observed from expected counts therefore isolates the signature of purifying
+    selection. The mutational model is validated by its ability to accurately predict
+    a neutral class of variants (synonymous variants, r = 0.979), confirming that
+    the model captures the relevant mutational processes without confounding selection.
 
     '
-  cost_paid: 'Requires population-scale sequencing of >100,000 individuals with uniform processing; approximately
-    30% of coding units remain underpowered even at this scale; the metric is sensitive to unit length
-    (shorter units have wider confidence intervals); comprehensive characterization of the most mutable
-    sites would require millions to hundreds of millions of individuals; the metric captures only heterozygous
+  cost_paid: 'Requires population-scale sequencing of >100,000 individuals with uniform
+    processing; approximately 30% of coding units remain underpowered even at this
+    scale; the metric is sensitive to unit length (shorter units have wider confidence
+    intervals); comprehensive characterization of the most mutable sites would require
+    millions to hundreds of millions of individuals; the metric captures only heterozygous
     constraint and is blind to recessive or late-onset selection.
 
     '
   preconditions:
-  - A sufficiently large, quality-controlled population sample to yield non-trivial expected counts for
-    most units of interest
-  - A mutational model validated against a neutral variant class (e.g., synonymous variants) to confirm
-    calibration
-  - A variant-level filtering step that demonstrably removes artefacts enriched among deleterious variants
-    while retaining a high proportion of true disease-causing variants
-  - Uniform variant calling and annotation across all samples to avoid batch effects in observed counts
+  - A sufficiently large, quality-controlled population sample to yield non-trivial
+    expected counts for most units of interest
+  - A mutational model validated against a neutral variant class (e.g., synonymous
+    variants) to confirm calibration
+  - A variant-level filtering step that demonstrably removes artefacts enriched among
+    deleterious variants while retaining a high proportion of true disease-causing
+    variants
+  - Uniform variant calling and annotation across all samples to avoid batch effects
+    in observed counts
   failure_modes:
-  - Units with very small mutational target size where expected counts remain near zero, making the confidence
-    interval on the observed/expected ratio uninformative
-  - Strong demographic confounders (population bottlenecks, recent admixture) that distort observed allele
-    frequencies independently of selection
-  - Genes under purely recessive constraint where heterozygous variants are neutral and the observed/expected
-    ratio remains near 1
-  - Genes with late-onset phenotypes where purifying selection is too weak to deplete variants within
-    the reproductive window
-  - Annotation pipeline changes or transcript model updates that alter variant consequence assignments,
-    breaking comparability across studies
+  - Units with very small mutational target size where expected counts remain near
+    zero, making the confidence interval on the observed/expected ratio uninformative
+  - Strong demographic confounders (population bottlenecks, recent admixture) that
+    distort observed allele frequencies independently of selection
+  - Genes under purely recessive constraint where heterozygous variants are neutral
+    and the observed/expected ratio remains near 1
+  - Genes with late-onset phenotypes where purifying selection is too weak to deplete
+    variants within the reproductive window
+  - Annotation pipeline changes or transcript model updates that alter variant consequence
+    assignments, breaking comparability across studies
 sources:
 - id: PMC-7334197
   title: The mutational constraint spectrum quantified from variation in 141,456 humans
@@ -205,6 +226,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

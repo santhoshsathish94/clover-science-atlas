@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1405.6336
 kind: solved_problem
-title: The origins and concentrations of water, carbon, nitrogen and noble gases on Earth
+title: The origins and concentrations of water, carbon, nitrogen and noble gases on
+  Earth
 year: 2011
 streams:
 - earth-climate
@@ -12,140 +13,156 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d1d88c7a24f56268b5bd0ee94f5e53ec8df79271e8c8e354250e987e12e3a51c
-one_sentence_insight: Earth's water, carbon, nitrogen, and noble gases are broadly chondritic in bulk
-  abundance, with up to ~3000 ppm water and ~500 ppm carbon locked in the solid Earth far higher than
-  previously assumed.
-the_trick: Radiogenic ⁴⁰Ar, produced by ⁴⁰K decay at a known rate throughout Earth's 4.5-billion-year
-  history, serves as a fixed internal tracer whose total budget is independently calculable from potassium
-  abundances. By subtracting the atmospheric and continental ⁴⁰Ar inventories from the total produced,
-  the residual trapped in the silicate Earth calibrates nitrogen via N/⁴⁰Ar ratios, which then anchors
-  carbon via C/N ratios and noble gases via ⁴⁰Ar/³⁶Ar ratios—requiring no assumption about individual
-  mantle reservoir sizes.
-counterfactual: If radiogenic ⁴⁰Ar had fully escaped to space rather than being partially retained in
-  the silicate Earth, the computed mantle volatile contents would collapse to near-zero and the chondritic
-  bulk-Earth abundance pattern would vanish. Without a tracer whose total budget is independently known,
-  no mass-balance approach could reach the full silicate Earth inventory.
+one_sentence_insight: Earth's water, carbon, nitrogen, and noble gases are broadly
+  chondritic in bulk abundance, with up to ~3000 ppm water and ~500 ppm carbon locked
+  in the solid Earth far higher than previously assumed.
+the_trick: Radiogenic ⁴⁰Ar, produced by ⁴⁰K decay at a known rate throughout Earth's
+  4.5-billion-year history, serves as a fixed internal tracer whose total budget is
+  independently calculable from potassium abundances. By subtracting the atmospheric
+  and continental ⁴⁰Ar inventories from the total produced, the residual trapped in
+  the silicate Earth calibrates nitrogen via N/⁴⁰Ar ratios, which then anchors carbon
+  via C/N ratios and noble gases via ⁴⁰Ar/³⁶Ar ratios—requiring no assumption about
+  individual mantle reservoir sizes.
+counterfactual: If radiogenic ⁴⁰Ar had fully escaped to space rather than being partially
+  retained in the silicate Earth, the computed mantle volatile contents would collapse
+  to near-zero and the chondritic bulk-Earth abundance pattern would vanish. Without
+  a tracer whose total budget is independently known, no mass-balance approach could
+  reach the full silicate Earth inventory.
 enabling_conditions:
-- Bulk silicate Earth potassium abundance is well constrained at 280±60 ppm, fixing the total ⁴⁰Ar production
-  budget.
-- The N/⁴⁰Ar ratio (160±40) is consistent across depleted mantle, plume sources, and surface reservoirs,
-  making the mass balance reservoir-size-independent.
-- Atmospheric and continental ⁴⁰Ar inventories are independently measurable, allowing residual subtraction.
-- Multiple independent ratio chains (C/N, C/³He, ⁴⁰Ar/³⁶Ar) provide cross-checks on the anchored abundances.
+- Bulk silicate Earth potassium abundance is well constrained at 280±60 ppm, fixing
+  the total ⁴⁰Ar production budget.
+- The N/⁴⁰Ar ratio (160±40) is consistent across depleted mantle, plume sources, and
+  surface reservoirs, making the mass balance reservoir-size-independent.
+- Atmospheric and continental ⁴⁰Ar inventories are independently measurable, allowing
+  residual subtraction.
+- Multiple independent ratio chains (C/N, C/³He, ⁴⁰Ar/³⁶Ar) provide cross-checks on
+  the anchored abundances.
 problem_structure:
-  objects: Radiogenic ⁴⁰Ar (produced by ⁴⁰K decay), nitrogen, carbon, water (H), noble gases (³⁶Ar, ³He,
-    Ne, Xe), and their molar ratios (N/⁴⁰Ar, C/N, C/³He, ⁴⁰Ar/³⁶Ar) distributed across mantle reservoirs
-    (depleted mantle, bulk mantle, plume sources), atmosphere, and continents.
-  unknown: Total molar abundances and concentrations (ppm) of water, carbon, nitrogen, and noble gases
-    in the bulk silicate Earth and bulk Earth.
-  constraints: 'Volatile elements are incompatible during magmatic processes and degas readily, preventing
-    direct deep-mantle sampling. Isotopic signatures (D/H, ¹⁵N/¹⁴N, Ne isotopes) must match chondritic
-    sources. The ⁴⁰Ar budget must close: total produced minus atmospheric minus continental equals residual
-    in silicate Earth.'
-  objective: Reconstruct the complete volatile inventory of the bulk silicate Earth and bulk Earth via
-    mass balance anchored to a known-budget radiogenic tracer, then verify consistency with chondritic
-    abundance patterns.
-  regime: Planetary-scale geochemistry over 4.5 Ga; bulk silicate Earth (~4×10²⁴ kg) with volatile concentrations
-    in the ppm range; deep mantle reservoirs inaccessible to direct sampling.
-  invariants: Total ⁴⁰Ar produced is fixed by ⁴⁰K abundance and decay constant. N/⁴⁰Ar ratio is invariant
-    across mantle reservoirs. Isotopic ratios (D/H, ¹⁵N/¹⁴N) are conserved fingerprints linking Earth's
-    volatiles to chondritic sources.
+  objects: Radiogenic ⁴⁰Ar (produced by ⁴⁰K decay), nitrogen, carbon, water (H), noble
+    gases (³⁶Ar, ³He, Ne, Xe), and their molar ratios (N/⁴⁰Ar, C/N, C/³He, ⁴⁰Ar/³⁶Ar)
+    distributed across mantle reservoirs (depleted mantle, bulk mantle, plume sources),
+    atmosphere, and continents.
+  unknown: Total molar abundances and concentrations (ppm) of water, carbon, nitrogen,
+    and noble gases in the bulk silicate Earth and bulk Earth.
+  constraints: 'Volatile elements are incompatible during magmatic processes and degas
+    readily, preventing direct deep-mantle sampling. Isotopic signatures (D/H, ¹⁵N/¹⁴N,
+    Ne isotopes) must match chondritic sources. The ⁴⁰Ar budget must close: total
+    produced minus atmospheric minus continental equals residual in silicate Earth.'
+  objective: Reconstruct the complete volatile inventory of the bulk silicate Earth
+    and bulk Earth via mass balance anchored to a known-budget radiogenic tracer,
+    then verify consistency with chondritic abundance patterns.
+  regime: Planetary-scale geochemistry over 4.5 Ga; bulk silicate Earth (~4×10²⁴ kg)
+    with volatile concentrations in the ppm range; deep mantle reservoirs inaccessible
+    to direct sampling.
+  invariants: Total ⁴⁰Ar produced is fixed by ⁴⁰K abundance and decay constant. N/⁴⁰Ar
+    ratio is invariant across mantle reservoirs. Isotopic ratios (D/H, ¹⁵N/¹⁴N) are
+    conserved fingerprints linking Earth's volatiles to chondritic sources.
 failed_attempts:
 - approach: H₂O/Ce ratio estimates from MORB glasses for upper-mantle water content
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: MORB glasses sample only the depleted upper mantle, which represents a small fraction
-    of the total mantle inventory; the deep bulk mantle hosting most Earth's volatile budget is not directly
-    sampleable, so this approach yielded only 50–200 ppm (≤1 ocean mass), an order of magnitude too low.
+  why_it_failed: MORB glasses sample only the depleted upper mantle, which represents
+    a small fraction of the total mantle inventory; the deep bulk mantle hosting most
+    Earth's volatile budget is not directly sampleable, so this approach yielded only
+    50–200 ppm (≤1 ocean mass), an order of magnitude too low.
   span: s:007
-- approach: Hydrodynamic escape of an early atmosphere to explain mantle-atmosphere neon isotopic differences
+- approach: Hydrodynamic escape of an early atmosphere to explain mantle-atmosphere
+    neon isotopic differences
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Hydrodynamic escape would fractionate hydrogen, carbon, and nitrogen isotopes alongside
-    neon, contradicting observed isotopic compositions of those elements; the model cannot simultaneously
-    explain the neon signature without producing unobserved fractionations in other volatile systems.
+  why_it_failed: Hydrodynamic escape would fractionate hydrogen, carbon, and nitrogen
+    isotopes alongside neon, contradicting observed isotopic compositions of those
+    elements; the model cannot simultaneously explain the neon signature without producing
+    unobserved fractionations in other volatile systems.
   span: s:018
 - approach: Incompatible-element budgets to infer deep mantle volatile reservoirs
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Incompatible-element budgets indicated that additional deep reservoirs must exist beyond
-    the depleted mantle, but without a tracer whose total budget is independently known, no mass-balance
-    approach could quantify the full silicate Earth volatile inventory or constrain the sizes of individual
-    reservoirs.
+  why_it_failed: Incompatible-element budgets indicated that additional deep reservoirs
+    must exist beyond the depleted mantle, but without a tracer whose total budget
+    is independently known, no mass-balance approach could quantify the full silicate
+    Earth volatile inventory or constrain the sizes of individual reservoirs.
   span: s:031
 operator_interface:
   requires:
-  - A tracer species whose total production rate is independently calculable from known initial abundance
-    and decay constant over the full system age
-  - At least one measurable, approximately constant ratio between the tracer and each target quantity
-    across all sampled reservoirs
-  - Known or estimable inventories of the tracer in all surface/exchangeable reservoirs to enable residual
-    subtraction
+  - A tracer species whose total production rate is independently calculable from
+    known initial abundance and decay constant over the full system age
+  - At least one measurable, approximately constant ratio between the tracer and each
+    target quantity across all sampled reservoirs
+  - Known or estimable inventories of the tracer in all surface/exchangeable reservoirs
+    to enable residual subtraction
   produces:
-  - Absolute concentration estimates for each target volatile species in the inaccessible bulk reservoir,
-    without requiring knowledge of individual reservoir sizes
-  - A closed mass-balance identity linking all reservoirs, enabling consistency checks and uncertainty
-    propagation
+  - Absolute concentration estimates for each target volatile species in the inaccessible
+    bulk reservoir, without requiring knowledge of individual reservoir sizes
+  - A closed mass-balance identity linking all reservoirs, enabling consistency checks
+    and uncertainty propagation
   conflicts_with:
-  - If the tracer has undergone significant non-internal loss (e.g., escape to space), the residual subtraction
-    overestimates the interior inventory
-  - If the tracer-to-target ratio varies systematically across reservoirs beyond measurement uncertainty,
-    the calibration breaks down
+  - If the tracer has undergone significant non-internal loss (e.g., escape to space),
+    the residual subtraction overestimates the interior inventory
+  - If the tracer-to-target ratio varies systematically across reservoirs beyond measurement
+    uncertainty, the calibration breaks down
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce an unobservable bulk inventory of multiple target quantities to a single measurable
-    tracer whose total production is independently known, then recover each target via empirically calibrated
-    ratios and residual subtraction.
+  abstract_form: 'Reduce an unobservable bulk inventory of multiple target quantities
+    to a single measurable tracer whose total production is independently known, then
+    recover each target via empirically calibrated ratios and residual subtraction.
 
     '
-  before_state: 'A system with multiple inaccessible reservoirs, each containing unknown concentrations
-    of several target quantities. Direct sampling reaches only a small, biased subset of the system. No
-    closed mass-balance equation can be written because the total inventory of each target is unknown
-    and the reservoir geometry/sizes are undetermined.
+  before_state: 'A system with multiple inaccessible reservoirs, each containing unknown
+    concentrations of several target quantities. Direct sampling reaches only a small,
+    biased subset of the system. No closed mass-balance equation can be written because
+    the total inventory of each target is unknown and the reservoir geometry/sizes
+    are undetermined.
 
     '
-  obstacle: 'The target quantities are chemically incompatible with the sampling process—they preferentially
-    partition into a mobile phase that is lost during sampling—so observed concentrations in accessible
-    samples reflect only a small, fractionated subset of the total system. Without an independent anchor,
-    no back-calculation to the bulk is possible.
+  obstacle: 'The target quantities are chemically incompatible with the sampling process—they
+    preferentially partition into a mobile phase that is lost during sampling—so observed
+    concentrations in accessible samples reflect only a small, fractionated subset
+    of the total system. Without an independent anchor, no back-calculation to the
+    bulk is possible.
 
     '
-  transformation: '(1) Compute the total production of a tracer species from its known initial abundance,
-    decay constant, and system age. (2) Subtract known inventories in all accessible/exchangeable reservoirs
-    to obtain the residual tracer in the inaccessible bulk. (3) Apply empirically measured, approximately
-    constant tracer-to-target ratios (calibrated across accessible samples) to convert the residual tracer
-    into absolute target concentrations for each volatile species.
+  transformation: '(1) Compute the total production of a tracer species from its known
+    initial abundance, decay constant, and system age. (2) Subtract known inventories
+    in all accessible/exchangeable reservoirs to obtain the residual tracer in the
+    inaccessible bulk. (3) Apply empirically measured, approximately constant tracer-to-target
+    ratios (calibrated across accessible samples) to convert the residual tracer into
+    absolute target concentrations for each volatile species.
 
     '
-  invariant_exploited: 'The constancy of tracer-to-target molar ratios across diverse reservoirs (a near-invariant
-    of the system), combined with the exact bookkeeping identity that total tracer production equals the
-    sum of all reservoir inventories.
+  invariant_exploited: 'The constancy of tracer-to-target molar ratios across diverse
+    reservoirs (a near-invariant of the system), combined with the exact bookkeeping
+    identity that total tracer production equals the sum of all reservoir inventories.
 
     '
-  cost_paid: 'Uncertainty in the tracer''s initial abundance propagates linearly into all target estimates
-    (±20% in K abundance → ±20% in each volatile). The method assumes no non-internal tracer loss; any
-    early escape inflates all target estimates proportionally. Ratio constancy must hold across reservoirs
-    that may differ in pressure, temperature, and composition.
+  cost_paid: 'Uncertainty in the tracer''s initial abundance propagates linearly into
+    all target estimates (±20% in K abundance → ±20% in each volatile). The method
+    assumes no non-internal tracer loss; any early escape inflates all target estimates
+    proportionally. Ratio constancy must hold across reservoirs that may differ in
+    pressure, temperature, and composition.
 
     '
   preconditions:
-  - A tracer exists whose total production is computable from first principles (known initial abundance,
-    decay constant, system age)
-  - The tracer is retained in the inaccessible reservoir at a measurable level (residual > 0 after surface
-    subtraction)
-  - Tracer-to-target ratios are approximately constant (within stated uncertainty) across all sampled
-    reservoir types
+  - A tracer exists whose total production is computable from first principles (known
+    initial abundance, decay constant, system age)
+  - The tracer is retained in the inaccessible reservoir at a measurable level (residual
+    > 0 after surface subtraction)
+  - Tracer-to-target ratios are approximately constant (within stated uncertainty)
+    across all sampled reservoir types
   - Surface/exchangeable reservoir inventories of the tracer are independently measurable
   failure_modes:
-  - If the tracer has undergone significant early loss to an external sink (e.g., atmospheric escape),
-    the residual is overestimated and all target concentrations are inflated
-  - If tracer-to-target ratios vary systematically between reservoir types beyond measurement precision,
-    the single-ratio calibration introduces unquantifiable bias
-  - If the tracer's initial abundance is poorly constrained, the entire budget inherits that uncertainty
-    with no independent cross-check
+  - If the tracer has undergone significant early loss to an external sink (e.g.,
+    atmospheric escape), the residual is overestimated and all target concentrations
+    are inflated
+  - If tracer-to-target ratios vary systematically between reservoir types beyond
+    measurement precision, the single-ratio calibration introduces unquantifiable
+    bias
+  - If the tracer's initial abundance is poorly constrained, the entire budget inherits
+    that uncertainty with no independent cross-check
 sources:
 - id: ARXIV-1405.6336
-  title: The origins and concentrations of water, carbon, nitrogen and noble gases on Earth
+  title: The origins and concentrations of water, carbon, nitrogen and noble gases
+    on Earth
   url: https://doi.org/10.1016/j.epsl.2011.10.040
 solves:
 - P-the-origins-and-concentrations-of-water-carbon-nitrogen-
@@ -188,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

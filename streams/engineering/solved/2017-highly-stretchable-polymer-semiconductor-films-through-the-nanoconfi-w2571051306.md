@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2571051306
 kind: solved_problem
-title: Highly stretchable polymer semiconductor films through the nanoconfinement effect
+title: Highly stretchable polymer semiconductor films through the nanoconfinement
+  effect
 year: 2017
 streams:
 - engineering
@@ -12,137 +13,150 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: be40e05d11be4e9fb18ae8edd6400f36983de302b8ed27b4103a9fe7fc60adc3
-one_sentence_insight: Confining conjugated polymer chains into sub-50 nm fibers inside an elastomer matrix
-  makes them ductile enough to stretch 100% strain while keeping charge mobility near amorphous-silicon
-  levels.
-the_trick: Blend a high-mobility conjugated polymer with a soft elastomer at roughly 70 wt% elastomer
-  so that phase separation produces a network of nanofibers below 50 nm diameter. At that scale, nanoconfinement
-  lowers the glass transition temperature, reduces elastic modulus, and suppresses large crystallite growth—collectively
-  delaying crack onset—while short-range molecular aggregation is preserved, which is all that charge
-  hopping actually needs.
-counterfactual: Without nanoconfinement, neat thick films of high-mobility conjugated polymers crack catastrophically
-  at low strain and lose mobility by more than three orders of magnitude after just 100 stretching cycles,
-  because unchanged chain packing and dynamics prevent any ductile deformation.
+one_sentence_insight: Confining conjugated polymer chains into sub-50 nm fibers inside
+  an elastomer matrix makes them ductile enough to stretch 100% strain while keeping
+  charge mobility near amorphous-silicon levels.
+the_trick: Blend a high-mobility conjugated polymer with a soft elastomer at roughly
+  70 wt% elastomer so that phase separation produces a network of nanofibers below
+  50 nm diameter. At that scale, nanoconfinement lowers the glass transition temperature,
+  reduces elastic modulus, and suppresses large crystallite growth—collectively delaying
+  crack onset—while short-range molecular aggregation is preserved, which is all that
+  charge hopping actually needs.
+counterfactual: Without nanoconfinement, neat thick films of high-mobility conjugated
+  polymers crack catastrophically at low strain and lose mobility by more than three
+  orders of magnitude after just 100 stretching cycles, because unchanged chain packing
+  and dynamics prevent any ductile deformation.
 enabling_conditions:
-- Surface energies of conjugated polymer and elastomer must be closely matched to force nanoscale phase
-  separation rather than macroscopic demixing.
-- SEBS concentration must be near 70 wt% to produce fiber diameters below 50 nm where nanoconfinement
-  effects dominate.
-- The conjugated polymer must retain short-range aggregation (even with reduced crystallinity) so that
-  charge-hopping pathways survive the mechanical softening.
+- Surface energies of conjugated polymer and elastomer must be closely matched to
+  force nanoscale phase separation rather than macroscopic demixing.
+- SEBS concentration must be near 70 wt% to produce fiber diameters below 50 nm where
+  nanoconfinement effects dominate.
+- The conjugated polymer must retain short-range aggregation (even with reduced crystallinity)
+  so that charge-hopping pathways survive the mechanical softening.
 problem_structure:
-  objects: Thin films of π-conjugated polymer chains (e.g., DPPT-TT) blended with a soft elastomer (SEBS),
-    forming phase-separated nanofiber networks embedded in a compliant matrix on a rubbery substrate.
-  unknown: The blend composition and resulting fiber diameter that simultaneously maximize crack-onset
-    strain and preserve charge-carrier mobility above ~1 cm²/Vs.
-  constraints: Charge mobility requires short-range π-aggregation; mechanical ductility requires low elastic
-    modulus and low Tg; these two demands pull in opposite directions through crystallinity and chain
-    packing. The fiber diameter must stay below ~50 nm for nanoconfinement to activate.
-  objective: Maximize stretchable strain (target >100%) while keeping field-effect mobility comparable
-    to amorphous silicon (~0.5–1.0 cm²/Vs) and maintaining device stability over thousands of deformation
-    cycles.
-  regime: Sub-50 nm confinement regime in thin-film polymer blends, where surface-dominated chain dynamics
-    and suppressed crystallite growth replace bulk behavior.
-  invariants: Short-range intermolecular aggregation (π-stacking order) must be preserved for charge transport;
-    the phase-separated morphology (fiber-in-matrix topology) must remain stable against coarsening over
-    practical device lifetimes.
+  objects: Thin films of π-conjugated polymer chains (e.g., DPPT-TT) blended with
+    a soft elastomer (SEBS), forming phase-separated nanofiber networks embedded in
+    a compliant matrix on a rubbery substrate.
+  unknown: The blend composition and resulting fiber diameter that simultaneously
+    maximize crack-onset strain and preserve charge-carrier mobility above ~1 cm²/Vs.
+  constraints: Charge mobility requires short-range π-aggregation; mechanical ductility
+    requires low elastic modulus and low Tg; these two demands pull in opposite directions
+    through crystallinity and chain packing. The fiber diameter must stay below ~50
+    nm for nanoconfinement to activate.
+  objective: Maximize stretchable strain (target >100%) while keeping field-effect
+    mobility comparable to amorphous silicon (~0.5–1.0 cm²/Vs) and maintaining device
+    stability over thousands of deformation cycles.
+  regime: Sub-50 nm confinement regime in thin-film polymer blends, where surface-dominated
+    chain dynamics and suppressed crystallite growth replace bulk behavior.
+  invariants: Short-range intermolecular aggregation (π-stacking order) must be preserved
+    for charge transport; the phase-separated morphology (fiber-in-matrix topology)
+    must remain stable against coarsening over practical device lifetimes.
 failed_attempts:
-- approach: Molecular design strategies (side-chain engineering, backbone modification) to improve stretchability
+- approach: Molecular design strategies (side-chain engineering, backbone modification)
+    to improve stretchability
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These strategies improve stretchability by loosening chain packing, but that same loosening
-    disrupts the tight π-π stacking and crystallinity required for efficient charge transport, creating
-    an unavoidable trade-off between mechanical compliance and electrical performance.
+  why_it_failed: These strategies improve stretchability by loosening chain packing,
+    but that same loosening disrupts the tight π-π stacking and crystallinity required
+    for efficient charge transport, creating an unavoidable trade-off between mechanical
+    compliance and electrical performance.
   span: s:004
-- approach: Nanowire/nanofibril networks and micro-cracked films using intrinsically ductile materials
+- approach: Nanowire/nanofibril networks and micro-cracked films using intrinsically
+    ductile materials
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These architectures improved strain tolerance but relied on materials already known to
-    be ductile, which inherently possessed low charge-carrier mobilities, so the fundamental mobility
-    ceiling was never raised.
+  why_it_failed: These architectures improved strain tolerance but relied on materials
+    already known to be ductile, which inherently possessed low charge-carrier mobilities,
+    so the fundamental mobility ceiling was never raised.
   span: s:004
-- approach: Blending high-performance brittle conjugated polymers with ductile lower-performance conjugated
-    polymers
+- approach: Blending high-performance brittle conjugated polymers with ductile lower-performance
+    conjugated polymers
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: This blend improved stretchability somewhat, but the polymer chain packing and dynamics
-    remained unchanged at the relevant length scale, so the films still exhibited limited ductility and
-    could not reach 100% strain without cracking.
+  why_it_failed: This blend improved stretchability somewhat, but the polymer chain
+    packing and dynamics remained unchanged at the relevant length scale, so the films
+    still exhibited limited ductility and could not reach 100% strain without cracking.
   span: s:004
 operator_interface:
   requires:
-  - A rigid, high-performance component whose intrinsic brittleness limits strain tolerance
-  - A compliant matrix component with surface energy within a narrow window of the rigid component, enabling
-    nanoscale phase separation rather than macroscopic demixing
-  - A volume fraction of the compliant matrix near a critical threshold that yields feature diameters
-    below a confinement-critical length scale
+  - A rigid, high-performance component whose intrinsic brittleness limits strain
+    tolerance
+  - A compliant matrix component with surface energy within a narrow window of the
+    rigid component, enabling nanoscale phase separation rather than macroscopic demixing
+  - A volume fraction of the compliant matrix near a critical threshold that yields
+    feature diameters below a confinement-critical length scale
   produces:
-  - A composite in which rigid-phase features are confined below the critical dimension, exhibiting reduced
-    elastic modulus, depressed transition temperature, and delayed crack onset while preserving short-range
-    functional order
-  - Mechanical ductility exceeding 100% strain with retained charge-transport or signal-transport performance
-    comparable to the unconfined rigid phase
+  - A composite in which rigid-phase features are confined below the critical dimension,
+    exhibiting reduced elastic modulus, depressed transition temperature, and delayed
+    crack onset while preserving short-range functional order
+  - Mechanical ductility exceeding 100% strain with retained charge-transport or signal-transport
+    performance comparable to the unconfined rigid phase
   conflicts_with:
-  - Surface-energy mismatch between rigid and compliant phases causes macroscopic demixing, destroying
-    both mechanical and functional performance
-  - Compliant-phase fraction far from the critical threshold yields feature diameters too large for confinement
-    effects to activate
-  - Extended thermal or temporal exposure beyond the metastable relaxation window permits coarsening that
-    erases the nanoconfinement morphology
+  - Surface-energy mismatch between rigid and compliant phases causes macroscopic
+    demixing, destroying both mechanical and functional performance
+  - Compliant-phase fraction far from the critical threshold yields feature diameters
+    too large for confinement effects to activate
+  - Extended thermal or temporal exposure beyond the metastable relaxation window
+    permits coarsening that erases the nanoconfinement morphology
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Confining a rigid functional phase into sub-critical-dimension features embedded in
-    a compliant matrix alters intrinsic physical properties—reducing elastic modulus, depressing transition
-    temperature, and increasing ductility—without destroying the short-range order required for the phase''s
-    primary function.
+  abstract_form: 'Confining a rigid functional phase into sub-critical-dimension features
+    embedded in a compliant matrix alters intrinsic physical properties—reducing elastic
+    modulus, depressing transition temperature, and increasing ductility—without destroying
+    the short-range order required for the phase''s primary function.
 
     '
-  before_state: 'A rigid functional material with high intrinsic performance but brittle mechanical response;
-    its chain packing and dynamics are bulk-determined, leading to catastrophic fracture at low strain.
+  before_state: 'A rigid functional material with high intrinsic performance but brittle
+    mechanical response; its chain packing and dynamics are bulk-determined, leading
+    to catastrophic fracture at low strain.
 
     '
-  obstacle: 'The rigid material''s intrinsic brittleness cannot be resolved by molecular-level design
-    alone, because any modification that increases ductility disrupts the tight packing or ordering required
-    for high functional performance—a fundamental trade-off between mechanical compliance and functional
-    output.
+  obstacle: 'The rigid material''s intrinsic brittleness cannot be resolved by molecular-level
+    design alone, because any modification that increases ductility disrupts the tight
+    packing or ordering required for high functional performance—a fundamental trade-off
+    between mechanical compliance and functional output.
 
     '
-  transformation: 'Embed the rigid phase into a compliant matrix at a composition ratio that forces phase
-    separation into features whose characteristic dimension falls below a critical confinement length
-    scale. At this scale, surface-dominated chain dynamics lower the elastic modulus and transition temperature,
-    suppress large-scale ordering, and delay crack nucleation, while short-range functional order (e.g.,
-    aggregation, hopping pathways) is preserved.
+  transformation: 'Embed the rigid phase into a compliant matrix at a composition
+    ratio that forces phase separation into features whose characteristic dimension
+    falls below a critical confinement length scale. At this scale, surface-dominated
+    chain dynamics lower the elastic modulus and transition temperature, suppress
+    large-scale ordering, and delay crack nucleation, while short-range functional
+    order (e.g., aggregation, hopping pathways) is preserved.
 
     '
-  invariant_exploited: 'The inverse relationship between feature dimension and elastic modulus at the
-    nanoscale (confinement-induced softening), combined with the observation that short-range functional
-    order does not require long-range crystallinity—allowing mechanical ductility and functional performance
-    to be decoupled.
+  invariant_exploited: 'The inverse relationship between feature dimension and elastic
+    modulus at the nanoscale (confinement-induced softening), combined with the observation
+    that short-range functional order does not require long-range crystallinity—allowing
+    mechanical ductility and functional performance to be decoupled.
 
     '
-  cost_paid: 'Reduced long-range crystallinity (partial loss of long-range order); a narrow processing
-    window in composition ratio (must be near the critical threshold); metastability of the confined morphology,
-    requiring finite operational lifetime before coarsening erases the benefit.
+  cost_paid: 'Reduced long-range crystallinity (partial loss of long-range order);
+    a narrow processing window in composition ratio (must be near the critical threshold);
+    metastability of the confined morphology, requiring finite operational lifetime
+    before coarsening erases the benefit.
 
     '
   preconditions:
-  - Surface energies of the rigid and compliant phases must be closely matched to ensure nanoscale (not
-    macroscale) phase separation
-  - The compliant-phase volume fraction must be tuned near a critical threshold to produce feature diameters
-    below the confinement-critical length scale
-  - The rigid phase must retain sufficient short-range functional order at reduced crystallinity to sustain
-    its primary performance metric
+  - Surface energies of the rigid and compliant phases must be closely matched to
+    ensure nanoscale (not macroscale) phase separation
+  - The compliant-phase volume fraction must be tuned near a critical threshold to
+    produce feature diameters below the confinement-critical length scale
+  - The rigid phase must retain sufficient short-range functional order at reduced
+    crystallinity to sustain its primary performance metric
   failure_modes:
-  - Surface-energy mismatch leads to macroscopic demixing, destroying both mechanical and functional performance
-  - Compliant-phase fraction too low yields features above the critical dimension, where confinement effects
-    vanish and brittleness persists
-  - Compliant-phase fraction too high dilutes the rigid network below percolation, eliminating functional
-    pathways
-  - Extended exposure beyond the metastable relaxation window permits morphology coarsening, restoring
-    brittle behavior
+  - Surface-energy mismatch leads to macroscopic demixing, destroying both mechanical
+    and functional performance
+  - Compliant-phase fraction too low yields features above the critical dimension,
+    where confinement effects vanish and brittleness persists
+  - Compliant-phase fraction too high dilutes the rigid network below percolation,
+    eliminating functional pathways
+  - Extended exposure beyond the metastable relaxation window permits morphology coarsening,
+    restoring brittle behavior
 sources:
 - id: W2571051306
-  title: Highly stretchable polymer semiconductor films through the nanoconfinement effect
+  title: Highly stretchable polymer semiconductor films through the nanoconfinement
+    effect
   url: https://doi.org/10.1126/science.aah4496
 solves:
 - P-highly-stretchable-polymer-semiconductor-films-through-t
@@ -183,6 +197,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

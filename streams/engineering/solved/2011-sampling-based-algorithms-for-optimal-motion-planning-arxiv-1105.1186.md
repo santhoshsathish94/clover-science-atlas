@@ -12,69 +12,76 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: bea89cc1b4dc05fc0ea8682b241eea25b325e26a0963d224e0e2a7d6dee06d11
-one_sentence_insight: Scaling the connection radius as r_n = γ(log n / n)^(1/d) with sample count makes
-  sampling-based planners provably converge to optimal paths.
-the_trick: The authors connect sampling-based motion planning to random geometric graph theory, showing
-  that a variable connection radius growing with sample count n guarantees both connectivity and sufficient
-  local density to approximate optimal paths. This radius scaling r_n = γ(log n / n)^(1/d) ensures the
-  roadmap edge count stays O(n log n) while the graph becomes dense enough near the optimal path to capture
+one_sentence_insight: Scaling the connection radius as r_n = γ(log n / n)^(1/d) with
+  sample count makes sampling-based planners provably converge to optimal paths.
+the_trick: The authors connect sampling-based motion planning to random geometric
+  graph theory, showing that a variable connection radius growing with sample count
+  n guarantees both connectivity and sufficient local density to approximate optimal
+  paths. This radius scaling r_n = γ(log n / n)^(1/d) ensures the roadmap edge count
+  stays O(n log n) while the graph becomes dense enough near the optimal path to capture
   it, avoiding the combinatorial explosion of fully-connected or fixed-radius variants.
-counterfactual: Without the specific log(n)/n radius scaling, standard PRM and RRT converge almost surely
-  to a suboptimal cost because their fixed or heuristically biased connection rules never produce edges
-  that efficiently approximate the optimal path topology, no matter how many samples are drawn.
+counterfactual: Without the specific log(n)/n radius scaling, standard PRM and RRT
+  converge almost surely to a suboptimal cost because their fixed or heuristically
+  biased connection rules never produce edges that efficiently approximate the optimal
+  path topology, no matter how many samples are drawn.
 enabling_conditions:
 - Configuration space is a bounded subset of Euclidean space (0,1)^d
 - Cost function is monotonic and bounded by total path length
 - Uniform random sampling from the free configuration space
-- Random geometric graph percolation theory applies (connectivity threshold nr^d ≈ log n)
+- Random geometric graph percolation theory applies (connectivity threshold nr^d ≈
+  log n)
 problem_structure:
-  objects: A roadmap or tree built from randomly sampled points in a d-dimensional configuration space,
-    with edges connecting nearby points that satisfy collision-free constraints.
-  unknown: The minimum-cost collision-free path from an initial state to a goal state, represented as
-    a sequence of connected vertices in the sampled graph.
-  constraints: Paths must avoid the obstacle region X_obs; cost function must be monotonic and bounded
-    by path length; samples are drawn uniformly from free space.
-  objective: Prove that the solution cost converges almost surely to the optimal cost as the number of
-    samples n approaches infinity (asymptotic optimality).
-  regime: Asymptotic regime n → ∞ in a bounded d-dimensional space; finite-n performance is not guaranteed
-    to be near-optimal.
-  invariants: The roadmap remains collision-free by construction; edge count scales as O(n log n) under
-    the prescribed radius; probabilistic completeness is maintained throughout.
+  objects: A roadmap or tree built from randomly sampled points in a d-dimensional
+    configuration space, with edges connecting nearby points that satisfy collision-free
+    constraints.
+  unknown: The minimum-cost collision-free path from an initial state to a goal state,
+    represented as a sequence of connected vertices in the sampled graph.
+  constraints: Paths must avoid the obstacle region X_obs; cost function must be monotonic
+    and bounded by path length; samples are drawn uniformly from free space.
+  objective: Prove that the solution cost converges almost surely to the optimal cost
+    as the number of samples n approaches infinity (asymptotic optimality).
+  regime: Asymptotic regime n → ∞ in a bounded d-dimensional space; finite-n performance
+    is not guaranteed to be near-optimal.
+  invariants: The roadmap remains collision-free by construction; edge count scales
+    as O(n log n) under the prescribed radius; probabilistic completeness is maintained
+    throughout.
 failed_attempts:
 - approach: Standard PRM with fixed connection radius
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Standard PRM's fixed connection radius does not scale with sample count, so the roadmap
-    density near the optimal path never becomes sufficient to capture it, and the solution cost converges
-    to a non-optimal value almost surely.
+  why_it_failed: Standard PRM's fixed connection radius does not scale with sample
+    count, so the roadmap density near the optimal path never becomes sufficient to
+    capture it, and the solution cost converges to a non-optimal value almost surely.
   span: s:002
 - approach: Standard RRT with heuristic tree growth
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: RRT relies on heuristics like biasing tree growth toward the goal, but its connection
-    rule does not scale to allow edges that approximate the optimal path efficiently, so it is not asymptotically
-    optimal.
+  why_it_failed: RRT relies on heuristics like biasing tree growth toward the goal,
+    but its connection rule does not scale to allow edges that approximate the optimal
+    path efficiently, so it is not asymptotically optimal.
   span: s:017
 - approach: PRM with k-nearest neighbors (fixed k)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The k-nearest variant of PRM is not necessarily probabilistically complete for small
-    k (e.g., k=1) and is not asymptotically optimal for any fixed k, because a constant neighborhood size
-    cannot capture the shrinking gap to the optimal path as density increases.
+  why_it_failed: The k-nearest variant of PRM is not necessarily probabilistically
+    complete for small k (e.g., k=1) and is not asymptotically optimal for any fixed
+    k, because a constant neighborhood size cannot capture the shrinking gap to the
+    optimal path as density increases.
   span: s:017
 - approach: Simplified PRM (connect all pairs within radius)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: While the simplified PRM achieves asymptotic optimality, its computational cost is prohibitively
-    expensive because connecting all nearby pairs without a controlled scaling law leads to edge counts
-    that grow too rapidly with sample density.
+  why_it_failed: While the simplified PRM achieves asymptotic optimality, its computational
+    cost is prohibitively expensive because connecting all nearby pairs without a
+    controlled scaling law leads to edge counts that grow too rapidly with sample
+    density.
   span: s:017
 - approach: Grid-based graph search (A* on discretized space)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Graph search on grids offers optimality only up to grid resolution, and the running time
-    grows exponentially with the dimensionality of the configuration space, making it infeasible for high-dimensional
-    planning problems.
+  why_it_failed: Graph search on grids offers optimality only up to grid resolution,
+    and the running time grows exponentially with the dimensionality of the configuration
+    space, making it infeasible for high-dimensional planning problems.
   span: s:015
 operator_interface:
   requires:
@@ -87,58 +94,68 @@ operator_interface:
   - O(n log n) edge complexity guarantee
   - Probabilistic completeness (feasible path found a.s. if one exists)
   conflicts_with:
-  - Unbounded or rapidly growing configuration space where uniform sampling density vanishes
-  - Spaces with differential (nonholonomic) constraints not yet embedded into the free-space formulation
-  - Environments with pathological visibility where exponential failure-probability decay does not hold
+  - Unbounded or rapidly growing configuration space where uniform sampling density
+    vanishes
+  - Spaces with differential (nonholonomic) constraints not yet embedded into the
+    free-space formulation
+  - Environments with pathological visibility where exponential failure-probability
+    decay does not hold
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Scale the connectivity radius of a random geometric graph as r_n = gamma * (log n /
-    n)^{1/d} so that the graph is simultaneously connected (percolation threshold) and locally dense enough
-    to approximate optimal paths, while keeping edge count at O(n log n).
+  abstract_form: 'Scale the connectivity radius of a random geometric graph as r_n
+    = gamma * (log n / n)^{1/d} so that the graph is simultaneously connected (percolation
+    threshold) and locally dense enough to approximate optimal paths, while keeping
+    edge count at O(n log n).
 
     '
-  before_state: 'A random geometric graph built from n i.i.d. samples in a bounded d-dimensional space,
-    with a fixed or heuristically chosen connection radius that yields either disconnected components
-    (radius too small) or an explosion of edges (radius too large), and whose solution cost converges
-    to a suboptimal value almost surely.
+  before_state: 'A random geometric graph built from n i.i.d. samples in a bounded
+    d-dimensional space, with a fixed or heuristically chosen connection radius that
+    yields either disconnected components (radius too small) or an explosion of edges
+    (radius too large), and whose solution cost converges to a suboptimal value almost
+    surely.
 
     '
-  obstacle: 'No principled scaling law exists that simultaneously guarantees (a) graph connectivity via
-    percolation, (b) sufficient local edge density to approximate short paths, and (c) sub-quadratic edge
-    complexity — fixed-radius or k-nearest-neighbor rules fail at least one of these as n grows.
+  obstacle: 'No principled scaling law exists that simultaneously guarantees (a) graph
+    connectivity via percolation, (b) sufficient local edge density to approximate
+    short paths, and (c) sub-quadratic edge complexity — fixed-radius or k-nearest-neighbor
+    rules fail at least one of these as n grows.
 
     '
-  transformation: 'Derive the critical radius r_n = gamma * (log n / n)^{1/d} from random geometric graph
-    percolation theory (connectivity threshold nr^d ~ log n), then apply it as a variable connection radius
-    in an incremental or batch graph construction; additionally, rewire each new sample''s neighbors to
-    minimize accumulated cost, converting the graph into an anytime-optimal structure.
+  transformation: 'Derive the critical radius r_n = gamma * (log n / n)^{1/d} from
+    random geometric graph percolation theory (connectivity threshold nr^d ~ log n),
+    then apply it as a variable connection radius in an incremental or batch graph
+    construction; additionally, rewire each new sample''s neighbors to minimize accumulated
+    cost, converting the graph into an anytime-optimal structure.
 
     '
-  invariant_exploited: 'The percolation threshold of random geometric graphs in d dimensions: a graph
-    on n uniform points is connected with high probability when nr^d / log n exceeds a constant, and the
-    cost of the shortest path in a dense enough random graph concentrates around the true geodesic distance
-    as local edge density increases.
+  invariant_exploited: 'The percolation threshold of random geometric graphs in d
+    dimensions: a graph on n uniform points is connected with high probability when
+    nr^d / log n exceeds a constant, and the cost of the shortest path in a dense
+    enough random graph concentrates around the true geodesic distance as local edge
+    density increases.
 
     '
-  cost_paid: 'O(n log n) edge evaluations per construction step (vs. O(n) for fixed-radius PRM); the constant
-    gamma must be tuned to the problem''s free-space volume fraction; optimality is asymptotic (convergence
-    rate depends on dimension and geometry).
+  cost_paid: 'O(n log n) edge evaluations per construction step (vs. O(n) for fixed-radius
+    PRM); the constant gamma must be tuned to the problem''s free-space volume fraction;
+    optimality is asymptotic (convergence rate depends on dimension and geometry).
 
     '
   preconditions:
-  - Configuration space is a bounded, measurable subset of R^d with known dimension d
+  - Configuration space is a bounded, measurable subset of R^d with known dimension
+    d
   - Cost function is monotonic (subpath-closed) and bounded by path length
   - Samples are drawn i.i.d. from a distribution with support covering the free space
   - A deterministic collision/feasibility oracle is available for edge validation
   failure_modes:
-  - In very high dimensions the (log n / n)^{1/d} radius shrinks slowly, requiring exponentially many
-    samples for practical optimality (curse of dimensionality)
-  - Non-uniform or adversarial sampling distributions break the random-geometric-graph percolation analysis,
-    invalidating the radius scaling law
-  - Differential or kinematic constraints on trajectories are not captured by the static geometric graph
-    model, so the rewiring step may produce dynamically infeasible paths
-  - For finite n the solution may remain far from optimal; no finite-sample bound is provided by the asymptotic
-    proof
+  - In very high dimensions the (log n / n)^{1/d} radius shrinks slowly, requiring
+    exponentially many samples for practical optimality (curse of dimensionality)
+  - Non-uniform or adversarial sampling distributions break the random-geometric-graph
+    percolation analysis, invalidating the radius scaling law
+  - Differential or kinematic constraints on trajectories are not captured by the
+    static geometric graph model, so the rewiring step may produce dynamically infeasible
+    paths
+  - For finite n the solution may remain far from optimal; no finite-sample bound
+    is provided by the asymptotic proof
 sources:
 - id: ARXIV-1105.1186
   title: Sampling-based algorithms for optimal motion planning
@@ -184,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

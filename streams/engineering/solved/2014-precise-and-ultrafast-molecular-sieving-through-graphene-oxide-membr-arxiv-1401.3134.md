@@ -12,125 +12,148 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f9a8a514bb7bc3ab17badec32b0a1c9552fb0b4cc76978619ff8c0ed251a1c08
-one_sentence_insight: Hydrated graphene oxide membranes act as precise molecular sieves that block solutes
-  larger than 4.5 Å hydrated radius while letting smaller ions pass thousands of times faster than bulk
-  diffusion predicts.
-the_trick: Fully hydrated GO laminates swell to approximately 13 Å interlayer spacing, yielding an effective
-  pore of approximately 9–10 Å after subtracting the 3.4 Å graphene thickness, which creates a sharply
-  size-selective mesh. Simultaneously, GO capillaries act as "salt sponges," adsorbing salts up to 25%
-  of membrane weight and generating a capillary-like pressure that drives ions through the membrane far
-  faster than concentration-gradient diffusion alone could account for.
-counterfactual: Without water intercalation, GO membranes are vacuum-tight in the dry state and no molecular
-  permeation occurs at all; dissolving the same salts in DMSO instead of water also yields zero detectable
-  permeation, proving that water's special affinity for GO capillaries is essential for both the size-selective
-  mesh and the ultrafast transport mechanism.
+one_sentence_insight: Hydrated graphene oxide membranes act as precise molecular sieves
+  that block solutes larger than 4.5 Å hydrated radius while letting smaller ions
+  pass thousands of times faster than bulk diffusion predicts.
+the_trick: Fully hydrated GO laminates swell to approximately 13 Å interlayer spacing,
+  yielding an effective pore of approximately 9–10 Å after subtracting the 3.4 Å graphene
+  thickness, which creates a sharply size-selective mesh. Simultaneously, GO capillaries
+  act as "salt sponges," adsorbing salts up to 25% of membrane weight and generating
+  a capillary-like pressure that drives ions through the membrane far faster than
+  concentration-gradient diffusion alone could account for.
+counterfactual: Without water intercalation, GO membranes are vacuum-tight in the
+  dry state and no molecular permeation occurs at all; dissolving the same salts in
+  DMSO instead of water also yields zero detectable permeation, proving that water's
+  special affinity for GO capillaries is essential for both the size-selective mesh
+  and the ultrafast transport mechanism.
 enabling_conditions:
 - Full hydration of GO laminates to swell interlayer spacing to approximately 13 Å
-- Controlled membrane thickness (approximately 5 µm) via vacuum filtration through Anodisc alumina supports
-- Presence of water as solvent to activate capillary-like ionic pressure (salt-sponge effect)
-- Functionalized oxidized regions on GO sheets acting as spacers to maintain consistent interlayer distance
+- Controlled membrane thickness (approximately 5 µm) via vacuum filtration through
+  Anodisc alumina supports
+- Presence of water as solvent to activate capillary-like ionic pressure (salt-sponge
+  effect)
+- Functionalized oxidized regions on GO sheets acting as spacers to maintain consistent
+  interlayer distance
 problem_structure:
-  objects: Graphene oxide laminar membranes with hydrated interlayer channels, dissolved ionic and molecular
-    solutes characterized by hydrated radii, and a permeate reservoir on the opposite side.
-  unknown: The sharp size cutoff radius for solute rejection and the physical mechanism governing ion
-    permeation rates through confined nanoscale channels.
-  constraints: Pore size is geometrically bounded by hydrated interlayer spacing minus graphene thickness
-    (approximately 9–10 Å). Charge neutrality must be maintained during co-transport of cations and anions.
-    Water is strictly required as the solvent; dry or non-aqueous conditions eliminate permeation entirely.
-  objective: Demonstrate simultaneous precise molecular sieving (sharp cutoff at approximately 4.5 Å hydrated
-    radius) and ultrafast ion transport (orders of magnitude above bulk diffusion predictions) through
-    a single membrane architecture.
-  regime: Nanoscale confinement regime with two to three monolayers of water between GO sheets, membrane
-    thickness approximately 5 µm, lateral capillary length approximately 1 µm, and steady-state permeation
-    measured over hours to days.
-  invariants: Hydrated interlayer spacing remains approximately 13 Å in aqueous environment. Stoichiometric
-    cation-anion co-transport preserves charge neutrality. Permeation rate is independent of ion charge,
-    confirming purely size-based sieving.
+  objects: Graphene oxide laminar membranes with hydrated interlayer channels, dissolved
+    ionic and molecular solutes characterized by hydrated radii, and a permeate reservoir
+    on the opposite side.
+  unknown: The sharp size cutoff radius for solute rejection and the physical mechanism
+    governing ion permeation rates through confined nanoscale channels.
+  constraints: Pore size is geometrically bounded by hydrated interlayer spacing minus
+    graphene thickness (approximately 9–10 Å). Charge neutrality must be maintained
+    during co-transport of cations and anions. Water is strictly required as the solvent;
+    dry or non-aqueous conditions eliminate permeation entirely.
+  objective: Demonstrate simultaneous precise molecular sieving (sharp cutoff at approximately
+    4.5 Å hydrated radius) and ultrafast ion transport (orders of magnitude above
+    bulk diffusion predictions) through a single membrane architecture.
+  regime: Nanoscale confinement regime with two to three monolayers of water between
+    GO sheets, membrane thickness approximately 5 µm, lateral capillary length approximately
+    1 µm, and steady-state permeation measured over hours to days.
+  invariants: Hydrated interlayer spacing remains approximately 13 Å in aqueous environment.
+    Stoichiometric cation-anion co-transport preserves charge neutrality. Permeation
+    rate is independent of ion charge, confirming purely size-based sieving.
 failed_attempts:
 - approach: Standard bulk diffusion model applied to ion transport through GO capillaries
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Using a typical bulk diffusion coefficient of approximately 10⁻⁵ cm²/s, the standard
-    diffusion model predicted that ions traversing GO capillaries of effective length approximately 5
-    mm would move thousands of times slower than what was actually observed experimentally, and this estimate
-    did not even account for functionalized regions that further narrow the effective water column.
+  why_it_failed: Using a typical bulk diffusion coefficient of approximately 10⁻⁵
+    cm²/s, the standard diffusion model predicted that ions traversing GO capillaries
+    of effective length approximately 5 mm would move thousands of times slower than
+    what was actually observed experimentally, and this estimate did not even account
+    for functionalized regions that further narrow the effective water column.
   span: s:012
-- approach: Confinement-enhanced diffusion (bulk-to-2D transition) as explanation for fast transport
+- approach: Confinement-enhanced diffusion (bulk-to-2D transition) as explanation
+    for fast transport
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Confinement alone could not explain the observed speed, since the change from bulk to
-    two-dimensional water increases the diffusion coefficient by only approximately 50%, which is orders
-    of magnitude short of the anomalously fast permeation rates measured in GO membranes.
+  why_it_failed: Confinement alone could not explain the observed speed, since the
+    change from bulk to two-dimensional water increases the diffusion coefficient
+    by only approximately 50%, which is orders of magnitude short of the anomalously
+    fast permeation rates measured in GO membranes.
   span: s:012
 operator_interface:
   requires:
-  - A lamellar medium whose interlayer spacing can swell to a well-defined hydrated equilibrium value
-  - A solvent with specific affinity for the capillary channels (generic polar solvents insufficient)
-  - A solute population with a measurable size distribution (e.g., hydrated radii) spanning the mesh cutoff
+  - A lamellar medium whose interlayer spacing can swell to a well-defined hydrated
+    equilibrium value
+  - A solvent with specific affinity for the capillary channels (generic polar solvents
+    insufficient)
+  - A solute population with a measurable size distribution (e.g., hydrated radii)
+    spanning the mesh cutoff
   produces:
-  - A sharply size-selective permeation barrier with exponentially sharp cutoff (semi-width ~0.1 Å) at
-    a tunable radius threshold
-  - Steady-state solute flux exceeding bulk-diffusion predictions by orders of magnitude, charge-independent
-    for sub-cutoff species
+  - A sharply size-selective permeation barrier with exponentially sharp cutoff (semi-width
+    ~0.1 Å) at a tunable radius threshold
+  - Steady-state solute flux exceeding bulk-diffusion predictions by orders of magnitude,
+    charge-independent for sub-cutoff species
   conflicts_with:
-  - Dry (unhydrated) state where interlayer spacing collapses and membrane becomes impermeable
-  - Solvent lacking specific capillary affinity for the lamellar medium (e.g., DMSO yields zero permeation)
-  - Confinement narrow enough to support only a single solvent monolayer, causing channel freezing/blockage
+  - Dry (unhydrated) state where interlayer spacing collapses and membrane becomes
+    impermeable
+  - Solvent lacking specific capillary affinity for the lamellar medium (e.g., DMSO
+    yields zero permeation)
+  - Confinement narrow enough to support only a single solvent monolayer, causing
+    channel freezing/blockage
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'A swelling lamellar medium self-regulates its interlayer gap to a fixed hydrated equilibrium,
-    creating a sharp size-selective mesh that admits sub-threshold species while rejecting larger ones,
-    and a capillary solute-concentration effect generates an additional driving force that accelerates
-    admitted-species transport far beyond bulk-diffusion predictions.
+  abstract_form: 'A swelling lamellar medium self-regulates its interlayer gap to
+    a fixed hydrated equilibrium, creating a sharp size-selective mesh that admits
+    sub-threshold species while rejecting larger ones, and a capillary solute-concentration
+    effect generates an additional driving force that accelerates admitted-species
+    transport far beyond bulk-diffusion predictions.
 
     '
-  before_state: 'A stack of impermeable 2D sheets in a dry state with no interstitial transport; solute
-    species of varying sizes in a bulk reservoir separated by the stack.
+  before_state: 'A stack of impermeable 2D sheets in a dry state with no interstitial
+    transport; solute species of varying sizes in a bulk reservoir separated by the
+    stack.
 
     '
-  obstacle: '(1) No known membrane simultaneously achieves a sharp size-selectivity cutoff and ultrafast
-    transport rates; (2) standard bulk-diffusion models underpredict observed flux through confined channels
-    by orders of magnitude, indicating a missing driving force beyond concentration-gradient diffusion.
+  obstacle: '(1) No known membrane simultaneously achieves a sharp size-selectivity
+    cutoff and ultrafast transport rates; (2) standard bulk-diffusion models underpredict
+    observed flux through confined channels by orders of magnitude, indicating a missing
+    driving force beyond concentration-gradient diffusion.
 
     '
-  transformation: 'Solvent intercalation swells the interlayer spacing from a collapsed dry value to a
-    fixed hydrated equilibrium (d_hydrated), yielding an effective mesh size d_pore = d_hydrated − t_sheet.
-    Species with characteristic size below d_pore/2 permeate; larger species are sterically excluded.
-    Simultaneously, preferential solute adsorption into the confined capillaries raises internal solute
-    concentration to near-saturation, generating a capillary-like pressure that drives admitted species
-    through the membrane at rates thousands of times faster than Fickian diffusion through the same geometry
-    would predict.
+  transformation: 'Solvent intercalation swells the interlayer spacing from a collapsed
+    dry value to a fixed hydrated equilibrium (d_hydrated), yielding an effective
+    mesh size d_pore = d_hydrated − t_sheet. Species with characteristic size below
+    d_pore/2 permeate; larger species are sterically excluded. Simultaneously, preferential
+    solute adsorption into the confined capillaries raises internal solute concentration
+    to near-saturation, generating a capillary-like pressure that drives admitted
+    species through the membrane at rates thousands of times faster than Fickian diffusion
+    through the same geometry would predict.
 
     '
-  invariant_exploited: 'The hydrated interlayer spacing is self-regulating and reproducible (fixed by
-    the balance of sheet stiffness, functional-group spacing, and solvent chemical potential), providing
-    a stable, tunable geometric cutoff. Charge-independence of sub-cutoff permeation confirms that the
-    selectivity is purely steric (size-based), not electrostatic.
+  invariant_exploited: 'The hydrated interlayer spacing is self-regulating and reproducible
+    (fixed by the balance of sheet stiffness, functional-group spacing, and solvent
+    chemical potential), providing a stable, tunable geometric cutoff. Charge-independence
+    of sub-cutoff permeation confirms that the selectivity is purely steric (size-based),
+    not electrostatic.
 
     '
-  cost_paid: 'The membrane is functional only in the specific solvent that swells the lamellae; it is
-    impermeable in all other conditions (dry state, non-affinic solvents). Transport rate is coupled to
-    solvent affinity—no universal solvent-independence. Solute selectivity is bounded by the fixed hydrated
-    spacing and cannot be tuned in situ without altering hydration state.
+  cost_paid: 'The membrane is functional only in the specific solvent that swells
+    the lamellae; it is impermeable in all other conditions (dry state, non-affinic
+    solvents). Transport rate is coupled to solvent affinity—no universal solvent-independence.
+    Solute selectivity is bounded by the fixed hydrated spacing and cannot be tuned
+    in situ without altering hydration state.
 
     '
   preconditions:
-  - The lamellar medium must swell to a stable, reproducible interlayer spacing upon solvent exposure
-    (not collapse or exfoliate)
-  - The solvent must have specific thermodynamic affinity for the capillary channels (generic polarity
-    insufficient)
-  - Capillary channels must accommodate at least two solvent monolayers (single-monolayer channels freeze
-    and block transport)
+  - The lamellar medium must swell to a stable, reproducible interlayer spacing upon
+    solvent exposure (not collapse or exfoliate)
+  - The solvent must have specific thermodynamic affinity for the capillary channels
+    (generic polarity insufficient)
+  - Capillary channels must accommodate at least two solvent monolayers (single-monolayer
+    channels freeze and block transport)
   - Solute size distribution must span the mesh cutoff for selectivity to be meaningful
   failure_modes:
-  - In the dry (unhydrated) state, interlayer spacing collapses and the membrane becomes impermeable to
-    all species
-  - Substituting a non-affinic polar solvent for the required solvent eliminates permeation entirely despite
-    similar bulk polarity
-  - Channels narrowed to a single solvent monolayer undergo a freezing transition that blocks even sub-cutoff
-    species
-  - For solutes near the cutoff radius, van der Waals interactions with the sheet surfaces contribute
-    additional rejection beyond pure steric exclusion, blurring the sharp cutoff
+  - In the dry (unhydrated) state, interlayer spacing collapses and the membrane becomes
+    impermeable to all species
+  - Substituting a non-affinic polar solvent for the required solvent eliminates permeation
+    entirely despite similar bulk polarity
+  - Channels narrowed to a single solvent monolayer undergo a freezing transition
+    that blocks even sub-cutoff species
+  - For solutes near the cutoff radius, van der Waals interactions with the sheet
+    surfaces contribute additional rejection beyond pure steric exclusion, blurring
+    the sharp cutoff
 sources:
 - id: ARXIV-1401.3134
   title: Precise and Ultrafast Molecular Sieving Through Graphene Oxide Membranes
@@ -175,6 +198,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

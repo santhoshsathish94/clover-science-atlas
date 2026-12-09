@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1810.03596
 kind: solved_problem
-title: Global regularity for a rapidly rotating constrained convection model of tall columnar structure
-  with weak dissipation
+title: Global regularity for a rapidly rotating constrained convection model of tall
+  columnar structure with weak dissipation
 year: 2018
 streams:
 - earth-climate
@@ -13,144 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f976089e9c43b3b771d7edd0e216a993e7a72fa2c06d5ca8fc325a2f0ede0d9f
-one_sentence_insight: Adding a weak vertical dissipation term and keeping the temperature equation untruncated
-  in a Galerkin-like scheme yields global regularity for a rapidly rotating convection model with only
-  horizontal viscosity.
-the_trick: A weak vertical dissipation ε²∂_zz φ is injected into the vorticity equation, providing just
-  enough control over vertical derivatives that horizontal viscosity alone cannot supply. Simultaneously,
-  the temperature equation is deliberately left as a full PDE (not Fourier-truncated) inside the Galerkin-like
-  iterative scheme, preserving the L^∞_z bound on temperature that is indispensable for closing uniform
+one_sentence_insight: Adding a weak vertical dissipation term and keeping the temperature
+  equation untruncated in a Galerkin-like scheme yields global regularity for a rapidly
+  rotating convection model with only horizontal viscosity.
+the_trick: A weak vertical dissipation ε²∂_zz φ is injected into the vorticity equation,
+  providing just enough control over vertical derivatives that horizontal viscosity
+  alone cannot supply. Simultaneously, the temperature equation is deliberately left
+  as a full PDE (not Fourier-truncated) inside the Galerkin-like iterative scheme,
+  preserving the L^∞_z bound on temperature that is indispensable for closing uniform
   H¹ energy estimates.
-counterfactual: Without the weak vertical dissipation, the vertical derivative terms ∂φ/∂z and ∂w/∂z remain
-  uncontrolled because the regularizing viscosity acts only on horizontal variables, leaving global regularity
-  unknown. Without keeping the temperature equation untruncated, the standard Galerkin projection destroys
-  the L^∞_z control on temperature needed to bound nonlinear terms in the horizontal-gradient estimates.
+counterfactual: Without the weak vertical dissipation, the vertical derivative terms
+  ∂φ/∂z and ∂w/∂z remain uncontrolled because the regularizing viscosity acts only
+  on horizontal variables, leaving global regularity unknown. Without keeping the
+  temperature equation untruncated, the standard Galerkin projection destroys the
+  L^∞_z control on temperature needed to bound nonlinear terms in the horizontal-gradient
+  estimates.
 enabling_conditions:
-- The domain is three-dimensional but the asymptotic reduction (rapid rotation, tall columnar geometry)
-  yields an anisotropic model where horizontal dissipation is strong and vertical structure is the sole
-  bottleneck.
-- The temperature field satisfies a maximum-principle-compatible structure (Agmon's inequality applies
-  to its horizontal average), enabling an L^∞_z bound without vertical viscosity on θ.
-- The divergence-free constraint and the identity (ω, φ) = ‖u‖² hold exactly, allowing energy estimates
-  to close without generating uncontrolled nonlinear terms.
-- The Poincaré inequality on the periodic domain provides a spectral gap that converts the weak vertical
-  dissipation into a usable lower bound.
+- The domain is three-dimensional but the asymptotic reduction (rapid rotation, tall
+  columnar geometry) yields an anisotropic model where horizontal dissipation is strong
+  and vertical structure is the sole bottleneck.
+- The temperature field satisfies a maximum-principle-compatible structure (Agmon's
+  inequality applies to its horizontal average), enabling an L^∞_z bound without vertical
+  viscosity on θ.
+- The divergence-free constraint and the identity (ω, φ) = ‖u‖² hold exactly, allowing
+  energy estimates to close without generating uncontrolled nonlinear terms.
+- The Poincaré inequality on the periodic domain provides a spectral gap that converts
+  the weak vertical dissipation into a usable lower bound.
 problem_structure:
-  objects: A three-dimensional velocity field (u, v, w) on a periodic domain, a stream function φ encoding
-    horizontal velocities, a temperature field θ, and their spatial derivatives in horizontal and vertical
-    directions.
-  unknown: Global-in-time strong solutions (existence, uniqueness, and exponential decay) in the Sobolev
-    space H¹ for the coupled velocity–temperature system.
-  constraints: The velocity field is divergence-free; the regularizing viscosity acts only on horizontal
-    variables (Δ_h); the domain is periodic in horizontal directions and bounded in the vertical; rapid
-    rotation imposes the asymptotic scaling that produces the columnar structure.
-  objective: Prove that strong solutions exist globally in time, are unique, depend continuously on initial
-    data, and decay exponentially in energy.
-  regime: Three-dimensional rapidly rotating Rayleigh–Bénard convection in the tall-columnar asymptotic
-    regime, where the aspect ratio is large and rotation is fast enough to enforce quasi-geostrophic balance.
-  invariants: The L² energy identity for temperature (dissipated by horizontal thermal diffusion and vertical
-    advection); the kinetic energy identity for velocity (dissipated by horizontal viscosity and weak
-    vertical dissipation); the identity (ω, φ) = ‖u‖² linking vorticity and stream function; divergence-free
-    constraint on the horizontal velocity field.
+  objects: A three-dimensional velocity field (u, v, w) on a periodic domain, a stream
+    function φ encoding horizontal velocities, a temperature field θ, and their spatial
+    derivatives in horizontal and vertical directions.
+  unknown: Global-in-time strong solutions (existence, uniqueness, and exponential
+    decay) in the Sobolev space H¹ for the coupled velocity–temperature system.
+  constraints: The velocity field is divergence-free; the regularizing viscosity acts
+    only on horizontal variables (Δ_h); the domain is periodic in horizontal directions
+    and bounded in the vertical; rapid rotation imposes the asymptotic scaling that
+    produces the columnar structure.
+  objective: Prove that strong solutions exist globally in time, are unique, depend
+    continuously on initial data, and decay exponentially in energy.
+  regime: Three-dimensional rapidly rotating Rayleigh–Bénard convection in the tall-columnar
+    asymptotic regime, where the aspect ratio is large and rotation is fast enough
+    to enforce quasi-geostrophic balance.
+  invariants: The L² energy identity for temperature (dissipated by horizontal thermal
+    diffusion and vertical advection); the kinetic energy identity for velocity (dissipated
+    by horizontal viscosity and weak vertical dissipation); the identity (ω, φ) =
+    ‖u‖² linking vorticity and stream function; divergence-free constraint on the
+    horizontal velocity field.
 failed_attempts:
-- approach: Standard Galerkin truncation applied uniformly to all equations (velocity and temperature)
+- approach: Standard Galerkin truncation applied uniformly to all equations (velocity
+    and temperature)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Truncating the temperature equation onto finite Fourier modes destroys the L^∞_z bound
-    on temperature, which is essential for closing the energy estimates in the horizontal-gradient step,
-    making it impossible to absorb the nonlinear coupling terms.
+  why_it_failed: Truncating the temperature equation onto finite Fourier modes destroys
+    the L^∞_z bound on temperature, which is essential for closing the energy estimates
+    in the horizontal-gradient step, making it impossible to absorb the nonlinear
+    coupling terms.
   span: s:024
 - approach: Relying solely on horizontal dissipation (Δ_h) without any vertical regularization
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The equations contain vertical derivative terms ∂φ/∂z and ∂w/∂z that couple all vertical
-    levels, and horizontal viscosity provides no mechanism to bound these vertical derivatives, so the
-    energy estimates cannot be closed and global regularity remains unknown.
+  why_it_failed: The equations contain vertical derivative terms ∂φ/∂z and ∂w/∂z that
+    couple all vertical levels, and horizontal viscosity provides no mechanism to
+    bound these vertical derivatives, so the energy estimates cannot be closed and
+    global regularity remains unknown.
   span: s:004
-- approach: Applying methods developed for the three-dimensional Hasegawa–Mima equations to the inviscid
-    case
+- approach: Applying methods developed for the three-dimensional Hasegawa–Mima equations
+    to the inviscid case
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The three-dimensional Hasegawa–Mima equations share a comparable anisotropic structure,
-    but their well-posedness for the inviscid case remains unsolved, so no existing technique from that
-    family can be transferred to close the estimates here.
+  why_it_failed: The three-dimensional Hasegawa–Mima equations share a comparable
+    anisotropic structure, but their well-posedness for the inviscid case remains
+    unsolved, so no existing technique from that family can be transferred to close
+    the estimates here.
   span: s:007
 operator_interface:
   requires:
-  - A coupled PDE system where dissipation acts only on a subset of variables (horizontal), leaving complementary
-    directions (vertical) unregularized
-  - A constraint or identity linking a derived field to a potential field (e.g., vorticity-stream function
-    relation) enabling energy cancellation of nonlinear terms
-  - A secondary field (e.g., temperature) that can be evolved as a full PDE independently of the primary
-    field's spectral truncation
+  - A coupled PDE system where dissipation acts only on a subset of variables (horizontal),
+    leaving complementary directions (vertical) unregularized
+  - A constraint or identity linking a derived field to a potential field (e.g., vorticity-stream
+    function relation) enabling energy cancellation of nonlinear terms
+  - A secondary field (e.g., temperature) that can be evolved as a full PDE independently
+    of the primary field's spectral truncation
   produces:
-  - Global-in-time uniform H^1 bounds on the primary field independent of approximation index m
-  - Exponential energy decay of all fields under a spectral-gap condition on dissipation parameters
+  - Global-in-time uniform H^1 bounds on the primary field independent of approximation
+    index m
+  - Exponential energy decay of all fields under a spectral-gap condition on dissipation
+    parameters
   - Global existence and uniqueness of strong solutions in the energy space V
   conflicts_with:
-  - Systems where no weak regularization can be added to the uncontrolled direction without altering the
-    physical model
-  - Coupled systems where the secondary field cannot be evolved as a full PDE (e.g., fully spectral or
-    algebraically closed secondary dynamics)
+  - Systems where no weak regularization can be added to the uncontrolled direction
+    without altering the physical model
+  - Coupled systems where the secondary field cannot be evolved as a full PDE (e.g.,
+    fully spectral or algebraically closed secondary dynamics)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A coupled PDE system with anisotropic dissipation is made globally well-posed by (1)
-    adding a weak regularizing term in the uncontrolled direction to the primary field''s evolution equation,
-    and (2) employing a hybrid approximation scheme that truncates the primary field spectrally while
-    evolving the secondary field as a full PDE, then closing energy estimates by induction to yield uniform
+  abstract_form: 'A coupled PDE system with anisotropic dissipation is made globally
+    well-posed by (1) adding a weak regularizing term in the uncontrolled direction
+    to the primary field''s evolution equation, and (2) employing a hybrid approximation
+    scheme that truncates the primary field spectrally while evolving the secondary
+    field as a full PDE, then closing energy estimates by induction to yield uniform
     bounds.
 
     '
-  before_state: 'A coupled multi-field PDE system on a multi-dimensional domain where the regularizing
-    dissipation acts only on a subset of spatial directions, leaving derivative terms in the complementary
-    direction uncontrolled by any viscosity mechanism.
+  before_state: 'A coupled multi-field PDE system on a multi-dimensional domain where
+    the regularizing dissipation acts only on a subset of spatial directions, leaving
+    derivative terms in the complementary direction uncontrolled by any viscosity
+    mechanism.
 
     '
-  obstacle: 'The uncontrolled-direction derivative terms appear unavoidably in nonlinear energy estimates;
-    standard Galerkin truncation of all fields cannot bound the L^∞ norm in the uncontrolled direction
-    for the secondary field, which is essential for closing the energy hierarchy.
+  obstacle: 'The uncontrolled-direction derivative terms appear unavoidably in nonlinear
+    energy estimates; standard Galerkin truncation of all fields cannot bound the
+    L^∞ norm in the uncontrolled direction for the secondary field, which is essential
+    for closing the energy hierarchy.
 
     '
-  transformation: '(1) Add a weak second-order regularizing term (coefficient ε²) in the uncontrolled
-    direction to the primary field''s vorticity-type equation. (2) Construct a hybrid iterative scheme:
-    project the primary field onto finitely many spectral modes (ODE system) while evolving the secondary
-    field as a full PDE at each iteration step. (3) Close the energy estimates by induction using anisotropic
-    interpolation inequalities and Agmon-type bounds, yielding m-independent uniform H^1 estimates.
+  transformation: '(1) Add a weak second-order regularizing term (coefficient ε²)
+    in the uncontrolled direction to the primary field''s vorticity-type equation.
+    (2) Construct a hybrid iterative scheme: project the primary field onto finitely
+    many spectral modes (ODE system) while evolving the secondary field as a full
+    PDE at each iteration step. (3) Close the energy estimates by induction using
+    anisotropic interpolation inequalities and Agmon-type bounds, yielding m-independent
+    uniform H^1 estimates.
 
     '
-  invariant_exploited: 'The algebraic identity (ω, φ) = ‖u‖² linking vorticity to stream function under
-    a divergence-free constraint, which causes nonlinear advection terms to vanish in energy inner products;
-    combined with anisotropic Ladyzhenskaya and Agmon inequalities that exploit the dimensional split
-    between controlled and uncontrolled directions.
+  invariant_exploited: 'The algebraic identity (ω, φ) = ‖u‖² linking vorticity to
+    stream function under a divergence-free constraint, which causes nonlinear advection
+    terms to vanish in energy inner products; combined with anisotropic Ladyzhenskaya
+    and Agmon inequalities that exploit the dimensional split between controlled and
+    uncontrolled directions.
 
     '
-  cost_paid: 'A weak artificial vertical dissipation ε²∂_zz is introduced into the primary equation, which
-    is physically motivated but not present in the original model; the approximation parameter ε must
-    be fixed (not taken to zero) for the estimates to close, so the result applies to the regularized
-    model rather than the original inviscid-in-vertical system.
+  cost_paid: 'A weak artificial vertical dissipation ε²∂_zz is introduced into the
+    primary equation, which is physically motivated but not present in the original
+    model; the approximation parameter ε must be fixed (not taken to zero) for the
+    estimates to close, so the result applies to the regularized model rather than
+    the original inviscid-in-vertical system.
 
     '
   preconditions:
-  - The system possesses a constraint (e.g., divergence-free) enabling a vorticity-potential identity
-    that cancels nonlinear terms in energy estimates
-  - Dissipation is strong enough in at least one subset of directions to control horizontal gradients
-    via anisotropic interpolation
-  - The secondary field's equation admits a full-PDE evolution that preserves L^∞_z control (not reducible
-    to a finite ODE system)
-  - A Poincaré-type inequality holds in the uncontrolled direction (e.g., periodic or bounded domain)
+  - The system possesses a constraint (e.g., divergence-free) enabling a vorticity-potential
+    identity that cancels nonlinear terms in energy estimates
+  - Dissipation is strong enough in at least one subset of directions to control horizontal
+    gradients via anisotropic interpolation
+  - The secondary field's equation admits a full-PDE evolution that preserves L^∞_z
+    control (not reducible to a finite ODE system)
+  - A Poincaré-type inequality holds in the uncontrolled direction (e.g., periodic
+    or bounded domain)
   failure_modes:
-  - Without the weak regularization term, vertical derivative terms cannot be bounded and global regularity
-    remains open
-  - If the secondary field is also truncated to finitely many modes, the L^∞_z bound needed for nonlinear
-    closure is lost
-  - The method does not extend to systems where the nonlinear coupling prevents absorption of uncontrolled-direction
-    terms into available dissipation via anisotropic inequalities
-  - The exponential decay result requires a spectral-gap condition on dissipation parameters that may
-    not hold in all parameter regimes
+  - Without the weak regularization term, vertical derivative terms cannot be bounded
+    and global regularity remains open
+  - If the secondary field is also truncated to finitely many modes, the L^∞_z bound
+    needed for nonlinear closure is lost
+  - The method does not extend to systems where the nonlinear coupling prevents absorption
+    of uncontrolled-direction terms into available dissipation via anisotropic inequalities
+  - The exponential decay result requires a spectral-gap condition on dissipation
+    parameters that may not hold in all parameter regimes
 sources:
 - id: ARXIV-1810.03596
-  title: Global regularity for a rapidly rotating constrained convection model of tall columnar structure
-    with weak dissipation
+  title: Global regularity for a rapidly rotating constrained convection model of
+    tall columnar structure with weak dissipation
   url: https://arxiv.org/abs/1810.03596
 solves:
 - P-global-regularity-for-a-rapidly-rotating-constrained-con
@@ -194,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

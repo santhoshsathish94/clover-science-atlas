@@ -12,112 +12,134 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 36e6d107efe940abad7731c5f0d3d6c6cfce41660da9d7b23e4e9ae61a44ecab
-one_sentence_insight: Shared value becomes rigorous when formalized as a coalition-formation problem whose
-  value functions encode both economic and social utility under multiple-criteria rational optimization.
-the_trick: 'Replace the vague managerial slogan with three formal axioms—coalition formation, sustainability,
-  and consistency—drawn from multiagent systems, utility theory, and multiple-criteria decision making.
-  This converts shared-value claims into testable logical deductions: a model qualifies as shared-value
-  only if it contains a connected coalition, a value function combining at least one economic and one
+one_sentence_insight: Shared value becomes rigorous when formalized as a coalition-formation
+  problem whose value functions encode both economic and social utility under multiple-criteria
+  rational optimization.
+the_trick: 'Replace the vague managerial slogan with three formal axioms—coalition
+  formation, sustainability, and consistency—drawn from multiagent systems, utility
+  theory, and multiple-criteria decision making. This converts shared-value claims
+  into testable logical deductions: a model qualifies as shared-value only if it contains
+  a connected coalition, a value function combining at least one economic and one
   social utility, and a rational method for resolving trade-offs.'
-counterfactual: Without these axioms, shared value remains a broad concept whose definition, measurement,
-  and conflict-resolution rules are unclear, making it impossible to classify economic models as shared-value
-  or non-shared-value through logical deduction.
+counterfactual: Without these axioms, shared value remains a broad concept whose definition,
+  measurement, and conflict-resolution rules are unclear, making it impossible to
+  classify economic models as shared-value or non-shared-value through logical deduction.
 enabling_conditions:
-- Agents and their relationships are representable as an undirected graph with well-defined feasible coalitions.
+- Agents and their relationships are representable as an undirected graph with well-defined
+  feasible coalitions.
 - Agent preferences can be decomposed into distinct economic and social utility functions.
-- A rational multiple-criteria decision-making method exists to combine conflicting objectives within
-  a coalition.
-- Coalition value is defined through a characteristic function evaluated over connected agent sets.
+- A rational multiple-criteria decision-making method exists to combine conflicting
+  objectives within a coalition.
+- Coalition value is defined through a characteristic function evaluated over connected
+  agent sets.
 problem_structure:
-  objects: Agents (firms, suppliers, communities, environment), undirected relationship graphs, feasible
-    coalitions (connected subsets of agents), characteristic functions mapping coalitions to scalar values,
-    economic and social utility functions, and multiple-criteria aggregation operators.
-  unknown: Whether a given economic model qualifies as a shared-value model, and how to compute or bound
-    coalition value under simultaneous economic and social criteria.
-  constraints: Coalitions must contain at least two connected agents (no singletons). Coalition value
-    must include at least one economic utility and at least one social utility (sustainability axiom).
-    Conclusions must be internally derivable by logical deduction and externally testable (consistency
-    axiom). Agents must be connected in the relationship graph to form feasible coalitions.
-  objective: Classify economic models as shared-value or non-shared-value through axiom-based logical
-    deduction, and estimate the impact of shared-value policies in economic terms.
-  regime: Finite-agent coalition-formation regime with multiple simultaneous criteria; no asymptotic or
-    large-sample assumptions required.
-  invariants: Every valid shared-value coalition must be connected, must include at least two agents,
-    and must encode both economic and social utility in its characteristic function. Rational utility
-    maximization within the coalition structure is preserved across all feasible coalition structures.
+  objects: Agents (firms, suppliers, communities, environment), undirected relationship
+    graphs, feasible coalitions (connected subsets of agents), characteristic functions
+    mapping coalitions to scalar values, economic and social utility functions, and
+    multiple-criteria aggregation operators.
+  unknown: Whether a given economic model qualifies as a shared-value model, and how
+    to compute or bound coalition value under simultaneous economic and social criteria.
+  constraints: Coalitions must contain at least two connected agents (no singletons).
+    Coalition value must include at least one economic utility and at least one social
+    utility (sustainability axiom). Conclusions must be internally derivable by logical
+    deduction and externally testable (consistency axiom). Agents must be connected
+    in the relationship graph to form feasible coalitions.
+  objective: Classify economic models as shared-value or non-shared-value through
+    axiom-based logical deduction, and estimate the impact of shared-value policies
+    in economic terms.
+  regime: Finite-agent coalition-formation regime with multiple simultaneous criteria;
+    no asymptotic or large-sample assumptions required.
+  invariants: Every valid shared-value coalition must be connected, must include at
+    least two agents, and must encode both economic and social utility in its characteristic
+    function. Rational utility maximization within the coalition structure is preserved
+    across all feasible coalition structures.
 failed_attempts:
-- approach: Porter and Kramer's original broad formulation allowing policies and operating practices to
-    refer to almost any action
+- approach: Porter and Kramer's original broad formulation allowing policies and operating
+    practices to refer to almost any action
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The original formulation was too broad in scope, covering almost any business action,
-    which made the concept unfalsifiable and unable to distinguish genuine shared-value cases from ordinary
-    aligned-benefit cases.
+  why_it_failed: The original formulation was too broad in scope, covering almost
+    any business action, which made the concept unfalsifiable and unable to distinguish
+    genuine shared-value cases from ordinary aligned-benefit cases.
   span: s:015
-- approach: Citing examples where organizational and social benefits were merely aligned (e.g., reducing
-    packaging costs while reducing environmental impact)
+- approach: Citing examples where organizational and social benefits were merely aligned
+    (e.g., reducing packaging costs while reducing environmental impact)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Aligned-benefit examples do not demonstrate how to decide when economic and social criteria
-    genuinely conflict and pull in different directions, leaving the hard trade-off cases unaddressed.
+  why_it_failed: Aligned-benefit examples do not demonstrate how to decide when economic
+    and social criteria genuinely conflict and pull in different directions, leaving
+    the hard trade-off cases unaddressed.
   span: s:015
-- approach: Existing literature lacking quantitative techniques for measuring economic and societal benefits
+- approach: Existing literature lacking quantitative techniques for measuring economic
+    and societal benefits
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without quantitative measurement techniques, shared-value claims could not be empirically
-    verified or compared, leaving the concept disconnected from testable economic analysis.
+  why_it_failed: Without quantitative measurement techniques, shared-value claims
+    could not be empirically verified or compared, leaving the concept disconnected
+    from testable economic analysis.
   span: s:008
-- approach: Vague and inconsistently defined conceptualizations overlapping with many related concepts
+- approach: Vague and inconsistently defined conceptualizations overlapping with many
+    related concepts
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Shared-value conceptualization was inconsistently defined and operationalized, overlapping
-    with numerous related concepts, which made it impossible to identify when a model truly constitutes
-    a shared-value model versus a related but distinct idea.
+  why_it_failed: Shared-value conceptualization was inconsistently defined and operationalized,
+    overlapping with numerous related concepts, which made it impossible to identify
+    when a model truly constitutes a shared-value model versus a related but distinct
+    idea.
   span: s:006
 operator_interface:
   requires:
   - A set of agents with pairwise connectivity defining feasible coalitions
-  - At least two distinct utility dimensions (one economic, one social) per coalition member
+  - At least two distinct utility dimensions (one economic, one social) per coalition
+    member
   - A rational aggregation rule over multiple criteria for coalition value
   produces:
-  - A testable classification of whether a given model satisfies or violates the shared-value axioms
+  - A testable classification of whether a given model satisfies or violates the shared-value
+    axioms
   - A coalition characteristic function v(S) = g(u_e, u_s) amenable to empirical estimation
   conflicts_with:
   - Singleton coalitions (size-one) violate the coalition-formation axiom
-  - Value functions containing only one utility dimension violate the sustainability axiom
+  - Value functions containing only one utility dimension violate the sustainability
+    axiom
   - Disconnected agent pairs in the relationship graph cannot form feasible coalitions
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Replace an informally defined multi-stakeholder concept with a formal coalition-formation
-    game in which each coalition''s value function must simultaneously encode at least two distinct utility
-    dimensions and decisions are resolved by a rational multi-criteria aggregator, yielding an axiomatic
-    test for whether any given model satisfies the concept.
+  abstract_form: 'Replace an informally defined multi-stakeholder concept with a formal
+    coalition-formation game in which each coalition''s value function must simultaneously
+    encode at least two distinct utility dimensions and decisions are resolved by
+    a rational multi-criteria aggregator, yielding an axiomatic test for whether any
+    given model satisfies the concept.
 
     '
-  before_state: 'A broad, vaguely defined construct that encompasses many possible actions and outcomes
-    but lacks formal agents, a measurable coalition value function, and a rule for resolving conflicts
-    between competing objectives.
+  before_state: 'A broad, vaguely defined construct that encompasses many possible
+    actions and outcomes but lacks formal agents, a measurable coalition value function,
+    and a rule for resolving conflicts between competing objectives.
 
     '
-  obstacle: 'The construct is too broad to be falsifiable or operationalizable—any action can be claimed
-    to satisfy it, and no formal mechanism exists to decide when competing criteria pull in different
-    directions or to classify specific models as satisfying or violating the construct.
+  obstacle: 'The construct is too broad to be falsifiable or operationalizable—any
+    action can be claimed to satisfy it, and no formal mechanism exists to decide
+    when competing criteria pull in different directions or to classify specific models
+    as satisfying or violating the construct.
 
     '
-  transformation: 'Impose three axioms—(1) coalition formation over a connectivity graph, (2) sustainability
-    requiring at least two distinct utility dimensions in every coalition value, and (3) consistency requiring
-    internal logical deduction and external empirical testability—then represent each coalition''s value
-    as a multi-criteria aggregation v(S) = g(u_1, ..., u_k) over rational utility-maximizing agents.
+  transformation: 'Impose three axioms—(1) coalition formation over a connectivity
+    graph, (2) sustainability requiring at least two distinct utility dimensions in
+    every coalition value, and (3) consistency requiring internal logical deduction
+    and external empirical testability—then represent each coalition''s value as a
+    multi-criteria aggregation v(S) = g(u_1, ..., u_k) over rational utility-maximizing
+    agents.
 
     '
-  invariant_exploited: 'The coalition characteristic function in cooperative game theory provides a well-defined
-    algebraic object (a set function on subsets of agents) that can be constrained by axioms and evaluated
-    by rational optimization, turning a vague managerial slogan into a testable mathematical structure.
+  invariant_exploited: 'The coalition characteristic function in cooperative game
+    theory provides a well-defined algebraic object (a set function on subsets of
+    agents) that can be constrained by axioms and evaluated by rational optimization,
+    turning a vague managerial slogan into a testable mathematical structure.
 
     '
-  cost_paid: 'The framework requires specifying the agent graph, choosing utility functions for each dimension,
-    and selecting a multi-criteria aggregation rule; these choices introduce modeling assumptions that
-    must be justified externally, and the axioms exclude certain edge cases (singleton coalitions, single-dimension
+  cost_paid: 'The framework requires specifying the agent graph, choosing utility
+    functions for each dimension, and selecting a multi-criteria aggregation rule;
+    these choices introduce modeling assumptions that must be justified externally,
+    and the axioms exclude certain edge cases (singleton coalitions, single-dimension
     value functions) that may be practically relevant.
 
     '
@@ -126,14 +148,14 @@ operator_card:
   - At least two conceptually distinct utility dimensions that can be separately measured
   - A rational decision-making model (utility maximization) for agents within coalitions
   failure_modes:
-  - Singleton coalitions are excluded by the coalition-formation axiom, so phenomena involving only individual
-    agents cannot be classified
-  - If the value function collapses to a single utility dimension, the sustainability axiom is violated
-    and the construct is inapplicable
-  - If agents are disconnected in the relationship graph, no feasible coalition exists and the framework
-    produces no output
-  - If competing criteria are ignored rather than explicitly aggregated, the consistency axiom is violated
-    and conclusions are neither internally nor externally valid
+  - Singleton coalitions are excluded by the coalition-formation axiom, so phenomena
+    involving only individual agents cannot be classified
+  - If the value function collapses to a single utility dimension, the sustainability
+    axiom is violated and the construct is inapplicable
+  - If agents are disconnected in the relationship graph, no feasible coalition exists
+    and the framework produces no output
+  - If competing criteria are ignored rather than explicitly aggregated, the consistency
+    axiom is violated and conclusions are neither internally nor externally valid
 sources:
 - id: ARXIV-2006.00581
   title: 'Shared value economics: an axiomatic approach'
@@ -179,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

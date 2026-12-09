@@ -12,161 +12,184 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: fd26b8eb3c58f9592bd9d1142bb3ae76e4f919f328674041ac7d00065bd2173b
-one_sentence_insight: Running a single state-of-the-art assimilation system with instrument-specific bias
-  corrections over 55 years of changing observations yields a temporally consistent global reanalysis.
-the_trick: The key mechanism was applying a consistent incremental 4D-Var assimilation system across the
-  entire 55-year period without the aggressive data thinning and cutoff-time constraints of operational
-  systems, while layering instrument-specific bias corrections (RAOBCORE for radiosondes, VarBC for satellite
-  radiances) on top of a dramatically upgraded TL319 forecast model with 60 levels reaching 0.1 hPa. This
-  allowed ingestion of far more observations—twice as many aircraft observations alone—while keeping the
-  analysis physically coherent across radically different observing regimes.
-counterfactual: Without the consistent reanalysis framework, operational thinning would have discarded
-  critical pre-satellite observations and the temporal inhomogeneity from changing instruments would have
-  produced spurious climate trends, undermining research on storm tracks, blocking, the Madden-Julian
-  oscillation, and ENSO.
+one_sentence_insight: Running a single state-of-the-art assimilation system with instrument-specific
+  bias corrections over 55 years of changing observations yields a temporally consistent
+  global reanalysis.
+the_trick: The key mechanism was applying a consistent incremental 4D-Var assimilation
+  system across the entire 55-year period without the aggressive data thinning and
+  cutoff-time constraints of operational systems, while layering instrument-specific
+  bias corrections (RAOBCORE for radiosondes, VarBC for satellite radiances) on top
+  of a dramatically upgraded TL319 forecast model with 60 levels reaching 0.1 hPa.
+  This allowed ingestion of far more observations—twice as many aircraft observations
+  alone—while keeping the analysis physically coherent across radically different
+  observing regimes.
+counterfactual: Without the consistent reanalysis framework, operational thinning
+  would have discarded critical pre-satellite observations and the temporal inhomogeneity
+  from changing instruments would have produced spurious climate trends, undermining
+  research on storm tracks, blocking, the Madden-Julian oscillation, and ENSO.
 enabling_conditions:
-- A single fixed forecast model and assimilation system applied uniformly across all 55 years with no
-  cutoff-time constraint
-- Instrument-specific bias correction pipelines (RAOBCORE v1.4/1.5 for radiosondes, VarBC for satellite
-  radiances) with break detection for instrument changes
-- Removal of preliminary data thinning, especially for aircraft observations, doubling ingested observation
-  counts
-- Background error covariance matrix B scaled up by 80% for the pre-satellite era before 1972 to compensate
-  for sparse observations
-- Improved microwave sounder cloud detection using each instrument's own window channel rather than borrowing
-  from infrared sounders
+- A single fixed forecast model and assimilation system applied uniformly across all
+  55 years with no cutoff-time constraint
+- Instrument-specific bias correction pipelines (RAOBCORE v1.4/1.5 for radiosondes,
+  VarBC for satellite radiances) with break detection for instrument changes
+- Removal of preliminary data thinning, especially for aircraft observations, doubling
+  ingested observation counts
+- Background error covariance matrix B scaled up by 80% for the pre-satellite era
+  before 1972 to compensate for sparse observations
+- Improved microwave sounder cloud detection using each instrument's own window channel
+  rather than borrowing from infrared sounders
 problem_structure:
-  objects: A sequence of atmospheric state vectors x(t) at discrete analysis times, each linked to heterogeneous
-    observations y°(t) of varying type (radiosonde, satellite radiance, aircraft, surface), a nonlinear
-    forecast model M propagating states forward, and observation operators H mapping model space to observation
-    space.
-  unknown: The analysis increment δx at each analysis time, which corrects the background state toward
-    observations while maintaining physical consistency through the model trajectory over a time window.
-  constraints: Observations are heterogeneous, temporally irregular, and subject to instrument-specific
-    biases that can shift abruptly; the observing network density changes by orders of magnitude across
-    decades; the background error covariance B is static and cannot adapt to era-specific observation
-    density; satellite radiances cannot directly constrain surface variables except through the linearized
-    model operator.
-  objective: Minimize the 4D-Var cost function J(δx) = ½ δxᵀ B⁻¹ δx + ½ Σᵢ (dᵢᵒᵇ − Hᵢ M δx)ᵀ R⁻¹ (dᵢᵒᵇ
-    − Hᵢ M δx), balancing background error against observation misfit across all time slots in the assimilation
-    window.
-  regime: A 55-year global atmospheric reanalysis (1958–2012) at TL319 (~55 km) horizontal resolution
-    with 60 vertical levels up to 0.1 hPa, spanning the transition from sparse surface/radiosonde networks
-    to dense satellite constellations.
-  invariants: The forecast model conserves vertically integrated quantities (e.g., water vapor) under
-    non-dissipative conditions via its semi-Lagrangian scheme; the assimilation system uses a fixed model
-    and fixed B matrix throughout, ensuring temporal consistency of the analysis even as the observing
-    system changes.
+  objects: A sequence of atmospheric state vectors x(t) at discrete analysis times,
+    each linked to heterogeneous observations y°(t) of varying type (radiosonde, satellite
+    radiance, aircraft, surface), a nonlinear forecast model M propagating states
+    forward, and observation operators H mapping model space to observation space.
+  unknown: The analysis increment δx at each analysis time, which corrects the background
+    state toward observations while maintaining physical consistency through the model
+    trajectory over a time window.
+  constraints: Observations are heterogeneous, temporally irregular, and subject to
+    instrument-specific biases that can shift abruptly; the observing network density
+    changes by orders of magnitude across decades; the background error covariance
+    B is static and cannot adapt to era-specific observation density; satellite radiances
+    cannot directly constrain surface variables except through the linearized model
+    operator.
+  objective: Minimize the 4D-Var cost function J(δx) = ½ δxᵀ B⁻¹ δx + ½ Σᵢ (dᵢᵒᵇ −
+    Hᵢ M δx)ᵀ R⁻¹ (dᵢᵒᵇ − Hᵢ M δx), balancing background error against observation
+    misfit across all time slots in the assimilation window.
+  regime: A 55-year global atmospheric reanalysis (1958–2012) at TL319 (~55 km) horizontal
+    resolution with 60 vertical levels up to 0.1 hPa, spanning the transition from
+    sparse surface/radiosonde networks to dense satellite constellations.
+  invariants: The forecast model conserves vertically integrated quantities (e.g.,
+    water vapor) under non-dissipative conditions via its semi-Lagrangian scheme;
+    the assimilation system uses a fixed model and fixed B matrix throughout, ensuring
+    temporal consistency of the analysis even as the observing system changes.
 failed_attempts:
-- approach: JRA-25 predecessor reanalysis using T106 resolution with 40 levels, Gaussian grid, Eulerian
-    advection, and simplified radiation schemes
+- approach: JRA-25 predecessor reanalysis using T106 resolution with 40 levels, Gaussian
+    grid, Eulerian advection, and simplified radiation schemes
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The T106 (~110 km) resolution and 40-level vertical grid with radiation schemes treating
-    only H₂O, O₃, and CO₂ (constant at 375 ppmv) lacked the spatial detail and physical completeness needed
-    for a high-quality 55-year record, particularly for upper-atmosphere and trace-gas-sensitive processes.
+  why_it_failed: The T106 (~110 km) resolution and 40-level vertical grid with radiation
+    schemes treating only H₂O, O₃, and CO₂ (constant at 375 ppmv) lacked the spatial
+    detail and physical completeness needed for a high-quality 55-year record, particularly
+    for upper-atmosphere and trace-gas-sensitive processes.
   span: s:017
 - approach: Operational data thinning and one-month bias correction for aircraft observations
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Aggressive thinning discarded the vast majority of available aircraft observations (e.g.,
-    reducing continental US data to one-fiftieth), and bias corrections using only one-month statistics
-    per aircraft identifier failed entirely for older aircraft with unknown identifiers, leaving large
-    uncorrected biases in the ingested data.
+  why_it_failed: Aggressive thinning discarded the vast majority of available aircraft
+    observations (e.g., reducing continental US data to one-fiftieth), and bias corrections
+    using only one-month statistics per aircraft identifier failed entirely for older
+    aircraft with unknown identifiers, leaving large uncorrected biases in the ingested
+    data.
   span: s:004
-- approach: Microwave sounder cloud detection borrowed from infrared HIRS sounder on the same satellite
+- approach: Microwave sounder cloud detection borrowed from infrared HIRS sounder
+    on the same satellite
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Borrowing the cloud detection scheme from the infrared HIRS instrument caused systematic
-    rejection of usable tropospheric microwave observations, creating a discontinuity in data quality
-    between microwave and infrared channels and discarding valuable information in the lower atmosphere.
+  why_it_failed: Borrowing the cloud detection scheme from the infrared HIRS instrument
+    caused systematic rejection of usable tropospheric microwave observations, creating
+    a discontinuity in data quality between microwave and infrared channels and discarding
+    valuable information in the lower atmosphere.
   span: s:006
-- approach: Static background error covariance matrix B applied uniformly across all decades
+- approach: Static background error covariance matrix B applied uniformly across all
+    decades
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The static B matrix was not adjusted for the pre-satellite era when observation density
-    was far lower, making the analysis ill-conditioned in early decades where the background term dominated
-    and observations could not adequately constrain the state, degrading analysis quality before 1979.
+  why_it_failed: The static B matrix was not adjusted for the pre-satellite era when
+    observation density was far lower, making the analysis ill-conditioned in early
+    decades where the background term dominated and observations could not adequately
+    constrain the state, degrading analysis quality before 1979.
   span: s:013
 operator_interface:
   requires:
-  - A heterogeneous stream of noisy observations spanning a long period with non-stationary coverage,
-    density, and instrument characteristics
-  - A forward model (tangent-linear or full) capable of propagating state estimates across observation
-    time slots
+  - A heterogeneous stream of noisy observations spanning a long period with non-stationary
+    coverage, density, and instrument characteristics
+  - A forward model (tangent-linear or full) capable of propagating state estimates
+    across observation time slots
   - A prior covariance operator characterizing background uncertainty, even if approximate
-  - Per-instrument or per-station bias estimates (or a mechanism to derive them from departure statistics)
+  - Per-instrument or per-station bias estimates (or a mechanism to derive them from
+    departure statistics)
   produces:
-  - A spatiotemporally regular, bias-corrected state estimate field over the full observation period with
-    consistent statistical properties
-  - Analysis increments whose magnitude reflects genuine model-observation mismatch rather than instrument
-    artifacts
-  - Per-time-slot diagnostics (departure statistics, increment magnitudes) enabling ongoing quality monitoring
+  - A spatiotemporally regular, bias-corrected state estimate field over the full
+    observation period with consistent statistical properties
+  - Analysis increments whose magnitude reflects genuine model-observation mismatch
+    rather than instrument artifacts
+  - Per-time-slot diagnostics (departure statistics, increment magnitudes) enabling
+    ongoing quality monitoring
   conflicts_with:
-  - When the forward model has large structural errors that cannot be absorbed by the incremental linearization,
-    the variational balance degrades
-  - When observation bias corrections are applied using too-short a reference window, residual biases
-    leak into the analysis
-  - When the prior covariance is held static across eras of radically different observation density, the
-    analysis over-weights or under-weights background in low-data periods
+  - When the forward model has large structural errors that cannot be absorbed by
+    the incremental linearization, the variational balance degrades
+  - When observation bias corrections are applied using too-short a reference window,
+    residual biases leak into the analysis
+  - When the prior covariance is held static across eras of radically different observation
+    density, the analysis over-weights or under-weights background in low-data periods
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'A variational operator minimizes a composite cost function—balancing a prior (background)
-    penalty term against a sum of observation-fit terms propagated through a forward model across multiple
-    time slots—to produce a single temporally consistent state estimate from a heterogeneous, non-stationary
-    stream of noisy observations.
+  abstract_form: 'A variational operator minimizes a composite cost function—balancing
+    a prior (background) penalty term against a sum of observation-fit terms propagated
+    through a forward model across multiple time slots—to produce a single temporally
+    consistent state estimate from a heterogeneous, non-stationary stream of noisy
+    observations.
 
     '
-  before_state: 'A long time series of heterogeneous, noisy observations from multiple instruments with
-    non-stationary coverage, density, and per-instrument biases, plus a prior (background) state estimate
-    with an associated uncertainty covariance.
+  before_state: 'A long time series of heterogeneous, noisy observations from multiple
+    instruments with non-stationary coverage, density, and per-instrument biases,
+    plus a prior (background) state estimate with an associated uncertainty covariance.
 
     '
-  obstacle: 'The observing system changes drastically over time (instrument types, densities, and biases
-    all shift), so any method that treats each observation window independently or applies aggressive
-    thinning will produce temporally inhomogeneous estimates with spurious trends; instrument-specific
-    biases propagate into the long-term record unless explicitly corrected.
+  obstacle: 'The observing system changes drastically over time (instrument types,
+    densities, and biases all shift), so any method that treats each observation window
+    independently or applies aggressive thinning will produce temporally inhomogeneous
+    estimates with spurious trends; instrument-specific biases propagate into the
+    long-term record unless explicitly corrected.
 
     '
-  transformation: 'Construct a cost function J(δx) = ½ δxᵀ B⁻¹ δx + ½ Σᵢ (dᵢ − Hᵢ Mᵢ δx)ᵀ R⁻¹ (dᵢ − Hᵢ
-    Mᵢ δx) over a multi-slot window, where B encodes prior uncertainty (scaled adaptively for low-data
-    eras), R encodes per-instrument error statistics (with bias-corrected departures), M propagates the
-    increment through the forward model to each observation time, and H maps model state to observation
-    space. Minimize J to obtain the analysis increment δx. Apply instrument-specific bias corrections
-    (with break-point detection) to departure statistics before they enter the cost function.
+  transformation: 'Construct a cost function J(δx) = ½ δxᵀ B⁻¹ δx + ½ Σᵢ (dᵢ − Hᵢ
+    Mᵢ δx)ᵀ R⁻¹ (dᵢ − Hᵢ Mᵢ δx) over a multi-slot window, where B encodes prior uncertainty
+    (scaled adaptively for low-data eras), R encodes per-instrument error statistics
+    (with bias-corrected departures), M propagates the increment through the forward
+    model to each observation time, and H maps model state to observation space. Minimize
+    J to obtain the analysis increment δx. Apply instrument-specific bias corrections
+    (with break-point detection) to departure statistics before they enter the cost
+    function.
 
     '
-  invariant_exploited: 'The forward model''s conservation laws (e.g., vertical conservation of water vapor
-    under non-dissipative conditions) and the linearity of the tangent-linear approximation ensure that
-    observations at different times and locations are consistently mapped into a single increment space,
-    allowing the cost function''s gradient to identify a unique optimal correction that respects both
-    prior statistics and the full temporal window of observations.
+  invariant_exploited: 'The forward model''s conservation laws (e.g., vertical conservation
+    of water vapor under non-dissipative conditions) and the linearity of the tangent-linear
+    approximation ensure that observations at different times and locations are consistently
+    mapped into a single increment space, allowing the cost function''s gradient to
+    identify a unique optimal correction that respects both prior statistics and the
+    full temporal window of observations.
 
     '
-  cost_paid: 'Requires running a full forward model over each assimilation window (computationally expensive);
-    the incremental 4D-Var approach mitigates this by linearizing around a background trajectory but introduces
-    linearization error; bias correction requires long reference periods to accumulate sufficient departure
-    statistics; the prior covariance B remains static except for a single scalar scaling, so era-dependent
-    structural mismatches in background error correlations are not fully resolved.
+  cost_paid: 'Requires running a full forward model over each assimilation window
+    (computationally expensive); the incremental 4D-Var approach mitigates this by
+    linearizing around a background trajectory but introduces linearization error;
+    bias correction requires long reference periods to accumulate sufficient departure
+    statistics; the prior covariance B remains static except for a single scalar scaling,
+    so era-dependent structural mismatches in background error correlations are not
+    fully resolved.
 
     '
   preconditions:
-  - A forward model with a usable tangent-linear (or adjoint) approximation over the assimilation window
-    length
-  - Per-instrument or per-station bias estimates derivable from departure statistics against a reference
-    analysis, with sufficient temporal coverage for break detection
-  - A prior covariance matrix B that, while approximate, captures the dominant spatial error correlations
-    of the background state
-  - Observation error covariances R that are reasonably calibrated per instrument type
+  - A forward model with a usable tangent-linear (or adjoint) approximation over the
+    assimilation window length
+  - Per-instrument or per-station bias estimates derivable from departure statistics
+    against a reference analysis, with sufficient temporal coverage for break detection
+  - A prior covariance matrix B that, while approximate, captures the dominant spatial
+    error correlations of the background state
+  - Observation error covariances R that are reasonably calibrated per instrument
+    type
   failure_modes:
-  - Large forward-model structural errors (e.g., missing physics) cause the tangent-linear approximation
-    to break down, producing spurious analysis increments
-  - If bias correction uses too short a reference window or fails to detect instrument changes, residual
-    biases alias into spurious long-term trends
-  - In eras with extremely sparse observations, a static (or only scalar-scaled) B cannot capture the
-    true background error structure, leading to overconfident or under-constrained analyses
-  - Observation operators H that are highly nonlinear (e.g., radiative transfer in cloudy conditions)
-    violate the linearization assumption, degrading the variational balance
+  - Large forward-model structural errors (e.g., missing physics) cause the tangent-linear
+    approximation to break down, producing spurious analysis increments
+  - If bias correction uses too short a reference window or fails to detect instrument
+    changes, residual biases alias into spurious long-term trends
+  - In eras with extremely sparse observations, a static (or only scalar-scaled) B
+    cannot capture the true background error structure, leading to overconfident or
+    under-constrained analyses
+  - Observation operators H that are highly nonlinear (e.g., radiative transfer in
+    cloudy conditions) violate the linearization assumption, degrading the variational
+    balance
 sources:
 - id: W1989120577
   title: 'The JRA-55 Reanalysis: General Specifications and Basic Characteristics'
@@ -215,6 +238,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

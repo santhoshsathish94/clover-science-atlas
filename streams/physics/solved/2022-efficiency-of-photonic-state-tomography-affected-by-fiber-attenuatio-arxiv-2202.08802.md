@@ -12,136 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 57a8dc908fb74dddd133dbf80033a6a96b27a708ce3a92c3f906d8fe32326703
-one_sentence_insight: Fiber attenuation degrades photonic tomography exponentially with distance, but
-  modeling loss as a binomial open-system process lets one precisely predict fidelity collapse.
-the_trick: Map the Beer-Lambert exponential power decay onto a quantum channel using Kraus operators and
-  a GKSL master equation, so that surviving photon counts follow a binomial distribution B(N, exp(-ΛL)).
-  This feeds realistic Poissonian shot noise directly into a tomography simulation, bridging classical
-  attenuation physics and quantum state estimation in one unified framework.
-counterfactual: Without the open-systems mapping, there is no principled way to connect fiber length to
-  the statistical noise in photon counts, making it impossible to predict the distance at which tomography
-  fidelity drops to the maximally-mixed-state floor of approximately 0.5.
+one_sentence_insight: Fiber attenuation degrades photonic tomography exponentially
+  with distance, but modeling loss as a binomial open-system process lets one precisely
+  predict fidelity collapse.
+the_trick: Map the Beer-Lambert exponential power decay onto a quantum channel using
+  Kraus operators and a GKSL master equation, so that surviving photon counts follow
+  a binomial distribution B(N, exp(-ΛL)). This feeds realistic Poissonian shot noise
+  directly into a tomography simulation, bridging classical attenuation physics and
+  quantum state estimation in one unified framework.
+counterfactual: Without the open-systems mapping, there is no principled way to connect
+  fiber length to the statistical noise in photon counts, making it impossible to
+  predict the distance at which tomography fidelity drops to the maximally-mixed-state
+  floor of approximately 0.5.
 enabling_conditions:
-- Beer-Lambert attenuation law provides exponential decay that maps cleanly onto an amplitude-damping
-  quantum channel
-- Binomial distribution of surviving photons allows rigorous injection of shot noise into tomography simulation
-- SIC-POVM measurement basis enables informationally complete state reconstruction via least-squares minimization
-- Open quantum systems formalism (Kraus operators, GKSL equation) unifies decoherence and photon-number
-  statistics
+- Beer-Lambert attenuation law provides exponential decay that maps cleanly onto an
+  amplitude-damping quantum channel
+- Binomial distribution of surviving photons allows rigorous injection of shot noise
+  into tomography simulation
+- SIC-POVM measurement basis enables informationally complete state reconstruction
+  via least-squares minimization
+- Open quantum systems formalism (Kraus operators, GKSL equation) unifies decoherence
+  and photon-number statistics
 problem_structure:
-  objects: Photonic quantum states (single-photon Fock states, entangled qubit and qutrit density matrices),
-    optical fiber channels parameterized by length L and attenuation coefficient α, Kraus operators for
-    the amplitude-damping channel, SIC-POVM measurement operators, and density matrices reconstructed
-    by least-squares tomography.
-  unknown: The functional dependence of average tomography fidelity F_av(L), concurrence C_av(L1,L2),
-    and negativity on fiber length L, photon number N, and attenuation coefficient α — specifically the
-    critical distance at which reconstruction becomes impossible.
-  constraints: Photon loss follows exponential Beer-Lambert decay; surviving photon counts are binomially
-    distributed; measurement counts carry Poissonian shot noise; the density matrix must remain physical
-    (positive semi-definite, trace one); entanglement measures are bounded by known ranges.
-  objective: Quantify how fidelity and entanglement measures degrade as a function of fiber length, identifying
-    the distance threshold where tomography fidelity converges to the maximally-mixed-state value of approximately
-    0.5.
-  regime: Finite-photon-number regime (N ranging from ~10 to hundreds) with fiber lengths from 0 to several
-    hundred kilometers, attenuation coefficients from 0.1 to 0.3 dB/km, where shot noise and exponential
-    loss jointly determine reconstruction quality.
-  invariants: Trace of the density matrix is preserved under the Kraus channel; completeness relation
-    K†K sum equals identity holds; as L approaches infinity the Fock state converges to the vacuum |0><0|;
-    average fidelity converges to approximately 0.5 (the maximally-mixed-state overlap) regardless of
-    initial state or N.
+  objects: Photonic quantum states (single-photon Fock states, entangled qubit and
+    qutrit density matrices), optical fiber channels parameterized by length L and
+    attenuation coefficient α, Kraus operators for the amplitude-damping channel,
+    SIC-POVM measurement operators, and density matrices reconstructed by least-squares
+    tomography.
+  unknown: The functional dependence of average tomography fidelity F_av(L), concurrence
+    C_av(L1,L2), and negativity on fiber length L, photon number N, and attenuation
+    coefficient α — specifically the critical distance at which reconstruction becomes
+    impossible.
+  constraints: Photon loss follows exponential Beer-Lambert decay; surviving photon
+    counts are binomially distributed; measurement counts carry Poissonian shot noise;
+    the density matrix must remain physical (positive semi-definite, trace one); entanglement
+    measures are bounded by known ranges.
+  objective: Quantify how fidelity and entanglement measures degrade as a function
+    of fiber length, identifying the distance threshold where tomography fidelity
+    converges to the maximally-mixed-state value of approximately 0.5.
+  regime: Finite-photon-number regime (N ranging from ~10 to hundreds) with fiber
+    lengths from 0 to several hundred kilometers, attenuation coefficients from 0.1
+    to 0.3 dB/km, where shot noise and exponential loss jointly determine reconstruction
+    quality.
+  invariants: Trace of the density matrix is preserved under the Kraus channel; completeness
+    relation K†K sum equals identity holds; as L approaches infinity the Fock state
+    converges to the vacuum |0><0|; average fidelity converges to approximately 0.5
+    (the maximally-mixed-state overlap) regardless of initial state or N.
 failed_attempts:
 - approach: Ideal-detection tomography assuming all emitted photons reach the detector
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Standard quantum state tomography assumes perfect detection efficiency, which is unrealistic
-    for fiber networks where attenuation can be severe over tens of kilometers, making the model unable
-    to account for the stochastic photon loss that corrupts state estimation.
+  why_it_failed: Standard quantum state tomography assumes perfect detection efficiency,
+    which is unrealistic for fiber networks where attenuation can be severe over tens
+    of kilometers, making the model unable to account for the stochastic photon loss
+    that corrupts state estimation.
   span: s:003
 - approach: Tomography without modeling stochastic photon loss and shot noise
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without modeling the stochastic nature of photon loss, one cannot account for the shot
-    noise arising from Poissonian fluctuations in measured counts, leaving the tomography reconstruction
-    unable to distinguish genuine state information from statistical artifacts.
+  why_it_failed: Without modeling the stochastic nature of photon loss, one cannot
+    account for the shot noise arising from Poissonian fluctuations in measured counts,
+    leaving the tomography reconstruction unable to distinguish genuine state information
+    from statistical artifacts.
   span: s:030
-- approach: Analyses lacking a unified open-quantum-systems description of Fock-state decoherence
+- approach: Analyses lacking a unified open-quantum-systems description of Fock-state
+    decoherence
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior analyses lacked a unified open-quantum-systems framework that simultaneously captures
-    the decoherence of the Fock state and its downstream effect on state estimation fidelity, preventing
-    a bridge between the classical Beer-Lambert law and the quantum-channel formalism.
+  why_it_failed: Prior analyses lacked a unified open-quantum-systems framework that
+    simultaneously captures the decoherence of the Fock state and its downstream effect
+    on state estimation fidelity, preventing a bridge between the classical Beer-Lambert
+    law and the quantum-channel formalism.
   span: s:005
 operator_interface:
   requires:
-  - A quantum state encoded in a discrete-degree-of-freedom Hilbert space (qubit, qutrit, or Fock-state
-    truncation)
-  - A known exponential attenuation law parameterized by decay rate and propagation distance
-  - A tomographic measurement basis with known POVM elements and a Born-rule forward model
+  - A quantum state encoded in a discrete-degree-of-freedom Hilbert space (qubit,
+    qutrit, or Fock-state truncation)
+  - A known exponential attenuation law parameterized by decay rate and propagation
+    distance
+  - A tomographic measurement basis with known POVM elements and a Born-rule forward
+    model
   - An initial photon number N setting the ensemble size per measurement setting
   produces:
-  - A reconstructed density matrix whose fidelity to the true state degrades predictably with propagation
-    distance
+  - A reconstructed density matrix whose fidelity to the true state degrades predictably
+    with propagation distance
   - A critical distance threshold beyond which average fidelity converges to the maximally-mixed-state
     floor (~0.5)
-  - Entanglement measures (concurrence, negativity) as explicit functions of distance and attenuation
-    coefficient
+  - Entanglement measures (concurrence, negativity) as explicit functions of distance
+    and attenuation coefficient
   conflicts_with:
-  - When N is too small (e.g., N <= 10), Poissonian shot noise dominates even at zero loss, making reconstruction
-    unreliable regardless of channel quality
-  - When the attenuation law is non-exponential (e.g., nonlinear or wavelength-dependent loss), the binomial
-    survival model and Kraus decomposition no longer apply
+  - When N is too small (e.g., N <= 10), Poissonian shot noise dominates even at zero
+    loss, making reconstruction unreliable regardless of channel quality
+  - When the attenuation law is non-exponential (e.g., nonlinear or wavelength-dependent
+    loss), the binomial survival model and Kraus decomposition no longer apply
 operator_card:
   operator_class: error_correction_or_channel_polarization
-  abstract_form: 'Map a classical exponential decay law onto a quantum channel (Kraus operators + GKSL
-    master equation) so that stochastic resource loss follows a binomial distribution, then inject the
-    resulting count statistics as Poissonian noise into a tomographic reconstruction pipeline to quantify
-    fidelity collapse as a function of propagation distance.
+  abstract_form: 'Map a classical exponential decay law onto a quantum channel (Kraus
+    operators + GKSL master equation) so that stochastic resource loss follows a binomial
+    distribution, then inject the resulting count statistics as Poissonian noise into
+    a tomographic reconstruction pipeline to quantify fidelity collapse as a function
+    of propagation distance.
 
     '
-  before_state: 'A quantum state encoded in a finite-dimensional Hilbert space, assumed to reach the detector
-    with unit efficiency; tomography proceeds under ideal detection with no stochastic count fluctuations.
+  before_state: 'A quantum state encoded in a finite-dimensional Hilbert space, assumed
+    to reach the detector with unit efficiency; tomography proceeds under ideal detection
+    with no stochastic count fluctuations.
 
     '
-  obstacle: 'Classical exponential attenuation (Beer-Lambert law) is disconnected from the quantum-channel
-    formalism, so there is no principled way to propagate the state through a lossy medium while simultaneously
-    accounting for the Poissonian shot noise that arises when fewer discrete resources survive, making
-    it impossible to predict the distance at which reconstruction fidelity hits the maximally-mixed-state
+  obstacle: 'Classical exponential attenuation (Beer-Lambert law) is disconnected
+    from the quantum-channel formalism, so there is no principled way to propagate
+    the state through a lossy medium while simultaneously accounting for the Poissonian
+    shot noise that arises when fewer discrete resources survive, making it impossible
+    to predict the distance at which reconstruction fidelity hits the maximally-mixed-state
     floor.
 
     '
-  transformation: '(1) Reinterpret the exponential decay exponent as a single-resource survival probability,
-    yielding a two-outcome Kraus decomposition identical to amplitude damping. (2) Generalize to N resources
-    via the binomial distribution B(N, p_survival), producing a diagonal Fock-state density matrix and
-    a generalized GKSL master equation with ladder jump operators. (3) Feed the attenuated resource count
-    into a Poisson-sampled forward model (Born rule expectation → Poisson draw), then reconstruct the
-    density matrix by least-squares minimization and evaluate fidelity/entanglement measures as functions
-    of distance.
+  transformation: '(1) Reinterpret the exponential decay exponent as a single-resource
+    survival probability, yielding a two-outcome Kraus decomposition identical to
+    amplitude damping. (2) Generalize to N resources via the binomial distribution
+    B(N, p_survival), producing a diagonal Fock-state density matrix and a generalized
+    GKSL master equation with ladder jump operators. (3) Feed the attenuated resource
+    count into a Poisson-sampled forward model (Born rule expectation → Poisson draw),
+    then reconstruct the density matrix by least-squares minimization and evaluate
+    fidelity/entanglement measures as functions of distance.
 
     '
-  invariant_exploited: 'The completeness relation of Kraus operators (K†K sum = I) guarantees trace preservation,
-    ensuring the output remains a valid density matrix; the binomial thinning of N independent Bernoulli
-    trials preserves the product structure of i.i.d. survival events, allowing the many-photon channel
-    to factorize into a single-photon channel raised to the N-th tensor power.
+  invariant_exploited: 'The completeness relation of Kraus operators (K†K sum = I)
+    guarantees trace preservation, ensuring the output remains a valid density matrix;
+    the binomial thinning of N independent Bernoulli trials preserves the product
+    structure of i.i.d. survival events, allowing the many-photon channel to factorize
+    into a single-photon channel raised to the N-th tensor power.
 
     '
-  cost_paid: 'Exponential fidelity decay with propagation distance — information is irreversibly lost
-    at a rate governed by the attenuation coefficient; additionally, small initial resource counts amplify
-    Poissonian shot noise, degrading reconstruction quality even at zero loss, and the least-squares reconstruction
-    becomes increasingly ill-conditioned as the effective sample size shrinks.
+  cost_paid: 'Exponential fidelity decay with propagation distance — information is
+    irreversibly lost at a rate governed by the attenuation coefficient; additionally,
+    small initial resource counts amplify Poissonian shot noise, degrading reconstruction
+    quality even at zero loss, and the least-squares reconstruction becomes increasingly
+    ill-conditioned as the effective sample size shrinks.
 
     '
   preconditions:
-  - Attenuation follows a single-exponential (Beer-Lambert) law with constant decay rate per unit length
-  - The quantum state lives in a finite-dimensional truncated Hilbert space (Fock cutoff)
+  - Attenuation follows a single-exponential (Beer-Lambert) law with constant decay
+    rate per unit length
+  - The quantum state lives in a finite-dimensional truncated Hilbert space (Fock
+    cutoff)
   - Measurement settings form a tomographically complete POVM (e.g., SIC-POVM)
-  - Initial resource count N is large enough that shot noise does not dominate at zero loss
+  - Initial resource count N is large enough that shot noise does not dominate at
+    zero loss
   failure_modes:
-  - When N is very small, Poissonian fluctuations in measured counts overwhelm the signal, causing fidelity
-    to remain poor and highly scattered even at zero propagation distance
-  - When attenuation is non-exponential (nonlinear, wavelength-dependent, or multi-segment with varying
-    coefficients), the binomial survival model and the simple Kraus decomposition break down
-  - Beyond the critical distance where average fidelity converges to ~0.5 (maximally mixed state), the
-    reconstruction carries no information about the input state regardless of algorithmic improvements
+  - When N is very small, Poissonian fluctuations in measured counts overwhelm the
+    signal, causing fidelity to remain poor and highly scattered even at zero propagation
+    distance
+  - When attenuation is non-exponential (nonlinear, wavelength-dependent, or multi-segment
+    with varying coefficients), the binomial survival model and the simple Kraus decomposition
+    break down
+  - Beyond the critical distance where average fidelity converges to ~0.5 (maximally
+    mixed state), the reconstruction carries no information about the input state
+    regardless of algorithmic improvements
 sources:
 - id: ARXIV-2202.08802
   title: Efficiency of photonic state tomography affected by fiber attenuation
@@ -190,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

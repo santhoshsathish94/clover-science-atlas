@@ -12,129 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 9a9d5ab1d680ae2b64492e3fd240309495e1b91a2a5f6d7b51018cdfc70c616c
-one_sentence_insight: In a networked linear-regression pipeline where each agent sees only a subset of
-  features and passes only its prediction forward, the excess MSE on an M-covered path of depth D is constant
-  for D.
-the_trick: 'Feed the pigeonhole argument its own output: split the path in half, use induction to get
-  O(M²/D) at the midpoint, then the drop over the second half is bounded by that (not a constant), so
-  pigeonhole finds a block with drop O(M³/D²), and the block bound O(√(Mε)) closes the induction at O(M²/D).
-  For the lower bound, a new rotating-signal construction with M features whose signal direction rotates
-  by a small angle per agent forces each agent to remove only O(1/D) of the remaining error, achieving
-  Ω(M²/D) for D ≥ M².'
-counterfactual: Without the self-referential induction, the original argument caps the total error drop
-  at a constant (the first agent's excess error), which forces pigeonhole to find only O(M/D) drop per
-  block and yields the weaker O(M/√D) rate. Without the rotating-signal construction, no lower bound existed
-  for D ≥ M², leaving the large-depth regime completely open.
+one_sentence_insight: In a networked linear-regression pipeline where each agent sees
+  only a subset of features and passes only its prediction forward, the excess MSE
+  on an M-covered path of depth D is constant for D.
+the_trick: 'Feed the pigeonhole argument its own output: split the path in half, use
+  induction to get O(M²/D) at the midpoint, then the drop over the second half is
+  bounded by that (not a constant), so pigeonhole finds a block with drop O(M³/D²),
+  and the block bound O(√(Mε)) closes the induction at O(M²/D). For the lower bound,
+  a new rotating-signal construction with M features whose signal direction rotates
+  by a small angle per agent forces each agent to remove only O(1/D) of the remaining
+  error, achieving Ω(M²/D) for D ≥ M².'
+counterfactual: Without the self-referential induction, the original argument caps
+  the total error drop at a constant (the first agent's excess error), which forces
+  pigeonhole to find only O(M/D) drop per block and yields the weaker O(M/√D) rate.
+  Without the rotating-signal construction, no lower bound existed for D ≥ M², leaving
+  the large-depth regime completely open.
 enabling_conditions:
-- M-coverage condition — every block of M consecutive agents on the path collectively sees all raw features
-- Error monotonicity — excess MSE is non-increasing along the path, enabling pigeonhole and induction
-  arguments
-- Block-to-excess-error bridge — a drop of ε over a block of M agents yields excess error O(√(Mε)), linking
-  local drops to global error
-- Joint Gaussianity of features — required for the classification transfer (orthogonality implies independence)
-- Depth-dependent distribution — the Ω(M²/D) lower-bound construction requires the distribution to depend
-  on D; no fixed distribution can witness a polynomial lower bound at every depth
+- M-coverage condition — every block of M consecutive agents on the path collectively
+  sees all raw features
+- Error monotonicity — excess MSE is non-increasing along the path, enabling pigeonhole
+  and induction arguments
+- Block-to-excess-error bridge — a drop of ε over a block of M agents yields excess
+  error O(√(Mε)), linking local drops to global error
+- Joint Gaussianity of features — required for the classification transfer (orthogonality
+  implies independence)
+- Depth-dependent distribution — the Ω(M²/D) lower-bound construction requires the
+  distribution to depend on D; no fixed distribution can witness a polynomial lower
+  bound at every depth
 problem_structure:
-  objects: A directed acyclic graph of N agents, each agent A_i seeing a subset S_i ⊆ [d] of raw features
-    and the predictions of its parents, fitting a linear predictor minimizing mean squared error, and
-    passing its prediction forward. The benchmark is the full-feature learner f* that sees all raw features.
-  unknown: The exact rate of excess MSE decay — MSE(f_N) − MSE(f*) — as a function of path depth D and
-    coverage parameter M, for M-covered paths.
-  constraints: 'M-coverage: every block of M consecutive agents on the path collectively observes all
-    raw features. Each agent is information-limited to its own feature subset plus parent predictions.
-    Excess error is non-increasing along the path. The full-feature learner achieves zero MSE (linear
-    model with realizable label).'
-  objective: Prove tight upper and lower bounds on excess MSE as functions of D and M, establishing the
-    correct asymptotic rate Θ(M²/D) for D ≥ M² and constant for D < M².
-  regime: 'Asymptotic in path depth D relative to coverage M. Two regimes: D < M² (constant excess error)
-    and D ≥ M² (polynomial decay Θ(M²/D)). The lower-bound construction for D ≥ M² requires the feature
-    distribution to depend on D.'
-  invariants: Excess MSE is non-increasing along the path. For any fixed distribution with finitely many
-    features, excess error contracts geometrically at rate q < 1 per block of M agents. The block-to-excess-error
-    bridge O(√(Mε)) is invariant across the argument.
+  objects: A directed acyclic graph of N agents, each agent A_i seeing a subset S_i
+    ⊆ [d] of raw features and the predictions of its parents, fitting a linear predictor
+    minimizing mean squared error, and passing its prediction forward. The benchmark
+    is the full-feature learner f* that sees all raw features.
+  unknown: The exact rate of excess MSE decay — MSE(f_N) − MSE(f*) — as a function
+    of path depth D and coverage parameter M, for M-covered paths.
+  constraints: 'M-coverage: every block of M consecutive agents on the path collectively
+    observes all raw features. Each agent is information-limited to its own feature
+    subset plus parent predictions. Excess error is non-increasing along the path.
+    The full-feature learner achieves zero MSE (linear model with realizable label).'
+  objective: Prove tight upper and lower bounds on excess MSE as functions of D and
+    M, establishing the correct asymptotic rate Θ(M²/D) for D ≥ M² and constant for
+    D < M².
+  regime: 'Asymptotic in path depth D relative to coverage M. Two regimes: D < M²
+    (constant excess error) and D ≥ M² (polynomial decay Θ(M²/D)). The lower-bound
+    construction for D ≥ M² requires the feature distribution to depend on D.'
+  invariants: Excess MSE is non-increasing along the path. For any fixed distribution
+    with finitely many features, excess error contracts geometrically at rate q <
+    1 per block of M agents. The block-to-excess-error bridge O(√(Mε)) is invariant
+    across the argument.
 failed_attempts:
-- approach: Original pigeonhole upper-bound argument capping total error drop at a constant
+- approach: Original pigeonhole upper-bound argument capping total error drop at a
+    constant
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The original argument bounded the total error drop over the entire path by a constant
-    (the first agent's excess error, depending only on coefficient norm and feature second moment). Pigeonhole
-    then found a block with drop O(M/D), and the block bound O(√(Mε)) yielded only O(M/√D). The constant
-    cap on total drop was the structural ceiling — pigeonhole could not find a smaller per-block drop
-    because the total was already bounded by a constant, leaving the gap between O(M/√D) and Ω(M/D) unresolved.
+  why_it_failed: The original argument bounded the total error drop over the entire
+    path by a constant (the first agent's excess error, depending only on coefficient
+    norm and feature second moment). Pigeonhole then found a block with drop O(M/D),
+    and the block bound O(√(Mε)) yielded only O(M/√D). The constant cap on total drop
+    was the structural ceiling — pigeonhole could not find a smaller per-block drop
+    because the total was already bounded by a constant, leaving the gap between O(M/√D)
+    and Ω(M/D) unresolved.
   span: s:015
 - approach: Cyclic lower-bound construction achieving only Ω(M/D)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The cyclic example — where k features are built from k independent Gaussians via X₁ =
-    z₁, Xᵢ = zᵢ − zᵢ₋₁, and the label is Y = zₖ — only achieved Ω(M/D), which is far below the O(M/√D)
-    upper bound. Moreover, the construction only tested D < M² (since D = pk with p ≤ k−1 and M = k),
-    leaving the regime D ≥ M² completely open with no construction at all.
+  why_it_failed: The cyclic example — where k features are built from k independent
+    Gaussians via X₁ = z₁, Xᵢ = zᵢ − zᵢ₋₁, and the label is Y = zₖ — only achieved
+    Ω(M/D), which is far below the O(M/√D) upper bound. Moreover, the construction
+    only tested D < M² (since D = pk with p ≤ k−1 and M = k), leaving the regime D
+    ≥ M² completely open with no construction at all.
   span: s:017
 operator_interface:
   requires:
-  - A directed acyclic information pipeline where each agent sees a strict subset of input features and
-    passes forward only a compressed prediction
-  - An M-coverage condition guaranteeing every window of M consecutive agents collectively spans all features
-  - A quadratic loss (or a loss transferable via orthogonality-to-independence under joint Gaussianity)
+  - A directed acyclic information pipeline where each agent sees a strict subset
+    of input features and passes forward only a compressed prediction
+  - An M-coverage condition guaranteeing every window of M consecutive agents collectively
+    spans all features
+  - A quadratic loss (or a loss transferable via orthogonality-to-independence under
+    joint Gaussianity)
   - Bounded second moments of features and target
   produces:
-  - Tight Θ(M²/D) excess-error rate for D ≥ M² and constant rate for D < M² on M-covered paths
-  - Geometric contraction guarantee q^{⌊D/M⌋} for any fixed distribution with finitely many features
+  - Tight Θ(M²/D) excess-error rate for D ≥ M² and constant rate for D < M² on M-covered
+    paths
+  - Geometric contraction guarantee q^{⌊D/M⌋} for any fixed distribution with finitely
+    many features
   - Classification-to-regression transfer bound under joint Gaussianity
   conflicts_with:
-  - Non-Gaussian feature distributions where orthogonality does not imply independence (breaks classification
-    transfer)
+  - Non-Gaussian feature distributions where orthogonality does not imply independence
+    (breaks classification transfer)
   - Paths that are not M-covered (no window of M agents sees all features)
-  - Unbounded feature or target moments (geometric contraction proof requires finitely many feature-subset
-    tuples with bounded second moments)
+  - Unbounded feature or target moments (geometric contraction proof requires finitely
+    many feature-subset tuples with bounded second moments)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A self-referential divide-and-conquer induction on a halved information pipeline tightens
-    a pigeonhole-based rate from O(M/√D) to O(M²/D) by feeding the inductive hypothesis (midpoint error
-    bound) back as the total-drop budget for the second half, replacing a constant ceiling with a depth-dependent
-    one.
+  abstract_form: 'A self-referential divide-and-conquer induction on a halved information
+    pipeline tightens a pigeonhole-based rate from O(M/√D) to O(M²/D) by feeding the
+    inductive hypothesis (midpoint error bound) back as the total-drop budget for
+    the second half, replacing a constant ceiling with a depth-dependent one.
 
     '
-  before_state: 'A depth-D pipeline of agents, each observing a subset of d features, passing forward
-    only a scalar prediction; the excess MSE of the final agent is bounded by O(M/√D) via a pigeonhole
-    argument whose total-drop budget is capped by a constant (the first agent''s excess error).
+  before_state: 'A depth-D pipeline of agents, each observing a subset of d features,
+    passing forward only a scalar prediction; the excess MSE of the final agent is
+    bounded by O(M/√D) via a pigeonhole argument whose total-drop budget is capped
+    by a constant (the first agent''s excess error).
 
     '
-  obstacle: 'The total error drop along the entire path is at most a constant (the first agent''s excess
-    error), so pigeonhole over D/M blocks can only certify O(M/D) drop per block, yielding O(M/√D) — a
-    ceiling that cannot be improved by any refinement of the same constant-budget argument.
+  obstacle: 'The total error drop along the entire path is at most a constant (the
+    first agent''s excess error), so pigeonhole over D/M blocks can only certify O(M/D)
+    drop per block, yielding O(M/√D) — a ceiling that cannot be improved by any refinement
+    of the same constant-budget argument.
 
     '
-  transformation: 'Split the path at its midpoint. By induction, assume the midpoint has excess error
-    ε_mid = O(M²/D). The total drop over the second half is then at most ε_mid (not a constant). Pigeonhole
-    finds a block of M agents in the second half with drop O(M³/D²). Apply the block bound O(√(M·ε)) with
-    ε = O(M³/D²) to obtain O(M²/D) at the final agent, closing the induction.
+  transformation: 'Split the path at its midpoint. By induction, assume the midpoint
+    has excess error ε_mid = O(M²/D). The total drop over the second half is then
+    at most ε_mid (not a constant). Pigeonhole finds a block of M agents in the second
+    half with drop O(M³/D²). Apply the block bound O(√(M·ε)) with ε = O(M³/D²) to
+    obtain O(M²/D) at the final agent, closing the induction.
 
     '
-  invariant_exploited: 'Monotone non-increasingness of excess error along the path: the total drop over
-    any sub-path is at most the excess error at the sub-path''s start, which by induction is already O(M²/D)
-    rather than O(1).
+  invariant_exploited: 'Monotone non-increasingness of excess error along the path:
+    the total drop over any sub-path is at most the excess error at the sub-path''s
+    start, which by induction is already O(M²/D) rather than O(1).
 
     '
-  cost_paid: 'The induction requires a base case at small D (where the constant bound suffices) and the
-    block bound O(√(M·ε)) must hold uniformly; the lower-bound constructions require depth-dependent distributions
-    (the rotating-signal construction depends on D), ruling out a single fixed distribution achieving
-    polynomial lower bounds at all depths.
+  cost_paid: 'The induction requires a base case at small D (where the constant bound
+    suffices) and the block bound O(√(M·ε)) must hold uniformly; the lower-bound constructions
+    require depth-dependent distributions (the rotating-signal construction depends
+    on D), ruling out a single fixed distribution achieving polynomial lower bounds
+    at all depths.
 
     '
   preconditions:
   - The pipeline is a directed acyclic graph (or path) with M-coverage
-  - Excess error is non-increasing along the path (guaranteed by least-squares optimality at each agent)
-  - A block bound of the form O(√(M·ε)) relating per-block drop ε to residual excess error is available
-  - For the geometric contraction extension: finitely many distinct feature-subset tuples and bounded
-      second moments
+  - Excess error is non-increasing along the path (guaranteed by least-squares optimality
+    at each agent)
+  - A block bound of the form O(√(M·ε)) relating per-block drop ε to residual excess
+    error is available
+  - For the geometric contraction extension: finitely many distinct feature-subset
+      tuples and bounded second moments
   failure_modes:
-  - If the pipeline is not M-covered, no block bound applies and the induction cannot close
-  - If excess error is not monotone (e.g., non-convex losses or non-linear agents), the total-drop budget
-    argument fails
-  - The lower-bound constructions require depth-dependent distributions; no single fixed distribution
-    achieves Θ(M²/D) at all depths
-  - The classification transfer (regression-to-classification) breaks without joint Gaussianity of features
+  - If the pipeline is not M-covered, no block bound applies and the induction cannot
+    close
+  - If excess error is not monotone (e.g., non-convex losses or non-linear agents),
+    the total-drop budget argument fails
+  - The lower-bound constructions require depth-dependent distributions; no single
+    fixed distribution achieves Θ(M²/D) at all depths
+  - The classification transfer (regression-to-classification) breaks without joint
+    Gaussianity of features
 sources:
 - id: ARXIV-2609.05318
   title: Optimal Rates for Agentic Networked Information Aggregation
@@ -183,6 +207,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,153 +12,178 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4e0eceba39c48576ca3e441c91efbda1c81848fd9a8ba3e9fdb3e4f4b44ceb51
-one_sentence_insight: At least six formally defined kinds of fairness in criminal justice risk assessments
-  are mathematically incompatible with each other and with accuracy, making simultaneous maximization
-  impossible except in trivial cases.
-the_trick: Decompose fairness into six formally defined criteria (base rate, prediction distribution,
-  overall procedure error, conditional procedure error, conditional use error, cost ratio) grounded in
-  a 2×2 confusion table, then demonstrate through hypothetical tables that changing only the base rate
-  across protected groups while holding false positive and false negative rates constant forces divergent
-  cost ratios, prediction distributions, and error proportions. This makes the incompatibility arithmetically
-  visible rather than rhetorical.
-counterfactual: Without formal decomposition into confusion-table metrics, fairness debates remain rhetorical
-  exercises where rhetoric substitutes for careful analysis and few minds are changed, because participants
-  lack shared definitions to reason about tradeoffs.
+one_sentence_insight: At least six formally defined kinds of fairness in criminal
+  justice risk assessments are mathematically incompatible with each other and with
+  accuracy, making simultaneous maximization impossible except in trivial cases.
+the_trick: Decompose fairness into six formally defined criteria (base rate, prediction
+  distribution, overall procedure error, conditional procedure error, conditional
+  use error, cost ratio) grounded in a 2×2 confusion table, then demonstrate through
+  hypothetical tables that changing only the base rate across protected groups while
+  holding false positive and false negative rates constant forces divergent cost ratios,
+  prediction distributions, and error proportions. This makes the incompatibility
+  arithmetically visible rather than rhetorical.
+counterfactual: Without formal decomposition into confusion-table metrics, fairness
+  debates remain rhetorical exercises where rhetoric substitutes for careful analysis
+  and few minds are changed, because participants lack shared definitions to reason
+  about tradeoffs.
 enabling_conditions:
-- A 2×2 confusion table framework that reduces all fairness notions to arithmetic on four cell counts
-- Availability of base rate differences across legally protected groups as the key complicating factor
-- Existence of formal statistical and computer science definitions of fairness that can be translated
-  to the criminal justice context
-- Ability to construct hypothetical tables that isolate the effect of base rate changes while holding
-  other metrics constant
+- A 2×2 confusion table framework that reduces all fairness notions to arithmetic
+  on four cell counts
+- Availability of base rate differences across legally protected groups as the key
+  complicating factor
+- Existence of formal statistical and computer science definitions of fairness that
+  can be translated to the criminal justice context
+- Ability to construct hypothetical tables that isolate the effect of base rate changes
+  while holding other metrics constant
 problem_structure:
-  objects: A 2×2 confusion table cross-tabulating actual outcome Y (failure/success) by predicted outcome
-    Ŷ (failure/success) with cell counts a, b, c, d, plus a joint probability distribution P(Y, L, S)
-    where L are legitimate predictors and S are protected attributes.
-  unknown: Whether a single classification procedure can simultaneously satisfy all six fairness criteria
-    (calibration, false positive rate parity, false negative rate parity, prediction distribution parity,
-    cost ratio parity, overall error parity) across groups with different base rates.
-  constraints: Base rates of actual outcomes differ across legally protected groups; false positive and
-    false negative rates are conditional on actual outcome; the true response surface f(L,S) is unobservable
-    and fitted values ŷ are almost certainly biased estimates; each observation is assumed randomly realized
-    from a single distribution which may not hold for real criminal justice data.
-  objective: Prove that except in trivial cases it is impossible to maximize accuracy and fairness simultaneously,
-    and impossible to satisfy all kinds of fairness at once, by demonstrating arithmetic tradeoffs among
-    the six criteria.
-  regime: Finite-population regime with fixed base rates per group; the framework operates on observed
-    or hypothetical confusion tables rather than asymptotic limits, though the bias in fitted values from
-    algorithms like decision tree ensembles introduces regime-dependent breakdowns.
-  invariants: The confusion table cell counts a, b, c, d fully determine all six fairness metrics; changing
-    the base rate while holding false positive and false negative rates fixed necessarily changes cost
-    ratios, prediction distributions, and conditional use errors across groups.
+  objects: A 2×2 confusion table cross-tabulating actual outcome Y (failure/success)
+    by predicted outcome Ŷ (failure/success) with cell counts a, b, c, d, plus a joint
+    probability distribution P(Y, L, S) where L are legitimate predictors and S are
+    protected attributes.
+  unknown: Whether a single classification procedure can simultaneously satisfy all
+    six fairness criteria (calibration, false positive rate parity, false negative
+    rate parity, prediction distribution parity, cost ratio parity, overall error
+    parity) across groups with different base rates.
+  constraints: Base rates of actual outcomes differ across legally protected groups;
+    false positive and false negative rates are conditional on actual outcome; the
+    true response surface f(L,S) is unobservable and fitted values ŷ are almost certainly
+    biased estimates; each observation is assumed randomly realized from a single
+    distribution which may not hold for real criminal justice data.
+  objective: Prove that except in trivial cases it is impossible to maximize accuracy
+    and fairness simultaneously, and impossible to satisfy all kinds of fairness at
+    once, by demonstrating arithmetic tradeoffs among the six criteria.
+  regime: Finite-population regime with fixed base rates per group; the framework
+    operates on observed or hypothetical confusion tables rather than asymptotic limits,
+    though the bias in fitted values from algorithms like decision tree ensembles
+    introduces regime-dependent breakdowns.
+  invariants: The confusion table cell counts a, b, c, d fully determine all six fairness
+    metrics; changing the base rate while holding false positive and false negative
+    rates fixed necessarily changes cost ratios, prediction distributions, and conditional
+    use errors across groups.
 failed_attempts:
 - approach: Rhetorical fairness debates without formal definitions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Discussions lacked conceptual precision, with rhetoric substituting for careful analysis,
-    making it impossible to reconcile competing claims or develop remedies because participants had no
-    shared formal definitions of what fairness means in each contested sense.
+  why_it_failed: Discussions lacked conceptual precision, with rhetoric substituting
+    for careful analysis, making it impossible to reconcile competing claims or develop
+    remedies because participants had no shared formal definitions of what fairness
+    means in each contested sense.
   span: s:001
-- approach: Attempting to maximize accuracy and fairness simultaneously without acknowledging incompatibility
+- approach: Attempting to maximize accuracy and fairness simultaneously without acknowledging
+    incompatibility
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Except in trivial cases it is impossible to maximize accuracy and fairness at the same
-    time, and impossible simultaneously to satisfy all kinds of fairness, yet prior approaches did not
-    recognize these mathematical incompatibilities as structural constraints.
+  why_it_failed: Except in trivial cases it is impossible to maximize accuracy and
+    fairness at the same time, and impossible simultaneously to satisfy all kinds
+    of fairness, yet prior approaches did not recognize these mathematical incompatibilities
+    as structural constraints.
   span: s:002
-- approach: Removing protected attributes from risk assessment predictors to avoid unfairness
+- approach: Removing protected attributes from risk assessment predictors to avoid
+    unfairness
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Even without direct indicators of protected group membership, associations between risk
-    assessment measures and legitimate predictors can bake in unfairness, because an offender's prior
-    criminal record carries forward earlier unjust treatment by criminal justice actors and other social
-    institutions.
+  why_it_failed: Even without direct indicators of protected group membership, associations
+    between risk assessment measures and legitimate predictors can bake in unfairness,
+    because an offender's prior criminal record carries forward earlier unjust treatment
+    by criminal justice actors and other social institutions.
   span: s:004
-- approach: Translating formal statistical definitions of fairness into philosophical or jurisprudential
-    notions
+- approach: Translating formal statistical definitions of fairness into philosophical
+    or jurisprudential notions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The multidisciplinary conversation between formal fairness definitions and jurisprudential
-    notions was just beginning, and the authors explicitly avoided this translation due to lack of expertise
-    in philosophy and law, leaving a gap between mathematical precision and normative applicability.
+  why_it_failed: The multidisciplinary conversation between formal fairness definitions
+    and jurisprudential notions was just beginning, and the authors explicitly avoided
+    this translation due to lack of expertise in philosophy and law, leaving a gap
+    between mathematical precision and normative applicability.
   span: s:009
 operator_interface:
   requires:
-  - A binary classification task with a well-defined 2×2 confusion table (actual outcome × predicted outcome)
-    partitionable by at least one protected attribute
-  - Known or estimable base rates (prior outcome probabilities) for each protected group
-  - A fitted prediction function Ŷ = h(L, S) producing discrete predictions from legitimate predictors
-    L and protected attributes S
+  - A binary classification task with a well-defined 2×2 confusion table (actual outcome
+    × predicted outcome) partitionable by at least one protected attribute
+  - Known or estimable base rates (prior outcome probabilities) for each protected
+    group
+  - A fitted prediction function Ŷ = h(L, S) producing discrete predictions from legitimate
+    predictors L and protected attributes S
   produces:
-  - A set of formally defined, mutually exclusive fairness metrics (false positive rate, false negative
-    rate, prediction distribution, cost ratio, conditional use error) computable from the confusion table
-  - Proof-of-impossibility demonstrations showing that satisfying any two of these metrics generally violates
-    at least one other when base rates differ across groups
+  - A set of formally defined, mutually exclusive fairness metrics (false positive
+    rate, false negative rate, prediction distribution, cost ratio, conditional use
+    error) computable from the confusion table
+  - Proof-of-impossibility demonstrations showing that satisfying any two of these
+    metrics generally violates at least one other when base rates differ across groups
   conflicts_with:
-  - When the joint distribution P(Y, L, S) is non-stationary (e.g., statutes, judge composition, or enforcement
-    practices shift), the single-distribution assumption underlying the confusion-table decomposition
-    breaks down
-  - When the fitted response surface ŷ is a biased estimate of the true response surface f(L, S) due to
-    greedy fitting or regularization, the arithmetic identities among fairness metrics no longer reflect
-    the underlying generative process
+  - When the joint distribution P(Y, L, S) is non-stationary (e.g., statutes, judge
+    composition, or enforcement practices shift), the single-distribution assumption
+    underlying the confusion-table decomposition breaks down
+  - When the fitted response surface ŷ is a biased estimate of the true response surface
+    f(L, S) due to greedy fitting or regularization, the arithmetic identities among
+    fairness metrics no longer reflect the underlying generative process
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a monolithic normative concept ("fairness") into a finite set of formally
-    defined, mutually exclusive quantitative criteria derived from a 2×2 confusion table, then demonstrate
-    through arithmetic identities that these criteria are generally incompatible when base rates differ
-    across subpopulations, reducing an intractable philosophical debate to a tractable multi-objective
-    tradeoff analysis.
+  abstract_form: 'Decompose a monolithic normative concept ("fairness") into a finite
+    set of formally defined, mutually exclusive quantitative criteria derived from
+    a 2×2 confusion table, then demonstrate through arithmetic identities that these
+    criteria are generally incompatible when base rates differ across subpopulations,
+    reducing an intractable philosophical debate to a tractable multi-objective tradeoff
+    analysis.
 
     '
-  before_state: 'A contested normative judgment about whether a binary classification procedure treats
-    subpopulations equitably, with no shared formal vocabulary, no agreed-upon metrics, and no way to
-    adjudicate competing claims.
+  before_state: 'A contested normative judgment about whether a binary classification
+    procedure treats subpopulations equitably, with no shared formal vocabulary, no
+    agreed-upon metrics, and no way to adjudicate competing claims.
 
     '
-  obstacle: 'Multiple legitimate fairness criteria (equal false positive rate, equal false negative rate,
-    equal prediction distribution, equal cost ratio) are simultaneously satisfiable only in trivial cases
-    where base rates are identical across groups; without formal definitions, debates remain rhetorical
-    and unresolvable.
+  obstacle: 'Multiple legitimate fairness criteria (equal false positive rate, equal
+    false negative rate, equal prediction distribution, equal cost ratio) are simultaneously
+    satisfiable only in trivial cases where base rates are identical across groups;
+    without formal definitions, debates remain rhetorical and unresolvable.
 
     '
-  transformation: '(1) Construct a 2×2 confusion table per subpopulations from actual outcome Y and predicted
-    outcome Ŷ. (2) Extract six canonical metrics (base rate, prediction distribution, overall error, false
-    negative rate, false positive rate, cost ratio) as functions of the four cell counts. (3) Show algebraically
-    that holding any subset of these metrics constant across groups while varying base rates forces violation
-    of at least one remaining metric, thereby proving incompatibility and mapping the Pareto frontier
-    of achievable fairness-accuracy tradeoffs.
+  transformation: '(1) Construct a 2×2 confusion table per subpopulations from actual
+    outcome Y and predicted outcome Ŷ. (2) Extract six canonical metrics (base rate,
+    prediction distribution, overall error, false negative rate, false positive rate,
+    cost ratio) as functions of the four cell counts. (3) Show algebraically that
+    holding any subset of these metrics constant across groups while varying base
+    rates forces violation of at least one remaining metric, thereby proving incompatibility
+    and mapping the Pareto frontier of achievable fairness-accuracy tradeoffs.
 
     '
-  invariant_exploited: 'The arithmetic identity linking cell counts: given fixed false positive rate c/(c+d)
-    and false negative rate b/(a+b), the cost ratio b/c and prediction distribution (a+c)/(a+b+c+d) are
-    fully determined by the base rate (a+b)/(a+b+c+d); therefore varying the base rate necessarily shifts
-    these downstream metrics, making simultaneous satisfaction of all criteria impossible except at trivial
-    base-rate equality.
+  invariant_exploited: 'The arithmetic identity linking cell counts: given fixed false
+    positive rate c/(c+d) and false negative rate b/(a+b), the cost ratio b/c and
+    prediction distribution (a+c)/(a+b+c+d) are fully determined by the base rate
+    (a+b)/(a+b+c+d); therefore varying the base rate necessarily shifts these downstream
+    metrics, making simultaneous satisfaction of all criteria impossible except at
+    trivial base-rate equality.
 
     '
-  cost_paid: 'The decomposition is exhaustive but not constructive: it proves impossibility of simultaneous
-    satisfaction but does not identify which criterion to prioritize, leaving the normative choice (which
-    fairness notion to enforce) outside the formal framework. Additionally, the single-distribution assumption
-    P(Y, L, S) may not hold for real data subject to institutional or temporal drift.
+  cost_paid: 'The decomposition is exhaustive but not constructive: it proves impossibility
+    of simultaneous satisfaction but does not identify which criterion to prioritize,
+    leaving the normative choice (which fairness notion to enforce) outside the formal
+    framework. Additionally, the single-distribution assumption P(Y, L, S) may not
+    hold for real data subject to institutional or temporal drift.
 
     '
   preconditions:
-  - A binary outcome with a well-defined positive (failure) and negative (success) class
-  - At least one protected attribute partitioning the population into subgroups with potentially different
-    base rates
-  - A deterministic or probabilistic binary classifier producing predictions Ŷ ∈ {0, 1}
-  - Sufficient sample size per subgroup for confusion-table cell counts to be stable estimates
+  - A binary outcome with a well-defined positive (failure) and negative (success)
+    class
+  - At least one protected attribute partitioning the population into subgroups with
+    potentially different base rates
+  - A deterministic or probabilistic binary classifier producing predictions Ŷ ∈ {0,
+    1}
+  - Sufficient sample size per subgroup for confusion-table cell counts to be stable
+    estimates
   failure_modes:
-  - When base rates are identical across all subpopulations, all fairness criteria are simultaneously
-    satisfiable and the impossibility result is vacuous
-  - When the fitted model ŷ is a biased estimator of the true response surface f(L, S) (e.g., due to greedy
-    tree fitting or regularization), the confusion-table arithmetic reflects model artifacts rather than
-    ground-truth fairness properties
-  - When the underlying data-generating process is non-stationary (statutes, enforcement practices, or
-    population composition shift over time), the assumption of a single joint distribution P(Y, L, S)
-    is violated and the decomposition loses interpretive validity
-  - When the outcome is multi-class or continuous, the 2×2 confusion table must be extended, and the clean
-    incompatibility identities no longer hold in the same form
+  - When base rates are identical across all subpopulations, all fairness criteria
+    are simultaneously satisfiable and the impossibility result is vacuous
+  - When the fitted model ŷ is a biased estimator of the true response surface f(L,
+    S) (e.g., due to greedy tree fitting or regularization), the confusion-table arithmetic
+    reflects model artifacts rather than ground-truth fairness properties
+  - When the underlying data-generating process is non-stationary (statutes, enforcement
+    practices, or population composition shift over time), the assumption of a single
+    joint distribution P(Y, L, S) is violated and the decomposition loses interpretive
+    validity
+  - When the outcome is multi-class or continuous, the 2×2 confusion table must be
+    extended, and the clean incompatibility identities no longer hold in the same
+    form
 sources:
 - id: ARXIV-1703.09207
   title: 'Fairness in Criminal Justice Risk Assessments: The State of the Art'
@@ -203,6 +228,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W1885639605
 kind: solved_problem
-title: 'The coordination of arm movements: an experimentally confirmed mathematical model'
+title: 'The coordination of arm movements: an experimentally confirmed mathematical
+  model'
 year: 1985
 streams:
 - neuroscience
@@ -12,129 +13,148 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: 3b5ac868637693b7955264f2ce62974c8f17ffba6e9e3a6c33347391b2221a59
-one_sentence_insight: Voluntary planar arm movements are planned in Cartesian hand-space by minimizing
-  the integral of squared jerk, yielding a unique fifth-order polynomial trajectory that matches real
-  movement kinematics.
-the_trick: Instead of modeling joint torques or neural input signals, Flash and Hogan defined a single
-  scalar cost function—the time-integral of squared jerk magnitude of the hand—and solved the resulting
-  dynamic optimization problem. The unique optimal trajectory automatically reproduces bell-shaped speed
-  profiles, curvature–velocity coupling, and via-point timing without any additional assumptions about
-  neural commands.
-counterfactual: Without this minimum-jerk principle, curved and straight movements would each require
-  separate ad-hoc trajectory generators, and the observed invariance under translation, rotation, time
-  scaling, and amplitude scaling would remain unexplained. No single unifying criterion could generate
-  all observed movement features from one optimization principle.
+one_sentence_insight: Voluntary planar arm movements are planned in Cartesian hand-space
+  by minimizing the integral of squared jerk, yielding a unique fifth-order polynomial
+  trajectory that matches real movement kinematics.
+the_trick: Instead of modeling joint torques or neural input signals, Flash and Hogan
+  defined a single scalar cost function—the time-integral of squared jerk magnitude
+  of the hand—and solved the resulting dynamic optimization problem. The unique optimal
+  trajectory automatically reproduces bell-shaped speed profiles, curvature–velocity
+  coupling, and via-point timing without any additional assumptions about neural commands.
+counterfactual: Without this minimum-jerk principle, curved and straight movements
+  would each require separate ad-hoc trajectory generators, and the observed invariance
+  under translation, rotation, time scaling, and amplitude scaling would remain unexplained.
+  No single unifying criterion could generate all observed movement features from
+  one optimization principle.
 enabling_conditions:
-- Variational calculus (Euler–Lagrange equations) applicable to the jerk-integral cost function
-- Fixed boundary conditions at start and end (position, zero velocity, zero acceleration) yielding six
-  constraints per Cartesian coordinate
+- Variational calculus (Euler–Lagrange equations) applicable to the jerk-integral
+  cost function
+- Fixed boundary conditions at start and end (position, zero velocity, zero acceleration)
+  yielding six constraints per Cartesian coordinate
 - Cartesian (extracorporeal) hand-space coordinates rather than joint-angle coordinates
 - Lagrange multiplier framework for handling interior via-point equality constraints
 problem_structure:
-  objects: Two-dimensional Cartesian hand-position functions x(t) and y(t) parameterized over movement
-    duration T_f, along with their time derivatives (velocity, acceleration, jerk).
-  unknown: The optimal time-parameterized hand trajectory (position as a function of time) in each Cartesian
-    coordinate that minimizes the jerk cost subject to boundary conditions.
-  constraints: Fixed start and end positions; zero velocity and zero acceleration at both endpoints (six
-    boundary conditions per coordinate); optional interior via-point equality constraints; solution must
-    be a smooth function of time.
-  objective: Minimize C = integral from 0 to T_f of (x'''(t)^2 + y'''(t)^2) dt, the time-integral of squared
-    jerk magnitude of the hand.
-  regime: Finite-duration, single-planar voluntary arm movements in the range of hundreds of milliseconds
-    to a few seconds, with moderate to large amplitudes.
-  invariants: The optimal trajectory is invariant under translation, rotation, time scaling, and amplitude
-    scaling of the movement; the solution is always a fifth-order polynomial in time for each Cartesian
-    coordinate.
+  objects: Two-dimensional Cartesian hand-position functions x(t) and y(t) parameterized
+    over movement duration T_f, along with their time derivatives (velocity, acceleration,
+    jerk).
+  unknown: The optimal time-parameterized hand trajectory (position as a function
+    of time) in each Cartesian coordinate that minimizes the jerk cost subject to
+    boundary conditions.
+  constraints: Fixed start and end positions; zero velocity and zero acceleration
+    at both endpoints (six boundary conditions per coordinate); optional interior
+    via-point equality constraints; solution must be a smooth function of time.
+  objective: Minimize C = integral from 0 to T_f of (x'''(t)^2 + y'''(t)^2) dt, the
+    time-integral of squared jerk magnitude of the hand.
+  regime: Finite-duration, single-planar voluntary arm movements in the range of hundreds
+    of milliseconds to a few seconds, with moderate to large amplitudes.
+  invariants: The optimal trajectory is invariant under translation, rotation, time
+    scaling, and amplitude scaling of the movement; the solution is always a fifth-order
+    polynomial in time for each Cartesian coordinate.
 failed_attempts:
 - approach: Neural input signal specification models
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Models that attempted to explain movement kinematics by specifying the form of neural
-    input signals could not account for the observed invariance of hand trajectories under coordinate
-    transformations, because the mapping from neural commands to Cartesian hand paths is many-to-one and
-    confounded by musculoskeletal redundancy.
+  why_it_failed: Models that attempted to explain movement kinematics by specifying
+    the form of neural input signals could not account for the observed invariance
+    of hand trajectories under coordinate transformations, because the mapping from
+    neural commands to Cartesian hand paths is many-to-one and confounded by musculoskeletal
+    redundancy.
   span: s:009
 - approach: Joint-level torque pattern models
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Models operating at the joint-torque level could not reproduce the observed Cartesian
-    hand-path invariance and required separate trajectory generators for each movement type, lacking a
-    single unifying criterion function.
+  why_it_failed: Models operating at the joint-torque level could not reproduce the
+    observed Cartesian hand-path invariance and required separate trajectory generators
+    for each movement type, lacking a single unifying criterion function.
   span: s:009
 - approach: Sequential stroke models (e.g., handwriting)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Models of sequential strokes did not clarify how succeeding strokes overlap in time and
-    offered no explanation for the isochrony principle—the empirical observation that submovements tend
-    to take roughly equal time—leaving a key observable phenomenon unaccounted for.
+  why_it_failed: Models of sequential strokes did not clarify how succeeding strokes
+    overlap in time and offered no explanation for the isochrony principle—the empirical
+    observation that submovements tend to take roughly equal time—leaving a key observable
+    phenomenon unaccounted for.
   span: s:008
 operator_interface:
   requires:
-  - A scalar objective functional defined as the time-integral of a squared higher-order derivative of
-    a Cartesian trajectory
-  - Fixed boundary conditions (position, velocity, acceleration) at start and end of the movement interval
+  - A scalar objective functional defined as the time-integral of a squared higher-order
+    derivative of a Cartesian trajectory
+  - Fixed boundary conditions (position, velocity, acceleration) at start and end
+    of the movement interval
   - A known or specified movement duration T_f
   produces:
-  - A unique closed-form polynomial trajectory (per Cartesian coordinate) minimizing the chosen derivative-order
-    cost
-  - Bell-shaped velocity profiles with peaks and minima determined solely by boundary geometry and duration
+  - A unique closed-form polynomial trajectory (per Cartesian coordinate) minimizing
+    the chosen derivative-order cost
+  - Bell-shaped velocity profiles with peaks and minima determined solely by boundary
+    geometry and duration
   - Predicted via-point timing ratios from interior-constraint optimization
   conflicts_with:
   - Tasks requiring non-smooth or discontinuous trajectories (e.g., impulsive contacts)
-  - Systems where the cost functional is not convex in the trajectory derivatives (multiple local minima)
+  - Systems where the cost functional is not convex in the trajectory derivatives
+    (multiple local minima)
   - Movements where boundary conditions at endpoints are not fixed or are time-varying
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Define a scalar cost as the integral of a squared higher-order time-derivative of a
-    trajectory in Cartesian coordinates, then solve the resulting Euler–Lagrange boundary-value problem
-    to obtain a unique smooth polynomial trajectory that reproduces observed kinematic features without
-    specifying intermediate control signals.
+  abstract_form: 'Define a scalar cost as the integral of a squared higher-order time-derivative
+    of a trajectory in Cartesian coordinates, then solve the resulting Euler–Lagrange
+    boundary-value problem to obtain a unique smooth polynomial trajectory that reproduces
+    observed kinematic features without specifying intermediate control signals.
 
     '
-  before_state: 'A multijoint system with known start and end positions in a Cartesian workspace and a
-    specified movement duration, but no principled criterion for selecting among the infinite family of
-    kinematically feasible trajectories connecting them.
+  before_state: 'A multijoint system with known start and end positions in a Cartesian
+    workspace and a specified movement duration, but no principled criterion for selecting
+    among the infinite family of kinematically feasible trajectories connecting them.
 
     '
-  obstacle: 'The space of feasible trajectories is underdetermined—infinitely many paths satisfy the boundary
-    conditions—and prior approaches required separate ad-hoc generators for each movement type (straight,
-    curved, via-point), with no unifying criterion and no coordinate-free formulation.
+  obstacle: 'The space of feasible trajectories is underdetermined—infinitely many
+    paths satisfy the boundary conditions—and prior approaches required separate ad-hoc
+    generators for each movement type (straight, curved, via-point), with no unifying
+    criterion and no coordinate-free formulation.
 
     '
-  transformation: 'Impose a scalar objective C = ∫ |d^n x/dt^n|^2 dt (here n=3, jerk) over the full movement
-    interval, apply variational calculus to derive the Euler–Lagrange equations (a 2n-th order ODE whose
-    general solution is a polynomial of degree 2n−1), and solve the resulting two-point boundary-value
-    problem with fixed position, velocity, and acceleration at both endpoints; for via-point constraints,
-    augment with Lagrange multipliers allowing co-state discontinuities at interior points.
+  transformation: 'Impose a scalar objective C = ∫ |d^n x/dt^n|^2 dt (here n=3, jerk)
+    over the full movement interval, apply variational calculus to derive the Euler–Lagrange
+    equations (a 2n-th order ODE whose general solution is a polynomial of degree
+    2n−1), and solve the resulting two-point boundary-value problem with fixed position,
+    velocity, and acceleration at both endpoints; for via-point constraints, augment
+    with Lagrange multipliers allowing co-state discontinuities at interior points.
 
     '
-  invariant_exploited: 'The minimum-jerk cost is invariant under translation, rotation, uniform time scaling,
-    and amplitude scaling of the Cartesian trajectory, ensuring that the optimal path shape depends only
-    on the geometric relationship between start, end, and any via-points—not on the coordinate frame or
-    joint configuration used to execute it.
+  invariant_exploited: 'The minimum-jerk cost is invariant under translation, rotation,
+    uniform time scaling, and amplitude scaling of the Cartesian trajectory, ensuring
+    that the optimal path shape depends only on the geometric relationship between
+    start, end, and any via-points—not on the coordinate frame or joint configuration
+    used to execute it.
 
     '
-  cost_paid: 'The solution is a fixed-degree polynomial determined entirely by boundary conditions, so
-    it cannot represent submovements, reactive corrections, or endpoint irregularities (e.g., terminal
-    "hooks"); the smoothness order n must be chosen a priori, and higher-order costs increase the polynomial
-    degree and the number of boundary conditions needed.
+  cost_paid: 'The solution is a fixed-degree polynomial determined entirely by boundary
+    conditions, so it cannot represent submovements, reactive corrections, or endpoint
+    irregularities (e.g., terminal "hooks"); the smoothness order n must be chosen
+    a priori, and higher-order costs increase the polynomial degree and the number
+    of boundary conditions needed.
 
     '
   preconditions:
-  - The trajectory is parameterized in a Cartesian (extracorporeal) coordinate system, not joint angles
-  - Start and end positions (and optionally velocity and acceleration) are fixed and known
+  - The trajectory is parameterized in a Cartesian (extracorporeal) coordinate system,
+    not joint angles
+  - Start and end positions (and optionally velocity and acceleration) are fixed and
+    known
   - Movement duration T_f is specified or estimable
-  - The cost functional is a positive-definite quadratic form in the chosen derivative order
+  - The cost functional is a positive-definite quadratic form in the chosen derivative
+    order
   failure_modes:
-  - Terminal submovements or corrections near the target produce small irregularities not captured by
-    the single-polynomial solution
-  - When multiple via-points or obstacle constraints are dense, the piecewise-polynomial solution may
-    require many Lagrange multipliers and become computationally or neurally implausible
-  - If the true cost functional includes higher-order or cross-derivative terms (e.g., jerk squared plus
-    torque squared), the pure minimum-jerk polynomial is no longer optimal
+  - Terminal submovements or corrections near the target produce small irregularities
+    not captured by the single-polynomial solution
+  - When multiple via-points or obstacle constraints are dense, the piecewise-polynomial
+    solution may require many Lagrange multipliers and become computationally or neurally
+    implausible
+  - If the true cost functional includes higher-order or cross-derivative terms (e.g.,
+    jerk squared plus torque squared), the pure minimum-jerk polynomial is no longer
+    optimal
 sources:
 - id: W1885639605
-  title: 'The coordination of arm movements: an experimentally confirmed mathematical model'
+  title: 'The coordination of arm movements: an experimentally confirmed mathematical
+    model'
   url: https://doi.org/10.1523/jneurosci.05-07-01688.1985
 solves:
 - P-the-coordination-of-arm-movements-an-experimentally-conf
@@ -176,6 +196,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

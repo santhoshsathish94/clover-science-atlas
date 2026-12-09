@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2303.10243
 kind: solved_problem
-title: Safety-Critical Control for Systems with Impulsive Actuators and Dwell Time Constraints
+title: Safety-Critical Control for Systems with Impulsive Actuators and Dwell Time
+  Constraints
 year: 2023
 streams:
 - engineering
@@ -12,136 +13,160 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f526116c7af8a1be27d33479f7fb64d369deb4572fe46123d9744f28257b03a8
-one_sentence_insight: Safety and stability for impulsive-actuator systems can be certified by checking
-  predicted future states at the next decision opportunity rather than demanding contraction at every
-  instant.
-the_trick: Replace the standard CBF derivative condition with a prediction-based upper-bound function
-  ψ_h that guarantees the CBF function stays non-positive over the entire dwell interval, even though
-  no control can be applied during coasting. Pair this with a one-step MPC stability check that only requires
-  the Lyapunov function to be non-increasing at impulse opportunities, eliminating the need for exponential
+one_sentence_insight: Safety and stability for impulsive-actuator systems can be certified
+  by checking predicted future states at the next decision opportunity rather than
+  demanding contraction at every instant.
+the_trick: Replace the standard CBF derivative condition with a prediction-based upper-bound
+  function ψ_h that guarantees the CBF function stays non-positive over the entire
+  dwell interval, even though no control can be applied during coasting. Pair this
+  with a one-step MPC stability check that only requires the Lyapunov function to
+  be non-increasing at impulse opportunities, eliminating the need for exponential
   decay rates during uncontrolled flows.
-counterfactual: Without dwell-time-aware prediction, a controller that only checks safety at the instant
-  of the impulse would let the state drift outside the safe set during the long coasting phase, violating
-  forward invariance. Without the one-step MPC relaxation, the exponential contractivity requirements
-  at jumps conflict with practical spacecraft controllers that tolerate weaker jump conditions.
+counterfactual: Without dwell-time-aware prediction, a controller that only checks
+  safety at the instant of the impulse would let the state drift outside the safe
+  set during the long coasting phase, violating forward invariance. Without the one-step
+  MPC relaxation, the exponential contractivity requirements at jumps conflict with
+  practical spacecraft controllers that tolerate weaker jump conditions.
 enabling_conditions:
-- The flow operator p(τ, t, x) and a tight upper-bound function ψ_h must be computable in closed form
-  or efficiently approximated.
-- The dwell time ΔT must be fixed and known so the prediction horizon in ψ_h(t+ΔT, ·) is well-defined.
-- The flow and jump maps must be known and single-valued (no model uncertainty or differential inclusions).
-- The sampling period Δt and dwell time ΔT must satisfy ΔT ≥ Δt so impulse opportunities align with the
-  decision grid.
+- The flow operator p(τ, t, x) and a tight upper-bound function ψ_h must be computable
+  in closed form or efficiently approximated.
+- The dwell time ΔT must be fixed and known so the prediction horizon in ψ_h(t+ΔT,
+  ·) is well-defined.
+- The flow and jump maps must be known and single-valued (no model uncertainty or
+  differential inclusions).
+- The sampling period Δt and dwell time ΔT must satisfy ΔT ≥ Δt so impulse opportunities
+  align with the decision grid.
 problem_structure:
-  objects: 'A hybrid dynamical system with continuous flow ẋ = f(t,x) punctuated by discrete jumps x⁺
-    = g(t,x,u) at impulse opportunities. A timer variable σ tracks elapsed time since the last impulse.
-    A CBF function h defines the safe set S_h(t) = {x : h(t,x) ≤ 0}. A Lyapunov function V measures distance
-    to the origin.'
-  unknown: A discrete-time control law u that selects whether to fire an impulse (u ≠ 0) or coast (u =
-    0) at each impulse opportunity, subject to safety and stability constraints.
-  constraints: Impulses are instantaneous state jumps. A minimum dwell time ΔT must elapse between consecutive
-    impulses. The controller is sampled at fixed period Δt. Between impulses the system flows uncontrolled.
-    The safe set must remain forward-invariant for all time, not just at decision instants.
-  objective: Render the origin asymptotically stable while guaranteeing forward invariance of the safe
-    set S_h(t) for all continuous flow and discrete jump transitions.
-  regime: Hybrid time regime with aperiodic, sparsely-actuated jumps governed by fixed dwell-time constraints;
-    the problem is non-asymptotic in ΔT (dwell time is a fixed design parameter, not a limit).
-  invariants: The timer σ resets to zero at each impulse and must reach ΔT before the next impulse is
-    permitted. The CBF function h must remain non-positive at all times (not just at decision points).
-    The Lyapunov function V must be non-increasing across impulse opportunities.
+  objects: 'A hybrid dynamical system with continuous flow ẋ = f(t,x) punctuated by
+    discrete jumps x⁺ = g(t,x,u) at impulse opportunities. A timer variable σ tracks
+    elapsed time since the last impulse. A CBF function h defines the safe set S_h(t)
+    = {x : h(t,x) ≤ 0}. A Lyapunov function V measures distance to the origin.'
+  unknown: A discrete-time control law u that selects whether to fire an impulse (u
+    ≠ 0) or coast (u = 0) at each impulse opportunity, subject to safety and stability
+    constraints.
+  constraints: Impulses are instantaneous state jumps. A minimum dwell time ΔT must
+    elapse between consecutive impulses. The controller is sampled at fixed period
+    Δt. Between impulses the system flows uncontrolled. The safe set must remain forward-invariant
+    for all time, not just at decision instants.
+  objective: Render the origin asymptotically stable while guaranteeing forward invariance
+    of the safe set S_h(t) for all continuous flow and discrete jump transitions.
+  regime: Hybrid time regime with aperiodic, sparsely-actuated jumps governed by fixed
+    dwell-time constraints; the problem is non-asymptotic in ΔT (dwell time is a fixed
+    design parameter, not a limit).
+  invariants: The timer σ resets to zero at each impulse and must reach ΔT before
+    the next impulse is permitted. The CBF function h must remain non-positive at
+    all times (not just at decision points). The Lyapunov function V must be non-increasing
+    across impulse opportunities.
 failed_attempts:
-- approach: Standard hybrid CBF framework requiring flow-map tangent cone conditions and jump-map self-mapping
-    conditions
+- approach: Standard hybrid CBF framework requiring flow-map tangent cone conditions
+    and jump-map self-mapping conditions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing hybrid CBF conditions enforce that the flow map lies in the tangent cone of
-    the safe set and the jump map sends the set into itself, but they have no mechanism to enforce a minimum
-    dwell time between impulses, making them inapplicable to systems with mandatory coasting periods.
+  why_it_failed: Existing hybrid CBF conditions enforce that the flow map lies in
+    the tangent cone of the safe set and the jump map sends the set into itself, but
+    they have no mechanism to enforce a minimum dwell time between impulses, making
+    them inapplicable to systems with mandatory coasting periods.
   span: s:007
-- approach: Standard continuous-time or sampled-data CBF theory with continuous or zero-order-hold inputs
+- approach: Standard continuous-time or sampled-data CBF theory with continuous or
+    zero-order-hold inputs
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Standard CBF theory assumes the input acts continuously or via zero-order hold, not via
-    instantaneous state jumps followed by a mandatory coasting period, so the derivative-based safety
-    condition cannot capture the uncontrolled flow between impulses.
+  why_it_failed: Standard CBF theory assumes the input acts continuously or via zero-order
+    hold, not via instantaneous state jumps followed by a mandatory coasting period,
+    so the derivative-based safety condition cannot capture the uncontrolled flow
+    between impulses.
   span: s:005
-- approach: Prior impulsive-system stability results requiring exponentially bounded divergence during
-    flows and rapid exponential contractivity at jumps
+- approach: Prior impulsive-system stability results requiring exponentially bounded
+    divergence during flows and rapid exponential contractivity at jumps
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior impulsive stability results demand exponentially bounded divergence during flows
-    paired with rapid exponential contractivity at jumps, which are overly restrictive assumptions that
-    conflict with practical spacecraft controllers tolerating weaker jump conditions and aperiodic sparsely-actuated
-    jumps.
+  why_it_failed: Prior impulsive stability results demand exponentially bounded divergence
+    during flows paired with rapid exponential contractivity at jumps, which are overly
+    restrictive assumptions that conflict with practical spacecraft controllers tolerating
+    weaker jump conditions and aperiodic sparsely-actuated jumps.
   span: s:011
 operator_interface:
   requires:
-  - A known deterministic flow map f(t,x) governing continuous evolution between discrete actuation events
+  - A known deterministic flow map f(t,x) governing continuous evolution between discrete
+    actuation events
   - A known jump map g(t,x,u) parameterized by a bounded control input u
   - A fixed, known minimum dwell time ΔT between consecutive actuation events
-  - A computable upper-bound function ψ_h that majorizes the safety function h over any flow interval
-    [t, τ]
-  - A candidate Lyapunov function V whose predicted future value can be evaluated via the flow and jump
-    maps
+  - A computable upper-bound function ψ_h that majorizes the safety function h over
+    any flow interval [t, τ]
+  - A candidate Lyapunov function V whose predicted future value can be evaluated
+    via the flow and jump maps
   produces:
-  - Forward invariance of the safe set S_h(t) for all continuous flow and discrete jump times
-  - Uniform stability of the origin certified by non-increase of V at each decision opportunity
-  - A feasible control input u at each impulse opportunity satisfying both safety and stability constraints
-    simultaneously
+  - Forward invariance of the safe set S_h(t) for all continuous flow and discrete
+    jump times
+  - Uniform stability of the origin certified by non-increase of V at each decision
+    opportunity
+  - A feasible control input u at each impulse opportunity satisfying both safety
+    and stability constraints simultaneously
   conflicts_with:
   - Systems where the dwell time ΔT is uncertain, time-varying, or state-dependent
-  - Systems with unknown or stochastic flow/jump maps where ψ_h cannot be deterministically bounded
+  - Systems with unknown or stochastic flow/jump maps where ψ_h cannot be deterministically
+    bounded
   - Problems requiring continuous-time feedback rather than discrete impulse actuation
-  - Safe sets so restrictive that the ITCBF condition ψ_h(t+ΔT, t, g(x,u)) ≤ 0 has no feasible u for any
-    x ∈ S_h
+  - Safe sets so restrictive that the ITCBF condition ψ_h(t+ΔT, t, g(x,u)) ≤ 0 has
+    no feasible u for any x ∈ S_h
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'Replace instantaneous safety/stability certification with a prediction-based condition
-    evaluated at the next feasible decision opportunity, guaranteeing constraint satisfaction over the
-    entire uncontrolled interval between discrete actuation events.
+  abstract_form: 'Replace instantaneous safety/stability certification with a prediction-based
+    condition evaluated at the next feasible decision opportunity, guaranteeing constraint
+    satisfaction over the entire uncontrolled interval between discrete actuation
+    events.
 
     '
-  before_state: 'A hybrid dynamical system with continuous flow, discrete state jumps, and a mandatory
-    minimum dwell time between jumps, where standard safety certificates require conditions at every instant
-    and standard stability certificates require exponential decay rates incompatible with aperiodic jumps.
+  before_state: 'A hybrid dynamical system with continuous flow, discrete state jumps,
+    and a mandatory minimum dwell time between jumps, where standard safety certificates
+    require conditions at every instant and standard stability certificates require
+    exponential decay rates incompatible with aperiodic jumps.
 
     '
-  obstacle: 'The controller cannot act during the dwell interval, yet safety and stability must hold continuously;
-    existing frameworks either ignore the dwell constraint or demand overly restrictive contraction conditions
-    that conflict with sparse actuation.
+  obstacle: 'The controller cannot act during the dwell interval, yet safety and stability
+    must hold continuously; existing frameworks either ignore the dwell constraint
+    or demand overly restrictive contraction conditions that conflict with sparse
+    actuation.
 
     '
-  transformation: 'Define an upper-bound function ψ_h that majorizes the safety function over any flow
-    interval, then enforce ψ_h ≤ 0 at the next decision opportunity (after predicted flow + jump) rather
-    than at every instant; pair with a one-step MPC condition requiring the Lyapunov function to be non-increasing
-    at each decision point.
+  transformation: 'Define an upper-bound function ψ_h that majorizes the safety function
+    over any flow interval, then enforce ψ_h ≤ 0 at the next decision opportunity
+    (after predicted flow + jump) rather than at every instant; pair with a one-step
+    MPC condition requiring the Lyapunov function to be non-increasing at each decision
+    point.
 
     '
-  invariant_exploited: 'The composition of the flow map and jump map over a fixed dwell interval defines
-    a deterministic prediction operator; if this operator maps the safe set into itself and the Lyapunov
-    function is non-increasing at decision points, forward invariance and uniform stability follow without
-    requiring pointwise derivative conditions.
+  invariant_exploited: 'The composition of the flow map and jump map over a fixed
+    dwell interval defines a deterministic prediction operator; if this operator maps
+    the safe set into itself and the Lyapunov function is non-increasing at decision
+    points, forward invariance and uniform stability follow without requiring pointwise
+    derivative conditions.
 
     '
-  cost_paid: 'Requires solving or tightly bounding the flow ODE over the full dwell interval at every
-    optimization step; conservatism increases when ψ_h is loose; computational cost scales with prediction
-    horizon length ΔT and dynamics complexity.
+  cost_paid: 'Requires solving or tightly bounding the flow ODE over the full dwell
+    interval at every optimization step; conservatism increases when ψ_h is loose;
+    computational cost scales with prediction horizon length ΔT and dynamics complexity.
 
     '
   preconditions:
   - Flow and jump maps are known, deterministic, and single-valued
   - Dwell time ΔT is fixed and known a priori
-  - A tight upper-bound function ψ_h exists and is computable in closed form or via efficient approximation
+  - A tight upper-bound function ψ_h exists and is computable in closed form or via
+    efficient approximation
   - Decision opportunities occur at known, regularly sampled times
   failure_modes:
-  - Uncertain or variable dwell time invalidates the fixed prediction horizon in ψ_h(t+ΔT, ·)
-  - Loose upper bounds ψ_h render the safe set empty by making the ITCBF condition infeasible for all
-    states
-  - Complex or high-dimensional flow maps make ψ_h computation intractable within the optimization loop
-  - Model mismatch between the predicted flow and actual dynamics causes silent safety violations during
-    coasting
+  - Uncertain or variable dwell time invalidates the fixed prediction horizon in ψ_h(t+ΔT,
+    ·)
+  - Loose upper bounds ψ_h render the safe set empty by making the ITCBF condition
+    infeasible for all states
+  - Complex or high-dimensional flow maps make ψ_h computation intractable within
+    the optimization loop
+  - Model mismatch between the predicted flow and actual dynamics causes silent safety
+    violations during coasting
 sources:
 - id: ARXIV-2303.10243
-  title: Safety-Critical Control for Systems with Impulsive Actuators and Dwell Time Constraints
+  title: Safety-Critical Control for Systems with Impulsive Actuators and Dwell Time
+    Constraints
   url: https://arxiv.org/abs/2303.10243
 solves:
 - P-safety-critical-control-for-systems-with-impulsive-actua
@@ -185,6 +210,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

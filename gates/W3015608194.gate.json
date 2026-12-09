@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3015608194",
+  "md_path": "streams/medicine/solved/2020-structure-of-mpro-from-sars-cov-2-and-discovery-of-its-inhibitors-w3015608194.md",
+  "md_sha256": "7adc924996f9cab039aba0de75427ed39068fe4d6e5ffb7d25bf4fb8dc4b77ff",
+  "source_sha256": "f4e685507eadf7aaecebe605d8dc55eff37ddc1188d4ee8b4997c1c471f7d178",
+  "canonical_title": "Structure of Mpro from SARS-CoV-2 and discovery of its inhibitors",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:09:05.939162+00:00"
+}

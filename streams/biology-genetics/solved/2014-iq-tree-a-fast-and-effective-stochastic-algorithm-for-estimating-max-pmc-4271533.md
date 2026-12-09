@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4271533
 kind: solved_problem
-title: 'IQ-TREE: A Fast and Effective Stochastic Algorithm for Estimating Maximum-Likelihood Phylogenies'
+title: 'IQ-TREE: A Fast and Effective Stochastic Algorithm for Estimating Maximum-Likelihood
+  Phylogenies'
 year: 2014
 streams:
 - biology-genetics
@@ -12,125 +13,145 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 30be3669a73cd470b97f70624aefea995f54562429c315dea05167af18183db5
-one_sentence_insight: IQ-TREE escapes local optima in maximum-likelihood phylogenetic tree search by combining
-  hill-climbing NNI with stochastic perturbation of a small candidate tree set, finding higher-likelihood
-  trees than RAxML or PhyML in up to 97.1% of.
-the_trick: Maintain a candidate tree set ℂ of locally optimal trees, repeatedly draw a random member,
-  apply 0.5(n − 3) random NNIs to perturb it, hill-climb the perturbed tree to a new local optimum, and
-  update ℂ based on likelihood rank. Reset a fruitless-perturbation counter only when a new global best
-  is found; stop after 100 consecutive fruitless perturbations.
-counterfactual: Without stochastic perturbation, a pure hill-climbing NNI search would remain trapped
-  in the first local optimum it reaches, since NNI explores only a small neighborhood and is prone to
-  getting stuck. The candidate set and random restarts are what allow the search to sample distant basins
-  of attraction.
+one_sentence_insight: IQ-TREE escapes local optima in maximum-likelihood phylogenetic
+  tree search by combining hill-climbing NNI with stochastic perturbation of a small
+  candidate tree set, finding higher-likelihood trees than RAxML or PhyML in up to
+  97.1% of.
+the_trick: Maintain a candidate tree set ℂ of locally optimal trees, repeatedly draw
+  a random member, apply 0.5(n − 3) random NNIs to perturb it, hill-climb the perturbed
+  tree to a new local optimum, and update ℂ based on likelihood rank. Reset a fruitless-perturbation
+  counter only when a new global best is found; stop after 100 consecutive fruitless
+  perturbations.
+counterfactual: Without stochastic perturbation, a pure hill-climbing NNI search would
+  remain trapped in the first local optimum it reaches, since NNI explores only a
+  small neighborhood and is prone to getting stuck. The candidate set and random restarts
+  are what allow the search to sample distant basins of attraction.
 enabling_conditions:
-- Maximum-parsimony starting trees provide diverse initial topologies for the candidate set
-- Approximate likelihood via single tree traversal enables fast evaluation of many candidate trees
+- Maximum-parsimony starting trees provide diverse initial topologies for the candidate
+  set
+- Approximate likelihood via single tree traversal enables fast evaluation of many
+  candidate trees
 - Nonconflicting NNI batching allows simultaneous application of independent rearrangements
 - Reduced NNI search restricts recomputation to branches near previously tagged positions
 - Candidate set size of five balances diversity against computational overhead
 problem_structure:
-  objects: Unrooted bifurcating phylogenetic trees over n taxa, each tree being a topology plus branch
-    lengths and substitution model parameters. Tree space is the set of all such topologies connected
-    by NNI, SPR, or TBR rearrangement edges.
-  unknown: The tree topology and associated branch lengths and model parameters that maximize the likelihood
-    of observing the given sequence alignment.
-  constraints: The tree must be unrooted and bifurcating, yielding exactly n − 3 inner branches and 2(n
-    − 3) NNI neighbors per tree. The number of distinct topologies grows super-exponentially with n, making
-    exhaustive search infeasible.
-  objective: Maximize the phylogenetic likelihood function over tree topology, branch lengths, and substitution
-    model parameters simultaneously.
-  regime: Phylogenomic scale with hundreds of sequences and tens of thousands of alignment sites, where
-    tree space is astronomically large and NP-hard combinatorial optimization demands heuristic search.
-  invariants: Each local optimum is a tree topology from which no single NNI, SPR, or TBR move increases
-    likelihood. The likelihood value of the best tree found is monotonically non-decreasing throughout
-    the search.
+  objects: Unrooted bifurcating phylogenetic trees over n taxa, each tree being a
+    topology plus branch lengths and substitution model parameters. Tree space is
+    the set of all such topologies connected by NNI, SPR, or TBR rearrangement edges.
+  unknown: The tree topology and associated branch lengths and model parameters that
+    maximize the likelihood of observing the given sequence alignment.
+  constraints: The tree must be unrooted and bifurcating, yielding exactly n − 3 inner
+    branches and 2(n − 3) NNI neighbors per tree. The number of distinct topologies
+    grows super-exponentially with n, making exhaustive search infeasible.
+  objective: Maximize the phylogenetic likelihood function over tree topology, branch
+    lengths, and substitution model parameters simultaneously.
+  regime: Phylogenomic scale with hundreds of sequences and tens of thousands of alignment
+    sites, where tree space is astronomically large and NP-hard combinatorial optimization
+    demands heuristic search.
+  invariants: Each local optimum is a tree topology from which no single NNI, SPR,
+    or TBR move increases likelihood. The likelihood value of the best tree found
+    is monotonically non-decreasing throughout the search.
 failed_attempts:
 - approach: Pure hill-climbing with NNI rearrangements (accept only uphill moves)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: NNI generates only a small neighborhood of candidate trees per step, making hill-climbing
-    methods prone to getting stuck in local optima from which no single NNI move provides an uphill escape.
+  why_it_failed: NNI generates only a small neighborhood of candidate trees per step,
+    making hill-climbing methods prone to getting stuck in local optima from which
+    no single NNI move provides an uphill escape.
   span: s:003
 - approach: SPR-based hill-climbing (larger neighborhood than NNI)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: SPR explores a larger neighborhood than NNI and finds better trees, but still operates
-    as a hill-climbing method and remains vulnerable to local optima; TBR, which explores an even larger
-    neighborhood, is rarely used due to its high computational demand.
+  why_it_failed: SPR explores a larger neighborhood than NNI and finds better trees,
+    but still operates as a hill-climbing method and remains vulnerable to local optima;
+    TBR, which explores an even larger neighborhood, is rarely used due to its high
+    computational demand.
   span: s:003
-- approach: Stochastic algorithms allowing downhill moves or maintaining populations of candidate trees
+- approach: Stochastic algorithms allowing downhill moves or maintaining populations
+    of candidate trees
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Existing stochastic algorithms were found to underperform SPR-based hill-climbing in
-    both likelihood maximization and computation time, and the large variety of stochastic techniques
-    made it difficult to combine them into effective and efficient algorithms.
+  why_it_failed: Existing stochastic algorithms were found to underperform SPR-based
+    hill-climbing in both likelihood maximization and computation time, and the large
+    variety of stochastic techniques made it difficult to combine them into effective
+    and efficient algorithms.
   span: s:004
 operator_interface:
   requires:
-  - A combinatorial search space with a well-defined local neighborhood structure (e.g., single-edge rearrangements)
-  - A computable objective function (likelihood or fitness) evaluable for any candidate solution
+  - A combinatorial search space with a well-defined local neighborhood structure
+    (e.g., single-edge rearrangements)
+  - A computable objective function (likelihood or fitness) evaluable for any candidate
+    solution
   - An initial set of feasible solutions obtainable by a fast heuristic (e.g., parsimony)
   produces:
-  - A locally optimal solution with higher objective value than pure hill-climbing from the same starting
-    point
-  - A candidate set of diverse locally optimal solutions for downstream selection or consensus
+  - A locally optimal solution with higher objective value than pure hill-climbing
+    from the same starting point
+  - A candidate set of diverse locally optimal solutions for downstream selection
+    or consensus
   conflicts_with:
-  - Search spaces where the neighborhood is so large that random perturbation is unlikely to land in a
-    useful basin
-  - Problems where the objective function is too expensive to evaluate for the number of perturbations
-    allowed by the stopping budget
+  - Search spaces where the neighborhood is so large that random perturbation is unlikely
+    to land in a useful basin
+  - Problems where the objective function is too expensive to evaluate for the number
+    of perturbations allowed by the stopping budget
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'Maintain a small candidate set of locally optimal solutions; repeatedly perturb a randomly
-    drawn member by a problem-scaled number of random local moves, hill-climb the perturbed solution,
-    and update the candidate set, stopping after a fixed number of consecutive fruitless perturbations.
+  abstract_form: 'Maintain a small candidate set of locally optimal solutions; repeatedly
+    perturb a randomly drawn member by a problem-scaled number of random local moves,
+    hill-climb the perturbed solution, and update the candidate set, stopping after
+    a fixed number of consecutive fruitless perturbations.
 
     '
-  before_state: 'A set of locally optimal solutions found by deterministic hill-climbing from diverse
-    starting points, each representing a distinct basin in the search landscape.
+  before_state: 'A set of locally optimal solutions found by deterministic hill-climbing
+    from diverse starting points, each representing a distinct basin in the search
+    landscape.
 
     '
-  obstacle: 'Pure hill-climbing from any single starting point converges to the first local optimum reached
-    and cannot escape; the search space contains exponentially many local optima separated by barriers
-    that single local moves cannot cross.
+  obstacle: 'Pure hill-climbing from any single starting point converges to the first
+    local optimum reached and cannot escape; the search space contains exponentially
+    many local optima separated by barriers that single local moves cannot cross.
 
     '
-  transformation: '(1) Draw a tree T uniformly from the candidate set C of size k. (2) Apply m = ⌊α·|inner_branches|⌋
-    random local rearrangements to T, where α ≈ 0.5 scales perturbation strength with problem size. (3)
-    Hill-climb the perturbed solution to a new local optimum T*. (4) If T* beats the best in C, replace
-    the best and reset a fruitless-perturbation counter; else if T* beats the worst, replace the worst;
-    else increment the counter. (5) Stop when the counter reaches a threshold (e.g., 100).
+  transformation: '(1) Draw a tree T uniformly from the candidate set C of size k.
+    (2) Apply m = ⌊α·|inner_branches|⌋ random local rearrangements to T, where α ≈
+    0.5 scales perturbation strength with problem size. (3) Hill-climb the perturbed
+    solution to a new local optimum T*. (4) If T* beats the best in C, replace the
+    best and reset a fruitless-perturbation counter; else if T* beats the worst, replace
+    the worst; else increment the counter. (5) Stop when the counter reaches a threshold
+    (e.g., 100).
 
     '
-  invariant_exploited: 'The landscape contains multiple local optima of comparable quality reachable by
-    a small number of local moves from any given optimum; maintaining a diverse candidate set preserves
-    access to multiple basins without the cost of a full population.
+  invariant_exploited: 'The landscape contains multiple local optima of comparable
+    quality reachable by a small number of local moves from any given optimum; maintaining
+    a diverse candidate set preserves access to multiple basins without the cost of
+    a full population.
 
     '
-  cost_paid: 'Each perturbation-and-hill-climb cycle costs one full hill-climbing pass (O(n²) neighborhood
-    evaluations per step); the stopping threshold (100 fruitless perturbations) bounds total cost but
-    does not guarantee global optimality. The candidate set size k (typically 5) is a fixed memory/compute
-    trade-off.
+  cost_paid: 'Each perturbation-and-hill-climb cycle costs one full hill-climbing
+    pass (O(n²) neighborhood evaluations per step); the stopping threshold (100 fruitless
+    perturbations) bounds total cost but does not guarantee global optimality. The
+    candidate set size k (typically 5) is a fixed memory/compute trade-off.
 
     '
   preconditions:
-  - A well-defined local neighborhood (e.g., NNI, SPR, or TBR moves) that can be applied and evaluated
-    in polynomial time per move
-  - An initial set of diverse starting solutions (e.g., from parsimony or random generation) to seed the
-    candidate set
-  - An objective function that is deterministic or has low variance so that hill-climbing is reliable
+  - A well-defined local neighborhood (e.g., NNI, SPR, or TBR moves) that can be applied
+    and evaluated in polynomial time per move
+  - An initial set of diverse starting solutions (e.g., from parsimony or random generation)
+    to seed the candidate set
+  - An objective function that is deterministic or has low variance so that hill-climbing
+    is reliable
   failure_modes:
-  - If the perturbation strength α is too small, the search re-discovers the same local optima and wastes
-    the budget
-  - If α is too large, the perturbed solution lands in a random basin and hill-climbing from there is
-    no better than a fresh start
-  - The candidate set may collapse to near-duplicate solutions, reducing diversity and effective exploration
-  - For very large problem sizes, the number of local moves per perturbation (scaling with n) may become
-    too large to be effective within the stopping budget
+  - If the perturbation strength α is too small, the search re-discovers the same
+    local optima and wastes the budget
+  - If α is too large, the perturbed solution lands in a random basin and hill-climbing
+    from there is no better than a fresh start
+  - The candidate set may collapse to near-duplicate solutions, reducing diversity
+    and effective exploration
+  - For very large problem sizes, the number of local moves per perturbation (scaling
+    with n) may become too large to be effective within the stopping budget
 sources:
 - id: PMC-4271533
-  title: 'IQ-TREE: A Fast and Effective Stochastic Algorithm for Estimating Maximum-Likelihood Phylogenies'
+  title: 'IQ-TREE: A Fast and Effective Stochastic Algorithm for Estimating Maximum-Likelihood
+    Phylogenies'
   url: https://doi.org/10.1093/molbev/msu300
 solves:
 - P-iq-tree-a-fast-and-effective-stochastic-algorithm-for-es
@@ -174,6 +195,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

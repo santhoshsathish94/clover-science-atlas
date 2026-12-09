@@ -12,151 +12,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c50a6458e9f0fe464991fef868fc448e43ac479042120b48b2d6a382cc66d03c
-one_sentence_insight: Pristine bilayer Cr₂Ge₂Te₆ hosts intrinsic 2D ferromagnetic order whose transition
-  temperature rises 35–57% under fields as small as 0.3 T.
-the_trick: In a 2D ferromagnet with negligible single-ion anisotropy, the transition temperature is governed
-  by the spin-wave excitation gap rather than by exchange interactions alone, so a tiny external magnetic
-  field opens that gap logarithmically and raises T_C dramatically. The authors identified Cr₂Ge₂Te₆ as
-  a naturally layered vdW crystal with sufficient intrinsic anisotropy, exfoliated it to bilayer thickness,
-  and confirmed long-range ferromagnetic order via scanning Kerr microscopy with 10⁻⁸ rad sensitivity.
-counterfactual: Without intrinsic magnetic anisotropy in a layered vdW crystal, the Mermin-Wagner theorem
-  would forbid long-range ferromagnetic order in 2D entirely, leaving only extrinsic defect- or proximity-induced
-  magnetism. The field-tunability of T_C would also vanish, since in 3D ferromagnets T_C is dominated
-  by exchange interactions and insensitive to small fields.
+one_sentence_insight: Pristine bilayer Cr₂Ge₂Te₆ hosts intrinsic 2D ferromagnetic
+  order whose transition temperature rises 35–57% under fields as small as 0.3 T.
+the_trick: In a 2D ferromagnet with negligible single-ion anisotropy, the transition
+  temperature is governed by the spin-wave excitation gap rather than by exchange
+  interactions alone, so a tiny external magnetic field opens that gap logarithmically
+  and raises T_C dramatically. The authors identified Cr₂Ge₂Te₆ as a naturally layered
+  vdW crystal with sufficient intrinsic anisotropy, exfoliated it to bilayer thickness,
+  and confirmed long-range ferromagnetic order via scanning Kerr microscopy with 10⁻⁸
+  rad sensitivity.
+counterfactual: Without intrinsic magnetic anisotropy in a layered vdW crystal, the
+  Mermin-Wagner theorem would forbid long-range ferromagnetic order in 2D entirely,
+  leaving only extrinsic defect- or proximity-induced magnetism. The field-tunability
+  of T_C would also vanish, since in 3D ferromagnets T_C is dominated by exchange
+  interactions and insensitive to small fields.
 enabling_conditions:
-- Cr₂Ge₂Te₆ possesses a natural layered vdW structure with out-of-plane magnetic easy axis and negligible
-  coercivity in bulk form.
-- Bilayer flakes are stable in ambient atmosphere for at least 90 minutes, enabling non-destructive optical
-  and magneto-optic characterization.
-- Scanning Kerr microscope with fiber-optic Sagnac interferometer achieves 10⁻⁸ rad DC Kerr sensitivity
-  and micrometer spatial resolution.
-- Silicon substrate is non-magnetic, allowing unambiguous attribution of Kerr contrast to intrinsic Cr₂Ge₂Te₆
-  ferromagnetism.
-- Single-ion anisotropy A is small but nonzero, providing the spin-wave gap that permits 2D order while
-  enabling extreme field sensitivity.
+- Cr₂Ge₂Te₆ possesses a natural layered vdW structure with out-of-plane magnetic easy
+  axis and negligible coercivity in bulk form.
+- Bilayer flakes are stable in ambient atmosphere for at least 90 minutes, enabling
+  non-destructive optical and magneto-optic characterization.
+- Scanning Kerr microscope with fiber-optic Sagnac interferometer achieves 10⁻⁸ rad
+  DC Kerr sensitivity and micrometer spatial resolution.
+- Silicon substrate is non-magnetic, allowing unambiguous attribution of Kerr contrast
+  to intrinsic Cr₂Ge₂Te₆ ferromagnetism.
+- Single-ion anisotropy A is small but nonzero, providing the spin-wave gap that permits
+  2D order while enabling extreme field sensitivity.
 problem_structure:
-  objects: Layered van der Waals crystals mechanically exfoliated to few-layer thicknesses (bilayer through
-    bulk), characterized by layer-dependent spin Hamiltonians with intralayer exchange J∥, interlayer
-    exchange J⊥, single-ion anisotropy A, and Zeeman coupling to external field B.
-  unknown: Whether a pristine 2D vdW crystal exhibits intrinsic long-range ferromagnetic order, the value
-    of its 2D transition temperature T_C*, and how T_C* responds to small external magnetic fields.
-  constraints: The Mermin-Wagner theorem forbids long-range ferromagnetic order in isotropic 2D Heisenberg
-    models; magnetic anisotropy must provide a nonzero spin-wave excitation gap to suppress thermal fluctuations.
-    The 2D magnon density of states is a step function (vs √E in 3D), making 2D ferromagnetism intrinsically
-    more fragile against thermal destruction.
-  objective: Identify and confirm a pristine intrinsic 2D ferromagnet whose ordering survives thermal
-    fluctuations, and demonstrate quantitative agreement between renormalized spin-wave theory predictions
-    and measured layer-dependent transition temperatures.
-  regime: Two-dimensional (few-layer) limit of a quasi-2D Heisenberg ferromagnet at temperatures near
-    T_C*, where thermal fluctuations are strong relative to exchange energy and the system sits in the
-    critical crossover regime between ordered and disordered phases.
-  invariants: Total spin quantum number S = 3/2 per Cr site is fixed by crystal chemistry. The out-of-plane
-    magnetic easy axis orientation is preserved across layer thicknesses. The bulk transition temperature
-    (61 K) serves as an anchor point for rescaling exchange parameters in thin-layer calculations.
+  objects: Layered van der Waals crystals mechanically exfoliated to few-layer thicknesses
+    (bilayer through bulk), characterized by layer-dependent spin Hamiltonians with
+    intralayer exchange J∥, interlayer exchange J⊥, single-ion anisotropy A, and Zeeman
+    coupling to external field B.
+  unknown: Whether a pristine 2D vdW crystal exhibits intrinsic long-range ferromagnetic
+    order, the value of its 2D transition temperature T_C*, and how T_C* responds
+    to small external magnetic fields.
+  constraints: The Mermin-Wagner theorem forbids long-range ferromagnetic order in
+    isotropic 2D Heisenberg models; magnetic anisotropy must provide a nonzero spin-wave
+    excitation gap to suppress thermal fluctuations. The 2D magnon density of states
+    is a step function (vs √E in 3D), making 2D ferromagnetism intrinsically more
+    fragile against thermal destruction.
+  objective: Identify and confirm a pristine intrinsic 2D ferromagnet whose ordering
+    survives thermal fluctuations, and demonstrate quantitative agreement between
+    renormalized spin-wave theory predictions and measured layer-dependent transition
+    temperatures.
+  regime: Two-dimensional (few-layer) limit of a quasi-2D Heisenberg ferromagnet at
+    temperatures near T_C*, where thermal fluctuations are strong relative to exchange
+    energy and the system sits in the critical crossover regime between ordered and
+    disordered phases.
+  invariants: Total spin quantum number S = 3/2 per Cr site is fixed by crystal chemistry.
+    The out-of-plane magnetic easy axis orientation is preserved across layer thicknesses.
+    The bulk transition temperature (61 K) serves as an anchor point for rescaling
+    exchange parameters in thin-layer calculations.
 failed_attempts:
-- approach: Defect engineering via vacancies, adatoms, grain boundaries, and edges to induce local magnetism
+- approach: Defect engineering via vacancies, adatoms, grain boundaries, and edges
+    to induce local magnetism
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Defect-based strategies introduced magnetism only locally or extrinsically, never producing
-    a clean intrinsic ferromagnetic phase in a pristine crystal, making it impossible to distinguish genuine
-    2D ferromagnetism from artifacts of disorder.
+  why_it_failed: Defect-based strategies introduced magnetism only locally or extrinsically,
+    never producing a clean intrinsic ferromagnetic phase in a pristine crystal, making
+    it impossible to distinguish genuine 2D ferromagnetism from artifacts of disorder.
   span: s:004
-- approach: Adding magnetic species via intercalation or substitution into host vdW lattices
+- approach: Adding magnetic species via intercalation or substitution into host vdW
+    lattices
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Intercalation and substitution introduced foreign magnetic ions whose signals were confounded
-    with the host material, preventing demonstration of intrinsic ferromagnetism arising from the pristine
-    crystal's own electronic structure.
+  why_it_failed: Intercalation and substitution introduced foreign magnetic ions whose
+    signals were confounded with the host material, preventing demonstration of intrinsic
+    ferromagnetism arising from the pristine crystal's own electronic structure.
   span: s:004
 - approach: Exploiting the magnetic proximity effect from adjacent magnetic layers
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Proximity-induced magnetism depended entirely on an external magnetic neighbor, so the
-    2D material itself was never shown to be intrinsically ferromagnetic, leaving the fundamental question
-    of 2D Heisenberg ordering unresolved.
+  why_it_failed: Proximity-induced magnetism depended entirely on an external magnetic
+    neighbor, so the 2D material itself was never shown to be intrinsically ferromagnetic,
+    leaving the fundamental question of 2D Heisenberg ordering unresolved.
   span: s:004
 - approach: Relying on isotropic 2D Heisenberg exchange without magnetic anisotropy
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The Mermin-Wagner theorem dictates that thermal fluctuations in isotropic 2D systems
-    destroy long-range magnetic order entirely, so any approach lacking a spin-wave excitation gap from
-    anisotropy was fundamentally incapable of sustaining ferromagnetism in two dimensions.
+  why_it_failed: The Mermin-Wagner theorem dictates that thermal fluctuations in isotropic
+    2D systems destroy long-range magnetic order entirely, so any approach lacking
+    a spin-wave excitation gap from anisotropy was fundamentally incapable of sustaining
+    ferromagnetism in two dimensions.
   span: s:005
 operator_interface:
   requires:
-  - A quasi-2D system whose long-range order is forbidden by a fluctuation theorem (e.g., Mermin-Wagner)
-    in the isotropic limit
-  - A non-zero symmetry-breaking term (anisotropy or external field) that opens a gap in the excitation
-    spectrum
-  - Ability to mechanically or epitaxially reduce the system to the thin-film limit while preserving structural
-    integrity
+  - A quasi-2D system whose long-range order is forbidden by a fluctuation theorem
+    (e.g., Mermin-Wagner) in the isotropic limit
+  - A non-zero symmetry-breaking term (anisotropy or external field) that opens a
+    gap in the excitation spectrum
+  - Ability to mechanically or epitaxially reduce the system to the thin-film limit
+    while preserving structural integrity
   produces:
-  - A finite-temperature phase transition in reduced dimensions with a tunable transition temperature
-    governed by the excitation gap
-  - Logarithmic field-tunability of the transition temperature unique to the low-dimensional regime
-  - A measurable order-parameter signal (e.g., Kerr contrast) distinguishable from substrate background
+  - A finite-temperature phase transition in reduced dimensions with a tunable transition
+    temperature governed by the excitation gap
+  - Logarithmic field-tunability of the transition temperature unique to the low-dimensional
+    regime
+  - A measurable order-parameter signal (e.g., Kerr contrast) distinguishable from
+    substrate background
   conflicts_with:
-  - Systems where the excitation gap is zero or negligibly small (isotropic Heisenberg limit), rendering
-    the transition temperature insensitive to external fields
-  - Systems where dimensional reduction destroys structural integrity (e.g., monolayer degradation), making
-    the thin-film limit experimentally inaccessible
-  - Bulk (3D) systems where the transition temperature is exchange-dominated and insensitive to small
-    perturbations to the excitation gap
+  - Systems where the excitation gap is zero or negligibly small (isotropic Heisenberg
+    limit), rendering the transition temperature insensitive to external fields
+  - Systems where dimensional reduction destroys structural integrity (e.g., monolayer
+    degradation), making the thin-film limit experimentally inaccessible
+  - Bulk (3D) systems where the transition temperature is exchange-dominated and insensitive
+    to small perturbations to the excitation gap
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Confining a many-body ordered system to a thin-film geometry where fluctuation-driven
-    long-range order is generically forbidden, then exploiting a small symmetry-breaking perturbation
-    to open a spectral gap that stabilizes order with tunable transition temperature.
+  abstract_form: 'Confining a many-body ordered system to a thin-film geometry where
+    fluctuation-driven long-range order is generically forbidden, then exploiting
+    a small symmetry-breaking perturbation to open a spectral gap that stabilizes
+    order with tunable transition temperature.
 
     '
-  before_state: 'A many-body system with competing ordering interactions and thermal fluctuations, in
-    a geometry where long-range order is forbidden by a fluctuation theorem (e.g., Mermin-Wagner in isotropic
-    2D Heisenberg models). The excitation spectrum is gapless, so thermal fluctuations destroy order at
-    any finite temperature.
+  before_state: 'A many-body system with competing ordering interactions and thermal
+    fluctuations, in a geometry where long-range order is forbidden by a fluctuation
+    theorem (e.g., Mermin-Wagner in isotropic 2D Heisenberg models). The excitation
+    spectrum is gapless, so thermal fluctuations destroy order at any finite temperature.
 
     '
-  obstacle: 'A fluctuation theorem (Mermin-Wagner type) forbids long-range order in the reduced-dimensional
-    geometry because the density of states for low-energy excitations diverges relative to higher dimensions,
-    making the ordered phase thermodynamically unstable without a spectral gap.
+  obstacle: 'A fluctuation theorem (Mermin-Wagner type) forbids long-range order in
+    the reduced-dimensional geometry because the density of states for low-energy
+    excitations diverges relative to higher dimensions, making the ordered phase thermodynamically
+    unstable without a spectral gap.
 
     '
-  transformation: '(1) Reduce the system dimensionality by mechanical or epitaxial thinning to a thickness
-    where inter-layer coupling is negligible but intra-layer order persists. (2) Identify or introduce
-    a symmetry-breaking term (single-ion anisotropy or external field) that opens a gap Δ in the excitation
-    spectrum. (3) The transition temperature T_C* becomes governed by Δ rather than by bare exchange couplings,
-    and scales logarithmically with Δ in the reduced-dimensional regime, making T_C* highly sensitive
-    to small perturbations.
+  transformation: '(1) Reduce the system dimensionality by mechanical or epitaxial
+    thinning to a thickness where inter-layer coupling is negligible but intra-layer
+    order persists. (2) Identify or introduce a symmetry-breaking term (single-ion
+    anisotropy or external field) that opens a gap Δ in the excitation spectrum. (3)
+    The transition temperature T_C* becomes governed by Δ rather than by bare exchange
+    couplings, and scales logarithmically with Δ in the reduced-dimensional regime,
+    making T_C* highly sensitive to small perturbations.
 
     '
-  invariant_exploited: 'The logarithmic dependence of T_C* on the excitation gap Δ in low dimensions (arising
-    from the step-function density of states for 2D magnons), which makes T_C* exponentially sensitive
-    to small changes in Δ — in stark contrast to the power-law dependence in higher dimensions where T_C*
-    is exchange-dominated and field-insensitive.
+  invariant_exploited: 'The logarithmic dependence of T_C* on the excitation gap Δ
+    in low dimensions (arising from the step-function density of states for 2D magnons),
+    which makes T_C* exponentially sensitive to small changes in Δ — in stark contrast
+    to the power-law dependence in higher dimensions where T_C* is exchange-dominated
+    and field-insensitive.
 
     '
-  cost_paid: 'Structural degradation at extreme thinness (monolayer instability); reliance on mechanical
-    exfoliation limiting sample size and reproducibility; renormalized spin-wave theory requires ab initio
-    input parameters with empirical rescaling (factor 0.72) to match bulk T_C; detection sensitivity must
-    reach 10⁻⁸ rad Kerr rotation to resolve thin-film magnetic contrast.
+  cost_paid: 'Structural degradation at extreme thinness (monolayer instability);
+    reliance on mechanical exfoliation limiting sample size and reproducibility; renormalized
+    spin-wave theory requires ab initio input parameters with empirical rescaling
+    (factor 0.72) to match bulk T_C; detection sensitivity must reach 10⁻⁸ rad Kerr
+    rotation to resolve thin-film magnetic contrast.
 
     '
   preconditions:
-  - The material must possess a layered crystal structure allowing mechanical or epitaxial thinning to
-    the 2D limit without destroying the ordered phase
-  - A non-zero symmetry-breaking term (magnetic anisotropy A > 0 or external field B > 0) must exist to
-    open a spectral gap
-  - The reduced-dimensional system must remain structurally stable at the target thickness (not degrade
-    in ambient conditions)
-  - A measurement technique with sufficient sensitivity to resolve the order parameter at the relevant
-    energy/length scale
+  - The material must possess a layered crystal structure allowing mechanical or epitaxial
+    thinning to the 2D limit without destroying the ordered phase
+  - A non-zero symmetry-breaking term (magnetic anisotropy A > 0 or external field
+    B > 0) must exist to open a spectral gap
+  - The reduced-dimensional system must remain structurally stable at the target thickness
+    (not degrade in ambient conditions)
+  - A measurement technique with sufficient sensitivity to resolve the order parameter
+    at the relevant energy/length scale
   failure_modes:
-  - Monolayer or ultra-thin limit where structural degradation destroys the sample before measurement
-  - Isotropic limit (A → 0, B → 0) where the excitation gap vanishes and the fluctuation theorem again
-    forbids long-range order
-  - Bulk (3D) crossover where the density of states changes from step-function to √E, making T_C* insensitive
-    to small gap perturbations and eliminating field-tunability
-  - Temperature regime where thermal fluctuations exceed the gap-induced stabilization energy, causing
-    the order parameter to vanish within detection limits
+  - Monolayer or ultra-thin limit where structural degradation destroys the sample
+    before measurement
+  - Isotropic limit (A → 0, B → 0) where the excitation gap vanishes and the fluctuation
+    theorem again forbids long-range order
+  - Bulk (3D) crossover where the density of states changes from step-function to
+    √E, making T_C* insensitive to small gap perturbations and eliminating field-tunability
+  - Temperature regime where thermal fluctuations exceed the gap-induced stabilization
+    energy, causing the order parameter to vanish within detection limits
 sources:
 - id: ARXIV-1703.05753
   title: Discovery of intrinsic ferromagnetism in two-dimensional van der Waals crystals
@@ -205,6 +225,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

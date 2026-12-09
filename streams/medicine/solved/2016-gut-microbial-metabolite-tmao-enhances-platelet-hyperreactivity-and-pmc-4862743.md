@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4862743
 kind: solved_problem
-title: Gut Microbial Metabolite TMAO Enhances Platelet Hyperreactivity and Thrombosis Risk
+title: Gut Microbial Metabolite TMAO Enhances Platelet Hyperreactivity and Thrombosis
+  Risk
 year: 2016
 streams:
 - medicine
@@ -12,146 +13,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d2bd274935af67fce932ba228b9969eddb95e54a708e67c270a58a88dcec9f3f
-one_sentence_insight: Gut microbes convert dietary choline into TMA, which the liver oxidizes to TMAO;
-  circulating TMAO directly amplifies platelet calcium release, lowering the activation threshold and
-  accelerating thrombus formation.
-the_trick: The authors paired germ-free mice (no microbes → no TMA → no TMAO → no hyperreactivity) with
-  direct dietary TMAO supplementation that bypasses microbes entirely, proving TMAO itself — not a microbe-derived
-  co-factor — is the proximate platelet-sensitizing agent. Mixing experiments showed the hyperresponsive
-  phenotype followed the plasma fraction, not the platelets, confirming a soluble circulating factor rather
-  than an intrinsic platelet change.
-counterfactual: Without intact gut microbiota, choline supplementation produced neither elevated TMAO
-  nor a prothrombotic phenotype, demonstrating the dietary nutrient alone is insufficient and the microbial
-  TMA lyase step is obligatory. Without the germ-free-plus-direct-TMAO bypass, one could not distinguish
-  TMAO from a microbe-derived co-factor as the causal agent.
+one_sentence_insight: Gut microbes convert dietary choline into TMA, which the liver
+  oxidizes to TMAO; circulating TMAO directly amplifies platelet calcium release,
+  lowering the activation threshold and accelerating thrombus formation.
+the_trick: The authors paired germ-free mice (no microbes → no TMA → no TMAO → no
+  hyperreactivity) with direct dietary TMAO supplementation that bypasses microbes
+  entirely, proving TMAO itself — not a microbe-derived co-factor — is the proximate
+  platelet-sensitizing agent. Mixing experiments showed the hyperresponsive phenotype
+  followed the plasma fraction, not the platelets, confirming a soluble circulating
+  factor rather than an intrinsic platelet change.
+counterfactual: Without intact gut microbiota, choline supplementation produced neither
+  elevated TMAO nor a prothrombotic phenotype, demonstrating the dietary nutrient
+  alone is insufficient and the microbial TMA lyase step is obligatory. Without the
+  germ-free-plus-direct-TMAO bypass, one could not distinguish TMAO from a microbe-derived
+  co-factor as the causal agent.
 enabling_conditions:
-- Large clinical cohort (N > 4,000) with multivariable adjustment confirming TMAO independently predicts
-  incident thrombotic events over 3 years
+- Large clinical cohort (N > 4,000) with multivariable adjustment confirming TMAO
+  independently predicts incident thrombotic events over 3 years
 - Germ-free mouse model enabling complete removal of microbial contribution
 - Direct dietary TMAO supplementation bypassing microbial metabolism entirely
 - Broad-spectrum antibiotic gut-microbiota suppression to abolish choline-driven phenotype
-- Plasma-transfer mixing experiments isolating soluble factor from intrinsic platelet change
-- Fecal microbial transplantation between high-TMAO and low-TMAO mouse strains transferring phenotype
+- Plasma-transfer mixing experiments isolating soluble factor from intrinsic platelet
+  change
+- Fecal microbial transplantation between high-TMAO and low-TMAO mouse strains transferring
+  phenotype
 problem_structure:
-  objects: Dietary methylamine nutrients (choline, phosphatidylcholine, carnitine), gut microbial TMA
-    lyase enzymes, hepatic flavin monooxygenases (FMOs), circulating TMAO, platelet intracellular calcium
-    stores, IP₃ signaling cascade, agonist receptors (ADP, thrombin, collagen), and the gut microbiome
-    as a metabolic organ.
-  unknown: The causal chain from dietary nutrient intake through microbial metabolism to hepatic conversion
-    to platelet sensitization, and the identity of the platelet molecular sensor for TMAO.
-  constraints: TMAO has no known eukaryotic receptor; TAAR5 recognizes TMA but not TMAO. TMAO does not
-    alter resting cytosolic Ca²⁺ — it only amplifies submaximal agonist-evoked release. The microbial
-    TMA lyase step is obligatory for choline-to-TMAO conversion. TMAO acts as a soluble plasma-borne factor,
-    not via intrinsic platelet modification.
-  objective: Establish a multi-layered causal chain (gut microbes → TMA → TMAO → platelet Ca²⁺ amplification
-    → hyperreactivity → thrombosis) and identify the proximate effector molecule distinct from microbial
-    co-factors.
-  regime: Human physiological plasma TMAO concentrations (0.06–312 µM range observed); submaximal agonist
-    stimulation of platelets under arterial shear; chronic dietary supplementation over 6 weeks in mouse
-    models.
-  invariants: Resting cytosolic Ca²⁺ is unaffected by TMAO. The gain amplification applies only to the
-    stimulus-dependent component of the Ca²⁺ response. Gut microbiota are necessary but not sufficient
-    — hepatic FMO conversion is also required. Specific microbial taxa (Allobaculum, Prevotella, Lachnospiraceae)
-    consistently correlate with TMAO levels and prothrombotic phenotype across strains.
+  objects: Dietary methylamine nutrients (choline, phosphatidylcholine, carnitine),
+    gut microbial TMA lyase enzymes, hepatic flavin monooxygenases (FMOs), circulating
+    TMAO, platelet intracellular calcium stores, IP₃ signaling cascade, agonist receptors
+    (ADP, thrombin, collagen), and the gut microbiome as a metabolic organ.
+  unknown: The causal chain from dietary nutrient intake through microbial metabolism
+    to hepatic conversion to platelet sensitization, and the identity of the platelet
+    molecular sensor for TMAO.
+  constraints: TMAO has no known eukaryotic receptor; TAAR5 recognizes TMA but not
+    TMAO. TMAO does not alter resting cytosolic Ca²⁺ — it only amplifies submaximal
+    agonist-evoked release. The microbial TMA lyase step is obligatory for choline-to-TMAO
+    conversion. TMAO acts as a soluble plasma-borne factor, not via intrinsic platelet
+    modification.
+  objective: Establish a multi-layered causal chain (gut microbes → TMA → TMAO → platelet
+    Ca²⁺ amplification → hyperreactivity → thrombosis) and identify the proximate
+    effector molecule distinct from microbial co-factors.
+  regime: Human physiological plasma TMAO concentrations (0.06–312 µM range observed);
+    submaximal agonist stimulation of platelets under arterial shear; chronic dietary
+    supplementation over 6 weeks in mouse models.
+  invariants: Resting cytosolic Ca²⁺ is unaffected by TMAO. The gain amplification
+    applies only to the stimulus-dependent component of the Ca²⁺ response. Gut microbiota
+    are necessary but not sufficient — hepatic FMO conversion is also required. Specific
+    microbial taxa (Allobaculum, Prevotella, Lachnospiraceae) consistently correlate
+    with TMAO levels and prothrombotic phenotype across strains.
 failed_attempts:
-- approach: Focus on TMAO-driven atherosclerotic plaque development, altered sterol/glucose metabolism,
-    and macrophage phenotype changes
+- approach: Focus on TMAO-driven atherosclerotic plaque development, altered sterol/glucose
+    metabolism, and macrophage phenotype changes
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior investigations into the TMAO–cardiovascular disease link focused almost exclusively
-    on plaque development and metabolic pathways, leaving the direct modulation of platelet function and
-    thrombosis risk by the gut-microbe–TMAO axis entirely unexamined in vivo.
+  why_it_failed: Prior investigations into the TMAO–cardiovascular disease link focused
+    almost exclusively on plaque development and metabolic pathways, leaving the direct
+    modulation of platelet function and thrombosis risk by the gut-microbe–TMAO axis
+    entirely unexamined in vivo.
   span: s:005
 - approach: Search for a known eukaryotic receptor to explain TMAO platelet signaling
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: No dedicated TMAO receptor on eukaryotic cells had been identified; TAAR5 recognizes
-    TMA but not TMAO or numerous alternative methylamines, leaving the platelet chemical sensor for TMAO
-    entirely unknown and mechanistic dissection impossible without a molecular target.
+  why_it_failed: No dedicated TMAO receptor on eukaryotic cells had been identified;
+    TAAR5 recognizes TMA but not TMAO or numerous alternative methylamines, leaving
+    the platelet chemical sensor for TMAO entirely unknown and mechanistic dissection
+    impossible without a molecular target.
   span: s:032
-- approach: Attempting to attribute platelet hyperreactivity to microbial co-metabolites or the dietary
-    nutrient itself
+- approach: Attempting to attribute platelet hyperreactivity to microbial co-metabolites
+    or the dietary nutrient itself
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without carefully designed gnotobiotic experiments pairing germ-free mice with direct
-    TMAO supplementation, it was impossible to distinguish whether TMAO acted directly on platelets or
-    indirectly via microbial co-metabolites, and whether the dietary nutrient alone could produce the
-    phenotype.
+  why_it_failed: Without carefully designed gnotobiotic experiments pairing germ-free
+    mice with direct TMAO supplementation, it was impossible to distinguish whether
+    TMAO acted directly on platelets or indirectly via microbial co-metabolites, and
+    whether the dietary nutrient alone could produce the phenotype.
   span: s:018
 operator_interface:
   requires:
-  - A multi-step causal chain where an intermediate soluble effector mediates a distal upstream source's
-    effect on a downstream phenotype
-  - Ability to selectively ablate the upstream source (e.g., germ-free system) and independently supply
-    the intermediate effector
-  - A measurable dose-response readout on the downstream target that can be shifted by a gain factor
+  - A multi-step causal chain where an intermediate soluble effector mediates a distal
+    upstream source's effect on a downstream phenotype
+  - Ability to selectively ablate the upstream source (e.g., germ-free system) and
+    independently supply the intermediate effector
+  - A measurable dose-response readout on the downstream target that can be shifted
+    by a gain factor
   produces:
-  - Causal attribution of a downstream phenotype to a specific intermediate effector rather than to the
-    upstream source or co-produced confounders
-  - Quantitative gain parameter characterizing the effector's amplification on submaximal stimulus response
+  - Causal attribution of a downstream phenotype to a specific intermediate effector
+    rather than to the upstream source or co-produced confounders
+  - Quantitative gain parameter characterizing the effector's amplification on submaximal
+    stimulus response
   conflicts_with:
-  - When the intermediate effector is rapidly converted back to an upstream species by the same system,
-    making ablation and reconstitution non-exclusive
-  - When no selective ablation of the upstream source is possible, preventing separation of effector from
-    co-factors
+  - When the intermediate effector is rapidly converted back to an upstream species
+    by the same system, making ablation and reconstitution non-exclusive
+  - When no selective ablation of the upstream source is possible, preventing separation
+    of effector from co-factors
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Disentangle a multi-step causal chain (source → intermediate effector → downstream phenotype)
-    by selectively ablating the upstream source and independently supplying the intermediate, demonstrating
-    that the intermediate — not the source or its co-products — is the proximate causal agent.
+  abstract_form: 'Disentangle a multi-step causal chain (source → intermediate effector
+    → downstream phenotype) by selectively ablating the upstream source and independently
+    supplying the intermediate, demonstrating that the intermediate — not the source
+    or its co-products — is the proximate causal agent.
 
     '
-  before_state: 'A distal upstream factor is correlated with a downstream phenotype, but the causal pathway
-    is confounded: the upstream factor may act directly, via co-produced byproducts, or via the suspected
-    intermediate effector. No selective lever exists to isolate the intermediate''s contribution.
+  before_state: 'A distal upstream factor is correlated with a downstream phenotype,
+    but the causal pathway is confounded: the upstream factor may act directly, via
+    co-produced byproducts, or via the suspected intermediate effector. No selective
+    lever exists to isolate the intermediate''s contribution.
 
     '
-  obstacle: 'The intermediate effector lacks a known molecular receptor on the downstream target, preventing
-    direct mechanistic dissection; additionally, ablating the upstream source removes both the intermediate
-    and all co-produced byproducts simultaneously, making it impossible to attribute the phenotype to
-    any single species in the chain.
+  obstacle: 'The intermediate effector lacks a known molecular receptor on the downstream
+    target, preventing direct mechanistic dissection; additionally, ablating the upstream
+    source removes both the intermediate and all co-produced byproducts simultaneously,
+    making it impossible to attribute the phenotype to any single species in the chain.
 
     '
-  transformation: '(1) Ablate the upstream source entirely (removing all chain members). (2) Independently
-    supply only the suspected intermediate effector to the system. (3) Observe whether the downstream
-    phenotype is restored. (4) If yes, the intermediate is the proximate effector; if no, the upstream
-    source acts via a different pathway. (5) Confirm by showing that the phenotype tracks with a soluble
-    plasma-borne factor rather than an intrinsic change in the downstream target.
+  transformation: '(1) Ablate the upstream source entirely (removing all chain members).
+    (2) Independently supply only the suspected intermediate effector to the system.
+    (3) Observe whether the downstream phenotype is restored. (4) If yes, the intermediate
+    is the proximate effector; if no, the upstream source acts via a different pathway.
+    (5) Confirm by showing that the phenotype tracks with a soluble plasma-borne factor
+    rather than an intrinsic change in the downstream target.
 
     '
-  invariant_exploited: 'Selective ablation invariance: removing the upstream source eliminates all chain
-    members, so any phenotype restoration by supplying only the intermediate proves sufficiency of that
-    intermediate. The gain-amplification acts only on the stimulus-dependent component of the dose-response
-    curve, leaving the resting baseline invariant — a separability that allows clean quantification of
+  invariant_exploited: 'Selective ablation invariance: removing the upstream source
+    eliminates all chain members, so any phenotype restoration by supplying only the
+    intermediate proves sufficiency of that intermediate. The gain-amplification acts
+    only on the stimulus-dependent component of the dose-response curve, leaving the
+    resting baseline invariant — a separability that allows clean quantification of
     the effector''s contribution.
 
     '
-  cost_paid: 'Requires a gnotobiotic or equivalent ablation system that eliminates the upstream source
-    without perturbing the downstream target''s baseline function; requires the intermediate to be administrable
-    exogenously at physiologically relevant concentrations; does not resolve the identity of the downstream
-    molecular sensor, leaving the proximal mechanism of signal transduction unresolved.
+  cost_paid: 'Requires a gnotobiotic or equivalent ablation system that eliminates
+    the upstream source without perturbing the downstream target''s baseline function;
+    requires the intermediate to be administrable exogenously at physiologically relevant
+    concentrations; does not resolve the identity of the downstream molecular sensor,
+    leaving the proximal mechanism of signal transduction unresolved.
 
     '
   preconditions:
-  - A multi-step causal chain with at least one intermediate soluble effector between upstream source
-    and downstream phenotype
-  - Existence of a selective ablation method for the upstream source that does not directly alter the
-    downstream target
-  - The intermediate effector must be stable enough to be supplied exogenously and reach the downstream
-    target at relevant concentrations
-  - A quantifiable dose-response readout on the downstream target capable of detecting gain amplification
+  - A multi-step causal chain with at least one intermediate soluble effector between
+    upstream source and downstream phenotype
+  - Existence of a selective ablation method for the upstream source that does not
+    directly alter the downstream target
+  - The intermediate effector must be stable enough to be supplied exogenously and
+    reach the downstream target at relevant concentrations
+  - A quantifiable dose-response readout on the downstream target capable of detecting
+    gain amplification
   failure_modes:
-  - If the intermediate is rapidly converted back to an upstream species by the same system, supplying
-    the intermediate is indistinguishable from restoring the full chain
-  - If the upstream source produces multiple parallel effectors that all contribute to the phenotype,
-    ablating the source and supplying only one intermediate may understate or misattribute the effect
-  - If the downstream target's baseline function is itself altered by the ablation procedure (e.g., antibiotic
-    perturbation of a secondary system), the gain measurement is confounded
-  - If no selective ablation of the upstream source is available, the intermediate cannot be isolated
-    from co-produced confounders
+  - If the intermediate is rapidly converted back to an upstream species by the same
+    system, supplying the intermediate is indistinguishable from restoring the full
+    chain
+  - If the upstream source produces multiple parallel effectors that all contribute
+    to the phenotype, ablating the source and supplying only one intermediate may
+    understate or misattribute the effect
+  - If the downstream target's baseline function is itself altered by the ablation
+    procedure (e.g., antibiotic perturbation of a secondary system), the gain measurement
+    is confounded
+  - If no selective ablation of the upstream source is available, the intermediate
+    cannot be isolated from co-produced confounders
 sources:
 - id: PMC-4862743
-  title: Gut Microbial Metabolite TMAO Enhances Platelet Hyperreactivity and Thrombosis Risk
+  title: Gut Microbial Metabolite TMAO Enhances Platelet Hyperreactivity and Thrombosis
+    Risk
   url: https://doi.org/10.1016/j.cell.2016.02.011
 solves:
 - P-gut-microbial-metabolite-tmao-enhances-platelet-hyperrea
@@ -194,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

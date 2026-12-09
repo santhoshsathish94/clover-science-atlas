@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2601.14559
 kind: solved_problem
-title: 'Dark Energy Survey year 6 results: Cosmological constraints from galaxy clustering and weak lensing'
+title: 'Dark Energy Survey year 6 results: Cosmological constraints from galaxy clustering
+  and weak lensing'
 year: 2026
 streams:
 - physics
@@ -12,144 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d12b7875034920577800aec433dfff4db95877a90f7f60e44d3bc7ea09e088d0
-one_sentence_insight: Combining three complementary two-point correlation functions from 140 million galaxies
-  over 5000 square degrees yields tight cosmological constraints by breaking parameter degeneracies that
-  plague individual probes.
-the_trick: The analysis jointly fits cosmic shear, galaxy clustering, and galaxy-galaxy lensing into a
-  single 602-point data vector, allowing nuisance parameters like shear bias and photometric redshift
-  uncertainty to be self-calibrated by cross-probe information. A hybrid SOMPZ+WZ redshift calibration
-  framework combines deep-field photometry with clustering information to produce 100 posterior realizations
-  per bin, while metadetection with synthetic shears measures the shear response factor directly from
-  data.
-counterfactual: Without the joint 3×2pt fit, individual probes would suffer from degenerate nuisance parameters—particularly
-  multiplicative shear bias and photometric redshift uncertainties—that would inflate cosmological error
-  bars and weaken dark energy constraints.
+one_sentence_insight: Combining three complementary two-point correlation functions
+  from 140 million galaxies over 5000 square degrees yields tight cosmological constraints
+  by breaking parameter degeneracies that plague individual probes.
+the_trick: The analysis jointly fits cosmic shear, galaxy clustering, and galaxy-galaxy
+  lensing into a single 602-point data vector, allowing nuisance parameters like shear
+  bias and photometric redshift uncertainty to be self-calibrated by cross-probe information.
+  A hybrid SOMPZ+WZ redshift calibration framework combines deep-field photometry
+  with clustering information to produce 100 posterior realizations per bin, while
+  metadetection with synthetic shears measures the shear response factor directly
+  from data.
+counterfactual: Without the joint 3×2pt fit, individual probes would suffer from degenerate
+  nuisance parameters—particularly multiplicative shear bias and photometric redshift
+  uncertainties—that would inflate cosmological error bars and weaken dark energy
+  constraints.
 enabling_conditions:
-- 139,881,005 source galaxies with effective number density 8.29 galaxies/arcmin² and shape noise 0.289
+- 139,881,005 source galaxies with effective number density 8.29 galaxies/arcmin²
+  and shape noise 0.289
 - Six disjoint lens redshift bins selected via the MagLim++ sample
-- Hybrid SOMPZ+WZ redshift calibration using 1.68 million deep-field galaxies spanning 5.88 deg²
-- Metadetection shear measurement with synthetic shears to compute response factors directly
-- 25 nuisance mode coefficients with zero-mean unit-variance priors capturing redshift uncertainty directions
+- Hybrid SOMPZ+WZ redshift calibration using 1.68 million deep-field galaxies spanning
+  5.88 deg²
+- Metadetection shear measurement with synthetic shears to compute response factors
+  directly
+- 25 nuisance mode coefficients with zero-mean unit-variance priors capturing redshift
+  uncertainty directions
 - Blinding protocol to prevent confirmation bias during analysis development
 problem_structure:
-  objects: Three two-point correlation functions—cosmic shear ξ±(θ), galaxy clustering w(θ), and galaxy-galaxy
-    lensing γt(θ)—measured across tomographic redshift bins from ~140 million source and ~9 million lens
-    galaxies over ~5000 deg².
-  unknown: Cosmological parameters S₈ ≡ σ₈(Ωₘ/0.3)^0.5 and Ωₘ in flat ΛCDM (or w in wCDM), marginalized
-    over 25 nuisance parameters encoding redshift distribution uncertainty and multiplicative shear bias.
-  constraints: Flat ΛCDM or constant-w wCDM assumed; scale cuts exclude unreliable small angular scales;
-    g-band shapes excluded due to PSF modeling errors; lens bin 2 excluded entirely; Gaussian likelihood
-    assumed for CosmoSIS inference.
-  objective: Maximize signal-to-noise (achieved S/N = 110, a 26% improvement over DES Y3) while rigorously
-    controlling systematic uncertainties in shear measurement, photometric redshifts, and astrophysical
-    modeling to produce robust cosmological parameter posteriors.
-  regime: Large-scale structure regime at redshifts z ≲ 2, probed through two-point statistics on ~5000
-    deg² of sky with 602 data points in the linear bias model (652 for nonlinear).
-  invariants: The algebraic identity S₈ = σ₈(Ωₘ/0.3)^0.5 holds exactly; the effective sheared redshift
-    distribution n_γ(z) = R(z)·n(z) couples shear response to true redshift distribution; consistency
-    across individual probe subsets validates the joint analysis.
+  objects: Three two-point correlation functions—cosmic shear ξ±(θ), galaxy clustering
+    w(θ), and galaxy-galaxy lensing γt(θ)—measured across tomographic redshift bins
+    from ~140 million source and ~9 million lens galaxies over ~5000 deg².
+  unknown: Cosmological parameters S₈ ≡ σ₈(Ωₘ/0.3)^0.5 and Ωₘ in flat ΛCDM (or w in
+    wCDM), marginalized over 25 nuisance parameters encoding redshift distribution
+    uncertainty and multiplicative shear bias.
+  constraints: Flat ΛCDM or constant-w wCDM assumed; scale cuts exclude unreliable
+    small angular scales; g-band shapes excluded due to PSF modeling errors; lens
+    bin 2 excluded entirely; Gaussian likelihood assumed for CosmoSIS inference.
+  objective: Maximize signal-to-noise (achieved S/N = 110, a 26% improvement over
+    DES Y3) while rigorously controlling systematic uncertainties in shear measurement,
+    photometric redshifts, and astrophysical modeling to produce robust cosmological
+    parameter posteriors.
+  regime: Large-scale structure regime at redshifts z ≲ 2, probed through two-point
+    statistics on ~5000 deg² of sky with 602 data points in the linear bias model
+    (652 for nonlinear).
+  invariants: The algebraic identity S₈ = σ₈(Ωₘ/0.3)^0.5 holds exactly; the effective
+    sheared redshift distribution n_γ(z) = R(z)·n(z) couples shear response to true
+    redshift distribution; consistency across individual probe subsets validates the
+    joint analysis.
 failed_attempts:
 - approach: Individual weak lensing or clustering probes analyzed in isolation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Individual probes suffered from degenerate dependencies on nuisance parameters—particularly
-    multiplicative shear calibration biases m and uncertainties in photometric redshift distributions
-    n(z)—that inflated cosmological error bars and limited constraining power.
+  why_it_failed: Individual probes suffered from degenerate dependencies on nuisance
+    parameters—particularly multiplicative shear calibration biases m and uncertainties
+    in photometric redshift distributions n(z)—that inflated cosmological error bars
+    and limited constraining power.
   span: s:006
 - approach: Using g-band shapes for shear measurement
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Residual modeling errors in g-band PSF models made shapes measured on g-band images unsuitable
-    for cosmology, though fluxes remained usable for photometric redshift estimation.
+  why_it_failed: Residual modeling errors in g-band PSF models made shapes measured
+    on g-band images unsuitable for cosmology, though fluxes remained usable for photometric
+    redshift estimation.
   span: s:017
-- approach: Redshift distribution estimation for faint galaxies without representative spectra
+- approach: Redshift distribution estimation for faint galaxies without representative
+    spectra
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The redshift distribution estimation for faint galaxies lacked representative spectra,
-    creating dominant uncertainty contributions for source galaxies that could not be resolved without
-    the hybrid SOMPZ+WZ framework.
+  why_it_failed: The redshift distribution estimation for faint galaxies lacked representative
+    spectra, creating dominant uncertainty contributions for source galaxies that
+    could not be resolved without the hybrid SOMPZ+WZ framework.
   span: s:026
 operator_interface:
   requires:
-  - Multiple complementary observable channels whose signal predictions share a common parameter space
-    but whose dominant nuisance parameters differ across channels
-  - A forward-modeling pipeline capable of predicting each observable given shared and channel-specific
-    parameters
-  - A covariance matrix estimator for the joint data vector including inter-channel correlations
-  - At least one channel whose sensitivity to a nuisance parameter is weak enough to break its degeneracy
-    with the target parameters in another channel
+  - Multiple complementary observable channels whose signal predictions share a common
+    parameter space but whose dominant nuisance parameters differ across channels
+  - A forward-modeling pipeline capable of predicting each observable given shared
+    and channel-specific parameters
+  - A covariance matrix estimator for the joint data vector including inter-channel
+    correlations
+  - At least one channel whose sensitivity to a nuisance parameter is weak enough
+    to break its degeneracy with the target parameters in another channel
   produces:
-  - Joint posterior over shared parameters with nuisance parameters marginalized, yielding tighter constraints
-    than any single channel
+  - Joint posterior over shared parameters with nuisance parameters marginalized,
+    yielding tighter constraints than any single channel
   - Self-calibrated nuisance parameter posteriors informed by cross-channel consistency
   conflicts_with:
-  - When two or more channels share the same dominant nuisance parameter direction, the joint fit does
-    not break the degeneracy and may amplify systematic bias
-  - When a nuisance parameter model (e.g., redshift distribution) is misspecified in a way that is degenerate
-    with the target parameters across ALL channels simultaneously
+  - When two or more channels share the same dominant nuisance parameter direction,
+    the joint fit does not break the degeneracy and may amplify systematic bias
+  - When a nuisance parameter model (e.g., redshift distribution) is misspecified
+    in a way that is degenerate with the target parameters across ALL channels simultaneously
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Combine multiple measurement channels that share target parameters but have orthogonal
-    nuisance-parameter degeneracy directions into a single joint likelihood, so that cross-channel covariance
-    breaks degeneracies and self-calibrates nuisance parameters, yielding tighter posterior constraints
-    on the shared target parameters than any individual channel.
+  abstract_form: 'Combine multiple measurement channels that share target parameters
+    but have orthogonal nuisance-parameter degeneracy directions into a single joint
+    likelihood, so that cross-channel covariance breaks degeneracies and self-calibrates
+    nuisance parameters, yielding tighter posterior constraints on the shared target
+    parameters than any individual channel.
 
     '
-  before_state: 'A set of K measurement channels, each producing a data vector sensitive to a shared parameter
-    vector θ but also to channel-specific nuisance parameters φ_k, where the degeneracy directions of
-    θ with φ_k differ across channels. Individual channel posteriors on θ are inflated by marginalization
-    over φ_k.
+  before_state: 'A set of K measurement channels, each producing a data vector sensitive
+    to a shared parameter vector θ but also to channel-specific nuisance parameters
+    φ_k, where the degeneracy directions of θ with φ_k differ across channels. Individual
+    channel posteriors on θ are inflated by marginalization over φ_k.
 
     '
-  obstacle: 'Each channel''s likelihood surface is elongated along a distinct nuisance-parameter degeneracy
-    direction in (θ, φ) space, so marginalizing over φ_k in any single channel inflates the posterior
-    variance of θ. No single channel can simultaneously constrain both θ and its own φ_k without external
-    information.
+  obstacle: 'Each channel''s likelihood surface is elongated along a distinct nuisance-parameter
+    degeneracy direction in (θ, φ) space, so marginalizing over φ_k in any single
+    channel inflates the posterior variance of θ. No single channel can simultaneously
+    constrain both θ and its own φ_k without external information.
 
     '
-  transformation: 'Construct a joint data vector by concatenating all K channel measurements, build a
-    joint covariance matrix capturing inter-channel correlations, and perform a single Bayesian inference
-    over the union parameter space (θ, {φ_k}) with informative priors on φ_k derived from auxiliary data.
-    The differing degeneracy directions of θ with each φ_k are approximately orthogonal in the joint likelihood,
-    so the cross-channel covariance terms break the degeneracy and shrink the θ posterior.
+  transformation: 'Construct a joint data vector by concatenating all K channel measurements,
+    build a joint covariance matrix capturing inter-channel correlations, and perform
+    a single Bayesian inference over the union parameter space (θ, {φ_k}) with informative
+    priors on φ_k derived from auxiliary data. The differing degeneracy directions
+    of θ with each φ_k are approximately orthogonal in the joint likelihood, so the
+    cross-channel covariance terms break the degeneracy and shrink the θ posterior.
 
     '
-  invariant_exploited: 'The algebraic identity that for a joint Gaussian likelihood, the marginal posterior
-    variance of a shared parameter θ is governed by the Schur complement of the nuisance-parameter block
-    of the Fisher matrix; when nuisance degeneracy directions are approximately orthogonal across channels,
-    the Schur complement is dominated by the sum of per-channel precisions rather than the minimum, recovering
-    near-optimal variance reduction.
+  invariant_exploited: 'The algebraic identity that for a joint Gaussian likelihood,
+    the marginal posterior variance of a shared parameter θ is governed by the Schur
+    complement of the nuisance-parameter block of the Fisher matrix; when nuisance
+    degeneracy directions are approximately orthogonal across channels, the Schur
+    complement is dominated by the sum of per-channel precisions rather than the minimum,
+    recovering near-optimal variance reduction.
 
     '
-  cost_paid: 'Computational cost of evaluating K-channel theoretical predictions and constructing a K×K
-    block covariance matrix (here 602 data points, S/N=110). Requires auxiliary calibration datasets (e.g.,
-    deep-field photometry, clustering-redshift samples) to construct informative priors on nuisance parameters,
-    adding observational overhead. Scale cuts to exclude unreliable angular scales discard information.
+  cost_paid: 'Computational cost of evaluating K-channel theoretical predictions and
+    constructing a K×K block covariance matrix (here 602 data points, S/N=110). Requires
+    auxiliary calibration datasets (e.g., deep-field photometry, clustering-redshift
+    samples) to construct informative priors on nuisance parameters, adding observational
+    overhead. Scale cuts to exclude unreliable angular scales discard information.
 
     '
   preconditions:
-  - Each channel must have a forward model predicting its observable as a function of shared parameters
-    and channel-specific nuisance parameters
-  - Nuisance degeneracy directions must differ sufficiently across channels (near-orthogonality in Fisher-matrix
-    sense) for the joint fit to break degeneracies
-  - A reliable covariance matrix estimator must exist for the joint data vector, including inter-channel
-    covariance blocks
-  - Auxiliary data or external calibrations must exist to place informative priors on at least the most
-    degenerate nuisance parameters
+  - Each channel must have a forward model predicting its observable as a function
+    of shared parameters and channel-specific nuisance parameters
+  - Nuisance degeneracy directions must differ sufficiently across channels (near-orthogonality
+    in Fisher-matrix sense) for the joint fit to break degeneracies
+  - A reliable covariance matrix estimator must exist for the joint data vector, including
+    inter-channel covariance blocks
+  - Auxiliary data or external calibrations must exist to place informative priors
+    on at least the most degenerate nuisance parameters
   failure_modes:
-  - If two channels share the same dominant nuisance degeneracy direction with θ, the joint fit does not
-    break the degeneracy and systematic errors are amplified rather than suppressed
-  - If a nuisance parameter model is systematically biased in a way that is degenerate with θ across all
-    channels simultaneously (e.g., a shared calibration error), the joint fit produces a confidently wrong
-    result
-  - If the covariance matrix is underestimated (e.g., due to insufficient mock realizations), the joint
-    fit over-weights the constraining power and reports artificially tight posteriors
-  - If one channel is excluded due to unmodeled systematics (as happened with lens bin 2), the orthogonality
-    structure may degrade, reducing the variance-reduction benefit
+  - If two channels share the same dominant nuisance degeneracy direction with θ,
+    the joint fit does not break the degeneracy and systematic errors are amplified
+    rather than suppressed
+  - If a nuisance parameter model is systematically biased in a way that is degenerate
+    with θ across all channels simultaneously (e.g., a shared calibration error),
+    the joint fit produces a confidently wrong result
+  - If the covariance matrix is underestimated (e.g., due to insufficient mock realizations),
+    the joint fit over-weights the constraining power and reports artificially tight
+    posteriors
+  - If one channel is excluded due to unmodeled systematics (as happened with lens
+    bin 2), the orthogonality structure may degrade, reducing the variance-reduction
+    benefit
 sources:
 - id: ARXIV-2601.14559
-  title: 'Dark Energy Survey year 6 results: Cosmological constraints from galaxy clustering and weak
-    lensing'
+  title: 'Dark Energy Survey year 6 results: Cosmological constraints from galaxy
+    clustering and weak lensing'
   url: https://doi.org/10.1103/nnlj-gyr2
 solves:
 - P-dark-energy-survey-year-6-results-cosmological-constrain
@@ -191,6 +213,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,164 +12,185 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 428b0e60a15859d16b522640dccc27f40e91fb634dd1ee505d540ed223cf4fa4
-one_sentence_insight: A peta-scale DNS at friction Reynolds number 5186 with a large computational domain
-  finally confirms the logarithmic layer, von Kármán constant, and spectral scaling predicted by high-Re
-  turbulence theory.
-the_trick: The simulation combines a Fourier-Galerkin/B-spline spectral discretization with a domain large
-  enough (Lx = 8πδ, Lz = 3πδ) to capture both near-wall fine scales and large outer-layer structures simultaneously,
-  enabling clear scale separation between inner and outer regions. This domain size, matched to a prior
-  Reτ = 2000 simulation, allows direct comparison and confirms that the log-layer plateau in the indicator
-  function β emerges only when both Reynolds number and domain size are sufficient.
-counterfactual: Without the large domain, finite-domain artifacts corrupt the statistics—exactly as seen
-  in the LJ4200 case whose smaller domain produced inflated centerline variance and noisy indicator-function
-  plateaus, masking the true asymptotic behavior. At lower Reynolds numbers the logarithmic overlap region
-  is too narrow to resolve, making it impossible to fit asymptotic parameters reliably.
+one_sentence_insight: A peta-scale DNS at friction Reynolds number 5186 with a large
+  computational domain finally confirms the logarithmic layer, von Kármán constant,
+  and spectral scaling predicted by high-Re turbulence theory.
+the_trick: The simulation combines a Fourier-Galerkin/B-spline spectral discretization
+  with a domain large enough (Lx = 8πδ, Lz = 3πδ) to capture both near-wall fine scales
+  and large outer-layer structures simultaneously, enabling clear scale separation
+  between inner and outer regions. This domain size, matched to a prior Reτ = 2000
+  simulation, allows direct comparison and confirms that the log-layer plateau in
+  the indicator function β emerges only when both Reynolds number and domain size
+  are sufficient.
+counterfactual: Without the large domain, finite-domain artifacts corrupt the statistics—exactly
+  as seen in the LJ4200 case whose smaller domain produced inflated centerline variance
+  and noisy indicator-function plateaus, masking the true asymptotic behavior. At
+  lower Reynolds numbers the logarithmic overlap region is too narrow to resolve,
+  making it impossible to fit asymptotic parameters reliably.
 enabling_conditions:
 - Peta-scale computing resources enabling N_x=10240, N_z=7680, N_y=1530 grid points
 - Domain size L_x=8πδ × L_z=3πδ large enough to capture outer-layer coherent structures
-- Spectral accuracy via Fourier-Galerkin in periodic directions and B-spline collocation wall-normal
+- Spectral accuracy via Fourier-Galerkin in periodic directions and B-spline collocation
+  wall-normal
 - Exact continuity enforcement via vorticity-Laplacian formulation eliminating pressure
-- Rigorous statistical stationarity verification through total-stress and Reynolds-stress transport residuals
+- Rigorous statistical stationarity verification through total-stress and Reynolds-stress
+  transport residuals
 problem_structure:
-  objects: Incompressible turbulent channel flow governed by the Navier-Stokes equations, discretized
-    on a structured grid with wall-normal clustering, characterized by friction Reynolds number Reτ, domain
-    aspect ratios, and grid resolution in wall units.
-  unknown: The asymptotic mean-velocity profile parameters (von Kármán constant κ, log-law intercept B),
-    velocity-component variances, and spectral scaling exponents in the logarithmic overlap region at
-    high Reτ.
-  constraints: No-slip at walls, periodicity in streamwise and spanwise directions, constant mass flux
-    (pressure gradient varies in time), statistical stationarity required, total stress must satisfy τ_tot⁺
-    = 1 − y/δ exactly.
-  objective: 'Confirm or refute theoretically predicted high-Re asymptotic features: log-layer with universal
-    κ, Townsend attached-eddy variance scaling, k_x⁻¹ spectral range, and bi-modal premultiplied spectra.'
-  regime: High-friction-Reynolds-number wall-bounded turbulence (Reτ ≈ 5000), where inner and outer scales
-    are sufficiently separated for asymptotic log-layer behavior to emerge but still finite for DNS resolution.
-  invariants: Total stress linearity τ_tot⁺ = 1 − y/δ (exact momentum conservation), constant mass flux,
-    statistical stationarity verified by vanishing transport-equation residuals.
+  objects: Incompressible turbulent channel flow governed by the Navier-Stokes equations,
+    discretized on a structured grid with wall-normal clustering, characterized by
+    friction Reynolds number Reτ, domain aspect ratios, and grid resolution in wall
+    units.
+  unknown: The asymptotic mean-velocity profile parameters (von Kármán constant κ,
+    log-law intercept B), velocity-component variances, and spectral scaling exponents
+    in the logarithmic overlap region at high Reτ.
+  constraints: No-slip at walls, periodicity in streamwise and spanwise directions,
+    constant mass flux (pressure gradient varies in time), statistical stationarity
+    required, total stress must satisfy τ_tot⁺ = 1 − y/δ exactly.
+  objective: 'Confirm or refute theoretically predicted high-Re asymptotic features:
+    log-layer with universal κ, Townsend attached-eddy variance scaling, k_x⁻¹ spectral
+    range, and bi-modal premultiplied spectra.'
+  regime: High-friction-Reynolds-number wall-bounded turbulence (Reτ ≈ 5000), where
+    inner and outer scales are sufficiently separated for asymptotic log-layer behavior
+    to emerge but still finite for DNS resolution.
+  invariants: Total stress linearity τ_tot⁺ = 1 − y/δ (exact momentum conservation),
+    constant mass flux, statistical stationarity verified by vanishing transport-equation
+    residuals.
 failed_attempts:
 - approach: DNS at Reτ = 590 (Moser, Kim & Mansour, 1999)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The Reynolds number was too low for the logarithmic overlap region to be wide enough
-    to resolve, making it impossible to observe asymptotic log-layer behavior or fit von Kármán constant
-    reliably.
+  why_it_failed: The Reynolds number was too low for the logarithmic overlap region
+    to be wide enough to resolve, making it impossible to observe asymptotic log-layer
+    behavior or fit von Kármán constant reliably.
   span: s:003
 - approach: DNS at Reτ = 2000 (Hoyas & Jiménez, 2006)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: At Reτ = 2000 the logarithmic region was too narrow (y/δ = 0.16 corresponds to only y⁺
-    = 320), insufficient to exhibit clear scale separation or confirm theoretically predicted high-Re
-    features like the log-layer plateau.
+  why_it_failed: At Reτ = 2000 the logarithmic region was too narrow (y/δ = 0.16 corresponds
+    to only y⁺ = 320), insufficient to exhibit clear scale separation or confirm theoretically
+    predicted high-Re features like the log-layer plateau.
   span: s:030
 - approach: DNS at Reτ = 4079 with second-order finite differences (BPO4100)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The BPO4100 simulation showed no plateau in the log-law indicator function β and had
-    a streamwise variance peak about 1.4% smaller than comparable simulations, indicating that insufficient
-    domain size or second-order finite-difference accuracy corrupted the results.
+  why_it_failed: The BPO4100 simulation showed no plateau in the log-law indicator
+    function β and had a streamwise variance peak about 1.4% smaller than comparable
+    simulations, indicating that insufficient domain size or second-order finite-difference
+    accuracy corrupted the results.
   span: s:023
 - approach: DNS at Reτ = 4179 with small domain (LJ4200)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The LJ4200 simulation produced inflated centerline variance and noisy indicator-function
-    plateaus due to its insufficiently small domain, which could not properly capture large-scale outer-layer
-    motions.
+  why_it_failed: The LJ4200 simulation produced inflated centerline variance and noisy
+    indicator-function plateaus due to its insufficiently small domain, which could
+    not properly capture large-scale outer-layer motions.
   span: s:038
-- approach: Higher-order matched asymptotic expansions (Jiménez & Moser 2007, Mizuno & Jiménez 2011)
+- approach: Higher-order matched asymptotic expansions (Jiménez & Moser 2007, Mizuno
+    & Jiménez 2011)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The competing asymptotic truncations did not fit the LM5200 data when using their previously
-    determined parameters, because those parameters were calibrated at lower Reynolds numbers where the
-    log-layer was not fully developed, and the overlap region in LM5200 is not wide enough to distinguish
-    between the two forms.
+  why_it_failed: The competing asymptotic truncations did not fit the LM5200 data
+    when using their previously determined parameters, because those parameters were
+    calibrated at lower Reynolds numbers where the log-layer was not fully developed,
+    and the overlap region in LM5200 is not wide enough to distinguish between the
+    two forms.
   span: s:030
 operator_interface:
   requires:
-  - A nonlinear PDE system on a domain with at least two periodic directions admitting Fourier decomposition
-    and one bounded direction admitting spectral collocation.
-  - A sufficiently large computational domain in all directions to capture both near-wall fine scales
-    and outer-layer coherent structures (domain size must exceed the largest energetic structures).
-  - Peta-scale parallel compute resources to afford grid resolution proportional to the target Reynolds
-    number cubed.
-  - A known or enforceable integral constraint (e.g., constant mass flux) to close the pressure-velocity
-    coupling without solving a Poisson equation.
+  - A nonlinear PDE system on a domain with at least two periodic directions admitting
+    Fourier decomposition and one bounded direction admitting spectral collocation.
+  - A sufficiently large computational domain in all directions to capture both near-wall
+    fine scales and outer-layer coherent structures (domain size must exceed the largest
+    energetic structures).
+  - Peta-scale parallel compute resources to afford grid resolution proportional to
+    the target Reynolds number cubed.
+  - A known or enforceable integral constraint (e.g., constant mass flux) to close
+    the pressure-velocity coupling without solving a Poisson equation.
   produces:
-  - Fully resolved three-component velocity fields with spectral accuracy in periodic directions and high-order
-    collocation accuracy in the bounded direction.
-  - Statistically stationary turbulent statistics (mean profiles, variances, spectra) with quantified
-    sampling-noise uncertainty bounds.
-  - Verified asymptotic scaling laws (e.g., log-layer parameters, variance-Reynolds-number scaling) extractable
-    from the resolved fields.
+  - Fully resolved three-component velocity fields with spectral accuracy in periodic
+    directions and high-order collocation accuracy in the bounded direction.
+  - Statistically stationary turbulent statistics (mean profiles, variances, spectra)
+    with quantified sampling-noise uncertainty bounds.
+  - Verified asymptotic scaling laws (e.g., log-layer parameters, variance-Reynolds-number
+    scaling) extractable from the resolved fields.
   conflicts_with:
-  - Domain sizes too small relative to the largest outer-layer structures produce finite-domain artifacts
-    (inflated centerline variance, noisy indicator functions).
-  - Low-order discretizations (e.g., second-order finite differences) introduce numerical dissipation
-    that masks asymptotic plateaus and biases scaling exponents.
-  - Reynolds numbers below the threshold where the overlap region is wide enough to resolve prevent extraction
-    of asymptotic parameters regardless of grid resolution.
+  - Domain sizes too small relative to the largest outer-layer structures produce
+    finite-domain artifacts (inflated centerline variance, noisy indicator functions).
+  - Low-order discretizations (e.g., second-order finite differences) introduce numerical
+    dissipation that masks asymptotic plateaus and biases scaling exponents.
+  - Reynolds numbers below the threshold where the overlap region is wide enough to
+    resolve prevent extraction of asymptotic parameters regardless of grid resolution.
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A multiscale discretization strategy that decomposes a high-dimensional nonlinear PDE
-    into spectrally resolved periodic directions and high-order collocated bounded directions, then scales
-    the domain and grid simultaneously to resolve both fine-scale and large-scale structures within a
-    single simulation.
+  abstract_form: 'A multiscale discretization strategy that decomposes a high-dimensional
+    nonlinear PDE into spectrally resolved periodic directions and high-order collocated
+    bounded directions, then scales the domain and grid simultaneously to resolve
+    both fine-scale and large-scale structures within a single simulation.
 
     '
-  before_state: 'A nonlinear PDE system at a target parameter regime where prior simulations at lower
-    parameter values exhibited insufficient scale separation: the overlap region between fine-scale and
-    large-scale dynamics was too narrow to resolve, and domain sizes were too small to capture the largest
-    coherent structures, producing finite-domain artifacts and numerical-dissipation-masked asymptotics.
+  before_state: 'A nonlinear PDE system at a target parameter regime where prior simulations
+    at lower parameter values exhibited insufficient scale separation: the overlap
+    region between fine-scale and large-scale dynamics was too narrow to resolve,
+    and domain sizes were too small to capture the largest coherent structures, producing
+    finite-domain artifacts and numerical-dissipation-masked asymptotics.
 
     '
-  obstacle: 'The computational cost of resolving all dynamically relevant scales grows superlinearly with
-    the control parameter (Reynolds number), and reducing domain size to save cost introduces systematic
-    artifacts that corrupt the very asymptotic behavior one seeks to observe. No single-grid or single-domain-size
-    strategy can simultaneously resolve near-wall fine scales and outer-layer large structures without
-    either prohibitive cost or domain-truncation bias.
+  obstacle: 'The computational cost of resolving all dynamically relevant scales grows
+    superlinearly with the control parameter (Reynolds number), and reducing domain
+    size to save cost introduces systematic artifacts that corrupt the very asymptotic
+    behavior one seeks to observe. No single-grid or single-domain-size strategy can
+    simultaneously resolve near-wall fine scales and outer-layer large structures
+    without either prohibitive cost or domain-truncation bias.
 
     '
-  transformation: '(1) Decompose the spatial domain into periodic directions (Fourier-Galerkin) and a
-    bounded direction (B-spline collocation with wall-clustered knots), achieving spectral accuracy where
-    possible and high-order accuracy elsewhere. (2) Enlarge the periodic domain to a multiple of the characteristic
-    outer length scale so that the largest coherent structures fit without periodicity artifacts. (3)
-    Scale grid resolution proportionally to the target parameter regime so that wall-unit spacings remain
-    comparable to prior validated simulations. (4) Apply a divergence-free formulation (vorticity-Laplacian)
-    to eliminate the pressure Poisson solve and enforce incompressibility exactly. (5) Use implicit-explicit
-    time stepping to relax the stability constraint on the fastest (viscous) modes while treating nonlinear
+  transformation: '(1) Decompose the spatial domain into periodic directions (Fourier-Galerkin)
+    and a bounded direction (B-spline collocation with wall-clustered knots), achieving
+    spectral accuracy where possible and high-order accuracy elsewhere. (2) Enlarge
+    the periodic domain to a multiple of the characteristic outer length scale so
+    that the largest coherent structures fit without periodicity artifacts. (3) Scale
+    grid resolution proportionally to the target parameter regime so that wall-unit
+    spacings remain comparable to prior validated simulations. (4) Apply a divergence-free
+    formulation (vorticity-Laplacian) to eliminate the pressure Poisson solve and
+    enforce incompressibility exactly. (5) Use implicit-explicit time stepping to
+    relax the stability constraint on the fastest (viscous) modes while treating nonlinear
     advection explicitly.
 
     '
-  invariant_exploited: 'The linear total-stress profile (analytically known from momentum conservation)
-    provides an exact invariant for verifying statistical stationarity; the log-law indicator function
-    β = y⁺ dU⁺/dy⁺ provides a scale-invariant diagnostic whose plateau confirms asymptotic scale separation;
-    the divergence-free constraint is enforced exactly by the vorticity formulation, eliminating pressure-splitting
+  invariant_exploited: 'The linear total-stress profile (analytically known from momentum
+    conservation) provides an exact invariant for verifying statistical stationarity;
+    the log-law indicator function β = y⁺ dU⁺/dy⁺ provides a scale-invariant diagnostic
+    whose plateau confirms asymptotic scale separation; the divergence-free constraint
+    is enforced exactly by the vorticity formulation, eliminating pressure-splitting
     errors.
 
     '
-  cost_paid: 'Peta-scale compute (O(10⁵–10⁶) CPU-core-hours) for a single simulation; O(N_x × N_y × N_z)
-    memory for storing three-component velocity fields on a grid of ~10⁸ points; long wall-clock time
-    for statistical convergence (sampling-noise uncertainty < 0.5% requires averaging over many outer-length-scale
-    eddy turnover times).
+  cost_paid: 'Peta-scale compute (O(10⁵–10⁶) CPU-core-hours) for a single simulation;
+    O(N_x × N_y × N_z) memory for storing three-component velocity fields on a grid
+    of ~10⁸ points; long wall-clock time for statistical convergence (sampling-noise
+    uncertainty < 0.5% requires averaging over many outer-length-scale eddy turnover
+    times).
 
     '
   preconditions:
-  - The PDE must admit a decomposition into at least two periodic (or doubly periodic) directions and
-    one bounded direction with known boundary conditions.
-  - The control parameter must be high enough that the overlap/log region is non-negligibly wide (otherwise
-    the asymptotic regime is unresolvable regardless of cost).
-  - The domain must be large enough in each periodic direction to contain the largest energetic coherent
-    structures (typically ≥ several outer length scales).
-  - A known integral invariant (e.g., total stress linearity) must exist to verify statistical stationarity
-    a posteriori.
+  - The PDE must admit a decomposition into at least two periodic (or doubly periodic)
+    directions and one bounded direction with known boundary conditions.
+  - The control parameter must be high enough that the overlap/log region is non-negligibly
+    wide (otherwise the asymptotic regime is unresolvable regardless of cost).
+  - The domain must be large enough in each periodic direction to contain the largest
+    energetic coherent structures (typically ≥ several outer length scales).
+  - A known integral invariant (e.g., total stress linearity) must exist to verify
+    statistical stationarity a posteriori.
   failure_modes:
-  - Domain too small relative to the largest structures produces inflated centerline variance and spurious
-    periodicity in large-scale motions, corrupting outer-layer statistics.
-  - Grid resolution too coarse in the bounded direction introduces numerical dissipation that erases the
-    asymptotic plateau in scale-invariant diagnostics.
-  - Control parameter too low for the overlap region to be wide enough, making asymptotic parameter extraction
-    ill-conditioned regardless of resolution or domain size.
-  - Insufficient averaging time leads to sampling noise that exceeds the magnitude of the asymptotic signal
-    (e.g., the log-law plateau), preventing reliable extraction of scaling exponents.
+  - Domain too small relative to the largest structures produces inflated centerline
+    variance and spurious periodicity in large-scale motions, corrupting outer-layer
+    statistics.
+  - Grid resolution too coarse in the bounded direction introduces numerical dissipation
+    that erases the asymptotic plateau in scale-invariant diagnostics.
+  - Control parameter too low for the overlap region to be wide enough, making asymptotic
+    parameter extraction ill-conditioned regardless of resolution or domain size.
+  - Insufficient averaging time leads to sampling noise that exceeds the magnitude
+    of the asymptotic signal (e.g., the log-law plateau), preventing reliable extraction
+    of scaling exponents.
 sources:
 - id: ARXIV-1410.7809
   title: Direct numerical simulation of turbulent channel flow up to
@@ -219,6 +240,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

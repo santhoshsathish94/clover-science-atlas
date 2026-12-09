@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-2860804
 kind: solved_problem
-title: 'Diagnosis of Arrhythmogenic Right Ventricular Cardiomyopathy/Dysplasia: Proposed Modification
-  of the Task Force Criteria'
+title: 'Diagnosis of Arrhythmogenic Right Ventricular Cardiomyopathy/Dysplasia: Proposed
+  Modification of the Task Force Criteria'
 year: 2010
 streams:
 - medicine
@@ -13,152 +13,174 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3789d0132a7a7d3571d003513636bc9a5ea0335837113ac7cac6a36116846936
-one_sentence_insight: Replacing subjective expert-opinion thresholds with ROC-derived quantitative cutoffs
-  calibrated against normal populations recovered diagnostic sensitivity for early and familial ARVC/D
-  without sacrificing specificity.
-the_trick: By defining major criteria at the 95% specificity cut-point and minor criteria at the sensitivity-equals-specificity
-  point on ROC curves derived from a 108-proband cohort compared against large normal reference populations,
-  the revision converted a purely qualitative checklist into a data-driven diagnostic algorithm. Combining
-  RV size and function via an OR logistical function for MRI further boosted sensitivity from 41–50% to
-  79–89% for major criteria while maintaining near-perfect specificity.
-counterfactual: Without quantitative thresholds, the original 1994 criteria remained highly specific but
-  missed early and familial cases—16 of 28 borderline probands were reclassified as affected under the
-  revised criteria, and including genetic criteria captured all 9 gene-variant carriers previously missed.
-  The diagnostic framework would continue to underperform precisely on the patients who most need early
-  detection for cascade screening.
+one_sentence_insight: Replacing subjective expert-opinion thresholds with ROC-derived
+  quantitative cutoffs calibrated against normal populations recovered diagnostic
+  sensitivity for early and familial ARVC/D without sacrificing specificity.
+the_trick: By defining major criteria at the 95% specificity cut-point and minor criteria
+  at the sensitivity-equals-specificity point on ROC curves derived from a 108-proband
+  cohort compared against large normal reference populations, the revision converted
+  a purely qualitative checklist into a data-driven diagnostic algorithm. Combining
+  RV size and function via an OR logistical function for MRI further boosted sensitivity
+  from 41–50% to 79–89% for major criteria while maintaining near-perfect specificity.
+counterfactual: Without quantitative thresholds, the original 1994 criteria remained
+  highly specific but missed early and familial cases—16 of 28 borderline probands
+  were reclassified as affected under the revised criteria, and including genetic
+  criteria captured all 9 gene-variant carriers previously missed. The diagnostic
+  framework would continue to underperform precisely on the patients who most need
+  early detection for cascade screening.
 enabling_conditions:
-- Large normal reference cohorts (462 for MRI, 450 for echo, 103 for SAECG, 398 for Holter) enabling ROC
-  curve construction
-- Identification of disease-causing desmosomal genes (PKP2, DSP, JUP, DSG2, DSC2, TGFβ3, TMEM43) allowing
-  genetic criteria to be added
-- Expert core-laboratory evaluation of a well-phenotyped 108-proband cohort from the NIH Multidisciplinary
-  Study of Right Ventricular Dysplasia
-- Availability of multiple imaging modalities (echocardiography, MRI, RV angiography) with quantifiable
-  structural and functional parameters
+- Large normal reference cohorts (462 for MRI, 450 for echo, 103 for SAECG, 398 for
+  Holter) enabling ROC curve construction
+- Identification of disease-causing desmosomal genes (PKP2, DSP, JUP, DSG2, DSC2,
+  TGFβ3, TMEM43) allowing genetic criteria to be added
+- Expert core-laboratory evaluation of a well-phenotyped 108-proband cohort from the
+  NIH Multidisciplinary Study of Right Ventricular Dysplasia
+- Availability of multiple imaging modalities (echocardiography, MRI, RV angiography)
+  with quantifiable structural and functional parameters
 problem_structure:
-  objects: A set of diagnostic criteria spanning structural imaging (echo, MRI, angiography), electrocardiographic
-    markers (T-wave inversion, depolarization delay, signal-averaged ECG), arrhythmic features (ventricular
-    tachycardia burden on Holter), and genetic markers (desmosomal gene mutations), each scored as absent,
-    minor, or major.
-  unknown: The optimal quantitative threshold for each criterion that maximizes sensitivity while maintaining
-    high specificity, and the correct weighting (major vs. minor) that yields a definite diagnosis.
-  constraints: Major criteria must achieve ≥95% specificity against normal populations; minor criteria
-    must achieve sensitivity equal to specificity; criteria must span multiple categories (structural,
-    ECG, arrhythmic, familial/genetic); the decision rule requires 2 major, or 1 major + 2 minor, or 4
-    minor from different categories for a definite diagnosis.
-  objective: Maximize diagnostic sensitivity for early and familial ARVC/D without sacrificing specificity,
-    thereby reducing missed diagnoses in first-degree relatives and subclinical probands.
-  regime: Clinical diagnostic regime with moderate sample sizes (108 probands, hundreds of normals per
-    modality); disease spans a spectrum from concealed/early phase to overt symptomatic disease with incomplete
-    penetrance in familial cases.
-  invariants: The fibrofatty replacement of RV myocardium is the pathological hallmark; the triangle of
-    dysplasia remains the primary structural locus; desmosomal gene mutations confer a diagnostic probability
-    shift from 1:1000–1:5000 to 1:2 in first-degree relatives; the Boolean decision rule structure (2
-    major / 1 major + 2 minor / 4 minor) is preserved across revisions.
+  objects: A set of diagnostic criteria spanning structural imaging (echo, MRI, angiography),
+    electrocardiographic markers (T-wave inversion, depolarization delay, signal-averaged
+    ECG), arrhythmic features (ventricular tachycardia burden on Holter), and genetic
+    markers (desmosomal gene mutations), each scored as absent, minor, or major.
+  unknown: The optimal quantitative threshold for each criterion that maximizes sensitivity
+    while maintaining high specificity, and the correct weighting (major vs. minor)
+    that yields a definite diagnosis.
+  constraints: Major criteria must achieve ≥95% specificity against normal populations;
+    minor criteria must achieve sensitivity equal to specificity; criteria must span
+    multiple categories (structural, ECG, arrhythmic, familial/genetic); the decision
+    rule requires 2 major, or 1 major + 2 minor, or 4 minor from different categories
+    for a definite diagnosis.
+  objective: Maximize diagnostic sensitivity for early and familial ARVC/D without
+    sacrificing specificity, thereby reducing missed diagnoses in first-degree relatives
+    and subclinical probands.
+  regime: Clinical diagnostic regime with moderate sample sizes (108 probands, hundreds
+    of normals per modality); disease spans a spectrum from concealed/early phase
+    to overt symptomatic disease with incomplete penetrance in familial cases.
+  invariants: The fibrofatty replacement of RV myocardium is the pathological hallmark;
+    the triangle of dysplasia remains the primary structural locus; desmosomal gene
+    mutations confer a diagnostic probability shift from 1:1000–1:5000 to 1:2 in first-degree
+    relatives; the Boolean decision rule structure (2 major / 1 major + 2 minor /
+    4 minor) is preserved across revisions.
 failed_attempts:
-- approach: Subjective qualitative assessment of ventricular structure and function without quantitative
-    thresholds anchored to normal reference data
+- approach: Subjective qualitative assessment of ventricular structure and function
+    without quantitative thresholds anchored to normal reference data
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The 1994 criteria relied on subjective expert assessments with no quantitative cutoffs
-    derived from normal populations, making it impossible to reliably distinguish early ARVC/D from normal
-    variants and leaving many borderline cases unresolved.
+  why_it_failed: The 1994 criteria relied on subjective expert assessments with no
+    quantitative cutoffs derived from normal populations, making it impossible to
+    reliably distinguish early ARVC/D from normal variants and leaving many borderline
+    cases unresolved.
   span: s:014
-- approach: Exclusion of complete and incomplete right bundle branch block from ECG criteria and relegation
-    of right precordial T-wave inversion to minor status
+- approach: Exclusion of complete and incomplete right bundle branch block from ECG
+    criteria and relegation of right precordial T-wave inversion to minor status
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Complete and incomplete right bundle branch block were excluded entirely due to lack
-    of specificity, and T-wave inversion in V1–V3 was relegated to a minor criterion despite being well
-    recognized in ARVC/D, causing loss of sensitivity for repolarization-based diagnostic signals.
+  why_it_failed: Complete and incomplete right bundle branch block were excluded entirely
+    due to lack of specificity, and T-wave inversion in V1–V3 was relegated to a minor
+    criterion despite being well recognized in ARVC/D, causing loss of sensitivity
+    for repolarization-based diagnostic signals.
   span: s:008
-- approach: Exclusive focus on right ventricular disease manifestations with stipulated absence or only
-    mild left ventricular involvement
+- approach: Exclusive focus on right ventricular disease manifestations with stipulated
+    absence or only mild left ventricular involvement
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The original criteria excluded patients with left-dominant or biventricular subtypes
-    now recognized in familial disease, breaking down precisely in the regime of incomplete penetrance
-    and early-stage familial presentations where the disease spectrum is widest.
+  why_it_failed: The original criteria excluded patients with left-dominant or biventricular
+    subtypes now recognized in familial disease, breaking down precisely in the regime
+    of incomplete penetrance and early-stage familial presentations where the disease
+    spectrum is widest.
   span: s:008
 - approach: Diagnostic framework without incorporation of genetic mutation analysis
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The original criteria predated identification of disease-causing desmosomal genes and
-    could not incorporate mutation analysis, which offers a diagnostic probability shift from 1:1000–1:5000
-    to 1:2 in a first-degree relative of a confirmed case, leaving 9 gene-variant carriers among borderline
-    probands undetected.
+  why_it_failed: The original criteria predated identification of disease-causing
+    desmosomal genes and could not incorporate mutation analysis, which offers a diagnostic
+    probability shift from 1:1000–1:5000 to 1:2 in a first-degree relative of a confirmed
+    case, leaving 9 gene-variant carriers among borderline probands undetected.
   span: s:006
 operator_interface:
   requires:
-  - A labeled cohort of confirmed-positive cases and a large reference cohort of normal subjects for each
-    measurable parameter
-  - A multi-category criterion structure where each category can be graded as absent, minor, or major
-  - Parameters that are continuous or ordinal and admit ROC analysis against the normal reference distribution
+  - A labeled cohort of confirmed-positive cases and a large reference cohort of normal
+    subjects for each measurable parameter
+  - A multi-category criterion structure where each category can be graded as absent,
+    minor, or major
+  - Parameters that are continuous or ordinal and admit ROC analysis against the normal
+    reference distribution
   produces:
-  - A calibrated diagnostic decision rule with quantified sensitivity and specificity at each criterion
-    tier
-  - Reclassification of borderline cases into affected or unaffected with no loss of specificity
+  - A calibrated diagnostic decision rule with quantified sensitivity and specificity
+    at each criterion tier
+  - Reclassification of borderline cases into affected or unaffected with no loss
+    of specificity
   conflicts_with:
-  - Populations outside the reference cohort demographic or age range where calibrated thresholds may
-    not transfer
+  - Populations outside the reference cohort demographic or age range where calibrated
+    thresholds may not transfer
   - Disease subtypes with manifestations not captured by any existing criterion category
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a subjective expert checklist with a data-driven diagnostic algorithm by calibrating
-    each criterion threshold against a normal-reference ROC curve at pre-specified specificity targets,
-    then combining graded criteria via a Boolean decision rule to produce a reproducible classification.
+  abstract_form: 'Replace a subjective expert checklist with a data-driven diagnostic
+    algorithm by calibrating each criterion threshold against a normal-reference ROC
+    curve at pre-specified specificity targets, then combining graded criteria via
+    a Boolean decision rule to produce a reproducible classification.
 
     '
-  before_state: 'A diagnostic framework composed of qualitative, expert-judgment-based criteria with no
-    quantitative thresholds anchored to population-level reference data, yielding high specificity but
-    unquantified and unacceptably low sensitivity for early or subclinical presentations.
+  before_state: 'A diagnostic framework composed of qualitative, expert-judgment-based
+    criteria with no quantitative thresholds anchored to population-level reference
+    data, yielding high specificity but unquantified and unacceptably low sensitivity
+    for early or subclinical presentations.
 
     '
-  obstacle: 'The criterion thresholds were set by clinical experience dominated by severe end-of-spectrum
-    cases, creating a structural sensitivity gap for early and familial presentations; no objective, reproducible
-    boundary existed between normal variation and early pathology, and the criterion space omitted newly
-    discovered disease markers.
+  obstacle: 'The criterion thresholds were set by clinical experience dominated by
+    severe end-of-spectrum cases, creating a structural sensitivity gap for early
+    and familial presentations; no objective, reproducible boundary existed between
+    normal variation and early pathology, and the criterion space omitted newly discovered
+    disease markers.
 
     '
-  transformation: '(1) For each measurable parameter, compute ROC curves from a confirmed-positive cohort
-    against a large normal-reference cohort; (2) set major-criterion thresholds at the 95 % specificity
-    cut-point and minor-criterion thresholds at the sensitivity-equals-specificity point; (3) where a
-    single parameter is insufficient, combine size and function parameters via an OR logistical function
-    to recover sensitivity; (4) expand the criterion space to include newly identified markers (e.g.,
-    genetic); (5) apply a fixed Boolean combination rule (2 major, or 1 major + 2 minor, or 4 minor from
+  transformation: '(1) For each measurable parameter, compute ROC curves from a confirmed-positive
+    cohort against a large normal-reference cohort; (2) set major-criterion thresholds
+    at the 95 % specificity cut-point and minor-criterion thresholds at the sensitivity-equals-specificity
+    point; (3) where a single parameter is insufficient, combine size and function
+    parameters via an OR logistical function to recover sensitivity; (4) expand the
+    criterion space to include newly identified markers (e.g., genetic); (5) apply
+    a fixed Boolean combination rule (2 major, or 1 major + 2 minor, or 4 minor from
     distinct categories) to produce a definite diagnosis.
 
     '
-  invariant_exploited: 'The monotone relationship between threshold position on the ROC curve and the
-    sensitivity–specificity trade-off is exploited: fixing specificity at a target uniquely determines
-    sensitivity, enabling reproducible, data-anchored criterion boundaries without expert subjectivity.
+  invariant_exploited: 'The monotone relationship between threshold position on the
+    ROC curve and the sensitivity–specificity trade-off is exploited: fixing specificity
+    at a target uniquely determines sensitivity, enabling reproducible, data-anchored
+    criterion boundaries without expert subjectivity.
 
     '
-  cost_paid: 'Requires a large, well-characterized normal-reference cohort for each imaging or measurement
-    modality; thresholds are calibrated to the specific population sampled and may not transfer to populations
-    outside the reference distribution; the Boolean combination rule is a coarse discretization that discards
-    continuous risk information between tiers.
+  cost_paid: 'Requires a large, well-characterized normal-reference cohort for each
+    imaging or measurement modality; thresholds are calibrated to the specific population
+    sampled and may not transfer to populations outside the reference distribution;
+    the Boolean combination rule is a coarse discretization that discards continuous
+    risk information between tiers.
 
     '
   preconditions:
-  - A confirmed-positive cohort with expert-adjudicated diagnoses to serve as the ROC positive class
-  - A sufficiently large normal-reference cohort (hundreds) to produce stable ROC estimates for each parameter
-  - Each diagnostic parameter must be continuous or ordinal and measurable in both cohorts
-  - The criterion categories must be mutually independent (non-overlapping information) for the Boolean
-    combination rule to be valid
+  - A confirmed-positive cohort with expert-adjudicated diagnoses to serve as the
+    ROC positive class
+  - A sufficiently large normal-reference cohort (hundreds) to produce stable ROC
+    estimates for each parameter
+  - Each diagnostic parameter must be continuous or ordinal and measurable in both
+    cohorts
+  - The criterion categories must be mutually independent (non-overlapping information)
+    for the Boolean combination rule to be valid
   failure_modes:
-  - Thresholds calibrated on a narrow demographic or age range fail to generalize to populations with
-    different parameter distributions
-  - Disease subtypes whose manifestations fall outside all existing criterion categories remain undetected
-    (criterion-space incompleteness)
-  - The Boolean combination rule cannot express intermediate or probabilistic risk, forcing borderline
-    cases into discrete tiers
-  - Adding new criterion categories post hoc can inflate false-positive rates if the new markers have
-    not been independently ROC-calibrated against the same reference cohort
+  - Thresholds calibrated on a narrow demographic or age range fail to generalize
+    to populations with different parameter distributions
+  - Disease subtypes whose manifestations fall outside all existing criterion categories
+    remain undetected (criterion-space incompleteness)
+  - The Boolean combination rule cannot express intermediate or probabilistic risk,
+    forcing borderline cases into discrete tiers
+  - Adding new criterion categories post hoc can inflate false-positive rates if the
+    new markers have not been independently ROC-calibrated against the same reference
+    cohort
 sources:
 - id: PMC-2860804
-  title: 'Diagnosis of Arrhythmogenic Right Ventricular Cardiomyopathy/Dysplasia: Proposed Modification
-    of the Task Force Criteria'
+  title: 'Diagnosis of Arrhythmogenic Right Ventricular Cardiomyopathy/Dysplasia:
+    Proposed Modification of the Task Force Criteria'
   url: https://doi.org/10.1161/circulationaha.108.840827
 solves:
 - P-diagnosis-of-arrhythmogenic-right-ventricular-cardiomyop
@@ -202,6 +224,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

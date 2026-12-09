@@ -12,145 +12,166 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d2ccc8946a629983305e757d742b351f1181ad5ffbedbf6f1bbcd568adc12a76
-one_sentence_insight: Randomly dropping hidden units during training forces each unit to learn robust
-  independent features and approximates averaging an exponential number of thinned networks at near-zero
-  cost.
-the_trick: At each training step, a fresh Bernoulli mask zeroes a random subset of hidden units, so every
-  forward pass trains a different thinned sub-network sharing the same weights. At test time, instead
-  of averaging exponentially many models, each unit's outgoing weights are deterministically scaled by
-  the retention probability p, making the single-network output equal to the expected training-time output
-  over all possible masks.
-counterfactual: Without dropout, a large network with tens of millions of parameters trained on limited
-  data overfits severely because hidden units co-adapt to specific training examples, and standard regularization
-  methods like early stopping or weight penalties fail to prevent this. The ideal Bayesian remedy of averaging
-  over all parameter settings remains computationally prohibitive for networks of practical size.
+one_sentence_insight: Randomly dropping hidden units during training forces each unit
+  to learn robust independent features and approximates averaging an exponential number
+  of thinned networks at near-zero cost.
+the_trick: At each training step, a fresh Bernoulli mask zeroes a random subset of
+  hidden units, so every forward pass trains a different thinned sub-network sharing
+  the same weights. At test time, instead of averaging exponentially many models,
+  each unit's outgoing weights are deterministically scaled by the retention probability
+  p, making the single-network output equal to the expected training-time output over
+  all possible masks.
+counterfactual: Without dropout, a large network with tens of millions of parameters
+  trained on limited data overfits severely because hidden units co-adapt to specific
+  training examples, and standard regularization methods like early stopping or weight
+  penalties fail to prevent this. The ideal Bayesian remedy of averaging over all
+  parameter settings remains computationally prohibitive for networks of practical
+  size.
 enabling_conditions:
-- Network must be sufficiently large (many hidden units) for the exponential ensemble effect to provide
-  meaningful regularization.
-- Retention probability p must be tuned per layer type; optimal values vary from roughly 0.9 at input
-  layers to 0.5 at fully-connected hidden layers.
-- Max-norm regularization (constraining each hidden unit's incoming weight vector norm to a constant c)
-  is combined with dropout for additional gains.
+- Network must be sufficiently large (many hidden units) for the exponential ensemble
+  effect to provide meaningful regularization.
+- Retention probability p must be tuned per layer type; optimal values vary from roughly
+  0.9 at input layers to 0.5 at fully-connected hidden layers.
+- Max-norm regularization (constraining each hidden unit's incoming weight vector
+  norm to a constant c) is combined with dropout for additional gains.
 problem_structure:
-  objects: A feed-forward neural network with n hidden units, parameterized by weight matrices W^(l) per
-    layer, producing activations y^(l) that are element-wise masked by Bernoulli random vectors r^(l).
-  unknown: The set of network weights that minimize expected test error, approximated by averaging predictions
-    over an exponential ensemble of thinned sub-networks sharing the same parameters.
-  constraints: Each sub-network is a Bernoulli-thinned version of the full network; parameter count must
-    remain O(n²) (no separate models); backpropagation must remain tractable through the stochastic mask;
-    test-time computation must use a single deterministic network.
-  objective: Minimize generalization error (test error) by preventing co-adaptation of hidden units, thereby
-    approximating Bayesian model averaging without its computational cost.
-  regime: Supervised learning with limited training data relative to model capacity; large networks (millions
-    of parameters) where traditional regularization saturates and full Bayesian inference is intractable.
-  invariants: The expected output of a unit under dropout training equals the output of the same unit
-    with weights scaled by p at test time; total parameter count is unchanged by dropout; each sub-network
-    is trained on a different random subset of examples.
+  objects: A feed-forward neural network with n hidden units, parameterized by weight
+    matrices W^(l) per layer, producing activations y^(l) that are element-wise masked
+    by Bernoulli random vectors r^(l).
+  unknown: The set of network weights that minimize expected test error, approximated
+    by averaging predictions over an exponential ensemble of thinned sub-networks
+    sharing the same parameters.
+  constraints: Each sub-network is a Bernoulli-thinned version of the full network;
+    parameter count must remain O(n²) (no separate models); backpropagation must remain
+    tractable through the stochastic mask; test-time computation must use a single
+    deterministic network.
+  objective: Minimize generalization error (test error) by preventing co-adaptation
+    of hidden units, thereby approximating Bayesian model averaging without its computational
+    cost.
+  regime: Supervised learning with limited training data relative to model capacity;
+    large networks (millions of parameters) where traditional regularization saturates
+    and full Bayesian inference is intractable.
+  invariants: The expected output of a unit under dropout training equals the output
+    of the same unit with weights scaled by p at test time; total parameter count
+    is unchanged by dropout; each sub-network is trained on a different random subset
+    of examples.
 failed_attempts:
 - approach: Early stopping (halting training before convergence)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Early stopping reduces but does not eliminate overfitting in very large networks; it
-    cannot prevent the network from memorizing sampling noise when the parameter count vastly exceeds
-    the training set size.
+  why_it_failed: Early stopping reduces but does not eliminate overfitting in very
+    large networks; it cannot prevent the network from memorizing sampling noise when
+    the parameter count vastly exceeds the training set size.
   span: s:003
 - approach: L1/L2 weight penalties (standard weight regularization)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Weight penalties shrink parameters uniformly but do not address co-adaptation among hidden
-    units, leaving overfitting largely intact in high-capacity networks.
+  why_it_failed: Weight penalties shrink parameters uniformly but do not address co-adaptation
+    among hidden units, leaving overfitting largely intact in high-capacity networks.
   span: s:003
 - approach: Soft weight sharing
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Soft weight sharing encourages similar weight values but still fails to eliminate overfitting
-    in very large networks because it does not prevent units from relying on specific co-adapted partners.
+  why_it_failed: Soft weight sharing encourages similar weight values but still fails
+    to eliminate overfitting in very large networks because it does not prevent units
+    from relying on specific co-adapted partners.
   span: s:003
 - approach: Denoising autoencoders with hidden-unit noise
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Noise injection into hidden units had been explored only in unsupervised denoising autoencoders
-    where typically only about 5% noise was tolerable; the method could not be applied to supervised hidden-layer
-    regularization or interpreted as model averaging.
+  why_it_failed: Noise injection into hidden units had been explored only in unsupervised
+    denoising autoencoders where typically only about 5% noise was tolerable; the
+    method could not be applied to supervised hidden-layer regularization or interpreted
+    as model averaging.
   span: s:010
 - approach: Bayesian neural networks (full posterior averaging)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Bayesian model averaging requires integrating over all possible parameter settings weighted
-    by their posterior, which is computationally intractable for the network sizes needed to reach state-of-the-art
-    performance.
+  why_it_failed: Bayesian model averaging requires integrating over all possible parameter
+    settings weighted by their posterior, which is computationally intractable for
+    the network sizes needed to reach state-of-the-art performance.
   span: s:035
 - approach: Training and averaging many independently trained large networks
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Training many separate architectures to average their predictions is impractical because
-    hyperparameter search and training cost scale with network size, making the approach prohibitively
-    expensive for large models.
+  why_it_failed: Training many separate architectures to average their predictions
+    is impractical because hyperparameter search and training cost scale with network
+    size, making the approach prohibitively expensive for large models.
   span: s:005
 operator_interface:
   requires:
-  - A system with a large number of internal units whose joint configuration space is combinatorially
-    large (exponential in unit count)
-  - A training regime where each unit is presented with many independent examples so that each sub-configuration
-    is seen rarely enough to prevent co-adaptation
-  - A scalar retention probability p ∈ (0,1) specified per layer, with optimal p varying by layer role
+  - A system with a large number of internal units whose joint configuration space
+    is combinatorially large (exponential in unit count)
+  - A training regime where each unit is presented with many independent examples
+    so that each sub-configuration is seen rarely enough to prevent co-adaptation
+  - A scalar retention probability p ∈ (0,1) specified per layer, with optimal p varying
+    by layer role
   produces:
-  - A single deterministic inference-time system whose output equals the expected output over all exponentially
-    many stochastic sub-configurations, achieved by scaling each unit's outgoing weights by p
-  - Robust internal representations where no unit relies on the presence of any specific other unit
+  - A single deterministic inference-time system whose output equals the expected
+    output over all exponentially many stochastic sub-configurations, achieved by
+    scaling each unit's outgoing weights by p
+  - Robust internal representations where no unit relies on the presence of any specific
+    other unit
   conflicts_with:
-  - Systems with very few internal units where the sub-configuration ensemble is too small to yield averaging
-    benefits
-  - Tasks with extremely small training sets where full Bayesian posterior averaging still outperforms
-    the stochastic sub-configuration approximation
-  - Architectures where per-layer retention probabilities are not tuned, leading to suboptimal regularization
-    at certain layers
+  - Systems with very few internal units where the sub-configuration ensemble is too
+    small to yield averaging benefits
+  - Tasks with extremely small training sets where full Bayesian posterior averaging
+    still outperforms the stochastic sub-configuration approximation
+  - Architectures where per-layer retention probabilities are not tuned, leading to
+    suboptimal regularization at certain layers
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Replace a single deterministic high-capacity system with an implicit ensemble of exponentially
-    many stochastic sub-configurations sampled via independent Bernoulli masks during training, then collapse
-    the ensemble to a single deterministic system at inference by scaling each unit''s outgoing weights
-    by its retention probability, exploiting linearity of expectation to match the ensemble mean.
+  abstract_form: 'Replace a single deterministic high-capacity system with an implicit
+    ensemble of exponentially many stochastic sub-configurations sampled via independent
+    Bernoulli masks during training, then collapse the ensemble to a single deterministic
+    system at inference by scaling each unit''s outgoing weights by its retention
+    probability, exploiting linearity of expectation to match the ensemble mean.
 
     '
-  before_state: 'A high-capacity system with many internal units, each of which can co-adapt with specific
-    other units to fit noise in the training data, yielding poor generalization despite strong expressive
-    power.
+  before_state: 'A high-capacity system with many internal units, each of which can
+    co-adapt with specific other units to fit noise in the training data, yielding
+    poor generalization despite strong expressive power.
 
     '
-  obstacle: 'The exact Bayesian remedy—averaging over all possible configurations weighted by their posterior—requires
-    computation exponential in the number of units, making it intractable; explicit training of separate
-    sub-systems is also prohibitively expensive.
+  obstacle: 'The exact Bayesian remedy—averaging over all possible configurations
+    weighted by their posterior—requires computation exponential in the number of
+    units, making it intractable; explicit training of separate sub-systems is also
+    prohibitively expensive.
 
     '
-  transformation: 'At each training step, independently zero each internal unit with probability (1−p)
-    via a Bernoulli mask, forcing each unit to learn features useful across many random sub-configurations;
-    at inference, multiply each unit''s outgoing weights by p so the deterministic output equals the expected
-    output over all 2ⁿ sub-configurations.
+  transformation: 'At each training step, independently zero each internal unit with
+    probability (1−p) via a Bernoulli mask, forcing each unit to learn features useful
+    across many random sub-configurations; at inference, multiply each unit''s outgoing
+    weights by p so the deterministic output equals the expected output over all 2ⁿ
+    sub-configurations.
 
     '
-  invariant_exploited: 'Linearity of expectation: the expected contribution of a unit under Bernoulli
-    sampling equals p times its full contribution, so a single deterministic weight rescaling by p exactly
-    reproduces the ensemble mean without enumerating sub-configurations.
+  invariant_exploited: 'Linearity of expectation: the expected contribution of a unit
+    under Bernoulli sampling equals p times its full contribution, so a single deterministic
+    weight rescaling by p exactly reproduces the ensemble mean without enumerating
+    sub-configurations.
 
     '
-  cost_paid: 'Each sub-configuration is seen only a fraction of the total training steps (exponentially
-    rare), so effective per-configuration training is reduced; the approximation is exact only in expectation,
-    not per-sample; per-layer tuning of p adds a hyperparameter search cost.
+  cost_paid: 'Each sub-configuration is seen only a fraction of the total training
+    steps (exponentially rare), so effective per-configuration training is reduced;
+    the approximation is exact only in expectation, not per-sample; per-layer tuning
+    of p adds a hyperparameter search cost.
 
     '
   preconditions:
-  - The system must have enough internal units that the sub-configuration space is large relative to the
-    training set size
-  - Each unit must receive many independent training examples so that co-adaptation is meaningfully disrupted
-  - Retention probability p must be chosen per layer, with lower p for layers needing stronger regularization
+  - The system must have enough internal units that the sub-configuration space is
+    large relative to the training set size
+  - Each unit must receive many independent training examples so that co-adaptation
+    is meaningfully disrupted
+  - Retention probability p must be chosen per layer, with lower p for layers needing
+    stronger regularization
   failure_modes:
-  - When the system has too few units, the implicit ensemble is too small and averaging provides negligible
-    regularization benefit
-  - When training data is extremely scarce, the stochastic sub-configuration approximation is inferior
-    to full posterior-based methods that integrate over parameter uncertainty
-  - When per-layer retention probabilities are not adjusted, some layers are under- or over-regularized,
-    degrading performance relative to uniform p
+  - When the system has too few units, the implicit ensemble is too small and averaging
+    provides negligible regularization benefit
+  - When training data is extremely scarce, the stochastic sub-configuration approximation
+    is inferior to full posterior-based methods that integrate over parameter uncertainty
+  - When per-layer retention probabilities are not adjusted, some layers are under-
+    or over-regularized, degrading performance relative to uniform p
 sources:
 - id: W2095705004
   title: 'Dropout: a simple way to prevent neural networks from overfitting'
@@ -196,6 +217,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

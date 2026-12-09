@@ -12,154 +12,179 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 827e15f192779b23460946b14cf6ad03a75dd5158c50756e0814b16f1324b663
-one_sentence_insight: Growth accounting and growth regressions, when built on consistent measurement of
-  capital, prices, and factor ratios, yield reliable cross-country benchmarks that inform policy.
-the_trick: Decompose output-per-worker growth additively into three components—physical capital, human
-  capital, and TFP—using a perpetual inventory model (depreciation rate 0.05) for capital stock, national-price
-  valuation of investment, and capital-labor ratio measurement, all applied uniformly across 84 countries
-  from 1960–2000 with a fixed capital income share of 0.35. This consistent, transparent procedure turns
-  previously contradictory results into comparable benchmarks by eliminating the measurement heterogeneity
-  that drove divergent conclusions.
-counterfactual: 'Without consistent measurement—specifically when researchers mix investment rates with
-  constructed capital stocks, national with international prices, or capital-labor with capital-output
-  ratios—they reach diametrically opposite conclusions about whether capital accumulation or TFP is the
-  fundamental driver of growth. The variance decomposition shifts dramatically: TFP variance jumps from
-  0.54 to 0.83 and capital variance drops from 0.43 to 0.12 merely by switching the capital-ratio formulation.'
+one_sentence_insight: Growth accounting and growth regressions, when built on consistent
+  measurement of capital, prices, and factor ratios, yield reliable cross-country
+  benchmarks that inform policy.
+the_trick: Decompose output-per-worker growth additively into three components—physical
+  capital, human capital, and TFP—using a perpetual inventory model (depreciation
+  rate 0.05) for capital stock, national-price valuation of investment, and capital-labor
+  ratio measurement, all applied uniformly across 84 countries from 1960–2000 with
+  a fixed capital income share of 0.35. This consistent, transparent procedure turns
+  previously contradictory results into comparable benchmarks by eliminating the measurement
+  heterogeneity that drove divergent conclusions.
+counterfactual: 'Without consistent measurement—specifically when researchers mix
+  investment rates with constructed capital stocks, national with international prices,
+  or capital-labor with capital-output ratios—they reach diametrically opposite conclusions
+  about whether capital accumulation or TFP is the fundamental driver of growth. The
+  variance decomposition shifts dramatically: TFP variance jumps from 0.54 to 0.83
+  and capital variance drops from 0.43 to 0.12 merely by switching the capital-ratio
+  formulation.'
 enabling_conditions:
-- Perpetual inventory model for capital stock with a fixed depreciation rate of 0.05 applied uniformly
-  across all countries
-- National-price valuation of investment, consistent with firms' actual production decisions based on
-  domestic relative prices
-- Capital-labor ratio (not capital-output ratio) as the measure of capital's contribution, appropriate
-  for a sample dominated by developing countries
-- Fixed income-share weight α = 0.35 for capital across all countries, with educational attainment adjusting
-  labor for quality
-- Additive decomposition identity linking physical capital, human capital, and TFP contributions to output-per-worker
-  growth
-- Sufficient competition assumed so that factor earnings are proportionate to factor productivity
+- Perpetual inventory model for capital stock with a fixed depreciation rate of 0.05
+  applied uniformly across all countries
+- National-price valuation of investment, consistent with firms' actual production
+  decisions based on domestic relative prices
+- Capital-labor ratio (not capital-output ratio) as the measure of capital's contribution,
+  appropriate for a sample dominated by developing countries
+- Fixed income-share weight α = 0.35 for capital across all countries, with educational
+  attainment adjusting labor for quality
+- Additive decomposition identity linking physical capital, human capital, and TFP
+  contributions to output-per-worker growth
+- Sufficient competition assumed so that factor earnings are proportionate to factor
+  productivity
 problem_structure:
-  objects: Output per worker (Y/L), physical capital stock per worker (K/L), human capital per worker
-    (H), total factor productivity (A), gross fixed investment, depreciation rate, capital income share
-    (α), educational attainment weights, and cross-country panel data over 1960–2000 for 84 countries.
-  unknown: The relative contributions of physical capital accumulation, human capital improvement, and
-    TFP growth to observed differences in output-per-worker growth across countries and over time.
-  constraints: Capital share α must be fixed and applied consistently; capital stock must be constructed
-    via perpetual inventory rather than proxied by investment rates; investment must be valued in national
-    prices; capital contribution must be measured via capital-labor ratio; factor earnings must be proportionate
-    to productivity under competition; the decomposition is additive and identity-based, not stochastic.
-  objective: Produce consistent, comparable cross-country benchmarks that decompose output-per-worker
-    growth into additive contributions from physical capital, human capital, and TFP, enabling robust
-    policy-relevant comparisons.
-  regime: Long-run cross-country growth analysis over four decades (1960–2000) for a large heterogeneous
-    sample (84 countries) dominated by developing economies; not applicable to short-term business-cycle
-    fluctuations where year-to-year output variation loads almost entirely onto TFP.
-  invariants: The additive decomposition identity (output-per-worker growth equals the sum of capital,
-    human capital, and TFP contributions) holds by construction; the capital income share α = 0.35 is
-    fixed across all countries and periods; the perpetual inventory model with depreciation rate 0.05
-    provides a consistent capital stock measure regardless of country-specific investment fluctuations.
+  objects: Output per worker (Y/L), physical capital stock per worker (K/L), human
+    capital per worker (H), total factor productivity (A), gross fixed investment,
+    depreciation rate, capital income share (α), educational attainment weights, and
+    cross-country panel data over 1960–2000 for 84 countries.
+  unknown: The relative contributions of physical capital accumulation, human capital
+    improvement, and TFP growth to observed differences in output-per-worker growth
+    across countries and over time.
+  constraints: Capital share α must be fixed and applied consistently; capital stock
+    must be constructed via perpetual inventory rather than proxied by investment
+    rates; investment must be valued in national prices; capital contribution must
+    be measured via capital-labor ratio; factor earnings must be proportionate to
+    productivity under competition; the decomposition is additive and identity-based,
+    not stochastic.
+  objective: Produce consistent, comparable cross-country benchmarks that decompose
+    output-per-worker growth into additive contributions from physical capital, human
+    capital, and TFP, enabling robust policy-relevant comparisons.
+  regime: Long-run cross-country growth analysis over four decades (1960–2000) for
+    a large heterogeneous sample (84 countries) dominated by developing economies;
+    not applicable to short-term business-cycle fluctuations where year-to-year output
+    variation loads almost entirely onto TFP.
+  invariants: The additive decomposition identity (output-per-worker growth equals
+    the sum of capital, human capital, and TFP contributions) holds by construction;
+    the capital income share α = 0.35 is fixed across all countries and periods; the
+    perpetual inventory model with depreciation rate 0.05 provides a consistent capital
+    stock measure regardless of country-specific investment fluctuations.
 failed_attempts:
-- approach: Using the share of investment in GDP as a proxy for changes in the capital stock instead of
-    constructing a direct capital stock measure
+- approach: Using the share of investment in GDP as a proxy for changes in the capital
+    stock instead of constructing a direct capital stock measure
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: There was very little correlation between the change in the capital stock and the mean
-    investment rate, with an R² for the bivariate regression of just 0.08, meaning the investment rate
-    proxy could not reliably identify the actual capital accumulation driving growth differences.
+  why_it_failed: There was very little correlation between the change in the capital
+    stock and the mean investment rate, with an R² for the bivariate regression of
+    just 0.08, meaning the investment rate proxy could not reliably identify the actual
+    capital accumulation driving growth differences.
   span: s:014
-- approach: Valuing investment in international prices rather than national (domestic) prices
+- approach: Valuing investment in international prices rather than national (domestic)
+    prices
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Conversion to international prices introduced a strong positive correlation between the
-    investment rate and the level of income per capita (R² of 0.27 between national and international
-    price measures), conflating price-level distortions with genuine capital accumulation and thereby
-    confounding the capital contribution estimate.
+  why_it_failed: Conversion to international prices introduced a strong positive correlation
+    between the investment rate and the level of income per capita (R² of 0.27 between
+    national and international price measures), conflating price-level distortions
+    with genuine capital accumulation and thereby confounding the capital contribution
+    estimate.
   span: s:016
-- approach: Measuring capital's contribution via the change in the capital-output ratio instead of the
-    capital-labor ratio
+- approach: Measuring capital's contribution via the change in the capital-output
+    ratio instead of the capital-labor ratio
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Switching to the capital-output ratio formulation dramatically shifted TFP variance from
-    0.54 to 0.83 and capital variance from 0.43 to 0.12, demonstrating that this measurement choice mechanically
-    reassigned explanatory power from capital to TFP, which seemed unreasonable for a sample dominated
-    by developing countries.
+  why_it_failed: Switching to the capital-output ratio formulation dramatically shifted
+    TFP variance from 0.54 to 0.83 and capital variance from 0.43 to 0.12, demonstrating
+    that this measurement choice mechanically reassigned explanatory power from capital
+    to TFP, which seemed unreasonable for a sample dominated by developing countries.
   span: s:022
-- approach: Treating TFP as a pure measure of technological innovation without acknowledging its role
-    as a residual capturing myriad determinants
+- approach: Treating TFP as a pure measure of technological innovation without acknowledging
+    its role as a residual capturing myriad determinants
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: TFP is measured as a residual that reflects myriad determinants beyond technological
-    innovation, making it impossible to cleanly attribute growth differences to technology alone and fueling
-    criticism that growth accounting was uninformative about actual growth causes.
+  why_it_failed: TFP is measured as a residual that reflects myriad determinants beyond
+    technological innovation, making it impossible to cleanly attribute growth differences
+    to technology alone and fueling criticism that growth accounting was uninformative
+    about actual growth causes.
   span: s:003
 operator_interface:
   requires:
-  - A panel of units observed over a time window with measurable input quantities and an aggregate output
-  - A consistent measurement convention (same price basis, same stock-construction method, same ratio
-    definition) applied uniformly across all units
-  - Fixed or consistently estimated factor-share weights for the additive decomposition identity
+  - A panel of units observed over a time window with measurable input quantities
+    and an aggregate output
+  - A consistent measurement convention (same price basis, same stock-construction
+    method, same ratio definition) applied uniformly across all units
+  - Fixed or consistently estimated factor-share weights for the additive decomposition
+    identity
   produces:
-  - An additive decomposition of aggregate output growth into named factor contributions plus a residual,
-    comparable across units and time
-  - Variance-covariance partitioning of cross-unit variation in growth attributable to each factor
+  - An additive decomposition of aggregate output growth into named factor contributions
+    plus a residual, comparable across units and time
+  - Variance-covariance partitioning of cross-unit variation in growth attributable
+    to each factor
   conflicts_with:
-  - When factor-share weights vary systematically and unmeasured across units, the additive identity loses
-    cross-unit comparability
-  - When the analysis window is too short for the slow-moving component to separate from the fast-moving
-    residual
+  - When factor-share weights vary systematically and unmeasured across units, the
+    additive identity loses cross-unit comparability
+  - When the analysis window is too short for the slow-moving component to separate
+    from the fast-moving residual
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'Decompose an aggregate growth rate into a weighted sum of measurable input-growth contributions
-    plus a residual, using a consistent measurement convention and fixed factor-share weights, so that
-    cross-unit variation in the aggregate is partitioned additively among named factors.
+  abstract_form: 'Decompose an aggregate growth rate into a weighted sum of measurable
+    input-growth contributions plus a residual, using a consistent measurement convention
+    and fixed factor-share weights, so that cross-unit variation in the aggregate
+    is partitioned additively among named factors.
 
     '
-  before_state: 'A set of units each with observed aggregate output and multiple input quantities, but
-    no agreed convention for converting raw input flows into comparable stock measures or for choosing
-    which ratio (input-to-labor vs. input-to-output) defines each factor''s contribution, leading to contradictory
-    conclusions about which factor dominates.
+  before_state: 'A set of units each with observed aggregate output and multiple input
+    quantities, but no agreed convention for converting raw input flows into comparable
+    stock measures or for choosing which ratio (input-to-labor vs. input-to-output)
+    defines each factor''s contribution, leading to contradictory conclusions about
+    which factor dominates.
 
     '
-  obstacle: 'The same aggregate growth data yield diametrically opposed factor attributions depending
-    on three binary measurement choices (stock vs. flow proxy, domestic vs. international price basis,
-    input-to-labor vs. input-to-output ratio), because these choices are not innocuous reparameterizations—they
-    change the variance partitioning dramatically (e.g., TFP variance shifts from 0.54 to 0.83 under a
-    single ratio swap).
+  obstacle: 'The same aggregate growth data yield diametrically opposed factor attributions
+    depending on three binary measurement choices (stock vs. flow proxy, domestic
+    vs. international price basis, input-to-labor vs. input-to-output ratio), because
+    these choices are not innocuous reparameterizations—they change the variance partitioning
+    dramatically (e.g., TFP variance shifts from 0.54 to 0.83 under a single ratio
+    swap).
 
     '
-  transformation: '(1) Construct a consistent stock measure from flow data via a recursive accumulation
-    identity with a fixed depreciation parameter. (2) Fix a single price basis and a single ratio definition
-    across all units. (3) Apply fixed factor-share weights to an additive log-difference identity that
-    partitions aggregate output-per-unit growth into weighted input-growth terms plus a residual. (4)
-    Perform variance-covariance decomposition of the resulting contributions across units.
+  transformation: '(1) Construct a consistent stock measure from flow data via a recursive
+    accumulation identity with a fixed depreciation parameter. (2) Fix a single price
+    basis and a single ratio definition across all units. (3) Apply fixed factor-share
+    weights to an additive log-difference identity that partitions aggregate output-per-unit
+    growth into weighted input-growth terms plus a residual. (4) Perform variance-covariance
+    decomposition of the resulting contributions across units.
 
     '
-  invariant_exploited: 'The additive log-difference identity (Cobb-Douglas-style factor-share decomposition)
-    is exact when factor shares are constant and measurement is consistent; the decomposition is path-independent
-    in the sense that the sum of named contributions plus residual equals the observed aggregate growth
-    by construction, making the residual a well-defined complement rather than an arbitrary leftover.
+  invariant_exploited: 'The additive log-difference identity (Cobb-Douglas-style factor-share
+    decomposition) is exact when factor shares are constant and measurement is consistent;
+    the decomposition is path-independent in the sense that the sum of named contributions
+    plus residual equals the observed aggregate growth by construction, making the
+    residual a well-defined complement rather than an arbitrary leftover.
 
     '
-  cost_paid: 'The residual absorbs all measurement error, omitted factors, and short-run fluctuations,
-    so it cannot be interpreted as a single structural parameter; the fixed factor-share assumption ignores
-    systematic cross-unit variation in shares; the recursive stock construction requires a depreciation-rate
-    assumption whose misspecification propagates into the capital contribution.
+  cost_paid: 'The residual absorbs all measurement error, omitted factors, and short-run
+    fluctuations, so it cannot be interpreted as a single structural parameter; the
+    fixed factor-share assumption ignores systematic cross-unit variation in shares;
+    the recursive stock construction requires a depreciation-rate assumption whose
+    misspecification propagates into the capital contribution.
 
     '
   preconditions:
-  - A consistent measurement convention (stock construction, price basis, ratio definition) applied uniformly
-    across all units and time periods
-  - Factor-share weights that are approximately constant or whose variation is uncorrelated with the factor
-    being decomposed
-  - An observation window long enough for slow-moving input contributions to separate from the fast-moving
-    residual
+  - A consistent measurement convention (stock construction, price basis, ratio definition)
+    applied uniformly across all units and time periods
+  - Factor-share weights that are approximately constant or whose variation is uncorrelated
+    with the factor being decomposed
+  - An observation window long enough for slow-moving input contributions to separate
+    from the fast-moving residual
   failure_modes:
-  - When factor shares vary systematically across units, the fixed-weight additive identity misattributes
-    growth between the factor whose share is rising and the residual
-  - When the observation window is short, the slow-moving input contribution is nearly collinear with
-    the residual, making their separate identification unreliable
-  - When the stock-construction depreciation parameter is misspecified, the input contribution is biased
-    and the residual absorbs the bias, creating a spurious correlation between the residual and the input
-    level
+  - When factor shares vary systematically across units, the fixed-weight additive
+    identity misattributes growth between the factor whose share is rising and the
+    residual
+  - When the observation window is short, the slow-moving input contribution is nearly
+    collinear with the residual, making their separate identification unreliable
+  - When the stock-construction depreciation parameter is misspecified, the input
+    contribution is biased and the residual absorbs the bias, creating a spurious
+    correlation between the residual and the input level
 sources:
 - id: W2116047968
   title: 'The Empirics of Growth: An Update'
@@ -203,6 +228,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

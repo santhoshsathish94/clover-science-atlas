@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2911438693
 kind: solved_problem
-title: Best Practices for Estimating, Interpreting, and Presenting Nonlinear Interaction Effects
+title: Best Practices for Estimating, Interpreting, and Presenting Nonlinear Interaction
+  Effects
 year: 2019
 streams:
 - mathematics
@@ -12,140 +13,159 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 305d897c2349c3cec150bb55448921433f75afe3aad5fbe2d43a47a49a85f4fb
-one_sentence_insight: In nonlinear models like logit and probit, a product-term coefficient cannot reliably
-  indicate whether an interaction effect exists in predicted probabilities.
-the_trick: Compute marginal effects (predicted probabilities) at specific or average values of the independent
-  variables, then test the second difference—the difference of differences—of those marginal effects across
-  groups or levels. This translates the model's predictions into the natural metric of the dependent variable,
-  where interaction effects are interpretable and testable.
-counterfactual: Without computing marginal effects and second differences, researchers rely on the product-term
-  coefficient, which can produce drastically different effects depending on where data fall on the S-shaped
-  curve, leading to false conclusions about whether effects differ across groups.
+one_sentence_insight: In nonlinear models like logit and probit, a product-term coefficient
+  cannot reliably indicate whether an interaction effect exists in predicted probabilities.
+the_trick: Compute marginal effects (predicted probabilities) at specific or average
+  values of the independent variables, then test the second difference—the difference
+  of differences—of those marginal effects across groups or levels. This translates
+  the model's predictions into the natural metric of the dependent variable, where
+  interaction effects are interpretable and testable.
+counterfactual: Without computing marginal effects and second differences, researchers
+  rely on the product-term coefficient, which can produce drastically different effects
+  depending on where data fall on the S-shaped curve, leading to false conclusions
+  about whether effects differ across groups.
 enabling_conditions:
-- A well-defined natural metric for the dependent variable (e.g., predicted probabilities for logit/probit)
-- Ability to compute marginal effects at representative values or average across the sample (AMEs)
-- Access to the model's variance-covariance matrix for standard error estimation of second differences
-- The product term must still be included in the model specification when a true interaction exists
+- A well-defined natural metric for the dependent variable (e.g., predicted probabilities
+  for logit/probit)
+- Ability to compute marginal effects at representative values or average across the
+  sample (AMEs)
+- Access to the model's variance-covariance matrix for standard error estimation of
+  second differences
+- The product term must still be included in the model specification when a true interaction
+  exists
 problem_structure:
-  objects: Nonlinear regression models (logit, probit, Poisson) with interaction (product) terms; predicted-probability
-    curves governed by a logistic or normal link function; marginal effects computed as discrete changes
-    or derivatives of predicted probabilities.
-  unknown: Whether the effect of one variable on the predicted probability differs meaningfully across
-    levels of a second variable—i.e., the true interaction effect in the predicted-probability metric,
-    not the latent-index metric.
-  constraints: The logistic or normal link function compresses predictions toward 0–1 bounds, so a constant
-    coefficient shift in the latent index produces non-constant effects on the probability scale. The
-    relationship between independent variables and predicted probability is inherently nonlinear, making
-    a single coefficient incapable of capturing a consistent interaction effect.
-  objective: Correctly identify and test whether a statistically meaningful interaction exists in the
-    predicted-probability metric, and present the interaction pattern across the full range of the focal
-    variable.
-  regime: Finite-sample regime with binary or categorical dependent variables modeled via nonlinear link
-    functions; applies to cross-sectional or panel social science data where predicted probabilities are
-    bounded in [0, 1].
-  invariants: The product-term coefficient remains necessary in the model specification when a true interaction
-    exists; omitting it constrains slopes to be equal. The sign and significance of the product-term coefficient
-    are invariant to the location on the S-curve, but the actual interaction effect in probability space
-    is not.
+  objects: Nonlinear regression models (logit, probit, Poisson) with interaction (product)
+    terms; predicted-probability curves governed by a logistic or normal link function;
+    marginal effects computed as discrete changes or derivatives of predicted probabilities.
+  unknown: Whether the effect of one variable on the predicted probability differs
+    meaningfully across levels of a second variable—i.e., the true interaction effect
+    in the predicted-probability metric, not the latent-index metric.
+  constraints: The logistic or normal link function compresses predictions toward
+    0–1 bounds, so a constant coefficient shift in the latent index produces non-constant
+    effects on the probability scale. The relationship between independent variables
+    and predicted probability is inherently nonlinear, making a single coefficient
+    incapable of capturing a consistent interaction effect.
+  objective: Correctly identify and test whether a statistically meaningful interaction
+    exists in the predicted-probability metric, and present the interaction pattern
+    across the full range of the focal variable.
+  regime: Finite-sample regime with binary or categorical dependent variables modeled
+    via nonlinear link functions; applies to cross-sectional or panel social science
+    data where predicted probabilities are bounded in [0, 1].
+  invariants: The product-term coefficient remains necessary in the model specification
+    when a true interaction exists; omitting it constrains slopes to be equal. The
+    sign and significance of the product-term coefficient are invariant to the location
+    on the S-curve, but the actual interaction effect in probability space is not.
 failed_attempts:
-- approach: Reading the sign, magnitude, or statistical significance of the product-term coefficient to
-    determine interaction significance in nonlinear models
+- approach: Reading the sign, magnitude, or statistical significance of the product-term
+    coefficient to determine interaction significance in nonlinear models
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: In logit and probit models, a single coefficient estimate can produce effects on the
-    predicted probability ranging from virtually zero to very large depending entirely on where the observed
-    data fall on the S-shaped curve, making the coefficient fundamentally incapable of answering whether
-    an interaction effect exists in the predicted-probability metric.
+  why_it_failed: In logit and probit models, a single coefficient estimate can produce
+    effects on the predicted probability ranging from virtually zero to very large
+    depending entirely on where the observed data fall on the S-shaped curve, making
+    the coefficient fundamentally incapable of answering whether an interaction effect
+    exists in the predicted-probability metric.
   span: s:015
-- approach: Relying on the product-term coefficient as the sole test of interaction (the dominant practice
-    in published sociology)
+- approach: Relying on the product-term coefficient as the sole test of interaction
+    (the dominant practice in published sociology)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Logit and probit models are already interactive before any product term is introduced
-    because the intercept shift caused by a binary variable changes the slope of the predicted-probability
-    curve at different points due to compression near the 0–1 bounds, so the product-term coefficient
-    does not map onto a consistent interaction effect in the predicted-probability metric.
+  why_it_failed: Logit and probit models are already interactive before any product
+    term is introduced because the intercept shift caused by a binary variable changes
+    the slope of the predicted-probability curve at different points due to compression
+    near the 0–1 bounds, so the product-term coefficient does not map onto a consistent
+    interaction effect in the predicted-probability metric.
   span: s:017
-- approach: Surveying published practice—50 of 53 ASR articles (2004–2016) used only the product-term
-    coefficient to judge interaction significance
+- approach: Surveying published practice—50 of 53 ASR articles (2004–2016) used only
+    the product-term coefficient to judge interaction significance
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The entire field's standard practice was built on an improper test of interaction in
-    terms of predicted probabilities, leading to false conclusions about whether effects differ across
-    groups, as the ASR editors themselves concluded.
+  why_it_failed: The entire field's standard practice was built on an improper test
+    of interaction in terms of predicted probabilities, leading to false conclusions
+    about whether effects differ across groups, as the ASR editors themselves concluded.
   span: s:002
 operator_interface:
   requires:
-  - A nonlinear link function mapping a linear predictor to a bounded or transformed outcome scale
+  - A nonlinear link function mapping a linear predictor to a bounded or transformed
+    outcome scale
   - A fitted model with a known variance-covariance matrix of coefficients
-  - A focal variable and a moderator variable (or grouping variable) whose interaction is of substantive
-    interest
+  - A focal variable and a moderator variable (or grouping variable) whose interaction
+    is of substantive interest
   produces:
-  - A second-difference statistic in the natural outcome metric that correctly tests whether the effect
-    of one variable varies across levels of another
-  - Marginal-effect curves with confidence intervals showing how the interaction varies across the focal
-    variable's range
+  - A second-difference statistic in the natural outcome metric that correctly tests
+    whether the effect of one variable varies across levels of another
+  - Marginal-effect curves with confidence intervals showing how the interaction varies
+    across the focal variable's range
   conflicts_with:
-  - When the model is severely misspecified, marginal effects inherit the misspecification bias
-  - When the natural outcome metric is ill-defined (e.g., certain multiclass or hierarchical models without
-    a clear probability scale)
+  - When the model is severely misspecified, marginal effects inherit the misspecification
+    bias
+  - When the natural outcome metric is ill-defined (e.g., certain multiclass or hierarchical
+    models without a clear probability scale)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: link_function_interpretation_decoupling
-  abstract_form: 'Replace a coefficient on a product term in a nonlinearly linked model with the second
-    difference of marginal effects computed in the natural outcome metric, thereby recovering a valid
-    interaction test that is invariant to the link function''s compression.
+  abstract_form: 'Replace a coefficient on a product term in a nonlinearly linked
+    model with the second difference of marginal effects computed in the natural outcome
+    metric, thereby recovering a valid interaction test that is invariant to the link
+    function''s compression.
 
     '
-  before_state: 'A nonlinear model (e.g., logistic or probit) with a product term whose coefficient is
-    naively read as the interaction effect; the coefficient''s sign, magnitude, and significance are treated
-    as definitive evidence for or against interaction.
+  before_state: 'A nonlinear model (e.g., logistic or probit) with a product term
+    whose coefficient is naively read as the interaction effect; the coefficient''s
+    sign, magnitude, and significance are treated as definitive evidence for or against
+    interaction.
 
     '
-  obstacle: 'The nonlinear link function compresses the predicted-outcome scale, so a single product-term
-    coefficient maps to marginal effects that vary dramatically across the predictor range—ranging from
-    near-zero to large—making the coefficient an unreliable and often misleading indicator of whether
-    an interaction exists in the outcome metric.
+  obstacle: 'The nonlinear link function compresses the predicted-outcome scale, so
+    a single product-term coefficient maps to marginal effects that vary dramatically
+    across the predictor range—ranging from near-zero to large—making the coefficient
+    an unreliable and often misleading indicator of whether an interaction exists
+    in the outcome metric.
 
     '
-  transformation: '(1) Compute marginal effects of the focal variable at each level of the moderator in
-    the natural outcome metric (e.g., predicted probabilities). (2) Take the second difference (difference
-    of differences) of these marginal effects. (3) Test the second difference for significance using the
-    model''s variance-covariance matrix. (4) Optionally average across the sample (AMEs) or evaluate at
-    representative values (MERs).
+  transformation: '(1) Compute marginal effects of the focal variable at each level
+    of the moderator in the natural outcome metric (e.g., predicted probabilities).
+    (2) Take the second difference (difference of differences) of these marginal effects.
+    (3) Test the second difference for significance using the model''s variance-covariance
+    matrix. (4) Optionally average across the sample (AMEs) or evaluate at representative
+    values (MERs).
 
     '
-  invariant_exploited: 'The second difference of marginal effects is invariant to the monotone nonlinear
-    link: it directly measures whether the slope in the outcome metric differs across groups, bypassing
-    the link function''s compression entirely. The product-term coefficient is still required in the specification
-    (omitting it imposes an incorrect equal-slope constraint), but its interpretation is decoupled from
-    the interaction test.
+  invariant_exploited: 'The second difference of marginal effects is invariant to
+    the monotone nonlinear link: it directly measures whether the slope in the outcome
+    metric differs across groups, bypassing the link function''s compression entirely.
+    The product-term coefficient is still required in the specification (omitting
+    it imposes an incorrect equal-slope constraint), but its interpretation is decoupled
+    from the interaction test.
 
     '
-  cost_paid: 'Requires computing marginal effects at specific or averaged covariate values and deriving
-    standard errors for second differences from the full variance-covariance matrix, which is more computationally
-    involved than reading a single coefficient''s p-value. Results may vary depending on whether AMEs,
-    MERs, or point-specific marginal effects are chosen, requiring the analyst to justify the averaging
-    choice.
+  cost_paid: 'Requires computing marginal effects at specific or averaged covariate
+    values and deriving standard errors for second differences from the full variance-covariance
+    matrix, which is more computationally involved than reading a single coefficient''s
+    p-value. Results may vary depending on whether AMEs, MERs, or point-specific marginal
+    effects are chosen, requiring the analyst to justify the averaging choice.
 
     '
   preconditions:
-  - The model must include the product term in its specification when a true interaction is substantively
-    motivated (omission imposes an incorrect constraint).
-  - The link function must be known and differentiable (or the model must be a discrete-change model)
-    so that marginal effects can be computed.
-  - The variance-covariance matrix of the estimated coefficients must be available for delta-method or
-    simulation-based standard-error computation.
+  - The model must include the product term in its specification when a true interaction
+    is substantively motivated (omission imposes an incorrect constraint).
+  - The link function must be known and differentiable (or the model must be a discrete-change
+    model) so that marginal effects can be computed.
+  - The variance-covariance matrix of the estimated coefficients must be available
+    for delta-method or simulation-based standard-error computation.
   failure_modes:
-  - If the product term is omitted from the model, slopes are forced equal and the second-difference test
-    will have a false negative even when a true interaction exists.
-  - When the substantive question concerns a specific level of the moderator rather than an average, using
-    AMEs instead of point-specific marginal effects can obscure the interaction at that level.
-  - Under severe model misspecification, marginal effects inherit the bias and the second-difference test
-    is invalid.
+  - If the product term is omitted from the model, slopes are forced equal and the
+    second-difference test will have a false negative even when a true interaction
+    exists.
+  - When the substantive question concerns a specific level of the moderator rather
+    than an average, using AMEs instead of point-specific marginal effects can obscure
+    the interaction at that level.
+  - Under severe model misspecification, marginal effects inherit the bias and the
+    second-difference test is invalid.
 sources:
 - id: W2911438693
-  title: Best Practices for Estimating, Interpreting, and Presenting Nonlinear Interaction Effects
+  title: Best Practices for Estimating, Interpreting, and Presenting Nonlinear Interaction
+    Effects
   url: https://doi.org/10.15195/v6.a4
 solves:
 - P-best-practices-for-estimating-interpreting-and-presentin
@@ -185,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

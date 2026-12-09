@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2011.14963
 kind: solved_problem
-title: 'Free Energy Minimization: A Unified Framework for Modelling, Inference, Learning,and Optimization'
+title: 'Free Energy Minimization: A Unified Framework for Modelling, Inference, Learning,and
+  Optimization'
 year: 2020
 streams:
 - computer-science
@@ -12,116 +13,132 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 6e2815da78c664b93c9a38d0f38227471a31c17bcffbd65c43e50a9e7e68b939
-one_sentence_insight: A single free energy minimization principle — balancing average loss against information
-  complexity at a tunable temperature — unifies maximum entropy modelling, Bayesian inference, PAC-Bayes
-  bounds, and mirror descent.
-the_trick: Rewrite the free energy objective J(q) = E_q[L(x)] + T·D(q) as a Fenchel dual problem, which
-  immediately yields closed-form optimal distributions and optimal values for three canonical complexity
-  penalties (negative entropy, KL divergence, squared Euclidean distance). Each downstream application
-  then reduces to a specific choice of loss, penalty, and temperature rather than requiring its own bespoke
-  derivation.
-counterfactual: Without the Fenchel duality lens, each application (variational inference, PAC-Bayes,
-  mirror descent) remains an ad hoc technique with no shared algebraic structure, making cross-domain
-  transfer of insight nearly impossible. Researchers cannot see that the ELBO and the Donsker-Varadhan
-  bound are instances of the same dual.
+one_sentence_insight: A single free energy minimization principle — balancing average
+  loss against information complexity at a tunable temperature — unifies maximum entropy
+  modelling, Bayesian inference, PAC-Bayes bounds, and mirror descent.
+the_trick: Rewrite the free energy objective J(q) = E_q[L(x)] + T·D(q) as a Fenchel
+  dual problem, which immediately yields closed-form optimal distributions and optimal
+  values for three canonical complexity penalties (negative entropy, KL divergence,
+  squared Euclidean distance). Each downstream application then reduces to a specific
+  choice of loss, penalty, and temperature rather than requiring its own bespoke derivation.
+counterfactual: Without the Fenchel duality lens, each application (variational inference,
+  PAC-Bayes, mirror descent) remains an ad hoc technique with no shared algebraic
+  structure, making cross-domain transfer of insight nearly impossible. Researchers
+  cannot see that the ELBO and the Donsker-Varadhan bound are instances of the same
+  dual.
 enabling_conditions:
-- Finite discrete alphabet so vector notation and log-sum-exp apply without measure-theoretic complications
-- Complexity penalty D(q) must be convex and closed so Fenchel duality yields a unique tractable solution
+- Finite discrete alphabet so vector notation and log-sum-exp apply without measure-theoretic
+  complications
+- Complexity penalty D(q) must be convex and closed so Fenchel duality yields a unique
+  tractable solution
 - Temperature T is a known scalar controlling the loss-complexity trade-off
-- Loss function L is given pointwise on the alphabet (no hidden dependence on unknown distributions)
+- Loss function L is given pointwise on the alphabet (no hidden dependence on unknown
+  distributions)
 problem_structure:
-  objects: Probability distributions q over a finite alphabet, a loss (energy) function L(x), an information
-    complexity penalty D(q), and a scalar temperature T.
-  unknown: The optimal distribution q_opt and optimal free energy value J_opt that jointly minimize average
-    loss and complexity penalty.
-  constraints: q must be a valid probability distribution (non-negative, sums to one); D(q) must be convex
-    and closed for Fenchel duality to apply; alphabet is finite and discrete.
-  objective: Minimize J(q) = E_{x~q}[L(x)] + T·D(q) over all probability distributions q, equivalently
-    compute the Fenchel dual D*(-l/T).
-  regime: Finite-alphabet discrete setting; continuous extensions require functional derivatives and measure
-    theory. PAC-Bayes applications additionally require bounded loss.
-  invariants: The Fenchel dual correspondence J_opt = -T·D*(-l/T) and q_opt = ∇D*(-l/T) holds for any
-    convex closed D; temperature T monotonically controls the interpolation between loss-dominated (small
-    T) and complexity-dominated (large T) regimes.
+  objects: Probability distributions q over a finite alphabet, a loss (energy) function
+    L(x), an information complexity penalty D(q), and a scalar temperature T.
+  unknown: The optimal distribution q_opt and optimal free energy value J_opt that
+    jointly minimize average loss and complexity penalty.
+  constraints: q must be a valid probability distribution (non-negative, sums to one);
+    D(q) must be convex and closed for Fenchel duality to apply; alphabet is finite
+    and discrete.
+  objective: Minimize J(q) = E_{x~q}[L(x)] + T·D(q) over all probability distributions
+    q, equivalently compute the Fenchel dual D*(-l/T).
+  regime: Finite-alphabet discrete setting; continuous extensions require functional
+    derivatives and measure theory. PAC-Bayes applications additionally require bounded
+    loss.
+  invariants: The Fenchel dual correspondence J_opt = -T·D*(-l/T) and q_opt = ∇D*(-l/T)
+    holds for any convex closed D; temperature T monotonically controls the interpolation
+    between loss-dominated (small T) and complexity-dominated (large T) regimes.
 failed_attempts:
-- approach: Ad hoc domain-specific formulations of free energy minimization (variational inference, PAC-Bayes,
-    mirror descent developed in isolation)
+- approach: Ad hoc domain-specific formulations of free energy minimization (variational
+    inference, PAC-Bayes, mirror descent developed in isolation)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Each application was developed in isolation with its own ad hoc formulation, hiding the
-    generality of the free energy framework and preventing researchers from recognizing that the ELBO,
-    Donsker-Varadhan bound, and mirror descent update are all instances of the same Fenchel dual.
+  why_it_failed: Each application was developed in isolation with its own ad hoc formulation,
+    hiding the generality of the free energy framework and preventing researchers
+    from recognizing that the ELBO, Donsker-Varadhan bound, and mirror descent update
+    are all instances of the same Fenchel dual.
   span: s:003
 - approach: Measure-theoretic formulations of free energy minimization
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Heavy measure-theoretic machinery made the material inaccessible to many researchers,
-    obscuring the shared algebraic structure and the closed-form solutions that Fenchel duality immediately
-    provides in the finite-alphabet case.
+  why_it_failed: Heavy measure-theoretic machinery made the material inaccessible
+    to many researchers, obscuring the shared algebraic structure and the closed-form
+    solutions that Fenchel duality immediately provides in the finite-alphabet case.
   span: s:003
 operator_interface:
   requires:
-  - A finite (or discretizable) alphabet over which distributions q live on the probability simplex
-  - A convex, closed-form complexity penalty D(q) whose Fenchel conjugate D*(v) is analytically tractable
+  - A finite (or discretizable) alphabet over which distributions q live on the probability
+    simplex
+  - A convex, closed-form complexity penalty D(q) whose Fenchel conjugate D*(v) is
+    analytically tractable
   - A tunable temperature parameter T controlling the loss-complexity trade-off
   produces:
-  - Closed-form optimal distribution q_opt = grad D*(-l/T) and optimal value J_opt = -T * D*(-l/T)
-  - A unified parametric family (L, D, T) that instantiates diverse downstream tasks (inference, generalization
-    bounds, optimization)
+  - Closed-form optimal distribution q_opt = grad D*(-l/T) and optimal value J_opt
+    = -T * D*(-l/T)
+  - A unified parametric family (L, D, T) that instantiates diverse downstream tasks
+    (inference, generalization bounds, optimization)
   conflicts_with:
-  - Continuous alphabets where vector notation and log-sum-exp must be replaced by functional derivatives,
-    reintroducing measure-theoretic complications
-  - Non-convex or non-closed complexity penalties D(q) where Fenchel duality may not yield a unique or
-    tractable solution
+  - Continuous alphabets where vector notation and log-sum-exp must be replaced by
+    functional derivatives, reintroducing measure-theoretic complications
+  - Non-convex or non-closed complexity penalties D(q) where Fenchel duality may not
+    yield a unique or tractable solution
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'A free energy objective J(q) = E_q[L(x)] + T·D(q) over distributions on a finite alphabet
-    is recognized as a Fenchel dual computation, yielding closed-form optimal distributions and values
-    for canonical choices of convex complexity penalty D.
+  abstract_form: 'A free energy objective J(q) = E_q[L(x)] + T·D(q) over distributions
+    on a finite alphabet is recognized as a Fenchel dual computation, yielding closed-form
+    optimal distributions and values for canonical choices of convex complexity penalty
+    D.
 
     '
-  before_state: 'Multiple distinct optimization or inference tasks (maximum entropy modelling, Bayesian
-    inference, generalization bounding, online learning) each formulated as separate ad hoc variational
-    problems with no shared algebraic structure, making cross-domain insight transfer impossible.
+  before_state: 'Multiple distinct optimization or inference tasks (maximum entropy
+    modelling, Bayesian inference, generalization bounding, online learning) each
+    formulated as separate ad hoc variational problems with no shared algebraic structure,
+    making cross-domain insight transfer impossible.
 
     '
-  obstacle: 'The shared mathematical skeleton — a loss-complexity trade-off over distributions — is obscured
-    by domain-specific notation and measure-theoretic machinery, preventing recognition that each task
-    is an instance of the same Fenchel dual maximization max_u u·v − f(u).
+  obstacle: 'The shared mathematical skeleton — a loss-complexity trade-off over distributions
+    — is obscured by domain-specific notation and measure-theoretic machinery, preventing
+    recognition that each task is an instance of the same Fenchel dual maximization
+    max_u u·v − f(u).
 
     '
-  transformation: 'Rewrite −J(q)/T as the Fenchel dual form q·(−l/T) − D(q), apply Fenchel conjugation
-    to obtain J_opt = −T·D*(−l/T) and q_opt = ∇D*(−l/T), then instantiate by selecting specific L, D,
-    T for each target application.
+  transformation: 'Rewrite −J(q)/T as the Fenchel dual form q·(−l/T) − D(q), apply
+    Fenchel conjugation to obtain J_opt = −T·D*(−l/T) and q_opt = ∇D*(−l/T), then
+    instantiate by selecting specific L, D, T for each target application.
 
     '
-  invariant_exploited: 'Fenchel-Young inequality and the duality identity between a convex function and
-    its conjugate: the supremum of a linear-minus-convex form equals the conjugate evaluated at the linear
-    coefficient, which converts a constrained optimization over the simplex into an unconstrained algebraic
-    identity.
+  invariant_exploited: 'Fenchel-Young inequality and the duality identity between
+    a convex function and its conjugate: the supremum of a linear-minus-convex form
+    equals the conjugate evaluated at the linear coefficient, which converts a constrained
+    optimization over the simplex into an unconstrained algebraic identity.
 
     '
-  cost_paid: 'Restriction to finite alphabets (or discretizable spaces) where vector notation applies;
-    requirement that D(q) be convex and closed so its Fenchel conjugate is well-defined and tractable;
-    PAC-Bayes instantiations require bounded-loss assumptions to control the log-moment generating function.
+  cost_paid: 'Restriction to finite alphabets (or discretizable spaces) where vector
+    notation applies; requirement that D(q) be convex and closed so its Fenchel conjugate
+    is well-defined and tractable; PAC-Bayes instantiations require bounded-loss assumptions
+    to control the log-moment generating function.
 
     '
   preconditions:
   - D(q) must be a convex, closed proper function on the probability simplex
-  - The alphabet must be finite or discretizable so that distributions are represented as vectors
-  - The Fenchel conjugate D*(v) = max_u u·v − D(u) must admit a closed-form or efficiently computable
-    expression
+  - The alphabet must be finite or discretizable so that distributions are represented
+    as vectors
+  - The Fenchel conjugate D*(v) = max_u u·v − D(u) must admit a closed-form or efficiently
+    computable expression
   failure_modes:
-  - Continuous alphabets force replacement of vector operations by functional derivatives, reintroducing
-    measure-theoretic subtleties that break the clean algebraic correspondence
-  - Non-convex or non-closed D(q) causes the Fenchel dual to be non-unique or intractable, losing the
-    closed-form guarantee
-  - When T → 0 the solution collapses to the loss-minimizing vertex (no regularization); when T → ∞ it
-    collapses to the prior or uniform (no data adaptation), leaving no useful intermediate regime for
-    poorly conditioned problems
+  - Continuous alphabets force replacement of vector operations by functional derivatives,
+    reintroducing measure-theoretic subtleties that break the clean algebraic correspondence
+  - Non-convex or non-closed D(q) causes the Fenchel dual to be non-unique or intractable,
+    losing the closed-form guarantee
+  - When T → 0 the solution collapses to the loss-minimizing vertex (no regularization);
+    when T → ∞ it collapses to the prior or uniform (no data adaptation), leaving
+    no useful intermediate regime for poorly conditioned problems
 sources:
 - id: ARXIV-2011.14963
-  title: 'Free Energy Minimization: A Unified Framework for Modelling, Inference, Learning,and Optimization'
+  title: 'Free Energy Minimization: A Unified Framework for Modelling, Inference,
+    Learning,and Optimization'
   url: https://arxiv.org/abs/2011.14963
 solves:
 - P-free-energy-minimization-a-unified-framework-for-modelli
@@ -164,6 +181,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

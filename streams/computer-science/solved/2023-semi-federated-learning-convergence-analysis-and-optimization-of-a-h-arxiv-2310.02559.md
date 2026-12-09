@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2310.02559
 kind: solved_problem
-title: 'Semi-Federated Learning: Convergence Analysis and Optimization of A Hybrid Learning Framework'
+title: 'Semi-Federated Learning: Convergence Analysis and Optimization of A Hybrid
+  Learning Framework'
 year: 2023
 streams:
 - computer-science
@@ -12,156 +13,176 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 2a31d1930d951e88bc0fde814ee7b7f586e0cd939e1025c5f31a7d120f0f6aef
-one_sentence_insight: SemiFL turns the base station into an active co-trainer by having devices upload
-  both gradients and raw data samples over shared spectrum, enabling hybrid centralized-decentralized
-  learning.
-the_trick: A joint communication-and-computation (JCC) transceiver combines NOMA for decoding individual
-  data samples and AirComp for aggregating gradients on the same time-frequency resources, so the BS can
-  first decode data for centralized learning and then aggregate gradients over the air. This dual-mode
-  design lets the BS exploit its idle compute power without requiring separate spectrum for data and gradient
+one_sentence_insight: SemiFL turns the base station into an active co-trainer by having
+  devices upload both gradients and raw data samples over shared spectrum, enabling
+  hybrid centralized-decentralized learning.
+the_trick: A joint communication-and-computation (JCC) transceiver combines NOMA for
+  decoding individual data samples and AirComp for aggregating gradients on the same
+  time-frequency resources, so the BS can first decode data for centralized learning
+  and then aggregate gradients over the air. This dual-mode design lets the BS exploit
+  its idle compute power without requiring separate spectrum for data and gradient
   uploads.
-counterfactual: Without the JCC transceiver, devices cannot simultaneously send data samples and local
-  updates in a spectrum-efficient manner, because pure AirComp schemes focus on function computation and
-  cannot decode individual data streams. The BS would remain a passive aggregator, wasting its computational
-  resources.
+counterfactual: Without the JCC transceiver, devices cannot simultaneously send data
+  samples and local updates in a spectrum-efficient manner, because pure AirComp schemes
+  focus on function computation and cannot decode individual data streams. The BS
+  would remain a passive aggregator, wasting its computational resources.
 enabling_conditions:
-- BS must have sufficient computational resources to run centralized learning on received data samples
-- Shared time-frequency spectrum must support concurrent NOMA decoding and AirComp aggregation
-- Channel state information and power allocation must be jointly optimized to control aggregation distortion
-- Data samples uploaded by devices must be representative enough to produce a useful CL gradient at the
-  BS
+- BS must have sufficient computational resources to run centralized learning on received
+  data samples
+- Shared time-frequency spectrum must support concurrent NOMA decoding and AirComp
+  aggregation
+- Channel state information and power allocation must be jointly optimized to control
+  aggregation distortion
+- Data samples uploaded by devices must be representative enough to produce a useful
+  CL gradient at the BS
 problem_structure:
-  objects: Distributed local gradients from edge devices, raw data samples uploaded to the base station,
-    a shared global model parameter vector, wireless channel coefficients, transmit power vectors, and
-    receive beamformer matrices.
-  unknown: Optimal transmit power allocation and receive beamformers that minimize the closed-form optimality
-    gap of the hybrid SemiFL update, jointly with the global model parameters.
-  constraints: Per-device transmit power budget, latency deadline per round, aggregation distortion bound
-    from wireless channel noise, NOMA successive-decoding order constraints, and the requirement that
-    CL and FL gradient contributions combine into a single convex hybrid update.
-  objective: Minimize the optimality gap (upper bound on distance to the true global optimum) by jointly
-    optimizing communication resources and the hybrid CL-FL gradient mixing weight.
-  regime: Finite-device wireless network with shared spectrum, moderate to high device counts where OMA
-    bandwidth splitting becomes prohibitive, and a BS with non-trivial compute capacity relative to edge
-    devices.
-  invariants: The hybrid gradient is a convex combination of CL and FL components (weights sum to one);
-    SemiFL strictly generalizes both pure FL (CL weight zero) and pure CL (FL weight zero); the optimality
-    gap is monotone in aggregation distortion from the wireless channel.
+  objects: Distributed local gradients from edge devices, raw data samples uploaded
+    to the base station, a shared global model parameter vector, wireless channel
+    coefficients, transmit power vectors, and receive beamformer matrices.
+  unknown: Optimal transmit power allocation and receive beamformers that minimize
+    the closed-form optimality gap of the hybrid SemiFL update, jointly with the global
+    model parameters.
+  constraints: Per-device transmit power budget, latency deadline per round, aggregation
+    distortion bound from wireless channel noise, NOMA successive-decoding order constraints,
+    and the requirement that CL and FL gradient contributions combine into a single
+    convex hybrid update.
+  objective: Minimize the optimality gap (upper bound on distance to the true global
+    optimum) by jointly optimizing communication resources and the hybrid CL-FL gradient
+    mixing weight.
+  regime: Finite-device wireless network with shared spectrum, moderate to high device
+    counts where OMA bandwidth splitting becomes prohibitive, and a BS with non-trivial
+    compute capacity relative to edge devices.
+  invariants: The hybrid gradient is a convex combination of CL and FL components
+    (weights sum to one); SemiFL strictly generalizes both pure FL (CL weight zero)
+    and pure CL (FL weight zero); the optimality gap is monotone in aggregation distortion
+    from the wireless channel.
 failed_attempts:
 - approach: OMA-based federated learning with dedicated resource blocks per device
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: OMA assigns each device a dedicated resource block, so available bandwidth or time per
-    device shrinks linearly as device count grows, inflating latency and slowing convergence in a way
-    that becomes prohibitive at scale.
+  why_it_failed: OMA assigns each device a dedicated resource block, so available
+    bandwidth or time per device shrinks linearly as device count grows, inflating
+    latency and slowing convergence in a way that becomes prohibitive at scale.
   span: s:019
 - approach: NOMA-based FL with shared resource blocks and naive power allocation
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: NOMA allows all devices to share a resource block and improves throughput, but co-channel
-    interference complicates transceiver design and signal decoding; improper power allocation increases
-    inter-device interference and can prevent correct decoding of individual data streams.
+  why_it_failed: NOMA allows all devices to share a resource block and improves throughput,
+    but co-channel interference complicates transceiver design and signal decoding;
+    improper power allocation increases inter-device interference and can prevent
+    correct decoding of individual data streams.
   span: s:020
 - approach: Pure AirComp for wireless aggregation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: AirComp exploits the wireless superposition property for fast function computation but
-    is fundamentally designed for aggregating real-valued functions, not for decoding individual data
-    streams, making it impossible for devices to simultaneously upload both data samples and local updates
-    in a spectrum-efficient way.
+  why_it_failed: AirComp exploits the wireless superposition property for fast function
+    computation but is fundamentally designed for aggregating real-valued functions,
+    not for decoding individual data streams, making it impossible for devices to
+    simultaneously upload both data samples and local updates in a spectrum-efficient
+    way.
   span: s:024
 - approach: Existing resource allocation schemes for conventional FL communication
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Resource allocation schemes designed for conventional FL communication are not applicable
-    to a collaborative framework requiring concurrent transmission of both data samples and local updates,
-    because the dual-stream requirement introduces coupled constraints that existing single-stream designs
-    cannot satisfy.
+  why_it_failed: Resource allocation schemes designed for conventional FL communication
+    are not applicable to a collaborative framework requiring concurrent transmission
+    of both data samples and local updates, because the dual-stream requirement introduces
+    coupled constraints that existing single-stream designs cannot satisfy.
   span: s:029
 operator_interface:
   requires:
-  - A distributed optimization setting with a central aggregator node possessing surplus compute capacity
-    relative to edge nodes
-  - A shared wireless medium supporting concurrent transmission of heterogeneous message types (individual
-    streams and aggregated functions) via distinct physical-layer protocols
-  - A convex or smooth loss landscape where a closed-form optimality gap can be derived as a function
-    of communication distortion
+  - A distributed optimization setting with a central aggregator node possessing surplus
+    compute capacity relative to edge nodes
+  - A shared wireless medium supporting concurrent transmission of heterogeneous message
+    types (individual streams and aggregated functions) via distinct physical-layer
+    protocols
+  - A convex or smooth loss landscape where a closed-form optimality gap can be derived
+    as a function of communication distortion
   produces:
-  - A provable optimality-gap upper bound parameterized by mixing weight, channel quality, and resource
-    allocation
-  - Strict generalization of two pure-mode endpoints (pure centralized and pure distributed) as boundary
-    cases of a single hybrid operator
-  - Closed-form or SCA-computable resource allocation (power + beamforming) minimizing the optimality
-    gap
+  - A provable optimality-gap upper bound parameterized by mixing weight, channel
+    quality, and resource allocation
+  - Strict generalization of two pure-mode endpoints (pure centralized and pure distributed)
+    as boundary cases of a single hybrid operator
+  - Closed-form or SCA-computable resource allocation (power + beamforming) minimizing
+    the optimality gap
   conflicts_with:
-  - Scenarios where the central node has negligible compute, collapsing the hybrid to pure distributed
-    mode with no gain
-  - Channel conditions so poor that aggregation distortion dominates the optimality gap regardless of
-    resource allocation
-  - Systems where individual data streams cannot be decoded at the receiver (pure function-computation
-    channels only)
+  - Scenarios where the central node has negligible compute, collapsing the hybrid
+    to pure distributed mode with no gain
+  - Channel conditions so poor that aggregation distortion dominates the optimality
+    gap regardless of resource allocation
+  - Systems where individual data streams cannot be decoded at the receiver (pure
+    function-computation channels only)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Two incompatible distributed computation modes (pure-local and pure-centralized) are
-    unified into a single hybrid operator whose output is a convex combination of both modes'' gradients,
-    with the mixing weight and resource allocation jointly optimized to minimize a closed-form optimality
-    gap, while a dual-protocol transceiver enables concurrent transmission of both mode-specific messages
-    over shared resources.
+  abstract_form: 'Two incompatible distributed computation modes (pure-local and pure-centralized)
+    are unified into a single hybrid operator whose output is a convex combination
+    of both modes'' gradients, with the mixing weight and resource allocation jointly
+    optimized to minimize a closed-form optimality gap, while a dual-protocol transceiver
+    enables concurrent transmission of both mode-specific messages over shared resources.
 
     '
-  before_state: 'A distributed system where edge nodes perform all computation and a central node passively
-    aggregates results, leaving central compute idle; alternatively, a purely centralized system where
-    all data resides at one node. Communication protocols are designed for either individual stream decoding
-    or function aggregation, but not both simultaneously.
+  before_state: 'A distributed system where edge nodes perform all computation and
+    a central node passively aggregates results, leaving central compute idle; alternatively,
+    a purely centralized system where all data resides at one node. Communication
+    protocols are designed for either individual stream decoding or function aggregation,
+    but not both simultaneously.
 
     '
-  obstacle: 'Three compounding barriers: (1) the central node''s compute is idle during distributed training,
-    (2) existing communication protocols cannot concurrently carry both individual data streams and aggregated
-    function values over shared spectrum, and (3) naive resource allocation for one mode degrades the
-    other, with no existing scheme addressing joint optimization across both modes.
+  obstacle: 'Three compounding barriers: (1) the central node''s compute is idle during
+    distributed training, (2) existing communication protocols cannot concurrently
+    carry both individual data streams and aggregated function values over shared
+    spectrum, and (3) naive resource allocation for one mode degrades the other, with
+    no existing scheme addressing joint optimization across both modes.
 
     '
-  transformation: 'Redesign the central node as an active co-trainer that receives both individual samples
-    (for centralized gradient computation) and aggregated updates (for distributed gradient computation)
-    via a dual-protocol transceiver exploiting signal superposition. Formulate the global update as a
-    convex combination of centralized and distributed gradients, derive a closed-form optimality gap,
-    and solve a joint resource-allocation problem (transmit power + receive beamforming) to minimize this
-    gap via a two-stage algorithm with closed-form sub-solutions.
+  transformation: 'Redesign the central node as an active co-trainer that receives
+    both individual samples (for centralized gradient computation) and aggregated
+    updates (for distributed gradient computation) via a dual-protocol transceiver
+    exploiting signal superposition. Formulate the global update as a convex combination
+    of centralized and distributed gradients, derive a closed-form optimality gap,
+    and solve a joint resource-allocation problem (transmit power + receive beamforming)
+    to minimize this gap via a two-stage algorithm with closed-form sub-solutions.
 
     '
-  invariant_exploited: 'The wireless channel''s natural superposition property allows multiple simultaneous
-    transmissions to be linearly combined at the receiver, enabling concurrent function aggregation without
-    orthogonal resource allocation; additionally, the convex-combination structure guarantees that both
-    pure modes are exact boundary cases (weight → 0 or weight → 1), ensuring the hybrid never underperforms
-    the better pure mode in the noiseless limit.
+  invariant_exploited: 'The wireless channel''s natural superposition property allows
+    multiple simultaneous transmissions to be linearly combined at the receiver, enabling
+    concurrent function aggregation without orthogonal resource allocation; additionally,
+    the convex-combination structure guarantees that both pure modes are exact boundary
+    cases (weight → 0 or weight → 1), ensuring the hybrid never underperforms the
+    better pure mode in the noiseless limit.
 
     '
-  cost_paid: 'Additional uplink bandwidth consumed by uploading raw data samples alongside gradients;
-    increased receiver complexity from dual-protocol (decoding + aggregation) processing; sensitivity
-    to channel quality and power allocation—poor conditions inflate the optimality gap; multi-antenna
-    beamformer design requires iterative SCA rather than closed-form solution.
+  cost_paid: 'Additional uplink bandwidth consumed by uploading raw data samples alongside
+    gradients; increased receiver complexity from dual-protocol (decoding + aggregation)
+    processing; sensitivity to channel quality and power allocation—poor conditions
+    inflate the optimality gap; multi-antenna beamformer design requires iterative
+    SCA rather than closed-form solution.
 
     '
   preconditions:
-  - Central node must possess non-negligible compute capacity to run centralized learning on received
-    samples
-  - Wireless channel must support both individual stream decoding and superposition-based function aggregation
-    (dual-protocol transceiver feasible)
-  - Loss function must be smooth enough to yield a tractable closed-form or SCA-solvable optimality gap
-  - Edge nodes must be able to select representative data samples for upload (data quality affects centralized
-    gradient)
+  - Central node must possess non-negligible compute capacity to run centralized learning
+    on received samples
+  - Wireless channel must support both individual stream decoding and superposition-based
+    function aggregation (dual-protocol transceiver feasible)
+  - Loss function must be smooth enough to yield a tractable closed-form or SCA-solvable
+    optimality gap
+  - Edge nodes must be able to select representative data samples for upload (data
+    quality affects centralized gradient)
   failure_modes:
-  - If central-node compute is negligible, the hybrid degenerates to pure distributed mode with added
-    communication overhead and no accuracy gain
-  - Under severe channel degradation, aggregation distortion dominates the optimality gap and convergence
-    stalls regardless of resource allocation
-  - If uploaded data samples are non-representative of the global distribution, the centralized gradient
-    introduces distribution shift not present in pure distributed training
-  - Multi-antenna scenarios lack closed-form beamformer solutions, requiring iterative optimization that
-    may not converge to global optimum of the non-convex resource-allocation problem
+  - If central-node compute is negligible, the hybrid degenerates to pure distributed
+    mode with added communication overhead and no accuracy gain
+  - Under severe channel degradation, aggregation distortion dominates the optimality
+    gap and convergence stalls regardless of resource allocation
+  - If uploaded data samples are non-representative of the global distribution, the
+    centralized gradient introduces distribution shift not present in pure distributed
+    training
+  - Multi-antenna scenarios lack closed-form beamformer solutions, requiring iterative
+    optimization that may not converge to global optimum of the non-convex resource-allocation
+    problem
 sources:
 - id: ARXIV-2310.02559
-  title: 'Semi-Federated Learning: Convergence Analysis and Optimization of A Hybrid Learning Framework'
+  title: 'Semi-Federated Learning: Convergence Analysis and Optimization of A Hybrid
+    Learning Framework'
   url: https://arxiv.org/abs/2310.02559
 solves:
 - P-semi-federated-learning-convergence-analysis-and-optimiz
@@ -205,6 +226,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

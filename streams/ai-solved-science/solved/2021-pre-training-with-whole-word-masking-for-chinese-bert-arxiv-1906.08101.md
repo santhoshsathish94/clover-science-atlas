@@ -12,135 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b64889771aa6207fb74b761511bbf88e7c8d436eb569b63ce788e1cbea61c3da
-one_sentence_insight: Replacing the artificial [MASK] token with semantically similar words turns masked
-  language modeling into a text-correction task that closes the pre-training/fine-tuning gap.
-the_trick: MacBERT substitutes each selected token with a similar word drawn from a word2vec-based synonym
-  toolkit instead of the artificial [MASK] symbol, so the model learns to correct a plausible-but-wrong
-  word back to the original. This makes the pre-training input distribution far closer to real downstream
-  text where no [MASK] tokens ever appear. Combined with N-gram whole-word masking and the Sentence Order
-  Prediction task, the approach yields consistent improvements across ten Chinese NLP benchmarks.
-counterfactual: 'Without correction-style masking, the model continues to suffer the [MASK]-token mismatch:
-  at fine-tuning time no [MASK] tokens exist, so the pre-trained model must operate on an input distribution
-  it never saw during pre-training, degrading transfer quality on tasks like machine reading comprehension.'
+one_sentence_insight: Replacing the artificial [MASK] token with semantically similar
+  words turns masked language modeling into a text-correction task that closes the
+  pre-training/fine-tuning gap.
+the_trick: MacBERT substitutes each selected token with a similar word drawn from
+  a word2vec-based synonym toolkit instead of the artificial [MASK] symbol, so the
+  model learns to correct a plausible-but-wrong word back to the original. This makes
+  the pre-training input distribution far closer to real downstream text where no
+  [MASK] tokens ever appear. Combined with N-gram whole-word masking and the Sentence
+  Order Prediction task, the approach yields consistent improvements across ten Chinese
+  NLP benchmarks.
+counterfactual: 'Without correction-style masking, the model continues to suffer the
+  [MASK]-token mismatch: at fine-tuning time no [MASK] tokens exist, so the pre-trained
+  model must operate on an input distribution it never saw during pre-training, degrading
+  transfer quality on tasks like machine reading comprehension.'
 enabling_conditions:
-- A word2vec-based synonym toolkit capable of finding semantically similar replacement words for most
-  Chinese tokens
-- Chinese Word Segmentation (via LTP) to identify word boundaries for whole-word and N-gram masking
+- A word2vec-based synonym toolkit capable of finding semantically similar replacement
+  words for most Chinese tokens
+- Chinese Word Segmentation (via LTP) to identify word boundaries for whole-word and
+  N-gram masking
 - Extended pre-training corpus of 5.4B words from encyclopedia, news, and QA web sources
 - Sentence Order Prediction (SOP) task from ALBERT replacing the weaker NSP objective
 problem_structure:
-  objects: A Transformer-based masked language model (BERT-family) operating on tokenized Chinese text
-    sequences, with a synonym toolkit mapping words to semantically similar alternatives, and a Chinese
-    Word Segmentation module identifying word boundaries.
-  unknown: The optimal pre-training masking strategy that produces contextual representations transferring
-    maximally to diverse downstream NLP tasks (reading comprehension, classification, sentence-pair matching).
-  constraints: The masking token must be drawn from the natural vocabulary (no artificial symbols); replacement
-    must preserve enough context for the correction task to be learnable; random-word fallback is capped
-    at 10% of masked tokens to maintain semantic plausibility; whole-word masking requires accurate word
-    segmentation.
-  objective: Maximize downstream task performance (F1, accuracy) across ten Chinese NLP benchmarks by
-    minimizing the distributional discrepancy between pre-training inputs and fine-tuning inputs.
-  regime: 'Large-scale pre-training regime with hundreds of millions of parameters (BERT-large: 330M params,
-    24 layers) trained on billions of words, evaluated in a transfer-learning setting where pre-training
-    and fine-tuning use different input distributions.'
-  invariants: The Transformer encoder architecture and its contextual representation dimension are preserved;
-    only the input corruption strategy and auxiliary objective change; the total number of masked positions
-    (15% of sequence length) and the partition ratios (80/10/10) remain fixed across experiments.
+  objects: A Transformer-based masked language model (BERT-family) operating on tokenized
+    Chinese text sequences, with a synonym toolkit mapping words to semantically similar
+    alternatives, and a Chinese Word Segmentation module identifying word boundaries.
+  unknown: The optimal pre-training masking strategy that produces contextual representations
+    transferring maximally to diverse downstream NLP tasks (reading comprehension,
+    classification, sentence-pair matching).
+  constraints: The masking token must be drawn from the natural vocabulary (no artificial
+    symbols); replacement must preserve enough context for the correction task to
+    be learnable; random-word fallback is capped at 10% of masked tokens to maintain
+    semantic plausibility; whole-word masking requires accurate word segmentation.
+  objective: Maximize downstream task performance (F1, accuracy) across ten Chinese
+    NLP benchmarks by minimizing the distributional discrepancy between pre-training
+    inputs and fine-tuning inputs.
+  regime: 'Large-scale pre-training regime with hundreds of millions of parameters
+    (BERT-large: 330M params, 24 layers) trained on billions of words, evaluated in
+    a transfer-learning setting where pre-training and fine-tuning use different input
+    distributions.'
+  invariants: The Transformer encoder architecture and its contextual representation
+    dimension are preserved; only the input corruption strategy and auxiliary objective
+    change; the total number of masked positions (15% of sequence length) and the
+    partition ratios (80/10/10) remain fixed across experiments.
 failed_attempts:
 - approach: Standard BERT MLM with [MASK] token
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The [MASK] token is an artificial symbol that never occurs in real downstream inputs
-    at fine-tuning time, creating a fundamental distributional mismatch between what the model learns
-    during pre-training and what it must process during fine-tuning.
+  why_it_failed: The [MASK] token is an artificial symbol that never occurs in real
+    downstream inputs at fine-tuning time, creating a fundamental distributional mismatch
+    between what the model learns during pre-training and what it must process during
+    fine-tuning.
   span: s:020
 - approach: XLNet permutation-based auto-regressive alternative
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: XLNet addressed the [MASK] discrepancy but required a novel two-stream self-attention
-    mechanism that was architecturally more complex, making it harder to adopt and extend compared to
-    the standard BERT architecture.
+  why_it_failed: XLNet addressed the [MASK] discrepancy but required a novel two-stream
+    self-attention mechanism that was architecturally more complex, making it harder
+    to adopt and extend compared to the standard BERT architecture.
   span: s:011
 - approach: RoBERTa improved BERT recipe (no NSP, dynamic masking, longer training)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: RoBERTa improved BERT through better training practices but still relied on the same
-    [MASK]-token paradigm, leaving the pre-training/fine-tuning input distribution mismatch unresolved.
+  why_it_failed: RoBERTa improved BERT through better training practices but still
+    relied on the same [MASK]-token paradigm, leaving the pre-training/fine-tuning
+    input distribution mismatch unresolved.
   span: s:012
 - approach: Naive English-style whole word masking applied directly to Chinese
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The WordPiece tokenizer does not split Chinese characters into sub-word fragments the
-    way it does for alphabetic languages, so naively applying English-style whole word masking required
-    adaptation via Chinese Word Segmentation to identify word boundaries.
+  why_it_failed: The WordPiece tokenizer does not split Chinese characters into sub-word
+    fragments the way it does for alphabetic languages, so naively applying English-style
+    whole word masking required adaptation via Chinese Word Segmentation to identify
+    word boundaries.
   span: s:016
 operator_interface:
   requires:
-  - A discrete token sequence with identifiable composite-token boundaries (segmentation or equivalent
-    grouping)
-  - A pre-computed similarity index over the token vocabulary (e.g., embedding-based synonym lookup)
-  - A bidirectional contextual encoder capable of recovering replaced tokens from surrounding context
+  - A discrete token sequence with identifiable composite-token boundaries (segmentation
+    or equivalent grouping)
+  - A pre-computed similarity index over the token vocabulary (e.g., embedding-based
+    synonym lookup)
+  - A bidirectional contextual encoder capable of recovering replaced tokens from
+    surrounding context
   produces:
-  - A contextual representation trained on a token distribution closer to fine-tuning-time inputs, reducing
-    pre-train/fine-tune mismatch
-  - A text-correction objective that preserves gradient signal at every replaced position (no artificial-symbol
-    dead zone)
+  - A contextual representation trained on a token distribution closer to fine-tuning-time
+    inputs, reducing pre-train/fine-tune mismatch
+  - A text-correction objective that preserves gradient signal at every replaced position
+    (no artificial-symbol dead zone)
   conflicts_with:
-  - Token vocabularies lacking any meaningful similarity structure (e.g., purely symbolic or random-token
-    languages)
-  - Downstream tasks where the input distribution already contains the artificial placeholder symbol,
-    negating the mismatch correction
+  - Token vocabularies lacking any meaningful similarity structure (e.g., purely symbolic
+    or random-token languages)
+  - Downstream tasks where the input distribution already contains the artificial
+    placeholder symbol, negating the mismatch correction
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: distribution_aligned_corruption
-  abstract_form: 'Replace a fixed-proportion subset of input tokens with semantically plausible alternatives
-    drawn from a similarity index, converting a placeholder-prediction objective into a correction objective
-    whose corrupted-input distribution better matches the clean-input distribution encountered at deployment.
+  abstract_form: 'Replace a fixed-proportion subset of input tokens with semantically
+    plausible alternatives drawn from a similarity index, converting a placeholder-prediction
+    objective into a correction objective whose corrupted-input distribution better
+    matches the clean-input distribution encountered at deployment.
 
     '
-  before_state: 'A self-supervised sequence model is pre-trained by replacing selected tokens with a single
-    artificial placeholder symbol and learning to predict the original token from context; at fine-tuning
-    time the placeholder never appears, creating a distributional mismatch between pre-training and deployment
-    inputs.
+  before_state: 'A self-supervised sequence model is pre-trained by replacing selected
+    tokens with a single artificial placeholder symbol and learning to predict the
+    original token from context; at fine-tuning time the placeholder never appears,
+    creating a distributional mismatch between pre-training and deployment inputs.
 
     '
-  obstacle: 'The artificial placeholder token is absent from all real downstream inputs, so the model''s
-    learned representations are optimized on an input distribution it will never encounter at inference,
-    degrading transfer quality on tasks requiring deep contextual understanding.
+  obstacle: 'The artificial placeholder token is absent from all real downstream inputs,
+    so the model''s learned representations are optimized on an input distribution
+    it will never encounter at inference, degrading transfer quality on tasks requiring
+    deep contextual understanding.
 
     '
-  transformation: '(1) Segment the token sequence into composite-token units via a boundary-detection
-    module. (2) Select a fraction k = ⌊N × p⌋ of tokens using whole-unit and n-gram masking strategies.
-    (3) Replace each selected unit with a semantically similar token drawn from a pre-computed similarity
-    index (80% similar, 10% random, 10% kept unchanged). (4) Train the model to recover the original token
-    at each replaced position, turning the objective into a text-correction task. (5) Combine with a sentence-order
-    discrimination loss for discourse-level signal.
+  transformation: '(1) Segment the token sequence into composite-token units via a
+    boundary-detection module. (2) Select a fraction k = ⌊N × p⌋ of tokens using whole-unit
+    and n-gram masking strategies. (3) Replace each selected unit with a semantically
+    similar token drawn from a pre-computed similarity index (80% similar, 10% random,
+    10% kept unchanged). (4) Train the model to recover the original token at each
+    replaced position, turning the objective into a text-correction task. (5) Combine
+    with a sentence-order discrimination loss for discourse-level signal.
 
     '
-  invariant_exploited: 'The semantic neighborhood structure of the token vocabulary: replacing a token
-    with a semantically similar alternative preserves local contextual coherence, so the corrupted sequence
-    remains a valid sample from a distribution close to the clean-input manifold, unlike an out-of-distribution
-    artificial symbol.
+  invariant_exploited: 'The semantic neighborhood structure of the token vocabulary:
+    replacing a token with a semantically similar alternative preserves local contextual
+    coherence, so the corrupted sequence remains a valid sample from a distribution
+    close to the clean-input manifold, unlike an out-of-distribution artificial symbol.
 
     '
-  cost_paid: 'Requires an external word-segmentation module and a pre-computed word2vec-based synonym
-    toolkit; when no similar word exists, a random-word fallback is used (capped at 10% of masked tokens),
-    introducing noise; the synonym toolkit quality bounds the upper limit of the correction signal.
+  cost_paid: 'Requires an external word-segmentation module and a pre-computed word2vec-based
+    synonym toolkit; when no similar word exists, a random-word fallback is used (capped
+    at 10% of masked tokens), introducing noise; the synonym toolkit quality bounds
+    the upper limit of the correction signal.
 
     '
   preconditions:
-  - Token sequence must admit composite-token boundary detection (segmentation or equivalent grouping)
-  - A similarity index over the token vocabulary must be pre-computed and available at training time
-  - The model architecture must support position-specific prediction (only replaced positions contribute
-    to the correction loss)
+  - Token sequence must admit composite-token boundary detection (segmentation or
+    equivalent grouping)
+  - A similarity index over the token vocabulary must be pre-computed and available
+    at training time
+  - The model architecture must support position-specific prediction (only replaced
+    positions contribute to the correction loss)
   failure_modes:
-  - On tasks where the input distribution already contains the artificial placeholder, the correction-style
-    masking provides no advantage and may hurt
-  - When the synonym toolkit is sparse or low-quality for a specialized domain, the fallback-to-random
-    rate increases, diluting the correction signal
-  - On sentence-pair classification tasks with shallow semantic requirements, the improvement over standard
-    masking is marginal, suggesting the correction signal is most valuable for tasks requiring deep text
-    understanding
+  - On tasks where the input distribution already contains the artificial placeholder,
+    the correction-style masking provides no advantage and may hurt
+  - When the synonym toolkit is sparse or low-quality for a specialized domain, the
+    fallback-to-random rate increases, diluting the correction signal
+  - On sentence-pair classification tasks with shallow semantic requirements, the
+    improvement over standard masking is marginal, suggesting the correction signal
+    is most valuable for tasks requiring deep text understanding
 sources:
 - id: ARXIV-1906.08101
   title: Pre-Training With Whole Word Masking for Chinese BERT
@@ -158,8 +178,9 @@ breaks_obstacle:
 depends_on:
 - id: ARXIV-1808.06511
   span: s:016
-  reason: Chinese Word Segmentation (CWS) via LTP is used to identify word boundaries for whole-word masking,
-    directly building on CWS techniques catalogued in this Atlas node.
+  reason: Chinese Word Segmentation (CWS) via LTP is used to identify word boundaries
+    for whole-word masking, directly building on CWS techniques catalogued in this
+    Atlas node.
 combines_with:
 - PMC-7703786
 - ARXIV-2109.01134
@@ -193,6 +214,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

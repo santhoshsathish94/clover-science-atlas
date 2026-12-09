@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-7295176
 kind: solved_problem
-title: 'Electrochemical Oxidation of Organic Molecules at Lower Overpotential: Accessing Broader Functional
-  Group Compatibility with Electron−Proton Transfer Mediators'
+title: 'Electrochemical Oxidation of Organic Molecules at Lower Overpotential: Accessing
+  Broader Functional Group Compatibility with Electron−Proton Transfer Mediators'
 year: 2020
 streams:
 - chemistry
@@ -13,152 +13,182 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6570a76369e72432d875a648db99b1236ddf6a76fc4a31703f3f7774da567754
-one_sentence_insight: Electron-proton transfer mediators replace high-energy radical-cation pathways with
-  concerted hydrogen-atom or hydride transfer, enabling electrochemical oxidations at potentials over
-  one volt lower.
-the_trick: Instead of forcing the substrate to give up an electron directly at the electrode (which demands
-  a very high overpotential and generates destructive radical-cation intermediates), a mediator molecule
-  is oxidized at a low electrode potential and then reacts with the substrate in solution via an inner-sphere
-  mechanism—either concerted hydrogen-atom transfer (HAT) or hydride transfer (H−T). This two-step relay
-  (electrode → mediator → substrate) completely bypasses the radical-cation manifold, dropping the required
-  cell voltage by 0.5–1.2 V while preserving oxidatively fragile functional groups.
-counterfactual: Without EPTMs, direct single-electron transfer at the electrode generates high-energy
-  radical-cation intermediates that demand 0.5–1.2 V of extra overpotential, destroying sensitive substituents
-  like 4-methoxyphenyl groups, indoles, and electron-rich heterocycles. Reactions such as Shono oxidation
-  and benzylic C–H functionalization simply fail or produce decomposition products on these substrates.
+one_sentence_insight: Electron-proton transfer mediators replace high-energy radical-cation
+  pathways with concerted hydrogen-atom or hydride transfer, enabling electrochemical
+  oxidations at potentials over one volt lower.
+the_trick: Instead of forcing the substrate to give up an electron directly at the
+  electrode (which demands a very high overpotential and generates destructive radical-cation
+  intermediates), a mediator molecule is oxidized at a low electrode potential and
+  then reacts with the substrate in solution via an inner-sphere mechanism—either
+  concerted hydrogen-atom transfer (HAT) or hydride transfer (H−T). This two-step
+  relay (electrode → mediator → substrate) completely bypasses the radical-cation
+  manifold, dropping the required cell voltage by 0.5–1.2 V while preserving oxidatively
+  fragile functional groups.
+counterfactual: Without EPTMs, direct single-electron transfer at the electrode generates
+  high-energy radical-cation intermediates that demand 0.5–1.2 V of extra overpotential,
+  destroying sensitive substituents like 4-methoxyphenyl groups, indoles, and electron-rich
+  heterocycles. Reactions such as Shono oxidation and benzylic C–H functionalization
+  simply fail or produce decomposition products on these substrates.
 enabling_conditions:
-- A mediator whose own redox potential is significantly lower than the substrate's direct oxidation potential
-- The oxidized mediator must react with the substrate via an inner-sphere (HAT or H−T) pathway rather
-  than outer-sphere SET
-- The reduced mediator form must be reoxidizable at the electrode to close the catalytic cycle
+- A mediator whose own redox potential is significantly lower than the substrate's
+  direct oxidation potential
+- The oxidized mediator must react with the substrate via an inner-sphere (HAT or
+  H−T) pathway rather than outer-sphere SET
+- The reduced mediator form must be reoxidizable at the electrode to close the catalytic
+  cycle
 - Protons must be available as terminal electron acceptors at the cathode (H₂ evolution)
-- The mediator must be kinetically competent (sufficient turnover frequency) under the applied potential
+- The mediator must be kinetically competent (sufficient turnover frequency) under
+  the applied potential
 problem_structure:
-  objects: Organic substrate molecules bearing oxidizable C–H, O–H, or N–H bonds; redox mediator species
-    (aminoxyl radicals, Fe-oxo complexes, PINO, iodide); electrode surfaces; protons as terminal electron
-    sinks.
-  unknown: The minimum applied cell potential at which a given substrate can be selectively oxidized to
-    its two-electron product without collateral damage to ancillary functional groups.
-  constraints: The substrate's direct oxidation potential sets a hard floor for outer-sphere SET; kinetic
-    barriers at the heterogeneous electrode surface add further overpotential; oxidatively sensitive substituents
-    (electron-rich arenes, indoles, thiophenes) decompose above certain potentials; mediator redox potential
-    must sit below the substrate's direct oxidation potential.
-  objective: Minimize the applied overpotential (cell voltage minus thermodynamic potential) while maximizing
-    functional group tolerance and turnover frequency of the oxidation.
-  regime: Bulk electrolysis and mediated electrolysis of complex organic molecules in the moderate-potential
-    regime (roughly −0.2 V to +1.5 V vs. reference electrode), covering two-electron dehydrogenation processes
-    on substrates with mixed redox sensitivity.
-  invariants: The overall two-electron stoichiometry of the substrate oxidation is conserved; the mediator
-    is catalytic (regenerated each cycle); total electrons passed equal two per substrate molecule converted;
-    H₂ is the sole cathodic byproduct.
+  objects: Organic substrate molecules bearing oxidizable C–H, O–H, or N–H bonds;
+    redox mediator species (aminoxyl radicals, Fe-oxo complexes, PINO, iodide); electrode
+    surfaces; protons as terminal electron sinks.
+  unknown: The minimum applied cell potential at which a given substrate can be selectively
+    oxidized to its two-electron product without collateral damage to ancillary functional
+    groups.
+  constraints: The substrate's direct oxidation potential sets a hard floor for outer-sphere
+    SET; kinetic barriers at the heterogeneous electrode surface add further overpotential;
+    oxidatively sensitive substituents (electron-rich arenes, indoles, thiophenes)
+    decompose above certain potentials; mediator redox potential must sit below the
+    substrate's direct oxidation potential.
+  objective: Minimize the applied overpotential (cell voltage minus thermodynamic
+    potential) while maximizing functional group tolerance and turnover frequency
+    of the oxidation.
+  regime: Bulk electrolysis and mediated electrolysis of complex organic molecules
+    in the moderate-potential regime (roughly −0.2 V to +1.5 V vs. reference electrode),
+    covering two-electron dehydrogenation processes on substrates with mixed redox
+    sensitivity.
+  invariants: The overall two-electron stoichiometry of the substrate oxidation is
+    conserved; the mediator is catalytic (regenerated each cycle); total electrons
+    passed equal two per substrate molecule converted; H₂ is the sole cathodic byproduct.
 failed_attempts:
-- approach: Direct single-electron transfer (SET) at the electrode to generate substrate radical-cations
+- approach: Direct single-electron transfer (SET) at the electrode to generate substrate
+    radical-cations
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Outer-sphere SET at the electrode is kinetically sluggish for most organic substrates,
-    requiring electrode potentials far above the thermodynamic potential of the overall reaction; this
-    large overpotential generates radical-cation intermediates that destroy oxidatively sensitive functional
-    groups such as 4-methoxyphenyl substituents, shutting down reactions entirely.
+  why_it_failed: Outer-sphere SET at the electrode is kinetically sluggish for most
+    organic substrates, requiring electrode potentials far above the thermodynamic
+    potential of the overall reaction; this large overpotential generates radical-cation
+    intermediates that destroy oxidatively sensitive functional groups such as 4-methoxyphenyl
+    substituents, shutting down reactions entirely.
   span: s:008
 - approach: Shono oxidation of piperidine carbamates via direct anodic oxidation
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The ET/PT/ET sequence is initiated by SET to generate a radical-cation at a high applied
-    potential, which completely inhibits reactions when oxidatively sensitive substituents like a 4-methoxyphenyl
-    group are present on the piperidine ring.
+  why_it_failed: The ET/PT/ET sequence is initiated by SET to generate a radical-cation
+    at a high applied potential, which completely inhibits reactions when oxidatively
+    sensitive substituents like a 4-methoxyphenyl group are present on the piperidine
+    ring.
   span: s:024
-- approach: Direct electrochemical benzylic C–H functionalization via arene radical cations
+- approach: Direct electrochemical benzylic C–H functionalization via arene radical
+    cations
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The redox potential of the arene depends strongly on substituents, so electron-poor substrates
-    require prohibitively high potentials that exceed the stability window of other functional groups,
-    limiting the method to electron-rich alkylarenes only.
+  why_it_failed: The redox potential of the arene depends strongly on substituents,
+    so electron-poor substrates require prohibitively high potentials that exceed
+    the stability window of other functional groups, limiting the method to electron-rich
+    alkylarenes only.
   span: s:037
 - approach: TEMPO-only mediated alcohol oxidation using the oxoammonium species (TEMPO⁺)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: TEMPO-only processes operate at 0.36 V and require the high-energy oxoammonium species
-    as the active oxidant, which restricts functional group tolerance and yields a modest turnover frequency
-    of only 2.3 s⁻¹ compared to 11.6 s⁻¹ for the cooperative Cu/TEMPO system.
+  why_it_failed: TEMPO-only processes operate at 0.36 V and require the high-energy
+    oxoammonium species as the active oxidant, which restricts functional group tolerance
+    and yields a modest turnover frequency of only 2.3 s⁻¹ compared to 11.6 s⁻¹ for
+    the cooperative Cu/TEMPO system.
   span: s:022
 operator_interface:
   requires:
-  - A substrate whose direct oxidation proceeds via a high-energy radical-cation or oxoammonium-type intermediate
-    demanding overpotential > 0.5 V above thermodynamic potential
-  - A redox-active mediator whose own heterogeneous electron-transfer potential is lower than the substrate's
-    direct oxidation potential
-  - A regenerable mediator form (oxidized and reduced states interconvertible at the electrode)
-  - A cathodic half-reaction sink (e.g., proton reduction) to close the overall electron balance
+  - A substrate whose direct oxidation proceeds via a high-energy radical-cation or
+    oxoammonium-type intermediate demanding overpotential > 0.5 V above thermodynamic
+    potential
+  - A redox-active mediator whose own heterogeneous electron-transfer potential is
+    lower than the substrate's direct oxidation potential
+  - A regenerable mediator form (oxidized and reduced states interconvertible at the
+    electrode)
+  - A cathodic half-reaction sink (e.g., proton reduction) to close the overall electron
+    balance
   produces:
-  - Net two-electron oxidation of substrate at cell voltage reduced by >= 0.5 V relative to direct electrolysis
-  - Preservation of oxidatively sensitive functional groups that would decompose at direct-electrolysis
-    potentials
+  - Net two-electron oxidation of substrate at cell voltage reduced by >= 0.5 V relative
+    to direct electrolysis
+  - Preservation of oxidatively sensitive functional groups that would decompose at
+    direct-electrolysis potentials
   - Catalytic turnover of the mediator with no stoichiometric chemical oxidant consumed
   conflicts_with:
-  - Substrates with no accessible mediator pathway (substrate is the only redox-active species)
-  - Mediator whose oxidized form is too reactive and non-selectively oxidizes ancillary groups
-  - Systems where mediator diffusion to electrode surface causes severe mass-transport-limited rate collapse
-    (TOF drops by orders of magnitude in bulk)
+  - Substrates with no accessible mediator pathway (substrate is the only redox-active
+    species)
+  - Mediator whose oxidized form is too reactive and non-selectively oxidizes ancillary
+    groups
+  - Systems where mediator diffusion to electrode surface causes severe mass-transport-limited
+    rate collapse (TOF drops by orders of magnitude in bulk)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a direct high-barrier transformation (A → B requiring energy input E_high) with
-    a two-step mediated pathway (A + M → I → B + M_red) where each step has a lower individual barrier
-    (E_1, E_2 << E_high), and the mediator M is regenerated catalytically, thereby reducing the total
-    applied driving force while preserving the net transformation.
+  abstract_form: 'Replace a direct high-barrier transformation (A → B requiring energy
+    input E_high) with a two-step mediated pathway (A + M → I → B + M_red) where each
+    step has a lower individual barrier (E_1, E_2 << E_high), and the mediator M is
+    regenerated catalytically, thereby reducing the total applied driving force while
+    preserving the net transformation.
 
     '
-  before_state: 'A system requiring direct conversion of substrate S to product P via a single high-energy
-    intermediate (radical-cation or equivalent), demanding an external driving force (potential, temperature,
-    or chemical oxidant) far above the thermodynamic minimum, which destroys co-existing sensitive components.
+  before_state: 'A system requiring direct conversion of substrate S to product P
+    via a single high-energy intermediate (radical-cation or equivalent), demanding
+    an external driving force (potential, temperature, or chemical oxidant) far above
+    the thermodynamic minimum, which destroys co-existing sensitive components.
 
     '
-  obstacle: 'The kinetic barrier of the direct outer-sphere pathway is intrinsically high because the
-    transition state involves a high-energy, short-lived intermediate; no amount of increasing the driving
-    force can avoid populating this intermediate, and the excess energy inevitably degrades sensitive
-    ancillary components before the desired product is formed.
+  obstacle: 'The kinetic barrier of the direct outer-sphere pathway is intrinsically
+    high because the transition state involves a high-energy, short-lived intermediate;
+    no amount of increasing the driving force can avoid populating this intermediate,
+    and the excess energy inevitably degrades sensitive ancillary components before
+    the desired product is formed.
 
     '
-  transformation: 'Introduce a mediator M with a low-barrier interface to the external driving force (electrode
-    surface) and a complementary low-barrier inner-sphere reaction channel with the substrate. The mediator
-    is oxidized/reduced at the interface at potential E_M << E_S, then reacts homogeneously with S via
-    a concerted multi-particle mechanism (HAT or hydride transfer) that bypasses the high-energy intermediate
-    entirely. The reduced mediator is re-oxidized at the interface, closing a catalytic cycle.
+  transformation: 'Introduce a mediator M with a low-barrier interface to the external
+    driving force (electrode surface) and a complementary low-barrier inner-sphere
+    reaction channel with the substrate. The mediator is oxidized/reduced at the interface
+    at potential E_M << E_S, then reacts homogeneously with S via a concerted multi-particle
+    mechanism (HAT or hydride transfer) that bypasses the high-energy intermediate
+    entirely. The reduced mediator is re-oxidized at the interface, closing a catalytic
+    cycle.
 
     '
-  invariant_exploited: 'Thermodynamic additivity of redox potentials: the overall free-energy change ΔG_net
-    for S → P is path-independent, so splitting the transformation into two sub-steps each with ΔG_i <
-    ΔG_net does not violate thermodynamics; the mediator''s redox potential acts as a tunable intermediate
-    level that decouples the interface kinetics from the substrate''s intrinsic oxidation potential.
+  invariant_exploited: 'Thermodynamic additivity of redox potentials: the overall
+    free-energy change ΔG_net for S → P is path-independent, so splitting the transformation
+    into two sub-steps each with ΔG_i < ΔG_net does not violate thermodynamics; the
+    mediator''s redox potential acts as a tunable intermediate level that decouples
+    the interface kinetics from the substrate''s intrinsic oxidation potential.
 
     '
-  cost_paid: 'One additional catalytic species (the mediator) must be designed, synthesized, and stabilized
-    against decomposition; the homogeneous inner-sphere step introduces a mass-transport and diffusion
-    constraint that can reduce turnover frequency in bulk solution relative to the electrode surface;
-    the mediator must be selectively reactive enough to avoid non-specific oxidation of ancillary groups.
+  cost_paid: 'One additional catalytic species (the mediator) must be designed, synthesized,
+    and stabilized against decomposition; the homogeneous inner-sphere step introduces
+    a mass-transport and diffusion constraint that can reduce turnover frequency in
+    bulk solution relative to the electrode surface; the mediator must be selectively
+    reactive enough to avoid non-specific oxidation of ancillary groups.
 
     '
   preconditions:
-  - A mediator exists or can be designed whose redox potential lies below the substrate's direct oxidation
-    potential but above the product's (or is kinetically gated to react only with the substrate)
-  - The mediator's oxidized form is stable enough to survive diffusion from electrode to bulk and react
-    selectively
-  - The substrate can undergo a concerted multi-particle (HAT or hydride) reaction with the oxidized mediator,
-    bypassing the radical-cation manifold
+  - A mediator exists or can be designed whose redox potential lies below the substrate's
+    direct oxidation potential but above the product's (or is kinetically gated to
+    react only with the substrate)
+  - The mediator's oxidized form is stable enough to survive diffusion from electrode
+    to bulk and react selectively
+  - The substrate can undergo a concerted multi-particle (HAT or hydride) reaction
+    with the oxidized mediator, bypassing the radical-cation manifold
   - A cathodic sink exists to accept electrons and close the overall redox balance
   failure_modes:
-  - No mediator with suitable redox potential can be found for a given substrate (substrate is the only
-    accessible redox-active species)
-  - Mediator's oxidized form is too reactive and non-selectively attacks ancillary functional groups,
-    negating the selectivity gain
-  - Mass-transport limitation causes severe TOF collapse in bulk solution (surface-to-bulk rate ratio
-    > 10×)
+  - No mediator with suitable redox potential can be found for a given substrate (substrate
+    is the only accessible redox-active species)
+  - Mediator's oxidized form is too reactive and non-selectively attacks ancillary
+    functional groups, negating the selectivity gain
+  - Mass-transport limitation causes severe TOF collapse in bulk solution (surface-to-bulk
+    rate ratio > 10×)
   - Mediator decomposition under operating conditions terminates the catalytic cycle
-  - Substrate lacks a viable inner-sphere reaction channel with the mediator (e.g., no abstractable H-atom
-    or accessible hydride-transfer geometry)
+  - Substrate lacks a viable inner-sphere reaction channel with the mediator (e.g.,
+    no abstractable H-atom or accessible hydride-transfer geometry)
 sources:
 - id: PMC-7295176
-  title: 'Electrochemical Oxidation of Organic Molecules at Lower Overpotential: Accessing Broader Functional
-    Group Compatibility with Electron−Proton Transfer Mediators'
+  title: 'Electrochemical Oxidation of Organic Molecules at Lower Overpotential: Accessing
+    Broader Functional Group Compatibility with Electron−Proton Transfer Mediators'
   url: https://doi.org/10.1021/acs.accounts.9b00544
 solves:
 - P-electrochemical-oxidation-of-organic-molecules-at-lower-
@@ -203,6 +233,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

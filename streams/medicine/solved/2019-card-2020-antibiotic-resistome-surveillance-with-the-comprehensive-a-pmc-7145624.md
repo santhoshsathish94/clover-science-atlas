@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-7145624
 kind: solved_problem
-title: 'CARD 2020: antibiotic resistome surveillance with the comprehensive antibiotic resistance database'
+title: 'CARD 2020: antibiotic resistome surveillance with the comprehensive antibiotic
+  resistance database'
 year: 2019
 streams:
 - medicine
@@ -12,142 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 80cbd74a02e917939843ca7122ca3797ec66aba0d02cc18dd5440385a7090fb3
-one_sentence_insight: CARD tames chaotic antimicrobial-resistance data by forcing every curated determinant
-  through a strict ontological tagging system that links molecular sequences to clinical phenotypes.
-the_trick: CARD imposes a four-tag classification hierarchy—AMR Gene Family, Resistance Mechanism, Drug
-  Class, and specific Antibiotic—on every curated entry, turning an unstructured pile of gene names into
-  a navigable ontology graph. It then gates inclusion behind a hard experimental-evidence filter requiring
-  peer-reviewed MIC elevation data, which eliminates noisy or speculative annotations before they ever
-  enter the database.
-counterfactual: Without the controlled vocabulary and strict curation gate, historical gene variants (especially
-  β-lactamases) accumulate unstandardized names across databases, producing conflicting resistance predictions
-  and making cross-study surveillance impossible.
+one_sentence_insight: CARD tames chaotic antimicrobial-resistance data by forcing
+  every curated determinant through a strict ontological tagging system that links
+  molecular sequences to clinical phenotypes.
+the_trick: CARD imposes a four-tag classification hierarchy—AMR Gene Family, Resistance
+  Mechanism, Drug Class, and specific Antibiotic—on every curated entry, turning an
+  unstructured pile of gene names into a navigable ontology graph. It then gates inclusion
+  behind a hard experimental-evidence filter requiring peer-reviewed MIC elevation
+  data, which eliminates noisy or speculative annotations before they ever enter the
+  database.
+counterfactual: Without the controlled vocabulary and strict curation gate, historical
+  gene variants (especially β-lactamases) accumulate unstandardized names across databases,
+  producing conflicting resistance predictions and making cross-study surveillance
+  impossible.
 enabling_conditions:
-- Expert human curation pipeline capable of assigning and validating ontological classification tags
-- Peer-reviewed experimental MIC evidence available as an inclusion gate for each determinant
-- Standardized detection models (PHM, PVM, RVM, POM) with curated BLAST bit-score thresholds and mutation
-  parameters
-- Harmonization agreements with external databases (NCBI NARMS, ResFinder, MEGARes) to resolve cross-database
-  conflicts
+- Expert human curation pipeline capable of assigning and validating ontological classification
+  tags
+- Peer-reviewed experimental MIC evidence available as an inclusion gate for each
+  determinant
+- Standardized detection models (PHM, PVM, RVM, POM) with curated BLAST bit-score
+  thresholds and mutation parameters
+- Harmonization agreements with external databases (NCBI NARMS, ResFinder, MEGARes)
+  to resolve cross-database conflicts
 problem_structure:
-  objects: Molecular sequences (DNA, protein, rRNA), curated resistance determinants, ontological terms
-    linked by typed relations (is_a, part_of, confers_resistance_to_drug_class), and detection models
-    parameterized by bit-score thresholds and mutation profiles.
-  unknown: A reliable mapping from raw genomic or metagenomic sequence data to clinical resistance phenotype
-    (MIC elevation) for any given pathogen-determinant pair.
-  constraints: Every determinant must carry a complete four-tag ontological path; inclusion requires peer-reviewed
-    experimental MIC evidence; taxonomy must track NCBI name changes; detection models must distinguish
-    wild-type basal expression from clinically resistant overexpression.
-  objective: Maximize coverage of known resistance determinants while maintaining zero annotation imprecision—every
-    prediction must be traceable to a curated, experimentally validated ontological entry.
-  regime: High-diversity, high-volume regime with thousands of AMR publications per year, hundreds of
-    thousands of indexed sequences, and taxonomic churn requiring continuous harmonization.
-  invariants: Each curated determinant maps to exactly one ontological path; the four primary classification
-    tags are mandatory; BLAST bit-score thresholds and mutation parameters are fixed per model and versioned
-    with the database release.
+  objects: Molecular sequences (DNA, protein, rRNA), curated resistance determinants,
+    ontological terms linked by typed relations (is_a, part_of, confers_resistance_to_drug_class),
+    and detection models parameterized by bit-score thresholds and mutation profiles.
+  unknown: A reliable mapping from raw genomic or metagenomic sequence data to clinical
+    resistance phenotype (MIC elevation) for any given pathogen-determinant pair.
+  constraints: Every determinant must carry a complete four-tag ontological path;
+    inclusion requires peer-reviewed experimental MIC evidence; taxonomy must track
+    NCBI name changes; detection models must distinguish wild-type basal expression
+    from clinically resistant overexpression.
+  objective: Maximize coverage of known resistance determinants while maintaining
+    zero annotation imprecision—every prediction must be traceable to a curated, experimentally
+    validated ontological entry.
+  regime: High-diversity, high-volume regime with thousands of AMR publications per
+    year, hundreds of thousands of indexed sequences, and taxonomic churn requiring
+    continuous harmonization.
+  invariants: Each curated determinant maps to exactly one ontological path; the four
+    primary classification tags are mandatory; BLAST bit-score thresholds and mutation
+    parameters are fixed per model and versioned with the database release.
 failed_attempts:
-- approach: Purely computational or automated prediction of AMR determinants without expert curation
+- approach: Purely computational or automated prediction of AMR determinants without
+    expert curation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Automated pipelines included AMR genes predicted by in silico methods but never experimentally
-    characterized, so different tools produced contradictory results for the same genome, making it impossible
-    to identify which predictions reflected true resistance.
+  why_it_failed: Automated pipelines included AMR genes predicted by in silico methods
+    but never experimentally characterized, so different tools produced contradictory
+    results for the same genome, making it impossible to identify which predictions
+    reflected true resistance.
   span: s:009
-- approach: Simple presence/absence detection of resistance genes without modeling regulatory mutations
+- approach: Simple presence/absence detection of resistance genes without modeling
+    regulatory mutations
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Resistance mechanisms driven by protein overexpression—caused by mutations in regulatory
-    proteins—could not be captured by binary gene detection, because the wild-type protein and the overexpressing
-    mutant share the same sequence identity and both appear "present."
+  why_it_failed: Resistance mechanisms driven by protein overexpression—caused by
+    mutations in regulatory proteins—could not be captured by binary gene detection,
+    because the wild-type protein and the overexpressing mutant share the same sequence
+    identity and both appear "present."
   span: s:020
-- approach: Uncoordinated database curation with ad-hoc naming conventions (e.g., ResFinder, ARG-ANNOT,
-    NCBI β-lactamase catalog)
+- approach: Uncoordinated database curation with ad-hoc naming conventions (e.g.,
+    ResFinder, ARG-ANNOT, NCBI β-lactamase catalog)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Each database assigned new names to every sequence variant found in the literature without
-    standardized nomenclature, resulting in large content differences between databases and annotation
-    imprecision in downstream tools like RGI.
+  why_it_failed: Each database assigned new names to every sequence variant found
+    in the literature without standardized nomenclature, resulting in large content
+    differences between databases and annotation imprecision in downstream tools like
+    RGI.
   span: s:009
 operator_interface:
   requires:
   - Raw molecular sequences (nucleotide or protein) from genomic or metagenomic samples
-  - A controlled vocabulary with at least four orthogonal classification axes (gene family, mechanism,
-    drug class, target)
-  - Expert-curated reference determinants with experimentally validated phenotype evidence (e.g., elevated
-    MIC)
-  - Sequence alignment infrastructure supporting bit-score thresholding and mutation-position lookup
+  - A controlled vocabulary with at least four orthogonal classification axes (gene
+    family, mechanism, drug class, target)
+  - Expert-curated reference determinants with experimentally validated phenotype
+    evidence (e.g., elevated MIC)
+  - Sequence alignment infrastructure supporting bit-score thresholding and mutation-position
+    lookup
   produces:
-  - Standardized, ontology-tagged resistance predictions (gene family, mechanism, drug class, specific
-    antibiotic) from raw sequence input
-  - Harmonized, machine-readable resistance determinant graph with typed semantic relations (is_a, part_of,
-    confers_resistance_to)
-  - Reproducible, database-agnostic resistance annotations comparable across independent tools and labs
+  - Standardized, ontology-tagged resistance predictions (gene family, mechanism,
+    drug class, specific antibiotic) from raw sequence input
+  - Harmonized, machine-readable resistance determinant graph with typed semantic
+    relations (is_a, part_of, confers_resistance_to)
+  - Reproducible, database-agnostic resistance annotations comparable across independent
+    tools and labs
   conflicts_with:
-  - Novel resistance mechanisms lacking peer-reviewed experimental phenotype evidence are excluded (blind
-    spot)
-  - Highly divergent homologs falling below curated bit-score thresholds are missed despite conferring
-    resistance
-  - Overexpression driven by uncurated promoter or regulatory mutations outside curated model parameters
-    is undetected
+  - Novel resistance mechanisms lacking peer-reviewed experimental phenotype evidence
+    are excluded (blind spot)
+  - Highly divergent homologs falling below curated bit-score thresholds are missed
+    despite conferring resistance
+  - Overexpression driven by uncurated promoter or regulatory mutations outside curated
+    model parameters is undetected
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous, unstandardized data landscape is reduced to a unified detection interface
-    by enforcing a strict expert-curated controlled vocabulary with orthogonal classification axes and
-    typed semantic relations, then applying a conjunction of homology-threshold matching and specific-mutation
-    verification against curated reference determinants to map raw inputs to standardized, interpretable
+  abstract_form: 'A heterogeneous, unstandardized data landscape is reduced to a unified
+    detection interface by enforcing a strict expert-curated controlled vocabulary
+    with orthogonal classification axes and typed semantic relations, then applying
+    a conjunction of homology-threshold matching and specific-mutation verification
+    against curated reference determinants to map raw inputs to standardized, interpretable
     outputs.
 
     '
-  before_state: 'A chaotic collection of sequence variants with inconsistent naming, missing reference
-    sequences, conflicting annotations across independent databases, and no standardized mapping from
-    raw molecular sequences to validated phenotype labels.
+  before_state: 'A chaotic collection of sequence variants with inconsistent naming,
+    missing reference sequences, conflicting annotations across independent databases,
+    and no standardized mapping from raw molecular sequences to validated phenotype
+    labels.
 
     '
-  obstacle: 'Unstandardized nomenclature and annotation imprecision across independent databases prevent
-    reliable cross-database comparison and reproducible phenotype prediction; automated predictions include
-    unvalidated determinants, and the biological complexity of resistance mechanisms (e.g., overexpression
-    via regulatory mutations) cannot be captured by simple presence/absence detection.
+  obstacle: 'Unstandardized nomenclature and annotation imprecision across independent
+    databases prevent reliable cross-database comparison and reproducible phenotype
+    prediction; automated predictions include unvalidated determinants, and the biological
+    complexity of resistance mechanisms (e.g., overexpression via regulatory mutations)
+    cannot be captured by simple presence/absence detection.
 
     '
-  transformation: '(1) Enforce a strict curation filter requiring peer-reviewed experimental phenotype
-    evidence (e.g., elevated MIC over controls) to admit a determinant. (2) Organize admitted determinants
-    into a controlled ontology with four orthogonal classification axes and typed semantic relations (is_a,
-    part_of, confers_resistance_to). (3) Apply classification tagging so every determinant carries a unique
-    ontological path. (4) Build detection models (homology-threshold models, variant models, overexpression
-    models) parameterized by curated bit-score cutoffs and specific mutation positions. (5) At inference
-    time, predict resistance via conjunction: sequence homology above threshold AND presence of required
-    mutation(s).
+  transformation: '(1) Enforce a strict curation filter requiring peer-reviewed experimental
+    phenotype evidence (e.g., elevated MIC over controls) to admit a determinant.
+    (2) Organize admitted determinants into a controlled ontology with four orthogonal
+    classification axes and typed semantic relations (is_a, part_of, confers_resistance_to).
+    (3) Apply classification tagging so every determinant carries a unique ontological
+    path. (4) Build detection models (homology-threshold models, variant models, overexpression
+    models) parameterized by curated bit-score cutoffs and specific mutation positions.
+    (5) At inference time, predict resistance via conjunction: sequence homology above
+    threshold AND presence of required mutation(s).
 
     '
-  invariant_exploited: 'The ontological hierarchy guarantees that every admitted determinant occupies
-    a unique, unambiguous path through orthogonal classification axes, making the mapping from input sequence
-    to phenotype label deterministic and reproducible across independent analyses—provided the determinant
-    has been experimentally validated and curated.
+  invariant_exploited: 'The ontological hierarchy guarantees that every admitted determinant
+    occupies a unique, unambiguous path through orthogonal classification axes, making
+    the mapping from input sequence to phenotype label deterministic and reproducible
+    across independent analyses—provided the determinant has been experimentally validated
+    and curated.
 
     '
-  cost_paid: '(1) High expert-curation cost: every determinant requires manual review against peer-reviewed
-    experimental evidence. (2) Coverage blind spot: biologically real but unpublished or unvalidated mechanisms
-    are excluded. (3) Threshold sensitivity: highly divergent homologs below curated bit-score cutoffs
-    are missed. (4) Taxonomy maintenance burden: external taxonomy updates must be tracked and propagated.
+  cost_paid: '(1) High expert-curation cost: every determinant requires manual review
+    against peer-reviewed experimental evidence. (2) Coverage blind spot: biologically
+    real but unpublished or unvalidated mechanisms are excluded. (3) Threshold sensitivity:
+    highly divergent homologs below curated bit-score cutoffs are missed. (4) Taxonomy
+    maintenance burden: external taxonomy updates must be tracked and propagated.
 
     '
   preconditions:
-  - A domain with sufficient peer-reviewed experimental evidence to build a curated reference set
-  - Ability to define at least two orthogonal classification axes that partition the determinant space
-  - Sequence alignment infrastructure capable of bit-score computation and mutation-position lookup
-  - Expert curators available to enforce strict admission criteria and resolve cross-database conflicts
+  - A domain with sufficient peer-reviewed experimental evidence to build a curated
+    reference set
+  - Ability to define at least two orthogonal classification axes that partition the
+    determinant space
+  - Sequence alignment infrastructure capable of bit-score computation and mutation-position
+    lookup
+  - Expert curators available to enforce strict admission criteria and resolve cross-database
+    conflicts
   failure_modes:
-  - Novel mechanisms without experimental phenotype evidence are systematically excluded, creating a coverage
-    blind spot
-  - Evolutionarily distant homologs falling below curated bit-score thresholds are missed despite conferring
-    the phenotype
-  - Overexpression or regulatory mechanisms driven by mutations outside curated model parameters escape
-    detection
-  - External taxonomy changes not propagated to the ontology cause mapping failures in downstream prevalence
-    calculations
+  - Novel mechanisms without experimental phenotype evidence are systematically excluded,
+    creating a coverage blind spot
+  - Evolutionarily distant homologs falling below curated bit-score thresholds are
+    missed despite conferring the phenotype
+  - Overexpression or regulatory mechanisms driven by mutations outside curated model
+    parameters escape detection
+  - External taxonomy changes not propagated to the ontology cause mapping failures
+    in downstream prevalence calculations
 sources:
 - id: PMC-7145624
-  title: 'CARD 2020: antibiotic resistome surveillance with the comprehensive antibiotic resistance database'
+  title: 'CARD 2020: antibiotic resistome surveillance with the comprehensive antibiotic
+    resistance database'
   url: https://doi.org/10.1093/nar/gkz935
 solves:
 - P-card-2020-antibiotic-resistome-surveillance-with-the-com
@@ -191,6 +218,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

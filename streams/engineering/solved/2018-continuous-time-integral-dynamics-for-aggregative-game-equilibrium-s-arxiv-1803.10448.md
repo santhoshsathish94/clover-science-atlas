@@ -12,131 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 769dd5dc98c2c1a54ec4ed3d717281cd8091897cb40abb48cf7ae96b606f0b19
-one_sentence_insight: An integral control state tracking the population average, combined with decentralized
-  projected-gradient steps, drives all agents to an aggregative equilibrium with global exponential convergence
-  under a condition that relaxes as the number of agents.
-the_trick: Introduce an auxiliary integral state σ whose dynamics σ̇ = k(−σ + avg(x)) track the population
-  average, replacing direct peer-to-peer communication with a semi-decentralized broadcast architecture.
-  Each agent then runs a projected-gradient step using only its own state and the broadcast signal σ,
-  while a central unit (not a player) computes the average and drives σ toward it. This decouples the
-  coupling strength requirement from the population size, yielding a convergence condition that improves
-  as N grows.
-counterfactual: Without the integral state, each agent would need real-time access to the full aggregate
-  avg(x), and the convergence condition would require ℓ ≥ ‖C‖ — a stricter bound that does not improve
-  with population size. Prior continuous-time methods either ignored constraints or demanded gains proportional
-  to N, making conditions worse for large populations.
+one_sentence_insight: An integral control state tracking the population average, combined
+  with decentralized projected-gradient steps, drives all agents to an aggregative
+  equilibrium with global exponential convergence under a condition that relaxes as
+  the number of agents.
+the_trick: Introduce an auxiliary integral state σ whose dynamics σ̇ = k(−σ + avg(x))
+  track the population average, replacing direct peer-to-peer communication with a
+  semi-decentralized broadcast architecture. Each agent then runs a projected-gradient
+  step using only its own state and the broadcast signal σ, while a central unit (not
+  a player) computes the average and drives σ toward it. This decouples the coupling
+  strength requirement from the population size, yielding a convergence condition
+  that improves as N grows.
+counterfactual: Without the integral state, each agent would need real-time access
+  to the full aggregate avg(x), and the convergence condition would require ℓ ≥ ‖C‖
+  — a stricter bound that does not improve with population size. Prior continuous-time
+  methods either ignored constraints or demanded gains proportional to N, making conditions
+  worse for large populations.
 enabling_conditions:
-- Each agent's cost function f^i must be ℓ-strongly convex and twice continuously differentiable.
-- The coupling matrix C must satisfy ‖C‖_∞ bounded relative to ℓ so that min{ℓ, k} > ½‖C‖_∞ + ½(k/N) holds.
-- Agent decision sets X^i must be closed and convex (box or polytope constraints) so that Euclidean projection
-  is well-defined and single-valued.
-- A central (non-strategic) unit must be available to compute and broadcast the population average avg(x).
+- Each agent's cost function f^i must be ℓ-strongly convex and twice continuously
+  differentiable.
+- The coupling matrix C must satisfy ‖C‖_∞ bounded relative to ℓ so that min{ℓ, k}
+  > ½‖C‖_∞ + ½(k/N) holds.
+- Agent decision sets X^i must be closed and convex (box or polytope constraints)
+  so that Euclidean projection is well-defined and single-valued.
+- A central (non-strategic) unit must be available to compute and broadcast the population
+  average avg(x).
 problem_structure:
-  objects: N agents, each with a local decision variable x^i ∈ X^i (a closed convex set), a private strongly
-    convex cost f^i, and a shared coupling matrix C that maps the population average into each agent's
-    cost gradient. An auxiliary integral state σ ∈ R^n tracks the population average.
-  unknown: The aggregative equilibrium profile x̄ = (x̄^1, …, x̄^N) where each agent's action is optimal
-    given the average of all actions, characterized as the solution to a variational inequality.
-  constraints: 'Each agent''s decision is confined to a local closed convex set X^i. Information exchange
-    is semi-decentralized: agents see only their own state and a broadcast signal σ, not the full profile.
-    The dynamics must respect constraints via projected-gradient flows, introducing discontinuous right-hand
-    sides.'
-  objective: Global exponential convergence of the continuous-time projected dynamical system to the set
-    of aggregative equilibria, with a sufficient stability condition that weakens as N increases.
-  regime: Finite but potentially large population N; continuous-time dynamics; strongly convex costs with
-    bounded coupling. The key regime is large N where the condition ℓ > N/(2N−α) · ‖C‖_∞ approaches ℓ
-    > ½‖C‖_∞, far weaker than the prior ℓ ≥ ‖C‖.
-  invariants: At equilibrium the integral state satisfies σ̄ = avg(x̄), linking the auxiliary dynamics
-    to the game equilibrium. The Lyapunov function W(x, σ) is a sum of a projection-distance term and
-    an integral-error term, both non-negative and vanishing only at equilibrium.
+  objects: N agents, each with a local decision variable x^i ∈ X^i (a closed convex
+    set), a private strongly convex cost f^i, and a shared coupling matrix C that
+    maps the population average into each agent's cost gradient. An auxiliary integral
+    state σ ∈ R^n tracks the population average.
+  unknown: The aggregative equilibrium profile x̄ = (x̄^1, …, x̄^N) where each agent's
+    action is optimal given the average of all actions, characterized as the solution
+    to a variational inequality.
+  constraints: 'Each agent''s decision is confined to a local closed convex set X^i.
+    Information exchange is semi-decentralized: agents see only their own state and
+    a broadcast signal σ, not the full profile. The dynamics must respect constraints
+    via projected-gradient flows, introducing discontinuous right-hand sides.'
+  objective: Global exponential convergence of the continuous-time projected dynamical
+    system to the set of aggregative equilibria, with a sufficient stability condition
+    that weakens as N increases.
+  regime: Finite but potentially large population N; continuous-time dynamics; strongly
+    convex costs with bounded coupling. The key regime is large N where the condition
+    ℓ > N/(2N−α) · ‖C‖_∞ approaches ℓ > ½‖C‖_∞, far weaker than the prior ℓ ≥ ‖C‖.
+  invariants: At equilibrium the integral state satisfies σ̄ = avg(x̄), linking the
+    auxiliary dynamics to the game equilibrium. The Lyapunov function W(x, σ) is a
+    sum of a projection-distance term and an integral-error term, both non-negative
+    and vanishing only at equilibrium.
 failed_attempts:
-- approach: Ye & Hu (2017) — continuous-time projected dynamics requiring strong monotonicity of the pseudo-gradient
-    and no constraints.
+- approach: Ye & Hu (2017) — continuous-time projected dynamics requiring strong monotonicity
+    of the pseudo-gradient and no constraints.
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The method required strong monotonicity of the pseudo-gradient and could not handle constrained
-    decision sets, so projected-gradient flows with discontinuous right-hand sides fell outside its analytical
-    framework.
+  why_it_failed: The method required strong monotonicity of the pseudo-gradient and
+    could not handle constrained decision sets, so projected-gradient flows with discontinuous
+    right-hand sides fell outside its analytical framework.
   span: s:007
-- approach: Liang, Yi & Hong (2017) — constrained continuous-time dynamics with gains proportional to
-    N.
+- approach: Liang, Yi & Hong (2017) — constrained continuous-time dynamics with gains
+    proportional to N.
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The convergence condition demanded parameter gains proportional to N, making the stability
-    requirement worse for large populations rather than improving, which defeats the purpose of distributed
-    multi-agent scaling.
+  why_it_failed: The convergence condition demanded parameter gains proportional to
+    N, making the stability requirement worse for large populations rather than improving,
+    which defeats the purpose of distributed multi-agent scaling.
   span: s:037
-- approach: Grammatico (2016) — discrete-time fixed-point iteration requiring ℓ ≥ ‖C‖.
+- approach: Grammatico (2016) — discrete-time fixed-point iteration requiring ℓ ≥
+    ‖C‖.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The discrete-time condition ℓ ≥ ‖C‖ does not relax with population size N, so it provides
-    no asymptotic improvement for large aggregative games and remains a strict bottleneck regardless of
-    how many agents participate.
+  why_it_failed: The discrete-time condition ℓ ≥ ‖C‖ does not relax with population
+    size N, so it provides no asymptotic improvement for large aggregative games and
+    remains a strict bottleneck regardless of how many agents participate.
   span: s:035
 operator_interface:
   requires:
-  - Each agent's local cost function is ℓ-strongly convex and twice continuously differentiable over a
-    closed convex constraint set
+  - Each agent's local cost function is ℓ-strongly convex and twice continuously differentiable
+    over a closed convex constraint set
   - Coupling matrix C has bounded ∞-norm relative to ℓ
   - A broadcast channel exists to relay the population-average signal σ to all agents
   - Number of agents N is known or estimable for gain tuning
   produces:
-  - Global exponential convergence of all agent states and the auxiliary signal to the equilibrium manifold
+  - Global exponential convergence of all agent states and the auxiliary signal to
+    the equilibrium manifold
   - Convergence condition min{ℓ, k} > ½‖C‖_∞ + ½(k/N) that strictly relaxes as N grows
-  - Semi-decentralized architecture requiring only local cost gradients and one broadcast scalar
+  - Semi-decentralized architecture requiring only local cost gradients and one broadcast
+    scalar
   conflicts_with:
-  - Non-differentiable or merely continuous cost functions (subdifferential set-valued mappings break
-    the projected dynamics)
-  - Coupling strength ‖C‖_∞ too large relative to ℓ such that no gain k satisfies the stability condition
+  - Non-differentiable or merely continuous cost functions (subdifferential set-valued
+    mappings break the projected dynamics)
+  - Coupling strength ‖C‖_∞ too large relative to ℓ such that no gain k satisfies
+    the stability condition
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'An auxiliary integral state tracking the population average of decentralized projected-gradient
-    flows drives a multi-agent system to a coupled equilibrium with global exponential convergence under
-    a condition that relaxes with population size.
+  abstract_form: 'An auxiliary integral state tracking the population average of decentralized
+    projected-gradient flows drives a multi-agent system to a coupled equilibrium
+    with global exponential convergence under a condition that relaxes with population
+    size.
 
     '
-  before_state: 'N coupled optimization sub-problems, each with a local strongly convex objective depending
-    on the population average of all decisions, subject to local convex constraints, with no agent having
-    direct access to the full aggregate signal.
+  before_state: 'N coupled optimization sub-problems, each with a local strongly convex
+    objective depending on the population average of all decisions, subject to local
+    convex constraints, with no agent having direct access to the full aggregate signal.
 
     '
-  obstacle: 'Prior continuous-time methods either ignore constraints (yielding discontinuous projected
-    flows with no convergence guarantee) or require gain parameters proportional to population size N,
-    making convergence conditions strictly worse for larger populations; no method achieves a condition
-    that improves with N.
+  obstacle: 'Prior continuous-time methods either ignore constraints (yielding discontinuous
+    projected flows with no convergence guarantee) or require gain parameters proportional
+    to population size N, making convergence conditions strictly worse for larger
+    populations; no method achieves a condition that improves with N.
 
     '
-  transformation: 'Introduce an auxiliary integral state σ with dynamics σ̇ = k(−σ + avg(x)) that tracks
-    the population average via a single broadcast; each agent runs a projected-gradient flow using only
-    its own state and σ, replacing direct peer-to-peer coupling with a semi-decentralized integral feedback
-    loop. A quadratic Lyapunov function combining the distance to the equilibrium manifold and the tracking
-    error of σ is shown to decrease exponentially under the condition min{ℓ, k} > ½‖C‖_∞ + ½(k/N).
+  transformation: 'Introduce an auxiliary integral state σ with dynamics σ̇ = k(−σ
+    + avg(x)) that tracks the population average via a single broadcast; each agent
+    runs a projected-gradient flow using only its own state and σ, replacing direct
+    peer-to-peer coupling with a semi-decentralized integral feedback loop. A quadratic
+    Lyapunov function combining the distance to the equilibrium manifold and the tracking
+    error of σ is shown to decrease exponentially under the condition min{ℓ, k} >
+    ½‖C‖_∞ + ½(k/N).
 
     '
-  invariant_exploited: 'The variational-equilibrium characterization links the game equilibrium to a zero
-    of a monotone-like operator; strong convexity of each local cost provides a quadratic lower bound
-    that, combined with the integral feedback structure, yields a negative-definite Lyapunov derivative
-    whose bound improves as the k/N term vanishes with population size.
+  invariant_exploited: 'The variational-equilibrium characterization links the game
+    equilibrium to a zero of a monotone-like operator; strong convexity of each local
+    cost provides a quadratic lower bound that, combined with the integral feedback
+    structure, yields a negative-definite Lyapunov derivative whose bound improves
+    as the k/N term vanishes with population size.
 
     '
-  cost_paid: 'One additional scalar state per agent (the shared σ) and one broadcast channel; the Lyapunov
-    analysis requires twice-continuous differentiability of each local cost function, ruling out non-smooth
-    objectives; the stability condition couples ℓ, k, and ‖C‖_∞, so tuning requires knowledge of the coupling
-    norm.
+  cost_paid: 'One additional scalar state per agent (the shared σ) and one broadcast
+    channel; the Lyapunov analysis requires twice-continuous differentiability of
+    each local cost function, ruling out non-smooth objectives; the stability condition
+    couples ℓ, k, and ‖C‖_∞, so tuning requires knowledge of the coupling norm.
 
     '
   preconditions:
   - Each local cost function is ℓ-strongly convex and twice continuously differentiable
   - Each agent's constraint set is closed and convex (enabling well-defined projection)
   - The coupling matrix C has finite ∞-norm
-  - A central broadcast unit (non-strategic) is available to compute and relay the population average
+  - A central broadcast unit (non-strategic) is available to compute and relay the
+    population average
   failure_modes:
-  - Non-differentiable cost functions cause the projected-gradient flow to break down due to set-valued
-    subdifferential dynamics
-  - Coupling strength ‖C‖_∞ too large relative to ℓ makes the stability condition unsatisfiable for any
-    gain k
-  - Absence of a broadcast channel or delay in the broadcast signal invalidates the integral tracking
-    assumption
+  - Non-differentiable cost functions cause the projected-gradient flow to break down
+    due to set-valued subdifferential dynamics
+  - Coupling strength ‖C‖_∞ too large relative to ℓ makes the stability condition
+    unsatisfiable for any gain k
+  - Absence of a broadcast channel or delay in the broadcast signal invalidates the
+    integral tracking assumption
 sources:
 - id: ARXIV-1803.10448
   title: Continuous-time integral dynamics for Aggregative Game equilibrium seeking
@@ -182,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

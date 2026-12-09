@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2401.07425
 kind: solved_problem
-title: Net-Zero Energy House-oriented Linear Programming for the Sizing Problem of Photovoltaic Panels
-  and Batteries
+title: Net-Zero Energy House-oriented Linear Programming for the Sizing Problem of
+  Photovoltaic Panels and Batteries
 year: 2024
 streams:
 - engineering
@@ -13,121 +13,136 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 7b5662c48edd7aa01ff5a2d41188aae43dbc2ff3e93bb94de441522357a2ac8a
-one_sentence_insight: Battery saturation constraints in net-zero energy house sizing can be exactly reformulated
-  as a linear program by absorbing the clipping nonlinearity into auxiliary slack variables.
-the_trick: Replace the piecewise saturation function with a linear equality constraint by introducing
-  a slack variable φ_k that absorbs the difference between the unclipped and clipped battery states, then
-  split φ_k into two nonnegative parts to linearize the nonsmooth max-cost terms. This converts the entire
-  nonconvex problem—including box constraints, charging-rate limits, and the net-zero energy requirement—into
+one_sentence_insight: Battery saturation constraints in net-zero energy house sizing
+  can be exactly reformulated as a linear program by absorbing the clipping nonlinearity
+  into auxiliary slack variables.
+the_trick: Replace the piecewise saturation function with a linear equality constraint
+  by introducing a slack variable φ_k that absorbs the difference between the unclipped
+  and clipped battery states, then split φ_k into two nonnegative parts to linearize
+  the nonsmooth max-cost terms. This converts the entire nonconvex problem—including
+  box constraints, charging-rate limits, and the net-zero energy requirement—into
   a standard LP solvable by conventional solvers with proven global optimality.
-counterfactual: Without this transformation, the original problem retains its nonconvex saturation constraints
-  and nonsmooth max-function cost terms, making it unsolvable by standard LP solvers and forcing practitioners
-  to rely on heuristics or stochastic methods that lack optimality guarantees.
+counterfactual: Without this transformation, the original problem retains its nonconvex
+  saturation constraints and nonsmooth max-function cost terms, making it unsolvable
+  by standard LP solvers and forcing practitioners to rely on heuristics or stochastic
+  methods that lack optimality guarantees.
 enabling_conditions:
 - Reverse-power penalty Π_R must be strictly positive
 - Fuel-cell generation cost Π_G must be strictly positive
-- Battery saturation bounds are fixed fractions of capacity (α_lo * C_bar ≤ C_k ≤ α_hi * C_bar)
+- Battery saturation bounds are fixed fractions of capacity (α_lo * C_bar ≤ C_k ≤
+  α_hi * C_bar)
 - Charging-rate limit is linear in capacity (|C_k - C_{k-1}| ≤ R * C_bar)
 - Solar generation and household demand are deterministic and known
 problem_structure:
-  objects: Battery state-of-charge trajectory, photovoltaic panel area, battery capacity, hourly solar
-    generation, household energy demand, and auxiliary slack variables representing energy surplus or
-    deficit.
-  unknown: Optimal photovoltaic panel area (a in m²) and battery capacity (C_bar in kWh) that minimize
-    total cost while satisfying net-zero energy constraints.
-  constraints: Battery state-of-charge must remain within [α_lo * C_bar, α_hi * C_bar], charging rate
-    limited to R * C_bar per timestep, annual net energy consumption must equal zero, and all decision
-    variables must be nonnegative.
-  objective: Minimize total cost comprising PV investment, battery investment, reverse-power penalties,
-    and fuel-cell generation costs, subject to net-zero energy house constraint.
-  regime: Deterministic finite-horizon optimization with known historical demand and generation profiles
-    at 30-minute resolution over multi-month periods.
-  invariants: Battery dynamics follow bounded integrator structure with self-discharge rate γ, energy
-    balance couples generation, demand, and storage, and the slack variable φ_k exactly equals the difference
-    between unclipped and clipped states.
+  objects: Battery state-of-charge trajectory, photovoltaic panel area, battery capacity,
+    hourly solar generation, household energy demand, and auxiliary slack variables
+    representing energy surplus or deficit.
+  unknown: Optimal photovoltaic panel area (a in m²) and battery capacity (C_bar in
+    kWh) that minimize total cost while satisfying net-zero energy constraints.
+  constraints: Battery state-of-charge must remain within [α_lo * C_bar, α_hi * C_bar],
+    charging rate limited to R * C_bar per timestep, annual net energy consumption
+    must equal zero, and all decision variables must be nonnegative.
+  objective: Minimize total cost comprising PV investment, battery investment, reverse-power
+    penalties, and fuel-cell generation costs, subject to net-zero energy house constraint.
+  regime: Deterministic finite-horizon optimization with known historical demand and
+    generation profiles at 30-minute resolution over multi-month periods.
+  invariants: Battery dynamics follow bounded integrator structure with self-discharge
+    rate γ, energy balance couples generation, demand, and storage, and the slack
+    variable φ_k exactly equals the difference between unclipped and clipped states.
 failed_attempts:
 - approach: Rooftop PV investment studies ignoring battery integration
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior work on residential PV sizing in India and the Philippines completely ignored battery
-    storage, making it impossible to optimize the coupled PV-battery system or achieve true net-zero energy
-    status through storage-mediated load shifting.
+  why_it_failed: Prior work on residential PV sizing in India and the Philippines
+    completely ignored battery storage, making it impossible to optimize the coupled
+    PV-battery system or achieve true net-zero energy status through storage-mediated
+    load shifting.
   span: s:010
 - approach: Complex nonconvex optimization methods for combined PV-battery sizing
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Studies addressing both PV and batteries produced highly complex nonconvex optimization
-    problems with saturation constraints and max-function cost terms that cannot be solved by conventional
-    methods, lacking global optimality guarantees.
+  why_it_failed: Studies addressing both PV and batteries produced highly complex
+    nonconvex optimization problems with saturation constraints and max-function cost
+    terms that cannot be solved by conventional methods, lacking global optimality
+    guarantees.
   span: s:010
 operator_interface:
   requires:
-  - A state variable evolving via a bounded integrator with piecewise clipping (saturation) to known upper
-    and lower bounds
-  - A cost or penalty function expressible as max(expr, 0) or piecewise-linear in the slack variable
-  - All other constraints (dynamics, rate limits, net-balance) already linear in decision variables
+  - A state variable evolving via a bounded integrator with piecewise clipping (saturation)
+    to known upper and lower bounds
+  - A cost or penalty function expressible as max(expr, 0) or piecewise-linear in
+    the slack variable
+  - All other constraints (dynamics, rate limits, net-balance) already linear in decision
+    variables
   produces:
-  - A fully linear program whose optimal solution is provably equivalent to the original nonconvex problem
-    (under strict positivity of penalty coefficients)
-  - Exact global optimality guarantee for sizing/allocation decisions coupled to the bounded state
+  - A fully linear program whose optimal solution is provably equivalent to the original
+    nonconvex problem (under strict positivity of penalty coefficients)
+  - Exact global optimality guarantee for sizing/allocation decisions coupled to the
+    bounded state
   conflicts_with:
-  - When penalty coefficients on both sides of the slack are zero, the LP admits degenerate non-unique
-    optima that exploit extra degrees of freedom
-  - When the clipping bounds themselves are decision variables in a nonlinear (multiplicative) fashion,
-    the box constraints become bilinear and the LP structure is lost
+  - When penalty coefficients on both sides of the slack are zero, the LP admits degenerate
+    non-unique optima that exploit extra degrees of freedom
+  - When the clipping bounds themselves are decision variables in a nonlinear (multiplicative)
+    fashion, the box constraints become bilinear and the LP structure is lost
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A nonconvex problem containing a clipped (saturated) state variable and nonsmooth max-cost
-    terms is exactly reduced to a linear program by introducing a slack variable that absorbs the clipping
-    residual and splitting it into two nonnegative variables to linearize the piecewise cost.
+  abstract_form: 'A nonconvex problem containing a clipped (saturated) state variable
+    and nonsmooth max-cost terms is exactly reduced to a linear program by introducing
+    a slack variable that absorbs the clipping residual and splitting it into two
+    nonnegative variables to linearize the piecewise cost.
 
     '
-  before_state: 'A dynamic system whose state evolves as a bounded integrator with a saturation (clip)
-    operator applied at each step, coupled to a cost function involving max-operator penalties for over-
-    and under-flow, making the overall optimization nonconvex and nonsmooth.
+  before_state: 'A dynamic system whose state evolves as a bounded integrator with
+    a saturation (clip) operator applied at each step, coupled to a cost function
+    involving max-operator penalties for over- and under-flow, making the overall
+    optimization nonconvex and nonsmooth.
 
     '
-  obstacle: 'The clipping (saturation) operator introduces a piecewise nonlinearity that couples decision
-    variables multiplicatively with the state trajectory, while the max-operator cost terms are nonsmooth;
-    together they prevent direct application of any standard convex solver and preclude guaranteed global
-    optimality.
+  obstacle: 'The clipping (saturation) operator introduces a piecewise nonlinearity
+    that couples decision variables multiplicatively with the state trajectory, while
+    the max-operator cost terms are nonsmooth; together they prevent direct application
+    of any standard convex solver and preclude guaranteed global optimality.
 
     '
-  transformation: '(1) Introduce a real-valued slack variable φ_k = C_k^+ − C_k for each time step, converting
-    the saturation into a linear equality C_k + φ_k = (unclipped dynamics) with linear box constraints
-    on C_k. (2) Split φ_k = φ_k^+ − φ_k^- with φ_k^+, φ_k^- ≥ 0, turning the nonsmooth max-cost into a
-    linear expression in the split variables. (3) Append any additional linear constraints (e.g., net-balance).
+  transformation: '(1) Introduce a real-valued slack variable φ_k = C_k^+ − C_k for
+    each time step, converting the saturation into a linear equality C_k + φ_k = (unclipped
+    dynamics) with linear box constraints on C_k. (2) Split φ_k = φ_k^+ − φ_k^- with
+    φ_k^+, φ_k^- ≥ 0, turning the nonsmooth max-cost into a linear expression in the
+    split variables. (3) Append any additional linear constraints (e.g., net-balance).
     The result is a fully linear program.
 
     '
-  invariant_exploited: 'The clipping residual φ_k is uniquely determined once C_k is fixed within its
-    box bounds; under strict positivity of both penalty coefficients, the LP objective cannot benefit
-    from exploiting the extra degrees of freedom in the split, so the LP optimum coincides with the original
-    nonconvex optimum (exact equivalence, not relaxation).
+  invariant_exploited: 'The clipping residual φ_k is uniquely determined once C_k
+    is fixed within its box bounds; under strict positivity of both penalty coefficients,
+    the LP objective cannot benefit from exploiting the extra degrees of freedom in
+    the split, so the LP optimum coincides with the original nonconvex optimum (exact
+    equivalence, not relaxation).
 
     '
-  cost_paid: 'Introduction of 2K additional scalar variables (φ_k^+, φ_k^-) for a K-step horizon, increasing
-    LP dimensionality linearly; no approximation error is incurred—the reformulation is exact.
+  cost_paid: 'Introduction of 2K additional scalar variables (φ_k^+, φ_k^-) for a
+    K-step horizon, increasing LP dimensionality linearly; no approximation error
+    is incurred—the reformulation is exact.
 
     '
   preconditions:
-  - Clipping bounds are known constants or linear in decision variables (not bilinear in two decision
-    variables)
-  - Both penalty coefficients on the over-flow and under-flow sides are strictly positive (ensures LP
-    optimum equals original optimum)
-  - All remaining constraints (dynamics, rate limits, net-balance) are already linear in the decision
-    variables
+  - Clipping bounds are known constants or linear in decision variables (not bilinear
+    in two decision variables)
+  - Both penalty coefficients on the over-flow and under-flow sides are strictly positive
+    (ensures LP optimum equals original optimum)
+  - All remaining constraints (dynamics, rate limits, net-balance) are already linear
+    in the decision variables
   failure_modes:
-  - When one penalty coefficient is zero, the LP may admit degenerate non-unique optima that shift slack
-    between adjacent time steps without changing cost
-  - When clipping bounds depend nonlinearly on decision variables, the box constraints become bilinear
-    and the LP structure collapses
-  - When the problem is infeasible under the additional linear constraints (e.g., net-balance cannot be
-    met), the LP returns infeasibility rather than a graceful degradation
+  - When one penalty coefficient is zero, the LP may admit degenerate non-unique optima
+    that shift slack between adjacent time steps without changing cost
+  - When clipping bounds depend nonlinearly on decision variables, the box constraints
+    become bilinear and the LP structure collapses
+  - When the problem is infeasible under the additional linear constraints (e.g.,
+    net-balance cannot be met), the LP returns infeasibility rather than a graceful
+    degradation
 sources:
 - id: ARXIV-2401.07425
-  title: Net-Zero Energy House-oriented Linear Programming for the Sizing Problem of Photovoltaic Panels
-    and Batteries
+  title: Net-Zero Energy House-oriented Linear Programming for the Sizing Problem
+    of Photovoltaic Panels and Batteries
   url: https://arxiv.org/abs/2401.07425
 solves:
 - P-net-zero-energy-house-oriented-linear-programming-for-th
@@ -169,6 +184,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

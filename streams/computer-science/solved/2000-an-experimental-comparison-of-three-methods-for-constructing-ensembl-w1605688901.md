@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W1605688901
 kind: solved_problem
-title: 'An Experimental Comparison of Three Methods for Constructing Ensembles of Decision Trees: Bagging,
-  Boosting, and Randomization'
+title: 'An Experimental Comparison of Three Methods for Constructing Ensembles of
+  Decision Trees: Bagging, Boosting, and Randomization'
 year: 2000
 streams:
 - computer-science
@@ -13,133 +13,152 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 083c0acd3bd2e2cf5cacd3d33eb39fc9b19b61dadc058a88633c9db1967de870
-one_sentence_insight: All three ensemble methods beat a single decision tree, but their ranking flips
-  dramatically depending on training-data noise level.
-the_trick: Dietterich isolated three distinct diversity mechanisms—bootstrap resampling, adaptive reweighting,
-  and internal algorithm randomization—and measured them on a controlled 33-domain benchmark with systematically
-  injected classification noise. By plotting accuracy against the κ diversity statistic, he revealed that
-  Adaboost's reweighting concentrates weight on mislabeled examples, making it catastrophically fragile
-  under noise, while bagging's bootstrap averaging actually benefits from noise-induced diversity.
-counterfactual: Without this controlled noise-level comparison, practitioners would have assumed boosting
-  was universally superior and deployed Adaboost on noisy real-world data, where it places roughly half
-  its weight on corrupted 20% of examples and collapses to near-random accuracy.
+one_sentence_insight: All three ensemble methods beat a single decision tree, but
+  their ranking flips dramatically depending on training-data noise level.
+the_trick: Dietterich isolated three distinct diversity mechanisms—bootstrap resampling,
+  adaptive reweighting, and internal algorithm randomization—and measured them on
+  a controlled 33-domain benchmark with systematically injected classification noise.
+  By plotting accuracy against the κ diversity statistic, he revealed that Adaboost's
+  reweighting concentrates weight on mislabeled examples, making it catastrophically
+  fragile under noise, while bagging's bootstrap averaging actually benefits from
+  noise-induced diversity.
+counterfactual: Without this controlled noise-level comparison, practitioners would
+  have assumed boosting was universally superior and deployed Adaboost on noisy real-world
+  data, where it places roughly half its weight on corrupted 20% of examples and collapses
+  to near-random accuracy.
 enabling_conditions:
-- A large benchmark suite of 33 domains enabling statistically significant cross-domain comparisons
-- Controlled injection of classification noise at known rates (0% to 20%) across nine domains
+- A large benchmark suite of 33 domains enabling statistically significant cross-domain
+  comparisons
+- Controlled injection of classification noise at known rates (0% to 20%) across nine
+  domains
 - The κ statistic as a quantitative measure of ensemble diversity independent of accuracy
-- Sufficiently large ensemble sizes (200 for bagging/randomization, 100 for boosting) with convergence
-  verification
+- Sufficiently large ensemble sizes (200 for bagging/randomization, 100 for boosting)
+  with convergence verification
 problem_structure:
-  objects: Sets of decision-tree classifiers (C4.5 base learner) built from bootstrap samples, reweighted
-    distributions, or randomized internal splits, evaluated over discrete classification domains.
-  unknown: The relative accuracy-diversity trade-off of each ensemble method as a function of classification
-    noise level and domain characteristics.
-  constraints: Base learner is C4.5 (unstable by design); ensemble diversity must be measured independently
-    of accuracy via κ; noise is injected as symmetric label flips at controlled rates; ensemble sizes
-    must be large enough to converge.
-  objective: Identify which ensemble method maximizes classification accuracy under each noise regime,
-    and explain why via the accuracy-diversity κ-error decomposition.
-  regime: Finite-sample regime with 33 benchmark domains, ensemble sizes up to 200, and noise levels from
-    0% to 20% symmetric label corruption.
-  invariants: The base learner (C4.5) is held constant across all three methods; the κ statistic provides
-    a noise-independent diversity measure; the total training-set size per domain is fixed within each
-    experimental fold.
+  objects: Sets of decision-tree classifiers (C4.5 base learner) built from bootstrap
+    samples, reweighted distributions, or randomized internal splits, evaluated over
+    discrete classification domains.
+  unknown: The relative accuracy-diversity trade-off of each ensemble method as a
+    function of classification noise level and domain characteristics.
+  constraints: Base learner is C4.5 (unstable by design); ensemble diversity must
+    be measured independently of accuracy via κ; noise is injected as symmetric label
+    flips at controlled rates; ensemble sizes must be large enough to converge.
+  objective: Identify which ensemble method maximizes classification accuracy under
+    each noise regime, and explain why via the accuracy-diversity κ-error decomposition.
+  regime: Finite-sample regime with 33 benchmark domains, ensemble sizes up to 200,
+    and noise levels from 0% to 20% symmetric label corruption.
+  invariants: The base learner (C4.5) is held constant across all three methods; the
+    κ statistic provides a noise-independent diversity measure; the total training-set
+    size per domain is fixed within each experimental fold.
 failed_attempts:
 - approach: Ali and Pazzani (1996) randomization comparison with small ensembles
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: They only considered ensembles of size 11, which was too small to overcome noise effects
-    and produce reliable diversity measurements, leading to incomplete conclusions about randomization's
-    robustness in noisy domains.
+  why_it_failed: They only considered ensembles of size 11, which was too small to
+    overcome noise effects and produce reliable diversity measurements, leading to
+    incomplete conclusions about randomization's robustness in noisy domains.
   span: s:008
-- approach: Quinlan's informal observation that Adaboosted C4.5 fails under noise (AAAI-96 talk)
+- approach: Quinlan's informal observation that Adaboosted C4.5 fails under noise
+    (AAAI-96 talk)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No systematic study quantified the failure mode across domains; the observation remained
-    anecdotal without controlled noise injection or κ-based diversity measurement to explain the mechanism
-    of collapse.
+  why_it_failed: No systematic study quantified the failure mode across domains; the
+    observation remained anecdotal without controlled noise injection or κ-based diversity
+    measurement to explain the mechanism of collapse.
   span: s:008
 - approach: Uncontrolled comparisons of ensemble methods without noise-level variation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without simultaneously varying ensemble method, ensemble size, noise level, and domain
-    characteristics, prior work could not disentangle whether accuracy gains came from diversity or from
-    base-learner instability, confounding the three methods' relative merits.
+  why_it_failed: Without simultaneously varying ensemble method, ensemble size, noise
+    level, and domain characteristics, prior work could not disentangle whether accuracy
+    gains came from diversity or from base-learner instability, confounding the three
+    methods' relative merits.
   span: s:010
 operator_interface:
   requires:
-  - A base learner whose predictions change measurably under perturbation of training data or internal
-    randomization choices (instability condition)
-  - A labeled training set with known or estimable noise level to select the appropriate diversity mechanism
-  - A test set large enough to compute pairwise agreement statistics (κ) between ensemble members
+  - A base learner whose predictions change measurably under perturbation of training
+    data or internal randomization choices (instability condition)
+  - A labeled training set with known or estimable noise level to select the appropriate
+    diversity mechanism
+  - A test set large enough to compute pairwise agreement statistics (κ) between ensemble
+    members
   produces:
-  - An ensemble of diverse base learners whose aggregated prediction reduces variance relative to any
-    single member
-  - A κ-error diagram jointly characterizing ensemble accuracy and pairwise diversity for method selection
+  - An ensemble of diverse base learners whose aggregated prediction reduces variance
+    relative to any single member
+  - A κ-error diagram jointly characterizing ensemble accuracy and pairwise diversity
+    for method selection
   conflicts_with:
-  - Adaptive reweighting diversity mechanism under high classification noise (>10% label corruption),
-    where weight concentrates on corrupted examples
-  - Domains where the base learner is already stable (low variance), making all three diversity mechanisms
-    ineffective
+  - Adaptive reweighting diversity mechanism under high classification noise (>10%
+    label corruption), where weight concentrates on corrupted examples
+  - Domains where the base learner is already stable (low variance), making all three
+    diversity mechanisms ineffective
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: noise_aware_ensemble_diversity_selection
-  abstract_form: 'Given an unstable base learner, select among three distinct diversity-generation mechanisms—data
-    resampling, adaptive reweighting, or internal randomization—based on the noise level of the training
-    distribution, then aggregate the resulting ensemble to reduce prediction variance below that of any
-    single learner.
+  abstract_form: 'Given an unstable base learner, select among three distinct diversity-generation
+    mechanisms—data resampling, adaptive reweighting, or internal randomization—based
+    on the noise level of the training distribution, then aggregate the resulting
+    ensemble to reduce prediction variance below that of any single learner.
 
     '
-  before_state: 'A single unstable base learner whose predictions vary significantly under small perturbations
-    of the training set, yielding high-variance, high-error predictions on unseen data.
+  before_state: 'A single unstable base learner whose predictions vary significantly
+    under small perturbations of the training set, yielding high-variance, high-error
+    predictions on unseen data.
 
     '
-  obstacle: 'The base learner''s instability, while exploitable for variance reduction, makes it unclear
-    which diversity mechanism (data resampling vs. adaptive reweighting vs. internal randomization) will
-    produce the most effective ensemble, and the optimal choice depends non-monotonically on the noise
-    level of the training data—a dependence that prior small-scale studies could not resolve.
+  obstacle: 'The base learner''s instability, while exploitable for variance reduction,
+    makes it unclear which diversity mechanism (data resampling vs. adaptive reweighting
+    vs. internal randomization) will produce the most effective ensemble, and the
+    optimal choice depends non-monotonically on the noise level of the training data—a
+    dependence that prior small-scale studies could not resolve.
 
     '
-  transformation: 'Construct N diverse base learners by applying one of three diversity mechanisms: (1)
-    bootstrap resampling of the training set (data resampling), (2) iterative reweighting of training
-    examples based on prior-round errors (adaptive reweighting), or (3) randomization of internal algorithmic
-    decisions (internal randomization). Aggregate predictions via majority vote. Select the mechanism
-    by evaluating the κ-error trade-off: adaptive reweighting dominates under low noise; data resampling
-    dominates under high noise; internal randomization provides noise-independent diversity but lower
-    peak accuracy.
+  transformation: 'Construct N diverse base learners by applying one of three diversity
+    mechanisms: (1) bootstrap resampling of the training set (data resampling), (2)
+    iterative reweighting of training examples based on prior-round errors (adaptive
+    reweighting), or (3) randomization of internal algorithmic decisions (internal
+    randomization). Aggregate predictions via majority vote. Select the mechanism
+    by evaluating the κ-error trade-off: adaptive reweighting dominates under low
+    noise; data resampling dominates under high noise; internal randomization provides
+    noise-independent diversity but lower peak accuracy.
 
     '
-  invariant_exploited: 'The κ statistic decomposes ensemble performance into observed agreement (p₁) and
-    chance-expected agreement (p₂) via κ = (p₁ − p₂)/(1 − p₂), enabling a two-dimensional accuracy-diversity
-    characterization that is invariant to the specific base learner or domain, allowing cross-domain comparison
-    of diversity mechanisms.
+  invariant_exploited: 'The κ statistic decomposes ensemble performance into observed
+    agreement (p₁) and chance-expected agreement (p₂) via κ = (p₁ − p₂)/(1 − p₂),
+    enabling a two-dimensional accuracy-diversity characterization that is invariant
+    to the specific base learner or domain, allowing cross-domain comparison of diversity
+    mechanisms.
 
     '
-  cost_paid: 'N-fold increase in training compute (N ≈ 50–200 base learners per ensemble); convergence
-    is not guaranteed for all domains (some require >200 iterations); adaptive reweighting incurs a catastrophic
-    accuracy cost under label noise because it concentrates approximately half its weight on corrupted
-    examples at 20% noise level.
+  cost_paid: 'N-fold increase in training compute (N ≈ 50–200 base learners per ensemble);
+    convergence is not guaranteed for all domains (some require >200 iterations);
+    adaptive reweighting incurs a catastrophic accuracy cost under label noise because
+    it concentrates approximately half its weight on corrupted examples at 20% noise
+    level.
 
     '
   preconditions:
-  - The base learner must be unstable (predictions must change measurably under training-set perturbation)
-    for data-resampling and adaptive-reweighting diversity to generate non-trivial ensemble diversity
-  - The noise level of the training data must be estimable or bounded to select the appropriate diversity
-    mechanism
-  - The ensemble size must be large enough to converge (typically ≥50 members; some domains require more)
+  - The base learner must be unstable (predictions must change measurably under training-set
+    perturbation) for data-resampling and adaptive-reweighting diversity to generate
+    non-trivial ensemble diversity
+  - The noise level of the training data must be estimable or bounded to select the
+    appropriate diversity mechanism
+  - The ensemble size must be large enough to converge (typically ≥50 members; some
+    domains require more)
   failure_modes:
-  - Adaptive reweighting mechanism collapses under classification noise exceeding ~10%, as weight concentrates
-    on mislabeled examples, driving ensemble error toward ~0.45 with near-zero κ (members become near-random)
-  - Internal randomization mechanism degrades under noise without outlier removal, performing worse than
-    data resampling in high-noise regimes
-  - If the base learner is stable (low variance), all three diversity mechanisms produce highly correlated
-    members with minimal ensemble gain
-  - Ensemble convergence is not guaranteed for all problem domains; some require substantially more members
-    than the typical budget allows
+  - Adaptive reweighting mechanism collapses under classification noise exceeding
+    ~10%, as weight concentrates on mislabeled examples, driving ensemble error toward
+    ~0.45 with near-zero κ (members become near-random)
+  - Internal randomization mechanism degrades under noise without outlier removal,
+    performing worse than data resampling in high-noise regimes
+  - If the base learner is stable (low variance), all three diversity mechanisms produce
+    highly correlated members with minimal ensemble gain
+  - Ensemble convergence is not guaranteed for all problem domains; some require substantially
+    more members than the typical budget allows
 sources:
 - id: W1605688901
-  title: 'An Experimental Comparison of Three Methods for Constructing Ensembles of Decision Trees: Bagging,
-    Boosting, and Randomization'
+  title: 'An Experimental Comparison of Three Methods for Constructing Ensembles of
+    Decision Trees: Bagging, Boosting, and Randomization'
   url: https://doi.org/10.1023/a:1007607513941
 solves:
 - P-an-experimental-comparison-of-three-methods-for-construc
@@ -184,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

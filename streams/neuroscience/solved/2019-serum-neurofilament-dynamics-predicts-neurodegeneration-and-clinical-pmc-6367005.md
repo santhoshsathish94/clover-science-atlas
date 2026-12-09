@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6367005
 kind: solved_problem
-title: Serum neurofilament dynamics predicts neurodegeneration and clinical progression in presymptomatic
-  Alzheimer’s disease
+title: Serum neurofilament dynamics predicts neurodegeneration and clinical progression
+  in presymptomatic Alzheimer’s disease
 year: 2019
 streams:
 - neuroscience
@@ -13,160 +13,189 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c06a81391650d1e20666f462c8be379fdcfdf5c6a8ad79413d060f962fd984c6
-one_sentence_insight: Tracking how fast blood neurofilament light chain levels change over time detects
-  presymptomatic Alzheimer's nearly a decade earlier than any single measurement.
-the_trick: Instead of relying on a noisy single-timepoint snapshot of serum NfL, the team used longitudinal
-  mixed-effects models to extract each participant's annual rate of change in log-transformed NfL, which
-  integrates the trajectory of axonal damage and amplifies the signal-to-noise ratio. This rate-of-change
-  signal separated mutation carriers from non-carriers at −16.2 estimated years to symptom onset, compared
+one_sentence_insight: Tracking how fast blood neurofilament light chain levels change
+  over time detects presymptomatic Alzheimer's nearly a decade earlier than any single
+  measurement.
+the_trick: Instead of relying on a noisy single-timepoint snapshot of serum NfL, the
+  team used longitudinal mixed-effects models to extract each participant's annual
+  rate of change in log-transformed NfL, which integrates the trajectory of axonal
+  damage and amplifies the signal-to-noise ratio. This rate-of-change signal separated
+  mutation carriers from non-carriers at −16.2 estimated years to symptom onset, compared
   to −6.8 EYO for cross-sectional absolute levels.
-counterfactual: Without the longitudinal rate-of-change approach, detection would be limited to −6.8 EYO,
-  missing the critical window of early regional cortical thinning that begins around −16 years before
-  symptom onset. A single blood draw captures a noisy snapshot of a slow progressive process and cannot
-  reliably distinguish carriers from non-carriers in the presymptomatic phase.
+counterfactual: Without the longitudinal rate-of-change approach, detection would
+  be limited to −6.8 EYO, missing the critical window of early regional cortical thinning
+  that begins around −16 years before symptom onset. A single blood draw captures
+  a noisy snapshot of a slow progressive process and cannot reliably distinguish carriers
+  from non-carriers in the presymptomatic phase.
 enabling_conditions:
-- Ultrasensitive single-molecule array (Simoa) immunoassay enabling precise serum NfL quantification with
-  low intra-assay CV (4.2%)
-- Longitudinal follow-up visits (mean 2.5 visits, median 3 years observation) from the DIAN cohort enabling
-  rate-of-change extraction
-- Known mutation-specific expected age of onset allowing precise EYO calculation for each participant
-- Tight correlation between CSF and serum NfL validating blood as a proxy for central nervous system neurodegeneration
-- Linear mixed effects models with random slopes and intercepts per participant and family to handle repeated
-  measures and familial clustering
+- Ultrasensitive single-molecule array (Simoa) immunoassay enabling precise serum
+  NfL quantification with low intra-assay CV (4.2%)
+- Longitudinal follow-up visits (mean 2.5 visits, median 3 years observation) from
+  the DIAN cohort enabling rate-of-change extraction
+- Known mutation-specific expected age of onset allowing precise EYO calculation for
+  each participant
+- Tight correlation between CSF and serum NfL validating blood as a proxy for central
+  nervous system neurodegeneration
+- Linear mixed effects models with random slopes and intercepts per participant and
+  family to handle repeated measures and familial clustering
 problem_structure:
-  objects: Longitudinal serum neurofilament light chain (NfL) concentration measurements per participant,
-    indexed by estimated years to symptom onset (EYO), mutation carrier status (binary), and family membership
-    (grouping variable).
-  unknown: The earliest EYO at which the annual rate of change in log-transformed serum NfL statistically
-    distinguishes mutation carriers from non-carriers, and whether this rate-of-change signal outperforms
-    cross-sectional absolute NfL levels.
-  constraints: Participants are observed at irregular intervals (mean 2.5 visits over ~3 years); familial
-    clustering requires random intercepts; log-transformation is needed due to skewed NfL distributions;
-    EYO is estimated from mutation-specific onset ages, not directly observed; serum NfL is non-specific
-    to Alzheimer's and can reflect any neurodegenerative process.
-  objective: Identify the earliest EYO where the rate of change in serum NfL achieves statistically significant
-    separation between carriers and non-carriers (99% credible intervals not overlapping zero), and validate
-    that this rate predicts future cortical thinning and cognitive decline.
-  regime: Presymptomatic phase of autosomal-dominant Alzheimer's disease spanning approximately −25 to
-    0 EYO, with moderate sample sizes (n=405 serum, n=187 CSF, n=196 longitudinal), measured via ultrasensitive
-    immunoassay in a genetically deterministic high-penetrance mutation cohort.
-  invariants: CSF-NfL and serum-NfL are tightly correlated (serum is a valid proxy for CNS neurodegeneration);
-    NfL rate of change peaks at the presymptomatic-to-symptomatic conversion point and does not further
-    increase in symptomatic carriers; NfL associates with cortical thinning rather than amyloid-β deposition,
-    confirming it reflects axonal damage rather than the upstream amyloid trigger.
+  objects: Longitudinal serum neurofilament light chain (NfL) concentration measurements
+    per participant, indexed by estimated years to symptom onset (EYO), mutation carrier
+    status (binary), and family membership (grouping variable).
+  unknown: The earliest EYO at which the annual rate of change in log-transformed
+    serum NfL statistically distinguishes mutation carriers from non-carriers, and
+    whether this rate-of-change signal outperforms cross-sectional absolute NfL levels.
+  constraints: Participants are observed at irregular intervals (mean 2.5 visits over
+    ~3 years); familial clustering requires random intercepts; log-transformation
+    is needed due to skewed NfL distributions; EYO is estimated from mutation-specific
+    onset ages, not directly observed; serum NfL is non-specific to Alzheimer's and
+    can reflect any neurodegenerative process.
+  objective: Identify the earliest EYO where the rate of change in serum NfL achieves
+    statistically significant separation between carriers and non-carriers (99% credible
+    intervals not overlapping zero), and validate that this rate predicts future cortical
+    thinning and cognitive decline.
+  regime: Presymptomatic phase of autosomal-dominant Alzheimer's disease spanning
+    approximately −25 to 0 EYO, with moderate sample sizes (n=405 serum, n=187 CSF,
+    n=196 longitudinal), measured via ultrasensitive immunoassay in a genetically
+    deterministic high-penetrance mutation cohort.
+  invariants: CSF-NfL and serum-NfL are tightly correlated (serum is a valid proxy
+    for CNS neurodegeneration); NfL rate of change peaks at the presymptomatic-to-symptomatic
+    conversion point and does not further increase in symptomatic carriers; NfL associates
+    with cortical thinning rather than amyloid-β deposition, confirming it reflects
+    axonal damage rather than the upstream amyloid trigger.
 failed_attempts:
 - approach: Cross-sectional absolute NfL measurement at single timepoints
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A single blood measurement captures a noisy snapshot of a slow progressive process; absolute
-    NfL levels could not reliably distinguish mutation carriers from non-carriers until −6.8 EYO, which
-    is too late for early therapeutic intervention and misses the window of early regional cortical thinning.
+  why_it_failed: A single blood measurement captures a noisy snapshot of a slow progressive
+    process; absolute NfL levels could not reliably distinguish mutation carriers
+    from non-carriers until −6.8 EYO, which is too late for early therapeutic intervention
+    and misses the window of early regional cortical thinning.
   span: s:006
 - approach: CSF-based NfL measurement for presymptomatic monitoring
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: CSF collection, while showing tight correlations with serum NfL, is invasive and impractical
-    for frequent longitudinal monitoring needed to track rate of change over time in a large presymptomatic
-    cohort.
+  why_it_failed: CSF collection, while showing tight correlations with serum NfL,
+    is invasive and impractical for frequent longitudinal monitoring needed to track
+    rate of change over time in a large presymptomatic cohort.
   span: s:003
 - approach: MRI and PET imaging for early presymptomatic detection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Imaging modalities like MRI and PET are expensive and lack the sensitivity to pick up
-    early regional atrophy in individual cortical regions at the presymptomatic stage, making them unsuitable
-    for routine clinical practice or frequent monitoring.
+  why_it_failed: Imaging modalities like MRI and PET are expensive and lack the sensitivity
+    to pick up early regional atrophy in individual cortical regions at the presymptomatic
+    stage, making them unsuitable for routine clinical practice or frequent monitoring.
   span: s:003
-- approach: Prior studies reporting absolute NfL increases in blood during presymptomatic or mild stages
+- approach: Prior studies reporting absolute NfL increases in blood during presymptomatic
+    or mild stages
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior studies reported only non-significant or barely significant increases in absolute
-    NfL in blood during presymptomatic stages, failing to establish a reliable detection threshold because
-    single-timepoint measurements lack the statistical power to separate carriers from non-carriers in
-    the presymptomatic window.
+  why_it_failed: Prior studies reported only non-significant or barely significant
+    increases in absolute NfL in blood during presymptomatic stages, failing to establish
+    a reliable detection threshold because single-timepoint measurements lack the
+    statistical power to separate carriers from non-carriers in the presymptomatic
+    window.
   span: s:016
 operator_interface:
   requires:
   - Repeated measurements of a noisy biomarker at ≥2 timepoints per subject
-  - A known or estimable baseline time-reference (e.g., expected onset) to anchor the time axis
+  - A known or estimable baseline time-reference (e.g., expected onset) to anchor
+    the time axis
   - A hierarchical grouping structure (e.g., family, site) to model as random intercepts
-  - Log-transformable positive-valued measurements so that multiplicative trends become additive
+  - Log-transformable positive-valued measurements so that multiplicative trends become
+    additive
   produces:
-  - Per-subject annual rate-of-change estimates with quantified uncertainty (credible intervals)
-  - Earlier detection boundary (in time-to-onset units) where carriers separate from non-carriers with
-    high confidence
-  - A validated temporal derivative signal that tracks downstream structural or functional decline
+  - Per-subject annual rate-of-change estimates with quantified uncertainty (credible
+    intervals)
+  - Earlier detection boundary (in time-to-onset units) where carriers separate from
+    non-carriers with high confidence
+  - A validated temporal derivative signal that tracks downstream structural or functional
+    decline
   conflicts_with:
-  - Subjects with fewer than 2 observations contribute no individual slope and are down-weighted
-  - Non-linear (non-exponential) biomarker trajectories violate the log-linear model assumption
-  - Confounders that independently drive biomarker change (e.g., age, comorbidities) inflate the rate-of-change
-    signal without reflecting the target process
+  - Subjects with fewer than 2 observations contribute no individual slope and are
+    down-weighted
+  - Non-linear (non-exponential) biomarker trajectories violate the log-linear model
+    assumption
+  - Confounders that independently drive biomarker change (e.g., age, comorbidities)
+    inflate the rate-of-change signal without reflecting the target process
 operator_card:
   operator_class: empirical_bayes_shrinkage
-  abstract_form: 'Replace a noisy single-timepoint scalar measurement with a per-unit longitudinal slope
-    extracted via a hierarchical mixed-effects model, amplifying the signal-to-noise ratio of a slow progressive
-    process by integrating within-unit temporal variation against a population prior.
+  abstract_form: 'Replace a noisy single-timepoint scalar measurement with a per-unit
+    longitudinal slope extracted via a hierarchical mixed-effects model, amplifying
+    the signal-to-noise ratio of a slow progressive process by integrating within-unit
+    temporal variation against a population prior.
 
     '
-  before_state: 'A set of noisy, positively-valued scalar measurements taken at irregular timepoints from
-    multiple units (subjects), each belonging to a hierarchical group, with a slow progressive latent
-    process driving the mean trajectory. Cross-sectional snapshots are dominated by inter-unit variance
-    and measurement noise, yielding low discriminability between affected and unaffected units.
+  before_state: 'A set of noisy, positively-valued scalar measurements taken at irregular
+    timepoints from multiple units (subjects), each belonging to a hierarchical group,
+    with a slow progressive latent process driving the mean trajectory. Cross-sectional
+    snapshots are dominated by inter-unit variance and measurement noise, yielding
+    low discriminability between affected and unaffected units.
 
     '
-  obstacle: 'A single cross-sectional measurement conflates inter-unit baseline variability, measurement
-    noise, and the slow latent progression signal, making the affected-vs-unaffected boundary indistinguishable
-    until late in the process. The signal-to-noise ratio of the snapshot is too low for early detection.
+  obstacle: 'A single cross-sectional measurement conflates inter-unit baseline variability,
+    measurement noise, and the slow latent progression signal, making the affected-vs-unaffected
+    boundary indistinguishable until late in the process. The signal-to-noise ratio
+    of the snapshot is too low for early detection.
 
     '
-  transformation: 'Fit a linear mixed-effects model on log-transformed measurements with fixed effects
-    for time, group membership, and their interaction, plus random intercepts and slopes per unit and
-    random intercepts per hierarchical group. Extract each unit''s individual rate of change as the sum
-    of the population time slope, the group-interaction slope, and the unit-specific random slope (empirical
-    Bayes shrinkage toward the population mean). The rate-of-change statistic integrates multiple noisy
-    observations into a single derivative estimate, suppressing inter-unit baseline variance and measurement
-    noise by a factor proportional to the number of observations and the observation interval.
+  transformation: 'Fit a linear mixed-effects model on log-transformed measurements
+    with fixed effects for time, group membership, and their interaction, plus random
+    intercepts and slopes per unit and random intercepts per hierarchical group. Extract
+    each unit''s individual rate of change as the sum of the population time slope,
+    the group-interaction slope, and the unit-specific random slope (empirical Bayes
+    shrinkage toward the population mean). The rate-of-change statistic integrates
+    multiple noisy observations into a single derivative estimate, suppressing inter-unit
+    baseline variance and measurement noise by a factor proportional to the number
+    of observations and the observation interval.
 
     '
-  invariant_exploited: 'The additive decomposition of the individual slope into fixed and random components
-    (a consequence of the linear mixed-effects model structure) guarantees that the group-level interaction
-    slope isolates the differential progression rate between affected and unaffected units, independent
-    of baseline level. The log-transform converts multiplicative biomarker scaling into an additive trend,
+  invariant_exploited: 'The additive decomposition of the individual slope into fixed
+    and random components (a consequence of the linear mixed-effects model structure)
+    guarantees that the group-level interaction slope isolates the differential progression
+    rate between affected and unaffected units, independent of baseline level. The
+    log-transform converts multiplicative biomarker scaling into an additive trend,
     making the slope invariant to baseline magnitude.
 
     '
-  cost_paid: 'Requires ≥2 longitudinal observations per unit (minimum 2 timepoints), which doubles or
-    triples the data-collection burden relative to a single cross-sectional draw. The observation interval
-    must be long enough for the latent process to produce a measurable change above assay noise; if the
-    interval is too short, the slope estimate is dominated by measurement error. The hierarchical model
-    requires Bayesian or REML estimation, adding computational cost over simple OLS. Empirical Bayes shrinkage
-    introduces bias toward the population mean for units with few observations or high within-unit variance.
+  cost_paid: 'Requires ≥2 longitudinal observations per unit (minimum 2 timepoints),
+    which doubles or triples the data-collection burden relative to a single cross-sectional
+    draw. The observation interval must be long enough for the latent process to produce
+    a measurable change above assay noise; if the interval is too short, the slope
+    estimate is dominated by measurement error. The hierarchical model requires Bayesian
+    or REML estimation, adding computational cost over simple OLS. Empirical Bayes
+    shrinkage introduces bias toward the population mean for units with few observations
+    or high within-unit variance.
 
     '
   preconditions:
-  - The latent process must be approximately monotonic and progressive over the observation window (not
-    oscillatory or stationary)
-  - Measurements must be positive-valued and log-transformable (or a suitable link function must exist)
-  - At least two observations per unit with sufficient temporal spacing to resolve the slope above assay
-    noise
-  - A hierarchical grouping structure (e.g., family, site) must exist or be assumed, to absorb cluster-level
-    confounds
-  - The assay measurement error must be small relative to the inter-unit slope variance (high CV degrades
-    slope estimation)
+  - The latent process must be approximately monotonic and progressive over the observation
+    window (not oscillatory or stationary)
+  - Measurements must be positive-valued and log-transformable (or a suitable link
+    function must exist)
+  - At least two observations per unit with sufficient temporal spacing to resolve
+    the slope above assay noise
+  - A hierarchical grouping structure (e.g., family, site) must exist or be assumed,
+    to absorb cluster-level confounds
+  - The assay measurement error must be small relative to the inter-unit slope variance
+    (high CV degrades slope estimation)
   failure_modes:
-  - If the latent process is non-linear (e.g., sigmoidal or plateauing), a linear slope model misestimates
-    the rate and may miss the detection boundary entirely
-  - If the observation interval is too short relative to the process timescale, the slope is indistinguishable
-    from noise and the method reverts to cross-sectional performance
-  - If a confounding variable (e.g., age, comorbidity) independently drives the biomarker, the rate-of-change
-    signal is inflated without reflecting the target pathology, producing false positives
-  - The method detects the onset of a generic progressive process but cannot attribute it to a specific
-    etiology without convergent evidence from orthogonal markers
-  - Units with very few observations receive heavily shrunk slope estimates, reducing sensitivity for
-    those units specifically
+  - If the latent process is non-linear (e.g., sigmoidal or plateauing), a linear
+    slope model misestimates the rate and may miss the detection boundary entirely
+  - If the observation interval is too short relative to the process timescale, the
+    slope is indistinguishable from noise and the method reverts to cross-sectional
+    performance
+  - If a confounding variable (e.g., age, comorbidity) independently drives the biomarker,
+    the rate-of-change signal is inflated without reflecting the target pathology,
+    producing false positives
+  - The method detects the onset of a generic progressive process but cannot attribute
+    it to a specific etiology without convergent evidence from orthogonal markers
+  - Units with very few observations receive heavily shrunk slope estimates, reducing
+    sensitivity for those units specifically
 sources:
 - id: PMC-6367005
-  title: Serum neurofilament dynamics predicts neurodegeneration and clinical progression in presymptomatic
-    Alzheimer’s disease
+  title: Serum neurofilament dynamics predicts neurodegeneration and clinical progression
+    in presymptomatic Alzheimer’s disease
   url: https://doi.org/10.1038/s41591-018-0304-3
 solves:
 - P-serum-neurofilament-dynamics-predicts-neurodegeneration-
@@ -209,6 +238,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,135 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: c3f074c0f66247ec55916d8379cffd247aa9c6bdb7cf4e2714e1f87a8bfcde15
-one_sentence_insight: Spectral decomposition of the Fokker-Planck equation with Robin boundary conditions
-  at both walls yields exact closed-form expressions for propagator, survival probability, and reaction-time
-  statistics.
-the_trick: Map the diffusion equation with mixed (Robin) boundary conditions onto a Sturm-Liouville eigenvalue
-  problem whose discrete spectrum is determined by a transcendental equation coupling both wall reactivities.
-  Then apply the Feynman-Kac formalism by introducing a delta-function potential at the target location,
-  converting the occupation-time statistics into a quantum-style Green's function solvable in Laplace
-  space by matching exponentials across the discontinuity.
-counterfactual: Without simultaneous spectral treatment of both reactive boundaries, one is confined to
-  the perfectly absorbing or perfectly reflecting extremes and cannot interpolate into the partially absorbing
-  regime that governs realistic enzyme-substrate binding and catalytic surface reactions. The reaction-time
-  functional additionally requires the Feynman-Kac delta-potential construction; without it, only mean
-  quantities are accessible, not full distributions.
+one_sentence_insight: Spectral decomposition of the Fokker-Planck equation with Robin
+  boundary conditions at both walls yields exact closed-form expressions for propagator,
+  survival probability, and reaction-time statistics.
+the_trick: Map the diffusion equation with mixed (Robin) boundary conditions onto
+  a Sturm-Liouville eigenvalue problem whose discrete spectrum is determined by a
+  transcendental equation coupling both wall reactivities. Then apply the Feynman-Kac
+  formalism by introducing a delta-function potential at the target location, converting
+  the occupation-time statistics into a quantum-style Green's function solvable in
+  Laplace space by matching exponentials across the discontinuity.
+counterfactual: Without simultaneous spectral treatment of both reactive boundaries,
+  one is confined to the perfectly absorbing or perfectly reflecting extremes and
+  cannot interpolate into the partially absorbing regime that governs realistic enzyme-substrate
+  binding and catalytic surface reactions. The reaction-time functional additionally
+  requires the Feynman-Kac delta-potential construction; without it, only mean quantities
+  are accessible, not full distributions.
 enabling_conditions:
 - One-dimensional domain with constant diffusivity D
-- Robin (mixed) boundary conditions with spatially uniform, time-independent reactivity coefficients at
-  each wall
+- Robin (mixed) boundary conditions with spatially uniform, time-independent reactivity
+  coefficients at each wall
 - Non-interacting Brownian particles (single-particle diffusion)
-- Linearity of the Fokker-Planck equation enabling separation of variables and spectral decomposition
+- Linearity of the Fokker-Planck equation enabling separation of variables and spectral
+  decomposition
 problem_structure:
-  objects: A Brownian particle diffusing in a one-dimensional interval [0, L] with constant diffusivity
-    D, bounded by two walls characterized by reactivity coefficients alpha_0 and alpha_L that control
-    partial absorption versus partial reflection.
-  unknown: The propagator G_L(x, x_0, t), the survival probability S_L(x_0, t), the mean absorption time
-    T_L(x_0), and the full probability density of the reaction-time functional L_t(y_0, x_0).
-  constraints: 'Robin boundary conditions couple flux and density at each wall simultaneously: psi''(0)
-    = alpha_0 * psi(0) and psi''(L) = alpha_L * psi(L). The eigenvalue equation is transcendental and
-    couples both reactivities, preventing independent treatment of each boundary.'
-  objective: Derive exact closed-form spectral expressions for all target quantities and verify them against
-    Monte Carlo simulations and known limiting cases (perfectly absorbing, perfectly reflecting).
-  regime: One-dimensional continuum diffusion with arbitrary finite reactivities; results hold for all
-    times t > 0 and all initial positions x_0 in (0, L). The semi-infinite limit L -> infinity provides
-    an analytically tractable sub-case.
-  invariants: 'Total probability is conserved: the survival probability S_L(x_0, t) decreases monotonically
-    from 1 toward 0 (or a positive floor if both walls are partially reflecting). The eigenfunction set
-    {psi_k} forms a complete orthogonal basis on [0, L], guaranteeing convergence of the spectral sum.'
+  objects: A Brownian particle diffusing in a one-dimensional interval [0, L] with
+    constant diffusivity D, bounded by two walls characterized by reactivity coefficients
+    alpha_0 and alpha_L that control partial absorption versus partial reflection.
+  unknown: The propagator G_L(x, x_0, t), the survival probability S_L(x_0, t), the
+    mean absorption time T_L(x_0), and the full probability density of the reaction-time
+    functional L_t(y_0, x_0).
+  constraints: 'Robin boundary conditions couple flux and density at each wall simultaneously:
+    psi''(0) = alpha_0 * psi(0) and psi''(L) = alpha_L * psi(L). The eigenvalue equation
+    is transcendental and couples both reactivities, preventing independent treatment
+    of each boundary.'
+  objective: Derive exact closed-form spectral expressions for all target quantities
+    and verify them against Monte Carlo simulations and known limiting cases (perfectly
+    absorbing, perfectly reflecting).
+  regime: One-dimensional continuum diffusion with arbitrary finite reactivities;
+    results hold for all times t > 0 and all initial positions x_0 in (0, L). The
+    semi-infinite limit L -> infinity provides an analytically tractable sub-case.
+  invariants: 'Total probability is conserved: the survival probability S_L(x_0, t)
+    decreases monotonically from 1 toward 0 (or a positive floor if both walls are
+    partially reflecting). The eigenfunction set {psi_k} forms a complete orthogonal
+    basis on [0, L], guaranteeing convergence of the spectral sum.'
 failed_attempts:
-- approach: Treating only perfectly absorbing or perfectly reflecting boundary conditions at each wall
-    independently
+- approach: Treating only perfectly absorbing or perfectly reflecting boundary conditions
+    at each wall independently
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior work restricted to the two extreme boundary conditions (zero-flux reflecting or
-    vanishing-density absorbing) cannot capture realistic reactive surfaces where a molecule is absorbed
-    with some probability and reflected otherwise, which requires Robin mixed boundary conditions coupling
-    flux and density at each wall simultaneously.
+  why_it_failed: Prior work restricted to the two extreme boundary conditions (zero-flux
+    reflecting or vanishing-density absorbing) cannot capture realistic reactive surfaces
+    where a molecule is absorbed with some probability and reflected otherwise, which
+    requires Robin mixed boundary conditions coupling flux and density at each wall
+    simultaneously.
   span: s:004
-- approach: Independent spectral treatment of each boundary without coupling the transcendental eigenvalue
-    equation
+- approach: Independent spectral treatment of each boundary without coupling the transcendental
+    eigenvalue equation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: 'The transcendental eigenvalue equation for Robin boundaries at both ends of a finite
-    interval is coupled and non-trivial: the eigenvalues k satisfy a relation involving both alpha_0 and
-    alpha_L simultaneously, making any attempt to decompose the problem into independent single-boundary
-    contributions fail.'
+  why_it_failed: 'The transcendental eigenvalue equation for Robin boundaries at both
+    ends of a finite interval is coupled and non-trivial: the eigenvalues k satisfy
+    a relation involving both alpha_0 and alpha_L simultaneously, making any attempt
+    to decompose the problem into independent single-boundary contributions fail.'
   span: s:018
-- approach: Computing only mean absorption times without the full reaction-time distribution via Feynman-Kac
+- approach: Computing only mean absorption times without the full reaction-time distribution
+    via Feynman-Kac
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Computing the full statistics of the occupation-time functional (reaction time) on top
-    of mixed boundary conditions requires a separate Feynman-Kac construction with a delta-function potential,
-    which had not been carried through for Robin boundary conditions at both ends of the domain.
+  why_it_failed: Computing the full statistics of the occupation-time functional (reaction
+    time) on top of mixed boundary conditions requires a separate Feynman-Kac construction
+    with a delta-function potential, which had not been carried through for Robin
+    boundary conditions at both ends of the domain.
   span: s:034
 operator_interface:
   requires:
-  - A linear diffusion (or Schrödinger) operator on a finite 1D interval with spatially uniform diffusivity
-  - Robin (mixed) boundary conditions parameterized by two scalar reactivity coefficients at the two endpoints
+  - A linear diffusion (or Schrödinger) operator on a finite 1D interval with spatially
+    uniform diffusivity
+  - Robin (mixed) boundary conditions parameterized by two scalar reactivity coefficients
+    at the two endpoints
   - Non-interacting particles (single-particle propagator is sufficient)
   produces:
-  - Exact closed-form propagator G(x, x0, t) as a discrete spectral sum over transcendental eigenvalues
-  - Exact survival probability S(x0, t) and mean absorption time T(x0) as spectral sums
-  - Full generating function of the occupation-time (reaction-time) functional in Laplace space
+  - Exact closed-form propagator G(x, x0, t) as a discrete spectral sum over transcendental
+    eigenvalues
+  - Exact survival probability S(x0, t) and mean absorption time T(x0) as spectral
+    sums
+  - Full generating function of the occupation-time (reaction-time) functional in
+    Laplace space
   conflicts_with:
-  - Multi-dimensional domains where the eigenvalue problem becomes a surface-boundary problem rather than
-    a scalar transcendental equation
+  - Multi-dimensional domains where the eigenvalue problem becomes a surface-boundary
+    problem rather than a scalar transcendental equation
   - Time-dependent or spatially heterogeneous boundary reactivities that destroy separability
   - Interacting particle systems where the single-particle propagator does not factorize
 operator_card:
   operator_class: spectral_or_eigen_relaxation
-  abstract_form: 'Decompose a linear diffusion operator on a finite interval with mixed (Robin) boundary
-    conditions at both endpoints into a discrete eigenbasis determined by a coupled transcendental eigenvalue
-    equation, then use the resulting spectral sum to compute propagators, survival probabilities, mean
-    absorption times, and occupation-time generating functions in closed form.
+  abstract_form: 'Decompose a linear diffusion operator on a finite interval with
+    mixed (Robin) boundary conditions at both endpoints into a discrete eigenbasis
+    determined by a coupled transcendental eigenvalue equation, then use the resulting
+    spectral sum to compute propagators, survival probabilities, mean absorption times,
+    and occupation-time generating functions in closed form.
 
     '
-  before_state: 'A diffusion equation on a finite 1D domain with Robin boundary conditions at both endpoints,
-    where each boundary partially absorbs and partially reflects, yielding a coupled system that cannot
-    be solved by either the purely absorbing or purely reflecting eigenbasis alone.
+  before_state: 'A diffusion equation on a finite 1D domain with Robin boundary conditions
+    at both endpoints, where each boundary partially absorbs and partially reflects,
+    yielding a coupled system that cannot be solved by either the purely absorbing
+    or purely reflecting eigenbasis alone.
 
     '
-  obstacle: 'The transcendental eigenvalue equation couples both boundary reactivities simultaneously,
-    making the eigenvalues non-trivial functions of both boundary parameters and the domain length; additionally,
-    computing statistics of an occupation-time functional on top of these mixed boundaries requires a
-    separate Feynman-Kac construction that had not been carried through for Robin BCs.
+  obstacle: 'The transcendental eigenvalue equation couples both boundary reactivities
+    simultaneously, making the eigenvalues non-trivial functions of both boundary
+    parameters and the domain length; additionally, computing statistics of an occupation-time
+    functional on top of these mixed boundaries requires a separate Feynman-Kac construction
+    that had not been carried through for Robin BCs.
 
     '
-  transformation: '(1) Write the propagator as a spectral sum over eigenfunctions of the diffusion operator
-    satisfying Robin BCs at both ends. (2) Derive the coupled transcendental eigenvalue equation from
-    the two BCs. (3) Fix normalization via eigenfunction completeness. (4) Integrate the spectral propagator
-    for survival probability and differentiate for mean absorption time. (5) Map the occupation-time functional
-    to an imaginary-time Schrödinger problem with a delta-function potential via Feynman-Kac, solve in
-    Laplace space by region-splitting and matching continuity, derivative-jump, and Robin BC conditions,
-    then invert.
+  transformation: '(1) Write the propagator as a spectral sum over eigenfunctions
+    of the diffusion operator satisfying Robin BCs at both ends. (2) Derive the coupled
+    transcendental eigenvalue equation from the two BCs. (3) Fix normalization via
+    eigenfunction completeness. (4) Integrate the spectral propagator for survival
+    probability and differentiate for mean absorption time. (5) Map the occupation-time
+    functional to an imaginary-time Schrödinger problem with a delta-function potential
+    via Feynman-Kac, solve in Laplace space by region-splitting and matching continuity,
+    derivative-jump, and Robin BC conditions, then invert.
 
     '
-  invariant_exploited: 'Orthogonality and completeness of the Sturm-Liouville eigenfunction basis under
-    Robin BCs; the Feynman-Kac isomorphism between diffusion with a functional and imaginary-time quantum
-    mechanics with a potential; the exponential-form ansatz for the Laplace-space Green''s function that
-    reduces the delta-potential problem to algebraic matching conditions.
+  invariant_exploited: 'Orthogonality and completeness of the Sturm-Liouville eigenfunction
+    basis under Robin BCs; the Feynman-Kac isomorphism between diffusion with a functional
+    and imaginary-time quantum mechanics with a potential; the exponential-form ansatz
+    for the Laplace-space Green''s function that reduces the delta-potential problem
+    to algebraic matching conditions.
 
     '
-  cost_paid: 'The transcendental eigenvalue equation must be solved numerically (no closed-form roots
-    in general); the spectral sum converges but requires truncation for practical evaluation; the Feynman-Kac
-    construction adds one auxiliary parameter p and a Laplace-space computation, though the final inverse
-    Laplace transform is available in closed form only for special geometries (e.g., y0 at a boundary).
+  cost_paid: 'The transcendental eigenvalue equation must be solved numerically (no
+    closed-form roots in general); the spectral sum converges but requires truncation
+    for practical evaluation; the Feynman-Kac construction adds one auxiliary parameter
+    p and a Laplace-space computation, though the final inverse Laplace transform
+    is available in closed form only for special geometries (e.g., y0 at a boundary).
 
     '
   preconditions:
   - The domain is one-dimensional and finite (or semi-infinite with one reactive boundary)
-  - Boundary reactivities are constant in time and space (spatially homogeneous Robin coefficients)
+  - Boundary reactivities are constant in time and space (spatially homogeneous Robin
+    coefficients)
   - The diffusivity is uniform across the domain
   - Particles are non-interacting (single-particle dynamics suffice)
   failure_modes:
-  - Extension to multi-dimensional domains where the eigenvalue problem becomes a boundary-integral equation
-    rather than a scalar transcendental equation
-  - Time-dependent or spatially varying boundary reactivities destroy the separability exploited in the
-    spectral decomposition
-  - Interacting particle systems where the single-particle propagator does not capture collective effects
-  - Occupation-time statistics at interior points y0 in finite domains require numerical inverse Laplace
-    transforms (no simple closed form)
+  - Extension to multi-dimensional domains where the eigenvalue problem becomes a
+    boundary-integral equation rather than a scalar transcendental equation
+  - Time-dependent or spatially varying boundary reactivities destroy the separability
+    exploited in the spectral decomposition
+  - Interacting particle systems where the single-particle propagator does not capture
+    collective effects
+  - Occupation-time statistics at interior points y0 in finite domains require numerical
+    inverse Laplace transforms (no simple closed form)
 sources:
 - id: ARXIV-1805.04762
   title: Motion of a Brownian molecule in the presence of reactive boundaries
@@ -186,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

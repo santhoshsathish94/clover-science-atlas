@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2310.17832
 kind: solved_problem
-title: Controlled transport of fluid particles by microrotors in a Stokes flow using linear transfer operators
+title: Controlled transport of fluid particles by microrotors in a Stokes flow using
+  linear transfer operators
 year: 2023
 streams:
 - engineering
@@ -12,152 +13,167 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: eeeea87b297f0703d8a35a83d761d5b5af39ae5b1e8d30bcdfed79fe7831571a
-one_sentence_insight: Stokes flow's zero-drift property reduces density transport by microrotors to a
-  bilinear control system solvable by iterated LQR.
-the_trick: Because Stokes flow is quasi-stationary with no inertia, the drift term in the Liouville equation
-  vanishes identically, collapsing the infinite-dimensional density dynamics into a purely bilinear system
-  in the lifted state. This bilinear structure makes the output (moments) quadratic in the lifted coefficients,
-  so the optimal control problem becomes a tractable finite-dimensional problem solvable by differential
-  dynamic programming.
-counterfactual: Without the drift-free property, the Liouville operator retains a non-trivial advection
-  term that couples the control inputs nonlinearly with the density evolution, preventing clean decoupling
-  into a bilinear form. One would then face a far more complex nonlinear optimization over the full infinite-dimensional
+one_sentence_insight: Stokes flow's zero-drift property reduces density transport
+  by microrotors to a bilinear control system solvable by iterated LQR.
+the_trick: Because Stokes flow is quasi-stationary with no inertia, the drift term
+  in the Liouville equation vanishes identically, collapsing the infinite-dimensional
+  density dynamics into a purely bilinear system in the lifted state. This bilinear
+  structure makes the output (moments) quadratic in the lifted coefficients, so the
+  optimal control problem becomes a tractable finite-dimensional problem solvable
+  by differential dynamic programming.
+counterfactual: Without the drift-free property, the Liouville operator retains a
+  non-trivial advection term that couples the control inputs nonlinearly with the
+  density evolution, preventing clean decoupling into a bilinear form. One would then
+  face a far more complex nonlinear optimization over the full infinite-dimensional
   density space.
 enabling_conditions:
-- Stokes flow regime (Reynolds number near zero) guaranteeing quasi-stationary, drift-free dynamics
-- Control-affine structure where rotor strengths enter linearly into the velocity field
-- Output defined as first and second raw moments, which are linear functionals of the density projection
-  coefficients
-- Finite dictionary of Gaussian RBFs providing a tractable Galerkin basis for the Perron-Frobenius operator
-  approximation
+- Stokes flow regime (Reynolds number near zero) guaranteeing quasi-stationary, drift-free
+  dynamics
+- Control-affine structure where rotor strengths enter linearly into the velocity
+  field
+- Output defined as first and second raw moments, which are linear functionals of
+  the density projection coefficients
+- Finite dictionary of Gaussian RBFs providing a tractable Galerkin basis for the
+  Perron-Frobenius operator approximation
 problem_structure:
-  objects: A particle density function ρ evolving under Stokes flow driven by fixed-position rotlets (point-torque
-    singularities). The density is lifted to a finite-dimensional coefficient vector ρ̂ via a Gaussian
-    RBF dictionary. The control inputs are time-varying rotor strengths γᵢ.
-  unknown: The optimal time-varying rotor strength profiles γᵢ(t) over a finite horizon that steer the
-    density's first and second raw moments from initial to target values.
-  constraints: Stokes flow (zero inertia, quasi-stationary). Fixed rotor positions. Control-affine dynamics
-    with zero drift. Density evolution governed by the Perron-Frobenius (Liouville) equation. Finite number
-    of available rotors limits controllability.
-  objective: Minimize a quadratic tracking cost penalizing the error between achieved and target moments
-    of the density, plus control effort, with a large terminal penalty on moment mismatch.
-  regime: Two-dimensional low-Reynolds-number Stokes flow with a finite set of rotlet actuators. The density
-    is represented in a finite RBF dictionary whose resolution and time step Δt determine approximation
-    accuracy.
-  invariants: The Stokes equations are linear in velocity and pressure, so superposition of rotlet velocity
-    fields holds exactly. The Perron-Frobenius operator preserves total probability (integral of density
-    equals one). The bilinear structure of the lifted dynamics is preserved under the Galerkin projection.
+  objects: A particle density function ρ evolving under Stokes flow driven by fixed-position
+    rotlets (point-torque singularities). The density is lifted to a finite-dimensional
+    coefficient vector ρ̂ via a Gaussian RBF dictionary. The control inputs are time-varying
+    rotor strengths γᵢ.
+  unknown: The optimal time-varying rotor strength profiles γᵢ(t) over a finite horizon
+    that steer the density's first and second raw moments from initial to target values.
+  constraints: Stokes flow (zero inertia, quasi-stationary). Fixed rotor positions.
+    Control-affine dynamics with zero drift. Density evolution governed by the Perron-Frobenius
+    (Liouville) equation. Finite number of available rotors limits controllability.
+  objective: Minimize a quadratic tracking cost penalizing the error between achieved
+    and target moments of the density, plus control effort, with a large terminal
+    penalty on moment mismatch.
+  regime: Two-dimensional low-Reynolds-number Stokes flow with a finite set of rotlet
+    actuators. The density is represented in a finite RBF dictionary whose resolution
+    and time step Δt determine approximation accuracy.
+  invariants: The Stokes equations are linear in velocity and pressure, so superposition
+    of rotlet velocity fields holds exactly. The Perron-Frobenius operator preserves
+    total probability (integral of density equals one). The bilinear structure of
+    the lifted dynamics is preserved under the Galerkin projection.
 failed_attempts:
 - approach: Chaotic advection and mixing strategies for low-Reynolds-number transport
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior work focused on maximizing dispersion and mixing rather than directed transport
-    of a concentrated particle blob to a precise target distribution, so the optimization objective and
-    control formulation were misaligned with the steering task.
+  why_it_failed: Prior work focused on maximizing dispersion and mixing rather than
+    directed transport of a concentrated particle blob to a precise target distribution,
+    so the optimization objective and control formulation were misaligned with the
+    steering task.
   span: s:005
 - approach: Direct optimal control in the infinite-dimensional density function space
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The density evolves in an infinite-dimensional function space governed by the Liouville
-    operator, making direct optimal control over the full density intractable without finite-dimensional
-    approximation.
+  why_it_failed: The density evolves in an infinite-dimensional function space governed
+    by the Liouville operator, making direct optimal control over the full density
+    intractable without finite-dimensional approximation.
   span: s:009
 - approach: Koopman operator-based control formulations
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing Koopman methods approximate the Koopman operator rather than its generator (the
-    Liouville operator), which fails to capture control effects cleanly for control-affine systems and
-    does not yield the bilinear lifted structure needed for tractable optimization.
+  why_it_failed: Existing Koopman methods approximate the Koopman operator rather
+    than its generator (the Liouville operator), which fails to capture control effects
+    cleanly for control-affine systems and does not yield the bilinear lifted structure
+    needed for tractable optimization.
   span: s:018
 operator_interface:
   requires:
-  - A drift-free (zero-advection) control-affine dynamical system whose density evolution is purely bilinear
-    in the lifted state and control inputs
-  - A finite dictionary of basis functions capable of resolving the density manifold at the chosen time
-    step
-  - A quadratic output map from the lifted state to the controlled observables (e.g., raw moments)
-  - A finite number of independent control actuators whose influence on the velocity field is linearly
-    superposable
+  - A drift-free (zero-advection) control-affine dynamical system whose density evolution
+    is purely bilinear in the lifted state and control inputs
+  - A finite dictionary of basis functions capable of resolving the density manifold
+    at the chosen time step
+  - A quadratic output map from the lifted state to the controlled observables (e.g.,
+    raw moments)
+  - A finite number of independent control actuators whose influence on the velocity
+    field is linearly superposable
   produces:
-  - A finite-dimensional bilinear control system in the lifted coefficient space amenable to iterative
-    LQR solution
-  - An optimal control sequence steering the lifted density state to minimize a quadratic tracking-plus-effort
-    cost over a finite horizon
-  - A finite-dimensional matrix approximation of the Perron-Frobenius (Liouville) generator valid at the
-    chosen discretization step
+  - A finite-dimensional bilinear control system in the lifted coefficient space amenable
+    to iterative LQR solution
+  - An optimal control sequence steering the lifted density state to minimize a quadratic
+    tracking-plus-effort cost over a finite horizon
+  - A finite-dimensional matrix approximation of the Perron-Frobenius (Liouville)
+    generator valid at the chosen discretization step
   conflicts_with:
-  - Systems with non-zero drift where the Liouville operator contains a non-trivial advection term that
-    couples to the bilinear control structure
-  - Regimes where inertial effects are significant and the quasi-stationary assumption fails
-  - Scenarios requiring infinite-dimensional exact density steering beyond the resolution of the chosen
-    basis dictionary
+  - Systems with non-zero drift where the Liouville operator contains a non-trivial
+    advection term that couples to the bilinear control structure
+  - Regimes where inertial effects are significant and the quasi-stationary assumption
+    fails
+  - Scenarios requiring infinite-dimensional exact density steering beyond the resolution
+    of the chosen basis dictionary
 operator_card:
   operator_class: dimensional_lifting
-  abstract_form: 'An infinite-dimensional density evolution governed by a control-affine advection-diffusion
-    equation is lifted to a finite-dimensional bilinear system in the coefficient space of a basis dictionary,
-    exploiting the absence of a drift term to decouple the uncontrolled dynamics from the control action,
-    then solved by iterative linear-quadratic regulation.
+  abstract_form: 'An infinite-dimensional density evolution governed by a control-affine
+    advection-diffusion equation is lifted to a finite-dimensional bilinear system
+    in the coefficient space of a basis dictionary, exploiting the absence of a drift
+    term to decouple the uncontrolled dynamics from the control action, then solved
+    by iterative linear-quadratic regulation.
 
     '
-  before_state: 'A probability density evolving on a continuous domain under a control-affine velocity
-    field, where the density lives in an infinite-dimensional function space and the evolution is governed
-    by a Liouville (Perron-Frobenius) equation with both an advection generator and a control-dependent
-    term.
+  before_state: 'A probability density evolving on a continuous domain under a control-affine
+    velocity field, where the density lives in an infinite-dimensional function space
+    and the evolution is governed by a Liouville (Perron-Frobenius) equation with
+    both an advection generator and a control-dependent term.
 
     '
-  obstacle: 'Direct optimal control over the infinite-dimensional density is intractable because the Liouville
-    operator couples all modes of the density, and any non-zero drift term entangles the uncontrolled
-    advection with the bilinear control structure, preventing a clean finite-dimensional reduction.
+  obstacle: 'Direct optimal control over the infinite-dimensional density is intractable
+    because the Liouville operator couples all modes of the density, and any non-zero
+    drift term entangles the uncontrolled advection with the bilinear control structure,
+    preventing a clean finite-dimensional reduction.
 
     '
-  transformation: '(1) Project the density onto a finite dictionary of basis functions via a data-driven
-    Galerkin (EDMD) procedure to obtain a matrix approximation of the Perron-Frobenius operator, then
-    form the generator approximation L ≈ (P − I)/Δt. (2) Exploit the zero-drift condition to eliminate
-    the uncontrolled advection term, reducing the density dynamics to a purely bilinear system ρ̇ = Σᵢ
-    uᵢ Lᵢ ρ̂ in the lifted coefficients. (3) Map the lifted state to a finite set of quadratic observables
-    (e.g., raw moments) via a linear output map, yielding a quadratic cost. (4) Solve the resulting finite-dimensional
-    bilinear optimal control problem by DDP (iterative LQR with Riccati recursion).
+  transformation: '(1) Project the density onto a finite dictionary of basis functions
+    via a data-driven Galerkin (EDMD) procedure to obtain a matrix approximation of
+    the Perron-Frobenius operator, then form the generator approximation L ≈ (P −
+    I)/Δt. (2) Exploit the zero-drift condition to eliminate the uncontrolled advection
+    term, reducing the density dynamics to a purely bilinear system ρ̇ = Σᵢ uᵢ Lᵢ
+    ρ̂ in the lifted coefficients. (3) Map the lifted state to a finite set of quadratic
+    observables (e.g., raw moments) via a linear output map, yielding a quadratic
+    cost. (4) Solve the resulting finite-dimensional bilinear optimal control problem
+    by DDP (iterative LQR with Riccati recursion).
 
     '
-  invariant_exploited: 'The quasi-stationary (zero-inertia) condition of the underlying dynamics guarantees
-    that the drift component of the Liouville operator vanishes identically, so the density evolution
-    is purely bilinear in the lifted state and control inputs with no residual advection coupling—this
-    is the algebraic identity that permits clean separation of the control action from the uncontrolled
-    dynamics.
+  invariant_exploited: 'The quasi-stationary (zero-inertia) condition of the underlying
+    dynamics guarantees that the drift component of the Liouville operator vanishes
+    identically, so the density evolution is purely bilinear in the lifted state and
+    control inputs with no residual advection coupling—this is the algebraic identity
+    that permits clean separation of the control action from the uncontrolled dynamics.
 
     '
-  cost_paid: 'Finite-dimensional approximation error from the basis dictionary resolution and time step
-    Δt (the generator approximation L ≈ (P − I)/Δt degrades for large Δt); computational cost of the EDMD
-    least-squares solve and the iterative Riccati recursion; restriction to a finite number of actuators
-    limiting full density controllability; quadratic cost on only a finite set of observables rather than
-    the full density.
+  cost_paid: 'Finite-dimensional approximation error from the basis dictionary resolution
+    and time step Δt (the generator approximation L ≈ (P − I)/Δt degrades for large
+    Δt); computational cost of the EDMD least-squares solve and the iterative Riccati
+    recursion; restriction to a finite number of actuators limiting full density controllability;
+    quadratic cost on only a finite set of observables rather than the full density.
 
     '
   preconditions:
-  - The underlying dynamics must be drift-free (zero advection), so the Liouville operator has no uncontrolled
-    transport term
-  - The control action must enter the velocity field linearly (control-affine structure) so that the density
-    dynamics are bilinear in the lifted state
-  - A basis dictionary must be chosen that resolves the relevant density features at the selected time
-    discretization
-  - The controlled observables must be expressible as linear functionals of the lifted density coefficients
-    (yielding a quadratic output cost)
+  - The underlying dynamics must be drift-free (zero advection), so the Liouville
+    operator has no uncontrolled transport term
+  - The control action must enter the velocity field linearly (control-affine structure)
+    so that the density dynamics are bilinear in the lifted state
+  - A basis dictionary must be chosen that resolves the relevant density features
+    at the selected time discretization
+  - The controlled observables must be expressible as linear functionals of the lifted
+    density coefficients (yielding a quadratic output cost)
   failure_modes:
-  - Non-zero drift introduces an advection term in the Liouville operator that couples to the bilinear
-    control structure, breaking the clean separation and requiring full nonlinear optimization over the
-    infinite-dimensional density
-  - Time step Δt too large causes the finite-difference generator approximation L ≈ (P − I)/Δt to lose
-    accuracy, corrupting the bilinear system
-  - Insufficient basis resolution fails to capture the density manifold, leading to poor moment tracking
-    and suboptimal control
-  - Too few actuators relative to the dimensionality of the target density manifold renders the system
-    uncontrollable
-  - Inertial effects (finite Reynolds number) violate the quasi-stationary assumption, invalidating the
-    drift-free structure
+  - Non-zero drift introduces an advection term in the Liouville operator that couples
+    to the bilinear control structure, breaking the clean separation and requiring
+    full nonlinear optimization over the infinite-dimensional density
+  - Time step Δt too large causes the finite-difference generator approximation L
+    ≈ (P − I)/Δt to lose accuracy, corrupting the bilinear system
+  - Insufficient basis resolution fails to capture the density manifold, leading to
+    poor moment tracking and suboptimal control
+  - Too few actuators relative to the dimensionality of the target density manifold
+    renders the system uncontrollable
+  - Inertial effects (finite Reynolds number) violate the quasi-stationary assumption,
+    invalidating the drift-free structure
 sources:
 - id: ARXIV-2310.17832
-  title: Controlled transport of fluid particles by microrotors in a Stokes flow using linear transfer
-    operators
+  title: Controlled transport of fluid particles by microrotors in a Stokes flow using
+    linear transfer operators
   url: https://arxiv.org/abs/2310.17832
 solves:
 - P-controlled-transport-of-fluid-particles-by-microrotors-i
@@ -200,6 +216,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

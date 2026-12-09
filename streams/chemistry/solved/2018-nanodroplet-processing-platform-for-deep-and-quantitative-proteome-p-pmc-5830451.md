@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-5830451
 kind: solved_problem
-title: Nanodroplet processing platform for deep and quantitative proteome profiling of 10–100 mammalian
-  cells
+title: Nanodroplet processing platform for deep and quantitative proteome profiling
+  of 10–100 mammalian cells
 year: 2018
 streams:
 - chemistry
@@ -13,161 +13,187 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 9847cb62c66dc24174a1a81e376c3bad4b56e9707e9ce0b0513be7c7f792b27b
-one_sentence_insight: Confining proteomic sample processing to sub-200-nanoliter nanodroplets on patterned
-  glass chips cuts surface-area losses by ~99.5%, enabling identification of thousands of proteins from
-  as few as 10 mammalian cells.
-the_trick: Photolithographically patterned hydrophilic glass pedestals (1 mm diameter, 10 µm deep) surrounded
-  by hydrophobic surfaces confine each sample to a wall-less nanodroplet with ~0.8 mm² total surface area,
-  compared to ~130 mm² in a conventional 0.5 mL tube. A robotic liquid handler with 0.3 nL metering precision
-  dispenses cells and reagents into individual nanowells, and a sealed fused-silica capillary collects
+one_sentence_insight: Confining proteomic sample processing to sub-200-nanoliter nanodroplets
+  on patterned glass chips cuts surface-area losses by ~99.5%, enabling identification
+  of thousands of proteins from as few as 10 mammalian cells.
+the_trick: Photolithographically patterned hydrophilic glass pedestals (1 mm diameter,
+  10 µm deep) surrounded by hydrophobic surfaces confine each sample to a wall-less
+  nanodroplet with ~0.8 mm² total surface area, compared to ~130 mm² in a conventional
+  0.5 mL tube. A robotic liquid handler with 0.3 nL metering precision dispenses cells
+  and reagents into individual nanowells, and a sealed fused-silica capillary collects
   the final digest with zero observable loss over months of storage.
-counterfactual: Processing the same 10-cell samples in conventional 25 µL Eppendorf low-binding vials
-  yielded only 313 proteins versus ~1517 from nanoPOTS — a ~25-fold deficit — proving that surface adsorption
-  and suboptimal digestion kinetics, not mass-spectrometer sensitivity, are the dominant bottleneck at
-  trace sample sizes.
+counterfactual: Processing the same 10-cell samples in conventional 25 µL Eppendorf
+  low-binding vials yielded only 313 proteins versus ~1517 from nanoPOTS — a ~25-fold
+  deficit — proving that surface adsorption and suboptimal digestion kinetics, not
+  mass-spectrometer sensitivity, are the dominant bottleneck at trace sample sizes.
 enabling_conditions:
-- Photolithographic fabrication of hydrophilic chromium/glass pedestals on a hydrophobic background to
-  create wall-less nanodroplet reactors with minimal surface area
-- PDMS-membrane sealing and humidity-controlled chamber to prevent nanodroplet evaporation over multi-hour
-  digestion protocols
-- Robotic liquid handler with submicron positioning accuracy and 0.3 nL metering precision for deterministic
-  reagent dispensing into 1 mm nanowells
-- Sequential one-pot chemistry (lysis, reduction, alkylation, dual-enzyme digestion, surfactant cleavage)
-  executed entirely within the same <200 nL volume
-- Sealed fused-silica capillary collection with two-step wash enabling zero-loss peptide recovery and
-  long-term storage at −20 °C or −70 °C
-- Coupling to 30-µm-i.d. nanoLC columns and Orbitrap Fusion Lumos mass spectrometer to match nanoscale
-  sample input with nanoscale detection sensitivity
+- Photolithographic fabrication of hydrophilic chromium/glass pedestals on a hydrophobic
+  background to create wall-less nanodroplet reactors with minimal surface area
+- PDMS-membrane sealing and humidity-controlled chamber to prevent nanodroplet evaporation
+  over multi-hour digestion protocols
+- Robotic liquid handler with submicron positioning accuracy and 0.3 nL metering precision
+  for deterministic reagent dispensing into 1 mm nanowells
+- Sequential one-pot chemistry (lysis, reduction, alkylation, dual-enzyme digestion,
+  surfactant cleavage) executed entirely within the same <200 nL volume
+- Sealed fused-silica capillary collection with two-step wash enabling zero-loss peptide
+  recovery and long-term storage at −20 °C or −70 °C
+- Coupling to 30-µm-i.d. nanoLC columns and Orbitrap Fusion Lumos mass spectrometer
+  to match nanoscale sample input with nanoscale detection sensitivity
 problem_structure:
-  objects: Mammalian cells (10–140 individual cells), intracellular proteins within them, proteolytic
-    enzymes (Lys-C, trypsin), chemical reagents (surfactant, reductant, alkylating agent), and the reaction-vessel
-    surface geometry that defines available adsorption area.
-  unknown: The set and quantitative abundances of identifiable peptides and proteins recoverable from
-    a given small cell population after sample processing and mass-spectrometric analysis.
-  constraints: Protein-to-protease ratio must remain optimal for digestion kinetics; total surface-area-to-volume
-    ratio of the processing vessel governs the fraction of protein lost to nonspecific adsorption; no
-    amplification step exists for proteins analogous to nucleic-acid amplification; stochastic cell distribution
-    at low concentrations requires post-hoc verification.
-  objective: Maximize the number of confidently identified proteins per cell while maintaining quantitative
-    reproducibility (low coefficient of variation, high Pearson correlation across replicates) at the
-    few-cell input level.
-  regime: Sub-nanogram to nanogram total protein input (10–140 cells), corresponding to femtomole-to-attomole
-    peptide quantities — a regime where surface adsorption losses dominate over detector noise and where
-    conventional bulk processing volumes are catastrophically mismatched to sample size.
-  invariants: The total number of protein molecules present in the input cells is fixed; the fraction
-    lost to surface adsorption scales with the surface-area-to-volume ratio of the processing vessel;
-    the optimal protein-to-protease ratio for efficient digestion is preserved when volume scales down
-    proportionally with sample amount.
+  objects: Mammalian cells (10–140 individual cells), intracellular proteins within
+    them, proteolytic enzymes (Lys-C, trypsin), chemical reagents (surfactant, reductant,
+    alkylating agent), and the reaction-vessel surface geometry that defines available
+    adsorption area.
+  unknown: The set and quantitative abundances of identifiable peptides and proteins
+    recoverable from a given small cell population after sample processing and mass-spectrometric
+    analysis.
+  constraints: Protein-to-protease ratio must remain optimal for digestion kinetics;
+    total surface-area-to-volume ratio of the processing vessel governs the fraction
+    of protein lost to nonspecific adsorption; no amplification step exists for proteins
+    analogous to nucleic-acid amplification; stochastic cell distribution at low concentrations
+    requires post-hoc verification.
+  objective: Maximize the number of confidently identified proteins per cell while
+    maintaining quantitative reproducibility (low coefficient of variation, high Pearson
+    correlation across replicates) at the few-cell input level.
+  regime: Sub-nanogram to nanogram total protein input (10–140 cells), corresponding
+    to femtomole-to-attomole peptide quantities — a regime where surface adsorption
+    losses dominate over detector noise and where conventional bulk processing volumes
+    are catastrophically mismatched to sample size.
+  invariants: The total number of protein molecules present in the input cells is
+    fixed; the fraction lost to surface adsorption scales with the surface-area-to-volume
+    ratio of the processing vessel; the optimal protein-to-protease ratio for efficient
+    digestion is preserved when volume scales down proportionally with sample amount.
 failed_attempts:
 - approach: Low-binding Eppendorf tubes and standard-volume processing vessels
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: At nanogram or subnanogram protein inputs, the surface-area-to-volume ratio of conventional
-    0.5 mL tubes causes catastrophic adsorptive losses, because the dominant loss mechanism shifts from
-    detector noise to surface binding as sample size shrinks without proportional volume reduction.
+  why_it_failed: At nanogram or subnanogram protein inputs, the surface-area-to-volume
+    ratio of conventional 0.5 mL tubes causes catastrophic adsorptive losses, because
+    the dominant loss mechanism shifts from detector noise to surface binding as sample
+    size shrinks without proportional volume reduction.
   span: s:006
 - approach: Filter-aided sample preparation and immobilized digestion strategies
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These incremental improvements to conventional workflows mitigated but never closed the
-    gap between analytical sensitivity and practical minimum sample input, because they did not address
-    the fundamental surface-area-to-volume mismatch at trace sample sizes.
+  why_it_failed: These incremental improvements to conventional workflows mitigated
+    but never closed the gap between analytical sensitivity and practical minimum
+    sample input, because they did not address the fundamental surface-area-to-volume
+    mismatch at trace sample sizes.
   span: s:006
 - approach: Closed microfluidic channel miniaturization
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Closed microfluidic channels introduced complications for integrating upstream cell isolation
-    and downstream LC-MS transfer, creating a discontinuity between the miniaturized processing domain
-    and the open-tube handling required for sample introduction and collection.
+  why_it_failed: Closed microfluidic channels introduced complications for integrating
+    upstream cell isolation and downstream LC-MS transfer, creating a discontinuity
+    between the miniaturized processing domain and the open-tube handling required
+    for sample introduction and collection.
   span: s:026
 - approach: Trifluoroethanol denaturation and MS-friendly surfactant optimization
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Chemical optimizations to improve protein solubility and digestion efficiency improved
-    matters incrementally but could not overcome the dominant surface adsorption losses that scale with
-    vessel geometry rather than reagent chemistry.
+  why_it_failed: Chemical optimizations to improve protein solubility and digestion
+    efficiency improved matters incrementally but could not overcome the dominant
+    surface adsorption losses that scale with vessel geometry rather than reagent
+    chemistry.
   span: s:006
 - approach: Manual proteomic protocols for fewer than 2000 cells
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Previous methods for sub-2000-cell samples lacked robustness and reproducibility for
-    biological applications due to highly manual processes that did not scale reliably across samples
-    or cell types.
+  why_it_failed: Previous methods for sub-2000-cell samples lacked robustness and
+    reproducibility for biological applications due to highly manual processes that
+    did not scale reliably across samples or cell types.
   span: s:025
 operator_interface:
   requires:
-  - Analyte quantity below the threshold where surface-area-to-volume ratio of the processing vessel causes
-    dominant loss
-  - Analyte stable under confined-volume reaction conditions (no amplification step required)
-  - Downstream detector sensitive enough to resolve the analyte at the reduced absolute quantity
-  - Ability to pattern or fabricate a wall-less confinement geometry with controlled surface chemistry
+  - Analyte quantity below the threshold where surface-area-to-volume ratio of the
+    processing vessel causes dominant loss
+  - Analyte stable under confined-volume reaction conditions (no amplification step
+    required)
+  - Downstream detector sensitive enough to resolve the analyte at the reduced absolute
+    quantity
+  - Ability to pattern or fabricate a wall-less confinement geometry with controlled
+    surface chemistry
   produces:
-  - Analyte recovery fraction approaching unity (surface losses reduced by >99% relative to bulk vessel)
-  - Reaction kinetics preserved at optimal concentration ratios despite absolute quantity reduction
-  - Scalable parallel processing of N independent confined reaction volumes on a single substrate
+  - Analyte recovery fraction approaching unity (surface losses reduced by >99% relative
+    to bulk vessel)
+  - Reaction kinetics preserved at optimal concentration ratios despite absolute quantity
+    reduction
+  - Scalable parallel processing of N independent confined reaction volumes on a single
+    substrate
   conflicts_with:
-  - Analyte requires bulk-phase mixing or large-volume dilution to avoid aggregation or non-specific binding
+  - Analyte requires bulk-phase mixing or large-volume dilution to avoid aggregation
+    or non-specific binding
   - Throughput demand exceeds the parallelization ceiling of the confinement array
-  - Analyte is volatile or evaporative under the sealing conditions required to maintain nanodroplet integrity
-    over reaction timescales
+  - Analyte is volatile or evaporative under the sealing conditions required to maintain
+    nanodroplet integrity over reaction timescales
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Confining a chemical reaction to a wall-less sub-microliter geometry whose surface-area-to-volume
-    ratio is reduced by >99% relative to a conventional bulk vessel, thereby suppressing boundary-dominated
-    loss mechanisms while preserving optimal concentration-dependent reaction kinetics.
+  abstract_form: 'Confining a chemical reaction to a wall-less sub-microliter geometry
+    whose surface-area-to-volume ratio is reduced by >99% relative to a conventional
+    bulk vessel, thereby suppressing boundary-dominated loss mechanisms while preserving
+    optimal concentration-dependent reaction kinetics.
 
     '
-  before_state: 'A trace-quantity analyte dissolved in a processing volume where the surface-area-to-volume
-    ratio of the container is high enough that nonspecific boundary adsorption removes a dominant fraction
-    of the analyte, and where the analyte-to-reagent concentration ratio falls outside the regime of efficient
-    reaction kinetics.
+  before_state: 'A trace-quantity analyte dissolved in a processing volume where the
+    surface-area-to-volume ratio of the container is high enough that nonspecific
+    boundary adsorption removes a dominant fraction of the analyte, and where the
+    analyte-to-reagent concentration ratio falls outside the regime of efficient reaction
+    kinetics.
 
     '
-  obstacle: 'Boundary-dominated loss: at trace analyte quantities, the fraction of analyte lost to container
-    surfaces scales with the surface-area-to-volume ratio, making conventional bulk vessels catastrophically
-    lossy regardless of improvements to downstream detection sensitivity. Incremental mitigations (low-binding
-    surfaces, filter-aided methods) reduce but never eliminate this geometric scaling penalty.
+  obstacle: 'Boundary-dominated loss: at trace analyte quantities, the fraction of
+    analyte lost to container surfaces scales with the surface-area-to-volume ratio,
+    making conventional bulk vessels catastrophically lossy regardless of improvements
+    to downstream detection sensitivity. Incremental mitigations (low-binding surfaces,
+    filter-aided methods) reduce but never eliminate this geometric scaling penalty.
 
     '
-  transformation: 'Replace the bulk processing vessel with a photolithographically patterned, wall-less
-    confinement geometry (hydrophilic pedestal on hydrophobic background, sealed against evaporation)
-    that reduces the total reactive surface area by a factor of ~160× (from ~130 mm² to ~0.8 mm²), while
-    maintaining the same absolute analyte quantity in a <200 nL volume so that all reagent-to-analyte
-    concentration ratios remain at their kinetic optima. The entire multi-step reaction sequence is performed
-    in a single confined volume without intermediate transfers.
+  transformation: 'Replace the bulk processing vessel with a photolithographically
+    patterned, wall-less confinement geometry (hydrophilic pedestal on hydrophobic
+    background, sealed against evaporation) that reduces the total reactive surface
+    area by a factor of ~160× (from ~130 mm² to ~0.8 mm²), while maintaining the same
+    absolute analyte quantity in a <200 nL volume so that all reagent-to-analyte concentration
+    ratios remain at their kinetic optima. The entire multi-step reaction sequence
+    is performed in a single confined volume without intermediate transfers.
 
     '
-  invariant_exploited: 'Surface adsorption loss scales linearly with exposed surface area at fixed analyte
-    quantity; reaction kinetics depend on concentration ratios, not absolute volume. By shrinking volume
-    while keeping analyte quantity fixed, both the absolute surface loss and the concentration ratio are
-    simultaneously optimized — a geometric invariant that decouples the two competing constraints.
+  invariant_exploited: 'Surface adsorption loss scales linearly with exposed surface
+    area at fixed analyte quantity; reaction kinetics depend on concentration ratios,
+    not absolute volume. By shrinking volume while keeping analyte quantity fixed,
+    both the absolute surface loss and the concentration ratio are simultaneously
+    optimized — a geometric invariant that decouples the two competing constraints.
 
     '
-  cost_paid: 'Fabrication cost of photolithographic chip with micron-scale precision patterning; robotic
-    dispensing overhead for sub-nanoliter metering (0.3 nL precision); stochastic cell distribution requiring
-    post-hoc microscopy verification at low concentrations; throughput ceiling of ~21 parallel reactions
-    per chip in ~2 minutes, requiring photolithographic scaling for large cohorts; demonstrated floor
-    at ~10 cells rather than single-cell.
+  cost_paid: 'Fabrication cost of photolithographic chip with micron-scale precision
+    patterning; robotic dispensing overhead for sub-nanoliter metering (0.3 nL precision);
+    stochastic cell distribution requiring post-hoc microscopy verification at low
+    concentrations; throughput ceiling of ~21 parallel reactions per chip in ~2 minutes,
+    requiring photolithographic scaling for large cohorts; demonstrated floor at ~10
+    cells rather than single-cell.
 
     '
   preconditions:
-  - Analyte is non-volatile or can be sealed against evaporation over the reaction timescale
-  - Analyte quantity is below the threshold where bulk-vessel surface losses dominate over detector-limited
-    sensitivity
-  - Reaction chemistry is compatible with a single-pot, sequential-addition protocol in a sealed microenvironment
-  - Downstream detection can resolve the analyte at the reduced absolute quantity after confinement processing
+  - Analyte is non-volatile or can be sealed against evaporation over the reaction
+    timescale
+  - Analyte quantity is below the threshold where bulk-vessel surface losses dominate
+    over detector-limited sensitivity
+  - Reaction chemistry is compatible with a single-pot, sequential-addition protocol
+    in a sealed microenvironment
+  - Downstream detection can resolve the analyte at the reduced absolute quantity
+    after confinement processing
   failure_modes:
-  - Analyte aggregation or non-specific binding at the high local concentrations enforced by nanodroplet
-    confinement
-  - Evaporation through imperfect seals over long reaction timescales (e.g., overnight digestion)
-  - Stochastic under-loading when input entities are sparsely distributed, requiring post-hoc verification
-    overhead
-  - Throughput bottleneck when the number of samples far exceeds the parallelization capacity of a single
-    confinement array
+  - Analyte aggregation or non-specific binding at the high local concentrations enforced
+    by nanodroplet confinement
+  - Evaporation through imperfect seals over long reaction timescales (e.g., overnight
+    digestion)
+  - Stochastic under-loading when input entities are sparsely distributed, requiring
+    post-hoc verification overhead
+  - Throughput bottleneck when the number of samples far exceeds the parallelization
+    capacity of a single confinement array
 sources:
 - id: PMC-5830451
-  title: Nanodroplet processing platform for deep and quantitative proteome profiling of 10–100 mammalian
-    cells
+  title: Nanodroplet processing platform for deep and quantitative proteome profiling
+    of 10–100 mammalian cells
   url: https://doi.org/10.1038/s41467-018-03367-w
 solves:
 - P-nanodroplet-processing-platform-for-deep-and-quantitativ
@@ -210,6 +236,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

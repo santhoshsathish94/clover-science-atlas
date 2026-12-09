@@ -12,156 +12,179 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b9be27aee29bc5a0423685064cebe0e0b3e6634235473fbcf8674aea62b665ca
-one_sentence_insight: Regional clusters of related industries boost start-up growth even after controlling
-  for convergence, proving agglomeration effects are distinct from and additive to mean-reversion forces.
-the_trick: Decompose the cluster environment into four separate measures — own-industry specialization,
-  cluster specialization (related industries outside own), linked clusters (broad overlap-weighted), and
-  neighboring cluster strength — then estimate their joint impact on start-up growth in a single panel
-  regression with region and industry fixed effects. This lets convergence (negative coefficient on initial
-  activity) and agglomeration (positive coefficient on cluster specialization) be identified simultaneously
-  rather than confounded.
-counterfactual: Without separating convergence from agglomeration, the negative coefficient on initial
-  start-up activity would mask the positive cluster effect, leaving researchers unable to isolate the
-  true causal contribution of related economic activity to entrepreneurship.
+one_sentence_insight: Regional clusters of related industries boost start-up growth
+  even after controlling for convergence, proving agglomeration effects are distinct
+  from and additive to mean-reversion forces.
+the_trick: Decompose the cluster environment into four separate measures — own-industry
+  specialization, cluster specialization (related industries outside own), linked
+  clusters (broad overlap-weighted), and neighboring cluster strength — then estimate
+  their joint impact on start-up growth in a single panel regression with region and
+  industry fixed effects. This lets convergence (negative coefficient on initial activity)
+  and agglomeration (positive coefficient on cluster specialization) be identified
+  simultaneously rather than confounded.
+counterfactual: Without separating convergence from agglomeration, the negative coefficient
+  on initial start-up activity would mask the positive cluster effect, leaving researchers
+  unable to isolate the true causal contribution of related economic activity to entrepreneurship.
 enabling_conditions:
-- Novel panel dataset combining Census Bureau Longitudinal Business Database with US Cluster Mapping Project
-  definitions spanning 1991–2005 across 179 economic areas and four-digit SIC industries
-- USCMP methodology grouping four-digit SIC codes into 41 clusters based on locational correlation of
-  employment, technology, skills, shared infrastructure, demand, and other linkages with input-output
-  adjustments to eliminate spurious correlations
-- Region and industry fixed effects absorbing unobserved heterogeneity at both geographic and sectoral
-  levels
-- Start-up activity measured as 4-year averages to reduce noise and zero-observation problems
+- Novel panel dataset combining Census Bureau Longitudinal Business Database with
+  US Cluster Mapping Project definitions spanning 1991–2005 across 179 economic areas
+  and four-digit SIC industries
+- USCMP methodology grouping four-digit SIC codes into 41 clusters based on locational
+  correlation of employment, technology, skills, shared infrastructure, demand, and
+  other linkages with input-output adjustments to eliminate spurious correlations
+- Region and industry fixed effects absorbing unobserved heterogeneity at both geographic
+  and sectoral levels
+- Start-up activity measured as 4-year averages to reduce noise and zero-observation
+  problems
 problem_structure:
-  objects: Region-industry cells (179 economic areas × four-digit SIC industries) with start-up employment
-    and establishment counts, cluster membership assignments, and location-quotient-based specialization
-    measures.
-  unknown: The separate causal contributions of convergence (mean reversion) and agglomeration (cluster
-    specialization, linked clusters, neighboring clusters) to the growth rate of new business formation.
-  constraints: Convergence and agglomeration operate simultaneously at the region-industry level producing
-    overlapping statistical signals; industry specialization coefficient is theoretically ambiguous (complementarities
-    vs competition); cluster definitions cannot capture non-geographical proximity dimensions.
-  objective: Identify and estimate the distinct positive effect of cluster specialization on start-up
-    growth while controlling for convergence forces, using a panel regression with fixed effects.
-  regime: 'Large-N panel regime: 179 economic areas × multiple four-digit SIC industries over 1991–2005,
-    with 4-year averaging windows to reduce measurement noise.'
-  invariants: Region and industry fixed effects are absorbed; cluster definitions are held constant across
-    periods; start-up activity is defined consistently as employment in new firms during their first year
-    with payroll.
+  objects: Region-industry cells (179 economic areas × four-digit SIC industries)
+    with start-up employment and establishment counts, cluster membership assignments,
+    and location-quotient-based specialization measures.
+  unknown: The separate causal contributions of convergence (mean reversion) and agglomeration
+    (cluster specialization, linked clusters, neighboring clusters) to the growth
+    rate of new business formation.
+  constraints: Convergence and agglomeration operate simultaneously at the region-industry
+    level producing overlapping statistical signals; industry specialization coefficient
+    is theoretically ambiguous (complementarities vs competition); cluster definitions
+    cannot capture non-geographical proximity dimensions.
+  objective: Identify and estimate the distinct positive effect of cluster specialization
+    on start-up growth while controlling for convergence forces, using a panel regression
+    with fixed effects.
+  regime: 'Large-N panel regime: 179 economic areas × multiple four-digit SIC industries
+    over 1991–2005, with 4-year averaging windows to reduce measurement noise.'
+  invariants: Region and industry fixed effects are absorbed; cluster definitions
+    are held constant across periods; start-up activity is defined consistently as
+    employment in new firms during their first year with payroll.
 failed_attempts:
-- approach: Prior studies focusing on overall employment growth rather than new business formation
+- approach: Prior studies focusing on overall employment growth rather than new business
+    formation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Earlier studies focused on overall employment growth rather than new firm creation, missing
-    the distinct channel through which clusters operate on entrepreneurship specifically.
+  why_it_failed: Earlier studies focused on overall employment growth rather than
+    new firm creation, missing the distinct channel through which clusters operate
+    on entrepreneurship specifically.
   span: s:008
 - approach: Qualitative literature (e.g., Saxenian's Silicon Valley vs Route 128)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Qualitative comparisons highlighted cluster importance but lacked systematic quantitative
-    identification of cluster effects on start-up growth.
+  why_it_failed: Qualitative comparisons highlighted cluster importance but lacked
+    systematic quantitative identification of cluster effects on start-up growth.
   span: s:009
 - approach: Glaeser and Kerr (2009) testing Marshallian agglomeration drivers
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Glaeser and Kerr tested Marshallian agglomeration drivers but did not specifically evaluate
-    the impact of clusters as defined by related-industry groupings, leaving the cluster-specific channel
-    unidentified.
+  why_it_failed: Glaeser and Kerr tested Marshallian agglomeration drivers but did
+    not specifically evaluate the impact of clusters as defined by related-industry
+    groupings, leaving the cluster-specific channel unidentified.
   span: s:009
-- approach: Absence of consistent unbiased methodology for grouping industries into meaningful cluster
-    definitions
+- approach: Absence of consistent unbiased methodology for grouping industries into
+    meaningful cluster definitions
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No consistent, unbiased methodology existed for grouping industries into meaningful cluster
-    definitions capturing technology, skills, demand, and other real-world linkages, making it impossible
-    to distinguish genuine complementarities from spurious co-location.
+  why_it_failed: No consistent, unbiased methodology existed for grouping industries
+    into meaningful cluster definitions capturing technology, skills, demand, and
+    other real-world linkages, making it impossible to distinguish genuine complementarities
+    from spurious co-location.
   span: s:019
 operator_interface:
   requires:
-  - A panel dataset with two or more time periods and a two-way (entity × category) index structure
-  - A principled external grouping of categories into meaningful clusters based on measurable linkage
-    criteria (not arbitrary partition)
-  - At least two competing generative forces whose effects are simultaneously active at the same unit-of-analysis
-    level
-  - A measurable initial-state variable for each unit-category cell to proxy the convergence / mean-reversion
-    force
+  - A panel dataset with two or more time periods and a two-way (entity × category)
+    index structure
+  - A principled external grouping of categories into meaningful clusters based on
+    measurable linkage criteria (not arbitrary partition)
+  - At least two competing generative forces whose effects are simultaneously active
+    at the same unit-of-analysis level
+  - A measurable initial-state variable for each unit-category cell to proxy the convergence
+    / mean-reversion force
   produces:
-  - Additive decomposition of growth rate into convergence component and cluster-complementarity component,
-    each with independently estimated coefficients
-  - Robustness guarantee that the cluster effect survives inclusion of the convergence control and vice
-    versa
-  - Quantitative marginal effect of each cluster dimension (own-industry, related-industry, linked-cluster,
-    neighboring-cluster) on the outcome
+  - Additive decomposition of growth rate into convergence component and cluster-complementarity
+    component, each with independently estimated coefficients
+  - Robustness guarantee that the cluster effect survives inclusion of the convergence
+    control and vice versa
+  - Quantitative marginal effect of each cluster dimension (own-industry, related-industry,
+    linked-cluster, neighboring-cluster) on the outcome
   conflicts_with:
-  - When convergence and agglomeration forces are perfectly collinear at the unit-of-analysis level (no
-    within-cell variation to separate them)
-  - When the external cluster grouping is arbitrary or uncorrelated with real linkage structure, rendering
-    the cluster-specialization regressor noise
-  - When the panel has fewer than two time periods, making growth-rate differencing and initial-condition
-    controls infeasible
+  - When convergence and agglomeration forces are perfectly collinear at the unit-of-analysis
+    level (no within-cell variation to separate them)
+  - When the external cluster grouping is arbitrary or uncorrelated with real linkage
+    structure, rendering the cluster-specialization regressor noise
+  - When the panel has fewer than two time periods, making growth-rate differencing
+    and initial-condition controls infeasible
 operator_card:
   operator_class: partialling_out
-  abstract_form: 'Simultaneously estimate multiple competing forces on a growth outcome by decomposing
-    each unit''s environment into orthogonalized dimensions (own-category intensity, related-category
-    intensity, linked-category intensity, neighboring-category intensity) and regressing growth on all
-    dimensions plus initial-state and two-way fixed effects, so that each force''s coefficient is identified
-    after partialling out the others.
+  abstract_form: 'Simultaneously estimate multiple competing forces on a growth outcome
+    by decomposing each unit''s environment into orthogonalized dimensions (own-category
+    intensity, related-category intensity, linked-category intensity, neighboring-category
+    intensity) and regressing growth on all dimensions plus initial-state and two-way
+    fixed effects, so that each force''s coefficient is identified after partialling
+    out the others.
 
     '
-  before_state: 'A panel of unit-category cells observed at two time points, where each cell''s growth
-    rate is jointly influenced by a mean-reversion force (negative dependence on initial state) and a
-    complementarity force (positive dependence on related activity), but these two forces are confounded
-    in aggregate measures and cannot be individually identified.
+  before_state: 'A panel of unit-category cells observed at two time points, where
+    each cell''s growth rate is jointly influenced by a mean-reversion force (negative
+    dependence on initial state) and a complementarity force (positive dependence
+    on related activity), but these two forces are confounded in aggregate measures
+    and cannot be individually identified.
 
     '
-  obstacle: 'Two simultaneous generative forces (convergence and complementarity) operate at the same
-    unit-of-analysis level and produce overlapping statistical signals; without decomposing the environment
-    into distinct, measurable dimensions and controlling for initial conditions, the negative coefficient
-    on initial state absorbs or masks the positive complementarity effect, making causal attribution impossible.
+  obstacle: 'Two simultaneous generative forces (convergence and complementarity)
+    operate at the same unit-of-analysis level and produce overlapping statistical
+    signals; without decomposing the environment into distinct, measurable dimensions
+    and controlling for initial conditions, the negative coefficient on initial state
+    absorbs or masks the positive complementarity effect, making causal attribution
+    impossible.
 
     '
-  transformation: '(1) Partition categories into externally validated clusters using measurable linkage
-    criteria (shared inputs, technology, demand, skills). (2) For each unit-category cell, compute four
-    environment variables: own-category specialization (location quotient), cluster specialization (location
-    quotient excluding own category), linked-cluster strength (overlap-weighted sum across related clusters),
-    and neighboring-cluster strength. (3) Regress log growth rate on log initial activity, all four environment
-    variables, and two-way fixed effects (entity and category), so each coefficient is identified after
-    partialling out the remaining regressors and fixed effects. (4) Verify sign and magnitude of each
-    coefficient against theoretical predictions (δ < 0 for convergence, β₂ > 0 for complementarity).
+  transformation: '(1) Partition categories into externally validated clusters using
+    measurable linkage criteria (shared inputs, technology, demand, skills). (2) For
+    each unit-category cell, compute four environment variables: own-category specialization
+    (location quotient), cluster specialization (location quotient excluding own category),
+    linked-cluster strength (overlap-weighted sum across related clusters), and neighboring-cluster
+    strength. (3) Regress log growth rate on log initial activity, all four environment
+    variables, and two-way fixed effects (entity and category), so each coefficient
+    is identified after partialling out the remaining regressors and fixed effects.
+    (4) Verify sign and magnitude of each coefficient against theoretical predictions
+    (δ < 0 for convergence, β₂ > 0 for complementarity).
 
     '
-  invariant_exploited: 'Frisch–Waugh–Lovell theorem: the coefficient on any regressor in a multiple regression
-    equals the coefficient from a univariate regression after partialling out all other regressors from
-    both the dependent and focal independent variable. This guarantees that the complementarity coefficient
-    is estimated net of convergence and fixed effects, provided the regressors are not perfectly collinear.
+  invariant_exploited: 'Frisch–Waugh–Lovell theorem: the coefficient on any regressor
+    in a multiple regression equals the coefficient from a univariate regression after
+    partialling out all other regressors from both the dependent and focal independent
+    variable. This guarantees that the complementarity coefficient is estimated net
+    of convergence and fixed effects, provided the regressors are not perfectly collinear.
 
     '
-  cost_paid: 'Variance inflation proportional to 1/(1 − R²_j) for each focal regressor j, where R²_j is
-    the R-squared from regressing regressor j on all other regressors; if cluster specialization is highly
-    correlated with own-category specialization, the effective sample size for identifying the cluster
-    effect shrinks. Additionally, the external cluster grouping introduces a measurement-design dependency:
-    errors in the grouping propagate into the cluster-specialization regressor and attenuate its estimated
-    coefficient toward zero.
+  cost_paid: 'Variance inflation proportional to 1/(1 − R²_j) for each focal regressor
+    j, where R²_j is the R-squared from regressing regressor j on all other regressors;
+    if cluster specialization is highly correlated with own-category specialization,
+    the effective sample size for identifying the cluster effect shrinks. Additionally,
+    the external cluster grouping introduces a measurement-design dependency: errors
+    in the grouping propagate into the cluster-specialization regressor and attenuate
+    its estimated coefficient toward zero.
 
     '
   preconditions:
-  - Categories must be groupable into clusters by an external criterion that captures genuine linkage
-    (not arbitrary or purely statistical co-occurrence)
-  - Panel must span at least two time periods to compute growth rates and observe initial conditions
-  - Two-way fixed effects (entity and category) must be feasible, requiring sufficient within-cell variation
-    over time
-  - The convergence force and complementarity force must not be perfectly collinear at the unit-category
-    level
+  - Categories must be groupable into clusters by an external criterion that captures
+    genuine linkage (not arbitrary or purely statistical co-occurrence)
+  - Panel must span at least two time periods to compute growth rates and observe
+    initial conditions
+  - Two-way fixed effects (entity and category) must be feasible, requiring sufficient
+    within-cell variation over time
+  - The convergence force and complementarity force must not be perfectly collinear
+    at the unit-category level
   failure_modes:
-  - If the external cluster grouping is arbitrary or uncorrelated with real economic linkage, the cluster-specialization
-    regressor becomes noise and the complementarity coefficient is uninformative
-  - If convergence and complementarity are perfectly collinear within cells (e.g., all high-initial-activity
-    cells also have high cluster specialization), the two coefficients cannot be separately identified
-  - If the cluster definitions cannot capture non-geographic dimensions of proximity (institutional, organizational,
-    cultural), the measured cluster effect underestimates the true complementarity
-  - If the outcome variable conflates distinct activity types (e.g., headquarters vs. local-market-serving
-    employment), the cluster-specialization measure may overstate or understate the relevant complementarity
-    channel
+  - If the external cluster grouping is arbitrary or uncorrelated with real economic
+    linkage, the cluster-specialization regressor becomes noise and the complementarity
+    coefficient is uninformative
+  - If convergence and complementarity are perfectly collinear within cells (e.g.,
+    all high-initial-activity cells also have high cluster specialization), the two
+    coefficients cannot be separately identified
+  - If the cluster definitions cannot capture non-geographic dimensions of proximity
+    (institutional, organizational, cultural), the measured cluster effect underestimates
+    the true complementarity
+  - If the outcome variable conflates distinct activity types (e.g., headquarters
+    vs. local-market-serving employment), the cluster-specialization measure may overstate
+    or understate the relevant complementarity channel
 sources:
 - id: W1519348320
   title: Clusters and entrepreneurship
@@ -204,6 +227,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

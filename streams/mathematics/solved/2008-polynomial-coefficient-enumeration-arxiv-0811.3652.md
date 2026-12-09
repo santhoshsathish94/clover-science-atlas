@@ -12,54 +12,61 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 5abe3dd6f8076f4f132169e84d2c696fd941f4411ea400b02cf1136fa063ac5a
-one_sentence_insight: Coefficient counts of polynomial powers over finite fields are computed by a finite
-  matrix recursion indexed by base-q digits of the exponent.
-the_trick: Partition the exponent lattice into finitely many "sections" modulo q^{m+1}, restricted to
-  a polytope-derived finite set S, and encode each section's coefficient pattern as a state vector ψ_m.
-  Multiplying by f(x)^{a_m q^m} acts as a fixed matrix Φ_{a_m} on ψ_{m-1}, so the full count N_α(n) becomes
-  a product of digit-indexed matrices applied to an initial state.
-counterfactual: Without the finiteness of S = (q-1)P ∩ ℤ^k—guaranteed by the Newton polytope being bounded—the
-  state space would be infinite-dimensional and no finite matrix representation of the recursion would
-  exist.
+one_sentence_insight: Coefficient counts of polynomial powers over finite fields are
+  computed by a finite matrix recursion indexed by base-q digits of the exponent.
+the_trick: Partition the exponent lattice into finitely many "sections" modulo q^{m+1},
+  restricted to a polytope-derived finite set S, and encode each section's coefficient
+  pattern as a state vector ψ_m. Multiplying by f(x)^{a_m q^m} acts as a fixed matrix
+  Φ_{a_m} on ψ_{m-1}, so the full count N_α(n) becomes a product of digit-indexed
+  matrices applied to an initial state.
+counterfactual: Without the finiteness of S = (q-1)P ∩ ℤ^k—guaranteed by the Newton
+  polytope being bounded—the state space would be infinite-dimensional and no finite
+  matrix representation of the recursion would exist.
 enabling_conditions:
-- The Newton polytope of f is bounded, so S = (q-1)P ∩ ℤ^k is a finite set of lattice points.
-- Coefficients outside the polytope-derived window vanish, confining all relevant information to the finite
-  state space 𝔽_q^S.
-- The base-q digit expansion of n decomposes the exponentiation into a sequential product of fixed matrices,
-  one per digit.
+- The Newton polytope of f is bounded, so S = (q-1)P ∩ ℤ^k is a finite set of lattice
+  points.
+- Coefficients outside the polytope-derived window vanish, confining all relevant
+  information to the finite state space 𝔽_q^S.
+- The base-q digit expansion of n decomposes the exponentiation into a sequential
+  product of fixed matrices, one per digit.
 problem_structure:
-  objects: Multivariable polynomial f(x₁,…,x_k) over a finite field 𝔽_q, its n-th power f(x)ⁿ, and the
-    coefficient array indexed by the exponent lattice ℤ^k.
-  unknown: N_α(n), the number of coefficients of f(x)ⁿ equal to a specified value α ∈ 𝔽_q^*, as a function
-    of n.
-  constraints: The coefficient array lives on an unbounded lattice ℤ^k; only finitely many lattice points
-    contribute nonzero coefficients because f has a bounded Newton polytope.
-  objective: Express N_α(n) as a finite matrix product and prove that the subsequence N_α(1+q+⋯+q^{m-1})
-    is a rational generating function in t.
-  regime: Exact arithmetic over 𝔽_q for arbitrary n; rationality holds specifically along the subsequence
-    n = 1+q+⋯+q^{m-1}.
-  invariants: 'The state vector ψ_m indexed by functions F: S → 𝔽_q captures all coefficient information
-    modulo q^{m+1}; the recursion Φ_{a_m} ψ_{m-1} = ψ_m is exact at every digit level.'
+  objects: Multivariable polynomial f(x₁,…,x_k) over a finite field 𝔽_q, its n-th
+    power f(x)ⁿ, and the coefficient array indexed by the exponent lattice ℤ^k.
+  unknown: N_α(n), the number of coefficients of f(x)ⁿ equal to a specified value
+    α ∈ 𝔽_q^*, as a function of n.
+  constraints: The coefficient array lives on an unbounded lattice ℤ^k; only finitely
+    many lattice points contribute nonzero coefficients because f has a bounded Newton
+    polytope.
+  objective: Express N_α(n) as a finite matrix product and prove that the subsequence
+    N_α(1+q+⋯+q^{m-1}) is a rational generating function in t.
+  regime: Exact arithmetic over 𝔽_q for arbitrary n; rationality holds specifically
+    along the subsequence n = 1+q+⋯+q^{m-1}.
+  invariants: 'The state vector ψ_m indexed by functions F: S → 𝔽_q captures all coefficient
+    information modulo q^{m+1}; the recursion Φ_{a_m} ψ_{m-1} = ψ_m is exact at every
+    digit level.'
 failed_attempts:
 - approach: Lucas' theorem digit-by-digit product formula for (1+x)ⁿ mod p
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Lucas' theorem handles only the univariate binomial (1+x)ⁿ modulo a prime and yields
-    a digit-by-digit product formula, but it does not extend to multivariable polynomials or to general
-    finite fields 𝔽_q with q = p^r, r ≥ 1.
+  why_it_failed: Lucas' theorem handles only the univariate binomial (1+x)ⁿ modulo
+    a prime and yields a digit-by-digit product formula, but it does not extend to
+    multivariable polynomials or to general finite fields 𝔽_q with q = p^r, r ≥ 1.
   span: s:004
 - approach: Direct tracking of coefficients on the full exponent lattice ℤ^k
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The coefficient array of f(x)ⁿ lives in ℤ^k, an unbounded lattice, so there is no obvious
-    finite state space to track as n grows, making any direct enumeration intractable.
+  why_it_failed: The coefficient array of f(x)ⁿ lives in ℤ^k, an unbounded lattice,
+    so there is no obvious finite state space to track as n grows, making any direct
+    enumeration intractable.
   span: s:015
-- approach: Special-case combinatorial identities (Catalan numbers, Vandermonde-type products)
+- approach: Special-case combinatorial identities (Catalan numbers, Vandermonde-type
+    products)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior work could handle isolated special cases such as counting nonzero coefficients
-    of ∏(x₁+⋯+xᵢ) giving Catalan numbers or Vandermonde-type products giving n! odd coefficients, but
-    no general machinery existed for arbitrary f(x) ∈ 𝔽_q[x] and arbitrary α.
+  why_it_failed: Prior work could handle isolated special cases such as counting nonzero
+    coefficients of ∏(x₁+⋯+xᵢ) giving Catalan numbers or Vandermonde-type products
+    giving n! odd coefficients, but no general machinery existed for arbitrary f(x)
+    ∈ 𝔽_q[x] and arbitrary α.
   span: s:006
 operator_interface:
   requires:
@@ -67,44 +74,51 @@ operator_interface:
   - A target value in the multiplicative group of the field to count
   - Base-q digit expansion of the exponent n
   produces:
-  - A finite-state linear representation of the coefficient-counting function indexed by base-q digits
-  - Rationality of the generating function along the geometric subsequence n = 1 + q + ... + q^{m-1}
+  - A finite-state linear representation of the coefficient-counting function indexed
+    by base-q digits
+  - Rationality of the generating function along the geometric subsequence n = 1 +
+    q + ... + q^{m-1}
   - A digit-dependent matrix product formula for N_alpha(n) for arbitrary n
   conflicts_with:
   - Polynomials with unbounded Newton polytope (infinite support) where S is not finite
   - Fields of characteristic zero where no finite residue-class sectioning exists
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose an exponent parameter into base-q digits, build a finite automaton whose state
-    space tracks section-patterns of a bounded lattice window, and express the target count as a product
-    of digit-indexed matrices acting on that state space.
+  abstract_form: 'Decompose an exponent parameter into base-q digits, build a finite
+    automaton whose state space tracks section-patterns of a bounded lattice window,
+    and express the target count as a product of digit-indexed matrices acting on
+    that state space.
 
     '
-  before_state: 'A coefficient-counting function on powers of a multivariate polynomial over a finite
-    field, where the exponent lattice is unbounded and no finite state description of the coefficient
-    array is known.
+  before_state: 'A coefficient-counting function on powers of a multivariate polynomial
+    over a finite field, where the exponent lattice is unbounded and no finite state
+    description of the coefficient array is known.
 
     '
-  obstacle: 'The exponent lattice Z^k is infinite, so tracking the full coefficient array as the exponent
-    grows has no finite-dimensional state representation; prior methods (e.g., Lucas'' theorem) work only
-    for single-variable polynomials modulo a prime.
+  obstacle: 'The exponent lattice Z^k is infinite, so tracking the full coefficient
+    array as the exponent grows has no finite-dimensional state representation; prior
+    methods (e.g., Lucas'' theorem) work only for single-variable polynomials modulo
+    a prime.
 
     '
-  transformation: '(1) Define a finite window S from the scaled Newton polytope. (2) Define state vectors
-    indexed by functions S -> F_q that record section-patterns modulo q^{m+1}. (3) Prove that multiplying
-    by f^{a_m q^m} acts as a fixed matrix Phi_{a_m} on the state vector, refining sections digit-by-digit.
-    (4) Express the count as u * Phi_{a_r} ... Phi_{a_0} * v.
+  transformation: '(1) Define a finite window S from the scaled Newton polytope. (2)
+    Define state vectors indexed by functions S -> F_q that record section-patterns
+    modulo q^{m+1}. (3) Prove that multiplying by f^{a_m q^m} acts as a fixed matrix
+    Phi_{a_m} on the state vector, refining sections digit-by-digit. (4) Express the
+    count as u * Phi_{a_r} ... Phi_{a_0} * v.
 
     '
-  invariant_exploited: 'The boundedness of the Newton polytope guarantees that only finitely many lattice
-    points contribute nonzero coefficients at each section level, making the state space F_q^S finite;
-    the base-q digit decomposition of n aligns with the q-ary sectioning of the lattice so that each digit
-    step is a fixed linear map.
+  invariant_exploited: 'The boundedness of the Newton polytope guarantees that only
+    finitely many lattice points contribute nonzero coefficients at each section level,
+    making the state space F_q^S finite; the base-q digit decomposition of n aligns
+    with the q-ary sectioning of the lattice so that each digit step is a fixed linear
+    map.
 
     '
-  cost_paid: 'Matrix dimension is |F_q|^{|S|}, which grows doubly exponentially in the number of monomials
-    of f and in q; the method yields a rational generating function only along the geometric subsequence,
-    not a closed-form in n for general exponents.
+  cost_paid: 'Matrix dimension is |F_q|^{|S|}, which grows doubly exponentially in
+    the number of monomials of f and in q; the method yields a rational generating
+    function only along the geometric subsequence, not a closed-form in n for general
+    exponents.
 
     '
   preconditions:
@@ -112,10 +126,12 @@ operator_card:
   - The field is finite (F_q) so that residue-class sectioning modulo q^{m+1} is well-defined
   - The target value lies in the multiplicative group of the field
   failure_modes:
-  - If the Newton polytope is unbounded, S is infinite and no finite matrix representation exists
-  - For multivariate f with many monomials, |S| grows rapidly making matrices computationally intractable
-  - The rationality guarantee holds only for the subsequence n = 1 + q + ... + q^{m-1}, not for all n
-    in closed form
+  - If the Newton polytope is unbounded, S is infinite and no finite matrix representation
+    exists
+  - For multivariate f with many monomials, |S| grows rapidly making matrices computationally
+    intractable
+  - The rationality guarantee holds only for the subsequence n = 1 + q + ... + q^{m-1},
+    not for all n in closed form
 sources:
 - id: ARXIV-0811.3652
   title: Polynomial Coefficient Enumeration
@@ -162,6 +178,7 @@ provenance:
     exec_on: eng-09
     box: BoxC
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

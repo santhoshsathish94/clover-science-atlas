@@ -12,63 +12,74 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a8fb78dc52ce70d8b839f7ce9d12e8d3ea35ca4969499758fd8792440465a677
-one_sentence_insight: Decomposing staggered Difference-in-Differences into group-time average treatment
-  effects enables nonparametric causal identification without restricting heterogeneity across groups
-  or time periods.
-the_trick: The analysis cleanly separates identification of disaggregated causal parameters, aggregation
-  into summary measures, and estimation/inference into three distinct steps. This modular decomposition
-  completely avoids the pitfalls of standard two-way fixed effects regressions by never conflating these
-  stages.
-counterfactual: Without this separation, researchers would be forced to interpret standard two-way fixed
-  effects regressions as causal effects, which introduces severe biases when treatment effect heterogeneity
-  is present.
+one_sentence_insight: Decomposing staggered Difference-in-Differences into group-time
+  average treatment effects enables nonparametric causal identification without restricting
+  heterogeneity across groups or time periods.
+the_trick: The analysis cleanly separates identification of disaggregated causal parameters,
+  aggregation into summary measures, and estimation/inference into three distinct
+  steps. This modular decomposition completely avoids the pitfalls of standard two-way
+  fixed effects regressions by never conflating these stages.
+counterfactual: Without this separation, researchers would be forced to interpret
+  standard two-way fixed effects regressions as causal effects, which introduces severe
+  biases when treatment effect heterogeneity is present.
 enabling_conditions:
-- Staggered adoption assumption — once units are treated they remain treated (Assumption 1)
-- Limited anticipation assumption restricting pre-treatment behavior for eventually treated groups (Assumption
-  3)
-- Conditional parallel trends assumptions generalizing two-period parallel trends to multiple periods
-  and groups (Assumption 4 or 5)
-- Overlap condition ensuring a positive fraction starts treatment in each period and the generalized propensity
-  score is uniformly bounded away from one (Assumption 6)
+- Staggered adoption assumption — once units are treated they remain treated (Assumption
+  1)
+- Limited anticipation assumption restricting pre-treatment behavior for eventually
+  treated groups (Assumption 3)
+- Conditional parallel trends assumptions generalizing two-period parallel trends
+  to multiple periods and groups (Assumption 4 or 5)
+- Overlap condition ensuring a positive fraction starts treatment in each period and
+  the generalized propensity score is uniformly bounded away from one (Assumption
+  6)
 problem_structure:
-  objects: Panel datasets with units indexed by group g (treatment-timing cohort) and time t, observed
-    outcomes Y_{g,t}, potential outcomes under treatment and control, and covariates X.
-  unknown: Group-time average treatment effects ATT(g,t) — the average causal effect for units in group
-    g at time t — and their aggregates into policy-relevant summary measures.
-  constraints: Staggered adoption (treatment is absorbing), limited anticipation, conditional parallel
-    trends holding after conditioning on covariates, and overlap (propensity score bounded away from one).
-  objective: Nonparametric point-identification of disaggregated causal parameters, flexible aggregation
-    to summary measures, and valid estimation and inference under minimal assumptions.
-  regime: Finite-sample panel regime with multiple time periods and staggered treatment timing, allowing
-    arbitrary treatment effect heterogeneity across groups and over time.
-  invariants: The group-time average treatment effect ATT(g,t) is invariant to how effects are aggregated;
-    the reference period t = g - delta - 1 is the last period with untreated potential outcomes observed
-    for group g.
+  objects: Panel datasets with units indexed by group g (treatment-timing cohort)
+    and time t, observed outcomes Y_{g,t}, potential outcomes under treatment and
+    control, and covariates X.
+  unknown: Group-time average treatment effects ATT(g,t) — the average causal effect
+    for units in group g at time t — and their aggregates into policy-relevant summary
+    measures.
+  constraints: Staggered adoption (treatment is absorbing), limited anticipation,
+    conditional parallel trends holding after conditioning on covariates, and overlap
+    (propensity score bounded away from one).
+  objective: Nonparametric point-identification of disaggregated causal parameters,
+    flexible aggregation to summary measures, and valid estimation and inference under
+    minimal assumptions.
+  regime: Finite-sample panel regime with multiple time periods and staggered treatment
+    timing, allowing arbitrary treatment effect heterogeneity across groups and over
+    time.
+  invariants: The group-time average treatment effect ATT(g,t) is invariant to how
+    effects are aggregated; the reference period t = g - delta - 1 is the last period
+    with untreated potential outcomes observed for group g.
 failed_attempts:
 - approach: Standard two-way fixed effects (TWFE) linear regression
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Standard TWFE regressions fail to recover sensible causal parameters in staggered DiD
-    setups because treatment effect heterogeneity causes already-treated units to contaminate the comparison
-    group, producing biased and uninterpretable estimates.
+  why_it_failed: Standard TWFE regressions fail to recover sensible causal parameters
+    in staggered DiD setups because treatment effect heterogeneity causes already-treated
+    units to contaminate the comparison group, producing biased and uninterpretable
+    estimates.
   span: s:006
 - approach: Alternative DiD estimators focused on unconditional designs
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior alternative estimators often focused on unconditional DiD designs or lacked a comprehensive
-    aggregation scheme, leaving it unclear how to adapt regression-based estimators when parallel trends
-    hold only after conditioning on covariates.
+  why_it_failed: Prior alternative estimators often focused on unconditional DiD designs
+    or lacked a comprehensive aggregation scheme, leaving it unclear how to adapt
+    regression-based estimators when parallel trends hold only after conditioning
+    on covariates.
   span: s:015
 operator_interface:
   requires:
-  - Panel data with staggered adoption (units enter treatment at distinct time points and remain treated)
+  - Panel data with staggered adoption (units enter treatment at distinct time points
+    and remain treated)
   - Conditional parallel trends holding after conditioning on observed covariates
   - Overlap condition — generalized propensity score uniformly bounded away from one
   - No-anticipation assumption for eventually treated groups
   produces:
-  - Nonparametrically identified group-time average treatment effects ATT(g,t) for each (group, time)
-    pair
-  - Flexible aggregation to summary causal parameters (dynamic, group, event-study, overall)
+  - Nonparametrically identified group-time average treatment effects ATT(g,t) for
+    each (group, time) pair
+  - Flexible aggregation to summary causal parameters (dynamic, group, event-study,
+    overall)
   - Doubly-robust or IPW estimators with valid asymptotic inference
   conflicts_with:
   - Treatment effects that can turn off (non-monotone / reversible treatment)
@@ -76,53 +87,60 @@ operator_interface:
   - Generalized propensity score approaching one (no overlap / irregular identification)
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Decompose a heterogeneous panel into group-time-specific causal contrasts, each identified
-    by differencing treated-unit outcome changes against a valid comparison group''s outcome change over
-    the same interval, then re-aggregate the disaggregated estimates into policy-relevant summary parameters.
+  abstract_form: 'Decompose a heterogeneous panel into group-time-specific causal
+    contrasts, each identified by differencing treated-unit outcome changes against
+    a valid comparison group''s outcome change over the same interval, then re-aggregate
+    the disaggregated estimates into policy-relevant summary parameters.
 
     '
-  before_state: 'A panel of units observed over multiple time periods, with some units entering treatment
-    at staggered time points; a single aggregate regression coefficient (e.g., two-way fixed effects)
-    is the only available estimator, which conflates treated and already-treated units as controls and
-    is biased under arbitrary treatment-effect heterogeneity.
+  before_state: 'A panel of units observed over multiple time periods, with some units
+    entering treatment at staggered time points; a single aggregate regression coefficient
+    (e.g., two-way fixed effects) is the only available estimator, which conflates
+    treated and already-treated units as controls and is biased under arbitrary treatment-effect
+    heterogeneity.
 
     '
-  obstacle: 'Standard aggregate estimators implicitly use already-treated units as controls for later-treated
-    units, producing negative-weight contamination that can reverse the sign of the estimated effect relative
-    to every individual group-time causal effect.
+  obstacle: 'Standard aggregate estimators implicitly use already-treated units as
+    controls for later-treated units, producing negative-weight contamination that
+    can reverse the sign of the estimated effect relative to every individual group-time
+    causal effect.
 
     '
-  transformation: '(1) Define the group-time ATT(g,t) as the average difference between treated-unit outcome
-    change and comparison-group outcome change from a pre-treatment reference period t = g − δ − 1 to
-    period t, for each (g,t) pair. (2) Identify each ATT(g,t) under conditional parallel trends, staggered
-    adoption, no-anticipation, and overlap assumptions via outcome regression, IPW, or doubly-robust estimands.
-    (3) Aggregate the identified ATT(g,t) values into summary measures (dynamic effects, group-level,
-    event-study, overall) by explicit weighting.
+  transformation: '(1) Define the group-time ATT(g,t) as the average difference between
+    treated-unit outcome change and comparison-group outcome change from a pre-treatment
+    reference period t = g − δ − 1 to period t, for each (g,t) pair. (2) Identify
+    each ATT(g,t) under conditional parallel trends, staggered adoption, no-anticipation,
+    and overlap assumptions via outcome regression, IPW, or doubly-robust estimands.
+    (3) Aggregate the identified ATT(g,t) values into summary measures (dynamic effects,
+    group-level, event-study, overall) by explicit weighting.
 
     '
-  invariant_exploited: 'Conditional parallel trends — the counterfactual outcome trend for the treated
-    group equals the observed outcome trend of a valid comparison group, conditional on covariates — provides
-    the identifying restriction that cancels unobserved time-varying confounders without parametric specification.
+  invariant_exploited: 'Conditional parallel trends — the counterfactual outcome trend
+    for the treated group equals the observed outcome trend of a valid comparison
+    group, conditional on covariates — provides the identifying restriction that cancels
+    unobserved time-varying confounders without parametric specification.
 
     '
-  cost_paid: 'Requires sufficient within-group pre-treatment periods to establish the reference-period
-    baseline; requires a comparison group (never-treated or not-yet-treated) with valid parallel trends;
-    aggregation choices introduce researcher-specified weights that affect the interpretation of summary
-    parameters.
+  cost_paid: 'Requires sufficient within-group pre-treatment periods to establish
+    the reference-period baseline; requires a comparison group (never-treated or not-yet-treated)
+    with valid parallel trends; aggregation choices introduce researcher-specified
+    weights that affect the interpretation of summary parameters.
 
     '
   preconditions:
   - Staggered adoption — once treated, units remain treated (monotone treatment)
   - Conditional parallel trends holds after conditioning on observed covariates
-  - Overlap — a positive fraction of units starts treatment in each treated group and the generalized
-    propensity score is bounded away from one
+  - Overlap — a positive fraction of units starts treatment in each treated group
+    and the generalized propensity score is bounded away from one
   - No anticipation — treatment does not affect outcomes before the treatment period
   failure_modes:
   - Treatment can turn off (non-monotone adoption), invalidating the group-time decomposition
-  - Conditional parallel trends violated even after conditioning, destroying identification of each ATT(g,t)
-  - Generalized propensity score not bounded away from one, causing irregular identification and undefined
-    estimators
-  - No valid comparison group available (e.g., all units eventually treated with no pre-treatment periods)
+  - Conditional parallel trends violated even after conditioning, destroying identification
+    of each ATT(g,t)
+  - Generalized propensity score not bounded away from one, causing irregular identification
+    and undefined estimators
+  - No valid comparison group available (e.g., all units eventually treated with no
+    pre-treatment periods)
 sources:
 - id: ARXIV-1803.09015
   title: Difference-in-Differences with multiple time periods
@@ -170,6 +188,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

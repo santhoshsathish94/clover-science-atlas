@@ -12,143 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: cf74af55613063472735e52841dfa2abe0325fe55d7dc51f31afb3da8a5df22c
-one_sentence_insight: Decomposing a saturating quantizer into a linear staircase plus saturation and using
-  period-two bit-allocation strategies yields exact steady-state Kalman covariances and LQ control costs
-  for each coding scheme.
-the_trick: Subtractive dithered quantization renders the quantization error as additive white noise independent
-  of the signal, so standard Kalman filter machinery computes exact covariances for each bit-allocation
-  strategy. A separate escape-time analysis handles the saturation nonlinearity that the dithered decomposition
-  cannot capture, tying control performance to the choice of saturation bound.
-counterfactual: Without the dithered-quantizer decomposition, the quantization error becomes signal-dependent
-  and non-white, making the Kalman filter suboptimal and the covariance recursion intractable. Only conservative
-  bounds on LQ performance would remain available, with no exact closed-form costs per coding strategy.
+one_sentence_insight: Decomposing a saturating quantizer into a linear staircase plus
+  saturation and using period-two bit-allocation strategies yields exact steady-state
+  Kalman covariances and LQ control costs for each coding scheme.
+the_trick: Subtractive dithered quantization renders the quantization error as additive
+  white noise independent of the signal, so standard Kalman filter machinery computes
+  exact covariances for each bit-allocation strategy. A separate escape-time analysis
+  handles the saturation nonlinearity that the dithered decomposition cannot capture,
+  tying control performance to the choice of saturation bound.
+counterfactual: Without the dithered-quantizer decomposition, the quantization error
+  becomes signal-dependent and non-white, making the Kalman filter suboptimal and
+  the covariance recursion intractable. Only conservative bounds on LQ performance
+  would remain available, with no exact closed-form costs per coding strategy.
 enabling_conditions:
 - Noise-free fixed-bitrate memoryless channel between sensor and controller
-- Subtractive dither satisfying the characteristic-function condition so quantization error is white and
-  signal-independent
-- Quantizer saturation bound chosen large enough that escape-time analysis keeps saturation probability
-  negligible
+- Subtractive dither satisfying the characteristic-function condition so quantization
+  error is white and signal-independent
+- Quantizer saturation bound chosen large enough that escape-time analysis keeps saturation
+  probability negligible
 - Closed-loop system assumed stable so performance analysis is meaningful
-- Period-two bit-allocation structure allowing alternating covariance recursions to converge to steady-state
-  DARE solutions
+- Period-two bit-allocation structure allowing alternating covariance recursions to
+  converge to steady-state DARE solutions
 problem_structure:
-  objects: Linear time-invariant plant with Gaussian process and measurement noise, a uniform subtractive
-    dithered quantizer with saturation bound, three period-two bit-allocation coding strategies, discrete
-    algebraic Riccati equations for steady-state prediction covariances, and an infinite-horizon LQ cost
-    functional.
-  unknown: Exact steady-state Kalman prediction covariance and resulting LQ control cost for each of the
-    three period-two bit-allocation strategies under a fixed low bitrate.
-  constraints: '[''Fixed bitrate b per transmission on a noise-free memoryless channel'', ''Quantizer
-    output bounded by saturation level zeta'', ''Quantization error must be white and signal-independent
-    (enforced by dither)'', ''Closed-loop stability required for steady-state covariance to exist'']'
-  objective: Compute and compare the steady-state LQ quadratic cost J_LQ for each coding strategy, revealing
-    how bit-allocation structure maps to closed-loop control performance.
-  regime: Low-bitrate regime where coding choices critically affect performance; discrete-time steady-state
-    (infinite-horizon) with Gaussian noise and linear dynamics.
-  invariants: The quantization noise covariance S_b = zeta^2 / (3 * 2^{2b}) is fixed by bitrate and saturation
-    bound; the LQ gain K from the control-side DARE is decoupled from estimation by the separation theorem;
-    the period-two structure ensures two alternating covariance values suffice to characterize steady
-    state.
+  objects: Linear time-invariant plant with Gaussian process and measurement noise,
+    a uniform subtractive dithered quantizer with saturation bound, three period-two
+    bit-allocation coding strategies, discrete algebraic Riccati equations for steady-state
+    prediction covariances, and an infinite-horizon LQ cost functional.
+  unknown: Exact steady-state Kalman prediction covariance and resulting LQ control
+    cost for each of the three period-two bit-allocation strategies under a fixed
+    low bitrate.
+  constraints: '[''Fixed bitrate b per transmission on a noise-free memoryless channel'',
+    ''Quantizer output bounded by saturation level zeta'', ''Quantization error must
+    be white and signal-independent (enforced by dither)'', ''Closed-loop stability
+    required for steady-state covariance to exist'']'
+  objective: Compute and compare the steady-state LQ quadratic cost J_LQ for each
+    coding strategy, revealing how bit-allocation structure maps to closed-loop control
+    performance.
+  regime: Low-bitrate regime where coding choices critically affect performance; discrete-time
+    steady-state (infinite-horizon) with Gaussian noise and linear dynamics.
+  invariants: The quantization noise covariance S_b = zeta^2 / (3 * 2^{2b}) is fixed
+    by bitrate and saturation bound; the LQ gain K from the control-side DARE is decoupled
+    from estimation by the separation theorem; the period-two structure ensures two
+    alternating covariance values suffice to characterize steady state.
 failed_attempts:
 - approach: Stabilization-only design without controlled performance analysis
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior work focused on whether the system could be stabilized over a constrained channel
-    but did not address the quantitative LQ control cost, leaving the performance question unanswered.
+  why_it_failed: Prior work focused on whether the system could be stabilized over
+    a constrained channel but did not address the quantitative LQ control cost, leaving
+    the performance question unanswered.
   span: s:009
 - approach: Optimal coding over all causal encoders
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The optimal causal encoder requires memory and look-ahead over an unbounded strategy
-    space, making the optimization intractable for practical computation or closed-form analysis.
+  why_it_failed: The optimal causal encoder requires memory and look-ahead over an
+    unbounded strategy space, making the optimization intractable for practical computation
+    or closed-form analysis.
   span: s:008
 - approach: Borkar and Mitter vector quantization with coding delay
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Their analysis was limited to stable systems and did not connect the quantization strategy
-    to controlled LQ performance under fixed bitrate constraints.
+  why_it_failed: Their analysis was limited to stable systems and did not connect
+    the quantization strategy to controlled LQ performance under fixed bitrate constraints.
   span: s:007
 - approach: Kostina and Hassibi minimal capacity for LQ cost bound via side channel
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Their approach required a side channel conveying the controller's state prediction back
-    to the encoder, which sidestepped the stability and quantization challenges by changing the communication
-    structure entirely.
+  why_it_failed: Their approach required a side channel conveying the controller's
+    state prediction back to the encoder, which sidestepped the stability and quantization
+    challenges by changing the communication structure entirely.
   span: s:012
 operator_interface:
   requires:
-  - Linear time-invariant plant dynamics with additive Gaussian process and measurement noise
-  - A uniform quantizer with subtractive dither satisfying the characteristic-function condition (rendering
-    quantization error white and signal-independent)
-  - A fixed bitrate b per transmission and a saturation bound zeta chosen so that escape-time analysis
-    is valid
+  - Linear time-invariant plant dynamics with additive Gaussian process and measurement
+    noise
+  - A uniform quantizer with subtractive dither satisfying the characteristic-function
+    condition (rendering quantization error white and signal-independent)
+  - A fixed bitrate b per transmission and a saturation bound zeta chosen so that
+    escape-time analysis is valid
   - Closed-loop stability of the plant under the chosen coding strategy
   produces:
-  - Exact steady-state Kalman prediction covariance for each period-two coding strategy via a strategy-specific
-    DARE
-  - Closed-form steady-state LQ cost J_LQ as a function of bitrate, saturation bound, and strategy choice
-  - A principled comparison metric (J_LQ) for ranking low-bitrate coding strategies on a given plant
+  - Exact steady-state Kalman prediction covariance for each period-two coding strategy
+    via a strategy-specific DARE
+  - Closed-form steady-state LQ cost J_LQ as a function of bitrate, saturation bound,
+    and strategy choice
+  - A principled comparison metric (J_LQ) for ranking low-bitrate coding strategies
+    on a given plant
   conflicts_with:
   - Quantizer saturation occurs (escape-time analysis invalidates white-noise assumption)
   - Plant is unstable and bitrate/saturation bound do not satisfy stabilization conditions
-  - Strategy II/III MSB-only transmission introduces non-white, signal-dependent error on undithered half-steps
-    (approximation gap)
+  - Strategy II/III MSB-only transmission introduces non-white, signal-dependent error
+    on undithered half-steps (approximation gap)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a saturating quantizer into an infinite linear staircase (yielding white uniform
-    noise via dither) and a saturation nonlinearity (handled by escape-time analysis), then apply period-two
-    bit-allocation strategies to compute exact steady-state estimation covariances and quadratic costs
-    for each coding scheme under a fixed low-bitrate channel.
+  abstract_form: 'Decompose a saturating quantizer into an infinite linear staircase
+    (yielding white uniform noise via dither) and a saturation nonlinearity (handled
+    by escape-time analysis), then apply period-two bit-allocation strategies to compute
+    exact steady-state estimation covariances and quadratic costs for each coding
+    scheme under a fixed low-bitrate channel.
 
     '
-  before_state: 'A linear stochastic system observed through a noisy sensor whose output must be quantized
-    at a fixed low bitrate and transmitted to a controller; the quantization error is signal-dependent
-    and non-white, making the Kalman covariance recursion intractable and preventing exact LQ cost evaluation.
+  before_state: 'A linear stochastic system observed through a noisy sensor whose
+    output must be quantized at a fixed low bitrate and transmitted to a controller;
+    the quantization error is signal-dependent and non-white, making the Kalman covariance
+    recursion intractable and preventing exact LQ cost evaluation.
 
     '
-  obstacle: 'The saturating quantizer introduces a nonlinearity that couples the quantization error to
-    the signal, destroying the additive-white-noise assumption required by standard Kalman filtering and
-    Riccati-based cost evaluation; prior methods either sidestepped stability, required intractable optimization
-    over all causal codes, or needed a side channel.
+  obstacle: 'The saturating quantizer introduces a nonlinearity that couples the quantization
+    error to the signal, destroying the additive-white-noise assumption required by
+    standard Kalman filtering and Riccati-based cost evaluation; prior methods either
+    sidestepped stability, required intractable optimization over all causal codes,
+    or needed a side channel.
 
     '
-  transformation: '(1) Apply subtractive dither to decompose the quantizer into a linear staircase plus
-    saturation, rendering the staircase error white and signal-independent with known covariance S_b =
-    zeta^2/(3*2^{2b}). (2) Define period-two bit-allocation strategies that alternate quantization resolutions
-    across time steps. (3) For each strategy, derive a strategy-specific discrete algebraic Riccati equation
-    (DARE) with the appropriate effective measurement-noise covariance and, for delayed strategies, an
-    effective two-step transition matrix and process-noise term. (4) Solve the DARE to obtain exact steady-state
-    prediction covariances and hence exact LQ costs.
+  transformation: '(1) Apply subtractive dither to decompose the quantizer into a
+    linear staircase plus saturation, rendering the staircase error white and signal-independent
+    with known covariance S_b = zeta^2/(3*2^{2b}). (2) Define period-two bit-allocation
+    strategies that alternate quantization resolutions across time steps. (3) For
+    each strategy, derive a strategy-specific discrete algebraic Riccati equation
+    (DARE) with the appropriate effective measurement-noise covariance and, for delayed
+    strategies, an effective two-step transition matrix and process-noise term. (4)
+    Solve the DARE to obtain exact steady-state prediction covariances and hence exact
+    LQ costs.
 
     '
-  invariant_exploited: 'The characteristic-function condition on the dither ensures that the quantization
-    error is statistically independent of the signal and uniformly distributed, preserving the Gaussian-plus-independent-noise
-    structure that makes the Kalman filter and DARE machinery exact; the period-two structure preserves
+  invariant_exploited: 'The characteristic-function condition on the dither ensures
+    that the quantization error is statistically independent of the signal and uniformly
+    distributed, preserving the Gaussian-plus-independent-noise structure that makes
+    the Kalman filter and DARE machinery exact; the period-two structure preserves
     a two-step-invariant subspace allowing a reduced DARE on A^2.
 
     '
-  cost_paid: '(1) Dither adds entropy to the transmitted signal (information-theoretic overhead). (2)
-    Period-two strategies introduce a one-step delay in information freshness, inflating the prediction
-    covariance. (3) The MSB-only half of Strategy II is undithered, so its error is not white—a residual
-    approximation not fully accounted for. (4) The analysis assumes no saturation; when saturation occurs,
+  cost_paid: '(1) Dither adds entropy to the transmitted signal (information-theoretic
+    overhead). (2) Period-two strategies introduce a one-step delay in information
+    freshness, inflating the prediction covariance. (3) The MSB-only half of Strategy
+    II is undithered, so its error is not white—a residual approximation not fully
+    accounted for. (4) The analysis assumes no saturation; when saturation occurs,
     a separate escape-time bound is needed and the exact covariance is lost.
 
     '
   preconditions:
   - Linear time-invariant dynamics with additive Gaussian noise
-  - Subtractive dither satisfying the characteristic-function condition (e.g., uniform on one quantization
-    bin width)
+  - Subtractive dither satisfying the characteristic-function condition (e.g., uniform
+    on one quantization bin width)
   - Fixed bitrate b per channel use with a known saturation bound zeta
-  - Closed-loop stability under the chosen coding strategy (or bitrate sufficient for stabilization)
+  - Closed-loop stability under the chosen coding strategy (or bitrate sufficient
+    for stabilization)
   failure_modes:
-  - Quantizer saturation occurs, invalidating the white-noise decomposition and requiring escape-time
-    analysis instead of exact covariance
-  - Plant is unstable and the chosen bitrate/saturation bound does not satisfy data-rate stabilization
-    conditions
-  - Strategy II/III undithered MSB transmission introduces non-white signal-dependent error, making the
-    Kalman covariance an approximation rather than exact
-  - Period-two restriction limits the strategy space; optimal coding may require longer or aperiodic patterns
-    not captured by these schemes
+  - Quantizer saturation occurs, invalidating the white-noise decomposition and requiring
+    escape-time analysis instead of exact covariance
+  - Plant is unstable and the chosen bitrate/saturation bound does not satisfy data-rate
+    stabilization conditions
+  - Strategy II/III undithered MSB transmission introduces non-white signal-dependent
+    error, making the Kalman covariance an approximation rather than exact
+  - Period-two restriction limits the strategy space; optimal coding may require longer
+    or aperiodic patterns not captured by these schemes
 sources:
 - id: ARXIV-2004.03648
   title: LQG Control Performance with Low Bitrate Periodic Coding
@@ -195,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

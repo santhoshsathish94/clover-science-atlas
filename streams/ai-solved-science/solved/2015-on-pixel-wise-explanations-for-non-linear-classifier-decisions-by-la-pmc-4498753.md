@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4498753
 kind: solved_problem
-title: On Pixel-Wise Explanations for Non-Linear Classifier Decisions by Layer-Wise Relevance Propagation
+title: On Pixel-Wise Explanations for Non-Linear Classifier Decisions by Layer-Wise
+  Relevance Propagation
 year: 2015
 streams:
 - ai-solved-science
@@ -12,128 +13,150 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 463790cf8a41d03895281dcc9635f188fc88463034d8dfeba526d5c9adf0f528
-one_sentence_insight: Layer-wise relevance propagation decomposes a classifier's prediction into per-pixel
-  scores by conserving a relevance budget backward through the network, avoiding misleading gradients.
-the_trick: 'Relevance is propagated backward layer by layer using a strict conservation law: the total
-  relevance at every layer must exactly equal the prediction value f(x), so relevance is neither created
-  nor destroyed. Each neuron distributes its relevance to input neurons proportionally to their forward-pass
-  contributions (activation times weight), normalized by the total incoming activation-weight sum. This
-  replaces the need for local gradients at the prediction point with a principled backward message-passing
-  scheme that works for any continuous activation function.'
-counterfactual: Without the conservation constraint, a trivially valid decomposition could assign all
-  pixels the same sign as the prediction, making every pixel appear to support the same class regardless
-  of its actual content. The explanation becomes useless because it no longer discriminates which pixels
-  actually drove the decision.
+one_sentence_insight: Layer-wise relevance propagation decomposes a classifier's prediction
+  into per-pixel scores by conserving a relevance budget backward through the network,
+  avoiding misleading gradients.
+the_trick: 'Relevance is propagated backward layer by layer using a strict conservation
+  law: the total relevance at every layer must exactly equal the prediction value
+  f(x), so relevance is neither created nor destroyed. Each neuron distributes its
+  relevance to input neurons proportionally to their forward-pass contributions (activation
+  times weight), normalized by the total incoming activation-weight sum. This replaces
+  the need for local gradients at the prediction point with a principled backward
+  message-passing scheme that works for any continuous activation function.'
+counterfactual: Without the conservation constraint, a trivially valid decomposition
+  could assign all pixels the same sign as the prediction, making every pixel appear
+  to support the same class regardless of its actual content. The explanation becomes
+  useless because it no longer discriminates which pixels actually drove the decision.
 enabling_conditions:
-- A pre-trained classifier whose forward pass computes well-defined activation-weight products at each
-  layer
-- A strict conservation law (sum of relevance at each layer equals the prediction) that constrains the
-  decomposition space
-- Proportional message-passing rule that distributes relevance according to forward-pass contributions,
-  enabling sign-switching for negative evidence
+- A pre-trained classifier whose forward pass computes well-defined activation-weight
+  products at each layer
+- A strict conservation law (sum of relevance at each layer equals the prediction)
+  that constrains the decomposition space
+- Proportional message-passing rule that distributes relevance according to forward-pass
+  contributions, enabling sign-switching for negative evidence
 problem_structure:
-  objects: A trained classifier f mapping high-dimensional input (e.g., pixel vectors or Bag-of-Words
-    feature vectors) to a scalar prediction; a multi-layer network with activations a_i, weights w_ik,
-    and intermediate layer representations; per-neuron relevance scores R_i at each layer.
-  unknown: A pixel-wise (or feature-wise) relevance map assigning a signed score to each input element
-    such that the scores sum to the prediction value and reflect each element's actual contribution to
-    the decision.
-  constraints: 'Conservation law: the sum of relevance at every layer must equal f(x). Ordering constraint:
-    a neuron with larger forward contribution should receive a larger share of relevance. Messages travel
-    backward along the same connections used in the forward pass.'
-  objective: Produce a decomposition of the prediction into per-input-element relevance scores that is
-    quantitatively faithful (conserves the prediction value) and qualitatively meaningful (distinguishes
-    positive from negative evidence per pixel).
-  regime: Finite-dimensional input spaces (image pixels, BoW feature vectors) with pre-trained classifiers
-    of arbitrary depth; no asymptotic or large-sample assumption required.
-  invariants: 'Total relevance is conserved across all layers: Σ_i R_i^(l) = f(x) for every layer l. The
-    relevance budget flows backward without creation or destruction, making the decomposition exact rather
-    than approximate.'
+  objects: A trained classifier f mapping high-dimensional input (e.g., pixel vectors
+    or Bag-of-Words feature vectors) to a scalar prediction; a multi-layer network
+    with activations a_i, weights w_ik, and intermediate layer representations; per-neuron
+    relevance scores R_i at each layer.
+  unknown: A pixel-wise (or feature-wise) relevance map assigning a signed score to
+    each input element such that the scores sum to the prediction value and reflect
+    each element's actual contribution to the decision.
+  constraints: 'Conservation law: the sum of relevance at every layer must equal f(x).
+    Ordering constraint: a neuron with larger forward contribution should receive
+    a larger share of relevance. Messages travel backward along the same connections
+    used in the forward pass.'
+  objective: Produce a decomposition of the prediction into per-input-element relevance
+    scores that is quantitatively faithful (conserves the prediction value) and qualitatively
+    meaningful (distinguishes positive from negative evidence per pixel).
+  regime: Finite-dimensional input spaces (image pixels, BoW feature vectors) with
+    pre-trained classifiers of arbitrary depth; no asymptotic or large-sample assumption
+    required.
+  invariants: 'Total relevance is conserved across all layers: Σ_i R_i^(l) = f(x)
+    for every layer l. The relevance budget flows backward without creation or destruction,
+    making the decomposition exact rather than approximate.'
 failed_attempts:
-- approach: Gradient-based sensitivity maps (partial derivatives at the prediction point)
+- approach: Gradient-based sensitivity maps (partial derivatives at the prediction
+    point)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: There is no direct relationship between the function value f(x) at the prediction point
-    and the differential Df(x) at that same point; the gradient tells you the local slope, not the actual
-    contribution to the decision value, and may point toward a distant point on the decision boundary
-    rather than the nearest root.
+  why_it_failed: There is no direct relationship between the function value f(x) at
+    the prediction point and the differential Df(x) at that same point; the gradient
+    tells you the local slope, not the actual contribution to the decision value,
+    and may point toward a distant point on the decision boundary rather than the
+    nearest root.
   span: s:027
-- approach: Prior visualization methods limited to special cases (max-pooling with sparse coding, linear
-    classifiers, or histogram intersection kernels with zero-one coding)
+- approach: Prior visualization methods limited to special cases (max-pooling with
+    sparse coding, linear classifiers, or histogram intersection kernels with zero-one
+    coding)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing visualization work could only handle narrow special cases and could not generalize
-    to Fisher vectors, regularized codings, or general differentiable kernels, leaving most practical
-    classifiers without any pixel-level explanation method.
+  why_it_failed: Existing visualization work could only handle narrow special cases
+    and could not generalize to Fisher vectors, regularized codings, or general differentiable
+    kernels, leaving most practical classifiers without any pixel-level explanation
+    method.
   span: s:035
 operator_interface:
   requires:
-  - A differentiable or decomposable prediction function mapping input features to a scalar decision value
-  - A layered computational graph with known forward-pass activations and connection weights
+  - A differentiable or decomposable prediction function mapping input features to
+    a scalar decision value
+  - A layered computational graph with known forward-pass activations and connection
+    weights
   - A well-defined relevance budget at the output layer (the scalar prediction value)
   produces:
-  - Per-input-feature relevance scores whose sum exactly equals the scalar prediction (conservation guarantee)
-  - A signed heatmap over input features indicating positive and negative contributions to the decision
+  - Per-input-feature relevance scores whose sum exactly equals the scalar prediction
+    (conservation guarantee)
+  - A signed heatmap over input features indicating positive and negative contributions
+    to the decision
   conflicts_with:
-  - When the denominator in the proportional message formula approaches zero, relevance distribution becomes
-    numerically unstable
-  - When a trivially admissible propagation rule is chosen, conservation holds but the decomposition is
-    uninformative (all features share the prediction sign)
+  - When the denominator in the proportional message formula approaches zero, relevance
+    distribution becomes numerically unstable
+  - When a trivially admissible propagation rule is chosen, conservation holds but
+    the decomposition is uninformative (all features share the prediction sign)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: conservation_law_constrained_backward_attribution
-  abstract_form: 'Decompose a scalar output of a multi-layer transformation into per-input contributions
-    by propagating a conserved relevance budget backward through the computational graph, distributing
-    each node''s share to its inputs proportionally to their forward-pass contributions.
+  abstract_form: 'Decompose a scalar output of a multi-layer transformation into per-input
+    contributions by propagating a conserved relevance budget backward through the
+    computational graph, distributing each node''s share to its inputs proportionally
+    to their forward-pass contributions.
 
     '
-  before_state: 'A multi-stage non-linear mapping from high-dimensional input to a scalar decision value,
-    with no direct algebraic decomposition of the output into per-input contributions; the internal structure
-    is known but the attribution problem is unsolved.
+  before_state: 'A multi-stage non-linear mapping from high-dimensional input to a
+    scalar decision value, with no direct algebraic decomposition of the output into
+    per-input contributions; the internal structure is known but the attribution problem
+    is unsolved.
 
     '
-  obstacle: 'The local derivative at the prediction point does not encode the actual contribution of each
-    input to the decision value; gradients may point toward distant optima or decision boundaries rather
-    than the nearest root, and no conservation principle constrains any naive backward pass.
+  obstacle: 'The local derivative at the prediction point does not encode the actual
+    contribution of each input to the decision value; gradients may point toward distant
+    optima or decision boundaries rather than the nearest root, and no conservation
+    principle constrains any naive backward pass.
 
     '
-  transformation: 'Initialize relevance at the output equal to the prediction value. For each layer, distribute
-    each node''s relevance to its input nodes via a message proportional to the product of the input activation
-    and connection weight, normalized by the total incoming activation-weight sum. Sum incoming messages
-    at each node to obtain its layer relevance, enforcing exact conservation of the relevance budget at
-    every layer boundary.
+  transformation: 'Initialize relevance at the output equal to the prediction value.
+    For each layer, distribute each node''s relevance to its input nodes via a message
+    proportional to the product of the input activation and connection weight, normalized
+    by the total incoming activation-weight sum. Sum incoming messages at each node
+    to obtain its layer relevance, enforcing exact conservation of the relevance budget
+    at every layer boundary.
 
     '
-  invariant_exploited: 'A strict conservation law — the total relevance at any layer equals the scalar
-    prediction — combined with a proportional-splitting rule that ties backward messages to forward-pass
-    contributions, ensuring that the decomposition is anchored to the actual decision value rather than
-    a local linearization.
+  invariant_exploited: 'A strict conservation law — the total relevance at any layer
+    equals the scalar prediction — combined with a proportional-splitting rule that
+    ties backward messages to forward-pass contributions, ensuring that the decomposition
+    is anchored to the actual decision value rather than a local linearization.
 
     '
-  cost_paid: 'One backward pass through the full computational graph (linear in network depth and width);
-    no retraining or approximation of the prediction function is needed, but the proportional message
-    formula requires the denominator (sum of incoming activation-weight products) to be non-zero, and
-    the framework admits multiple valid propagation rules without guaranteeing that any particular rule
+  cost_paid: 'One backward pass through the full computational graph (linear in network
+    depth and width); no retraining or approximation of the prediction function is
+    needed, but the proportional message formula requires the denominator (sum of
+    incoming activation-weight products) to be non-zero, and the framework admits
+    multiple valid propagation rules without guaranteeing that any particular rule
     yields a meaningful interpretation.
 
     '
   preconditions:
-  - The prediction function must be expressible as a layered computational graph with known forward activations
-    and weights
+  - The prediction function must be expressible as a layered computational graph with
+    known forward activations and weights
   - The output must be a single scalar whose value serves as the relevance budget
-  - The proportional message formula's denominator must be bounded away from zero for numerical stability
+  - The proportional message formula's denominator must be bounded away from zero
+    for numerical stability
   failure_modes:
-  - When the denominator in the proportional message formula approaches zero, relevance distribution becomes
-    numerically unstable or undefined
-  - Multiple admissible propagation rules satisfy the conservation law, but some (e.g., uniform-sign rules)
-    produce trivially uninformative decompositions despite being formally valid
-  - The Taylor-decomposition alternative requires finding a suitable root point near the prediction, which
-    is a practical difficulty in high-dimensional spaces
-  - Conservation guarantees arithmetic consistency of the decomposition but does not guarantee that the
-    resulting attribution aligns with human-interpretable causal reasoning
+  - When the denominator in the proportional message formula approaches zero, relevance
+    distribution becomes numerically unstable or undefined
+  - Multiple admissible propagation rules satisfy the conservation law, but some (e.g.,
+    uniform-sign rules) produce trivially uninformative decompositions despite being
+    formally valid
+  - The Taylor-decomposition alternative requires finding a suitable root point near
+    the prediction, which is a practical difficulty in high-dimensional spaces
+  - Conservation guarantees arithmetic consistency of the decomposition but does not
+    guarantee that the resulting attribution aligns with human-interpretable causal
+    reasoning
 sources:
 - id: PMC-4498753
-  title: On Pixel-Wise Explanations for Non-Linear Classifier Decisions by Layer-Wise Relevance Propagation
+  title: On Pixel-Wise Explanations for Non-Linear Classifier Decisions by Layer-Wise
+    Relevance Propagation
   url: https://doi.org/10.1371/journal.pone.0130140
 solves:
 - P-on-pixel-wise-explanations-for-non-linear-classifier-dec
@@ -175,6 +198,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,122 +12,136 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f2e821c42ffc81c8028b0ee65253aceb423c725c5b0e42508d83a16269bb203f
-one_sentence_insight: Sieving out small prime factors from the mollifier's support set yields a GCD-controlled
-  multiplicative set whose density and arithmetic structure together improve the non-vanishing bound from
-  p/log p to p/sqrt(log p).
-the_trick: The mollifier support is chosen as integers whose smallest prime factor exceeds y = exp(sqrt(log
-  p)), which simultaneously keeps density high (|A| ~ sqrt(p)/sqrt(log p) by Brun's sieve) and forces
-  any two non-dividing elements to have GCD less than N/y, collapsing the off-diagonal GCD sum. Optimizing
-  the subset density parameter alpha = 1/sqrt(log N) then maximizes the ratio R(B) = N|B|^2 / S(B), yielding
-  the extra sqrt(log p) saving over the prior bound.
-counterfactual: Without sieving out small primes, using all integers gives S(B) ~ N log N, which inflates
-  the denominator in the Cauchy-Schwarz bound and recovers only the weaker p/log p result. Using only
-  primes gives optimal GCD control but density ~ N/log N is too sparse to save any logarithmic factor.
+one_sentence_insight: Sieving out small prime factors from the mollifier's support
+  set yields a GCD-controlled multiplicative set whose density and arithmetic structure
+  together improve the non-vanishing bound from p/log p to p/sqrt(log p).
+the_trick: The mollifier support is chosen as integers whose smallest prime factor
+  exceeds y = exp(sqrt(log p)), which simultaneously keeps density high (|A| ~ sqrt(p)/sqrt(log
+  p) by Brun's sieve) and forces any two non-dividing elements to have GCD less than
+  N/y, collapsing the off-diagonal GCD sum. Optimizing the subset density parameter
+  alpha = 1/sqrt(log N) then maximizes the ratio R(B) = N|B|^2 / S(B), yielding the
+  extra sqrt(log p) saving over the prior bound.
+counterfactual: Without sieving out small primes, using all integers gives S(B) ~
+  N log N, which inflates the denominator in the Cauchy-Schwarz bound and recovers
+  only the weaker p/log p result. Using only primes gives optimal GCD control but
+  density ~ N/log N is too sparse to save any logarithmic factor.
 enabling_conditions:
-- Prime modulus p, so character orthogonality and rapid decay of the theta kernel apply cleanly.
+- Prime modulus p, so character orthogonality and rapid decay of the theta kernel
+  apply cleanly.
 - Brun's sieve provides density estimates for integers free of small prime factors.
-- Lemma 2.1 bounds multiplicative energy modulo p in terms of GCD, linking arithmetic structure to analytic
-  bounds.
-- The GCD sum S(B) admits a clean upper bound when the support set has a large smallest-prime-factor threshold.
+- Lemma 2.1 bounds multiplicative energy modulo p in terms of GCD, linking arithmetic
+  structure to analytic bounds.
+- The GCD sum S(B) admits a clean upper bound when the support set has a large smallest-prime-factor
+  threshold.
 problem_structure:
-  objects: Even Dirichlet characters modulo a prime p, their associated theta functions theta(1, chi),
-    and multiplicative sets of integers used as mollifier supports.
-  unknown: A lower bound on the number of even Dirichlet characters chi mod p for which theta(1, chi)
-    does not vanish.
-  constraints: Theta functions lack an Euler product, so standard L-function mollification does not apply.
-    The mollifier must be built from multiplicative integer sets with controlled GCD sums. Character orthogonality
-    and rapid Gaussian decay are available only for prime moduli.
-  objective: Maximize the ratio M_1(p)^2 / M_2(p) via Cauchy-Schwarz, which lower-bounds the count of
-    non-vanishing characters.
-  regime: Asymptotic regime of large prime modulus p, with mollifier length N = sqrt(p) and sieve threshold
-    y = exp(sqrt(log p)).
-  invariants: The GCD structure of the mollifier support set is invariant under the choice of subset B
-    within A; the diagonal contribution to S(B) always equals |B|; character orthogonality relations are
-    exact for prime moduli.
+  objects: Even Dirichlet characters modulo a prime p, their associated theta functions
+    theta(1, chi), and multiplicative sets of integers used as mollifier supports.
+  unknown: A lower bound on the number of even Dirichlet characters chi mod p for
+    which theta(1, chi) does not vanish.
+  constraints: Theta functions lack an Euler product, so standard L-function mollification
+    does not apply. The mollifier must be built from multiplicative integer sets with
+    controlled GCD sums. Character orthogonality and rapid Gaussian decay are available
+    only for prime moduli.
+  objective: Maximize the ratio M_1(p)^2 / M_2(p) via Cauchy-Schwarz, which lower-bounds
+    the count of non-vanishing characters.
+  regime: Asymptotic regime of large prime modulus p, with mollifier length N = sqrt(p)
+    and sieve threshold y = exp(sqrt(log p)).
+  invariants: The GCD structure of the mollifier support set is invariant under the
+    choice of subset B within A; the diagonal contribution to S(B) always equals |B|;
+    character orthogonality relations are exact for prime moduli.
 failed_attempts:
-- approach: Standard Euler-product-based mollification for L-functions applied to theta functions
+- approach: Standard Euler-product-based mollification for L-functions applied to
+    theta functions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Theta functions do not admit an Euler product representation, which is the foundational
-    tool for constructing effective mollifiers for Dirichlet L-functions, making the standard technique
-    inapplicable.
+  why_it_failed: Theta functions do not admit an Euler product representation, which
+    is the foundational tool for constructing effective mollifiers for Dirichlet L-functions,
+    making the standard technique inapplicable.
   span: s:005
 - approach: Using all integers up to N as the mollifier support set
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The GCD sum S(B) grows as approximately N log N when all integers are used, which inflates
-    the denominator in the Cauchy-Schwarz bound and recovers only the weaker p/log p bound from the fourth
-    moment method.
+  why_it_failed: The GCD sum S(B) grows as approximately N log N when all integers
+    are used, which inflates the denominator in the Cauchy-Schwarz bound and recovers
+    only the weaker p/log p bound from the fourth moment method.
   span: s:025
 - approach: Using only primes as the mollifier support set
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Primes give optimal GCD control (all off-diagonal GCDs equal 1) but the density is only
-    ~N/log N, which is too sparse to produce any logarithmic improvement over the prior bound.
+  why_it_failed: Primes give optimal GCD control (all off-diagonal GCDs equal 1) but
+    the density is only ~N/log N, which is too sparse to produce any logarithmic improvement
+    over the prior bound.
   span: s:025
 operator_interface:
   requires:
-  - A family indexed by characters or frequencies with orthogonality relations enabling first-moment extraction
-  - A bilinear or GCD-type sum whose off-diagonal terms can be bounded via a divisibility or multiplicative-energy
-    lemma
-  - A sieve parameter y balancing density against GCD control, with y in the range exp(log^eps N) <= y
-    <= N^eps
+  - A family indexed by characters or frequencies with orthogonality relations enabling
+    first-moment extraction
+  - A bilinear or GCD-type sum whose off-diagonal terms can be bounded via a divisibility
+    or multiplicative-energy lemma
+  - A sieve parameter y balancing density against GCD control, with y in the range
+    exp(log^eps N) <= y <= N^eps
   produces:
-  - A lower bound of the form >> T / sqrt(log T) on the count of non-vanishing members in the family,
-    where T is the modulus or frequency parameter
+  - A lower bound of the form >> T / sqrt(log T) on the count of non-vanishing members
+    in the family, where T is the modulus or frequency parameter
   - A controlled ratio R(B) = N|B|^2 / S(B) achieving near-trivial upper bound N|B|
   conflicts_with:
-  - Composite moduli where character orthogonality and rapid-decay kernel arguments fail
-  - Non-central evaluation points where the functional equation rescales the kernel differently
+  - Composite moduli where character orthogonality and rapid-decay kernel arguments
+    fail
+  - Non-central evaluation points where the functional equation rescales the kernel
+    differently
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Construct a mollifier from a sieved subset of integers (those free of small prime factors
-    up to a tunable threshold) to convert a non-vanishing counting problem into a ratio of first-to-second
-    mollified moments, where the sieve simultaneously maximizes density and minimizes off-diagonal GCD
-    contributions.
+  abstract_form: 'Construct a mollifier from a sieved subset of integers (those free
+    of small prime factors up to a tunable threshold) to convert a non-vanishing counting
+    problem into a ratio of first-to-second mollified moments, where the sieve simultaneously
+    maximizes density and minimizes off-diagonal GCD contributions.
 
     '
-  before_state: 'A family of objects indexed by characters modulo a prime, each associated with a series
-    lacking an Euler product, and a target to lower-bound the number of family members whose associated
-    series does not vanish at a specified point.
+  before_state: 'A family of objects indexed by characters modulo a prime, each associated
+    with a series lacking an Euler product, and a target to lower-bound the number
+    of family members whose associated series does not vanish at a specified point.
 
     '
-  obstacle: 'The absence of an Euler product prevents the standard mollifier construction; without it,
-    any mollifier built from a dense set of integers produces a GCD sum S(B) ~ N log N that overwhelms
-    the second moment, recovering only a logarithmically weaker bound.
+  obstacle: 'The absence of an Euler product prevents the standard mollifier construction;
+    without it, any mollifier built from a dense set of integers produces a GCD sum
+    S(B) ~ N log N that overwhelms the second moment, recovering only a logarithmically
+    weaker bound.
 
     '
-  transformation: 'Select the mollifier support as integers whose smallest prime factor exceeds y = exp(sqrt(log
-    T)), apply a sieve to obtain density ~ N / sqrt(log T), bound the GCD sum via the divisibility constraint
-    gcd(m,n) < N/y for non-divisible pairs, and optimize the density parameter to maximize R(B) = N|B|^2
-    / S(B), then apply Cauchy-Schwarz to convert the first-to-second moment ratio into a non-vanishing
+  transformation: 'Select the mollifier support as integers whose smallest prime factor
+    exceeds y = exp(sqrt(log T)), apply a sieve to obtain density ~ N / sqrt(log T),
+    bound the GCD sum via the divisibility constraint gcd(m,n) < N/y for non-divisible
+    pairs, and optimize the density parameter to maximize R(B) = N|B|^2 / S(B), then
+    apply Cauchy-Schwarz to convert the first-to-second moment ratio into a non-vanishing
     count.
 
     '
-  invariant_exploited: 'Character orthogonality isolates the main diagonal in the first mollified moment;
-    the multiplicative structure of integers with large smallest prime factors ensures that off-diagonal
-    GCD pairs are sparse and bounded, making the diagonal dominate the second moment.
+  invariant_exploited: 'Character orthogonality isolates the main diagonal in the
+    first mollified moment; the multiplicative structure of integers with large smallest
+    prime factors ensures that off-diagonal GCD pairs are sparse and bounded, making
+    the diagonal dominate the second moment.
 
     '
-  cost_paid: 'A logarithmic loss of sqrt(log T) in the final count (achieving >> T / sqrt(log T) rather
-    than a positive proportion); the sieve threshold y must be tuned within a narrow window, and the method
-    is restricted to prime moduli.
+  cost_paid: 'A logarithmic loss of sqrt(log T) in the final count (achieving >> T
+    / sqrt(log T) rather than a positive proportion); the sieve threshold y must be
+    tuned within a narrow window, and the method is restricted to prime moduli.
 
     '
   preconditions:
-  - The family admits character or frequency orthogonality relations to extract a main diagonal term in
-    the first moment
-  - A divisibility or multiplicative-energy lemma bounds the number of solutions to a congruence in terms
-    of pairwise GCDs
-  - Sieve estimates (e.g., Brun's sieve or Mertens' theorem) are available to control the density of the
-    sieved set
+  - The family admits character or frequency orthogonality relations to extract a
+    main diagonal term in the first moment
+  - A divisibility or multiplicative-energy lemma bounds the number of solutions to
+    a congruence in terms of pairwise GCDs
+  - Sieve estimates (e.g., Brun's sieve or Mertens' theorem) are available to control
+    the density of the sieved set
   failure_modes:
-  - If the GCD sum S(B) grows faster than |B| (e.g., when the support set contains many integers with
-    small prime factors), the second moment dominates and the method yields no improvement
-  - The method fails for composite moduli because orthogonality relations and kernel decay properties
-    are specific to prime moduli
-  - The parameter y must satisfy exp(log^eps N) <= y <= N^eps; outside this window, either density or
-    GCD control degrades, collapsing the optimization
+  - If the GCD sum S(B) grows faster than |B| (e.g., when the support set contains
+    many integers with small prime factors), the second moment dominates and the method
+    yields no improvement
+  - The method fails for composite moduli because orthogonality relations and kernel
+    decay properties are specific to prime moduli
+  - The parameter y must satisfy exp(log^eps N) <= y <= N^eps; outside this window,
+    either density or GCD control degrades, collapsing the optimization
 sources:
 - id: ARXIV-1810.05684
   title: Non vanishing of theta functions and sets of small multiplicative energy
@@ -173,6 +187,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

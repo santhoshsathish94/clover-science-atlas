@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-11485232
 kind: solved_problem
-title: A foundation model for clinical-grade computational pathology and rare cancers detection
+title: A foundation model for clinical-grade computational pathology and rare cancers
+  detection
 year: 2024
 streams:
 - ai-solved-science
@@ -12,159 +13,178 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 03780cba12aa0fb39bc42a87fcb59c88439d77a3596781df4e1306d0f9f37442
-one_sentence_insight: Scaling a self-supervised pathology foundation model to 1.5 million whole-slide
-  images produces embeddings general enough for a single pan-cancer detector to match or beat tissue-specific
-  clinical products, especially on rare cancers.
-the_trick: Train a 632-million-parameter Vision Transformer with DINO v.2 multiview self-supervised learning
-  on 1.5 million unlabeled H&E-stained whole-slide images, then freeze those embeddings entirely and train
-  only a lightweight weakly-supervised aggregator for each downstream task. This decouples representation
-  quality from task-specific labeling, so even tasks with very few labeled examples inherit rich morphological
-  features from the foundation model.
-counterfactual: Without million-image-scale self-supervised pretraining, a bespoke tissue-specific model
-  would need tens of thousands of labeled specimens per rare cancer type—data that simply does not exist
-  for NCI-defined rare cancers (fewer than 15 cases per 100,000 people per year). Prior models trained
-  on 30,000–400,000 WSIs or ImageNet-pretrained weights could not capture the full spectrum of tissue
-  morphology variation, causing detection to fail on rare or out-of-distribution cancer types.
+one_sentence_insight: Scaling a self-supervised pathology foundation model to 1.5
+  million whole-slide images produces embeddings general enough for a single pan-cancer
+  detector to match or beat tissue-specific clinical products, especially on rare
+  cancers.
+the_trick: Train a 632-million-parameter Vision Transformer with DINO v.2 multiview
+  self-supervised learning on 1.5 million unlabeled H&E-stained whole-slide images,
+  then freeze those embeddings entirely and train only a lightweight weakly-supervised
+  aggregator for each downstream task. This decouples representation quality from
+  task-specific labeling, so even tasks with very few labeled examples inherit rich
+  morphological features from the foundation model.
+counterfactual: Without million-image-scale self-supervised pretraining, a bespoke
+  tissue-specific model would need tens of thousands of labeled specimens per rare
+  cancer type—data that simply does not exist for NCI-defined rare cancers (fewer
+  than 15 cases per 100,000 people per year). Prior models trained on 30,000–400,000
+  WSIs or ImageNet-pretrained weights could not capture the full spectrum of tissue
+  morphology variation, causing detection to fail on rare or out-of-distribution cancer
+  types.
 enabling_conditions:
-- Access to approximately 1.5 million unlabeled H&E-stained whole-slide images from ~100,000 patients
-  at a single large cancer center (MSKCC)
-- DINO v.2 multiview self-supervised algorithm that requires no curated labels and scales efficiently
-  to large datasets
-- Sufficient GPU compute (multiple nodes) to train a 632M-parameter Vision Transformer at scale
-- Standardized tile extraction pipeline (×20 magnification, 0.5 mpp) converting variable-size WSIs into
-  uniform tile grids
-- Availability of specimen-level (not tile-level) labels for weakly-supervised downstream training, drastically
-  reducing annotation burden
+- Access to approximately 1.5 million unlabeled H&E-stained whole-slide images from
+  ~100,000 patients at a single large cancer center (MSKCC)
+- DINO v.2 multiview self-supervised algorithm that requires no curated labels and
+  scales efficiently to large datasets
+- Sufficient GPU compute (multiple nodes) to train a 632M-parameter Vision Transformer
+  at scale
+- Standardized tile extraction pipeline (×20 magnification, 0.5 mpp) converting variable-size
+  WSIs into uniform tile grids
+- Availability of specimen-level (not tile-level) labels for weakly-supervised downstream
+  training, drastically reducing annotation burden
 problem_structure:
-  objects: Whole-slide images (WSIs) decomposed into fixed-size tissue tiles; each tile mapped to a high-dimensional
-    embedding vector by a frozen foundation model; a slide-level aggregator combining tile embeddings
-    into a single diagnostic prediction.
-  unknown: A slide-level binary (or multi-class) cancer detection function that generalizes across many
-    tissue types and cancer variants—including rare ones—with minimal task-specific labeled data.
-  constraints: Rare cancers have fewer than 15 cases per 100,000 people per year, making bespoke labeled
-    training sets infeasible. Tiles from a single slide are exchangeable instances (multiple-instance
-    learning). Embeddings are frozen, so all task-specific learning is confined to the lightweight aggregator.
-    Training data comes from a single institution with limited scanner diversity.
-  objective: Maximize pan-cancer detection AUC across common and rare cancer types using a single frozen
-    foundation model with task-specific lightweight aggregators, matching or exceeding tissue-specific
-    specialist products.
-  regime: Large-scale pretraining regime (millions of unlabeled tiles) with few-shot or weakly-supervised
-    downstream adaptation; performance scales approximately log-linearly with model parameters and training
-    tile samples, with sub-log-linear diminishing returns on data scaling alone.
-  invariants: The frozen embedding space is invariant across downstream tasks—the same tile representation
-    serves all tissue types. The additive decomposition of slide-level scores from per-tile linear scores
-    (linearity of mean and dot product) holds regardless of slide size or tile count.
+  objects: Whole-slide images (WSIs) decomposed into fixed-size tissue tiles; each
+    tile mapped to a high-dimensional embedding vector by a frozen foundation model;
+    a slide-level aggregator combining tile embeddings into a single diagnostic prediction.
+  unknown: A slide-level binary (or multi-class) cancer detection function that generalizes
+    across many tissue types and cancer variants—including rare ones—with minimal
+    task-specific labeled data.
+  constraints: Rare cancers have fewer than 15 cases per 100,000 people per year,
+    making bespoke labeled training sets infeasible. Tiles from a single slide are
+    exchangeable instances (multiple-instance learning). Embeddings are frozen, so
+    all task-specific learning is confined to the lightweight aggregator. Training
+    data comes from a single institution with limited scanner diversity.
+  objective: Maximize pan-cancer detection AUC across common and rare cancer types
+    using a single frozen foundation model with task-specific lightweight aggregators,
+    matching or exceeding tissue-specific specialist products.
+  regime: Large-scale pretraining regime (millions of unlabeled tiles) with few-shot
+    or weakly-supervised downstream adaptation; performance scales approximately log-linearly
+    with model parameters and training tile samples, with sub-log-linear diminishing
+    returns on data scaling alone.
+  invariants: The frozen embedding space is invariant across downstream tasks—the
+    same tile representation serves all tissue types. The additive decomposition of
+    slide-level scores from per-tile linear scores (linearity of mean and dot product)
+    holds regardless of slide size or tile count.
 failed_attempts:
-- approach: Transfer learning from ImageNet-pretrained weights (natural-image foundation models applied
-    to histopathology)
+- approach: Transfer learning from ImageNet-pretrained weights (natural-image foundation
+    models applied to histopathology)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: ImageNet-pretrained features were learned on natural images rather than histopathology,
-    so they did not capture the specific morphological patterns of tissue, and performance degraded on
-    rare or out-of-distribution cancer types.
+  why_it_failed: ImageNet-pretrained features were learned on natural images rather
+    than histopathology, so they did not capture the specific morphological patterns
+    of tissue, and performance degraded on rare or out-of-distribution cancer types.
   span: s:006
-- approach: Tissue-specific specialist models (e.g., Paige Prostate, Paige Breast) trained on bespoke
-    labeled datasets per tissue type
+- approach: Tissue-specific specialist models (e.g., Paige Prostate, Paige Breast)
+    trained on bespoke labeled datasets per tissue type
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Each specialist model required tens of thousands of labeled specimens per tissue type
-    (e.g., 66,713 blocks for prostate alone) and could not generalize to rare histological variants it
-    was never trained on; for example, none were trained on hematolymphoid malignancies, so they could
-    not detect lymphoma in lymph node tissue at all.
+  why_it_failed: Each specialist model required tens of thousands of labeled specimens
+    per tissue type (e.g., 66,713 blocks for prostate alone) and could not generalize
+    to rare histological variants it was never trained on; for example, none were
+    trained on hematolymphoid malignancies, so they could not detect lymphoma in lymph
+    node tissue at all.
   span: s:021
 - approach: Prior pathology foundation models trained on 30,000–400,000 WSIs
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Existing pathology foundation models were trained on datasets orders of magnitude smaller
-    than natural-image foundation models (JFT-300M, LVD-142M), which meant their embeddings could not
-    reflect the full spectrum of tissue morphology variation needed for robust generalization across the
-    wide diversity of cancers, laboratory preparations, and scanner types encountered in real clinical
-    practice.
+  why_it_failed: Existing pathology foundation models were trained on datasets orders
+    of magnitude smaller than natural-image foundation models (JFT-300M, LVD-142M),
+    which meant their embeddings could not reflect the full spectrum of tissue morphology
+    variation needed for robust generalization across the wide diversity of cancers,
+    laboratory preparations, and scanner types encountered in real clinical practice.
   span: s:005
 operator_interface:
   requires:
-  - A large corpus of unlabeled instances from the target domain (orders of magnitude more than labeled
-    examples available)
-  - A task decomposition allowing instance-level feature extraction followed by a lightweight aggregation
-    step
-  - Sufficient domain diversity in the unlabeled corpus to cover the morphological or structural variation
-    of downstream tasks
+  - A large corpus of unlabeled instances from the target domain (orders of magnitude
+    more than labeled examples available)
+  - A task decomposition allowing instance-level feature extraction followed by a
+    lightweight aggregation step
+  - Sufficient domain diversity in the unlabeled corpus to cover the morphological
+    or structural variation of downstream tasks
   produces:
-  - A fixed-dimensional embedding space where downstream tasks with very few labeled examples can be solved
-    by training only a simple aggregator (linear or shallow) on frozen features
-  - Generalization to out-of-distribution and rare task variants not seen during any labeled training
-    phase
+  - A fixed-dimensional embedding space where downstream tasks with very few labeled
+    examples can be solved by training only a simple aggregator (linear or shallow)
+    on frozen features
+  - Generalization to out-of-distribution and rare task variants not seen during any
+    labeled training phase
   conflicts_with:
-  - Tasks requiring fine-grained spatial or relational reasoning that cannot be captured by tile-level
-    (local) embeddings aggregated without spatial context
-  - Domains where the unlabeled corpus is too narrow or homogeneous, causing embedding collapse or insufficient
-    feature diversity
+  - Tasks requiring fine-grained spatial or relational reasoning that cannot be captured
+    by tile-level (local) embeddings aggregated without spatial context
+  - Domains where the unlabeled corpus is too narrow or homogeneous, causing embedding
+    collapse or insufficient feature diversity
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Train a large-capacity self-supervised encoder on a massive unlabeled corpus to produce
-    a frozen, domain-general embedding space, then reduce every downstream task to a lightweight supervised
-    aggregation over those embeddings—eliminating the need for task-specific encoder training.
+  abstract_form: 'Train a large-capacity self-supervised encoder on a massive unlabeled
+    corpus to produce a frozen, domain-general embedding space, then reduce every
+    downstream task to a lightweight supervised aggregation over those embeddings—eliminating
+    the need for task-specific encoder training.
 
     '
-  before_state: 'A set of N downstream tasks, each requiring a bespoke model trained from scratch or via
-    transfer learning from a source domain mismatched to the target. Each task demands its own large labeled
-    dataset; rare tasks lack sufficient labels entirely.
+  before_state: 'A set of N downstream tasks, each requiring a bespoke model trained
+    from scratch or via transfer learning from a source domain mismatched to the target.
+    Each task demands its own large labeled dataset; rare tasks lack sufficient labels
+    entirely.
 
     '
-  obstacle: 'The labeled-data requirement for each task scales with task diversity and rarity, creating
-    a hard data bottleneck: rare or out-of-distribution tasks have too few labeled examples to train a
-    capable model, and prior foundation models trained on insufficiently diverse or too-small corpora
-    produce embeddings that fail to generalize across the full task spectrum.
+  obstacle: 'The labeled-data requirement for each task scales with task diversity
+    and rarity, creating a hard data bottleneck: rare or out-of-distribution tasks
+    have too few labeled examples to train a capable model, and prior foundation models
+    trained on insufficiently diverse or too-small corpora produce embeddings that
+    fail to generalize across the full task spectrum.
 
     '
-  transformation: '(1) Pretrain a high-capacity encoder E_θ on a large unlabeled corpus D_unlabeled via
-    a multiview self-supervised objective (contrastive learning over global and local views), capturing
-    the full structural variation of the domain without labels. (2) Freeze E_θ. (3) For each downstream
-    task T_i, extract frozen embeddings {E_θ(x_j)}_{j=1}^{M} for all instances, then train only a lightweight
-    aggregator A_φ (e.g., linear or shallow MLP) mapping pooled embeddings to task predictions using the
-    small available labeled set. The encoder''s capacity is amortized across all tasks; each task pays
-    only the aggregator''s parameter cost.
+  transformation: '(1) Pretrain a high-capacity encoder E_θ on a large unlabeled corpus
+    D_unlabeled via a multiview self-supervised objective (contrastive learning over
+    global and local views), capturing the full structural variation of the domain
+    without labels. (2) Freeze E_θ. (3) For each downstream task T_i, extract frozen
+    embeddings {E_θ(x_j)}_{j=1}^{M} for all instances, then train only a lightweight
+    aggregator A_φ (e.g., linear or shallow MLP) mapping pooled embeddings to task
+    predictions using the small available labeled set. The encoder''s capacity is
+    amortized across all tasks; each task pays only the aggregator''s parameter cost.
 
     '
-  invariant_exploited: 'The additive decomposition of a linear aggregator over frozen embeddings: w ·
-    (1/N) Σ e_i = (1/N) Σ (w · e_i), which makes the slide-level (or task-level) prediction a simple function
-    of per-instance features and keeps the aggregator''s optimization convex or near-convex. More broadly,
-    the invariant is that a sufficiently rich self-supervised representation encodes task-relevant structure
-    in a domain-agnostic latent space, so that task-specific decision boundaries can be learned with minimal
-    supervision.
+  invariant_exploited: 'The additive decomposition of a linear aggregator over frozen
+    embeddings: w · (1/N) Σ e_i = (1/N) Σ (w · e_i), which makes the slide-level (or
+    task-level) prediction a simple function of per-instance features and keeps the
+    aggregator''s optimization convex or near-convex. More broadly, the invariant
+    is that a sufficiently rich self-supervised representation encodes task-relevant
+    structure in a domain-agnostic latent space, so that task-specific decision boundaries
+    can be learned with minimal supervision.
 
     '
-  cost_paid: 'Massive upfront compute for self-supervised pretraining on ~1.5M instances (632M-parameter
-    ViT); embeddings are tile-level (local patches) rather than instance-level, requiring a separate aggregator
-    per task; performance scales approximately log-linearly with model size but sub-log-linearly with
-    additional training data, indicating diminishing returns from data alone without diversity gains;
-    the frozen encoder cannot adapt to tasks requiring fundamentally different feature extraction.
+  cost_paid: 'Massive upfront compute for self-supervised pretraining on ~1.5M instances
+    (632M-parameter ViT); embeddings are tile-level (local patches) rather than instance-level,
+    requiring a separate aggregator per task; performance scales approximately log-linearly
+    with model size but sub-log-linearly with additional training data, indicating
+    diminishing returns from data alone without diversity gains; the frozen encoder
+    cannot adapt to tasks requiring fundamentally different feature extraction.
 
     '
   preconditions:
-  - A large unlabeled corpus (≥10^5–10^6 instances) spanning the full structural diversity of the target
-    domain
-  - Downstream tasks must be decomposable into instance-level feature extraction followed by a pooling/aggregation
-    step (multiple-instance learning or similar)
-  - The self-supervised objective must be capable of capturing the domain's key structural variation (e.g.,
-    multiview contrastive learning for morphological data)
-  - Labeled downstream datasets must be small but non-empty (specimen-level or instance-level labels sufficient
-    for aggregator training)
+  - A large unlabeled corpus (≥10^5–10^6 instances) spanning the full structural diversity
+    of the target domain
+  - Downstream tasks must be decomposable into instance-level feature extraction followed
+    by a pooling/aggregation step (multiple-instance learning or similar)
+  - The self-supervised objective must be capable of capturing the domain's key structural
+    variation (e.g., multiview contrastive learning for morphological data)
+  - Labeled downstream datasets must be small but non-empty (specimen-level or instance-level
+    labels sufficient for aggregator training)
   failure_modes:
-  - If the unlabeled pretraining corpus lacks diversity (e.g., single-center, single-scanner data), embeddings
-    fail to generalize to out-of-distribution tasks despite large corpus size
-  - Tasks requiring fine-grained spatial or relational reasoning across distant instances cannot be solved
-    by local tile embeddings with simple aggregation
-  - Rare task variants with extremely few positive examples may still fall below the aggregator's learning
-    threshold even with rich embeddings
-  - Sub-log-linear data scaling means that simply adding more unlabeled instances without increasing diversity
-    yields diminishing embedding quality gains
-  - False negatives concentrate on instances with very small signal regions; false positives arise from
-    confusable near-boundary or artifact-laden instances—both failure modes are inherited by any aggregator
-    operating on frozen embeddings
+  - If the unlabeled pretraining corpus lacks diversity (e.g., single-center, single-scanner
+    data), embeddings fail to generalize to out-of-distribution tasks despite large
+    corpus size
+  - Tasks requiring fine-grained spatial or relational reasoning across distant instances
+    cannot be solved by local tile embeddings with simple aggregation
+  - Rare task variants with extremely few positive examples may still fall below the
+    aggregator's learning threshold even with rich embeddings
+  - Sub-log-linear data scaling means that simply adding more unlabeled instances
+    without increasing diversity yields diminishing embedding quality gains
+  - False negatives concentrate on instances with very small signal regions; false
+    positives arise from confusable near-boundary or artifact-laden instances—both
+    failure modes are inherited by any aggregator operating on frozen embeddings
 sources:
 - id: PMC-11485232
-  title: A foundation model for clinical-grade computational pathology and rare cancers detection
+  title: A foundation model for clinical-grade computational pathology and rare cancers
+    detection
   url: https://doi.org/10.1038/s41591-024-03141-0
 solves:
 - P-a-foundation-model-for-clinical-grade-computational-path
@@ -206,6 +226,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

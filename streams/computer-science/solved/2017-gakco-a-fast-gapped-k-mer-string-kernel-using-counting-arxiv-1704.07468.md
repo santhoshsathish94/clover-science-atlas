@@ -12,119 +12,139 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: fa731ca6604f1ed2b8f0449af0b78b4d9b51f77b73d623fc0cc429285acaac10
-one_sentence_insight: GaKCo replaces gkm-SVM's exponentially growing trie nodelists with a sort-and-count
-  strategy over cumulative mismatch profiles, making kernel computation independent of the dictionary-size
-  exponential.
-the_trick: 'Instead of traversing a trie and maintaining nodelists whose size grows as C(g,k)·(Σ−1)^M,
-  GaKCo groups all co-occurrence counting by a fixed number of mismatches m, removes m positions from
-  every g-mer, sorts the resulting (g−m)-mers lexicographically, and counts matches to build a cumulative
-  mismatch profile C_m. The exact mismatch profile N_m is then recovered from the cumulative profiles
-  via inclusion–exclusion subtraction: N_m = C_m − Σ_{j=0}^{m−1} C(m,j)·N_j, which is algebraically exact
-  and avoids any exponential enumeration.'
-counterfactual: Without the sort-and-count trick, the trie-based gkm-SVM must maintain a nodelist of size
-  η that grows as C(g,k)·(Σ−1)^M, which becomes exponential in the number of allowed mismatches M and
-  the dictionary size Σ, dominating the overall time cost as O(η·u·N²) and rendering the method impractical
-  for large dictionaries or high mismatch tolerances.
+one_sentence_insight: GaKCo replaces gkm-SVM's exponentially growing trie nodelists
+  with a sort-and-count strategy over cumulative mismatch profiles, making kernel
+  computation independent of the dictionary-size exponential.
+the_trick: 'Instead of traversing a trie and maintaining nodelists whose size grows
+  as C(g,k)·(Σ−1)^M, GaKCo groups all co-occurrence counting by a fixed number of
+  mismatches m, removes m positions from every g-mer, sorts the resulting (g−m)-mers
+  lexicographically, and counts matches to build a cumulative mismatch profile C_m.
+  The exact mismatch profile N_m is then recovered from the cumulative profiles via
+  inclusion–exclusion subtraction: N_m = C_m − Σ_{j=0}^{m−1} C(m,j)·N_j, which is
+  algebraically exact and avoids any exponential enumeration.'
+counterfactual: Without the sort-and-count trick, the trie-based gkm-SVM must maintain
+  a nodelist of size η that grows as C(g,k)·(Σ−1)^M, which becomes exponential in
+  the number of allowed mismatches M and the dictionary size Σ, dominating the overall
+  time cost as O(η·u·N²) and rendering the method impractical for large dictionaries
+  or high mismatch tolerances.
 enabling_conditions:
-- The mismatch profile N_m can be exactly recovered from cumulative profiles C_m via inclusion–exclusion,
-  so no information is lost by the sort-and-count shortcut.
-- Each C_m computation is independent across mismatch levels m, enabling straightforward parallelization.
-- The kernel is a weighted sum K = Σ N_m · h_m, so recovering each N_m individually is sufficient to assemble
-  the full kernel matrix.
+- The mismatch profile N_m can be exactly recovered from cumulative profiles C_m via
+  inclusion–exclusion, so no information is lost by the sort-and-count shortcut.
+- Each C_m computation is independent across mismatch levels m, enabling straightforward
+  parallelization.
+- The kernel is a weighted sum K = Σ N_m · h_m, so recovering each N_m individually
+  is sufficient to assemble the full kernel matrix.
 problem_structure:
-  objects: Sets of gapped k-mer strings (g-mers) extracted from biological or text sequences, organized
-    into a mismatch-profile matrix N_m(x, x′) counting g-mer pairs at exact Hamming distance m between
-    sequence pairs.
-  unknown: The exact mismatch profile N_m(x, x′) for all sequence pairs and all mismatch levels m ∈ {0,
-    …, M}, from which the kernel matrix K is assembled as a weighted sum.
-  constraints: The number of possible g-mers at distance ≤ M from any given g-mer is C(g,k)·(Σ−1)^M, which
-    grows exponentially in M and dictionary size Σ; the total number of unique g-mers u is bounded by
-    the dataset size but can still be very large.
-  objective: Compute the full kernel matrix K for all N sequence pairs in time that scales polynomially
-    (not exponentially) with M and Σ, while producing identical kernel values to the trie-based gkm-SVM.
-  regime: Large-dictionary (Σ ≥ 20, e.g., protein sequences), moderate-to-high mismatch tolerance (M ≥
-    4), and large sequence counts N (thousands to millions), where the trie nodelist size η dominates
-    runtime.
-  invariants: The kernel function K = Σ_{m=0}^{M} N_m · h_m with h_m = C(g−m, k) is identical regardless
-    of computation method; the cumulative profiles C_m and exact profiles N_m are linked by a deterministic
-    inclusion–exclusion identity that preserves all information.
+  objects: Sets of gapped k-mer strings (g-mers) extracted from biological or text
+    sequences, organized into a mismatch-profile matrix N_m(x, x′) counting g-mer
+    pairs at exact Hamming distance m between sequence pairs.
+  unknown: The exact mismatch profile N_m(x, x′) for all sequence pairs and all mismatch
+    levels m ∈ {0, …, M}, from which the kernel matrix K is assembled as a weighted
+    sum.
+  constraints: The number of possible g-mers at distance ≤ M from any given g-mer
+    is C(g,k)·(Σ−1)^M, which grows exponentially in M and dictionary size Σ; the total
+    number of unique g-mers u is bounded by the dataset size but can still be very
+    large.
+  objective: Compute the full kernel matrix K for all N sequence pairs in time that
+    scales polynomially (not exponentially) with M and Σ, while producing identical
+    kernel values to the trie-based gkm-SVM.
+  regime: Large-dictionary (Σ ≥ 20, e.g., protein sequences), moderate-to-high mismatch
+    tolerance (M ≥ 4), and large sequence counts N (thousands to millions), where
+    the trie nodelist size η dominates runtime.
+  invariants: The kernel function K = Σ_{m=0}^{M} N_m · h_m with h_m = C(g−m, k) is
+    identical regardless of computation method; the cumulative profiles C_m and exact
+    profiles N_m are linked by a deterministic inclusion–exclusion identity that preserves
+    all information.
 failed_attempts:
 - approach: Trie-based depth-first traversal with nodelist maintenance (gkm-SVM)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: At each trie leafnode, gkm-SVM maintains a nodelist of all g-mers within Hamming distance
-    M, whose size η is upper-bounded by C(g,k)·(Σ−1)^M and grows exponentially with M and dictionary size
-    Σ, making the dominant time term O(η·u·N²) intractable for large Σ or M.
+  why_it_failed: At each trie leafnode, gkm-SVM maintains a nodelist of all g-mers
+    within Hamming distance M, whose size η is upper-bounded by C(g,k)·(Σ−1)^M and
+    grows exponentially with M and dictionary size Σ, making the dominant time term
+    O(η·u·N²) intractable for large Σ or M.
   span: s:028
 - approach: Trie-based gkm-SVM applied to protein classification (SCOP 1.34, Σ=20)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: For a protein dataset with only 3312 sequences and a dictionary of size 20, gkm-SVM required
-    over 5 hours to compute the kernel matrix, because the nodelist size η grew large enough that the
-    η·u·N² term dominated, scaling superlinearly with both dataset size and dictionary size.
+  why_it_failed: For a protein dataset with only 3312 sequences and a dictionary of
+    size 20, gkm-SVM required over 5 hours to compute the kernel matrix, because the
+    nodelist size η grew large enough that the η·u·N² term dominated, scaling superlinearly
+    with both dataset size and dictionary size.
   span: s:005
 operator_interface:
   requires:
-  - A finite set of fixed-length symbolic strings (sequences) over a discrete alphabet of size Sigma
-  - A user-specified pattern length g, match length k, and maximum allowed mismatches M = g - k
+  - A finite set of fixed-length symbolic strings (sequences) over a discrete alphabet
+    of size Sigma
+  - A user-specified pattern length g, match length k, and maximum allowed mismatches
+    M = g - k
   - A kernel weight function h_m mapping each mismatch level m to a scalar weight
   produces:
-  - A symmetric kernel matrix K of size N x N where N is the number of input strings, computed in time
-    O(c_gk * (g*N*l + z*N^2)) with c_gk = sum_{m=0}^{M} C(g,m) and z the number of repeated (g-m)-mers
-  - Exact mismatch profiles N_m for each m in {0,...,M}, recoverable via inclusion-exclusion from cumulative
-    profiles C_m
+  - A symmetric kernel matrix K of size N x N where N is the number of input strings,
+    computed in time O(c_gk * (g*N*l + z*N^2)) with c_gk = sum_{m=0}^{M} C(g,m) and
+    z the number of repeated (g-m)-mers
+  - Exact mismatch profiles N_m for each m in {0,...,M}, recoverable via inclusion-exclusion
+    from cumulative profiles C_m
   conflicts_with:
-  - When Sigma is very small and M is small, the overhead of sorting and inclusion-exclusion exceeds the
-    trie-based alternative whose nodelist does not explode
-  - When downstream SVM or model training dominates total runtime, the kernel speedup yields diminishing
-    end-to-end gains
+  - When Sigma is very small and M is small, the overhead of sorting and inclusion-exclusion
+    exceeds the trie-based alternative whose nodelist does not explode
+  - When downstream SVM or model training dominates total runtime, the kernel speedup
+    yields diminishing end-to-end gains
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Replace an exponentially-branching tree traversal over a combinatorial neighborhood
-    with a flat sort-and-count strategy decomposed by mismatch level, recovering exact per-level counts
-    from cumulative counts via inclusion-exclusion subtraction.
+  abstract_form: 'Replace an exponentially-branching tree traversal over a combinatorial
+    neighborhood with a flat sort-and-count strategy decomposed by mismatch level,
+    recovering exact per-level counts from cumulative counts via inclusion-exclusion
+    subtraction.
 
     '
-  before_state: 'A trie data structure encoding all unique patterns of length g from a dataset, where
-    each leafnode maintains a nodelist of all patterns within Hamming distance M, whose size grows as
-    C(g,k)*(Sigma-1)^M — exponential in M and alphabet size Sigma.
+  before_state: 'A trie data structure encoding all unique patterns of length g from
+    a dataset, where each leafnode maintains a nodelist of all patterns within Hamming
+    distance M, whose size grows as C(g,k)*(Sigma-1)^M — exponential in M and alphabet
+    size Sigma.
 
     '
-  obstacle: 'The nodelist size eta at each trie leafnode grows exponentially with the number of allowed
-    mismatches M and the alphabet size Sigma, making the total kernel computation time O(eta * u * N^2)
-    dominated by the exponentially large nodelist traversal.
+  obstacle: 'The nodelist size eta at each trie leafnode grows exponentially with
+    the number of allowed mismatches M and the alphabet size Sigma, making the total
+    kernel computation time O(eta * u * N^2) dominated by the exponentially large
+    nodelist traversal.
 
     '
-  transformation: '(1) Extract all g-mers into a flat array. (2) For each mismatch level m from 0 to M,
-    delete m positions from every g-mer across all C(g,m) position subsets, sort the resulting (g-m)-mers
-    lexicographically, and count co-occurrences to build a cumulative mismatch profile C_m. (3) Recover
-    the exact mismatch profile N_m from C_m by inclusion-exclusion: N_m = C_m - sum_{j<m} C(m,j)*N_j.
-    (4) Assemble the kernel as K = sum_m N_m * h_m.
+  transformation: '(1) Extract all g-mers into a flat array. (2) For each mismatch
+    level m from 0 to M, delete m positions from every g-mer across all C(g,m) position
+    subsets, sort the resulting (g-m)-mers lexicographically, and count co-occurrences
+    to build a cumulative mismatch profile C_m. (3) Recover the exact mismatch profile
+    N_m from C_m by inclusion-exclusion: N_m = C_m - sum_{j<m} C(m,j)*N_j. (4) Assemble
+    the kernel as K = sum_m N_m * h_m.
 
     '
-  invariant_exploited: 'The inclusion-exclusion identity: the cumulative count C_m (pairs within distance
-    <= m) overcounts exact-distance-m pairs by exactly the sum of lower-level exact counts weighted by
-    binomial coefficients, enabling exact recovery of N_m from C_m without explicit enumeration of the
-    exponentially large neighborhood.
+  invariant_exploited: 'The inclusion-exclusion identity: the cumulative count C_m
+    (pairs within distance <= m) overcounts exact-distance-m pairs by exactly the
+    sum of lower-level exact counts weighted by binomial coefficients, enabling exact
+    recovery of N_m from C_m without explicit enumeration of the exponentially large
+    neighborhood.
 
     '
-  cost_paid: 'C(g,m) independent sort-and-count passes per mismatch level m, yielding total time O(c_gk
-    * (g*N*l + z*N^2)) where c_gk = sum_{m=0}^{M} C(g,m); this replaces the exponential-in-M nodelist
-    cost with a polynomial-in-C(g,m) cost that is tractable for moderate g and M.
+  cost_paid: 'C(g,m) independent sort-and-count passes per mismatch level m, yielding
+    total time O(c_gk * (g*N*l + z*N^2)) where c_gk = sum_{m=0}^{M} C(g,m); this replaces
+    the exponential-in-M nodelist cost with a polynomial-in-C(g,m) cost that is tractable
+    for moderate g and M.
 
     '
   preconditions:
-  - The kernel function must be expressible as a weighted sum of exact mismatch profiles N_m for m = 0..M
-  - The alphabet Sigma and pattern length g must be small enough that C(g,M) position-subset enumerations
-    remain feasible
-  - The dominant cost must be kernel matrix computation rather than downstream model training
+  - The kernel function must be expressible as a weighted sum of exact mismatch profiles
+    N_m for m = 0..M
+  - The alphabet Sigma and pattern length g must be small enough that C(g,M) position-subset
+    enumerations remain feasible
+  - The dominant cost must be kernel matrix computation rather than downstream model
+    training
   failure_modes:
-  - When Sigma is very small (e.g., 5) and M is small, the trie nodelist does not explode and the trie-based
-    method is faster due to lower constant factors
-  - When M is large relative to g, the C(g,m) factor grows combinatorially, negating the advantage over
-    trie traversal
-  - When downstream model training dominates runtime, kernel computation speedup yields negligible end-to-end
-    improvement
+  - When Sigma is very small (e.g., 5) and M is small, the trie nodelist does not
+    explode and the trie-based method is faster due to lower constant factors
+  - When M is large relative to g, the C(g,m) factor grows combinatorially, negating
+    the advantage over trie traversal
+  - When downstream model training dominates runtime, kernel computation speedup yields
+    negligible end-to-end improvement
 sources:
 - id: ARXIV-1704.07468
   title: 'GaKCo: a Fast GApped k-mer string Kernel using COunting'
@@ -169,6 +189,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

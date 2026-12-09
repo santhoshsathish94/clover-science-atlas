@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2035607724
 kind: solved_problem
-title: High-quality electron beams from a laser wakefield accelerator using plasma-channel guiding
+title: High-quality electron beams from a laser wakefield accelerator using plasma-channel
+  guiding
 year: 2004
 streams:
 - physics
@@ -12,123 +13,151 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6693a037a3a55e41f32cf9980aa5db6457e80642aefee1ec61186f7ea90a9421
-one_sentence_insight: A pre-formed parabolic plasma channel guides an intense laser pulse over ten Rayleigh
-  lengths, enabling quasi-monoenergetic electron bunches with 100% energy spread and 3 mrad divergence.
-the_trick: An ignitor-heater pulse sequence fired 500 ps before the drive pulse carves a parabolic density
-  depletion in a supersonic gas jet, creating a waveguide whose transverse profile matches the Gaussian
-  laser mode. This matched channel confines the drive pulse over ten Rayleigh lengths (2.4 mm) instead
-  of a few hundred microns, sustaining the plasma wake long enough for electrons to reach the dephasing
-  length and emerge as a narrow-energy-spread bunch.
-counterfactual: Without the channel, the drive pulse diffracts after roughly one Rayleigh length (~200
-  µm), producing only low-energy, exponentially distributed electrons with divergences exceeding 50 mrad
-  and no spectral peak. The laser intensity drops below the threshold needed to trap and accelerate electrons
-  before they can gain significant energy.
+one_sentence_insight: A pre-formed parabolic plasma channel guides an intense laser
+  pulse over ten Rayleigh lengths, enabling quasi-monoenergetic electron bunches with
+  100% energy spread and 3 mrad divergence.
+the_trick: An ignitor-heater pulse sequence fired 500 ps before the drive pulse carves
+  a parabolic density depletion in a supersonic gas jet, creating a waveguide whose
+  transverse profile matches the Gaussian laser mode. This matched channel confines
+  the drive pulse over ten Rayleigh lengths (2.4 mm) instead of a few hundred microns,
+  sustaining the plasma wake long enough for electrons to reach the dephasing length
+  and emerge as a narrow-energy-spread bunch.
+counterfactual: Without the channel, the drive pulse diffracts after roughly one Rayleigh
+  length (~200 µm), producing only low-energy, exponentially distributed electrons
+  with divergences exceeding 50 mrad and no spectral peak. The laser intensity drops
+  below the threshold needed to trap and accelerate electrons before they can gain
+  significant energy.
 enabling_conditions:
-- Supersonic gas jet providing a stable, repeatable hydrogen density target for channel formation
-- Ignitor-heater pulse sequence with precise 500 ps delay to sculpt a parabolic density depletion matched
-  to the laser spot size
-- Drive laser intensity at or above 10^19 W/cm² to excite large-amplitude nonlinear wakefields capable
-  of electron injection and trapping
-- Channel depth tuned so the parabolic density profile matches the Gaussian laser mode, enabling distortion-free
-  guided propagation
+- Supersonic gas jet providing a stable, repeatable hydrogen density target for channel
+  formation
+- Ignitor-heater pulse sequence with precise 500 ps delay to sculpt a parabolic density
+  depletion matched to the laser spot size
+- Drive laser intensity at or above 10^19 W/cm² to excite large-amplitude nonlinear
+  wakefields capable of electron injection and trapping
+- Channel depth tuned so the parabolic density profile matches the Gaussian laser
+  mode, enabling distortion-free guided propagation
 problem_structure:
-  objects: A relativistically intense Gaussian laser pulse, a cylindrical plasma with tunable parabolic
-    transverse density profile, and the electron population injected into the plasma wake.
-  unknown: The maximum electron energy, energy spread, and beam divergence achievable over a propagation
-    distance exceeding the Rayleigh length of the drive laser.
-  constraints: The laser must maintain sufficient intensity over many Rayleigh lengths to drive a large-amplitude
-    wake; the plasma density must be high enough (~10^19 cm⁻³) for strong wakefields but low enough to
-    avoid premature dephasing; the channel profile must match the laser mode to avoid distortion.
-  objective: Produce quasi-monoenergetic electron bunches with narrow energy spread and low divergence
-    by sustaining laser-driven wakefield acceleration over distances far exceeding the diffraction length.
-  regime: Relativistic laser-plasma regime at intensities ~10^19 W/cm², plasma densities ~10^19 cm⁻³,
-    propagation lengths of several millimeters (ten Rayleigh lengths), and electron energies in the 50–150
-    MeV range.
-  invariants: The parabolic channel profile provides a transverse restoring force that preserves the Gaussian
-    laser mode shape; the total charge in the trapped bunch is set by the injection volume and plasma
-    density; the dephasing length scales inversely with the square of the plasma density.
+  objects: A relativistically intense Gaussian laser pulse, a cylindrical plasma with
+    tunable parabolic transverse density profile, and the electron population injected
+    into the plasma wake.
+  unknown: The maximum electron energy, energy spread, and beam divergence achievable
+    over a propagation distance exceeding the Rayleigh length of the drive laser.
+  constraints: The laser must maintain sufficient intensity over many Rayleigh lengths
+    to drive a large-amplitude wake; the plasma density must be high enough (~10^19
+    cm⁻³) for strong wakefields but low enough to avoid premature dephasing; the channel
+    profile must match the laser mode to avoid distortion.
+  objective: Produce quasi-monoenergetic electron bunches with narrow energy spread
+    and low divergence by sustaining laser-driven wakefield acceleration over distances
+    far exceeding the diffraction length.
+  regime: Relativistic laser-plasma regime at intensities ~10^19 W/cm², plasma densities
+    ~10^19 cm⁻³, propagation lengths of several millimeters (ten Rayleigh lengths),
+    and electron energies in the 50–150 MeV range.
+  invariants: The parabolic channel profile provides a transverse restoring force
+    that preserves the Gaussian laser mode shape; the total charge in the trapped
+    bunch is set by the injection volume and plasma density; the dephasing length
+    scales inversely with the square of the plasma density.
 failed_attempts:
 - approach: Relativistic self-focusing in self-modulated wakefield regimes
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Relativistic self-focusing is highly unstable and produces large shot-to-shot fluctuations,
-    making it impossible to reliably guide the laser over distances exceeding the Rayleigh length.
+  why_it_failed: Relativistic self-focusing is highly unstable and produces large
+    shot-to-shot fluctuations, making it impossible to reliably guide the laser over
+    distances exceeding the Rayleigh length.
   span: s:002
 - approach: Increasing laser spot size to extend the Rayleigh length
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Extending the Rayleigh length by enlarging the spot size requires ever-greater laser
-    power, yet this approach still yielded only a few hundred microns of useful propagation before diffraction
-    destroyed the drive pulse.
+  why_it_failed: Extending the Rayleigh length by enlarging the spot size requires
+    ever-greater laser power, yet this approach still yielded only a few hundred microns
+    of useful propagation before diffraction destroyed the drive pulse.
   span: s:002
 - approach: Plasma channel guiding at sub-relativistic intensities
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Previous demonstrations of plasma channel guiding were limited to input intensities below
-    2×10^17 W/cm², which is too low to trap and accelerate electrons to high energies in the nonlinear
-    wakefield regime.
+  why_it_failed: Previous demonstrations of plasma channel guiding were limited to
+    input intensities below 2×10^17 W/cm², which is too low to trap and accelerate
+    electrons to high energies in the nonlinear wakefield regime.
   span: s:003
 operator_interface:
   requires:
-  - A medium whose natural transverse mode is a Gaussian beam with a finite Rayleigh length Z_R
-  - Ability to pre-form a parabolic density depletion in the medium before the main pulse arrives
+  - A medium whose natural transverse mode is a Gaussian beam with a finite Rayleigh
+    length Z_R
+  - Ability to pre-form a parabolic density depletion in the medium before the main
+    pulse arrives
   - A secondary pulse pair (ignitor + heater) with independent timing and energy control
-  - The medium must support a collective wave mode that can be driven by the guided pulse
+  - The medium must support a collective wave mode that can be driven by the guided
+    pulse
   produces:
   - Guided propagation over distances >> Z_R with preserved transverse mode profile
   - Sustained coherent wave excitation over the extended propagation length
   - Narrow-spectrum output from a previously broad-spectrum process
   conflicts_with:
   - Input intensity far exceeding the self-focusing threshold, causing spot-size leakage
-  - Pointing jitter between guide-formation pulses and drive pulse, degrading mode overlap
-  - Media where the parabolic depletion cannot be pre-formed or is destroyed by the drive pulse
+  - Pointing jitter between guide-formation pulses and drive pulse, degrading mode
+    overlap
+  - Media where the parabolic depletion cannot be pre-formed or is destroyed by the
+    drive pulse
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Pre-form a parabolic transverse density depletion in a propagation medium so that a
-    Gaussian-like excitation is guided over distances far exceeding its natural diffraction length, enabling
-    sustained coherent interaction with a collective wave mode.
+  abstract_form: 'Pre-form a parabolic transverse density depletion in a propagation
+    medium so that a Gaussian-like excitation is guided over distances far exceeding
+    its natural diffraction length, enabling sustained coherent interaction with a
+    collective wave mode.
 
     '
-  before_state: 'A localized excitation (laser pulse, particle beam, or wave packet) propagating in a
-    uniform medium, whose transverse profile diffracts or spreads over a characteristic length Z_R, limiting
-    the interaction distance with the medium''s collective response.
+  before_state: 'A localized excitation (laser pulse, particle beam, or wave packet)
+    propagating in a uniform medium, whose transverse profile diffracts or spreads
+    over a characteristic length Z_R, limiting the interaction distance with the medium''s
+    collective response.
 
     '
-  obstacle: 'The excitation''s natural diffraction length Z_R is orders of magnitude shorter than the
-    propagation distance required to accumulate sufficient energy transfer from the medium''s collective
-    wave, so the interaction terminates before the desired energy scale is reached.
+  obstacle: 'The excitation''s natural diffraction length Z_R is orders of magnitude
+    shorter than the propagation distance required to accumulate sufficient energy
+    transfer from the medium''s collective wave, so the interaction terminates before
+    the desired energy scale is reached.
 
     '
-  transformation: 'Pre-ionize and shock a cylindrical region of the medium to create a parabolic radial
-    density profile Δn(r) = −αr², whose transverse restoring force exactly matches the Gaussian mode of
-    the excitation, converting free-space diffraction into guided propagation over ~10 Z_R.
+  transformation: 'Pre-ionize and shock a cylindrical region of the medium to create
+    a parabolic radial density profile Δn(r) = −αr², whose transverse restoring force
+    exactly matches the Gaussian mode of the excitation, converting free-space diffraction
+    into guided propagation over ~10 Z_R.
 
     '
-  invariant_exploited: 'The parabolic density profile supports a Gaussian eigenmode with identical spot
-    size at all propagation distances — the second moment of the transverse intensity is invariant under
-    propagation, analogous to a matched mode in a graded-index waveguide.
+  invariant_exploited: 'The parabolic density profile supports a Gaussian eigenmode
+    with identical spot size at all propagation distances — the second moment of the
+    transverse intensity is invariant under propagation, analogous to a matched mode
+    in a graded-index waveguide.
 
     '
-  cost_paid: 'Two auxiliary pulses (ignitor + heater) fired ~500 ps before the main pulse, consuming ~20%
-    of the main pulse energy at <5% of its peak power; precise timing and mode-matching tuning required;
-    channel quality degrades if the medium is inhomogeneous or if the depletion depth α is mistuned relative
-    to the mode spot size.
+  cost_paid: 'Two auxiliary pulses (ignitor + heater) fired ~500 ps before the main
+    pulse, consuming ~20% of the main pulse energy at <5% of its peak power; precise
+    timing and mode-matching tuning required; channel quality degrades if the medium
+    is inhomogeneous or if the depletion depth α is mistuned relative to the mode
+    spot size.
 
     '
   preconditions:
-  - The medium must be ionizable or deformable to create a controlled parabolic density perturbation
-  - The excitation wavelength and spot size must be known so the channel depth α can be matched to the
-    Gaussian mode
-  - The auxiliary pulse pair must be temporally and spatially controllable relative to the main pulse
-  - The medium must support a coherent collective wave that the guided excitation can drive
+  - The medium must be ionizable or deformable to create a controlled parabolic density
+    perturbation
+  - The excitation wavelength and spot size must be known so the channel depth α can
+    be matched to the Gaussian mode
+  - The auxiliary pulse pair must be temporally and spatially controllable relative
+    to the main pulse
+  - The medium must support a coherent collective wave that the guided excitation
+    can drive
   failure_modes:
-  - Pointing jitter between guide-formation and drive pulses causes mode mismatch and leakage
-  - Input intensity far above the self-focusing threshold causes the spot to enlarge and escape the channel
-  - If the parabolic depletion depth α is mistuned, the mode distorts and guiding degrades over distance
-  - Inhomogeneities in the medium destroy the parabolic profile, reverting to diffraction-limited propagation
+  - Pointing jitter between guide-formation and drive pulses causes mode mismatch
+    and leakage
+  - Input intensity far above the self-focusing threshold causes the spot to enlarge
+    and escape the channel
+  - If the parabolic depletion depth α is mistuned, the mode distorts and guiding
+    degrades over distance
+  - Inhomogeneities in the medium destroy the parabolic profile, reverting to diffraction-limited
+    propagation
 sources:
 - id: W2035607724
-  title: High-quality electron beams from a laser wakefield accelerator using plasma-channel guiding
+  title: High-quality electron beams from a laser wakefield accelerator using plasma-channel
+    guiding
   url: https://doi.org/10.1038/nature02900
 solves:
 - P-high-quality-electron-beams-from-a-laser-wakefield-accel
@@ -173,6 +202,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

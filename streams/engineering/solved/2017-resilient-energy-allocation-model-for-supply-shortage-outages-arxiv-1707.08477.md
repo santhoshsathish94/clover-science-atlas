@@ -12,129 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 791bab990520b25ecd4e474eea66f5fe1ba71bcf4d9acf8d2b8bea1a09b02723
-one_sentence_insight: When distributed generators cannot cover a supply shortage, a pure cost-minimizing
-  dispatch collapses to minimum output, destroying resilience.
-the_trick: Relax the hard market-clearing equality (supply equals demand) to an inequality (supply less
-  than or equal to demand), then add a second objective—maximizing total generated energy—and regularize
-  both into a single convex multi-objective problem weighted by a tunable parameter λ ∈ [0, 1]. This preserves
-  convexity and global optimality while letting the distribution utility sweep a Pareto frontier from
-  pure resilience to pure cost minimization.
-counterfactual: 'Without the relaxed inequality and dual objective, the monotonically increasing cost
-  functions create a perverse incentive: minimizing cost drives every participant to its minimum output,
-  leaving the shortage almost entirely unmitigated and rendering the interruptible load program useless
-  during emergencies.'
+one_sentence_insight: When distributed generators cannot cover a supply shortage,
+  a pure cost-minimizing dispatch collapses to minimum output, destroying resilience.
+the_trick: Relax the hard market-clearing equality (supply equals demand) to an inequality
+  (supply less than or equal to demand), then add a second objective—maximizing total
+  generated energy—and regularize both into a single convex multi-objective problem
+  weighted by a tunable parameter λ ∈ [0, 1]. This preserves convexity and global
+  optimality while letting the distribution utility sweep a Pareto frontier from pure
+  resilience to pure cost minimization.
+counterfactual: 'Without the relaxed inequality and dual objective, the monotonically
+  increasing cost functions create a perverse incentive: minimizing cost drives every
+  participant to its minimum output, leaving the shortage almost entirely unmitigated
+  and rendering the interruptible load program useless during emergencies.'
 enabling_conditions:
-- Each participant's cost function is continuous, twice differentiable, monotonically increasing, and
-  convex in dispatched energy
-- Every participant has a strictly positive minimum generation bound (P_i^min > 0), guaranteeing a non-empty
-  feasible set under the relaxed constraint
+- Each participant's cost function is continuous, twice differentiable, monotonically
+  increasing, and convex in dispatched energy
+- Every participant has a strictly positive minimum generation bound (P_i^min > 0),
+  guaranteeing a non-empty feasible set under the relaxed constraint
 - The shortage magnitude is treated as a known exogenous variable
-- The combined objective remains convex because the resilience term is linear and each cost term is convex
+- The combined objective remains convex because the resilience term is linear and
+  each cost term is convex
 problem_structure:
-  objects: A set of N distributed generation participants, each with a convex monotonically increasing
-    cost function C_i(e_i, θ_i), a minimum power output P_i^min, a maximum power output P_i^max, and a
-    dispatch duration T. The aggregate shortage ē is an exogenous scalar.
-  unknown: The dispatch vector (ē_1, ē_2, ..., ē_N) specifying how much average power each participant
-    should generate over duration T.
-  constraints: Box constraints P_i^min ≤ ē_i/T ≤ P_i^max for each participant i. The relaxed market-clearing
-    inequality Σ ē_i ≤ ē replaces the hard equality. The feasible set is guaranteed non-empty because
-    setting all ē_i = T·P_i^min always satisfies the inequality.
-  objective: A regularized convex combination min λ Σ C_i(ē_i, θ_i) − (1−λ) Σ ē_i, where λ ∈ [0,1] trades
-    off cost minimization against resilience (total energy maximization).
-  regime: Supply-shortage emergency regime where aggregate maximum capacity T·Σ P_i^max is strictly less
-    than the shortage ē, making the standard equality-constrained problem infeasible.
-  invariants: Convexity of the combined objective is preserved for all λ ∈ [0,1]. The Pareto frontier
-    traced by varying λ connects the pure-cost extreme (all at P_i^min) to the pure-resilience extreme
-    (all at P_i^max or capped by ē).
+  objects: A set of N distributed generation participants, each with a convex monotonically
+    increasing cost function C_i(e_i, θ_i), a minimum power output P_i^min, a maximum
+    power output P_i^max, and a dispatch duration T. The aggregate shortage ē is an
+    exogenous scalar.
+  unknown: The dispatch vector (ē_1, ē_2, ..., ē_N) specifying how much average power
+    each participant should generate over duration T.
+  constraints: Box constraints P_i^min ≤ ē_i/T ≤ P_i^max for each participant i. The
+    relaxed market-clearing inequality Σ ē_i ≤ ē replaces the hard equality. The feasible
+    set is guaranteed non-empty because setting all ē_i = T·P_i^min always satisfies
+    the inequality.
+  objective: A regularized convex combination min λ Σ C_i(ē_i, θ_i) − (1−λ) Σ ē_i,
+    where λ ∈ [0,1] trades off cost minimization against resilience (total energy
+    maximization).
+  regime: Supply-shortage emergency regime where aggregate maximum capacity T·Σ P_i^max
+    is strictly less than the shortage ē, making the standard equality-constrained
+    problem infeasible.
+  invariants: Convexity of the combined objective is preserved for all λ ∈ [0,1].
+    The Pareto frontier traced by varying λ connects the pure-cost extreme (all at
+    P_i^min) to the pure-resilience extreme (all at P_i^max or capped by ē).
 failed_attempts:
-- approach: Standard optimal dispatch with hard equality market-clearing constraint (supply equals demand)
+- approach: Standard optimal dispatch with hard equality market-clearing constraint
+    (supply equals demand)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The equality constraint Σ ē_i = ē is feasible only when T·Σ P_i^max ≥ ē, but during real
-    supply shortage outages the aggregate distributed generation capacity falls short of the demand gap,
-    making the feasible set empty and the problem unsolvable.
+  why_it_failed: The equality constraint Σ ē_i = ē is feasible only when T·Σ P_i^max
+    ≥ ē, but during real supply shortage outages the aggregate distributed generation
+    capacity falls short of the demand gap, making the feasible set empty and the
+    problem unsolvable.
   span: s:024
-- approach: Relaxing the equality to an inequality but retaining only the cost-minimization objective
+- approach: Relaxing the equality to an inequality but retaining only the cost-minimization
+    objective
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Under the relaxed inequality constraint, monotonically increasing cost functions create
-    a perverse incentive where minimizing cost drives every participant to its minimum power output P_i^min,
-    which maximally worsens the shortage rather than mitigating it.
+  why_it_failed: Under the relaxed inequality constraint, monotonically increasing
+    cost functions create a perverse incentive where minimizing cost drives every
+    participant to its minimum power output P_i^min, which maximally worsens the shortage
+    rather than mitigating it.
   span: s:030
-- approach: Prior demand response programs focused on incentive-based or time-based profit and social
-    welfare optimization
+- approach: Prior demand response programs focused on incentive-based or time-based
+    profit and social welfare optimization
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing demand response literature targets profit and social welfare under business-as-usual
-    conditions where supply meets demand, and does not address how to allocate generation when supply
-    is structurally insufficient during emergencies.
+  why_it_failed: Existing demand response literature targets profit and social welfare
+    under business-as-usual conditions where supply meets demand, and does not address
+    how to allocate generation when supply is structurally insufficient during emergencies.
   span: s:012
 operator_interface:
   requires:
-  - A set of agents each with a C², monotonically increasing, convex cost function over a scalar allocation
-    variable
-  - Per-agent lower and upper bounds on the allocation variable (P_min > 0, P_max finite)
+  - A set of agents each with a C², monotonically increasing, convex cost function
+    over a scalar allocation variable
+  - Per-agent lower and upper bounds on the allocation variable (P_min > 0, P_max
+    finite)
   - A scalar demand/shortage target that may exceed aggregate agent capacity
   - A tunable scalar weight λ ∈ [0,1] to interpolate between competing objectives
   produces:
   - A Pareto frontier of globally optimal allocation vectors parameterized by λ
-  - A guaranteed non-empty feasible set regardless of whether aggregate capacity meets demand
+  - A guaranteed non-empty feasible set regardless of whether aggregate capacity meets
+    demand
   - A single-parameter policy knob for sweeping cost-resilience trade-offs
   conflicts_with:
-  - Agent cost functions that are not monotonically increasing (breaks Theorem 2 collapse logic)
+  - Agent cost functions that are not monotonically increasing (breaks Theorem 2 collapse
+    logic)
   - Agents that can opt out entirely (P_min = 0 for some agents shrinks feasible set)
-  - Non-convex cost landscapes (e.g., startup/shutdown step costs) violate convexity guarantee
+  - Non-convex cost landscapes (e.g., startup/shutdown step costs) violate convexity
+    guarantee
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'Replace a hard equality constraint that becomes infeasible when aggregate capacity is
-    insufficient with a relaxed inequality, then scalarize two competing convex objectives (minimize a
-    monotonically increasing cost, maximize total output) into a single weighted convex program whose
-    solution traces a Pareto frontier over the weight parameter.
+  abstract_form: 'Replace a hard equality constraint that becomes infeasible when
+    aggregate capacity is insufficient with a relaxed inequality, then scalarize two
+    competing convex objectives (minimize a monotonically increasing cost, maximize
+    total output) into a single weighted convex program whose solution traces a Pareto
+    frontier over the weight parameter.
 
     '
-  before_state: 'A constrained optimization problem over N agents with convex, monotonically increasing
-    cost functions, subject to a hard equality constraint requiring aggregate output to exactly meet a
-    demand target, where the aggregate maximum capacity of all agents is strictly less than the demand
-    target, rendering the feasible set empty.
+  before_state: 'A constrained optimization problem over N agents with convex, monotonically
+    increasing cost functions, subject to a hard equality constraint requiring aggregate
+    output to exactly meet a demand target, where the aggregate maximum capacity of
+    all agents is strictly less than the demand target, rendering the feasible set
+    empty.
 
     '
-  obstacle: 'Relaxing the equality to an inequality makes the feasible set non-empty but creates a perverse
-    incentive: minimizing a monotonically increasing cost function drives every agent to its minimum output,
-    maximally worsening the shortfall—the opposite of the desired outcome.
+  obstacle: 'Relaxing the equality to an inequality makes the feasible set non-empty
+    but creates a perverse incentive: minimizing a monotonically increasing cost function
+    drives every agent to its minimum output, maximally worsening the shortfall—the
+    opposite of the desired outcome.
 
     '
-  transformation: '(1) Relax the equality constraint to an inequality (aggregate output ≤ demand). (2)
-    Introduce a second objective maximizing aggregate output. (3) Scalarize both into a single convex
-    objective min λ·ΣC_i − (1−λ)·Σē_i with λ ∈ [0,1]. The resulting problem is convex with a guaranteed
-    non-empty feasible set (each agent at its minimum satisfies the relaxed constraint), and sweeping
-    λ traces the full Pareto frontier.
+  transformation: '(1) Relax the equality constraint to an inequality (aggregate output
+    ≤ demand). (2) Introduce a second objective maximizing aggregate output. (3) Scalarize
+    both into a single convex objective min λ·ΣC_i − (1−λ)·Σē_i with λ ∈ [0,1]. The
+    resulting problem is convex with a guaranteed non-empty feasible set (each agent
+    at its minimum satisfies the relaxed constraint), and sweeping λ traces the full
+    Pareto frontier.
 
     '
-  invariant_exploited: 'Convexity of each agent''s cost function combined with linearity of the aggregate-output
-    term guarantees that the scalarized objective remains convex, so any stationary point is a global
-    optimum; the monotone-increase property of the cost functions is the structural reason the collapse
-    occurs and the reason the dual objective is necessary.
+  invariant_exploited: 'Convexity of each agent''s cost function combined with linearity
+    of the aggregate-output term guarantees that the scalarized objective remains
+    convex, so any stationary point is a global optimum; the monotone-increase property
+    of the cost functions is the structural reason the collapse occurs and the reason
+    the dual objective is necessary.
 
     '
-  cost_paid: 'The scalarization sacrifices strict Pareto optimality for points on non-convex regions of
-    the Pareto frontier (weighted-sum method limitation); the model also requires a priori choice of λ
-    and assumes deterministic, exogenous demand rather than stochastic supply/demand.
+  cost_paid: 'The scalarization sacrifices strict Pareto optimality for points on
+    non-convex regions of the Pareto frontier (weighted-sum method limitation); the
+    model also requires a priori choice of λ and assumes deterministic, exogenous
+    demand rather than stochastic supply/demand.
 
     '
   preconditions:
-  - Each agent's cost function is C², convex, and monotonically increasing in its allocation variable
+  - Each agent's cost function is C², convex, and monotonically increasing in its
+    allocation variable
   - Each agent has a strictly positive minimum output bound (P_min > 0)
   - The demand target is a known deterministic scalar (not stochastic)
   - The scalarization weight λ is chosen exogenously by the decision-maker
   failure_modes:
-  - If cost functions are not monotonically increasing, the collapse-to-minimum argument (Theorem 2) fails
-    and the trade-off structure changes unpredictably
-  - If agents can opt out (P_min = 0), the feasible set may become empty or the resilience objective may
-    be unbounded
-  - Non-convex cost landscapes (e.g., discrete startup costs) break the global-optimality guarantee of
-    the scalarized problem
-  - Stochastic or time-varying demand requires extension to a robust or stochastic formulation outside
-    this deterministic convex framework
+  - If cost functions are not monotonically increasing, the collapse-to-minimum argument
+    (Theorem 2) fails and the trade-off structure changes unpredictably
+  - If agents can opt out (P_min = 0), the feasible set may become empty or the resilience
+    objective may be unbounded
+  - Non-convex cost landscapes (e.g., discrete startup costs) break the global-optimality
+    guarantee of the scalarized problem
+  - Stochastic or time-varying demand requires extension to a robust or stochastic
+    formulation outside this deterministic convex framework
 sources:
 - id: ARXIV-1707.08477
   title: Resilient Energy Allocation Model for Supply Shortage Outages
@@ -180,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2506.21303
 kind: solved_problem
-title: Quantum phase transition from a superfluid to a Mott insulator in a gas of ultracold atoms
+title: Quantum phase transition from a superfluid to a Mott insulator in a gas of
+  ultracold atoms
 year: 2002
 streams:
 - physics
@@ -12,148 +13,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 636beab970a3e18d3b05054cfff625db86f5406dffb066af512098c893e2f2f2
-one_sentence_insight: Ramping a three-dimensional optical lattice depth continuously tunes the interaction-to-tunneling
-  ratio through a quantum critical point, driving a reversible superfluid-to-Mott-insulator transition
-  in ultracold bosons.
-the_trick: The lattice depth acts as a single continuous knob that exponentially suppresses the tunneling
-  amplitude J while increasing the on-site interaction U, sweeping the dimensionless ratio U/J through
-  the critical value without independently changing atom number or interaction strength. Because the ramp
-  is slow enough (80 ms, τ = 20 ms) to remain adiabatic, the system tracks the ground state through the
-  transition, and lowering the depth restores coherence within the tunnelling timescale, proving the two
-  phases are distinct reversible ground states rather than irreversible heating.
-counterfactual: Without the ability to reversibly and adiabatically ramp the lattice potential, the transition
-  could not be demonstrated as a controlled ground-state change, and the system would either jump diabatically
-  into an excited state or fail to cross the critical point cleanly. The reversibility test—restoring
-  coherence in ~4 ms upon ramping back down—is the key evidence that the Mott insulator is a genuine quantum
-  ground state, not a heated or disordered configuration.
+one_sentence_insight: Ramping a three-dimensional optical lattice depth continuously
+  tunes the interaction-to-tunneling ratio through a quantum critical point, driving
+  a reversible superfluid-to-Mott-insulator transition in ultracold bosons.
+the_trick: The lattice depth acts as a single continuous knob that exponentially suppresses
+  the tunneling amplitude J while increasing the on-site interaction U, sweeping the
+  dimensionless ratio U/J through the critical value without independently changing
+  atom number or interaction strength. Because the ramp is slow enough (80 ms, τ =
+  20 ms) to remain adiabatic, the system tracks the ground state through the transition,
+  and lowering the depth restores coherence within the tunnelling timescale, proving
+  the two phases are distinct reversible ground states rather than irreversible heating.
+counterfactual: Without the ability to reversibly and adiabatically ramp the lattice
+  potential, the transition could not be demonstrated as a controlled ground-state
+  change, and the system would either jump diabatically into an excited state or fail
+  to cross the critical point cleanly. The reversibility test—restoring coherence
+  in ~4 ms upon ramping back down—is the key evidence that the Mott insulator is a
+  genuine quantum ground state, not a heated or disordered configuration.
 enabling_conditions:
-- Spin-polarized ⁸⁷Rb atoms cooled to a Bose–Einstein condensate in a magnetic trap, providing a coherent
-  many-body initial state with low entropy.
-- Three orthogonal optical standing waves at 852 nm with ~30 MHz frequency offsets to eliminate residual
-  interference between beams, forming a clean 3D lattice.
-- Exponential ramp protocol (80 ms total, τ = 20 ms) slow enough to maintain adiabaticity and keep the
-  system in the many-body ground state throughout the transition.
-- Low atom occupancy (⟨n̂ᵢ⟩ ≈ 1–3 per site) achieved by loading a fixed small number of atoms into >150,000
-  lattice sites, accessing the strongly correlated Bose–Hubbard regime.
-- Time-of-flight absorption imaging after sudden release of all traps, converting phase coherence into
-  a visible interference pattern for direct diagnosis of the superfluid-to-insulator transition.
+- Spin-polarized ⁸⁷Rb atoms cooled to a Bose–Einstein condensate in a magnetic trap,
+  providing a coherent many-body initial state with low entropy.
+- Three orthogonal optical standing waves at 852 nm with ~30 MHz frequency offsets
+  to eliminate residual interference between beams, forming a clean 3D lattice.
+- Exponential ramp protocol (80 ms total, τ = 20 ms) slow enough to maintain adiabaticity
+  and keep the system in the many-body ground state throughout the transition.
+- Low atom occupancy (⟨n̂ᵢ⟩ ≈ 1–3 per site) achieved by loading a fixed small number
+  of atoms into >150,000 lattice sites, accessing the strongly correlated Bose–Hubbard
+  regime.
+- Time-of-flight absorption imaging after sudden release of all traps, converting
+  phase coherence into a visible interference pattern for direct diagnosis of the
+  superfluid-to-insulator transition.
 problem_structure:
-  objects: 'A Bose–Hubbard Hamiltonian describing ultracold bosonic atoms in a 3D optical lattice, characterized
-    by two competing energy scales: the tunneling matrix element J (kinetic, favoring delocalization)
-    and the on-site interaction strength U (favoring fixed integer occupation per site).'
-  unknown: The location and nature of the quantum critical point in the U/J parameter space, and the experimental
-    signatures that distinguish the superfluid phase (long-range phase coherence) from the Mott insulator
-    phase (fixed integer atom numbers, gapped excitations, no coherence).
-  constraints: The system must remain at near-zero temperature so that quantum fluctuations, not thermal
-    fluctuations, drive the transition. Atom number per site must be low (⟨n̂ᵢ⟩ ≈ 1–3) to access the strongly
-    correlated regime. The harmonic confinement from the Gaussian laser profile introduces a spatially
-    varying chemical potential, smearing the transition over a range of lattice depths rather than producing
-    a single sharp critical point.
-  objective: Identify the critical ratio U/J at which the ground state changes from superfluid to Mott
-    insulator, and confirm the transition through independent experimental signatures (loss of interference,
-    excitation spectrum, reversibility).
-  regime: Three-dimensional optical lattice at low occupancy (⟨n̂ᵢ⟩ ≈ 1–3), near-zero temperature, deep
-    in the regime where the full Bose–Hubbard model applies and neither mean-field Gross–Pitaevskii theory
-    nor the large-occupancy Josephson-junction approximation is valid.
-  invariants: Total atom number is conserved throughout the adiabatic ramp. The lattice geometry (simple
-    cubic, coordination number z = 6) is fixed. The on-site interaction U is determined by Wannier-function
-    overlap integrals and scales with lattice depth, while J decreases exponentially with depth, making
-    U/J a monotonic function of a single experimental parameter.
+  objects: 'A Bose–Hubbard Hamiltonian describing ultracold bosonic atoms in a 3D
+    optical lattice, characterized by two competing energy scales: the tunneling matrix
+    element J (kinetic, favoring delocalization) and the on-site interaction strength
+    U (favoring fixed integer occupation per site).'
+  unknown: The location and nature of the quantum critical point in the U/J parameter
+    space, and the experimental signatures that distinguish the superfluid phase (long-range
+    phase coherence) from the Mott insulator phase (fixed integer atom numbers, gapped
+    excitations, no coherence).
+  constraints: The system must remain at near-zero temperature so that quantum fluctuations,
+    not thermal fluctuations, drive the transition. Atom number per site must be low
+    (⟨n̂ᵢ⟩ ≈ 1–3) to access the strongly correlated regime. The harmonic confinement
+    from the Gaussian laser profile introduces a spatially varying chemical potential,
+    smearing the transition over a range of lattice depths rather than producing a
+    single sharp critical point.
+  objective: Identify the critical ratio U/J at which the ground state changes from
+    superfluid to Mott insulator, and confirm the transition through independent experimental
+    signatures (loss of interference, excitation spectrum, reversibility).
+  regime: Three-dimensional optical lattice at low occupancy (⟨n̂ᵢ⟩ ≈ 1–3), near-zero
+    temperature, deep in the regime where the full Bose–Hubbard model applies and
+    neither mean-field Gross–Pitaevskii theory nor the large-occupancy Josephson-junction
+    approximation is valid.
+  invariants: Total atom number is conserved throughout the adiabatic ramp. The lattice
+    geometry (simple cubic, coordination number z = 6) is fixed. The on-site interaction
+    U is determined by Wannier-function overlap integrals and scales with lattice
+    depth, while J decreases exponentially with depth, making U/J a monotonic function
+    of a single experimental parameter.
 failed_attempts:
-- approach: Bose–Hubbard model studied in granular superconductors and Josephson junction arrays operating
-    at large boson occupancy
+- approach: Bose–Hubbard model studied in granular superconductors and Josephson junction
+    arrays operating at large boson occupancy
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These experiments operated in the limit of large boson occupancies per site, where the
-    physics reduces to a chain of coupled Josephson junctions rather than the full strongly correlated
-    Bose–Hubbard model, making the Mott insulator—with its exact integer atom numbers and suppressed number
-    fluctuations—inaccessible.
+  why_it_failed: These experiments operated in the limit of large boson occupancies
+    per site, where the physics reduces to a chain of coupled Josephson junctions
+    rather than the full strongly correlated Bose–Hubbard model, making the Mott insulator—with
+    its exact integer atom numbers and suppressed number fluctuations—inaccessible.
   span: s:013
-- approach: Mean-field descriptions via the Gross–Pitaevskii equation or Bogoliubov theory of weakly interacting
-    bosons
+- approach: Mean-field descriptions via the Gross–Pitaevskii equation or Bogoliubov
+    theory of weakly interacting bosons
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Mott insulator state cannot be described by a macroscopic wavefunction and is therefore
-    not amenable to treatment via the Gross–Pitaevskii equation or Bogoliubov's theory, which are built
-    on the assumption of a coherent condensate wavefunction that breaks down precisely in the insulating
-    phase.
+  why_it_failed: The Mott insulator state cannot be described by a macroscopic wavefunction
+    and is therefore not amenable to treatment via the Gross–Pitaevskii equation or
+    Bogoliubov's theory, which are built on the assumption of a coherent condensate
+    wavefunction that breaks down precisely in the insulating phase.
   span: s:010
 operator_interface:
   requires:
-  - A many-body system whose ground state is controlled by competition between a delocalization (kinetic/hopping)
-    term and a localization (on-site interaction) term
-  - A single continuous experimental knob that monotonically varies the ratio of these two competing energy
-    scales without independently changing particle number or interaction strength
-  - An adiabatic ramp timescale slow compared to the inverse bulk energy gap of the system
-  - A diagnostic observable sensitive to the symmetry broken (or restored) across the transition
+  - A many-body system whose ground state is controlled by competition between a delocalization
+    (kinetic/hopping) term and a localization (on-site interaction) term
+  - A single continuous experimental knob that monotonically varies the ratio of these
+    two competing energy scales without independently changing particle number or
+    interaction strength
+  - An adiabatic ramp timescale slow compared to the inverse bulk energy gap of the
+    system
+  - A diagnostic observable sensitive to the symmetry broken (or restored) across
+    the transition
   produces:
-  - A controlled ground-state quantum phase transition between a delocalized coherent phase and a localized
-    incoherent phase, verified by at least two independent experimental signatures
-  - Reversible access to both phases by reversing the control parameter, confirming distinct ground states
-    rather than irreversible heating
-  - Quantitative measurement of the critical coupling ratio and the excitation gap of the ordered phase
+  - A controlled ground-state quantum phase transition between a delocalized coherent
+    phase and a localized incoherent phase, verified by at least two independent experimental
+    signatures
+  - Reversible access to both phases by reversing the control parameter, confirming
+    distinct ground states rather than irreversible heating
+  - Quantitative measurement of the critical coupling ratio and the excitation gap
+    of the ordered phase
   conflicts_with:
-  - Ramp speed too fast relative to the inverse gap, causing non-adiabatic excitations and heating that
-    obscure the ground-state transition
-  - Spatially inhomogeneous trapping potentials that smear the transition over a range of control-parameter
-    values, preventing a sharp critical point measurement
-  - Operating in a regime where the competing terms cannot be independently tuned (e.g., fixed ratio),
-    leaving no knob to sweep across the critical point
+  - Ramp speed too fast relative to the inverse gap, causing non-adiabatic excitations
+    and heating that obscure the ground-state transition
+  - Spatially inhomogeneous trapping potentials that smear the transition over a range
+    of control-parameter values, preventing a sharp critical point measurement
+  - Operating in a regime where the competing terms cannot be independently tuned
+    (e.g., fixed ratio), leaving no knob to sweep across the critical point
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: adiabatic_quantum_phase_transition_via_competing_energy_ratio
-  abstract_form: 'Continuously tune a single dimensionless control parameter that governs the ratio of
-    two competing energy terms in a many-body Hamiltonian, driving the system adiabatically through a
-    zero-temperature quantum critical point between two distinct ground-state phases, then verify the
-    transition through independent symmetry-sensitive observables and reversibility.
+  abstract_form: 'Continuously tune a single dimensionless control parameter that
+    governs the ratio of two competing energy terms in a many-body Hamiltonian, driving
+    the system adiabatically through a zero-temperature quantum critical point between
+    two distinct ground-state phases, then verify the transition through independent
+    symmetry-sensitive observables and reversibility.
 
     '
-  before_state: 'A many-body quantum system whose ground state is determined by competition between a
-    delocalizing (kinetic) term and a localizing (interaction) term, with the ratio of these terms fixed
-    at a value favoring one phase (e.g., delocalized coherent phase with long-range order).
+  before_state: 'A many-body quantum system whose ground state is determined by competition
+    between a delocalizing (kinetic) term and a localizing (interaction) term, with
+    the ratio of these terms fixed at a value favoring one phase (e.g., delocalized
+    coherent phase with long-range order).
 
     '
-  obstacle: 'The two competing energy scales cannot be independently varied in prior experimental platforms,
-    and the target localized phase cannot be described by mean-field or macroscopic-wavefunction theories,
-    making it inaccessible to standard analytical or experimental approaches.
+  obstacle: 'The two competing energy scales cannot be independently varied in prior
+    experimental platforms, and the target localized phase cannot be described by
+    mean-field or macroscopic-wavefunction theories, making it inaccessible to standard
+    analytical or experimental approaches.
 
     '
-  transformation: 'Adiabatically ramp a single external control parameter (e.g., potential depth) that
-    exponentially suppresses the delocalizing matrix element while increasing the localizing on-site energy,
-    sweeping the dimensionless ratio through its critical value; diagnose the transition by quenching
-    and measuring a symmetry-sensitive observable (interference pattern), then confirm reversibility by
-    ramping back.
+  transformation: 'Adiabatically ramp a single external control parameter (e.g., potential
+    depth) that exponentially suppresses the delocalizing matrix element while increasing
+    the localizing on-site energy, sweeping the dimensionless ratio through its critical
+    value; diagnose the transition by quenching and measuring a symmetry-sensitive
+    observable (interference pattern), then confirm reversibility by ramping back.
 
     '
-  invariant_exploited: 'The adiabatic theorem guarantees the system remains in the instantaneous ground
-    state if the ramp is slow relative to the inverse gap; the two phases break distinct symmetries (continuous
-    U(1) phase coherence vs. number-state localization), providing an order-parameter distinction robust
-    to the ramp protocol.
+  invariant_exploited: 'The adiabatic theorem guarantees the system remains in the
+    instantaneous ground state if the ramp is slow relative to the inverse gap; the
+    two phases break distinct symmetries (continuous U(1) phase coherence vs. number-state
+    localization), providing an order-parameter distinction robust to the ramp protocol.
 
     '
-  cost_paid: 'Finite ramp time introduces residual excitations if the gap closes near the critical point;
-    harmonic confinement creates a spatially varying effective chemical potential, smearing the transition
-    over a range of control values rather than yielding a single sharp critical point; finite temperature
-    limits the depth of the coherent phase.
+  cost_paid: 'Finite ramp time introduces residual excitations if the gap closes near
+    the critical point; harmonic confinement creates a spatially varying effective
+    chemical potential, smearing the transition over a range of control values rather
+    than yielding a single sharp critical point; finite temperature limits the depth
+    of the coherent phase.
 
     '
   preconditions:
-  - Two competing energy terms in the Hamiltonian whose ratio can be tuned by a single external parameter
-  - Adiabatic ramp timescale slow compared to the inverse energy gap throughout the sweep
-  - A symmetry-breaking order parameter distinguishable by a measurable observable (e.g., long-range coherence
-    vs. local occupation)
-  - System size and occupancy low enough that the localized phase is not washed out by classical fluctuations
+  - Two competing energy terms in the Hamiltonian whose ratio can be tuned by a single
+    external parameter
+  - Adiabatic ramp timescale slow compared to the inverse energy gap throughout the
+    sweep
+  - A symmetry-breaking order parameter distinguishable by a measurable observable
+    (e.g., long-range coherence vs. local occupation)
+  - System size and occupancy low enough that the localized phase is not washed out
+    by classical fluctuations
   failure_modes:
-  - Non-adiabatic ramping causes excitations that mask the ground-state transition with heating effects
-  - Spatial inhomogeneity in the control parameter smears the transition, preventing identification of
-    a unique critical point
-  - If the gap does not close at the transition (first-order-like or avoided crossing), the adiabatic
-    path may jump between branches discontinuously
-  - At very high occupancy per site, the system reverts to a classical-like regime where the quantum many-body
-    character of the transition is lost
+  - Non-adiabatic ramping causes excitations that mask the ground-state transition
+    with heating effects
+  - Spatial inhomogeneity in the control parameter smears the transition, preventing
+    identification of a unique critical point
+  - If the gap does not close at the transition (first-order-like or avoided crossing),
+    the adiabatic path may jump between branches discontinuously
+  - At very high occupancy per site, the system reverts to a classical-like regime
+    where the quantum many-body character of the transition is lost
 sources:
 - id: ARXIV-2506.21303
-  title: Quantum phase transition from a superfluid to a Mott insulator in a gas of ultracold atoms
+  title: Quantum phase transition from a superfluid to a Mott insulator in a gas of
+    ultracold atoms
   url: https://doi.org/10.1038/415039a
 solves:
 - P-quantum-phase-transition-from-a-superfluid-to-a-mott-ins
@@ -198,6 +222,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

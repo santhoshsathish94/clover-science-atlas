@@ -12,81 +12,91 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 6c75b4ee890e072c87b07e00e29829cf82b78d6d203dcd78ebdf9f1adcd8941c
-one_sentence_insight: Protein structure is more conserved than sequence, so matching evolutionary profiles
-  against a fold library bridges the gap between 80 million known sequences and 100,000 solved structures.
-the_trick: Convert a query sequence into a hidden Markov model via profile-profile matching heuristics,
-  then scan it against a pre-compiled HMM fold library of known structures using HHsearch to produce ranked
-  template alignments. Fill backbone gaps with 2–15 residue structural fragments fitted by cyclic coordinate
-  descent, and optionally complete full-length models with a simplified folding simulator (Poing) that
-  adds distance restraints as linear inelastic springs.
-counterfactual: Without HMM-HMM matching, one falls back on sequence-profile matching (PSI-Blast), which
-  is less sensitive for detecting remote homologues, or on simulated folding from physics alone, which
-  is more complex and error-prone with no reliable pure-from-sequence predictor.
+one_sentence_insight: Protein structure is more conserved than sequence, so matching
+  evolutionary profiles against a fold library bridges the gap between 80 million
+  known sequences and 100,000 solved structures.
+the_trick: Convert a query sequence into a hidden Markov model via profile-profile
+  matching heuristics, then scan it against a pre-compiled HMM fold library of known
+  structures using HHsearch to produce ranked template alignments. Fill backbone gaps
+  with 2–15 residue structural fragments fitted by cyclic coordinate descent, and
+  optionally complete full-length models with a simplified folding simulator (Poing)
+  that adds distance restraints as linear inelastic springs.
+counterfactual: Without HMM-HMM matching, one falls back on sequence-profile matching
+  (PSI-Blast), which is less sensitive for detecting remote homologues, or on simulated
+  folding from physics alone, which is more complex and error-prone with no reliable
+  pure-from-sequence predictor.
 enabling_conditions:
-- Protein structure is more conserved in evolution than sequence, enabling profile-profile matching to
-  detect remote homology
-- A pre-compiled fold library of HMMs built from known structures exists and can be scanned efficiently
-- Profile-profile matching heuristics make large-scale HMM database searches computationally tractable
+- Protein structure is more conserved in evolution than sequence, enabling profile-profile
+  matching to detect remote homology
+- A pre-compiled fold library of HMMs built from known structures exists and can be
+  scanned efficiently
+- Profile-profile matching heuristics make large-scale HMM database searches computationally
+  tractable
 - A library of 2–15 residue structural fragments provides building blocks for gap-filling
-- Shared compute infrastructure (~300 CPU cores) supports high-throughput serving to tens of thousands
-  of users
+- Shared compute infrastructure (~300 CPU cores) supports high-throughput serving
+  to tens of thousands of users
 problem_structure:
-  objects: Protein amino-acid sequences, evolutionary profiles (HMMs/PSSMs), known 3D structural templates,
-    structural fragments (2–15 residues), backbone dihedral angles, sidechain rotamers, and distance restraints
-    modelled as springs.
-  unknown: The three-dimensional conformation (backbone and sidechain coordinates) of a query protein
-    sequence of unknown structure, plus a confidence/quality assessment for the predicted model.
-  constraints: The query must share detectable evolutionary homology with at least one known structural
-    template; backbone geometry must respect physical dihedral-angle constraints; sidechain placement
-    must avoid steric clashes; template coverage may be partial with insertions and deletions requiring
-    fragment fitting.
-  objective: Maximize structural accuracy (measured by GDT_TS) of the predicted 3D model relative to the
-    native structure, while maximizing the fraction of the sequence confidently modelled.
-  regime: Large-scale regime where sequence space (~80 million) vastly exceeds structure space (~100,000);
-    typical domain targets share <30% sequence identity with identified templates; proteins average ~200
-    residues.
-  invariants: Protein fold topology is more conserved than sequence identity; secondary structure propensity
-    is partially predictable from sequence; correct backbone geometry constrains sidechain placement to
-    ~80% accuracy via rotamer libraries.
+  objects: Protein amino-acid sequences, evolutionary profiles (HMMs/PSSMs), known
+    3D structural templates, structural fragments (2–15 residues), backbone dihedral
+    angles, sidechain rotamers, and distance restraints modelled as springs.
+  unknown: The three-dimensional conformation (backbone and sidechain coordinates)
+    of a query protein sequence of unknown structure, plus a confidence/quality assessment
+    for the predicted model.
+  constraints: The query must share detectable evolutionary homology with at least
+    one known structural template; backbone geometry must respect physical dihedral-angle
+    constraints; sidechain placement must avoid steric clashes; template coverage
+    may be partial with insertions and deletions requiring fragment fitting.
+  objective: Maximize structural accuracy (measured by GDT_TS) of the predicted 3D
+    model relative to the native structure, while maximizing the fraction of the sequence
+    confidently modelled.
+  regime: Large-scale regime where sequence space (~80 million) vastly exceeds structure
+    space (~100,000); typical domain targets share <30% sequence identity with identified
+    templates; proteins average ~200 residues.
+  invariants: Protein fold topology is more conserved than sequence identity; secondary
+    structure propensity is partially predictable from sequence; correct backbone
+    geometry constrains sidechain placement to ~80% accuracy via rotamer libraries.
 failed_attempts:
 - approach: Physics-based or fragment-based simulated folding from sequence alone
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Pure simulated folding is more complex and error-prone than template-based approaches,
-    and no reliable methods exist to predict structure purely from sequence without reference to known
-    structures, causing accuracy to break down outside narrow regime boundaries.
+  why_it_failed: Pure simulated folding is more complex and error-prone than template-based
+    approaches, and no reliable methods exist to predict structure purely from sequence
+    without reference to known structures, causing accuracy to break down outside
+    narrow regime boundaries.
   span: s:004
 - approach: Sequence-profile matching via PSI-Blast for homology detection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Sequence-profile matching methods like PSI-Blast are less sensitive than profile-profile
-    matching for detecting remote homology, limiting the ability to find structural templates for distantly
-    related sequences.
+  why_it_failed: Sequence-profile matching methods like PSI-Blast are less sensitive
+    than profile-profile matching for detecting remote homology, limiting the ability
+    to find structural templates for distantly related sequences.
   span: s:017
-- approach: Profile-profile matching applied directly to large sequence databases without heuristics
+- approach: Profile-profile matching applied directly to large sequence databases
+    without heuristics
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Applying profile-profile matching to large sequence databases was computationally prohibitive
-    until recent heuristics overcame much of the scaling burden, making exhaustive search infeasible at
-    genome-wide scale.
+  why_it_failed: Applying profile-profile matching to large sequence databases was
+    computationally prohibitive until recent heuristics overcame much of the scaling
+    burden, making exhaustive search infeasible at genome-wide scale.
   span: s:017
 - approach: Homology-based modelling when no detectable homologues exist
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: When homology cannot be detected due to insufficient homologous sequences, excessive
-    evolutionary distance, or a genuinely novel fold, modelling becomes impossible or extremely unreliable
-    because the required template signal is absent.
+  why_it_failed: When homology cannot be detected due to insufficient homologous sequences,
+    excessive evolutionary distance, or a genuinely novel fold, modelling becomes
+    impossible or extremely unreliable because the required template signal is absent.
   span: s:011
 - approach: Predicting structural effects of point mutations beyond sidechain placement
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Predicting the structural effects of point mutations beyond sidechain placement remains
-    unsolved across all widely used methods, as backbone conformational changes induced by mutations cannot
-    be captured by current approaches.
+  why_it_failed: Predicting the structural effects of point mutations beyond sidechain
+    placement remains unsolved across all widely used methods, as backbone conformational
+    changes induced by mutations cannot be captured by current approaches.
   span: s:012
 operator_interface:
   requires:
-  - A query sequence of unknown structure with sufficient evolutionary signal to build a profile
+  - A query sequence of unknown structure with sufficient evolutionary signal to build
+    a profile
   - A pre-compiled fold library of HMMs derived from known structures
   - A structural fragment library (2–15 residue segments) for gap filling
   produces:
@@ -99,38 +109,42 @@ operator_interface:
   - Multimeric complex assembly with inter-chain interface modelling
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce an unknown-target reconstruction problem to a profile-profile matching search
-    against a pre-compiled library of known solutions, then fill residual gaps with constrained fragment
-    fitting and optional physics-based completion.
+  abstract_form: 'Reduce an unknown-target reconstruction problem to a profile-profile
+    matching search against a pre-compiled library of known solutions, then fill residual
+    gaps with constrained fragment fitting and optional physics-based completion.
 
     '
-  before_state: 'A query element of unknown structure with no direct mapping to any known solution; the
-    space of possible structures vastly exceeds the space of known solutions.
+  before_state: 'A query element of unknown structure with no direct mapping to any
+    known solution; the space of possible structures vastly exceeds the space of known
+    solutions.
 
     '
-  obstacle: 'Direct search over the full solution space is computationally intractable and physics-based
-    simulation from first principles is unreliable; the gap between known solutions and unknown queries
-    grows over time, making brute-force approaches increasingly insufficient.
+  obstacle: 'Direct search over the full solution space is computationally intractable
+    and physics-based simulation from first principles is unreliable; the gap between
+    known solutions and unknown queries grows over time, making brute-force approaches
+    increasingly insufficient.
 
     '
-  transformation: '(1) Convert the query into a probabilistic profile via profile-profile matching heuristics
-    against large databases. (2) Scan the profile against a pre-compiled library of known-solution profiles,
-    producing ranked alignments. (3) Fill alignment gaps with short structural fragments fitted by cyclic
-    coordinate descent (minimizing dihedral-angle changes subject to endpoint constraints). (4) Optionally
-    complete the model via a simplified physics simulator that adds distance restraints as linear inelastic
-    springs and models unconstrained regions ab initio.
+  transformation: '(1) Convert the query into a probabilistic profile via profile-profile
+    matching heuristics against large databases. (2) Scan the profile against a pre-compiled
+    library of known-solution profiles, producing ranked alignments. (3) Fill alignment
+    gaps with short structural fragments fitted by cyclic coordinate descent (minimizing
+    dihedral-angle changes subject to endpoint constraints). (4) Optionally complete
+    the model via a simplified physics simulator that adds distance restraints as
+    linear inelastic springs and models unconstrained regions ab initio.
 
     '
-  invariant_exploited: 'The structural solution space is more conserved under evolution than the input
-    representation space; therefore profile-profile matching (HMM-HMM) detects remote correspondences
-    that sequence-level matching (sequence-profile) misses, effectively reducing the search to a tractable
-    library scan.
+  invariant_exploited: 'The structural solution space is more conserved under evolution
+    than the input representation space; therefore profile-profile matching (HMM-HMM)
+    detects remote correspondences that sequence-level matching (sequence-profile)
+    misses, effectively reducing the search to a tractable library scan.
 
     '
-  cost_paid: 'Requires a pre-compiled fold library (finite coverage of known solutions); accuracy degrades
-    sharply when no library entry is within detectable evolutionary distance; multi-template combination
-    may yield incorrect relative orientations; sidechain placement is ~80% accurate conditional on correct
-    backbone; ~300 CPU cores for server-scale deployment.
+  cost_paid: 'Requires a pre-compiled fold library (finite coverage of known solutions);
+    accuracy degrades sharply when no library entry is within detectable evolutionary
+    distance; multi-template combination may yield incorrect relative orientations;
+    sidechain placement is ~80% accurate conditional on correct backbone; ~300 CPU
+    cores for server-scale deployment.
 
     '
   preconditions:
@@ -138,12 +152,15 @@ operator_card:
   - The query sequence is long enough to produce a statistically meaningful profile
   - The fold library covers the relevant structural classes for the query
   failure_modes:
-  - No detectable homology exists (novel fold or excessive evolutionary distance) — modelling is impossible
-    or extremely unreliable
-  - Point mutation effects requiring backbone alterations cannot be predicted (sidechain placement only)
-  - Multi-domain models may have incorrect relative domain orientations when combining separate templates
+  - No detectable homology exists (novel fold or excessive evolutionary distance)
+    — modelling is impossible or extremely unreliable
+  - Point mutation effects requiring backbone alterations cannot be predicted (sidechain
+    placement only)
+  - Multi-domain models may have incorrect relative domain orientations when combining
+    separate templates
   - Multimeric complex interfaces are not modelled
-  - Approximately 25% of submissions have less than a quarter of their sequence confidently modelled
+  - Approximately 25% of submissions have less than a quarter of their sequence confidently
+    modelled
 sources:
 - id: PMC-5298202
   title: The Phyre2 web portal for protein modeling, prediction and analysis
@@ -189,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

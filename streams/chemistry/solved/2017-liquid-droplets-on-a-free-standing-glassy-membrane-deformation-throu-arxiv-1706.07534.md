@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1706.07534
 kind: solved_problem
-title: 'Liquid droplets on a free-standing glassy membrane: deformation through the glass transition'
+title: 'Liquid droplets on a free-standing glassy membrane: deformation through the
+  glass transition'
 year: 2017
 streams:
 - chemistry
@@ -12,75 +13,86 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 9dd714371b1e887468bdee3e31a810429d498be22a53a8014a2e166246d0edc6
-one_sentence_insight: A liquid droplet on a free-standing glassy polymer film deforms it into a bulge
-  whose contact angles obey a Neumann force-balance construction that quantitatively predicts the angles
-  through the glass transition.
-the_trick: By annealing the film above Tg to erase all pre-stress, then quenching below Tg, the mechanical
-  tension is "locked in" via differential thermal expansion between the polymer and the steel washer,
-  giving a tunable, calculable tension. This tension is then mapped onto contact-angle measurements through
-  the Neumann force-balance equation, allowing continuous tracking from well below Tg into the melt state.
-counterfactual: Without the free-standing membrane geometry, one would need soft substrates with Young's
-  modulus in the kPa range to see elastocapillary deformation at the microscale; the membrane trick lets
-  a GPa-modulus glassy film deform macroscopically because bending costs negligibly compared to stretching.
-  Without the anneal-quench protocol, uncontrolled pre-stress would make the membrane tension unknown
-  and unpredictable as a function of temperature.
+one_sentence_insight: A liquid droplet on a free-standing glassy polymer film deforms
+  it into a bulge whose contact angles obey a Neumann force-balance construction that
+  quantitatively predicts the angles through the glass transition.
+the_trick: By annealing the film above Tg to erase all pre-stress, then quenching
+  below Tg, the mechanical tension is "locked in" via differential thermal expansion
+  between the polymer and the steel washer, giving a tunable, calculable tension.
+  This tension is then mapped onto contact-angle measurements through the Neumann
+  force-balance equation, allowing continuous tracking from well below Tg into the
+  melt state.
+counterfactual: Without the free-standing membrane geometry, one would need soft substrates
+  with Young's modulus in the kPa range to see elastocapillary deformation at the
+  microscale; the membrane trick lets a GPa-modulus glassy film deform macroscopically
+  because bending costs negligibly compared to stretching. Without the anneal-quench
+  protocol, uncontrolled pre-stress would make the membrane tension unknown and unpredictable
+  as a function of temperature.
 enabling_conditions:
-- Free-standing thin polymer film (45–110 nm) mounted on a rigid steel washer with a hole, creating a
-  membrane whose tension is set by thermal-expansion mismatch
-- Annealing above Tg to erase all pre-stress before quenching, establishing a known zero-stress reference
-  state
-- Known temperature-dependent surface tensions for glycerol and polystyrene, plus measured Young's contact
-  angle as a function of temperature
-- Small droplet relative to membrane area so the deformation is perturbative and does not alter the background
-  tension
-- Spherical-cap geometry of both droplet and bulge profiles, enabling extraction of contact angles from
-  simple radius ratios
+- Free-standing thin polymer film (45–110 nm) mounted on a rigid steel washer with
+  a hole, creating a membrane whose tension is set by thermal-expansion mismatch
+- Annealing above Tg to erase all pre-stress before quenching, establishing a known
+  zero-stress reference state
+- Known temperature-dependent surface tensions for glycerol and polystyrene, plus
+  measured Young's contact angle as a function of temperature
+- Small droplet relative to membrane area so the deformation is perturbative and does
+  not alter the background tension
+- Spherical-cap geometry of both droplet and bulge profiles, enabling extraction of
+  contact angles from simple radius ratios
 problem_structure:
-  objects: A liquid droplet (glycerol), a thin free-standing glassy polymer membrane (polystyrene, 45–110
-    nm), a rigid steel washer frame, and the three-phase contact line where droplet, membrane top surface,
-    and membrane bottom surface meet.
-  unknown: The mechanical tension Γ_mech(T) in the membrane as a function of temperature through the glass
-    transition, and equivalently the droplet contact angle θ_d and bulge contact angle θ_b at each temperature.
-  constraints: Vertical force balance at the contact line (Neumann construction) links sin θ_d / sin θ_b
-    to the ratio of total inward tension to droplet surface tension. Horizontal force balance links the
-    outward membrane tension to the inward tension plus γ cos θ_y. The mechanical tension must satisfy
-    Γ_mech = ε h E / (1 − ν), i.e., it scales linearly with film thickness and vanishes at Tg.
-  objective: Predict both contact angles θ_d and θ_b across the full glass-to-melt temperature range from
-    independently known interfacial tensions and a single extracted mechanical tension, verified by thickness
-    collapse of Γ_mech / h.
-  regime: 'Nanoscale thin-film elastocapillarity: film thickness 45–110 nm, droplet radii of order micrometers,
-    temperature range spanning ~30 °C below to ~5 °C above Tg = 97 °C. The membrane is in the linear-elastic
-    regime below Tg and the viscous/melt regime above Tg.'
-  invariants: The Neumann triangle closure (vector sum of three tensions at the contact line equals zero)
-    holds at every temperature. The ratio Γ_mech / h is thickness-independent and linear in temperature
-    with zero intercept at Tg. The horizontal force balance Γ_out = Γ_in + γ cos θ_y is maintained throughout.
+  objects: A liquid droplet (glycerol), a thin free-standing glassy polymer membrane
+    (polystyrene, 45–110 nm), a rigid steel washer frame, and the three-phase contact
+    line where droplet, membrane top surface, and membrane bottom surface meet.
+  unknown: The mechanical tension Γ_mech(T) in the membrane as a function of temperature
+    through the glass transition, and equivalently the droplet contact angle θ_d and
+    bulge contact angle θ_b at each temperature.
+  constraints: Vertical force balance at the contact line (Neumann construction) links
+    sin θ_d / sin θ_b to the ratio of total inward tension to droplet surface tension.
+    Horizontal force balance links the outward membrane tension to the inward tension
+    plus γ cos θ_y. The mechanical tension must satisfy Γ_mech = ε h E / (1 − ν),
+    i.e., it scales linearly with film thickness and vanishes at Tg.
+  objective: Predict both contact angles θ_d and θ_b across the full glass-to-melt
+    temperature range from independently known interfacial tensions and a single extracted
+    mechanical tension, verified by thickness collapse of Γ_mech / h.
+  regime: 'Nanoscale thin-film elastocapillarity: film thickness 45–110 nm, droplet
+    radii of order micrometers, temperature range spanning ~30 °C below to ~5 °C above
+    Tg = 97 °C. The membrane is in the linear-elastic regime below Tg and the viscous/melt
+    regime above Tg.'
+  invariants: The Neumann triangle closure (vector sum of three tensions at the contact
+    line equals zero) holds at every temperature. The ratio Γ_mech / h is thickness-independent
+    and linear in temperature with zero intercept at Tg. The horizontal force balance
+    Γ_out = Γ_in + γ cos θ_y is maintained throughout.
 failed_attempts:
-- approach: Direct elastocapillary deformation measurements on bulk stiff substrates (glassy polymers
-    with E ~ GPa)
+- approach: Direct elastocapillary deformation measurements on bulk stiff substrates
+    (glassy polymers with E ~ GPa)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Stiff materials like glassy polymers have sub-nanometer elastocapillary lengths, making
-    direct substrate deformation invisible to microscopy; only soft materials with E in the kPa range
-    produce elastocapillary lengths on the order of a few micrometers that are resolvable.
+  why_it_failed: Stiff materials like glassy polymers have sub-nanometer elastocapillary
+    lengths, making direct substrate deformation invisible to microscopy; only soft
+    materials with E in the kPa range produce elastocapillary lengths on the order
+    of a few micrometers that are resolvable.
   span: s:005
-- approach: Prior thin free-standing film experiments without controlled and independently verifiable
-    membrane tension as a function of temperature
+- approach: Prior thin free-standing film experiments without controlled and independently
+    verifiable membrane tension as a function of temperature
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without a way to independently set and verify the membrane tension as a function of temperature—especially
-    through the glass transition where mechanical tension vanishes—one could not test whether a Neumann
-    construction accurately predicts the observed contact angles across the full glass-to-melt transition.
+  why_it_failed: Without a way to independently set and verify the membrane tension
+    as a function of temperature—especially through the glass transition where mechanical
+    tension vanishes—one could not test whether a Neumann construction accurately
+    predicts the observed contact angles across the full glass-to-melt transition.
   span: s:006
 operator_interface:
   requires:
-  - A thin free-standing membrane whose bending rigidity is negligible compared to stretching energy
-  - A controllable external parameter (e.g. temperature) that tunes mechanical tension to zero and back
+  - A thin free-standing membrane whose bending rigidity is negligible compared to
+    stretching energy
+  - A controllable external parameter (e.g. temperature) that tunes mechanical tension
+    to zero and back
   - A probe droplet or inclusion whose interfacial tension is known and constant
   - A three-phase contact line that remains unpinned and in mechanical equilibrium
   produces:
   - Quantitative contact-angle predictions from a closed-form force-balance construction
-  - Mechanical tension per unit thickness as a linear function of the control parameter, with a sharp
-    transition at a material critical point
+  - Mechanical tension per unit thickness as a linear function of the control parameter,
+    with a sharp transition at a material critical point
   - A thickness-collapse invariant confirming the elastic membrane constitutive law
   conflicts_with:
   - Probe size large enough to perturb the membrane tension non-perturbatively
@@ -89,61 +101,69 @@ operator_interface:
   - Film rupture or hole nucleation during the stress-free equilibration step
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A three-force balance at a line junction reduces a coupled elastic-membrane + capillary
-    problem to a closed-form geometric construction (triangle of tensions) whose angles are determined
-    entirely by three scalar tension magnitudes, enabling extraction of the unknown membrane tension from
-    two measurable angles.
+  abstract_form: 'A three-force balance at a line junction reduces a coupled elastic-membrane
+    + capillary problem to a closed-form geometric construction (triangle of tensions)
+    whose angles are determined entirely by three scalar tension magnitudes, enabling
+    extraction of the unknown membrane tension from two measurable angles.
 
     '
-  before_state: 'A stiff thin sheet held in a compliant boundary geometry carries an unknown uniform mechanical
-    tension that varies with a control parameter; a probe with known interfacial tension sits on one side,
-    deforming the sheet into a bulge on the other, creating a three-phase contact line where three tension
+  before_state: 'A stiff thin sheet held in a compliant boundary geometry carries
+    an unknown uniform mechanical tension that varies with a control parameter; a
+    probe with known interfacial tension sits on one side, deforming the sheet into
+    a bulge on the other, creating a three-phase contact line where three tension
     vectors meet.
 
     '
-  obstacle: 'The material''s intrinsic stiffness is so high that direct substrate deformation is sub-resolution,
-    and the membrane tension cannot be independently set or measured—it is an unknown internal state variable
-    coupled to the control parameter through a material phase transition.
+  obstacle: 'The material''s intrinsic stiffness is so high that direct substrate
+    deformation is sub-resolution, and the membrane tension cannot be independently
+    set or measured—it is an unknown internal state variable coupled to the control
+    parameter through a material phase transition.
 
     '
-  transformation: '(1) Anneal above the critical temperature to erase all pre-stress, then quench to lock
-    in a calculable tension from differential thermal expansion. (2) At each control-parameter value,
-    image the probe and bulge profiles, fit to spherical caps, and extract two contact angles. (3) Apply
-    the Neumann force-balance (vector triangle closure at the contact line) to map the two measured angles
-    onto the three tension magnitudes, solving for the unknown mechanical tension. (4) Normalize by thickness
-    to collapse all samples onto a single constitutive line.
+  transformation: '(1) Anneal above the critical temperature to erase all pre-stress,
+    then quench to lock in a calculable tension from differential thermal expansion.
+    (2) At each control-parameter value, image the probe and bulge profiles, fit to
+    spherical caps, and extract two contact angles. (3) Apply the Neumann force-balance
+    (vector triangle closure at the contact line) to map the two measured angles onto
+    the three tension magnitudes, solving for the unknown mechanical tension. (4)
+    Normalize by thickness to collapse all samples onto a single constitutive line.
 
     '
-  invariant_exploited: 'Vertical and horizontal force balance at a line junction (vector closure of three
-    tensions) is exact and independent of the deformation amplitude in the small-perturbation limit; additionally,
-    the elastic membrane constitutive law predicts that mechanical tension scales linearly with thickness,
-    so dividing by thickness yields a thickness-independent invariant.
+  invariant_exploited: 'Vertical and horizontal force balance at a line junction (vector
+    closure of three tensions) is exact and independent of the deformation amplitude
+    in the small-perturbation limit; additionally, the elastic membrane constitutive
+    law predicts that mechanical tension scales linearly with thickness, so dividing
+    by thickness yields a thickness-independent invariant.
 
     '
-  cost_paid: 'Requires the probe to be a small perturbation (deformation area << membrane area) so that
-    the background tension is unchanged; requires the contact line to remain circular and unpinned; requires
-    the membrane to remain flat and intact during stress-free equilibration; requires independent knowledge
-    of all interfacial tensions as functions of the control parameter.
+  cost_paid: 'Requires the probe to be a small perturbation (deformation area << membrane
+    area) so that the background tension is unchanged; requires the contact line to
+    remain circular and unpinned; requires the membrane to remain flat and intact
+    during stress-free equilibration; requires independent knowledge of all interfacial
+    tensions as functions of the control parameter.
 
     '
   preconditions:
-  - Membrane is thin enough that bending energy is negligible compared to stretching energy
-  - A control parameter exists that drives the membrane through a transition where mechanical tension
-    vanishes continuously
-  - All interfacial tensions (probe-medium, membrane-surroundings) are independently measurable or tabulated
-    as functions of the control parameter
-  - The contact line remains in mechanical equilibrium (no pinning, no viscous dissipation at measurement
-    time)
+  - Membrane is thin enough that bending energy is negligible compared to stretching
+    energy
+  - A control parameter exists that drives the membrane through a transition where
+    mechanical tension vanishes continuously
+  - All interfacial tensions (probe-medium, membrane-surroundings) are independently
+    measurable or tabulated as functions of the control parameter
+  - The contact line remains in mechanical equilibrium (no pinning, no viscous dissipation
+    at measurement time)
   failure_modes:
-  - Probe too large relative to membrane area, making the small-perturbation (fixed-tension) assumption
-    invalid
+  - Probe too large relative to membrane area, making the small-perturbation (fixed-tension)
+    assumption invalid
   - Contact-line pinning or hysteresis that breaks the force-balance closure
-  - Membrane rupture or non-uniform thickness during preparation, invalidating the spherical-cap fit
-  - Control parameter cannot drive tension to zero (no accessible transition), leaving the mechanical
-    tension unresolvable from interfacial contributions
+  - Membrane rupture or non-uniform thickness during preparation, invalidating the
+    spherical-cap fit
+  - Control parameter cannot drive tension to zero (no accessible transition), leaving
+    the mechanical tension unresolvable from interfacial contributions
 sources:
 - id: ARXIV-1706.07534
-  title: 'Liquid droplets on a free-standing glassy membrane: deformation through the glass transition'
+  title: 'Liquid droplets on a free-standing glassy membrane: deformation through
+    the glass transition'
   url: https://arxiv.org/abs/1706.07534
 solves:
 - P-liquid-droplets-on-a-free-standing-glassy-membrane-defor
@@ -188,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

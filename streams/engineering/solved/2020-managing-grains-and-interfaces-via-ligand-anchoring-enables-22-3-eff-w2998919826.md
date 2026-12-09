@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2998919826
 kind: solved_problem
-title: Managing grains and interfaces via ligand anchoring enables 22.3%-efficiency inverted perovskite
-  solar cells
+title: Managing grains and interfaces via ligand anchoring enables 22.3%-efficiency
+  inverted perovskite solar cells
 year: 2020
 streams:
 - engineering
@@ -13,148 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: cb62c1c0420032ec981dfbfb6649db95a9f66bfa0b43480b6e0f2544e630a00a
-one_sentence_insight: Trace long-chain alkylamine ligands added to perovskite precursor force (100) grain
-  orientation and passivate traps simultaneously, closing the efficiency gap in inverted solar cells to
-  22.3%.
-the_trick: Long alkyl chains (octylamine, oleylamine) anchor to the perovskite A-site via their amine
-  group while their hydrophobic tails self-assemble through van der Waals interactions, restricting grain
-  tilt during crystallization to enforce (100)-dominant orientation—a facet that DFT shows harbors zero
-  trap states. The ligands are then expelled to the film surface, forming a densely packed passivating
-  layer that fills A-site vacancies, blocks ion migration, and improves charge extraction into the C₆₀
-  electron transport layer.
-counterfactual: Without AALs, inverted perovskite solar cells suffer nonradiative recombination at grain
-  boundaries and point defects, yielding only ~20.5% PCE and losing 42% of their efficiency within 350
-  hours at maximum power point. Short-chain ligands (BA, PEA) fail to enforce (100) orientation because
-  their van der Waals interactions are too weak to restrict grain tilt during crystallization.
+one_sentence_insight: Trace long-chain alkylamine ligands added to perovskite precursor
+  force (100) grain orientation and passivate traps simultaneously, closing the efficiency
+  gap in inverted solar cells to 22.3%.
+the_trick: Long alkyl chains (octylamine, oleylamine) anchor to the perovskite A-site
+  via their amine group while their hydrophobic tails self-assemble through van der
+  Waals interactions, restricting grain tilt during crystallization to enforce (100)-dominant
+  orientation—a facet that DFT shows harbors zero trap states. The ligands are then
+  expelled to the film surface, forming a densely packed passivating layer that fills
+  A-site vacancies, blocks ion migration, and improves charge extraction into the
+  C₆₀ electron transport layer.
+counterfactual: Without AALs, inverted perovskite solar cells suffer nonradiative
+  recombination at grain boundaries and point defects, yielding only ~20.5% PCE and
+  losing 42% of their efficiency within 350 hours at maximum power point. Short-chain
+  ligands (BA, PEA) fail to enforce (100) orientation because their van der Waals
+  interactions are too weak to restrict grain tilt during crystallization.
 enabling_conditions:
-- Long alkyl chains (≥8 carbons) are required for van der Waals-driven self-assembly that restricts grain
-  tilt during crystallization.
-- Trace concentration (<0.1 wt%) is sufficient because the ligands act catalytically during crystallization
-  and are expelled to the surface rather than incorporated into the bulk lattice.
-- The inverted (p-i-n) architecture must use a C₆₀ electron transport layer that benefits from the n-type
-  surface modification induced by AAL expulsion.
-- The perovskite composition (CsFAMA with mixed halide) must be compatible with amine anchoring at the
-  A-site without disrupting the 3D framework.
+- Long alkyl chains (≥8 carbons) are required for van der Waals-driven self-assembly
+  that restricts grain tilt during crystallization.
+- Trace concentration (<0.1 wt%) is sufficient because the ligands act catalytically
+  during crystallization and are expelled to the surface rather than incorporated
+  into the bulk lattice.
+- The inverted (p-i-n) architecture must use a C₆₀ electron transport layer that benefits
+  from the n-type surface modification induced by AAL expulsion.
+- The perovskite composition (CsFAMA with mixed halide) must be compatible with amine
+  anchoring at the A-site without disrupting the 3D framework.
 problem_structure:
-  objects: Polycrystalline perovskite thin films (Cs₀.₀₅(FA₀.₉₂MA₀.₀₈)₀.₉₅Pb(I₀.₉₂Br₀.₀₈)₃) with grain
-    boundaries, crystallographic facets, point defects, and surface terminations, plus organic ligand
-    molecules (alkylamines) in precursor solution.
-  unknown: The optimal ligand species, chain length, and concentration that simultaneously maximizes (100)
-    grain orientation fraction and minimizes trap-state density to achieve >22% certified power conversion
-    efficiency in inverted architecture.
-  constraints: Ligand concentration must remain trace-level (<0.1 wt%) to avoid altering bulk perovskite
-    stoichiometry or forming 2D phases. Grain orientation is governed by crystallization kinetics and
-    van der Waals interaction strength, which scales with alkyl chain length. The device must maintain
-    stability over 1000 hours at maximum power point under illumination and heat.
-  objective: Maximize certified stabilized power conversion efficiency of inverted (p-i-n) perovskite
-    solar cells while maintaining operational stability, by jointly optimizing crystallographic orientation
-    and defect passivation.
-  regime: Thin-film polycrystalline regime (~750 nm film thickness) with grain sizes comparable to or
-    larger than the carrier diffusion length, operating under AM1.5 simulated sunlight at ~40°C in inert
-    atmosphere.
-  invariants: The 3D perovskite crystal structure must be preserved (no 2D/3D heterostructure formation).
-    The inverted p-i-n architecture with its inherent stability advantage must be maintained. The amine
-    anchoring chemistry at the A-site is the conserved binding mechanism across all effective long-chain
-    ligands.
+  objects: Polycrystalline perovskite thin films (Cs₀.₀₅(FA₀.₉₂MA₀.₀₈)₀.₉₅Pb(I₀.₉₂Br₀.₀₈)₃)
+    with grain boundaries, crystallographic facets, point defects, and surface terminations,
+    plus organic ligand molecules (alkylamines) in precursor solution.
+  unknown: The optimal ligand species, chain length, and concentration that simultaneously
+    maximizes (100) grain orientation fraction and minimizes trap-state density to
+    achieve >22% certified power conversion efficiency in inverted architecture.
+  constraints: Ligand concentration must remain trace-level (<0.1 wt%) to avoid altering
+    bulk perovskite stoichiometry or forming 2D phases. Grain orientation is governed
+    by crystallization kinetics and van der Waals interaction strength, which scales
+    with alkyl chain length. The device must maintain stability over 1000 hours at
+    maximum power point under illumination and heat.
+  objective: Maximize certified stabilized power conversion efficiency of inverted
+    (p-i-n) perovskite solar cells while maintaining operational stability, by jointly
+    optimizing crystallographic orientation and defect passivation.
+  regime: Thin-film polycrystalline regime (~750 nm film thickness) with grain sizes
+    comparable to or larger than the carrier diffusion length, operating under AM1.5
+    simulated sunlight at ~40°C in inert atmosphere.
+  invariants: The 3D perovskite crystal structure must be preserved (no 2D/3D heterostructure
+    formation). The inverted p-i-n architecture with its inherent stability advantage
+    must be maintained. The amine anchoring chemistry at the A-site is the conserved
+    binding mechanism across all effective long-chain ligands.
 failed_attempts:
-- approach: Surface passivation alone via octylamine (OAm) post-treatment without precursor incorporation
+- approach: Surface passivation alone via octylamine (OAm) post-treatment without
+    precursor incorporation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Surface-only passivation raised VOC to 1.12 V and PCE to 21.1% but could not control
-    bulk crystallographic orientation, leaving randomly oriented grains with trap-prone facets like (110),
-    (111), and (211) exposed throughout the film bulk.
+  why_it_failed: Surface-only passivation raised VOC to 1.12 V and PCE to 21.1% but
+    could not control bulk crystallographic orientation, leaving randomly oriented
+    grains with trap-prone facets like (110), (111), and (211) exposed throughout
+    the film bulk.
   span: s:019
-- approach: 2D/3D perovskite heterostructure formation using large A-site cations at >5 mol% loading
+- approach: 2D/3D perovskite heterostructure formation using large A-site cations
+    at >5 mol% loading
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: High concentrations (>5 mol%) of large A-site cations fundamentally alter the perovskite
-    crystal structure rather than merely modifying grain boundaries, making it impossible to separate
-    orientation control from bulk compositional change.
+  why_it_failed: High concentrations (>5 mol%) of large A-site cations fundamentally
+    alter the perovskite crystal structure rather than merely modifying grain boundaries,
+    making it impossible to separate orientation control from bulk compositional change.
   span: s:011
-- approach: Short-chain alkylamine ligands (butylamine, phenylethylamine) added to precursor
+- approach: Short-chain alkylamine ligands (butylamine, phenylethylamine) added to
+    precursor
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Short alkyl chains produce van der Waals interactions too weak to restrict grain tilt
-    during crystallization, yielding only marginal PCE improvements of 20.8–20.9% with no (100) orientation
-    control.
+  why_it_failed: Short alkyl chains produce van der Waals interactions too weak to
+    restrict grain tilt during crystallization, yielding only marginal PCE improvements
+    of 20.8–20.9% with no (100) orientation control.
   span: s:017
 operator_interface:
   requires:
-  - A crystallizable material system whose grain facets exhibit facet-dependent electronic defect densities
-    (some facets trap-free, others trap-bearing)
-  - A molecular ligand possessing both a head group that anchors to the growing lattice and a hydrophobic
-    tail long enough (≥ critical chain length) to drive van der Waals self-assembly
-  - A crystallization pathway (solvent evaporation, cooling, or reaction) slow enough for ligand-mediated
-    kinetic selection to operate during grain growth
+  - A crystallizable material system whose grain facets exhibit facet-dependent electronic
+    defect densities (some facets trap-free, others trap-bearing)
+  - A molecular ligand possessing both a head group that anchors to the growing lattice
+    and a hydrophobic tail long enough (≥ critical chain length) to drive van der
+    Waals self-assembly
+  - A crystallization pathway (solvent evaporation, cooling, or reaction) slow enough
+    for ligand-mediated kinetic selection to operate during grain growth
   produces:
-  - A polycrystalline film with preferential orientation toward the trap-free crystallographic facet
+  - A polycrystalline film with preferential orientation toward the trap-free crystallographic
+    facet
   - A surface-passivating ligand layer that fills vacancy sites and blocks ion migration
-  - Reduced trap-state density and increased carrier lifetime relative to the untreated film
+  - Reduced trap-state density and increased carrier lifetime relative to the untreated
+    film
   conflicts_with:
-  - Ligand chain length below the van der Waals self-assembly threshold (short-chain analogues fail to
-    enforce orientation control)
-  - Systems where all accessible facets are equally defect-prone (no facet-selective advantage to exploit)
-  - Compositions or architectures outside the validated parameter space where the optimal ligand concentration
-    or anchoring chemistry may differ
+  - Ligand chain length below the van der Waals self-assembly threshold (short-chain
+    analogues fail to enforce orientation control)
+  - Systems where all accessible facets are equally defect-prone (no facet-selective
+    advantage to exploit)
+  - Compositions or architectures outside the validated parameter space where the
+    optimal ligand concentration or anchoring chemistry may differ
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: kinetic_facet_selection_via_amphiphilic_directive
-  abstract_form: 'Introduce a trace concentration of amphiphilic directive molecules into a crystallizing
-    system so that their differential binding affinity to specific crystallographic facets kinetically
-    suppresses defect-prone facet exposure while simultaneously accumulating at the final interface as
-    a passivating barrier layer.
+  abstract_form: 'Introduce a trace concentration of amphiphilic directive molecules
+    into a crystallizing system so that their differential binding affinity to specific
+    crystallographic facets kinetically suppresses defect-prone facet exposure while
+    simultaneously accumulating at the final interface as a passivating barrier layer.
 
     '
-  before_state: 'A polycrystalline film with randomly oriented grains, exposing a statistical mixture
-    of facets—some electronically benign, others hosting defect/trap states that drive nonradiative recombination
-    and serve as degradation initiation sites.
+  before_state: 'A polycrystalline film with randomly oriented grains, exposing a
+    statistical mixture of facets—some electronically benign, others hosting defect/trap
+    states that drive nonradiative recombination and serve as degradation initiation
+    sites.
 
     '
-  obstacle: 'The defect density is coupled to crystallographic orientation: randomly oriented grains expose
-    trap-bearing facets, and post-hoc surface passivation alone cannot correct bulk grain-orientation
-    statistics, leaving a persistent recombination bottleneck that caps device performance.
+  obstacle: 'The defect density is coupled to crystallographic orientation: randomly
+    oriented grains expose trap-bearing facets, and post-hoc surface passivation alone
+    cannot correct bulk grain-orientation statistics, leaving a persistent recombination
+    bottleneck that caps device performance.
 
     '
-  transformation: 'Amphiphilic directive molecules anchor to the growing lattice via head-group coordination
-    while their hydrophobic tails self-assemble through van der Waals interactions (strength scaling with
-    chain length). During crystallization this self-assembly sterically restricts grain tilt, kinetically
-    selecting growth toward the trap-free facet orientation. The molecules are subsequently expelled to
-    the film surface, forming a densely packed passivating and ion-blocking layer.
+  transformation: 'Amphiphilic directive molecules anchor to the growing lattice via
+    head-group coordination while their hydrophobic tails self-assemble through van
+    der Waals interactions (strength scaling with chain length). During crystallization
+    this self-assembly sterically restricts grain tilt, kinetically selecting growth
+    toward the trap-free facet orientation. The molecules are subsequently expelled
+    to the film surface, forming a densely packed passivating and ion-blocking layer.
 
     '
-  invariant_exploited: 'Facet-dependent electronic structure: specific crystallographic orientations are
-    intrinsically trap-free (no mid-gap states in either band edge), while other orientations host trap
-    states. This facet-selective electronic asymmetry is the invariant that makes kinetic orientation
-    selection equivalent to defect-density reduction.
+  invariant_exploited: 'Facet-dependent electronic structure: specific crystallographic
+    orientations are intrinsically trap-free (no mid-gap states in either band edge),
+    while other orientations host trap states. This facet-selective electronic asymmetry
+    is the invariant that makes kinetic orientation selection equivalent to defect-density
+    reduction.
 
     '
-  cost_paid: 'Trace ligand addition (< 0.1 wt%) requires chain-length optimization (below a critical carbon
-    count, van der Waals self-assembly is too weak to enforce orientation control). The expelled surface
-    layer is ionically insulating, which may limit charge extraction at very thin film thicknesses. The
-    method has been validated only for one composition and device architecture; transfer requires re-optimization
-    of ligand identity and concentration.
+  cost_paid: 'Trace ligand addition (< 0.1 wt%) requires chain-length optimization
+    (below a critical carbon count, van der Waals self-assembly is too weak to enforce
+    orientation control). The expelled surface layer is ionically insulating, which
+    may limit charge extraction at very thin film thicknesses. The method has been
+    validated only for one composition and device architecture; transfer requires
+    re-optimization of ligand identity and concentration.
 
     '
   preconditions:
-  - The crystallizing material must exhibit facet-dependent electronic defect densities (at least one
-    facet is trap-free while others are not)
-  - The directive molecule must possess a head group that anchors to the lattice and a hydrophobic tail
-    exceeding a critical chain length for van der Waals self-assembly
-  - The crystallization kinetics must be slow enough for ligand-mediated steric selection to bias grain
-    orientation during growth
+  - The crystallizing material must exhibit facet-dependent electronic defect densities
+    (at least one facet is trap-free while others are not)
+  - The directive molecule must possess a head group that anchors to the lattice and
+    a hydrophobic tail exceeding a critical chain length for van der Waals self-assembly
+  - The crystallization kinetics must be slow enough for ligand-mediated steric selection
+    to bias grain orientation during growth
   failure_modes:
-  - Chain length below the van der Waals threshold yields negligible orientation control and only marginal
-    passivation (short-chain analogues produce < 0.2% PCE improvement)
-  - If all facets are equally defect-prone, orientation selection provides no electronic benefit and the
-    operator degenerates to a pure surface passivator
-  - Excessive ligand concentration may over-passivate or block charge transport by forming too thick an
-    insulating surface layer
-  - Composition or architecture outside the validated regime may require different anchoring chemistry
-    or concentration, with no guarantee of transfer
+  - Chain length below the van der Waals threshold yields negligible orientation control
+    and only marginal passivation (short-chain analogues produce < 0.2% PCE improvement)
+  - If all facets are equally defect-prone, orientation selection provides no electronic
+    benefit and the operator degenerates to a pure surface passivator
+  - Excessive ligand concentration may over-passivate or block charge transport by
+    forming too thick an insulating surface layer
+  - Composition or architecture outside the validated regime may require different
+    anchoring chemistry or concentration, with no guarantee of transfer
 sources:
 - id: W2998919826
-  title: Managing grains and interfaces via ligand anchoring enables 22.3%-efficiency inverted perovskite
-    solar cells
+  title: Managing grains and interfaces via ligand anchoring enables 22.3%-efficiency
+    inverted perovskite solar cells
   url: https://doi.org/10.1038/s41560-019-0538-4
 solves:
 - P-managing-grains-and-interfaces-via-ligand-anchoring-enab
@@ -199,6 +216,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

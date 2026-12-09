@@ -12,127 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 3800e1e90aef09562d0d6ed196b5e39c2bc99456bd3754b458c19077ed281924
-one_sentence_insight: Interactive protocols can strictly outperform noninteractive ones for uniformity
-  testing under local information constraints, a separation never before shown for basic hypothesis testing.
-the_trick: The authors construct a "leaky-query" channel family parameterized by η = 1/√k, where each
-  channel reveals the true sample with probability η and otherwise outputs a binary membership bit about
-  an adaptively chosen set. This design maximally separates the Frobenius norm ‖W‖_F from √(‖W‖_op · ‖W_*‖),
-  creating a provable gap between interactive and noninteractive sample complexities. A new Assouad-type
-  proof technique then converts per-coordinate average mutual information into a tight lower bound, bypassing
-  the intractable joint mutual information computation.
-counterfactual: Without the leaky-query channel family, the operator-norm bound in the key inequality
-  remains loose because the maximum eigenvalue of H(W) can only be assigned to a single standard basis
-  vector, not to arbitrary directions. No separation between interactive and noninteractive protocols
-  could be demonstrated for any known channel family.
+one_sentence_insight: Interactive protocols can strictly outperform noninteractive
+  ones for uniformity testing under local information constraints, a separation never
+  before shown for basic hypothesis testing.
+the_trick: The authors construct a "leaky-query" channel family parameterized by η
+  = 1/√k, where each channel reveals the true sample with probability η and otherwise
+  outputs a binary membership bit about an adaptively chosen set. This design maximally
+  separates the Frobenius norm ‖W‖_F from √(‖W‖_op · ‖W_*‖), creating a provable gap
+  between interactive and noninteractive sample complexities. A new Assouad-type proof
+  technique then converts per-coordinate average mutual information into a tight lower
+  bound, bypassing the intractable joint mutual information computation.
+counterfactual: Without the leaky-query channel family, the operator-norm bound in
+  the key inequality remains loose because the maximum eigenvalue of H(W) can only
+  be assigned to a single standard basis vector, not to arbitrary directions. No separation
+  between interactive and noninteractive protocols could be demonstrated for any known
+  channel family.
 enabling_conditions:
-- The channel family must allow the maximum eigenvalue of H(W) to be assigned to arbitrary directions,
-  not just standard basis vectors.
-- The leaky-query parameter η must scale as 1/√k to balance sample leakage against information compression.
-- An Assouad-type bounding technique must exist that decomposes joint mutual information into per-coordinate
-  average mutual information.
-- The two-stage interactive protocol must partition users so that Stage 1 identifies a candidate set and
-  Stage 2 estimates its measure under the unknown distribution.
+- The channel family must allow the maximum eigenvalue of H(W) to be assigned to arbitrary
+  directions, not just standard basis vectors.
+- The leaky-query parameter η must scale as 1/√k to balance sample leakage against
+  information compression.
+- An Assouad-type bounding technique must exist that decomposes joint mutual information
+  into per-coordinate average mutual information.
+- The two-stage interactive protocol must partition users so that Stage 1 identifies
+  a candidate set and Stage 2 estimates its measure under the unknown distribution.
 problem_structure:
-  objects: A family of local stochastic channels W parameterized by a vector u ∈ [0,1]^{2k}, each mapping
-    a sample x from domain [2k] to a constrained output alphabet. A discrete probability distribution
-    p over [2k]. A set of n users, each holding one sample passed through a local channel.
-  unknown: The minimum number of users n required to distinguish whether p is uniform over [2k] or ε-far
-    from uniform in total variation distance, under the constraint that each user's output passes through
-    a channel in W.
-  constraints: Each user's observation is filtered through a local channel W ∈ W before reaching the aggregator.
-    Channels satisfy local differential privacy or communication constraints. The channel family is fixed
-    before seeing data. Users in interactive protocols may adapt their channel choice based on prior messages.
-  objective: Determine tight sample complexity bounds for both interactive and noninteractive protocols,
-    and prove or disprove a separation between them for a natural channel family.
-  regime: Asymptotic regime in domain size k with fixed accuracy ε, where sample complexity scales polynomially
-    in k and inversely in ε². The separation manifests as k^{3/4}/ε² versus k/ε².
-  invariants: The three channel norms ‖W‖_F, ‖W‖_op, and ‖W_*‖ are fixed properties of the channel family.
-    Hölder's inequality ‖W‖_F² ≤ ‖W‖_op · ‖W_*‖ always holds. The total variation distance between p and
-    uniform is the invariant being tested.
+  objects: A family of local stochastic channels W parameterized by a vector u ∈ [0,1]^{2k},
+    each mapping a sample x from domain [2k] to a constrained output alphabet. A discrete
+    probability distribution p over [2k]. A set of n users, each holding one sample
+    passed through a local channel.
+  unknown: The minimum number of users n required to distinguish whether p is uniform
+    over [2k] or ε-far from uniform in total variation distance, under the constraint
+    that each user's output passes through a channel in W.
+  constraints: Each user's observation is filtered through a local channel W ∈ W before
+    reaching the aggregator. Channels satisfy local differential privacy or communication
+    constraints. The channel family is fixed before seeing data. Users in interactive
+    protocols may adapt their channel choice based on prior messages.
+  objective: Determine tight sample complexity bounds for both interactive and noninteractive
+    protocols, and prove or disprove a separation between them for a natural channel
+    family.
+  regime: Asymptotic regime in domain size k with fixed accuracy ε, where sample complexity
+    scales polynomially in k and inversely in ε². The separation manifests as k^{3/4}/ε²
+    versus k/ε².
+  invariants: The three channel norms ‖W‖_F, ‖W‖_op, and ‖W_*‖ are fixed properties
+    of the channel family. Hölder's inequality ‖W‖_F² ≤ ‖W‖_op · ‖W_*‖ always holds.
+    The total variation distance between p and uniform is the invariant being tested.
 failed_attempts:
-- approach: Fano's inequality applied to joint mutual information I(Z; Y^n) for interactive protocols
+- approach: Fano's inequality applied to joint mutual information I(Z; Y^n) for interactive
+    protocols
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Fano's inequality requires bounding the joint mutual information I(Z; Y^n) across all
-    users simultaneously, but in interactive protocols the correlation structure between messages is complicated
-    and adaptive, making this joint bound intractable.
+  why_it_failed: Fano's inequality requires bounding the joint mutual information
+    I(Z; Y^n) across all users simultaneously, but in interactive protocols the correlation
+    structure between messages is complicated and adaptive, making this joint bound
+    intractable.
   span: s:018
-- approach: Existing channel families that assign maximum eigenvalue of H(W) only to a single standard
-    basis vector
+- approach: Existing channel families that assign maximum eigenvalue of H(W) only
+    to a single standard basis vector
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous channel families could assign the maximum eigenvalue of H(W) to only one standard
-    basis vector, not to arbitrary directions, so the operator-norm bound in the key inequality was never
-    tight enough to produce a separation between interactive and noninteractive protocols.
+  why_it_failed: Previous channel families could assign the maximum eigenvalue of
+    H(W) to only one standard basis vector, not to arbitrary directions, so the operator-norm
+    bound in the key inequality was never tight enough to produce a separation between
+    interactive and noninteractive protocols.
   span: s:003
 operator_interface:
   requires:
-  - A family of local channels parameterized by a continuous or discrete control variable whose spectral
-    norms (Frobenius, operator, nuclear) can be independently tuned
-  - A hypothesis-testing or estimation task where sample complexity scales with channel norm measures
-  - Ability to split a protocol into at least two sequential stages with adaptive channel selection
+  - A family of local channels parameterized by a continuous or discrete control variable
+    whose spectral norms (Frobenius, operator, nuclear) can be independently tuned
+  - A hypothesis-testing or estimation task where sample complexity scales with channel
+    norm measures
+  - Ability to split a protocol into at least two sequential stages with adaptive
+    channel selection
   produces:
-  - A provable separation between interactive and noninteractive sample complexity for the given channel
-    family
-  - An average-information upper bound that decomposes joint mutual information into per-coordinate terms
+  - A provable separation between interactive and noninteractive sample complexity
+    for the given channel family
+  - An average-information upper bound that decomposes joint mutual information into
+    per-coordinate terms
   conflicts_with:
-  - Tasks where interactivity provides no advantage (e.g., communication-constrained or LDP-constrained
-    learning), where the two-stage decomposition adds overhead without gain
-  - Channel families where the operator-norm bound is already tight (||W||_F ≈ sqrt(||W||_op * ||W||_*)),
-    leaving no room for separation
+  - Tasks where interactivity provides no advantage (e.g., communication-constrained
+    or LDP-constrained learning), where the two-stage decomposition adds overhead
+    without gain
+  - Channel families where the operator-norm bound is already tight (||W||_F ≈ sqrt(||W||_op
+    * ||W||_*)), leaving no room for separation
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Construct a parameterized family of noisy channels whose spectral norms (Frobenius,
-    operator, nuclear) are deliberately mismatched, then deploy a two-stage adaptive protocol that exploits
-    this mismatch to achieve strictly lower sample complexity than any noninteractive strategy, with a
-    lower bound proved via an Assouad-type reduction that decomposes joint mutual information into per-coordinate
+  abstract_form: 'Construct a parameterized family of noisy channels whose spectral
+    norms (Frobenius, operator, nuclear) are deliberately mismatched, then deploy
+    a two-stage adaptive protocol that exploits this mismatch to achieve strictly
+    lower sample complexity than any noninteractive strategy, with a lower bound proved
+    via an Assouad-type reduction that decomposes joint mutual information into per-coordinate
     average information.
 
     '
-  before_state: 'A hypothesis-testing problem over a constrained local-channel model where only noninteractive
-    lower bounds are known, and the existing operator-norm inequality ||W||_F ≤ sqrt(||W||_op · ||W||_*)
-    is loose, leaving a gap between achievable and known-optimal sample complexity.
+  before_state: 'A hypothesis-testing problem over a constrained local-channel model
+    where only noninteractive lower bounds are known, and the existing operator-norm
+    inequality ||W||_F ≤ sqrt(||W||_op · ||W||_*) is loose, leaving a gap between
+    achievable and known-optimal sample complexity.
 
     '
-  obstacle: 'Bounding joint mutual information I(Z; Y^n) for interactive protocols is intractable because
-    adaptive message correlation creates complex dependencies; simultaneously, existing channel families
-    cannot assign maximum eigenvalue to arbitrary directions, so the norm gap needed to prove separation
-    remains unrealized.
+  obstacle: 'Bounding joint mutual information I(Z; Y^n) for interactive protocols
+    is intractable because adaptive message correlation creates complex dependencies;
+    simultaneously, existing channel families cannot assign maximum eigenvalue to
+    arbitrary directions, so the norm gap needed to prove separation remains unrealized.
 
     '
-  transformation: '(1) Design a leaky-query channel family where each channel reveals a sample with probability
-    η and otherwise reveals a binary membership bit, yielding ||W||_F ≪ sqrt(||W||_op · ||W||_*). (2)
-    Replace the joint-mutual-information bound with an Assouad-type argument that upper-bounds the average
-    per-coordinate mutual information via a convexity step. (3) Split the protocol into two stages: a
-    coarse exploration stage using the erasure sub-channel to identify a candidate set, then a fine exploitation
-    stage using the indicator sub-channel to estimate a Bernoulli mean.
+  transformation: '(1) Design a leaky-query channel family where each channel reveals
+    a sample with probability η and otherwise reveals a binary membership bit, yielding
+    ||W||_F ≪ sqrt(||W||_op · ||W||_*). (2) Replace the joint-mutual-information bound
+    with an Assouad-type argument that upper-bounds the average per-coordinate mutual
+    information via a convexity step. (3) Split the protocol into two stages: a coarse
+    exploration stage using the erasure sub-channel to identify a candidate set, then
+    a fine exploitation stage using the indicator sub-channel to estimate a Bernoulli
+    mean.
 
     '
-  invariant_exploited: 'The spectral inequality ||W||_F² ≤ ||W||_op · ||W||_* (Hölder-type) can be made
-    strict by engineering channels whose nuclear norm grows as √k while Frobenius norm stays O(1); the
-    Assouad pseudo-conjunction structure converts a global TV-distance guarantee into k independent per-coordinate
-    information bounds, exploiting linearity of mutual information over coordinates.
+  invariant_exploited: 'The spectral inequality ||W||_F² ≤ ||W||_op · ||W||_* (Hölder-type)
+    can be made strict by engineering channels whose nuclear norm grows as √k while
+    Frobenius norm stays O(1); the Assouad pseudo-conjunction structure converts a
+    global TV-distance guarantee into k independent per-coordinate information bounds,
+    exploiting linearity of mutual information over coordinates.
 
     '
-  cost_paid: 'Two-stage protocol requires splitting the user budget in half (factor-2 overhead in sample
-    allocation); the channel family is artificially constructed and may not arise in natural constraint
-    settings; the average-information bound''s convexity step (conditioning on all other coordinates)
-    may be loose in regimes with strong inter-coordinate correlations.
+  cost_paid: 'Two-stage protocol requires splitting the user budget in half (factor-2
+    overhead in sample allocation); the channel family is artificially constructed
+    and may not arise in natural constraint settings; the average-information bound''s
+    convexity step (conditioning on all other coordinates) may be loose in regimes
+    with strong inter-coordinate correlations.
 
     '
   preconditions:
-  - The local channel family must be parameterizable so that operator norm, Frobenius norm, and nuclear
-    norm scale differently with problem dimension
-  - The hypothesis testing problem must admit a decomposition into per-coordinate sub-problems amenable
-    to Assouad's method
-  - The protocol must allow at least two rounds of communication between users and the aggregator
+  - The local channel family must be parameterizable so that operator norm, Frobenius
+    norm, and nuclear norm scale differently with problem dimension
+  - The hypothesis testing problem must admit a decomposition into per-coordinate
+    sub-problems amenable to Assouad's method
+  - The protocol must allow at least two rounds of communication between users and
+    the aggregator
   failure_modes:
-  - In communication-constrained or LDP-constrained settings where interactivity provably does not help,
-    the two-stage decomposition adds overhead without benefit
-  - When the channel family's norm gap vanishes (||W||_F ≈ sqrt(||W||_op · ||W||_*)), no separation exists
-    and the construction degenerates to the noninteractive bound
-  - The Assouad average-information bound may be loose when coordinates are highly correlated, as the
-    convexity step conditions on all other coordinates simultaneously
+  - In communication-constrained or LDP-constrained settings where interactivity provably
+    does not help, the two-stage decomposition adds overhead without benefit
+  - When the channel family's norm gap vanishes (||W||_F ≈ sqrt(||W||_op · ||W||_*)),
+    no separation exists and the construction degenerates to the noninteractive bound
+  - The Assouad average-information bound may be loose when coordinates are highly
+    correlated, as the convexity step conditions on all other coordinates simultaneously
 sources:
 - id: ARXIV-2007.10976
   title: Interactive Inference under Information Constraints
@@ -178,6 +200,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

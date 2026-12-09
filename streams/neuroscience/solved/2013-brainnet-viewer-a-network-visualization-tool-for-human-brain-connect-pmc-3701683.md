@@ -12,60 +12,72 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: dce57115b899d18299340338fb457cb47501571990ce34477263ffca9b2641e0
-one_sentence_insight: BrainNet Viewer solved the missing visualization layer for brain connectomics by
-  decoupling rendering into four independent file types that can be combined flexibly on 3D cortical surfaces.
-the_trick: Decouple the visualization pipeline into four independent file types—brain surface, node, edge,
-  and volume—so that any subset combination (eight valid configurations) can be loaded without requiring
-  all inputs simultaneously. This lets users visualize anything from a bare cortical mesh to a fully annotated
-  weighted network without writing custom rendering code.
-counterfactual: Without the decoupled file architecture, every visualization would require a monolithic
-  input format, forcing users to always supply complete surface, node, edge, and volume data even when
-  they only wanted to display nodes on a bare surface or map a volume onto a mesh.
+one_sentence_insight: BrainNet Viewer solved the missing visualization layer for brain
+  connectomics by decoupling rendering into four independent file types that can be
+  combined flexibly on 3D cortical surfaces.
+the_trick: Decouple the visualization pipeline into four independent file types—brain
+  surface, node, edge, and volume—so that any subset combination (eight valid configurations)
+  can be loaded without requiring all inputs simultaneously. This lets users visualize
+  anything from a bare cortical mesh to a fully annotated weighted network without
+  writing custom rendering code.
+counterfactual: Without the decoupled file architecture, every visualization would
+  require a monolithic input format, forcing users to always supply complete surface,
+  node, edge, and volume data even when they only wanted to display nodes on a bare
+  surface or map a volume onto a mesh.
 enabling_conditions:
 - MATLAB runtime environment with surf, cylinder, and sphere primitives available
-- Standardized ASCII file formats (.nv for surfaces, .node for nodes) enabling modular input
-- Graph-theoretical pipelines (BCT, GAT, PANDA, GRETNA) already producing adjacency matrices and node
-  coordinate lists as output
+- Standardized ASCII file formats (.nv for surfaces, .node for nodes) enabling modular
+  input
+- Graph-theoretical pipelines (BCT, GAT, PANDA, GRETNA) already producing adjacency
+  matrices and node coordinate lists as output
 - NIfTI/Analyze volume format as a common interchange for neuroimaging data
 problem_structure:
-  objects: Brain connectomes represented as undirected graphs (nodes = brain regions or voxels, edges
-    = structural or functional connections), embedded in 3D anatomical space via cortical surface meshes
-    and volumetric images.
-  unknown: A publication-quality 3D rendering pipeline that maps abstract adjacency matrices and node
-    coordinates onto anatomical brain surfaces as interactive ball-and-stick visualizations.
-  constraints: Must accept heterogeneous input combinations (surface-only, surface+node, surface+node+edge,
-    etc.), handle both region-based (~90 nodes) and voxel-based (~50,000 nodes) networks, run cross-platform,
-    and require no custom code from the user.
-  objective: Produce intuitive, publication-ready 3D figures of brain network topology overlaid on cortical
-    anatomy, making hub locations, inter-hemispheric connections, and regional clustering visually interpretable.
-  regime: Finite-node graph visualization in 3D Euclidean space, ranging from ~90 region-based parcels
-    to ~50,000 voxel-based nodes, rendered within MATLAB's graphics engine.
-  invariants: Node positions are fixed in anatomical coordinate space; edge topology is determined by
-    the adjacency matrix; surface mesh geometry is invariant once loaded; the eight valid file-combination
-    configurations remain exhaustive and mutually exclusive.
+  objects: Brain connectomes represented as undirected graphs (nodes = brain regions
+    or voxels, edges = structural or functional connections), embedded in 3D anatomical
+    space via cortical surface meshes and volumetric images.
+  unknown: A publication-quality 3D rendering pipeline that maps abstract adjacency
+    matrices and node coordinates onto anatomical brain surfaces as interactive ball-and-stick
+    visualizations.
+  constraints: Must accept heterogeneous input combinations (surface-only, surface+node,
+    surface+node+edge, etc.), handle both region-based (~90 nodes) and voxel-based
+    (~50,000 nodes) networks, run cross-platform, and require no custom code from
+    the user.
+  objective: Produce intuitive, publication-ready 3D figures of brain network topology
+    overlaid on cortical anatomy, making hub locations, inter-hemispheric connections,
+    and regional clustering visually interpretable.
+  regime: Finite-node graph visualization in 3D Euclidean space, ranging from ~90
+    region-based parcels to ~50,000 voxel-based nodes, rendered within MATLAB's graphics
+    engine.
+  invariants: Node positions are fixed in anatomical coordinate space; edge topology
+    is determined by the adjacency matrix; surface mesh geometry is invariant once
+    loaded; the eight valid file-combination configurations remain exhaustive and
+    mutually exclusive.
 failed_attempts:
 - approach: Ad-hoc 2D plotting of connectivity matrices without 3D anatomical embedding
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Researchers resorted to 2D representations that lost the spatial embedding critical for
-    interpreting hub locations, inter-hemispheric connections, and regional clustering, because no freely
-    available tool could render abstract adjacency matrices as intuitive ball-and-stick models on a cortical
-    surface.
+  why_it_failed: Researchers resorted to 2D representations that lost the spatial
+    embedding critical for interpreting hub locations, inter-hemispheric connections,
+    and regional clustering, because no freely available tool could render abstract
+    adjacency matrices as intuitive ball-and-stick models on a cortical surface.
   span: s:004
-- approach: Existing analysis toolboxes (BCT, eConnectome, GAT, PANDA, NetworkX, Brainwaver, GRETNA) used
-    without a visualization layer
+- approach: Existing analysis toolboxes (BCT, eConnectome, GAT, PANDA, NetworkX, Brainwaver,
+    GRETNA) used without a visualization layer
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These toolboxes were well-served for extracting and analyzing brain network topological
-    properties but provided no visualization toolkit, leaving researchers unable to produce publication-quality
-    figures of network results overlaid on anatomical brain surfaces.
+  why_it_failed: These toolboxes were well-served for extracting and analyzing brain
+    network topological properties but provided no visualization toolkit, leaving
+    researchers unable to produce publication-quality figures of network results overlaid
+    on anatomical brain surfaces.
   span: s:004
-- approach: Monolithic visualization requiring all inputs (surface, node, edge, volume) simultaneously
+- approach: Monolithic visualization requiring all inputs (surface, node, edge, volume)
+    simultaneously
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: A monolithic input format would force users to always supply complete surface, node,
-    edge, and volume data even when they only wanted to display nodes on a bare surface or map a volume
-    onto a mesh, making partial or incremental visualization impossible.
+  why_it_failed: A monolithic input format would force users to always supply complete
+    surface, node, edge, and volume data even when they only wanted to display nodes
+    on a bare surface or map a volume onto a mesh, making partial or incremental visualization
+    impossible.
   span: s:028
 operator_interface:
   requires:
@@ -73,59 +85,69 @@ operator_interface:
   - A pairwise adjacency or association matrix over those nodes
   - A surface mesh defined by vertex coordinates and triangle-face indices
   produces:
-  - An interactive 3D ball-and-stick rendering of the network overlaid on the surface mesh
+  - An interactive 3D ball-and-stick rendering of the network overlaid on the surface
+    mesh
   - Publication-quality exportable figures at user-specified resolution and DPI
   - Volume-to-surface mapped scalar fields rendered per-vertex on the mesh
   conflicts_with:
-  - Node or edge counts exceeding rendering performance limits (tens of thousands of nodes cause computational
-    overload)
+  - Node or edge counts exceeding rendering performance limits (tens of thousands
+    of nodes cause computational overload)
   - Absence of a runtime environment supporting the required 3D rendering primitives
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a monolithic visualization task into independently loadable file-type slots
-    (surface, node, edge, volume), accept any valid subset combination, and render a unified spatial output
-    by composing geometric primitives (mesh, spheres, oriented cylinders) from whichever slots are present.
+  abstract_form: 'Decompose a monolithic visualization task into independently loadable
+    file-type slots (surface, node, edge, volume), accept any valid subset combination,
+    and render a unified spatial output by composing geometric primitives (mesh, spheres,
+    oriented cylinders) from whichever slots are present.
 
     '
-  before_state: 'An abstract graph (node set with coordinates, adjacency matrix) exists in memory but
-    has no pathway to spatial rendering; any visualization attempt requires a single monolithic input
-    format supplying all data types simultaneously, and no tool bridges the gap between computed network
-    topology and intuitive 3D spatial display.
+  before_state: 'An abstract graph (node set with coordinates, adjacency matrix) exists
+    in memory but has no pathway to spatial rendering; any visualization attempt requires
+    a single monolithic input format supplying all data types simultaneously, and
+    no tool bridges the gap between computed network topology and intuitive 3D spatial
+    display.
 
     '
-  obstacle: 'The visualization pipeline is tightly coupled—every input type (surface geometry, node positions,
-    edge weights, volumetric data) must be supplied together, and the geometric operations needed to orient
-    cylinders between arbitrary 3D point pairs and project volumes onto surface meshes are non-trivial,
-    preventing ad-hoc or partial visualization.
+  obstacle: 'The visualization pipeline is tightly coupled—every input type (surface
+    geometry, node positions, edge weights, volumetric data) must be supplied together,
+    and the geometric operations needed to orient cylinders between arbitrary 3D point
+    pairs and project volumes onto surface meshes are non-trivial, preventing ad-hoc
+    or partial visualization.
 
     '
-  transformation: 'Define four independent file-type interfaces (surface, node, edge, volume) with a well-defined
-    set of valid combinations (eight configurations); parse each independently; render each present component
-    using its dedicated geometric primitive (surf for mesh, parametric spheres for nodes, Rodrigues-rotated
-    cylinders for edges, per-vertex color mapping for volumes); compose all rendered components into a
-    single interactive 3D scene controlled by a modular option panel.
+  transformation: 'Define four independent file-type interfaces (surface, node, edge,
+    volume) with a well-defined set of valid combinations (eight configurations);
+    parse each independently; render each present component using its dedicated geometric
+    primitive (surf for mesh, parametric spheres for nodes, Rodrigues-rotated cylinders
+    for edges, per-vertex color mapping for volumes); compose all rendered components
+    into a single interactive 3D scene controlled by a modular option panel.
 
     '
-  invariant_exploited: 'The Rodrigues rotation formula guarantees that any unit vector (e.g., the z-axis)
-    can be deterministically rotated to align with any target direction vector via a cross-product axis
-    and dot-product angle, making cylinder placement between arbitrary node pairs a closed-form geometric
-    operation independent of node positions.
+  invariant_exploited: 'The Rodrigues rotation formula guarantees that any unit vector
+    (e.g., the z-axis) can be deterministically rotated to align with any target direction
+    vector via a cross-product axis and dot-product angle, making cylinder placement
+    between arbitrary node pairs a closed-form geometric operation independent of
+    node positions.
 
     '
-  cost_paid: 'High-detail mesh rendering (100 sampling points per sphere/cylinder) scales poorly with
-    edge count; MATLAB runtime dependency restricts accessibility; voxel-scale networks (~50,000 nodes)
-    exceed practical rendering and computation limits.
+  cost_paid: 'High-detail mesh rendering (100 sampling points per sphere/cylinder)
+    scales poorly with edge count; MATLAB runtime dependency restricts accessibility;
+    voxel-scale networks (~50,000 nodes) exceed practical rendering and computation
+    limits.
 
     '
   preconditions:
-  - Nodes must have explicit 3D coordinate positions (x, y, z) in a shared reference frame
-  - A surface mesh (vertex list + triangle indices) must be available to provide spatial context
-  - Edge data must be expressible as a pairwise association or adjacency matrix over the node set
+  - Nodes must have explicit 3D coordinate positions (x, y, z) in a shared reference
+    frame
+  - A surface mesh (vertex list + triangle indices) must be available to provide spatial
+    context
+  - Edge data must be expressible as a pairwise association or adjacency matrix over
+    the node set
   failure_modes:
-  - Rendering performance degrades or becomes infeasible when node/edge counts reach tens of thousands
-    due to per-primitive mesh generation cost
-  - Volume-to-surface mapping accuracy is limited by the chosen interpolation algorithm (e.g., nearest-voxel
-    introduces discretization artifacts)
+  - Rendering performance degrades or becomes infeasible when node/edge counts reach
+    tens of thousands due to per-primitive mesh generation cost
+  - Volume-to-surface mapping accuracy is limited by the chosen interpolation algorithm
+    (e.g., nearest-voxel introduces discretization artifacts)
   - Absence of the required runtime environment (MATLAB) blocks all rendering functionality
 sources:
 - id: PMC-3701683
@@ -172,6 +194,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

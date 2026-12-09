@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-0903.2143
 kind: solved_problem
-title: Electronic and magnetic phase diagram of β-Fe1.01Se with superconductivity at 36.7 K under pressure
+title: Electronic and magnetic phase diagram of β-Fe1.01Se with superconductivity
+  at 36.7 K under pressure
 year: 2009
 streams:
 - materials
@@ -12,146 +13,170 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: e73ab080d6afed41ccba4819e3d60dc86ea48a93fe27c4da5f24508f00e90fb8
-one_sentence_insight: Compressing β-Fe₁.₀₁Se under pressure raises its superconducting transition temperature
-  from 8.5 K to 36.7 K by collapsing the interlayer gap, while strong electron correlations prove essential
-  to describe the high-pressure phase.
-the_trick: Applying external hydrostatic pressure up to 8.9 GPa compresses the van der Waals gap between
-  Fe₂Se₂ layers, reducing the c/a ratio by 3.4% and the volume by ~10%, which drives a dramatic fourfold
-  increase in Tc. Simultaneously, the team showed that standard DFT (LDA) fails qualitatively for the
-  high-pressure hexagonal phase—predicting it metallic when it is actually semiconducting—and that only
-  correlation-corrected methods (LDA+U with U ≈ 4 eV or B3LYP hybrid functional) reproduce the correct
-  electronic ground state.
-counterfactual: Without applied pressure, β-Fe₁.₀₁Se superconducts at only 8.5 K in its tetragonal structure,
-  missing the 36.7 K peak entirely. Without correlation-corrected electronic structure methods, band theory
-  incorrectly predicts metallic behavior for the hexagonal NiAs-type phase, which is experimentally semiconducting
-  and non-magnetic.
+one_sentence_insight: Compressing β-Fe₁.₀₁Se under pressure raises its superconducting
+  transition temperature from 8.5 K to 36.7 K by collapsing the interlayer gap, while
+  strong electron correlations prove essential to describe the high-pressure phase.
+the_trick: Applying external hydrostatic pressure up to 8.9 GPa compresses the van
+  der Waals gap between Fe₂Se₂ layers, reducing the c/a ratio by 3.4% and the volume
+  by ~10%, which drives a dramatic fourfold increase in Tc. Simultaneously, the team
+  showed that standard DFT (LDA) fails qualitatively for the high-pressure hexagonal
+  phase—predicting it metallic when it is actually semiconducting—and that only correlation-corrected
+  methods (LDA+U with U ≈ 4 eV or B3LYP hybrid functional) reproduce the correct electronic
+  ground state.
+counterfactual: Without applied pressure, β-Fe₁.₀₁Se superconducts at only 8.5 K in
+  its tetragonal structure, missing the 36.7 K peak entirely. Without correlation-corrected
+  electronic structure methods, band theory incorrectly predicts metallic behavior
+  for the hexagonal NiAs-type phase, which is experimentally semiconducting and non-magnetic.
 enabling_conditions:
-- High-quality single-phase β-Fe₁.₀₁Se sample with no impurity phases confirmed by laboratory XRD
-- Diamond-anvil cell capable of reaching 40 GPa with quasi-hydrostatic silicon oil transmitting medium
-- Simultaneous multi-probe measurement on the same sample under pressure (XRD, resistivity, ⁵⁷Fe Mössbauer
-  spectroscopy)
-- Access to correlation-corrected DFT methods (LDA+U, B3LYP) beyond standard local-density approximation
+- High-quality single-phase β-Fe₁.₀₁Se sample with no impurity phases confirmed by
+  laboratory XRD
+- Diamond-anvil cell capable of reaching 40 GPa with quasi-hydrostatic silicon oil
+  transmitting medium
+- Simultaneous multi-probe measurement on the same sample under pressure (XRD, resistivity,
+  ⁵⁷Fe Mössbauer spectroscopy)
+- Access to correlation-corrected DFT methods (LDA+U, B3LYP) beyond standard local-density
+  approximation
 problem_structure:
-  objects: Tetragonal and hexagonal crystal phases of β-Fe₁.₀₁Se; lattice parameters (a, c, c/a ratio);
-    unit-cell volume; superconducting transition temperature Tc; electronic density of states at the Fermi
-    level; Fe magnetic moment and spin density wave order; electron-electron correlation strength (Hubbard
-    U).
-  unknown: The full pressure-temperature phase diagram of β-Fe₁.₀₁Se, including the structural transition
-    boundary (tetragonal to hexagonal), the Tc(P) curve, the electronic ground state of each phase (metallic
-    vs. semiconducting), and the presence or absence of static magnetic ordering across all pressures.
-  constraints: The material must remain single-phase under pressure; the pressure-transmitting medium
-    must maintain quasi-hydrostatic conditions; the tetragonal-to-hexagonal structural transition creates
-    a phase boundary that complicates interpretation above ~7 GPa; standard LDA cannot capture strong
-    electron correlations in the Fe 3d shell.
-  objective: Map the complete electronic and magnetic phase diagram of β-Fe₁.₀₁Se as a function of pressure,
-    identify the mechanism of Tc enhancement, and determine whether static magnetism is required for superconductivity.
-  regime: Ambient to 40 GPa hydrostatic pressure, temperatures from 4.2 K to room temperature; spans the
-    tetragonal superconducting phase (up to ~7 GPa), the mixed-phase coexistence region (~7–38 GPa), and
-    the hexagonal non-superconducting phase (above ~38 GPa).
-  invariants: Linear-in-T resistivity (n = 1.0 ± 0.03) persists above Tc at all pressures; no static magnetic
-    ordering (no Mössbauer sextet) is detected at any pressure or temperature down to 4.2 K; the tetragonal
-    crystal symmetry and non-magnetic ground state are preserved throughout the superconducting regime.
+  objects: Tetragonal and hexagonal crystal phases of β-Fe₁.₀₁Se; lattice parameters
+    (a, c, c/a ratio); unit-cell volume; superconducting transition temperature Tc;
+    electronic density of states at the Fermi level; Fe magnetic moment and spin density
+    wave order; electron-electron correlation strength (Hubbard U).
+  unknown: The full pressure-temperature phase diagram of β-Fe₁.₀₁Se, including the
+    structural transition boundary (tetragonal to hexagonal), the Tc(P) curve, the
+    electronic ground state of each phase (metallic vs. semiconducting), and the presence
+    or absence of static magnetic ordering across all pressures.
+  constraints: The material must remain single-phase under pressure; the pressure-transmitting
+    medium must maintain quasi-hydrostatic conditions; the tetragonal-to-hexagonal
+    structural transition creates a phase boundary that complicates interpretation
+    above ~7 GPa; standard LDA cannot capture strong electron correlations in the
+    Fe 3d shell.
+  objective: Map the complete electronic and magnetic phase diagram of β-Fe₁.₀₁Se
+    as a function of pressure, identify the mechanism of Tc enhancement, and determine
+    whether static magnetism is required for superconductivity.
+  regime: Ambient to 40 GPa hydrostatic pressure, temperatures from 4.2 K to room
+    temperature; spans the tetragonal superconducting phase (up to ~7 GPa), the mixed-phase
+    coexistence region (~7–38 GPa), and the hexagonal non-superconducting phase (above
+    ~38 GPa).
+  invariants: Linear-in-T resistivity (n = 1.0 ± 0.03) persists above Tc at all pressures;
+    no static magnetic ordering (no Mössbauer sextet) is detected at any pressure
+    or temperature down to 4.2 K; the tetragonal crystal symmetry and non-magnetic
+    ground state are preserved throughout the superconducting regime.
 failed_attempts:
-- approach: Standard density functional theory within the local spin density approximation (LSDA)
+- approach: Standard density functional theory within the local spin density approximation
+    (LSDA)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: LSDA predicted that the high-pressure hexagonal NiAs-type phase of FeSe should be metallic
-    with a non-zero density of states at the Fermi level, but experiment showed this phase was actually
-    semiconducting and non-magnetic, a direct qualitative contradiction that standard DFT could not resolve
-    because it omits strong electron correlations in the Fe 3d orbitals.
+  why_it_failed: LSDA predicted that the high-pressure hexagonal NiAs-type phase of
+    FeSe should be metallic with a non-zero density of states at the Fermi level,
+    but experiment showed this phase was actually semiconducting and non-magnetic,
+    a direct qualitative contradiction that standard DFT could not resolve because
+    it omits strong electron correlations in the Fe 3d orbitals.
   span: s:008
 - approach: Ambient-pressure study of FeSe superconductivity without external tuning
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: At ambient pressure FeSe superconducts at only 8.5 K, far below the iron arsenide record
-    of 55 K, and the full pressure-temperature phase diagram, structural evolution under compression,
-    and role of electron correlations remained entirely uncharacterized, leaving the central question
-    of whether FeSe could reach higher Tc unanswered.
+  why_it_failed: At ambient pressure FeSe superconducts at only 8.5 K, far below the
+    iron arsenide record of 55 K, and the full pressure-temperature phase diagram,
+    structural evolution under compression, and role of electron correlations remained
+    entirely uncharacterized, leaving the central question of whether FeSe could reach
+    higher Tc unanswered.
   span: s:003
 operator_interface:
   requires:
   - A layered or quasi-2D crystalline structure with a compressible interlayer separation
-  - A superconducting or correlated-electronic phase stable at ambient pressure but suboptimal
-  - Access to a hydrostatic pressure medium (diamond anvil cell or equivalent) enabling continuous tuning
-    of lattice parameters
-  - A baseline electronic-structure method (e.g., LDA) known or suspected to fail for the target correlation
-    regime
+  - A superconducting or correlated-electronic phase stable at ambient pressure but
+    suboptimal
+  - Access to a hydrostatic pressure medium (diamond anvil cell or equivalent) enabling
+    continuous tuning of lattice parameters
+  - A baseline electronic-structure method (e.g., LDA) known or suspected to fail
+    for the target correlation regime
   produces:
-  - A pressure-tuned phase diagram mapping structural transitions, superconducting Tc, and magnetic order
-    as functions of applied pressure
-  - A corrected electronic ground state (metallic vs. semiconducting) when correlation-corrected methods
-    are applied
-  - Quantitative lattice-parameter-vs-pressure relations (e.g., c/a ratio, volume compression) enabling
-    structural-mechanism attribution
+  - A pressure-tuned phase diagram mapping structural transitions, superconducting
+    Tc, and magnetic order as functions of applied pressure
+  - A corrected electronic ground state (metallic vs. semiconducting) when correlation-corrected
+    methods are applied
+  - Quantitative lattice-parameter-vs-pressure relations (e.g., c/a ratio, volume
+    compression) enabling structural-mechanism attribution
   conflicts_with:
-  - Phases where the structural transition under pressure destroys the active electronic phase (e.g.,
-    superconducting-to-insulating transition)
-  - Systems where hydrostatic pressure cannot be maintained (non-hydrostatic conditions induce strain
-    broadening)
-  - Materials where static magnetic order is the primary tuning knob rather than lattice compression
+  - Phases where the structural transition under pressure destroys the active electronic
+    phase (e.g., superconducting-to-insulating transition)
+  - Systems where hydrostatic pressure cannot be maintained (non-hydrostatic conditions
+    induce strain broadening)
+  - Materials where static magnetic order is the primary tuning knob rather than lattice
+    compression
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: pressure_tuned_phase_diagram_mapping
-  abstract_form: 'Apply a continuous external control parameter (isotropic compression) to a multi-phase
-    correlated system, simultaneously measuring structural, transport, and magnetic observables on the
-    same sample to map a coupled phase diagram and identify the parameter value at which a target property
-    is maximized before a competing phase transition destroys it.
+  abstract_form: 'Apply a continuous external control parameter (isotropic compression)
+    to a multi-phase correlated system, simultaneously measuring structural, transport,
+    and magnetic observables on the same sample to map a coupled phase diagram and
+    identify the parameter value at which a target property is maximized before a
+    competing phase transition destroys it.
 
     '
-  before_state: 'A correlated-material system exhibiting a target property (e.g., superconductivity) at
-    a low value under ambient conditions, with a known or suspected structural phase boundary at higher
-    control-parameter values, and a baseline theoretical model that misidentifies the electronic character
-    of the high-pressure phase.
+  before_state: 'A correlated-material system exhibiting a target property (e.g.,
+    superconductivity) at a low value under ambient conditions, with a known or suspected
+    structural phase boundary at higher control-parameter values, and a baseline theoretical
+    model that misidentifies the electronic character of the high-pressure phase.
 
     '
-  obstacle: 'The target property is maximized only within a narrow window of the control parameter, bounded
-    below by ambient conditions and above by a structural phase transition into a competing (e.g., insulating)
-    phase; simultaneously, the standard theoretical framework (plain LDA) qualitatively mispredicts the
-    electronic ground state of the high-pressure phase, preventing reliable extrapolation or design.
+  obstacle: 'The target property is maximized only within a narrow window of the control
+    parameter, bounded below by ambient conditions and above by a structural phase
+    transition into a competing (e.g., insulating) phase; simultaneously, the standard
+    theoretical framework (plain LDA) qualitatively mispredicts the electronic ground
+    state of the high-pressure phase, preventing reliable extrapolation or design.
 
     '
-  transformation: '(1) Continuously vary an isotropic control parameter (pressure) while co-measuring
-    structure (diffraction), transport (resistivity), and local magnetism (Mössbauer) on the same specimen.
-    (2) Identify the structural phase boundary and the property-maximum pressure. (3) Replace the failing
-    baseline electronic-structure method with a correlation-corrected variant (e.g., adding an on-site
-    repulsion term U or exact-exchange hybrid functional) calibrated to reproduce the experimentally observed
-    ground state.
+  transformation: '(1) Continuously vary an isotropic control parameter (pressure)
+    while co-measuring structure (diffraction), transport (resistivity), and local
+    magnetism (Mössbauer) on the same specimen. (2) Identify the structural phase
+    boundary and the property-maximum pressure. (3) Replace the failing baseline electronic-structure
+    method with a correlation-corrected variant (e.g., adding an on-site repulsion
+    term U or exact-exchange hybrid functional) calibrated to reproduce the experimentally
+    observed ground state.
 
     '
-  invariant_exploited: 'The interlayer separation (or equivalent soft structural degree of freedom) responds
-    monotonically and reversibly to isotropic compression, providing a clean tuning knob that shifts electronic
-    bandwidths and correlation strengths without introducing chemical disorder; the absence of static
-    magnetic order (verified by Mössbauer) isolates lattice compression as the dominant tuning mechanism
-    rather than magnetic-order suppression.
+  invariant_exploited: 'The interlayer separation (or equivalent soft structural degree
+    of freedom) responds monotonically and reversibly to isotropic compression, providing
+    a clean tuning knob that shifts electronic bandwidths and correlation strengths
+    without introducing chemical disorder; the absence of static magnetic order (verified
+    by Mössbauer) isolates lattice compression as the dominant tuning mechanism rather
+    than magnetic-order suppression.
 
     '
-  cost_paid: '(1) The structural phase transition at high pressure irreversibly destroys the target phase,
-    limiting the accessible tuning range. (2) Non-hydrostatic conditions broaden transitions and introduce
-    strain inhomogeneity. (3) Correlation-corrected calculations (LDA+U or hybrid functionals) are computationally
-    more expensive than plain LDA and require an additional empirical parameter (U) to be calibrated.
-    (4) Diamond-anvil-cell experiments are limited in pressure-volume sample size, constraining measurement
-    precision.
+  cost_paid: '(1) The structural phase transition at high pressure irreversibly destroys
+    the target phase, limiting the accessible tuning range. (2) Non-hydrostatic conditions
+    broaden transitions and introduce strain inhomogeneity. (3) Correlation-corrected
+    calculations (LDA+U or hybrid functionals) are computationally more expensive
+    than plain LDA and require an additional empirical parameter (U) to be calibrated.
+    (4) Diamond-anvil-cell experiments are limited in pressure-volume sample size,
+    constraining measurement precision.
 
     '
   preconditions:
-  - The material must possess a compressible structural motif (e.g., van der Waals gap or soft interlayer
-    spacing) whose compression meaningfully alters electronic bandwidth.
-  - A quasi-hydrostatic pressure medium must be available to avoid uniaxial stress artifacts.
-  - The baseline theoretical method must be validated against at least one experimentally known phase
-    before applying it to predict the unknown high-pressure phase.
-  - Multiple complementary probes (structural, transport, magnetic) must be co-accessible on the same
-    sample under pressure to cross-validate phase assignments.
+  - The material must possess a compressible structural motif (e.g., van der Waals
+    gap or soft interlayer spacing) whose compression meaningfully alters electronic
+    bandwidth.
+  - A quasi-hydrostatic pressure medium must be available to avoid uniaxial stress
+    artifacts.
+  - The baseline theoretical method must be validated against at least one experimentally
+    known phase before applying it to predict the unknown high-pressure phase.
+  - Multiple complementary probes (structural, transport, magnetic) must be co-accessible
+    on the same sample under pressure to cross-validate phase assignments.
   failure_modes:
-  - If the structural phase transition occurs before the target property reaches its maximum, the enhancement
-    is capped by the competing phase.
-  - If non-hydrostatic stress dominates, transition widths broaden and phase boundaries become ambiguous.
-  - If the correlation-corrected method still fails to reproduce the experimental ground state (e.g.,
-    wrong U value or missing physics), the electronic phase diagram remains unreliable.
-  - If static magnetic order emerges under pressure, the mechanism attribution (lattice compression vs.
-    magnetic tuning) becomes confounded.
+  - If the structural phase transition occurs before the target property reaches its
+    maximum, the enhancement is capped by the competing phase.
+  - If non-hydrostatic stress dominates, transition widths broaden and phase boundaries
+    become ambiguous.
+  - If the correlation-corrected method still fails to reproduce the experimental
+    ground state (e.g., wrong U value or missing physics), the electronic phase diagram
+    remains unreliable.
+  - If static magnetic order emerges under pressure, the mechanism attribution (lattice
+    compression vs. magnetic tuning) becomes confounded.
 sources:
 - id: ARXIV-0903.2143
-  title: Electronic and magnetic phase diagram of β-Fe1.01Se with superconductivity at 36.7 K under pressure
+  title: Electronic and magnetic phase diagram of β-Fe1.01Se with superconductivity
+    at 36.7 K under pressure
   url: https://doi.org/10.1038/nmat2491
 solves:
 - P-electronic-and-magnetic-phase-diagram-of-fe1-01se-with-s
@@ -195,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

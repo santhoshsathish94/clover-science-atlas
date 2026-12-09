@@ -12,71 +12,81 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 87d3e95feeecdc131b8fae9d9359a5cdb5827d9f891e0561bb013b506d02941b
-one_sentence_insight: Jointly learning a column-space projection and a kernelised ridge-regression self-expressive
-  representation lets 2-D matrix data cluster without destroying its spatial structure.
-the_trick: Instead of flattening each matrix example into a vector, a projection matrix P with orthonormal
-  columns is applied to the right of each matrix, preserving its column-space geometry. A column-wise
-  nonlinear kernel mapping φ is then applied so that all inner products reduce to pre-computed b×b kernel
-  matrices, enabling nonlinear subspace discovery without explicit high-dimensional computation. The projection
-  P and representation Z are learned by alternating minimisation, each subproblem admitting a closed-form
-  solution (eigenvalue decomposition for P, ridge-regression inverse for Z).
-counterfactual: Without the joint projection, the ridge-regression objective on raw matrices collapses
-  to the vectorised case because the squared Frobenius norm operates element-wise, destroying all 2-D
-  spatial correlations. Without kernelisation, the model remains linear and cannot capture nonlinear subspace
-  relationships that arise in real data such as face images under varying illumination.
+one_sentence_insight: Jointly learning a column-space projection and a kernelised
+  ridge-regression self-expressive representation lets 2-D matrix data cluster without
+  destroying its spatial structure.
+the_trick: Instead of flattening each matrix example into a vector, a projection matrix
+  P with orthonormal columns is applied to the right of each matrix, preserving its
+  column-space geometry. A column-wise nonlinear kernel mapping φ is then applied
+  so that all inner products reduce to pre-computed b×b kernel matrices, enabling
+  nonlinear subspace discovery without explicit high-dimensional computation. The
+  projection P and representation Z are learned by alternating minimisation, each
+  subproblem admitting a closed-form solution (eigenvalue decomposition for P, ridge-regression
+  inverse for Z).
+counterfactual: Without the joint projection, the ridge-regression objective on raw
+  matrices collapses to the vectorised case because the squared Frobenius norm operates
+  element-wise, destroying all 2-D spatial correlations. Without kernelisation, the
+  model remains linear and cannot capture nonlinear subspace relationships that arise
+  in real data such as face images under varying illumination.
 enabling_conditions:
-- Each data example is inherently a 2-D matrix whose column-space structure carries discriminative information.
-- A column-wise kernel function k exists whose Gram matrices K_ij are pre-computable in O(b×b) without
-  explicit high-dimensional mapping.
-- The ridge penalty γ > 0 is strictly positive, which eliminates the trivial identity solution Z = I_n
-  without requiring augmented Lagrangian multiplier tuning.
-- The projection matrix P has orthonormal columns (P^T P = I_r), reducing its subproblem to a standard
-  eigenvalue decomposition.
+- Each data example is inherently a 2-D matrix whose column-space structure carries
+  discriminative information.
+- A column-wise kernel function k exists whose Gram matrices K_ij are pre-computable
+  in O(b×b) without explicit high-dimensional mapping.
+- The ridge penalty γ > 0 is strictly positive, which eliminates the trivial identity
+  solution Z = I_n without requiring augmented Lagrangian multiplier tuning.
+- The projection matrix P has orthonormal columns (P^T P = I_r), reducing its subproblem
+  to a standard eigenvalue decomposition.
 problem_structure:
-  objects: A set of n matrix-valued examples X_i ∈ R^{a×b}, a projection matrix P ∈ R^{b×r} with orthonormal
-    columns, a representation coefficient matrix Z ∈ R^{n×n}, and pre-computed kernel matrices K^φ_{ij}
-    ∈ R^{b×b} obtained via a column-wise nonlinear mapping φ.
-  unknown: The projection matrix P (r-dimensional column subspace) and the self-expressive representation
-    matrix Z that encodes subspace membership for spectral clustering.
-  constraints: P must satisfy P^T P = I_r (orthonormal columns). Z is regularised by a ridge penalty γ‖Z‖_F^2
-    with γ > 0 to prevent the trivial solution Z = I_n. The kernel mapping φ is applied column-wise, requiring
-    the mapped dimension f_a ≥ a.
-  objective: Minimise the joint kernelised objective J^φ(P, Z) = reconstruction error on projected data
-    + λ·projection variance regulariser + γ‖Z‖_F^2, solved by alternating minimisation over P and Z until
-    convergence.
-  regime: Finite-sample regime with n examples of dimension a×b; per-iteration complexity O(n³ + n²b²
-    + b³) with upfront kernel computation O(n²ab²).
-  invariants: The objective sequence g(P^t, Z^t) is non-negative and monotonically decreasing at each
-    alternating step, guaranteeing convergence. The orthonormality constraint P^T P = I_r is maintained
-    exactly via eigenvalue decomposition at every P-update.
+  objects: A set of n matrix-valued examples X_i ∈ R^{a×b}, a projection matrix P
+    ∈ R^{b×r} with orthonormal columns, a representation coefficient matrix Z ∈ R^{n×n},
+    and pre-computed kernel matrices K^φ_{ij} ∈ R^{b×b} obtained via a column-wise
+    nonlinear mapping φ.
+  unknown: The projection matrix P (r-dimensional column subspace) and the self-expressive
+    representation matrix Z that encodes subspace membership for spectral clustering.
+  constraints: P must satisfy P^T P = I_r (orthonormal columns). Z is regularised
+    by a ridge penalty γ‖Z‖_F^2 with γ > 0 to prevent the trivial solution Z = I_n.
+    The kernel mapping φ is applied column-wise, requiring the mapped dimension f_a
+    ≥ a.
+  objective: Minimise the joint kernelised objective J^φ(P, Z) = reconstruction error
+    on projected data + λ·projection variance regulariser + γ‖Z‖_F^2, solved by alternating
+    minimisation over P and Z until convergence.
+  regime: Finite-sample regime with n examples of dimension a×b; per-iteration complexity
+    O(n³ + n²b² + b³) with upfront kernel computation O(n²ab²).
+  invariants: The objective sequence g(P^t, Z^t) is non-negative and monotonically
+    decreasing at each alternating step, guaranteeing convergence. The orthonormality
+    constraint P^T P = I_r is maintained exactly via eigenvalue decomposition at every
+    P-update.
 failed_attempts:
 - approach: Low-Rank Representation (LRR) with nuclear norm
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: LRR uses the nuclear norm as a convex surrogate for rank, which is not an accurate approximation
-    of the true rank function, reducing the method's ability to recover the correct low-rank structure
-    of the representation matrix Z.
+  why_it_failed: LRR uses the nuclear norm as a convex surrogate for rank, which is
+    not an accurate approximation of the true rank function, reducing the method's
+    ability to recover the correct low-rank structure of the representation matrix
+    Z.
   span: s:006
 - approach: Vectorisation of 2-D matrix data before subspace clustering
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: All existing subspace clustering methods flatten matrix examples into vectors before
-    learning, which destroys the inherent spatial structure and correlations of 2-D data and makes it
-    ineffective to filter noise, occlusions, or redundant information.
+  why_it_failed: All existing subspace clustering methods flatten matrix examples
+    into vectors before learning, which destroys the inherent spatial structure and
+    correlations of 2-D data and makes it ineffective to filter noise, occlusions,
+    or redundant information.
   span: s:008
 - approach: Tensor-based methods (CPD, Tucker decomposition)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Tensor-based alternatives require flattting and folding operations that may not measure
-    true structural information, and they typically suffer from high computational cost that scales poorly
-    with data dimensionality.
+  why_it_failed: Tensor-based alternatives require flattting and folding operations
+    that may not measure true structural information, and they typically suffer from
+    high computational cost that scales poorly with data dimensionality.
   span: s:008
 - approach: 2DPCA without self-expressive representation learning
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Methods like 2DPCA extract spatial information via a projection matrix but are not integrated
-    with a self-expressive representation learning framework, so they cannot simultaneously discover subspace
-    membership for clustering.
+  why_it_failed: Methods like 2DPCA extract spatial information via a projection matrix
+    but are not integrated with a self-expressive representation learning framework,
+    so they cannot simultaneously discover subspace membership for clustering.
   span: s:009
 operator_interface:
   requires:
@@ -94,54 +104,63 @@ operator_interface:
   - When row-direction (left) projection is also needed but not included in the model
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Jointly learn a low-rank orthonormal projection and a self-expressive representation
-    in a kernel-lifted space via alternating minimization, so that dimensionality reduction and representation
-    learning reinforce each other without destroying input structure.
+  abstract_form: 'Jointly learn a low-rank orthonormal projection and a self-expressive
+    representation in a kernel-lifted space via alternating minimization, so that
+    dimensionality reduction and representation learning reinforce each other without
+    destroying input structure.
 
     '
-  before_state: 'A set of n examples, each a 2-D array (matrix), with no known grouping; direct application
-    of a self-expressive model on vectorised inputs destroys inherent spatial correlations and cannot
-    capture nonlinear subspace relationships.
+  before_state: 'A set of n examples, each a 2-D array (matrix), with no known grouping;
+    direct application of a self-expressive model on vectorised inputs destroys inherent
+    spatial correlations and cannot capture nonlinear subspace relationships.
 
     '
-  obstacle: 'Vectorising 2-D inputs before self-expressive representation learning irreversibly destroys
-    row-column spatial structure; additionally, nuclear-norm surrogates for rank are inaccurate and ALM-based
-    solvers introduce extra penalty parameters that degrade solution quality.
+  obstacle: 'Vectorising 2-D inputs before self-expressive representation learning
+    irreversibly destroys row-column spatial structure; additionally, nuclear-norm
+    surrogates for rank are inaccurate and ALM-based solvers introduce extra penalty
+    parameters that degrade solution quality.
 
     '
-  transformation: '(1) Introduce an orthonormal projection P ∈ R^{b×r} applied to the column dimension
-    of each matrix, preserving 2-D structure. (2) Apply a column-wise nonlinear feature map φ, reducing
-    all inner products to pre-computed kernel matrices K^φ_{ij} ∈ R^{b×b}. (3) Alternate: update P via
-    top-r eigenvectors of a symmetric matrix derived from kernel traces; update Z via the closed-form
-    ridge-regression solution Z = (K̄^φ + γI)^{-1} K̄^φ, where K̄^φ_{ij} = Tr(P^T K^φ_{ij} P).
+  transformation: '(1) Introduce an orthonormal projection P ∈ R^{b×r} applied to
+    the column dimension of each matrix, preserving 2-D structure. (2) Apply a column-wise
+    nonlinear feature map φ, reducing all inner products to pre-computed kernel matrices
+    K^φ_{ij} ∈ R^{b×b}. (3) Alternate: update P via top-r eigenvectors of a symmetric
+    matrix derived from kernel traces; update Z via the closed-form ridge-regression
+    solution Z = (K̄^φ + γI)^{-1} K̄^φ, where K̄^φ_{ij} = Tr(P^T K^φ_{ij} P).
 
     '
-  invariant_exploited: 'Orthonormality constraint P^T P = I_r reduces the P-subproblem to a trace maximisation
-    solvable by eigenvalue decomposition; the ridge penalty γ‖Z‖_F^2 makes the Z-subproblem a strictly
-    convex quadratic with a unique closed-form solution, eliminating iterative inner solvers; the Frobenius
-    norm''s trace identity Tr(A^T B) = Σ_{ij} A_{ij} B_{ij} allows kernel matrices to replace explicit
-    high-dimensional inner products.
+  invariant_exploited: 'Orthonormality constraint P^T P = I_r reduces the P-subproblem
+    to a trace maximisation solvable by eigenvalue decomposition; the ridge penalty
+    γ‖Z‖_F^2 makes the Z-subproblem a strictly convex quadratic with a unique closed-form
+    solution, eliminating iterative inner solvers; the Frobenius norm''s trace identity
+    Tr(A^T B) = Σ_{ij} A_{ij} B_{ij} allows kernel matrices to replace explicit high-dimensional
+    inner products.
 
     '
-  cost_paid: 'Per-iteration complexity O(n^3 + n^2 b^2 + b^3) dominated by kernel matrix computation O(n^2
-    a b^2) upfront and eigenvalue decomposition for P; kernel hyperparameter selection adds a tuning burden;
-    only right-side (column) projection is supported, leaving row-direction structure unexploited.
+  cost_paid: 'Per-iteration complexity O(n^3 + n^2 b^2 + b^3) dominated by kernel
+    matrix computation O(n^2 a b^2) upfront and eigenvalue decomposition for P; kernel
+    hyperparameter selection adds a tuning burden; only right-side (column) projection
+    is supported, leaving row-direction structure unexploited.
 
     '
   preconditions:
-  - All input examples share the same column dimension b so that a single projection P applies uniformly
-  - A positive semi-definite kernel function is available and its hyperparameters are set appropriately
-    for the data distribution
-  - The target rank r satisfies r < b, ensuring the projection is a genuine dimensionality reduction
-  - The ridge penalty γ > 0 is strictly positive to guarantee Z ≠ I_n and invertibility of (K̄^φ + γI)
+  - All input examples share the same column dimension b so that a single projection
+    P applies uniformly
+  - A positive semi-definite kernel function is available and its hyperparameters
+    are set appropriately for the data distribution
+  - The target rank r satisfies r < b, ensuring the projection is a genuine dimensionality
+    reduction
+  - The ridge penalty γ > 0 is strictly positive to guarantee Z ≠ I_n and invertibility
+    of (K̄^φ + γI)
   failure_modes:
-  - If the kernel function or its hyperparameters are poorly chosen, the kernel matrices K^φ_{ij} fail
-    to capture true nonlinear relationships, degrading Z quality
-  - If the data's intrinsic structure requires row-direction (left) projection, the single-sided projection
-    P cannot capture it, limiting representational power
-  - The post-processing affinity construction (SVD, power-sharpening, NCut) introduces its own hyperparameter
-    sensitivity that can override a well-learned Z
-  - For very large n, the O(n^3) cost of inverting (K̄^φ + γI) becomes prohibitive without approximation
+  - If the kernel function or its hyperparameters are poorly chosen, the kernel matrices
+    K^φ_{ij} fail to capture true nonlinear relationships, degrading Z quality
+  - If the data's intrinsic structure requires row-direction (left) projection, the
+    single-sided projection P cannot capture it, limiting representational power
+  - The post-processing affinity construction (SVD, power-sharpening, NCut) introduces
+    its own hyperparameter sensitivity that can override a well-learned Z
+  - For very large n, the O(n^3) cost of inverting (K̄^φ + γI) becomes prohibitive
+    without approximation
 sources:
 - id: ARXIV-2011.01477
   title: Kernel Two-Dimensional Ridge Regression for Subspace Clustering
@@ -188,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

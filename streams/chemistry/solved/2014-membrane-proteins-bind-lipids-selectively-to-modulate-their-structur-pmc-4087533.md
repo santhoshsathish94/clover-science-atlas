@@ -12,148 +12,170 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: c65ca033bd4d6f0ab653b2768de18bbeb94ac9b729af5648f8e2e6fc6ed1a094
-one_sentence_insight: Membrane proteins bind lipids selectively across a spectrum, and the most stabilizing
-  lipid for each protein directly modulates its biological function.
-the_trick: Identify tetraethylene glycol monooctyl ether (C8E4) as a detergent that preserves native folded
-  conformations of membrane protein complexes in the gas phase, enabling ion mobility mass spectrometry
-  to resolve discrete lipid-bound states. Then apply collision-induced unfolding to each resolved state,
-  using the CV50 transition midpoint as a quantitative metric to rank each bound lipid by its ability
-  to stabilize the folded structure against gas-phase denaturation.
-counterfactual: Without a detergent that preserves native folded conformations in the gas phase, conventional
-  detergents cause substantial unfolding before lipid-binding events can be measured, making it impossible
-  to resolve discrete lipid-bound populations or rank lipids by their stabilizing effects. Solution-phase
-  biophysical methods alone report only averages across bound and unbound species, leaving individual
+one_sentence_insight: Membrane proteins bind lipids selectively across a spectrum,
+  and the most stabilizing lipid for each protein directly modulates its biological
+  function.
+the_trick: Identify tetraethylene glycol monooctyl ether (C8E4) as a detergent that
+  preserves native folded conformations of membrane protein complexes in the gas phase,
+  enabling ion mobility mass spectrometry to resolve discrete lipid-bound states.
+  Then apply collision-induced unfolding to each resolved state, using the CV50 transition
+  midpoint as a quantitative metric to rank each bound lipid by its ability to stabilize
+  the folded structure against gas-phase denaturation.
+counterfactual: Without a detergent that preserves native folded conformations in
+  the gas phase, conventional detergents cause substantial unfolding before lipid-binding
+  events can be measured, making it impossible to resolve discrete lipid-bound populations
+  or rank lipids by their stabilizing effects. Solution-phase biophysical methods
+  alone report only averages across bound and unbound species, leaving individual
   lipid-binding events inaccessible.
 enabling_conditions:
-- C8E4 detergent uniquely preserves native folded conformations of membrane protein complexes in the gas
-  phase, unlike DDM, OGNG, or NG which cause substantial unfolding
-- Ion mobility mass spectrometry resolves discrete mass spectral peaks for protein complexes bound to
-  one through five individual lipid molecules
-- Collision-induced unfolding maintains oligomeric state throughout the entire unfolding trajectory from
-  native to extended forms
-- Equilibrium (reversible) unfolding model validated by monitoring relative abundances over four-fold
-  drift time increase with no significant change
-- CV50 transition midpoint metric removes correlations between free energy and m-values inherent in the
-  fitting procedure
+- C8E4 detergent uniquely preserves native folded conformations of membrane protein
+  complexes in the gas phase, unlike DDM, OGNG, or NG which cause substantial unfolding
+- Ion mobility mass spectrometry resolves discrete mass spectral peaks for protein
+  complexes bound to one through five individual lipid molecules
+- Collision-induced unfolding maintains oligomeric state throughout the entire unfolding
+  trajectory from native to extended forms
+- Equilibrium (reversible) unfolding model validated by monitoring relative abundances
+  over four-fold drift time increase with no significant change
+- CV50 transition midpoint metric removes correlations between free energy and m-values
+  inherent in the fitting procedure
 problem_structure:
-  objects: Intact membrane protein complexes (MscL pentamer, AqpZ tetramer, AmtB trimer) bound to discrete
-    numbers of individual lipid molecules, each characterized by a collision cross section (CCS) measured
-    as a function of collision voltage in the gas phase.
-  unknown: The quantitative ranking of lipid selectivity for each membrane protein — specifically, the
-    stabilization energy (ΔΔG) imparted by each of seven natural lipids plus synthetic phosphatidylcholine
-    lipids (C14–C22) at each binding site, and the number of lipids bound per complex.
-  constraints: The native folded conformation must be preserved in the gas phase; oligomeric state must
-    remain intact throughout unfolding; signal intensity is assumed approximately proportional to species
-    concentration; gas-phase CCS serves as a proxy for solution-phase stability; the equilibrium unfolding
-    model must be reversible (not kinetically irreversible).
-  objective: Quantitatively rank each bound lipid by its ability to stabilize the folded membrane protein
-    structure against gas-phase unfolding, measured as ΔΔG derived from CV50 transition midpoints averaged
-    across unfolding transitions and charge states.
-  regime: Gas-phase ion mobility regime at near-ambient collision voltages (50–240 V in 5 V steps), operating
-    on intact oligomeric membrane protein complexes in C8E4 detergent micelles, with lipid populations
-    ranging from apo (zero bound lipids) to penta-lipid-bound states.
-  invariants: Oligomeric state of each protein complex is maintained throughout the entire collision-induced
-    unfolding trajectory; mole fractions of all conformational states sum to 1 at every collision voltage;
-    the equilibrium unfolding model is reversible (validated over four-fold drift time increase).
+  objects: Intact membrane protein complexes (MscL pentamer, AqpZ tetramer, AmtB trimer)
+    bound to discrete numbers of individual lipid molecules, each characterized by
+    a collision cross section (CCS) measured as a function of collision voltage in
+    the gas phase.
+  unknown: The quantitative ranking of lipid selectivity for each membrane protein
+    — specifically, the stabilization energy (ΔΔG) imparted by each of seven natural
+    lipids plus synthetic phosphatidylcholine lipids (C14–C22) at each binding site,
+    and the number of lipids bound per complex.
+  constraints: The native folded conformation must be preserved in the gas phase;
+    oligomeric state must remain intact throughout unfolding; signal intensity is
+    assumed approximately proportional to species concentration; gas-phase CCS serves
+    as a proxy for solution-phase stability; the equilibrium unfolding model must
+    be reversible (not kinetically irreversible).
+  objective: Quantitatively rank each bound lipid by its ability to stabilize the
+    folded membrane protein structure against gas-phase unfolding, measured as ΔΔG
+    derived from CV50 transition midpoints averaged across unfolding transitions and
+    charge states.
+  regime: Gas-phase ion mobility regime at near-ambient collision voltages (50–240
+    V in 5 V steps), operating on intact oligomeric membrane protein complexes in
+    C8E4 detergent micelles, with lipid populations ranging from apo (zero bound lipids)
+    to penta-lipid-bound states.
+  invariants: Oligomeric state of each protein complex is maintained throughout the
+    entire collision-induced unfolding trajectory; mole fractions of all conformational
+    states sum to 1 at every collision voltage; the equilibrium unfolding model is
+    reversible (validated over four-fold drift time increase).
 failed_attempts:
-- approach: Conventional detergents (DDM, OGNG, NG) for gas-phase introduction of membrane proteins
+- approach: Conventional detergents (DDM, OGNG, NG) for gas-phase introduction of
+    membrane proteins
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The conditions needed to disrupt detergent micelles for gas-phase introduction also perturbed
-    the folded state of membrane protein complexes, causing collision cross sections of all charge states
-    to be significantly greater than those calculated from crystal structures, indicating substantial
-    gas-phase unfolding before lipid-binding events could be measured.
+  why_it_failed: The conditions needed to disrupt detergent micelles for gas-phase
+    introduction also perturbed the folded state of membrane protein complexes, causing
+    collision cross sections of all charge states to be significantly greater than
+    those calculated from crystal structures, indicating substantial gas-phase unfolding
+    before lipid-binding events could be measured.
   span: s:004
 - approach: Solution-phase biophysical methods for lipid-binding characterization
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Solution-phase biophysical approaches report only an average of all species — bound and
-    unbound — making it impossible to interrogate individual lipid-binding events or resolve discrete
-    lipid-bound populations.
+  why_it_failed: Solution-phase biophysical approaches report only an average of all
+    species — bound and unbound — making it impossible to interrogate individual lipid-binding
+    events or resolve discrete lipid-bound populations.
   span: s:005
 operator_interface:
   requires:
-  - A carrier medium that preserves the native folded conformation of the target complex under the measurement
-    conditions (gas-phase or otherwise)
-  - The target complex must maintain its oligomeric/quaternary integrity throughout the applied stress
-    gradient
-  - Discrete sub-populations (e.g., ligand-bound states) must be resolvable as distinct peaks in a separation
-    dimension (mass, mobility, etc.)
-  - A monotonic stress parameter (voltage, temperature, force) must drive a measurable conformational
-    transition from native to denatured states
+  - A carrier medium that preserves the native folded conformation of the target complex
+    under the measurement conditions (gas-phase or otherwise)
+  - The target complex must maintain its oligomeric/quaternary integrity throughout
+    the applied stress gradient
+  - Discrete sub-populations (e.g., ligand-bound states) must be resolvable as distinct
+    peaks in a separation dimension (mass, mobility, etc.)
+  - A monotonic stress parameter (voltage, temperature, force) must drive a measurable
+    conformational transition from native to denatured states
   produces:
-  - Quantitative stabilization ranking of each bound ligand species by transition midpoint (CV50 or equivalent)
-  - Discrete population-resolved conformational stability profiles for each ligand-bound state
-  - Equilibrium thermodynamic parameters (ΔG°, m-values) per unfolding transition per bound state
+  - Quantitative stabilization ranking of each bound ligand species by transition
+    midpoint (CV50 or equivalent)
+  - Discrete population-resolved conformational stability profiles for each ligand-bound
+    state
+  - Equilibrium thermodynamic parameters (ΔG°, m-values) per unfolding transition
+    per bound state
   conflicts_with:
-  - When no carrier medium preserves native conformation under measurement conditions, all populations
-    are conformationally collapsed and indistinguishable
-  - When the stress gradient irreversibly fragments quaternary structure, the equilibrium model assumption
-    is violated
-  - When bound and unbound populations cannot be spectrally resolved, ensemble averaging obscures individual
-    binding events
+  - When no carrier medium preserves native conformation under measurement conditions,
+    all populations are conformationally collapsed and indistinguishable
+  - When the stress gradient irreversibly fragments quaternary structure, the equilibrium
+    model assumption is violated
+  - When bound and unbound populations cannot be spectrally resolved, ensemble averaging
+    obscures individual binding events
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: stress_gradient_conformational_stability_ranking
-  abstract_form: 'Select a carrier medium that preserves native conformation, resolve discrete ligand-bound
-    sub-populations via a separation dimension, then apply a monotonic stress gradient and fit an equilibrium
-    unfolding model to rank each sub-population by its resistance to stress-induced conformational change.
+  abstract_form: 'Select a carrier medium that preserves native conformation, resolve
+    discrete ligand-bound sub-populations via a separation dimension, then apply a
+    monotonic stress gradient and fit an equilibrium unfolding model to rank each
+    sub-population by its resistance to stress-induced conformational change.
 
     '
-  before_state: 'A heterogeneous ensemble of a multi-subunit complex, each member potentially bound to
-    a different number or type of ligand, embedded in a carrier medium that disrupts native conformation
-    under measurement conditions.
+  before_state: 'A heterogeneous ensemble of a multi-subunit complex, each member
+    potentially bound to a different number or type of ligand, embedded in a carrier
+    medium that disrupts native conformation under measurement conditions.
 
     '
-  obstacle: 'The carrier medium required to introduce the complex into the measurement environment also
-    denatures it, collapsing all conformational sub-states into a single unfolded population; additionally,
-    solution-phase methods report only ensemble-averaged observables, making it impossible to resolve
-    or rank individual ligand-binding events.
+  obstacle: 'The carrier medium required to introduce the complex into the measurement
+    environment also denatures it, collapsing all conformational sub-states into a
+    single unfolded population; additionally, solution-phase methods report only ensemble-averaged
+    observables, making it impossible to resolve or rank individual ligand-binding
+    events.
 
     '
-  transformation: '(1) Screen candidate carrier media and select the one that preserves native conformation
-    (verified by agreement of measured cross-section with crystal-structure-predicted cross-section).
-    (2) Titrate ligand to resolve discrete mass/mobility peaks corresponding to 0..N bound states. (3)
-    Apply a monotonic stress gradient (e.g., increasing collision voltage) and measure a conformational
-    observable (e.g., CCS) at each step. (4) Fit a multi-state linear equilibrium unfolding model to the
-    observable-vs-stress trajectories, extracting transition midpoints (CV50) for each bound state. (5)
-    Compute ΔΔG = CV50_bound − CV50_apo, averaged over transitions and charge states, to rank ligands
-    by stabilizing efficacy.
+  transformation: '(1) Screen candidate carrier media and select the one that preserves
+    native conformation (verified by agreement of measured cross-section with crystal-structure-predicted
+    cross-section). (2) Titrate ligand to resolve discrete mass/mobility peaks corresponding
+    to 0..N bound states. (3) Apply a monotonic stress gradient (e.g., increasing
+    collision voltage) and measure a conformational observable (e.g., CCS) at each
+    step. (4) Fit a multi-state linear equilibrium unfolding model to the observable-vs-stress
+    trajectories, extracting transition midpoints (CV50) for each bound state. (5)
+    Compute ΔΔG = CV50_bound − CV50_apo, averaged over transitions and charge states,
+    to rank ligands by stabilizing efficacy.
 
     '
-  invariant_exploited: 'The oligomeric state (quaternary structure) is invariant under the applied stress
-    gradient even as tertiary conformation changes, allowing the equilibrium unfolding model to be applied
-    to intact complexes; additionally, the mole-fraction normalization identity (sum of fractions = 1)
-    constrains the multi-state model fit.
+  invariant_exploited: 'The oligomeric state (quaternary structure) is invariant under
+    the applied stress gradient even as tertiary conformation changes, allowing the
+    equilibrium unfolding model to be applied to intact complexes; additionally, the
+    mole-fraction normalization identity (sum of fractions = 1) constrains the multi-state
+    model fit.
 
     '
-  cost_paid: 'Gas-phase CCS is used as a proxy for solution-phase stability (approximation cost); signal
-    intensity is assumed approximately proportional to species concentration (quantitative uncertainty);
-    MD-based binding-site identification yields candidate models rather than definitive atomic-resolution
-    sites (resolution cost); the equilibrium model assumes reversibility, which must be independently
-    verified.
+  cost_paid: 'Gas-phase CCS is used as a proxy for solution-phase stability (approximation
+    cost); signal intensity is assumed approximately proportional to species concentration
+    (quantitative uncertainty); MD-based binding-site identification yields candidate
+    models rather than definitive atomic-resolution sites (resolution cost); the equilibrium
+    model assumes reversibility, which must be independently verified.
 
     '
   preconditions:
-  - At least one carrier medium exists that preserves native folded conformation under the chosen measurement
-    conditions
+  - At least one carrier medium exists that preserves native folded conformation under
+    the chosen measurement conditions
   - The complex maintains quaternary structure throughout the stress gradient
-  - Ligand-bound sub-populations are resolvable as distinct peaks in the separation dimension (mass or
-    mobility)
+  - Ligand-bound sub-populations are resolvable as distinct peaks in the separation
+    dimension (mass or mobility)
   - The conformational transition is reversible (equilibrium, not irreversible kinetics)
-  - A multi-state equilibrium unfolding model with mole-fraction normalization can be fitted to the observable-vs-stress
-    data
+  - A multi-state equilibrium unfolding model with mole-fraction normalization can
+    be fitted to the observable-vs-stress data
   failure_modes:
-  - No carrier medium preserves native conformation, so all populations are conformationally collapsed
-    and indistinguishable before stress is applied
-  - The stress gradient irreversibly fragments quaternary structure, violating the equilibrium model assumption
-  - Bound and unbound populations overlap in the separation dimension, preventing discrete resolution
-  - The conformational observable (e.g., CCS) is insensitive to the specific conformational change induced
-    by ligand binding, yielding no measurable ΔΔG
-  - Signal intensity is not proportional to concentration, corrupting population-fraction estimates
+  - No carrier medium preserves native conformation, so all populations are conformationally
+    collapsed and indistinguishable before stress is applied
+  - The stress gradient irreversibly fragments quaternary structure, violating the
+    equilibrium model assumption
+  - Bound and unbound populations overlap in the separation dimension, preventing
+    discrete resolution
+  - The conformational observable (e.g., CCS) is insensitive to the specific conformational
+    change induced by ligand binding, yielding no measurable ΔΔG
+  - Signal intensity is not proportional to concentration, corrupting population-fraction
+    estimates
 sources:
 - id: PMC-4087533
-  title: Membrane proteins bind lipids selectively to modulate their structure and function
+  title: Membrane proteins bind lipids selectively to modulate their structure and
+    function
   url: https://doi.org/10.1038/nature13419
 solves:
 - P-membrane-proteins-bind-lipids-selectively-to-modulate-th
@@ -196,6 +218,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

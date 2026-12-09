@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2766901392
 kind: solved_problem
-title: Additively manufactured hierarchical stainless steels with high strength and ductility
+title: Additively manufactured hierarchical stainless steels with high strength and
+  ductility
 year: 2017
 streams:
 - engineering
@@ -12,144 +13,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 602be7c295f546d09a1637f91dbe6a7482bb95e72ad4ef5b1ccc03a722cf0d0d
-one_sentence_insight: Laser powder-bed fusion of 316L stainless steel creates a hierarchically heterogeneous
-  microstructure spanning six orders of magnitude that simultaneously delivers high strength and ductility.
-the_trick: Exploit the rapid solidification inherent to L-PBF to produce sub-micron cellular structures
-  with Cr and Mo segregation along cell walls and a high density of dislocations pinned at low-angle grain
-  boundaries, providing the primary strengthening mechanism. Then let progressive deformation twinning
-  activate at higher strains, interacting with the cellular architecture to form a three-dimensional obstacle
+one_sentence_insight: Laser powder-bed fusion of 316L stainless steel creates a hierarchically
+  heterogeneous microstructure spanning six orders of magnitude that simultaneously
+  delivers high strength and ductility.
+the_trick: Exploit the rapid solidification inherent to L-PBF to produce sub-micron
+  cellular structures with Cr and Mo segregation along cell walls and a high density
+  of dislocations pinned at low-angle grain boundaries, providing the primary strengthening
+  mechanism. Then let progressive deformation twinning activate at higher strains,
+  interacting with the cellular architecture to form a three-dimensional obstacle
   network that sustains work-hardening and uniform elongation.
-counterfactual: Without the cellular sub-grain architecture and solute segregation, dislocations would
-  propagate freely through coarse grains, yielding the low yield strength (~250–300 MPa) and poor ductility
-  typical of conventionally processed 316L SS, with no mechanism to maintain steady strain-hardening at
-  high stress levels.
+counterfactual: Without the cellular sub-grain architecture and solute segregation,
+  dislocations would propagate freely through coarse grains, yielding the low yield
+  strength (~250–300 MPa) and poor ductility typical of conventionally processed 316L
+  SS, with no mechanism to maintain steady strain-hardening at high stress levels.
 enabling_conditions:
-- Rapid solidification cooling rates inherent to laser powder-bed fusion that produce sub-micron cellular
-  structures (< 1 µm) with solute segregation
-- Austenitic 316L alloy composition with sufficient Cr and Mo to enable segregation along cell walls and
-  promote deformation twinning at higher strains
-- In-situ synchrotron X-ray diffraction capability to resolve concurrent deformation mechanisms (slip,
-  twinning, back-stress) across strain levels
+- Rapid solidification cooling rates inherent to laser powder-bed fusion that produce
+  sub-micron cellular structures (< 1 µm) with solute segregation
+- Austenitic 316L alloy composition with sufficient Cr and Mo to enable segregation
+  along cell walls and promote deformation twinning at higher strains
+- In-situ synchrotron X-ray diffraction capability to resolve concurrent deformation
+  mechanisms (slip, twinning, back-stress) across strain levels
 problem_structure:
-  objects: Polycrystalline austenitic stainless steel (316L) with a hierarchically heterogeneous microstructure
-    comprising sub-micron solidification cellular structures, low-angle grain boundaries, dislocation
-    networks, solute-segregated cell walls, and deformation twins, all coexisting across length scales
-    from ~205 nm to ~45 µm.
-  unknown: The processing route and microstructural design that simultaneously maximizes yield strength
-    and uniform tensile elongation, breaking the inverse strength–ductility relationship.
-  constraints: The material must remain austenitic 316L SS; strengthening cannot rely on a single mechanism
-    or single length scale; the hierarchical architecture must span nearly six orders of magnitude; cellular
-    walls must retain Cr/Mo segregation to pin dislocations and promote twinning; defect elimination (pores,
-    cracks) remains a challenge.
-  objective: Achieve a combination of yield strength and uniform elongation that falls outside the inversely-related
-    strength–ductility domains reported in the literature for 316L SS.
-  regime: Polycrystalline metallic regime at room temperature, spanning sub-micron (cellular walls, ~205
-    nm mean free path) to micron (grain size ~45 µm) length scales, under monotonic tensile loading up
-    to necking.
-  invariants: The austenitic FCC crystal structure of 316L is preserved; the hierarchical multi-scale
-    architecture (cellular structures, LAGBs, dislocation densities, solute segregation) is the collective
-    invariant controlling mechanical performance rather than any single feature; the strength–ductility
-    trade-off is the invariant constraint that conventional processing cannot escape.
+  objects: Polycrystalline austenitic stainless steel (316L) with a hierarchically
+    heterogeneous microstructure comprising sub-micron solidification cellular structures,
+    low-angle grain boundaries, dislocation networks, solute-segregated cell walls,
+    and deformation twins, all coexisting across length scales from ~205 nm to ~45
+    µm.
+  unknown: The processing route and microstructural design that simultaneously maximizes
+    yield strength and uniform tensile elongation, breaking the inverse strength–ductility
+    relationship.
+  constraints: The material must remain austenitic 316L SS; strengthening cannot rely
+    on a single mechanism or single length scale; the hierarchical architecture must
+    span nearly six orders of magnitude; cellular walls must retain Cr/Mo segregation
+    to pin dislocations and promote twinning; defect elimination (pores, cracks) remains
+    a challenge.
+  objective: Achieve a combination of yield strength and uniform elongation that falls
+    outside the inversely-related strength–ductility domains reported in the literature
+    for 316L SS.
+  regime: Polycrystalline metallic regime at room temperature, spanning sub-micron
+    (cellular walls, ~205 nm mean free path) to micron (grain size ~45 µm) length
+    scales, under monotonic tensile loading up to necking.
+  invariants: The austenitic FCC crystal structure of 316L is preserved; the hierarchical
+    multi-scale architecture (cellular structures, LAGBs, dislocation densities, solute
+    segregation) is the collective invariant controlling mechanical performance rather
+    than any single feature; the strength–ductility trade-off is the invariant constraint
+    that conventional processing cannot escape.
 failed_attempts:
 - approach: Cold rolling and forging for grain refinement
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Conventional strengthening through cold work or forging introduces defects and residual
-    stresses that severely limit ductility, causing a severe drop in useful tensile ductility whenever
-    strength is increased.
+  why_it_failed: Conventional strengthening through cold work or forging introduces
+    defects and residual stresses that severely limit ductility, causing a severe
+    drop in useful tensile ductility whenever strength is increased.
   span: s:005
-- approach: Engineered gradient microstructures with spatial variations of grain size or twin spacing
+- approach: Engineered gradient microstructures with spatial variations of grain size
+    or twin spacing
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Even engineered gradient microstructures with spatial variations of grain size or twin
-    spacing showed only limited potential for simultaneously achieving high strength and high ductility.
+  why_it_failed: Even engineered gradient microstructures with spatial variations
+    of grain size or twin spacing showed only limited potential for simultaneously
+    achieving high strength and high ductility.
   span: s:005
-- approach: Attributing L-PBF strength increase to a single strengthening source (e.g., solidification
-    cellular walls alone)
+- approach: Attributing L-PBF strength increase to a single strengthening source (e.g.,
+    solidification cellular walls alone)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Early reports of increased strength in L-PBF metals were poorly understood and attributed
-    to a single mechanism, failing to recognize how multiple microstructural features interact collectively
-    across many length scales to produce simultaneous strength and ductility.
+  why_it_failed: Early reports of increased strength in L-PBF metals were poorly understood
+    and attributed to a single mechanism, failing to recognize how multiple microstructural
+    features interact collectively across many length scales to produce simultaneous
+    strength and ductility.
   span: s:008
 operator_interface:
   requires:
-  - A non-equilibrium processing route capable of producing sub-micron cellular sub-structures with solute
-    segregation along internal boundaries
-  - A material system whose deformation can activate progressive secondary mechanisms (e.g., twinning)
-    at higher strains to sustain work-hardening
-  - Characterization capability (e.g., in-situ diffraction, TEM) to resolve features across multiple length
-    scales simultaneously
+  - A non-equilibrium processing route capable of producing sub-micron cellular sub-structures
+    with solute segregation along internal boundaries
+  - A material system whose deformation can activate progressive secondary mechanisms
+    (e.g., twinning) at higher strains to sustain work-hardening
+  - Characterization capability (e.g., in-situ diffraction, TEM) to resolve features
+    across multiple length scales simultaneously
   produces:
-  - A hierarchically heterogeneous microstructure spanning multiple orders of magnitude in length scale,
-    yielding simultaneously high yield strength and sustained uniform elongation
-  - A collective multi-scale barrier network whose mean free path L governs strength via an inverse-square-root
-    scaling law
+  - A hierarchically heterogeneous microstructure spanning multiple orders of magnitude
+    in length scale, yielding simultaneously high yield strength and sustained uniform
+    elongation
+  - A collective multi-scale barrier network whose mean free path L governs strength
+    via an inverse-square-root scaling law
   conflicts_with:
-  - Processing conditions too slow to freeze non-equilibrium segregation, causing solute homogenization
-    and loss of cellular-wall pinning
-  - Alloy systems lacking sufficient interstitial or substitutional segregants to stabilize sub-grain
-    boundaries against recovery
-  - Geometries or defect populations (pores, cracks) that dominate failure before the hierarchical hardening
-    mechanism can activate
+  - Processing conditions too slow to freeze non-equilibrium segregation, causing
+    solute homogenization and loss of cellular-wall pinning
+  - Alloy systems lacking sufficient interstitial or substitutional segregants to
+    stabilize sub-grain boundaries against recovery
+  - Geometries or defect populations (pores, cracks) that dominate failure before
+    the hierarchical hardening mechanism can activate
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A non-equilibrium processing route generates a hierarchically heterogeneous internal
-    architecture spanning nearly six orders of magnitude in length scale, where each tier of the hierarchy
-    contributes a distinct, complementary barrier to a single dominant failure mode, and the collective
-    multi-scale barrier network simultaneously overcomes a performance trade-off that defeats any single-scale
+  abstract_form: 'A non-equilibrium processing route generates a hierarchically heterogeneous
+    internal architecture spanning nearly six orders of magnitude in length scale,
+    where each tier of the hierarchy contributes a distinct, complementary barrier
+    to a single dominant failure mode, and the collective multi-scale barrier network
+    simultaneously overcomes a performance trade-off that defeats any single-scale
     strategy.
 
     '
-  before_state: 'A homogeneous material with a single characteristic internal length scale, where increasing
-    resistance to one failure mode (e.g., dislocation motion) necessarily degrades a complementary performance
-    metric (e.g., uniform elongation), producing an inverse performance trade-off.
+  before_state: 'A homogeneous material with a single characteristic internal length
+    scale, where increasing resistance to one failure mode (e.g., dislocation motion)
+    necessarily degrades a complementary performance metric (e.g., uniform elongation),
+    producing an inverse performance trade-off.
 
     '
-  obstacle: 'A single-scale strengthening mechanism shifts the performance trade-off along a fixed inverse
-    curve: any barrier strong enough to raise the primary performance metric also suppresses the secondary
-    metric, because the same microstructural feature controls both. Without recognizing and exploiting
-    multiple independent length-scale tiers, no processing route can escape the trade-off envelope.
+  obstacle: 'A single-scale strengthening mechanism shifts the performance trade-off
+    along a fixed inverse curve: any barrier strong enough to raise the primary performance
+    metric also suppresses the secondary metric, because the same microstructural
+    feature controls both. Without recognizing and exploiting multiple independent
+    length-scale tiers, no processing route can escape the trade-off envelope.
 
     '
-  transformation: 'Apply a rapid non-equilibrium processing route that kinetically freezes a hierarchy
-    of internal features—each at a distinct length scale (sub-micron cellular walls, low-angle grain boundaries,
-    dislocation networks, and strain-activated twin boundaries)—so that each tier contributes an independent,
-    additive barrier to the dominant failure mode. The hierarchy is self-similar in function (each tier
-    impedes the same carrier) but distinct in scale, so that low-strain and high-strain regimes are governed
-    by different tiers, sustaining progressive resistance throughout the operational range.
+  transformation: 'Apply a rapid non-equilibrium processing route that kinetically
+    freezes a hierarchy of internal features—each at a distinct length scale (sub-micron
+    cellular walls, low-angle grain boundaries, dislocation networks, and strain-activated
+    twin boundaries)—so that each tier contributes an independent, additive barrier
+    to the dominant failure mode. The hierarchy is self-similar in function (each
+    tier impedes the same carrier) but distinct in scale, so that low-strain and high-strain
+    regimes are governed by different tiers, sustaining progressive resistance throughout
+    the operational range.
 
     '
-  invariant_exploited: 'The inverse-square-root scaling law (Hall–Petch-type) relating barrier spacing
-    L to strength, combined with the additivity of independent barrier contributions across scales: the
-    collective mean free path L_eff derived from all tiers (L ≈ 205 nm) dominates over any single coarser
-    scale, and the progressive activation of secondary barriers (deformation twinning) at higher strains
-    provides a sustained work-hardening rate that prevents localized necking.
+  invariant_exploited: 'The inverse-square-root scaling law (Hall–Petch-type) relating
+    barrier spacing L to strength, combined with the additivity of independent barrier
+    contributions across scales: the collective mean free path L_eff derived from
+    all tiers (L ≈ 205 nm) dominates over any single coarser scale, and the progressive
+    activation of secondary barriers (deformation twinning) at higher strains provides
+    a sustained work-hardening rate that prevents localized necking.
 
     '
-  cost_paid: 'Non-equilibrium processing is required, which may introduce process-dependent variability
-    (laser parameters, scan strategy) and secondary-phase segregation that can degrade unrelated performance
-    metrics (e.g., corrosion resistance). The exact balance of cellular structure, segregation, and defect
-    density is process-specific and does not transfer directly to other material systems without re-optimization.
+  cost_paid: 'Non-equilibrium processing is required, which may introduce process-dependent
+    variability (laser parameters, scan strategy) and secondary-phase segregation
+    that can degrade unrelated performance metrics (e.g., corrosion resistance). The
+    exact balance of cellular structure, segregation, and defect density is process-specific
+    and does not transfer directly to other material systems without re-optimization.
 
     '
   preconditions:
-  - A processing route with sufficiently rapid non-equilibrium kinetics to freeze sub-micron cellular
-    structures and solute segregation before homogenization
-  - A material system capable of activating at least one progressive secondary deformation or response
-    mechanism at higher strains
-  - The dominant failure mode must be impeded by barriers at multiple, resolvable length scales (not a
-    single-scale phenomenon)
+  - A processing route with sufficiently rapid non-equilibrium kinetics to freeze
+    sub-micron cellular structures and solute segregation before homogenization
+  - A material system capable of activating at least one progressive secondary deformation
+    or response mechanism at higher strains
+  - The dominant failure mode must be impeded by barriers at multiple, resolvable
+    length scales (not a single-scale phenomenon)
   failure_modes:
-  - If processing kinetics are too slow, solute segregation homogenizes and cellular-wall pinning is lost,
-    collapsing the hierarchy to a single scale
-  - If the material cannot activate progressive secondary mechanisms (e.g., twinning), the work-hardening
-    rate drops at high stress and localized necking ensues, restoring the trade-off
-  - If process-induced defects (pores, cracks) exceed a critical size, they dominate failure before the
-    hierarchical barrier network can be exploited
+  - If processing kinetics are too slow, solute segregation homogenizes and cellular-wall
+    pinning is lost, collapsing the hierarchy to a single scale
+  - If the material cannot activate progressive secondary mechanisms (e.g., twinning),
+    the work-hardening rate drops at high stress and localized necking ensues, restoring
+    the trade-off
+  - If process-induced defects (pores, cracks) exceed a critical size, they dominate
+    failure before the hierarchical barrier network can be exploited
 sources:
 - id: W2766901392
-  title: Additively manufactured hierarchical stainless steels with high strength and ductility
+  title: Additively manufactured hierarchical stainless steels with high strength
+    and ductility
   url: https://doi.org/10.1038/nmat5021
 solves:
 - P-additively-manufactured-hierarchical-stainless-steels-wi
@@ -192,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

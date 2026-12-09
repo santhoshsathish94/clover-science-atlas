@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1107.3902
 kind: solved_problem
-title: 'Macroscopic Superconducting Current through a Silicon Surface Reconstruction with Indium Adatoms:
-  Si(111)-(R7$\times$R3)-In'
+title: 'Macroscopic Superconducting Current through a Silicon Surface Reconstruction
+  with Indium Adatoms: Si(111)-(R7$\times$R3)-In'
 year: 2011
 streams:
 - materials
@@ -13,139 +13,158 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 27430b10b5fa281da8b039ce17e1227ef55c01f650293f90130e7b16c278ad58
-one_sentence_insight: Macroscopic supercurrents survive across a silicon surface reconstruction because
-  atomic steps act as strongly coupled Josephson junctions, not as barriers that destroy global phase
-  coherence.
-the_trick: The authors fabricated a van der Pauw four-terminal device entirely within the (√7×√3)-In surface
-  layer under UHV at low temperature, using Ar⁺ sputtering through a shadow mask to isolate the surface
-  channel and Au-coated spring probes for stable electrical contact. This enabled direct transport measurements
-  proving zero-resistance supercurrent flow across macroscopic distances, not merely local spectroscopic
-  gaps.
-counterfactual: Without the patterned four-terminal geometry and UHV-compatible spring-probe contacts,
-  only STM spectroscopic evidence of a superconducting gap would have existed, leaving open whether macroscopic
-  supercurrent could survive across the step-severed surface. The question of global phase coherence versus
-  isolated superconducting puddles would have remained unresolved.
+one_sentence_insight: Macroscopic supercurrents survive across a silicon surface reconstruction
+  because atomic steps act as strongly coupled Josephson junctions, not as barriers
+  that destroy global phase coherence.
+the_trick: The authors fabricated a van der Pauw four-terminal device entirely within
+  the (√7×√3)-In surface layer under UHV at low temperature, using Ar⁺ sputtering
+  through a shadow mask to isolate the surface channel and Au-coated spring probes
+  for stable electrical contact. This enabled direct transport measurements proving
+  zero-resistance supercurrent flow across macroscopic distances, not merely local
+  spectroscopic gaps.
+counterfactual: Without the patterned four-terminal geometry and UHV-compatible spring-probe
+  contacts, only STM spectroscopic evidence of a superconducting gap would have existed,
+  leaving open whether macroscopic supercurrent could survive across the step-severed
+  surface. The question of global phase coherence versus isolated superconducting
+  puddles would have remained unresolved.
 enabling_conditions:
-- UHV-compatible cryostat enabling simultaneous low-temperature and electrical-contact measurements on
-  the atomically thin surface reconstruction
-- Ar⁺ sputtering through a shadow mask to isolate the (√7×√3)-In surface channel from bulk silicon conduction
-  pathways
-- Au-coated spring probes providing stable, non-destructive electrical contact to the delicate surface
-  reconstruction
-- Two complementary probe configurations rotated 90° to rule out transport anisotropy artifacts
-- Finite-element current distribution model with geometric factor to extract 2D sheet resistance from
-  four-terminal resistance
+- UHV-compatible cryostat enabling simultaneous low-temperature and electrical-contact
+  measurements on the atomically thin surface reconstruction
+- Ar⁺ sputtering through a shadow mask to isolate the (√7×√3)-In surface channel from
+  bulk silicon conduction pathways
+- Au-coated spring probes providing stable, non-destructive electrical contact to
+  the delicate surface reconstruction
+- Two complementary probe configurations rotated 90° to rule out transport anisotropy
+  artifacts
+- Finite-element current distribution model with geometric factor to extract 2D sheet
+  resistance from four-terminal resistance
 problem_structure:
-  objects: A two-dimensional superconducting electron condensate confined to an atomically thin silicon
-    surface reconstruction (Si(111)-(√7×√3)-In), severed by a dense array of atomic steps spaced ~370
-    nm apart, each step acting as a Josephson junction coupling adjacent superconducting terraces.
-  unknown: Whether a macroscopic zero-resistance supercurrent flows across the surface (global phase coherence),
-    and if so, the temperature-dependent 2D critical current density J_2D,c(T) and the per-step normal-state
-    resistance ρ_step.
-  constraints: The surface is severed by numerous atomic steps that could fragment the condensate; measurements
-    must be performed under UHV at temperatures below 2.8 K; the device geometry must separate surface
-    current from bulk conduction; the sheet resistance must remain below the quantum critical value h/4e²
-    for global coherence.
-  objective: Demonstrate and quantify macroscopic superconductivity by proving zero resistance, extracting
-    J_2D,c(T), and validating the Josephson-coupled-step model through consistency between fit-derived
-    and independently derived ρ_step.
-  regime: Two-dimensional superconductor at temperatures from 20 K down to 1.8 K, with T_c = 2.8 K; sheet
-    resistance regime well below h/4e² = 6.45 × 10³ Ω; atomic step spacing ~370 nm much smaller than device
-    dimensions (~1 mm).
-  invariants: The BCS superconducting gap Δ(T) with T_c = 2.8 K; the average atomic step spacing d = 370
-    nm; the normal-state sheet resistance ρ_2D ≈ 410 Ω at 5 K; the geometric factor ρ_2D/R₀ = 4.54 for
-    the van der Pauw pattern.
+  objects: A two-dimensional superconducting electron condensate confined to an atomically
+    thin silicon surface reconstruction (Si(111)-(√7×√3)-In), severed by a dense array
+    of atomic steps spaced ~370 nm apart, each step acting as a Josephson junction
+    coupling adjacent superconducting terraces.
+  unknown: Whether a macroscopic zero-resistance supercurrent flows across the surface
+    (global phase coherence), and if so, the temperature-dependent 2D critical current
+    density J_2D,c(T) and the per-step normal-state resistance ρ_step.
+  constraints: The surface is severed by numerous atomic steps that could fragment
+    the condensate; measurements must be performed under UHV at temperatures below
+    2.8 K; the device geometry must separate surface current from bulk conduction;
+    the sheet resistance must remain below the quantum critical value h/4e² for global
+    coherence.
+  objective: Demonstrate and quantify macroscopic superconductivity by proving zero
+    resistance, extracting J_2D,c(T), and validating the Josephson-coupled-step model
+    through consistency between fit-derived and independently derived ρ_step.
+  regime: Two-dimensional superconductor at temperatures from 20 K down to 1.8 K,
+    with T_c = 2.8 K; sheet resistance regime well below h/4e² = 6.45 × 10³ Ω; atomic
+    step spacing ~370 nm much smaller than device dimensions (~1 mm).
+  invariants: The BCS superconducting gap Δ(T) with T_c = 2.8 K; the average atomic
+    step spacing d = 370 nm; the normal-state sheet resistance ρ_2D ≈ 410 Ω at 5 K;
+    the geometric factor ρ_2D/R₀ = 4.54 for the van der Pauw pattern.
 failed_attempts:
 - approach: STM spectroscopic gap detection alone (no transport measurement)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: STM tunneling spectroscopy detected a local superconducting energy gap but could not
-    confirm whether a macroscopic supercurrent actually flows across the surface, because the surface
-    is severed by atomic steps that could fragment the condensate into isolated patches with no global
-    phase coherence.
+  why_it_failed: STM tunneling spectroscopy detected a local superconducting energy
+    gap but could not confirm whether a macroscopic supercurrent actually flows across
+    the surface, because the surface is severed by atomic steps that could fragment
+    the condensate into isolated patches with no global phase coherence.
   span: s:006
 - approach: Direct transport measurement without UHV-compatible surface patterning
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Performing transport on an atomically thin surface reconstruction demands simultaneous
-    UHV and low-temperature conditions, stable electrical contacts without destroying the reconstruction,
-    and careful sample patterning to separate surface current from bulk pathways — none of which had been
-    achieved prior to this work.
+  why_it_failed: Performing transport on an atomically thin surface reconstruction
+    demands simultaneous UHV and low-temperature conditions, stable electrical contacts
+    without destroying the reconstruction, and careful sample patterning to separate
+    surface current from bulk pathways — none of which had been achieved prior to
+    this work.
   span: s:006
 operator_interface:
   requires:
-  - A surface-confined electronic phase with a locally measurable energy gap (e.g., spectroscopic evidence
-    of pairing)
-  - Ability to pattern transport geometry within the surface layer without destroying the phase
-  - Low-temperature UHV environment compatible with both surface stability and electrical contacts
-  - Surface topology containing intrinsic line-defects (steps) whose coupling character is unknown
+  - A surface-confined electronic phase with a locally measurable energy gap (e.g.,
+    spectroscopic evidence of pairing)
+  - Ability to pattern transport geometry within the surface layer without destroying
+    the phase
+  - Low-temperature UHV environment compatible with both surface stability and electrical
+    contacts
+  - Surface topology containing intrinsic line-defects (steps) whose coupling character
+    is unknown
   produces:
-  - Macroscopic zero-resistance state confirmed by four-terminal transport below a critical temperature
-  - Quantitative critical current density and its temperature dependence fitted to a Josephson-coupled
-    array model
-  - Consistency-validated step resistance extracted from two independent routes (fit vs. normal-state
-    geometry)
+  - Macroscopic zero-resistance state confirmed by four-terminal transport below a
+    critical temperature
+  - Quantitative critical current density and its temperature dependence fitted to
+    a Josephson-coupled array model
+  - Consistency-validated step resistance extracted from two independent routes (fit
+    vs. normal-state geometry)
   conflicts_with:
   - Surface reconstruction destroyed by contact fabrication or sputtering
-  - Step density so high or coupling so weak that phase coherence is lost (sheet resistance exceeds quantum
-    critical value)
+  - Step density so high or coupling so weak that phase coherence is lost (sheet resistance
+    exceeds quantum critical value)
   - Substrate bulk conduction pathways that cannot be isolated from surface channel
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'A three-dimensional bulk substrate is reduced to an atomically thin conducting surface
-    layer whose intrinsic line-defects are reinterpreted as coherent tunneling barriers, enabling macroscopic
-    phase-coherent transport across a geometrically fragmented quasi-2D channel.
+  abstract_form: 'A three-dimensional bulk substrate is reduced to an atomically thin
+    conducting surface layer whose intrinsic line-defects are reinterpreted as coherent
+    tunneling barriers, enabling macroscopic phase-coherent transport across a geometrically
+    fragmented quasi-2D channel.
 
     '
-  before_state: 'A bulk material surface hosts a locally detected paired-electron energy gap, but the
-    surface is severed by numerous atomic steps of unknown electrical character; no macroscopic transport
-    measurement exists, and the condensate may be fragmented into incoherent isolated patches.
+  before_state: 'A bulk material surface hosts a locally detected paired-electron
+    energy gap, but the surface is severed by numerous atomic steps of unknown electrical
+    character; no macroscopic transport measurement exists, and the condensate may
+    be fragmented into incoherent isolated patches.
 
     '
-  obstacle: 'The surface conducting layer is intrinsically fragmented by line-defects (atomic steps) that
-    could act as weak links or insulating barriers, preventing global phase coherence; additionally, establishing
-    stable electrical contacts to an atomically thin surface layer without destroying the delicate ordered
-    phase is experimentally prohibitive.
+  obstacle: 'The surface conducting layer is intrinsically fragmented by line-defects
+    (atomic steps) that could act as weak links or insulating barriers, preventing
+    global phase coherence; additionally, establishing stable electrical contacts
+    to an atomically thin surface layer without destroying the delicate ordered phase
+    is experimentally prohibitive.
 
     '
-  transformation: 'Pattern a four-terminal transport geometry entirely within the surface layer under
-    UHV, isolate it from the bulk by selective sputtering, establish spring-probe contacts, and measure
-    macroscopic resistance and I-V characteristics; then model the line-defects as a Josephson-coupled
-    array and fit the temperature-dependent critical current to extract the per-step resistance, cross-validating
-    against the normal-state sheet resistance and step spacing.
+  transformation: 'Pattern a four-terminal transport geometry entirely within the
+    surface layer under UHV, isolate it from the bulk by selective sputtering, establish
+    spring-probe contacts, and measure macroscopic resistance and I-V characteristics;
+    then model the line-defects as a Josephson-coupled array and fit the temperature-dependent
+    critical current to extract the per-step resistance, cross-validating against
+    the normal-state sheet resistance and step spacing.
 
     '
-  invariant_exploited: 'The Ambegaokar-Baratoff relation for Josephson-coupled superconductors provides
-    a closed-form link between the macroscopic critical current density, the BCS gap, and the microscopic
-    step resistance; the 2D sheet resistance being below the quantum critical value h/4e² guarantees global
-    phase coherence despite geometric fragmentation.
+  invariant_exploited: 'The Ambegaokar-Baratoff relation for Josephson-coupled superconductors
+    provides a closed-form link between the macroscopic critical current density,
+    the BCS gap, and the microscopic step resistance; the 2D sheet resistance being
+    below the quantum critical value h/4e² guarantees global phase coherence despite
+    geometric fragmentation.
 
     '
-  cost_paid: 'Requires simultaneous UHV and cryogenic conditions; surface patterning by Ar⁺ sputtering
-    risks degrading the ordered phase; the Josephson-array model assumes homogeneous and isotropic resistivity
-    for the current-distribution calculation, which is a simplification; the BCS gap approximation Δ(T)
-    ∝ √(1 − T/T_c) is used rather than the full self-consistent gap equation.
+  cost_paid: 'Requires simultaneous UHV and cryogenic conditions; surface patterning
+    by Ar⁺ sputtering risks degrading the ordered phase; the Josephson-array model
+    assumes homogeneous and isotropic resistivity for the current-distribution calculation,
+    which is a simplification; the BCS gap approximation Δ(T) ∝ √(1 − T/T_c) is used
+    rather than the full self-consistent gap equation.
 
     '
   preconditions:
-  - A surface-confined electronic phase with a spectroscopically confirmed energy gap exists on the bulk-terminated
-    surface
-  - The surface can be patterned into a transport geometry without losing the ordered phase
-  - Stable electrical contacts can be established to the surface layer in a UHV-compatible cryostat
-  - The density and spacing of intrinsic line-defects (steps) are characterizable (e.g., by STM or LEED)
+  - A surface-confined electronic phase with a spectroscopically confirmed energy
+    gap exists on the bulk-terminated surface
+  - The surface can be patterned into a transport geometry without losing the ordered
+    phase
+  - Stable electrical contacts can be established to the surface layer in a UHV-compatible
+    cryostat
+  - The density and spacing of intrinsic line-defects (steps) are characterizable
+    (e.g., by STM or LEED)
   failure_modes:
-  - If step coupling is too weak (sheet resistance exceeds h/4e²), global phase coherence is lost and
-    only isolated superconducting puddles remain
-  - If contact fabrication or sputtering destroys the surface reconstruction, no superconducting channel
-    exists to measure
-  - If bulk conduction pathways are not fully isolated, measured zero resistance may reflect shunting
-    through the substrate rather than surface supercurrent
-  - Strong transport anisotropy tied to local step directions can produce sample- and location-dependent
-    results, complicating extraction of a universal step resistance
+  - If step coupling is too weak (sheet resistance exceeds h/4e²), global phase coherence
+    is lost and only isolated superconducting puddles remain
+  - If contact fabrication or sputtering destroys the surface reconstruction, no superconducting
+    channel exists to measure
+  - If bulk conduction pathways are not fully isolated, measured zero resistance may
+    reflect shunting through the substrate rather than surface supercurrent
+  - Strong transport anisotropy tied to local step directions can produce sample-
+    and location-dependent results, complicating extraction of a universal step resistance
 sources:
 - id: ARXIV-1107.3902
-  title: 'Macroscopic Superconducting Current through a Silicon Surface Reconstruction with Indium Adatoms:
-    Si(111)-(R7$\times$R3)-In'
+  title: 'Macroscopic Superconducting Current through a Silicon Surface Reconstruction
+    with Indium Adatoms: Si(111)-(R7$\times$R3)-In'
   url: https://arxiv.org/abs/1107.3902
 solves:
 - P-macroscopic-superconducting-current-through-a-silicon-su
@@ -190,6 +209,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

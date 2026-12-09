@@ -12,159 +12,185 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 9939deb758517557b24594447b94bff7ab285326c40d483d135bb03a9a148c11
-one_sentence_insight: GLEAM v3 estimates global land evaporation by combining a multi-layer soil water
-  balance, a Priestley–Taylor demand model, a soil-moisture-driven stress factor, and anomaly-based satellite
-  data assimilation into one coherent framework.
-the_trick: The key advance is assimilating soil moisture anomalies rather than absolute values, which
-  sidesteps the seasonal biases that classical CDF-matching introduced in earlier versions. By correcting
-  only the deviation from the expected seasonal cycle, the assimilation preserves the model's own seasonal
-  shape while nudging the magnitude toward observations. A unified multiplicative stress factor S, driven
-  jointly by root-zone soil moisture and vegetation optical depth, replaces the fragmented bare-soil-versus-vegetation
-  parameterization of v1, giving a single continuous relationship across all land-cover types.
-counterfactual: Without anomaly-based assimilation, the seasonal biases in both soil moisture and evaporative
-  fluxes would persist, degrading the reliability of multi-decadal hydrological records needed for climate-change
-  impact analysis. Without the unified stress factor, accuracy across diverse land-cover types would remain
-  limited because bare soil and vegetation stress would be parameterized independently with no shared
+one_sentence_insight: GLEAM v3 estimates global land evaporation by combining a multi-layer
+  soil water balance, a Priestley–Taylor demand model, a soil-moisture-driven stress
+  factor, and anomaly-based satellite data assimilation into one coherent framework.
+the_trick: The key advance is assimilating soil moisture anomalies rather than absolute
+  values, which sidesteps the seasonal biases that classical CDF-matching introduced
+  in earlier versions. By correcting only the deviation from the expected seasonal
+  cycle, the assimilation preserves the model's own seasonal shape while nudging the
+  magnitude toward observations. A unified multiplicative stress factor S, driven
+  jointly by root-zone soil moisture and vegetation optical depth, replaces the fragmented
+  bare-soil-versus-vegetation parameterization of v1, giving a single continuous relationship
+  across all land-cover types.
+counterfactual: Without anomaly-based assimilation, the seasonal biases in both soil
+  moisture and evaporative fluxes would persist, degrading the reliability of multi-decadal
+  hydrological records needed for climate-change impact analysis. Without the unified
+  stress factor, accuracy across diverse land-cover types would remain limited because
+  bare soil and vegetation stress would be parameterized independently with no shared
   physical anchor.
 enabling_conditions:
-- Multi-layer soil water-balance module with three distinct compartments per layer (unavailable water
-  below wilting point, available water, solid phase) governing slow and fast drainage fluxes.
-- Priestley–Taylor potential evaporation driven by observed surface meteorology (CERES radiation, air
-  temperature) providing a physically grounded atmospheric demand term.
-- Satellite surface soil moisture observations (ASCAT, SMOS) available for anomaly-based assimilation.
-- Gash analytical interception model driven by observed precipitation to separately compute canopy interception
-  loss per vegetation fraction.
-- Multiplicative stress factor S bounded between 0 and 1, linearly scaling potential evaporation by root-zone
-  soil moisture relative to wilting point and modulated by vegetation optical depth.
+- Multi-layer soil water-balance module with three distinct compartments per layer
+  (unavailable water below wilting point, available water, solid phase) governing
+  slow and fast drainage fluxes.
+- Priestley–Taylor potential evaporation driven by observed surface meteorology (CERES
+  radiation, air temperature) providing a physically grounded atmospheric demand term.
+- Satellite surface soil moisture observations (ASCAT, SMOS) available for anomaly-based
+  assimilation.
+- Gash analytical interception model driven by observed precipitation to separately
+  compute canopy interception loss per vegetation fraction.
+- Multiplicative stress factor S bounded between 0 and 1, linearly scaling potential
+  evaporation by root-zone soil moisture relative to wilting point and modulated by
+  vegetation optical depth.
 problem_structure:
-  objects: 'Gridded terrestrial land surface partitioned into four cover types (bare soil, low vegetation,
-    tall vegetation, open water), each with a multi-layer soil column subdivided into three compartments
-    per layer (water below wilting point, water available for evaporation, solid phase). Evaporation is
-    decomposed into five components: transpiration, bare-soil evaporation, open-water evaporation, interception
-    loss, and sublimation.'
-  unknown: Daily total terrestrial evaporation (and its component fluxes) per grid cell, plus root-zone
-    soil moisture profiles, over multi-decadal records at global scale.
-  constraints: Evaporation cannot be sensed directly from satellites and must be inferred indirectly.
-    Actual evaporation is bounded above by potential evaporation ( Priestley–Taylor demand) and scaled
-    downward by a stress factor S in [0, 1]. Soil moisture is bounded below by the wilting point and above
-    by porosity. Data assimilation must not introduce seasonal artifacts.
-  objective: 'Produce observationally validated, bias-free, long-term estimates of terrestrial evaporation
-    and root-zone soil moisture that agree with in situ networks (target: minimize ubRMSD and maximize
-    correlation R against ground-truth sites).'
-  regime: Global land surface at daily temporal resolution over 1980–2015 (v3a), operating at the mesoscale-to-continental
-    spatial regime with forcing from reanalysis or satellite precipitation products.
-  invariants: Total continental evaporation (excluding inland water bodies) must remain consistent with
-    independently reported water-balance estimates (~66 × 10³ km³ for v3a). The evaporation partitioning
-    identity E_actual = E_pot × S must hold. Soil moisture compartments must respect mass balance across
-    layers with defined drainage fluxes.
+  objects: 'Gridded terrestrial land surface partitioned into four cover types (bare
+    soil, low vegetation, tall vegetation, open water), each with a multi-layer soil
+    column subdivided into three compartments per layer (water below wilting point,
+    water available for evaporation, solid phase). Evaporation is decomposed into
+    five components: transpiration, bare-soil evaporation, open-water evaporation,
+    interception loss, and sublimation.'
+  unknown: Daily total terrestrial evaporation (and its component fluxes) per grid
+    cell, plus root-zone soil moisture profiles, over multi-decadal records at global
+    scale.
+  constraints: Evaporation cannot be sensed directly from satellites and must be inferred
+    indirectly. Actual evaporation is bounded above by potential evaporation ( Priestley–Taylor
+    demand) and scaled downward by a stress factor S in [0, 1]. Soil moisture is bounded
+    below by the wilting point and above by porosity. Data assimilation must not introduce
+    seasonal artifacts.
+  objective: 'Produce observationally validated, bias-free, long-term estimates of
+    terrestrial evaporation and root-zone soil moisture that agree with in situ networks
+    (target: minimize ubRMSD and maximize correlation R against ground-truth sites).'
+  regime: Global land surface at daily temporal resolution over 1980–2015 (v3a), operating
+    at the mesoscale-to-continental spatial regime with forcing from reanalysis or
+    satellite precipitation products.
+  invariants: Total continental evaporation (excluding inland water bodies) must remain
+    consistent with independently reported water-balance estimates (~66 × 10³ km³
+    for v3a). The evaporation partitioning identity E_actual = E_pot × S must hold.
+    Soil moisture compartments must respect mass balance across layers with defined
+    drainage fluxes.
 failed_attempts:
-- approach: Classical CDF-matching bias correction prior to data assimilation (GLEAM v2)
+- approach: Classical CDF-matching bias correction prior to data assimilation (GLEAM
+    v2)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The CDF-matching approach introduced clear seasonal biases in both modelled soil moisture
-    and evaporative fluxes because it forced the full distribution of modelled values to match the observed
-    distribution, distorting the seasonal cycle rather than correcting only persistent offsets. No standard
-    procedure existed to handle constant versus seasonally varying biases, leaving the choice of bias-removal
+  why_it_failed: The CDF-matching approach introduced clear seasonal biases in both
+    modelled soil moisture and evaporative fluxes because it forced the full distribution
+    of modelled values to match the observed distribution, distorting the seasonal
+    cycle rather than correcting only persistent offsets. No standard procedure existed
+    to handle constant versus seasonally varying biases, leaving the choice of bias-removal
     algorithm subjective and discontinuous in its effect on the seasonal signal.
   span: s:005
 - approach: Separate stress parameterization for bare soil and vegetation (GLEAM v1)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The stress module in the first version parameterized the stress factor separately for
-    bare soil and vegetation without a unified relationship to root-zone soil moisture and vegetation
-    optical depth, making it impossible to consistently identify the dominant control on evaporation stress
-    across diverse and transitional land-cover types.
+  why_it_failed: The stress module in the first version parameterized the stress factor
+    separately for bare soil and vegetation without a unified relationship to root-zone
+    soil moisture and vegetation optical depth, making it impossible to consistently
+    identify the dominant control on evaporation stress across diverse and transitional
+    land-cover types.
   span: s:006
 - approach: Single-layer or compartment-less soil water balance (pre-v3 soil module)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The soil module lacked a proper multi-layer water-balance structure with distinct compartments
-    for unavailable water below the wilting point, available water, and the solid soil phase, which meant
-    it could not represent the slow and fast drainage fluxes that govern the vertical redistribution of
-    soil moisture and its availability for root uptake and evaporation.
+  why_it_failed: The soil module lacked a proper multi-layer water-balance structure
+    with distinct compartments for unavailable water below the wilting point, available
+    water, and the solid soil phase, which meant it could not represent the slow and
+    fast drainage fluxes that govern the vertical redistribution of soil moisture
+    and its availability for root uptake and evaporation.
   span: s:004
 operator_interface:
   requires:
-  - A multi-layer state vector with at least two vertically coupled compartments, each partitioned into
-    unavailable, available, and inert sub-compartments
-  - An exogenous driving signal (potential rate) computed from an independent upstream model or observation
-  - A noisy observational signal of at least one state variable, available as temporal anomalies (not
-    absolute values)
-  - A secondary covariate (e.g., vegetation or activity index) that modulates the coupling between available
-    state and actual output rate
+  - A multi-layer state vector with at least two vertically coupled compartments,
+    each partitioned into unavailable, available, and inert sub-compartments
+  - An exogenous driving signal (potential rate) computed from an independent upstream
+    model or observation
+  - A noisy observational signal of at least one state variable, available as temporal
+    anomalies (not absolute values)
+  - A secondary covariate (e.g., vegetation or activity index) that modulates the
+    coupling between available state and actual output rate
   produces:
-  - A bias-corrected multi-layer state estimate whose temporal anomalies are nudged toward observations
-    without introducing seasonal artifacts
-  - A partitioned output flux (sum of sub-fluxes) bounded between zero and the exogenous potential rate,
-    modulated by a stress factor in [0, 1]
+  - A bias-corrected multi-layer state estimate whose temporal anomalies are nudged
+    toward observations without introducing seasonal artifacts
+  - A partitioned output flux (sum of sub-fluxes) bounded between zero and the exogenous
+    potential rate, modulated by a stress factor in [0, 1]
   conflicts_with:
-  - Regions where the observational signal has higher error than the model forecast (quality factor gamma
-    < 0.5), causing assimilation to degrade rather than improve the state estimate
-  - Regions where the exogenous driving signal (e.g., precipitation forcing) has large regional biases,
-    propagating errors into all sub-fluxes
+  - Regions where the observational signal has higher error than the model forecast
+    (quality factor gamma < 0.5), causing assimilation to degrade rather than improve
+    the state estimate
+  - Regions where the exogenous driving signal (e.g., precipitation forcing) has large
+    regional biases, propagating errors into all sub-fluxes
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A vertically stratified, compartment-partitioned state model is driven by an exogenous
-    potential rate, modulated by a multiplicative stress factor in [0,1] derived from a secondary covariate,
-    and corrected by assimilating temporal anomalies of an observable state variable to produce a bias-free,
-    multi-component output flux.
+  abstract_form: 'A vertically stratified, compartment-partitioned state model is
+    driven by an exogenous potential rate, modulated by a multiplicative stress factor
+    in [0,1] derived from a secondary covariate, and corrected by assimilating temporal
+    anomalies of an observable state variable to produce a bias-free, multi-component
+    output flux.
 
     '
-  before_state: 'A single-layer or poorly structured state model with no compartment decomposition, producing
-    state estimates and derived fluxes that carry seasonal biases when compared to observations; no principled
-    mechanism exists to correct constant or seasonally varying biases between modelled and observed states.
+  before_state: 'A single-layer or poorly structured state model with no compartment
+    decomposition, producing state estimates and derived fluxes that carry seasonal
+    biases when compared to observations; no principled mechanism exists to correct
+    constant or seasonally varying biases between modelled and observed states.
 
     '
-  obstacle: 'The target flux cannot be observed directly at scale, so it must be inferred from a model
-    whose state variables are only partially observable; prior assimilation of absolute observed values
-    via CDF-matching introduced seasonal biases in both the state and the derived flux, and the stress
-    parameterization was not unified across heterogeneous sub-domains.
+  obstacle: 'The target flux cannot be observed directly at scale, so it must be inferred
+    from a model whose state variables are only partially observable; prior assimilation
+    of absolute observed values via CDF-matching introduced seasonal biases in both
+    the state and the derived flux, and the stress parameterization was not unified
+    across heterogeneous sub-domains.
 
     '
-  transformation: '(1) Decompose each vertical layer into three sub-compartments (unavailable, available,
-    inert), yielding a multi-layer water-balance with distinct slow and fast drainage fluxes. (2) Compute
-    a potential rate from an exogenous driver. (3) Apply a multiplicative stress factor S in [0,1], linearly
-    scaling the potential rate between a lower bound (zero available state) and an upper bound (critical
-    state), modulated by a secondary covariate. (4) Partition the total output into additive sub-fluxes
-    for distinct sub-domains. (5) Assimilate temporal anomalies of the observable state variable (not
-    absolute values) to correct model biases without introducing seasonal artifacts.
+  transformation: '(1) Decompose each vertical layer into three sub-compartments (unavailable,
+    available, inert), yielding a multi-layer water-balance with distinct slow and
+    fast drainage fluxes. (2) Compute a potential rate from an exogenous driver. (3)
+    Apply a multiplicative stress factor S in [0,1], linearly scaling the potential
+    rate between a lower bound (zero available state) and an upper bound (critical
+    state), modulated by a secondary covariate. (4) Partition the total output into
+    additive sub-fluxes for distinct sub-domains. (5) Assimilate temporal anomalies
+    of the observable state variable (not absolute values) to correct model biases
+    without introducing seasonal artifacts.
 
     '
-  invariant_exploited: 'Additive partitioning identity: the total flux equals the sum of sub-fluxes, each
-    independently bounded. The multiplicative stress factor preserves the boundary conditions S=0 at the
-    unavailable-state floor and S=1 at the critical-state ceiling, ensuring the actual rate never exceeds
-    the potential rate and never goes negative. Anomaly-based assimilation exploits the separation of
-    temporal mean (climatology) from temporal anomaly, so that correcting anomalies does not distort the
-    seasonal cycle.
+  invariant_exploited: 'Additive partitioning identity: the total flux equals the
+    sum of sub-fluxes, each independently bounded. The multiplicative stress factor
+    preserves the boundary conditions S=0 at the unavailable-state floor and S=1 at
+    the critical-state ceiling, ensuring the actual rate never exceeds the potential
+    rate and never goes negative. Anomaly-based assimilation exploits the separation
+    of temporal mean (climatology) from temporal anomaly, so that correcting anomalies
+    does not distort the seasonal cycle.
 
     '
-  cost_paid: 'Requires external forcing data (radiation, temperature, precipitation) of sufficient quality;
-    assimilation degrades accuracy in regions where observational error exceeds model error (quality factor
-    gamma < 0.5); the linear stress parameterization is a simplification that may not capture non-linear
-    plant-water relationships; multi-layer structure increases computational cost relative to single-layer
-    models; sub-flux partitioning introduces additional parameter uncertainty per sub-domain.
+  cost_paid: 'Requires external forcing data (radiation, temperature, precipitation)
+    of sufficient quality; assimilation degrades accuracy in regions where observational
+    error exceeds model error (quality factor gamma < 0.5); the linear stress parameterization
+    is a simplification that may not capture non-linear plant-water relationships;
+    multi-layer structure increases computational cost relative to single-layer models;
+    sub-flux partitioning introduces additional parameter uncertainty per sub-domain.
 
     '
   preconditions:
-  - The system must be vertically stratifiable into at least two layers with distinct storage and drainage
-    dynamics
-  - Each layer must admit a three-compartment decomposition (unavailable, available, inert) with well-defined
-    threshold parameters
-  - An exogenous driver must provide a potential rate independent of the state being estimated
-  - At least one state variable must be observable via an external sensor, with temporal anomalies extractable
-  - A secondary covariate must exist that correlates with the active fraction of the system (e.g., vegetation
-    density)
+  - The system must be vertically stratifiable into at least two layers with distinct
+    storage and drainage dynamics
+  - Each layer must admit a three-compartment decomposition (unavailable, available,
+    inert) with well-defined threshold parameters
+  - An exogenous driver must provide a potential rate independent of the state being
+    estimated
+  - At least one state variable must be observable via an external sensor, with temporal
+    anomalies extractable
+  - A secondary covariate must exist that correlates with the active fraction of the
+    system (e.g., vegetation density)
   failure_modes:
-  - In regions where the external observational signal has higher error than the model, anomaly assimilation
-    degrades the state estimate rather than improving it
-  - Where the exogenous driving signal (e.g., precipitation) has large regional biases, all sub-fluxes
-    inherit systematic errors
-  - The linear stress parameterization fails in systems with strongly non-linear or hysteretic responses
-    to the controlling state variable
-  - Sub-domain partitioning assumes additive independence of sub-fluxes; strong cross-domain coupling
-    (e.g., feedback between sub-domains) violates this assumption
-  - In regions with sparse or absent secondary covariate data, the stress modulation reverts to a uniform
-    factor, losing spatial heterogeneity
+  - In regions where the external observational signal has higher error than the model,
+    anomaly assimilation degrades the state estimate rather than improving it
+  - Where the exogenous driving signal (e.g., precipitation) has large regional biases,
+    all sub-fluxes inherit systematic errors
+  - The linear stress parameterization fails in systems with strongly non-linear or
+    hysteretic responses to the controlling state variable
+  - Sub-domain partitioning assumes additive independence of sub-fluxes; strong cross-domain
+    coupling (e.g., feedback between sub-domains) violates this assumption
+  - In regions with sparse or absent secondary covariate data, the stress modulation
+    reverts to a uniform factor, losing spatial heterogeneity
 sources:
 - id: W2485420366
   title: 'GLEAM v3: satellite-based land evaporation and root-zone soil moisture'
@@ -211,6 +237,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

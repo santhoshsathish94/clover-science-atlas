@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1403.1003
 kind: solved_problem
-title: Strain-Engineering the Anisotropic Electrical Conductance of Few-Layer Black Phosphorus
+title: Strain-Engineering the Anisotropic Electrical Conductance of Few-Layer Black
+  Phosphorus
 year: 2014
 streams:
 - materials
@@ -12,132 +13,151 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d2d7234f07dc12c8981c2379f2f3f202896a50ddb688bb6453281608687b83a9
-one_sentence_insight: Modest strain on few-layer black phosphorus rotates its preferred conducting direction
-  by 90 degrees by inverting the energy ordering of two conduction bands with orthogonal wave-function
-  symmetries.
-the_trick: The first and second conduction bands of phosphorene have anisotropic dispersions that are
-  mutually perpendicular—one is highly dispersive along armchair, the other along zigzag—so swapping which
-  band sits at the Fermi level rotates the effective-mass anisotropy by exactly 90 degrees. Applying 5%
-  biaxial or 6% zigzag-direction uniaxial strain is sufficient to invert the band ordering at the Γ point,
-  because strain differentially lowers the second band and raises the first.
-counterfactual: Without strain, electrons in intrinsic phosphorene always conduct preferentially along
-  the armchair direction because the first conduction band is always the lowest-energy band, leaving no
-  mechanism to reverse this preference. Simply applying strain to widen the band gap without identifying
-  the band-switching mechanism does not automatically invert which band is lowest.
+one_sentence_insight: Modest strain on few-layer black phosphorus rotates its preferred
+  conducting direction by 90 degrees by inverting the energy ordering of two conduction
+  bands with orthogonal wave-function symmetries.
+the_trick: The first and second conduction bands of phosphorene have anisotropic dispersions
+  that are mutually perpendicular—one is highly dispersive along armchair, the other
+  along zigzag—so swapping which band sits at the Fermi level rotates the effective-mass
+  anisotropy by exactly 90 degrees. Applying 5% biaxial or 6% zigzag-direction uniaxial
+  strain is sufficient to invert the band ordering at the Γ point, because strain
+  differentially lowers the second band and raises the first.
+counterfactual: Without strain, electrons in intrinsic phosphorene always conduct
+  preferentially along the armchair direction because the first conduction band is
+  always the lowest-energy band, leaving no mechanism to reverse this preference.
+  Simply applying strain to widen the band gap without identifying the band-switching
+  mechanism does not automatically invert which band is lowest.
 enabling_conditions:
-- Two lowest conduction bands at the Γ point must have orthogonal anisotropic dispersions (one armchair-dispersive,
-  one zigzag-dispersive) and sit close enough in energy that modest strain can invert their ordering.
-- Applied strain must be uniaxial along the zigzag direction (or biaxial) and exceed the critical threshold
-  (~5–6% uniaxial, ~3–5% biaxial) to trigger the band switch; armchair-direction uniaxial strain does
-  not produce the switch.
+- Two lowest conduction bands at the Γ point must have orthogonal anisotropic dispersions
+  (one armchair-dispersive, one zigzag-dispersive) and sit close enough in energy
+  that modest strain can invert their ordering.
+- Applied strain must be uniaxial along the zigzag direction (or biaxial) and exceed
+  the critical threshold (~5–6% uniaxial, ~3–5% biaxial) to trigger the band switch;
+  armchair-direction uniaxial strain does not produce the switch.
 problem_structure:
-  objects: Two lowest conduction bands of a puckered 2D semiconductor (phosphorene) at the Γ point, each
-    characterized by anisotropic effective masses, wave-function spatial symmetries, and deformation potentials
-    coupling to acoustic phonons.
-  unknown: The critical strain magnitude and direction required to invert the energy ordering of the first
-    and second conduction bands, and the resulting rotation of the effective-mass anisotropy axis.
-  constraints: The two competing bands have fixed orthogonal wave-function symmetries dictated by crystal
-    symmetry; strain must be large enough to overcome the intrinsic energy splitting at Γ; the mechanism
-    operates only for specific strain orientations (zigzag uniaxial or biaxial), not armchair uniaxial.
-  objective: Identify the strain threshold and direction that switches the lowest conduction band, thereby
-    rotating the preferred transport axis by 90 degrees, and confirm via deformation-potential mobility
-    calculations.
-  regime: Few-layer (monolayer to bilayer) 2D crystalline semiconductor under moderate elastic strain
-    (≤6%), at room temperature, within the PBE-DFT framework with acoustic deformation-potential scattering.
-  invariants: The orthogonal wave-function symmetries of the two competing conduction bands are conserved
-    under strain; the puckered lattice topology is preserved below ~25% strain; the total anisotropy magnitude
-    (roughly 10×) is preserved, only its orientation rotates.
+  objects: Two lowest conduction bands of a puckered 2D semiconductor (phosphorene)
+    at the Γ point, each characterized by anisotropic effective masses, wave-function
+    spatial symmetries, and deformation potentials coupling to acoustic phonons.
+  unknown: The critical strain magnitude and direction required to invert the energy
+    ordering of the first and second conduction bands, and the resulting rotation
+    of the effective-mass anisotropy axis.
+  constraints: The two competing bands have fixed orthogonal wave-function symmetries
+    dictated by crystal symmetry; strain must be large enough to overcome the intrinsic
+    energy splitting at Γ; the mechanism operates only for specific strain orientations
+    (zigzag uniaxial or biaxial), not armchair uniaxial.
+  objective: Identify the strain threshold and direction that switches the lowest
+    conduction band, thereby rotating the preferred transport axis by 90 degrees,
+    and confirm via deformation-potential mobility calculations.
+  regime: Few-layer (monolayer to bilayer) 2D crystalline semiconductor under moderate
+    elastic strain (≤6%), at room temperature, within the PBE-DFT framework with acoustic
+    deformation-potential scattering.
+  invariants: The orthogonal wave-function symmetries of the two competing conduction
+    bands are conserved under strain; the puckered lattice topology is preserved below
+    ~25% strain; the total anisotropy magnitude (roughly 10×) is preserved, only its
+    orientation rotates.
 failed_attempts:
-- approach: Prior strain engineering focused on modulating band gaps or tuning isotropic 2D materials
-    (graphene, MoS₂) where transport direction was already degenerate.
+- approach: Prior strain engineering focused on modulating band gaps or tuning isotropic
+    2D materials (graphene, MoS₂) where transport direction was already degenerate.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior strain studies did not identify the band-ordering phenomenon as the controlling
-    mechanism; without recognizing that two conduction bands with orthogonal anisotropic dispersions sit
-    close in energy at Γ, researchers applied strain blindly without knowing which magnitude or direction
-    would produce a conductance rotation.
+  why_it_failed: Prior strain studies did not identify the band-ordering phenomenon
+    as the controlling mechanism; without recognizing that two conduction bands with
+    orthogonal anisotropic dispersions sit close in energy at Γ, researchers applied
+    strain blindly without knowing which magnitude or direction would produce a conductance
+    rotation.
   span: s:003
-- approach: Applying strain generically to widen the band gap or shift the band edge without targeting
-    the specific band-switching threshold.
+- approach: Applying strain generically to widen the band gap or shift the band edge
+    without targeting the specific band-switching threshold.
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Simply applying strain to widen the band gap does not automatically invert which of the
-    two competing conduction bands is lowest; the strain must be large enough and correctly oriented to
-    overcome the intrinsic energy splitting between the two bands, a non-monotonic threshold behavior
-    that generic strain tuning misses.
+  why_it_failed: Simply applying strain to widen the band gap does not automatically
+    invert which of the two competing conduction bands is lowest; the strain must
+    be large enough and correctly oriented to overcome the intrinsic energy splitting
+    between the two bands, a non-monotonic threshold behavior that generic strain
+    tuning misses.
   span: s:012
 operator_interface:
   requires:
-  - A system with at least two competing eigenvalue branches whose eigenvector symmetries are mutually
-    orthogonal
-  - A continuous external control parameter that shifts the relative energies of the competing branches
-    in opposite directions
-  - The branches must be close enough in energy at the operating point that a finite control amplitude
-    can invert their ordering
+  - A system with at least two competing eigenvalue branches whose eigenvector symmetries
+    are mutually orthogonal
+  - A continuous external control parameter that shifts the relative energies of the
+    competing branches in opposite directions
+  - The branches must be close enough in energy at the operating point that a finite
+    control amplitude can invert their ordering
   produces:
-  - A 90-degree rotation of the preferred transport (or response) axis, achieved by swapping which eigenvalue
-    branch is lowest
-  - Deterministic, reversible reorientation of anisotropy direction controlled by the sign and magnitude
-    of the applied strain
+  - A 90-degree rotation of the preferred transport (or response) axis, achieved by
+    swapping which eigenvalue branch is lowest
+  - Deterministic, reversible reorientation of anisotropy direction controlled by
+    the sign and magnitude of the applied strain
   conflicts_with:
-  - Control applied along a symmetry axis that shifts both competing branches in the same direction (no
-    inversion occurs)
+  - Control applied along a symmetry axis that shifts both competing branches in the
+    same direction (no inversion occurs)
   - Strain magnitude exceeding the structural stability limit of the host lattice
-  - Systems where the two competing branches are separated by an energy gap too large for achievable control
-    amplitudes to bridge
+  - Systems where the two competing branches are separated by an energy gap too large
+    for achievable control amplitudes to bridge
 operator_card:
   operator_class: symmetry_annihilation
-  abstract_form: 'Apply a continuous external perturbation to invert the energy ordering of two eigenvalue
-    branches whose eigenvector symmetries are mutually orthogonal, thereby rotating the dominant response
-    axis by the symmetry angle (90°) separating them.
+  abstract_form: 'Apply a continuous external perturbation to invert the energy ordering
+    of two eigenvalue branches whose eigenvector symmetries are mutually orthogonal,
+    thereby rotating the dominant response axis by the symmetry angle (90°) separating
+    them.
 
     '
-  before_state: 'A system with two competing eigenvalue branches near the operating point; branch A is
-    lower in energy and its eigenvector is delocalized along axis X while localized along axis Y, giving
-    high conductance along X and low along Y.
+  before_state: 'A system with two competing eigenvalue branches near the operating
+    point; branch A is lower in energy and its eigenvector is delocalized along axis
+    X while localized along axis Y, giving high conductance along X and low along
+    Y.
 
     '
-  obstacle: 'The preferred transport (or response) direction is locked by the intrinsic energy ordering
-    of two symmetry-orthogonal eigenvalue branches; no direct knob exists to rotate the anisotropy axis
-    because the lower branch is always the same branch.
+  obstacle: 'The preferred transport (or response) direction is locked by the intrinsic
+    energy ordering of two symmetry-orthogonal eigenvalue branches; no direct knob
+    exists to rotate the anisotropy axis because the lower branch is always the same
+    branch.
 
     '
-  transformation: 'Apply a sufficiently large external perturbation (strain) along a specific symmetry
-    direction so that the energy of branch B decreases relative to branch A, causing a level crossing
-    at the operating point; after the crossing, branch B becomes the lowest-energy branch and its orthogonal
-    eigenvector symmetry now governs transport, rotating the preferred axis by 90°.
+  transformation: 'Apply a sufficiently large external perturbation (strain) along
+    a specific symmetry direction so that the energy of branch B decreases relative
+    to branch A, causing a level crossing at the operating point; after the crossing,
+    branch B becomes the lowest-energy branch and its orthogonal eigenvector symmetry
+    now governs transport, rotating the preferred axis by 90°.
 
     '
-  invariant_exploited: 'The two competing eigenvalue branches have mutually orthogonal wave-function symmetries
-    (one dispersive along X, the other along Y), so swapping which branch is lowest rotates the effective-mass
-    anisotropy by exactly the symmetry angle (90°). The orthogonality guarantees zero signal loss in the
-    rotation—no mixing of the two symmetries occurs at the crossing point.
+  invariant_exploited: 'The two competing eigenvalue branches have mutually orthogonal
+    wave-function symmetries (one dispersive along X, the other along Y), so swapping
+    which branch is lowest rotates the effective-mass anisotropy by exactly the symmetry
+    angle (90°). The orthogonality guarantees zero signal loss in the rotation—no
+    mixing of the two symmetries occurs at the crossing point.
 
     '
-  cost_paid: 'A finite external perturbation (3–6% strain) must be applied, which is within the structural
-    stability limit of the host lattice but is a non-zero mechanical load; the precise threshold strain
-    depends on the intrinsic energy splitting between the two branches and may shift under a more accurate
-    energy functional.
+  cost_paid: 'A finite external perturbation (3–6% strain) must be applied, which
+    is within the structural stability limit of the host lattice but is a non-zero
+    mechanical load; the precise threshold strain depends on the intrinsic energy
+    splitting between the two branches and may shift under a more accurate energy
+    functional.
 
     '
   preconditions:
-  - At least two eigenvalue branches with mutually orthogonal eigenvector symmetries exist near the operating
-    point (e.g., Γ point)
-  - The intrinsic energy splitting between the two branches is small enough that a physically achievable
-    perturbation can invert their ordering
-  - The host lattice can sustain the required perturbation amplitude without structural failure
-  - Transport is governed by the lowest-energy branch (semiclassical Boltzmann regime; no inter-band tunneling)
+  - At least two eigenvalue branches with mutually orthogonal eigenvector symmetries
+    exist near the operating point (e.g., Γ point)
+  - The intrinsic energy splitting between the two branches is small enough that a
+    physically achievable perturbation can invert their ordering
+  - The host lattice can sustain the required perturbation amplitude without structural
+    failure
+  - Transport is governed by the lowest-energy branch (semiclassical Boltzmann regime;
+    no inter-band tunneling)
   failure_modes:
-  - Perturbation applied along a symmetry direction that shifts both branches in the same direction, preventing
-    inversion
-  - Perturbation magnitude below the critical threshold needed to overcome the intrinsic energy splitting
-  - Perturbation magnitude exceeding the structural stability limit, causing lattice reconstruction or
-    fracture
-  - Temperature or doping shifts the Fermi level such that transport samples both branches simultaneously,
-    washing out the anisotropy rotation
+  - Perturbation applied along a symmetry direction that shifts both branches in the
+    same direction, preventing inversion
+  - Perturbation magnitude below the critical threshold needed to overcome the intrinsic
+    energy splitting
+  - Perturbation magnitude exceeding the structural stability limit, causing lattice
+    reconstruction or fracture
+  - Temperature or doping shifts the Fermi level such that transport samples both
+    branches simultaneously, washing out the anisotropy rotation
 sources:
 - id: ARXIV-1403.1003
-  title: Strain-Engineering the Anisotropic Electrical Conductance of Few-Layer Black Phosphorus
+  title: Strain-Engineering the Anisotropic Electrical Conductance of Few-Layer Black
+    Phosphorus
   url: https://doi.org/10.1021/nl500935z
 solves:
 - P-strain-engineering-the-anisotropic-electrical-conductanc
@@ -178,6 +198,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

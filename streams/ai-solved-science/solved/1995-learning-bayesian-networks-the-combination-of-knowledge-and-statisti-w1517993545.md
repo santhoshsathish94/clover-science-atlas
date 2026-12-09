@@ -12,19 +12,20 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: cbc8f794518e7c559bcec127adda5780ff8daec6b261e942b1d6546b1a9ce529
-one_sentence_insight: A Bayesian scoring metric for network structure learning is uniquely determined
-  by six assumptions—most critically likelihood equivalence—yielding the BDe score that treats equivalent
-  DAGs identically.
-the_trick: The authors assume a Dirichlet prior on a single complete network structure, then use Jacobian
-  variable transformations to propagate that prior consistently to every other structure in the domain.
-  Combined with likelihood equivalence (data cannot distinguish DAGs encoding the same conditional independencies),
-  parameter independence, and parameter modularity, these assumptions uniquely pin down Dirichlet exponents
-  for all structures via a single equivalent sample size α, making prior assessment tractable and scores
-  likelihood-equivalent.
+one_sentence_insight: A Bayesian scoring metric for network structure learning is
+  uniquely determined by six assumptions—most critically likelihood equivalence—yielding
+  the BDe score that treats equivalent DAGs identically.
+the_trick: The authors assume a Dirichlet prior on a single complete network structure,
+  then use Jacobian variable transformations to propagate that prior consistently
+  to every other structure in the domain. Combined with likelihood equivalence (data
+  cannot distinguish DAGs encoding the same conditional independencies), parameter
+  independence, and parameter modularity, these assumptions uniquely pin down Dirichlet
+  exponents for all structures via a single equivalent sample size α, making prior
+  assessment tractable and scores likelihood-equivalent.
 counterfactual: Without likelihood equivalence, two DAGs that encode identical conditional-independence
-  assertions (e.g., x→y versus y→x in a two-variable domain) would receive different scores from the same
-  data, making the learned structure depend on arbitrary edge-direction choices rather than genuine statistical
-  content.
+  assertions (e.g., x→y versus y→x in a two-variable domain) would receive different
+  scores from the same data, making the learned structure depend on arbitrary edge-direction
+  choices rather than genuine statistical content.
 enabling_conditions:
 - Complete data (no missing observations) so closed-form marginal likelihood exists
 - Discrete variables with multinomial sampling per variable-parent-state configuration
@@ -33,127 +34,146 @@ enabling_conditions:
 - Likelihood equivalence (equivalent DAGs score identically)
 - A Dirichlet prior specified on one complete network structure as the anchor
 problem_structure:
-  objects: Directed acyclic graphs (DAGs) over discrete random variables, each node associated with local
-    conditional probability tables parameterized by θ_{ijk}; a fixed database D of complete cases; a prior
-    network B^h encoding expert beliefs about variable relationships.
-  unknown: The network structure B^s (set of arcs) that maximizes the posterior p(B^s | D, B^h, ξ), equivalently
-    the joint score p(D, B^s | ξ) combining data likelihood and prior over structures.
-  constraints: Every candidate structure must encode only conditional independencies consistent with the
-    DAG semantics; Dirichlet exponents N'_{ijk} must be derivable from a single equivalent sample size
-    α and a prior distribution over the joint space; equivalent DAGs must receive identical scores.
-  objective: Maximize the BDe scoring metric p(D, B^s | ξ) = p(B^s | ξ) ∏_i ∏_j ∏_k [Γ(N'_{ijk}) / Γ(N'_{ijk}
-    + N_{ijk})] × [Γ(N'_{ij} + N_{ij}) / Γ(N'_{ij} + α_{ij})] over all DAG structures, where N'_{ijk}
-    are determined by α and the prior.
-  regime: Finite-sample regime with complete discrete data; the metric is exact for any sample size but
-    search complexity is polynomial only when each node has at most one parent, otherwise NP-hard combinatorial
-    search is required.
-  invariants: 'Likelihood equivalence: any two DAGs in the same Markov equivalence class receive identical
-    BDe scores regardless of edge orientation; parameter modularity: the local parameter density for a
-    variable depends only on its parent set, not on the global structure.'
+  objects: Directed acyclic graphs (DAGs) over discrete random variables, each node
+    associated with local conditional probability tables parameterized by θ_{ijk};
+    a fixed database D of complete cases; a prior network B^h encoding expert beliefs
+    about variable relationships.
+  unknown: The network structure B^s (set of arcs) that maximizes the posterior p(B^s
+    | D, B^h, ξ), equivalently the joint score p(D, B^s | ξ) combining data likelihood
+    and prior over structures.
+  constraints: Every candidate structure must encode only conditional independencies
+    consistent with the DAG semantics; Dirichlet exponents N'_{ijk} must be derivable
+    from a single equivalent sample size α and a prior distribution over the joint
+    space; equivalent DAGs must receive identical scores.
+  objective: Maximize the BDe scoring metric p(D, B^s | ξ) = p(B^s | ξ) ∏_i ∏_j ∏_k
+    [Γ(N'_{ijk}) / Γ(N'_{ijk} + N_{ijk})] × [Γ(N'_{ij} + N_{ij}) / Γ(N'_{ij} + α_{ij})]
+    over all DAG structures, where N'_{ijk} are determined by α and the prior.
+  regime: Finite-sample regime with complete discrete data; the metric is exact for
+    any sample size but search complexity is polynomial only when each node has at
+    most one parent, otherwise NP-hard combinatorial search is required.
+  invariants: 'Likelihood equivalence: any two DAGs in the same Markov equivalence
+    class receive identical BDe scores regardless of edge orientation; parameter modularity:
+    the local parameter density for a variable depends only on its parent set, not
+    on the global structure.'
 failed_attempts:
 - approach: Cooper & Herskovits (CH) Bayesian metric
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The CH metric did not satisfy likelihood equivalence, meaning it could assign different
-    scores to DAGs encoding identical conditional-independence assertions, and it did not incorporate
-    a prior network from the user.
+  why_it_failed: The CH metric did not satisfy likelihood equivalence, meaning it
+    could assign different scores to DAGs encoding identical conditional-independence
+    assertions, and it did not incorporate a prior network from the user.
   span: s:005
 - approach: Buntine's Bayesian metric
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Buntine's metric did not make use of a prior network, leaving the user's domain knowledge
-    unincorporated into the scoring function.
+  why_it_failed: Buntine's metric did not make use of a prior network, leaving the
+    user's domain knowledge unincorporated into the scoring function.
   span: s:005
 - approach: Spiegelhalter & Lauritzen–Cowell (SDLC) metric
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The SDLC metric did not satisfy likelihood equivalence, so equivalent network structures
-    could receive different data-driven scores, which is unreasonable since data cannot genuinely distinguish
-    them.
+  why_it_failed: The SDLC metric did not satisfy likelihood equivalence, so equivalent
+    network structures could receive different data-driven scores, which is unreasonable
+    since data cannot genuinely distinguish them.
   span: s:005
 - approach: Direct assessment of BD metric Dirichlet exponents N'_{ijk}
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Specifying Dirichlet exponents N'_{ijk} for all possible variable-parent configurations
-    was formidable in practice, making direct assessment of the BD metric difficult without a principled
-    construction method like the Jacobian-based Theorem 2.
+  why_it_failed: Specifying Dirichlet exponents N'_{ijk} for all possible variable-parent
+    configurations was formidable in practice, making direct assessment of the BD
+    metric difficult without a principled construction method like the Jacobian-based
+    Theorem 2.
   span: s:016
 operator_interface:
   requires:
-  - A complete-data multinomial likelihood model over discrete variables with known parent-state factorization
-  - A Dirichlet prior specified on a single complete (fully connected) structure with an equivalent sample
-    size α
-  - A declared equivalence class of structures sharing the same conditional-independence assertions
+  - A complete-data multinomial likelihood model over discrete variables with known
+    parent-state factorization
+  - A Dirichlet prior specified on a single complete (fully connected) structure with
+    an equivalent sample size α
+  - A declared equivalence class of structures sharing the same conditional-independence
+    assertions
   produces:
-  - A closed-form scoring metric p(D, B^s | ξ) for any structure in the equivalence domain, computable
-    via Gamma-function ratios parameterized by α and a prior distribution over the joint space
-  - Guaranteed score equality for all structures within the same Markov equivalence class
-  - Dirichlet posterior parameter exponents N'_{ijk} for every variable-parent-state configuration, derived
-    by Jacobian transformation from the complete-structure prior
+  - A closed-form scoring metric p(D, B^s | ξ) for any structure in the equivalence
+    domain, computable via Gamma-function ratios parameterized by α and a prior distribution
+    over the joint space
+  - Guaranteed score equality for all structures within the same Markov equivalence
+    class
+  - Dirichlet posterior parameter exponents N'_{ijk} for every variable-parent-state
+    configuration, derived by Jacobian transformation from the complete-structure
+    prior
   conflicts_with:
-  - Incomplete (partially observed) data, where closed-form posterior expressions do not hold under the
-    stated assumptions
-  - Domains where likelihood equivalence is empirically inappropriate (i.e., data should distinguish structurally
-    different DAGs)
+  - Incomplete (partially observed) data, where closed-form posterior expressions
+    do not hold under the stated assumptions
+  - Domains where likelihood equivalence is empirically inappropriate (i.e., data
+    should distinguish structurally different DAGs)
   - Domains where parameter independence across parent-state configurations is unreasonable
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A set of structural assumptions (parameter independence, modularity, likelihood equivalence,
-    and a Dirichlet prior on a complete structure) uniquely determines a consistent prior over all structures
-    in an equivalence domain via Jacobian reparameterization, reducing the problem of prior assessment
-    across an exponential family of structures to assessment on a single complete structure.
+  abstract_form: 'A set of structural assumptions (parameter independence, modularity,
+    likelihood equivalence, and a Dirichlet prior on a complete structure) uniquely
+    determines a consistent prior over all structures in an equivalence domain via
+    Jacobian reparameterization, reducing the problem of prior assessment across an
+    exponential family of structures to assessment on a single complete structure.
 
     '
-  before_state: 'A family of candidate structures (DAGs) over discrete variables, each encoding different
-    conditional-independence assertions, with no principled method to assign a coherent prior to each
-    structure''s parameters from a user''s domain knowledge.
+  before_state: 'A family of candidate structures (DAGs) over discrete variables,
+    each encoding different conditional-independence assertions, with no principled
+    method to assign a coherent prior to each structure''s parameters from a user''s
+    domain knowledge.
 
     '
-  obstacle: 'Existing scoring metrics either fail to incorporate a prior network or fail to satisfy likelihood
-    equivalence, causing structurally distinct but informationally equivalent representations to receive
-    different scores from identical data; additionally, specifying Dirichlet exponents for every variable-parent
-    configuration across all structures is combinatorially intractable without a generative construction.
+  obstacle: 'Existing scoring metrics either fail to incorporate a prior network or
+    fail to satisfy likelihood equivalence, causing structurally distinct but informationally
+    equivalent representations to receive different scores from identical data; additionally,
+    specifying Dirichlet exponents for every variable-parent configuration across
+    all structures is combinatorially intractable without a generative construction.
 
     '
-  transformation: 'Starting from a Dirichlet prior on a single complete structure, apply a change of variables
-    (Jacobian transformation) from complete-structure joint parameters to any target structure''s conditional
-    parameters, collecting powers to yield Dirichlet exponents N''_{ijk} for the target structure. The
-    six assumptions (multinomial sample, parameter independence, parameter modularity, complete data,
-    likelihood equivalence, structure possibility) uniquely pin down this construction, reducing all structure-specific
-    priors to a single equivalent sample size α and a prior over the joint space.
+  transformation: 'Starting from a Dirichlet prior on a single complete structure,
+    apply a change of variables (Jacobian transformation) from complete-structure
+    joint parameters to any target structure''s conditional parameters, collecting
+    powers to yield Dirichlet exponents N''_{ijk} for the target structure. The six
+    assumptions (multinomial sample, parameter independence, parameter modularity,
+    complete data, likelihood equivalence, structure possibility) uniquely pin down
+    this construction, reducing all structure-specific priors to a single equivalent
+    sample size α and a prior over the joint space.
 
     '
   invariant_exploited: 'Likelihood equivalence: structures encoding the same conditional-independence
-    assertions must yield identical data likelihoods. Combined with parameter modularity (same parent
-    assignment ⇒ same parameter density regardless of global structure), this forces the prior on any
-    structure to be derivable from the prior on the complete structure via a deterministic Jacobian map,
-    making the equivalence class a single orbit under the assumption set.
+    assertions must yield identical data likelihoods. Combined with parameter modularity
+    (same parent assignment ⇒ same parameter density regardless of global structure),
+    this forces the prior on any structure to be derivable from the prior on the complete
+    structure via a deterministic Jacobian map, making the equivalence class a single
+    orbit under the assumption set.
 
     '
-  cost_paid: 'The construction requires complete data (no missing values) for closed-form posteriors;
-    the search over structures remains combinatorially hard in general (polynomial only when each node
-    has at most one parent); and the equivalent sample size α must be assessed by the user, introducing
-    a single but potentially sensitive hyperparameter that controls the prior-data trade-off.
+  cost_paid: 'The construction requires complete data (no missing values) for closed-form
+    posteriors; the search over structures remains combinatorially hard in general
+    (polynomial only when each node has at most one parent); and the equivalent sample
+    size α must be assessed by the user, introducing a single but potentially sensitive
+    hyperparameter that controls the prior-data trade-off.
 
     '
   preconditions:
   - Variables are discrete with multinomial conditional distributions
-  - A complete (fully connected) reference structure is chosen and a Dirichlet prior with equivalent sample
-    size α is specified on it
-  - The equivalence class of structures (sharing the same conditional-independence assertions) is well-defined
+  - A complete (fully connected) reference structure is chosen and a Dirichlet prior
+    with equivalent sample size α is specified on it
+  - The equivalence class of structures (sharing the same conditional-independence
+    assertions) is well-defined
   - Data is complete (no missing entries) for closed-form scoring
   failure_modes:
-  - Incomplete data breaks the closed-form posterior; approximations (e.g., EM) are needed but lose the
-    uniqueness guarantee
-  - If likelihood equivalence is inappropriate for the domain (e.g., temporal ordering should distinguish
-    DAGs), the metric conflates genuinely different models
-  - If parameter independence is violated (e.g., strong cross-variable parameter coupling), the induced
-    priors are misspecified
-  - Combinatorial explosion in structure search when nodes have many parents, limiting scalability to
-    high-indegree domains
+  - Incomplete data breaks the closed-form posterior; approximations (e.g., EM) are
+    needed but lose the uniqueness guarantee
+  - If likelihood equivalence is inappropriate for the domain (e.g., temporal ordering
+    should distinguish DAGs), the metric conflates genuinely different models
+  - If parameter independence is violated (e.g., strong cross-variable parameter coupling),
+    the induced priors are misspecified
+  - Combinatorial explosion in structure search when nodes have many parents, limiting
+    scalability to high-indegree domains
 sources:
 - id: W1517993545
-  title: 'Learning Bayesian Networks: The Combination of Knowledge and Statistical Data'
+  title: 'Learning Bayesian Networks: The Combination of Knowledge and Statistical
+    Data'
   url: https://doi.org/10.1007/bf00994016
 solves:
 - P-learning-bayesian-networks-the-combination-of-knowledge-
@@ -196,6 +216,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

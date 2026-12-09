@@ -12,127 +12,145 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: dd68b3899a743a032d6dae2c4cb57ec82b3c9ba79b34b7f5974309a8d238924c
-one_sentence_insight: A nanometer-thin liquid film wetting a vertical wall rises far higher than bulk
-  capillarity predicts because van der Waals disjoining pressure supports it against gravity.
-the_trick: 'Replace the bulk xylem tube with a flat-wall thin-film model: once a tube embolizes, the remaining
-  sap climbs as a nanometric film whose equilibrium thickness is set by the disjoining pressure Π(h) balancing
-  gravitational head. The film thickness at each height is found by integrating a density-functional free
-  energy across the film, and the maximum height occurs where Π drops to zero at the pancake thickness.'
-counterfactual: Without the disjoining-pressure framework, the cohesion-tension theory must explain sap
-  ascent above a few tens of meters using metastable bulk tension states that are prone to cavitation
-  and embolism in xylem tubes made of dead cells. The classical van der Waals square-gradient functional
-  also cannot capture repulsive contributions or the damped oscillatory packing structure of liquid layers
-  near a wall.
+one_sentence_insight: A nanometer-thin liquid film wetting a vertical wall rises far
+  higher than bulk capillarity predicts because van der Waals disjoining pressure
+  supports it against gravity.
+the_trick: 'Replace the bulk xylem tube with a flat-wall thin-film model: once a tube
+  embolizes, the remaining sap climbs as a nanometric film whose equilibrium thickness
+  is set by the disjoining pressure Π(h) balancing gravitational head. The film thickness
+  at each height is found by integrating a density-functional free energy across the
+  film, and the maximum height occurs where Π drops to zero at the pancake thickness.'
+counterfactual: Without the disjoining-pressure framework, the cohesion-tension theory
+  must explain sap ascent above a few tens of meters using metastable bulk tension
+  states that are prone to cavitation and embolism in xylem tubes made of dead cells.
+  The classical van der Waals square-gradient functional also cannot capture repulsive
+  contributions or the damped oscillatory packing structure of liquid layers near
+  a wall.
 enabling_conditions:
-- Tube diameter is much larger than the nanometric film thickness, so the curved wall can be approximated
-  as a flat plane surface.
-- Long-range molecular (van der Waals) forces stratify the liquid at the nanoscale, producing a measurable
-  disjoining pressure.
-- A density-functional free energy with surface energy terms at both the solid wall and the liquid-vapor
-  interface is available to compute Π(h).
-- The pancake thickness can be identified geometrically via a tangent construction on the grand potential
-  G(h) curve.
+- Tube diameter is much larger than the nanometric film thickness, so the curved wall
+  can be approximated as a flat plane surface.
+- Long-range molecular (van der Waals) forces stratify the liquid at the nanoscale,
+  producing a measurable disjoining pressure.
+- A density-functional free energy with surface energy terms at both the solid wall
+  and the liquid-vapor interface is available to compute Π(h).
+- The pancake thickness can be identified geometrically via a tangent construction
+  on the grand potential G(h) curve.
 problem_structure:
-  objects: A thin liquid film of variable thickness h(x) wetting a vertical planar wall, characterized
-    by a density-functional free energy F with volume, solid-surface, and liquid-vapor-surface contributions;
-    the disjoining pressure Π(h) derived from the film's equilibrium equation.
-  unknown: The maximum height h_max that the liquid film can reach against gravity, determined by the
-    balance between disjoining pressure and gravitational head, and the equilibrium film thickness profile
-    h(x).
-  constraints: The film thickness is on the order of nanometers (much smaller than tube diameter), the
-    wall is treated as planar, the liquid is incompressible with fixed bulk density, and the system is
-    in static mechanical equilibrium (no dynamic transpiration flow).
-  objective: Find the maximum altitude at which Π(h_p) = ρ_l · g · h_max, i.e., the height where the disjoining
-    pressure can no longer support the film against gravity.
-  regime: Nanometric film thickness on a macroscopic vertical wall; far from the liquid-vapor critical
-    point where damped oscillatory layering dominates; tube diameter ≫ film thickness so planar approximation
-    holds.
-  invariants: Bulk liquid density ρ_l is constant; the disjoining pressure Π(h) is a state function of
-    film thickness derived from the free-energy functional; the pancake thickness h_p is a material property
-    fixed by the tangent construction on G(h).
+  objects: A thin liquid film of variable thickness h(x) wetting a vertical planar
+    wall, characterized by a density-functional free energy F with volume, solid-surface,
+    and liquid-vapor-surface contributions; the disjoining pressure Π(h) derived from
+    the film's equilibrium equation.
+  unknown: The maximum height h_max that the liquid film can reach against gravity,
+    determined by the balance between disjoining pressure and gravitational head,
+    and the equilibrium film thickness profile h(x).
+  constraints: The film thickness is on the order of nanometers (much smaller than
+    tube diameter), the wall is treated as planar, the liquid is incompressible with
+    fixed bulk density, and the system is in static mechanical equilibrium (no dynamic
+    transpiration flow).
+  objective: Find the maximum altitude at which Π(h_p) = ρ_l · g · h_max, i.e., the
+    height where the disjoining pressure can no longer support the film against gravity.
+  regime: Nanometric film thickness on a macroscopic vertical wall; far from the liquid-vapor
+    critical point where damped oscillatory layering dominates; tube diameter ≫ film
+    thickness so planar approximation holds.
+  invariants: Bulk liquid density ρ_l is constant; the disjoining pressure Π(h) is
+    a state function of film thickness derived from the free-energy functional; the
+    pancake thickness h_p is a material property fixed by the tangent construction
+    on G(h).
 failed_attempts:
-- approach: 'Cohesion-tension theory (Dixon & Joly 1894, van der Honert 1948): bulk liquid sustained under
-    negative pressure (tension) to counteract gravity over tree height.'
+- approach: 'Cohesion-tension theory (Dixon & Joly 1894, van der Honert 1948): bulk
+    liquid sustained under negative pressure (tension) to counteract gravity over
+    tree height.'
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The cohesion-tension theory requires bulk liquid to sustain negative pressures over enormous
-    heights, but such metastable tension states are strongly prone to cavitation, which generates embolisms
-    in xylem tubes made of dead cells and breaks the liquid column, destroying the theory's predictive
-    power beyond a few tens of meters.
+  why_it_failed: The cohesion-tension theory requires bulk liquid to sustain negative
+    pressures over enormous heights, but such metastable tension states are strongly
+    prone to cavitation, which generates embolisms in xylem tubes made of dead cells
+    and breaks the liquid column, destroying the theory's predictive power beyond
+    a few tens of meters.
   span: s:004
-- approach: Classical van der Waals square-gradient functional for liquid-vapor interfaces applied to
-    nanometric films near solid walls.
+- approach: Classical van der Waals square-gradient functional for liquid-vapor interfaces
+    applied to nanometric films near solid walls.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The classical square-gradient functional cannot capture repulsive force contributions
-    and misses the dominant damped oscillatory packing structure of liquid layers near a substrate wall;
-    its decay lengths are only correct close to the liquid-vapor critical point where the oscillatory
-    structure is subdominant.
+  why_it_failed: The classical square-gradient functional cannot capture repulsive
+    force contributions and misses the dominant damped oscillatory packing structure
+    of liquid layers near a substrate wall; its decay lengths are only correct close
+    to the liquid-vapor critical point where the oscillatory structure is subdominant.
   span: s:006
 operator_interface:
   requires:
-  - A quasi-planar bounding surface whose curvature radius is much larger than the film thickness (planar-wall
-    approximation valid)
-  - A free-energy functional that includes both attractive and repulsive surface/interfacial contributions
-    (not pure attractive van der Waals)
-  - An external body force (e.g., gravity) acting on the confined layer to set a competing pressure scale
+  - A quasi-planar bounding surface whose curvature radius is much larger than the
+    film thickness (planar-wall approximation valid)
+  - A free-energy functional that includes both attractive and repulsive surface/interfacial
+    contributions (not pure attractive van der Waals)
+  - An external body force (e.g., gravity) acting on the confined layer to set a competing
+    pressure scale
   produces:
-  - Equilibrium film thickness profile h(x) as a function of position along the confining surface
-  - Maximum supportable height at which the disjoining pressure can no longer balance the body force
-  - Pancake (minimum stable) film thickness identified via tangent construction on the excess free-energy
-    curve
+  - Equilibrium film thickness profile h(x) as a function of position along the confining
+    surface
+  - Maximum supportable height at which the disjoining pressure can no longer balance
+    the body force
+  - Pancake (minimum stable) film thickness identified via tangent construction on
+    the excess free-energy curve
   conflicts_with:
-  - When the confining geometry radius is comparable to the film thickness, the planar-wall approximation
-    breaks down and curvature corrections are needed
-  - When the free-energy functional lacks repulsive terms, the disjoining pressure is purely attractive
-    and no stable finite-thickness film exists
-  - When dynamic transport (e.g., flow driven by a pressure gradient or phase change) dominates over static
-    equilibrium, the quasi-static balance is insufficient
+  - When the confining geometry radius is comparable to the film thickness, the planar-wall
+    approximation breaks down and curvature corrections are needed
+  - When the free-energy functional lacks repulsive terms, the disjoining pressure
+    is purely attractive and no stable finite-thickness film exists
+  - When dynamic transport (e.g., flow driven by a pressure gradient or phase change)
+    dominates over static equilibrium, the quasi-static balance is insufficient
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Minimize a free-energy functional that includes bulk, surface, and interfacial contributions
-    over a thin confined layer to find the equilibrium thickness profile where a short-range interfacial
-    pressure balances an external body force, yielding a maximum supportable extent.
+  abstract_form: 'Minimize a free-energy functional that includes bulk, surface, and
+    interfacial contributions over a thin confined layer to find the equilibrium thickness
+    profile where a short-range interfacial pressure balances an external body force,
+    yielding a maximum supportable extent.
 
     '
-  before_state: 'A bulk transport model (e.g., capillary tube or channel) that can only sustain a column
-    up to a height set by bulk pressure limits, beyond which the column breaks (cavitation, fracture,
-    or instability).
+  before_state: 'A bulk transport model (e.g., capillary tube or channel) that can
+    only sustain a column up to a height set by bulk pressure limits, beyond which
+    the column breaks (cavitation, fracture, or instability).
 
     '
-  obstacle: 'The bulk-phase free-energy functional is either metastable or unstable at the required extreme
-    conditions (e.g., negative pressure), and classical interfacial functionals lack repulsive contributions
-    needed to stabilize a thin film near a wall.
+  obstacle: 'The bulk-phase free-energy functional is either metastable or unstable
+    at the required extreme conditions (e.g., negative pressure), and classical interfacial
+    functionals lack repulsive contributions needed to stabilize a thin film near
+    a wall.
 
     '
-  transformation: 'Replace the bulk-domain problem with a thin-film problem on a planar wall: write a
-    density-functional free energy including solid-wall and liquid-vapor surface integrals, derive the
-    Euler-Lagrange equilibrium equation, integrate across the film to obtain a disjoining pressure Π(h),
-    and solve the force-balance Π(h) = ρg·h for the equilibrium thickness profile and maximum height.
+  transformation: 'Replace the bulk-domain problem with a thin-film problem on a planar
+    wall: write a density-functional free energy including solid-wall and liquid-vapor
+    surface integrals, derive the Euler-Lagrange equilibrium equation, integrate across
+    the film to obtain a disjoining pressure Π(h), and solve the force-balance Π(h)
+    = ρg·h for the equilibrium thickness profile and maximum height.
 
     '
-  invariant_exploited: 'Stationarity of the total free energy (variational principle) guarantees that
-    the equilibrium film thickness corresponds to an extremum of the excess free energy; the tangent construction
-    G(0) = G(h_p) + h_p·Π(h_p) identifies the global minimum separating wetting from drying.
+  invariant_exploited: 'Stationarity of the total free energy (variational principle)
+    guarantees that the equilibrium film thickness corresponds to an extremum of the
+    excess free energy; the tangent construction G(0) = G(h_p) + h_p·Π(h_p) identifies
+    the global minimum separating wetting from drying.
 
     '
-  cost_paid: 'Planar-wall approximation (valid only when curvature radius ≫ film thickness); simplified
-    density functional that captures surface and repulsive effects but misses full damped-oscillatory
-    molecular layering; static equilibrium assumption that neglects dynamic transport.
+  cost_paid: 'Planar-wall approximation (valid only when curvature radius ≫ film thickness);
+    simplified density functional that captures surface and repulsive effects but
+    misses full damped-oscillatory molecular layering; static equilibrium assumption
+    that neglects dynamic transport.
 
     '
   preconditions:
-  - The confining surface can be approximated as planar over the relevant film-thickness scale
-  - The free-energy functional includes both attractive and repulsive interfacial contributions (e.g.,
-    modified density functional with surface energy terms)
-  - An external body force provides a competing pressure that sets a finite equilibrium height
+  - The confining surface can be approximated as planar over the relevant film-thickness
+    scale
+  - The free-energy functional includes both attractive and repulsive interfacial
+    contributions (e.g., modified density functional with surface energy terms)
+  - An external body force provides a competing pressure that sets a finite equilibrium
+    height
   failure_modes:
-  - When the confining geometry radius approaches the film thickness, curvature corrections invalidate
-    the planar approximation
-  - When the free-energy functional is purely attractive (classical van der Waals), no stable finite-thickness
-    film exists and the model predicts complete dewetting
-  - The static equilibrium solution does not capture dynamic flow, transpiration-driven transport, or
-    time-dependent film rupture
+  - When the confining geometry radius approaches the film thickness, curvature corrections
+    invalidate the planar approximation
+  - When the free-energy functional is purely attractive (classical van der Waals),
+    no stable finite-thickness film exists and the model predicts complete dewetting
+  - The static equilibrium solution does not capture dynamic flow, transpiration-driven
+    transport, or time-dependent film rupture
 sources:
 - id: ARXIV-0809.3529
   title: A new approach for the limit to tree height using a liquid nanolayer model
@@ -179,6 +197,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

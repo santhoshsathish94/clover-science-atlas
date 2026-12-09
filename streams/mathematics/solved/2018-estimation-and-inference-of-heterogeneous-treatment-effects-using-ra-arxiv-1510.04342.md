@@ -12,62 +12,68 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 61a8deb1ef8794b0410230db2fa0ebc173e856d56643d4da04b0239de4500c14
-one_sentence_insight: Honest random forests that split on one data half and estimate treatment effects
-  on a disjoint half achieve pointwise consistency and asymptotic normality, enabling valid confidence
-  intervals for individualized causal effects.
-the_trick: 'Each tree is grown on a subsample divided into two disjoint halves: one half decides where
-  to place splits, the other half estimates leaf-level treatment effects. This "honesty" condition eliminates
-  the overfitting bias that normally prevents random forests from having a centered asymptotic distribution,
-  because leaf estimates are never contaminated by the split-search process.'
-counterfactual: Without honesty, standard random forests overfit to outliers near sample-space boundaries,
-  producing a bias term that decays too slowly relative to sampling variance, so no centered confidence
-  intervals are possible regardless of how many trees are averaged.
+one_sentence_insight: Honest random forests that split on one data half and estimate
+  treatment effects on a disjoint half achieve pointwise consistency and asymptotic
+  normality, enabling valid confidence intervals for individualized causal effects.
+the_trick: 'Each tree is grown on a subsample divided into two disjoint halves: one
+  half decides where to place splits, the other half estimates leaf-level treatment
+  effects. This "honesty" condition eliminates the overfitting bias that normally
+  prevents random forests from having a centered asymptotic distribution, because
+  leaf estimates are never contaminated by the split-search process.'
+counterfactual: Without honesty, standard random forests overfit to outliers near
+  sample-space boundaries, producing a bias term that decays too slowly relative to
+  sampling variance, so no centered confidence intervals are possible regardless of
+  how many trees are averaged.
 enabling_conditions:
-- Unconfoundedness (treatment assignment independent of potential outcomes conditional on covariates)
+- Unconfoundedness (treatment assignment independent of potential outcomes conditional
+  on covariates)
 - Overlap (propensity score bounded away from zero and one)
 - Lipschitz continuity of conditional mean functions
 - Subsample size scaling as s ~ n^beta with beta in a specific admissible range
 - Large number of trees B for negligible Monte Carlo variance
 problem_structure:
-  objects: Potential outcomes Y(0) and Y(1) for each subject, covariate vector X, binary treatment W,
-    and a heterogeneous treatment effect function tau(x) = E[Y(1) - Y(0) | X = x].
-  unknown: The pointwise treatment effect tau(x) at each test point x, plus a consistent variance estimate
-    enabling asymptotically valid confidence intervals.
-  constraints: Only one potential outcome is observed per subject (fundamental problem of causal inference);
-    treatment assignment must satisfy unconfoundedness and overlap; conditional means must be Lipschitz
-    continuous in X.
-  objective: Prove pointwise consistency and asymptotic normality of the forest estimator, and provide
-    a consistent variance estimator for practical inference.
-  regime: Nonparametric, high-dimensional covariate regime with n -> infinity, subsample size s ~ n^beta
-    (0 < beta < 1), and B trees averaged.
-  invariants: The honest split ensures that the leaf-estimation sample is independent of the split-placement
-    sample, so the bias-variance decomposition separates cleanly and the centered estimator converges
-    to a Gaussian limit.
+  objects: Potential outcomes Y(0) and Y(1) for each subject, covariate vector X,
+    binary treatment W, and a heterogeneous treatment effect function tau(x) = E[Y(1)
+    - Y(0) | X = x].
+  unknown: The pointwise treatment effect tau(x) at each test point x, plus a consistent
+    variance estimate enabling asymptotically valid confidence intervals.
+  constraints: Only one potential outcome is observed per subject (fundamental problem
+    of causal inference); treatment assignment must satisfy unconfoundedness and overlap;
+    conditional means must be Lipschitz continuous in X.
+  objective: Prove pointwise consistency and asymptotic normality of the forest estimator,
+    and provide a consistent variance estimator for practical inference.
+  regime: Nonparametric, high-dimensional covariate regime with n -> infinity, subsample
+    size s ~ n^beta (0 < beta < 1), and B trees averaged.
+  invariants: The honest split ensures that the leaf-estimation sample is independent
+    of the split-placement sample, so the bias-variance decomposition separates cleanly
+    and the centered estimator converges to a Gaussian limit.
 failed_attempts:
 - approach: Nearest-neighbor matching and kernel methods
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: These classical nonparametric estimators rely on pre-specified distance metrics that
-    become meaningless in high-dimensional covariate spaces, degrading rapidly as dimensionality increases.
+  why_it_failed: These classical nonparametric estimators rely on pre-specified distance
+    metrics that become meaningless in high-dimensional covariate spaces, degrading
+    rapidly as dimensionality increases.
   span: s:006
 - approach: Standard random forests (Biau 2012, Meinshausen 2006, Scornet et al. 2015)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior theoretical results established only partial asymptotic properties; none provided
-    conditions under which forest predictions are both asymptotically unbiased and Gaussian, because standard
-    forests overfit to outliers near sample-space boundaries, producing bias that decays too slowly relative
-    to sampling variance.
+  why_it_failed: Prior theoretical results established only partial asymptotic properties;
+    none provided conditions under which forest predictions are both asymptotically
+    unbiased and Gaussian, because standard forests overfit to outliers near sample-space
+    boundaries, producing bias that decays too slowly relative to sampling variance.
   span: s:013
 - approach: Existing forest-based causal methods (BART, Foster et al. 2011)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These methods lacked formal inference guarantees entirely, making it impossible to construct
-    confidence intervals or perform hypothesis tests on individualized treatment effect estimates.
+  why_it_failed: These methods lacked formal inference guarantees entirely, making
+    it impossible to construct confidence intervals or perform hypothesis tests on
+    individualized treatment effect estimates.
   span: s:014
 operator_interface:
   requires:
-  - Unconfoundedness — treatment assignment independent of potential outcomes conditional on observed
-    covariates
+  - Unconfoundedness — treatment assignment independent of potential outcomes conditional
+    on observed covariates
   - Overlap — propensity score bounded away from 0 and 1 by a constant ε
   - Lipschitz continuity of conditional mean functions in covariate space
   - Sufficient sample size n to support subsample size s ≍ n^β with β in a valid range
@@ -81,59 +87,69 @@ operator_interface:
   - Discontinuous or non-Lipschitz treatment effect surfaces
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A divide-and-conquer ensemble partitions a high-dimensional input space via adaptively
-    learned recursive splits, estimates a local contrast functional in each leaf from a disjoint subsample
-    (honesty), and aggregates over many such partitions to achieve pointwise consistency and asymptotic
-    normality without parametric assumptions.
+  abstract_form: 'A divide-and-conquer ensemble partitions a high-dimensional input
+    space via adaptively learned recursive splits, estimates a local contrast functional
+    in each leaf from a disjoint subsample (honesty), and aggregates over many such
+    partitions to achieve pointwise consistency and asymptotic normality without parametric
+    assumptions.
 
     '
-  before_state: 'A high-dimensional covariate space with an unknown heterogeneous contrast function τ(x)
-    = E[Y|X=x, W=1] − E[Y|X=x, W=0], where only one potential outcome is observed per unit, classical
-    nonparametric estimators suffer from the curse of dimensionality, and standard tree ensembles lack
-    asymptotic distributional guarantees due to boundary-overfitting bias.
+  before_state: 'A high-dimensional covariate space with an unknown heterogeneous
+    contrast function τ(x) = E[Y|X=x, W=1] − E[Y|X=x, W=0], where only one potential
+    outcome is observed per unit, classical nonparametric estimators suffer from the
+    curse of dimensionality, and standard tree ensembles lack asymptotic distributional
+    guarantees due to boundary-overfitting bias.
 
     '
-  obstacle: 'Standard recursive-partitioning ensembles overfit to outliers near sample-space boundaries,
-    producing a bias term that decays too slowly relative to sampling variance, which prevents any centered
-    asymptotic distribution and therefore any valid confidence interval.
+  obstacle: 'Standard recursive-partitioning ensembles overfit to outliers near sample-space
+    boundaries, producing a bias term that decays too slowly relative to sampling
+    variance, which prevents any centered asymptotic distribution and therefore any
+    valid confidence interval.
 
     '
-  transformation: '(1) Draw a random subsample of size s ≍ n^β and split it into disjoint halves I (estimation)
-    and J (structure). (2) Place splits by maximizing the variance of the contrast estimate on J. (3)
-    Estimate the leaf-level contrast using only I-sample observations. (4) Repeat over B trees and average.
-    The disjointness of I and J eliminates the overfitting bias, converting the ensemble from a biased
+  transformation: '(1) Draw a random subsample of size s ≍ n^β and split it into disjoint
+    halves I (estimation) and J (structure). (2) Place splits by maximizing the variance
+    of the contrast estimate on J. (3) Estimate the leaf-level contrast using only
+    I-sample observations. (4) Repeat over B trees and average. The disjointness of
+    I and J eliminates the overfitting bias, converting the ensemble from a biased
     predictor into a pointwise-consistent, asymptotically Gaussian estimator.
 
     '
-  invariant_exploited: 'Statistical independence between split placement and leaf estimation induced by
-    sample disjointness: conditioning on the tree structure from J, the leaf estimates from I are i.i.d.
-    averages, enabling classical Hájek–Hoeffding central-limit arguments on the aggregated estimator.
+  invariant_exploited: 'Statistical independence between split placement and leaf
+    estimation induced by sample disjointness: conditioning on the tree structure
+    from J, the leaf estimates from I are i.i.d. averages, enabling classical Hájek–Hoeffding
+    central-limit arguments on the aggregated estimator.
 
     '
-  cost_paid: 'Effective sample size for leaf estimation is halved (|I| ≈ s/2 instead of s), inflating
-    leaf-level variance by a factor of ~2; subsample size s ≪ n introduces additional Monte Carlo variability
-    across trees; Lipschitz smoothness of the target function is required, so sharp discontinuities in
-    τ(x) are smoothed away.
+  cost_paid: 'Effective sample size for leaf estimation is halved (|I| ≈ s/2 instead
+    of s), inflating leaf-level variance by a factor of ~2; subsample size s ≪ n introduces
+    additional Monte Carlo variability across trees; Lipschitz smoothness of the target
+    function is required, so sharp discontinuities in τ(x) are smoothed away.
 
     '
   preconditions:
-  - Unconfoundedness — treatment assignment conditionally independent of potential outcomes given covariates
+  - Unconfoundedness — treatment assignment conditionally independent of potential
+    outcomes given covariates
   - Overlap — propensity score bounded away from boundary by ε > 0
   - Lipschitz continuity of conditional mean functions
   - Subsample scaling s ≍ n^β with β_min < β < 1
   failure_modes:
-  - Unconfoundedness violated — estimator converges to a biased target confounded by unobserved variables
-  - Overlap violated — test points near propensity-score boundaries have too few same-arm neighbors, destroying
-    local estimation
-  - Non-Lipschitz τ(x) — discontinuous treatment effect surfaces violate smoothness assumptions underlying
-    consistency
-  - Subsample size too large — subsampling fails to decorrelate trees, reintroducing overfitting bias
-  - Subsample size too small — individual trees are too noisy, variance of the average does not vanish
-  - Finite number of trees B — Monte Carlo variability in the infinitesimal jackknife variance estimator
-    remains non-negligible
+  - Unconfoundedness violated — estimator converges to a biased target confounded
+    by unobserved variables
+  - Overlap violated — test points near propensity-score boundaries have too few same-arm
+    neighbors, destroying local estimation
+  - Non-Lipschitz τ(x) — discontinuous treatment effect surfaces violate smoothness
+    assumptions underlying consistency
+  - Subsample size too large — subsampling fails to decorrelate trees, reintroducing
+    overfitting bias
+  - Subsample size too small — individual trees are too noisy, variance of the average
+    does not vanish
+  - Finite number of trees B — Monte Carlo variability in the infinitesimal jackknife
+    variance estimator remains non-negligible
 sources:
 - id: ARXIV-1510.04342
-  title: Estimation and Inference of Heterogeneous Treatment Effects using Random Forests
+  title: Estimation and Inference of Heterogeneous Treatment Effects using Random
+    Forests
   url: https://doi.org/10.1080/01621459.2017.1319839
 solves:
 - P-estimation-and-inference-of-heterogeneous-treatment-effe
@@ -179,6 +195,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-5146931
 kind: solved_problem
-title: 'The world’s road to water scarcity: shortage and stress in the 20th century and pathways towards
-  sustainability'
+title: 'The world’s road to water scarcity: shortage and stress in the 20th century
+  and pathways towards sustainability'
 year: 2016
 streams:
 - earth-climate
@@ -13,139 +13,159 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 71780a914154deb9827a472c8bdc3f7257488e1a6d0338a6595587752f5c8ecc
-one_sentence_insight: Global water scarcity grew nearly sixteen-fold across the 20th century, driven overwhelmingly
-  by population growth outpacing water availability in specific regions rather than by rising per-capita
-  consumption.
-the_trick: Decompose water scarcity into two orthogonal axes—shortage (too little water per person) and
-  stress (too much of available water consumed)—and plot each sub-national region's century-long trajectory
-  on a Falkenmark matrix with superimposed per-capita consumption diagonals. Classify each trajectory
-  by archetype (current position relative to a 340 m³ cap⁻¹ yr⁻¹ switch-over point) and by shape (direction
-  of change over time), which directly prescribes whether supply-side or demand-side adaptation applies.
-counterfactual: Without the dual-axis decomposition, policymakers would conflate regions needing supply-side
-  infrastructure with regions needing demand-side management, misallocating resources because the true
-  driver of scarcity—population distribution versus consumption intensification—remains invisible.
+one_sentence_insight: Global water scarcity grew nearly sixteen-fold across the 20th
+  century, driven overwhelmingly by population growth outpacing water availability
+  in specific regions rather than by rising per-capita consumption.
+the_trick: Decompose water scarcity into two orthogonal axes—shortage (too little
+  water per person) and stress (too much of available water consumed)—and plot each
+  sub-national region's century-long trajectory on a Falkenmark matrix with superimposed
+  per-capita consumption diagonals. Classify each trajectory by archetype (current
+  position relative to a 340 m³ cap⁻¹ yr⁻¹ switch-over point) and by shape (direction
+  of change over time), which directly prescribes whether supply-side or demand-side
+  adaptation applies.
+counterfactual: Without the dual-axis decomposition, policymakers would conflate regions
+  needing supply-side infrastructure with regions needing demand-side management,
+  misallocating resources because the true driver of scarcity—population distribution
+  versus consumption intensification—remains invisible.
 enabling_conditions:
-- Spatially explicit century-long socio-economic and irrigation data enabling sub-national resolution
-  across 110 years
-- WaterGAP2 hydrological model calibrated basin-specifically against 1319 gauging stations
+- Spatially explicit century-long socio-economic and irrigation data enabling sub-national
+  resolution across 110 years
+- WaterGAP2 hydrological model calibrated basin-specifically against 1319 gauging
+  stations
 - Historical spatially explicit irrigation maps rather than national aggregate values
-- Dual-indicator framework (shortage and stress) with defined thresholds (1700/1000 m³ cap⁻¹ yr⁻¹ and
-  20%/40%)
-- Falkenmark matrix with superimposed per-capita consumption diagonals as a classification geometry
+- Dual-indicator framework (shortage and stress) with defined thresholds (1700/1000
+  m³ cap⁻¹ yr⁻¹ and 20%/40%)
+- Falkenmark matrix with superimposed per-capita consumption diagonals as a classification
+  geometry
 problem_structure:
-  objects: Sub-national food production units (FPUs), each characterized by renewable freshwater availability,
-    population, and consumptive blue water use, indexed across 11 decades of the 20th century.
-  unknown: The spatio-temporal map of which FPUs experience water shortage, water stress, or both, and
-    the dominant driver (population distribution versus per-capita consumption intensification) behind
-    each FPU's trajectory.
-  constraints: Shortage is defined by availability per capita falling below 1700 or 1000 m³ cap⁻¹ yr⁻¹;
-    stress is defined by consumption exceeding 20% or 40% of available water. The switch-over between
-    shortage-first and stress-first archetypes occurs at 340 m³ cap⁻¹ yr⁻¹ per-capita consumption. Water
-    use data carries approximately ±15% uncertainty; cross-study consumption estimates vary by ~35%.
-  objective: Classify each FPU's century-long scarcity trajectory by archetype and shape to identify which
-    adaptation strategies (supply-side versus demand-side) are appropriate, and determine whether population
-    growth or consumption growth dominates the observed 16-fold increase in scarcity.
-  regime: Global sub-national scale over 110 years (1900s–2000s), with population growing ~4-fold and
-    total consumptive use rising ~4-fold while per-capita consumption remains nearly constant (~209 to
-    ~230 m³ cap⁻¹ yr⁻¹).
-  invariants: Per-capita consumptive water use changed only slightly and irregularly over the century;
-    the spatial mismatch between population distribution and water resource distribution is the dominant
-    structural driver of scarcity change.
+  objects: Sub-national food production units (FPUs), each characterized by renewable
+    freshwater availability, population, and consumptive blue water use, indexed across
+    11 decades of the 20th century.
+  unknown: The spatio-temporal map of which FPUs experience water shortage, water
+    stress, or both, and the dominant driver (population distribution versus per-capita
+    consumption intensification) behind each FPU's trajectory.
+  constraints: Shortage is defined by availability per capita falling below 1700 or
+    1000 m³ cap⁻¹ yr⁻¹; stress is defined by consumption exceeding 20% or 40% of available
+    water. The switch-over between shortage-first and stress-first archetypes occurs
+    at 340 m³ cap⁻¹ yr⁻¹ per-capita consumption. Water use data carries approximately
+    ±15% uncertainty; cross-study consumption estimates vary by ~35%.
+  objective: Classify each FPU's century-long scarcity trajectory by archetype and
+    shape to identify which adaptation strategies (supply-side versus demand-side)
+    are appropriate, and determine whether population growth or consumption growth
+    dominates the observed 16-fold increase in scarcity.
+  regime: Global sub-national scale over 110 years (1900s–2000s), with population
+    growing ~4-fold and total consumptive use rising ~4-fold while per-capita consumption
+    remains nearly constant (~209 to ~230 m³ cap⁻¹ yr⁻¹).
+  invariants: Per-capita consumptive water use changed only slightly and irregularly
+    over the century; the spatial mismatch between population distribution and water
+    resource distribution is the dominant structural driver of scarcity change.
 failed_attempts:
 - approach: Single-axis assessment of water stress or water shortage in isolation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Previous studies assessed water stress or water shortage in isolation, never combining
-    both concepts despite their fundamental relationship through per-capita water use, making it impossible
-    to distinguish population-driven scarcity from demand-driven scarcity.
+  why_it_failed: Previous studies assessed water stress or water shortage in isolation,
+    never combining both concepts despite their fundamental relationship through per-capita
+    water use, making it impossible to distinguish population-driven scarcity from
+    demand-driven scarcity.
   span: s:006
 - approach: National-level aggregate analysis over short time windows
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Most prior work covered only the past 50 years and used national-level aggregates rather
-    than sub-national resolution, obscuring internal heterogeneity within large countries and missing
-    the temporal dynamics needed to reveal whether scarcity is population-driven or demand-driven.
+  why_it_failed: Most prior work covered only the past 50 years and used national-level
+    aggregates rather than sub-national resolution, obscuring internal heterogeneity
+    within large countries and missing the temporal dynamics needed to reveal whether
+    scarcity is population-driven or demand-driven.
   span: s:036
 - approach: Multi-indicator assessment at only one or two time steps
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Existing studies that assessed both forms of scarcity did so at only one or two time
-    steps, missing the continuous trajectories that would reveal dynamic processes such as decoupling
-    of growth from resource use or the timing of archetype transitions.
+  why_it_failed: Existing studies that assessed both forms of scarcity did so at only
+    one or two time steps, missing the continuous trajectories that would reveal dynamic
+    processes such as decoupling of growth from resource use or the timing of archetype
+    transitions.
   span: s:037
 operator_interface:
   requires:
-  - Spatially explicit, sub-national-resolution time series of resource availability and per-capita consumption
-    over a multi-decade window
-  - Two independent threshold parameters defining the two orthogonal axes (availability-per-capita threshold
-    and consumption-to-availability ratio threshold)
-  - A switch-over point derivable from the product of the two axis thresholds, enabling archetype assignment
+  - Spatially explicit, sub-national-resolution time series of resource availability
+    and per-capita consumption over a multi-decade window
+  - Two independent threshold parameters defining the two orthogonal axes (availability-per-capita
+    threshold and consumption-to-availability ratio threshold)
+  - A switch-over point derivable from the product of the two axis thresholds, enabling
+    archetype assignment
   produces:
-  - A per-region trajectory classification (archetype × shape) on a two-axis matrix, distinguishing supply-side
-    from demand-side drivers without conflating them
+  - A per-region trajectory classification (archetype × shape) on a two-axis matrix,
+    distinguishing supply-side from demand-side drivers without conflating them
   - A decomposition of aggregate scarcity growth into population-distribution vs per-capita-consumption
     contributions
   conflicts_with:
-  - Regions where resource availability is non-stationary on sub-decade timescales (threshold crossing
-    becomes noise-dominated)
-  - Systems where the two axes are not approximately independent (strong coupling invalidates the orthogonal
-    decomposition)
+  - Regions where resource availability is non-stationary on sub-decade timescales
+    (threshold crossing becomes noise-dominated)
+  - Systems where the two axes are not approximately independent (strong coupling
+    invalidates the orthogonal decomposition)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
   abstract_form: 'Decompose a scalar scarcity metric into two orthogonal axes (availability-per-capita
-    and consumption-to-availability ratio), plot each unit''s trajectory on a 2-D matrix with superimposed
-    constant-consumption diagonals, and classify by archetype (position relative to a derived switch-over
-    point) and shape (direction of temporal change), reducing a conflated single-axis problem to a taxonomy
-    of distinct driver regimes.
+    and consumption-to-availability ratio), plot each unit''s trajectory on a 2-D
+    matrix with superimposed constant-consumption diagonals, and classify by archetype
+    (position relative to a derived switch-over point) and shape (direction of temporal
+    change), reducing a conflated single-axis problem to a taxonomy of distinct driver
+    regimes.
 
     '
-  before_state: 'A single scalar indicator of resource scarcity per region per time step, with no ability
-    to distinguish whether scarcity is driven by low availability (population pressure) or high consumption
-    (demand pressure), and no temporal trajectory information at fine spatial resolution.
+  before_state: 'A single scalar indicator of resource scarcity per region per time
+    step, with no ability to distinguish whether scarcity is driven by low availability
+    (population pressure) or high consumption (demand pressure), and no temporal trajectory
+    information at fine spatial resolution.
 
     '
-  obstacle: 'Two fundamentally different causal mechanisms (population-driven shortage vs demand-driven
-    stress) are conflated in a single metric, and national-level aggregation obscures sub-national heterogeneity,
-    making it impossible to prescribe the correct adaptation strategy per region.
+  obstacle: 'Two fundamentally different causal mechanisms (population-driven shortage
+    vs demand-driven stress) are conflated in a single metric, and national-level
+    aggregation obscures sub-national heterogeneity, making it impossible to prescribe
+    the correct adaptation strategy per region.
 
     '
   transformation: '(1) Compute two orthogonal indicators per region per decade: availability-per-capita
-    (vs threshold T_A) and consumption-to-availability ratio (vs threshold T_C). (2) Plot trajectories
-    on a 2-D matrix with diagonal lines of constant per-capita consumption. (3) Derive a switch-over point
-    at T_C × T_A that separates shortage-first from stress-first archetypes. (4) Classify each trajectory
-    by archetype (current position) and shape (temporal direction), mapping each class to a distinct intervention
+    (vs threshold T_A) and consumption-to-availability ratio (vs threshold T_C). (2)
+    Plot trajectories on a 2-D matrix with diagonal lines of constant per-capita consumption.
+    (3) Derive a switch-over point at T_C × T_A that separates shortage-first from
+    stress-first archetypes. (4) Classify each trajectory by archetype (current position)
+    and shape (temporal direction), mapping each class to a distinct intervention
     pathway.
 
     '
-  invariant_exploited: 'The algebraic identity that stress and shortage thresholds intersect at a unique
-    switch-over per-capita consumption level (T_C × T_A), which partitions the 2-D matrix into regions
-    where one driver necessarily precedes the other, enabling unambiguous archetype assignment.
+  invariant_exploited: 'The algebraic identity that stress and shortage thresholds
+    intersect at a unique switch-over per-capita consumption level (T_C × T_A), which
+    partitions the 2-D matrix into regions where one driver necessarily precedes the
+    other, enabling unambiguous archetype assignment.
 
     '
-  cost_paid: 'Requires spatially explicit, temporally continuous, sub-national-resolution data for both
-    availability and consumption over the full study period; threshold choices directly affect absolute
-    counts (though not trajectory shapes); omits water quality, access, and virtual water trade dimensions
-    not available at the required spatiotemporal resolution.
+  cost_paid: 'Requires spatially explicit, temporally continuous, sub-national-resolution
+    data for both availability and consumption over the full study period; threshold
+    choices directly affect absolute counts (though not trajectory shapes); omits
+    water quality, access, and virtual water trade dimensions not available at the
+    required spatiotemporal resolution.
 
     '
   preconditions:
   - Two approximately independent axes of scarcity (availability-per-capita and consumption-to-availability)
     can be measured at sub-national resolution
   - Multi-decade continuous time series exist or can be reconstructed for both axes
-  - A natural switch-over point exists where the two thresholds intersect, derivable from the product
-    of axis thresholds
+  - A natural switch-over point exists where the two thresholds intersect, derivable
+    from the product of axis thresholds
   failure_modes:
-  - If the two axes are strongly correlated (e.g., all regions experience simultaneous population growth
-    and consumption increase), the orthogonal decomposition loses discriminating power and archetypes
-    collapse
-  - If sub-national heterogeneity is extreme within a single unit (e.g., a megacity with both water-importing
-    and water-exporting zones), the unit-level aggregate masks the dominant local driver
-  - If thresholds are set arbitrarily without physical or ecological grounding, archetype boundaries shift
-    and policy prescriptions become threshold-dependent rather than robust
+  - If the two axes are strongly correlated (e.g., all regions experience simultaneous
+    population growth and consumption increase), the orthogonal decomposition loses
+    discriminating power and archetypes collapse
+  - If sub-national heterogeneity is extreme within a single unit (e.g., a megacity
+    with both water-importing and water-exporting zones), the unit-level aggregate
+    masks the dominant local driver
+  - If thresholds are set arbitrarily without physical or ecological grounding, archetype
+    boundaries shift and policy prescriptions become threshold-dependent rather than
+    robust
 sources:
 - id: PMC-5146931
-  title: 'The world’s road to water scarcity: shortage and stress in the 20th century and pathways towards
-    sustainability'
+  title: 'The world’s road to water scarcity: shortage and stress in the 20th century
+    and pathways towards sustainability'
   url: https://doi.org/10.1038/srep38495
 solves:
 - P-the-world-s-road-to-water-scarcity-shortage-and-stress-i
@@ -190,6 +210,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

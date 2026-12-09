@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6575512
 kind: solved_problem
-title: 'Selective and divided attention during visual discriminations of shape, color, and speed: functional
-  anatomy by positron emission tomography'
+title: 'Selective and divided attention during visual discriminations of shape, color,
+  and speed: functional anatomy by positron emission tomography'
 year: 1991
 streams:
 - neuroscience
@@ -13,133 +13,148 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: 501a8af982c3187a42ecac5e4850f9a2d690f4fd792ed39b5f124de51be7fa3d
-one_sentence_insight: Attending to shape, color, or speed each boosts a distinct extrastriate cortex zone,
-  while dividing attention recruits a qualitatively different frontoparietal network.
-the_trick: 'The authors ran a two-level subtraction: first active-minus-passive to capture all task-engaged
-  regions, then selective-minus-divided to cancel out general arousal and visual-engagement components,
-  leaving only the feature-specific cortical signal. This second subtraction was the key move—it revealed
-  that shape, color, and speed each enhance spatially distinct extrastriate zones that would otherwise
+one_sentence_insight: Attending to shape, color, or speed each boosts a distinct extrastriate
+  cortex zone, while dividing attention recruits a qualitatively different frontoparietal
+  network.
+the_trick: 'The authors ran a two-level subtraction: first active-minus-passive to
+  capture all task-engaged regions, then selective-minus-divided to cancel out general
+  arousal and visual-engagement components, leaving only the feature-specific cortical
+  signal. This second subtraction was the key move—it revealed that shape, color,
+  and speed each enhance spatially distinct extrastriate zones that would otherwise
   be buried under non-specific activation.'
-counterfactual: Without the divided-attention control condition, the extrastriate activations seen during
-  selective attention would have been confounded with general arousal and visual-task engagement, making
-  it impossible to claim that any particular region is specifically modulated by a particular attended
-  feature.
+counterfactual: Without the divided-attention control condition, the extrastriate
+  activations seen during selective attention would have been confounded with general
+  arousal and visual-task engagement, making it impossible to claim that any particular
+  region is specifically modulated by a particular attended feature.
 enabling_conditions:
-- Individual psychometric threshold calibration per subject per feature (Day 1) to ensure each selective
-  task taxed a specific discrimination pathway at matched difficulty
-- A divided-attention condition matched for visual and motor activity but differing only in attentional
-  focus, enabling the critical selective-minus-divided subtraction
-- Multi-feature stimulus design where irrelevant variation in unattended attributes forced genuine filtering,
-  not just passive viewing
+- Individual psychometric threshold calibration per subject per feature (Day 1) to
+  ensure each selective task taxed a specific discrimination pathway at matched difficulty
+- A divided-attention condition matched for visual and motor activity but differing
+  only in attentional focus, enabling the critical selective-minus-divided subtraction
+- Multi-feature stimulus design where irrelevant variation in unattended attributes
+  forced genuine filtering, not just passive viewing
 problem_structure:
-  objects: Three visual stimulus features (shape, color, speed) presented simultaneously; five experimental
-    conditions (three selective-attention, one divided-attention, one passive fixation); regional cerebral
-    blood flow measured via PET as a scalar per voxel per condition.
-  unknown: The cortical map assigning each attended feature to its specific extrastriate modulation zone—i.e.,
-    which brain regions show activation that is selective for shape versus color versus speed, after removing
-    general task-engagement effects.
-  constraints: PET spatial resolution limits precise localization; hemispheric asymmetry in sampling may
-    reflect methodological artifacts rather than true anatomical differences; overlapping feature tuning
-    (e.g., V4 neurons respond to both chromatic and spatial information) means some regions are not exclusively
-    dedicated to a single feature.
-  objective: Identify which extrastriate cortical regions are differentially modulated by selective attention
-    to each feature, isolating feature-specific signals from general arousal and visual-engagement components.
-  regime: Human in-vivo neuroimaging regime with limited spatial resolution (PET voxel-level), moderate
-    sample sizes, and reliance on group-average subtraction statistics rather than single-trial or single-unit
-    resolution.
-  invariants: Early visual cortex (area 17, lingual gyrus) is activated across all active conditions regardless
-    of attended feature, serving as a stable baseline of general visual engagement; subcortical regions
-    (caudate, thalamus) are consistently engaged during selective but not divided attention.
+  objects: Three visual stimulus features (shape, color, speed) presented simultaneously;
+    five experimental conditions (three selective-attention, one divided-attention,
+    one passive fixation); regional cerebral blood flow measured via PET as a scalar
+    per voxel per condition.
+  unknown: The cortical map assigning each attended feature to its specific extrastriate
+    modulation zone—i.e., which brain regions show activation that is selective for
+    shape versus color versus speed, after removing general task-engagement effects.
+  constraints: PET spatial resolution limits precise localization; hemispheric asymmetry
+    in sampling may reflect methodological artifacts rather than true anatomical differences;
+    overlapping feature tuning (e.g., V4 neurons respond to both chromatic and spatial
+    information) means some regions are not exclusively dedicated to a single feature.
+  objective: Identify which extrastriate cortical regions are differentially modulated
+    by selective attention to each feature, isolating feature-specific signals from
+    general arousal and visual-engagement components.
+  regime: Human in-vivo neuroimaging regime with limited spatial resolution (PET voxel-level),
+    moderate sample sizes, and reliance on group-average subtraction statistics rather
+    than single-trial or single-unit resolution.
+  invariants: Early visual cortex (area 17, lingual gyrus) is activated across all
+    active conditions regardless of attended feature, serving as a stable baseline
+    of general visual engagement; subcortical regions (caudate, thalamus) are consistently
+    engaged during selective but not divided attention.
 failed_attempts:
-- approach: Single-unit recording and lesion studies in non-human primates to map feature-specific attention
-    to cortical areas.
+- approach: Single-unit recording and lesion studies in non-human primates to map
+    feature-specific attention to cortical areas.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Animal studies suggested that occipitotemporal areas V4 and inferotemporal cortex are
-    gated by spatial attention, but they could not directly map the human cortical anatomy of feature-specific
-    attention, leaving the question of which human extrastriate regions correspond to which attended feature
-    unresolved.
+  why_it_failed: Animal studies suggested that occipitotemporal areas V4 and inferotemporal
+    cortex are gated by spatial attention, but they could not directly map the human
+    cortical anatomy of feature-specific attention, leaving the question of which
+    human extrastriate regions correspond to which attended feature unresolved.
   span: s:002
-- approach: Early PET activation studies comparing active tasks against passive fixation baselines (active-minus-passive
-    subtraction).
+- approach: Early PET activation studies comparing active tasks against passive fixation
+    baselines (active-minus-passive subtraction).
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The active-passive subtraction conflated three distinct factors—arousal changes, modality-specific
-    visual engagement, and feature-specific attentional modulation—making it impossible to determine whether,
-    for example, collateral sulcus activation was specific to color processing or merely reflected general
+  why_it_failed: The active-passive subtraction conflated three distinct factors—arousal
+    changes, modality-specific visual engagement, and feature-specific attentional
+    modulation—making it impossible to determine whether, for example, collateral
+    sulcus activation was specific to color processing or merely reflected general
     visual attention.
   span: s:007
 operator_interface:
   requires:
-  - A set of conditions sharing a common baseline and common nuisance components (general engagement,
-    arousal, motor)
-  - At least one control condition that matches all nuisance components but differs only in the factor
-    of interest
-  - Additive or near-additive signal model where nuisance components are shared across conditions
+  - A set of conditions sharing a common baseline and common nuisance components (general
+    engagement, arousal, motor)
+  - At least one control condition that matches all nuisance components but differs
+    only in the factor of interest
+  - Additive or near-additive signal model where nuisance components are shared across
+    conditions
   produces:
-  - Isolation of the factor-specific component by cancelling shared nuisance components via differential
-    subtraction
-  - A residual signal attributable solely to the manipulated factor, free of general engagement confounds
+  - Isolation of the factor-specific component by cancelling shared nuisance components
+    via differential subtraction
+  - A residual signal attributable solely to the manipulated factor, free of general
+    engagement confounds
   conflicts_with:
-  - When nuisance components are non-additive or interact multiplicatively with the factor of interest,
-    subtraction yields residual confounds
-  - When the control condition does not fully match nuisance components (e.g., different motor demands),
-    cancellation is incomplete
+  - When nuisance components are non-additive or interact multiplicatively with the
+    factor of interest, subtraction yields residual confounds
+  - When the control condition does not fully match nuisance components (e.g., different
+    motor demands), cancellation is incomplete
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'A two-level differential subtraction scheme isolates a factor-specific signal by first
-    removing a shared baseline and then removing a matched control condition that shares all nuisance
-    components but differs only in the factor of interest, thereby orthogonalizing the factor-specific
-    component from general engagement effects.
+  abstract_form: 'A two-level differential subtraction scheme isolates a factor-specific
+    signal by first removing a shared baseline and then removing a matched control
+    condition that shares all nuisance components but differs only in the factor of
+    interest, thereby orthogonalizing the factor-specific component from general engagement
+    effects.
 
     '
-  before_state: 'A measured signal in each condition is a superposition of a baseline, a shared nuisance
-    component (general engagement/arousal), and a factor-specific component, but the nuisance and factor-specific
-    components are inseparable in any single active-vs-baseline contrast.
+  before_state: 'A measured signal in each condition is a superposition of a baseline,
+    a shared nuisance component (general engagement/arousal), and a factor-specific
+    component, but the nuisance and factor-specific components are inseparable in
+    any single active-vs-baseline contrast.
 
     '
-  obstacle: 'The nuisance component (general arousal, modality engagement, motor activity) is collinear
-    with the factor-specific component in the active-minus-baseline contrast, making it impossible to
-    attribute activation to the factor of interest without a matched control that cancels the nuisance.
+  obstacle: 'The nuisance component (general arousal, modality engagement, motor activity)
+    is collinear with the factor-specific component in the active-minus-baseline contrast,
+    making it impossible to attribute activation to the factor of interest without
+    a matched control that cancels the nuisance.
 
     '
-  transformation: 'Compute a second subtraction (selective condition minus matched control condition)
-    after the first subtraction (active minus baseline). The second subtraction cancels the shared nuisance
-    component, leaving only the factor-specific component (attenuated by the degree to which the control
-    condition dilutes the factor).
+  transformation: 'Compute a second subtraction (selective condition minus matched
+    control condition) after the first subtraction (active minus baseline). The second
+    subtraction cancels the shared nuisance component, leaving only the factor-specific
+    component (attenuated by the degree to which the control condition dilutes the
+    factor).
 
     '
-  invariant_exploited: 'Additive separability of signal components: the nuisance component is invariant
-    across selective conditions and is present in the control condition, so differencing two conditions
-    that share the nuisance cancels it exactly, analogous to residualization in a Frisch–Waugh–Lovell
-    decomposition where a covariate is partialled out by projecting onto its orthogonal complement.
+  invariant_exploited: 'Additive separability of signal components: the nuisance component
+    is invariant across selective conditions and is present in the control condition,
+    so differencing two conditions that share the nuisance cancels it exactly, analogous
+    to residualization in a Frisch–Waugh–Lovell decomposition where a covariate is
+    partialled out by projecting onto its orthogonal complement.
 
     '
-  cost_paid: 'The factor-specific signal in the residual is attenuated by the dilution factor of the control
-    condition (if the control partially engages the factor, the residual is reduced by that fraction);
-    additionally, the double-subtraction scheme amplifies noise relative to a single subtraction because
-    variance from two measurements is combined, and any mismatch in nuisance components between conditions
-    introduces residual confounds proportional to the mismatch magnitude.
+  cost_paid: 'The factor-specific signal in the residual is attenuated by the dilution
+    factor of the control condition (if the control partially engages the factor,
+    the residual is reduced by that fraction); additionally, the double-subtraction
+    scheme amplifies noise relative to a single subtraction because variance from
+    two measurements is combined, and any mismatch in nuisance components between
+    conditions introduces residual confounds proportional to the mismatch magnitude.
 
     '
   preconditions:
-  - A control condition exists that matches all nuisance components (visual, motor, arousal) but differs
-    only in the factor of interest
-  - The signal model is approximately additive (nuisance and factor-specific components sum linearly)
+  - A control condition exists that matches all nuisance components (visual, motor,
+    arousal) but differs only in the factor of interest
+  - The signal model is approximately additive (nuisance and factor-specific components
+    sum linearly)
   - The same baseline measurement is available for all conditions
   failure_modes:
-  - If the control condition does not fully match nuisance components (e.g., different cognitive load),
-    the subtraction leaves residual nuisance confounds
-  - If nuisance and factor-specific components interact non-additively (e.g., multiplicative gating),
-    the linear subtraction does not cleanly cancel the nuisance
-  - If the control condition partially engages the factor of interest, the residual factor-specific signal
-    is attenuated and may fall below detection threshold
-  - Double subtraction amplifies measurement noise, reducing statistical power relative to single subtraction
-    designs
+  - If the control condition does not fully match nuisance components (e.g., different
+    cognitive load), the subtraction leaves residual nuisance confounds
+  - If nuisance and factor-specific components interact non-additively (e.g., multiplicative
+    gating), the linear subtraction does not cleanly cancel the nuisance
+  - If the control condition partially engages the factor of interest, the residual
+    factor-specific signal is attenuated and may fall below detection threshold
+  - Double subtraction amplifies measurement noise, reducing statistical power relative
+    to single subtraction designs
 sources:
 - id: PMC-6575512
-  title: 'Selective and divided attention during visual discriminations of shape, color, and speed: functional
-    anatomy by positron emission tomography'
+  title: 'Selective and divided attention during visual discriminations of shape,
+    color, and speed: functional anatomy by positron emission tomography'
   url: https://doi.org/10.1523/jneurosci.11-08-02383.1991
 solves:
 - P-selective-and-divided-attention-during-visual-discrimina
@@ -179,6 +194,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

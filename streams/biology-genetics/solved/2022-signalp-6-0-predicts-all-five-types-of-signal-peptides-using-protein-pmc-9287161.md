@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-9287161
 kind: solved_problem
-title: SignalP 6.0 predicts all five types of signal peptides using protein language models
+title: SignalP 6.0 predicts all five types of signal peptides using protein language
+  models
 year: 2022
 streams:
 - biology-genetics
@@ -12,144 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 16859f818570f0635e26d1c88325446ae41fb87f7aabdd9f690a333e52d7e8f5
-one_sentence_insight: A pretrained protein language model already encodes all five signal peptide types
-  in its representations, enabling a single fine-tuned model to detect every type including those with
-  as few as 36 labeled examples.
-the_trick: A 30-layer BERT model pretrained on millions of unannotated UniRef100 sequences is fine-tuned
-  end-to-end with a linear-chain CRF decoder that jointly predicts region labels and SP type at every
-  position. A multitag CRF loss with cosine-similarity regularization on amino-acid distributions between
-  adjacent regions enforces biologically plausible boundaries without hand-crafted features.
-counterfactual: Without the language model's evolutionary context learned from unannotated sequences,
-  SignalP 5.0's performance on Sec/SPIII (113 examples) and Tat/SPII (36 examples) remained too low for
-  practical use, leaving a major blind spot in metagenomic and cross-domain proteomics.
+one_sentence_insight: A pretrained protein language model already encodes all five
+  signal peptide types in its representations, enabling a single fine-tuned model
+  to detect every type including those with as few as 36 labeled examples.
+the_trick: A 30-layer BERT model pretrained on millions of unannotated UniRef100 sequences
+  is fine-tuned end-to-end with a linear-chain CRF decoder that jointly predicts region
+  labels and SP type at every position. A multitag CRF loss with cosine-similarity
+  regularization on amino-acid distributions between adjacent regions enforces biologically
+  plausible boundaries without hand-crafted features.
+counterfactual: Without the language model's evolutionary context learned from unannotated
+  sequences, SignalP 5.0's performance on Sec/SPIII (113 examples) and Tat/SPII (36
+  examples) remained too low for practical use, leaving a major blind spot in metagenomic
+  and cross-domain proteomics.
 enabling_conditions:
-- Pretrained BERT protein language model on UniRef100 captures SP-type structure in its hidden representations
-  before any task-specific fine-tuning
-- Strict 30% sequence identity partitioning (Gíslason method) prevents homology leakage between training
-  and test folds
-- Weak-supervision multitag CRF labels allow overlapping region annotations, accommodating the absence
-  of strict consensus boundary definitions
-- Cosine-similarity regularization on adjacent-region amino-acid distributions prevents degenerate boundary
-  solutions
-- Organism-group embedding tokens (Archaea, Eukarya, Gram-positive, Gram-negative) prepended to input
-  allow domain-aware encoding without requiring known organism at inference
+- Pretrained BERT protein language model on UniRef100 captures SP-type structure in
+  its hidden representations before any task-specific fine-tuning
+- Strict 30% sequence identity partitioning (Gíslason method) prevents homology leakage
+  between training and test folds
+- Weak-supervision multitag CRF labels allow overlapping region annotations, accommodating
+  the absence of strict consensus boundary definitions
+- Cosine-similarity regularization on adjacent-region amino-acid distributions prevents
+  degenerate boundary solutions
+- Organism-group embedding tokens (Archaea, Eukarya, Gram-positive, Gram-negative)
+  prepended to input allow domain-aware encoding without requiring known organism
+  at inference
 problem_structure:
-  objects: Protein primary sequences (amino acid chains of variable length T), each potentially carrying
-    an N-terminal signal peptide of one of five types (Sec/SPI, Sec/SPII, Sec/SPIII, Tat/SPI, Tat/SPII)
-    or none.
-  unknown: A per-position labeling map assigning each residue to a region (n-region, h-region, c-region,
-    non-SP) and a global class probability vector over SP types and non-SP, plus the cleavage site position.
-  constraints: Regions must appear in correct sequential order (n → h → c) enforced by CRF transition
-    matrix; region boundaries lack a strict consensus definition so multiple labels may be true at a position;
-    training data is severely imbalanced (3,352 vs. 36 examples across types); no organism-of-origin label
-    may be required at inference.
-  objective: Maximize Matthews correlation coefficient (MCC) for multiclass SP-type detection and cleavage-site
-    prediction across all five types simultaneously, evaluated under strict homology-free partitioning.
-  regime: Extreme low-data regime for two of five classes (36–113 annotated examples), with evaluation
-    spanning sequence identities from 30% to 100% relative to training data.
-  invariants: SP types share a conserved tripartite substructure (n-region, h-region, c-region) despite
-    sequence-level diversity; the ordering of regions is fixed; cleavage occurs at the boundary between
-    the c-region and the mature protein.
+  objects: Protein primary sequences (amino acid chains of variable length T), each
+    potentially carrying an N-terminal signal peptide of one of five types (Sec/SPI,
+    Sec/SPII, Sec/SPIII, Tat/SPI, Tat/SPII) or none.
+  unknown: A per-position labeling map assigning each residue to a region (n-region,
+    h-region, c-region, non-SP) and a global class probability vector over SP types
+    and non-SP, plus the cleavage site position.
+  constraints: Regions must appear in correct sequential order (n → h → c) enforced
+    by CRF transition matrix; region boundaries lack a strict consensus definition
+    so multiple labels may be true at a position; training data is severely imbalanced
+    (3,352 vs. 36 examples across types); no organism-of-origin label may be required
+    at inference.
+  objective: Maximize Matthews correlation coefficient (MCC) for multiclass SP-type
+    detection and cleavage-site prediction across all five types simultaneously, evaluated
+    under strict homology-free partitioning.
+  regime: Extreme low-data regime for two of five classes (36–113 annotated examples),
+    with evaluation spanning sequence identities from 30% to 100% relative to training
+    data.
+  invariants: SP types share a conserved tripartite substructure (n-region, h-region,
+    c-region) despite sequence-level diversity; the ordering of regions is fixed;
+    cleavage occurs at the boundary between the c-region and the mature protein.
 failed_attempts:
 - approach: SignalP 5.0 with hand-crafted features and organism-dependent classifiers
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: SignalP 5.0 relied on features engineered from sequence composition and evolutionary
-    profiles, which required sufficient annotated examples per SP type to learn discriminative patterns;
-    for Sec/SPIII (113 examples) and Tat/SPII (36 examples) there were simply not enough labeled sequences
-    to train reliable classifiers.
+  why_it_failed: SignalP 5.0 relied on features engineered from sequence composition
+    and evolutionary profiles, which required sufficient annotated examples per SP
+    type to learn discriminative patterns; for Sec/SPIII (113 examples) and Tat/SPII
+    (36 examples) there were simply not enough labeled sequences to train reliable
+    classifiers.
   span: s:006
 - approach: Organism-of-origin requirement for domain-specific prediction
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Existing predictors required knowledge of the organism's domain of origin (Eukarya, Archaea,
-    Gram-positive, or Gram-negative bacteria) to perform optimally, making them inapplicable to metagenomic
-    sequences of unknown provenance where 1.7% of UniProt entries lack any organism annotation.
+  why_it_failed: Existing predictors required knowledge of the organism's domain of
+    origin (Eukarya, Archaea, Gram-positive, or Gram-negative bacteria) to perform
+    optimally, making them inapplicable to metagenomic sequences of unknown provenance
+    where 1.7% of UniProt entries lack any organism annotation.
   span: s:012
 - approach: CD-HIT-based homology partitioning in SignalP 5.0 evaluation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: SignalP 5.0's homology partitioning via CD-HIT clustered rather than strictly enforced
-    identity thresholds, allowing data leakage between training and test sets that inflated reported performance
-    and masked true generalization gaps.
+  why_it_failed: SignalP 5.0's homology partitioning via CD-HIT clustered rather than
+    strictly enforced identity thresholds, allowing data leakage between training
+    and test sets that inflated reported performance and masked true generalization
+    gaps.
   span: s:019
 operator_interface:
   requires:
-  - A large corpus of unannotated sequential data from the same distribution as the target task
+  - A large corpus of unannotated sequential data from the same distribution as the
+    target task
   - A small labeled training set (even tens of examples) for the target task
   - A sequential input with position-level label structure (not global-only classification)
-  - A weak-supervision or heuristic labeling scheme to generate overlapping region tags
+  - A weak-supervision or heuristic labeling scheme to generate overlapping region
+    tags
   produces:
-  - Position-level joint prediction of region boundaries and class labels for all classes including rare
-    ones
-  - A single unified multiclass model that does not require domain-of-origin metadata at inference
+  - Position-level joint prediction of region boundaries and class labels for all
+    classes including rare ones
+  - A single unified multiclass model that does not require domain-of-origin metadata
+    at inference
   - Global class probability vectors derived from marginal sums over CRF state sequences
   conflicts_with:
   - Tasks where the sequential structure is absent or where labels are purely global
-  - Tasks where the pretrained LM corpus has no distributional overlap with the target domain
+  - Tasks where the pretrained LM corpus has no distributional overlap with the target
+    domain
   - Tasks where degenerate regularization solutions cannot be detected and discarded
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'A pretrained sequence-to-representation model, whose embedding space already clusters
-    latent task categories without task-specific training, is fine-tuned end-to-end with a structured
-    sequential decoder (CRF) that jointly predicts position-level region labels and global class assignments,
-    amortizing the cost of learning discriminative features from scarce labeled data by borrowing them
-    from massive unlabeled pretraining.
+  abstract_form: 'A pretrained sequence-to-representation model, whose embedding space
+    already clusters latent task categories without task-specific training, is fine-tuned
+    end-to-end with a structured sequential decoder (CRF) that jointly predicts position-level
+    region labels and global class assignments, amortizing the cost of learning discriminative
+    features from scarce labeled data by borrowing them from massive unlabeled pretraining.
 
     '
-  before_state: 'A set of sequential inputs with a small, highly imbalanced labeled training set spanning
-    multiple classes, where some classes have orders of magnitude fewer examples than others, and where
-    prior classifiers require domain-of-origin metadata to function.
+  before_state: 'A set of sequential inputs with a small, highly imbalanced labeled
+    training set spanning multiple classes, where some classes have orders of magnitude
+    fewer examples than others, and where prior classifiers require domain-of-origin
+    metadata to function.
 
     '
-  obstacle: 'Severe class imbalance in labeled data (some classes with <100 examples) prevents supervised
-    classifiers from learning discriminative features for rare classes; additionally, dependence on domain
-    metadata makes the classifier inapplicable to inputs of unknown provenance.
+  obstacle: 'Severe class imbalance in labeled data (some classes with <100 examples)
+    prevents supervised classifiers from learning discriminative features for rare
+    classes; additionally, dependence on domain metadata makes the classifier inapplicable
+    to inputs of unknown provenance.
 
     '
-  transformation: '(1) Pretrain a deep sequence model on a large unlabeled corpus so its hidden representations
-    organically cluster all latent classes. (2) Prepend domain-group tokens to each input to optionally
-    encode provenance. (3) Fine-tune the pretrained model end-to-end with a linear-chain CRF decoder that
-    jointly emits position-level region labels and class assignments via a learnable transition matrix
-    and emission mapping. (4) Apply a multitag CRF loss that sums over overlapping true labels per position.
-    (5) Add a cosine-similarity penalty on amino-acid-distribution score vectors of adjacent regions to
-    prevent degenerate boundary collapse. (6) Reduce the C×T marginal probability matrix to a G×1 class
-    probability vector by summing marginals per class and dividing by sequence length. (7) Decode via
-    Viterbi at inference.
+  transformation: '(1) Pretrain a deep sequence model on a large unlabeled corpus
+    so its hidden representations organically cluster all latent classes. (2) Prepend
+    domain-group tokens to each input to optionally encode provenance. (3) Fine-tune
+    the pretrained model end-to-end with a linear-chain CRF decoder that jointly emits
+    position-level region labels and class assignments via a learnable transition
+    matrix and emission mapping. (4) Apply a multitag CRF loss that sums over overlapping
+    true labels per position. (5) Add a cosine-similarity penalty on amino-acid-distribution
+    score vectors of adjacent regions to prevent degenerate boundary collapse. (6)
+    Reduce the C×T marginal probability matrix to a G×1 class probability vector by
+    summing marginals per class and dividing by sequence length. (7) Decode via Viterbi
+    at inference.
 
     '
-  invariant_exploited: 'The pretrained representation space encodes evolutionary and structural context
-    of sequential data such that distinct latent classes form separable clusters in embedding space without
-    any task-specific supervision—this clustering is the invariant that makes few-shot class discrimination
-    possible after fine-tuning.
+  invariant_exploited: 'The pretrained representation space encodes evolutionary and
+    structural context of sequential data such that distinct latent classes form separable
+    clusters in embedding space without any task-specific supervision—this clustering
+    is the invariant that makes few-shot class discrimination possible after fine-tuning.
 
     '
-  cost_paid: 'Massive pretraining compute (30-layer transformer on millions of unlabeled sequences); training
-    instability requiring discarding ~50% of random seeds due to degenerate regularization solutions (n-region
-    collapsing to minimum length); strict identity-threshold partitioning reduces effective training set
-    size; the CRF adds C² transition parameters and C×T marginal computations per forward pass.
+  cost_paid: 'Massive pretraining compute (30-layer transformer on millions of unlabeled
+    sequences); training instability requiring discarding ~50% of random seeds due
+    to degenerate regularization solutions (n-region collapsing to minimum length);
+    strict identity-threshold partitioning reduces effective training set size; the
+    CRF adds C² transition parameters and C×T marginal computations per forward pass.
 
     '
   preconditions:
-  - A large unlabeled corpus from the same distribution exists and is sufficient to pretrain a representation
-    model whose embedding space clusters all target classes
-  - The target task has sequential (position-level) label structure amenable to CRF decoding
-  - A weak-supervision or heuristic labeling scheme can generate overlapping region tags for fine-tuning
+  - A large unlabeled corpus from the same distribution exists and is sufficient to
+    pretrain a representation model whose embedding space clusters all target classes
+  - The target task has sequential (position-level) label structure amenable to CRF
+    decoding
+  - A weak-supervision or heuristic labeling scheme can generate overlapping region
+    tags for fine-tuning
   - Degenerate training runs (e.g., region collapse) are detectable and can be discarded
   failure_modes:
-  - If the pretrained corpus has no distributional overlap with the target domain, the embedding space
-    will not cluster target classes and fine-tuning cannot recover discriminability from scarce labels
-  - If the regularization term is too aggressive, roughly half of training runs collapse to degenerate
-    solutions (minimum-length regions) and must be discarded, wasting compute
-  - If the CRF transition matrix is poorly initialized or the multitag loss is ill-conditioned, the model
-    may fail to learn correct region ordering
-  - The model still requires correct identification of input start positions (e.g., start codons) before
-    application; incorrect preprocessing propagates errors
-  - Region boundary predictions cannot be quantitatively validated when ground-truth region labels are
-    absent, limiting diagnostic confidence
+  - If the pretrained corpus has no distributional overlap with the target domain,
+    the embedding space will not cluster target classes and fine-tuning cannot recover
+    discriminability from scarce labels
+  - If the regularization term is too aggressive, roughly half of training runs collapse
+    to degenerate solutions (minimum-length regions) and must be discarded, wasting
+    compute
+  - If the CRF transition matrix is poorly initialized or the multitag loss is ill-conditioned,
+    the model may fail to learn correct region ordering
+  - The model still requires correct identification of input start positions (e.g.,
+    start codons) before application; incorrect preprocessing propagates errors
+  - Region boundary predictions cannot be quantitatively validated when ground-truth
+    region labels are absent, limiting diagnostic confidence
 sources:
 - id: PMC-9287161
-  title: SignalP 6.0 predicts all five types of signal peptides using protein language models
+  title: SignalP 6.0 predicts all five types of signal peptides using protein language
+    models
   url: https://doi.org/10.1038/s41587-021-01156-3
 solves:
 - P-signalp-6-0-predicts-all-five-types-of-signal-peptides-u
@@ -195,6 +220,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1607.06252
 kind: solved_problem
-title: 'Strong solutions to the 3D primitive equations with only horizontal dissipation: near $H^1$ initial
-  data'
+title: 'Strong solutions to the 3D primitive equations with only horizontal dissipation:
+  near $H^1$ initial data'
 year: 2016
 streams:
 - earth-climate
@@ -13,137 +13,157 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 55431e6db3983b3daa5dcf83fa8dc89d1435068a90e06a65ad1386b51a7eb0c8
-one_sentence_insight: Replacing global energy estimates with local-in-space inequalities and logarithmic
-  Sobolev embeddings extends global strong solvability of the 3D primitive equations from H² to near-H¹
-  initial data.
-the_trick: The authors replace the standard global-in-space energy inequality for ∂_z v with a local-in-space
-  version integrated over horizontal disks, which closes the estimate without requiring smallness conditions.
-  For global closure, they prove a logarithmic-type anisotropic Sobolev inequality that bounds ‖v‖_∞²
-  by log(A(t)+B(t)), then feed this into a logarithmic-type Gronwall lemma to absorb the superlinear growth
-  and obtain a uniform-in-time bound.
-counterfactual: Without the local-in-space energy trick, the standard global energy approach applied to
-  ∂_z v produces an uncontrolled right-hand-side term that cannot be absorbed unless additional smallness
-  conditions are imposed, blocking local well-posedness entirely. Without the logarithmic Sobolev embedding,
-  the ‖v‖_∞² factor in the energy inequality cannot be bounded from H¹ data alone, preventing global extension.
+one_sentence_insight: Replacing global energy estimates with local-in-space inequalities
+  and logarithmic Sobolev embeddings extends global strong solvability of the 3D primitive
+  equations from H² to near-H¹ initial data.
+the_trick: The authors replace the standard global-in-space energy inequality for
+  ∂_z v with a local-in-space version integrated over horizontal disks, which closes
+  the estimate without requiring smallness conditions. For global closure, they prove
+  a logarithmic-type anisotropic Sobolev inequality that bounds ‖v‖_∞² by log(A(t)+B(t)),
+  then feed this into a logarithmic-type Gronwall lemma to absorb the superlinear
+  growth and obtain a uniform-in-time bound.
+counterfactual: Without the local-in-space energy trick, the standard global energy
+  approach applied to ∂_z v produces an uncontrolled right-hand-side term that cannot
+  be absorbed unless additional smallness conditions are imposed, blocking local well-posedness
+  entirely. Without the logarithmic Sobolev embedding, the ‖v‖_∞² factor in the energy
+  inequality cannot be bounded from H¹ data alone, preventing global extension.
 enabling_conditions:
-- Domain extension to symmetric vertical interval eliminates the w∂_z v term via even/odd symmetry and
-  incompressibility
-- Regularization with small vertical viscosity ε∂_z²v and diffusivity ε∂_z²T provides approximate solutions
-  for H² data
-- Localized Ladyzhenskaya-type inequalities on horizontal disks (Lemma 2.2) control nonlinear terms locally
-- Mixed-norm Sobolev embedding (Lemma 2.3) bounds sup_z ‖f(·,z)‖_{4,S} from anisotropic norms
-- Logarithmic-type anisotropic Sobolev inequality (Lemma 2.4) bounds ‖F‖_∞ by log of anisotropic derivative
+- Domain extension to symmetric vertical interval eliminates the w∂_z v term via even/odd
+  symmetry and incompressibility
+- Regularization with small vertical viscosity ε∂_z²v and diffusivity ε∂_z²T provides
+  approximate solutions for H² data
+- Localized Ladyzhenskaya-type inequalities on horizontal disks (Lemma 2.2) control
+  nonlinear terms locally
+- Mixed-norm Sobolev embedding (Lemma 2.3) bounds sup_z ‖f(·,z)‖_{4,S} from anisotropic
   norms
-- Logarithmic-type Gronwall inequality (Lemma 2.5) closes the global estimate despite superlinear growth
+- Logarithmic-type anisotropic Sobolev inequality (Lemma 2.4) bounds ‖F‖_∞ by log
+  of anisotropic derivative norms
+- Logarithmic-type Gronwall inequality (Lemma 2.5) closes the global estimate despite
+  superlinear growth
 problem_structure:
-  objects: '3D primitive equations on a periodic horizontal domain M × (-h,h): horizontal velocity v,
-    vertical velocity w, temperature T, pressure p, with only horizontal viscosity and diffusivity (no
-    vertical dissipation).'
-  unknown: Global-in-time strong solution (v,T) in H¹ regularity, with uniform-in-time bounds on ‖∂_z
-    v‖_2 and higher norms.
-  constraints: Hydrostatic balance, incompressibility ∫_{-h}^h ∇_H·v dz = 0, even/odd symmetry in z after
-    domain extension, no vertical viscosity or diffusivity (ε→0 limit).
-  objective: Prove global existence and uniqueness of strong solutions for initial data in H¹ ∩ L^∞ with
-    ∂_z v_0 ∈ L^m, closing the regularity gap from H² to near-H¹.
-  regime: Small aspect ratio (vertical scale ≪ horizontal scale), 3D spatial domain, strong-solution framework
-    (not weak solutions), vanishing vertical viscosity limit.
-  invariants: Horizontal mean of ∇_H·v vanishes (incompressibility integrated vertically), energy-type
-    bounds on ‖v‖_2 and ‖T‖_2 are preserved, and the even/odd symmetry structure is maintained under evolution.
+  objects: '3D primitive equations on a periodic horizontal domain M × (-h,h): horizontal
+    velocity v, vertical velocity w, temperature T, pressure p, with only horizontal
+    viscosity and diffusivity (no vertical dissipation).'
+  unknown: Global-in-time strong solution (v,T) in H¹ regularity, with uniform-in-time
+    bounds on ‖∂_z v‖_2 and higher norms.
+  constraints: Hydrostatic balance, incompressibility ∫_{-h}^h ∇_H·v dz = 0, even/odd
+    symmetry in z after domain extension, no vertical viscosity or diffusivity (ε→0
+    limit).
+  objective: Prove global existence and uniqueness of strong solutions for initial
+    data in H¹ ∩ L^∞ with ∂_z v_0 ∈ L^m, closing the regularity gap from H² to near-H¹.
+  regime: Small aspect ratio (vertical scale ≪ horizontal scale), 3D spatial domain,
+    strong-solution framework (not weak solutions), vanishing vertical viscosity limit.
+  invariants: Horizontal mean of ∇_H·v vanishes (incompressibility integrated vertically),
+    energy-type bounds on ‖v‖_2 and ‖T‖_2 are preserved, and the even/odd symmetry
+    structure is maintained under evolution.
 failed_attempts:
 - approach: Standard global-in-space energy estimate applied to ∂_z v
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The energy inequality for ∂_z v produces a right-hand-side term proportional to ‖v‖_∞²
-    A(t) that cannot be controlled by the left-hand-side quantities unless additional smallness conditions
-    are imposed, because the system lacks vertical viscosity to absorb the nonlinear coupling.
+  why_it_failed: The energy inequality for ∂_z v produces a right-hand-side term proportional
+    to ‖v‖_∞² A(t) that cannot be controlled by the left-hand-side quantities unless
+    additional smallness conditions are imposed, because the system lacks vertical
+    viscosity to absorb the nonlinear coupling.
   span: s:020
-- approach: Prior results requiring H² initial data for partial-dissipation primitive equations
+- approach: Prior results requiring H² initial data for partial-dissipation primitive
+    equations
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Without vertical viscosity, the ‖v‖_∞² factor in the energy inequality for ∂_z v cannot
-    be bounded from H¹ data alone — one needs H² or stronger regularity to control the L^∞ norm of v,
-    leaving a gap between H¹ and H² that prior methods could not bridge.
+  why_it_failed: Without vertical viscosity, the ‖v‖_∞² factor in the energy inequality
+    for ∂_z v cannot be bounded from H¹ data alone — one needs H² or stronger regularity
+    to control the L^∞ norm of v, leaving a gap between H¹ and H² that prior methods
+    could not bridge.
   span: s:009
 operator_interface:
   requires:
-  - A system with a distinguished vertical direction admitting an even/odd symmetry extension that eliminates
-    a problematic nonlinear coupling term via a divergence-free constraint
-  - An energy inequality for the highest vertical derivative whose right-hand side is controlled by the
-    sup-norm of the primary variable times the energy quantity
-  - Availability of a logarithmic-type anisotropic Sobolev embedding bounding the sup-norm by a logarithmic
-    function of anisotropic mixed-norm quantities
-  - Initial data in H^1 intersected with L^infinity and with vertical derivative in some L^m for m > 2
+  - A system with a distinguished vertical direction admitting an even/odd symmetry
+    extension that eliminates a problematic nonlinear coupling term via a divergence-free
+    constraint
+  - An energy inequality for the highest vertical derivative whose right-hand side
+    is controlled by the sup-norm of the primary variable times the energy quantity
+  - Availability of a logarithmic-type anisotropic Sobolev embedding bounding the
+    sup-norm by a logarithmic function of anisotropic mixed-norm quantities
+  - Initial data in H^1 intersected with L^infinity and with vertical derivative in
+    some L^m for m > 2
   produces:
-  - Global-in-time strong solution existence for initial data below the classical H^2 threshold
+  - Global-in-time strong solution existence for initial data below the classical
+    H^2 threshold
   - A priori bound growing at most double-exponentially in time (via logarithmic Gronwall)
   - Local well-posedness for H^1 data without smallness conditions
   conflicts_with:
-  - Systems where the problematic nonlinear term cannot be eliminated by domain extension and symmetry
-  - Systems where the energy inequality for the vertical derivative does not factor through the sup-norm
-    of the primary variable
-  - Initial data lacking L^infinity membership or vertical derivative integrability beyond L^2
+  - Systems where the problematic nonlinear term cannot be eliminated by domain extension
+    and symmetry
+  - Systems where the energy inequality for the vertical derivative does not factor
+    through the sup-norm of the primary variable
+  - Initial data lacking L^infinity membership or vertical derivative integrability
+    beyond L^2
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Replace a global-in-space energy estimate with a local-in-space energy inequality on
-    subdomains, then close a global a priori bound via a logarithmic-type Sobolev embedding that tames
-    a supercritical sup-norm factor by a logarithmic function of the energy, feeding into a logarithmic-type
-    Gronwall inequality.
+  abstract_form: 'Replace a global-in-space energy estimate with a local-in-space
+    energy inequality on subdomains, then close a global a priori bound via a logarithmic-type
+    Sobolev embedding that tames a supercritical sup-norm factor by a logarithmic
+    function of the energy, feeding into a logarithmic-type Gronwall inequality.
 
     '
-  before_state: 'A system of partial differential equations with anisotropic dissipation (strong in some
-    directions, absent in others), where the energy inequality for the highest vertical derivative contains
-    a right-hand-side term proportional to the sup-norm of the primary variable times the energy, and
-    the sup-norm cannot be bounded from the available low-regularity initial data.
+  before_state: 'A system of partial differential equations with anisotropic dissipation
+    (strong in some directions, absent in others), where the energy inequality for
+    the highest vertical derivative contains a right-hand-side term proportional to
+    the sup-norm of the primary variable times the energy, and the sup-norm cannot
+    be bounded from the available low-regularity initial data.
 
     '
-  obstacle: 'The global-in-space energy approach applied to the highest vertical derivative produces a
-    nonlinear right-hand-side term that cannot be absorbed without additional smallness conditions; simultaneously,
-    the sup-norm of the primary variable is not controlled by the available H^1-level initial data, creating
-    a two-sided deadlock between local and global well-posedness.
+  obstacle: 'The global-in-space energy approach applied to the highest vertical derivative
+    produces a nonlinear right-hand-side term that cannot be absorbed without additional
+    smallness conditions; simultaneously, the sup-norm of the primary variable is
+    not controlled by the available H^1-level initial data, creating a two-sided deadlock
+    between local and global well-posedness.
 
     '
-  transformation: '(1) Localize the energy inequality to horizontal subdomains (disks) and apply localized
-    Ladyzhenskaya-type inequalities to close the estimate without smallness conditions, yielding local
-    well-posedness. (2) Prove a logarithmic-type anisotropic Sobolev embedding that bounds the sup-norm
-    by log(A+B) where A and B are energy-type quantities. (3) Apply a logarithmic-type Gronwall lemma
-    to absorb the logarithmic sup-norm factor into a global a priori bound, extending local solutions
-    globally.
+  transformation: '(1) Localize the energy inequality to horizontal subdomains (disks)
+    and apply localized Ladyzhenskaya-type inequalities to close the estimate without
+    smallness conditions, yielding local well-posedness. (2) Prove a logarithmic-type
+    anisotropic Sobolev embedding that bounds the sup-norm by log(A+B) where A and
+    B are energy-type quantities. (3) Apply a logarithmic-type Gronwall lemma to absorb
+    the logarithmic sup-norm factor into a global a priori bound, extending local
+    solutions globally.
 
     '
-  invariant_exploited: 'The divergence-free (incompressibility) constraint on the extended domain causes
-    the problematic nonlinear coupling term to vanish identically after domain extension with even/odd
-    symmetry, reducing the obstacle to a pure sup-norm growth problem that a logarithmic Sobolev inequality
-    can tame.
+  invariant_exploited: 'The divergence-free (incompressibility) constraint on the
+    extended domain causes the problematic nonlinear coupling term to vanish identically
+    after domain extension with even/odd symmetry, reducing the obstacle to a pure
+    sup-norm growth problem that a logarithmic Sobolev inequality can tame.
 
     '
-  cost_paid: 'Initial data must lie in H^1 intersected with L^infinity and with vertical derivative in
-    L^m for some m > 2 (slightly stronger than pure H^1); the global bound grows double-exponentially
-    in time; the method requires a specific domain geometry admitting horizontal localization and a vertical
-    symmetry extension; uniqueness of weak solutions beyond the strong-solution framework is not established.
+  cost_paid: 'Initial data must lie in H^1 intersected with L^infinity and with vertical
+    derivative in L^m for some m > 2 (slightly stronger than pure H^1); the global
+    bound grows double-exponentially in time; the method requires a specific domain
+    geometry admitting horizontal localization and a vertical symmetry extension;
+    uniqueness of weak solutions beyond the strong-solution framework is not established.
 
     '
   preconditions:
-  - The system admits a domain extension with even/odd symmetry that eliminates a key nonlinear term via
-    a divergence-free constraint
-  - The energy inequality for the highest vertical derivative has its critical nonlinear term factored
-    as (sup-norm of primary variable) times (energy quantity)
-  - A logarithmic-type anisotropic Sobolev embedding is available for the relevant function space exponents
-  - Initial data possesses sufficient integrability (H^1, L^infinity, and vertical derivative in L^m for
-    m > 2) to initiate the logarithmic Sobolev bound
+  - The system admits a domain extension with even/odd symmetry that eliminates a
+    key nonlinear term via a divergence-free constraint
+  - The energy inequality for the highest vertical derivative has its critical nonlinear
+    term factored as (sup-norm of primary variable) times (energy quantity)
+  - A logarithmic-type anisotropic Sobolev embedding is available for the relevant
+    function space exponents
+  - Initial data possesses sufficient integrability (H^1, L^infinity, and vertical
+    derivative in L^m for m > 2) to initiate the logarithmic Sobolev bound
   failure_modes:
-  - If the nonlinear coupling term cannot be eliminated by domain extension and symmetry, the localized
-    energy inequality does not close
-  - If the sup-norm of the primary variable cannot be bounded by a logarithmic function of the energy
-    quantities (e.g., no suitable anisotropic Sobolev embedding exists), the logarithmic Gronwall closure
-    fails
-  - If initial data lacks L^infinity membership or vertical derivative integrability beyond L^2, the logarithmic
-    Sobolev inequality cannot be invoked for global extension
-  - The method is confined to strong solutions; it does not resolve uniqueness or existence in weaker
-    solution classes
+  - If the nonlinear coupling term cannot be eliminated by domain extension and symmetry,
+    the localized energy inequality does not close
+  - If the sup-norm of the primary variable cannot be bounded by a logarithmic function
+    of the energy quantities (e.g., no suitable anisotropic Sobolev embedding exists),
+    the logarithmic Gronwall closure fails
+  - If initial data lacks L^infinity membership or vertical derivative integrability
+    beyond L^2, the logarithmic Sobolev inequality cannot be invoked for global extension
+  - The method is confined to strong solutions; it does not resolve uniqueness or
+    existence in weaker solution classes
 sources:
 - id: ARXIV-1607.06252
-  title: 'Strong solutions to the 3D primitive equations with only horizontal dissipation: near $H^1$
-    initial data'
+  title: 'Strong solutions to the 3D primitive equations with only horizontal dissipation:
+    near $H^1$ initial data'
   url: https://arxiv.org/abs/1607.06252
 solves:
 - P-strong-solutions-to-the-3d-primitive-equations-with-only
@@ -188,6 +208,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

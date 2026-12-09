@@ -12,135 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: c77b0e6568cf8fc662f1a0973be8d121618bce2dcce7730f8909dfd97e6f92fb
-one_sentence_insight: Noise-only eigenvalues of a covariance matrix follow a universal Marchenko-Pastur
-  law, providing an objective threshold to separate signal from noise without any tuning parameter.
-the_trick: Fit the Marchenko-Pastur distribution to the bulk of the eigenvalue spectrum of a redundant
-  data matrix; every eigenvalue falling below the predicted upper edge λ₊ is pure noise and gets nullified,
-  while the rest is retained. The noise level σ and the number of signal components P are estimated simultaneously
-  by incrementally testing whether the mean of the lowest p eigenvalues exceeds the MP expectation σ²,
-  eliminating the need for any empirical cutoff.
-counterfactual: Without the MP threshold, practitioners must set an arbitrary eigenvalue cutoff by hand,
-  risking either retaining noise or discarding genuine signal, and the true number of signal components
-  P is unknown and varies with resolution, b-value, and SNR. Any fixed empirical threshold is inherently
-  arbitrary and unreliable across imaging protocols.
+one_sentence_insight: Noise-only eigenvalues of a covariance matrix follow a universal
+  Marchenko-Pastur law, providing an objective threshold to separate signal from noise
+  without any tuning parameter.
+the_trick: Fit the Marchenko-Pastur distribution to the bulk of the eigenvalue spectrum
+  of a redundant data matrix; every eigenvalue falling below the predicted upper edge
+  λ₊ is pure noise and gets nullified, while the rest is retained. The noise level
+  σ and the number of signal components P are estimated simultaneously by incrementally
+  testing whether the mean of the lowest p eigenvalues exceeds the MP expectation
+  σ², eliminating the need for any empirical cutoff.
+counterfactual: Without the MP threshold, practitioners must set an arbitrary eigenvalue
+  cutoff by hand, risking either retaining noise or discarding genuine signal, and
+  the true number of signal components P is unknown and varies with resolution, b-value,
+  and SNR. Any fixed empirical threshold is inherently arbitrary and unreliable across
+  imaging protocols.
 enabling_conditions:
-- Redundant data matrix with N voxels in a sliding window exceeding M diffusion measurements (N > M)
-- Noise within the local window is approximately constant and uncorrelated (spatially homogeneous)
-- Noise-only eigenvalues asymptotically follow the Marchenko-Pastur distribution in the large-N limit
-- Rician or noncentral-χ bias correction (Koay-Basser inversion) applied to account for magnitude MRI
-  noise statistics
+- Redundant data matrix with N voxels in a sliding window exceeding M diffusion measurements
+  (N > M)
+- Noise within the local window is approximately constant and uncorrelated (spatially
+  homogeneous)
+- Noise-only eigenvalues asymptotically follow the Marchenko-Pastur distribution in
+  the large-N limit
+- Rician or noncentral-χ bias correction (Koay-Basser inversion) applied to account
+  for magnitude MRI noise statistics
 problem_structure:
-  objects: A redundant M×N data matrix X whose rows are M diffusion-weighted measurements and columns
-    are N voxels drawn from a sliding spatial window; its M×M sample covariance matrix Σ = (1/N)XXᵀ and
-    the eigenvalue spectrum λ₁ ≥ λ₂ ≥ … ≥ λ_M.
-  unknown: The number of signal-carrying principal components P̂ and the noise variance σ̂², both to be
-    estimated simultaneously from the eigenvalue spectrum alone.
-  constraints: The sliding window must satisfy N > M for MP theory to hold; noise is spatially varying
-    and non-Gaussian in magnitude MRI (Rician-distributed); the number of signal components P depends
-    on imaging factors (resolution, b-value, SNR) and is not known a priori.
-  objective: Minimize the variance of the denoised dMRI signal by nullifying all eigenvalues identified
-    as noise-only, while preserving genuine signal-carrying components without introducing spatial blur
-    or bias in downstream diffusion parameter estimation.
-  regime: Finite-dimensional random matrix regime where M and N are both large but their ratio γ = M̃/N
-    remains fixed; the MP law holds asymptotically as N → ∞ with γ held constant, applicable to typical
-    dMRI sliding windows of N ≈ 125 voxels and M ≈ 30–90 measurements.
-  invariants: The spectral width identity λ₊ − λ₋ = 4γσ² holds exactly for the MP distribution; the mean
-    of the MP eigenvalue density equals σ²; the rank of the signal subspace (P) is invariant across the
-    sliding window under locally homogeneous tissue.
+  objects: A redundant M×N data matrix X whose rows are M diffusion-weighted measurements
+    and columns are N voxels drawn from a sliding spatial window; its M×M sample covariance
+    matrix Σ = (1/N)XXᵀ and the eigenvalue spectrum λ₁ ≥ λ₂ ≥ … ≥ λ_M.
+  unknown: The number of signal-carrying principal components P̂ and the noise variance
+    σ̂², both to be estimated simultaneously from the eigenvalue spectrum alone.
+  constraints: The sliding window must satisfy N > M for MP theory to hold; noise
+    is spatially varying and non-Gaussian in magnitude MRI (Rician-distributed); the
+    number of signal components P depends on imaging factors (resolution, b-value,
+    SNR) and is not known a priori.
+  objective: Minimize the variance of the denoised dMRI signal by nullifying all eigenvalues
+    identified as noise-only, while preserving genuine signal-carrying components
+    without introducing spatial blur or bias in downstream diffusion parameter estimation.
+  regime: Finite-dimensional random matrix regime where M and N are both large but
+    their ratio γ = M̃/N remains fixed; the MP law holds asymptotically as N → ∞ with
+    γ held constant, applicable to typical dMRI sliding windows of N ≈ 125 voxels
+    and M ≈ 30–90 measurements.
+  invariants: The spectral width identity λ₊ − λ₋ = 4γσ² holds exactly for the MP
+    distribution; the mean of the MP eigenvalue density equals σ²; the rank of the
+    signal subspace (P) is invariant across the sliding window under locally homogeneous
+    tissue.
 failed_attempts:
-- approach: Patch-based non-local means (ANLM) — weighted averaging by metric similarity across image
-    patches
+- approach: Patch-based non-local means (ANLM) — weighted averaging by metric similarity
+    across image patches
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Patch-based methods blur spatial resolution and introduce additional partial volume effects
-    that complicate quantitative analyses or bias diffusion modeling, because averaging across dissimilar
-    patches creates artificial discontinuities at tissue boundaries.
+  why_it_failed: Patch-based methods blur spatial resolution and introduce additional
+    partial volume effects that complicate quantitative analyses or bias diffusion
+    modeling, because averaging across dissimilar patches creates artificial discontinuities
+    at tissue boundaries.
   span: s:004
-- approach: Total variation (TV/TGV) minimization — suppressing local signal fluctuations via L1 norm
-    of image gradients
+- approach: Total variation (TV/TGV) minimization — suppressing local signal fluctuations
+    via L1 norm of image gradients
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: TV minimization acts as a low-pass filter, removing genuine high-frequency anatomical
-    detail alongside noise, and its residuals showed variance exceeding unity in vivo, confirming that
-    real signal was being destroyed rather than only noise being removed.
+  why_it_failed: TV minimization acts as a low-pass filter, removing genuine high-frequency
+    anatomical detail alongside noise, and its residuals showed variance exceeding
+    unity in vivo, confirming that real signal was being destroyed rather than only
+    noise being removed.
   span: s:004
-- approach: PCA denoising with empirical eigenvalue threshold (Hotelling 1933 concept without objective
-    criterion)
+- approach: PCA denoising with empirical eigenvalue threshold (Hotelling 1933 concept
+    without objective criterion)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The number of signal-carrying principal components P is unknown and varies with imaging
-    factors such as resolution, b-value, and SNR, so any fixed empirical threshold for what counts as
-    a "small" eigenvalue is inherently arbitrary and unreliable, making the signal/noise boundary non-identifiable
-    without an external criterion.
+  why_it_failed: The number of signal-carrying principal components P is unknown and
+    varies with imaging factors such as resolution, b-value, and SNR, so any fixed
+    empirical threshold for what counts as a "small" eigenvalue is inherently arbitrary
+    and unreliable, making the signal/noise boundary non-identifiable without an external
+    criterion.
   span: s:006
 operator_interface:
   requires:
-  - A redundant data matrix X of dimensions M x N with N > M (more columns than rows) so that the Marchenko-Pastur
-    bulk law holds asymptotically
-  - Noise must be spatially stationary and uncorrelated within the local window so that the noise-only
-    eigenvalues follow the universal MP distribution
-  - The signal must occupy a low-rank subspace (rank P << M) so that nullifying eigenvalues beyond P̂
-    removes noise without destroying signal
+  - A redundant data matrix X of dimensions M x N with N > M (more columns than rows)
+    so that the Marchenko-Pastur bulk law holds asymptotically
+  - Noise must be spatially stationary and uncorrelated within the local window so
+    that the noise-only eigenvalues follow the universal MP distribution
+  - The signal must occupy a low-rank subspace (rank P << M) so that nullifying eigenvalues
+    beyond P̂ removes noise without destroying signal
   produces:
-  - A denoised rank-P̂ reconstruction X̂ whose residual noise variance is bounded by the MP spectral edge
-    λ₊, with SNR gain scaling as M/P
-  - An objective, data-driven estimate of the noise variance σ̂² and signal rank P̂ requiring no user-supplied
-    threshold
+  - A denoised rank-P̂ reconstruction X̂ whose residual noise variance is bounded
+    by the MP spectral edge λ₊, with SNR gain scaling as M/P
+  - An objective, data-driven estimate of the noise variance σ̂² and signal rank P̂
+    requiring no user-supplied threshold
   conflicts_with:
-  - If the data matrix has been spatially smoothed or interpolated, the noise is no longer i.i.d. and
-    the MP law no longer describes the bulk eigenvalue distribution
-  - If N ≤ M (fewer columns than rows), the MP support formula breaks down and the spectral width identity
-    λ₊ − λ₋ = 4γσ² is invalid
+  - If the data matrix has been spatially smoothed or interpolated, the noise is no
+    longer i.i.d. and the MP law no longer describes the bulk eigenvalue distribution
+  - If N ≤ M (fewer columns than rows), the MP support formula breaks down and the
+    spectral width identity λ₊ − λ₋ = 4γσ² is invalid
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Given a redundant M×N data matrix whose noise-only eigenvalues are known to follow a
-    universal spectral bulk law, compute an objective spectral edge from that law, nullify all eigenvalues
-    below it, and reconstruct a low-rank denoised matrix—thereby separating signal from noise without
-    any user-supplied rank or threshold parameter.
+  abstract_form: 'Given a redundant M×N data matrix whose noise-only eigenvalues are
+    known to follow a universal spectral bulk law, compute an objective spectral edge
+    from that law, nullify all eigenvalues below it, and reconstruct a low-rank denoised
+    matrix—thereby separating signal from noise without any user-supplied rank or
+    threshold parameter.
 
     '
-  before_state: 'A redundant M×N data matrix X whose M eigenvalues contain P signal-carrying components
-    and M−P noise-only components, with no known criterion to distinguish them.
+  before_state: 'A redundant M×N data matrix X whose M eigenvalues contain P signal-carrying
+    components and M−P noise-only components, with no known criterion to distinguish
+    them.
 
     '
-  obstacle: 'The number of signal-carrying components P is unknown and varies with problem parameters;
-    any fixed empirical eigenvalue cutoff is arbitrary and unreliable, risking either noise retention
-    or signal destruction.
+  obstacle: 'The number of signal-carrying components P is unknown and varies with
+    problem parameters; any fixed empirical eigenvalue cutoff is arbitrary and unreliable,
+    risking either noise retention or signal destruction.
 
     '
-  transformation: 'Eigendecompose the M×M covariance matrix Σ = (1/N)XXᵀ; fit the universal Marchenko-Pastur
-    spectral width identity λ₊ − λ₋ = 4γσ² to the bulk of the eigenvalue distribution to simultaneously
-    estimate noise variance σ̂² and signal rank P̂; set all eigenvalues λ_{P̂+1},…,λ_M to zero; reconstruct
-    X̂ = UΛ̃Vᵀ.
+  transformation: 'Eigendecompose the M×M covariance matrix Σ = (1/N)XXᵀ; fit the
+    universal Marchenko-Pastur spectral width identity λ₊ − λ₋ = 4γσ² to the bulk
+    of the eigenvalue distribution to simultaneously estimate noise variance σ̂² and
+    signal rank P̂; set all eigenvalues λ_{P̂+1},…,λ_M to zero; reconstruct X̂ = UΛ̃Vᵀ.
 
     '
-  invariant_exploited: 'The Marchenko-Pastur law: for a matrix of i.i.d. noise entries with aspect ratio
-    γ = M̃/N, the eigenvalue density converges to a universal distribution with support [σ²(1−γ)², σ²(1+γ)²]
-    and spectral width exactly 4γσ², independent of the noise entry distribution (beyond second moments).
-    This universality provides a parameter-free spectral edge.
+  invariant_exploited: 'The Marchenko-Pastur law: for a matrix of i.i.d. noise entries
+    with aspect ratio γ = M̃/N, the eigenvalue density converges to a universal distribution
+    with support [σ²(1−γ)², σ²(1+γ)²] and spectral width exactly 4γσ², independent
+    of the noise entry distribution (beyond second moments). This universality provides
+    a parameter-free spectral edge.
 
     '
-  cost_paid: 'Residual noise remains in the P retained components (corruption of their eigenvectors and
-    eigenvalues cannot be undone); the sliding-window assumption requires N > M and spatially stationary
-    noise; computational cost is one M×M eigendecomposition per window; Rician bias correction adds a
-    post-processing step.
+  cost_paid: 'Residual noise remains in the P retained components (corruption of their
+    eigenvectors and eigenvalues cannot be undone); the sliding-window assumption
+    requires N > M and spatially stationary noise; computational cost is one M×M eigendecomposition
+    per window; Rician bias correction adds a post-processing step.
 
     '
   preconditions:
   - N > M (more columns than rows) so the MP bulk law holds
-  - Noise is i.i.d. (or at least uncorrelated with constant variance) within each local window
+  - Noise is i.i.d. (or at least uncorrelated with constant variance) within each
+    local window
   - Signal occupies a low-rank subspace with rank P << M
-  - No prior spatial smoothing or interpolation has been applied (which would violate the i.i.d. noise
-    assumption)
+  - No prior spatial smoothing or interpolation has been applied (which would violate
+    the i.i.d. noise assumption)
   failure_modes:
-  - If noise is spatially correlated or non-stationary within the window, the empirical eigenvalue bulk
-    deviates from the MP law and P̂ is misestimated
-  - If the signal rank P is comparable to M (low redundancy), the spectral gap between signal and noise
-    eigenvalues vanishes and the threshold becomes unreliable
-  - Does not remove structured artifacts (e.g., ringing, motion) that are not captured by the i.i.d. noise
-    model
-  - Residual noise in retained components is irreducible and systematically lower than the estimated noise
-    standard deviation, limiting maximum achievable SNR gain
+  - If noise is spatially correlated or non-stationary within the window, the empirical
+    eigenvalue bulk deviates from the MP law and P̂ is misestimated
+  - If the signal rank P is comparable to M (low redundancy), the spectral gap between
+    signal and noise eigenvalues vanishes and the threshold becomes unreliable
+  - Does not remove structured artifacts (e.g., ringing, motion) that are not captured
+    by the i.i.d. noise model
+  - Residual noise in retained components is irreducible and systematically lower
+    than the estimated noise standard deviation, limiting maximum achievable SNR gain
 sources:
 - id: PMC-5159209
   title: Denoising of diffusion MRI using random matrix theory
@@ -185,6 +201,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

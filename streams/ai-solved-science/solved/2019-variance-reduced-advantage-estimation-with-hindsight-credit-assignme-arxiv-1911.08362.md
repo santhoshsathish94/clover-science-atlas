@@ -12,126 +12,146 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 41b0450f9e1a20fe75ab441fdd2de1236821d7ca5e543874bc4c21737a80f743
-one_sentence_insight: Replacing hard action indicators with soft hindsight probabilities in TD-error sums
-  yields a provably lower-variance advantage estimator than Monte-Carlo.
-the_trick: The method substitutes the hard indicator function 𝟙(A_t=a) in future TD-error terms with a
-  soft hindsight probability p_k(a|S_t, S_{t+k}), which quantifies how likely action a was given the current
-  and future states. This soft weighting, applied to TD-errors rather than raw rewards, ensures that each
-  future credit term is scaled down by a factor ≤ 1, which mathematically guarantees variance reduction
-  relative to the Monte-Carlo estimator when the value function is exact.
-counterfactual: Without the hindsight substitution, the standard HCA estimator uses rewards directly weighted
-  by hindsight probabilities, which can paradoxically increase variance compared to Monte-Carlo in environments
-  where state information predicts past actions but not subsequent rewards. The hard indicator approach
-  also suffers from high variance that grows with trajectory length N, making long-horizon credit assignment
-  noisy and unreliable.
+one_sentence_insight: Replacing hard action indicators with soft hindsight probabilities
+  in TD-error sums yields a provably lower-variance advantage estimator than Monte-Carlo.
+the_trick: The method substitutes the hard indicator function 𝟙(A_t=a) in future TD-error
+  terms with a soft hindsight probability p_k(a|S_t, S_{t+k}), which quantifies how
+  likely action a was given the current and future states. This soft weighting, applied
+  to TD-errors rather than raw rewards, ensures that each future credit term is scaled
+  down by a factor ≤ 1, which mathematically guarantees variance reduction relative
+  to the Monte-Carlo estimator when the value function is exact.
+counterfactual: Without the hindsight substitution, the standard HCA estimator uses
+  rewards directly weighted by hindsight probabilities, which can paradoxically increase
+  variance compared to Monte-Carlo in environments where state information predicts
+  past actions but not subsequent rewards. The hard indicator approach also suffers
+  from high variance that grows with trajectory length N, making long-horizon credit
+  assignment noisy and unreliable.
 enabling_conditions:
-- Exact or near-exact value function V_π so that TD-errors have zero expectation and are uncorrelated
+- Exact or near-exact value function V_π so that TD-errors have zero expectation and
+  are uncorrelated
 - Access to hindsight probabilities p_k(a|S_t, S_{t+k}) that are exact or well-estimated
-- Markov property holds so that p_k can be treated as conditional expectation of the indicator given future
-  states
+- Markov property holds so that p_k can be treated as conditional expectation of the
+  indicator given future states
 problem_structure:
-  objects: Advantage function A_π(a,s) = Q_π(a,s) - V_π(s), TD-errors δ_t = R_{t+1} + γV(S_{t+1}) - V(S_t),
-    hindsight probabilities p_k(a|S_t, S_{t+k}), and trajectory samples from policy π.
-  unknown: An unbiased estimator of the advantage function with provably minimal variance, leveraging
-    future state information for credit assignment.
-  constraints: The estimator must remain unbiased (matching the MC estimator in expectation) when hindsight
-    probabilities are exact. TD-errors are uncorrelated only when V is exact. Hindsight probabilities
-    must satisfy 0 ≤ p_k ≤ 1 for the variance scaling argument to hold.
-  objective: Prove that Var(δHCA) ≤ Var(MC) for the advantage estimator, establishing a strict variance
-    reduction guarantee under exact value functions and exact hindsight probabilities.
-  regime: Finite-horizon N-step advantage estimation in tabular or function-approximation RL settings
-    where the value function is exact and the Markov property holds.
-  invariants: Unbiasedness of the estimator (expectation equals true advantage) is preserved. The hindsight
-    probability p_k acts as a scaling factor bounded in [0,1], ensuring variance terms are monotonically
-    reduced.
+  objects: Advantage function A_π(a,s) = Q_π(a,s) - V_π(s), TD-errors δ_t = R_{t+1}
+    + γV(S_{t+1}) - V(S_t), hindsight probabilities p_k(a|S_t, S_{t+k}), and trajectory
+    samples from policy π.
+  unknown: An unbiased estimator of the advantage function with provably minimal variance,
+    leveraging future state information for credit assignment.
+  constraints: The estimator must remain unbiased (matching the MC estimator in expectation)
+    when hindsight probabilities are exact. TD-errors are uncorrelated only when V
+    is exact. Hindsight probabilities must satisfy 0 ≤ p_k ≤ 1 for the variance scaling
+    argument to hold.
+  objective: Prove that Var(δHCA) ≤ Var(MC) for the advantage estimator, establishing
+    a strict variance reduction guarantee under exact value functions and exact hindsight
+    probabilities.
+  regime: Finite-horizon N-step advantage estimation in tabular or function-approximation
+    RL settings where the value function is exact and the Markov property holds.
+  invariants: Unbiasedness of the estimator (expectation equals true advantage) is
+    preserved. The hindsight probability p_k acts as a scaling factor bounded in [0,1],
+    ensuring variance terms are monotonically reduced.
 failed_attempts:
-- approach: Standard Hindsight Credit Assignment (HCA) using rewards weighted by hindsight probabilities
+- approach: Standard Hindsight Credit Assignment (HCA) using rewards weighted by hindsight
+    probabilities
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: HCA used rewards directly rather than TD-errors, which meant that in scenarios where
-    total reward along paths is zero, the MC estimator has zero variance but HCA assigns non-zero credit
-    based on state probabilities, paradoxically increasing variance. The method lacked a formal guarantee
-    of variance reduction and could perform worse than standard Monte-Carlo.
+  why_it_failed: HCA used rewards directly rather than TD-errors, which meant that
+    in scenarios where total reward along paths is zero, the MC estimator has zero
+    variance but HCA assigns non-zero credit based on state probabilities, paradoxically
+    increasing variance. The method lacked a formal guarantee of variance reduction
+    and could perform worse than standard Monte-Carlo.
   span: s:010
 - approach: Concurrent IAAE work with learned mixing parameter between estimators
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The IAAE approach acknowledged the variance increase of HCA and proposed a learned parameter
-    to mix estimators, but this did not provide a theoretical guarantee of improvement over the standard
-    MC estimator, leaving the fundamental question of when and why hindsight helps unresolved.
+  why_it_failed: The IAAE approach acknowledged the variance increase of HCA and proposed
+    a learned parameter to mix estimators, but this did not provide a theoretical
+    guarantee of improvement over the standard MC estimator, leaving the fundamental
+    question of when and why hindsight helps unresolved.
   span: s:009
 - approach: Standard N-step Monte-Carlo advantage estimation with indicator functions
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: While unbiased when the value function is perfect, standard MC estimators suffer from
-    high variance that increases with N, because the hard indicator 𝟙(A_t=a) credits actions for future
-    events they did not causally influence, and this noise grows with trajectory length.
+  why_it_failed: While unbiased when the value function is perfect, standard MC estimators
+    suffer from high variance that increases with N, because the hard indicator 𝟙(A_t=a)
+    credits actions for future events they did not causally influence, and this noise
+    grows with trajectory length.
   span: s:004
 operator_interface:
   requires:
-  - A sequential decomposition of a target quantity into zero-mean, uncorrelated incremental residuals
-    (TD-errors) under an exact baseline function
-  - A computable conditional probability p_k(a | S_t, S_{t+k}) that the action at step t led to the future
-    state at step t+k
-  - Exact or near-exact baseline/value function so that residuals are uncorrelated across steps
+  - A sequential decomposition of a target quantity into zero-mean, uncorrelated incremental
+    residuals (TD-errors) under an exact baseline function
+  - A computable conditional probability p_k(a | S_t, S_{t+k}) that the action at
+    step t led to the future state at step t+k
+  - Exact or near-exact baseline/value function so that residuals are uncorrelated
+    across steps
   produces:
-  - An unbiased estimator of the target quantity with provably lower variance than the hard-indicator
-    Monte-Carlo baseline
-  - Per-step credit weights in [0,1] that suppress contributions from causally irrelevant future events
+  - An unbiased estimator of the target quantity with provably lower variance than
+    the hard-indicator Monte-Carlo baseline
+  - Per-step credit weights in [0,1] that suppress contributions from causally irrelevant
+    future events
   conflicts_with:
-  - Approximate baseline function (residuals become correlated, breaking the variance-reduction guarantee)
-  - Inaccurate hindsight probability model (introduces bias that can exceed the variance reduction)
+  - Approximate baseline function (residuals become correlated, breaking the variance-reduction
+    guarantee)
+  - Inaccurate hindsight probability model (introduces bias that can exceed the variance
+    reduction)
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Replacing a hard Bernoulli indicator weight in a sum of zero-mean residual terms with
-    the conditional probability of that indicator (given observable future context) yields a lower-variance
-    estimator while preserving unbiasedness, because the probability acts as a deterministic contraction
-    factor ≤ 1 on each residual''s variance contribution.
+  abstract_form: 'Replacing a hard Bernoulli indicator weight in a sum of zero-mean
+    residual terms with the conditional probability of that indicator (given observable
+    future context) yields a lower-variance estimator while preserving unbiasedness,
+    because the probability acts as a deterministic contraction factor ≤ 1 on each
+    residual''s variance contribution.
 
     '
-  before_state: 'A target quantity expressed as a sum of zero-mean, uncorrelated incremental residuals,
-    where each residual''s contribution is gated by a hard 0/1 indicator of whether a specific discrete
-    event occurred along the sampled trajectory.
+  before_state: 'A target quantity expressed as a sum of zero-mean, uncorrelated incremental
+    residuals, where each residual''s contribution is gated by a hard 0/1 indicator
+    of whether a specific discrete event occurred along the sampled trajectory.
 
     '
-  obstacle: 'The hard indicator gating introduces Bernoulli variance on every term; in regimes where the
-    event is unlikely, most samples contribute zero while rare samples contribute large values, inflating
-    total variance. Prior soft alternatives (using raw rewards weighted by hindsight probabilities) can
-    paradoxically increase variance because they bypass the zero-mean residual structure.
+  obstacle: 'The hard indicator gating introduces Bernoulli variance on every term;
+    in regimes where the event is unlikely, most samples contribute zero while rare
+    samples contribute large values, inflating total variance. Prior soft alternatives
+    (using raw rewards weighted by hindsight probabilities) can paradoxically increase
+    variance because they bypass the zero-mean residual structure.
 
     '
-  transformation: 'For each residual term at step k > 0, replace the hard indicator 𝟙(event) with the
-    conditional probability p_k(event | observable context), which is the conditional expectation of the
-    indicator given the future state. This converts a stochastic gate into a deterministic scaling factor
-    in [0,1] applied to each zero-mean residual, reducing each term''s variance by a factor of p_k while
-    preserving the overall expectation via the tower property.
+  transformation: 'For each residual term at step k > 0, replace the hard indicator
+    𝟙(event) with the conditional probability p_k(event | observable context), which
+    is the conditional expectation of the indicator given the future state. This converts
+    a stochastic gate into a deterministic scaling factor in [0,1] applied to each
+    zero-mean residual, reducing each term''s variance by a factor of p_k while preserving
+    the overall expectation via the tower property.
 
     '
-  invariant_exploited: 'Tower property of conditional expectation: E[𝟙(A_t=a) | S_t, S_{t+k}] = p_k(a|S_t,
-    S_{t+k}), ensuring unbiasedness. Additionally, when residuals are uncorrelated (exact baseline), Var(p·δ)
-    = p²·Var(δ) ≤ p·Var(δ) = Var(𝟙·δ) for p ∈ [0,1], giving a strict variance contraction per term.
+  invariant_exploited: 'Tower property of conditional expectation: E[𝟙(A_t=a) | S_t,
+    S_{t+k}] = p_k(a|S_t, S_{t+k}), ensuring unbiasedness. Additionally, when residuals
+    are uncorrelated (exact baseline), Var(p·δ) = p²·Var(δ) ≤ p·Var(δ) = Var(𝟙·δ)
+    for p ∈ [0,1], giving a strict variance contraction per term.
 
     '
-  cost_paid: 'Requires computation or approximation of the hindsight probability p_k(a | S_t, S_{t+k}),
-    which in practice demands a learned forward model or density estimator over state transitions conditioned
-    on actions; inaccurate models introduce bias that can negate the variance reduction.
+  cost_paid: 'Requires computation or approximation of the hindsight probability p_k(a
+    | S_t, S_{t+k}), which in practice demands a learned forward model or density
+    estimator over state transitions conditioned on actions; inaccurate models introduce
+    bias that can negate the variance reduction.
 
     '
   preconditions:
-  - The target quantity admits an additive decomposition into zero-mean, mutually uncorrelated residual
-    terms under an exact baseline function
-  - The conditional probability p_k of the discrete event given observable future context is computable
-    or accurately approximable
-  - The baseline function is exact or near-exact so that residuals remain uncorrelated across steps
+  - The target quantity admits an additive decomposition into zero-mean, mutually
+    uncorrelated residual terms under an exact baseline function
+  - The conditional probability p_k of the discrete event given observable future
+    context is computable or accurately approximable
+  - The baseline function is exact or near-exact so that residuals remain uncorrelated
+    across steps
   failure_modes:
-  - Approximate baseline function causes residual correlation, invalidating the per-term variance contraction
-    argument
-  - Inaccurate hindsight probability model introduces systematic bias that can exceed the variance reduction
-    gain
-  - When the baseline is already exact, the single-step estimator is already unbiased and zero-variance,
-    making multi-step hindsight substitution unnecessary
-  - Variance reduction on the estimator does not guarantee variance reduction on downstream gradient updates
-    if the policy parameterization introduces additional coupling
+  - Approximate baseline function causes residual correlation, invalidating the per-term
+    variance contraction argument
+  - Inaccurate hindsight probability model introduces systematic bias that can exceed
+    the variance reduction gain
+  - When the baseline is already exact, the single-step estimator is already unbiased
+    and zero-variance, making multi-step hindsight substitution unnecessary
+  - Variance reduction on the estimator does not guarantee variance reduction on downstream
+    gradient updates if the policy parameterization introduces additional coupling
 sources:
 - id: ARXIV-1911.08362
   title: Variance Reduced Advantage Estimation with $δ$ Hindsight Credit Assignment
@@ -177,6 +197,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

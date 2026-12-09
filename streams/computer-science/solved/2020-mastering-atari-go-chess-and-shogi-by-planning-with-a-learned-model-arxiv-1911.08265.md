@@ -12,151 +12,176 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2de08498d604514c7104f28a06770418a10b473e2404a82a4f2ac860231cfbb9
-one_sentence_insight: MuZero plans superhumanly across Atari, Go, chess, and shogi by learning a model
-  that predicts only reward, policy, and value—never the environment's true state.
-the_trick: Instead of building a model that reconstructs observations or true dynamics, MuZero learns
-  an abstract hidden-state model whose sole job is to predict future policies, values, and rewards accurately.
-  The representation, dynamics, and prediction functions are trained end-to-end against search-improved
-  targets, so every component is optimized for planning rather than for fidelity to the real environment.
-counterfactual: Without this abstraction, a model-based planner must either reconstruct pixel-level observations
-  (computationally intractable for planning) or maintain a latent state sufficient for full reconstruction
-  (wasting capacity on irrelevant detail), leaving model-based methods far behind model-free approaches
-  in visually complex domains.
+one_sentence_insight: MuZero plans superhumanly across Atari, Go, chess, and shogi
+  by learning a model that predicts only reward, policy, and value—never the environment's
+  true state.
+the_trick: Instead of building a model that reconstructs observations or true dynamics,
+  MuZero learns an abstract hidden-state model whose sole job is to predict future
+  policies, values, and rewards accurately. The representation, dynamics, and prediction
+  functions are trained end-to-end against search-improved targets, so every component
+  is optimized for planning rather than for fidelity to the real environment.
+counterfactual: Without this abstraction, a model-based planner must either reconstruct
+  pixel-level observations (computationally intractable for planning) or maintain
+  a latent state sufficient for full reconstruction (wasting capacity on irrelevant
+  detail), leaving model-based methods far behind model-free approaches in visually
+  complex domains.
 enabling_conditions:
-- MCTS search provides improved policy and value targets that the learned model is trained to match, creating
-  a self-reinforcing loop between planning and model accuracy.
-- The hidden state is free of semantic grounding to the true environment, allowing the network to discard
-  irrelevant detail and dedicate capacity to prediction-relevant features.
-- The backup operator is generalized to handle intermediate rewards, discount factors other than one,
-  and unbounded value estimates via normalized Q-values from min-max statistics in the search tree.
-- Terminal states are treated as absorbing states during training, with the network always using its own
-  predicted value rather than a simulator-provided terminal value.
+- MCTS search provides improved policy and value targets that the learned model is
+  trained to match, creating a self-reinforcing loop between planning and model accuracy.
+- The hidden state is free of semantic grounding to the true environment, allowing
+  the network to discard irrelevant detail and dedicate capacity to prediction-relevant
+  features.
+- The backup operator is generalized to handle intermediate rewards, discount factors
+  other than one, and unbounded value estimates via normalized Q-values from min-max
+  statistics in the search tree.
+- Terminal states are treated as absorbing states during training, with the network
+  always using its own predicted value rather than a simulator-provided terminal value.
 problem_structure:
-  objects: A partially observed sequential decision process modeled as a latent MDP with hidden states,
-    actions, and scalar rewards; observations are high-dimensional (e.g., Atari pixels or Go board positions).
-  unknown: A policy mapping states to action distributions and a value function estimating long-term discounted
-    return, both derived from a learned hidden-state model that requires no knowledge of true dynamics.
-  constraints: No access to the true environment dynamics or state; the model must operate purely from
-    observed trajectories. The hidden state carries no semantic grounding to the real environment. The
-    dynamics function is deterministic.
-  objective: Minimize prediction error between the model's outputs (policy, value, reward at each hypothetical
-    step) and search-improved targets, thereby maximizing the quality of MCTS-driven planning.
-  regime: Single-agent, fully observed reward settings with high-dimensional observations; evaluated across
-    discrete-action domains ranging from precision planning (Go, chess, shogi) to visually complex control
-    (Atari 2600).
-  invariants: The bootstrapped value target z_t = u_{t+1} + γ·u_{t+2} + ... + γ^{n-1}·u_{t+n} + γ^n·ν_{t+n}
-    remains consistent across hypothetical rollout steps; the learned model's predictions are anchored
-    to search-improved targets at every iteration of training.
+  objects: A partially observed sequential decision process modeled as a latent MDP
+    with hidden states, actions, and scalar rewards; observations are high-dimensional
+    (e.g., Atari pixels or Go board positions).
+  unknown: A policy mapping states to action distributions and a value function estimating
+    long-term discounted return, both derived from a learned hidden-state model that
+    requires no knowledge of true dynamics.
+  constraints: No access to the true environment dynamics or state; the model must
+    operate purely from observed trajectories. The hidden state carries no semantic
+    grounding to the real environment. The dynamics function is deterministic.
+  objective: Minimize prediction error between the model's outputs (policy, value,
+    reward at each hypothetical step) and search-improved targets, thereby maximizing
+    the quality of MCTS-driven planning.
+  regime: Single-agent, fully observed reward settings with high-dimensional observations;
+    evaluated across discrete-action domains ranging from precision planning (Go,
+    chess, shogi) to visually complex control (Atari 2600).
+  invariants: The bootstrapped value target z_t = u_{t+1} + γ·u_{t+2} + ... + γ^{n-1}·u_{t+n}
+    + γ^n·ν_{t+n} remains consistent across hypothetical rollout steps; the learned
+    model's predictions are anchored to search-improved targets at every iteration
+    of training.
 failed_attempts:
 - approach: Pixel-level observation reconstruction for model-based planning
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Planning at pixel-level granularity is computationally intractable in large-scale problems
-    because the observation space is too high-dimensional for effective tree search.
+  why_it_failed: Planning at pixel-level granularity is computationally intractable
+    in large-scale problems because the observation space is too high-dimensional
+    for effective tree search.
   span: s:008
-- approach: Latent state-space models focused on reconstructing the full observation stream
+- approach: Latent state-space models focused on reconstructing the full observation
+    stream
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These models devote the majority of model capacity to potentially irrelevant detail in
-    reconstructing observations, leaving insufficient capacity for features that actually aid planning.
+  why_it_failed: These models devote the majority of model capacity to potentially
+    irrelevant detail in reconstructing observations, leaving insufficient capacity
+    for features that actually aid planning.
   span: s:008
-- approach: Classical tripartite model-based RL separating representation learning, model learning, and
-    planning
+- approach: Classical tripartite model-based RL separating representation learning,
+    model learning, and planning
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The agent cannot optimize its representation or model for planning because the three
-    components are trained independently, preventing end-to-end alignment with the planning objective.
+  why_it_failed: The agent cannot optimize its representation or model for planning
+    because the three components are trained independently, preventing end-to-end
+    alignment with the planning objective.
   span: s:007
 - approach: Value Prediction Networks and similar value-equivalent approaches
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods lacked policy prediction and only utilized value prediction in search,
-    limiting the richness of the planning signal available to the tree search.
+  why_it_failed: These methods lacked policy prediction and only utilized value prediction
+    in search, limiting the richness of the planning signal available to the tree
+    search.
   span: s:011
 - approach: Model-free reinforcement learning methods (e.g., IMPALA, R2D2)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Model-free methods dominated visually complex domains but were far from state-of-the-art
-    in domains requiring precise lookahead like chess and Go, as they lack any mechanism for deliberate
-    planning.
+  why_it_failed: Model-free methods dominated visually complex domains but were far
+    from state-of-the-art in domains requiring precise lookahead like chess and Go,
+    as they lack any mechanism for deliberate planning.
   span: s:004
 operator_interface:
   requires:
-  - A sequential decision problem with observable rewards and a discrete or discretizable action space
-  - A differentiable neural network architecture capable of representing three coupled functions (representation,
-    dynamics, prediction)
-  - A tree-search procedure (e.g., MCTS) that can consume predicted policy, value, and reward at internal
-    nodes
-  - Sufficient interaction data to train the learned model end-to-end against search-improved targets
+  - A sequential decision problem with observable rewards and a discrete or discretizable
+    action space
+  - A differentiable neural network architecture capable of representing three coupled
+    functions (representation, dynamics, prediction)
+  - A tree-search procedure (e.g., MCTS) that can consume predicted policy, value,
+    and reward at internal nodes
+  - Sufficient interaction data to train the learned model end-to-end against search-improved
+    targets
   produces:
-  - A task-relevant abstract hidden-state model that predicts reward, policy, and value without reconstructing
-    observations
+  - A task-relevant abstract hidden-state model that predicts reward, policy, and
+    value without reconstructing observations
   - Search-improved policy and value targets suitable for iterative self-improvement
   - A single algorithm applicable across domains with and without known dynamics
   conflicts_with:
   - Domains requiring stochastic transition modeling (dynamics function is deterministic)
-  - Settings requiring interpretability or inspection of the hidden state (no semantic grounding to true
-    environment state)
-  - Imperfect-information settings where the agent cannot observe the full state relevant to future rewards
+  - Settings requiring interpretability or inspection of the hidden state (no semantic
+    grounding to true environment state)
+  - Imperfect-information settings where the agent cannot observe the full state relevant
+    to future rewards
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a task-specific dynamics model with a learned abstract model whose sole objective
-    is to predict the three quantities consumed by a tree-search planner (reward, policy, value), trained
-    end-to-end against search-improved targets, thereby unifying diverse decision problems under a single
-    planning algorithm without requiring knowledge of the underlying transition function.
+  abstract_form: 'Replace a task-specific dynamics model with a learned abstract model
+    whose sole objective is to predict the three quantities consumed by a tree-search
+    planner (reward, policy, value), trained end-to-end against search-improved targets,
+    thereby unifying diverse decision problems under a single planning algorithm without
+    requiring knowledge of the underlying transition function.
 
     '
-  before_state: 'A planner (tree search) that requires either a perfect simulator of environment dynamics
-    or a learned model that reconstructs full observations; representation learning, model learning, and
-    planning are separate stages not optimized jointly.
+  before_state: 'A planner (tree search) that requires either a perfect simulator
+    of environment dynamics or a learned model that reconstructs full observations;
+    representation learning, model learning, and planning are separate stages not
+    optimized jointly.
 
     '
-  obstacle: 'The model-planning representation mismatch: a model optimized for observation reconstruction
-    wastes capacity on task-irrelevant detail, while a model optimized for planning accuracy in a compact
-    latent space has no prior method that achieves this end-to-end in visually complex domains, leaving
-    model-based methods far behind model-free approaches.
+  obstacle: 'The model-planning representation mismatch: a model optimized for observation
+    reconstruction wastes capacity on task-irrelevant detail, while a model optimized
+    for planning accuracy in a compact latent space has no prior method that achieves
+    this end-to-end in visually complex domains, leaving model-based methods far behind
+    model-free approaches.
 
     '
-  transformation: '(1) Define a learned model with three coupled neural components—representation h (observation
-    → hidden state), dynamics g (hidden state + action → reward + next hidden state), prediction f (hidden
-    state → policy + value). (2) Run tree search using only these predictions at internal nodes, producing
-    improved policy and value targets. (3) Train all three components jointly by minimizing prediction
-    errors against search-improved targets over K hypothetical steps, with no reconstruction loss. (4)
-    Generalize tree-search backup to intermediate rewards, discount factors, and unbounded values via
-    normalized Q-values.
+  transformation: '(1) Define a learned model with three coupled neural components—representation
+    h (observation → hidden state), dynamics g (hidden state + action → reward + next
+    hidden state), prediction f (hidden state → policy + value). (2) Run tree search
+    using only these predictions at internal nodes, producing improved policy and
+    value targets. (3) Train all three components jointly by minimizing prediction
+    errors against search-improved targets over K hypothetical steps, with no reconstruction
+    loss. (4) Generalize tree-search backup to intermediate rewards, discount factors,
+    and unbounded values via normalized Q-values.
 
     '
-  invariant_exploited: 'The Bellman consistency identity: the bootstrapped value target z_t = Σ γ^k u_{t+k}
-    + γ^n ν_{t+n} provides a self-consistent training signal that couples short-horizon reward prediction
-    with long-horizon value estimation, allowing the latent model to be optimized purely for planning-relevant
-    accuracy without ever needing to encode the true state.
+  invariant_exploited: 'The Bellman consistency identity: the bootstrapped value target
+    z_t = Σ γ^k u_{t+k} + γ^n ν_{t+n} provides a self-consistent training signal that
+    couples short-horizon reward prediction with long-horizon value estimation, allowing
+    the latent model to be optimized purely for planning-relevant accuracy without
+    ever needing to encode the true state.
 
     '
-  cost_paid: '(1) The hidden state is semantically uninterpretable—no guarantee it captures the true environment
-    state. (2) The dynamics function is deterministic, precluding direct use in stochastic domains. (3)
-    Training requires K-step hypothetical rollouts per iteration, increasing per-step compute. (4) In
-    visually complex domains, model inaccuracy limits the benefit of deeper search (diminishing returns
-    beyond ~100 simulations).
+  cost_paid: '(1) The hidden state is semantically uninterpretable—no guarantee it
+    captures the true environment state. (2) The dynamics function is deterministic,
+    precluding direct use in stochastic domains. (3) Training requires K-step hypothetical
+    rollouts per iteration, increasing per-step compute. (4) In visually complex domains,
+    model inaccuracy limits the benefit of deeper search (diminishing returns beyond
+    ~100 simulations).
 
     '
   preconditions:
-  - The decision problem admits a sequential formulation with observable (possibly delayed) rewards and
-    a discrete action space
-  - A tree-search algorithm can operate with predicted (rather than exact) policy, value, and reward at
-    internal nodes
-  - The environment provides enough interaction data for end-to-end training of the learned model against
-    search-improved targets
-  - The hidden-state dimensionality and network capacity are sufficient to capture task-relevant dynamics
-    for K-step rollouts
+  - The decision problem admits a sequential formulation with observable (possibly
+    delayed) rewards and a discrete action space
+  - A tree-search algorithm can operate with predicted (rather than exact) policy,
+    value, and reward at internal nodes
+  - The environment provides enough interaction data for end-to-end training of the
+    learned model against search-improved targets
+  - The hidden-state dimensionality and network capacity are sufficient to capture
+    task-relevant dynamics for K-step rollouts
   failure_modes:
-  - In highly stochastic environments, the deterministic dynamics function cannot represent transition
-    uncertainty, leading to compounding prediction errors over K steps
-  - In domains requiring imperfect-information reasoning (e.g., hidden opponent state), the model lacks
-    a mechanism to maintain belief distributions
-  - When model inaccuracy is high relative to task complexity (e.g., visually noisy domains), deeper search
-    yields diminishing or no improvement, collapsing toward model-free performance
-  - The learned latent space cannot be inspected or constrained, making it impossible to inject domain
-    knowledge or verify correctness of the model's internal representation
+  - In highly stochastic environments, the deterministic dynamics function cannot
+    represent transition uncertainty, leading to compounding prediction errors over
+    K steps
+  - In domains requiring imperfect-information reasoning (e.g., hidden opponent state),
+    the model lacks a mechanism to maintain belief distributions
+  - When model inaccuracy is high relative to task complexity (e.g., visually noisy
+    domains), deeper search yields diminishing or no improvement, collapsing toward
+    model-free performance
+  - The learned latent space cannot be inspected or constrained, making it impossible
+    to inject domain knowledge or verify correctness of the model's internal representation
 sources:
 - id: ARXIV-1911.08265
   title: Mastering Atari, Go, chess and shogi by planning with a learned model
@@ -200,6 +225,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

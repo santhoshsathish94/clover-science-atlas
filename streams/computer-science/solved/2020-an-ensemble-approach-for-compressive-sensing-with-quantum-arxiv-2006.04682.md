@@ -12,121 +12,140 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: fe7a68cba21bb58b9ad13bfa904c0a9c70fd1ef50f846ed3bca806ac6dbfcbb0
-one_sentence_insight: Running quantum annealing on multiple QUBO instances with different penalty parameters
-  and majority-voting across samples makes binary compressive sensing robust to λ calibration.
-the_trick: Instead of finding one optimal penalty parameter λ, generate a set Λ of suboptimal λ values,
-  build distinct QUBO Hamiltonians for each, and execute all on the annealer. Each bit of the final signal
-  estimate is the rounded mean of its values across all recovered samples, so excited-state errors and
-  calibration biases—being partially independent across different QUBO landscapes—cancel out through averaging.
-counterfactual: Without the ensemble, a single poorly chosen λ can drive recovery error up dramatically
-  (e.g., mean error 0.021 versus 0.014 at m = 40), and the sparsity rate degrades from 4.70 to 4.08. The
-  method becomes as fragile as the worst-case λ calibration on a noisy annealer.
+one_sentence_insight: Running quantum annealing on multiple QUBO instances with different
+  penalty parameters and majority-voting across samples makes binary compressive sensing
+  robust to λ calibration.
+the_trick: Instead of finding one optimal penalty parameter λ, generate a set Λ of
+  suboptimal λ values, build distinct QUBO Hamiltonians for each, and execute all
+  on the annealer. Each bit of the final signal estimate is the rounded mean of its
+  values across all recovered samples, so excited-state errors and calibration biases—being
+  partially independent across different QUBO landscapes—cancel out through averaging.
+counterfactual: Without the ensemble, a single poorly chosen λ can drive recovery
+  error up dramatically (e.g., mean error 0.021 versus 0.014 at m = 40), and the sparsity
+  rate degrades from 4.70 to 4.08. The method becomes as fragile as the worst-case
+  λ calibration on a noisy annealer.
 enabling_conditions:
-- Multiple distinct QUBO landscapes can be generated cheaply by varying only the scalar penalty parameter
-  λ
-- Excited-state errors and calibration biases are partially independent across different λ instances,
-  enabling cancellation via averaging
-- The true sparsest solution is unique, so the ensemble average converges to the correct signal
-- The annealer can execute multiple QMIs of manageable size (≤63 qubits) within a fixed embedding budget
+- Multiple distinct QUBO landscapes can be generated cheaply by varying only the scalar
+  penalty parameter λ
+- Excited-state errors and calibration biases are partially independent across different
+  λ instances, enabling cancellation via averaging
+- The true sparsest solution is unique, so the ensemble average converges to the correct
+  signal
+- The annealer can execute multiple QMIs of manageable size (≤63 qubits) within a
+  fixed embedding budget
 problem_structure:
-  objects: A binary signal vector x ∈ {0,1}^N, a measurement matrix A ∈ ℝ^{m×N} with m ≪ N, noisy linear
-    measurements y = Ax, and a penalty parameter λ controlling sparsity trade-off. Each λ maps to a QUBO
-    matrix Q and an Ising Hamiltonian H whose ground state encodes a candidate solution.
-  unknown: The sparse binary signal x ∈ {0,1}^N, recovered from underdetermined measurements y = Ax with
-    m ≪ N.
-  constraints: Signal entries are strictly binary {0,1}; measurements are underdetermined (m ≪ N); quantum
-    annealer noise, decoherence, sparse qubit connectivity, and coefficient precision limits degrade solution
-    quality; the ℓ₀-norm objective is NP-hard to minimize exactly.
-  objective: Minimize ‖y − Ax‖₂² + λ‖x‖₀, equivalently find the ground state of the QUBO formulation,
-    while simultaneously being robust to the choice of λ.
-  regime: Underdetermined regime (m ≪ N) with moderate sparsity (k ≈ 5 out of N = 60); finite-size problems
-    constrained by D-Wave 2000Q clique size of 63 qubits; noisy intermediate-scale quantum (NISQ) regime.
-  invariants: The true signal sparsity ‖x‖₀ = k is fixed; the measurement matrix A and observations y
-    are fixed across all ensemble members; only λ varies between QUBO instances.
+  objects: A binary signal vector x ∈ {0,1}^N, a measurement matrix A ∈ ℝ^{m×N} with
+    m ≪ N, noisy linear measurements y = Ax, and a penalty parameter λ controlling
+    sparsity trade-off. Each λ maps to a QUBO matrix Q and an Ising Hamiltonian H
+    whose ground state encodes a candidate solution.
+  unknown: The sparse binary signal x ∈ {0,1}^N, recovered from underdetermined measurements
+    y = Ax with m ≪ N.
+  constraints: Signal entries are strictly binary {0,1}; measurements are underdetermined
+    (m ≪ N); quantum annealer noise, decoherence, sparse qubit connectivity, and coefficient
+    precision limits degrade solution quality; the ℓ₀-norm objective is NP-hard to
+    minimize exactly.
+  objective: Minimize ‖y − Ax‖₂² + λ‖x‖₀, equivalently find the ground state of the
+    QUBO formulation, while simultaneously being robust to the choice of λ.
+  regime: Underdetermined regime (m ≪ N) with moderate sparsity (k ≈ 5 out of N =
+    60); finite-size problems constrained by D-Wave 2000Q clique size of 63 qubits;
+    noisy intermediate-scale quantum (NISQ) regime.
+  invariants: The true signal sparsity ‖x‖₀ = k is fixed; the measurement matrix A
+    and observations y are fixed across all ensemble members; only λ varies between
+    QUBO instances.
 failed_attempts:
 - approach: Single-λ QUBO formulation solved on a quantum annealer
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The penalty parameter λ critically controls the sparsity-fidelity trade-off, and quantum
-    annealer performance is highly sensitive to its choice; a poorly calibrated λ drives the annealer
-    into excited states that corrupt recovery, and finding the optimal λ is itself intractable in practice.
+  why_it_failed: The penalty parameter λ critically controls the sparsity-fidelity
+    trade-off, and quantum annealer performance is highly sensitive to its choice;
+    a poorly calibrated λ drives the annealer into excited states that corrupt recovery,
+    and finding the optimal λ is itself intractable in practice.
   span: s:008
-- approach: Standard greedy algorithms and convex relaxations (ℓ₁-minimization) applied to binary compressive
-    sensing
+- approach: Standard greedy algorithms and convex relaxations (ℓ₁-minimization) applied
+    to binary compressive sensing
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Restricting signal entries to {0,1} makes the problem harder than continuous compressive
-    sensing; standard greedy and convex relaxation methods cannot be applied directly without additional
-    constraints because the binary constraint introduces a discrete, non-differentiable feasible set.
+  why_it_failed: Restricting signal entries to {0,1} makes the problem harder than
+    continuous compressive sensing; standard greedy and convex relaxation methods
+    cannot be applied directly without additional constraints because the binary constraint
+    introduces a discrete, non-differentiable feasible set.
   span: s:006
-- approach: Direct quantum annealing of a single QMI without error correction or ensemble averaging
+- approach: Direct quantum annealing of a single QMI without error correction or ensemble
+    averaging
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Current quantum annealers suffer from noise, decoherence, sparse qubit connectivity,
-    and coefficient precision limits; executing a QMI can land in an excited state rather than the true
-    ground state, further corrupting results with no mechanism to detect or correct the error.
+  why_it_failed: Current quantum annealers suffer from noise, decoherence, sparse
+    qubit connectivity, and coefficient precision limits; executing a QMI can land
+    in an excited state rather than the true ground state, further corrupting results
+    with no mechanism to detect or correct the error.
   span: s:011
 operator_interface:
   requires:
-  - A combinatorial optimization problem expressible as a penalized objective with a tunable scalar penalty
-    parameter λ
-  - A noisy sampler (hardware or stochastic) whose errors are partially independent across different λ
-    values
+  - A combinatorial optimization problem expressible as a penalized objective with
+    a tunable scalar penalty parameter λ
+  - A noisy sampler (hardware or stochastic) whose errors are partially independent
+    across different λ values
   - A discrete or discretizable output space where per-bit majority voting is meaningful
   produces:
-  - A single robust estimate whose error is at most the best individual ensemble member's error, with
-    reduced variance
+  - A single robust estimate whose error is at most the best individual ensemble member's
+    error, with reduced variance
   - Insensitivity to the exact choice of penalty parameter within the ensemble set
   conflicts_with:
-  - When all ensemble members share a correlated error mode (e.g., identical λ or identical sampler bias),
-    averaging provides no cancellation
-  - When the problem admits multiple equally optimal solutions, per-bit averaging may converge to a non-solution
-    mixture
+  - When all ensemble members share a correlated error mode (e.g., identical λ or
+    identical sampler bias), averaging provides no cancellation
+  - When the problem admits multiple equally optimal solutions, per-bit averaging
+    may converge to a non-solution mixture
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Generate an ensemble of noisy approximate solutions by solving the same optimization
-    problem under a set of distinct penalty-parameter settings, then aggregate per-coordinate via majority
-    vote (rounded mean) to cancel instance-specific errors and concentrate around the true solution.
+  abstract_form: 'Generate an ensemble of noisy approximate solutions by solving the
+    same optimization problem under a set of distinct penalty-parameter settings,
+    then aggregate per-coordinate via majority vote (rounded mean) to cancel instance-specific
+    errors and concentrate around the true solution.
 
     '
-  before_state: 'A single optimization problem with a critical scalar penalty parameter λ whose miscalibration
-    causes large, unpredictable solution errors; a noisy solver produces one candidate solution per λ
-    with error that depends strongly on λ.
+  before_state: 'A single optimization problem with a critical scalar penalty parameter
+    λ whose miscalibration causes large, unpredictable solution errors; a noisy solver
+    produces one candidate solution per λ with error that depends strongly on λ.
 
     '
-  obstacle: 'The penalty parameter λ controls a sharp trade-off between two competing objectives; no efficient
-    method exists to find the optimal λ, and a suboptimal choice can dramatically degrade solution quality.
-    Additionally, the solver itself is noisy, compounding the sensitivity.
+  obstacle: 'The penalty parameter λ controls a sharp trade-off between two competing
+    objectives; no efficient method exists to find the optimal λ, and a suboptimal
+    choice can dramatically degrade solution quality. Additionally, the solver itself
+    is noisy, compounding the sensitivity.
 
     '
-  transformation: 'Replace the single-λ optimization with a set Λ = {λ¹, …, λⁿ} of distinct penalty parameters,
-    solve each independently on the noisy solver to obtain n candidate solutions, and compute the final
-    estimate as the rounded per-coordinate mean across all candidates.
+  transformation: 'Replace the single-λ optimization with a set Λ = {λ¹, …, λⁿ} of
+    distinct penalty parameters, solve each independently on the noisy solver to obtain
+    n candidate solutions, and compute the final estimate as the rounded per-coordinate
+    mean across all candidates.
 
     '
-  invariant_exploited: 'Errors induced by different λ values (both calibration bias and solver noise)
-    are approximately independent across ensemble members, so averaging concentrates the estimate toward
-    the true solution by a law-of-large-numbers effect.
+  invariant_exploited: 'Errors induced by different λ values (both calibration bias
+    and solver noise) are approximately independent across ensemble members, so averaging
+    concentrates the estimate toward the true solution by a law-of-large-numbers effect.
 
     '
-  cost_paid: 'n-fold increase in solver calls (one per λ in the ensemble); requires choosing a diverse
-    but useful set Λ; does not improve the fundamental solver quality, only averages out its variance.
+  cost_paid: 'n-fold increase in solver calls (one per λ in the ensemble); requires
+    choosing a diverse but useful set Λ; does not improve the fundamental solver quality,
+    only averages out its variance.
 
     '
   preconditions:
-  - The optimization problem admits a scalar penalty parameter that trades off between two competing objectives
-  - Solver errors across different penalty parameters are approximately independent (not systematically
-    correlated)
-  - The output space is discrete or discretizable so that per-coordinate majority voting is well-defined
-  - The ensemble set Λ is large enough and spans a range of λ values that includes at least some near-optimal
-    settings
+  - The optimization problem admits a scalar penalty parameter that trades off between
+    two competing objectives
+  - Solver errors across different penalty parameters are approximately independent
+    (not systematically correlated)
+  - The output space is discrete or discretizable so that per-coordinate majority
+    voting is well-defined
+  - The ensemble set Λ is large enough and spans a range of λ values that includes
+    at least some near-optimal settings
   failure_modes:
-  - If all λ values in Λ are far from the useful range, every member is biased in the same direction and
-    averaging does not help
-  - If the problem has multiple equally optimal solutions, per-bit averaging may produce a non-solution
-    mixture
-  - If solver errors are strongly correlated across λ values (e.g., dominated by a shared systematic bias),
-    the concentration effect vanishes
+  - If all λ values in Λ are far from the useful range, every member is biased in
+    the same direction and averaging does not help
+  - If the problem has multiple equally optimal solutions, per-bit averaging may produce
+    a non-solution mixture
+  - If solver errors are strongly correlated across λ values (e.g., dominated by a
+    shared systematic bias), the concentration effect vanishes
   - Ensemble size too small to achieve meaningful variance reduction
 sources:
 - id: ARXIV-2006.04682
@@ -172,6 +191,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

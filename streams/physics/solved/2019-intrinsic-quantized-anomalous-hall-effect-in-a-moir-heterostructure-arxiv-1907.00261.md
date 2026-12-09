@@ -12,129 +12,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 96a8ceed8fe0c940af3cc2b3e8a194734852f98891c77e26af3735bd6267e002
-one_sentence_insight: Twisted bilayer graphene aligned with hBN spontaneously polarizes a single spin-valley
-  Chern band to produce a zero-field quantized anomalous Hall effect without magnetic dopants.
-the_trick: Aligning twisted bilayer graphene at θ≈1.15° with an hBN encapsulant breaks C₂ rotation symmetry,
-  which lifts the valley degeneracy that normally cancels Chern numbers in the non-interacting band structure.
-  Strong electron correlations in the resulting flat moiré minibands then drive spontaneous exchange-driven
-  spin-and-valley polarization at filling ν=3, selecting a single C=1 Chern band whose transport gap (Δ/k_B≈27
-  K) exceeds the Curie temperature (T_C≈9 K) by a factor of three.
-counterfactual: Without hBN alignment to break C₂ symmetry, time-reversal symmetry remains enforced by
-  cancellation of Chern numbers between opposite valleys, leaving the system a spin-degenerate metal or
-  trivial insulator with no spontaneous magnetic order. Without sufficiently flat bands to amplify correlation
-  effects, exchange energy cannot overcome the kinetic energy scale and no polarized Chern state forms.
+one_sentence_insight: Twisted bilayer graphene aligned with hBN spontaneously polarizes
+  a single spin-valley Chern band to produce a zero-field quantized anomalous Hall
+  effect without magnetic dopants.
+the_trick: Aligning twisted bilayer graphene at θ≈1.15° with an hBN encapsulant breaks
+  C₂ rotation symmetry, which lifts the valley degeneracy that normally cancels Chern
+  numbers in the non-interacting band structure. Strong electron correlations in the
+  resulting flat moiré minibands then drive spontaneous exchange-driven spin-and-valley
+  polarization at filling ν=3, selecting a single C=1 Chern band whose transport gap
+  (Δ/k_B≈27 K) exceeds the Curie temperature (T_C≈9 K) by a factor of three.
+counterfactual: Without hBN alignment to break C₂ symmetry, time-reversal symmetry
+  remains enforced by cancellation of Chern numbers between opposite valleys, leaving
+  the system a spin-degenerate metal or trivial insulator with no spontaneous magnetic
+  order. Without sufficiently flat bands to amplify correlation effects, exchange
+  energy cannot overcome the kinetic energy scale and no polarized Chern state forms.
 enabling_conditions:
-- Magic-angle twist θ≈1.15° producing nearly flat moiré minibands with strong electron correlations
-- hBN encapsulant with crystalline alignment breaking C₂ rotation symmetry to enable valley-selective
-  exchange splitting
+- Magic-angle twist θ≈1.15° producing nearly flat moiré minibands with strong electron
+  correlations
+- hBN encapsulant with crystalline alignment breaking C₂ rotation symmetry to enable
+  valley-selective exchange splitting
 - Dry-transfer fabrication at 60°C with graphite gates to minimize charge disorder
-- Filling ν=3 (three electrons per moiré unit cell) to selectively occupy one spin-valley Chern band
-- Transport gap Δ/k_B≈27 K exceeding Curie temperature T_C≈9 K to protect quantization thermally
+- Filling ν=3 (three electrons per moiré unit cell) to selectively occupy one spin-valley
+  Chern band
+- Transport gap Δ/k_B≈27 K exceeding Curie temperature T_C≈9 K to protect quantization
+  thermally
 problem_structure:
-  objects: Moiré superlattice minibands in twisted bilayer graphene, characterized by spin-valley-resolved
-    Chern numbers C, filling fraction ν, and exchange interaction strength relative to bandwidth.
-  unknown: Whether a spontaneously spin-and-valley-polarized Chern band with C=1 can be stabilized at
-    zero applied magnetic field, yielding quantized Hall resistance R_xy = h/e².
-  constraints: Time-reversal symmetry must be spontaneously broken (not by external field or magnetic
-    dopants). C₂ rotation symmetry must be broken to lift valley degeneracy. The transport gap must exceed
-    the magnetic ordering temperature. Spin-orbit coupling in graphene is vanishingly small, so magnetism
-    must arise from other mechanisms (likely orbital).
-  objective: Achieve zero-field quantized anomalous Hall resistance R_xy = h/e² to within 0.1% with a
-    robust transport gap exceeding T_C, enabling dissipationless edge-state transport without external
-    magnetic field.
-  regime: Two-dimensional moiré heterostructure at low temperatures (T < 30 K), moderate magnetic fields
-    (< 1 T), filling ν=3 of an eight-state flat-band manifold, in the strongly correlated limit where
-    exchange energy dominates bandwidth.
-  invariants: Total Chern number of occupied bands (C=1 in the QAH state), carrier density per moiré unit
-    cell at integer fillings, and the topological protection of chiral edge states that carry dissipationless
-    current.
+  objects: Moiré superlattice minibands in twisted bilayer graphene, characterized
+    by spin-valley-resolved Chern numbers C, filling fraction ν, and exchange interaction
+    strength relative to bandwidth.
+  unknown: Whether a spontaneously spin-and-valley-polarized Chern band with C=1 can
+    be stabilized at zero applied magnetic field, yielding quantized Hall resistance
+    R_xy = h/e².
+  constraints: Time-reversal symmetry must be spontaneously broken (not by external
+    field or magnetic dopants). C₂ rotation symmetry must be broken to lift valley
+    degeneracy. The transport gap must exceed the magnetic ordering temperature. Spin-orbit
+    coupling in graphene is vanishingly small, so magnetism must arise from other
+    mechanisms (likely orbital).
+  objective: Achieve zero-field quantized anomalous Hall resistance R_xy = h/e² to
+    within 0.1% with a robust transport gap exceeding T_C, enabling dissipationless
+    edge-state transport without external magnetic field.
+  regime: Two-dimensional moiré heterostructure at low temperatures (T < 30 K), moderate
+    magnetic fields (< 1 T), filling ν=3 of an eight-state flat-band manifold, in
+    the strongly correlated limit where exchange energy dominates bandwidth.
+  invariants: Total Chern number of occupied bands (C=1 in the QAH state), carrier
+    density per moiré unit cell at integer fillings, and the topological protection
+    of chiral edge states that carry dissipationless current.
 failed_attempts:
-- approach: Magnetically doped (Bi,Sb)₂Te₃ topological insulators with extrinsic magnetic dopants
+- approach: Magnetically doped (Bi,Sb)₂Te₃ topological insulators with extrinsic magnetic
+    dopants
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The transport energy gap in doped topological insulators is smaller than or comparable
-    to the Curie temperature of the magnetic dopants, so thermal fluctuations destroy topological protection
-    at the temperatures where quantization is needed, and the dopants themselves introduce disorder that
-    degrades transport quality.
+  why_it_failed: The transport energy gap in doped topological insulators is smaller
+    than or comparable to the Curie temperature of the magnetic dopants, so thermal
+    fluctuations destroy topological protection at the temperatures where quantization
+    is needed, and the dopants themselves introduce disorder that degrades transport
+    quality.
   span: s:003
 - approach: Generic twisted bilayer graphene without hBN alignment
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The single-particle band structure of untwisted-aligned tBLG enforces time-reversal symmetry
-    through cancellation of Chern numbers in opposite valleys, making it impossible to identify or isolate
-    a net topological Chern band without explicitly broken C₂ rotation symmetry or inclusion of remote
-    bands.
+  why_it_failed: The single-particle band structure of untwisted-aligned tBLG enforces
+    time-reversal symmetry through cancellation of Chern numbers in opposite valleys,
+    making it impossible to identify or isolate a net topological Chern band without
+    explicitly broken C₂ rotation symmetry or inclusion of remote bands.
   span: s:004
 operator_interface:
   requires:
-  - A periodic moiré superlattice producing nearly flat minibands with nonzero total Chern number
-  - An external symmetry-breaking perturbation (e.g., aligned encapsulant) that lifts valley degeneracy
-    and permits spontaneous polarization
-  - '{''Strong enough electron-electron interactions (flat-band condition'': ''bandwidth ≪ interaction
-    strength) to drive correlation-driven ordering''}'
-  - A gate-tunable carrier density allowing access to a fractional filling of the flat-band manifold
+  - A periodic moiré superlattice producing nearly flat minibands with nonzero total
+    Chern number
+  - An external symmetry-breaking perturbation (e.g., aligned encapsulant) that lifts
+    valley degeneracy and permits spontaneous polarization
+  - '{''Strong enough electron-electron interactions (flat-band condition'': ''bandwidth
+    ≪ interaction strength) to drive correlation-driven ordering''}'
+  - A gate-tunable carrier density allowing access to a fractional filling of the
+    flat-band manifold
   produces:
-  - A spontaneously spin- and valley-polarized single Chern band with quantized Hall conductance σ_xy
-    = C e²/h at zero applied magnetic field
-  - A transport gap Δ exceeding the magnetic ordering temperature T_C, enabling thermally robust quantization
-  - Nonvolatile hysteretic magnetoresistance suitable for electrical switching and memory
+  - A spontaneously spin- and valley-polarized single Chern band with quantized Hall
+    conductance σ_xy = C e²/h at zero applied magnetic field
+  - A transport gap Δ exceeding the magnetic ordering temperature T_C, enabling thermally
+    robust quantization
+  - Nonvolatile hysteretic magnetoresistance suitable for electrical switching and
+    memory
   conflicts_with:
-  - Misalignment with the symmetry-breaking encapsulant (restores C₂ symmetry, preventing spontaneous
-    valley polarization)
-  - Twist angle far from the magic angle (bands disperse, interactions too weak relative to kinetic energy
-    for correlation-driven order)
+  - Misalignment with the symmetry-breaking encapsulant (restores C₂ symmetry, preventing
+    spontaneous valley polarization)
+  - Twist angle far from the magic angle (bands disperse, interactions too weak relative
+    to kinetic energy for correlation-driven order)
   - Temperature above T_C (thermal fluctuations destroy spontaneous magnetic order)
-  - Excessive disorder or strain (localizes or gaps out the flat band, destroying coherent edge-state
-    transport)
+  - Excessive disorder or strain (localizes or gaps out the flat band, destroying
+    coherent edge-state transport)
 operator_card:
   operator_class: symmetry_annihilation
-  abstract_form: 'A periodic potential with flat-band topology is combined with an external symmetry-breaking
-    field so that strong short-range interactions spontaneously select a single topological sector, annihilating
-    the degeneracy between symmetry-related bands and yielding a gapped, quantized transport channel.
+  abstract_form: 'A periodic potential with flat-band topology is combined with an
+    external symmetry-breaking field so that strong short-range interactions spontaneously
+    select a single topological sector, annihilating the degeneracy between symmetry-related
+    bands and yielding a gapped, quantized transport channel.
 
     '
-  before_state: 'A two-component (valley-degenerate) flat-band system with total Chern number ±2 per valley,
-    protected by a combined rotation and time-reversal symmetry that enforces exact cancellation of opposite
-    Chern contributions, leaving the system gapless or trivially insulating with no net Hall response.
+  before_state: 'A two-component (valley-degenerate) flat-band system with total Chern
+    number ±2 per valley, protected by a combined rotation and time-reversal symmetry
+    that enforces exact cancellation of opposite Chern contributions, leaving the
+    system gapless or trivially insulating with no net Hall response.
 
     '
-  obstacle: 'The single-particle band structure enforces time-reversal symmetry through pairwise cancellation
-    of Chern numbers in symmetry-conjugate valleys; no net topological transport is possible without explicitly
-    breaking the protecting symmetry, and extrinsic magnetic dopants introduce disorder that degrades
-    the transport gap below the ordering temperature.
+  obstacle: 'The single-particle band structure enforces time-reversal symmetry through
+    pairwise cancellation of Chern numbers in symmetry-conjugate valleys; no net topological
+    transport is possible without explicitly breaking the protecting symmetry, and
+    extrinsic magnetic dopants introduce disorder that degrades the transport gap
+    below the ordering temperature.
 
     '
-  transformation: 'Align the moiré superlattice with a crystalline encapsulant to break the protecting
-    rotation symmetry (C₂), then tune carrier density to a fractional filling where exchange energy minimization
-    drives spontaneous spin-and-valley polarization, selecting a single Chern band with C = ±1 and spontaneously
-    breaking time-reversal symmetry.
+  transformation: 'Align the moiré superlattice with a crystalline encapsulant to
+    break the protecting rotation symmetry (C₂), then tune carrier density to a fractional
+    filling where exchange energy minimization drives spontaneous spin-and-valley
+    polarization, selecting a single Chern band with C = ±1 and spontaneously breaking
+    time-reversal symmetry.
 
     '
-  invariant_exploited: 'The flat-band condition (bandwidth ≪ Coulomb interaction scale) maximizes the
-    ratio of exchange energy to kinetic energy, making the symmetry-broken polarized state the global
-    energy minimum; the topological Chern number of the selected band is a discrete invariant robust to
-    continuous perturbations, guaranteeing exact conductance quantization.
+  invariant_exploited: 'The flat-band condition (bandwidth ≪ Coulomb interaction scale)
+    maximizes the ratio of exchange energy to kinetic energy, making the symmetry-broken
+    polarized state the global energy minimum; the topological Chern number of the
+    selected band is a discrete invariant robust to continuous perturbations, guaranteeing
+    exact conductance quantization.
 
     '
-  cost_paid: 'Precise nanoscale alignment of the moiré superlattice with the encapsulant crystal lattice
-    (angular tolerance ~0.1°); operation at cryogenic temperatures (T < T_C ≈ 9 K); extreme sensitivity
-    to twist angle, strain, and disorder that makes device-to-device reproducibility challenging; the
-    transport gap, while exceeding T_C by ~3×, remains small in absolute terms (~27 K).
+  cost_paid: 'Precise nanoscale alignment of the moiré superlattice with the encapsulant
+    crystal lattice (angular tolerance ~0.1°); operation at cryogenic temperatures
+    (T < T_C ≈ 9 K); extreme sensitivity to twist angle, strain, and disorder that
+    makes device-to-device reproducibility challenging; the transport gap, while exceeding
+    T_C by ~3×, remains small in absolute terms (~27 K).
 
     '
   preconditions:
-  - A moiré superlattice with twist angle near the magic angle producing nearly flat minibands with nonzero
-    Chern number
-  - An encapsulant or substrate that can be crystallinely aligned to break the protecting rotation symmetry
-  - Carrier density tunable via a gate to reach the target fractional filling of the flat-band manifold
-  - Sufficiently clean interfaces and low charge disorder to preserve coherent edge-state transport
+  - A moiré superlattice with twist angle near the magic angle producing nearly flat
+    minibands with nonzero Chern number
+  - An encapsulant or substrate that can be crystallinely aligned to break the protecting
+    rotation symmetry
+  - Carrier density tunable via a gate to reach the target fractional filling of the
+    flat-band manifold
+  - Sufficiently clean interfaces and low charge disorder to preserve coherent edge-state
+    transport
   failure_modes:
-  - Misalignment with the encapsulant restores C₂ symmetry, preventing spontaneous valley polarization
-    and leaving a spin-degenerate metal or trivial insulator
-  - Twist angle deviating from the magic angle increases bandwidth relative to interaction strength, suppressing
-    correlation-driven order
-  - Temperature exceeding T_C destroys spontaneous magnetic order and the quantized Hall state
-  - Excessive strain or disorder localizes flat-band states, destroying the coherent topological transport
+  - Misalignment with the encapsulant restores C₂ symmetry, preventing spontaneous
+    valley polarization and leaving a spin-degenerate metal or trivial insulator
+  - Twist angle deviating from the magic angle increases bandwidth relative to interaction
+    strength, suppressing correlation-driven order
+  - Temperature exceeding T_C destroys spontaneous magnetic order and the quantized
+    Hall state
+  - Excessive strain or disorder localizes flat-band states, destroying the coherent
+    topological transport
 sources:
 - id: ARXIV-1907.00261
   title: Intrinsic quantized anomalous Hall effect in a moiré heterostructure
@@ -181,6 +207,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

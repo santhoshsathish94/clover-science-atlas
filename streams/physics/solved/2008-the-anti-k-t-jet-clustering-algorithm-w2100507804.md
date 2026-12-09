@@ -12,141 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 52c4e3236ecfb9532fd708f27849b1e6bb263b453f18ac6a4b2879a8b2c2d782
-one_sentence_insight: Setting the power parameter to −1 in the generalised sequential recombination jet
-  algorithm yields perfectly rigid conical jet boundaries that are immune to soft radiation, eliminating
-  area fluctuations and pileup sensitivity.
-the_trick: 'Replace the transverse-momentum factor k_t with 1/k_t in the pair distance measure, so that
-  the distance between a hard particle and a soft particle is dominated by the hard particle''s large
-  momentum (making 1/k_t² small), while the distance between two soft particles is large because both
-  1/k_t² factors are large. This inverts the clustering priority: soft particles always merge onto hard
-  ones before clustering among themselves, producing jet boundaries that are perfectly conical and cannot
-  be deformed by soft radiation.'
-counterfactual: Without the negative power, cone algorithms like the iterative cone remain collinear unsafe
-  because a quasi-collinear splitting can change which particle seeds the jet, producing divergences in
-  NLO and higher-order perturbative QCD calculations. Sequential recombination algorithms with p ≥ 0 (kt,
-  Cambridge/Aachen) remain soft-adaptable, yielding fluctuating jet areas and significant sensitivity
-  to pileup and underlying-event contamination.
+one_sentence_insight: Setting the power parameter to −1 in the generalised sequential
+  recombination jet algorithm yields perfectly rigid conical jet boundaries that are
+  immune to soft radiation, eliminating area fluctuations and pileup sensitivity.
+the_trick: 'Replace the transverse-momentum factor k_t with 1/k_t in the pair distance
+  measure, so that the distance between a hard particle and a soft particle is dominated
+  by the hard particle''s large momentum (making 1/k_t² small), while the distance
+  between two soft particles is large because both 1/k_t² factors are large. This
+  inverts the clustering priority: soft particles always merge onto hard ones before
+  clustering among themselves, producing jet boundaries that are perfectly conical
+  and cannot be deformed by soft radiation.'
+counterfactual: Without the negative power, cone algorithms like the iterative cone
+  remain collinear unsafe because a quasi-collinear splitting can change which particle
+  seeds the jet, producing divergences in NLO and higher-order perturbative QCD calculations.
+  Sequential recombination algorithms with p ≥ 0 (kt, Cambridge/Aachen) remain soft-adaptable,
+  yielding fluctuating jet areas and significant sensitivity to pileup and underlying-event
+  contamination.
 enabling_conditions:
-- The generalised sequential recombination framework parametrised by a continuous power p in the distance
-  measure must exist, unifying kt (p=1) and Cambridge/Aachen (p=0) as special cases.
-- The angular distance Δ_ij in the rapidity–azimuth plane must be well-defined and the jet radius R must
-  be a fixed resolution parameter.
-- The algorithm must operate on a discrete set of final-state particles (or proto-jets) in high-energy
-  collider events where transverse momenta span a wide hierarchy.
+- The generalised sequential recombination framework parametrised by a continuous
+  power p in the distance measure must exist, unifying kt (p=1) and Cambridge/Aachen
+  (p=0) as special cases.
+- The angular distance Δ_ij in the rapidity–azimuth plane must be well-defined and
+  the jet radius R must be a fixed resolution parameter.
+- The algorithm must operate on a discrete set of final-state particles (or proto-jets)
+  in high-energy collider events where transverse momenta span a wide hierarchy.
 problem_structure:
-  objects: A set of final-state particles (or proto-jets) in the rapidity–azimuth (y, φ) plane, each characterised
-    by its position (y_i, φ_i) and transverse momentum k_{t,i}. A pairwise distance measure d_{ij} and
-    a beam distance d_{iB} govern the clustering sequence.
-  unknown: A clustering algorithm (distance measure and clustering rule) that simultaneously achieves
-    collinear safety, infrared safety, perfectly rigid conical jet boundaries, and zero area fluctuations.
-  constraints: The algorithm must be infrared-and-collinear safe (invariant under soft emission and collinear
-    splitting). Jet boundaries must not deform in response to soft radiation, so passive area equals active
-    area equals πR². The algorithm must avoid dependence on identifying a single hardest seed particle.
-  objective: Identify the value of the power parameter p in the generalised distance measure that yields
-    rigid conical boundaries while preserving collinear safety, and verify the resulting area and back-reaction
-    properties.
-  regime: High-energy hadron collider environment (Tevatron, LHC) with large numbers of particles (N up
-    to ~20000), where perturbative QCD calculations at NLO and beyond require collinear-safe algorithms
-    and pileup contamination demands rigid jet boundaries.
-  invariants: The passive area of an isolated hard jet is exactly πR² regardless of the presence of soft
-    radiation or the separation between hard jets. The active area equals the passive area, so area fluctuations
-    vanish identically. The non-global logarithmic structure reduces to that of an ideal rigid cone.
+  objects: A set of final-state particles (or proto-jets) in the rapidity–azimuth
+    (y, φ) plane, each characterised by its position (y_i, φ_i) and transverse momentum
+    k_{t,i}. A pairwise distance measure d_{ij} and a beam distance d_{iB} govern
+    the clustering sequence.
+  unknown: A clustering algorithm (distance measure and clustering rule) that simultaneously
+    achieves collinear safety, infrared safety, perfectly rigid conical jet boundaries,
+    and zero area fluctuations.
+  constraints: The algorithm must be infrared-and-collinear safe (invariant under
+    soft emission and collinear splitting). Jet boundaries must not deform in response
+    to soft radiation, so passive area equals active area equals πR². The algorithm
+    must avoid dependence on identifying a single hardest seed particle.
+  objective: Identify the value of the power parameter p in the generalised distance
+    measure that yields rigid conical boundaries while preserving collinear safety,
+    and verify the resulting area and back-reaction properties.
+  regime: High-energy hadron collider environment (Tevatron, LHC) with large numbers
+    of particles (N up to ~20000), where perturbative QCD calculations at NLO and
+    beyond require collinear-safe algorithms and pileup contamination demands rigid
+    jet boundaries.
+  invariants: The passive area of an isolated hard jet is exactly πR² regardless of
+    the presence of soft radiation or the separation between hard jets. The active
+    area equals the passive area, so area fluctuations vanish identically. The non-global
+    logarithmic structure reduces to that of an ideal rigid cone.
 failed_attempts:
 - approach: Iterative cone algorithm (used by CMS and Pythia's CellJet)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The iterative cone algorithm seeds a jet from the hardest particle in the event, but
-    a quasi-collinear splitting of that hardest particle can change which particle is hardest, abruptly
-    altering the seed and the number and content of hard jets, which produces divergences at NLO in inclusive
-    jet cross sections and at NNLO in multi-jet observables.
+  why_it_failed: The iterative cone algorithm seeds a jet from the hardest particle
+    in the event, but a quasi-collinear splitting of that hardest particle can change
+    which particle is hardest, abruptly altering the seed and the number and content
+    of hard jets, which produces divergences at NLO in inclusive jet cross sections
+    and at NNLO in multi-jet observables.
   span: s:004
 - approach: kt sequential recombination algorithm
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The kt algorithm's jet boundaries deform to absorb soft radiation, giving a passive area
-    of only 0.81πR² for a one-particle jet with area fluctuation σ = 0.28, which translates into significant
-    sensitivity to pileup and underlying-event contamination and degrades momentum resolution.
+  why_it_failed: The kt algorithm's jet boundaries deform to absorb soft radiation,
+    giving a passive area of only 0.81πR² for a one-particle jet with area fluctuation
+    σ = 0.28, which translates into significant sensitivity to pileup and underlying-event
+    contamination and degrades momentum resolution.
   span: s:007
 - approach: Cambridge/Aachen sequential recombination algorithm
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Like kt, the Cambridge/Aachen algorithm produces soft-adaptable boundaries with area
-    fluctuation σ = 0.26, leading to non-zero passive/active area differences and non-trivial area anomalous
-    dimensions that make jets sensitive to soft contamination.
+  why_it_failed: Like kt, the Cambridge/Aachen algorithm produces soft-adaptable boundaries
+    with area fluctuation σ = 0.26, leading to non-zero passive/active area differences
+    and non-trivial area anomalous dimensions that make jets sensitive to soft contamination.
   span: s:007
 operator_interface:
   requires:
-  - A set of items each carrying a scalar importance/weight and pairwise angular or metric distances
-  - A tunable power parameter p in the distance measure that controls the relative weighting of importance
-    vs. distance
-  - The importance scale must span at least one order of magnitude (hard vs. soft hierarchy) for the negative-power
-    regime to activate
+  - A set of items each carrying a scalar importance/weight and pairwise angular or
+    metric distances
+  - A tunable power parameter p in the distance measure that controls the relative
+    weighting of importance vs. distance
+  - The importance scale must span at least one order of magnitude (hard vs. soft
+    hierarchy) for the negative-power regime to activate
   produces:
-  - Rigid, perfectly conical cluster boundaries whose shape is invariant to low-importance items
-  - Zero boundary-area fluctuation and zero boundary anomalous dimension (passive area equals active area)
-  - Preservation of the underlying safety/splitting guarantees of the sequential-recombination framework
+  - Rigid, perfectly conical cluster boundaries whose shape is invariant to low-importance
+    items
+  - Zero boundary-area fluctuation and zero boundary anomalous dimension (passive
+    area equals active area)
+  - Preservation of the underlying safety/splitting guarantees of the sequential-recombination
+    framework
   conflicts_with:
-  - When all items have comparable importance (no hard/soft hierarchy), the negative-power distance measure
-    degenerates and boundaries become irregular
-  - When items are densely packed such that hard items are within 2R of each other, soft items can be
-    captured by multiple hard clusters, breaking conical rigidity
+  - When all items have comparable importance (no hard/soft hierarchy), the negative-power
+    distance measure degenerates and boundaries become irregular
+  - When items are densely packed such that hard items are within 2R of each other,
+    soft items can be captured by multiple hard clusters, breaking conical rigidity
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A family of agglomerative clustering algorithms parameterised by a power p in a combined
-    importance-distance metric is shown to contain a member (p = −1) that simultaneously satisfies two
-    previously incompatible safety properties and produces rigid, perfectly shaped cluster boundaries
-    immune to low-importance perturbations.
+  abstract_form: 'A family of agglomerative clustering algorithms parameterised by
+    a power p in a combined importance-distance metric is shown to contain a member
+    (p = −1) that simultaneously satisfies two previously incompatible safety properties
+    and produces rigid, perfectly shaped cluster boundaries immune to low-importance
+    perturbations.
 
     '
-  before_state: 'A set of items with heterogeneous importance scales and pairwise distances, to be partitioned
-    into clusters by an agglomerative sequential-recombination procedure. Two competing algorithm families
-    exist: one family produces rigid, idealised cluster shapes but is unsafe under fine-grained (collinear)
-    perturbations of the importance hierarchy; the other family is safe under such perturbations but produces
-    soft-adaptable, fluctuating cluster boundaries that absorb low-importance noise.
+  before_state: 'A set of items with heterogeneous importance scales and pairwise
+    distances, to be partitioned into clusters by an agglomerative sequential-recombination
+    procedure. Two competing algorithm families exist: one family produces rigid,
+    idealised cluster shapes but is unsafe under fine-grained (collinear) perturbations
+    of the importance hierarchy; the other family is safe under such perturbations
+    but produces soft-adaptable, fluctuating cluster boundaries that absorb low-importance
+    noise.
 
     '
-  obstacle: 'No single algorithm in the existing family achieves both (a) invariance of cluster boundaries
-    to low-importance items (rigid, conical shapes) and (b) safety under fine-grained perturbations of
-    the importance hierarchy (collinear safety). Seed-based methods that produce rigid shapes are disrupted
-    when a fine-grained splitting changes which item is the hardest seed; distance-measure-based methods
-    that are safe produce boundaries that deform to absorb soft noise, yielding non-zero boundary fluctuations.
+  obstacle: 'No single algorithm in the existing family achieves both (a) invariance
+    of cluster boundaries to low-importance items (rigid, conical shapes) and (b)
+    safety under fine-grained perturbations of the importance hierarchy (collinear
+    safety). Seed-based methods that produce rigid shapes are disrupted when a fine-grained
+    splitting changes which item is the hardest seed; distance-measure-based methods
+    that are safe produce boundaries that deform to absorb soft noise, yielding non-zero
+    boundary fluctuations.
 
     '
-  transformation: 'Invert the exponent on the importance scale in the pairwise distance measure from p
-    = +1 (importance-weighted) to p = −1 (inverse-importance-weighted), so that d_ij = min(1/w_i², 1/w_j²)
-    · Δ_ij² / R². This ensures that the distance from any low-importance item to a high-importance item
-    is always smaller than the distance between two low-importance items, forcing low-importance items
-    to always merge onto high-importance items first and producing perfectly rigid cluster boundaries
-    of fixed radius R.
+  transformation: 'Invert the exponent on the importance scale in the pairwise distance
+    measure from p = +1 (importance-weighted) to p = −1 (inverse-importance-weighted),
+    so that d_ij = min(1/w_i², 1/w_j²) · Δ_ij² / R². This ensures that the distance
+    from any low-importance item to a high-importance item is always smaller than
+    the distance between two low-importance items, forcing low-importance items to
+    always merge onto high-importance items first and producing perfectly rigid cluster
+    boundaries of fixed radius R.
 
     '
-  invariant_exploited: 'The strict ordering of inverse-importance scales: for any w_hard ≫ w_soft, 1/w_hard²
-    ≪ 1/w_soft², so the min-function in the distance measure is always dominated by the hard item''s inverse
-    importance. This creates a hard/soft hierarchy in the clustering sequence that is invariant to the
-    angular positions of soft items, making the boundary geometry a deterministic function of the hard-item
+  invariant_exploited: 'The strict ordering of inverse-importance scales: for any
+    w_hard ≫ w_soft, 1/w_hard² ≪ 1/w_soft², so the min-function in the distance measure
+    is always dominated by the hard item''s inverse importance. This creates a hard/soft
+    hierarchy in the clustering sequence that is invariant to the angular positions
+    of soft items, making the boundary geometry a deterministic function of the hard-item
     configuration alone.
 
     '
-  cost_paid: 'For p < 0, the dynamic nearest-neighbour graph used to accelerate clustering triggers a
-    worst-case scenario, raising the asymptotic computational cost from O(N ln N) to O(N^{3/2}), though
-    practical mitigations (FastJet strategies) reduce this for N ≲ 20000. Additionally, the rigid-boundary
-    guarantee holds strictly only for isolated hard clusters; softer clusters without a sufficiently hard
-    neighbour within 2R develop complex, non-conical shapes.
+  cost_paid: 'For p < 0, the dynamic nearest-neighbour graph used to accelerate clustering
+    triggers a worst-case scenario, raising the asymptotic computational cost from
+    O(N ln N) to O(N^{3/2}), though practical mitigations (FastJet strategies) reduce
+    this for N ≲ 20000. Additionally, the rigid-boundary guarantee holds strictly
+    only for isolated hard clusters; softer clusters without a sufficiently hard neighbour
+    within 2R develop complex, non-conical shapes.
 
     '
   preconditions:
-  - Items must carry a scalar importance measure with a clear hierarchy (at least one order of magnitude
-    separation between hard and soft items)
-  - Pairwise distances must be defined in a metric space with a well-defined angular or geometric separation
-    Δ_ij
+  - Items must carry a scalar importance measure with a clear hierarchy (at least
+    one order of magnitude separation between hard and soft items)
+  - Pairwise distances must be defined in a metric space with a well-defined angular
+    or geometric separation Δ_ij
   - A radius parameter R must be specified to set the cluster boundary scale
   failure_modes:
-  - When all items have comparable importance (no hard/soft hierarchy), the inverse-importance weighting
-    provides no ordering advantage and boundaries become irregular
-  - When hard items are within 2R of each other, soft items near the boundary can be captured by either
-    hard cluster, breaking the rigid conical shape
-  - The O(N^{3/2}) worst-case scaling makes the algorithm impractical for very large N without specialised
-    acceleration strategies
+  - When all items have comparable importance (no hard/soft hierarchy), the inverse-importance
+    weighting provides no ordering advantage and boundaries become irregular
+  - When hard items are within 2R of each other, soft items near the boundary can
+    be captured by either hard cluster, breaking the rigid conical shape
+  - The O(N^{3/2}) worst-case scaling makes the algorithm impractical for very large
+    N without specialised acceleration strategies
 sources:
 - id: W2100507804
   title: The anti- k t jet clustering algorithm
@@ -191,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

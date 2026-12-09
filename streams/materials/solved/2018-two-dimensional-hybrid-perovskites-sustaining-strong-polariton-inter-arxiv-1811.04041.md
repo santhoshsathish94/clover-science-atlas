@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1811.04041
 kind: solved_problem
-title: Two-Dimensional hybrid perovskites sustaining strong polariton interactions at room temperature
+title: Two-Dimensional hybrid perovskites sustaining strong polariton interactions
+  at room temperature
 year: 2018
 streams:
 - materials
@@ -12,161 +13,177 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: b2c1670b2d032274bc34ae3881ef69e4210b5661d443f5d3b560b21dc7012fe6
-one_sentence_insight: Large single-crystal flakes of two-dimensional layered perovskite sustain exciton-exciton
-  interaction energies at room temperature rivaling cryogenic GaAs quantum wells without any optical cavity.
-the_trick: The 2D perovskite's spontaneous multiple-quantum-well architecture places large-dipole oscillator-strength
-  [PbX₆]²⁻ inorganic sheets between organic cation bilayers, creating strong dielectric confinement that
-  yields a Rabi splitting of 170 meV. Because this oscillator strength is so large, the excitons couple
-  to the bare slab's own total-internal-reflection optical modes, producing strong coupling and measurable
-  nonlinear blueshifts even without an engineered cavity.
-counterfactual: Without the large oscillator strength and high single-crystal quality, polycrystalline
-  films' grain boundaries and non-radiative losses would suppress the coherent excitonic response, making
-  room-temperature polaritonic nonlinearities unmeasurable. The entire demonstration of cavity-free strong
-  coupling would collapse back to requiring cryogenic epitaxial platforms.
+one_sentence_insight: Large single-crystal flakes of two-dimensional layered perovskite
+  sustain exciton-exciton interaction energies at room temperature rivaling cryogenic
+  GaAs quantum wells without any optical cavity.
+the_trick: The 2D perovskite's spontaneous multiple-quantum-well architecture places
+  large-dipole oscillator-strength [PbX₆]²⁻ inorganic sheets between organic cation
+  bilayers, creating strong dielectric confinement that yields a Rabi splitting of
+  170 meV. Because this oscillator strength is so large, the excitons couple to the
+  bare slab's own total-internal-reflection optical modes, producing strong coupling
+  and measurable nonlinear blueshifts even without an engineered cavity.
+counterfactual: Without the large oscillator strength and high single-crystal quality,
+  polycrystalline films' grain boundaries and non-radiative losses would suppress
+  the coherent excitonic response, making room-temperature polaritonic nonlinearities
+  unmeasurable. The entire demonstration of cavity-free strong coupling would collapse
+  back to requiring cryogenic epitaxial platforms.
 enabling_conditions:
-- Single-crystal PEAI flakes grown by anti-solvent vapor-assisted crystallization and mechanical exfoliation,
-  free of grain-boundary non-radiative losses
-- Spontaneous multiple-quantum-well structure with [PbX₆]²⁻ inorganic sheets providing large binding energies
-  and strong dielectric confinement
-- Excitonic oscillator strength large enough to couple to the slab's own total-internal-reflection optical
-  modes without an external cavity
-- Room-temperature stability of the excitonic coherence, avoiding thermal broadening that destroys GaAs
-  quantum-well excitons above cryogenic temperatures
+- Single-crystal PEAI flakes grown by anti-solvent vapor-assisted crystallization
+  and mechanical exfoliation, free of grain-boundary non-radiative losses
+- Spontaneous multiple-quantum-well structure with [PbX₆]²⁻ inorganic sheets providing
+  large binding energies and strong dielectric confinement
+- Excitonic oscillator strength large enough to couple to the slab's own total-internal-reflection
+  optical modes without an external cavity
+- Room-temperature stability of the excitonic coherence, avoiding thermal broadening
+  that destroys GaAs quantum-well excitons above cryogenic temperatures
 problem_structure:
-  objects: Two-dimensional layered perovskite single-crystal flakes (PEAI) supporting exciton-polariton
-    quasiparticles; optical cavity modes (Fabry-Perot or slab TIR modes); excitonic and photonic Hopfield
-    coefficients governing mixing.
-  unknown: The exciton-exciton interaction constant per layer (g_exc,lay) and the spin-dependent interaction
-    ratio (|α₂/α₁|) at room temperature, and whether they reach magnitudes comparable to cryogenic inorganic
-    quantum wells.
-  constraints: Excitonic coherence must survive at 300 K; crystal quality must be single-crystalline to
-    avoid non-radiative losses; mean-field linear blueshift approximation (ΔE ∝ n_pol) holds only at low
-    polariton density; spin-dependent repulsion must be resolvable via circular vs. linear pump polarization.
-  objective: Demonstrate and quantify strong exciton-exciton interaction energies at room temperature
-    in a material system that does not require cryogenic cooling or epitaxial growth, enabling practical
-    polaritonic logic devices.
-  regime: Room-temperature, two-dimensional excitonic regime with strong light-matter coupling (Rabi splitting
-    ≫ linewidth); low polariton density where mean-field linear blueshift applies; single-crystal flake
-    thickness spanning multiple quantum wells.
-  invariants: Reversibility of polariton blueshift upon power reduction (ruling out degradation); spin-dependent
-    interaction hierarchy (same-spin repulsion ≫ opposite-spin interaction); proportionality of blueshift
-    to excitonic Hopfield fraction |C_LP|² across different polariton branches.
+  objects: Two-dimensional layered perovskite single-crystal flakes (PEAI) supporting
+    exciton-polariton quasiparticles; optical cavity modes (Fabry-Perot or slab TIR
+    modes); excitonic and photonic Hopfield coefficients governing mixing.
+  unknown: The exciton-exciton interaction constant per layer (g_exc,lay) and the
+    spin-dependent interaction ratio (|α₂/α₁|) at room temperature, and whether they
+    reach magnitudes comparable to cryogenic inorganic quantum wells.
+  constraints: Excitonic coherence must survive at 300 K; crystal quality must be
+    single-crystalline to avoid non-radiative losses; mean-field linear blueshift
+    approximation (ΔE ∝ n_pol) holds only at low polariton density; spin-dependent
+    repulsion must be resolvable via circular vs. linear pump polarization.
+  objective: Demonstrate and quantify strong exciton-exciton interaction energies
+    at room temperature in a material system that does not require cryogenic cooling
+    or epitaxial growth, enabling practical polaritonic logic devices.
+  regime: Room-temperature, two-dimensional excitonic regime with strong light-matter
+    coupling (Rabi splitting ≫ linewidth); low polariton density where mean-field
+    linear blueshift applies; single-crystal flake thickness spanning multiple quantum
+    wells.
+  invariants: Reversibility of polariton blueshift upon power reduction (ruling out
+    degradation); spin-dependent interaction hierarchy (same-spin repulsion ≫ opposite-spin
+    interaction); proportionality of blueshift to excitonic Hopfield fraction |C_LP|²
+    across different polariton branches.
 failed_attempts:
 - approach: Epitaxial GaAs quantum wells in optical cavities
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: GaAs quantum wells deliver strong polariton-polariton interactions only at cryogenic
-    temperatures; at room temperature, thermal broadening destroys the excitonic coherence needed for
-    measurable nonlinearities, causing the strong-coupling regime to break down.
+  why_it_failed: GaAs quantum wells deliver strong polariton-polariton interactions
+    only at cryogenic temperatures; at room temperature, thermal broadening destroys
+    the excitonic coherence needed for measurable nonlinearities, causing the strong-coupling
+    regime to break down.
   span: s:004
 - approach: Organic polariton materials at room temperature
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Organic systems exhibit interaction constants more than one order of magnitude smaller
-    than those in cryogenic inorganic quantum wells, making their room-temperature nonlinearities too
-    weak for practical polaritonic devices.
+  why_it_failed: Organic systems exhibit interaction constants more than one order
+    of magnitude smaller than those in cryogenic inorganic quantum wells, making their
+    room-temperature nonlinearities too weak for practical polaritonic devices.
   span: s:022
 - approach: Polycrystalline perovskite films
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Grain-to-grain heterogeneity and non-radiative losses in polycrystalline films prevent
-    clean measurement of excitonic nonlinearities, masking the coherent excitonic response needed for
-    observable blueshifts.
+  why_it_failed: Grain-to-grain heterogeneity and non-radiative losses in polycrystalline
+    films prevent clean measurement of excitonic nonlinearities, masking the coherent
+    excitonic response needed for observable blueshifts.
   span: s:007
 - approach: Cavity-embedded device fabrication with DBR mirrors
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The structural complexity of requiring bottom DBR growth, crystal growth, and top DBR
-    sputtering complicates fabrication for device integration, limiting scalability and practical deployment
-    of polaritonic platforms.
+  why_it_failed: The structural complexity of requiring bottom DBR growth, crystal
+    growth, and top DBR sputtering complicates fabrication for device integration,
+    limiting scalability and practical deployment of polaritonic platforms.
   span: s:015
 operator_interface:
   requires:
-  - A layered or quasi-2D material whose charge carriers are quantum-confined in at least one spatial
-    dimension, yielding large binding energies and tunable oscillator strengths
-  - A dielectric asymmetry (high-ε well / low-ε barrier) sufficient to enforce dielectric confinement
-    of the excitonic transition
-  - Single-crystal or single-domain sample quality such that grain-boundary non-radiative losses do not
-    dominate the coherent excitonic response
+  - A layered or quasi-2D material whose charge carriers are quantum-confined in at
+    least one spatial dimension, yielding large binding energies and tunable oscillator
+    strengths
+  - A dielectric asymmetry (high-ε well / low-ε barrier) sufficient to enforce dielectric
+    confinement of the excitonic transition
+  - Single-crystal or single-domain sample quality such that grain-boundary non-radiative
+    losses do not dominate the coherent excitonic response
   produces:
-  - A strongly interacting excitonic subsystem with a quantifiable interaction constant g_exc,lay measurable
-    via power-dependent spectral blueshifts
-  - Strong light-matter coupling (Rabi splitting resolvable in reflectivity or transmission) without requiring
-    an externally fabricated optical cavity, provided the slab supports total-internal-reflection guided
-    modes
-  - Spin-resolved interaction asymmetry (same-spin repulsion >> opposite-spin attraction) verifiable via
-    circular vs. linear pump polarizaton
+  - A strongly interacting excitonic subsystem with a quantifiable interaction constant
+    g_exc,lay measurable via power-dependent spectral blueshifts
+  - Strong light-matter coupling (Rabi splitting resolvable in reflectivity or transmission)
+    without requiring an externally fabricated optical cavity, provided the slab supports
+    total-internal-reflection guided modes
+  - Spin-resolved interaction asymmetry (same-spin repulsion >> opposite-spin attraction)
+    verifiable via circular vs. linear pump polarizaton
   conflicts_with:
-  - Polycrystalline or highly disordered films where grain boundaries introduce non-radiative recombination
-    that masks the coherent excitonic blueshift
-  - Polariton densities high enough that many-body correlations beyond the mean-field linear ΔE ∝ n_pol
-    relation become significant
-  - Systems where thermal energy at the operating temperature exceeds the exciton binding energy, causing
-    thermal dissociation of the confined excitonic state
+  - Polycrystalline or highly disordered films where grain boundaries introduce non-radiative
+    recombination that masks the coherent excitonic blueshift
+  - Polariton densities high enough that many-body correlations beyond the mean-field
+    linear ΔE ∝ n_pol relation become significant
+  - Systems where thermal energy at the operating temperature exceeds the exciton
+    binding energy, causing thermal dissociation of the confined excitonic state
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Confine charge carriers into a thin quasi-two-dimensional layer embedded between low-dielectric-constant
-    barriers, so that quantum confinement and dielectric contrast jointly amplify the oscillator strength
-    and binding energy of the dominant excitation, enabling strong inter-particle interactions at ambient
+  abstract_form: 'Confine charge carriers into a thin quasi-two-dimensional layer
+    embedded between low-dielectric-constant barriers, so that quantum confinement
+    and dielectric contrast jointly amplify the oscillator strength and binding energy
+    of the dominant excitation, enabling strong inter-particle interactions at ambient
     thermal energy.
 
     '
-  before_state: 'A bulk or polycrystalline material whose excitonic (or equivalent quasi-particle) oscillator
-    strength is too weak and whose thermal broadening is too large at operating temperature to sustain
-    measurable coherent many-body interactions; alternatively, a competing material class whose interaction
-    constant is intrinsically more than one order of magnitude too small.
+  before_state: 'A bulk or polycrystalline material whose excitonic (or equivalent
+    quasi-particle) oscillator strength is too weak and whose thermal broadening is
+    too large at operating temperature to sustain measurable coherent many-body interactions;
+    alternatively, a competing material class whose interaction constant is intrinsically
+    more than one order of magnitude too small.
 
     '
-  obstacle: 'At elevated temperature, thermal energy broadens the spectral linewidth of the excitation
-    beyond the interaction energy scale, destroying the coherence required for measurable nonlinear response;
-    polycrystalline alternatives introduce spatial inhomogeneity that adds non-radiative decay channels,
-    further suppressing the coherent signal below the detection threshold.
+  obstacle: 'At elevated temperature, thermal energy broadens the spectral linewidth
+    of the excitation beyond the interaction energy scale, destroying the coherence
+    required for measurable nonlinear response; polycrystalline alternatives introduce
+    spatial inhomogeneity that adds non-radiative decay channels, further suppressing
+    the coherent signal below the detection threshold.
 
     '
-  transformation: 'Restrict the charge-carrier motion to a thin layer (thickness ≲ exciton Bohr radius)
-    sandwiched between barriers of lower dielectric constant, creating a natural multiple-quantum-well
-    stack. Quantum confinement increases the overlap integral (oscillator strength) of the confined transition,
-    while dielectric confinement enhances the Coulomb binding energy. The resulting large oscillator strength
-    couples the confined excitation to the slab''s own guided optical modes (or an external cavity), producing
-    a resolvable Rabi splitting and a large interaction constant measurable via power-dependent spectral
-    shifts.
+  transformation: 'Restrict the charge-carrier motion to a thin layer (thickness ≲
+    exciton Bohr radius) sandwiched between barriers of lower dielectric constant,
+    creating a natural multiple-quantum-well stack. Quantum confinement increases
+    the overlap integral (oscillator strength) of the confined transition, while dielectric
+    confinement enhances the Coulomb binding energy. The resulting large oscillator
+    strength couples the confined excitation to the slab''s own guided optical modes
+    (or an external cavity), producing a resolvable Rabi splitting and a large interaction
+    constant measurable via power-dependent spectral shifts.
 
     '
-  invariant_exploited: 'The excitonic Hopfield decomposition: the effective interaction constant of a
-    hybridized mode scales as g_pol = |C_exc|² · g_exc,lay, where |C_exc|² is the excitonic fraction.
-    By maximizing g_exc,lay through confinement, the interaction survives projection onto the photonic
-    branch even when the excitonic fraction is moderate. Additionally, the spin-exchange symmetry of the
-    confined exciton gas enforces a fixed ratio of same-spin to opposite-spin interaction amplitudes,
+  invariant_exploited: 'The excitonic Hopfield decomposition: the effective interaction
+    constant of a hybridized mode scales as g_pol = |C_exc|² · g_exc,lay, where |C_exc|²
+    is the excitonic fraction. By maximizing g_exc,lay through confinement, the interaction
+    survives projection onto the photonic branch even when the excitonic fraction
+    is moderate. Additionally, the spin-exchange symmetry of the confined exciton
+    gas enforces a fixed ratio of same-spin to opposite-spin interaction amplitudes,
     providing an internal consistency check.
 
     '
-  cost_paid: 'Requires high-quality single-crystal growth and mechanical exfoliation (or equivalent layer-isolation
-    technique); the reduced dimensionality decreases the absolute number of interacting particles per
-    unit volume compared to a bulk 3D system; the mean-field linear blueshift approximation holds only
-    at low excitation density, imposing an upper bound on usable polariton population.
+  cost_paid: 'Requires high-quality single-crystal growth and mechanical exfoliation
+    (or equivalent layer-isolation technique); the reduced dimensionality decreases
+    the absolute number of interacting particles per unit volume compared to a bulk
+    3D system; the mean-field linear blueshift approximation holds only at low excitation
+    density, imposing an upper bound on usable polariton population.
 
     '
   preconditions:
-  - The material must spontaneously form a layered structure with alternating high- and low-dielectric-constant
-    regions (natural or engineered quantum wells)
-  - The exciton binding energy in the confined layer must exceed the thermal energy kT at the target operating
-    temperature
-  - The sample must be single-crystalline (or single-domain) over the optical mode volume to avoid grain-boundary
-    quenching
-  - The slab thickness or an external cavity must support a photonic mode resonant (or near-resonant)
-    with the confined excitonic transition
+  - The material must spontaneously form a layered structure with alternating high-
+    and low-dielectric-constant regions (natural or engineered quantum wells)
+  - The exciton binding energy in the confined layer must exceed the thermal energy
+    kT at the target operating temperature
+  - The sample must be single-crystalline (or single-domain) over the optical mode
+    volume to avoid grain-boundary quenching
+  - The slab thickness or an external cavity must support a photonic mode resonant
+    (or near-resonant) with the confined excitonic transition
   failure_modes:
-  - Grain boundaries or polycrystalline disorder introduce non-radiative recombination that broadens the
-    excitonic linewidth beyond the interaction energy, destroying the measurable blueshift
-  - Excitation density exceeds the mean-field regime, activating many-body correlations that invalidate
-    the linear ΔE ∝ n_pol relation
-  - Operating temperature rises above the thermal dissociation threshold of the confined exciton, collapsing
-    the oscillator strength
-  - Dielectric contrast between well and barrier layers is insufficient, reducing the Coulomb enhancement
-    and thus the exciton binding energy below kT
+  - Grain boundaries or polycrystalline disorder introduce non-radiative recombination
+    that broadens the excitonic linewidth beyond the interaction energy, destroying
+    the measurable blueshift
+  - Excitation density exceeds the mean-field regime, activating many-body correlations
+    that invalidate the linear ΔE ∝ n_pol relation
+  - Operating temperature rises above the thermal dissociation threshold of the confined
+    exciton, collapsing the oscillator strength
+  - Dielectric contrast between well and barrier layers is insufficient, reducing
+    the Coulomb enhancement and thus the exciton binding energy below kT
 sources:
 - id: ARXIV-1811.04041
-  title: Two-Dimensional hybrid perovskites sustaining strong polariton interactions at room temperature
+  title: Two-Dimensional hybrid perovskites sustaining strong polariton interactions
+    at room temperature
   url: https://arxiv.org/abs/1811.04041
 solves:
 - P-two-dimensional-hybrid-perovskites-sustaining-strong-pol
@@ -211,6 +228,7 @@ provenance:
     exec_on: eng-12
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,19 +12,22 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d33dd0269dbd4e3b3f17b1154c15a16042abba26962375514543bfc14daab371
-one_sentence_insight: In a zero-sum ballot stuffing game, the attacker's optimal deployment is a pure
-  strategy from a convex program partitioning stations into three sets, while the defender randomizes
-  inspection probabilities inversely proportional to marginal stuffing.
-the_trick: The attacker's continuous action space admits a pure-strategy equilibrium because any mixed
-  strategy has a deterministic best response, collapsing the attacker's problem to a convex program with
-  an auxiliary variable capturing surviving stuffed votes. The defender's discrete combinatorial action
-  space forces mixed randomization, but a carefully constructed marginal-cost-aware inspection probability
-  formula p_a = 1 - g'_a(z*_a)/θ_{z*} makes the attacker indifferent across all max-stuffed booths, locking
-  in Nash equilibrium.
-counterfactual: Without the structure slope θ_z tying marginal costs across the max-stuffed set, no consistent
-  mixed strategy for the defender would exist, and the attacker could exploit any pure defender strategy
-  by shifting stuffing to the least-inspected booth. The defender's mixed strategy construction also relies
-  on Farkas' lemma to guarantee a distribution over K-subsets matching the marginals; without this, the
+one_sentence_insight: In a zero-sum ballot stuffing game, the attacker's optimal deployment
+  is a pure strategy from a convex program partitioning stations into three sets,
+  while the defender randomizes inspection probabilities inversely proportional to
+  marginal stuffing.
+the_trick: The attacker's continuous action space admits a pure-strategy equilibrium
+  because any mixed strategy has a deterministic best response, collapsing the attacker's
+  problem to a convex program with an auxiliary variable capturing surviving stuffed
+  votes. The defender's discrete combinatorial action space forces mixed randomization,
+  but a carefully constructed marginal-cost-aware inspection probability formula p_a
+  = 1 - g'_a(z*_a)/θ_{z*} makes the attacker indifferent across all max-stuffed booths,
+  locking in Nash equilibrium.
+counterfactual: Without the structure slope θ_z tying marginal costs across the max-stuffed
+  set, no consistent mixed strategy for the defender would exist, and the attacker
+  could exploit any pure defender strategy by shifting stuffing to the least-inspected
+  booth. The defender's mixed strategy construction also relies on Farkas' lemma to
+  guarantee a distribution over K-subsets matching the marginals; without this, the
   equilibrium pair cannot be certified.
 enabling_conditions:
 - Strictly convex, differentiable, increasing cost functions g_j for each station
@@ -33,123 +36,145 @@ enabling_conditions:
 - Zero-sum payoff structure (plebiscite or parliamentary)
 - Simultaneous-move game with complete information
 problem_structure:
-  objects: 'Two asymmetric players over J polling stations: attacker P1 with continuous stuffing vector
-    z ∈ R₊^J under budget G, and defender P_A choosing K stations to inspect from J. Each station has
-    a convex cost function g_j. Payoff is election win probability.'
-  unknown: 'The Nash equilibrium pair (z*, q*): the attacker''s optimal continuous stuffing allocation
-    z* and the defender''s mixed strategy q* over K-subsets of stations.'
-  constraints: Budget constraint Σ g_j(z_j) ≤ G must hold. Defender inspects exactly K stations, nullifying
-    all stuffing at those locations. Cost functions are strictly convex, differentiable, and increasing.
-    K < J.
-  objective: Characterize the Nash equilibrium of a zero-sum game where attacker maximizes win probability
-    and defender minimizes it, with asymmetric continuous-vs-combinatorial strategy spaces.
-  regime: Finite J stations, finite K inspectors, finite continuous budget G. No asymptotic regime; the
-    problem is exact for any finite parameters satisfying K < J and convex cost assumptions.
-  invariants: Budget is fully spent at optimum (Sum Condition). Marginal costs in the max-stuffed set
-    A_z are strictly below the structure slope θ_z, which is strictly below marginal costs in the unstuffed
-    set C_z. Defender's inspection probabilities sum to K and each lies in [0,1].
+  objects: 'Two asymmetric players over J polling stations: attacker P1 with continuous
+    stuffing vector z ∈ R₊^J under budget G, and defender P_A choosing K stations
+    to inspect from J. Each station has a convex cost function g_j. Payoff is election
+    win probability.'
+  unknown: 'The Nash equilibrium pair (z*, q*): the attacker''s optimal continuous
+    stuffing allocation z* and the defender''s mixed strategy q* over K-subsets of
+    stations.'
+  constraints: Budget constraint Σ g_j(z_j) ≤ G must hold. Defender inspects exactly
+    K stations, nullifying all stuffing at those locations. Cost functions are strictly
+    convex, differentiable, and increasing. K < J.
+  objective: Characterize the Nash equilibrium of a zero-sum game where attacker maximizes
+    win probability and defender minimizes it, with asymmetric continuous-vs-combinatorial
+    strategy spaces.
+  regime: Finite J stations, finite K inspectors, finite continuous budget G. No asymptotic
+    regime; the problem is exact for any finite parameters satisfying K < J and convex
+    cost assumptions.
+  invariants: Budget is fully spent at optimum (Sum Condition). Marginal costs in
+    the max-stuffed set A_z are strictly below the structure slope θ_z, which is strictly
+    below marginal costs in the unstuffed set C_z. Defender's inspection probabilities
+    sum to K and each lies in [0,1].
 failed_attempts:
 - approach: Classical Colonel Blotto symmetric mixed-strategy equilibria
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Classical Blotto games assume symmetric players with symmetric battlefields where equilibrium
-    relies on uniform or symmetric mixed strategies, but the Ballot Stuffing Game breaks every such assumption
-    through asymmetric resource types (continuous vs. binary), asymmetric payoff structures (nullification
-    vs. marginal gain), and heterogeneous battlefield cost functions.
+  why_it_failed: Classical Blotto games assume symmetric players with symmetric battlefields
+    where equilibrium relies on uniform or symmetric mixed strategies, but the Ballot
+    Stuffing Game breaks every such assumption through asymmetric resource types (continuous
+    vs. binary), asymmetric payoff structures (nullification vs. marginal gain), and
+    heterogeneous battlefield cost functions.
   span: s:002
 - approach: Prior algorithmic Blotto equilibrium methods (Roberson, Amini, Behnezhad)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Prior algorithmic work addressed symmetric or near-symmetric settings and does not apply
-    to the asymmetric Ballot Stuffing Game; the defender's combinatorial action space of C(J,K) pure strategies
-    makes direct Nash computation intractable.
+  why_it_failed: Prior algorithmic work addressed symmetric or near-symmetric settings
+    and does not apply to the asymmetric Ballot Stuffing Game; the defender's combinatorial
+    action space of C(J,K) pure strategies makes direct Nash computation intractable.
   span: s:006
 - approach: Standard water-filling solution extended to K > 0
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Water-filling works for K=0 (no inspection) but fails when K > 0 because the defender's
-    inspection creates combinatorially many constraints in the attacker's optimization, one for each K-subset,
-    destroying the tractable structure.
+  why_it_failed: Water-filling works for K=0 (no inspection) but fails when K > 0
+    because the defender's inspection creates combinatorially many constraints in
+    the attacker's optimization, one for each K-subset, destroying the tractable structure.
   span: s:021
 operator_interface:
   requires:
-  - A zero-sum two-player resource-allocation game with one player holding a continuous convex-cost action
-    space and the other holding a discrete combinatorial action space
-  - Strictly convex, differentiable, increasing cost functions for the continuous player
+  - A zero-sum two-player resource-allocation game with one player holding a continuous
+    convex-cost action space and the other holding a discrete combinatorial action
+    space
+  - Strictly convex, differentiable, increasing cost functions for the continuous
+    player
   - Defender budget K strictly less than number of battlefields J
   - A well-defined Stackelberg leader problem solvable as a convex program
   produces:
-  - A pure-strategy Nash equilibrium for the continuous player characterized by a three-set partition
-    (max-stuffed, partially stuffed, unstuffed) with slope-order and structure-slope conditions
-  - A mixed-strategy Nash equilibrium for the discrete player with marginals inversely proportional to
-    marginal costs at the continuous player's optimum
-  - A constructive algorithm for computing the equilibrium via the three optimality conditions
+  - A pure-strategy Nash equilibrium for the continuous player characterized by a
+    three-set partition (max-stuffed, partially stuffed, unstuffed) with slope-order
+    and structure-slope conditions
+  - A mixed-strategy Nash equilibrium for the discrete player with marginals inversely
+    proportional to marginal costs at the continuous player's optimum
+  - A constructive algorithm for computing the equilibrium via the three optimality
+    conditions
   conflicts_with:
-  - Games where both players have continuous action spaces (pure-strategy equilibrium may not exist or
-    may require different characterization)
-  - Games where cost functions are non-convex or non-differentiable (slope conditions break down)
-  - Settings where defender has partial or continuous inspection capabilities (binary nullification assumption
-    violated)
-  - Cases where optimal solution has fewer than K+1 booths at maximum stuffing level (defender collapses
-    attacker payoff to zero)
+  - Games where both players have continuous action spaces (pure-strategy equilibrium
+    may not exist or may require different characterization)
+  - Games where cost functions are non-convex or non-differentiable (slope conditions
+    break down)
+  - Settings where defender has partial or continuous inspection capabilities (binary
+    nullification assumption violated)
+  - Cases where optimal solution has fewer than K+1 booths at maximum stuffing level
+    (defender collapses attacker payoff to zero)
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A zero-sum resource-allocation game between a continuous-budget player with convex costs
-    and a discrete-budget player with combinatorial actions is solved by decomposing the Stackelberg leader
-    problem into a convex program, partitioning resources into three sets by marginal-cost ordering, and
-    constructing a mixed strategy for the discrete player whose inspection probabilities are inversely
-    proportional to marginal costs, thereby equalizing effective costs and locking in a Nash equilibrium.
+  abstract_form: 'A zero-sum resource-allocation game between a continuous-budget
+    player with convex costs and a discrete-budget player with combinatorial actions
+    is solved by decomposing the Stackelberg leader problem into a convex program,
+    partitioning resources into three sets by marginal-cost ordering, and constructing
+    a mixed strategy for the discrete player whose inspection probabilities are inversely
+    proportional to marginal costs, thereby equalizing effective costs and locking
+    in a Nash equilibrium.
 
     '
-  before_state: 'Two asymmetric players compete over J battlefields: one distributes a continuous resource
-    budget under convex cost functions, the other selects K battlefields for binary nullification. The
-    payoff depends on surviving resource allocation after nullification. The combinatorial defender action
-    space and heterogeneous convex costs prevent direct equilibrium characterization.
+  before_state: 'Two asymmetric players compete over J battlefields: one distributes
+    a continuous resource budget under convex cost functions, the other selects K
+    battlefields for binary nullification. The payoff depends on surviving resource
+    allocation after nullification. The combinatorial defender action space and heterogeneous
+    convex costs prevent direct equilibrium characterization.
 
     '
-  obstacle: 'The defender''s combinatorial action space (choose K from J) creates exponentially many pure
-    strategies, making direct Nash computation intractable. The attacker''s continuous convex-cost structure
-    means standard water-filling fails when K > 0 because the defender''s inspection introduces combinatorially
+  obstacle: 'The defender''s combinatorial action space (choose K from J) creates
+    exponentially many pure strategies, making direct Nash computation intractable.
+    The attacker''s continuous convex-cost structure means standard water-filling
+    fails when K > 0 because the defender''s inspection introduces combinatorially
     many constraints into the attacker''s optimization problem.
 
     '
-  transformation: '(1) Reformulate the Stackelberg leader problem as a convex program with auxiliary variable
-    U and constraints indexed by all K-subsets. (2) At optimum, partition battlefields into three sets
-    by marginal cost: A_z (below threshold θ_z), B_z (equal to θ_z), C_z (above θ_z). (3) Define structure
-    slope θ_z = sum of marginal costs in A_z divided by (|A_z| - K). (4) Construct defender''s mixed strategy
-    with marginals p_a = 1 - g''_a(z*_a)/θ_z* for a ∈ A_z*, ensuring sum p_a = K. (5) Prove Nash equilibrium
-    by showing the proportionality (1 - p_a) ∝ g''_a(z*_a) equalizes effective marginal costs across A_z*,
-    making the attacker indifferent.
+  transformation: '(1) Reformulate the Stackelberg leader problem as a convex program
+    with auxiliary variable U and constraints indexed by all K-subsets. (2) At optimum,
+    partition battlefields into three sets by marginal cost: A_z (below threshold
+    θ_z), B_z (equal to θ_z), C_z (above θ_z). (3) Define structure slope θ_z = sum
+    of marginal costs in A_z divided by (|A_z| - K). (4) Construct defender''s mixed
+    strategy with marginals p_a = 1 - g''_a(z*_a)/θ_z* for a ∈ A_z*, ensuring sum
+    p_a = K. (5) Prove Nash equilibrium by showing the proportionality (1 - p_a) ∝
+    g''_a(z*_a) equalizes effective marginal costs across A_z*, making the attacker
+    indifferent.
 
     '
-  invariant_exploited: 'The marginal-cost-proportional inspection probability formula creates an indifference
-    condition: the defender''s mixed strategy makes the attacker''s effective marginal cost identical
-    across all max-stuffed battlefields, so any reallocation within A_z* is payoff-neutral. This indifference
-    is the fixed point that locks in equilibrium. The three-set partition structure (slope order + structure
+  invariant_exploited: 'The marginal-cost-proportional inspection probability formula
+    creates an indifference condition: the defender''s mixed strategy makes the attacker''s
+    effective marginal cost identical across all max-stuffed battlefields, so any
+    reallocation within A_z* is payoff-neutral. This indifference is the fixed point
+    that locks in equilibrium. The three-set partition structure (slope order + structure
     slope + sum conditions) is invariant under the convex optimization''s KKT conditions.
 
     '
-  cost_paid: 'Requires strictly convex, differentiable, increasing cost functions. Requires K < J. The
-    defender''s mixed strategy construction relies on Farkas'' lemma to guarantee existence of a consistent
-    distribution over K-subsets matching the marginals. The algorithm exploits the three-set partition
-    but requires regularity assumptions on cost functions. Extension to parliamentary (weighted-station)
-    models increases complexity because station-level wins, not total votes, determine outcome.
+  cost_paid: 'Requires strictly convex, differentiable, increasing cost functions.
+    Requires K < J. The defender''s mixed strategy construction relies on Farkas''
+    lemma to guarantee existence of a consistent distribution over K-subsets matching
+    the marginals. The algorithm exploits the three-set partition but requires regularity
+    assumptions on cost functions. Extension to parliamentary (weighted-station) models
+    increases complexity because station-level wins, not total votes, determine outcome.
 
     '
   preconditions:
   - Zero-sum two-player structure with asymmetric action spaces (continuous vs. discrete)
-  - Strictly convex, differentiable, increasing cost functions for the continuous player
+  - Strictly convex, differentiable, increasing cost functions for the continuous
+    player
   - Defender budget K strictly less than number of battlefields J
   - Simultaneous-move or Stackelberg commitment structure (not repeated or dynamic)
   failure_modes:
-  - If optimal solution has |A_z| ≤ K, defender nullifies all stuffing and attacker payoff collapses to
-    zero
-  - If cost functions are non-convex or non-differentiable, slope-order and structure-slope conditions
-    fail
-  - If defender has continuous or partial inspection capabilities, binary nullification assumption breaks
-  - If both players have continuous action spaces, the pure-vs-mixed equilibrium structure does not apply
-  - In parliamentary models with weighted stations, equilibrium structure becomes more complex and the
-    simple three-set partition may not suffice
+  - If optimal solution has |A_z| ≤ K, defender nullifies all stuffing and attacker
+    payoff collapses to zero
+  - If cost functions are non-convex or non-differentiable, slope-order and structure-slope
+    conditions fail
+  - If defender has continuous or partial inspection capabilities, binary nullification
+    assumption breaks
+  - If both players have continuous action spaces, the pure-vs-mixed equilibrium structure
+    does not apply
+  - In parliamentary models with weighted stations, equilibrium structure becomes
+    more complex and the simple three-set partition may not suffice
 sources:
 - id: ARXIV-2412.06222
   title: 'Blotto on the Ballot: A Ballot Stuffing Blotto Game'
@@ -197,6 +222,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

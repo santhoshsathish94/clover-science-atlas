@@ -12,66 +12,77 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d8a2e20c2b1b4252aa237a037564121ff69410ec2129532a7da945b6a13b2e82
-one_sentence_insight: Tumors starve infiltrating T cells of glucose, suppressing mTOR activity and IFN-γ
-  production, which drives cancer progression even when tumor antigens are present.
-the_trick: The authors used a regressor/progressor sarcoma pair to directly manipulate tumor glycolysis
-  while preserving antigen expression, showing that raising glycolytic flux in antigenic tumors is sufficient
-  to convert them into progressors. They then demonstrated that checkpoint blockade (CTLA-4, PD-1, PD-L1)
-  restores extracellular glucose availability and rescues T cell metabolic fitness and cytokine output.
-counterfactual: Without the ability to independently vary tumor glycolysis while holding antigenicity
-  constant, glucose competition could not be separated from antigen loss as a cause of T cell failure.
-  If glucose competition were not causal, enhancing glycolysis in antigenic tumors would not convert them
-  into progressors, and PD-L1 blockade would not raise extracellular glucose or restore T cell function.
+one_sentence_insight: Tumors starve infiltrating T cells of glucose, suppressing mTOR
+  activity and IFN-γ production, which drives cancer progression even when tumor antigens
+  are present.
+the_trick: The authors used a regressor/progressor sarcoma pair to directly manipulate
+  tumor glycolysis while preserving antigen expression, showing that raising glycolytic
+  flux in antigenic tumors is sufficient to convert them into progressors. They then
+  demonstrated that checkpoint blockade (CTLA-4, PD-1, PD-L1) restores extracellular
+  glucose availability and rescues T cell metabolic fitness and cytokine output.
+counterfactual: Without the ability to independently vary tumor glycolysis while holding
+  antigenicity constant, glucose competition could not be separated from antigen loss
+  as a cause of T cell failure. If glucose competition were not causal, enhancing
+  glycolysis in antigenic tumors would not convert them into progressors, and PD-L1
+  blockade would not raise extracellular glucose or restore T cell function.
 enabling_conditions:
-- A matched regressor/progressor tumor pair (R and P) sharing genetic background but differing in antigen
-  expression and glycolytic rate
-- Genetic tools (c-Myc, PDK1, Glut1, HK2 overexpression) to independently raise glycolytic flux in antigenic
-  tumors without altering antigenicity
-- Metabolic readouts (ECAR, OCR, 2-NBDG glucose uptake, mTOR target phosphorylation) applicable to both
-  tumor cells and TILs
-- Checkpoint blockade antibodies (anti-CTLA-4, anti-PD-1, anti-P-L1) that alter tumor-intrinsic metabolism
-  beyond immune signaling
-- Ex vivo TIL culture assays that isolate tumor-T cell metabolic competition from systemic immune effects
+- A matched regressor/progressor tumor pair (R and P) sharing genetic background but
+  differing in antigen expression and glycolytic rate
+- Genetic tools (c-Myc, PDK1, Glut1, HK2 overexpression) to independently raise glycolytic
+  flux in antigenic tumors without altering antigenicity
+- Metabolic readouts (ECAR, OCR, 2-NBDG glucose uptake, mTOR target phosphorylation)
+  applicable to both tumor cells and TILs
+- Checkpoint blockade antibodies (anti-CTLA-4, anti-PD-1, anti-P-L1) that alter tumor-intrinsic
+  metabolism beyond immune signaling
+- Ex vivo TIL culture assays that isolate tumor-T cell metabolic competition from
+  systemic immune effects
 problem_structure:
-  objects: Tumor cells characterized by glycolytic flux (ECAR, glucose uptake rate) and antigen expression;
-    tumor-infiltrating lymphocytes characterized by mTOR activity, glucose uptake, and IFN-γ output; the
-    shared tumor microenvironment as a finite glucose reservoir.
-  unknown: The causal map from tumor glycolytic rate to T cell functional suppression to net cancer progression
-    outcome, and whether checkpoint blockade reverses this map.
-  constraints: Glucose supply to the microenvironment is finite and shared; T cell effector function (IFN-γ
-    production) depends on glycolytic flux which depends on available glucose; antigen expression and
-    glycolytic rate are separable but were previously confounded in natural tumor comparisons.
-  objective: Establish that metabolic competition for glucose is a sufficient causal driver of T cell
-    dysfunction and tumor progression, independent of antigen recognition failure, and that checkpoint
-    blockade can reverse this metabolic suppression.
-  regime: In vivo solid tumor microenvironment with high tumor glycolytic demand; ex vivo co-culture of
-    TILs with tumor cells; intermediate glucose supply where competition is rate-limiting rather than
-    absolute deprivation.
-  invariants: Mutant spectrin-β2 antigen expression is retained across R-1%, R-cMyc, R-PDK1, R-Glut1,
-    and R-HK2 tumors; TILs from both R and P tumors are activated and express T-bet, ruling out absence
-    of tumor-specific T cells as the explanation for P tumor failure.
+  objects: Tumor cells characterized by glycolytic flux (ECAR, glucose uptake rate)
+    and antigen expression; tumor-infiltrating lymphocytes characterized by mTOR activity,
+    glucose uptake, and IFN-γ output; the shared tumor microenvironment as a finite
+    glucose reservoir.
+  unknown: The causal map from tumor glycolytic rate to T cell functional suppression
+    to net cancer progression outcome, and whether checkpoint blockade reverses this
+    map.
+  constraints: Glucose supply to the microenvironment is finite and shared; T cell
+    effector function (IFN-γ production) depends on glycolytic flux which depends
+    on available glucose; antigen expression and glycolytic rate are separable but
+    were previously confounded in natural tumor comparisons.
+  objective: Establish that metabolic competition for glucose is a sufficient causal
+    driver of T cell dysfunction and tumor progression, independent of antigen recognition
+    failure, and that checkpoint blockade can reverse this metabolic suppression.
+  regime: In vivo solid tumor microenvironment with high tumor glycolytic demand;
+    ex vivo co-culture of TILs with tumor cells; intermediate glucose supply where
+    competition is rate-limiting rather than absolute deprivation.
+  invariants: Mutant spectrin-β2 antigen expression is retained across R-1%, R-cMyc,
+    R-PDK1, R-Glut1, and R-HK2 tumors; TILs from both R and P tumors are activated
+    and express T-bet, ruling out absence of tumor-specific T cells as the explanation
+    for P tumor failure.
 failed_attempts:
-- approach: Attributing T cell failure solely to poor antigen recognition or absence of tumor-specific
-    T cells
+- approach: Attributing T cell failure solely to poor antigen recognition or absence
+    of tumor-specific T cells
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: TILs from both R and P tumors were activated and expressed T-bet, so they were transcriptionally
-    competent to produce IFN-γ, ruling out a simple absence of tumor-specific T cells as the cause of
-    failure in progressor tumors.
+  why_it_failed: TILs from both R and P tumors were activated and expressed T-bet,
+    so they were transcriptionally competent to produce IFN-γ, ruling out a simple
+    absence of tumor-specific T cells as the cause of failure in progressor tumors.
   span: s:007
-- approach: Attributing T cell failure solely to checkpoint-mediated exhaustion (PD-1/PD-L1 axis)
+- approach: Attributing T cell failure solely to checkpoint-mediated exhaustion (PD-1/PD-L1
+    axis)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The PD-1hi phenotype of P tumor TILs was consistent with hyporesponsiveness but did not
-    explain why metabolically similar infiltrates behaved differently, because checkpoint status and nutrient
-    competition were confounded in natural tumor comparisons.
+  why_it_failed: The PD-1hi phenotype of P tumor TILs was consistent with hyporesponsiveness
+    but did not explain why metabolically similar infiltrates behaved differently,
+    because checkpoint status and nutrient competition were confounded in natural
+    tumor comparisons.
   span: s:007
-- approach: Comparing R and P tumors directly to identify the cause of differential T cell function
+- approach: Comparing R and P tumors directly to identify the cause of differential
+    T cell function
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: R and P tumors differed in both antigenicity and glycolytic rate, so antigen recognition
-    failure and glucose competition could not be separated by comparing them alone without experiments
-    that independently varied each factor.
+  why_it_failed: R and P tumors differed in both antigenicity and glycolytic rate,
+    so antigen recognition failure and glucose competition could not be separated
+    by comparing them alone without experiments that independently varied each factor.
   span: s:011
 operator_interface:
   requires:
@@ -80,66 +91,77 @@ operator_interface:
   - Ability to independently modulate each agent's consumption rate
   - A measurable readout linking resource availability to effector output
   produces:
-  - Causal attribution of effector failure to resource competition rather than signaling deficiency
-  - A therapeutic lever (checkpoint blockade) that reduces the dominant consumer's uptake and restores
-    resource availability
+  - Causal attribution of effector failure to resource competition rather than signaling
+    deficiency
+  - A therapeutic lever (checkpoint blockade) that reduces the dominant consumer's
+    uptake and restores resource availability
   conflicts_with:
-  - When the dominant consumer shifts to alternative fuel sources (e.g., OXPHOS), the resource-competition
-    mechanism no longer operates through the targeted metabolite
-  - When effector cells have undergone prolonged deprivation, functional recovery may be irreversible
-    regardless of resource restoration
+  - When the dominant consumer shifts to alternative fuel sources (e.g., OXPHOS),
+    the resource-competition mechanism no longer operates through the targeted metabolite
+  - When effector cells have undergone prolonged deprivation, functional recovery
+    may be irreversible regardless of resource restoration
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: competitive_resource_deprivation
-  abstract_form: 'Two agents sharing a finite resource pool compete; the higher-consumption agent suppresses
-    the lower-consumption agent''s functional output by depleting the shared resource below the threshold
-    required for that output, and reducing the dominant agent''s consumption rate restores the subordinate
-    agent''s function.
+  abstract_form: 'Two agents sharing a finite resource pool compete; the higher-consumption
+    agent suppresses the lower-consumption agent''s functional output by depleting
+    the shared resource below the threshold required for that output, and reducing
+    the dominant agent''s consumption rate restores the subordinate agent''s function.
 
     '
-  before_state: 'Two agent populations co-localized in a shared environment with a finite supply of a
-    rate-limiting resource; one population exhibits high consumption flux while the other exhibits suppressed
-    functional output despite being present and competent.
+  before_state: 'Two agent populations co-localized in a shared environment with a
+    finite supply of a rate-limiting resource; one population exhibits high consumption
+    flux while the other exhibits suppressed functional output despite being present
+    and competent.
 
     '
-  obstacle: 'The subordinate agent''s failure is confounded with intrinsic signaling or recognition deficits,
-    making it impossible to distinguish whether the failure is due to absent activation signals or to
-    resource starvation caused by the dominant agent''s consumption.
+  obstacle: 'The subordinate agent''s failure is confounded with intrinsic signaling
+    or recognition deficits, making it impossible to distinguish whether the failure
+    is due to absent activation signals or to resource starvation caused by the dominant
+    agent''s consumption.
 
     '
-  transformation: '(1) Demonstrate that the dominant agent''s elevated consumption depletes the shared
-    resource below the subordinate agent''s functional threshold; (2) selectively enhance the dominant
-    agent''s consumption while holding the subordinate agent''s activation constant, showing that this
-    alone converts a controlled outcome to a failed outcome; (3) apply an intervention that reduces the
-    dominant agent''s consumption rate, thereby restoring resource availability and subordinate agent
+  transformation: '(1) Demonstrate that the dominant agent''s elevated consumption
+    depletes the shared resource below the subordinate agent''s functional threshold;
+    (2) selectively enhance the dominant agent''s consumption while holding the subordinate
+    agent''s activation constant, showing that this alone converts a controlled outcome
+    to a failed outcome; (3) apply an intervention that reduces the dominant agent''s
+    consumption rate, thereby restoring resource availability and subordinate agent
     function.
 
     '
-  invariant_exploited: 'Conservation of the shared resource: available_resource = supply − dominant_consumption
-    − subordinate_consumption. Functional output of the subordinate agent is a monotone function of available_resource,
-    so any increase in dominant consumption necessarily decreases subordinate output at fixed supply.
+  invariant_exploited: 'Conservation of the shared resource: available_resource =
+    supply − dominant_consumption − subordinate_consumption. Functional output of
+    the subordinate agent is a monotone function of available_resource, so any increase
+    in dominant consumption necessarily decreases subordinate output at fixed supply.
 
     '
-  cost_paid: 'Requires orthogonal manipulation of each agent''s consumption rate independent of its activation
-    state; requires a measurable proxy linking resource concentration to functional output; the dominant
-    agent''s consumption reduction may carry pleiotropic effects beyond the targeted pathway.
+  cost_paid: 'Requires orthogonal manipulation of each agent''s consumption rate independent
+    of its activation state; requires a measurable proxy linking resource concentration
+    to functional output; the dominant agent''s consumption reduction may carry pleiotropic
+    effects beyond the targeted pathway.
 
     '
   preconditions:
   - Both agents are metabolically active and consume the same rate-limiting resource
-  - The subordinate agent's functional output is resource-concentration-dependent (not solely signaling-dependent)
-  - The dominant agent's consumption rate can be experimentally or therapeutically modulated
-  - A readout exists that distinguishes resource-limited suppression from signaling-mediated suppression
+  - The subordinate agent's functional output is resource-concentration-dependent
+    (not solely signaling-dependent)
+  - The dominant agent's consumption rate can be experimentally or therapeutically
+    modulated
+  - A readout exists that distinguishes resource-limited suppression from signaling-mediated
+    suppression
   failure_modes:
-  - The dominant agent switches to an alternative resource, breaking the single-resource competition assumption
-  - The subordinate agent's suppression becomes epigenetically or metabolically irreversible after prolonged
-    deprivation
+  - The dominant agent switches to an alternative resource, breaking the single-resource
+    competition assumption
+  - The subordinate agent's suppression becomes epigenetically or metabolically irreversible
+    after prolonged deprivation
   - Multiple resources are co-limiting, so relieving one does not restore function
-  - The subordinate agent's failure is actually driven by a parallel inhibitory signaling pathway, not
-    resource depletion
+  - The subordinate agent's failure is actually driven by a parallel inhibitory signaling
+    pathway, not resource depletion
 sources:
 - id: PMC-4864363
-  title: Metabolic Competition in the Tumor Microenvironment Is a Driver of Cancer Progression
+  title: Metabolic Competition in the Tumor Microenvironment Is a Driver of Cancer
+    Progression
   url: https://doi.org/10.1016/j.cell.2015.08.016
 solves:
 - P-metabolic-competition-in-the-tumor-microenvironment-is-a
@@ -179,6 +201,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

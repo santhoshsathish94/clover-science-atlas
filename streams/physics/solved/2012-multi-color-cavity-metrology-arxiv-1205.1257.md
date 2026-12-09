@@ -12,144 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: b2ce6d946e00aeb1897346f23fa807a842603cca21437e563552869534311f20
-one_sentence_insight: A frequency-doubled auxiliary laser locked to one arm cavity independently senses
-  and controls that cavity length, reducing seismic disturbance effects by four orders of magnitude.
-the_trick: Lock a 532 nm AUX laser to the arm cavity via PDH, then heterodyne the transmitted AUX beam
-  against a frequency-doubled sample of the main 1064 nm PSL beam to produce a beat note encoding cavity
-  length relative to the main laser. A delay-line frequency discriminator with coarse and fine paths enables
-  a hand-off from wide-range acquisition to sub-picometer steady-state control, and an artificial offset
-  in the discriminator sweeps the cavity into PSL resonance deterministically.
-counterfactual: Without this multi-color technique, bringing aLIGO's multiple coupled cavities into simultaneous
-  resonance is an exercise in futility because no reliable optical signals provide cavity length information
-  until all cavities are already resonant. The chicken-and-egg dependency between lock acquisition and
-  interferometric readout remains unbroken.
+one_sentence_insight: A frequency-doubled auxiliary laser locked to one arm cavity
+  independently senses and controls that cavity length, reducing seismic disturbance
+  effects by four orders of magnitude.
+the_trick: Lock a 532 nm AUX laser to the arm cavity via PDH, then heterodyne the
+  transmitted AUX beam against a frequency-doubled sample of the main 1064 nm PSL
+  beam to produce a beat note encoding cavity length relative to the main laser. A
+  delay-line frequency discriminator with coarse and fine paths enables a hand-off
+  from wide-range acquisition to sub-picometer steady-state control, and an artificial
+  offset in the discriminator sweeps the cavity into PSL resonance deterministically.
+counterfactual: Without this multi-color technique, bringing aLIGO's multiple coupled
+  cavities into simultaneous resonance is an exercise in futility because no reliable
+  optical signals provide cavity length information until all cavities are already
+  resonant. The chicken-and-egg dependency between lock acquisition and interferometric
+  readout remains unbroken.
 enabling_conditions:
-- A second laser wavelength (532 nm) exists that can resonate in the same arm cavity and be independently
-  locked via PDH without depending on the main interferometer state.
-- The transmitted AUX beam can be heterodyned against a frequency-doubled sample of the main PSL beam
-  to produce a measurable beat note encoding relative cavity length.
-- The delay-line frequency discriminator provides both a coarse path (7.3 ns delay, 34 MHz range) for
-  acquisition and a fine path (270 ns delay, 3.6 MHz range) for steady-state precision, enabling smooth
-  hand-off.
-- The PSL-MC loop suppresses PSL frequency noise coupling into the arm stabilization loop by more than
-  10^6 at 100 Hz, making the main laser reference effectively clean.
+- A second laser wavelength (532 nm) exists that can resonate in the same arm cavity
+  and be independently locked via PDH without depending on the main interferometer
+  state.
+- The transmitted AUX beam can be heterodyned against a frequency-doubled sample of
+  the main PSL beam to produce a measurable beat note encoding relative cavity length.
+- The delay-line frequency discriminator provides both a coarse path (7.3 ns delay,
+  34 MHz range) for acquisition and a fine path (270 ns delay, 3.6 MHz range) for
+  steady-state precision, enabling smooth hand-off.
+- The PSL-MC loop suppresses PSL frequency noise coupling into the arm stabilization
+  loop by more than 10^6 at 100 Hz, making the main laser reference effectively clean.
 problem_structure:
-  objects: Multiple coupled optical cavities (arm cavities, mode cleaner) in a long-baseline gravitational-wave
-    interferometer; two laser wavelengths (1064 nm PSL, 532 nm AUX); suspended test-mass mirrors subject
-    to seismic motion; a delay-line frequency discriminator with coarse and fine signal paths.
-  unknown: The cavity length of each arm cavity relative to the main laser wavelength, to sufficient precision
-    (10 pm RMS) to enable deterministic lock acquisition of all coupled cavities simultaneously.
-  constraints: Seismic-induced residual mirror motions of approximately 1e-7 m below 1 Hz; no reliable
-    optical signal provides cavity length information until all cavities are already resonant; the cavity
-    acts as a single-pole low-pass filter with pole at 18 kHz for the 532 nm beam; differential disturbances
-    between AUX and PSL beams transmit directly to residual displacement noise.
-  objective: Achieve independent, deterministic sensing and control of individual arm cavity lengths to
-    within 10 pm RMS, enabling reliable hierarchical lock acquisition of the full interferometer independent
-    of its global locked state.
-  regime: Ground-based kilometer-scale interferometry with multiple coupled cavities, sub-Hertz seismic
-    noise floor, and cavity finesse high enough that the resonance condition is extremely narrow relative
-    to free-swinging mirror excursions.
-  invariants: The cavity length-frequency relation dL/L = dnu/nu holds exactly; the cavity transfer function
-    H_AUX(f) = i(f/f_c)/(1 + i(f/f_c)) is a fixed single-pole high-pass shape below the 18 kHz pole; the
-    closed-loop suppression factor 1/(1 + G_ALS) is determined by the discriminator slope, loop filter,
-    and mirror aperture.
+  objects: Multiple coupled optical cavities (arm cavities, mode cleaner) in a long-baseline
+    gravitational-wave interferometer; two laser wavelengths (1064 nm PSL, 532 nm
+    AUX); suspended test-mass mirrors subject to seismic motion; a delay-line frequency
+    discriminator with coarse and fine signal paths.
+  unknown: The cavity length of each arm cavity relative to the main laser wavelength,
+    to sufficient precision (10 pm RMS) to enable deterministic lock acquisition of
+    all coupled cavities simultaneously.
+  constraints: Seismic-induced residual mirror motions of approximately 1e-7 m below
+    1 Hz; no reliable optical signal provides cavity length information until all
+    cavities are already resonant; the cavity acts as a single-pole low-pass filter
+    with pole at 18 kHz for the 532 nm beam; differential disturbances between AUX
+    and PSL beams transmit directly to residual displacement noise.
+  objective: Achieve independent, deterministic sensing and control of individual
+    arm cavity lengths to within 10 pm RMS, enabling reliable hierarchical lock acquisition
+    of the full interferometer independent of its global locked state.
+  regime: Ground-based kilometer-scale interferometry with multiple coupled cavities,
+    sub-Hertz seismic noise floor, and cavity finesse high enough that the resonance
+    condition is extremely narrow relative to free-swinging mirror excursions.
+  invariants: The cavity length-frequency relation dL/L = dnu/nu holds exactly; the
+    cavity transfer function H_AUX(f) = i(f/f_c)/(1 + i(f/f_c)) is a fixed single-pole
+    high-pass shape below the 18 kHz pole; the closed-loop suppression factor 1/(1
+    + G_ALS) is determined by the discriminator slope, loop filter, and mirror aperture.
 failed_attempts:
 - approach: Digital interferometry and suspension-point interferometry for lock acquisition
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These methods were demonstrated only on shorter-baseline cavities and did not provide
-    an independent sensor for cavity lengths that does not depend on the main interferometer being locked,
-    leaving the chicken-and-egg dependency unresolved for aLIGO's coupled-cavity architecture.
+  why_it_failed: These methods were demonstrated only on shorter-baseline cavities
+    and did not provide an independent sensor for cavity lengths that does not depend
+    on the main interferometer being locked, leaving the chicken-and-egg dependency
+    unresolved for aLIGO's coupled-cavity architecture.
   span: s:007
-- approach: Algorithms using digital controls, clever sequencing of feedback loops, and mixing of interferometric
-    signals
+- approach: Algorithms using digital controls, clever sequencing of feedback loops,
+    and mixing of interferometric signals
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These approaches remained insufficient because the interferometer's own readout cannot
-    sense cavity lengths until the cavities are already locked, yet the cavities cannot be locked without
-    the readout, making cavity length fundamentally unobservable from within the locked-state signal chain.
+  why_it_failed: These approaches remained insufficient because the interferometer's
+    own readout cannot sense cavity lengths until the cavities are already locked,
+    yet the cavities cannot be locked without the readout, making cavity length fundamentally
+    unobservable from within the locked-state signal chain.
   span: s:005
 operator_interface:
   requires:
   - A resonant cavity whose length fluctuates under external disturbance
-  - A second, independently lockable auxiliary wavelength that can be frequency-locked to the cavity
+  - A second, independently lockable auxiliary wavelength that can be frequency-locked
+    to the cavity
   - A reference beam at the primary wavelength available for heterodyne mixing
-  - A frequency-doubled (or harmonically related) optical path to generate a measurable beat note encoding
-    cavity length relative to the reference
+  - A frequency-doubled (or harmonically related) optical path to generate a measurable
+    beat note encoding cavity length relative to the reference
   produces:
-  - A continuous error signal proportional to cavity-length deviation from the reference, with dynamic
-    range tunable via discriminator path selection
-  - A deterministic hand-off from coarse acquisition to fine steady-state control, suppressing external
-    disturbances by the loop gain 1/(1+G)
-  - A tunable artificial offset that sweeps cavity length to meet an external resonance condition, enabling
-    hierarchical lock acquisition
+  - A continuous error signal proportional to cavity-length deviation from the reference,
+    with dynamic range tunable via discriminator path selection
+  - A deterministic hand-off from coarse acquisition to fine steady-state control,
+    suppressing external disturbances by the loop gain 1/(1+G)
+  - A tunable artificial offset that sweeps cavity length to meet an external resonance
+    condition, enabling hierarchical lock acquisition
   conflicts_with:
-  - Differential disturbances between the two wavelengths that are not common-mode (these bypass the loop
-    suppression and transmit directly to residual noise)
-  - Cavity geometries where the auxiliary wavelength does not transmit through the input test-mass coating
-    (no beat-note extraction possible)
-  - Systems requiring simultaneous multi-cavity lock without extending the scheme to each coupled cavity
-    independently
+  - Differential disturbances between the two wavelengths that are not common-mode
+    (these bypass the loop suppression and transmit directly to residual noise)
+  - Cavity geometries where the auxiliary wavelength does not transmit through the
+    input test-mass coating (no beat-note extraction possible)
+  - Systems requiring simultaneous multi-cavity lock without extending the scheme
+    to each coupled cavity independently
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'Two co-located but spectrally distinct probes of the same resonant structure are heterodyned
-    to produce a beat note that encodes the structure''s geometric state relative to an external reference,
-    enabling independent sensing and control without requiring the primary probe to already be in resonance.
+  abstract_form: 'Two co-located but spectrally distinct probes of the same resonant
+    structure are heterodyned to produce a beat note that encodes the structure''s
+    geometric state relative to an external reference, enabling independent sensing
+    and control without requiring the primary probe to already be in resonance.
 
     '
-  before_state: 'A resonant structure whose geometric parameter (length) fluctuates under external disturbance,
-    with no reliable readout signal available because the primary probe requires the structure to already
-    be in a specific resonance condition to generate a usable error signal — a circular dependency between
-    sensing and actuation.
+  before_state: 'A resonant structure whose geometric parameter (length) fluctuates
+    under external disturbance, with no reliable readout signal available because
+    the primary probe requires the structure to already be in a specific resonance
+    condition to generate a usable error signal — a circular dependency between sensing
+    and actuation.
 
     '
-  obstacle: 'The readout signal for the primary probe exists only when the structure is already at the
-    correct resonance, but the structure cannot be brought to resonance without the readout — a chicken-and-egg
-    lock-acquisition deadlock compounded by external disturbances that prevent passive settling.
+  obstacle: 'The readout signal for the primary probe exists only when the structure
+    is already at the correct resonance, but the structure cannot be brought to resonance
+    without the readout — a chicken-and-egg lock-acquisition deadlock compounded by
+    external disturbances that prevent passive settling.
 
     '
-  transformation: 'Introduce a second, spectrally distinct auxiliary probe that is independently lockable
-    to the structure via a self-referencing technique (e.g., sideband locking). Heterodyne the auxiliary
-    probe''s output against a frequency-multipled sample of the primary reference beam to generate a beat
-    note whose frequency is linearly proportional to the structure''s geometric deviation relative to
-    the primary reference. Use a multi-range discriminator (coarse + fine paths) to provide a continuous
-    error signal spanning acquisition and steady-state regimes, then apply a deterministic offset sweep
-    to bring the structure into the primary resonance condition.
+  transformation: 'Introduce a second, spectrally distinct auxiliary probe that is
+    independently lockable to the structure via a self-referencing technique (e.g.,
+    sideband locking). Heterodyne the auxiliary probe''s output against a frequency-multipled
+    sample of the primary reference beam to generate a beat note whose frequency is
+    linearly proportional to the structure''s geometric deviation relative to the
+    primary reference. Use a multi-range discriminator (coarse + fine paths) to provide
+    a continuous error signal spanning acquisition and steady-state regimes, then
+    apply a deterministic offset sweep to bring the structure into the primary resonance
+    condition.
 
     '
-  invariant_exploited: 'The linear mapping between geometric length fluctuations and optical frequency
-    fluctuations (dL/L = dν/ν) is wavelength-independent, so a beat note between two harmonically related
-    frequencies encodes the same geometric information regardless of which wavelength carries the signal.
-    The cavity''s single-pole low-pass transfer function acts as a natural high-pass filter on the error
-    signal below the cavity pole, automatically suppressing slow drifts while passing faster disturbances
+  invariant_exploited: 'The linear mapping between geometric length fluctuations and
+    optical frequency fluctuations (dL/L = dν/ν) is wavelength-independent, so a beat
+    note between two harmonically related frequencies encodes the same geometric information
+    regardless of which wavelength carries the signal. The cavity''s single-pole low-pass
+    transfer function acts as a natural high-pass filter on the error signal below
+    the cavity pole, automatically suppressing slow drifts while passing faster disturbances
     to the discriminator.
 
     '
-  cost_paid: 'Requires a second laser at a harmonic of the primary wavelength, frequency-doubling optics,
-    and a dedicated extraction path from the vacuum envelope. The auxiliary loop''s bandwidth is limited
-    by the cavity pole frequency, so disturbances below the pole are suppressed but disturbances above
-    the pole pass through unattenuated. Differential (non-common-mode) noise between the two wavelengths
-    is not suppressed by the loop and contributes directly to residual error.
+  cost_paid: 'Requires a second laser at a harmonic of the primary wavelength, frequency-doubling
+    optics, and a dedicated extraction path from the vacuum envelope. The auxiliary
+    loop''s bandwidth is limited by the cavity pole frequency, so disturbances below
+    the pole are suppressed but disturbances above the pole pass through unattenuated.
+    Differential (non-common-mode) noise between the two wavelengths is not suppressed
+    by the loop and contributes directly to residual error.
 
     '
   preconditions:
-  - The resonant structure must be transparent (or partially transmissive) to both the primary and auxiliary
-    wavelengths
-  - The auxiliary wavelength must be derivable as a harmonic of the primary reference (enabling heterodyne
-    detection)
-  - A self-referencing locking technique (e.g., PDH with phase-modulation sidebands) must be available
-    for the auxiliary probe to independently lock to the structure
-  - External disturbances must be partially common-mode between the two wavelengths for loop suppression
-    to be effective
+  - The resonant structure must be transparent (or partially transmissive) to both
+    the primary and auxiliary wavelengths
+  - The auxiliary wavelength must be derivable as a harmonic of the primary reference
+    (enabling heterodyne detection)
+  - A self-referencing locking technique (e.g., PDH with phase-modulation sidebands)
+    must be available for the auxiliary probe to independently lock to the structure
+  - External disturbances must be partially common-mode between the two wavelengths
+    for loop suppression to be effective
   failure_modes:
-  - Differential disturbances between the two spectral channels bypass the common-mode rejection and transmit
-    directly to residual noise
-  - If the auxiliary wavelength is absorbed or reflected rather than transmitted through the input optic,
-    no beat note can be extracted
-  - The scheme addresses only a single cavity; extending to multiple coupled cavities requires independent
-    auxiliary probes for each, and simultaneous lock acquisition remains unsolved by this method alone
-  - Below the cavity pole frequency, the high-pass character of the transfer function means quasi-static
-    length drifts are invisible to the discriminator, requiring an independent slow-drift correction loop
+  - Differential disturbances between the two spectral channels bypass the common-mode
+    rejection and transmit directly to residual noise
+  - If the auxiliary wavelength is absorbed or reflected rather than transmitted through
+    the input optic, no beat note can be extracted
+  - The scheme addresses only a single cavity; extending to multiple coupled cavities
+    requires independent auxiliary probes for each, and simultaneous lock acquisition
+    remains unsolved by this method alone
+  - Below the cavity pole frequency, the high-pass character of the transfer function
+    means quasi-static length drifts are invisible to the discriminator, requiring
+    an independent slow-drift correction loop
 sources:
 - id: ARXIV-1205.1257
   title: Multi-color Cavity Metrology
@@ -197,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

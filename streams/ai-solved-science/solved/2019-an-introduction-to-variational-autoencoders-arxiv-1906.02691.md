@@ -12,142 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 494c0f52ee4aa2e8fdec13edfd75ab1cfc5879f8e6511a68f1d18ac9af6bfe68
-one_sentence_insight: A neural recognition model amortizes posterior inference across all data points,
-  and a reparameterization trick decouples sampling noise from parameters, enabling end-to-end SGD training
-  of deep latent-variable models.
-the_trick: The reparameterization trick rewrites a stochastic latent sample z as a deterministic function
-  of an independent noise variable ε and the model parameters (e.g., z = μ_φ(x) + σ_φ(x)·ε), so gradients
-  flow cleanly through the sampling operation without differentiating the random draw itself. This is
-  combined with amortized inference, where a single neural encoder q_φ(z|x) replaces per-datapoint variational
-  optimization with one shared feedforward pass, and a unified variational lower bound on the marginal
-  likelihood provides one coherent objective for jointly training encoder and decoder.
-counterfactual: Without the reparameterization trick, gradient estimates through stochastic latent nodes
-  are dominated by sampling noise, making SGD impractical for deep networks. Without amortized inference,
-  each data point requires its own expensive optimization loop, scaling as O(N) separate variational fits
-  rather than a single shared model.
+one_sentence_insight: A neural recognition model amortizes posterior inference across
+  all data points, and a reparameterization trick decouples sampling noise from parameters,
+  enabling end-to-end SGD training of deep latent-variable models.
+the_trick: The reparameterization trick rewrites a stochastic latent sample z as a
+  deterministic function of an independent noise variable ε and the model parameters
+  (e.g., z = μ_φ(x) + σ_φ(x)·ε), so gradients flow cleanly through the sampling operation
+  without differentiating the random draw itself. This is combined with amortized
+  inference, where a single neural encoder q_φ(z|x) replaces per-datapoint variational
+  optimization with one shared feedforward pass, and a unified variational lower bound
+  on the marginal likelihood provides one coherent objective for jointly training
+  encoder and decoder.
+counterfactual: Without the reparameterization trick, gradient estimates through stochastic
+  latent nodes are dominated by sampling noise, making SGD impractical for deep networks.
+  Without amortized inference, each data point requires its own expensive optimization
+  loop, scaling as O(N) separate variational fits rather than a single shared model.
 enabling_conditions:
-- Latent variable model admits a factorized prior p(z) and conditional likelihood p(x|z) suitable for
-  neural parameterization
-- The sampling distribution for z is chosen so that a reparameterization exists (e.g., Gaussian, Gumbel-softmax)
-- A variational lower bound (ELBO) provides a tractable surrogate objective decomposable into a reconstruction
-  term and a KL divergence
-- Stochastic gradient descent with minibatches provides unbiased low-cost gradient estimates at scale
+- Latent variable model admits a factorized prior p(z) and conditional likelihood
+  p(x|z) suitable for neural parameterization
+- The sampling distribution for z is chosen so that a reparameterization exists (e.g.,
+  Gaussian, Gumbel-softmax)
+- A variational lower bound (ELBO) provides a tractable surrogate objective decomposable
+  into a reconstruction term and a KL divergence
+- Stochastic gradient descent with minibatches provides unbiased low-cost gradient
+  estimates at scale
 problem_structure:
-  objects: A directed graphical model with observed variables x ∈ R^D and continuous latent variables
-    z ∈ R^d, coupled through a conditional likelihood p_θ(x|z) and prior p(z). A recognition model q_φ(z|x)
-    approximates the intractable posterior. Both are parameterized by deep neural networks.
-  unknown: The model parameters θ (decoder weights) and variational parameters φ (encoder weights) that
-    jointly maximize a variational lower bound on the marginal log-likelihood log p_θ(x).
-  constraints: The marginal likelihood p_θ(x) = ∫ p_θ(x|z)p(z) dz is intractable (no closed form, no efficient
-    estimator). The true posterior p_θ(z|x) is likewise intractable. The latent variable z must remain
-    stochastic during training, introducing sampling noise into gradient computation.
-  objective: 'Maximize the evidence lower bound (ELBO): E_{q_φ(z|x)}[log p_θ(x|z)] − KL(q_φ(z|x) ‖ p(z)),
-    which is a tractable surrogate for the marginal log-likelihood, optimized jointly over θ and φ via
-    SGD.'
-  regime: High-dimensional observed data (images, text) with moderate-dimensional continuous latent spaces;
-    large-N regime where per-datapoint inference is computationally prohibitive and amortization is essential.
-  invariants: The ELBO is always a lower bound on log p_θ(x), with equality if and only if q_φ(z|x) equals
-    the true posterior. The reparameterized gradient estimator is unbiased with respect to the original
-    objective. The factorized prior p(z) and decoder structure p(x|z) remain fixed throughout training.
+  objects: A directed graphical model with observed variables x ∈ R^D and continuous
+    latent variables z ∈ R^d, coupled through a conditional likelihood p_θ(x|z) and
+    prior p(z). A recognition model q_φ(z|x) approximates the intractable posterior.
+    Both are parameterized by deep neural networks.
+  unknown: The model parameters θ (decoder weights) and variational parameters φ (encoder
+    weights) that jointly maximize a variational lower bound on the marginal log-likelihood
+    log p_θ(x).
+  constraints: The marginal likelihood p_θ(x) = ∫ p_θ(x|z)p(z) dz is intractable (no
+    closed form, no efficient estimator). The true posterior p_θ(z|x) is likewise
+    intractable. The latent variable z must remain stochastic during training, introducing
+    sampling noise into gradient computation.
+  objective: 'Maximize the evidence lower bound (ELBO): E_{q_φ(z|x)}[log p_θ(x|z)]
+    − KL(q_φ(z|x) ‖ p(z)), which is a tractable surrogate for the marginal log-likelihood,
+    optimized jointly over θ and φ via SGD.'
+  regime: High-dimensional observed data (images, text) with moderate-dimensional
+    continuous latent spaces; large-N regime where per-datapoint inference is computationally
+    prohibitive and amortization is essential.
+  invariants: The ELBO is always a lower bound on log p_θ(x), with equality if and
+    only if q_φ(z|x) equals the true posterior. The reparameterized gradient estimator
+    is unbiased with respect to the original objective. The factorized prior p(z)
+    and decoder structure p(x|z) remain fixed throughout training.
 failed_attempts:
 - approach: Traditional variational inference with per-datapoint variational distributions
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Each data point requires its own separate variational distribution and optimization loop,
-    so computational cost scales linearly with dataset size and no parameters are shared across observations,
-    making the approach infeasible for large datasets.
+  why_it_failed: Each data point requires its own separate variational distribution
+    and optimization loop, so computational cost scales linearly with dataset size
+    and no parameters are shared across observations, making the approach infeasible
+    for large datasets.
   span: s:008
 - approach: Helmholtz Machine wake-sleep algorithm
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The wake-sleep algorithm optimized separate, ad-hoc objectives for the recognition and
-    generative models rather than a single coherent likelihood bound, leading to inefficient and theoretically
-    unfounded learning dynamics.
+  why_it_failed: The wake-sleep algorithm optimized separate, ad-hoc objectives for
+    the recognition and generative models rather than a single coherent likelihood
+    bound, leading to inefficient and theoretically unfounded learning dynamics.
   span: s:009
 - approach: Direct maximum-likelihood optimization of the marginal likelihood
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The marginal likelihood integral p_θ(x) = ∫ p_θ(x|z) dz has no closed-form solution or
-    efficient estimator for most interesting models, blocking direct differentiation with respect to model
-    parameters and preventing gradient-based optimization.
+  why_it_failed: The marginal likelihood integral p_θ(x) = ∫ p_θ(x|z) dz has no closed-form
+    solution or efficient estimator for most interesting models, blocking direct differentiation
+    with respect to model parameters and preventing gradient-based optimization.
   span: s:038
-- approach: Naive stochastic sampling of latent variables during training without reparameterization
+- approach: Naive stochastic sampling of latent variables during training without
+    reparameterization
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Sampling stochastic latent variables during training introduces high-variance noise into
-    the gradients, making optimization unstable and preventing efficient learning through deep neural
-    network architectures.
+  why_it_failed: Sampling stochastic latent variables during training introduces high-variance
+    noise into the gradients, making optimization unstable and preventing efficient
+    learning through deep neural network architectures.
   span: s:008
 operator_interface:
   requires:
-  - A latent-variable model where the marginal likelihood is an intractable integral over latent variables
-  - A differentiable parameterization of both the approximate posterior and the likelihood conditional
-    distributions
-  - A noise distribution with a known, reparameterizable sampling form (e.g., location-scale family)
+  - A latent-variable model where the marginal likelihood is an intractable integral
+    over latent variables
+  - A differentiable parameterization of both the approximate posterior and the likelihood
+    conditional distributions
+  - A noise distribution with a known, reparameterizable sampling form (e.g., location-scale
+    family)
   produces:
-  - A tractable variational lower bound on the log marginal likelihood, differentiable end-to-end via
-    SGD
-  - A single amortized inference network mapping any input to latent-variable parameters in one forward
-    pass
+  - A tractable variational lower bound on the log marginal likelihood, differentiable
+    end-to-end via SGD
+  - A single amortized inference network mapping any input to latent-variable parameters
+    in one forward pass
   - Unbiased low-variance gradient estimates through stochastic sampling operations
   conflicts_with:
-  - Latent noise distributions that admit no reparameterization (e.g., discrete or non-continuous families
-    without score-function relaxations)
-  - Settings where the true posterior is too far from the chosen variational family, causing severe approximation
-    bias
+  - Latent noise distributions that admit no reparameterization (e.g., discrete or
+    non-continuous families without score-function relaxations)
+  - Settings where the true posterior is too far from the chosen variational family,
+    causing severe approximation bias
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'Replace per-instance intractable posterior inference with a single parameterized recognition
-    network that amortizes inference cost across all data points, while reparameterizing stochastic sampling
-    to decouple noise from learnable parameters so that gradients flow end-to-end through the latent-variable
-    pipeline.
+  abstract_form: 'Replace per-instance intractable posterior inference with a single
+    parameterized recognition network that amortizes inference cost across all data
+    points, while reparameterizing stochastic sampling to decouple noise from learnable
+    parameters so that gradients flow end-to-end through the latent-variable pipeline.
 
     '
-  before_state: 'A latent-variable model whose marginal likelihood is an intractable integral, requiring
-    expensive per-datapoint optimization to approximate the posterior, with no tractable path for gradient-based
-    joint optimization of inference and generative parameters.
+  before_state: 'A latent-variable model whose marginal likelihood is an intractable
+    integral, requiring expensive per-datapoint optimization to approximate the posterior,
+    with no tractable path for gradient-based joint optimization of inference and
+    generative parameters.
 
     '
-  obstacle: 'The marginal likelihood integral has no closed-form or efficient estimator, blocking direct
-    maximum-likelihood optimization; stochastic sampling of latent variables induces high-variance, non-differentiable
-    gradient contributions that prevent end-to-end SGD.
+  obstacle: 'The marginal likelihood integral has no closed-form or efficient estimator,
+    blocking direct maximum-likelihood optimization; stochastic sampling of latent
+    variables induces high-variance, non-differentiable gradient contributions that
+    prevent end-to-end SGD.
 
     '
-  transformation: '(1) Introduce a parametric recognition model q_phi(z|x) with shared parameters across
-    all data points, replacing per-datapoint variational distributions with a single amortized feedforward
-    map. (2) Apply the reparameterization trick: express z = g(epsilon, phi) where epsilon is drawn from
-    a fixed, parameter-free noise distribution, so that the stochasticity is externalized from the learnable
-    parameters. (3) Derive a single variational lower bound on the log marginal likelihood that couples
-    encoder and decoder into one unified objective optimized by SGD.
+  transformation: '(1) Introduce a parametric recognition model q_phi(z|x) with shared
+    parameters across all data points, replacing per-datapoint variational distributions
+    with a single amortized feedforward map. (2) Apply the reparameterization trick:
+    express z = g(epsilon, phi) where epsilon is drawn from a fixed, parameter-free
+    noise distribution, so that the stochasticity is externalized from the learnable
+    parameters. (3) Derive a single variational lower bound on the log marginal likelihood
+    that couples encoder and decoder into one unified objective optimized by SGD.
 
     '
-  invariant_exploited: 'The law of total expectation and the location-scale reparameterization identity:
-    for z ~ p(z) reparameterized as z = g(epsilon, phi) with epsilon ~ base_noise, the expectation E_z[f(z)]
-    = E_epsilon[f(g(epsilon, phi))] preserves the gradient with respect to phi inside the expectation,
-    decoupling sampling noise from parameter sensitivity.
+  invariant_exploited: 'The law of total expectation and the location-scale reparameterization
+    identity: for z ~ p(z) reparameterized as z = g(epsilon, phi) with epsilon ~ base_noise,
+    the expectation E_z[f(z)] = E_epsilon[f(g(epsilon, phi))] preserves the gradient
+    with respect to phi inside the expectation, decoupling sampling noise from parameter
+    sensitivity.
 
     '
-  cost_paid: 'Approximation bias from restricting the true posterior to the chosen variational family
-    q_phi(z|x); residual gradient variance from stochastic sampling (reduced but not eliminated by reparameterization);
-    additional parameters for the recognition network; potential posterior collapse when the decoder is
-    overly expressive relative to the latent capacity.
+  cost_paid: 'Approximation bias from restricting the true posterior to the chosen
+    variational family q_phi(z|x); residual gradient variance from stochastic sampling
+    (reduced but not eliminated by reparameterization); additional parameters for
+    the recognition network; potential posterior collapse when the decoder is overly
+    expressive relative to the latent capacity.
 
     '
   preconditions:
-  - The latent noise distribution must belong to a family admitting a differentiable reparameterization
-    (e.g., Gaussian, Gumbel with relaxation)
-  - The approximate posterior family q_phi(z|x) must be flexible enough to capture the dominant structure
-    of the true posterior
-  - The generative model p_theta(x|z) must be differentiable with respect to theta for backpropagation
+  - The latent noise distribution must belong to a family admitting a differentiable
+    reparameterization (e.g., Gaussian, Gumbel with relaxation)
+  - The approximate posterior family q_phi(z|x) must be flexible enough to capture
+    the dominant structure of the true posterior
+  - The generative model p_theta(x|z) must be differentiable with respect to theta
+    for backpropagation
   failure_modes:
-  - Posterior collapse when the decoder ignores the latent code and the recognition model degenerates
-    to the prior
-  - Severe approximation bias when the true posterior lies outside the chosen variational family, yielding
-    poor latent representations
-  - High-dimensional latent spaces where residual sampling variance still destabilizes optimization despite
-    reparameterization
-  - Misspecification of the latent-variable structure p(x|z)p(z) leading to systematically biased generative
-    models
+  - Posterior collapse when the decoder ignores the latent code and the recognition
+    model degenerates to the prior
+  - Severe approximation bias when the true posterior lies outside the chosen variational
+    family, yielding poor latent representations
+  - High-dimensional latent spaces where residual sampling variance still destabilizes
+    optimization despite reparameterization
+  - Misspecification of the latent-variable structure p(x|z)p(z) leading to systematically
+    biased generative models
 sources:
 - id: ARXIV-1906.02691
   title: An Introduction to Variational Autoencoders
@@ -194,6 +213,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,9 +2,10 @@
 schema_version: '2.1'
 id: PMC-4419359
 kind: solved_problem
-title: 'Standard-dose versus high-dose conformal radiotherapy with concurrent and consolidation carboplatin
-  plus paclitaxel with or without cetuximab for patients with stage IIIA or IIIB non-small-cell lung cancer
-  (RTOG 0617): a randomised, two-by-two factorial phase 3 study'
+title: 'Standard-dose versus high-dose conformal radiotherapy with concurrent and
+  consolidation carboplatin plus paclitaxel with or without cetuximab for patients
+  with stage IIIA or IIIB non-small-cell lung cancer (RTOG 0617): a randomised, two-by-two
+  factorial phase 3 study'
 year: 2015
 streams:
 - medicine
@@ -14,143 +15,169 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 04bf712bb113ed913bef9aff4521878c5f6827dbde8f89d606605867a160e26e
-one_sentence_insight: Escalating radiation dose from 60 Gy to 74 Gy in stage III NSCLC worsened median
-  overall survival, and adding cetuximab provided no benefit but significantly more toxicity.
-the_trick: A two-by-two factorial randomised design allowed simultaneous testing of dose escalation (60
-  Gy vs 74 Gy) and anti-EGFR addition (with or without cetuximab) in a single 544-patient trial across
-  185 institutions. Permuted-block randomisation stratified by radiotherapy technique, performance status,
-  PET use, and histology ensured balanced arms, while prespecified futility boundaries at interim analyses
+one_sentence_insight: Escalating radiation dose from 60 Gy to 74 Gy in stage III NSCLC
+  worsened median overall survival, and adding cetuximab provided no benefit but significantly
+  more toxicity.
+the_trick: A two-by-two factorial randomised design allowed simultaneous testing of
+  dose escalation (60 Gy vs 74 Gy) and anti-EGFR addition (with or without cetuximab)
+  in a single 544-patient trial across 185 institutions. Permuted-block randomisation
+  stratified by radiotherapy technique, performance status, PET use, and histology
+  ensured balanced arms, while prespecified futility boundaries at interim analyses
   stopped harmful or ineffective arms early.
-counterfactual: Without the factorial design, answering both questions would have required two separate
-  trials, doubling cost and time, or one question would have been left unresolved. Without futility boundaries,
-  patients would have continued receiving the harmful 74 Gy dose or the toxic cetuximab combination long
-  after the data showed clear detriment.
+counterfactual: Without the factorial design, answering both questions would have
+  required two separate trials, doubling cost and time, or one question would have
+  been left unresolved. Without futility boundaries, patients would have continued
+  receiving the harmful 74 Gy dose or the toxic cetuximab combination long after the
+  data showed clear detriment.
 enabling_conditions:
-- Large multicenter infrastructure (185 institutions) enabling adequate sample size for a definitive phase
-  3 answer
-- Two-by-two factorial randomisation allowing two independent comparisons in one trial population
-- Prespecified futility boundaries at interim analyses to halt inferior arms ethically and early
-- PET-based staging incorporated for the first time in an RTOG phase 3 NSCLC trial, improving stage assignment
-  accuracy
-- Centralised radiation plan quality review with contouring scores for PTV, heart, and brachial plexus
+- Large multicenter infrastructure (185 institutions) enabling adequate sample size
+  for a definitive phase 3 answer
+- Two-by-two factorial randomisation allowing two independent comparisons in one trial
+  population
+- Prespecified futility boundaries at interim analyses to halt inferior arms ethically
+  and early
+- PET-based staging incorporated for the first time in an RTOG phase 3 NSCLC trial,
+  improving stage assignment accuracy
+- Centralised radiation plan quality review with contouring scores for PTV, heart,
+  and brachial plexus
 problem_structure:
-  objects: 'Two binary treatment factors (radiation dose level: 60 Gy vs 74 Gy; cetuximab: yes vs no)
-    applied to a population of patients with unresectable stage IIIA/IIIB NSCLC, each receiving concurrent
-    carboplatin/paclitaxel chemotherapy followed by consolidation chemotherapy.'
-  unknown: The causal effect of each factor (and their interaction) on median overall survival, quantified
-    as hazard ratios from Cox proportional hazards models, with secondary endpoints of toxicity rates,
-    progression-free survival, and plan-quality metrics.
-  constraints: Patients must have unresectable stage IIIA or IIIB NSCLC with adequate organ function;
-    radiation dose must be delivered via conformal techniques (3D-CRT or IMRT); chemotherapy backbone
-    (weekly carboplatin/paclitaxel) is fixed across all arms; randomisation stratified by RT technique,
-    Zubrod PS, PET use, and histology.
-  objective: Determine whether dose escalation to 74 Gy improves overall survival over 60 Gy, and whether
-    adding cetuximab improves overall survival over chemotherapy plus radiation alone, each assessed by
-    hazard ratio with prespecified futility stopping rules.
-  regime: Phase 3 randomised controlled trial regime with N=544 patients, median follow-up approximately
-    4 years, powered to detect a hazard ratio difference in overall survival in a heterogeneous multicenter
-    population.
-  invariants: The chemotherapy backbone (concurrent carboplatin AUC 2 + paclitaxel 45 mg/m² weekly, then
-    consolidation paclitaxel 200 mg/m² + carboplatin AUC 6) is held constant across all four arms; radiation
-    fractionation schedule (1.8–2.0 Gy daily fractions) is fixed; the factorial structure guarantees that
-    each factor is tested at both levels of the other factor.
+  objects: 'Two binary treatment factors (radiation dose level: 60 Gy vs 74 Gy; cetuximab:
+    yes vs no) applied to a population of patients with unresectable stage IIIA/IIIB
+    NSCLC, each receiving concurrent carboplatin/paclitaxel chemotherapy followed
+    by consolidation chemotherapy.'
+  unknown: The causal effect of each factor (and their interaction) on median overall
+    survival, quantified as hazard ratios from Cox proportional hazards models, with
+    secondary endpoints of toxicity rates, progression-free survival, and plan-quality
+    metrics.
+  constraints: Patients must have unresectable stage IIIA or IIIB NSCLC with adequate
+    organ function; radiation dose must be delivered via conformal techniques (3D-CRT
+    or IMRT); chemotherapy backbone (weekly carboplatin/paclitaxel) is fixed across
+    all arms; randomisation stratified by RT technique, Zubrod PS, PET use, and histology.
+  objective: Determine whether dose escalation to 74 Gy improves overall survival
+    over 60 Gy, and whether adding cetuximab improves overall survival over chemotherapy
+    plus radiation alone, each assessed by hazard ratio with prespecified futility
+    stopping rules.
+  regime: Phase 3 randomised controlled trial regime with N=544 patients, median follow-up
+    approximately 4 years, powered to detect a hazard ratio difference in overall
+    survival in a heterogeneous multicenter population.
+  invariants: The chemotherapy backbone (concurrent carboplatin AUC 2 + paclitaxel
+    45 mg/m² weekly, then consolidation paclitaxel 200 mg/m² + carboplatin AUC 6)
+    is held constant across all four arms; radiation fractionation schedule (1.8–2.0
+    Gy daily fractions) is fixed; the factorial structure guarantees that each factor
+    is tested at both levels of the other factor.
 failed_attempts:
-- approach: Dose escalation to 74 Gy based on encouraging phase 1/2 safety and projected-survival data
+- approach: Dose escalation to 74 Gy based on encouraging phase 1/2 safety and projected-survival
+    data
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Phase 1/2 trials suggested 74 Gy was safe and might improve survival, but in the phase
-    3 setting across 185 institutions the higher dose proved harder to deliver—protocol non-compliance
-    rose to 26% versus 17%, mean lung dose increased significantly (18.9 Gy vs 16.5 Gy), and heart dose-volume
-    parameters worsened, leading to more treatment-related deaths and a 38% higher hazard of death rather
+  why_it_failed: Phase 1/2 trials suggested 74 Gy was safe and might improve survival,
+    but in the phase 3 setting across 185 institutions the higher dose proved harder
+    to deliver—protocol non-compliance rose to 26% versus 17%, mean lung dose increased
+    significantly (18.9 Gy vs 16.5 Gy), and heart dose-volume parameters worsened,
+    leading to more treatment-related deaths and a 38% higher hazard of death rather
     than a survival benefit.
   span: s:005
-- approach: Adding cetuximab (anti-EGFR antibody) to concurrent chemoradiotherapy based on phase 2 RTOG
-    0324 results
+- approach: Adding cetuximab (anti-EGFR antibody) to concurrent chemoradiotherapy
+    based on phase 2 RTOG 0324 results
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The phase 2 trial showing promise with cetuximab enrolled only 93 patients without EGFR-based
-    selection; in the phase 3 trial, most patients likely lacked EGFR mutations or amplified EGFR expression,
-    diluting any true biological effect to undetectability, while grade 3 or higher toxic effects rose
-    from 70% to 86%.
+  why_it_failed: The phase 2 trial showing promise with cetuximab enrolled only 93
+    patients without EGFR-based selection; in the phase 3 trial, most patients likely
+    lacked EGFR mutations or amplified EGFR expression, diluting any true biological
+    effect to undetectability, while grade 3 or higher toxic effects rose from 70%
+    to 86%.
   span: s:006
-- approach: Reliance on phase 1/2 projected-survival estimates without accounting for real-world multicenter
-    delivery complexity
+- approach: Reliance on phase 1/2 projected-survival estimates without accounting
+    for real-world multicenter delivery complexity
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The projected median survival of roughly 24 months at 74 Gy from smaller single-institution
-    studies did not account for inter-institution variability in contouring quality, plan compliance,
-    and normal-tissue sparing, all of which degraded in the high-dose arm when scaled to 185 centers.
+  why_it_failed: The projected median survival of roughly 24 months at 74 Gy from
+    smaller single-institution studies did not account for inter-institution variability
+    in contouring quality, plan compliance, and normal-tissue sparing, all of which
+    degraded in the high-dose arm when scaled to 185 centers.
   span: s:020
 operator_interface:
   requires:
-  - A two-by-two factorial randomised design with independent randomisation of two binary interventions
+  - A two-by-two factorial randomised design with independent randomisation of two
+    binary interventions
   - Prespecified futility boundaries at interim analyses for each factor
-  - A primary endpoint (e.g., overall survival) measurable with adequate follow-up and censoring
-  - Stratified permuted-block randomisation to balance known prognostic covariates across arms
+  - A primary endpoint (e.g., overall survival) measurable with adequate follow-up
+    and censoring
+  - Stratified permuted-block randomisation to balance known prognostic covariates
+    across arms
   produces:
-  - Definitive hazard ratios with confidence intervals for each main effect and interaction in a single
-    trial
-  - Early stopping of harmful or futile arms via futility boundaries, limiting patient exposure
-  - Multivariate identification of secondary predictors (e.g., organ-specific dose-volume metrics) from
-    the same dataset
+  - Definitive hazard ratios with confidence intervals for each main effect and interaction
+    in a single trial
+  - Early stopping of harmful or futile arms via futility boundaries, limiting patient
+    exposure
+  - Multivariate identification of secondary predictors (e.g., organ-specific dose-volume
+    metrics) from the same dataset
   conflicts_with:
-  - When the two interventions are mechanistically dependent (interaction-only effects may be missed without
-    adequate power for interaction terms)
-  - When the biomarker or patient-selection variable required for one factor is not measured at randomisation,
-    diluting the factor effect toward null
-  - When the higher-intensity arm requires delivery quality that cannot be standardised across sites,
-    confounding the dose-effect with plan-quality artifacts
+  - When the two interventions are mechanistically dependent (interaction-only effects
+    may be missed without adequate power for interaction terms)
+  - When the biomarker or patient-selection variable required for one factor is not
+    measured at randomisation, diluting the factor effect toward null
+  - When the higher-intensity arm requires delivery quality that cannot be standardised
+    across sites, confounding the dose-effect with plan-quality artifacts
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A two-by-two factorial randomised design reduces two independent intervention questions
-    into a single trial, enabling simultaneous estimation of each main effect (and interaction) on a shared
-    survival endpoint with prespecified futility stopping rules.
+  abstract_form: 'A two-by-two factorial randomised design reduces two independent
+    intervention questions into a single trial, enabling simultaneous estimation of
+    each main effect (and interaction) on a shared survival endpoint with prespecified
+    futility stopping rules.
 
     '
-  before_state: 'Two separate therapeutic hypotheses (dose escalation and biomarker-targeted addition)
-    each require independent phase 3 validation, but each individually demands large sample sizes and
-    long follow-up, making sequential testing slow and resource-intensive.
+  before_state: 'Two separate therapeutic hypotheses (dose escalation and biomarker-targeted
+    addition) each require independent phase 3 validation, but each individually demands
+    large sample sizes and long follow-up, making sequential testing slow and resource-intensive.
 
     '
-  obstacle: 'Each hypothesis, tested in isolation, would require its own adequately powered trial; the
-    field risks adopting a harmful escalation based on underpowered phase 1/2 projections, or adding a
-    targeted agent to an unselected population where the biomarker prevalence is too low to detect benefit.
+  obstacle: 'Each hypothesis, tested in isolation, would require its own adequately
+    powered trial; the field risks adopting a harmful escalation based on underpowered
+    phase 1/2 projections, or adding a targeted agent to an unselected population
+    where the biomarker prevalence is too low to detect benefit.
 
     '
-  transformation: 'Cross the two binary interventions (standard vs escalated intensity; with vs without
-    targeted agent) into a single 2×2 factorial randomisation, stratify by known prognostic covariates,
-    and apply prespecified futility boundaries at interim analyses so that each factor''s main effect
-    is tested independently within the same cohort.
+  transformation: 'Cross the two binary interventions (standard vs escalated intensity;
+    with vs without targeted agent) into a single 2×2 factorial randomisation, stratify
+    by known prognostic covariates, and apply prespecified futility boundaries at
+    interim analyses so that each factor''s main effect is tested independently within
+    the same cohort.
 
     '
-  invariant_exploited: 'Independence of the two randomisation factors ensures that the main effect of
-    each factor is estimated without confounding by the other factor, exploiting the orthogonality of
-    the factorial design matrix (no interaction term needed for main-effect estimation under randomisation).
+  invariant_exploited: 'Independence of the two randomisation factors ensures that
+    the main effect of each factor is estimated without confounding by the other factor,
+    exploiting the orthogonality of the factorial design matrix (no interaction term
+    needed for main-effect estimation under randomisation).
 
     '
-  cost_paid: 'Power for detecting interaction effects is typically underpowered (the trial is powered
-    for main effects, not interactions); the biomarker-selection factor may be diluted if patient selection
-    is not enforced at randomisation; delivery-quality heterogeneity across sites can confound the intensity
-    factor if quality control is not mandated.
+  cost_paid: 'Power for detecting interaction effects is typically underpowered (the
+    trial is powered for main effects, not interactions); the biomarker-selection
+    factor may be diluted if patient selection is not enforced at randomisation; delivery-quality
+    heterogeneity across sites can confound the intensity factor if quality control
+    is not mandated.
 
     '
   preconditions:
-  - Two interventions whose mechanisms are plausibly independent (no strong mechanistic interaction expected)
+  - Two interventions whose mechanisms are plausibly independent (no strong mechanistic
+    interaction expected)
   - A single primary endpoint (e.g., time-to-event) measurable across all four arms
   - Ability to randomise patients independently to both factors (permuted-block, stratified)
   - Prespecified statistical futility boundaries for early stopping of each factor
   failure_modes:
-  - If the two interventions interact synergistically or antagonistically, main-effect estimates may mask
-    clinically important interaction effects
-  - If one factor requires a patient-selection biomarker not measured at randomisation, the factor effect
-    is diluted toward null (as seen with unselected EGFR status)
-  - If the higher-intensity arm cannot be delivered with uniform quality across sites, the dose-effect
-    is confounded by plan-quality artifacts rather than reflecting the true biological effect of intensity
+  - If the two interventions interact synergistically or antagonistically, main-effect
+    estimates may mask clinically important interaction effects
+  - If one factor requires a patient-selection biomarker not measured at randomisation,
+    the factor effect is diluted toward null (as seen with unselected EGFR status)
+  - If the higher-intensity arm cannot be delivered with uniform quality across sites,
+    the dose-effect is confounded by plan-quality artifacts rather than reflecting
+    the true biological effect of intensity
 sources:
 - id: PMC-4419359
-  title: 'Standard-dose versus high-dose conformal radiotherapy with concurrent and consolidation carboplatin
-    plus paclitaxel with or without cetuximab for patients with stage IIIA or IIIB non-small-cell lung
-    cancer (RTOG 0617): a randomised, two-by-two factorial phase 3 study'
+  title: 'Standard-dose versus high-dose conformal radiotherapy with concurrent and
+    consolidation carboplatin plus paclitaxel with or without cetuximab for patients
+    with stage IIIA or IIIB non-small-cell lung cancer (RTOG 0617): a randomised,
+    two-by-two factorial phase 3 study'
   url: https://doi.org/10.1016/s1470-2045(14)71207-0
 solves:
 - P-standard-dose-versus-high-dose-conformal-radiotherapy-wi
@@ -193,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

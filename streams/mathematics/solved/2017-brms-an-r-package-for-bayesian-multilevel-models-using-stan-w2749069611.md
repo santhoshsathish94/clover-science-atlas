@@ -12,132 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 9f79f638f7d2d0a7ef917a38359b43e66c3c004659559c2a787b392458e30854
-one_sentence_insight: brms unifies a vast family of Bayesian multilevel models into one R interface by
-  delegating computation to Stan's gradient-based NUTS sampler, eliminating the need for conjugate priors.
-the_trick: The core mechanism is a clean separation between model specification (high-level R formulas)
-  and model fitting (Stan-generated C++ code), so users never write sampler logic themselves. Stan's No-U-Turn
-  Sampler uses gradients of the log-posterior—computed via algorithmic differentiation—to propose distant,
-  low-autocorrelation samples, which removes the requirement for conjugate priors and allows arbitrary
-  prior distributions on every parameter including covariance structures decomposed as Vk = D(σk)ΩkD(σk).
-counterfactual: Without gradient-based sampling, users are confined to Metropolis-Hastings or Gibbs samplers
-  whose high autocorrelation makes complex multilevel posteriors computationally intractable, and the
-  Gibbs-sampler route forces conjugate priors (like Inverse-Wishart) that may distort inference away from
-  the researcher's actual beliefs.
+one_sentence_insight: brms unifies a vast family of Bayesian multilevel models into
+  one R interface by delegating computation to Stan's gradient-based NUTS sampler,
+  eliminating the need for conjugate priors.
+the_trick: The core mechanism is a clean separation between model specification (high-level
+  R formulas) and model fitting (Stan-generated C++ code), so users never write sampler
+  logic themselves. Stan's No-U-Turn Sampler uses gradients of the log-posterior—computed
+  via algorithmic differentiation—to propose distant, low-autocorrelation samples,
+  which removes the requirement for conjugate priors and allows arbitrary prior distributions
+  on every parameter including covariance structures decomposed as Vk = D(σk)ΩkD(σk).
+counterfactual: Without gradient-based sampling, users are confined to Metropolis-Hastings
+  or Gibbs samplers whose high autocorrelation makes complex multilevel posteriors
+  computationally intractable, and the Gibbs-sampler route forces conjugate priors
+  (like Inverse-Wishart) that may distort inference away from the researcher's actual
+  beliefs.
 enabling_conditions:
-- Stan provides a C++ backend with algorithmic differentiation for computing log-posterior gradients automatically.
-- The NUTS extension adaptively tunes HMC trajectory length, removing the need for manual step-size and
-  trajectory specification.
-- R's formula interface can be systematically translated into Stan code via make_stancode and make_standata.
-- Covariance matrices are reparameterized as Vk = D(σk)ΩkD(σk), enabling flexible LKJ-correlation priors
-  instead of rigid Inverse-Wishart.
+- Stan provides a C++ backend with algorithmic differentiation for computing log-posterior
+  gradients automatically.
+- The NUTS extension adaptively tunes HMC trajectory length, removing the need for
+  manual step-size and trajectory specification.
+- R's formula interface can be systematically translated into Stan code via make_stancode
+  and make_standata.
+- Covariance matrices are reparameterized as Vk = D(σk)ΩkD(σk), enabling flexible
+  LKJ-correlation priors instead of rigid Inverse-Wishart.
 problem_structure:
-  objects: Hierarchical (multilevel) regression models with population-level coefficients β and group-level
-    random effects u, observed data with nested or repeated-measures structure, and prior distributions
-    over all unknown parameters including covariance matrices.
-  unknown: The full joint posterior distribution over population-level coefficients, group-level coefficients,
-    and variance-covariance parameters, given observed data and specified priors.
-  constraints: Covariance matrices must remain positive definite; group-level effects are assumed exchangeable
-    within clusters; the linear predictor η = Xβ + Zu couples fixed and random effects; priors must be
-    specified by the user without conjugacy requirements.
-  objective: Efficiently and accurately approximate the posterior distribution for inference, model comparison
-    (WAIC/LOO), and prediction, while maximizing effective sample size per unit computation.
-  regime: Moderate-to-large hierarchical datasets with many groups and/or many group-level parameters,
-    where posterior dimensionality is high and non-conjugate prior structures are desired.
-  invariants: The decomposition Vk = D(σk)ΩkD(σk) guarantees positive-definiteness of covariance matrices
-    by construction; the separation of model specification from fitting code is preserved across all supported
-    model families.
+  objects: Hierarchical (multilevel) regression models with population-level coefficients
+    β and group-level random effects u, observed data with nested or repeated-measures
+    structure, and prior distributions over all unknown parameters including covariance
+    matrices.
+  unknown: The full joint posterior distribution over population-level coefficients,
+    group-level coefficients, and variance-covariance parameters, given observed data
+    and specified priors.
+  constraints: Covariance matrices must remain positive definite; group-level effects
+    are assumed exchangeable within clusters; the linear predictor η = Xβ + Zu couples
+    fixed and random effects; priors must be specified by the user without conjugacy
+    requirements.
+  objective: Efficiently and accurately approximate the posterior distribution for
+    inference, model comparison (WAIC/LOO), and prediction, while maximizing effective
+    sample size per unit computation.
+  regime: Moderate-to-large hierarchical datasets with many groups and/or many group-level
+    parameters, where posterior dimensionality is high and non-conjugate prior structures
+    are desired.
+  invariants: The decomposition Vk = D(σk)ΩkD(σk) guarantees positive-definiteness
+    of covariance matrices by construction; the separation of model specification
+    from fitting code is preserved across all supported model families.
 failed_attempts:
 - approach: Metropolis-Hastings and Gibbs sampling (WinBUGS, OpenBUGS, JAGS, MCMCglmm)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: These samplers produce highly autocorrelated posterior samples, requiring many more iterations
-    to achieve the same effective sample size, which makes complex high-dimensional multilevel models
-    computationally inefficient or practically intractable.
+  why_it_failed: These samplers produce highly autocorrelated posterior samples, requiring
+    many more iterations to achieve the same effective sample size, which makes complex
+    high-dimensional multilevel models computationally inefficient or practically
+    intractable.
   span: s:002
 - approach: Conjugate prior restriction (Inverse-Wishart for covariance matrices)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Gibbs sampling tractability forced users to adopt conjugate priors like the Inverse-Wishart
-    for covariance matrices, despite well-known arguments against it, meaning researchers used priors
-    for mathematical convenience rather than substantive belief, potentially biasing inferences.
+  why_it_failed: Gibbs sampling tractability forced users to adopt conjugate priors
+    like the Inverse-Wishart for covariance matrices, despite well-known arguments
+    against it, meaning researchers used priors for mathematical convenience rather
+    than substantive belief, potentially biasing inferences.
   span: s:004
 - approach: Hamiltonian Monte Carlo without automation (naive HMC)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: HMC requires calculating gradients of the log-posterior, which is time-consuming for
-    complex models, and demands pre-specification of at least two critical tuning parameters (step size
-    and trajectory length), making it less user-friendly without adaptive automation.
+  why_it_failed: HMC requires calculating gradients of the log-posterior, which is
+    time-consuming for complex models, and demands pre-specification of at least two
+    critical tuning parameters (step size and trajectory length), making it less user-friendly
+    without adaptive automation.
   span: s:005
 operator_interface:
   requires:
-  - A high-level declarative model specification (formula, data, family, optional priors) that can be
-    parsed into a target language
-  - A differentiable log-posterior density (analytically or via algorithmic differentiation) for gradient-based
-    sampling
-  - A covariance structure decomposable into scale and correlation components for flexible prior assignment
+  - A high-level declarative model specification (formula, data, family, optional
+    priors) that can be parsed into a target language
+  - A differentiable log-posterior density (analytically or via algorithmic differentiation)
+    for gradient-based sampling
+  - A covariance structure decomposable into scale and correlation components for
+    flexible prior assignment
   produces:
-  - Posterior samples with low autocorrelation from complex, high-dimensional, non-conjugate distributions
-  - A unified interface spanning multiple distributional families and model types under a single specification
-    syntax
+  - Posterior samples with low autocorrelation from complex, high-dimensional, non-conjugate
+    distributions
+  - A unified interface spanning multiple distributional families and model types
+    under a single specification syntax
   - Model comparison metrics (WAIC, LOO) with estimated standard errors
   conflicts_with:
-  - Models requiring discrete latent variables with non-differentiable posteriors (NUTS cannot traverse
-    discontinuities)
-  - Likelihood surfaces with severe funnel geometry or pathological curvature causing persistent divergent
-    transitions
-  - Model families outside the supported set (e.g., multinomial) or tasks requiring missing-value imputation
+  - Models requiring discrete latent variables with non-differentiable posteriors
+    (NUTS cannot traverse discontinuities)
+  - Likelihood surfaces with severe funnel geometry or pathological curvature causing
+    persistent divergent transitions
+  - Model families outside the supported set (e.g., multinomial) or tasks requiring
+    missing-value imputation
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A declarative specification language is compiled into a gradient-based posterior sampling
-    backend, unifying a heterogeneous family of model types under a single interface while decoupling
-    prior specification from computational tractability constraints.
+  abstract_form: 'A declarative specification language is compiled into a gradient-based
+    posterior sampling backend, unifying a heterogeneous family of model types under
+    a single interface while decoupling prior specification from computational tractability
+    constraints.
 
     '
-  before_state: 'A heterogeneous collection of model families (linear, robust, binomial, Poisson, survival,
-    ordinal, zero-inflated, hurdle, non-linear) each requiring separate, model-specific fitting code,
-    constrained to conjugate priors for tractability, and sampled via high-autocorrelation random-walk
-    or Gibbs methods.
+  before_state: 'A heterogeneous collection of model families (linear, robust, binomial,
+    Poisson, survival, ordinal, zero-inflated, hurdle, non-linear) each requiring
+    separate, model-specific fitting code, constrained to conjugate priors for tractability,
+    and sampled via high-autocorrelation random-walk or Gibbs methods.
 
     '
-  obstacle: '(1) High-autocorrelation MCMC samplers (Metropolis-Hastings, Gibbs) yield low effective sample
-    sizes in high-dimensional posteriors. (2) Gibbs sampling requires conjugate priors, forcing users
-    to adopt priors for mathematical convenience rather than substantive justification. (3) Each model
-    family demands separate, non-unified implementation code.
+  obstacle: '(1) High-autocorrelation MCMC samplers (Metropolis-Hastings, Gibbs) yield
+    low effective sample sizes in high-dimensional posteriors. (2) Gibbs sampling
+    requires conjugate priors, forcing users to adopt priors for mathematical convenience
+    rather than substantive justification. (3) Each model family demands separate,
+    non-unified implementation code.
 
     '
-  transformation: '(a) Compile a high-level declarative model specification into target-language code
-    for a gradient-based sampler (HMC/NUTS) that exploits log-posterior gradients to produce low-autocorrelation
-    samples without conjugacy constraints. (b) Decompose each covariance matrix as V_k = D(sigma_k) *
-    Omega_k * D(sigma_k), separating scale from correlation so that independent, interpretable priors
-    (e.g., LKJ) can be placed on each component. (c) Unify all supported model families under a single
+  transformation: '(a) Compile a high-level declarative model specification into target-language
+    code for a gradient-based sampler (HMC/NUTS) that exploits log-posterior gradients
+    to produce low-autocorrelation samples without conjugacy constraints. (b) Decompose
+    each covariance matrix as V_k = D(sigma_k) * Omega_k * D(sigma_k), separating
+    scale from correlation so that independent, interpretable priors (e.g., LKJ) can
+    be placed on each component. (c) Unify all supported model families under a single
     specification-to-fit pipeline.
 
     '
-  invariant_exploited: 'The factorization of a positive-definite covariance matrix into scale and correlation
-    components (Cholesky-like decomposition V = D(sigma) Omega D(sigma)) is invariant to the choice of
-    prior on either component, enabling modular prior specification. The gradient of the log-posterior
-    provides a deterministic drift direction that Hamiltonian dynamics exploit to reduce random-walk autocorrelation.
+  invariant_exploited: 'The factorization of a positive-definite covariance matrix
+    into scale and correlation components (Cholesky-like decomposition V = D(sigma)
+    Omega D(sigma)) is invariant to the choice of prior on either component, enabling
+    modular prior specification. The gradient of the log-posterior provides a deterministic
+    drift direction that Hamiltonian dynamics exploit to reduce random-walk autocorrelation.
 
     '
-  cost_paid: 'Gradient computation of the log-posterior (via algorithmic differentiation) is time-consuming
-    for complex models. NUTS requires tuning of step-size and trajectory-length parameters. Divergent
-    transitions in regions of high curvature bias posterior samples and require adaptive tuning (increasing
-    adapt_delta). Code compilation from the target language to C++ adds a one-time latency cost per model.
+  cost_paid: 'Gradient computation of the log-posterior (via algorithmic differentiation)
+    is time-consuming for complex models. NUTS requires tuning of step-size and trajectory-length
+    parameters. Divergent transitions in regions of high curvature bias posterior
+    samples and require adaptive tuning (increasing adapt_delta). Code compilation
+    from the target language to C++ adds a one-time latency cost per model.
 
     '
   preconditions:
-  - The log-posterior density must be differentiable (or algorithmically differentiable) with respect
-    to all continuous parameters
-  - The model must be expressible within the supported family of distributional forms and formula syntax
-  - The posterior geometry must be sufficiently regular that NUTS trajectories do not persistently diverge
+  - The log-posterior density must be differentiable (or algorithmically differentiable)
+    with respect to all continuous parameters
+  - The model must be expressible within the supported family of distributional forms
+    and formula syntax
+  - The posterior geometry must be sufficiently regular that NUTS trajectories do
+    not persistently diverge
   failure_modes:
-  - Divergent transitions in regions of high posterior curvature or funnel geometry bias samples unless
-    adapt_delta is raised, and even then may not fully resolve
-  - Model families outside the supported set (e.g., multinomial) cannot be expressed in the unified interface
-  - Discrete latent variables or non-differentiable likelihood components break the gradient-based sampling
-    assumption
-  - Very high-dimensional or highly non-linear models may require prohibitively long gradient computations,
-    negating the efficiency gain over simpler samplers
+  - Divergent transitions in regions of high posterior curvature or funnel geometry
+    bias samples unless adapt_delta is raised, and even then may not fully resolve
+  - Model families outside the supported set (e.g., multinomial) cannot be expressed
+    in the unified interface
+  - Discrete latent variables or non-differentiable likelihood components break the
+    gradient-based sampling assumption
+  - Very high-dimensional or highly non-linear models may require prohibitively long
+    gradient computations, negating the efficiency gain over simpler samplers
 sources:
 - id: W2749069611
   title: 'brms: An R Package for Bayesian Multilevel Models Using Stan'
@@ -182,6 +206,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

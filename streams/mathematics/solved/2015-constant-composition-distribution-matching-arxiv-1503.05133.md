@@ -12,115 +12,138 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 717c3fe0b33be993db3eda7cc1cbfa67b61bbebdc003d7227ba2c937abb84cd0
-one_sentence_insight: Indexing a constant-composition codebook via arithmetic coding with drawing-without-replacement
-  probabilities achieves asymptotically optimal distribution matching without exponential codebook storage.
-the_trick: Map m Bernoulli(½) input bits to the 2^m lexicographically first sequences in the type class
-  T^n by running an arithmetic encoder whose output-side probabilities follow drawing-without-replacement
-  (n_a / (n − i + 1) after observing prefix a^{i−1}). This makes every sequence in the type class equally
-  probable, so the encoder and decoder operate online with O(n) complexity and zero codebook memory, while
-  exact type preservation guarantees invertibility.
-counterfactual: Without the constant-composition constraint, variable-length matchers suffer synchronization
-  errors, error propagation, and varying transmission rates. Without arithmetic coding, optimal fixed-to-fixed
-  codebooks require approximately 1.441 × 10^19 TB of memory at blocklength n = 100, making offline generation
-  and storage infeasible.
+one_sentence_insight: Indexing a constant-composition codebook via arithmetic coding
+  with drawing-without-replacement probabilities achieves asymptotically optimal distribution
+  matching without exponential codebook storage.
+the_trick: Map m Bernoulli(½) input bits to the 2^m lexicographically first sequences
+  in the type class T^n by running an arithmetic encoder whose output-side probabilities
+  follow drawing-without-replacement (n_a / (n − i + 1) after observing prefix a^{i−1}).
+  This makes every sequence in the type class equally probable, so the encoder and
+  decoder operate online with O(n) complexity and zero codebook memory, while exact
+  type preservation guarantees invertibility.
+counterfactual: Without the constant-composition constraint, variable-length matchers
+  suffer synchronization errors, error propagation, and varying transmission rates.
+  Without arithmetic coding, optimal fixed-to-fixed codebooks require approximately
+  1.441 × 10^19 TB of memory at blocklength n = 100, making offline generation and
+  storage infeasible.
 enabling_conditions:
 - Type class T^n has size at least 2^m so an injective mapping from m-bit inputs exists
-- Drawing-without-replacement probabilities render all type-class sequences equiprobable, enabling uniform
-  interval partitioning
-- Periodic rescaling of arithmetic intervals after each identified prefix prevents numerical overflow
-- Input length m is set to floor(log2 |T^n|), guaranteeing exact codebook cardinality 2^m
+- Drawing-without-replacement probabilities render all type-class sequences equiprobable,
+  enabling uniform interval partitioning
+- Periodic rescaling of arithmetic intervals after each identified prefix prevents
+  numerical overflow
+- Input length m is set to floor(log2 |T^n|), guaranteeing exact codebook cardinality
+  2^m
 problem_structure:
-  objects: Finite-alphabet sequences a^n drawn from a type class T^n_{P_A}, i.i.d. Bernoulli(½) input
-    bit strings of length m, and arithmetic coding intervals over [0,1).
-  unknown: An invertible fixed-to-fixed-length mapping from {0,1}^m to a subset of T^n_{P_A} that achieves
-    vanishing normalized informational divergence D(P_A || Q) / n as n → ∞.
-  constraints: Output sequences must have exact composition (constant type), the mapping must be bijective
-    on its image (zero-error invertibility), and encoder/decoder complexity must remain polynomial in
-    n.
-  objective: Minimize the normalized informational divergence between the induced output distribution
-    and the target distribution P_A, driving it to zero asymptotically in blocklength.
-  regime: Asymptotic blocklength regime n → ∞ with fixed target distribution P_A; finite-blocklength performance
-    is secondary.
-  invariants: Every codeword in the type class has exactly n_a occurrences of each symbol a, summing to
-    n; the codebook cardinality is exactly 2^m; the mapping is injective by construction.
+  objects: Finite-alphabet sequences a^n drawn from a type class T^n_{P_A}, i.i.d.
+    Bernoulli(½) input bit strings of length m, and arithmetic coding intervals over
+    [0,1).
+  unknown: An invertible fixed-to-fixed-length mapping from {0,1}^m to a subset of
+    T^n_{P_A} that achieves vanishing normalized informational divergence D(P_A ||
+    Q) / n as n → ∞.
+  constraints: Output sequences must have exact composition (constant type), the mapping
+    must be bijective on its image (zero-error invertibility), and encoder/decoder
+    complexity must remain polynomial in n.
+  objective: Minimize the normalized informational divergence between the induced
+    output distribution and the target distribution P_A, driving it to zero asymptotically
+    in blocklength.
+  regime: Asymptotic blocklength regime n → ∞ with fixed target distribution P_A;
+    finite-blocklength performance is secondary.
+  invariants: Every codeword in the type class has exactly n_a occurrences of each
+    symbol a, summing to n; the codebook cardinality is exactly 2^m; the mapping is
+    injective by construction.
 failed_attempts:
-- approach: Variable-length distribution matchers using Huffman codes or arithmetic coding
+- approach: Variable-length distribution matchers using Huffman codes or arithmetic
+    coding
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Variable-length matchers achieved asymptotic optimality but introduced systematic synchronization
-    errors, error propagation, and varying transmission rates that made them unsuitable for fixed-rate
-    channel coding applications.
+  why_it_failed: Variable-length matchers achieved asymptotic optimality but introduced
+    systematic synchronization errors, error propagation, and varying transmission
+    rates that made them unsuitable for fixed-rate channel coding applications.
   span: s:004
-- approach: Fixed-to-fixed codebooks constructed by concatenating short codes or employing forward error
-    correction decoders
+- approach: Fixed-to-fixed codebooks constructed by concatenating short codes or employing
+    forward error correction decoders
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: These dematchers could not always recover input sequences with zero error, and optimal
-    f2f codebooks grow exponentially in input length m, requiring approximately 1.441 × 10^19 TB of memory
-    for n = 100 symbols, rendering offline codebook generation and storage infeasible.
+  why_it_failed: These dematchers could not always recover input sequences with zero
+    error, and optimal f2f codebooks grow exponentially in input length m, requiring
+    approximately 1.441 × 10^19 TB of memory for n = 100 symbols, rendering offline
+    codebook generation and storage infeasible.
   span: s:016
 operator_interface:
   requires:
-  - A discrete target distribution P_A over a finite alphabet with rational or integer-scaled probabilities
-  - Blocklength n large enough that type class size |T_P^n| >= 2^m for desired input length m
-  - Ability to compute drawing-without-replacement conditional probabilities n_a / (n - i + 1) online
+  - A discrete target distribution P_A over a finite alphabet with rational or integer-scaled
+    probabilities
+  - Blocklength n large enough that type class size |T_P^n| >= 2^m for desired input
+    length m
+  - Ability to compute drawing-without-replacement conditional probabilities n_a /
+    (n - i + 1) online
   produces:
   - A bijective mapping from {0,1}^m to a subset of type class T_P^n of size 2^m
-  - Normalized informational divergence D(P_output || P_A) / n approaching zero as n grows
+  - Normalized informational divergence D(P_output || P_A) / n approaching zero as
+    n grows
   - Exact constant composition of every output sequence (zero-error type preservation)
   conflicts_with:
-  - Blocklengths so short that floor(log2 |T_P^n|) yields negligible rate (rate loss dominates)
-  - Target distributions requiring irrational or non-integer-scaled symbol counts (exact type constraint
-    cannot be met)
+  - Blocklengths so short that floor(log2 |T_P^n|) yields negligible rate (rate loss
+    dominates)
+  - Target distributions requiring irrational or non-integer-scaled symbol counts
+    (exact type constraint cannot be met)
   - Applications requiring variable-length output or non-invertible (lossy) compression
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'A fixed-to-fixed-length invertible mapping from uniform binary inputs of length m to
-    a lexicographically indexed subset of a constrained-composition output set of length n, realized via
-    online arithmetic coding with drawing-without-replacement probabilities, achieving asymptotic entropy-rate
-    optimality without explicit exponential-size codebook storage.
+  abstract_form: 'A fixed-to-fixed-length invertible mapping from uniform binary inputs
+    of length m to a lexicographically indexed subset of a constrained-composition
+    output set of length n, realized via online arithmetic coding with drawing-without-replacement
+    probabilities, achieving asymptotic entropy-rate optimality without explicit exponential-size
+    codebook storage.
 
     '
-  before_state: 'A stream of i.i.d. uniform binary symbols of length m that must be converted into output
-    symbols of length n whose empirical composition matches a prescribed target distribution, with the
-    constraint that the mapping is invertible and of fixed length.
+  before_state: 'A stream of i.i.d. uniform binary symbols of length m that must be
+    converted into output symbols of length n whose empirical composition matches
+    a prescribed target distribution, with the constraint that the mapping is invertible
+    and of fixed length.
 
     '
-  obstacle: 'The set of all sequences with the target composition (the type class) grows exponentially,
-    making explicit codebook enumeration and storage infeasible at blocklengths needed for asymptotic
-    optimality; variable-length alternatives introduce synchronization errors and rate variability.
+  obstacle: 'The set of all sequences with the target composition (the type class)
+    grows exponentially, making explicit codebook enumeration and storage infeasible
+    at blocklengths needed for asymptotic optimality; variable-length alternatives
+    introduce synchronization errors and rate variability.
 
     '
-  transformation: 'Index the 2^m lexicographically first sequences in the type class T_P^n by mapping
-    each input bit-string to an arithmetic-coding interval, where the output-side interval refinement
-    uses drawing-without-replacement conditional probabilities n_a/(n-i+1) that enforce exact composition.
-    The encoder and decoder run online arithmetic coding/decoding, avoiding any stored codebook.
+  transformation: 'Index the 2^m lexicographically first sequences in the type class
+    T_P^n by mapping each input bit-string to an arithmetic-coding interval, where
+    the output-side interval refinement uses drawing-without-replacement conditional
+    probabilities n_a/(n-i+1) that enforce exact composition. The encoder and decoder
+    run online arithmetic coding/decoding, avoiding any stored codebook.
 
     '
-  invariant_exploited: 'The uniform distribution over a type class T_P^n assigns equal probability to
-    every sequence in the class, so arithmetic coding intervals for type-class sequences are equally sized;
-    this uniformity allows a simple lexicographic indexing of the 2^m smallest-indexed sequences without
-    explicit enumeration, and the drawing-without-replacement conditional probabilities exactly preserve
-    the composition constraint at every step.
+  invariant_exploited: 'The uniform distribution over a type class T_P^n assigns equal
+    probability to every sequence in the class, so arithmetic coding intervals for
+    type-class sequences are equally sized; this uniformity allows a simple lexicographic
+    indexing of the 2^m smallest-indexed sequences without explicit enumeration, and
+    the drawing-without-replacement conditional probabilities exactly preserve the
+    composition constraint at every step.
 
     '
-  cost_paid: 'Approximately 4x blocklength overhead compared to optimal fixed-to-fixed schemes to reach
-    a given informational divergence target; numerical interval refinement requires periodic rescaling
-    to prevent floating-point overflow, adding implementation complexity; rate loss of floor(log2 |T_P^n|)
-    bits per block.
+  cost_paid: 'Approximately 4x blocklength overhead compared to optimal fixed-to-fixed
+    schemes to reach a given informational divergence target; numerical interval refinement
+    requires periodic rescaling to prevent floating-point overflow, adding implementation
+    complexity; rate loss of floor(log2 |T_P^n|) bits per block.
 
     '
   preconditions:
-  - Target distribution P_A must have probabilities that can be scaled to integer symbol counts summing
-    to n
-  - Blocklength n must satisfy |T_P^n| >= 2^m for the desired input length m (i.e., n sufficiently large
-    for non-trivial rate)
+  - Target distribution P_A must have probabilities that can be scaled to integer
+    symbol counts summing to n
+  - Blocklength n must satisfy |T_P^n| >= 2^m for the desired input length m (i.e.,
+    n sufficiently large for non-trivial rate)
   - Alphabet must be finite and discrete
   failure_modes:
-  - At very short blocklengths, floor(log2 |T_P^n|) may be zero or negligible, yielding no useful rate
-  - Floating-point interval refinement without rescaling causes numerical overflow and decoding failure
-  - If the target distribution cannot be expressed with integer-scaled counts, exact type preservation
-    is impossible and the method does not apply
+  - At very short blocklengths, floor(log2 |T_P^n|) may be zero or negligible, yielding
+    no useful rate
+  - Floating-point interval refinement without rescaling causes numerical overflow
+    and decoding failure
+  - If the target distribution cannot be expressed with integer-scaled counts, exact
+    type preservation is impossible and the method does not apply
 sources:
 - id: ARXIV-1503.05133
   title: Constant Composition Distribution Matching
@@ -165,6 +188,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

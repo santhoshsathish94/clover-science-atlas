@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-2918915
 kind: solved_problem
-title: Amyloid-β protein oligomerization and the importance of tetramers and dodecamers in the aetiology
-  of Alzheimer's disease
+title: Amyloid-β protein oligomerization and the importance of tetramers and dodecamers
+  in the aetiology of Alzheimer's disease
 year: 2009
 streams:
 - neuroscience
@@ -13,142 +13,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 25f13c0ff7461fd4937eefe53c1cc05a11f2300288f933f2998eb88dabc8d5f5
-one_sentence_insight: Aβ42 oligomerizes through a unique open-tetramer → planar hexamer paranucleus →
-  stacked dodecamer pathway that halts at a metastable ~55.2 kDa species, while Aβ40 and other alloforms
-  terminate at a closed tetramer that resists.
-the_trick: Ion mobility mass spectrometry separates ions by size and shape in the gas phase before mass
-  analysis, resolving oligomer arrival times that encode collision cross-sections. By varying injection
-  energy from 0 to 150 eV, larger oligomers are dissociated into smaller fragments, unambiguously assigning
-  each peak in the arrival time distribution and revealing structural differences—such as open versus
-  closed tetramer geometry—that distinguish Aβ42 from Aβ40.
-counterfactual: Without resolving the tetramer's open versus closed geometry via collision cross-sections,
-  the critical structural fork determining whether an alloform proceeds to paranuclei and dodecamers would
-  remain invisible. Mass spectrometry alone could determine molecular weight but could not separate isobaric
-  species or reveal conformational structure.
+one_sentence_insight: Aβ42 oligomerizes through a unique open-tetramer → planar hexamer
+  paranucleus → stacked dodecamer pathway that halts at a metastable ~55.2 kDa species,
+  while Aβ40 and other alloforms terminate at a closed tetramer that resists.
+the_trick: Ion mobility mass spectrometry separates ions by size and shape in the
+  gas phase before mass analysis, resolving oligomer arrival times that encode collision
+  cross-sections. By varying injection energy from 0 to 150 eV, larger oligomers are
+  dissociated into smaller fragments, unambiguously assigning each peak in the arrival
+  time distribution and revealing structural differences—such as open versus closed
+  tetramer geometry—that distinguish Aβ42 from Aβ40.
+counterfactual: Without resolving the tetramer's open versus closed geometry via collision
+  cross-sections, the critical structural fork determining whether an alloform proceeds
+  to paranuclei and dodecamers would remain invisible. Mass spectrometry alone could
+  determine molecular weight but could not separate isobaric species or reveal conformational
+  structure.
 enabling_conditions:
-- Nano-electrospray ionization compatible with ammonium acetate buffer at pH 7.4 preserving native oligomer
-  distributions
-- Drift cell with helium buffer gas enabling separation by collision cross-section before mass analysis
-- Variable injection energy (0–150 eV) enabling collision-induced dissociation to confirm oligomer assignments
-- High-resolution ¹³C isotope detection confirming molecular formulas of assigned oligomeric species
-- Reproducible sample preparation over more than one year with consistent circular dichroism spectra
+- Nano-electrospray ionization compatible with ammonium acetate buffer at pH 7.4 preserving
+  native oligomer distributions
+- Drift cell with helium buffer gas enabling separation by collision cross-section
+  before mass analysis
+- Variable injection energy (0–150 eV) enabling collision-induced dissociation to
+  confirm oligomer assignments
+- High-resolution ¹³C isotope detection confirming molecular formulas of assigned
+  oligomeric species
+- Reproducible sample preparation over more than one year with consistent circular
+  dichroism spectra
 problem_structure:
-  objects: Amyloid-β peptide alloforms (Aβ40, Aβ42, and variants) in their oligomeric assembly states—monomers,
-    dimers, tetramers, hexamers, dodecamers—each characterized by molecular mass, charge state, and gas-phase
-    collision cross-section.
-  unknown: The complete size distribution and structural geometry (open versus compact) of oligomeric
-    intermediates for each alloform, and which specific species drive toxicity in Alzheimer's disease.
-  constraints: Oligomers are small, heterogeneous, and interconvert rapidly; different refolding protocols
-    and detection methods produce incompatible pictures; mass spectrometry alone cannot separate isobaric
-    species or reveal conformational structure; sample conditions must remain consistent over long timescales.
-  objective: Identify which specific oligomeric species are toxic, map the oligomerization pathway for
-    each alloform, and explain why Aβ42 proceeds to larger assemblies while Aβ40 halts at the tetramer
-    stage.
-  regime: Gas-phase ion mobility regime at near-physiological pH in ammonium acetate buffer; oligomer
-    sizes spanning monomer to ~55 kDa dodecamer; pre-fibrillar metastable assemblies in the early aggregation
-    landscape.
-  invariants: Circular dichroism spectra remain identical for each alloform across the entire project
-    timescale; oligomer collision cross-section decreases with increasing oligomer order n; the ratio
-    σ/n decreases more slowly for Aβ42 than for other alloforms, indicating less structural accommodation.
+  objects: Amyloid-β peptide alloforms (Aβ40, Aβ42, and variants) in their oligomeric
+    assembly states—monomers, dimers, tetramers, hexamers, dodecamers—each characterized
+    by molecular mass, charge state, and gas-phase collision cross-section.
+  unknown: The complete size distribution and structural geometry (open versus compact)
+    of oligomeric intermediates for each alloform, and which specific species drive
+    toxicity in Alzheimer's disease.
+  constraints: Oligomers are small, heterogeneous, and interconvert rapidly; different
+    refolding protocols and detection methods produce incompatible pictures; mass
+    spectrometry alone cannot separate isobaric species or reveal conformational structure;
+    sample conditions must remain consistent over long timescales.
+  objective: Identify which specific oligomeric species are toxic, map the oligomerization
+    pathway for each alloform, and explain why Aβ42 proceeds to larger assemblies
+    while Aβ40 halts at the tetramer stage.
+  regime: Gas-phase ion mobility regime at near-physiological pH in ammonium acetate
+    buffer; oligomer sizes spanning monomer to ~55 kDa dodecamer; pre-fibrillar metastable
+    assemblies in the early aggregation landscape.
+  invariants: Circular dichroism spectra remain identical for each alloform across
+    the entire project timescale; oligomer collision cross-section decreases with
+    increasing oligomer order n; the ratio σ/n decreases more slowly for Aβ42 than
+    for other alloforms, indicating less structural accommodation.
 failed_attempts:
 - approach: Gel electrophoresis of oligomer mixtures
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Gel electrophoresis could not reliably distinguish oligomer sizes or reveal structural
-    differences between alloforms, producing contradictory distributions such as only monomer and trimer
-    bands for Aβ42 while other methods detected hexamers and larger species.
+  why_it_failed: Gel electrophoresis could not reliably distinguish oligomer sizes
+    or reveal structural differences between alloforms, producing contradictory distributions
+    such as only monomer and trimer bands for Aβ42 while other methods detected hexamers
+    and larger species.
   span: s:004
 - approach: PICUP (photo-induced cross-linking of unproteins) cross-linking
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: PICUP cross-linking captured some oligomers but missed others, and results varied dramatically
-    depending on experimental conditions, making it impossible to establish a consistent oligomerization
-    landscape.
+  why_it_failed: PICUP cross-linking captured some oligomers but missed others, and
+    results varied dramatically depending on experimental conditions, making it impossible
+    to establish a consistent oligomerization landscape.
   span: s:004
 - approach: Fluorescence-based oligomer assays
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Fluorescence assays relied on indirect proxies and labels that might perturb the assemblies
-    themselves, and could not simultaneously resolve oligomer size, distinguish co-eluting species, and
-    provide collision cross-section data indicating compact versus open structures.
+  why_it_failed: Fluorescence assays relied on indirect proxies and labels that might
+    perturb the assemblies themselves, and could not simultaneously resolve oligomer
+    size, distinguish co-eluting species, and provide collision cross-section data
+    indicating compact versus open structures.
   span: s:002
 - approach: Conventional mass spectrometry without ion mobility separation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Mass spectrometry alone could determine molecular weight but could not separate isobaric
-    species or reveal conformational structure, leaving researchers unable to identify which specific
-    oligomeric intermediates drive toxicity or why Aβ42 behaves differently from Aβ40.
+  why_it_failed: Mass spectrometry alone could determine molecular weight but could
+    not separate isobaric species or reveal conformational structure, leaving researchers
+    unable to identify which specific oligomeric intermediates drive toxicity or why
+    Aβ42 behaves differently from Aβ40.
   span: s:005
 operator_interface:
   requires:
-  - Discrete, ionizable constituents that can be charge-tagged without altering their gas-phase stoichiometry
-  - A drift medium providing differential drag so that distinct collision cross-sections yield distinct
-    arrival times
-  - A tunable dissociation energy source capable of fragmenting larger assemblies into identifiable sub-units
+  - Discrete, ionizable constituents that can be charge-tagged without altering their
+    gas-phase stoichiometry
+  - A drift medium providing differential drag so that distinct collision cross-sections
+    yield distinct arrival times
+  - A tunable dissociation energy source capable of fragmenting larger assemblies
+    into identifiable sub-units
   produces:
-  - Per-species size-resolved arrival-time distributions with unambiguous oligomeric-order assignment
-    via dissociation ladder
-  - Collision cross-section estimates that discriminate compact from open structural isomers of identical
-    mass
+  - Per-species size-resolved arrival-time distributions with unambiguous oligomeric-order
+    assignment via dissociation ladder
+  - Collision cross-section estimates that discriminate compact from open structural
+    isomers of identical mass
   conflicts_with:
-  - Species that interconvert faster than the drift-time window (kinetic lability below temporal resolution)
+  - Species that interconvert faster than the drift-time window (kinetic lability
+    below temporal resolution)
   - Non-volatile or non-ionizable constituents that cannot enter the gas phase
-  - Isobaric species whose collision cross-sections are degenerate within drift-cell resolution
+  - Isobaric species whose collision cross-sections are degenerate within drift-cell
+    resolution
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: dissociation_ladder_spectrometric_sorting
-  abstract_form: 'Sort a heterogeneous mixture of discrete assemblies by sequentially applying tunable
-    dissociation energy to fragment larger assemblies into identifiable sub-units, while simultaneously
-    resolving each species by its geometric cross-section in a drift medium, thereby assigning both stoichiometric
-    order and structural compactness to each observed population.
+  abstract_form: 'Sort a heterogeneous mixture of discrete assemblies by sequentially
+    applying tunable dissociation energy to fragment larger assemblies into identifiable
+    sub-units, while simultaneously resolving each species by its geometric cross-section
+    in a drift medium, thereby assigning both stoichiometric order and structural
+    compactness to each observed population.
 
     '
-  before_state: 'A heterogeneous ensemble of self-assembled discrete units of varying stoichiometric order
-    and conformational compactness, indistinguishable by bulk assays that report only aggregate-level
-    averages.
+  before_state: 'A heterogeneous ensemble of self-assembled discrete units of varying
+    stoichiometric order and conformational compactness, indistinguishable by bulk
+    assays that report only aggregate-level averages.
 
     '
-  obstacle: 'Species in the ensemble are small, structurally heterogeneous, and kinetically interconvertible,
-    so bulk or gel-based methods conflate distinct oligomeric orders and cannot discriminate compact versus
-    open structural isomers of identical mass.
+  obstacle: 'Species in the ensemble are small, structurally heterogeneous, and kinetically
+    interconvertible, so bulk or gel-based methods conflate distinct oligomeric orders
+    and cannot discriminate compact versus open structural isomers of identical mass.
 
     '
-  transformation: '(1) Charge-tag each assembly in the gas phase; (2) sort by drift-time through a resistive
-    medium, mapping arrival time to collision cross-section (size/shape); (3) apply increasing dissociation
-    energy to fragment each population into sub-populations, building a dissociation ladder that unambiguously
-    assigns oligomeric order n; (4) compare measured cross-sections against geometric model cross-sections
-    (linear, planar, compact) to infer structural topology.
+  transformation: '(1) Charge-tag each assembly in the gas phase; (2) sort by drift-time
+    through a resistive medium, mapping arrival time to collision cross-section (size/shape);
+    (3) apply increasing dissociation energy to fragment each population into sub-populations,
+    building a dissociation ladder that unambiguously assigns oligomeric order n;
+    (4) compare measured cross-sections against geometric model cross-sections (linear,
+    planar, compact) to infer structural topology.
 
     '
-  invariant_exploited: 'Monotonic relationship between collision cross-section and assembly geometry (compact
-    vs. extended) at fixed stoichiometry, combined with the stepwise nature of dissociation (a dimer fragmenting
-    from a tetramer confirms tetramer assignment), provides a doubly-constrained identification that neither
+  invariant_exploited: 'Monotonic relationship between collision cross-section and
+    assembly geometry (compact vs. extended) at fixed stoichiometry, combined with
+    the stepwise nature of dissociation (a dimer fragmenting from a tetramer confirms
+    tetramer assignment), provides a doubly-constrained identification that neither
     drift-time alone nor mass alone can supply.
 
     '
-  cost_paid: 'Gas-phase transfer may perturb native solution-phase equilibria; drift-cell resolution limits
-    separation of species with similar cross-sections; dissociation energies sufficient to fragment larger
-    assemblies may also partially fragment smaller ones, compressing the usable dynamic range; structural
-    model cross-sections are upper-bound approximations.
+  cost_paid: 'Gas-phase transfer may perturb native solution-phase equilibria; drift-cell
+    resolution limits separation of species with similar cross-sections; dissociation
+    energies sufficient to fragment larger assemblies may also partially fragment
+    smaller ones, compressing the usable dynamic range; structural model cross-sections
+    are upper-bound approximations.
 
     '
   preconditions:
-  - Constituents must be charge-tagged (ionizable) without loss of stoichiometric identity
-  - A drift medium with sufficient resolving power to separate the cross-section range of interest
-  - Dissociation thresholds must be distinct enough between adjacent oligomeric orders to produce a readable
-    ladder
-  - Species must be kinetically stable on the timescale of the drift experiment (μs–ms window)
+  - Constituents must be charge-tagged (ionizable) without loss of stoichiometric
+    identity
+  - A drift medium with sufficient resolving power to separate the cross-section range
+    of interest
+  - Dissociation thresholds must be distinct enough between adjacent oligomeric orders
+    to produce a readable ladder
+  - Species must be kinetically stable on the timescale of the drift experiment (μs–ms
+    window)
   failure_modes:
-  - Rapidly interconverting species collapse into a single averaged arrival-time distribution, erasing
-    size resolution
-  - Isobaric species with nearly identical collision cross-sections remain degenerate in the drift dimension
-  - Excessive dissociation energy fragments all species to monomer, destroying the ladder before larger
-    assemblies are fully characterized
-  - Non-volatile or surface-active constituents foul the inlet, truncating the observable size range
+  - Rapidly interconverting species collapse into a single averaged arrival-time distribution,
+    erasing size resolution
+  - Isobaric species with nearly identical collision cross-sections remain degenerate
+    in the drift dimension
+  - Excessive dissociation energy fragments all species to monomer, destroying the
+    ladder before larger assemblies are fully characterized
+  - Non-volatile or surface-active constituents foul the inlet, truncating the observable
+    size range
 sources:
 - id: PMC-2918915
-  title: Amyloid-β protein oligomerization and the importance of tetramers and dodecamers in the aetiology
-    of Alzheimer's disease
+  title: Amyloid-β protein oligomerization and the importance of tetramers and dodecamers
+    in the aetiology of Alzheimer's disease
   url: https://doi.org/10.1038/nchem.247
 solves:
 - P-amyloid-protein-oligomerization-and-the-importance-of-te
@@ -189,6 +214,7 @@ provenance:
     exec_on: eng-19
     box: BoxE
     score: 4
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,144 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 36e60353abe467b8feeb2e4101a99b29ae383de02371d833262bf40424cd41de
-one_sentence_insight: Acoustic phonons can mediate superconductivity in moiréless graphene multilayers,
-  but only survive Coulomb repulsion when density of states is large enough for Thomas-Fermi screening
-  to win.
-the_trick: Map the full frequency-dependent Eliashberg equations into an effective frequency-independent
-  BCS gap equation by replacing the bare phonon coupling g with a renormalized effective coupling g* =
-  g − U_R(E_F), where U_R is the Coulomb repulsion renormalized through a self-consistent ladder Dyson
-  equation and Thomas-Fermi screening. This reduces a prohibitively expensive two-scale integral equation
-  to a single-parameter competition between phonon attraction and screened Coulomb repulsion, making system-dependent
+one_sentence_insight: Acoustic phonons can mediate superconductivity in moiréless
+  graphene multilayers, but only survive Coulomb repulsion when density of states
+  is large enough for Thomas-Fermi screening to win.
+the_trick: Map the full frequency-dependent Eliashberg equations into an effective
+  frequency-independent BCS gap equation by replacing the bare phonon coupling g with
+  a renormalized effective coupling g* = g − U_R(E_F), where U_R is the Coulomb repulsion
+  renormalized through a self-consistent ladder Dyson equation and Thomas-Fermi screening.
+  This reduces a prohibitively expensive two-scale integral equation to a single-parameter
+  competition between phonon attraction and screened Coulomb repulsion, making system-dependent
   superconductivity criteria analytically transparent.
-counterfactual: Without the μ* Coulomb renormalization, one would overestimate T_c across all systems
-  and fail to explain why BBG superconductivity is confined to a narrow doping window near the Van Hove
-  singularity while RTG and ABCA sustain it broadly. The distinct experimental phase diagrams would remain
-  inexplicable.
+counterfactual: Without the μ* Coulomb renormalization, one would overestimate T_c
+  across all systems and fail to explain why BBG superconductivity is confined to
+  a narrow doping window near the Van Hove singularity while RTG and ABCA sustain
+  it broadly. The distinct experimental phase diagrams would remain inexplicable.
 enabling_conditions:
-- Enlarged SU(2)×SU(2) valley symmetry in graphene multilayers protects both spin-singlet and spin-triplet
-  pairing channels from acoustic-phonon coupling.
-- Thomas-Fermi screening strength scales with DOS at the Fermi energy, creating a system-dependent crossover
-  between screened and unscreened Coulomb regimes.
-- Migdal theorem holds (v_F > v_s) at generic dopings, justifying the adiabatic separation of phonon and
-  electronic energy scales.
-- Gate geometry provides additional tanh(qd) screening that supplements intraband Thomas-Fermi screening.
+- Enlarged SU(2)×SU(2) valley symmetry in graphene multilayers protects both spin-singlet
+  and spin-triplet pairing channels from acoustic-phonon coupling.
+- Thomas-Fermi screening strength scales with DOS at the Fermi energy, creating a
+  system-dependent crossover between screened and unscreened Coulomb regimes.
+- Migdal theorem holds (v_F > v_s) at generic dopings, justifying the adiabatic separation
+  of phonon and electronic energy scales.
+- Gate geometry provides additional tanh(qd) screening that supplements intraband
+  Thomas-Fermi screening.
 problem_structure:
-  objects: Multilayer graphene band structures (BBG, RTG, ABCA tetralayer) described by k·p models; electron-acoustic-phonon
-    interaction vertex; long-range Coulomb potential with gate and Thomas-Fermi screening; Eliashberg
-    gap kernel with frequency-dependent phonon and Coulomb parts.
-  unknown: The critical temperature T_c as a function of doping (carrier density) for each graphene multilayer
-    system, and the dominant pairing symmetry (spin-singlet s-wave vs spin-triplet f-wave).
-  constraints: Superconductivity requires g* = g − U_R(E_F) > 0; Migdal theorem requires v_F > v_s (adiabatic
-    regime); Thomas-Fermi screening is controlled only in the high-density/many-flavor limit; intrasublattice
-    pairing dominates over intersublattice due to sublattice energy asymmetry in low-energy bands.
-  objective: Determine whether acoustic-phonon-mediated pairing can universally explain the distinct superconducting
-    phases observed across BBG, RTG, and ABCA tetralayer graphene, and identify the doping ranges where
-    g* > 0 for each system.
-  regime: Doped graphene multilayers in the adiabatic regime (v_F > v_s), away from magic-angle flat bands,
-    with metallic gates providing dielectric screening; spans from near the Van Hove singularity (low
-    DOS) to moderate doping (high DOS).
-  invariants: The SU(2)×SU(2) valley symmetry of the acoustic-phonon coupling is preserved across all
-    three systems; the phonon-mediated interaction is always attractive; the bare Coulomb repulsion is
-    always repulsive at all frequencies; the total number of pairing channels (singlet and triplet) is
-    fixed by symmetry.
+  objects: Multilayer graphene band structures (BBG, RTG, ABCA tetralayer) described
+    by k·p models; electron-acoustic-phonon interaction vertex; long-range Coulomb
+    potential with gate and Thomas-Fermi screening; Eliashberg gap kernel with frequency-dependent
+    phonon and Coulomb parts.
+  unknown: The critical temperature T_c as a function of doping (carrier density)
+    for each graphene multilayer system, and the dominant pairing symmetry (spin-singlet
+    s-wave vs spin-triplet f-wave).
+  constraints: Superconductivity requires g* = g − U_R(E_F) > 0; Migdal theorem requires
+    v_F > v_s (adiabatic regime); Thomas-Fermi screening is controlled only in the
+    high-density/many-flavor limit; intrasublattice pairing dominates over intersublattice
+    due to sublattice energy asymmetry in low-energy bands.
+  objective: Determine whether acoustic-phonon-mediated pairing can universally explain
+    the distinct superconducting phases observed across BBG, RTG, and ABCA tetralayer
+    graphene, and identify the doping ranges where g* > 0 for each system.
+  regime: Doped graphene multilayers in the adiabatic regime (v_F > v_s), away from
+    magic-angle flat bands, with metallic gates providing dielectric screening; spans
+    from near the Van Hove singularity (low DOS) to moderate doping (high DOS).
+  invariants: The SU(2)×SU(2) valley symmetry of the acoustic-phonon coupling is preserved
+    across all three systems; the phonon-mediated interaction is always attractive;
+    the bare Coulomb repulsion is always repulsive at all frequencies; the total number
+    of pairing channels (singlet and triplet) is fixed by symmetry.
 failed_attempts:
 - approach: Magic-angle twisted bilayer/multilayer graphene flat-band paradigm
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The dominant paradigm focused on magic-angle twisted graphene where flat bands enhance
-    correlations, but robust reproducible superconductivity had not been systematically established in
-    other moiré systems, and monolayer graphene is not known to be superconducting, leaving moiréless
-    multilayer superconductivity unexplained.
+  why_it_failed: The dominant paradigm focused on magic-angle twisted graphene where
+    flat bands enhance correlations, but robust reproducible superconductivity had
+    not been systematically established in other moiré systems, and monolayer graphene
+    is not known to be superconducting, leaving moiréless multilayer superconductivity
+    unexplained.
   span: s:004
 - approach: Naive BCS treatment ignoring frequency dependence of Coulomb interaction
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: A naive BCS treatment ignoring frequency dependence would miss the retardation effect
-    entirely, which is the essential mechanism by which phonon attraction and Coulomb repulsion separate
-    in frequency space and allow net attraction at the Fermi surface.
+  why_it_failed: A naive BCS treatment ignoring frequency dependence would miss the
+    retardation effect entirely, which is the essential mechanism by which phonon
+    attraction and Coulomb repulsion separate in frequency space and allow net attraction
+    at the Fermi surface.
   span: s:034
 - approach: Full numerical Eliashberg solution without simplification
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: A full Eliashberg numerical solution requires prohibitively large momentum and frequency
-    meshes, making systematic exploration across multiple graphene multilayer systems and doping ranges
-    computationally intractable without a controlled simplification.
+  why_it_failed: A full Eliashberg numerical solution requires prohibitively large
+    momentum and frequency meshes, making systematic exploration across multiple graphene
+    multilayer systems and doping ranges computationally intractable without a controlled
+    simplification.
   span: s:034
 - approach: Universal Coulomb treatment without system-specific renormalization
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The density of states varies dramatically across systems—BBG has much smaller DOS than
-    RTG and ABCA tetralayer graphene—meaning Thomas-Fermi screening efficiency differs fundamentally,
-    making it impossible to use a single universal Coulomb treatment without system-specific renormalization.
+  why_it_failed: The density of states varies dramatically across systems—BBG has
+    much smaller DOS than RTG and ABCA tetralayer graphene—meaning Thomas-Fermi screening
+    efficiency differs fundamentally, making it impossible to use a single universal
+    Coulomb treatment without system-specific renormalization.
   span: s:014
 operator_interface:
   requires:
-  - A two-channel interaction where one channel is attractive and frequency-independent (or weakly frequency-dependent)
-    and the other is repulsive and long-range in momentum space
-  - A well-defined density of states at the Fermi level for each subsystem, enabling system-dependent
-    screening strength
-  - Separation of interaction energy scales into low-frequency (attractive) and high-frequency (repulsive)
-    regimes via a cutoff ω_c
+  - A two-channel interaction where one channel is attractive and frequency-independent
+    (or weakly frequency-dependent) and the other is repulsive and long-range in momentum
+    space
+  - A well-defined density of states at the Fermi level for each subsystem, enabling
+    system-dependent screening strength
+  - Separation of interaction energy scales into low-frequency (attractive) and high-frequency
+    (repulsive) regimes via a cutoff ω_c
   produces:
-  - A single effective coupling constant g* = g − U_R(ε_F) that determines whether net attraction survives
-    after Coulomb renormalization
-  - System-dependent phase boundaries (e.g., doping ranges where g* > 0) derived from DOS variation across
-    parameter space
+  - A single effective coupling constant g* = g − U_R(ε_F) that determines whether
+    net attraction survives after Coulomb renormalization
+  - System-dependent phase boundaries (e.g., doping ranges where g* > 0) derived from
+    DOS variation across parameter space
   conflicts_with:
-  - Regime where Fermi velocity drops below sound velocity (non-adiabatic vertex corrections invalidate
-    Migdal theorem)
-  - Very low carrier density where Thomas-Fermi screening approximation loses controlled validity (DOS
-    too small for V_C·ρ ≫ 1)
+  - Regime where Fermi velocity drops below sound velocity (non-adiabatic vertex corrections
+    invalidate Migdal theorem)
+  - Very low carrier density where Thomas-Fermi screening approximation loses controlled
+    validity (DOS too small for V_C·ρ ≫ 1)
 operator_card:
   operator_class: renormalization_or_coarse_graining
-  abstract_form: 'Replace a bare attractive coupling competing with a long-range repulsive interaction
-    by an effective coupling obtained through self-consistent renormalization of the repulsive channel,
-    reducing a full frequency-dependent integral equation to a simplified frequency-independent form whose
-    sign determines whether ordered phases survive.
+  abstract_form: 'Replace a bare attractive coupling competing with a long-range repulsive
+    interaction by an effective coupling obtained through self-consistent renormalization
+    of the repulsive channel, reducing a full frequency-dependent integral equation
+    to a simplified frequency-independent form whose sign determines whether ordered
+    phases survive.
 
     '
-  before_state: 'A coupled two-channel interaction problem: a short-range attractive channel (frequency-independent
-    or weakly dispersive) competing against a long-range repulsive channel (strongly frequency-dependent,
-    screened by a system-dependent response function proportional to density of states).
+  before_state: 'A coupled two-channel interaction problem: a short-range attractive
+    channel (frequency-independent or weakly dispersive) competing against a long-range
+    repulsive channel (strongly frequency-dependent, screened by a system-dependent
+    response function proportional to density of states).
 
     '
-  obstacle: 'The repulsive channel dominates at all frequencies in the bare treatment, and a full frequency-dependent
-    solution requires prohibitively fine momentum and frequency meshes; naive frequency-independent BCS
-    treatment misses the retardation effect that allows attraction to survive.
+  obstacle: 'The repulsive channel dominates at all frequencies in the bare treatment,
+    and a full frequency-dependent solution requires prohibitively fine momentum and
+    frequency meshes; naive frequency-independent BCS treatment misses the retardation
+    effect that allows attraction to survive.
 
     '
-  transformation: 'Split the interaction kernel into low-frequency (attractive) and high-frequency (repulsive)
-    regimes at a cutoff ω_c; renormalize the repulsive interaction via a self-consistent ladder Dyson
-    equation incorporating system-dependent screening (proportional to DOS at the Fermi level); absorb
-    the renormalized repulsion into the bare attraction to yield a single effective coupling g* = g −
-    U_R(ε_F); solve the resulting simplified gap equation.
+  transformation: 'Split the interaction kernel into low-frequency (attractive) and
+    high-frequency (repulsive) regimes at a cutoff ω_c; renormalize the repulsive
+    interaction via a self-consistent ladder Dyson equation incorporating system-dependent
+    screening (proportional to DOS at the Fermi level); absorb the renormalized repulsion
+    into the bare attraction to yield a single effective coupling g* = g − U_R(ε_F);
+    solve the resulting simplified gap equation.
 
     '
-  invariant_exploited: 'Separation of energy scales (adiabatic regime: characteristic boson frequency
-    ≪ Fermi energy) ensures that the attractive kernel is approximately frequency-independent over the
-    relevant pairing window, while the repulsive kernel''s frequency dependence can be integrated out
-    perturbatively via the ladder resummation.
+  invariant_exploited: 'Separation of energy scales (adiabatic regime: characteristic
+    boson frequency ≪ Fermi energy) ensures that the attractive kernel is approximately
+    frequency-independent over the relevant pairing window, while the repulsive kernel''s
+    frequency dependence can be integrated out perturbatively via the ladder resummation.
 
     '
-  cost_paid: 'The mapping is approximate—validated qualitatively but not exactly against the full frequency-dependent
-    solution; Thomas-Fermi screening is exact only in the high-density / many-flavor limit; the cutoff
-    ω_c introduces a systematic uncertainty in U_R; Migdal theorem validity must be checked a posteriori.
+  cost_paid: 'The mapping is approximate—validated qualitatively but not exactly against
+    the full frequency-dependent solution; Thomas-Fermi screening is exact only in
+    the high-density / many-flavor limit; the cutoff ω_c introduces a systematic uncertainty
+    in U_R; Migdal theorem validity must be checked a posteriori.
 
     '
   preconditions:
-  - Two-channel interaction with clear separation of attractive (low-frequency) and repulsive (high-frequency)
-    regimes
-  - System-dependent density of states at the Fermi level available for computing screening strength
-  - Adiabatic regime holds (boson velocity ≪ characteristic fermion velocity at the Fermi surface)
-  - Repulsive interaction is amenable to ladder resummation (weak-to-moderate coupling in the repulsive
-    channel)
+  - Two-channel interaction with clear separation of attractive (low-frequency) and
+    repulsive (high-frequency) regimes
+  - System-dependent density of states at the Fermi level available for computing
+    screening strength
+  - Adiabatic regime holds (boson velocity ≪ characteristic fermion velocity at the
+    Fermi surface)
+  - Repulsive interaction is amenable to ladder resummation (weak-to-moderate coupling
+    in the repulsive channel)
   failure_modes:
-  - Non-adiabatic regime (fermion velocity drops below boson velocity) invalidates the frequency-independent
-    approximation and requires full vertex corrections
-  - Very low carrier density where DOS is too small for screening to saturate, making the Thomas-Fermi
-    approximation uncontrolled and g* generically negative
-  - Strong-coupling regime in the repulsive channel where ladder resummation is insufficient and higher-order
-    diagrams dominate U_R
+  - Non-adiabatic regime (fermion velocity drops below boson velocity) invalidates
+    the frequency-independent approximation and requires full vertex corrections
+  - Very low carrier density where DOS is too small for screening to saturate, making
+    the Thomas-Fermi approximation uncontrolled and g* generically negative
+  - Strong-coupling regime in the repulsive channel where ladder resummation is insufficient
+    and higher-order diagrams dominate U_R
 sources:
 - id: ARXIV-2204.09811
   title: Acoustic-phonon-mediated superconductivity in moiréless graphene multilayers
@@ -196,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

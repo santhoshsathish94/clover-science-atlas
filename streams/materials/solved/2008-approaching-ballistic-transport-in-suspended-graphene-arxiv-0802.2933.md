@@ -12,149 +12,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2f0b40a294ee228a1c91cd22a72219c9491347d2997abecba19f9b2d5a7b3930
-one_sentence_insight: Suspending a single graphene layer over a trench eliminates substrate-induced charge
-  inhomogeneity and short-range scattering, pushing carrier mobility above 100,000 cm²/Vs toward the ballistic
-  limit.
-the_trick: Fabricate graphene devices where the active channel is physically suspended (air-bridged) over
-  a trench rather than deposited on SiO₂, thereby removing trapped oxide charges, interfacial contaminants,
-  and atomic-roughness scattering centers that dominate in non-suspended devices. This single structural
-  change reduces charge inhomogeneity by nearly an order of magnitude (HWHM δV_g from ~3 V to ~0.15 V)
-  and raises mobility from ~20,000 to ~120,000 cm²/Vs.
-counterfactual: Without suspension, the same graphene flake on SiO₂ shows charge inhomogeneity roughly
-  ten times larger, mobility capped near 20,000 cm²/Vs, and maximum resistivity stuck at 2–7 kΩ instead
-  of approaching the evanescent-mode prediction of ~4.8 kΩ. No amount of gate optimization on a supported
-  film can remove the interface-trapped charges responsible.
+one_sentence_insight: Suspending a single graphene layer over a trench eliminates
+  substrate-induced charge inhomogeneity and short-range scattering, pushing carrier
+  mobility above 100,000 cm²/Vs toward the ballistic limit.
+the_trick: Fabricate graphene devices where the active channel is physically suspended
+  (air-bridged) over a trench rather than deposited on SiO₂, thereby removing trapped
+  oxide charges, interfacial contaminants, and atomic-roughness scattering centers
+  that dominate in non-suspended devices. This single structural change reduces charge
+  inhomogeneity by nearly an order of magnitude (HWHM δV_g from ~3 V to ~0.15 V) and
+  raises mobility from ~20,000 to ~120,000 cm²/Vs.
+counterfactual: Without suspension, the same graphene flake on SiO₂ shows charge inhomogeneity
+  roughly ten times larger, mobility capped near 20,000 cm²/Vs, and maximum resistivity
+  stuck at 2–7 kΩ instead of approaching the evanescent-mode prediction of ~4.8 kΩ.
+  No amount of gate optimization on a supported film can remove the interface-trapped
+  charges responsible.
 enabling_conditions:
-- Graphene must be mechanically suspended over a trench so no substrate lies beneath the active channel
-- The parent crystal must be high-quality graphite (cleaved from the same crystal for both SG and NSG
-  controls)
-- Metallic contacts must be patterned to allow ShdH fan-diagram extraction of Berry phase and carrier
-  density
-- Gate voltage range must remain small enough that electrostatic bending of the suspended membrane is
-  negligible
+- Graphene must be mechanically suspended over a trench so no substrate lies beneath
+  the active channel
+- The parent crystal must be high-quality graphite (cleaved from the same crystal
+  for both SG and NSG controls)
+- Metallic contacts must be patterned to allow ShdH fan-diagram extraction of Berry
+  phase and carrier density
+- Gate voltage range must remain small enough that electrostatic bending of the suspended
+  membrane is negligible
 problem_structure:
-  objects: Single-atom-thick crystalline carbon membrane (graphene), SiO₂ substrate with trapped oxide
-    charges, metallic source-drain contacts, back-gate electrode, and the electrostatic potential landscape
-    at the graphene-substrate interface.
-  unknown: The intrinsic carrier mobility, mean free path, and maximum resistivity of graphene near the
-    Dirac point, free from substrate-induced charge inhomogeneity and short-range scattering.
-  constraints: Charge inhomogeneity creates electron-hole puddles near the Dirac point where screening
-    is weakest; trapped oxide charges act as long-range Coulomb scatterers; substrate atomic roughness
-    introduces short-range scatterers; metallic contacts introduce contact asymmetry affecting only the
-    electron branch.
-  objective: Maximize carrier mobility and minimize charge inhomogeneity (HWHM of the resistivity peak
-    at the Dirac point) to approach the theoretical ballistic mean free path and evanescent-mode resistivity
-    limit.
-  regime: Low-carrier-density regime near the Dirac point in a two-dimensional massless Dirac fermion
-    system at cryogenic temperatures, where carrier screening is weakest and substrate effects are most
-    destructive.
-  invariants: Berry phase of π (confirming single-layer identity), linear relation between carrier density
-    and gate voltage n = C_g·V_g/e, Fermi velocity v_F ≈ 10⁶ m/s, and the saturation carrier density below
-    which gating only redistributes electrons and holes.
+  objects: Single-atom-thick crystalline carbon membrane (graphene), SiO₂ substrate
+    with trapped oxide charges, metallic source-drain contacts, back-gate electrode,
+    and the electrostatic potential landscape at the graphene-substrate interface.
+  unknown: The intrinsic carrier mobility, mean free path, and maximum resistivity
+    of graphene near the Dirac point, free from substrate-induced charge inhomogeneity
+    and short-range scattering.
+  constraints: Charge inhomogeneity creates electron-hole puddles near the Dirac point
+    where screening is weakest; trapped oxide charges act as long-range Coulomb scatterers;
+    substrate atomic roughness introduces short-range scatterers; metallic contacts
+    introduce contact asymmetry affecting only the electron branch.
+  objective: Maximize carrier mobility and minimize charge inhomogeneity (HWHM of
+    the resistivity peak at the Dirac point) to approach the theoretical ballistic
+    mean free path and evanescent-mode resistivity limit.
+  regime: Low-carrier-density regime near the Dirac point in a two-dimensional massless
+    Dirac fermion system at cryogenic temperatures, where carrier screening is weakest
+    and substrate effects are most destructive.
+  invariants: Berry phase of π (confirming single-layer identity), linear relation
+    between carrier density and gate voltage n = C_g·V_g/e, Fermi velocity v_F ≈ 10⁶
+    m/s, and the saturation carrier density below which gating only redistributes
+    electrons and holes.
 failed_attempts:
-- approach: Gate optimization on graphene supported by SiO₂ substrate (non-suspended graphene, NSG)
+- approach: Gate optimization on graphene supported by SiO₂ substrate (non-suspended
+    graphene, NSG)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Trapped charges in the SiO₂ oxide acted as long-range Coulomb scatterers whose effect
-    dominated transport near the Dirac point where screening is weakest, producing charge inhomogeneity
-    with HWHM δV_g ~ 3 V (δn ~ 2.2 × 10¹¹ cm⁻²) that no gate optimization could remove because the scattering
-    source was the substrate interface itself, not the graphene lattice.
+  why_it_failed: Trapped charges in the SiO₂ oxide acted as long-range Coulomb scatterers
+    whose effect dominated transport near the Dirac point where screening is weakest,
+    producing charge inhomogeneity with HWHM δV_g ~ 3 V (δn ~ 2.2 × 10¹¹ cm⁻²) that
+    no gate optimization could remove because the scattering source was the substrate
+    interface itself, not the graphene lattice.
   span: s:005
-- approach: Interpreting maximum resistivity near the Dirac point in NSG as evidence of intrinsic transport
-    limits
+- approach: Interpreting maximum resistivity near the Dirac point in NSG as evidence
+    of intrinsic transport limits
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Maximum resistivity in NSG samples was measured at only 2–7 kΩ, far below the theoretical
-    evanescent-mode prediction of ~4.8 kΩ, because charge inhomogeneity and short-range scatterers contributed
-    with opposite signs that masked the true intrinsic limit, making it impossible to identify the underlying
-    transport regime from resistivity alone.
+  why_it_failed: Maximum resistivity in NSG samples was measured at only 2–7 kΩ, far
+    below the theoretical evanescent-mode prediction of ~4.8 kΩ, because charge inhomogeneity
+    and short-range scatterers contributed with opposite signs that masked the true
+    intrinsic limit, making it impossible to identify the underlying transport regime
+    from resistivity alone.
   span: s:009
-- approach: Attributing low mobility in NSG to graphene lattice quality rather than substrate interface
+- approach: Attributing low mobility in NSG to graphene lattice quality rather than
+    substrate interface
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The mean free path in NSG samples increased with carrier density in the puddle regime—a
-    signature of Coulomb scattering from trapped charges—confirming that the substrate, not the graphene
-    lattice, was the dominant scattering source, but this diagnostic was not previously isolated because
-    the substrate contribution could not be turned off in supported devices.
+  why_it_failed: The mean free path in NSG samples increased with carrier density
+    in the puddle regime—a signature of Coulomb scattering from trapped charges—confirming
+    that the substrate, not the graphene lattice, was the dominant scattering source,
+    but this diagnostic was not previously isolated because the substrate contribution
+    could not be turned off in supported devices.
   span: s:008
 operator_interface:
   requires:
-  - A thin-film active layer whose dominant performance bottleneck is an interface with a supporting medium
-    (not the intrinsic layer quality)
-  - A fabrication process capable of physically removing the supporting medium beneath the active region
-    (air-bridging, trench release, or equivalent)
-  - The active layer must possess sufficient mechanical integrity to remain self-supporting over the freed
-    span without external backing
+  - A thin-film active layer whose dominant performance bottleneck is an interface
+    with a supporting medium (not the intrinsic layer quality)
+  - A fabrication process capable of physically removing the supporting medium beneath
+    the active region (air-bridging, trench release, or equivalent)
+  - The active layer must possess sufficient mechanical integrity to remain self-supporting
+    over the freed span without external backing
   produces:
-  - An active layer whose transport or response is limited only by intrinsic defects, with interface-induced
-    disorder reduced by at least one order of magnitude
-  - A measurable narrowing of the disorder-broadened transition width (e.g., resistivity peak HWHM) confirming
-    removal of the dominant extrinsic scattering channel
+  - An active layer whose transport or response is limited only by intrinsic defects,
+    with interface-induced disorder reduced by at least one order of magnitude
+  - A measurable narrowing of the disorder-broadened transition width (e.g., resistivity
+    peak HWHM) confirming removal of the dominant extrinsic scattering channel
   conflicts_with:
-  - When the dominant scattering source is intrinsic to the active layer (e.g., lattice defects, grain
-    boundaries) rather than the interface, removing the support yields no improvement
-  - When the active layer cannot be mechanically suspended (insufficient tensile strength, excessive adhesion
-    energy, or geometry incompatible with bridging)
-  - When residual fabrication-induced strain or contamination during the release process introduces new
-    disorder that offsets the benefit of substrate removal
+  - When the dominant scattering source is intrinsic to the active layer (e.g., lattice
+    defects, grain boundaries) rather than the interface, removing the support yields
+    no improvement
+  - When the active layer cannot be mechanically suspended (insufficient tensile strength,
+    excessive adhesion energy, or geometry incompatible with bridging)
+  - When residual fabrication-induced strain or contamination during the release process
+    introduces new disorder that offsets the benefit of substrate removal
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: interface_disorder_elimination_by_physical_separation
-  abstract_form: 'Remove the dominant extrinsic noise source by physically eliminating the medium through
-    which it couples to the active system, rather than attempting to mitigate or compensate for it within
-    the existing configuration.
+  abstract_form: 'Remove the dominant extrinsic noise source by physically eliminating
+    the medium through which it couples to the active system, rather than attempting
+    to mitigate or compensate for it within the existing configuration.
 
     '
-  before_state: 'An active thin-film system is in intimate contact with a supporting medium whose interface
-    introduces strong, spatially varying potential fluctuations (long-range Coulomb scatterers and short-range
-    roughness) that dominate transport or response properties, particularly in regimes where intrinsic
-    screening is weakest.
+  before_state: 'An active thin-film system is in intimate contact with a supporting
+    medium whose interface introduces strong, spatially varying potential fluctuations
+    (long-range Coulomb scatterers and short-range roughness) that dominate transport
+    or response properties, particularly in regimes where intrinsic screening is weakest.
 
     '
-  obstacle: 'The dominant performance-limiting disorder originates from the interface between the active
-    layer and its support, not from the active layer itself. No amount of optimization within the supported
-    configuration (gate tuning, annealing, dielectric engineering) can eliminate trapped charges or atomic
-    roughness at the interface because the coupling medium is structurally necessary for device fabrication
+  obstacle: 'The dominant performance-limiting disorder originates from the interface
+    between the active layer and its support, not from the active layer itself. No
+    amount of optimization within the supported configuration (gate tuning, annealing,
+    dielectric engineering) can eliminate trapped charges or atomic roughness at the
+    interface because the coupling medium is structurally necessary for device fabrication
     but fundamentally incompatible with preserving interface cleanliness.
 
     '
-  transformation: 'Physically separate the active layer from the supporting medium by suspending it over
-    a void (trench, cavity, or gap), thereby removing the coupling pathway through which interface disorder
-    propagates into the active system. The active layer becomes self-supporting, and all interface-mediated
-    scattering channels are severed.
+  transformation: 'Physically separate the active layer from the supporting medium
+    by suspending it over a void (trench, cavity, or gap), thereby removing the coupling
+    pathway through which interface disorder propagates into the active system. The
+    active layer becomes self-supporting, and all interface-mediated scattering channels
+    are severed.
 
     '
-  invariant_exploited: 'The scattering rate from interface-trapped charges scales with the overlap integral
-    between the active-layer wavefunction and the disorder potential localized at the interface. By removing
-    the interface medium, this overlap integral is driven toward zero, decoupling the active system from
-    the dominant extrinsic perturbation. The intrinsic quality of the active layer is preserved unchanged.
+  invariant_exploited: 'The scattering rate from interface-trapped charges scales
+    with the overlap integral between the active-layer wavefunction and the disorder
+    potential localized at the interface. By removing the interface medium, this overlap
+    integral is driven toward zero, decoupling the active system from the dominant
+    extrinsic perturbation. The intrinsic quality of the active layer is preserved
+    unchanged.
 
     '
-  cost_paid: '(1) Fabrication complexity increases significantly (requires sacrificial layer, undercut
-    etch, or trench definition). (2) Mechanical stability of the suspended active layer becomes a constraint—thickness,
-    aspect ratio, and tensile strength must exceed thresholds. (3) Residual fabrication-induced defects
-    (strain from release, polymer residue, etch damage) introduce a new, typically smaller but non-zero,
-    disorder floor. (4) At high carrier densities where intrinsic scattering dominates, the benefit vanishes
-    entirely (mobilities converge between suspended and supported configurations).
+  cost_paid: '(1) Fabrication complexity increases significantly (requires sacrificial
+    layer, undercut etch, or trench definition). (2) Mechanical stability of the suspended
+    active layer becomes a constraint—thickness, aspect ratio, and tensile strength
+    must exceed thresholds. (3) Residual fabrication-induced defects (strain from
+    release, polymer residue, etch damage) introduce a new, typically smaller but
+    non-zero, disorder floor. (4) At high carrier densities where intrinsic scattering
+    dominates, the benefit vanishes entirely (mobilities converge between suspended
+    and supported configurations).
 
     '
   preconditions:
-  - The dominant scattering or noise source must be extrinsic and interface-mediated (not intrinsic to
-    the active layer)
-  - The active layer must be mechanically self-supporting over the required span without external backing
-  - The regime of interest must be one where intrinsic screening is weak (so that extrinsic disorder is
-    maximally impactful)
-  - A fabrication route exists to physically remove or undercut the supporting medium beneath the active
-    region
+  - The dominant scattering or noise source must be extrinsic and interface-mediated
+    (not intrinsic to the active layer)
+  - The active layer must be mechanically self-supporting over the required span without
+    external backing
+  - The regime of interest must be one where intrinsic screening is weak (so that
+    extrinsic disorder is maximally impactful)
+  - A fabrication route exists to physically remove or undercut the supporting medium
+    beneath the active region
   failure_modes:
-  - If the dominant disorder is intrinsic (lattice defects, grain boundaries, point defects), removing
-    the support provides no improvement because the scattering source is already within the active layer
-  - If the active layer cannot be made self-supporting (too thin to survive release, too strongly adhered,
-    or geometrically incompatible with bridging), the transformation cannot be executed
-  - If the release process introduces new disorder (strain, contamination, etch damage) comparable to
-    or exceeding the original interface disorder, the net benefit is negated
-  - At high excitation densities where intrinsic screening becomes effective, the extrinsic disorder is
-    already suppressed by screening, and removing the support yields diminishing returns
+  - If the dominant disorder is intrinsic (lattice defects, grain boundaries, point
+    defects), removing the support provides no improvement because the scattering
+    source is already within the active layer
+  - If the active layer cannot be made self-supporting (too thin to survive release,
+    too strongly adhered, or geometrically incompatible with bridging), the transformation
+    cannot be executed
+  - If the release process introduces new disorder (strain, contamination, etch damage)
+    comparable to or exceeding the original interface disorder, the net benefit is
+    negated
+  - At high excitation densities where intrinsic screening becomes effective, the
+    extrinsic disorder is already suppressed by screening, and removing the support
+    yields diminishing returns
 sources:
 - id: ARXIV-0802.2933
   title: Approaching ballistic transport in suspended graphene
@@ -200,6 +222,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

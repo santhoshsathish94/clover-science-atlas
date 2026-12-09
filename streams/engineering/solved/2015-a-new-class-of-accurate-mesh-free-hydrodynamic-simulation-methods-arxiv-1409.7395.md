@@ -12,166 +12,190 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 65c055b6472839a79693cdd087bb7fe9bd0812b2211bc282d4d3cd3d1ce51d74
-one_sentence_insight: Partitioning volume fractionally among mesh-free tracer points via a smooth kernel
-  weighting function and coupling it to a matrix gradient estimator and Riemann flux solver yields a fully
-  conservative, second-order, mesh-free hydrodynamic method.
-the_trick: Rather than bolting corrections onto an existing scheme, the discrete operators are re-derived
-  from a Galerkin weak-form integral where a continuous, compact-support, symmetric kernel defines a smooth
-  fractional volume partition among tracer points. This partition feeds a locally-centered least-squares
-  matrix gradient estimator that exactly reproduces polynomials up to the desired order regardless of
-  particle arrangement, and a time-centered Riemann solver acting over the volume overlap between particle
-  pairs, producing Godunov-type finite-volume equations that conserve mass, momentum, and energy by construction
-  without any artificial diffusion terms.
-counterfactual: Without this re-derivation, corrected SPH methods that attempt to eliminate zeroth-order
-  consistency errors require numerically unstable violations of energy and momentum conservation, and
-  adding terms to force conservation re-installs the original inconsistency, leading to exponentially
-  growing errors in realistic problems.
+one_sentence_insight: Partitioning volume fractionally among mesh-free tracer points
+  via a smooth kernel weighting function and coupling it to a matrix gradient estimator
+  and Riemann flux solver yields a fully conservative, second-order, mesh-free hydrodynamic
+  method.
+the_trick: Rather than bolting corrections onto an existing scheme, the discrete operators
+  are re-derived from a Galerkin weak-form integral where a continuous, compact-support,
+  symmetric kernel defines a smooth fractional volume partition among tracer points.
+  This partition feeds a locally-centered least-squares matrix gradient estimator
+  that exactly reproduces polynomials up to the desired order regardless of particle
+  arrangement, and a time-centered Riemann solver acting over the volume overlap between
+  particle pairs, producing Godunov-type finite-volume equations that conserve mass,
+  momentum, and energy by construction without any artificial diffusion terms.
+counterfactual: Without this re-derivation, corrected SPH methods that attempt to
+  eliminate zeroth-order consistency errors require numerically unstable violations
+  of energy and momentum conservation, and adding terms to force conservation re-installs
+  the original inconsistency, leading to exponentially growing errors in realistic
+  problems.
 enabling_conditions:
-- A continuous, compact-support, symmetric weighting function W whose partition of unity (sum of kernel
-  contributions equals one everywhere) creates a smooth Voronoi-like tessellation without discontinuous
-  mesh boundaries.
-- A locally-centered least-squares matrix gradient estimator built from weighted moments that exactly
-  recovers correct gradients for linear functions independent of particle spatial configuration.
-- A time-centered Riemann solver acting over the volume overlap between particle pairs, defining an effective
-  face area that yields Godunov-type dissipation without ad-hoc artificial viscosity or conductivity.
-- Taylor expansion of the weak-form integral to second order in kernel length h, yielding well-defined
-  effective volumes and discrete flux equations at particle locations.
+- A continuous, compact-support, symmetric weighting function W whose partition of
+  unity (sum of kernel contributions equals one everywhere) creates a smooth Voronoi-like
+  tessellation without discontinuous mesh boundaries.
+- A locally-centered least-squares matrix gradient estimator built from weighted moments
+  that exactly recovers correct gradients for linear functions independent of particle
+  spatial configuration.
+- A time-centered Riemann solver acting over the volume overlap between particle pairs,
+  defining an effective face area that yields Godunov-type dissipation without ad-hoc
+  artificial viscosity or conductivity.
+- Taylor expansion of the weak-form integral to second order in kernel length h, yielding
+  well-defined effective volumes and discrete flux equations at particle locations.
 problem_structure:
-  objects: Compressible fluid described by mesh-free tracer points carrying conserved quantities (mass,
-    momentum, energy density) in a domain, with a smooth kernel weighting function defining fractional
-    volume partitions and a locally-centered least-squares matrix gradient estimator operating on neighbor-weighted
-    moments.
-  unknown: Time evolution of volume-integrated conserved quantities (mass, momentum, energy) per tracer
-    point, computed via fluxes across effective inter-particle faces, such that the discrete equations
-    are second-order consistent and exactly conservative.
-  constraints: Exact conservation of mass, energy, and linear momentum must hold by construction (not
-    approximately). The gradient estimator must reproduce polynomial fields exactly up to the desired
-    order regardless of particle arrangement. No artificial diffusion or viscosity terms may be added
-    ad hoc. The kernel must be continuous, compact-support, and symmetric with partition of unity.
-  objective: Construct a discrete hydrodynamic scheme that is simultaneously second-order consistent,
-    fully conservative, mesh-free, and free of artificial diffusion, matching or exceeding the accuracy
-    of grid-based and moving-mesh methods across diverse test problems.
-  regime: Multi-dimensional compressible hydrodynamics and magnetohydrodynamics at moderate to high resolution,
-    where kernel length h is sufficiently small relative to flow scales, spanning sub-sonic turbulence,
-    shock-dominated flows, rotating disks, and Kelvin-Helmholtz unstable shear flows.
-  invariants: Total mass, total linear momentum, and total energy of the system are exactly conserved
-    by construction. Angular momentum is conserved to high accuracy (superior to all other methods studied).
-    The partition-of-unity condition on the kernel weighting function holds everywhere in the domain.
+  objects: Compressible fluid described by mesh-free tracer points carrying conserved
+    quantities (mass, momentum, energy density) in a domain, with a smooth kernel
+    weighting function defining fractional volume partitions and a locally-centered
+    least-squares matrix gradient estimator operating on neighbor-weighted moments.
+  unknown: Time evolution of volume-integrated conserved quantities (mass, momentum,
+    energy) per tracer point, computed via fluxes across effective inter-particle
+    faces, such that the discrete equations are second-order consistent and exactly
+    conservative.
+  constraints: Exact conservation of mass, energy, and linear momentum must hold by
+    construction (not approximately). The gradient estimator must reproduce polynomial
+    fields exactly up to the desired order regardless of particle arrangement. No
+    artificial diffusion or viscosity terms may be added ad hoc. The kernel must be
+    continuous, compact-support, and symmetric with partition of unity.
+  objective: Construct a discrete hydrodynamic scheme that is simultaneously second-order
+    consistent, fully conservative, mesh-free, and free of artificial diffusion, matching
+    or exceeding the accuracy of grid-based and moving-mesh methods across diverse
+    test problems.
+  regime: Multi-dimensional compressible hydrodynamics and magnetohydrodynamics at
+    moderate to high resolution, where kernel length h is sufficiently small relative
+    to flow scales, spanning sub-sonic turbulence, shock-dominated flows, rotating
+    disks, and Kelvin-Helmholtz unstable shear flows.
+  invariants: Total mass, total linear momentum, and total energy of the system are
+    exactly conserved by construction. Angular momentum is conserved to high accuracy
+    (superior to all other methods studied). The partition-of-unity condition on the
+    kernel weighting function holds everywhere in the domain.
 failed_attempts:
 - approach: Standard SPH (Smoothed Particle Hydrodynamics)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The discretized SPH equations cannot correctly reproduce even a constant field unless
-    particles obey very specific geometric arrangements, producing zeroth-order consistency errors (E0)
-    whose noise swamps real low-amplitude effects like sub-sonic turbulence and Kelvin-Helmholtz instabilities.
+  why_it_failed: The discretized SPH equations cannot correctly reproduce even a constant
+    field unless particles obey very specific geometric arrangements, producing zeroth-order
+    consistency errors (E0) whose noise swamps real low-amplitude effects like sub-sonic
+    turbulence and Kelvin-Helmholtz instabilities.
   span: s:010
 - approach: Corrected SPH methods that eliminate some zeroth-order errors
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: All corrected SPH methods that eliminate some zeroth-order errors require numerically
-    unstable violations of energy and momentum conservation, and adding terms to force conservation re-installs
-    the original zeroth-order inconsistency, making the corrections self-defeating.
+  why_it_failed: All corrected SPH methods that eliminate some zeroth-order errors
+    require numerically unstable violations of energy and momentum conservation, and
+    adding terms to force conservation re-installs the original zeroth-order inconsistency,
+    making the corrections self-defeating.
   span: s:010
 - approach: Stationary-grid / AMR methods
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Advection errors are velocity-dependent — boosting the fluid uniformly across the grid
-    increases diffusion — angular momentum is not conserved degrading gaseous orbits within a couple orbital
-    times, and AMR refinement boundaries suppress low-amplitude gravitational instabilities and violate
-    conservation in long-range forces.
+  why_it_failed: Advection errors are velocity-dependent — boosting the fluid uniformly
+    across the grid increases diffusion — angular momentum is not conserved degrading
+    gaseous orbits within a couple orbital times, and AMR refinement boundaries suppress
+    low-amplitude gravitational instabilities and violate conservation in long-range
+    forces.
   span: s:013
 - approach: Moving-mesh (Voronoi) methods
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Moving-mesh methods do not formally conserve angular momentum, and inevitable mesh deformation
-    and reconnection in complicated flows can reduce accuracy, slow convergence, and eventually crash
-    the code unless regularization is applied, which risks re-introducing stationary-grid errors.
+  why_it_failed: Moving-mesh methods do not formally conserve angular momentum, and
+    inevitable mesh deformation and reconnection in complicated flows can reduce accuracy,
+    slow convergence, and eventually crash the code unless regularization is applied,
+    which risks re-introducing stationary-grid errors.
   span: s:018
 operator_interface:
   requires:
-  - A continuous, compact-support, symmetric weighting function W with known normalization and finite
-    support radius h
-  - Tracer points distributed such that the partition-of-unity condition Σᵢ ψᵢ(x) = 1 holds to sufficient
-    accuracy over the domain
-  - A locally invertible weighted-moment matrix Eᵢ^{αβ} = Σⱼ ψⱼ Δxⱼ^α Δxⱼ^β (i.e., tracer configuration
-    spans the ambient dimension)
-  - A well-defined pairwise interaction neighborhood where volume overlap integrals can be evaluated
+  - A continuous, compact-support, symmetric weighting function W with known normalization
+    and finite support radius h
+  - Tracer points distributed such that the partition-of-unity condition Σᵢ ψᵢ(x)
+    = 1 holds to sufficient accuracy over the domain
+  - A locally invertible weighted-moment matrix Eᵢ^{αβ} = Σⱼ ψⱼ Δxⱼ^α Δxⱼ^β (i.e.,
+    tracer configuration spans the ambient dimension)
+  - A well-defined pairwise interaction neighborhood where volume overlap integrals
+    can be evaluated
   produces:
-  - Exact discrete conservation of mass, momentum, and energy by construction (flux-sum antisymmetry)
-  - Second-order consistency for smooth fields, guaranteed by polynomial-exact gradient estimator independent
-    of tracer geometry
-  - A mesh-free effective finite-volume structure with smooth (non-discontinuous) cell boundaries suitable
-    for Riemann-type flux computation
+  - Exact discrete conservation of mass, momentum, and energy by construction (flux-sum
+    antisymmetry)
+  - Second-order consistency for smooth fields, guaranteed by polynomial-exact gradient
+    estimator independent of tracer geometry
+  - A mesh-free effective finite-volume structure with smooth (non-discontinuous)
+    cell boundaries suitable for Riemann-type flux computation
   conflicts_with:
-  - When kernel support h is too large relative to local flow-scale or tracer spacing, second-order Taylor
-    truncation breaks down
-  - When tracer configuration becomes degenerate (e.g., collinear or coplanar in 3D), the moment matrix
-    E becomes singular and the gradient estimator fails
-  - When the problem intrinsically requires strict Godunov-type geometric face construction (the effective
-    face here is quadrature-derived, not geometric)
+  - When kernel support h is too large relative to local flow-scale or tracer spacing,
+    second-order Taylor truncation breaks down
+  - When tracer configuration becomes degenerate (e.g., collinear or coplanar in 3D),
+    the moment matrix E becomes singular and the gradient estimator fails
+  - When the problem intrinsically requires strict Godunov-type geometric face construction
+    (the effective face here is quadrature-derived, not geometric)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Re-derive discrete differential operators from a Galerkin weak-form integral by partitioning
-    a continuous domain fractionally among mesh-free tracer points via a smooth compact-support weighting
-    function, then coupling the partition to a polynomial-exact matrix gradient estimator and a pairwise
-    Riemann flux over volume overlap, yielding a fully conservative, second-order, mesh-free discretization
-    that unifies the advantages of particle-based and grid-based schemes without ad-hoc dissipation.
+  abstract_form: 'Re-derive discrete differential operators from a Galerkin weak-form
+    integral by partitioning a continuous domain fractionally among mesh-free tracer
+    points via a smooth compact-support weighting function, then coupling the partition
+    to a polynomial-exact matrix gradient estimator and a pairwise Riemann flux over
+    volume overlap, yielding a fully conservative, second-order, mesh-free discretization
+    that unifies the advantages of particle-based and grid-based schemes without ad-hoc
+    dissipation.
 
     '
-  before_state: 'A system of conservation laws discretized on either (a) mesh-free tracers with piecewise-constant
-    or kernel-interpolated fields that suffer zeroth-order consistency errors and require numerically
-    unstable corrections, or (b) fixed/deforming meshes that suffer advection-induced diffusion, mesh
-    tangling, or refinement-boundary artifacts.
+  before_state: 'A system of conservation laws discretized on either (a) mesh-free
+    tracers with piecewise-constant or kernel-interpolated fields that suffer zeroth-order
+    consistency errors and require numerically unstable corrections, or (b) fixed/deforming
+    meshes that suffer advection-induced diffusion, mesh tangling, or refinement-boundary
+    artifacts.
 
     '
-  obstacle: 'No existing discretization simultaneously achieves (i) exact conservation of all physical
-    quantities, (ii) second-order consistency independent of tracer/mesh geometry, and (iii) freedom from
-    ad-hoc artificial dissipation or mesh-deformation pathologies — corrections that restore one property
-    break another.
+  obstacle: 'No existing discretization simultaneously achieves (i) exact conservation
+    of all physical quantities, (ii) second-order consistency independent of tracer/mesh
+    geometry, and (iii) freedom from ad-hoc artificial dissipation or mesh-deformation
+    pathologies — corrections that restore one property break another.
 
     '
-  transformation: '(1) Multiply the conservation law by a test function, integrate by parts to obtain
-    a weak form. (2) Define a smooth, compact-support, symmetric weighting function W(x − xᵢ, h) normalized
-    to form a partition of unity, creating a smooth fractional volume partition Vᵢ among tracers. (3)
-    Taylor-expand to second order in h to obtain discrete volume-integrated equations. (4) Construct a
-    locally-centered least-squares matrix gradient estimator from weighted moments that exactly reproduces
-    gradients of linear fields for arbitrary tracer configurations. (5) Replace inter-particle fluxes
-    with a time-centered Riemann solution evaluated over the volume overlap between tracer pairs, defining
-    an effective face area from the quadrature rule.
+  transformation: '(1) Multiply the conservation law by a test function, integrate
+    by parts to obtain a weak form. (2) Define a smooth, compact-support, symmetric
+    weighting function W(x − xᵢ, h) normalized to form a partition of unity, creating
+    a smooth fractional volume partition Vᵢ among tracers. (3) Taylor-expand to second
+    order in h to obtain discrete volume-integrated equations. (4) Construct a locally-centered
+    least-squares matrix gradient estimator from weighted moments that exactly reproduces
+    gradients of linear fields for arbitrary tracer configurations. (5) Replace inter-particle
+    fluxes with a time-centered Riemann solution evaluated over the volume overlap
+    between tracer pairs, defining an effective face area from the quadrature rule.
 
     '
-  invariant_exploited: 'The partition-of-unity identity Σᵢ ψᵢ(x) = 1 and the antisymmetry of pairwise
-    fluxes guarantee exact discrete conservation (mass, momentum, energy) by construction, independent
-    of tracer geometry or motion. The polynomial-exactness of the least-squares matrix gradient estimator
-    guarantees second-order consistency as an algebraic identity, not a convergence limit.
+  invariant_exploited: 'The partition-of-unity identity Σᵢ ψᵢ(x) = 1 and the antisymmetry
+    of pairwise fluxes guarantee exact discrete conservation (mass, momentum, energy)
+    by construction, independent of tracer geometry or motion. The polynomial-exactness
+    of the least-squares matrix gradient estimator guarantees second-order consistency
+    as an algebraic identity, not a convergence limit.
 
     '
-  cost_paid: '(1) The effective face is quadrature-derived rather than geometrically constructed, so the
-    method is not a strict Godunov scheme and may differ in edge cases requiring exact Riemann fan resolution
-    at geometric interfaces. (2) Second-order accuracy requires h sufficiently small relative to flow
-    scales; large h degrades to first-order or introduces smoothing. (3) The moment matrix E must be inverted
-    per tracer per timestep, adding O(N · d²) cost where d is dimensionality, though this is cheap relative
-    to flux computation. (4) No formal proof of angular momentum conservation exists — only empirical
-    demonstration of superior conservation.
+  cost_paid: '(1) The effective face is quadrature-derived rather than geometrically
+    constructed, so the method is not a strict Godunov scheme and may differ in edge
+    cases requiring exact Riemann fan resolution at geometric interfaces. (2) Second-order
+    accuracy requires h sufficiently small relative to flow scales; large h degrades
+    to first-order or introduces smoothing. (3) The moment matrix E must be inverted
+    per tracer per timestep, adding O(N · d²) cost where d is dimensionality, though
+    this is cheap relative to flux computation. (4) No formal proof of angular momentum
+    conservation exists — only empirical demonstration of superior conservation.
 
     '
   preconditions:
-  - A continuous, compact-support, symmetric kernel W with tunable support radius h and known normalization
-    exists for the ambient dimension
-  - Tracer points are distributed with sufficient local density and non-degeneracy so that the weighted-moment
-    matrix E is invertible at every tracer
-  - The physical system is governed by local conservation laws (flux-divergence form) amenable to weak-form
-    integral treatment
-  - Pairwise interaction neighborhoods can be identified such that volume overlap integrals are computable
+  - A continuous, compact-support, symmetric kernel W with tunable support radius
+    h and known normalization exists for the ambient dimension
+  - Tracer points are distributed with sufficient local density and non-degeneracy
+    so that the weighted-moment matrix E is invertible at every tracer
+  - The physical system is governed by local conservation laws (flux-divergence form)
+    amenable to weak-form integral treatment
+  - Pairwise interaction neighborhoods can be identified such that volume overlap
+    integrals are computable
   failure_modes:
-  - Degenerate tracer configurations (collinear, coplanar, or highly anisotropic clustering) cause the
-    moment matrix E to become near-singular, destroying gradient accuracy
-  - Kernel support h too large relative to local flow gradients violates the second-order Taylor expansion,
-    reducing accuracy and introducing uncontrolled smoothing
-  - Extreme mesh-free tracer disorder or vacuum boundaries where the partition-of-unity condition is poorly
-    satisfied lead to spurious forces and conservation leakage
-  - Problems requiring exact geometric interface tracking (e.g., sharp material surfaces with surface
-    tension) are not naturally captured since cell boundaries are smooth and non-geometric
+  - Degenerate tracer configurations (collinear, coplanar, or highly anisotropic clustering)
+    cause the moment matrix E to become near-singular, destroying gradient accuracy
+  - Kernel support h too large relative to local flow gradients violates the second-order
+    Taylor expansion, reducing accuracy and introducing uncontrolled smoothing
+  - Extreme mesh-free tracer disorder or vacuum boundaries where the partition-of-unity
+    condition is poorly satisfied lead to spurious forces and conservation leakage
+  - Problems requiring exact geometric interface tracking (e.g., sharp material surfaces
+    with surface tension) are not naturally captured since cell boundaries are smooth
+    and non-geometric
 sources:
 - id: ARXIV-1409.7395
   title: A new class of accurate, mesh-free hydrodynamic simulation methods
@@ -220,6 +244,7 @@ provenance:
     exec_on: eng-13
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

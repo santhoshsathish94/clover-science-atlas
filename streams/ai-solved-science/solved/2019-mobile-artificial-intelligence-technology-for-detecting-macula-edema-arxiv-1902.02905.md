@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1902.02905
 kind: solved_problem
-title: 'Mobile Artificial Intelligence Technology for Detecting Macula Edema and Subretinal Fluid on OCT
-  Scans: Initial Results from the DATUM alpha Study'
+title: 'Mobile Artificial Intelligence Technology for Detecting Macula Edema and Subretinal
+  Fluid on OCT Scans: Initial Results from the DATUM alpha Study'
 year: 2019
 streams:
 - ai-solved-science
@@ -13,149 +13,174 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 9ed3367627e9d11bb46d254bc2972693b2c36a33b17f673c5cba4ed08a715053
-one_sentence_insight: A cloud-hosted deep learning model accessed by photographing OCT scans on a monitor
-  with a phone camera can screen for retinal fluid with 89.3% sensitivity, bypassing expensive clinic
-  integration.
-the_trick: Instead of requiring direct PACS integration or local GPU hardware at every clinic, the system
-  photographs OCT scans displayed on a computer monitor with an iPhone camera, sends the photo to a cloud-hosted
-  inception-based transfer-learning model, and returns a diagnosis. This proves that even a lossy, noise-laden
-  screen capture retains enough diagnostic signal for clinically useful screening accuracy, collapsing
-  the deployment barrier from hospital-grade infrastructure to any smartphone with internet.
-counterfactual: Without the cloud-mobile architecture, deploying this AI would require direct PACS integration
-  at every clinic, which is impractical in regions with fewer than 10 fellowship-trained retina specialists
-  for populations in the hundreds of millions. The degraded capture pathway would also remain unvalidated,
-  leaving open whether screen-photographed images could support any useful inference at all.
+one_sentence_insight: A cloud-hosted deep learning model accessed by photographing
+  OCT scans on a monitor with a phone camera can screen for retinal fluid with 89.3%
+  sensitivity, bypassing expensive clinic integration.
+the_trick: Instead of requiring direct PACS integration or local GPU hardware at every
+  clinic, the system photographs OCT scans displayed on a computer monitor with an
+  iPhone camera, sends the photo to a cloud-hosted inception-based transfer-learning
+  model, and returns a diagnosis. This proves that even a lossy, noise-laden screen
+  capture retains enough diagnostic signal for clinically useful screening accuracy,
+  collapsing the deployment barrier from hospital-grade infrastructure to any smartphone
+  with internet.
+counterfactual: Without the cloud-mobile architecture, deploying this AI would require
+  direct PACS integration at every clinic, which is impractical in regions with fewer
+  than 10 fellowship-trained retina specialists for populations in the hundreds of
+  millions. The degraded capture pathway would also remain unvalidated, leaving open
+  whether screen-photographed images could support any useful inference at all.
 enabling_conditions:
 - Cloud hosting eliminates the need for local GPU compute at point-of-care sites
-- Transfer learning from an ImageNet-pretrained inception base reduces OCT-specific training data requirements
-- Deep learning models tolerate the noise, reflections, and resolution loss introduced by phone-camera
-  capture of a monitor display
-- iOS App Store distribution provides a frictionless deployment channel to any iPhone user
-- A large augmented training set of 1 million OCT images provides sufficient diversity for robust feature
-  learning
+- Transfer learning from an ImageNet-pretrained inception base reduces OCT-specific
+  training data requirements
+- Deep learning models tolerate the noise, reflections, and resolution loss introduced
+  by phone-camera capture of a monitor display
+- iOS App Store distribution provides a frictionless deployment channel to any iPhone
+  user
+- A large augmented training set of 1 million OCT images provides sufficient diversity
+  for robust feature learning
 problem_structure:
-  objects: OCT (optical coherence tomography) cross-sectional retinal scans, displayed as grayscale images
-    on computer monitors and re-captured as photographs via a smartphone camera, then transmitted to a
-    cloud server for inference.
-  unknown: A binary classification map from each OCT scan (or its phone-captured photograph) to the presence
-    or absence of macula edema (ME) and subretinal fluid (SRF), i.e., wet vs. dry classification.
-  constraints: Input images are degraded by a secondary capture pathway (phone camera pointed at a monitor),
-    introducing variable noise, reflections, and resolution loss relative to native DICOM images. No local
-    compute is available at the point of care. Training data must be assembled from augmented OCT datasets.
-    The system operates as a screening tool, not a diagnostic one, so edge cases (macula holes, retinoschisis,
-    dense epiretinal membranes) are excluded by design.
-  objective: Maximize weighted-average sensitivity and specificity of wet/dry classification across multiple
-    clinical centers, with sensitivity being the primary screening metric.
-  regime: Small-sample retrospective validation regime (283 scans across 5 centers) with a large augmented
-    training set (1 million images). The problem lives at the intersection of computer vision under domain
-    shift (native DICOM to phone-photo) and resource-constrained clinical deployment.
-  invariants: The anatomical features of ME and SRF (fluid accumulation patterns in retinal layers) are
-    invariant across capture pathways; the diagnostic signal resides in structural patterns that survive
-    the noise introduced by monitor-to-camera capture.
+  objects: OCT (optical coherence tomography) cross-sectional retinal scans, displayed
+    as grayscale images on computer monitors and re-captured as photographs via a
+    smartphone camera, then transmitted to a cloud server for inference.
+  unknown: A binary classification map from each OCT scan (or its phone-captured photograph)
+    to the presence or absence of macula edema (ME) and subretinal fluid (SRF), i.e.,
+    wet vs. dry classification.
+  constraints: Input images are degraded by a secondary capture pathway (phone camera
+    pointed at a monitor), introducing variable noise, reflections, and resolution
+    loss relative to native DICOM images. No local compute is available at the point
+    of care. Training data must be assembled from augmented OCT datasets. The system
+    operates as a screening tool, not a diagnostic one, so edge cases (macula holes,
+    retinoschisis, dense epiretinal membranes) are excluded by design.
+  objective: Maximize weighted-average sensitivity and specificity of wet/dry classification
+    across multiple clinical centers, with sensitivity being the primary screening
+    metric.
+  regime: Small-sample retrospective validation regime (283 scans across 5 centers)
+    with a large augmented training set (1 million images). The problem lives at the
+    intersection of computer vision under domain shift (native DICOM to phone-photo)
+    and resource-constrained clinical deployment.
+  invariants: The anatomical features of ME and SRF (fluid accumulation patterns in
+    retinal layers) are invariant across capture pathways; the diagnostic signal resides
+    in structural patterns that survive the noise introduced by monitor-to-camera
+    capture.
 failed_attempts:
 - approach: Direct PACS integration at each clinic for on-site AI deployment
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Many regions—including entire U.S. states like Wyoming with only two retina specialists—lack
-    the hospital infrastructure and IT systems required for PACS integration, making this deployment pathway
-    unobservable in the populations that need it most.
+  why_it_failed: Many regions—including entire U.S. states like Wyoming with only
+    two retina specialists—lack the hospital infrastructure and IT systems required
+    for PACS integration, making this deployment pathway unobservable in the populations
+    that need it most.
   span: s:011
 - approach: Local hardware deployment of deep learning models at point-of-care sites
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Underserved areas lack local GPU hardware with sufficient compute to run inference, and
-    the distributional bottleneck of placing and maintaining such hardware in regions with no retina specialists
-    makes this approach infeasible at scale.
+  why_it_failed: Underserved areas lack local GPU hardware with sufficient compute
+    to run inference, and the distributional bottleneck of placing and maintaining
+    such hardware in regions with no retina specialists makes this approach infeasible
+    at scale.
   span: s:004
-- approach: Skepticism that screen-photographed OCT images retain sufficient signal for accurate AI diagnosis
+- approach: Skepticism that screen-photographed OCT images retain sufficient signal
+    for accurate AI diagnosis
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: No prior system had demonstrated that the degraded capture pathway—photographing a monitor
-    with a phone camera, introducing additional noise, reflections, and resolution loss—could still support
-    clinically useful screening accuracy, leaving the signal-retention question empirically unresolved.
+  why_it_failed: No prior system had demonstrated that the degraded capture pathway—photographing
+    a monitor with a phone camera, introducing additional noise, reflections, and
+    resolution loss—could still support clinically useful screening accuracy, leaving
+    the signal-retention question empirically unresolved.
   span: s:019
 operator_interface:
   requires:
-  - A pretrained feature backbone (ImageNet-scale) whose learned representations transfer to the target
-    domain with fine-tuning
+  - A pretrained feature backbone (ImageNet-scale) whose learned representations transfer
+    to the target domain with fine-tuning
   - A large augmented training corpus spanning the target classification task
   - A cloud or remote inference endpoint accessible from low-resource client devices
-  - An input capture pathway that preserves sufficient discriminative signal despite degradation
+  - An input capture pathway that preserves sufficient discriminative signal despite
+    degradation
   produces:
-  - A binary or multi-class classification decision (screening-grade, not diagnostic-grade) from a degraded
-    or non-native input image
-  - A distribution channel that decouples inference compute from the point of data capture
+  - A binary or multi-class classification decision (screening-grade, not diagnostic-grade)
+    from a degraded or non-native input image
+  - A distribution channel that decouples inference compute from the point of data
+    capture
   conflicts_with:
-  - Tasks requiring pixel-exact or sub-pixel fidelity where capture-pathway noise destroys the discriminative
-    signal
-  - Domains where the pretrained backbone's feature distribution is too distant from the target domain
-    for transfer learning to converge
+  - Tasks requiring pixel-exact or sub-pixel fidelity where capture-pathway noise
+    destroys the discriminative signal
+  - Domains where the pretrained backbone's feature distribution is too distant from
+    the target domain for transfer learning to converge
   - Settings requiring real-time or on-device inference with no network connectivity
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A cloud-hosted, transfer-learned classifier is deployed behind a minimal mobile capture
-    interface, reducing the problem of distributing specialist-level pattern recognition to underserved
-    locations into two decoupled sub-problems: (1) training a high-capacity model on augmented data with
-    a pretrained backbone, and (2) accepting arbitrarily degraded input via a commodity capture pathway,
-    thereby unifying heterogeneous deployment environments under a single inference endpoint.
+  abstract_form: 'A cloud-hosted, transfer-learned classifier is deployed behind a
+    minimal mobile capture interface, reducing the problem of distributing specialist-level
+    pattern recognition to underserved locations into two decoupled sub-problems:
+    (1) training a high-capacity model on augmented data with a pretrained backbone,
+    and (2) accepting arbitrarily degraded input via a commodity capture pathway,
+    thereby unifying heterogeneous deployment environments under a single inference
+    endpoint.
 
     '
-  before_state: 'A classification task requiring domain-expert-level accuracy, but the infrastructure
-    needed to deliver that expertise (specialist personnel, local compute, integrated hardware) is absent
-    or prohibitively scarce in the target deployment environment.
+  before_state: 'A classification task requiring domain-expert-level accuracy, but
+    the infrastructure needed to deliver that expertise (specialist personnel, local
+    compute, integrated hardware) is absent or prohibitively scarce in the target
+    deployment environment.
 
     '
-  obstacle: 'The distribution bottleneck: even a highly accurate model cannot help if it cannot reach
-    the point of need. Local hardware integration, PACS-level connectivity, or on-site specialist presence
-    are all unavailable in the target environment. Additionally, there is no prior evidence that a deliberately
-    degraded capture pathway (photographing a screen) retains sufficient signal for accurate inference.
+  obstacle: 'The distribution bottleneck: even a highly accurate model cannot help
+    if it cannot reach the point of need. Local hardware integration, PACS-level connectivity,
+    or on-site specialist presence are all unavailable in the target environment.
+    Additionally, there is no prior evidence that a deliberately degraded capture
+    pathway (photographing a screen) retains sufficient signal for accurate inference.
 
     '
-  transformation: '(1) Fine-tune a pretrained deep network on a large augmented corpus of the target domain
-    via transfer learning. (2) Host the trained model on a remote server, eliminating local compute requirements.
-    (3) Build a thin mobile client that captures images via a commodity camera pointed at any display,
-    accepting signal degradation as a known cost. (4) Route the degraded image to the cloud model and
-    return a screening-grade classification. This reduces the original problem (deploy specialist expertise
-    everywhere) to a unified interface (any internet-connected phone + cloud model).
+  transformation: '(1) Fine-tune a pretrained deep network on a large augmented corpus
+    of the target domain via transfer learning. (2) Host the trained model on a remote
+    server, eliminating local compute requirements. (3) Build a thin mobile client
+    that captures images via a commodity camera pointed at any display, accepting
+    signal degradation as a known cost. (4) Route the degraded image to the cloud
+    model and return a screening-grade classification. This reduces the original problem
+    (deploy specialist expertise everywhere) to a unified interface (any internet-connected
+    phone + cloud model).
 
     '
-  invariant_exploited: 'The discriminative features learned by the pretrained backbone are robust to the
-    type of noise introduced by screen-capture degradation (moderate resolution loss, ambient reflections,
-    color shift), meaning the signal-to-noise ratio after degradation still exceeds the decision boundary
-    of the fine-tuned classifier for the majority of cases.
+  invariant_exploited: 'The discriminative features learned by the pretrained backbone
+    are robust to the type of noise introduced by screen-capture degradation (moderate
+    resolution loss, ambient reflections, color shift), meaning the signal-to-noise
+    ratio after degradation still exceeds the decision boundary of the fine-tuned
+    classifier for the majority of cases.
 
     '
-  cost_paid: '(1) Signal degradation from the capture pathway introduces variable noise, causing center-dependent
-    specificity spread (52%–100%). (2) Cloud dependency requires network connectivity, excluding fully
-    offline settings. (3) The model is screening-grade only; ambiguous or edge-case inputs fall outside
-    its validated operating envelope. (4) Validation is retrospective and small-scale (283 scans), limiting
-    generalizability claims.
+  cost_paid: '(1) Signal degradation from the capture pathway introduces variable
+    noise, causing center-dependent specificity spread (52%–100%). (2) Cloud dependency
+    requires network connectivity, excluding fully offline settings. (3) The model
+    is screening-grade only; ambiguous or edge-case inputs fall outside its validated
+    operating envelope. (4) Validation is retrospective and small-scale (283 scans),
+    limiting generalizability claims.
 
     '
   preconditions:
-  - A pretrained backbone exists whose feature space is transferable to the target classification domain
-    with fine-tuning on a sufficiently large augmented dataset
-  - The target environment has at least intermittent internet connectivity to reach the cloud inference
-    endpoint
-  - The discriminative signal in the input survives the degradation introduced by the capture pathway
-    at a level above the classifier's decision threshold for most cases
-  - The task is screening-grade (high sensitivity prioritized) rather than diagnostic-grade (high specificity
-    required)
+  - A pretrained backbone exists whose feature space is transferable to the target
+    classification domain with fine-tuning on a sufficiently large augmented dataset
+  - The target environment has at least intermittent internet connectivity to reach
+    the cloud inference endpoint
+  - The discriminative signal in the input survives the degradation introduced by
+    the capture pathway at a level above the classifier's decision threshold for most
+    cases
+  - The task is screening-grade (high sensitivity prioritized) rather than diagnostic-grade
+    (high specificity required)
   failure_modes:
-  - If the capture pathway degrades the signal below the classifier's decision boundary (e.g., extremely
-    poor lighting, extreme screen angles), accuracy drops unpredictably
-  - If the pretrained backbone's features are too domain-distant from the target, transfer learning fails
-    to converge to a useful representation
-  - If the target environment lacks any network connectivity, the cloud-hosted architecture provides no
-    inference capability
-  - Edge cases explicitly excluded from training (ambiguous features, rare pathologies) produce unreliable
-    or untested predictions
-  - Center-dependent variation in capture conditions causes wide specificity variance, making the system
-    unreliable in settings requiring consistent high specificity
+  - If the capture pathway degrades the signal below the classifier's decision boundary
+    (e.g., extremely poor lighting, extreme screen angles), accuracy drops unpredictably
+  - If the pretrained backbone's features are too domain-distant from the target,
+    transfer learning fails to converge to a useful representation
+  - If the target environment lacks any network connectivity, the cloud-hosted architecture
+    provides no inference capability
+  - Edge cases explicitly excluded from training (ambiguous features, rare pathologies)
+    produce unreliable or untested predictions
+  - Center-dependent variation in capture conditions causes wide specificity variance,
+    making the system unreliable in settings requiring consistent high specificity
 sources:
 - id: ARXIV-1902.02905
-  title: 'Mobile Artificial Intelligence Technology for Detecting Macula Edema and Subretinal Fluid on
-    OCT Scans: Initial Results from the DATUM alpha Study'
+  title: 'Mobile Artificial Intelligence Technology for Detecting Macula Edema and
+    Subretinal Fluid on OCT Scans: Initial Results from the DATUM alpha Study'
   url: https://arxiv.org/abs/1902.02905
 solves:
 - P-mobile-artificial-intelligence-technology-for-detecting-
@@ -199,6 +224,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

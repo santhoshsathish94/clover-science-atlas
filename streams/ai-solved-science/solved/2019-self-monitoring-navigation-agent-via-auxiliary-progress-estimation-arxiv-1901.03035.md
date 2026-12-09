@@ -12,135 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d357a9fd1cd0b8414a2156d5f6dc3641fe67b70cb983dbcc006b1ea75b353b1b
-one_sentence_insight: A navigation agent can self-monitor its goal progress by reading positional attention
-  weights over instruction words through a dedicated progress monitor that regularizes training and prunes
-  bad paths at inference.
-the_trick: The agent feeds the textual-grounding attention distribution and grounded visual features into
-  a small auxiliary progress monitor that outputs a scalar completeness estimate trained via MSE against
-  normalized distance-to-goal. During beam search, this scalar is multiplied with action probabilities
-  to prune trajectories that are not making forward progress, and in greedy mode it triggers backtracking
-  when the estimate decreases.
-counterfactual: Without the progress monitor, the baseline attention mechanism fails to track which instruction
-  segment is completed versus upcoming, yielding a success rate of only 0.27 on unseen validation. The
-  agent has no way to detect or correct wandering away from the goal.
+one_sentence_insight: A navigation agent can self-monitor its goal progress by reading
+  positional attention weights over instruction words through a dedicated progress
+  monitor that regularizes training and prunes bad paths at inference.
+the_trick: The agent feeds the textual-grounding attention distribution and grounded
+  visual features into a small auxiliary progress monitor that outputs a scalar completeness
+  estimate trained via MSE against normalized distance-to-goal. During beam search,
+  this scalar is multiplied with action probabilities to prune trajectories that are
+  not making forward progress, and in greedy mode it triggers backtracking when the
+  estimate decreases.
+counterfactual: Without the progress monitor, the baseline attention mechanism fails
+  to track which instruction segment is completed versus upcoming, yielding a success
+  rate of only 0.27 on unseen validation. The agent has no way to detect or correct
+  wandering away from the goal.
 enabling_conditions:
-- Structural alignment bias between instruction word positions and navigation step ordering holds approximately
-  true
-- A shared LSTM hidden state jointly encodes visual and textual grounding so the progress monitor receives
-  both modalities
-- Normalized distance-to-goal is available as a training-time supervision signal for the progress monitor
-- The panoramic action space provides discrete navigable directions whose features can be scored against
-  the hidden state
+- Structural alignment bias between instruction word positions and navigation step
+  ordering holds approximately true
+- A shared LSTM hidden state jointly encodes visual and textual grounding so the progress
+  monitor receives both modalities
+- Normalized distance-to-goal is available as a training-time supervision signal for
+  the progress monitor
+- The panoramic action space provides discrete navigable directions whose features
+  can be scored against the hidden state
 problem_structure:
-  objects: A sequence of panoramic visual observations, a natural language instruction of L words, a shared
-    LSTM hidden state encoding both modalities, positional attention weights over instruction words, and
-    grounded visual features from panoramic image embeddings.
-  unknown: The optimal navigation action at each step and a scalar progress estimate indicating how close
-    the agent is to the goal relative to its starting position.
-  constraints: Instruction-to-navigation alignment is soft and non-crisp; transitions between instruction
-    segments have no sharp boundary. The agent operates without an explicit map or goal representation.
-    Progress estimates can be negative if the agent moves farther than the starting point.
-  objective: Minimize navigation error (NE) and maximize success rate (SR) and success weighted by path
-    length (SPL) by jointly optimizing cross-entropy action selection loss and MSE progress estimation
-    loss with a mixing weight lambda.
-  regime: Single-episode sequential decision-making in photo-realistic indoor environments with discrete
-    panoramic actions, evaluated on the R2R dataset with unseen environment splits.
-  invariants: The attention distribution over instruction words sums to one at each step. The progress
-    monitor output is bounded by tanh activation. The combined training loss maintains a fixed lambda-weighted
-    balance between action and progress objectives.
+  objects: A sequence of panoramic visual observations, a natural language instruction
+    of L words, a shared LSTM hidden state encoding both modalities, positional attention
+    weights over instruction words, and grounded visual features from panoramic image
+    embeddings.
+  unknown: The optimal navigation action at each step and a scalar progress estimate
+    indicating how close the agent is to the goal relative to its starting position.
+  constraints: Instruction-to-navigation alignment is soft and non-crisp; transitions
+    between instruction segments have no sharp boundary. The agent operates without
+    an explicit map or goal representation. Progress estimates can be negative if
+    the agent moves farther than the starting point.
+  objective: Minimize navigation error (NE) and maximize success rate (SR) and success
+    weighted by path length (SPL) by jointly optimizing cross-entropy action selection
+    loss and MSE progress estimation loss with a mixing weight lambda.
+  regime: Single-episode sequential decision-making in photo-realistic indoor environments
+    with discrete panoramic actions, evaluated on the R2R dataset with unseen environment
+    splits.
+  invariants: The attention distribution over instruction words sums to one at each
+    step. The progress monitor output is bounded by tanh activation. The combined
+    training loss maintains a fixed lambda-weighted balance between action and progress
+    objectives.
 failed_attempts:
-- approach: Baseline VLN agent attending to instructions based only on observed image history without
-    shared visual-textual hidden state
+- approach: Baseline VLN agent attending to instructions based only on observed image
+    history without shared visual-textual hidden state
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The baseline attention mechanism did not successfully track which instruction segment
-    was completed or ongoing through time, leaving the agent with no observable signal for self-monitoring
-    progress toward the goal.
+  why_it_failed: The baseline attention mechanism did not successfully track which
+    instruction segment was completed or ongoing through time, leaving the agent with
+    no observable signal for self-monitoring progress toward the goal.
   span: s:005
-- approach: Prior VLN methods that attended to instructions without maintaining a shared hidden state
-    jointly encoding visual and textual grounding
+- approach: Prior VLN methods that attended to instructions without maintaining a
+    shared hidden state jointly encoding visual and textual grounding
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Without a shared hidden state that receives both grounded instruction features and grounded
-    visual features, the agent could not perform interdependent grounding across modalities, and the positional
-    attention signal carrying progress information was never leveraged as a regularizer or pruning criterion.
+  why_it_failed: Without a shared hidden state that receives both grounded instruction
+    features and grounded visual features, the agent could not perform interdependent
+    grounding across modalities, and the positional attention signal carrying progress
+    information was never leveraged as a regularizer or pruning criterion.
   span: s:024
 operator_interface:
   requires:
-  - A sequential decision process with an ordered symbolic sequence (length L) that has a monotone or
-    near-monotone alignment with task progress
+  - A sequential decision process with an ordered symbolic sequence (length L) that
+    has a monotone or near-monotone alignment with task progress
   - A shared hidden state that jointly encodes at least two heterogeneous input modalities
-  - A scalar ground-truth progress signal (or a proxy such as normalized distance-to-goal) available during
-    training for auxiliary supervision
-  - A beam-search or greedy decoding procedure at inference where action probabilities can be multiplicatively
-    re-weighted
+  - A scalar ground-truth progress signal (or a proxy such as normalized distance-to-goal)
+    available during training for auxiliary supervision
+  - A beam-search or greedy decoding procedure at inference where action probabilities
+    can be multiplicatively re-weighted
   produces:
-  - A scalar progress estimate p_t ∈ ℝ conditioned on attention distribution and grounded features, usable
-    as a multiplicative confidence gate on action probabilities
-  - A regularized shared hidden state whose attention weights are forced to track task-phase progression
-    rather than remaining unstructured
-  - Pruned trajectory set at inference where low-progress branches are suppressed or backtracked
+  - A scalar progress estimate p_t ∈ ℝ conditioned on attention distribution and grounded
+    features, usable as a multiplicative confidence gate on action probabilities
+  - A regularized shared hidden state whose attention weights are forced to track
+    task-phase progression rather than remaining unstructured
+  - Pruned trajectory set at inference where low-progress branches are suppressed
+    or backtracked
   conflicts_with:
-  - Tasks where the optimal trajectory is non-monotone in progress (progress estimate can decrease along
-    the correct path)
-  - Tasks where the symbolic sequence has no positional alignment with execution order (e.g., unordered
-    set constraints)
-  - Environments where the progress signal is too noisy, causing greedy backtracking to enter infinite
-    loops
+  - Tasks where the optimal trajectory is non-monotone in progress (progress estimate
+    can decrease along the correct path)
+  - Tasks where the symbolic sequence has no positional alignment with execution order
+    (e.g., unordered set constraints)
+  - Environments where the progress signal is too noisy, causing greedy backtracking
+    to enter infinite loops
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'A sequential decision agent augments its primary action-selection policy with an auxiliary
-    scalar feedback channel that estimates task-completion progress from the positional attention distribution
-    over an ordered symbolic sequence, using this scalar both as a training-time regularizer on the shared
-    hidden state and as an inference-time multiplicative gate that prunes or backtracks low-progress trajectories.
+  abstract_form: 'A sequential decision agent augments its primary action-selection
+    policy with an auxiliary scalar feedback channel that estimates task-completion
+    progress from the positional attention distribution over an ordered symbolic sequence,
+    using this scalar both as a training-time regularizer on the shared hidden state
+    and as an inference-time multiplicative gate that prunes or backtracks low-progress
+    trajectories.
 
     '
-  before_state: 'A sequential agent with a shared hidden state attending to an ordered symbolic sequence
-    and a continuous observation stream, but with no explicit signal indicating how far along the task
-    has progressed; attention weights are unstructured and do not reliably track task-phase transitions.
+  before_state: 'A sequential agent with a shared hidden state attending to an ordered
+    symbolic sequence and a continuous observation stream, but with no explicit signal
+    indicating how far along the task has progressed; attention weights are unstructured
+    and do not reliably track task-phase transitions.
 
     '
-  obstacle: 'Without a progress signal, the agent cannot distinguish forward progress from drift; errors
-    in grounding go undetected, and the agent has no mechanism to prune or reverse low-quality trajectories,
-    leading to compounding failures over long horizons.
+  obstacle: 'Without a progress signal, the agent cannot distinguish forward progress
+    from drift; errors in grounding go undetected, and the agent has no mechanism
+    to prune or reverse low-quality trajectories, leading to compounding failures
+    over long horizons.
 
     '
-  transformation: '(1) Train an auxiliary head on the attention distribution α_t and grounded observation
-    features v̂_t to predict a scalar progress estimate p_t via MSE against a normalized ground-truth
-    progress signal, jointly with the primary cross-entropy action loss (combined objective L = λ·CE +
-    (1−λ)·MSE). (2) At inference, multiply p_t with action probabilities in beam search (p_beam = p_t
-    × p_action) to re-rank trajectories, or trigger backtracking in greedy decoding when p_{t+1} < p_t.
+  transformation: '(1) Train an auxiliary head on the attention distribution α_t and
+    grounded observation features v̂_t to predict a scalar progress estimate p_t via
+    MSE against a normalized ground-truth progress signal, jointly with the primary
+    cross-entropy action loss (combined objective L = λ·CE + (1−λ)·MSE). (2) At inference,
+    multiply p_t with action probabilities in beam search (p_beam = p_t × p_action)
+    to re-rank trajectories, or trigger backtracking in greedy decoding when p_{t+1}
+    < p_t.
 
     '
-  invariant_exploited: 'The structural alignment bias between positions in the ordered symbolic sequence
-    and the temporal progression of the task: earlier sequence positions correspond to earlier task phases,
-    so the mode of the attention distribution shifts monotonically (or near-monotonically) as the task
-    advances, providing a free progress signal embedded in the attention weights.
+  invariant_exploited: 'The structural alignment bias between positions in the ordered
+    symbolic sequence and the temporal progression of the task: earlier sequence positions
+    correspond to earlier task phases, so the mode of the attention distribution shifts
+    monotonically (or near-monotonically) as the task advances, providing a free progress
+    signal embedded in the attention weights.
 
     '
-  cost_paid: 'One additional auxiliary hidden state and linear projection per step (O(d) extra parameters);
-    requires a ground-truth progress signal during training (e.g., normalized distance-to-goal); introduces
-    a hyperparameter λ balancing the two loss terms; adds a multiplicative gating step at inference that
-    can suppress valid low-progress-but-correct actions.
+  cost_paid: 'One additional auxiliary hidden state and linear projection per step
+    (O(d) extra parameters); requires a ground-truth progress signal during training
+    (e.g., normalized distance-to-goal); introduces a hyperparameter λ balancing the
+    two loss terms; adds a multiplicative gating step at inference that can suppress
+    valid low-progress-but-correct actions.
 
     '
   preconditions:
-  - The ordered symbolic sequence must have a positional alignment with task execution order (near-monotone
-    correspondence between sequence position and task phase)
-  - A scalar progress ground truth or reliable proxy must be available during training for auxiliary supervision
-  - The shared hidden state must receive inputs from at least two heterogeneous modalities so that attention
-    weights carry cross-modal grounding information
-  - The decoding procedure must support multiplicative re-weighting of action probabilities (beam search)
-    or monotone-progress checking (greedy with backtracking)
+  - The ordered symbolic sequence must have a positional alignment with task execution
+    order (near-monotone correspondence between sequence position and task phase)
+  - A scalar progress ground truth or reliable proxy must be available during training
+    for auxiliary supervision
+  - The shared hidden state must receive inputs from at least two heterogeneous modalities
+    so that attention weights carry cross-modal grounding information
+  - The decoding procedure must support multiplicative re-weighting of action probabilities
+    (beam search) or monotone-progress checking (greedy with backtracking)
   failure_modes:
-  - If the optimal trajectory is non-monotone in progress (requires temporary regression), the greedy
-    backtracking rule enters infinite loops or prunes the correct path
-  - If the symbolic sequence is highly ambiguous or does not align linearly with execution order, the
-    positional attention signal misleads the progress monitor
-  - If the auxiliary progress signal is too noisy (high variance in the ground-truth proxy), the multiplicative
-    gate suppresses valid actions and degrades below the unmonitored baseline
-  - If λ is poorly tuned, the auxiliary loss either dominates (sacrificing action accuracy) or is negligible
-    (failing to regularize attention)
+  - If the optimal trajectory is non-monotone in progress (requires temporary regression),
+    the greedy backtracking rule enters infinite loops or prunes the correct path
+  - If the symbolic sequence is highly ambiguous or does not align linearly with execution
+    order, the positional attention signal misleads the progress monitor
+  - If the auxiliary progress signal is too noisy (high variance in the ground-truth
+    proxy), the multiplicative gate suppresses valid actions and degrades below the
+    unmonitored baseline
+  - If λ is poorly tuned, the auxiliary loss either dominates (sacrificing action
+    accuracy) or is negligible (failing to regularize attention)
 sources:
 - id: ARXIV-1901.03035
   title: Self-Monitoring Navigation Agent via Auxiliary Progress Estimation
@@ -186,6 +205,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

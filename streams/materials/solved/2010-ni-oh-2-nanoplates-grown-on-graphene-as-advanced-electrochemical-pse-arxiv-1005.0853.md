@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1005.0853
 kind: solved_problem
-title: Ni(OH) 2 Nanoplates Grown on Graphene as Advanced Electrochemical Pseudocapacitor Materials
+title: Ni(OH) 2 Nanoplates Grown on Graphene as Advanced Electrochemical Pseudocapacitor
+  Materials
 year: 2010
 streams:
 - materials
@@ -12,149 +13,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a26fd4cc4d40f863ac4d3db9aef20ca0a2de923c6d3bac3862fb7d6cf5d78e04
-one_sentence_insight: Growing single-crystalline Ni(OH)₂ nanoplates directly on lightly-oxidized conducting
-  graphene enables intimate electronic coupling that yields high capacitance and excellent rate performance.
-the_trick: A two-step hydrothermal synthesis first deposits small Ni(OH)₂ nanoparticles onto lightly-oxidized
-  graphene sheets at 80 °C, then recrystallizes them into large, thin, single-crystalline β-Ni(OH)₂ hexagonal
-  nanoplates at 180 °C. The low defect density of the lightly-oxidized graphene permits surface diffusion
-  and Ostwald ripening, while direct growth creates covalent and van der Waals bonds that provide efficient
+one_sentence_insight: Growing single-crystalline Ni(OH)₂ nanoplates directly on lightly-oxidized
+  conducting graphene enables intimate electronic coupling that yields high capacitance
+  and excellent rate performance.
+the_trick: A two-step hydrothermal synthesis first deposits small Ni(OH)₂ nanoparticles
+  onto lightly-oxidized graphene sheets at 80 °C, then recrystallizes them into large,
+  thin, single-crystalline β-Ni(OH)₂ hexagonal nanoplates at 180 °C. The low defect
+  density of the lightly-oxidized graphene permits surface diffusion and Ostwald ripening,
+  while direct growth creates covalent and van der Waals bonds that provide efficient
   electron transport from each nanoplate into the conducting network.
-counterfactual: If the same nanoplates are merely physically mixed with graphene instead of grown directly
-  on it, the specific capacitance drops by a factor of ~1.8, because physical mixing cannot create the
-  covalent and van der Waals chemical bonds needed for efficient charge transfer between insulating nanoplates
-  and the conducting graphene network.
+counterfactual: If the same nanoplates are merely physically mixed with graphene instead
+  of grown directly on it, the specific capacitance drops by a factor of ~1.8, because
+  physical mixing cannot create the covalent and van der Waals chemical bonds needed
+  for efficient charge transfer between insulating nanoplates and the conducting graphene
+  network.
 enabling_conditions:
-- Lightly-oxidized graphene sheets with ~5% oxygen content providing high electrical conductivity (~50×
-  more conducting than reduced GO)
-- Two-step hydrothermal temperature sequence (80 °C deposition then 180 °C recrystallization) enabling
-  Ostwald ripening into single-crystalline nanoplates
-- Thin nanoplate morphology (several nanometers thick) allowing faradaic charge to penetrate full plate
-  thickness during fast cycling
-- Direct covalent and van der Waals bonding between nanoplates and graphene eliminating need for carbon
-  black additives
+- Lightly-oxidized graphene sheets with ~5% oxygen content providing high electrical
+  conductivity (~50× more conducting than reduced GO)
+- Two-step hydrothermal temperature sequence (80 °C deposition then 180 °C recrystallization)
+  enabling Ostwald ripening into single-crystalline nanoplates
+- Thin nanoplate morphology (several nanometers thick) allowing faradaic charge to
+  penetrate full plate thickness during fast cycling
+- Direct covalent and van der Waals bonding between nanoplates and graphene eliminating
+  need for carbon black additives
 problem_structure:
-  objects: Insulating pseudocapacitive Ni(OH)₂ nanocrystals, conducting graphene sheets (lightly-oxidized
-    vs. graphene oxide), Ni foam current collector, alkaline electrolyte (1 M KOH), and the composite
-    electrode architecture formed by hydrothermal growth.
-  unknown: The optimal composite architecture that maximizes specific capacitance, rate capability, and
-    cycling stability by balancing accessible faradaic surface area against electron transport speed from
-    active material to current collector.
-  constraints: Ni(OH)₂ is inherently electrically insulating; graphene oxide retains ~20% oxygen and is
-    ~50× more resistive than lightly-oxidized graphene; physical mixing does not create electronic coupling
-    bonds; the operating voltage window is limited to 0.55 V in aqueous electrolyte.
-  objective: Maximize specific capacitance (F/g) at high current densities while maintaining cycling stability
-    over thousands of cycles, thereby maximizing energy density at practical power density for supercapacitor
-    devices.
-  regime: Nanoscale pseudocapacitive thin-film regime in aqueous alkaline electrolyte, where faradaic
-    charge penetration depth is limited by electrical conductivity and ionic diffusion length, and electrode
-    thickness is on the order of micrometers.
-  invariants: The β-Ni(OH)₂ crystal phase and hexagonal morphology are preserved over 2000 cycles; the
-    graphene network maintains its conducting percolation pathway; the total active material mass loading
-    and electrode architecture remain fixed during cycling.
+  objects: Insulating pseudocapacitive Ni(OH)₂ nanocrystals, conducting graphene sheets
+    (lightly-oxidized vs. graphene oxide), Ni foam current collector, alkaline electrolyte
+    (1 M KOH), and the composite electrode architecture formed by hydrothermal growth.
+  unknown: The optimal composite architecture that maximizes specific capacitance,
+    rate capability, and cycling stability by balancing accessible faradaic surface
+    area against electron transport speed from active material to current collector.
+  constraints: Ni(OH)₂ is inherently electrically insulating; graphene oxide retains
+    ~20% oxygen and is ~50× more resistive than lightly-oxidized graphene; physical
+    mixing does not create electronic coupling bonds; the operating voltage window
+    is limited to 0.55 V in aqueous electrolyte.
+  objective: Maximize specific capacitance (F/g) at high current densities while maintaining
+    cycling stability over thousands of cycles, thereby maximizing energy density
+    at practical power density for supercapacitor devices.
+  regime: Nanoscale pseudocapacitive thin-film regime in aqueous alkaline electrolyte,
+    where faradaic charge penetration depth is limited by electrical conductivity
+    and ionic diffusion length, and electrode thickness is on the order of micrometers.
+  invariants: The β-Ni(OH)₂ crystal phase and hexagonal morphology are preserved over
+    2000 cycles; the graphene network maintains its conducting percolation pathway;
+    the total active material mass loading and electrode architecture remain fixed
+    during cycling.
 failed_attempts:
 - approach: Growing Ni(OH)₂ on graphene oxide (GO) substrates
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: GO retains ~20% oxygen with dense functional groups and defects that pin precursor species
-    into small nanoparticles, preventing recrystallization into large single-crystalline nanoplates, and
-    the residual GO remains ~50× more resistive than lightly-oxidized graphene, throttling electron transport
-    through the composite.
+  why_it_failed: GO retains ~20% oxygen with dense functional groups and defects that
+    pin precursor species into small nanoparticles, preventing recrystallization into
+    large single-crystalline nanoplates, and the residual GO remains ~50× more resistive
+    than lightly-oxidized graphene, throttling electron transport through the composite.
   span: s:007
 - approach: Physical mixing of pre-synthesized Ni(OH)₂ nanoplates with graphene sheets
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Physical mixing does not create the covalent and van der Waals chemical bonds needed
-    for efficient charge transfer between insulating nanoplates and the conducting graphene network, resulting
-    in a specific capacitance drop by a factor of ~1.8 compared to direct growth.
+  why_it_failed: Physical mixing does not create the covalent and van der Waals chemical
+    bonds needed for efficient charge transfer between insulating nanoplates and the
+    conducting graphene network, resulting in a specific capacitance drop by a factor
+    of ~1.8 compared to direct growth.
   span: s:009
 - approach: Using Ni(OH)₂ alone without a conducting support
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Ni(OH)₂ nanocrystals are inherently electrically insulating, so without an intimate low-resistance
-    electronic pathway to the current collector, most of the active material volume is electrochemically
-    dead and unreachable by fast charge/discharge cycles.
+  why_it_failed: Ni(OH)₂ nanocrystals are inherently electrically insulating, so without
+    an intimate low-resistance electronic pathway to the current collector, most of
+    the active material volume is electrochemically dead and unreachable by fast charge/discharge
+    cycles.
   span: s:012
 operator_interface:
   requires:
-  - A conducting scaffold whose defect/functional-group density is low enough to permit surface diffusion
-    of precursor species (not so defective that precursors are pinned, not so pristine that nucleation
-    cannot occur)
-  - A two-stage thermal/chemical protocol where stage 1 deposits small precursor particles and stage 2
-    drives diffusion-mediated coarsening into a single-crystalline morphology
-  - The active phase must be electronically insulating or poorly conducting on its own, necessitating
-    a percolating conductive network
+  - A conducting scaffold whose defect/functional-group density is low enough to permit
+    surface diffusion of precursor species (not so defective that precursors are pinned,
+    not so pristine that nucleation cannot occur)
+  - A two-stage thermal/chemical protocol where stage 1 deposits small precursor particles
+    and stage 2 drives diffusion-mediated coarsening into a single-crystalline morphology
+  - The active phase must be electronically insulating or poorly conducting on its
+    own, necessitating a percolating conductive network
   produces:
-  - A composite in which each crystalline domain is covalently and van der Waals bonded to the conducting
-    scaffold, yielding intimate electronic coupling without additional conductive additives
-  - Thin, single-crystalline plate morphology whose thickness is below the charge-penetration depth, enabling
-    fast faradaic utilization at high rates
+  - A composite in which each crystalline domain is covalently and van der Waals bonded
+    to the conducting scaffold, yielding intimate electronic coupling without additional
+    conductive additives
+  - Thin, single-crystalline plate morphology whose thickness is below the charge-penetration
+    depth, enabling fast faradaic utilization at high rates
   conflicts_with:
-  - Substrates with high defect or functional-group density that pin precursors and prevent Ostwald ripening
-    into large single crystals
-  - Systems where physical mixing (no covalent/vdW bridging) is the only assembly route, yielding orders-of-magnitude
-    lower interfacial conductance
-  - Active phases whose charge-penetration depth far exceeds the achievable crystallite thickness, leaving
-    dead volume
+  - Substrates with high defect or functional-group density that pin precursors and
+    prevent Ostwald ripening into large single crystals
+  - Systems where physical mixing (no covalent/vdW bridging) is the only assembly
+    route, yielding orders-of-magnitude lower interfacial conductance
+  - Active phases whose charge-penetration depth far exceeds the achievable crystallite
+    thickness, leaving dead volume
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'A poorly-conducting functional phase is grown as thin, single-crystalline plates directly
-    onto a highly-conducting, low-defect scaffold via a two-stage deposition-then-coarsening protocol,
-    confining the functional phase to a thickness below its charge-penetration depth while establishing
-    intimate electronic coupling through covalent and van der Waals bonds at the interface.
+  abstract_form: 'A poorly-conducting functional phase is grown as thin, single-crystalline
+    plates directly onto a highly-conducting, low-defect scaffold via a two-stage
+    deposition-then-coarsening protocol, confining the functional phase to a thickness
+    below its charge-penetration depth while establishing intimate electronic coupling
+    through covalent and van der Waals bonds at the interface.
 
     '
-  before_state: 'An electronically insulating (or poorly conducting) functional material exists as isolated
-    nanoparticles or as a physical mixture with a conducting support, with no intimate electronic coupling;
-    most of the functional volume is electrochemically or electronically unreachable at practical rates.
+  before_state: 'An electronically insulating (or poorly conducting) functional material
+    exists as isolated nanoparticles or as a physical mixture with a conducting support,
+    with no intimate electronic coupling; most of the functional volume is electrochemically
+    or electronically unreachable at practical rates.
 
     '
-  obstacle: 'The functional phase cannot deliver or receive charge fast enough because (a) its intrinsic
-    conductivity is too low for long-range transport, and (b) a defective or highly-functionalized conducting
-    substrate pins precursor species into small, poorly-crystallized particles that cannot coarsen into
-    thin plates, and simultaneously presents high contact resistance at the interface.
+  obstacle: 'The functional phase cannot deliver or receive charge fast enough because
+    (a) its intrinsic conductivity is too low for long-range transport, and (b) a
+    defective or highly-functionalized conducting substrate pins precursor species
+    into small, poorly-crystallized particles that cannot coarsen into thin plates,
+    and simultaneously presents high contact resistance at the interface.
 
     '
-  transformation: 'Stage 1 — deposit small precursor nanoparticles uniformly onto a low-defect conducting
-    scaffold via mild hydrolysis or equivalent nucleation-limited chemistry. Stage 2 — apply higher-temperature
-    treatment that enables surface diffusion and Ostwald ripening on the low-defect scaffold, recrystallizing
-    the small particles into large, thin, single-crystalline plates covalently and van der Waals bonded
+  transformation: 'Stage 1 — deposit small precursor nanoparticles uniformly onto
+    a low-defect conducting scaffold via mild hydrolysis or equivalent nucleation-limited
+    chemistry. Stage 2 — apply higher-temperature treatment that enables surface diffusion
+    and Ostwald ripening on the low-defect scaffold, recrystallizing the small particles
+    into large, thin, single-crystalline plates covalently and van der Waals bonded
     to the scaffold surface.
 
     '
-  invariant_exploited: 'Surface-diffusion-mediated Ostwald ripening is permitted only on a scaffold whose
-    defect density is below a critical threshold; below that threshold, precursor species retain sufficient
-    mobility to coarsen into thermodynamically favored thin-plate morphology, and the resulting covalent/vdW
-    interfacial bonds provide a continuous electronic percolation pathway without additional conductive
+  invariant_exploited: 'Surface-diffusion-mediated Ostwald ripening is permitted only
+    on a scaffold whose defect density is below a critical threshold; below that threshold,
+    precursor species retain sufficient mobility to coarsen into thermodynamically
+    favored thin-plate morphology, and the resulting covalent/vdW interfacial bonds
+    provide a continuous electronic percolation pathway without additional conductive
     additives.
 
     '
-  cost_paid: 'Two-stage hydrothermal synthesis (80 °C nucleation + 180 °C coarsening over 10 h) is more
-    complex and slower than single-step deposition; the scaffold must be precisely controlled to an intermediate
-    defect density (too pristine prevents nucleation, too defective prevents coarsening), narrowing the
-    processing window; the scaffold mass fraction (~30%) dilutes the active-phase mass loading.
+  cost_paid: 'Two-stage hydrothermal synthesis (80 °C nucleation + 180 °C coarsening
+    over 10 h) is more complex and slower than single-step deposition; the scaffold
+    must be precisely controlled to an intermediate defect density (too pristine prevents
+    nucleation, too defective prevents coarsening), narrowing the processing window;
+    the scaffold mass fraction (~30%) dilutes the active-phase mass loading.
 
     '
   preconditions:
-  - Conducting scaffold must have defect/functional-group density in an intermediate window — low enough
-    to permit surface diffusion and Ostwald ripening, high enough to enable nucleation and covalent anchoring
-  - Functional phase must be electronically insulating or poorly conducting on its own, so that a percolating
-    conductive network is necessary
-  - Charge-penetration depth of the functional phase must be comparable to or larger than the achievable
-    plate thickness, so that thin-plate confinement actually reduces dead volume
-  - A two-stage thermal or chemical protocol must be available where stage 1 nucleates small particles
-    and stage 2 coarsens them into thin crystalline plates
+  - Conducting scaffold must have defect/functional-group density in an intermediate
+    window — low enough to permit surface diffusion and Ostwald ripening, high enough
+    to enable nucleation and covalent anchoring
+  - Functional phase must be electronically insulating or poorly conducting on its
+    own, so that a percolating conductive network is necessary
+  - Charge-penetration depth of the functional phase must be comparable to or larger
+    than the achievable plate thickness, so that thin-plate confinement actually reduces
+    dead volume
+  - A two-stage thermal or chemical protocol must be available where stage 1 nucleates
+    small particles and stage 2 coarsens them into thin crystalline plates
   failure_modes:
-  - Scaffold defect density too high (e.g., heavily oxidized or functionalized surface) pins precursors
-    into small nanoparticles, preventing Ostwald ripening and single-crystalline plate formation
-  - Scaffold defect density too low (e.g., perfectly pristine surface) prevents nucleation entirely, yielding
-    no functional-phase deposition
-  - Physical mixing replaces direct growth, eliminating covalent/vdW interfacial bonds and causing a ~1.8×
-    drop in accessible capacitance due to poor electronic coupling
-  - Plate thickness exceeds charge-penetration depth, leaving a core of electrochemically dead volume
-    and negating the thin-plate advantage
+  - Scaffold defect density too high (e.g., heavily oxidized or functionalized surface)
+    pins precursors into small nanoparticles, preventing Ostwald ripening and single-crystalline
+    plate formation
+  - Scaffold defect density too low (e.g., perfectly pristine surface) prevents nucleation
+    entirely, yielding no functional-phase deposition
+  - Physical mixing replaces direct growth, eliminating covalent/vdW interfacial bonds
+    and causing a ~1.8× drop in accessible capacitance due to poor electronic coupling
+  - Plate thickness exceeds charge-penetration depth, leaving a core of electrochemically
+    dead volume and negating the thin-plate advantage
 sources:
 - id: ARXIV-1005.0853
-  title: Ni(OH) 2 Nanoplates Grown on Graphene as Advanced Electrochemical Pseudocapacitor Materials
+  title: Ni(OH) 2 Nanoplates Grown on Graphene as Advanced Electrochemical Pseudocapacitor
+    Materials
   url: https://doi.org/10.1021/ja102267j
 solves:
 - P-ni-oh-2-nanoplates-grown-on-graphene-as-advanced-electro
@@ -198,6 +217,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,125 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 567c036db897410e5f1a2a43939f99c5a55f3bfc36db365c534396c17f099560
-one_sentence_insight: Augmenting a Transformer with an external paraphrase knowledge base via critic loss
-  or dynamic memory lets the model learn both frequent and rare simplification rules explicitly.
-the_trick: 'Two mechanisms inject curated simplification rules into the Transformer: DCSS adds a critic
-  loss that penalizes generating the original word and rewards generating the simplified word, weighted
-  by the PPDB rule weight; DMASS maintains an augmented dynamic memory storing key-value pairs for each
-  rule so that even infrequent rules are never forgotten during training. Both mechanisms are trained
-  end-to-end alongside the standard sequence-to-sequence loss.'
-counterfactual: Without the external knowledge base, the Transformer alone still outperforms RNN/LSTM
-  baselines (SARI 38.84 vs 35.66), but rule-utilization precision and recall remain low because the model
-  has no explicit signal about which words should be simplified and how, causing rare but important rules
-  to be drowned out by frequent ones.
+one_sentence_insight: Augmenting a Transformer with an external paraphrase knowledge
+  base via critic loss or dynamic memory lets the model learn both frequent and rare
+  simplification rules explicitly.
+the_trick: 'Two mechanisms inject curated simplification rules into the Transformer:
+  DCSS adds a critic loss that penalizes generating the original word and rewards
+  generating the simplified word, weighted by the PPDB rule weight; DMASS maintains
+  an augmented dynamic memory storing key-value pairs for each rule so that even infrequent
+  rules are never forgotten during training. Both mechanisms are trained end-to-end
+  alongside the standard sequence-to-sequence loss.'
+counterfactual: Without the external knowledge base, the Transformer alone still outperforms
+  RNN/LSTM baselines (SARI 38.84 vs 35.66), but rule-utilization precision and recall
+  remain low because the model has no explicit signal about which words should be
+  simplified and how, causing rare but important rules to be drowned out by frequent
+  ones.
 enabling_conditions:
-- Simple PPDB paraphrase knowledge base with 4.5 million rules mapping normal phrases to simplified phrases
-  with syntactic types and simplification weights
-- Multi-layer multi-head Transformer encoder-decoder architecture providing selective attention over input
-  words
-- Large-scale parallel training corpus (WikiLarge with 296,402 normal-simple sentence pairs)
-- End-to-end differentiable integration allowing critic loss or memory read/write to co-train with sequence
-  loss
+- Simple PPDB paraphrase knowledge base with 4.5 million rules mapping normal phrases
+  to simplified phrases with syntactic types and simplification weights
+- Multi-layer multi-head Transformer encoder-decoder architecture providing selective
+  attention over input words
+- Large-scale parallel training corpus (WikiLarge with 296,402 normal-simple sentence
+  pairs)
+- End-to-end differentiable integration allowing critic loss or memory read/write
+  to co-train with sequence loss
 problem_structure:
-  objects: Parallel sentence pairs (complex input sentence, simplified target sentence) and an external
-    paraphrase knowledge base of weighted simplification rules mapping normal phrases to simplified phrases.
-  unknown: A mapping from complex sentences to simplified sentences that maximizes meaning preservation
-    while reducing lexical and syntactic complexity, and a mechanism to correctly apply low-frequency
-    simplification rules.
-  constraints: Simplification rules are highly uneven in frequency; meaning must be preserved; output
-    must be grammatically valid; the knowledge base may have incomplete coverage of needed rules.
-  objective: Maximize SARI (correlated with human judgment of simplification quality) while minimizing
-    FKGL (measuring sentence and word length simplicity), and maximize rule-utilization precision and
-    recall.
-  regime: Supervised sequence-to-sequence learning regime with large but finite parallel corpora (~300K
-    pairs) and a fixed external knowledge base of ~4.5M rules spanning a wide but bounded vocabulary of
-    simplification transformations.
-  invariants: Semantic equivalence between input and output meaning; grammaticality of generated sentences;
-    monotonic improvement of Transformer depth and head count on SARI and FKGL metrics.
+  objects: Parallel sentence pairs (complex input sentence, simplified target sentence)
+    and an external paraphrase knowledge base of weighted simplification rules mapping
+    normal phrases to simplified phrases.
+  unknown: A mapping from complex sentences to simplified sentences that maximizes
+    meaning preservation while reducing lexical and syntactic complexity, and a mechanism
+    to correctly apply low-frequency simplification rules.
+  constraints: Simplification rules are highly uneven in frequency; meaning must be
+    preserved; output must be grammatically valid; the knowledge base may have incomplete
+    coverage of needed rules.
+  objective: Maximize SARI (correlated with human judgment of simplification quality)
+    while minimizing FKGL (measuring sentence and word length simplicity), and maximize
+    rule-utilization precision and recall.
+  regime: Supervised sequence-to-sequence learning regime with large but finite parallel
+    corpora (~300K pairs) and a fixed external knowledge base of ~4.5M rules spanning
+    a wide but bounded vocabulary of simplification transformations.
+  invariants: Semantic equivalence between input and output meaning; grammaticality
+    of generated sentences; monotonic improvement of Transformer depth and head count
+    on SARI and FKGL metrics.
 failed_attempts:
 - approach: Pure neural RNN/LSTM encoder-decoder models for sentence simplification
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Neural models share all simplification rules in a single set of parameters, so frequent
-    rules dominate training while infrequent but equally important rules get drowned out as noise, leading
-    to lower SARI scores (35.66 vs 38.84) and higher FKGL (8.67 vs 7.22) compared to deeper Transformers.
+  why_it_failed: Neural models share all simplification rules in a single set of parameters,
+    so frequent rules dominate training while infrequent but equally important rules
+    get drowned out as noise, leading to lower SARI scores (35.66 vs 38.84) and higher
+    FKGL (8.67 vs 7.22) compared to deeper Transformers.
   span: s:004
 - approach: Statistical machine translation models with external knowledge base (SBMT-SARI)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Statistical models could leverage curated paraphrase databases and achieved strong results,
-    but they lacked the representational power of neural architectures for capturing long-range dependencies
-    and contextual word choices, and no prior work had successfully bridged the gap between such knowledge
-    bases and neural sequence-to-sequence models.
+  why_it_failed: Statistical models could leverage curated paraphrase databases and
+    achieved strong results, but they lacked the representational power of neural
+    architectures for capturing long-range dependencies and contextual word choices,
+    and no prior work had successfully bridged the gap between such knowledge bases
+    and neural sequence-to-sequence models.
   span: s:016
 operator_interface:
   requires:
-  - A seq2seq encoder-decoder model producing hidden states and context vectors per decoding step
+  - A seq2seq encoder-decoder model producing hidden states and context vectors per
+    decoding step
   - An external knowledge base of input→output rule pairs with scalar weights
   - A training corpus with paired (complex, simplified) examples
   produces:
-  - A simplified output sequence whose rule-utilization precision and recall are higher than the base
-    model alone
-  - Per-step attention-weighted selection among candidate transformations stored in memory or scored by
-    a critic
+  - A simplified output sequence whose rule-utilization precision and recall are higher
+    than the base model alone
+  - Per-step attention-weighted selection among candidate transformations stored in
+    memory or scored by a critic
   conflicts_with:
   - Tasks where the external knowledge base has low coverage of the required transformations
-  - Tasks where the optimal transformation is not expressible as a local word/phrase substitution rule
+  - Tasks where the optimal transformation is not expressible as a local word/phrase
+    substitution rule
 operator_card:
   operator_class: amortized_neural_inference
   proposed_operator_class: external_knowledge_augmented_critic_decoding
-  abstract_form: 'A sequence-to-sequence generator is augmented with an external weighted rule database
-    via either (a) a critic loss that penalizes reproducing the original token and rewards the simplified
-    token in proportion to the rule weight, or (b) an augmented dynamic memory storing key-value pairs
-    indexed by context vectors, so that both frequent and infrequent rules are explicitly preserved and
-    retrievable at inference time.
+  abstract_form: 'A sequence-to-sequence generator is augmented with an external weighted
+    rule database via either (a) a critic loss that penalizes reproducing the original
+    token and rewards the simplified token in proportion to the rule weight, or (b)
+    an augmented dynamic memory storing key-value pairs indexed by context vectors,
+    so that both frequent and infrequent rules are explicitly preserved and retrievable
+    at inference time.
 
     '
-  before_state: 'A neural encoder-decoder model trained solely on paired examples, where all transformation
-    rules are implicitly encoded in shared parameters; low-frequency rules are indistinguishable from
-    noise and are systematically under-generated.
+  before_state: 'A neural encoder-decoder model trained solely on paired examples,
+    where all transformation rules are implicitly encoded in shared parameters; low-frequency
+    rules are indistinguishable from noise and are systematically under-generated.
 
     '
-  obstacle: 'When a large set of possible input→output transformations has a highly skewed frequency distribution,
-    a single parameterized model trained by maximum likelihood on finite data allocates capacity disproportionately
-    to frequent rules, causing rare but equally important rules to be suppressed or forgotten entirely.
+  obstacle: 'When a large set of possible input→output transformations has a highly
+    skewed frequency distribution, a single parameterized model trained by maximum
+    likelihood on finite data allocates capacity disproportionately to frequent rules,
+    causing rare but equally important rules to be suppressed or forgotten entirely.
 
     '
-  transformation: 'Attach an external weighted rule database to the decoder. In the critic variant, add
-    a secondary loss term that, for each known rule (x→y, weight w), maximizes P(y) and minimizes P(x)
-    scaled by w, alternating with the standard sequence loss. In the memory variant, store each rule as
-    a (key=context_vector, value=output_vector) pair in an augmented dynamic memory; at each decoding
-    step, query the memory via dot-product attention over keys, read a weighted combination of values,
-    and update the memory with new context-output pairs after prediction.
+  transformation: 'Attach an external weighted rule database to the decoder. In the
+    critic variant, add a secondary loss term that, for each known rule (x→y, weight
+    w), maximizes P(y) and minimizes P(x) scaled by w, alternating with the standard
+    sequence loss. In the memory variant, store each rule as a (key=context_vector,
+    value=output_vector) pair in an augmented dynamic memory; at each decoding step,
+    query the memory via dot-product attention over keys, read a weighted combination
+    of values, and update the memory with new context-output pairs after prediction.
 
     '
-  invariant_exploited: 'The softmax-weighted convex combination over memory keys guarantees that attention
-    weights sum to one and the read output is a proper interpolation of stored values; the critic loss
-    exploits the additive decomposition of the log-likelihood into a sequence term and a rule-weighted
-    penalty term, allowing gradient signals for rare rules to be amplified independently of their corpus
-    frequency.
+  invariant_exploited: 'The softmax-weighted convex combination over memory keys guarantees
+    that attention weights sum to one and the read output is a proper interpolation
+    of stored values; the critic loss exploits the additive decomposition of the log-likelihood
+    into a sequence term and a rule-weighted penalty term, allowing gradient signals
+    for rare rules to be amplified independently of their corpus frequency.
 
     '
-  cost_paid: 'Requires an external curated knowledge base (e.g., millions of weighted rules) whose construction
-    and maintenance is a separate cost; the critic loss doubles the per-step gradient computation during
-    training; the dynamic memory adds O(|rules|) storage and O(|rules|·d) per-step dot-product computation
-    at inference.
+  cost_paid: 'Requires an external curated knowledge base (e.g., millions of weighted
+    rules) whose construction and maintenance is a separate cost; the critic loss
+    doubles the per-step gradient computation during training; the dynamic memory
+    adds O(|rules|) storage and O(|rules|·d) per-step dot-product computation at inference.
 
     '
   preconditions:
-  - An external knowledge base of candidate transformations with scalar relevance weights must exist and
-    cover a substantial fraction of the transformations needed at inference
-  - The encoder-decoder must produce per-step context vectors of sufficient dimensionality to discriminate
-    among candidate rules via dot-product attention
-  - Training pairs must be available to jointly optimize the base sequence loss and the auxiliary critic
-    or memory-read loss
+  - An external knowledge base of candidate transformations with scalar relevance
+    weights must exist and cover a substantial fraction of the transformations needed
+    at inference
+  - The encoder-decoder must produce per-step context vectors of sufficient dimensionality
+    to discriminate among candidate rules via dot-product attention
+  - Training pairs must be available to jointly optimize the base sequence loss and
+    the auxiliary critic or memory-read loss
   failure_modes:
-  - If the external knowledge base lacks a needed transformation, neither the critic loss nor the memory
-    can supply it, and the model falls back on whatever the base training data provided
-  - If the knowledge base contains incorrect or noisy rules, the critic loss actively penalizes correct
-    outputs and rewards incorrect ones, degrading quality below the un-augmented baseline
-  - The augmented dynamic memory can grow unboundedly if not pruned, leading to memory saturation and
-    degraded attention discrimination over time
+  - If the external knowledge base lacks a needed transformation, neither the critic
+    loss nor the memory can supply it, and the model falls back on whatever the base
+    training data provided
+  - If the knowledge base contains incorrect or noisy rules, the critic loss actively
+    penalizes correct outputs and rewards incorrect ones, degrading quality below
+    the un-augmented baseline
+  - The augmented dynamic memory can grow unboundedly if not pruned, leading to memory
+    saturation and degraded attention discrimination over time
 sources:
 - id: ARXIV-1810.11193
   title: Integrating Transformer and Paraphrase Rules for Sentence Simplification
@@ -177,6 +194,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,129 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 75666a73d0e7711cc0dc992f3fc3268e36bd36f0ba948a8d49b99cd64306da31
-one_sentence_insight: PsychoPy2's Builder lets non-programmers design complex behavioral experiments graphically
-  by decomposing them into timed Components, Routines, and Loops, then auto-generating a fully commented
-  Python script.
-the_trick: The experiment description is stored internally as standard Python objects—a list of Routines,
-  each a list of Component dictionaries, plus a Flow list—and serialized as open-standard XML, so the
-  graphical-to-code compilation is a straightforward text-generation problem. Python's object-oriented
-  syntax makes emitting readable, editable scripts from these structures trivial, giving users both a
-  graphical front-end and full access to the generated code.
-counterfactual: Without the Builder, users would need to write Python code directly, which made PsychoPy
-  inaccessible to most undergraduate psychology students who are often quite averse to programming, limiting
-  adoption to a small following of Python enthusiasts.
+one_sentence_insight: PsychoPy2's Builder lets non-programmers design complex behavioral
+  experiments graphically by decomposing them into timed Components, Routines, and
+  Loops, then auto-generating a fully commented Python script.
+the_trick: The experiment description is stored internally as standard Python objects—a
+  list of Routines, each a list of Component dictionaries, plus a Flow list—and serialized
+  as open-standard XML, so the graphical-to-code compilation is a straightforward
+  text-generation problem. Python's object-oriented syntax makes emitting readable,
+  editable scripts from these structures trivial, giving users both a graphical front-end
+  and full access to the generated code.
+counterfactual: Without the Builder, users would need to write Python code directly,
+  which made PsychoPy inaccessible to most undergraduate psychology students who are
+  often quite averse to programming, limiting adoption to a small following of Python
+  enthusiasts.
 enabling_conditions:
-- Python's object-oriented syntax and text-handling make code generation from structured data straightforward
-- The experiment description maps cleanly to standard Python data structures (lists of dictionaries)
+- Python's object-oriented syntax and text-handling make code generation from structured
+  data straightforward
+- The experiment description maps cleanly to standard Python data structures (lists
+  of dictionaries)
 - An open-standard XML format (.psyexp) allows portable, inspectable experiment storage
-- A Code Component escape hatch allows arbitrary Python insertion at any experiment point
-- The drawing-and-event loop synchronized to monitor refresh provides precise temporal control
+- A Code Component escape hatch allows arbitrary Python insertion at any experiment
+  point
+- The drawing-and-event loop synchronized to monitor refresh provides precise temporal
+  control
 problem_structure:
-  objects: Behavioral experiments decomposed into Routines (independent timed tracks), each containing
-    Components (stimuli, responses, code snippets), arranged in a Flow with Loops controlling repetition
-    and randomization.
-  unknown: A complete, executable experiment script that faithfully reproduces the graphical design with
-    temporally precise stimulus presentation and response collection.
-  constraints: Stimulus presentation must be synchronized to the monitor refresh cycle for temporal accuracy.
-    The tool must be usable by non-programmers (undergraduate psychology students). The generated code
-    must be human-readable, editable, and exportable as a standalone Python script.
-  objective: Bridge the gap between graphical accessibility and full programmable flexibility so that
-    researchers without programming skills can design, run, and extend complex behavioral experiments.
-  regime: Undergraduate and working-researcher psychology labs where users are not computer scientists
-    but need precise, reproducible stimulus-presentation software.
-  invariants: The experiment description is always representable as a list of Routines (each a list of
-    Component dictionaries) plus a Flow list. The .psyexp XML format is open and portable. Generated scripts
-    are always valid Python/PsychoPy code.
+  objects: Behavioral experiments decomposed into Routines (independent timed tracks),
+    each containing Components (stimuli, responses, code snippets), arranged in a
+    Flow with Loops controlling repetition and randomization.
+  unknown: A complete, executable experiment script that faithfully reproduces the
+    graphical design with temporally precise stimulus presentation and response collection.
+  constraints: Stimulus presentation must be synchronized to the monitor refresh cycle
+    for temporal accuracy. The tool must be usable by non-programmers (undergraduate
+    psychology students). The generated code must be human-readable, editable, and
+    exportable as a standalone Python script.
+  objective: Bridge the gap between graphical accessibility and full programmable
+    flexibility so that researchers without programming skills can design, run, and
+    extend complex behavioral experiments.
+  regime: Undergraduate and working-researcher psychology labs where users are not
+    computer scientists but need precise, reproducible stimulus-presentation software.
+  invariants: The experiment description is always representable as a list of Routines
+    (each a list of Component dictionaries) plus a Flow list. The .psyexp XML format
+    is open and portable. Generated scripts are always valid Python/PsychoPy code.
 failed_attempts:
-- approach: Open-source Python libraries (Vision Egg, PyEPL, Expyriment, PyGaze, mPsy, SMILE) requiring
-    direct programming
+- approach: Open-source Python libraries (Vision Egg, PyEPL, Expyriment, PyGaze, mPsy,
+    SMILE) requiring direct programming
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These libraries all required users to write code directly, which limited their suitability
-    for undergraduate teaching and excluded the majority of the intended user base who were not computer
-    scientists.
+  why_it_failed: These libraries all required users to write code directly, which
+    limited their suitability for undergraduate teaching and excluded the majority
+    of the intended user base who were not computer scientists.
   span: s:012
 - approach: Commercial packages (E-Prime, Presentation) with closed-source codebases
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Commercial tools were expensive and closed-source, preventing users from examining or
-    extending the underlying code to meet novel experimental needs.
+  why_it_failed: Commercial tools were expensive and closed-source, preventing users
+    from examining or extending the underlying code to meet novel experimental needs.
   span: s:004
-- approach: OpenSesame graphical interface with nested-list flow and pregenerated stimuli
+- approach: OpenSesame graphical interface with nested-list flow and pregenerated
+    stimuli
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: OpenSesame required stimuli to be pregenerated rather than allowing dynamic per-frame
-    updates, used a nested-list flow representation rather than a horizontal flow with loops, and did
-    not generate exportable standalone Python scripts.
+  why_it_failed: OpenSesame required stimuli to be pregenerated rather than allowing
+    dynamic per-frame updates, used a nested-list flow representation rather than
+    a horizontal flow with loops, and did not generate exportable standalone Python
+    scripts.
   span: s:022
 - approach: Early PsychoPy (pre-Builder) as a Python library with basic editor
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: PsychoPy itself, though providing useful stimuli and a basic editor, still demanded programming
-    skill, creating a bottleneck that prevented it from reaching its target users—psychology undergraduates
-    and many working researchers.
+  why_it_failed: PsychoPy itself, though providing useful stimuli and a basic editor,
+    still demanded programming skill, creating a bottleneck that prevented it from
+    reaching its target users—psychology undergraduates and many working researchers.
   span: s:008
 operator_interface:
   requires:
-  - A task decomposable into a finite set of timed components arranged in a directed flow with loops
-  - An internal representation expressible as nested Python data structures (lists of dicts)
-  - A target execution environment supporting a draw-and-event loop synchronized to a hardware refresh
-    cycle
+  - A task decomposable into a finite set of timed components arranged in a directed
+    flow with loops
+  - An internal representation expressible as nested Python data structures (lists
+    of dicts)
+  - A target execution environment supporting a draw-and-event loop synchronized to
+    a hardware refresh cycle
   produces:
-  - A fully commented, human-readable, editable script in the target language from a graphical description
-  - An open-standard XML serialization of the experiment description portable across systems
-  - A Code Component escape hatch allowing arbitrary user code injection at any point in the flow
+  - A fully commented, human-readable, editable script in the target language from
+    a graphical description
+  - An open-standard XML serialization of the experiment description portable across
+    systems
+  - A Code Component escape hatch allowing arbitrary user code injection at any point
+    in the flow
   conflicts_with:
-  - Tasks requiring round-trip editing (generated code cannot be re-imported into the graphical representation)
-  - Tasks requiring sub-millisecond audio timing precision (third-party library latency introduces tens-of-ms
-    jitter)
-  - Tasks requiring version pinning to a release incompatible with the installed runtime version
+  - Tasks requiring round-trip editing (generated code cannot be re-imported into
+    the graphical representation)
+  - Tasks requiring sub-millisecond audio timing precision (third-party library latency
+    introduces tens-of-ms jitter)
+  - Tasks requiring version pinning to a release incompatible with the installed runtime
+    version
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A declarative graphical description of a timed-component flow is compiled into a flat,
-    executable script by expanding loops and emitting a synchronized draw-and-event loop, reducing the
-    problem of writing a program to the problem of assembling a structured description.
+  abstract_form: 'A declarative graphical description of a timed-component flow is
+    compiled into a flat, executable script by expanding loops and emitting a synchronized
+    draw-and-event loop, reducing the problem of writing a program to the problem
+    of assembling a structured description.
 
     '
-  before_state: 'A user must manually write imperative code to define timed components, arrange them in
-    a flow with loops, and synchronize execution to a hardware clock—requiring fluency in the target programming
-    language.
+  before_state: 'A user must manually write imperative code to define timed components,
+    arrange them in a flow with loops, and synchronize execution to a hardware clock—requiring
+    fluency in the target programming language.
 
     '
-  obstacle: 'The target user population lacks programming skill, creating a barrier that prevents adoption
-    of a sufficiently capable but code-requiring tool; existing graphical alternatives either lack dynamic
-    per-frame control or do not produce exportable, editable code.
+  obstacle: 'The target user population lacks programming skill, creating a barrier
+    that prevents adoption of a sufficiently capable but code-requiring tool; existing
+    graphical alternatives either lack dynamic per-frame control or do not produce
+    exportable, editable code.
 
     '
-  transformation: 'Decompose the experiment into Routines (each a list of parameterized Components) and
-    a Flow (a list of Routines and Loops), store this as nested Python data structures, then compile by
-    iterating over the Flow, expanding Loops into repeated blocks, and emitting a flat sequence of timed
-    draw-and-check events synchronized to the hardware refresh cycle.
+  transformation: 'Decompose the experiment into Routines (each a list of parameterized
+    Components) and a Flow (a list of Routines and Loops), store this as nested Python
+    data structures, then compile by iterating over the Flow, expanding Loops into
+    repeated blocks, and emitting a flat sequence of timed draw-and-check events synchronized
+    to the hardware refresh cycle.
 
     '
-  invariant_exploited: 'The target language''s object-oriented syntax and text-handling capabilities make
-    structured-description-to-source-code compilation a straightforward text-generation problem; the internal
-    representation (lists of dicts) maps directly to executable code without an intermediate IR.
+  invariant_exploited: 'The target language''s object-oriented syntax and text-handling
+    capabilities make structured-description-to-source-code compilation a straightforward
+    text-generation problem; the internal representation (lists of dicts) maps directly
+    to executable code without an intermediate IR.
 
     '
-  cost_paid: 'One-way compilation: generated code cannot be re-imported into the graphical representation,
-    so post-generation edits break the graphical-to-code correspondence; audio timing precision is bounded
-    by third-party library latency (tens of ms jitter).
+  cost_paid: 'One-way compilation: generated code cannot be re-imported into the graphical
+    representation, so post-generation edits break the graphical-to-code correspondence;
+    audio timing precision is bounded by third-party library latency (tens of ms jitter).
 
     '
   preconditions:
-  - The task must be decomposable into a finite set of timed components with well-defined onset and offset
-    times
-  - The flow structure must be expressible as a linear sequence of Routines and Loops (no arbitrary cyclic
-    control flow outside Loop constructs)
-  - The target runtime must support a draw-and-event loop synchronized to a hardware refresh cycle
+  - The task must be decomposable into a finite set of timed components with well-defined
+    onset and offset times
+  - The flow structure must be expressible as a linear sequence of Routines and Loops
+    (no arbitrary cyclic control flow outside Loop constructs)
+  - The target runtime must support a draw-and-event loop synchronized to a hardware
+    refresh cycle
   failure_modes:
-  - Round-trip editing is impossible—code edits after generation cannot be reflected back into the graphical
-    description
-  - Audio stimulus onset latency varies by tens of milliseconds across OS/hardware due to third-party
-    library dependencies
-  - Version pinning fails when the requested library version is incompatible with the installed runtime
-    version
+  - Round-trip editing is impossible—code edits after generation cannot be reflected
+    back into the graphical description
+  - Audio stimulus onset latency varies by tens of milliseconds across OS/hardware
+    due to third-party library dependencies
+  - Version pinning fails when the requested library version is incompatible with
+    the installed runtime version
 sources:
 - id: PMC-6420413
   title: 'PsychoPy2: Experiments in behavior made easy'
@@ -179,6 +201,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

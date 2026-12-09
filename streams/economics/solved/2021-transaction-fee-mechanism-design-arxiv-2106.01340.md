@@ -12,158 +12,186 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f5b1755d5be97a107753828e7c905e33dee1056fecc0fa528047c61e2a2a9f0e
-one_sentence_insight: A blockchain fee mechanism can simultaneously deter untruthful bids, miner deviations,
-  and off-chain collusion by burning reserve-price revenue and setting it from public history.
-the_trick: 'The mechanism exploits two blockchain-specific levers absent from classical auction theory:
-  the reserve price (base fee) is set solely from publicly visible past block outcomes so the current
-  miner cannot manipulate it, and all reserve-price revenue is burned—redirected away from the miner—leaving
-  the miner only a small tip. Together these levers break the miner''s incentive to restrict supply, inject
-  fake transactions, or collude with users off-chain, while the posted-price structure preserves approximate
-  dominant-strategy incentive compatibility for users.'
-counterfactual: Without history-dependent pricing and revenue burning, a standard first-price auction
-  gives the miner dictatorial control over block contents and all revenue, making it vulnerable to profit-maximizing
-  miner deviations and costless off-chain collusion with users. Users are then forced into complex strategic
-  bidding rather than truthful bidding.
+one_sentence_insight: A blockchain fee mechanism can simultaneously deter untruthful
+  bids, miner deviations, and off-chain collusion by burning reserve-price revenue
+  and setting it from public history.
+the_trick: 'The mechanism exploits two blockchain-specific levers absent from classical
+  auction theory: the reserve price (base fee) is set solely from publicly visible
+  past block outcomes so the current miner cannot manipulate it, and all reserve-price
+  revenue is burned—redirected away from the miner—leaving the miner only a small
+  tip. Together these levers break the miner''s incentive to restrict supply, inject
+  fake transactions, or collude with users off-chain, while the posted-price structure
+  preserves approximate dominant-strategy incentive compatibility for users.'
+counterfactual: Without history-dependent pricing and revenue burning, a standard
+  first-price auction gives the miner dictatorial control over block contents and
+  all revenue, making it vulnerable to profit-maximizing miner deviations and costless
+  off-chain collusion with users. Users are then forced into complex strategic bidding
+  rather than truthful bidding.
 enabling_conditions:
-- Reserve price is set from publicly visible past block outcomes, not from the current miner's private
-  information or block contents
-- Reserve-price revenue is burned (destroyed) rather than paid to the block producer, removing the miner's
-  revenue incentive to manipulate supply
-- Miner tip is small and user-specified (or hard-coded in the tipless variant), decoupling miner profit
-  from reserve-price manipulation
-- Block capacity is variable-size, providing an on-chain demand signal that informs base-fee adjustment
+- Reserve price is set from publicly visible past block outcomes, not from the current
+  miner's private information or block contents
+- Reserve-price revenue is burned (destroyed) rather than paid to the block producer,
+  removing the miner's revenue incentive to manipulate supply
+- Miner tip is small and user-specified (or hard-coded in the tipless variant), decoupling
+  miner profit from reserve-price manipulation
+- Block capacity is variable-size, providing an on-chain demand signal that informs
+  base-fee adjustment
 - Payments are computable from on-chain data only, with no disclosure of losing bids
 problem_structure:
-  objects: A transaction fee mechanism defined by three functions—an allocation rule (which transactions
-    to include in a block), a payment rule (how much winners pay to the miner), and a burning rule (how
-    much revenue is destroyed)—operating over a set of pending transactions with sizes, valuations, and
-    bids, plus a history-dependent reserve price derived from past block outcomes.
-  unknown: 'A mechanism (allocation + payment + burning rules) that simultaneously satisfies three incentive-compatibility
-    conditions: DSIC (dominant-strategy incentive compatibility for users), MMIC (incentive compatibility
-    for myopic miners), and OCA-proofness (resistance to off-chain collusion).'
-  constraints: Miner has dictatorial control over block contents and can deviate from the intended allocation
-    rule; miner can costlessly inject fake transactions indistinguishable from real ones; payments must
-    be computable from on-chain data only (no off-chain disclosure of losing bids); miners and users can
-    collude off-chain; block capacity is finite and demand exceeds supply.
-  objective: Design a transaction fee mechanism that maximizes joint utility (user surplus plus miner
-    revenue) while satisfying all three incentive-compatibility conditions simultaneously, or prove impossibility
-    of doing so.
-  regime: Finite-capacity blockchains where on-chain demand persistently exceeds supply, with a stream
-    of transactions arriving in a mempool and miners producing blocks at regular intervals; the mechanism
-    operates in a repeated-game setting where each block's reserve price depends on the history of prior
-    blocks.
-  invariants: Total block capacity is fixed per block; the reserve price for the current block is determined
-    entirely by past block outcomes (not current bids or miner actions); burned revenue is irrecoverably
-    removed from the miner's payoff; each transaction's payment depends only on its own bid and size,
-    not on other included transactions' bids.
+  objects: A transaction fee mechanism defined by three functions—an allocation rule
+    (which transactions to include in a block), a payment rule (how much winners pay
+    to the miner), and a burning rule (how much revenue is destroyed)—operating over
+    a set of pending transactions with sizes, valuations, and bids, plus a history-dependent
+    reserve price derived from past block outcomes.
+  unknown: 'A mechanism (allocation + payment + burning rules) that simultaneously
+    satisfies three incentive-compatibility conditions: DSIC (dominant-strategy incentive
+    compatibility for users), MMIC (incentive compatibility for myopic miners), and
+    OCA-proofness (resistance to off-chain collusion).'
+  constraints: Miner has dictatorial control over block contents and can deviate from
+    the intended allocation rule; miner can costlessly inject fake transactions indistinguishable
+    from real ones; payments must be computable from on-chain data only (no off-chain
+    disclosure of losing bids); miners and users can collude off-chain; block capacity
+    is finite and demand exceeds supply.
+  objective: Design a transaction fee mechanism that maximizes joint utility (user
+    surplus plus miner revenue) while satisfying all three incentive-compatibility
+    conditions simultaneously, or prove impossibility of doing so.
+  regime: Finite-capacity blockchains where on-chain demand persistently exceeds supply,
+    with a stream of transactions arriving in a mempool and miners producing blocks
+    at regular intervals; the mechanism operates in a repeated-game setting where
+    each block's reserve price depends on the history of prior blocks.
+  invariants: Total block capacity is fixed per block; the reserve price for the current
+    block is determined entirely by past block outcomes (not current bids or miner
+    actions); burned revenue is irrecoverably removed from the miner's payoff; each
+    transaction's payment depends only on its own bid and size, not on other included
+    transactions' bids.
 failed_attempts:
-- approach: 'First-price auction (pay-as-bid): each transaction carries a bid, the miner picks which to
-    include, and each included transaction''s bid goes entirely to the miner.'
+- approach: 'First-price auction (pay-as-bid): each transaction carries a bid, the
+    miner picks which to include, and each included transaction''s bid goes entirely
+    to the miner.'
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The first-price auction gives the miner dictatorial control over block contents and all
-    revenue, offering no protection against miner deviations, fake-transaction injection, or off-chain
-    collusion, and forcing users into complex strategic bidding rather than truthful bidding.
+  why_it_failed: The first-price auction gives the miner dictatorial control over
+    block contents and all revenue, offering no protection against miner deviations,
+    fake-transaction injection, or off-chain collusion, and forcing users into complex
+    strategic bidding rather than truthful bidding.
   span: s:005
-- approach: 'Monopolistic price mechanism: all included transactions pay the lowest bid among included
-    transactions.'
+- approach: 'Monopolistic price mechanism: all included transactions pay the lowest
+    bid among included transactions.'
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The monopolistic price mechanism was only approximately DSIC (truthful bidding is approximately
-    dominant as users grow large) and, by choosing revenue-maximization over joint utility, it fails OCA-proofness
-    entirely.
+  why_it_failed: The monopolistic price mechanism was only approximately DSIC (truthful
+    bidding is approximately dominant as users grow large) and, by choosing revenue-maximization
+    over joint utility, it fails OCA-proofness entirely.
   span: s:024
-- approach: 'Basu et al. variant: added a nominal fee for underfull blocks and a pay-it-forward scheme
-    splitting revenue with subsequent miners.'
+- approach: 'Basu et al. variant: added a nominal fee for underfull blocks and a pay-it-forward
+    scheme splitting revenue with subsequent miners.'
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The nominal-fee rule alone was toothless because a miner could pad an underfull block
-    with fake transactions at the minimum bid, rendering the nominal fee ineffective as a deterrent.
+  why_it_failed: The nominal-fee rule alone was toothless because a miner could pad
+    an underfull block with fake transactions at the minimum bid, rendering the nominal
+    fee ineffective as a deterrent.
   span: s:025
-- approach: 'Chung and Shi impossibility result: proved no transaction fee mechanism can satisfy both
-    DSIC and a collusion-resistance condition called c-SCP for any positive integer c.'
+- approach: 'Chung and Shi impossibility result: proved no transaction fee mechanism
+    can satisfy both DSIC and a collusion-resistance condition called c-SCP for any
+    positive integer c.'
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The impossibility result established that stronger collusion-resistance requirements
-    (c-SCP for any positive integer c) are fundamentally at odds with DSIC, proving that the original
-    formulation of collusion resistance was too strong to coexist with truthful bidding.
+  why_it_failed: The impossibility result established that stronger collusion-resistance
+    requirements (c-SCP for any positive integer c) are fundamentally at odds with
+    DSIC, proving that the original formulation of collusion resistance was too strong
+    to coexist with truthful bidding.
   span: s:028
 operator_interface:
   requires:
   - A central intermediary with dictatorial allocation control over a scarce resource
   - Publicly observable history of past allocation outcomes to set a reserve price
-  - Ability to destroy (burn) a portion of collected revenue so it cannot reach the intermediary
-  - Multiple strategic agents whose valuations are private and whose bids are submitted independently
+  - Ability to destroy (burn) a portion of collected revenue so it cannot reach the
+    intermediary
+  - Multiple strategic agents whose valuations are private and whose bids are submitted
+    independently
   produces:
   - An allocation rule robust to intermediary deviation (MMIC)
   - A payment rule immune to off-chain Pareto-improving collusion (OCA-proofness)
-  - Approximate dominant-strategy incentive compatibility for agents under stable demand
+  - Approximate dominant-strategy incentive compatibility for agents under stable
+    demand
   conflicts_with:
-  - Sudden demand spikes where the history-dependent reserve price lags behind current demand, breaking
-    DSIC and OCA-proofness simultaneously
-  - Intermediaries with private valuations for the allocation unit (e.g., MEV), which makes simultaneous
-    user and intermediary incentive compatibility impossible
+  - Sudden demand spikes where the history-dependent reserve price lags behind current
+    demand, breaking DSIC and OCA-proofness simultaneously
+  - Intermediaries with private valuations for the allocation unit (e.g., MEV), which
+    makes simultaneous user and intermediary incentive compatibility impossible
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A mechanism design transformation that combines a history-dependent reserve price, partial
-    revenue destruction (burning), and a small intermediary tip to simultaneously satisfy three distinct
-    incentive-compatibility conditions—agent truthfulness, intermediary deviation-resistance, and collusion-resistance—in
-    a setting where a central allocator has dictatorial control and agents'' bids are the only private
-    information.
+  abstract_form: 'A mechanism design transformation that combines a history-dependent
+    reserve price, partial revenue destruction (burning), and a small intermediary
+    tip to simultaneously satisfy three distinct incentive-compatibility conditions—agent
+    truthfulness, intermediary deviation-resistance, and collusion-resistance—in a
+    setting where a central allocator has dictatorial control and agents'' bids are
+    the only private information.
 
     '
-  before_state: 'A central intermediary with dictatorial allocation power over a scarce resource, facing
-    multiple strategic agents with private valuations, where the intermediary receives all revenue and
-    can freely deviate from the intended allocation rule, inject fake demands, or collude off-chain with
-    agents.
+  before_state: 'A central intermediary with dictatorial allocation power over a scarce
+    resource, facing multiple strategic agents with private valuations, where the
+    intermediary receives all revenue and can freely deviate from the intended allocation
+    rule, inject fake demands, or collude off-chain with agents.
 
     '
-  obstacle: 'The intermediary''s dual role as allocator and revenue recipient creates three simultaneous
-    incentive failures: (1) the intermediary can profit by deviating from the allocation rule or injecting
-    fake demands, (2) the intermediary and agents can collude off-chain via side payments to Pareto-improve,
-    and (3) agents must engage in complex strategic bidding because the intermediary''s revenue-maximizing
-    choices are opaque—classical auction theory provides no framework addressing all three because it
-    assumes a neutral auctioneer.
+  obstacle: 'The intermediary''s dual role as allocator and revenue recipient creates
+    three simultaneous incentive failures: (1) the intermediary can profit by deviating
+    from the allocation rule or injecting fake demands, (2) the intermediary and agents
+    can collude off-chain via side payments to Pareto-improve, and (3) agents must
+    engage in complex strategic bidding because the intermediary''s revenue-maximizing
+    choices are opaque—classical auction theory provides no framework addressing all
+    three because it assumes a neutral auctioneer.
 
     '
-  transformation: 'Decompose the intermediary''s revenue into two streams: (a) a history-dependent reserve
-    price whose revenue is burned (destroyed, never reaching the intermediary), and (b) a small tip paid
-    to the intermediary. Set the reserve price solely from publicly observable past outcomes so the intermediary
-    cannot manipulate it. This makes the intermediary''s marginal revenue from any single allocation decision
-    negligible (breaking deviation and collusion incentives) while the burned component acts as a posted
-    price that simplifies agent bidding.
+  transformation: 'Decompose the intermediary''s revenue into two streams: (a) a history-dependent
+    reserve price whose revenue is burned (destroyed, never reaching the intermediary),
+    and (b) a small tip paid to the intermediary. Set the reserve price solely from
+    publicly observable past outcomes so the intermediary cannot manipulate it. This
+    makes the intermediary''s marginal revenue from any single allocation decision
+    negligible (breaking deviation and collusion incentives) while the burned component
+    acts as a posted price that simplifies agent bidding.
 
     '
-  invariant_exploited: 'The history-dependence of the reserve price creates a temporal separation: the
-    current intermediary cannot influence the price it faces, making the reserve price a fixed parameter
-    from the intermediary''s perspective. Combined with revenue burning, this reduces the intermediary''s
-    effective objective to maximizing only the small tip, which is monotone in the number of included
-    transactions—aligning the intermediary''s incentive with full inclusion rather than selective exclusion.
+  invariant_exploited: 'The history-dependence of the reserve price creates a temporal
+    separation: the current intermediary cannot influence the price it faces, making
+    the reserve price a fixed parameter from the intermediary''s perspective. Combined
+    with revenue burning, this reduces the intermediary''s effective objective to
+    maximizing only the small tip, which is monotone in the number of included transactions—aligning
+    the intermediary''s incentive with full inclusion rather than selective exclusion.
 
     '
-  cost_paid: 'The mechanism loses exact DSIC during sudden demand spikes when the history-dependent reserve
-    price lags behind current demand, creating a window where agents benefit from overbidding and off-chain
-    collusion becomes profitable. The mechanism also requires the intermediary to have no private valuation
-    for the allocation unit; if such private valuations exist, no combination of these levers restores
-    simultaneous incentive compatibility.
+  cost_paid: 'The mechanism loses exact DSIC during sudden demand spikes when the
+    history-dependent reserve price lags behind current demand, creating a window
+    where agents benefit from overbidding and off-chain collusion becomes profitable.
+    The mechanism also requires the intermediary to have no private valuation for
+    the allocation unit; if such private valuations exist, no combination of these
+    levers restores simultaneous incentive compatibility.
 
     '
   preconditions:
-  - A central intermediary with dictatorial but bounded control over allocation of a scarce resource
-  - Publicly observable and verifiable history of past allocation outcomes (block contents, prices, quantities)
-  - Ability to irreversibly destroy a portion of collected revenue (burning) so it provably cannot reach
-    the intermediary
-  - Agents submit independent bids based on private valuations without observing others' bids before committing
-  - The intermediary has no significant private valuation for the allocation unit beyond the tip
+  - A central intermediary with dictatorial but bounded control over allocation of
+    a scarce resource
+  - Publicly observable and verifiable history of past allocation outcomes (block
+    contents, prices, quantities)
+  - Ability to irreversibly destroy a portion of collected revenue (burning) so it
+    provably cannot reach the intermediary
+  - Agents submit independent bids based on private valuations without observing others'
+    bids before committing
+  - The intermediary has no significant private valuation for the allocation unit
+    beyond the tip
   failure_modes:
-  - During sudden demand spikes, the lagging history-dependent reserve price falls below true market clearing,
-    breaking both DSIC (agents overbid) and OCA-proofness (collusion becomes profitable)
-  - When the intermediary holds private valuations for the allocation unit (e.g., extractable value beyond
-    the tip), no mechanism can simultaneously satisfy user and intermediary incentive compatibility
-  - Second-price-type payment rules are fundamentally incompatible with intermediary deviation-resistance
-    because the intermediary's payment depends on other agents' bids, creating manipulation incentives
-  - Stronger collusion-resistance requirements (c-SCP for any positive integer c) are provably incompatible
-    with DSIC, establishing a hard impossibility boundary
+  - During sudden demand spikes, the lagging history-dependent reserve price falls
+    below true market clearing, breaking both DSIC (agents overbid) and OCA-proofness
+    (collusion becomes profitable)
+  - When the intermediary holds private valuations for the allocation unit (e.g.,
+    extractable value beyond the tip), no mechanism can simultaneously satisfy user
+    and intermediary incentive compatibility
+  - Second-price-type payment rules are fundamentally incompatible with intermediary
+    deviation-resistance because the intermediary's payment depends on other agents'
+    bids, creating manipulation incentives
+  - Stronger collusion-resistance requirements (c-SCP for any positive integer c)
+    are provably incompatible with DSIC, establishing a hard impossibility boundary
 sources:
 - id: ARXIV-2106.01340
   title: Transaction Fee Mechanism Design
@@ -212,6 +240,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

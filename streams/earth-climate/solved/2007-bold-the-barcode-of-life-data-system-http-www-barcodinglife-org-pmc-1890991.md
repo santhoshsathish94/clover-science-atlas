@@ -12,142 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 799691c82b8bb03dc777a40fadad60cdb8e61df771ad5aa2c857fbaa179ab5db
-one_sentence_insight: BOLD scales DNA barcoding from a single-lab technique to a global enterprise by
-  coupling a biphasic specimen–sequence record to an HMM-anchored linear nearest-neighbour search with
-  fixed divergence thresholds.
-the_trick: 'BOLD replaces BLAST-style local alignment—whose scores are confounded by sequence length and
-  fail when no close relatives exist in the database—with a two-stage identification engine: every query
-  is first aligned through a COI protein Hidden Markov Model profile, then a linear nearest-neighbour
-  search applies fixed divergence cutoffs (< 1 % for species, < 3 % for genus). This makes identification
-  both faster than BLAST and more interpretable, because the thresholds carry direct biological meaning
-  rather than depending on alignment-score artifacts.'
-counterfactual: Without BOLD's integrated platform—its biphasic record model, quality-control pipeline,
-  granular security model, and automated HMM-based ID engine—the projected 100 million barcode records
-  needed for 10× coverage of animal species would have no unified system to store, validate, or query
-  them, leaving the global bio-identification goal out of reach.
+one_sentence_insight: BOLD scales DNA barcoding from a single-lab technique to a global
+  enterprise by coupling a biphasic specimen–sequence record to an HMM-anchored linear
+  nearest-neighbour search with fixed divergence thresholds.
+the_trick: 'BOLD replaces BLAST-style local alignment—whose scores are confounded
+  by sequence length and fail when no close relatives exist in the database—with a
+  two-stage identification engine: every query is first aligned through a COI protein
+  Hidden Markov Model profile, then a linear nearest-neighbour search applies fixed
+  divergence cutoffs (< 1 % for species, < 3 % for genus). This makes identification
+  both faster than BLAST and more interpretable, because the thresholds carry direct
+  biological meaning rather than depending on alignment-score artifacts.'
+counterfactual: Without BOLD's integrated platform—its biphasic record model, quality-control
+  pipeline, granular security model, and automated HMM-based ID engine—the projected
+  100 million barcode records needed for 10× coverage of animal species would have
+  no unified system to store, validate, or query them, leaving the global bio-identification
+  goal out of reach.
 enabling_conditions:
-- COI gene region exhibits > 95 % interspecific divergence in animals, providing a reliable species-discriminating
-  marker
-- Hidden Markov Model profile for COI protein enables consistent alignment independent of sequence length
-- Fixed divergence thresholds (< 1 % species, < 3 % genus) are biologically calibrated to intraspecific
-  variation in animals
-- Biphasic record architecture enforces mandatory linkage between specimen metadata and barcode sequence
-- PostgreSQL-backed architecture with 60 cores and 6 TB storage provides scalable foundation for millions
-  of records
-- Consortium governance (CBOL, 120+ organizations, 45 nations) enables multi-institution data standards
-  enforcement
+- COI gene region exhibits > 95 % interspecific divergence in animals, providing a
+  reliable species-discriminating marker
+- Hidden Markov Model profile for COI protein enables consistent alignment independent
+  of sequence length
+- Fixed divergence thresholds (< 1 % species, < 3 % genus) are biologically calibrated
+  to intraspecific variation in animals
+- Biphasic record architecture enforces mandatory linkage between specimen metadata
+  and barcode sequence
+- PostgreSQL-backed architecture with 60 cores and 6 TB storage provides scalable
+  foundation for millions of records
+- Consortium governance (CBOL, 120+ organizations, 45 nations) enables multi-institution
+  data standards enforcement
 problem_structure:
-  objects: DNA barcode sequences (648-bp COI region), specimen records (taxonomy, GPS, voucher data, PCR
-    primers), Hidden Markov Model profiles for COI protein, and a growing global reference library of
-    verified barcode sequences.
-  unknown: The taxonomic identity (species or genus) of an unknown query specimen, determined by nearest-neighbour
-    divergence against a curated reference library.
-  constraints: Seven mandatory data elements per specimen record; sequences must pass HMM-based COI verification,
-    stop-codon screening, and contaminant detection; verified barcodes require ≥ 3 conspecific representatives
-    with ≤ 2 % maximum intraspecific divergence; merged-project analytics capped at 5,000 specimens.
-  objective: Correctly assign species-level or genus-level taxonomic identity to an unknown COI barcode
-    query by minimizing misidentification against a growing, quality-controlled global reference library.
-  regime: Scaling from thousands to ~100 million barcode records (10× coverage of all animal species),
-    with linear-search identification against a weekly-updated global alignment.
-  invariants: Each barcode sequence is permanently linked to its source specimen record; quality tiers
-    (failed, low, medium, high) are assigned via Phred scoring; divergence thresholds remain fixed at
-    < 1 % (species) and < 3 % (genus) regardless of library size.
+  objects: DNA barcode sequences (648-bp COI region), specimen records (taxonomy,
+    GPS, voucher data, PCR primers), Hidden Markov Model profiles for COI protein,
+    and a growing global reference library of verified barcode sequences.
+  unknown: The taxonomic identity (species or genus) of an unknown query specimen,
+    determined by nearest-neighbour divergence against a curated reference library.
+  constraints: Seven mandatory data elements per specimen record; sequences must pass
+    HMM-based COI verification, stop-codon screening, and contaminant detection; verified
+    barcodes require ≥ 3 conspecific representatives with ≤ 2 % maximum intraspecific
+    divergence; merged-project analytics capped at 5,000 specimens.
+  objective: Correctly assign species-level or genus-level taxonomic identity to an
+    unknown COI barcode query by minimizing misidentification against a growing, quality-controlled
+    global reference library.
+  regime: Scaling from thousands to ~100 million barcode records (10× coverage of
+    all animal species), with linear-search identification against a weekly-updated
+    global alignment.
+  invariants: Each barcode sequence is permanently linked to its source specimen record;
+    quality tiers (failed, low, medium, high) are assigned via Phred scoring; divergence
+    thresholds remain fixed at < 1 % (species) and < 3 % (genus) regardless of library
+    size.
 failed_attempts:
-- approach: General-purpose sequence databases (GenBank, DDBJ, EMBL) used as the primary barcode repository
+- approach: General-purpose sequence databases (GenBank, DDBJ, EMBL) used as the primary
+    barcode repository
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These databases were designed for assembling and organizing all sequence records, not
-    for the specimen-linked, quality-controlled, multi-institution workflow that barcoding demands; they
-    could not enforce the seven mandatory data elements (species name, voucher data, GPS coordinates,
-    PCR primers, etc.) required for a record to gain formal barcode status.
+  why_it_failed: These databases were designed for assembling and organizing all sequence
+    records, not for the specimen-linked, quality-controlled, multi-institution workflow
+    that barcoding demands; they could not enforce the seven mandatory data elements
+    (species name, voucher data, GPS coordinates, PCR primers, etc.) required for
+    a record to gain formal barcode status.
   span: s:006
 - approach: BLAST-based local alignment for species identification queries
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: BLAST scores are influenced by both sequence length and sequence similarity simultaneously,
-    making interpretation difficult, and the best BLAST hit is of little value when no closely related
-    taxa are present in the reference database—precisely the situation in a comprehensive global barcode
-    library.
+  why_it_failed: BLAST scores are influenced by both sequence length and sequence
+    similarity simultaneously, making interpretation difficult, and the best BLAST
+    hit is of little value when no closely related taxa are present in the reference
+    database—precisely the situation in a comprehensive global barcode library.
   span: s:027
-- approach: Uncoordinated multi-institution data collection without a shared informatics platform
+- approach: Uncoordinated multi-institution data collection without a shared informatics
+    platform
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Coordinating data entry, quality assurance, and identification across 120+ organizations
-    in 45 nations without a purpose-built platform would have been unmanageable at the scale of 100 million
-    projected records, with no mechanism to enforce data standards or validate specimen-sequence linkage.
+  why_it_failed: Coordinating data entry, quality assurance, and identification across
+    120+ organizations in 45 nations without a purpose-built platform would have been
+    unmanageable at the scale of 100 million projected records, with no mechanism
+    to enforce data standards or validate specimen-sequence linkage.
   span: s:004
 operator_interface:
   requires:
-  - A fixed-length marker region with empirically calibrated intra-vs-inter-class divergence gap
+  - A fixed-length marker region with empirically calibrated intra-vs-inter-class
+    divergence gap
   - A curated reference library with minimum-representative-per-class and maximum-intra-class-divergence
     thresholds
-  - A probabilistic profile model (HMM) covering the marker's amino-acid translation to validate and align
-    queries
+  - A probabilistic profile model (HMM) covering the marker's amino-acid translation
+    to validate and align queries
   produces:
-  - Taxonomic assignment (species-level or genus-level) with explicit divergence-threshold provenance
-  - Quality-tiered, specimen-linked sequence records enforceable across distributed contributors
-  - Anomaly-flagged records where divergence exceeds conspecific bounds, surfacing candidate novel taxa
+  - Taxonomic assignment (species-level or genus-level) with explicit divergence-threshold
+    provenance
+  - Quality-tiered, specimen-linked sequence records enforceable across distributed
+    contributors
+  - Anomaly-flagged records where divergence exceeds conspecific bounds, surfacing
+    candidate novel taxa
   conflicts_with:
-  - Classes whose intra-class divergence exceeds the species threshold (shared haplotypes among closely
-    allied taxa)
-  - Marker regions lacking a conserved protein-level HMM profile for automated quality screening
-  - Reference libraries with fewer than the minimum representatives per class (unverified partition only)
+  - Classes whose intra-class divergence exceeds the species threshold (shared haplotypes
+    among closely allied taxa)
+  - Marker regions lacking a conserved protein-level HMM profile for automated quality
+    screening
+  - Reference libraries with fewer than the minimum representatives per class (unverified
+    partition only)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A distributed, multi-institution data platform that reduces the problem of large-scale
-    class identification against a growing reference set to a biphasic (record + profile-aligned sequence)
-    registration pipeline feeding a fixed-threshold linear nearest-neighbour search, replacing ad-hoc
-    local-alignment heuristics with a unified, quality-controlled interface.
+  abstract_form: 'A distributed, multi-institution data platform that reduces the
+    problem of large-scale class identification against a growing reference set to
+    a biphasic (record + profile-aligned sequence) registration pipeline feeding a
+    fixed-threshold linear nearest-neighbour search, replacing ad-hoc local-alignment
+    heuristics with a unified, quality-controlled interface.
 
     '
-  before_state: 'A growing corpus of class-linked records scattered across heterogeneous repositories
-    with no enforced metadata schema, no automated quality screening, and identification relying on length-confounded
-    local-alignment scores whose best hits are uninformative when no close relatives exist in the reference
-    set.
+  before_state: 'A growing corpus of class-linked records scattered across heterogeneous
+    repositories with no enforced metadata schema, no automated quality screening,
+    and identification relying on length-confounded local-alignment scores whose best
+    hits are uninformative when no close relatives exist in the reference set.
 
     '
-  obstacle: 'The reference set scales toward 100 million records while local-alignment search scores are
-    confounded by sequence length and degrade when nearest relatives are absent; simultaneously, no existing
-    platform enforces the mandatory metadata linkage (specimen ↔ sequence) or multi-institution quality
-    control needed to certify records at scale.
+  obstacle: 'The reference set scales toward 100 million records while local-alignment
+    search scores are confounded by sequence length and degrade when nearest relatives
+    are absent; simultaneously, no existing platform enforces the mandatory metadata
+    linkage (specimen ↔ sequence) or multi-institution quality control needed to certify
+    records at scale.
 
     '
-  transformation: '(1) Enforce a biphasic record schema linking every specimen page to a companion sequence
-    page with mandatory metadata fields; (2) validate each sequence through a profile-HMM alignment, stop-codon
-    screen, and Phred-based quality tiering; (3) partition records into verified (≥ min representatives,
-    max intra-class divergence ≤ threshold) and unverified; (4) replace local-alignment search with HMM-profile
-    alignment followed by linear nearest-neighbour scan against the global verified alignment, applying
-    fixed divergence cutoffs for class assignment.
+  transformation: '(1) Enforce a biphasic record schema linking every specimen page
+    to a companion sequence page with mandatory metadata fields; (2) validate each
+    sequence through a profile-HMM alignment, stop-codon screen, and Phred-based quality
+    tiering; (3) partition records into verified (≥ min representatives, max intra-class
+    divergence ≤ threshold) and unverified; (4) replace local-alignment search with
+    HMM-profile alignment followed by linear nearest-neighbour scan against the global
+    verified alignment, applying fixed divergence cutoffs for class assignment.
 
     '
-  invariant_exploited: 'Empirical constancy of intra-class divergence relative to inter-class divergence
-    for the chosen marker region—creating a gap that fixed thresholds can exploit—combined with the linearity
-    of the HMM profile alignment, which makes the nearest-neighbour search independent of query length
-    and robust to absent close relatives.
+  invariant_exploited: 'Empirical constancy of intra-class divergence relative to
+    inter-class divergence for the chosen marker region—creating a gap that fixed
+    thresholds can exploit—combined with the linearity of the HMM profile alignment,
+    which makes the nearest-neighbour search independent of query length and robust
+    to absent close relatives.
 
     '
-  cost_paid: 'Fixed divergence thresholds (< 1 % species, < 3 % genus) fail for closely allied taxa sharing
-    haplotypes below the species cutoff; the global alignment is updated only periodically (weekly), so
-    newly submitted records are not immediately queryable; heavy analytics are capped at 5 000 specimens
-    per merged project; infrastructure must scale ~100× to reach full coverage.
+  cost_paid: 'Fixed divergence thresholds (< 1 % species, < 3 % genus) fail for closely
+    allied taxa sharing haplotypes below the species cutoff; the global alignment
+    is updated only periodically (weekly), so newly submitted records are not immediately
+    queryable; heavy analytics are capped at 5 000 specimens per merged project; infrastructure
+    must scale ~100× to reach full coverage.
 
     '
   preconditions:
-  - A marker region with a well-characterized protein-level HMM profile for automated validation and alignment
-  - Empirically calibrated intra-class vs. inter-class divergence gap for the marker (thresholds must
-    be taxon-appropriate)
-  - Minimum number of verified representatives per class (≥ 3) with maximum conspecific divergence ≤ 2
-    %
-  - Mandatory metadata schema (species name, voucher, GPS, primers, etc.) enforced at record-creation
-    time
+  - A marker region with a well-characterized protein-level HMM profile for automated
+    validation and alignment
+  - Empirically calibrated intra-class vs. inter-class divergence gap for the marker
+    (thresholds must be taxon-appropriate)
+  - Minimum number of verified representatives per class (≥ 3) with maximum conspecific
+    divergence ≤ 2 %
+  - Mandatory metadata schema (species name, voucher, GPS, primers, etc.) enforced
+    at record-creation time
   failure_modes:
-  - Closely allied species with intra-class divergence below the species threshold produce ambiguous multi-species
+  - Closely allied species with intra-class divergence below the species threshold
+    produce ambiguous multi-species assignments
+  - Marker regions lacking a conserved protein HMM profile cannot be automatically
+    quality-screened or aligned
+  - Reference library dominated by unverified records yields unreliable nearest-neighbour
     assignments
-  - Marker regions lacking a conserved protein HMM profile cannot be automatically quality-screened or
-    aligned
-  - Reference library dominated by unverified records yields unreliable nearest-neighbour assignments
-  - Query sequences shorter than the minimum length (≥ 300 bp) cannot be reliably aligned through the
-    HMM profile
+  - Query sequences shorter than the minimum length (≥ 300 bp) cannot be reliably
+    aligned through the HMM profile
 sources:
 - id: PMC-1890991
   title: 'bold: The Barcode of Life Data System (http://www.barcodinglife.org)'
@@ -195,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

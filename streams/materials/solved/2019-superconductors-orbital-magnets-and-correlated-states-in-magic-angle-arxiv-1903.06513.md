@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1903.06513
 kind: solved_problem
-title: Superconductors, orbital magnets and correlated states in magic-angle bilayer graphene
+title: Superconductors, orbital magnets and correlated states in magic-angle bilayer
+  graphene
 year: 2019
 streams:
 - materials
@@ -12,128 +13,149 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ecadbb504e8c4717fc66b2f6372a5dda245d2446b85940eaf71f5ceea18795ce
-one_sentence_insight: Mechanical squeezing of tear-and-stack bilayer graphene devices removes blisters
-  and strain, revealing correlated insulators at every integer moiré filling and four superconducting
-  domes.
-the_trick: After assembling hBN/tBLG/hBN stacks via PC/PDMS tear-and-stack, a mechanical squeezing step
-  expels trapped blisters and releases local interfacial strain without any thermal annealing, preserving
-  the twist angle near the magic value. This yields twist-angle homogeneity below 0.02° over ~10 µm, sharp
-  enough that interaction-driven gaps at all integer fillings ν = 0, ±1, ±2, ±3, ±4 become resolvable
-  in transport.
-counterfactual: Without mechanical squeezing, twist-angle disorder broadens the correlated gaps at non-zero
-  integer fillings and at charge neutrality, leaving only the previously known ν = ±2 features visible
-  and obscuring the superconducting domes near ν = 0 and ν = ±1. The full interaction-driven phase diagram
-  would remain experimentally inaccessible.
+one_sentence_insight: Mechanical squeezing of tear-and-stack bilayer graphene devices
+  removes blisters and strain, revealing correlated insulators at every integer moiré
+  filling and four superconducting domes.
+the_trick: After assembling hBN/tBLG/hBN stacks via PC/PDMS tear-and-stack, a mechanical
+  squeezing step expels trapped blisters and releases local interfacial strain without
+  any thermal annealing, preserving the twist angle near the magic value. This yields
+  twist-angle homogeneity below 0.02° over ~10 µm, sharp enough that interaction-driven
+  gaps at all integer fillings ν = 0, ±1, ±2, ±3, ±4 become resolvable in transport.
+counterfactual: Without mechanical squeezing, twist-angle disorder broadens the correlated
+  gaps at non-zero integer fillings and at charge neutrality, leaving only the previously
+  known ν = ±2 features visible and obscuring the superconducting domes near ν = 0
+  and ν = ±1. The full interaction-driven phase diagram would remain experimentally
+  inaccessible.
 enabling_conditions:
 - hBN encapsulation to suppress charged impurities and achieve high carrier mobility
 - PC/PDMS tear-and-stack assembly enabling precise twist-angle control
-- Mechanical squeezing post-assembly to expel blisters and release strain without annealing
-- Deliberate over-target twist angle (~1.2–1.3°) during assembly to compensate for residual relaxation
-- Graphite gate stacks for stable, independent carrier-density tuning of the flat bands
+- Mechanical squeezing post-assembly to expel blisters and release strain without
+  annealing
+- Deliberate over-target twist angle (~1.2–1.3°) during assembly to compensate for
+  residual relaxation
+- Graphite gate stacks for stable, independent carrier-density tuning of the flat
+  bands
 problem_structure:
-  objects: Moiré minibands of twisted bilayer graphene at magic angle θ ≈ 1.10°, characterized by flat-band
-    bandwidth comparable to Coulomb interaction energy; integer band fillings ν = 0, ±1, ±2, ±3, ±4; spin/valley
-    degeneracy of four; moiré superlattice unit cell area A_moiré set by twist angle.
-  unknown: The full correlated-insulator and superconducting phase diagram as a function of carrier density
-    and magnetic field, including gap magnitudes at each integer filling, superconducting dome locations
-    and T_c values, and Chern numbers of symmetry-broken states.
-  constraints: Flat-band bandwidth must remain smaller than the Coulomb interaction scale for correlations
-    to dominate; twist-angle variation Δθ must stay below ~0.02° to avoid smearing interaction-driven
-    gaps; carrier density must be tunable continuously via gate voltage; device must maintain macroscopic
-    phase coherence without twist-angle-induced phase separation.
-  objective: Resolve and identify all interaction-driven insulating and superconducting phases across
-    the moiré band filling range, map their phase boundaries, and determine the Chern numbers and transition
-    orders of symmetry-broken correlated states.
-  regime: Two-dimensional moiré superlattice at twist angles near the magic angle (~1.05–1.2°), low temperatures
-    (down to ~30 mK), moderate perpendicular magnetic fields (up to ~14 T), carrier densities within ±4n₀
-    of charge neutrality where n₀ is the full-band density.
-  invariants: Moiré unit cell area (and hence full-band density 4n₀) is fixed by twist angle; total spin/valley
-    degeneracy of four per moiré unit cell; charge neutrality point position; Chern number quantization
-    for gapped states; BKT universality class for 2D superconducting transitions.
+  objects: Moiré minibands of twisted bilayer graphene at magic angle θ ≈ 1.10°, characterized
+    by flat-band bandwidth comparable to Coulomb interaction energy; integer band
+    fillings ν = 0, ±1, ±2, ±3, ±4; spin/valley degeneracy of four; moiré superlattice
+    unit cell area A_moiré set by twist angle.
+  unknown: The full correlated-insulator and superconducting phase diagram as a function
+    of carrier density and magnetic field, including gap magnitudes at each integer
+    filling, superconducting dome locations and T_c values, and Chern numbers of symmetry-broken
+    states.
+  constraints: Flat-band bandwidth must remain smaller than the Coulomb interaction
+    scale for correlations to dominate; twist-angle variation Δθ must stay below ~0.02°
+    to avoid smearing interaction-driven gaps; carrier density must be tunable continuously
+    via gate voltage; device must maintain macroscopic phase coherence without twist-angle-induced
+    phase separation.
+  objective: Resolve and identify all interaction-driven insulating and superconducting
+    phases across the moiré band filling range, map their phase boundaries, and determine
+    the Chern numbers and transition orders of symmetry-broken correlated states.
+  regime: Two-dimensional moiré superlattice at twist angles near the magic angle
+    (~1.05–1.2°), low temperatures (down to ~30 mK), moderate perpendicular magnetic
+    fields (up to ~14 T), carrier densities within ±4n₀ of charge neutrality where
+    n₀ is the full-band density.
+  invariants: Moiré unit cell area (and hence full-band density 4n₀) is fixed by twist
+    angle; total spin/valley degeneracy of four per moiré unit cell; charge neutrality
+    point position; Chern number quantization for gapped states; BKT universality
+    class for 2D superconducting transitions.
 failed_attempts:
 - approach: Standard tear-and-stack assembly without post-fabrication mechanical squeezing
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Trapped blisters and local strain at interfaces created spatial variation in the effective
-    twist angle, broadening correlated insulating gaps and making features beyond ν = ±2 invisible in
-    transport measurements.
+  why_it_failed: Trapped blisters and local strain at interfaces created spatial variation
+    in the effective twist angle, broadening correlated insulating gaps and making
+    features beyond ν = ±2 invisible in transport measurements.
   span: s:007
 - approach: High-temperature annealing to improve interface quality and remove blisters
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Thermal annealing relaxed the twist angle away from the magic angle, destroying the flat-band
-    condition entirely and eliminating the correlated physics the experiment aimed to observe.
+  why_it_failed: Thermal annealing relaxed the twist angle away from the magic angle,
+    destroying the flat-band condition entirely and eliminating the correlated physics
+    the experiment aimed to observe.
   span: s:033
-- approach: hBN-encapsulated MATBG devices relying solely on low impurity concentration for resolution
+- approach: hBN-encapsulated MATBG devices relying solely on low impurity concentration
+    for resolution
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Even with low impurity concentrations and relatively high mobilities, twist-angle inhomogeneity
-    across the device remained the dominant source of disorder, smearing subtler correlated gaps and preventing
-    observation of superconductivity near charge neutrality or ν = ±1.
+  why_it_failed: Even with low impurity concentrations and relatively high mobilities,
+    twist-angle inhomogeneity across the device remained the dominant source of disorder,
+    smearing subtler correlated gaps and preventing observation of superconductivity
+    near charge neutrality or ν = ±1.
   span: s:029
 operator_interface:
   requires:
-  - A bilayer heterostructure assembled by mechanical stacking (tear-and-stack) with controllable but
-    imprecise interlayer twist angle
-  - Access to multi-terminal or multi-contact-pair electrical geometry for spatially resolved conductance
-    verification
+  - A bilayer heterostructure assembled by mechanical stacking (tear-and-stack) with
+    controllable but imprecise interlayer twist angle
+  - Access to multi-terminal or multi-contact-pair electrical geometry for spatially
+    resolved conductance verification
   produces:
-  - A laterally homogeneous moiré superlattice with twist-angle variation Δθ < 0.02° over ~10 µm, enabling
-    resolution of correlated gaps at all integer fillings
-  - Gate-tunable carrier density calibrated to moiré superlattice full-band density 4n₀
+  - A laterally homogeneous moiré superlattice with twist-angle variation Δθ < 0.02°
+    over ~10 µm, enabling resolution of correlated gaps at all integer fillings
+  - Gate-tunable carrier density calibrated to moiré superlattice full-band density
+    4n₀
   conflicts_with:
-  - Any post-fabrication thermal annealing step that would relax the twist angle away from the target
-    value
+  - Any post-fabrication thermal annealing step that would relax the twist angle away
+    from the target value
   - Substrates or encapsulation layers that reintroduce strain or blisters after squeezing
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: post-assembly-disorder-quenching
-  abstract_form: 'Apply a non-thermal mechanical compression to a layered heterostructure to expel interfacial
-    voids and release localized strain, thereby homogenizing a spatially varying structural parameter
-    without shifting it away from its target value.
+  abstract_form: 'Apply a non-thermal mechanical compression to a layered heterostructure
+    to expel interfacial voids and release localized strain, thereby homogenizing
+    a spatially varying structural parameter without shifting it away from its target
+    value.
 
     '
-  before_state: 'A layered heterostructure assembled by mechanical stacking, containing trapped blisters
-    and local strain fields that cause spatial variation in a critical structural parameter (e.g., interlayer
-    registry angle) across the device area.
+  before_state: 'A layered heterostructure assembled by mechanical stacking, containing
+    trapped blisters and local strain fields that cause spatial variation in a critical
+    structural parameter (e.g., interlayer registry angle) across the device area.
 
     '
-  obstacle: 'Spatial inhomogeneity in a structurally sensitive parameter smears out emergent spectral
-    features whose energy scale is smaller than the disorder-induced broadening; conventional thermal
-    annealing to heal defects simultaneously shifts the parameter away from its target, destroying the
-    feature entirely.
+  obstacle: 'Spatial inhomogeneity in a structurally sensitive parameter smears out
+    emergent spectral features whose energy scale is smaller than the disorder-induced
+    broadening; conventional thermal annealing to heal defects simultaneously shifts
+    the parameter away from its target, destroying the feature entirely.
 
     '
-  transformation: 'Mechanical squeezing applied post-assembly expels trapped interfacial voids and redistributes
-    residual strain, collapsing the spatial variance of the structural parameter toward zero without any
-    thermal budget that would relax the parameter.
+  transformation: 'Mechanical squeezing applied post-assembly expels trapped interfacial
+    voids and redistributes residual strain, collapsing the spatial variance of the
+    structural parameter toward zero without any thermal budget that would relax the
+    parameter.
 
     '
-  invariant_exploited: 'The target structural parameter (twist angle) is a geometric/topological property
-    of the stacked lattice that is stable under purely mechanical compression at low temperature, unlike
-    defect density or interfacial adhesion which are thermally labile.
+  invariant_exploited: 'The target structural parameter (twist angle) is a geometric/topological
+    property of the stacked lattice that is stable under purely mechanical compression
+    at low temperature, unlike defect density or interfacial adhesion which are thermally
+    labile.
 
     '
-  cost_paid: 'Requires pre-targeting a slightly offset assembly angle to compensate for residual relaxation
-    during squeezing; squeezing force must be carefully bounded to avoid fracture or delamination; residual
-    inhomogeneity below the verification resolution remains uncorrected.
+  cost_paid: 'Requires pre-targeting a slightly offset assembly angle to compensate
+    for residual relaxation during squeezing; squeezing force must be carefully bounded
+    to avoid fracture or delamination; residual inhomogeneity below the verification
+    resolution remains uncorrected.
 
     '
   preconditions:
-  - The heterostructure must be assembled by a method that permits post-assembly mechanical manipulation
-    (e.g., polymer-assisted pick-and-place)
-  - The critical structural parameter must be geometrically robust to cold compression (i.e., its equilibrium
-    value is set by lattice registry, not by thermodynamic relaxation)
-  - Multi-contact electrical access must exist to verify spatial homogeneity of the parameter post-processing
+  - The heterostructure must be assembled by a method that permits post-assembly mechanical
+    manipulation (e.g., polymer-assisted pick-and-place)
+  - The critical structural parameter must be geometrically robust to cold compression
+    (i.e., its equilibrium value is set by lattice registry, not by thermodynamic
+    relaxation)
+  - Multi-contact electrical access must exist to verify spatial homogeneity of the
+    parameter post-processing
   failure_modes:
-  - Excessive squeezing force causes interlayer delamination or flake fracture, destroying the device
-  - If the critical parameter is thermally metastable rather than geometrically locked, even trace heating
-    during squeezing shifts it off-target
-  - Residual sub-resolution inhomogeneity still broadens spectral features whose intrinsic energy scale
-    is below the remaining disorder width
+  - Excessive squeezing force causes interlayer delamination or flake fracture, destroying
+    the device
+  - If the critical parameter is thermally metastable rather than geometrically locked,
+    even trace heating during squeezing shifts it off-target
+  - Residual sub-resolution inhomogeneity still broadens spectral features whose intrinsic
+    energy scale is below the remaining disorder width
 sources:
 - id: ARXIV-1903.06513
-  title: Superconductors, orbital magnets and correlated states in magic-angle bilayer graphene
+  title: Superconductors, orbital magnets and correlated states in magic-angle bilayer
+    graphene
   url: https://doi.org/10.1038/s41586-019-1695-0
 solves:
 - P-superconductors-orbital-magnets-and-correlated-states-in
@@ -177,6 +199,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2169328609
 kind: solved_problem
-title: Lead Iodide Perovskite Sensitized All-Solid-State Submicron Thin Film Mesoscopic Solar Cell with
-  Efficiency Exceeding 9%
+title: Lead Iodide Perovskite Sensitized All-Solid-State Submicron Thin Film Mesoscopic
+  Solar Cell with Efficiency Exceeding 9%
 year: 2012
 streams:
 - engineering
@@ -13,107 +13,133 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: ea0ca885ab00fd9d06897f7ce09c177b65d30a9c26f286264579c7e3b9563eab
-one_sentence_insight: Infiltrating CH₃NH₃PbI₃ perovskite nanoparticles into a thin mesoporous TiO₂ scaffold
-  and filling pores with solid spiro-MeOTAD yields a 9.7% efficient, stable heterojunction solar cell.
-the_trick: Replace the liquid electrolyte with a solid hole-conducting material (spiro-MeOTAD) that reductively
-  quenches the excited perovskite via hole injection, while keeping the TiO₂ film thin enough (0.6 µm)
-  to preserve high photocurrent without excessive recombination losses. The perovskite's band alignment—conduction
-  band slightly above TiO₂'s, valence band aligned with spiro-MeOTAD's HOMO—creates a type-II heterojunction
-  that thermodynamically drives both electron and hole injection in a single solid-state stack.
-counterfactual: Without the solid hole conductor, the perovskite nanoparticles would rapidly dissolve
-  in iodide-containing liquid electrolyte, destroying the sensitizing layer. Without the submicron film
-  thickness, increasing TiO₂ thickness would degrade VOC and FF through elevated dark current and electron
-  transport resistance.
+one_sentence_insight: Infiltrating CH₃NH₃PbI₃ perovskite nanoparticles into a thin
+  mesoporous TiO₂ scaffold and filling pores with solid spiro-MeOTAD yields a 9.7%
+  efficient, stable heterojunction solar cell.
+the_trick: Replace the liquid electrolyte with a solid hole-conducting material (spiro-MeOTAD)
+  that reductively quenches the excited perovskite via hole injection, while keeping
+  the TiO₂ film thin enough (0.6 µm) to preserve high photocurrent without excessive
+  recombination losses. The perovskite's band alignment—conduction band slightly above
+  TiO₂'s, valence band aligned with spiro-MeOTAD's HOMO—creates a type-II heterojunction
+  that thermodynamically drives both electron and hole injection in a single solid-state
+  stack.
+counterfactual: Without the solid hole conductor, the perovskite nanoparticles would
+  rapidly dissolve in iodide-containing liquid electrolyte, destroying the sensitizing
+  layer. Without the submicron film thickness, increasing TiO₂ thickness would degrade
+  VOC and FF through elevated dark current and electron transport resistance.
 enabling_conditions:
-- CH₃NH₃PbI₃ perovskite has a direct band gap of 1.5 eV with conduction and valence band energies well-aligned
-  to both TiO₂ and spiro-MeOTAD for type-II charge separation
-- TiO₂ scaffold must be submicron (0.6 µm) to minimize dark current and recombination resistance while
-  still providing sufficient surface area for perovskite infiltration
-- Spiro-MeOTAD must be a solid hole conductor that does not dissolve the perovskite, unlike iodide-containing
-  liquid electrolytes
-- Perovskite nanoparticles must be synthesized in γ-butyrolactone at 60 °C to achieve proper size and
-  crystallinity for pore infiltration
+- CH₃NH₃PbI₃ perovskite has a direct band gap of 1.5 eV with conduction and valence
+  band energies well-aligned to both TiO₂ and spiro-MeOTAD for type-II charge separation
+- TiO₂ scaffold must be submicron (0.6 µm) to minimize dark current and recombination
+  resistance while still providing sufficient surface area for perovskite infiltration
+- Spiro-MeOTAD must be a solid hole conductor that does not dissolve the perovskite,
+  unlike iodide-containing liquid electrolytes
+- Perovskite nanoparticles must be synthesized in γ-butyrolactone at 60 °C to achieve
+  proper size and crystallinity for pore infiltration
 problem_structure:
-  objects: A mesoporous wide-band-gap oxide semiconductor (TiO₂) scaffold, a light-absorbing sensitizer
-    (CH₃NH₃PbI₃ perovskite nanoparticles), a hole-transporting material (spiro-MeOTAD), and a counter
-    electrode. The scaffold provides high-surface-area electron acceptor; the sensitizer provides visible-light
-    absorption and charge generation; the hole conductor provides selective hole extraction.
-  unknown: The optimal combination of sensitizer material, scaffold thickness, and hole-conductor phase
-    (solid vs. liquid) that maximizes power conversion efficiency while maintaining long-term operational
-    stability in a mesoscopic heterojunction architecture.
-  constraints: The sensitizer must have strong visible absorption, a band structure aligned for charge
-    injection into both electron and hole conductors, and chemical stability in the device environment.
-    The scaffold thickness trades off optical path length against dark current and electron transport
-    resistance. The hole conductor must not dissolve or degrade the sensitizer.
-  objective: Maximize power conversion efficiency (PCE = JSC × VOC × FF / P_in) of a solid-state mesoscopic
-    sensitized solar cell while maintaining stability over hundreds of hours in ambient air without encapsulation.
-  regime: Submicron mesoporous thin-film regime (~0.6 µm TiO₂) with nanoparticulate sensitizer infiltration,
-    operating under AM 1.5G standard solar illumination at room temperature in air.
-  invariants: The type-II band alignment between perovskite, TiO₂, and spiro-MeOTAD is fixed by material
-    electronic structure. The reductive quenching mechanism (hole transfer from perovskite to spiro-MeOTAD
-    before electron transfer to TiO₂) is confirmed by transient absorption spectroscopy and remains the
-    dominant charge separation pathway. Dark current scales nearly linearly with TiO₂ thickness, making
+  objects: A mesoporous wide-band-gap oxide semiconductor (TiO₂) scaffold, a light-absorbing
+    sensitizer (CH₃NH₃PbI₃ perovskite nanoparticles), a hole-transporting material
+    (spiro-MeOTAD), and a counter electrode. The scaffold provides high-surface-area
+    electron acceptor; the sensitizer provides visible-light absorption and charge
+    generation; the hole conductor provides selective hole extraction.
+  unknown: The optimal combination of sensitizer material, scaffold thickness, and
+    hole-conductor phase (solid vs. liquid) that maximizes power conversion efficiency
+    while maintaining long-term operational stability in a mesoscopic heterojunction
+    architecture.
+  constraints: The sensitizer must have strong visible absorption, a band structure
+    aligned for charge injection into both electron and hole conductors, and chemical
+    stability in the device environment. The scaffold thickness trades off optical
+    path length against dark current and electron transport resistance. The hole conductor
+    must not dissolve or degrade the sensitizer.
+  objective: Maximize power conversion efficiency (PCE = JSC × VOC × FF / P_in) of
+    a solid-state mesoscopic sensitized solar cell while maintaining stability over
+    hundreds of hours in ambient air without encapsulation.
+  regime: Submicron mesoporous thin-film regime (~0.6 µm TiO₂) with nanoparticulate
+    sensitizer infiltration, operating under AM 1.5G standard solar illumination at
+    room temperature in air.
+  invariants: The type-II band alignment between perovskite, TiO₂, and spiro-MeOTAD
+    is fixed by material electronic structure. The reductive quenching mechanism (hole
+    transfer from perovskite to spiro-MeOTAD before electron transfer to TiO₂) is
+    confirmed by transient absorption spectroscopy and remains the dominant charge
+    separation pathway. Dark current scales nearly linearly with TiO₂ thickness, making
     thin films essential.
 failed_attempts:
-- approach: Liquid-electrolyte dye-sensitized and quantum-dot-sensitized solar cells with molecular dyes
-    or QDs as sensitizers
+- approach: Liquid-electrolyte dye-sensitized and quantum-dot-sensitized solar cells
+    with molecular dyes or QDs as sensitizers
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior dye-sensitized and quantum-dot-sensitized cells struggled to break past 5% PCE
-    because the available sensitizers—molecular dyes, quantum dots, or extremely thin absorber layers—were
-    deposited at the interface between hole and electron conducting materials, limiting light harvesting
-    and charge separation efficiency in the mesoscopic architecture.
+  why_it_failed: Prior dye-sensitized and quantum-dot-sensitized cells struggled to
+    break past 5% PCE because the available sensitizers—molecular dyes, quantum dots,
+    or extremely thin absorber layers—were deposited at the interface between hole
+    and electron conducting materials, limiting light harvesting and charge separation
+    efficiency in the mesoscopic architecture.
   span: s:005
-- approach: Perovskite-sensitized cells using iodide-containing liquid electrolyte as hole conductor
+- approach: Perovskite-sensitized cells using iodide-containing liquid electrolyte
+    as hole conductor
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The perovskite CH₃NH₃PbI₃ nanoparticles were chemically unstable in iodide-containing
-    liquid electrolytes, undergoing rapid dissolution that destroyed the sensitizing layer and the device.
+  why_it_failed: The perovskite CH₃NH₃PbI₃ nanoparticles were chemically unstable
+    in iodide-containing liquid electrolytes, undergoing rapid dissolution that destroyed
+    the sensitizing layer and the device.
   span: s:018
-- approach: Thick mesoporous TiO₂ films (1.15–1.4 µm) to compensate for weak sensitizer absorption
+- approach: Thick mesoporous TiO₂ films (1.15–1.4 µm) to compensate for weak sensitizer
+    absorption
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Increasing TiO₂ thickness from 0.6 µm to 1.4 µm caused VOC to drop from about 920 mV
-    to 850 mV, with dark current scaling nearly linearly with film thickness, driven by increased recombination
-    resistance losses at the hole-conductor/under-layer interface.
+  why_it_failed: Increasing TiO₂ thickness from 0.6 µm to 1.4 µm caused VOC to drop
+    from about 920 mV to 850 mV, with dark current scaling nearly linearly with film
+    thickness, driven by increased recombination resistance losses at the hole-conductor/under-layer
+    interface.
   span: s:011
 operator_interface:
   requires:
   - A mesoporous wide-band-gap scaffold with pore size permitting nanoparticle infiltration
-  - A sensitizer material whose conduction band sits slightly above the scaffold conduction band and whose
-    valence band aligns with a solid hole-conductor HOMO
-  - A solid hole-conducting medium chemically inert to the sensitizer (no dissolution pathway)
-  - Scaffold thickness below a critical value where dark current and recombination resistance remain tolerable
+  - A sensitizer material whose conduction band sits slightly above the scaffold conduction
+    band and whose valence band aligns with a solid hole-conductor HOMO
+  - A solid hole-conducting medium chemically inert to the sensitizer (no dissolution
+    pathway)
+  - Scaffold thickness below a critical value where dark current and recombination
+    resistance remain tolerable
   produces:
-  - Efficient charge separation via type-II heterojunction with hole-first transfer confirmed spectroscopically
+  - Efficient charge separation via type-II heterojunction with hole-first transfer
+    confirmed spectroscopically
   - Long-term chemical and operational stability in ambient conditions without encapsulation
-  - Photocurrent preserved despite sub-micron scaffold thickness due to high sensitizer absorption cross-section
+  - Photocurrent preserved despite sub-micron scaffold thickness due to high sensitizer
+    absorption cross-section
   conflicts_with:
   - Reintroduction of liquid electrolyte (dissolves the sensitizer)
-  - Scaffold thickness exceeding the critical recombination threshold (VOC and FF degrade monotonically)
+  - Scaffold thickness exceeding the critical recombination threshold (VOC and FF
+    degrade monotonically)
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Confining a chemically active nanoscale functional phase within a chemically inert,
+  abstract_form: 'Confining a chemically active nanoscale functional phase within
+    a chemically inert,
 
-    electronically aligned mesoporous scaffold—and replacing a reactive liquid medium with
+    electronically aligned mesoporous scaffold—and replacing a reactive liquid medium
+    with
 
-    a solid complementary-phase conductor—simultaneously stabilizes the active phase and
+    a solid complementary-phase conductor—simultaneously stabilizes the active phase
+    and
 
-    enables vectorial charge separation across the type-II heterointerface, while keeping
+    enables vectorial charge separation across the type-II heterointerface, while
+    keeping
 
     the scaffold thin enough that transport-path recombination losses remain subdominant.
 
     '
-  before_state: 'A chemically active nanoscale functional material dispersed in a reactive liquid medium
+  before_state: 'A chemically active nanoscale functional material dispersed in a
+    reactive liquid medium
 
-    (or deposited as a thick disordered film), where the active phase dissolves or degrades
+    (or deposited as a thick disordered film), where the active phase dissolves or
+    degrades
 
     in the medium and where increasing film thickness monotonically increases parasitic
 
     recombination and dark current, capping voltage and fill factor.
 
     '
-  obstacle: 'The active functional phase is chemically incompatible with the charge-extraction medium,
+  obstacle: 'The active functional phase is chemically incompatible with the charge-extraction
+    medium,
 
     and the scaffold thickness needed for sufficient light absorption simultaneously
 
@@ -122,38 +148,49 @@ operator_card:
     thickness-vs-voltage trade-off that cannot be resolved by tuning a single parameter.
 
     '
-  transformation: '(1) Infiltrate the active nanophase into a thin mesoporous inert scaffold whose pore
+  transformation: '(1) Infiltrate the active nanophase into a thin mesoporous inert
+    scaffold whose pore
 
-    geometry confines the active phase physically; (2) replace the reactive liquid medium
+    geometry confines the active phase physically; (2) replace the reactive liquid
+    medium
 
-    with a solid complementary-phase conductor that is chemically inert to the active phase
+    with a solid complementary-phase conductor that is chemically inert to the active
+    phase
 
     and whose energy levels form a type-II staggered alignment with the active phase,
 
-    driving vectorial charge separation (hole injection into the solid conductor, electron
+    driving vectorial charge separation (hole injection into the solid conductor,
+    electron
 
-    injection into the scaffold); (3) set scaffold thickness below the critical value where
+    injection into the scaffold); (3) set scaffold thickness below the critical value
+    where
 
     dark current scales linearly with thickness, exploiting the active phase''s large
 
     absorption cross-section to compensate for reduced optical path length.
 
     '
-  invariant_exploited: 'Type-II band alignment (staggered conduction and valence band offsets) provides
+  invariant_exploited: 'Type-II band alignment (staggered conduction and valence band
+    offsets) provides a
+
+    thermodynamic driving force for spatially separated charge carriers, converting
     a
 
-    thermodynamic driving force for spatially separated charge carriers, converting a
+    single absorbed photon into two vectorially separated charges without requiring
+    an
 
-    single absorbed photon into two vectorially separated charges without requiring an
+    external field. The chemical inertness of the solid conductor relative to the
+    active
 
-    external field. The chemical inertness of the solid conductor relative to the active
-
-    phase is an invariant that persists over hundreds of hours, unlike the liquid medium.
+    phase is an invariant that persists over hundreds of hours, unlike the liquid
+    medium.
 
     '
-  cost_paid: 'Reduced optical path length from sub-micron scaffold thickness (compensated by high
+  cost_paid: 'Reduced optical path length from sub-micron scaffold thickness (compensated
+    by high
 
-    absorption cross-section of the confined nanophase); incomplete fill factor (0.62) due
+    absorption cross-section of the confined nanophase); incomplete fill factor (0.62)
+    due
 
     to residual interface recombination; one unassigned excited-state absorption feature
 
@@ -161,26 +198,30 @@ operator_card:
 
     '
   preconditions:
-  - Active nanophase must have a direct band gap and absorption cross-section large enough to compensate
-    for sub-micron scaffold thickness
-  - Scaffold must be mesoporous with pore size exceeding the nanophase diameter to permit infiltration
-  - Solid hole conductor must be chemically inert to the active nanophase (no dissolution or reaction
-    pathway)
-  - Type-II band alignment must exist between active phase, scaffold, and solid conductor (conduction
-    band offset > 0 for electron injection, valence band offset > 0 for hole injection)
-  - Scaffold thickness must be below the critical value where dark current and recombination resistance
-    degrade VOC and FF unacceptably
+  - Active nanophase must have a direct band gap and absorption cross-section large
+    enough to compensate for sub-micron scaffold thickness
+  - Scaffold must be mesoporous with pore size exceeding the nanophase diameter to
+    permit infiltration
+  - Solid hole conductor must be chemically inert to the active nanophase (no dissolution
+    or reaction pathway)
+  - Type-II band alignment must exist between active phase, scaffold, and solid conductor
+    (conduction band offset > 0 for electron injection, valence band offset > 0 for
+    hole injection)
+  - Scaffold thickness must be below the critical value where dark current and recombination
+    resistance degrade VOC and FF unacceptably
   failure_modes:
-  - Reintroduction of a reactive liquid medium dissolves the active nanophase, destroying the junction
-  - Scaffold thickness exceeding the critical recombination threshold causes monotonic VOC and FF degradation
-  - Loss of type-II band alignment (e.g., through interdiffusion or phase degradation) eliminates the
-    thermodynamic driving force for charge separation
-  - Incomplete spectroscopic understanding of all excited-state intermediates may mask recombination pathways
-    that limit long-term stability beyond the tested window
+  - Reintroduction of a reactive liquid medium dissolves the active nanophase, destroying
+    the junction
+  - Scaffold thickness exceeding the critical recombination threshold causes monotonic
+    VOC and FF degradation
+  - Loss of type-II band alignment (e.g., through interdiffusion or phase degradation)
+    eliminates the thermodynamic driving force for charge separation
+  - Incomplete spectroscopic understanding of all excited-state intermediates may
+    mask recombination pathways that limit long-term stability beyond the tested window
 sources:
 - id: W2169328609
-  title: Lead Iodide Perovskite Sensitized All-Solid-State Submicron Thin Film Mesoscopic Solar Cell with
-    Efficiency Exceeding 9%
+  title: Lead Iodide Perovskite Sensitized All-Solid-State Submicron Thin Film Mesoscopic
+    Solar Cell with Efficiency Exceeding 9%
   url: https://doi.org/10.1038/srep00591
 solves:
 - P-lead-iodide-perovskite-sensitized-all-solid-state-submic
@@ -223,6 +264,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,132 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: cb8b5ab15e624848d254ff02755931d22796eed39cf6cf6eb09fa5d7d953a9f6
-one_sentence_insight: In centroid-based clustering, objects far from their representative receive decisions
-  poorly suited to them, and fairness demands all objects fare equally well on proximity.
-the_trick: 'Augment the standard K-Means sum-of-squared-distances objective with two additional loss terms:
-  a sum-of-squares term weighted by λ₁ that amplifies large per-object losses, and a soft-max (log-sum-exp)
-  approximation of the maximum loss weighted by λ₂. Optimizing the combined objective simultaneously reduces
-  average clustering cost and equalizes representativity across all objects, following the standard alternating-membership-and-representative
-  K-Means framework.'
-counterfactual: Without the squared-loss and soft-max terms, standard K-Means minimizes only the average
-  distance, leaving distant objects systematically disadvantaged; a toy example shows that merely shifting
-  the representative from the centroid to a slightly offset point raises Jain's fairness index from 0.88
-  to 0.97 at modest cost to average distance, a gain the plain objective never pursues.
+one_sentence_insight: In centroid-based clustering, objects far from their representative
+  receive decisions poorly suited to them, and fairness demands all objects fare equally
+  well on proximity.
+the_trick: 'Augment the standard K-Means sum-of-squared-distances objective with two
+  additional loss terms: a sum-of-squares term weighted by λ₁ that amplifies large
+  per-object losses, and a soft-max (log-sum-exp) approximation of the maximum loss
+  weighted by λ₂. Optimizing the combined objective simultaneously reduces average
+  clustering cost and equalizes representativity across all objects, following the
+  standard alternating-membership-and-representative K-Means framework.'
+counterfactual: Without the squared-loss and soft-max terms, standard K-Means minimizes
+  only the average distance, leaving distant objects systematically disadvantaged;
+  a toy example shows that merely shifting the representative from the centroid to
+  a slightly offset point raises Jain's fairness index from 0.88 to 0.97 at modest
+  cost to average distance, a gain the plain objective never pursues.
 enabling_conditions:
-- Euclidean or squared-Euclidean distance as the similarity measure between objects and representatives.
-- Centroid-based clustering where a single representative is inspected and its decision applied uniformly
-  to all cluster members.
-- The number of desired clusters is much smaller than the dataset size, making large clusters and intra-cluster
-  distance disparity inevitable.
-- The soft-max parameter φ (set to 10) is chosen to balance approximation tightness against numerical
-  stability.
+- Euclidean or squared-Euclidean distance as the similarity measure between objects
+  and representatives.
+- Centroid-based clustering where a single representative is inspected and its decision
+  applied uniformly to all cluster members.
+- The number of desired clusters is much smaller than the dataset size, making large
+  clusters and intra-cluster distance disparity inevitable.
+- The soft-max parameter φ (set to 10) is chosen to balance approximation tightness
+  against numerical stability.
 problem_structure:
-  objects: A finite set of objects X in a metric space, a set of cluster representatives C, and the representativity
-    vector R(X,C) of per-object distances to their assigned representative.
-  unknown: The optimal assignment of objects to clusters and the optimal position of each cluster representative,
-    jointly minimizing a composite objective of average distance, variance of distances, and worst-case
-    distance.
-  constraints: Each object is assigned to exactly one cluster; the number of clusters k is fixed and much
-    smaller than |X|; the overall problem is NP-hard (inherited from K-Means); the soft-max approximation
-    replaces a non-differentiable max with a log-sum-exp surrogate controlled by φ.
-  objective: 'Minimize a weighted sum of three terms: standard K-Means sum of squared distances (low average),
-    sum-of-squares of distances (low variance / amplified large losses), and a soft-max of distances (low
-    worst-case loss).'
-  regime: Finite-sample centroid-based clustering with k ≪ n; no asymptotic regime assumed; operates in
-    fixed-dimensional Euclidean space.
-  invariants: The representativity vector R(X,C) fully determines all three fairness measures (variance,
-    Jain's index, maximum distance); the geometry of the data naturally constrains the lower end of the
-    distance distribution, so the squared-loss term only needs to push from above.
+  objects: A finite set of objects X in a metric space, a set of cluster representatives
+    C, and the representativity vector R(X,C) of per-object distances to their assigned
+    representative.
+  unknown: The optimal assignment of objects to clusters and the optimal position
+    of each cluster representative, jointly minimizing a composite objective of average
+    distance, variance of distances, and worst-case distance.
+  constraints: Each object is assigned to exactly one cluster; the number of clusters
+    k is fixed and much smaller than |X|; the overall problem is NP-hard (inherited
+    from K-Means); the soft-max approximation replaces a non-differentiable max with
+    a log-sum-exp surrogate controlled by φ.
+  objective: 'Minimize a weighted sum of three terms: standard K-Means sum of squared
+    distances (low average), sum-of-squares of distances (low variance / amplified
+    large losses), and a soft-max of distances (low worst-case loss).'
+  regime: Finite-sample centroid-based clustering with k ≪ n; no asymptotic regime
+    assumed; operates in fixed-dimensional Euclidean space.
+  invariants: The representativity vector R(X,C) fully determines all three fairness
+    measures (variance, Jain's index, maximum distance); the geometry of the data
+    naturally constrains the lower end of the distance distribution, so the squared-loss
+    term only needs to push from above.
 failed_attempts:
-- approach: Group fairness over sensitive attributes (e.g., gender or ethnicity parity within clusters)
+- approach: Group fairness over sensitive attributes (e.g., gender or ethnicity parity
+    within clusters)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing fair clustering algorithms enforce representational parity across groups defined
-    on sensitive attributes, which does not capture the core problem that arises when a decision-maker
-    inspects a cluster representative and applies that judgment to all members regardless of how poorly
-    each member matches the representative.
+  why_it_failed: Existing fair clustering algorithms enforce representational parity
+    across groups defined on sensitive attributes, which does not capture the core
+    problem that arises when a decision-maker inspects a cluster representative and
+    applies that judgment to all members regardless of how poorly each member matches
+    the representative.
   span: s:011
 - approach: Proportional fairness via coalition preferences (group-of-objects level)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The one prior work on proportionality fairness defines fairness via coalitions of at
-    least ⌈n/k⌉ points preferring the same alternative representative, which is a group-level construct
-    rather than an individual-object-level assessment and misses the egalitarian goal of ensuring all
-    objects fare equally well on representativity.
+  why_it_failed: The one prior work on proportionality fairness defines fairness via
+    coalitions of at least ⌈n/k⌉ points preferring the same alternative representative,
+    which is a group-level construct rather than an individual-object-level assessment
+    and misses the egalitarian goal of ensuring all objects fare equally well on representativity.
   span: s:012
 - approach: Standard K-Means (minimize average squared distance only)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Standard K-Means minimizes only the average distance and has no mechanism to penalize
-    large per-object losses or target the worst-off object, leaving distant objects systematically disadvantaged;
-    the max function needed to address the worst case is non-differentiable, requiring a soft-max surrogate
-    to make the problem amenable to iterative optimization.
+  why_it_failed: Standard K-Means minimizes only the average distance and has no mechanism
+    to penalize large per-object losses or target the worst-off object, leaving distant
+    objects systematically disadvantaged; the max function needed to address the worst
+    case is non-differentiable, requiring a soft-max surrogate to make the problem
+    amenable to iterative optimization.
   span: s:007
 operator_interface:
   requires:
-  - A partitionable set of elements with a well-defined pairwise distance or cost function
-  - A designated per-element representative (center) whose proximity to each element determines its outcome
-  - Tunable regularization weights (λ₁, λ₂, φ) controlling the fairness-vs-efficiency trade-off
+  - A partitionable set of elements with a well-defined pairwise distance or cost
+    function
+  - A designated per-element representative (center) whose proximity to each element
+    determines its outcome
+  - Tunable regularization weights (λ₁, λ₂, φ) controlling the fairness-vs-efficiency
+    trade-off
   produces:
-  - A partition and representative assignment where per-element distances to representatives are more
-    uniformly distributed (lower variance, higher egalitarian index, lower worst-case distance)
-  - A quantifiable fairness-efficiency Pareto trade-off surface parameterized by the regularization weights
+  - A partition and representative assignment where per-element distances to representatives
+    are more uniformly distributed (lower variance, higher egalitarian index, lower
+    worst-case distance)
+  - A quantifiable fairness-efficiency Pareto trade-off surface parameterized by the
+    regularization weights
   conflicts_with:
-  - When the downstream objective requires strict minimization of total cost with no fairness constraint,
-    the added loss terms degrade optimality
-  - When the distance function is non-Euclidean or non-differentiable, the log-sum-exp smoothing and squared-loss
-    amplification lose their theoretical grounding
+  - When the downstream objective requires strict minimization of total cost with
+    no fairness constraint, the added loss terms degrade optimality
+  - When the distance function is non-Euclidean or non-differentiable, the log-sum-exp
+    smoothing and squared-loss amplification lose their theoretical grounding
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Augment a base energy-minimization objective with a weighted sum-of-squares penalty
-    and a smooth-max (log-sum-exp) penalty on per-element losses, so that the combined minimizer simultaneously
-    reduces average cost and compresses the spread of individual losses toward egalitarian uniformity.
+  abstract_form: 'Augment a base energy-minimization objective with a weighted sum-of-squares
+    penalty and a smooth-max (log-sum-exp) penalty on per-element losses, so that
+    the combined minimizer simultaneously reduces average cost and compresses the
+    spread of individual losses toward egalitarian uniformity.
 
     '
-  before_state: 'A set of elements partitioned into groups, each with a designated representative; the
-    base objective minimizes only the aggregate (mean) distance from elements to their representative,
-    leaving the distribution of individual distances unconstrained and potentially highly skewed.
+  before_state: 'A set of elements partitioned into groups, each with a designated
+    representative; the base objective minimizes only the aggregate (mean) distance
+    from elements to their representative, leaving the distribution of individual
+    distances unconstrained and potentially highly skewed.
 
     '
-  obstacle: 'The base objective is blind to the variance and worst-case of per-element losses; minimizing
-    only the average permits arbitrarily large disparities, so the worst-served elements are systematically
-    disadvantaged with no mechanism in the objective to correct this.
+  obstacle: 'The base objective is blind to the variance and worst-case of per-element
+    losses; minimizing only the average permits arbitrarily large disparities, so
+    the worst-served elements are systematically disadvantaged with no mechanism in
+    the objective to correct this.
 
     '
-  transformation: 'Add two penalty terms to the base objective: (1) a sum-of-squares term (weight λ₁)
-    that super-linearly penalizes large individual losses, pushing the distribution''s upper tail downward;
-    (2) a log-sum-exp soft-max term (weight λ₂, sharpness φ) that approximates and targets the single
-    worst-off element, replacing the non-differentiable max with a smooth surrogate. Optimize the combined
-    objective by alternating element reassignment and representative repositioning.
+  transformation: 'Add two penalty terms to the base objective: (1) a sum-of-squares
+    term (weight λ₁) that super-linearly penalizes large individual losses, pushing
+    the distribution''s upper tail downward; (2) a log-sum-exp soft-max term (weight
+    λ₂, sharpness φ) that approximates and targets the single worst-off element, replacing
+    the non-differentiable max with a smooth surrogate. Optimize the combined objective
+    by alternating element reassignment and representative repositioning.
 
     '
-  invariant_exploited: 'The geometry of the distance space naturally constrains the lower end of the loss
-    distribution (distances cannot be negative), so penalizing only the upper tail (via squared-loss and
-    soft-max) is sufficient to compress variance from above without a complementary lower-tail term.
+  invariant_exploited: 'The geometry of the distance space naturally constrains the
+    lower end of the loss distribution (distances cannot be negative), so penalizing
+    only the upper tail (via squared-loss and soft-max) is sufficient to compress
+    variance from above without a complementary lower-tail term.
 
     '
-  cost_paid: 'Marginal increase in aggregate (average) cost; additional hyperparameters (λ₁, λ₂, φ) requiring
-    tuning; NP-hardness inherited from the base problem, making the combined objective susceptible to
-    local minima under alternating optimization; numerical sensitivity of the log-sum-exp approximation
-    to the sharpness parameter φ.
+  cost_paid: 'Marginal increase in aggregate (average) cost; additional hyperparameters
+    (λ₁, λ₂, φ) requiring tuning; NP-hardness inherited from the base problem, making
+    the combined objective susceptible to local minima under alternating optimization;
+    numerical sensitivity of the log-sum-exp approximation to the sharpness parameter
+    φ.
 
     '
   preconditions:
-  - Elements must be embeddable in a metric space with a well-defined (ideally differentiable) distance
-    function
-  - A representative (center) must be definable per group such that per-element loss is a scalar function
-    of distance to that representative
-  - The number of groups must be small relative to the number of elements, ensuring non-trivial within-group
-    distance spread
+  - Elements must be embeddable in a metric space with a well-defined (ideally differentiable)
+    distance function
+  - A representative (center) must be definable per group such that per-element loss
+    is a scalar function of distance to that representative
+  - The number of groups must be small relative to the number of elements, ensuring
+    non-trivial within-group distance spread
   failure_modes:
-  - Alternating optimization converges to a local minimum where fairness gains are illusory (spurious
-    representative placement)
-  - Extreme φ values either under-approximate the true maximum (small φ) or cause numerical overflow/instability
-    in the log-sum-exp computation (large φ)
-  - When the fairness weights λ₁, λ₂ are set too high, the solution degenerates toward a trivial uniform-distance
-    configuration that destroys all clustering structure
-  - The fairness notion is purely distance-based and does not account for protected attributes or group
-    membership, so it cannot substitute for group-fairness constraints when those are required
+  - Alternating optimization converges to a local minimum where fairness gains are
+    illusory (spurious representative placement)
+  - Extreme φ values either under-approximate the true maximum (small φ) or cause
+    numerical overflow/instability in the log-sum-exp computation (large φ)
+  - When the fairness weights λ₁, λ₂ are set too high, the solution degenerates toward
+    a trivial uniform-distance configuration that destroys all clustering structure
+  - The fairness notion is purely distance-based and does not account for protected
+    attributes or group membership, so it cannot substitute for group-fairness constraints
+    when those are required
 sources:
 - id: ARXIV-2010.07054
   title: Representativity Fairness in Clustering
@@ -182,6 +204,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,122 +12,136 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: bd422faf49225c9995ab6ffe0f152a44bc437a69289be35aa28a66f7aa4295b0
-one_sentence_insight: The sign of the permutation mapping k to k-squared-mod-p on quadratic residues equals
-  (-1) raised to (h(-p)+1)/2, tying a combinatorial parity to the class number of Q(sqrt(-p)).
-the_trick: Evaluate the product of cotangent differences over all pairs of quadratic residues, which encodes
-  the permutation sign via the monotonicity of cotangent on (0, pi). Then apply Dirichlet's class number
-  formula and Galois theory to express this product in terms of h(-p), the class number of the imaginary
-  quadratic field Q(sqrt(-p)).
-counterfactual: Without the analytic bridge through cotangent products and class number formulas, determining
-  the sign would require ad-hoc combinatorial arguments for each prime individually, since the parity
-  depends on h(-p) which has no simple modular characterization.
+one_sentence_insight: The sign of the permutation mapping k to k-squared-mod-p on
+  quadratic residues equals (-1) raised to (h(-p)+1)/2, tying a combinatorial parity
+  to the class number of Q(sqrt(-p)).
+the_trick: Evaluate the product of cotangent differences over all pairs of quadratic
+  residues, which encodes the permutation sign via the monotonicity of cotangent on
+  (0, pi). Then apply Dirichlet's class number formula and Galois theory to express
+  this product in terms of h(-p), the class number of the imaginary quadratic field
+  Q(sqrt(-p)).
+counterfactual: Without the analytic bridge through cotangent products and class number
+  formulas, determining the sign would require ad-hoc combinatorial arguments for
+  each prime individually, since the parity depends on h(-p) which has no simple modular
+  characterization.
 enabling_conditions:
 - p is an odd prime so that quadratic residues form a well-defined set of size (p-1)/2
-- Cotangent is strictly decreasing on (0, pi), converting residue ordering into sign information
-- Dirichlet's class number formula connects trigonometric products to algebraic invariants of Q(sqrt(-p))
-- Galois theory of cyclotomic fields provides the algebraic structure to evaluate the cotangent product
+- Cotangent is strictly decreasing on (0, pi), converting residue ordering into sign
+  information
+- Dirichlet's class number formula connects trigonometric products to algebraic invariants
+  of Q(sqrt(-p))
+- Galois theory of cyclotomic fields provides the algebraic structure to evaluate
+  the cotangent product
 problem_structure:
-  objects: Quadratic residues modulo an odd prime p, the permutation induced by the squaring map k ->
-    {k^2}_p on the set {1, ..., (p-1)/2}, and the class number h(-p) of the imaginary quadratic field
-    Q(sqrt(-p)).
-  unknown: The sign of the permutation sigma defined by sigma(k) = {k^2}_p, equivalently (-1)^Inv(sigma),
-    expressed in terms of h(-p) and p mod 8.
-  constraints: The squaring map folds the domain (k and p-k map to the same residue), so only k = 1, ...,
-    (p-1)/2 are considered. The sign is a global parity invariant, not decomposable via local modular
-    arithmetic alone.
-  objective: Prove a closed-form formula for the permutation sign as a function of the class number h(-p)
-    and the residue class of p modulo 8.
-  regime: Finite algebraic number theory for all odd primes p; the formula is exact (not asymptotic) and
-    depends on p mod 8 to split cases.
-  invariants: The class number h(-p) is an algebraic invariant of Q(sqrt(-p)) independent of the permutation
-    construction. The sign of the permutation is a combinatorial invariant of the squaring map modulo
-    p.
+  objects: Quadratic residues modulo an odd prime p, the permutation induced by the
+    squaring map k -> {k^2}_p on the set {1, ..., (p-1)/2}, and the class number h(-p)
+    of the imaginary quadratic field Q(sqrt(-p)).
+  unknown: The sign of the permutation sigma defined by sigma(k) = {k^2}_p, equivalently
+    (-1)^Inv(sigma), expressed in terms of h(-p) and p mod 8.
+  constraints: The squaring map folds the domain (k and p-k map to the same residue),
+    so only k = 1, ..., (p-1)/2 are considered. The sign is a global parity invariant,
+    not decomposable via local modular arithmetic alone.
+  objective: Prove a closed-form formula for the permutation sign as a function of
+    the class number h(-p) and the residue class of p modulo 8.
+  regime: Finite algebraic number theory for all odd primes p; the formula is exact
+    (not asymptotic) and depends on p mod 8 to split cases.
+  invariants: The class number h(-p) is an algebraic invariant of Q(sqrt(-p)) independent
+    of the permutation construction. The sign of the permutation is a combinatorial
+    invariant of the squaring map modulo p.
 failed_attempts:
-- approach: Zolotarev's lemma and linear permutation sign analysis via Legendre/Jacobi symbols
+- approach: Zolotarev's lemma and linear permutation sign analysis via Legendre/Jacobi
+    symbols
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Standard permutation sign analysis relies on linear maps k -> ak where Zolotarev's lemma
-    applies directly, but the quadratic map k -> k^2 folds the domain, requiring analysis of the set {k^2}_p
-    rather than a full group permutation, making linear techniques insufficient.
+  why_it_failed: Standard permutation sign analysis relies on linear maps k -> ak
+    where Zolotarev's lemma applies directly, but the quadratic map k -> k^2 folds
+    the domain, requiring analysis of the set {k^2}_p rather than a full group permutation,
+    making linear techniques insufficient.
   span: s:003
 - approach: Direct modular arithmetic to determine the sign
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Simple modular arithmetic determines the product modulo p but fails to yield the integer
-    sign (-1)^Inv, because the inversion count is a global combinatorial quantity not captured by congruence
-    conditions alone.
+  why_it_failed: Simple modular arithmetic determines the product modulo p but fails
+    to yield the integer sign (-1)^Inv, because the inversion count is a global combinatorial
+    quantity not captured by congruence conditions alone.
   span: s:006
 - approach: Elementary congruence arguments connecting inversion parity to h(-p)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The bottleneck is connecting the discrete inversion count to the algebraic invariant
-    h(-p), the class number of Q(sqrt(-p)), which does not appear in elementary congruences and requires
-    analytic tools to bridge the gap.
+  why_it_failed: The bottleneck is connecting the discrete inversion count to the
+    algebraic invariant h(-p), the class number of Q(sqrt(-p)), which does not appear
+    in elementary congruences and requires analytic tools to bridge the gap.
   span: s:011
 operator_interface:
   requires:
-  - A finite set equipped with a nonlinear (quadratic) folding map whose image is a permutation of a sorted
-    subset
-  - A known analytic formula (e.g., class number formula) linking a product over algebraic quantities
-    to a discrete invariant
-  - A monotone real-valued function on the domain that faithfully encodes the ordering of the target set
+  - A finite set equipped with a nonlinear (quadratic) folding map whose image is
+    a permutation of a sorted subset
+  - A known analytic formula (e.g., class number formula) linking a product over algebraic
+    quantities to a discrete invariant
+  - A monotone real-valued function on the domain that faithfully encodes the ordering
+    of the target set
   produces:
-  - Exact sign (parity) of a combinatorial permutation expressed as a closed-form formula in terms of
-    an algebraic invariant (class number)
+  - Exact sign (parity) of a combinatorial permutation expressed as a closed-form
+    formula in terms of an algebraic invariant (class number)
   - A deterministic evaluation of inversion parity without enumerating inversions
   conflicts_with:
   - Modulus is composite (formula requires prime-specific class number theory)
   - No closed-form analytic formula exists for the relevant algebraic invariant
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce the sign of a nonlinearly-induced permutation to the evaluation of a trigonometric
-    product via a monotone encoding, then compute that product in closed form using a known analytic identity
-    from algebraic number theory, yielding an exact formula for the parity in terms of a class invariant.
+  abstract_form: 'Reduce the sign of a nonlinearly-induced permutation to the evaluation
+    of a trigonometric product via a monotone encoding, then compute that product
+    in closed form using a known analytic identity from algebraic number theory, yielding
+    an exact formula for the parity in terms of a class invariant.
 
     '
-  before_state: 'A set of quadratic residues modulo a prime arranged in two orderings (ascending vs. image-of-squares),
-    with an unknown sign of the permutation relating them; no direct combinatorial formula for the inversion
-    parity is available.
+  before_state: 'A set of quadratic residues modulo a prime arranged in two orderings
+    (ascending vs. image-of-squares), with an unknown sign of the permutation relating
+    them; no direct combinatorial formula for the inversion parity is available.
 
     '
-  obstacle: 'The nonlinear (quadratic) folding map prevents application of linear permutation sign techniques
-    (e.g., Zolotarev''s lemma for k→ak); the inversion count is a discrete combinatorial quantity with
-    no elementary closed form, and the target algebraic invariant (class number) does not appear in any
-    simple congruence.
+  obstacle: 'The nonlinear (quadratic) folding map prevents application of linear
+    permutation sign techniques (e.g., Zolotarev''s lemma for k→ak); the inversion
+    count is a discrete combinatorial quantity with no elementary closed form, and
+    the target algebraic invariant (class number) does not appear in any simple congruence.
 
     '
-  transformation: '(1) Encode the ordering of residues via a strictly monotone real function (cotangent)
-    evaluated at rational multiples of π, converting the discrete inversion count into the sign of a product
-    of differences. (2) Evaluate this product in closed form by invoking an analytic class-number formula
-    and Galois-theoretic congruence counting, reducing the combinatorial sign to an explicit formula in
+  transformation: '(1) Encode the ordering of residues via a strictly monotone real
+    function (cotangent) evaluated at rational multiples of π, converting the discrete
+    inversion count into the sign of a product of differences. (2) Evaluate this product
+    in closed form by invoking an analytic class-number formula and Galois-theoretic
+    congruence counting, reducing the combinatorial sign to an explicit formula in
     the class number.
 
     '
-  invariant_exploited: 'The monotonicity of cotangent on (0,π) faithfully preserves the ordering of residues,
-    allowing the sign of a permutation to be read off from a product of real differences; Dirichlet''s
-    class number formula provides an exact analytic evaluation of that product, bridging discrete combinatorics
-    to algebraic invariants.
+  invariant_exploited: 'The monotonicity of cotangent on (0,π) faithfully preserves
+    the ordering of residues, allowing the sign of a permutation to be read off from
+    a product of real differences; Dirichlet''s class number formula provides an exact
+    analytic evaluation of that product, bridging discrete combinatorics to algebraic
+    invariants.
 
     '
-  cost_paid: 'Requires prior knowledge of the class number h(-p) (or an analytic formula for it); the
-    evaluation is non-constructive in the sense that computing h(-p) for large primes remains expensive;
-    the method is specific to quadratic fields and does not generalize to arbitrary algebraic invariants
-    without an analogous analytic formula.
+  cost_paid: 'Requires prior knowledge of the class number h(-p) (or an analytic formula
+    for it); the evaluation is non-constructive in the sense that computing h(-p)
+    for large primes remains expensive; the method is specific to quadratic fields
+    and does not generalize to arbitrary algebraic invariants without an analogous
+    analytic formula.
 
     '
   preconditions:
-  - The modulus must be an odd prime (so that quadratic residues form a well-defined set of size (p-1)/2
-    and class number theory applies)
-  - A monotone real encoding of the discrete ordering must exist (here, cotangent on (0,π))
-  - A closed-form analytic formula must be available for the target algebraic invariant (here, Dirichlet's
-    class number formula for Q(√-p))
+  - The modulus must be an odd prime (so that quadratic residues form a well-defined
+    set of size (p-1)/2 and class number theory applies)
+  - A monotone real encoding of the discrete ordering must exist (here, cotangent
+    on (0,π))
+  - A closed-form analytic formula must be available for the target algebraic invariant
+    (here, Dirichlet's class number formula for Q(√-p))
   failure_modes:
-  - For composite modulus, the class number formula does not directly apply and the permutation structure
-    is more complex (involves Jacobi symbols and factorization)
-  - If no analytic formula exists for the relevant algebraic invariant, the product cannot be evaluated
-    in closed form
-  - The method is specific to the quadratic map; higher-power maps k→k^m require different analytic tools
-    and may not admit a class-number bridge
+  - For composite modulus, the class number formula does not directly apply and the
+    permutation structure is more complex (involves Jacobi symbols and factorization)
+  - If no analytic formula exists for the relevant algebraic invariant, the product
+    cannot be evaluated in closed form
+  - The method is specific to the quadratic map; higher-power maps k→k^m require different
+    analytic tools and may not admit a class-number bridge
 sources:
 - id: ARXIV-1809.07766
   title: Quadratic residues and related permutations and identities
@@ -173,6 +187,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 5
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

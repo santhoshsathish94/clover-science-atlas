@@ -12,126 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a9a84474c64586e8046ca8e62bcd60c9d2bc2e6121de60d753629d08aaf3fbfa
-one_sentence_insight: A lightweight squeeze-and-excitation gating block that explicitly recalibrates channel-wise
-  feature responses yields large accuracy gains at negligible computational cost.
-the_trick: Globally average-pool each channel to produce a single scalar descriptor (squeeze), pass the
-  descriptor through a two-layer fully-connected bottleneck with ReLU and sigmoid to learn per-channel
-  gating weights (excitation), then multiply each original feature map by its corresponding scalar weight
-  (scale). This acts as a self-attention mechanism on channels, introducing input-specific, non-local
+one_sentence_insight: A lightweight squeeze-and-excitation gating block that explicitly
+  recalibrates channel-wise feature responses yields large accuracy gains at negligible
+  computational cost.
+the_trick: Globally average-pool each channel to produce a single scalar descriptor
+  (squeeze), pass the descriptor through a two-layer fully-connected bottleneck with
+  ReLU and sigmoid to learn per-channel gating weights (excitation), then multiply
+  each original feature map by its corresponding scalar weight (scale). This acts
+  as a self-attention mechanism on channels, introducing input-specific, non-local
   channel dependencies that convolutional filters alone cannot capture.
-counterfactual: Without explicit channel recalibration, the network must rely solely on implicit, local
-  channel relationships embedded in convolutional filters, which limits its ability to exploit global
-  context for emphasising informative features and suppressing less useful ones. Channel dependencies
-  remain entangled with local spatial correlation and cannot adapt dynamically to each input.
+counterfactual: Without explicit channel recalibration, the network must rely solely
+  on implicit, local channel relationships embedded in convolutional filters, which
+  limits its ability to exploit global context for emphasising informative features
+  and suppressing less useful ones. Channel dependencies remain entangled with local
+  spatial correlation and cannot adapt dynamically to each input.
 enabling_conditions:
-- Global average pooling provides a compact channel descriptor that captures global spatial context without
-  significant computational overhead.
-- A bottleneck architecture with reduction ratio r limits parameter count while preserving expressive
-  gating capacity.
-- The SE block is architecture-agnostic and can be inserted as a drop-in module after convolutions in
-  existing CNN designs.
-- Sigmoid activation bounds gating weights to (0,1), enabling stable multiplicative rescaling without
-  destabilising training.
+- Global average pooling provides a compact channel descriptor that captures global
+  spatial context without significant computational overhead.
+- A bottleneck architecture with reduction ratio r limits parameter count while preserving
+  expressive gating capacity.
+- The SE block is architecture-agnostic and can be inserted as a drop-in module after
+  convolutions in existing CNN designs.
+- Sigmoid activation bounds gating weights to (0,1), enabling stable multiplicative
+  rescaling without destabilising training.
 problem_structure:
-  objects: Multi-channel feature maps U ∈ R^{H×W×C} produced by convolutional transformations, channel
-    descriptors z ∈ R^C, and per-channel gating weights s ∈ (0,1)^C.
-  unknown: The optimal set of per-channel gating weights s that maximise downstream task accuracy by emphasising
-    informative channels and suppressing less useful ones.
-  constraints: Channel dependencies are entangled with local spatial correlation inside convolutional
-    filters; each filter operates within a local receptive field and cannot access global context; gating
-    must remain computationally lightweight to be a viable drop-in addition.
-  objective: Maximise classification or detection accuracy by learning dynamic, input-specific channel-wise
-    feature recalibration with minimal added parameters and FLOPs.
-  regime: Standard deep CNN regime with large channel counts (e.g., C=2048 at final stages), moderate
-    spatial resolution, and ImageNet-scale datasets with millions of training images.
-  invariants: The spatial structure of each channel's feature map is preserved; only the per-channel magnitude
-    is rescaled; the total number of channels and spatial dimensions remain unchanged after the SE block.
+  objects: Multi-channel feature maps U ∈ R^{H×W×C} produced by convolutional transformations,
+    channel descriptors z ∈ R^C, and per-channel gating weights s ∈ (0,1)^C.
+  unknown: The optimal set of per-channel gating weights s that maximise downstream
+    task accuracy by emphasising informative channels and suppressing less useful
+    ones.
+  constraints: Channel dependencies are entangled with local spatial correlation inside
+    convolutional filters; each filter operates within a local receptive field and
+    cannot access global context; gating must remain computationally lightweight to
+    be a viable drop-in addition.
+  objective: Maximise classification or detection accuracy by learning dynamic, input-specific
+    channel-wise feature recalibration with minimal added parameters and FLOPs.
+  regime: Standard deep CNN regime with large channel counts (e.g., C=2048 at final
+    stages), moderate spatial resolution, and ImageNet-scale datasets with millions
+    of training images.
+  invariants: The spatial structure of each channel's feature map is preserved; only
+    the per-channel magnitude is rescaled; the total number of channels and spatial
+    dimensions remain unchanged after the SE block.
 failed_attempts:
-- approach: Deeper architectures via skip connections (ResNets), smoother optimisation surfaces (Batch
-    Normalization), and reformulated inter-layer connections (Highway networks)
+- approach: Deeper architectures via skip connections (ResNets), smoother optimisation
+    surfaces (Batch Normalization), and reformulated inter-layer connections (Highway
+    networks)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches concentrated on improving spatial representations and optimisation but
-    left the channel relationship largely unexploited, so the network could not learn dynamic, input-specific
-    channel dependencies beyond what fixed local filters provide.
+  why_it_failed: These approaches concentrated on improving spatial representations
+    and optimisation but left the channel relationship largely unexploited, so the
+    network could not learn dynamic, input-specific channel dependencies beyond what
+    fixed local filters provide.
   span: s:008
 - approach: Grouped convolutions and multi-branch convolutions to increase cardinality
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches assumed channel relationships could be formulated as instance-agnostic
-    functions with local receptive fields, which prevented the network from learning dynamic, input-specific
-    channel dependencies that go beyond fixed local filters.
+  why_it_failed: These approaches assumed channel relationships could be formulated
+    as instance-agnostic functions with local receptive fields, which prevented the
+    network from learning dynamic, input-specific channel dependencies that go beyond
+    fixed local filters.
   span: s:009
-- approach: Attention mechanisms applied as operators following higher-level abstraction layers for cross-modal
-    adaptation
+- approach: Attention mechanisms applied as operators following higher-level abstraction
+    layers for cross-modal adaptation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing attention mechanisms were typically applied at higher abstraction levels for
-    cross-modal tasks rather than as lightweight gating within convolutional blocks, so they could not
-    serve as a computationally lightweight drop-in mechanism for explicit channel-wise interdependency
-    modelling.
+  why_it_failed: Existing attention mechanisms were typically applied at higher abstraction
+    levels for cross-modal tasks rather than as lightweight gating within convolutional
+    blocks, so they could not serve as a computationally lightweight drop-in mechanism
+    for explicit channel-wise interdependency modelling.
   span: s:012
 operator_interface:
   requires:
-  - A multi-channel feature tensor with separable channel and spatial dimensions (H x W x C)
-  - A preceding transformation whose output channels carry heterogeneous importance (non-uniform informativeness)
-  - Sufficient channel count C > bottleneck dimension C/r for the gating bottleneck to be meaningful
+  - A multi-channel feature tensor with separable channel and spatial dimensions (H
+    x W x C)
+  - A preceding transformation whose output channels carry heterogeneous importance
+    (non-uniform informativeness)
+  - Sufficient channel count C > bottleneck dimension C/r for the gating bottleneck
+    to be meaningful
   produces:
-  - Recalibrated multi-channel feature tensor with learned per-channel scalar gates in (0,1)
-  - Input-adaptive, non-local channel attention weights that amplify informative channels and suppress
-    less useful ones
+  - Recalibrated multi-channel feature tensor with learned per-channel scalar gates
+    in (0,1)
+  - Input-adaptive, non-local channel attention weights that amplify informative channels
+    and suppress less useful ones
   conflicts_with:
-  - Architectures where all channels carry uniform importance (gating degenerates to identity)
-  - Extremely low channel-count regimes where the bottleneck C/r < 1 makes the excitation sub-network
-    vacuous
+  - Architectures where all channels carry uniform importance (gating degenerates
+    to identity)
+  - Extremely low channel-count regimes where the bottleneck C/r < 1 makes the excitation
+    sub-network vacuous
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: learned_channel_gating_recalibration
-  abstract_form: 'A lightweight gating sub-network aggregates global summary statistics of each channel
-    in a multi-channel representation, learns input-adaptive scalar importance weights via a bottleneck
-    non-linear map, and multiplicatively rescales each channel by its weight to recalibrate feature responses.
+  abstract_form: 'A lightweight gating sub-network aggregates global summary statistics
+    of each channel in a multi-channel representation, learns input-adaptive scalar
+    importance weights via a bottleneck non-linear map, and multiplicatively rescales
+    each channel by its weight to recalibrate feature responses.
 
     '
-  before_state: 'A multi-channel feature tensor where inter-channel dependencies are implicitly entangled
-    with local spatial correlations within fixed receptive fields, preventing the system from exploiting
-    global context to modulate channel importance.
+  before_state: 'A multi-channel feature tensor where inter-channel dependencies are
+    implicitly entangled with local spatial correlations within fixed receptive fields,
+    preventing the system from exploiting global context to modulate channel importance.
 
     '
-  obstacle: 'The local receptive field of each transformation unit entangles channel relationships with
-    spatial position, making it impossible to learn dynamic, input-specific, non-local channel dependencies
-    without either exploding parameter count or sacrificing spatial locality.
+  obstacle: 'The local receptive field of each transformation unit entangles channel
+    relationships with spatial position, making it impossible to learn dynamic, input-specific,
+    non-local channel dependencies without either exploding parameter count or sacrificing
+    spatial locality.
 
     '
-  transformation: '(1) Squeeze: aggregate each channel''s spatial map to a single scalar via global pooling,
-    collapsing spatial extent into a channel descriptor vector. (2) Excite: pass the descriptor through
-    a dimensionality-reducing bottleneck (linear -> non-linearity -> linear -> bounded activation) to
-    produce per-channel gating scalars in (0,1). (3) Scale: multiply each channel''s full spatial map
+  transformation: '(1) Squeeze: aggregate each channel''s spatial map to a single
+    scalar via global pooling, collapsing spatial extent into a channel descriptor
+    vector. (2) Excite: pass the descriptor through a dimensionality-reducing bottleneck
+    (linear -> non-linearity -> linear -> bounded activation) to produce per-channel
+    gating scalars in (0,1). (3) Scale: multiply each channel''s full spatial map
     element-wise by its corresponding scalar gate.
 
     '
-  invariant_exploited: 'Channel-wise permutation equivariance of the gating weights — the gate for channel
-    c depends only on the global summary of channel c (and learned cross-channel interactions in the bottleneck),
-    not on spatial position, so the recalibration is spatially invariant while being channel-selective.
+  invariant_exploited: 'Channel-wise permutation equivariance of the gating weights
+    — the gate for channel c depends only on the global summary of channel c (and
+    learned cross-channel interactions in the bottleneck), not on spatial position,
+    so the recalibration is spatially invariant while being channel-selective.
 
     '
-  cost_paid: 'A two-layer bottleneck sub-network per gated block adding ~10% parameters and ~0.26% FLOPs;
-    the global average pooling discards spatial detail within each channel (a deliberate information bottleneck);
-    the reduction ratio r introduces a hyperparameter trade-off between gating expressiveness and model
-    complexity.
+  cost_paid: 'A two-layer bottleneck sub-network per gated block adding ~10% parameters
+    and ~0.26% FLOPs; the global average pooling discards spatial detail within each
+    channel (a deliberate information bottleneck); the reduction ratio r introduces
+    a hyperparameter trade-off between gating expressiveness and model complexity.
 
     '
   preconditions:
-  - The representation must have a separable channel dimension amenable to per-channel scalar gating
-  - Channels must exhibit non-uniform informativeness that varies across inputs (otherwise gating converges
-    to uniform weights)
-  - A global pooling operation must be defined over the spatial (or non-channel) dimensions of the representation
+  - The representation must have a separable channel dimension amenable to per-channel
+    scalar gating
+  - Channels must exhibit non-uniform informativeness that varies across inputs (otherwise
+    gating converges to uniform weights)
+  - A global pooling operation must be defined over the spatial (or non-channel) dimensions
+    of the representation
   failure_modes:
-  - If the reduction ratio r is set too aggressively at high channel counts, the bottleneck becomes overly
-    restrictive and gating degrades toward uniform scaling
-  - If global average pooling is an insufficient summary (e.g., when critical information is spatially
-    sparse or localized), the channel descriptor loses discriminative signal and gating becomes noisy
-  - Stacking SE blocks at every layer in very deep networks can introduce gradient pathologies through
-    the multiplicative gating, though empirical evidence suggests this is manageable with standard initialization
+  - If the reduction ratio r is set too aggressively at high channel counts, the bottleneck
+    becomes overly restrictive and gating degrades toward uniform scaling
+  - If global average pooling is an insufficient summary (e.g., when critical information
+    is spatially sparse or localized), the channel descriptor loses discriminative
+    signal and gating becomes noisy
+  - Stacking SE blocks at every layer in very deep networks can introduce gradient
+    pathologies through the multiplicative gating, though empirical evidence suggests
+    this is manageable with standard initialization
 sources:
 - id: ARXIV-1709.01507
   title: Squeeze-and-Excitation Networks
@@ -178,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

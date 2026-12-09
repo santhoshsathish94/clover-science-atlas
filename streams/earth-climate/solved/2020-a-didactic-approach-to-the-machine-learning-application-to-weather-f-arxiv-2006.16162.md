@@ -12,133 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: f9ecc6593052b03b12936eb8d1956bb4390033e5a28f5fbc6faf9f79356b20a5
-one_sentence_insight: A closed-form adiabatic thermodynamic identity for temperature–pressure changes
-  is paired with a KNN rainfall classifier to cover what pure physics alone cannot predict.
-the_trick: 'The authors split the forecasting problem into two complementary layers: an exact analytical
-  relation ln(T_i/T_f) = (R/C_P)·ln(p_i/p_f) that captures adiabatic warming and cooling during orographic
-  forcing, and a supervised K-Nearest Neighbours classifier trained on preprocessed hourly weather-station
-  features to predict discrete rainfall categories that thermodynamics cannot address. The thermodynamic
-  layer provides physical grounding for temperature changes, while the ML layer fills the gap for multivariate
-  quantities like rainfall accumulation.'
-counterfactual: Without the thermodynamic layer, there is no physical grounding for temperature changes
-  during orographic lifting and compression, leaving the model blind to Stau and Foehn dynamics. Without
-  the ML layer, rainfall prediction near complex volcanic orography remains inaccessible because adiabatic
-  relations "can not provide information on other physical quantities, such as rainfall accumulations
+one_sentence_insight: A closed-form adiabatic thermodynamic identity for temperature–pressure
+  changes is paired with a KNN rainfall classifier to cover what pure physics alone
+  cannot predict.
+the_trick: 'The authors split the forecasting problem into two complementary layers:
+  an exact analytical relation ln(T_i/T_f) = (R/C_P)·ln(p_i/p_f) that captures adiabatic
+  warming and cooling during orographic forcing, and a supervised K-Nearest Neighbours
+  classifier trained on preprocessed hourly weather-station features to predict discrete
+  rainfall categories that thermodynamics cannot address. The thermodynamic layer
+  provides physical grounding for temperature changes, while the ML layer fills the
+  gap for multivariate quantities like rainfall accumulation.'
+counterfactual: Without the thermodynamic layer, there is no physical grounding for
+  temperature changes during orographic lifting and compression, leaving the model
+  blind to Stau and Foehn dynamics. Without the ML layer, rainfall prediction near
+  complex volcanic orography remains inaccessible because adiabatic relations "can
+  not provide information on other physical quantities, such as rainfall accumulations
   or wind speed."
 enabling_conditions:
 - Ideal-gas approximation holds for the atmospheric parcels considered
-- Adiabatic constraint (no heat exchange) is a valid first-order model for orographic lifting and compression
-- Constant specific heat at constant pressure C_P is a reasonable assumption over the relevant altitude
-  range
-- Hourly weather-station data from Salina station provides sufficient feature diversity (pressure, temperature,
-  humidity, wind) for KNN classification
+- Adiabatic constraint (no heat exchange) is a valid first-order model for orographic
+  lifting and compression
+- Constant specific heat at constant pressure C_P is a reasonable assumption over
+  the relevant altitude range
+- Hourly weather-station data from Salina station provides sufficient feature diversity
+  (pressure, temperature, humidity, wind) for KNN classification
 - MATLAB Classification Learner supplies a ready-to-use KNN pipeline with cross-validation
 problem_structure:
-  objects: Air parcels undergoing adiabatic compression or expansion over complex orography; hourly multivariate
-    weather-station time series (pressure, temperature, humidity, wind speed and direction); discrete
-    rainfall accumulation labels.
-  unknown: The temperature and pressure state of an air parcel after adiabatic lifting or descent (Track
-    1), and the rainfall category — dry, light, moderate, or heavy — given a vector of meteorological
-    features (Track 2).
-  constraints: No heat exchange with the environment (Q = 0) for the adiabatic process; ideal-gas equation
-    of state; constant C_P; latent heat release modifies the lapse rate below saturation; class imbalance
-    in the rainfall labels heavily favors the dry class.
-  objective: 'Track 1: derive a conserved potential temperature Φ along isentropic surfaces. Track 2:
-    maximize classification accuracy across four rainfall categories from preprocessed hourly weather
-    features.'
-  regime: Local orographic regime near volcanic terrain (Etna, Stromboli) at hourly temporal resolution;
-    finite sample regime with 2929 training and 1945 test measurements from a single station.
-  invariants: Potential temperature Φ = T·(p₀/p)^{R/C_P} is conserved along any adiabatic process (dΦ/dz
-    = 0), defining an isentropic surface. The exponent α = R/C_P ≈ 0.2859 is constant for dry air.
+  objects: Air parcels undergoing adiabatic compression or expansion over complex
+    orography; hourly multivariate weather-station time series (pressure, temperature,
+    humidity, wind speed and direction); discrete rainfall accumulation labels.
+  unknown: The temperature and pressure state of an air parcel after adiabatic lifting
+    or descent (Track 1), and the rainfall category — dry, light, moderate, or heavy
+    — given a vector of meteorological features (Track 2).
+  constraints: No heat exchange with the environment (Q = 0) for the adiabatic process;
+    ideal-gas equation of state; constant C_P; latent heat release modifies the lapse
+    rate below saturation; class imbalance in the rainfall labels heavily favors the
+    dry class.
+  objective: 'Track 1: derive a conserved potential temperature Φ along isentropic
+    surfaces. Track 2: maximize classification accuracy across four rainfall categories
+    from preprocessed hourly weather features.'
+  regime: Local orographic regime near volcanic terrain (Etna, Stromboli) at hourly
+    temporal resolution; finite sample regime with 2929 training and 1945 test measurements
+    from a single station.
+  invariants: Potential temperature Φ = T·(p₀/p)^{R/C_P} is conserved along any adiabatic
+    process (dΦ/dz = 0), defining an isentropic surface. The exponent α = R/C_P ≈
+    0.2859 is constant for dry air.
 failed_attempts:
 - approach: Pure adiabatic thermodynamic modeling for all weather quantities
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The adiabatic thermodynamic framework, while exact for temperature and pressure changes,
-    is fundamentally incomplete because it "can not provide information on other physical quantities,
-    such as rainfall accumulations or wind speed, that are of great importance for a proper determination
-    of the weather conditions." Rainfall depends on microphysical cloud processes, moisture convergence,
-    and convective instability that are simply not observable through a two-pressure-level adiabatic relation.
+  why_it_failed: The adiabatic thermodynamic framework, while exact for temperature
+    and pressure changes, is fundamentally incomplete because it "can not provide
+    information on other physical quantities, such as rainfall accumulations or wind
+    speed, that are of great importance for a proper determination of the weather
+    conditions." Rainfall depends on microphysical cloud processes, moisture convergence,
+    and convective instability that are simply not observable through a two-pressure-level
+    adiabatic relation.
   span: s:021
 - approach: Purely data-driven ML without physical grounding
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without the thermodynamic layer providing physical constraints, a purely data-driven
-    approach risks producing predictions that violate thermodynamic consistency, and the model cannot
-    distinguish physically meaningful patterns from spurious correlations in the noisy multivariate weather
-    data.
+  why_it_failed: Without the thermodynamic layer providing physical constraints, a
+    purely data-driven approach risks producing predictions that violate thermodynamic
+    consistency, and the model cannot distinguish physically meaningful patterns from
+    spurious correlations in the noisy multivariate weather data.
   span: s:023
 operator_interface:
   requires:
-  - A conserved scalar quantity definable from two coupled state variables via a closed-form exponentiated
-    relation
-  - A labeled multivariate feature set with discrete target categories and sufficient sample size per
-    category
-  - Feature preprocessing pipeline (statistical summaries or dimensionality reduction) mapping raw time-series
-    to fixed-length vectors
+  - A conserved scalar quantity definable from two coupled state variables via a closed-form
+    exponentiated relation
+  - A labeled multivariate feature set with discrete target categories and sufficient
+    sample size per category
+  - Feature preprocessing pipeline (statistical summaries or dimensionality reduction)
+    mapping raw time-series to fixed-length vectors
   produces:
-  - Exact closed-form prediction of one state variable from another under a no-exchange constraint
+  - Exact closed-form prediction of one state variable from another under a no-exchange
+    constraint
   - A conserved reference-level scalar invariant along any adiabatic/isentropic trajectory
-  - A discrete-class prediction with accuracy bounded by class-imbalance ratio and feature representativeness
+  - A discrete-class prediction with accuracy bounded by class-imbalance ratio and
+    feature representativeness
   conflicts_with:
-  - Systems where the no-exchange (adiabatic) constraint is violated by internal source/sink terms (e.g.,
-    latent heat release)
-  - Tasks requiring temporal dependency modeling in sequential data (KNN on summary statistics discards
-    ordering)
-  - Regimes with severe class imbalance where minority-class accuracy is the primary objective
+  - Systems where the no-exchange (adiabatic) constraint is violated by internal source/sink
+    terms (e.g., latent heat release)
+  - Tasks requiring temporal dependency modeling in sequential data (KNN on summary
+    statistics discards ordering)
+  - Regimes with severe class imbalance where minority-class accuracy is the primary
+    objective
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a coupled multivariate prediction problem into a closed-form analytical sub-problem
-    governed by a conserved invariant under a no-exchange constraint, and a residual sub-problem (outputs
-    the analytical framework cannot reach) solved by a supervised discrete classifier on preprocessed
-    statistical features.
+  abstract_form: 'Decompose a coupled multivariate prediction problem into a closed-form
+    analytical sub-problem governed by a conserved invariant under a no-exchange constraint,
+    and a residual sub-problem (outputs the analytical framework cannot reach) solved
+    by a supervised discrete classifier on preprocessed statistical features.
 
     '
-  before_state: 'A multivariate system whose state variables are coupled through both an analytically
-    tractable constraint (yielding exact relations between a subset of variables) and an analytically
-    intractable regime (governing remaining variables), with no unified method to predict all outputs.
+  before_state: 'A multivariate system whose state variables are coupled through both
+    an analytically tractable constraint (yielding exact relations between a subset
+    of variables) and an analytically intractable regime (governing remaining variables),
+    with no unified method to predict all outputs.
 
     '
-  obstacle: 'The closed-form analytical relation is exact but narrow — it determines only a subset of
-    state variables and cannot reach outputs governed by higher-order or microphysical processes; purely
-    data-driven methods lack physical grounding and risk violating the exact constraint.
+  obstacle: 'The closed-form analytical relation is exact but narrow — it determines
+    only a subset of state variables and cannot reach outputs governed by higher-order
+    or microphysical processes; purely data-driven methods lack physical grounding
+    and risk violating the exact constraint.
 
     '
-  transformation: '(1) Identify a conserved scalar (potential temperature) from the no-exchange constraint,
-    yielding an exact exponentiated relation between two state variables. (2) For the residual outputs
-    unreachable by the analytical relation, construct a supervised classifier trained on statistical summaries
-    (mean, standard deviation, principal components) of the multivariate input to predict discrete target
-    categories.
+  transformation: '(1) Identify a conserved scalar (potential temperature) from the
+    no-exchange constraint, yielding an exact exponentiated relation between two state
+    variables. (2) For the residual outputs unreachable by the analytical relation,
+    construct a supervised classifier trained on statistical summaries (mean, standard
+    deviation, principal components) of the multivariate input to predict discrete
+    target categories.
 
     '
-  invariant_exploited: 'A scalar quantity constructed from two coupled state variables raised to a constant
-    exponent is conserved along all trajectories satisfying the no-exchange constraint (dΦ/dz = 0), providing
-    an exact algebraic bridge between those variables independent of path.
+  invariant_exploited: 'A scalar quantity constructed from two coupled state variables
+    raised to a constant exponent is conserved along all trajectories satisfying the
+    no-exchange constraint (dΦ/dz = 0), providing an exact algebraic bridge between
+    those variables independent of path.
 
     '
-  cost_paid: 'The analytical sub-problem assumes constant specific heat and ideal-gas behavior, breaking
-    when internal source terms (latent heat) modify the effective exponent; the ML sub-problem pays in
-    sample complexity, suffers accuracy degradation under class imbalance, and discards temporal ordering
-    by reducing time-series to static feature vectors.
+  cost_paid: 'The analytical sub-problem assumes constant specific heat and ideal-gas
+    behavior, breaking when internal source terms (latent heat) modify the effective
+    exponent; the ML sub-problem pays in sample complexity, suffers accuracy degradation
+    under class imbalance, and discards temporal ordering by reducing time-series
+    to static feature vectors.
 
     '
   preconditions:
-  - A no-exchange (adiabatic/isentropic) constraint holds for the analytically tractable subset of variables
-  - The exponentiated relation between two state variables involves a constant ratio of system-specific
-    parameters
-  - Labeled training data exist for the residual sub-problem with sufficient coverage of each discrete
-    target category
-  - Feature preprocessing (statistical or PCA-based) can compress raw multivariate input into a fixed-length
-    representation suitable for distance-based classification
+  - A no-exchange (adiabatic/isentropic) constraint holds for the analytically tractable
+    subset of variables
+  - The exponentiated relation between two state variables involves a constant ratio
+    of system-specific parameters
+  - Labeled training data exist for the residual sub-problem with sufficient coverage
+    of each discrete target category
+  - Feature preprocessing (statistical or PCA-based) can compress raw multivariate
+    input into a fixed-length representation suitable for distance-based classification
   failure_modes:
-  - Internal source/sink terms (e.g., phase-change latent heat) violate the no-exchange assumption, invalidating
-    the conserved scalar and the closed-form relation
-  - Class imbalance in the residual sub-problem causes majority-class dominance in accuracy metrics, masking
-    poor minority-class performance
-  - Spatial complexity exceeds single-point representativeness, making local feature vectors insufficient
-    for classification
-  - Temporal dependencies in sequential data are lost when time-series are reduced to static statistical
-    summaries
+  - Internal source/sink terms (e.g., phase-change latent heat) violate the no-exchange
+    assumption, invalidating the conserved scalar and the closed-form relation
+  - Class imbalance in the residual sub-problem causes majority-class dominance in
+    accuracy metrics, masking poor minority-class performance
+  - Spatial complexity exceeds single-point representativeness, making local feature
+    vectors insufficient for classification
+  - Temporal dependencies in sequential data are lost when time-series are reduced
+    to static statistical summaries
 sources:
 - id: ARXIV-2006.16162
   title: A didactic approach to the Machine Learning application to weather forecast
@@ -182,6 +200,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

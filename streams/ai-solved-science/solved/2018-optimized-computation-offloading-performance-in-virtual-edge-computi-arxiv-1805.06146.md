@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1805.06146
 kind: solved_problem
-title: Optimized Computation Offloading Performance in Virtual Edge Computing Systems via Deep Reinforcement
-  Learning
+title: Optimized Computation Offloading Performance in Virtual Edge Computing Systems
+  via Deep Reinforcement Learning
 year: 2018
 streams:
 - ai-solved-science
@@ -13,129 +13,151 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: bb298316afd265fb83db8dee6670e4323d90d2765ccbd9eeeaa8c0b9ffabf928
-one_sentence_insight: Decomposing the Q-function across base stations lets a double DQN learn optimal
-  stochastic offloading policies without any prior knowledge of network dynamics.
-the_trick: The utility function in the offloading problem has an additive structure across base station
-  choices, so the joint Q-function can be factored into independent per-BS sub-Q-functions. Each sub-network
-  learns the value of routing through a single base station, collapsing the combinatorially exploding
-  joint action space into tractable independent sub-problems that a double DQN can approximate efficiently.
-counterfactual: Without the Q-function decomposition, the joint action space (BS selection × energy allocation
-  across all base stations) grows combinatorially, and a monolithic DQN cannot converge in the ultra-dense
-  sliced RAN setting. The state-action dimensionality becomes infeasible for any single neural network
-  to represent.
+one_sentence_insight: Decomposing the Q-function across base stations lets a double
+  DQN learn optimal stochastic offloading policies without any prior knowledge of
+  network dynamics.
+the_trick: The utility function in the offloading problem has an additive structure
+  across base station choices, so the joint Q-function can be factored into independent
+  per-BS sub-Q-functions. Each sub-network learns the value of routing through a single
+  base station, collapsing the combinatorially exploding joint action space into tractable
+  independent sub-problems that a double DQN can approximate efficiently.
+counterfactual: Without the Q-function decomposition, the joint action space (BS selection
+  × energy allocation across all base stations) grows combinatorially, and a monolithic
+  DQN cannot converge in the ultra-dense sliced RAN setting. The state-action dimensionality
+  becomes infeasible for any single neural network to represent.
 enabling_conditions:
-- The utility function must have an additive structure across base station choices (no inter-BS coupling).
+- The utility function must have an additive structure across base station choices
+  (no inter-BS coupling).
 - Energy allocation must be separable from BS selection so sub-problems remain independent.
-- A single representative mobile user (no resource contention from competing users sharing bandwidth).
+- A single representative mobile user (no resource contention from competing users
+  sharing bandwidth).
 problem_structure:
-  objects: A Markov decision process whose state encodes task queue length, energy queue length, and channel
-    gains to all available base stations; joint actions select a base station (or local execution) and
-    an energy allocation.
+  objects: A Markov decision process whose state encodes task queue length, energy
+    queue length, and channel gains to all available base stations; joint actions
+    select a base station (or local execution) and an energy allocation.
   unknown: The optimal stochastic policy mapping system state to a joint offloading-and-energy-allocation
     action that maximizes long-term utility.
-  constraints: Tasks arrive stochastically; channel gains vary over time; energy is replenished via wireless
-    charging and stored in an energy queue; decisions must be made at every epoch without a priori knowledge
-    of transition probabilities or channel statistics.
-  objective: Maximize long-term expected utility (reward from reduced latency minus energy cost) over
-    the infinite-horizon stochastic offloading process.
-  regime: Ultra-dense virtualized sliced RAN with multiple base stations, time-varying channels, and stochastic
-    task arrivals—operating in a continuous high-dimensional state space where tabular methods are infeasible.
-  invariants: The additive decomposition of utility across base stations is the key structural invariant;
-    energy allocation is separable from BS selection, preserving independence of per-BS sub-problems.
+  constraints: Tasks arrive stochastically; channel gains vary over time; energy is
+    replenished via wireless charging and stored in an energy queue; decisions must
+    be made at every epoch without a priori knowledge of transition probabilities
+    or channel statistics.
+  objective: Maximize long-term expected utility (reward from reduced latency minus
+    energy cost) over the infinite-horizon stochastic offloading process.
+  regime: Ultra-dense virtualized sliced RAN with multiple base stations, time-varying
+    channels, and stochastic task arrivals—operating in a continuous high-dimensional
+    state space where tabular methods are infeasible.
+  invariants: The additive decomposition of utility across base stations is the key
+    structural invariant; energy allocation is separable from BS selection, preserving
+    independence of per-BS sub-problems.
 failed_attempts:
 - approach: One-shot optimization for computation offloading
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Previous computation offloading designs were mostly based on one-shot optimization and
-    failed to characterize long-term performance under dynamic conditions with time-varying channels and
-    stochastic task arrivals.
+  why_it_failed: Previous computation offloading designs were mostly based on one-shot
+    optimization and failed to characterize long-term performance under dynamic conditions
+    with time-varying channels and stochastic task arrivals.
   span: s:019
-- approach: MDP-based approaches requiring a priori statistical knowledge (Liu et al.)
+- approach: MDP-based approaches requiring a priori statistical knowledge (Liu et
+    al.)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: MDP-based approaches required a priori statistical knowledge of channel quality variations
-    and task arrival distributions, which is unavailable in practice in real wireless environments.
+  why_it_failed: MDP-based approaches required a priori statistical knowledge of channel
+    quality variations and task arrival distributions, which is unavailable in practice
+    in real wireless environments.
   span: s:021
 - approach: Lyapunov optimization techniques
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Lyapunov optimization techniques also required distributional assumptions about the environment,
-    making them inapplicable when the true channel and arrival statistics are unknown.
+  why_it_failed: Lyapunov optimization techniques also required distributional assumptions
+    about the environment, making them inapplicable when the true channel and arrival
+    statistics are unknown.
   span: s:022
 - approach: Conventional reinforcement learning (tabular Q-learning, standard DQN)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: In an ultra-dense sliced RAN with multiple base stations, the state space explodes and
-    the joint action space—choosing which BS to offload through and how many energy units to allocate—compounds
-    this dimensional explosion, rendering naive deep RL approaches unable to converge.
+  why_it_failed: In an ultra-dense sliced RAN with multiple base stations, the state
+    space explodes and the joint action space—choosing which BS to offload through
+    and how many energy units to allocate—compounds this dimensional explosion, rendering
+    naive deep RL approaches unable to converge.
   span: s:024
 operator_interface:
   requires:
-  - A sequential decision problem whose joint action space factors into independent per-component sub-spaces
+  - A sequential decision problem whose joint action space factors into independent
+    per-component sub-spaces
   - A utility or reward function with additive structure across those components
-  - A finite or discretizable state space encodable as a fixed-length vector for neural approximation
+  - A finite or discretizable state space encodable as a fixed-length vector for neural
+    approximation
   - Observable reward and transition signals (no transition model required)
   produces:
   - A learned stochastic policy mapping state vectors to per-component action distributions
   - Per-component sub-Q-functions whose sum equals the joint Q-function
   - Convergence guarantees for the joint policy under additive decomposition
   conflicts_with:
-  - Inter-component coupling in the reward function (e.g., shared resource constraints across sub-spaces)
-  - Continuous or combinatorially exploding per-component action spaces that defeat discretization
-  - Multi-agent settings where one agent's action alters another agent's reward, breaking additivity
+  - Inter-component coupling in the reward function (e.g., shared resource constraints
+    across sub-spaces)
+  - Continuous or combinatorially exploding per-component action spaces that defeat
+    discretization
+  - Multi-agent settings where one agent's action alters another agent's reward, breaking
+    additivity
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a joint Q-function over a combinatorial action space into independent per-component
-    sub-Q-functions by exploiting additive structure in the reward, then approximate each sub-function
-    with a separate neural network to reduce the effective action space from exponential to linear in
-    the number of components.
+  abstract_form: 'Decompose a joint Q-function over a combinatorial action space into
+    independent per-component sub-Q-functions by exploiting additive structure in
+    the reward, then approximate each sub-function with a separate neural network
+    to reduce the effective action space from exponential to linear in the number
+    of components.
 
     '
-  before_state: 'A sequential decision problem with a joint action space formed as a Cartesian product
-    of per-component sub-spaces, where the total number of joint actions grows combinatorially with the
-    number of components, and no analytical model of the environment dynamics is available.
+  before_state: 'A sequential decision problem with a joint action space formed as
+    a Cartesian product of per-component sub-spaces, where the total number of joint
+    actions grows combinatorially with the number of components, and no analytical
+    model of the environment dynamics is available.
 
     '
-  obstacle: 'The joint action space explodes combinatorially, making tabular or monolithic neural Q-learning
-    infeasible; additionally, model-based approaches require a priori distributional knowledge of the
-    environment that is unavailable in practice.
+  obstacle: 'The joint action space explodes combinatorially, making tabular or monolithic
+    neural Q-learning infeasible; additionally, model-based approaches require a priori
+    distributional knowledge of the environment that is unavailable in practice.
 
     '
-  transformation: 'Factor the joint Q-function Q(s, a_1, ..., a_n) into a sum of per-component sub-Q-functions
-    Q_i(s_i, a_i) by exploiting the additive decomposition of the utility function across components,
-    then approximate each sub-Q-function independently with a double DQN network, reducing the effective
-    action space from O(|A_1| × ... × |A_n|) to O(|A_1| + ... + |A_n|).
+  transformation: 'Factor the joint Q-function Q(s, a_1, ..., a_n) into a sum of per-component
+    sub-Q-functions Q_i(s_i, a_i) by exploiting the additive decomposition of the
+    utility function across components, then approximate each sub-Q-function independently
+    with a double DQN network, reducing the effective action space from O(|A_1| ×
+    ... × |A_n|) to O(|A_1| + ... + |A_n|).
 
     '
-  invariant_exploited: 'Additive separability of the utility/reward function across action-space components:
-    U(a_1, ..., a_n) = Σ_i U_i(a_i), which implies the joint Q-function decomposes as a sum of per-component
-    Q-functions, each depending only on its own action component and a restricted state view.
+  invariant_exploited: 'Additive separability of the utility/reward function across
+    action-space components: U(a_1, ..., a_n) = Σ_i U_i(a_i), which implies the joint
+    Q-function decomposes as a sum of per-component Q-functions, each depending only
+    on its own action component and a restricted state view.
 
     '
-  cost_paid: 'Exact decomposition is lost when inter-component coupling exists in the reward; each sub-network
-    must be trained and maintained separately, increasing the number of parameters and training loops;
-    the decomposition assumes a specific additive structure that must be verified or designed into the
-    problem formulation.
+  cost_paid: 'Exact decomposition is lost when inter-component coupling exists in
+    the reward; each sub-network must be trained and maintained separately, increasing
+    the number of parameters and training loops; the decomposition assumes a specific
+    additive structure that must be verified or designed into the problem formulation.
 
     '
   preconditions:
-  - The reward or utility function must be additively separable across action-space components (no cross-component
-    interaction terms)
+  - The reward or utility function must be additively separable across action-space
+    components (no cross-component interaction terms)
   - Each component's action space must be small enough for per-component neural approximation
-  - The state can be partitioned or projected into per-component sub-states without losing decision-relevant
-    information
+  - The state can be partitioned or projected into per-component sub-states without
+    losing decision-relevant information
   - Reward and transition signals are observable online (model-free setting)
   failure_modes:
-  - Inter-component coupling in the reward (e.g., shared bandwidth or resource contention) breaks the
-    additive decomposition, causing the sum-of-sub-Q approximation to diverge from the true joint Q-function
-  - Multi-agent competition for shared resources reintroduces coupling through resource contention, invalidating
-    the independence assumption
-  - If per-component action spaces are themselves combinatorially large, the linear reduction is insufficient
-    and each sub-network still faces intractable action spaces
+  - Inter-component coupling in the reward (e.g., shared bandwidth or resource contention)
+    breaks the additive decomposition, causing the sum-of-sub-Q approximation to diverge
+    from the true joint Q-function
+  - Multi-agent competition for shared resources reintroduces coupling through resource
+    contention, invalidating the independence assumption
+  - If per-component action spaces are themselves combinatorially large, the linear
+    reduction is insufficient and each sub-network still faces intractable action
+    spaces
 sources:
 - id: ARXIV-1805.06146
-  title: Optimized Computation Offloading Performance in Virtual Edge Computing Systems via Deep Reinforcement
-    Learning
+  title: Optimized Computation Offloading Performance in Virtual Edge Computing Systems
+    via Deep Reinforcement Learning
   url: https://arxiv.org/abs/1805.06146
 solves:
 - P-optimized-computation-offloading-performance-in-virtual-
@@ -179,6 +201,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

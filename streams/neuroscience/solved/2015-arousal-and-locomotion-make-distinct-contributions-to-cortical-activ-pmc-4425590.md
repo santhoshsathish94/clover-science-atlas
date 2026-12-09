@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4425590
 kind: solved_problem
-title: Arousal and Locomotion Make Distinct Contributions to Cortical Activity Patterns and Visual Encoding
+title: Arousal and Locomotion Make Distinct Contributions to Cortical Activity Patterns
+  and Visual Encoding
 year: 2015
 streams:
 - neuroscience
@@ -12,132 +13,155 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9fb65a850c2e4e52f2f5dccf7ff69855e1ec24bcd2f995d6ed7d613a4a1fe2c6
-one_sentence_insight: Arousal suppresses spontaneous cortical firing and sharpens visual encoding, while
-  locomotion independently drives anticipatory and movement-related firing increases in mouse V1.
-the_trick: Exploit the natural temporal offset between pupil dilation (arousal proxy) and locomotion onset/offset
-  — pupil diameter rises before movement begins and stays elevated for ~40 s after it stops — creating
-  epochs where arousal and locomotion occur together, separately, or not at all. Subdivide post-locomotion
-  quiescence into early, middle, and late windows to track arousal decay without motor confounds, then
-  causally induce arousal via air puffs during quiescence to confirm independence.
-counterfactual: Without the temporal dissociation between pupil dilation and locomotion, the confound
-  between motor feedback and neuromodulatory arousal would remain unresolvable, and the suppressive effect
-  of arousal on spontaneous firing would be invisible because it is masked by locomotion-driven firing
-  increases.
+one_sentence_insight: Arousal suppresses spontaneous cortical firing and sharpens
+  visual encoding, while locomotion independently drives anticipatory and movement-related
+  firing increases in mouse V1.
+the_trick: Exploit the natural temporal offset between pupil dilation (arousal proxy)
+  and locomotion onset/offset — pupil diameter rises before movement begins and stays
+  elevated for ~40 s after it stops — creating epochs where arousal and locomotion
+  occur together, separately, or not at all. Subdivide post-locomotion quiescence
+  into early, middle, and late windows to track arousal decay without motor confounds,
+  then causally induce arousal via air puffs during quiescence to confirm independence.
+counterfactual: Without the temporal dissociation between pupil dilation and locomotion,
+  the confound between motor feedback and neuromodulatory arousal would remain unresolvable,
+  and the suppressive effect of arousal on spontaneous firing would be invisible because
+  it is masked by locomotion-driven firing increases.
 enabling_conditions:
-- Natural temporal offset between pupil dilation and locomotion onset/offset (~40 s post-locomotion arousal
-  window)
-- Simultaneous single-unit and LFP recordings from layers 2–6 of V1 with continuous pupil monitoring
+- Natural temporal offset between pupil dilation and locomotion onset/offset (~40
+  s post-locomotion arousal window)
+- Simultaneous single-unit and LFP recordings from layers 2–6 of V1 with continuous
+  pupil monitoring
 - Causal air-puff manipulation to independently induce arousal without locomotion
-- Head-fixed running wheel preparation enabling precise locomotion detection and controlled arousal induction
+- Head-fixed running wheel preparation enabling precise locomotion detection and controlled
+  arousal induction
 problem_structure:
-  objects: Simultaneously recorded single-unit firing rates (RS and FS populations), local field potentials
-    (LFP power spectra), pupil diameter (continuous arousal proxy), and wheel speed (locomotion proxy)
-    from mouse primary visual cortex (V1) across defined behavioral epochs.
-  unknown: The independent causal contributions of arousal versus locomotion to cortical firing rate changes,
-    LFP spectral shifts, and visual encoding quality (SNR and noise correlations).
-  constraints: Locomotion and arousal are temporally correlated at transition points; neurons fire in
-    anticipation of speed changes creating nonlinear speed-firing relationships; linear regression with
-    lagged terms cannot fully resolve the confound; only male wild-type mice aged 4–6 months used.
-  objective: Causally dissociate arousal-driven from locomotion-driven cortical effects on firing rates,
-    oscillatory power, and visual encoding fidelity in V1.
-  regime: In vivo mouse V1, head-fixed running paradigm, single-unit and LFP recordings across quiescent,
-    arousal-only, locomotion-only, and combined epochs.
-  invariants: Pupil diameter remains a monotonic proxy for arousal level across all behavioral states;
-    the temporal offset between pupil dilation and locomotion is consistent; the SNRI formula (FR_stim
-    − FR_ITI)/(FR_stim + FR_ITI) is bounded in [−1, +1] and increases when stimulus-driven firing rises
-    and spontaneous firing falls.
+  objects: Simultaneously recorded single-unit firing rates (RS and FS populations),
+    local field potentials (LFP power spectra), pupil diameter (continuous arousal
+    proxy), and wheel speed (locomotion proxy) from mouse primary visual cortex (V1)
+    across defined behavioral epochs.
+  unknown: The independent causal contributions of arousal versus locomotion to cortical
+    firing rate changes, LFP spectral shifts, and visual encoding quality (SNR and
+    noise correlations).
+  constraints: Locomotion and arousal are temporally correlated at transition points;
+    neurons fire in anticipation of speed changes creating nonlinear speed-firing
+    relationships; linear regression with lagged terms cannot fully resolve the confound;
+    only male wild-type mice aged 4–6 months used.
+  objective: Causally dissociate arousal-driven from locomotion-driven cortical effects
+    on firing rates, oscillatory power, and visual encoding fidelity in V1.
+  regime: In vivo mouse V1, head-fixed running paradigm, single-unit and LFP recordings
+    across quiescent, arousal-only, locomotion-only, and combined epochs.
+  invariants: Pupil diameter remains a monotonic proxy for arousal level across all
+    behavioral states; the temporal offset between pupil dilation and locomotion is
+    consistent; the SNRI formula (FR_stim − FR_ITI)/(FR_stim + FR_ITI) is bounded
+    in [−1, +1] and increases when stimulus-driven firing rises and spontaneous firing
+    falls.
 failed_attempts:
 - approach: Epoch-based comparison of quiescent versus locomotion states
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Simply comparing inactive versus active behavioral states could not distinguish whether
-    elevated firing during locomotion reflected motor planning, visual-motor integration, or neuromodulatory
-    arousal effects, because locomotion and arousal are consistently correlated at transition points.
+  why_it_failed: Simply comparing inactive versus active behavioral states could not
+    distinguish whether elevated firing during locomotion reflected motor planning,
+    visual-motor integration, or neuromodulatory arousal effects, because locomotion
+    and arousal are consistently correlated at transition points.
   span: s:005
 - approach: Linear regression model Activity(t) = a₁·speed(t) + a₂·pupil_diameter(t)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Neurons fire in anticipation of speed changes, creating a nonlinear relationship between
-    locomotion speed and firing rate that a linear model cannot capture, making the two predictors statistically
-    inseparable.
+  why_it_failed: Neurons fire in anticipation of speed changes, creating a nonlinear
+    relationship between locomotion speed and firing rate that a linear model cannot
+    capture, making the two predictors statistically inseparable.
   span: s:035
-- approach: Adding lagged terms to the linear regression (summing across various lags s)
+- approach: Adding lagged terms to the linear regression (summing across various lags
+    s)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Adding lagged terms only coarsens time resolution without fully resolving the confound
-    between arousal and locomotion, leaving the nonlinear anticipatory firing relationship unresolved.
+  why_it_failed: Adding lagged terms only coarsens time resolution without fully resolving
+    the confound between arousal and locomotion, leaving the nonlinear anticipatory
+    firing relationship unresolved.
   span: s:035
 - approach: Noradrenergic and cholinergic pharmacological manipulations to mimic arousal
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: These manipulations replicated locomotion-associated cortical changes without motor output,
-    suggesting arousal as a confound, but no study had causally dissociated the two factors within the
-    same preparation using a naturalistic arousal proxy.
+  why_it_failed: These manipulations replicated locomotion-associated cortical changes
+    without motor output, suggesting arousal as a confound, but no study had causally
+    dissociated the two factors within the same preparation using a naturalistic arousal
+    proxy.
   span: s:005
 operator_interface:
   requires:
-  - Two or more candidate confounded state variables whose temporal dynamics are measurably distinct (different
-    onset/offset kinetics)
-  - A continuous proxy signal for at least one confounded variable enabling epoch-level tracking
+  - Two or more candidate confounded state variables whose temporal dynamics are measurably
+    distinct (different onset/offset kinetics)
+  - A continuous proxy signal for at least one confounded variable enabling epoch-level
+    tracking
   - Sufficient temporal resolution to detect sub-epoch dissociation windows
   produces:
   - Causal attribution of observed effects to each confounded variable independently
-  - Isolated epochs where each variable is active while the other is quiescent, enabling single-factor
-    causal tests
+  - Isolated epochs where each variable is active while the other is quiescent, enabling
+    single-factor causal tests
   conflicts_with:
-  - When the two confounded variables share identical temporal kinetics (zero dissociation window)
-  - When the proxy signal for one variable is itself driven by the other variable's activity
+  - When the two confounded variables share identical temporal kinetics (zero dissociation
+    window)
+  - When the proxy signal for one variable is itself driven by the other variable's
+    activity
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Exploit a measurable temporal offset between two correlated confounded processes to
-    create natural dissociation epochs, then apply an independent causal perturbation to one process in
-    isolation, enabling attribution of observed effects to each process separately.
+  abstract_form: 'Exploit a measurable temporal offset between two correlated confounded
+    processes to create natural dissociation epochs, then apply an independent causal
+    perturbation to one process in isolation, enabling attribution of observed effects
+    to each process separately.
 
     '
-  before_state: 'Two processes (A, B) are consistently co-active with correlated onset/offset times; their
-    individual contributions to an observed outcome cannot be separated by epoch-based comparison alone.
+  before_state: 'Two processes (A, B) are consistently co-active with correlated onset/offset
+    times; their individual contributions to an observed outcome cannot be separated
+    by epoch-based comparison alone.
 
     '
-  obstacle: 'Temporal confounding: A and B are correlated at transition boundaries, and the outcome variable
-    responds nonlinearly to at least one of them, making linear or lagged regression models insufficient
-    to disentangle their effects.
+  obstacle: 'Temporal confounding: A and B are correlated at transition boundaries,
+    and the outcome variable responds nonlinearly to at least one of them, making
+    linear or lagged regression models insufficient to disentangle their effects.
 
     '
-  transformation: '(1) Identify a measurable temporal offset in the dynamics of A vs B (e.g., A rises
-    before B and decays after B stops), creating epochs where A is active without B. (2) Subdivide post-B
-    quiescence into graded sub-epochs to track A''s decay. (3) Independently perturb A during B-quiescent
-    epochs via an external stimulus, confirming causal direction.
+  transformation: '(1) Identify a measurable temporal offset in the dynamics of A
+    vs B (e.g., A rises before B and decays after B stops), creating epochs where
+    A is active without B. (2) Subdivide post-B quiescence into graded sub-epochs
+    to track A''s decay. (3) Independently perturb A during B-quiescent epochs via
+    an external stimulus, confirming causal direction.
 
     '
-  invariant_exploited: 'The temporal offset (A leads B at onset, A lags B at offset) is a structural asymmetry
-    in the dynamics of the two processes that persists even when their amplitudes are correlated, providing
-    a natural instrumental variable for causal separation.
+  invariant_exploited: 'The temporal offset (A leads B at onset, A lags B at offset)
+    is a structural asymmetry in the dynamics of the two processes that persists even
+    when their amplitudes are correlated, providing a natural instrumental variable
+    for causal separation.
 
     '
-  cost_paid: 'Requires a continuous, high-temporal-resolution proxy for at least one confounded variable;
-    the dissociation window is finite (limited by the temporal offset magnitude); the external perturbation
-    used for causal confirmation may not fully replicate the natural perturbation''s magnitude or downstream
-    effects.
+  cost_paid: 'Requires a continuous, high-temporal-resolution proxy for at least one
+    confounded variable; the dissociation window is finite (limited by the temporal
+    offset magnitude); the external perturbation used for causal confirmation may
+    not fully replicate the natural perturbation''s magnitude or downstream effects.
 
     '
   preconditions:
-  - Two confounded processes must have measurably different temporal kinetics (different onset/offset
-    profiles)
-  - A continuous proxy signal must exist for at least one process to define dissociation epochs
-  - The outcome variable must be measurable at sufficient temporal resolution to resolve epoch-level differences
-  - An independent means of perturbing one process without the other must be available for causal confirmation
+  - Two confounded processes must have measurably different temporal kinetics (different
+    onset/offset profiles)
+  - A continuous proxy signal must exist for at least one process to define dissociation
+    epochs
+  - The outcome variable must be measurable at sufficient temporal resolution to resolve
+    epoch-level differences
+  - An independent means of perturbing one process without the other must be available
+    for causal confirmation
   failure_modes:
-  - If the two processes share identical temporal dynamics (no dissociation window exists), the method
-    cannot separate them
-  - If the external perturbation only partially replicates the natural perturbation's effects, causal
-    attribution remains incomplete
-  - If the proxy signal for one variable is itself influenced by the other variable, the dissociation
-    epochs are contaminated
-  - If the outcome variable has long-lasting residual effects from the confounded period, post-dissociation
-    epochs are not clean baselines
+  - If the two processes share identical temporal dynamics (no dissociation window
+    exists), the method cannot separate them
+  - If the external perturbation only partially replicates the natural perturbation's
+    effects, causal attribution remains incomplete
+  - If the proxy signal for one variable is itself influenced by the other variable,
+    the dissociation epochs are contaminated
+  - If the outcome variable has long-lasting residual effects from the confounded
+    period, post-dissociation epochs are not clean baselines
 sources:
 - id: PMC-4425590
-  title: Arousal and Locomotion Make Distinct Contributions to Cortical Activity Patterns and Visual Encoding
+  title: Arousal and Locomotion Make Distinct Contributions to Cortical Activity Patterns
+    and Visual Encoding
   url: https://doi.org/10.1016/j.neuron.2015.03.028
 solves:
 - P-arousal-and-locomotion-make-distinct-contributions-to-co
@@ -178,6 +202,7 @@ provenance:
     exec_on: eng-09
     box: BoxC
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

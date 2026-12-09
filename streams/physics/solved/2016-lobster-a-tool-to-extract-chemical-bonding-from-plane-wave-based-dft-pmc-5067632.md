@@ -12,150 +12,173 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 04a3af123690ddf9b0ef05616ff9c05e862a00b71e2580ca04ad6a68ed0a2311
-one_sentence_insight: LOBSTER projects delocalized plane-wave PAW wavefunctions onto minimal localized
-  Slater-type orbital bases via Löwdin orthonormalization, unlocking bond-resolved COOP and COHP analysis
-  for plane-wave DFT.
-the_trick: A transfer matrix is constructed between delocalized plane-wave representations and a carefully
-  chosen minimal basis of contracted Slater-type orbitals, with optional polarization functions added
-  where bonding demands them. Löwdin symmetric orthonormalization is then applied to both the projected
-  wavefunctions and the basis functions themselves, ensuring properly projected densities of states and
-  a reconstructed Hamiltonian matrix compatible with traditional COHP analysis.
-counterfactual: Without this projection, bond-analytical approaches such as COOP and COHP remain unavailable
-  in plane-wave frameworks because plane waves are delocalized by their very nature, leaving modern DFT
-  codes unable to extract chemical interactions between specific atom pairs from band-structure calculations.
+one_sentence_insight: LOBSTER projects delocalized plane-wave PAW wavefunctions onto
+  minimal localized Slater-type orbital bases via Löwdin orthonormalization, unlocking
+  bond-resolved COOP and COHP analysis for plane-wave DFT.
+the_trick: A transfer matrix is constructed between delocalized plane-wave representations
+  and a carefully chosen minimal basis of contracted Slater-type orbitals, with optional
+  polarization functions added where bonding demands them. Löwdin symmetric orthonormalization
+  is then applied to both the projected wavefunctions and the basis functions themselves,
+  ensuring properly projected densities of states and a reconstructed Hamiltonian
+  matrix compatible with traditional COHP analysis.
+counterfactual: Without this projection, bond-analytical approaches such as COOP and
+  COHP remain unavailable in plane-wave frameworks because plane waves are delocalized
+  by their very nature, leaving modern DFT codes unable to extract chemical interactions
+  between specific atom pairs from band-structure calculations.
 enabling_conditions:
-- Minimal auxiliary basis sets of contracted Slater-type orbitals must carry correct nodal behavior in
-  the core region to faithfully fit PAW wavefunctions.
-- Polarization functions (orthogonalized against existing same-azimuthal functions) must be added when
-  bonding involves orbitals absent from the free-atom configuration, e.g., 2p for beryllium.
-- Löwdin symmetric orthonormalization must be applied to both projected wavefunctions and basis functions
-  to guarantee properly projected densities of states and meaningful COHP correspondence.
-- Projection quality must be assessed with absolute spilling and RMSp metrics that prevent error cancellation
-  inherent in signed averaging.
+- Minimal auxiliary basis sets of contracted Slater-type orbitals must carry correct
+  nodal behavior in the core region to faithfully fit PAW wavefunctions.
+- Polarization functions (orthogonalized against existing same-azimuthal functions)
+  must be added when bonding involves orbitals absent from the free-atom configuration,
+  e.g., 2p for beryllium.
+- Löwdin symmetric orthonormalization must be applied to both projected wavefunctions
+  and basis functions to guarantee properly projected densities of states and meaningful
+  COHP correspondence.
+- Projection quality must be assessed with absolute spilling and RMSp metrics that
+  prevent error cancellation inherent in signed averaging.
 problem_structure:
-  objects: Delocalized one-electron Bloch wavefunctions and eigenvalues from plane-wave DFT (PAW formalism),
-    minimal localized Slater-type orbital basis functions, overlap and transfer matrices between delocalized
-    and localized representations, and the reconstructed coefficient and Hamiltonian matrices in the localized
-    basis.
-  unknown: The projected coefficient matrix and Hamiltonian matrix in a localized orbital basis, from
-    which bond-resolved quantities (pDOS, pCOOP, pCOHP, IpCOHP) can be computed to characterize chemical
-    bonding between specific atom pairs.
-  constraints: Plane-wave wavefunctions are delocalized by construction and cannot be directly partitioned
-    between atom pairs. Minimal basis sets are required by the analytic projection formalism, precluding
-    straightforward use of multi-ζ basis sets. Basis-set superposition error and counterintuitive orbital
-    mixing can inflate projected wavefunction norms above unity, breaking the spilling criterion.
-  objective: Minimize projection error (absolute spilling and RMSp) while reconstructing a Hamiltonian
-    matrix in a localized basis that faithfully reproduces chemical bonding information—specifically,
-    energy-resolved bond populations (COHP) and orbital overlap populations (COOP).
-  regime: Periodic solid-state systems computed with plane-wave DFT codes (VASP, ABINIT) using PAW pseudopotentials,
-    spanning from simple covalent semiconductors to intermetallics and two-dimensional surface structures,
-    at arbitrary atomic numbers where plane waves become impractical near-core.
-  invariants: The total electron density and band-structure eigenvalues from the original plane-wave calculation
-    are preserved; the projection is a change of representation, not a change of physics. The norm of
-    a perfectly projected wavefunction is bound to unity, and RMSp is bound to zero for an exact projection
-    independent of assumptions.
+  objects: Delocalized one-electron Bloch wavefunctions and eigenvalues from plane-wave
+    DFT (PAW formalism), minimal localized Slater-type orbital basis functions, overlap
+    and transfer matrices between delocalized and localized representations, and the
+    reconstructed coefficient and Hamiltonian matrices in the localized basis.
+  unknown: The projected coefficient matrix and Hamiltonian matrix in a localized
+    orbital basis, from which bond-resolved quantities (pDOS, pCOOP, pCOHP, IpCOHP)
+    can be computed to characterize chemical bonding between specific atom pairs.
+  constraints: Plane-wave wavefunctions are delocalized by construction and cannot
+    be directly partitioned between atom pairs. Minimal basis sets are required by
+    the analytic projection formalism, precluding straightforward use of multi-ζ basis
+    sets. Basis-set superposition error and counterintuitive orbital mixing can inflate
+    projected wavefunction norms above unity, breaking the spilling criterion.
+  objective: Minimize projection error (absolute spilling and RMSp) while reconstructing
+    a Hamiltonian matrix in a localized basis that faithfully reproduces chemical
+    bonding information—specifically, energy-resolved bond populations (COHP) and
+    orbital overlap populations (COOP).
+  regime: Periodic solid-state systems computed with plane-wave DFT codes (VASP, ABINIT)
+    using PAW pseudopotentials, spanning from simple covalent semiconductors to intermetallics
+    and two-dimensional surface structures, at arbitrary atomic numbers where plane
+    waves become impractical near-core.
+  invariants: The total electron density and band-structure eigenvalues from the original
+    plane-wave calculation are preserved; the projection is a change of representation,
+    not a change of physics. The norm of a perfectly projected wavefunction is bound
+    to unity, and RMSp is bound to zero for an exact projection independent of assumptions.
 failed_attempts:
 - approach: Direct use of plane-wave DFT wavefunctions for bond-analysis methods (COOP/COHP)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Plane waves are delocalized by their very nature, making bond-analytical approaches such
-    as COOP and COHP unavailable in plane-wave frameworks because these methods require partitioning electrons
-    or energies between specific atom pairs, which delocalized basis functions cannot provide.
+  why_it_failed: Plane waves are delocalized by their very nature, making bond-analytical
+    approaches such as COOP and COHP unavailable in plane-wave frameworks because
+    these methods require partitioning electrons or energies between specific atom
+    pairs, which delocalized basis functions cannot provide.
   span: s:004
-- approach: Tight-binding linear muffin-tin orbital atomic-sphere approximation (TB-LMTO-ASA) with localized
-    basis sets
+- approach: Tight-binding linear muffin-tin orbital atomic-sphere approximation (TB-LMTO-ASA)
+    with localized basis sets
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: While TB-LMTO-ASA uses localized basis sets compatible with COHP analysis, it cannot
-    handle densely packed systems such as intermetallics and is limited in scope compared to plane-wave
-    methods, restricting its applicability for modern computational materials science.
+  why_it_failed: While TB-LMTO-ASA uses localized basis sets compatible with COHP
+    analysis, it cannot handle densely packed systems such as intermetallics and is
+    limited in scope compared to plane-wave methods, restricting its applicability
+    for modern computational materials science.
   span: s:003
 - approach: Signed-averaging spilling metric for projection quality assessment
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Averaging signed deviations over multiple bands and k-points may lead to error cancellation
-    such that projection quality looks better than it actually is, because positive and negative deviations
-    offset each other, masking the true magnitude of projection error.
+  why_it_failed: Averaging signed deviations over multiple bands and k-points may
+    lead to error cancellation such that projection quality looks better than it actually
+    is, because positive and negative deviations offset each other, masking the true
+    magnitude of projection error.
   span: s:013
 - approach: Targeted analytic projection methods bound to minimal basis sets
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Targeted analytic methods are bound to minimal basis sets on purpose and hence prevent
-    using sophisticated multi-ζ basis sets easily, limiting the flexibility and accuracy of the localized
-    representation for systems requiring richer basis descriptions.
+  why_it_failed: Targeted analytic methods are bound to minimal basis sets on purpose
+    and hence prevent using sophisticated multi-ζ basis sets easily, limiting the
+    flexibility and accuracy of the localized representation for systems requiring
+    richer basis descriptions.
   span: s:017
 operator_interface:
   requires:
-  - A delocalized eigenstate representation (e.g., plane-wave Bloch functions) whose inner products with
-    a chosen localized auxiliary basis can be computed analytically
-  - A minimal auxiliary basis set of contracted primitive functions with correct nodal behavior in the
-    core region, plus optional polarization functions where bonding requires them
-  - A well-defined Fermi level and eigenvalue spectrum from a converged self-consistent calculation
+  - A delocalized eigenstate representation (e.g., plane-wave Bloch functions) whose
+    inner products with a chosen localized auxiliary basis can be computed analytically
+  - A minimal auxiliary basis set of contracted primitive functions with correct nodal
+    behavior in the core region, plus optional polarization functions where bonding
+    requires them
+  - A well-defined Fermi level and eigenvalue spectrum from a converged self-consistent
+    calculation
   produces:
-  - A reconstructed coefficient matrix and Hamiltonian matrix in the localized basis, enabling pairwise
-    bond-resolved density-of-states and energy-partitioning analysis
-  - Projection-quality diagnostics (absolute spilling, RMSp) that are immune to signed error cancellation
-    and bounded to zero under perfect projection
+  - A reconstructed coefficient matrix and Hamiltonian matrix in the localized basis,
+    enabling pairwise bond-resolved density-of-states and energy-partitioning analysis
+  - Projection-quality diagnostics (absolute spilling, RMSp) that are immune to signed
+    error cancellation and bounded to zero under perfect projection
   conflicts_with:
-  - Systems requiring multi-zeta or extended basis sets beyond minimal, since the analytic projection
-    formalism is deliberately bound to minimal bases
-  - Cases where the minimal basis lacks functions for orbitals actively involved in bonding (e.g., missing
-    polarization functions), causing spilling to remain large and bond analysis to be unreliable
+  - Systems requiring multi-zeta or extended basis sets beyond minimal, since the
+    analytic projection formalism is deliberately bound to minimal bases
+  - Cases where the minimal basis lacks functions for orbitals actively involved in
+    bonding (e.g., missing polarization functions), causing spilling to remain large
+    and bond analysis to be unreliable
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: non_bijective_basis_projection
   dimension_preserving: false
   bijective: false
-  abstract_form: 'Project a delocalized eigenstate representation onto a minimal localized auxiliary basis
-    via an analytically constructed transfer matrix, then apply symmetric orthonormalization to recover
-    a well-conditioned localized representation compatible with pairwise interaction analysis.
+  abstract_form: 'Project a delocalized eigenstate representation onto a minimal localized
+    auxiliary basis via an analytically constructed transfer matrix, then apply symmetric
+    orthonormalization to recover a well-conditioned localized representation compatible
+    with pairwise interaction analysis.
 
     '
-  before_state: 'A set of eigenstates expressed in a delocalized global basis (e.g., plane waves) that
-    satisfies translational symmetry but cannot be partitioned into atom-pair contributions, making any
-    localized interaction analysis structurally inaccessible.
+  before_state: 'A set of eigenstates expressed in a delocalized global basis (e.g.,
+    plane waves) that satisfies translational symmetry but cannot be partitioned into
+    atom-pair contributions, making any localized interaction analysis structurally
+    inaccessible.
 
     '
-  obstacle: 'The delocalized basis functions have global support, so any attempt to assign electron density
-    or energy to specific atom pairs requires decomposing a globally supported object into local contributions—a
-    decomposition that is not intrinsic to the basis and cannot be achieved by simple restriction or truncation.
+  obstacle: 'The delocalized basis functions have global support, so any attempt to
+    assign electron density or energy to specific atom pairs requires decomposing
+    a globally supported object into local contributions—a decomposition that is not
+    intrinsic to the basis and cannot be achieved by simple restriction or truncation.
 
     '
-  transformation: '(1) Construct a minimal auxiliary localized basis with correct nodal structure and
-    optional polarization functions. (2) Compute the overlap and transfer matrices between the delocalized
-    and localized representations analytically. (3) Apply Löwdin symmetric orthonormalization to the projected
-    functions to ensure proper normalization and symmetric partitioning. (4) Reconstruct the coefficient
+  transformation: '(1) Construct a minimal auxiliary localized basis with correct
+    nodal structure and optional polarization functions. (2) Compute the overlap and
+    transfer matrices between the delocalized and localized representations analytically.
+    (3) Apply Löwdin symmetric orthonormalization to the projected functions to ensure
+    proper normalization and symmetric partitioning. (4) Reconstruct the coefficient
     and Hamiltonian matrices in the localized basis for downstream pairwise analysis.
 
     '
-  invariant_exploited: 'The Löwdin symmetric orthonormalization preserves the symmetric (Hermitian) structure
-    of the overlap and Hamiltonian matrices while distributing the orthonormalization cost equally among
-    all basis functions, ensuring that the projected representation inherits the spectral properties of
-    the original delocalized representation without bias toward any particular basis function ordering.
+  invariant_exploited: 'The Löwdin symmetric orthonormalization preserves the symmetric
+    (Hermitian) structure of the overlap and Hamiltonian matrices while distributing
+    the orthonormalization cost equally among all basis functions, ensuring that the
+    projected representation inherits the spectral properties of the original delocalized
+    representation without bias toward any particular basis function ordering.
 
     '
-  cost_paid: 'The projection is restricted to a minimal auxiliary basis by design, precluding straightforward
-    use of multi-zeta or extended basis sets; projection quality degrades when the minimal basis lacks
-    functions for orbitals actively involved in bonding, requiring manual augmentation with polarization
-    functions; the transfer matrix construction adds a post-processing step whose cost scales with the
-    number of bands and basis functions.
+  cost_paid: 'The projection is restricted to a minimal auxiliary basis by design,
+    precluding straightforward use of multi-zeta or extended basis sets; projection
+    quality degrades when the minimal basis lacks functions for orbitals actively
+    involved in bonding, requiring manual augmentation with polarization functions;
+    the transfer matrix construction adds a post-processing step whose cost scales
+    with the number of bands and basis functions.
 
     '
   preconditions:
-  - The delocalized eigenstates must be available with sufficient information (coefficients, eigenvalues,
-    overlap integrals) to compute inner products with the auxiliary basis analytically
-  - A minimal auxiliary basis must be chosen that captures the correct nodal behavior in the core region
-    of each atomic species
-  - The self-consistent calculation must have converged to yield well-defined eigenvalues and a Fermi
-    level
+  - The delocalized eigenstates must be available with sufficient information (coefficients,
+    eigenvalues, overlap integrals) to compute inner products with the auxiliary basis
+    analytically
+  - A minimal auxiliary basis must be chosen that captures the correct nodal behavior
+    in the core region of each atomic species
+  - The self-consistent calculation must have converged to yield well-defined eigenvalues
+    and a Fermi level
   failure_modes:
-  - If the minimal basis lacks functions for orbitals that participate in bonding (e.g., missing polarization
-    functions for elements where sub-valence shells hybridize), the projection error remains large and
-    bond-resolved analysis becomes unreliable
-  - Signed averaging of projection error can mask true deviation through cancellation, leading to overconfident
-    quality assessment unless absolute-value metrics are used
-  - The method is limited to the specific delocalized-basis codes for which an interface exists; systems
-    computed in codes without a transfer-matrix interface cannot be processed
+  - If the minimal basis lacks functions for orbitals that participate in bonding
+    (e.g., missing polarization functions for elements where sub-valence shells hybridize),
+    the projection error remains large and bond-resolved analysis becomes unreliable
+  - Signed averaging of projection error can mask true deviation through cancellation,
+    leading to overconfident quality assessment unless absolute-value metrics are
+    used
+  - The method is limited to the specific delocalized-basis codes for which an interface
+    exists; systems computed in codes without a transfer-matrix interface cannot be
+    processed
 sources:
 - id: PMC-5067632
   title: 'LOBSTER: A tool to extract chemical bonding from plane‐wave based DFT'
@@ -199,6 +222,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

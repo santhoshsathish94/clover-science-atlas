@@ -12,118 +12,140 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f55070fd365e69b84463646ea9580e6e1d947e387498d70dfbee52edf0fcc5a0
-one_sentence_insight: A fusion category symmetry is anomaly-free exactly when its Drinfeld center admits
-  a magnetic Lagrangian algebra disjoint from the electric one.
-the_trick: Instead of constructing a fiber functor from the fusion category to Vec_C, the authors lift
-  the problem to the Drinfeld center Z[A], which describes a (2+1)D topological order, and then search
-  for a magnetic Lagrangian algebra L_m that intersects the electric Lagrangian algebra L_e only at the
-  vacuum. This converts an intractable algebraic functor problem into a bulk topological-order obstruction
-  detectable by counting bosons (anyon types with topological spin equal to one) in Z[A].
-counterfactual: Without the bulk-topological-order perspective, one must explicitly construct or rule
-  out fiber functors mapping the fusion category to Vec_C, a task described as far too detailed and in
-  general too difficult for practical anomaly detection. Many fusion categories with integral quantum
-  dimensions would remain unclassified.
+one_sentence_insight: A fusion category symmetry is anomaly-free exactly when its
+  Drinfeld center admits a magnetic Lagrangian algebra disjoint from the electric
+  one.
+the_trick: Instead of constructing a fiber functor from the fusion category to Vec_C,
+  the authors lift the problem to the Drinfeld center Z[A], which describes a (2+1)D
+  topological order, and then search for a magnetic Lagrangian algebra L_m that intersects
+  the electric Lagrangian algebra L_e only at the vacuum. This converts an intractable
+  algebraic functor problem into a bulk topological-order obstruction detectable by
+  counting bosons (anyon types with topological spin equal to one) in Z[A].
+counterfactual: Without the bulk-topological-order perspective, one must explicitly
+  construct or rule out fiber functors mapping the fusion category to Vec_C, a task
+  described as far too detailed and in general too difficult for practical anomaly
+  detection. Many fusion categories with integral quantum dimensions would remain
+  unclassified.
 enabling_conditions:
-- The fusion category A has a well-defined Drinfeld center Z[A] describable as a (2+1)D topological order.
-- The electric Lagrangian algebra L_e always exists and corresponds to spontaneous breaking of A.
-- Anomaly-freeness reduces to the existence of a magnetic Lagrangian algebra L_m with trivial intersection
-  L_e ∩ L_m = {1}.
-- Boson counting (topological spin θ = 1) provides a computable obstruction in abelian or near-abelian
-  centers.
+- The fusion category A has a well-defined Drinfeld center Z[A] describable as a (2+1)D
+  topological order.
+- The electric Lagrangian algebra L_e always exists and corresponds to spontaneous
+  breaking of A.
+- Anomaly-freeness reduces to the existence of a magnetic Lagrangian algebra L_m with
+  trivial intersection L_e ∩ L_m = {1}.
+- Boson counting (topological spin θ = 1) provides a computable obstruction in abelian
+  or near-abelian centers.
 problem_structure:
-  objects: Fusion category symmetries A in (1+1) dimensions, their Drinfeld centers Z[A] as (2+1)D topological
-    orders, Lagrangian algebras (L_e and L_m) within Z[A], anyon types with assigned topological spins
-    and quantum dimensions.
-  unknown: Whether a given fusion category symmetry A is anomalous or anomaly-free, equivalently whether
-    a magnetic Lagrangian algebra L_m exists in Z[A] intersecting L_e only at the vacuum.
-  constraints: Quantum dimensions d_a must be integers for anomaly-free categories. Lagrangian subgroups
-    must have order sqrt(|Z[A]|). Condensable anyons must be bosons (θ = 1). L_m must satisfy mutual statistics
-    and condensation constraints within Z[A].
-  objective: Determine a computable criterion (boson counting or Lagrangian algebra existence) that certifies
-    anomaly-freeness without requiring explicit fiber functor construction.
-  regime: (1+1)-dimensional quantum lattice systems with categorical (possibly non-invertible) symmetries;
-    the bulk is (2+1)D topological order.
-  invariants: Topological spins θ_a of anyons in Z[A], quantum dimensions d_a, fusion rules of A, the
-    total number of bosons in Z[A], and the intersection structure between L_e and candidate L_m.
+  objects: Fusion category symmetries A in (1+1) dimensions, their Drinfeld centers
+    Z[A] as (2+1)D topological orders, Lagrangian algebras (L_e and L_m) within Z[A],
+    anyon types with assigned topological spins and quantum dimensions.
+  unknown: Whether a given fusion category symmetry A is anomalous or anomaly-free,
+    equivalently whether a magnetic Lagrangian algebra L_m exists in Z[A] intersecting
+    L_e only at the vacuum.
+  constraints: Quantum dimensions d_a must be integers for anomaly-free categories.
+    Lagrangian subgroups must have order sqrt(|Z[A]|). Condensable anyons must be
+    bosons (θ = 1). L_m must satisfy mutual statistics and condensation constraints
+    within Z[A].
+  objective: Determine a computable criterion (boson counting or Lagrangian algebra
+    existence) that certifies anomaly-freeness without requiring explicit fiber functor
+    construction.
+  regime: (1+1)-dimensional quantum lattice systems with categorical (possibly non-invertible)
+    symmetries; the bulk is (2+1)D topological order.
+  invariants: Topological spins θ_a of anyons in Z[A], quantum dimensions d_a, fusion
+    rules of A, the total number of bosons in Z[A], and the intersection structure
+    between L_e and candidate L_m.
 failed_attempts:
 - approach: Explicit fiber functor construction from A to Vec_C
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Constructing a fiber functor requires specifying the full explicit data of a tensor functor
-    to Vec_C, which is computationally expensive and described as far too detailed and in general also
-    too difficult to serve as a practical anomaly detection method.
+  why_it_failed: Constructing a fiber functor requires specifying the full explicit
+    data of a tensor functor to Vec_C, which is computationally expensive and described
+    as far too detailed and in general also too difficult to serve as a practical
+    anomaly detection method.
   span: s:020
-- approach: Anomaly inflow from (2+1)D bulk gauge theory actions (invertible symmetry case)
+- approach: Anomaly inflow from (2+1)D bulk gauge theory actions (invertible symmetry
+    case)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The anomaly inflow picture relied on specific gauge theory realizations valid for invertible
-    symmetries and did not generalize to non-invertible fusion category symmetries where the bulk is a
-    non-abelian topological order.
+  why_it_failed: The anomaly inflow picture relied on specific gauge theory realizations
+    valid for invertible symmetries and did not generalize to non-invertible fusion
+    category symmetries where the bulk is a non-abelian topological order.
   span: s:005
-- approach: Direct search for symmetric gapped boundary via explicit construction of Z[A]
+- approach: Direct search for symmetric gapped boundary via explicit construction
+    of Z[A]
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Constructing the Drinfeld center Z[A] explicitly is technically challenging for general
-    fusion categories, making direct enumeration of symmetric boundary conditions intractable without
-    a bulk obstruction criterion.
+  why_it_failed: Constructing the Drinfeld center Z[A] explicitly is technically challenging
+    for general fusion categories, making direct enumeration of symmetric boundary
+    conditions intractable without a bulk obstruction criterion.
   span: s:021
 operator_interface:
   requires:
-  - A fusion category A with known fusion rules, F-symbols, and quantum dimensions d_a
-  - Ability to construct or characterize the Drinfeld center Z[A] as a modular tensor category
+  - A fusion category A with known fusion rules, F-symbols, and quantum dimensions
+    d_a
+  - Ability to construct or characterize the Drinfeld center Z[A] as a modular tensor
+    category
   - Identification of the electric Lagrangian algebra L_e in Z[A]
   produces:
   - Binary anomaly verdict (anomalous vs anomaly-free) for symmetry A
-  - If anomaly-free, a magnetic Lagrangian algebra L_m certifying the SPT boundary condition
+  - If anomaly-free, a magnetic Lagrangian algebra L_m certifying the SPT boundary
+    condition
   conflicts_with:
-  - Cases where Z[A] is non-abelian and boson counting alone is insufficient to determine Lagrangian algebra
-    existence
-  - Fusion categories where quantum dimensions are integral but the full M-symbol / boundary pentagon
-    data is unknown
+  - Cases where Z[A] is non-abelian and boson counting alone is insufficient to determine
+    Lagrangian algebra existence
+  - Fusion categories where quantum dimensions are integral but the full M-symbol
+    / boundary pentagon data is unknown
 operator_card:
   operator_class: dimensional_lifting
-  abstract_form: 'Lift a boundary algebraic structure to its Drinfeld center (a higher bulk topological
-    order), then detect an obstruction by checking whether two distinguished Lagrangian subalgebras in
-    the bulk can intersect trivially — reducing a boundary realizability question to a bulk counting problem.
+  abstract_form: 'Lift a boundary algebraic structure to its Drinfeld center (a higher
+    bulk topological order), then detect an obstruction by checking whether two distinguished
+    Lagrangian subalgebras in the bulk can intersect trivially — reducing a boundary
+    realizability question to a bulk counting problem.
 
     '
-  before_state: 'A fusion category A encoding a categorical symmetry, with known fusion rules and F-symbols
-    but no known realization as a symmetric gapped boundary condition.
+  before_state: 'A fusion category A encoding a categorical symmetry, with known fusion
+    rules and F-symbols but no known realization as a symmetric gapped boundary condition.
 
     '
-  obstacle: 'Determining whether A admits a symmetric gapped boundary (i.e., is anomaly-free) requires
-    either constructing an explicit fiber functor to Vec_C — computationally intractable for general A
-    — or checking quantum dimension integrality, which is blind to anomalies with all-integral dimensions.
+  obstacle: 'Determining whether A admits a symmetric gapped boundary (i.e., is anomaly-free)
+    requires either constructing an explicit fiber functor to Vec_C — computationally
+    intractable for general A — or checking quantum dimension integrality, which is
+    blind to anomalies with all-integral dimensions.
 
     '
-  transformation: 'Map A to its Drinfeld center Z[A] (a (2+1)D modular tensor category). Identify the
-    canonical electric Lagrangian algebra L_e. Search for a magnetic Lagrangian algebra L_m satisfying
-    L_e ∩ L_m = {1}. Apply boson-counting obstruction: if the number of condensable bosons in Z[A] outside
-    L_e is insufficient to form a valid Lagrangian subgroup of the required cardinality, no L_m exists
-    and A is anomalous.
+  transformation: 'Map A to its Drinfeld center Z[A] (a (2+1)D modular tensor category).
+    Identify the canonical electric Lagrangian algebra L_e. Search for a magnetic
+    Lagrangian algebra L_m satisfying L_e ∩ L_m = {1}. Apply boson-counting obstruction:
+    if the number of condensable bosons in Z[A] outside L_e is insufficient to form
+    a valid Lagrangian subgroup of the required cardinality, no L_m exists and A is
+    anomalous.
 
     '
-  invariant_exploited: 'The modular S-matrix and topological spin θ_a of Z[A] constrain which anyons can
-    condense into a Lagrangian algebra; the trivial-intersection condition L_e ∩ L_m = {1} encodes the
-    physical requirement that the symmetry remains unbroken at the boundary.
+  invariant_exploited: 'The modular S-matrix and topological spin θ_a of Z[A] constrain
+    which anyons can condense into a Lagrangian algebra; the trivial-intersection
+    condition L_e ∩ L_m = {1} encodes the physical requirement that the symmetry remains
+    unbroken at the boundary.
 
     '
-  cost_paid: 'Construction of Z[A] from A (computationally expensive for large-rank categories); for non-abelian
-    centers, boson counting is insufficient and full M-symbol / boundary pentagon equations must be solved,
-    scaling with the number of anyon types.
+  cost_paid: 'Construction of Z[A] from A (computationally expensive for large-rank
+    categories); for non-abelian centers, boson counting is insufficient and full
+    M-symbol / boundary pentagon equations must be solved, scaling with the number
+    of anyon types.
 
     '
   preconditions:
   - A is a fusion category with known fusion rules and F-symbols
   - Z[A] is constructible or characterizable as a modular tensor category
-  - The electric Lagrangian algebra L_e is identifiable (always exists for any fusion category symmetry)
+  - The electric Lagrangian algebra L_e is identifiable (always exists for any fusion
+    category symmetry)
   failure_modes:
-  - For non-abelian Z[A], boson counting alone does not determine Lagrangian algebra existence; full algebraic
-    construction of L_m is required
-  - If quantum dimensions are non-integral, the anomaly is detected trivially but the Lagrangian algebra
-    machinery is not needed — the operator adds no value in this regime
-  - Categories where the obstruction is invisible to spin/dimension counting but present in higher M-symbol
-    data
+  - For non-abelian Z[A], boson counting alone does not determine Lagrangian algebra
+    existence; full algebraic construction of L_m is required
+  - If quantum dimensions are non-integral, the anomaly is detected trivially but
+    the Lagrangian algebra machinery is not needed — the operator adds no value in
+    this regime
+  - Categories where the obstruction is invisible to spin/dimension counting but present
+    in higher M-symbol data
 sources:
 - id: ARXIV-2304.01262
   title: Anomalies of (1 + 1) -dimensional categorical symmetries
@@ -168,6 +190,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

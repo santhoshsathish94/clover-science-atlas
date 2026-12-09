@@ -12,102 +12,122 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a4d88119381d65fb342f78d12a7b192a24de53304cdba4e7e3c96c361eef3612
-one_sentence_insight: A three-move algorithm—red steps, big blue steps, and density-boost steps—finds
-  a large monochromatic book in any red-blue colouring, yielding the first exponential improvement on
-  Ramsey's upper bound.
-the_trick: When a red step would cause the red-edge density p between two vertex sets X and Y to drop
-  too much, a density-boost step adds a low-blue-degree vertex x to B and replaces X, Y by their blue
-  and red neighbourhoods of x, which multiplicatively increases p by an amount proportional to the allowed
-  decrease in a red step. The scale-dependent threshold α_h makes density-boost steps more valuable when
-  p is low, and the Zigzag Lemma controls their total count to O(ε⁻¹ log k) excess over red steps.
-counterfactual: Without density-boost steps, the density p can only decrease across Ω(k) red steps, forcing
-  |Y| to shrink too fast to find a monochromatic K_k inside Y. The quasirandomness framework alone cannot
-  push past the Erdős–Szekeres barrier to achieve any exponential improvement.
+one_sentence_insight: A three-move algorithm—red steps, big blue steps, and density-boost
+  steps—finds a large monochromatic book in any red-blue colouring, yielding the first
+  exponential improvement on Ramsey's upper bound.
+the_trick: When a red step would cause the red-edge density p between two vertex sets
+  X and Y to drop too much, a density-boost step adds a low-blue-degree vertex x to
+  B and replaces X, Y by their blue and red neighbourhoods of x, which multiplicatively
+  increases p by an amount proportional to the allowed decrease in a red step. The
+  scale-dependent threshold α_h makes density-boost steps more valuable when p is
+  low, and the Zigzag Lemma controls their total count to O(ε⁻¹ log k) excess over
+  red steps.
+counterfactual: Without density-boost steps, the density p can only decrease across
+  Ω(k) red steps, forcing |Y| to shrink too fast to find a monochromatic K_k inside
+  Y. The quasirandomness framework alone cannot push past the Erdős–Szekeres barrier
+  to achieve any exponential improvement.
 enabling_conditions:
-- Existence of a monochromatic book structure (S, T) inside X when many vertices have high blue degree,
-  enabling big blue steps that shrink X while preserving a large T for recursive application.
-- Scale-dependent threshold α_h tied to a height function h(p) that increases as p drops, ensuring density-boost
-  steps are triggered precisely when they are most needed and are paid for by subsequent red steps.
-- Off-diagonal bootstrapping with parameter ℓ ≤ k, where the lower blue-degree threshold μ = ℓ/(k+ℓ) amplifies
-  the density boost by a factor of roughly k/ℓ, enabling the exponential gain.
+- Existence of a monochromatic book structure (S, T) inside X when many vertices have
+  high blue degree, enabling big blue steps that shrink X while preserving a large
+  T for recursive application.
+- Scale-dependent threshold α_h tied to a height function h(p) that increases as p
+  drops, ensuring density-boost steps are triggered precisely when they are most needed
+  and are paid for by subsequent red steps.
+- Off-diagonal bootstrapping with parameter ℓ ≤ k, where the lower blue-degree threshold
+  μ = ℓ/(k+ℓ) amplifies the density boost by a factor of roughly k/ℓ, enabling the
+  exponential gain.
 problem_structure:
-  objects: Red-blue edge-colourings of the complete graph K_n, vertex subsets X, Y, A, B maintained by
-    a deterministic algorithm, monochromatic books (A, Y) where all edges from A to X ∪ Y are red, and
-    the red-edge density p = e_R(X,Y)/(|X||Y|).
-  unknown: The tightest exponential upper bound on the diagonal Ramsey number R(k), specifically improving
-    the base 4 in R(k) ≤ 4^k to 4^k / 2^{k^ε} for some ε > 0.
-  constraints: Every edge of K_n is coloured red or blue; the algorithm must maintain disjointness of
-    X, Y, A, B; all edges inside A and between A and X ∪ Y must be red; all edges inside B and between
-    B and X must be blue; density p must stay above 1/k throughout.
-  objective: Prove an exponential improvement R(k) ≤ 4^k / 2^{k^ε} by finding a monochromatic book (A,
-    Y) with |Y| large enough to apply the Erdős–Szekeres bound recursively inside Y.
-  regime: Asymptotic regime k → ∞ with n = R(k); the algorithm operates on graphs of size n ≈ 4^k and
-    tracks density p ∈ (1/k, 1] across O(k) steps.
-  invariants: The disjointness of X, Y, A, B; the colour constraints on edges within and between these
-    sets; the red-edge density p between X and Y as the key tracked quantity; each round removes at least
-    one vertex from X, guaranteeing termination.
+  objects: Red-blue edge-colourings of the complete graph K_n, vertex subsets X, Y,
+    A, B maintained by a deterministic algorithm, monochromatic books (A, Y) where
+    all edges from A to X ∪ Y are red, and the red-edge density p = e_R(X,Y)/(|X||Y|).
+  unknown: The tightest exponential upper bound on the diagonal Ramsey number R(k),
+    specifically improving the base 4 in R(k) ≤ 4^k to 4^k / 2^{k^ε} for some ε >
+    0.
+  constraints: Every edge of K_n is coloured red or blue; the algorithm must maintain
+    disjointness of X, Y, A, B; all edges inside A and between A and X ∪ Y must be
+    red; all edges inside B and between B and X must be blue; density p must stay
+    above 1/k throughout.
+  objective: Prove an exponential improvement R(k) ≤ 4^k / 2^{k^ε} by finding a monochromatic
+    book (A, Y) with |Y| large enough to apply the Erdős–Szekeres bound recursively
+    inside Y.
+  regime: Asymptotic regime k → ∞ with n = R(k); the algorithm operates on graphs
+    of size n ≈ 4^k and tracks density p ∈ (1/k, 1] across O(k) steps.
+  invariants: The disjointness of X, Y, A, B; the colour constraints on edges within
+    and between these sets; the red-edge density p between X and Y as the key tracked
+    quantity; each round removes at least one vertex from X, guaranteeing termination.
 failed_attempts:
-- approach: 'Quasirandomness-based approach (Thomason 1988, Conlon, Sah): exploit quasirandom properties
-    of colourings with no monochromatic K_k to improve the Erdős–Szekeres bound.'
+- approach: 'Quasirandomness-based approach (Thomason 1988, Conlon, Sah): exploit
+    quasirandom properties of colourings with no monochromatic K_k to improve the
+    Erdős–Szekeres bound.'
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The quasirandomness method relies on properties that hold when n is close to the Erdős–Szekeres
-    bound, creating a natural barrier; it can only achieve a super-polynomial improvement of the form
-    4^k / c^{√(log k)}, not an exponential one, because the quasirandom structure breaks down at the scale
-    needed for exponential gains.
+  why_it_failed: The quasirandomness method relies on properties that hold when n
+    is close to the Erdős–Szekeres bound, creating a natural barrier; it can only
+    achieve a super-polynomial improvement of the form 4^k / c^{√(log k)}, not an
+    exponential one, because the quasirandom structure breaks down at the scale needed
+    for exponential gains.
   span: s:005
 operator_interface:
   requires:
-  - A two-colouring of edges on a complete graph (or bipartite graph) with no large monochromatic clique
-  - A tracked bipartite density parameter p between two disjoint vertex sets X and Y
+  - A two-colouring of edges on a complete graph (or bipartite graph) with no large
+    monochromatic clique
+  - A tracked bipartite density parameter p between two disjoint vertex sets X and
+    Y
   - Ability to identify vertices with high degree in one colour within a set
-  - A scale-dependent threshold function α_h governing maximum allowed density decrease per step
+  - A scale-dependent threshold function α_h governing maximum allowed density decrease
+    per step
   produces:
   - A large monochromatic book (A, Y) where all edges from A to Y∪A are one colour
-  - An exponential improvement factor 2^{k^ε} over the naive bound by maintaining density p above 1/k
-    throughout
+  - An exponential improvement factor 2^{k^ε} over the naive bound by maintaining
+    density p above 1/k throughout
   - A deterministic algorithm running in polynomial time in n for fixed k
   conflicts_with:
-  - When density p drops below 1/k the algorithm cannot guarantee finding a monochromatic clique inside
-    Y
-  - Off-diagonal setting without symmetry requires preliminary preparation steps to establish initial
-    density lower bound
+  - When density p drops below 1/k the algorithm cannot guarantee finding a monochromatic
+    clique inside Y
+  - Off-diagonal setting without symmetry requires preliminary preparation steps to
+    establish initial density lower bound
 operator_card:
   operator_class: density_increment
   proposed_operator_class: density_boosting_greedy_extraction
-  abstract_form: 'A deterministic three-move algorithm (restrict, extract, boost) maintains a bipartite
-    density parameter above a scale-dependent threshold by interleaving density-decreasing restriction
-    steps with density-increasing complement-based boost steps, ultimately extracting a large structured
-    sub-object from a two-coloured complete graph.
+  abstract_form: 'A deterministic three-move algorithm (restrict, extract, boost)
+    maintains a bipartite density parameter above a scale-dependent threshold by interleaving
+    density-decreasing restriction steps with density-increasing complement-based
+    boost steps, ultimately extracting a large structured sub-object from a two-coloured
+    complete graph.
 
     '
-  before_state: 'A two-coloured complete graph on n vertices with no large monochromatic clique, and a
-    bipartition (X, Y) with tracked inter-part density p in the first colour.
+  before_state: 'A two-coloured complete graph on n vertices with no large monochromatic
+    clique, and a bipartition (X, Y) with tracked inter-part density p in the first
+    colour.
 
     '
-  obstacle: 'Repeated restriction steps (taking neighbourhoods) monotonically decrease the tracked density
-    p, causing the vertex sets to shrink too rapidly to find a large structured sub-object before density
-    collapses below a usable threshold.
+  obstacle: 'Repeated restriction steps (taking neighbourhoods) monotonically decrease
+    the tracked density p, causing the vertex sets to shrink too rapidly to find a
+    large structured sub-object before density collapses below a usable threshold.
 
     '
-  transformation: 'At each step, either (a) restrict X and Y to the neighbourhood of a high-degree vertex
-    in one colour (decreasing p by at most α_h), or (b) when no vertex satisfies the restriction threshold,
-    perform a density-boost step by selecting a vertex with low degree in the opposite colour and replacing
-    X with its opposite-colour neighbourhood while replacing Y with its same-colour neighbourhood, multiplicatively
-    increasing p by an amount proportional to α_h. A scale-dependent height function h(p) makes α_h grow
-    as p decreases, ensuring boost steps become more valuable at lower densities.
+  transformation: 'At each step, either (a) restrict X and Y to the neighbourhood
+    of a high-degree vertex in one colour (decreasing p by at most α_h), or (b) when
+    no vertex satisfies the restriction threshold, perform a density-boost step by
+    selecting a vertex with low degree in the opposite colour and replacing X with
+    its opposite-colour neighbourhood while replacing Y with its same-colour neighbourhood,
+    multiplicatively increasing p by an amount proportional to α_h. A scale-dependent
+    height function h(p) makes α_h grow as p decreases, ensuring boost steps become
+    more valuable at lower densities.
 
     '
-  invariant_exploited: 'Complementarity in a two-colouring: if a vertex has low degree in one colour within
-    a set, it has high degree in the other colour, so restricting to its opposite-colour neighbourhood
-    concentrates density. The bipartite density between N_B(x)∩X and N_R(x)∩Y is boosted because low red
-    density between N_R(x)∩X and N_R(x)∩Y forces high red density between N_B(x)∩X and N_R(x)∩Y.
+  invariant_exploited: 'Complementarity in a two-colouring: if a vertex has low degree
+    in one colour within a set, it has high degree in the other colour, so restricting
+    to its opposite-colour neighbourhood concentrates density. The bipartite density
+    between N_B(x)∩X and N_R(x)∩Y is boosted because low red density between N_R(x)∩X
+    and N_R(x)∩Y forces high red density between N_B(x)∩X and N_R(x)∩Y.
 
     '
-  cost_paid: 'Each restriction step removes at least one vertex from X; each boost step removes at least
-    one vertex from X∪Y. The Zigzag Lemma accounts for the total number of boost steps, bounding them
-    by O(ε^{-1} log k) excess over those cancelled by restriction steps. The scale-dependent threshold
-    α_h introduces a multi-scale bookkeeping overhead.
+  cost_paid: 'Each restriction step removes at least one vertex from X; each boost
+    step removes at least one vertex from X∪Y. The Zigzag Lemma accounts for the total
+    number of boost steps, bounding them by O(ε^{-1} log k) excess over those cancelled
+    by restriction steps. The scale-dependent threshold α_h introduces a multi-scale
+    bookkeeping overhead.
 
     '
   preconditions:
@@ -116,14 +136,15 @@ operator_card:
   - Vertices can be classified by degree in each colour within the current sets
   - A scale-dependent threshold function α_h is defined with h increasing as p decreases
   failure_modes:
-  - If p drops below 1/k the algorithm cannot guarantee finding a monochromatic clique of the target size
-    inside Y
-  - Without the scale-dependent threshold α_h, boost steps cannot be properly accounted for and the density
-    may oscillate without net progress
-  - In the off-diagonal setting without colour symmetry, there is no guaranteed initial density lower
-    bound, requiring additional preparation steps
-  - The Zigzag Lemma's accounting breaks if the number of boost steps exceeds the O(ε^{-1} log k) bound,
-    which could happen if α_h is not tuned to the scale of p
+  - If p drops below 1/k the algorithm cannot guarantee finding a monochromatic clique
+    of the target size inside Y
+  - Without the scale-dependent threshold α_h, boost steps cannot be properly accounted
+    for and the density may oscillate without net progress
+  - In the off-diagonal setting without colour symmetry, there is no guaranteed initial
+    density lower bound, requiring additional preparation steps
+  - The Zigzag Lemma's accounting breaks if the number of boost steps exceeds the
+    O(ε^{-1} log k) bound, which could happen if α_h is not tuned to the scale of
+    p
 sources:
 - id: ARXIV-2303.09521
   title: An exponential improvement for diagonal Ramsey
@@ -169,6 +190,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1912.06831
 kind: solved_problem
-title: Periodic attractor in the discrete time best-response dynamics of the Rock-Paper-Scissors game
+title: Periodic attractor in the discrete time best-response dynamics of the Rock-Paper-Scissors
+  game
 year: 2019
 streams:
 - economics
@@ -12,125 +13,143 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: d5af1d567d1ec5935e453f974ae07b7a9fe433e499d39218532a3ec58f629307
-one_sentence_insight: The discrete-time best-response dynamics of Rock-Paper-Scissors always converges
-  to a finite periodic orbit whose period is a multiple of three, for any positive payoffs and any step
-  size.
-the_trick: 'Exploit the cyclic symmetry S(x1,x2,x3) = (x2,x3,x1) of the RPS game to collapse the three-region
-  dynamics on the simplex into a single two-region skew-product map F on R1 × Z3, reducing the problem
-  to one region. Then construct a Poincaré map P: B → B by tracking first-return times to a subregion
-  B, proving the return time is uniformly bounded by an explicit constant C, which yields a piecewise-affine
-  map with only finitely many contraction branches—forcing every orbit to a periodic point.'
-counterfactual: Without the cyclic symmetry reduction, one must track orbits across all three regions
-  simultaneously, making it impossible to define a single Poincaré map with finitely many branches. The
-  bounded-return-time lemma—which is the linchpin of the finiteness argument—cannot be formulated without
-  first projecting the dynamics onto one region via the symmetry.
+one_sentence_insight: The discrete-time best-response dynamics of Rock-Paper-Scissors
+  always converges to a finite periodic orbit whose period is a multiple of three,
+  for any positive payoffs and any step size.
+the_trick: 'Exploit the cyclic symmetry S(x1,x2,x3) = (x2,x3,x1) of the RPS game to
+  collapse the three-region dynamics on the simplex into a single two-region skew-product
+  map F on R1 × Z3, reducing the problem to one region. Then construct a Poincaré
+  map P: B → B by tracking first-return times to a subregion B, proving the return
+  time is uniformly bounded by an explicit constant C, which yields a piecewise-affine
+  map with only finitely many contraction branches—forcing every orbit to a periodic
+  point.'
+counterfactual: Without the cyclic symmetry reduction, one must track orbits across
+  all three regions simultaneously, making it impossible to define a single Poincaré
+  map with finitely many branches. The bounded-return-time lemma—which is the linchpin
+  of the finiteness argument—cannot be formulated without first projecting the dynamics
+  onto one region via the symmetry.
 enabling_conditions:
-- Cyclic symmetry S commutes with the best-response map T (S∘T = T∘S), allowing conjugation to a single-region
-  skew-product
-- Uniform upper bound C on the first-return time to subregion B, guaranteeing finitely many branches in
-  the Poincaré map
-- Piecewise-affine structure of T on each region, making the Poincaré map an explicit finite collection
-  of affine contractions
+- Cyclic symmetry S commutes with the best-response map T (S∘T = T∘S), allowing conjugation
+  to a single-region skew-product
+- Uniform upper bound C on the first-return time to subregion B, guaranteeing finitely
+  many branches in the Poincaré map
+- Piecewise-affine structure of T on each region, making the Poincaré map an explicit
+  finite collection of affine contractions
 problem_structure:
-  objects: Points on the 2-simplex Δ (strategy profiles in RPS), the piecewise-constant best-response
-    correspondence BR, the discrete-time map T(x) = λx + (1−λ)BR(x), the cyclic shift S, and the induced
-    skew-product map F on R1 × Z3.
-  unknown: Whether the attractor of T is finite and periodic, and if so, the exact number N(ε), periods,
-    and locations of all periodic strategies as a function of payoff parameters a, b > 0 and step size
-    ε.
-  constraints: Payoffs satisfy a, b > 0; step size ε ∈ (0,1) so λ = 1−ε ∈ (0,1); BR is multivalued on
-    indifference sets Γ (measure-zero hyperplanes); the simplex is partitioned into three regions R1,
-    R2, R3 where T acts affinely.
-  objective: Prove that every orbit of T converges to a periodic orbit (finite attractor), and derive
-    closed-form expressions for the number of periodic strategies in each payoff regime.
-  regime: Discrete-time regime with fixed ε ∈ (0,1); asymptotic analysis of N(ε) as ε → 0 in three sub-regimes
-    (zero-sum a=b, favourable a>b, unfavourable a<b).
-  invariants: The cyclic symmetry S∘T = T∘S is preserved; the simplex Δ is forward-invariant under T;
-    the return-time bound C depends only on α = a/b and λ, not on the initial condition.
+  objects: Points on the 2-simplex Δ (strategy profiles in RPS), the piecewise-constant
+    best-response correspondence BR, the discrete-time map T(x) = λx + (1−λ)BR(x),
+    the cyclic shift S, and the induced skew-product map F on R1 × Z3.
+  unknown: Whether the attractor of T is finite and periodic, and if so, the exact
+    number N(ε), periods, and locations of all periodic strategies as a function of
+    payoff parameters a, b > 0 and step size ε.
+  constraints: Payoffs satisfy a, b > 0; step size ε ∈ (0,1) so λ = 1−ε ∈ (0,1); BR
+    is multivalued on indifference sets Γ (measure-zero hyperplanes); the simplex
+    is partitioned into three regions R1, R2, R3 where T acts affinely.
+  objective: Prove that every orbit of T converges to a periodic orbit (finite attractor),
+    and derive closed-form expressions for the number of periodic strategies in each
+    payoff regime.
+  regime: Discrete-time regime with fixed ε ∈ (0,1); asymptotic analysis of N(ε) as
+    ε → 0 in three sub-regimes (zero-sum a=b, favourable a>b, unfavourable a<b).
+  invariants: The cyclic symmetry S∘T = T∘S is preserved; the simplex Δ is forward-invariant
+    under T; the return-time bound C depends only on α = a/b and λ, not on the initial
+    condition.
 failed_attempts:
-- approach: Bednarik and Hofbauer (2017) direct analysis of the three-region dynamics without symmetry
-    reduction
+- approach: Bednarik and Hofbauer (2017) direct analysis of the three-region dynamics
+    without symmetry reduction
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Their approach tracked orbits across all three regions R1, R2, R3 simultaneously without
-    exploiting the cyclic symmetry, which prevented them from constructing a single-region Poincaré map
-    with finitely many branches. They established only that the attractor lies in an annulus-shaped triangular
-    region but could not prove finiteness or give exact counts of periodic strategies.
+  why_it_failed: Their approach tracked orbits across all three regions R1, R2, R3
+    simultaneously without exploiting the cyclic symmetry, which prevented them from
+    constructing a single-region Poincaré map with finitely many branches. They established
+    only that the attractor lies in an annulus-shaped triangular region but could
+    not prove finiteness or give exact counts of periodic strategies.
   span: s:012
-- approach: Bednarik and Hofbauer conjecture that for a > b, more and more periodic orbits emerge as ε
-    → 0
+- approach: Bednarik and Hofbauer conjecture that for a > b, more and more periodic
+    orbits emerge as ε → 0
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The conjecture that the number of periodic strategies grows without bound in the favourable
-    case a > b was incorrect; the actual count N(ε) stays bounded with limit ⌈3a/(a−b)⌉ − 1, a result
-    only obtainable once the bounded-return-time lemma constrains the Poincaré map to finitely many branches.
+  why_it_failed: The conjecture that the number of periodic strategies grows without
+    bound in the favourable case a > b was incorrect; the actual count N(ε) stays
+    bounded with limit ⌈3a/(a−b)⌉ − 1, a result only obtainable once the bounded-return-time
+    lemma constrains the Poincaré map to finitely many branches.
   span: s:016
 operator_interface:
   requires:
-  - A discrete-time dynamical system on a simplex or polytope whose transition map is piecewise-constant
-    (or piecewise-affine) with finitely many regions
-  - A cyclic (or finite-group) symmetry of the transition map that commutes with the dynamics, enabling
-    quotient to a single fundamental domain
+  - A discrete-time dynamical system on a simplex or polytope whose transition map
+    is piecewise-constant (or piecewise-affine) with finitely many regions
+  - A cyclic (or finite-group) symmetry of the transition map that commutes with the
+    dynamics, enabling quotient to a single fundamental domain
   - A uniform bound on first-return time to a chosen cross-section subregion
   produces:
   - Proof that the attractor is finite and consists entirely of periodic orbits
-  - Explicit piecewise-affine Poincaré map with finitely many branches, each an affine contraction
-  - Exact count and period formula for periodic strategies as a function of system parameters
+  - Explicit piecewise-affine Poincaré map with finitely many branches, each an affine
+    contraction
+  - Exact count and period formula for periodic strategies as a function of system
+    parameters
   conflicts_with:
-  - Systems lacking a finite-group symmetry commuting with the dynamics (no conjugate reduction available)
-  - Systems where return time to any cross-section is unbounded (Poincaré map acquires infinitely many
-    branches)
+  - Systems lacking a finite-group symmetry commuting with the dynamics (no conjugate
+    reduction available)
+  - Systems where return time to any cross-section is unbounded (Poincaré map acquires
+    infinitely many branches)
   - Continuous-time dynamics where the best-response correspondence is not piecewise-constant
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A dynamical system on a multi-region phase space is conjugated via a finite-group symmetry
-    to a skew-product map on a single fundamental domain crossed with the group, reducing the problem
-    to constructing a finite-branch Poincaré map whose affine-contraction structure forces asymptotic
-    periodicity.
+  abstract_form: 'A dynamical system on a multi-region phase space is conjugated via
+    a finite-group symmetry to a skew-product map on a single fundamental domain crossed
+    with the group, reducing the problem to constructing a finite-branch Poincaré
+    map whose affine-contraction structure forces asymptotic periodicity.
 
     '
-  before_state: 'A piecewise-defined discrete-time map on a simplex partitioned into multiple regions,
-    where each region applies a different affine update, making global orbit analysis intractable due
-    to inter-region transitions.
+  before_state: 'A piecewise-defined discrete-time map on a simplex partitioned into
+    multiple regions, where each region applies a different affine update, making
+    global orbit analysis intractable due to inter-region transitions.
 
     '
-  obstacle: 'The multi-region structure prevents construction of a single-domain return map; without exploiting
-    symmetry, one must track orbits across all regions simultaneously, and the number of branches in any
-    naive Poincaré map is unbounded.
+  obstacle: 'The multi-region structure prevents construction of a single-domain return
+    map; without exploiting symmetry, one must track orbits across all regions simultaneously,
+    and the number of branches in any naive Poincaré map is unbounded.
 
     '
-  transformation: 'Identify a finite cyclic group action that commutes with the dynamics, project all
-    regions onto a single fundamental domain via the group action, lift the dynamics to a skew-product
-    on (fundamental domain × group), then construct a first-return Poincaré map on a cross-section whose
-    return time is uniformly bounded, yielding finitely many piecewise-affine contraction branches.
+  transformation: 'Identify a finite cyclic group action that commutes with the dynamics,
+    project all regions onto a single fundamental domain via the group action, lift
+    the dynamics to a skew-product on (fundamental domain × group), then construct
+    a first-return Poincaré map on a cross-section whose return time is uniformly
+    bounded, yielding finitely many piecewise-affine contraction branches.
 
     '
-  invariant_exploited: 'The cyclic symmetry S satisfying S∘T = T∘S, which makes the dynamics equivariant
-    under the group action and allows exact conjugation (not merely quotient) to the skew-product representation.
+  invariant_exploited: 'The cyclic symmetry S satisfying S∘T = T∘S, which makes the
+    dynamics equivariant under the group action and allows exact conjugation (not
+    merely quotient) to the skew-product representation.
 
     '
-  cost_paid: 'Requires explicit computation of the uniform return-time bound C (via logarithmic estimate),
-    which depends on the contraction parameter λ and the geometry of the cross-section; the fundamental
-    domain and its sub-regions must be explicitly characterized by linear inequalities.
+  cost_paid: 'Requires explicit computation of the uniform return-time bound C (via
+    logarithmic estimate), which depends on the contraction parameter λ and the geometry
+    of the cross-section; the fundamental domain and its sub-regions must be explicitly
+    characterized by linear inequalities.
 
     '
   preconditions:
-  - The transition map is piecewise-affine with finitely many regions defined by hyperplane boundaries
+  - The transition map is piecewise-affine with finitely many regions defined by hyperplane
+    boundaries
   - A finite group acts on the phase space and commutes with the transition map
-  - The cross-section subregion is chosen so that first-return time is uniformly bounded above
-  - Each branch of the induced Poincaré map is a contraction (contraction factor < 1)
+  - The cross-section subregion is chosen so that first-return time is uniformly bounded
+    above
+  - Each branch of the induced Poincaré map is a contraction (contraction factor <
+    1)
   failure_modes:
-  - If the symmetry group is trivial or does not commute with the dynamics, the conjugation fails and
-    multi-region tracking remains intractable
-  - If the return time is unbounded (e.g., orbits can linger arbitrarily long outside the cross-section),
-    the Poincaré map has infinitely many branches and finiteness of the attractor cannot be concluded
-  - If the piecewise-affine branches are not contractions (e.g., λ ≥ 1), orbits may diverge or exhibit
-    chaotic behavior rather than converging to periodic orbits
+  - If the symmetry group is trivial or does not commute with the dynamics, the conjugation
+    fails and multi-region tracking remains intractable
+  - If the return time is unbounded (e.g., orbits can linger arbitrarily long outside
+    the cross-section), the Poincaré map has infinitely many branches and finiteness
+    of the attractor cannot be concluded
+  - If the piecewise-affine branches are not contractions (e.g., λ ≥ 1), orbits may
+    diverge or exhibit chaotic behavior rather than converging to periodic orbits
 sources:
 - id: ARXIV-1912.06831
-  title: Periodic attractor in the discrete time best-response dynamics of the Rock-Paper-Scissors game
+  title: Periodic attractor in the discrete time best-response dynamics of the Rock-Paper-Scissors
+    game
   url: https://arxiv.org/abs/1912.06831
 solves:
 - P-periodic-attractor-in-the-discrete-time-best-response-dy
@@ -173,6 +192,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

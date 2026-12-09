@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2311.05886
 kind: solved_problem
-title: Anisotropy of shear relaxation in primitive chain network simulations for entangled polymers confined
-  between flat walls
+title: Anisotropy of shear relaxation in primitive chain network simulations for entangled
+  polymers confined between flat walls
 year: 2023
 streams:
 - chemistry
@@ -13,129 +13,153 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: b6d81b27246beb7d74950d082fb9334720ffbe8d2bb12fb0d77e57abac44973f
-one_sentence_insight: Out-of-plane shear relaxation in entangled polymer melts confined between flat walls
-  accelerates as wall separation shrinks, scaling as h-squared independent of molecular weight.
-the_trick: The author decomposed the simulation box into surface layers (within distance 2 of the wall)
-  and bulk layers, then computed the out-of-plane relaxation modulus separately for each partition. The
-  bulk-layer response was indistinguishable from the total system response, proving the acceleration is
-  a genuine bulk geometric effect rather than an artifact of interfacial suppression or modified chain
-  statistics near the wall.
-counterfactual: Without the layer decomposition, one cannot rule out that the observed acceleration in
-  G_perp(t) is merely a geometric averaging artifact of layers with different proximity to the wall, or
-  that surface effects dominate the signal. The mechanistic identification of Rouse-type constraint release
-  within geometric blobs would remain speculative rather than demonstrated.
+one_sentence_insight: Out-of-plane shear relaxation in entangled polymer melts confined
+  between flat walls accelerates as wall separation shrinks, scaling as h-squared
+  independent of molecular weight.
+the_trick: The author decomposed the simulation box into surface layers (within distance
+  2 of the wall) and bulk layers, then computed the out-of-plane relaxation modulus
+  separately for each partition. The bulk-layer response was indistinguishable from
+  the total system response, proving the acceleration is a genuine bulk geometric
+  effect rather than an artifact of interfacial suppression or modified chain statistics
+  near the wall.
+counterfactual: Without the layer decomposition, one cannot rule out that the observed
+  acceleration in G_perp(t) is merely a geometric averaging artifact of layers with
+  different proximity to the wall, or that surface effects dominate the signal. The
+  mechanistic identification of Rouse-type constraint release within geometric blobs
+  would remain speculative rather than demonstrated.
 enabling_conditions:
-- Primitive Chain Network simulations with no specific interfacial interactions between chains and walls
-- Explicit spatial decomposition of the simulation box into surface and bulk layers for separate modulus
-  computation
-- Green-Kubo relation applied to equilibrium stress tensor components to extract both parallel and perpendicular
-  shear relaxation moduli
-- Systematic variation of confinement height h from 4 to 32 across multiple molecular weights Z=10, 20,
-  40
+- Primitive Chain Network simulations with no specific interfacial interactions between
+  chains and walls
+- Explicit spatial decomposition of the simulation box into surface and bulk layers
+  for separate modulus computation
+- Green-Kubo relation applied to equilibrium stress tensor components to extract both
+  parallel and perpendicular shear relaxation moduli
+- Systematic variation of confinement height h from 4 to 32 across multiple molecular
+  weights Z=10, 20, 40
 problem_structure:
-  objects: Entangled polymer melts modeled as Primitive Chain Networks (slip-links and strands), confined
-    in a slit geometry between two flat parallel walls separated by distance h. The stress tensor is decomposed
-    into in-plane (G_parallel) and out-of-plane (G_perp) shear relaxation moduli.
-  unknown: The scaling law of the out-of-plane shear relaxation time tau_G_perp as a function of confinement
-    height h and molecular weight Z, and whether the acceleration is a bulk or surface phenomenon.
-  constraints: Chains are sufficiently entangled (reptation regime). No specific interfacial interactions
-    are imposed. The system is at equilibrium, with moduli computed via the Green-Kubo relation. Chain
-    statistics at the interface are not modified in the model.
-  objective: Identify the physical mechanism responsible for the anisotropic acceleration of out-of-plane
-    shear relaxation under confinement, and establish the scaling relation tau_G_perp(h, Z).
-  regime: Entangled polymer melts under strong geometric confinement where the chain dimension exceeds
-    the wall separation h (h smaller than the entanglement mesh size in the compression direction). Multiple
-    molecular weights Z=10, 20, 40 are probed.
-  invariants: The in-plane shear relaxation modulus G_parallel(t) is insensitive to h. The bulk-layer
-    G_perp(t) matches the total system G_perp(t). The scaling exponent of tau_G_perp with respect to h
-    is exactly 2, independent of Z for large Z.
+  objects: Entangled polymer melts modeled as Primitive Chain Networks (slip-links
+    and strands), confined in a slit geometry between two flat parallel walls separated
+    by distance h. The stress tensor is decomposed into in-plane (G_parallel) and
+    out-of-plane (G_perp) shear relaxation moduli.
+  unknown: The scaling law of the out-of-plane shear relaxation time tau_G_perp as
+    a function of confinement height h and molecular weight Z, and whether the acceleration
+    is a bulk or surface phenomenon.
+  constraints: Chains are sufficiently entangled (reptation regime). No specific interfacial
+    interactions are imposed. The system is at equilibrium, with moduli computed via
+    the Green-Kubo relation. Chain statistics at the interface are not modified in
+    the model.
+  objective: Identify the physical mechanism responsible for the anisotropic acceleration
+    of out-of-plane shear relaxation under confinement, and establish the scaling
+    relation tau_G_perp(h, Z).
+  regime: Entangled polymer melts under strong geometric confinement where the chain
+    dimension exceeds the wall separation h (h smaller than the entanglement mesh
+    size in the compression direction). Multiple molecular weights Z=10, 20, 40 are
+    probed.
+  invariants: The in-plane shear relaxation modulus G_parallel(t) is insensitive to
+    h. The bulk-layer G_perp(t) matches the total system G_perp(t). The scaling exponent
+    of tau_G_perp with respect to h is exactly 2, independent of Z for large Z.
 failed_attempts:
-- approach: Direct application of unentangled bead-spring simulation results to entangled systems without
-    distinguishing bulk from surface contributions.
+- approach: Direct application of unentangled bead-spring simulation results to entangled
+    systems without distinguishing bulk from surface contributions.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The anisotropy of shear relaxation was a rarely discussed issue, and it was unclear whether
-    the acceleration observed in unentangled bead-spring simulations persisted in entangled melts governed
-    by reptation and topological constraints. Without separating surface and bulk layers, one could not
-    distinguish whether the acceleration was a genuine bulk phenomenon or an artifact of interfacial effects.
+  why_it_failed: The anisotropy of shear relaxation was a rarely discussed issue,
+    and it was unclear whether the acceleration observed in unentangled bead-spring
+    simulations persisted in entangled melts governed by reptation and topological
+    constraints. Without separating surface and bulk layers, one could not distinguish
+    whether the acceleration was a genuine bulk phenomenon or an artifact of interfacial
+    effects.
   span: s:001
-- approach: Interpreting confinement effects through interfacial interaction models alone, without controlling
-    for geometric constraint effects.
+- approach: Interpreting confinement effects through interfacial interaction models
+    alone, without controlling for geometric constraint effects.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Diverse and contradictory results had been reported for confinement effects, making it
-    difficult to distinguish between effects caused by interfacial interactions that suppress motion and
-    geometrical constraints that modify chain statistics. The confounding between surface suppression
-    and bulk geometric confinement prevented a clear mechanistic explanation.
+  why_it_failed: Diverse and contradictory results had been reported for confinement
+    effects, making it difficult to distinguish between effects caused by interfacial
+    interactions that suppress motion and geometrical constraints that modify chain
+    statistics. The confounding between surface suppression and bulk geometric confinement
+    prevented a clear mechanistic explanation.
   span: s:003
 operator_interface:
   requires:
   - A system with a geometric confinement length h that breaks isotropy
   - Anisotropic relaxation observables measurable in at least two orthogonal directions
-  - Ability to spatially decompose the system into boundary-proximal and interior sub-regions
+  - Ability to spatially decompose the system into boundary-proximal and interior
+    sub-regions
   - A relaxation time or modulus extractable per sub-region via time-correlation functions
   produces:
-  - A scaling law tau ~ h^alpha identifying the effective relaxation mechanism (alpha = 2 for Rouse-type
-    constraint release)
+  - A scaling law tau ~ h^alpha identifying the effective relaxation mechanism (alpha
+    = 2 for Rouse-type constraint release)
   - Proof that accelerated relaxation is a bulk geometric effect, not a surface artifact
-  - Decoupling of confinement length from intrinsic chain length as the controlling parameter
+  - Decoupling of confinement length from intrinsic chain length as the controlling
+    parameter
   conflicts_with:
-  - When strong interfacial interactions (e.g., attractive wall potentials) dominate surface-layer dynamics,
-    the bulk/surface decomposition no longer cleanly separates geometric from interaction effects
-  - When the system size is comparable to or smaller than the intrinsic correlation length, the blob picture
-    breaks down and the h^2 scaling is lost
+  - When strong interfacial interactions (e.g., attractive wall potentials) dominate
+    surface-layer dynamics, the bulk/surface decomposition no longer cleanly separates
+    geometric from interaction effects
+  - When the system size is comparable to or smaller than the intrinsic correlation
+    length, the blob picture breaks down and the h^2 scaling is lost
 operator_card:
   operator_class: dimensional_confinement
-  abstract_form: 'Confining a many-body system between parallel boundaries and decomposing its anisotropic
-    relaxation response into boundary-proximal and interior contributions reveals that the interior relaxation
-    time scales as the square of the confinement height, independent of the system''s intrinsic length
-    scale, identifying a geometric constraint-release mechanism.
+  abstract_form: 'Confining a many-body system between parallel boundaries and decomposing
+    its anisotropic relaxation response into boundary-proximal and interior contributions
+    reveals that the interior relaxation time scales as the square of the confinement
+    height, independent of the system''s intrinsic length scale, identifying a geometric
+    constraint-release mechanism.
 
     '
-  before_state: 'An isotropic many-body system with entangled internal degrees of freedom, where relaxation
-    times are uniform in all directions and governed by the system''s intrinsic correlation length.
+  before_state: 'An isotropic many-body system with entangled internal degrees of
+    freedom, where relaxation times are uniform in all directions and governed by
+    the system''s intrinsic correlation length.
 
     '
-  obstacle: 'Confinement introduces anisotropy in relaxation, but it is ambiguous whether accelerated
-    relaxation in one direction is a genuine bulk geometric effect or merely an artifact of modified dynamics
-    near boundaries; naive averaging conflates surface and bulk contributions.
+  obstacle: 'Confinement introduces anisotropy in relaxation, but it is ambiguous
+    whether accelerated relaxation in one direction is a genuine bulk geometric effect
+    or merely an artifact of modified dynamics near boundaries; naive averaging conflates
+    surface and bulk contributions.
 
     '
-  transformation: 'Apply geometric confinement along one axis (height h), measure anisotropic relaxation
-    moduli via time-correlation functions, then spatially decompose the system into boundary-proximal
-    and interior sub-regions and compute relaxation separately for each, demonstrating that the interior
-    sub-region dominates and obeys a power-law scaling tau ~ h^2 independent of intrinsic system size.
+  transformation: 'Apply geometric confinement along one axis (height h), measure
+    anisotropic relaxation moduli via time-correlation functions, then spatially decompose
+    the system into boundary-proximal and interior sub-regions and compute relaxation
+    separately for each, demonstrating that the interior sub-region dominates and
+    obeys a power-law scaling tau ~ h^2 independent of intrinsic system size.
 
     '
-  invariant_exploited: 'The Rouse-type constraint-release time within a geometric blob of linear size
-    h scales as h^2 regardless of the total system size, because the blob''s internal relaxation is governed
-    solely by the confining length scale, not by the global chain length.
+  invariant_exploited: 'The Rouse-type constraint-release time within a geometric
+    blob of linear size h scales as h^2 regardless of the total system size, because
+    the blob''s internal relaxation is governed solely by the confining length scale,
+    not by the global chain length.
 
     '
-  cost_paid: 'Requires equilibrium sampling sufficient to resolve stress autocorrelations in all tensor
-    components; spatial decomposition into layers requires fine-grained positional resolution; the blob
-    interpretation assumes the confinement length is smaller than the intrinsic correlation length but
-    larger than the microscopic segment length.
+  cost_paid: 'Requires equilibrium sampling sufficient to resolve stress autocorrelations
+    in all tensor components; spatial decomposition into layers requires fine-grained
+    positional resolution; the blob interpretation assumes the confinement length
+    is smaller than the intrinsic correlation length but larger than the microscopic
+    segment length.
 
     '
   preconditions:
-  - The system must possess internal entanglement or topological constraints so that relaxation is non-trivial
-  - The confinement height h must be smaller than the intrinsic correlation length but larger than the
-    microscopic segment size
-  - Boundary interactions must be purely geometric (no specific attractive or repulsive surface potentials
-    that alter local dynamics)
-  - Relaxation observables must be computable in at least two orthogonal directions to detect anisotropy
+  - The system must possess internal entanglement or topological constraints so that
+    relaxation is non-trivial
+  - The confinement height h must be smaller than the intrinsic correlation length
+    but larger than the microscopic segment size
+  - Boundary interactions must be purely geometric (no specific attractive or repulsive
+    surface potentials that alter local dynamics)
+  - Relaxation observables must be computable in at least two orthogonal directions
+    to detect anisotropy
   failure_modes:
-  - If the confinement height h approaches or exceeds the intrinsic correlation length, the relaxation
-    time saturates to the bulk value and the h^2 scaling is lost
-  - If strong interfacial interactions suppress or enhance boundary-layer dynamics, the surface/bulk decomposition
-    no longer cleanly isolates the geometric confinement effect
-  - If the system is too small (few chains or short chains), finite-size fluctuations dominate and the
-    scaling law cannot be reliably extracted
+  - If the confinement height h approaches or exceeds the intrinsic correlation length,
+    the relaxation time saturates to the bulk value and the h^2 scaling is lost
+  - If strong interfacial interactions suppress or enhance boundary-layer dynamics,
+    the surface/bulk decomposition no longer cleanly isolates the geometric confinement
+    effect
+  - If the system is too small (few chains or short chains), finite-size fluctuations
+    dominate and the scaling law cannot be reliably extracted
 sources:
 - id: ARXIV-2311.05886
-  title: Anisotropy of shear relaxation in primitive chain network simulations for entangled polymers
-    confined between flat walls
+  title: Anisotropy of shear relaxation in primitive chain network simulations for
+    entangled polymers confined between flat walls
   url: https://arxiv.org/abs/2311.05886
 solves:
 - P-anisotropy-of-shear-relaxation-in-primitive-chain-networ
@@ -178,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

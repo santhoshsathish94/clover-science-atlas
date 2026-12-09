@@ -12,154 +12,173 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6e86e1107b4e31458a46db5ef288e6788e1c0c1ce5f3a4595f3ed0927f0baf6c
-one_sentence_insight: Clinical whole-exome sequencing with a rigorous bioinformatic filtering pipeline
-  achieved a 25% molecular diagnostic rate for Mendelian disorders, far surpassing prior genetic testing
-  yields.
-the_trick: A multi-step bioinformatic funnel—starting from 200,000–400,000 raw variants per genome and
-  narrowing to 400–700 clinically useful candidates via BWA mapping, Atlas variant calling, and CASSANDRA
-  filtering—combined with a two-tiered clinical reporting framework and multidisciplinary roundtable review
-  to transform raw exome data into actionable diagnoses. High-coverage exome capture (>130× mean, >95%
-  target bases at ≥20×) ensured sufficient signal depth for reliable variant detection.
-counterfactual: Without this integrated pipeline, the majority of patients with suspected genetic disorders
-  would remain without a specific molecular diagnosis, enduring a prolonged diagnostic odyssey with adverse
-  consequences for treatment options, recurrence risk counseling, and allocation of medical resources.
+one_sentence_insight: Clinical whole-exome sequencing with a rigorous bioinformatic
+  filtering pipeline achieved a 25% molecular diagnostic rate for Mendelian disorders,
+  far surpassing prior genetic testing yields.
+the_trick: A multi-step bioinformatic funnel—starting from 200,000–400,000 raw variants
+  per genome and narrowing to 400–700 clinically useful candidates via BWA mapping,
+  Atlas variant calling, and CASSANDRA filtering—combined with a two-tiered clinical
+  reporting framework and multidisciplinary roundtable review to transform raw exome
+  data into actionable diagnoses. High-coverage exome capture (>130× mean, >95% target
+  bases at ≥20×) ensured sufficient signal depth for reliable variant detection.
+counterfactual: Without this integrated pipeline, the majority of patients with suspected
+  genetic disorders would remain without a specific molecular diagnosis, enduring
+  a prolonged diagnostic odyssey with adverse consequences for treatment options,
+  recurrence risk counseling, and allocation of medical resources.
 enabling_conditions:
 - CAP and CLIA certified clinical laboratory infrastructure at Baylor College of Medicine
-- Illumina HiSeq 2000 paired-end sequencing achieving >130× mean coverage with >95% of target bases at
-  ≥20×
+- Illumina HiSeq 2000 paired-end sequencing achieving >130× mean coverage with >95%
+  of target bases at ≥20×
 - VCRome version 2.1 exome capture reagent for targeted enrichment of coding regions
-- Multi-step bioinformatic pipeline (BWA, Atlas-SNP/Atlas-indel, CASSANDRA) reducing raw variants to clinically
-  actionable candidates
-- Multidisciplinary roundtable review by laboratory directors and clinical experts for variant classification
+- Multi-step bioinformatic pipeline (BWA, Atlas-SNP/Atlas-indel, CASSANDRA) reducing
+  raw variants to clinically actionable candidates
+- Multidisciplinary roundtable review by laboratory directors and clinical experts
+  for variant classification
 - Sanger sequencing confirmation for >86% of reported clinically significant variants
 problem_structure:
-  objects: Whole-exome sequencing data from peripheral-blood DNA of probands and parents, comprising approximately
-    200,000–400,000 raw genetic variants per genome mapped against the GRCh37/hg19 reference genome, along
-    with clinical phenotype synopses and population allele-frequency databases (1000 Genomes, ESP5400).
-  unknown: The specific causative mutated allele(s) responsible for each patient's Mendelian disorder
-    phenotype, and the overall molecular diagnostic yield achievable in an unselected consecutive patient
-    cohort.
-  constraints: Approximately 5% of coding regions are poorly covered by exome capture; multiple pseudogenes
-    and repetitive regions can obscure variant mapping; only variants with MAF <5% in population databases
-    are retained; ACMG classification categories govern clinical reporting; phenotype data must precede
-    interpretation to avoid confirmation bias.
-  objective: Maximize the molecular diagnostic yield (proportion of patients receiving a confirmed causative
-    genetic diagnosis) while maintaining clinical validity (Sanger confirmation rate) and minimizing false
-    positives through systematic filtering and expert review.
-  regime: Clinical diagnostic regime with 250 unselected consecutive patients suspected of having Mendelian
-    disorders, representing a broad phenotypic spectrum rather than a single-gene or single-phenotype
-    cohort.
-  invariants: The inheritance-mode breakdown (autosomal dominant, autosomal recessive, X-linked, dual)
-    must sum to total positive diagnoses; de novo mutation rates and novel variant proportions are fixed
-    by the underlying biology of the cohort; Sanger confirmation rate serves as a ground-truth validation
-    invariant for the bioinformatic pipeline.
+  objects: Whole-exome sequencing data from peripheral-blood DNA of probands and parents,
+    comprising approximately 200,000–400,000 raw genetic variants per genome mapped
+    against the GRCh37/hg19 reference genome, along with clinical phenotype synopses
+    and population allele-frequency databases (1000 Genomes, ESP5400).
+  unknown: The specific causative mutated allele(s) responsible for each patient's
+    Mendelian disorder phenotype, and the overall molecular diagnostic yield achievable
+    in an unselected consecutive patient cohort.
+  constraints: Approximately 5% of coding regions are poorly covered by exome capture;
+    multiple pseudogenes and repetitive regions can obscure variant mapping; only
+    variants with MAF <5% in population databases are retained; ACMG classification
+    categories govern clinical reporting; phenotype data must precede interpretation
+    to avoid confirmation bias.
+  objective: Maximize the molecular diagnostic yield (proportion of patients receiving
+    a confirmed causative genetic diagnosis) while maintaining clinical validity (Sanger
+    confirmation rate) and minimizing false positives through systematic filtering
+    and expert review.
+  regime: Clinical diagnostic regime with 250 unselected consecutive patients suspected
+    of having Mendelian disorders, representing a broad phenotypic spectrum rather
+    than a single-gene or single-phenotype cohort.
+  invariants: The inheritance-mode breakdown (autosomal dominant, autosomal recessive,
+    X-linked, dual) must sum to total positive diagnoses; de novo mutation rates and
+    novel variant proportions are fixed by the underlying biology of the cohort; Sanger
+    confirmation rate serves as a ground-truth validation invariant for the bioinformatic
+    pipeline.
 failed_attempts:
 - approach: Karyotype analysis for chromosomal abnormality detection
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Karyotype analysis yielded positive rates of only 5 to 15%, as it could only detect large-scale
-    chromosomal abnormalities and was blind to single-gene or small-scale mutations underlying most Mendelian
-    disorders.
+  why_it_failed: Karyotype analysis yielded positive rates of only 5 to 15%, as it
+    could only detect large-scale chromosomal abnormalities and was blind to single-gene
+    or small-scale mutations underlying most Mendelian disorders.
   span: s:025
 - approach: Chromosomal microarray analysis (array-based comparative genomic hybridization)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Chromosomal microarray analysis achieved only 15 to 20% diagnostic yield, as it could
-    detect copy-number variants but missed point mutations and small indels that constitute the majority
-    of Mendelian disease-causing alleles.
+  why_it_failed: Chromosomal microarray analysis achieved only 15 to 20% diagnostic
+    yield, as it could detect copy-number variants but missed point mutations and
+    small indels that constitute the majority of Mendelian disease-causing alleles.
   span: s:025
 - approach: Single-gene Sanger sequencing for candidate genes
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Single-gene Sanger sequencing yielded only 3 to 15% for genes associated with nonspecific
-    phenotypes (e.g., FOXG1, MECP2), reaching 47% only for highly specific phenotypes like CHD7 in CHARGE
-    syndrome, because the combinatorial space of candidate genes for broad phenotypes was too large to
-    test efficiently one gene at a time.
+  why_it_failed: Single-gene Sanger sequencing yielded only 3 to 15% for genes associated
+    with nonspecific phenotypes (e.g., FOXG1, MECP2), reaching 47% only for highly
+    specific phenotypes like CHD7 in CHARGE syndrome, because the combinatorial space
+    of candidate genes for broad phenotypes was too large to test efficiently one
+    gene at a time.
   span: s:025
-- approach: Naïve application of next-generation sequencing without a certified clinical pipeline
+- approach: Naïve application of next-generation sequencing without a certified clinical
+    pipeline
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The diagnostic yield for unselected patients with broad phenotypes in a certified clinical
-    laboratory setting was unknown, and raw exome data produced massive variant volumes requiring bioinformatic
-    analysis, with approximately 5% of coding regions poorly covered and pseudogenes obscuring variant
-    mapping.
+  why_it_failed: The diagnostic yield for unselected patients with broad phenotypes
+    in a certified clinical laboratory setting was unknown, and raw exome data produced
+    massive variant volumes requiring bioinformatic analysis, with approximately 5%
+    of coding regions poorly covered and pseudogenes obscuring variant mapping.
   span: s:005
 operator_interface:
   requires:
-  - A high-dimensional candidate space (≥10^5 raw candidates per instance) with a known or modelable prior
-    distribution over candidate relevance
+  - A high-dimensional candidate space (≥10^5 raw candidates per instance) with a
+    known or modelable prior distribution over candidate relevance
   - A phenotype or context synopsis available before filtering begins, enabling phenotype-conditioned
     candidate prioritization
-  - An orthogonal high-precision verification method applicable to a small candidate subset (e.g., independent
-    confirmation assay)
-  - A population-level frequency database or equivalent to filter common variants from rare-candidate
-    pool
+  - An orthogonal high-precision verification method applicable to a small candidate
+    subset (e.g., independent confirmation assay)
+  - A population-level frequency database or equivalent to filter common variants
+    from rare-candidate pool
   produces:
-  - A ranked shortlist of ≤10^3 candidates from an initial ≥10^5 candidate pool, with each candidate annotated
-    by a multi-criteria classification label
-  - A two-tiered output separating primary-hypothesis candidates from secondary findings, enabling tiered
-    downstream review
-  - A confirmed diagnosis set where each confirmed candidate has been validated by an orthogonal method
-    with >85% confirmation rate
+  - A ranked shortlist of ≤10^3 candidates from an initial ≥10^5 candidate pool, with
+    each candidate annotated by a multi-criteria classification label
+  - A two-tiered output separating primary-hypothesis candidates from secondary findings,
+    enabling tiered downstream review
+  - A confirmed diagnosis set where each confirmed candidate has been validated by
+    an orthogonal method with >85% confirmation rate
   conflicts_with:
-  - When the true causal signal resides in regions excluded by the enrichment step (e.g., non-enriched
-    regulatory or structural regions), the operator cannot recover it regardless of downstream filtering
-    quality
-  - When the candidate space is too small relative to the filter stringency (e.g., <10^2 candidates),
-    aggressive filtering may eliminate true positives along with noise
-  - When the phenotype synopsis is absent or too broad, phenotype-conditioned prioritization degrades
-    to unguided filtering, inflating the shortlist and reducing diagnostic precision
+  - When the true causal signal resides in regions excluded by the enrichment step
+    (e.g., non-enriched regulatory or structural regions), the operator cannot recover
+    it regardless of downstream filtering quality
+  - When the candidate space is too small relative to the filter stringency (e.g.,
+    <10^2 candidates), aggressive filtering may eliminate true positives along with
+    noise
+  - When the phenotype synopsis is absent or too broad, phenotype-conditioned prioritization
+    degrades to unguided filtering, inflating the shortlist and reducing diagnostic
+    precision
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A multi-stage progressive filtering cascade that reduces a high-dimensional candidate
-    space to a small actionable shortlist by applying sequentially stricter, complementary criteria at
-    each stage, followed by orthogonal verification of the surviving candidates.
+  abstract_form: 'A multi-stage progressive filtering cascade that reduces a high-dimensional
+    candidate space to a small actionable shortlist by applying sequentially stricter,
+    complementary criteria at each stage, followed by orthogonal verification of the
+    surviving candidates.
 
     '
-  before_state: 'A large candidate space (≥10^5 items per instance) generated by a high-throughput assay,
-    where the true causal item is present but indistinguishable from noise without systematic narrowing;
-    no prior knowledge of which region or subset contains the signal.
+  before_state: 'A large candidate space (≥10^5 items per instance) generated by a
+    high-throughput assay, where the true causal item is present but indistinguishable
+    from noise without systematic narrowing; no prior knowledge of which region or
+    subset contains the signal.
 
     '
-  obstacle: 'The combinatorial explosion of candidates from a high-throughput assay overwhelms direct
-    interpretation; prior low-resolution assays (targeting only coarse-scale features) achieve diagnostic
-    yields of only 5–20%, leaving the majority of instances unresolved because the signal resides at a
-    finer granularity than the assay resolves.
+  obstacle: 'The combinatorial explosion of candidates from a high-throughput assay
+    overwhelms direct interpretation; prior low-resolution assays (targeting only
+    coarse-scale features) achieve diagnostic yields of only 5–20%, leaving the majority
+    of instances unresolved because the signal resides at a finer granularity than
+    the assay resolves.
 
     '
-  transformation: 'Apply a cascade of progressively stricter filters—each targeting a different orthogonal
-    axis (quality, frequency, functional impact, phenotype relevance)—to reduce the candidate space by
-    ~1000× per stage, then verify each surviving candidate via an independent high-precision method, and
-    finally classify survivors through multidisciplinary expert review with phenotype-conditioned prioritization.
+  transformation: 'Apply a cascade of progressively stricter filters—each targeting
+    a different orthogonal axis (quality, frequency, functional impact, phenotype
+    relevance)—to reduce the candidate space by ~1000× per stage, then verify each
+    surviving candidate via an independent high-precision method, and finally classify
+    survivors through multidisciplinary expert review with phenotype-conditioned prioritization.
 
     '
-  invariant_exploited: 'The causal candidate occupies a distinct region of the multi-criteria filter space
-    (rare + high-quality + functionally impactful + phenotype-relevant) that is nearly orthogonal to the
-    noise distribution (common, low-quality, or functionally neutral), enabling near-complete separation
-    through sequential conjunction of independent filters.
+  invariant_exploited: 'The causal candidate occupies a distinct region of the multi-criteria
+    filter space (rare + high-quality + functionally impactful + phenotype-relevant)
+    that is nearly orthogonal to the noise distribution (common, low-quality, or functionally
+    neutral), enabling near-complete separation through sequential conjunction of
+    independent filters.
 
     '
-  cost_paid: 'Coverage loss in excluded regions (~5% of target space inaccessible); computational cost
-    of multi-stage bioinformatic pipeline; temporal cost of multidisciplinary expert review; residual
-    false-positive rate (~14%) requiring orthogonal confirmation; inability to detect signals outside
-    the enriched region regardless of filter quality.
+  cost_paid: 'Coverage loss in excluded regions (~5% of target space inaccessible);
+    computational cost of multi-stage bioinformatic pipeline; temporal cost of multidisciplinary
+    expert review; residual false-positive rate (~14%) requiring orthogonal confirmation;
+    inability to detect signals outside the enriched region regardless of filter quality.
 
     '
   preconditions:
-  - The causal signal must reside within the enriched/targeted subspace of the candidate space
-  - A phenotype or context synopsis must be available to enable phenotype-conditioned prioritization at
-    the final filtering stage
-  - An orthogonal high-precision verification method must exist for a small candidate subset
-  - A population-level frequency reference must be available to distinguish rare from common candidates
+  - The causal signal must reside within the enriched/targeted subspace of the candidate
+    space
+  - A phenotype or context synopsis must be available to enable phenotype-conditioned
+    prioritization at the final filtering stage
+  - An orthogonal high-precision verification method must exist for a small candidate
+    subset
+  - A population-level frequency reference must be available to distinguish rare from
+    common candidates
   failure_modes:
-  - Causal signal resides in non-enriched regions (e.g., regulatory, structural, or deep-interior regions
-    excluded by the enrichment step)
+  - Causal signal resides in non-enriched regions (e.g., regulatory, structural, or
+    deep-interior regions excluded by the enrichment step)
   - Causal gene or mechanism is not yet catalogued in any knowledge base, making phenotype-conditioned
     filtering unable to prioritize it
-  - Filter stringency is too aggressive for instances with atypical presentations, eliminating true positives
-    that do not conform to expected criteria
-  - High homology or repetitiveness in the candidate space causes mapping ambiguity, producing false candidates
-    that survive all filters
+  - Filter stringency is too aggressive for instances with atypical presentations,
+    eliminating true positives that do not conform to expected criteria
+  - High homology or repetitiveness in the candidate space causes mapping ambiguity,
+    producing false candidates that survive all filters
 sources:
 - id: PMC-4211433
   title: Clinical Whole-Exome Sequencing for the Diagnosis of Mendelian Disorders
@@ -203,6 +222,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

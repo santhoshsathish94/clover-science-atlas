@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3820005
 kind: solved_problem
-title: Biotinylated Rh(III) Complexes in Engineered Streptavidin for Accelerated Asymmetric C–H Activation
+title: Biotinylated Rh(III) Complexes in Engineered Streptavidin for Accelerated Asymmetric
+  C–H Activation
 year: 2012
 streams:
 - chemistry
@@ -12,150 +13,175 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5b0c611dd708f616b86d292332a123434a78d218b54eee5cc1b596ce3ebf7798
-one_sentence_insight: Anchoring a biotinylated Rh(III) catalyst inside streptavidin and engineering a
-  carboxylate residue near the metal center creates a bifunctional artificial metalloenzyme that accelerates
-  asymmetric C–H activation by up to 92-fold with enantioselectivity up to.
-the_trick: The biotin tag exploits streptavidin's ultra-high-affinity binding pocket to anchor the Rh
-  complex while leaving three coordination sites on the {Cp*Rh} moiety open for substrate binding. A site-directed
-  mutation (e.g., K121D or K121E) introduces a carboxylate base near the metal center that assists the
-  concerted metalation–deprotonation (CMD) step, solving both the rate and selectivity problems simultaneously—something
-  impossible with conventional small-molecule chiral ligands due to steric crowding around the pentamethylcyclopentadienyl
-  ring.
-counterfactual: Without the engineered carboxylate residue, wild-type streptavidin yields only trace product
-  after 36 hours, and the free biotinylated Rh complex without any protein scaffold gives nearly racemic
-  product (51.5:48.5 er), proving that both the chiral protein cavity and the proximal base are indispensable
-  for rate acceleration and enantioselectivity.
+one_sentence_insight: Anchoring a biotinylated Rh(III) catalyst inside streptavidin
+  and engineering a carboxylate residue near the metal center creates a bifunctional
+  artificial metalloenzyme that accelerates asymmetric C–H activation by up to 92-fold
+  with enantioselectivity up to.
+the_trick: The biotin tag exploits streptavidin's ultra-high-affinity binding pocket
+  to anchor the Rh complex while leaving three coordination sites on the {Cp*Rh} moiety
+  open for substrate binding. A site-directed mutation (e.g., K121D or K121E) introduces
+  a carboxylate base near the metal center that assists the concerted metalation–deprotonation
+  (CMD) step, solving both the rate and selectivity problems simultaneously—something
+  impossible with conventional small-molecule chiral ligands due to steric crowding
+  around the pentamethylcyclopentadienyl ring.
+counterfactual: Without the engineered carboxylate residue, wild-type streptavidin
+  yields only trace product after 36 hours, and the free biotinylated Rh complex without
+  any protein scaffold gives nearly racemic product (51.5:48.5 er), proving that both
+  the chiral protein cavity and the proximal base are indispensable for rate acceleration
+  and enantioselectivity.
 enabling_conditions:
-- Biotin-streptavidin binding affinity (Kd ~10⁻¹⁵ M) to anchor the catalyst inside the protein pocket
+- Biotin-streptavidin binding affinity (Kd ~10⁻¹⁵ M) to anchor the catalyst inside
+  the protein pocket
 - Three open coordination sites on the {Cp*Rh} moiety for substrate binding and catalysis
-- Site-directed mutagenesis to introduce a carboxylate-bearing residue (Asp or Glu) near the Rh center
-  to assist CMD
-- Dimeric [RhCp*biotinCl₂]₂ precursor that dissociates into monomeric units in aqueous solution for independent
-  site loading
-- Aqueous reaction medium compatible with both protein stability and organometallic catalysis
+- Site-directed mutagenesis to introduce a carboxylate-bearing residue (Asp or Glu)
+  near the Rh center to assist CMD
+- Dimeric [RhCp*biotinCl₂]₂ precursor that dissociates into monomeric units in aqueous
+  solution for independent site loading
+- Aqueous reaction medium compatible with both protein stability and organometallic
+  catalysis
 problem_structure:
-  objects: A {Cp*Rh} organometallic fragment with a biotinylated ligand, docked inside tetrameric streptavidin
-    (a four-site biotin-binding protein), with site-directed mutations introducing carboxylate residues
-    near the metal center. Substrates are benzhydroxamic acids coupled with alkenes.
-  unknown: The optimal combination of protein scaffold mutations and catalyst design that simultaneously
-    maximizes reaction rate (turnover acceleration) and enantioselectivity (enantiomeric ratio) for an
-    abiotic C–H activation benzannulation.
-  constraints: Three coordination sites on {Cp*Rh} must remain open for substrate binding, precluding
-    bulky chiral ligands in the first coordination sphere. The C–H activation proceeds via a CMD mechanism
-    requiring an exogenous carboxylate base. The protein pocket must accommodate the organometallic moiety
-    while leaving substrate access.
-  objective: Maximize both rate acceleration (k_bound/k_free) and enantioselectivity (er) for the benzannulation
-    of benzhydroxamic acids with alkenes under mild aqueous conditions.
-  regime: Mild aqueous conditions (room temperature, near-neutral pH), dilute organometallic catalyst
-    concentrations, tetrameric protein scaffold with four independent binding sites.
-  invariants: The biotin-streptavidin interaction is non-covalent and reversible only at extreme conditions
-    (effectively irreversible). The four streptavidin binding sites operate independently with no cooperative
-    effect. The {Cp*Rh} coordination geometry and the CMD mechanism are conserved across all mutants.
+  objects: A {Cp*Rh} organometallic fragment with a biotinylated ligand, docked inside
+    tetrameric streptavidin (a four-site biotin-binding protein), with site-directed
+    mutations introducing carboxylate residues near the metal center. Substrates are
+    benzhydroxamic acids coupled with alkenes.
+  unknown: The optimal combination of protein scaffold mutations and catalyst design
+    that simultaneously maximizes reaction rate (turnover acceleration) and enantioselectivity
+    (enantiomeric ratio) for an abiotic C–H activation benzannulation.
+  constraints: Three coordination sites on {Cp*Rh} must remain open for substrate
+    binding, precluding bulky chiral ligands in the first coordination sphere. The
+    C–H activation proceeds via a CMD mechanism requiring an exogenous carboxylate
+    base. The protein pocket must accommodate the organometallic moiety while leaving
+    substrate access.
+  objective: Maximize both rate acceleration (k_bound/k_free) and enantioselectivity
+    (er) for the benzannulation of benzhydroxamic acids with alkenes under mild aqueous
+    conditions.
+  regime: Mild aqueous conditions (room temperature, near-neutral pH), dilute organometallic
+    catalyst concentrations, tetrameric protein scaffold with four independent binding
+    sites.
+  invariants: The biotin-streptavidin interaction is non-covalent and reversible only
+    at extreme conditions (effectively irreversible). The four streptavidin binding
+    sites operate independently with no cooperative effect. The {Cp*Rh} coordination
+    geometry and the CMD mechanism are conserved across all mutants.
 failed_attempts:
-- approach: Attaching a bulky chiral ligand directly to the Rh center in the first coordination sphere
+- approach: Attaching a bulky chiral ligand directly to the Rh center in the first
+    coordination sphere
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Three coordination sites around the {Cp*Rh} moiety must remain open for substrate binding
-    and catalysis, which geometrically precludes attaching a bulky chiral ligand without blocking the
-    catalytic site.
+  why_it_failed: Three coordination sites around the {Cp*Rh} moiety must remain open
+    for substrate binding and catalysis, which geometrically precludes attaching a
+    bulky chiral ligand without blocking the catalytic site.
   span: s:004
-- approach: Using wild-type streptavidin as the protein scaffold without engineering a carboxylate residue
-    near the metal
+- approach: Using wild-type streptavidin as the protein scaffold without engineering
+    a carboxylate residue near the metal
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Wild-type streptavidin lacks a carboxylate base positioned near the Rh center to assist
-    the concerted metalation–deprotonation step, so the reaction yields only trace product after 36 hours
-    at room temperature.
+  why_it_failed: Wild-type streptavidin lacks a carboxylate base positioned near the
+    Rh center to assist the concerted metalation–deprotonation step, so the reaction
+    yields only trace product after 36 hours at room temperature.
   span: s:006
-- approach: Using the free biotinylated Rh complex without any protein scaffold to achieve enantioselectivity
+- approach: Using the free biotinylated Rh complex without any protein scaffold to
+    achieve enantioselectivity
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The free biotinylated Rh complex produces nearly racemic product (51.5:48.5 er) because
-    no chiral environment exists to differentiate enantiotopic C–H bonds, and the small biotin tag provides
-    insufficient steric asymmetry.
+  why_it_failed: The free biotinylated Rh complex produces nearly racemic product
+    (51.5:48.5 er) because no chiral environment exists to differentiate enantiotopic
+    C–H bonds, and the small biotin tag provides insufficient steric asymmetry.
   span: s:009
 operator_interface:
   requires:
-  - A catalytic metal complex bearing a high-affinity molecular anchor tag (e.g., biotin) that binds a
-    complementary protein pocket with Kd low enough for quantitative occupancy
-  - A protein scaffold with a deep, chiral, sterically enclosed binding pocket capable of accommodating
-    the anchored metal complex while leaving accessible volume for substrate binding and product release
-  - At least one amino acid position near the anchored metal center that can be mutated to introduce a
-    functional side chain (e.g., carboxylate) without destroying protein fold or binding affinity
-  - A target reaction whose rate-limiting step can be assisted by a proximal general base or acid (e.g.,
-    concerted metalation–deprotonation)
+  - A catalytic metal complex bearing a high-affinity molecular anchor tag (e.g.,
+    biotin) that binds a complementary protein pocket with Kd low enough for quantitative
+    occupancy
+  - A protein scaffold with a deep, chiral, sterically enclosed binding pocket capable
+    of accommodating the anchored metal complex while leaving accessible volume for
+    substrate binding and product release
+  - At least one amino acid position near the anchored metal center that can be mutated
+    to introduce a functional side chain (e.g., carboxylate) without destroying protein
+    fold or binding affinity
+  - A target reaction whose rate-limiting step can be assisted by a proximal general
+    base or acid (e.g., concerted metalation–deprotonation)
   produces:
-  - A bifunctional artificial metalloenzyme with a well-defined chiral microenvironment around the metal
-    center, yielding enantioenriched product (up to 93:7 er) from a reaction that is racemic with the
-    free catalyst
-  - Rate acceleration of the rate-limiting step by up to ~92-fold relative to the free catalyst, attributable
-    to the engineered proximal functional group
-  - Independent operation of multiple anchored catalyst copies within a multimeric protein scaffold, enabling
-    combinatorial library screening via mutagenesis
+  - A bifunctional artificial metalloenzyme with a well-defined chiral microenvironment
+    around the metal center, yielding enantioenriched product (up to 93:7 er) from
+    a reaction that is racemic with the free catalyst
+  - Rate acceleration of the rate-limiting step by up to ~92-fold relative to the
+    free catalyst, attributable to the engineered proximal functional group
+  - Independent operation of multiple anchored catalyst copies within a multimeric
+    protein scaffold, enabling combinatorial library screening via mutagenesis
   conflicts_with:
-  - Pre-occupation of the protein's anchor-binding sites by excess free ligand (e.g., free biotin) competitively
-    blocks catalyst incorporation and abolishes activity
-  - Substrates with poor aqueous solubility or reactive electrophilic warheads incompatible with the protein's
-    nucleophilic residues diminish both yield and selectivity
-  - Mutations that disrupt the protein fold or alter the biotin-binding pocket geometry destroy catalyst
-    anchoring and abolish all activity
+  - Pre-occupation of the protein's anchor-binding sites by excess free ligand (e.g.,
+    free biotin) competitively blocks catalyst incorporation and abolishes activity
+  - Substrates with poor aqueous solubility or reactive electrophilic warheads incompatible
+    with the protein's nucleophilic residues diminish both yield and selectivity
+  - Mutations that disrupt the protein fold or alter the biotin-binding pocket geometry
+    destroy catalyst anchoring and abolish all activity
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A catalytic species is anchored inside a chiral macromolecular scaffold via a high-affinity
-    molecular tag, and a single site-directed mutation introduces a functional residue near the active
-    site to supply a missing catalytic function (proximal base), thereby converting a racemic, slow catalyst
-    into an enantioselective, accelerated one.
+  abstract_form: 'A catalytic species is anchored inside a chiral macromolecular scaffold
+    via a high-affinity molecular tag, and a single site-directed mutation introduces
+    a functional residue near the active site to supply a missing catalytic function
+    (proximal base), thereby converting a racemic, slow catalyst into an enantioselective,
+    accelerated one.
 
     '
-  before_state: 'A small-molecule catalyst with a molecular anchor tag floats freely in solution, lacking
-    a chiral environment (yielding racemic product) and lacking a proximal functional group needed to
-    assist the rate-limiting step (yielding negligible turnover).
+  before_state: 'A small-molecule catalyst with a molecular anchor tag floats freely
+    in solution, lacking a chiral environment (yielding racemic product) and lacking
+    a proximal functional group needed to assist the rate-limiting step (yielding
+    negligible turnover).
 
     '
-  obstacle: 'The catalytic center requires multiple open coordination sites for substrate binding, which
-    geometrically precludes attaching a chiral ligand in the first coordination sphere; additionally,
-    the rate-limiting step requires a proximal base that cannot be positioned by conventional small-molecule
-    ligand design due to steric constraints around the rigid organometallic fragment.
+  obstacle: 'The catalytic center requires multiple open coordination sites for substrate
+    binding, which geometrically precludes attaching a chiral ligand in the first
+    coordination sphere; additionally, the rate-limiting step requires a proximal
+    base that cannot be positioned by conventional small-molecule ligand design due
+    to steric constraints around the rigid organometallic fragment.
 
     '
-  transformation: '(1) The molecular anchor tag binds the catalyst into a complementary chiral protein
-    pocket, imposing asymmetric confinement on all open coordination sites. (2) A single amino acid substitution
-    at a position proximal to the anchored metal center introduces a carboxylate side chain that acts
-    as an intramolecular general base, assisting the rate-limiting proton-transfer step.
+  transformation: '(1) The molecular anchor tag binds the catalyst into a complementary
+    chiral protein pocket, imposing asymmetric confinement on all open coordination
+    sites. (2) A single amino acid substitution at a position proximal to the anchored
+    metal center introduces a carboxylate side chain that acts as an intramolecular
+    general base, assisting the rate-limiting proton-transfer step.
 
     '
-  invariant_exploited: 'The extreme non-covalent affinity (Kd ~ 10⁻¹⁵ M) of the anchor–pocket interaction
-    ensures quantitative and irreversible occupancy of the binding site, so that every catalyst molecule
-    experiences the same chiral microenvironment; the protein scaffold''s rigidity preserves the spatial
-    relationship between the introduced functional residue and the metal center across the catalytic cycle.
+  invariant_exploited: 'The extreme non-covalent affinity (Kd ~ 10⁻¹⁵ M) of the anchor–pocket
+    interaction ensures quantitative and irreversible occupancy of the binding site,
+    so that every catalyst molecule experiences the same chiral microenvironment;
+    the protein scaffold''s rigidity preserves the spatial relationship between the
+    introduced functional residue and the metal center across the catalytic cycle.
 
     '
-  cost_paid: 'Substrate scope is restricted to molecules soluble and stable in aqueous buffer at near-neutral
-    pH; electrophilic or chelating substrates can poison the protein or the metal center; each new substrate
-    class may require iterative mutagenesis screening to find an optimally positioned functional residue;
-    the protein scaffold adds molecular weight and may impose diffusion limitations.
+  cost_paid: 'Substrate scope is restricted to molecules soluble and stable in aqueous
+    buffer at near-neutral pH; electrophilic or chelating substrates can poison the
+    protein or the metal center; each new substrate class may require iterative mutagenesis
+    screening to find an optimally positioned functional residue; the protein scaffold
+    adds molecular weight and may impose diffusion limitations.
 
     '
   preconditions:
-  - The catalyst must bear a molecular anchor tag with sub-nanomolar affinity for a protein binding pocket
-    that is deep, chiral, and has accessible volume for substrate ingress
-  - The rate-limiting step must be assistable by a single proximal functional group (acid or base) introduced
-    by point mutation
-  - The protein scaffold must tolerate the anchored metal complex without denaturation or loss of binding
-    affinity
-  - The reaction medium must be compatible with both the protein's structural stability and the catalyst's
-    reactivity (typically aqueous buffer)
+  - The catalyst must bear a molecular anchor tag with sub-nanomolar affinity for
+    a protein binding pocket that is deep, chiral, and has accessible volume for substrate
+    ingress
+  - The rate-limiting step must be assistable by a single proximal functional group
+    (acid or base) introduced by point mutation
+  - The protein scaffold must tolerate the anchored metal complex without denaturation
+    or loss of binding affinity
+  - The reaction medium must be compatible with both the protein's structural stability
+    and the catalyst's reactivity (typically aqueous buffer)
   failure_modes:
   - Competitive occupancy of the anchor-binding pocket by excess free ligand blocks catalyst incorporation (demonstrated: 8%
       yield with pre-loaded biotin)
-  - Substrates that are too electrophilic or too hydrophobic degrade yield and enantioselectivity (e.g.,
-    certain Michael acceptors)
-  - Mutations that perturb the protein fold or the anchor-binding geometry abolish catalysis entirely
-  - No cooperative effect between multiple anchored catalyst copies—each operates independently, so rate
-    acceleration per site does not compound across the multimeric scaffold
+  - Substrates that are too electrophilic or too hydrophobic degrade yield and enantioselectivity
+    (e.g., certain Michael acceptors)
+  - Mutations that perturb the protein fold or the anchor-binding geometry abolish
+    catalysis entirely
+  - No cooperative effect between multiple anchored catalyst copies—each operates
+    independently, so rate acceleration per site does not compound across the multimeric
+    scaffold
 sources:
 - id: PMC-3820005
-  title: Biotinylated Rh(III) Complexes in Engineered Streptavidin for Accelerated Asymmetric C–H Activation
+  title: Biotinylated Rh(III) Complexes in Engineered Streptavidin for Accelerated
+    Asymmetric C–H Activation
   url: https://doi.org/10.1126/science.1226132
 solves:
 - P-biotinylated-rh-iii-complexes-in-engineered-streptavidin
@@ -198,6 +224,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

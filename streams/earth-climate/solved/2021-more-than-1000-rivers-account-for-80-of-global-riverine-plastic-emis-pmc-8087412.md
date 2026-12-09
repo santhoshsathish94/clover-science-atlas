@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-8087412
 kind: solved_problem
-title: More than 1000 rivers account for 80% of global riverine plastic emissions into the ocean
+title: More than 1000 rivers account for 80% of global riverine plastic emissions
+  into the ocean
 year: 2021
 streams:
 - earth-climate
@@ -12,140 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 9a5af434f2eedc1e02d8a2ba56903fd32607e721df2bc6e8e41b50a8e6266aaa
-one_sentence_insight: Over 1000 rivers, especially small urban ones, account for 80% of global riverine
-  plastic emissions into the ocean, far more than previously estimated.
-the_trick: Replace basin-lumped waste generation with a high-resolution (3 × 3 arc sec) probabilistic
-  model that multiplies three spatially explicit transport probabilities—mobilization on land, overland
-  travel to a river, and river-to-ocean transit—by local mismanaged plastic waste density, so proximity
-  to rivers and coastlines dominates over basin size. Each sub-probability incorporates physical drivers
-  like precipitation, wind, terrain slope, land use, river discharge, and distance to ocean rather than
-  averaging over entire basins.
-counterfactual: Without spatial disaggregation, large rivers absorb all basin waste into a single bucket,
-  inflating their predicted emissions and rendering small coastal urban rivers invisible; previous studies
-  found only 47 and 5 rivers responsible for 80% of emissions versus 1656 in this model.
+one_sentence_insight: Over 1000 rivers, especially small urban ones, account for 80%
+  of global riverine plastic emissions into the ocean, far more than previously estimated.
+the_trick: Replace basin-lumped waste generation with a high-resolution (3 × 3 arc
+  sec) probabilistic model that multiplies three spatially explicit transport probabilities—mobilization
+  on land, overland travel to a river, and river-to-ocean transit—by local mismanaged
+  plastic waste density, so proximity to rivers and coastlines dominates over basin
+  size. Each sub-probability incorporates physical drivers like precipitation, wind,
+  terrain slope, land use, river discharge, and distance to ocean rather than averaging
+  over entire basins.
+counterfactual: Without spatial disaggregation, large rivers absorb all basin waste
+  into a single bucket, inflating their predicted emissions and rendering small coastal
+  urban rivers invisible; previous studies found only 47 and 5 rivers responsible
+  for 80% of emissions versus 1656 in this model.
 enabling_conditions:
-- High-resolution global land-use, precipitation, wind, and terrain-slope raster data at 3 × 3 arc sec
-  resolution
-- Flow-direction and river-network data enabling computation of shortest downslope paths to nearest river
-  cells
-- Field observation dataset of 136 data points from 67 rivers across 14 countries for calibration and
-  independent validation
-- Expert elicitation from 60 experts across 23 countries to set initial parameter bandwidths
-- Iterative global calibration loop (eight iterations) maximizing r² against field observations
+- High-resolution global land-use, precipitation, wind, and terrain-slope raster data
+  at 3 × 3 arc sec resolution
+- Flow-direction and river-network data enabling computation of shortest downslope
+  paths to nearest river cells
+- Field observation dataset of 136 data points from 67 rivers across 14 countries
+  for calibration and independent validation
+- Expert elicitation from 60 experts across 23 countries to set initial parameter
+  bandwidths
+- Iterative global calibration loop (eight iterations) maximizing r² against field
+  observations
 problem_structure:
-  objects: A global raster grid (3 × 3 arc sec cells) of land-based mismanaged plastic waste mass, overlaid
-    with river-network cells, flow-direction fields, land-use classifications, terrain slope, precipitation,
-    wind speed, river discharge, and Strahler stream order.
-  unknown: The annual mass of plastic (in metric tons) emitted by each individual river mouth into the
-    ocean, and the rank-ordering of rivers by emission magnitude.
-  constraints: Transport probability must decompose multiplicatively into three independent sub-probabilities
-    (mobilization, overland transport, river-to-ocean transit), each bounded in [0, 1]. Overland transport
-    probability decreases exponentially with distance to river. River-to-ocean transport increases with
-    discharge and stream order but decreases with distance to ocean.
-  objective: Maximize the coefficient of determination r² between predicted and observed riverine plastic
-    emissions across a global field-observation dataset, while minimizing the ratio between predicted
-    and observed total emissions.
-  regime: Global scale with ~3 × 3 arc sec spatial resolution, annual temporal averaging, monthly-average
-    discharge inputs; macroplastics only (microplastics excluded); steady-state annual budget rather than
-    event-driven flood dynamics.
-  invariants: Total mismanaged plastic waste mass in each grid cell is conserved and partitioned probabilistically
-    among transport pathways. The multiplicative chain rule P(E) = P(M) × P(R) × P(O) holds for every
-    cell independently. Sum of predicted emissions across all rivers must approximate the sum of observed
-    emissions within acceptable bounds.
+  objects: A global raster grid (3 × 3 arc sec cells) of land-based mismanaged plastic
+    waste mass, overlaid with river-network cells, flow-direction fields, land-use
+    classifications, terrain slope, precipitation, wind speed, river discharge, and
+    Strahler stream order.
+  unknown: The annual mass of plastic (in metric tons) emitted by each individual
+    river mouth into the ocean, and the rank-ordering of rivers by emission magnitude.
+  constraints: Transport probability must decompose multiplicatively into three independent
+    sub-probabilities (mobilization, overland transport, river-to-ocean transit),
+    each bounded in [0, 1]. Overland transport probability decreases exponentially
+    with distance to river. River-to-ocean transport increases with discharge and
+    stream order but decreases with distance to ocean.
+  objective: Maximize the coefficient of determination r² between predicted and observed
+    riverine plastic emissions across a global field-observation dataset, while minimizing
+    the ratio between predicted and observed total emissions.
+  regime: Global scale with ~3 × 3 arc sec spatial resolution, annual temporal averaging,
+    monthly-average discharge inputs; macroplastics only (microplastics excluded);
+    steady-state annual budget rather than event-driven flood dynamics.
+  invariants: Total mismanaged plastic waste mass in each grid cell is conserved and
+    partitioned probabilistically among transport pathways. The multiplicative chain
+    rule P(E) = P(M) × P(R) × P(O) holds for every cell independently. Sum of predicted
+    emissions across all rivers must approximate the sum of observed emissions within
+    acceptable bounds.
 failed_attempts:
-- approach: Empirical correlation between national mismanaged plastic waste statistics, population density,
-    and surface-trawl microplastic concentrations, extrapolated to rivers lacking data
+- approach: Empirical correlation between national mismanaged plastic waste statistics,
+    population density, and surface-trawl microplastic concentrations, extrapolated
+    to rivers lacking data
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These approaches lumped all mismanaged plastic waste within a river basin into a single
-    value, which led to disproportionately high predictions for large rivers while smaller rivers were
-    underestimated, because spatial variability of waste generation within basins was never accounted
-    for.
+  why_it_failed: These approaches lumped all mismanaged plastic waste within a river
+    basin into a single value, which led to disproportionately high predictions for
+    large rivers while smaller rivers were underestimated, because spatial variability
+    of waste generation within basins was never accounted for.
   span: s:004
 - approach: Surface net trawl sampling for monitoring microplastics in rivers
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Sampling methods using surface net trawls were suited for monitoring microplastics, but
-    insufficient sampled volumes limited by net opening width resulted in underestimation of macroplastics,
-    which account for most of the mass of plastic emissions.
+  why_it_failed: Sampling methods using surface net trawls were suited for monitoring
+    microplastics, but insufficient sampled volumes limited by net opening width resulted
+    in underestimation of macroplastics, which account for most of the mass of plastic
+    emissions.
   span: s:005
-- approach: Basin-lumped empirical indicators representative of waste generation inside a river basin
-    without spatial distribution
+- approach: Basin-lumped empirical indicators representative of waste generation inside
+    a river basin without spatial distribution
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous global estimates relied on empirical indicators representative of waste generation
-    inside a river basin without accounting for spatial distribution of plastic waste generation or climatological
-    and geographical differences within basins, producing ranges of 1.15–2.41 and 0.41–4 million metric
-    tons per year with no spatial resolution.
+  why_it_failed: Previous global estimates relied on empirical indicators representative
+    of waste generation inside a river basin without accounting for spatial distribution
+    of plastic waste generation or climatological and geographical differences within
+    basins, producing ranges of 1.15–2.41 and 0.41–4 million metric tons per year
+    with no spatial resolution.
   span: s:004
 operator_interface:
   requires:
-  - A spatially distributed source-density field on a regular grid (mass or count per cell)
-  - A directed flow-network or drainage topology connecting grid cells to a terminal sink
-  - Per-cell covariates for each transport stage (e.g., terrain, land use, climate drivers)
+  - A spatially distributed source-density field on a regular grid (mass or count
+    per cell)
+  - A directed flow-network or drainage topology connecting grid cells to a terminal
+    sink
+  - Per-cell covariates for each transport stage (e.g., terrain, land use, climate
+    drivers)
   - Field observations at a subset of sink locations for calibration
   produces:
   - Per-sink cumulative emission estimates as products of stage-wise probabilities
   - A ranked distribution of emitting sinks (not just a handful of dominant ones)
   - Per-cell probability maps showing spatial hotspots of source-to-sink connectivity
   conflicts_with:
-  - Systems where intermediate sinks or barriers between source and terminal sink are significant and
-    unmodeled
-  - Regimes where temporal episodicity (e.g., single-event floods) dominates the time-averaged flux
+  - Systems where intermediate sinks or barriers between source and terminal sink
+    are significant and unmodeled
+  - Regimes where temporal episodicity (e.g., single-event floods) dominates the time-averaged
+    flux
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a lumped aggregate flux estimate into a high-resolution spatial grid by multiplying
-    stage-wise, spatially explicit transport probabilities—each driven by local physical covariates—so
-    that the cumulative product along a path replaces a single basin-averaged scalar, revealing fine-scale
-    heterogeneity invisible at the coarse scale.
+  abstract_form: 'Decompose a lumped aggregate flux estimate into a high-resolution
+    spatial grid by multiplying stage-wise, spatially explicit transport probabilities—each
+    driven by local physical covariates—so that the cumulative product along a path
+    replaces a single basin-averaged scalar, revealing fine-scale heterogeneity invisible
+    at the coarse scale.
 
     '
-  before_state: 'A scalar aggregate quantity (e.g., total waste mass) assigned uniformly to each coarse
-    unit (e.g., basin), with no spatial differentiation of transport likelihood within the unit.
+  before_state: 'A scalar aggregate quantity (e.g., total waste mass) assigned uniformly
+    to each coarse unit (e.g., basin), with no spatial differentiation of transport
+    likelihood within the unit.
 
     '
-  obstacle: 'Coarse-unit aggregation conflates high-transport-probability sub-regions with low-transport-probability
-    sub-regions, causing large units to absorb all the mass into a single bucket and small high-proximity
-    units to become invisible, so the true distribution of flux to the terminal sink is systematically
-    distorted.
+  obstacle: 'Coarse-unit aggregation conflates high-transport-probability sub-regions
+    with low-transport-probability sub-regions, causing large units to absorb all
+    the mass into a single bucket and small high-proximity units to become invisible,
+    so the true distribution of flux to the terminal sink is systematically distorted.
 
     '
-  transformation: 'Discretize the domain into fine grid cells; for each cell compute a product of independent
-    stage-wise probabilities P(E) = P₁ × P₂ × … × Pₖ, where each Pᵢ is a function of local covariates
-    (terrain, climate, land use, distance to network) and decreases with path length or resistance; accumulate
-    the per-cell product times local source density over all cells draining to each sink to obtain per-sink
-    flux estimates.
+  transformation: 'Discretize the domain into fine grid cells; for each cell compute
+    a product of independent stage-wise probabilities P(E) = P₁ × P₂ × … × Pₖ, where
+    each Pᵢ is a function of local covariates (terrain, climate, land use, distance
+    to network) and decreases with path length or resistance; accumulate the per-cell
+    product times local source density over all cells draining to each sink to obtain
+    per-sink flux estimates.
 
     '
-  invariant_exploited: 'Multiplicative chain rule for independent probabilities along a directed path:
-    the total transport probability from source to sink factorizes as the product of stage-wise conditional
-    probabilities, enabling each stage to be independently parameterized and calibrated against local
-    physical drivers.
+  invariant_exploited: 'Multiplicative chain rule for independent probabilities along
+    a directed path: the total transport probability from source to sink factorizes
+    as the product of stage-wise conditional probabilities, enabling each stage to
+    be independently parameterized and calibrated against local physical drivers.
 
     '
-  cost_paid: 'Requires high-resolution spatial covariate layers (climate, terrain, land use, drainage
-    network) that may be unavailable or noisy in many regions; calibration demands expert elicitation
-    and iterative global optimization over multiple parameters; temporal averaging smooths episodic extremes
-    that may dominate actual flux.
+  cost_paid: 'Requires high-resolution spatial covariate layers (climate, terrain,
+    land use, drainage network) that may be unavailable or noisy in many regions;
+    calibration demands expert elicitation and iterative global optimization over
+    multiple parameters; temporal averaging smooths episodic extremes that may dominate
+    actual flux.
 
     '
   preconditions:
-  - A directed flow network or drainage topology exists and is resolvable at the grid resolution
-  - Each transport stage can be reasonably modeled as a multiplicative probability driven by local covariates
-  - Stage-wise probabilities are approximately independent (no strong cross-stage correlations)
+  - A directed flow network or drainage topology exists and is resolvable at the grid
+    resolution
+  - Each transport stage can be reasonably modeled as a multiplicative probability
+    driven by local covariates
+  - Stage-wise probabilities are approximately independent (no strong cross-stage
+    correlations)
   - Field observations exist at a subset of terminal sinks for calibration and validation
   failure_modes:
-  - Intermediate sinks or artificial barriers between source and terminal sink act as unmodeled traps,
-    causing overprediction of terminal flux
-  - Highly episodic or seasonal forcing (e.g., single-event floods) dominates the time-averaged flux,
-    making annual-mean covariates poor proxies
-  - In regions with missing or low-quality covariate data, the multiplicative chain amplifies errors through
-    compounding probability estimates
-  - The model cannot capture sub-grid-scale heterogeneity (e.g., point-source inputs) that falls below
-    the grid resolution
+  - Intermediate sinks or artificial barriers between source and terminal sink act
+    as unmodeled traps, causing overprediction of terminal flux
+  - Highly episodic or seasonal forcing (e.g., single-event floods) dominates the
+    time-averaged flux, making annual-mean covariates poor proxies
+  - In regions with missing or low-quality covariate data, the multiplicative chain
+    amplifies errors through compounding probability estimates
+  - The model cannot capture sub-grid-scale heterogeneity (e.g., point-source inputs)
+    that falls below the grid resolution
 sources:
 - id: PMC-8087412
-  title: More than 1000 rivers account for 80% of global riverine plastic emissions into the ocean
+  title: More than 1000 rivers account for 80% of global riverine plastic emissions
+    into the ocean
   url: https://doi.org/10.1126/sciadv.aaz5803
 solves:
 - P-more-than-1000-rivers-account-for-80-of-global-riverine-
@@ -188,6 +211,7 @@ provenance:
     exec_on: eng-00
     box: BoxA
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

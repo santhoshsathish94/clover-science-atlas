@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6283298
 kind: solved_problem
-title: Online Parallel Accumulation–Serial Fragmentation (PASEF) with a Novel Trapped Ion Mobility Mass
-  Spectrometer
+title: Online Parallel Accumulation–Serial Fragmentation (PASEF) with a Novel Trapped
+  Ion Mobility Mass Spectrometer
 year: 2018
 streams:
 - chemistry
@@ -13,141 +13,159 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 9dd39b34c732a4dbc410d6c68d8e6fd51d74941a4b3209323d7c6233a118ad1a
-one_sentence_insight: PASEF synchronizes quadrupole precursor selection with trapped ion mobility release
-  so all accumulated ions contribute to every MS/MS spectrum, multiplying sequencing speed above 100 Hz
-  without losing sensitivity.
-the_trick: A dual TIMS analyzer spatially separates ion accumulation and mobility analysis into two sequential
-  sections, allowing them to operate in parallel at near 100% duty cycles while one section fills the
-  other analyzes. A real-time FPGA-controlled quadrupole switches isolation windows within sub-milliseconds
-  to capture multiple mobility-resolved precursors per TIMS scan, so every accumulated ion batch contributes
+one_sentence_insight: PASEF synchronizes quadrupole precursor selection with trapped
+  ion mobility release so all accumulated ions contribute to every MS/MS spectrum,
+  multiplying sequencing speed above 100 Hz without losing sensitivity.
+the_trick: A dual TIMS analyzer spatially separates ion accumulation and mobility
+  analysis into two sequential sections, allowing them to operate in parallel at near
+  100% duty cycles while one section fills the other analyzes. A real-time FPGA-controlled
+  quadrupole switches isolation windows within sub-milliseconds to capture multiple
+  mobility-resolved precursors per TIMS scan, so every accumulated ion batch contributes
   to each MS/MS spectrum rather than being discarded between cycles.
-counterfactual: Without parallel accumulation, increasing MS/MS speed would necessarily imply fewer ions
-  per spectrum because ions are not stored during the separation process, leading to diminishing returns
-  in sensitivity rather than the N-fold increase achieved by PASEF. The signal-to-noise ratio essential
-  for identifying low-abundance peptides would degrade as acquisition rate rises.
+counterfactual: Without parallel accumulation, increasing MS/MS speed would necessarily
+  imply fewer ions per spectrum because ions are not stored during the separation
+  process, leading to diminishing returns in sensitivity rather than the N-fold increase
+  achieved by PASEF. The signal-to-noise ratio essential for identifying low-abundance
+  peptides would degrade as acquisition rate rises.
 enabling_conditions:
-- Dual TIMS analyzer with spatially separated accumulation and analysis regions enabling near-100% duty
-  cycle
-- Real-time FPGA control of RF and DC voltages with quadrupole switching times of 1 ms or less
-- Heuristic precursor selection algorithm limiting computation to ~100 ms by treating m/z and ion mobility
-  space as a route selection problem
-- Stepwise collision energy ramp as a function of ion mobility (52 eV to 32 eV) to accommodate varying
-  peptide sizes
-- MaxQuant four-dimensional isotope cluster assembly (m/z, retention time, ion mobility, intensity) for
-  downstream processing
+- Dual TIMS analyzer with spatially separated accumulation and analysis regions enabling
+  near-100% duty cycle
+- Real-time FPGA control of RF and DC voltages with quadrupole switching times of
+  1 ms or less
+- Heuristic precursor selection algorithm limiting computation to ~100 ms by treating
+  m/z and ion mobility space as a route selection problem
+- Stepwise collision energy ramp as a function of ion mobility (52 eV to 32 eV) to
+  accommodate varying peptide sizes
+- MaxQuant four-dimensional isotope cluster assembly (m/z, retention time, ion mobility,
+  intensity) for downstream processing
 problem_structure:
-  objects: Desolvated peptide ions characterized by mass-to-charge ratio (m/z), ion mobility (collisional
-    cross section), and retention time from liquid chromatography, arriving as a complex mixture with
-    peak widths on the order of seconds.
-  unknown: The optimal set of precursor ions to select for MS/MS fragmentation at each instant, maximizing
-    sequence coverage and protein identification while maintaining sufficient ion counts per spectrum
-    for reliable identification.
-  constraints: Time-of-flight mass spectra are acquired in ~100 microseconds while peptide elution peaks
-    span seconds; ions must be spatially confined by RF potentials (350 Vpp) in stacked PCB multipole
-    structures (8 mm inner diameter, 100 mm length); quadrupole isolation windows must switch within 1
-    ms; heuristic computation is capped at ~100 ms.
-  objective: Maximize the number of identified sequence-unique peptides and protein groups per unit time
-    while maintaining sensitivity (ion count per MS/MS spectrum) sufficient for low-abundance protein
-    detection at FDR below 1%.
-  regime: Bottom-up proteomics of complex mammalian proteomes (e.g., HeLa digest) analyzed by reversed-phase
-    liquid chromatography coupled to trapped ion mobility time-of-flight mass spectrometry, with sample
-    loads of ~200 ng and gradient times of ~2 hours.
-  invariants: The Mason-Schamp equation linearly relates reduced ion mobility (1/K0) to collisional cross
-    section (CCS) under fixed buffer gas conditions; the equilibrium condition in the TIMS tunnel balances
-    electrical force against gas drag force; total accumulated ion population per TIMS scan is conserved
-    regardless of how many MS/MS spectra are extracted from it.
+  objects: Desolvated peptide ions characterized by mass-to-charge ratio (m/z), ion
+    mobility (collisional cross section), and retention time from liquid chromatography,
+    arriving as a complex mixture with peak widths on the order of seconds.
+  unknown: The optimal set of precursor ions to select for MS/MS fragmentation at
+    each instant, maximizing sequence coverage and protein identification while maintaining
+    sufficient ion counts per spectrum for reliable identification.
+  constraints: Time-of-flight mass spectra are acquired in ~100 microseconds while
+    peptide elution peaks span seconds; ions must be spatially confined by RF potentials
+    (350 Vpp) in stacked PCB multipole structures (8 mm inner diameter, 100 mm length);
+    quadrupole isolation windows must switch within 1 ms; heuristic computation is
+    capped at ~100 ms.
+  objective: Maximize the number of identified sequence-unique peptides and protein
+    groups per unit time while maintaining sensitivity (ion count per MS/MS spectrum)
+    sufficient for low-abundance protein detection at FDR below 1%.
+  regime: Bottom-up proteomics of complex mammalian proteomes (e.g., HeLa digest)
+    analyzed by reversed-phase liquid chromatography coupled to trapped ion mobility
+    time-of-flight mass spectrometry, with sample loads of ~200 ng and gradient times
+    of ~2 hours.
+  invariants: The Mason-Schamp equation linearly relates reduced ion mobility (1/K0)
+    to collisional cross section (CCS) under fixed buffer gas conditions; the equilibrium
+    condition in the TIMS tunnel balances electrical force against gas drag force;
+    total accumulated ion population per TIMS scan is conserved regardless of how
+    many MS/MS spectra are extracted from it.
 failed_attempts:
-- approach: Standard data-dependent acquisition with time-of-flight instruments at increased MS/MS rates
+- approach: Standard data-dependent acquisition with time-of-flight instruments at
+    increased MS/MS rates
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Increasingly fast MS/MS acquisition necessarily implied fewer ions per spectrum because
-    ions were not accumulated in parallel during the chromatographic separation, causing sensitivity to
-    degrade and yielding diminishing returns in protein identification.
+  why_it_failed: Increasingly fast MS/MS acquisition necessarily implied fewer ions
+    per spectrum because ions were not accumulated in parallel during the chromatographic
+    separation, causing sensitivity to degrade and yielding diminishing returns in
+    protein identification.
   span: s:007
-- approach: Previous laboratory-prototype implementations of PASEF with manual precursor programming
+- approach: Previous laboratory-prototype implementations of PASEF with manual precursor
+    programming
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Earlier PASEF prototypes required manual precursor programming and were limited by the
-    speed of the electronics involved, preventing fully automated real-time synchronization between TIMS
-    and quadrupole operation.
+  why_it_failed: Earlier PASEF prototypes required manual precursor programming and
+    were limited by the speed of the electronics involved, preventing fully automated
+    real-time synchronization between TIMS and quadrupole operation.
   span: s:007
-- approach: Conventional ion mobility spectrometry formats (drift tube, traveling wave, etc.)
+- approach: Conventional ion mobility spectrometry formats (drift tube, traveling
+    wave, etc.)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Many ion mobility formats were not attractive for integration due to their size, high
-    voltage requirements, or poor efficiency of ion utilization, making them incompatible with the duty-cycle
-    and sensitivity demands of high-speed proteomics.
+  why_it_failed: Many ion mobility formats were not attractive for integration due
+    to their size, high voltage requirements, or poor efficiency of ion utilization,
+    making them incompatible with the duty-cycle and sensitivity demands of high-speed
+    proteomics.
   span: s:003
 operator_interface:
   requires:
-  - A separable two-dimensional feature space (e.g., drift-time × mass-to-charge) in which analytes occupy
-    resolvable coordinates
-  - A continuous upstream supply of analyte packets arriving at a rate faster than the analysis cycle
-    time
-  - Real-time control hardware capable of sub-millisecond reconfiguration of selection gates
+  - A separable two-dimensional feature space (e.g., drift-time × mass-to-charge)
+    in which analytes occupy resolvable coordinates
+  - A continuous upstream supply of analyte packets arriving at a rate faster than
+    the analysis cycle time
+  - Real-time control hardware capable of sub-millisecond reconfiguration of selection
+    gates
   produces:
-  - N-fold multiplexed analysis frames per single analysis cycle, each frame resolving a distinct slice
-    of the feature space
-  - Full-sensitivity output where analyte count per frame equals the total accumulated population, independent
-    of cycle speed
+  - N-fold multiplexed analysis frames per single analysis cycle, each frame resolving
+    a distinct slice of the feature space
+  - Full-sensitivity output where analyte count per frame equals the total accumulated
+    population, independent of cycle speed
   conflicts_with:
-  - Feature-space complexity exceeding the heuristic solver's computational budget within the cycle window
-  - Upstream supply rate slower than the analysis cycle, causing accumulation-region starvation and negating
-    parallelism
+  - Feature-space complexity exceeding the heuristic solver's computational budget
+    within the cycle window
+  - Upstream supply rate slower than the analysis cycle, causing accumulation-region
+    starvation and negating parallelism
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A dual-stage pipeline spatially partitions a single processing channel into a concurrent
-    accumulation stage and a sequential analysis stage, then synchronizes a real-time gated selector to
-    extract multiple feature-resolved sub-frames per analysis cycle, achieving near-100% duty cycle and
-    N-fold throughput multiplication without sacrificing per-frame signal density.
+  abstract_form: 'A dual-stage pipeline spatially partitions a single processing channel
+    into a concurrent accumulation stage and a sequential analysis stage, then synchronizes
+    a real-time gated selector to extract multiple feature-resolved sub-frames per
+    analysis cycle, achieving near-100% duty cycle and N-fold throughput multiplication
+    without sacrificing per-frame signal density.
 
     '
-  before_state: 'A single processing channel where analyte arrival is continuous but analysis is sequential
-    and brief, creating a temporal mismatch: most arriving analytes are discarded or idle during analysis,
-    and increasing analysis speed proportionally reduces the analyte population available per output frame.
+  before_state: 'A single processing channel where analyte arrival is continuous but
+    analysis is sequential and brief, creating a temporal mismatch: most arriving
+    analytes are discarded or idle during analysis, and increasing analysis speed
+    proportionally reduces the analyte population available per output frame.
 
     '
-  obstacle: 'Serial acquisition imposes a hard tradeoff between throughput and per-frame signal density
-    — speeding up analysis necessarily starves each frame of analytes because accumulation and analysis
-    cannot overlap in a single-stage architecture.
+  obstacle: 'Serial acquisition imposes a hard tradeoff between throughput and per-frame
+    signal density — speeding up analysis necessarily starves each frame of analytes
+    because accumulation and analysis cannot overlap in a single-stage architecture.
 
     '
-  transformation: 'Split the processing channel into two spatially distinct stages (accumulation and analysis)
-    operating concurrently; ramp a separation field in the analysis stage to resolve analytes along one
-    feature dimension; synchronize a fast gated selector to switch isolation windows within sub-cycle
-    times, yielding N distinct sub-frames per analysis cycle; employ a heuristic route-selection algorithm
+  transformation: 'Split the processing channel into two spatially distinct stages
+    (accumulation and analysis) operating concurrently; ramp a separation field in
+    the analysis stage to resolve analytes along one feature dimension; synchronize
+    a fast gated selector to switch isolation windows within sub-cycle times, yielding
+    N distinct sub-frames per analysis cycle; employ a heuristic route-selection algorithm
     to choose optimal precursors within a fixed computational budget.
 
     '
-  invariant_exploited: 'The linear relationship between a physical transport coefficient (reduced mobility)
-    and the equilibrium position in a ramped field gradient, which allows deterministic sequential release
-    of analytes by feature coordinate, enabling the gated selector to target each sub-frame at a known
-    time window.
+  invariant_exploited: 'The linear relationship between a physical transport coefficient
+    (reduced mobility) and the equilibrium position in a ramped field gradient, which
+    allows deterministic sequential release of analytes by feature coordinate, enabling
+    the gated selector to target each sub-frame at a known time window.
 
     '
-  cost_paid: 'Heuristic approximation of the optimal precursor-selection route (NP-hard in general) within
-    a ~100 ms computational budget; hardware complexity of dual-stage architecture with real-time FPGA
-    control; ramp-time floor below which the parallelism advantage degrades (e.g., 25 ms ramp yields ~60%
-    fewer frames than 100 ms).
+  cost_paid: 'Heuristic approximation of the optimal precursor-selection route (NP-hard
+    in general) within a ~100 ms computational budget; hardware complexity of dual-stage
+    architecture with real-time FPGA control; ramp-time floor below which the parallelism
+    advantage degrades (e.g., 25 ms ramp yields ~60% fewer frames than 100 ms).
 
     '
   preconditions:
-  - Analyte population must be continuously supplied at a rate exceeding the analysis cycle time to keep
-    the accumulation stage saturated
-  - The feature space must be at least two-dimensional with one dimension resolvable by a ramped-field
-    separation mechanism
-  - Real-time control latency must be sub-millisecond relative to the analysis cycle to maintain synchronization
+  - Analyte population must be continuously supplied at a rate exceeding the analysis
+    cycle time to keep the accumulation stage saturated
+  - The feature space must be at least two-dimensional with one dimension resolvable
+    by a ramped-field separation mechanism
+  - Real-time control latency must be sub-millisecond relative to the analysis cycle
+    to maintain synchronization
   failure_modes:
-  - When sample complexity exceeds the heuristic solver's capacity within the fixed computational window,
-    sequencing efficiency degrades and sub-frames contain suboptimal analyte selections
-  - When the analysis ramp time is too short, the accumulation stage cannot refill before the next cycle,
-    collapsing the duty cycle toward single-stage performance
-  - When the upstream supply rate drops below the analysis cycle rate, the accumulation stage starves
-    and per-frame signal density falls despite parallelism
+  - When sample complexity exceeds the heuristic solver's capacity within the fixed
+    computational window, sequencing efficiency degrades and sub-frames contain suboptimal
+    analyte selections
+  - When the analysis ramp time is too short, the accumulation stage cannot refill
+    before the next cycle, collapsing the duty cycle toward single-stage performance
+  - When the upstream supply rate drops below the analysis cycle rate, the accumulation
+    stage starves and per-frame signal density falls despite parallelism
 sources:
 - id: PMC-6283298
-  title: Online Parallel Accumulation–Serial Fragmentation (PASEF) with a Novel Trapped Ion Mobility Mass
-    Spectrometer
+  title: Online Parallel Accumulation–Serial Fragmentation (PASEF) with a Novel Trapped
+    Ion Mobility Mass Spectrometer
   url: https://doi.org/10.1074/mcp.tir118.000900
 solves:
 - P-online-parallel-accumulation-serial-fragmentation-pasef-
@@ -190,6 +208,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

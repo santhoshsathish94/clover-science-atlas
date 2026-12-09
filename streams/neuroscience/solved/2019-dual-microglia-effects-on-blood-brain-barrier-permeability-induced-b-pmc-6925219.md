@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-6925219
 kind: solved_problem
-title: Dual microglia effects on blood brain barrier permeability induced by systemic inflammation
+title: Dual microglia effects on blood brain barrier permeability induced by systemic
+  inflammation
 year: 2019
 streams:
 - neuroscience
@@ -12,154 +13,175 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 6793913bd8f38b77a9521572b4d9916fe47b84484bb9bb441952a8a6656ab2fe
-one_sentence_insight: Microglia flip from protective to destructive during sustained inflammation, first
-  sealing the blood-brain barrier via Claudin-5 then dismantling it by phagocytosing astrocytic end-feet.
-the_trick: The authors combined genetic microglia ablation (Iba1-tTA::tetO-DTA with timed doxycycline
-  withdrawal), pharmacological inhibition (Minocycline), and CCR5 receptor blockade (DAPTA) to dissect
-  the temporal switch in microglia function at single-cell resolution via two-photon imaging. By ablating
-  microglia at early versus late timepoints they showed opposing effects—early loss worsened BBB leak
-  while late loss paradoxically reduced it—proving microglia have time-dependent, dual roles rather than
-  a uniform harmful or protective function.
-counterfactual: Without temporal dissection of microglia ablation, the field would have treated microglia
-  as uniformly harmful during inflammation, missing the protective Claudin-5-mediated sealing mechanism
-  and the CCL5-CCR5 chemoattractant pathway that recruits microglia to vessels.
+one_sentence_insight: Microglia flip from protective to destructive during sustained
+  inflammation, first sealing the blood-brain barrier via Claudin-5 then dismantling
+  it by phagocytosing astrocytic end-feet.
+the_trick: The authors combined genetic microglia ablation (Iba1-tTA::tetO-DTA with
+  timed doxycycline withdrawal), pharmacological inhibition (Minocycline), and CCR5
+  receptor blockade (DAPTA) to dissect the temporal switch in microglia function at
+  single-cell resolution via two-photon imaging. By ablating microglia at early versus
+  late timepoints they showed opposing effects—early loss worsened BBB leak while
+  late loss paradoxically reduced it—proving microglia have time-dependent, dual roles
+  rather than a uniform harmful or protective function.
+counterfactual: Without temporal dissection of microglia ablation, the field would
+  have treated microglia as uniformly harmful during inflammation, missing the protective
+  Claudin-5-mediated sealing mechanism and the CCL5-CCR5 chemoattractant pathway that
+  recruits microglia to vessels.
 enabling_conditions:
-- In vivo two-photon imaging of Cx3cr1-GFP microglia combined with fluorescent dextran injection for real-time
-  BBB permeability tracking
-- Genetic microglia ablation system (Iba1-tTA::tetO-DTA) with controllable doxycycline withdrawal timing
-- MRL/lpr lupus mouse model providing spontaneous systemic autoimmune inflammation without direct neuronal
-  infection
-- Microarray profiling of sorted microglia and astrocytes to identify differentially expressed genes (Claudin-5,
-  CD68)
+- In vivo two-photon imaging of Cx3cr1-GFP microglia combined with fluorescent dextran
+  injection for real-time BBB permeability tracking
+- Genetic microglia ablation system (Iba1-tTA::tetO-DTA) with controllable doxycycline
+  withdrawal timing
+- MRL/lpr lupus mouse model providing spontaneous systemic autoimmune inflammation
+  without direct neuronal infection
+- Microarray profiling of sorted microglia and astrocytes to identify differentially
+  expressed genes (Claudin-5, CD68)
 - CCR5 antagonist DAPTA for pharmacological dissection of chemotactic signaling
-- Cultured endothelial-microglia co-culture system to validate CCL5 release and Ccr5 expression
+- Cultured endothelial-microglia co-culture system to validate CCL5 release and Ccr5
+  expression
 problem_structure:
-  objects: Two opposing microglia subpopulations (protective Claudin-5-expressing M_p and phagocytic CD68-expressing
-    M_f) acting on blood-brain barrier permeability P(t), modulated by CCL5-CCR5 chemotactic signaling
-    and astrocytic end-foot integrity.
-  unknown: The time-dependent sign and magnitude of microglia contribution to BBB permeability—specifically
-    the crossover point where microglia switch from net protective to net destructive.
-  constraints: Microglia ablation removes both subpopulations simultaneously (cannot selectively ablate
-    one phenotype). Ccr5 expression is developmentally regulated (present in adult, absent in neonatal
-    microglia). Migration and activation are separable processes (Minocycline blocks activation but not
-    migration).
-  objective: Identify the molecular mechanisms and temporal dynamics governing microglia-mediated BBB
-    integrity, resolving whether microglia are protective, destructive, or both.
-  regime: Acute-to-subacute systemic inflammation (LPS or lupus-driven) over 7 days in adult mice, with
-    BBB permeability measured across molecular weight thresholds (10–70 kDa dextrans).
-  invariants: Baseline BBB permeability P_0 is constant. The CCL5-CCR5 chemotactic axis is the sole identified
-    recruitment signal for vessel-associated microglia. Claudin-5 expression in microglia is restricted
-    to the vessel-associated phenotype.
+  objects: Two opposing microglia subpopulations (protective Claudin-5-expressing
+    M_p and phagocytic CD68-expressing M_f) acting on blood-brain barrier permeability
+    P(t), modulated by CCL5-CCR5 chemotactic signaling and astrocytic end-foot integrity.
+  unknown: The time-dependent sign and magnitude of microglia contribution to BBB
+    permeability—specifically the crossover point where microglia switch from net
+    protective to net destructive.
+  constraints: Microglia ablation removes both subpopulations simultaneously (cannot
+    selectively ablate one phenotype). Ccr5 expression is developmentally regulated
+    (present in adult, absent in neonatal microglia). Migration and activation are
+    separable processes (Minocycline blocks activation but not migration).
+  objective: Identify the molecular mechanisms and temporal dynamics governing microglia-mediated
+    BBB integrity, resolving whether microglia are protective, destructive, or both.
+  regime: Acute-to-subacute systemic inflammation (LPS or lupus-driven) over 7 days
+    in adult mice, with BBB permeability measured across molecular weight thresholds
+    (10–70 kDa dextrans).
+  invariants: Baseline BBB permeability P_0 is constant. The CCL5-CCR5 chemotactic
+    axis is the sole identified recruitment signal for vessel-associated microglia.
+    Claudin-5 expression in microglia is restricted to the vessel-associated phenotype.
 failed_attempts:
-- approach: Static imaging of microglia dynamics without simultaneous BBB permeability measurement in
-    live animals during controlled inflammation
+- approach: Static imaging of microglia dynamics without simultaneous BBB permeability
+    measurement in live animals during controlled inflammation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior studies could not distinguish whether microglia protect or damage the BBB because
-    they lacked temporal resolution—imaging microglia dynamics and BBB permeability simultaneously in
-    live animals during controlled inflammation.
+  why_it_failed: Prior studies could not distinguish whether microglia protect or
+    damage the BBB because they lacked temporal resolution—imaging microglia dynamics
+    and BBB permeability simultaneously in live animals during controlled inflammation.
   span: s:007
-- approach: Complete microglia ablation in mature mice interpreted as a uniform test of microglia necessity
-    for BBB integrity
+- approach: Complete microglia ablation in mature mice interpreted as a uniform test
+    of microglia necessity for BBB integrity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Microglia ablation experiments showed conflicting results because complete ablation removed
-    both protective and destructive subpopulations simultaneously, making it impossible to identify the
-    net direction of microglia action without temporal dissection.
+  why_it_failed: Microglia ablation experiments showed conflicting results because
+    complete ablation removed both protective and destructive subpopulations simultaneously,
+    making it impossible to identify the net direction of microglia action without
+    temporal dissection.
   span: s:004
-- approach: Treating vessel-associated microglia as a distinct population derived from systemic macrophages
-    rather than resident brain microglia
+- approach: Treating vessel-associated microglia as a distinct population derived
+    from systemic macrophages rather than resident brain microglia
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The field could not resolve whether vessel-associated microglia represented a distinct
-    population derived from systemic macrophages or resident brain microglia, nor could they identify
-    the molecular signals triggering microglia migration and phenotype switching.
+  why_it_failed: The field could not resolve whether vessel-associated microglia represented
+    a distinct population derived from systemic macrophages or resident brain microglia,
+    nor could they identify the molecular signals triggering microglia migration and
+    phenotype switching.
   span: s:011
-- approach: Assuming microglia do not express tight-junction proteins or directly interact with astrocytic
-    end-feet
+- approach: Assuming microglia do not express tight-junction proteins or directly
+    interact with astrocytic end-feet
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: No prior study demonstrated that microglia express tight-junction proteins like Claudin-5
-    or directly interact with astrocytic end-feet to modulate barrier function, leaving the protective
-    mechanism entirely unobserved.
+  why_it_failed: No prior study demonstrated that microglia express tight-junction
+    proteins like Claudin-5 or directly interact with astrocytic end-feet to modulate
+    barrier function, leaving the protective mechanism entirely unobserved.
   span: s:012
 operator_interface:
   requires:
-  - A single agent population whose functional sign (protective vs. destructive) is known to flip over
-    time due to internal phenotype switching
-  - Ability to selectively ablate or inhibit the agent at distinct timepoints within the dynamic window
-  - A measurable output variable that responds monotonically to each sub-population's activity
-  - At least two distinguishable sub-population markers (e.g., surface or intracellular) to track phenotype
-    ratios over time
+  - A single agent population whose functional sign (protective vs. destructive) is
+    known to flip over time due to internal phenotype switching
+  - Ability to selectively ablate or inhibit the agent at distinct timepoints within
+    the dynamic window
+  - A measurable output variable that responds monotonically to each sub-population's
+    activity
+  - At least two distinguishable sub-population markers (e.g., surface or intracellular)
+    to track phenotype ratios over time
   produces:
-  - Signed temporal profile of net agent effect on the output variable, decomposed into protective and
-    destructive sub-population contributions
+  - Signed temporal profile of net agent effect on the output variable, decomposed
+    into protective and destructive sub-population contributions
   - Identification of the crossover timepoint at which the net effect sign flips
-  - Causal attribution of each sub-population's contribution to the output at each timepoint via selective
-    ablation
+  - Causal attribution of each sub-population's contribution to the output at each
+    timepoint via selective ablation
   conflicts_with:
-  - Systems where the agent population is homogeneous and does not undergo phenotype switching over time
-  - Systems where ablation tools cannot distinguish sub-populations or where ablation kinetics are too
-    slow relative to the phenotype switch window
-  - Output variables that are non-monotonic or saturating with respect to sub-population densities, preventing
-    clean sign-flip detection
+  - Systems where the agent population is homogeneous and does not undergo phenotype
+    switching over time
+  - Systems where ablation tools cannot distinguish sub-populations or where ablation
+    kinetics are too slow relative to the phenotype switch window
+  - Output variables that are non-monotonic or saturating with respect to sub-population
+    densities, preventing clean sign-flip detection
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: temporal_sign_flip_via_phenotype_switching
-  abstract_form: 'A single agent population undergoes an internal phenotype switch over time, producing
-    sub-populations with opposing signs of effect on a shared output; selective ablation at different
-    timepoints reveals a sign-flip in the net causal effect, proving the agent is not uniformly beneficial
-    or harmful.
+  abstract_form: 'A single agent population undergoes an internal phenotype switch
+    over time, producing sub-populations with opposing signs of effect on a shared
+    output; selective ablation at different timepoints reveals a sign-flip in the
+    net causal effect, proving the agent is not uniformly beneficial or harmful.
 
     '
-  before_state: 'A single agent population is observed to correlate with a dynamic output variable during
-    a perturbation, but its net effect (protective or destructive) is ambiguous because the population
-    is heterogeneous and its composition changes over time.
+  before_state: 'A single agent population is observed to correlate with a dynamic
+    output variable during a perturbation, but its net effect (protective or destructive)
+    is ambiguous because the population is heterogeneous and its composition changes
+    over time.
 
     '
-  obstacle: 'The agent population cannot be classified as uniformly beneficial or harmful because its
-    internal phenotype ratio shifts over time, causing the net effect on the output to change sign; static
-    or single-timepoint ablation experiments yield contradictory conclusions depending on when they are
-    performed.
+  obstacle: 'The agent population cannot be classified as uniformly beneficial or
+    harmful because its internal phenotype ratio shifts over time, causing the net
+    effect on the output to change sign; static or single-timepoint ablation experiments
+    yield contradictory conclusions depending on when they are performed.
 
     '
-  transformation: 'Perform selective ablation or inhibition of the agent at multiple distinct timepoints
-    within the dynamic window, measure the output at each timepoint, and compare the direction of the
-    ablation effect across timepoints to detect a sign-flip; then identify molecular markers distinguishing
-    the protective and destructive sub-populations and quantify their relative contributions via expression
-    profiling or co-culture assays.
+  transformation: 'Perform selective ablation or inhibition of the agent at multiple
+    distinct timepoints within the dynamic window, measure the output at each timepoint,
+    and compare the direction of the ablation effect across timepoints to detect a
+    sign-flip; then identify molecular markers distinguishing the protective and destructive
+    sub-populations and quantify their relative contributions via expression profiling
+    or co-culture assays.
 
     '
-  invariant_exploited: 'The additive decomposition of the output into opposing sub-population contributions:
-    if P(t) = P0 + α·M_destructive(t) − β·M_protective(t), then ablation (zeroing both sub-populations)
-    shifts P toward P0, and the direction of the shift reveals which sub-population dominates at time
-    t.
+  invariant_exploited: 'The additive decomposition of the output into opposing sub-population
+    contributions: if P(t) = P0 + α·M_destructive(t) − β·M_protective(t), then ablation
+    (zeroing both sub-populations) shifts P toward P0, and the direction of the shift
+    reveals which sub-population dominates at time t.
 
     '
-  cost_paid: 'Requires multiple independent ablation experiments at different timepoints (increasing experimental
-    cost linearly with number of timepoints); requires distinguishable molecular markers for each sub-population
-    phenotype; requires the phenotype switch to occur within a resolvable temporal window; ablation tools
-    may have off-target effects on non-target populations.
+  cost_paid: 'Requires multiple independent ablation experiments at different timepoints
+    (increasing experimental cost linearly with number of timepoints); requires distinguishable
+    molecular markers for each sub-population phenotype; requires the phenotype switch
+    to occur within a resolvable temporal window; ablation tools may have off-target
+    effects on non-target populations.
 
     '
   preconditions:
-  - The agent population must be heterogeneous with at least two functionally opposing sub-populations
-  - The phenotype switch must occur on a timescale resolvable by the experimental design
-  - Selective ablation or inhibition must be achievable without eliminating all sub-populations uniformly
-    (or uniform ablation must be interpretable via the additive model)
-  - The output variable must respond measurably and monotonically to each sub-population's activity level
+  - The agent population must be heterogeneous with at least two functionally opposing
+    sub-populations
+  - The phenotype switch must occur on a timescale resolvable by the experimental
+    design
+  - Selective ablation or inhibition must be achievable without eliminating all sub-populations
+    uniformly (or uniform ablation must be interpretable via the additive model)
+  - The output variable must respond measurably and monotonically to each sub-population's
+    activity level
   failure_modes:
-  - If the phenotype switch is too rapid relative to the ablation window, the sign-flip cannot be resolved
-    and the agent appears uniformly harmful or beneficial
-  - If sub-populations cannot be molecularly distinguished, the additive decomposition cannot be validated
-    and the mechanism remains a black-box temporal correlation
-  - If the output variable saturates or is non-monotonic with respect to sub-population density, the sign
-    of the ablation effect may not cleanly reflect which sub-population dominates
-  - If ablation kinetics are slow relative to the phenotype switch, the ablation at a given timepoint
-    may not cleanly isolate the sub-population composition at that time
+  - If the phenotype switch is too rapid relative to the ablation window, the sign-flip
+    cannot be resolved and the agent appears uniformly harmful or beneficial
+  - If sub-populations cannot be molecularly distinguished, the additive decomposition
+    cannot be validated and the mechanism remains a black-box temporal correlation
+  - If the output variable saturates or is non-monotonic with respect to sub-population
+    density, the sign of the ablation effect may not cleanly reflect which sub-population
+    dominates
+  - If ablation kinetics are slow relative to the phenotype switch, the ablation at
+    a given timepoint may not cleanly isolate the sub-population composition at that
+    time
 sources:
 - id: PMC-6925219
-  title: Dual microglia effects on blood brain barrier permeability induced by systemic inflammation
+  title: Dual microglia effects on blood brain barrier permeability induced by systemic
+    inflammation
   url: https://doi.org/10.1038/s41467-019-13812-z
 solves:
 - P-dual-microglia-effects-on-blood-brain-barrier-permeabili
@@ -200,6 +222,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

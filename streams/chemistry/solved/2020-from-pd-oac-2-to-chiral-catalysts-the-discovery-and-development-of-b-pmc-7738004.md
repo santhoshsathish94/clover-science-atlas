@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-7738004
 kind: solved_problem
-title: 'From Pd(OAc)2 to Chiral Catalysts: The Discovery and Development of Bifunctional Mono-N-Protected
-  Amino Acid Ligands for Diverse C–H Functionalization Reactions'
+title: 'From Pd(OAc)2 to Chiral Catalysts: The Discovery and Development of Bifunctional
+  Mono-N-Protected Amino Acid Ligands for Diverse C–H Functionalization Reactions'
 year: 2020
 streams:
 - chemistry
@@ -13,151 +13,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 63c947941f82549c4a361849c921f9e248fc11e5ad6c2a8083957ad56541a0aa
-one_sentence_insight: Bifunctional MPAA ligands bind Pd(II) bidentate and use their own deprotonated amidate
-  N–H as the internal base to accelerate C–H cleavage via CMD while relaying chirality.
-the_trick: The MPAA ligand coordinates to Pd(II) through both its carboxylate oxygen and its deprotonated
-  amidate nitrogen, forming a rigid monomeric bidentate chelate that breaks up unreactive trimeric Pd(OAc)₂
-  clusters. The free N–H of the N-acyl group is deprotonated upon coordination, generating an anionic
-  amidate that acts as the internal base in the concerted metalation–deprotonation transition state —
-  a mechanism computationally favored by 4 kcal/mol over external acetate pathways. This single ligand
-  simultaneously accelerates C–H cleavage and creates a rigid chiral pocket whose α-stereocenter dictates
-  substrate approach face.
-counterfactual: Without the bifunctional MPAA design, simple Pd(OAc)₂ or monodentate chiral carboxylates
-  can only perform C–H activation via electrophilic palladation with achiral acetate as base, yielding
-  racemic products and low reactivity toward electron-deficient substrates (e.g., 7% conversion for a
-  CF₃-substituted substrate). Monodentate chiral carboxylates cannot both accelerate C–H cleavage and
-  reliably transfer chiral information to the substrate.
+one_sentence_insight: Bifunctional MPAA ligands bind Pd(II) bidentate and use their
+  own deprotonated amidate N–H as the internal base to accelerate C–H cleavage via
+  CMD while relaying chirality.
+the_trick: The MPAA ligand coordinates to Pd(II) through both its carboxylate oxygen
+  and its deprotonated amidate nitrogen, forming a rigid monomeric bidentate chelate
+  that breaks up unreactive trimeric Pd(OAc)₂ clusters. The free N–H of the N-acyl
+  group is deprotonated upon coordination, generating an anionic amidate that acts
+  as the internal base in the concerted metalation–deprotonation transition state
+  — a mechanism computationally favored by 4 kcal/mol over external acetate pathways.
+  This single ligand simultaneously accelerates C–H cleavage and creates a rigid chiral
+  pocket whose α-stereocenter dictates substrate approach face.
+counterfactual: Without the bifunctional MPAA design, simple Pd(OAc)₂ or monodentate
+  chiral carboxylates can only perform C–H activation via electrophilic palladation
+  with achiral acetate as base, yielding racemic products and low reactivity toward
+  electron-deficient substrates (e.g., 7% conversion for a CF₃-substituted substrate).
+  Monodentate chiral carboxylates cannot both accelerate C–H cleavage and reliably
+  transfer chiral information to the substrate.
 enabling_conditions:
-- A free N–H bond on the N-acyl protecting group (alkylation, bisprotection, or non-acyl groups like benzyl
-  eliminate activity)
-- An N-acyl group of moderate steric bulk and moderate electronics (trifluoroacetyl is too electron-deficient;
-  excessively bulky groups fail)
-- A single stereocenter on the ligand backbone (C₂-symmetric MPAAs are completely ineffective due to equivalent
-  repulsive interactions in both transition states)
-- Bidentate N,O coordination geometry to Pd(II) forming a monomeric complex rather than trimeric Pd(OAc)₂
-  clusters
+- A free N–H bond on the N-acyl protecting group (alkylation, bisprotection, or non-acyl
+  groups like benzyl eliminate activity)
+- An N-acyl group of moderate steric bulk and moderate electronics (trifluoroacetyl
+  is too electron-deficient; excessively bulky groups fail)
+- A single stereocenter on the ligand backbone (C₂-symmetric MPAAs are completely
+  ineffective due to equivalent repulsive interactions in both transition states)
+- Bidentate N,O coordination geometry to Pd(II) forming a monomeric complex rather
+  than trimeric Pd(OAc)₂ clusters
 problem_structure:
-  objects: Pd(II) metal centers coordinated to bidentate mono-N-protected amino acid ligands, organic
-    substrates bearing C–H bonds adjacent to directing groups, and acetate or amidate base species participating
-    in the transition state.
-  unknown: The mechanism and activation barrier of C–H bond cleavage, the enantiomeric ratio of the resulting
-    C–C or C–heteroatom bond, and the site-selectivity map across diverse substrates.
-  constraints: The N–H bond of the N-acyl group must remain free and deprotonatable; the ligand must bind
-    bidentate (N,O) to Pd(II); the α-stereocenter must be single (not C₂-symmetric); the substrate must
-    be accessible to the chiral pocket formed by the rigid chelate.
-  objective: Maximize both reaction rate (lower activation barrier for C–H cleavage) and enantioselectivity
-    (predictable stereochemical relay from ligand to substrate) across diverse C(sp²)–H and C(sp³)–H substrates.
-  regime: Mild-condition Pd(II)-catalyzed C–H functionalization in solution; spans electron-rich and electron-deficient
-    aromatic substrates; operates at the crossover between electrophilic palladation and concerted metalation–deprotonation
-    regimes.
-  invariants: The free N–H bond of the N-acyl group is essential and invariant across all active catalysts;
-    the bidentate N,O coordination mode is conserved; the monomeric Pd(MPAA)(Solvent)₂ stoichiometry is
-    maintained; the electronic effect inversion (electron-deficient substrates reacting faster with MPAA
-    than electron-rich ones) is a consistent mechanistic signature.
+  objects: Pd(II) metal centers coordinated to bidentate mono-N-protected amino acid
+    ligands, organic substrates bearing C–H bonds adjacent to directing groups, and
+    acetate or amidate base species participating in the transition state.
+  unknown: The mechanism and activation barrier of C–H bond cleavage, the enantiomeric
+    ratio of the resulting C–C or C–heteroatom bond, and the site-selectivity map
+    across diverse substrates.
+  constraints: The N–H bond of the N-acyl group must remain free and deprotonatable;
+    the ligand must bind bidentate (N,O) to Pd(II); the α-stereocenter must be single
+    (not C₂-symmetric); the substrate must be accessible to the chiral pocket formed
+    by the rigid chelate.
+  objective: Maximize both reaction rate (lower activation barrier for C–H cleavage)
+    and enantioselectivity (predictable stereochemical relay from ligand to substrate)
+    across diverse C(sp²)–H and C(sp³)–H substrates.
+  regime: Mild-condition Pd(II)-catalyzed C–H functionalization in solution; spans
+    electron-rich and electron-deficient aromatic substrates; operates at the crossover
+    between electrophilic palladation and concerted metalation–deprotonation regimes.
+  invariants: The free N–H bond of the N-acyl group is essential and invariant across
+    all active catalysts; the bidentate N,O coordination mode is conserved; the monomeric
+    Pd(MPAA)(Solvent)₂ stoichiometry is maintained; the electronic effect inversion
+    (electron-deficient substrates reacting faster with MPAA than electron-rich ones)
+    is a consistent mechanistic signature.
 failed_attempts:
-- approach: Electrophilic palladation with Pd(OAc)₂ and achiral acetate as external base
+- approach: Electrophilic palladation with Pd(OAc)₂ and achiral acetate as external
+    base
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The predominant mechanistic model treated acetate as a mere achiral external base, offering
-    no pathway to enantiocontrol, and the model could not distinguish between competing mechanistic pathways
-    or explain reactivity with electron-deficient substrates.
+  why_it_failed: The predominant mechanistic model treated acetate as a mere achiral
+    external base, offering no pathway to enantiocontrol, and the model could not
+    distinguish between competing mechanistic pathways or explain reactivity with
+    electron-deficient substrates.
   span: s:012
 - approach: Stoichiometric monodentate chiral carboxylates (Sokolov, 1974 onward)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Monodentate chiral carboxylates yielded only 8.0% ee at pH ~5.5 and 65.0% ee at pH 6.7,
-    and critically, the possibility of the amide nitrogen coordinating and actively participating in C–H
-    cleavage was never considered, leaving the ligand unable to accelerate C–H activation or reliably
-    transfer chirality.
+  why_it_failed: Monodentate chiral carboxylates yielded only 8.0% ee at pH ~5.5 and
+    65.0% ee at pH 6.7, and critically, the possibility of the amide nitrogen coordinating
+    and actively participating in C–H cleavage was never considered, leaving the ligand
+    unable to accelerate C–H activation or reliably transfer chirality.
   span: s:016
 - approach: Simple Pd salts without any chiral or bifunctional ligand
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Simple Pd salts showed extremely low reactivity with electron-deficient substrates —
-    for instance only 7% conversion of a 2-CF₃-substituted phenylacetic acid was observed without any
-    ligand — representing a regime breakdown where the electrophilic palladation mechanism cannot engage
-    substrates with electron-withdrawing groups.
+  why_it_failed: Simple Pd salts showed extremely low reactivity with electron-deficient
+    substrates — for instance only 7% conversion of a 2-CF₃-substituted phenylacetic
+    acid was observed without any ligand — representing a regime breakdown where the
+    electrophilic palladation mechanism cannot engage substrates with electron-withdrawing
+    groups.
   span: s:021
 operator_interface:
   requires:
-  - A substrate bearing a C–H bond proximal to a directing group that can coordinate to the metal center
-  - A ligand scaffold possessing both a metal-binding anchor (e.g., carboxylate) and a deprotonatable
-    N–H group on an acyl substituent, with at least one stereocenter on the backbone
-  - A metal center capable of supporting bidentate coordination and undergoing C–H oxidative addition
-    or CMD
+  - A substrate bearing a C–H bond proximal to a directing group that can coordinate
+    to the metal center
+  - A ligand scaffold possessing both a metal-binding anchor (e.g., carboxylate) and
+    a deprotonatable N–H group on an acyl substituent, with at least one stereocenter
+    on the backbone
+  - A metal center capable of supporting bidentate coordination and undergoing C–H
+    oxidative addition or CMD
   produces:
-  - A rigid bidentate metal–ligand complex in which the deprotonated N–H acts as an internal base, enabling
-    stereoselective C–H cleavage with predictable enantioselectivity from a single ligand stereocenter
-  - A mechanistic switch from electrophilic palladation to amidate-assisted CMD, inverting electronic
-    substituent preferences (electron-deficient substrates become favored)
+  - A rigid bidentate metal–ligand complex in which the deprotonated N–H acts as an
+    internal base, enabling stereoselective C–H cleavage with predictable enantioselectivity
+    from a single ligand stereocenter
+  - A mechanistic switch from electrophilic palladation to amidate-assisted CMD, inverting
+    electronic substituent preferences (electron-deficient substrates become favored)
   conflicts_with:
-  - Ligands lacking a free N–H bond on the acyl group (alkylation, bisprotection, or non-acyl protecting
-    groups eliminate activity)
-  - C₂-symmetric ligand designs where both transition states suffer equivalent steric repulsion, destroying
-    enantioselectivity
-  - Substrates or conditions where monodentate or bridging carboxylate mechanisms may dominate, bypassing
-    the bidentate amidate pathway
+  - Ligands lacking a free N–H bond on the acyl group (alkylation, bisprotection,
+    or non-acyl protecting groups eliminate activity)
+  - C₂-symmetric ligand designs where both transition states suffer equivalent steric
+    repulsion, destroying enantioselectivity
+  - Substrates or conditions where monodentate or bridging carboxylate mechanisms
+    may dominate, bypassing the bidentate amidate pathway
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Design a bifunctional ligand that coordinates a metal center bidentately through two
-    distinct donor atoms, where one arm anchors the ligand and the other arm is deprotonated to become
-    an internal reactive base, thereby co-localizing substrate binding and bond-cleavage reactivity at
-    a single chiral metal center.
+  abstract_form: 'Design a bifunctional ligand that coordinates a metal center bidentately
+    through two distinct donor atoms, where one arm anchors the ligand and the other
+    arm is deprotonated to become an internal reactive base, thereby co-localizing
+    substrate binding and bond-cleavage reactivity at a single chiral metal center.
 
     '
-  before_state: 'A metal center coordinated by monodentate or achiral ligands, where the only available
-    base for bond cleavage is an external, achiral species (e.g., acetate) that cannot transmit stereochemical
-    information, and where the metal''s reactivity is limited to electrophilic pathways incompatible with
-    electron-deficient substrates.
+  before_state: 'A metal center coordinated by monodentate or achiral ligands, where
+    the only available base for bond cleavage is an external, achiral species (e.g.,
+    acetate) that cannot transmit stereochemical information, and where the metal''s
+    reactivity is limited to electrophilic pathways incompatible with electron-deficient
+    substrates.
 
     '
-  obstacle: 'Monodentate chiral ligands bind the metal but cannot participate directly in bond cleavage;
-    the external achiral base operates independently of the chiral environment, yielding racemic products.
-    Additionally, electrophilic metalation pathways fail for electron-poor substrates, and no ligand class
-    has been designed to simultaneously anchor, activate, and stereo-direct the cleavage step.
+  obstacle: 'Monodentate chiral ligands bind the metal but cannot participate directly
+    in bond cleavage; the external achiral base operates independently of the chiral
+    environment, yielding racemic products. Additionally, electrophilic metalation
+    pathways fail for electron-poor substrates, and no ligand class has been designed
+    to simultaneously anchor, activate, and stereo-direct the cleavage step.
 
     '
-  transformation: 'Replace monodentate achiral ligands with a bifunctional ligand that chelates the metal
-    through two donor atoms (O and N), where the N–H is deprotonated upon coordination to generate an
-    anionic internal base. This base participates directly in the bond-cleavage transition state (CMD),
-    replacing the external achiral base. The rigid bidentate chelate fixes the substrate''s approach trajectory
-    relative to the single ligand stereocenter, enabling predictable enantioselective relay.
+  transformation: 'Replace monodentate achiral ligands with a bifunctional ligand
+    that chelates the metal through two donor atoms (O and N), where the N–H is deprotonated
+    upon coordination to generate an anionic internal base. This base participates
+    directly in the bond-cleavage transition state (CMD), replacing the external achiral
+    base. The rigid bidentate chelate fixes the substrate''s approach trajectory relative
+    to the single ligand stereocenter, enabling predictable enantioselective relay.
 
     '
-  invariant_exploited: 'The geometric rigidity of bidentate chelation enforces a fixed relationship between
-    the metal-bound stereocenter and the substrate approach vector, making the energy difference between
-    enantiomeric transition states deterministically controlled by a single stereocenter rather than stochastically
-    distributed across flexible coordination modes.
+  invariant_exploited: 'The geometric rigidity of bidentate chelation enforces a fixed
+    relationship between the metal-bound stereocenter and the substrate approach vector,
+    making the energy difference between enantiomeric transition states deterministically
+    controlled by a single stereocenter rather than stochastically distributed across
+    flexible coordination modes.
 
     '
-  cost_paid: 'Requires precise ligand synthesis with a free N–H on an acyl group of appropriate steric
-    and electronic character; the N–H must be deprotonatable under reaction conditions, imposing a basicity
-    constraint. Excessive electron-withdrawal (e.g., trifluoroacetyl) or steric bulk on the N-acyl group
-    eliminates activity. C₂-symmetric designs fail entirely. The mechanism is sensitive to the specific
+  cost_paid: 'Requires precise ligand synthesis with a free N–H on an acyl group of
+    appropriate steric and electronic character; the N–H must be deprotonatable under
+    reaction conditions, imposing a basicity constraint. Excessive electron-withdrawal
+    (e.g., trifluoroacetyl) or steric bulk on the N-acyl group eliminates activity.
+    C₂-symmetric designs fail entirely. The mechanism is sensitive to the specific
     metal and oxidation state.
 
     '
   preconditions:
-  - The metal center must support bidentate coordination by the ligand (two donor atoms simultaneously
-    bound)
-  - The ligand must possess a deprotonatable N–H group on an acyl substituent whose pKa permits amidate
-    formation under reaction conditions
+  - The metal center must support bidentate coordination by the ligand (two donor
+    atoms simultaneously bound)
+  - The ligand must possess a deprotonatable N–H group on an acyl substituent whose
+    pKa permits amidate formation under reaction conditions
   - At least one stereocenter must exist on the ligand backbone to relay chirality
-  - The substrate must present a C–H bond accessible to the internal base within the coordination sphere
+  - The substrate must present a C–H bond accessible to the internal base within the
+    coordination sphere
   failure_modes:
-  - Alkylation or bisprotection of the N–H eliminates the internal base, reverting to external-base (achiral)
-    pathway
-  - C₂-symmetric ligands produce degenerate transition states with equal repulsive interactions, yielding
-    zero enantioselectivity
-  - Excessively electron-deficient N-acyl groups (e.g., trifluoroacetyl) reduce amidate basicity below
-    the threshold needed for CMD
-  - Non-acyl protecting groups (e.g., benzyl) cannot form the required anionic amidate, abolishing bifunctionality
-  - Monodentate or bridging carboxylate mechanisms may compete in certain substrate/reaction manifolds,
-    bypassing the designed bidentate pathway
+  - Alkylation or bisprotection of the N–H eliminates the internal base, reverting
+    to external-base (achiral) pathway
+  - C₂-symmetric ligands produce degenerate transition states with equal repulsive
+    interactions, yielding zero enantioselectivity
+  - Excessively electron-deficient N-acyl groups (e.g., trifluoroacetyl) reduce amidate
+    basicity below the threshold needed for CMD
+  - Non-acyl protecting groups (e.g., benzyl) cannot form the required anionic amidate,
+    abolishing bifunctionality
+  - Monodentate or bridging carboxylate mechanisms may compete in certain substrate/reaction
+    manifolds, bypassing the designed bidentate pathway
 sources:
 - id: PMC-7738004
-  title: 'From Pd(OAc)2 to Chiral Catalysts: The Discovery and Development of Bifunctional Mono-N-Protected
-    Amino Acid Ligands for Diverse C–H Functionalization Reactions'
+  title: 'From Pd(OAc)2 to Chiral Catalysts: The Discovery and Development of Bifunctional
+    Mono-N-Protected Amino Acid Ligands for Diverse C–H Functionalization Reactions'
   url: https://doi.org/10.1021/acs.accounts.9b00621
 solves:
 - P-from-pd-oac-2-to-chiral-catalysts-the-discovery-and-deve
@@ -201,6 +221,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

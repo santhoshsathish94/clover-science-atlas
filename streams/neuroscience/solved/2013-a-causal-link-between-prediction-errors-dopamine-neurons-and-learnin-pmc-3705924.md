@@ -12,131 +12,148 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 97fce6cb31b4a1c9d74aa72a8617f57b99be7e17abc72db705cee3ef80c7632d
-one_sentence_insight: Optogenetically activating dopamine neurons at the exact moment of reward delivery
-  is sufficient to drive new associative learning even when no natural prediction error exists.
+one_sentence_insight: Optogenetically activating dopamine neurons at the exact moment
+  of reward delivery is sufficient to drive new associative learning even when no
+  natural prediction error exists.
 the_trick: The authors used Cre-dependent channelrhodopsin-2 expression in tyrosine-hydroxylase-positive
-  dopamine neurons to deliver temporally-precise, neuron-specific optical stimulation at the exact moment
-  of reward delivery, thereby mimicking a positive reward prediction error in a blocking paradigm where
-  learning normally does not occur. This converted a correlational observation into a causal demonstration
-  by controlling the precise timing of dopamine firing relative to a behavioral event.
-counterfactual: Without millisecond-scale temporal precision, pharmacological agents or genetic manipulations
-  that chronically alter dopamine neuron activity cannot determine whether specific firing patterns at
-  specific behavioral events drive learning, leaving the causal link between dopamine prediction-error
-  signaling and associative learning unproven.
+  dopamine neurons to deliver temporally-precise, neuron-specific optical stimulation
+  at the exact moment of reward delivery, thereby mimicking a positive reward prediction
+  error in a blocking paradigm where learning normally does not occur. This converted
+  a correlational observation into a causal demonstration by controlling the precise
+  timing of dopamine firing relative to a behavioral event.
+counterfactual: Without millisecond-scale temporal precision, pharmacological agents
+  or genetic manipulations that chronically alter dopamine neuron activity cannot
+  determine whether specific firing patterns at specific behavioral events drive learning,
+  leaving the causal link between dopamine prediction-error signaling and associative
+  learning unproven.
 enabling_conditions:
 - Cre-dependent optogenetic expression of channelrhodopsin-2 restricted to tyrosine-hydroxylase-positive
   dopamine neurons in transgenic rats
-- Chronic optical fiber implants targeting the VTA enabling neuron-specific, temporally-precise activation
-  at millisecond resolution
-- Associative blocking and extinction behavioral paradigms that create conditions where natural prediction
-  errors are absent or controlled
-- Rigorous control conditions (flavor preference, place preference, unpaired stimulation) ruling out reward-value
-  inflation and non-specific arousal
+- Chronic optical fiber implants targeting the VTA enabling neuron-specific, temporally-precise
+  activation at millisecond resolution
+- Associative blocking and extinction behavioral paradigms that create conditions
+  where natural prediction errors are absent or controlled
+- Rigorous control conditions (flavor preference, place preference, unpaired stimulation)
+  ruling out reward-value inflation and non-specific arousal
 problem_structure:
-  objects: Midbrain dopamine neurons in the VTA and substantia nigra pars compacta, their spike-firing
-    patterns (bursts and pauses), reward prediction error signals computed as the discrepancy between
-    expected and actual outcomes, and associative strengths of conditioned cues in a cue-reward learning
-    circuit.
-  unknown: Whether dopamine neuron activity at the precise moment of reward delivery causally drives associative
-    learning about antecedent cues, or merely correlates with prediction-error computation without being
-    necessary or sufficient for learning.
-  constraints: Associative learning requires a discrepancy signal computed at the precise moment of outcome
-    delivery; dopamine neuron responses shift from reward to cue onset as learning progresses; the manipulation
-    must be temporally locked to specific behavioral events (reward delivery or omission) to isolate prediction-error
+  objects: Midbrain dopamine neurons in the VTA and substantia nigra pars compacta,
+    their spike-firing patterns (bursts and pauses), reward prediction error signals
+    computed as the discrepancy between expected and actual outcomes, and associative
+    strengths of conditioned cues in a cue-reward learning circuit.
+  unknown: Whether dopamine neuron activity at the precise moment of reward delivery
+    causally drives associative learning about antecedent cues, or merely correlates
+    with prediction-error computation without being necessary or sufficient for learning.
+  constraints: Associative learning requires a discrepancy signal computed at the
+    precise moment of outcome delivery; dopamine neuron responses shift from reward
+    to cue onset as learning progresses; the manipulation must be temporally locked
+    to specific behavioral events (reward delivery or omission) to isolate prediction-error
     signaling from general arousal or motivational modulation.
   objective: Establish a causal, not merely correlational, link between dopamine reward-prediction-error
-    signaling and associative learning by demonstrating that temporally-precise optogenetic activation
-    of dopamine neurons at reward delivery is sufficient to drive new cue-reward associations in a blocking
-    paradigm.
-  regime: In vivo rodent associative learning with millisecond-scale temporal resolution of neural manipulation;
-    single-session compound cue training followed by unreinforced extinction tests with 24-hour recall
-    delays.
-  invariants: The Rescorla-Wagner prediction-error identity — learning occurs only when there is a discrepancy
-    between actual and predicted outcome — holds as the computational principle; dopamine neuron firing
-    rate at reward delivery encodes signed prediction error (positive for unexpected reward, zero for
-    fully predicted, negative for omitted expected reward); behavioral changes induced by artificial prediction
-    errors persist at least 24 hours, consistent with downstream synaptic plasticity.
+    signaling and associative learning by demonstrating that temporally-precise optogenetic
+    activation of dopamine neurons at reward delivery is sufficient to drive new cue-reward
+    associations in a blocking paradigm.
+  regime: In vivo rodent associative learning with millisecond-scale temporal resolution
+    of neural manipulation; single-session compound cue training followed by unreinforced
+    extinction tests with 24-hour recall delays.
+  invariants: The Rescorla-Wagner prediction-error identity — learning occurs only
+    when there is a discrepancy between actual and predicted outcome — holds as the
+    computational principle; dopamine neuron firing rate at reward delivery encodes
+    signed prediction error (positive for unexpected reward, zero for fully predicted,
+    negative for omitted expected reward); behavioral changes induced by artificial
+    prediction errors persist at least 24 hours, consistent with downstream synaptic
+    plasticity.
 failed_attempts:
 - approach: Pharmacological VTA inactivation or dopamine receptor antagonists/agonists
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Pharmacological tools alter neuronal activity over long timescales and cannot isolate
-    the contribution of specific firing patterns at specific moments, making it impossible to distinguish
-    whether dopamine neurons signal a prediction error or merely modulate general arousal, motivation,
-    or reward value over extended periods.
+  why_it_failed: Pharmacological tools alter neuronal activity over long timescales
+    and cannot isolate the contribution of specific firing patterns at specific moments,
+    making it impossible to distinguish whether dopamine neurons signal a prediction
+    error or merely modulate general arousal, motivation, or reward value over extended
+    periods.
   span: s:006
-- approach: Genetic manipulations that chronically reduce or eliminate dopamine neuron burst firing
+- approach: Genetic manipulations that chronically reduce or eliminate dopamine neuron
+    burst firing
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Genetic manipulations that chronically alter dopamine neuron burst firing alter learning
-    but cannot evaluate dopamine activity during specific behavioral events like reward delivery, leaving
-    the temporal specificity of prediction-error signaling untested.
+  why_it_failed: Genetic manipulations that chronically alter dopamine neuron burst
+    firing alter learning but cannot evaluate dopamine activity during specific behavioral
+    events like reward delivery, leaving the temporal specificity of prediction-error
+    signaling untested.
   span: s:006
 operator_interface:
   requires:
-  - A target element type that can be selectively and reversibly actuated with sub-second temporal precision
-  - A behavioral or computational paradigm where a natural teaching signal is absent (e.g., fully predicted
-    outcome) so that an artificial signal can be distinguished from endogenous signaling
-  - Control conditions (unactuated, temporally displaced actuation) to isolate the causal contribution
-    of the actuation event
+  - A target element type that can be selectively and reversibly actuated with sub-second
+    temporal precision
+  - A behavioral or computational paradigm where a natural teaching signal is absent
+    (e.g., fully predicted outcome) so that an artificial signal can be distinguished
+    from endogenous signaling
+  - Control conditions (unactuated, temporally displaced actuation) to isolate the
+    causal contribution of the actuation event
   produces:
-  - Causal attribution of a specific activity pattern at a specific time to a downstream learning or adaptation
-    outcome
-  - Long-lasting behavioral or state change (>=24 h) confirming synaptic-level plasticity rather than
-    transient modulation
+  - Causal attribution of a specific activity pattern at a specific time to a downstream
+    learning or adaptation outcome
+  - Long-lasting behavioral or state change (>=24 h) confirming synaptic-level plasticity
+    rather than transient modulation
   conflicts_with:
-  - When the actuation cannot be temporally isolated from the outcome event (chronic manipulation confounds
-    pattern-specific effects)
-  - When downstream circuits contain competing inhibitory pathways that saturate or override the imposed
-    signal
+  - When the actuation cannot be temporally isolated from the outcome event (chronic
+    manipulation confounds pattern-specific effects)
+  - When downstream circuits contain competing inhibitory pathways that saturate or
+    override the imposed signal
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Inject a temporally-precise, element-type-selective artificial signal at a specific
-    computational event to test whether that signal is sufficient to drive a downstream adaptive update,
-    even when the natural teaching signal is absent.
+  abstract_form: 'Inject a temporally-precise, element-type-selective artificial signal
+    at a specific computational event to test whether that signal is sufficient to
+    drive a downstream adaptive update, even when the natural teaching signal is absent.
 
     '
-  before_state: 'A learning system where a prediction-error signal is naturally zero (outcome fully anticipated),
-    so no associative update occurs and the system is at a fixed point with respect to the redundant stimulus.
+  before_state: 'A learning system where a prediction-error signal is naturally zero
+    (outcome fully anticipated), so no associative update occurs and the system is
+    at a fixed point with respect to the redundant stimulus.
 
     '
-  obstacle: 'Prior manipulation tools (pharmacological agents, chronic genetic knockdowns) operate on
-    timescales too coarse to isolate whether a specific activity pattern at a specific moment causes learning,
-    leaving the causal role of the signal indistinguishable from general arousal, motivation, or value
-    modulation.
+  obstacle: 'Prior manipulation tools (pharmacological agents, chronic genetic knockdowns)
+    operate on timescales too coarse to isolate whether a specific activity pattern
+    at a specific moment causes learning, leaving the causal role of the signal indistinguishable
+    from general arousal, motivation, or value modulation.
 
     '
-  transformation: 'Selectively express an actuator (e.g., light-gated ion channel) in a genetically-identified
-    element type, then deliver temporally-precise actuation pulses timed to coincide with a specific computational
-    event (outcome delivery), thereby substituting an artificial teaching signal for the absent natural
-    one.
+  transformation: 'Selectively express an actuator (e.g., light-gated ion channel)
+    in a genetically-identified element type, then deliver temporally-precise actuation
+    pulses timed to coincide with a specific computational event (outcome delivery),
+    thereby substituting an artificial teaching signal for the absent natural one.
 
     '
-  invariant_exploited: 'Temporal specificity: the learning update depends on the coincidence of a discrepancy
-    signal with the outcome event; by replicating this coincidence artificially, the same downstream plasticity
-    mechanism is recruited even when the natural signal is zero.
+  invariant_exploited: 'Temporal specificity: the learning update depends on the coincidence
+    of a discrepancy signal with the outcome event; by replicating this coincidence
+    artificially, the same downstream plasticity mechanism is recruited even when
+    the natural signal is zero.
 
     '
-  cost_paid: 'Requires transgenic animal model with cell-type-specific expression; requires implanted
-    optical hardware limiting behavioral freedom; artificial signal magnitude is not calibrated to endogenous
-    signal amplitude, so effect sizes may not map quantitatively onto natural learning rates.
+  cost_paid: 'Requires transgenic animal model with cell-type-specific expression;
+    requires implanted optical hardware limiting behavioral freedom; artificial signal
+    magnitude is not calibrated to endogenous signal amplitude, so effect sizes may
+    not map quantitatively onto natural learning rates.
 
     '
   preconditions:
-  - Target element type is genetically distinguishable (unique molecular marker for Cre-dependent expression)
+  - Target element type is genetically distinguishable (unique molecular marker for
+    Cre-dependent expression)
   - Actuation tool has millisecond-scale temporal resolution (fast ion channel kinetics)
-  - A paradigm exists where the natural teaching signal is demonstrably absent (e.g., blocking or full
-    prediction)
-  - Downstream plasticity mechanism is intact and capable of converting the artificial signal into lasting
-    change
+  - A paradigm exists where the natural teaching signal is demonstrably absent (e.g.,
+    blocking or full prediction)
+  - Downstream plasticity mechanism is intact and capable of converting the artificial
+    signal into lasting change
   failure_modes:
-  - Chronic or temporally diffuse actuation cannot distinguish event-specific signaling from tonic modulation
-    of arousal or motivation
-  - Artificial signal cannot fully counteract competing endogenous inhibitory processes (e.g., during
-    complete reward omission, imposed excitation may be insufficient)
-  - Unilateral or population-limited actuation may miss bilateral or ensemble-level dynamics
-  - If the actuation itself acts as an independent reinforcing stimulus, a parallel association may form,
-    confounding the interpretation that the signal specifically drives learning about the antecedent cue
+  - Chronic or temporally diffuse actuation cannot distinguish event-specific signaling
+    from tonic modulation of arousal or motivation
+  - Artificial signal cannot fully counteract competing endogenous inhibitory processes
+    (e.g., during complete reward omission, imposed excitation may be insufficient)
+  - Unilateral or population-limited actuation may miss bilateral or ensemble-level
+    dynamics
+  - If the actuation itself acts as an independent reinforcing stimulus, a parallel
+    association may form, confounding the interpretation that the signal specifically
+    drives learning about the antecedent cue
 sources:
 - id: PMC-3705924
   title: A causal link between prediction errors, dopamine neurons and learning
@@ -182,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

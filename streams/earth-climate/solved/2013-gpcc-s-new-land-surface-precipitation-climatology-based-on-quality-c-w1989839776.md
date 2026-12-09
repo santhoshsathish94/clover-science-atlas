@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W1989839776
 kind: solved_problem
-title: GPCC's new land surface precipitation climatology based on quality-controlled in situ data and
-  its role in quantifying the global water cycle
+title: GPCC's new land surface precipitation climatology based on quality-controlled
+  in situ data and its role in quantifying the global water cycle
 year: 2013
 streams:
 - earth-climate
@@ -13,149 +13,169 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 2dccf55851c56ab6b4797f5a3229b8860caabfae03db5df22f22e04852364802
-one_sentence_insight: GPCC assembled 67,200 quality-controlled rain gauges and interpolated their anomalies
-  onto a 0.25° grid, producing a land precipitation climatology 2–5× denser than any predecessor.
-the_trick: A two-stage pipeline first screens raw station records through semi-automatic quality control
-  (percentile bounds, climatological-normal checks, and spatial-consistency flags against neighbours),
-  then interpolates station anomalies onto a regular 0.25° grid via a modified SPHEREMAP method and superimposes
-  them onto a background climatology with land-fraction-weighted areal averaging. The systematic gauge
-  undercatch is corrected by applying the Legates (1990) factor reduced by 15%, yielding a best-estimate
+one_sentence_insight: GPCC assembled 67,200 quality-controlled rain gauges and interpolated
+  their anomalies onto a 0.25° grid, producing a land precipitation climatology 2–5×
+  denser than any predecessor.
+the_trick: A two-stage pipeline first screens raw station records through semi-automatic
+  quality control (percentile bounds, climatological-normal checks, and spatial-consistency
+  flags against neighbours), then interpolates station anomalies onto a regular 0.25°
+  grid via a modified SPHEREMAP method and superimposes them onto a background climatology
+  with land-fraction-weighted areal averaging. The systematic gauge undercatch is
+  corrected by applying the Legates (1990) factor reduced by 15%, yielding a best-estimate
   correction factor of 0.85.
-counterfactual: Without the systematic QC and the massive multi-source station database, the global land
-  precipitation estimate would remain anchored to LW1990's 24,635 stations, leaving large coastal and
-  orographic regions undersampled. The gauge-measuring undercatch correction would remain the dominant
-  unquantified uncertainty with no empirical constraint.
+counterfactual: Without the systematic QC and the massive multi-source station database,
+  the global land precipitation estimate would remain anchored to LW1990's 24,635
+  stations, leaving large coastal and orographic regions undersampled. The gauge-measuring
+  undercatch correction would remain the dominant unquantified uncertainty with no
+  empirical constraint.
 enabling_conditions:
-- Assembly of approximately 67,200 stations from heterogeneous sources (CRU, GHCN, FAO, CLIMAT/SYNOP reports,
-  and bilateral contacts with 190 countries' meteorological services)
-- A semi-automatic quality control system that flags roughly 5–8% of stations for manual revision using
-  percentile bounds and spatial-consistency checks
-- A modified SPHEREMAP interpolation method capable of mapping station anomalies onto a regular 0.25°
-  grid with land-fraction-weighted areal averaging
-- Availability of the Legates (1990) gauge-undercatch correction factor as a starting point for bias adjustment
+- Assembly of approximately 67,200 stations from heterogeneous sources (CRU, GHCN,
+  FAO, CLIMAT/SYNOP reports, and bilateral contacts with 190 countries' meteorological
+  services)
+- A semi-automatic quality control system that flags roughly 5–8% of stations for
+  manual revision using percentile bounds and spatial-consistency checks
+- A modified SPHEREMAP interpolation method capable of mapping station anomalies onto
+  a regular 0.25° grid with land-fraction-weighted areal averaging
+- Availability of the Legates (1990) gauge-undercatch correction factor as a starting
+  point for bias adjustment
 problem_structure:
-  objects: Monthly precipitation totals from approximately 67,200 point-wise rain gauge stations, each
-    associated with a geographic location, a climatological normal period, and a land-fraction weight
-    at the target grid resolution.
-  unknown: A continuous gridded map of land-surface precipitation climatology (monthly and annual normals)
-    on a 0.25° regular latitude-longitude grid, corrected for systematic gauge undercatch.
-  constraints: Station data are heterogeneous in provenance, period length, and quality; gauge measurements
-    systematically undercatch true precipitation due to wind, wetting losses, and evaporation; station
-    density is highly non-uniform globally; and the land mask at each grid cell introduces partial-area
-    weighting.
-  objective: Produce the most comprehensive, quality-controlled, bias-corrected land precipitation climatology
-    for 1951–2000 whose global terrestrial mean is consistent with independent satellite-gauge estimates
-    (GPCP).
-  regime: Global land surface at 0.25° resolution with station counts in the tens of thousands; climatological-normal
-    regime (multi-decade averages); mixed orographic and coastal geometries where point measurements must
-    represent area means.
-  invariants: The terrestrial annual precipitation total (786 mm, or 850 mm including Antarctica) must
-    remain consistent with independent satellite-gauge analyses; the gauge-undercatch correction factor
-    must stay within the ±10 mm uncertainty band around the best estimate.
+  objects: Monthly precipitation totals from approximately 67,200 point-wise rain
+    gauge stations, each associated with a geographic location, a climatological normal
+    period, and a land-fraction weight at the target grid resolution.
+  unknown: A continuous gridded map of land-surface precipitation climatology (monthly
+    and annual normals) on a 0.25° regular latitude-longitude grid, corrected for
+    systematic gauge undercatch.
+  constraints: Station data are heterogeneous in provenance, period length, and quality;
+    gauge measurements systematically undercatch true precipitation due to wind, wetting
+    losses, and evaporation; station density is highly non-uniform globally; and the
+    land mask at each grid cell introduces partial-area weighting.
+  objective: Produce the most comprehensive, quality-controlled, bias-corrected land
+    precipitation climatology for 1951–2000 whose global terrestrial mean is consistent
+    with independent satellite-gauge estimates (GPCP).
+  regime: Global land surface at 0.25° resolution with station counts in the tens
+    of thousands; climatological-normal regime (multi-decade averages); mixed orographic
+    and coastal geometries where point measurements must represent area means.
+  invariants: The terrestrial annual precipitation total (786 mm, or 850 mm including
+    Antarctica) must remain consistent with independent satellite-gauge analyses;
+    the gauge-undercatch correction factor must stay within the ±10 mm uncertainty
+    band around the best estimate.
 failed_attempts:
 - approach: LW1990 station-based climatology using 24,635 stations
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: LW1990 relied on only 24,635 stations, leaving large coastal and orographic regions undersampled
-    and its gauge-undercatch correction factor overestimated, making it the dominant unquantified uncertainty
-    in the global water cycle assessment.
+  why_it_failed: LW1990 relied on only 24,635 stations, leaving large coastal and
+    orographic regions undersampled and its gauge-undercatch correction factor overestimated,
+    making it the dominant unquantified uncertainty in the global water cycle assessment.
   span: s:012
 - approach: CRU CL2.0 climatology based on approximately 11,800 stations at 10′ resolution
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: CRU CL2.0 was based on only about 11,800 stations, leading to significant spatial smoothing
-    that obscured fine-scale features such as heavy coastal rainfall with drier inland conditions at locations
-    like the Western Ghats and the Pacific coast of Canada.
+  why_it_failed: CRU CL2.0 was based on only about 11,800 stations, leading to significant
+    spatial smoothing that obscured fine-scale features such as heavy coastal rainfall
+    with drier inland conditions at locations like the Western Ghats and the Pacific
+    coast of Canada.
   span: s:016
 - approach: Unscreened raw station data fed directly into spatial interpolation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Raw station data contained typing mistakes, coding errors, and other modifications introduced
-    between measurement and archive, and without a robust semi-automatic quality control system these
-    errors corrupted the spatial analysis and propagated into the gridded climatology.
+  why_it_failed: Raw station data contained typing mistakes, coding errors, and other
+    modifications introduced between measurement and archive, and without a robust
+    semi-automatic quality control system these errors corrupted the spatial analysis
+    and propagated into the gridded climatology.
   span: s:008
 operator_interface:
   requires:
-  - A large but heterogeneous set of irregularly-sampled point observations with known provenance and
-    metadata
+  - A large but heterogeneous set of irregularly-sampled point observations with known
+    provenance and metadata
   - A background reference field (climatological normal) defined on a regular grid
   - A land-mask or domain-membership indicator for areal weighting
   - A known or estimable multiplicative bias factor for the measurement instrument
   produces:
-  - A quality-controlled, bias-corrected gridded field on a regular coordinate system at multiple resolutions
+  - A quality-controlled, bias-corrected gridded field on a regular coordinate system
+    at multiple resolutions
   - A quantified uncertainty envelope derived from bias-correction bounds
   - A domain-aggregated scalar summary (e.g., areal mean) with land-fraction weighting
   conflicts_with:
-  - Regions where station density falls below the minimum threshold for anomaly interpolation (sampling
-    error exceeds acceptable bound)
-  - Domains where the measurement bias factor is itself highly uncertain or spatially variable beyond
-    the assumed correction range
-  - Situations where the background reference field is unavailable or itself biased, compounding the anomaly
-    superposition
+  - Regions where station density falls below the minimum threshold for anomaly interpolation
+    (sampling error exceeds acceptable bound)
+  - Domains where the measurement bias factor is itself highly uncertain or spatially
+    variable beyond the assumed correction range
+  - Situations where the background reference field is unavailable or itself biased,
+    compounding the anomaly superposition
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose a noisy, irregularly-sampled, biased observational field into (a) a quality-screened
-    anomaly set via multi-criteria statistical filtering and (b) a background reference field, interpolate
-    anomalies onto a regular multi-resolution grid using spatial weighting, superimpose them onto the
-    background, and apply a multiplicative bias correction to yield a validated gridded estimate.
+  abstract_form: 'Decompose a noisy, irregularly-sampled, biased observational field
+    into (a) a quality-screened anomaly set via multi-criteria statistical filtering
+    and (b) a background reference field, interpolate anomalies onto a regular multi-resolution
+    grid using spatial weighting, superimpose them onto the background, and apply
+    a multiplicative bias correction to yield a validated gridded estimate.
 
     '
-  before_state: 'A collection of point-level observations from heterogeneous sources, each with unknown
-    or variable measurement bias, irregular spatial distribution, and unquantified error contamination;
-    no coherent gridded field exists.
+  before_state: 'A collection of point-level observations from heterogeneous sources,
+    each with unknown or variable measurement bias, irregular spatial distribution,
+    and unquantified error contamination; no coherent gridded field exists.
 
     '
-  obstacle: 'Three compounding barriers: (1) raw observations contain undetected errors (typos, coding
-    faults, instrument drift) that corrupt any direct interpolation; (2) the measurement instrument systematically
-    underestimates the true quantity by an unknown multiplicative factor; (3) the irregular and sparse
-    sampling density cannot resolve fine-scale spatial gradients without a principled interpolation scheme.
+  obstacle: 'Three compounding barriers: (1) raw observations contain undetected errors
+    (typos, coding faults, instrument drift) that corrupt any direct interpolation;
+    (2) the measurement instrument systematically underestimates the true quantity
+    by an unknown multiplicative factor; (3) the irregular and sparse sampling density
+    cannot resolve fine-scale spatial gradients without a principled interpolation
+    scheme.
 
     '
-  transformation: 'A three-stage pipeline: (i) multi-criteria statistical screening—percentile bounding
-    at the station and grid-cell level, plus spatial-consistency checks against neighbours—flags and removes
-    contaminated observations; (ii) anomaly computation relative to a background normal, followed by modified
-    spherical interpolation onto a regular grid with areal averaging weighted by domain-membership fraction
-    at each cell; (iii) superposition of interpolated anomalies onto the background field and application
-    of a corrected multiplicative bias factor with quantified uncertainty bounds.
+  transformation: 'A three-stage pipeline: (i) multi-criteria statistical screening—percentile
+    bounding at the station and grid-cell level, plus spatial-consistency checks against
+    neighbours—flags and removes contaminated observations; (ii) anomaly computation
+    relative to a background normal, followed by modified spherical interpolation
+    onto a regular grid with areal averaging weighted by domain-membership fraction
+    at each cell; (iii) superposition of interpolated anomalies onto the background
+    field and application of a corrected multiplicative bias factor with quantified
+    uncertainty bounds.
 
     '
-  invariant_exploited: 'Additive separability of signal (anomaly) and baseline (climatological normal)
-    allows independent treatment of data quality and interpolation; multiplicative bias correction assumes
-    a constant or slowly-varying ratio between measured and true values, preserving relative spatial patterns
-    while rescaling absolute magnitudes.
+  invariant_exploited: 'Additive separability of signal (anomaly) and baseline (climatological
+    normal) allows independent treatment of data quality and interpolation; multiplicative
+    bias correction assumes a constant or slowly-varying ratio between measured and
+    true values, preserving relative spatial patterns while rescaling absolute magnitudes.
 
     '
-  cost_paid: '(1) Stations failing minimum temporal coverage thresholds (e.g., fewer than 10 complete
-    years) are excluded, reducing effective station count in data-poor regions; (2) the multiplicative
-    bias correction introduces a systematic uncertainty band (±10 mm on a 786 mm mean, ~1.3%) that propagates
-    to all downstream products; (3) interpolation smooths sub-grid variability, with sampling error of
-    ±7–40% for five stations per grid cell, reducible to ±5–20% with ten; (4) the background climatology
-    itself carries its own uncertainty from the period and stations used to compute it.
+  cost_paid: '(1) Stations failing minimum temporal coverage thresholds (e.g., fewer
+    than 10 complete years) are excluded, reducing effective station count in data-poor
+    regions; (2) the multiplicative bias correction introduces a systematic uncertainty
+    band (±10 mm on a 786 mm mean, ~1.3%) that propagates to all downstream products;
+    (3) interpolation smooths sub-grid variability, with sampling error of ±7–40%
+    for five stations per grid cell, reducible to ±5–20% with ten; (4) the background
+    climatology itself carries its own uncertainty from the period and stations used
+    to compute it.
 
     '
   preconditions:
-  - Sufficient station density (at least ~5 per grid cell) to achieve acceptable sampling error after
-    interpolation
-  - A background reference field (climatological normal) computed from at least 10 complete years of data
-    per station
-  - A known or estimable multiplicative bias factor for the measurement instrument, with quantifiable
-    uncertainty bounds
-  - A domain-membership mask (e.g., land fraction) for areal weighting at each grid cell
-  - Heterogeneous source data must be harmonised to a common temporal and unit convention before screening
+  - Sufficient station density (at least ~5 per grid cell) to achieve acceptable sampling
+    error after interpolation
+  - A background reference field (climatological normal) computed from at least 10
+    complete years of data per station
+  - A known or estimable multiplicative bias factor for the measurement instrument,
+    with quantifiable uncertainty bounds
+  - A domain-membership mask (e.g., land fraction) for areal weighting at each grid
+    cell
+  - Heterogeneous source data must be harmonised to a common temporal and unit convention
+    before screening
   failure_modes:
-  - In regions with station density below the interpolation threshold, the anomaly field is dominated
-    by sampling noise and the gridded product is unreliable
-  - Where the measurement bias is spatially heterogeneous (e.g., varying with precipitation phase—solid
-    vs. liquid) or temporally non-stationary, a single multiplicative correction factor introduces systematic
-    regional biases
-  - Where the background climatology is itself derived from a biased or sparse network, the anomaly superposition
-    compounds rather than cancels errors
-  - In complex topographic settings where sub-grid gradients exceed the interpolation kernel's resolving
-    power, fine-scale features are smoothed out, producing misleadingly uniform fields
+  - In regions with station density below the interpolation threshold, the anomaly
+    field is dominated by sampling noise and the gridded product is unreliable
+  - Where the measurement bias is spatially heterogeneous (e.g., varying with precipitation
+    phase—solid vs. liquid) or temporally non-stationary, a single multiplicative
+    correction factor introduces systematic regional biases
+  - Where the background climatology is itself derived from a biased or sparse network,
+    the anomaly superposition compounds rather than cancels errors
+  - In complex topographic settings where sub-grid gradients exceed the interpolation
+    kernel's resolving power, fine-scale features are smoothed out, producing misleadingly
+    uniform fields
 sources:
 - id: W1989839776
-  title: GPCC's new land surface precipitation climatology based on quality-controlled in situ data and
-    its role in quantifying the global water cycle
+  title: GPCC's new land surface precipitation climatology based on quality-controlled
+    in situ data and its role in quantifying the global water cycle
   url: https://doi.org/10.1007/s00704-013-0860-x
 solves:
 - P-gpcc-s-new-land-surface-precipitation-climatology-based-
@@ -201,6 +221,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

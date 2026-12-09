@@ -237,6 +237,7 @@ provenance:
     exec_on: eng-02
     box: BoxA
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

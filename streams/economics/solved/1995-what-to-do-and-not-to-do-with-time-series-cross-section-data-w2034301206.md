@@ -12,124 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d4ef95864adcbb260075b9f7ac0e4cbedef6f6ad36e7108c8ffe7df97a701648
-one_sentence_insight: Parks FGLS standard errors for time-series cross-section data are wildly too small;
-  replacing them with panel-corrected standard errors while keeping OLS point estimates fixes the problem.
-the_trick: Instead of estimating a full NT × NT error covariance matrix Ω with unit-specific serial correlation
-  parameters (each estimated from only T observations and therefore downward-biased), estimate a single
-  common serial correlation parameter ρ across all units and use OLS for the coefficient estimates. Then
-  correct only the standard errors for the three specific complications—contemporaneous correlation, heteroscedasticity,
-  and serial correlation—using this pooled ρ, which avoids the downward bias that inflates overconfidence
-  in the Parks method.
-counterfactual: Without the common-ρ trick, researchers continue reporting Parks standard errors that
-  underestimate true variability by 50% or more, producing overconfidence rates as high as 87% and a flood
-  of false-positive significance claims in published comparative political economy studies.
+one_sentence_insight: Parks FGLS standard errors for time-series cross-section data
+  are wildly too small; replacing them with panel-corrected standard errors while
+  keeping OLS point estimates fixes the problem.
+the_trick: Instead of estimating a full NT × NT error covariance matrix Ω with unit-specific
+  serial correlation parameters (each estimated from only T observations and therefore
+  downward-biased), estimate a single common serial correlation parameter ρ across
+  all units and use OLS for the coefficient estimates. Then correct only the standard
+  errors for the three specific complications—contemporaneous correlation, heteroscedasticity,
+  and serial correlation—using this pooled ρ, which avoids the downward bias that
+  inflates overconfidence in the Parks method.
+counterfactual: Without the common-ρ trick, researchers continue reporting Parks standard
+  errors that underestimate true variability by 50% or more, producing overconfidence
+  rates as high as 87% and a flood of false-positive significance claims in published
+  comparative political economy studies.
 enabling_conditions:
-- TSCS data with N units observed over T time periods where pooling of regression coefficients β across
-  units is assumed
-- A common serial correlation parameter ρ can be estimated across all units rather than requiring unit-specific
-  ρ_i
-- OLS point estimates are unbiased under general conditions, so only standard errors need correction
-- The full error covariance matrix Ω is never known, making feasible GLS inherently fragile in finite
-  samples
+- TSCS data with N units observed over T time periods where pooling of regression
+  coefficients β across units is assumed
+- A common serial correlation parameter ρ can be estimated across all units rather
+  than requiring unit-specific ρ_i
+- OLS point estimates are unbiased under general conditions, so only standard errors
+  need correction
+- The full error covariance matrix Ω is never known, making feasible GLS inherently
+  fragile in finite samples
 problem_structure:
-  objects: A pooled linear regression y_it = x_it β + ε_it indexed by N units and T time periods, with
-    an NT × NT error covariance matrix Ω encoding contemporaneous correlation, unit-specific heteroscedasticity,
-    and within-unit serial correlation.
-  unknown: The vector of regression coefficients β (shared across all units) and, critically, reliable
-    standard errors for those coefficients under a realistic and unknown error structure.
-  constraints: Errors may exhibit contemporaneous correlation across units, unit-specific heteroscedasticity,
-    and serial correlation within units over time; Ω is never known in practice; unit-specific serial
-    correlation parameters ρ_i are estimated from only T observations and are downward-biased.
-  objective: Produce coefficient estimates β with standard errors that maintain approximately correct
-    (≈95%) confidence-interval coverage across a wide range of N, T, and error structures.
-  regime: Finite-sample TSCS regime with moderate N (10–20+) and moderate T (10–40+), where asymptotic
-    FGLS efficiency guarantees do not translate into reliable finite-sample inference.
-  invariants: OLS point estimates of β remain unbiased and consistent regardless of the error structure;
-    the coefficient estimates from OLS and FGLS are asymptotically equivalent, so the entire problem reduces
-    to getting standard errors right.
+  objects: A pooled linear regression y_it = x_it β + ε_it indexed by N units and
+    T time periods, with an NT × NT error covariance matrix Ω encoding contemporaneous
+    correlation, unit-specific heteroscedasticity, and within-unit serial correlation.
+  unknown: The vector of regression coefficients β (shared across all units) and,
+    critically, reliable standard errors for those coefficients under a realistic
+    and unknown error structure.
+  constraints: Errors may exhibit contemporaneous correlation across units, unit-specific
+    heteroscedasticity, and serial correlation within units over time; Ω is never
+    known in practice; unit-specific serial correlation parameters ρ_i are estimated
+    from only T observations and are downward-biased.
+  objective: Produce coefficient estimates β with standard errors that maintain approximately
+    correct (≈95%) confidence-interval coverage across a wide range of N, T, and error
+    structures.
+  regime: Finite-sample TSCS regime with moderate N (10–20+) and moderate T (10–40+),
+    where asymptotic FGLS efficiency guarantees do not translate into reliable finite-sample
+    inference.
+  invariants: OLS point estimates of β remain unbiased and consistent regardless of
+    the error structure; the coefficient estimates from OLS and FGLS are asymptotically
+    equivalent, so the entire problem reduces to getting standard errors right.
 failed_attempts:
-- approach: Parks (1967) feasible generalized least squares (FGLS) estimating a full Ω matrix with unit-specific
-    serial correlation parameters ρ_i
+- approach: Parks (1967) feasible generalized least squares (FGLS) estimating a full
+    Ω matrix with unit-specific serial correlation parameters ρ_i
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Each unit's serial correlation parameter ρ_i is estimated from an autoregression based
-    on only T observations, and such estimates are known to be biased downward; when combined with trending
-    data, the resulting Parks standard errors can misestimate variability substantially, producing overconfidence
-    rates of 87% at N=10, T=40.
+  why_it_failed: Each unit's serial correlation parameter ρ_i is estimated from an
+    autoregression based on only T observations, and such estimates are known to be
+    biased downward; when combined with trending data, the resulting Parks standard
+    errors can misestimate variability substantially, producing overconfidence rates
+    of 87% at N=10, T=40.
   span: s:005
-- approach: Assuming unit-specific serial correlations ρ_i while pooling the regression coefficients β
-    across units
+- approach: Assuming unit-specific serial correlations ρ_i while pooling the regression
+    coefficients β across units
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The assumption is theoretically inconsistent—if the interesting parameters β are assumed
-    to pool across units, there is no principled reason the nuisance serial correlation parameters ρ_i
-    should not also pool, yet the Parks method estimates them separately from short time series, compounding
-    estimation noise.
+  why_it_failed: The assumption is theoretically inconsistent—if the interesting parameters
+    β are assumed to pool across units, there is no principled reason the nuisance
+    serial correlation parameters ρ_i should not also pool, yet the Parks method estimates
+    them separately from short time series, compounding estimation noise.
   span: s:005
 operator_interface:
   requires:
-  - Panel-structured observations indexed by unit i and time t with a shared coefficient vector β across
-    units
-  - Error process exhibiting contemporaneous cross-unit correlation, unit-specific heteroscedasticity,
-    and/or within-unit serial correlation
-  - Sufficient T to estimate a single common serial-correlation parameter (T not too small relative to
-    N)
+  - Panel-structured observations indexed by unit i and time t with a shared coefficient
+    vector β across units
+  - Error process exhibiting contemporaneous cross-unit correlation, unit-specific
+    heteroscedasticity, and/or within-unit serial correlation
+  - Sufficient T to estimate a single common serial-correlation parameter (T not too
+    small relative to N)
   produces:
   - Unbiased OLS coefficient estimates β̂ under general error structures
-  - Standard errors with approximately correct nominal coverage (≈95%) under contemporaneous correlation,
-    heteroscedasticity, and serial correlation
+  - Standard errors with approximately correct nominal coverage (≈95%) under contemporaneous
+    correlation, heteroscedasticity, and serial correlation
   conflicts_with:
-  - Very small T relative to N where the common serial-correlation estimate itself becomes noisy
+  - Very small T relative to N where the common serial-correlation estimate itself
+    becomes noisy
   - Models with unit-specific dynamics that violate the pooling assumption on β itself
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'Replace a full infeasible covariance-weighted estimator with an unweighted estimator
-    for the structural parameters, then apply a targeted correction to the variance estimator that accounts
-    for the specific nuisance structures (cross-unit correlation, heteroscedasticity, serial correlation)
-    using a single pooled nuisance parameter rather than unit-specific ones.
+  abstract_form: 'Replace a full infeasible covariance-weighted estimator with an
+    unweighted estimator for the structural parameters, then apply a targeted correction
+    to the variance estimator that accounts for the specific nuisance structures (cross-unit
+    correlation, heteroscedasticity, serial correlation) using a single pooled nuisance
+    parameter rather than unit-specific ones.
 
     '
-  before_state: 'A panel of N units observed over T time periods, each with a shared structural parameter
-    β and a complex NT × NT error covariance matrix Ω that is unknown and intractable to estimate directly;
-    a prior method attempts to estimate Ω (or its unit-specific serial-correlation components) from short
-    subseries of length T, producing downward-biased nuisance estimates.
+  before_state: 'A panel of N units observed over T time periods, each with a shared
+    structural parameter β and a complex NT × NT error covariance matrix Ω that is
+    unknown and intractable to estimate directly; a prior method attempts to estimate
+    Ω (or its unit-specific serial-correlation components) from short subseries of
+    length T, producing downward-biased nuisance estimates.
 
     '
-  obstacle: 'The full covariance matrix Ω is never known, and estimating unit-specific serial-correlation
-    parameters from only T observations yields downward-biased values that compound with trending data
-    to produce standard errors underestimated by 50%+ and overconfidence rates exceeding 80% in realistic
-    configurations.
+  obstacle: 'The full covariance matrix Ω is never known, and estimating unit-specific
+    serial-correlation parameters from only T observations yields downward-biased
+    values that compound with trending data to produce standard errors underestimated
+    by 50%+ and overconfidence rates exceeding 80% in realistic configurations.
 
     '
-  transformation: '(1) Estimate β by unweighted least squares (unbiased under general error structures).
-    (2) Estimate a single common serial-correlation parameter ρ pooled across all N units rather than
-    N separate ρ_i values. (3) Apply a Prais–Winsten-style transformation using the common ρ to remove
-    serial correlation. (4) Compute corrected standard errors that account for contemporaneous cross-unit
-    correlation and panel heteroscedasticity on the transformed residuals.
+  transformation: '(1) Estimate β by unweighted least squares (unbiased under general
+    error structures). (2) Estimate a single common serial-correlation parameter ρ
+    pooled across all N units rather than N separate ρ_i values. (3) Apply a Prais–Winsten-style
+    transformation using the common ρ to remove serial correlation. (4) Compute corrected
+    standard errors that account for contemporaneous cross-unit correlation and panel
+    heteroscedasticity on the transformed residuals.
 
     '
-  invariant_exploited: 'The structural parameter β is assumed to pool across units; by the same logic,
-    the nuisance serial-correlation parameter should also pool, yielding a single ρ estimated from N×T
-    observations rather than N separate ρ_i each from T observations—eliminating the downward-bias channel
-    without sacrificing consistency.
+  invariant_exploited: 'The structural parameter β is assumed to pool across units;
+    by the same logic, the nuisance serial-correlation parameter should also pool,
+    yielding a single ρ estimated from N×T observations rather than N separate ρ_i
+    each from T observations—eliminating the downward-bias channel without sacrificing
+    consistency.
 
     '
-  cost_paid: 'Loss of efficiency relative to true GLS when unit-specific serial correlations genuinely
-    differ (the common-ρ transformation is suboptimal for individual units); however, the variance of
-    the resulting standard-error estimator is far more stable, and the efficiency loss is second-order
-    compared to the catastrophic coverage failure of unit-specific estimation.
+  cost_paid: 'Loss of efficiency relative to true GLS when unit-specific serial correlations
+    genuinely differ (the common-ρ transformation is suboptimal for individual units);
+    however, the variance of the resulting standard-error estimator is far more stable,
+    and the efficiency loss is second-order compared to the catastrophic coverage
+    failure of unit-specific estimation.
 
     '
   preconditions:
   - Coefficients β are assumed constant (pooled) across all N units
-  - Serial correlation is approximately common across units (or at least not wildly heterogeneous)
+  - Serial correlation is approximately common across units (or at least not wildly
+    heterogeneous)
   - T is large enough relative to N for the pooled ρ estimate to be stable
   failure_modes:
-  - When T is very small, even the pooled ρ estimate is noisy and PCSE corrections degrade
-  - When true unit-specific serial correlations differ dramatically, the common-ρ transformation leaves
-    residual serial correlation in some units, potentially underestimating their individual standard errors
-  - When the pooling assumption on β itself is violated (unit-specific coefficients), the entire OLS-first
-    strategy is invalid regardless of the standard-error correction
+  - When T is very small, even the pooled ρ estimate is noisy and PCSE corrections
+    degrade
+  - When true unit-specific serial correlations differ dramatically, the common-ρ
+    transformation leaves residual serial correlation in some units, potentially underestimating
+    their individual standard errors
+  - When the pooling assumption on β itself is violated (unit-specific coefficients),
+    the entire OLS-first strategy is invalid regardless of the standard-error correction
 sources:
 - id: W2034301206
   title: What To Do (and Not to Do) with Time-Series Cross-Section Data
@@ -173,6 +191,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

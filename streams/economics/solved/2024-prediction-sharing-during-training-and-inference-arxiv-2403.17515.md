@@ -12,140 +12,163 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 25357faf82014427913a8f7e65d5fc644fd4d176380222a4732cb86659032115
-one_sentence_insight: Splitting prediction-sharing into training-phase and inference-phase contracts reveals
-  that each of four contract types can be uniquely optimal depending on informational asymmetry.
-the_trick: Decompose the prediction pipeline into two distinct phases—training (model fitting on labeled
-  data) and inference (live prediction on new instances)—and define four contracts by which phase's signals
-  are shared. Embed both phases in a unified Bayesian signal-space model over a set of world models, then
-  characterize which contracts are individually rational and Pareto-optimal (IRPO) under each sub-model.
-counterfactual: Without the train/infer split, one conflates model-sharing with prediction-sharing and
-  cannot determine whether revealing a firm's learned model structure or its live predictions is more
-  beneficial, missing that infer-sharing alone can be the uniquely optimal contract under structural asymmetry.
+one_sentence_insight: Splitting prediction-sharing into training-phase and inference-phase
+  contracts reveals that each of four contract types can be uniquely optimal depending
+  on informational asymmetry.
+the_trick: Decompose the prediction pipeline into two distinct phases—training (model
+  fitting on labeled data) and inference (live prediction on new instances)—and define
+  four contracts by which phase's signals are shared. Embed both phases in a unified
+  Bayesian signal-space model over a set of world models, then characterize which
+  contracts are individually rational and Pareto-optimal (IRPO) under each sub-model.
+counterfactual: Without the train/infer split, one conflates model-sharing with prediction-sharing
+  and cannot determine whether revealing a firm's learned model structure or its live
+  predictions is more beneficial, missing that infer-sharing alone can be the uniquely
+  optimal contract under structural asymmetry.
 enabling_conditions:
-- Common prior over a finite set of world models with Bayesian updating at both training and inference
-  stages
-- Signal-space partitions defined per firm per world model, enabling formal distinction between training
-  and inference signals
-- Symmetric utility structure where joint-action payoffs are halved, modeling competitive profit-splitting
-- Two concrete sub-models (correlation model and two-hypotheses model) that admit closed-form IRPO characterization
+- Common prior over a finite set of world models with Bayesian updating at both training
+  and inference stages
+- Signal-space partitions defined per firm per world model, enabling formal distinction
+  between training and inference signals
+- Symmetric utility structure where joint-action payoffs are halved, modeling competitive
+  profit-splitting
+- Two concrete sub-models (correlation model and two-hypotheses model) that admit
+  closed-form IRPO characterization
 problem_structure:
-  objects: Two competing firms, each with a training signal (posterior over world models from labeled
-    data) and an inference signal (prediction on a new instance). A finite set of world models W drawn
-    from a common prior. Four binary contracts defined by which signal spaces are shared.
-  unknown: Which of the four sharing contracts (no-sharing, train-sharing, infer-sharing, full-sharing)
-    is individually rational and Pareto-optimal (IRPO) under each informational and utility configuration.
-  constraints: Utilities are symmetric across firms; when both firms take the same action, payoff is halved.
-    Firms share signals, not raw data. Bayesian updating with a common prior is assumed. Each firm's signal
-    space is a partition of [0,1] determined by its posterior.
-  objective: Identify the IRPO equilibrium contract—individually rational relative to no-sharing and Pareto-optimal
-    among all four contracts—across different sub-models and parameter regimes.
-  regime: Finite world-model sets with two concrete sub-models (correlation model with known accuracy
-    but unknown correlation; two-hypotheses model with structural asymmetry), plus synthetic simulation
-    on real loan data.
-  invariants: The partition structure of each firm's signal space under each world model is fixed by the
-    world model. The common prior and Bayesian updating rule are invariant across contracts. The utility
-    parameters (R0, R1, C0, C1) are fixed across all four contract types.
+  objects: Two competing firms, each with a training signal (posterior over world
+    models from labeled data) and an inference signal (prediction on a new instance).
+    A finite set of world models W drawn from a common prior. Four binary contracts
+    defined by which signal spaces are shared.
+  unknown: Which of the four sharing contracts (no-sharing, train-sharing, infer-sharing,
+    full-sharing) is individually rational and Pareto-optimal (IRPO) under each informational
+    and utility configuration.
+  constraints: Utilities are symmetric across firms; when both firms take the same
+    action, payoff is halved. Firms share signals, not raw data. Bayesian updating
+    with a common prior is assumed. Each firm's signal space is a partition of [0,1]
+    determined by its posterior.
+  objective: Identify the IRPO equilibrium contract—individually rational relative
+    to no-sharing and Pareto-optimal among all four contracts—across different sub-models
+    and parameter regimes.
+  regime: Finite world-model sets with two concrete sub-models (correlation model
+    with known accuracy but unknown correlation; two-hypotheses model with structural
+    asymmetry), plus synthetic simulation on real loan data.
+  invariants: The partition structure of each firm's signal space under each world
+    model is fixed by the world model. The common prior and Bayesian updating rule
+    are invariant across contracts. The utility parameters (R0, R1, C0, C1) are fixed
+    across all four contract types.
 failed_attempts:
-- approach: Studying training-stage data aggregation in isolation without considering inference-stage
-    information sharing
+- approach: Studying training-stage data aggregation in isolation without considering
+    inference-stage information sharing
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior work focused solely on training models while ignoring inference-stage prediction
-    sharing, making it impossible to determine whether a firm benefits more from revealing its model structure
-    or its live predictions.
+  why_it_failed: Prior work focused solely on training models while ignoring inference-stage
+    prediction sharing, making it impossible to determine whether a firm benefits
+    more from revealing its model structure or its live predictions.
   span: s:022
-- approach: Studying inference-stage information sharing in isolation without contrasting with training-stage
-    sharing
+- approach: Studying inference-stage information sharing in isolation without contrasting
+    with training-stage sharing
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Another line of work only considered inference-stage segmentation sharing without a unified
-    framework, so the critical distinction between model-sharing and prediction-sharing contracts remained
-    invisible.
+  why_it_failed: Another line of work only considered inference-stage segmentation
+    sharing without a unified framework, so the critical distinction between model-sharing
+    and prediction-sharing contracts remained invisible.
   span: s:022
-- approach: Economics literature on data markets and strategic ML without strategic prediction-model sharing
-    between competitors
+- approach: Economics literature on data markets and strategic ML without strategic
+    prediction-model sharing between competitors
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The economics literature on data markets did not consider strategic sharing of prediction
-    models between competitors, nor did they contrast sharing during training versus inference, leaving
-    the IRPO characterization of the four-contract space unexplored.
+  why_it_failed: The economics literature on data markets did not consider strategic
+    sharing of prediction models between competitors, nor did they contrast sharing
+    during training versus inference, leaving the IRPO characterization of the four-contract
+    space unexplored.
   span: s:022
 operator_interface:
   requires:
   - A finite set of world models W with a common prior accessible to all agents
   - Each agent possesses a private training signal inducing a posterior over W
-  - A well-defined inference stage where agents emit discrete signals determined by posterior-induced
-    partitions
+  - A well-defined inference stage where agents emit discrete signals determined by
+    posterior-induced partitions
   - A utility function over joint actions and true labels with known reward/cost parameters
   - At least two agents whose signal spaces are complementary (not redundant)
   produces:
-  - A characterization of which sharing contracts (no-sharing, train-sharing, infer-sharing, full-sharing)
-    are individually rational and Pareto-optimal
+  - A characterization of which sharing contracts (no-sharing, train-sharing, infer-sharing,
+    full-sharing) are individually rational and Pareto-optimal
   - Equilibrium strategy profiles for each surviving contract
-  - A ranking of contracts by expected utility per agent under the given world-model distribution
+  - A ranking of contracts by expected utility per agent under the given world-model
+    distribution
   conflicts_with:
   - Agents hold fundamentally different priors over W (common-prior assumption violated)
-  - Utility structure is asymmetric or includes externalities beyond the halved-agreement payoff
-  - Signal spaces are redundant (one agent's signal is a deterministic function of the other's), collapsing
-    the complementarity
+  - Utility structure is asymmetric or includes externalities beyond the halved-agreement
+    payoff
+  - Signal spaces are redundant (one agent's signal is a deterministic function of
+    the other's), collapsing the complementarity
   - Model misspecification prevents valid Bayesian updating on training signals
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'Decompose a multi-agent prediction pipeline into distinct phases (training and inference),
-    enumerate all feasible information-sharing contracts across phases, and characterize which contracts
-    are individually rational and Pareto-optimal under a Bayesian world-model framework with complementary
-    private signals.
+  abstract_form: 'Decompose a multi-agent prediction pipeline into distinct phases
+    (training and inference), enumerate all feasible information-sharing contracts
+    across phases, and characterize which contracts are individually rational and
+    Pareto-optimal under a Bayesian world-model framework with complementary private
+    signals.
 
     '
-  before_state: 'N agents each hold private training signals (posterior beliefs over a shared set of world
-    models) and emit private inference signals (discrete predictions induced by posterior-partitioned
-    signal spaces). No agent observes another''s signals. Each agent acts independently to maximize its
-    own utility given its private information.
+  before_state: 'N agents each hold private training signals (posterior beliefs over
+    a shared set of world models) and emit private inference signals (discrete predictions
+    induced by posterior-partitioned signal spaces). No agent observes another''s
+    signals. Each agent acts independently to maximize its own utility given its private
+    information.
 
     '
-  obstacle: 'Without a principled decomposition of the prediction pipeline into training and inference
-    phases, all information-sharing is conflated into a single undifferentiated channel. This obscures
-    which phase-specific signals are strategically valuable to share, prevents identification of Pareto-optimal
-    sharing arrangements, and makes it impossible to determine whether revealing model structure or live
-    predictions is individually rational for each agent.
+  obstacle: 'Without a principled decomposition of the prediction pipeline into training
+    and inference phases, all information-sharing is conflated into a single undifferentiated
+    channel. This obscures which phase-specific signals are strategically valuable
+    to share, prevents identification of Pareto-optimal sharing arrangements, and
+    makes it impossible to determine whether revealing model structure or live predictions
+    is individually rational for each agent.
 
     '
-  transformation: '(1) Define a rich signal-space model over a finite set of world models W with a common
-    prior. (2) Partition each agent''s pipeline into a training stage (posterior update from private data)
-    and an inference stage (signal emission from posterior-induced partition). (3) Enumerate four contracts
-    by which subsets of {training signals, inference signals} are shared. (4) For each contract, compute
-    the induced Bayesian game and identify Nash equilibria. (5) Select contracts that are individually
-    rational relative to no-sharing and Pareto-optimal among all four.
+  transformation: '(1) Define a rich signal-space model over a finite set of world
+    models W with a common prior. (2) Partition each agent''s pipeline into a training
+    stage (posterior update from private data) and an inference stage (signal emission
+    from posterior-induced partition). (3) Enumerate four contracts by which subsets
+    of {training signals, inference signals} are shared. (4) For each contract, compute
+    the induced Bayesian game and identify Nash equilibria. (5) Select contracts that
+    are individually rational relative to no-sharing and Pareto-optimal among all
+    four.
 
     '
-  invariant_exploited: 'Complementarity of private signal spaces: each agent''s partition of the instance
-    space is informative about a different aspect of the true world model, so joint observation strictly
-    refines the posterior. The Bayesian updating structure ensures that training signals (which shift
-    posteriors) and inference signals (which are functions of posteriors) carry distinct strategic information.
+  invariant_exploited: 'Complementarity of private signal spaces: each agent''s partition
+    of the instance space is informative about a different aspect of the true world
+    model, so joint observation strictly refines the posterior. The Bayesian updating
+    structure ensures that training signals (which shift posteriors) and inference
+    signals (which are functions of posteriors) carry distinct strategic information.
 
     '
-  cost_paid: 'Requires a common prior over a finite (or tractably parameterized) set of world models;
-    requires specification of utility parameters (reward/cost for each action-label combination); equilibrium
-    computation scales with the number of contracts and the complexity of the signal-space partitions;
-    the framework assumes signal sharing rather than raw data sharing, limiting applicability to data-market
-    settings.
+  cost_paid: 'Requires a common prior over a finite (or tractably parameterized) set
+    of world models; requires specification of utility parameters (reward/cost for
+    each action-label combination); equilibrium computation scales with the number
+    of contracts and the complexity of the signal-space partitions; the framework
+    assumes signal sharing rather than raw data sharing, limiting applicability to
+    data-market settings.
 
     '
   preconditions:
   - A finite set of world models W with a commonly known prior distribution
-  - Each agent has a well-defined training signal that induces a posterior over W via Bayesian updating
-  - Inference signals are deterministic functions of the posterior and the realized instance
+  - Each agent has a well-defined training signal that induces a posterior over W
+    via Bayesian updating
+  - Inference signals are deterministic functions of the posterior and the realized
+    instance
   - Utility depends on both agents' actions and the true label, with known parameters
   - Agents' signal spaces are complementary (not perfectly correlated or redundant)
   failure_modes:
   - Agents hold different priors over W, breaking the common-prior Bayesian foundation
-  - Utility is asymmetric or includes externalities not captured by the halved-agreement payoff structure
-  - Signal spaces are redundant, making all sharing contracts payoff-equivalent and eliminating the selection
-    problem
-  - The set of world models is infinite or continuously parameterized, requiring approximation of the
-    equilibrium characterization
-  - Inference-sharing cannot be uniquely optimal in symmetric-accuracy correlation models; structural
-    asymmetry is required for its emergence
+  - Utility is asymmetric or includes externalities not captured by the halved-agreement
+    payoff structure
+  - Signal spaces are redundant, making all sharing contracts payoff-equivalent and
+    eliminating the selection problem
+  - The set of world models is infinite or continuously parameterized, requiring approximation
+    of the equilibrium characterization
+  - Inference-sharing cannot be uniquely optimal in symmetric-accuracy correlation
+    models; structural asymmetry is required for its emergence
 sources:
 - id: ARXIV-2403.17515
   title: Prediction-sharing During Training and Inference
@@ -191,6 +214,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

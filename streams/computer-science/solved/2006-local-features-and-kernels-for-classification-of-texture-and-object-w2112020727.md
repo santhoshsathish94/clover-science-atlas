@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: W2112020727
 kind: solved_problem
-title: 'Local Features and Kernels for Classification of Texture and Object Categories: A Comprehensive
-  Study'
+title: 'Local Features and Kernels for Classification of Texture and Object Categories:
+  A Comprehensive Study'
 year: 2006
 streams:
 - computer-science
@@ -13,143 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: ad758cb1d8a4185b7fbe8efe3da8922aa46fe838c6d62a7b4db4212d72085934
-one_sentence_insight: Orderless bag-of-keypoints representations with SVM classifiers using EMD or χ²
-  kernels achieve state-of-the-art results across nine diverse texture and object databases.
-the_trick: Cluster local descriptors into signatures (distributions of visual words), then compare these
-  distributions using Earth Mover's Distance or χ² distance as SVM kernels, combining geometric invariance
-  at the representation level with discriminative learning at the classifier level. Multiple detector-descriptor
-  channels are combined by summing their distances before applying the generalized Gaussian kernel, letting
-  the SVM weigh each channel's contribution through learned support vectors rather than naive averaging.
-counterfactual: Without kernel-based SVM classification, direct combination of different feature channels
-  in nearest-neighbor frameworks frequently degrades performance because noisy or unreliable channels
-  corrupt the averaged distance estimates. SVMs avoid this by incorporating weighted training examples
-  whose distance values themselves are learned, so unreliable channels are down-weighted rather than blindly
-  averaged.
+one_sentence_insight: Orderless bag-of-keypoints representations with SVM classifiers
+  using EMD or χ² kernels achieve state-of-the-art results across nine diverse texture
+  and object databases.
+the_trick: Cluster local descriptors into signatures (distributions of visual words),
+  then compare these distributions using Earth Mover's Distance or χ² distance as
+  SVM kernels, combining geometric invariance at the representation level with discriminative
+  learning at the classifier level. Multiple detector-descriptor channels are combined
+  by summing their distances before applying the generalized Gaussian kernel, letting
+  the SVM weigh each channel's contribution through learned support vectors rather
+  than naive averaging.
+counterfactual: Without kernel-based SVM classification, direct combination of different
+  feature channels in nearest-neighbor frameworks frequently degrades performance
+  because noisy or unreliable channels corrupt the averaged distance estimates. SVMs
+  avoid this by incorporating weighted training examples whose distance values themselves
+  are learned, so unreliable channels are down-weighted rather than blindly averaged.
 enabling_conditions:
-- Affine-invariant keypoint detectors (Harris-Laplace, Laplacian) that provide scale and affine invariance
-  beyond simple Harris points
-- Rich local descriptors (SIFT, SPIN, RIFT) capturing gradient orientation histograms at detected regions
-- A clustering step that converts variable-length keypoint sets into fixed-dimensional signatures (distributions
-  of visual words)
-- Mercer or empirically positive-definite kernels (χ² is provably Mercer; EMD is empirically positive
-  definite) enabling valid SVM Gram matrices
-- Multi-channel distance summation before kernel application, allowing complementary detector-descriptor
-  pairs to reinforce each other
+- Affine-invariant keypoint detectors (Harris-Laplace, Laplacian) that provide scale
+  and affine invariance beyond simple Harris points
+- Rich local descriptors (SIFT, SPIN, RIFT) capturing gradient orientation histograms
+  at detected regions
+- A clustering step that converts variable-length keypoint sets into fixed-dimensional
+  signatures (distributions of visual words)
+- Mercer or empirically positive-definite kernels (χ² is provably Mercer; EMD is empirically
+  positive definite) enabling valid SVM Gram matrices
+- Multi-channel distance summation before kernel application, allowing complementary
+  detector-descriptor pairs to reinforce each other
 problem_structure:
-  objects: Images represented as unordered sets of local feature descriptors (keypoints), each described
-    by a high-dimensional vector (e.g., 128-dim SIFT). Descriptors are clustered into signatures — weighted
-    distributions of visual-word centers with relative masses.
-  unknown: A discriminative classification function mapping image signatures to category labels (texture
-    class or object category) that generalizes across viewpoint, scale, lighting, and clutter variations.
-  constraints: Images must be invariant to translation, rotation, scale, and moderate affine deformation.
-    Representations are orderless (no spatial layout), so spatial relationships between keypoints are
-    discarded. Feature channels may have varying reliability across datasets.
-  objective: Maximize classification accuracy (minimize error rate) across diverse texture and object
-    databases using a single unified pipeline of detection, description, clustering, kernel computation,
-    and SVM learning.
-  regime: Finite-sample regime with moderate training sets (hundreds to thousands of images per category)
-    across nine heterogeneous databases spanning textures and objects with varying levels of intra-class
-    variation and background clutter.
-  invariants: Local descriptor vectors are invariant to affine transformation and scale change at the
-    detection stage. Signature distributions preserve the relative frequency of visual words regardless
-    of keypoint ordering. The ground distance between cluster centers in descriptor space remains fixed
-    across images.
+  objects: Images represented as unordered sets of local feature descriptors (keypoints),
+    each described by a high-dimensional vector (e.g., 128-dim SIFT). Descriptors
+    are clustered into signatures — weighted distributions of visual-word centers
+    with relative masses.
+  unknown: A discriminative classification function mapping image signatures to category
+    labels (texture class or object category) that generalizes across viewpoint, scale,
+    lighting, and clutter variations.
+  constraints: Images must be invariant to translation, rotation, scale, and moderate
+    affine deformation. Representations are orderless (no spatial layout), so spatial
+    relationships between keypoints are discarded. Feature channels may have varying
+    reliability across datasets.
+  objective: Maximize classification accuracy (minimize error rate) across diverse
+    texture and object databases using a single unified pipeline of detection, description,
+    clustering, kernel computation, and SVM learning.
+  regime: Finite-sample regime with moderate training sets (hundreds to thousands
+    of images per category) across nine heterogeneous databases spanning textures
+    and objects with varying levels of intra-class variation and background clutter.
+  invariants: Local descriptor vectors are invariant to affine transformation and
+    scale change at the detection stage. Signature distributions preserve the relative
+    frequency of visual words regardless of keypoint ordering. The ground distance
+    between cluster centers in descriptor space remains fixed across images.
 failed_attempts:
 - approach: Global appearance-based methods using color or texture histograms
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Global description methods could not handle viewpoint and lighting changes, clutter,
-    and occlusions because they encode the entire image as a single holistic descriptor with no local
-    structure to isolate robust regions.
+  why_it_failed: Global description methods could not handle viewpoint and lighting
+    changes, clutter, and occlusions because they encode the entire image as a single
+    holistic descriptor with no local structure to isolate robust regions.
   span: s:005
-- approach: Dense methods using pixel neighborhoods as descriptors aggregated over all pixels
+- approach: Dense methods using pixel neighborhoods as descriptors aggregated over
+    all pixels
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Dense methods lost discriminative information when aggregating over all pixels, especially
-    on datasets with homogeneous high-frequency textures lacking salient structures like blobs and corners,
-    making keypoint extraction produce poor representations.
+  why_it_failed: Dense methods lost discriminative information when aggregating over
+    all pixels, especially on datasets with homogeneous high-frequency textures lacking
+    salient structures like blobs and corners, making keypoint extraction produce
+    poor representations.
   span: s:019
 - approach: Direct combination of different feature channels in nearest-neighbor frameworks
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Nearest-neighbor classifiers simply average distances across channels, so noisy or unreliable
-    channels corrupt the averaged distance estimates, frequently degrading performance rather than improving
-    it.
+  why_it_failed: Nearest-neighbor classifiers simply average distances across channels,
+    so noisy or unreliable channels corrupt the averaged distance estimates, frequently
+    degrading performance rather than improving it.
   span: s:015
 operator_interface:
   requires:
-  - Input must be decomposable into a sparse set of locally invariant feature descriptors (each descriptor
-    is a point in a metric space)
-  - A ground-distance function must be defined on the descriptor space (e.g., Euclidean for SIFT vectors)
-  - A finite codebook or clustering of the descriptor space must be available to convert descriptors into
-    discrete distributions
+  - Input must be decomposable into a sparse set of locally invariant feature descriptors
+    (each descriptor is a point in a metric space)
+  - A ground-distance function must be defined on the descriptor space (e.g., Euclidean
+    for SIFT vectors)
+  - A finite codebook or clustering of the descriptor space must be available to convert
+    descriptors into discrete distributions
   produces:
-  - A fixed-dimensional distribution (signature or histogram) per sample, invariant to ordering of constituent
-    descriptors
-  - A positive-definite (or empirically positive-definite) kernel matrix suitable for discriminative convex
-    learning (SVM)
-  - Multi-channel fusion via distance summation before kernel application, avoiding naive averaging degradation
+  - A fixed-dimensional distribution (signature or histogram) per sample, invariant
+    to ordering of constituent descriptors
+  - A positive-definite (or empirically positive-definite) kernel matrix suitable
+    for discriminative convex learning (SVM)
+  - Multi-channel fusion via distance summation before kernel application, avoiding
+    naive averaging degradation
   conflicts_with:
-  - Tasks requiring spatial layout or ordering of local features (orderless bag-of-features discards spatial
-    relations)
-  - Domains where salient keypoints are absent (homogeneous high-frequency textures with no blobs or corners)
-  - Multi-object whole-image classification where multiple distinct object instances co-occur in a single
-    image
+  - Tasks requiring spatial layout or ordering of local features (orderless bag-of-features
+    discards spatial relations)
+  - Domains where salient keypoints are absent (homogeneous high-frequency textures
+    with no blobs or corners)
+  - Multi-object whole-image classification where multiple distinct object instances
+    co-occur in a single image
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: lossy_set_to_distribution_embedding
-  abstract_form: 'Map a variable-size set of local invariant descriptors into a fixed-size probability
-    distribution via vector quantization, then compare distributions with a transport-distance or divergence
-    kernel fed into a discriminative convex learner, achieving invariance at the representation level
-    and discrimination at the learning level.
+  abstract_form: 'Map a variable-size set of local invariant descriptors into a fixed-size
+    probability distribution via vector quantization, then compare distributions with
+    a transport-distance or divergence kernel fed into a discriminative convex learner,
+    achieving invariance at the representation level and discrimination at the learning
+    level.
 
     '
-  before_state: 'A collection of variable-count, variable-position local feature descriptors extracted
-    from each sample, with no fixed-dimensional representation and no built-in mechanism for comparing
-    sets of different cardinalities under geometric transformations.
+  before_state: 'A collection of variable-count, variable-position local feature descriptors
+    extracted from each sample, with no fixed-dimensional representation and no built-in
+    mechanism for comparing sets of different cardinalities under geometric transformations.
 
     '
-  obstacle: 'Direct nearest-neighbor comparison of raw descriptor sets is fragile because (a) set cardinalities
-    vary, (b) noisy or unreliable feature channels corrupt averaged distances, and (c) global appearance
-    models cannot tolerate viewpoint, scale, or illumination changes.
+  obstacle: 'Direct nearest-neighbor comparison of raw descriptor sets is fragile
+    because (a) set cardinalities vary, (b) noisy or unreliable feature channels corrupt
+    averaged distances, and (c) global appearance models cannot tolerate viewpoint,
+    scale, or illumination changes.
 
     '
-  transformation: '(1) Cluster descriptors into a finite codebook to produce a signature {(p_i, u_i)}
-    where p_i are cluster centers and u_i are relative masses. (2) Compare two signatures via Earth Mover''s
-    Distance (linear-programming transport) or χ² divergence. (3) Feed the resulting scalar distance into
-    a generalized Gaussian kernel for SVM classification. (4) For multi-channel fusion, sum per-channel
-    distances before kernel application.
+  transformation: '(1) Cluster descriptors into a finite codebook to produce a signature
+    {(p_i, u_i)} where p_i are cluster centers and u_i are relative masses. (2) Compare
+    two signatures via Earth Mover''s Distance (linear-programming transport) or χ²
+    divergence. (3) Feed the resulting scalar distance into a generalized Gaussian
+    kernel for SVM classification. (4) For multi-channel fusion, sum per-channel distances
+    before kernel application.
 
     '
-  invariant_exploited: 'Local affine-invariant feature detection provides invariance to scale and affine
-    deformation at the descriptor level; the bag-of-signatures representation is invariant to permutation
-    of descriptor order; the kernel SVM exploits the reproducing-kernel trick to learn a discriminative
-    boundary in the induced feature space without explicit spatial modeling.
+  invariant_exploited: 'Local affine-invariant feature detection provides invariance
+    to scale and affine deformation at the descriptor level; the bag-of-signatures
+    representation is invariant to permutation of descriptor order; the kernel SVM
+    exploits the reproducing-kernel trick to learn a discriminative boundary in the
+    induced feature space without explicit spatial modeling.
 
     '
-  cost_paid: 'EMD requires solving a linear program per pairwise comparison (O(n³) per pair in the number
-    of clusters); the bag-of-features step discards all spatial ordering and layout information; codebook
-    size trades off quantization fidelity against signature dimensionality; EMD lacks a proven positive-definiteness
-    guarantee (only empirical).
+  cost_paid: 'EMD requires solving a linear program per pairwise comparison (O(n³)
+    per pair in the number of clusters); the bag-of-features step discards all spatial
+    ordering and layout information; codebook size trades off quantization fidelity
+    against signature dimensionality; EMD lacks a proven positive-definiteness guarantee
+    (only empirical).
 
     '
   preconditions:
-  - Local features must be detectable at a sufficient density to form meaningful distributions (salient
-    structures such as corners or blobs must exist)
-  - A ground-distance metric on the descriptor space must be chosen and fixed before transport computation
-  - The codebook must be large enough to capture inter-class variation but small enough to keep transport
-    computation tractable
+  - Local features must be detectable at a sufficient density to form meaningful distributions
+    (salient structures such as corners or blobs must exist)
+  - A ground-distance metric on the descriptor space must be chosen and fixed before
+    transport computation
+  - The codebook must be large enough to capture inter-class variation but small enough
+    to keep transport computation tractable
   failure_modes:
-  - When the input domain lacks salient local structures (e.g., homogeneous high-frequency textures),
-    keypoint detection yields too few or too noisy descriptors, collapsing the signature representation
-  - When multiple distinct object categories co-occur in a single sample, the orderless bag-of-features
-    representation conflates them, causing misclassification
-  - When spatial layout is the primary discriminative signal, discarding descriptor ordering removes the
-    critical information
+  - When the input domain lacks salient local structures (e.g., homogeneous high-frequency
+    textures), keypoint detection yields too few or too noisy descriptors, collapsing
+    the signature representation
+  - When multiple distinct object categories co-occur in a single sample, the orderless
+    bag-of-features representation conflates them, causing misclassification
+  - When spatial layout is the primary discriminative signal, discarding descriptor
+    ordering removes the critical information
 sources:
 - id: W2112020727
-  title: 'Local Features and Kernels for Classification of Texture and Object Categories: A Comprehensive
-    Study'
+  title: 'Local Features and Kernels for Classification of Texture and Object Categories:
+    A Comprehensive Study'
   url: https://doi.org/10.1007/s11263-006-9794-4
 solves:
 - P-local-features-and-kernels-for-classification-of-texture
@@ -196,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1612.08468
 kind: solved_problem
-title: Visualizing the Effects of Predictor Variables in Black Box Supervised Learning Models
+title: Visualizing the Effects of Predictor Variables in Black Box Supervised Learning
+  Models
 year: 2020
 streams:
 - ai-solved-science
@@ -12,139 +13,163 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 80ec440ce3947f301c4a6c766c56c6bee6142f9a89d9034078aff01773b07b64
-one_sentence_insight: Partial dependence plots break under correlated predictors because they force model
-  evaluation at covariate combinations that never appear in the training data.
-the_trick: Replace the marginal expectation over the full predictor distribution with a conditional expectation
-  that only averages local finite differences within narrow intervals of the predictor, conditioning on
-  the observed co-occurrence of correlated predictors. Accumulate these conditional local effects across
-  intervals to build the main-effect curve, which sidesteps both the extrapolation problem of PD plots
+one_sentence_insight: Partial dependence plots break under correlated predictors because
+  they force model evaluation at covariate combinations that never appear in the training
+  data.
+the_trick: Replace the marginal expectation over the full predictor distribution with
+  a conditional expectation that only averages local finite differences within narrow
+  intervals of the predictor, conditioning on the observed co-occurrence of correlated
+  predictors. Accumulate these conditional local effects across intervals to build
+  the main-effect curve, which sidesteps both the extrapolation problem of PD plots
   and the omitted-variable bias of M plots.
-counterfactual: Without conditioning on the correlated predictor's local neighborhood, any attempt to
-  average the model response across the marginal distribution of a correlated predictor forces evaluation
-  at covariate combinations that never appear in the training data, corrupting the visualization with
-  unreliable extrapolation artifacts.
+counterfactual: Without conditioning on the correlated predictor's local neighborhood,
+  any attempt to average the model response across the marginal distribution of a
+  correlated predictor forces evaluation at covariate combinations that never appear
+  in the training data, corrupting the visualization with unreliable extrapolation
+  artifacts.
 enabling_conditions:
-- Predictors are strongly correlated so that the marginal density differs substantially from the conditional
-  density
-- The black box model is differentiable or at least locally smooth enough for finite differences to approximate
-  partial derivatives
-- A sufficiently fine partition (K much larger than 5) is chosen so each interval contains enough training
-  observations for stable averaging
-- The predictor sample range is dense enough that quantile-based partitioning yields non-degenerate intervals
+- Predictors are strongly correlated so that the marginal density differs substantially
+  from the conditional density
+- The black box model is differentiable or at least locally smooth enough for finite
+  differences to approximate partial derivatives
+- A sufficiently fine partition (K much larger than 5) is chosen so each interval
+  contains enough training observations for stable averaging
+- The predictor sample range is dense enough that quantile-based partitioning yields
+  non-degenerate intervals
 problem_structure:
-  objects: A black box learned function f(x_1, ..., x_d) mapping d-dimensional predictor space to a scalar
-    response, a training sample of n observations from a joint distribution with dependent predictors,
-    and a partition of each predictor's sample range into K intervals.
-  unknown: The main effect function f_j(x_j) for each predictor j, representing how the predicted response
-    changes as a function of that predictor alone, aggregated into a single interpretable curve.
-  constraints: The marginal density p_j(x_j) can be far from the conditional density p_{j|-j}(x_j | x_{-j})
-    when predictors are dependent; the model f is a black box with no known parametric form; extrapolation
-    beyond the training data envelope is unreliable for black box models.
-  objective: Produce a single aggregated main-effect curve per predictor that is consistent (converges
-    to the true ALE main effect as n grows), avoids extrapolation, and avoids omitted nuisance variable
-    bias.
-  regime: Finite-sample regime with n training observations, d predictors of moderate dimension, and K
-    partition intervals; consistency is proved under mild regularity conditions as n approaches infinity
-    with fixed K.
-  invariants: For an additive model f(x_1, x_2) = g(x_1) + h(x_2), the ALE main effect of X_1 recovers
-    g(x_1) up to an additive constant; the centered ALE effect always has mean zero by construction.
+  objects: A black box learned function f(x_1, ..., x_d) mapping d-dimensional predictor
+    space to a scalar response, a training sample of n observations from a joint distribution
+    with dependent predictors, and a partition of each predictor's sample range into
+    K intervals.
+  unknown: The main effect function f_j(x_j) for each predictor j, representing how
+    the predicted response changes as a function of that predictor alone, aggregated
+    into a single interpretable curve.
+  constraints: The marginal density p_j(x_j) can be far from the conditional density
+    p_{j|-j}(x_j | x_{-j}) when predictors are dependent; the model f is a black box
+    with no known parametric form; extrapolation beyond the training data envelope
+    is unreliable for black box models.
+  objective: Produce a single aggregated main-effect curve per predictor that is consistent
+    (converges to the true ALE main effect as n grows), avoids extrapolation, and
+    avoids omitted nuisance variable bias.
+  regime: Finite-sample regime with n training observations, d predictors of moderate
+    dimension, and K partition intervals; consistency is proved under mild regularity
+    conditions as n approaches infinity with fixed K.
+  invariants: For an additive model f(x_1, x_2) = g(x_1) + h(x_2), the ALE main effect
+    of X_1 recovers g(x_1) up to an additive constant; the centered ALE effect always
+    has mean zero by construction.
 failed_attempts:
 - approach: Partial Dependence (PD) plots
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: PD plots compute a weighted average of f(x_1, X_2) over the marginal distribution of
-    X_2, which for correlated predictors requires evaluating the model at covariate combinations far outside
-    the training data envelope, producing unreliable extrapolation and erroneous results.
+  why_it_failed: PD plots compute a weighted average of f(x_1, X_2) over the marginal
+    distribution of X_2, which for correlated predictors requires evaluating the model
+    at covariate combinations far outside the training data envelope, producing unreliable
+    extrapolation and erroneous results.
   span: s:007
 - approach: M plots (marginal-effect plots using conditional density)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: M plots use the conditional density to avoid extrapolation but effectively regress Y
-    onto X_1 while ignoring X_2, introducing omitted nuisance variable bias that renders them of little
-    use for assessing main effects.
+  why_it_failed: M plots use the conditional density to avoid extrapolation but effectively
+    regress Y onto X_1 while ignoring X_2, introducing omitted nuisance variable bias
+    that renders them of little use for assessing main effects.
   span: s:009
 - approach: Conditioning plots, CORE plots, and ICE plots
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods plot collections of individual curves rather than a single aggregated curve,
-    making them more akin to interaction effect visualizations than to main effect plots, which by definition
-    require one aggregated curve per predictor.
+  why_it_failed: These methods plot collections of individual curves rather than a
+    single aggregated curve, making them more akin to interaction effect visualizations
+    than to main effect plots, which by definition require one aggregated curve per
+    predictor.
   span: s:013
 operator_interface:
   requires:
-  - A deterministic or low-variance black-box function f mapping d-dimensional covariates to a scalar
-    response
-  - A training sample from which the empirical conditional distribution p_{j|\backslash j} can be estimated
-    within partition intervals
-  - A chosen partition of the sample range of the target predictor into K intervals (K >> 5 recommended)
+  - A deterministic or low-variance black-box function f mapping d-dimensional covariates
+    to a scalar response
+  - A training sample from which the empirical conditional distribution p_{j|\backslash
+    j} can be estimated within partition intervals
+  - A chosen partition of the sample range of the target predictor into K intervals
+    (K >> 5 recommended)
   produces:
-  - A centered main-effect curve that recovers the additive component g_j(x_j) up to an additive constant
-    for additive models
-  - Consistent estimates of main and second-order interaction effects under mild regularity conditions
-    (Theorems 3, 4)
+  - A centered main-effect curve that recovers the additive component g_j(x_j) up
+    to an additive constant for additive models
+  - Consistent estimates of main and second-order interaction effects under mild regularity
+    conditions (Theorems 3, 4)
   conflicts_with:
-  - Nominal categorical predictors without a meaningful ordering for differencing across neighboring categories
-  - Predictors that are nearly independent, where PD plots are already reliable and ALE offers no advantage
+  - Nominal categorical predictors without a meaningful ordering for differencing
+    across neighboring categories
+  - Predictors that are nearly independent, where PD plots are already reliable and
+    ALE offers no advantage
 operator_card:
   operator_class: density_increment
-  abstract_form: 'Replace a marginal-expectation-based aggregation of a black-box function with the cumulative
-    sum of conditional local finite differences, where conditioning is on the empirical conditional distribution
-    of correlated covariates within partition intervals, thereby avoiding out-of-support extrapolation
-    while preserving additive recovery.
+  abstract_form: 'Replace a marginal-expectation-based aggregation of a black-box
+    function with the cumulative sum of conditional local finite differences, where
+    conditioning is on the empirical conditional distribution of correlated covariates
+    within partition intervals, thereby avoiding out-of-support extrapolation while
+    preserving additive recovery.
 
     '
-  before_state: 'A black-box function f(x_1, ..., x_d) with strongly correlated predictors, and a desire
-    to visualize the main effect of one predictor by aggregating f over the others. The naive marginal-expectation
-    approach requires evaluating f at covariate combinations far outside the training data envelope.
+  before_state: 'A black-box function f(x_1, ..., x_d) with strongly correlated predictors,
+    and a desire to visualize the main effect of one predictor by aggregating f over
+    the others. The naive marginal-expectation approach requires evaluating f at covariate
+    combinations far outside the training data envelope.
 
     '
-  obstacle: 'When predictors are dependent, marginalizing over the marginal distribution p_j(x_j) forces
-    evaluation of f at covariate combinations that never appear in the training data, producing unreliable
-    extrapolation. The alternative of conditioning on a single fixed value of the nuisance predictor (M
-    plots) introduces omitted nuisance variable bias analogous to regressing Y on X_1 while ignoring X_2.
+  obstacle: 'When predictors are dependent, marginalizing over the marginal distribution
+    p_j(x_j) forces evaluation of f at covariate combinations that never appear in
+    the training data, producing unreliable extrapolation. The alternative of conditioning
+    on a single fixed value of the nuisance predictor (M plots) introduces omitted
+    nuisance variable bias analogous to regressing Y on X_1 while ignoring X_2.
 
     '
-  transformation: '(1) Partition the sample range of the target predictor into K intervals. (2) For each
-    interval, compute the finite difference of f across interval boundaries, averaged only over training
-    observations whose target-predictor value falls in that interval (i.e., conditioning on the empirical
-    conditional density). (3) Cumulatively sum these interval-averaged differences to obtain the uncentered
-    effect. (4) Center by subtracting the marginal mean. For second-order effects, use 2-D second-order
-    finite differences on the Cartesian product grid and sequentially subtract lower-order effects.
+  transformation: '(1) Partition the sample range of the target predictor into K intervals.
+    (2) For each interval, compute the finite difference of f across interval boundaries,
+    averaged only over training observations whose target-predictor value falls in
+    that interval (i.e., conditioning on the empirical conditional density). (3) Cumulatively
+    sum these interval-averaged differences to obtain the uncentered effect. (4) Center
+    by subtracting the marginal mean. For second-order effects, use 2-D second-order
+    finite differences on the Cartesian product grid and sequentially subtract lower-order
+    effects.
 
     '
-  invariant_exploited: 'The additive decomposition property: for an additive model f(x_1, x_2) = g(x_1)
-    + h(x_2), the conditional local finite difference of f with respect to x_1 isolates g(x_1) regardless
-    of the value of x_2, because h(x_2) cancels in the finite difference. Accumulating these conditional
-    differences recovers g(x_1) up to a constant without ever requiring evaluation outside the observed
+  invariant_exploited: 'The additive decomposition property: for an additive model
+    f(x_1, x_2) = g(x_1) + h(x_2), the conditional local finite difference of f with
+    respect to x_1 isolates g(x_1) regardless of the value of x_2, because h(x_2)
+    cancels in the finite difference. Accumulating these conditional differences recovers
+    g(x_1) up to a constant without ever requiring evaluation outside the observed
     covariate support.
 
     '
-  cost_paid: 'Discretization error from finite partition intervals (mitigated by increasing K); loss of
-    smoothness in the estimated effect at interval boundaries; for categorical predictors, an arbitrary
-    ordering choice that affects the estimated effect; computational cost scales with K × n evaluations
-    of f (two per observation per interval) rather than the K × n^d evaluations of the marginal approach,
-    which is actually cheaper but still requires O(Kn) model calls.
+  cost_paid: 'Discretization error from finite partition intervals (mitigated by increasing
+    K); loss of smoothness in the estimated effect at interval boundaries; for categorical
+    predictors, an arbitrary ordering choice that affects the estimated effect; computational
+    cost scales with K × n evaluations of f (two per observation per interval) rather
+    than the K × n^d evaluations of the marginal approach, which is actually cheaper
+    but still requires O(Kn) model calls.
 
     '
   preconditions:
-  - The black-box function f must be evaluable at arbitrary covariate points (not merely at training points)
-  - The training sample must be large enough that each partition interval contains sufficient observations
-    for stable conditional averaging
-  - Predictors must be continuous or ordinal (for categorical predictors, a meaningful ordering must be
-    chosen)
+  - The black-box function f must be evaluable at arbitrary covariate points (not
+    merely at training points)
+  - The training sample must be large enough that each partition interval contains
+    sufficient observations for stable conditional averaging
+  - Predictors must be continuous or ordinal (for categorical predictors, a meaningful
+    ordering must be chosen)
   failure_modes:
-  - When predictors are nearly independent, the conditional and marginal distributions coincide, so ALE
-    offers no advantage over PD plots and the added complexity is unjustified
-  - For nominal categorical predictors without a natural ordering, the differencing operation is ill-defined
-    and the resulting effect depends on arbitrary category ordering
-  - With very coarse partitions (small K), the piecewise-constant approximation of the effect introduces
-    significant bias relative to the true smooth effect
-  - For highly non-additive models with strong interactions, the main-effect ALE curve may be misleading
-    because it averages over interaction contributions without displaying them (second-order ALE effects
-    are needed)
+  - When predictors are nearly independent, the conditional and marginal distributions
+    coincide, so ALE offers no advantage over PD plots and the added complexity is
+    unjustified
+  - For nominal categorical predictors without a natural ordering, the differencing
+    operation is ill-defined and the resulting effect depends on arbitrary category
+    ordering
+  - With very coarse partitions (small K), the piecewise-constant approximation of
+    the effect introduces significant bias relative to the true smooth effect
+  - For highly non-additive models with strong interactions, the main-effect ALE curve
+    may be misleading because it averages over interaction contributions without displaying
+    them (second-order ALE effects are needed)
 sources:
 - id: ARXIV-1612.08468
-  title: Visualizing the Effects of Predictor Variables in Black Box Supervised Learning Models
+  title: Visualizing the Effects of Predictor Variables in Black Box Supervised Learning
+    Models
   url: https://doi.org/10.1111/rssb.12377
 solves:
 - P-visualizing-the-effects-of-predictor-variables-in-black-
@@ -188,6 +213,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

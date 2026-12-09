@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-2998180
 kind: solved_problem
-title: Inhibition of Hedgehog Signaling Enhances Delivery of Chemotherapy in a Mouse Model of Pancreatic
-  Cancer
+title: Inhibition of Hedgehog Signaling Enhances Delivery of Chemotherapy in a Mouse
+  Model of Pancreatic Cancer
 year: 2009
 streams:
 - medicine
@@ -13,139 +13,160 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 77e69ed1cfc66220a17b9d21002f44f0e590206b10c303a30cc9f833b002c373
-one_sentence_insight: Pancreatic tumors resist chemotherapy because dense stroma physically blocks drug
-  delivery, and dissolving that stroma with a Hedgehog inhibitor transiently normalizes vasculature so
-  gemcitabine can reach therapeutic concentrations.
-the_trick: Co-administer IPI-926, a potent Smoothened inhibitor (EC50 = 7 nM), to deplete the desmoplastic
-  stroma that separates tumor cells from blood vessels. Stromal depletion triggers active neovascularization,
-  raising mean vessel density toward normal pancreatic levels and increasing intratumoral gemcitabine
-  metabolite concentration by 60%, which converts a refractory tumor model into one showing objective
-  response and extended median survival from 11 to 25 days.
-counterfactual: Without stromal depletion, gemcitabine alone produced no survival benefit in KPC mice
-  (median survival 11 days for both vehicle and gemcitabine monotherapy), and only 2 of 10 gemcitabine-treated
-  mice showed any objective ultrasonographic response. The drug never reaches the tumor cells in sufficient
-  quantity because only 32% of blood vessels in KPC tumors are functional.
+one_sentence_insight: Pancreatic tumors resist chemotherapy because dense stroma physically
+  blocks drug delivery, and dissolving that stroma with a Hedgehog inhibitor transiently
+  normalizes vasculature so gemcitabine can reach therapeutic concentrations.
+the_trick: Co-administer IPI-926, a potent Smoothened inhibitor (EC50 = 7 nM), to
+  deplete the desmoplastic stroma that separates tumor cells from blood vessels. Stromal
+  depletion triggers active neovascularization, raising mean vessel density toward
+  normal pancreatic levels and increasing intratumoral gemcitabine metabolite concentration
+  by 60%, which converts a refractory tumor model into one showing objective response
+  and extended median survival from 11 to 25 days.
+counterfactual: Without stromal depletion, gemcitabine alone produced no survival
+  benefit in KPC mice (median survival 11 days for both vehicle and gemcitabine monotherapy),
+  and only 2 of 10 gemcitabine-treated mice showed any objective ultrasonographic
+  response. The drug never reaches the tumor cells in sufficient quantity because
+  only 32% of blood vessels in KPC tumors are functional.
 enabling_conditions:
-- The chemoresistance barrier is physical (stromal density and poor perfusion) rather than pharmacological
-  or metabolic, so removing the barrier restores drug sensitivity without altering tumor cell biology.
-- Hedgehog signaling actively maintains the desmoplastic stroma in PDA, providing a druggable upstream
-  target whose inhibition depletes stroma and triggers compensatory neovascularization.
-- The vascular normalization induced by IPI-926 is transient (8–12 day window), requiring precise temporal
-  coordination with chemotherapy dosing.
-- The genetically engineered KPC mouse model faithfully recapitulates human PDA stromal architecture and
-  perfusion deficits, enabling mechanistic validation in vivo.
+- The chemoresistance barrier is physical (stromal density and poor perfusion) rather
+  than pharmacological or metabolic, so removing the barrier restores drug sensitivity
+  without altering tumor cell biology.
+- Hedgehog signaling actively maintains the desmoplastic stroma in PDA, providing
+  a druggable upstream target whose inhibition depletes stroma and triggers compensatory
+  neovascularization.
+- The vascular normalization induced by IPI-926 is transient (8–12 day window), requiring
+  precise temporal coordination with chemotherapy dosing.
+- The genetically engineered KPC mouse model faithfully recapitulates human PDA stromal
+  architecture and perfusion deficits, enabling mechanistic validation in vivo.
 problem_structure:
-  objects: Tumor tissue architecture (stromal matrix density, blood vessel density and functionality),
-    chemotherapeutic drug metabolite concentration in tissue, and survival endpoints in a genetically
-    engineered mouse model of pancreatic ductal adenocarcinoma.
-  unknown: The causal mechanism of chemoresistance in PDA and the intervention that restores intratumoral
-    drug concentration to therapeutic levels.
-  constraints: Gemcitabine has a short half-life and small therapeutic index, so sub-threshold tissue
-    concentrations produce no effect. The stromal barrier is maintained by paracrine Hedgehog signaling
-    from neoplastic cells to stromal cells. Prior transplantation models lack the dense stroma and are
-    misleadingly drug-sensitive.
-  objective: Increase intratumoral gemcitabine metabolite concentration above the therapeutic threshold
-    and extend median survival in a model that otherwise shows zero drug benefit.
-  regime: In vivo murine model of locally advanced pancreatic ductal adenocarcinoma with dense desmoplastic
-    stroma, corresponding to the clinical setting of chemo-refractory human PDA.
-  invariants: Tumor cells in KPC and transplanted models share identical oncogenic drivers (mutant Kras
-    and p53); the difference in drug sensitivity is entirely attributable to the tissue-level stromal
-    microenvironment, not to intrinsic cellular pharmacology.
+  objects: Tumor tissue architecture (stromal matrix density, blood vessel density
+    and functionality), chemotherapeutic drug metabolite concentration in tissue,
+    and survival endpoints in a genetically engineered mouse model of pancreatic ductal
+    adenocarcinoma.
+  unknown: The causal mechanism of chemoresistance in PDA and the intervention that
+    restores intratumoral drug concentration to therapeutic levels.
+  constraints: Gemcitabine has a short half-life and small therapeutic index, so sub-threshold
+    tissue concentrations produce no effect. The stromal barrier is maintained by
+    paracrine Hedgehog signaling from neoplastic cells to stromal cells. Prior transplantation
+    models lack the dense stroma and are misleadingly drug-sensitive.
+  objective: Increase intratumoral gemcitabine metabolite concentration above the
+    therapeutic threshold and extend median survival in a model that otherwise shows
+    zero drug benefit.
+  regime: In vivo murine model of locally advanced pancreatic ductal adenocarcinoma
+    with dense desmoplastic stroma, corresponding to the clinical setting of chemo-refractory
+    human PDA.
+  invariants: Tumor cells in KPC and transplanted models share identical oncogenic
+    drivers (mutant Kras and p53); the difference in drug sensitivity is entirely
+    attributable to the tissue-level stromal microenvironment, not to intrinsic cellular
+    pharmacology.
 failed_attempts:
 - approach: Gemcitabine monotherapy in the KPC genetically engineered mouse model
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Gemcitabine's active metabolite dFdCTP was undetectable in KPC tumor tissue despite being
-    detectable in transplanted tumors, confirming that the drug never reached the tumor cells in sufficient
-    quantity due to the physical stromal barrier and dysfunctional vasculature rather than any metabolic
-    resistance mechanism.
+  why_it_failed: Gemcitabine's active metabolite dFdCTP was undetectable in KPC tumor
+    tissue despite being detectable in transplanted tumors, confirming that the drug
+    never reached the tumor cells in sufficient quantity due to the physical stromal
+    barrier and dysfunctional vasculature rather than any metabolic resistance mechanism.
   span: s:005
-- approach: Subcutaneous transplantation models of KPC tumors for preclinical drug testing
+- approach: Subcutaneous transplantation models of KPC tumors for preclinical drug
+    testing
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Transplantation models lacked the dense desmoplastic stroma and dysfunctional vasculature
-    characteristic of human PDA, making tumors appear fully drug-sensitive and producing misleading preclinical
-    results that did not translate to the orthotopic or genetically engineered setting.
+  why_it_failed: Transplantation models lacked the dense desmoplastic stroma and dysfunctional
+    vasculature characteristic of human PDA, making tumors appear fully drug-sensitive
+    and producing misleading preclinical results that did not translate to the orthotopic
+    or genetically engineered setting.
   span: s:003
 - approach: Targeting tumor cell intrinsic drug resistance mechanisms
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: No differences were found in the expression of genes associated with gemcitabine resistance
-    in treated tumors, and tumors from KPC cells transplanted subcutaneously were fully sensitive to gemcitabine,
-    ruling out intrinsic cellular resistance as the cause of treatment failure in the orthotopic setting.
+  why_it_failed: No differences were found in the expression of genes associated with
+    gemcitabine resistance in treated tumors, and tumors from KPC cells transplanted
+    subcutaneously were fully sensitive to gemcitabine, ruling out intrinsic cellular
+    resistance as the cause of treatment failure in the orthotopic setting.
   span: s:005
 operator_interface:
   requires:
-  - A dense physical barrier (stroma, ECM, fibrotic matrix) that physically excludes a therapeutic agent
-    from its target zone
-  - A secondary agent capable of selectively degrading or remodeling that barrier without destroying the
-    target itself
-  - A transient therapeutic window exists during which the barrier remains depleted before re-accumulation
-  - The target cells are intrinsically sensitive to the therapeutic agent once delivered (resistance is
-    delivery-mediated, not cell-intrinsic)
+  - A dense physical barrier (stroma, ECM, fibrotic matrix) that physically excludes
+    a therapeutic agent from its target zone
+  - A secondary agent capable of selectively degrading or remodeling that barrier
+    without destroying the target itself
+  - A transient therapeutic window exists during which the barrier remains depleted
+    before re-accumulation
+  - The target cells are intrinsically sensitive to the therapeutic agent once delivered
+    (resistance is delivery-mediated, not cell-intrinsic)
   produces:
-  - Transiently increased perfusion and drug concentration at the target site sufficient to cross the
-    therapeutic threshold
+  - Transiently increased perfusion and drug concentration at the target site sufficient
+    to cross the therapeutic threshold
   - A time-limited window of enhanced agent efficacy before barrier re-establishment
   conflicts_with:
-  - Sustained or chronic application of the barrier-depleting agent, which paradoxically reduces vascular
-    density below baseline and re-worsens delivery
-  - Cases where target-cell resistance is intrinsic (metabolic or genetic) rather than delivery-mediated,
-    since removing the barrier does not address the resistance mechanism
+  - Sustained or chronic application of the barrier-depleting agent, which paradoxically
+    reduces vascular density below baseline and re-worsens delivery
+  - Cases where target-cell resistance is intrinsic (metabolic or genetic) rather
+    than delivery-mediated, since removing the barrier does not address the resistance
+    mechanism
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively degrade a physical barrier that prevents a therapeutic agent from reaching
-    its target, exploiting the barrier''s own signaling pathway to transiently restore delivery and convert
-    a refractory system into a responsive one.
+  abstract_form: 'Selectively degrade a physical barrier that prevents a therapeutic
+    agent from reaching its target, exploiting the barrier''s own signaling pathway
+    to transiently restore delivery and convert a refractory system into a responsive
+    one.
 
     '
-  before_state: 'A target zone (e.g., tumor interior) is physically walled off by a dense extracellular
-    matrix produced by surrounding stromal cells; a therapeutic agent circulates systemically but cannot
-    penetrate to the target, yielding sub-therapeutic local concentration despite adequate systemic exposure.
+  before_state: 'A target zone (e.g., tumor interior) is physically walled off by
+    a dense extracellular matrix produced by surrounding stromal cells; a therapeutic
+    agent circulates systemically but cannot penetrate to the target, yielding sub-therapeutic
+    local concentration despite adequate systemic exposure.
 
     '
-  obstacle: 'A self-reinforcing physical barrier (stroma/ECM) driven by a paracrine signaling loop from
-    the target zone to surrounding matrix-producing cells, creating a perfusion deficit that is structural
-    rather than pharmacological—the agent itself is active but spatially excluded from the target.
+  obstacle: 'A self-reinforcing physical barrier (stroma/ECM) driven by a paracrine
+    signaling loop from the target zone to surrounding matrix-producing cells, creating
+    a perfusion deficit that is structural rather than pharmacological—the agent itself
+    is active but spatially excluded from the target.
 
     '
-  transformation: 'Apply a targeted molecular perturbation (Smoothened inhibition) that interrupts the
-    paracrine signaling loop sustaining the barrier, thereby depleting the matrix, normalizing perfusion
-    density, and restoring agent access to the target zone within a transient time window.
+  transformation: 'Apply a targeted molecular perturbation (Smoothened inhibition)
+    that interrupts the paracrine signaling loop sustaining the barrier, thereby depleting
+    the matrix, normalizing perfusion density, and restoring agent access to the target
+    zone within a transient time window.
 
     '
-  invariant_exploited: 'The barrier is dynamically maintained by an active signaling pathway rather than
-    being a static structural feature; interrupting the upstream signal collapses the barrier, revealing
-    that the target''s intrinsic sensitivity to the agent was never the limiting factor—only its spatial
-    access was.
+  invariant_exploited: 'The barrier is dynamically maintained by an active signaling
+    pathway rather than being a static structural feature; interrupting the upstream
+    signal collapses the barrier, revealing that the target''s intrinsic sensitivity
+    to the agent was never the limiting factor—only its spatial access was.
 
     '
-  cost_paid: 'The barrier-depleted, vasculature-normalized state is transient (approximately 8–14 days);
-    sustained pathway inhibition paradoxically reduces vascular density below baseline, requiring precise
-    temporal coordination of co-administration. The perturbation also eliminates a tissue compartment
-    (stroma) that may serve other physiological functions, introducing off-target risk.
+  cost_paid: 'The barrier-depleted, vasculature-normalized state is transient (approximately
+    8–14 days); sustained pathway inhibition paradoxically reduces vascular density
+    below baseline, requiring precise temporal coordination of co-administration.
+    The perturbation also eliminates a tissue compartment (stroma) that may serve
+    other physiological functions, introducing off-target risk.
 
     '
   preconditions:
-  - The resistance mechanism is physical exclusion (delivery failure), not intrinsic cellular or metabolic
-    resistance
-  - The physical barrier is maintained by a druggable signaling pathway amenable to targeted inhibition
-  - A measurable pharmacokinetic readout (e.g., active metabolite concentration) confirms improved delivery
-    after barrier depletion
-  - The therapeutic agent has a short half-life, making the transient window a binding constraint on treatment
-    timing
+  - The resistance mechanism is physical exclusion (delivery failure), not intrinsic
+    cellular or metabolic resistance
+  - The physical barrier is maintained by a druggable signaling pathway amenable to
+    targeted inhibition
+  - A measurable pharmacokinetic readout (e.g., active metabolite concentration) confirms
+    improved delivery after barrier depletion
+  - The therapeutic agent has a short half-life, making the transient window a binding
+    constraint on treatment timing
   failure_modes:
-  - Sustained or chronic barrier depletion causes paradoxical vascular regression, re-establishing the
-    perfusion deficit (observed as relapse after initial response)
-  - If resistance is cell-intrinsic rather than delivery-mediated, barrier removal does not restore efficacy
-  - The transient window creates a narrow therapeutic timing constraint; delayed or mistimed co-administration
-    misses the perfusion-normalized phase
-  - Tumor re-accumulates stroma and resumes hypovascularity, producing relapse without acquired pharmacological
-    resistance—ruling out standard resistance-countermeasure strategies
+  - Sustained or chronic barrier depletion causes paradoxical vascular regression,
+    re-establishing the perfusion deficit (observed as relapse after initial response)
+  - If resistance is cell-intrinsic rather than delivery-mediated, barrier removal
+    does not restore efficacy
+  - The transient window creates a narrow therapeutic timing constraint; delayed or
+    mistimed co-administration misses the perfusion-normalized phase
+  - Tumor re-accumulates stroma and resumes hypovascularity, producing relapse without
+    acquired pharmacological resistance—ruling out standard resistance-countermeasure
+    strategies
 sources:
 - id: PMC-2998180
-  title: Inhibition of Hedgehog Signaling Enhances Delivery of Chemotherapy in a Mouse Model of Pancreatic
-    Cancer
+  title: Inhibition of Hedgehog Signaling Enhances Delivery of Chemotherapy in a Mouse
+    Model of Pancreatic Cancer
   url: https://doi.org/10.1126/science.1171362
 solves:
 - P-inhibition-of-hedgehog-signaling-enhances-delivery-of-ch
@@ -186,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,143 +12,168 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5855b266be36583339ad7c3408a83afcd6b279f3b4cbdfc6b71cc709b5f8b9f7
-one_sentence_insight: Updated H₂O and CO₂ absorption coefficients in a 1-D climate model shift the Sun's
-  habitable-zone boundaries outward, correcting prior inner and outer edge estimates.
-the_trick: Replace outdated correlated-k absorption coefficients and heat-capacity relations with HITEMP
-  2010 line databases, BPS continuum treatment, and Shomate-equation c_p values, then recompute the critical
-  effective stellar flux S_eff at runaway, moist, and maximum greenhouse thresholds. Map those flux values
-  onto orbital distances for stars spanning T_eff from 2600 K to 7200 K, producing a universal flux-based
+one_sentence_insight: Updated H₂O and CO₂ absorption coefficients in a 1-D climate
+  model shift the Sun's habitable-zone boundaries outward, correcting prior inner
+  and outer edge estimates.
+the_trick: Replace outdated correlated-k absorption coefficients and heat-capacity
+  relations with HITEMP 2010 line databases, BPS continuum treatment, and Shomate-equation
+  c_p values, then recompute the critical effective stellar flux S_eff at runaway,
+  moist, and maximum greenhouse thresholds. Map those flux values onto orbital distances
+  for stars spanning T_eff from 2600 K to 7200 K, producing a universal flux-based
   framework applicable across spectral types.
-counterfactual: Without updated absorption data, the inner edge remains at 0.95 AU, misclassifying planets
-  at 0.97–0.99 AU as habitable when they are actually in a moist or runaway greenhouse state. The outer
-  edge also stays too tight because CO₂ cloud warming and corrected heat capacity are absent.
+counterfactual: Without updated absorption data, the inner edge remains at 0.95 AU,
+  misclassifying planets at 0.97–0.99 AU as habitable when they are actually in a
+  moist or runaway greenhouse state. The outer edge also stays too tight because CO₂
+  cloud warming and corrected heat capacity are absent.
 enabling_conditions:
-- HITEMP 2010 high-resolution molecular line databases available for H₂O and CO₂ opacity calculations
-- BPS continuum absorption formalism replacing older CKD treatment for water-vapor window regions
-- Shomate equation providing accurate temperature-dependent heat capacities for CO₂ at low temperatures
-- δ-two-stream radiative-convective model with Gaussian quadrature over six zenith angles enabling efficient
-  1-D climate computation
-- Eight-term correlated-k scheme spanning 38 solar and 55 IR spectral intervals for full spectral coverage
+- HITEMP 2010 high-resolution molecular line databases available for H₂O and CO₂ opacity
+  calculations
+- BPS continuum absorption formalism replacing older CKD treatment for water-vapor
+  window regions
+- Shomate equation providing accurate temperature-dependent heat capacities for CO₂
+  at low temperatures
+- δ-two-stream radiative-convective model with Gaussian quadrature over six zenith
+  angles enabling efficient 1-D climate computation
+- Eight-term correlated-k scheme spanning 38 solar and 55 IR spectral intervals for
+  full spectral coverage
 problem_structure:
-  objects: One-dimensional radiative-convective climate model computing outgoing longwave radiation (OLR)
-    as a function of stellar flux, atmospheric composition (H₂O, CO₂ partial pressures), and stellar effective
-    temperature. Key physical quantities include correlated-k absorption coefficients, continuum absorption
-    cross-sections, heat capacities, and planetary albedo.
-  unknown: Critical effective stellar flux values S_eff at three climate thresholds — moist greenhouse,
-    runaway greenhouse, and maximum greenhouse — and their mapping to orbital distances for stars of varying
-    spectral type (T_eff = 2600–7200 K).
-  constraints: Model must use physically consistent radiative transfer across 0.2–4.5 μm (solar) and 0–15,000
-    cm⁻¹ (thermal IR). CO₂ partial pressure ranges from 0.1 to 100 bar. Surface temperature capped at
-    400 K for inner-edge calculations. Albedo varies with stellar spectrum due to differential H₂O/CO₂
-    absorption overlap.
-  objective: Identify the orbital distance range where a rocky planet with a CO₂-H₂O atmosphere maintains
-    surface liquid water, defined by the inner edge (runaway/moist greenhouse onset) and outer edge (maximum
-    greenhouse, where CO₂ condensation thins the atmosphere).
-  regime: Main-sequence stars with T_eff from 2600 K (mid-M dwarf) to 7200 K (early F star). Terrestrial
-    planets with N₂-CO₂-H₂O atmospheres. Surface pressures from 0.1 to 100 bar CO₂. One-dimensional, plane-parallel,
-    radiative-convective equilibrium.
-  invariants: Stellar luminosity L_* and effective temperature T_eff fully determine the incident flux
-    at any orbital distance. The S_eff ratio (flux relative to solar flux at Earth) is the universal scaling
-    variable. Planetary albedo depends on stellar spectral type but is independent of orbital distance.
-    Total atmospheric column mass is conserved in the radiative-convective calculation.
+  objects: One-dimensional radiative-convective climate model computing outgoing longwave
+    radiation (OLR) as a function of stellar flux, atmospheric composition (H₂O, CO₂
+    partial pressures), and stellar effective temperature. Key physical quantities
+    include correlated-k absorption coefficients, continuum absorption cross-sections,
+    heat capacities, and planetary albedo.
+  unknown: Critical effective stellar flux values S_eff at three climate thresholds
+    — moist greenhouse, runaway greenhouse, and maximum greenhouse — and their mapping
+    to orbital distances for stars of varying spectral type (T_eff = 2600–7200 K).
+  constraints: Model must use physically consistent radiative transfer across 0.2–4.5
+    μm (solar) and 0–15,000 cm⁻¹ (thermal IR). CO₂ partial pressure ranges from 0.1
+    to 100 bar. Surface temperature capped at 400 K for inner-edge calculations. Albedo
+    varies with stellar spectrum due to differential H₂O/CO₂ absorption overlap.
+  objective: Identify the orbital distance range where a rocky planet with a CO₂-H₂O
+    atmosphere maintains surface liquid water, defined by the inner edge (runaway/moist
+    greenhouse onset) and outer edge (maximum greenhouse, where CO₂ condensation thins
+    the atmosphere).
+  regime: Main-sequence stars with T_eff from 2600 K (mid-M dwarf) to 7200 K (early
+    F star). Terrestrial planets with N₂-CO₂-H₂O atmospheres. Surface pressures from
+    0.1 to 100 bar CO₂. One-dimensional, plane-parallel, radiative-convective equilibrium.
+  invariants: Stellar luminosity L_* and effective temperature T_eff fully determine
+    the incident flux at any orbital distance. The S_eff ratio (flux relative to solar
+    flux at Earth) is the universal scaling variable. Planetary albedo depends on
+    stellar spectral type but is independent of orbital distance. Total atmospheric
+    column mass is conserved in the radiative-convective calculation.
 failed_attempts:
-- approach: 1993 correlated-k absorption coefficients for H₂O and CO₂ (Kasting et al. 1993 climate model)
+- approach: 1993 correlated-k absorption coefficients for H₂O and CO₂ (Kasting et
+    al. 1993 climate model)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The older correlated-k coefficients did not capture continuum absorption in water-vapor
-    window regions, producing OLR discrepancies of ~12 W m⁻² between models in dense-H₂O atmospheres (285
-    vs. 297 W m⁻²), which shifted the inner habitable-zone edge inward by ~0.04 AU.
+  why_it_failed: The older correlated-k coefficients did not capture continuum absorption
+    in water-vapor window regions, producing OLR discrepancies of ~12 W m⁻² between
+    models in dense-H₂O atmospheres (285 vs. 297 W m⁻²), which shifted the inner habitable-zone
+    edge inward by ~0.04 AU.
   span: s:003
 - approach: Outdated CO₂ heat-capacity (c_p) relations at low temperatures
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: CO₂ heat capacity was overestimated by approximately 30% at low temperatures, distorting
-    the outer-edge thermal balance and making the maximum-greenhouse distance estimate too conservative.
+  why_it_failed: CO₂ heat capacity was overestimated by approximately 30% at low temperatures,
+    distorting the outer-edge thermal balance and making the maximum-greenhouse distance
+    estimate too conservative.
   span: s:004
 - approach: CKD continuum absorption formalism for water-vapor windows
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The CKD formalism for continuum absorption produced an OLR of 88.4 W m⁻² for early Mars
-    conditions versus 86 W m⁻² from the updated BPS treatment, indicating systematic error in the water-vapor
-    window opacity that propagated into habitable-zone boundary calculations.
+  why_it_failed: The CKD formalism for continuum absorption produced an OLR of 88.4
+    W m⁻² for early Mars conditions versus 86 W m⁻² from the updated BPS treatment,
+    indicating systematic error in the water-vapor window opacity that propagated
+    into habitable-zone boundary calculations.
   span: s:005
 - approach: Neglect of CO₂ cloud radiative effects in outer-edge calculation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: CO₂ cloud radiative warming, demonstrated by Forget & Pierrehumbert (1997) to warm planetary
-    climates, was entirely omitted from the 1993 model, making the outer-edge estimate artificially conservative
-    and too close to the star.
+  why_it_failed: CO₂ cloud radiative warming, demonstrated by Forget & Pierrehumbert
+    (1997) to warm planetary climates, was entirely omitted from the 1993 model, making
+    the outer-edge estimate artificially conservative and too close to the star.
   span: s:009
 operator_interface:
   requires:
-  - A calibrated forward model whose output depends on a set of physical parameters, each with independently
-    measurable or computable values
-  - A scalar summary functional (e.g., integrated flux ratio) that maps multi-dimensional model output
-    to a single threshold-determining quantity
-  - Known critical thresholds at which qualitative regime transitions occur in the model output
+  - A calibrated forward model whose output depends on a set of physical parameters,
+    each with independently measurable or computable values
+  - A scalar summary functional (e.g., integrated flux ratio) that maps multi-dimensional
+    model output to a single threshold-determining quantity
+  - Known critical thresholds at which qualitative regime transitions occur in the
+    model output
   produces:
-  - A parameterized family of boundary loci in input-space, indexed by the scalar threshold functional,
-    valid across the full domain of the nuisance parameter (e.g., spectral type)
-  - A universal flux-ratio envelope bounding the regime-transition region independent of nuisance-parameter
-    variation
+  - A parameterized family of boundary loci in input-space, indexed by the scalar
+    threshold functional, valid across the full domain of the nuisance parameter (e.g.,
+    spectral type)
+  - A universal flux-ratio envelope bounding the regime-transition region independent
+    of nuisance-parameter variation
   conflicts_with:
-  - When two distinct regime thresholds converge to within numerical resolution of each other (e.g., low-temperature
-    limit), the boundary loci become degenerate and indistinguishable
-  - When neglected secondary effects (e.g., cloud radiative feedback) shift the threshold by more than
-    the correction magnitude, the recalibrated boundary is systematically biased
+  - When two distinct regime thresholds converge to within numerical resolution of
+    each other (e.g., low-temperature limit), the boundary loci become degenerate
+    and indistinguishable
+  - When neglected secondary effects (e.g., cloud radiative feedback) shift the threshold
+    by more than the correction magnitude, the recalibrated boundary is systematically
+    biased
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: threshold_locus_recalibration_via_parameter_refresh
-  abstract_form: 'Recompute critical boundary loci in a parameterized input space by replacing outdated
-    sub-model coefficients with corrected values, then re-evaluating a scalar threshold functional to
-    map regime-transition surfaces across the full domain of a nuisance parameter.
+  abstract_form: 'Recompute critical boundary loci in a parameterized input space
+    by replacing outdated sub-model coefficients with corrected values, then re-evaluating
+    a scalar threshold functional to map regime-transition surfaces across the full
+    domain of a nuisance parameter.
 
     '
-  before_state: 'A forward model with known structural correctness but outdated sub-model coefficients
-    (absorption cross-sections, thermodynamic relations), producing boundary loci that are systematically
-    biased inward or outward relative to the true regime-transition surface.
+  before_state: 'A forward model with known structural correctness but outdated sub-model
+    coefficients (absorption cross-sections, thermodynamic relations), producing boundary
+    loci that are systematically biased inward or outward relative to the true regime-transition
+    surface.
 
     '
-  obstacle: 'Sub-model coefficient errors propagate nonlinearly through the forward model, shifting the
-    computed threshold at which a qualitative regime transition occurs; the structural model is correct
-    but the numerical constants are stale, so no amount of re-running the existing model recovers the
-    true boundary.
+  obstacle: 'Sub-model coefficient errors propagate nonlinearly through the forward
+    model, shifting the computed threshold at which a qualitative regime transition
+    occurs; the structural model is correct but the numerical constants are stale,
+    so no amount of re-running the existing model recovers the true boundary.
 
     '
-  transformation: '(1) Replace each outdated sub-model coefficient with its corrected value from independent
-    measurements or higher-fidelity computations. (2) Re-evaluate the scalar threshold functional (e.g.,
-    critical flux ratio) at which the regime transition is defined. (3) Map the recalibrated threshold
-    onto the input parameter space, sweeping over the nuisance parameter (e.g., spectral type) to produce
-    a family of boundary loci.
+  transformation: '(1) Replace each outdated sub-model coefficient with its corrected
+    value from independent measurements or higher-fidelity computations. (2) Re-evaluate
+    the scalar threshold functional (e.g., critical flux ratio) at which the regime
+    transition is defined. (3) Map the recalibrated threshold onto the input parameter
+    space, sweeping over the nuisance parameter (e.g., spectral type) to produce a
+    family of boundary loci.
 
     '
-  invariant_exploited: 'The scalar threshold functional (flux ratio at regime transition) is invariant
-    under changes in the nuisance parameter (stellar spectral type) to first order, because albedo and
-    absorption variations partially compensate; this allows a single recalibrated threshold to define
-    boundaries across the full nuisance-parameter domain with only secondary corrections.
+  invariant_exploited: 'The scalar threshold functional (flux ratio at regime transition)
+    is invariant under changes in the nuisance parameter (stellar spectral type) to
+    first order, because albedo and absorption variations partially compensate; this
+    allows a single recalibrated threshold to define boundaries across the full nuisance-parameter
+    domain with only secondary corrections.
 
     '
-  cost_paid: 'Requires independent, high-fidelity measurements or computations for each sub-model coefficient
-    (e.g., new line databases, new heat-capacity relations); the recalibration is only as good as the
-    corrected coefficients. Additionally, neglected secondary effects (e.g., cloud feedback) introduce
-    a systematic bias whose magnitude is unknown without a higher-dimensional model.
+  cost_paid: 'Requires independent, high-fidelity measurements or computations for
+    each sub-model coefficient (e.g., new line databases, new heat-capacity relations);
+    the recalibration is only as good as the corrected coefficients. Additionally,
+    neglected secondary effects (e.g., cloud feedback) introduce a systematic bias
+    whose magnitude is unknown without a higher-dimensional model.
 
     '
   preconditions:
-  - The forward model's structure (equations, coupling topology) is correct; only numerical coefficients
-    are suspect
-  - A scalar summary functional exists that cleanly identifies the regime-transition threshold
-  - Corrected sub-model coefficients are available from independent sources (spectroscopic databases,
-    thermodynamic measurements)
+  - The forward model's structure (equations, coupling topology) is correct; only
+    numerical coefficients are suspect
+  - A scalar summary functional exists that cleanly identifies the regime-transition
+    threshold
+  - Corrected sub-model coefficients are available from independent sources (spectroscopic
+    databases, thermodynamic measurements)
   - The nuisance parameter domain is bounded and the model remains valid across it
   failure_modes:
-  - Two distinct regime thresholds converge (e.g., at low temperatures), making them numerically indistinguishable
-    and the boundary locus degenerate
-  - A neglected secondary physical effect (e.g., cloud radiative forcing) shifts the true threshold by
-    more than the coefficient-correction magnitude, leaving the recalibrated boundary systematically biased
-  - The nuisance parameter varies over a domain where the forward model itself becomes structurally invalid
-    (e.g., atmospheric regime change), so coefficient corrections cannot compensate for structural model
-    error
+  - Two distinct regime thresholds converge (e.g., at low temperatures), making them
+    numerically indistinguishable and the boundary locus degenerate
+  - A neglected secondary physical effect (e.g., cloud radiative forcing) shifts the
+    true threshold by more than the coefficient-correction magnitude, leaving the
+    recalibrated boundary systematically biased
+  - The nuisance parameter varies over a domain where the forward model itself becomes
+    structurally invalid (e.g., atmospheric regime change), so coefficient corrections
+    cannot compensate for structural model error
 sources:
 - id: W2047751764
   title: 'HABITABLE ZONES AROUND MAIN-SEQUENCE STARS: NEW ESTIMATES'
@@ -191,6 +216,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

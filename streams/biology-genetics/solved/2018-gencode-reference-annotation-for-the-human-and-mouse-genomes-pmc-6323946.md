@@ -12,159 +12,182 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e8f01751dc0bdccb111cdbf1094e7b165cd17d61bc6673202f11f41967fdb903
-one_sentence_insight: GENCODE solves comprehensive gene annotation by fusing expert clone-by-clone manual
-  curation with computational pipelines into a single versioned reference gene set.
-the_trick: Clone-by-clone manual annotation lets a single expert weigh all possible biotypes—protein-coding,
-  pseudogene, lncRNA, sncRNA—simultaneously at each locus, preventing the false-positive and false-negative
-  misclassifications that purely automated pipelines produce when they evaluate each hypothesis in isolation.
-  Computational tools like PhyloCSF, APPRIS, and Pseudopipe feed ranked evidence into the manual process
-  rather than replacing it, so human judgment resolves ambiguities that no single algorithm can settle
-  alone.
-counterfactual: Without the integrated manual-plus-computational workflow, loci like unitary pseudogenes
-  (which lack a paralog for homology-based evidence) would remain unannotated, and the ~144 novel protein-coding
-  genes discovered via PhyloCSF-guided manual investigation in human would never have been added. Purely
-  automated pipelines would systematically misclassify ambiguous loci because they cannot simultaneously
+one_sentence_insight: GENCODE solves comprehensive gene annotation by fusing expert
+  clone-by-clone manual curation with computational pipelines into a single versioned
+  reference gene set.
+the_trick: Clone-by-clone manual annotation lets a single expert weigh all possible
+  biotypes—protein-coding, pseudogene, lncRNA, sncRNA—simultaneously at each locus,
+  preventing the false-positive and false-negative misclassifications that purely
+  automated pipelines produce when they evaluate each hypothesis in isolation. Computational
+  tools like PhyloCSF, APPRIS, and Pseudopipe feed ranked evidence into the manual
+  process rather than replacing it, so human judgment resolves ambiguities that no
+  single algorithm can settle alone.
+counterfactual: Without the integrated manual-plus-computational workflow, loci like
+  unitary pseudogenes (which lack a paralog for homology-based evidence) would remain
+  unannotated, and the ~144 novel protein-coding genes discovered via PhyloCSF-guided
+  manual investigation in human would never have been added. Purely automated pipelines
+  would systematically misclassify ambiguous loci because they cannot simultaneously
   weigh competing biotype evidence.
 enabling_conditions:
-- Expert manual annotators available for sustained clone-by-clone curation across the full genome
-- Multiple complementary computational signals (PhyloCSF, APPRIS, Pseudopipe, RNA Capture Long Seq, mass
-  spectrometry) integrated into a single evidence pipeline
-- Versioned release infrastructure (Ensembl, UCSC, gencodegenes.org) distributing the annotation approximately
-  four times per year for mouse and twice for human
-- Cross-species comparative annotation toolkit (CAT) leveraging Cactus whole-genome alignments to project
-  annotations to additional strains
-- Experimental validation loops (RT-PCR-seq across eight tissues, CCDS collaboration with RefSeq) feeding
-  quality corrections back into the annotation
+- Expert manual annotators available for sustained clone-by-clone curation across
+  the full genome
+- Multiple complementary computational signals (PhyloCSF, APPRIS, Pseudopipe, RNA
+  Capture Long Seq, mass spectrometry) integrated into a single evidence pipeline
+- Versioned release infrastructure (Ensembl, UCSC, gencodegenes.org) distributing
+  the annotation approximately four times per year for mouse and twice for human
+- Cross-species comparative annotation toolkit (CAT) leveraging Cactus whole-genome
+  alignments to project annotations to additional strains
+- Experimental validation loops (RT-PCR-seq across eight tissues, CCDS collaboration
+  with RefSeq) feeding quality corrections back into the annotation
 problem_structure:
-  objects: Genomic loci, each characterized by DNA sequence, aligned transcriptomic reads (RNA-seq, CAGE,
-    PET tags), proteomic mass-spectrometry spectra, cross-species alignments, and homology relationships
-    to known genes.
-  unknown: The biotype label (protein-coding, pseudogene, lncRNA, sncRNA) and precise exon-intron boundary
-    map for every genomic locus, including alternatively spliced isoforms, nonsense-mediated decay transcripts,
-    and retained-intron transcripts.
-  constraints: Protein-coding classification requires evidence of a coding sequence from high-throughput
-    assays, physiological function, homology, or evolutionary conservation. Pseudogene classification
-    requires identifying disabling mutations (in-frame stops, frameshifting indels, truncations). LncRNA
-    classification requires transcriptional evidence combined with lack of protein-coding potential. Each
+  objects: Genomic loci, each characterized by DNA sequence, aligned transcriptomic
+    reads (RNA-seq, CAGE, PET tags), proteomic mass-spectrometry spectra, cross-species
+    alignments, and homology relationships to known genes.
+  unknown: The biotype label (protein-coding, pseudogene, lncRNA, sncRNA) and precise
+    exon-intron boundary map for every genomic locus, including alternatively spliced
+    isoforms, nonsense-mediated decay transcripts, and retained-intron transcripts.
+  constraints: Protein-coding classification requires evidence of a coding sequence
+    from high-throughput assays, physiological function, homology, or evolutionary
+    conservation. Pseudogene classification requires identifying disabling mutations
+    (in-frame stops, frameshifting indels, truncations). LncRNA classification requires
+    transcriptional evidence combined with lack of protein-coding potential. Each
     locus may harbor multiple competing biotype hypotheses simultaneously.
-  objective: A comprehensive, versioned reference annotation that maximizes correct biotype assignment
-    and boundary accuracy across all genomic loci in human and mouse, validated by independent experimental
-    channels (RT-PCR-seq, CCDS cross-checking, UniProt reconciliation).
-  regime: Whole-genome scale across two mammalian species, with tens of thousands of protein-coding genes,
-    thousands of lncRNAs, and thousands of pseudogenes, where low-abundance transcripts (especially lncRNAs)
-    are inherently harder to resolve with short-read methods.
-  invariants: Each locus receives exactly one biotype assignment. Annotation is versioned and reproducible.
-    Every transcript model must have at least one supporting transcript per locus (TSL-style completeness).
-    Evidence types (coding, disabling mutation, transcriptional) are mutually informative but not mutually
-    exclusive at a single locus.
+  objective: A comprehensive, versioned reference annotation that maximizes correct
+    biotype assignment and boundary accuracy across all genomic loci in human and
+    mouse, validated by independent experimental channels (RT-PCR-seq, CCDS cross-checking,
+    UniProt reconciliation).
+  regime: Whole-genome scale across two mammalian species, with tens of thousands
+    of protein-coding genes, thousands of lncRNAs, and thousands of pseudogenes, where
+    low-abundance transcripts (especially lncRNAs) are inherently harder to resolve
+    with short-read methods.
+  invariants: Each locus receives exactly one biotype assignment. Annotation is versioned
+    and reproducible. Every transcript model must have at least one supporting transcript
+    per locus (TSL-style completeness). Evidence types (coding, disabling mutation,
+    transcriptional) are mutually informative but not mutually exclusive at a single
+    locus.
 failed_attempts:
 - approach: Short-read RNA-seq assembly for lncRNA boundary determination
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Short-read RNA-seq assembly methods produce poor results for low-abundance transcripts
-    such as lncRNAs; 3-prime and 5-prime boundaries of lncRNAs annotated in GENCODE V7 were less supported
-    by CAGE and PET tags than those of protein-coding genes, even when accounting for expression-level
-    differences.
+  why_it_failed: Short-read RNA-seq assembly methods produce poor results for low-abundance
+    transcripts such as lncRNAs; 3-prime and 5-prime boundaries of lncRNAs annotated
+    in GENCODE V7 were less supported by CAGE and PET tags than those of protein-coding
+    genes, even when accounting for expression-level differences.
   span: s:021
-- approach: Purely computational biotype classification pipelines evaluating each hypothesis in isolation
+- approach: Purely computational biotype classification pipelines evaluating each
+    hypothesis in isolation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Purely computational annotation pipelines evaluate each biotype hypothesis in isolation,
-    which leads to misclassification—a locus might be called protein-coding when it is actually a unitary
-    pseudogene, or vice versa, because the pipeline cannot simultaneously weigh all competing evidence
-    types at a single locus.
+  why_it_failed: Purely computational annotation pipelines evaluate each biotype hypothesis
+    in isolation, which leads to misclassification—a locus might be called protein-coding
+    when it is actually a unitary pseudogene, or vice versa, because the pipeline
+    cannot simultaneously weigh all competing evidence types at a single locus.
   span: s:011
 - approach: Proteomic mass spectrometry as a standalone annotation driver
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Proteomic mass spectrometry requires considerable scale of data and effort in highly
-    curated genomes like human, with correspondingly small returns from individual experiments, making
-    it insufficient as a sole annotation method without integration into a broader evidence workflow.
+  why_it_failed: Proteomic mass spectrometry requires considerable scale of data and
+    effort in highly curated genomes like human, with correspondingly small returns
+    from individual experiments, making it insufficient as a sole annotation method
+    without integration into a broader evidence workflow.
   span: s:022
 - approach: Homology-based pseudogene identification alone (without integrated pipeline)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Unitary pseudogenes lack a paralog to provide homology-based evidence, so homology-only
-    approaches cannot identify them; without a systematic way to integrate transcriptomic, proteomic,
-    evolutionary conservation, and homology data, many loci—especially unitary pseudogenes, novel protein-coding
-    genes, and alternatively spliced isoforms—remain unannotated or misannotated.
+  why_it_failed: Unitary pseudogenes lack a paralog to provide homology-based evidence,
+    so homology-only approaches cannot identify them; without a systematic way to
+    integrate transcriptomic, proteomic, evolutionary conservation, and homology data,
+    many loci—especially unitary pseudogenes, novel protein-coding genes, and alternatively
+    spliced isoforms—remain unannotated or misannotated.
   span: s:014
 operator_interface:
   requires:
   - A reference genome sequence with at least one assembled chromosome-level scaffold
-  - Aligned transcriptomic read data (short-read RNA-seq or CAGE/PET tags) covering the target region
-  - A phylogenetic alignment of the target region across at least two species for conservation scoring
+  - Aligned transcriptomic read data (short-read RNA-seq or CAGE/PET tags) covering
+    the target region
+  - A phylogenetic alignment of the target region across at least two species for
+    conservation scoring
   - A defined biotype label set with explicit evidence criteria for each class
   produces:
-  - A versioned gene annotation set assigning each locus to exactly one biotype with supporting evidence
-    provenance
-  - Principal isoform designations per locus via cross-species structural conservation ranking
-  - A ranked target list of unannotated loci prioritized by coding-potential scores for manual curation
+  - A versioned gene annotation set assigning each locus to exactly one biotype with
+    supporting evidence provenance
+  - Principal isoform designations per locus via cross-species structural conservation
+    ranking
+  - A ranked target list of unannotated loci prioritized by coding-potential scores
+    for manual curation
   conflicts_with:
-  - Regions lacking cross-species alignment (monomorphic or recently duplicated loci where phylogenetic
-    conservation scoring is uninformative)
-  - Loci where transcript abundance is below the detection limit of both short-read and long-read assays
-    simultaneously
+  - Regions lacking cross-species alignment (monomorphic or recently duplicated loci
+    where phylogenetic conservation scoring is uninformative)
+  - Loci where transcript abundance is below the detection limit of both short-read
+    and long-read assays simultaneously
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A multi-signal evidence fusion operator that reduces the problem of classifying each
-    element in a large structured set into one of several mutually exclusive categories by combining expert
-    simultaneous evaluation of all category hypotheses with multiple independent computational scoring
-    pipelines, each targeting a different evidence modality, into a single versioned output.
+  abstract_form: 'A multi-signal evidence fusion operator that reduces the problem
+    of classifying each element in a large structured set into one of several mutually
+    exclusive categories by combining expert simultaneous evaluation of all category
+    hypotheses with multiple independent computational scoring pipelines, each targeting
+    a different evidence modality, into a single versioned output.
 
     '
-  before_state: 'A large structured set of elements (genomic loci) with heterogeneous, partially overlapping
-    evidence signals from multiple independent assays (transcriptomic, proteomic, evolutionary conservation,
-    homology), where no single signal is sufficient to assign each element to its correct category, and
-    where automated pipelines evaluating each hypothesis in isolation produce systematic false-positive
-    and false-negative misclassifications.
+  before_state: 'A large structured set of elements (genomic loci) with heterogeneous,
+    partially overlapping evidence signals from multiple independent assays (transcriptomic,
+    proteomic, evolutionary conservation, homology), where no single signal is sufficient
+    to assign each element to its correct category, and where automated pipelines
+    evaluating each hypothesis in isolation produce systematic false-positive and
+    false-negative misclassifications.
 
     '
-  obstacle: 'Purely automated pipelines evaluate each category hypothesis independently, unable to simultaneously
-    weigh competing evidence types at each element; low-abundance elements produce weak signals in individual
-    assays, and elements lacking a homologous counterpart in a reference set cannot be classified by homology-based
-    methods alone.
+  obstacle: 'Purely automated pipelines evaluate each category hypothesis independently,
+    unable to simultaneously weigh competing evidence types at each element; low-abundance
+    elements produce weak signals in individual assays, and elements lacking a homologous
+    counterpart in a reference set cannot be classified by homology-based methods
+    alone.
 
     '
-  transformation: '(1) Compute multiple independent evidence scores per element, each from a distinct
-    assay modality (conservation-based coding potential via multi-species alignment, homology-based category
-    assignment, targeted capture of full-length transcripts, proteomic detection). (2) Feed all scores
-    simultaneously to an expert evaluator who considers all category hypotheses jointly at each element,
-    preventing the isolation-induced misclassification of single-hypothesis pipelines. (3) Use ranked
-    target lists generated from computational scores to prioritize which elements receive expert attention,
-    creating a targeted annotation loop. (4) Project the resulting annotation to additional species via
-    whole-genome alignment-based transfer.
+  transformation: '(1) Compute multiple independent evidence scores per element, each
+    from a distinct assay modality (conservation-based coding potential via multi-species
+    alignment, homology-based category assignment, targeted capture of full-length
+    transcripts, proteomic detection). (2) Feed all scores simultaneously to an expert
+    evaluator who considers all category hypotheses jointly at each element, preventing
+    the isolation-induced misclassification of single-hypothesis pipelines. (3) Use
+    ranked target lists generated from computational scores to prioritize which elements
+    receive expert attention, creating a targeted annotation loop. (4) Project the
+    resulting annotation to additional species via whole-genome alignment-based transfer.
 
     '
-  invariant_exploited: 'The mutual exclusivity of category labels at each element (each locus is exactly
-    one biotype) combined with the independence of evidence sources (transcriptomic, proteomic, evolutionary,
-    homological signals are approximately uncorrelated conditional on true biotype) means that joint evaluation
-    of all hypotheses with all evidence types strictly dominates any single-hypothesis or single-evidence
+  invariant_exploited: 'The mutual exclusivity of category labels at each element
+    (each locus is exactly one biotype) combined with the independence of evidence
+    sources (transcriptomic, proteomic, evolutionary, homological signals are approximately
+    uncorrelated conditional on true biotype) means that joint evaluation of all hypotheses
+    with all evidence types strictly dominates any single-hypothesis or single-evidence
     pipeline in expected classification accuracy.
 
     '
-  cost_paid: 'Sustained expert human curation effort (clone-by-clone manual annotation is labor-intensive
-    and does not scale linearly); approximately four release cycles per year for one species and two for
-    another; long-read sequencing experiments are expensive per locus; mass-spectrometry proteomic experiments
-    yield small marginal returns per experiment at genome scale; the annotation remains incomplete even
+  cost_paid: 'Sustained expert human curation effort (clone-by-clone manual annotation
+    is labor-intensive and does not scale linearly); approximately four release cycles
+    per year for one species and two for another; long-read sequencing experiments
+    are expensive per locus; mass-spectrometry proteomic experiments yield small marginal
+    returns per experiment at genome scale; the annotation remains incomplete even
     after years of sustained effort.
 
     '
   preconditions:
   - At least two species with alignable genomic sequence for conservation-based scoring
-  - Transcriptomic evidence (aligned reads or tag data) available for the target region, though coverage
-    may be sparse
-  - A defined, finite set of mutually exclusive category labels with explicit evidence criteria
-  - A versioned reference genome scaffold to which annotations can be attached and projected
+  - Transcriptomic evidence (aligned reads or tag data) available for the target region,
+    though coverage may be sparse
+  - A defined, finite set of mutually exclusive category labels with explicit evidence
+    criteria
+  - A versioned reference genome scaffold to which annotations can be attached and
+    projected
   failure_modes:
-  - Elements with no cross-species alignment (unique to one lineage) cannot be scored by conservation-based
-    pipelines and fall through to expert-only evaluation
-  - Elements whose transcript abundance is below all assay detection limits remain unannotated regardless
-    of pipeline sophistication
-  - Expert evaluator fatigue or inconsistency across large numbers of ambiguous loci introduces noise
-    that no computational pipeline can correct
-  - Projection-based annotation to distant species degrades because alignment ambiguity compounds across
-    long evolutionary distances
+  - Elements with no cross-species alignment (unique to one lineage) cannot be scored
+    by conservation-based pipelines and fall through to expert-only evaluation
+  - Elements whose transcript abundance is below all assay detection limits remain
+    unannotated regardless of pipeline sophistication
+  - Expert evaluator fatigue or inconsistency across large numbers of ambiguous loci
+    introduces noise that no computational pipeline can correct
+  - Projection-based annotation to distant species degrades because alignment ambiguity
+    compounds across long evolutionary distances
 sources:
 - id: PMC-6323946
   title: GENCODE reference annotation for the human and mouse genomes
@@ -211,6 +234,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

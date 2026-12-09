@@ -12,144 +12,173 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 79ec9130b6c7d00e710a41f0a38852f92e6a3a590b276c88ad53a4275250464f
-one_sentence_insight: MS-GF+ achieves universality across all MS/MS spectral types by automatically learning
-  scoring parameters from data and computing rigorous E-values via a generating function approach.
-the_trick: The scoring function is a simple dot-product of peptide and spectral vectors, which makes rigorous
-  E-value computation tractable through the generating function approach — the expected number of random
-  peptides exceeding a score threshold can be computed exactly by polynomial expansion over the amino
-  acid alphabet. For high-precision spectra, a directed acyclic graph representation retains sub-bin mass-difference
-  information that Boolean string encodings destroy, keeping E-value computation feasible even at extreme
-  mass accuracy.
-counterfactual: Without the generating function approach, MS-GF+ would lose approximately 70%, 50%, and
-  20% of identifications for low-, hybrid-, and high-precision spectra respectively, because raw-score
-  cutoffs are far less effective than E-value-based cutoffs at recovering true matches. Without automatic
-  parameter training, the tool would require manual, dataset-specific tuning and could not adapt to new
-  fragmentation protocols or proteases.
+one_sentence_insight: MS-GF+ achieves universality across all MS/MS spectral types
+  by automatically learning scoring parameters from data and computing rigorous E-values
+  via a generating function approach.
+the_trick: The scoring function is a simple dot-product of peptide and spectral vectors,
+  which makes rigorous E-value computation tractable through the generating function
+  approach — the expected number of random peptides exceeding a score threshold can
+  be computed exactly by polynomial expansion over the amino acid alphabet. For high-precision
+  spectra, a directed acyclic graph representation retains sub-bin mass-difference
+  information that Boolean string encodings destroy, keeping E-value computation feasible
+  even at extreme mass accuracy.
+counterfactual: Without the generating function approach, MS-GF+ would lose approximately
+  70%, 50%, and 20% of identifications for low-, hybrid-, and high-precision spectra
+  respectively, because raw-score cutoffs are far less effective than E-value-based
+  cutoffs at recovering true matches. Without automatic parameter training, the tool
+  would require manual, dataset-specific tuning and could not adapt to new fragmentation
+  protocols or proteases.
 enabling_conditions:
-- Simple dot-product scoring structure that decomposes over amino acid positions, enabling polynomial-time
-  generating function computation
-- Automatic per-spectral-type parameter training from thousands of PSMs without prior knowledge of fragmentation
-  method or instrument type
-- DAG-based spectrum representation for high-precision data that preserves exact mass-difference information
-  in edges rather than rounding to integer bins
-- Suffix-array database indexing that groups peptides by precursor mass, avoiding all-against-all comparison
+- Simple dot-product scoring structure that decomposes over amino acid positions,
+  enabling polynomial-time generating function computation
+- Automatic per-spectral-type parameter training from thousands of PSMs without prior
+  knowledge of fragmentation method or instrument type
+- DAG-based spectrum representation for high-precision data that preserves exact mass-difference
+  information in edges rather than rounding to integer bins
+- Suffix-array database indexing that groups peptides by precursor mass, avoiding
+  all-against-all comparison
 problem_structure:
-  objects: Tandem mass spectra (sets of observed fragment-ion peaks with intensities), candidate peptide
-    sequences from a protein database, amino acid mass table, and probabilistic scoring matrices (Prob(x|y)
-    and Prob(x|y,z)) encoding fragment-ion generation likelihoods.
-  unknown: The correct peptide-to-spectrum mapping (peptide-spectrum match) for each observed spectrum,
-    along with a statistically rigorous confidence measure (E-value) for each candidate match.
-  constraints: Peptide masses must match the precursor mass within instrument tolerance; scoring must
-    work across CID, HCD, and ETD fragmentation types; E-values must account for database size N and amino
-    acid frequency distribution; high-precision spectra demand sub-bin mass accuracy modeling.
-  objective: Maximize the number of correctly identified peptide-spectrum matches at a controlled false-discovery
-    rate, uniformly across all spectral types without dataset-specific customization.
-  regime: Large-scale shotgun proteomics with millions of spectra per experiment, spanning low to ultra-high
-    mass accuracy (up to 2.5 ppm), diverse proteases, and variable post-translational modifications.
-  invariants: The cumulative-mass structure of peptide vectors (ones at positions equal to running sums
-    of amino acid masses); the dot-product decomposition of the score over amino acid positions; the amino
-    acid frequency distribution as a fixed background model for E-value computation.
+  objects: Tandem mass spectra (sets of observed fragment-ion peaks with intensities),
+    candidate peptide sequences from a protein database, amino acid mass table, and
+    probabilistic scoring matrices (Prob(x|y) and Prob(x|y,z)) encoding fragment-ion
+    generation likelihoods.
+  unknown: The correct peptide-to-spectrum mapping (peptide-spectrum match) for each
+    observed spectrum, along with a statistically rigorous confidence measure (E-value)
+    for each candidate match.
+  constraints: Peptide masses must match the precursor mass within instrument tolerance;
+    scoring must work across CID, HCD, and ETD fragmentation types; E-values must
+    account for database size N and amino acid frequency distribution; high-precision
+    spectra demand sub-bin mass accuracy modeling.
+  objective: Maximize the number of correctly identified peptide-spectrum matches
+    at a controlled false-discovery rate, uniformly across all spectral types without
+    dataset-specific customization.
+  regime: Large-scale shotgun proteomics with millions of spectra per experiment,
+    spanning low to ultra-high mass accuracy (up to 2.5 ppm), diverse proteases, and
+    variable post-translational modifications.
+  invariants: The cumulative-mass structure of peptide vectors (ones at positions
+    equal to running sums of amino acid masses); the dot-product decomposition of
+    the score over amino acid positions; the amino acid frequency distribution as
+    a fixed background model for E-value computation.
 failed_attempts:
-- approach: SEQUEST and Mascot scoring functions applied uniformly across spectral types
+- approach: SEQUEST and Mascot scoring functions applied uniformly across spectral
+    types
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Their scoring functions were not adequate for diverse spectral types, meaning the correct
-    peptide often failed to attain the maximal score, and no principled mechanism existed to adapt them
-    automatically to new fragmentation protocols or instrument types.
+  why_it_failed: Their scoring functions were not adequate for diverse spectral types,
+    meaning the correct peptide often failed to attain the maximal score, and no principled
+    mechanism existed to adapt them automatically to new fragmentation protocols or
+    instrument types.
   span: s:010
-- approach: Post-hoc re-scoring pipelines (PeptideProphet, Percolator, IDPicker) layered on top of fixed
-    database search tools
+- approach: Post-hoc re-scoring pipelines (PeptideProphet, Percolator, IDPicker) layered
+    on top of fixed database search tools
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These tools could re-score existing PSMs but could not discover new ones; when the underlying
-    search tool failed to identify correct PSMs, re-scoring pipelines were negatively affected, and the
-    lack of integration across labs produced incomparable results.
+  why_it_failed: These tools could re-score existing PSMs but could not discover new
+    ones; when the underlying search tool failed to identify correct PSMs, re-scoring
+    pipelines were negatively affected, and the lack of integration across labs produced
+    incomparable results.
   span: s:004
-- approach: Approximate E-value estimation from score-distribution tails using only database peptides
+- approach: Approximate E-value estimation from score-distribution tails using only
+    database peptides
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Estimating E-values from approximations of score distribution tails using only database
-    peptides produced biased estimates, and extending the generating function approach to modified peptides
-    and high-precision spectra remained an unsolved problem.
+  why_it_failed: Estimating E-values from approximations of score distribution tails
+    using only database peptides produced biased estimates, and extending the generating
+    function approach to modified peptides and high-precision spectra remained an
+    unsolved problem.
   span: s:018
 operator_interface:
   requires:
-  - A candidate set representable as a sparse 0/1 vector whose non-zero positions encode cumulative structural
+  - A candidate set representable as a sparse 0/1 vector whose non-zero positions
+    encode cumulative structural units
+  - An observed signal convertible to a dense integer-weighted vector over the same
+    positional domain
+  - A known or estimable background frequency distribution over candidate structural
     units
-  - An observed signal convertible to a dense integer-weighted vector over the same positional domain
-  - A known or estimable background frequency distribution over candidate structural units
-  - Sufficient unlabeled positive examples (thousands) to train scoring parameters per data type
+  - Sufficient unlabeled positive examples (thousands) to train scoring parameters
+    per data type
   produces:
-  - Rigorous E-values (expected number of false matches at or above a score threshold) under a random-candidate
-    null model
-  - A single scoring model that generalizes across heterogeneous data types without manual tuning
+  - Rigorous E-values (expected number of false matches at or above a score threshold)
+    under a random-candidate null model
+  - A single scoring model that generalizes across heterogeneous data types without
+    manual tuning
   - A ranked candidate list with calibrated statistical significance per match
   conflicts_with:
-  - When sub-unit mass accuracy demands a rescaling constant so large that generating-function computation
-    becomes intractable without a DAG approximation
-  - When the scoring function is not a simple dot-product (e.g., complex non-linear scoring), the generating-function
-    E-value computation loses tractability
+  - When sub-unit mass accuracy demands a rescaling constant so large that generating-function
+    computation becomes intractable without a DAG approximation
+  - When the scoring function is not a simple dot-product (e.g., complex non-linear
+    scoring), the generating-function E-value computation loses tractability
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous matching problem is reduced to a single dot-product scoring interface
-    over sparse positional vectors, with rigorous significance computed via a generating-function approach,
-    and scoring parameters learned automatically from unlabeled data per data type — unifying at least
-    three distinct task schemas (different fragmentation types, instrument precisions, and modification
-    states) under one search-and-score pipeline.
+  abstract_form: 'A heterogeneous matching problem is reduced to a single dot-product
+    scoring interface over sparse positional vectors, with rigorous significance computed
+    via a generating-function approach, and scoring parameters learned automatically
+    from unlabeled data per data type — unifying at least three distinct task schemas
+    (different fragmentation types, instrument precisions, and modification states)
+    under one search-and-score pipeline.
 
     '
-  before_state: 'A diverse set of observed signals (spectra of varying type, precision, and composition)
-    must be matched against a large combinatorial candidate database, but each signal type requires a
-    different scoring model, different parameter tuning, and different statistical calibration; no single
-    pipeline handles all types, and existing tools produce biased or intractable significance estimates.
+  before_state: 'A diverse set of observed signals (spectra of varying type, precision,
+    and composition) must be matched against a large combinatorial candidate database,
+    but each signal type requires a different scoring model, different parameter tuning,
+    and different statistical calibration; no single pipeline handles all types, and
+    existing tools produce biased or intractable significance estimates.
 
     '
-  obstacle: '(1) Each data type demands dataset-specific scoring parameters, preventing a universal pipeline.
-    (2) Existing significance estimates rely on biased tail approximations from candidate-only score distributions,
-    yielding miscalibrated thresholds. (3) Discretization of high-precision signals into integer bins
-    loses sub-bin information, degrading match quality for precise data types.
+  obstacle: '(1) Each data type demands dataset-specific scoring parameters, preventing
+    a universal pipeline. (2) Existing significance estimates rely on biased tail
+    approximations from candidate-only score distributions, yielding miscalibrated
+    thresholds. (3) Discretization of high-precision signals into integer bins loses
+    sub-bin information, degrading match quality for precise data types.
 
     '
-  transformation: 'Three-step unification: (a) Convert both candidates and observations into sparse positional
-    vectors (0/1 for candidates, integer-weighted for observations) so that scoring reduces to a dot-product;
-    (b) Compute exact E-values via a generating function over the dot-product score distribution under
-    a random-candidate model parameterized by unit frequencies and database size; (c) Learn scoring parameters
-    (transition and emission probability matrices) automatically from thousands of unlabeled matches per
-    data type, eliminating manual tuning. For high-precision signals, replace the Boolean string representation
-    with a DAG whose edges retain exact mass differences, recovering sub-bin information.
+  transformation: 'Three-step unification: (a) Convert both candidates and observations
+    into sparse positional vectors (0/1 for candidates, integer-weighted for observations)
+    so that scoring reduces to a dot-product; (b) Compute exact E-values via a generating
+    function over the dot-product score distribution under a random-candidate model
+    parameterized by unit frequencies and database size; (c) Learn scoring parameters
+    (transition and emission probability matrices) automatically from thousands of
+    unlabeled matches per data type, eliminating manual tuning. For high-precision
+    signals, replace the Boolean string representation with a DAG whose edges retain
+    exact mass differences, recovering sub-bin information.
 
     '
-  invariant_exploited: 'The dot-product scoring function decomposes additively over candidate positions,
-    which makes the generating function (and hence the exact score distribution under a null model) computationally
-    tractable via polynomial expansion over the candidate alphabet — an algebraic factorization property
-    that non-decomposable scoring functions lack.
+  invariant_exploited: 'The dot-product scoring function decomposes additively over
+    candidate positions, which makes the generating function (and hence the exact
+    score distribution under a null model) computationally tractable via polynomial
+    expansion over the candidate alphabet — an algebraic factorization property that
+    non-decomposable scoring functions lack.
 
     '
-  cost_paid: '(1) The generating function''s time complexity scales linearly with the rescaling constant,
-    so modeling very high precision (e.g., 2.5 ppm) makes exact E-value computation prohibitively slow
-    without a DAG approximation. (2) The DAG model introduces an approximation (β₁ ≈ β₂ ≈ β₃ in the edge
-    probability matrix) that sacrifices exactness for tractability. (3) The dot-product scoring is deliberately
-    simple, potentially sacrificing some discriminative power that more sophisticated (but E-value-intractable)
-    scoring functions could provide.
+  cost_paid: '(1) The generating function''s time complexity scales linearly with
+    the rescaling constant, so modeling very high precision (e.g., 2.5 ppm) makes
+    exact E-value computation prohibitively slow without a DAG approximation. (2)
+    The DAG model introduces an approximation (β₁ ≈ β₂ ≈ β₃ in the edge probability
+    matrix) that sacrifices exactness for tractability. (3) The dot-product scoring
+    is deliberately simple, potentially sacrificing some discriminative power that
+    more sophisticated (but E-value-intractable) scoring functions could provide.
 
     '
   preconditions:
-  - Candidates must be encodable as cumulative-position sparse vectors with a known unit-frequency distribution
-  - Observations must be convertible to integer-weighted vectors over the same positional domain (or to
-    a DAG for high-precision variants)
-  - At least thousands of unlabeled positive matches must be available per data type to train scoring
-    parameters
-  - The scoring function must remain a dot-product (or be approximable as one) for generating-function
-    E-value tractability
+  - Candidates must be encodable as cumulative-position sparse vectors with a known
+    unit-frequency distribution
+  - Observations must be convertible to integer-weighted vectors over the same positional
+    domain (or to a DAG for high-precision variants)
+  - At least thousands of unlabeled positive matches must be available per data type
+    to train scoring parameters
+  - The scoring function must remain a dot-product (or be approximable as one) for
+    generating-function E-value tractability
   failure_modes:
-  - When the rescaling constant is too large (very high mass accuracy), exact generating-function computation
-    becomes intractable and the DAG approximation's β-equality assumption may degrade accuracy
-  - When the candidate alphabet or unit-frequency model is misspecified, E-values become miscalibrated,
-    leading to incorrect false-discovery-rate control
-  - When a data type has fewer than ~1000 training PSMs, learned scoring parameters are noisy and the
-    universality advantage collapses
-  - When the true scoring function requires non-linear or context-dependent features beyond a dot-product,
-    the simple scoring model underperforms more complex (but statistically uncalibratable) alternatives
+  - When the rescaling constant is too large (very high mass accuracy), exact generating-function
+    computation becomes intractable and the DAG approximation's β-equality assumption
+    may degrade accuracy
+  - When the candidate alphabet or unit-frequency model is misspecified, E-values
+    become miscalibrated, leading to incorrect false-discovery-rate control
+  - When a data type has fewer than ~1000 training PSMs, learned scoring parameters
+    are noisy and the universality advantage collapses
+  - When the true scoring function requires non-linear or context-dependent features
+    beyond a dot-product, the simple scoring model underperforms more complex (but
+    statistically uncalibratable) alternatives
 sources:
 - id: PMC-5036525
   title: MS-GF+ makes progress towards a universal database search tool for proteomics
@@ -197,6 +226,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

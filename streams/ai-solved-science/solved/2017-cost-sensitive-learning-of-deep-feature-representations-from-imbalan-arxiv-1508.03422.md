@@ -12,154 +12,176 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6dc6d30589ba72e7817460cd61d4f93cdb44cff7458c537c469de71bf677c8a3
-one_sentence_insight: Jointly learning class-dependent cost parameters alongside CNN weights during training
-  lets the network adapt decision boundaries for minority classes without altering the original data distribution.
-the_trick: A new cost matrix ξ with all entries in (0,1] is inserted between the penultimate layer and
-  the loss function, rescaling each class's output activations before softmax computation. The costs are
-  updated via gradient descent on a validation objective that combines class-to-class separability, confusion-matrix
-  errors, and class-frequency histograms, while network weights are updated by standard SGD—alternating
-  between the two until convergence.
-counterfactual: Without the learned cost matrix, a standard CNN trained on imbalanced data implicitly
-  assigns identical misclassification cost to all errors, biasing the classifier toward majority classes
-  and failing to learn discriminating boundaries for minority classes. Simply setting costs from class
-  frequencies also fails because optimal costs must be learned rather than derived from distribution statistics
-  alone.
+one_sentence_insight: Jointly learning class-dependent cost parameters alongside CNN
+  weights during training lets the network adapt decision boundaries for minority
+  classes without altering the original data distribution.
+the_trick: A new cost matrix ξ with all entries in (0,1] is inserted between the penultimate
+  layer and the loss function, rescaling each class's output activations before softmax
+  computation. The costs are updated via gradient descent on a validation objective
+  that combines class-to-class separability, confusion-matrix errors, and class-frequency
+  histograms, while network weights are updated by standard SGD—alternating between
+  the two until convergence.
+counterfactual: Without the learned cost matrix, a standard CNN trained on imbalanced
+  data implicitly assigns identical misclassification cost to all errors, biasing
+  the classifier toward majority classes and failing to learn discriminating boundaries
+  for minority classes. Simply setting costs from class frequencies also fails because
+  optimal costs must be learned rather than derived from distribution statistics alone.
 enabling_conditions:
-- The cost matrix entries are constrained to (0,1], preventing excessively large or zero loss values that
-  would destabilize gradient-based training.
-- The cost-sensitive cross-entropy loss is proven classification-calibrated and guess-averse, guaranteeing
-  that minimizing empirical risk drives the classifier toward Bayes-risk optimality.
-- Class-to-class separability is computed in the 4096-dimensional penultimate feature space using nearest-neighbor
-  distance ratios, providing a meaningful signal for cost updates.
-- The cost matrix is used only during training; the learned feature representation itself carries the
-  imbalance correction into inference, so no overhead is added at test time.
-- The alternating optimization updates ξ only when the validation error decreases, preventing over-fitting
-  of the cost parameters.
+- The cost matrix entries are constrained to (0,1], preventing excessively large or
+  zero loss values that would destabilize gradient-based training.
+- The cost-sensitive cross-entropy loss is proven classification-calibrated and guess-averse,
+  guaranteeing that minimizing empirical risk drives the classifier toward Bayes-risk
+  optimality.
+- Class-to-class separability is computed in the 4096-dimensional penultimate feature
+  space using nearest-neighbor distance ratios, providing a meaningful signal for
+  cost updates.
+- The cost matrix is used only during training; the learned feature representation
+  itself carries the imbalance correction into inference, so no overhead is added
+  at test time.
+- The alternating optimization updates ξ only when the validation error decreases,
+  preventing over-fitting of the cost parameters.
 problem_structure:
-  objects: A deep convolutional neural network with learnable parameters θ (convolutional filters, fully-connected
-    weights) and a new cost matrix ξ whose entries encode class-dependent misclassification penalties.
-    The penultimate layer produces a 4096-dimensional feature vector per sample.
-  unknown: The optimal pair (θ*, ξ*) that jointly minimizes a validation objective accounting for class-to-class
-    separability, confusion-matrix errors, and class-frequency histograms, while maximizing overall accuracy
-    without unduly sacrificing precision of any class.
-  constraints: All entries of ξ must lie in (0,1] to keep loss values bounded and gradients smooth. The
-    original data distribution must not be altered—no resampling or synthetic generation is permitted.
-    The cost-sensitive CE loss must remain classification-calibrated and guess-averse.
-  objective: Minimize a validation objective E_val that combines confusion-matrix errors R, class-to-class
-    separability S, and class-frequency histogram H with hyperparameters μ and σ, thereby maximizing overall
-    classification accuracy while balancing precision across majority and minority classes.
-  regime: Multi-class image classification with long-tailed class distributions (e.g., CIFAR-10/100, ImageNet,
-    Caltech-101/256) where minority classes may have orders of magnitude fewer samples than majority classes,
-    and the number of classes can be large enough to make handcrafted cost matrices infeasible.
-  invariants: The back-propagation gradient formulas for cost-sensitive CE loss remain identical to standard
-    CE—the cost factor is absorbed into the softmax output y_m. The cost matrix ξ is an all-ones matrix
-    in the cost-insensitive special case, recovering standard training. The penultimate feature space
-    dimensionality (4096) is fixed by the architecture.
+  objects: A deep convolutional neural network with learnable parameters θ (convolutional
+    filters, fully-connected weights) and a new cost matrix ξ whose entries encode
+    class-dependent misclassification penalties. The penultimate layer produces a
+    4096-dimensional feature vector per sample.
+  unknown: The optimal pair (θ*, ξ*) that jointly minimizes a validation objective
+    accounting for class-to-class separability, confusion-matrix errors, and class-frequency
+    histograms, while maximizing overall accuracy without unduly sacrificing precision
+    of any class.
+  constraints: All entries of ξ must lie in (0,1] to keep loss values bounded and
+    gradients smooth. The original data distribution must not be altered—no resampling
+    or synthetic generation is permitted. The cost-sensitive CE loss must remain classification-calibrated
+    and guess-averse.
+  objective: Minimize a validation objective E_val that combines confusion-matrix
+    errors R, class-to-class separability S, and class-frequency histogram H with
+    hyperparameters μ and σ, thereby maximizing overall classification accuracy while
+    balancing precision across majority and minority classes.
+  regime: Multi-class image classification with long-tailed class distributions (e.g.,
+    CIFAR-10/100, ImageNet, Caltech-101/256) where minority classes may have orders
+    of magnitude fewer samples than majority classes, and the number of classes can
+    be large enough to make handcrafted cost matrices infeasible.
+  invariants: The back-propagation gradient formulas for cost-sensitive CE loss remain
+    identical to standard CE—the cost factor is absorbed into the softmax output y_m.
+    The cost matrix ξ is an all-ones matrix in the cost-insensitive special case,
+    recovering standard training. The penultimate feature space dimensionality (4096)
+    is fixed by the architecture.
 failed_attempts:
 - approach: Under-sampling of majority classes
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Under-sampling discards useful majority-class information, reducing the network's ability
-    to learn robust feature representations from the abundant data it already has.
+  why_it_failed: Under-sampling discards useful majority-class information, reducing
+    the network's ability to learn robust feature representations from the abundant
+    data it already has.
   span: s:010
 - approach: Over-sampling of minority classes (exact replication)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Exact replication of minority samples makes training computationally burdensome and is
-    prone to over-fitting because the network memorizes duplicated instances rather than learning generalizable
-    features.
+  why_it_failed: Exact replication of minority samples makes training computationally
+    burdensome and is prone to over-fitting because the network memorizes duplicated
+    instances rather than learning generalizable features.
   span: s:010
-- approach: SMOTE and variants (Borderline SMOTE, Safe-level SMOTE, local neighborhood SMOTE)
+- approach: SMOTE and variants (Borderline SMOTE, Safe-level SMOTE, local neighborhood
+    SMOTE)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Synthetic minority instances generated via interpolation can lie inside the convex hull
-    of majority instances, a phenomenon known as over-generalization, which confuses the decision boundary
-    between classes.
+  why_it_failed: Synthetic minority instances generated via interpolation can lie
+    inside the convex hull of majority instances, a phenomenon known as over-generalization,
+    which confuses the decision boundary between classes.
   span: s:011
-- approach: Algorithm-level cost-sensitive methods (cost-sensitive SVMs, neuro-fuzzy modeling, weighted
-    Adaboost for ELM)
+- approach: Algorithm-level cost-sensitive methods (cost-sensitive SVMs, neuro-fuzzy
+    modeling, weighted Adaboost for ELM)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods modified learning procedures for shallow models but did not address class
-    imbalance learning in CNNs, which had emerged as the dominant architecture for image classification.
+  why_it_failed: These methods modified learning procedures for shallow models but
+    did not address class imbalance learning in CNNs, which had emerged as the dominant
+    architecture for image classification.
   span: s:012
 - approach: Handcrafted cost matrices based on expert judgment
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Handcrafting cost matrices becomes a tedious and infeasible task as the number of classes
-    grows, since the number of pairwise cost entries scales quadratically with class count.
+  why_it_failed: Handcrafting cost matrices becomes a tedious and infeasible task
+    as the number of classes grows, since the number of pairwise cost entries scales
+    quadratically with class count.
   span: s:007
 operator_interface:
   requires:
-  - A differentiable feature extractor whose penultimate-layer activations are accessible and modifiable
-    before the final loss computation
-  - A held-out validation set with representative class-frequency and class-pair statistics to drive cost
-    updates
-  - A loss function whose gradient with respect to pre-activation outputs admits closed-form scaling by
-    a per-class multiplicative factor
+  - A differentiable feature extractor whose penultimate-layer activations are accessible
+    and modifiable before the final loss computation
+  - A held-out validation set with representative class-frequency and class-pair statistics
+    to drive cost updates
+  - A loss function whose gradient with respect to pre-activation outputs admits closed-form
+    scaling by a per-class multiplicative factor
   produces:
-  - A feature representation whose decision boundaries are calibrated to class-dependent error costs without
-    altering the original data distribution
-  - A learned diagonal cost vector ξ ∈ (0,1]^C that encodes relative class difficulty, usable as a diagnostic
-    of inter-class separability
+  - A feature representation whose decision boundaries are calibrated to class-dependent
+    error costs without altering the original data distribution
+  - A learned diagonal cost vector ξ ∈ (0,1]^C that encodes relative class difficulty,
+    usable as a diagnostic of inter-class separability
   conflicts_with:
-  - When the penultimate feature space is degenerate (e.g., near-constant activations), nearest-neighbor
-    separability estimates become uninformative and misguide cost updates
-  - When class imbalance is so extreme that minority-class validation samples are too few to compute stable
-    separability ratios, the cost-update gradient becomes high-variance
+  - When the penultimate feature space is degenerate (e.g., near-constant activations),
+    nearest-neighbor separability estimates become uninformative and misguide cost
+    updates
+  - When class imbalance is so extreme that minority-class validation samples are
+    too few to compute stable separability ratios, the cost-update gradient becomes
+    high-variance
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: learned_cost_reweighting_via_alternating_optimization
-  abstract_form: 'Insert a learnable diagonal cost matrix ξ ∈ (0,1]^C between the penultimate representation
-    layer and the loss function, then jointly optimize network parameters θ and ξ via alternating gradient
-    descent, where ξ is updated on a validation objective combining confusion-matrix errors, inter-class
-    separability ratios, and class-frequency histograms.
+  abstract_form: 'Insert a learnable diagonal cost matrix ξ ∈ (0,1]^C between the
+    penultimate representation layer and the loss function, then jointly optimize
+    network parameters θ and ξ via alternating gradient descent, where ξ is updated
+    on a validation objective combining confusion-matrix errors, inter-class separability
+    ratios, and class-frequency histograms.
 
     '
-  before_state: 'A differentiable classifier trained with uniform per-class misclassification cost on
-    a dataset whose class-frequency distribution is heavily skewed, causing the learned decision boundary
-    to collapse toward majority classes.
+  before_state: 'A differentiable classifier trained with uniform per-class misclassification
+    cost on a dataset whose class-frequency distribution is heavily skewed, causing
+    the learned decision boundary to collapse toward majority classes.
 
     '
-  obstacle: 'Uniform error cost implicitly equates all misclassification types, so the optimization landscape
-    is dominated by majority-class gradients; data-level remedies (resampling, synthetic oversampling)
-    distort the original distribution or overfit, while handcrafted cost matrices do not scale to many
-    classes.
+  obstacle: 'Uniform error cost implicitly equates all misclassification types, so
+    the optimization landscape is dominated by majority-class gradients; data-level
+    remedies (resampling, synthetic oversampling) distort the original distribution
+    or overfit, while handcrafted cost matrices do not scale to many classes.
 
     '
-  transformation: '(1) Define a new cost matrix ξ with entries in (0,1] that multiplicatively rescales
-    each class''s pre-activation before the loss function, preserving smooth optimization. (2) Alternate:
-    update θ by SGD on the cost-sensitive loss; update ξ by gradient descent on a validation objective
-    E_val that fuses confusion-matrix error R, class-to-class separability S (ratio of intra-class to
-    inter-class nearest-neighbor distances in feature space), and class-frequency histogram H, with hyperparameters
+  transformation: '(1) Define a new cost matrix ξ with entries in (0,1] that multiplicatively
+    rescales each class''s pre-activation before the loss function, preserving smooth
+    optimization. (2) Alternate: update θ by SGD on the cost-sensitive loss; update
+    ξ by gradient descent on a validation objective E_val that fuses confusion-matrix
+    error R, class-to-class separability S (ratio of intra-class to inter-class nearest-neighbor
+    distances in feature space), and class-frequency histogram H, with hyperparameters
     μ, σ tuned by cross-validation. (3) Accept each ξ update only if E_val decreases.
 
     '
-  invariant_exploited: 'The softmax Jacobian identity: scaling pre-activations by a per-class constant
-    ξ_{p,n} factors out of the gradient as a multiplicative scalar, leaving the back-propagation formula
-    structurally unchanged—so the cost matrix can be learned without modifying the network''s gradient
-    computation graph.
+  invariant_exploited: 'The softmax Jacobian identity: scaling pre-activations by
+    a per-class constant ξ_{p,n} factors out of the gradient as a multiplicative scalar,
+    leaving the back-propagation formula structurally unchanged—so the cost matrix
+    can be learned without modifying the network''s gradient computation graph.
 
     '
-  cost_paid: 'Periodic (every ~10 epochs) computation of pairwise nearest-neighbor distances in a high-dimensional
-    penultimate feature space on a small validation set; additional hyperparameters μ, σ for the validation
-    objective; the cost matrix ξ is used only during training and is discarded at inference, so the learned
-    representation—not the cost—must carry the imbalance correction forward.
+  cost_paid: 'Periodic (every ~10 epochs) computation of pairwise nearest-neighbor
+    distances in a high-dimensional penultimate feature space on a small validation
+    set; additional hyperparameters μ, σ for the validation objective; the cost matrix
+    ξ is used only during training and is discarded at inference, so the learned representation—not
+    the cost—must carry the imbalance correction forward.
 
     '
   preconditions:
-  - The feature extractor must produce a penultimate representation where nearest-neighbor distances are
-    meaningful (i.e., the space is not degenerate or collapsed)
-  - A validation set must contain enough minority-class samples to compute stable separability ratios
-  - The loss function must admit closed-form gradient scaling by a per-class multiplicative factor (satisfied
-    by cross-entropy, MSE, and hinge losses)
+  - The feature extractor must produce a penultimate representation where nearest-neighbor
+    distances are meaningful (i.e., the space is not degenerate or collapsed)
+  - A validation set must contain enough minority-class samples to compute stable
+    separability ratios
+  - The loss function must admit closed-form gradient scaling by a per-class multiplicative
+    factor (satisfied by cross-entropy, MSE, and hinge losses)
   failure_modes:
-  - If the penultimate feature space is poorly structured (e.g., all points collapse to a single cluster),
-    separability estimates become noise and misguide cost updates
-  - Simply setting ξ proportional to inverse class frequency (without learning) performs poorly, indicating
-    the method cannot degenerate to a static heuristic
-  - With extremely few minority-class validation samples, the separability signal S has high variance,
-    potentially causing oscillatory or premature convergence of ξ
+  - If the penultimate feature space is poorly structured (e.g., all points collapse
+    to a single cluster), separability estimates become noise and misguide cost updates
+  - Simply setting ξ proportional to inverse class frequency (without learning) performs
+    poorly, indicating the method cannot degenerate to a static heuristic
+  - With extremely few minority-class validation samples, the separability signal
+    S has high variance, potentially causing oscillatory or premature convergence
+    of ξ
 sources:
 - id: ARXIV-1508.03422
   title: Cost-Sensitive Learning of Deep Feature Representations From Imbalanced Data
@@ -205,6 +227,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

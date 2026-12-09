@@ -12,149 +12,170 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3b7b80b886533bede8427f4caa4e5c7bae7171f0ded2229b0bf7de74bb69a288
-one_sentence_insight: Holes transfer from photoexcited MoS₂ to WS₂ within 50 fs across a van der Waals
-  heterojunction, despite the band offset being smaller than the exciton binding energy.
-the_trick: Selectively pump the MoS₂ A-exciton at 1.86 eV and probe transient absorption at WS₂ exciton
-  resonances; the rise of the WS₂ A-exciton signal directly clocks the hole transfer time without needing
-  to spectrally resolve the MoS₂ A-exciton. Complementary low-temperature PL mapping confirms charge transfer
-  by showing MoS₂ emission quenching in the overlap region.
-counterfactual: Without resonant selective pumping and transient absorption probing, there is no way to
-  distinguish interlayer charge transfer from intra-layer exciton dynamics, leaving the type-II heterostructure
-  concept for MX₂ optoelectronics purely speculative. If van der Waals coupling were as slow as conventional
-  covalently-bonded type-II heterojunctions, charge separation would compete with picosecond-scale exciton
+one_sentence_insight: Holes transfer from photoexcited MoS₂ to WS₂ within 50 fs across
+  a van der Waals heterojunction, despite the band offset being smaller than the exciton
+  binding energy.
+the_trick: Selectively pump the MoS₂ A-exciton at 1.86 eV and probe transient absorption
+  at WS₂ exciton resonances; the rise of the WS₂ A-exciton signal directly clocks
+  the hole transfer time without needing to spectrally resolve the MoS₂ A-exciton.
+  Complementary low-temperature PL mapping confirms charge transfer by showing MoS₂
+  emission quenching in the overlap region.
+counterfactual: Without resonant selective pumping and transient absorption probing,
+  there is no way to distinguish interlayer charge transfer from intra-layer exciton
+  dynamics, leaving the type-II heterostructure concept for MX₂ optoelectronics purely
+  speculative. If van der Waals coupling were as slow as conventional covalently-bonded
+  type-II heterojunctions, charge separation would compete with picosecond-scale exciton
   recombination and quench device-relevant carrier yield.
 enabling_conditions:
-- Atomically thin monolayers stacked with sub-nanometer vertical separation enabling ultrafast tunneling
-  despite weak van der Waals coupling
-- Type-II band alignment between MoS₂ and WS₂ providing thermodynamic driving force for spatial electron-hole
-  separation
-- Selective resonant excitation at 1.86 eV that pumps only MoS₂ A-exciton, leaving WS₂ unexcited and making
-  any WS₂ signal unambiguously attributable to transferred holes
-- Femtosecond transient absorption spectroscopy with instrument response fast enough to bound the transfer
-  time below 50 fs
-- CVD growth enabling heterostructure formation with sufficient optical quality for spectroscopic resolution
+- Atomically thin monolayers stacked with sub-nanometer vertical separation enabling
+  ultrafast tunneling despite weak van der Waals coupling
+- Type-II band alignment between MoS₂ and WS₂ providing thermodynamic driving force
+  for spatial electron-hole separation
+- Selective resonant excitation at 1.86 eV that pumps only MoS₂ A-exciton, leaving
+  WS₂ unexcited and making any WS₂ signal unambiguously attributable to transferred
+  holes
+- Femtosecond transient absorption spectroscopy with instrument response fast enough
+  to bound the transfer time below 50 fs
+- CVD growth enabling heterostructure formation with sufficient optical quality for
+  spectroscopic resolution
 problem_structure:
-  objects: Two atomically thin transition-metal dichalcogenide monolayers (MoS₂ and WS₂) stacked in van
-    der Waals contact, forming a type-II heterojunction with layer-dependent conduction and valence band
-    edges. Photoexcited excitons in MoS₂ serve as the initial state; layer-resolved electron and hole
-    populations in the coupled bilayer constitute the dynamical state.
-  unknown: The interlayer hole transfer time constant (τ_transfer) and whether charge transfer can proceed
-    at all given that the exciton binding energy (500 meV–1 eV) exceeds the band offset (350 meV).
-  constraints: The exciton binding energy exceeds the type-II band displacement, so free-carrier dissociation
-    is energetically forbidden; transfer must proceed via a bound interlayer exciton state. Van der Waals
-    coupling is much weaker than covalent bonding, limiting electronic matrix elements. The instrument
-    response function (~50 fs) sets a hard floor on temporal resolution.
-  objective: Demonstrate and quantify ultrafast interlayer charge separation in a van der Waals MX₂ heterostructure,
-    establishing whether type-II band alignment enables efficient carrier extraction faster than exciton
-    recombination.
-  regime: Two-dimensional atomically thin semiconductor regime with strong Coulomb interactions, large
-    exciton binding energies, and weak interlayer van der Waals coupling at sub-nanometer separation.
-  invariants: Total charge is conserved during transfer (one electron-hole pair in, one electron-hole
-    pair out across layers). The type-II band alignment is fixed by the intrinsic electronic structure
-    of MoS₂ and WS₂ monolayers. The MoS₂ A-exciton resonance energy (~1.86–1.93 eV) and WS₂ A-exciton
-    resonance energy serve as fixed spectral fingerprints for layer identification.
+  objects: Two atomically thin transition-metal dichalcogenide monolayers (MoS₂ and
+    WS₂) stacked in van der Waals contact, forming a type-II heterojunction with layer-dependent
+    conduction and valence band edges. Photoexcited excitons in MoS₂ serve as the
+    initial state; layer-resolved electron and hole populations in the coupled bilayer
+    constitute the dynamical state.
+  unknown: The interlayer hole transfer time constant (τ_transfer) and whether charge
+    transfer can proceed at all given that the exciton binding energy (500 meV–1 eV)
+    exceeds the band offset (350 meV).
+  constraints: The exciton binding energy exceeds the type-II band displacement, so
+    free-carrier dissociation is energetically forbidden; transfer must proceed via
+    a bound interlayer exciton state. Van der Waals coupling is much weaker than covalent
+    bonding, limiting electronic matrix elements. The instrument response function
+    (~50 fs) sets a hard floor on temporal resolution.
+  objective: Demonstrate and quantify ultrafast interlayer charge separation in a
+    van der Waals MX₂ heterostructure, establishing whether type-II band alignment
+    enables efficient carrier extraction faster than exciton recombination.
+  regime: Two-dimensional atomically thin semiconductor regime with strong Coulomb
+    interactions, large exciton binding energies, and weak interlayer van der Waals
+    coupling at sub-nanometer separation.
+  invariants: Total charge is conserved during transfer (one electron-hole pair in,
+    one electron-hole pair out across layers). The type-II band alignment is fixed
+    by the intrinsic electronic structure of MoS₂ and WS₂ monolayers. The MoS₂ A-exciton
+    resonance energy (~1.86–1.93 eV) and WS₂ A-exciton resonance energy serve as fixed
+    spectral fingerprints for layer identification.
 failed_attempts:
-- approach: Theoretical prediction of type-II heterojunction charge separation without experimental verification
-    of interlayer dynamics
+- approach: Theoretical prediction of type-II heterojunction charge separation without
+    experimental verification of interlayer dynamics
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Theory predicted that stacking MoS₂ on WS₂ would form a type-II heterojunction enabling
-    electron-hole separation, but no experiment had resolved the actual charge transfer dynamics in atomically
-    thin van der Waals heterostructures, leaving the concept entirely speculative.
+  why_it_failed: Theory predicted that stacking MoS₂ on WS₂ would form a type-II heterojunction
+    enabling electron-hole separation, but no experiment had resolved the actual charge
+    transfer dynamics in atomically thin van der Waals heterostructures, leaving the
+    concept entirely speculative.
   span: s:004
 - approach: Assuming free-carrier dissociation based on band offset alone
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The predicted exciton binding energy (500 meV–1 eV) exceeds the band offset (350 meV),
-    meaning the exciton cannot simply dissociate into free electrons and holes in separate layers; a new
-    bound interlayer state would need to form, and there was no proof such a state existed or could form
-    rapidly.
+  why_it_failed: The predicted exciton binding energy (500 meV–1 eV) exceeds the band
+    offset (350 meV), meaning the exciton cannot simply dissociate into free electrons
+    and holes in separate layers; a new bound interlayer state would need to form,
+    and there was no proof such a state existed or could form rapidly.
   span: s:006
-- approach: Extrapolating charge transfer rates from conventional covalently-bonded type-II heterojunctions
+- approach: Extrapolating charge transfer rates from conventional covalently-bonded
+    type-II heterojunctions
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Van der Waals coupling is much weaker than covalent bonding, and conventional covalently-bonded
-    type-II heterostructures show transfer times ranging from sub-100 fs to 100 ps depending on electronic
-    coupling strength, making it impossible to predict whether atomically thin vdW interfaces would fall
-    in the fast or slow regime.
+  why_it_failed: Van der Waals coupling is much weaker than covalent bonding, and
+    conventional covalently-bonded type-II heterostructures show transfer times ranging
+    from sub-100 fs to 100 ps depending on electronic coupling strength, making it
+    impossible to predict whether atomically thin vdW interfaces would fall in the
+    fast or slow regime.
   span: s:012
 operator_interface:
   requires:
-  - Two subsystems with spectrally resolvable, non-overlapping resonances so selective excitation of one
-    does not directly excite the other
-  - A type-II-like energy landscape where one carrier species preferentially occupies one subsystem after
-    excitation of the other
-  - Sub-nanometer proximity between subsystems enabling ultrafast inter-subsystem coupling
-  - Ultrafast pump-probe apparatus whose instrument response time is comparable to or shorter than the
-    expected transfer time
+  - Two subsystems with spectrally resolvable, non-overlapping resonances so selective
+    excitation of one does not directly excite the other
+  - A type-II-like energy landscape where one carrier species preferentially occupies
+    one subsystem after excitation of the other
+  - Sub-nanometer proximity between subsystems enabling ultrafast inter-subsystem
+    coupling
+  - Ultrafast pump-probe apparatus whose instrument response time is comparable to
+    or shorter than the expected transfer time
   produces:
-  - Upper-bound estimate of inter-subsystem charge transfer time from the rise kinetics of the acceptor-subsystem
-    probe signal
-  - Spectral fingerprint of carrier accumulation in the acceptor subsystem (transient absorption at its
-    resonance)
-  - Independent confirmation of charge transfer via quenching of the donor subsystem's emission
+  - Upper-bound estimate of inter-subsystem charge transfer time from the rise kinetics
+    of the acceptor-subsystem probe signal
+  - Spectral fingerprint of carrier accumulation in the acceptor subsystem (transient
+    absorption at its resonance)
+  - Independent confirmation of charge transfer via quenching of the donor subsystem's
+    emission
   conflicts_with:
-  - When exciton binding energy far exceeds all available dissociation channels and no interlayer-bound
-    state exists, transfer cannot proceed regardless of proximity
-  - When subsystem resonances spectrally overlap, selective excitation becomes impossible and the probe
-    signal cannot be attributed to a single subsystem
-  - When inter-subsystem distance exceeds the tunneling/coupling range, transfer time exceeds the instrument
-    window and becomes unresolvable
+  - When exciton binding energy far exceeds all available dissociation channels and
+    no interlayer-bound state exists, transfer cannot proceed regardless of proximity
+  - When subsystem resonances spectrally overlap, selective excitation becomes impossible
+    and the probe signal cannot be attributed to a single subsystem
+  - When inter-subsystem distance exceeds the tunneling/coupling range, transfer time
+    exceeds the instrument window and becomes unresolvable
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: resonant_probe_kinetic_clocking
-  abstract_form: 'Selectively excite one subsystem at its resonance, then read out the rise time of a
-    spectrally distinct signal in a second subsystem to directly clock the inter-subsystem transfer rate
-    without spectrally resolving the first subsystem''s dynamics.
+  abstract_form: 'Selectively excite one subsystem at its resonance, then read out
+    the rise time of a spectrally distinct signal in a second subsystem to directly
+    clock the inter-subsystem transfer rate without spectrally resolving the first
+    subsystem''s dynamics.
 
     '
-  before_state: 'Two coupled subsystems with distinct resonant frequencies, where one subsystem is photoexcited
-    and the other is initially in its ground state; the inter-subsystem coupling strength and transfer
-    timescale are unknown.
+  before_state: 'Two coupled subsystems with distinct resonant frequencies, where
+    one subsystem is photoexcited and the other is initially in its ground state;
+    the inter-subsystem coupling strength and transfer timescale are unknown.
 
     '
-  obstacle: 'A strongly bound quasiparticle state (binding energy exceeding the inter-subsystem energy
-    offset) may prevent charge separation, and weak inter-subsystem coupling may render transfer too slow
-    or too fast to resolve with conventional spectroscopy; no prior method could disentangle transfer
-    kinetics from recombination kinetics in this regime.
+  obstacle: 'A strongly bound quasiparticle state (binding energy exceeding the inter-subsystem
+    energy offset) may prevent charge separation, and weak inter-subsystem coupling
+    may render transfer too slow or too fast to resolve with conventional spectroscopy;
+    no prior method could disentangle transfer kinetics from recombination kinetics
+    in this regime.
 
     '
-  transformation: '(1) Selectively pump subsystem A at its resonance frequency, leaving subsystem B unexcited.
-    (2) Probe the composite system with a broadband pulse. (3) Identify the transient absorption feature
-    at subsystem B''s resonance as a spectral fingerprint of transferred carriers. (4) Extract the rise
-    time of that feature, deconvolve with the instrument response, and obtain an upper bound on the transfer
-    time.
+  transformation: '(1) Selectively pump subsystem A at its resonance frequency, leaving
+    subsystem B unexcited. (2) Probe the composite system with a broadband pulse.
+    (3) Identify the transient absorption feature at subsystem B''s resonance as a
+    spectral fingerprint of transferred carriers. (4) Extract the rise time of that
+    feature, deconvolve with the instrument response, and obtain an upper bound on
+    the transfer time.
 
     '
-  invariant_exploited: 'Spectral orthogonality of the two subsystem resonances: the pump energy is resonant
-    with subsystem A but off-resonant with subsystem B, so any signal appearing at B''s resonance after
-    pumping A must originate from inter-subsystem transfer, not direct excitation.
+  invariant_exploited: 'Spectral orthogonality of the two subsystem resonances: the
+    pump energy is resonant with subsystem A but off-resonant with subsystem B, so
+    any signal appearing at B''s resonance after pumping A must originate from inter-subsystem
+    transfer, not direct excitation.
 
     '
-  cost_paid: 'The reported transfer time is an upper bound convolved with the instrument response function
-    rather than a precisely resolved intrinsic timescale; the method requires cryogenic or low-temperature
-    conditions for clean spectral resolution (though room-temperature trends are observable); random stacking
-    orientation introduces uncontrolled variation in interlayer coupling strength.
+  cost_paid: 'The reported transfer time is an upper bound convolved with the instrument
+    response function rather than a precisely resolved intrinsic timescale; the method
+    requires cryogenic or low-temperature conditions for clean spectral resolution
+    (though room-temperature trends are observable); random stacking orientation introduces
+    uncontrolled variation in interlayer coupling strength.
 
     '
   preconditions:
-  - Two subsystems must have spectrally non-overlapping resonances so that selective excitation of one
-    does not directly populate the other
-  - An energy offset (band alignment) must exist that thermodynamically favors carrier transfer from the
-    excited subsystem to the other
-  - Inter-subsystem proximity must be within the coupling range (sub-nanometer for tunneling-mediated
-    transfer)
-  - Instrument temporal resolution must be comparable to or faster than the expected transfer time to
-    yield a meaningful upper bound
+  - Two subsystems must have spectrally non-overlapping resonances so that selective
+    excitation of one does not directly populate the other
+  - An energy offset (band alignment) must exist that thermodynamically favors carrier
+    transfer from the excited subsystem to the other
+  - Inter-subsystem proximity must be within the coupling range (sub-nanometer for
+    tunneling-mediated transfer)
+  - Instrument temporal resolution must be comparable to or faster than the expected
+    transfer time to yield a meaningful upper bound
   failure_modes:
-  - If the quasiparticle binding energy in the excited subsystem exceeds all available dissociation and
-    transfer channels, no inter-subsystem transfer occurs regardless of coupling strength
-  - If subsystem resonances spectrally overlap, the probe signal cannot be uniquely attributed to transfer
-    versus direct excitation, destroying the kinetic clock
-  - If inter-subsystem coupling is too weak (distance too large), transfer time exceeds the instrument
-    window and appears as a flat baseline
-  - If recombination in the excited subsystem is faster than transfer, the acceptor signal is too weak
-    to resolve above noise
+  - If the quasiparticle binding energy in the excited subsystem exceeds all available
+    dissociation and transfer channels, no inter-subsystem transfer occurs regardless
+    of coupling strength
+  - If subsystem resonances spectrally overlap, the probe signal cannot be uniquely
+    attributed to transfer versus direct excitation, destroying the kinetic clock
+  - If inter-subsystem coupling is too weak (distance too large), transfer time exceeds
+    the instrument window and appears as a flat baseline
+  - If recombination in the excited subsystem is faster than transfer, the acceptor
+    signal is too weak to resolve above noise
 sources:
 - id: ARXIV-1407.6395
   title: Ultrafast charge transfer in atomically thin MoS2/WS2 heterostructures
@@ -200,6 +221,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

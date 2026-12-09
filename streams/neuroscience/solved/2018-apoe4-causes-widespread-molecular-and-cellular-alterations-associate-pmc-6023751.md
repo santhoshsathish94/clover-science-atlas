@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-6023751
 kind: solved_problem
-title: APOE4 Causes Widespread Molecular and Cellular Alterations Associated with Alzheimer’s Disease
-  Phenotypes in Human iPSC-Derived Brain Cell Types
+title: APOE4 Causes Widespread Molecular and Cellular Alterations Associated with
+  Alzheimer’s Disease Phenotypes in Human iPSC-Derived Brain Cell Types
 year: 2018
 streams:
 - neuroscience
@@ -13,152 +13,173 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 48ab2cec3d28b06c6df38893d4e62b8063a6918fb20fb2c802085b964e06b7a0
-one_sentence_insight: APOE4 disrupts neurons, astrocytes, and microglia-like cells simultaneously, and
-  CRISPR correction back to APOE3 reverses most defects, proving causality.
-the_trick: CRISPR/Cas9 is used to create isogenic iPSC lines that differ only at the single APOE4/APOE3
-  locus, then all three major brain cell types are differentiated from the same genetic background, eliminating
-  confounding genetic variation. Bidirectional editing — converting APOE4 back to APOE3 in patient-derived
-  lines — establishes causality by showing that reverting the genotype reverses the phenotypes.
-counterfactual: Without isogenic editing, comparing APOE4 and APOE3 across different donor backgrounds
-  would confound APOE effects with unrelated genetic variation, making it impossible to attribute any
-  specific cellular phenotype to the single Cys112Arg amino acid change. Without bidirectional conversion,
-  one could only show correlation, not causation, between APOE4 and the observed pathologies.
+one_sentence_insight: APOE4 disrupts neurons, astrocytes, and microglia-like cells
+  simultaneously, and CRISPR correction back to APOE3 reverses most defects, proving
+  causality.
+the_trick: CRISPR/Cas9 is used to create isogenic iPSC lines that differ only at the
+  single APOE4/APOE3 locus, then all three major brain cell types are differentiated
+  from the same genetic background, eliminating confounding genetic variation. Bidirectional
+  editing — converting APOE4 back to APOE3 in patient-derived lines — establishes
+  causality by showing that reverting the genotype reverses the phenotypes.
+counterfactual: Without isogenic editing, comparing APOE4 and APOE3 across different
+  donor backgrounds would confound APOE effects with unrelated genetic variation,
+  making it impossible to attribute any specific cellular phenotype to the single
+  Cys112Arg amino acid change. Without bidirectional conversion, one could only show
+  correlation, not causation, between APOE4 and the observed pathologies.
 enabling_conditions:
-- CRISPR/Cas9 precise single-nucleotide editing of the APOE locus in human iPSCs with verified absence
-  of off-target mutations
-- Differentiation protocols for all three major brain cell types (neurons, astrocytes, microglia-like
-  cells) from the same iPSC background
-- Bidirectional genotype conversion (APOE3→APOE4 and APOE4→APOE3) to establish causality rather than mere
-  correlation
-- Whole exome sequencing and karyotyping to confirm genetic identity of isogenic lines beyond the edited
-  locus
+- CRISPR/Cas9 precise single-nucleotide editing of the APOE locus in human iPSCs with
+  verified absence of off-target mutations
+- Differentiation protocols for all three major brain cell types (neurons, astrocytes,
+  microglia-like cells) from the same iPSC background
+- Bidirectional genotype conversion (APOE3→APOE4 and APOE4→APOE3) to establish causality
+  rather than mere correlation
+- Whole exome sequencing and karyotyping to confirm genetic identity of isogenic lines
+  beyond the edited locus
 problem_structure:
-  objects: Human iPSC-derived neurons, astrocytes, and microglia-like cells from isogenic lines differing
-    only at the APOE4/APOE3 locus (single Cys112Arg substitution), plus cerebral organoids as a multi-cell-type
-    tissue analog.
-  unknown: The cell-type-specific molecular and cellular consequences of the APOE4 variant relative to
-    APOE3, and whether those consequences are causally attributable to the single amino acid change.
-  constraints: All genetic background must be held constant across compared lines; only the APOE locus
-    may differ. Each cell type must be derived from the same isogenic iPSC clone. Off-target mutations
-    and chromosomal abnormalities must be excluded.
-  objective: Identify which brain cell types are intrinsically affected by APOE4, characterize the specific
-    transcriptional and functional defects in each, and demonstrate that reverting APOE4 to APOE3 reverses
-    those defects.
-  regime: Human iPSC-derived in vitro system with long-term culture (up to six months for organoids);
-    no in vivo vascular or full immune context; sporadic AD-relevant APOE4 homozygous state rather than
-    familial AD mutations.
-  invariants: The genetic background is identical across all compared lines except the APOE locus; the
-    same differentiation protocols are applied to each isogenic pair; Sanger sequencing, whole exome sequencing,
-    and karyotyping confirm that only the intended edit differs.
+  objects: Human iPSC-derived neurons, astrocytes, and microglia-like cells from isogenic
+    lines differing only at the APOE4/APOE3 locus (single Cys112Arg substitution),
+    plus cerebral organoids as a multi-cell-type tissue analog.
+  unknown: The cell-type-specific molecular and cellular consequences of the APOE4
+    variant relative to APOE3, and whether those consequences are causally attributable
+    to the single amino acid change.
+  constraints: All genetic background must be held constant across compared lines;
+    only the APOE locus may differ. Each cell type must be derived from the same isogenic
+    iPSC clone. Off-target mutations and chromosomal abnormalities must be excluded.
+  objective: Identify which brain cell types are intrinsically affected by APOE4,
+    characterize the specific transcriptional and functional defects in each, and
+    demonstrate that reverting APOE4 to APOE3 reverses those defects.
+  regime: Human iPSC-derived in vitro system with long-term culture (up to six months
+    for organoids); no in vivo vascular or full immune context; sporadic AD-relevant
+    APOE4 homozygous state rather than familial AD mutations.
+  invariants: The genetic background is identical across all compared lines except
+    the APOE locus; the same differentiation protocols are applied to each isogenic
+    pair; Sanger sequencing, whole exome sequencing, and karyotyping confirm that
+    only the intended edit differs.
 failed_attempts:
-- approach: Animal models of humanized APOE isoforms (mouse models expressing human APOE3 or APOE4)
+- approach: Animal models of humanized APOE isoforms (mouse models expressing human
+    APOE3 or APOE4)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Findings from mouse models were hampered by species differences between mouse and human
-    brain biology, limiting translatability to human AD pathology and making it impossible to determine
-    whether observed phenotypes reflect human-specific APOE4 mechanisms.
+  why_it_failed: Findings from mouse models were hampered by species differences between
+    mouse and human brain biology, limiting translatability to human AD pathology
+    and making it impossible to determine whether observed phenotypes reflect human-specific
+    APOE4 mechanisms.
   span: s:005
 - approach: Human cell line studies without access to relevant brain cell types
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Studies using non-brain human cell lines lacked access to the relevant brain cell types
-    (neurons, astrocytes, microglia) and could not model the complex multi-cell-type interactions that
-    determine Aβ balance in vivo.
+  why_it_failed: Studies using non-brain human cell lines lacked access to the relevant
+    brain cell types (neurons, astrocytes, microglia) and could not model the complex
+    multi-cell-type interactions that determine Aβ balance in vivo.
   span: s:005
 - approach: Non-isogenic iPSC-derived astrocyte comparisons across different donors
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Comparing APOE4 and APOE3 astrocytes from different genetic backgrounds confounded APOE
-    effects with unrelated genetic variation, leading to contradictory findings such as similar APOE protein
-    levels in APOE3 versus APOE4 astrocytes that may have been artifacts of background variation.
+  why_it_failed: Comparing APOE4 and APOE3 astrocytes from different genetic backgrounds
+    confounded APOE effects with unrelated genetic variation, leading to contradictory
+    findings such as similar APOE protein levels in APOE3 versus APOE4 astrocytes
+    that may have been artifacts of background variation.
   span: s:031
 operator_interface:
   requires:
-  - A single heritable molecular variant (single amino-acid change) known to correlate with a phenotype
-    of interest
-  - A pluripotent cell system capable of differentiating into all relevant downstream effector cell types
-  - A precise genome-editing tool (CRISPR/Cas9 or equivalent) with verified on-target specificity and
-    no off-target mutations
-  - Bidirectional editing capability (both forward mutation and reverse correction) to establish causality,
-    not just correlation
+  - A single heritable molecular variant (single amino-acid change) known to correlate
+    with a phenotype of interest
+  - A pluripotent cell system capable of differentiating into all relevant downstream
+    effector cell types
+  - A precise genome-editing tool (CRISPR/Cas9 or equivalent) with verified on-target
+    specificity and no off-target mutations
+  - Bidirectional editing capability (both forward mutation and reverse correction)
+    to establish causality, not just correlation
   produces:
-  - Causal attribution of specific cellular phenotypes to a single molecular variant, isolated from all
-    other genetic variation
-  - Cell-type-resolved phenotype maps showing which effector populations are affected and in which direction
-  - '{''Reversibility evidence'': ''correction of the variant attenuates or abolishes the phenotype, confirming
-    causal direction''}'
+  - Causal attribution of specific cellular phenotypes to a single molecular variant,
+    isolated from all other genetic variation
+  - Cell-type-resolved phenotype maps showing which effector populations are affected
+    and in which direction
+  - '{''Reversibility evidence'': ''correction of the variant attenuates or abolishes
+    the phenotype, confirming causal direction''}'
   conflicts_with:
-  - Phenotypes driven by epistatic interactions where the single variant has no effect without a second
-    locus (editing one locus in isolation would miss the interaction)
-  - Variants whose phenotypic effect is dosage-dependent and non-linear (heterozygous vs homozygous states
-    may produce qualitatively different phenotypes not captured by a single bidirectional edit)
-  - Systems where the variant acts only in combination with an environmental or developmental timing factor
-    not reproducible in the differentiation protocol
+  - Phenotypes driven by epistatic interactions where the single variant has no effect
+    without a second locus (editing one locus in isolation would miss the interaction)
+  - Variants whose phenotypic effect is dosage-dependent and non-linear (heterozygous
+    vs homozygous states may produce qualitatively different phenotypes not captured
+    by a single bidirectional edit)
+  - Systems where the variant acts only in combination with an environmental or developmental
+    timing factor not reproducible in the differentiation protocol
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Apply a precise, reversible single-locus perturbation to a shared genetic background,
-    then propagate the perturbed and unperturbed states through all downstream effector subsystems to
-    isolate and attribute cell-type-specific phenotypic differences to the single perturbed variable.
+  abstract_form: 'Apply a precise, reversible single-locus perturbation to a shared
+    genetic background, then propagate the perturbed and unperturbed states through
+    all downstream effector subsystems to isolate and attribute cell-type-specific
+    phenotypic differences to the single perturbed variable.
 
     '
-  before_state: 'A phenotype is observed to correlate with a molecular variant, but the variant is embedded
-    in a heterogeneous genetic background; comparisons across different backgrounds confound the variant''s
-    effect with unrelated variation, and animal models cannot bridge the species gap. Multiple candidate
-    effector subsystems exist, and it is unknown which are causally affected.
+  before_state: 'A phenotype is observed to correlate with a molecular variant, but
+    the variant is embedded in a heterogeneous genetic background; comparisons across
+    different backgrounds confound the variant''s effect with unrelated variation,
+    and animal models cannot bridge the species gap. Multiple candidate effector subsystems
+    exist, and it is unknown which are causally affected.
 
     '
-  obstacle: 'Genetic background variation acts as a confound that is collinear with the variant of interest
-    in any non-isogenic comparison, making it impossible to attribute observed phenotypic differences
-    to the variant alone. Additionally, the phenotype may be distributed across multiple effector subsystems,
-    requiring parallel interrogation of each from a controlled background.
+  obstacle: 'Genetic background variation acts as a confound that is collinear with
+    the variant of interest in any non-isogenic comparison, making it impossible to
+    attribute observed phenotypic differences to the variant alone. Additionally,
+    the phenotype may be distributed across multiple effector subsystems, requiring
+    parallel interrogation of each from a controlled background.
 
     '
-  transformation: '(1) Use targeted genome editing to introduce or correct a single molecular variant
-    in a controlled genetic background, creating isogenic pairs that differ at exactly one locus. (2)
-    Differentiate the isogenic pair into all relevant downstream effector cell types from the same background.
-    (3) Measure phenotype in each effector type independently. (4) Reverse the edit (correct the variant
-    back) and re-measure to confirm bidirectional causality — the phenotype should track the variant in
-    both directions.
+  transformation: '(1) Use targeted genome editing to introduce or correct a single
+    molecular variant in a controlled genetic background, creating isogenic pairs
+    that differ at exactly one locus. (2) Differentiate the isogenic pair into all
+    relevant downstream effector cell types from the same background. (3) Measure
+    phenotype in each effector type independently. (4) Reverse the edit (correct the
+    variant back) and re-measure to confirm bidirectional causality — the phenotype
+    should track the variant in both directions.
 
     '
-  invariant_exploited: 'Isogenicity: by holding all genetic loci except the target locus constant, the
-    single-locus edit becomes the only degree of freedom, so any phenotypic difference between edited
-    and unedited lines is causally attributable to that locus. Bidirectional editing exploits the reversibility
-    of the perturbation as a causal intervention (do-operator in Pearl''s sense): intervening on the locus
+  invariant_exploited: 'Isogenicity: by holding all genetic loci except the target
+    locus constant, the single-locus edit becomes the only degree of freedom, so any
+    phenotypic difference between edited and unedited lines is causally attributable
+    to that locus. Bidirectional editing exploits the reversibility of the perturbation
+    as a causal intervention (do-operator in Pearl''s sense): intervening on the locus
     and observing phenotype reversal confirms causal direction.
 
     '
-  cost_paid: 'Requires a tractable genome-editing system with verified specificity (whole-exome sequencing
-    and karyotyping to rule out off-target effects). Requires a differentiation protocol for each effector
-    cell type, which may be immature or incomplete relative to in vivo counterparts. The isogenic design
-    cannot capture epistatic interactions with other loci, so phenotypes requiring a second variant are
-    invisible. Bidirectional editing adds experimental overhead but is essential for causal confirmation.
+  cost_paid: 'Requires a tractable genome-editing system with verified specificity
+    (whole-exome sequencing and karyotyping to rule out off-target effects). Requires
+    a differentiation protocol for each effector cell type, which may be immature
+    or incomplete relative to in vivo counterparts. The isogenic design cannot capture
+    epistatic interactions with other loci, so phenotypes requiring a second variant
+    are invisible. Bidirectional editing adds experimental overhead but is essential
+    for causal confirmation.
 
     '
   preconditions:
-  - The phenotype of interest is attributable to a single, identifiable molecular variant (not a polygenic
-    or epistatic architecture)
-  - A genome-editing tool exists that can precisely introduce or correct the variant without off-target
-    mutations
-  - The genetic background can be maintained as a stable pluripotent or stem-cell line capable of multi-lineage
-    differentiation
-  - Differentiation protocols exist for all relevant downstream effector cell types from the same background
+  - The phenotype of interest is attributable to a single, identifiable molecular
+    variant (not a polygenic or epistatic architecture)
+  - A genome-editing tool exists that can precisely introduce or correct the variant
+    without off-target mutations
+  - The genetic background can be maintained as a stable pluripotent or stem-cell
+    line capable of multi-lineage differentiation
+  - Differentiation protocols exist for all relevant downstream effector cell types
+    from the same background
   - The phenotypic readout is measurable in each differentiated effector type in vitro
   failure_modes:
-  - If the phenotype requires epistasis with a second locus, single-locus editing will fail to reproduce
-    or reverse it
-  - If the effector cell type cannot be faithfully differentiated in vitro (e.g., requires vascular or
-    immune context absent from the culture system), the phenotype may not manifest or may be artifactual
-  - If the variant's effect is developmentally timed (e.g., only during a specific window), the differentiation
-    protocol may miss the critical window
-  - Off-target edits introduced during genome editing can create confounding phenotypes indistinguishable
-    from the on-target effect if not rigorously screened
-  - Incomplete phenotype reversal after bidirectional editing may indicate additional causal loci in the
-    original background, which the isogenic design cannot resolve without further editing rounds
+  - If the phenotype requires epistasis with a second locus, single-locus editing
+    will fail to reproduce or reverse it
+  - If the effector cell type cannot be faithfully differentiated in vitro (e.g.,
+    requires vascular or immune context absent from the culture system), the phenotype
+    may not manifest or may be artifactual
+  - If the variant's effect is developmentally timed (e.g., only during a specific
+    window), the differentiation protocol may miss the critical window
+  - Off-target edits introduced during genome editing can create confounding phenotypes
+    indistinguishable from the on-target effect if not rigorously screened
+  - Incomplete phenotype reversal after bidirectional editing may indicate additional
+    causal loci in the original background, which the isogenic design cannot resolve
+    without further editing rounds
 sources:
 - id: PMC-6023751
-  title: APOE4 Causes Widespread Molecular and Cellular Alterations Associated with Alzheimer’s Disease
-    Phenotypes in Human iPSC-Derived Brain Cell Types
+  title: APOE4 Causes Widespread Molecular and Cellular Alterations Associated with
+    Alzheimer’s Disease Phenotypes in Human iPSC-Derived Brain Cell Types
   url: https://doi.org/10.1016/j.neuron.2018.05.008
 solves:
 - P-apoe4-causes-widespread-molecular-and-cellular-alteratio
@@ -202,6 +223,7 @@ provenance:
     exec_on: eng-01
     box: BoxA
     score: 5
+experimental_model: cellular_in_vitro
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4380172
 kind: solved_problem
-title: Piezo2 is the major transducer of mechanical forces for touch sensation in mice
+title: Piezo2 is the major transducer of mechanical forces for touch sensation in
+  mice
 year: 2014
 streams:
 - neuroscience
@@ -12,141 +13,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ddf13be8f7f85fd7cccfb221d67d9eba0b47e6276fcf1121690f54a455f4ca43
-one_sentence_insight: Piezo2 is the dominant mechanotransduction channel required for light-touch sensation
-  across all major low-threshold mechanoreceptor types in adult mice.
-the_trick: The authors used an inducible Cre-lox system (AvCreERT2 + tamoxifen) to delete Piezo2 specifically
-  in sensory neurons and Merkel cells only after full postnatal development, bypassing the perinatal lethality
-  of constitutive knockout. This adult-onset, cell-type-restricted deletion isolated Piezo2's ongoing
-  mechanotransduction role from its developmental functions, enabling clean behavioral and electrophysiological
+one_sentence_insight: Piezo2 is the dominant mechanotransduction channel required
+  for light-touch sensation across all major low-threshold mechanoreceptor types in
+  adult mice.
+the_trick: The authors used an inducible Cre-lox system (AvCreERT2 + tamoxifen) to
+  delete Piezo2 specifically in sensory neurons and Merkel cells only after full postnatal
+  development, bypassing the perinatal lethality of constitutive knockout. This adult-onset,
+  cell-type-restricted deletion isolated Piezo2's ongoing mechanotransduction role
+  from its developmental functions, enabling clean behavioral and electrophysiological
   phenotyping.
-counterfactual: Without the inducible adult-onset deletion, constitutive Piezo2 loss would have been lethal
-  before any behavioral testing could occur, and developmental compensation by other channels could have
-  masked Piezo2's specific role in mature mechanotransduction.
+counterfactual: Without the inducible adult-onset deletion, constitutive Piezo2 loss
+  would have been lethal before any behavioral testing could occur, and developmental
+  compensation by other channels could have masked Piezo2's specific role in mature
+  mechanotransduction.
 enabling_conditions:
-- Advillin promoter drives CreERT2 broadly in sensory neurons (87% of DRG) and epidermal Merkel cells
+- Advillin promoter drives CreERT2 broadly in sensory neurons (87% of DRG) and epidermal
+  Merkel cells
 - Tamoxifen-inducible recombination allows post-developmental, adult-onset gene deletion
-- Piezo2-GFP reporter enables direct visualization of Piezo2 localization across all LTMR ending morphologies
-- Multi-level assay battery (patch clamp, skin-nerve ex vivo, four behavioral tests) provides convergent
-  evidence
-- Intact nociception and thermal sensation serve as internal controls confirming specificity of touch
-  deficit
+- Piezo2-GFP reporter enables direct visualization of Piezo2 localization across all
+  LTMR ending morphologies
+- Multi-level assay battery (patch clamp, skin-nerve ex vivo, four behavioral tests)
+  provides convergent evidence
+- Intact nociception and thermal sensation serve as internal controls confirming specificity
+  of touch deficit
 problem_structure:
-  objects: Low-threshold mechanoreceptor (LTMR) subtypes across hairy and glabrous skin, each with distinct
-    morphologies (lanceolate endings, circumferential fibers, Meissner's corpuscles, Merkel cell-neurite
-    complexes) and fiber classes (Aβ, Aδ, C), plus their associated sensory neuron populations and Merkel
-    cells.
-  unknown: The identity of the primary mechanically activated cation channel responsible for converting
-    mechanical force into electrical signals across the full repertoire of LTMRs in adult mammals.
-  constraints: Constitutive Piezo2 knockout is perinatally lethal, ruling out standard germline deletion.
-    Multiple fiber types and receptor morphologies must be tested simultaneously. Nociception and thermal
-    sensation must remain intact to confirm touch-specificity. DRG neuron subpopulation integrity must
-    be preserved to rule out neurodegeneration as a confound.
-  objective: Establish whether Piezo2 is necessary for the broad spectrum of innocuous mechanosensation
-    by demonstrating loss of mechanotransduction across all LTMR classes after adult-onset conditional
-    deletion.
-  regime: Adult mammalian somatosensation at the single-fiber and whole-organism behavioral level, spanning
-    light-touch forces from ~0.1 g to ~100 g across multiple skin types and fiber classes.
-  invariants: DRG neuron subpopulation markers (Nefh, TH, CGRP) remain unchanged between WT and CKO. Mechanoreceptor
-    structures (Merkel cell-neurite complexes, lanceolate endings, Meissner's corpuscles) form normally.
-    Nociceptive and thermal pathways are preserved in CKO mice.
+  objects: Low-threshold mechanoreceptor (LTMR) subtypes across hairy and glabrous
+    skin, each with distinct morphologies (lanceolate endings, circumferential fibers,
+    Meissner's corpuscles, Merkel cell-neurite complexes) and fiber classes (Aβ, Aδ,
+    C), plus their associated sensory neuron populations and Merkel cells.
+  unknown: The identity of the primary mechanically activated cation channel responsible
+    for converting mechanical force into electrical signals across the full repertoire
+    of LTMRs in adult mammals.
+  constraints: Constitutive Piezo2 knockout is perinatally lethal, ruling out standard
+    germline deletion. Multiple fiber types and receptor morphologies must be tested
+    simultaneously. Nociception and thermal sensation must remain intact to confirm
+    touch-specificity. DRG neuron subpopulation integrity must be preserved to rule
+    out neurodegeneration as a confound.
+  objective: Establish whether Piezo2 is necessary for the broad spectrum of innocuous
+    mechanosensation by demonstrating loss of mechanotransduction across all LTMR
+    classes after adult-onset conditional deletion.
+  regime: Adult mammalian somatosensation at the single-fiber and whole-organism behavioral
+    level, spanning light-touch forces from ~0.1 g to ~100 g across multiple skin
+    types and fiber classes.
+  invariants: DRG neuron subpopulation markers (Nefh, TH, CGRP) remain unchanged between
+    WT and CKO. Mechanoreceptor structures (Merkel cell-neurite complexes, lanceolate
+    endings, Meissner's corpuscles) form normally. Nociceptive and thermal pathways
+    are preserved in CKO mice.
 failed_attempts:
 - approach: Constitutive (germline) knockout of Piezo2
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Constitutive deletion of Piezo2 led to perinatal lethality, making it impossible to study
-    its function in adult touch sensation using standard knockout mice.
+  why_it_failed: Constitutive deletion of Piezo2 led to perinatal lethality, making
+    it impossible to study its function in adult touch sensation using standard knockout
+    mice.
   span: s:005
 - approach: siRNA knockdown of Piezo2 in cultured DRG neurons
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior siRNA knockdown experiments in cultured DRG neurons showed a selective decrease
-    in rapidly adapting MA currents, but these were limited to isolated cells in culture and could not
-    address the full in vivo repertoire of mechanoreceptors across skin types.
+  why_it_failed: Prior siRNA knockdown experiments in cultured DRG neurons showed
+    a selective decrease in rapidly adapting MA currents, but these were limited to
+    isolated cells in culture and could not address the full in vivo repertoire of
+    mechanoreceptors across skin types.
   span: s:006
-- approach: Reliance on prior knowledge of Piezo2 expression only in Merkel cells and SA-I responses
+- approach: Reliance on prior knowledge of Piezo2 expression only in Merkel cells
+    and SA-I responses
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The existing knowledge that Piezo2 was expressed in Merkel cells and contributed partially
-    to SA-I responses left open whether Piezo2 also served as the primary transducer in other LTMR populations
-    such as lanceolate endings, circumferential fibers, and Meissner's corpuscles, making it impossible
-    to determine whether Piezo2 was the dominant or merely a contributing mechanotransducer.
+  why_it_failed: The existing knowledge that Piezo2 was expressed in Merkel cells
+    and contributed partially to SA-I responses left open whether Piezo2 also served
+    as the primary transducer in other LTMR populations such as lanceolate endings,
+    circumferential fibers, and Meissner's corpuscles, making it impossible to determine
+    whether Piezo2 was the dominant or merely a contributing mechanotransducer.
   span: s:004
 operator_interface:
   requires:
-  - A target molecule whose constitutive loss is lethal or triggers developmental compensation
-  - A cell-type-specific inducible promoter (e.g., CreERT2 under a pan-sensory driver) to restrict deletion
-    to adulthood
+  - A target molecule whose constitutive loss is lethal or triggers developmental
+    compensation
+  - A cell-type-specific inducible promoter (e.g., CreERT2 under a pan-sensory driver)
+    to restrict deletion to adulthood
   - A floxed allele of the target gene available in a compatible mouse line
-  - Multi-level readout assays spanning molecular, cellular, and behavioral scales to establish necessity
-    across the full functional repertoire
+  - Multi-level readout assays spanning molecular, cellular, and behavioral scales
+    to establish necessity across the full functional repertoire
   produces:
-  - Causal attribution of a specific molecule as necessary for a defined sensory or behavioral modality
-    in the adult organism
-  - Quantitative fraction-of-loss estimates per fiber class or subpopulation from graded electrophysiological
-    and behavioral assays
-  - Confirmation that non-target modalities remain intact, establishing specificity of the perturbation
+  - Causal attribution of a specific molecule as necessary for a defined sensory or
+    behavioral modality in the adult organism
+  - Quantitative fraction-of-loss estimates per fiber class or subpopulation from
+    graded electrophysiological and behavioral assays
+  - Confirmation that non-target modalities remain intact, establishing specificity
+    of the perturbation
   conflicts_with:
-  - When the target gene has fully redundant paralogs that compensate upon deletion, yielding no phenotype
-    despite successful recombination
-  - When the inducible promoter has off-target expression in cell types not relevant to the hypothesis,
-    confounding attribution
-  - When incomplete recombination efficiency leaves residual expression that masks the true null phenotype
+  - When the target gene has fully redundant paralogs that compensate upon deletion,
+    yielding no phenotype despite successful recombination
+  - When the inducible promoter has off-target expression in cell types not relevant
+    to the hypothesis, confounding attribution
+  - When incomplete recombination efficiency leaves residual expression that masks
+    the true null phenotype
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively disable a single component in a multi-component system after the system
-    has completed development, using a temporally gated perturbation that spares the assembled architecture,
-    then measure functional loss across multiple independent output channels to establish the component''s
-    necessity for a specific subsystem while confirming other subsystems remain intact.
+  abstract_form: 'Selectively disable a single component in a multi-component system
+    after the system has completed development, using a temporally gated perturbation
+    that spares the assembled architecture, then measure functional loss across multiple
+    independent output channels to establish the component''s necessity for a specific
+    subsystem while confirming other subsystems remain intact.
 
     '
-  before_state: 'A complex system with multiple parallel subsystems, where one candidate component is
-    hypothesized to be essential for a particular function but its constitutive removal is either lethal
-    or triggers compensatory rewiring that obscures its mature-system role.
+  before_state: 'A complex system with multiple parallel subsystems, where one candidate
+    component is hypothesized to be essential for a particular function but its constitutive
+    removal is either lethal or triggers compensatory rewiring that obscures its mature-system
+    role.
 
     '
-  obstacle: 'Constitutive removal of the target component causes system-level failure (lethality or developmental
-    compensation) before the mature-system function can be assayed, making it impossible to distinguish
-    the component''s ongoing functional role from its developmental role.
+  obstacle: 'Constitutive removal of the target component causes system-level failure
+    (lethality or developmental compensation) before the mature-system function can
+    be assayed, making it impossible to distinguish the component''s ongoing functional
+    role from its developmental role.
 
     '
-  transformation: 'Apply a temporally gated, cell-type-restricted perturbation (inducible deletion) that
-    removes the target component only after system assembly is complete, then perform convergent multi-scale
-    phenotyping (molecular localization, cellular electrophysiology, graded behavioral assays) to quantify
-    the fraction of each subsystem''s output that is abolished versus preserved.
+  transformation: 'Apply a temporally gated, cell-type-restricted perturbation (inducible
+    deletion) that removes the target component only after system assembly is complete,
+    then perform convergent multi-scale phenotyping (molecular localization, cellular
+    electrophysiology, graded behavioral assays) to quantify the fraction of each
+    subsystem''s output that is abolished versus preserved.
 
     '
-  invariant_exploited: 'Temporal separability: the component''s developmental role and its ongoing functional
-    role are separable in time, so post-development perturbation isolates the functional role. Additionally,
-    subsystem independence: if the perturbation abolishes one output channel while leaving others intact,
-    the component is specifically necessary for the affected channel.
+  invariant_exploited: 'Temporal separability: the component''s developmental role
+    and its ongoing functional role are separable in time, so post-development perturbation
+    isolates the functional role. Additionally, subsystem independence: if the perturbation
+    abolishes one output channel while leaving others intact, the component is specifically
+    necessary for the affected channel.
 
     '
-  cost_paid: 'Incomplete recombination efficiency introduces residual expression of the target, yielding
-    a lower bound on necessity rather than a strict null; the perturbation is restricted to cell types
-    expressible by the chosen promoter, potentially missing contributions from non-targeted populations;
-    multi-scale phenotyping requires substantial assay infrastructure.
+  cost_paid: 'Incomplete recombination efficiency introduces residual expression of
+    the target, yielding a lower bound on necessity rather than a strict null; the
+    perturbation is restricted to cell types expressible by the chosen promoter, potentially
+    missing contributions from non-targeted populations; multi-scale phenotyping requires
+    substantial assay infrastructure.
 
     '
   preconditions:
-  - The target component's constitutive loss must be lethal or developmentally confounding, necessitating
-    temporal gating
-  - A cell-type-specific inducible driver must exist that covers the relevant population(s) with sufficient
-    efficiency
-  - The system must have multiple distinguishable output channels (fiber types, behavioral modalities)
-    enabling specificity assessment
-  - Downstream structural integrity must be verifiable (e.g., via structural markers) to rule out degeneration
-    as a confound
+  - The target component's constitutive loss must be lethal or developmentally confounding,
+    necessitating temporal gating
+  - A cell-type-specific inducible driver must exist that covers the relevant population(s)
+    with sufficient efficiency
+  - The system must have multiple distinguishable output channels (fiber types, behavioral
+    modalities) enabling specificity assessment
+  - Downstream structural integrity must be verifiable (e.g., via structural markers)
+    to rule out degeneration as a confound
   failure_modes:
-  - Incomplete recombination leaves residual target expression, producing a partial phenotype that underestimates
-    true necessity
-  - Redundant parallel components fully compensate, yielding zero observable phenotype despite successful
-    perturbation
-  - The inducible driver has off-target expression in non-relevant cell types, confounding causal attribution
-  - Developmental compensation has already occurred before the induction window, masking the component's
-    mature role
+  - Incomplete recombination leaves residual target expression, producing a partial
+    phenotype that underestimates true necessity
+  - Redundant parallel components fully compensate, yielding zero observable phenotype
+    despite successful perturbation
+  - The inducible driver has off-target expression in non-relevant cell types, confounding
+    causal attribution
+  - Developmental compensation has already occurred before the induction window, masking
+    the component's mature role
 sources:
 - id: PMC-4380172
-  title: Piezo2 is the major transducer of mechanical forces for touch sensation in mice
+  title: Piezo2 is the major transducer of mechanical forces for touch sensation in
+    mice
   url: https://doi.org/10.1038/nature13980
 solves:
 - P-piezo2-is-the-major-transducer-of-mechanical-forces-for-
@@ -190,6 +215,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

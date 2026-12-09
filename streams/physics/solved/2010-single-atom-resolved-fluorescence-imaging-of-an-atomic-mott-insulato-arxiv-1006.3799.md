@@ -12,122 +12,147 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6ad65c148d1aabbc46050addfb9e9569f7372ea1bb7c3cf822d6b118da9fcb7f
-one_sentence_insight: Freezing a quantum gas in the zero-tunneling limit and applying calibrated PSF deconvolution
-  to fluorescence images resolves individual atoms on individual lattice sites.
-the_trick: The experiment ramped optical lattice depths to suppress quantum tunneling, effectively freezing
-  each atom in place so that fluorescence photons could be collected from stationary targets over 900
-  ms. A measured point-spread function—obtained by averaging 68 isolated single-atom signals—was then
-  used in a deconvolution algorithm that tested candidate occupation configurations against the raw blurred
-  image, recovering discrete site-by-site atom numbers with ~99.5% fidelity.
-counterfactual: Without single-site reconstruction, the experiment could still produce bulk density profiles,
-  but it could not identify individual defects, measure local number squeezing, or extract in-situ temperature
-  and entropy from a single image.
+one_sentence_insight: Freezing a quantum gas in the zero-tunneling limit and applying
+  calibrated PSF deconvolution to fluorescence images resolves individual atoms on
+  individual lattice sites.
+the_trick: The experiment ramped optical lattice depths to suppress quantum tunneling,
+  effectively freezing each atom in place so that fluorescence photons could be collected
+  from stationary targets over 900 ms. A measured point-spread function—obtained by
+  averaging 68 isolated single-atom signals—was then used in a deconvolution algorithm
+  that tested candidate occupation configurations against the raw blurred image, recovering
+  discrete site-by-site atom numbers with ~99.5% fidelity.
+counterfactual: Without single-site reconstruction, the experiment could still produce
+  bulk density profiles, but it could not identify individual defects, measure local
+  number squeezing, or extract in-situ temperature and entropy from a single image.
 enabling_conditions:
-- Zero-tunneling limit achieved by ramping horizontal lattice depths to V_x,y = 23(2) E_r within 75 ms,
-  freezing atoms in place
-- High-numerical-aperture objective (NA = 0.68) collecting ~5000 photons per atom during 900 ms molasses
-  illumination
-- Empirically measured PSF from 68 isolated single-atom signals, enabling calibrated deconvolution rather
-  than naive thresholding
-- Pancake-shaped 2D geometry isolating a single lattice plane, reducing overlap from adjacent layers
+- Zero-tunneling limit achieved by ramping horizontal lattice depths to V_x,y = 23(2)
+  E_r within 75 ms, freezing atoms in place
+- High-numerical-aperture objective (NA = 0.68) collecting ~5000 photons per atom
+  during 900 ms molasses illumination
+- Empirically measured PSF from 68 isolated single-atom signals, enabling calibrated
+  deconvolution rather than naive thresholding
+- Pancake-shaped 2D geometry isolating a single lattice plane, reducing overlap from
+  adjacent layers
 problem_structure:
-  objects: A 2D array of lattice sites, each holding an integer occupation number n ∈ {0, 1, 2, …}, embedded
-    in a blurred fluorescence image produced by convolution with a known point-spread function.
-  unknown: The discrete occupation number at each lattice site, and derived local thermodynamic quantities
-    (temperature T, chemical potential μ, number variance) from the reconstructed distribution.
-  constraints: Each atom's fluorescence is spread over neighboring sites by a PSF with FWHM ≈ 700 nm while
-    the lattice period is only 532 nm, so sites are optically unresolvable without deconvolution. Site-to-site
-    fluorescence varies by ±20%, and camera noise includes Poissonian and super-Poissonian contributions
-    from EMCCD amplification.
-  objective: Minimize the difference between the raw fluorescence image and the PSF-convolved reconstruction
-    from candidate occupation configurations, then fit the resulting density and variance profiles to
-    a zero-tunneling grand-canonical model to extract T, μ, and interaction strength U.
-  regime: Strongly interacting 2D bosonic Mott insulator in the zero-tunneling limit, with on-site interaction
-    U dominant over tunneling J, at temperatures on the order of T ~ 0.07–0.09 U/k_B.
-  invariants: Total atom number is conserved during the fast lattice ramp (within ~1% loss over 900 ms
-    detection). The PSF is spatially stable and independently measurable. In Mott domains, the integer
-    filling is spatially constant and number fluctuations vanish, providing a self-consistency check on
-    the reconstruction.
+  objects: A 2D array of lattice sites, each holding an integer occupation number
+    n ∈ {0, 1, 2, …}, embedded in a blurred fluorescence image produced by convolution
+    with a known point-spread function.
+  unknown: The discrete occupation number at each lattice site, and derived local
+    thermodynamic quantities (temperature T, chemical potential μ, number variance)
+    from the reconstructed distribution.
+  constraints: Each atom's fluorescence is spread over neighboring sites by a PSF
+    with FWHM ≈ 700 nm while the lattice period is only 532 nm, so sites are optically
+    unresolvable without deconvolution. Site-to-site fluorescence varies by ±20%,
+    and camera noise includes Poissonian and super-Poissonian contributions from EMCCD
+    amplification.
+  objective: Minimize the difference between the raw fluorescence image and the PSF-convolved
+    reconstruction from candidate occupation configurations, then fit the resulting
+    density and variance profiles to a zero-tunneling grand-canonical model to extract
+    T, μ, and interaction strength U.
+  regime: Strongly interacting 2D bosonic Mott insulator in the zero-tunneling limit,
+    with on-site interaction U dominant over tunneling J, at temperatures on the order
+    of T ~ 0.07–0.09 U/k_B.
+  invariants: Total atom number is conserved during the fast lattice ramp (within
+    ~1% loss over 900 ms detection). The PSF is spatially stable and independently
+    measurable. In Mott domains, the integer filling is spatially constant and number
+    fluctuations vanish, providing a self-consistency check on the reconstruction.
 failed_attempts:
-- approach: Prior high-resolution and single-atom-sensitive detection techniques applied to ultracold
-    atoms on optical lattices
+- approach: Prior high-resolution and single-atom-sensitive detection techniques applied
+    to ultracold atoms on optical lattices
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Existing techniques could detect individual atoms on a lattice but had not been applied
-    to strongly correlated quantum many-body systems, so they could not resolve the local occupation-number
-    distribution needed to identify Mott domains, measure number squeezing, or extract thermodynamic quantities
-    from a single in-situ image.
+  why_it_failed: Existing techniques could detect individual atoms on a lattice but
+    had not been applied to strongly correlated quantum many-body systems, so they
+    could not resolve the local occupation-number distribution needed to identify
+    Mott domains, measure number squeezing, or extract thermodynamic quantities from
+    a single in-situ image.
   span: s:006
-- approach: Simple thresholding of raw fluorescence brightness to assign occupation numbers per site
+- approach: Simple thresholding of raw fluorescence brightness to assign occupation
+    numbers per site
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The point-spread function (FWHM ≈ 700 nm) was wider than the lattice spacing (532 nm),
-    so each atom's signal bled into neighboring sites; combined with ±20% site-to-site fluorescence fluctuations
-    and inhomogeneous molasses intensity, raw brightness at any single pixel could not uniquely determine
-    whether a site was occupied, making thresholding ambiguous.
+  why_it_failed: The point-spread function (FWHM ≈ 700 nm) was wider than the lattice
+    spacing (532 nm), so each atom's signal bled into neighboring sites; combined
+    with ±20% site-to-site fluorescence fluctuations and inhomogeneous molasses intensity,
+    raw brightness at any single pixel could not uniquely determine whether a site
+    was occupied, making thresholding ambiguous.
   span: s:022
 operator_interface:
   requires:
-  - A known or measurable point-spread function (or equivalent blur kernel) for the observation channel
+  - A known or measurable point-spread function (or equivalent blur kernel) for the
+    observation channel
   - A discrete lattice or grid geometry with known spacing and orientation
-  - A generative model for the expected signal at each site (e.g., known local occupation distribution)
-  - Signal-to-noise ratio sufficient to distinguish single-site contributions from blur tails
+  - A generative model for the expected signal at each site (e.g., known local occupation
+    distribution)
+  - Signal-to-noise ratio sufficient to distinguish single-site contributions from
+    blur tails
   produces:
   - Per-site discrete occupation numbers with quantified reconstruction fidelity
   - Local density and variance profiles extractable from a single snapshot
-  - Thermodynamic parameters (temperature, chemical potential) fitted from spatial profiles
+  - Thermodynamic parameters (temperature, chemical potential) fitted from spatial
+    profiles
   conflicts_with:
-  - When coherent inter-site tunneling or correlations invalidate the local independent-site model
-  - When signal loss during observation exceeds the noise floor, corrupting the generative model
+  - When coherent inter-site tunneling or correlations invalidate the local independent-site
+    model
+  - When signal loss during observation exceeds the noise floor, corrupting the generative
+    model
   - When the blur kernel is spatially varying beyond the calibrated average PSF
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'Recover discrete per-site occupation numbers from a blurred, noisy continuous image
-    by fitting a sparse combinatorial model (each site occupied or empty) convolved with a measured blur
-    kernel, exploiting the sparsity of the underlying discrete state in the continuous observation.
+  abstract_form: 'Recover discrete per-site occupation numbers from a blurred, noisy
+    continuous image by fitting a sparse combinatorial model (each site occupied or
+    empty) convolved with a measured blur kernel, exploiting the sparsity of the underlying
+    discrete state in the continuous observation.
 
     '
-  before_state: 'A continuous, blurred, noisy 2D intensity image in which each lattice site''s contribution
-    is spread over multiple neighboring sites by a known point-spread function, and site-to-site signal
-    amplitudes fluctuate stochastically.
+  before_state: 'A continuous, blurred, noisy 2D intensity image in which each lattice
+    site''s contribution is spread over multiple neighboring sites by a known point-spread
+    function, and site-to-site signal amplitudes fluctuate stochastically.
 
     '
-  obstacle: 'The optical resolution (FWHM ≈ 700 nm) exceeds the lattice spacing (532 nm), so individual
-    site contributions overlap in the raw image; simple thresholding fails because inhomogeneous illumination
-    and fluorescence fluctuations of ±20% create false positives/negatives, and no direct inversion of
-    the blur is stable under noise.
+  obstacle: 'The optical resolution (FWHM ≈ 700 nm) exceeds the lattice spacing (532
+    nm), so individual site contributions overlap in the raw image; simple thresholding
+    fails because inhomogeneous illumination and fluorescence fluctuations of ±20%
+    create false positives/negatives, and no direct inversion of the blur is stable
+    under noise.
 
     '
-  transformation: 'For each candidate lattice site and its nearest neighbors, enumerate all discrete occupation
-    configurations (occupied/empty), convolve each with the measured PSF, and select the configuration
-    minimizing the residual between the convolved model and the raw image — a local sparse deconvolution
-    that projects the continuous observation onto a discrete low-cardinality basis.
+  transformation: 'For each candidate lattice site and its nearest neighbors, enumerate
+    all discrete occupation configurations (occupied/empty), convolve each with the
+    measured PSF, and select the configuration minimizing the residual between the
+    convolved model and the raw image — a local sparse deconvolution that projects
+    the continuous observation onto a discrete low-cardinality basis.
 
     '
-  invariant_exploited: 'The underlying state is sparse in the site-occupation basis (each site holds 0
-    or a small integer number of particles), and the PSF is spatially stationary and independently measurable
-    from isolated single-site signals, so the convolution model is exact up to noise.
+  invariant_exploited: 'The underlying state is sparse in the site-occupation basis
+    (each site holds 0 or a small integer number of particles), and the PSF is spatially
+    stationary and independently measurable from isolated single-site signals, so
+    the convolution model is exact up to noise.
 
     '
-  cost_paid: 'Computational cost of enumerating neighbor configurations per site (exponential in neighborhood
-    size, truncated to nearest neighbors); ±20% site-to-site fluorescence fluctuation tolerance; ~1% atom
-    loss during the 900 ms detection window; reconstruction fidelity capped at ~99.5% rather than exact.
+  cost_paid: 'Computational cost of enumerating neighbor configurations per site (exponential
+    in neighborhood size, truncated to nearest neighbors); ±20% site-to-site fluorescence
+    fluctuation tolerance; ~1% atom loss during the 900 ms detection window; reconstruction
+    fidelity capped at ~99.5% rather than exact.
 
     '
   preconditions:
-  - The system is frozen in a regime where inter-site tunneling is negligible, so each site's occupation
-    is time-invariant during observation
-  - The PSF is spatially stationary and can be measured independently from isolated single-site signals
-  - The lattice geometry (spacing, orientation) is known or calibratable from a reference measurement
+  - The system is frozen in a regime where inter-site tunneling is negligible, so
+    each site's occupation is time-invariant during observation
+  - The PSF is spatially stationary and can be measured independently from isolated
+    single-site signals
+  - The lattice geometry (spacing, orientation) is known or calibratable from a reference
+    measurement
   - Atom loss during the observation window is small relative to the total signal
   failure_modes:
-  - When inter-site tunneling is non-negligible, coherent particle-hole fluctuations invalidate the independent-site
-    occupation model
-  - When atom loss during detection becomes significant, the generative model underestimates true occupations
-  - When the PSF varies spatially beyond the calibrated average, local deconvolution residuals increase
-    and fidelity degrades
-  - When the neighborhood truncation is too small, long-range PSF tails are unmodeled and reconstruction
-    is biased
+  - When inter-site tunneling is non-negligible, coherent particle-hole fluctuations
+    invalidate the independent-site occupation model
+  - When atom loss during detection becomes significant, the generative model underestimates
+    true occupations
+  - When the PSF varies spatially beyond the calibrated average, local deconvolution
+    residuals increase and fidelity degrades
+  - When the neighborhood truncation is too small, long-range PSF tails are unmodeled
+    and reconstruction is biased
 sources:
 - id: ARXIV-1006.3799
   title: Single-atom-resolved fluorescence imaging of an atomic Mott insulator
@@ -174,6 +199,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

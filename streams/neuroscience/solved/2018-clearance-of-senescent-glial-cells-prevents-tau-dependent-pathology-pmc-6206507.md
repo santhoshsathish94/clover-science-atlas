@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-6206507
 kind: solved_problem
-title: Clearance of senescent glial cells prevents tau-dependent pathology and cognitive decline
+title: Clearance of senescent glial cells prevents tau-dependent pathology and cognitive
+  decline
 year: 2018
 streams:
 - neuroscience
@@ -12,151 +13,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 009d20978cf59332fab51ffd59032732a4f3522d9b40f4f129da9b3539f1e2be
-one_sentence_insight: Selectively killing p16Ink4a-positive senescent astrocytes and microglia in tauopathy
-  mice prevents tau hyperphosphorylation, tangle formation, and cognitive decline.
-the_trick: A transgene (INK-ATTAC) is crossed onto the PS19 tauopathy background so that every p16Ink4a-expressing
-  senescent cell carries a caspase-8/FKBP fusion protein; biweekly AP20187 injections dimerize the fusion
-  and trigger apoptosis exclusively in those cells, leaving healthy neurons and non-senescent glia untouched.
-  This removes the extracellular SASP signal that drives tau hyperphosphorylation without altering transgene-driven
-  tau expression, proving causation rather than correlation.
-counterfactual: Without senescent-cell clearance, vehicle-treated PS19;ATTAC mice show 2–3 fold gliosis
-  induction, elevated soluble and insoluble phospho-tau, neurofibrillary tangle deposition, dentate gyrus
-  thinning, and progressive short-term memory loss. The hyperphosphorylation signal from senescent glia
-  remains unopposed and tau pathology proceeds unchecked.
+one_sentence_insight: Selectively killing p16Ink4a-positive senescent astrocytes and
+  microglia in tauopathy mice prevents tau hyperphosphorylation, tangle formation,
+  and cognitive decline.
+the_trick: A transgene (INK-ATTAC) is crossed onto the PS19 tauopathy background so
+  that every p16Ink4a-expressing senescent cell carries a caspase-8/FKBP fusion protein;
+  biweekly AP20187 injections dimerize the fusion and trigger apoptosis exclusively
+  in those cells, leaving healthy neurons and non-senescent glia untouched. This removes
+  the extracellular SASP signal that drives tau hyperphosphorylation without altering
+  transgene-driven tau expression, proving causation rather than correlation.
+counterfactual: Without senescent-cell clearance, vehicle-treated PS19;ATTAC mice
+  show 2–3 fold gliosis induction, elevated soluble and insoluble phospho-tau, neurofibrillary
+  tangle deposition, dentate gyrus thinning, and progressive short-term memory loss.
+  The hyperphosphorylation signal from senescent glia remains unopposed and tau pathology
+  proceeds unchecked.
 enabling_conditions:
-- INK-ATTAC transgene restricts caspase-8 activation to p16Ink4a-positive cells only, providing cell-selective
-  ablation in vivo
-- AP20187 is a cell-permeable dimerizer that does not harm non-senescent glia or neurons (confirmed by
-  TUNEL and proliferation assays)
-- PS19 model provides a defined tauopathy context where senescent glia reliably accumulate starting at
-  4 months in hippocampus
-- Total tau expression is fixed by the transgene, making phospho-tau/total-tau ratio a clean readout of
-  signaling-driven modification
-- ABT263 (navitoclax) provides a pharmacological senolytic that recapitulates genetic clearance in wild-type
-  PS19 mice without the transgene
+- INK-ATTAC transgene restricts caspase-8 activation to p16Ink4a-positive cells only,
+  providing cell-selective ablation in vivo
+- AP20187 is a cell-permeable dimerizer that does not harm non-senescent glia or neurons
+  (confirmed by TUNEL and proliferation assays)
+- PS19 model provides a defined tauopathy context where senescent glia reliably accumulate
+  starting at 4 months in hippocampus
+- Total tau expression is fixed by the transgene, making phospho-tau/total-tau ratio
+  a clean readout of signaling-driven modification
+- ABT263 (navitoclax) provides a pharmacological senolytic that recapitulates genetic
+  clearance in wild-type PS19 mice without the transgene
 problem_structure:
-  objects: A population of glial cells (astrocytes, microglia) undergoing senescence in brain tissue;
-    a pool of tau protein expressed from a transgene; a set of phosphorylation sites on tau (S202/T205,
-    T231, S396); a secretory phenotype (SASP) of cytokines and growth factors released by senescent cells.
-  unknown: Whether senescent glial cells causally drive tau hyperphosphorylation and neurodegeneration,
-    or merely co-occur as bystanders of aging; specifically, whether removing senescent cells reduces
-    the phospho-tau/total-tau ratio and rescues structural and behavioral outcomes.
-  constraints: Ablation must be restricted to p16Ink4a-positive cells to avoid confounding results by
-    killing healthy neurons or non-senescent glia; tau expression level is fixed by the PS19 transgene
-    and cannot be modulated, so any change in phospho-tau must reflect altered signaling rather than altered
-    expression; senescence markers must be identified at cell-type resolution before ablation can be targeted.
-  objective: Establish a causal link between senescent glial cells and tau-dependent pathology by demonstrating
-    that selective senolysis reduces phospho-tau fraction, prevents NFT deposition, preserves neuron density,
-    and rescues cognitive performance.
-  regime: Aged rodent brain (4+ months) in a monogenic aggressive tauopathy model (PS19, mutant human
-    MAPT P301S under prion promoter); hippocampus-first pathology spreading to neocortex; C57BL/6 background,
-    both sexes.
-  invariants: Total soluble tau protein level is invariant across treatment conditions (fixed by transgene
-    expression); non-senescent glial cell viability is invariant under AP20187 treatment; the identity
-    of senescent cell types (astrocytes and microglia, never neurons) is invariant across the disease
-    course.
+  objects: A population of glial cells (astrocytes, microglia) undergoing senescence
+    in brain tissue; a pool of tau protein expressed from a transgene; a set of phosphorylation
+    sites on tau (S202/T205, T231, S396); a secretory phenotype (SASP) of cytokines
+    and growth factors released by senescent cells.
+  unknown: Whether senescent glial cells causally drive tau hyperphosphorylation and
+    neurodegeneration, or merely co-occur as bystanders of aging; specifically, whether
+    removing senescent cells reduces the phospho-tau/total-tau ratio and rescues structural
+    and behavioral outcomes.
+  constraints: Ablation must be restricted to p16Ink4a-positive cells to avoid confounding
+    results by killing healthy neurons or non-senescent glia; tau expression level
+    is fixed by the PS19 transgene and cannot be modulated, so any change in phospho-tau
+    must reflect altered signaling rather than altered expression; senescence markers
+    must be identified at cell-type resolution before ablation can be targeted.
+  objective: Establish a causal link between senescent glial cells and tau-dependent
+    pathology by demonstrating that selective senolysis reduces phospho-tau fraction,
+    prevents NFT deposition, preserves neuron density, and rescues cognitive performance.
+  regime: Aged rodent brain (4+ months) in a monogenic aggressive tauopathy model
+    (PS19, mutant human MAPT P301S under prion promoter); hippocampus-first pathology
+    spreading to neocortex; C57BL/6 background, both sexes.
+  invariants: Total soluble tau protein level is invariant across treatment conditions
+    (fixed by transgene expression); non-senescent glial cell viability is invariant
+    under AP20187 treatment; the identity of senescent cell types (astrocytes and
+    microglia, never neurons) is invariant across the disease course.
 failed_attempts:
-- approach: Observational identification of senescence markers in post-mortem neurodegenerative tissue
+- approach: Observational identification of senescence markers in post-mortem neurodegenerative
+    tissue
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Senescence markers were detected in patient tissue but no tool existed to selectively
-    eliminate senescent cells in the living brain, making it impossible to distinguish whether senescent
-    cells were drivers or passengers of tau pathology.
+  why_it_failed: Senescence markers were detected in patient tissue but no tool existed
+    to selectively eliminate senescent cells in the living brain, making it impossible
+    to distinguish whether senescent cells were drivers or passengers of tau pathology.
   span: s:002
 - approach: Non-selective glial or cellular ablation approaches
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without cell-type-resolved senolytic clearance, killing all glia or all cells indiscriminately
-    confounded results by removing both senescent and healthy cells, preventing attribution of any rescue
-    effect specifically to senescent-cell removal.
+  why_it_failed: Without cell-type-resolved senolytic clearance, killing all glia
+    or all cells indiscriminately confounded results by removing both senescent and
+    healthy cells, preventing attribution of any rescue effect specifically to senescent-cell
+    removal.
   span: s:005
-- approach: Cell-type identification of which glial populations become senescent in the brain
+- approach: Cell-type identification of which glial populations become senescent in
+    the brain
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior work could not resolve whether neurons, astrocytes, or microglia were the senescent
-    population in neurodegenerative contexts, requiring the combination of SA-β-Gal staining, transmission
-    electron microscopy, and FACS sorting to finally identify astrocytes and microglia as the senescent
-    cell types.
+  why_it_failed: Prior work could not resolve whether neurons, astrocytes, or microglia
+    were the senescent population in neurodegenerative contexts, requiring the combination
+    of SA-β-Gal staining, transmission electron microscopy, and FACS sorting to finally
+    identify astrocytes and microglia as the senescent cell types.
   span: s:005
 operator_interface:
   requires:
-  - A cell population exhibiting a unique surface or promoter marker distinguishing it from healthy neighbors
-  - A pharmacological dimerizer that activates a genetically encoded effector only in marker-positive
-    cells
-  - A downstream pathological readout that is signal-dependent (not merely expression-level) so that clearance
-    effect is distinguishable from baseline
+  - A cell population exhibiting a unique surface or promoter marker distinguishing
+    it from healthy neighbors
+  - A pharmacological dimerizer that activates a genetically encoded effector only
+    in marker-positive cells
+  - A downstream pathological readout that is signal-dependent (not merely expression-level)
+    so that clearance effect is distinguishable from baseline
   produces:
-  - Selective elimination of marker-positive cells with zero measurable collateral damage to marker-negative
-    cells
-  - Causal attribution of a downstream pathological signal to the eliminated population (demonstrated
-    by signal reduction with invariant total substrate)
+  - Selective elimination of marker-positive cells with zero measurable collateral
+    damage to marker-negative cells
+  - Causal attribution of a downstream pathological signal to the eliminated population
+    (demonstrated by signal reduction with invariant total substrate)
   conflicts_with:
-  - When the pathological signal is driven by intrinsic cell-autonomous mechanisms rather than extracellular
-    signaling from the target population, clearance will not reduce the signal
-  - When marker expression is heterogeneous within the target population, subpopulations lacking the marker
-    escape clearance and sustain the pathology
+  - When the pathological signal is driven by intrinsic cell-autonomous mechanisms
+    rather than extracellular signaling from the target population, clearance will
+    not reduce the signal
+  - When marker expression is heterogeneous within the target population, subpopulations
+    lacking the marker escape clearance and sustain the pathology
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Genetically encode a conditional effector under a promoter exclusive to a target subpopulation,
-    then administer a small-molecule dimerizer to selectively eliminate only that subpopulation, thereby
-    converting a correlational association into a causal intervention while leaving all non-target elements
-    intact.
+  abstract_form: 'Genetically encode a conditional effector under a promoter exclusive
+    to a target subpopulation, then administer a small-molecule dimerizer to selectively
+    eliminate only that subpopulation, thereby converting a correlational association
+    into a causal intervention while leaving all non-target elements intact.
 
     '
-  before_state: 'A system in which a specific subpopulation accumulates alongside a pathological signal,
-    but no tool exists to selectively remove the subpopulation without damaging the rest of the system,
-    leaving causation indeterminate.
+  before_state: 'A system in which a specific subpopulation accumulates alongside
+    a pathological signal, but no tool exists to selectively remove the subpopulation
+    without damaging the rest of the system, leaving causation indeterminate.
 
     '
-  obstacle: 'The target subpopulation lacks a pharmacological handle that distinguishes it from healthy
-    neighbors; any indiscriminate perturbation confounds the causal test by also removing non-target elements
-    that may independently contribute to or mitigate the pathology.
+  obstacle: 'The target subpopulation lacks a pharmacological handle that distinguishes
+    it from healthy neighbors; any indiscriminate perturbation confounds the causal
+    test by also removing non-target elements that may independently contribute to
+    or mitigate the pathology.
 
     '
-  transformation: '(1) Transgenically express a pro-apoptotic effector (e.g., caspase-8/FKBP fusion) under
-    a promoter active only in the target subpopulation. (2) Administer a dimerizer molecule that activates
-    the effector exclusively in cells expressing the transgene, triggering selective apoptosis of the
-    target subpopulation. (3) Measure the downstream pathological signal and a total-substrate invariant
-    to confirm that the signal reduction is attributable to removal of the target subpopulation''s contribution
-    rather than global suppression.
+  transformation: '(1) Transgenically express a pro-apoptotic effector (e.g., caspase-8/FKBP
+    fusion) under a promoter active only in the target subpopulation. (2) Administer
+    a dimerizer molecule that activates the effector exclusively in cells expressing
+    the transgene, triggering selective apoptosis of the target subpopulation. (3)
+    Measure the downstream pathological signal and a total-substrate invariant to
+    confirm that the signal reduction is attributable to removal of the target subpopulation''s
+    contribution rather than global suppression.
 
     '
-  invariant_exploited: 'Promoter specificity acts as a binary filter: the effector is expressed if and
-    only if the target promoter is active, creating a clean partition between target and non-target cells.
-    The total-substrate invariant (e.g., total protein level unchanged by transgene expression) provides
-    an algebraic control that isolates the post-translational or signaling component of the pathology
-    from the expression component.
+  invariant_exploited: 'Promoter specificity acts as a binary filter: the effector
+    is expressed if and only if the target promoter is active, creating a clean partition
+    between target and non-target cells. The total-substrate invariant (e.g., total
+    protein level unchanged by transgene expression) provides an algebraic control
+    that isolates the post-translational or signaling component of the pathology from
+    the expression component.
 
     '
-  cost_paid: 'Requires generation of a double-transgenic organism (promoter-driver × effector), which
-    is time-consuming and model-organism-specific. The dimerizer must be shown to be inert in non-target
-    cells (validated by in vitro TUNEL and in vivo proliferation assays). The approach is limited to subpopulations
-    expressing a single, well-characterized promoter marker; cells using alternative senescence or activation
-    markers escape clearance.
+  cost_paid: 'Requires generation of a double-transgenic organism (promoter-driver
+    × effector), which is time-consuming and model-organism-specific. The dimerizer
+    must be shown to be inert in non-target cells (validated by in vitro TUNEL and
+    in vivo proliferation assays). The approach is limited to subpopulations expressing
+    a single, well-characterized promoter marker; cells using alternative senescence
+    or activation markers escape clearance.
 
     '
   preconditions:
-  - The target subpopulation must express a unique, well-characterized promoter or surface marker absent
-    from healthy cells in the system
-  - A dimerizer or ligand must exist that activates the encoded effector with negligible off-target activity
-  - The downstream pathological readout must be signal-dependent (post-translational modification, secreted
-    factor activity) rather than purely expression-level, so that clearance effect is separable from baseline
-    substrate levels
-  - The system must be amenable to genetic engineering (transgenesis) or an equivalent pharmacological
-    senolytic must be available
+  - The target subpopulation must express a unique, well-characterized promoter or
+    surface marker absent from healthy cells in the system
+  - A dimerizer or ligand must exist that activates the encoded effector with negligible
+    off-target activity
+  - The downstream pathological readout must be signal-dependent (post-translational
+    modification, secreted factor activity) rather than purely expression-level, so
+    that clearance effect is separable from baseline substrate levels
+  - The system must be amenable to genetic engineering (transgenesis) or an equivalent
+    pharmacological senolytic must be available
   failure_modes:
-  - If the target subpopulation is molecularly heterogeneous (some cells lack the driver promoter), those
-    cells survive and sustain the pathology, producing a partial or null rescue
-  - If the pathological signal is cell-autonomous to the target population (intrinsic to each cell rather
-    than driven by extracellular signaling from the population), removing the population removes the signal
-    trivially but does not reveal a secreted-factor mechanism
-  - If the dimerizer triggers unintended immune or inflammatory responses, confounding readouts of gliosis
-    or neurodegeneration that are independent of the targeted clearance
-  - If the promoter becomes active in non-target cells under disease conditions (promoter leakiness),
-    the intervention loses specificity and causes collateral damage
+  - If the target subpopulation is molecularly heterogeneous (some cells lack the
+    driver promoter), those cells survive and sustain the pathology, producing a partial
+    or null rescue
+  - If the pathological signal is cell-autonomous to the target population (intrinsic
+    to each cell rather than driven by extracellular signaling from the population),
+    removing the population removes the signal trivially but does not reveal a secreted-factor
+    mechanism
+  - If the dimerizer triggers unintended immune or inflammatory responses, confounding
+    readouts of gliosis or neurodegeneration that are independent of the targeted
+    clearance
+  - If the promoter becomes active in non-target cells under disease conditions (promoter
+    leakiness), the intervention loses specificity and causes collateral damage
 sources:
 - id: PMC-6206507
-  title: Clearance of senescent glial cells prevents tau-dependent pathology and cognitive decline
+  title: Clearance of senescent glial cells prevents tau-dependent pathology and cognitive
+    decline
   url: https://doi.org/10.1038/s41586-018-0543-y
 solves:
 - P-clearance-of-senescent-glial-cells-prevents-tau-dependen
@@ -199,6 +220,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

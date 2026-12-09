@@ -12,132 +12,148 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: bb9d3068e3e4336ac44d538cc709287d288e402d13fd08d451abc8f8ca674b7e
-one_sentence_insight: An α-fluorine on a nitrile template forces a conformational switch that redirects
-  palladium from the electronically favored ortho C–H bond to a distal meta C–H bond up to 11 bonds away.
-the_trick: 'Placing a fluorine atom on the carbon adjacent to the amide carbonyl in the template backbone
-  induces a conformational flip: the carbonyl group rotates away from the ortho C–H bond, freeing the
-  nitrile to reach the meta position instead. Pairing this pre-biased template with the bulky, electron-rich
-  Ac-Gly-OH ligand amplifies the conformational preference roughly 23-fold, pushing meta-selectivity from
-  20% to 92% for tetrahydroquinolines and up to 99% for anilines.'
-counterfactual: Without the α-fluorine conformational bias, even the optimized Ac-Gly-OH ligand cannot
-  rescue meta-selectivity—the gem-dimethyl template T4 retains 91% ortho-selectivity under identical conditions,
-  proving that template conformation is a prerequisite and ligand tuning alone is insufficient.
+one_sentence_insight: An α-fluorine on a nitrile template forces a conformational
+  switch that redirects palladium from the electronically favored ortho C–H bond to
+  a distal meta C–H bond up to 11 bonds away.
+the_trick: 'Placing a fluorine atom on the carbon adjacent to the amide carbonyl in
+  the template backbone induces a conformational flip: the carbonyl group rotates
+  away from the ortho C–H bond, freeing the nitrile to reach the meta position instead.
+  Pairing this pre-biased template with the bulky, electron-rich Ac-Gly-OH ligand
+  amplifies the conformational preference roughly 23-fold, pushing meta-selectivity
+  from 20% to 92% for tetrahydroquinolines and up to 99% for anilines.'
+counterfactual: Without the α-fluorine conformational bias, even the optimized Ac-Gly-OH
+  ligand cannot rescue meta-selectivity—the gem-dimethyl template T4 retains 91% ortho-selectivity
+  under identical conditions, proving that template conformation is a prerequisite
+  and ligand tuning alone is insufficient.
 enabling_conditions:
-- α-Fluorine substituent on the template backbone adjacent to the amide carbonyl to enforce a non-ortho
-  conformation
-- Bulky electron-rich Ac-Gly-OH ligand to amplify the conformational bias into high meta-selectivity
+- α-Fluorine substituent on the template backbone adjacent to the amide carbonyl to
+  enforce a non-ortho conformation
+- Bulky electron-rich Ac-Gly-OH ligand to amplify the conformational bias into high
+  meta-selectivity
 - Nitrile moiety positioned at the correct reach to contact the distal meta C–H bond
 - Amide linkage for reversible template attachment and subsequent deprotection
 problem_structure:
-  objects: Amine-containing aromatic substrates (tetrahydroquinolines, anilines, benzylamines, 2-phenylpyrrolidines,
-    2-phenylpiperidines, dihydrobenzoxazines) bearing a removable nitrile-containing template attached
-    via amide linkage, and a Pd(II) catalyst with tunable ligand environment.
-  unknown: Which C–H bond position (ortho vs. meta vs. para) the palladium center selectively activates
-    for downstream functionalization (olefination or acetoxylation).
-  constraints: C–H bonds in a given molecule have only subtle intrinsic reactivity differences; amines
-    carry a strong electronic bias toward ortho/para positions; cyclometalation is limited to 5–6 bonds
-    from the directing group; distal meta C–H bonds (7+ bonds away) are geometrically inaccessible through
-    standard metallacyclic intermediates due to ring strain.
-  objective: Maximize meta-selectivity (meta:ortho ratio) for C–H functionalization at a distal position
-    (C7 of tetrahydroquinoline or meta position of aniline) by controlling template conformation and ligand
-    identity.
-  regime: Catalytic Pd(II)-mediated C–H activation of N-containing heterocycles and anilines at ambient
-    to moderate temperatures, spanning two distinct redox manifolds (Pd(II)/Pd(0) for olefination and
-    Pd(II)/Pd(IV) for acetoxylation).
-  invariants: The nitrile coordinating group remains bound to Pd throughout the catalytic cycle; the template
-    is covalently attached via a cleavable amide bond; the α-fluorine conformational bias operates independently
-    of the catalytic manifold (olefination vs. acetoxylation).
+  objects: Amine-containing aromatic substrates (tetrahydroquinolines, anilines, benzylamines,
+    2-phenylpyrrolidines, 2-phenylpiperidines, dihydrobenzoxazines) bearing a removable
+    nitrile-containing template attached via amide linkage, and a Pd(II) catalyst
+    with tunable ligand environment.
+  unknown: Which C–H bond position (ortho vs. meta vs. para) the palladium center
+    selectively activates for downstream functionalization (olefination or acetoxylation).
+  constraints: C–H bonds in a given molecule have only subtle intrinsic reactivity
+    differences; amines carry a strong electronic bias toward ortho/para positions;
+    cyclometalation is limited to 5–6 bonds from the directing group; distal meta
+    C–H bonds (7+ bonds away) are geometrically inaccessible through standard metallacyclic
+    intermediates due to ring strain.
+  objective: Maximize meta-selectivity (meta:ortho ratio) for C–H functionalization
+    at a distal position (C7 of tetrahydroquinoline or meta position of aniline) by
+    controlling template conformation and ligand identity.
+  regime: Catalytic Pd(II)-mediated C–H activation of N-containing heterocycles and
+    anilines at ambient to moderate temperatures, spanning two distinct redox manifolds
+    (Pd(II)/Pd(0) for olefination and Pd(II)/Pd(IV) for acetoxylation).
+  invariants: The nitrile coordinating group remains bound to Pd throughout the catalytic
+    cycle; the template is covalently attached via a cleavable amide bond; the α-fluorine
+    conformational bias operates independently of the catalytic manifold (olefination
+    vs. acetoxylation).
 failed_attempts:
 - approach: End-on 2-aminobenzonitrile template (2012) applied to tetrahydroquinolines
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The prior template relied on a specific conjugation geometry suited for hydrocinnamic
-    acid substrates that does not translate to amine substrates like tetrahydroquinolines, yielding either
-    no product or intractable mixtures of positional isomers.
+  why_it_failed: The prior template relied on a specific conjugation geometry suited
+    for hydrocinnamic acid substrates that does not translate to amine substrates
+    like tetrahydroquinolines, yielding either no product or intractable mixtures
+    of positional isomers.
   span: s:006
 - approach: Simple nitrile templates T1–T3 attached to tetrahydroquinoline
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Templates T1 and T2 lacked conformational rigidity while T3 was too short to reach the
-    target C–H bond, and the amide linkage favored ortho-C–H activation—an established reactivity mode
-    for anilide-type substrates—locking in the wrong conformation.
+  why_it_failed: Templates T1 and T2 lacked conformational rigidity while T3 was too
+    short to reach the target C–H bond, and the amide linkage favored ortho-C–H activation—an
+    established reactivity mode for anilide-type substrates—locking in the wrong conformation.
   span: s:007
 - approach: Non-fluorinated templates T4 and T5 with optimized Ac-Gly-OH ligand
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: X-ray crystal structures confirmed that templates without fluorine substitution had their
-    carbonyl group perfectly oriented toward the ortho position; adding the Ac-Gly-OH ligand to these
-    poorly biased templates did not improve selectivity, showing that ligand tuning alone could not overcome
-    a fundamentally wrong template conformation.
+  why_it_failed: X-ray crystal structures confirmed that templates without fluorine
+    substitution had their carbonyl group perfectly oriented toward the ortho position;
+    adding the Ac-Gly-OH ligand to these poorly biased templates did not improve selectivity,
+    showing that ligand tuning alone could not overcome a fundamentally wrong template
+    conformation.
   span: s:008
 operator_interface:
   requires:
-  - A substrate bearing a reactive handle that can be covalently linked to a removable template via a
-    conformationally switchable tether
-  - A catalytic center that must engage a specific site at a defined topological distance (≥5 bonds) from
-    the attachment point
-  - At least two competing reactive sites distinguishable by steric or electronic asymmetry
+  - A substrate bearing a reactive handle that can be covalently linked to a removable
+    template via a conformationally switchable tether
+  - A catalytic center that must engage a specific site at a defined topological distance
+    (≥5 bonds) from the attachment point
+  - At least two competing reactive sites distinguishable by steric or electronic
+    asymmetry
   produces:
-  - A conformationally pre-biased template-substrate conjugate that redirects a catalytic center to a
-    distal target site with high site-selectivity (≥90%)
-  - A removable template that can be cleaved post-functionalization to yield the site-selectively modified
-    product
+  - A conformationally pre-biased template-substrate conjugate that redirects a catalytic
+    center to a distal target site with high site-selectivity (≥90%)
+  - A removable template that can be cleaved post-functionalization to yield the site-selectively
+    modified product
   conflicts_with:
-  - Substrates where the target site is sterically occluded by existing substituents (selectivity drops
-    to ~78:22)
-  - Catalytic manifolds where the conformational bias is the sole selectivity determinant and the template
-    lacks sufficient intrinsic bias (selectivity drops to ~46%)
+  - Substrates where the target site is sterically occluded by existing substituents
+    (selectivity drops to ~78:22)
+  - Catalytic manifolds where the conformational bias is the sole selectivity determinant
+    and the template lacks sufficient intrinsic bias (selectivity drops to ~46%)
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A deliberately designed molecular template with a conformation-switching substituent
-    is attached to a substrate to re-route a catalytic center from its intrinsically preferred site to
-    a distal target site by exploiting steric and conformational asymmetry, then amplified by a secondary
-    tuning element.
+  abstract_form: 'A deliberately designed molecular template with a conformation-switching
+    substituent is attached to a substrate to re-route a catalytic center from its
+    intrinsically preferred site to a distal target site by exploiting steric and
+    conformational asymmetry, then amplified by a secondary tuning element.
 
     '
-  before_state: 'A substrate with multiple nearly equivalent reactive sites, where a catalytic center''s
-    intrinsic electronic and geometric preference drives reaction at the nearest or most electronically
-    activated site, yielding poor discrimination among distal sites.
+  before_state: 'A substrate with multiple nearly equivalent reactive sites, where
+    a catalytic center''s intrinsic electronic and geometric preference drives reaction
+    at the nearest or most electronically activated site, yielding poor discrimination
+    among distal sites.
 
     '
-  obstacle: 'The catalytic center''s default trajectory to the nearest reactive site is kinetically and
-    thermodynamically favored; extending reach to a distal site requires overcoming both topological distance
-    (strained intermediates) and intrinsic electronic bias toward proximal sites, which cannot be resolved
-    by catalyst tuning alone.
+  obstacle: 'The catalytic center''s default trajectory to the nearest reactive site
+    is kinetically and thermodynamically favored; extending reach to a distal site
+    requires overcoming both topological distance (strained intermediates) and intrinsic
+    electronic bias toward proximal sites, which cannot be resolved by catalyst tuning
+    alone.
 
     '
-  transformation: 'Attach a template bearing a conformation-directing substituent (e.g., an α-fluorine)
-    to the substrate via a reversible linkage; the substituent forces the template backbone into a non-default
-    conformation that orients the catalytic tether away from the proximal site and toward the distal target;
-    pair with a secondary steric/electronic modifier (e.g., bulky ligand) that amplifies the conformational
-    bias by preferentially engaging the less-hindered distal site.
+  transformation: 'Attach a template bearing a conformation-directing substituent
+    (e.g., an α-fluorine) to the substrate via a reversible linkage; the substituent
+    forces the template backbone into a non-default conformation that orients the
+    catalytic tether away from the proximal site and toward the distal target; pair
+    with a secondary steric/electronic modifier (e.g., bulky ligand) that amplifies
+    the conformational bias by preferentially engaging the less-hindered distal site.
 
     '
-  invariant_exploited: 'Conformational pre-organization: a single steric substituent on the template backbone
-    shifts the Boltzmann-weighted conformational ensemble so that the catalytic tether''s accessible volume
-    is redirected from the proximal to the distal site, creating a geometric bias that the catalytic center
-    can then amplify through differential steric/electronic discrimination.
+  invariant_exploited: 'Conformational pre-organization: a single steric substituent
+    on the template backbone shifts the Boltzmann-weighted conformational ensemble
+    so that the catalytic tether''s accessible volume is redirected from the proximal
+    to the distal site, creating a geometric bias that the catalytic center can then
+    amplify through differential steric/electronic discrimination.
 
     '
-  cost_paid: 'Two extra synthetic steps (template installation via acylation and post-reaction deprotection);
-    the conformational bias is substrate-class-dependent and may require empirical template redesign for
-    new topologies; steric occlusion at the target site by existing substituents degrades selectivity.
+  cost_paid: 'Two extra synthetic steps (template installation via acylation and post-reaction
+    deprotection); the conformational bias is substrate-class-dependent and may require
+    empirical template redesign for new topologies; steric occlusion at the target
+    site by existing substituents degrades selectivity.
 
     '
   preconditions:
-  - The substrate must possess a covalently attachable reactive handle (e.g., amine, hydroxyl) for template
-    installation
-  - The target distal site must be topologically reachable by the template tether without prohibitive
-    ring strain in the metallacyclic transition state
-  - The target site must be distinguishable from competing sites by at least one steric or electronic
-    asymmetry that the secondary modifier can exploit
+  - The substrate must possess a covalently attachable reactive handle (e.g., amine,
+    hydroxyl) for template installation
+  - The target distal site must be topologically reachable by the template tether
+    without prohibitive ring strain in the metallacyclic transition state
+  - The target site must be distinguishable from competing sites by at least one steric
+    or electronic asymmetry that the secondary modifier can exploit
   failure_modes:
-  - Steric occlusion at the target site by existing substituents reduces selectivity (e.g., 78:22 when
-    adjacent position is substituted)
-  - Templates lacking the conformation-directing substituent retain the default conformation pointing
-    toward the proximal site, yielding negligible distal selectivity even with the secondary modifier
-  - Electron-poor substrates may suffer reduced yields in certain catalytic manifolds due to slowed oxidative
-    addition or electrophilic palladation steps
+  - Steric occlusion at the target site by existing substituents reduces selectivity
+    (e.g., 78:22 when adjacent position is substituted)
+  - Templates lacking the conformation-directing substituent retain the default conformation
+    pointing toward the proximal site, yielding negligible distal selectivity even
+    with the secondary modifier
+  - Electron-poor substrates may suffer reduced yields in certain catalytic manifolds
+    due to slowed oxidative addition or electrophilic palladation steps
 sources:
 - id: PMC-3980735
   title: Conformation-induced remote meta-C–H activation of amines
@@ -181,6 +197,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

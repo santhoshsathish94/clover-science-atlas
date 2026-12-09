@@ -12,174 +12,208 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: dc315f0026add3136580ff3bd1769b49dc91564b19f0df934535efcb1eae87bd
-one_sentence_insight: JUNO's 20-kton detector at 52.5 km resolves solar-atmospheric neutrino oscillation
-  interference, yielding the world's most precise mixing-angle and mass-splitting measurements from 59
-  days of data.
-the_trick: Position the detector at 52.5 km—near the first solar oscillation maximum—so the slow solar
-  oscillation and fast atmospheric oscillation produce maximal spectral distortion through their interference
-  pattern. Then achieve 3% energy resolution at 1 MeV in a 20-kton liquid-scintillator detector (17,596
-  large PMTs giving ~1785 photoelectrons/MeV) to resolve the fine oscillation wiggles that encode both
-  parameters simultaneously.
-counterfactual: Without the 52.5 km baseline optimized for solar-maximum interference, or without sub-percent
-  energy resolution at this detector scale, the fine spectral distortions encoding both oscillation parameters
-  would be washed out and JUNO could not determine the neutrino mass ordering.
+one_sentence_insight: JUNO's 20-kton detector at 52.5 km resolves solar-atmospheric
+  neutrino oscillation interference, yielding the world's most precise mixing-angle
+  and mass-splitting measurements from 59 days of data.
+the_trick: Position the detector at 52.5 km—near the first solar oscillation maximum—so
+  the slow solar oscillation and fast atmospheric oscillation produce maximal spectral
+  distortion through their interference pattern. Then achieve 3% energy resolution
+  at 1 MeV in a 20-kton liquid-scintillator detector (17,596 large PMTs giving ~1785
+  photoelectrons/MeV) to resolve the fine oscillation wiggles that encode both parameters
+  simultaneously.
+counterfactual: Without the 52.5 km baseline optimized for solar-maximum interference,
+  or without sub-percent energy resolution at this detector scale, the fine spectral
+  distortions encoding both oscillation parameters would be washed out and JUNO could
+  not determine the neutrino mass ordering.
 enabling_conditions:
-- 20-kton liquid-scintillator target mass providing sufficient statistics (2379 IBD candidates in 59.1
-  days)
-- 78% PMT geometrical coverage (17,596 20-inch + 25,587 3-inch) achieving ~1785 p.e./MeV and 3% energy
-  resolution at 1 MeV
-- 52.5 km baseline equidistant from all reactor cores, sitting near the first solar oscillation maximum
-- Extensive multi-source calibration program controlling energy scale to 0.5% overall uncertainty
-- Spatio-temporal IBD coincidence with 16.5 m fiducial volume, muon veto (>99.9% efficiency), and spallation-neutron
-  veto
+- 20-kton liquid-scintillator target mass providing sufficient statistics (2379 IBD
+  candidates in 59.1 days)
+- 78% PMT geometrical coverage (17,596 20-inch + 25,587 3-inch) achieving ~1785 p.e./MeV
+  and 3% energy resolution at 1 MeV
+- 52.5 km baseline equidistant from all reactor cores, sitting near the first solar
+  oscillation maximum
+- Extensive multi-source calibration program controlling energy scale to 0.5% overall
+  uncertainty
+- Spatio-temporal IBD coincidence with 16.5 m fiducial volume, muon veto (>99.9% efficiency),
+  and spallation-neutron veto
 problem_structure:
-  objects: Electron antineutrino survival probability P_ee as a function of prompt positron energy E,
-    parameterized by two mixing angles (θ12, θ13) and two mass-squared splittings (Δm²21, Δm²31), with
-    matter effects and reactor flux normalization as nuisance parameters.
-  unknown: The solar oscillation parameters sin²θ12 and Δm²21 (and ultimately the neutrino mass ordering
-    sign of Δm²31), extracted simultaneously from the spectral shape of detected antineutrinos.
-  constraints: Reactor antineutrino flux carries 1.2% normalization uncertainty from Daya Bay reference
-    spectrum; detector energy scale must be controlled to sub-percent precision; backgrounds from 9Li/8He
-    (34% rate uncertainty), geoneutrinos (1.1–2.4 events/day), and world reactor antineutrinos (1.26 events/day)
-    contaminate the signal; scintillator non-linearity (Birks quenching + Cherenkov) and PMT charge reconstruction
-    introduce instrumental non-linearity.
-  objective: Minimize χ² (Combined Neyman–Pearson statistic) between the measured prompt-energy spectrum
-    and the predicted spectrum incorporating oscillation probabilities, detector response, and constrained
-    backgrounds, to extract oscillation parameters at highest precision.
-  regime: 52.5 km baseline at 1–6 MeV antineutrino energies where the solar oscillation length (~60 km
-    at 4 MeV) is comparable to the baseline (near first maximum) and the atmospheric oscillation length
-    (~2 km) is far shorter, producing a fast modulation on the slow envelope.
-  invariants: Total lepton number in the IBD channel; unitarity of the 3×3 PMNS mixing matrix; energy-scale
-    calibration consistency across independent methods (AmC sources, Po samples, spallation neutrons,
-    antineutrino self-calibration) all agreeing within 0.5%.
+  objects: Electron antineutrino survival probability P_ee as a function of prompt
+    positron energy E, parameterized by two mixing angles (θ12, θ13) and two mass-squared
+    splittings (Δm²21, Δm²31), with matter effects and reactor flux normalization
+    as nuisance parameters.
+  unknown: The solar oscillation parameters sin²θ12 and Δm²21 (and ultimately the
+    neutrino mass ordering sign of Δm²31), extracted simultaneously from the spectral
+    shape of detected antineutrinos.
+  constraints: Reactor antineutrino flux carries 1.2% normalization uncertainty from
+    Daya Bay reference spectrum; detector energy scale must be controlled to sub-percent
+    precision; backgrounds from 9Li/8He (34% rate uncertainty), geoneutrinos (1.1–2.4
+    events/day), and world reactor antineutrinos (1.26 events/day) contaminate the
+    signal; scintillator non-linearity (Birks quenching + Cherenkov) and PMT charge
+    reconstruction introduce instrumental non-linearity.
+  objective: Minimize χ² (Combined Neyman–Pearson statistic) between the measured
+    prompt-energy spectrum and the predicted spectrum incorporating oscillation probabilities,
+    detector response, and constrained backgrounds, to extract oscillation parameters
+    at highest precision.
+  regime: 52.5 km baseline at 1–6 MeV antineutrino energies where the solar oscillation
+    length (~60 km at 4 MeV) is comparable to the baseline (near first maximum) and
+    the atmospheric oscillation length (~2 km) is far shorter, producing a fast modulation
+    on the slow envelope.
+  invariants: Total lepton number in the IBD channel; unitarity of the 3×3 PMNS mixing
+    matrix; energy-scale calibration consistency across independent methods (AmC sources,
+    Po samples, spallation neutrons, antineutrino self-calibration) all agreeing within
+    0.5%.
 failed_attempts:
-- approach: Prior reactor experiments (KamLAND, Daya Bay) measuring oscillation parameters without resolving
-    fine spectral interference
+- approach: Prior reactor experiments (KamLAND, Daya Bay) measuring oscillation parameters
+    without resolving fine spectral interference
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: KamLAND and Daya Bay achieved useful precision on Δm²21 (2.5%) and sin²θ12 (4.6%) but
-    their detector energy resolution and baseline geometry could not resolve the fine spectral interference
-    pattern between solar and atmospheric oscillation frequencies needed for neutrino mass ordering determination.
+  why_it_failed: KamLAND and Daya Bay achieved useful precision on Δm²21 (2.5%) and
+    sin²θ12 (4.6%) but their detector energy resolution and baseline geometry could
+    not resolve the fine spectral interference pattern between solar and atmospheric
+    oscillation frequencies needed for neutrino mass ordering determination.
   span: s:005
-- approach: Large liquid-scintillator detectors with conventional light collection for reactor antineutrino
-    spectroscopy
+- approach: Large liquid-scintillator detectors with conventional light collection
+    for reactor antineutrino spectroscopy
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Large liquid-scintillator detectors historically suffered from poor light collection
-    and energy resolution, making it impossible to distinguish energy bins finer than the oscillation
-    wavelength required to resolve the spectral wiggles encoding both oscillation parameters.
+  why_it_failed: Large liquid-scintillator detectors historically suffered from poor
+    light collection and energy resolution, making it impossible to distinguish energy
+    bins finer than the oscillation wavelength required to resolve the spectral wiggles
+    encoding both oscillation parameters.
   span: s:009
 - approach: Reactor antineutrino flux prediction without Daya Bay near-detector calibration
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The reactor antineutrino flux prediction carries a 1.2% uncertainty from the Daya Bay
-    reference spectrum alone, and without sub-percent control of the detector energy scale—requiring calibration
-    of scintillator non-linearity from Birks quenching, Cherenkov emission, and PMT charge reconstruction—flux
-    and oscillation parameters become confounded.
+  why_it_failed: The reactor antineutrino flux prediction carries a 1.2% uncertainty
+    from the Daya Bay reference spectrum alone, and without sub-percent control of
+    the detector energy scale—requiring calibration of scintillator non-linearity
+    from Birks quenching, Cherenkov emission, and PMT charge reconstruction—flux and
+    oscillation parameters become confounded.
   span: s:015
 operator_interface:
   requires:
-  - A measurable signal whose spectral frequency content is finer than the detector energy resolution
-  - A baseline or path length tuned so that multiple oscillation (or interference) frequencies produce
-    maximal spectral distortion
-  - Sub-percent control of the energy-scale response function across the full signal energy range
-  - Sufficient detector mass or integration time to accumulate statistics exceeding background by a quantifiable
-    margin
-  - Known or externally constrained nuisance-parameter priors (e.g., flux normalization, background rates)
+  - A measurable signal whose spectral frequency content is finer than the detector
+    energy resolution
+  - A baseline or path length tuned so that multiple oscillation (or interference)
+    frequencies produce maximal spectral distortion
+  - Sub-percent control of the energy-scale response function across the full signal
+    energy range
+  - Sufficient detector mass or integration time to accumulate statistics exceeding
+    background by a quantifiable margin
+  - Known or externally constrained nuisance-parameter priors (e.g., flux normalization,
+    background rates)
   produces:
-  - Simultaneous extraction of multiple coupled parameters from a single spectral observable via their
-    distinct interference signatures
-  - Quantified parameter uncertainties propagated through a statistically rigorous fit (e.g., Combined
-    Neyman-Pearson chi-squared)
-  - A forward-model prediction validated against data across independent analysis variants
+  - Simultaneous extraction of multiple coupled parameters from a single spectral
+    observable via their distinct interference signatures
+  - Quantified parameter uncertainties propagated through a statistically rigorous
+    fit (e.g., Combined Neyman-Pearson chi-squared)
+  - A forward-model prediction validated against data across independent analysis
+    variants
   conflicts_with:
-  - When the detector energy resolution is coarser than the spectral fringe spacing, the interference
-    pattern is washed out and parameters become degenerate
-  - When the baseline is far from any oscillation maximum, the signal amplitude drops below background
-    and sensitivity vanishes
-  - When the energy-scale systematic uncertainty exceeds the spectral feature width, the fit becomes uninformative
+  - When the detector energy resolution is coarser than the spectral fringe spacing,
+    the interference pattern is washed out and parameters become degenerate
+  - When the baseline is far from any oscillation maximum, the signal amplitude drops
+    below background and sensitivity vanishes
+  - When the energy-scale systematic uncertainty exceeds the spectral feature width,
+    the fit becomes uninformative
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'Tune a propagation or path-length parameter so that two or more distinct frequency components
-    of a
+  abstract_form: 'Tune a propagation or path-length parameter so that two or more
+    distinct frequency components of a
 
-    superposition signal produce maximal constructive/destructive interference in a measured spectrum,
-    then
+    superposition signal produce maximal constructive/destructive interference in
+    a measured spectrum, then
 
-    achieve sub-feature-resolution in the measurement apparatus to disentangle and simultaneously extract
+    achieve sub-feature-resolution in the measurement apparatus to disentangle and
+    simultaneously extract
 
     all contributing parameters from the interference pattern.
 
     '
-  before_state: 'A multi-parameter signal model with coupled frequencies whose spectral features are narrower
-    than the
+  before_state: 'A multi-parameter signal model with coupled frequencies whose spectral
+    features are narrower than the
 
-    measurement apparatus resolution; parameters are individually degenerate and cannot be separated from
+    measurement apparatus resolution; parameters are individually degenerate and cannot
+    be separated from
 
     a single observable.
 
     '
-  obstacle: 'The measurement apparatus energy (or spatial) resolution is coarser than the spectral fringe
-    spacing,
+  obstacle: 'The measurement apparatus energy (or spatial) resolution is coarser than
+    the spectral fringe spacing,
 
-    and systematic uncertainties in the response function exceed the width of the interference features,
+    and systematic uncertainties in the response function exceed the width of the
+    interference features,
 
     washing out the discriminating signal.
 
     '
-  transformation: '(1) Optimize the propagation/baseline parameter to a point of maximal interference
-    between the slow and
+  transformation: '(1) Optimize the propagation/baseline parameter to a point of maximal
+    interference between the slow and
 
-    fast frequency components. (2) Scale the detector mass and photodetection efficiency to achieve
+    fast frequency components. (2) Scale the detector mass and photodetection efficiency
+    to achieve
 
-    sub-feature-resolution in the measured spectrum. (3) Deploy a multi-source calibration program to
+    sub-feature-resolution in the measured spectrum. (3) Deploy a multi-source calibration
+    program to
 
-    constrain the response function and its non-linearity to sub-percent precision. (4) Apply coincidence
+    constrain the response function and its non-linearity to sub-percent precision.
+    (4) Apply coincidence
 
-    tagging, fiducial-volume, and veto cuts to suppress backgrounds below the signal. (5) Fit the full
+    tagging, fiducial-volume, and veto cuts to suppress backgrounds below the signal.
+    (5) Fit the full
 
-    spectral model with nuisance-parameter marginalization to simultaneously extract all coupled parameters.
+    spectral model with nuisance-parameter marginalization to simultaneously extract
+    all coupled parameters.
 
     '
-  invariant_exploited: 'The interference of two oscillation frequencies with a fixed ratio (determined
-    by the ratio of mass-squared
+  invariant_exploited: 'The interference of two oscillation frequencies with a fixed
+    ratio (determined by the ratio of mass-squared
 
-    splittings) produces a spectral modulation whose envelope shape is uniquely sensitive to the parameter
+    splittings) produces a spectral modulation whose envelope shape is uniquely sensitive
+    to the parameter
 
-    combination encoding the ordering of the frequencies—exploiting the algebraic structure of superposed
+    combination encoding the ordering of the frequencies—exploiting the algebraic
+    structure of superposed
 
     sinusoids at incommensurate frequencies to break degeneracy.
 
     '
-  cost_paid: 'Enormous detector mass (20 kton) and photodetector count (43,000+ PMTs) to achieve ~1785
-    p.e./MeV;
+  cost_paid: 'Enormous detector mass (20 kton) and photodetector count (43,000+ PMTs)
+    to achieve ~1785 p.e./MeV;
 
-    extensive multi-source calibration campaign; 59.1 days of data for initial statistics; dominant
+    extensive multi-source calibration campaign; 59.1 days of data for initial statistics;
+    dominant
 
-    1.2% external flux-model uncertainty propagated as a systematic; background rate uncertainties of
+    1.2% external flux-model uncertainty propagated as a systematic; background rate
+    uncertainties of
 
     20–40% on individual components requiring data-driven constraints.
 
     '
   preconditions:
-  - The signal must contain at least two frequency components whose ratio is fixed by the underlying parameters
-  - The propagation distance (or equivalent tuning parameter) must be settable to a regime of maximal
-    interference
-  - The detector response function must be calibratable to sub-feature-width precision using independent
-    sources
-  - Background sources must be identifiable and constrainable to below the signal level in the region
-    of interest
-  - An external reference measurement must exist to anchor the dominant systematic uncertainty (e.g.,
-    flux normalization)
+  - The signal must contain at least two frequency components whose ratio is fixed
+    by the underlying parameters
+  - The propagation distance (or equivalent tuning parameter) must be settable to
+    a regime of maximal interference
+  - The detector response function must be calibratable to sub-feature-width precision
+    using independent sources
+  - Background sources must be identifiable and constrainable to below the signal
+    level in the region of interest
+  - An external reference measurement must exist to anchor the dominant systematic
+    uncertainty (e.g., flux normalization)
   failure_modes:
-  - If the baseline is detuned from the interference maximum, the fast-frequency modulation amplitude
-    drops below background and the parameter degeneracy is not broken
-  - If the energy resolution degrades beyond the fringe spacing (e.g., due to light-collection loss or
-    calibration drift), the spectral features are smeared and parameters become unresolvable
-  - If the dominant external systematic uncertainty (e.g., flux model) exceeds the spectral feature amplitude,
-    the fit is dominated by systematic error and statistical precision is wasted
-  - If background components grow faster than signal (e.g., at larger detector volume without proportional
-    shielding), the signal-to-background ratio degrades below the threshold for parameter extraction
+  - If the baseline is detuned from the interference maximum, the fast-frequency modulation
+    amplitude drops below background and the parameter degeneracy is not broken
+  - If the energy resolution degrades beyond the fringe spacing (e.g., due to light-collection
+    loss or calibration drift), the spectral features are smeared and parameters become
+    unresolvable
+  - If the dominant external systematic uncertainty (e.g., flux model) exceeds the
+    spectral feature amplitude, the fit is dominated by systematic error and statistical
+    precision is wasted
+  - If background components grow faster than signal (e.g., at larger detector volume
+    without proportional shielding), the signal-to-background ratio degrades below
+    the threshold for parameter extraction
 sources:
 - id: ARXIV-2511.14593
   title: Measurement of reactor neutrino oscillation with the first JUNO data
@@ -228,6 +262,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,122 +12,139 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 3740411ce6205da48b46958059321749df627d84ed20bcf9ca45e85e22ab5f99
-one_sentence_insight: Louvain can produce internally disconnected communities because bridge nodes leave
-  without repair, and iterating makes it worse.
-the_trick: 'Insert a refinement phase between local moving and aggregation: after Louvain-style local
-  moves yield partition P, split P into a refined partition Q by merging only well-connected nodes within
-  each community of P, using randomised selection (parameter θ) to avoid premature convergence. Build
-  the aggregate network from Q so disconnected fragments become separate nodes, but seed the aggregate''s
+one_sentence_insight: Louvain can produce internally disconnected communities because
+  bridge nodes leave without repair, and iterating makes it worse.
+the_trick: 'Insert a refinement phase between local moving and aggregation: after
+  Louvain-style local moves yield partition P, split P into a refined partition Q
+  by merging only well-connected nodes within each community of P, using randomised
+  selection (parameter θ) to avoid premature convergence. Build the aggregate network
+  from Q so disconnected fragments become separate nodes, but seed the aggregate''s
   initial partition from P to preserve quality headroom.'
-counterfactual: Without the refinement phase, bridge nodes depart their community and leave internally
-  disconnected fragments that no subsequent local move will fix, because the remaining nodes are still
-  locally optimally assigned and have no incentive to move.
+counterfactual: Without the refinement phase, bridge nodes depart their community
+  and leave internally disconnected fragments that no subsequent local move will fix,
+  because the remaining nodes are still locally optimally assigned and have no incentive
+  to move.
 enabling_conditions:
-- A quality function (CPM or modularity) whose gain can be evaluated per-node for connectivity checks
-  during refinement
-- Randomised node assignment with tunable parameter θ > 0 during refinement to broaden partition exploration
-  without decreasing quality
-- Ability to construct two distinct partitions (P for seeding, Q for aggregation) from the same iteration
-  step
-- Fast queue-based local move procedure that revisits only nodes whose neighbourhood changed, enabling
-  10–100× speedup
+- A quality function (CPM or modularity) whose gain can be evaluated per-node for
+  connectivity checks during refinement
+- Randomised node assignment with tunable parameter θ > 0 during refinement to broaden
+  partition exploration without decreasing quality
+- Ability to construct two distinct partitions (P for seeding, Q for aggregation)
+  from the same iteration step
+- Fast queue-based local move procedure that revisits only nodes whose neighbourhood
+  changed, enabling 10–100× speedup
 problem_structure:
-  objects: Undirected weighted graphs (complex networks) with nodes, edges, and a partition assigning
-    each node to exactly one community. Quality functions (modularity or CPM) score partitions.
-  unknown: A partition of nodes into communities that maximises a quality function while guaranteeing
-    every community is internally connected and uniformly dense (subpartition γ-dense).
-  constraints: Each node belongs to exactly one community. Quality function must not decrease during moves.
-    Communities must be internally connected—no fragment reachable only through external nodes. Resolution
-    parameter γ controls community granularity.
-  objective: Maximise modularity or CPM quality while guaranteeing all communities are uniformly γ-dense
-    and subset optimal at convergence.
-  regime: Finite large-scale networks (thousands to millions of nodes) typical of real-world graphs; convergence
-    regime after repeated stable iterations.
-  invariants: Node count is conserved across aggregation steps. Quality function value is non-decreasing
-    across iterations. After a stable iteration, no single node can improve quality by moving, and all
-    communities are subpartition γ-dense.
+  objects: Undirected weighted graphs (complex networks) with nodes, edges, and a
+    partition assigning each node to exactly one community. Quality functions (modularity
+    or CPM) score partitions.
+  unknown: A partition of nodes into communities that maximises a quality function
+    while guaranteeing every community is internally connected and uniformly dense
+    (subpartition γ-dense).
+  constraints: Each node belongs to exactly one community. Quality function must not
+    decrease during moves. Communities must be internally connected—no fragment reachable
+    only through external nodes. Resolution parameter γ controls community granularity.
+  objective: Maximise modularity or CPM quality while guaranteeing all communities
+    are uniformly γ-dense and subset optimal at convergence.
+  regime: Finite large-scale networks (thousands to millions of nodes) typical of
+    real-world graphs; convergence regime after repeated stable iterations.
+  invariants: Node count is conserved across aggregation steps. Quality function value
+    is non-decreasing across iterations. After a stable iteration, no single node
+    can improve quality by moving, and all communities are subpartition γ-dense.
 failed_attempts:
 - approach: Louvain algorithm (local moving + aggregation without refinement)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Bridge nodes can be moved to a different community, disconnecting their old community
-    into fragments that no subsequent local move will repair because the remaining nodes are still locally
-    optimally assigned, and Louvain has no mechanism for detecting or repairing such disconnections.
+  why_it_failed: Bridge nodes can be moved to a different community, disconnecting
+    their old community into fragments that no subsequent local move will repair because
+    the remaining nodes are still locally optimally assigned, and Louvain has no mechanism
+    for detecting or repairing such disconnections.
   span: s:011
 - approach: Iterating Louvain (re-running from previous partition to improve quality)
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Each new iteration moves more bridge nodes, creating fresh badly connected communities,
-    so iterating aggravates the disconnection problem rather than solving it—disconnected communities
-    on DBLP jump to 16% after multiple iterations.
+  why_it_failed: Each new iteration moves more bridge nodes, creating fresh badly
+    connected communities, so iterating aggravates the disconnection problem rather
+    than solving it—disconnected communities on DBLP jump to 16% after multiple iterations.
   span: s:017
 - approach: Post-hoc splitting of disconnected components
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Simply splitting disconnected components after the fact addresses only the extreme case
-    of full disconnection and misses the broader problem of arbitrarily badly connected communities that
-    are connected but poorly structured internally.
+  why_it_failed: Simply splitting disconnected components after the fact addresses
+    only the extreme case of full disconnection and misses the broader problem of
+    arbitrarily badly connected communities that are connected but poorly structured
+    internally.
   span: s:018
 operator_interface:
   requires:
-  - A quality function (e.g., modularity or CPM) defined on pairwise node assignments with a tunable resolution
-    parameter
-  - A graph or weighted network representable as an adjacency structure with node-level edge weights
+  - A quality function (e.g., modularity or CPM) defined on pairwise node assignments
+    with a tunable resolution parameter
+  - A graph or weighted network representable as an adjacency structure with node-level
+    edge weights
   - A parameter θ ∈ [0.0005, 0.1] controlling randomised refinement exploration
   produces:
-  - A partition where every community is internally connected (zero disconnected communities at convergence)
+  - A partition where every community is internally connected (zero disconnected communities
+    at convergence)
   - Uniform γ-density and subset optimality guarantees after repeated stable iterations
-  - A refined partition Q strictly at least as good in quality as the unrefined partition P
+  - A refined partition Q strictly at least as good in quality as the unrefined partition
+    P
   conflicts_with:
-  - Quality functions with severe degeneracy where distinct partitions yield near-identical quality scores,
-    making refinement gains negligible
-  - Single-iteration use on hard partition landscapes where refinement alone does not yet guarantee uniform
-    density
+  - Quality functions with severe degeneracy where distinct partitions yield near-identical
+    quality scores, making refinement gains negligible
+  - Single-iteration use on hard partition landscapes where refinement alone does
+    not yet guarantee uniform density
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Insert a constrained refinement phase between local-move optimization and coarse-graining
-    aggregation in an iterative partitioning scheme, so that sub-components failing an internal connectivity
-    criterion are split before aggregation, preventing their silent re-merging.
+  abstract_form: 'Insert a constrained refinement phase between local-move optimization
+    and coarse-graining aggregation in an iterative partitioning scheme, so that sub-components
+    failing an internal connectivity criterion are split before aggregation, preventing
+    their silent re-merging.
 
     '
-  before_state: 'A partition P of a system into groups, produced by greedy local moves that optimize a
-    quality function, where some groups may contain internally disconnected fragments held together only
-    by a single bridging element.
+  before_state: 'A partition P of a system into groups, produced by greedy local moves
+    that optimize a quality function, where some groups may contain internally disconnected
+    fragments held together only by a single bridging element.
 
     '
-  obstacle: 'A single bridging element can be reassigned by local moves, leaving behind fragments that
-    are each locally optimal in isolation but globally disconnected; no subsequent local move can detect
-    or repair this because each fragment''s nodes individually satisfy the local optimality condition.
+  obstacle: 'A single bridging element can be reassigned by local moves, leaving behind
+    fragments that are each locally optimal in isolation but globally disconnected;
+    no subsequent local move can detect or repair this because each fragment''s nodes
+    individually satisfy the local optimality condition.
 
     '
-  transformation: 'After local moves yield partition P, run a refinement phase that starts from singletons
-    and merges nodes only within each community of P, subject to a connectivity threshold and randomised
-    selection (parameter θ) to avoid premature convergence, producing refined partition Q. Build the aggregate
-    (coarse-grained) system from Q so disconnected fragments become separate entities, but seed the aggregate''s
-    initial partition from P to preserve search diversity.
+  transformation: 'After local moves yield partition P, run a refinement phase that
+    starts from singletons and merges nodes only within each community of P, subject
+    to a connectivity threshold and randomised selection (parameter θ) to avoid premature
+    convergence, producing refined partition Q. Build the aggregate (coarse-grained)
+    system from Q so disconnected fragments become separate entities, but seed the
+    aggregate''s initial partition from P to preserve search diversity.
 
     '
-  invariant_exploited: 'The quality function''s additivity over communities: splitting a community into
-    sub-communities changes the global quality by a computable local delta, allowing connectivity-constrained
-    merges to be verified without global recomputation.
+  invariant_exploited: 'The quality function''s additivity over communities: splitting
+    a community into sub-communities changes the global quality by a computable local
+    delta, allowing connectivity-constrained merges to be verified without global
+    recomputation.
 
     '
-  cost_paid: 'An additional refinement pass per iteration (linear in nodes within each community); a tunable
-    randomness parameter θ whose mis-setting degrades quality; first-iteration results may initially show
-    more badly connected communities than the unrefined baseline before convergence.
+  cost_paid: 'An additional refinement pass per iteration (linear in nodes within
+    each community); a tunable randomness parameter θ whose mis-setting degrades quality;
+    first-iteration results may initially show more badly connected communities than
+    the unrefined baseline before convergence.
 
     '
   preconditions:
-  - A decomposable quality function whose contribution is additive over community assignments
-  - A notion of internal connectivity or density threshold applicable within each community
-  - Randomised selection parameter θ set within the empirically validated range [0.0005, 0.1]
+  - A decomposable quality function whose contribution is additive over community
+    assignments
+  - A notion of internal connectivity or density threshold applicable within each
+    community
+  - Randomised selection parameter θ set within the empirically validated range [0.0005,
+    0.1]
   failure_modes:
-  - On easy partition landscapes (low inter-community mixing), quality gains over the unrefined baseline
-    are negligible due to quality-function degeneracy
-  - At convergence after only a single iteration, uniform density is not yet guaranteed—only subpartition
-    density holds
-  - Extreme θ values (outside [0.0005, 0.1]) cause either premature convergence (θ too small) or excessive
-    fragmentation (θ too large)
+  - On easy partition landscapes (low inter-community mixing), quality gains over
+    the unrefined baseline are negligible due to quality-function degeneracy
+  - At convergence after only a single iteration, uniform density is not yet guaranteed—only
+    subpartition density holds
+  - Extreme θ values (outside [0.0005, 0.1]) cause either premature convergence (θ
+    too small) or excessive fragmentation (θ too large)
 sources:
 - id: PMC-6435756
   title: 'From Louvain to Leiden: guaranteeing well-connected communities'
@@ -173,6 +190,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

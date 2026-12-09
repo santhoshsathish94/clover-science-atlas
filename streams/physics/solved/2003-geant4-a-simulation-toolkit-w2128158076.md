@@ -12,158 +12,178 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d40ace8fa29ac995a514310a199a2ac5afde99dc8bac680dff0a5313504d88b1
-one_sentence_insight: Geant4 replaced opaque monolithic simulation codes with a modular object-oriented
-  architecture that lets users swap physics models, geometry kernels, and tracking algorithms at runtime
-  without recompilation.
-the_trick: The core mechanism is the strict separation of abstract process interfaces (e.g., G4VProcess,
-  G4VCrossSectionDataSet) from concrete physics implementations, so any cross-section model or geometry
-  kernel can be substituted at runtime. A Chain of Responsibility pattern stacks cross-section data sets
-  in FILO order, each queried via IsApplicable before delegating to GetCrossSection, enabling layered
-  physics without monolithic rewrites. This is reinforced by a "Russian dolls" layered framework for hadronic
-  physics and five user Action hook classes that customize behavior at run, event, track, and step stages
-  without touching the core kernel.
-counterfactual: Without the modular OO separation, the project would have devolved into an unmanageable
-  monolith similar to its predecessors, unable to simultaneously serve high-energy physics, medical imaging,
-  and space physics. A distributed global collaboration of physicists and software engineers across CERN,
-  SLAC, and TRIUMF would have been impossible to sustain, and the software would have suffered quality
+one_sentence_insight: Geant4 replaced opaque monolithic simulation codes with a modular
+  object-oriented architecture that lets users swap physics models, geometry kernels,
+  and tracking algorithms at runtime without recompilation.
+the_trick: The core mechanism is the strict separation of abstract process interfaces
+  (e.g., G4VProcess, G4VCrossSectionDataSet) from concrete physics implementations,
+  so any cross-section model or geometry kernel can be substituted at runtime. A Chain
+  of Responsibility pattern stacks cross-section data sets in FILO order, each queried
+  via IsApplicable before delegating to GetCrossSection, enabling layered physics
+  without monolithic rewrites. This is reinforced by a "Russian dolls" layered framework
+  for hadronic physics and five user Action hook classes that customize behavior at
+  run, event, track, and step stages without touching the core kernel.
+counterfactual: Without the modular OO separation, the project would have devolved
+  into an unmanageable monolith similar to its predecessors, unable to simultaneously
+  serve high-energy physics, medical imaging, and space physics. A distributed global
+  collaboration of physicists and software engineers across CERN, SLAC, and TRIUMF
+  would have been impossible to sustain, and the software would have suffered quality
   degradation from uncoordinated contributions.
 enabling_conditions:
-- C++ object-oriented language providing polymorphism, inheritance, and runtime dispatch for physics model
-  substitution
-- Rigorous OOA/OOD methodology (Booch method) decomposing the system into independently refinable parts
-  with logical and physical models
-- A Memorandum of Understanding governing a worldwide collaboration with defined Contribution Units to
-  measure manpower and expertise
-- ISO-15504-aligned Software Process Improvement program with dedicated Testing and Quality Assurance
-  working group
-- Abstract interface contracts (G4VProcess, G4VCrossSectionDataSet) that decouple physics logic from tracking
-  and geometry kernels
-- Voxelisation optimization for Constructive Solid Geometry navigation in flat CAD-typical geometries
-  to address CPU bottlenecks
+- C++ object-oriented language providing polymorphism, inheritance, and runtime dispatch
+  for physics model substitution
+- Rigorous OOA/OOD methodology (Booch method) decomposing the system into independently
+  refinable parts with logical and physical models
+- A Memorandum of Understanding governing a worldwide collaboration with defined Contribution
+  Units to measure manpower and expertise
+- ISO-15504-aligned Software Process Improvement program with dedicated Testing and
+  Quality Assurance working group
+- Abstract interface contracts (G4VProcess, G4VCrossSectionDataSet) that decouple
+  physics logic from tracking and geometry kernels
+- Voxelisation optimization for Constructive Solid Geometry navigation in flat CAD-typical
+  geometries to address CPU bottlenecks
 problem_structure:
-  objects: Particles (electrons, hadrons, muons, photons, optical photons) traversing matter across energies
-    from 250 eV to the TeV range, interacting via electromagnetic, hadronic, and optical processes within
-    complex detector geometries.
-  unknown: The complete set of physics process models, cross-section parameterizations, and geometry navigation
-    algorithms that jointly and accurately simulate particle-matter interactions across the full energy
-    spectrum for arbitrary detector configurations.
-  constraints: Physics models must span an enormous energy range (250 eV to TeV) with different dominant
-    processes at each scale. The system must support diverse applications (high-energy physics, medical
-    imaging, space physics) simultaneously. Development resources are globally dispersed across multiple
-    institutions with varying expertise. Performance must remain competitive with legacy monolithic codes.
-  objective: Build a single, open, extensible, and maintainable simulation toolkit that serves as a comprehensive
-    repository of all known particle interactions while allowing users to inspect, customize, and extend
-    specific physics models without rewriting core components.
-  regime: Full-spectrum particle transport from sub-keV to TeV energies, covering electromagnetic showers,
-    hadronic cascades, and optical photon propagation in arbitrary detector geometries, operating at production
-    scale for large experimental collaborations.
-  invariants: Conservation of energy-momentum in each simulated interaction step. Consistency of geometry
-    navigation across all physics processes. Stability of abstract interface contracts enabling independent
-    refinement of physics models without breaking tracking or geometry logic. Reproducibility of simulation
-    results across distributed collaboration contributions.
+  objects: Particles (electrons, hadrons, muons, photons, optical photons) traversing
+    matter across energies from 250 eV to the TeV range, interacting via electromagnetic,
+    hadronic, and optical processes within complex detector geometries.
+  unknown: The complete set of physics process models, cross-section parameterizations,
+    and geometry navigation algorithms that jointly and accurately simulate particle-matter
+    interactions across the full energy spectrum for arbitrary detector configurations.
+  constraints: Physics models must span an enormous energy range (250 eV to TeV) with
+    different dominant processes at each scale. The system must support diverse applications
+    (high-energy physics, medical imaging, space physics) simultaneously. Development
+    resources are globally dispersed across multiple institutions with varying expertise.
+    Performance must remain competitive with legacy monolithic codes.
+  objective: Build a single, open, extensible, and maintainable simulation toolkit
+    that serves as a comprehensive repository of all known particle interactions while
+    allowing users to inspect, customize, and extend specific physics models without
+    rewriting core components.
+  regime: Full-spectrum particle transport from sub-keV to TeV energies, covering
+    electromagnetic showers, hadronic cascades, and optical photon propagation in
+    arbitrary detector geometries, operating at production scale for large experimental
+    collaborations.
+  invariants: Conservation of energy-momentum in each simulated interaction step.
+    Consistency of geometry navigation across all physics processes. Stability of
+    abstract interface contracts enabling independent refinement of physics models
+    without breaking tracking or geometry logic. Reproducibility of simulation results
+    across distributed collaboration contributions.
 failed_attempts:
-- approach: Monolithic legacy simulation packages with opaque, encapsulated physics logic
+- approach: Monolithic legacy simulation packages with opaque, encapsulated physics
+    logic
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous simulation packages lacked openness and transparency in the design and implementation
-    of physics models, encapsulating physics logic in opaque ways that prevented users from customizing
-    or swapping specific interaction models for their applications, making it impossible to adapt the
-    simulation for different application domains or incorporate new physics data without rewriting core
-    components.
+  why_it_failed: Previous simulation packages lacked openness and transparency in
+    the design and implementation of physics models, encapsulating physics logic in
+    opaque ways that prevented users from customizing or swapping specific interaction
+    models for their applications, making it impossible to adapt the simulation for
+    different application domains or incorporate new physics data without rewriting
+    core components.
   span: s:008
-- approach: Centralized monolithic development by a single group or tightly coupled team
+- approach: Centralized monolithic development by a single group or tightly coupled
+    team
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The dispersed nature of the high-energy physics community meant that a monolithic development
-    approach was unsustainable; without a standardized software process and an object-oriented architecture
-    allowing independent refinement of smaller parts, the software suffered quality degradation and could
-    not integrate diverse contributions from institutions like CERN, SLAC, and TRIUMF.
+  why_it_failed: The dispersed nature of the high-energy physics community meant that
+    a monolithic development approach was unsustainable; without a standardized software
+    process and an object-oriented architecture allowing independent refinement of
+    smaller parts, the software suffered quality degradation and could not integrate
+    diverse contributions from institutions like CERN, SLAC, and TRIUMF.
   span: s:018
 - approach: Black-box cross-section calculations hidden in compiled binaries
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The black-box nature of previous tools prevented the necessary scientific scrutiny of
-    cross-section calculations and parameterizations, making it impossible for the community to validate,
-    refine, or replace specific physics models with better data or alternative theoretical approaches.
+  why_it_failed: The black-box nature of previous tools prevented the necessary scientific
+    scrutiny of cross-section calculations and parameterizations, making it impossible
+    for the community to validate, refine, or replace specific physics models with
+    better data or alternative theoretical approaches.
   span: s:008
 operator_interface:
   requires:
-  - A monolithic or opaque system whose behavior must be decomposed into independently swappable components
-    behind abstract interfaces
-  - A well-defined set of heterogeneous sub-problems spanning different scales or regimes that share a
-    common dispatch protocol
-  - A governance or coordination structure (e.g., contribution accounting) enabling distributed maintenance
-    of independently developed components
+  - A monolithic or opaque system whose behavior must be decomposed into independently
+    swappable components behind abstract interfaces
+  - A well-defined set of heterogeneous sub-problems spanning different scales or
+    regimes that share a common dispatch protocol
+  - A governance or coordination structure (e.g., contribution accounting) enabling
+    distributed maintenance of independently developed components
   produces:
-  - A modular system in which any concrete implementation can be substituted at runtime without recompilation
-    or modification of upstream consumers
-  - A layered stack of applicability predicates that selects the most specific valid handler for each
-    input regime, with guaranteed fallback
-  - A composable architecture where new sub-problem solvers can be added by implementing the abstract
-    interface without altering existing components
+  - A modular system in which any concrete implementation can be substituted at runtime
+    without recompilation or modification of upstream consumers
+  - A layered stack of applicability predicates that selects the most specific valid
+    handler for each input regime, with guaranteed fallback
+  - A composable architecture where new sub-problem solvers can be added by implementing
+    the abstract interface without altering existing components
   conflicts_with:
-  - When sub-problems are tightly coupled such that swapping one component invalidates assumptions in
-    others, the interface boundary becomes a source of inconsistency rather than isolation
-  - When the number of regimes or sub-problems is small and homogeneous, the overhead of abstraction exceeds
-    the cost of a monolithic implementation
-  - When the dispatch predicate space is incomplete or ambiguous, the chain-of-responsibility silently
-    selects a wrong or default handler, producing unphysical or incorrect results
+  - When sub-problems are tightly coupled such that swapping one component invalidates
+    assumptions in others, the interface boundary becomes a source of inconsistency
+    rather than isolation
+  - When the number of regimes or sub-problems is small and homogeneous, the overhead
+    of abstraction exceeds the cost of a monolithic implementation
+  - When the dispatch predicate space is incomplete or ambiguous, the chain-of-responsibility
+    silently selects a wrong or default handler, producing unphysical or incorrect
+    results
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a monolithic computational system into independently swappable components
-    behind abstract interfaces, then unify them under a layered dispatch protocol (chain of applicability
-    predicates) that selects the most specific valid handler per input regime at runtime.
+  abstract_form: 'Decompose a monolithic computational system into independently swappable
+    components behind abstract interfaces, then unify them under a layered dispatch
+    protocol (chain of applicability predicates) that selects the most specific valid
+    handler per input regime at runtime.
 
     '
-  before_state: 'A single opaque monolithic system where all sub-problem logic is tightly coupled, inaccessible
-    to external inspection or substitution, and cannot be adapted to heterogeneous input regimes without
-    rewriting the entire system.
+  before_state: 'A single opaque monolithic system where all sub-problem logic is
+    tightly coupled, inaccessible to external inspection or substitution, and cannot
+    be adapted to heterogeneous input regimes without rewriting the entire system.
 
     '
-  obstacle: 'The system''s sub-problems span widely different regimes (scales, domains, parameter ranges),
-    but the monolithic design exposes no boundary at which one regime-specific solver can be replaced
-    by another without cascading breakage; distributed contributors cannot independently maintain or extend
-    any single sub-problem.
+  obstacle: 'The system''s sub-problems span widely different regimes (scales, domains,
+    parameter ranges), but the monolithic design exposes no boundary at which one
+    regime-specific solver can be replaced by another without cascading breakage;
+    distributed contributors cannot independently maintain or extend any single sub-problem.
 
     '
-  transformation: '(1) Identify natural decomposition boundaries and define abstract interfaces (pure
-    virtual contracts) for each sub-problem category. (2) Implement concrete solvers per regime behind
-    those interfaces. (3) Arrange concrete solvers in a FILO stack ordered by specificity; at runtime,
-    query each solver''s applicability predicate in stack order and delegate to the first that claims
-    the input. (4) Layer higher-level frameworks over lower-level ones (nested abstraction) so that general
-    cases are handled at upper layers and specialized cases at lower layers. (5) Expose user-facing action
-    hooks at each lifecycle stage so external code can customize behavior without modifying core logic.
+  transformation: '(1) Identify natural decomposition boundaries and define abstract
+    interfaces (pure virtual contracts) for each sub-problem category. (2) Implement
+    concrete solvers per regime behind those interfaces. (3) Arrange concrete solvers
+    in a FILO stack ordered by specificity; at runtime, query each solver''s applicability
+    predicate in stack order and delegate to the first that claims the input. (4)
+    Layer higher-level frameworks over lower-level ones (nested abstraction) so that
+    general cases are handled at upper layers and specialized cases at lower layers.
+    (5) Expose user-facing action hooks at each lifecycle stage so external code can
+    customize behavior without modifying core logic.
 
     '
-  invariant_exploited: 'The sub-problems are mutually exclusive in their applicability domains (or can
-    be ordered by specificity), so exactly one handler in the chain is the most specific valid choice
-    for any given input; this exclusivity guarantees deterministic dispatch without ambiguity.
+  invariant_exploited: 'The sub-problems are mutually exclusive in their applicability
+    domains (or can be ordered by specificity), so exactly one handler in the chain
+    is the most specific valid choice for any given input; this exclusivity guarantees
+    deterministic dispatch without ambiguity.
 
     '
-  cost_paid: '(1) Design-time cost of defining and maintaining abstract interfaces and ensuring all concrete
-    implementations conform. (2) Runtime overhead of traversing the applicability-predicate stack (typically
-    O(k) where k is stack depth). (3) Governance overhead of coordinating distributed contributions through
-    contribution accounting and integration testing. (4) Risk of silent fallback to a default handler
+  cost_paid: '(1) Design-time cost of defining and maintaining abstract interfaces
+    and ensuring all concrete implementations conform. (2) Runtime overhead of traversing
+    the applicability-predicate stack (typically O(k) where k is stack depth). (3)
+    Governance overhead of coordinating distributed contributions through contribution
+    accounting and integration testing. (4) Risk of silent fallback to a default handler
     when no specific predicate matches, requiring explicit validation.
 
     '
   preconditions:
-  - The problem domain admits a natural decomposition into sub-problems with well-defined, non-overlapping
-    (or orderable) applicability regimes
-  - Each sub-problem can be expressed as a pure interface with a clear contract (inputs, outputs, applicability
-    predicate)
-  - A distributed or modular development structure exists or can be established, with mechanisms for contribution
-    accounting and integration testing
+  - The problem domain admits a natural decomposition into sub-problems with well-defined,
+    non-overlapping (or orderable) applicability regimes
+  - Each sub-problem can be expressed as a pure interface with a clear contract (inputs,
+    outputs, applicability predicate)
+  - A distributed or modular development structure exists or can be established, with
+    mechanisms for contribution accounting and integration testing
   failure_modes:
-  - If applicability predicates are incomplete or overlapping without a defined priority order, the dispatch
-    chain selects an arbitrary or incorrect handler, yielding silently wrong results
-  - If sub-problems are tightly coupled through shared state or hidden assumptions, swapping one concrete
-    implementation behind the abstract interface breaks invariants in other components
-  - If the decomposition boundaries are drawn incorrectly (e.g., splitting along implementation convenience
-    rather than physical/regime boundaries), the interface contracts become leaky and provide no real
-    isolation benefit
-  - If no default or fallback handler exists and no predicate matches, the system fails to produce any
-    output for the uncovered input regime
+  - If applicability predicates are incomplete or overlapping without a defined priority
+    order, the dispatch chain selects an arbitrary or incorrect handler, yielding
+    silently wrong results
+  - If sub-problems are tightly coupled through shared state or hidden assumptions,
+    swapping one concrete implementation behind the abstract interface breaks invariants
+    in other components
+  - If the decomposition boundaries are drawn incorrectly (e.g., splitting along implementation
+    convenience rather than physical/regime boundaries), the interface contracts become
+    leaky and provide no real isolation benefit
+  - If no default or fallback handler exists and no predicate matches, the system
+    fails to produce any output for the uncovered input regime
 sources:
 - id: W2128158076
   title: Geant4—a simulation toolkit
@@ -210,6 +230,7 @@ provenance:
     exec_on: eng-07
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

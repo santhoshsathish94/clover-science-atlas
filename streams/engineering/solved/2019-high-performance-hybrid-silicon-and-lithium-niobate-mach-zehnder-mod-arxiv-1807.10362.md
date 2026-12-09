@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1807.10362
 kind: solved_problem
-title: High-performance hybrid silicon and lithium niobate Mach–Zehnder modulators for 100 Gbit s−1 and
-  beyond
+title: High-performance hybrid silicon and lithium niobate Mach–Zehnder modulators
+  for 100 Gbit s−1 and beyond
 year: 2019
 streams:
 - engineering
@@ -13,159 +13,178 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0e6e1eab72ec7663e7c06bab2ffda249c2f1d140510c66a885d48b758f12e35a
-one_sentence_insight: Flip-bonding a patterned thin-film lithium niobate layer onto a silicon-on-insulator
-  circuit lets each material handle only what it excels at, achieving record modulator performance in
-  one device.
-the_trick: 'The architecture partitions the modulator into two material layers: silicon handles all passive
-  light routing (grating couplers, MMI splitters, inverse tapers) where it has mature low-loss etching,
-  while a thin patterned lithium niobate film on top handles phase modulation via the Pockels effect.
-  Vertical adiabatic couplers bridge the two layers by narrowing a silicon taper from 500 nm to 80 nm
-  over 150 μm beneath a straight 1 μm-wide LN waveguide, maximizing mode overlap with the active material
-  across a ~300 nm BCB gap.'
-counterfactual: Without the hybrid split, a pure LNOI device would require complex low-loss lithographic
-  routing in lithium niobate—a harder, lossier etch—while a pure silicon modulator relying on free-carrier
-  dispersion remains intrinsically absorptive and nonlinear, degrading modulation amplitude and causing
-  signal distortion with advanced formats.
+one_sentence_insight: Flip-bonding a patterned thin-film lithium niobate layer onto
+  a silicon-on-insulator circuit lets each material handle only what it excels at,
+  achieving record modulator performance in one device.
+the_trick: 'The architecture partitions the modulator into two material layers: silicon
+  handles all passive light routing (grating couplers, MMI splitters, inverse tapers)
+  where it has mature low-loss etching, while a thin patterned lithium niobate film
+  on top handles phase modulation via the Pockels effect. Vertical adiabatic couplers
+  bridge the two layers by narrowing a silicon taper from 500 nm to 80 nm over 150
+  μm beneath a straight 1 μm-wide LN waveguide, maximizing mode overlap with the active
+  material across a ~300 nm BCB gap.'
+counterfactual: Without the hybrid split, a pure LNOI device would require complex
+  low-loss lithographic routing in lithium niobate—a harder, lossier etch—while a
+  pure silicon modulator relying on free-carrier dispersion remains intrinsically
+  absorptive and nonlinear, degrading modulation amplitude and causing signal distortion
+  with advanced formats.
 enabling_conditions:
-- BCB adhesive flip-bonding enables transfer of thin-film LN onto pre-fabricated SOI circuits without
-  damaging either layer
-- Silicon inverse tapers provide low-loss passive routing and vertical adiabatic coupling into LN with
-  high mode overlap
-- HSQ resist and argon plasma ICP etching achieve 0.98 dB/cm propagation loss in patterned LN rib waveguides
-- GSG traveling-wave electrodes with 600 nm Au provide simultaneous impedance and velocity matching above
-  70 GHz
-- Push-pull drive configuration on two LN arms doubles effective phase shift per unit voltage
+- BCB adhesive flip-bonding enables transfer of thin-film LN onto pre-fabricated SOI
+  circuits without damaging either layer
+- Silicon inverse tapers provide low-loss passive routing and vertical adiabatic coupling
+  into LN with high mode overlap
+- HSQ resist and argon plasma ICP etching achieve 0.98 dB/cm propagation loss in patterned
+  LN rib waveguides
+- GSG traveling-wave electrodes with 600 nm Au provide simultaneous impedance and
+  velocity matching above 70 GHz
+- Push-pull drive configuration on two LN arms doubles effective phase shift per unit
+  voltage
 problem_structure:
-  objects: Optical waveguides (silicon and lithium niobate), vertical adiabatic couplers, traveling-wave
-    microwave electrodes, Mach–Zehnder interferometer arms, and electro-optic phase modulators.
-  unknown: The device geometry, material stack, and electrode design that simultaneously minimize insertion
-    loss, half-wave voltage-length product, and footprint while maximizing electro-optic bandwidth and
-    modulation linearity.
-  constraints: Silicon modulation via free-carrier dispersion is intrinsically absorptive and nonlinear;
-    LN etching is difficult for complex passive circuits; BCB bonding gap (~300 nm) limits mode overlap;
-    electrode velocity matching constrains microwave-optical interaction length; CMOS-foundry compatibility
-    restricts exotic materials.
-  objective: Minimize VπL and insertion loss while maximizing 3-dB EO bandwidth and extinction ratio,
-    subject to a compact footprint compatible with photonic integrated circuit scaling.
-  regime: Single-channel optical interconnect at 100+ Gbit/s line rates, millimeter-scale device footprint,
-    frequencies up to and beyond 70 GHz, CMOS-compatible fabrication.
-  invariants: Total optical path loss budget (insertion loss plus propagation), impedance and velocity
-    matching along the traveling-wave electrode, mode overlap integral between silicon taper and LN waveguide,
-    and push-pull symmetry of the two LN arms.
+  objects: Optical waveguides (silicon and lithium niobate), vertical adiabatic couplers,
+    traveling-wave microwave electrodes, Mach–Zehnder interferometer arms, and electro-optic
+    phase modulators.
+  unknown: The device geometry, material stack, and electrode design that simultaneously
+    minimize insertion loss, half-wave voltage-length product, and footprint while
+    maximizing electro-optic bandwidth and modulation linearity.
+  constraints: Silicon modulation via free-carrier dispersion is intrinsically absorptive
+    and nonlinear; LN etching is difficult for complex passive circuits; BCB bonding
+    gap (~300 nm) limits mode overlap; electrode velocity matching constrains microwave-optical
+    interaction length; CMOS-foundry compatibility restricts exotic materials.
+  objective: Minimize VπL and insertion loss while maximizing 3-dB EO bandwidth and
+    extinction ratio, subject to a compact footprint compatible with photonic integrated
+    circuit scaling.
+  regime: Single-channel optical interconnect at 100+ Gbit/s line rates, millimeter-scale
+    device footprint, frequencies up to and beyond 70 GHz, CMOS-compatible fabrication.
+  invariants: Total optical path loss budget (insertion loss plus propagation), impedance
+    and velocity matching along the traveling-wave electrode, mode overlap integral
+    between silicon taper and LN waveguide, and push-pull symmetry of the two LN arms.
 failed_attempts:
 - approach: Pure silicon free-carrier dispersion modulators
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Free-carrier dispersion in silicon is intrinsically absorptive and nonlinear, which degrades
-    optical modulation amplitude and causes signal distortions when using advanced modulation formats,
-    making it fundamentally unsuitable for high-linearity, high-order modulation.
+  why_it_failed: Free-carrier dispersion in silicon is intrinsically absorptive and
+    nonlinear, which degrades optical modulation amplitude and causes signal distortions
+    when using advanced modulation formats, making it fundamentally unsuitable for
+    high-linearity, high-order modulation.
   span: s:003
 - approach: Silicon plasmonic modulators (Si/BTO)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Pushing bandwidth via plasmonic confinement in silicon/barium titanate devices incurs
-    very high insertion loss (e.g., 12 dB) and extremely high half-wave voltages (>40 V), trading one
-    performance metric for catastrophic degradation in others.
+  why_it_failed: Pushing bandwidth via plasmonic confinement in silicon/barium titanate
+    devices incurs very high insertion loss (e.g., 12 dB) and extremely high half-wave
+    voltages (>40 V), trading one performance metric for catastrophic degradation
+    in others.
   span: s:015
 - approach: Silicon/barium titanate hybrid modulators
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Si/BTO approaches achieve low Vπ but suffer severe propagation losses (e.g., 44 dB/cm
-    yielding 3.3 dB over just 0.75 mm) or very low bandwidth (800 MHz), breaking the simultaneous performance
-    requirements needed for practical high-speed links.
+  why_it_failed: Si/BTO approaches achieve low Vπ but suffer severe propagation losses
+    (e.g., 44 dB/cm yielding 3.3 dB over just 0.75 mm) or very low bandwidth (800
+    MHz), breaking the simultaneous performance requirements needed for practical
+    high-speed links.
   span: s:015
 - approach: Pure LNOI modulators with complex routing
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Pure lithium niobate on insulator platforms offer excellent electro-optic performance
-    but lack the mature, low-loss, CMOS-compatible passive routing that silicon provides, making compact
-    circuit integration with splitters, couplers, and tapers difficult.
+  why_it_failed: Pure lithium niobate on insulator platforms offer excellent electro-optic
+    performance but lack the mature, low-loss, CMOS-compatible passive routing that
+    silicon provides, making compact circuit integration with splitters, couplers,
+    and tapers difficult.
   span: s:004
 - approach: Prior hybrid Si/LN devices with unpatterned LN membranes
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Earlier hybrid silicon/LN devices used unpatterned LN membranes, which gave poor mode
-    overlap with the active material and inefficient use of the LN active region, limiting modulation
-    efficiency.
+  why_it_failed: Earlier hybrid silicon/LN devices used unpatterned LN membranes,
+    which gave poor mode overlap with the active material and inefficient use of the
+    LN active region, limiting modulation efficiency.
   span: s:004
 operator_interface:
   requires:
-  - A substrate whose passive signal-routing physics is low-loss and CMOS-compatible but whose active
-    modulation physics is inferior (e.g., nonlinear or absorptive)
-  - A second material whose active physics is superior but whose passive routing is lossy or difficult
-    to fabricate
-  - A bonding or transfer process that can deposit the second material as a thin film without degrading
-    the first material's pre-fabricated structures
-  - A vertical coupling geometry (adiabatic taper pair) that can transfer signal between the two layers
-    with controlled mode overlap
+  - A substrate whose passive signal-routing physics is low-loss and CMOS-compatible
+    but whose active modulation physics is inferior (e.g., nonlinear or absorptive)
+  - A second material whose active physics is superior but whose passive routing is
+    lossy or difficult to fabricate
+  - A bonding or transfer process that can deposit the second material as a thin film
+    without degrading the first material's pre-fabricated structures
+  - A vertical coupling geometry (adiabatic taper pair) that can transfer signal between
+    the two layers with controlled mode overlap
   produces:
-  - A composite device where passive routing inherits the low-loss substrate's performance and active
-    modulation inherits the superior material's physics, simultaneously satisfying both performance envelopes
-  - A design space where each layer's geometry can be independently optimized for its assigned function
-    without cross-constraining the other
+  - A composite device where passive routing inherits the low-loss substrate's performance
+    and active modulation inherits the superior material's physics, simultaneously
+    satisfying both performance envelopes
+  - A design space where each layer's geometry can be independently optimized for
+    its assigned function without cross-constraining the other
   conflicts_with:
-  - When the bonding interface introduces propagation loss or mode mismatch exceeding the gain from material
-    separation
-  - When the active material's required electrode geometry cannot be realized on the passive substrate
-    without degrading its routing performance
-  - When the two materials' fabrication temperature budgets are incompatible with pre-fabricated structures
-    on either layer
+  - When the bonding interface introduces propagation loss or mode mismatch exceeding
+    the gain from material separation
+  - When the active material's required electrode geometry cannot be realized on the
+    passive substrate without degrading its routing performance
+  - When the two materials' fabrication temperature budgets are incompatible with
+    pre-fabricated structures on either layer
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a multi-objective physical system into two sub-problems, each solved on the
-    substrate whose intrinsic physics is best suited to that sub-problem, then vertically couple the sub-problem
-    solutions through an adiabatic interface so that the composite system simultaneously satisfies all
-    individual performance envelopes.
+  abstract_form: 'Decompose a multi-objective physical system into two sub-problems,
+    each solved on the substrate whose intrinsic physics is best suited to that sub-problem,
+    then vertically couple the sub-problem solutions through an adiabatic interface
+    so that the composite system simultaneously satisfies all individual performance
+    envelopes.
 
     '
-  before_state: 'A single-material system where one material excels at passive signal transport but fails
-    at active modulation, while a second material excels at active modulation but fails at passive transport;
-    no single material satisfies all performance criteria simultaneously.
+  before_state: 'A single-material system where one material excels at passive signal
+    transport but fails at active modulation, while a second material excels at active
+    modulation but fails at passive transport; no single material satisfies all performance
+    criteria simultaneously.
 
     '
-  obstacle: 'The performance envelope of each material is fixed by its intrinsic physics — the passive-routing
-    loss floor and the active-modulation nonlinearity floor cannot be independently tuned by geometry
-    alone within a monolithic architecture.
+  obstacle: 'The performance envelope of each material is fixed by its intrinsic physics
+    — the passive-routing loss floor and the active-modulation nonlinearity floor
+    cannot be independently tuned by geometry alone within a monolithic architecture.
 
     '
-  transformation: '(1) Partition the system''s functional requirements into a passive-routing sub-problem
-    and an active-modulation sub-problem. (2) Assign each sub-problem to the material whose intrinsic
-    physics minimizes its respective performance floor. (3) Fabricate each material''s structures independently
-    on its own substrate. (4) Bond the two substrates and define a vertical adiabatic coupling region
-    that transfers signal between layers with controlled mode overlap, preserving each layer''s optimized
-    geometry.
+  transformation: '(1) Partition the system''s functional requirements into a passive-routing
+    sub-problem and an active-modulation sub-problem. (2) Assign each sub-problem
+    to the material whose intrinsic physics minimizes its respective performance floor.
+    (3) Fabricate each material''s structures independently on its own substrate.
+    (4) Bond the two substrates and define a vertical adiabatic coupling region that
+    transfers signal between layers with controlled mode overlap, preserving each
+    layer''s optimized geometry.
 
     '
-  invariant_exploited: 'Functional orthogonality of material performance envelopes: the set of figures
-    of merit where material A excels is disjoint from the set where material B excels, so no performance
-    metric is sacrificed by assigning each to its optimal material.
+  invariant_exploited: 'Functional orthogonality of material performance envelopes:
+    the set of figures of merit where material A excels is disjoint from the set where
+    material B excels, so no performance metric is sacrificed by assigning each to
+    its optimal material.
 
     '
-  cost_paid: 'Added fabrication complexity from the bonding and thinning steps; a finite vertical coupling
-    loss at the inter-layer interface (mitigated by adiabatic taper design); a fixed inter-layer gap that
-    constrains coupling bandwidth and alignment tolerance.
+  cost_paid: 'Added fabrication complexity from the bonding and thinning steps; a
+    finite vertical coupling loss at the inter-layer interface (mitigated by adiabatic
+    taper design); a fixed inter-layer gap that constrains coupling bandwidth and
+    alignment tolerance.
 
     '
   preconditions:
-  - Two materials exist whose performance optima are on disjoint sets of figures of merit
-  - A bonding or transfer process exists that preserves the pre-fabricated structures on at least one
-    substrate
-  - A vertical coupling geometry can achieve sufficient mode overlap between the two layers over the required
-    bandwidth
-  - The active material can be patterned into simple straight waveguides (not requiring complex routing
-    in the hard-to-process material)
+  - Two materials exist whose performance optima are on disjoint sets of figures of
+    merit
+  - A bonding or transfer process exists that preserves the pre-fabricated structures
+    on at least one substrate
+  - A vertical coupling geometry can achieve sufficient mode overlap between the two
+    layers over the required bandwidth
+  - The active material can be patterned into simple straight waveguides (not requiring
+    complex routing in the hard-to-process material)
   failure_modes:
-  - If the bonding interface introduces excess loss or scattering that exceeds the gain from material
-    separation, the composite underperforms either monolithic option
-  - If the active material's electrode design requires geometries incompatible with the passive substrate's
-    routing density, the two functions cannot be independently optimized
-  - If the vertical coupling region is too short for adiabaticity, mode mismatch causes wavelength-dependent
-    loss and bandwidth narrowing
-  - If thermal budget mismatch during fabrication degrades pre-patterned structures on either layer
+  - If the bonding interface introduces excess loss or scattering that exceeds the
+    gain from material separation, the composite underperforms either monolithic option
+  - If the active material's electrode design requires geometries incompatible with
+    the passive substrate's routing density, the two functions cannot be independently
+    optimized
+  - If the vertical coupling region is too short for adiabaticity, mode mismatch causes
+    wavelength-dependent loss and bandwidth narrowing
+  - If thermal budget mismatch during fabrication degrades pre-patterned structures
+    on either layer
 sources:
 - id: ARXIV-1807.10362
-  title: High-performance hybrid silicon and lithium niobate Mach–Zehnder modulators for 100 Gbit s−1
-    and beyond
+  title: High-performance hybrid silicon and lithium niobate Mach–Zehnder modulators
+    for 100 Gbit s−1 and beyond
   url: https://doi.org/10.1038/s41566-019-0378-6
 solves:
 - P-high-performance-hybrid-silicon-and-lithium-niobate-mach
@@ -209,6 +228,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

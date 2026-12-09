@@ -12,156 +12,172 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: e12d2ca255dedf558ec2ca8addc474dd61f9d277322a91c7bc59e5d0a8b708f1
-one_sentence_insight: DESeq2 stabilizes noisy per-gene dispersion and fold-change estimates by borrowing
-  information across genes via empirical-Bayes shrinkage, enabling reliable differential-expression ranking
-  even with as few as two or three replicates.
-the_trick: Fit a smooth curve of dispersion versus mean expression across all genes, then shrink each
-  gene's noisy maximum-likelihood dispersion toward that curve using an empirical-Bayes prior whose width
-  is estimated from the data itself, so no user-tunable prior degrees of freedom are needed. A second
-  layer of shrinkage pulls log-fold-change estimates toward zero using a zero-centered normal prior fitted
-  to the observed distribution of MLE LFCs, with shrinkage strength calibrated by each gene's observed
+one_sentence_insight: DESeq2 stabilizes noisy per-gene dispersion and fold-change
+  estimates by borrowing information across genes via empirical-Bayes shrinkage, enabling
+  reliable differential-expression ranking even with as few as two or three replicates.
+the_trick: Fit a smooth curve of dispersion versus mean expression across all genes,
+  then shrink each gene's noisy maximum-likelihood dispersion toward that curve using
+  an empirical-Bayes prior whose width is estimated from the data itself, so no user-tunable
+  prior degrees of freedom are needed. A second layer of shrinkage pulls log-fold-change
+  estimates toward zero using a zero-centered normal prior fitted to the observed
+  distribution of MLE LFCs, with shrinkage strength calibrated by each gene's observed
   Fisher information rather than mean count alone.
-counterfactual: Without shrinkage, weakly expressed genes exhibit wildly exaggerated log-fold-changes
-  purely from count noise, making gene ranking and cross-experiment reproducibility unreliable. Researchers
-  are forced to rank by P-value (conflating significance with relevance) or by raw fold change (dominated
-  by noise for low-count genes).
+counterfactual: Without shrinkage, weakly expressed genes exhibit wildly exaggerated
+  log-fold-changes purely from count noise, making gene ranking and cross-experiment
+  reproducibility unreliable. Researchers are forced to rank by P-value (conflating
+  significance with relevance) or by raw fold change (dominated by noise for low-count
+  genes).
 enabling_conditions:
-- Read counts are modeled as negative binomial with mean-dependent variance, capturing the heteroskedasticity
-  inherent to sequencing data.
-- A smooth trend curve of dispersion versus mean expression can be fit across all genes simultaneously,
-  providing a data-driven prior.
-- The prior width for dispersion shrinkage is estimable from the spread of gene-wise MLE dispersions around
-  the fitted curve.
-- The observed Fisher information for each gene's LFC is available from the GLM fit, enabling gene-specific
-  shrinkage calibration.
-- Genes with dispersion more than two residual standard deviations above the trend curve can be identified
-  as outliers and exempted from shrinkage.
+- Read counts are modeled as negative binomial with mean-dependent variance, capturing
+  the heteroskedasticity inherent to sequencing data.
+- A smooth trend curve of dispersion versus mean expression can be fit across all
+  genes simultaneously, providing a data-driven prior.
+- The prior width for dispersion shrinkage is estimable from the spread of gene-wise
+  MLE dispersions around the fitted curve.
+- The observed Fisher information for each gene's LFC is available from the GLM fit,
+  enabling gene-specific shrinkage calibration.
+- Genes with dispersion more than two residual standard deviations above the trend
+  curve can be identified as outliers and exempted from shrinkage.
 problem_structure:
-  objects: Per-gene read counts across samples, modeled as negative-binomial random variables with gene-specific
-    dispersion parameters and a log-link GLM connecting linear predictors to expected concentrations.
-  unknown: The true log-fold-change (and dispersion) for each gene between conditions, estimated as shrunken
-    MAP values rather than raw MLEs.
-  constraints: Counts are discrete and non-negative; variance grows quadratically with the mean (Var =
-    μ + αμ²); sample sizes are very small (often 2–3 replicates per condition), making per-gene variance
-    estimates extremely uncertain; dispersion must be positive; the design matrix may encode arbitrary
-    experimental conditions.
-  objective: Produce stable, reproducible effect-size estimates (MAP LFCs) and calibrated significance
-    tests (Wald statistics on shrunken estimates) that are not dominated by count noise, while controlling
-    false discovery rate.
-  regime: Small-sample regime (n ≤ 6 per condition) with high-throughput count data spanning several orders
-    of magnitude in mean expression; the method must work when within-group variance estimates from individual
-    genes are nearly uninformative.
-  invariants: The mean-dispersion trend across genes is a smooth, slowly varying function; the distribution
-    of true LFCs across genes is approximately zero-centered; shrinkage strength automatically weakens
-    as degrees of freedom increase, converging to the MLE in the large-sample limit.
+  objects: Per-gene read counts across samples, modeled as negative-binomial random
+    variables with gene-specific dispersion parameters and a log-link GLM connecting
+    linear predictors to expected concentrations.
+  unknown: The true log-fold-change (and dispersion) for each gene between conditions,
+    estimated as shrunken MAP values rather than raw MLEs.
+  constraints: Counts are discrete and non-negative; variance grows quadratically
+    with the mean (Var = μ + αμ²); sample sizes are very small (often 2–3 replicates
+    per condition), making per-gene variance estimates extremely uncertain; dispersion
+    must be positive; the design matrix may encode arbitrary experimental conditions.
+  objective: Produce stable, reproducible effect-size estimates (MAP LFCs) and calibrated
+    significance tests (Wald statistics on shrunken estimates) that are not dominated
+    by count noise, while controlling false discovery rate.
+  regime: Small-sample regime (n ≤ 6 per condition) with high-throughput count data
+    spanning several orders of magnitude in mean expression; the method must work
+    when within-group variance estimates from individual genes are nearly uninformative.
+  invariants: The mean-dispersion trend across genes is a smooth, slowly varying function;
+    the distribution of true LFCs across genes is approximately zero-centered; shrinkage
+    strength automatically weakens as degrees of freedom increase, converging to the
+    MLE in the large-sample limit.
 failed_attempts:
-- approach: edgeR moderated dispersion toward a common or local estimate using a weighted conditional
-    likelihood
+- approach: edgeR moderated dispersion toward a common or local estimate using a weighted
+    conditional likelihood
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: edgeR's default steps required a user-adjustable prior degrees-of-freedom parameter to
-    weigh the individual gene estimate against the fitted curve, making results sensitive to an arbitrary
-    tuning choice rather than being fully data-driven.
+  why_it_failed: edgeR's default steps required a user-adjustable prior degrees-of-freedom
+    parameter to weigh the individual gene estimate against the fitted curve, making
+    results sensitive to an arbitrary tuning choice rather than being fully data-driven.
   span: s:015
-- approach: Original DESeq took the maximum of the fitted curve and the gene-wise dispersion estimate
+- approach: Original DESeq took the maximum of the fitted curve and the gene-wise
+    dispersion estimate
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Taking the maximum of the curve and the gene-wise estimate systematically overestimated
-    dispersions, because it never allowed the fitted trend to pull down noisy high estimates, only to
-    raise low ones.
+  why_it_failed: Taking the maximum of the curve and the gene-wise estimate systematically
+    overestimated dispersions, because it never allowed the fitted trend to pull down
+    noisy high estimates, only to raise low ones.
   span: s:015
 - approach: Ranking by raw fold change or by P-value without effect-size shrinkage
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Raw fold change is dominated by noise for low-count genes whose ratios of small numbers
-    are inherently unstable, while P-value ranking conflates statistical significance with biological
-    relevance and depends heavily on sample size, leaving no stable ranking criterion in the small-sample
-    regime.
+  why_it_failed: Raw fold change is dominated by noise for low-count genes whose ratios
+    of small numbers are inherently unstable, while P-value ranking conflates statistical
+    significance with biological relevance and depends heavily on sample size, leaving
+    no stable ranking criterion in the small-sample regime.
   span: s:006
 - approach: Adding a fixed pseudocount before forming ratios
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: A fixed pseudocount only reacted to low counts and ignored gene-specific dispersion differences
-    or sample size, providing a one-size-fits-all correction that could not adapt to the heteroskedastic
-    structure of the data.
+  why_it_failed: A fixed pseudocount only reacted to low counts and ignored gene-specific
+    dispersion differences or sample size, providing a one-size-fits-all correction
+    that could not adapt to the heteroskedastic structure of the data.
   span: s:025
 operator_interface:
   requires:
-  - Discrete count observations per unit per sample with known library-size scaling factors
+  - Discrete count observations per unit per sample with known library-size scaling
+    factors
   - A design matrix encoding the experimental conditions or covariates
   - Sufficient number of units (genes) to fit a cross-unit trend curve for the prior
   - Residual degrees of freedom ≥ 1 from the GLM fit
   produces:
-  - Posterior-mean effect-size estimates shrunk toward a data-fitted prior, stable across the dynamic
-    range of counts
+  - Posterior-mean effect-size estimates shrunk toward a data-fitted prior, stable
+    across the dynamic range of counts
   - Posterior standard errors derived from curvature at the MAP, enabling Wald tests
-  - Variance-stabilized transformed values suitable for distance-based methods (clustering, PCA)
+  - Variance-stabilized transformed values suitable for distance-based methods (clustering,
+    PCA)
   - Calibrated p-values after independent filtering and multiple-testing adjustment
   conflicts_with:
-  - When the number of units is too small to fit a reliable cross-unit trend curve for the prior
-  - When the true effect-size distribution is strongly asymmetric or multimodal, violating the zero-centered
-    normal prior assumption
-  - When per-unit total counts are uninformative about the quantity of interest (e.g., isoform-switching
-    without total-count change)
+  - When the number of units is too small to fit a reliable cross-unit trend curve
+    for the prior
+  - When the true effect-size distribution is strongly asymmetric or multimodal, violating
+    the zero-centered normal prior assumption
+  - When per-unit total counts are uninformative about the quantity of interest (e.g.,
+    isoform-switching without total-count change)
 operator_card:
   operator_class: empirical_bayes_shrinkage
-  abstract_form: 'Replace noisy per-unit maximum-likelihood estimates with posterior-mean estimates obtained
-    by shrinking each unit''s estimate toward a smooth cross-unit trend curve, where the prior width is
-    itself estimated from the data so that shrinkage strength automatically adapts to the information
-    available per unit.
+  abstract_form: 'Replace noisy per-unit maximum-likelihood estimates with posterior-mean
+    estimates obtained by shrinking each unit''s estimate toward a smooth cross-unit
+    trend curve, where the prior width is itself estimated from the data so that shrinkage
+    strength automatically adapts to the information available per unit.
 
     '
-  before_state: 'A collection of noisy per-unit MLE parameters (dispersions and/or effect sizes) estimated
-    from a small number of replicates, where low-information units exhibit extreme, unreliable estimates
-    due to high sampling variance.
+  before_state: 'A collection of noisy per-unit MLE parameters (dispersions and/or
+    effect sizes) estimated from a small number of replicates, where low-information
+    units exhibit extreme, unreliable estimates due to high sampling variance.
 
     '
-  obstacle: 'With few replicates per unit, the sampling variance of each unit''s MLE is enormous, making
-    raw estimates incomparable across units and dominated by noise; existing shrinkage methods require
-    a user-tunable hyperparameter to calibrate the prior, and none simultaneously stabilize both the variance
-    parameter and the effect-size parameter in a unified framework.
+  obstacle: 'With few replicates per unit, the sampling variance of each unit''s MLE
+    is enormous, making raw estimates incomparable across units and dominated by noise;
+    existing shrinkage methods require a user-tunable hyperparameter to calibrate
+    the prior, and none simultaneously stabilize both the variance parameter and the
+    effect-size parameter in a unified framework.
 
     '
-  transformation: '(1) Fit a smooth trend of the noisy variance parameter against the mean across all
-    units to define a prior location. (2) Estimate the prior width from the residual spread of gene-wise
-    estimates around the trend. (3) Compute MAP estimates as precision-weighted averages of each unit''s
-    MLE and the prior, where the weight on the MLE increases with residual degrees of freedom. (4) Repeat
-    for effect sizes by fitting a zero-centered prior to the observed distribution of MLE effect sizes
-    and computing MAP estimates via a second GLM round with the prior as an offset. (5) Flag and exempt
-    outlier units whose variance exceeds two residual standard deviations above the trend.
+  transformation: '(1) Fit a smooth trend of the noisy variance parameter against
+    the mean across all units to define a prior location. (2) Estimate the prior width
+    from the residual spread of gene-wise estimates around the trend. (3) Compute
+    MAP estimates as precision-weighted averages of each unit''s MLE and the prior,
+    where the weight on the MLE increases with residual degrees of freedom. (4) Repeat
+    for effect sizes by fitting a zero-centered prior to the observed distribution
+    of MLE effect sizes and computing MAP estimates via a second GLM round with the
+    prior as an offset. (5) Flag and exempt outlier units whose variance exceeds two
+    residual standard deviations above the trend.
 
     '
-  invariant_exploited: 'The negative-binomial variance function Var = μ + αμ² provides a known mean-variance
-    relationship that anchors the trend curve; the Fisher information (observed curvature) of each unit''s
-    likelihood provides a natural precision measure that automatically scales shrinkage strength to per-unit
-    information content without external tuning.
+  invariant_exploited: 'The negative-binomial variance function Var = μ + αμ² provides
+    a known mean-variance relationship that anchors the trend curve; the Fisher information
+    (observed curvature) of each unit''s likelihood provides a natural precision measure
+    that automatically scales shrinkage strength to per-unit information content without
+    external tuning.
 
     '
-  cost_paid: 'One additional GLM fitting round for LFC shrinkage; one smooth-curve fit across all units
-    for the dispersion prior; a threshold choice (2 residual SDs) for outlier exemption; a user-chosen
-    threshold θ for composite-null tests; the zero-centered normal prior assumption on effect sizes, which
-    introduces bias toward zero for genuinely large effects.
+  cost_paid: 'One additional GLM fitting round for LFC shrinkage; one smooth-curve
+    fit across all units for the dispersion prior; a threshold choice (2 residual
+    SDs) for outlier exemption; a user-chosen threshold θ for composite-null tests;
+    the zero-centered normal prior assumption on effect sizes, which introduces bias
+    toward zero for genuinely large effects.
 
     '
   preconditions:
-  - Observations are discrete counts with a mean-variance relationship expressible as a smooth function
-    of the mean
-  - A sufficient number of units exists to fit a reliable cross-unit trend curve (hundreds to thousands)
+  - Observations are discrete counts with a mean-variance relationship expressible
+    as a smooth function of the mean
+  - A sufficient number of units exists to fit a reliable cross-unit trend curve (hundreds
+    to thousands)
   - Residual degrees of freedom from the design matrix are ≥ 1
-  - The zero-centered prior on effect sizes is a reasonable approximation (most units have small true
-    effects)
+  - The zero-centered prior on effect sizes is a reasonable approximation (most units
+    have small true effects)
   failure_modes:
-  - When the number of units is too small, the cross-unit trend curve is poorly estimated and shrinkage
-    is miscalibrated
-  - When the true effect-size distribution is strongly skewed or heavy-tailed, the symmetric zero-centered
-    normal prior over-shrinks large effects
-  - When per-unit aggregate counts are uninformative about the quantity of interest (e.g., compositional
-    changes that cancel in totals), the mean-variance trend is misleading
-  - When sample size is very large, shrinkage becomes negligible and the method reduces to unregularized
-    MLE, losing its stability benefit
+  - When the number of units is too small, the cross-unit trend curve is poorly estimated
+    and shrinkage is miscalibrated
+  - When the true effect-size distribution is strongly skewed or heavy-tailed, the
+    symmetric zero-centered normal prior over-shrinks large effects
+  - When per-unit aggregate counts are uninformative about the quantity of interest
+    (e.g., compositional changes that cancel in totals), the mean-variance trend is
+    misleading
+  - When sample size is very large, shrinkage becomes negligible and the method reduces
+    to unregularized MLE, losing its stability benefit
 sources:
 - id: W2179438025
-  title: Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2
+  title: Moderated estimation of fold change and dispersion for RNA-seq data with
+    DESeq2
   url: https://doi.org/10.1186/s13059-014-0550-8
 solves:
 - P-moderated-estimation-of-fold-change-and-dispersion-for-r
@@ -205,6 +221,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

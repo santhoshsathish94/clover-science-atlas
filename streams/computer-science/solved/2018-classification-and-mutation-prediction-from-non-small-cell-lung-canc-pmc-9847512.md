@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-9847512
 kind: solved_problem
-title: Classification and mutation prediction from non–small cell lung cancer histopathology images using
-  deep learning
+title: Classification and mutation prediction from non–small cell lung cancer histopathology
+  images using deep learning
 year: 2018
 streams:
 - computer-science
@@ -13,138 +13,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c342c5703a05a0fd7e93aec88a943c052af1eeee5d1815e28a89e8e263c8fc50
-one_sentence_insight: A deep convolutional neural network trained on tiled histopathology patches classifies
-  lung cancer subtypes at pathologist-level accuracy and predicts gene mutations from morphology alone.
-the_trick: Gigapixel whole-slide images are decomposed into non-overlapping 512×512 pixel tiles, each
-  classified independently by an Inception v3 network, then aggregated to a slide-level verdict by averaging
-  per-tile probabilities or counting the fraction of tiles exceeding a decision threshold. This tile-level
-  decomposition sidesteps the computational impossibility of feeding gigapixel inputs directly into a
-  fixed-size network while preserving enough granularity for a clinically actionable slide-level diagnosis.
-counterfactual: Without tile-level decomposition, the network cannot ingest whole-slide images whose pixel
-  counts far exceed any standard architecture's input capacity. Without slide-level aggregation, per-tile
-  predictions remain disconnected fragments that provide no usable clinical verdict.
+one_sentence_insight: A deep convolutional neural network trained on tiled histopathology
+  patches classifies lung cancer subtypes at pathologist-level accuracy and predicts
+  gene mutations from morphology alone.
+the_trick: Gigapixel whole-slide images are decomposed into non-overlapping 512×512
+  pixel tiles, each classified independently by an Inception v3 network, then aggregated
+  to a slide-level verdict by averaging per-tile probabilities or counting the fraction
+  of tiles exceeding a decision threshold. This tile-level decomposition sidesteps
+  the computational impossibility of feeding gigapixel inputs directly into a fixed-size
+  network while preserving enough granularity for a clinically actionable slide-level
+  diagnosis.
+counterfactual: Without tile-level decomposition, the network cannot ingest whole-slide
+  images whose pixel counts far exceed any standard architecture's input capacity.
+  Without slide-level aggregation, per-tile predictions remain disconnected fragments
+  that provide no usable clinical verdict.
 enabling_conditions:
-- Large-scale labeled whole-slide image repository (TCGA) providing 1,091 slides with pathologist-confirmed
-  subtype labels and genomic annotations
-- Transfer learning via ImageNet-pretrained Inception v3 weights enabling effective fine-tuning on histopathology
-  tiles
-- Slide-level (not tile-level) train/test splitting to prevent data leakage from correlated tiles within
-  the same tumor
-- Aggregation functions (mean probability, percentage-of-positive-tiles) that map per-tile outputs to
-  a single slide-level score
+- Large-scale labeled whole-slide image repository (TCGA) providing 1,091 slides with
+  pathologist-confirmed subtype labels and genomic annotations
+- Transfer learning via ImageNet-pretrained Inception v3 weights enabling effective
+  fine-tuning on histopathology tiles
+- Slide-level (not tile-level) train/test splitting to prevent data leakage from correlated
+  tiles within the same tumor
+- Aggregation functions (mean probability, percentage-of-positive-tiles) that map
+  per-tile outputs to a single slide-level score
 problem_structure:
-  objects: Gigapixel whole-slide H&E-stained histopathology images, each decomposable into a set of non-overlapping
-    512×512 pixel tiles at ×20 magnification; each tile is a high-dimensional tensor; each slide carries
-    a categorical label (LUAD, LUSC, or normal) and optionally binary mutational-status labels for ten
-    genes.
-  unknown: A mapping from tile-level visual features to slide-level categorical subtype (LUAD vs LUSC
-    vs normal) and, secondarily, a mapping from LUAD-classified tile morphology to binary mutational status
-    of six frequently mutated genes.
-  constraints: Whole-slide images are gigapixel-scale and cannot be fed as a single input tensor; tiles
-    from the same slide are spatially correlated and must not span train/test boundaries; background tiles
-    (>50% empty) are discarded; external validation slides contain tissue features (blood clots, cartilage,
-    fibrotic scars) absent from training data.
-  objective: Maximize slide-level AUC for three-class subtype classification and per-gene binary mutation
-    prediction, matching or exceeding expert pathologist performance.
-  regime: Large-sample supervised regime with ~988K training tiles from ~1,091 slides; mutation prediction
-    operates in a smaller regime (~223K LUAD tiles, 62-slide test set), where wide confidence intervals
-    reflect limited patient-level sample size.
-  invariants: Each slide's label is fixed and ground-truthed by pathologist review (and immunohistochemical
-    stains for external cohorts); tile decomposition is deterministic and non-overlapping; the network's
-    learned feature hierarchy is shared across all tiles of a slide.
+  objects: Gigapixel whole-slide H&E-stained histopathology images, each decomposable
+    into a set of non-overlapping 512×512 pixel tiles at ×20 magnification; each tile
+    is a high-dimensional tensor; each slide carries a categorical label (LUAD, LUSC,
+    or normal) and optionally binary mutational-status labels for ten genes.
+  unknown: A mapping from tile-level visual features to slide-level categorical subtype
+    (LUAD vs LUSC vs normal) and, secondarily, a mapping from LUAD-classified tile
+    morphology to binary mutational status of six frequently mutated genes.
+  constraints: Whole-slide images are gigapixel-scale and cannot be fed as a single
+    input tensor; tiles from the same slide are spatially correlated and must not
+    span train/test boundaries; background tiles (>50% empty) are discarded; external
+    validation slides contain tissue features (blood clots, cartilage, fibrotic scars)
+    absent from training data.
+  objective: Maximize slide-level AUC for three-class subtype classification and per-gene
+    binary mutation prediction, matching or exceeding expert pathologist performance.
+  regime: Large-sample supervised regime with ~988K training tiles from ~1,091 slides;
+    mutation prediction operates in a smaller regime (~223K LUAD tiles, 62-slide test
+    set), where wide confidence intervals reflect limited patient-level sample size.
+  invariants: Each slide's label is fixed and ground-truthed by pathologist review
+    (and immunohistochemical stains for external cohorts); tile decomposition is deterministic
+    and non-overlapping; the network's learned feature hierarchy is shared across
+    all tiles of a slide.
 failed_attempts:
-- approach: Hand-crafted feature extraction from histopathology images (feature-based approach by Yu et
-    al.)
+- approach: Hand-crafted feature extraction from histopathology images (feature-based
+    approach by Yu et al.)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Hand-crafted features could not capture the complex, high-dimensional morphological patterns—gland
-    formation, keratinization, intracellular bridging—that distinguish LUAD from LUSC, capping performance
-    at ~0.85 AUC for normal-vs-tumor classification, below what a trained pathologist achieves.
+  why_it_failed: Hand-crafted features could not capture the complex, high-dimensional
+    morphological patterns—gland formation, keratinization, intracellular bridging—that
+    distinguish LUAD from LUSC, capping performance at ~0.85 AUC for normal-vs-tumor
+    classification, below what a trained pathologist achieves.
   span: s:007
 - approach: Plasma DNA analysis for lung cancer classification
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Plasma DNA analysis reached only ~0.94 AUC and operates on a fundamentally different
-    observable (circulating tumor DNA) rather than the tissue morphology visible in histopathology slides,
-    leaving the image-based classification problem unsolved.
+  why_it_failed: Plasma DNA analysis reached only ~0.94 AUC and operates on a fundamentally
+    different observable (circulating tumor DNA) rather than the tissue morphology
+    visible in histopathology slides, leaving the image-based classification problem
+    unsolved.
   span: s:007
 - approach: Direct whole-slide image ingestion into a neural network
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Whole-slide images are gigapixel-scale and cannot be fed directly into a neural network
-    as a single input tensor, making end-to-end slide-level learning computationally infeasible without
-    a decomposition strategy.
+  why_it_failed: Whole-slide images are gigapixel-scale and cannot be fed directly
+    into a neural network as a single input tensor, making end-to-end slide-level
+    learning computationally infeasible without a decomposition strategy.
   span: s:005
 operator_interface:
   requires:
-  - A large-scale input whose spatial extent exceeds the fixed receptive field of the classifier network
+  - A large-scale input whose spatial extent exceeds the fixed receptive field of
+    the classifier network
   - A per-tile classifier with calibrated probability outputs (softmax or sigmoid)
   - A slide-level ground-truth label to supervise the aggregated prediction
   - Slide-level (not tile-level) train/test splitting to prevent information leakage
   produces:
-  - A single slide-level classification score obtained by aggregating per-tile probabilities (mean or
-    thresholded fraction)
+  - A single slide-level classification score obtained by aggregating per-tile probabilities
+    (mean or thresholded fraction)
   - Per-tile probability maps that can be visualized for spatial interpretability
   conflicts_with:
-  - Tasks where spatial context across tile boundaries is essential (e.g., boundary delineation requiring
-    long-range morphological continuity)
-  - Domains where the target signal is sparse and concentrated in <1% of tiles, causing dilution under
-    averaging aggregation
+  - Tasks where spatial context across tile boundaries is essential (e.g., boundary
+    delineation requiring long-range morphological continuity)
+  - Domains where the target signal is sparse and concentrated in <1% of tiles, causing
+    dilution under averaging aggregation
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Decompose an input whose spatial extent exceeds a fixed-size classifier''s receptive
-    field into non-overlapping sub-units, classify each sub-unit independently with a shared classifier,
-    then aggregate per-unit probability scores into a single global decision via mean or thresholded-fraction
-    pooling.
+  abstract_form: 'Decompose an input whose spatial extent exceeds a fixed-size classifier''s
+    receptive field into non-overlapping sub-units, classify each sub-unit independently
+    with a shared classifier, then aggregate per-unit probability scores into a single
+    global decision via mean or thresholded-fraction pooling.
 
     '
-  before_state: 'A single large-scale input object (gigapixel-scale) that cannot be consumed as one tensor
-    by a fixed-input-size classifier, with a single global label to predict.
+  before_state: 'A single large-scale input object (gigapixel-scale) that cannot be
+    consumed as one tensor by a fixed-input-size classifier, with a single global
+    label to predict.
 
     '
-  obstacle: 'The input''s spatial extent exceeds the maximum input dimensionality the classifier can accept,
-    and hand-crafted features over the full input are insufficient to capture the discriminative patterns
-    needed for accurate classification.
+  obstacle: 'The input''s spatial extent exceeds the maximum input dimensionality
+    the classifier can accept, and hand-crafted features over the full input are insufficient
+    to capture the discriminative patterns needed for accurate classification.
 
     '
-  transformation: '(1) Partition the large input into N non-overlapping fixed-size sub-units (tiles),
-    discarding sub-units dominated by background. (2) Pass each sub-unit through a shared classifier to
-    obtain per-unit probability p_i ∈ [0,1]. (3) Aggregate: either average p̄ = (1/N) Σ p_i or thresholded
-    fraction q = (1/N) Σ 𝟙[p_i ≥ τ], yielding a single slide-level score.
+  transformation: '(1) Partition the large input into N non-overlapping fixed-size
+    sub-units (tiles), discarding sub-units dominated by background. (2) Pass each
+    sub-unit through a shared classifier to obtain per-unit probability p_i ∈ [0,1].
+    (3) Aggregate: either average p̄ = (1/N) Σ p_i or thresholded fraction q = (1/N)
+    Σ 𝟙[p_i ≥ τ], yielding a single slide-level score.
 
     '
-  invariant_exploited: 'The assumption that the discriminative signal is locally distributed—each sub-unit
-    independently carries enough local evidence to contribute a noisy but unbiased vote toward the global
-    label, so that averaging over many sub-units concentrates the estimate (a weak-law-of-large-numbers
-    argument).
+  invariant_exploited: 'The assumption that the discriminative signal is locally distributed—each
+    sub-unit independently carries enough local evidence to contribute a noisy but
+    unbiased vote toward the global label, so that averaging over many sub-units concentrates
+    the estimate (a weak-law-of-large-numbers argument).
 
     '
-  cost_paid: '(1) Loss of cross-tile spatial context: structures spanning tile boundaries are fragmented
-    and invisible to the per-tile classifier. (2) Dilution of sparse signals: if only a small fraction
-    of tiles carry the discriminative signal, averaging with many uninformative tiles attenuates the aggregate
-    score. (3) Compute cost scales linearly with the number of tiles N, each requiring a full forward
-    pass.
+  cost_paid: '(1) Loss of cross-tile spatial context: structures spanning tile boundaries
+    are fragmented and invisible to the per-tile classifier. (2) Dilution of sparse
+    signals: if only a small fraction of tiles carry the discriminative signal, averaging
+    with many uninformative tiles attenuates the aggregate score. (3) Compute cost
+    scales linearly with the number of tiles N, each requiring a full forward pass.
 
     '
   preconditions:
-  - The discriminative signal must be locally detectable within a single sub-unit's receptive field
-  - A sufficient number of informative sub-units must exist per global label to enable reliable aggregation
-  - Sub-units must be exchangeable or at least identically distributed with respect to the classifier's
-    decision function
-  - Train/test splitting must be performed at the global-label level (not sub-unit level) to prevent leakage
+  - The discriminative signal must be locally detectable within a single sub-unit's
+    receptive field
+  - A sufficient number of informative sub-units must exist per global label to enable
+    reliable aggregation
+  - Sub-units must be exchangeable or at least identically distributed with respect
+    to the classifier's decision function
+  - Train/test splitting must be performed at the global-label level (not sub-unit
+    level) to prevent leakage
   failure_modes:
-  - Sub-units containing out-of-distribution features (e.g., artifacts absent from training) produce confidently
-    wrong per-tile predictions that corrupt the aggregate
-  - When the discriminative signal occupies <1% of sub-units, averaging dilutes the signal below the decision
-    threshold
-  - When critical diagnostic features span multiple sub-unit boundaries, no single sub-unit contains sufficient
-    evidence, and aggregation cannot recover the missing context
-  - Thresholded-fraction aggregation is sensitive to the choice of τ; a poorly calibrated τ causes systematic
-    over- or under-counting of positive sub-units
+  - Sub-units containing out-of-distribution features (e.g., artifacts absent from
+    training) produce confidently wrong per-tile predictions that corrupt the aggregate
+  - When the discriminative signal occupies <1% of sub-units, averaging dilutes the
+    signal below the decision threshold
+  - When critical diagnostic features span multiple sub-unit boundaries, no single
+    sub-unit contains sufficient evidence, and aggregation cannot recover the missing
+    context
+  - Thresholded-fraction aggregation is sensitive to the choice of τ; a poorly calibrated
+    τ causes systematic over- or under-counting of positive sub-units
 sources:
 - id: PMC-9847512
-  title: Classification and mutation prediction from non–small cell lung cancer histopathology images
-    using deep learning
+  title: Classification and mutation prediction from non–small cell lung cancer histopathology
+    images using deep learning
   url: https://doi.org/10.1038/s41591-018-0177-5
 solves:
 - P-classification-and-mutation-prediction-from-non-small-ce
@@ -186,6 +201,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

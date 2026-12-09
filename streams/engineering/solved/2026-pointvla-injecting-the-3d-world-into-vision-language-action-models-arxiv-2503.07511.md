@@ -12,125 +12,146 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: ea50f522b9849d3b6403911d9519b911f0ab6f19d05521174d7183b2e0692b18
-one_sentence_insight: PointVLA injects 3D point cloud features into identified "less useful" blocks of
-  a frozen 2D action expert, adding spatial awareness without retraining or forgetting.
-the_trick: A skip-block analysis identifies which transformer blocks in the pre-trained action expert
-  contribute least to task performance, then injects 3D point cloud embeddings additively only into those
-  blocks via lightweight MLP adapters. This surgical placement preserves the 2D visual-text representations
-  in critical blocks while letting the model absorb geometric cues from sparse 3D data.
-counterfactual: Without selective block injection, naively blending 3D tokens into the LLM backbone or
-  retraining from scratch causes catastrophic forgetting of 2D knowledge or is computationally impossible
-  given the scarcity of 3D-text paired data relative to 2D corpora.
+one_sentence_insight: PointVLA injects 3D point cloud features into identified "less
+  useful" blocks of a frozen 2D action expert, adding spatial awareness without retraining
+  or forgetting.
+the_trick: A skip-block analysis identifies which transformer blocks in the pre-trained
+  action expert contribute least to task performance, then injects 3D point cloud
+  embeddings additively only into those blocks via lightweight MLP adapters. This
+  surgical placement preserves the 2D visual-text representations in critical blocks
+  while letting the model absorb geometric cues from sparse 3D data.
+counterfactual: Without selective block injection, naively blending 3D tokens into
+  the LLM backbone or retraining from scratch causes catastrophic forgetting of 2D
+  knowledge or is computationally impossible given the scarcity of 3D-text paired
+  data relative to 2D corpora.
 enabling_conditions:
-- A pre-trained 2D VLA model with a frozen action expert whose 2D representations are already strong enough
-  for base task structure.
-- A skip-block analysis revealing that up to five consecutive transformer blocks can be removed without
-  degrading task performance, creating injection slots.
-- A lightweight hierarchical convolutional point cloud encoder whose multi-scale features can be concatenated
-  into a unified embedding compatible with the action expert's channel dimensions.
-- Sufficient 2D pretraining data to anchor the visual-language backbone while 3D data remains sparse and
-  complementary.
+- A pre-trained 2D VLA model with a frozen action expert whose 2D representations
+  are already strong enough for base task structure.
+- A skip-block analysis revealing that up to five consecutive transformer blocks can
+  be removed without degrading task performance, creating injection slots.
+- A lightweight hierarchical convolutional point cloud encoder whose multi-scale features
+  can be concatenated into a unified embedding compatible with the action expert's
+  channel dimensions.
+- Sufficient 2D pretraining data to anchor the visual-language backbone while 3D data
+  remains sparse and complementary.
 problem_structure:
-  objects: Pre-trained 2D Vision-Language-Action model with a frozen action expert (32-block diffusion
-    transformer, ~1B parameters), a hierarchical convolutional point cloud encoder, and MLP adapter layers
-    mapping 3D feature dimensions to the action expert's hidden space.
-  unknown: The optimal subset of transformer blocks in the frozen action expert where additive 3D feature
-    injection maximizes spatial reasoning without degrading 2D task performance.
-  constraints: The vision-language backbone and most action expert blocks must remain frozen to preserve
-    2D pretraining. 3D data volume is orders of magnitude smaller than 2D corpora. Only additive injection
-    (not replacement) is permitted at selected blocks. Up to five consecutive blocks can be skipped before
-    performance collapses.
-  objective: Maximize few-shot multi-task spatial manipulation performance and real-vs-photo discrimination
-    by integrating complementary 3D geometric conditioning into a frozen 2D policy.
-  regime: Few-shot regime (as few as 20 demonstrations per task) with sparse 3D sensor data relative to
-    abundant 2D pretraining corpora; real-world deployment requiring sim-to-real transfer.
-  invariants: The 2D visual-text embeddings in critical blocks (0–10) remain unchanged and serve as the
-    reliable primary signal. The additive injection preserves the original feature manifold at non-injected
-    blocks. The frozen backbone guarantees no gradient flows into pre-trained 2D weights.
+  objects: Pre-trained 2D Vision-Language-Action model with a frozen action expert
+    (32-block diffusion transformer, ~1B parameters), a hierarchical convolutional
+    point cloud encoder, and MLP adapter layers mapping 3D feature dimensions to the
+    action expert's hidden space.
+  unknown: The optimal subset of transformer blocks in the frozen action expert where
+    additive 3D feature injection maximizes spatial reasoning without degrading 2D
+    task performance.
+  constraints: The vision-language backbone and most action expert blocks must remain
+    frozen to preserve 2D pretraining. 3D data volume is orders of magnitude smaller
+    than 2D corpora. Only additive injection (not replacement) is permitted at selected
+    blocks. Up to five consecutive blocks can be skipped before performance collapses.
+  objective: Maximize few-shot multi-task spatial manipulation performance and real-vs-photo
+    discrimination by integrating complementary 3D geometric conditioning into a frozen
+    2D policy.
+  regime: Few-shot regime (as few as 20 demonstrations per task) with sparse 3D sensor
+    data relative to abundant 2D pretraining corpora; real-world deployment requiring
+    sim-to-real transfer.
+  invariants: The 2D visual-text embeddings in critical blocks (0–10) remain unchanged
+    and serve as the reliable primary signal. The additive injection preserves the
+    original feature manifold at non-injected blocks. The frozen backbone guarantees
+    no gradient flows into pre-trained 2D weights.
 failed_attempts:
 - approach: Direct 3D token blending into the LLM backbone (e.g., LLaVA-3D style)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Current vision-language models exhibit limited 3D comprehension when fine-tuned on small-scale
-    3D datasets due to the substantial domain gap between 2D pixels and 3D geometric structures, and the
-    scarcity of high-quality 3D-text paired data exacerbates this limitation.
+  why_it_failed: Current vision-language models exhibit limited 3D comprehension when
+    fine-tuned on small-scale 3D datasets due to the substantial domain gap between
+    2D pixels and 3D geometric structures, and the scarcity of high-quality 3D-text
+    paired data exacerbates this limitation.
   span: s:017
 - approach: Complete retraining of the foundation model with added 3D visual input
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Discarding existing 2D robot data or completely retraining the foundation model with
-    added 3D visual input remains impractical because the data scale disparity between 2D pretraining
-    corpora and emerging 3D robotic datasets makes retraining computationally prohibitive and wasteful
-    of valuable 2D resources.
+  why_it_failed: Discarding existing 2D robot data or completely retraining the foundation
+    model with added 3D visual input remains impractical because the data scale disparity
+    between 2D pretraining corpora and emerging 3D robotic datasets makes retraining
+    computationally prohibitive and wasteful of valuable 2D resources.
   span: s:012
 - approach: Simulation-only 3D VLA approaches (e.g., 3DVLA)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Existing approaches like 3DVLA rely on simulation for robot control experiments, presenting
-    a significant sim-to-real gap that prevents reliable deployment in real-world manipulation tasks.
+  why_it_failed: Existing approaches like 3DVLA rely on simulation for robot control
+    experiments, presenting a significant sim-to-real gap that prevents reliable deployment
+    in real-world manipulation tasks.
   span: s:012
 operator_interface:
   requires:
-  - A frozen pre-trained backbone with a multi-block action expert whose per-block contribution can be
-    individually measured
-  - A secondary modality encoder producing embeddings in a dimension-matchable space via a lightweight
-    adapter
-  - A sufficiently large pre-training corpus in the primary modality to establish robust base representations
+  - A frozen pre-trained backbone with a multi-block action expert whose per-block
+    contribution can be individually measured
+  - A secondary modality encoder producing embeddings in a dimension-matchable space
+    via a lightweight adapter
+  - A sufficiently large pre-training corpus in the primary modality to establish
+    robust base representations
   produces:
-  - A multi-modal conditioning signal injected additively at selected blocks without degrading primary-modality
-    performance
-  - Preservation of pre-trained backbone representations while enabling spatial/geometric reasoning
+  - A multi-modal conditioning signal injected additively at selected blocks without
+    degrading primary-modality performance
+  - Preservation of pre-trained backbone representations while enabling spatial/geometric
+    reasoning
   conflicts_with:
   - Tasks whose critical features are encoded in the identified less-critical blocks
-  - Scenarios where the secondary modality is the primary information source rather than a complement
+  - Scenarios where the secondary modality is the primary information source rather
+    than a complement
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'A secondary signal is additively injected at identified low-sensitivity positions of
-    a frozen multi-stage pipeline, preserving the primary pathway''s pre-trained representation while
-    augmenting the system with complementary information.
+  abstract_form: 'A secondary signal is additively injected at identified low-sensitivity
+    positions of a frozen multi-stage pipeline, preserving the primary pathway''s
+    pre-trained representation while augmenting the system with complementary information.
 
     '
-  before_state: 'A frozen multi-stage pipeline (N sequential blocks) processes a primary input modality
-    and produces outputs; a secondary modality exists but has no integration path into the pipeline.
+  before_state: 'A frozen multi-stage pipeline (N sequential blocks) processes a primary
+    input modality and produces outputs; a secondary modality exists but has no integration
+    path into the pipeline.
 
     '
-  obstacle: 'Directly integrating the secondary modality (e.g., concatenation, retraining, or full fine-tuning)
-    destroys pre-trained primary-modality representations due to catastrophic forgetting, and the secondary
-    modality''s training data is orders of magnitude scarcer than the primary modality''s.
+  obstacle: 'Directly integrating the secondary modality (e.g., concatenation, retraining,
+    or full fine-tuning) destroys pre-trained primary-modality representations due
+    to catastrophic forgetting, and the secondary modality''s training data is orders
+    of magnitude scarcer than the primary modality''s.
 
     '
-  transformation: '(1) Perform per-block sensitivity analysis on the frozen pipeline to identify a contiguous
-    subset of low-contribution blocks. (2) Pass the secondary modality through a lightweight trainable
-    adapter that matches the pipeline''s internal dimension. (3) Additively inject the adapted secondary
-    embedding at the identified blocks via y = x + p, leaving all other blocks and the primary pathway
+  transformation: '(1) Perform per-block sensitivity analysis on the frozen pipeline
+    to identify a contiguous subset of low-contribution blocks. (2) Pass the secondary
+    modality through a lightweight trainable adapter that matches the pipeline''s
+    internal dimension. (3) Additively inject the adapted secondary embedding at the
+    identified blocks via y = x + p, leaving all other blocks and the primary pathway
     untouched.
 
     '
-  invariant_exploited: 'Additive superposition preserves the primary signal path (identity component)
-    while the secondary signal acts as a residual correction; the pipeline''s block-level redundancy ensures
-    that perturbing low-sensitivity blocks does not degrade the dominant computation.
+  invariant_exploited: 'Additive superposition preserves the primary signal path (identity
+    component) while the secondary signal acts as a residual correction; the pipeline''s
+    block-level redundancy ensures that perturbing low-sensitivity blocks does not
+    degrade the dominant computation.
 
     '
-  cost_paid: 'A one-time skip-block sensitivity analysis over the frozen pipeline; a small trainable adapter
-    per injection site; the secondary modality must be available at inference time; injection is limited
-    to at most ~5 consecutive blocks before performance degrades.
+  cost_paid: 'A one-time skip-block sensitivity analysis over the frozen pipeline;
+    a small trainable adapter per injection site; the secondary modality must be available
+    at inference time; injection is limited to at most ~5 consecutive blocks before
+    performance degrades.
 
     '
   preconditions:
-  - The frozen pipeline has sufficient internal redundancy (multiple blocks contribute little to final
-    output)
+  - The frozen pipeline has sufficient internal redundancy (multiple blocks contribute
+    little to final output)
   - The secondary modality is complementary (not substitutive) to the primary modality
-  - A lightweight adapter can map the secondary embedding to the pipeline's internal dimensionality
-  - The primary modality's pre-trained representations are robust enough to serve as the dominant signal
+  - A lightweight adapter can map the secondary embedding to the pipeline's internal
+    dimensionality
+  - The primary modality's pre-trained representations are robust enough to serve
+    as the dominant signal
   failure_modes:
-  - If the task's critical features reside in the identified low-sensitivity blocks, additive injection
-    disrupts rather than augments performance
-  - If the secondary modality is the sole source of task-relevant information, the residual correction
-    is insufficient and the primary pathway dominates incorrectly
-  - If too many consecutive blocks are selected for injection, cumulative perturbation degrades the frozen
-    pipeline's output quality
-  - If the adapter is trained on insufficient secondary-modality data, it overfits and injects noise rather
-    than signal
+  - If the task's critical features reside in the identified low-sensitivity blocks,
+    additive injection disrupts rather than augments performance
+  - If the secondary modality is the sole source of task-relevant information, the
+    residual correction is insufficient and the primary pathway dominates incorrectly
+  - If too many consecutive blocks are selected for injection, cumulative perturbation
+    degrades the frozen pipeline's output quality
+  - If the adapter is trained on insufficient secondary-modality data, it overfits
+    and injects noise rather than signal
 sources:
 - id: ARXIV-2503.07511
   title: 'PointVLA: Injecting the 3D World Into Vision-Language-Action Models'
@@ -176,6 +197,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

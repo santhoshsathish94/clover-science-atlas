@@ -12,145 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 35a6a7917b0c9b1c8cea64a9310598688f64bc361e38abcdc6fa0d7a9fce5391
-one_sentence_insight: A three-ion trapped-ion chain can encode a topologically protected qubit by mapping
-  the Kitaev wire onto a transverse-field Ising spin model whose degenerate ground states are separated
-  by an energy gap of 2w.
-the_trick: The Jordan-Wigner transformation converts spinless fermionic sites of the Kitaev model into
-  Pauli spin operators, yielding a transverse-field Ising Hamiltonian that standard trapped-ion Raman
-  lasers can directly implement. In the topological regime (J ≫ |h_z|), the two degenerate ground states
-  are GHZ-like superpositions distinguished by a conserved parity operator, making readout a simple local
-  measurement on each ion.
-counterfactual: Without the topological energy gap, local magnetic field fluctuations along Y and Z would
-  couple the qubit states to higher-energy excitations, destroying coherence within the usual 30 ms ionic
-  qubit lifetime. Without the Jordan-Wigner mapping, the fermionic Kitaev Hamiltonian would remain inaccessible
-  to standard trapped-ion laser control.
+one_sentence_insight: A three-ion trapped-ion chain can encode a topologically protected
+  qubit by mapping the Kitaev wire onto a transverse-field Ising spin model whose
+  degenerate ground states are separated by an energy gap of 2w.
+the_trick: The Jordan-Wigner transformation converts spinless fermionic sites of the
+  Kitaev model into Pauli spin operators, yielding a transverse-field Ising Hamiltonian
+  that standard trapped-ion Raman lasers can directly implement. In the topological
+  regime (J ≫ |h_z|), the two degenerate ground states are GHZ-like superpositions
+  distinguished by a conserved parity operator, making readout a simple local measurement
+  on each ion.
+counterfactual: Without the topological energy gap, local magnetic field fluctuations
+  along Y and Z would couple the qubit states to higher-energy excitations, destroying
+  coherence within the usual 30 ms ionic qubit lifetime. Without the Jordan-Wigner
+  mapping, the fermionic Kitaev Hamiltonian would remain inaccessible to standard
+  trapped-ion laser control.
 enabling_conditions:
-- Jordan-Wigner transformation maps Kitaev fermions to Pauli spins in the regime |Δ| = w > 0 and φ = 0
-- Raman lasers in multiple Mølmer-Sørensen configuration realize σ^x σ^x couplings between neighboring
-  ions
-- Adiabatic ramping from trivial regime (J ≪ |h_z|) to topological regime (J ≫ |h_z|) prepares the degenerate
-  ground states
-- Topological Hamiltonian must remain always on to maintain gap protection against local noise
-- Parity measurement via resonance fluorescence on each ion achieves readout fidelities above 0.99
+- Jordan-Wigner transformation maps Kitaev fermions to Pauli spins in the regime |Δ|
+  = w > 0 and φ = 0
+- Raman lasers in multiple Mølmer-Sørensen configuration realize σ^x σ^x couplings
+  between neighboring ions
+- Adiabatic ramping from trivial regime (J ≪ |h_z|) to topological regime (J ≫ |h_z|)
+  prepares the degenerate ground states
+- Topological Hamiltonian must remain always on to maintain gap protection against
+  local noise
+- Parity measurement via resonance fluorescence on each ion achieves readout fidelities
+  above 0.99
 problem_structure:
-  objects: A linear chain of N spinless fermionic sites (Kitaev wire) mapped via Jordan-Wigner to N spin-1/2
-    particles (trapped ions), with nearest-neighbor XX exchange coupling J and transverse field h_z.
-  unknown: The degenerate ground-state subspace of the transverse-field Ising Hamiltonian in the topological
-    regime, and the mapping of Majorana-qubit Pauli operators to local or string operators on physical
-    ions.
-  constraints: Open boundary conditions on the spin chain; parity P = -∏_i σ_i^z is a conserved quantity
-    commuting with H_s; the topological Hamiltonian must stay active at all times; local σ_i^{y,z} noise
-    must be suppressed by the energy gap 2w.
-  objective: Demonstrate that a minimal trapped-ion chain (N = 3) encodes a topologically protected qubit
-    whose coherence exceeds bare ionic qubit lifetime, with all initialization, manipulation, and readout
-    achievable via local laser operations.
-  regime: Finite-chain topological phase with N ≥ 3 ions in the strong-coupling regime J ≫ |h_z|; finite-size
-    splitting Γ ∝ exp(-N/n₀) with n₀ ≈ 0.14 under realistic imperfections.
-  invariants: Parity P = -∏_i σ_i^z commutes with H_s and labels the two ground states; the energy gap
-    2w to excited states is set by the exchange coupling J and is independent of local perturbations along
-    Y and Z.
+  objects: A linear chain of N spinless fermionic sites (Kitaev wire) mapped via Jordan-Wigner
+    to N spin-1/2 particles (trapped ions), with nearest-neighbor XX exchange coupling
+    J and transverse field h_z.
+  unknown: The degenerate ground-state subspace of the transverse-field Ising Hamiltonian
+    in the topological regime, and the mapping of Majorana-qubit Pauli operators to
+    local or string operators on physical ions.
+  constraints: Open boundary conditions on the spin chain; parity P = -∏_i σ_i^z is
+    a conserved quantity commuting with H_s; the topological Hamiltonian must stay
+    active at all times; local σ_i^{y,z} noise must be suppressed by the energy gap
+    2w.
+  objective: Demonstrate that a minimal trapped-ion chain (N = 3) encodes a topologically
+    protected qubit whose coherence exceeds bare ionic qubit lifetime, with all initialization,
+    manipulation, and readout achievable via local laser operations.
+  regime: Finite-chain topological phase with N ≥ 3 ions in the strong-coupling regime
+    J ≫ |h_z|; finite-size splitting Γ ∝ exp(-N/n₀) with n₀ ≈ 0.14 under realistic
+    imperfections.
+  invariants: Parity P = -∏_i σ_i^z commutes with H_s and labels the two ground states;
+    the energy gap 2w to excited states is set by the exchange coupling J and is independent
+    of local perturbations along Y and Z.
 failed_attempts:
-- approach: Superconducting heterostructures and optical lattices for realizing the Kitaev wire model
+- approach: Superconducting heterostructures and optical lattices for realizing the
+    Kitaev wire model
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Although signatures of Majorana particles were measured in these platforms, a clear way
-    to exploit the fault-tolerant properties of Majorana modes for a topological qubit has not been experimentally
-    achieved.
+  why_it_failed: Although signatures of Majorana particles were measured in these
+    platforms, a clear way to exploit the fault-tolerant properties of Majorana modes
+    for a topological qubit has not been experimentally achieved.
   span: s:004
-- approach: Trapped-ion proposal for the Kitaev honeycomb model requiring XX, YY, and ZZ interactions
+- approach: Trapped-ion proposal for the Kitaev honeycomb model requiring XX, YY,
+    and ZZ interactions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The honeycomb model proposal required three different kinds of spin-spin interactions,
-    making its experimental complexity much higher than the simpler wire model which only needs an XX
-    interaction.
+  why_it_failed: The honeycomb model proposal required three different kinds of spin-spin
+    interactions, making its experimental complexity much higher than the simpler
+    wire model which only needs an XX interaction.
   span: s:005
-- approach: Trapped-ion topological proposal not involving Majorana fermions, relying on a highly nonlocal
-    Hamiltonian
+- approach: Trapped-ion topological proposal not involving Majorana fermions, relying
+    on a highly nonlocal Hamiltonian
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The proposal did not involve Majorana fermions at all and relied on a highly nonlocal
-    Hamiltonian, making local control and readout impractical without a concrete protocol.
+  why_it_failed: The proposal did not involve Majorana fermions at all and relied
+    on a highly nonlocal Hamiltonian, making local control and readout impractical
+    without a concrete protocol.
   span: s:005
-- approach: General Majorana-based qubit architectures requiring local operations on nonlocal Majorana
-    modes
+- approach: General Majorana-based qubit architectures requiring local operations
+    on nonlocal Majorana modes
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: 'Majorana-based qubits are inherently nonlocal: local operations on the Majorana qubit
-    translate into highly nonlocal operations on physical qubits, making both initialization and readout
-    extremely demanding in any physical platform.'
+  why_it_failed: 'Majorana-based qubits are inherently nonlocal: local operations
+    on the Majorana qubit translate into highly nonlocal operations on physical qubits,
+    making both initialization and readout extremely demanding in any physical platform.'
   span: s:013
 operator_interface:
   requires:
-  - A spin chain with nearest-neighbor XX coupling and transverse-field Z control implementable via pairwise
-    laser or gate interactions
-  - Ability to adiabatically tune the ratio of coupling to transverse field from deep trivial phase into
-    deep topological phase
-  - Single-site projective measurement in the Z basis with fidelity exceeding the inverse of the ground-state
-    degeneracy splitting
+  - A spin chain with nearest-neighbor XX coupling and transverse-field Z control
+    implementable via pairwise laser or gate interactions
+  - Ability to adiabatically tune the ratio of coupling to transverse field from deep
+    trivial phase into deep topological phase
+  - Single-site projective measurement in the Z basis with fidelity exceeding the
+    inverse of the ground-state degeneracy splitting
   produces:
-  - A two-fold degenerate ground-state manifold protected by a global parity symmetry and an energy gap
-    of order the coupling strength
-  - A logical qubit whose readout reduces to a single global parity measurement decomposable into local
-    Z-basis measurements
+  - A two-fold degenerate ground-state manifold protected by a global parity symmetry
+    and an energy gap of order the coupling strength
+  - A logical qubit whose readout reduces to a single global parity measurement decomposable
+    into local Z-basis measurements
   conflicts_with:
-  - Turning off the topological Hamiltonian removes the energy gap and exposes the logical subspace to
-    local noise
-  - Non-negligible next-nearest-neighbor couplings induce coherent energy shifts that accumulate in longer
-    chains
+  - Turning off the topological Hamiltonian removes the energy gap and exposes the
+    logical subspace to local noise
+  - Non-negligible next-nearest-neighbor couplings induce coherent energy shifts that
+    accumulate in longer chains
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'A bijective, dimension-preserving transformation (Jordan-Wigner) maps a fermionic many-body
-    Hamiltonian with nonlocal pairing structure onto a spin-1/2 lattice Hamiltonian with purely local
-    nearest-neighbor interactions, enabling the fermionic problem to be solved or simulated in a representation
-    where standard local control operations are available.
+  abstract_form: 'A bijective, dimension-preserving transformation (Jordan-Wigner)
+    maps a fermionic many-body Hamiltonian with nonlocal pairing structure onto a
+    spin-1/2 lattice Hamiltonian with purely local nearest-neighbor interactions,
+    enabling the fermionic problem to be solved or simulated in a representation where
+    standard local control operations are available.
 
     '
-  before_state: 'A fermionic tight-binding model with p-wave pairing and chemical potential, whose logical
-    qubit is encoded in nonlocal Majorana zero modes at the chain ends; local operations on the logical
-    qubit correspond to highly nonlocal fermionic operators, making direct initialization, control, and
-    readout intractable.
+  before_state: 'A fermionic tight-binding model with p-wave pairing and chemical
+    potential, whose logical qubit is encoded in nonlocal Majorana zero modes at the
+    chain ends; local operations on the logical qubit correspond to highly nonlocal
+    fermionic operators, making direct initialization, control, and readout intractable.
 
     '
-  obstacle: 'The nonlocality of the fermionic encoding means that any single-qubit gate on the topological
-    qubit translates into a string of operators across all physical sites, and no existing physical platform
-    natively implements fermionic anticommutation relations with local couplings.
+  obstacle: 'The nonlocality of the fermionic encoding means that any single-qubit
+    gate on the topological qubit translates into a string of operators across all
+    physical sites, and no existing physical platform natively implements fermionic
+    anticommutation relations with local couplings.
 
     '
-  transformation: 'Apply the Jordan-Wigner transformation, which is a bijective, sign-tracking redefinition
-    of fermionic creation/annihilation operators in terms of Pauli spin-1/2 operators on a one-to-one
-    site correspondence. This maps the pairing term c_j c_{j+1} + h.c. into a local σ^x σ^x exchange and
-    the chemical potential μ c†c into a local σ^z field, yielding a transverse-field Ising Hamiltonian
-    with only nearest-neighbor two-body terms.
+  transformation: 'Apply the Jordan-Wigner transformation, which is a bijective, sign-tracking
+    redefinition of fermionic creation/annihilation operators in terms of Pauli spin-1/2
+    operators on a one-to-one site correspondence. This maps the pairing term c_j
+    c_{j+1} + h.c. into a local σ^x σ^x exchange and the chemical potential μ c†c
+    into a local σ^z field, yielding a transverse-field Ising Hamiltonian with only
+    nearest-neighbor two-body terms.
 
     '
-  invariant_exploited: 'The global parity operator P = -∏_i σ^z_i commutes with the transformed Hamiltonian
-    in the topological regime, providing an exact conserved quantity that labels the two degenerate ground
-    states and is measurable via local σ^z operations on each site.
+  invariant_exploited: 'The global parity operator P = -∏_i σ^z_i commutes with the
+    transformed Hamiltonian in the topological regime, providing an exact conserved
+    quantity that labels the two degenerate ground states and is measurable via local
+    σ^z operations on each site.
 
     '
-  cost_paid: 'The Jordan-Wigner string (nonlocal sign factor) is absorbed into the spin representation
-    but re-emerges in the operator algebra for logical qubit operations: σ^y_MFQ and σ^z_MFQ remain nonlocal
-    strings of Pauli operators on the physical spins, though they are efficiently implementable. Adiabatic
-    preparation from the trivial to the topological phase incurs a finite-time diabatic error that scales
+  cost_paid: 'The Jordan-Wigner string (nonlocal sign factor) is absorbed into the
+    spin representation but re-emerges in the operator algebra for logical qubit operations:
+    σ^y_MFQ and σ^z_MFQ remain nonlocal strings of Pauli operators on the physical
+    spins, though they are efficiently implementable. Adiabatic preparation from the
+    trivial to the topological phase incurs a finite-time diabatic error that scales
     with the inverse ramp duration and the minimum gap.
 
     '
   preconditions:
-  - The fermionic model must map to a spin chain with only nearest-neighbor interactions (no long-range
-    hopping or multi-site pairing terms survive the transformation)
-  - The physical platform must support tunable nearest-neighbor XX coupling and single-site Z-field strength
-    over a wide range to enable adiabatic passage through the quantum phase transition
-  - The topological gap (proportional to the XX coupling) must remain open and larger than the dominant
-    local noise amplitude throughout the computation
+  - The fermionic model must map to a spin chain with only nearest-neighbor interactions
+    (no long-range hopping or multi-site pairing terms survive the transformation)
+  - The physical platform must support tunable nearest-neighbor XX coupling and single-site
+    Z-field strength over a wide range to enable adiabatic passage through the quantum
+    phase transition
+  - The topological gap (proportional to the XX coupling) must remain open and larger
+    than the dominant local noise amplitude throughout the computation
   failure_modes:
-  - If the topological Hamiltonian is switched off during computation, the energy gap closes and local
-    noise freely couples the logical subspace to excited states
-  - For finite chains, a nonzero transverse field lifts the ground-state degeneracy by an amount Γ ∝ exp(-N/n₀);
-    if N is too small or imperfections are too large, Γ exceeds the error-correction threshold
-  - Next-nearest-neighbor couplings introduced by imperfect control do not destroy the ground-state subspace
-    but induce coherent energy shifts that dephase the logical qubit over long times
+  - If the topological Hamiltonian is switched off during computation, the energy
+    gap closes and local noise freely couples the logical subspace to excited states
+  - For finite chains, a nonzero transverse field lifts the ground-state degeneracy
+    by an amount Γ ∝ exp(-N/n₀); if N is too small or imperfections are too large,
+    Γ exceeds the error-correction threshold
+  - Next-nearest-neighbor couplings introduced by imperfect control do not destroy
+    the ground-state subspace but induce coherent energy shifts that dephase the logical
+    qubit over long times
 sources:
 - id: ARXIV-1111.5603
   title: Topological Qubits with Majorana Fermions in Trapped Ions
@@ -196,6 +215,7 @@ provenance:
     exec_on: eng-17
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

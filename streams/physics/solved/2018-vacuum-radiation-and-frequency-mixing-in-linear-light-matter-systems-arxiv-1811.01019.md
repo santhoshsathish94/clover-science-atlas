@@ -12,135 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 900883372966bbc0536c46a0c055ae56e7d247c67ff28f299e62c51ee582ef5c
-one_sentence_insight: A linear medium whose resonance frequency is modulated in time can produce frequency-mixed
-  quantum vacuum radiation, despite frequency mixing normally requiring nonlinear materials.
-the_trick: The authors integrate out the matter oscillators in the path integral to obtain an effective
-  photon action, then apply a field transformation that projects the dispersive electromagnetic field
-  onto polariton normal modes. This converts the problem into ordinary single-particle quantum-mechanical
-  transition amplitudes for creating polariton pairs from the vacuum, exposing the frequency-mixing resonances
+one_sentence_insight: A linear medium whose resonance frequency is modulated in time
+  can produce frequency-mixed quantum vacuum radiation, despite frequency mixing normally
+  requiring nonlinear materials.
+the_trick: The authors integrate out the matter oscillators in the path integral to
+  obtain an effective photon action, then apply a field transformation that projects
+  the dispersive electromagnetic field onto polariton normal modes. This converts
+  the problem into ordinary single-particle quantum-mechanical transition amplitudes
+  for creating polariton pairs from the vacuum, exposing the frequency-mixing resonances
   as clean pair-creation conditions.
-counterfactual: Without the polariton transformation, the time-delayed material response remains encoded
-  as a nonlocal memory kernel in the dispersive propagator, so the frequency-mixing resonances stay buried
-  inside the propagator structure rather than surfacing as interpretable polariton-pair creation conditions.
+counterfactual: Without the polariton transformation, the time-delayed material response
+  remains encoded as a nonlocal memory kernel in the dispersive propagator, so the
+  frequency-mixing resonances stay buried inside the propagator structure rather than
+  surfacing as interpretable polariton-pair creation conditions.
 enabling_conditions:
-- The medium is modeled microscopically as harmonic oscillators coupled to the field via dipole interaction,
-  keeping dispersion explicit rather than hiding it in a frequency-dependent permittivity.
-- The time modulation of the resonance frequency is weak enough (|f| << 1) to be treated perturbatively
-  via an expansion in auxiliary propagators.
-- The coupling between field and oscillators is linear, allowing exact integration of oscillator degrees
-  of freedom in the path integral.
+- The medium is modeled microscopically as harmonic oscillators coupled to the field
+  via dipole interaction, keeping dispersion explicit rather than hiding it in a frequency-dependent
+  permittivity.
+- The time modulation of the resonance frequency is weak enough (|f| << 1) to be treated
+  perturbatively via an expansion in auxiliary propagators.
+- The coupling between field and oscillators is linear, allowing exact integration
+  of oscillator degrees of freedom in the path integral.
 problem_structure:
-  objects: Electromagnetic field coupled to a ensemble of harmonic matter oscillators whose resonance
-    frequencies may vary in space and time; the oscillators produce a dispersive, memory-kernel-bearing
-    medium described by a Hopfield-style action.
-  unknown: The spectrum of photons (and polaritons) excited from the quantum vacuum by temporal modulation
-    of the medium's resonance frequency, including which modulation frequencies trigger resonant pair
-    creation.
-  constraints: The medium is linear (dipole coupling only, no nonlinear susceptibility). Dispersion implies
-    a nonlocal-in-time memory kernel. The modulation is weak (|f| << 1). The path-integral quantization
-    must handle the nonlocal action consistently.
-  objective: Identify the resonance conditions under which the vacuum emits radiation at specific frequencies,
-    particularly frequency-mixed components outside the original modulation spectrum.
-  regime: Weak time-dependent perturbation of a dispersive linear medium; large-modulation-duration (large-τ)
-    limit where Fourier peaks become sharp; perturbative oscillator propagator expansion (Δ⁰, Δ¹, Δ²).
-  invariants: Energy bookkeeping between modulation frequencies and polariton/antipolariton branch pairs;
-    the Sellmeier dispersion relation in the static limit; the harmonic-oscillator structure of each polariton
-    normal mode after the field transformation.
+  objects: Electromagnetic field coupled to a ensemble of harmonic matter oscillators
+    whose resonance frequencies may vary in space and time; the oscillators produce
+    a dispersive, memory-kernel-bearing medium described by a Hopfield-style action.
+  unknown: The spectrum of photons (and polaritons) excited from the quantum vacuum
+    by temporal modulation of the medium's resonance frequency, including which modulation
+    frequencies trigger resonant pair creation.
+  constraints: The medium is linear (dipole coupling only, no nonlinear susceptibility).
+    Dispersion implies a nonlocal-in-time memory kernel. The modulation is weak (|f|
+    << 1). The path-integral quantization must handle the nonlocal action consistently.
+  objective: Identify the resonance conditions under which the vacuum emits radiation
+    at specific frequencies, particularly frequency-mixed components outside the original
+    modulation spectrum.
+  regime: Weak time-dependent perturbation of a dispersive linear medium; large-modulation-duration
+    (large-τ) limit where Fourier peaks become sharp; perturbative oscillator propagator
+    expansion (Δ⁰, Δ¹, Δ²).
+  invariants: Energy bookkeeping between modulation frequencies and polariton/antipolariton
+    branch pairs; the Sellmeier dispersion relation in the static limit; the harmonic-oscillator
+    structure of each polariton normal mode after the field transformation.
 failed_attempts:
 - approach: Phenomenological frequency-dependent permittivity ε(ω)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Replacing the microscopic absorption-re-emission chain by a frequency-dependent ε hides
-    the delayed temporal response that matters for time-dependent media, making the Lagrangian and Hamiltonian
-    ill-defined for quantisation.
+  why_it_failed: Replacing the microscopic absorption-re-emission chain by a frequency-dependent
+    ε hides the delayed temporal response that matters for time-dependent media, making
+    the Lagrangian and Hamiltonian ill-defined for quantisation.
   span: s:004
 - approach: Direct time-domain treatment of time-varying media without explicit dispersion
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Earlier treatments of time-varying media often overlooked material dispersion, even though
-    dispersion necessarily implies a delayed temporal response or memory effect, so the memory kernel's
-    non-trivial time dependence was never properly accounted for.
+  why_it_failed: Earlier treatments of time-varying media often overlooked material
+    dispersion, even though dispersion necessarily implies a delayed temporal response
+    or memory effect, so the memory kernel's non-trivial time dependence was never
+    properly accounted for.
   span: s:002
 - approach: Direct calculation of vacuum radiation from the nonlocal memory kernel
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: In the time domain, a time-dependent medium produces a memory kernel that changes non-trivially
-    with time, making direct calculation of vacuum radiation intractable without a representation that
-    reduces the field problem to ordinary oscillator transition amplitudes.
+  why_it_failed: In the time domain, a time-dependent medium produces a memory kernel
+    that changes non-trivially with time, making direct calculation of vacuum radiation
+    intractable without a representation that reduces the field problem to ordinary
+    oscillator transition amplitudes.
   span: s:009
 operator_interface:
   requires:
-  - A system whose coupled degrees of freedom can be modeled as linear oscillators with a time- or space-dependent
-    parameter
-  - A path-integral or equivalent quadratic-action formulation where the coupling between subsystems is
-    linear (allowing exact Gaussian integration)
-  - A static (unmodulated) baseline whose normal modes and spectral branches are analytically or numerically
-    identifiable
+  - A system whose coupled degrees of freedom can be modeled as linear oscillators
+    with a time- or space-dependent parameter
+  - A path-integral or equivalent quadratic-action formulation where the coupling
+    between subsystems is linear (allowing exact Gaussian integration)
+  - A static (unmodulated) baseline whose normal modes and spectral branches are analytically
+    or numerically identifiable
   produces:
-  - A set of decoupled single-mode actions in the new basis, each amenable to standard transition-amplitude
-    or pair-creation calculations
-  - Resolved resonance conditions expressed as energy-matching relations between modulation frequencies
-    and branch frequencies
+  - A set of decoupled single-mode actions in the new basis, each amenable to standard
+    transition-amplitude or pair-creation calculations
+  - Resolved resonance conditions expressed as energy-matching relations between modulation
+    frequencies and branch frequencies
   conflicts_with:
-  - Strong (non-perturbative) modulation where the weak-expansion in the modulation amplitude breaks down
-  - Systems where the coupling between subsystems is intrinsically nonlinear, preventing exact Gaussian
-    integration-out
-  - Media whose static normal modes cannot be cleanly separated into distinct branches (e.g., degenerate
-    or continuum spectra)
+  - Strong (non-perturbative) modulation where the weak-expansion in the modulation
+    amplitude breaks down
+  - Systems where the coupling between subsystems is intrinsically nonlinear, preventing
+    exact Gaussian integration-out
+  - Media whose static normal modes cannot be cleanly separated into distinct branches
+    (e.g., degenerate or continuum spectra)
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'Integrate out coupled auxiliary degrees of freedom via exact Gaussian path integration
-    to obtain an effective action for the primary field, then apply a bijective linear transformation
-    that diagonalizes the effective action into decoupled normal-mode (polariton) branches, converting
-    a nonlocal-in-time problem into a set of local single-oscillator transition-amplitude problems.
+  abstract_form: 'Integrate out coupled auxiliary degrees of freedom via exact Gaussian
+    path integration to obtain an effective action for the primary field, then apply
+    a bijective linear transformation that diagonalizes the effective action into
+    decoupled normal-mode (polariton) branches, converting a nonlocal-in-time problem
+    into a set of local single-oscillator transition-amplitude problems.
 
     '
-  before_state: 'A primary field linearly coupled to a bath of auxiliary oscillators whose parameters
-    may vary in space and time, yielding an effective action for the primary field that is nonlocal in
-    time through a memory kernel (dispersive propagator with poles encoding coupled branches).
+  before_state: 'A primary field linearly coupled to a bath of auxiliary oscillators
+    whose parameters may vary in space and time, yielding an effective action for
+    the primary field that is nonlocal in time through a memory kernel (dispersive
+    propagator with poles encoding coupled branches).
 
     '
-  obstacle: 'The memory kernel (nonlocal temporal response) entangles past and present field values, making
-    direct computation of vacuum-to-excited-state transition amplitudes intractable; the coupled branches
-    are hidden inside the dispersive propagator rather than exposed as independent excitable modes.
+  obstacle: 'The memory kernel (nonlocal temporal response) entangles past and present
+    field values, making direct computation of vacuum-to-excited-state transition
+    amplitudes intractable; the coupled branches are hidden inside the dispersive
+    propagator rather than exposed as independent excitable modes.
 
     '
-  transformation: '(1) Integrate out the auxiliary oscillator degrees of freedom in the path integral
-    (exact for linear coupling), producing an effective action for the primary field. (2) For the static
-    baseline, identify the poles of the inverse effective propagator to define normal-mode branches. (3)
-    Apply a bijective linear field transformation projecting the primary field onto these normal-mode
-    fields, diagonalizing the quadratic part of the effective action into decoupled harmonic-oscillator
+  transformation: '(1) Integrate out the auxiliary oscillator degrees of freedom in
+    the path integral (exact for linear coupling), producing an effective action for
+    the primary field. (2) For the static baseline, identify the poles of the inverse
+    effective propagator to define normal-mode branches. (3) Apply a bijective linear
+    field transformation projecting the primary field onto these normal-mode fields,
+    diagonalizing the quadratic part of the effective action into decoupled harmonic-oscillator
     actions per branch.
 
     '
-  invariant_exploited: 'The linearity of the coupling between primary and auxiliary fields ensures the
-    Gaussian path integral over auxiliary degrees of freedom is exact and produces a well-defined effective
-    quadratic action; the spectral decomposition of the static propagator provides a complete, orthogonal
-    basis (polariton branches) in which the quadratic action is diagonal.
+  invariant_exploited: 'The linearity of the coupling between primary and auxiliary
+    fields ensures the Gaussian path integral over auxiliary degrees of freedom is
+    exact and produces a well-defined effective quadratic action; the spectral decomposition
+    of the static propagator provides a complete, orthogonal basis (polariton branches)
+    in which the quadratic action is diagonal.
 
     '
-  cost_paid: 'The transformation is exact only for the static (unmodulated) baseline; time-dependent modulation
-    must then be treated perturbatively (weak-modulation expansion), introducing a truncation cost. The
-    diagonalization is branch-resolved, so interbranch processes require explicit perturbative coupling
-    terms rather than being captured at zeroth order.
+  cost_paid: 'The transformation is exact only for the static (unmodulated) baseline;
+    time-dependent modulation must then be treated perturbatively (weak-modulation
+    expansion), introducing a truncation cost. The diagonalization is branch-resolved,
+    so interbranch processes require explicit perturbative coupling terms rather than
+    being captured at zeroth order.
 
     '
   preconditions:
-  - Coupling between primary field and auxiliary degrees of freedom is linear (enabling exact Gaussian
-    integration-out)
-  - The static (unmodulated) system admits a complete spectral decomposition into distinct normal-mode
-    branches
-  - Time-dependent modulation of system parameters is weak enough to be treated as a perturbative correction
-    to the static diagonalized action
+  - Coupling between primary field and auxiliary degrees of freedom is linear (enabling
+    exact Gaussian integration-out)
+  - The static (unmodulated) system admits a complete spectral decomposition into
+    distinct normal-mode branches
+  - Time-dependent modulation of system parameters is weak enough to be treated as
+    a perturbative correction to the static diagonalized action
   failure_modes:
-  - Nonlinear coupling between primary and auxiliary fields prevents exact Gaussian integration-out, leaving
-    residual interactions in the effective action
-  - Degenerate or continuous spectral branches prevent a clean bijective projection onto discrete normal
-    modes
-  - Strong modulation invalidates the perturbative expansion, causing the decoupled-branch picture to
-    break down and resonances to shift or merge unpredictably
+  - Nonlinear coupling between primary and auxiliary fields prevents exact Gaussian
+    integration-out, leaving residual interactions in the effective action
+  - Degenerate or continuous spectral branches prevent a clean bijective projection
+    onto discrete normal modes
+  - Strong modulation invalidates the perturbative expansion, causing the decoupled-branch
+    picture to break down and resonances to shift or merge unpredictably
 sources:
 - id: ARXIV-1811.01019
   title: Vacuum radiation and frequency-mixing in linear light-matter systems
@@ -186,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -12,177 +12,211 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 371701e630ce7de33b9347b9e00ae649ab5841f1386b3ca678a7a03c183ea776
-one_sentence_insight: DLBCL is at least four genetically distinct subtypes—MCD, BN2, N1, and EZB—each
-  defined by co-occurring genomic aberrations, each with its own survival outcome and therapeutic vulnerabilities.
-the_trick: Instead of cataloguing individual gene mutations, the authors built an iterative co-occurrence
-  algorithm that groups DLBCL cases by which pairs of genetic alterations appear together far more often
-  than chance predicts, then moves cases between seed classes to optimize a genetic-distinctiveness metric
-  until four stable subtypes converge. This combinatorial grouping captures biological cooperation between
-  lesions that single-gene analysis cannot see, yielding subtypes whose combined aberrations predict survival
-  and drug response.
-counterfactual: Without co-occurrence-based subtyping, the roughly 20% of DLBCL cases classified as "unclassified"
-  by gene-expression profiling would remain a genetic black box, and the dramatic survival spread from
-  26% (MCD) to 68% (EZB) five-year overall survival would go undetected under standard ABC/GCB classification.
+one_sentence_insight: DLBCL is at least four genetically distinct subtypes—MCD, BN2,
+  N1, and EZB—each defined by co-occurring genomic aberrations, each with its own
+  survival outcome and therapeutic vulnerabilities.
+the_trick: Instead of cataloguing individual gene mutations, the authors built an
+  iterative co-occurrence algorithm that groups DLBCL cases by which pairs of genetic
+  alterations appear together far more often than chance predicts, then moves cases
+  between seed classes to optimize a genetic-distinctiveness metric until four stable
+  subtypes converge. This combinatorial grouping captures biological cooperation between
+  lesions that single-gene analysis cannot see, yielding subtypes whose combined aberrations
+  predict survival and drug response.
+counterfactual: Without co-occurrence-based subtyping, the roughly 20% of DLBCL cases
+  classified as "unclassified" by gene-expression profiling would remain a genetic
+  black box, and the dramatic survival spread from 26% (MCD) to 68% (EZB) five-year
+  overall survival would go undetected under standard ABC/GCB classification.
 enabling_conditions:
-- Multiplatform genomic profiling (exome, transcriptome, copy-number, targeted amplicon) on 574 DLBCL
-  biopsies providing sufficient mutation and alteration density per case
-- Fisher's exact test framework to quantify co-occurrence enrichment between pairs of genetic aberrations
-  beyond chance expectation
-- Iterative class-assignment algorithm with a genetic-distinctiveness objective function that can move
-  cases between seed classes to converge on stable subtypes
-- Independent random-forest validation method confirming the co-occurrence-derived subtypes with highly
-  significant overlap (P < 1×10⁻¹⁰⁵)
-- Clinical outcome data (240 untreated patients) enabling survival stratification by genetic subtype independent
-  of gene-expression subgroup
+- Multiplatform genomic profiling (exome, transcriptome, copy-number, targeted amplicon)
+  on 574 DLBCL biopsies providing sufficient mutation and alteration density per case
+- Fisher's exact test framework to quantify co-occurrence enrichment between pairs
+  of genetic aberrations beyond chance expectation
+- Iterative class-assignment algorithm with a genetic-distinctiveness objective function
+  that can move cases between seed classes to converge on stable subtypes
+- Independent random-forest validation method confirming the co-occurrence-derived
+  subtypes with highly significant overlap (P < 1×10⁻¹⁰⁵)
+- Clinical outcome data (240 untreated patients) enabling survival stratification
+  by genetic subtype independent of gene-expression subgroup
 problem_structure:
-  objects: A cohort of 574 DLBCL tumor biopsies, each characterized by a high-dimensional vector of genomic
-    aberrations (point mutations, copy-number alterations, translocations, fusions) across hundreds of
-    genes, plus gene-expression profiles and clinical outcomes.
-  unknown: A partition of the DLBCL cohort into genetically coherent subtypes such that each subtype is
-    defined by a specific constellation of co-occurring aberrations, and each subtype maps to a distinct
-    clinical behavior (survival, pathway dependency, drug sensitivity).
-  constraints: Each subtype must be defined by co-occurrence patterns that are statistically significant
-    (Fisher's exact test), must be reproducible by an independent method (random forest), and must add
-    prognostic information beyond the existing IPI model and gene-expression subgroups. The partition
-    must be derived from genetic data alone, not from expression phenotypes.
-  objective: Maximize genetic distinctiveness of subtypes (minimize within-subtype heterogeneity of co-occurring
-    aberration patterns) while ensuring each subtype carries independent prognostic and therapeutic signal.
-  regime: Moderate-sample regime (574 biopsies, 372 genes targeted by amplicon sequencing) where individual
-    mutation frequencies are low enough that single-gene analysis lacks power, but co-occurrence of specific
-    pairs rises above noise.
-  invariants: The ABC/GCB gene-expression dichotomy is a phenotypic overlay that partially but imperfectly
-    maps onto genetic subtypes; genetic subtype adds prognostic information independent of expression
-    subgroup (P = 0.001 for OS), and expression subgroup adds information independent of genetic subtype
-    (P = 7.91×10⁻⁷), confirming the two classifications are complementary rather than redundant.
+  objects: A cohort of 574 DLBCL tumor biopsies, each characterized by a high-dimensional
+    vector of genomic aberrations (point mutations, copy-number alterations, translocations,
+    fusions) across hundreds of genes, plus gene-expression profiles and clinical
+    outcomes.
+  unknown: A partition of the DLBCL cohort into genetically coherent subtypes such
+    that each subtype is defined by a specific constellation of co-occurring aberrations,
+    and each subtype maps to a distinct clinical behavior (survival, pathway dependency,
+    drug sensitivity).
+  constraints: Each subtype must be defined by co-occurrence patterns that are statistically
+    significant (Fisher's exact test), must be reproducible by an independent method
+    (random forest), and must add prognostic information beyond the existing IPI model
+    and gene-expression subgroups. The partition must be derived from genetic data
+    alone, not from expression phenotypes.
+  objective: Maximize genetic distinctiveness of subtypes (minimize within-subtype
+    heterogeneity of co-occurring aberration patterns) while ensuring each subtype
+    carries independent prognostic and therapeutic signal.
+  regime: Moderate-sample regime (574 biopsies, 372 genes targeted by amplicon sequencing)
+    where individual mutation frequencies are low enough that single-gene analysis
+    lacks power, but co-occurrence of specific pairs rises above noise.
+  invariants: The ABC/GCB gene-expression dichotomy is a phenotypic overlay that partially
+    but imperfectly maps onto genetic subtypes; genetic subtype adds prognostic information
+    independent of expression subgroup (P = 0.001 for OS), and expression subgroup
+    adds information independent of genetic subtype (P = 7.91×10⁻⁷), confirming the
+    two classifications are complementary rather than redundant.
 failed_attempts:
 - approach: Single-gene recurrent mutation cataloguing
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Prior genomic studies examined recurrent mutations in individual genes in isolation,
-    yielding a list of oncogenic mechanisms one gene at a time without capturing how constellations of
-    co-occurring aberrations define biologically and clinically distinct diseases, making it impossible
-    to connect genetic lesions to distinct clinical outcomes or subtype-specific therapeutic vulnerabilities.
+  why_it_failed: Prior genomic studies examined recurrent mutations in individual
+    genes in isolation, yielding a list of oncogenic mechanisms one gene at a time
+    without capturing how constellations of co-occurring aberrations define biologically
+    and clinically distinct diseases, making it impossible to connect genetic lesions
+    to distinct clinical outcomes or subtype-specific therapeutic vulnerabilities.
   span: s:006
 - approach: Gene-expression profiling (ABC vs GCB classification)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Gene-expression profiling captured phenotypic differences but left 10–20% of cases unclassified
-    and did not reveal the underlying genetic drivers; the ABC subgroup itself was heterogeneous, with
-    cases carrying CD79B and MYD88L265P mutations responding to ibrutinib while other ABC cases did not,
-    showing that phenotype alone could not identify genotype-defined therapeutic subgroups.
+  why_it_failed: Gene-expression profiling captured phenotypic differences but left
+    10–20% of cases unclassified and did not reveal the underlying genetic drivers;
+    the ABC subgroup itself was heterogeneous, with cases carrying CD79B and MYD88L265P
+    mutations responding to ibrutinib while other ABC cases did not, showing that
+    phenotype alone could not identify genotype-defined therapeutic subgroups.
   span: s:005
 - approach: Unclassified DLBCL as a monolithic residual category
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The unclassified DLBCL cases, enriched for NOTCH2 mutations and BCL6 fusions that significantly
-    co-occurred (P = 2.78×10⁻¹²), did not fit neatly into either the ABC or GCB paradigm, and without
-    a method to discover genetic subtypes from co-occurrence patterns, these cases remained a genetic
-    black box with no actionable classification.
+  why_it_failed: The unclassified DLBCL cases, enriched for NOTCH2 mutations and BCL6
+    fusions that significantly co-occurred (P = 2.78×10⁻¹²), did not fit neatly into
+    either the ABC or GCB paradigm, and without a method to discover genetic subtypes
+    from co-occurrence patterns, these cases remained a genetic black box with no
+    actionable classification.
   span: s:009
 operator_interface:
   requires:
-  - A heterogeneous population of items each characterized by a high-dimensional binary or categorical
-    feature vector of co-occurring alterations
-  - A statistical test (e.g., Fisher's exact) capable of detecting non-random co-occurrence above chance
-    given fixed marginals
-  - Sufficient sample size per feature to estimate co-occurrence frequencies with statistical power
+  - A heterogeneous population of items each characterized by a high-dimensional binary
+    or categorical feature vector of co-occurring alterations
+  - A statistical test (e.g., Fisher's exact) capable of detecting non-random co-occurrence
+    above chance given fixed marginals
+  - Sufficient sample size per feature to estimate co-occurrence frequencies with
+    statistical power
   produces:
-  - A partition of the population into genetically (or structurally) pure subtypes, each defined by a
-    characteristic constellation of co-occurring features
-  - A subtype predictor (e.g., random-forest or logistic classifier) achieving high cross-validated accuracy
-    on held-out cases
-  - Subtype-specific pathway-dependency profiles and survival stratification complementary to existing
-    phenotype-based classifications
+  - A partition of the population into genetically (or structurally) pure subtypes,
+    each defined by a characteristic constellation of co-occurring features
+  - A subtype predictor (e.g., random-forest or logistic classifier) achieving high
+    cross-validated accuracy on held-out cases
+  - Subtype-specific pathway-dependency profiles and survival stratification complementary
+    to existing phenotype-based classifications
   conflicts_with:
-  - Populations where features are mutually exclusive by design (co-occurrence signal is zero by construction)
-  - Cases where the number of features is so large relative to sample size that co-occurrence tests lack
-    power and seed selection becomes arbitrary
-  - Heterogeneous populations where the dominant signal is a single feature rather than combinatorial
-    co-occurrence (subtypes collapse to single-feature splits)
+  - Populations where features are mutually exclusive by design (co-occurrence signal
+    is zero by construction)
+  - Cases where the number of features is so large relative to sample size that co-occurrence
+    tests lack power and seed selection becomes arbitrary
+  - Heterogeneous populations where the dominant signal is a single feature rather
+    than combinatorial co-occurrence (subtypes collapse to single-feature splits)
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'An iterative co-occurrence optimization algorithm partitions a heterogeneous population
-    into
+  abstract_form: 'An iterative co-occurrence optimization algorithm partitions a heterogeneous
+    population into
 
-    subtypes by identifying seed pairs of features whose joint occurrence exceeds chance expectation,
+    subtypes by identifying seed pairs of features whose joint occurrence exceeds
+    chance expectation,
 
-    then greedily reassigning members to maximize within-subtype feature co-occurrence purity,
+    then greedily reassigning members to maximize within-subtype feature co-occurrence
+    purity,
 
-    reducing a high-dimensional combinatorial feature landscape to a small set of clinically and
+    reducing a high-dimensional combinatorial feature landscape to a small set of
+    clinically and
 
     mechanistically distinct classes each with its own dependency structure.
 
     '
-  before_state: 'A population of items each described by a vector of binary/categorical alterations (mutations,
+  before_state: 'A population of items each described by a vector of binary/categorical
+    alterations (mutations,
 
-    translocations, copy-number changes), with no known grouping structure; existing phenotype-based
+    translocations, copy-number changes), with no known grouping structure; existing
+    phenotype-based
 
-    classification leaves a substantial unclassified residual and does not reveal which combinations
+    classification leaves a substantial unclassified residual and does not reveal
+    which combinations
 
     of alterations define biologically coherent subgroups.
 
     '
-  obstacle: 'Single-feature marginal analysis cannot detect that specific pairs or constellations of features
+  obstacle: 'Single-feature marginal analysis cannot detect that specific pairs or
+    constellations of features
 
-    co-occur non-randomly and jointly define a distinct subgroup with unique behavior; the combinatorial
+    co-occur non-randomly and jointly define a distinct subgroup with unique behavior;
+    the combinatorial
 
-    space of possible groupings is exponential, and unsupervised clustering on raw feature vectors
+    space of possible groupings is exponential, and unsupervised clustering on raw
+    feature vectors
 
     does not enforce co-occurrence purity.
 
     '
-  transformation: '(1) Enumerate all pairwise feature co-occurrences via Fisher''s exact test on 2×2 contingency
+  transformation: '(1) Enumerate all pairwise feature co-occurrences via Fisher''s
+    exact test on 2×2 contingency
 
-    tables with fixed marginals; (2) select top-ranked co-occurring pairs as seed classes; (3) iteratively
+    tables with fixed marginals; (2) select top-ranked co-occurring pairs as seed
+    classes; (3) iteratively
 
-    move each item between seed classes to maximize a genetic-distinctiveness objective (within-class
+    move each item between seed classes to maximize a genetic-distinctiveness objective
+    (within-class
 
-    co-occurrence enrichment vs. between-class separation); (4) converge to a stable partition of
+    co-occurrence enrichment vs. between-class separation); (4) converge to a stable
+    partition of
 
-    subtypes, each characterized by its defining co-occurring feature constellation; (5) train a
+    subtypes, each characterized by its defining co-occurring feature constellation;
+    (5) train a
 
     cross-validated predictor on the resulting labels.
 
     '
-  invariant_exploited: 'Non-random co-occurrence of specific feature pairs (statistical dependence beyond
-    marginal
+  invariant_exploited: 'Non-random co-occurrence of specific feature pairs (statistical
+    dependence beyond marginal
 
-    frequencies) is a stable, reproducible signal that survives cross-validation and random-forest
+    frequencies) is a stable, reproducible signal that survives cross-validation and
+    random-forest
 
-    validation, indicating that the co-occurring features cooperate mechanistically to define a
+    validation, indicating that the co-occurring features cooperate mechanistically
+    to define a
 
     distinct subgroup rather than arising by chance.
 
     '
-  cost_paid: 'Only ~45% of the population is assigned to genetically pure subtypes; the remaining ~55%
+  cost_paid: 'Only ~45% of the population is assigned to genetically pure subtypes;
+    the remaining ~55%
 
-    ("other") is unclassified, representing a substantial coverage loss. The seed selection is
+    ("other") is unclassified, representing a substantial coverage loss. The seed
+    selection is
 
-    heuristic and may miss subtypes not anchored by a strong co-occurring pair. The iterative
+    heuristic and may miss subtypes not anchored by a strong co-occurring pair. The
+    iterative
 
-    reassignment objective is non-convex and may converge to local optima. Survival validation
+    reassignment objective is non-convex and may converge to local optima. Survival
+    validation
 
     requires a separate untreated cohort, limiting immediate clinical applicability.
 
     '
   preconditions:
-  - Features must be binary or discretized categorical (mutation present/absent, translocation yes/no)
-    so that 2×2 contingency tables are well-defined
-  - Sample size must be large enough that Fisher's exact test has power to detect co-occurrence enrichment
-    for the relevant feature pairs
-  - At least some feature pairs must exhibit genuine biological cooperation (non-random co-occurrence)
-    to serve as informative seeds
-  - A held-out or cross-validation set must be available to confirm that discovered subtypes generalize
-    beyond the discovery cohort
+  - Features must be binary or discretized categorical (mutation present/absent, translocation
+    yes/no) so that 2×2 contingency tables are well-defined
+  - Sample size must be large enough that Fisher's exact test has power to detect
+    co-occurrence enrichment for the relevant feature pairs
+  - At least some feature pairs must exhibit genuine biological cooperation (non-random
+    co-occurrence) to serve as informative seeds
+  - A held-out or cross-validation set must be available to confirm that discovered
+    subtypes generalize beyond the discovery cohort
   failure_modes:
-  - If all features are independently distributed (no co-occurrence enrichment), the algorithm produces
-    no meaningful seeds and fails to partition
-  - If the dominant heterogeneity is driven by a single feature rather than co-occurring pairs, co-occurrence-based
-    subtyping collapses to a trivial single-feature split and adds no information over marginal analysis
-  - If the feature space is extremely high-dimensional relative to sample size, multiple-testing burden
-    overwhelms the co-occurrence signal and seed selection becomes unstable
-  - If the population is too homogeneous (low feature variance), all items cluster into one subtype and
-    the partition is degenerate
+  - If all features are independently distributed (no co-occurrence enrichment), the
+    algorithm produces no meaningful seeds and fails to partition
+  - If the dominant heterogeneity is driven by a single feature rather than co-occurring
+    pairs, co-occurrence-based subtyping collapses to a trivial single-feature split
+    and adds no information over marginal analysis
+  - If the feature space is extremely high-dimensional relative to sample size, multiple-testing
+    burden overwhelms the co-occurrence signal and seed selection becomes unstable
+  - If the population is too homogeneous (low feature variance), all items cluster
+    into one subtype and the partition is degenerate
 sources:
 - id: PMC-6010183
   title: Genetics and Pathogenesis of Diffuse Large B-Cell Lymphoma
@@ -230,6 +264,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

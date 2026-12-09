@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: W2896968078
 kind: solved_problem
-title: Magnetic hysteresis up to 80 kelvin in a dysprosium metallocene single-molecule magnet
+title: Magnetic hysteresis up to 80 kelvin in a dysprosium metallocene single-molecule
+  magnet
 year: 2018
 streams:
 - materials
@@ -12,133 +13,157 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ee569d7fa62a453aad2ed95bf936381d6b3e3963f150887d6de053fe467884bf
-one_sentence_insight: Choosing cyclopentadienyl ligands with just enough bulk to widen the metal–ligand–metal
-  angle but not block close approach creates a sufficiently axial crystal field for magnetic hysteresis
-  above 80 K.
-the_trick: The design deliberately selects penta-isopropyl-substituted cyclopentadienyl (Cp*i*Pr₅) ligands
-  whose steric bulk widens the Cp–Dy–Cp bending angle while still allowing the ligands to approach the
-  Dy³⁺ center closely. This geometry, combined with replacing the bridging hydride/borohydride with a
-  simple η⁵-Cp* ligand, eliminates competing equatorial crystal-field components and produces a crystal
-  field where the axial second-rank parameter B₂⁰ dominates by at least two orders of magnitude, yielding
-  a perfectly axial g-tensor that blocks quantum tunnelling of the magnetization at zero field.
-counterfactual: Without this ligand design, the precursor borohydride complexes retain pseudo-octahedral
-  or equatorial coordination that introduces a non-negligible equatorial crystal field, collapsing the
-  energy barrier to as low as 7 cm⁻¹ and accelerating quantum tunnelling of the magnetization by seven
-  orders of magnitude, which destroys any possibility of high-temperature magnetic blocking.
+one_sentence_insight: Choosing cyclopentadienyl ligands with just enough bulk to widen
+  the metal–ligand–metal angle but not block close approach creates a sufficiently
+  axial crystal field for magnetic hysteresis above 80 K.
+the_trick: The design deliberately selects penta-isopropyl-substituted cyclopentadienyl
+  (Cp*i*Pr₅) ligands whose steric bulk widens the Cp–Dy–Cp bending angle while still
+  allowing the ligands to approach the Dy³⁺ center closely. This geometry, combined
+  with replacing the bridging hydride/borohydride with a simple η⁵-Cp* ligand, eliminates
+  competing equatorial crystal-field components and produces a crystal field where
+  the axial second-rank parameter B₂⁰ dominates by at least two orders of magnitude,
+  yielding a perfectly axial g-tensor that blocks quantum tunnelling of the magnetization
+  at zero field.
+counterfactual: Without this ligand design, the precursor borohydride complexes retain
+  pseudo-octahedral or equatorial coordination that introduces a non-negligible equatorial
+  crystal field, collapsing the energy barrier to as low as 7 cm⁻¹ and accelerating
+  quantum tunnelling of the magnetization by seven orders of magnitude, which destroys
+  any possibility of high-temperature magnetic blocking.
 enabling_conditions:
-- Steric bulk of Cp*i*Pr₅ substituents is sufficient to widen the Cp–Dy–Cp angle but not so large as to
-  prevent close ligand approach to Dy³⁺
-- Replacement of bridging borohydride/hydride with a simple η⁵-Cp* ligand eliminates equatorial crystal-field
-  contributions
-- The resulting crystal field is dominated by the axial second-rank parameter B₂⁰ by at least two orders
-  of magnitude over all other parameters
-- The ground Kramers doublet has a perfectly axial g-tensor (gₓ = gᵧ = 0, g_z = 20) that completely blocks
-  QTM at zero field
-- The Dy³⁺ ion provides a large magnetic anisotropy with a well-isolated ground doublet of opposite orientation
+- Steric bulk of Cp*i*Pr₅ substituents is sufficient to widen the Cp–Dy–Cp angle but
+  not so large as to prevent close ligand approach to Dy³⁺
+- Replacement of bridging borohydride/hydride with a simple η⁵-Cp* ligand eliminates
+  equatorial crystal-field contributions
+- The resulting crystal field is dominated by the axial second-rank parameter B₂⁰
+  by at least two orders of magnitude over all other parameters
+- The ground Kramers doublet has a perfectly axial g-tensor (gₓ = gᵧ = 0, g_z = 20)
+  that completely blocks QTM at zero field
+- The Dy³⁺ ion provides a large magnetic anisotropy with a well-isolated ground doublet
+  of opposite orientation
 problem_structure:
-  objects: Mononuclear dysprosium(III) metallocene cations with two cyclopentadienyl-type ligands, characterized
-    by their ligand substituents, coordination geometry, and crystal-field environment.
-  unknown: The maximum temperature at which magnetic hysteresis (remanence and coercivity) persists in
-    a single-molecule magnet, governed by the height of the magnetization-reversal energy barrier U_eff
-    and the suppression of quantum tunnelling.
-  constraints: The crystal field must be strongly axial (dominated by B₂⁰) to maintain uniaxial anisotropy;
-    any equatorial crystal-field component introduces transverse anisotropy that enables quantum tunnelling
-    of the magnetization and collapses the blocking barrier. The ligand geometry must simultaneously allow
-    close metal–ligand contact (for strong CF) and enforce a wide bending angle (for axiality).
-  objective: Maximize the magnetic blocking temperature by engineering a crystal field whose axiality
-    suppresses quantum tunnelling and maximizes U_eff, pushing hysteresis above 77 K (liquid-nitrogen
-    temperature).
-  regime: Molecular magnetism in the thermally activated (Orbach) regime above ~55 K, where magnetization
-    relaxation is dominated by spin–phonon coupling; below 10 K quantum tunnelling dominates, and above
-    85 K thermal energy overcomes the barrier entirely.
-  invariants: The Kramers degeneracy of the Dy³⁺ ground doublet (half-integer spin, time-reversal symmetry)
-    is preserved; the total spin–orbit-coupled manifold of Dy³⁺ (J = 15/2) is fixed; the axial crystal-field
-    symmetry (C∞v-like) is maintained by the ligand geometry.
+  objects: Mononuclear dysprosium(III) metallocene cations with two cyclopentadienyl-type
+    ligands, characterized by their ligand substituents, coordination geometry, and
+    crystal-field environment.
+  unknown: The maximum temperature at which magnetic hysteresis (remanence and coercivity)
+    persists in a single-molecule magnet, governed by the height of the magnetization-reversal
+    energy barrier U_eff and the suppression of quantum tunnelling.
+  constraints: The crystal field must be strongly axial (dominated by B₂⁰) to maintain
+    uniaxial anisotropy; any equatorial crystal-field component introduces transverse
+    anisotropy that enables quantum tunnelling of the magnetization and collapses
+    the blocking barrier. The ligand geometry must simultaneously allow close metal–ligand
+    contact (for strong CF) and enforce a wide bending angle (for axiality).
+  objective: Maximize the magnetic blocking temperature by engineering a crystal field
+    whose axiality suppresses quantum tunnelling and maximizes U_eff, pushing hysteresis
+    above 77 K (liquid-nitrogen temperature).
+  regime: Molecular magnetism in the thermally activated (Orbach) regime above ~55
+    K, where magnetization relaxation is dominated by spin–phonon coupling; below
+    10 K quantum tunnelling dominates, and above 85 K thermal energy overcomes the
+    barrier entirely.
+  invariants: The Kramers degeneracy of the Dy³⁺ ground doublet (half-integer spin,
+    time-reversal symmetry) is preserved; the total spin–orbit-coupled manifold of
+    Dy³⁺ (J = 15/2) is fixed; the axial crystal-field symmetry (C∞v-like) is maintained
+    by the ligand geometry.
 failed_attempts:
-- approach: Precursor borohydride complex 1, [(η⁵-Cp*i*Pr₅)Dy(η⁵-BH₄)], with pseudo-octahedral coordination
-    geometry
+- approach: Precursor borohydride complex 1, [(η⁵-Cp*i*Pr₅)Dy(η⁵-BH₄)], with pseudo-octahedral
+    coordination geometry
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The pseudo-octahedral coordination introduced a non-negligible equatorial crystal field
-    that destroyed uniaxial anisotropy, limiting slow magnetic relaxation to only 30 K with a modest energy
-    barrier of 241(7) cm⁻¹ and quantum tunnelling of the magnetization occurring seven orders of magnitude
-    faster than in the successful compound 3.
+  why_it_failed: The pseudo-octahedral coordination introduced a non-negligible equatorial
+    crystal field that destroyed uniaxial anisotropy, limiting slow magnetic relaxation
+    to only 30 K with a modest energy barrier of 241(7) cm⁻¹ and quantum tunnelling
+    of the magnetization occurring seven orders of magnitude faster than in the successful
+    compound 3.
   span: s:011
-- approach: Second precursor borohydride complex 2 with even more prominent competing equatorial field
+- approach: Second precursor borohydride complex 2 with even more prominent competing
+    equatorial field
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The competing equatorial field was even more prominent than in complex 1, yielding negligibly
-    small energy barrier of just 7(1) cm⁻¹ and out-of-phase susceptibility peaks that were essentially
-    temperature-independent from 3 to 20 K, confirming complete collapse of the blocking barrier due to
-    equatorial crystal-field contamination.
+  why_it_failed: The competing equatorial field was even more prominent than in complex
+    1, yielding negligibly small energy barrier of just 7(1) cm⁻¹ and out-of-phase
+    susceptibility peaks that were essentially temperature-independent from 3 to 20
+    K, confirming complete collapse of the blocking barrier due to equatorial crystal-field
+    contamination.
   span: s:011
 operator_interface:
   requires:
-  - A two-center coordination geometry amenable to steric tuning of inter-center angle and distance
-  - A paramagnetic center with a Kramers or near-Kramers ground doublet whose g-tensor can be shaped by
-    ligand-field symmetry
-  - Ability to synthesize and isolate a discrete molecular species with controlled ligand substituents
+  - A two-center coordination geometry amenable to steric tuning of inter-center angle
+    and distance
+  - A paramagnetic center with a Kramers or near-Kramers ground doublet whose g-tensor
+    can be shaped by ligand-field symmetry
+  - Ability to synthesize and isolate a discrete molecular species with controlled
+    ligand substituents
   produces:
-  - A uniaxial anisotropy barrier whose height scales with the dominant axial crystal-field parameter
-  - Suppressed quantum tunnelling at zero field when the ground-state g-tensor is perfectly axial
+  - A uniaxial anisotropy barrier whose height scales with the dominant axial crystal-field
+    parameter
+  - Suppressed quantum tunnelling at zero field when the ground-state g-tensor is
+    perfectly axial
   - Thermally activated magnetization reversal with a measurable blocking temperature
   conflicts_with:
-  - Coordination geometries that enforce pseudo-octahedral or equatorial coordination, reintroducing transverse
-    crystal-field components that collapse the barrier
-  - Ligand bulk so extreme that it prevents close approach of the ligand to the central ion, degrading
-    the crystal-field strength
+  - Coordination geometries that enforce pseudo-octahedral or equatorial coordination,
+    reintroducing transverse crystal-field components that collapse the barrier
+  - Ligand bulk so extreme that it prevents close approach of the ligand to the central
+    ion, degrading the crystal-field strength
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Deliberately engineer the steric and electronic environment around a bistable quantum
-    degree of freedom by selecting structural substituents that maximize a single dominant anisotropy
-    axis while suppressing competing transverse perturbations, thereby raising the energy barrier for
-    state reversal above a target operating temperature.
+  abstract_form: 'Deliberately engineer the steric and electronic environment around
+    a bistable quantum degree of freedom by selecting structural substituents that
+    maximize a single dominant anisotropy axis while suppressing competing transverse
+    perturbations, thereby raising the energy barrier for state reversal above a target
+    operating temperature.
 
     '
-  before_state: 'A bistable quantum system (magnetic moment, charge state, or conformation) whose two-state
-    energy landscape is governed by a multi-axis potential with comparable barrier heights along competing
-    directions, yielding fast state reversal and no memory at practical temperatures.
+  before_state: 'A bistable quantum system (magnetic moment, charge state, or conformation)
+    whose two-state energy landscape is governed by a multi-axis potential with comparable
+    barrier heights along competing directions, yielding fast state reversal and no
+    memory at practical temperatures.
 
     '
-  obstacle: 'Competing transverse (equatorial) perturbations in the Hamiltonian break the uniaxial symmetry,
-    collapsing the energy barrier and enabling quantum tunnelling of the state at rates orders of magnitude
-    faster than thermally activated reversal, destroying memory above cryogenic temperatures.
+  obstacle: 'Competing transverse (equatorial) perturbations in the Hamiltonian break
+    the uniaxial symmetry, collapsing the energy barrier and enabling quantum tunnelling
+    of the state at rates orders of magnitude faster than thermally activated reversal,
+    destroying memory above cryogenic temperatures.
 
     '
-  transformation: 'Select structural substituents with a calibrated steric profile — large enough to widen
-    the inter-ligand angle (enhancing the dominant axial crystal-field parameter) but not so large as
-    to prevent close approach to the central ion — thereby creating a Hamiltonian dominated by a single
-    anisotropy axis with transverse terms suppressed by at least two orders of magnitude.
+  transformation: 'Select structural substituents with a calibrated steric profile
+    — large enough to widen the inter-ligand angle (enhancing the dominant axial crystal-field
+    parameter) but not so large as to prevent close approach to the central ion —
+    thereby creating a Hamiltonian dominated by a single anisotropy axis with transverse
+    terms suppressed by at least two orders of magnitude.
 
     '
-  invariant_exploited: 'The axial second-rank crystal-field parameter B₂⁰ dominates all other parameters
-    by ≥100×, and the ground Kramers doublet possesses a perfectly axial g-tensor (gₓ = gᵧ = 0, g_z ≠
-    0), which together eliminate the matrix elements required for zero-field quantum tunnelling and enforce
-    purely thermally activated (Orbach) relaxation at high temperature.
+  invariant_exploited: 'The axial second-rank crystal-field parameter B₂⁰ dominates
+    all other parameters by ≥100×, and the ground Kramers doublet possesses a perfectly
+    axial g-tensor (gₓ = gᵧ = 0, g_z ≠ 0), which together eliminate the matrix elements
+    required for zero-field quantum tunnelling and enforce purely thermally activated
+    (Orbach) relaxation at high temperature.
 
     '
-  cost_paid: 'Steric tuning restricts the set of viable ligand geometries to a narrow design window (wide
-    angle but close approach); the resulting barrier is finite, so hysteresis closes above a maximum blocking
-    temperature (~85 K in the demonstrated case); sweep-rate-dependent coercivity means the measured barrier
-    is kinetically, not thermodynamically, bounded.
+  cost_paid: 'Steric tuning restricts the set of viable ligand geometries to a narrow
+    design window (wide angle but close approach); the resulting barrier is finite,
+    so hysteresis closes above a maximum blocking temperature (~85 K in the demonstrated
+    case); sweep-rate-dependent coercivity means the measured barrier is kinetically,
+    not thermodynamically, bounded.
 
     '
   preconditions:
-  - The system must have a well-defined ground doublet whose anisotropy is controllable by ligand-field
-    symmetry
-  - The central ion must possess sufficient intrinsic magnetic anisotropy (large spin-orbit coupling)
-    for crystal-field engineering to translate into a usable barrier
-  - Synthetic accessibility of the target coordination geometry with the chosen bulky substituents
+  - The system must have a well-defined ground doublet whose anisotropy is controllable
+    by ligand-field symmetry
+  - The central ion must possess sufficient intrinsic magnetic anisotropy (large spin-orbit
+    coupling) for crystal-field engineering to translate into a usable barrier
+  - Synthetic accessibility of the target coordination geometry with the chosen bulky
+    substituents
   failure_modes:
-  - Excessive steric bulk prevents close ligand approach, reducing crystal-field strength and collapsing
-    the barrier (as in precursor 2 with U_eff = 7 cm⁻¹)
-  - Residual equatorial coordination (pseudo-octahedral geometry) reintroduces transverse crystal-field
-    terms, enabling fast quantum tunnelling (as in precursor 1 with QTM ~7 orders of magnitude faster)
-  - Temperature exceeds the maximum blocking temperature, at which thermal energy overcomes the Orbach
-    barrier and hysteresis loops fully close
+  - Excessive steric bulk prevents close ligand approach, reducing crystal-field strength
+    and collapsing the barrier (as in precursor 2 with U_eff = 7 cm⁻¹)
+  - Residual equatorial coordination (pseudo-octahedral geometry) reintroduces transverse
+    crystal-field terms, enabling fast quantum tunnelling (as in precursor 1 with
+    QTM ~7 orders of magnitude faster)
+  - Temperature exceeds the maximum blocking temperature, at which thermal energy
+    overcomes the Orbach barrier and hysteresis loops fully close
 sources:
 - id: W2896968078
-  title: Magnetic hysteresis up to 80 kelvin in a dysprosium metallocene single-molecule magnet
+  title: Magnetic hysteresis up to 80 kelvin in a dysprosium metallocene single-molecule
+    magnet
   url: https://doi.org/10.1126/science.aav0652
 solves:
 - P-magnetic-hysteresis-up-to-80-kelvin-in-a-dysprosium-meta
@@ -182,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

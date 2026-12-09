@@ -12,125 +12,141 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 6b4609bdbac164f3771f708f0e78ac8ff2e3d36fe4a1d12d6c35d8beb9019644
-one_sentence_insight: PDDL2.1 extends classical planning with numeric fluents, plan metrics, and durative
-  actions so planners can model real-world temporal and resource-intensive domains in one standard language.
-the_trick: Three orthogonal extensions—numeric expressions with assign/increase/decrease operators, an
-  optional plan metric field for quality evaluation, and durative actions with temporally annotated conditions
-  and effects at (at start), (over all), and (at end)—are layered onto the existing STRIPS-inspired PDDL
-  core without breaking backward compatibility. Numeric expressions are barred from predicate arguments,
+one_sentence_insight: PDDL2.1 extends classical planning with numeric fluents, plan
+  metrics, and durative actions so planners can model real-world temporal and resource-intensive
+  domains in one standard language.
+the_trick: Three orthogonal extensions—numeric expressions with assign/increase/decrease
+  operators, an optional plan metric field for quality evaluation, and durative actions
+  with temporally annotated conditions and effects at (at start), (over all), and
+  (at end)—are layered onto the existing STRIPS-inspired PDDL core without breaking
+  backward compatibility. Numeric expressions are barred from predicate arguments,
   keeping the ontology object-oriented and avoiding infinite-domain issues.
-counterfactual: Without PDDL2.1, each application community built its own planner with proprietary modelling
-  conventions, making it impossible to reproduce results or compare approaches empirically, which blocked
-  scientific progress in temporal planning.
+counterfactual: Without PDDL2.1, each application community built its own planner
+  with proprietary modelling conventions, making it impossible to reproduce results
+  or compare approaches empirically, which blocked scientific progress in temporal
+  planning.
 enabling_conditions:
-- Existing PDDL core with Lisp-like parenthesised syntax and domain/problem separation providing a stable
-  foundation to extend
-- Philosophical decision to bar numeric expressions from predicate arguments, keeping the language object-oriented
-- Temporal annotation scheme (at start / over all / at end) giving precise semantics for when conditions
-  and effects fire
-- Duration expressions supporting both fixed values and inequalities, enabling flexible temporal modelling
+- Existing PDDL core with Lisp-like parenthesised syntax and domain/problem separation
+  providing a stable foundation to extend
+- Philosophical decision to bar numeric expressions from predicate arguments, keeping
+  the language object-oriented
+- Temporal annotation scheme (at start / over all / at end) giving precise semantics
+  for when conditions and effects fire
+- Duration expressions supporting both fixed values and inequalities, enabling flexible
+  temporal modelling
 problem_structure:
-  objects: Actions with pre- and post-conditions, numeric fluents (typed functions over domain objects),
-    logical predicates, durative actions with temporal annotations, and plan metrics as numeric expressions
-    over fluents.
-  unknown: A valid sequence of durative actions (a plan) that achieves a goal state while optimising a
-    numeric quality metric such as total time or fuel consumption.
-  constraints: No logical condition may be both asserted and negated at the same instant; conditions required
-    to hold over an interval cannot be asserted at the same instant; numeric fluents cannot appear as
-    predicate arguments; duration constraints must not be violated by concurrent actions (no-moving-targets
-    rule).
-  objective: Find a temporally valid plan that achieves all goal conditions and minimises or maximises
-    a declared plan metric (e.g., total-time, fuel usage).
-  regime: Real-world application domains involving time, continuous numeric resources, and concurrent
-    actions—spacecraft control, logistics, manufacturing, observation scheduling—beyond the reach of classical
-    STRIPS-style planning.
-  invariants: The algebraic consistency between duration formulas and continuous effects (e.g., initial
-    temperature plus rate times duration equals target); the mutual-exclusion invariant that no condition
-    is simultaneously asserted and negated at any time point.
+  objects: Actions with pre- and post-conditions, numeric fluents (typed functions
+    over domain objects), logical predicates, durative actions with temporal annotations,
+    and plan metrics as numeric expressions over fluents.
+  unknown: A valid sequence of durative actions (a plan) that achieves a goal state
+    while optimising a numeric quality metric such as total time or fuel consumption.
+  constraints: No logical condition may be both asserted and negated at the same instant;
+    conditions required to hold over an interval cannot be asserted at the same instant;
+    numeric fluents cannot appear as predicate arguments; duration constraints must
+    not be violated by concurrent actions (no-moving-targets rule).
+  objective: Find a temporally valid plan that achieves all goal conditions and minimises
+    or maximises a declared plan metric (e.g., total-time, fuel usage).
+  regime: Real-world application domains involving time, continuous numeric resources,
+    and concurrent actions—spacecraft control, logistics, manufacturing, observation
+    scheduling—beyond the reach of classical STRIPS-style planning.
+  invariants: The algebraic consistency between duration formulas and continuous effects
+    (e.g., initial temperature plus rate times duration equals target); the mutual-exclusion
+    invariant that no condition is simultaneously asserted and negated at any time
+    point.
 failed_attempts:
 - approach: Classical PDDL with STRIPS-style pre- and post-conditions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Classical PDDL separated domain from problem descriptions and used only boolean pre-
-    and post-conditions, offering no mechanism for numeric fluents, temporal durations, or plan quality
-    metrics needed for realistic application domains.
+  why_it_failed: Classical PDDL separated domain from problem descriptions and used
+    only boolean pre- and post-conditions, offering no mechanism for numeric fluents,
+    temporal durations, or plan quality metrics needed for realistic application domains.
   span: s:004
 - approach: McDermott (2000) numeric fluent proposal using 'change' keyword
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The earlier numeric fluent proposal used 'change' as a keyword, which was ambiguous when
-    used alongside 'increase' and 'decrease' operations, creating semantic confusion in effect specification.
+  why_it_failed: The earlier numeric fluent proposal used 'change' as a keyword, which
+    was ambiguous when used alongside 'increase' and 'decrease' operations, creating
+    semantic confusion in effect specification.
   span: s:005
 - approach: Ad-hoc application-driven planner modelling conventions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Each application community built its own planner with proprietary modelling conventions,
-    making it impossible to reproduce results or compare approaches empirically, which blocked scientific
-    progress in temporal planning.
+  why_it_failed: Each application community built its own planner with proprietary
+    modelling conventions, making it impossible to reproduce results or compare approaches
+    empirically, which blocked scientific progress in temporal planning.
   span: s:002
 operator_interface:
   requires:
-  - A base declarative specification language with typed predicates and parameterised actions (STRIPS-like)
-  - A discrete or dense timeline over which action durations and state changes are defined
+  - A base declarative specification language with typed predicates and parameterised
+    actions (STRIPS-like)
+  - A discrete or dense timeline over which action durations and state changes are
+    defined
   - A set of numeric fluents with declared types and initial values
   produces:
-  - A unified specification language supporting numeric fluents, plan-quality metrics, and durative actions
-    with temporally annotated conditions and effects
-  - Backward compatibility with the base language (existing specifications remain valid)
+  - A unified specification language supporting numeric fluents, plan-quality metrics,
+    and durative actions with temporally annotated conditions and effects
+  - Backward compatibility with the base language (existing specifications remain
+    valid)
   - A plan-evaluation function mapping candidate plans to scalar quality scores
   conflicts_with:
-  - Concurrent actions whose numeric updates coincide at the same time point as a duration constraint
-    (no-moving-targets violation)
+  - Concurrent actions whose numeric updates coincide at the same time point as a
+    duration constraint (no-moving-targets violation)
   - Domains requiring numeric expressions as predicate arguments (explicitly barred)
-  - Continuous durative actions when the planner lacks support for arbitrary-point timeline evaluation
+  - Continuous durative actions when the planner lacks support for arbitrary-point
+    timeline evaluation
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Layer three orthogonal expressive extensions (numeric fluents, plan-quality metrics,
-    temporally annotated durative actions) onto an existing declarative specification language, reducing
-    heterogeneous ad-hoc modelling conventions to a single standardised interface without breaking backward
-    compatibility.
+  abstract_form: 'Layer three orthogonal expressive extensions (numeric fluents, plan-quality
+    metrics, temporally annotated durative actions) onto an existing declarative specification
+    language, reducing heterogeneous ad-hoc modelling conventions to a single standardised
+    interface without breaking backward compatibility.
 
     '
-  before_state: 'Multiple independent specification languages and modelling conventions, each tailored
-    to a specific application domain, with no shared vocabulary for expressing numeric change, temporal
-    duration, or plan quality; results are irreproducible across communities.
+  before_state: 'Multiple independent specification languages and modelling conventions,
+    each tailored to a specific application domain, with no shared vocabulary for
+    expressing numeric change, temporal duration, or plan quality; results are irreproducible
+    across communities.
 
     '
-  obstacle: 'The base declarative language lacks primitives for numeric quantities, temporal durations,
-    and quality metrics, forcing each application community to invent proprietary modelling conventions
-    that prevent empirical comparison and reproducibility.
+  obstacle: 'The base declarative language lacks primitives for numeric quantities,
+    temporal durations, and quality metrics, forcing each application community to
+    invent proprietary modelling conventions that prevent empirical comparison and
+    reproducibility.
 
     '
-  transformation: 'Extend the base language with (1) numeric function declarations and assign/increase/decrease
-    effect operators, (2) an optional plan-metric field for quality evaluation, and (3) durative actions
-    whose conditions and effects are annotated at (at start), (over all), or (at end) time points, with
-    durations expressible as fixed values or inequalities—all layered orthogonally so each extension is
-    independently optional.
+  transformation: 'Extend the base language with (1) numeric function declarations
+    and assign/increase/decrease effect operators, (2) an optional plan-metric field
+    for quality evaluation, and (3) durative actions whose conditions and effects
+    are annotated at (at start), (over all), or (at end) time points, with durations
+    expressible as fixed values or inequalities—all layered orthogonally so each extension
+    is independently optional.
 
     '
-  invariant_exploited: 'Orthogonality of the three extension axes (numeric, metric, temporal) ensures
-    each can be added or omitted without interaction, preserving backward compatibility; the algebraic
-    identity that duration × rate equals total change guarantees consistency between duration formulas
-    and continuous effects.
+  invariant_exploited: 'Orthogonality of the three extension axes (numeric, metric,
+    temporal) ensures each can be added or omitted without interaction, preserving
+    backward compatibility; the algebraic identity that duration × rate equals total
+    change guarantees consistency between duration formulas and continuous effects.
 
     '
-  cost_paid: 'Numeric expressions are barred from predicate arguments, limiting expressiveness to keep
-    the ontology object-oriented; discretised durative actions use conservative step-function semantics
-    that can miss valid plans where concurrent actions interact mid-interval; continuous durative actions
-    require more sophisticated planner support.
+  cost_paid: 'Numeric expressions are barred from predicate arguments, limiting expressiveness
+    to keep the ontology object-oriented; discretised durative actions use conservative
+    step-function semantics that can miss valid plans where concurrent actions interact
+    mid-interval; continuous durative actions require more sophisticated planner support.
 
     '
   preconditions:
-  - A well-defined base declarative language with typed predicates and parameterised actions exists
-  - The domain can be decomposed into actions with well-defined start, end, and (optionally) continuous
-    intermediate effects
+  - A well-defined base declarative language with typed predicates and parameterised
+    actions exists
+  - The domain can be decomposed into actions with well-defined start, end, and (optionally)
+    continuous intermediate effects
   - Numeric fluents have declared types and initial values
   failure_modes:
-  - Concurrent actions update a numeric variable that a duration constraint depends on at the same time
-    point, violating the no-moving-targets validity rule
-  - Discretised semantics miss valid plans where resource availability depends on mid-interval production
-    by concurrent actions
-  - Expressiveness ceiling when numeric expressions are needed as predicate arguments (explicitly prohibited)
+  - Concurrent actions update a numeric variable that a duration constraint depends
+    on at the same time point, violating the no-moving-targets validity rule
+  - Discretised semantics miss valid plans where resource availability depends on
+    mid-interval production by concurrent actions
+  - Expressiveness ceiling when numeric expressions are needed as predicate arguments
+    (explicitly prohibited)
 sources:
 - id: W2119709400
   title: 'PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains'
@@ -176,6 +192,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

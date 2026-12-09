@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1810.10255
 kind: solved_problem
-title: Algebraic solution of minimax single-facility constrained location problems with Chebyshev and
-  rectilinear distances
+title: Algebraic solution of minimax single-facility constrained location problems
+  with Chebyshev and rectilinear distances
 year: 2018
 streams:
 - engineering
@@ -13,67 +13,79 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 9aa8efa76fcd4c5114c0295ea7d7384ab9a375a0e30c2f7116b285e5a897f229
-one_sentence_insight: Constrained minimax facility-location problems with Chebyshev or rectilinear distances
-  can be recast inside tropical (max,+)-algebra and solved in exact closed form via a single matrix inequality.
-the_trick: Introduce a scalar parameter γ representing the unknown minimum of the objective, which converts
-  the entire optimization into a feasibility question in γ. The problem then reduces to a parametrized
-  tropical matrix inequality A⊗x ⊕ b ≤ x, whose complete solution set is given by the Kleene star A* when
-  the tropical trace condition Tr(A) ≤ 𝟙 holds, yielding both the optimal value and all optimal locations
-  in one algebraic stroke.
-counterfactual: Without the tropical reformulation, one is forced to fall back on linear-programming solvers
-  (simplex, Karmarkar) that return only numerical answers rather than direct, complete analytical solutions
-  in exact closed form. Geometric and decomposition tricks that work for simpler sub-cases break down
-  when weights, upper-bound constraints, and general polyhedral feasible regions are present simultaneously.
+one_sentence_insight: Constrained minimax facility-location problems with Chebyshev
+  or rectilinear distances can be recast inside tropical (max,+)-algebra and solved
+  in exact closed form via a single matrix inequality.
+the_trick: Introduce a scalar parameter γ representing the unknown minimum of the
+  objective, which converts the entire optimization into a feasibility question in
+  γ. The problem then reduces to a parametrized tropical matrix inequality A⊗x ⊕ b
+  ≤ x, whose complete solution set is given by the Kleene star A* when the tropical
+  trace condition Tr(A) ≤ 𝟙 holds, yielding both the optimal value and all optimal
+  locations in one algebraic stroke.
+counterfactual: Without the tropical reformulation, one is forced to fall back on
+  linear-programming solvers (simplex, Karmarkar) that return only numerical answers
+  rather than direct, complete analytical solutions in exact closed form. Geometric
+  and decomposition tricks that work for simpler sub-cases break down when weights,
+  upper-bound constraints, and general polyhedral feasible regions are present simultaneously.
 enabling_conditions:
-- Distances are Chebyshev (L∞) or rectilinear (L1), which admit exact tropical-matrix representations
+- Distances are Chebyshev (L∞) or rectilinear (L1), which admit exact tropical-matrix
+  representations
 - All facility weights are positive reals and all feasible-set coefficients ci ≠ 0
-- The tropical (max,+)-semifield provides a closed Kleene-star theorem for solving A⊗x ⊕ b ≤ x
-- Rectilinear extension is limited to two dimensions with tilted-rectangle or tilted-strip feasible sets
+- The tropical (max,+)-semifield provides a closed Kleene-star theorem for solving
+  A⊗x ⊕ b ≤ x
+- Rectilinear extension is limited to two dimensions with tilted-rectangle or tilted-strip
+  feasible sets
 problem_structure:
-  objects: m existing facilities at known points in R^n with positive weights, addends, and upper-bound
-    distances; a new facility to be placed at x; a feasible location domain S defined by half-space and
-    hyper-rectangle constraints (convex polytopes, line segments).
-  unknown: The optimal location x* minimizing the maximum weighted distance, and the optimal objective
-    value γ* (the minimax value).
-  constraints: Each existing facility imposes an upper-bound distance constraint d(x, p_j) ≤ d_j; the
-    location x must lie in a feasible set S defined by half-space and hyper-rectangle inequalities; all
-    weights w_i must be positive reals and all coefficients c_i ≠ 0.
-  objective: Minimize the maximum weighted distance (minimax criterion) across all existing facilities,
-    subject to the upper-bound and feasible-set constraints.
-  regime: Finite-dimensional Euclidean space (arbitrary n for Chebyshev, n=2 for rectilinear extension);
-    finite number of facilities; exact algebraic regime (no asymptotic or large-sample assumptions).
-  invariants: The tropical trace Tr(A) is invariant under the parametrization by γ and determines solvability;
-    the Kleene star A* encodes the full solution set geometry; the optimal value γ* is pinned by the necessary-and-sufficient
-    trace condition boundary.
+  objects: m existing facilities at known points in R^n with positive weights, addends,
+    and upper-bound distances; a new facility to be placed at x; a feasible location
+    domain S defined by half-space and hyper-rectangle constraints (convex polytopes,
+    line segments).
+  unknown: The optimal location x* minimizing the maximum weighted distance, and the
+    optimal objective value γ* (the minimax value).
+  constraints: Each existing facility imposes an upper-bound distance constraint d(x,
+    p_j) ≤ d_j; the location x must lie in a feasible set S defined by half-space
+    and hyper-rectangle inequalities; all weights w_i must be positive reals and all
+    coefficients c_i ≠ 0.
+  objective: Minimize the maximum weighted distance (minimax criterion) across all
+    existing facilities, subject to the upper-bound and feasible-set constraints.
+  regime: Finite-dimensional Euclidean space (arbitrary n for Chebyshev, n=2 for rectilinear
+    extension); finite number of facilities; exact algebraic regime (no asymptotic
+    or large-sample assumptions).
+  invariants: The tropical trace Tr(A) is invariant under the parametrization by γ
+    and determines solvability; the Kleene star A* encodes the full solution set geometry;
+    the optimal value γ* is pinned by the necessary-and-sufficient trace condition
+    boundary.
 failed_attempts:
 - approach: Linear-programming formulation solved via simplex or Karmarkar algorithms
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Casting the problem as a linear program and invoking simplex or Karmarkar yields only
-    a numerical solution, not a direct analytical expression for the optimum or the full solution set,
-    leaving no closed-form characterization.
+  why_it_failed: Casting the problem as a linear program and invoking simplex or Karmarkar
+    yields only a numerical solution, not a direct analytical expression for the optimum
+    or the full solution set, leaving no closed-form characterization.
   span: s:017
-- approach: Geometric arguments for unconstrained rectilinear problems with equal weights
+- approach: Geometric arguments for unconstrained rectilinear problems with equal
+    weights
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Geometric arguments give explicit solutions only for the special case of unconstrained
-    rectilinear problems with equal weights; they do not generalize to constrained problems with Chebyshev
-    distance in arbitrary dimension.
+  why_it_failed: Geometric arguments give explicit solutions only for the special
+    case of unconstrained rectilinear problems with equal weights; they do not generalize
+    to constrained problems with Chebyshev distance in arbitrary dimension.
   span: s:018
-- approach: Network-flow decomposition into independent one-dimensional subproblems for weighted rectilinear
-    case
+- approach: Network-flow decomposition into independent one-dimensional subproblems
+    for weighted rectilinear case
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The decomposition into independent one-dimensional subproblems via network-flow reduction
-    works for the weighted rectilinear case but does not extend to constrained problems with Chebyshev
-    distance in arbitrary dimension.
+  why_it_failed: The decomposition into independent one-dimensional subproblems via
+    network-flow reduction works for the weighted rectilinear case but does not extend
+    to constrained problems with Chebyshev distance in arbitrary dimension.
   span: s:018
-- approach: Earlier tropical-algebra treatments restricted to unweighted problems or limited feasible
-    sets
+- approach: Earlier tropical-algebra treatments restricted to unweighted problems
+    or limited feasible sets
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior tropical-algebra methods handled only unweighted (equal-weight) problems or restricted
-    feasible sets, leaving the general weighted case with arbitrary polyhedral constraints unsolved.
+  why_it_failed: Prior tropical-algebra methods handled only unweighted (equal-weight)
+    problems or restricted feasible sets, leaving the general weighted case with arbitrary
+    polyhedral constraints unsolved.
   span: s:020
 operator_interface:
   requires:
@@ -91,51 +103,60 @@ operator_interface:
   - Instances so large that closed-form matrix expressions exceed practical computation
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A constrained minimax optimization problem over a semifield-expressible objective is
-    reduced to a single parametrized tropical matrix inequality whose solvability condition (via Kleene
-    star) yields the exact optimal value and complete solution set in closed algebraic form.
+  abstract_form: 'A constrained minimax optimization problem over a semifield-expressible
+    objective is reduced to a single parametrized tropical matrix inequality whose
+    solvability condition (via Kleene star) yields the exact optimal value and complete
+    solution set in closed algebraic form.
 
     '
-  before_state: 'A minimax objective (maximum of weighted distances) subject to upper-bound distance constraints
-    and polyhedral feasible-set constraints, with no known method producing a closed-form solution when
-    weights, bounds, and general feasible regions are all present simultaneously.
+  before_state: 'A minimax objective (maximum of weighted distances) subject to upper-bound
+    distance constraints and polyhedral feasible-set constraints, with no known method
+    producing a closed-form solution when weights, bounds, and general feasible regions
+    are all present simultaneously.
 
     '
-  obstacle: 'Adding weights, upper-bound constraints, and general polyhedral feasible regions simultaneously
-    breaks geometric and decomposition tricks (midpoint arguments, network-flow reductions, independent
-    1-D subproblems), leaving no algebraic path to a compact closed-form solution.
+  obstacle: 'Adding weights, upper-bound constraints, and general polyhedral feasible
+    regions simultaneously breaks geometric and decomposition tricks (midpoint arguments,
+    network-flow reductions, independent 1-D subproblems), leaving no algebraic path
+    to a compact closed-form solution.
 
     '
-  transformation: '(1) Re-encode the objective and all constraints in tropical (max,+) algebra so distances
-    become tropical matrix products. (2) Introduce a scalar parameter gamma for the unknown minimum, converting
-    the optimization into a feasibility question. (3) Assemble the parametrized system into a single tropical
-    inequality A⊗x ⊕ b ≤ x. (4) Apply the Kleene star theorem: if Tr(A) ≤ 1, all solutions are x = A*⊗u
-    with u ≥ b; otherwise infeasible. (5) The solvability boundary in gamma pins down the optimal value.
+  transformation: '(1) Re-encode the objective and all constraints in tropical (max,+)
+    algebra so distances become tropical matrix products. (2) Introduce a scalar parameter
+    gamma for the unknown minimum, converting the optimization into a feasibility
+    question. (3) Assemble the parametrized system into a single tropical inequality
+    A⊗x ⊕ b ≤ x. (4) Apply the Kleene star theorem: if Tr(A) ≤ 1, all solutions are
+    x = A*⊗u with u ≥ b; otherwise infeasible. (5) The solvability boundary in gamma
+    pins down the optimal value.
 
     '
-  invariant_exploited: 'Idempotency of the tropical semifield (max,+) ensures that the Kleene star A*
-    = I ⊕ A ⊕ A² ⊕ … converges in finitely many steps when Tr(A) ≤ 1, collapsing an infinite-dimensional
-    feasibility search into a finite algebraic expression.
+  invariant_exploited: 'Idempotency of the tropical semifield (max,+) ensures that
+    the Kleene star A* = I ⊕ A ⊕ A² ⊕ … converges in finitely many steps when Tr(A)
+    ≤ 1, collapsing an infinite-dimensional feasibility search into a finite algebraic
+    expression.
 
     '
-  cost_paid: 'The tropical matrix A has dimension proportional to the number of constraints times the
-    ambient dimension; for large instances the symbolic Kleene star computation can be expensive, though
-    it remains exact and finite.
+  cost_paid: 'The tropical matrix A has dimension proportional to the number of constraints
+    times the ambient dimension; for large instances the symbolic Kleene star computation
+    can be expensive, though it remains exact and finite.
 
     '
   preconditions:
   - Objective is a max of weighted terms expressible via tropical matrix products
-  - Distance metric admits a tropical decomposition (Chebyshev or rectilinear in applicable dimensions)
+  - Distance metric admits a tropical decomposition (Chebyshev or rectilinear in applicable
+    dimensions)
   - Feasible set is a polyhedron describable by tropical linear inequalities
   - All weights are positive reals; all feasible-set coefficients are nonzero
   failure_modes:
-  - Rectilinear distance in >2 dimensions with general polyhedral constraints (not yet covered)
-  - Semifields other than (max,+) require full re-derivation of distance and Kleene-star conditions
+  - Rectilinear distance in >2 dimensions with general polyhedral constraints (not
+    yet covered)
+  - Semifields other than (max,+) require full re-derivation of distance and Kleene-star
+    conditions
   - Very large constraint counts make symbolic Kleene star impractical despite exactness
 sources:
 - id: ARXIV-1810.10255
-  title: Algebraic solution of minimax single-facility constrained location problems with Chebyshev and
-    rectilinear distances
+  title: Algebraic solution of minimax single-facility constrained location problems
+    with Chebyshev and rectilinear distances
   url: https://arxiv.org/abs/1810.10255
 solves:
 - P-algebraic-solution-of-minimax-single-facility-constraine
@@ -178,6 +199,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

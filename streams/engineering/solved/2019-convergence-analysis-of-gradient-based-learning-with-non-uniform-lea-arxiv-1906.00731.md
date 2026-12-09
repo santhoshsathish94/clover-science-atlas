@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1906.00731
 kind: solved_problem
-title: Convergence Analysis of Gradient-Based Learning with Non-Uniform Learning Rates in Non-Cooperative
-  Multi-Agent Settings
+title: Convergence Analysis of Gradient-Based Learning with Non-Uniform Learning Rates
+  in Non-Cooperative Multi-Agent Settings
 year: 2019
 streams:
 - engineering
@@ -13,134 +13,151 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 8bc89aebd2f8c98304131d74b209cfc45c5c7b2339d4d4f8c5e92a67f4d217ce
-one_sentence_insight: Decomposing the non-symmetric game Jacobian into symmetric and skew parts and bounding
-  singular values of J^T J and S^T S yields an explicit contraction factor and finite-time convergence
-  bound for multi-agent gradient play.
-the_trick: The authors split the non-symmetric game Jacobian J into its symmetric part S = (J + J^T)/2
-  and use the minimum eigenvalue α of S^T S and maximum eigenvalue β of J^T J to derive a step size γ
-  = √α / β that guarantees ‖I − γJ‖₂ ≤ (1 − α/β)^{1/2} < 1. This converts the non-symmetric Jacobian's
-  spectral structure into a concrete contraction inequality, yielding the explicit finite-time bound k
-  ≥ ⌈2(β/α) log(r/ε)⌉ to reach an ε-neighborhood of a stable differential Nash equilibrium.
-counterfactual: Without exploiting the singular-value structure of J, one must fall back on the symmetric-Jacobian
-  assumption valid only for potential games or single-agent optimization, which does not hold in general
-  non-cooperative games where cross-derivative blocks D_{ij} f_i ≠ D_{ji} f_j. Convergence guarantees
-  then simply fail because the dynamics can admit complex eigenvalues and periodic orbits.
+one_sentence_insight: Decomposing the non-symmetric game Jacobian into symmetric and
+  skew parts and bounding singular values of J^T J and S^T S yields an explicit contraction
+  factor and finite-time convergence bound for multi-agent gradient play.
+the_trick: The authors split the non-symmetric game Jacobian J into its symmetric
+  part S = (J + J^T)/2 and use the minimum eigenvalue α of S^T S and maximum eigenvalue
+  β of J^T J to derive a step size γ = √α / β that guarantees ‖I − γJ‖₂ ≤ (1 − α/β)^{1/2}
+  < 1. This converts the non-symmetric Jacobian's spectral structure into a concrete
+  contraction inequality, yielding the explicit finite-time bound k ≥ ⌈2(β/α) log(r/ε)⌉
+  to reach an ε-neighborhood of a stable differential Nash equilibrium.
+counterfactual: Without exploiting the singular-value structure of J, one must fall
+  back on the symmetric-Jacobian assumption valid only for potential games or single-agent
+  optimization, which does not hold in general non-cooperative games where cross-derivative
+  blocks D_{ij} f_i ≠ D_{ji} f_j. Convergence guarantees then simply fail because
+  the dynamics can admit complex eigenvalues and periodic orbits.
 enabling_conditions:
-- Each agent's cost function is at least C² (twice continuously differentiable) so the game Jacobian exists
-  and diagonal Hessian blocks are symmetric and positive definite at equilibrium.
-- A stable differential Nash equilibrium x* exists with ω(x*) = 0 and D_i² f_i(x*) > 0 for every agent
-  i.
-- Initialization lies within a ball B_r(x*) where the symmetric part S(x) remains positive definite, ensuring
-  α > 0.
-- The ratio α/β is strictly positive (α < β), which holds generically since λ_d(S^T S) ≤ λ_1(J^T J) with
-  equality only in degenerate cases.
+- Each agent's cost function is at least C² (twice continuously differentiable) so
+  the game Jacobian exists and diagonal Hessian blocks are symmetric and positive
+  definite at equilibrium.
+- A stable differential Nash equilibrium x* exists with ω(x*) = 0 and D_i² f_i(x*)
+  > 0 for every agent i.
+- Initialization lies within a ball B_r(x*) where the symmetric part S(x) remains
+  positive definite, ensuring α > 0.
+- The ratio α/β is strictly positive (α < β), which holds generically since λ_d(S^T
+  S) ≤ λ_1(J^T J) with equality only in degenerate cases.
 problem_structure:
-  objects: A vector-valued pseudo-gradient map ω(x) = (D₁f₁, …, Dₙfₙ) assembled from n agents' cost functions,
-    its game Jacobian J(x) (non-symmetric in general), the symmetric part S = (J + J^T)/2, and the matrix
-    products S^T S and J^T J whose extreme eigenvalues parameterize the contraction.
-  unknown: A finite-time step count k ≥ ⌈2(β/α) log(r/ε)⌉ guaranteeing that the iterates x_k enter and
-    remain in an ε-ball around the stable differential Nash equilibrium x*, together with the optimal
-    uniform step size γ = √α / β.
-  constraints: The game Jacobian J is non-symmetric because off-diagonal cross-derivative blocks D_{ij}
-    f_i and D_{ji} f_j are generally unequal; diagonal blocks D_i² f_i are symmetric but the full matrix
-    is not, so standard symmetric-Hessian convergence tools do not apply. Initialization must lie in a
-    ball B_r(x*) contained in the region of attraction where S(x) stays positive definite.
-  objective: Prove that the gradient-play iteration x_{k+1} = x_k − γ ω(x_k) is a contraction mapping
-    with factor (1 − α/β)^{1/2} < 1 on a neighborhood of x*, yielding finite-time ε-convergence, and extend
-    the guarantee to non-uniform per-agent learning rates via a spectral-radius condition.
-  regime: Local regime near a stable differential Nash equilibrium in finite-dimensional Euclidean action
-    spaces; covers both deterministic (oracle gradient) and stochastic (unbiased estimator) gradient feedback;
-    finite-player, finite-action, smooth-cost setting.
-  invariants: The equilibrium point x* satisfies ω(x*) = 0 by definition; the diagonal Hessian blocks
-    D_i² f_i(x*) are positive definite at a differential Nash equilibrium; the symmetric part S captures
-    all curvature information relevant to the contraction bound through its eigenvalues.
+  objects: A vector-valued pseudo-gradient map ω(x) = (D₁f₁, …, Dₙfₙ) assembled from
+    n agents' cost functions, its game Jacobian J(x) (non-symmetric in general), the
+    symmetric part S = (J + J^T)/2, and the matrix products S^T S and J^T J whose
+    extreme eigenvalues parameterize the contraction.
+  unknown: A finite-time step count k ≥ ⌈2(β/α) log(r/ε)⌉ guaranteeing that the iterates
+    x_k enter and remain in an ε-ball around the stable differential Nash equilibrium
+    x*, together with the optimal uniform step size γ = √α / β.
+  constraints: The game Jacobian J is non-symmetric because off-diagonal cross-derivative
+    blocks D_{ij} f_i and D_{ji} f_j are generally unequal; diagonal blocks D_i² f_i
+    are symmetric but the full matrix is not, so standard symmetric-Hessian convergence
+    tools do not apply. Initialization must lie in a ball B_r(x*) contained in the
+    region of attraction where S(x) stays positive definite.
+  objective: Prove that the gradient-play iteration x_{k+1} = x_k − γ ω(x_k) is a
+    contraction mapping with factor (1 − α/β)^{1/2} < 1 on a neighborhood of x*, yielding
+    finite-time ε-convergence, and extend the guarantee to non-uniform per-agent learning
+    rates via a spectral-radius condition.
+  regime: Local regime near a stable differential Nash equilibrium in finite-dimensional
+    Euclidean action spaces; covers both deterministic (oracle gradient) and stochastic
+    (unbiased estimator) gradient feedback; finite-player, finite-action, smooth-cost
+    setting.
+  invariants: The equilibrium point x* satisfies ω(x*) = 0 by definition; the diagonal
+    Hessian blocks D_i² f_i(x*) are positive definite at a differential Nash equilibrium;
+    the symmetric part S captures all curvature information relevant to the contraction
+    bound through its eigenvalues.
 failed_attempts:
-- approach: Standard single-agent gradient descent convergence analysis assuming a symmetric Hessian
+- approach: Standard single-agent gradient descent convergence analysis assuming a
+    symmetric Hessian
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: The standard convergence analysis for gradient descent relies on the objective's Hessian
-    being symmetric, which ensures the spectral radius equals the operator norm and that a step size γ
-    < 1/L suffices; in multi-agent games the game Jacobian J is non-symmetric because cross-derivative
-    blocks D_{ij} f_i and D_{ji} f_j are generally unequal, so the spectral radius can be strictly smaller
-    than the operator norm, making the usual Lipschitz-constant step-size rule inapplicable and yielding
-    overly conservative or invalid bounds.
+  why_it_failed: The standard convergence analysis for gradient descent relies on
+    the objective's Hessian being symmetric, which ensures the spectral radius equals
+    the operator norm and that a step size γ < 1/L suffices; in multi-agent games
+    the game Jacobian J is non-symmetric because cross-derivative blocks D_{ij} f_i
+    and D_{ji} f_j are generally unequal, so the spectral radius can be strictly smaller
+    than the operator norm, making the usual Lipschitz-constant step-size rule inapplicable
+    and yielding overly conservative or invalid bounds.
   span: s:027
-- approach: Importing convergence-to-local-minimizers results from optimization (gradient flow theory)
-    into multi-agent game settings
+- approach: Importing convergence-to-local-minimizers results from optimization (gradient
+    flow theory) into multi-agent game settings
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Gradient-based learning in games does not correspond to gradient flows of any scalar
-    potential, so the powerful convergence-to-local-minimizers results from single-agent optimization
-    cannot be imported; the dynamics may admit complex eigenvalues and periodic orbits that prevent convergence
-    to any equilibrium.
+  why_it_failed: Gradient-based learning in games does not correspond to gradient
+    flows of any scalar potential, so the powerful convergence-to-local-minimizers
+    results from single-agent optimization cannot be imported; the dynamics may admit
+    complex eigenvalues and periodic orbits that prevent convergence to any equilibrium.
   span: s:005
 - approach: Uniform step-size analysis ignoring heterogeneous per-agent learning rates
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Prior work did not address the effects of non-uniform learning rates γ_i, which arise
-    naturally when autonomous agents each choose their own step size; heterogeneous rates distort the
-    vector field in ways that change convergence rates and limiting behavior, and the standard uniform-rate
-    analysis does not extend without a separate spectral-radius condition.
+  why_it_failed: Prior work did not address the effects of non-uniform learning rates
+    γ_i, which arise naturally when autonomous agents each choose their own step size;
+    heterogeneous rates distort the vector field in ways that change convergence rates
+    and limiting behavior, and the standard uniform-rate analysis does not extend
+    without a separate spectral-radius condition.
   span: s:007
 operator_interface:
   requires:
-  - A differentiable vector field whose Jacobian is locally bounded and whose symmetric part S is positive
-    definite on a ball around the target fixed point
-  - A known or estimable upper bound β on the largest eigenvalue of J^T J and a lower bound α on the smallest
-    eigenvalue of S^T S within the region of attraction
+  - A differentiable vector field whose Jacobian is locally bounded and whose symmetric
+    part S is positive definite on a ball around the target fixed point
+  - A known or estimable upper bound β on the largest eigenvalue of J^T J and a lower
+    bound α on the smallest eigenvalue of S^T S within the region of attraction
   produces:
-  - An explicit finite-step contraction bound k ≥ ⌈2(β/α) log(r/ε)⌉ guaranteeing ε-convergence to the
-    fixed point under uniform step size γ = √α / β
-  - A spectral-radius condition ρ(I − ΓJ) < 1 certifying convergence under heterogeneous step sizes
+  - An explicit finite-step contraction bound k ≥ ⌈2(β/α) log(r/ε)⌉ guaranteeing ε-convergence
+    to the fixed point under uniform step size γ = √α / β
+  - A spectral-radius condition ρ(I − ΓJ) < 1 certifying convergence under heterogeneous
+    step sizes
   conflicts_with:
   - Regions where S(x) loses positive definiteness (contraction argument fails)
-  - Games whose critical-point set contains limit cycles or non-equilibrium attractors (convergence to
-    the target fixed point is not guaranteed)
+  - Games whose critical-point set contains limit cycles or non-equilibrium attractors
+    (convergence to the target fixed point is not guaranteed)
 operator_card:
   operator_class: fixed_point_or_contraction
-  abstract_form: 'Decompose a non-symmetric Jacobian into its symmetric part and its Gram matrix, then
-    select a step size that minimizes the induced operator-norm upper bound, yielding an explicit contraction
-    factor and finite-time convergence guarantee to a locally stable fixed point.
+  abstract_form: 'Decompose a non-symmetric Jacobian into its symmetric part and its
+    Gram matrix, then select a step size that minimizes the induced operator-norm
+    upper bound, yielding an explicit contraction factor and finite-time convergence
+    guarantee to a locally stable fixed point.
 
     '
-  before_state: 'A coupled iterative process x_{k+1} = x_k − γ ω(x_k) whose Jacobian J is non-symmetric,
-    so the standard symmetric-Hessian spectral theory does not apply and no contraction guarantee exists.
+  before_state: 'A coupled iterative process x_{k+1} = x_k − γ ω(x_k) whose Jacobian
+    J is non-symmetric, so the standard symmetric-Hessian spectral theory does not
+    apply and no contraction guarantee exists.
 
     '
-  obstacle: 'Non-symmetry of J means eigenvalues can be complex and the spectral radius can exceed the
-    operator norm, invalidating the usual step-size rule γ < 1/L and preventing any finite-time convergence
-    certificate.
+  obstacle: 'Non-symmetry of J means eigenvalues can be complex and the spectral radius
+    can exceed the operator norm, invalidating the usual step-size rule γ < 1/L and
+    preventing any finite-time convergence certificate.
 
     '
-  transformation: 'Form S = ½(J + J^T), compute α = min λ_d(S^T S) and β = max λ_1(J^T J) over a ball
-    around the fixed point, set γ = √α / β, and bound ‖I − γJ‖₂ ≤ (1 − α/β)^{1/2} < 1, giving a contraction
-    map with explicit rate.
+  transformation: 'Form S = ½(J + J^T), compute α = min λ_d(S^T S) and β = max λ_1(J^T
+    J) over a ball around the fixed point, set γ = √α / β, and bound ‖I − γJ‖₂ ≤ (1
+    − α/β)^{1/2} < 1, giving a contraction map with explicit rate.
 
     '
-  invariant_exploited: 'The algebraic identity (I − γJ)^T(I − γJ) = I − 2γS + γ²J^T J, which upper-bounds
-    the squared operator norm by a scalar quadratic in γ whose minimum is attained at γ = √α / β.
+  invariant_exploited: 'The algebraic identity (I − γJ)^T(I − γJ) = I − 2γS + γ²J^T
+    J, which upper-bounds the squared operator norm by a scalar quadratic in γ whose
+    minimum is attained at γ = √α / β.
 
     '
-  cost_paid: 'Requires computing or bounding the extreme eigenvalues of two matrix products (S^T S and
-    J^T J) on the region of attraction; the resulting contraction bound is conservative because ρ(I −
-    γJ) ≤ ‖I − γJ‖₂ can be strict.
+  cost_paid: 'Requires computing or bounding the extreme eigenvalues of two matrix
+    products (S^T S and J^T J) on the region of attraction; the resulting contraction
+    bound is conservative because ρ(I − γJ) ≤ ‖I − γJ‖₂ can be strict.
 
     '
   preconditions:
-  - The vector field ω is C² and the target fixed point x* is locally stable (positive-definite diagonal
-    Hessian blocks)
-  - The symmetric part S(x) remains positive definite on a ball B_r(x*) contained in the region of attraction
+  - The vector field ω is C² and the target fixed point x* is locally stable (positive-definite
+    diagonal Hessian blocks)
+  - The symmetric part S(x) remains positive definite on a ball B_r(x*) contained
+    in the region of attraction
   - α < β holds strictly (generic unless S has repeated eigenvalues)
   failure_modes:
-  - Outside the ball where S(x) is positive definite the contraction argument breaks down
-  - The critical-point set may contain limit cycles or non-equilibrium attractors, so convergence to the
-    target fixed point is not globally guaranteed
-  - For heterogeneous step sizes the condition ρ(I − ΓJ(x)) < 1 must be verified pointwise and can fail
-    even when the uniform-rate condition holds
+  - Outside the ball where S(x) is positive definite the contraction argument breaks
+    down
+  - The critical-point set may contain limit cycles or non-equilibrium attractors,
+    so convergence to the target fixed point is not globally guaranteed
+  - For heterogeneous step sizes the condition ρ(I − ΓJ(x)) < 1 must be verified pointwise
+    and can fail even when the uniform-rate condition holds
 sources:
 - id: ARXIV-1906.00731
-  title: Convergence Analysis of Gradient-Based Learning with Non-Uniform Learning Rates in Non-Cooperative
-    Multi-Agent Settings
+  title: Convergence Analysis of Gradient-Based Learning with Non-Uniform Learning
+    Rates in Non-Cooperative Multi-Agent Settings
   url: https://arxiv.org/abs/1906.00731
 solves:
 - P-convergence-analysis-of-gradient-based-learning-with-non
@@ -184,6 +201,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-8053943
 kind: solved_problem
-title: Biological structure and function emerge from scaling unsupervised learning to 250 million protein
-  sequences
+title: Biological structure and function emerge from scaling unsupervised learning
+  to 250 million protein sequences
 year: 2021
 streams:
 - biology-genetics
@@ -13,142 +13,162 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: ffa35d138ff31740ed9be4dce1b517648c23cb5de71c7cc5f32f03345d4a151d
-one_sentence_insight: A large Transformer trained with masked language modeling on 250 million protein
-  sequences learns secondary structure, tertiary contacts, remote homology, and mutational effects without
-  any supervised biological labels.
-the_trick: Apply a 34-layer Transformer (~670M parameters) to character-level amino acid sequences using
-  a masked language modeling objective, training on high-diversity clustered data (UR50/S) that reweights
-  loss toward evolutionary diversity. The self-attention mechanism explicitly constructs pairwise interactions
-  between all sequence positions, directly modeling residue-residue interactions critical for protein
-  structure.
-counterfactual: Without the scale of 250M sequences and high-capacity Transformer architecture, the model
-  underfits severely — even the largest models trained on 100% of UR50/S show underfitting, and smaller
-  Transformers (6–12 layers) achieve substantially worse ECE than the 34-layer model.
+one_sentence_insight: A large Transformer trained with masked language modeling on
+  250 million protein sequences learns secondary structure, tertiary contacts, remote
+  homology, and mutational effects without any supervised biological labels.
+the_trick: Apply a 34-layer Transformer (~670M parameters) to character-level amino
+  acid sequences using a masked language modeling objective, training on high-diversity
+  clustered data (UR50/S) that reweights loss toward evolutionary diversity. The self-attention
+  mechanism explicitly constructs pairwise interactions between all sequence positions,
+  directly modeling residue-residue interactions critical for protein structure.
+counterfactual: Without the scale of 250M sequences and high-capacity Transformer
+  architecture, the model underfits severely — even the largest models trained on
+  100% of UR50/S show underfitting, and smaller Transformers (6–12 layers) achieve
+  substantially worse ECE than the 34-layer model.
 enabling_conditions:
 - Access to 250 million protein sequences from UniParc spanning 86 billion amino acids
-- UR50/S clustering strategy that reweights training loss toward evolutionary diversity rather than over-representing
-  large families
-- Transformer self-attention architecture that explicitly models pairwise residue interactions
-- Masked language modeling objective that forces learning of inter-residue dependencies from corrupted
-  context
-- Sufficient model capacity (34 layers, ~670M parameters) to represent breadth of biological variation
+- UR50/S clustering strategy that reweights training loss toward evolutionary diversity
+  rather than over-representing large families
+- Transformer self-attention architecture that explicitly models pairwise residue
+  interactions
+- Masked language modeling objective that forces learning of inter-residue dependencies
+  from corrupted context
+- Sufficient model capacity (34 layers, ~670M parameters) to represent breadth of
+  biological variation
 problem_structure:
-  objects: Character-level amino acid sequences (strings over a 25-symbol alphabet) drawn from UniParc,
-    clustered into UniRef50 groups; each sequence is a token sequence of variable length up to ~1000 residues.
-  unknown: A mapping from each amino acid position to a rich learned representation (embedding vector)
-    that simultaneously encodes secondary structure, tertiary contacts, remote homology, orthology, and
-    mutational effects — all without supervised labels.
-  constraints: No supervised biological annotations (no structural labels, no MSA alignments, no functional
-    labels) are available during training. Protein sequences result from a process greatly dissimilar
-    to natural language, so naive transfer of language-model assumptions may not hold. Training data contains
-    phylogenetic bias, experimental biases, and random genetic drift alongside genuine biological constraints.
-  objective: Minimize masked language modeling negative log-likelihood (equivalently, minimize Exponentiated
-    Cross Entropy ECE = 2^L_MLM) on held-out UniRef50 clusters, thereby maximizing the biological information
-    encoded in learned representations.
-  regime: Large-scale unsupervised regime with 250M sequences (86B amino acids) and ~670M model parameters;
-    the model operates in an underfitting regime even at full data scale, indicating the information-theoretic
-    ceiling has not been reached.
-  invariants: The 20 standard amino acid token vocabulary; the evolutionary constraint that functionally
-    equivalent residues across homologous proteins tend to share physicochemical properties; the correspondence
-    between sequence-level masking and the biological principle that residue identity is context-dependent.
+  objects: Character-level amino acid sequences (strings over a 25-symbol alphabet)
+    drawn from UniParc, clustered into UniRef50 groups; each sequence is a token sequence
+    of variable length up to ~1000 residues.
+  unknown: A mapping from each amino acid position to a rich learned representation
+    (embedding vector) that simultaneously encodes secondary structure, tertiary contacts,
+    remote homology, orthology, and mutational effects — all without supervised labels.
+  constraints: No supervised biological annotations (no structural labels, no MSA
+    alignments, no functional labels) are available during training. Protein sequences
+    result from a process greatly dissimilar to natural language, so naive transfer
+    of language-model assumptions may not hold. Training data contains phylogenetic
+    bias, experimental biases, and random genetic drift alongside genuine biological
+    constraints.
+  objective: Minimize masked language modeling negative log-likelihood (equivalently,
+    minimize Exponentiated Cross Entropy ECE = 2^L_MLM) on held-out UniRef50 clusters,
+    thereby maximizing the biological information encoded in learned representations.
+  regime: Large-scale unsupervised regime with 250M sequences (86B amino acids) and
+    ~670M model parameters; the model operates in an underfitting regime even at full
+    data scale, indicating the information-theoretic ceiling has not been reached.
+  invariants: The 20 standard amino acid token vocabulary; the evolutionary constraint
+    that functionally equivalent residues across homologous proteins tend to share
+    physicochemical properties; the correspondence between sequence-level masking
+    and the biological principle that residue identity is context-dependent.
 failed_attempts:
 - approach: Direct coupling analysis and Markov random field methods
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods require constructing multiple sequence alignments for individual protein
-    families, which restricts analysis to within-family mutational patterns and cannot capture cross-family
-    evolutionary diversity at scale.
+  why_it_failed: These methods require constructing multiple sequence alignments for
+    individual protein families, which restricts analysis to within-family mutational
+    patterns and cannot capture cross-family evolutionary diversity at scale.
   span: s:009
 - approach: Traditional sequence alignment and HMM-based search methods (e.g., HHblits)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These methods detect homology through explicit alignment but do not produce rich learned
-    representations encoding multiple biological properties simultaneously, limiting their scope to single-task
-    homology detection.
+  why_it_failed: These methods detect homology through explicit alignment but do not
+    produce rich learned representations encoding multiple biological properties simultaneously,
+    limiting their scope to single-task homology detection.
   span: s:038
-- approach: Smaller models — LSTM bidirectional language models (~113M params) and shallow Transformers
-    (6–12 layers)
+- approach: Smaller models — LSTM bidirectional language models (~113M params) and
+    shallow Transformers (6–12 layers)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: 'Lower-capacity architectures cannot represent the breadth of biological variation: LSTM
-    achieves ECE of 13.5 and a 12-layer Transformer reaches ECE of 10.45, both far from the 8.46 achieved
-    by the 34-layer model, indicating insufficient capacity to exploit the full evolutionary diversity
-    in 250 million sequences.'
+  why_it_failed: 'Lower-capacity architectures cannot represent the breadth of biological
+    variation: LSTM achieves ECE of 13.5 and a 12-layer Transformer reaches ECE of
+    10.45, both far from the 8.46 achieved by the 34-layer model, indicating insufficient
+    capacity to exploit the full evolutionary diversity in 250 million sequences.'
   span: s:022
 operator_interface:
   requires:
-  - A large corpus of sequential symbolic tokens (>=10^8 tokens) exhibiting long-range statistical dependencies
-  - A tokenization scheme that exposes discrete sub-unit vocabulary (e.g., 20-character amino-acid alphabet)
-  - Sufficient compute budget to train a deep (>=30 layer) Transformer with >=10^8 parameters
+  - A large corpus of sequential symbolic tokens (>=10^8 tokens) exhibiting long-range
+    statistical dependencies
+  - A tokenization scheme that exposes discrete sub-unit vocabulary (e.g., 20-character
+    amino-acid alphabet)
+  - Sufficient compute budget to train a deep (>=30 layer) Transformer with >=10^8
+    parameters
   produces:
-  - A dense vector representation per token position encoding physicochemical, structural, and evolutionary
-    properties simultaneously
-  - A single unified embedding space in which remote homology, secondary structure, and mutational effect
-    are linearly decodable
-  - A calibrated per-token uncertainty estimate (ECE) reflecting genuine generalization on held-out clusters
+  - A dense vector representation per token position encoding physicochemical, structural,
+    and evolutionary properties simultaneously
+  - A single unified embedding space in which remote homology, secondary structure,
+    and mutational effect are linearly decodable
+  - A calibrated per-token uncertainty estimate (ECE) reflecting genuine generalization
+    on held-out clusters
   conflicts_with:
-  - Regimes where explicit pairwise alignment (HMM-based) at high sequence similarity outperforms embedding
-    nearest-neighbor search
-  - Tasks requiring direct end-to-end prediction of continuous 3D coordinates without a downstream structural
-    head
+  - Regimes where explicit pairwise alignment (HMM-based) at high sequence similarity
+    outperforms embedding nearest-neighbor search
+  - Tasks requiring direct end-to-end prediction of continuous 3D coordinates without
+    a downstream structural head
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'Train a high-capacity sequence-to-sequence neural network with a masked-token-prediction
-    objective on a massive, diversity-reweighted corpus of sequential symbolic data, so that the learned
-    internal representation amortizes the cost of inferring latent structural, functional, and evolutionary
-    constraints from raw token sequences into a single forward pass.
+  abstract_form: 'Train a high-capacity sequence-to-sequence neural network with a
+    masked-token-prediction objective on a massive, diversity-reweighted corpus of
+    sequential symbolic data, so that the learned internal representation amortizes
+    the cost of inferring latent structural, functional, and evolutionary constraints
+    from raw token sequences into a single forward pass.
 
     '
-  before_state: 'A large corpus of sequential symbolic tokens with no explicit labels for structural,
-    functional, or evolutionary properties; latent dependencies between distant token positions exist
-    but are inaccessible without per-family alignment or supervised annotation.
+  before_state: 'A large corpus of sequential symbolic tokens with no explicit labels
+    for structural, functional, or evolutionary properties; latent dependencies between
+    distant token positions exist but are inaccessible without per-family alignment
+    or supervised annotation.
 
     '
-  obstacle: 'Prior methods require constructing per-family multiple alignments (restricting scope to within-family
-    analysis) or lack sufficient model capacity to represent the breadth of cross-family variation encoded
-    in the full corpus; no single model can simultaneously capture multiple heterogeneous property types
-    from raw sequences alone.
+  obstacle: 'Prior methods require constructing per-family multiple alignments (restricting
+    scope to within-family analysis) or lack sufficient model capacity to represent
+    the breadth of cross-family variation encoded in the full corpus; no single model
+    can simultaneously capture multiple heterogeneous property types from raw sequences
+    alone.
 
     '
-  transformation: 'Scale a deep Transformer (>=30 layers, >=10^8 parameters) trained with a masked language
-    modeling objective on a diversity-reweighted clustered corpus (>=10^8 tokens), forcing self-attention
-    layers to learn explicit pairwise interactions between all token positions; the resulting frozen representation
+  transformation: 'Scale a deep Transformer (>=30 layers, >=10^8 parameters) trained
+    with a masked language modeling objective on a diversity-reweighted clustered
+    corpus (>=10^8 tokens), forcing self-attention layers to learn explicit pairwise
+    interactions between all token positions; the resulting frozen representation
     maps each token to a dense vector encoding multiple latent properties simultaneously.
 
     '
-  invariant_exploited: 'Evolutionary constraint on token sequences induces long-range statistical dependencies
-    that are learnable by self-attention; diversity reweighting ensures the model learns generalizable
-    constraints rather than memorizing over-represented families, exploiting the fact that conserved dependencies
-    across diverse sequences reflect genuine latent structure.
+  invariant_exploited: 'Evolutionary constraint on token sequences induces long-range
+    statistical dependencies that are learnable by self-attention; diversity reweighting
+    ensures the model learns generalizable constraints rather than memorizing over-represented
+    families, exploiting the fact that conserved dependencies across diverse sequences
+    reflect genuine latent structure.
 
     '
-  cost_paid: 'Very large compute budget (hundreds of GPU-hours for training a ~670M-parameter model on
-    250M sequences); the model underfits even at full data scale, indicating residual capacity cost; embedding-based
-    homology detection is inferior to explicit alignment methods at high sequence similarity; representations
-    encode phylogenetic and experimental biases alongside genuine constraints.
+  cost_paid: 'Very large compute budget (hundreds of GPU-hours for training a ~670M-parameter
+    model on 250M sequences); the model underfits even at full data scale, indicating
+    residual capacity cost; embedding-based homology detection is inferior to explicit
+    alignment methods at high sequence similarity; representations encode phylogenetic
+    and experimental biases alongside genuine constraints.
 
     '
   preconditions:
-  - Corpus must contain >=10^8 tokens spanning high evolutionary diversity (clustered to prevent family
-    over-representation)
-  - Token vocabulary must be discrete and finite (enabling masked-token prediction as a well-defined pretext
-    task)
-  - Latent dependencies between token positions must be long-range enough that local n-gram statistics
-    are insufficient
-  - Compute budget must support training a deep Transformer (>=30 layers) to convergence without saturation
+  - Corpus must contain >=10^8 tokens spanning high evolutionary diversity (clustered
+    to prevent family over-representation)
+  - Token vocabulary must be discrete and finite (enabling masked-token prediction
+    as a well-defined pretext task)
+  - Latent dependencies between token positions must be long-range enough that local
+    n-gram statistics are insufficient
+  - Compute budget must support training a deep Transformer (>=30 layers) to convergence
+    without saturation
   failure_modes:
-  - Underfitting at maximum data scale indicates the model has not yet saturated available information,
-    leaving predictive signal on the table
-  - At high sequence similarity, explicit alignment-based methods outperform embedding nearest-neighbor
-    search, so the operator cannot replace alignment when similarity is high
-  - Learned representations entangle genuine biological constraints with phylogenetic bias, experimental
-    bias, and stochastic drift, limiting interpretability without downstream probing
-  - The operator does not directly produce continuous structural predictions (e.g., 3D coordinates) without
-    a task-specific downstream head
+  - Underfitting at maximum data scale indicates the model has not yet saturated available
+    information, leaving predictive signal on the table
+  - At high sequence similarity, explicit alignment-based methods outperform embedding
+    nearest-neighbor search, so the operator cannot replace alignment when similarity
+    is high
+  - Learned representations entangle genuine biological constraints with phylogenetic
+    bias, experimental bias, and stochastic drift, limiting interpretability without
+    downstream probing
+  - The operator does not directly produce continuous structural predictions (e.g.,
+    3D coordinates) without a task-specific downstream head
 sources:
 - id: PMC-8053943
-  title: Biological structure and function emerge from scaling unsupervised learning to 250 million protein
-    sequences
+  title: Biological structure and function emerge from scaling unsupervised learning
+    to 250 million protein sequences
   url: https://doi.org/10.1073/pnas.2016239118
 solves:
 - P-biological-structure-and-function-emerge-from-scaling-un
@@ -192,6 +212,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick

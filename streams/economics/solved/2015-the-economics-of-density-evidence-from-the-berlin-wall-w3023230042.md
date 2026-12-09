@@ -12,137 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8f4a23e935b98d9e9abd0b6c0b2393e616d5d3ba417f479a69f92fab109730cc
-one_sentence_insight: Berlin's Wall severed commuting and trade across an arbitrary political line while
-  leaving block-level geography unchanged, cleanly separating agglomeration forces from locational fundamentals.
-the_trick: Stochastic Fréchet shocks to individual commuting decisions yield a closed-form gravity equation
-  for commuting flows, making a multi-block quantitative spatial model tractable enough for structural
-  estimation across thousands of city blocks. The Wall's division and reunification provide exogenous
-  variation in commuting costs and trade barriers, allowing the authors to structurally estimate agglomeration
+one_sentence_insight: Berlin's Wall severed commuting and trade across an arbitrary
+  political line while leaving block-level geography unchanged, cleanly separating
+  agglomeration forces from locational fundamentals.
+the_trick: Stochastic Fréchet shocks to individual commuting decisions yield a closed-form
+  gravity equation for commuting flows, making a multi-block quantitative spatial
+  model tractable enough for structural estimation across thousands of city blocks.
+  The Wall's division and reunification provide exogenous variation in commuting costs
+  and trade barriers, allowing the authors to structurally estimate agglomeration
   and dispersion parameters without confounding them with unobserved block characteristics.
-counterfactual: Without the exogenous division, changes in employment density would be confounded with
-  unobserved block fundamentals, making it impossible to identify whether high-density areas are productive
-  because of agglomeration externalities or because of inherent locational advantages. Identification
-  would require alternative sources of exogenous variation in commuting costs or trade barriers.
+counterfactual: Without the exogenous division, changes in employment density would
+  be confounded with unobserved block fundamentals, making it impossible to identify
+  whether high-density areas are productive because of agglomeration externalities
+  or because of inherent locational advantages. Identification would require alternative
+  sources of exogenous variation in commuting costs or trade barriers.
 enabling_conditions:
-- Berlin's division and reunification provide an exogenous natural experiment that severs commuting and
-  trade across an arbitrary political boundary while leaving block-level geography unchanged.
-- Fréchet-distributed idiosyncratic shocks to commuting decisions yield a closed-form gravity equation,
-  keeping a multi-block spatial model tractable for structural estimation.
-- Data on thousands of city blocks across three time points (1936, 1986, 2006) capture pre-division, division,
-  and reunification equilibria.
-- Proposition 2 guarantees unique vectors of unobserved location characteristics consistent with observed
-  data being an equilibrium, enabling GMM estimation.
+- Berlin's division and reunification provide an exogenous natural experiment that
+  severs commuting and trade across an arbitrary political boundary while leaving
+  block-level geography unchanged.
+- Fréchet-distributed idiosyncratic shocks to commuting decisions yield a closed-form
+  gravity equation, keeping a multi-block spatial model tractable for structural estimation.
+- Data on thousands of city blocks across three time points (1936, 1986, 2006) capture
+  pre-division, division, and reunification equilibria.
+- Proposition 2 guarantees unique vectors of unobserved location characteristics consistent
+  with observed data being an equilibrium, enabling GMM estimation.
 problem_structure:
-  objects: Discrete city blocks with heterogeneous locational fundamentals, workers choosing bilateral
-    commutes via Fréchet-distributed utility draws, firms producing with Cobb-Douglas technology over
-    labor and commercial floor space, and spatially decaying production and residential externalities
-    weighted by travel time.
-  unknown: Structural parameters governing agglomeration elasticities (production and residential externalities
-    with respect to density) and dispersion forces, plus unobserved block-level adjusted fundamentals.
-  constraints: Zero-profit conditions pin commercial floor prices in each block; commuting market clearing
-    equates employed workers to those choosing to commute there; the Wall imposes infinite commuting costs,
-    infinite trade costs, and infinite decay rates across the political boundary.
-  objective: Structurally estimate agglomeration and dispersion parameters via generalized method of moments,
-    identifying causal spatial externalities rather than correlations driven by unobserved location quality.
-  regime: Large-N discrete spatial regime with thousands of heterogeneous blocks, finite sample across
-    three historical snapshots, and structural (not reduced-form) identification.
-  invariants: Commuting probabilities sum to one across all employment locations (multilateral resistance
-    normalization); the gravity kernel is strictly increasing in the wage-to-commuting-cost ratio raised
-    to the Fréchet shape parameter; equilibrium employment is increasing in productivity and floor space
-    and decreasing in wages.
+  objects: Discrete city blocks with heterogeneous locational fundamentals, workers
+    choosing bilateral commutes via Fréchet-distributed utility draws, firms producing
+    with Cobb-Douglas technology over labor and commercial floor space, and spatially
+    decaying production and residential externalities weighted by travel time.
+  unknown: Structural parameters governing agglomeration elasticities (production
+    and residential externalities with respect to density) and dispersion forces,
+    plus unobserved block-level adjusted fundamentals.
+  constraints: Zero-profit conditions pin commercial floor prices in each block; commuting
+    market clearing equates employed workers to those choosing to commute there; the
+    Wall imposes infinite commuting costs, infinite trade costs, and infinite decay
+    rates across the political boundary.
+  objective: Structurally estimate agglomeration and dispersion parameters via generalized
+    method of moments, identifying causal spatial externalities rather than correlations
+    driven by unobserved location quality.
+  regime: Large-N discrete spatial regime with thousands of heterogeneous blocks,
+    finite sample across three historical snapshots, and structural (not reduced-form)
+    identification.
+  invariants: Commuting probabilities sum to one across all employment locations (multilateral
+    resistance normalization); the gravity kernel is strictly increasing in the wage-to-commuting-cost
+    ratio raised to the Fréchet shape parameter; equilibrium employment is increasing
+    in productivity and floor space and decreasing in wages.
 failed_attempts:
 - approach: Monocentric city model with a single Central Business District
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The monocentric model assumes all firms locate in a single CBD and workers decide only
-    how close to live to it, which cannot capture the two-dimensional, multi-center structure of real
-    cities where economic activity concentrates at multiple discrete locations with heterogeneous fundamentals.
+  why_it_failed: The monocentric model assumes all firms locate in a single CBD and
+    workers decide only how close to live to it, which cannot capture the two-dimensional,
+    multi-center structure of real cities where economic activity concentrates at
+    multiple discrete locations with heterogeneous fundamentals.
   span: s:008
 - approach: Lucas and Rossi-Hansberg (2002) continuous-space symmetric city model
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Their model assumed continuous space and a symmetric city where distance from the center
-    is a summary statistic, but real cities are not perfectly symmetric due to variation in locational
-    fundamentals, and most data are reported for discrete spatial units such as blocks or census tracts.
+  why_it_failed: Their model assumed continuous space and a symmetric city where distance
+    from the center is a summary statistic, but real cities are not perfectly symmetric
+    due to variation in locational fundamentals, and most data are reported for discrete
+    spatial units such as blocks or census tracts.
   span: s:008
 - approach: Cross-city or cross-region variation approaches
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior studies exploited variation across regions or cities rather than within cities,
-    and without exogenous within-city variation, changes in economic density could reflect either agglomeration
-    forces or unobserved location characteristics, making structural estimation impossible.
+  why_it_failed: Prior studies exploited variation across regions or cities rather
+    than within cities, and without exogenous within-city variation, changes in economic
+    density could reflect either agglomeration forces or unobserved location characteristics,
+    making structural estimation impossible.
   span: s:009
 operator_interface:
   requires:
-  - A discrete set of heterogeneous locations with observable pairwise interaction costs
-  - An exogenous shock that severs or restores interactions across a boundary without altering location-level
-    fundamentals
-  - Idiosyncratic agent-level utility shocks following a known extreme-value distribution (Fréchet)
+  - A discrete set of heterogeneous locations with observable pairwise interaction
+    costs
+  - An exogenous shock that severs or restores interactions across a boundary without
+    altering location-level fundamentals
+  - Idiosyncratic agent-level utility shocks following a known extreme-value distribution
+    (Fréchet)
   produces:
-  - A closed-form gravity equation for bilateral flows that normalizes to a multilateral-resistance term,
-    enabling structural estimation of interaction parameters from aggregate flow data
-  - Unique vectors of unobserved location characteristics consistent with equilibrium given known parameters
-    and observed data
+  - A closed-form gravity equation for bilateral flows that normalizes to a multilateral-resistance
+    term, enabling structural estimation of interaction parameters from aggregate
+    flow data
+  - Unique vectors of unobserved location characteristics consistent with equilibrium
+    given known parameters and observed data
   conflicts_with:
-  - No exogenous variation in interaction costs (identification collapses to confounded correlation)
-  - Continuous or symmetric spatial structure where discrete block-level data are unavailable
+  - No exogenous variation in interaction costs (identification collapses to confounded
+    correlation)
+  - Continuous or symmetric spatial structure where discrete block-level data are
+    unavailable
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'An exogenous boundary shock that severs or restores interaction costs across a partition
-    of a discrete system, combined with an extreme-value choice model yielding a closed-form gravity equation,
-    identifies structural interaction parameters by exploiting the discontinuity in interaction costs
-    while holding location-level fundamentals fixed.
+  abstract_form: 'An exogenous boundary shock that severs or restores interaction
+    costs across a partition of a discrete system, combined with an extreme-value
+    choice model yielding a closed-form gravity equation, identifies structural interaction
+    parameters by exploiting the discontinuity in interaction costs while holding
+    location-level fundamentals fixed.
 
     '
-  before_state: 'A system of heterogeneous discrete locations with unobserved location-specific characteristics
-    that are correlated with observed activity levels, making it impossible to distinguish whether high
-    activity reflects endogenous interaction forces or inherent location advantages.
+  before_state: 'A system of heterogeneous discrete locations with unobserved location-specific
+    characteristics that are correlated with observed activity levels, making it impossible
+    to distinguish whether high activity reflects endogenous interaction forces or
+    inherent location advantages.
 
     '
-  obstacle: 'Observed variation in activity density is confounded by unobserved location fundamentals;
-    without exogenous variation in interaction costs, agglomeration (or interaction) forces cannot be
-    separated from locational advantage, and structural parameters are not identified.
+  obstacle: 'Observed variation in activity density is confounded by unobserved location
+    fundamentals; without exogenous variation in interaction costs, agglomeration
+    (or interaction) forces cannot be separated from locational advantage, and structural
+    parameters are not identified.
 
     '
-  transformation: '(1) Introduce an exogenous partition that sets interaction costs across the boundary
-    to infinity (or zero), creating a sharp discontinuity in the cost structure while leaving within-side
-    geography unchanged. (2) Model agent-level choice over bilateral interactions with idiosyncratic Fréchet-distributed
-    utility shocks, yielding a closed-form gravity equation where flow shares depend on wage-to-cost ratios
-    raised to the shape parameter, normalized by a multilateral-resistance denominator. (3) Use the discontinuity
-    in interaction costs as an instrument: equilibrium conditions before and after the shock pin down
-    both structural parameters and unobserved adjusted fundamentals via GMM.
+  transformation: '(1) Introduce an exogenous partition that sets interaction costs
+    across the boundary to infinity (or zero), creating a sharp discontinuity in the
+    cost structure while leaving within-side geography unchanged. (2) Model agent-level
+    choice over bilateral interactions with idiosyncratic Fréchet-distributed utility
+    shocks, yielding a closed-form gravity equation where flow shares depend on wage-to-cost
+    ratios raised to the shape parameter, normalized by a multilateral-resistance
+    denominator. (3) Use the discontinuity in interaction costs as an instrument:
+    equilibrium conditions before and after the shock pin down both structural parameters
+    and unobserved adjusted fundamentals via GMM.
 
     '
-  invariant_exploited: 'The Fréchet (type-II extreme value) distribution of idiosyncratic utility shocks
-    ensures that the maximum of a set of random utilities is itself Fréchet, collapsing the discrete-choice
-    problem into a tractable gravity equation with a closed-form multilateral-resistance normalization.
-    The exogenous boundary shock preserves within-side location fundamentals, so the discontinuity isolates
+  invariant_exploited: 'The Fréchet (type-II extreme value) distribution of idiosyncratic
+    utility shocks ensures that the maximum of a set of random utilities is itself
+    Fréchet, collapsing the discrete-choice problem into a tractable gravity equation
+    with a closed-form multilateral-resistance normalization. The exogenous boundary
+    shock preserves within-side location fundamentals, so the discontinuity isolates
     interaction forces from locational advantage.
 
     '
-  cost_paid: 'Requires a credible exogenous partition (historical accident, policy discontinuity) that
-    severs interactions without altering fundamentals; limits external validity to settings with analogous
-    natural experiments. The Fréchet assumption restricts the substitutability structure of interactions
-    and rules out corner solutions. Estimation requires high-dimensional GMM over thousands of discrete
-    units, with computational cost scaling with the number of location pairs.
+  cost_paid: 'Requires a credible exogenous partition (historical accident, policy
+    discontinuity) that severs interactions without altering fundamentals; limits
+    external validity to settings with analogous natural experiments. The Fréchet
+    assumption restricts the substitutability structure of interactions and rules
+    out corner solutions. Estimation requires high-dimensional GMM over thousands
+    of discrete units, with computational cost scaling with the number of location
+    pairs.
 
     '
   preconditions:
-  - A discrete partition of the system into interacting units with observable pairwise interaction costs
-  - An exogenous shock that changes interaction costs across the partition boundary while leaving within-boundary
-    fundamentals unchanged
-  - Agent-level idiosyncratic shocks following a known extreme-value distribution (Fréchet) so that the
-    choice problem admits a closed-form solution
-  - Aggregate flow or activity data at the unit level sufficient to satisfy equilibrium moment conditions
+  - A discrete partition of the system into interacting units with observable pairwise
+    interaction costs
+  - An exogenous shock that changes interaction costs across the partition boundary
+    while leaving within-boundary fundamentals unchanged
+  - Agent-level idiosyncratic shocks following a known extreme-value distribution
+    (Fréchet) so that the choice problem admits a closed-form solution
+  - Aggregate flow or activity data at the unit level sufficient to satisfy equilibrium
+    moment conditions
   failure_modes:
-  - No exogenous variation in interaction costs — identification reverts to confounded cross-sectional
-    correlation between activity and unobserved fundamentals
-  - Continuous or symmetric spatial structure — the discrete-block gravity equation loses its tractability
-    and the partition-based identification strategy is inapplicable
-  - Extreme-value assumption violated — the closed-form gravity equation breaks down and numerical integration
-    over the choice set becomes necessary, potentially intractable at scale
-  - Boundary shock is anticipated or partially endogenous — agents re-sort across the boundary in anticipation,
-    contaminating the exogeneity of the cost discontinuity
+  - No exogenous variation in interaction costs — identification reverts to confounded
+    cross-sectional correlation between activity and unobserved fundamentals
+  - Continuous or symmetric spatial structure — the discrete-block gravity equation
+    loses its tractability and the partition-based identification strategy is inapplicable
+  - Extreme-value assumption violated — the closed-form gravity equation breaks down
+    and numerical integration over the choice set becomes necessary, potentially intractable
+    at scale
+  - Boundary shock is anticipated or partially endogenous — agents re-sort across
+    the boundary in anticipation, contaminating the exogeneity of the cost discontinuity
 sources:
 - id: W3023230042
   title: 'The Economics of Density: Evidence From the Berlin Wall'
@@ -185,6 +212,7 @@ provenance:
     exec_on: eng-14
     box: BoxD
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

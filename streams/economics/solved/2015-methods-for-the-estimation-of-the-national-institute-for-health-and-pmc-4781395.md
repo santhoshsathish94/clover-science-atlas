@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4781395
 kind: solved_problem
-title: Methods for the estimation of the National Institute for Health and Care Excellence cost-effectiveness
-  threshold
+title: Methods for the estimation of the National Institute for Health and Care Excellence
+  cost-effectiveness threshold
 year: 2015
 streams:
 - economics
@@ -13,139 +13,158 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: 2da63ce0094ce4e48e89f0e7d1ea0ae1db49b104ce0c18d80b0ebb075d483f88
-one_sentence_insight: The NICE cost-effectiveness threshold equals the opportunity cost of displaced NHS
-  health-care, measured empirically by regressing mortality on spending across Primary Care Trusts.
-the_trick: Estimate marginal productivity of NHS spending by regressing health outcomes (mortality, years
-  of life lost) on expenditure across Primary Care Trusts using instrumental variables to break reverse
-  causality, then convert cost-per-life-year into cost-per-QALY by applying quality-of-life adjustment
-  ratios derived from disease burden measures. Aggregate across the "big four" programme budget categories
-  weighted by expenditure shares to produce a single threshold estimate of £12,936 per QALY.
-counterfactual: Without this empirical threshold, NICE would rely on arbitrary willingness-to-pay conventions
-  rather than measuring the actual health lost when resources are displaced to fund new technologies.
-  The causal identification problem—separating spending effects from sicker-population-driven spending—would
-  remain unsolved, leaving the threshold unanchored to real opportunity costs.
+one_sentence_insight: The NICE cost-effectiveness threshold equals the opportunity
+  cost of displaced NHS health-care, measured empirically by regressing mortality
+  on spending across Primary Care Trusts.
+the_trick: Estimate marginal productivity of NHS spending by regressing health outcomes
+  (mortality, years of life lost) on expenditure across Primary Care Trusts using
+  instrumental variables to break reverse causality, then convert cost-per-life-year
+  into cost-per-QALY by applying quality-of-life adjustment ratios derived from disease
+  burden measures. Aggregate across the "big four" programme budget categories weighted
+  by expenditure shares to produce a single threshold estimate of £12,936 per QALY.
+counterfactual: Without this empirical threshold, NICE would rely on arbitrary willingness-to-pay
+  conventions rather than measuring the actual health lost when resources are displaced
+  to fund new technologies. The causal identification problem—separating spending
+  effects from sicker-population-driven spending—would remain unsolved, leaving the
+  threshold unanchored to real opportunity costs.
 enabling_conditions:
-- Availability of Primary Care Trust-level expenditure and mortality data for 2006/7/8 enabling cross-area
-  variation
-- Identification of valid instrumental variables (socioeconomic factors) that correlate with spending
-  but not directly with mortality
-- Availability of disease burden measures and quality-of-life adjustment ratios from Health of the Data
-  and Mental Health and Psychiatric Survey data
-- Ability to isolate the "big four" programme budget categories (cancer, circulatory, respiratory, mental
-  health) as dominant drivers of health outcomes
+- Availability of Primary Care Trust-level expenditure and mortality data for 2006/7/8
+  enabling cross-area variation
+- Identification of valid instrumental variables (socioeconomic factors) that correlate
+  with spending but not directly with mortality
+- Availability of disease burden measures and quality-of-life adjustment ratios from
+  Health of the Data and Mental Health and Psychiatric Survey data
+- Ability to isolate the "big four" programme budget categories (cancer, circulatory,
+  respiratory, mental health) as dominant drivers of health outcomes
 problem_structure:
-  objects: Primary Care Trust-level expenditure vectors across programme budget categories, mortality
-    rates, years of life lost, quality-of-life adjustment ratios, and expenditure shares.
-  unknown: The marginal cost per quality-adjusted life-year (QALY) gained, representing the opportunity
-    cost of displaced NHS spending.
-  constraints: Reverse causality between spending and health outcomes (sicker populations drive higher
-    spending) requires instrumental variable identification. Fixed NHS budget assumption means new spending
-    must displace existing activities. Data limited to specific time period (2006/7/8) and geographic
-    granularity (PCT level).
-  objective: Identify a causal, empirically grounded cost-per-QALY threshold that reflects actual health
-    lost when resources shift to fund new technologies.
-  regime: Cross-sectional panel of English Primary Care Trusts with moderate sample size, fixed-budget
-    regime, and single-wave expenditure-outcome data.
-  invariants: Total NHS expenditure is approximately fixed (new spending displaces old). Programme budget
-    categories partition total spending. Quality-of-life adjustment ratios are bounded between 0 and 1.
+  objects: Primary Care Trust-level expenditure vectors across programme budget categories,
+    mortality rates, years of life lost, quality-of-life adjustment ratios, and expenditure
+    shares.
+  unknown: The marginal cost per quality-adjusted life-year (QALY) gained, representing
+    the opportunity cost of displaced NHS spending.
+  constraints: Reverse causality between spending and health outcomes (sicker populations
+    drive higher spending) requires instrumental variable identification. Fixed NHS
+    budget assumption means new spending must displace existing activities. Data limited
+    to specific time period (2006/7/8) and geographic granularity (PCT level).
+  objective: Identify a causal, empirically grounded cost-per-QALY threshold that
+    reflects actual health lost when resources shift to fund new technologies.
+  regime: Cross-sectional panel of English Primary Care Trusts with moderate sample
+    size, fixed-budget regime, and single-wave expenditure-outcome data.
+  invariants: Total NHS expenditure is approximately fixed (new spending displaces
+    old). Programme budget categories partition total spending. Quality-of-life adjustment
+    ratios are bounded between 0 and 1.
 failed_attempts:
-- approach: Theoretical willingness-to-pay conventions for setting the cost-effectiveness threshold
+- approach: Theoretical willingness-to-pay conventions for setting the cost-effectiveness
+    threshold
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: NICE needed an empirical estimate of the threshold rather than relying on theoretical
-    willingness-to-pay values, because arbitrary conventions do not capture the actual health lost when
-    resources are displaced to fund new technologies.
+  why_it_failed: NICE needed an empirical estimate of the threshold rather than relying
+    on theoretical willingness-to-pay values, because arbitrary conventions do not
+    capture the actual health lost when resources are displaced to fund new technologies.
   span: s:006
 - approach: Naive regression of health outcomes on spending without instrumental variables
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Prior work lacked the econometric sophistication to isolate causal effects of spending
-    on health outcomes, confounded by reverse causality where sicker populations drive higher spending
-    rather than spending driving health improvements.
+  why_it_failed: Prior work lacked the econometric sophistication to isolate causal
+    effects of spending on health outcomes, confounded by reverse causality where
+    sicker populations drive higher spending rather than spending driving health improvements.
   span: s:007
-- approach: Direct translation of mortality effects into QALYs without quality-of-life adjustment
+- approach: Direct translation of mortality effects into QALYs without quality-of-life
+    adjustment
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Available data on quality of life and disease burden were incomplete, making it impossible
-    to directly convert mortality effects into quality-adjusted life-years without intermediate adjustment
-    ratios derived from disease burden measures.
+  why_it_failed: Available data on quality of life and disease burden were incomplete,
+    making it impossible to directly convert mortality effects into quality-adjusted
+    life-years without intermediate adjustment ratios derived from disease burden
+    measures.
   span: s:006
 operator_interface:
   requires:
   - Panel or cross-sectional variation in expenditure across comparable sub-units
-  - At least one valid instrument correlated with expenditure but uncorrelated with outcome error term
+  - At least one valid instrument correlated with expenditure but uncorrelated with
+    outcome error term
   - Measurable outcome variable (mortality or equivalent) linked to expenditure categories
-  - Conversion factors mapping raw outcome units to the target utility unit (e.g., life-years to quality-adjusted
-    life-years)
+  - Conversion factors mapping raw outcome units to the target utility unit (e.g.,
+    life-years to quality-adjusted life-years)
   - Expenditure shares for weighted aggregation across sub-categories
   produces:
-  - A single scalar marginal-value-of-resource threshold expressed in target utility units per unit of
-    displaced resource
-  - Category-specific marginal productivity estimates with expenditure-weighted aggregation weights
+  - A single scalar marginal-value-of-resource threshold expressed in target utility
+    units per unit of displaced resource
+  - Category-specific marginal productivity estimates with expenditure-weighted aggregation
+    weights
   - Sensitivity bounds reflecting data limitations and specification choices
   conflicts_with:
   - Budget is not fixed (new spending does not displace existing activity)
   - No valid instrument exists (instrument fails exclusion restriction or relevance)
   - Outcome data unavailable at sub-unit resolution needed for identification
-  - Quality-of-life conversion factors are unavailable or highly uncertain for all sub-categories
+  - Quality-of-life conversion factors are unavailable or highly uncertain for all
+    sub-categories
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Use an instrumental variable to isolate the causal marginal productivity of a resource
-    input on an outcome, then convert the outcome-specific marginal product into a common utility-unit
-    threshold via expenditure-weighted aggregation across sub-categories.
+  abstract_form: 'Use an instrumental variable to isolate the causal marginal productivity
+    of a resource input on an outcome, then convert the outcome-specific marginal
+    product into a common utility-unit threshold via expenditure-weighted aggregation
+    across sub-categories.
 
     '
-  before_state: 'A system where resource expenditure and health (or utility) outcomes are observed across
-    sub-units, but the relationship is confounded by reverse causality (needier sub-units spend more and
-    have worse outcomes), making the naive correlation between spending and outcomes a biased estimate
-    of marginal productivity.
+  before_state: 'A system where resource expenditure and health (or utility) outcomes
+    are observed across sub-units, but the relationship is confounded by reverse causality
+    (needier sub-units spend more and have worse outcomes), making the naive correlation
+    between spending and outcomes a biased estimate of marginal productivity.
 
     '
-  obstacle: 'Endogeneity: the expenditure variable is correlated with the error term in the outcome equation
-    because unobserved need drives both higher spending and worse outcomes, so OLS or simple regression
-    yields a downward-biased (or sign-flipped) estimate of the causal effect of spending on outcomes.
+  obstacle: 'Endogeneity: the expenditure variable is correlated with the error term
+    in the outcome equation because unobserved need drives both higher spending and
+    worse outcomes, so OLS or simple regression yields a downward-biased (or sign-flipped)
+    estimate of the causal effect of spending on outcomes.
 
     '
-  transformation: '(1) Identify an instrument Z correlated with expenditure X but uncorrelated with unobserved
-    need; (2) estimate the first-stage elasticity of outcome on expenditure via IV regression; (3) for
-    each sub-category, compute cost-per-raw-outcome-unit as Δexpenditure / Δoutcome; (4) convert raw outcome
-    units to a common utility unit using category-specific conversion ratios (years-of-life-lost, quality-of-life
-    weights); (5) aggregate across sub-categories using expenditure shares as weights to yield a single
-    scalar threshold.
+  transformation: '(1) Identify an instrument Z correlated with expenditure X but
+    uncorrelated with unobserved need; (2) estimate the first-stage elasticity of
+    outcome on expenditure via IV regression; (3) for each sub-category, compute cost-per-raw-outcome-unit
+    as Δexpenditure / Δoutcome; (4) convert raw outcome units to a common utility
+    unit using category-specific conversion ratios (years-of-life-lost, quality-of-life
+    weights); (5) aggregate across sub-categories using expenditure shares as weights
+    to yield a single scalar threshold.
 
     '
-  invariant_exploited: 'The exclusion restriction: the instrument affects the outcome only through the
-    endogenous expenditure channel, so the IV ratio identifies the causal marginal product. The expenditure-share
-    weighting ensures the aggregate threshold reflects the actual marginal displacement cost across the
-    budget mix.
+  invariant_exploited: 'The exclusion restriction: the instrument affects the outcome
+    only through the endogenous expenditure channel, so the IV ratio identifies the
+    causal marginal product. The expenditure-share weighting ensures the aggregate
+    threshold reflects the actual marginal displacement cost across the budget mix.
 
     '
-  cost_paid: 'Variance inflation from weak instruments (analogous to 1/F-statistic penalty); loss of external
-    validity to sub-units and time periods with available data; approximation error from quality-of-life
-    conversion ratios that may not generalize across disease categories; aggregation bias if expenditure
-    shares shift over time.
+  cost_paid: 'Variance inflation from weak instruments (analogous to 1/F-statistic
+    penalty); loss of external validity to sub-units and time periods with available
+    data; approximation error from quality-of-life conversion ratios that may not
+    generalize across disease categories; aggregation bias if expenditure shares shift
+    over time.
 
     '
   preconditions:
-  - At least one valid instrument exists (relevant and excludable) for the endogenous expenditure variable
+  - At least one valid instrument exists (relevant and excludable) for the endogenous
+    expenditure variable
   - Sub-unit level expenditure and outcome data are available for estimation
-  - Conversion factors from raw outcome units to the target utility unit are estimable for each sub-category
-  - The budget constraint holds approximately (new spending displaces existing spending rather than expanding
-    total budget)
+  - Conversion factors from raw outcome units to the target utility unit are estimable
+    for each sub-category
+  - The budget constraint holds approximately (new spending displaces existing spending
+    rather than expanding total budget)
   - Sub-categories are mutually exclusive and exhaustive in the expenditure decomposition
   failure_modes:
-  - Weak instrument leads to biased and imprecise IV estimates (finite-sample bias toward OLS)
-  - Invalid instrument (correlated with unobserved need) reintroduces endogeneity bias
-  - Aggregation across heterogeneous sub-categories masks non-linearities or threshold effects in the
-    expenditure-outcome relationship
-  - Quality-of-life conversion ratios are unavailable or highly uncertain for dominant expenditure categories,
-    propagating large errors into the final threshold
-  - Budget is not fixed (e.g., rapid expansion or contraction), so the opportunity-cost interpretation
-    of the threshold breaks down
+  - Weak instrument leads to biased and imprecise IV estimates (finite-sample bias
+    toward OLS)
+  - Invalid instrument (correlated with unobserved need) reintroduces endogeneity
+    bias
+  - Aggregation across heterogeneous sub-categories masks non-linearities or threshold
+    effects in the expenditure-outcome relationship
+  - Quality-of-life conversion ratios are unavailable or highly uncertain for dominant
+    expenditure categories, propagating large errors into the final threshold
+  - Budget is not fixed (e.g., rapid expansion or contraction), so the opportunity-cost
+    interpretation of the threshold breaks down
 sources:
 - id: PMC-4781395
-  title: Methods for the estimation of the National Institute for Health and Care Excellence cost-effectiveness
-    threshold
+  title: Methods for the estimation of the National Institute for Health and Care
+    Excellence cost-effectiveness threshold
   url: https://doi.org/10.3310/hta19140
 solves:
 - P-methods-for-the-estimation-of-the-national-institute-for
@@ -188,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

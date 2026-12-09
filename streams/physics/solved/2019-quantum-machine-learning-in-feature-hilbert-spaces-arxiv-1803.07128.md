@@ -12,123 +12,146 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 224427e6fb9df5206ca1960be53b98c42f614b9076ab67f85293224533da0931
-one_sentence_insight: Encoding classical data into a quantum state is mathematically identical to applying
-  a nonlinear feature map in kernel methods, unlocking kernel-based learning theory for quantum classifiers.
-the_trick: Associate a quantum Hilbert space with a classical feature space by treating the state-preparation
-  circuit as a feature map, then derive the kernel as the inner product of the resulting quantum states.
-  This automatically produces a positive semidefinite kernel and a unique reproducing kernel Hilbert space,
-  making the representer theorem and the full SVM machinery directly applicable to quantum classifiers.
-counterfactual: Without the feature-map-to-kernel bridge, quantum state-preparation circuits remain disconnected
-  from classical kernel theory, leaving the representer theorem and SVM optimization inaccessible to quantum
-  devices. Quantum machine learning would lack any principled way to connect data-encoding circuits to
-  the most successful classical learning framework.
+one_sentence_insight: Encoding classical data into a quantum state is mathematically
+  identical to applying a nonlinear feature map in kernel methods, unlocking kernel-based
+  learning theory for quantum classifiers.
+the_trick: Associate a quantum Hilbert space with a classical feature space by treating
+  the state-preparation circuit as a feature map, then derive the kernel as the inner
+  product of the resulting quantum states. This automatically produces a positive
+  semidefinite kernel and a unique reproducing kernel Hilbert space, making the representer
+  theorem and the full SVM machinery directly applicable to quantum classifiers.
+counterfactual: Without the feature-map-to-kernel bridge, quantum state-preparation
+  circuits remain disconnected from classical kernel theory, leaving the representer
+  theorem and SVM optimization inaccessible to quantum devices. Quantum machine learning
+  would lack any principled way to connect data-encoding circuits to the most successful
+  classical learning framework.
 enabling_conditions:
-- Quantum state preparation must be expressible as a parameterized unitary acting on a fixed reference
-  state, defining a feature map from classical inputs to Hilbert-space vectors.
-- The inner product of quantum states must be computable (either explicitly on hardware or classically
-  for validation) to yield a valid positive semidefinite kernel.
-- The representer theorem must apply, guaranteeing that the optimal classifier lies in the RKHS spanned
-  by training-data kernel evaluations.
+- Quantum state preparation must be expressible as a parameterized unitary acting
+  on a fixed reference state, defining a feature map from classical inputs to Hilbert-space
+  vectors.
+- The inner product of quantum states must be computable (either explicitly on hardware
+  or classically for validation) to yield a valid positive semidefinite kernel.
+- The representer theorem must apply, guaranteeing that the optimal classifier lies
+  in the RKHS spanned by training-data kernel evaluations.
 problem_structure:
-  objects: 'Classical input vectors x in data space X, quantum states |φ(x)⟩ in a Hilbert space F, unitary
-    encoding circuits U_φ(x), kernel functions κ(x,x''), and classifiers f: X → ℝ.'
-  unknown: The optimal decision function f*(x) in the reproducing kernel Hilbert space induced by the
-    quantum feature map, expressed via kernel coefficients α_m.
-  constraints: The kernel κ(x,x') = ⟨φ(x)|φ(x')⟩ must be positive semidefinite by construction from quantum
-    inner products. The classifier must minimize regularized empirical risk subject to the representer
-    theorem constraint.
-  objective: Find the classifier f*(x) = Σ_m α_m κ(x, x^m) that minimizes regularized empirical risk on
-    labeled training data, where κ is derived from quantum state overlaps.
-  regime: Finite training sets with classical data encoded into quantum states; the regime where quantum
-    hardware can prepare states and estimate inner products but full classical simulation of the feature
-    map may be intractable for non-Gaussian encodings.
-  invariants: Positive semidefiniteness of the Gram matrix for any set of inputs, guaranteed by the quantum
-    inner-product structure. The representer theorem ensures the solution always lies in the finite-dimensional
-    span of training-data kernel functions regardless of the feature-space dimensionality.
+  objects: 'Classical input vectors x in data space X, quantum states |φ(x)⟩ in a
+    Hilbert space F, unitary encoding circuits U_φ(x), kernel functions κ(x,x''),
+    and classifiers f: X → ℝ.'
+  unknown: The optimal decision function f*(x) in the reproducing kernel Hilbert space
+    induced by the quantum feature map, expressed via kernel coefficients α_m.
+  constraints: The kernel κ(x,x') = ⟨φ(x)|φ(x')⟩ must be positive semidefinite by
+    construction from quantum inner products. The classifier must minimize regularized
+    empirical risk subject to the representer theorem constraint.
+  objective: Find the classifier f*(x) = Σ_m α_m κ(x, x^m) that minimizes regularized
+    empirical risk on labeled training data, where κ is derived from quantum state
+    overlaps.
+  regime: Finite training sets with classical data encoded into quantum states; the
+    regime where quantum hardware can prepare states and estimate inner products but
+    full classical simulation of the feature map may be intractable for non-Gaussian
+    encodings.
+  invariants: Positive semidefiniteness of the Gram matrix for any set of inputs,
+    guaranteed by the quantum inner-product structure. The representer theorem ensures
+    the solution always lies in the finite-dimensional span of training-data kernel
+    functions regardless of the feature-space dimensionality.
 failed_attempts:
 - approach: Deep learning and neural network analogues applied to quantum computing
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior quantum ML work paid heavy attention to deep learning and neural network architectures,
-    leaving kernel methods—the most successful classical ML approach of the 1990s—largely unexplored in
-    the quantum context, so the rich theoretical apparatus of RKHS theory and representer theorems remained
-    inaccessible to quantum algorithms.
+  why_it_failed: Prior quantum ML work paid heavy attention to deep learning and neural
+    network architectures, leaving kernel methods—the most successful classical ML
+    approach of the 1990s—largely unexplored in the quantum context, so the rich theoretical
+    apparatus of RKHS theory and representer theorems remained inaccessible to quantum
+    algorithms.
   span: s:005
-- approach: Connecting coherent states to Gaussian kernels as the sole quantum-kernel bridge
+- approach: Connecting coherent states to Gaussian kernels as the sole quantum-kernel
+    bridge
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Only a single prior study connected coherent states to Gaussian kernels, leaving the
-    broader potential of quantum feature maps for kernel methods widely unexplored and preventing systematic
-    exploitation of quantum Hilbert spaces for general supervised learning tasks.
+  why_it_failed: Only a single prior study connected coherent states to Gaussian kernels,
+    leaving the broader potential of quantum feature maps for kernel methods widely
+    unexplored and preventing systematic exploitation of quantum Hilbert spaces for
+    general supervised learning tasks.
   span: s:005
-- approach: Direct use of exponentially large Hilbert spaces without kernel-theoretic grounding
+- approach: Direct use of exponentially large Hilbert spaces without kernel-theoretic
+    grounding
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without recognizing that quantum state preparation is a feature map, researchers had
-    no systematic way to leverage the exponentially large Hilbert space for supervised learning on classical
-    data, because the connection between state geometry and classification performance remained undefined.
+  why_it_failed: Without recognizing that quantum state preparation is a feature map,
+    researchers had no systematic way to leverage the exponentially large Hilbert
+    space for supervised learning on classical data, because the connection between
+    state geometry and classification performance remained undefined.
   span: s:003
 operator_interface:
   requires:
-  - Classical input data x ∈ X that can be encoded into a quantum state via a parameterized unitary U_φ(x)
-  - A quantum device or classical simulator capable of preparing |φ(x)⟩ = U_φ(x)|0…0⟩ and measuring inner
-    products ⟨φ(x)|φ(x')⟩
-  - A downstream kernel-based learner (e.g., SVM, kernel ridge regression) or a variational classifier
-    circuit W(θ) operating in the induced feature space
+  - Classical input data x ∈ X that can be encoded into a quantum state via a parameterized
+    unitary U_φ(x)
+  - A quantum device or classical simulator capable of preparing |φ(x)⟩ = U_φ(x)|0…0⟩
+    and measuring inner products ⟨φ(x)|φ(x')⟩
+  - A downstream kernel-based learner (e.g., SVM, kernel ridge regression) or a variational
+    classifier circuit W(θ) operating in the induced feature space
   produces:
-  - A positive-semidefinite kernel κ(x,x') = ⟨φ(x)|φ(x')⟩ defining a unique RKHS over the input domain
-    X
-  - A representer-theorem-guaranteed optimal classifier expressible as f*(x) = Σ_m α_m κ(x, x^m), reducing
-    infinite-dimensional optimization to finite coefficient search
+  - A positive-semidefinite kernel κ(x,x') = ⟨φ(x)|φ(x')⟩ defining a unique RKHS over
+    the input domain X
+  - A representer-theorem-guaranteed optimal classifier expressible as f*(x) = Σ_m
+    α_m κ(x, x^m), reducing infinite-dimensional optimization to finite coefficient
+    search
   conflicts_with:
-  - When the feature map produces only Gaussian-state overlaps (e.g., squeezing), the kernel is efficiently
-    classically simulable and provides no quantum computational advantage
-  - When the input dimensionality or encoding circuit depth exceeds feasible quantum hardware, state preparation
-    becomes intractable
+  - When the feature map produces only Gaussian-state overlaps (e.g., squeezing),
+    the kernel is efficiently classically simulable and provides no quantum computational
+    advantage
+  - When the input dimensionality or encoding circuit depth exceeds feasible quantum
+    hardware, state preparation becomes intractable
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A data-encoding map into a high-dimensional inner-product space is recognized as a feature
-    map in kernel theory, reducing the learning problem to kernel evaluation and invoking the representer
-    theorem to obtain a finite-dimensional optimal solution.
+  abstract_form: 'A data-encoding map into a high-dimensional inner-product space
+    is recognized as a feature map in kernel theory, reducing the learning problem
+    to kernel evaluation and invoking the representer theorem to obtain a finite-dimensional
+    optimal solution.
 
     '
-  before_state: 'A learning problem on classical data X with no established connection between the encoding
-    mechanism and kernel-methods theory; the high-dimensional computational space exists but its relationship
-    to pattern recognition is unformalized.
+  before_state: 'A learning problem on classical data X with no established connection
+    between the encoding mechanism and kernel-methods theory; the high-dimensional
+    computational space exists but its relationship to pattern recognition is unformalized.
 
     '
-  obstacle: 'The structural similarity between high-dimensional state spaces (used in quantum computing)
-    and feature spaces (used in kernel methods) was not recognized, leaving the powerful RKHS machinery—representer
-    theorem, kernel trick, SVM duality—inaccessible to the high-dimensional computational paradigm.
+  obstacle: 'The structural similarity between high-dimensional state spaces (used
+    in quantum computing) and feature spaces (used in kernel methods) was not recognized,
+    leaving the powerful RKHS machinery—representer theorem, kernel trick, SVM duality—inaccessible
+    to the high-dimensional computational paradigm.
 
     '
-  transformation: 'Identify the encoding map φ: X → F (where F is the high-dimensional inner-product space)
-    as a feature map in the kernel-methods sense; derive the kernel κ(x,x'') = ⟨φ(x),φ(x'')⟩, which is
-    automatically positive semidefinite; invoke the unique RKHS and representer theorem to express the
-    optimal classifier as a finite kernel expansion.
+  transformation: 'Identify the encoding map φ: X → F (where F is the high-dimensional
+    inner-product space) as a feature map in the kernel-methods sense; derive the
+    kernel κ(x,x'') = ⟨φ(x),φ(x'')⟩, which is automatically positive semidefinite;
+    invoke the unique RKHS and representer theorem to express the optimal classifier
+    as a finite kernel expansion.
 
     '
-  invariant_exploited: 'Positive semidefiniteness of inner products in any Hilbert space guarantees that
-    the induced kernel is a valid Mercer kernel, ensuring the RKHS exists and the representer theorem
-    applies without additional conditions.
+  invariant_exploited: 'Positive semidefiniteness of inner products in any Hilbert
+    space guarantees that the induced kernel is a valid Mercer kernel, ensuring the
+    RKHS exists and the representer theorem applies without additional conditions.
 
     '
-  cost_paid: 'Quantum state preparation cost (circuit depth and gate count for U_φ); when the encoding
-    produces classically simulable states (e.g., Gaussian), no quantum advantage is gained and the cost
-    is purely overhead relative to classical kernel computation.
+  cost_paid: 'Quantum state preparation cost (circuit depth and gate count for U_φ);
+    when the encoding produces classically simulable states (e.g., Gaussian), no quantum
+    advantage is gained and the cost is purely overhead relative to classical kernel
+    computation.
 
     '
   preconditions:
-  - Input data must be encodable into quantum states via a physically realizable unitary map
-  - The induced kernel must be estimable (implicitly via quantum measurements or explicitly via classical
-    simulation)
-  - A downstream kernel learner or variational optimizer must be available to exploit the RKHS structure
+  - Input data must be encodable into quantum states via a physically realizable unitary
+    map
+  - The induced kernel must be estimable (implicitly via quantum measurements or explicitly
+    via classical simulation)
+  - A downstream kernel learner or variational optimizer must be available to exploit
+    the RKHS structure
   failure_modes:
-  - Feature map produces only classically simulable state overlaps, yielding no computational advantage
-    over direct classical kernel computation
-  - Encoding circuit is too deep or noisy for available hardware, making kernel estimation unreliable
-  - Kernel is degenerate or low-rank in practice, collapsing the feature space and negating the benefit
-    of high-dimensional encoding
+  - Feature map produces only classically simulable state overlaps, yielding no computational
+    advantage over direct classical kernel computation
+  - Encoding circuit is too deep or noisy for available hardware, making kernel estimation
+    unreliable
+  - Kernel is degenerate or low-rank in practice, collapsing the feature space and
+    negating the benefit of high-dimensional encoding
 sources:
 - id: ARXIV-1803.07128
   title: Quantum Machine Learning in Feature Hilbert Spaces
@@ -142,9 +165,10 @@ breaks_obstacle:
 depends_on:
 - id: W4239510810
   span: s:006
-  reason: '[s:006] invokes the kernel trick—replacing explicit dot-products in a high-dimensional feature
-    space with a kernel function—which is the SVM mechanism from Support-Vector Networks; the quantum
-    feature map is recognized as a feature map in exactly this kernel-methods sense.'
+  reason: '[s:006] invokes the kernel trick—replacing explicit dot-products in a high-dimensional
+    feature space with a kernel function—which is the SVM mechanism from Support-Vector
+    Networks; the quantum feature map is recognized as a feature map in exactly this
+    kernel-methods sense.'
 combines_with:
 - ARXIV-1804.11326
 provenance:
@@ -177,6 +201,7 @@ provenance:
     exec_on: eng-06
     box: BoxB
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

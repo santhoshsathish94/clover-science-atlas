@@ -235,6 +235,7 @@ provenance:
     exec_on: eng-19
     box: BoxE
     score: 4
+experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick

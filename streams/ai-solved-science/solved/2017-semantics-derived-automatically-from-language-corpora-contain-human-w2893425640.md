@@ -12,132 +12,148 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: b28ed90893737f2954ed6c6254d5f6da3c9462857de52498ad738f3d56053801
-one_sentence_insight: Standard word embeddings trained on ordinary web text automatically recover human-like
-  semantic biases matching Implicit Association Test results.
-the_trick: GloVe word embeddings exploit dimensionality reduction to substantially amplify the signal
-  found in simple co-occurrence probabilities, making implicit associations recoverable from text. The
-  WEAT test statistic then measures differential association of two target word sets with two attribute
-  sets via cosine similarity in the embedding space, and a permutation test yields calibrated p-values.
-counterfactual: Without the dimensionality reduction of GloVe, raw co-occurrence probabilities led to
-  much weaker results in pilot-work experiments, failing to capture the full signal of bias that embedding-based
-  methods reveal.
+one_sentence_insight: Standard word embeddings trained on ordinary web text automatically
+  recover human-like semantic biases matching Implicit Association Test results.
+the_trick: GloVe word embeddings exploit dimensionality reduction to substantially
+  amplify the signal found in simple co-occurrence probabilities, making implicit
+  associations recoverable from text. The WEAT test statistic then measures differential
+  association of two target word sets with two attribute sets via cosine similarity
+  in the embedding space, and a permutation test yields calibrated p-values.
+counterfactual: Without the dimensionality reduction of GloVe, raw co-occurrence probabilities
+  led to much weaker results in pilot-work experiments, failing to capture the full
+  signal of bias that embedding-based methods reveal.
 enabling_conditions:
-- Pre-trained GloVe embeddings available on a massive corpus (Common Crawl) ensuring impartiality and
-  reproducibility
-- Cosine similarity in a reduced-dimensional embedding space amplifies co-occurrence signal beyond raw
-  probabilities
-- Permutation-based statistical testing provides calibrated p-values without distributional assumptions
+- Pre-trained GloVe embeddings available on a massive corpus (Common Crawl) ensuring
+  impartiality and reproducibility
+- Cosine similarity in a reduced-dimensional embedding space amplifies co-occurrence
+  signal beyond raw probabilities
+- Permutation-based statistical testing provides calibrated p-values without distributional
+  assumptions
 - Robustness confirmed across alternate corpus and algorithm (word2vec on Google News)
 problem_structure:
-  objects: High-dimensional word embedding vectors (GloVe or word2vec) derived from large text corpora,
-    paired with human-defined target and attribute word sets, and cosine similarity as the geometric measure
-    of association.
-  unknown: Whether and to what degree implicit cultural biases (racial, gender, evaluative) are encoded
-    in the statistical geometry of word embeddings, quantified as effect sizes and p-values comparable
-    to IAT benchmarks.
-  constraints: The embedding model is purely statistical with no human annotation of bias; the corpus
-    is an uncurated web crawl; the test must use only pre-existing word vectors without retraining; effect
-    sizes must be normalized and permutation-tested for statistical validity.
-  objective: Demonstrate that a purely statistical model trained on standard web text replicates a spectrum
-    of known human biases as measured by the Implicit Association Test, with quantifiable effect sizes
-    and significance levels.
-  regime: Large-corpus regime (Common Crawl, hundreds of billions of tokens) where co-occurrence statistics
-    are dense enough for dimensionality reduction to amplify signal; smaller corpora (Google News, ~100B
-    tokens) degrade but do not eliminate the effect.
-  invariants: The bias signal persists across different embedding algorithms (GloVe vs. word2vec) and
-    different corpora, indicating that the bias is a property of the language data itself rather than
-    an artifact of a specific model or training procedure.
+  objects: High-dimensional word embedding vectors (GloVe or word2vec) derived from
+    large text corpora, paired with human-defined target and attribute word sets,
+    and cosine similarity as the geometric measure of association.
+  unknown: Whether and to what degree implicit cultural biases (racial, gender, evaluative)
+    are encoded in the statistical geometry of word embeddings, quantified as effect
+    sizes and p-values comparable to IAT benchmarks.
+  constraints: The embedding model is purely statistical with no human annotation
+    of bias; the corpus is an uncurated web crawl; the test must use only pre-existing
+    word vectors without retraining; effect sizes must be normalized and permutation-tested
+    for statistical validity.
+  objective: Demonstrate that a purely statistical model trained on standard web text
+    replicates a spectrum of known human biases as measured by the Implicit Association
+    Test, with quantifiable effect sizes and significance levels.
+  regime: Large-corpus regime (Common Crawl, hundreds of billions of tokens) where
+    co-occurrence statistics are dense enough for dimensionality reduction to amplify
+    signal; smaller corpora (Google News, ~100B tokens) degrade but do not eliminate
+    the effect.
+  invariants: The bias signal persists across different embedding algorithms (GloVe
+    vs. word2vec) and different corpora, indicating that the bias is a property of
+    the language data itself rather than an artifact of a specific model or training
+    procedure.
 failed_attempts:
 - approach: Raw co-occurrence probability statistics without dimensionality reduction
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Pilot-work experiments showed that raw co-occurrence probabilities led to much weaker
-    results compared to what embedding-based methods could reveal, because simple co-occurrence counts
-    do not exploit the latent structure in the data that dimensionality reduction amplifies.
+  why_it_failed: Pilot-work experiments showed that raw co-occurrence probabilities
+    led to much weaker results compared to what embedding-based methods could reveal,
+    because simple co-occurrence counts do not exploit the latent structure in the
+    data that dimensionality reduction amplifies.
   span: s:008
-- approach: Fairness-in-ML formulations of non-discrimination in decision-making applied without systematic
-    demonstration of stereotype propagation
+- approach: Fairness-in-ML formulations of non-discrimination in decision-making applied
+    without systematic demonstration of stereotype propagation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The field of fairness in machine learning specified and enforced mathematical formulations
-    of non-discrimination, but the propagation of cultural stereotypes into AI technologies in widespread
-    use had not been systematically demonstrated, leaving a gap between theoretical fairness definitions
-    and observable bias in language-derived representations.
+  why_it_failed: The field of fairness in machine learning specified and enforced
+    mathematical formulations of non-discrimination, but the propagation of cultural
+    stereotypes into AI technologies in widespread use had not been systematically
+    demonstrated, leaving a gap between theoretical fairness definitions and observable
+    bias in language-derived representations.
   span: s:012
 operator_interface:
   requires:
-  - A large co-occurrence corpus sufficient to train a dense low-dimensional embedding (dimensionality-reduced
-    representation of discrete symbolic tokens)
-  - Two disjoint target sets X, Y and two disjoint attribute sets A, B defined in the same token vocabulary
-    as the embedding
-  - A cosine-similarity metric in the embedding space (or another bounded inner-product kernel)
+  - A large co-occurrence corpus sufficient to train a dense low-dimensional embedding
+    (dimensionality-reduced representation of discrete symbolic tokens)
+  - Two disjoint target sets X, Y and two disjoint attribute sets A, B defined in
+    the same token vocabulary as the embedding
+  - A cosine-similarity metric in the embedding space (or another bounded inner-product
+    kernel)
   produces:
-  - A normalized effect size d quantifying differential association of X vs. Y with A vs. B, with a permutation-test
-    p-value
+  - A normalized effect size d quantifying differential association of X vs. Y with
+    A vs. B, with a permutation-test p-value
   - A continuous scalar per-token association score s(w, A, B) in the embedding space
   conflicts_with:
-  - Token vocabulary too sparse relative to corpus size, causing noisy or absent co-occurrence statistics
-    for rare tokens
-  - Target or attribute sets whose semantic overlap with the embedding dimensions is near-zero, yielding
-    effect sizes indistinguishable from the permutation null
+  - Token vocabulary too sparse relative to corpus size, causing noisy or absent co-occurrence
+    statistics for rare tokens
+  - Target or attribute sets whose semantic overlap with the embedding dimensions
+    is near-zero, yielding effect sizes indistinguishable from the permutation null
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: cooccurrence_embedding_signal_extraction
-  abstract_form: 'A dense low-dimensional embedding of discrete tokens is learned from co-occurrence statistics
-    via dimensionality reduction, then a differential association statistic is computed in the embedding
-    space by comparing mean cosine similarities of two target sets to two attribute sets, normalized by
-    the pooled standard deviation and calibrated by a permutation test.
+  abstract_form: 'A dense low-dimensional embedding of discrete tokens is learned
+    from co-occurrence statistics via dimensionality reduction, then a differential
+    association statistic is computed in the embedding space by comparing mean cosine
+    similarities of two target sets to two attribute sets, normalized by the pooled
+    standard deviation and calibrated by a permutation test.
 
     '
-  before_state: 'A large corpus of discrete symbolic tokens with raw pairwise co-occurrence counts, where
-    implicit associations between token groups are present but buried in high-dimensional sparse statistics
-    and not directly extractable by simple co-occurrence probabilities.
+  before_state: 'A large corpus of discrete symbolic tokens with raw pairwise co-occurrence
+    counts, where implicit associations between token groups are present but buried
+    in high-dimensional sparse statistics and not directly extractable by simple co-occurrence
+    probabilities.
 
     '
-  obstacle: 'Raw co-occurrence probabilities are too noisy and high-dimensional to reveal the full signal
-    of differential association between token groups; the implicit structure is recoverable only after
-    a representation change that amplifies the signal relative to noise.
+  obstacle: 'Raw co-occurrence probabilities are too noisy and high-dimensional to
+    reveal the full signal of differential association between token groups; the implicit
+    structure is recoverable only after a representation change that amplifies the
+    signal relative to noise.
 
     '
-  transformation: '(1) Learn a dense d-dimensional embedding of tokens from co-occurrence statistics (dimensionality
-    reduction that amplifies latent association structure). (2) For each token w, compute s(w, A, B) =
-    mean_{a∈A} cos(w, a) − mean_{b∈B} cos(w, b), normalized by the pooled std of cos(w, ·) over A ∪ B.
-    (3) Compute the group-level effect size as (mean s(x) for x ∈ X − mean s(y) for y ∈ Y) / std(s(w)
-    for w ∈ X ∪ Y). (4) Calibrate via a one-sided permutation test over random equal-size partitions of
-    X ∪ Y.
+  transformation: '(1) Learn a dense d-dimensional embedding of tokens from co-occurrence
+    statistics (dimensionality reduction that amplifies latent association structure).
+    (2) For each token w, compute s(w, A, B) = mean_{a∈A} cos(w, a) − mean_{b∈B} cos(w,
+    b), normalized by the pooled std of cos(w, ·) over A ∪ B. (3) Compute the group-level
+    effect size as (mean s(x) for x ∈ X − mean s(y) for y ∈ Y) / std(s(w) for w ∈
+    X ∪ Y). (4) Calibrate via a one-sided permutation test over random equal-size
+    partitions of X ∪ Y.
 
     '
-  invariant_exploited: 'The distributional hypothesis: tokens that co-occur with similar contexts occupy
-    similar positions in the reduced embedding space, so cosine similarity in the low-dimensional representation
-    preserves and amplifies the co-occurrence-based association structure that is obscured in the raw
-    high-dimensional sparse count space.
+  invariant_exploited: 'The distributional hypothesis: tokens that co-occur with similar
+    contexts occupy similar positions in the reduced embedding space, so cosine similarity
+    in the low-dimensional representation preserves and amplifies the co-occurrence-based
+    association structure that is obscured in the raw high-dimensional sparse count
+    space.
 
     '
-  cost_paid: 'Dimensionality reduction discards token-level distinctions that do not project onto the
-    dominant co-occurrence axes; rare tokens with insufficient corpus frequency yield noisy or absent
-    embeddings; the permutation test requires O(|X ∪ Y| choose |X|) resamples (or Monte Carlo approximation)
-    for exact p-values; the effect size d is not directly comparable to human-subject IAT effect sizes
+  cost_paid: 'Dimensionality reduction discards token-level distinctions that do not
+    project onto the dominant co-occurrence axes; rare tokens with insufficient corpus
+    frequency yield noisy or absent embeddings; the permutation test requires O(|X
+    ∪ Y| choose |X|) resamples (or Monte Carlo approximation) for exact p-values;
+    the effect size d is not directly comparable to human-subject IAT effect sizes
     because the unit of observation is a token, not a person.
 
     '
   preconditions:
-  - A corpus large enough that co-occurrence statistics for all tokens in X, Y, A, B are non-negligible
-    (frequency threshold per token)
-  - A dimensionality-reduction embedding method (e.g., GloVe, word2vec) that produces a dense vector space
-    where cosine similarity is meaningful
-  - Target and attribute sets must be disjoint and defined over the same token vocabulary as the embedding
+  - A corpus large enough that co-occurrence statistics for all tokens in X, Y, A,
+    B are non-negligible (frequency threshold per token)
+  - A dimensionality-reduction embedding method (e.g., GloVe, word2vec) that produces
+    a dense vector space where cosine similarity is meaningful
+  - Target and attribute sets must be disjoint and defined over the same token vocabulary
+    as the embedding
   failure_modes:
-  - Tokens in X, Y, A, or B are too rare in the corpus, producing noisy or zero embeddings that collapse
-    the association signal
-  - The embedding dimensionality is too low, causing distinct semantic associations to collide and produce
-    spurious or masked effects
-  - The embedding dimensionality is too high, reverting toward the raw sparse regime where co-occurrence
-    noise dominates and the signal amplification is lost
-  - The permutation null is inappropriate when tokens within X (or Y) are not exchangeable (e.g., strong
-    within-group correlations inflate or deflate the null distribution)
+  - Tokens in X, Y, A, or B are too rare in the corpus, producing noisy or zero embeddings
+    that collapse the association signal
+  - The embedding dimensionality is too low, causing distinct semantic associations
+    to collide and produce spurious or masked effects
+  - The embedding dimensionality is too high, reverting toward the raw sparse regime
+    where co-occurrence noise dominates and the signal amplification is lost
+  - The permutation null is inappropriate when tokens within X (or Y) are not exchangeable
+    (e.g., strong within-group correlations inflate or deflate the null distribution)
 sources:
 - id: W2893425640
-  title: Semantics derived automatically from language corpora contain human-like biases
+  title: Semantics derived automatically from language corpora contain human-like
+    biases
   url: https://doi.org/10.1126/science.aal4230
 solves:
 - P-semantics-derived-automatically-from-language-corpora-co
@@ -180,6 +196,7 @@ provenance:
     exec_on: eng-05
     box: BoxB
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

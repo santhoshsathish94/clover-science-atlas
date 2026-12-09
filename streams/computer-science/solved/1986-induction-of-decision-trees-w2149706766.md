@@ -12,134 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 239656487da6595e73c2160981ad4fa664f8c55853f4bed7cc0fe377eaea8004
-one_sentence_insight: ID3 builds decision trees by greedily picking the attribute that maximizes information
-  gain, avoiding exponential tree search.
-the_trick: At each node, compute the information gain of every candidate attribute as the difference between
-  the current set's entropy and the weighted average entropy of its partitions, then select the attribute
-  with the largest gain. This greedy criterion replaces an intractable exhaustive search over all possible
-  trees with a polynomial-time per-node computation, and recursion on each partition subset builds the
-  full tree top-down.
-counterfactual: Without the greedy information-gain criterion, one would need to enumerate all decision
-  trees that correctly classify the training set and select the simplest, a search whose size is finite
-  but astronomically large, feasible only for very small problems.
+one_sentence_insight: ID3 builds decision trees by greedily picking the attribute
+  that maximizes information gain, avoiding exponential tree search.
+the_trick: At each node, compute the information gain of every candidate attribute
+  as the difference between the current set's entropy and the weighted average entropy
+  of its partitions, then select the attribute with the largest gain. This greedy
+  criterion replaces an intractable exhaustive search over all possible trees with
+  a polynomial-time per-node computation, and recursion on each partition subset builds
+  the full tree top-down.
+counterfactual: Without the greedy information-gain criterion, one would need to enumerate
+  all decision trees that correctly classify the training set and select the simplest,
+  a search whose size is finite but astronomically large, feasible only for very small
+  problems.
 enabling_conditions:
-- Training objects described by discrete, mutually exclusive attributes with known class labels
+- Training objects described by discrete, mutually exclusive attributes with known
+  class labels
 - Entropy (information measure) is computable in closed form for any class distribution
-- Greedy attribute selection is sufficient to produce useful trees in practice despite no global optimality
-  guarantee
-- Chi-square statistical test available to filter out irrelevant attributes under noise
+- Greedy attribute selection is sufficient to produce useful trees in practice despite
+  no global optimality guarantee
+- Chi-square statistical test available to filter out irrelevant attributes under
+  noise
 problem_structure:
-  objects: A finite training set C of objects, each described by a vector of discrete mutually exclusive
-    attributes and belonging to one of a set of mutually exclusive classes.
-  unknown: A decision tree (hierarchical partitioning rule) that correctly classifies both training and
-    unseen objects by capturing a genuine relationship between class and attribute values.
-  constraints: Attributes are discrete and mutually exclusive; classes are mutually exclusive; real-world
-    data may contain measurement noise, subjective judgement variation, and misclassified training objects;
-    some attribute values may be unknown.
-  objective: Minimize the expected remaining information (entropy) needed to classify a set of objects
-    by greedily maximizing information gain at each node, equivalently maximizing mutual information between
-    the chosen attribute and the class.
-  regime: Finite discrete datasets with moderate numbers of attributes and objects; computational cost
-    scales as O(|C|·|A|) per node with no exponential blow-up, applicable to large induction tasks.
-  invariants: Each recursive partition strictly reduces the subset size; a leaf is reached when all objects
-    in a subset share one class or no attribute passes the relevance test; the total information gain
-    across all splits is bounded by the initial entropy of the full set.
+  objects: A finite training set C of objects, each described by a vector of discrete
+    mutually exclusive attributes and belonging to one of a set of mutually exclusive
+    classes.
+  unknown: A decision tree (hierarchical partitioning rule) that correctly classifies
+    both training and unseen objects by capturing a genuine relationship between class
+    and attribute values.
+  constraints: Attributes are discrete and mutually exclusive; classes are mutually
+    exclusive; real-world data may contain measurement noise, subjective judgement
+    variation, and misclassified training objects; some attribute values may be unknown.
+  objective: Minimize the expected remaining information (entropy) needed to classify
+    a set of objects by greedily maximizing information gain at each node, equivalently
+    maximizing mutual information between the chosen attribute and the class.
+  regime: Finite discrete datasets with moderate numbers of attributes and objects;
+    computational cost scales as O(|C|·|A|) per node with no exponential blow-up,
+    applicable to large induction tasks.
+  invariants: Each recursive partition strictly reduces the subset size; a leaf is
+    reached when all objects in a subset share one class or no attribute passes the
+    relevance test; the total information gain across all splits is bounded by the
+    initial entropy of the full set.
 failed_attempts:
-- approach: Exhaustive enumeration of all decision trees that correctly classify the training set, then
-    selecting the simplest
+- approach: Exhaustive enumeration of all decision trees that correctly classify the
+    training set, then selecting the simplest
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The number of decision trees that correctly classify a given training set is finite but
-    very large, making exhaustive enumeration feasible only for very small induction tasks.
+  why_it_failed: The number of decision trees that correctly classify a given training
+    set is finite but very large, making exhaustive enumeration feasible only for
+    very small induction tasks.
   span: s:016
-- approach: Earlier TDIDT systems like CLS that minimized a cost function combining measurement cost and
-    misclassification cost
+- approach: Earlier TDIDT systems like CLS that minimized a cost function combining
+    measurement cost and misclassification cost
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These systems were limited in the attribute types they could handle, restricting their
-    applicability to broader classification problems.
+  why_it_failed: These systems were limited in the attribute types they could handle,
+    restricting their applicability to broader classification problems.
   span: s:010
 - approach: Naive information-gain maximization without noise filtering
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Even a purely random attribute will produce an apparent nonzero information gain unless
-    class proportions happen to match exactly across all partitions, causing the algorithm to overfit
-    to noise and build unnecessarily complex trees.
+  why_it_failed: Even a purely random attribute will produce an apparent nonzero information
+    gain unless class proportions happen to match exactly across all partitions, causing
+    the algorithm to overfit to noise and build unnecessarily complex trees.
   span: s:028
-- approach: Treating unknown attribute values as a distinct separate value during partitioning
+- approach: Treating unknown attribute values as a distinct separate value during
+    partitioning
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Treating unknown as a separate value can paradoxically increase an attribute's apparent
-    information gain, a result entirely opposed to common sense, because it artificially inflates the
-    number of partitions.
+  why_it_failed: Treating unknown as a separate value can paradoxically increase an
+    attribute's apparent information gain, a result entirely opposed to common sense,
+    because it artificially inflates the number of partitions.
   span: s:042
 operator_interface:
   requires:
-  - A finite training set of objects described by discrete, mutually exclusive attributes and belonging
-    to mutually exclusive classes
+  - A finite training set of objects described by discrete, mutually exclusive attributes
+    and belonging to mutually exclusive classes
   - A computable entropy function I(p, n) over class-count pairs
-  - A statistical relevance test (e.g., chi-square) with a tunable confidence threshold to gate attribute
-    selection
+  - A statistical relevance test (e.g., chi-square) with a tunable confidence threshold
+    to gate attribute selection
   produces:
-  - A decision tree whose internal nodes are labeled by attributes and whose leaves are labeled by classes,
-    built greedily by maximal information gain
-  - A partition of the input space into axis-aligned regions, each associated with a predicted class
+  - A decision tree whose internal nodes are labeled by attributes and whose leaves
+    are labeled by classes, built greedily by maximal information gain
+  - A partition of the input space into axis-aligned regions, each associated with
+    a predicted class
   conflicts_with:
-  - Continuous or high-cardinality attributes without discretization, since gain computation assumes discrete
-    partitions
-  - Regimes where noise exceeds ~50%, where the chi-square filter still passes irrelevant attributes and
-    the tree overfits
+  - Continuous or high-cardinality attributes without discretization, since gain computation
+    assumes discrete partitions
+  - Regimes where noise exceeds ~50%, where the chi-square filter still passes irrelevant
+    attributes and the tree overfits
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Recursively partition a labeled dataset by greedily selecting, at each node, the discrete
-    attribute that maximizes the reduction in expected remaining entropy, terminating when a subset is
-    pure or no attribute passes a statistical relevance test.
+  abstract_form: 'Recursively partition a labeled dataset by greedily selecting, at
+    each node, the discrete attribute that maximizes the reduction in expected remaining
+    entropy, terminating when a subset is pure or no attribute passes a statistical
+    relevance test.
 
     '
-  before_state: 'A finite set of objects, each described by a tuple of discrete attribute values and labeled
-    with one of several mutually exclusive classes, with no known partitioning structure.
+  before_state: 'A finite set of objects, each described by a tuple of discrete attribute
+    values and labeled with one of several mutually exclusive classes, with no known
+    partitioning structure.
 
     '
-  obstacle: 'Exhaustively enumerating all possible partition trees to find the globally simplest one is
-    computationally infeasible because the number of candidate trees grows exponentially with the number
-    of attributes and objects; additionally, noise causes even irrelevant attributes to exhibit nonzero
-    apparent information gain, and unknown attribute values can paradoxically inflate gain.
+  obstacle: 'Exhaustively enumerating all possible partition trees to find the globally
+    simplest one is computationally infeasible because the number of candidate trees
+    grows exponentially with the number of attributes and objects; additionally, noise
+    causes even irrelevant attributes to exhibit nonzero apparent information gain,
+    and unknown attribute values can paradoxically inflate gain.
 
     '
-  transformation: 'At each node, compute gain(A) = I(p, n) − E(A) for every candidate attribute A, where
-    I is the entropy of the current class distribution and E(A) is the weighted average entropy of the
-    partitions induced by A; select the attribute with maximal gain, partition the data accordingly, and
-    recurse on each non-empty subset. Apply a chi-square relevance test to exclude attributes whose association
-    with the class label is not statistically significant. Distribute objects with unknown attribute values
-    proportionally across known values to prevent gain inflation.
+  transformation: 'At each node, compute gain(A) = I(p, n) − E(A) for every candidate
+    attribute A, where I is the entropy of the current class distribution and E(A)
+    is the weighted average entropy of the partitions induced by A; select the attribute
+    with maximal gain, partition the data accordingly, and recurse on each non-empty
+    subset. Apply a chi-square relevance test to exclude attributes whose association
+    with the class label is not statistically significant. Distribute objects with
+    unknown attribute values proportionally across known values to prevent gain inflation.
 
     '
-  invariant_exploited: 'The additivity of information across independent partitions: the total information
-    required to classify a set equals the information of the set minus the mutual information gained by
-    any attribute, so greedily maximizing mutual information at each node monotonically reduces the expected
-    remaining information without revisiting prior decisions.
+  invariant_exploited: 'The additivity of information across independent partitions:
+    the total information required to classify a set equals the information of the
+    set minus the mutual information gained by any attribute, so greedily maximizing
+    mutual information at each node monotonically reduces the expected remaining information
+    without revisiting prior decisions.
 
     '
-  cost_paid: 'Greedy selection sacrifices global optimality for polynomial-time tractability; per-node
-    cost is O(|C| · |A|) where |C| is the subset size and |A| is the number of attributes. The chi-square
-    filter introduces a confidence threshold that trades off false-negative attribute rejection against
-    false-positive noise acceptance.
+  cost_paid: 'Greedy selection sacrifices global optimality for polynomial-time tractability;
+    per-node cost is O(|C| · |A|) where |C| is the subset size and |A| is the number
+    of attributes. The chi-square filter introduces a confidence threshold that trades
+    off false-negative attribute rejection against false-positive noise acceptance.
 
     '
   preconditions:
-  - Attributes must be discrete or discretizable into a finite number of mutually exclusive values
+  - Attributes must be discrete or discretizable into a finite number of mutually
+    exclusive values
   - Class labels must be mutually exclusive and assigned to every training object
-  - A statistical test with adjustable confidence level must be available to gate attribute relevance
-    under noise
+  - A statistical test with adjustable confidence level must be available to gate
+    attribute relevance under noise
   failure_modes:
-  - Greedy selection cannot guarantee the globally simplest or most accurate tree; better trees may be
-    overlooked
-  - At very high noise levels (~50%), the chi-square filter may still pass irrelevant attributes, producing
-    trees that perform at chance on unseen data
-  - Attributes with many distinct values are biased toward higher gain, potentially requiring correction
-    (e.g., gain ratio) not present in the base operator
-  - The operator assumes axis-aligned partitions and cannot represent diagonal or rotated decision boundaries
-    without additional attribute engineering
+  - Greedy selection cannot guarantee the globally simplest or most accurate tree;
+    better trees may be overlooked
+  - At very high noise levels (~50%), the chi-square filter may still pass irrelevant
+    attributes, producing trees that perform at chance on unseen data
+  - Attributes with many distinct values are biased toward higher gain, potentially
+    requiring correction (e.g., gain ratio) not present in the base operator
+  - The operator assumes axis-aligned partitions and cannot represent diagonal or
+    rotated decision boundaries without additional attribute engineering
 sources:
 - id: W2149706766
   title: Induction of Decision Trees
@@ -187,6 +204,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

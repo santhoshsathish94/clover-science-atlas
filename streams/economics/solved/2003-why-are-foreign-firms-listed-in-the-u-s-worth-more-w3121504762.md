@@ -12,134 +12,157 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 57c2cc0b9e0fa40c25315b1ae8b9ee2dc2f0c33104b44211bf729da8504ec3a0
-one_sentence_insight: Foreign firms listed in the U.S. are worth 16.5% more than domestic peers because
-  cross-listing signals that controlling shareholders cannot extract excessive private benefits.
-the_trick: 'The premium is not a risk-pricing artifact but a governance signal: firms that voluntarily
-  accept the disciplinary constraints of a U.S. listing are precisely those where the controlling shareholder''s
-  interests are already aligned with minority shareholders. Controlling shareholders with large growth
-  opportunities rationally accept reduced private benefits because the share-value gain from accessing
-  public capital markets far exceeds the lost extraction.'
-counterfactual: If the premium were driven purely by reduced cost of capital from expanding the shareholder
-  pool, listings should have declined as international investment barriers fell in the 1990s; instead,
-  U.S. listings surged, contradicting the risk-pricing explanation.
+one_sentence_insight: Foreign firms listed in the U.S. are worth 16.5% more than domestic
+  peers because cross-listing signals that controlling shareholders cannot extract
+  excessive private benefits.
+the_trick: 'The premium is not a risk-pricing artifact but a governance signal: firms
+  that voluntarily accept the disciplinary constraints of a U.S. listing are precisely
+  those where the controlling shareholder''s interests are already aligned with minority
+  shareholders. Controlling shareholders with large growth opportunities rationally
+  accept reduced private benefits because the share-value gain from accessing public
+  capital markets far exceeds the lost extraction.'
+counterfactual: If the premium were driven purely by reduced cost of capital from
+  expanding the shareholder pool, listings should have declined as international investment
+  barriers fell in the 1990s; instead, U.S. listings surged, contradicting the risk-pricing
+  explanation.
 enabling_conditions:
-- Worldscope data covering 955 cross-listed and 7,725 non-cross-listed firms enabling within-country Tobin's
-  q comparisons
-- Ability to disaggregate listing types (exchange-listed, 144a private placement, OTC) to test governance-strength
-  gradient
-- Controls for legal origin, accounting standards, judicial efficiency, and capital access to rule out
-  country-level confounds
+- Worldscope data covering 955 cross-listed and 7,725 non-cross-listed firms enabling
+  within-country Tobin's q comparisons
+- Ability to disaggregate listing types (exchange-listed, 144a private placement,
+  OTC) to test governance-strength gradient
+- Controls for legal origin, accounting standards, judicial efficiency, and capital
+  access to rule out country-level confounds
 - Endogeneity controls for the listing decision with respect to country characteristics
 problem_structure:
-  objects: Pairs of firms from the same home country—one set cross-listed in the U.S., one set not—characterized
-    by Tobin's q, ownership concentration, legal origin, and governance proxies.
-  unknown: The causal magnitude and source of the cross-listing valuation premium (Tobin's q differential)
-    net of country and firm-level confounds.
-  constraints: Firms self-select into listing; controlling shareholders face a trade-off between private
-    benefits of control and access to growth-opportunity capital; premium must survive controls for legal
-    origin, accounting standards, judicial efficiency, and endogeneity of the listing decision.
-  objective: Identify and quantify the cross-listing premium, then attribute it to the governance-alignment
-    mechanism rather than to risk-pricing or cost-of-capital channels.
-  regime: Cross-sectional firm-level data from 1997 covering 955 cross-listed and 7,725 non-cross-listed
-    firms across multiple countries, with time-series variation in listing volumes over the 1990s.
-  invariants: Within-country comparison holds home-country institutional factors fixed; the premium ordering
-    by listing type (exchange > 144a > OTC) is invariant across specifications; the premium persists after
-    controlling for growth opportunities and shareholder-protection proxies.
+  objects: Pairs of firms from the same home country—one set cross-listed in the U.S.,
+    one set not—characterized by Tobin's q, ownership concentration, legal origin,
+    and governance proxies.
+  unknown: The causal magnitude and source of the cross-listing valuation premium
+    (Tobin's q differential) net of country and firm-level confounds.
+  constraints: Firms self-select into listing; controlling shareholders face a trade-off
+    between private benefits of control and access to growth-opportunity capital;
+    premium must survive controls for legal origin, accounting standards, judicial
+    efficiency, and endogeneity of the listing decision.
+  objective: Identify and quantify the cross-listing premium, then attribute it to
+    the governance-alignment mechanism rather than to risk-pricing or cost-of-capital
+    channels.
+  regime: Cross-sectional firm-level data from 1997 covering 955 cross-listed and
+    7,725 non-cross-listed firms across multiple countries, with time-series variation
+    in listing volumes over the 1990s.
+  invariants: Within-country comparison holds home-country institutional factors fixed;
+    the premium ordering by listing type (exchange > 144a > OTC) is invariant across
+    specifications; the premium persists after controlling for growth opportunities
+    and shareholder-protection proxies.
 failed_attempts:
-- approach: International asset pricing models with barriers to international investment (risk-premium
-    explanation)
+- approach: International asset pricing models with barriers to international investment
+    (risk-premium explanation)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Event-study abnormal returns around listing announcements are only 1.15%–2.63%, far too
-    small to account for the 16.5% premium; moreover, the premium varies wildly across countries (negative
-    for Indian and Turkish firms), grows over time despite falling investment barriers, and is largest
-    for exchange listings where the risk-pricing channel predicts no difference from private placements.
+  why_it_failed: Event-study abnormal returns around listing announcements are only
+    1.15%–2.63%, far too small to account for the 16.5% premium; moreover, the premium
+    varies wildly across countries (negative for Indian and Turkish firms), grows
+    over time despite falling investment barriers, and is largest for exchange listings
+    where the risk-pricing channel predicts no difference from private placements.
   span: s:008
 - approach: Cost-of-capital reduction from expanding the shareholder pool
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: As international investment barriers fell throughout the 1990s, the marginal benefit
-    of expanding the shareholder pool should have diminished, yet U.S. listings increased sharply—the
-    opposite of what a cost-of-capital mechanism predicts.
+  why_it_failed: As international investment barriers fell throughout the 1990s, the
+    marginal benefit of expanding the shareholder pool should have diminished, yet
+    U.S. listings increased sharply—the opposite of what a cost-of-capital mechanism
+    predicts.
   span: s:009
 - approach: Uniform risk-premium explanation across all listing types
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Standard asset-pricing models cannot explain why the cross-listing premium is largest
-    for exchange-listed firms (0.516, t-stat 4.52) versus 144a private placements (0.149), since both
-    mechanisms should deliver similar shareholder-pool expansion.
+  why_it_failed: Standard asset-pricing models cannot explain why the cross-listing
+    premium is largest for exchange-listed firms (0.516, t-stat 4.52) versus 144a
+    private placements (0.149), since both mechanisms should deliver similar shareholder-pool
+    expansion.
   span: s:009
 operator_interface:
   requires:
   - A population partitioned into voluntary adopters vs non-adopters of a costly commitment
   - A measurable valuation or performance metric computable for both groups
-  - A mechanism by which the commitment credibly constrains a dominant agent's ability to extract private
-    benefits
-  - Observable heterogeneity in the dominant agent's incentive alignment across adopters and non-adopters
+  - A mechanism by which the commitment credibly constrains a dominant agent's ability
+    to extract private benefits
+  - Observable heterogeneity in the dominant agent's incentive alignment across adopters
+    and non-adopters
   produces:
-  - A persistent valuation premium for adopters attributable to governance alignment rather than risk-pricing
+  - A persistent valuation premium for adopters attributable to governance alignment
+    rather than risk-pricing
   - A ranking of commitment intensity (strong vs weak) that orders the premium monotonically
-  - A falsifiable prediction that the premium should shrink as institutional alignment improves endogenously
+  - A falsifiable prediction that the premium should shrink as institutional alignment
+    improves endogenously
   conflicts_with:
-  - When the dominant agent's private benefits are negligible relative to growth opportunity value, the
-    bonding signal carries no information and the premium vanishes
-  - When institutional context prevents the commitment from credibly constraining expropriation, the signal
-    is non-credible and the premium inverts
+  - When the dominant agent's private benefits are negligible relative to growth opportunity
+    value, the bonding signal carries no information and the premium vanishes
+  - When institutional context prevents the commitment from credibly constraining
+    expropriation, the signal is non-credible and the premium inverts
 operator_card:
   operator_class: game_theoretic_or_mechanism_design
-  abstract_form: 'A costly, partially irreversible commitment device is voluntarily adopted by a subset
-    of agents whose dominant stakeholder''s incentive alignment with minority stakeholders makes the bonding
-    cost low relative to the gain from unlocking a previously inaccessible value-creating action, producing
-    a self-selecting equilibrium where the commitment serves as a credible governance signal rather than
-    a direct value-creation mechanism.
+  abstract_form: 'A costly, partially irreversible commitment device is voluntarily
+    adopted by a subset of agents whose dominant stakeholder''s incentive alignment
+    with minority stakeholders makes the bonding cost low relative to the gain from
+    unlocking a previously inaccessible value-creating action, producing a self-selecting
+    equilibrium where the commitment serves as a credible governance signal rather
+    than a direct value-creation mechanism.
 
     '
-  before_state: 'A population of agents each controlled by a dominant stakeholder who can extract private
-    benefits at some rate; a value-creating action exists but is accessible only through a public commitment
-    whose bonding cost (reduced private benefit extraction) scales with the dominant stakeholder''s current
-    alignment level.
+  before_state: 'A population of agents each controlled by a dominant stakeholder
+    who can extract private benefits at some rate; a value-creating action exists
+    but is accessible only through a public commitment whose bonding cost (reduced
+    private benefit extraction) scales with the dominant stakeholder''s current alignment
+    level.
 
     '
-  obstacle: 'The dominant stakeholder''s ability to extract private benefits creates a commitment problem:
-    capital providers discount firm value by expected future expropriation, making the value-creating
-    action inaccessible to poorly aligned agents, while well-aligned agents face no such discount and
-    have no reason to bear the bonding cost unless the signal itself is valued.
+  obstacle: 'The dominant stakeholder''s ability to extract private benefits creates
+    a commitment problem: capital providers discount firm value by expected future
+    expropriation, making the value-creating action inaccessible to poorly aligned
+    agents, while well-aligned agents face no such discount and have no reason to
+    bear the bonding cost unless the signal itself is valued.
 
     '
-  transformation: 'The dominant stakeholder of a well-aligned agent voluntarily adopts a costly external
-    commitment that credibly constrains private benefit extraction; this signals alignment to external
-    capital providers, unlocking the previously inaccessible value-creating action and producing a valuation
-    premium proportional to the gap between constrained and unconstrained extraction rates.
+  transformation: 'The dominant stakeholder of a well-aligned agent voluntarily adopts
+    a costly external commitment that credibly constrains private benefit extraction;
+    this signals alignment to external capital providers, unlocking the previously
+    inaccessible value-creating action and producing a valuation premium proportional
+    to the gap between constrained and unconstrained extraction rates.
 
     '
-  invariant_exploited: 'Self-selection equilibrium: the bonding cost is monotonically decreasing in the
-    dominant stakeholder''s pre-existing alignment with minority stakeholders, so only agents whose alignment
-    is already high enough find the net gain from bonding positive, creating a separating equilibrium
-    where the commitment is a credible signal of alignment rather than a direct causal intervention.
+  invariant_exploited: 'Self-selection equilibrium: the bonding cost is monotonically
+    decreasing in the dominant stakeholder''s pre-existing alignment with minority
+    stakeholders, so only agents whose alignment is already high enough find the net
+    gain from bonding positive, creating a separating equilibrium where the commitment
+    is a credible signal of alignment rather than a direct causal intervention.
 
     '
-  cost_paid: 'The dominant stakeholder loses the present value of extracted private benefits; the firm
-    incurs compliance, reporting, and regulatory costs of the commitment; the signal is only credible
-    if the commitment is at least partially irreversible, foreclosing the option to exit without reputational
-    or legal penalty.
+  cost_paid: 'The dominant stakeholder loses the present value of extracted private
+    benefits; the firm incurs compliance, reporting, and regulatory costs of the commitment;
+    the signal is only credible if the commitment is at least partially irreversible,
+    foreclosing the option to exit without reputational or legal penalty.
 
     '
   preconditions:
-  - A dominant stakeholder exists whose private benefit extraction rate is heterogeneous across agents
-  - A value-creating action is gated behind access to external capital that is contingent on credible
-    governance commitments
-  - The commitment is costly and at least partially irreversible, making it a credible signal
-  - The net gain from bonding (share of unlocked value minus lost private benefits) is positive for at
-    least some agents
+  - A dominant stakeholder exists whose private benefit extraction rate is heterogeneous
+    across agents
+  - A value-creating action is gated behind access to external capital that is contingent
+    on credible governance commitments
+  - The commitment is costly and at least partially irreversible, making it a credible
+    signal
+  - The net gain from bonding (share of unlocked value minus lost private benefits)
+    is positive for at least some agents
   failure_modes:
-  - When private benefit extraction is negligible relative to growth opportunity value for all agents,
-    the bonding signal carries no information and no separating equilibrium exists
-  - When the institutional environment prevents the commitment from credibly constraining expropriation
-    (e.g., weak enforcement), the signal is non-credible and the premium inverts or vanishes
-  - When the dominant stakeholder's alignment is already near-perfect, the marginal information value
-    of the signal is zero and the agent does not adopt
-  - When external capital providers cannot distinguish commitment intensity (strong vs weak), the premium
-    collapses to a single undifferentiated value
+  - When private benefit extraction is negligible relative to growth opportunity value
+    for all agents, the bonding signal carries no information and no separating equilibrium
+    exists
+  - When the institutional environment prevents the commitment from credibly constraining
+    expropriation (e.g., weak enforcement), the signal is non-credible and the premium
+    inverts or vanishes
+  - When the dominant stakeholder's alignment is already near-perfect, the marginal
+    information value of the signal is zero and the agent does not adopt
+  - When external capital providers cannot distinguish commitment intensity (strong
+    vs weak), the premium collapses to a single undifferentiated value
 sources:
 - id: W3121504762
   title: Why are foreign firms listed in the U.S. worth more?
@@ -184,6 +207,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

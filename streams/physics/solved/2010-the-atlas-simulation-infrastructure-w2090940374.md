@@ -12,141 +12,166 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: ef95bc93549f4a274a71fc3444d2e18cadbea95a8a4cf5a7c14b80f634c19500
-one_sentence_insight: A unified Athena-based simulation pipeline with shared data formats lets thousands
-  of collaborators produce reproducible, grid-distributed ATLAS collision data.
-the_trick: All simulation components—event generation, geometry, digitization, trigger emulation, and
-  reconstruction—were packaged into a single Athena project sharing POOL persistent objects and HepMC
-  event records, so every stage reads and writes the same standardized data structures. This eliminated
-  interface mismatches between heterogeneous external generators and the detector model, enabling end-to-end
-  reproducibility across the LHC Computing Grid.
-counterfactual: Without the unified framework, each of the many external event generators and detector
-  subsystems would require bespoke glue code, making it impossible to run a coherent, reproducible simulation
-  pipeline at grid scale. The 316,043-volume detector geometry could not be consistently simulated alongside
-  pile-up overlay, noise, and trigger emulation in a single deployable workflow.
+one_sentence_insight: A unified Athena-based simulation pipeline with shared data
+  formats lets thousands of collaborators produce reproducible, grid-distributed ATLAS
+  collision data.
+the_trick: All simulation components—event generation, geometry, digitization, trigger
+  emulation, and reconstruction—were packaged into a single Athena project sharing
+  POOL persistent objects and HepMC event records, so every stage reads and writes
+  the same standardized data structures. This eliminated interface mismatches between
+  heterogeneous external generators and the detector model, enabling end-to-end reproducibility
+  across the LHC Computing Grid.
+counterfactual: Without the unified framework, each of the many external event generators
+  and detector subsystems would require bespoke glue code, making it impossible to
+  run a coherent, reproducible simulation pipeline at grid scale. The 316,043-volume
+  detector geometry could not be consistently simulated alongside pile-up overlay,
+  noise, and trigger emulation in a single deployable workflow.
 enabling_conditions:
-- Athena framework (built on Gaudi) providing shared C++ base classes and service architecture
+- Athena framework (built on Gaudi) providing shared C++ base classes and service
+  architecture
 - HepMC standard event record format for generator-to-simulation exchange
 - POOL persistent object system for portable, self-describing event files
 - LHAPDF library supplying consistent parton distribution functions across generators
-- GeoModel geometry description encoding all 316,043 physical volumes in a single navigable model
+- GeoModel geometry description encoding all 316,043 physical volumes in a single
+  navigable model
 - LHC Computing Grid providing distributed CPU resources for large-scale production
 problem_structure:
-  objects: Simulated proton-proton collision events, detector geometry (316,043 physical volumes, 327
-    materials), event generator outputs (HepMC records), digitized raw data (RDO byte-streams), reconstructed
-    physics objects, and Monte Carlo truth records.
-  unknown: A complete, reproducible mapping from hard-scattering physics processes through full detector
-    response to reconstructed physics objects, deployable at grid scale with consistent configuration
-    metadata.
-  constraints: Detector geometry must faithfully represent 316,043 physical volumes across inner detector,
-    calorimetry, and muon system. Multiple external generators with incompatible interfaces must feed
-    into a single pipeline. Pile-up overlay of five event types at user-specified rates must be handled.
-    First-level trigger must be emulated without discarding events. All configuration must be saved for
+  objects: Simulated proton-proton collision events, detector geometry (316,043 physical
+    volumes, 327 materials), event generator outputs (HepMC records), digitized raw
+    data (RDO byte-streams), reconstructed physics objects, and Monte Carlo truth
+    records.
+  unknown: A complete, reproducible mapping from hard-scattering physics processes
+    through full detector response to reconstructed physics objects, deployable at
+    grid scale with consistent configuration metadata.
+  constraints: Detector geometry must faithfully represent 316,043 physical volumes
+    across inner detector, calorimetry, and muon system. Multiple external generators
+    with incompatible interfaces must feed into a single pipeline. Pile-up overlay
+    of five event types at user-specified rates must be handled. First-level trigger
+    must be emulated without discarding events. All configuration must be saved for
     reproducibility.
-  objective: Produce simulated collision data that faithfully mirrors real detector response at sufficient
-    scale and fidelity to design upgrades, optimize triggers, and calibrate physics measurements.
-  regime: Large-scale distributed computing regime (LHC Computing Grid) with thousands of contributors,
-    14 TeV center-of-mass energies, and pile-up conditions requiring overlay of multiple simultaneous
-    collisions.
-  invariants: HepMC event record preserves the full connected tree of collision history including particle
-    parents and status codes. Monte Carlo truth is merged into SDOs at digitization and remains traceable
-    through reconstruction. Configuration metadata is persisted in output files ensuring reproducibility.
+  objective: Produce simulated collision data that faithfully mirrors real detector
+    response at sufficient scale and fidelity to design upgrades, optimize triggers,
+    and calibrate physics measurements.
+  regime: Large-scale distributed computing regime (LHC Computing Grid) with thousands
+    of contributors, 14 TeV center-of-mass energies, and pile-up conditions requiring
+    overlay of multiple simultaneous collisions.
+  invariants: HepMC event record preserves the full connected tree of collision history
+    including particle parents and status codes. Monte Carlo truth is merged into
+    SDOs at digitization and remains traceable through reconstruction. Configuration
+    metadata is persisted in output files ensuring reproducibility.
 failed_attempts:
 - approach: Ad-hoc or fragmented simulation approach without a unifying framework
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The detector's 316,043 physical volumes across inner detector, calorimetry, and muon
-    system made any fragmented simulation approach intractable, as each subsystem would require independent,
-    incompatible handling of geometry, digitization, and reconstruction logic.
+  why_it_failed: The detector's 316,043 physical volumes across inner detector, calorimetry,
+    and muon system made any fragmented simulation approach intractable, as each subsystem
+    would require independent, incompatible handling of geometry, digitization, and
+    reconstruction logic.
   span: s:022
-- approach: Direct use of multiple external event generators (PYTHIA, HERWIG, Sherpa, Alpgen, MC@NLO,
-    EvtGen) without a unifying interface layer
+- approach: Direct use of multiple external event generators (PYTHIA, HERWIG, Sherpa,
+    Alpgen, MC@NLO, EvtGen) without a unifying interface layer
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Each external generator had different interfaces, output formats, and dependencies, making
-    it impossible to run a coherent end-to-end simulation without wrapping them in a common framework
-    that normalizes outputs to HepMC format.
+  why_it_failed: Each external generator had different interfaces, output formats,
+    and dependencies, making it impossible to run a coherent end-to-end simulation
+    without wrapping them in a common framework that normalizes outputs to HepMC format.
   span: s:016
-- approach: Simulation without integrated pile-up overlay, noise addition, ROD emulation, and trigger
-    simulation in a single pipeline
+- approach: Simulation without integrated pile-up overlay, noise addition, ROD emulation,
+    and trigger simulation in a single pipeline
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: The simulation needed to handle overlay of five distinct event types (hard scattering,
-    minimum bias, beam halo, beam gas, cavern background) at user-specified rates, add detector noise,
-    emulate read-out driver electronics, and simulate the first-level trigger—each requiring separate
-    handling that becomes intractable without a unified pipeline.
+  why_it_failed: The simulation needed to handle overlay of five distinct event types
+    (hard scattering, minimum bias, beam halo, beam gas, cavern background) at user-specified
+    rates, add detector noise, emulate read-out driver electronics, and simulate the
+    first-level trigger—each requiring separate handling that becomes intractable
+    without a unified pipeline.
   span: s:015
 operator_interface:
   requires:
-  - Multiple heterogeneous upstream producers emitting events in a common intermediate record format
-  - A shared framework providing base classes, persistent object storage, and configuration metadata propagation
-  - A detailed geometric/material description of the target system sufficient to model response faithfully
+  - Multiple heterogeneous upstream producers emitting events in a common intermediate
+    record format
+  - A shared framework providing base classes, persistent object storage, and configuration
+    metadata propagation
+  - A detailed geometric/material description of the target system sufficient to model
+    response faithfully
   - Distributed compute infrastructure capable of orchestrating the pipeline at scale
   produces:
-  - A unified simulated output stream indistinguishable in format from real observed data
-  - Embedded ground-truth labels merged at the digitization stage enabling end-to-end validation
+  - A unified simulated output stream indistinguishable in format from real observed
+    data
+  - Embedded ground-truth labels merged at the digitization stage enabling end-to-end
+    validation
   - Full reproducibility via saved configuration metadata in every output file
   conflicts_with:
-  - Upstream producers whose internal semantics cannot be faithfully mapped to the common intermediate
-    format (e.g., quantum superposition states forced into classical decay-chain topology)
-  - Systems whose geometric or material complexity exceeds the memory or fidelity budget of the geometry
-    description
-  - Scenarios requiring isolated variation of a single upstream parameter without retuning coupled downstream
-    parameters
+  - Upstream producers whose internal semantics cannot be faithfully mapped to the
+    common intermediate format (e.g., quantum superposition states forced into classical
+    decay-chain topology)
+  - Systems whose geometric or material complexity exceeds the memory or fidelity
+    budget of the geometry description
+  - Scenarios requiring isolated variation of a single upstream parameter without
+    retuning coupled downstream parameters
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Multiple heterogeneous upstream producers are reduced to a single standardized intermediate
-    representation and processed through a unified pipeline framework, yielding a coherent end-to-end
-    output stream with embedded ground-truth provenance.
+  abstract_form: 'Multiple heterogeneous upstream producers are reduced to a single
+    standardized intermediate representation and processed through a unified pipeline
+    framework, yielding a coherent end-to-end output stream with embedded ground-truth
+    provenance.
 
     '
-  before_state: 'N distinct upstream producers, each with its own interface, output format, and dependency
-    stack, producing outputs in incompatible representations that cannot be processed coherently by any
-    single downstream consumer.
+  before_state: 'N distinct upstream producers, each with its own interface, output
+    format, and dependency stack, producing outputs in incompatible representations
+    that cannot be processed coherently by any single downstream consumer.
 
     '
-  obstacle: 'The combinatorial explosion of interface mismatches between N heterogeneous producers and
-    M downstream consumers makes any ad-hoc or fragmented integration intractable; additionally, the target
-    system''s structural complexity (hundreds of thousands of interacting sub-components) precludes simulation
-    without a single orchestrated pipeline.
+  obstacle: 'The combinatorial explosion of interface mismatches between N heterogeneous
+    producers and M downstream consumers makes any ad-hoc or fragmented integration
+    intractable; additionally, the target system''s structural complexity (hundreds
+    of thousands of interacting sub-components) precludes simulation without a single
+    orchestrated pipeline.
 
     '
-  transformation: '(1) Define a common intermediate record format that captures the full provenance tree
-    from each producer. (2) Wrap each producer in a thin adapter emitting this format. (3) Route all producers
-    through a single framework pipeline (geometry propagation → response simulation → noise overlay →
-    trigger emulation → reconstruction) with shared persistent data objects. (4) Merge ground-truth labels
-    into the simulated output at the digitization stage. (5) Deploy the entire pipeline on distributed
-    compute with configuration metadata embedded in every output.
+  transformation: '(1) Define a common intermediate record format that captures the
+    full provenance tree from each producer. (2) Wrap each producer in a thin adapter
+    emitting this format. (3) Route all producers through a single framework pipeline
+    (geometry propagation → response simulation → noise overlay → trigger emulation
+    → reconstruction) with shared persistent data objects. (4) Merge ground-truth
+    labels into the simulated output at the digitization stage. (5) Deploy the entire
+    pipeline on distributed compute with configuration metadata embedded in every
+    output.
 
     '
-  invariant_exploited: 'Compositional associativity of the pipeline stages: the output of stage k depends
-    only on the output of stage k−1 in the common format, not on which upstream producer generated it,
-    enabling independent substitution of any producer without modifying downstream stages.
+  invariant_exploited: 'Compositional associativity of the pipeline stages: the output
+    of stage k depends only on the output of stage k−1 in the common format, not on
+    which upstream producer generated it, enabling independent substitution of any
+    producer without modifying downstream stages.
 
     '
-  cost_paid: '(1) Information loss when mapping quantum or inherently non-classical producer semantics
-    into a classical tree-structured intermediate record (e.g., parent assignment ambiguity for particles
-    from quantum interference). (2) Coupled-parameter fragility: varying one upstream parameter (e.g.,
-    distribution functions) in isolation without retuning downstream parameters (e.g., initial-state radiation)
-    produces inconsistent results. (3) Substantial engineering overhead to build and maintain adapters,
-    geometry descriptions, and framework infrastructure.
+  cost_paid: '(1) Information loss when mapping quantum or inherently non-classical
+    producer semantics into a classical tree-structured intermediate record (e.g.,
+    parent assignment ambiguity for particles from quantum interference). (2) Coupled-parameter
+    fragility: varying one upstream parameter (e.g., distribution functions) in isolation
+    without retuning downstream parameters (e.g., initial-state radiation) produces
+    inconsistent results. (3) Substantial engineering overhead to build and maintain
+    adapters, geometry descriptions, and framework infrastructure.
 
     '
   preconditions:
-  - A common intermediate record format exists or can be defined that faithfully captures the essential
-    output of all upstream producers
-  - The target system's structure can be described in sufficient geometric and material detail within
-    available memory/compute budgets
-  - A shared software framework with persistent object storage and configuration propagation is available
+  - A common intermediate record format exists or can be defined that faithfully captures
+    the essential output of all upstream producers
+  - The target system's structure can be described in sufficient geometric and material
+    detail within available memory/compute budgets
+  - A shared software framework with persistent object storage and configuration propagation
+    is available
   - Distributed compute infrastructure is accessible for large-scale production
   failure_modes:
-  - An upstream producer emits semantics that cannot be losslessly mapped to the common intermediate format,
-    causing silent information loss or misattribution
-  - The geometry or material description is incomplete or inaccurate, causing the simulated response to
-    diverge from reality without detectable error signals
-  - A downstream consumer requires access to information discarded at an earlier pipeline stage (e.g.,
-    quantum coherence lost in the classical record format)
-  - Coupled parameters across pipeline stages are varied independently, producing internally inconsistent
-    outputs that pass format validation but violate physical consistency
+  - An upstream producer emits semantics that cannot be losslessly mapped to the common
+    intermediate format, causing silent information loss or misattribution
+  - The geometry or material description is incomplete or inaccurate, causing the
+    simulated response to diverge from reality without detectable error signals
+  - A downstream consumer requires access to information discarded at an earlier pipeline
+    stage (e.g., quantum coherence lost in the classical record format)
+  - Coupled parameters across pipeline stages are varied independently, producing
+    internally inconsistent outputs that pass format validation but violate physical
+    consistency
 sources:
 - id: W2090940374
   title: The ATLAS Simulation Infrastructure
@@ -194,6 +219,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick

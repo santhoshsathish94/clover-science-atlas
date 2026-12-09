@@ -12,135 +12,152 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 24d5600ba5b7e3a555e637701919450410919be129cb37ed35b13ab67ef73802
-one_sentence_insight: Closing the spinal defect in utero before 26 weeks halts progressive secondary injury,
-  cutting shunt need from 82% to 40% and doubling independent walking rates.
-the_trick: 'The key insight is a "two-hit" model: the final neurologic deficit results from both failure
-  of neural-tube formation AND progressive secondary injury from prolonged exposure of neural elements
-  to the intrauterine environment. By performing surgical closure before 26 weeks of gestation, the second
-  hit is halted before irreversible damage accumulates, preserving motor function and reducing hindbrain
-  herniation.'
-counterfactual: Without prenatal intervention, 98% of infants met the composite primary outcome (death
-  or shunt need) by 12 months, and only 4% showed no hindbrain herniation at 12 months. Postnatal repair
-  arrives too late to prevent the second wave of progressive injury, leaving the majority of infants shunt-dependent
-  with worse motor outcomes.
+one_sentence_insight: Closing the spinal defect in utero before 26 weeks halts progressive
+  secondary injury, cutting shunt need from 82% to 40% and doubling independent walking
+  rates.
+the_trick: 'The key insight is a "two-hit" model: the final neurologic deficit results
+  from both failure of neural-tube formation AND progressive secondary injury from
+  prolonged exposure of neural elements to the intrauterine environment. By performing
+  surgical closure before 26 weeks of gestation, the second hit is halted before irreversible
+  damage accumulates, preserving motor function and reducing hindbrain herniation.'
+counterfactual: Without prenatal intervention, 98% of infants met the composite primary
+  outcome (death or shunt need) by 12 months, and only 4% showed no hindbrain herniation
+  at 12 months. Postnatal repair arrives too late to prevent the second wave of progressive
+  injury, leaving the majority of infants shunt-dependent with worse motor outcomes.
 enabling_conditions:
-- Sequential ultrasonographic imaging established that neurologic insults are progressive during gestation,
-  supporting the two-hit hypothesis
-- Animal studies demonstrated that prenatal coverage of a spina bifida-like lesion preserved neurologic
-  function and improved hindbrain herniation
-- Standardized multidisciplinary surgical protocol with a stapling device for uterine entry minimizing
-  blood loss
-- Randomized controlled design with blinded outcome assessors and independent data and safety monitoring
-  committee
-- Strict eligibility criteria limiting enrollment to gestation before 26 weeks and excluding high-BMI
-  patients and prior hysterotomy in the active uterine segment
+- Sequential ultrasonographic imaging established that neurologic insults are progressive
+  during gestation, supporting the two-hit hypothesis
+- Animal studies demonstrated that prenatal coverage of a spina bifida-like lesion
+  preserved neurologic function and improved hindbrain herniation
+- Standardized multidisciplinary surgical protocol with a stapling device for uterine
+  entry minimizing blood loss
+- Randomized controlled design with blinded outcome assessors and independent data
+  and safety monitoring committee
+- Strict eligibility criteria limiting enrollment to gestation before 26 weeks and
+  excluding high-BMI patients and prior hysterotomy in the active uterine segment
 problem_structure:
-  objects: Fetal spinal-cord defect (myelomeningocele sac), hindbrain (Arnold-Chiari II malformation),
-    cerebrospinal fluid shunt system, amniotic environment exposure, uterine incision site, neural-tube
-    closure state.
-  unknown: Whether prenatal surgical closure before 26 weeks reduces the composite rate of fetal/neonatal
-    death or shunt dependency at 12 months and improves motor and mental developmental scores at 30 months
-    compared with standard postnatal repair.
-  constraints: Surgery must occur before 26 weeks of gestation; patients must not have BMI ≥ 35 or prior
-    hysterotomy in the active uterine segment; the procedure requires hysterotomy carrying inherent maternal
-    risks (preterm labor, uterine dehiscence, placental abruption); all subsequent pregnancies require
-    cesarean delivery before labor onset.
-  objective: Minimize the composite of fetal or neonatal death or need for CSF shunt by 12 months (primary
-    outcome 1) and maximize the composite score of mental development and motor function at 30 months
-    (primary outcome 2), while quantifying maternal-fetal trade-offs.
-  regime: Single-center randomized controlled trial regime with 183 patients across three specialized
-    maternal-fetal surgery centers; stopped early for efficacy at the fourth interim analysis with a 97.7%
-    confidence level.
-  invariants: The level of spinal cord injury determines the severity of lower-limb neurologic disability;
-    hindbrain herniation and hydrocephalus worsen progressively during gestation without intervention;
-    damage to spinal cord and peripheral nerves is irreversible once established at birth regardless of
-    subsequent repair timing.
+  objects: Fetal spinal-cord defect (myelomeningocele sac), hindbrain (Arnold-Chiari
+    II malformation), cerebrospinal fluid shunt system, amniotic environment exposure,
+    uterine incision site, neural-tube closure state.
+  unknown: Whether prenatal surgical closure before 26 weeks reduces the composite
+    rate of fetal/neonatal death or shunt dependency at 12 months and improves motor
+    and mental developmental scores at 30 months compared with standard postnatal
+    repair.
+  constraints: Surgery must occur before 26 weeks of gestation; patients must not
+    have BMI ≥ 35 or prior hysterotomy in the active uterine segment; the procedure
+    requires hysterotomy carrying inherent maternal risks (preterm labor, uterine
+    dehiscence, placental abruption); all subsequent pregnancies require cesarean
+    delivery before labor onset.
+  objective: Minimize the composite of fetal or neonatal death or need for CSF shunt
+    by 12 months (primary outcome 1) and maximize the composite score of mental development
+    and motor function at 30 months (primary outcome 2), while quantifying maternal-fetal
+    trade-offs.
+  regime: Single-center randomized controlled trial regime with 183 patients across
+    three specialized maternal-fetal surgery centers; stopped early for efficacy at
+    the fourth interim analysis with a 97.7% confidence level.
+  invariants: The level of spinal cord injury determines the severity of lower-limb
+    neurologic disability; hindbrain herniation and hydrocephalus worsen progressively
+    during gestation without intervention; damage to spinal cord and peripheral nerves
+    is irreversible once established at birth regardless of subsequent repair timing.
 failed_attempts:
 - approach: Standard postnatal surgical repair shortly after birth
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Damage to the spinal cord and peripheral nerves is usually evident at birth and is irreversible
-    despite early postnatal surgical repair, because the second hit of progressive secondary injury from
-    intrauterine exposure has already caused permanent damage before any surgical intervention can occur.
+  why_it_failed: Damage to the spinal cord and peripheral nerves is usually evident
+    at birth and is irreversible despite early postnatal surgical repair, because
+    the second hit of progressive secondary injury from intrauterine exposure has
+    already caused permanent damage before any surgical intervention can occur.
   span: s:004
-- approach: Uncontrolled prenatal repair by hysterotomy (early case series from 1997 onward)
+- approach: Uncontrolled prenatal repair by hysterotomy (early case series from 1997
+    onward)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Comparisons between infants treated in utero and historical controls were subject to
-    substantial selection bias and confounding, making it impossible to distinguish true therapeutic benefit
-    from non-random assignment differences, while also revealing substantially increased maternal risks
-    including preterm labor, uterine dehiscence, and increased risk of fetal or neonatal death.
+  why_it_failed: Comparisons between infants treated in utero and historical controls
+    were subject to substantial selection bias and confounding, making it impossible
+    to distinguish true therapeutic benefit from non-random assignment differences,
+    while also revealing substantially increased maternal risks including preterm
+    labor, uterine dehiscence, and increased risk of fetal or neonatal death.
   span: s:007
 operator_interface:
   requires:
-  - A two-phase damage model where an initial insult is followed by a progressive secondary phase amenable
-    to temporal interruption
+  - A two-phase damage model where an initial insult is followed by a progressive
+    secondary phase amenable to temporal interruption
   - A feasible intervention window before irreversible damage accumulates
-  - A randomized assignment mechanism to eliminate selection bias in comparing intervention versus standard
-    care
-  - Sufficient sample size and follow-up duration to detect divergence between arms before trial termination
+  - A randomized assignment mechanism to eliminate selection bias in comparing intervention
+    versus standard care
+  - Sufficient sample size and follow-up duration to detect divergence between arms
+    before trial termination
   produces:
-  - Quantified relative risk reduction for a composite primary outcome with confidence intervals
-  - Demonstrated causal attribution of outcome improvement to the timed intervention rather than confounding
-  - Characterized trade-off profile (benefit magnitude versus collateral cost) for downstream risk-benefit
-    analysis
+  - Quantified relative risk reduction for a composite primary outcome with confidence
+    intervals
+  - Demonstrated causal attribution of outcome improvement to the timed intervention
+    rather than confounding
+  - Characterized trade-off profile (benefit magnitude versus collateral cost) for
+    downstream risk-benefit analysis
   conflicts_with:
-  - When the secondary damage phase is too rapid for any feasible intervention window to precede it
-  - When the intervention itself introduces a dominant new risk that overwhelms the benefit (e.g., unacceptable
-    collateral damage rate)
-  - When blinding is impossible and subjective outcome criteria vary widely across sites, inflating measurement
-    bias
+  - When the secondary damage phase is too rapid for any feasible intervention window
+    to precede it
+  - When the intervention itself introduces a dominant new risk that overwhelms the
+    benefit (e.g., unacceptable collateral damage rate)
+  - When blinding is impossible and subjective outcome criteria vary widely across
+    sites, inflating measurement bias
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: temporal_interruption_of_progressive_cascade
-  abstract_form: 'Identify a two-phase damage process (primary insult + progressive secondary injury),
-    then apply an intervention during the secondary phase before irreversible thresholds are crossed,
-    and verify causal benefit via randomized comparison against the standard-timing control.
+  abstract_form: 'Identify a two-phase damage process (primary insult + progressive
+    secondary injury), then apply an intervention during the secondary phase before
+    irreversible thresholds are crossed, and verify causal benefit via randomized
+    comparison against the standard-timing control.
 
     '
-  before_state: 'A system undergoing an initial insult followed by a progressive secondary damage phase;
-    the standard intervention arrives only after the secondary phase has already caused irreversible harm,
-    leaving a large residual deficit.
+  before_state: 'A system undergoing an initial insult followed by a progressive secondary
+    damage phase; the standard intervention arrives only after the secondary phase
+    has already caused irreversible harm, leaving a large residual deficit.
 
     '
-  obstacle: 'The secondary damage phase progresses continuously and irreversibly over time; by the time
-    the standard intervention window opens, the majority of cumulative harm is already done, making post-hoc
-    repair insufficient.
+  obstacle: 'The secondary damage phase progresses continuously and irreversibly over
+    time; by the time the standard intervention window opens, the majority of cumulative
+    harm is already done, making post-hoc repair insufficient.
 
     '
-  transformation: 'Shift the intervention to a temporally earlier window that closes the primary defect
-    before the secondary phase can accumulate further damage, thereby halting the cascade while the system
-    is still salvageable; validate the shifted-timing benefit through randomized controlled assignment
-    to eliminate confounding from uncontrolled historical comparisons.
+  transformation: 'Shift the intervention to a temporally earlier window that closes
+    the primary defect before the secondary phase can accumulate further damage, thereby
+    halting the cascade while the system is still salvageable; validate the shifted-timing
+    benefit through randomized controlled assignment to eliminate confounding from
+    uncontrolled historical comparisons.
 
     '
-  invariant_exploited: 'The additive decomposition of total damage into a fixed primary component and
-    a time-accumulating secondary component; interrupting the secondary accumulation preserves the invariant
-    that total damage = primary + secondary(t), so reducing the integration window for secondary damage
-    strictly reduces total damage.
+  invariant_exploited: 'The additive decomposition of total damage into a fixed primary
+    component and a time-accumulating secondary component; interrupting the secondary
+    accumulation preserves the invariant that total damage = primary + secondary(t),
+    so reducing the integration window for secondary damage strictly reduces total
+    damage.
 
     '
-  cost_paid: 'The earlier intervention introduces a new set of collateral risks (procedural complications,
-    increased preterm delivery, permanent structural changes to the host system) that are absent in the
-    standard-timing approach; the net benefit is positive but the trade-off is non-zero and must be explicitly
-    quantified.
+  cost_paid: 'The earlier intervention introduces a new set of collateral risks (procedural
+    complications, increased preterm delivery, permanent structural changes to the
+    host system) that are absent in the standard-timing approach; the net benefit
+    is positive but the trade-off is non-zero and must be explicitly quantified.
 
     '
   preconditions:
-  - A demonstrable two-phase damage model (primary insult + progressive secondary injury) supported by
-    longitudinal observation or mechanistic evidence
+  - A demonstrable two-phase damage model (primary insult + progressive secondary
+    injury) supported by longitudinal observation or mechanistic evidence
   - A feasible intervention window exists before the secondary phase reaches irreversibility
   - The intervention can be safely administered within that window to the target system
-  - A randomized controlled design is feasible to distinguish true benefit from selection bias or confounding
+  - A randomized controlled design is feasible to distinguish true benefit from selection
+    bias or confounding
   failure_modes:
-  - The secondary damage phase progresses too rapidly for any feasible intervention to precede it, collapsing
-    the window to zero
-  - The intervention's collateral risk exceeds the benefit, making the net outcome worse than standard
-    care
-  - The two-phase model is incorrect (damage is primarily static at birth), rendering early intervention
-    futile
-  - Randomization is infeasible or underpowered, leaving the benefit indistinguishable from confounding
-  - The intervention window is so narrow that only highly selected patients qualify, limiting generalizability
+  - The secondary damage phase progresses too rapidly for any feasible intervention
+    to precede it, collapsing the window to zero
+  - The intervention's collateral risk exceeds the benefit, making the net outcome
+    worse than standard care
+  - The two-phase model is incorrect (damage is primarily static at birth), rendering
+    early intervention futile
+  - Randomization is infeasible or underpowered, leaving the benefit indistinguishable
+    from confounding
+  - The intervention window is so narrow that only highly selected patients qualify,
+    limiting generalizability
 sources:
 - id: PMC-3770179
   title: A Randomized Trial of Prenatal versus Postnatal Repair of Myelomeningocele
@@ -185,6 +202,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 5
+experimental_model: human_clinical
 ---
 
 ## 0. One-Sentence Insight & The Trick

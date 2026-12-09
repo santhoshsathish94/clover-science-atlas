@@ -12,134 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 152b3de880bdefa1e0c6cbbf8f74e1f03eb2d80f77caa1baa618e86537b8061c
-one_sentence_insight: The clique chromatic number of random graphs jumps by a polynomial factor of n^Ω(1)
-  around p ≈ n^{-1/2}, driven by an exponential factor e^{-np²} capturing triangle-free edge probability.
-the_trick: Introduce a degree-truncation auxiliary variable X'_S that counts pairs not "safely covered"
-  by marking only the lexicographically first x = 6sp edges from each external vertex, which upper-bounds
-  the true uncovered count X_S but has tractable tail behavior via bounded differences. This allows a
-  union bound over all binomial(n,s) vertex sets where standard concentration inequalities produce tails
-  too weak to survive the combinatorial explosion.
-counterfactual: Without the degree-truncation trick, concentration inequalities yield tail bounds of e^{-O(s)}
-  which are insufficient for a union bound over p^{-s} vertex sets, leaving the polynomial jump from n^{1/2+o(1)}
-  to n^{1/4+o(1)} unresolved. Without the e^{-np²} exponential factor, the sharp transition in clique
-  chromatic number around p ≈ n^{-1/2} would appear smooth rather than exhibiting a polynomial jump.
+one_sentence_insight: The clique chromatic number of random graphs jumps by a polynomial
+  factor of n^Ω(1) around p ≈ n^{-1/2}, driven by an exponential factor e^{-np²} capturing
+  triangle-free edge probability.
+the_trick: Introduce a degree-truncation auxiliary variable X'_S that counts pairs
+  not "safely covered" by marking only the lexicographically first x = 6sp edges from
+  each external vertex, which upper-bounds the true uncovered count X_S but has tractable
+  tail behavior via bounded differences. This allows a union bound over all binomial(n,s)
+  vertex sets where standard concentration inequalities produce tails too weak to
+  survive the combinatorial explosion.
+counterfactual: Without the degree-truncation trick, concentration inequalities yield
+  tail bounds of e^{-O(s)} which are insufficient for a union bound over p^{-s} vertex
+  sets, leaving the polynomial jump from n^{1/2+o(1)} to n^{1/4+o(1)} unresolved.
+  Without the e^{-np²} exponential factor, the sharp transition in clique chromatic
+  number around p ≈ n^{-1/2} would appear smooth rather than exhibiting a polynomial
+  jump.
 enabling_conditions:
-- Edge probability p lies in the window n^{-0.6} ≤ p ≤ n^{-0.4} where the exponential factor e^{-np²}
-  drives the transition
-- Degree truncation parameter x = 6sp remains small enough that bounded differences inequality yields
-  usable concentration for X'_S
-- The factor (1-p^k)^{n/(k-1)} ≈ e^{-np^k/(k-1)} provides exponential suppression of uncovered cliques,
-  creating the polynomial jump mechanism
+- Edge probability p lies in the window n^{-0.6} ≤ p ≤ n^{-0.4} where the exponential
+  factor e^{-np²} drives the transition
+- Degree truncation parameter x = 6sp remains small enough that bounded differences
+  inequality yields usable concentration for X'_S
+- The factor (1-p^k)^{n/(k-1)} ≈ e^{-np^k/(k-1)} provides exponential suppression
+  of uncovered cliques, creating the polynomial jump mechanism
 problem_structure:
-  objects: Random graph G_{n,p} on n vertices with edge probability p; inclusion-maximal cliques; k-vertex
-    subsets S of size s; uncovered k-sets X_S and uncovered k-cliques Y_S; degree-truncated auxiliary
-    count X'_S.
-  unknown: The asymptotic clique chromatic number χ_c(G_{n,p}) as a function of n and p, specifically
-    its precise polynomial order in the critical regime around p ≈ n^{-1/2}.
-  constraints: No inclusion-maximal clique may be monochromatic; χ_c is not monotone under subgraphs;
-    deciding χ_c ≤ 2 is NP-complete; concentration must hold uniformly over all binomial(n,s) vertex sets
-    simultaneously.
-  objective: Establish tight asymptotic bounds χ_c(G_{n,p}) = Θ̃(max{e^{-np²}np/log(np), p^{3/2}n/√(log
-    n)}) for n^{-0.6} ≤ p ≤ n^{-0.4}, proving a whp lower bound by showing every s-vertex set contains
-    an uncovered clique.
-  regime: Sparse to moderately sparse random graphs where average degree np = n^{x+o(1)} with x ∈ (0,1),
-    focusing on the critical window n^{-0.6} ≤ p ≤ n^{-0.4} around p ≈ n^{-1/2} where a polynomial jump
-    occurs.
-  invariants: The exponential factor e^{-np²} governs the probability an edge is not contained in a triangle;
-    the degree-truncation parameter x = 6sp controls the bounded-differences sensitivity; the ratio X'_S/X_S
-    remains close to 1 whp under the truncation scheme.
+  objects: Random graph G_{n,p} on n vertices with edge probability p; inclusion-maximal
+    cliques; k-vertex subsets S of size s; uncovered k-sets X_S and uncovered k-cliques
+    Y_S; degree-truncated auxiliary count X'_S.
+  unknown: The asymptotic clique chromatic number χ_c(G_{n,p}) as a function of n
+    and p, specifically its precise polynomial order in the critical regime around
+    p ≈ n^{-1/2}.
+  constraints: No inclusion-maximal clique may be monochromatic; χ_c is not monotone
+    under subgraphs; deciding χ_c ≤ 2 is NP-complete; concentration must hold uniformly
+    over all binomial(n,s) vertex sets simultaneously.
+  objective: Establish tight asymptotic bounds χ_c(G_{n,p}) = Θ̃(max{e^{-np²}np/log(np),
+    p^{3/2}n/√(log n)}) for n^{-0.6} ≤ p ≤ n^{-0.4}, proving a whp lower bound by
+    showing every s-vertex set contains an uncovered clique.
+  regime: Sparse to moderately sparse random graphs where average degree np = n^{x+o(1)}
+    with x ∈ (0,1), focusing on the critical window n^{-0.6} ≤ p ≤ n^{-0.4} around
+    p ≈ n^{-1/2} where a polynomial jump occurs.
+  invariants: The exponential factor e^{-np²} governs the probability an edge is not
+    contained in a triangle; the degree-truncation parameter x = 6sp controls the
+    bounded-differences sensitivity; the ratio X'_S/X_S remains close to 1 whp under
+    the truncation scheme.
 failed_attempts:
-- approach: Standard concentration inequalities (Janson's inequality for monotone events and McDiarmid's
-    bounded differences inequality) applied directly to X_S
+- approach: Standard concentration inequalities (Janson's inequality for monotone
+    events and McDiarmid's bounded differences inequality) applied directly to X_S
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: These inequalities only yield tail bounds of the form Pr(X_S ≤ δ E[X_S]) ≤ e^{-O(s)},
-    which are insufficient for a union bound over all binomial(n,s) ≤ p^{-s} vertex sets S because the
-    combinatorial explosion of sets overwhelms the exponential tail decay.
+  why_it_failed: These inequalities only yield tail bounds of the form Pr(X_S ≤ δ
+    E[X_S]) ≤ e^{-O(s)}, which are insufficient for a union bound over all binomial(n,s)
+    ≤ p^{-s} vertex sets S because the combinatorial explosion of sets overwhelms
+    the exponential tail decay.
   span: s:033
-- approach: Direct concentration arguments without degree truncation, relying on the mild dependencies
-    between "not covered" events
+- approach: Direct concentration arguments without degree truncation, relying on the
+    mild dependencies between "not covered" events
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: There are many mild dependencies between the various "not covered" events across different
-    vertex sets, making direct concentration arguments fail to produce bounds strong enough for a union
-    bound over all candidate color classes.
+  why_it_failed: There are many mild dependencies between the various "not covered"
+    events across different vertex sets, making direct concentration arguments fail
+    to produce bounds strong enough for a union bound over all candidate color classes.
   span: s:033
-- approach: Prior work by McDiarmid, Mitsche and Prałat (2016) without the crucial exponential factor
-    e^{-np²}
+- approach: Prior work by McDiarmid, Mitsche and Prałat (2016) without the crucial
+    exponential factor e^{-np²}
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The prior bounds lacked the crucial exponential factor e^{-np²} capturing the probability
-    an edge is not contained in a triangle, which is the mechanism driving the polynomial jump, leaving
-    a gap of n^{1/4+o(1)} ≤ χ_c ≤ n^{1/2+o(1)} around p ≈ n^{-1/2}.
+  why_it_failed: The prior bounds lacked the crucial exponential factor e^{-np²} capturing
+    the probability an edge is not contained in a triangle, which is the mechanism
+    driving the polynomial jump, leaving a gap of n^{1/4+o(1)} ≤ χ_c ≤ n^{1/2+o(1)}
+    around p ≈ n^{-1/2}.
   span: s:011
 operator_interface:
   requires:
-  - A random combinatorial structure where a target count variable is dominated by a truncated auxiliary
-    variable with bounded differences
-  - A union bound over a super-polynomially large family of subsets, where per-set tail bounds must be
-    strong enough to survive the cardinality
+  - A random combinatorial structure where a target count variable is dominated by
+    a truncated auxiliary variable with bounded differences
+  - A union bound over a super-polynomially large family of subsets, where per-set
+    tail bounds must be strong enough to survive the cardinality
   - An exponential suppression factor (e.g., e^{-np^k}) governing the transition regime
   produces:
-  - Tight polynomial-order bounds on a chromatic-type parameter exhibiting a sharp phase transition at
-    a critical density
-  - A concentration inequality for a dependent counting variable via degree-truncation, valid uniformly
-    over all subsets of a given size
+  - Tight polynomial-order bounds on a chromatic-type parameter exhibiting a sharp
+    phase transition at a critical density
+  - A concentration inequality for a dependent counting variable via degree-truncation,
+    valid uniformly over all subsets of a given size
   conflicts_with:
-  - Regimes where the truncation parameter x = 6sp grows too large for bounded-differences concentration
-    to yield non-trivial tails (p >> n^{-1/3})
-  - Problems where the target variable cannot be upper-bounded by a monotone surrogate amenable to bounded
-    differences
+  - Regimes where the truncation parameter x = 6sp grows too large for bounded-differences
+    concentration to yield non-trivial tails (p >> n^{-1/3})
+  - Problems where the target variable cannot be upper-bounded by a monotone surrogate
+    amenable to bounded differences
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'A dependent counting variable over a random structure is sandwiched between a truncated
-    auxiliary variable (amenable to bounded-differences concentration) and the original variable, enabling
-    a union bound over exponentially many subsets to establish uniform lower-tail concentration and hence
-    a sharp phase transition in a global parameter.
+  abstract_form: 'A dependent counting variable over a random structure is sandwiched
+    between a truncated auxiliary variable (amenable to bounded-differences concentration)
+    and the original variable, enabling a union bound over exponentially many subsets
+    to establish uniform lower-tail concentration and hence a sharp phase transition
+    in a global parameter.
 
     '
-  before_state: 'A random combinatorial structure with a target counting variable X_S defined on each
-    subset S of a ground set, where X_S counts "uncovered" elements. Standard concentration inequalities
-    yield tail bounds too weak (e^{-O(s)}) to survive a union bound over binomially many subsets.
+  before_state: 'A random combinatorial structure with a target counting variable
+    X_S defined on each subset S of a ground set, where X_S counts "uncovered" elements.
+    Standard concentration inequalities yield tail bounds too weak (e^{-O(s)}) to
+    survive a union bound over binomially many subsets.
 
     '
-  obstacle: 'Mild dependencies among the indicator events defining X_S prevent direct application of Janson-type
-    or McDiarmid-type concentration at the strength needed for a union bound over p^{-s} subsets; the
-    tail bound must be strengthened by a factor exponential in a density parameter.
+  obstacle: 'Mild dependencies among the indicator events defining X_S prevent direct
+    application of Janson-type or McDiarmid-type concentration at the strength needed
+    for a union bound over p^{-s} subsets; the tail bound must be strengthened by
+    a factor exponential in a density parameter.
 
     '
-  transformation: '(1) Define a degree-truncated auxiliary variable X''_S >= X_S by marking only the lexicographically
-    first x edges from each external vertex, capping the influence of any single edge on X''_S. (2) Prove
-    X''_S concentrates via bounded differences (changing one edge shifts X''_S by at most a bounded amount).
-    (3) Show X''_S approximates X_S up to a lower-order error via a first-moment degree-counting argument.
-    (4) Combine to get X_S >= delta * E[X_S] uniformly over all S, then apply Janson''s inequality to
-    certify existence of uncovered substructures.
+  transformation: '(1) Define a degree-truncated auxiliary variable X''_S >= X_S by
+    marking only the lexicographically first x edges from each external vertex, capping
+    the influence of any single edge on X''_S. (2) Prove X''_S concentrates via bounded
+    differences (changing one edge shifts X''_S by at most a bounded amount). (3)
+    Show X''_S approximates X_S up to a lower-order error via a first-moment degree-counting
+    argument. (4) Combine to get X_S >= delta * E[X_S] uniformly over all S, then
+    apply Janson''s inequality to certify existence of uncovered substructures.
 
     '
-  invariant_exploited: 'The exponential factor (1 - p^k)^{n/(k-1)} ≈ e^{-np^k/(k-1)} captures the probability
-    that a given element remains uncovered by any external witness, creating a multiplicative gap between
-    the two competing terms in the max that drives the polynomial phase transition.
+  invariant_exploited: 'The exponential factor (1 - p^k)^{n/(k-1)} ≈ e^{-np^k/(k-1)}
+    captures the probability that a given element remains uncovered by any external
+    witness, creating a multiplicative gap between the two competing terms in the
+    max that drives the polynomial phase transition.
 
     '
-  cost_paid: 'The truncation at x = 6sp introduces an approximation gap between X''_S and X_S that must
-    be controlled by a separate first-moment argument; the bounded-differences bound degrades as x grows,
-    limiting the method to density regimes where x remains sublinear.
+  cost_paid: 'The truncation at x = 6sp introduces an approximation gap between X''_S
+    and X_S that must be controlled by a separate first-moment argument; the bounded-differences
+    bound degrades as x grows, limiting the method to density regimes where x remains
+    sublinear.
 
     '
   preconditions:
-  - The target variable X_S must be upper-bounded by a truncated surrogate X'_S whose sensitivity to any
-    single random variable is bounded by a parameter that grows sublinearly in the subset size.
-  - The density parameter must lie in a regime where the exponential suppression factor is neither trivially
-    1 nor trivially 0 (intermediate transition window).
-  - A union bound over all subsets of size s must be feasible, requiring per-subset tail probability to
-    exceed the logarithm of the subset count.
+  - The target variable X_S must be upper-bounded by a truncated surrogate X'_S whose
+    sensitivity to any single random variable is bounded by a parameter that grows
+    sublinearly in the subset size.
+  - The density parameter must lie in a regime where the exponential suppression factor
+    is neither trivially 1 nor trivially 0 (intermediate transition window).
+  - A union bound over all subsets of size s must be feasible, requiring per-subset
+    tail probability to exceed the logarithm of the subset count.
   failure_modes:
-  - When the truncation parameter x = 6sp becomes too large (p >> n^{-1/3}), the bounded-differences tail
-    bound weakens to the point where the union bound over all subsets fails.
-  - When the exponential factor e^{-np^k} is either near 1 (very sparse) or near 0 (very dense), the transition
-    is not polynomial and the two-term max structure degenerates, requiring different techniques.
-  - If the dependency structure among uncovered-element events is too strong (e.g., high clustering),
-    the Janson inequality step at the end may not yield the desired existence guarantee.
+  - When the truncation parameter x = 6sp becomes too large (p >> n^{-1/3}), the bounded-differences
+    tail bound weakens to the point where the union bound over all subsets fails.
+  - When the exponential factor e^{-np^k} is either near 1 (very sparse) or near 0
+    (very dense), the transition is not polynomial and the two-term max structure
+    degenerates, requiring different techniques.
+  - If the dependency structure among uncovered-element events is too strong (e.g.,
+    high clustering), the Janson inequality step at the end may not yield the desired
+    existence guarantee.
 sources:
 - id: ARXIV-2105.12168
   title: The jump of the clique chromatic number of random graphs
@@ -186,6 +203,7 @@ provenance:
     exec_on: eng-16
     box: BoxE
     score: 4
+experimental_model: mathematical_proof_or_derivation
 ---
 
 ## 0. One-Sentence Insight & The Trick
